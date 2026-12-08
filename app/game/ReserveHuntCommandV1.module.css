@@ -480,6 +480,8 @@
 .console[data-reserve-command-v1="field"] .topline, .console[data-reserve-command-v1="debrief"] .topline { padding-bottom: 8px; }
 .console[data-reserve-command-v1="field"] .title, .console[data-reserve-command-v1="debrief"] .title { font-size: 32px; }
 .console[data-reserve-command-v1="field"] .subtitle, .console[data-reserve-command-v1="debrief"] .subtitle { display: none; }
+.console[data-reserve-terrain-active="true"] { padding: 0; }
+.console[data-reserve-terrain-active="true"] .fieldSlot { display: flex; flex-direction: column; overflow: hidden; }
 @media (max-width: 700px) { .wildPrey { grid-template-columns: 140px 1fr; gap: 17px; padding: 16px; } .wildPrey .personArt { min-height: 180px; } }
 @media (max-width: 540px) { .sourceChoice { grid-template-columns: 1fr; } .wildPrey { grid-template-columns: 1fr; } .wildPrey .personArt { min-height: 190px; } .restock { flex-direction: column; align-items: stretch; gap: 10px; } }
 @media (max-width: 540px) {

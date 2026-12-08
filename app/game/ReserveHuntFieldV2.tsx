@@ -3,10 +3,12 @@
 /* Native transparent sprites retain their registered atlas proportions. */
 /* eslint-disable @next/next/no-img-element */
 
-import { useCallback, useEffect, useImperativeHandle, useRef, useState, type CSSProperties, type PointerEvent } from "react";
+import { useCallback, useEffect, useImperativeHandle, useRef, useState, type CSSProperties, type PointerEvent, type KeyboardEvent as ReactKeyboardEvent } from "react";
 import type { WeaponId, SaveGame } from "./types";
 import type { ReserveHuntFieldPropsV1 } from "./ReserveHuntFieldV1";
 import HunterRigPreview from "./HunterRigPreview";
+import ReserveHuntTacticalMapV2 from "./ReserveHuntTacticalMapV2";
+import { useMenuGamepad } from "./useMenuGamepad";
 import type { HunterRigPose } from "./hunterRig";
 import { shipForId, shipProfileAssetPath } from "./shipCatalogue";
 import { controlActionShortcut } from "./controlBindingLabels";
@@ -17,8 +19,9 @@ import companions from "./data/companionCatalogueV56.json";
 import { COMPANION_PILOT_ART } from "./companionPilotArt";
 import { reservePreyV1, reservePreyLabelV1, type ReserveArtV1, type ReserveTransportV1 } from "./systems/reserveHuntCatalogueV1";
 import { stepReserveHuntField, RESERVE_HUNT_HZ_V1, type ReserveHuntInputV1, type ReserveHuntFieldV1 as FieldState, type ReserveFieldSupportV1 } from "./systems/reserveHuntSimulationV1";
-import { RESERVE_HYBRID_PHYSICS_V2, type ReserveSquadOrderV2 } from "./systems/reserveHuntSimulationV2";
-import { reserveHuntWorldV2, reserveHuntSceneV2, reserveSceneProjectV2, reserveSceneBoundsV2,
+import { RESERVE_HYBRID_PHYSICS_V2, reserveHuntAttackReadoutV2, type ReserveHuntAttackReadoutV2, type ReserveSquadOrderV2 } from "./systems/reserveHuntSimulationV2";
+import { reserveHuntTacticalContactsV1, reserveHuntTacticalFeedbackV1, type ReserveTacticalAttackKindV1 } from "./systems/reserveHuntTacticsV1";
+import { reserveHuntWorldV2, reserveHuntSceneV2, reserveSceneProjectV2, reserveSceneBoundsV2, reserveSceneRouteV2,
   type ReserveHuntSceneV2, type ReserveHuntWorldV2, type ReserveRectV2, type ReservePointV2 } from "./systems/reserveHuntWorldsV2";
 import type { ReserveHuntCommandV1 } from "./systems/reserveHuntV1";
 import type { SceneAudioPort, SceneAudioSound } from "./systems/sceneAudio";
@@ -48,15 +51,34 @@ const done = (field: FieldState) => field.phase === "returned" || field.phase ==
 const clamp = (value: number, min: number, max: number) => Math.max(min, Math.min(max, value));
 const timeLabel = (ticks: number) => `${Math.floor(Math.max(0, ticks) / 1800)}:${String(Math.floor(Math.max(0, ticks) / 30) % 60).padStart(2, "0")}`;
 const distance = (a: ReservePointV2, b: ReservePointV2) => Math.hypot(a.x - b.x, a.y - b.y);
-const CUES: Record<"hit" | "miss" | "scan" | "capture" | "portal" | "hurt", SceneAudioSound> = {
+const CUES: Record<"hit" | "miss" | "scan" | "capture" | "portal" | "hurt" | "warning", SceneAudioSound> = {
   hit: { tones: [{ frequency: 95, endFrequency: 43, duration: .12, gain: .09, type: "triangle" }], noises: [{ duration: .08, gain: .07, filterFrequency: 1500, endFilterFrequency: 350 }] },
   miss: { noises: [{ duration: .1, gain: .025, filterFrequency: 900, endFilterFrequency: 220 }] },
   scan: { tones: [{ frequency: 390, endFrequency: 780, duration: .18, gain: .025 }, { frequency: 990, duration: .08, delay: .17, gain: .018 }] },
   capture: { tones: [{ frequency: 170, endFrequency: 340, duration: .25, gain: .035 }, { frequency: 510, duration: .2, delay: .18, gain: .025 }] },
   portal: { tones: [{ frequency: 74, endFrequency: 110, duration: .3, gain: .03 }], noises: [{ duration: .32, gain: .018, filterFrequency: 800, endFilterFrequency: 230 }] },
+  warning: { tones: [{ frequency: 640, endFrequency: 470, duration: .09, gain: .025 }, { frequency: 470, duration: .09, delay: .11, gain: .02 }] },
   hurt: { tones: [{ frequency: 64, endFrequency: 31, duration: .15, gain: .08, type: "triangle" }] },
 };
 
+const ENEMY_ATTACK: Record<ReserveTacticalAttackKindV1, string> = { shot: "Tir imminent", burst: "Rafale imminente", charge: "Charge imminente", slam: "Frappe lourde", net: "Filet en préparation", blade: "Assaut aux lames" };
+const ENEMY_INTENT = { unaware: "Non alerté", alert: "En alerte", investigate: "Inspecte une piste", search: "Te recherche", engage: "Au contact", retreat: "Se replie", windup: "Prépare une attaque", recover: "Se reprend" } as const;
+function attackReadoutLabel(readout: ReserveHuntAttackReadoutV2): string {
+  switch (readout.reason) {
+    case "ready": return readout.kind === "stun" ? "Neutralisation à portée" : readout.range > 150 ? "Tir dégagé" : "Frappe à portée";
+    case "range": return "Rapproche-toi de la proie";
+    case "depth": return "Rejoins sa ligne de combat";
+    case "height": return "Rejoins son niveau";
+    case "blocked": return "Un obstacle coupe la ligne";
+    case "facing": return "Tourne-toi vers la proie";
+    case "cooldown": return `Récupération · ${(Math.ceil(readout.cooldownTicks / 3) / 10).toFixed(1)} s`;
+    case "equipment": return "Aucune arme pour cette attaque";
+    case "transition": return "Prise de position";
+    case "dodging": return "Esquive en cours";
+    case "phase": return "Action indisponible pendant cette phase";
+    default: return "Aucun contact perçu";
+  }
+}
 function FieldArt({ art, facing = 1, frame = 0, width = 145 }: { art: ReserveArtV1; facing?: number; frame?: number; width?: number }) {
   const columns = art.columns ?? 1;
   return art.kind === "sheet" ? <span className={styles.sheet} aria-hidden="true" style={{
@@ -186,11 +208,15 @@ export default function ReserveHuntFieldV2(props: ReserveHuntFieldPropsV2) {
   // simulation ticks. This bounded UI queue never enters campaign state.
   const orderPresses = useRef(0);
   const enqueueOrder = useCallback(() => { orderPresses.current = Math.min(8, orderPresses.current + 1); }, []);
-  const viewRef = useRef<HTMLDivElement>(null), firstButton = useRef<HTMLButtonElement>(null);
+  const viewRef = useRef<HTMLDivElement>(null), firstButton = useRef<HTMLButtonElement>(null), pauseRef = useRef<HTMLDivElement>(null);
   const [snapshot, setSnapshot] = useState(initial), [paused, setPaused] = useState(true), [failure, setFailure] = useState("");
   const [viewport, setViewport] = useState({ width: 1200, height: 560 }), [actorSpeeds, setActorSpeeds] = useState<Record<string, number>>({});
   const [hurtTick, setHurtTick] = useState(-100);
+  const [attackIntent, setAttackIntent] = useState<"stun" | "lethal">("stun");
+  const [pauseTab, setPauseTab] = useState<"hunt" | "map">("hunt");
+  const [destinationSceneId, setDestinationSceneId] = useState<string | null>(null);
   const [assetsReady, setAssetsReady] = useState(false), [assetError, setAssetError] = useState(""), [assetAttempt, setAssetAttempt] = useState(0);
+  const terminal = done(snapshot);
   useEffect(() => { latest.current = props; }, [props]);
   useEffect(() => {
     const port = createSceneAudio?.() ?? null; audio.current = port;
@@ -214,13 +240,40 @@ export default function ReserveHuntFieldV2(props: ReserveHuntFieldPropsV2) {
   const pause = useCallback(() => { pausedRef.current = true; setPaused(true); clear(); audio.current?.stop(); flush(); }, [clear, flush]);
   const resume = useCallback(() => {
     if (latest.current.externallyPaused || !assetsReady || assetError || done(field.current) || !flush()) return;
-    clear(); audio.current?.unlock(); pausedRef.current = false; setPaused(false); firstButton.current?.blur(); viewRef.current?.focus({ preventScroll: true });
+    clear(); audio.current?.unlock(); pausedRef.current = false; setPaused(false); firstButton.current?.blur(); requestAnimationFrame(() => viewRef.current?.focus({ preventScroll: true }));
   }, [assetError, assetsReady, clear, flush]);
   const exit = useCallback(() => {
     pausedRef.current = true; setPaused(true); clear(); audio.current?.stop();
     if (flush()) void latest.current.onExit();
   }, [clear, flush]);
   useImperativeHandle(props.exitRef, () => ({ saveAndExit: exit }), [exit]);
+  const openMap = useCallback(() => { pause(); setPauseTab("map"); }, [pause]);
+  const pauseBack = useCallback(() => { if (pauseTab === "map") setPauseTab("hunt"); else resume(); }, [pauseTab, resume]);
+  const menuButtons = normalizeHuntAccessibilityV112(props.save.settings.huntAccessibility).gamepadButtons;
+  useMenuGamepad(pauseRef, paused && !props.externallyPaused && !done(snapshot), `${initial.runId}:${pauseTab}`, pauseBack,
+    { confirmButton: menuButtons.jump, backButton: menuButtons.interact });
+  useEffect(() => {
+    if (!paused || props.externallyPaused || terminal) return;
+    const request = requestAnimationFrame(() => {
+      if (!pauseRef.current?.contains(document.activeElement) || document.activeElement === pauseRef.current) (firstButton.current?.disabled ? pauseRef.current : firstButton.current)?.focus({ preventScroll: true });
+    });
+    return () => cancelAnimationFrame(request);
+  }, [paused, props.externallyPaused, assetsReady, terminal]);
+  const trapPauseFocus = (event: ReactKeyboardEvent<HTMLDivElement>) => {
+    if (event.key !== "Tab") return;
+    const buttons = Array.from(event.currentTarget.querySelectorAll<HTMLElement>('button:not(:disabled):not([tabindex="-1"]),[tabindex="0"]')).filter(button => button.getClientRects().length > 0);
+    if (!buttons.length) { event.preventDefault(); event.currentTarget.focus(); return; }
+    const first = buttons[0], last = buttons[buttons.length - 1];
+    if (event.shiftKey && (document.activeElement === first || document.activeElement === event.currentTarget)) { event.preventDefault(); last.focus(); }
+    else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+  };
+  const navigatePauseTabs = (event: ReactKeyboardEvent<HTMLDivElement>) => {
+    if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
+    event.preventDefault(); event.stopPropagation();
+    const next = event.key === "Home" ? "hunt" : event.key === "End" ? "map" : pauseTab === "hunt" ? "map" : "hunt";
+    setPauseTab(next);
+    event.currentTarget.querySelector<HTMLButtonElement>(`[data-pause-tab="${next}"]`)?.focus({ preventScroll: true });
+  };
   useEffect(() => {
     const element = viewRef.current; if (!element) return;
     const observer = new ResizeObserver(([entry]) => setViewport({ width: entry.contentRect.width, height: entry.contentRect.height }));
@@ -257,6 +310,8 @@ export default function ReserveHuntFieldV2(props: ReserveHuntFieldPropsV2) {
         if (!event.repeat) {
           blocked.current.delete(event.code); keys.current.add(event.code);
           if (!pausedRef.current && latest.current.save.settings.controlBindings[ACTIONS.order].includes(event.code)) enqueueOrder();
+          if (latest.current.save.settings.controlBindings[ACTIONS.lethal].includes(event.code)) setAttackIntent("lethal");
+          else if (latest.current.save.settings.controlBindings[ACTIONS.stun].includes(event.code)) setAttackIntent("stun");
         }
       }
     };
@@ -305,14 +360,21 @@ export default function ReserveHuntFieldV2(props: ReserveHuntFieldPropsV2) {
           capture: interact, extract: interact, interact, cloak: has("cloak") || padHas(map.cloak), mount: has("mount") || padHas(map.gearTwo),
           ...(cycleOrder ? { order: ORDERS[(ORDERS.indexOf(hybrid.order) + 1) % ORDERS.length] } : {}) };
         previousOrder = order;
+        if (input.attack) setAttackIntent(input.attack);
         field.current = stepReserveHuntField(before, input); frames.current.push(input);
         const after = field.current, next = after.hybrid!;
+        if (after.prey.every(prey => ["captured", "dead", "escaped"].includes(prey.status)) && !before.prey.every(prey => ["captured", "dead", "escaped"].includes(prey.status))) setDestinationSceneId(null);
         const speeds: Record<string, number> = { player: distance(after.player, before.player) * 30 };
         for (const actor of after.supports) {
           const prior = before.supports.find(value => value.id === actor.id);
           speeds[actor.id] = prior && hybrid.actors[actor.id]?.sceneId === next.actors[actor.id]?.sceneId ? distance(actor, prior) * 30 : 0;
         }
+        for (const actor of after.prey) {
+          const prior = before.prey.find(value => value.id === actor.id);
+          speeds[actor.id] = prior && hybrid.actors[actor.id]?.sceneId === next.actors[actor.id]?.sceneId ? distance(actor, prior) * 30 : 0;
+        }
         setActorSpeeds(speeds);
+        if (reserveHuntTacticalContactsV1(after).some(contact => contact.windup?.startedTick === after.tick)) audio.current?.play(CUES.warning);
         if (next.lastAttack?.tick === after.tick && next.lastAttack?.tick !== hybrid.lastAttack?.tick) audio.current?.play(CUES[next.lastAttack.targetId ? "hit" : "miss"]);
         if (after.player.hp < before.player.hp) {
           if (before.player.hp - after.player.hp >= 2) setHurtTick(after.tick);
@@ -336,13 +398,14 @@ export default function ReserveHuntFieldV2(props: ReserveHuntFieldPropsV2) {
     if (pausedRef.current || props.externallyPaused) return;
     event.preventDefault(); event.currentTarget.setPointerCapture(event.pointerId);
     if (id === "order") enqueueOrder(); else held.current.add(id);
+    if (id === "stun" || id === "lethal") setAttackIntent(id);
   };
   const release = (id: HeldAction) => held.current.delete(id);
   const hybrid = snapshot.hybrid!, world = reserveHuntWorldV2(snapshot.worldId)!, scene = reserveHuntSceneV2(snapshot.worldId, hybrid.sceneId)!;
   const player = snapshot.player, standard = snapshot.draft.equipment === "standard", scanning = snapshot.tick < hybrid.scanUntil;
   const bounds = reserveSceneBoundsV2(scene), playerFoot = reserveSceneProjectV2(scene, player);
   const scale = scene.mode === "isometric" ? clamp(viewport.height / 600, .6, 1.1) : clamp(viewport.height / 620, .43, 1.1);
-  const camera = { x: clamp(playerFoot.x - viewport.width / scale * (scene.mode === "side" ? .4 : .5), 0, Math.max(0, bounds.width - viewport.width / scale)),
+  const camera = { x: clamp(playerFoot.x - viewport.width / scale * (scene.mode === "side" ? player.facing > 0 ? .4 : .6 : .5), 0, Math.max(0, bounds.width - viewport.width / scale)),
     y: clamp(playerFoot.y - viewport.height / scale * .64, 0, Math.max(0, bounds.height - viewport.height / scale)) };
   const shake = props.save.settings.screenShake && !props.reducedMotion && !paused && snapshot.tick - hurtTick < 7 ? Math.sin(snapshot.tick * 2.7) * 2 * (1 - (snapshot.tick - hurtTick) / 7) : 0;
   const stageStyle: CSSProperties = { width: bounds.width, height: bounds.height, transform: `translate(${-camera.x * scale + shake}px,${-camera.y * scale}px) scale(${scale})` };
@@ -350,7 +413,15 @@ export default function ReserveHuntFieldV2(props: ReserveHuntFieldPropsV2) {
   const speed = actorSpeeds.player ?? 0;
   const pose: HunterRigPose = !hybrid.player.grounded ? hybrid.player.vz > 0 ? "jump" : "fall" : player.mounted ? "mounted" : speed > 1 ? "run" : "idle";
   const captured = snapshot.prey.filter(prey => prey.status === "captured").length;
-  const localPrey = snapshot.prey.filter(prey => hybrid.actors[prey.id]?.sceneId === scene.id && prey.status !== "escaped");
+  const contacts = reserveHuntTacticalContactsV1(snapshot), contactById = new Map(contacts.map(contact => [contact.id, contact]));
+  const localPrey = snapshot.prey.filter(prey => contactById.has(prey.id));
+  const attackReadout = reserveHuntAttackReadoutV2(snapshot, attackIntent);
+  const selectedPrey = localPrey.find(prey => prey.id === attackReadout.targetId);
+  const selectedContact = selectedPrey ? contactById.get(selectedPrey.id) : undefined;
+  const allResolved = snapshot.prey.every(prey => ["captured", "dead", "escaped"].includes(prey.status));
+  const destination = destinationSceneId ?? (allResolved ? world.extraction.sceneId : null);
+  const route = destination ? reserveSceneRouteV2(world, scene.id, destination, player.mounted) : null;
+  const feedback = reserveHuntTacticalFeedbackV1(snapshot).filter(event => contactById.has(event.preyId) || event.hitPlayer);
   const localSupports = snapshot.supports.filter(actor => hybrid.actors[actor.id]?.sceneId === scene.id && actor.status !== "extracted");
   const labels = labelPositions(scene, [
     { id: "player", point: player, z: hybrid.player.z, text: props.save.profile.hunterName, offset: 26 },
@@ -361,10 +432,12 @@ export default function ReserveHuntFieldV2(props: ReserveHuntFieldPropsV2) {
   ]);
   const supportArtSrc = PLATFORM_SUPPORT_ART[scene.worldId === "khar-duun" ? "desert" : scene.worldId === "iskhel" ? "ice" : "jungle"];
   const nearPortal = scene.portals.find(portal => distance(player, portal) <= portal.radius);
-  const suggestedPortal = [...scene.portals].filter(portal => !player.mounted || portal.clearance === "wide")
+  const suggestedPortal = route && route.length > 1 ? scene.portals.find(portal => portal.targetSceneId === route[1]) : destination ? undefined : [...scene.portals].filter(portal => !player.mounted || portal.clearance === "wide")
     .sort((a, b) => Number(hybrid.visitedSceneIds.includes(a.targetSceneId)) - Number(hybrid.visitedSceneIds.includes(b.targetSceneId))
       || Number(a.route !== "main") - Number(b.route !== "main") || distance(a, player) - distance(b, player))[0];
-  const suggestedPoint = suggestedPortal ? reserveSceneProjectV2(scene, suggestedPortal) : null;
+  const returnCap = destination === world.entrySceneId && scene.id === world.entrySceneId;
+  const suggestedLabel = returnCap ? "Point de retour" : suggestedPortal?.label;
+  const suggestedPoint = returnCap ? reserveSceneProjectV2(scene, world.extraction) : suggestedPortal ? reserveSceneProjectV2(scene, suggestedPortal) : null;
   const suggestedScreen = suggestedPoint ? { x: (suggestedPoint.x - camera.x) * scale, y: (suggestedPoint.y - camera.y) * scale } : null;
   const showCompass = suggestedScreen && (suggestedScreen.x < 45 || suggestedScreen.x > viewport.width - 45 || suggestedScreen.y < 30 || suggestedScreen.y > viewport.height - 35);
   // These framing masses live OUTSIDE navigable coordinates. They describe the
@@ -386,44 +459,52 @@ export default function ReserveHuntFieldV2(props: ReserveHuntFieldPropsV2) {
   const rangedKind = recentAttack?.kind === "stun" ? "net" : weaponIds.includes("plasma-caster") ? "plasma" : weaponIds.includes("smart-disc") ? "disc" : "arrow";
   const escapeRemaining = hybrid.preyEscapeTick - snapshot.tick;
   const transitionAge = hybrid.transition ? snapshot.tick - hybrid.transition.tick : Infinity;
-  const transition = hybrid.transition && transitionAge < RESERVE_HYBRID_PHYSICS_V2.transitionTicks;
+  const transition = hybrid.transition && transitionAge < 54;
   const hint = snapshot.phase === "insertion" ? `Largage en cours · arrivée dans ${Math.max(0, Math.ceil((player.landTick - snapshot.tick) / 30))} s`
-    : snapshot.phase === "extraction" ? "Rappel du groupe · tes alliés rejoignent physiquement le vaisseau"
+    : snapshot.phase === "extraction" ? "À bord · rappel du groupe. Les alliés rejoignent le vaisseau par le terrain."
     : done(snapshot) ? snapshot.lastEvent : nearStunned ? "Maintiens Interagir pour sécuriser cette proie vivante en stase"
     : nearReturn ? "Maintiens Interagir pour rappeler le groupe et repartir"
     : nearPortal ? player.mounted && nearPortal.clearance === "footOnly" ? `Passage à pied · descends de ta monture ou emprunte le contournement` : `Interagir · ${nearPortal.label}${nearPortal.clearance === "footOnly" ? " · passage à pied" : ""}`
-    : scene.mode === "side" ? "Prends les rebords, franchis les brèches. Les accès restent au niveau du sol."
+    : hybrid.tactics && hybrid.tactics.snaredUntil > snapshot.tick ? `Pris dans un filet · ${Math.ceil((hybrid.tactics.snaredUntil - snapshot.tick) / 30)} s`
+    : selectedContact?.windup ? `${ENEMY_ATTACK[selectedContact.windup.kind]} · change de ligne ou esquive`
+    : selectedPrey && !attackReadout.canHit && !["phase", "cooldown", "transition"].includes(attackReadout.reason) ? attackReadoutLabel(attackReadout)
+    : allResolved ? "Manifeste résolu · suis le cap de retour pour rappeler ton groupe."
+    : scene.mode === "side" ? "Sauter pour prendre les rebords et franchir les brèches. Interagir aux entrées."
     : scene.mode === "belt" ? "Aligne ta profondeur sur l’adversaire. Saut, esquive et neutralisation restent disponibles."
     : "Suis les traces et les repères du terrain. Le scanner révèle les pistes proches.";
   const depth = (point: ReservePointV2) => 100 + Math.round(reserveSceneProjectV2(scene, point).depth);
   const actorStyle = (point: ReservePointV2): CSSProperties => { const foot = reserveSceneProjectV2(scene, point); return { left: foot.x, top: foot.y, zIndex: depth(point) }; };
   const canAct = !paused && !props.externallyPaused && !done(snapshot);
   const control = (action: HeldAction, label: string, extraClass = "") => {
+    const cooldown = action === "scan" ? Math.max(0, hybrid.scanCooldownUntil - snapshot.tick) : action === "dodge" ? Math.max(0, hybrid.dodgeCooldownUntil - snapshot.tick) : 0;
     const disabled = !canAct || action === "lethal" && snapshot.draft.equipment === "unarmed" || (action === "cloak" || action === "scan") && !standard
       || action === "mount" && !player.mounted && !localSupports.some(actor => actor.kind === "mount" && actor.status === "active" && distance(actor, player) <= 95)
       || (action === "jump" || action === "dodge") && player.mounted || action === "order" && snapshot.supports.length === 0 || (action === "up" || action === "down") && scene.mode === "side";
-    return <button key={action} type="button" className={extraClass} aria-label={action === "left" ? "Se déplacer à gauche" : action === "right" ? "Se déplacer à droite" : action === "up" ? "Se déplacer vers le haut" : action === "down" ? "Se déplacer vers le bas" : label} disabled={disabled} data-reserve-control={action}
+    return <button key={action} type="button" className={extraClass} aria-label={action === "left" ? "Se déplacer à gauche" : action === "right" ? "Se déplacer à droite" : action === "up" ? "Se déplacer vers le haut" : action === "down" ? "Se déplacer vers le bas" : label} disabled={disabled} data-reserve-control={action} data-control-cooldown={cooldown > 0} title={cooldown > 0 ? `Disponible dans ${Math.ceil(cooldown / 30)} s` : undefined}
       onPointerDown={event => hold(action, event)} onPointerUp={() => release(action)} onPointerCancel={() => release(action)} onLostPointerCapture={() => release(action)}
       onKeyDown={event => { if ((event.key === " " || event.key === "Enter") && !pausedRef.current) {
         event.preventDefault();
         if (action === "order") { if (!event.repeat) enqueueOrder(); } else held.current.add(action);
+        if (action === "stun" || action === "lethal") setAttackIntent(action);
       } }}
       onKeyUp={event => { if (event.key === " " || event.key === "Enter") { event.preventDefault(); release(action); } }} onBlur={() => release(action)}>
-      <span>{label}</span><kbd>{controlActionShortcut(ACTIONS[action], props.save.settings.controlBindings)}</kbd>
+      <span>{label}</span><kbd>{cooldown > 0 ? `${(Math.ceil(cooldown / 3) / 10).toFixed(1)} s` : controlActionShortcut(ACTIONS[action], props.save.settings.controlBindings)}</kbd>
+      {cooldown > 0 && <i className={styles.cooldownLine} style={{ width: `${clamp(cooldown / (action === "scan" ? RESERVE_HYBRID_PHYSICS_V2.scanCooldownTicks : RESERVE_HYBRID_PHYSICS_V2.dodgeCooldownTicks), 0, 1) * 100}%` }} /> }
     </button>;
   };
   return <section className={styles.field} aria-label={`Chasse préparée · ${world.name}`} data-reserve-managed-field data-reserve-hybrid-field
     data-run-id={snapshot.runId} data-field-tick={snapshot.tick} data-field-phase={snapshot.phase} data-field-x={Math.round(player.x)} data-field-y={Math.round(player.y)}
     data-field-z={Math.round(hybrid.player.z)} data-field-scene={scene.id} data-field-mode={scene.mode} data-field-paused={paused || !!props.externallyPaused}
-    data-field-captured={captured} data-reduced-motion={!!props.reducedMotion} data-field-order={hybrid.order}>
-    <header className={styles.header}>
-      <div className={styles.heading}><span className={styles.eyebrow}>LIEN DE CHASSE / {world.name.toUpperCase()}</span><strong>{scene.name}</strong><small>{scene.subtitle}</small></div>
+    data-field-captured={captured} data-reduced-motion={!!props.reducedMotion} data-field-order={hybrid.order} data-field-tactics={!!hybrid.tactics} data-field-contact={!!selectedPrey}
+    data-high-contrast={props.save.settings.highContrastVision} data-gamepad-scene-v1 data-reserve-play-surface>
+    <header className={styles.header} inert={paused && !terminal || !!props.externallyPaused}>
+      <div className={styles.heading}><span className={styles.eyebrow}>{world.name.toUpperCase()} / {snapshot.phase === "extraction" ? "À BORD · RAPPEL DU GROUPE" : "LIEN DE CHASSE"}</span><strong>{scene.name}</strong></div>
       <div className={styles.vitals}><label>Intégrité <meter value={player.hp} min={0} max={100} /> <b>{Math.ceil(player.hp)}</b></label><label>Énergie <meter value={player.energy} min={0} max={100} /> <b>{Math.floor(player.energy)}</b></label></div>
-      <button type="button" onClick={pause} disabled={done(snapshot)} aria-label="Mettre la chasse en pause">Pause</button>
+      <div className={styles.headerActions}><button type="button" onClick={openMap} disabled={done(snapshot)} aria-label="Carte du territoire">Carte</button><button type="button" onClick={() => { setPauseTab("hunt"); pause(); }} disabled={done(snapshot)} aria-label="Mettre la chasse en pause">Pause</button><button type="button" onClick={exit} aria-label="Retour">Retour</button></div>
     </header>
-    <div ref={viewRef} className={styles.viewport} tabIndex={-1} aria-label={`${MODE[scene.mode]}. Commandes disponibles sous le terrain.`}
+    <div ref={viewRef} className={styles.viewport} tabIndex={-1} inert={paused || !!props.externallyPaused} data-reserve-terrain-viewport aria-label={`${MODE[scene.mode]}. Commandes disponibles sous le terrain.`}
       style={{ backgroundColor: scene.ambientColor, backgroundImage: `linear-gradient(180deg,${scene.ambientColor}33,${scene.ambientColor}77),url("${scene.background}")`, backgroundPosition: `${45 + camera.x / bounds.width * 20}% ${40 + camera.y / bounds.height * 15}%` }}>
-      <div className={styles.stage} style={stageStyle} data-reserve-projection={scene.mode}>
+      <div className={styles.stage} style={stageStyle} data-reserve-projection={scene.mode} data-camera-cut={!!transition}>
         <SceneGround scene={scene} />
         {scene.mode === "side" && scene.platforms.filter(platform => platform.z >= 116).map(platform => {
           const point = reserveSceneProjectV2(scene, { x: platform.x + platform.width * .54, y: scene.height / 2 });
@@ -442,36 +523,39 @@ export default function ReserveHuntFieldV2(props: ReserveHuntFieldPropsV2) {
             style={{ left: point.x - prop.width / 2, top: point.y - prop.height, width: prop.width, height: prop.height,
               zIndex: prop.layer === "front" ? 5000 : prop.layer === "back" ? 2 : prop.layer === "ground" ? 3 : depth(prop), opacity: occludes ? .38 : undefined }} />;
         })}
-        {hybrid.tracks.filter(track => track.sceneId === scene.id && (scanning || distance(track, player) < 190)).map((track, index) => {
+        {(hybrid.tactics?.knownTracks ?? hybrid.tracks).filter(track => track.sceneId === scene.id && (scanning && distance(track, player) <= 620 || distance(track, player) < 190)).map((track, index) => {
           const point = reserveSceneProjectV2(scene, track); return <svg key={`${track.actorId}:${track.tick}:${index}`} className={styles.track} viewBox="0 0 30 18" aria-hidden="true"
             data-reserve-track={track.actorId} style={{ left: point.x - 15, top: point.y - 9, zIndex: 4, opacity: scanning ? .85 : .45, transform: `scaleX(${track.facing})` }}>
             <path d="m5 5 5-2 4 3-2 3-6 1Zm10 8 5-3 5 2-1 3-6 1Z" fill="currentColor" />
           </svg>;
         })}
         {scene.portals.map(portal => { const point = reserveSceneProjectV2(scene, portal), target = reserveHuntSceneV2(world.id, portal.targetSceneId)!;
-          return <div key={portal.id} className={styles.portal} style={{ left: point.x, top: point.y, zIndex: depth(portal) - 1 }} data-reserve-portal={portal.id} data-portal-target={portal.targetSceneId} data-portal-near={nearPortal?.id === portal.id} data-portal-clearance={portal.clearance}>
+          return <div key={portal.id} className={styles.portal} style={{ left: point.x, top: point.y, zIndex: depth(portal) - 1 }} data-reserve-portal={portal.id} data-portal-target={portal.targetSceneId} data-portal-near={nearPortal?.id === portal.id} data-portal-cap={suggestedPortal?.id === portal.id} data-portal-clearance={portal.clearance}>
             <i /><span><b>{portal.label}</b><small>{MODE[target.mode]}{portal.clearance === "footOnly" ? " · À PIED" : ""}</small></span><em>⌁</em>
           </div>;
         })}
-        {scene.id === world.extraction.sceneId && (() => { const point = reserveSceneProjectV2(scene, world.extraction); return <div className={styles.extraction} style={{ left: point.x, top: point.y, zIndex: depth(world.extraction) - 2 }}>
+        {scene.id === world.extraction.sceneId && (() => { const point = reserveSceneProjectV2(scene, world.extraction); return <div className={styles.extraction} data-return-cap={returnCap} style={{ left: point.x, top: point.y, zIndex: depth(world.extraction) - 2 }}>
           <img src={shipProfileAssetPath(snapshot.shipId)} alt={`Transport de retour · ${shipForId(snapshot.shipId).name}`} draggable={false} /><span>POINT DE RETOUR</span><i />
         </div>; })()}
         {scene.id === world.escape.sceneId && (() => { const point = reserveSceneProjectV2(scene, world.escape); return <div className={styles.escape} style={{ left: point.x, top: point.y }}><i /><span>VOIE D’ÉVASION</span></div>; })()}
         {localPrey.map(prey => {
-          const definition = reservePreyV1(prey.definitionId)!, motion = hybrid.actors[prey.id];
-          const frame = prey.status === "dead" || prey.status === "stunned" ? 5 : prey.cooldown > (definition.species === "alien" ? 30 : 50) ? 3 : prey.status === "active" ? 1 + Math.floor(snapshot.tick / 5) % 2 : 0;
+          const definition = reservePreyV1(prey.definitionId)!, motion = hybrid.actors[prey.id], contact = contactById.get(prey.id)!;
+          const frame = prey.status === "dead" || prey.status === "stunned" ? 5 : contact.windup || prey.cooldown > (definition.species === "alien" ? 30 : 50) ? 3 : prey.status === "active" && (actorSpeeds[prey.id] ?? 0) > 1 ? 1 + Math.floor(snapshot.tick / 5) % 2 : 0;
           const hit = hybrid.lastAttack?.targetId === prey.id && snapshot.tick - hybrid.lastAttack.tick < 5;
-          return <div key={prey.id} className={`${styles.actor} ${styles.prey}`} style={actorStyle(prey)} data-prey-id={prey.id} data-prey-status={prey.status} data-prey-scene={motion.sceneId} data-actor-elevation={Math.round(motion.z)}>
+          return <div key={prey.id} className={`${styles.actor} ${styles.prey} ${contact.visibility === "outline" ? styles.outlineContact : ""}`} style={{ ...actorStyle(prey), ...(contact.visibility === "outline" ? { zIndex: 5100 } : {}) }} data-prey-id={prey.id} data-prey-status={prey.status} data-prey-scene={motion.sceneId} data-enemy-intent={contact.intent} data-contact-visibility={contact.visibility} data-enemy-windup={contact.windup?.kind ?? "none"} data-actor-elevation={Math.round(motion.z)}>
             <i className={styles.shadow} style={{ opacity: 1 - clamp(motion.z / 700, 0, .8) }} />
             <div className={styles.actorArt} style={{ bottom: motion.z, opacity: prey.status === "dead" ? .45 : 1, filter: hit ? "brightness(1.7)" : undefined }}>
               <FieldArt art={definition.art} frame={props.reducedMotion && prey.status === "active" ? 0 : frame} facing={prey.facing} width={definition.species === "human" ? 145 : 168} />
               <DropDevice transport={prey.transport} visible={prey.status === "descending"} />
               {prey.status === "captured" && <div className={styles.stasisCage}><span>STASE</span></div>}
               {hit && <span className={styles.impact} data-reserve-impact={hybrid.lastAttack?.kind} />}
+              {prey.id === selectedPrey?.id && <svg className={styles.targetBracket} viewBox="0 0 170 150" aria-hidden="true" data-target-can-hit={attackReadout.canHit}><path d="M4 35V5H35M135 5h31v30M166 115v30h-31M35 145H4v-30" /></svg>}
+              {contact.windup && <span className={styles.windupLabel}>{ENEMY_ATTACK[contact.windup.kind]}<i style={{ width: `${clamp((snapshot.tick - contact.windup.startedTick) / Math.max(1, contact.windup.resolveTick - contact.windup.startedTick), 0, 1) * 100}%` }} /></span>}
             </div>
-            <span className={styles.actorName} style={labels[prey.id]} data-actor-label={prey.id}>{reservePreyLabelV1(prey.definitionId, prey.id)}{prey.status === "stunned" ? " · IMMOBILISÉ" : ""}</span>
-            {prey.status === "active" && <div className={styles.actorMeter} style={{ top: 5 - motion.z }}><i style={{ width: `${prey.hp / definition.maxHealth * 100}%` }} /></div>}
-            {prey.captureTicks > 0 && prey.status !== "captured" && <div className={styles.captureMeter} style={{ top: -125 - motion.z }}><i style={{ width: `${prey.captureTicks / 45 * 100}%` }} /></div>}
+            <span className={styles.actorName} style={labels[prey.id]} data-actor-label={prey.id}>{contact.visibility === "outline" ? "Signature partielle" : reservePreyLabelV1(prey.definitionId, prey.id)}{prey.status === "stunned" ? " · IMMOBILISÉ" : ""}</span>
+            {prey.status === "active" && contact.visibility === "visible" && <div className={styles.actorMeter} style={{ top: 5 - motion.z }}><i style={{ width: `${prey.hp / definition.maxHealth * 100}%` }} /></div>}
+            {prey.stun > 0 && prey.status === "active" && contact.visibility === "visible" && <div className={styles.stunMeter} style={{ top: 10 - motion.z }} data-prey-stun={prey.stun}><i style={{ width: `${prey.stun}%` }} /></div>}
+            {prey.captureTicks > 0 && prey.status !== "captured" && <div className={styles.captureMeter} style={{ top: -125 - motion.z }} data-capture-progress={prey.captureTicks}><i style={{ width: `${prey.captureTicks / 45 * 100}%` }} /></div>}
           </div>;
         })}
         {localSupports.map(actor => {
@@ -487,7 +571,7 @@ export default function ReserveHuntFieldV2(props: ReserveHuntFieldPropsV2) {
             </div><span className={styles.actorName} style={labels[actor.id]} data-actor-label={actor.id}>{actor.name}{actor.status === "down" ? " · À SECOURIR" : ""}</span>
           </div>;
         })}
-        <div className={`${styles.actor} ${styles.player}`} style={{ ...actorStyle(player), opacity: player.cloak ? .32 : 1 }} data-reserve-hunter data-mounted={player.mounted} data-actor-elevation={Math.round(hybrid.player.z)}>
+        <div className={`${styles.actor} ${styles.player}`} style={{ ...actorStyle(player), opacity: snapshot.phase === "extraction" ? 0 : player.cloak ? .32 : 1 }} data-reserve-hunter data-mounted={player.mounted} data-actor-elevation={Math.round(hybrid.player.z)}>
           <i className={styles.playerRing} /><i className={styles.shadow} style={{ opacity: 1 - clamp(hybrid.player.z / 700, 0, .8) }} />
           {scanning && <i className={styles.scanRing} style={{ width: props.reducedMotion ? 360 : 160 + ((snapshot.tick % 45) / 45) * 340, height: props.reducedMotion ? 140 : 65 + ((snapshot.tick % 45) / 45) * 130 }} />}
           <div className={styles.actorArt} style={{ bottom: hybrid.player.z + (player.mounted ? 26 : 0), filter: hybrid.dodgeUntil > snapshot.tick ? "drop-shadow(-12px 0 2px #c6d6ad66)" : undefined }}>
@@ -500,6 +584,27 @@ export default function ReserveHuntFieldV2(props: ReserveHuntFieldPropsV2) {
             {recentAttack && !projectileTarget && <i className={styles.attackArc} style={{ transform: `scaleX(${player.facing})` }} data-reserve-attack={recentAttack.kind} />}
           </div><span className={styles.actorName} style={labels.player} data-actor-label="player">{props.save.profile.hunterName}</span>
         </div>
+        <svg className={styles.enemyTelegraphs} width={bounds.width} height={bounds.height} viewBox={`0 0 ${bounds.width} ${bounds.height}`} aria-hidden="true">
+          {contacts.filter(contact => contact.windup?.target.sceneId === scene.id).map(contact => {
+            const prey = localPrey.find(candidate => candidate.id === contact.id)!, attack = contact.windup!;
+            const from = reserveSceneProjectV2(scene, prey, hybrid.actors[prey.id].z + 70), target = reserveSceneProjectV2(scene, attack.target);
+            const aim = reserveSceneProjectV2(scene, attack.target, attack.target.z + 60), progress = clamp((snapshot.tick - attack.startedTick) / Math.max(1, attack.resolveTick - attack.startedTick), 0, 1);
+            return <g key={contact.id} data-enemy-telegraph={attack.kind} data-telegraph-prey={contact.id} opacity={props.reducedMotion ? .8 : .55 + progress * .35}>
+              <path d={`M${from.x} ${from.y}L${aim.x} ${aim.y}`} stroke="#dfb46f" strokeWidth="1.5" strokeDasharray="7 8" />
+              <ellipse cx={target.x} cy={target.y} rx="30" ry="13" stroke="#e7b46b" strokeWidth="2" fill="#db9b391a" />
+              <path d={`M${target.x - 12} ${target.y - 7}l24 14m0-14-24 14`} stroke="#efc58a" strokeWidth="2" />
+            </g>;
+          })}
+          {feedback.filter(event => snapshot.tick - event.tick < 7).map(event => {
+            const target = reserveSceneProjectV2(scene, event.target, event.target.z + 64), origin = contactById.has(event.preyId) ? localPrey.find(prey => prey.id === event.preyId) : undefined;
+            const from = origin ? reserveSceneProjectV2(scene, origin, hybrid.actors[origin.id].z + 70) : null;
+            return <g key={event.id} data-enemy-impact={event.kind} data-hit-player={event.hitPlayer} opacity={props.reducedMotion ? .7 : 1 - (snapshot.tick - event.tick) / 8}>
+              {from && ["shot", "burst", "net"].includes(event.kind) && <path d={`M${from.x} ${from.y}L${target.x} ${target.y}`} stroke="#f5cb92" strokeWidth={event.kind === "burst" ? 3 : 2} />}
+              <circle cx={target.x} cy={target.y} r={event.hitPlayer ? 17 : 10} fill="none" stroke={event.hitPlayer ? "#f4af7b" : "#d8c99e"} strokeWidth="3" />
+              <path d={`M${target.x - 9} ${target.y}h18m-9-9v18`} stroke="#f4d0a6" strokeWidth="2" />
+            </g>;
+          })}
+        </svg>
         {projectileTarget && shotTo && <svg className={styles.combatFx} width={bounds.width} height={bounds.height} viewBox={`0 0 ${bounds.width} ${bounds.height}`} aria-hidden="true" data-reserve-projectile={rangedKind}>
           <path d={`M${shotFrom.x} ${shotFrom.y}L${shotTo.x} ${shotTo.y}`} fill="none" stroke={rangedKind === "net" ? "#b4d8c6" : rangedKind === "plasma" ? "#9de9fa" : "#d8d6b7"} strokeWidth={rangedKind === "plasma" ? 4 : 1.5} strokeOpacity=".72" />
           {rangedKind === "net" ? <g transform={`translate(${shotTo.x},${shotTo.y})`} stroke="#bee1d0" strokeWidth="1" fill="none"><path d="M-30-30H30V30H-30ZM-30-15H30M-30 0H30M-30 15H30M-15-30V30M0-30V30M15-30V30" /><path d="m-30-30 60 60m0-60-60 60" strokeOpacity=".5" /></g>
@@ -508,34 +613,58 @@ export default function ReserveHuntFieldV2(props: ReserveHuntFieldPropsV2) {
         </svg>}
       </div>
       <div className={styles.atmosphere} aria-hidden="true" />
-      <div className={styles.topHud}><span className={styles.mode}>{MODE[scene.mode]}</span><span>{captured} / {snapshot.prey.length} EN STASE</span><span className={escapeRemaining < 3600 ? styles.urgent : ""}>{escapeRemaining > 0 ? `ÉVASION · ${timeLabel(escapeRemaining)}` : "ÉVASION POSSIBLE"}</span></div>
+      <div className={styles.topHud}><span className={styles.mode}>{MODE[scene.mode]}</span><span>{captured} / {snapshot.prey.length} EN STASE</span>
+        <span className={escapeRemaining < 3600 && !allResolved ? styles.urgent : ""}>{snapshot.phase === "extraction" ? "À BORD · RAPPEL" : allResolved ? "RETOUR AU VAISSEAU" : escapeRemaining > 0 ? `ÉVASION · ${timeLabel(escapeRemaining)}` : "ÉVASION POSSIBLE"}</span>
+        {player.cloak && <span>CAMOUFLAGE ACTIF</span>}</div>
       <RouteMap world={world} scene={scene} visited={hybrid.visitedSceneIds} />
-      <div className={styles.tacticalReadout}><span>{scene.landmark}</span><small>{snapshot.supports.length ? `GROUPE · ${ORDER[hybrid.order]}` : "CHASSE EN SOLITAIRE"}</small>
-        {snapshot.supports.some(actor => actor.status === "active" && hybrid.actors[actor.id]?.sceneId !== scene.id) && <small>{hybrid.order === "hold" && snapshot.phase !== "extraction" ? "Des alliés gardent leur position dans un autre secteur" : "Des alliés suivent les liaisons du territoire"}</small>}
-        {snapshot.draft.preyArmament === "disarmed" && snapshot.prey.some(prey => reservePreyV1(prey.definitionId)!.species !== "alien") && <small>ARMEMENT DES CAPTIFS NEUTRALISÉ</small>}
+      {selectedPrey && snapshot.phase === "hunt" && <div className={styles.targetHud} data-reserve-target={selectedPrey.id} data-target-reason={attackReadout.reason}
+        data-target-can-hit={attackReadout.canHit} data-target-visibility={selectedContact?.visibility} aria-label="Contact de chasse">
+        <div className={styles.targetIdentity}><span>{selectedContact?.visibility === "outline" ? "SIGNATURE PARTIELLE" : attackIntent === "stun" ? "NEUTRALISATION" : "ATTAQUE LÉTALE"}{selectedContact?.visibility === "visible" ? ` · ${ENEMY_INTENT[selectedContact.intent]}` : ""}</span><strong>{selectedContact?.visibility === "outline" ? "Contact masqué" : reservePreyLabelV1(selectedPrey.definitionId, selectedPrey.id)}</strong>
+          <small>{selectedPrey.status === "stunned" ? "Immobilisé · approche pour la stase" : selectedContact?.windup ? ENEMY_ATTACK[selectedContact.windup.kind] : attackReadoutLabel(attackReadout)}</small></div>
+        {selectedContact?.visibility === "visible" && <div className={styles.targetBars}><label>Vitalité<meter min={0} max={reservePreyV1(selectedPrey.definitionId)!.maxHealth} value={selectedPrey.hp} aria-label="Vitalité du contact" /></label>
+          <label>Neutralisation<progress value={selectedPrey.stun} max={100} aria-label="Progression de neutralisation" data-target-stun={selectedPrey.stun} /></label></div>}
+        {selectedPrey.status === "stunned" && <div className={styles.targetCapture}><span>{selectedPrey.captureTicks > 0 ? "Caisson en fermeture" : `Reprise possible dans ${Math.max(0, Math.ceil((selectedPrey.stunnedUntil - snapshot.tick) / 30))} s`}</span>
+          <progress value={selectedPrey.captureTicks} max={45} aria-label="Fermeture du caisson" data-capture-progress={selectedPrey.captureTicks} /></div>}
+      </div>}
+      <div className={styles.tacticalReadout} data-hud-contact={!!selectedPrey} data-readout-quiet={snapshot.tick - Math.max(player.landTick, hybrid.transition?.tick ?? 0) > 180}><span>{scene.landmark}</span>
+        <small>{snapshot.supports.length ? `GROUPE · ${ORDER[hybrid.order]}` : "CHASSE EN SOLITAIRE"}</small>
+        {snapshot.supports.some(actor => actor.status === "active" && hybrid.actors[actor.id]?.sceneId !== scene.id) && <small>{hybrid.order === "hold" && snapshot.phase !== "extraction" ? "Position tenue dans un autre secteur" : "Alliés en route par le territoire"}</small>}
+        {snapshot.supports.some(actor => actor.status === "down") && <strong className={styles.groupWarning}>{snapshot.supports.filter(actor => actor.status === "down").map(actor => actor.name).join(" · ")} à terre</strong>}
         {hybrid.combo > 1 && snapshot.tick < hybrid.comboUntil && <b>ENCHAÎNEMENT ×{hybrid.combo}</b>}
       </div>
-      {showCompass && suggestedPortal && suggestedScreen && <div className={styles.compass} style={{ left: clamp(suggestedScreen.x, 70, viewport.width - 70), top: clamp(suggestedScreen.y, 135, viewport.height - 65) }} aria-label={`Accès hors champ : ${suggestedPortal.label}`}>
-        <i style={{ transform: `rotate(${Math.atan2(suggestedScreen.y - viewport.height * .5, suggestedScreen.x - viewport.width * .5)}rad)` }}>➜</i><span>{suggestedPortal.label}</span>
+      {showCompass && suggestedLabel && suggestedScreen && <div className={styles.compass} style={{ left: clamp(suggestedScreen.x, 70, viewport.width - 70), top: clamp(suggestedScreen.y, 135, viewport.height - 65) }} aria-label={`Accès hors champ : ${suggestedLabel}`} data-reserve-waypoint={returnCap ? "return" : suggestedPortal?.id}>
+        <i style={{ transform: `rotate(${Math.atan2(suggestedScreen.y - viewport.height * .5, suggestedScreen.x - viewport.width * .5)}rad)` }}>➜</i><span>{suggestedLabel}</span>
       </div>}
-      <div className={styles.hint}>{hint}</div>
-      {transition && <div className={styles.transition} aria-live="polite" style={{ opacity: props.reducedMotion ? .95 : clamp(1 - transitionAge / RESERVE_HYBRID_PHYSICS_V2.transitionTicks, 0, 1) }}><small>{MODE[scene.mode]}</small><strong>{scene.name}</strong></div>}
-      {(paused || props.externallyPaused || assetError || failure) && !done(snapshot) && <div className={styles.pause} role="group" aria-label="Pause de chasse">
-        <span className={styles.eyebrow}>MANIFESTE ET POSITIONS CONSERVÉS</span><h3>{failure ? "Confirmation requise" : assetError ? "Territoire en attente" : "Chasse en pause"}</h3>
-        <p>{failure || assetError || "Le temps et les déplacements sont arrêtés. Les passages relient les secteurs d’une même chasse."}</p>
-        <div><button ref={firstButton} type="button" disabled={!!props.externallyPaused || !assetsReady || !!assetError} onClick={resume}>{failure ? "Réessayer et reprendre" : assetsReady ? "Reprendre la chasse" : "Chargement du territoire…"}</button>
-          {!!assetError && <button type="button" onClick={() => { setAssetsReady(false); setAssetError(""); setAssetAttempt(value => value + 1); }}>Recharger les visuels</button>}
-          {props.onSettings && <button type="button" onClick={() => { if (flush()) props.onSettings?.(); }}>Commandes et réglages</button>}
-          <button type="button" onClick={exit} disabled={!!props.externallyPaused}>Sauvegarder et quitter</button></div>
-        <small>Stick ou directions · Saut · Interagir aux entrées · Esquive pour se dégager</small>
-      </div>}
+      <div className={styles.hint} data-context-action={nearStunned ? "capture" : nearReturn ? "extract" : nearPortal ? "portal" : "hunt"}>
+        {(nearStunned || nearReturn || nearPortal) && <kbd>{controlActionShortcut(ACTIONS.interact, props.save.settings.controlBindings)}</kbd>}<span>{hint}</span>
+      </div>
+      {transition && <div className={styles.transition} aria-live="polite" style={{ opacity: props.reducedMotion ? 1 : clamp((54 - transitionAge) / 15, 0, 1) }}><small>{MODE[scene.mode]}</small><strong>{scene.name}</strong></div>}
     </div>
-    <div className={styles.events} role="status" aria-live="polite"><span>{failure || snapshot.lastEvent}</span><time>{timeLabel(snapshot.tick)}</time></div>
-    <div className={styles.controls} aria-label="Commandes tactiles de chasse">
+    <div className={styles.events} role="status" aria-live="polite"><span>{failure || snapshot.lastEvent}</span><time aria-hidden="true">{timeLabel(snapshot.tick)}</time></div>
+    <div className={styles.controls} aria-label="Commandes tactiles de chasse" inert={paused || !!props.externallyPaused}>
       <div className={styles.dpad}>{control("up", "↑", styles.up)}{control("left", "←", styles.left)}{control("down", "↓", styles.down)}{control("right", "→", styles.right)}</div>
       <div className={styles.primaryControls}>{control("stun", "Neutraliser")}{control("lethal", "Attaquer")}{control("jump", "Sauter")}{control("dodge", "Esquiver")}{control("interact", nearPortal && !nearStunned && !nearReturn ? "Entrer" : "Interagir")}</div>
       <div className={styles.utilityControls}>{control("scan", "Scanner")}{control("cloak", "Camouflage")}{control("mount", player.mounted ? "Descendre" : "Monter")}{control("order", "Ordre")}</div>
     </div>
+    {(paused || props.externallyPaused || assetError || failure) && !done(snapshot) && <div className={styles.pause}>
+      <div ref={pauseRef} className={styles.pausePanel} role="dialog" aria-modal="true" aria-label="Pause de chasse" tabIndex={-1} onKeyDown={trapPauseFocus} data-reserve-pause-tab={pauseTab}>
+        <div className={styles.pauseHeader}><div><span className={styles.eyebrow}>POSITIONS ET MANIFESTE CONSERVÉS</span><h3>{failure ? "Sauvegarde en attente" : assetError ? "Territoire en attente" : "Chasse en pause"}</h3></div><span className={styles.pauseClock}>{timeLabel(snapshot.tick)}</span></div>
+        <div className={styles.pauseTabs} role="tablist" aria-label="Dossier de terrain" onKeyDown={navigatePauseTabs}><button id="reserve-pause-hunt" type="button" role="tab" tabIndex={pauseTab === "hunt" ? 0 : -1} aria-controls="reserve-pause-content" aria-selected={pauseTab === "hunt"} onClick={() => setPauseTab("hunt")} data-pause-tab="hunt">Chasse</button><button id="reserve-pause-map" type="button" role="tab" tabIndex={pauseTab === "map" ? 0 : -1} aria-controls="reserve-pause-content" aria-selected={pauseTab === "map"} onClick={() => setPauseTab("map")} data-pause-tab="map">Territoire</button></div>
+        {(failure || assetError) && <p className={styles.pauseError} role="alert">{failure || assetError}</p>}
+        <div id="reserve-pause-content" className={styles.pauseBody} role="tabpanel" aria-labelledby={pauseTab === "map" ? "reserve-pause-map" : "reserve-pause-hunt"}>
+          {pauseTab === "map" ? <ReserveHuntTacticalMapV2 field={snapshot} world={world} destinationSceneId={destinationSceneId} onDestination={setDestinationSceneId} /> : <>
+            <div className={styles.pauseBrief} style={{ backgroundImage: `linear-gradient(90deg,#08160ff2,#08160f88),url("${scene.background}")` }}><span>{world.name.toUpperCase()}</span><h4>{scene.name}</h4><p>{scene.landmark}</p><small>{MODE[scene.mode]}</small></div>
+            <div className={styles.pauseObjective}><div><span>{snapshot.phase === "extraction" ? "À BORD" : allResolved ? "RETOUR" : "OBJECTIF DE CHASSE"}</span><h4>{snapshot.phase === "extraction" ? "Rappeler le groupe" : allResolved ? "Rejoindre le vaisseau" : "Traquer les proies du manifeste"}</h4><p>{snapshot.phase === "extraction" ? "Tu es protégé à bord. Les alliés restent sur le terrain jusqu’à leur arrivée au point de retour." : allResolved ? "Les rencontres du manifeste sont résolues. Le retour confirme les prises et l’état du groupe." : "Observe les pistes, neutralise une proie puis maintiens Interagir près d’elle pour fermer le caisson."}</p></div><strong>{captured}<small>EN STASE / {snapshot.prey.length}</small></strong></div>
+            <div className={styles.pauseGuide}><p><b>{controlActionShortcut(ACTIONS.stun, props.save.settings.controlBindings)}</b> Neutraliser · la jauge claire montre la perte de résistance.</p><p><b>{controlActionShortcut(ACTIONS.interact, props.save.settings.controlBindings)}</b> Capturer, extraire ou franchir une entrée selon ta position.</p><p><b>{controlActionShortcut(ACTIONS.dodge, props.save.settings.controlBindings)}</b> Esquiver · déplace-toi hors de la ligne d’une attaque annoncée.</p></div>
+            {snapshot.supports.length > 0 && <p className={styles.pauseSquad}>Groupe · {ORDER[hybrid.order]}<span>{snapshot.supports.map(actor => `${actor.name}${actor.status === "extracted" ? " · à bord" : actor.status === "down" ? " · à terre" : ""}`).join(" / ")}</span></p>}
+          </>}
+        </div>
+        <div className={styles.pauseActions}><button ref={firstButton} type="button" disabled={!!props.externallyPaused || !assetsReady || !!assetError} onClick={resume}>{failure ? "Réessayer et reprendre" : assetsReady ? "Reprendre la chasse" : "Chargement du territoire…"}</button>
+          {!!assetError && <button type="button" onClick={() => { setAssetsReady(false); setAssetError(""); setAssetAttempt(value => value + 1); }}>Recharger les visuels</button>}
+          {props.onSettings && <button type="button" onClick={() => { if (flush()) props.onSettings?.(); }}>Commandes et réglages</button>}
+          <button type="button" onClick={exit} disabled={!!props.externallyPaused}>Sauvegarder et quitter</button></div>
+      </div>
+    </div>}
     {done(snapshot) && <p className={styles.terminal}>Le territoire est clos. Le bilan conserve les captures, les pertes et l’état du groupe avant la prochaine sortie.</p>}
   </section>;
 }

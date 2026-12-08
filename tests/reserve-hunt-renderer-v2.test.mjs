@@ -7,13 +7,14 @@ const { defaultSave } = source.load('app/game/save.ts');
 const { createReserveHuntV1 } = source.load('app/game/systems/reserveHuntV1.ts');
 const { createReserveHuntFieldV1 } = source.load('app/game/systems/reserveHuntSimulationV1.ts');
 const { upgradeReserveHuntFieldV2 } = source.load('app/game/systems/reserveHuntSimulationV2.ts');
+const { enableReserveHuntTacticsV1 } = source.load('app/game/systems/reserveHuntTacticsV1.ts');
 const { RESERVE_HUNT_WORLDS_V2, reserveSceneProjectV2 } = source.load('app/game/systems/reserveHuntWorldsV2.ts');
 const FIELD = 'app/game/ReserveHuntFieldV2.tsx';
 const OWNER = '2026-12-08T14:00:00.000Z';
 
 /** Render-only fixtures never enter campaign storage. The production actor and
  * world factories run; CSS class names are the only SSR substitution. */
-function fixture(worldId = 'vharuun', mode = 'isometric', equipment = 'standard') {
+function fixture(worldId = 'vharuun', mode = 'isometric', equipment = 'standard', tactics = false) {
   const save = defaultSave(OWNER);
   save.profile.hunterName = 'Darknigthmare';
   save.loadout = { armorId: 'hunter', weaponIds: ['wristblades', 'plasma-caster'], gearIds: ['netgun', 'motion-sensor'] };
@@ -22,7 +23,8 @@ function fixture(worldId = 'vharuun', mode = 'isometric', equipment = 'standard'
   const base = createReserveHuntFieldV1({ runId: `reserve:${OWNER}:1`, shipId: 'game-preserve-ship', draft,
     loadout: save.loadout, paidCost: 52, launchRevision: 1,
     prey: [{ id: 'stasis:1:sere-voss', definitionId: 'sere-voss', source: 'stasis' }], supports: [] });
-  const active = upgradeReserveHuntFieldV2(base), world = RESERVE_HUNT_WORLDS_V2.find(item => item.id === worldId);
+  const upgraded = upgradeReserveHuntFieldV2(base);
+  const active = tactics ? enableReserveHuntTacticsV1(upgraded) : upgraded, world = RESERVE_HUNT_WORLDS_V2.find(item => item.id === worldId);
   const scene = world.scenes.find(item => item.mode === mode);
   active.phase = 'hunt'; active.tick = 240;
   Object.assign(active.player, scene.spawn); Object.assign(active.hybrid.player, { sceneId: scene.id, z: 0, vz: 0, grounded: true });
@@ -140,4 +142,103 @@ test('un impact à distance relie les acteurs projetés et respecte l’arme du 
     assert(html.includes(`data-reserve-projectile="${kind}"`));
     assert(!html.includes('class="attackArc"'), 'Un impact distant n’est pas montré comme un coup de lame au contact.');
   }
+});
+
+test('un contact tactique non perçu ne révèle ni acteur, ni trace brute, ni origine de tir', () => {
+  const { save, active, scene, prey } = fixture('vharuun', 'side', 'standard', true);
+  prey.x = active.player.x + 900;
+  active.hybrid.tracks.push({ actorId: prey.id, sceneId: scene.id, tick: active.tick, x: active.player.x + 25, y: active.player.y, facing: 1 });
+  active.hybrid.tactics.feedback.push({ id: 'hidden-miss', preyId: prey.id, kind: 'shot', sceneId: scene.id, tick: active.tick,
+    target: { x: active.player.x, y: active.player.y, z: 0 }, hitPlayer: false });
+  let html = render(save);
+  assert(!html.includes(`data-prey-id="${prey.id}"`));
+  assert(!html.includes(`data-reserve-target="${prey.id}"`));
+  assert(!html.includes(`data-reserve-track="${prey.id}"`), 'Une trace dans le moteur reste inconnue jusqu’à son observation.');
+  assert(!html.includes('data-enemy-impact="shot"'), 'Un tir manqué non perçu ne renseigne pas sa position.');
+  active.hybrid.tactics.feedback[0].hitPlayer = true;
+  html = render(freeze(save));
+  const effects = html.match(/<svg class="enemyTelegraphs"[\s\S]*?<\/svg>/)?.[0] ?? '';
+  assert(effects.includes('data-enemy-impact="shot"'), 'Le joueur voit son propre impact subi.');
+  assert(!/<path d="M[^"]*L/.test(effects), 'L’impact connu ne trace pas un rayon jusqu’au tireur caché.');
+});
+
+test('un scanner fournit une silhouette derrière le couvert sans inventer une ligne de tir ou des jauges', () => {
+  const { save, active, prey } = fixture('vharuun', 'isometric', 'standard', true);
+  Object.assign(active.player, { x: 450, y: 360, facing: 1 });
+  Object.assign(active.hybrid.player, { aimX: 1, aimY: 0 });
+  Object.assign(prey, { x: 650, y: 360, stun: 42 });
+  active.hybrid.scanUntil = active.tick + 60;
+  const html = render(freeze(save));
+  assert(html.includes(`data-prey-id="${prey.id}"`));
+  assert.match(html, /data-contact-visibility="outline"/);
+  assert.match(html, /data-target-reason="blocked" data-target-can-hit="false"/);
+  assert.match(html, /Un obstacle coupe la ligne/);
+  assert(!html.includes('data-target-stun='));
+  assert(!html.includes('aria-label="Vitalité du contact"'));
+  assert.match(html, /Contact masqué/);
+});
+
+test('le ciblage explique la profondeur et distingue la neutralisation de la vitalité et du caisson', () => {
+  const { save, active, prey } = fixture('vharuun', 'belt', 'standard', true);
+  Object.assign(active.player, { x: 200, y: 100, facing: 1 });
+  Object.assign(prey, { x: 300, y: 200, stun: 42 });
+  let html = render(save);
+  assert.match(html, /data-target-reason="depth" data-target-can-hit="false"/);
+  assert.match(html, /Rejoins sa ligne de combat/);
+  assert.match(html, /aria-label="Progression de neutralisation" data-target-stun="42"/);
+  assert(html.includes(`value="${prey.hp}" aria-label="Vitalité du contact"`));
+  assert(!html.includes('data-capture-progress='));
+  Object.assign(prey, { x: 250, y: 100, status: 'stunned', stun: 100, stunnedUntil: active.tick + 90, captureTicks: 22 });
+  html = render(freeze(save));
+  assert.match(html, /data-context-action="capture"/);
+  assert.match(html, /Caisson en fermeture/);
+  assert.match(html, /aria-label="Fermeture du caisson" data-capture-progress="22"/);
+});
+
+test('une attaque annoncée possède sa ligne verrouillée et reste visible en mouvements réduits', () => {
+  const { save, active, scene, prey } = fixture('vharuun', 'side', 'standard', true);
+  const brain = active.hybrid.tactics.prey[prey.id];
+  brain.intent = 'windup';
+  brain.attack = { kind: 'burst', startedTick: active.tick - 10, resolveTick: active.tick + 11, finishTick: active.tick + 59,
+    target: { x: active.player.x, y: active.player.y, z: 0, sceneId: scene.id }, targetId: 'player' };
+  const html = render(freeze(save), { reducedMotion: true });
+  assert.match(html, /data-enemy-intent="windup"/);
+  assert.match(html, /data-enemy-windup="burst"/);
+  assert.match(html, /data-enemy-telegraph="burst"/);
+  assert.match(html, /Rafale imminente/);
+  assert.match(html, /data-reduced-motion="true"/);
+});
+
+test('la carte nomme les sept secteurs sans déplacer ou révéler les proies, et respecte le gabarit de monture', () => {
+  const { save, active, world } = fixture('vharuun', 'isometric', 'standard', true);
+  const before = structuredClone(save), destination = world.scenes.find(scene => scene.mode === 'side');
+  const renderMap = () => source.render('app/game/ReserveHuntTacticalMapV2.tsx', { field: active, world, destinationSceneId: destination.id,
+    onDestination() { assert.fail('Le rendu de la carte ne choisit pas de destination.'); } });
+  let html = renderMap();
+  assert.equal((html.match(/data-map-cap=/g) ?? []).length, 7);
+  for (const scene of world.scenes) {
+    assert(html.includes(`data-map-scene="${scene.id}"`));
+    assert(html.includes(`<strong>${scene.name}</strong>`));
+  }
+  assert(html.includes(`data-map-destination="${destination.id}"`));
+  assert.match(html, /data-reserve-route-status="route"/);
+  assert(!html.includes('data-prey-') && !html.includes('data-reserve-target'));
+  assert.deepEqual(save, before);
+  active.player.mounted = true;
+  html = renderMap();
+  assert.match(html, /data-reserve-route-status="unreachable-mounted"/);
+  assert.match(html, /Descends de ta monture/);
+});
+
+test('le retour automatique et le rappel à bord sont visibles lorsque toutes les rencontres sont résolues', () => {
+  const { save, active, prey } = fixture('vharuun', 'isometric', 'standard', true);
+  prey.status = 'captured';
+  let html = render(save);
+  assert.match(html, /data-return-cap="true"/);
+  assert.match(html, /RETOUR AU VAISSEAU/);
+  active.phase = 'extraction';
+  html = render(freeze(save));
+  assert.match(html, /À BORD · RAPPEL DU GROUPE/);
+  assert.match(html, /opacity:0" data-reserve-hunter/);
+  assert.match(html, /Les alliés restent sur le terrain jusqu’à leur arrivée au point de retour/);
 });

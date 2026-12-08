@@ -1,0 +1,269 @@
+name: Reserve hunts — tactics, persistence and browser recipe
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'app/game/save.ts'
+      - 'app/game/types.ts'
+      - 'app/game/GameClient.tsx'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'app/game/ReserveHunt*.tsx'
+      - 'app/game/ReserveHunt*.module.css'
+      - 'app/game/systems/reserveHunt*.ts'
+      - 'tests/reserve-hunt-*.test.mjs'
+      - 'tests/game-reserve-v66.test.mjs'
+      - 'tests/clan-war-gauntlets-v133.test.mjs'
+      - 'tests/gauntlet-mission-v141.test.mjs'
+      - 'tests/browser/reserve-hunt-v2.fixture.tsx'
+      - 'tests/helpers/reserve-hunt-driver-v2.mjs'
+      - 'tests/helpers/homeworld-scene-ssr-v78.mjs'
+      - 'tests/helpers/ship-receipt-v161.mjs'
+      - 'scripts/qa-reserve-hybrid-browser.mjs'
+      - '.github/workflows/reserve-hunt-tactics.yml'
+  pull_request:
+    paths:
+      - 'app/game/save.ts'
+      - 'app/game/types.ts'
+      - 'app/game/GameClient.tsx'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'app/game/ReserveHunt*.tsx'
+      - 'app/game/ReserveHunt*.module.css'
+      - 'app/game/systems/reserveHunt*.ts'
+      - 'tests/reserve-hunt-*.test.mjs'
+      - 'tests/game-reserve-v66.test.mjs'
+      - 'tests/clan-war-gauntlets-v133.test.mjs'
+      - 'tests/gauntlet-mission-v141.test.mjs'
+      - 'tests/browser/reserve-hunt-v2.fixture.tsx'
+      - 'tests/helpers/reserve-hunt-driver-v2.mjs'
+      - 'tests/helpers/homeworld-scene-ssr-v78.mjs'
+      - 'tests/helpers/ship-receipt-v161.mjs'
+      - 'scripts/qa-reserve-hybrid-browser.mjs'
+      - '.github/workflows/reserve-hunt-tactics.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+defaults:
+  run:
+    shell: bash
+concurrency:
+  group: reserve-hunt-tactics-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  typecheck:
+    name: Full repository TypeScript graph
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Checkout the complete source graph and selected runtime assets
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /package.json
+            /package-lock.json
+            /app/
+            /content/the-pit/les-masques-brises/
+            /scripts/
+            /tests/
+            /types/
+            /desktop/
+            /db/
+            /drizzle/
+            /worker/
+            /drizzle.config.ts
+            /next-env.d.ts
+            /next.config.ts
+            /tsconfig.json
+            /proxy.ts
+            /vite.config.ts
+            /postcss.config.mjs
+            /eslint.config.mjs
+            /.openai/hosting.json
+            /build/sites-vite-plugin.ts
+            /dlc/prey-2022/tools/
+            /dlc/prey-2022/runtime/
+            /dlc/prey-2022/v0.6.0/src/
+            /dlc/prey-2022/v0.6.0/assets/icons/
+            /dlc/prey-2022/v0.6.0/JOUER_PREY_DLC_V0_6.html
+            /public/**/*.json
+      - name: Use Node 22
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Install the locked dependency tree
+        id: dependencies
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Typecheck the existing global project
+        run: |
+          mkdir -p outputs/reserve-hunt-typecheck
+          npm run typecheck -- --pretty false 2>&1 | tee outputs/reserve-hunt-typecheck/typecheck.log
+      - name: Preserve the global typecheck result
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reserve-hunt-global-typecheck
+          path: outputs/reserve-hunt-typecheck/
+          retention-days: 14
+          if-no-files-found: warn
+  reserve-hunt:
+    name: 141 reserve and legacy checks, then the real browser recipe
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - name: Checkout the complete source graph and selected runtime assets
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /package.json
+            /package-lock.json
+            /app/
+            /content/the-pit/les-masques-brises/
+            /scripts/
+            /tests/
+            /types/
+            /desktop/
+            /db/
+            /drizzle/
+            /worker/
+            /drizzle.config.ts
+            /next-env.d.ts
+            /next.config.ts
+            /tsconfig.json
+            /proxy.ts
+            /vite.config.ts
+            /postcss.config.mjs
+            /eslint.config.mjs
+            /.openai/hosting.json
+            /build/sites-vite-plugin.ts
+            /dlc/prey-2022/tools/
+            /dlc/prey-2022/runtime/
+            /dlc/prey-2022/v0.6.0/src/
+            /dlc/prey-2022/v0.6.0/assets/icons/
+            /dlc/prey-2022/v0.6.0/JOUER_PREY_DLC_V0_6.html
+            /public/**/*.json
+            /public/game/sprites/v7/enemies/fauna/
+            /public/game/sprites/v7/enemies/humanoid-badblood/
+            /public/game/assets/v3/actors/yautja/hunter/
+            /public/game/assets/v2/actors/yautja/hunter/
+            /public/game/ships/v14/game-preserve-ship.webp
+            /public/game/props/v4/
+            /public/game/companions/actors-v1/
+            /public/game/backgrounds/jungle-depth-v4.webp
+            /public/game/assets/v2/environments/jungle/layers/far-lake.webp
+            /public/game/backgrounds/desert-depth-v8.png
+            /public/game/backgrounds/ice-depth-v4.webp
+            /public/game/ships/v12/game-preserve-ship.webp
+            /public/game/ships/v14/classic-predator-spaceship.webp
+            /public/game/ships/v12/classic-predator-spaceship.webp
+            /public/game/sprites/v62/heads/classic-head.png
+            /public/game/sprites/v62/masks/jungle.png
+            /public/game/assets/v139/rig-gauntlets/jungle-hunter/
+            /public/game/ship-interior/v21/wall-machinery.webp
+            /public/game/assets/v19/biome-decor/desert/clm/clm-anchor-rope-01-straight.webp
+            /public/game/assets/v19/biome-decor/desert/clm/clm-canyon-rock-face-01-straight.webp
+            /public/game/assets/v19/biome-decor/desert/clm/clm-mine-ladder-01-straight.webp
+            /public/game/assets/v19/biome-decor/desert/cov/cov-buried-cargo-02-broad.webp
+            /public/game/assets/v19/biome-decor/desert/cov/cov-obsidian-glass-fin-01-narrow.webp
+            /public/game/assets/v19/biome-decor/desert/cov/cov-obsidian-glass-fin-02-broad.webp
+            /public/game/assets/v19/biome-decor/desert/plt/plt-eroded-arch-01-low-wide.webp
+            /public/game/assets/v19/biome-decor/desert/plt/plt-mining-gantry-01-low-wide.webp
+            /public/game/assets/v19/biome-decor/desert/plt/plt-sandstone-ledge-01-low-wide.webp
+            /public/game/assets/v19/biome-decor/desert/plt/plt-vitrified-glass-slab-01-low-wide.webp
+            /public/game/assets/v19/biome-decor/ice/clm/clm-crystal-column-01-straight.webp
+            /public/game/assets/v19/biome-decor/ice/clm/clm-ice-wall-04-interrupted.webp
+            /public/game/assets/v19/biome-decor/ice/clm/clm-maintenance-rope-01-straight.webp
+            /public/game/assets/v19/biome-decor/ice/cov/cov-fractured-ice-pillar-01-narrow.webp
+            /public/game/assets/v19/biome-decor/ice/cov/cov-frozen-cargo-stack-02-broad.webp
+            /public/game/assets/v19/biome-decor/ice/cov/cov-overturned-drill-02-broad.webp
+            /public/game/assets/v19/biome-decor/ice/haz/haz-cryo-steam-vent-02-linear.webp
+            /public/game/assets/v19/biome-decor/ice/haz/haz-thin-ice-02-linear.webp
+            /public/game/assets/v19/biome-decor/ice/orn/orn-bone-cache-04-fallen.webp
+            /public/game/assets/v19/biome-decor/ice/orn/orn-emergency-beacon-01-single.webp
+            /public/game/assets/v19/biome-decor/ice/plt/plt-crystal-bridge-01-low-wide.webp
+            /public/game/assets/v19/biome-decor/ice/plt/plt-frozen-wreck-deck-01-low-wide.webp
+            /public/game/assets/v19/biome-decor/ice/plt/plt-glacier-shelf-01-low-wide.webp
+            /public/game/assets/v19/biome-decor/ice/plt/plt-mine-gantry-01-low-wide.webp
+            /public/game/assets/v19/biome-decor/ice/srf/srf-black-ice-02-trail.webp
+            /public/game/assets/v19/biome-decor/ice/srf/srf-frost-shard-trail-02-trail.webp
+            /public/game/assets/v19/biome-decor/ice/srf/srf-snowdrift-track-02-trail.webp
+            /public/game/assets/v19/biome-decor/jungle/clm/clm-buttress-trunk-01-straight.webp
+            /public/game/assets/v19/biome-decor/jungle/clm/clm-hanging-vine-01-straight.webp
+            /public/game/assets/v19/biome-decor/jungle/cov/cov-ruined-idol-01-narrow.webp
+            /public/game/assets/v19/biome-decor/jungle/cov/cov-ruined-idol-04-fallen.webp
+            /public/game/assets/v19/biome-decor/jungle/cov/cov-strangler-root-wall-01-narrow.webp
+            /public/game/assets/v19/biome-decor/jungle/cov/cov-strangler-root-wall-02-broad.webp
+            /public/game/assets/v19/biome-decor/jungle/cov/cov-supply-palisade-02-broad.webp
+            /public/game/assets/v19/biome-decor/jungle/haz/haz-flooded-sinkhole-02-linear.webp
+            /public/game/assets/v19/biome-decor/jungle/orn/orn-lake-reeds-02-pair.webp
+            /public/game/assets/v19/biome-decor/jungle/orn/orn-storm-flower-01-single.webp
+            /public/game/assets/v19/biome-decor/jungle/orn/orn-transponder-debris-04-fallen.webp
+            /public/game/assets/v19/biome-decor/jungle/plt/plt-canopy-crown-01-low-wide.webp
+            /public/game/assets/v19/biome-decor/jungle/plt/plt-expedition-deck-01-low-wide.webp
+            /public/game/assets/v19/biome-decor/jungle/plt/plt-mossy-ruin-slab-01-low-wide.webp
+            /public/game/assets/v19/biome-decor/jungle/plt/plt-root-bridge-01-low-wide.webp
+            /public/game/assets/v19/biome-decor/jungle/srf/srf-crushed-fern-bed-02-trail.webp
+            /public/game/assets/v19/biome-decor/jungle/srf/srf-footprint-mud-02-trail.webp
+            /public/game/assets/v19/biome-decor/jungle/srf/srf-rain-puddle-02-trail.webp
+            /public/game/assets/v19/biome-decor/volcano/srf/srf-obsidian-shard-bed-03-ridge.webp
+            /public/game/homeworld/v75/landscape-ground-materials-native.png
+            /public/game/homeworld/v71/cinder-ground.png
+            /public/game/assets/v2/environments/jungle/foreground/
+            /public/game/sprites/hunter.webp
+      - name: Use Node 22
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Install the locked dependency tree
+        id: dependencies
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Run the thirteen distinct suites (141 checks)
+        timeout-minutes: 15
+        run: |
+          mkdir -p outputs/reserve-hunt-tactics
+          node --experimental-strip-types --test --test-reporter=spec --test-concurrency=1 \
+            tests/reserve-hunt-v1.test.mjs \
+            tests/reserve-hunt-campaign-v1.test.mjs \
+            tests/reserve-hunt-renderer-v1.test.mjs \
+            tests/reserve-hunt-routing-v1.test.mjs \
+            tests/reserve-hunt-worlds-v2.test.mjs \
+            tests/reserve-hunt-simulation-v2.test.mjs \
+            tests/reserve-hunt-campaign-v2.test.mjs \
+            tests/reserve-hunt-renderer-v2.test.mjs \
+            tests/reserve-hunt-tactics-v1.test.mjs \
+            tests/reserve-hunt-tactics-campaign-v1.test.mjs \
+            tests/game-reserve-v66.test.mjs \
+            tests/clan-war-gauntlets-v133.test.mjs \
+            tests/gauntlet-mission-v141.test.mjs \
+            2>&1 | tee outputs/reserve-hunt-tactics/node-tests.log
+      - name: Install the Chromium headless shell pinned by playwright-core
+        id: browser-install
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
+        timeout-minutes: 8
+        # npm ci pins playwright-core; its bundled CLI selects the matching browser
+        # revision. No separate Playwright package or host Chrome is substituted.
+        run: node node_modules/playwright-core/cli.js install --with-deps --only-shell chromium
+      - name: Exercise preparation, physical traversal, capture and tactical encounters
+        if: ${{ !cancelled() && steps.browser-install.outcome == 'success' }}
+        timeout-minutes: 10
+        env:
+          RESERVE_QA_OUTPUT: outputs/reserve-hunt-hybrid-v2
+        run: |
+          mkdir -p outputs/reserve-hunt-tactics
+          node scripts/qa-reserve-hybrid-browser.mjs 2>&1 | tee outputs/reserve-hunt-tactics/browser.log
+      - name: Preserve screenshots, source hashes and reports even on failure
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reserve-hunt-tactics-browser-evidence
+          path: |
+            outputs/reserve-hunt-tactics/
+            outputs/reserve-hunt-hybrid-v2/
+          retention-days: 14
+          if-no-files-found: warn

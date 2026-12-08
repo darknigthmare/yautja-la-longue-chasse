@@ -95,11 +95,12 @@ function Fixture() {
       field.hybrid.sceneId = node.dataset.fieldScene!; field.hybrid.player.sceneId = field.hybrid.sceneId;
       field.hybrid.player.z = Number(node.dataset.fieldZ); field.hybrid.player.grounded = field.hybrid.player.z === 0;
       field.hybrid.player.previousJump = !!previous.jump; field.hybrid.player.previousInteract = !!previous.interact;
-      if (goal === 'capture') {
+      if (goal === 'capture' || goal === 'approach') {
         const target = field.prey.find(prey => !['captured', 'dead', 'escaped'].includes(prey.status));
         if (!target) return {};
         if (field.hybrid.actors[target.id].sceneId !== field.hybrid.sceneId) return pilot.travel(field, field.hybrid.actors[target.id].sceneId);
-        return { ...pilot.toward(field, target), attack: 'stun', capture: true };
+        return goal === 'approach' ? pilot.toward(field, target)
+          : { ...pilot.toward(field, target), attack: 'stun', capture: true };
       }
       if (goal === 'return') {
         const extraction = worlds.reserveHuntWorldV2(field.worldId)!.extraction;

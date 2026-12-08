@@ -29,7 +29,7 @@ type StepId = typeof STEPS[number]["id"];
 type SpeciesFilter = "all" | ReserveSpeciesV1;
 type View = ReturnType<typeof getReserveHuntView>;
 type CrewRow = View["allies"][number] | View["hounds"][number] | View["mounts"][number];
-type ConsoleIntent = { type: "configure"; draft: ReserveHuntDraftV1 } | { type: "buy"; offerId: string } | { type: "launch"; layout: "hybrid-v2" } | { type: "archive" } | { type: "restock" };
+type ConsoleIntent = { type: "configure"; draft: ReserveHuntDraftV1 } | { type: "buy"; offerId: string } | { type: "launch"; layout: "hybrid-v2"; encounterRules: "tactics-v1" } | { type: "archive" } | { type: "restock" };
 const SPECIES_LABELS: Record<ReserveSpeciesV1, string> = { human: "Humain", alien: "Extraterrestre", yautja: "Yautja ennemi" };
 const BIOME_LABELS = { jungle: "Jungle", desert: "Canyons arides", ice: "Monde glaciaire" };
 const EQUIPMENT = [
@@ -155,6 +155,7 @@ export default function ReserveHuntCommandV1({ save, context, onCommand, onClose
   const stage = STEPS.find(candidate => candidate.id === step)!;
   const stageIndex = STEPS.findIndex(candidate => candidate.id === step);
   const active = view.phase !== "planning";
+  const terrainActive = view.phase === "field" && Boolean(save.reserveHuntV1?.active?.hybrid) && Boolean(fieldSlot);
   const locked = Boolean(view.accessReason) && !active;
   const selectedPrey = view.captives.filter(prey => draft.preyIds.includes(prey.id));
   const wild = draft.source === "wild";
@@ -202,8 +203,8 @@ export default function ReserveHuntCommandV1({ save, context, onCommand, onClose
   </>;
 
   return <section ref={root} className={styles.console} inert={blocked} aria-labelledby={titleId} data-reserve-command-v1={view.phase}
-    data-reserve-command-revision={view.state.revision} onKeyDown={handleKey}>
-    {header}
+    data-reserve-command-revision={view.state.revision} data-reserve-terrain-active={terrainActive} onKeyDown={handleKey}>
+    {terrainActive ? <h1 id={titleId} className={styles.srOnly}>Réserve · {world.name}</h1> : header}
     {locked ? <div className={styles.locked}>
       <div className={styles.lockedArt}><Icon kind="lock" /></div><div><p className={styles.eyebrow}>DROIT D’INTENDANCE</p><h2>Une réserve se mérite.</h2>
         <p>{view.accessReason}</p><ul><li>Reconnaissance Elite de la campagne.</li><li>Coordonnées de réserve acquises selon ton parcours.</li><li>Vaisseau personnel disponible pour le déploiement.</li></ul>
@@ -341,6 +342,13 @@ export default function ReserveHuntCommandV1({ save, context, onCommand, onClose
               <section className={styles.reviewBlock}><h3>Équipement</h3><p>{currentEquipment.name}</p><p>Proies : {draft.preyArmament === 'original' ? 'armement opérationnel' : 'armement neutralisé, armes naturelles intactes'}.</p><button type="button" className={styles.reviewEdit} onClick={() => navigate('equipment')}>Modifier l’armement →</button></section>
               <section className={styles.reviewBlock}><h3>Insertion et retour</h3><p>{drop.label} · avance {draft.headStartSeconds} s.</p><p>Retour par les passages jusqu’à la navette d’insertion. Les individus recapturés ne retournent en stase qu’au retour confirmé.</p><button type="button" className={styles.reviewEdit} onClick={() => navigate('insertion')}>Modifier le déploiement →</button></section>
             </div>
+            <section className={styles.reviewBlock} aria-label="Conseils de traque">
+              <h3>Lire la proie avant d’engager</h3>
+              <p>Les tirs et les déplacements peuvent révéler ta position. Romps le contact derrière un couvert et change d’approche pendant que la proie recherche ta dernière position connue.</p>
+              {plannedPrey.some(prey => prey.species === 'human') && <p>{draft.preyArmament === 'original' ? 'Humains armés : surveille leurs lignes de tir et profite de leur préparation pour changer de profondeur ou rejoindre un couvert.' : 'Humains désarmés : ils cherchent à s’éloigner du danger. Anticipe leur trajet et conserve une possibilité de capture.'}</p>}
+              {plannedPrey.some(prey => prey.species === 'alien') && <p>Créatures : leurs armes naturelles restent actives. Une attaque préparée ouvre une occasion d’esquive ; la récupération permet de les neutraliser.</p>}
+              {plannedPrey.some(prey => prey.species === 'yautja') && <p>Rivaux Yautja : leur rôle détermine leur approche. Garde une issue de repli et lis l’attaque annoncée avant de t’exposer.</p>}
+            </section>
             <p className={styles.warning}>Les proies peuvent s’évader ou mourir. Les alliés peuvent être blessés. Le résultat de la sortie est conservé dans leur registre.</p>
           </>}
         </div>
@@ -373,7 +381,7 @@ export default function ReserveHuntCommandV1({ save, context, onCommand, onClose
       <div className={styles.confirmBox}><h3>{world.name} · {currentDoctrine.name}</h3><p>{view.quote.preyCount} proie(s) et {selectedCrew.length} allié(s). {currentEquipment.name}. {draft.headStartSeconds} secondes d’avance. Le départ engage <strong>{format(view.quote.cost)} marques</strong> {wild ? "et la capacité de rapatriement de la proie." : "et les caissons sélectionnés."}</p>
         <p className={styles.note}>Ton ancien équipement de campagne reste à bord lorsque tu choisis un défi. Les prises, blessures et évasions seront rapprochées au retour.</p>
         {view.launchIssues.length > 0 && <ul className={styles.refusalList}>{view.launchIssues.map(issue => <li key={issue}>{issue}</li>)}</ul>}
-        <div className={styles.actions}><button type="button" onClick={() => setConfirm(false)}>Revoir la préparation</button><button type="button" className={styles.primary} disabled={!ready} onClick={() => submit({ type: 'launch', layout: 'hybrid-v2' })}>Engager la chasse · {format(view.quote.cost)}</button></div>
+        <div className={styles.actions}><button type="button" onClick={() => setConfirm(false)}>Revoir la préparation</button><button type="button" className={styles.primary} disabled={!ready} onClick={() => submit({ type: 'launch', layout: 'hybrid-v2', encounterRules: 'tactics-v1' })}>Engager la chasse · {format(view.quote.cost)}</button></div>
       </div>
     </ClanWarCommandOverlay>
   </section>;

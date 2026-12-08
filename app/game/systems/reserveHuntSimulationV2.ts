@@ -1,4 +1,5 @@
 import { reservePreyV1, reservePreyLabelV1 } from './reserveHuntCatalogueV1';
+import { reserveHuntTacticalContactsV1, reserveHuntArrivalProtectedV1, recordReserveHuntTacticalStimuliV1, stepReserveHuntTacticsV1, observeReserveHuntTacticsV1, reserveHuntKnownTrailV1, reserveHuntTacticsValidV1, type ReserveHuntTacticsStateV1 } from './reserveHuntTacticsV1';
 import { reserveHuntFieldValidV1, reserveHuntInputValidV1, type ReserveHuntFieldV1, type ReserveHuntInputV1, type ReserveFieldPreyV1, type ReserveFieldSupportV1 } from './reserveHuntSimulationV1';
 import {
   reserveHuntWorldV2, reserveHuntSceneV2, reserveSceneRouteV2, reserveScenePointClearV2, reservePointInRectV2,
@@ -32,6 +33,8 @@ export interface ReserveHybridStateV2 {
   preyEscapeTick: number;
   lastAttack: { tick: number; kind: 'stun' | 'lethal'; targetId: string | null } | null;
   tracks: ReserveHybridTrackV2[];
+  /** Explicitly opted in at launch; absence keeps the published V2 encounter rules. */
+  tactics?: ReserveHuntTacticsStateV1;
 }
 
 export const RESERVE_HYBRID_PHYSICS_V2 = {
@@ -256,6 +259,43 @@ function attackRanges(field: ReserveHuntFieldV1) {
   return { stun: net ? 420 : 92, lethal: ranged ? 470 : 100, stunDamage: net ? 42 : 29,
     lethalDamage: ranged ? 35 : 32, cooldown: ranged ? 20 : 16 };
 }
+export type ReserveHuntAttackReasonV2 = 'ready' | 'no-target' | 'cooldown' | 'range' | 'depth' | 'height' | 'blocked' | 'facing' | 'equipment' | 'transition' | 'phase' | 'dodging';
+export interface ReserveHuntAttackReadoutV2 {
+  kind: 'stun' | 'lethal'; targetId: string | null; canAct: boolean; canHit: boolean;
+  reason: ReserveHuntAttackReasonV2; cooldownTicks: number; range: number; stunGain: number;
+}
+/** The tactical HUD and the actual strike use this same selection and geometry.
+ * An invalid nearby contact is returned only to explain why it cannot be hit. */
+export function reserveHuntAttackReadoutV2(field: ReserveHuntFieldV1, kind: 'stun' | 'lethal'): ReserveHuntAttackReadoutV2 {
+  const h = field.hybrid, ranges = attackRanges(field), range = kind === 'stun' ? ranges.stun : ranges.lethal;
+  const empty: ReserveHuntAttackReadoutV2 = { kind, targetId: null, canAct: false, canHit: false, reason: 'phase', cooldownTicks: field.player.cooldown, range, stunGain: 0 };
+  if (!h) return empty;
+  const scene = reserveHuntSceneV2(field.worldId, h.sceneId)!, p = field.player;
+  const visible = new Set(reserveHuntTacticalContactsV1(field).map(contact => contact.id));
+  const candidates = field.prey.filter(prey => (prey.status === 'active' || prey.status === 'stunned') && h.actors[prey.id].sceneId === h.sceneId && visible.has(prey.id))
+    .sort((a, b) => distance(a, p) - distance(b, p));
+  const aim = scene.mode === 'isometric' ? { x: h.player.aimX, y: h.player.aimY } : { x: p.facing, y: 0 };
+  const issue = (prey: ReserveFieldPreyV1): ReserveHuntAttackReasonV2 => {
+    const dx = prey.x - p.x, dy = prey.y - p.y, ranged = range > 150;
+    if (Math.abs(h.player.z - h.actors[prey.id].z) > (ranged ? 90 : 68)) return 'height';
+    if (scene.mode === 'belt' && Math.abs(dy) > (ranged ? 68 : 46)) return 'depth';
+    if ((scene.mode === 'isometric' ? Math.hypot(dx, dy) : Math.abs(dx)) > range) return 'range';
+    if ((scene.mode === 'isometric' ? dx * aim.x + dy * aim.y : dx * (aim.x < 0 ? -1 : 1)) < -22) return 'facing';
+    return lineClear(scene, p, prey, 4) ? 'ready' : 'blocked';
+  };
+  const target = candidates.find(prey => issue(prey) === 'ready') ?? candidates[0];
+  let reason: ReserveHuntAttackReasonV2 = target ? issue(target) : 'no-target';
+  if (field.phase !== 'hunt') reason = 'phase';
+  else if (reserveHuntArrivalProtectedV1(field)) reason = 'transition';
+  else if (!range) reason = 'equipment';
+  else if (field.tick < h.dodgeUntil) reason = 'dodging';
+  else if (p.cooldown > 0) reason = 'cooldown';
+  const canAct = !['phase', 'transition', 'equipment', 'dodging', 'cooldown'].includes(reason);
+  const combo = field.tick <= h.comboUntil ? h.combo : 0;
+  return { kind, targetId: target?.id ?? null, canAct, canHit: canAct && reason === 'ready', reason,
+    cooldownTicks: p.cooldown, range, stunGain: kind === 'stun' ? ranges.stunDamage * (range <= 120 ? 1 + .12 * (combo % 3) : 1) : 0 };
+}
+
 /** Depth and elevation are physical hit conditions, not just draw ordering. */
 export function reserveHybridCanHitV2(scene: ReserveHuntSceneV2, from: ReservePointV2, fromZ: number,
   target: ReservePointV2, targetZ: number, range: number, aim?: ReservePointV2): boolean {
@@ -278,6 +318,7 @@ function stun(field: ReserveHuntFieldV1, prey: ReserveFieldPreyV1, amount: numbe
 }
 function damageActor(field: ReserveHuntFieldV1, actor: ReserveFieldPreyV1 | ReserveFieldSupportV1 | ReserveHuntFieldV1['player'], damage: number, player = false): void {
   if (player && field.hybrid!.dodgeUntil > field.tick) return;
+  if (player && field.hybrid!.tactics && (field.phase !== 'hunt' || reserveHuntArrivalProtectedV1(field))) return;
   actor.hp = Math.max(0, actor.hp - damage);
   if (player) field.hybrid!.hitFlashUntil = field.tick + 8;
   else if (!actor.hp) {
@@ -328,6 +369,9 @@ function updatePlayer(field: ReserveHuntFieldV1, input: ReserveHuntInputV1): voi
     }
   }
   if (field.phase === 'hunt') {
+    if (h.tactics && h.tactics.snaredUntil > field.tick && (input.jump && !state.previousJump || input.dodge && !state.previousDodge)) {
+      h.tactics.snaredUntil = field.tick; field.lastEvent = 'Liens rompus. Tu retrouves ta mobilité.';
+    }
     if (input.order && input.order !== h.order) {
       h.order = input.order;
       if (h.order === 'hold') h.holdPosition = { sceneId: h.sceneId, x: p.x, y: p.y };
@@ -378,7 +422,7 @@ function updatePlayer(field: ReserveHuntFieldV1, input: ReserveHuntInputV1): voi
       const dodging = h.dodgeUntil > field.tick;
       if (dodging) { dx = state.aimX; dy = scene.mode === 'side' ? 0 : state.aimY; }
       const speed = (p.mounted ? RESERVE_HYBRID_PHYSICS_V2.mountedSpeed : RESERVE_HYBRID_PHYSICS_V2.walkSpeed)
-        * terrainSpeed(scene, p) * (dodging ? 2.25 : 1);
+        * terrainSpeed(scene, p) * (dodging ? 2.25 : 1) * (h.tactics && h.tactics.snaredUntil > field.tick ? .45 : 1);
       moveGround(p, state, scene, dx * speed / HZ, dy * speed / HZ, p.mounted ? 34 : 18);
       if (physics(p, state, scene)) { h.hitFlashUntil = field.tick + 12; field.lastEvent = 'Chute dans le passage. Tu reprends appui au dernier sol stable.'; }
       applyHazard(field, p, state, true);
@@ -401,10 +445,12 @@ function updatePlayer(field: ReserveHuntFieldV1, input: ReserveHuntInputV1): voi
         const ranges = attackRanges(field), range = input.attack === 'stun' ? ranges.stun : ranges.lethal;
         if (range > 0) {
           const aim = currentScene.mode === 'isometric' ? { x: state.aimX, y: state.aimY } : { x: p.facing, y: 0 };
-          const target = field.prey.filter(prey => (prey.status === 'active' || prey.status === 'stunned')
-            && h.actors[prey.id].sceneId === h.sceneId
-            && reserveHybridCanHitV2(currentScene, p, state.z, prey, h.actors[prey.id].z, range, aim))
-            .sort((a, b) => distance(a, p) - distance(b, p))[0];
+          const tacticalReadout = h.tactics ? reserveHuntAttackReadoutV2(field, input.attack) : null;
+          const target = tacticalReadout ? tacticalReadout.canHit ? field.prey.find(prey => prey.id === tacticalReadout.targetId) : undefined
+            : field.prey.filter(prey => (prey.status === 'active' || prey.status === 'stunned')
+              && h.actors[prey.id].sceneId === h.sceneId
+              && reserveHybridCanHitV2(currentScene, p, state.z, prey, h.actors[prey.id].z, range, aim))
+              .sort((a, b) => distance(a, p) - distance(b, p))[0];
           p.cooldown = ranges.cooldown; p.cloak = false;
           h.lastAttack = { tick: field.tick, kind: input.attack, targetId: target?.id ?? null };
           if (target) {
@@ -451,6 +497,11 @@ function updatePlayer(field: ReserveHuntFieldV1, input: ReserveHuntInputV1): voi
 }
 
 function updatePrey(field: ReserveHuntFieldV1): void {
+  if (field.hybrid!.tactics) {
+    stepReserveHuntTacticsV1(field, { navigate: (actor, state, goal, speed) => navigate(field, actor, state, goal, speed), physics,
+      hazard: (actor, state) => applyHazard(field, actor, state), damage: (actor, amount, player) => damageActor(field, actor, amount, player) });
+    return;
+  }
   const h = field.hybrid!, world = reserveHuntWorldV2(field.worldId)!, p = field.player;
   for (const [index, prey] of field.prey.entries()) {
     const state = h.actors[prey.id], def = reservePreyV1(prey.definitionId)!;
@@ -526,7 +577,7 @@ function updateSupports(field: ReserveHuntFieldV1): void {
     }
     else if (threat && actor.kind !== 'mount') goal = { sceneId: state.sceneId, x: threat.x, y: threat.y };
     else {
-      const trail = h.order === 'track' && actor.kind !== 'mount' ? [...h.tracks].reverse().find(track => {
+      const trail = h.order === 'track' && actor.kind !== 'mount' ? h.tactics ? reserveHuntKnownTrailV1(field) : [...h.tracks].reverse().find(track => {
         const prey = field.prey.find(candidate => candidate.id === track.actorId);
         return prey && livingPrey(prey);
       }) : undefined;
@@ -562,6 +613,7 @@ export function stepReserveHuntFieldV2(previous: ReserveHuntFieldV1, input: Rese
   updatePrey(field);
   updateSupports(field);
   addTracks(field);
+  if (field.hybrid!.tactics) { recordReserveHuntTacticalStimuliV1(field, previous); observeReserveHuntTacticsV1(field); }
   if (!field.player.hp) {
     field.phase = 'incapacitated'; field.player.mounted = false;
     field.lastEvent = 'Chasseur hors combat. Le secours te récupère ; le bilan conserve les pertes et les alliés restés sur place.';
@@ -604,7 +656,7 @@ export function reserveHuntFieldValidV2(value: unknown): value is ReserveHuntFie
   const f = value as unknown as ReserveHuntFieldV1, h = value.hybrid;
   const world = reserveHuntWorldV2(f.worldId), scene = reserveHuntSceneV2(f.worldId, h.sceneId);
   if (!world || !scene || !integer(f.tick, 0, 10_000_000) || !exact(h, ['version', 'sceneId', 'player', 'actors', 'visitedSceneIds', 'transition', 'order', 'holdPosition', 'scanUntil', 'scanCooldownUntil',
-    'dodgeUntil', 'dodgeCooldownUntil', 'combo', 'comboUntil', 'hitFlashUntil', 'preyEscapeTick', 'lastAttack', 'tracks']) || h.version !== 2
+    'dodgeUntil', 'dodgeCooldownUntil', 'combo', 'comboUntil', 'hitFlashUntil', 'preyEscapeTick', 'lastAttack', 'tracks', ...(Object.hasOwn(h, 'tactics') ? ['tactics'] : [])]) || h.version !== 2
     || !motionValid(h.player, f, true) || h.player.sceneId !== h.sceneId || !record(h.actors)
     || !number(f.player.x, 18, scene.width - 18) || !number(f.player.y, 18, scene.height - 18)
     || scene.mode === 'side' && f.player.y !== scene.height / 2
@@ -646,6 +698,7 @@ export function reserveHuntFieldValidV2(value: unknown): value is ReserveHuntFie
     const trackScene = reserveHuntSceneV2(f.worldId, track.sceneId);
     return !!trackScene && pointValid({ x: track.x, y: track.y }, trackScene, 18);
   })) return false;
+  if (Object.hasOwn(h, 'tactics') && !reserveHuntTacticsValidV1(f, h.tactics)) return false;
   const legacy: ReserveHuntFieldV1 = { ...f, player: { ...f.player, x: 120, y: 438 },
     prey: f.prey.map(prey => ({ ...prey, x: 120, y: 438 })), supports: f.supports.map(actor => ({ ...actor, x: 120, y: 438 })) };
   delete legacy.hybrid;

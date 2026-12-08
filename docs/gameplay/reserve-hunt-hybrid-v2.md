@@ -2,6 +2,8 @@
 
 **État du catalogue :** 8 décembre 2026. **Périmètre :** les terrains V2 du système de préparation des Réserves. Les grandes traques historiques à douze secteurs conservent leurs données. Les anciennes sessions V1 restent une responsabilité de la couche de simulation/sauvegarde; ce catalogue ne réécrit aucune partie et ne crée aucun captif, compagnon ou équipement.
 
+**Continuation tactique :** les nouveaux départs de la console ajoutent une perception persistante, des ripostes annoncées et un HUD de terrain compact avec carte nommée en pause. Le [contrat des rencontres tactiques](reserve-hunt-tactics-v1.md) décrit cette extension et ses preuves. Les sorties hybrides déjà engagées sans cette extension gardent leurs règles V2 d'origine; les preuves historiques ci-dessous correspondent au jalon qu'elles documentent.
+
 ## Intention jouable
 
 Chaque chasse prépare des individus et les déploie dans un territoire dont les choix de parcours ont un sens. Une réserve contient sept secteurs avec une cadence principale **isométrie → passage latéral → combat en profondeur → halte isométrique → passage latéral → combat en profondeur → fond de réserve isométrique**. Les chemins alternatifs et les boucles autorisent un autre rythme. Aucun secteur n'est un cul-de-sac obligatoire.
