@@ -499,6 +499,7 @@ function companionProfiles(save: SaveGame): AcquisitionProgressionProfileV1[] {
         mainlineYear >= historical.fateYear;
       const owned = agreementRecorded && member?.relation !== "suspended" && !departedHistorical;
       const loyalty = residence.state?.loyalty?.find(record => record.id === def.id);
+      const bracer = residence.state?.bracersV24?.find(record => record.memberId === def.id);
       const story = companionLoyaltyContractV1(def.id);
       const tier = young ? (young.rarity === "légendaire" ? 5 : young.rarity === "élite" ? 4 : 3)
         : historical ? 2 : rare ? 4 : isCadet ? 1 : crew ? 3 : field ? 2 : 2;
@@ -518,6 +519,14 @@ function companionProfiles(save: SaveGame): AcquisitionProgressionProfileV1[] {
           ? (crew.requiredContractIds.every(id => clan.state?.completedContracts.some(receipt => receipt.contractId === id)) ? "oui" : "non") : null, "",
           crew && clan.status === "valid" ? "runtime" : "missing"),
         stat("deployment", "Mission en cours", member?.deployment?.missionId ?? null, "", member?.deployment ? "runtime" : "missing"),
+        stat("forgedBracer", "Brassard personnel réellement forgé", bracer ? "oui" : "non",
+          "", "runtime"),
+        stat("bracerMaterials", "Matériaux de clan réellement consommés", bracer?.materialUnits ?? null,
+          "unités", bracer ? "runtime" : "missing"),
+        stat("bracerClan", "Provenance du brassard", bracer?.clanId ?? null, "",
+          bracer ? "runtime" : "missing"),
+        stat("bracerEquipped", "Brassard porté", bracer ? (bracer.worn ? "oui" : "rangé") : null,
+          "", bracer ? "runtime" : "missing"),
         stat("rarityGate", "Accès à l'alliance rare", rare ? (rareHuntCompanionGateV1(save, rare.id) ?? "Conditions préalables satisfaites") : null,
           "", rare ? "runtime" : "missing"),
         stat("historicalReference", "Chasseur historique de référence ou individu original", rare?.sourceCharacter ?? young?.sourceCharacter ?? null, "",
