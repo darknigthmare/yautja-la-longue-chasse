@@ -362,6 +362,9 @@ import {
   EMPTY_WRISTCOMP, WRISTCOMP_SCAN, changeWristcompPin, isWristcompState, recordWristcompReading,
   surveyWristcompTrack, type WristcompEntry, type WristcompState,
 } from "./systems/huntWristcomp";
+import { BOARDING_CAPTIVE_DEFINITIONS_V10, boardingCaptiveWitnessV10,
+  freeBoardingCaptiveV10, stepBoardingCaptivesV10, validBoardingCaptivesV10,
+  type BoardingCaptiveActorV10 } from "./systems/shipBoardingCaptivesV10";
 import type {
   DifficultyId,
   ExplorationProgress,
@@ -393,6 +396,9 @@ interface HuntCanvasProps {
    * validate with validateHuntCustomLevelV1 before passing it.
    */
   customLevel?: HuntCustomLevelV1 | null;
+  /** V10: specifically authored ORIGINAL people instantiated in THIS mission,
+   * not a narrative list retrofitted at the extraction screen. */
+  boardingCaptivesV10?: readonly BoardingCaptiveActorV10[];
   encounterRun: number;
   insertionPlan?: PlanetInsertionPlan;
   /** Session identity is renewed when ownership of a suspended hunt is claimed. */
@@ -686,6 +692,7 @@ interface MissionCheckpointPayload {
   houndFieldV147?: HoundFieldSnapshotV147;
   houndMarkV147?: HoundMarkV147;
   insertion?: HuntInsertionState;
+  boardingCaptivesV10?: BoardingCaptiveActorV10[];
   ecosystem?: CorpseDiscoveryStateV112;
   huntRites?: RitesOfHuntV77;
   riteOperationDamageStart?: number | null;
@@ -924,6 +931,8 @@ interface GameState {
   houndMarkV147?: HoundMarkV147 | null;
   houndFacingV147?: -1 | 1;
   insertion: HuntInsertionState;
+  /** V10 active physical civilians/prisoners; optional outside authored boarding. */
+  boardingCaptivesV10?: BoardingCaptiveActorV10[];
   /** Live session identity, deliberately outside checkpoint authority. */
   insertionRunId: string;
   insertionShipId?: ShipId;
@@ -1634,6 +1643,7 @@ function makeGameState(
   insertionShipId?: ShipId,
   customLevel: HuntCustomLevelV1 | null = null,
   preyContinuity?: PreyContinuityV1 | null,
+  captiveSourceV10: readonly BoardingCaptiveActorV10[] = [],
 ): GameState {
   const exploration = normalizeExplorationProgress(explorationProgress);
   const oldPrey = !customLevel && preyContinuityEnabledV1(mission.id) && typeof ecologyRunSeed === "number" &&
@@ -1734,6 +1744,8 @@ function makeGameState(
     customLevel,
     preyPreviousV1: oldPrey,
     insertion: createHuntInsertion(insertionPlan, huntRitesRunIdV77(mission.id, ecologyRunSeed), world),
+    ...(customLevel?.id.startsWith("ship-boarding-") && captiveSourceV10.length
+      ? { boardingCaptivesV10: captiveSourceV10.map(actor=>({...actor})) } : {}),
     insertionRunId: insertionRunId ?? huntRitesRunIdV77(mission.id, ecologyRunSeed),
     insertionShipId,
     camouflageV146,
@@ -2307,6 +2319,8 @@ function captureCheckpoint(
   const houndMark = restoreHoundMarkV147(state.houndMarkV147, state.houndFieldV147, state.elapsed, state.enemies);
   return {
     insertion: state.insertion ? cloneHuntInsertion(state.insertion) : undefined,
+    ...(state.boardingCaptivesV10 ? { boardingCaptivesV10:
+      state.boardingCaptivesV10.map(actor=>({...actor})) } : {}),
     ecosystem: state.ecosystem ? JSON.parse(JSON.stringify(state.ecosystem)) : undefined,
     huntRites: state.huntRites ? JSON.parse(JSON.stringify(state.huntRites)) : undefined,
     riteOperationDamageStart: state.riteOperationDamageStart ?? null,
@@ -2817,6 +2831,11 @@ function restoreCheckpoint(
   const restoredWorldV112 = arenaSeconds === undefined
     ? worldBeforeCollapse : applyGuardianArenaCollapse(worldBeforeCollapse, arenaSeconds);
   const restoredInsertion = state.insertion ? restoreHuntInsertion(checkpoint.insertion, state.insertion.runId, restoredWorldV112) : undefined;
+  const captiveSourceV10=state.boardingCaptivesV10 ?? [];
+  if (checkpoint.boardingCaptivesV10 !== undefined &&
+      !validBoardingCaptivesV10(checkpoint.boardingCaptivesV10,
+        captiveSourceV10,restoredWorldV112.width,restoredWorldV112.floorY))
+    return {...state,paused:true,message:"Captifs étrangers à la coque : reprise refusée.",messageTimer:5};
   if (state.insertion && (!restoredInsertion || !samePlanetInsertion(restoredInsertion.plan, state.insertion.plan) ||
     !insertionCheckpointConsistent(checkpoint, restoredInsertion, restoredWorldV112))) return { ...state, paused: true,
     message: 'La triade ne correspond pas à cette rencontre ; reprise refusée.', messageTimer: 5 };
@@ -2894,6 +2913,10 @@ function restoreCheckpoint(
   return {
     ...state,
     insertion: restoredInsertion ?? state.insertion,
+    // Legacy hunt snapshots without a new hostage contract remain hostage-free.
+    // They never mint a newly authored captive during resume.
+    boardingCaptivesV10: checkpoint.boardingCaptivesV10
+      ? checkpoint.boardingCaptivesV10.map(actor=>({...actor})) : [],
     plasmaLock: null,
     ecosystem: restoredEcosystem,
     huntRites: restoredRites ?? state.huntRites,
@@ -3835,6 +3858,12 @@ function resultFor(
                 status: member.status, order: member.order,
               })),
             } } : {}),
+          ...(state.boardingCaptivesV10?.length ? {
+            boardingCaptivesWitnessV10: boardingCaptiveWitnessV10(
+              BOARDING_CAPTIVE_DEFINITIONS_V10.find(def=>
+                def.id===state.boardingCaptivesV10![0].id)?.shipClassId ?? "",
+              state.boardingCaptivesV10),
+          } : {}),
           boardingWorldGeometryV7: {
             width: state.world.width, floorY: state.world.floorY,
             minY: state.world.minY ?? 0,
@@ -9290,6 +9319,16 @@ function interact(
   state: GameState,
   mission: MissionDefinition,
 ): void {
+  if (state.boardingCaptivesV10?.length) {
+    const freed=freeBoardingCaptiveV10(state.boardingCaptivesV10,
+      state.player,state.world);
+    if(freed){
+      const actor=state.boardingCaptivesV10.find(c=>c.id===freed);
+      announce(state,(actor?.name ?? "Captif")+" libéré de ses entraves. Accompagne-le jusqu'au sas.",4,"narrative");
+      queueSound(state,"field-secure");
+      return;
+    }
+  }
   syncSecondaryTrophyAnchorsV111(state);
   if (!state.customLevel && isExplorationMission(mission.id) && !state.trophyExtracting) {
     const interaction = interactWithExplorationRegion(mission.id, state.exploration, state.player);
@@ -12738,6 +12777,8 @@ function stepGame(
   }
   if (state.customLevel?.terrain?.primitives) stepHuntCustomTerrainV1(state, mission, delta, terrainXBeforeV1, terrainGroundedBeforeV1);
   if (state.insertion?.companions.length) updateHuntInsertionCompanions(state, mission, delta);
+  if (state.boardingCaptivesV10?.length)
+    stepBoardingCaptivesV10(state.boardingCaptivesV10,state.world,state.player,state.elapsed,delta);
   if (consume(playerInput, 'podSelfDestruct')) commandHuntPod(state);
   updateHuntPodRecovery(state, delta);
   updateHuntTraps(state, delta);
@@ -12867,6 +12908,8 @@ export default function HuntCanvas({
   const [gauntletVisualId]=useState(()=>gauntletVariantId ?? "jungle-hunter");
   const [frozenHeavyWear] = useState(() => ({ ...heavyWearV146 }));
   const [frozenCustomLevel] = useState(() => customLevel ?? null);
+  const [frozenBoardingCaptivesV10] = useState(() =>
+    boardingCaptivesV10?.map(actor=>({...actor})) ?? []);
   const isShipBoardingHost = frozenCustomLevel?.id.startsWith("ship-boarding-") === true;
   const [frozenPreyContinuityV1] = useState(() => preyContinuityV1 ?? null);
   const [frozenInsertion] = useState(() => normalizePlanetInsertionPlan(insertionPlan) ?? { ...DEFAULT_PLAN });
@@ -13095,6 +13138,7 @@ export default function HuntCanvas({
       frozenInsertionShipId,
       frozenCustomLevel,
       frozenPreyContinuityV1,
+      frozenBoardingCaptivesV10,
     );
     game.huntAccessibility=normalizeHuntAccessibilityV112(activeAccessibility);
     if (frozenHound) attachHoundV147(game, frozenHound);
