@@ -324,6 +324,9 @@ export default function ShipBoardingEscapeV2({
       {state.hatchSealed && <span>Intégrité de ton navire : {state.playerHullPercent}%</span>}
       <span>Alertes réelles de l'équipage : {state.hostileAlerts}</span>
       <span>Adversaires survivants sur le trajet : {state.contacts.filter(enemy => enemy.status === "active").length}</span>
+      {state.nativeHazardsV5 !== undefined &&
+        <span>Dangers de pont issus de la chasse : {state.nativeHazardsV5.length} ·
+          aucun obstacle supplémentaire inventé</span>}
       <span>Progression : {Math.round(state.progress / state.distance * 100)}%</span>
       <span>{sabotage ? "Sabotage " + (state.sabotageArmed ? "armé" : "à préparer") + " : " +
         (state.method === "overload" ? "Surcharge immédiate" :
@@ -348,6 +351,7 @@ export default function ShipBoardingEscapeV2({
           width: platform.width * PIXELS_PER_WORLD_UNIT, height: 7 }} />)}
       {world?.hazards.map(hazard => <div key={hazard.id}
         className={styles.escapePhysicalFixture} aria-hidden="true"
+        data-native-hazard-v5={state.nativeHazardsV5?.some(item => item.id === hazard.id) ?? false}
         style={{ left: screenX(world.width - hazard.x - hazard.width),
           bottom: 42 + (world.floorY - hazard.y - hazard.height) * PIXELS_PER_WORLD_UNIT,
           width: Math.max(12, hazard.width * PIXELS_PER_WORLD_UNIT),
