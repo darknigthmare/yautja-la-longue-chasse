@@ -8,7 +8,7 @@ import {mobilityDefinition} from './systems/mobility/catalogue';
 import {vehicleLiveryForV20} from './systems/mobility/vehicleLiveryV20';
 import {ownedChassisV21} from './systems/mobility/chassisV21';
 import {shipHullPaintMatrix} from './systems/shipAppearance';
-import {towPoseV24} from './systems/mobility/towRigV24';
+import {towPoseV24,TOW_RIG_V24} from './systems/mobility/towRigV24';
 import {COURSE_STEP,COURSE_MAX_TICKS,mobilityCourseLayout,mobilityYardNpcs,parkedAtDepot,type MobilityInput} from './systems/mobility/course';
 import {MobilityDriveController,type MobilityWriter} from './systems/mobility/controller';
 import type {MobilityLedger} from './systems/mobility/ledger';
@@ -127,7 +127,15 @@ export default function MobilityDrivingYard(props:Props){
    <span>État <b>{course.condition.toFixed(1)} %</b></span><span>Énergie <b>{course.energy.toFixed(1)} %</b></span>
    <span>Chaleur <b>{course.heat.toFixed(0)} %{course.overheated?' · boost coupé':''}</b></span><span>Charge <b>{course.cargoKg} kg</b></span>
    <span>Balises <b>{course.checkpoint}/3</b></span><span>Retour cargo <b>{course.cargoDelivered?'effectué':'à faire'}</b></span>
+   {derelictHaul&&course.towV24&&<span data-articulated-trailer-integrity-v24>
+     Attelage <b>{course.towV24.integrity.toFixed(1)} %</b>
+   </span>}
   </div>
+  {derelictHaul&&course.towV24&&course.towV24.integrity<TOW_RIG_V24.minimumIntegrity&&
+    <p role="alert" data-tow-too-damaged-v24>
+      Attelage trop endommagé : le clan ne recevra pas cette carcasse comme rapportée intacte.
+      Rentre au sas ; un nouveau départ nécessitera une préparation du porteur.
+    </p>}
   <svg ref={canvasRef} viewBox="0 0 1000 620" role="img" tabIndex={0} aria-label={layout.name+', sas au sud-ouest, trois balises numérotées et carré de chargement'} className={styles.track}
     data-owned-vehicle-livery-v20={vehiclePaint?.body??'original'}
     data-physical-chassis-v21={active.chassisIdV21??'historical'}>
