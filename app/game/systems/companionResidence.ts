@@ -11,6 +11,10 @@ import { isHistoricalFarewellIdV1, historicalFarewellScriptV1, historicalFarewel
 import { galacticChronologyV1 } from './galacticChronologyV1';
 import { isCompanionMasteryEligibleV22, validCompanionMasteryRecordV22, MASTERY_V22_MAX_RECEIPTS,
   type CompanionMasteryRecordV22, type CompanionMasteryReceiptV22 } from './companionMasteryV22';
+import { CADET_DRILL_V23_FATIGUE_CAP, CADET_DRILL_V23_FATIGUE_GAIN, CADET_DRILL_V23_LIMIT,
+  cadetDrillProgramV23, cadetTrainingProofAvailableV23, isCadetDrillV23,
+  validCadetTrainingRecordV23, cadetTrainingRecoverAfterHuntV23,
+  type CadetTrainingRecordV23 } from './companionTrainingV23';
 import { companionWardrobeBaseV21, companionWardrobeEqualV21, isOriginalYautjaWardrobeEligibleV21,
   normalizeCompanionWardrobeStyleV21, type CompanionWardrobeRecordV21, type CompanionWardrobeStyleV21 } from './companionWardrobeV21';
 
@@ -315,6 +319,9 @@ export interface CompanionResidenceState {
   /** A verified, bounded field-history sidecar. XP and levels are derived
    * from extraction receipts, never arbitrary editable points. */
   masteryV22?: CompanionMasteryRecordV22[];
+  /** A three-stage, source-verified station drill per original cadet. This
+   * sidecar neither grants hunt XP nor creates a duplicate crew member. */
+  trainingV23?: CadetTrainingRecordV23[];
 }
 export type CompanionResidenceInspection = { status: 'absent' | 'valid' | 'future-version' | 'invalid-save'; state: CompanionResidenceState | null };
 
@@ -367,9 +374,11 @@ export function inspectCompanionResidence(raw: unknown, ownerCreatedAt: string):
   const hasFarewells = object(raw) && Object.hasOwn(raw, 'historicalFarewellsV1');
   const hasWardrobes = object(raw) && Object.hasOwn(raw, 'wardrobesV21');
   const hasMastery = object(raw) && Object.hasOwn(raw, 'masteryV22');
+  const hasTraining = object(raw) && Object.hasOwn(raw, 'trainingV23');
   if (!object(raw) || !exact(raw, ['version', 'ownerCreatedAt', 'revision', 'clanCapacity', 'contacts', 'members',
     ...(hasLoyalty ? ['loyalty'] : []), ...(hasFarewells ? ['historicalFarewellsV1'] : []),
-    ...(hasWardrobes ? ['wardrobesV21'] : []), ...(hasMastery ? ['masteryV22'] : [])]) ||
+    ...(hasWardrobes ? ['wardrobesV21'] : []), ...(hasMastery ? ['masteryV22'] : []),
+    ...(hasTraining ? ['trainingV23'] : [])]) ||
       raw.version !== COMPANION_RESIDENCE_VERSION || raw.ownerCreatedAt !== ownerCreatedAt || !identity(ownerCreatedAt) ||
       !count(raw.revision) || typeof raw.clanCapacity !== 'number' || ![7, 13, 19].includes(raw.clanCapacity) || !Array.isArray(raw.contacts) ||
       raw.contacts.length > COMPANION_PILOT_IDS.length || !Array.isArray(raw.members) || raw.members.length > COMPANION_RESIDENCE_DEFINITIONS.length) return invalid;
@@ -510,6 +519,29 @@ export function inspectCompanionResidence(raw: unknown, ownerCreatedAt: string):
       masteryV22.push(JSON.parse(JSON.stringify(candidate)) as CompanionMasteryRecordV22);
     }
   }
+  const trainingV23: CadetTrainingRecordV23[] = [];
+  if (hasTraining) {
+    if (!Array.isArray(raw.trainingV23) || raw.trainingV23.length > 2) return invalid;
+    for (const candidate of raw.trainingV23) {
+      if (!validCadetTrainingRecordV23(candidate) ||
+          trainingV23.some(record => record.id === candidate.id) ||
+          !members.some(member => member.id === candidate.id) ||
+          !contacts.some(contact => contact.id === candidate.id && contact.stage === 'recruited'))
+        return invalid;
+      const mastery = masteryV22.find(record => record.id === candidate.id);
+      if (!mastery) return invalid;
+      const proofBelongsToCadet = (proof: {missionId: MissionId; encounterRun:number; runId:string}) =>
+        mastery.receipts.some(row => row.missionId === proof.missionId &&
+          row.encounterRun === proof.encounterRun && row.runId === proof.runId);
+      if (candidate.completed.some(receipt =>
+        !proofBelongsToCadet(receipt.proof) || receipt.completedRevision > raw.revision) ||
+        candidate.active && (!proofBelongsToCadet(candidate.active.proof) ||
+          candidate.active.site === 'clan'
+            ? candidate.active.shipId !== 'avp-predator-mothership'
+            : !isShipId(candidate.active.shipId))) return invalid;
+      trainingV23.push(JSON.parse(JSON.stringify(candidate)) as CadetTrainingRecordV23);
+    }
+  }
   const occupied = new Set<string>();
   for (const member of members) {
     for (const slot of [member.installation && { host: member.installation.host, berth: member.installation.berth },
@@ -526,7 +558,8 @@ export function inspectCompanionResidence(raw: unknown, ownerCreatedAt: string):
     ...(hasLoyalty ? { loyalty } : {}),
     ...(hasFarewells ? { historicalFarewellsV1 } : {}),
     ...(hasWardrobes ? { wardrobesV21 } : {}),
-    ...(hasMastery ? { masteryV22 } : {}) } };
+    ...(hasMastery ? { masteryV22 } : {}),
+    ...(hasTraining ? { trainingV23 } : {}) } };
 }
 
 export type CompanionCampaign = Pick<SaveGame, 'createdAt' | 'prologue' | 'missionProgress' | 'profile' | 'justice' | 'expeditionRoster' |
@@ -659,6 +692,10 @@ export function evaluateCompanionResidenceCampaign(state: CompanionResidenceStat
        !state.members.some(member=>member.id===record.id))
       return {allowed:false,reason:'Un entretien historique ne peut être antidaté, cloné ou transféré à une autre campagne.'};
   }
+  for (const record of state.trainingV23 ?? []) {
+    if (!companionHasRecruitment(save, record.id))
+      return { allowed: false, reason: 'Un cadet sans alliance ne peut avoir de session d’entrainement.' };
+  }
   for (const record of state.masteryV22 ?? []) {
     if (!companionHasRecruitment(save, record.id))
       return { allowed: false, reason: 'Un allié sans accord réel ne peut recevoir d’expérience de chasse.' };
@@ -705,6 +742,9 @@ export type CompanionResidenceCommand =
   | { type: 'historical-farewell-choice'; id: import('./historicalFarewellsV1').HistoricalFarewellIdV1;
       stepId:string; choiceId:string }
   | { type: 'equip-wardrobe'; id: CompanionPilotId; style: CompanionWardrobeStyleV21 }
+  | { type: 'begin-cadet-drill' | 'cancel-cadet-drill'; id: import('./acolyteProfilesV1').AcolyteCandidateIdV1 }
+  | { type: 'cadet-drill-choice'; id: import('./acolyteProfilesV1').AcolyteCandidateIdV1;
+      stepId: string; choiceId: string }
   | { type: 'plan-refit'; id: CompanionResidentId; host: CompanionHost }
   | { type: 'fund-refit' | 'complete-refit' | 'cancel-refit' | 'reserve' | 'suspend' | 'resume'; id: CompanionResidentId }
   | { type: 'expand-clan-quarters' };
@@ -778,6 +818,11 @@ function validCommand(action: unknown): action is CompanionResidenceAction {
   if (action.type === 'prepare-contact') return exact(action, [...base, 'id', 'stepId', 'choiceId']) && !!companionRecruitmentDefinition(action.id) && identity(action.stepId) && identity(action.choiceId);
   if (action.type === 'historical-farewell-choice') return exact(action,[...base,'id','stepId','choiceId']) &&
     isHistoricalFarewellIdV1(action.id) && identity(action.stepId) && identity(action.choiceId);
+  if (action.type === 'begin-cadet-drill' || action.type === 'cancel-cadet-drill')
+    return exact(action, [...base, 'id']) && isCadetDrillV23(action.id);
+  if (action.type === 'cadet-drill-choice')
+    return exact(action, [...base, 'id', 'stepId', 'choiceId']) && isCadetDrillV23(action.id) &&
+      identity(action.stepId) && identity(action.choiceId);
   if (action.type === 'equip-wardrobe') return exact(action, [...base, 'id', 'style']) &&
     isOriginalYautjaWardrobeEligibleV21(action.id) && isExpeditionCrewId(action.id) &&
     normalizeCompanionWardrobeStyleV21(action.style) !== null;
@@ -812,7 +857,14 @@ export function actCompanionResidence(action: CompanionResidenceAction, context:
     ...(state.wardrobesV21 ? { wardrobesV21: state.wardrobesV21.map(record=>({
       id:record.id,style:{...record.style} })) } : {}),
     ...(state.masteryV22 ? { masteryV22: state.masteryV22.map(record=>({
-      id:record.id, receipts:record.receipts.map(receipt=>({ ...receipt })) })) } : {}) };
+      id:record.id, receipts:record.receipts.map(receipt=>({ ...receipt })) })) } : {}),
+    ...(state.trainingV23 ? { trainingV23: state.trainingV23.map(record=>({
+      id:record.id, fatigue:record.fatigue,
+      completed:record.completed.map(receipt=>({ ...receipt, proof:{...receipt.proof},
+        choiceIds:[...receipt.choiceIds] })),
+      active:record.active ? { ...record.active, proof:{...record.active.proof},
+        choiceIds:[...record.active.choiceIds] } : null,
+    })) } : {}) };
   const finish = (message: string, balance = marks, roster?: ExpeditionRoster): CompanionResidenceResult => {
     next.revision += 1;
     return { accepted: true, changed: true, state: next, clanMarks: balance, message, ...(roster ? { expeditionRoster: roster } : {}) };
@@ -880,6 +932,63 @@ export function actCompanionResidence(action: CompanionResidenceAction, context:
         : 'Choix personnel consigné. Le prochain chapitre exige une nouvelle chasse avec le compagnon.');
   }
 
+  if (action.type === 'begin-cadet-drill' || action.type === 'cadet-drill-choice' ||
+      action.type === 'cancel-cadet-drill') {
+    // Training is a physical station operation, never an XP shop. The player
+    // mentors only a previously consented cadet ON THE CURRENT SHIP.
+    const expectedRoom = context.site === 'personal' ? 'training-arena' : 'entrainement';
+    const currentHost: CompanionHost = context.site === 'personal'
+      ? { kind:'personal', shipId:context.selectedShipId }
+      : { kind:'clan', shipId:'avp-predator-mothership' };
+    if (room !== expectedRoom) return refuse('Rejoins le cercle d’entraînement physique de ce vaisseau.');
+    const cadet = next.members.find(member=>member.id===action.id);
+    if (!cadet || !companionHasRecruitment(save, action.id) ||
+        !cadet.installation || !sameCompanionHost(cadet.assignment,currentHost) ||
+        !sameCompanionHost(cadet.installation.host,currentHost) ||
+        cadet.relation !== 'active' || cadet.refit || crewBusy(save,cadet) ||
+        companionResidenceAvailability(save,cadet)!=='ready' ||
+        context.site === 'personal' && !context.ownedShipIds.includes(context.selectedShipId))
+      return refuse('Le cadet, son accord et son alcôve doivent être physiquement présents et disponibles sur cette coque.');
+    const program = cadetDrillProgramV23(action.id)!;
+    const records = next.trainingV23 ?? [];
+    let record = records.find(entry=>entry.id===action.id);
+    if (action.type === 'begin-cadet-drill') {
+      if (record?.active) return same('Cette séance a déjà commencé. Termine-la ou annule-la au cercle.');
+      if ((record?.fatigue??0)>=CADET_DRILL_V23_FATIGUE_CAP)
+        return refuse('Le cadet est fatigué : une nouvelle chasse avec extraction vivante est nécessaire pour récupérer.');
+      if (record && record.completed.length>=CADET_DRILL_V23_LIMIT)
+        return refuse('Le dossier a atteint sa limite de séances vérifiées.');
+      const source=next.masteryV22?.find(entry=>entry.id===action.id)?.receipts??[];
+      const proof=cadetTrainingProofAvailableV23(source,record);
+      if (!proof) return refuse('Une nouvelle chasse en équipe avec ce cadet extrait vivant est requise avant chaque séance.');
+      if (!record) {
+        record={ id:action.id, completed:[], active:null, fatigue:0 };
+        next.trainingV23=[...records,record];
+      }
+      record.active={proof,site:context.site,shipId:currentHost.shipId,choiceIds:[],mentorId:'player'};
+      return finish('L’épreuve de '+program.title+' commence au cercle physique : trois choix tactiques, sans gain XP automatique.');
+    }
+    if (!record?.active) return same('Aucune séance n’est en cours pour ce cadet.');
+    if (record.active.site!==context.site || record.active.shipId!==currentHost.shipId)
+      return refuse('Reviens au cercle du vaisseau où la séance a commencé.');
+    if (action.type === 'cancel-cadet-drill') {
+      record.active=null;
+      return finish('Séance annulée. La preuve de chasse reste disponible et aucun talent n’a été attribué.');
+    }
+    const step=program.stages[record.active.choiceIds.length];
+    if (!step || action.stepId!==step.id) return refuse('Le simulateur attend l’étape tactique suivante.');
+    const choice=step.choices.find(option=>option.id===action.choiceId);
+    if (!choice?.accepted) return refuse(choice?.response??'Décision de simulation inconnue.');
+    record.active.choiceIds.push(choice.id);
+    if (record.active.choiceIds.length<program.stages.length)
+      return finish(choice.response+' La prochaine situation commence au même cercle.');
+    const completed={proof:{...record.active.proof},choiceIds:[...record.active.choiceIds],
+      mentorId:'player' as const,completedRevision:state.revision+1};
+    record.completed.push(completed);
+    record.active=null;
+    record.fatigue=Math.min(CADET_DRILL_V23_FATIGUE_CAP,record.fatigue+CADET_DRILL_V23_FATIGUE_GAIN);
+    return finish(choice.response+' Doctrine '+program.specialty+' acquise : aucune arme, promotion ou XP de chasse inventés.');
+  }
   if (action.type === 'equip-wardrobe') {
     // The existing appearance forge/armoury is a PHYSICAL station; editing a
     // dossier, a reserve unit, an absent film guest or a deployed partner is not.
@@ -1259,6 +1368,11 @@ export function settleCompanionResidenceMission(before: CompanionCampaign, progr
         next.masteryV22 = [...records, record];
       }
       record.receipts.push(receipt);
+      const training = next.trainingV23?.find(entry=>entry.id===member.id);
+      if (training) {
+        const recovered=cadetTrainingRecoverAfterHuntV23(training);
+        training.fatigue=recovered.fatigue;
+      }
     }
   }
   for (const member of next.members) {
