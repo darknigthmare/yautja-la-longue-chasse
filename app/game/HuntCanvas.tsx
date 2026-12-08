@@ -1,7 +1,8 @@
 "use client";
 
 import { huntStructuralBarrierV94 } from "./systems/huntStructuralBarrierV94";
-import { normalizeCooperationBonusV23, type CompanionMasteryV23 } from "./systems/companionCooperationCombatV23";
+import { normalizeCooperationBonusV23 } from "./systems/companionCooperationMathV23";
+import type { CompanionMasteryV23 } from "./systems/companionCooperationCombatV23";
 import { stepHuntPlasmaLock, type HuntPlasmaLock } from "./systems/huntPlasmaTargeting";
 import { loadGauntletRigPartV141 } from "./systems/gauntletMissionVisualV141";
 import { gauntletFrontArmMatrixV145, gauntletRigColorsV139, isGauntletRigSpriteV139 } from "./systems/gauntletRigSpritesV139";
