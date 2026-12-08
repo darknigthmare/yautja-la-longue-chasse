@@ -106,6 +106,46 @@ export default function MobilityGarage({save,suspended=false,onCommand,onMountCo
        {serpentOffer.alreadyOwned?"Reconnaître le serment sans second véhicule":"Recevoir la moto du Serpent"}
      </button>}
    </section>}
+   <section className={styles.notice} data-derelict-clearance-v23={
+     !derelict?'unrecognized':derelict.commissioned?'commissioned':
+     derelict.recovered?'hauled':'authorized'}>
+     <strong>Maître des Forges · droit de récupération V23</strong>
+     <p>Le clan identifie une carcasse complète de transport ordinaire comme abandonnée,
+       sans propriétaire Yautja vivant ni héritier reconnu. Ce contrôle est une coutume
+       originale du clan du jeu, jamais un droit de voler la prise ou le bien d’un autre chasseur.</p>
+     {!derelict?<><p>Mandat : trophée anciennement exposé et porteur personnel réellement acquis,
+       moto de clan, permis, rang Blooded, 100 points d’honneur et accès régulier aux Forges.
+       Aucune propriété ni rang ne sont accordés à cette étape.</p>
+       <button type="button" disabled={!canAuthorizeDerelict}
+         onClick={()=>order({type:'authorize-derelict-v23'})}>
+         Faire reconnaître la carcasse par le maître des Forges
+       </button></>:!derelict.recovered?<><p>Autorisation scellée · preuve de trophée
+         {derelict.proofTrophyId}. Le porteur de trophées doit avoir au moins 70 % de coque
+         et 80 % de réserve. Le corps de transport abandonné pèse 150 kg ; ramène-le au sas.</p>
+       <button type="button" disabled={!canHaulDerelict}
+         onClick={()=>order({type:'start',modelId:DERELICT_RECOVERY_V23.carrierModelId,
+           loaned:false,route:DERELICT_RECOVERY_V23.route})}>
+         Sortir le porteur personnel · rapatrier le véhicule
+       </button></>:!derelict.commissioned?<><p>Carcasse réellement rapportée par la sortie
+         n° {derelict.recovered.runId}. Inspection et réimmatriculation aux
+         Forges : {DERELICT_RECOVERY_V23.restorationMarks} Marques. Le véhicule
+         reste hors service jusqu’à réparation et recharge payées séparément.</p>
+       <button type="button" disabled={!canCommissionDerelict}
+         onClick={()=>{const result=order({type:'commission-derelict-v23',
+           runId:derelict.recovered!.runId,expectedCost:DERELICT_RECOVERY_V23.restorationMarks});
+           if(result?.accepted){setSelected(DERELICT_RECOVERY_V23.lostModelId);
+             setSelectedChassisV21(DERELICT_RECOVERY_V23.chassisIdV21);}}}>
+         Confirmer la réimmatriculation · {DERELICT_RECOVERY_V23.restorationMarks} Marques
+       </button></>:<><p>Châssis récupéré et identifié :
+         <strong> {derelict.commissioned.vehicle.chassisIdV21}</strong>.
+         État {derelict.commissioned.vehicle.condition.toFixed(0)} %,
+         énergie {derelict.commissioned.vehicle.energy.toFixed(0)} %.
+         Répare et recharge avant la première conduite.</p>
+       <button type="button" disabled={!allowed} onClick={()=>{
+         setSelected(DERELICT_RECOVERY_V23.lostModelId);
+         setSelectedChassisV21(DERELICT_RECOVERY_V23.chassisIdV21);
+       }}>Examiner ce châssis au garage</button></>}
+   </section>
    <div className={styles.layout}>
     <aside className={styles.catalogue}><label htmlFor="mobility-filter">Registre du clan</label><select id="mobility-filter" value={filter} onChange={e=>setFilter(e.target.value)} disabled={suspended}><option value="all">Tous les modèles · 50</option><option value="sale">Modèles vendus aux Forges</option><option value="owned">Mon garage</option><option value="pilotable">Modèles pilotables</option><option value="machine">Machines</option><option value="mount">Montures</option></select>
      <div role="list" className={styles.items}>{entries.map(d=><div role="listitem" key={d.id}><button type="button" data-mobility-model={d.id} aria-pressed={selected===d.id} onClick={()=>{setSelected(d.id);setSelectedChassisV21(null);}} disabled={suspended} className={selected===d.id?styles.selected:''}><small>{String(d.index).padStart(2,'0')} · {d.kind==='mount'?'MONTURE':'MACHINE'}</small><strong>{d.name}</strong><span>{ledger.owned.some(v=>v.id===d.id)?'Au garage':save.mountsV153?.mounts.some(v=>v.id===d.id)?'Monture recrutée':modeLabels[d.acquisitionMode]}</span></button></div>)}</div>{entries.length===0&&<p>Aucun modèle dans cette sélection.</p>}
