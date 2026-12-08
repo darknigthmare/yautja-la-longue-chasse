@@ -11,6 +11,9 @@ import { CHASSIS_LIMIT_PER_MODEL_V21, CHASSIS_TOTAL_LIMIT_V21,
   ownedChassisV21, paidChassisModelV21, type ChassisGarageV21 } from './chassisV21';
 import { WRECK_SALVAGE_V22, inspectWreckSalvageV22,
   type WreckSalvageV22 } from './wreckSalvageV22';
+import { DERELICT_RECOVERY_V23, inspectDerelictRecoveryV23,
+  type DerelictRecoveryV23 } from './derelictRecoveryV23';
+import { tribunalAccessV147 } from '../honorTribunalV147';
 export interface OwnedMobility {
   id: string; acquiredBy: 'purchase'|'quest'; condition: number; energy: number; bond: number;
   upgrades: MobilityLevels; distance: number;
@@ -61,6 +64,8 @@ export interface MobilityLedger {
   chassisV21?: ChassisGarageV21;
   /** A real, one-time physical recovered component on the wilderness track. */
   wreckSalvageV22?:WreckSalvageV22;
+  /** Clan-verified original salvage of ONE full worn-out ordinary vehicle. */
+  derelictV23?:DerelictRecoveryV23;
 }
 export const mobilityTrophyHallSlots = (ledger?: MobilityLedger | null): 4|6 => ledger?.trophyHallRefit ? 6 : 4;
 export type MobilityOrder =
@@ -69,6 +74,8 @@ export type MobilityOrder =
   | { type:'claim-serpent-bike'; questId:typeof SERPENT_HUNT_QUEST_V1 }
   | { type:'claim-forge-cooling'; runId:number }
   | { type:'install-wreck-armor-v22'; runId:number; modelId:string; expectedCost:number; chassisIdV21?:string }
+  | { type:'authorize-derelict-v23' }
+  | { type:'commission-derelict-v23'; runId:number; expectedCost:number }
   | { type:'refit-trophy-hall'; trophyId:string; expectedCost:number }
   | { type:'settle-recovery'; expectedCost:number }
   | { type:'buy'; modelId:string; expectedCost:number }
@@ -103,13 +110,16 @@ export function inspectMobilityLedger(raw:unknown,owner:string): {status:'absent
     return {status:'future-version',state:null};
   if(record(raw.wreckSalvageV22)&&typeof raw.wreckSalvageV22.version==='number'&&raw.wreckSalvageV22.version>1)
     return {status:'future-version',state:null};
+  if(record(raw.derelictV23)&&typeof raw.derelictV23.version==='number'&&raw.derelictV23.version>1)
+    return {status:'future-version',state:null};
   if(raw.version!==1||raw.ownerCreatedAt!==owner||!Number.isFinite(Date.parse(owner))||!keys(raw,['version','ownerCreatedAt','revision','circulationPermit','owned','active','nextRunId','lastReport','spentMarks','repairCount','recoveryDebt','recoveryCount','trainingReward',
        ...(Object.hasOwn(raw,'forgeDelivery')?['forgeDelivery']:[]),...(Object.hasOwn(raw,'sandSkimmer')?['sandSkimmer']:[]),
        ...(Object.hasOwn(raw,'trophyHallRefit')?['trophyHallRefit']:[]),
        ...(Object.hasOwn(raw,'serpentHuntRewardV1')?['serpentHuntRewardV1']:[]),
        ...(Object.hasOwn(raw,'forgeCoolingRewardV1')?['forgeCoolingRewardV1']:[]),
        ...(Object.hasOwn(raw,'chassisV21')?['chassisV21']:[]),
-       ...(Object.hasOwn(raw,'wreckSalvageV22')?['wreckSalvageV22']:[])])||
+       ...(Object.hasOwn(raw,'wreckSalvageV22')?['wreckSalvageV22']:[]),
+       ...(Object.hasOwn(raw,'derelictV23')?['derelictV23']:[])])||
      !integer(raw.revision)||typeof raw.circulationPermit!=='boolean'||!Array.isArray(raw.owned)||raw.owned.length>50||!integer(raw.nextRunId,1)||!integer(raw.spentMarks)||!integer(raw.repairCount)||!integer(raw.recoveryDebt)||!integer(raw.recoveryCount))return bad;
   const reward=raw.trainingReward;
   if(reward!==null&&(!record(reward)||!keys(reward,['version','runId','status','course'])||reward.version!==1||
@@ -136,6 +146,29 @@ export function inspectMobilityLedger(raw:unknown,owner:string): {status:'absent
   if(record(reward)&&((reward.status==='claimed')!==ids.has('scout_grav_sled')))return bad;
   if(Object.hasOwn(raw,'chassisV21')&&!inspectChassisGarageV21(
       raw.chassisV21,raw.owned as OwnedMobility[],raw.spentMarks,raw.revision))return bad;
+  if(Object.hasOwn(raw,'derelictV23')){
+    const hall=raw.trophyHallRefit, receipt=inspectDerelictRecoveryV23(
+      raw.derelictV23,record(hall)&&typeof hall.trophyId==='string'?hall.trophyId:'',
+      raw.nextRunId,raw.revision,raw.spentMarks);
+    if(!receipt||!ids.has(DERELICT_RECOVERY_V23.carrierModelId)||
+       !ids.has(DERELICT_RECOVERY_V23.lostModelId)||!raw.circulationPermit)return bad;
+    if(receipt.recovered){
+      const report=raw.lastReport;
+      if(!record(report)||!integer(report.runId,receipt.recovered.runId)||report.runId>=raw.nextRunId)
+        return bad;
+      if(report.runId===receipt.recovered.runId&&
+         (report.modelId!==DERELICT_RECOVERY_V23.carrierModelId||
+          report.result!=='passed'||report.ticks!==receipt.recovered.ticks||
+          report.distance!==receipt.recovered.distance||
+          report.impacts!==receipt.recovered.impacts))return bad;
+    }
+    if(receipt.commissioned){
+      if(raw.owned.length+(record(raw.chassisV21)&&Array.isArray(raw.chassisV21.entries)?
+           raw.chassisV21.entries.length:0)+1>CHASSIS_TOTAL_LIMIT_V21||
+         chassisCountV21(raw as unknown as MobilityLedger,DERELICT_RECOVERY_V23.lostModelId)>
+           CHASSIS_LIMIT_PER_MODEL_V21)return bad;
+    }
+  }
   if(Object.hasOwn(raw,'wreckSalvageV22')){
     const receipt=inspectWreckSalvageV22(raw.wreckSalvageV22,raw.nextRunId,raw.revision);
     if(!receipt||!ids.has(WRECK_SALVAGE_V22.carrierModelId)||!raw.circulationPermit)return bad;
@@ -212,11 +245,16 @@ export function inspectMobilityLedger(raw:unknown,owner:string): {status:'absent
     if(a.modelId===SAND_SKIMMER_MODEL&&route!=='dunes-crossing')return bad;
     if(route&&(!raw.circulationPermit||a.course.cargoDelivered&&a.course.checkpoint!==3))return bad;
     if(route==='forge-delivery'&&(a.loaned||a.modelId!==FORGE_DELIVERY_MODEL||!eligibleForgeBike||delivery!==undefined))return bad;
+    if(route===DERELICT_RECOVERY_V23.route&&(a.loaned||
+       a.modelId!==DERELICT_RECOVERY_V23.carrierModelId||
+       !record(raw.derelictV23)||!record(raw.trophyHallRefit)||
+       Object.hasOwn(raw.derelictV23,'recovered')))return bad;
     if(route===WRECK_SALVAGE_V22.route&&(a.loaned||a.modelId!==WRECK_SALVAGE_V22.carrierModelId||
       !eligibleForgeBike||Object.hasOwn(a,'chassisIdV21')||Object.hasOwn(raw,'wreckSalvageV22')))return bad;
     if(route==='dunes-crossing'&&(a.loaned||a.modelId!==SAND_SKIMMER_MODEL||!skimmer))return bad;
-    if((route==='trophy-convoy'||a.modelId===TROPHY_CARRIER_MODEL)&&
-      (route!=='trophy-convoy'||a.modelId!==TROPHY_CARRIER_MODEL||!a.loaned&&!hall))return bad;
+    if(route==='trophy-convoy'&&(a.modelId!==TROPHY_CARRIER_MODEL||!a.loaned&&!hall))return bad;
+    if(a.modelId===TROPHY_CARRIER_MODEL&&route!=='trophy-convoy'&&
+       route!==DERELICT_RECOVERY_V23.route)return bad;
     if(!a.loaned){
       const owned=ownedChassisV21(raw as unknown as MobilityLedger,a.modelId,
         typeof a.chassisIdV21==='string'?a.chassisIdV21:null);
@@ -246,7 +284,11 @@ export function mobilityServiceQuote(state:MobilityLedger,id:string,type:'repair
 }
 export function mobilityCampaignEligible(campaign:Pick<SaveGame,'prologue'>):boolean {return evaluateClanShipAccess(campaign).allowed;}
 
-type MobilityCampaignEvidence = Partial<Pick<SaveGame,'missionProgress'|'trophies'|'trophyUsagesV147'|'companionResidence'>>;
+type MobilityCampaignEvidence = Partial<Pick<SaveGame,
+  'missionProgress'|'trophies'|'trophyUsagesV147'|'companionResidence'|'justice'|'tribunalV147'>>;
+const derelictClanAccessV23=(campaign:MobilityCampaignEvidence):boolean=>
+  !['exiled','bad-blood'].includes(campaign.justice?.declaration??'recognized')&&
+  tribunalAccessV147(campaign.tribunalV147).city;
 const SANDMAW_MISSION = 'desert-sandmaw';
 export function mobilitySandSkimmerProof(campaign:MobilityCampaignEvidence, trophyId?:string):SandSkimmerReceipt|null {
   const hunt=campaign.missionProgress?.[SANDMAW_MISSION];
@@ -350,7 +392,50 @@ export function actMobility(campaign:MobilityCampaign, command:MobilityCommand, 
   const state=structuredClone(old);let marks=campaign.profile.clanMarks;
   const pay=(cost:number)=>{if(!integer(cost)||cost>marks||state.spentMarks+cost>1e9)return false;marks-=cost;state.spentMarks+=cost;return true;};
   let message='Registre confirmé.';
-  if(command.type==='claim-training'){
+  if(command.type==='authorize-derelict-v23'){
+    const hall=state.trophyHallRefit;
+    const validHonor=integer(campaign.profile.honor,DERELICT_RECOVERY_V23.requiredHonor);
+    if(state.derelictV23||state.active||state.recoveryDebt>0||
+       !state.circulationPermit||!hall||!validHonor||!derelictClanAccessV23(campaign)||
+       mobilityRankIndex(campaign.profile.rankId)<mobilityRankIndex('blooded')||
+       !state.owned.some(v=>v.id===DERELICT_RECOVERY_V23.carrierModelId)||
+       !state.owned.some(v=>v.id===DERELICT_RECOVERY_V23.lostModelId))
+      return refuse('Autorisation refusée : mérite de chasse, propriété du porteur, reconnaissance du clan et casier régulier requis.');
+    state.derelictV23={
+      version:1,siteId:DERELICT_RECOVERY_V23.siteId,
+      ownerFinding:DERELICT_RECOVERY_V23.ownerFinding,
+      quartermaster:DERELICT_RECOVERY_V23.quartermaster,
+      proofTrophyId:hall.trophyId,honorAtClearance:campaign.profile.honor,
+      clearanceRevision:state.revision+1,
+    };
+    message='Le maître des Forges reconnaît un transport ordinaire sans ayant droit connu. Escorte autorisée, sans trophée ni véhicule accordé.';
+  }else if(command.type==='commission-derelict-v23'){
+    const permit=state.derelictV23,recovered=permit?.recovered;
+    if(state.active||state.recoveryDebt>0||!derelictClanAccessV23(campaign)||
+       !recovered||!!permit?.commissioned||command.runId!==recovered.runId||
+       !state.circulationPermit||
+       mobilityRankIndex(campaign.profile.rankId)<mobilityRankIndex('blooded'))
+      return refuse('Réception impossible : carcasse non rapportée, mandat suspendu ou remise déjà faite.');
+    if(state.owned.length+(state.chassisV21?.entries.length??0)+1>CHASSIS_TOTAL_LIMIT_V21||
+       chassisCountV21(state,DERELICT_RECOVERY_V23.lostModelId)>=CHASSIS_LIMIT_PER_MODEL_V21)
+      return refuse('Atelier complet : aucun emplacement libre pour une autre moto ordinaire.');
+    if(command.expectedCost!==DERELICT_RECOVERY_V23.restorationMarks||
+       !pay(DERELICT_RECOVERY_V23.restorationMarks))
+      return refuse('Devis de réimmatriculation périmé ou Marques insuffisantes.');
+    permit.commissioned={
+      runId:recovered.runId,
+      restorationMarks:DERELICT_RECOVERY_V23.restorationMarks,
+      commissionRevision:state.revision+1,
+      vehicle:{
+        id:DERELICT_RECOVERY_V23.lostModelId,acquiredBy:'quest',
+        condition:DERELICT_RECOVERY_V23.commissionedCondition,
+        energy:DERELICT_RECOVERY_V23.commissionedEnergy,
+        bond:0,upgrades:emptyMobilityLevels(),distance:0,
+        chassisIdV21:DERELICT_RECOVERY_V23.chassisIdV21,
+      },
+    };
+    message='Carcasse complète identifiée et réimmatriculée après paiement ; châssis gravement endommagé, à réparer et recharger avant conduite.';
+  }else if(command.type==='claim-training'){
     const reward=state.trainingReward;
     if(state.active||state.recoveryDebt>0)return refuse('Reviens au comptoir et règle les récupérations avant la remise.');
     if(!reward||reward.status!=='available'||command.rewardRunId!==reward.runId||!state.circulationPermit||
@@ -449,6 +534,14 @@ export function actMobility(campaign:MobilityCampaign, command:MobilityCommand, 
         return refuse('Expose une prise dans la Salle des trophées de ton vaisseau pour emprunter le porteur du clan.');
       if(!command.loaned&&(!owned||!state.trophyHallRefit))
         return refuse('L’agrandissement de la Salle des trophées remet le porteur personnel.');
+    }else if(route===DERELICT_RECOVERY_V23.route){
+      if(command.loaned||model.id!==DERELICT_RECOVERY_V23.carrierModelId||
+         !owned||!state.trophyHallRefit||!state.derelictV23||
+         state.derelictV23.recovered||!derelictClanAccessV23(campaign))
+        return refuse('Le rapatriement est réservé au porteur personnel et à une autorisation de clan encore valable.');
+      if(owned.condition<DERELICT_RECOVERY_V23.requiredCondition||
+         owned.energy<DERELICT_RECOVERY_V23.requiredEnergy)
+        return refuse('Répare le porteur à 70 % et recharge-le à 80 % avant le ravin.');
     }else if(!training&&(command.loaned||!owned||model.id===TROPHY_CARRIER_MODEL))
       return refuse('Modèle non possédé ou prêt incompatible.');
     if(route===WRECK_SALVAGE_V22.route&&
@@ -474,6 +567,7 @@ export function actMobility(campaign:MobilityCampaign, command:MobilityCommand, 
     message=route==='trophy-convoy'?(command.loaned?'Porteur prêté par le clan.':'Porteur personnel sorti.')+' Rapporte le coffre de 75 kg au sas.':
       route==='dunes-crossing'?'Piste des dunes ouverte. Surveille la dérive latérale et les portions rocheuses.':
       route===WRECK_SALVAGE_V22.route?'Piste du ravin ouverte. Trouve la pièce après les balises, attache la charge, reviens au sas et remise la moto.':
+      route===DERELICT_RECOVERY_V23.route?'Le porteur suit la route des Anciens : charge les 150 kg, rapporte la carcasse complète et demande son inspection aux Forges.':
       route==='forge-delivery'?'Contrat ouvert. Rejoins le quai nord-ouest et rapporte la caisse au sas.':
       training?'Prêt de formation ouvert, sans propriété ni récompense de rang.':'Engin sorti sur l’aire des convois.';
   }else if(command.type==='drive'){
@@ -503,7 +597,20 @@ export function actMobility(campaign:MobilityCampaign, command:MobilityCommand, 
       state.recoveryDebt+=fee;state.recoveryCount++;
     }
     state.active=null;
-    if(passed&&active.route===WRECK_SALVAGE_V22.route&&command.type==='return'){
+    if(passed&&active.route===DERELICT_RECOVERY_V23.route&&command.type==='return'){
+      const permit=state.derelictV23;
+      if(!permit||permit.recovered)return refuse('Récupération déjà inscrite ou mandat absent.');
+      permit.recovered={
+        runId:active.id,ticks:active.course.tick,
+        distance:active.course.distance,impacts:active.course.impacts,
+        finalCondition:active.course.condition,
+        cargoKg:DERELICT_RECOVERY_V23.originalCargoKg,
+        recoveredRevision:state.revision+1,
+      };
+      message='Carcasse complète ramenée sous mandat de clan. Inspection et frais de réimmatriculation requis.';
+    }else if(active.route===DERELICT_RECOVERY_V23.route&&command.type==='return'){
+      message='Le porteur est revenu sans carcasse complète : aucun châssis ajouté.';
+    }else if(passed&&active.route===WRECK_SALVAGE_V22.route&&command.type==='return'){
       // Exact native cargo and true finish/ticks are verified by the shared
       // physical course before issuing the ONE non-transferable receipt.
       state.wreckSalvageV22={
