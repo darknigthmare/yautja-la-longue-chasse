@@ -1,0 +1,83 @@
+name: Yautja Forge Materials & Crafting QA
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'app/game/systems/fieldToolForgeV1.ts'
+      - 'app/game/ConservationPanelV112.tsx'
+      - 'app/game/GameClient.tsx'
+      - 'tests/field-tool-forge-v1.test.mjs'
+      - 'tests/harvest-inventory-v112.test.mjs'
+      - 'tests/trophy-usages-v147.test.mjs'
+      - '.github/workflows/forge-crafting-v1.yml'
+  push:
+    branches: [docs/ownership-customization-alignment-20261207]
+    paths:
+      - 'app/game/systems/fieldToolForgeV1.ts'
+      - 'app/game/ConservationPanelV112.tsx'
+      - 'app/game/GameClient.tsx'
+      - 'tests/field-tool-forge-v1.test.mjs'
+      - '.github/workflows/forge-crafting-v1.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: forge-crafting-v1-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  crafting:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+      NEXT_TELEMETRY_DISABLED: '1'
+      CI: '1'
+    steps:
+      - name: Checkout sources without unneeded 3 GB art packs
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/*/
+            /app/
+            /tests/
+            /package.json
+            /package-lock.json
+            /tsconfig.json
+            /next.config.*
+            /eslint.config.*
+            /public/game/assets/v15/trophies/manifest.json
+            /public/game/assets/v16/franchise-trophies/manifest.json
+            /public/game/assets/v17/enemy-trophies/manifest.json
+            /public/game/ships/v13/classic-predator-spaceship-top.webp
+      - name: Use Node 22 and package cache
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Install locked game packages
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Verify native trophy exchange, real material use and field tool wear
+        run: >-
+          node --experimental-strip-types --test --test-concurrency=1
+          tests/field-tool-forge-v1.test.mjs
+          tests/trophy-usages-v147.test.mjs
+          tests/harvest-inventory-v112.test.mjs
+          tests/mobility-forge-cooling-v1.test.mjs
+      - name: Generate project types
+        run: node node_modules/next/dist/bin/next typegen
+      - name: Check TypeScript compilation
+        run: npm run typecheck
+      - name: Lint craft/reducer and tool widget
+        run: >-
+          node node_modules/eslint/bin/eslint.js --max-warnings=0
+          app/game/systems/fieldToolForgeV1.ts
+          app/game/ConservationPanelV112.tsx
