@@ -456,3 +456,44 @@ autorisé par le roster de campagne, les ascenseurs et collisions du
 même `HuntCanvas`, les épaves et remorqueurs persistants, les
 droits de prise avec équipage assigné, puis les sprites et
 cinématiques 1:1 soumis à revue artistique.
+
+## V5.2 — dangereux compartiments sourcés du HuntCanvas (lot connecté, CI en attente)
+
+Le rapport réel d'aller transmet maintenant le **plan des dangers de l'instance HuntCanvas** :
+identifiants, type, coordonnées, dimensions, dégâts/seconde, cycles actifs et temps
+écoulé. Au retour, le sous-système `projectBoardingWorldHazardsV5` inverse
+leur axe X par rapport aux mêmes ponts et **ne simule que les installations qui
+atteignent réellement la bande de sol**. Un danger situé sur une plateforme
+supérieure n'est pas artificiellement plaqué sur la voie du joueur.
+
+- Si ce relevé existe, même vide, les obstacles de sécurité et sentinelles
+  V2 tirés d'un hash ne sont plus ajoutés au retour. Un vaisseau sans tel obstacle
+  connu n'en reçoit pas magiquement après la chasse. Les dangers **causés par un
+  sabotage réel** restent distincts.
+- Les dégâts continus sont calculés sur la portion du chemin réellement traversée,
+  avec son exposition, et les installations cycliques reprennent leur phase
+  depuis le temps mesuré dans `HuntCanvas`. Camouflage ne protège pas de
+  la vapeur ou d'un phénomène environnemental.
+- Une pause ne fait pas avancer ces cycles. La santé et les fractions de
+  dégâts en cours restent sauvegardées ; `nativeHazardsV5`,
+  `nativeElapsedV5` et `nativeDamageRemainderV5` sont des champs
+  **facultatifs** pour garder les anciens checkpoints V4 valides.
+- Le serveur de sauvegarde refuse les dangers aux coordonnées hors de la coque,
+  les cycles impossibles et la réécriture d'une liste ou d'un temps de
+  danger déjà enregistrés pendant la reprise.
+- La scène visuelle marque comme réellement simulées les installations
+  source de ce registre. Les autres dispositifs du décor restent
+  **visuels seulement**, jamais présentés comme une collision validée.
+
+**Limite importante :** c'est encore une simulation de bande de sol en 1D.
+Les plateformes, ascenseurs, coursives superposées, portes mobiles et
+IA tactiques du `HuntCanvas` original ne sont pas encore exécutés en
+continu dans le même moteur de retour. Les nouvelles captures ne prouvent
+ni un intérieur 1:1, ni une traversée multi-ponts en hauteur. Les captifs
+et les acolytes ne sont pas créés par ce relevé.
+
+**Tests ajoutés** : dangers source vs faux obstacles, exclusion des
+installations des étages supérieurs, phase de laser périodique,
+dégâts continus, pause, ancien fallback, checkpoint intact/corrompu.
+Le typecheck et les tests GitHub Actions du dernier lot sont encore
+à confirmer avant de qualifier V5.2 de validé.
