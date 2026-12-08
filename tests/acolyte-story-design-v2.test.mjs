@@ -115,17 +115,24 @@ test('production CSV retains all baseline deliverables and traceable artisanat r
 
 // V7 contracts replay the existing eight physical hunts; they are not the
 // 120 bespoke V2 chapters. The identity map and stage sequence must be stable.
-test('nineteen loyal companion arcs stage 114 actual campaign contracts without duplicating narrative maps',()=>{
+test('thirty-three independent loyalty arcs stage 198 actual campaign contracts without duplicating narrative maps',()=>{
   const text=readFileSync(new URL('../app/game/systems/companionLoyaltyContractsV1.ts',import.meta.url),'utf8');
   const match=text.match(/export const COMPANION_LOYALTY_CONTRACTS_V1 = (\[[\s\S]*?\]) as const;/);
   assert.ok(match,'literal V1 contract catalogue must remain auditable');
-  const arcs=JSON.parse(match[1]);
-  assert.equal(arcs.length,19);
+  const base=JSON.parse(match[1].replace(/,\s*\.\.\.ADDITIONAL_HERO_LOYALTY_CONTRACTS_V20\s*,?\s*(?=\])/,''));
+  const added=readFileSync(new URL('../app/game/systems/additionalCanonicalHeroesV20.ts',import.meta.url),'utf8');
+  const addedMatch=added.match(/export const ADDITIONAL_HERO_LOYALTY_CONTRACTS_V20 = (\[[\s\S]*?\]) as const;/);
+  assert.ok(addedMatch);
+  const addedArcs=JSON.parse(addedMatch[1]);
+  assert.equal(addedArcs.length,14);
+  const arcs=[...base,...addedArcs];
+  assert.equal(arcs.length,33);
   const allowed=new Set(['cadet-sable','cadet-cendre','serpent-vanguard','cinder-warden',
     'lance-fendue','ash-scar','cold-trace','avp-scar-memory','avp-celtic-memory',
     'avp-chopper-memory','phg-exalted-guest','avp-dark-guest',
     'avp-scar-pre2004','avp-celtic-pre2004','avp-chopper-pre2004',
     'pred-jungle-pre1987','pred2-city-pre1997','pred-jungle-memory','pred2-city-memory']);
+  for(const arc of addedArcs) allowed.add(arc.id);
   assert.deepEqual(new Set(arcs.map(arc=>arc.id)),allowed);
   const ids=new Set();
   for(const arc of arcs) {
@@ -143,5 +150,5 @@ test('nineteen loyal companion arcs stage 114 actual campaign contracts without 
       else assert.deepEqual(chapter.choiceOptions.map(c=>c.id),['respect','rupture']);
     }
   }
-  assert.equal(ids.size,114);
+  assert.equal(ids.size,198);
 });
