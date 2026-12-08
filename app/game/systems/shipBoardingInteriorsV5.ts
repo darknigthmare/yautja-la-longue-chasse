@@ -181,7 +181,7 @@ function addPhysicalCoverAndGalleriesV5(level: HuntCustomLevelV1, plan: ShipInte
   // Working gravity lift: x/z world positions overlap the elevated walkway.
   // The combat runtime applies vertical liftSpeed and the actual one-way
   // platform, so the hunter can enter the upper gallery without teleporting.
-  const liftPrimitives: HuntTerrainPrimitiveV1[] = plan.rooms.flatMap((room, index) => {
+  const liftPrimitives: HuntTerrainPrimitiveV1[] = plan.rooms.flatMap((room, index): HuntTerrainPrimitiveV1[] => {
     const gallery = platforms.find(item => item.id === level.id + "-gallery-" + index);
     if (!gallery) return [];
     const x = Math.round(gallery.x + 14);
