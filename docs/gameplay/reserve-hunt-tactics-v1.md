@@ -91,14 +91,34 @@ La validation a aussi corrigé la fin d'approche du traqueur Yautja, qui restait
 | Contrats gantelet V133/V141 | 9 cas réussis. |
 | Total de logique et rendu | **143 cas distincts réussis**, aucun ignoré. |
 | ESLint ciblé sur les sources, tests et recette modifiés | Réussi. |
-| TypeScript global, GameClient et sauvegardes compris | [Réussi sur les sources tactiques c7c4b86](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48106632726/job/147620077569). |
-| Build frontend `vinext` | [Réussi sur les mêmes sources tactiques](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48106632352/job/147620067498). |
-| Recette navigateur du lot tactique | Premier parcours distant : 52 contrôles réussis, dont capture, retour du groupe, bilan, archivage, mains nues et sortie sauvegardée. Le scénario armé indépendant est relancé après correction de son sélecteur. |
+| TypeScript global, GameClient et sauvegardes compris | [Réussi sur b6000ab](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48111462098/job/147637324783). |
+| Build frontend `vinext` | [Réussi sur le même commit](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48111462681/job/147637326258). |
+| Recette navigateur complète du lot tactique | **58 contrôles réussis**, aucune exception et aucune ressource demandée manquante. [Job exécuté](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48111462098/job/147637325396). |
 
-Le premier lot de 141 tests a ensuite passé intégralement dans la CI. Deux régressions supplémentaires concernent le pilote de test : repartir d'une position légale près d'un obstacle, puis approcher une proie dont le centre est trop proche d'un couvert pour le gabarit du joueur. Les 28 cas de la suite simulation V2 réussissent après ces corrections, qui ne modifient pas le moteur du jeu. Le total de 143 ne compte aucune répétition.
+Le lot final de **143 tests** a passé intégralement dans la CI, sans échec, annulation ni test ignoré. Deux régressions supplémentaires concernent le pilote de test : repartir d'une position légale près d'un obstacle, puis approcher une proie dont le centre est trop proche d'un couvert pour le gabarit du joueur. Les 28 cas de la suite simulation V2 réussissent après ces corrections, qui ne modifient pas le moteur du jeu. Le total ne compte aucune répétition.
 
 Le pilote garde une marge de navigation de 30 unités; seul le raccord depuis la position légale du joueur utilise son vrai rayon de 18. Pour une proie près du couvert, il choisit une approche accessible avec ligne libre à moins de 64 unités, puis continue à émettre les commandes ordinaires de déplacement, de neutralisation et de capture. Le marché conserve ses noms individuels incluant le convoi : le scénario armé lit désormais ce nom dans l'offre réelle, au lieu de chercher un titre incomplet.
 
 Le [workflow Réserves](../../.github/workflows/reserve-hunt-tactics.yml) automatise le graphe TypeScript global et, dans un autre job, ces treize suites puis le parcours navigateur. Il utilise le headless shell correspondant au `playwright-core` verrouillé, conserve les empreintes des sources ainsi que les captures et rapports, y compris en cas d'échec. Les changements de Réserves, de sauvegarde, de GameClient ou des dépendances déclenchent ce contrôle dans la PR; le push sur `main` le reconduit après intégration.
+
+La recette joue la préparation, le largage avec acolyte et chien, les trois vues, les sauts, le scan, les ordres, la pause et ses onglets, les formats mobiles, le refus d'écriture, son réessai exact et le rechargement. Elle poursuit la même proie, mesure les jauges de neutralisation et de fermeture du caisson, vérifie le retour automatique malgré un ancien cap manuel, rappelle physiquement les survivants, clôt le bilan puis archive. Une seconde sortie vérifie les mains nues et la sortie sauvegardée. Une campagne indépendante conserve l'armement original de Sere Voss, observe l'annonce de sa rafale, l'impact et la récupération, puis recharge exactement la mémoire de rencontre.
+
+| Fenêtre de recette | Hauteur du terrain | Part de la hauteur totale |
+| --- | --- | --- |
+| 1 440 × 900 | 739,5 px | 82,2 % |
+| 390 × 844 | 532,3 px | 63,1 % |
+| 360 × 800 | 490,5 px | 61,3 % |
+
+Les boutons tactiles conservent une cible d'au moins 44 px. La pause garde ses actions dans la fenêtre et son contenu long défile à l'intérieur du panneau. Ces mesures décrivent l'interface exécutée dans le banc de recette; elles ne constituent pas une mesure de fréquence d'images.
+
+## Captures et preuves conservées
+
+Les captures proviennent de l'exécution réussie du commit `b6000ab2c603a2237c452a7ddece6283751bc970`. Les SHA-256 des **20 sources suivies** dans le [rapport navigateur](reserve-hunt-tactics-evidence/browser-qa.json) correspondent au checkout de livraison. Les captures n'ont pas été retouchées.
+
+- [Traque isométrique](reserve-hunt-tactics-evidence/isometric.png), [passage latéral](reserve-hunt-tactics-evidence/side.png) et [combat en profondeur](reserve-hunt-tactics-evidence/depth.png).
+- [Carte tactique nommée](reserve-hunt-tactics-evidence/tactical-map.png) et [cap de retour après capture](reserve-hunt-tactics-evidence/return-route.png).
+- [Attaque humaine annoncée](reserve-hunt-tactics-evidence/telegraph.png) et [bilan individuel](reserve-hunt-tactics-evidence/debrief.png).
+- [Terrain sur mobile](reserve-hunt-tactics-evidence/mobile.png) et [carte sur mobile](reserve-hunt-tactics-evidence/mobile-map.png).
+- [Manifeste de vérification](reserve-hunt-tactics-evidence/verification.json), [journal des 143 tests](reserve-hunt-tactics-evidence/node-tests.log) et [journal des 58 contrôles navigateur](reserve-hunt-tactics-evidence/browser.log).
 
 Les preuves historiques V2 restent conservées avec leurs propres empreintes de source. Le banc navigateur utilise les vrais composants, le moteur, le writer, le stockage local et le parseur dans une campagne isolée. Il ne remplace pas un parcours complet de GameClient en production, une mesure de performances sur matériel cible ou un essai à la manette physique.

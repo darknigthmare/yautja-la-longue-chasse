@@ -1,0 +1,73 @@
+{
+  "sourceCommit": "b6000ab2c603a2237c452a7ddece6283751bc970",
+  "sourceTree": "f7ab319c1ecc47669da747fe356aa48218a79c84",
+  "verifiedAt": "2026-12-08T16:57:32Z",
+  "nodeTests": {
+    "passed": 143,
+    "failed": 0,
+    "skipped": 0
+  },
+  "browser": {
+    "passed": 58,
+    "errors": [],
+    "missing": []
+  },
+  "typecheck": {
+    "status": "success",
+    "run": 48111462098,
+    "job": 147637324783
+  },
+  "browserJob": {
+    "status": "success",
+    "run": 48111462098,
+    "job": 147637325396
+  },
+  "vinextBuild": {
+    "status": "success",
+    "run": 48111462681,
+    "job": 147637326258
+  },
+  "artifact": {
+    "id": 16190343183,
+    "sha256": "200e2754654853c9f4157633f0a677c8742052d5a93ac68f530cc25fff038cde"
+  },
+  "images": {
+    "isometric.png": {
+      "from": "02-isometric-hunt.png",
+      "sha256": "bb969c187fa208434185b71eb5c3fbdedd8d7e15b49c9e42272d93f8dba54921"
+    },
+    "tactical-map.png": {
+      "from": "02a-pause-tactical-map.png",
+      "sha256": "803c800d82baafedea795db6153236abffd45ec9c700f6e5d85a8f16cbed2014"
+    },
+    "side.png": {
+      "from": "03-side-forest.png",
+      "sha256": "4dac32454a9dcf8e0871c51808b56c1ab55bc0d355381b28bed84f5dd3e638dc"
+    },
+    "mobile.png": {
+      "from": "04-side-mobile390.png",
+      "sha256": "6e80a6ad06d090e5c1e93ebaa55e716edf9a90c2bdb381adef359f7159f9b2ca"
+    },
+    "mobile-map.png": {
+      "from": "04a-pause-map-mobile390.png",
+      "sha256": "eab498ee1fb28822c041cdb52f6369e61d37bed5a62ac153bd1e7ff1f305d07b"
+    },
+    "depth.png": {
+      "from": "05-depth-combat.png",
+      "sha256": "8bedbb8bfbce206a8e2696a661d68d500665add0cd5aad1b5230e095a98e8eb7"
+    },
+    "return-route.png": {
+      "from": "06b-return-route.png",
+      "sha256": "d33118237d5a2953d69a6d32897a9387a9904698e01e36754464149362a0ac60"
+    },
+    "debrief.png": {
+      "from": "07-hybrid-debrief.png",
+      "sha256": "f40ce97a3db470050ac22d594c978fac151b5ca6113c2722d30269fdd9718e17"
+    },
+    "telegraph.png": {
+      "from": "08-armed-encounter-telegraph.png",
+      "sha256": "918addd26c03c95ce6272d2a422b124bcf9df2e332b74d8282335aef54d266b1"
+    }
+  },
+  "scope": "Isolated real reserve UI, simulation, writer, localStorage and parser. Keyboard and pointer; no physical gamepad or full production GameClient walkthrough."
+}
