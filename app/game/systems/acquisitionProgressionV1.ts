@@ -177,7 +177,7 @@ function mobileWays(model: MobilityDefinition): AcquisitionWayEntryV1[] {
 function mobileProfiles(save: SaveGame): AcquisitionProgressionProfileV1[] {
   const mobility = inspectMobilityLedger(save.mobilityV1, save.createdAt);
   const mounts = inspectMountsV153(save.mountsV153, save.createdAt);
-  return MOBILITY_CATALOGUE.map(model => {
+  const catalogueProfiles=MOBILITY_CATALOGUE.map(model => {
     const vehicle = mobility.status === "valid" ? mobility.state?.owned.find(item => item.id === model.id) : undefined;
     const mount = mounts.status === "valid" ? mounts.state?.mounts.find(item => item.id === model.id) : undefined;
     const biological = model.kind === "mount";
@@ -230,6 +230,37 @@ function mobileProfiles(save: SaveGame): AcquisitionProgressionProfileV1[] {
       source: model.source_class + " · " + model.acquisition + " · " + model.productionStatus,
     } as AcquisitionProgressionProfileV1;
   });
+  // Unlike the model catalogue, each extra record is a REAL paid individual
+  // with independent modules, odometer and paint; not a new breed/model card.
+  const realChassis=mobility.status==='valid'?(mobility.state?.chassisV21?.entries??[]):[];
+  const chassisProfiles:AcquisitionProgressionProfileV1[]=realChassis.flatMap(chassis=>{
+    const model=MOBILITY_CATALOGUE.find(item=>item.id===chassis.id);
+    if(!model||model.kind!=='machine')return [];
+    const tier=Math.max(1,Math.min(5,model.tier));
+    const upgrades=(['drive','armor','cargo','cooling'] as const)
+      .reduce((sum,id)=>sum+chassis.upgrades[id],0);
+    const stats=[
+      ...mobileStats(model,chassis),
+      stat('chassisIdV21','Immatriculation physique',chassis.chassisIdV21,'','runtime'),
+      stat('purchaseCostV21','Prix réellement payé',chassis.purchaseCostV21,'Marques','runtime'),
+      stat('purchaseRevisionV21','Révision du reçu',chassis.purchaseRevisionV21,'','runtime'),
+      stat('bodyPaintV20','Peinture carrosserie',chassis.liveryV20?.body??'origine','','runtime'),
+      stat('trimPaintV20','Peinture carénage',chassis.liveryV20?.trim??'origine','','runtime'),
+      stat('signalPaintV20','Feux de position',chassis.liveryV20?.signal??'origine','','runtime'),
+    ];
+    return [{
+      kind:'vehicle' as const,id:'vehicle-instance:'+chassis.chassisIdV21,
+      label:model.name+' · '+chassis.chassisIdV21,sourceId:model.id,
+      tier,rarity:grade(tier),recommendedLevel:tierLevel(tier),targetCap:50,
+      levelSource:'native-upgrade-stage' as const,currentStage:1+upgrades,
+      currentStageLabel:'Palier atelier du châssis physique (non XP)',owned:true,
+      acquisition:[way('shop','runtime',
+        'Châssis déjà acheté aux Forges ; prix et révision inscrits dans mobilityV1.',
+        chassis.purchaseCostV21)],
+      stats,source:'mobilityV1.chassisV21 · '+model.source_class,
+    } as AcquisitionProgressionProfileV1];
+  });
+  return [...catalogueProfiles,...chassisProfiles];
 }
 
 /** Proposed 0–10 ship-class balance values: NOT current physics or canon stats. */
