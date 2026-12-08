@@ -10,6 +10,7 @@ import { isHazardActive, resolveNearestSafeGroundX, type WorldBlueprint, type Wo
 import { createHuntPodRecovery, cloneHuntPodRecovery, restoreHuntPodRecovery, type HuntPodRecovery } from './huntPodRecovery';
 import { isCompanionMasteryEligibleV22, MASTERY_V22_MAX_DAMAGE_BONUS,
   type CompanionMasteryCombatV22 } from './companionMasteryV22';
+import { isCadetDrillV23, type CadetDrillSpecialtyV23 } from './companionTrainingV23';
 
 export type HuntCompanionOrder = 'follow' | 'hold';
 export type HuntCompanionStatus = 'active' | 'downed' | 'boarding' | 'extracted' | 'left-behind';
@@ -237,6 +238,8 @@ export interface CompanionStepInput {
   loyaltyPledgedIds?: ReadonlySet<ExpeditionMemberId>;
   /** Validated V22 earned bonuses; frozen on mission entry, original Yautja only. */
   masteryCombatV22?: Readonly<Partial<Record<ExpeditionMemberId, CompanionMasteryCombatV22>>>;
+  /** Only physically trained original cadets. There are no additional actors. */
+  trainingDoctrineV23?: Readonly<Partial<Record<ExpeditionMemberId, CadetDrillSpecialtyV23>>>;
   extracting: boolean;
   boardingProgress?: number;
 }
@@ -326,10 +329,12 @@ export function stepHuntCompanions(state: HuntInsertionState, input: CompanionSt
     const escortX = input.extracting && Math.abs(leader.x - input.world.extraction.x) < 230
       ? input.world.extraction.x + (index === 0 ? -55 : 55)
       : leader.x - input.player.facing * (100 + index * 95);
+    const rearGuardReach = isCadetDrillV23(member.id) && member.id === 'cadet-cendre' &&
+      input.trainingDoctrineV23?.[member.id] === 'rear-guard' ? 115 : 100;
     const target = member.status !== 'active' ? undefined : input.enemies.filter(enemy => enemy.active && enemy.alive && !enemy.boss &&
       companionMayEngage(enemy, state, input) &&
       Math.abs(point(enemy).x - leader.x) <= 720 && Math.abs(point(enemy).y - self.y) < 90 &&
-      Math.abs(point(enemy).x - self.x) <= (member.order === 'hold' ? 100 : 240) &&
+      Math.abs(point(enemy).x - self.x) <= (member.order === 'hold' ? rearGuardReach : 240) &&
       huntInsertionLineOfSight(self, point(enemy), input.world, input.covers))
       .sort((a, b) => Math.abs(point(a).x - self.x) - Math.abs(point(b).x - self.x))[0];
     const targetX = target ? point(target).x - Math.sign(point(target).x - self.x) * 76 : escortX;
@@ -337,7 +342,11 @@ export function stepHuntCompanions(state: HuntInsertionState, input: CompanionSt
     const gap = targetX - self.x;
     const moving = canMove && Math.abs(gap) > 16;
     const direction = moving ? Math.sign(gap) : 0;
-    const speed = member.health < member.maxHealth * .3 ? 125 : 205;
+    const disciplinedTracker = isCadetDrillV23(member.id) && member.id === 'cadet-sable' &&
+      input.trainingDoctrineV23?.[member.id] === 'tracking';
+    // No collision bypass: trained tracker only receives 15 u/s more pace
+    // while healthy and following a real, reachable leader.
+    const speed = member.health < member.maxHealth * .3 ? 125 : 205 + (disciplinedTracker ? 15 : 0);
     const committedVelocityX = member.velocityX;
     member.velocityX = direction * Math.min(speed, Math.abs(gap) * 3);
     if (member.jumpTargetX !== null && !member.grounded) member.velocityX = committedVelocityX;
