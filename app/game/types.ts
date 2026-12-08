@@ -624,6 +624,8 @@ export interface MissionResult {
   /** V7: one exact authored 2D world and hunter physical body at the outbound
    * extraction checkpoint; never regenerated independently on the return. */
   boardingWorldGeometryV7?: import("./systems/shipBoardingReturnPhysicsV7").BoardingReturnWorldSourceV7;
+  /** V10: eyewitness report from actual original captive bodies in HuntCanvas. */
+  boardingCaptivesWitnessV10?: import("./systems/shipBoardingCaptivesV10").BoardingCaptiveWitnessV10;
   boardingWorldHazardsV5?: {
     id: string; kind: string; x: number; y: number; width: number; height: number;
     damagePerSecond: number;
