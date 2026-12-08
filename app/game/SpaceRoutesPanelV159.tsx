@@ -6,6 +6,7 @@ import { GalaxyRouteDestinationContext } from "./GalaxyRouteDestinationContext";
 import styles from "./SpaceRoutesPanelV159.module.css";
 import { shipForId } from "./shipCatalogue";
 import { pendingSpaceTravelContactV1 } from "./systems/spaceTravelBoardingV1";
+import { routeHullStatusR1C, SPACE_ROUTE_HULL_RESTRICTED_R1C } from "./systems/spaceRouteHullR1C";
 import {
   SPACE_ROUTE_DESTINATIONS_V159,
   SPACE_ROUTE_TYPES_V159,
@@ -17,6 +18,7 @@ import {
   spaceRoutesFromV159,
   spaceSystemNameV159,
   spaceLegacyTripV159,
+  spaceHullForPersonalShipV159,
   createSpaceRoutesV159,
   type SpacePersonalShipV159,
   type SpaceRoutesActionV159,
@@ -60,6 +62,8 @@ export default function SpaceRoutesPanelV159({ ownerCreatedAt, state, ship, disa
   const trip = view.trip;
   const returnV1 = trip?.returnV1 ?? null;
   const lastRetreatV1 = view.retreatLogV1?.at(-1) ?? null;
+  const hullR1C = spaceHullForPersonalShipV159(view, ship);
+  const hullStatusR1C = hullR1C ? routeHullStatusR1C(hullR1C.integrityPercent) : null;
   const neutralContactBeforeReturn = pendingSpaceTravelContactV1(view, ship)?.stance === "passant";
   const itineraryOrigin = trip?.toSystemId ?? view.currentSystemId;
   const itinerary = destination ? planSpaceRouteV159(itineraryOrigin, destination) : null;
@@ -108,6 +112,46 @@ export default function SpaceRoutesPanelV159({ ownerCreatedAt, state, ship, disa
           {ship.owned && ship.shipId ? `Vaisseau personnel : ${shipForId(ship.shipId).name}` : ship.reason}
         </p>
       </header>
+
+      {hullR1C && (
+        <section className={styles.note} data-space-hull-r1c={hullStatusR1C}
+          aria-label="État persistant de la coque">
+          <h3>État de coque · même instance</h3>
+          <p role="status">Intégrité réellement constatée au combat : {hullR1C.integrityPercent} %.
+            {" "}État : {hullStatusR1C === "operational" ? "opérationnel" :
+              hullStatusR1C === "restricted" ? "poussée limitée par sécurité" :
+              hullStatusR1C === "critical" ? "coque critique" : "coque détruite / immobilisée"}.
+            {" "}{hullR1C.stabilized ? "Redistribution de puissance active (provisoire)." :
+              hullR1C.diagnosed ? "Diagnostic effectué." : "Diagnostic à effectuer."}
+          </p>
+          <p>Aucune valeur de coque n'est restaurée par un changement d'écran ou une stabilisation provisoire.</p>
+          {trip && (
+            <div className={styles.choices}>
+              {hullR1C.integrityPercent > 0 && !hullR1C.diagnosed && (
+                <button type="button" className="ghost-button" disabled={disabled}
+                  onClick={() => run({kind:"hull-diagnose"})}>Diagnostiquer les avaries</button>
+              )}
+              {hullR1C.diagnosed && !hullR1C.stabilized &&
+                  hullR1C.integrityPercent > 0 &&
+                  hullR1C.integrityPercent <= SPACE_ROUTE_HULL_RESTRICTED_R1C && (
+                <button type="button" className="ghost-button" disabled={disabled}
+                  onClick={() => run({kind:"hull-stabilize"})}>Redistribuer la puissance provisoirement</button>
+              )}
+              {hullR1C.integrityPercent <= 15 && !trip.distressR1C && (
+                <button type="button" className="ghost-button" disabled={disabled}
+                  onClick={() => run({kind:"send-distress"})}>Émettre une balise de détresse</button>
+              )}
+              {trip.distressR1C && <p role="status">
+                Balise de détresse émise sur ce voyage. Aucun secours n'est encore arrivé ni confirmé.
+              </p>}
+            </div>
+          )}
+          {!trip && hullStatusR1C !== "operational" && (
+            <p>Une réparation réelle exige un atelier et des ressources enregistrés. Cette console
+              n'accorde ni réparation gratuite ni droits sur une autre coque.</p>
+          )}
+        </section>
+      )}
 
       {confirmW3S18Post && !trip && (
         <div className={styles.note}>
@@ -248,11 +292,17 @@ export default function SpaceRoutesPanelV159({ ownerCreatedAt, state, ship, disa
                     <button type="button" className="ghost-button" disabled={disabled || returnV1.speed <= 0}
                       onClick={() => run({ kind: "return-throttle", direction: -1 })}>Freiner d'un cran</button>
                     {returnV1.phase === "burn" && (
-                      <button type="button" className="ghost-button" disabled={disabled || returnV1.speed >= 2}
+                      <button type="button" className="ghost-button"
+                        disabled={disabled || returnV1.speed >= 2 ||
+                          !!(hullR1C && hullR1C.integrityPercent <= SPACE_ROUTE_HULL_RESTRICTED_R1C &&
+                            (!hullR1C.stabilized || returnV1.speed >= 1))}
                         onClick={() => run({ kind: "return-throttle", direction: 1 })}>Pousser d'un cran</button>
                     )}
                     {returnV1.phase === "burn" && (
-                      <button type="button" className="alien-button" disabled={disabled || returnV1.speed === 0}
+                      <button type="button" className="alien-button"
+                        disabled={disabled || returnV1.speed === 0 ||
+                          hullR1C?.integrityPercent === 0 ||
+                          !!(hullR1C && hullR1C.integrityPercent <= SPACE_ROUTE_HULL_RESTRICTED_R1C && !hullR1C.stabilized)}
                         onClick={() => run({ kind: "return-burn" })}>Traverser le segment de retour</button>
                     )}
                     {returnV1.phase === "brake" && (
