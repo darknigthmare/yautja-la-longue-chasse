@@ -31,11 +31,12 @@ function walk(roomId, from, to) {
   return { actor, steps, plan };
 }
 
-test('all seven durable rooms have an authored physical room and two reciprocal doors', () => {
+test('all nine durable rooms have an authored physical room and reciprocal doors', () => {
   assert.deepEqual(Object.keys(rooms).sort(), [...CLAN_SHIP_ROOM_IDS].sort());
   for (const room of Object.values(rooms)) {
-    assert.equal(room.doors.length, 2);
-    assert.equal(new Set(room.doors.map(door => door.targetRoomId)).size, 2);
+    const expected = room.id === 'hangar' ? 4 : ['armurerie', 'soins'].includes(room.id) ? 3 : 2;
+    assert.equal(room.doors.length, expected);
+    assert.equal(new Set(room.doors.map(door => door.targetRoomId)).size, expected);
     for (const door of room.doors) {
       assert.notEqual(door.targetRoomId, room.id);
       assert(rooms[door.targetRoomId].doors.some(reverse => reverse.targetRoomId === room.id));
@@ -56,11 +57,11 @@ test('new entry, every reverse doorway spawn, door points and service approaches
   }
 });
 
-test('shortest interroom routes cover all 49 pairs without invented passages or more than 3 doors', () => {
+test('shortest interroom routes cover all 81 pairs without invented passages or more than 4 doors', () => {
   for (const from of CLAN_SHIP_ROOM_IDS) for (const to of CLAN_SHIP_ROOM_IDS) {
     const route = api.clanShipInteriorRoomRoute(from, to);
     assert.equal(route[0], from); assert.equal(route.at(-1), to);
-    assert(route.length <= 4);
+    assert(route.length <= 5);
     assert.equal(new Set(route).size, route.length);
     for (let i = 1; i < route.length; i++) assert(rooms[route[i - 1]].doors.some(door => door.targetRoomId === route[i]));
   }

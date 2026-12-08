@@ -1,5 +1,12 @@
 # Gadgets de terrain de Wolf — V1
 
+**Suite V3 :** les gestes décrits ici conservent leurs règles. La
+[mallette Wolf](field-supply-v3.md) ajoute leur stock persistant au poste de
+reconnaissance et le transfert des doses dans les vrais slots de chasse. Le
+bridge distingue désormais l’identité stable de la rencontre de la session
+navigateur renouvelée à la reprise. La [note d’intégration](hunt-support-continuation-v3.md)
+consigne ces raccords, les corrections de sauvegarde et leur validation finale.
+
 ## Portée et audit
 
 Travail du 8 décembre 2026, sur la base de l’arsenal de la PR 268 (`bf2f02d`).

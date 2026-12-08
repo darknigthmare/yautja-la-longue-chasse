@@ -7,6 +7,8 @@ import type { HunterSkinToneId } from "./hunterSkinTones";
 import type { HunterPieceColorsV146, HunterLightsV146, HunterPieceIdV146 } from "./hunterPiecesV146";
 import type { HunterMarksDisplayV146, SkinPatternIdV146, CustomizationV146 } from "./systems/hunterCustomizationV146";
 import type { HoundHuntReportV147, HuntingHoundsV147 } from "./systems/huntingHoundsV147";
+import type { HuntSupportFacilitiesV2, HuntSupportSortieReportV2 } from "./systems/huntSupportFacilitiesV2";
+import type { FieldSupplyV3, FieldSupplyReportV3 } from "./systems/fieldSupplyV3";
 /**
  * Shared game contracts.
  *
@@ -680,6 +682,10 @@ export interface MissionResult {
   wearV146?: { heavyPieces: HunterPieceIdV146[] };
   /** V147: the hound that joined this hunt (orders carried out, wound, death). */
   houndV147?: HoundHuntReportV147;
+  /** V2: actual scout return, bound to the campaign's owner and sortie run lease. */
+  supportSortieV2?: HuntSupportSortieReportV2;
+  /** V3: unused Wolf doses read from the native arsenal, bound to the departure. */
+  fieldSupplyV3?: FieldSupplyReportV3;
   completedAt: string;
 }
 
@@ -855,6 +861,10 @@ export interface SaveGame {
   trophyUsagesV147?: import("./systems/trophyUsagesV147").TrophyUsagesV147 | null;
   /** V147: recruited hunting hounds, bond, wounds and permanent deaths. */
   houndsV147?: HuntingHoundsV147 | null;
+  /** V2: owner-bound aviary/drone reserves; absence alone permits legacy migration. */
+  supportFacilitiesV2?: HuntSupportFacilitiesV2;
+  /** V3: Wolf case stocks at the depot; carried doses belong to native arsenal slots. */
+  fieldSupplyV3?: FieldSupplyV3;
   /** V147: infractions, played trials, verdicts, rank freeze and exile; older saves may omit. */
   tribunalV147?: import("./systems/honorTribunalV147").HonorTribunalV147 | null;
   /** V149: first residence, local respect, moves (BUILD5-07). Absent until first used. */

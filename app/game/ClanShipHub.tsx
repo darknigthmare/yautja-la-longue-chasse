@@ -14,6 +14,7 @@ import ClanShipOperationsPanel from "./ClanShipOperationsPanel";
 import type { CompanionResidenceControlled } from "./CompanionResidencePanel";
 import type { ClanShipIncidentControlled } from "./ClanShipIncidentPanel";
 import type { ClanShipReturnEscortControlled } from "./ClanShipReturnEscortScene";
+import type { HuntSupportFacilityControlledV2 } from "./HuntSupportFacilityPanelV2";
 import { CLAN_SHIP_ONBOARDING_STEPS, CLAN_SHIP_RECRUITS, clanShipCollectiveStation, clanShipContract, createClanShipOperations, getClanShipActiveStep, inspectClanShipOperations, type ClanShipNpcId, type ClanShipOperationsAction } from "./systems/clanShipOperations";
 import { ClanShipOperationsAudio } from "./systems/clanShipOperationsAudio";
 import { clanResidenceCrewPostRooms } from "./systems/companionResidence";
@@ -39,6 +40,7 @@ export interface ClanShipHubProps {
   incidents?: ClanShipIncidentControlled;
   createSceneAudio?: () => SceneAudioPort | null;
   returnEscort?: ClanShipReturnEscortControlled;
+  supportFacilities?: HuntSupportFacilityControlledV2;
   elderWorkshop?: ReactNode;
 }
 
@@ -51,6 +53,8 @@ const ROOM_DETAILS: Readonly<Record<ClanShipRoomId, Omit<Room, "id" | "number">>
   archives: { name: "Archives", detail: "Consulte le codex et les connaissances réunies au fil de tes chasses.", action: "Ouvrir le codex", service: "codex" },
   trophees: { name: "Salle des trophées", detail: "Retrouve les trophées et les traces de tes chasses.", action: "Voir mes trophées", service: "trophies" },
   soins: { name: "Baie médicale", detail: "Consulte ton état et les soins disponibles avant de repartir.", action: "Accéder aux soins", service: "medbay" },
+  voliere: { name: "Volière", detail: "Les éclaireurs ailés disposent de perchoirs et d’un poste de soins. Cet espace est un aménagement original du clan.", action: "Consulter le registre de la volière" },
+  reconnaissance: { name: "Baie de reconnaissance", detail: "Prépare les drones, leurs batteries et leur réserve jetable dans cet atelier original du clan.", action: "Consulter l’atelier de reconnaissance" },
 };
 const ROOMS: readonly Room[] = CLAN_SHIP_INTERIOR_ROOM_ORDER.map((id, index) => ({
   ...ROOM_DETAILS[id], id, number: String(index + 1).padStart(2, "0"),
@@ -63,7 +67,7 @@ const STATUS = {
 } as const;
 const STEPS = ["Approche", "Amarrage", "À bord"];
 
-export default function ClanShipHub({ state, save, selectedShipId, suspended, temporarySession = false, onAction, onOperations, onHullProject, onService, onExit, onOpenSettings, companions, incidents, returnEscort, elderWorkshop, createSceneAudio }: ClanShipHubProps) {
+export default function ClanShipHub({ state, save, selectedShipId, suspended, temporarySession = false, onAction, onOperations, onHullProject, onService, onExit, onOpenSettings, companions, incidents, returnEscort, supportFacilities, elderWorkshop, createSceneAudio }: ClanShipHubProps) {
   const rootRef = useRef<HTMLElement>(null);
   const primaryRef = useRef<HTMLButtonElement>(null);
   const [failure, setFailure] = useState<{ signature: string; message: string } | null>(null);
@@ -253,6 +257,7 @@ export default function ClanShipHub({ state, save, selectedShipId, suspended, te
               companions={companions}
               incidents={incidents}
               returnEscort={returnEscort}
+              supportFacilities={supportFacilities}
               personalShipId={personalId}
               suspended={suspended || operationsOpen}
               onRoomChange={changeInteriorRoom}
@@ -269,7 +274,7 @@ export default function ClanShipHub({ state, save, selectedShipId, suspended, te
         ) : (
           <section className={styles.dockingPanel} aria-labelledby="clan-ship-docking-title">
             <span className={styles.eyebrow}>LIAISON AU CLAN SHIP</span><h2 id="clan-ship-docking-title">{status.title}</h2><p>{status.detail}</p>
-            <div className={styles.destinationNote}><span>Après l’entrée</span><strong>Sept salles à explorer</strong><p>Hangar, conseil du clan, armurerie, trophées, baie médicale, archives et entraînement.</p></div>
+            <div className={styles.destinationNote}><span>Après l’entrée</span><strong>Neuf salles à explorer</strong><p>Hangar, conseil du clan, armurerie, trophées, baie médicale, archives, entraînement, volière et baie de reconnaissance.</p></div>
             <button ref={primaryRef} type="button" className={styles.primaryButton} disabled={suspended} data-clan-ship-action={status.type} onClick={() => act({ type: status.type })}>{status.action}<span aria-hidden="true">→</span></button>
             {state.status === "approach" && <button type="button" className={styles.secondaryButton} disabled={suspended} data-clan-ship-action="cancel-approach" onClick={() => act({ type: "cancel-approach" })}>Annuler l’approche</button>}
             {state.status === "docked" && <button type="button" className={styles.secondaryButton} disabled={suspended} data-clan-ship-action="undock" onClick={() => act({ type: "undock" })}>Désamarrer</button>}

@@ -132,6 +132,14 @@
 
 .houndStatusV147 meter { width: 4rem; }
 
+.houndLeashLengthsV1 {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .3rem;
+  padding-inline: .35rem;
+  border-inline: 1px solid #728f7c80;
+}
+
 .houndButtonsV147 button {
   display: inline-flex;
   align-items: center;

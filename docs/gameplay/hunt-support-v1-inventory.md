@@ -12,6 +12,13 @@ des **mécaniques de jeu**. Il ne recense pas toute la franchise. Une adaptation
 licenciée en figurine est une référence de représentation ; elle ne prouve pas
 à elle seule que chaque accessoire ou articulation apparaît dans le film.
 
+**Complément de reprise V2/V3 du même jour :** les comptes du lot V1 ci-dessous
+restent inchangés. Les six images d’installations récupérées et les deux nouvelles
+images de mallette appartiennent à leurs propres manifestes ; la mallette est
+un poste de préparation avec un stock réel, sans nouvelle fiche d’arme. Le suivi
+du §8 est actualisé et la [note de reprise](hunt-support-continuation-v3.md)
+décrit les règles et la recette de cette suite.
+
 ## 1. Comptes vérifiés dans les fichiers
 
 | Mesure | Base `bf2f02d` | Présent lot | Variation |
@@ -185,13 +192,18 @@ Le lot ne livre pas l’art natif requis et validé pour débloquer cette mine.
 La présence des mines dans le [set Wolf licencié](https://www.sideshow.com/collectibles/aliens-vs-predator-requiem-wolf-predator-heavy-weaponry-hot-toys-903149/)
 atteste la référence, pas l’achèvement de sa production dans le projet.
 
-## 8. Axes restant à compléter, identifiés factuellement
+Le refus de génération de l’art de la mine appartient au chantier antérieur.
+La reprise V2/V3 n’a pas renouvelé cette tentative et conserve `PREPARED` ainsi
+que le verrou de production ; aucun objet de la mallette ne lui sert d’art de
+substitution.
 
-| Axe | Constat précis | Travail restant, non livré par ce lot |
+## 8. Suivi des axes identifiés, actualisé à la reprise V3
+
+| Axe | État vérifié dans les fichiers | Suite ou limite restante |
 | --- | --- | --- |
 | Mine Wolf | Profil et simulation préparés, aucune fiche/image d’arsenal livrée ; verrou conservé. | Production de l’art natif, contrôle visuel et recette du parcours d’équipement avant ouverture. |
 | Duo Exalted | Le champ `note` de `exalted-dual-swords-phg` indique une seule lame maîtresse et une seconde identité visuelle à confirmer. | Référence suffisante pour la seconde lame et intégration du duo complet ; ne pas présenter la fiche actuelle comme une reproduction complète des Dual Swords. |
-| Mallette de nettoyage Wolf | Le set licencié atteste une Cleaner Case ouvrable ; aucune fiche autonome de mallette n’existe parmi les 222 entrées. | Représentation et interactions propres si souhaitées. Les deux consommables livrés ne constituent pas une mallette ni un atelier de réapprovisionnement. |
+| Mallette de nettoyage Wolf | **Raccordée en V3** au poste de reconnaissance : deux nouvelles images ouverte/fermée, dépôt des deux consommables, ravitaillement à 2/3 marques par dose, emport dans les slots et restitution du reliquat. Les 222 fiches d’arsenal sont inchangées ; aucune fiche autonome de mallette n’est ajoutée. | Recette finale suivie dans [la note V3](hunt-support-continuation-v3.md). Les PNG restent `generated-unvalidated` ; aucune fidélité 1:1 certifiée. |
 | Fusil propre à Machiko | L’annonce NECA série 18 atteste un fusil ; aucune entrée de `producedArsenal` ne porte Machiko. Le personnage et des données de combat existent ailleurs, notamment `pitFinishersV80.json`. | Extraire une fiche d’arme autonome pour l’armurerie si souhaité ; ne pas annoncer que Machiko est absente de tout le projet. |
 | Autres accessoires Feral | Le [set ULTRAmate](https://store.necaonline.com/collections/latest-drops/products/prey-ultramate-feral-predator-7-inch-scale-action-figure) mentionne notamment sac magnétique, boules-filets, clamps et détonateur. `figuresComicsV195.ts` les cite déjà, mais ils n’ont pas de fiches autonomes dans `producedArsenal`. | Vérifier les usages représentés et décider d’éventuelles interactions dédiées ; les familles génériques de filet ou de soin ne prouvent pas la livraison de chacun de ces objets. |
 | Animation et fidélité des compagnons | Les nouveaux chiens ont quatre poses droites, dont deux pour la marche ; les gauches sont des miroirs, et aucune pose de mort nouvelle n’est fournie. | Dessins complémentaires et revue à l’échelle réelle. La logique de déplacement ne certifie pas l’anatomie ou une animation complète. |
@@ -238,3 +250,8 @@ Les documents de détail du lot sont
 [scouts-v1-notes.md](scouts-v1-notes.md),
 [hound-art-support-v1.md](hound-art-support-v1.md) et
 [field-gadgets-v1.md](field-gadgets-v1.md).
+
+La suite utilise les [services V2](hunt-support-facilities-v2.md), les
+[doses persistantes V3](field-supply-v3.md) et les
+[longueurs de chaîne V3](hound-leash-controls-v3.md). Elle ne remplace pas ce
+relevé par une promesse d’arsenal exhaustif.

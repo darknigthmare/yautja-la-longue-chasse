@@ -82,6 +82,8 @@ import { normalizeGameReserveV66, gameReserveV66Supported } from "./systems/game
 import { normalizeReserveSurvey, reserveSurveySuccessor } from "./systems/reserveSurvey";
 import { normalizeShipPreparationV88 } from "./systems/shipPreparationV88";
 import { normalizeShipAcquisitionV89 } from "./systems/shipAcquisitionV89";
+import { isHuntSupportFacilitiesV2, restoreHuntSupportFacilitiesV2 } from "./systems/huntSupportFacilitiesV2";
+import { isFieldSupplyV3, restoreFieldSupplyV3 } from "./systems/fieldSupplyV3";
 import { inspectSpaceRoutesV159 } from "./systems/spaceRoutesV159";
 import { inspectFirstInterstellarV173, firstInterstellarInFlightV173 } from "./systems/firstInterstellarV173";
 import { earthPackInfraction, PACK_SITES } from "./systems/earthPackOuting";
@@ -1194,8 +1196,22 @@ export function normalizeSave(value: unknown): SaveGame {
   const fallback = defaultSave(now);
   const source = migrateSavePayload(value);
   if (!source) {
+    if (isRecord(value) && (value.supportFacilitiesV2 !== undefined || value.fieldSupplyV3 !== undefined)) {
+      throw new Error("Cannot normalize an invalid hunt support facilities ledger");
+    }
     return fallback;
   }
+
+  // A damaged reserve must never become an absent ledger: the facility's
+  // one-time legacy migration could otherwise grant its starter stock again.
+  const supportFacilitiesV2 = source.supportFacilitiesV2 === undefined ? undefined
+    : typeof source.createdAt === "string" && validIsoDate(source.createdAt, "") === source.createdAt
+      ? restoreHuntSupportFacilitiesV2(source.supportFacilitiesV2, source.createdAt) : null;
+  if (supportFacilitiesV2 === null) throw new Error("Cannot normalize an invalid hunt support facilities ledger");
+  const fieldSupplyV3 = source.fieldSupplyV3 === undefined ? undefined
+    : typeof source.createdAt === "string" && validIsoDate(source.createdAt, "") === source.createdAt
+      ? restoreFieldSupplyV3(source.fieldSupplyV3, source.createdAt) : null;
+  if (fieldSupplyV3 === null) throw new Error("Cannot normalize an invalid field supply ledger");
 
   const rawProfile = isRecord(source.profile) ? source.profile : {};
   const rawInventory = isRecord(source.inventory)
@@ -1436,6 +1452,8 @@ export function normalizeSave(value: unknown): SaveGame {
     ...(source.houndsV147 === undefined || source.houndsV147 === null ? {} : {
       houndsV147: normalizeHuntingHoundsV147(source.houndsV147),
     }),
+    ...(supportFacilitiesV2 === undefined ? {} : { supportFacilitiesV2 }),
+    ...(fieldSupplyV3 === undefined ? {} : { fieldSupplyV3 }),
     ...(source.mountsV153 === undefined ? {} : {
       mountsV153: inspectMountsV153(source.mountsV153,validIsoDate(source.createdAt,fallback.createdAt)).state,
     }),
@@ -1652,6 +1670,10 @@ export interface SaveImportParseResult {
   save: SaveGame | null;
   failure: SaveImportFailure | null;
   protectedHonorLedger?: true;
+  /** Invalid/future scout stock cannot fall back to an older, replenished reserve. */
+  protectedSupportFacilitiesV2?: true;
+  /** A corrupt supply ledger cannot be replaced with a legacy full-stock backup. */
+  protectedFieldSupplyV3?: true;
 }
 
 export type SaveLoadFailure =
@@ -1754,10 +1776,34 @@ function inspectSavePayload(value: unknown): SaveImportParseResult {
   if (!isRecord(value)) return { save: null, failure: "invalid-save" };
   if (value.version !== undefined &&
       (!Number.isInteger(value.version) || Number(value.version) < 0)) {
-    return { save: null, failure: "invalid-save" };
+    return { save: null, failure: "invalid-save",
+      ...(value.supportFacilitiesV2 === undefined ? {} : { protectedSupportFacilitiesV2: true as const }),
+      ...(value.fieldSupplyV3 === undefined ? {} : { protectedFieldSupplyV3: true as const }) };
   }
   if (Number(value.version) > SAVE_VERSION) {
-    return { save: null, failure: "future-version" };
+    return { save: null, failure: "future-version",
+      ...(value.supportFacilitiesV2 === undefined ? {} : { protectedSupportFacilitiesV2: true as const }),
+      ...(value.fieldSupplyV3 === undefined ? {} : { protectedFieldSupplyV3: true as const }) };
+  }
+  if (value.supportFacilitiesV2 !== undefined) {
+    const raw = value.supportFacilitiesV2;
+    if (isRecord(raw) && Number.isInteger(raw.version) && Number(raw.version) > 2) {
+      return { save: null, failure: "future-version", protectedSupportFacilitiesV2: true };
+    }
+    if (typeof value.createdAt !== "string" || validIsoDate(value.createdAt, "") !== value.createdAt ||
+        !isHuntSupportFacilitiesV2(raw, value.createdAt)) {
+      return { save: null, failure: "invalid-save", protectedSupportFacilitiesV2: true };
+    }
+  }
+  if (value.fieldSupplyV3 !== undefined) {
+    const raw = value.fieldSupplyV3;
+    if (isRecord(raw) && Number.isInteger(raw.version) && Number(raw.version) > 3) {
+      return { save: null, failure: "future-version", protectedFieldSupplyV3: true };
+    }
+    if (typeof value.createdAt !== "string" || validIsoDate(value.createdAt, "") !== value.createdAt ||
+        !isFieldSupplyV3(raw, value.createdAt)) {
+      return { save: null, failure: "invalid-save", protectedFieldSupplyV3: true };
+    }
   }
   const tutorial = inspectTrophyTutorialV6(value.trophyTutorialV6, typeof value.createdAt === "string" ? value.createdAt : "");
   if (tutorial.status === "future") return { save: null, failure: "future-version" };
@@ -2340,7 +2386,7 @@ export function loadSaveWithStatus(
   // Falling back to an older backup on a downgraded client could silently roll
   // back a valid future campaign. Keep both files untouched instead.
   if (primary?.failure === "future-version") return fresh("future-version");
-  if (primary?.protectedHonorLedger) return fresh("invalid-save");
+  if (primary?.protectedHonorLedger || primary?.protectedSupportFacilitiesV2 || primary?.protectedFieldSupplyV3) return fresh("invalid-save");
   try {
     const backup = storage.getItem(saveBackupKey(key));
     const recovered = backup === null ? null : parseSaveImport(backup).save;
@@ -2376,7 +2422,9 @@ function persistCampaign(
 ): SaveWriteResult {
   const validated = inspectSavePayload(save);
   const requested: SaveGame = {
-    ...(validated.save ?? normalizeSave(save)),
+    // Keep an invalid reserve reviewable in the refused result. Normalizing it
+    // would either throw or erase stock before the caller can inspect the issue.
+    ...(validated.save ?? (validated.protectedSupportFacilitiesV2 || validated.protectedFieldSupplyV3 ? save : normalizeSave(save))),
     updatedAt: new Date().toISOString(),
   };
   const failed = (failure: SaveWriteFailure, retryable = requested): SaveWriteResult =>
@@ -2399,7 +2447,7 @@ function persistCampaign(
       const parsed = parseSaveImport(previousSerialized);
       previous = parsed.save;
       if (!replaceExisting && !previous) {
-        if (parsed.failure === "future-version" || parsed.protectedHonorLedger) return failed("protected-save");
+        if (parsed.failure === "future-version" || parsed.protectedHonorLedger || parsed.protectedSupportFacilitiesV2 || parsed.protectedFieldSupplyV3) return failed("protected-save");
         const recovered = loadSaveWithStatus(storage, key);
         if (recovered.source !== "backup" || recovered.save.createdAt !== requested.createdAt) {
           return failed("protected-save");
@@ -2410,6 +2458,20 @@ function persistCampaign(
     }
     if (!replaceExisting && previous) {
       if (previous.createdAt !== requested.createdAt) return failed("save-conflict");
+      const previousSupport = previous.supportFacilitiesV2;
+      const requestedSupport = requested.supportFacilitiesV2;
+      if (previousSupport && (!requestedSupport || requestedSupport.revision < previousSupport.revision ||
+          (requestedSupport.revision === previousSupport.revision &&
+            JSON.stringify(requestedSupport) !== JSON.stringify(previousSupport)))) {
+        return failed("save-conflict", previous);
+      }
+      const previousSupply = previous.fieldSupplyV3;
+      const requestedSupply = requested.fieldSupplyV3;
+      if (previousSupply && (!requestedSupply || requestedSupply.revision < previousSupply.revision ||
+          (requestedSupply.revision === previousSupply.revision &&
+            JSON.stringify(requestedSupply) !== JSON.stringify(previousSupply)))) {
+        return failed("save-conflict", previous);
+      }
       if (previous.prologue?.ceremonyM006 !== requested.prologue?.ceremonyM006 ||
           previous.prologue?.templeTriadFirstM017 !== requested.prologue?.templeTriadFirstM017) return failed("save-conflict", previous);
       // This receipt ledger belongs to the confirmed campaign write. Refuse a

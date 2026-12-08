@@ -250,3 +250,66 @@ test("Grounded hand correction keeps the real rig height when idle motion would 
   const valid = m.reanchorHoundLeashV1(state, result.position, state.collar);
   assert.ok(valid, "the real fixed-height hand must be accepted without extra chain length");
 });
+
+test("Length adjustment changes only the chain, keeps both real actors and resumes from the chosen setting", async () => {
+  const m = await bundle;
+  const initial = steps(m, tether(m), 7).field;
+  const before = structuredClone(initial);
+  const long = m.resizeHoundLeashV1(initial.leashV1, 360, { hand: initial.leashV1.hand, collar: initial.leashV1.collar });
+  assert.equal(long.ok, true);
+  assert.equal(long.state.length, 360);
+  assert.deepEqual(initial, before);
+  assert.deepEqual(long.state.hand, before.leashV1.hand);
+  assert.deepEqual(long.state.collar, before.leashV1.collar);
+  assert.equal(long.state.carrySeconds, before.leashV1.carrySeconds);
+  const adjusted = { ...initial, leashV1: long.state };
+  const restored = m.restoreHoundFieldV147(JSON.parse(JSON.stringify(m.snapshotHoundFieldV147(adjusted))));
+  assert.deepEqual(restored, adjusted);
+  assert.deepEqual(steps(m, restored, 19), steps(m, adjusted, 19));
+  const free = m.issueHoundLeashV1(adjusted, false, { hand: origin }).field;
+  const clipped = m.issueHoundLeashV1(free, true, { hand: origin });
+  assert.equal(clipped.ok, true);
+  assert.equal(clipped.field.leashV1.length, 360, "release/reclip keeps the actual length");
+});
+
+test("Shortening requires room for the whole obstacle route and refuses without moving the dog or owner", async () => {
+  const m = await bundle;
+  const obstacles = [{ x: 35, y: -50, width: 10, height: 100 }];
+  const collar = { x: 80, y: 0 };
+  const initial = m.reanchorHoundLeashV1(m.createHoundLeashV1("breche", origin, { x: 20, y: 0 }), origin, collar, obstacles);
+  assert.ok(initial);
+  const before = structuredClone(initial);
+  const refused = m.resizeHoundLeashV1(initial, 100, { hand: origin, collar, obstacles });
+  assert.equal(refused.ok, false);
+  assert.equal(refused.reason, "too-short", "the 80-unit direct span is not the collision route");
+  assert.deepEqual(initial, before);
+  const accepted = m.resizeHoundLeashV1(initial, 160, { hand: origin, collar, obstacles });
+  assert.equal(accepted.ok, true);
+  assert.equal(accepted.state.length, 160);
+  assert.deepEqual(accepted.state.hand, origin);
+  assert.deepEqual(accepted.state.collar, collar);
+  assert.equal(accepted.state.obstructed, true);
+  for (let i = 1; i < accepted.state.nodes.length; i++) {
+    assert.equal(m.isHoundLeashSegmentClearV1(accepted.state.nodes[i - 1], accepted.state.nodes[i], obstacles), true);
+  }
+});
+
+test("Length changes reject free, invalid and blocked chains without adding range or combat credit", async () => {
+  const m = await bundle;
+  const initial = tether(m), before = structuredClone(initial);
+  const anchors = { hand: initial.leashV1.hand, collar: initial.leashV1.collar };
+  for (const length of [99, 361, NaN, Infinity, -1]) {
+    assert.equal(m.resizeHoundLeashV1(initial.leashV1, length, anchors).reason, "invalid-length");
+  }
+  assert.equal(m.resizeHoundLeashV1({ ...initial.leashV1, attached: false }, 100, anchors).reason, "not-attached");
+  assert.equal(m.resizeHoundLeashV1(initial.leashV1, 100, { ...anchors,
+    obstacles: [{ x: -10, y: -10, width: 20, height: 20 }] }).reason, "blocked");
+  assert.deepEqual(initial, before);
+  const resized = m.resizeHoundLeashV1(initial.leashV1, 100, anchors);
+  assert.equal(resized.ok, true);
+  const field = m.issueHoundOrderV147({ ...initial, leashV1: resized.state }, "attack", 100, "prey").field;
+  const constrained = steps(m, field, 90, { prey: [{ id: "prey", x: 150, y: 0, alive: true }] });
+  assert.ok(constrained.field.x <= 100.001);
+  assert.equal(constrained.events.filter(event => event.type === "bite").length, 0);
+  assert.equal(constrained.field.ordersCompleted, 0);
+});

@@ -16,6 +16,9 @@ export interface HuntFieldGadgetEnemyV1 {
 }
 export interface HuntFieldGadgetTrackV1 extends TrackMark { ownerId?: string }
 export interface HuntFieldGadgetBridgeStateV1 {
+  /** Stable local encounter identity. The browser's insertionRunId may change
+   * when a saved sortie is claimed by a new session. */
+  insertion?: { runId: string };
   insertionRunId?: string;
   elapsed: number; paused: boolean; phase: string;
   player: {
@@ -56,7 +59,7 @@ function nativeCorpse(state: HuntFieldGadgetBridgeStateV1, corpse: RiteCorpseV77
 }
 
 export function buildHuntFieldGadgetContextV1(state: HuntFieldGadgetBridgeStateV1): FieldGadgetContextV1 {
-  const runId = state.insertionRunId || state.huntRites.runId;
+  const runId = state.insertion?.runId || state.insertionRunId || state.huntRites.runId;
   const missionId = state.world.missionId;
   const ownerMatches = runId === state.huntRites.runId && missionId === state.huntRites.missionId;
   const actor = { x: state.player.x + state.player.width / 2, y: state.player.y + state.player.height,

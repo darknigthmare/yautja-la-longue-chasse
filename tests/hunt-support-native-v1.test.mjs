@@ -11,7 +11,8 @@ const source = await readFile(root + "app/game/HuntCanvas.tsx", "utf8");
 const bundle = await build({ stdin: { contents: source.replace("export default function HuntCanvas", "function HuntCanvas") + `
   export {makeGameState, playerWeapon, stepGame, updateReconDrone, issueHuntScoutCommandV1,
     captureCheckpoint, serializeActiveHuntCheckpoint, deserializeActiveHuntCheckpoint, restoreCheckpoint,
-    updateProjectiles, attachHoundV147, updateHoundV147, nativeHoundLeashEnvironmentV1, finalizeHoundLeashNativeV1};
+    updateProjectiles, attachHoundV147, updateHoundV147, nativeHoundLeashEnvironmentV1, finalizeHoundLeashNativeV1,
+    requestHuntSupportExitV2, confirmHuntSupportExitV2};
   export {defaultSave} from './save';
   export {MISSION_BY_ID} from './data';
   export * from './systems/weaponModelGameplay';
@@ -358,5 +359,62 @@ test("both film hounds keep their actual neck socket attached through mirrored t
       assert.equal(f.state.houndFieldV147.leashV1.carrySeconds, beforeTurn.leashV1.carrySeconds);
       assert.equal(f.state.elapsed, elapsed);
     }
+  }
+});
+
+test("native length command is consumed once, uses actual anchors and survives the checkpoint", () => {
+  const f = nativeHoundFixture(); f.enemy.active = false;
+  const before = plain(f.state.houndFieldV147), player = { x: f.state.player.x, y: f.state.player.y };
+  m.updateHoundV147(f.state, f.mission, f.input, 0, null, null, f.save.appearance, 360);
+  assert.equal(f.state.houndFieldV147.leashV1.length, 360);
+  assert.equal(f.state.houndFieldV147.x, before.x); assert.equal(f.state.houndFieldV147.y, before.y);
+  assert.equal(f.state.player.x, player.x); assert.equal(f.state.player.y, player.y);
+  assert.equal(f.state.houndFieldV147.ordersCompleted, before.ordersCompleted);
+  const decoded = m.decodeSupportCheckpointJson(JSON.stringify(m.serializeActiveHuntCheckpoint(m.captureCheckpoint(f.state, "resume"), 0)));
+  assert.ok(decoded);
+  const restored = m.restoreCheckpoint(f.state, decoded.checkpoint, "resume");
+  assert.equal(restored.houndFieldV147.leashV1.length, 360);
+  f.input.houndLeashLengthCommandV1 = 220;
+  m.stepGame(f.state, f.mission, f.save.loadout, f.save.inventory, f.save.appearance, "hunter", f.input, 1 / 60, () => {});
+  assert.equal(f.state.houndFieldV147.leashV1.length, 220);
+  assert.equal(f.input.houndLeashLengthCommandV1, null);
+  const current = plain(f.state.houndFieldV147);
+  f.state.paused = true; f.input.houndLeashLengthCommandV1 = 100;
+  m.stepGame(f.state, f.mission, f.save.loadout, f.save.inventory, f.save.appearance, "hunter", f.input, 5, () => {});
+  m.updateHoundV147(f.state, f.mission, f.input, 5, null, null, f.save.appearance, 100);
+  assert.equal(f.input.houndLeashLengthCommandV1, null);
+  assert.deepEqual(plain(f.state.houndFieldV147), current);
+});
+
+test("native extraction or abandonment confirmation keeps simulation paused despite Escape or Start", () => {
+  for (const intent of ["extraction", "abandon"]) {
+    const f = nativeFixture(FALCONER); deploy(f); scoutFrames(f, 2);
+    f.state.supportLeaseV2 = { ownerCreatedAt: f.save.createdAt, serial: 1,
+      runId: "support-exit-regression", missionId: f.mission.id, kind: FALCONER, animalId: null };
+    assert.equal(m.requestHuntSupportExitV2(f.state, intent), false);
+    const time = f.state.elapsed, before = plain(activeScout(f)), energy = f.state.player.energy;
+    for (let attempt = 0; attempt < 3; attempt++) {
+      f.input.pressed.add("pause");
+      f.input.scoutCommandV1 = { kind: FALCONER, command: { type: "recall" } };
+      f.input.houndLeashLengthCommandV1 = 100;
+      m.stepGame(f.state, f.mission, f.save.loadout, f.save.inventory, f.save.appearance, "hunter", f.input, 1, () => {});
+      assert.equal(f.state.paused, true);
+      assert.equal(f.state.supportExitPromptV2.intent, intent);
+      assert.equal(f.state.elapsed, time);
+      assert.equal(f.state.player.energy, energy);
+      assert.deepEqual(plain(activeScout(f)), before);
+      assert.equal(f.input.houndLeashLengthCommandV1, null);
+      assert.equal(f.input.pressed.size, 0);
+    }
+    // The modal also reasserts its pause if an unrelated caller changed the bit.
+    f.state.paused = false;
+    m.stepGame(f.state, f.mission, f.save.loadout, f.save.inventory, f.save.appearance, "hunter", f.input, 1, () => {});
+    assert.equal(f.state.paused, true); assert.equal(f.state.elapsed, time);
+    assert.equal(m.confirmHuntSupportExitV2(f.state, false), null);
+    assert.equal(f.state.supportExitPromptV2, null);
+    assert.equal(f.state.supportExitConfirmedV2, null);
+    assert.equal(f.state.paused, false);
+    m.stepGame(f.state, f.mission, f.save.loadout, f.save.inventory, f.save.appearance, "hunter", f.input, 1 / 60, () => {});
+    assert.ok(f.state.elapsed > time);
   }
 });

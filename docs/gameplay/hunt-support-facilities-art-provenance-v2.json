@@ -1,0 +1,50 @@
+{
+  "version": 2,
+  "generatedOn": "2026-12-08",
+  "method": "image-generation from existing project interior references; PNG bytes copied unchanged",
+  "fidelity": "Original clan interiors and props; no claim of an exact canonical room reproduction or human artistic validation.",
+  "jobs": [
+    {
+      "id": "aviary-room",
+      "prompt": "Create one complete original Yautja clan spaceship AVIARY ROOM background for our side-view 2.5D game. Use the supplied existing medical room only as the exact visual style, camera, scale and architecture reference: dark bronze/charcoal ribbed alien metal, restrained cyan lights, amber ceiling lamps, hand-painted realistic videogame art. Keep the wide 1440:800 composition and front-facing elevation camera with a shallow perspective floor. The wall-floor seam must remain at 57% image height; lower 43% is a completely clear walkable deck with no props or obstacles. This is an ORIGINAL clan adaptation, not a purported movie set reproduction. Change the upper rear wall into a spacious pressurized aviary: two tall ventilated flight galleries behind thick low-glare amber-clear containment screens, rugged high roosting branches fixed to rear-wall mounts, recessed sheltered roost alcoves, sealed filter ducts and a visible double-door pressure vestibule at one side. Include restrained alien geometric glyph carvings but no readable text. Dignified practical alien hunting culture, no human pet shop, no zoo signage, no laboratory specimen tubes, no cages sized for people, no torture. Keep floor approaches at far left and right unobstructed. Do NOT draw animals, people, drones, freestanding perches, food bowls or care tables; those are separately composited gameplay sprites. The installed high background roosts may stay empty. No HUD, labels, panels, arrows, borders or collage. A single fully painted room background, opaque.",
+      "generationFile": "exec-91a85124-3da7-4a3b-b7a8-1cce5d420f2a.png",
+      "transparentBackground": false,
+      "sourceSha256": "3bb485bb2683f7fcda2102293a05d9163507d3f73d49c44d3982b9a62cfd38e6"
+    },
+    {
+      "id": "drone-bay-room",
+      "prompt": "Create one complete original Yautja clan spaceship RECONNAISSANCE DRONE MAINTENANCE BAY background for our side-view 2.5D game. Use supplied existing armory as exact style/camera/scale reference: blackened bronze alien ribbed plating, dark charcoal deck, restrained cyan instrumentation and amber task lights, realistic hand-painted videogame illustration. Maintain a wide 1440:800 composition, front-facing wall and shallow perspective floor. Wall-floor boundary is 57% down; entire lower 43% is an EMPTY clear walkable deck with left and right exits unobstructed. Upper wall: dedicated recessed storage alcoves, enclosed consumables lockers, empty compact mechanical service mounting sockets, isolated diagnostics panel with abstract glyphs, overhead cable conduits and sealed modular power-cell housings. Clear architectural distinction from biological housing: dry, ordered technical work area, no plants or animal roosts. This is an original clan interior fitting the film-inspired existing ship, not a certified movie room. No humans, no Predators, no drones, no weapons, no loose objects or workbenches on floor; actual drones, charge cradle and workbench are separate game sprites. No human screens/keyboard, no English lettering, no HUD, arrows, borders, item sheet or collage. A single finished opaque room background.",
+      "generationFile": "exec-5290819d-6284-4d1d-8102-34de78f6bfe1.png",
+      "transparentBackground": false,
+      "sourceSha256": "bfb0a4ad912be33b60c2f2ed34319679066108a9f1305f85fb71bf85358a4f31"
+    },
+    {
+      "id": "aviary-perch",
+      "prompt": "Create one separate standalone game prop: a robust freestanding ROOSTING PERCH for a medium alien winged scout in an original Yautja clan spaceship aviary. Match reference interior art style: blackened bronze base, ribbed alien metal, natural dark weathered branch with rough safe claw grip, restrained teal fastener light and worn leather wrapping. Full object entirely visible centered with generous alpha padding. Front-facing side-view 2.5D camera with a shallow top view matching the supplied room, not isometric, no dramatic perspective. One broad low stable foot with TWO rising branches and a clear horizontal landing bar at the highest point, approximately waist-to-head height beside a tall Yautja. The highest landing bar must be broad enough for the existing winged animal sprite to be composited on it. No animal, no person, no leash, no lettering. Detailed hand-painted realistic videogame sprite, sharp silhouette. TRUE TRANSPARENT background, no white or grey backdrop, no floor plane or cast shadow outside object, no glow halo, no separate parts arranged as a sheet. One single complete prop.",
+      "generationFile": "exec-3b13f032-8a65-4894-b102-71dcac90c862.png",
+      "transparentBackground": true,
+      "sourceSha256": "4bb4acb75741d7777c990141dd611491d1819fb02dbeda38cbd2496a53d92354"
+    },
+    {
+      "id": "aviary-care-station",
+      "prompt": "One standalone original Yautja AVIARY CARE STATION game prop, matching the dark bronze/charcoal ribbed alien metal and subtle cyan illumination of the supplied spaceship interior. A low wide practical workstation for examining a medium winged alien animal: stable bronze pedestal base, broad shallow padded examination/rest tray of dark textured hide, removable feeding/water vessels held in recessed circular sockets, sealed small provisions box on one side, a compact three-pronged alien diagnostic fixture folded safely away from the animal space. Distinct from a human hospital bed or operating theatre. Empty, no animal, no blood, no straps stretched over an occupant, no people. Side-view 2.5D facing forward with slight top visible, matching room camera; complete object with all feet and tips visible, generous padding, width roughly 1.6 times height. No UI, text, emblem, floor tile, scenery or item grid. Hand-painted realistic videogame asset, coherent with Predator/Yautja hunting culture as an ORIGINAL adaptation. TRUE transparent background, no opaque rectangle, no background shadow or surrounding glow. One complete prop only.",
+      "generationFile": "exec-cc297e4a-cb21-44c7-a420-269c79cef0fa.png",
+      "transparentBackground": true,
+      "sourceSha256": "cebf704a25ab6e4adf72f106117fb4eeb54c9e8b14b3ff6934029c8d5e5ee593"
+    },
+    {
+      "id": "drone-workbench",
+      "prompt": "Create one standalone original Yautja RECONNAISSANCE DRONE WORKBENCH game sprite for the supplied dark bronze ribbed spaceship interior. Heavy low wide alien repair bench with three splayed legs, worn blackened bronze plating, a central empty recessed repair surface, articulated folded precision tool arms at the rear edge, sealed parts cartridges in fitted sockets and a small upright diagnostic glyph slab. Cyan working lights are sparse, amber status lamp, tactile alien engineering rather than human keyboard or modern laptop. Keep central working surface empty so an existing drone sprite can be placed there by the game. No drone, no gun, no operator, no animal. Front-facing side-view 2.5D, slight top visible, consistent with the reference interior, full object all edges visible and padded. Width about 1.7 times height. Very detailed hand-painted realistic game prop, original clan design, no lettering/HUD/labels or sheet. TRUE transparent background and no floor, opaque backdrop, external cast shadow or halo. One complete workbench.",
+      "generationFile": "exec-0ef7a73e-e942-48d2-a7d0-ad1ee2c26d9a.png",
+      "transparentBackground": true,
+      "sourceSha256": "17226994c4b52cfd82ec6677cf23930dd1b9a05e0c2fbb3d0d351f26798d9132"
+    },
+    {
+      "id": "drone-charge-cradle",
+      "prompt": "One separate standalone original Yautja DRONE CHARGING CRADLE sprite. A compact low pedestal of blackened bronze and dark ribbed alien alloy, stable wide base, two curved padded articulated support forks opening toward a central empty docking gap, two inset charge contacts, one detachable-looking hexagonal power cell secured in a socket at the side. Match the supplied existing spaceship room's restrained cyan/amber lights, detailed weathering and realistic hand-painted game art. This is a safe parked maintenance cradle for a mechanical reconnaissance bird, NOT an offensive weapon or human charging dock. NO drone or other object in the cradle: the game places an existing sprite separately. Front-facing side-view 2.5D with just a little top view to match the room; complete silhouette, generous alpha padding, all forks and base visible, about as wide as tall. No background, floor, UI, text, symbols readable as letters, other objects, collage or multi-view sheet. TRUE TRANSPARENT background, no white matte, no outside shadow and no colored halo. One complete prop.",
+      "generationFile": "exec-21a907d4-8e08-484b-b7f8-8e5d450229d5.png",
+      "transparentBackground": true,
+      "sourceSha256": "aa7253f8decdc8c204e8c10822f82638be03e3fe08b5d7048842bffb9da39a29"
+    }
+  ]
+}

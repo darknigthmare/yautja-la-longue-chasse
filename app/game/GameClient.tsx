@@ -1,6 +1,6 @@
 "use client";
 import ProducedArsenalSection from "./ProducedArsenalSection";
-import { equipProducedArsenal, producedArsenalById, producedArsenalVisualFor, type ProducedArsenalVisual } from "./producedArsenal";
+import { equipProducedArsenal, producedArsenalById, producedArsenalVisualFor, selectedProducedArsenal, type ProducedArsenalVisual } from "./producedArsenal";
 import { LastLooksContext } from "./LastLooksContext";
 import { advanceLook, type LookChange } from "./systems/lastLooks";
 import stationStyles from "./StationReadouts.module.css";
@@ -181,6 +181,21 @@ import { actClanShipIncident, actClanShipTrophyHearing, type ClanShipIncidentAct
 import type { ClanShipTrophyHearingAction } from './systems/clanShipTrophyHearing';
 import { actClanShipReturnEscort, type ClanShipReturnEscortAction, type ClanShipReturnEscortObservation } from './systems/clanShipReturnEscort';
 import type { ClanShipService } from "./ClanShipHub";
+import type { ClanShipSupportFacilityObservationV2 } from './systems/clanShipInterior';
+import type { HuntSupportFacilityControlledV2 } from './HuntSupportFacilityPanelV2';
+import { applyHuntSupportFacilityV2, stepHuntSupportFacilityV2, huntSupportReadyV2,
+  type HuntSupportFacilitiesV2, type HuntSupportFacilityCommandV2, type HuntSupportFacilityContextV2,
+  type HuntSupportFlightConfigurationV2, type HuntSupportSortieReportV2 } from './systems/huntSupportFacilitiesV2';
+import { unlockedHuntSupportKindsV2, campaignHuntSupportStateV2, prepareCampaignHuntSupportV2,
+  readCampaignHuntSupportFlightV2, settleCampaignHuntSupportV2, abandonCampaignHuntSupportV2,
+  renounceUnreadableHuntSupportV2 } from './huntSupportCampaignV2';
+import { isHuntScoutKindV1 } from './systems/huntScoutV1';
+import type { FieldSupplyControlledV3 } from './FieldSupplyPanelV3';
+import { applyFieldSupplyRestockV3, type FieldSupplyFlightV3, type FieldSupplyReportV3,
+  type FieldSupplyRestockCommandV3 } from './systems/fieldSupplyV3';
+import { campaignFieldSupplyStateV3, campaignFieldSupplyAccessV3, prepareCampaignFieldSupplyV3,
+  readCampaignFieldSupplyFlightV3, settleCampaignFieldSupplyV3, abandonCampaignFieldSupplyV3,
+  forfeitCampaignFieldSupplyV3 } from './fieldSupplyCampaignV3';
 import { canEnterQuatza, commitQuatzaRij, type QuatzaCommand } from "./systems/quatzaRij";
 import { commitClanHullProject, type ClanHullProjectCommandV171, type ClanHullProjectResponseV171 } from "./systems/clanHullProjectV171";
 import { actBuriedCradleCampaign, evaluateBuriedCradleAccess, type CradleCampaignAction } from './systems/buriedCradleCampaign';
@@ -586,12 +601,28 @@ interface ActiveHuntSession {
   lastAttempted: ActiveHuntSaveV1 | null;
 }
 
+interface UnreadableHuntRecoveryV2 extends Pick<ActiveHuntSession,
+  'ownerSaveCreatedAt' | 'missionId' | 'encounterRun' | 'runId' | 'sequence'> {
+  supportRevision?: number;
+  supportKind: HuntSupportFlightConfigurationV2['lease']['kind'];
+  fieldSupplyRevision?: number;
+  fieldSupplyRunId?: string;
+}
+
+interface HuntRetirementReportsV3 {
+  supportReport?: HuntSupportSortieReportV2;
+  fieldSupplyReport?: FieldSupplyReportV3;
+  renounce?: Pick<UnreadableHuntRecoveryV2, 'supportRevision' | 'fieldSupplyRevision' | 'fieldSupplyRunId'>;
+}
+
 interface HuntResumePayload {
   snapshot: JsonObject | null;
   retryCheckpoint: JsonObject | null;
   insertionPlan?: PlanetInsertionPlan;
   insertionRunId?: string;
   insertionShipId?: ShipId;
+  supportSortieV2?: HuntSupportFlightConfigurationV2;
+  fieldSupplyFlightV3?: FieldSupplyFlightV3;
   /** Preserves the mission-start cosmetic; no extra reward or unlock. */
   gauntletVariantId: string;
 }
@@ -647,6 +678,8 @@ function normalizeHuntConfiguration(
   sidecar: Pick<ActiveHuntSaveV1, 'configuration' | 'difficultyId'>,
 ): SaveGame | null {
   const configuration = sidecar.configuration;
+  if (!readCampaignHuntSupportFlightV2(baseSave, configuration).ok) return null;
+  if (!readCampaignFieldSupplyFlightV3(baseSave, configuration).ok) return null;
   const inventory = configuration.inventory;
   const loadout = configuration.loadout;
   const appearance = configuration.appearance;
@@ -1151,6 +1184,12 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     useState<HuntResumePayload | null>(null);
   const [huntRuntimeSave, setHuntRuntimeSave] =
     useState<SaveGame | null>(null);
+  // Service time is sampled from the live interior controller. Persist at most
+  // once per second and at scene boundaries, never once per animation frame.
+  const supportServiceDraftRef = useRef<{ ownerCreatedAt: string; baseRevision: number;
+    state: HuntSupportFacilitiesV2; elapsed: number; blocked: boolean } | null>(null);
+  const [supportServiceWriteBlockedV2, setSupportServiceWriteBlockedV2] = useState(false);
+  const [unreadableHuntRecoveryV2, setUnreadableHuntRecoveryV2] = useState<UnreadableHuntRecoveryV2 | null>(null);
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [resetArmed, setResetArmed] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
@@ -1163,6 +1202,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
   const archiveSelectionRef = useRef(0);
   const [saveTransferMessage, setSaveTransferMessage] = useState<string | null>(null);
   const pendingTerminalRunRef = useRef<string | null>(null);
+  const pendingTerminalWriteAttemptRef = useRef<SaveWriteResult | null>(null);
   const [pendingHuntResult, setPendingHuntResult] = useState<{ result: MissionResult; returnToDeck: boolean } | null>(null);
   const [previewMaskWorn, setPreviewMaskWorn] = useState(true);
   const [previewViewV180, setPreviewViewV180] = useState<"right" | "left" | "rear">("right");
@@ -1734,14 +1774,43 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
         setSaveFailure(failure);
         return next;
       }
+      const pending = pendingTerminalWriteAttemptRef.current;
+      if (pending) {
+        // A terminal setItem may have succeeded before its confirmation read.
+        // Reconcile that exact receipt before writing again: loading the newer
+        // campaign here would authorize unrelated progress from another tab.
+        const recovered = reconcileSaveWrite(pending, saveRef.current.createdAt);
+        if (recovered.status === "refused") {
+          setSaveFailure(recovered.failure);
+          return saveRef.current;
+        }
+        pendingTerminalWriteAttemptRef.current = null;
+        if (recovered.status === "confirmed") {
+          saveRef.current = recovered.save;
+          setSave(recovered.save);
+          setSaveFailure(null);
+          clearActiveHuntSave({ expectedRunId: pendingTerminalRunRef.current });
+          pendingTerminalRunRef.current = null;
+          if (JSON.stringify(next) !== JSON.stringify(pending.save)) {
+            setToast("Résultat de chasse confirmé. Réessaie cette nouvelle action depuis la campagne actualisée.");
+          }
+          return recovered.save;
+        }
+        // No terminal bytes were stored. Retry the retained result first;
+        // settings or equipment edits must not replace an unresolved return.
+        next = pending.save;
+      }
     }
     const result = writeSaveWithStatus(next);
     saveRef.current = result.save;
     setSave(result.save);
     setSaveFailure(result.failure);
-    if (result.persisted && pendingTerminalRunRef.current) {
-      clearActiveHuntSave({ expectedRunId: pendingTerminalRunRef.current });
-      pendingTerminalRunRef.current = null;
+    if (pendingTerminalRunRef.current) {
+      pendingTerminalWriteAttemptRef.current = result.failure === "write-failed" ? result : null;
+      if (result.persisted) {
+        clearActiveHuntSave({ expectedRunId: pendingTerminalRunRef.current });
+        pendingTerminalRunRef.current = null;
+      }
     }
     return result.save;
   }, [reconcileHuntWrite]);
@@ -2282,7 +2351,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
 
   // City choices are acknowledged only after durable storage confirms the write.
   // A failed write must not announce a completed investigation or apply a reward.
-  const persistSocialProgress = useCallback((update: Partial<Pick<SaveGame, "prologue" | "quatzaRij" | "bloodedTempleV174" | "eliteRecognitionV174" | "buriedCradle" | "warNarrativeR2M035" | "warConquestR2M037" | "elderPassageJudgmentV168" | "elderMentoringV168" | "elderAssemblyV168" | "elderWorkshopV172" | "eliteMasteryV170" | "companionResidence" | "clanShipIncidents" | "clanShipTrophyHearing" | "clanShipReturnEscort" | "inventory" | "profile" | "homeworld" | "justice" | "tribunalV147" | "gameReserveV66" | "lastLooks" | "reserveSurvey" | "homeworldPassageV67" | "homeworldRegionV68" | "shipPreparationV88" | "shipAcquisitionV89" | "gauntletV134" | "spaceRoutesV159" | "firstInterstellarV173" | "earthV171" | "queenHuntV163" | "clanShipDocking" | "clanShipOperations" | "clanHullProjectV171" | "wolfCastle" | "planetArrival" | "planetArrivalRun" | "expeditionRoster" | "shipInsertionEnergy" | "shipAppearance" | "playerAnchorage" | "clanLeaderV212" | "endgameV213" | "homeworldWildsV229" | "homeworldHuntsV242" | "homeworldHuntContentV243" | "mobilityV1" | "mountsV153" | "mountRidesV156" | "trophyTutorialV6" | "houndsV147" | "residenceV149" | "residenceLifeV150" | "originV151" | "legacyFinaleR2" | "residenceScenesV154" | "pathObjectsV158" | "heritageV152" | "hardcoreV155" | "blackGodV162" | "minorArcsV160" | "warpEpochsV165" | "tantalusV164">>): boolean => {
+  const persistSocialProgress = useCallback((update: Partial<Pick<SaveGame, "supportFacilitiesV2" | "fieldSupplyV3" | "loadout" | "appearance" | "prologue" | "quatzaRij" | "bloodedTempleV174" | "eliteRecognitionV174" | "buriedCradle" | "warNarrativeR2M035" | "warConquestR2M037" | "elderPassageJudgmentV168" | "elderMentoringV168" | "elderAssemblyV168" | "elderWorkshopV172" | "eliteMasteryV170" | "companionResidence" | "clanShipIncidents" | "clanShipTrophyHearing" | "clanShipReturnEscort" | "inventory" | "profile" | "homeworld" | "justice" | "tribunalV147" | "gameReserveV66" | "lastLooks" | "reserveSurvey" | "homeworldPassageV67" | "homeworldRegionV68" | "shipPreparationV88" | "shipAcquisitionV89" | "gauntletV134" | "spaceRoutesV159" | "firstInterstellarV173" | "earthV171" | "queenHuntV163" | "clanShipDocking" | "clanShipOperations" | "clanHullProjectV171" | "wolfCastle" | "planetArrival" | "planetArrivalRun" | "expeditionRoster" | "shipInsertionEnergy" | "shipAppearance" | "playerAnchorage" | "clanLeaderV212" | "endgameV213" | "homeworldWildsV229" | "homeworldHuntsV242" | "homeworldHuntContentV243" | "mobilityV1" | "mountsV153" | "mountRidesV156" | "trophyTutorialV6" | "houndsV147" | "residenceV149" | "residenceLifeV150" | "originV151" | "legacyFinaleR2" | "residenceScenesV154" | "pathObjectsV158" | "heritageV152" | "hardcoreV155" | "blackGodV162" | "minorArcsV160" | "warpEpochsV165" | "tantalusV164">>): boolean => {
     if (!sessionAliveRef.current) return false;
     const current = saveRef.current;
     if (pendingTrophyCommitRef.current) {
@@ -2292,7 +2361,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
       setToast("Termine la sauvegarde du résultat de chasse avant de poursuivre le dossier.");
       return false;
     }
-    const updateSerialized = JSON.stringify({ prologue: update.prologue, warNarrativeR2M035: update.warNarrativeR2M035, warConquestR2M037: update.warConquestR2M037, bloodedTempleV174: update.bloodedTempleV174, eliteRecognitionV174: update.eliteRecognitionV174, buriedCradle: update.buriedCradle, elderPassageJudgmentV168: update.elderPassageJudgmentV168, elderWorkshopV172: update.elderWorkshopV172, companionResidence: update.companionResidence, clanShipIncidents: update.clanShipIncidents, clanShipTrophyHearing: update.clanShipTrophyHearing, clanShipReturnEscort: update.clanShipReturnEscort, inventory: update.inventory, profile: update.profile, homeworld: update.homeworld, justice: update.justice, tribunalV147: update.tribunalV147, gameReserveV66: update.gameReserveV66, lastLooks: update.lastLooks, reserveSurvey: update.reserveSurvey, homeworldPassageV67: update.homeworldPassageV67, homeworldRegionV68: update.homeworldRegionV68, shipPreparationV88: update.shipPreparationV88, shipAcquisitionV89: update.shipAcquisitionV89, gauntletV134: update.gauntletV134, spaceRoutesV159: update.spaceRoutesV159, firstInterstellarV173: update.firstInterstellarV173, earthV171: update.earthV171, queenHuntV163: update.queenHuntV163, clanShipDocking: update.clanShipDocking, clanShipOperations: update.clanShipOperations, wolfCastle: update.wolfCastle, planetArrival: update.planetArrival, planetArrivalRun: update.planetArrivalRun, expeditionRoster: update.expeditionRoster, shipInsertionEnergy: update.shipInsertionEnergy, shipAppearance: update.shipAppearance, playerAnchorage: update.playerAnchorage, clanLeaderV212: update.clanLeaderV212, endgameV213: update.endgameV213, homeworldWildsV229: update.homeworldWildsV229, homeworldHuntsV242: update.homeworldHuntsV242, homeworldHuntContentV243: update.homeworldHuntContentV243, mobilityV1: update.mobilityV1, mountsV153: update.mountsV153, mountRidesV156: update.mountRidesV156, trophyTutorialV6: update.trophyTutorialV6, houndsV147: update.houndsV147, residenceV149: update.residenceV149, residenceLifeV150: update.residenceLifeV150, originV151: update.originV151, legacyFinaleR2: update.legacyFinaleR2, residenceScenesV154: update.residenceScenesV154, pathObjectsV158: update.pathObjectsV158, heritageV152: update.heritageV152, hardcoreV155: update.hardcoreV155, blackGodV162: update.blackGodV162, minorArcsV160: update.minorArcsV160, warpEpochsV165: update.warpEpochsV165, tantalusV164: update.tantalusV164 });
+    const updateSerialized = JSON.stringify({ supportFacilitiesV2: update.supportFacilitiesV2, fieldSupplyV3: update.fieldSupplyV3, loadout: update.loadout, appearance: update.appearance, prologue: update.prologue, warNarrativeR2M035: update.warNarrativeR2M035, warConquestR2M037: update.warConquestR2M037, bloodedTempleV174: update.bloodedTempleV174, eliteRecognitionV174: update.eliteRecognitionV174, buriedCradle: update.buriedCradle, elderPassageJudgmentV168: update.elderPassageJudgmentV168, elderWorkshopV172: update.elderWorkshopV172, companionResidence: update.companionResidence, clanShipIncidents: update.clanShipIncidents, clanShipTrophyHearing: update.clanShipTrophyHearing, clanShipReturnEscort: update.clanShipReturnEscort, inventory: update.inventory, profile: update.profile, homeworld: update.homeworld, justice: update.justice, tribunalV147: update.tribunalV147, gameReserveV66: update.gameReserveV66, lastLooks: update.lastLooks, reserveSurvey: update.reserveSurvey, homeworldPassageV67: update.homeworldPassageV67, homeworldRegionV68: update.homeworldRegionV68, shipPreparationV88: update.shipPreparationV88, shipAcquisitionV89: update.shipAcquisitionV89, gauntletV134: update.gauntletV134, spaceRoutesV159: update.spaceRoutesV159, firstInterstellarV173: update.firstInterstellarV173, earthV171: update.earthV171, queenHuntV163: update.queenHuntV163, clanShipDocking: update.clanShipDocking, clanShipOperations: update.clanShipOperations, wolfCastle: update.wolfCastle, planetArrival: update.planetArrival, planetArrivalRun: update.planetArrivalRun, expeditionRoster: update.expeditionRoster, shipInsertionEnergy: update.shipInsertionEnergy, shipAppearance: update.shipAppearance, playerAnchorage: update.playerAnchorage, clanLeaderV212: update.clanLeaderV212, endgameV213: update.endgameV213, homeworldWildsV229: update.homeworldWildsV229, homeworldHuntsV242: update.homeworldHuntsV242, homeworldHuntContentV243: update.homeworldHuntContentV243, mobilityV1: update.mobilityV1, mountsV153: update.mountsV153, mountRidesV156: update.mountRidesV156, trophyTutorialV6: update.trophyTutorialV6, houndsV147: update.houndsV147, residenceV149: update.residenceV149, residenceLifeV150: update.residenceLifeV150, originV151: update.originV151, legacyFinaleR2: update.legacyFinaleR2, residenceScenesV154: update.residenceScenesV154, pathObjectsV158: update.pathObjectsV158, heritageV152: update.heritageV152, hardcoreV155: update.hardcoreV155, blackGodV162: update.blackGodV162, minorArcsV160: update.minorArcsV160, warpEpochsV165: update.warpEpochsV165, tantalusV164: update.tantalusV164 });
     const pending = pendingSocialWriteRef.current;
     if (pending) {
       const recovered = reconcileSaveWrite(pending.attempt, current.createdAt);
@@ -2334,6 +2403,133 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     setSave(result.save);
     return true;
   }, [reconcileHuntWrite]);
+
+  const flushHuntSupportServiceV2 = useCallback((): boolean => {
+    const draft = supportServiceDraftRef.current;
+    if (!draft) return true;
+    const current = saveRef.current;
+    const registry = current.supportFacilitiesV2;
+    if (!sessionAliveRef.current || current.createdAt !== draft.ownerCreatedAt || !registry) return false;
+    if (JSON.stringify(registry) === JSON.stringify(draft.state)) {
+      supportServiceDraftRef.current = null;
+      setSupportServiceWriteBlockedV2(false);
+      return true;
+    }
+    if (registry.revision !== draft.baseRevision) {
+      // Another confirmed campaign action owns the newer register. Discard only
+      // this unconfirmed fraction of service time; never replace the new state.
+      supportServiceDraftRef.current = null;
+      setSupportServiceWriteBlockedV2(false);
+      setToast('Le registre a changé. Le service reprend depuis son dernier état enregistré.');
+      return false;
+    }
+    if (!persistSocialProgress({ supportFacilitiesV2: draft.state })) {
+      draft.blocked = true;
+      setSupportServiceWriteBlockedV2(true);
+      return false;
+    }
+    supportServiceDraftRef.current = null;
+    setSupportServiceWriteBlockedV2(false);
+    return true;
+  }, [persistSocialProgress]);
+
+  const huntSupportContextV2 = useCallback((observation: ClanShipSupportFacilityObservationV2): HuntSupportFacilityContextV2 | null => {
+    const current = saveRef.current;
+    const docking = current.clanShipDocking;
+    if (!sessionAliveRef.current || current.createdAt !== entry.ownerCreatedAt ||
+        observation.ownerCreatedAt !== current.createdAt || screen !== 'clan-ship' ||
+        !gameFocusedV89 || settingsOpen || trophyWorkshop || archiveTransferBusy || archiveRecoveryIssue ||
+        campaignSaveBusy || resumableHunt || activeHuntSessionRef.current || current.planetArrival ||
+        !tribunalAccessV147(current.tribunalV147).clanShip || docking?.status !== 'aboard' ||
+        docking.roomId !== observation.roomId || !observation.active || !observation.accessible ||
+        !Number.isFinite(observation.ownerDistancePx) || observation.ownerDistancePx < 0 || observation.ownerDistancePx > 64) return null;
+    return { ...observation, paused: false, unlockedKinds: unlockedHuntSupportKindsV2(current) };
+  }, [archiveRecoveryIssue, archiveTransferBusy, campaignSaveBusy, entry.ownerCreatedAt,
+    gameFocusedV89, resumableHunt, screen, settingsOpen, trophyWorkshop]);
+
+  const commitHuntSupportFacilityV2 = useCallback((command: HuntSupportFacilityCommandV2,
+    observation: ClanShipSupportFacilityObservationV2): { ok: boolean; message: string } => {
+    const context = huntSupportContextV2(observation);
+    if (!context) return { ok: false, message: 'Rejoins le poste actif de cette installation avant de confirmer.' };
+    if (!flushHuntSupportServiceV2()) return { ok: false, message: 'Le service attend la confirmation de sa sauvegarde. Réessaie depuis le registre.' };
+    const current = saveRef.current;
+    const initialized = campaignHuntSupportStateV2(current);
+    if (!initialized.ok || !initialized.state) return { ok: false, message: 'Le registre des soutiens ne peut pas être chargé.' };
+    const result = applyHuntSupportFacilityV2(initialized.state, command, context, current.profile.clanMarks);
+    if (!result.ok) return { ok: false, message: result.message };
+    // Preparing at the post also selects the corresponding native arsenal model.
+    // The existing armor-capacity and family-unlock rules still decide admission.
+    const equipped = command.type === 'assign' && command.kind ? equipProducedArsenal(current, command.kind) : null;
+    if (equipped && !equipped.ok) return { ok: false, message: equipped.failure === 'capacity-exceeded'
+      ? 'L’armure ne permet pas cet emport. Ajuste ton équipement avant de préparer cet éclaireur.'
+      : 'La famille de reconnaissance doit être débloquée avant de préparer cet éclaireur.' };
+    if (!persistSocialProgress({ supportFacilitiesV2: result.state,
+      profile: { ...current.profile, clanMarks: result.clanMarks },
+      ...(equipped?.ok ? { loadout: equipped.save.loadout, appearance: equipped.save.appearance } : {}) })) {
+      return { ok: false, message: 'Sauvegarde non confirmée. Aucune opération supplémentaire n’a été engagée ; réessaie.' };
+    }
+    return { ok: true, message: equipped?.ok ? 'Éclaireur préparé, équipé et enregistré pour la prochaine chasse.' : result.message };
+  }, [flushHuntSupportServiceV2, huntSupportContextV2, persistSocialProgress]);
+
+  const advanceHuntSupportFacilityV2 = useCallback((seconds: number, observation: ClanShipSupportFacilityObservationV2) => {
+    const context = huntSupportContextV2(observation);
+    if (!context || !Number.isFinite(seconds) || seconds <= 0) return;
+    const current = saveRef.current;
+    const registry = current.supportFacilitiesV2;
+    if (!registry?.operation) return;
+    let draft = supportServiceDraftRef.current;
+    if (draft && (draft.ownerCreatedAt !== current.createdAt || draft.baseRevision !== registry.revision)) {
+      supportServiceDraftRef.current = null;
+      setSupportServiceWriteBlockedV2(false);
+      draft = null;
+    }
+    if (draft?.blocked) return;
+    const before = draft?.state ?? registry;
+    const next = stepHuntSupportFacilityV2(before, Math.min(seconds, 0.05), context);
+    if (next === before) return;
+    const elapsed = (draft?.elapsed ?? 0) + Math.min(seconds, 0.05);
+    supportServiceDraftRef.current = { ownerCreatedAt: current.createdAt, baseRevision: registry.revision,
+      state: next, elapsed, blocked: false };
+    if (elapsed >= 1 || !next.operation) flushHuntSupportServiceV2();
+  }, [flushHuntSupportServiceV2, huntSupportContextV2]);
+
+  const commitFieldSupplyRestockV3 = useCallback((command: FieldSupplyRestockCommandV3,
+    observation: ClanShipSupportFacilityObservationV2): { ok: boolean; message: string } => {
+    const observed = huntSupportContextV2(observation);
+    if (!observed || observed.kind !== 'drone-bay') return { ok: false, message: 'Rejoins le poste de la baie de reconnaissance pour réapprovisionner la mallette.' };
+    if (!flushHuntSupportServiceV2()) return { ok: false, message: 'Confirme la sauvegarde du service en cours avant de réapprovisionner la mallette.' };
+    const current = saveRef.current;
+    const initialized = campaignFieldSupplyStateV3(current);
+    if (!initialized.ok || !initialized.state) return { ok: false, message: initialized.message };
+    const result = applyFieldSupplyRestockV3(initialized.state, command, {
+      ...observed, ...campaignFieldSupplyAccessV3(current),
+      huntActive: !!resumableHunt || !!activeHuntSessionRef.current || !!current.planetArrival,
+    }, current.profile.clanMarks);
+    if (!result.ok) return { ok: false, message: result.message };
+    if (!persistSocialProgress({ fieldSupplyV3: result.state, profile: { ...current.profile, clanMarks: result.clanMarks } })) {
+      return { ok: false, message: 'Réapprovisionnement non confirmé. Aucune autre dose n’a été achetée ; réessaie depuis le registre.' };
+    }
+    return { ok: true, message: result.message };
+  }, [flushHuntSupportServiceV2, huntSupportContextV2, persistSocialProgress, resumableHunt]);
+
+  const supportFacilityViewV2 = campaignHuntSupportStateV2(save);
+  const fieldSupplyViewV3 = campaignFieldSupplyStateV3(save);
+  const fieldSupplyAccessV3 = campaignFieldSupplyAccessV3(save);
+  const fieldSuppliesControlV3: FieldSupplyControlledV3 | undefined = fieldSupplyViewV3.ok && fieldSupplyViewV3.state ? {
+    state: fieldSupplyViewV3.state, clanMarks: save.profile.clanMarks, capacities: fieldSupplyAccessV3.capacities,
+    unlockedGearIds: fieldSupplyAccessV3.unlockedGearIds, equippedGearIds: save.loadout.gearIds,
+    onRestock: commitFieldSupplyRestockV3, blocked: supportServiceWriteBlockedV2 || !!resumableHunt,
+  } : undefined;
+  const supportModelV2 = selectedProducedArsenal(save.appearance, 'recon-drone');
+  const supportEmbarkReadyV2 = !!supportFacilityViewV2.state && !!supportModelV2 && isHuntScoutKindV1(supportModelV2.id) &&
+    supportFacilityViewV2.state.preparedKind === supportModelV2.id &&
+    huntSupportReadyV2(supportFacilityViewV2.state, supportModelV2.id) && unlockedHuntSupportKindsV2(save).includes(supportModelV2.id);
+  const supportFacilitiesControlV2: HuntSupportFacilityControlledV2 | undefined = supportFacilityViewV2.ok && supportFacilityViewV2.state ? {
+    state: supportFacilityViewV2.state, clanMarks: save.profile.clanMarks, unlockedKinds: unlockedHuntSupportKindsV2(save),
+    onAction: commitHuntSupportFacilityV2, onAdvance: advanceHuntSupportFacilityV2, onCheckpoint: flushHuntSupportServiceV2,
+    checkpointFailed: supportServiceWriteBlockedV2, onRetry: flushHuntSupportServiceV2,
+    fieldSupplies: fieldSuppliesControlV3,
+  } : undefined;
 
   const commitLastLook = useCallback((change: LookChange) => {
     if (!sessionAliveRef.current || !gameFocusedV89 || settingsOpen || campaignSaveBusy || archiveTransferBusy ||
@@ -4055,7 +4251,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
   // a dead/rejected hunt as the crash window immediately after arrival.
   const retireArrivalRecovery = useCallback((expected: Pick<ActiveHuntSession,
     'ownerSaveCreatedAt' | 'missionId' | 'encounterRun' | 'runId' | 'sequence'> | null = activeHuntSessionRef.current,
-    releaseContract = false): boolean => {
+    releaseContract = false, reports: HuntRetirementReportsV3 = {}): boolean => {
     if (!sessionAliveRef.current) return false;
     const current = saveRef.current;
     const hasArrival = !!(current.planetArrival || current.planetArrivalRun);
@@ -4064,7 +4260,10 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     const residenceRelease = releaseContract && !!current.companionResidence &&
       (current.companionResidence.contacts.some(contact => contact.encounterRun !== null) ||
        current.companionResidence.members.some(member => member.deployment));
-    if (!hasArrival && !needsRelease && !residenceRelease) return true;
+    const terminal = !!reports.supportReport || !!reports.fieldSupplyReport;
+    const supportRelease = (releaseContract || terminal) && !!current.supportFacilitiesV2?.activeSortie;
+    const fieldSupplyRelease = (releaseContract || terminal) && !!current.fieldSupplyV3?.activeSortie;
+    if (!hasArrival && !needsRelease && !residenceRelease && !supportRelease && !fieldSupplyRelease) return true;
     const arrival = current.planetArrival;
     if (!expected || current.createdAt !== expected.ownerSaveCreatedAt ||
         (hasArrival && (!arrival || arrival.status !== 'complete' || arrival.ownerCreatedAt !== current.createdAt ||
@@ -4088,17 +4287,49 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
       ownerCreatedAt: current.createdAt, missionId: expected.missionId as MissionId, encounterRun: expected.encounterRun,
     }) : null;
     if (companions && !companions.accepted) { setSaveFailure('save-conflict'); setToast(companions.message); return false; }
+    const live = activeHuntSessionRef.current;
+    const configuration = latest.save?.configuration ?? (live?.runId === expected.runId ? live.configuration : undefined)
+      ?? current.planetArrivalRun?.configuration;
+    if (terminal && (supportRelease && !reports.supportReport || fieldSupplyRelease && !reports.fieldSupplyReport)) {
+      setSaveFailure('save-conflict'); setToast('Le bilan de fin doit inclure tous les soutiens et consommables emportés.'); return false;
+    }
+    const support = supportRelease && configuration
+      ? reports.renounce?.supportRevision !== undefined && releaseContract && !terminal
+        ? renounceUnreadableHuntSupportV2(current, configuration, reports.renounce.supportRevision)
+        : abandonCampaignHuntSupportV2(current, configuration, latest.save?.snapshot ?? null, reports.supportReport) : null;
+    if (supportRelease && (!support?.ok || !support.state)) {
+      setSaveFailure('save-conflict');
+      setToast(support?.message ?? 'Le retour des soutiens doit être confirmé avant de retirer cette chasse.');
+      return false;
+    }
+    const fieldSupply = fieldSupplyRelease && configuration
+      ? reports.renounce?.fieldSupplyRevision !== undefined && reports.renounce.fieldSupplyRunId && releaseContract && !terminal
+        ? forfeitCampaignFieldSupplyV3(current, { runId: reports.renounce.fieldSupplyRunId, missionId: expected.missionId,
+          expectedRevision: reports.renounce.fieldSupplyRevision })
+        : abandonCampaignFieldSupplyV3(current, configuration, latest.save?.snapshot ?? null, reports.fieldSupplyReport) : null;
+    if (fieldSupplyRelease && (!fieldSupply?.ok || !fieldSupply.state)) {
+      setSaveFailure('save-conflict');
+      setToast(fieldSupply?.message ?? 'Le retour des consommables doit être confirmé avant de retirer cette chasse.');
+      return false;
+    }
     return persistSocialProgress({ planetArrival: null, planetArrivalRun: null,
       ...(released?.changed ? { clanShipOperations: released.state } : {}),
       ...(companions?.changed ? { companionResidence: companions.state } : {}),
+      ...(support?.state ? { supportFacilitiesV2: support.state } : {}),
+      ...(fieldSupply?.state ? { fieldSupplyV3: fieldSupply.state } : {}),
     });
   }, [persistSocialProgress, reconcileHuntWrite]);
 
-  const invalidateActiveHuntPersistence = useCallback(() => {
+  const invalidateActiveHuntPersistence = useCallback((supportReport?: HuntSupportSortieReportV2, fieldSupplyReport?: FieldSupplyReportV3) => {
     if (!sessionAliveRef.current) return;
     reconcileHuntWrite();
     const session = activeHuntSessionRef.current;
-    if (!retireArrivalRecovery(session)) {
+    // Managed normal hunts keep their durable retry point after death. Retiring
+    // it here would strand the sortie register on a reload before choosing retry
+    // or the failure report. Hardcore supplies the actual terminal scout state.
+    if ((session?.configuration.supportSortieV2 !== undefined || session?.configuration.fieldSupplyFlightV3 !== undefined) &&
+        !supportReport && !fieldSupplyReport) return;
+    if (!retireArrivalRecovery(session, false, { supportReport, fieldSupplyReport })) {
       setToast('La fin de l’arrivée n’a pas pu être sauvegardée. Les archives de chasse restent conservées.'); return;
     }
     const result = session ? clearActiveHuntSave({ expectedRunId: session.runId, expectedSequence: session.sequence }) : { cleared: true, failure: null };
@@ -4107,14 +4338,67 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     setResumableHunt(null);
   }, [reconcileHuntWrite, retireArrivalRecovery]);
 
+  const offerUnreadableHuntRecoveryV2 = useCallback((expected: Pick<ActiveHuntSession,
+    'ownerSaveCreatedAt' | 'missionId' | 'encounterRun' | 'runId' | 'sequence'> | null,
+    configuration: unknown): boolean => {
+    const current = saveRef.current;
+    if (!sessionAliveRef.current || !expected || expected.ownerSaveCreatedAt !== current.createdAt) return false;
+    const flight = readCampaignHuntSupportFlightV2(current, configuration);
+    const fieldSupply = readCampaignFieldSupplyFlightV3(current, configuration);
+    if (!flight.ok || !fieldSupply.ok ||
+        flight.flight && flight.flight.lease.missionId !== expected.missionId ||
+        fieldSupply.flight && fieldSupply.flight.lease.missionId !== expected.missionId ||
+        !current.supportFacilitiesV2?.activeSortie && !current.fieldSupplyV3?.activeSortie) return false;
+    setUnreadableHuntRecoveryV2({ ownerSaveCreatedAt: expected.ownerSaveCreatedAt, missionId: expected.missionId,
+      encounterRun: expected.encounterRun, runId: expected.runId, sequence: expected.sequence,
+      supportRevision: flight.flight ? current.supportFacilitiesV2?.revision : undefined, supportKind: flight.flight?.lease.kind ?? null,
+      fieldSupplyRevision: fieldSupply.flight ? current.fieldSupplyV3?.revision : undefined,
+      fieldSupplyRunId: fieldSupply.flight?.lease.runId });
+    setToast('Cette reprise est illisible. Conserve ses archives ou confirme son abandon sans récupérer les réserves non vérifiées.');
+    return true;
+  }, []);
+
   const rejectActiveHuntResume = useCallback(() => {
+    const session = activeHuntSessionRef.current;
+    if (offerUnreadableHuntRecoveryV2(session, session?.configuration)) return;
     if (!retireArrivalRecovery(activeHuntSessionRef.current, true) || !clearHuntSession()) {
       setToast('La reprise ne peut pas encore être écartée durablement. Les archives sont conservées.'); return;
     }
     setSelectedMission(null);
     setScreen("title");
     setToast("La reprise de chasse était corrompue et a été écartée.");
-  }, [clearHuntSession, retireArrivalRecovery]);
+  }, [clearHuntSession, offerUnreadableHuntRecoveryV2, retireArrivalRecovery]);
+
+  const confirmUnreadableHuntRecoveryV2 = useCallback(() => {
+    const expected = unreadableHuntRecoveryV2;
+    if (!expected || !sessionAliveRef.current || archiveTransferBusy || campaignSaveBusy ||
+        saveRef.current.createdAt !== expected.ownerSaveCreatedAt) return false;
+    if (!retireArrivalRecovery(expected, true, { renounce: expected })) return false;
+    // Keep the sidecar until the campaign has confirmed its losses and released
+    // its contracts. A failed deletion can retry this exact identity, never a
+    // newer run that appeared in another tab.
+    const cleared = clearActiveHuntSave({ expectedRunId: expected.runId, expectedSequence: expected.sequence });
+    if (!cleared.cleared) {
+      setToast('L’abandon est enregistré, mais les archives de cette reprise restent à libérer. Réessaie sans lancer une autre chasse.');
+      return false;
+    }
+    activeHuntSessionRef.current = null;
+    activeHuntWriteFailureRef.current = null;
+    setResumableHunt(null); setHuntResumePayload(null); setHuntRuntimeSave(null);
+    setSelectedMission(null); setUnreadableHuntRecoveryV2(null); setScreen('title');
+    setToast('Reprise abandonnée. Aucun soutien ni réserve non vérifié n’a été restitué ; le reste de la campagne est conservé.');
+    return true;
+  }, [archiveTransferBusy, campaignSaveBusy, retireArrivalRecovery, unreadableHuntRecoveryV2]);
+
+  const keepUnreadableHuntRecoveryV2 = useCallback(() => {
+    if (!unreadableHuntRecoveryV2) return;
+    const latest = loadActiveHuntSave();
+    if (latest.failure) { setToast('Les archives restent conservées ; leur lecture doit revenir avant de quitter cette reprise.'); return; }
+    activeHuntSessionRef.current = null;
+    setResumableHunt(latest.save); setHuntResumePayload(null); setHuntRuntimeSave(null);
+    setSelectedMission(null); setUnreadableHuntRecoveryV2(null); setScreen('title');
+    setToast('La reprise et ses réserves restent conservées. Tu peux exporter la campagne depuis les réglages.');
+  }, [unreadableHuntRecoveryV2]);
 
   const persistActiveHunt = useCallback(
     (payload: HuntPersistencePayload): ActiveHuntSaveV1 | null => {
@@ -4180,6 +4464,8 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     setSelectedMission(mission); setHuntRuntimeSave(runtime); setResumableHunt(null);
     // Pin the accepted run's cosmetic without inventing a resumed world snapshot.
     setHuntResumePayload({ snapshot: null, retryCheckpoint: null,
+      supportSortieV2: readCampaignHuntSupportFlightV2(current, run.configuration).flight ?? undefined,
+      fieldSupplyFlightV3: readCampaignFieldSupplyFlightV3(current, run.configuration).flight ?? undefined,
       insertionPlan: normalizePlanetInsertionPlan(run.configuration.insertion) ?? undefined,
       insertionRunId: arrival.runId,
       insertionShipId: isShipId(run.configuration.insertionShipId) ? run.configuration.insertionShipId : undefined,
@@ -4289,6 +4575,14 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
       return;
     }
     const runId = createHuntRunId();
+    const supportDeparture = prepareCampaignHuntSupportV2(runtimeSave, runId, selectedMission.id);
+    if (!supportDeparture.ok || !supportDeparture.state || !supportDeparture.flight) {
+      setToast(supportDeparture.message); return;
+    }
+    const fieldSupplyDeparture = prepareCampaignFieldSupplyV3(runtimeSave, runId, selectedMission.id);
+    if (!fieldSupplyDeparture.ok || !fieldSupplyDeparture.state || !fieldSupplyDeparture.flight) {
+      setToast(fieldSupplyDeparture.message); return;
+    }
     const personalShipId = loadShipProgression(runtimeSave).selectedShipId;
     let arrival: PlanetArrivalState;
     try {
@@ -4298,6 +4592,8 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     } catch { setToast('Cette mission ne possède pas encore de destination d’arrivée valide.'); return; }
     const run: PlanetArrivalRun = { version: 1, ownerCreatedAt: runtimeSave.createdAt, runId, startedAt: now,
       difficultyId: runtimeSave.settings.difficultyId, configuration: { ...huntConfiguration(runtimeSave, hunterGauntlet.equippedId),
+        supportSortieV2: supportDeparture.flight as unknown as JsonObject,
+        fieldSupplyFlightV3: fieldSupplyDeparture.flight as unknown as JsonObject,
         insertion: chosenInsertion as unknown as JsonObject, insertionShipId: personalShipId,
         ...(chosenInsertion.shipCloak ? { insertionEnergyRunId: runId } : {}) } };
     const cloakDebit = chosenInsertion.shipCloak
@@ -4315,6 +4611,8 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     });
     if (!companions.accepted) { setToast(companions.message); return; }
     if (!persistSocialProgress({ planetArrival: arrival, planetArrivalRun: run,
+      supportFacilitiesV2: supportDeparture.state,
+      fieldSupplyV3: fieldSupplyDeparture.state,
       ...(cloakDebit ? { shipInsertionEnergy: cloakDebit.state } : {}),
       ...(binding?.changed ? { clanShipOperations: binding.state } : {}),
       ...(companions.changed ? { companionResidence: companions.state } : {}),
@@ -4337,6 +4635,9 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     void playSound("select");
     setNewGamePhase(null);
     setScreen("planet-arrival");
+    if (runtimeSave.loadout.weaponIds.includes('recon-drone') && !supportDeparture.flight.lease.kind) {
+      setToast('Départ sans éclaireur : le modèle équipé n’est pas préparé ou disponible au poste du clan.');
+    }
   }, [hunterGauntlet.equippedId, insertionPlan, persistSocialProgress, playSound, resumableHunt, save, selectedMission]);
 
   const resumeActiveHunt = useCallback(() => {
@@ -4367,6 +4668,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
       ? normalizeHuntConfiguration(save, resumableHunt)
       : null;
     if (!mission || !compatibility.compatible || !runtimeSave) {
+      if (offerUnreadableHuntRecoveryV2(resumableHunt, resumableHunt.configuration)) return;
       if (!retireArrivalRecovery(resumableHunt, true)) {
         setToast('Cette reprise est incompatible mais sa clôture n’a pas pu être confirmée. Les archives restent conservées.'); return;
       }
@@ -4402,6 +4704,8 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     setHuntResumePayload({
       snapshot: resumed.snapshot,
       retryCheckpoint: resumed.retryCheckpoint,
+      supportSortieV2: readCampaignHuntSupportFlightV2(runtimeSave, resumed.configuration).flight ?? undefined,
+      fieldSupplyFlightV3: readCampaignFieldSupplyFlightV3(runtimeSave, resumed.configuration).flight ?? undefined,
       insertionPlan: normalizePlanetInsertionPlan(resumed.configuration.insertion) ?? undefined,
       insertionRunId: resumed.runId,
       insertionShipId: isShipId(resumed.configuration.insertionShipId) ? resumed.configuration.insertionShipId : undefined,
@@ -4414,7 +4718,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     });
     void playSound("select");
     setScreen("mission");
-  }, [clearHuntSession, hunterGauntlet.equippedId, playSound, resumableHunt, retireArrivalRecovery, save]);
+  }, [clearHuntSession, hunterGauntlet.equippedId, offerUnreadableHuntRecoveryV2, playSound, resumableHunt, retireArrivalRecovery, save]);
 
   useEffect(() => {
     if (!hydrated || arrivalStartupRef.current || !save.planetArrival) return;
@@ -4568,13 +4872,25 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
       const current = saveRef.current;
       const session = activeHuntSessionRef.current;
       if (!session || session.missionId !== result.missionId) return;
+      const support = settleCampaignHuntSupportV2(current, session.configuration, result);
+      if (!support.ok) {
+        setPendingHuntResult({ result, returnToDeck });
+        setToast(support.message); return;
+      }
+      const fieldSupply = settleCampaignFieldSupplyV3(current, session.configuration, result);
+      if (!fieldSupply.ok) {
+        setPendingHuntResult({ result, returnToDeck });
+        setToast(fieldSupply.message); return;
+      }
       const settled = applyMissionResult(current, result);
       if (settled.missionProgress[result.missionId]?.attempts !== current.missionProgress[result.missionId]?.attempts + 1) {
         setPendingHuntResult({ result, returnToDeck });
         setToast("Le résultat ne correspond pas à la tentative active. La chasse et ses archives sont conservées.");
         return;
       }
-      let next = { ...settled, planetArrival: null, planetArrivalRun: null };
+      let next = { ...settled, planetArrival: null, planetArrivalRun: null,
+        ...(support.state ? { supportFacilitiesV2: support.state } : {}),
+        ...(fieldSupply.state ? { fieldSupplyV3: fieldSupply.state } : {}) };
       const runInsertion = normalizePlanetInsertionPlan(session?.configuration.insertion);
       if (runInsertion?.team === 'triad' && session) {
         const shipId = session.configuration.insertionShipId;
@@ -4630,6 +4946,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
         clearHuntSession();
       } else {
         pendingTerminalRunRef.current = activeHuntSessionRef.current?.runId ?? null;
+        pendingTerminalWriteAttemptRef.current = written.failure === "write-failed" ? written : null;
         activeHuntSessionRef.current = null;
         setHuntResumePayload(null);
         setHuntRuntimeSave(null);
@@ -5188,6 +5505,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     });
     clearHuntSession();
     pendingTerminalRunRef.current = null;
+    pendingTerminalWriteAttemptRef.current = null;
     setPendingHuntResult(null);
     saveRef.current = written.save;
     setSave(written.save);
@@ -5368,6 +5686,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     const importedReplay = hydratePitReplayForOwner(result.save.createdAt);
     clearHuntSession();
     pendingTerminalRunRef.current = null;
+    pendingTerminalWriteAttemptRef.current = null;
     setPendingHuntResult(null);
     saveRef.current = result.save;
     setSave(result.save);
@@ -6250,6 +6569,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
                 companions={{ save, selectedShipId, ownedShipIds: loadShipProgression(save).unlockedShipIds, onAction: commitCompanionResidence }}
                 incidents={{ save, onAction: commitClanShipIncident, onHearingAction: commitClanShipTrophyHearing }}
                 returnEscort={{ save, onAction: commitClanShipReturnEscort, onRetry: retryClanShipReturnEscort, checkpointFailed: saveFailure !== null }}
+                supportFacilities={supportFacilitiesControlV2}
                 onService={openClanShipService}
                 onExit={() => go("deck")}
                 onOpenSettings={() => setSettingsOpen(true)}
@@ -6672,6 +6992,12 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
                   onReserve={reserveExpeditionHunter} onCare={careForExpeditionHunter} />
                 </details>
                 {resumableHunt && <p role="status">Une chasse est suspendue. Reprends-la avant un nouveau départ.</p>}
+                {save.loadout.weaponIds.includes('recon-drone') && <section className="save-transfer" data-hunt-support-briefing>
+                  <strong>Éclaireur de reconnaissance · {supportModelV2?.label ?? 'Modèle indisponible'}</strong>
+                  <p>{supportEmbarkReadyV2
+                    ? 'Préparé pour cette chasse. Ses réserves et son état enregistrés seront embarqués ; rappelle-le ou récupère-le avant l’extraction.'
+                    : 'Cette chasse partira sans éclaireur. Prépare le modèle équipé à la volière ou à la baie de reconnaissance du vaisseau de clan.'}</p>
+                </section>}
                 <div className="briefing-actions">
                   {resumableHunt && <button type="button" className="alien-button" onClick={resumeActiveHunt}>
                     Reprendre la chasse suspendue
@@ -7976,10 +8302,13 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
         <Suspense fallback={<DeferredGameScreen />}>
           <HuntCanvas
             mission={selectedMission}
+            externallyPaused={!!unreadableHuntRecoveryV2}
             houndV147={activeKennelHoundV147(save, huntResumePayload?.insertionShipId ?? selectedShipId)}
             firstHuntGuideEnabled={selectedMission.id === "jungle-vey" && save.missionProgress["jungle-vey"].status !== "completed"}
             encounterRun={save.missionProgress[selectedMission.id].attempts}
             insertionPlan={huntResumePayload?.insertionPlan}
+            supportSortieV2={huntResumePayload?.supportSortieV2}
+            fieldSupplyFlightV3={huntResumePayload?.fieldSupplyFlightV3}
             insertionRunId={huntResumePayload?.insertionRunId}
             insertionShipId={huntResumePayload?.insertionShipId}
             loadout={activeMissionSave.loadout}
@@ -8388,6 +8717,21 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
         Résultat conservé en attente : la lecture des archives doit revenir avant de vérifier et enregistrer cette chasse. Gardez cet écran ouvert.
         <button type="button" onClick={() => completeMission(pendingHuntResult.result, pendingHuntResult.returnToDeck)}>Vérifier et enregistrer le résultat</button>
       </div>}
+      {unreadableHuntRecoveryV2 && <div className="save-warning" role="alert" data-unreadable-hunt-recovery-v2>
+        <strong>Cette reprise ne peut pas être chargée.</strong>
+        <p>Tu peux conserver ses archives ou abandonner uniquement cette chasse.
+          {unreadableHuntRecoveryV2.supportKind === 'clan-wing-scout-original'
+            ? ' Sans preuve de récupération, l’animal sera déclaré manquant ; son remplacement au clan sera payant.'
+            : unreadableHuntRecoveryV2.supportKind === 'witch-scout-drone-phg'
+              ? ' Les unités jetables emportées seront déclarées perdues, sans remboursement.'
+              : unreadableHuntRecoveryV2.supportKind === 'falconer-drone'
+                ? ' Sans preuve de récupération, le drone sera déclaré perdu ; son remplacement au clan sera payant.'
+                : ' Aucun soutien n’était emporté dans cette chasse.'}
+          {unreadableHuntRecoveryV2.fieldSupplyRevision !== undefined && ' Les doses emportées dans la mallette seront déclarées perdues ; le stock resté au dépôt est conservé.'}
+          {' '}Le reste de la campagne reste conservé.</p>
+        <button type="button" disabled={archiveTransferBusy || campaignSaveBusy} onClick={keepUnreadableHuntRecoveryV2}>Conserver la reprise et revenir au titre</button>
+        <button type="button" disabled={archiveTransferBusy || campaignSaveBusy} onClick={confirmUnreadableHuntRecoveryV2}>Abandonner cette reprise et ses réserves</button>
+      </div>}
       {saveLoadIssue && !saveFailure && !pendingHuntResult && <div className="save-recovery-note" role="status">
         {saveLoadIssue === "backup-recovered" ? "Campagne récupérée depuis la copie de secours. Exportez-la par précaution." : "La lecture des archives locales nécessite votre attention dans les réglages."}
       </div>}
@@ -8402,7 +8746,8 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
             : saveFailure === "protected-save"
               ? "Les archives existantes sont illisibles ou plus récentes et restent protégées. Importez une archive valide ou confirmez une réinitialisation."
               : "Progression conservée en mémoire seulement. Libérez le stockage puis réessayez, ou exportez la campagne avant de quitter."}
-          <button type="button" disabled={Boolean(nurseryPersistenceError)} onClick={() => pendingTrophyCommitRef.current ? retryTrophyWorkshopSave() : persist(save)}>Réessayer</button>
+          <button type="button" disabled={Boolean(nurseryPersistenceError)} onClick={() => pendingTrophyCommitRef.current ? retryTrophyWorkshopSave()
+            : supportServiceDraftRef.current?.blocked ? flushHuntSupportServiceV2() : persist(save)}>Réessayer</button>
           <button type="button" onClick={exportCampaign}>{nurseryPersistenceError ? "Exporter la progression confirmée" : "Exporter"}</button>
         </div>
       )}

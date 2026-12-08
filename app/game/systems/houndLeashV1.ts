@@ -246,6 +246,30 @@ export function reanchorHoundLeashV1(current: HoundLeashStateV1, hand: HoundLeas
   return state;
 }
 
+export type HoundLeashResizeRefusalV1 = "not-attached" | "invalid-length" | "blocked" | "too-short";
+
+/** Take in or let out the chain at its actual anchors. A shorter setting must
+ * already fit the collision route: this action never moves either actor, advances
+ * time, grants an attack or drags the hound through an obstacle. */
+export function resizeHoundLeashV1(current: HoundLeashStateV1, length: number, input: {
+  hand: HoundLeashPointV1; collar: HoundLeashPointV1; obstacles?: readonly HoundLeashObstacleV1[];
+}): { ok: true; state: HoundLeashStateV1 } | { ok: false; reason: HoundLeashResizeRefusalV1 } {
+  if (!current.attached) return { ok: false, reason: "not-attached" };
+  if (!validLength(length)) return { ok: false, reason: "invalid-length" };
+  if (!validPoint(input.hand) || !validPoint(input.collar)) return { ok: false, reason: "blocked" };
+  const obstacles = localObstacles(input.hand, input.collar, length, input.obstacles ?? []);
+  const path = obstacles ? route(input.hand, input.collar, obstacles) : null;
+  if (!path || path.length > HOUND_LEASH_V1.segments + 1) return { ok: false, reason: "blocked" };
+  const span = routeLength(path);
+  if (span > length + EPS) return { ok: false, reason: "too-short" };
+  return { ok: true, state: {
+    ...current, length, hand: point(input.hand), collar: point(input.collar),
+    nodes: routeNodes(path, length, obstacles!, true),
+    tension: Math.max(0, Math.min(1, (span / length - 0.7) / 0.3)),
+    obstructed: path.length > 2,
+  } };
+}
+
 export function restoreHoundLeashV1(raw: unknown, houndId: string): HoundLeashStateV1 | null {
   if (!record(raw) || raw.version !== 1 || raw.houndId !== houndId || typeof raw.attached !== "boolean" || !validLength(raw.length) ||
       !validPoint(raw.hand) || !validPoint(raw.collar) || !finite(raw.carrySeconds) || raw.carrySeconds < 0 || raw.carrySeconds >= HOUND_LEASH_V1.fixedStep + EPS ||

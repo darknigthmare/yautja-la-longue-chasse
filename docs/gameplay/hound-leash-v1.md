@@ -1,5 +1,9 @@
 # Chiens de chasse — laisse physique V1
 
+La suite [Commandes de chaîne V3](hound-leash-controls-v3.md) expose maintenant
+trois longueurs dans le panneau natif et documente leur vérification. La physique,
+les identités des compagnons et le format de checkpoint décrits ici sont conservés.
+
 ## Fonction disponible
 
 Le chien qui accompagne la chasse peut rester libre ou recevoir une laisse à
@@ -46,11 +50,11 @@ avec les règles de déplacement libre existantes. La chaîne n’est plus simul
 ni dessinée entre le joueur et le chien ; le collier reste visible sur l’animal
 qui l’a reçu. Ce comportement ne simule pas une chaîne libre traînée au sol.
 
-L’API accepte une longueur comprise entre 100 et 360 pixels. L’interface native
-de ce lot utilise seulement 220 pixels : elle n’ajoute pas de curseur de longe.
-Une modification de longueur pendant l’attache est refusée. Il faut libérer,
-revenir au collier puis attacher la longueur choisie ; réduire une valeur ne
-peut pas rembobiner instantanément le chien à travers le décor.
+L’API accepte une longueur comprise entre 100 et 360 pixels. L’interface V1
+utilisait seulement 220 pixels. La suite V3 expose 100, 220 et 360 pixels via
+`resizeHoundLeashV1`, y compris pendant l’attache : le trajet réel autour des
+obstacles doit tenir dans la longueur choisie. Sinon le réglage est refusé ;
+réduire une valeur ne peut pas rembobiner instantanément le chien à travers le décor.
 
 Les seuils d’ordres existants restent applicables :
 

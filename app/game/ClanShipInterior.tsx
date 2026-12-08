@@ -10,6 +10,9 @@ import { companionResidencePresence, companionUsesLegacyClanPost, type Companion
 import ClanShipIncidentPanel, { submitClanShipIncident, submitClanShipTrophyHearing, type ClanShipIncidentControlled } from './ClanShipIncidentPanel';
 import ClanShipIncidentScene from './ClanShipIncidentScene';
 import ClanShipReturnEscortScene, { ClanShipReturnEscortControls, type ClanShipReturnEscortControlled } from './ClanShipReturnEscortScene';
+import HuntSupportFacilityPanelV2, { type HuntSupportFacilityControlledV2, type HuntSupportFacilityCheckpointReasonV2 } from './HuntSupportFacilityPanelV2';
+import HuntSupportFacilitySceneV2 from './HuntSupportFacilitySceneV2';
+import { huntSupportFacilityArtV2 } from './huntSupportFacilitiesArtV2';
 import {
   actClanShipReturnEscort, inspectClanShipReturnEscort, stepClanShipReturnEscort,
   type ClanShipReturnEscortCommand, type ClanShipReturnEscortFrame, type ClanShipReturnEscortState,
@@ -35,6 +38,7 @@ import {
   clanShipInteriorSpawn,
   freshClanShipInteriorPad,
   nearbyClanShipInteriorInteraction,
+  observeClanShipSupportFacilityV2,
   planClanShipInteriorPath,
   stepClanShipInteriorActor,
   stepClanShipInteriorPad,
@@ -43,6 +47,7 @@ import {
   type ClanShipInteriorDoor,
   type ClanShipInteriorFixture,
   type ClanShipInteriorPoint,
+  type ClanShipSupportFacilityObservationV2,
 } from './systems/clanShipInterior';
 import styles from './ClanShipInterior.module.css';
 
@@ -63,6 +68,7 @@ export interface ClanShipInteriorProps {
   companions?: CompanionResidenceControlled;
   incidents?: ClanShipIncidentControlled;
   returnEscort?: ClanShipReturnEscortControlled;
+  supportFacilities?: HuntSupportFacilityControlledV2;
 }
 
 type Direction = 'up' | 'down' | 'left' | 'right';
@@ -83,21 +89,22 @@ interface Commands {
   service: () => void;
   operations: (npcId?: ClanShipNpcId) => void;
   interact: () => void;
-  cancel: () => void;
+  cancel: (announce?: boolean) => void;
   target: (target: ClanShipRoomId | null) => void;
   touch: (direction: Direction, held: boolean) => void;
   observeCompanions: () => CompanionResidenceObservation | null;
   observeIncidents: () => ClanShipIncidentObservation | null;
+  observeSupportFacilities: () => ClanShipSupportFacilityObservationV2 | null;
   escort: (command: ClanShipReturnEscortCommand) => void;
   retryEscort: () => void;
 }
-const emptyCommands = (): Commands => ({ point: () => {}, door: () => {}, service: () => {}, operations: () => {}, interact: () => {}, cancel: () => {}, target: () => {}, touch: () => {}, observeCompanions: () => null, observeIncidents: () => null, escort: () => {}, retryEscort: () => {} });
+const emptyCommands = (): Commands => ({ point: () => {}, door: () => {}, service: () => {}, operations: () => {}, interact: () => {}, cancel: () => {}, target: () => {}, touch: () => {}, observeCompanions: () => null, observeIncidents: () => null, observeSupportFacilities: () => null, escort: () => {}, retryEscort: () => {} });
 const distance = (a: ClanShipInteriorPoint, b: ClanShipInteriorPoint) => Math.hypot(a.x - b.x, a.y - b.y);
 const MOVE_KEYS: Readonly<Record<string, Direction>> = {
   ArrowUp: 'up', KeyW: 'up', KeyZ: 'up', ArrowDown: 'down', KeyS: 'down',
   ArrowLeft: 'left', KeyA: 'left', KeyQ: 'left', ArrowRight: 'right', KeyD: 'right',
 };
-const INTERACTIVE_TARGET = 'input,textarea,select,summary,[data-companion-residence-panel],[data-clan-incident-panel],[data-return-escort-panel],[contenteditable="true"]';
+const INTERACTIVE_TARGET = 'input,textarea,select,summary,[data-companion-residence-panel],[data-clan-incident-panel],[data-return-escort-panel],[data-hunt-support-facility-panel],[contenteditable="true"]';
 
 /** Each accepted room transition creates a new local controller at the paired
  * doorway. Service/settings overlays leave that controller mounted and paused.
@@ -140,8 +147,28 @@ function InteriorRoom(props: ClanShipInteriorProps & {
   const [viewport, setViewport] = useState({ width: 1100, height: 560 });
   const [status, setStatus] = useState('Clique sur le sol pour marcher. Approche d’une installation pour interagir.');
   const [reducedMotion, setReducedMotion] = useState(false);
+  const [supportPanelV3, setSupportPanelV3] = useState({ roomId, open: false });
+  // The interior survives room changes, while a facility details panel may
+  // unmount without emitting toggle. Never reuse that old room's open case.
+  if (supportPanelV3.roomId !== roomId) setSupportPanelV3({ roomId, open: false });
+  const supportPanelOpenV3 = supportPanelV3.roomId === roomId && supportPanelV3.open;
+  const setSupportPanelOpenV3 = useCallback((open: boolean) => setSupportPanelV3(previous =>
+    previous.roomId === roomId && previous.open === open ? previous : { roomId, open }), [roomId]);
   const observeCompanions = useCallback(() => commandsRef.current.observeCompanions(), []);
   const observeIncidents = useCallback(() => commandsRef.current.observeIncidents(), []);
+  const observeSupportFacilities = useCallback(() => commandsRef.current.observeSupportFacilities(), []);
+  const openSupportFacility = useCallback(() => {
+    const current = latestRef.current;
+    const observation = commandsRef.current.observeSupportFacilities();
+    if (current.suspended || !observation?.active || !observation.accessible || observation.ownerDistancePx > METRICS.interactionReach) return;
+    if (!current.supportFacilities) { setStatus('Le registre de cette installation est indisponible pour cette campagne.'); return; }
+    commandsRef.current.cancel(false);
+    const panel = rootRef.current?.querySelector<HTMLDetailsElement>('[data-hunt-support-facility-panel]');
+    if (!panel) return;
+    panel.open = true;
+    panel.querySelector<HTMLElement>('summary')?.focus({ preventScroll: true });
+    panel.scrollIntoView({ block: 'nearest', behavior: 'auto' });
+  }, []);
   const incidentState = useMemo(() => inspectClanShipIncidents(save.clanShipIncidents, save.createdAt).state, [save.clanShipIncidents, save.createdAt]);
   const sealIncident = clanShipIncidentView(incidentState, 'sealed-lot');
   const relayIncident = clanShipIncidentView(incidentState, 'relay-fault');
@@ -226,6 +253,12 @@ function InteriorRoom(props: ClanShipInteriorProps & {
       !rootRef.current.closest('[inert],[aria-hidden="true"],[hidden]');
     const escortBlocked = () => escortFailed || !!latestRef.current.returnEscort?.checkpointFailed && confirmedEscort?.phase === 'escorting';
     const active = () => available() && !escortBlocked();
+    const observeSupport = () => observeClanShipSupportFacilityV2(roomId, actor, latestRef.current.save.createdAt, active());
+    const checkpointSupport = (reason: HuntSupportFacilityCheckpointReasonV2): boolean => {
+      const accepted = latestRef.current.supportFacilities?.onCheckpoint?.(observeSupport(), reason) ?? true;
+      if (!accepted) setStatus('Le service attend sa confirmation de sauvegarde. Réessaie avant de quitter le poste.');
+      return accepted;
+    };
     const syncEscort = () => {
       const source = latestRef.current.save.clanShipReturnEscort;
       if (source === seenEscortSource) return;
@@ -295,6 +328,7 @@ function InteriorRoom(props: ClanShipInteriorProps & {
     };
     const enterDoor = (door: ClanShipInteriorDoor) => {
       if (!active() || !canClanShipInteriorTransition(roomId, door.targetRoomId, actor)) return;
+      if (!checkpointSupport('leave')) return;
       if (!flushEscort()) return;
       if (confirmedEscort?.phase === 'escorting' && confirmedEscort.actors[0].roomId === roomId &&
           roomId === 'hangar' && door.targetRoomId === 'soins') {
@@ -322,6 +356,7 @@ function InteriorRoom(props: ClanShipInteriorProps & {
       latestRef.current.onTargetReached?.();
       publish();
       if (roomId === 'hangar') latestRef.current.onReturnToPersonal();
+      else if (roomId === 'voliere' || roomId === 'reconnaissance') openSupportFacility();
       else latestRef.current.onService();
     };
     const setTarget = (target: ClanShipRoomId | null) => {
@@ -365,6 +400,7 @@ function InteriorRoom(props: ClanShipInteriorProps & {
     };
     const settings = () => {
       if (!active()) return;
+      if (!checkpointSupport('pause')) return;
       if (!flushEscort()) return;
       clearHeld(); moving = false; publish();
       latestRef.current.onOpenSettings?.();
@@ -391,6 +427,7 @@ function InteriorRoom(props: ClanShipInteriorProps & {
       observeCompanions: () => active() && distance(actor, room.servicePoint) <= METRICS.interactionReach
         ? { site: 'clan', roomId, x: actor.x, y: actor.y } : null,
       observeIncidents: () => active() ? { roomId, x: actor.x, y: actor.y } : null,
+      observeSupportFacilities: observeSupport,
       escort: command => {
         if (!active() || !flushEscort()) return;
         submitEscort(command);
@@ -431,12 +468,13 @@ function InteriorRoom(props: ClanShipInteriorProps & {
       }
     };
     const onKeyUp = (event: KeyboardEvent) => { keys.delete(event.code); };
-    const onBlur = () => { clearHeld(); wasActive = false; moving = false; publish(); };
-    const onVisibility = () => { if (document.hidden) onBlur(); };
+    const onBlur = () => { checkpointSupport('blur'); clearHeld(); wasActive = false; moving = false; publish(); };
+    const onVisibility = () => { if (document.hidden) { checkpointSupport('hidden'); clearHeld(); wasActive = false; moving = false; publish(); } };
     const tick = (now: number) => {
       frameId = window.requestAnimationFrame(tick);
       syncEscort();
       if (!active()) {
+        if (wasActive) checkpointSupport('pause');
         if (wasActive || escortViewDirty || paintedEscortBlocked !== !!escortBlocked()) { moving = false; publish(); }
         clearHeld(); wasActive = false; return;
       }
@@ -447,6 +485,17 @@ function InteriorRoom(props: ClanShipInteriorProps & {
       }
       const seconds = lastFrame === 0 ? 0 : Math.min(METRICS.maxFrameSeconds, Math.max(0, (now - lastFrame) / 1000));
       lastFrame = now; wasActive = true;
+      const supportObservation = observeSupport();
+      if (seconds > 0 && supportObservation?.active && supportObservation.accessible && supportObservation.ownerDistancePx <= METRICS.interactionReach) {
+        latestRef.current.supportFacilities?.onAdvance?.(seconds, supportObservation);
+      }
+      // Service panels use this same simulation clock while their native buttons
+      // own input. No second interval or wall-clock completion runs in the UI.
+      if (document.activeElement instanceof HTMLElement && document.activeElement.closest('[data-hunt-support-facility-panel]')) {
+        keys.clear(); touch.clear(); padState = freshClanShipInteriorPad();
+        if (moving) { moving = false; publish(); }
+        return;
+      }
       const beforeEscort = escortDraft;
       if (seconds > 0 && escortDraft?.phase === 'escorting' && latestRef.current.returnEscort) {
         const leader = { roomId, x: actor.x, y: actor.y };
@@ -519,6 +568,7 @@ function InteriorRoom(props: ClanShipInteriorProps & {
     frameId = window.requestAnimationFrame(tick);
     if (!latestRef.current.suspended) worldRef.current?.focus({ preventScroll: true });
     return () => {
+      checkpointSupport('leave');
       window.cancelAnimationFrame(frameId); clearHeld(); commandsRef.current = emptyCommands();
       window.removeEventListener('keydown', onKeyDown); window.removeEventListener('keyup', onKeyUp);
       window.removeEventListener('blur', onBlur); document.removeEventListener('visibilitychange', onVisibility);
@@ -526,7 +576,7 @@ function InteriorRoom(props: ClanShipInteriorProps & {
     // Controller lifetime is the entered room. Ordinary save/overlay renders use
     // latestRef and must not replace the physical position or release gates.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [roomId, enteredFrom, openIncidentDossier]);
+  }, [roomId, enteredFrom, openIncidentDossier, openSupportFacility]);
 
   // A route requested in the same frame as a pause/autosave must be planned
   // once this room regains input. Replanning starts at the preserved feet.
@@ -534,6 +584,7 @@ function InteriorRoom(props: ClanShipInteriorProps & {
 
   const actor = presentation.actor;
   const blocked = suspended || presentation.escortFrozen;
+  const supportObservation = observeClanShipSupportFacilityV2(roomId, actor, save.createdAt, !blocked);
   const scale = Math.max(viewport.width / METRICS.width, viewport.height / METRICS.height);
   const cameraX = Math.min(0, Math.max(viewport.width - METRICS.width * scale, viewport.width / 2 - actor.x * scale));
   const cameraY = Math.min(0, Math.max(viewport.height - METRICS.height * scale, viewport.height * 0.82 - actor.y * scale));
@@ -597,7 +648,7 @@ function InteriorRoom(props: ClanShipInteriorProps & {
     data-interior-moving={!suspended && presentation.moving} data-interior-suspended={suspended}
     data-interior-target-room={targetRoomId ?? ''} style={{ '--room-accent': room.accent } as CSSProperties}>
     <div className={styles.roomHeading}>
-      <div><span className={styles.eyebrow}>PONT DU CLAN · {String(ROOM_ORDER.indexOf(roomId) + 1).padStart(2, '0')} / 07</span><h3>{room.label}</h3></div>
+      <div><span className={styles.eyebrow}>PONT DU CLAN · {String(ROOM_ORDER.indexOf(roomId) + 1).padStart(2, '0')} / {String(ROOM_ORDER.length).padStart(2, '0')}</span><h3>{room.label}</h3></div>
       <p>{room.subtitle}</p>
     </div>
     <div className={styles.viewport} ref={viewportRef} data-interior-viewport>
@@ -608,6 +659,8 @@ function InteriorRoom(props: ClanShipInteriorProps & {
         onPointerDown={startFloorPointer} onPointerUp={finishFloorPointer}
         onPointerCancel={() => { floorTouchRef.current = null; }}>
         <RoomScenery roomId={roomId} personalShipId={selectedShipId} sealIncident={sealIncident.accepted} relayIncident={relayIncident.accepted} />
+        {props.supportFacilities && <HuntSupportFacilitySceneV2 state={props.supportFacilities.state} roomId={roomId}
+          fieldSupplies={props.supportFacilities.fieldSupplies?.state} caseOpen={supportPanelOpenV3 && serviceReady && !blocked} />}
         <ClanShipIncidentScene save={save} roomId={roomId} position={{ roomId, x: actor.x, y: actor.y }}
           suspended={suspended || !props.incidents} onNavigate={navigateIncident} onAction={actIncident}
           onHearingAction={props.incidents?.onHearingAction ? actHearing : undefined} onOpenDossier={openIncidentDossier} />
@@ -697,6 +750,10 @@ function InteriorRoom(props: ClanShipInteriorProps & {
       <p className={styles.keyHelp}><span>Sol : cliquer pour marcher</span><span>Flèches / ZQSD / WASD · E : service · R : dossier du poste · I : incidents</span><span>Manette : stick, A : service · X : dossier · Y : incidents · B : hangar · Start : réglages</span></p>
     </div>
     <p className={styles.status} role="status" aria-live="polite">{suspended ? 'Déplacements suspendus pendant la consultation.' : status}</p>
+    {props.supportFacilities && supportObservation && <HuntSupportFacilityPanelV2 key={roomId} controlled={props.supportFacilities}
+      observation={supportObservation} suspended={blocked} observe={observeSupportFacilities}
+      onApproach={() => commandsRef.current.service()} onNavigate={props.onNavigateTarget} onExit={exitIncidentDossier}
+      onOpenChange={setSupportPanelOpenV3} />}
     {props.returnEscort && <ClanShipReturnEscortControls controlled={props.returnEscort} draft={presentation.escort}
       position={{ roomId, x: actor.x, y: actor.y }} suspended={suspended} frozen={presentation.escortFrozen}
       onNavigate={navigateReturnEscort} onCommand={command => commandsRef.current.escort(command)}
@@ -730,6 +787,10 @@ function NativeArt({ asset, x, y, width, height, className }: {
 const FIXTURE_ART = {
   console: SHIP_LEVEL_ART.navigationConsole, rack: SHIP_LEVEL_ART_V22.armoryRack,
   bed: SHIP_LEVEL_ART_V22.medbayBed, terminal: SHIP_LEVEL_ART_V22.archiveTerminal, forge: SHIP_LEVEL_ART_V22.forgeStation,
+  'aviary-perch': huntSupportFacilityArtV2('aviary-perch'),
+  'aviary-care-station': huntSupportFacilityArtV2('aviary-care-station'),
+  'drone-workbench': huntSupportFacilityArtV2('drone-workbench'),
+  'drone-charge-cradle': huntSupportFacilityArtV2('drone-charge-cradle'),
 };
 // Dedicated clan fixtures replace only their matching instances. A council
 // holotable must not silently turn every berth/trophy console into that table.
@@ -764,10 +825,14 @@ const RoomScenery = memo(function RoomScenery({ roomId, personalShipId, sealInci
   const [backgroundFailed, setBackgroundFailed] = useState(false);
   const [shipFailed, setShipFailed] = useState(false);
   const room = ROOMS[roomId];
+  const facilityBackground = roomId === 'voliere' ? huntSupportFacilityArtV2('aviary-room')
+    : roomId === 'reconnaissance' ? huntSupportFacilityArtV2('drone-bay-room') : null;
   return <>
-    <div className={styles.background} aria-hidden="true">
-      <img src={backgroundFailed ? SHIP_LEVEL_ART.wallMachinery.src : `/game/clan-ship/interiors/${roomId}-v1.webp`}
+    <div className={styles.background} aria-hidden="true" data-original-facility={facilityBackground ? roomId : undefined}
+      data-art-unavailable={facilityBackground && backgroundFailed || undefined}>
+      <img src={facilityBackground?.src ?? (backgroundFailed ? SHIP_LEVEL_ART.wallMachinery.src : `/game/clan-ship/interiors/${roomId}-v1.webp`)}
         alt="" draggable={false} decoding="async" data-interior-background={roomId}
+        hidden={!!facilityBackground && backgroundFailed}
         onError={() => { if (!backgroundFailed) setBackgroundFailed(true); }} />
       <div className={styles.backgroundGrade} />
     </div>

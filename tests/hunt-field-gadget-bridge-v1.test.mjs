@@ -149,6 +149,20 @@ test("forged/late cleanup cannot erase a living actor, a protected trophy or a f
   }
 });
 
+test("a renewed browser session keeps the stable local evidence identity without accepting a foreign encounter", () => {
+  const state = fixture();
+  state.insertion = { runId: state.huntRites.runId };
+  state.insertionRunId = "renewed-browser-session";
+  const context = r.buildHuntFieldGadgetContextV1(state);
+  assert.equal(context.runId, state.huntRites.runId);
+  assert.equal(context.suspended, false);
+  const cleaned = complete(state, "clean", "corpse:prey-1");
+  assert.deepEqual(cleaned.cleanedTraceIds, ["corpse:prey-1"]);
+  assert.equal(state.arsenal.slots[1].charges, 1);
+  state.insertion.runId = "foreign-local-encounter";
+  assert.equal(r.buildHuntFieldGadgetContextV1(state).suspended, true);
+});
+
 test("removing the biomask stops samples and scan refresh, while cleaning remains available", () => {
   const state = fixture();
   complete(state, "sample", "track:native-footprint");

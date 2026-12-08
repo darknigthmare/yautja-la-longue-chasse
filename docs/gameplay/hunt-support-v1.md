@@ -1,6 +1,12 @@
 # Drones, éclaireur animal, molosses et gadgets de Wolf
 
-Lot du 8 décembre 2026 pour **Yautja — La Longue Chasse**.
+Lot V1 du 8 décembre 2026 pour **Yautja — La Longue Chasse**.
+
+**Suite intégrée :** la [reprise V2/V3](hunt-support-continuation-v3.md) ajoute
+les postes de volière et de reconnaissance, la persistance entre les chasses,
+la mallette Wolf avec son dépôt payant et les longueurs de chaîne 100/220/360.
+Le présent document conserve le périmètre et les résultats historiques de V1 ;
+les dernières vérifications de la suite sont suivies dans cette note de reprise.
 
 Cette extension raccorde les comportements à la chasse jouable : ordres, stock,
 énergie, mouvement, collisions, dégâts, rendu, interface et checkpoints. Les
@@ -63,7 +69,9 @@ que le retrait du modèle rappelle son instance ou désactive son unité jetable
 | Récupération au portage | Batterie conservée | Aucune restitution | Endurance récupérée en 18 s pour une réserve complète |
 
 Ces valeurs sont des choix d’équilibrage du projet. Les appareils technologiques
-ne rechargent pas pendant la chasse et aucun service d’atelier n’est ajouté ici.
+ne rechargent pas pendant la chasse. Le lot V1 n’ajoutait aucun atelier ; les
+[installations V2](hunt-support-facilities-v2.md) assurent désormais la recharge,
+la réparation et les soins au poste, avec les réserves persistantes.
 Un appareil détruit récupéré reste hors de combat. L’animal n’utilise pas
 l’énergie technologique du chasseur.
 
@@ -89,10 +97,12 @@ recrutement, de lien et de soins existant.
 
 Le panneau du compagnon permet de **fixer la chaîne** à proximité du collier,
 puis de la **libérer**. La laisse est optionnelle et aucun bonus n’est accordé
-pour l’attacher. Elle mesure 220 unités dans cette version native et son attache
-exige une distance maximale de 86 unités sans obstacle. Les options de longueur
-100–360 existent dans le moteur, mais aucun curseur de réglage n’est ajouté à
-l’interface de chasse.
+pour l’attacher. Sa longueur standard est de 220 unités et son attache exige
+une distance maximale de 86 unités sans obstacle. La suite V3 expose maintenant
+**Courte / Standard / Longue**, soit **100 / 220 / 360 unités**, dans ce même
+panneau. Le raccourcissement est refusé si le trajet réel autour des obstacles
+ne tient pas dans la longueur demandée ; voir les
+[commandes V3](hound-leash-controls-v3.md).
 
 Le chien conserve ses ordres. La chaîne peut empêcher qu’il atteigne une proie ;
 dans ce cas il ne la mord pas à distance. Le joueur peut aussi être retenu par
@@ -121,6 +131,11 @@ dans les contrôles du joueur.
 | --- | ---: | --- | --- |
 | Seringue de traçage | 3 prélèvements | 1,6 s de contact ; calibration 45 s, relevés visibles conservés 6 s | 225 honneur + `jungle-vey` |
 | Liquide dissolvant | 2 doses | 1,8 s de contact ; retire la trace ou marque le vrai corps comme effacé | 500 honneur + `ice-cryostalker` |
+
+Les quantités de ce tableau sont la dotation de base V1. Pour les nouvelles
+sorties V3, la [mallette au poste](field-supply-v3.md) conserve le stock réel,
+le transfère aux slots équipés au départ et récupère les doses inutilisées au
+retour. Changer d’équipement ne rétablit plus cette dotation à chaque chasse.
 
 Il faut rester au sol, à moins de 86 unités et avec un passage visible vers la
 trace. Le mouvement, les dégâts, le saut, une autre manipulation ou un changement
@@ -202,9 +217,9 @@ de campagne ni une mesure de performances mobile.
 
 ![Drones, molosses et chaînes à la taille du jeu](hunt-support-v1-game-scale.png)
 
-### Vérifications reproductibles
+### Vérifications historiques de V1, reproductibles
 
-Résultats du lot final : **228/228 tests réussis** dans les 18 fichiers ci-dessous,
+Résultats du lot final V1 : **228/228 tests réussis** dans les 18 fichiers ci-dessous,
 aucun échec ni test ignoré ; vérification TypeScript complète et ESLint sur les
 34 fichiers JavaScript/TypeScript modifiés réussis. Après le dernier ajustement
 de contraste, les 16 cas scout-view et field-gadget-bridge ont été rejoués avec
@@ -230,3 +245,7 @@ Les mines laser Wolf restent volontairement à l’état préparé déjà prése
 la branche : leur test vérifie toujours l’absence de déblocage et d’art substitué.
 La présente livraison ne transforme pas cette mécanique en arme annoncée comme
 disponible.
+
+Le refus de génération de l’art de cette mine était antérieur à la reprise
+V2/V3 ; cette reprise n’a pas relancé sa génération. Le verrou `PREPARED` et
+l’absence de déblocage restent inchangés.

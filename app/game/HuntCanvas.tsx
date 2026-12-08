@@ -1,5 +1,7 @@
 "use client";
 
+import { cloneFieldSupplyFlightV3, fieldSupplyReportFromArsenalV3, isFieldSupplyFlightV3,
+  sameFieldSupplyFlightV3, seedFieldSupplyArsenalV3, type FieldSupplyFlightV3, type FieldSupplyReportV3 } from "./systems/fieldSupplyV3";
 import { drawHuntEffectV209, queueHuntEffectsV209, type HuntEffectSheetsV209 } from "./huntEffectsV209";
 import { producedArsenalAimRegistration, producedArsenalNockedArrowRegistration, producedArsenalRigPlacement, producedArsenalVisualFor, producedArsenalVisualsFor,
   producedArsenalCasterDrawsBehindBody, producedArsenalCasterIncludesMount, producedArsenalCasterRegistration, producedArsenalCasterShoulderBone, producedArsenalCarryDeployment,
@@ -19,9 +21,11 @@ import { cloneLaserMineNetwork, isLaserMineNetworkSnapshot, laserMineGeometryVal
   recoverLaserMine, requestLaserMineThrow, stepLaserMineNetwork, LASER_MINE_TUNING,
   type LaserMineNetworkState, type LaserMineRect, type LaserMineWorld } from "./systems/laserMineNetwork";
 import { drawWorldLaserMines, laserMineWorldFor, nativeLaserMineAsset } from "./laserMineRendering";
-import { createHuntScoutV1, commandHuntScoutV1, tickHuntScoutV1, damageHuntScoutV1,
+import { createHuntScoutV1, cloneHuntScoutV1, commandHuntScoutV1, tickHuntScoutV1, damageHuntScoutV1,
   isHuntScoutKindV1, huntScoutCommandMessageV1, HUNT_SCOUT_PROFILES_V1,
   type HuntScoutKindV1, type HuntScoutCommandV1, type HuntScoutWorldV1, type HuntScoutStateV1 } from "./systems/huntScoutV1";
+import { isHuntSupportFlightConfigurationV2, cloneHuntSupportFlightConfigurationV2, sameHuntSupportSortieLeaseV2,
+  type HuntSupportFlightConfigurationV2, type HuntSupportSortieLeaseV2, type HuntSupportSortieReportV2 } from "./systems/huntSupportFacilitiesV2";
 import { HUNT_SUPPORT_ART_V1, type HuntSupportAssetBankV1 } from "./huntSupportArtV1";
 import { drawHuntScoutV1 } from "./huntScoutRenderingV1";
 import { drawHuntHoundV1 } from "./huntHoundArtV1";
@@ -372,7 +376,7 @@ import {
   stepHoundFieldV147, type FieldPreyV147, type HoundAptitudeV147, type HoundMarkV147, type HoundOrderIdV147,
   type HoundFieldSnapshotV147, type HoundFieldV147, type HoundV147,
 } from "./systems/huntingHoundsV147";
-import { HOUND_LEASH_V1, constrainHoundLeashHandV1, isHoundLeashSegmentClearV1, reanchorHoundLeashV1,
+import { HOUND_LEASH_V1, constrainHoundLeashHandV1, isHoundLeashSegmentClearV1, reanchorHoundLeashV1, resizeHoundLeashV1,
   type HoundLeashEnvironmentV1 } from "./systems/houndLeashV1";
 import { drawHoundLeashV1, houndCollarOffsetV1 } from "./houndLeashRenderingV1";
 import { BRECHE_HOUND_ID_V147, FIELD_HOUND_SPRITE_V147, houndCatalogueEntryV147, type HoundCatalogueEntryV147 } from "./systems/houndKennelV147";
@@ -425,6 +429,9 @@ interface HuntCanvasProps {
   gauntletVariantId?: string;
   /** V147: hunting hound chosen at the kennel (ready only); frozen for the hunt. */
   houndV147?: HoundV147 | null;
+  /** Campaign-owned departure stocks; absent only for the historical V1 path. */
+  supportSortieV2?: HuntSupportFlightConfigurationV2;
+  fieldSupplyFlightV3?: FieldSupplyFlightV3;
   reducedGore: boolean;
   screenShake: boolean;
   highContrastVision: boolean;
@@ -440,7 +447,7 @@ interface HuntCanvasProps {
   resumeRetryCheckpoint?: JsonObject | null;
   onPersistHunt?(payload: HuntPersistencePayload): void;
   onSuspendHunt?(payload: HuntPersistencePayload): void;
-  onInvalidateHunt?(): void;
+  onInvalidateHunt?(report?: HuntSupportSortieReportV2, fieldSupplies?: FieldSupplyReportV3): void;
   onResumeFailure?(): void;
   /** V155: Hardcore chronicle. A death is final: no retry, no relay, no abandon. */
   hardcore?: boolean;
@@ -694,6 +701,8 @@ interface GearSlotSnapshot {
 }
 
 interface MissionCheckpointPayload {
+  supportLeaseV2?: HuntSupportSortieLeaseV2;
+  fieldSupplyFlightV3?: FieldSupplyFlightV3;
   fieldGadgetsV1?: FieldGadgetsStateV1;
   wristcomp?: WristcompState;
   /** V147: written only when a hound joined the hunt. */
@@ -973,6 +982,8 @@ interface InputHub {
   houndDirectOrderV147?: HoundOrderIdV147 | null;
   /** One edge from the visible leash button; discarded on pause and focus loss. */
   houndLeashCommandV1?: boolean | null;
+  /** One native length adjustment; validated against the current collision route. */
+  houndLeashLengthCommandV1?: number | null;
   houndStickHeldV147?: HoundOrderIdV147 | null;
   gamepadHoundOrderV147?: HoundOrderIdV147 | null;
   activeGamepadIndex: number | null;
@@ -990,6 +1001,12 @@ interface InputHub {
 }
 
 interface GameState {
+  supportLeaseV2?: HuntSupportSortieLeaseV2;
+  /** Immutable campaign allocation; current charges live only in arsenal. */
+  fieldSupplyFlightV3?: FieldSupplyFlightV3;
+  /** Local consent is deliberately transient and never restored from a save. */
+  supportExitPromptV2?: { intent: "extraction" | "abandon"; label: string } | null;
+  supportExitConfirmedV2?: { kind: HuntScoutKindV1; deploymentSerial: number } | null;
   fieldGadgetsV1?: FieldGadgetsStateV1;
   /** Cosmetic transient only; an impact is never replayed on checkpoint restore. */
   lastBossHitAtV209?: number;
@@ -1125,6 +1142,7 @@ function canReadHuntHeritageFieldV152(state: GameState, marker: HeritageFieldMar
 }
 
 interface UiSnapshot {
+  supportExitPromptV2?: GameState["supportExitPromptV2"];
   fieldGadgetsV1?: { label: string; progress: number; remaining: number; observations: number } | null;
   scoutOwnerV1: { x: number; y: number; facing: -1 | 1 };
   heritageField: { x: number; readable: boolean } | null;
@@ -1743,7 +1761,15 @@ function makeGameState(
   insertionPlan: PlanetInsertionPlan = DEFAULT_PLAN,
   insertionRunId?: string,
   insertionShipId?: ShipId,
+  supportSortieV2?: HuntSupportFlightConfigurationV2,
+  fieldSupplyFlightV3?: FieldSupplyFlightV3,
 ): GameState {
+  if (supportSortieV2 !== undefined && !isHuntSupportFlightConfigurationV2(supportSortieV2, undefined, mission.id)) {
+    throw new TypeError("Invalid support departure configuration");
+  }
+  if (fieldSupplyFlightV3 !== undefined && !isFieldSupplyFlightV3(fieldSupplyFlightV3, undefined, mission.id)) {
+    throw new TypeError("Invalid field supply departure configuration");
+  }
   const exploration = normalizeExplorationProgress(explorationProgress);
   const world = applyExplorationWorld(worldBlueprintFor(mission.id), exploration);
   const armor = effectiveArmorStats(
@@ -2057,6 +2083,19 @@ function makeGameState(
   }
   spawnEligibleWaves(state, mission, difficulty, "start", null);
   applyHuntInsertion(state, mission, difficulty);
+  if (supportSortieV2) {
+    const frozen = cloneHuntSupportFlightConfigurationV2(supportSortieV2);
+    state.supportLeaseV2 = frozen.lease;
+    state.player.weaponMechanics = normalizeWeaponMechanics(state.player.weaponMechanics);
+    state.player.weaponMechanics.scoutsV1 = frozen.scoutsV1;
+  }
+  if (fieldSupplyFlightV3) {
+    const frozen = cloneFieldSupplyFlightV3(fieldSupplyFlightV3);
+    const seeded = seedFieldSupplyArsenalV3(state.arsenal, frozen);
+    if (!seeded) throw new TypeError("Field supply allocation does not match the equipped native arsenal");
+    state.fieldSupplyFlightV3 = frozen;
+    state.arsenal = seeded;
+  }
   return state;
 }
 
@@ -2375,6 +2414,8 @@ function captureCheckpoint(
   }
   const houndMark = restoreHoundMarkV147(state.houndMarkV147, state.houndFieldV147, state.elapsed, state.enemies);
   return {
+    ...(state.supportLeaseV2 ? { supportLeaseV2: { ...state.supportLeaseV2 } } : {}),
+    ...(state.fieldSupplyFlightV3 ? { fieldSupplyFlightV3: cloneFieldSupplyFlightV3(state.fieldSupplyFlightV3) } : {}),
     insertion: state.insertion ? cloneHuntInsertion(state.insertion) : undefined,
     ecosystem: state.ecosystem ? JSON.parse(JSON.stringify(state.ecosystem)) : undefined,
     huntRites: state.huntRites ? JSON.parse(JSON.stringify(state.huntRites)) : undefined,
@@ -2673,6 +2714,14 @@ function deserializeActiveHuntCheckpoint(
   }
 
   const checkpoint = snapshot.checkpoint;
+  if (checkpoint.fieldSupplyFlightV3 !== undefined && (!isJsonObject(checkpoint.bossMechanics) ||
+      typeof checkpoint.bossMechanics.missionId !== "string" ||
+      !isFieldSupplyFlightV3(checkpoint.fieldSupplyFlightV3, undefined, checkpoint.bossMechanics.missionId) ||
+      !fieldSupplyReportFromArsenalV3(checkpoint.fieldSupplyFlightV3, checkpoint.arsenal, "abandoned"))) return null;
+  if (checkpoint.supportLeaseV2 !== undefined && (!isJsonObject(checkpoint.player) || !isJsonObject(checkpoint.player.weaponMechanics) ||
+      !isJsonObject(checkpoint.bossMechanics) || typeof checkpoint.bossMechanics.missionId !== "string" ||
+      !isHuntSupportFlightConfigurationV2({ version: 2, lease: checkpoint.supportLeaseV2,
+        scoutsV1: checkpoint.player.weaponMechanics.scoutsV1 }, undefined, checkpoint.bossMechanics.missionId))) return null;
   if (
     typeof checkpoint.phase !== "string" ||
     !ACTIVE_HUNT_PHASES.has(checkpoint.phase as HuntPhase) ||
@@ -2919,6 +2968,10 @@ function restoreCheckpoint(
   checkpoint: MissionCheckpointPayload,
   mode: "retry" | "resume" = "retry",
 ): GameState {
+  if (!fieldSupplyCheckpointMatchesV3(state, checkpoint)) return { ...state, paused: true,
+    message: "Les consommables de ce checkpoint ne correspondent pas aux doses emportées ; reprise refusée.", messageTimer: 5 };
+  if (!huntSupportCheckpointMatchesV2(state, checkpoint)) return { ...state, paused: true,
+    message: "Le soutien de ce checkpoint ne correspond pas à la sortie préparée ; reprise refusée.", messageTimer: 5 };
   const exploration = mergeExplorationProgress(state.exploration,
     explorationForMission(state.world.missionId, checkpoint.exploration));
   const worldBeforeCollapse = applyExplorationWorld(worldBlueprintFor(state.world.missionId), exploration);
@@ -3008,6 +3061,10 @@ function restoreCheckpoint(
   const houndField = restoredHoundFieldV147(state, checkpoint);
   return {
     ...state,
+    ...(checkpoint.supportLeaseV2 ? { supportLeaseV2: { ...checkpoint.supportLeaseV2 } } : {}),
+    ...(checkpoint.fieldSupplyFlightV3 ? { fieldSupplyFlightV3: cloneFieldSupplyFlightV3(checkpoint.fieldSupplyFlightV3) } : {}),
+    supportExitPromptV2: null,
+    supportExitConfirmedV2: null,
     insertion: restoredInsertion ?? state.insertion,
     plasmaLock: null,
     ecosystem: restoredEcosystem,
@@ -3653,6 +3710,7 @@ function snapshot(state: GameState, mission: MissionDefinition): UiSnapshot {
   );
   const heritageField = heritageFieldHuntsV152.get(state);
   return {
+    supportExitPromptV2: state.supportExitPromptV2 ? { ...state.supportExitPromptV2 } : null,
     heritageField: heritageField?.active() ? {
       x: heritageField.marker.x, readable: canReadHuntHeritageFieldV152(state, heritageField.marker),
     } : null,
@@ -3889,6 +3947,9 @@ function resultFor(
 
   return {
     missionId: mission.id,
+    ...(state.supportLeaseV2 ? { supportSortieV2: huntSupportReportV2(state, outcome === "success" ? "extracted" : outcome) } : {}),
+    ...(state.fieldSupplyFlightV3 ? { fieldSupplyV3: fieldSupplyReportFromArsenalV3(state.fieldSupplyFlightV3,
+      state.arsenal, outcome === "success" ? "extracted" : outcome) ?? undefined } : {}),
     insertionOutcome: state.insertion ? huntInsertionOutcome(state.insertion, state.insertionRunId) : undefined,
     ...(state.houndFieldV147 ? { houndV147: houndHuntReportFromFieldV147(state.houndFieldV147) } : {}),
     exploration: normalizeExplorationProgress(state.exploration),
@@ -9120,6 +9181,11 @@ function playerWeapon(
   }
   const scoutWorld = profile.mechanism === "recon" ? huntScoutWorldV1(state) : null;
   const scoutKind = isHuntScoutKindV1(profile.modelId) ? profile.modelId : null;
+  if (profile.mechanism === "recon" && state.supportLeaseV2 &&
+      (state.supportLeaseV2.kind !== scoutKind || !scoutKind || !player.weaponMechanics?.scoutsV1?.[scoutKind])) {
+    announce(state, "Aucun soutien de ce modèle n’a été préparé pour cette sortie. Rejoins la volière ou la baie de reconnaissance.", 2.8);
+    return;
+  }
   const scoutDeployment = scoutWorld && scoutKind ? commandHuntScoutV1(
     player.weaponMechanics?.scoutsV1?.[scoutKind] ?? createHuntScoutV1(scoutKind, scoutWorld.owner),
     { type: "deploy" }, scoutWorld) : null;
@@ -9779,6 +9845,7 @@ function interact(
         'Rassemble-les à la balise, stabilise un blessé à portée, ou choisis « Extraire sans lui » dans les ordres.', 5);
       return;
     }
+    if (!requestHuntSupportExitV2(state, "extraction")) return;
     const shipStep = stepDropShip(state.dropShip, {
       deltaSeconds: 0,
       playerAtBeacon: true,
@@ -10125,6 +10192,51 @@ function selectedHuntScoutKindV1(appearance: HunterAppearance): HuntScoutKindV1 
   return isHuntScoutKindV1(model) ? model : null;
 }
 
+/** The stable sortie owner is independent of the renewed browser session ID. */
+function fieldSupplyCheckpointMatchesV3(state: Pick<GameState, "fieldSupplyFlightV3">, checkpoint: MissionCheckpointPayload): boolean {
+  if (!state.fieldSupplyFlightV3) return checkpoint.fieldSupplyFlightV3 === undefined;
+  return !!checkpoint.fieldSupplyFlightV3 && isFieldSupplyFlightV3(checkpoint.fieldSupplyFlightV3) &&
+    sameFieldSupplyFlightV3(state.fieldSupplyFlightV3, checkpoint.fieldSupplyFlightV3) &&
+    !!fieldSupplyReportFromArsenalV3(state.fieldSupplyFlightV3, checkpoint.arsenal, "abandoned");
+}
+function huntSupportCheckpointMatchesV2(state: Pick<GameState, "supportLeaseV2">, checkpoint: MissionCheckpointPayload): boolean {
+  if (!state.supportLeaseV2) return checkpoint.supportLeaseV2 === undefined;
+  return !!checkpoint.supportLeaseV2 && sameHuntSupportSortieLeaseV2(state.supportLeaseV2, checkpoint.supportLeaseV2) &&
+    isHuntSupportFlightConfigurationV2({ version: 2, lease: checkpoint.supportLeaseV2, scoutsV1: checkpoint.player.weaponMechanics?.scoutsV1 },
+      state.supportLeaseV2.ownerCreatedAt, state.supportLeaseV2.missionId);
+}
+function huntSupportReportV2(state: GameState, outcome: HuntSupportSortieReportV2["outcome"]): HuntSupportSortieReportV2 | undefined {
+  if (!state.supportLeaseV2) return undefined;
+  const kind = state.supportLeaseV2.kind, scout = kind ? state.player.weaponMechanics?.scoutsV1?.[kind] : null;
+  return { lease: { ...state.supportLeaseV2 }, outcome, scout: scout ? cloneHuntScoutV1(scout) : null };
+}
+function supportRetryPayloadV2(state: GameState, insertionCheckpoint: MissionCheckpointPayload): HuntPersistencePayload | null {
+  if (!state.supportLeaseV2 && !state.fieldSupplyFlightV3) return null;
+  const retry = state.lastCheckpoint ?? insertionCheckpoint;
+  if (!huntSupportCheckpointMatchesV2(state, retry) || !fieldSupplyCheckpointMatchesV3(state, retry)) return null;
+  const serialized = serializeActiveHuntCheckpoint(retry, state.lastCheckpoint ? state.nextCheckpointIndex : 0);
+  return serialized ? { snapshot: serialized, retryCheckpoint: serialized, elapsed: retry.elapsed } : null;
+}
+function requestHuntSupportExitV2(state: GameState, intent: "extraction" | "abandon"): boolean {
+  const kind = state.supportLeaseV2?.kind;
+  if (!kind || !HUNT_SCOUT_PROFILES_V1[kind].reusable) return true;
+  const scout = state.player.weaponMechanics?.scoutsV1?.[kind];
+  if (scout?.phase === "docked") return true;
+  if (state.supportExitConfirmedV2?.kind === kind && state.supportExitConfirmedV2.deploymentSerial === (scout?.deploymentSerial ?? -1)) return true;
+  state.supportExitPromptV2 = { intent, label: HUNT_SCOUT_PROFILES_V1[kind].label };
+  state.paused = true;
+  return false;
+}
+function confirmHuntSupportExitV2(state: GameState, accept: boolean): "extraction" | "abandon" | null {
+  const prompt = state.supportExitPromptV2;
+  if (!prompt) return null;
+  const kind = state.supportLeaseV2?.kind;
+  state.supportExitConfirmedV2 = accept && kind ? { kind, deploymentSerial: state.player.weaponMechanics?.scoutsV1?.[kind]?.deploymentSerial ?? -1 } : null;
+  state.supportExitPromptV2 = null;
+  state.paused = state.phase === "dead" || state.phase === "finished";
+  return accept ? prompt.intent : null;
+}
+
 /** Commands are consumed by the simulation, never executed from a React render. */
 function issueHuntScoutCommandV1(state: GameState, mission: MissionDefinition, loadout: Loadout,
   inventory: PlayerInventory, appearance: HunterAppearance,
@@ -10132,6 +10244,7 @@ function issueHuntScoutCommandV1(state: GameState, mission: MissionDefinition, l
   if (state.paused || state.player.health <= 0 || state.phase === "dead" || state.phase === "finished" ||
     !loadout.weaponIds.includes("recon-drone") || selectedHuntScoutKindV1(appearance) !== request.kind ||
     state.trophyExtracting || state.huntRites?.operation) return;
+  if (state.supportLeaseV2 && (state.supportLeaseV2.kind !== request.kind || !state.player.weaponMechanics?.scoutsV1?.[request.kind])) return;
   if (request.command.type === "deploy") {
     const originalSlot = state.player.activeWeaponSlot;
     state.player.activeWeaponSlot = loadout.weaponIds.indexOf("recon-drone") as 0 | 1;
@@ -10157,7 +10270,7 @@ function updateReconDrone(state: GameState, loadout: Loadout, appearance: Hunter
   const world = huntScoutWorldV1(state);
   // Old six-second checkpoints retain their remaining battery without a second player-energy debit.
   const legacyKind = mechanics.droneModelId;
-  if (isHuntScoutKindV1(legacyKind) && !mechanics.scoutsV1?.[legacyKind] && (mechanics.droneRemainingSeconds ?? 0) > 0) {
+  if (!state.supportLeaseV2 && isHuntScoutKindV1(legacyKind) && !mechanics.scoutsV1?.[legacyKind] && (mechanics.droneRemainingSeconds ?? 0) > 0) {
     const legacy = commandHuntScoutV1(createHuntScoutV1(legacyKind, world.owner), { type: "deploy" }, world);
     if (legacy.accepted) {
       legacy.state.resource = Math.min(1, (mechanics.droneRemainingSeconds ?? 0) / HUNT_SCOUT_PROFILES_V1[legacyKind].enduranceSeconds);
@@ -10168,6 +10281,7 @@ function updateReconDrone(state: GameState, loadout: Loadout, appearance: Hunter
   const equippedKind = loadout.weaponIds.includes("recon-drone") ? selectedHuntScoutKindV1(appearance) : null;
   for (const [kind, current] of Object.entries(mechanics.scoutsV1 ?? {})) {
     if (!current || !isHuntScoutKindV1(kind)) continue;
+    if (state.supportLeaseV2 && state.supportLeaseV2.kind !== kind) continue;
     let scout = current;
     if (kind !== equippedKind && ["following", "holding", "scouting", "patrolling"].includes(scout.phase)) {
       const recalled = commandHuntScoutV1(scout, { type: "recall" }, world);
@@ -12701,6 +12815,7 @@ interface HoundUiV147 {
   leashObstructed: boolean;
   leashDistance: number;
   leashCanAttach: boolean;
+  leashLength: number;
 }
 
 function attachHoundV147(state: GameState, hound: HoundV147): void {
@@ -12818,10 +12933,13 @@ function updateHoundV147(
   directOrder: HoundOrderIdV147 | null = null,
   directLeash: boolean | null = null,
   appearance?: HunterAppearance,
+  directLeashLength: number | null = null,
 ): void {
   let field = state.houndFieldV147;
   const hound = state.houndV147;
-  if (!field || !hound) { input.pressed.delete("houndOrder"); return; }
+  if (!field || !hound || state.paused || state.phase === "dead" || state.phase === "finished") {
+    input.pressed.delete("houndOrder"); return;
+  }
   const leash = nativeHoundLeashEnvironmentV1(state, appearance);
   state.houndLeashHandV1 = leash.hand;
   if (directLeash !== null) {
@@ -12833,6 +12951,22 @@ function updateHoundV147(
       : issued.reason === "dead" ? `${hound.name} est mort.`
       : issued.reason === "blocked" ? "Le point d’accroche est bloqué. Rapproche-toi sans obstacle."
       : "Cette longueur de laisse n’est pas disponible.", 2);
+  }
+  if (directLeashLength !== null && !field.dead) {
+    const adjusted = field.leashV1 && resizeHoundLeashV1(field.leashV1, directLeashLength, {
+      hand: leash.hand,
+      collar: { x: field.x + leash.collarOffset.x, y: field.y + leash.collarOffset.y },
+      obstacles: leash.obstacles,
+    });
+    if (adjusted?.ok) {
+      field = { ...field, leashV1: adjusted.state };
+      const label = directLeashLength === HOUND_LEASH_V1.minLength ? "courte"
+        : directLeashLength === HOUND_LEASH_V1.maxLength ? "longue" : "standard";
+      announce(state, `Chaîne ${label} réglée.`, 1.6);
+    } else announce(state, !adjusted || adjusted.reason === "not-attached" ? "Attache la laisse avant de régler sa longueur."
+      : adjusted.reason === "too-short" ? "Rappelle le chien ou rapproche-toi : cette longueur ne suffit pas au trajet de la chaîne."
+      : adjusted.reason === "blocked" ? "Le trajet de la chaîne est bloqué. Le réglage est conservé."
+      : "Cette longueur de laisse n’est pas disponible.", 2.4);
   }
   const player = { x: state.player.x + state.player.width / 2, y: state.world.floorY };
   const cycled = consume(input, "houndOrder");
@@ -12905,6 +13039,7 @@ function houndUiV147(state: GameState): HoundUiV147 | null {
     wounded: field.wounded, dead: field.dead,
     leashAttached: !!field.leashV1?.attached, leashTension: field.leashV1?.tension ?? 0,
     leashObstructed: !!field.leashV1?.obstructed, leashDistance,
+    leashLength: field.leashV1?.length ?? HOUND_LEASH_V1.length,
     leashCanAttach: !field.dead && leashDistance <= HOUND_LEASH_V1.attachDistance &&
       isHoundLeashSegmentClearV1(hand, collar, environment.obstacles),
   };
@@ -13056,15 +13191,20 @@ function stepGame(
   delta: number,
   finish: (result: MissionResult) => void,
 ): void {
+  // An exit decision owns the pause until one of its explicit choices closes
+  // the dialog. Escape/Start must not resume a live hunt behind that modal.
+  if (state.supportExitPromptV2) state.paused = true;
   const wasPaused = state.paused;
   const interruption = pollGamepad(input);
   if (wasPaused || interruption || input.pressed.has("pause")) {
     input.gamepadHoundOrderV147 = null;
     input.houndLeashCommandV1 = null;
+    input.houndLeashLengthCommandV1 = null;
     input.scoutCommandV1 = null;
   }
   if (state.phase === "dead" || state.phase === "finished") {
     input.houndLeashCommandV1 = null;
+    input.houndLeashLengthCommandV1 = null;
     input.scoutCommandV1 = null;
   }
   if(input.accessibility) {
@@ -13097,7 +13237,7 @@ function stepGame(
       : "Chasse en pause après perte de focus.", 3);
     return;
   }
-  if (consume(input, "pause")) {
+  if (consume(input, "pause") && !state.supportExitPromptV2) {
     state.paused = !state.paused;
     announce(state, state.paused ? "Chasse en pause." : "Chasse reprise.", 1.3);
   }
@@ -13159,10 +13299,12 @@ function stepGame(
   const directHoundOrder = state.riteMenuCorpseId
     ? null : input.houndDirectOrderV147 ?? input.gamepadHoundOrderV147 ?? null;
   const directLeash = state.riteMenuCorpseId ? null : input.houndLeashCommandV1 ?? null;
+  const directLeashLength = state.riteMenuCorpseId ? null : input.houndLeashLengthCommandV1 ?? null;
   input.houndDirectOrderV147 = null;
   input.houndLeashCommandV1 = null;
+  input.houndLeashLengthCommandV1 = null;
   input.gamepadHoundOrderV147 = null;
-  updateHoundV147(state, mission, playerInput, delta, directHoundOrder, directLeash, appearance);
+  updateHoundV147(state, mission, playerInput, delta, directHoundOrder, directLeash, appearance, directLeashLength);
   updateBoss(state, mission, difficulty, delta);
   if (mission.id === "ruins-ancient-guardian") updateGuardianArena(state, delta);
   state.playerUsedRangedWeapon = false;
@@ -13238,6 +13380,8 @@ export default function HuntCanvas({
   heavyWearV146,
   gauntletVariantId,
   houndV147,
+  supportSortieV2,
+  fieldSupplyFlightV3,
   reducedGore,
   screenShake,
   highContrastVision,
@@ -13269,6 +13413,16 @@ export default function HuntCanvas({
     return frozenInsertion.team !== "triad" && mission.id !== ACHERON_VACUUM_MISSION ? houndV147 : null;
   });
   const [frozenInsertionShipId] = useState(insertionShipId);
+  const [frozenSupportSortieV2] = useState(() => {
+    if (supportSortieV2 === undefined) return undefined;
+    if (!isHuntSupportFlightConfigurationV2(supportSortieV2, undefined, mission.id)) throw new TypeError("Invalid support departure configuration");
+    return cloneHuntSupportFlightConfigurationV2(supportSortieV2);
+  });
+  const [frozenFieldSupplyFlightV3] = useState(() => {
+    if (fieldSupplyFlightV3 === undefined) return undefined;
+    if (!isFieldSupplyFlightV3(fieldSupplyFlightV3, undefined, mission.id)) throw new TypeError("Invalid field supply departure configuration");
+    return cloneFieldSupplyFlightV3(fieldSupplyFlightV3);
+  });
   const activeBindings = controlBindings ?? DEFAULT_CONTROL_BINDINGS;
   const activeAccessibility = huntAccessibility ?? DEFAULT_HUNT_ACCESSIBILITY_CANVAS_V112;
   const externallyPausedRef=useRef(externallyPaused);
@@ -13294,6 +13448,7 @@ export default function HuntCanvas({
   const reportFailureRef = useRef<() => void>(() => undefined);
   const requestAbortRef = useRef<() => void>(() => undefined);
   const requestSuspendRef = useRef<() => void>(() => undefined);
+  const supportExitChoiceRefV2 = useRef<(accept: boolean) => void>(() => undefined);
   const ritualAssistRefV112 = useRef<(event:RitualAssistEventV112|"abort")=>void>(()=>undefined);
   const fieldPackActionRefV112=useRef<(action:"drop"|"take",id:string)=>void>(()=>undefined);
   const hydraTargetRef = useRef<(head: HydraHead) => void>(() => undefined);
@@ -13373,6 +13528,7 @@ export default function HuntCanvas({
   }, [onSound]);
 
   const huntDialogOpen = !externallyPaused && (
+    !!ui.supportExitPromptV2 ||
     (missionOpeningOpen && assetsReady) ||
     (ui.paused && ui.phase !== "dead" && ui.phase !== "finished") ||
     ui.phase === "dead");
@@ -13445,7 +13601,7 @@ export default function HuntCanvas({
         fallbackFocusTarget?.focus({ preventScroll: true });
       }
     };
-  }, [huntDialogOpen, missionOpeningOpen]);
+  }, [huntDialogOpen, missionOpeningOpen, ui.supportExitPromptV2?.intent, ui.supportExitPromptV2?.label, ui.phase]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -13476,9 +13632,12 @@ export default function HuntCanvas({
       frozenInsertion,
       insertionRunId,
       frozenInsertionShipId,
+      frozenSupportSortieV2,
+      frozenFieldSupplyFlightV3,
     );
     game.huntAccessibility=normalizeHuntAccessibilityV112(activeAccessibility);
     if (frozenHound) attachHoundV147(game, frozenHound);
+    const insertionRetryCheckpointV2 = captureCheckpoint(game, "retry");
     const restoredHunt = deserializeActiveHuntCheckpoint(resumeSnapshot);
     const restoredRetry = deserializeActiveHuntCheckpoint(
       resumeRetryCheckpoint,
@@ -13487,6 +13646,8 @@ export default function HuntCanvas({
       (resumeSnapshot != null && !restoredHunt) ||
       (resumeRetryCheckpoint != null && !restoredRetry) ||
       [restoredHunt, restoredRetry].some(saved => saved && (
+        !huntSupportCheckpointMatchesV2(game, saved.checkpoint) ||
+        !fieldSupplyCheckpointMatchesV3(game, saved.checkpoint) ||
         !restoreHuntInsertion(saved.checkpoint.insertion, game.insertion.runId, game.world) ||
         !samePlanetInsertion(saved.checkpoint.insertion?.plan, game.insertion.plan))) ||
       (restoredHunt && !restoreRitesRuntimeV77(restoredHunt.checkpoint.huntRites,game.huntRites.runId,mission.id,
@@ -13526,6 +13687,7 @@ export default function HuntCanvas({
       input.gamepadDialogActions = [];
       input.houndDirectOrderV147 = null;
       input.houndLeashCommandV1 = null;
+      input.houndLeashLengthCommandV1 = null;
     input.scoutCommandV1 = null;
       input.gamepadHoundOrderV147 = null;
       game.jumpAssist = freshJumpAssistState({ requireRelease: true });
@@ -13665,6 +13827,7 @@ export default function HuntCanvas({
     input.pressed.clear();
     input.houndDirectOrderV147 = null;
     input.houndLeashCommandV1 = null;
+    input.houndLeashLengthCommandV1 = null;
     input.scoutCommandV1 = null;
     input.previousGamepadButtons = [];
     input.activeGamepadIndex = null;
@@ -14187,6 +14350,8 @@ export default function HuntCanvas({
             game.insertion.plan,
             game.insertionRunId,
             game.insertionShipId,
+            frozenSupportSortieV2,
+            frozenFieldSupplyFlightV3,
           );
       if(input.accessibility){
         game.huntAccessibility=input.accessibility;
@@ -14208,6 +14373,7 @@ export default function HuntCanvas({
       input.pressed.clear();
       input.houndDirectOrderV147 = null;
       input.houndLeashCommandV1 = null;
+      input.houndLeashLengthCommandV1 = null;
     input.scoutCommandV1 = null;
       input.keyboardHeld.clear();
       input.touchHeld.clear();
@@ -14242,10 +14408,11 @@ export default function HuntCanvas({
       emitPersistence(persistHuntRef.current);
     }
     togglePauseRef.current = () => {
-      if (game.phase === "dead" || game.phase === "finished") return;
+      if (game.phase === "dead" || game.phase === "finished" || game.supportExitPromptV2) return;
       input.pressed.clear();
       input.houndDirectOrderV147 = null;
       input.houndLeashCommandV1 = null;
+      input.houndLeashLengthCommandV1 = null;
     input.scoutCommandV1 = null;
       game.paused = !game.paused;
       if (!game.paused) {
@@ -14268,6 +14435,7 @@ export default function HuntCanvas({
       // V155: abandoning cannot turn a Hardcore death into an interrupted hunt.
       if (hardcoreHunt && game.phase === "dead") return;
       input.pressed.clear();
+      if (!requestHuntSupportExitV2(game, "abandon")) { setUi(snapshot(game, mission)); return; }
       if (game.player.cloaked) {
         game.player.cloaked = false;
         soundRef.current?.("cloak-off");
@@ -14275,6 +14443,15 @@ export default function HuntCanvas({
       abortRef.current(
         resultFor(game, mission, difficulty, "abandoned"),
       );
+    };
+    supportExitChoiceRefV2.current = accept => {
+      const intent = confirmHuntSupportExitV2(game, accept);
+      input.pressed.clear(); input.keyboardHeld.clear(); input.touchHeld.clear(); input.gamepadHeld.clear();
+      input.gamepadNeedsNeutral = true; input.gamepadDialogActions.length = 0;
+      if (intent === "abandon") requestAbortRef.current();
+      else if (intent === "extraction") interact(game, mission);
+      setUi(snapshot(game, mission));
+      if (!intent) canvas.focus({ preventScroll: true });
     };
     requestSuspendRef.current = () => {
       if (game.phase === "dead" || game.phase === "finished") return;
@@ -14432,6 +14609,7 @@ export default function HuntCanvas({
       input.pressed.clear();
       input.houndDirectOrderV147 = null;
       input.houndLeashCommandV1 = null;
+      input.houndLeashLengthCommandV1 = null;
     input.scoutCommandV1 = null;
       if(input.accessibility){
         input.holdTogglesV112=stepHoldTogglesV112(input.holdTogglesV112,{up:false,aim:false},true);
@@ -14537,7 +14715,12 @@ export default function HuntCanvas({
       if (game.phase !== lastObservedPhase) {
         lastObservedPhase = game.phase;
         if (game.phase === "dead") {
-          invalidateHuntRef.current?.();
+          if ((game.supportLeaseV2 || game.fieldSupplyFlightV3) && !hardcoreHunt) {
+            const retryPayload = supportRetryPayloadV2(game, insertionRetryCheckpointV2);
+            if (retryPayload) persistHuntRef.current?.(retryPayload);
+          }
+          invalidateHuntRef.current?.(hardcoreHunt ? huntSupportReportV2(game, "failed") : undefined,
+            hardcoreHunt && game.fieldSupplyFlightV3 ? fieldSupplyReportFromArsenalV3(game.fieldSupplyFlightV3, game.arsenal, "failed") ?? undefined : undefined);
           // The sidecar is retired first; the session still knows the mission.
           if (hardcoreHunt) hardcoreDeathRef.current?.();
         }
@@ -14604,6 +14787,7 @@ export default function HuntCanvas({
       reportFailureRef.current = () => undefined;
       requestAbortRef.current = () => undefined;
       requestSuspendRef.current = () => undefined;
+      supportExitChoiceRefV2.current = () => undefined;
       hydraTargetRef.current = () => undefined;
       pauseForHostRef.current = () => undefined;
       companionCommandRef.current = () => undefined;
@@ -14615,6 +14799,8 @@ export default function HuntCanvas({
     gauntletVisualId,
     frozenInsertion,
     frozenInsertionShipId,
+    frozenSupportSortieV2,
+    frozenFieldSupplyFlightV3,
     frozenHound,
     frozenHeavyWear,
     hardcoreHunt,
@@ -15118,7 +15304,29 @@ export default function HuntCanvas({
           </div>
         ) : null}
 
-        {!externallyPaused && ui.paused && !missionOpeningOpen && ui.phase !== "dead" && ui.phase !== "finished" ? (
+        {!externallyPaused && ui.supportExitPromptV2 ? (
+          <HuntViewportDialogV79>
+            <div className={presentationStyles.pauseBackdrop} style={viewportDialogStyle} data-hunt-dialog-backdrop>
+              <div ref={huntDialogRef} role="dialog" aria-modal="true" aria-labelledby="hunt-support-exit-title"
+                tabIndex={-1} style={styles.modal} data-hunt-support-exit={ui.supportExitPromptV2.intent}>
+                <span style={styles.modalKicker}>SOUTIEN ENCORE SUR LE TERRAIN</span>
+                <h2 id="hunt-support-exit-title" style={styles.modalTitle}>Partir sans {ui.supportExitPromptV2.label} ?</h2>
+                <p style={styles.modalCopy}>Cet éclaireur n’est pas revenu au portage. Si tu quittes la chasse maintenant,
+                  il sera déclaré manquant et ne pourra recevoir ni soins ni réparation à distance. Son remplacement au vaisseau sera payant.</p>
+                <div style={styles.modalActions}>
+                  <button type="button" style={styles.primaryButton} onClick={() => supportExitChoiceRefV2.current(false)}>
+                    {ui.phase === "dead" ? "Revenir au choix de reprise" : "Rester pour rappeler ou récupérer"}
+                  </button>
+                  <button type="button" style={styles.secondaryButton} onClick={() => supportExitChoiceRefV2.current(true)}>
+                    {ui.supportExitPromptV2.intent === "abandon" ? "Abandonner sans ce soutien" : "Extraire sans ce soutien"}
+                  </button>
+                </div>
+              </div>
+            </div>
+          </HuntViewportDialogV79>
+        ) : null}
+
+        {!externallyPaused && !ui.supportExitPromptV2 && ui.paused && !missionOpeningOpen && ui.phase !== "dead" && ui.phase !== "finished" ? (
           <HuntViewportDialogV79>
           <div className={presentationStyles.pauseBackdrop} style={viewportDialogStyle} data-hunt-dialog-backdrop>
             <div
@@ -15199,7 +15407,7 @@ export default function HuntCanvas({
           </HuntViewportDialogV79>
         ) : null}
 
-        {!externallyPaused && ui.phase === "dead" ? (
+        {!externallyPaused && !ui.supportExitPromptV2 && ui.phase === "dead" ? (
           <div style={styles.modalBackdrop} data-hunt-dialog-backdrop>
             <div
               ref={huntDialogRef}
@@ -15292,14 +15500,19 @@ export default function HuntCanvas({
         hound={ui.houndV147} disabled={ui.paused || ui.phase === "dead" || ui.phase === "finished"}
         shortcut={controlActionShortcut("hunt.houndOrder", activeBindings)}
         onOrder={order => { inputRef.current.houndDirectOrderV147 = order; }}
-        onLeash={attached => { inputRef.current.houndLeashCommandV1 = attached; }} />}
+        onLeash={attached => { inputRef.current.houndLeashCommandV1 = attached; }}
+        onLeashLength={length => { inputRef.current.houndLeashLengthCommandV1 = length; }} />}
 
       {assetsReady && loadout.weaponIds.includes("recon-drone") && selectedHuntScoutKindV1(appearance) &&
-        !missionOpeningOpen && !huntDialogOpen && !ui.huntRiteMenu?.open && <HuntScoutOrdersV1
+        !missionOpeningOpen && !huntDialogOpen && !ui.huntRiteMenu?.open && <>
+        {frozenSupportSortieV2 && frozenSupportSortieV2.lease.kind !== selectedHuntScoutKindV1(appearance) &&
+          <p role="status" style={{ ...styles.modalCopy, fontSize: 12, margin: "6px 0" }}>Aucun soutien de ce modèle affecté à cette sortie. Prépare-le à la volière ou à la baie de reconnaissance.</p>}
+        <HuntScoutOrdersV1
           kind={selectedHuntScoutKindV1(appearance)!}
           scout={ui.weaponMechanics?.scoutsV1?.[selectedHuntScoutKindV1(appearance)!] ?? null}
-          owner={ui.scoutOwnerV1} disabled={ui.paused || ui.phase === "dead" || ui.phase === "finished"}
-          onCommand={command => { inputRef.current.scoutCommandV1 = { kind: selectedHuntScoutKindV1(appearance)!, command }; }} />}
+          owner={ui.scoutOwnerV1} disabled={ui.paused || ui.phase === "dead" || ui.phase === "finished" ||
+            !!frozenSupportSortieV2 && frozenSupportSortieV2.lease.kind !== selectedHuntScoutKindV1(appearance)}
+          onCommand={command => { inputRef.current.scoutCommandV1 = { kind: selectedHuntScoutKindV1(appearance)!, command }; }} /></>}
 
       {/* Bloc : contrôles tactiles et aide clavier/manette. */}
       {assetsReady && ui.fieldGadgetsV1 && !huntDialogOpen && !missionOpeningOpen &&
@@ -15618,12 +15831,13 @@ function ActionButton({
   );
 }
 
-function HoundOrdersV147({ hound, disabled, shortcut, onOrder, onLeash }: {
+function HoundOrdersV147({ hound, disabled, shortcut, onOrder, onLeash, onLeashLength }: {
   hound: HoundUiV147;
   disabled: boolean;
   shortcut: string;
   onOrder(order: HoundOrderIdV147): void;
   onLeash(attached: boolean): void;
+  onLeashLength(length: number): void;
 }) {
   const condition = hound.dead ? "Mort" : hound.wounded ? "Blessé" :
     houndOrderDefinitionV147(hound.order, hound.aptitude)?.label ?? hound.order;
@@ -15647,7 +15861,7 @@ function HoundOrdersV147({ hound, disabled, shortcut, onOrder, onLeash }: {
     </div>}
     {!hound.dead && <div className={presentationStyles.houndButtonsV147} role="group" aria-label="Laisse du chien"
       data-hound-leash-attached={hound.leashAttached} data-hound-leash-tension={hound.leashTension.toFixed(3)}
-      data-hound-leash-distance={hound.leashDistance.toFixed(1)}>
+      data-hound-leash-distance={hound.leashDistance.toFixed(1)} data-hound-leash-length={hound.leashLength}>
       <button type="button" data-hound-leash-toggle aria-pressed={hound.leashAttached}
         disabled={disabled || !hound.leashAttached && !hound.leashCanAttach}
         onClick={() => onLeash(!hound.leashAttached)}
@@ -15655,6 +15869,13 @@ function HoundOrdersV147({ hound, disabled, shortcut, onOrder, onLeash }: {
         {hound.leashAttached ? "Libérer la laisse" : "Attacher la laisse"}
       </button>
       {hound.leashAttached ? <>
+        <div className={presentationStyles.houndLeashLengthsV1} role="group" aria-label="Longueur de la chaîne">
+          {[["Courte", HOUND_LEASH_V1.minLength], ["Standard", HOUND_LEASH_V1.length], ["Longue", HOUND_LEASH_V1.maxLength]]
+            .map(([label, length]) => <button type="button" key={length} data-hound-leash-length-choice={length}
+              disabled={disabled} aria-pressed={hound.leashLength === length}
+              title="Le réglage est refusé si la chaîne ne peut pas suivre le trajet actuel."
+              onClick={() => onLeashLength(Number(length))}>{label}</button>)}
+        </div>
         <meter min={0} max={1} value={hound.leashTension} aria-label="Tension de la laisse" />
         <small>{hound.leashObstructed ? "Chaîne retenue par un obstacle" : hound.leashTension > 0.85 ? "Laisse tendue" : "Laisse souple"}</small>
       </> : !hound.leashCanAttach && <small>Rapproche-toi du collier pour fixer la chaîne.</small>}

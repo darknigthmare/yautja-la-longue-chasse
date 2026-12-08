@@ -5,6 +5,7 @@ export const CLAN_SHIP_ID = 'avp-clan-mothership' as const;
 export const CLAN_SHIP_DOCKING_VERSION = 1 as const;
 export const CLAN_SHIP_ROOM_IDS = [
   'hangar', 'conseil', 'armurerie', 'trophees', 'soins', 'archives', 'entrainement',
+  'voliere', 'reconnaissance',
 ] as const;
 
 export type ClanShipRoomId = (typeof CLAN_SHIP_ROOM_IDS)[number];
