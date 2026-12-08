@@ -36,7 +36,7 @@ Les **15 voies d'acquisition** déjà documentées dans la bible économique V4 
 
 **Interdits :** changer la `skin`, le `biomask`, les `mandibles`, des armes ou le `gauntlet` via ce dictionnaire ; générer des pièces non possédées ; débloquer `bone/gold` sans les reçus correspondants ; modifier armure de combat, santé, dégâts ou niveau ; attribuer le masque d'un mort à son héritier.
 
-Le menu `CompanionWardrobePanelV21` autorise activation/retrait de la teinture et aperçu des **deux directions**. Une teinture désactivée révèle la couleur **native du personnage**, sans couleur artificielle supplémentaire. La fiche de la V21 possède déjà huit styles de dreads, trois couleurs de dreads, trois métaux généraux, cinq lasers, quatre préréglages et l'aperçu du visage sans biomask : **V22 complète cette base sans créer une autre interface concurrente**.
+Le menu `CompanionWardrobePanelV21` autorise activation/retrait de la teinture et aperçu des **deux directions**. Un contrôleur permet d'inspecter **six postures natives** (`idle/run/jump/fall/climb/extract`) et leur **phase de mouvement** pour détecter les décalages de pivot sans prétendre certifier un nouvel art 1:1. Les quatre ensembles précomposés conservent les colorations individuelles déjà sélectionnées ; seule la commande explicite de retour à l'origine les réinitialise. Une teinture désactivée révèle la couleur **native du personnage**, sans couleur artificielle supplémentaire. La fiche de la V21 possède déjà huit styles de dreads, trois couleurs de dreads, trois métaux généraux, cinq lasers, quatre préréglages et l'aperçu du visage sans biomask : **V22 complète cette base sans créer une autre interface concurrente**.
 
 ## 3. Sauvegardes, sécurité et concurrence
 
