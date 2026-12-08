@@ -105,6 +105,7 @@ test('production CSV retains all baseline deliverables and traceable artisanat r
   for(let n=1;n<=13;n++)assert.ok(ids.includes('MULTICH-'+String(n).padStart(3,'0')), 'missing V21 multi-chassis requirement '+n);
   for(let n=1;n<=13;n++)assert.ok(ids.includes('WRECK-'+String(n).padStart(3,'0')), 'missing V22 recovered wreck and refit requirement '+n);
   for(let n=1;n<=20;n++)assert.ok(ids.includes('DERELICT-'+String(n).padStart(3,'0')), 'missing V23 honorable salvage and multi-chassis requirement '+n);
+  for(let n=1;n<=12;n++)assert.ok(ids.includes('TOW-'+String(n).padStart(3,'0')), 'missing V24 articulated trailer deliverable '+n);
   for(let n=1;n<=7;n++)assert.ok(ids.includes('HEIR-'+String(n).padStart(3,'0')), 'missing source-aware heir continuity task '+n);
   for (let i = 1; i <= 20; i++) {
     assert.ok(ids.includes('ARC-' + String(i).padStart(3, '0')));
