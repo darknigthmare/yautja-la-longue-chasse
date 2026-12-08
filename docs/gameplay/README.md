@@ -1,5 +1,16 @@
 # Production gameplay — Recrutements, fidélité, équipements et propriétés
 
+## V23 — Rapatriement d'une carcasse entière sous droit de clan
+
+- **[Bible complète, lore et statut V23](rapatriement-carcase-yautja-v23.md)** : **source vs invention** clairement séparées, une carcasse de moto ordinaire fictionnelle et sans ayant droit connu. Ni véhicule de film, ni propriété d'un Yautja vivant, ni droit universel du Codex.
+- **[Mandat et reçu V23](../../app/game/systems/mobility/derelictRecoveryV23.ts)** : maître des Forges original, preuve de trophée déjà exposée, rang Blooded, 100 points d'honneur, statut judiciaire non exilé/Bad Blood, permissions enregistrées sans récompense gratuite.
+- **[Moteur physique de sortie](../../app/game/systems/mobility/course.ts)** et **[registre natif](../../app/game/systems/mobility/ledger.ts)** : seul le **Trophy Carrier personnel** peut rapatrier la carcasse complète de **150 kg**, après les balises, chargement, retour et déchargement. Un mauvais trajet ou remorquage ne donne aucune coque.
+- **[Forges](../../app/game/MobilityGarage.tsx)** : après le retour, le joueur **choisit** de restituer l'objet au clan sans propriété/Marques/XP, ou de réimmatriculer à titre personnel contre **210 Marques**, état **20 %**, énergie **5 %**, modules à zéro. Réparation et recharge indépendantes.
+- **[Registre d'instances](../../app/game/systems/mobility/chassisV21.ts)**, **[inventaire](../../app/game/systems/ownershipRegistryV1.ts)** et **[statistiques](../../app/game/systems/acquisitionProgressionV1.ts)** : engin V23 avec ID physique, provenance, usure et équipements propres, partageant le plafond V21 et le vrai moteur de conduite.
+- **[Tests du clan, du droit, des sorties et des restaurations](../../tests/mobility-derelict-clan-v23.test.mjs)** et [CI V20–V23](../../.github/workflows/yautja-vehicle-livery-v20.yml) : validation GitHub/build/navigateur à confirmer sur SHA stable, sans déclarer les sprites 1:1 terminés.
+- **Restent à produire :** sprites réels de carcasse 1:1 (corps, réacteurs, plaques, sangles, porteur), montages cinématiques, site du monde natal raccordé à la grande carte, missions multi-régions, IA de récupérateurs et garages de Clan Ship.
+
+
 ## V22 — Ravin des épaves et refonte d'une pièce récupérée
 
 - **[Bible des épaves V22](recuperation-epaves-ravin-v22.md)** : véritable sortie de récupération au ravin périphérique avec deux balises avant arrimage de 25 kg, troisième balise, retour au sas et remise du véhicule. Un vieux morceau de blindage est récupéré, **pas une seconde moto**, et les images 1:1 de ce contenu sont toujours à produire.
