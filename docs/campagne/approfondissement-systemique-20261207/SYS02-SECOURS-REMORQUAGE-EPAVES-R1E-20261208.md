@@ -7,6 +7,8 @@
 **8 décembre 2026 — spécification de la mission physique complète, NON implémentée par ce dossier.**
 **R1E-A code déjà une [console de triangulation et accusé de détresse radio](SYS02-CONSOLE-RADIO-SOS-R1E-A-20261208.md) sur PR #278. Cela ne déplace encore aucun secouriste, vaisseau, passager ni pièce.** À traiter pour les étapes physiques ultérieures, après validation de R1B/R1C/R1D-M, sans créer de nouvelle sauvegarde hors V159.
 
+**Avenant F1 :** [intervention intérieure et embarquement réversible](SYS02-INTERVENTION-EMBARQUEMENT-REVERSIBLE-R1E-F1-20261208.md). Le secouriste et le joueur parcourent les salles, franchissent les portes à proximité et peuvent passer temporairement dans le cotre. Le repli les remet dans leurs coques avant le retour sans extraction. Cette tranche ne clôt pas la mission physique complète définie ci-dessous.
+
 ## 1. Objet : une détresse ne signifie pas un sauvetage
 
 La route SYS-02 R1C peut désormais enregistrer un appel de détresse lorsque l'intégrité est critique, dans les emplacements du trip et de l'historique V159. Ce signal n'est pas une navette, un équipage ni une récompense. Le système R1E devra transformer un appel en une chaîne d'actions **prouvables, visibles, interruptibles, rejouables après fermeture et compatibles avec le temps de campagne**.
