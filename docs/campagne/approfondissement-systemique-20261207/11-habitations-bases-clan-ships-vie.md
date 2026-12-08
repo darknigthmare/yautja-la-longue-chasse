@@ -2,6 +2,8 @@
 
 **Avenant de la bible de campagne — 7 décembre 2026. Statut : CONCEPTION DÉTAILLÉE / non livré en jeu par cet avenant.**
 
+**Approfondissement R3 du 8 décembre :** [lieux, services, personnel et incidents](SYS11-BASES-SERVICES-INCIDENTS-R3-20261208.md), [six profils fonctionnels de service](SYS11-SERVICES-R3-20261208.json) et [12 recettes non exécutées](SYS11-SCENARIOS-R3-20261208.json). Les profils réemploient des espaces identifiés et ne créent pas six pièces ; vaisseau personnel et Clan Ship conservent leurs plans et propriétaires distincts. [Raccords communs R3](LOT-PARALLELE-SYS07-SYS09-SYS11-R3-20261208.md).
+
 > **Périmètre et priorité.** Les bases, maisons et navires ne sont pas des menus de décoration mais des lieux avec habitants, capacités, services, circulation, maintenance, ressources et risque d'attaque.
 
 **Sources et points de raccord à vérifier lors de l'implémentation :** [clanShipInterior.ts](../../../app/game/systems/clanShipInterior.ts) · [clanShipOperations.ts](../../../app/game/systems/clanShipOperations.ts) · [clan-ship-operations-residence-qa-20261108.md](../../../docs/clan-ship-operations-residence-qa-20261108.md) · [HOMEWORLD-CODEX-V64.md](../../../docs/HOMEWORLD-CODEX-V64.md). Ce sont des points d'entrée, pas des preuves d'achèvement de toutes les exigences ci-dessous.

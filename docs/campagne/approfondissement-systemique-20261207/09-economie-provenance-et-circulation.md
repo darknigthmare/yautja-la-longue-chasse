@@ -2,6 +2,8 @@
 
 **Avenant de la bible de campagne — 7 décembre 2026. Statut : CONCEPTION DÉTAILLÉE / non livré en jeu par cet avenant.**
 
+**Approfondissement R3 du 8 décembre :** [économie, provenance et ateliers](SYS09-ECONOMIE-PROVENANCE-ATELIERS-R3-20261208.md), [quatre filières de conception](SYS09-FILIERES-R3-20261208.json) et [12 recettes non exécutées](SYS09-SCENARIOS-R3-20261208.json). Le complément distingue les réservations, consommations, produits, résidus et livraisons, sans remplacer les monnaies ni les forges existantes. [Raccords communs R3](LOT-PARALLELE-SYS07-SYS09-SYS11-R3-20261208.md).
+
 > **Périmètre et priorité.** Le marché dépend des prises, des ateliers, des territoires, des convois et des besoins des habitants ; un objet doit avoir une provenance et ne pas apparaître gratuitement.
 
 **Sources et points de raccord à vérifier lors de l'implémentation :** [ISLES_ACCUEIL_ECONOMIE_SUCCES_20261122.md](../../../docs/campagne/ISLES_ACCUEIL_ECONOMIE_SUCCES_20261122.md) · [BIBLE_DE_CAMPAGNE.md](../../../docs/campagne/BIBLE_DE_CAMPAGNE.md) · [clanLogisticsV108.ts](../../../app/game/systems/clanLogisticsV108.ts) · [clanSupplyRouteV109.ts](../../../app/game/systems/clanSupplyRouteV109.ts). Ce sont des points d'entrée, pas des preuves d'achèvement de toutes les exigences ci-dessous.

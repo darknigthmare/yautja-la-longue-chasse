@@ -1,0 +1,198 @@
+{
+  "schemaVersion": 1,
+  "systemId": "SYS-07+SYS-09+SYS-11",
+  "status": "design-only-not-executed",
+  "sourceDocument": "LOT-PARALLELE-SYS07-SYS09-SYS11-R3-20261208.md",
+  "scenarios": [
+    {
+      "id": "INTERSYS-R3-QA-001",
+      "title": "Deux blessés sollicitent la dernière place sans disparaître ni guérir",
+      "preconditions": [
+        "Deux individus distincts sont stabilisés selon leur politique et possèdent une localisation confirmée.",
+        "Un service compatible possède une seule place disponible et un spécialiste réellement présent.",
+        "Une attente surveillée ou un autre lieu recevable existe dans la situation ; le parcours physique a été prévu."
+      ],
+      "steps": [
+        "Présenter deux demandes concurrentes de réservation et confirmer une seule admission possible.",
+        "Conduire le premier patient par le passage réel ; laisser le second dans l'attente autorisée.",
+        "Demander le déploiement concurrent du spécialiste pendant les soins et constater son refus ; jouer ensuite une interruption médicalement sûre ou confirmer une relève apte avant de libérer sa réservation et d'autoriser son départ réel. Recharger pendant la suspension.",
+        "Présenter une ancienne réservation de place, puis ramener le spécialiste et reprendre l'opération valide."
+      ],
+      "expected": [
+        "La réservation gagnante ne téléporte pas le patient ; la place devient occupée à sa réception confirmée.",
+        "Le second individu conserve son corps, sa localisation et son état ; le quota ne le supprime pas et ne le déclare pas guéri.",
+        "Le praticien engagé reste réservé : son déploiement concurrent est refusé. Seule l'interruption sûre ou la relève réellement confirmée libère son créneau ; une simple affectation ne le dédouble pas.",
+        "Le poste et la salle de base existent toujours pendant l'absence du spécialiste ; les tâches qui le requièrent sont suspendues ou relayées par une personne réellement apte.",
+        "L'état périmé n'attribue pas la place à un deuxième patient et ne réactive pas le spécialiste dans deux lieux.",
+        "Les soins ne produisent que l'effet et l'aptitude autorisés, après moyens et travail réellement confirmés."
+      ],
+      "invariants": [
+        "Personnes uniques",
+        "Réservation distincte d'arrivée",
+        "Occupation bornée sans suppression d'acteur",
+        "Personnel présent et disponible",
+        "Stabilisation distincte de guérison"
+      ],
+      "priority": "P0",
+      "executionStatus": "not-executed"
+    },
+    {
+      "id": "INTERSYS-R3-QA-002",
+      "title": "Le même lot ne finance pas simultanément un soin et une réparation",
+      "preconditions": [
+        "Un lot identifié possède une quantité et une unité connues, compatibles avec deux besoins distincts du prototype.",
+        "Le soin SYS-07 et l'atelier SYS-11 demandent ce lot via SYS-09, avec révisions de devis et propriétaires explicites.",
+        "Les points de refus de sauvegarde source et destination peuvent être injectés dans la future recette."
+      ],
+      "steps": [
+        "Demander simultanément la même quantité complète pour les deux opérations et confirmer une réservation.",
+        "Dans une variante, annuler avant consommation et contrôler la libération exacte du lot.",
+        "Dans une autre, consommer une partie, interrompre le travail puis demander l'annulation.",
+        "Laisser une livraison être reçue avec son effet, refuser ensuite l'acquittement source et reprendre deux fois."
+      ],
+      "expected": [
+        "Une seule opération peut engager la même quantité ; l'autre affiche attente, révision ou choix d'un autre approvisionnement.",
+        "L'annulation précoce libère uniquement ce qui est encore intact et réservé.",
+        "L'annulation tardive conserve les consommations, le travail en cours et les résidus déclarés ; aucun remboursement intégral accompagné du produit.",
+        "Effet et reçu sont confirmés ensemble à destination ; la source reste indisponible jusqu'à clôture, même sans acquittement.",
+        "La répétition ne soigne pas deux fois, ne répare pas une autre pièce et ne recrée aucune ressource."
+      ],
+      "invariants": [
+        "Quantité et unité cohérentes",
+        "Réservation exclusive",
+        "Consommation distincte de réservation",
+        "Effet et reçu atomiques chez le destinataire",
+        "Aucun double règlement"
+      ],
+      "priority": "P0",
+      "executionStatus": "not-executed"
+    },
+    {
+      "id": "INTERSYS-R3-QA-003",
+      "title": "Recevoir le joueur au clan ne livre pas sa coque ni la charge laissée au départ",
+      "preconditions": [
+        "Le contrat de transport actif autorise le passage du joueur seul ; sa coque personnelle et une partie du fret restent à une localisation distincte.",
+        "Une autre livraison de matériel possède son propre trajet, sa capacité réservée et son destinataire.",
+        "Un service du Clan Ship demande une pièce contenue dans le fret resté au départ."
+      ],
+      "steps": [
+        "Parcourir la réception du joueur selon le propriétaire de transport, puis consulter le hangar et les travaux.",
+        "Tenter d'utiliser la pièce distante ou d'accéder physiquement à la coque personnelle.",
+        "Faire arriver seulement une partie de la livraison séparée, avec quantité réellement déchargée et reçu correspondant.",
+        "Refuser la quantité incompatible avec le volume ou le gabarit d'accès, puis reprendre la sauvegarde."
+      ],
+      "expected": [
+        "La présence du joueur à bord est confirmée sans silhouette de coque personnelle ni atelier distant rendu accessible.",
+        "Le stock resté au départ ne devient pas disponible pour les soins, l'entretien ou la vente au clan.",
+        "Seule la quantité effectivement reçue est utilisable ; le reste reste en transit, refusé ou perdu selon son fait réel.",
+        "Le refus de capacité n'efface pas la marchandise : elle demeure dans le conteneur ou l'aire d'attente autorisée.",
+        "Aucun compagnon, captif ou animal n'est importé comme passager sans un contrat de transport qui le couvre."
+      ],
+      "invariants": [
+        "Présence du joueur distincte de sa coque",
+        "Propriété et localisation distinctes",
+        "Réception partielle exacte",
+        "Capacité et gabarit",
+        "Aucun transport implicite de tiers"
+      ],
+      "priority": "P0",
+      "executionStatus": "not-executed"
+    },
+    {
+      "id": "INTERSYS-R3-QA-004",
+      "title": "Interrompre un travail ne rend pas à la fois l'objet exposé et sa matière consommée",
+      "preconditions": [
+        "Un objet utilitaire original, qui n'est ni un trophée ni une relique protégée, possède une provenance et peut être exposé, restitué ou engagé dans une transformation expressément autorisée. Un trophée exposé distinct sert de témoin de refus.",
+        "La galerie et l'atelier référencent le même identifiant ; le service exige un acteur et un poste disponibles.",
+        "La recette précise les étapes de réservation, consommation, produit intermédiaire, résidu et réception."
+      ],
+      "steps": [
+        "Exposer l'objet utilitaire puis demander sa transformation sans démontage ni transfert autorisé ; tenter également de convertir le trophée témoin encore exposé en matériau.",
+        "Retirer réellement l'exposition, préparer la bonne commande et interrompre avant puis après consommation dans deux variantes.",
+        "Changer de destinataire alors que le premier est absent, avec puis sans mandat recevable.",
+        "Reprendre le travail et son rapport plusieurs fois, puis vérifier inventaire, vitrine et compte rendu de quête."
+      ],
+      "expected": [
+        "L'exposition conserve l'identité et la garde de l'objet ; l'atelier ne dépense pas une copie de vitrine.",
+        "La transformation d'un trophée encore exposé est refusée ; la vitrine n'accorde aucun droit nouveau de consommation. Le cas de transformation après retrait porte uniquement sur l'objet utilitaire autorisé, sans étendre les usages des trophées ou reliques protégés.",
+        "La transformation attend le démontage, les droits et la réception nécessaires.",
+        "Chaque variante respecte son bilan de matière : produit ou résidu acquis, partie intacte, quantité consommée et perte justifiée.",
+        "Un autre destinataire n'efface ni provenance ni restriction ; l'absence de mandat suspend la remise au lieu de blanchir l'origine.",
+        "La reprise ne recrée pas l'original et l'épilogue ne rappelle pas un règlement de mission déjà effectué."
+      ],
+      "invariants": [
+        "Original unique",
+        "Exposition non consommatrice",
+        "Droits et provenance conservés",
+        "Bilan de transformation",
+        "Récompense et effet uniques"
+      ],
+      "priority": "P0",
+      "executionStatus": "not-executed"
+    },
+    {
+      "id": "INTERSYS-R3-QA-005",
+      "title": "Un incident local ferme une voie et mobilise le personnel réellement disponible",
+      "preconditions": [
+        "Un site possède un incident annoncé avec cause explicite et un tronçon réellement endommagé.",
+        "Des patients, du personnel et des lots ont des localisations confirmées ; un spécialiste est déjà déployé ailleurs.",
+        "Une voie de secours compatible existe et les communications SYS-17 conservent leurs réceptions connues."
+      ],
+      "steps": [
+        "Déclencher l'incident et transmettre seulement les faits observés au responsable.",
+        "Fermer le tronçon affecté, déplacer les occupants concernés par le trajet admissible et tenter d'affecter le spécialiste absent.",
+        "Réserver les ressources pour une réparation minimale, fermer l'application puis rouvrir sans activité de campagne.",
+        "Achever les travaux et leur contrôle réel, puis rouvrir le service et relire le bilan."
+      ],
+      "expected": [
+        "La fermeture concerne la bonne route ; elle ne détruit pas automatiquement les personnes ou stocks derrière la porte.",
+        "Le spécialiste absent n'apparaît pas au poste et aucune nouvelle équipe n'est générée pour satisfaire l'ordre.",
+        "L'évacuation déplace les mêmes occupants ; le terrain respecte corps, portes, charge et sorties.",
+        "Le temps civil hors application ne prolonge pas les dégâts, n'achève pas les travaux et ne consomme pas des soins.",
+        "Le service revient dans l'état réellement réparé ; le dialogue seul ne rétablit ni alimentation, ni capacité, ni stock."
+      ],
+      "invariants": [
+        "Dommage local prouvé",
+        "Information reçue limitée",
+        "Personnel unique",
+        "Trajet physique",
+        "Horloges distinctes",
+        "Réouverture après contrôle"
+      ],
+      "priority": "P0",
+      "executionStatus": "not-executed"
+    },
+    {
+      "id": "INTERSYS-R3-QA-006",
+      "title": "La politique du mode gouverne perte, soins et succession",
+      "preconditions": [
+        "Un entraînement ou duel explicitement non létal est distinct d'une campagne ou continuité pouvant autoriser une mort confirmée.",
+        "Les registres d'acteur, de propriété et de résidence existent ; les preuves de mode et de tentative sont identifiables.",
+        "Une ancienne sauvegarde contient déjà un état blessé dans son propriétaire, mais pas les nouveaux champs R3."
+      ],
+      "steps": [
+        "Terminer le duel non létal à zéro PV, puis revenir aux services et archives de campagne.",
+        "Dans une partie indépendante autorisant la perte, confirmer la mort selon le propriétaire compétent et récupérer seulement les biens effectivement accessibles.",
+        "Proposer garde, succession ou engagement d'un membre distinct de la tribu selon les droits réellement établis.",
+        "Charger la sauvegarde ancienne, puis présenter un résultat d'un autre mode ou d'une version future inconnue."
+      ],
+      "expected": [
+        "La défaite non létale ne tue pas l'acteur de campagne et n'ouvre pas une succession ; les reçus de mode restent séparés.",
+        "La mort autorisée n'est pas effacée par un achat de soin, une place libre ou une nouvelle entrée dans la résidence.",
+        "Garde et récupération ne donnent pas automatiquement la propriété ; le nouveau membre conserve identité, équipement, accord et recrutement propres.",
+        "L'absence de champs R3 n'efface pas la blessure déjà enregistrée et n'invente pas de dette ou d'événement antérieur.",
+        "Le résultat étranger et la version future sont refusés sans détruire la source ni mélanger récompenses, soins ou droits."
+      ],
+      "invariants": [
+        "Politique de mode explicite",
+        "Continuité canonique conservée",
+        "Aucune résurrection par service",
+        "Successeur distinct et droits vérifiés",
+        "Migration sans guérison rétroactive",
+        "Refus non destructif"
+      ],
+      "priority": "P0",
+      "executionStatus": "not-executed"
+    }
+  ]
+}

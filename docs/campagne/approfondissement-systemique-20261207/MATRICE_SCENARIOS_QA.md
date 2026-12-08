@@ -2,6 +2,12 @@
 
 **À exécuter pendant les PR de code futures ; aucune de ces recettes n'est validée par la seule rédaction du document.** Les IDs de recettes détaillées par système sont dans chaque fiche.
 
+## Complément R3 — 8 décembre 2026
+
+Le [lot SYS-07/SYS-09/SYS-11](LOT-PARALLELE-SYS07-SYS09-SYS11-R3-20261208.md) ajoute **42 recettes non exécutées** : [12 blessures/secours](SYS07-SCENARIOS-R3-20261208.json), [12 économie/ateliers](SYS09-SCENARIOS-R3-20261208.json), [12 lieux/services](SYS11-SCENARIOS-R3-20261208.json) et [6 raccords](SCENARIOS-INTERSYSTEMES-R3-20261208.json). **Cumul R1/R2/R3 : 126 recettes déclaratives**, distinctes des exemples historiques ci-dessous.
+
+Les raccords R3 vérifient place médicale concurrente, personnel réellement disponible, lot partagé entre besoins, arrivée du joueur sans sa coque/fret, transformation d'un original exposé, incident local et politique de mort selon le mode. Le contrôle des graphes de conception ne joue aucune de ces situations.
+
 ## Complément R1 — 8 décembre 2026
 
 Le [lot parallèle SYS-03/SYS-05/SYS-06](LOT-PARALLELE-SYS03-SYS05-SYS06-R1-20261208.md) ajoute **42 scénarios déclaratifs non exécutés**, avec préconditions, actions, résultats attendus et invariants : [12 expéditions](SYS03-SCENARIOS-R1-20261208.json), [12 occupations](SYS05-SCENARIOS-R1-20261208.json), [12 audiences/justice](SYS06-SCENARIOS-R1-20261208.json) et [6 raccords inter-systèmes](SCENARIOS-INTERSYSTEMES-R1-20261208.json). Les identifiants historiques ci-dessous restent conservés ; la validation de structure des JSON ne valide pas leur gameplay.

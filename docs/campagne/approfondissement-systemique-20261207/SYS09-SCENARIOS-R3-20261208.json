@@ -1,0 +1,310 @@
+{
+  "schemaVersion": 1,
+  "systemId": "SYS-09",
+  "status": "design-only-not-executed",
+  "sourceDocument": "SYS09-ECONOMIE-PROVENANCE-ATELIERS-R3-20261208.md",
+  "scenarios": [
+    {
+      "id": "SYS09-QA-R3-001",
+      "title": "Devis périmé, réservation concurrente et quantité entière",
+      "preconditions": [
+        "Marché de conception avec quatre cellules libres, deux clients admissibles et devis portant la révision du stock.",
+        "Client A et client B ont consulté le même stock ; aucune tranche déjà réglée."
+      ],
+      "steps": [
+        "A réserve les quatre cellules par son engagement courant.",
+        "B confirme son ancien devis ; essayer aussi une quantité négative, fractionnaire ou supérieure aux quatre unités prévues.",
+        "A annule avant remise puis B demande un nouveau devis."
+      ],
+      "expected": [
+        "Le devis périmé de B et les quantités inadmissibles sont refusés sans débit ni allocation partielle.",
+        "A libère exactement ses quatre cellules réservées ; B doit confirmer une nouvelle proposition.",
+        "Le prix et la quantité ne changent pas en silence dans le devis accepté."
+      ],
+      "invariants": [
+        "Stock libre + réservé + livré + perte confirmée conserve le total initial.",
+        "La réservation ne crée ni marchandise ni paiement marchand."
+      ],
+      "priority": "P0",
+      "executionStatus": "not-executed"
+    },
+    {
+      "id": "SYS09-QA-R3-002",
+      "title": "Marchand absent, artisan occupé et mandataire réel",
+      "preconditions": [
+        "Devis courant établi avec un marchand présent et identifié.",
+        "Une délégation limitée existe pour recevoir un colis, sans autoriser la vente ni le travail de forge."
+      ],
+      "steps": [
+        "Le marchand part avant la confirmation.",
+        "Tenter de confirmer depuis sa table vide puis depuis un menu resté ouvert.",
+        "Faire arriver le mandataire autorisé ; demander la réception admise puis une vente hors de sa délégation.",
+        "Affecter l’artisan à un autre service et tenter une fabrication simultanée."
+      ],
+      "expected": [
+        "La table ou le menu ne fournit pas un vendeur fictif ; aucun paiement ou travail nouveau confirmé.",
+        "Le mandataire peut recevoir dans la portée exacte du mandat, mais ne devient pas propriétaire de toute la caisse.",
+        "L’artisan indisponible ne travaille pas à deux endroits ; reprendre exige un moyen réellement libre."
+      ],
+      "invariants": [
+        "Un acteur, une présence et une affectation admissible.",
+        "L’absence d’un marchand ne supprime pas les biens du client déjà sous garde."
+      ],
+      "priority": "P0",
+      "executionStatus": "not-executed"
+    },
+    {
+      "id": "SYS09-QA-R3-003",
+      "title": "Garde, restitution et preuve d’origine",
+      "preconditions": [
+        "O03 est récupéré sous mandat de garde ; son propriétaire n’a pas consenti à une vente.",
+        "Le bénéficiaire dispose de douze marques réellement réservables pour la restitution."
+      ],
+      "steps": [
+        "Essayer de vendre O03, de le convertir en trophée et d’effacer son inscription.",
+        "Présenter une copie de relevé à la place de l’objet physique.",
+        "Restaurer selon le mandat, remettre au destinataire autorisé et recharger l’épilogue."
+      ],
+      "expected": [
+        "Les actions non autorisées sont refusées sans transfert de propriété ou condamnation automatique.",
+        "La copie peut informer mais ne satisfait pas la remise de l’original.",
+        "Le même objet est restitué ; le budget du bénéficiaire baisse de douze et le porteur reçoit douze une seule fois."
+      ],
+      "invariants": [
+        "Garde distincte de propriété ; une copie n’est pas un bien supplémentaire.",
+        "SYS-06 reçoit les preuves observées, jamais une sanction déduite d’un refus de vente."
+      ],
+      "priority": "P0",
+      "executionStatus": "not-executed"
+    },
+    {
+      "id": "SYS09-QA-R3-004",
+      "title": "Masse, volume, gabarit et capacité réservée",
+      "preconditions": [
+        "Deux commandes visent le même logement libre au dépôt.",
+        "Un conteneur accepte la masse proposée mais refuse son volume ou sa longueur.",
+        "Le joueur est reçu au clan par secours alors que sa coque personnelle et son fret sont restés ailleurs."
+      ],
+      "steps": [
+        "Réserver le dernier logement avec la première commande puis essayer la seconde.",
+        "Présenter le colis au passage incompatible malgré sa masse admissible.",
+        "Essayer d’utiliser le métal de la coque distante pour une forge locale.",
+        "Choisir un conteneur ou une destination réellement admissible et effectuer le transfert prévu."
+      ],
+      "expected": [
+        "La seconde réservation est refusée ; le logement réservé ne contient pas déjà le produit.",
+        "Le gabarit ou le volume bloque le passage sans téléportation ni suppression de la pièce.",
+        "La présence du joueur ne livre pas son fret ; la fabrication locale attend une vraie source.",
+        "Après réception seulement, le stock destination est disponible et la capacité réservée devient occupée."
+      ],
+      "invariants": [
+        "Masse et volume sont contrôlés séparément.",
+        "Les RAV et unités d’archive n’acquièrent pas de kilogrammes par conversion implicite."
+      ],
+      "priority": "P0",
+      "executionStatus": "not-executed"
+    },
+    {
+      "id": "SYS09-QA-R3-005",
+      "title": "Annulation avant et après consommation de la filière 01",
+      "preconditions": [
+        "C01 dispose de six kg de M01, de B01 et de huit marques réservables.",
+        "B01 contient encore son insert usé de quatre kg ; aucun travail confirmé."
+      ],
+      "steps": [
+        "Réserver puis annuler avant mise en forme.",
+        "Reprendre avec un nouveau devis et confirmer la mise en forme ; interrompre avant montage.",
+        "Réessayer l’identifiant déjà confirmé puis demander une clôture avec produit intermédiaire.",
+        "Dans une fixture distincte au même point confirmé, poursuivre le même travail vers le montage."
+      ],
+      "expected": [
+        "Avant consommation, les six kg et huit marques redeviennent libres sans crédit supplémentaire.",
+        "Après mise en forme, quatre kg d’ébauche et deux kg de rebuts remplacent M01 ; quatre marques sont acquises à l’artisan.",
+        "La clôture libère seulement les quatre marques non consommées et conserve le produit ; M01 brut n’est pas recréé.",
+        "La poursuite du même travail ne repaie pas la première étape ; montage seul consomme les quatre marques restantes."
+      ],
+      "invariants": [
+        "Réservation libérée distincte d’une dépense remboursée.",
+        "Aucun cycle annuler/reprendre ne crée des matières, des prestations ou un second objet."
+      ],
+      "priority": "P0",
+      "executionStatus": "not-executed"
+    },
+    {
+      "id": "SYS09-QA-R3-006",
+      "title": "Bilan de matière et identité des trois transformations",
+      "preconditions": [
+        "Fixtures des filières 01, 02 et 03 avec leurs seules quantités initiales documentées.",
+        "Les gabarits et masses des objets originaux sont fixés avant activation, sans conversion de matériaux historiques."
+      ],
+      "steps": [
+        "Terminer C01 et comparer métal brut, insert neuf incorporé, ancien insert retiré et rebuts.",
+        "Conditionner C02 puis contrôler une variante de défaut sans nouveaux intrants.",
+        "Restaurer C03 et mesurer objet et résidu."
+      ],
+      "expected": [
+        "C01 : six kg deviennent quatre kg incorporés et deux kg de rebuts ; les quatre kg d’ancien insert viennent de B01, dont la masse totale ne change pas.",
+        "C02 : 2 + 6 × 0,1 = 4 × 0,5 + 2 × 0,1 + 0,4 = 2,6 kg ; un refus de qualité garde les quatre mêmes cartouches en quarantaine.",
+        "C03 : 5 + 0,2 = 5,1 + 0,1 kg ; une seule balise demeure.",
+        "Les déchets et produits intermédiaires ont leur lieu et ne redeviennent pas automatiquement matière vierge."
+      ],
+      "invariants": [
+        "Aucune sortie physique sans intrant ou pièce préexistante identifiée.",
+        "Les valeurs sont des propositions originales, pas des rendements officiels ou médicaux."
+      ],
+      "priority": "P0",
+      "executionStatus": "not-executed"
+    },
+    {
+      "id": "SYS09-QA-R3-007",
+      "title": "Original unique entre trophée, composant, échange et écologie",
+      "preconditions": [
+        "Un original de trophée et une partie secondaire réellement distincte existent sous leurs propriétaires natifs.",
+        "Un événement SYS-13 peut demander une quantité finie de matière, sans accéder à l’original protégé."
+      ],
+      "steps": [
+        "Échanger l’original par le propriétaire V147 puis consulter son historique.",
+        "Essayer de l’exposer, de le vendre de nouveau ou de fabriquer depuis la seule copie d’archive.",
+        "Utiliser la partie secondaire admissible puis essayer de la céder simultanément à l’écologie."
+      ],
+      "expected": [
+        "L’historique conserve la provenance, sans exemplaire dépensable.",
+        "L’original déjà cédé ne satisfait plus une recette ou une exposition.",
+        "La partie distincte demeure une ressource légitime tant qu’elle n’est pas consommée ; après son débit, aucune seconde consommation écologique ou vente."
+      ],
+      "invariants": [
+        "Un original unique et des parties réellement distinctes ne sont pas confondus.",
+        "Une quantité transférée à SYS-13 ne reste pas disponible à l’atelier."
+      ],
+      "priority": "P0",
+      "executionStatus": "not-executed"
+    },
+    {
+      "id": "SYS09-QA-R3-008",
+      "title": "Livraison partielle et reliquat conservé",
+      "preconditions": [
+        "Quatre cartouches C02 qualifiées sont portées ; le poste a réservé quatre logements.",
+        "Une première réception de deux cartouches peut être confirmée ; une route bloque ensuite le reliquat."
+      ],
+      "steps": [
+        "Recevoir deux cartouches, suspendre puis recharger.",
+        "Refuser le reste faute d’accès ou d’intégrité et clore partiellement.",
+        "Tenter un règlement global de quatre puis une nouvelle réception des deux premières.",
+        "Rouvrir une nouvelle livraison uniquement pour les deux restantes encore disponibles."
+      ],
+      "expected": [
+        "Le poste possède deux, le porteur conserve deux ; la première réception ne se répète pas.",
+        "Clôture partielle sans remboursement du précurseur consommé ni guérison au prorata.",
+        "Une nouvelle remise vise seulement les IDs restants ; le total reçu ne dépasse pas quatre hors nouvelle commande distincte."
+      ],
+      "invariants": [
+        "Livré + porté + perte physique confirmée conserve quatre cartouches.",
+        "L’acceptation d’un composant n’est pas sa consommation par le système de soins."
+      ],
+      "priority": "P0",
+      "executionStatus": "not-executed"
+    },
+    {
+      "id": "SYS09-QA-R3-009",
+      "title": "Écriture atomique du troc et refus des domaines distincts",
+      "preconditions": [
+        "C04 possède six rations client et quatre cellules marchand.",
+        "Fixture A : les deux inventaires, contreparties et reçu sont modifiables par une seule écriture native de campagne. Fixture B : propriétaires de sauvegarde autonomes."
+      ],
+      "steps": [
+        "Dans A, modifier l’état ou la révision du client après le devis puis confirmer ; recommencer en modifiant seulement le marchand.",
+        "Dans A, injecter un refus d’écriture avant confirmation de la première tranche, puis une relecture incertaine après écriture.",
+        "Réconcilier la même intention, confirmer trois rations contre deux cellules puis rejouer son identifiant.",
+        "Dans B, tenter le même troc malgré deux devis valides et des objets présents."
+      ],
+      "expected": [
+        "L’état périmé d’un côté refuse les deux sens sans débit partiel.",
+        "Un refus conserve le dernier état confirmé ; une relecture incertaine bloque une nouvelle transaction jusqu’au rapprochement.",
+        "Trois rations et deux cellules changent de détenteur avec leur reçu dans la même écriture ; reprise sans deuxième échange.",
+        "B refuse le troc : aucun effet utilisable unilatéral, coordinateur global supposé, remboursement magique ou dépôt conditionnel déjà existant."
+      ],
+      "invariants": [
+        "Les propriétaires juridiques peuvent différer ; le domaine de sauvegarde atomique de chaque tranche doit être unique.",
+        "Un reçu commun de texte ne remplace pas l’écriture native des deux inventaires."
+      ],
+      "priority": "P0",
+      "executionStatus": "not-executed"
+    },
+    {
+      "id": "SYS09-QA-R3-010",
+      "title": "Marché fini, budget et bénéfice légitime",
+      "preconditions": [
+        "Marché test avec quatre cellules, encaisse de quarante marques et prix locaux versionnés.",
+        "Un deuxième marché accessible dispose d’une demande distincte et d’un budget réellement suffisant."
+      ],
+      "steps": [
+        "Épuiser le stock par deux tranches légitimes puis rouvrir le menu et recharger.",
+        "Proposer une vente dépassant les quarante marques disponibles puis fractionner la même offre pour essayer de dépasser le budget.",
+        "Comparer achat/revente immédiats au même comptoir dans le même état.",
+        "Transporter un lot autorisé vers le second marché et vendre sous son devis."
+      ],
+      "expected": [
+        "Aucune cellule ne réapparaît sans approvisionnement confirmé.",
+        "Le budget borne la somme des achats ; fractionner ne réinitialise ni encaisse ni arrondi de la commande.",
+        "Aucun profit créé par un aller-retour identique au même comptoir.",
+        "Un gain entre marchés reste permis si le trajet, le lot, les droits et la solvabilité sont réels."
+      ],
+      "invariants": [
+        "Les protections ne suppriment pas transport rentable, anticipation ou négociation légitimes.",
+        "Honneur, faveur et rang ne deviennent pas du change universel."
+      ],
+      "priority": "P1",
+      "executionStatus": "not-executed"
+    },
+    {
+      "id": "SYS09-QA-R3-011",
+      "title": "Temps logique, défaut matériel et preuves de sanction",
+      "preconditions": [
+        "Un lot fictionnel possède une règle de conservation explicitement activée ; un autre ne possède aucun adaptateur temporel.",
+        "Un marchand n’a reçu aucun signalement sur la provenance du lot."
+      ],
+      "steps": [
+        "Fermer la session, avancer l’heure civile et recharger.",
+        "Appliquer un intervalle logique reconnu avec un événement de rupture d’enveloppe ; rejouer l’intervalle.",
+        "Présenter le lot au marchand puis lui remettre un signalement recevable dans une autre étape."
+      ],
+      "expected": [
+        "Aucune dégradation, dette ou réapparition de stock due au temps civil.",
+        "L’événement admis déclasse seulement les unités atteintes, une fois ; le lot sans adaptateur ne vieillit pas arbitrairement.",
+        "Le marchand agit depuis ce qu’il sait : contrôle ou refus commercial selon droits, sans condamnation automatique ni connaissance rétrospective."
+      ],
+      "invariants": [
+        "Un défaut matériel n’est pas une preuve d’infraction morale.",
+        "SYS-06 demeure propriétaire des qualifications et décisions de justice."
+      ],
+      "priority": "P1",
+      "executionStatus": "not-executed"
+    },
+    {
+      "id": "SYS09-QA-R3-012",
+      "title": "Archives anciennes, budgets et transfert unidirectionnel interrompu",
+      "preconditions": [
+        "Une sauvegarde ancienne contient matériaux V112 agrégés, matériaux V158 et favoris/reçus V147 ; une archive V108/V109 distincte existe.",
+        "Une livraison simple inter-stockages R1 est préparée avec lot source réservé et destinataire admissible."
+      ],
+      "steps": [
+        "Charger les archives anciennes puis demander une commande exigeant l’identité fine d’un prélèvement absent.",
+        "Présenter version future, identité étrangère ou nouvelle archive dépassant le budget admis.",
+        "Dans la livraison simple, confirmer effet et reçu destination, interrompre avant accusé et clôture source, puis recharger et demander annulation.",
+        "Réconcilier et clôturer uniquement l’étape manquante."
+      ],
+      "expected": [
+        "Les recettes historiques restent disponibles selon leurs règles ; aucune masse, carcasse, dette ou source détaillée n’est inventée.",
+        "Les archives incompatibles sont conservées ; aucune migration universelle ou conversion RAV/marques n’est exécutée.",
+        "Le lot reçu n’est pas restauré à l’origine par annulation ; il reste indisponible au double usage jusqu’au rapprochement.",
+        "L’accusé connu conduit à une clôture source unique, sans second crédit destination ni purge d’obligation pour libérer du budget."
+      ],
+      "invariants": [
+        "Ce protocole concerne une livraison simple ; il ne rend pas le troc C04 inter-stockages disponible.",
+        "Une limite de sauvegarde ne permet pas de supprimer les originaux confiés ou reçus nécessaires."
+      ],
+      "priority": "P0",
+      "executionStatus": "not-executed"
+    }
+  ]
+}

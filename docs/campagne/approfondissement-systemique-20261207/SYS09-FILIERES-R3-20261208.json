@@ -1,0 +1,1325 @@
+{
+  "schemaVersion": 1,
+  "systemId": "SYS-09",
+  "status": "design-only-not-implemented",
+  "sourceDocument": "SYS09-ECONOMIE-PROVENANCE-ATELIERS-R3-20261208.md",
+  "chains": [
+    {
+      "id": "SYS09-CHAIN-01",
+      "title": "L'étrier avant le col",
+      "provenance": "original-game-design",
+      "sourceBindings": [
+        {
+          "path": "app/game/systems/hunterCustomizationPersistenceV146.ts",
+          "symbol": "planForgeRepairMaterialsV146",
+          "limitation": "Devis et débit matériels existants ; ne fournit ni berceau B01 ni conversion des unités d’archive en kilogrammes."
+        },
+        {
+          "path": "app/game/systems/clanLogisticsV108.ts",
+          "symbol": "logisticsConservationV108",
+          "limitation": "Conservation de 600 RAV dans un exercice ; modèle de contrôle, pas source du métal ni d’un bien de campagne."
+        },
+        {
+          "path": "app/game/save.ts",
+          "symbol": "writeSaveWithStatus",
+          "limitation": "Confirme un propriétaire de sauvegarde ; aucune atomicité inter-stockages générique."
+        }
+      ],
+      "entryConditions": [
+        "Les inputs/outputs décrivent le flux de l'action réussie, pas une récompense à chaque affichage. Inspection et réservation conservent les mêmes IDs. Une transition de refus avant l'action ne produit aucun output nominal. Les ressources absentes d'une étape restent inchangées à leur dernier lieu confirmé.",
+        "Fixture originale, non implémentée : B01 possède déjà un insert usé de 4 kg ; M01 contient exactement 6 kg de métal admissible, maximum de cette commande. Leur propriétaire a donné un droit de réparation, pas de vente du berceau.",
+        "Le client possède 8 marques libres ; l’artisan est autorisé à accepter ces marques existantes. Devis fixe de 4 pour mise en forme et 4 pour montage ; aucun supplément automatique.",
+        "Même artisan apte et réellement affecté, établi accessible et libre ; aucune personne copiée depuis une garnison ou une autre branche.",
+        "Capacité réservée pour B01, le métal et les sous-lots ; gabarit et masses de B01 définis par son propriétaire avant activation. Le remplacement de 4 kg par 4 kg laisse sa masse totale inchangée."
+      ],
+      "initialStageId": "C01-quote",
+      "stages": [
+        {
+          "id": "C01-quote",
+          "action": "Inspecter le besoin, le lot et l’état de B01 ; présenter le devis sans débit.",
+          "inputs": [
+            {
+              "resource": "métal admissible du lot M01",
+              "quantity": 6,
+              "unit": "kg",
+              "ownerConstraint": "Client, lot physiquement disponible."
+            },
+            {
+              "resource": "berceau original B01",
+              "quantity": 1,
+              "unit": "objet",
+              "ownerConstraint": "Client ; insert usé de 4 kg encore incorporé."
+            },
+            {
+              "resource": "clanMarks existantes",
+              "quantity": 8,
+              "unit": "marque de clan",
+              "ownerConstraint": "Client, solde disponible."
+            }
+          ],
+          "outputs": [
+            {
+              "resource": "métal admissible du lot M01",
+              "quantity": 6,
+              "unit": "kg",
+              "ownerConstraint": "Même ID, même propriétaire et lieu."
+            },
+            {
+              "resource": "berceau original B01",
+              "quantity": 1,
+              "unit": "objet",
+              "ownerConstraint": "Même objet, aucun dommage effacé."
+            },
+            {
+              "resource": "clanMarks existantes",
+              "quantity": 8,
+              "unit": "marque de clan",
+              "ownerConstraint": "Aucune marque dépensée."
+            }
+          ],
+          "transitions": [
+            {
+              "to": "C01-reserve",
+              "condition": "Le client accepte le devis courant ; droits et états concordent.",
+              "terminalOutcome": null,
+              "effects": [
+                "Conserver révision du devis, lot, état du berceau et contrepartie."
+              ]
+            },
+            {
+              "to": null,
+              "condition": "Refus du devis avant engagement.",
+              "terminalOutcome": "declined-unchanged",
+              "effects": [
+                "Aucun stock, état ou solde modifié."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "C01-reserve",
+          "action": "Réserver matières, fonds, établi et capacités sans consommer.",
+          "inputs": [
+            {
+              "resource": "métal admissible du lot M01",
+              "quantity": 6,
+              "unit": "kg",
+              "ownerConstraint": "Client, libre."
+            },
+            {
+              "resource": "berceau original B01",
+              "quantity": 1,
+              "unit": "objet",
+              "ownerConstraint": "Client, libre pour cette intervention."
+            },
+            {
+              "resource": "clanMarks existantes",
+              "quantity": 8,
+              "unit": "marque de clan",
+              "ownerConstraint": "Client, disponibles."
+            }
+          ],
+          "outputs": [
+            {
+              "resource": "métal admissible du lot M01",
+              "quantity": 6,
+              "unit": "kg",
+              "ownerConstraint": "Client, réservé à cette commande ; pas second lot."
+            },
+            {
+              "resource": "berceau original B01",
+              "quantity": 1,
+              "unit": "objet",
+              "ownerConstraint": "Client, intervention exclusive."
+            },
+            {
+              "resource": "clanMarks existantes",
+              "quantity": 8,
+              "unit": "marque de clan",
+              "ownerConstraint": "Client, réservées ; non créditées à l’artisan."
+            }
+          ],
+          "transitions": [
+            {
+              "to": "C01-form",
+              "condition": "Les mêmes moyens et l’artisan sont présents au poste.",
+              "terminalOutcome": null,
+              "effects": [
+                "Autoriser seulement la première étape de travail."
+              ]
+            },
+            {
+              "to": null,
+              "condition": "Annulation avant la première consommation.",
+              "terminalOutcome": "cancelled-before-consumption",
+              "effects": [
+                "Libérer le même métal, B01, les 8 marques et les capacités, sans crédit supplémentaire."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "C01-form",
+          "action": "Mettre en forme M01 et régler la première prestation dans le même engagement.",
+          "inputs": [
+            {
+              "resource": "métal admissible du lot M01",
+              "quantity": 6,
+              "unit": "kg",
+              "ownerConstraint": "Réservation de cette commande au poste."
+            },
+            {
+              "resource": "clanMarks existantes",
+              "quantity": 4,
+              "unit": "marque de clan",
+              "ownerConstraint": "Part réservée du client pour la mise en forme."
+            }
+          ],
+          "outputs": [
+            {
+              "resource": "ébauche issue de M01",
+              "quantity": 4,
+              "unit": "kg",
+              "ownerConstraint": "Client, produit intermédiaire local ; ID dérivé de M01."
+            },
+            {
+              "resource": "rebuts issus de M01",
+              "quantity": 2,
+              "unit": "kg",
+              "ownerConstraint": "Client en cours de travail ; cession finale à l’artisan prévue au devis."
+            },
+            {
+              "resource": "clanMarks existantes",
+              "quantity": 4,
+              "unit": "marque de clan",
+              "ownerConstraint": "Crédit à l’artisan depuis le débit exact du client."
+            }
+          ],
+          "transitions": [
+            {
+              "to": "C01-fit",
+              "condition": "Mise en forme confirmée ; B01 et sa seconde part de fonds restent disponibles.",
+              "terminalOutcome": null,
+              "effects": [
+                "Le métal brut M01 est consommé ; les nouveaux lots le remplacent."
+              ]
+            },
+            {
+              "to": null,
+              "condition": "Le client clôt la commande après mise en forme.",
+              "terminalOutcome": "closed-with-intermediate",
+              "effects": [
+                "Rendre l’ébauche de 4 kg et les rebuts de 2 kg selon leurs droits ; B01 reste inchangé.",
+                "Libérer seulement les 4 marques non consommées et les moyens réservés ; les 4 marques de travail acquis ne sont pas remboursées."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "C01-fit",
+          "action": "Remplacer l’insert de B01 et régler le montage ; aucun autre dommage n’est réparé.",
+          "inputs": [
+            {
+              "resource": "ébauche issue de M01",
+              "quantity": 4,
+              "unit": "kg",
+              "ownerConstraint": "Produit confirmé de M01, réservé à B01."
+            },
+            {
+              "resource": "berceau original B01",
+              "quantity": 1,
+              "unit": "objet",
+              "ownerConstraint": "Même B01 contenant encore son insert usé de 4 kg."
+            },
+            {
+              "resource": "clanMarks existantes",
+              "quantity": 4,
+              "unit": "marque de clan",
+              "ownerConstraint": "Seconde part réservée du client."
+            }
+          ],
+          "outputs": [
+            {
+              "resource": "berceau original B01",
+              "quantity": 1,
+              "unit": "objet",
+              "ownerConstraint": "Même ID et propriétaire ; insert neuf de 4 kg incorporé, ancien retiré ; autres états inchangés."
+            },
+            {
+              "resource": "insert usé retiré de B01",
+              "quantity": 4,
+              "unit": "kg",
+              "ownerConstraint": "Client, ancien composant réellement extrait de B01, pas rendement supplémentaire de M01."
+            },
+            {
+              "resource": "clanMarks existantes",
+              "quantity": 4,
+              "unit": "marque de clan",
+              "ownerConstraint": "Crédit à l’artisan, solde de prestation ; total réglé 8."
+            }
+          ],
+          "transitions": [
+            {
+              "to": "C01-control",
+              "condition": "Montage et changement de matière enregistrés.",
+              "terminalOutcome": null,
+              "effects": [
+                "L’ébauche n’existe plus comme lot libre ; elle est incorporée à B01."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "C01-control",
+          "action": "Vérifier l’ajustement au poste et l’autorisation de charge.",
+          "inputs": [
+            {
+              "resource": "berceau original B01",
+              "quantity": 1,
+              "unit": "objet",
+              "ownerConstraint": "Même B01 restauré dans la portée du contrat."
+            }
+          ],
+          "outputs": [
+            {
+              "resource": "berceau original B01",
+              "quantity": 1,
+              "unit": "objet",
+              "ownerConstraint": "Même B01, contrôle accepté ; capacité fonctionnelle décidée par le propriétaire de l’objet."
+            }
+          ],
+          "transitions": [
+            {
+              "to": "C01-deliver",
+              "condition": "Contrôle réussi et destinataire habilité joignable.",
+              "terminalOutcome": null,
+              "effects": [
+                "Autoriser le retrait, sans réparer automatiquement un véhicule ou un navire."
+              ]
+            },
+            {
+              "to": null,
+              "condition": "Contrôle refusé ; la commande est close avec défaut déclaré.",
+              "terminalOutcome": "closed-with-declared-defect",
+              "effects": [
+                "Conserver B01 dans son état matériel et ses sous-lots ; aucun retour au métal brut.",
+                "Nouvelle correction seulement sur devis explicite, sans second paiement des étapes déjà réglées."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "C01-deliver",
+          "action": "Remettre le berceau et répartir les résidus selon le devis.",
+          "inputs": [
+            {
+              "resource": "berceau original B01",
+              "quantity": 1,
+              "unit": "objet",
+              "ownerConstraint": "Client, sous garde du poste."
+            },
+            {
+              "resource": "insert usé retiré de B01",
+              "quantity": 4,
+              "unit": "kg",
+              "ownerConstraint": "Client, au poste."
+            },
+            {
+              "resource": "rebuts issus de M01",
+              "quantity": 2,
+              "unit": "kg",
+              "ownerConstraint": "Lot de 2 kg effectivement conservé au poste."
+            }
+          ],
+          "outputs": [
+            {
+              "resource": "berceau original B01",
+              "quantity": 1,
+              "unit": "objet",
+              "ownerConstraint": "Client, reçu dans son conteneur admissible."
+            },
+            {
+              "resource": "insert usé retiré de B01",
+              "quantity": 4,
+              "unit": "kg",
+              "ownerConstraint": "Client, reçu ou laissé en dépôt explicitement accepté."
+            },
+            {
+              "resource": "rebuts issus de M01",
+              "quantity": 2,
+              "unit": "kg",
+              "ownerConstraint": "Artisan, cession de ces 2 kg prévue au devis, à un emplacement réel."
+            }
+          ],
+          "transitions": [
+            {
+              "to": null,
+              "condition": "Les remises autorisées ont leurs effets et reçus confirmés.",
+              "terminalOutcome": "delivered-and-settled",
+              "effects": [
+                "Clôturer la source après accusé ; libérer l’établi et les capacités devenues inutiles.",
+                "Aucun trophée, rang ou second berceau créé."
+              ]
+            }
+          ]
+        }
+      ],
+      "conservationRules": [
+        "M01 : 6 kg = 4 kg incorporés à B01 + 2 kg de rebuts.",
+        "B01 : l’insert ancien de 4 kg sort une fois ; l’insert neuf de 4 kg le remplace. L’ancien insert ne provient pas des 6 kg de M01.",
+        "Client -8 marques au total, artisan +8 ; quatre après chaque prestation réellement confirmée. Une réserve libérée n’est pas un remboursement de dépense.",
+        "Les inspections et changements de contenant ne créent ni objet, ni matière, ni revenu."
+      ],
+      "failurePolicy": "Une interruption conserve la dernière étape confirmée et les réservations. Réconcilier toute écriture incertaine avant un nouvel essai du même identifiant ; ne pas rejouer une consommation déjà confirmée. Un retrait explicite règle le travail acquis et libère seulement les engagements non consommés. Un retour matériel exige un parcours et une réception. Aucun événement dépend du temps civil.",
+      "settlementRules": [
+        "Les étapes acquises ne sont pas facturées une seconde fois après pause ou recharge.",
+        "Avant la mise en forme : zéro marque acquise à l’artisan ; après mise en forme seule : quatre ; après montage : huit.",
+        "Les règles de réparation V146 et le brassard déclaré de #279 restent des propriétaires/recettes distincts ; aucun gain sur ces équipements depuis B01."
+      ]
+    },
+    {
+      "id": "SYS09-CHAIN-02",
+      "title": "Les charges avant le retour",
+      "provenance": "original-game-design",
+      "sourceBindings": [
+        {
+          "path": "app/game/systems/clanWarMedicalV92.ts",
+          "symbol": "applyWarMedicalV92",
+          "limitation": "Consommables, opérateur et patient d’exercice ; aucune équivalence des cartouches proposées avec le RAV, une charge Medicomp ou un traitement de campagne."
+        },
+        {
+          "path": "app/game/systems/harvestInventoryV112.ts",
+          "symbol": "fieldLoadV112",
+          "limitation": "Masse et volume des prélèvements existants ; ne fournit pas un sac médical générique."
+        },
+        {
+          "path": "app/game/save.ts",
+          "symbol": "writeSaveWithStatus",
+          "limitation": "Écriture locale confirmée ; protocole de transfert et nouvelle définition de produit encore à implémenter."
+        }
+      ],
+      "entryConditions": [
+        "Les inputs/outputs décrivent le flux de l'action réussie, pas une récompense à chaque affichage. Inspection et réservation conservent les mêmes IDs. Une transition de refus avant l'action ne produit aucun output nominal. Les ressources absentes d'une étape restent inchangées à leur dernier lieu confirmé.",
+        "Jeu fictionnel uniquement : aucun produit médical réel, dose clinique ou procédure thérapeutique. S02 est un précurseur abstrait original, non une espèce ou une matière canonique.",
+        "Commande bornée à 2 kg de S02 et six enveloppes de 0,1 kg ; quatre cartouches produites au maximum, sans supplément par qualité.",
+        "Ordre de service financé et autorisé, même opérateur et poste disponibles ; aucune paie, charge ou personne créée par la commande.",
+        "Le propriétaire de soins accepte ce type précis de composant ; admission ne signifie pas utilisation. Quatre logements de destination et 2 kg d’emport sont réservés, selon volume validé du contenant."
+      ],
+      "initialStageId": "C02-authorize",
+      "stages": [
+        {
+          "id": "C02-authorize",
+          "action": "Vérifier la commande et la compatibilité des composants fictionnels.",
+          "inputs": [
+            {
+              "resource": "précurseur fictionnel du lot S02",
+              "quantity": 2,
+              "unit": "kg",
+              "ownerConstraint": "Lot disponible et autorisé."
+            },
+            {
+              "resource": "enveloppe de cartouche E02",
+              "quantity": 6,
+              "unit": "objet de 0,1 kg",
+              "ownerConstraint": "Six objets existants, distincts et vides."
+            }
+          ],
+          "outputs": [
+            {
+              "resource": "précurseur fictionnel du lot S02",
+              "quantity": 2,
+              "unit": "kg",
+              "ownerConstraint": "Même lot, aucune consommation."
+            },
+            {
+              "resource": "enveloppe de cartouche E02",
+              "quantity": 6,
+              "unit": "objet de 0,1 kg",
+              "ownerConstraint": "Même enveloppes, état contrôlé."
+            }
+          ],
+          "transitions": [
+            {
+              "to": "C02-reserve",
+              "condition": "Type accepté par le destinataire et droit de fabrication confirmé.",
+              "terminalOutcome": null,
+              "effects": [
+                "N’accorder aucune charge de soin ni guérison."
+              ]
+            },
+            {
+              "to": null,
+              "condition": "Type inconnu, lot indisponible ou autorisation absente.",
+              "terminalOutcome": "declined-unchanged",
+              "effects": [
+                "Refuser sans transformation ni dépense."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "C02-reserve",
+          "action": "Réserver matières, opérateur, poste et réception.",
+          "inputs": [
+            {
+              "resource": "précurseur fictionnel du lot S02",
+              "quantity": 2,
+              "unit": "kg",
+              "ownerConstraint": "Lot libre pour cette commande."
+            },
+            {
+              "resource": "enveloppe de cartouche E02",
+              "quantity": 6,
+              "unit": "objet de 0,1 kg",
+              "ownerConstraint": "Six enveloppes libres."
+            }
+          ],
+          "outputs": [
+            {
+              "resource": "précurseur fictionnel du lot S02",
+              "quantity": 2,
+              "unit": "kg",
+              "ownerConstraint": "Même lot réservé."
+            },
+            {
+              "resource": "enveloppe de cartouche E02",
+              "quantity": 6,
+              "unit": "objet de 0,1 kg",
+              "ownerConstraint": "Même objets réservés, pas de consommation."
+            }
+          ],
+          "transitions": [
+            {
+              "to": "C02-condition",
+              "condition": "Opérateur apte au poste, contenant et capacité toujours admissibles.",
+              "terminalOutcome": null,
+              "effects": [
+                "Engager la préparation autorisée."
+              ]
+            },
+            {
+              "to": null,
+              "condition": "Annulation avant conditionnement.",
+              "terminalOutcome": "cancelled-before-consumption",
+              "effects": [
+                "Libérer les intrants intacts et les moyens ; aucun produit ajouté."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "C02-condition",
+          "action": "Conditionner le lot selon le rendement fictionnel annoncé.",
+          "inputs": [
+            {
+              "resource": "précurseur fictionnel du lot S02",
+              "quantity": 2,
+              "unit": "kg",
+              "ownerConstraint": "S02 présent et réservé."
+            },
+            {
+              "resource": "enveloppe de cartouche E02",
+              "quantity": 6,
+              "unit": "objet de 0,1 kg",
+              "ownerConstraint": "E02 présents et réservés."
+            }
+          ],
+          "outputs": [
+            {
+              "resource": "cartouche fictionnelle K02 scellée",
+              "quantity": 4,
+              "unit": "objet de 0,5 kg",
+              "ownerConstraint": "Quatre des six enveloppes, remplies chacune avec 0,4 kg de S02 ; IDs conservés par enveloppe."
+            },
+            {
+              "resource": "enveloppe de cartouche E02",
+              "quantity": 2,
+              "unit": "objet de 0,1 kg",
+              "ownerConstraint": "Deux enveloppes inchangées, restituables."
+            },
+            {
+              "resource": "résidu isolé de S02",
+              "quantity": 0.4,
+              "unit": "kg",
+              "ownerConstraint": "0,4 kg déclassé, isolé au poste ; non utilisable comme soin."
+            }
+          ],
+          "transitions": [
+            {
+              "to": "C02-control",
+              "condition": "Transformation et bilan enregistrés ensemble.",
+              "terminalOutcome": null,
+              "effects": [
+                "S02 n’est plus disponible comme lot brut ; quatre cartouches seulement."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "C02-control",
+          "action": "Contrôler l’intégrité du produit proposé.",
+          "inputs": [
+            {
+              "resource": "cartouche fictionnelle K02 scellée",
+              "quantity": 4,
+              "unit": "objet de 0,5 kg",
+              "ownerConstraint": "Même lot transformé, encore non admis au soin."
+            }
+          ],
+          "outputs": [
+            {
+              "resource": "cartouche fictionnelle K02 scellée",
+              "quantity": 4,
+              "unit": "objet de 0,5 kg",
+              "ownerConstraint": "Même IDs, contrôle accepté ; aucun effet sur un patient."
+            }
+          ],
+          "transitions": [
+            {
+              "to": "C02-deliver-first",
+              "condition": "Contrôle accepté et parcours de réception ouvert.",
+              "terminalOutcome": null,
+              "effects": [
+                "Conserver masse de 2 kg pour les quatre cartouches."
+              ]
+            },
+            {
+              "to": null,
+              "condition": "Contrôle refusé pour rupture ou défaut constaté.",
+              "terminalOutcome": "quarantined-no-care-credit",
+              "effects": [
+                "Garder les quatre mêmes cartouches en quarantaine ; pas de cartouches de remplacement gratuites.",
+                "Les deux enveloppes vides et 0,4 kg de résidu restent à leur lieu ; aucun remboursement du précurseur."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "C02-deliver-first",
+          "action": "Livrer la première moitié au poste réellement rejoint.",
+          "inputs": [
+            {
+              "resource": "cartouche fictionnelle K02 scellée",
+              "quantity": 4,
+              "unit": "objet de 0,5 kg",
+              "ownerConstraint": "Quatre cartouches dans le conteneur du porteur."
+            }
+          ],
+          "outputs": [
+            {
+              "resource": "cartouche fictionnelle K02 scellée",
+              "quantity": 2,
+              "unit": "objet de 0,5 kg",
+              "ownerConstraint": "Deux reçues dans le stock du poste, effet et reçu locaux confirmés."
+            },
+            {
+              "resource": "cartouche fictionnelle K02 scellée",
+              "quantity": 2,
+              "unit": "objet de 0,5 kg",
+              "ownerConstraint": "Deux encore chez le porteur, non créditées au poste."
+            }
+          ],
+          "transitions": [
+            {
+              "to": "C02-deliver-rest",
+              "condition": "Première réception confirmée ; poursuivre vers la seconde remise.",
+              "terminalOutcome": null,
+              "effects": [
+                "Clôturer seulement les deux unités reçues à la source."
+              ]
+            },
+            {
+              "to": null,
+              "condition": "Retrait après la première réception.",
+              "terminalOutcome": "partially-delivered-two",
+              "effects": [
+                "Régler deux cartouches ; conserver les deux restantes avec leur propriétaire et lieu.",
+                "Libérer la capacité non utilisée après rapprochement ; aucune demi-guérison ou conversion forfaitaire."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "C02-deliver-rest",
+          "action": "Présenter le reliquat sans rejouer la première livraison.",
+          "inputs": [
+            {
+              "resource": "cartouche fictionnelle K02 scellée",
+              "quantity": 2,
+              "unit": "objet de 0,5 kg",
+              "ownerConstraint": "Reliquat encore réellement porté et intègre."
+            }
+          ],
+          "outputs": [
+            {
+              "resource": "cartouche fictionnelle K02 scellée",
+              "quantity": 2,
+              "unit": "objet de 0,5 kg",
+              "ownerConstraint": "Stock du poste, seconde réception distincte ; total reçu quatre au maximum."
+            }
+          ],
+          "transitions": [
+            {
+              "to": null,
+              "condition": "Seconde réception validée ; toutes les unités sont rapprochées.",
+              "terminalOutcome": "delivered-four",
+              "effects": [
+                "Clôturer le reliquat à la source et la commande ; conserver les deux enveloppes vides et le résidu à leurs lieux.",
+                "Seul le propriétaire des soins peut ensuite décider une consommation."
+              ]
+            },
+            {
+              "to": null,
+              "condition": "Le poste refuse le reliquat avant cette action.",
+              "terminalOutcome": "partially-delivered-two",
+              "effects": [
+                "Aucun output de cette étape : deux cartouches restent portées ; le poste garde seulement les deux déjà reçues."
+              ]
+            }
+          ]
+        }
+      ],
+      "conservationRules": [
+        "Masse initiale : 2 kg + 6 × 0,1 kg = 2,6 kg. Masse finale : 4 × 0,5 kg + 2 × 0,1 kg + 0,4 kg = 2,6 kg.",
+        "Six enveloppes initiales deviennent quatre remplies et deux vides ; aucune nouvelle enveloppe créée.",
+        "Les cartouches reçues et celles portées sont exclusives ; leur somme reste quatre hors perte physique explicitement enregistrée.",
+        "Aucune conversion automatique vers le dosage V92, les charges Medicomp ou la santé des compagnons."
+      ],
+      "failurePolicy": "Une interruption conserve la dernière étape confirmée et les réservations. Réconcilier toute écriture incertaine avant un nouvel essai du même identifiant ; ne pas rejouer une consommation déjà confirmée. Un retrait explicite règle le travail acquis et libère seulement les engagements non consommés. Un retour matériel exige un parcours et une réception. Aucun événement dépend du temps civil.",
+      "settlementRules": [
+        "Un ordre de service déjà financé ne crée pas une seconde prime de fabrication.",
+        "Deux reçues autorisent seulement deux entrées de stock ; la clôture partielle n’ajoute pas le reliquat.",
+        "L’isolement d’un défaut et la dégradation éventuelle utilisent une cause et un intervalle logique reconnu, jamais le temps hors ligne."
+      ]
+    },
+    {
+      "id": "SYS09-CHAIN-03",
+      "title": "L'objet rendu à son nom",
+      "provenance": "original-game-design",
+      "sourceBindings": [
+        {
+          "path": "app/game/systems/trophyUsagesV147.ts",
+          "symbol": "applyTrophyUsageV147",
+          "limitation": "Le vrai échange retire un original et conserve sa provenance ; une balise confiée n’est pas automatiquement un TrophyRecord."
+        },
+        {
+          "path": "app/game/systems/pathObjectsV158.ts",
+          "symbol": "applyPathMissionActionV158",
+          "limitation": "Objets et étapes de parcours existants ; aucun mandat de récupération nouveau n’est accordé par ce catalogue."
+        },
+        {
+          "path": "app/game/save.ts",
+          "symbol": "applyMissionResult",
+          "limitation": "Règlement de mission existant ; ne pas le rappeler pour une restitution déjà réglée ou un épilogue."
+        }
+      ],
+      "entryConditions": [
+        "Les inputs/outputs décrivent le flux de l'action réussie, pas une récompense à chaque affichage. Inspection et réservation conservent les mêmes IDs. Une transition de refus avant l'action ne produit aucun output nominal. Les ressources absentes d'une étape restent inchangées à leur dernier lieu confirmé.",
+        "O03 est un objet original de scénario de 5 kg, récupérable sous mandat de garde ; la propriété demeure au bénéficiaire, pas au porteur.",
+        "Une seule balise et 0,2 kg de lien constituent cette commande. La matière du lien n’est pas un pigment, un trophée ou une unité CL7/CL15 par défaut.",
+        "Le bénéficiaire dispose réellement des douze marques promises, réservables dans son budget ; le paiement futur ne se crée pas en relisant la mission.",
+        "Le mandat précise dépositaire, destinataire, délégation admise et portée de restauration. Artisan et conteneur adaptés sont disponibles."
+      ],
+      "initialStageId": "C03-recover",
+      "stages": [
+        {
+          "id": "C03-recover",
+          "action": "Extraire physiquement l’objet et conserver la garde autorisée.",
+          "inputs": [
+            {
+              "resource": "balise gravée originale O03",
+              "quantity": 1,
+              "unit": "objet",
+              "ownerConstraint": "Sur le lieu du mandat, 5 kg ; propriétaire connu ou à qualifier."
+            }
+          ],
+          "outputs": [
+            {
+              "resource": "balise gravée originale O03",
+              "quantity": 1,
+              "unit": "objet",
+              "ownerConstraint": "Même ID dans un contenant du porteur ; garde seulement, masse 5 kg."
+            }
+          ],
+          "transitions": [
+            {
+              "to": "C03-provenance",
+              "condition": "Franchissement et prise en garde confirmés.",
+              "terminalOutcome": null,
+              "effects": [
+                "Conserver lieu et source ; aucun droit de vente ou trophée ajouté."
+              ]
+            },
+            {
+              "to": null,
+              "condition": "Extraction impossible ou refus du mandat.",
+              "terminalOutcome": "not-recovered",
+              "effects": [
+                "Objet laissé à son lieu réel ; aucun produit ni paiement."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "C03-provenance",
+          "action": "Qualifier le bénéficiaire et réserver la contrepartie de restitution.",
+          "inputs": [
+            {
+              "resource": "balise gravée originale O03",
+              "quantity": 1,
+              "unit": "objet",
+              "ownerConstraint": "Sous garde, sans droit de vente."
+            },
+            {
+              "resource": "clanMarks existantes",
+              "quantity": 12,
+              "unit": "marque de clan",
+              "ownerConstraint": "Budget existant du bénéficiaire, encore libre."
+            }
+          ],
+          "outputs": [
+            {
+              "resource": "balise gravée originale O03",
+              "quantity": 1,
+              "unit": "objet",
+              "ownerConstraint": "Même objet, même propriété."
+            },
+            {
+              "resource": "clanMarks existantes",
+              "quantity": 12,
+              "unit": "marque de clan",
+              "ownerConstraint": "Bénéficiaire, somme réservée à cette restitution, non créditée au joueur."
+            }
+          ],
+          "transitions": [
+            {
+              "to": "C03-authorize",
+              "condition": "Identité et mandat recevables, contrepartie confirmée.",
+              "terminalOutcome": null,
+              "effects": [
+                "Conserver les limites de preuve et l’identité de la mission."
+              ]
+            },
+            {
+              "to": null,
+              "condition": "Destinataire ou droits non établis.",
+              "terminalOutcome": "held-pending-title",
+              "effects": [
+                "Déposer l’objet sous garde si un lieu autorisé existe ; ne pas le vendre.",
+                "Aucune réservation de récompense confirmée sans bénéficiaire habilité."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "C03-authorize",
+          "action": "Obtenir l’accord de restauration limitée.",
+          "inputs": [
+            {
+              "resource": "balise gravée originale O03",
+              "quantity": 1,
+              "unit": "objet",
+              "ownerConstraint": "Même objet de 5 kg."
+            },
+            {
+              "resource": "lien de scellement L03",
+              "quantity": 0.2,
+              "unit": "kg",
+              "ownerConstraint": "Lot du propriétaire autorisé à cette réparation."
+            }
+          ],
+          "outputs": [
+            {
+              "resource": "balise gravée originale O03",
+              "quantity": 1,
+              "unit": "objet",
+              "ownerConstraint": "Objet réservé à la restauration ; aucune mémoire récupérée par défaut."
+            },
+            {
+              "resource": "lien de scellement L03",
+              "quantity": 0.2,
+              "unit": "kg",
+              "ownerConstraint": "Même 0,2 kg réservé."
+            }
+          ],
+          "transitions": [
+            {
+              "to": "C03-restore",
+              "condition": "Accord actuel, artisan et lieu conformes.",
+              "terminalOutcome": null,
+              "effects": [
+                "Interdire effacement des inscriptions ou utilisation des pièces à une autre fin."
+              ]
+            },
+            {
+              "to": null,
+              "condition": "Retrait avant toute restauration.",
+              "terminalOutcome": "withdrawn-before-restoration",
+              "effects": [
+                "Objet de 5 kg et lien de 0,2 kg intacts ; libérer les engagements non consommés après rapprochement.",
+                "Restitution sans restauration possible uniquement par avenant explicite."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "C03-restore",
+          "action": "Restaurer l’enveloppe selon le rendement annoncé.",
+          "inputs": [
+            {
+              "resource": "balise gravée originale O03",
+              "quantity": 1,
+              "unit": "objet",
+              "ownerConstraint": "Même O03 de 5 kg, sous garde."
+            },
+            {
+              "resource": "lien de scellement L03",
+              "quantity": 0.2,
+              "unit": "kg",
+              "ownerConstraint": "L03 de 0,2 kg réellement présent."
+            }
+          ],
+          "outputs": [
+            {
+              "resource": "balise gravée originale O03",
+              "quantity": 1,
+              "unit": "objet",
+              "ownerConstraint": "Même O03 de 5,1 kg : 0,1 kg incorporé ; défauts hors contrat et mémoire perdue conservés."
+            },
+            {
+              "resource": "résidu de scellement L03",
+              "quantity": 0.1,
+              "unit": "kg",
+              "ownerConstraint": "Au poste dans son contenant, non vendable comme lien neuf."
+            }
+          ],
+          "transitions": [
+            {
+              "to": "C03-present",
+              "condition": "Restauration et bilan confirmés.",
+              "terminalOutcome": null,
+              "effects": [
+                "L03 brut est consommé ; aucun second original ni seconde mémoire."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "C03-present",
+          "action": "Présenter la balise et ses preuves au destinataire autorisé.",
+          "inputs": [
+            {
+              "resource": "balise gravée originale O03",
+              "quantity": 1,
+              "unit": "objet",
+              "ownerConstraint": "Même O03 de 5,1 kg ; garde conservée jusqu’à remise."
+            }
+          ],
+          "outputs": [
+            {
+              "resource": "balise gravée originale O03",
+              "quantity": 1,
+              "unit": "objet",
+              "ownerConstraint": "Même objet, contrôle recevable pour remise."
+            }
+          ],
+          "transitions": [
+            {
+              "to": "C03-return",
+              "condition": "Bénéficiaire ou délégué habilité présent, contenant admissible.",
+              "terminalOutcome": null,
+              "effects": [
+                "La copie de lecture reste une référence ; elle ne reçoit ni propriété ni récompense."
+              ]
+            },
+            {
+              "to": null,
+              "condition": "Destinataire indisponible ou preuve insuffisante.",
+              "terminalOutcome": "held-with-restoration",
+              "effects": [
+                "Conserver la garde, le lieu et la restauration ; récompense non distribuée.",
+                "Libérer ou maintenir sa réservation selon le mandat, sans créer de dette implicite."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "C03-return",
+          "action": "Remettre l’original et régler la gratification réservée.",
+          "inputs": [
+            {
+              "resource": "balise gravée originale O03",
+              "quantity": 1,
+              "unit": "objet",
+              "ownerConstraint": "Sous garde du porteur, original encore présent."
+            },
+            {
+              "resource": "clanMarks existantes",
+              "quantity": 12,
+              "unit": "marque de clan",
+              "ownerConstraint": "Budget du bénéficiaire, réservé sous cet identifiant."
+            }
+          ],
+          "outputs": [
+            {
+              "resource": "balise gravée originale O03",
+              "quantity": 1,
+              "unit": "objet",
+              "ownerConstraint": "Reçu par le propriétaire ou son dépositaire habilité ; porteur ne le possède plus."
+            },
+            {
+              "resource": "clanMarks existantes",
+              "quantity": 12,
+              "unit": "marque de clan",
+              "ownerConstraint": "Crédit au porteur depuis le débit exact du budget, une seule fois."
+            }
+          ],
+          "transitions": [
+            {
+              "to": null,
+              "condition": "Effet et reçu de remise, puis règlement liés au même original et rapprochés.",
+              "terminalOutcome": "returned-once",
+              "effects": [
+                "Clôturer la source après réception ; ne pas rappeler le résultat de chasse pour créer une nouvelle tentative.",
+                "Aucun gain de vente ou trophée ajouté à cette restitution ; résidu de 0,1 kg conservé au poste."
+              ]
+            }
+          ]
+        }
+      ],
+      "conservationRules": [
+        "O03 garde un seul ID : 5 kg + 0,2 kg de lien = 5,1 kg d’objet restauré + 0,1 kg de résidu.",
+        "La garde n’est pas la propriété. Une consultation ou copie du relevé ne double pas l’objet.",
+        "La gratification déplace douze marques d’un budget réellement réservé ; aucun paiement au simple examen ou à la lecture de l’épilogue.",
+        "Un trophée échangé V147 ou une pièce consommée ne peut être repris comme objet de récupération depuis son seul historique."
+      ],
+      "failurePolicy": "Une interruption conserve la dernière étape confirmée et les réservations. Réconcilier toute écriture incertaine avant un nouvel essai du même identifiant ; ne pas rejouer une consommation déjà confirmée. Un retrait explicite règle le travail acquis et libère seulement les engagements non consommés. Un retour matériel exige un parcours et une réception. Aucun événement dépend du temps civil.",
+      "settlementRules": [
+        "La remise au bénéficiaire est la condition de paiement ; une commande partiellement restaurée n’obtient pas une moitié arbitraire de la gratification.",
+        "Restauration et restitution ne jugent pas une infraction : seuls faits et preuves vont à SYS-06.",
+        "Une autorisation ultérieure de vente constituerait un autre contrat sur le même original disponible, jamais une seconde possession parallèle."
+      ]
+    },
+    {
+      "id": "SYS09-CHAIN-04",
+      "title": "Les vivres de la halte",
+      "provenance": "original-game-design",
+      "sourceBindings": [
+        {
+          "path": "app/game/systems/pathObjectsV158.ts",
+          "symbol": "buyMaterialV158",
+          "limitation": "Achat réel au quartier avec réserve personnelle, mais sans stock fini vendeur ; ne pas annoncer ce marché comme déjà fourni."
+        },
+        {
+          "path": "app/game/systems/clanSupplyRouteV109.ts",
+          "symbol": "applySupplyV109",
+          "limitation": "Réservation et étapes physiques de l’exercice RAV ; aucun change vers rations, cellules ou marques."
+        },
+        {
+          "path": "app/game/systems/trophyUsagesV147.ts",
+          "symbol": "applyTrophyUsageV147",
+          "limitation": "Échange d’un original déjà possible, sans réserve marchande finie ; réutiliser son invariant d’unicité sans importer un trophée virtuel."
+        },
+        {
+          "path": "app/game/save.ts",
+          "symbol": "writeSaveWithStatus",
+          "limitation": "Une écriture peut confirmer un propriétaire ; tout règlement entre propriétaires exige son protocole explicite de reprise."
+        }
+      ],
+      "entryConditions": [
+        "Les inputs/outputs décrivent le flux de l'action réussie, pas une récompense à chaque affichage. Inspection et réservation conservent les mêmes IDs. Une transition de refus avant l'action ne produit aucun output nominal. Les ressources absentes d'une étape restent inchangées à leur dernier lieu confirmé.",
+        "Six rations R04 distinctes sont déjà possédées par le client ; le marchand possède exactement quatre cellules C04. Ces objets et prix de comparaison sont des propositions originales.",
+        "Troc maximal de cette commande : deux tranches de trois rations contre deux cellules. Références de comparaison locales : ration 4 marques, cellule 6 ; aucune marque n’est débitée par ce troc.",
+        "Marchand réel, habilité et présent ; état/qualité, droits et révisions vérifiés. Une offre disponible n’est pas un stock fantôme.",
+        "Capacité admissible et réservée dans les deux sens : six kg/six litres chez le marchand pour les rations, deux kg/deux litres chez le client pour les cellules, selon contenants et gabarits réels.",
+        "La présence au Clan Ship par secours #278 ne donne pas accès à une soute abandonnée. Seuls lots réellement acheminés sont admissibles.",
+        "Domaine obligatoire de cette tranche : inventaire client, inventaire marchand, contreparties et reçu modifiables dans une seule écriture native du même propriétaire de sauvegarde de campagne. Les propriétaires juridiques peuvent différer ; deux stockages autonomes rendent le troc indisponible, sans débit utilisable ni dépôt conditionnel prétendu existant."
+      ],
+      "initialStageId": "C04-quote",
+      "stages": [
+        {
+          "id": "C04-quote",
+          "action": "Comparer les offres du marché fini et établir le devis courant.",
+          "inputs": [
+            {
+              "resource": "ration scellée R04",
+              "quantity": 6,
+              "unit": "objet de 1 kg / 1 L",
+              "ownerConstraint": "Client, lots libres et présents ou transportables selon accord."
+            },
+            {
+              "resource": "cellule sèche C04",
+              "quantity": 4,
+              "unit": "objet de 0,5 kg / 0,5 L",
+              "ownerConstraint": "Marchand, quatre cellules libres réellement en stock."
+            }
+          ],
+          "outputs": [
+            {
+              "resource": "ration scellée R04",
+              "quantity": 6,
+              "unit": "objet de 1 kg / 1 L",
+              "ownerConstraint": "Même stock du client, non dépensé."
+            },
+            {
+              "resource": "cellule sèche C04",
+              "quantity": 4,
+              "unit": "objet de 0,5 kg / 0,5 L",
+              "ownerConstraint": "Même stock du marchand, non dépensé."
+            }
+          ],
+          "transitions": [
+            {
+              "to": "C04-reserve",
+              "condition": "Les deux parties acceptent le même devis et ses deux tranches.",
+              "terminalOutcome": null,
+              "effects": [
+                "Mémoriser IDs, états, taux de troc et révisions."
+              ]
+            },
+            {
+              "to": null,
+              "condition": "Devis périmé, marchand indisponible ou refus.",
+              "terminalOutcome": "declined-unchanged",
+              "effects": [
+                "Aucun débit ni crédit ; présenter une proposition nouvelle seulement si un interlocuteur existe."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "C04-reserve",
+          "action": "Réserver les deux lots et les capacités de réception.",
+          "inputs": [
+            {
+              "resource": "ration scellée R04",
+              "quantity": 6,
+              "unit": "objet de 1 kg / 1 L",
+              "ownerConstraint": "Client, libres."
+            },
+            {
+              "resource": "cellule sèche C04",
+              "quantity": 4,
+              "unit": "objet de 0,5 kg / 0,5 L",
+              "ownerConstraint": "Marchand, libres."
+            }
+          ],
+          "outputs": [
+            {
+              "resource": "ration scellée R04",
+              "quantity": 6,
+              "unit": "objet de 1 kg / 1 L",
+              "ownerConstraint": "Client, réservées sous la commande."
+            },
+            {
+              "resource": "cellule sèche C04",
+              "quantity": 4,
+              "unit": "objet de 0,5 kg / 0,5 L",
+              "ownerConstraint": "Marchand, réservées sous la commande."
+            }
+          ],
+          "transitions": [
+            {
+              "to": "C04-meet",
+              "condition": "Les deux réservations et contenants sont confirmés.",
+              "terminalOutcome": null,
+              "effects": [
+                "Autres clients ne peuvent prendre ces quatre cellules."
+              ]
+            },
+            {
+              "to": null,
+              "condition": "Annulation avant rassemblement.",
+              "terminalOutcome": "cancelled-unexchanged",
+              "effects": [
+                "Libérer les mêmes réservations sans créditer de marchandises nouvelles."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "C04-meet",
+          "action": "Acheminer les marchandises à la table de remise réelle.",
+          "inputs": [
+            {
+              "resource": "ration scellée R04",
+              "quantity": 6,
+              "unit": "objet de 1 kg / 1 L",
+              "ownerConstraint": "Client, dans le contenant réellement transporté."
+            },
+            {
+              "resource": "cellule sèche C04",
+              "quantity": 4,
+              "unit": "objet de 0,5 kg / 0,5 L",
+              "ownerConstraint": "Marchand, dans son stock local réservé."
+            }
+          ],
+          "outputs": [
+            {
+              "resource": "ration scellée R04",
+              "quantity": 6,
+              "unit": "objet de 1 kg / 1 L",
+              "ownerConstraint": "Client, sous garde à la table ; aucun transfert économique anticipé."
+            },
+            {
+              "resource": "cellule sèche C04",
+              "quantity": 4,
+              "unit": "objet de 0,5 kg / 0,5 L",
+              "ownerConstraint": "Marchand, sous garde à la table ; aucun transfert économique anticipé."
+            }
+          ],
+          "transitions": [
+            {
+              "to": "C04-first",
+              "condition": "Première tranche admissible, qualité et présence revérifiées.",
+              "terminalOutcome": null,
+              "effects": [
+                "Autoriser la seule première tranche, sous identifiant distinct."
+              ]
+            },
+            {
+              "to": null,
+              "condition": "Retrait avant toute remise.",
+              "terminalOutcome": "withdrawn-unexchanged",
+              "effects": [
+                "Retour matériel des lots selon leur lieu ; aucun troc crédité."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "C04-first",
+          "action": "Échanger la première tranche dans une unique écriture native des deux inventaires et de son reçu ; domaine différent refusé.",
+          "inputs": [
+            {
+              "resource": "ration scellée R04",
+              "quantity": 3,
+              "unit": "objet de 1 kg / 1 L",
+              "ownerConstraint": "Client, R04-1 à R04-3 réservées."
+            },
+            {
+              "resource": "cellule sèche C04",
+              "quantity": 2,
+              "unit": "objet de 0,5 kg / 0,5 L",
+              "ownerConstraint": "Marchand, C04-1 et C04-2 réservées."
+            }
+          ],
+          "outputs": [
+            {
+              "resource": "ration scellée R04",
+              "quantity": 3,
+              "unit": "objet de 1 kg / 1 L",
+              "ownerConstraint": "Marchand, reçues avec changement de droits confirmé."
+            },
+            {
+              "resource": "cellule sèche C04",
+              "quantity": 2,
+              "unit": "objet de 0,5 kg / 0,5 L",
+              "ownerConstraint": "Client, reçues avec changement de droits confirmé."
+            }
+          ],
+          "transitions": [
+            {
+              "to": "C04-second",
+              "condition": "Les deux côtés de la première tranche sont rapprochés et la suite reste souhaitée.",
+              "terminalOutcome": null,
+              "effects": [
+                "Clôturer ces sources après réception ; conserver les trois rations et deux cellules restantes dans leurs stocks d’origine."
+              ]
+            },
+            {
+              "to": "C04-close",
+              "condition": "Les deux côtés sont rapprochés mais les parties arrêtent le reste.",
+              "terminalOutcome": null,
+              "effects": [
+                "Conserver la première tranche ; libérer seulement les stocks non échangés."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "C04-second",
+          "action": "Échanger la seconde tranche dans la même autorité native, après revalidation des deux inventaires ; état périmé refuse les deux sens.",
+          "inputs": [
+            {
+              "resource": "ration scellée R04",
+              "quantity": 3,
+              "unit": "objet de 1 kg / 1 L",
+              "ownerConstraint": "Client, R04-4 à R04-6 encore disponibles sous réservation."
+            },
+            {
+              "resource": "cellule sèche C04",
+              "quantity": 2,
+              "unit": "objet de 0,5 kg / 0,5 L",
+              "ownerConstraint": "Marchand, C04-3 et C04-4 encore disponibles sous réservation."
+            }
+          ],
+          "outputs": [
+            {
+              "resource": "ration scellée R04",
+              "quantity": 3,
+              "unit": "objet de 1 kg / 1 L",
+              "ownerConstraint": "Marchand, secondes unités reçues ; total six au maximum."
+            },
+            {
+              "resource": "cellule sèche C04",
+              "quantity": 2,
+              "unit": "objet de 0,5 kg / 0,5 L",
+              "ownerConstraint": "Client, secondes unités reçues ; total quatre au maximum."
+            }
+          ],
+          "transitions": [
+            {
+              "to": "C04-close",
+              "condition": "Seconde tranche confirmée des deux côtés.",
+              "terminalOutcome": null,
+              "effects": [
+                "Clôturer uniquement son identifiant ; aucun effet répété sur la première."
+              ]
+            },
+            {
+              "to": "C04-close",
+              "condition": "Refus avant seconde action pour défaut, capacité ou avenant non accepté.",
+              "terminalOutcome": null,
+              "effects": [
+                "Aucun output de cette étape ; trois rations restent au client et deux cellules au marchand.",
+                "Libérer le reliquat après rapprochement ; première tranche conservée."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "C04-close",
+          "action": "Rapprocher le bilan et fermer la commande sans nouvelle ressource.",
+          "inputs": [],
+          "outputs": [],
+          "transitions": [
+            {
+              "to": null,
+              "condition": "Une ou deux tranches entièrement confirmées ; aucun reçu incertain restant.",
+              "terminalOutcome": "settled-at-actual-delivery",
+              "effects": [
+                "Si une tranche : client a cédé trois rations et reçu deux cellules ; marchand a le bilan inverse.",
+                "Si deux tranches : client a cédé six rations et reçu quatre cellules ; marchand a le bilan inverse.",
+                "Aucune prime, réparation, monnaie, nouvelle marchandise ou réinitialisation de stock."
+              ]
+            }
+          ]
+        }
+      ],
+      "conservationRules": [
+        "Toutes les rations et cellules gardent leurs IDs ; aucune transformation matière dans ce troc.",
+        "Une tranche déplace exactement trois rations et deux cellules, jamais le montant total deux fois.",
+        "Quatre cellules disponibles au départ : reçues par le client + restantes chez le marchand + pertes physiques confirmées = quatre.",
+        "Pas de réapprovisionnement à l’ouverture du menu, au rechargement ou à une hausse de prix.",
+        "Le bénéfice d’un transport vers un autre marché demeure permis ; seule la même tranche déjà réglée est non rejouable."
+      ],
+      "failurePolicy": "Une interruption conserve la dernière étape confirmée et les réservations. Chaque tranche écrit les deux sens et son reçu ensemble dans le même propriétaire natif. Un refus ou état périmé de l’un des côtés refuse toute la tranche. Une relecture incertaine suspend la suite jusqu’au rapprochement du même engagement, sans réessai créant une nouvelle transaction. Un retrait règle les tranches déjà reçues et libère seulement le reliquat. Aucun effet utilisable unilatéral ni remboursement recréant une contrepartie ; aucun temps civil.",
+      "settlementRules": [
+        "Les deux inventaires, débits/crédits et reçu de tranche partagent obligatoirement une seule écriture native de campagne. Si leurs propriétaires de sauvegarde sont différents, le troc reste indisponible ; aucun coordinateur inter-stockages ou dépôt conditionnel n’est déclaré implémenté par R3.",
+        "L’encaisse de 40 marques du marché test ne sert pas au troc décrit et n’est pas multipliée par lui ; toute vente alternative doit disposer de son propre devis et budget.",
+        "Un événement d’approvisionnement confirmé peut modifier les offres futures ; les tranches reçues ne sont pas recalculées rétroactivement."
+      ]
+    }
+  ]
+}
