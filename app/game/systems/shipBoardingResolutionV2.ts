@@ -130,6 +130,9 @@ export interface BoardingEscapeStateV2 {
   hatchSeconds: number;
   hatchRequiredSeconds: number;
   hatchSealed: boolean;
+  /** V13 native instance: projected centre of the original insertion hatch.
+   * Legacy returns keep their historical route-end contract when absent. */
+  hatchAtV13?: number;
   /** Physical ship separation after cycling the hatch. The explosion timer
    * stays live until the hunter ship is safely clear of the target hull. */
   shipSeparation: number;
@@ -593,6 +596,7 @@ export function stepBoardingEscapeV2(
     }
   }
   let returnBodyV7 = state.returnBodyV7;
+  let returnTraceV13: import("./platformCollision").PlatformMotionTraceV13 | undefined;
   if (state.returnWorldV7 && returnBodyV7) {
     const physical = stepBoardingReturnMotionV7(returnBodyV7, state.returnWorldV7, {
       desiredProgress: progress, dt, jump: !!input.jump,
@@ -600,6 +604,7 @@ export function stepBoardingEscapeV2(
     });
     progress = physical.progress;
     returnBodyV7 = physical.body;
+    returnTraceV13 = physical.trace;
     if (physical.hitWall && Math.abs(progress - state.progress) < 1)
       event = "Obstacle du vrai pont : saute ou emprunte l'échelle de l'aller.";
   }
@@ -731,6 +736,7 @@ export function stepBoardingEscapeV2(
     const received = boardingReturnHazardDamageV7(
       state.returnWorldV7, state.returnBodyV7, returnBodyV7,
       (state.nativeElapsedV5 ?? 0), dt, returnDamageRemainderV7,
+      returnTraceV13,
     );
     returnDamageRemainderV7 = received.residual;
     integrity = Math.max(0, integrity - received.damage);
@@ -834,13 +840,18 @@ export function cancelBoardingSabotageV3(state: BoardingEscapeStateV2): Boarding
  * reversed route. A status flag alone must not mint a ship or an escape. */
 export function boardingEscapeDockedV2(state: BoardingEscapeStateV2): boolean {
   const end = state.route.at(-1);
+  const atHatch = state.hatchAtV13 === undefined ? state.progress >= state.distance :
+    Number.isFinite(state.hatchAtV13) && state.hatchAtV13 >= 0 && state.hatchAtV13 <= state.distance &&
+    Math.abs(state.progress - state.hatchAtV13) <= 95 &&
+    !!state.returnWorldV7 && !!state.returnBodyV7 && state.returnBodyV7.grounded &&
+    !state.returnBodyV7.climbing && Math.abs(state.returnBodyV7.y + state.returnBodyV7.height - state.returnWorldV7.floorY) <= 3;
   return state.status === "docked" && Number.isFinite(state.distance) && state.distance > 0 &&
-    Number.isFinite(state.progress) && state.progress >= state.distance &&
+    Number.isFinite(state.progress) && atHatch &&
     Number.isFinite(state.integrity) && state.integrity > 0 &&
     Number.isFinite(state.secondsLeft) && state.secondsLeft >= 0 &&
     state.route[0]?.from === 0 && end?.to === state.distance &&
     state.hazards.every(hazard => state.cleared.includes(hazard.id)) &&
-    state.contacts.every(hostile => hostile.status !== "active") &&
+    (state.hatchAtV13 !== undefined || state.contacts.every(hostile => hostile.status !== "active")) &&
     (!state.crewV6 || state.crewV6.every(member =>
       member.status === "embarked" || member.status === "left-behind")) &&
     (!state.captivesV10 || state.captivesV10.every(a=>
@@ -929,7 +940,10 @@ export function resolveBoardingDepartureV2(
     shipFate: returnedToAirlock || escape.secondsLeft <= 0 ? "destroyed" : "undetermined",
     sabotageMethod: escape.method,
     escapeSeconds: Math.round(escape.secondsTotal - escape.secondsLeft),
-    escapeIntegrity: escape.integrity,
+    // The persistent travel receipt stores a whole percentage; native combat
+    // keeps fractional health until this final boundary. A living return must
+    // remain distinguishable from a loss even below half a percent.
+    escapeIntegrity: Math.max(returnedToAirlock ? 1 : 0, Math.min(100, Math.round(escape.integrity))),
     returnedToAirlock,
     ...resolvedCrewV6(base, escape, returnedToAirlock),
     ...resolvedCaptivesV10(base,escape,returnedToAirlock),

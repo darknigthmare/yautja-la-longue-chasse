@@ -1,6 +1,8 @@
 import { BOARDING_RETURN_CLIMB_SPEED_V7, stepBoardingReturnMotionV7,
   type BoardingReturnBodyV7, type BoardingReturnWorldV7,
 } from "./shipBoardingReturnPhysicsV7";
+import { appendPlatformMotionTraceV13, clampPlatformMotionTraceV13,
+  type PlatformMotionTraceSegmentV13 } from "./platformMotionTraceV13";
 
 const clamp=(value:number,min:number,max:number)=>Math.max(min,Math.min(max,value));
 
@@ -26,6 +28,7 @@ export function stepBoardingFollowerNavigationV12(
   dtRaw:number,
   profile:BoardingFollowerProfileV12,
   atHatch:boolean,
+  trace?:PlatformMotionTraceSegmentV13[],
 ):BoardingReturnBodyV7 {
   const dt=clamp(Number.isFinite(dtRaw)?dtRaw:0,0,.15);
   if(!dt)return body;
@@ -69,22 +72,32 @@ export function stepBoardingFollowerNavigationV12(
     // then restore one-way collisions for the remaining frame. In particular,
     // descending past that plane before detaching would skip the whole deck.
     const climbDt=Math.min(dt,Math.abs(vertical)/climbSpeed);
-    const climbed=stepBoardingReturnMotionV7(body,motionWorld,{
+    const first=stepBoardingReturnMotionV7(body,motionWorld,{
       desiredProgress:desiredCenter,dt:climbDt,jump:false,climbUp,climbDown,
-    }).body;
+    });
+    const climbed=first.body;
+    if(trace)appendPlatformMotionTraceV13(trace,first.trace,0,climbDt/dt);
     const remaining=dt-climbDt;
-    if(remaining<=.00000001)return climbed;
+    if(remaining<=.00000001){
+      if(trace&&remaining>0)trace.push({
+        from:{x:climbed.x,y:climbed.y},to:{x:climbed.x,y:climbed.y},
+        startTime:climbDt/dt,endTime:1,
+      });
+      return climbed;
+    }
     const reachedDeck=Math.abs(climbed.y+climbed.height-hunterFeet)<=.00001;
     const nextCenter=climbed.x+climbed.width/2;
     // Detach without a jump impulse: the body may already be grounded on a
     // solid deck. Its position and velocity still belong to the same solver.
     const departing=reachedDeck?{...climbed,climbing:false}:climbed;
-    return stepBoardingReturnMotionV7(departing,motionWorld,{
+    const last=stepBoardingReturnMotionV7(departing,motionWorld,{
       desiredProgress:nextCenter+clamp(
         (reachedDeck?followTarget:target)-nextCenter,-speed*remaining,speed*remaining),
       dt:remaining,jump:false,
       climbUp:!reachedDeck&&climbUp,climbDown:!reachedDeck&&climbDown,
-    }).body;
+    });
+    if(trace)appendPlatformMotionTraceV13(trace,last.trace,climbDt/dt,remaining/dt);
+    return last.body;
   }
 
   // If a *low, actual* wall blocks the corridor, attempt a real ballistic
@@ -100,9 +113,11 @@ export function stepBoardingFollowerNavigationV12(
   // Release the grip, preserving momentum and support. Using the jump button
   // to release a grounded climber would launch a new, unintended jump.
   const departing=body.climbing?{...body,climbing:false}:body;
-  return stepBoardingReturnMotionV7(departing,motionWorld,{
+  const moved=stepBoardingReturnMotionV7(departing,motionWorld,{
     desiredProgress:desiredCenter,dt,jump,climbUp,climbDown,
-  }).body;
+  });
+  if(trace)appendPlatformMotionTraceV13(trace,moved.trace);
+  return moved.body;
 }
 
 /** Physical blocker on either approach direction; upper-deck guards do not
@@ -112,6 +127,7 @@ export function blockBoardingFollowerByHostilesV12(
   after:BoardingReturnBodyV7,
   world:BoardingReturnWorldV7,
   contacts:readonly {id:string;at:number;status:string;yV9?:number;heightV9?:number}[],
+  trace?:PlatformMotionTraceSegmentV13[],
 ):BoardingReturnBodyV7 {
   const from=before.x+before.width/2,to=after.x+after.width/2;
   if(Math.abs(to-from)<.00001)return after;
@@ -130,6 +146,8 @@ export function blockBoardingFollowerByHostilesV12(
     if(dir<0&&from>=limit&&stop<limit)stop=Math.max(stop,limit);
   }
   if(Math.abs(stop-to)<.00001)return after;
-  return {...after,x:clamp(stop-after.width/2,0,world.width-after.width),
-    velocityX:0};
+  const x=clamp(stop-after.width/2,0,world.width-after.width);
+  if(trace)trace.splice(0,trace.length,...clampPlatformMotionTraceV13(
+    trace,dir>0?{maxX:x}:{minX:x}));
+  return {...after,x,velocityX:0};
 }

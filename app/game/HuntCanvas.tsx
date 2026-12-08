@@ -365,6 +365,14 @@ import {
 import { BOARDING_CAPTIVE_DEFINITIONS_V10, boardingCaptiveWitnessV10,
   freeBoardingCaptiveV10, hurtBoardingCaptiveV12, stepBoardingCaptivesV10, validBoardingCaptivesV10,
   type BoardingCaptiveActorV10 } from "./systems/shipBoardingCaptivesV10";
+import {
+  boardingNativePassengerOnDeckV13, boardingNativePassengerStatusV13, boardingNativePhysicalV13,
+  commandBoardingNativePassengersV13, projectBoardingNativeEscapeV13,
+  type BoardingNativeInputV13, type BoardingNativeReturnRequestV13, type BoardingNativeSessionV13,
+} from "./systems/shipBoardingNativeSessionV13";
+import { boardingNativePressureExposureV13, stepBoardingNativeSystemsV13 } from "./systems/shipBoardingNativeSystemsV13";
+import { validBoardingNativeSessionV13 } from "./systems/shipBoardingNativeResumeV13";
+import type { BoardingEscapeStateV2 } from "./systems/shipBoardingResolutionV2";
 import type {
   DifficultyId,
   ExplorationProgress,
@@ -399,6 +407,15 @@ interface HuntCanvasProps {
   /** V10: specifically authored ORIGINAL people instantiated in THIS mission,
    * not a narrative list retrofitted at the extraction screen. */
   boardingCaptivesV10?: readonly BoardingCaptiveActorV10[];
+  /** V13: retain this same simulation through the decision and physical return. */
+  nativeBoardingV13?: boolean;
+  boardingReturnRequestV13?: BoardingNativeReturnRequestV13;
+  boardingInputV13?: BoardingNativeInputV13;
+  onBoardingDecisionV13?(event: { report: MissionResult; persistence: HuntPersistencePayload }): void;
+  onBoardingStateV13?(session: BoardingNativeSessionV13, paused?: boolean): void;
+  onBoardingCheckpointV13?(persistence: HuntPersistencePayload, session: BoardingNativeSessionV13): boolean;
+  onBoardingFinishV13?(event: { report: MissionResult; escape: BoardingEscapeStateV2 }): void;
+  onBoardingSuspendV13?(): void;
   encounterRun: number;
   insertionPlan?: PlanetInsertionPlan;
   /** Session identity is renewed when ownership of a suspended hunt is claimed. */
@@ -693,6 +710,8 @@ interface MissionCheckpointPayload {
   houndMarkV147?: HoundMarkV147;
   insertion?: HuntInsertionState;
   boardingCaptivesV10?: BoardingCaptiveActorV10[];
+  boardingReturnV13?: BoardingNativeSessionV13;
+  boardingRaisedAlertIdsV13?: string[];
   ecosystem?: CorpseDiscoveryStateV112;
   huntRites?: RitesOfHuntV77;
   riteOperationDamageStart?: number | null;
@@ -758,7 +777,6 @@ interface MissionCheckpointPayload {
 
 // Per-encounter telemetry, not campaign state. A raised AI alert is a fact
 // from the actual hunt simulation, never inferred from kill count or choice.
-const shipBoardingRaisedAlertsV2 = new WeakMap<GameState, Set<string>>();
 
 type HunterArmorAssetId =
   | "chest"
@@ -1017,6 +1035,12 @@ interface GameState {
   trophyCarried: boolean;
   /** Only the live enemy-hull hunt uses this transition flag. */
   boardingExitRequestedV6?: boolean;
+  boardingReturnV13?: BoardingNativeSessionV13;
+  boardingRaisedAlertIdsV13?: string[];
+  nativeBoardingV13?: boolean;
+  boardingInputV13?: BoardingNativeInputV13;
+  boardingCheckpointBlockedV13?: boolean;
+  boardingFinishReportedV13?: boolean;
   /** SYS-01: an active physical retreat without an Apex trophy (checkpointed). */
   retreatRequestedV1?: boolean;
   /** SYS-01 R3 flight is preserved in the same hunt checkpoint. */
@@ -1104,6 +1128,8 @@ interface UiSnapshot {
   visitedScreenIds: string[];
   phase: HuntPhase;
   paused: boolean;
+  boardingCheckpointBlockedV13: boolean;
+  boardingReturnActiveV13: boolean;
   health: number;
   maxHealth: number;
   stamina: number;
@@ -1217,6 +1243,8 @@ const EMPTY_UI: UiSnapshot = {
   visitedScreenIds: [],
   phase: "tracking",
   paused: false,
+  boardingCheckpointBlockedV13: false,
+  boardingReturnActiveV13: false,
   health: 1,
   maxHealth: 1,
   stamina: 1,
@@ -2141,7 +2169,8 @@ function visibleHuntCompanionTarget(state: GameState, enemy: EnemyState): HuntCo
   return (state.insertion?.companions ?? []).filter(member => {
     const center = { x: member.x + member.width / 2, y: member.y + member.height / 2 };
     const range = distance(self, center);
-    return member.status === 'active' && range < Math.min(460, playerDistance) &&
+    return member.status === 'active' && boardingNativePassengerOnDeckV13(state.boardingReturnV13, "crew", member.id) &&
+      range < Math.min(460, playerDistance) &&
       ((center.x - self.x) * enemy.facing >= 0 || range <= 145) &&
       huntInsertionLineOfSight(self, center, state.world, covers);
   }).sort((a, b) => distance(self, a) - distance(self, b))[0] ?? null;
@@ -2149,7 +2178,12 @@ function visibleHuntCompanionTarget(state: GameState, enemy: EnemyState): HuntCo
 
 function updateHuntInsertionCompanions(state: GameState, mission: MissionDefinition, delta: number): void {
   if (!state.insertion || state.paused || state.player.health <= 0 || state.phase === 'dead' || state.phase === 'finished') return;
-  const strikes = stepHuntCompanions(state.insertion, { delta, elapsed: state.elapsed, world: state.world,
+  const nativeReturn = state.boardingReturnV13?.phase === "return";
+  const insertion = nativeReturn ? { ...state.insertion, companions: state.insertion.companions.filter(member =>
+    boardingNativePassengerOnDeckV13(state.boardingReturnV13, "crew", member.id)) } : state.insertion;
+  const escortWorld = nativeReturn ? { ...state.world,
+    extraction: { x: state.insertion.origin.x, y: state.world.floorY } } : state.world;
+  const strikes = stepHuntCompanions(insertion, { delta, elapsed: state.elapsed, world: escortWorld,
     player: state.player, enemies: state.enemies, extracting: state.phase === 'extraction',
     enemyBrains: state.aiBrains,
     covers: state.world.covers.filter(cover => !state.brokenPillarIds.has(cover.id)),
@@ -2169,6 +2203,10 @@ function commandHuntCompanion(state: GameState, id: ExpeditionMemberId, command:
       state.trophyExtracting || state.dropShip?.phase === 'boarding' || state.dropShip?.phase === 'departure') return false;
   const member = state.insertion.companions.find(entry => entry.id === id);
   if (!member) return false;
+  const boardingStatus = boardingNativePassengerStatusV13(state.boardingReturnV13, "crew", id);
+  if (boardingStatus === "embarked" || boardingStatus === "left-behind") return false;
+  // The host's return HUD owns the explicit, checkpointed abandon decision.
+  if (state.boardingReturnV13?.phase === "return" && command === "leave") return false;
   const name = expeditionMember(id)!.name;
   if (command === 'aid') {
     if (!aidHuntCompanion(member, state.player, state.world, state.world.covers.filter(cover => !state.brokenPillarIds.has(cover.id)))) return false;
@@ -2185,6 +2223,8 @@ function commandHuntCompanion(state: GameState, id: ExpeditionMemberId, command:
     if (command === 'hold') member.velocityX = 0;
     announce(state, `${name} : ${command === 'follow' ? 'je te suis.' : 'je tiens la position.'}`, 2.2);
   }
+  if (state.boardingReturnV13?.escape) state.boardingReturnV13 = { ...state.boardingReturnV13,
+    escape: projectBoardingNativeEscapeV13(state.boardingReturnV13.escape, state) };
   return true;
 }
 
@@ -2321,6 +2361,11 @@ function captureCheckpoint(
     insertion: state.insertion ? cloneHuntInsertion(state.insertion) : undefined,
     ...(state.boardingCaptivesV10 ? { boardingCaptivesV10:
       state.boardingCaptivesV10.map(actor=>({...actor})) } : {}),
+    ...(state.boardingReturnV13 ? { boardingReturnV13:
+      JSON.parse(JSON.stringify(state.boardingReturnV13)) as BoardingNativeSessionV13 } : {}),
+    ...(state.customLevel?.id.startsWith("ship-boarding-") ? {
+      boardingRaisedAlertIdsV13: [...(state.boardingRaisedAlertIdsV13 ?? [])],
+    } : {}),
     ecosystem: state.ecosystem ? JSON.parse(JSON.stringify(state.ecosystem)) : undefined,
     huntRites: state.huntRites ? JSON.parse(JSON.stringify(state.huntRites)) : undefined,
     riteOperationDamageStart: state.riteOperationDamageStart ?? null,
@@ -2568,6 +2613,10 @@ function deserializeActiveHuntCheckpoint(
   }
 
   const checkpoint = snapshot.checkpoint;
+  if (checkpoint.boardingReturnV13 !== undefined &&
+      (!customLevel?.id.startsWith("ship-boarding-") || checkpoint.phase !== "extraction" ||
+       !validBoardingNativeSessionV13(checkpoint.boardingReturnV13) || checkpoint.dropShip !== null ||
+       (checkpoint.retreatRequestedV1 !== undefined && checkpoint.retreatRequestedV1 !== false))) return null;
   // An archive only restores on the terrain it was suspended on. Evaluated only
   // when either side names a custom level, so campaign decoding is unchanged.
   if ((checkpoint.customLevelV1 !== undefined || customLevel) &&
@@ -2728,8 +2777,12 @@ function deserializeActiveHuntCheckpoint(
       (enemy.pendingAttackTargetId === undefined || enemy.pendingAttackTargetId === 'hunter' || !!expeditionMember(enemy.pendingAttackTargetId))) ||
     !(checkpoint.projectiles as JsonObject[]).every(isValidSerializedHuntProjectile)
   ) return null;
+  if (checkpoint.boardingRaisedAlertIdsV13 !== undefined &&
+      (!customLevel?.id.startsWith("ship-boarding-") || !isStringArray(checkpoint.boardingRaisedAlertIdsV13) ||
+       new Set(checkpoint.boardingRaisedAlertIdsV13).size !== checkpoint.boardingRaisedAlertIdsV13.length ||
+       checkpoint.boardingRaisedAlertIdsV13.some(id => !(checkpoint.enemies as JsonObject[]).some(enemy => enemy.id === id)))) return null;
 
-  if (!huntRetreatCheckpointValidV1({
+  if (checkpoint.boardingReturnV13 === undefined && !huntRetreatCheckpointValidV1({
     requested: checkpoint.retreatRequestedV1,
     phase: checkpoint.phase,
     carriesApexTrophy: checkpoint.trophyCarried === true,
@@ -2804,7 +2857,7 @@ function persistencePayloadFor(state: GameState): HuntPersistencePayload | null 
   if (!snapshot) return null;
   return {
     snapshot,
-    retryCheckpoint: state.lastCheckpoint
+    retryCheckpoint: !state.boardingReturnV13 && state.lastCheckpoint
       ? serializeActiveHuntCheckpoint(
           state.lastCheckpoint,
           state.nextCheckpointIndex,
@@ -2917,6 +2970,12 @@ function restoreCheckpoint(
     // They never mint a newly authored captive during resume.
     boardingCaptivesV10: checkpoint.boardingCaptivesV10
       ? checkpoint.boardingCaptivesV10.map(actor=>({...actor})) : [],
+    boardingReturnV13: checkpoint.boardingReturnV13
+      ? JSON.parse(JSON.stringify(checkpoint.boardingReturnV13)) as BoardingNativeSessionV13 : undefined,
+    boardingRaisedAlertIdsV13: [...(checkpoint.boardingRaisedAlertIdsV13 ?? [])],
+    boardingExitRequestedV6: false,
+    boardingCheckpointBlockedV13: false,
+    boardingFinishReportedV13: false,
     plasmaLock: null,
     ecosystem: restoredEcosystem,
     huntRites: restoredRites ?? state.huntRites,
@@ -3054,6 +3113,7 @@ function restoreCheckpoint(
 }
 
 function updateMissionCheckpoint(state: GameState): void {
+  if (state.boardingReturnV13) return;
   const checkpointX =
     state.checkpointPositions[state.nextCheckpointIndex];
   if (
@@ -3380,6 +3440,23 @@ function currentObjective(
   const bossObjective = objectiveByKind(mission, "boss");
   const extractObjective = objectiveByKind(mission, "extract");
 
+  if (state.boardingReturnV13?.phase === "return" && state.boardingReturnV13.escape) {
+    const escape = state.boardingReturnV13.escape;
+    if (escape.hatchSealed) return {
+      title: "Sas fermé · dégager le navire",
+      detail: "Maintiens la poussée vers la droite pour atteindre la distance de sécurité. Le chasseur est à bord de son navire.",
+    };
+    if (escape.mission === "sabotage" && !escape.sabotageArmed) return {
+      title: "Rejoindre la console des machines",
+      detail: "Atteins la console indiquée, reste au sol et maintiens l'interaction pour armer. Les adversaires et les armes restent actifs.",
+    };
+    const direction = state.player.x + state.player.width / 2 > state.insertion.origin.x ? "à gauche" : "à droite";
+    return {
+      title: "Rejoindre le sas d'amarrage d'origine",
+      detail: `Le sas se trouve ${direction}, au niveau inférieur. Rassemble les passagers, puis maintiens l'interaction au sol pour fermer et pressuriser la trappe.`,
+    };
+  }
+
   if (state.phase === "dead") {
     return {
       title: "Chasseur à terre",
@@ -3611,8 +3688,9 @@ function snapshot(state: GameState, mission: MissionDefinition): UiSnapshot {
         x: member.x, y: member.y, blockedSeconds: member.blockedSeconds,
         distance: Math.round(distance({ x: member.x + member.width / 2, y: member.y + member.height / 2 },
           { x: state.player.x + state.player.width / 2, y: state.player.y + state.player.height / 2 })),
-        canAid: canAidHuntCompanion(member, state.player, state.world, state.world.covers.filter(cover => !state.brokenPillarIds.has(cover.id))),
-        canLeave: state.phase === 'extraction' && Math.abs(state.player.x + state.player.width / 2 - state.world.extraction.x) <= 115 &&
+        canAid: !["embarked", "left-behind"].includes(boardingNativePassengerStatusV13(state.boardingReturnV13, "crew", member.id) ?? "") &&
+          canAidHuntCompanion(member, state.player, state.world, state.world.covers.filter(cover => !state.brokenPillarIds.has(cover.id))),
+        canLeave: !state.boardingReturnV13 && state.phase === 'extraction' && Math.abs(state.player.x + state.player.width / 2 - state.world.extraction.x) <= 115 &&
           missingHuntCompanions(state.insertion, state.world).some(missing => missing.id === member.id),
       })),
     },
@@ -3649,6 +3727,8 @@ function snapshot(state: GameState, mission: MissionDefinition): UiSnapshot {
     visitedScreenIds: [...state.visitedScreenIds],
     phase: state.phase,
     paused: state.paused,
+    boardingCheckpointBlockedV13: state.boardingCheckpointBlockedV13 === true,
+    boardingReturnActiveV13: state.boardingReturnV13 !== undefined,
     health: Math.max(0, state.player.health),
     maxHealth: state.player.maxHealth,
     stamina: state.player.stamina,
@@ -3829,7 +3909,7 @@ function resultFor(
     missionId: mission.id,
     ...(state.customLevel?.id.startsWith("ship-boarding-")
       ? {
-          boardingHostileAlertsV2: shipBoardingRaisedAlertsV2.get(state)?.size ?? 0,
+          boardingHostileAlertsV2: state.boardingRaisedAlertIdsV13?.length ?? 0,
           boardingExitVitalsV2: {
             health: state.player.health, maxHealth: state.player.maxHealth,
             energy: state.player.energy, maxEnergy: state.player.maxEnergy,
@@ -4702,7 +4782,9 @@ function drawExtractingTrophyLayers(
 function drawHuntCompanions(context: CanvasRenderingContext2D, state: GameState, assets: AssetBank): void {
   for (const member of state.insertion?.companions ?? []) {
     const visual = assets.insertionCompanions?.[member.id];
-    if (!visual || member.status === 'extracted' || member.x + member.width < state.cameraX - 100 ||
+    if (!visual || member.status === 'extracted' ||
+        boardingNativePassengerStatusV13(state.boardingReturnV13, "crew", member.id) === "embarked" ||
+        member.x + member.width < state.cameraX - 100 ||
         member.x > state.cameraX + VIEW_WIDTH + 100) continue;
     const boarding = member.status === 'boarding' && state.dropShip ? dropShipVisual(state.dropShip, state.world.extraction.x) : null;
     if (boarding && boarding.boardingProgress > .93) continue;
@@ -7062,6 +7144,7 @@ function renderGame(
   // V10 ORIGINAL captive in the real ship, not a fictional post-mission
   // counter. The silhouette is a temporary technical marker, not 1:1 art.
   for(const captive of state.boardingCaptivesV10 ?? []){
+    if (boardingNativePassengerStatusV13(state.boardingReturnV13, "captive", captive.id) === "embarked") continue;
     if(captive.x+captive.width<state.cameraX-120||
        captive.x>state.cameraX+VIEW_WIDTH+120)continue;
     context.save();
@@ -7887,10 +7970,11 @@ function hurtPlayer(
   state: GameState,
   amount: number,
   mission: MissionDefinition,
+  continuousPressureV13 = false,
 ): void {
   const player = state.player;
   if (
-    player.invulnerability > 0 ||
+    (!continuousPressureV13 && player.invulnerability > 0) ||
     state.phase === "dead" ||
     trophyExtractionProtected(state)
   ) {
@@ -7901,7 +7985,7 @@ function hurtPlayer(
   if (crackedV146) state.heavyWearHitsV146 = [...(state.heavyWearHitsV146 ?? []), crackedV146];
   player.health -= amount;
   if(state.huntRites?.carryingCorpseId)state.huntRites={...state.huntRites,carryingCorpseId:null};
-  player.invulnerability = 0.55;
+  if (!continuousPressureV13) player.invulnerability = 0.55;
   forceDecloak(state);
   state.damageTaken += amount;
   if (state.trophyExtracting) {
@@ -9359,6 +9443,9 @@ function interact(
       return;
     }
   }
+  // The return console, valve and hatch own this interaction. Weapon, cloak,
+  // movement and all combat controls still use the same native input hub.
+  if (state.boardingReturnV13?.phase === "return") return;
   syncSecondaryTrophyAnchorsV111(state);
   if (!state.customLevel && isExplorationMission(mission.id) && !state.trophyExtracting) {
     const interaction = interactWithExplorationRegion(mission.id, state.exploration, state.player);
@@ -10681,7 +10768,8 @@ function updateRegularEnemy(
   if (lockedTargetId === 'hunter') targetCompanion = null;
   else if (lockedTargetId) {
     const locked = state.insertion?.companions.find(member => member.id === lockedTargetId);
-    const visible = locked && locked.status === 'active' && huntInsertionLineOfSight(
+    const visible = locked && locked.status === 'active' &&
+      boardingNativePassengerOnDeckV13(state.boardingReturnV13, "crew", locked.id) && huntInsertionLineOfSight(
       { x: enemy.x + enemy.width / 2, y: enemy.y + enemy.height / 2 },
       { x: locked.x + locked.width / 2, y: locked.y + locked.height / 2 }, state.world,
       state.world.covers.filter(cover => !state.brokenPillarIds.has(cover.id)));
@@ -10877,9 +10965,8 @@ function updateRegularEnemy(
 
   if (aiStep.raisedAlert) {
     if (state.customLevel?.id.startsWith("ship-boarding-")) {
-      let alerted = shipBoardingRaisedAlertsV2.get(state);
-      if (!alerted) { alerted = new Set<string>(); shipBoardingRaisedAlertsV2.set(state, alerted); }
-      alerted.add(enemy.id);
+      state.boardingRaisedAlertIdsV13 ??= [];
+      if (!state.boardingRaisedAlertIdsV13.includes(enemy.id)) state.boardingRaisedAlertIdsV13.push(enemy.id);
     }
     queueSound(state, "enemy-alert");
     emitNoise(
@@ -12007,10 +12094,12 @@ function updateProjectiles(
       // wounded/inactive actors follow the companions' non-target contract.
       const impacts = [
         { kind: "hunter" as const, body: state.player },
-        ...(state.insertion?.companions ?? []).filter(member => member.status === 'active')
+        ...(state.insertion?.companions ?? []).filter(member => member.status === 'active' &&
+          boardingNativePassengerOnDeckV13(state.boardingReturnV13, "crew", member.id))
           .map(member => ({ kind: "companion" as const, body: member })),
         ...(state.boardingCaptivesV10 ?? [])
-          .filter(captive => captive.health > 0 && (captive.status === "restrained" || captive.status === "freed"))
+          .filter(captive => captive.health > 0 && (captive.status === "restrained" || captive.status === "freed") &&
+            boardingNativePassengerOnDeckV13(state.boardingReturnV13, "captive", captive.id))
           .map(captive => ({ kind: "captive" as const, body: captive })),
       ].map(target => ({ ...target, time: sweptProjectileImpactTime(movementStart, movementEnd, projectile.radius, target.body) }))
         .filter((hit): hit is typeof hit & { time: number } => hit.time !== null && hit.time < firstCoverTime)
@@ -12716,6 +12805,180 @@ function stepHuntCustomExtensionsV1(state: GameState, mission: MissionDefinition
   }
 }
 
+/** Durable ownership belongs to the boarding host, never to the planetary sidecar. */
+const boardingNativePersistenceV13 = new WeakMap<GameState, () => boolean>();
+
+function retryBoardingNativeCheckpointV13(state: GameState): boolean {
+  if (!state.boardingReturnV13 || !state.boardingCheckpointBlockedV13 ||
+      state.phase === "dead" || state.phase === "finished") return false;
+  if (boardingNativePersistenceV13.get(state)?.() === false) return false;
+  state.boardingCheckpointBlockedV13 = false;
+  state.paused = true;
+  announce(state, "Point de reprise confirmé. Reprends l'évacuation lorsque tu es prêt.", 5, "tactical");
+  return true;
+}
+
+function beginBoardingDecisionV13(state: GameState, outcome: "success" | "abandoned"): boolean {
+  if (!state.nativeBoardingV13 || !state.customLevel?.id.startsWith("ship-boarding-") ||
+      state.player.health <= 0 || state.boardingReturnV13) return false;
+  state.boardingExitRequestedV6 = false;
+  state.boardingReturnV13 = { version: 1, phase: "decision", outcome, decision: null, escape: null };
+  state.phase = "extraction";
+  state.paused = true;
+  state.lastCheckpoint = null;
+  state.dropShip = null;
+  state.trophyExtracting = false;
+  state.trophyRitual = null;
+  state.riteMenuCorpseId = null;
+  if (state.huntRites?.operation) state.huntRites = { ...state.huntRites, operation: null };
+  state.riteOperationDamageStart = null;
+  return true;
+}
+
+function boardingDecisionReportV13(state: GameState, mission: MissionDefinition, difficulty: DifficultyId): MissionResult {
+  // Success rules are previewed without prematurely recording a kept rule.
+  // The actual return can still break it; only its final report settles honor.
+  return resultFor({ ...state, honorEvents: state.honorEvents.map(event => ({ ...event })) },
+    mission, difficulty, state.boardingReturnV13?.outcome ?? "abandoned");
+}
+
+function beginBoardingReturnV13(state: GameState, request: BoardingNativeReturnRequestV13): boolean {
+  const previous = state.boardingReturnV13;
+  if (!state.nativeBoardingV13 || previous?.phase !== "decision" || !Number.isSafeInteger(request.id) ||
+      request.initial.status !== "running" || request.initial.sabotageArmed || request.initial.hatchSealed ||
+      request.initial.shipSeparation !== 0 || request.initial.distance !== state.world.width ||
+      (previous.outcome === "abandoned") !== (request.decision === "withdraw") ||
+      (request.decision === "sabotage") !== (request.initial.mission === "sabotage")) return false;
+  const session: BoardingNativeSessionV13 = {
+    ...previous, phase: "return", decision: request.decision,
+    // Doors/guards are already real world actors. Legacy abstract route
+    // obstacles must neither block native travel nor be marked falsely cleared.
+    escape: projectBoardingNativeEscapeV13({ ...request.initial, hazards: [], cleared: [] }, state),
+  };
+  if (!validBoardingNativeSessionV13(session)) return false;
+  state.boardingReturnV13 = session;
+  if (boardingNativePersistenceV13.get(state)?.() === false) {
+    state.boardingReturnV13 = previous;
+    state.paused = true;
+    return false;
+  }
+  state.boardingCheckpointBlockedV13 = false;
+  state.paused = false;
+  state.boardingFinishReportedV13 = false;
+  return true;
+}
+
+function boardingNativeCommitKeyV13(escape: BoardingEscapeStateV2): string {
+  return `${escape.sabotageArmed}|${escape.reactorDisarmedV5 === true}|${escape.hatchSealed}|` +
+    `${escape.sealedBreaches.join(",")}|` +
+    `${escape.crewV6?.map(actor => `${actor.id}:${actor.status}`).join(",")}|` +
+    `${escape.captivesV10?.map(actor => `${actor.id}:${actor.status}`).join(",")}`;
+}
+
+function stepBoardingNativeReturnV13(
+  state: GameState, mission: MissionDefinition, difficulty: DifficultyId,
+  input: BoardingNativeInputV13, delta: number, finish: (result: MissionResult) => void,
+): void {
+  const session = state.boardingReturnV13;
+  if (session?.phase !== "return" || !session.escape || state.boardingFinishReportedV13) return;
+  const before = session.escape;
+  const sourceBeforeLeave = state.insertion.companions.map(member => ({
+    id: member.id, status: member.status, velocityX: member.velocityX,
+    velocityY: member.velocityY, climbing: member.climbing,
+  }));
+  const captiveBeforeLeave = (state.boardingCaptivesV10 ?? []).map(actor => ({
+    id: actor.id, velocityX: actor.velocityX, velocityY: actor.velocityY,
+  }));
+  const passengers = commandBoardingNativePassengersV13(before, state, input);
+  const stepped = stepBoardingNativeSystemsV13({ ...passengers, progress: before.progress }, input,
+    delta, boardingNativePhysicalV13(passengers, state));
+  let escape = stepped.state;
+  if (stepped.pressureDamagePercent > 0) {
+    hurtPlayer(state, stepped.pressureDamagePercent * state.player.maxHealth / 100, mission, true);
+  }
+  // Pressure is the only new damage source; existing platform hazards and all
+  // combat already ran once on these very bodies in the native update above.
+  if (!before.hatchSealed) {
+    escape = { ...escape,
+      ...(escape.crewV6 ? { crewV6: escape.crewV6.map(actor => {
+        const source = state.insertion.companions.find(member => member.id === actor.id)!;
+        if (actor.status !== "active" || source.health <= 0) return actor;
+        const old = before.crewV6?.find(member => member.id === actor.id);
+        const exposure = boardingNativePressureExposureV13(escape, old?.at ?? actor.at, actor.at, delta);
+        const amount = (old?.damageRemainderV8 ?? 0) + exposure.damage;
+        const damage = Math.floor(amount);
+        if (damage > 0) {
+          source.health = Math.max(0, source.health - damage);
+          if (source.health === 0) { source.status = "downed"; source.velocityX = 0; source.climbing = false; }
+        }
+        return { ...actor, damageRemainderV8: amount - damage };
+      }) } : {}),
+      ...(escape.captivesV10 ? { captivesV10: escape.captivesV10.map(actor => {
+        const source = state.boardingCaptivesV10!.find(captive => captive.id === actor.id)!;
+        if ((actor.status !== "freed" && actor.status !== "restrained") || source.health <= 0) return actor;
+        const old = before.captivesV10?.find(captive => captive.id === actor.id);
+        const at = actor.body.x + actor.body.width / 2;
+        const previousAt = old ? old.body.x + old.body.width / 2 : at;
+        const exposure = boardingNativePressureExposureV13(escape, previousAt, at, delta);
+        const amount = (old?.damageRemainder ?? 0) + exposure.damage;
+        const damage = Math.floor(amount);
+        hurtBoardingCaptiveV12(source, damage);
+        return { ...actor, damageRemainder: amount - damage };
+      }) } : {}),
+    };
+  }
+  if (stepped.pressureDamagePercent > 0 && escape.integrity <= 0 && state.player.health > 0) {
+    // A native Second Wind is real. The scalar projection cannot kill that
+    // surviving body a second time after its medicomp was consumed.
+    escape = { ...escape, status: "running", event: state.message };
+  }
+  escape = projectBoardingNativeEscapeV13(escape, state);
+  if (state.player.health <= 0) escape = { ...escape, status: "lost",
+    event: "Le chasseur tombe dans la coque. Aucun retour sûr n'est confirmé." };
+  state.boardingReturnV13 = { ...session,
+    decision: before.mission === "sabotage" && escape.mission === "return" ? "leave" : session.decision,
+    escape,
+  };
+  if (escape.status === "running" && boardingNativeCommitKeyV13(before) !== boardingNativeCommitKeyV13(escape) &&
+      boardingNativePersistenceV13.get(state)?.() === false) {
+    // The only deliberately abandoned bodies must remain recoverable when
+    // their durable receipt is refused. Combat and already received wounds
+    // from this frame are not rewound.
+    if (input.leaveCrew || input.leaveCaptives) {
+      for (const old of sourceBeforeLeave) {
+        const member = state.insertion.companions.find(actor => actor.id === old.id)!;
+        if (input.leaveCrew && member.status === "left-behind" && old.status !== "left-behind") {
+          Object.assign(member, old, { status: member.health <= 0 ? "downed" : old.status });
+        }
+      }
+      if (input.leaveCaptives) for (const old of captiveBeforeLeave) {
+        const actor = state.boardingCaptivesV10!.find(captive => captive.id === old.id)!;
+        actor.velocityX = old.velocityX; actor.velocityY = old.velocityY;
+      }
+      const rolledBack = { ...escape,
+        ...(input.leaveCrew && escape.crewV6 ? { crewV6: escape.crewV6.map(actor =>
+          actor.status === "left-behind" ? { ...actor, status: before.crewV6?.find(old => old.id === actor.id)?.status ?? actor.status } : actor) } : {}),
+        ...(input.leaveCaptives && escape.captivesV10 ? { captivesV10: escape.captivesV10.map(actor =>
+          actor.status === "left-behind" ? { ...actor, status: before.captivesV10?.find(old => old.id === actor.id)?.status ?? actor.status } : actor) } : {}),
+      };
+      state.boardingReturnV13 = { ...state.boardingReturnV13, escape: projectBoardingNativeEscapeV13(rolledBack, state) };
+    }
+    state.boardingCheckpointBlockedV13 = true;
+    state.paused = true;
+    announce(state, "Point de reprise refusé. Réessaie l'enregistrement avant de reprendre l'évacuation.", 8, "tactical");
+    return;
+  }
+  if (escape.status !== "running") {
+    state.boardingFinishReportedV13 = true;
+    state.failureReported = true;
+    if (escape.status === "docked" && session.outcome === "success")
+      completeObjective(state, mission, objectiveByKind(mission, "extract")?.id);
+    state.phase = state.player.health <= 0 ? "dead" : "finished";
+    state.paused = true;
+    finish(resultFor(state, mission, difficulty, escape.status === "docked" ? session.outcome : "failed"));
+  }
+}
+
 function stepGame(
   state: GameState,
   mission: MissionDefinition,
@@ -12744,6 +13007,11 @@ function stepGame(
   }
   if (state.phase === "dead" || state.phase === "finished") {
     updateHuntPodRecovery(state, 0);
+    input.pressed.clear();
+    return;
+  }
+  if (state.boardingReturnV13?.phase === "decision" || state.boardingCheckpointBlockedV13) {
+    state.paused = true;
     input.pressed.clear();
     return;
   }
@@ -12781,7 +13049,20 @@ function stepGame(
   }
 
   const playerInput=routeCorpseRiteGamepadV112(state,input);
+  const boardingInput: BoardingNativeInputV13 = {
+    ...state.boardingInputV13,
+    interact: isHeld(input, "interact") || input.pressed.has("interact") || state.boardingInputV13?.interact,
+    forward: isHeld(input, "right") || state.boardingInputV13?.forward,
+    sprint: (state.boardingReturnV13?.escape?.hatchSealed && isHeld(input, "aim")) || state.boardingInputV13?.sprint,
+  };
   state.elapsed += delta;
+  if (state.boardingReturnV13?.escape?.hatchSealed) {
+    // The pilot is aboard their own vessel. Keep the same session and clock,
+    // but no actor or projectile on the sealed hostile hull runs another tick.
+    stepBoardingNativeReturnV13(state, mission, difficulty, boardingInput, delta, finish);
+    input.pressed.clear();
+    return;
+  }
   state.messageTimer = Math.max(0, state.messageTimer - delta);
   state.scanPulse = Math.max(0, state.scanPulse - delta);
   if (state.wristcompTrackPulse) state.wristcompTrackPulse = Math.max(0, state.wristcompTrackPulse - delta);
@@ -12802,8 +13083,16 @@ function stepGame(
     delta,
     finish,
   );
-  if (state.paused) return;
+  if (state.paused) {
+    if (state.boardingReturnV13?.phase === "return" && state.player.health <= 0)
+      stepBoardingNativeReturnV13(state, mission, difficulty, boardingInput, delta, finish);
+    return;
+  }
   if (state.boardingExitRequestedV6 && state.customLevel?.id.startsWith("ship-boarding-")) {
+    if (beginBoardingDecisionV13(state, "success")) {
+      input.pressed.clear();
+      return;
+    }
     // The enemy-hull hunt is done, but no companion is "extracted" here.
     // Physically escort them through the reverse route before any payout.
     state.boardingExitRequestedV6 = false;
@@ -12816,12 +13105,18 @@ function stepGame(
   if (state.customLevel?.terrain?.primitives) stepHuntCustomTerrainV1(state, mission, delta, terrainXBeforeV1, terrainGroundedBeforeV1);
   if (state.insertion?.companions.length) updateHuntInsertionCompanions(state, mission, delta);
   if (state.boardingCaptivesV10?.length)
-    stepBoardingCaptivesV10(state.boardingCaptivesV10,state.world,state.player,state.elapsed,delta);
+    stepBoardingCaptivesV10(state.boardingCaptivesV10.filter(actor =>
+      boardingNativePassengerOnDeckV13(state.boardingReturnV13, "captive", actor.id)),
+    state.world,state.player,state.elapsed,delta);
   if (consume(playerInput, 'podSelfDestruct')) commandHuntPod(state);
   updateHuntPodRecovery(state, delta);
   updateHuntTraps(state, delta);
   updateHuntSignals(state, mission, delta);
-  if (state.player.health <= 0) return;
+  if (state.player.health <= 0) {
+    if (state.boardingReturnV13?.phase === "return")
+      stepBoardingNativeReturnV13(state, mission, difficulty, boardingInput, delta, finish);
+    return;
+  }
   const enemyXsBeforeV1 = state.customLevel?.terrain?.primitives ? state.enemies.map(enemy => enemy.x) : null;
   for (const enemy of state.enemies) {
     updateRegularEnemy(state, enemy, mission, delta);
@@ -12855,6 +13150,10 @@ function stepGame(
   if(state.huntRites)updateHuntRitesV77(state, delta);
   updateObjectiveFlow(state, mission, difficulty);
   if (state.player.medicompTreatment && state.player.health > 0) stepPlayerMedicomp(state, delta);
+  if (state.boardingReturnV13?.phase === "return") {
+    stepBoardingNativeReturnV13(state, mission, difficulty, boardingInput, delta, finish);
+    if (state.paused || state.boardingFinishReportedV13) { input.pressed.clear(); return; }
+  }
 
   const currentWorldScreen = getWorldScreenAtX(
     mission.id,
@@ -12906,6 +13205,14 @@ export default function HuntCanvas({
   mission,
   customLevel,
   boardingCaptivesV10,
+  nativeBoardingV13 = false,
+  boardingReturnRequestV13,
+  boardingInputV13,
+  onBoardingDecisionV13,
+  onBoardingStateV13,
+  onBoardingCheckpointV13,
+  onBoardingFinishV13,
+  onBoardingSuspendV13,
   encounterRun,
   insertionPlan,
   insertionRunId,
@@ -12950,6 +13257,7 @@ export default function HuntCanvas({
   const [frozenBoardingCaptivesV10] = useState(() =>
     boardingCaptivesV10?.map(actor=>({...actor})) ?? []);
   const isShipBoardingHost = frozenCustomLevel?.id.startsWith("ship-boarding-") === true;
+  const [frozenNativeBoardingV13] = useState(() => nativeBoardingV13 && isShipBoardingHost);
   const [frozenPreyContinuityV1] = useState(() => preyContinuityV1 ?? null);
   const [frozenInsertion] = useState(() => normalizePlanetInsertionPlan(insertionPlan) ?? { ...DEFAULT_PLAN });
   const [frozenHound] = useState(() => {
@@ -12967,6 +13275,12 @@ export default function HuntCanvas({
   const huntDialogRef = useRef<HTMLDivElement | null>(null);
   const previouslyFocusedRef = useRef<HTMLElement | null>(null);
   const finishRef = useRef(onFinish);
+  const nativeBoardingCallbacksRefV13 = useRef({ onBoardingDecisionV13, onBoardingStateV13,
+    onBoardingCheckpointV13, onBoardingFinishV13, onBoardingSuspendV13 });
+  const nativeBoardingInputRefV13 = useRef(boardingInputV13);
+  const nativeBoardingRequestSeenRefV13 = useRef<number | null>(null);
+  const beginBoardingReturnRefV13 = useRef<(request: BoardingNativeReturnRequestV13) => void>(() => undefined);
+  const retryBoardingCheckpointRefV13 = useRef<() => void>(() => undefined);
   const customEscortRefV1 = useRef(onCustomEscortV1);
   const abortRef = useRef(onAbort);
   const explorationProgressRef = useRef(onExplorationProgress);
@@ -13025,6 +13339,18 @@ export default function HuntCanvas({
   useEffect(() => {
     finishRef.current = onFinish;
   }, [onFinish]);
+
+  useEffect(() => {
+    nativeBoardingCallbacksRefV13.current = { onBoardingDecisionV13, onBoardingStateV13,
+      onBoardingCheckpointV13, onBoardingFinishV13, onBoardingSuspendV13 };
+    nativeBoardingInputRefV13.current = boardingInputV13;
+  }, [onBoardingDecisionV13, onBoardingStateV13, onBoardingCheckpointV13, onBoardingFinishV13,
+    onBoardingSuspendV13, boardingInputV13]);
+  useEffect(() => {
+    if (!boardingReturnRequestV13 || nativeBoardingRequestSeenRefV13.current === boardingReturnRequestV13.id) return;
+    nativeBoardingRequestSeenRefV13.current = boardingReturnRequestV13.id;
+    beginBoardingReturnRefV13.current(boardingReturnRequestV13);
+  }, [boardingReturnRequestV13]);
 
   const hostAbortSeenRef = useRef(hostAbortRequest);
   useEffect(() => {
@@ -13179,6 +13505,7 @@ export default function HuntCanvas({
       frozenPreyContinuityV1,
       frozenBoardingCaptivesV10,
     );
+    game.nativeBoardingV13 = frozenNativeBoardingV13;
     game.huntAccessibility=normalizeHuntAccessibilityV112(activeAccessibility);
     if (frozenHound) attachHoundV147(game, frozenHound);
     const restoredHunt = deserializeActiveHuntCheckpoint(resumeSnapshot, frozenCustomLevel);
@@ -13800,6 +14127,7 @@ export default function HuntCanvas({
     const restart = () => {
       // V155: a Hardcore death is final; the retry and relay are never offered.
       if (hardcoreHunt && game.phase === "dead") return;
+      if (game.boardingReturnV13) return;
       const retryFromCheckpoint = Boolean(game.lastCheckpoint);
       const visitedBeforeRetry = game.visitedScreenIds;
       const explorationBeforeRetry = game.exploration;
@@ -13820,7 +14148,11 @@ export default function HuntCanvas({
             game.insertionShipId,
             game.customLevel,
             frozenPreyContinuityV1,
+            frozenBoardingCaptivesV10,
           );
+      game.nativeBoardingV13 = frozenNativeBoardingV13;
+      attachNativeBoardingPersistenceV13();
+      nativeDecisionNotifiedV13 = false;
       if(input.accessibility){
         game.huntAccessibility=input.accessibility;
         game.ritualAssistV112=freshRitualAssistV112();
@@ -13854,13 +14186,71 @@ export default function HuntCanvas({
     restartRef.current = restart;
     let lastObservedPaused = game.paused;
     let lastObservedPhase = game.phase;
+    let nativeDecisionNotifiedV13 = false;
+    const attachNativeBoardingPersistenceV13 = () => {
+      if (!game.nativeBoardingV13) return;
+      boardingNativePersistenceV13.set(game, () => {
+        const session = game.boardingReturnV13;
+        const payload = persistencePayloadFor(game);
+        if (!session || !payload) return false;
+        const accepted = nativeBoardingCallbacksRefV13.current.onBoardingCheckpointV13?.(payload, session) !== false;
+        if (accepted) {
+          lastPersistedElapsed = game.elapsed;
+          lastPersistedCheckpointIndex = game.nextCheckpointIndex;
+        }
+        return accepted;
+      });
+    };
+    attachNativeBoardingPersistenceV13();
+    const publishNativeDecisionV13 = () => {
+      const session = game.boardingReturnV13;
+      if (session?.phase !== "decision" || nativeDecisionNotifiedV13) return;
+      const persistence = persistencePayloadFor(game);
+      if (!persistence) return;
+      nativeDecisionNotifiedV13 = true;
+      input.pressed.clear(); input.keyboardHeld.clear(); input.touchHeld.clear(); input.gamepadHeld.clear();
+      input.gamepadNeedsNeutral = true; input.gamepadDialogActions.length = 0;
+      nativeBoardingCallbacksRefV13.current.onBoardingDecisionV13?.({
+        report: boardingDecisionReportV13(game, mission, difficulty), persistence,
+      });
+      nativeBoardingCallbacksRefV13.current.onBoardingStateV13?.(session, game.paused);
+      setUi(snapshot(game, mission));
+    };
+    beginBoardingReturnRefV13.current = request => {
+      if (externallyPausedRef.current && game.boardingReturnV13?.phase !== "decision") return;
+      const accepted = beginBoardingReturnV13(game, request);
+      input.pressed.clear(); input.keyboardHeld.clear(); input.touchHeld.clear(); input.gamepadHeld.clear();
+      input.gamepadNeedsNeutral = true; input.gamepadDialogActions.length = 0;
+      game.jumpAssist = freshJumpAssistState({ requireRelease: true });
+      game.plasmaLock = null;
+      lastTime = performance.now(); accumulator = 0;
+      if (!accepted) announce(game, "Le départ attend un point de reprise confirmé. Réessaie ton choix.", 6, "tactical");
+      if (game.boardingReturnV13) nativeBoardingCallbacksRefV13.current.onBoardingStateV13?.(game.boardingReturnV13, game.paused);
+      setUi(snapshot(game, mission));
+    };
+    retryBoardingCheckpointRefV13.current = () => {
+      retryBoardingNativeCheckpointV13(game);
+      input.pressed.clear(); input.keyboardHeld.clear(); input.touchHeld.clear(); input.gamepadHeld.clear();
+      input.gamepadNeedsNeutral = true; input.gamepadDialogActions.length = 0;
+      if (game.boardingReturnV13) nativeBoardingCallbacksRefV13.current.onBoardingStateV13?.(game.boardingReturnV13, game.paused);
+      setUi(snapshot(game, mission));
+    };
     const emitPersistence = (
       handler: ((payload: HuntPersistencePayload) => void) | undefined,
     ) => {
       emitExploration();
       const payload = persistencePayloadFor(game);
       if (!payload) return;
-      handler?.(payload);
+      if (game.boardingReturnV13) {
+        if (game.boardingCheckpointBlockedV13) return;
+        if (boardingNativePersistenceV13.get(game)?.() === false) {
+          game.boardingCheckpointBlockedV13 = true;
+          game.paused = true;
+          announce(game, "Point de reprise refusé. Réessaie l'enregistrement avant de reprendre l'évacuation.", 8, "tactical");
+          setUi(snapshot(game, mission));
+          return;
+        }
+      } else handler?.(payload);
       lastRitePersistenceKey = ritePersistenceKeyV77(game.huntRites);
       lastPersistedWristcomp = game.wristcomp;
       lastPodPersistenceKey = huntPodRecoveryPersistenceKey(game.insertion.podRecovery);
@@ -13872,7 +14262,8 @@ export default function HuntCanvas({
       emitPersistence(persistHuntRef.current);
     }
     togglePauseRef.current = () => {
-      if (game.phase === "dead" || game.phase === "finished") return;
+      if (game.phase === "dead" || game.phase === "finished" || game.boardingCheckpointBlockedV13 ||
+          game.boardingReturnV13?.phase === "decision") return;
       input.pressed.clear();
       input.houndDirectOrderV147 = null;
       game.paused = !game.paused;
@@ -13895,10 +14286,15 @@ export default function HuntCanvas({
     requestAbortRef.current = () => {
       // V155: abandoning cannot turn a Hardcore death into an interrupted hunt.
       if (hardcoreHunt && game.phase === "dead") return;
+      if (game.boardingReturnV13) return;
       input.pressed.clear();
       if (game.player.cloaked) {
         game.player.cloaked = false;
         soundRef.current?.("cloak-off");
+      }
+      if (beginBoardingDecisionV13(game, "abandoned")) {
+        publishNativeDecisionV13();
+        return;
       }
       abortRef.current(
         resultFor(game, mission, difficulty, "abandoned"),
@@ -13932,6 +14328,14 @@ export default function HuntCanvas({
       game.paused = true;
       game.jumpAssist = freshJumpAssistState({ requireRelease: true });
       lastObservedPaused = true;
+      if (game.nativeBoardingV13) {
+        if (!game.boardingReturnV13) return;
+        const accepted = boardingNativePersistenceV13.get(game)?.() !== false;
+        game.boardingCheckpointBlockedV13 = !accepted;
+        setUi(snapshot(game, mission));
+        if (accepted) nativeBoardingCallbacksRefV13.current.onBoardingSuspendV13?.();
+        return;
+      }
       emitPersistence(suspendHuntRef.current);
     };
     companionCommandRef.current = (id, command) => {
@@ -14117,6 +14521,7 @@ export default function HuntCanvas({
     let lastCustomEscortKeyV1 = "";
     const frame = (time: number) => {
       if (!alive) return;
+      game.boardingInputV13 = nativeBoardingInputRefV13.current;
       // Browser QA only: a harness that sets `window.__HUNT_QA_EXPOSE__ = true` before load can read the
       // live simulation (`canvas.__huntQaState`). Never set by the game; costs one property check per frame.
       if ((window as unknown as { __HUNT_QA_EXPOSE__?: boolean }).__HUNT_QA_EXPOSE__ === true) {
@@ -14126,6 +14531,10 @@ export default function HuntCanvas({
         lastTime = time;
         frameId = requestAnimationFrame(frame);
         return;
+      }
+      publishNativeDecisionV13();
+      if (game.boardingCheckpointBlockedV13 && game.boardingInputV13?.retryCheckpoint) {
+        retryBoardingCheckpointRefV13.current();
       }
       if(externallyPausedRef.current){
         // The host keeps this canvas mounted. No simulation/input polling runs beneath its overlay.
@@ -14169,7 +14578,13 @@ export default function HuntCanvas({
           difficulty,
           input,
           fixedStep,
-          (result) => finishRef.current(result),
+          (report) => {
+            const escape = game.boardingReturnV13?.escape;
+            if (escape && nativeBoardingCallbacksRefV13.current.onBoardingFinishV13) {
+              nativeBoardingCallbacksRefV13.current.onBoardingStateV13?.(game.boardingReturnV13!, game.paused);
+              nativeBoardingCallbacksRefV13.current.onBoardingFinishV13({ report, escape });
+            } else finishRef.current(report);
+          },
         );
         if (guideEnabled) guideLearning = observeFirstHunt(guideLearning, firstHuntObservation(game));
         for (const sound of game.soundEvents.splice(0)) {
@@ -14177,6 +14592,7 @@ export default function HuntCanvas({
         }
         accumulator -= fixedStep;
       }
+      publishNativeDecisionV13();
       emitExploration();
       const customRuntime = game.customRuntimeV1;
       if (customRuntime?.escort) {
@@ -14233,6 +14649,7 @@ export default function HuntCanvas({
         lastUiPush = time;
         setUi(snapshot(game, mission));
         setOpeningHint(guideEnabled ? firstHuntHint(guideLearning) : null);
+        if (game.boardingReturnV13) nativeBoardingCallbacksRefV13.current.onBoardingStateV13?.(game.boardingReturnV13, game.paused);
       }
       frameId = requestAnimationFrame(frame);
     };
@@ -14265,6 +14682,9 @@ export default function HuntCanvas({
       requestAbortRef.current = () => undefined;
       requestRetreatRefV1.current = () => undefined;
       requestSuspendRef.current = () => undefined;
+      beginBoardingReturnRefV13.current = () => undefined;
+      retryBoardingCheckpointRefV13.current = () => undefined;
+      boardingNativePersistenceV13.delete(game);
       pauseForHostRef.current = () => undefined;
       companionCommandRef.current = () => undefined;
       podCommandRef.current = () => undefined;
@@ -14278,6 +14698,8 @@ export default function HuntCanvas({
     frozenHound,
     frozenHeavyWear,
     frozenCustomLevel,
+    frozenNativeBoardingV13,
+    frozenBoardingCaptivesV10,
     frozenPreyContinuityV1,
     hardcoreHunt,
     insertionRunId,
@@ -14772,6 +15194,9 @@ export default function HuntCanvas({
                 Les systèmes sont figés. Reprends quand tu es prêt à honorer le
                 rite.
               </p>
+              {ui.boardingCheckpointBlockedV13 && <p role="alert" style={styles.modalCopy}>
+                Le point de reprise n’a pas été enregistré. Réessaie la sauvegarde avant de reprendre l’évacuation.
+              </p>}
               <FieldPackV112 {...ui.fieldPackV112} onAction={(action,id)=>fieldPackActionRefV112.current(action,id)}/>
               {companionOrders()}
               <div style={styles.modalActions}>
@@ -14779,16 +15204,23 @@ export default function HuntCanvas({
                   type="button"
                   onClick={() => togglePauseRef.current()}
                   style={styles.primaryButton}
+                  disabled={ui.boardingCheckpointBlockedV13}
                 >
                   Reprendre
                 </button>
-                <button
+                {ui.boardingCheckpointBlockedV13 && <button type="button"
+                  data-native-boarding-retry-v13
+                  onClick={() => retryBoardingCheckpointRefV13.current()}
+                  style={styles.primaryButton}>
+                  Réessayer la sauvegarde
+                </button>}
+                {(!frozenNativeBoardingV13 || ui.boardingReturnActiveV13 && !!onBoardingSuspendV13) && <button
                   type="button"
                   onClick={() => requestSuspendRef.current()}
                   style={styles.secondaryButton}
                 >
                   Suspendre et sauvegarder
-                </button>
+                </button>}
                 {!isShipBoardingHost && <button
                   type="button"
                   onClick={() => requestRetreatRefV1.current()}
@@ -14797,48 +15229,50 @@ export default function HuntCanvas({
                 >
                   Ordonner le repli vers le vaisseau
                 </button>}
-                <button
+                {!ui.boardingReturnActiveV13 && <button
                   type="button"
                   onClick={() => requestAbortRef.current()}
                   style={styles.ghostButton}
                 >
                   {isShipBoardingHost ? "Décrocher et regagner le sas d'amarrage" : "Abandonner la chasse"}
-                </button>
+                </button>}
               </div>
               <HuntWristcomp
                 expanded state={ui.wristcomp} elapsed={ui.elapsed} playerX={ui.playerX} playerY={ui.playerY}
                 onPin={id => wristcompPinRef.current(id)}
               />
-              {localMapAvailableV1 && <div className={presentationStyles.mapLegend} role="note" data-hunt-map-scale="local">
-                <strong>Plan local · salles, étages et passages</strong>
-                <p>Cette vue détaille les connexions et la hauteur des salles autour de toi. Plusieurs salles ou étages peuvent appartenir au même secteur de chasse.</p>
-              </div>}
-              {mission.id === PILOT_MISSION_ID && (
-                <PilotExplorationMap progress={ui.exploration} playerX={ui.playerX} playerY={ui.playerY} />
-              )}
-              {mission.id === ICE_MISSION_ID && (
-                <IceExplorationMap progress={ui.exploration} playerX={ui.playerX} playerY={ui.playerY} />
-              )}
-              {isExpansionExplorationMission(mission.id) && (
-                <ExpansionExplorationMap
+              {!isShipBoardingHost && <>
+                {localMapAvailableV1 && <div className={presentationStyles.mapLegend} role="note" data-hunt-map-scale="local">
+                  <strong>Plan local · salles, étages et passages</strong>
+                  <p>Cette vue détaille les connexions et la hauteur des salles autour de toi. Plusieurs salles ou étages peuvent appartenir au même secteur de chasse.</p>
+                </div>}
+                {mission.id === PILOT_MISSION_ID && (
+                  <PilotExplorationMap progress={ui.exploration} playerX={ui.playerX} playerY={ui.playerY} />
+                )}
+                {mission.id === ICE_MISSION_ID && (
+                  <IceExplorationMap progress={ui.exploration} playerX={ui.playerX} playerY={ui.playerY} />
+                )}
+                {isExpansionExplorationMission(mission.id) && (
+                  <ExpansionExplorationMap
+                    missionId={mission.id}
+                    progress={ui.exploration}
+                    playerX={ui.playerX}
+                    playerY={ui.playerY}
+                  />
+                )}
+                <div className={presentationStyles.mapLegend} role="note" data-hunt-map-scale="regional">
+                  <strong>Vue régionale · secteurs du trajet</strong>
+                  <p>Cette vue situe ton avancée d’ouest en est dans la zone de chasse. Elle regroupe les lieux par secteur sans représenter leurs étages.</p>
+                  {localMapAvailableV1 && <p>Les deux repères suivent la même position réelle : le nom précis d’une salle et celui de son secteur peuvent donc différer. Les « ? » désignent des lieux encore inexplorés ; aucune carte ne téléporte le chasseur.</p>}
+                </div>
+                <ExplorationMap
                   missionId={mission.id}
-                  progress={ui.exploration}
                   playerX={ui.playerX}
-                  playerY={ui.playerY}
+                  visitedScreenIds={ui.visitedScreenIds}
+                  objectiveLabel={ui.objective}
+                  fieldPin={ui.wristcomp.pin}
                 />
-              )}
-              <div className={presentationStyles.mapLegend} role="note" data-hunt-map-scale="regional">
-                <strong>Vue régionale · secteurs du trajet</strong>
-                <p>Cette vue situe ton avancée d’ouest en est dans la zone de chasse. Elle regroupe les lieux par secteur sans représenter leurs étages.</p>
-                {localMapAvailableV1 && <p>Les deux repères suivent la même position réelle : le nom précis d’une salle et celui de son secteur peuvent donc différer. Les « ? » désignent des lieux encore inexplorés ; aucune carte ne téléporte le chasseur.</p>}
-              </div>
-              <ExplorationMap
-                missionId={mission.id}
-                playerX={ui.playerX}
-                visitedScreenIds={ui.visitedScreenIds}
-                objectiveLabel={ui.objective}
-                fieldPin={ui.wristcomp.pin}
-              />
+              </>}
             </div>
           </div>
           </HuntViewportDialogV79>

@@ -1,4 +1,5 @@
-import { resolvePlatformMotion } from "./platformCollision";
+import { resolvePlatformMotionWithTraceV13 } from "./platformCollision";
+import { clampPlatformMotionTraceV13, type PlatformMotionTraceV13 } from "./platformMotionTraceV13";
 import type { WorldPlatform } from "./worldBlueprints";
 
 /**
@@ -140,9 +141,9 @@ export const BOARDING_RETURN_CLIMB_SPEED_V7 = { up: 210, down: 175 } as const;
 export function stepBoardingReturnMotionV7(
   body: BoardingReturnBodyV7, world: BoardingReturnWorldV7,
   input: BoardingReturnMotionInputV7,
-): {body: BoardingReturnBodyV7; progress: number; hitWall:boolean} {
+): {body: BoardingReturnBodyV7; progress: number; hitWall:boolean;trace:PlatformMotionTraceV13} {
   const dt = clamp(input.dt, 0, .15);
-  if (!dt) return {body, progress:body.x+body.width/2, hitWall:false};
+  if (!dt) return {body, progress:body.x+body.width/2, hitWall:false,trace:[]};
   const centerX = body.x + body.width / 2;
   const desiredCenter = clamp(input.desiredProgress, body.width/2,
     world.width - body.width/2);
@@ -179,10 +180,11 @@ export function stepBoardingReturnMotionV7(
     .filter(p=>!climbing || p.collision === "solid")
     .map(p=>({...p, material:"metal" as const, routeId:"ground" as const,
       noiseMultiplier:1, trackPersistence:0}));
-  const moved = resolvePlatformMotion(
+  const solved = resolvePlatformMotionWithTraceV13(
     {...body,velocityY},
     {x:clamp(targetX,0,world.width-body.width),y:targetY},
     platforms,world.floorY);
+  const moved=solved.motion;
   const y = Math.max(world.minY,moved.y);
   const actual:BoardingReturnBodyV7 = {
     ...body, x:clamp(moved.x,0,world.width-body.width),y,
@@ -193,7 +195,9 @@ export function stepBoardingReturnMotionV7(
   const reachedEnd = actual.x >= world.width-actual.width-.001 &&
     input.desiredProgress >= world.width-actual.width/2-.001;
   return {body:actual, progress:reachedEnd?world.width:actual.x+actual.width/2,
-    hitWall:moved.hitWall};
+    hitWall:moved.hitWall,trace:clampPlatformMotionTraceV13(solved.trace,{
+      minX:0,maxX:world.width-body.width,minY:world.minY,
+    })};
 }
 
 /** Portion of a linear body sweep spent overlapping a hazard. Testing the
@@ -241,15 +245,27 @@ export function boardingReturnHazardDamageV7(
   world: BoardingReturnWorldV7,
   before: BoardingReturnBodyV7, after: BoardingReturnBodyV7,
   elapsed: number, dt: number, residual: number,
+  trace?:PlatformMotionTraceV13,
 ): { damage:number; residual:number } {
   let total = residual;
   if (!Number.isFinite(dt) || dt <= 0) return { damage: 0, residual };
+  // Legacy callers supplying only endpoints describe a linear sweep. Current
+  // return movement supplies the exact native contacts and remaining slides.
+  const segments=trace??[{
+    from:{x:before.x,y:before.y},to:{x:after.x,y:after.y},startTime:0,endTime:1,
+  }];
   for (const h of world.hazards) {
     if (h.damagePerSecond <= 0) continue;
-    const overlap = hazardOverlapIntervalV7(before, after, h);
-    if (!overlap) continue;
-    total += activeHazardSecondsV7(elapsed + overlap[0] * dt,
-      elapsed + overlap[1] * dt, h.cycle) * h.damagePerSecond;
+    for(const segment of segments){
+      const duration=segment.endTime-segment.startTime;
+      if(duration<=0)continue;
+      const overlap=hazardOverlapIntervalV7(
+        {...before,...segment.from},{...before,...segment.to},h);
+      if(!overlap)continue;
+      total+=activeHazardSecondsV7(
+        elapsed+(segment.startTime+overlap[0]*duration)*dt,
+        elapsed+(segment.startTime+overlap[1]*duration)*dt,h.cycle)*h.damagePerSecond;
+    }
   }
   const damage=Math.floor(total + 1e-9);
   return {damage,residual:Math.max(0, total-damage)};

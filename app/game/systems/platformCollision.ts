@@ -1,4 +1,6 @@
 import type { WorldPlatform, WorldRect } from "./worldBlueprints";
+import type { PlatformMotionTraceSegmentV13, PlatformMotionTraceV13 } from "./platformMotionTraceV13";
+export type { PlatformMotionTraceSegmentV13, PlatformMotionTraceV13 } from "./platformMotionTraceV13";
 
 export interface PlatformMotionBody extends WorldRect {
   velocityX: number;
@@ -89,6 +91,29 @@ export function resolvePlatformMotion(
   platforms: readonly WorldPlatform[],
   floorY: number,
 ): PlatformMotionResult {
+  return resolvePlatformMotionCore(body,desired,platforms,floorY);
+}
+
+/** Same solve and result as the historical API, with an opt-in transient
+ * trace of collision contacts, slides and stationary time within the frame. */
+export function resolvePlatformMotionWithTraceV13(
+  body:PlatformMotionBody,
+  desired:{x:number;y:number},
+  platforms:readonly WorldPlatform[],
+  floorY:number,
+):{motion:PlatformMotionResult;trace:PlatformMotionTraceV13} {
+  const trace:PlatformMotionTraceSegmentV13[]=[];
+  const motion=resolvePlatformMotionCore(body,desired,platforms,floorY,trace);
+  return {motion,trace};
+}
+
+function resolvePlatformMotionCore(
+  body:PlatformMotionBody,
+  desired:{x:number;y:number},
+  platforms:readonly WorldPlatform[],
+  floorY:number,
+  trace?:PlatformMotionTraceSegmentV13[],
+):PlatformMotionResult {
   if (![body.x, body.y, body.width, body.height, body.velocityX, body.velocityY, desired.x, desired.y, floorY].every(Number.isFinite) ||
       body.width <= 0 || body.height <= 0) {
     throw new RangeError("Platform motion requires finite coordinates and a positive body size");
@@ -102,6 +127,7 @@ export function resolvePlatformMotion(
   let velocityY = body.velocityY;
   let hitWall = false;
   let hitCeiling = false;
+  let traceTime = 0;
   const embedded = new Set<WorldPlatform>();
 
   for (const platform of platforms) {
@@ -142,14 +168,27 @@ export function resolvePlatformMotion(
         contact = { time: Math.min(contact.time, next.time), normalX: contact.normalX || next.normalX, normalY: contact.normalY || next.normalY };
       }
     }
-    if (!contact) { x += dx; y += dy; break; }
+    if (!contact) {
+      const fromX=x,fromY=y;
+      x += dx; y += dy;
+      if(trace)trace.push({from:{x:fromX,y:fromY},to:{x,y},startTime:traceTime,endTime:1});
+      traceTime=1;
+      break;
+    }
+    const fromX=x,fromY=y;
     x += dx * contact.time;
     y += dy * contact.time;
+    const nextTime=traceTime+(1-traceTime)*contact.time;
+    if(trace&&nextTime>traceTime)
+      trace.push({from:{x:fromX,y:fromY},to:{x,y},startTime:traceTime,endTime:nextTime});
+    traceTime=nextTime;
     dx *= 1 - contact.time;
     dy *= 1 - contact.time;
     if (contact.normalX !== 0) { dx = 0; velocityX = 0; hitWall = true; }
     if (contact.normalY !== 0) { dy = 0; velocityY = 0; hitCeiling ||= contact.normalY > 0; }
   }
+  if(trace&&traceTime<1)
+    trace.push({from:{x,y},to:{x,y},startTime:traceTime,endTime:1});
 
   // A body can slide off the edge after landing in this frame; only its final
   // support counts as grounded. A later frame resumes gravity normally.

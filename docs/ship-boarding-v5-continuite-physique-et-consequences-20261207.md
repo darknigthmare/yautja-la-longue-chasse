@@ -1,5 +1,7 @@
 # V5 — Continuité physique de l'abordage, équipages, extraction et sort des coques
 
+**Mise à jour V13, 8 décembre 2026 :** le premier volet du bloc P0 est raccordé : même instance `HuntCanvas`, IA/projectiles/acteurs conservés et reprise native pendant la décision et le retour. Voir [changements et preuves V13](ship-boarding-v13-validation-20261208.md). Le contrat ci-dessous garde les exigences plus larges : ascenseurs, navigation globale, populations, propriété/remorquage et art final ne sont pas déclarés livrés par cette continuité.
+
 **Projet :** Yautja — La Longue Chasse · **Date :** 7 décembre 2026
 **Suivi :** PR #270 (brouillon) · **Nature de ce document :** contrat de développement des chantiers ouverts, pas affirmation de livraison.
 **Systèmes de départ vérifiés :** `ShipBoardingV1`, `HuntCanvas`, `shipBoardingResolutionV2`, `shipBoardingResumeV4`, `shipBoardingJournalV2`, `GameClient` et route V159.

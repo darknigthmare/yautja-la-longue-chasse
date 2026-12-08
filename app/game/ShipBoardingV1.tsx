@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import styles from "./ShipBoardingV1.module.css";
 import ShipHullImage from "./ShipHullImage";
 import { shipForId, shipProfileAssetPath, type ShipId } from "./shipCatalogue";
@@ -18,9 +18,14 @@ import {
   type BoardingApproachV2, type BoardingEscapeStateV2, type BoardingSabotageV2,
 } from "./systems/shipBoardingResolutionV2";
 import ShipBoardingEscapeV2 from "./ShipBoardingEscapeV2";
+import ShipBoardingNativeHudV13 from "./ShipBoardingNativeHudV13";
+import type { HuntPersistencePayload } from "./HuntCanvas";
 import type { GameMusicContext, GameSfxId } from "./sound";
 import type { DifficultyId, HunterAppearance, Loadout, MissionResult, PlayerInventory } from "./types";
 import type { ShipBoardingResumeV4 } from "./systems/shipBoardingResumeV4";
+import type { ShipBoardingSavedResumeV13 } from "./systems/shipBoardingNativeResumeV13";
+import type { BoardingNativeInputV13, BoardingNativeReturnRequestV13,
+  BoardingNativeSessionV13 } from "./systems/shipBoardingNativeSessionV13";
 import { expeditionMember, type ExpeditionMemberId, type PlanetInsertionPlan } from "./systems/planetInsertion";
 import { boardingCrewOutcomeV6 } from "./systems/shipBoardingCrewV6";
 
@@ -59,40 +64,68 @@ export interface ShipBoardingV1Props {
   onMusicContext?(context: GameMusicContext | null): void;
   onComplete(result: ShipBoardingResultV1): void;
   /** Only route-encounter boardings have durable checkpoint ownership. */
-  resume?: ShipBoardingResumeV4 | null;
+  resume?: ShipBoardingSavedResumeV13 | null;
   /** Must confirm the initial checkpoint before the evacuation begins. */
   onEscapeCheckpoint?(state: BoardingEscapeStateV2,
     decision: ShipBoardingResumeV4["decision"], base: ShipBoardingResultV1): boolean;
+  onNativeCheckpoint?(base: ShipBoardingResultV1, persistence: HuntPersistencePayload): boolean;
+  /** Commits the physical terminal result before its vignette, including a loss. */
+  onNativeResult?(result: ShipBoardingResultV1): boolean;
   onExit?(): void;
 }
 type Phase = "briefing" | "hunt" | "decision" | "escape" | "departure" | "debrief";
 
 export function ShipBoardingV1(props: ShipBoardingV1Props) {
-  const { direction, shipClassId, seed, enemyName, onComplete, onExit } = props;
-  const [phase, setPhase] = useState<Phase>(() => props.resume ? "escape" : "briefing");
-  const [approach, setApproach] = useState<BoardingApproachV2>(() => props.resume?.approach ?? "assault");
+  const { direction, shipClassId, seed, enemyName, onComplete, onExit,
+    onNativeCheckpoint, onNativeResult, onEscapeCheckpoint, onSound, playerHullPercent } = props;
+  // Campaign writes normalize/clone these objects. Their new identities must
+  // never recreate the native engine, reset projectiles or replay insertion.
+  const [runtime] = useState(() => ({ loadout: props.loadout, inventory: props.inventory,
+    appearance: props.appearance, difficulty: props.difficulty, controlBindings: props.controlBindings,
+    huntAccessibility: props.huntAccessibility, reducedGore: props.reducedGore ?? false,
+    screenShake: props.screenShake ?? true, highContrastVision: props.highContrastVision ?? false }));
+  const [initialResume] = useState(props.resume ?? null);
+  const legacyResume = initialResume?.version === 1 ? initialResume : null;
+  const nativeResume = initialResume?.version === 2 ? initialResume : null;
+  const [nativeSession, setNativeSession] = useState<BoardingNativeSessionV13 | null>(() =>
+    nativeResume ? (nativeResume.nativeV13.snapshot.checkpoint as unknown as {
+      boardingReturnV13: BoardingNativeSessionV13;
+    }).boardingReturnV13 : null);
+  const nativeSessionRef = useRef(nativeSession);
+  const nativeEnabled = direction === "attack" && !legacyResume;
+  const [nativeRequest, setNativeRequest] = useState<BoardingNativeReturnRequestV13>();
+  const nativeRequestId = useRef(0);
+  const [nativeInput, setNativeInput] = useState<BoardingNativeInputV13>({});
+  const [nativePaused, setNativePaused] = useState(!!nativeResume);
+  const [nativeResumeError, setNativeResumeError] = useState(false);
+  const [nativeResultSaveError, setNativeResultSaveError] = useState(false);
+  const nativeResultCommitted = useRef(false);
+  const [phase, setPhase] = useState<Phase>(() => nativeSession?.phase === "decision" ? "decision" : initialResume ? "escape" : "briefing");
+  const [approach, setApproach] = useState<BoardingApproachV2>(() => initialResume?.approach ?? "assault");
   const [method, setMethod] = useState<BoardingSabotageV2>("overload");
   const [baseResult, setBaseResult] = useState<ShipBoardingResultV1 | null>(
-    () => props.resume?.baseResult ?? null);
+    () => initialResume?.baseResult ?? null);
+  const baseResultRef = useRef(baseResult);
   const [result, setResult] = useState<ShipBoardingResultV1 | null>(null);
   const [escape, setEscape] = useState<BoardingEscapeStateV2 | null>(
-    () => props.resume?.escape ?? null);
+    () => legacyResume?.escape ?? nativeSession?.escape ?? null);
   const [departureChoice, setDepartureChoice] = useState<"claim" | "leave" | "withdraw" | null>(
-    () => props.resume?.decision === "sabotage" ? null : props.resume?.decision ?? null);
+    () => { const choice = legacyResume?.decision ?? nativeSession?.decision;
+      return choice === "sabotage" ? null : choice ?? null; });
   const [checkpointError, setCheckpointError] = useState(false);
   const [selectedCrewV6, setSelectedCrewV6] = useState<ExpeditionMemberId[]>([]);
   const eligibleCrewV6 = [...new Set((props.boardingCrewCandidatesV6 ?? [])
     .filter(id => !!expeditionMember(id)))].slice(0, 5);
   const readyCrewV6 = direction === "attack" && !!props.boardingRunIdV6 &&
     selectedCrewV6.length === 2 && selectedCrewV6.every(id => eligibleCrewV6.includes(id));
-  const crewPlanV6: PlanetInsertionPlan | undefined = readyCrewV6 ? {
+  const crewPlanV6: PlanetInsertionPlan | undefined = nativeResume?.baseResult.boardingCrewWitnessV6?.plan ?? (readyCrewV6 ? {
     version: 1, method: "ship", team: "triad",
     memberIds: [selectedCrewV6[0], selectedCrewV6[1]],
-  } : undefined;
+  } : undefined);
   // Actual hazard instance from the finished HuntCanvas, not a fictional
   // second set of generated doors. Optional on resumed V4 archives.
   const [worldHazardsV5, setWorldHazardsV5] = useState<MissionResult["boardingWorldHazardsV5"]>();
-  const [worldHazardElapsedV5, setWorldHazardElapsedV5] = useState(0);
+  const [worldHazardElapsedV5, setWorldHazardElapsedV5] = useState(nativeResume?.nativeV13.elapsed ?? 0);
   /** The exact same 2D platforms, climbables, hazards and player Y as the hunt. */
   const [worldGeometryV7, setWorldGeometryV7] = useState<MissionResult["boardingWorldGeometryV7"]>();
   const effectiveApproach = direction === "attack" ? approach : "assault";
@@ -101,18 +134,30 @@ export function ShipBoardingV1(props: ShipBoardingV1Props) {
     [direction, shipClassId, seed, enemyName, effectiveApproach],
   );
   const { briefing, mission, level, errors, captivesV10 } = boarding;
+  const restoredPlayer = nativeResume ? (nativeResume.nativeV13.snapshot.checkpoint as unknown as {
+    player: NonNullable<MissionResult["boardingWorldGeometryV7"]>["player"];
+  }).player : null;
+  const returnGeometry = worldGeometryV7 ?? (restoredPlayer ? {
+    width: level.world.width, floorY: level.world.floorY, minY: level.world.minY ?? 0, player: restoredPlayer,
+    platforms: level.world.platforms.map(({ id, x, y, width, height, collision }) => ({ id, x, y, width, height, collision })),
+    climbables: level.world.climbables.map(({ id, kind, x, y, width, height }) => ({ id, kind, x, y, width, height })),
+    hazards: level.world.hazards.map(({ id, kind, x, y, width, height, damagePerSecond, cycle }) =>
+      ({ id, kind, x, y, width, height, damagePerSecond, cycle: cycle ?? null })),
+  } : undefined);
+  const returnHazards = worldHazardsV5 ?? (nativeResume ? returnGeometry?.hazards : undefined);
   const rootRef = useRef<HTMLElement>(null);
   const settled = useRef(false);
   const reported = useRef(false);
+  const nativeFinished = useRef(false);
   // One original procedural explosion cue synchronized with the CSS space vignette.
   // No extracted sound from films or licensed recordings.
   useEffect(() => {
     if (phase !== "departure" || result?.shipFate !== "destroyed") return;
     const timer = window.setTimeout(() => {
-      if (!document.hidden) props.onSound?.("pod-detonate");
+      if (!document.hidden) onSound?.("pod-detonate");
     }, 2800);
     return () => window.clearTimeout(timer);
-  }, [phase, result?.shipFate, props.onSound]);
+  }, [phase, result?.shipFate, onSound]);
 
   // HuntCanvas and the real-time escape own their gamepads; menu navigation
   // must not steal buttons or synthesize an exit during those phases.
@@ -145,10 +190,10 @@ export function ShipBoardingV1(props: ShipBoardingV1Props) {
       const planned = prepareBoardingReturnV2(briefing.decks, seed, effectiveApproach,
         base.hostileAlertsV2 ?? 0, base.exitVitalsV2,
         base.survivingHostilesV3 ?? [], base.exitPositionV3,
-        props.playerHullPercent, missionResult.boardingWorldHazardsV5,
+        playerHullPercent, missionResult.boardingWorldHazardsV5,
         missionResult.boardingHazardElapsedV5 ?? 0, base.boardingCrewWitnessV6,
         missionResult.boardingWorldGeometryV7,base.boardingCaptivesWitnessV10);
-      if (props.onEscapeCheckpoint?.(planned, "withdraw", base) === false) {
+      if (onEscapeCheckpoint?.(planned, "withdraw", base) === false) {
         setCheckpointError(true);
         setBaseResult(base);
         setPhase("decision");
@@ -174,19 +219,97 @@ export function ShipBoardingV1(props: ShipBoardingV1Props) {
       setPhase("debrief");
     }
   }, [direction, effectiveApproach, briefing.decks, seed,
-    props.playerHullPercent, props.onEscapeCheckpoint]);
+    playerHullPercent, onEscapeCheckpoint]);
   const finish = useCallback((missionResult: MissionResult) => settle(missionResult, false), [settle]);
   const abort = useCallback((missionResult: MissionResult) => settle(missionResult, true), [settle]);
+
+  const nativeCheckpoint = useCallback((persistence: HuntPersistencePayload) => {
+    // A terminal transaction has taken ownership. The last Canvas frame must
+    // not put a running checkpoint back after that transaction cleared it.
+    if (nativeFinished.current) return true;
+    const base = baseResultRef.current;
+    const accepted = !!base && onNativeCheckpoint?.(base, persistence) !== false;
+    setCheckpointError(!accepted);
+    return accepted;
+  }, [onNativeCheckpoint]);
+  const nativeDecision = useCallback(({ report, persistence }: {
+    report: MissionResult; persistence: HuntPersistencePayload;
+  }) => {
+    const base = { ...shipBoardingOutcomeV1(report, direction), approach: effectiveApproach };
+    baseResultRef.current = base;
+    setBaseResult(base);
+    setWorldHazardsV5(report.boardingWorldHazardsV5);
+    setWorldHazardElapsedV5(report.boardingHazardElapsedV5 ?? persistence.elapsed);
+    setWorldGeometryV7(report.boardingWorldGeometryV7);
+    setPhase("decision");
+    setCheckpointError(onNativeCheckpoint?.(base, persistence) === false);
+  }, [direction, effectiveApproach, onNativeCheckpoint]);
+  const nativeState = useCallback((session: BoardingNativeSessionV13, paused = false) => {
+    if (nativeFinished.current) return;
+    nativeSessionRef.current = session;
+    setNativeSession(session);
+    setNativePaused(paused);
+    setEscape(session.escape);
+    if (session.phase === "return") {
+      setPhase("escape");
+      setDepartureChoice(session.decision === "sabotage" ? null : session.decision);
+    }
+  }, []);
+  const requestNativeReturn = (decision: BoardingNativeReturnRequestV13["decision"], planned: BoardingEscapeStateV2) => {
+    setCheckpointError(false);
+    setNativeInput({});
+    setNativeRequest({ id: ++nativeRequestId.current, decision, initial: planned });
+  };
+  const commitNativeResult = useCallback((outcome: ShipBoardingResultV1): boolean => {
+    if (nativeResultCommitted.current) return true;
+    if (!onNativeResult) return true;
+    const accepted = onNativeResult(outcome);
+    nativeResultCommitted.current = accepted;
+    setNativeResultSaveError(!accepted);
+    return accepted;
+  }, [onNativeResult]);
+  const finishNative = useCallback(({ report, escape: finalEscape }: {
+    report: MissionResult; escape: BoardingEscapeStateV2;
+  }) => {
+    const observed = baseResultRef.current;
+    if (!observed || nativeFinished.current) return;
+    const terminal = shipBoardingOutcomeV1(report, direction);
+    const sourceCrew = observed.boardingCrewWitnessV6;
+    const finalCrew = terminal.boardingCrewWitnessV6;
+    if (Boolean(sourceCrew) !== Boolean(finalCrew) || sourceCrew && finalCrew &&
+        (sourceCrew.runId !== finalCrew.runId || JSON.stringify(sourceCrew.plan) !== JSON.stringify(finalCrew.plan) ||
+          sourceCrew.members.some((member, index) => member.id !== finalCrew.members[index]?.id))) {
+      setNativeResumeError(true); return;
+    }
+    // The final native witness includes real aid/medicomp and wounds during the
+    // return. It is not a fabricated health increase in the interim V4 engine.
+    const base: ShipBoardingResultV1 = { ...observed,
+      dishonour: Math.max(observed.dishonour, terminal.dishonour),
+      hostileAlertsV2: terminal.hostileAlertsV2 ?? observed.hostileAlertsV2,
+      ...(finalCrew ? { boardingCrewWitnessV6: finalCrew } : {}),
+      ...(terminal.boardingCaptivesWitnessV10 ? { boardingCaptivesWitnessV10: terminal.boardingCaptivesWitnessV10 } : {}),
+    };
+    const decision = observed.outcome === "withdrawn" ? "withdraw" : finalEscape.mission === "sabotage" ? "sabotage"
+      : nativeSessionRef.current?.decision === "claim" && !finalEscape.reactorDisarmedV5 ? "claim" : "leave";
+    const outcome = decision === "withdraw" ? resolveBoardingWithdrawalV3(base, effectiveApproach, finalEscape)
+      : decision === "sabotage" ? resolveBoardingDepartureV2(base, "sabotage", effectiveApproach, finalEscape)
+        : finalEscape.status === "lost" ? resolveBoardingLostV6(base, effectiveApproach, finalEscape)
+          : resolveBoardingDepartureV2(base, decision, effectiveApproach, finalEscape);
+    nativeFinished.current = true;
+    setResult(outcome);
+    setPhase(commitNativeResult(outcome) ? "departure" : "debrief");
+  }, [direction, effectiveApproach, commitNativeResult]);
 
   const selectDeparture = (decision: "leave" | "claim") => {
     if (!baseResult) return;
     const planned = prepareBoardingReturnV2(briefing.decks, seed, effectiveApproach,
       baseResult.hostileAlertsV2 ?? 0, baseResult.exitVitalsV2,
       baseResult.survivingHostilesV3 ?? [], baseResult.exitPositionV3,
-      props.playerHullPercent, worldHazardsV5, worldHazardElapsedV5,
-      baseResult.boardingCrewWitnessV6, worldGeometryV7,
+      playerHullPercent, returnHazards, worldHazardElapsedV5,
+      baseResult.boardingCrewWitnessV6, returnGeometry,
       baseResult.boardingCaptivesWitnessV10);
-    if (props.onEscapeCheckpoint?.(planned, decision, baseResult) === false) {
+    if (nativeEnabled) { requestNativeReturn(decision, planned); return; }
+    if (onEscapeCheckpoint?.(planned, decision, baseResult) === false) {
       setCheckpointError(true);
       return;
     }
@@ -200,10 +323,11 @@ export function ShipBoardingV1(props: ShipBoardingV1Props) {
     const state = prepareBoardingEscapeV2(briefing.decks, seed, method, effectiveApproach,
       baseResult.hostileAlertsV2 ?? 0, baseResult.exitVitalsV2,
       baseResult.survivingHostilesV3 ?? [], baseResult.exitPositionV3,
-      props.playerHullPercent, worldHazardsV5, worldHazardElapsedV5,
-      baseResult.boardingCrewWitnessV6, worldGeometryV7,
+      playerHullPercent, returnHazards, worldHazardElapsedV5,
+      baseResult.boardingCrewWitnessV6, returnGeometry,
       baseResult.boardingCaptivesWitnessV10);
-    if (props.onEscapeCheckpoint?.(state, "sabotage", baseResult) === false) {
+    if (nativeEnabled) { requestNativeReturn("sabotage", state); return; }
+    if (onEscapeCheckpoint?.(state, "sabotage", baseResult) === false) {
       setCheckpointError(true);
       return;
     }
@@ -230,10 +354,44 @@ export function ShipBoardingV1(props: ShipBoardingV1Props) {
     setPhase("departure");
   }, [baseResult, effectiveApproach, departureChoice]);
   const report = () => {
-    if (reported.current || !result) return;
+    if (reported.current || !result || nativeResultSaveError) return;
     reported.current = true;
     onComplete(result);
   };
+
+  // The same element path, key and frozen runtime props survive the decision
+  // overlay and return HUD. Only an explicit resume mounts a restored instance.
+  const liveView = (overlay?: ReactNode) => <section ref={rootRef} className={styles.shell}
+    data-gamepad-scene-v1="boarding" data-ship-boarding-v1={phase} data-boarding-native-v13={nativeEnabled}
+    data-direction={direction} data-level-id={level.id} data-approach={effectiveApproach}>
+    <div key="return-hud">{nativeEnabled && phase === "escape" && nativeSession?.escape &&
+      <ShipBoardingNativeHudV13 state={nativeSession.escape} checkpointError={checkpointError} paused={nativePaused} onInput={setNativeInput} />}</div>
+    <div key="live-canvas" className={styles.field} inert={phase === "decision" || nativeResumeError ? true : undefined}
+      aria-hidden={phase === "decision" || nativeResumeError ? true : undefined}>
+      <Suspense fallback={<p className={styles.loading} role="status">Ouverture du sas…</p>}>
+        <HuntCanvas key={level.id} mission={mission} customLevel={level} encounterRun={boarding.encounterRun}
+          boardingCaptivesV10={captivesV10}
+          insertionPlan={crewPlanV6} insertionRunId={crewPlanV6 ?
+            nativeResume?.baseResult.boardingCrewWitnessV6?.runId ?? props.boardingRunIdV6 : undefined}
+          {...runtime} nativeBoardingV13={nativeEnabled}
+          externallyPaused={nativeEnabled && phase === "decision" || nativeResumeError}
+          resumeSnapshot={nativeResume?.nativeV13.snapshot} resumeRetryCheckpoint={null}
+          boardingReturnRequestV13={nativeRequest} boardingInputV13={nativeInput}
+          onBoardingDecisionV13={nativeDecision} onBoardingStateV13={nativeState}
+          onBoardingCheckpointV13={nativeCheckpoint} onBoardingFinishV13={finishNative}
+          onBoardingSuspendV13={onNativeCheckpoint && onExit ? onExit : undefined}
+          onResumeFailure={() => setNativeResumeError(true)}
+          onSound={onSound} onMusicContext={props.onMusicContext} onFinish={finish} onAbort={abort} />
+      </Suspense>
+    </div>
+    {overlay}
+    {nativeResumeError && <div className={styles.nativeDecision} role="alert">
+      <div className={styles.plate}><h2>L’état de cet abordage ne peut pas être validé</h2>
+        <p>La sauvegarde enregistrée reste conservée. Aucun résultat ni récompense n’a été validé.</p>
+        {onExit && <button type="button" className={styles.secondary} onClick={onExit}>Retour à la carte spatiale</button>}
+      </div>
+    </div>}
+  </section>;
 
   if (errors.length > 0) {
     return <section ref={rootRef} className={styles.shell} data-gamepad-scene-v1="boarding" data-ship-boarding-v1="invalid" data-direction={direction}>
@@ -247,42 +405,28 @@ export function ShipBoardingV1(props: ShipBoardingV1Props) {
   }
 
   if (phase === "hunt") {
-    return <section ref={rootRef} className={styles.shell} data-gamepad-scene-v1="boarding" data-ship-boarding-v1="hunt"
-      data-direction={direction} data-level-id={level.id} data-approach={effectiveApproach}>
-      <div className={styles.field}>
-        <Suspense fallback={<p className={styles.loading} role="status">Ouverture du sas…</p>}>
-          <HuntCanvas key={level.id} mission={mission} customLevel={level} encounterRun={boarding.encounterRun}
-            boardingCaptivesV10={captivesV10}
-            insertionPlan={crewPlanV6} insertionRunId={crewPlanV6 ? props.boardingRunIdV6 : undefined}
-            loadout={props.loadout} inventory={props.inventory} appearance={props.appearance} difficulty={props.difficulty}
-            controlBindings={props.controlBindings} huntAccessibility={props.huntAccessibility}
-            reducedGore={props.reducedGore ?? false} screenShake={props.screenShake ?? true}
-            highContrastVision={props.highContrastVision ?? false}
-            onSound={props.onSound} onMusicContext={props.onMusicContext} onFinish={finish} onAbort={abort} />
-        </Suspense>
-      </div>
-    </section>;
+    return liveView();
   }
 
   if (phase === "escape" && escape) {
+    if (nativeEnabled) return liveView();
     return <section ref={rootRef} className={styles.shell} data-gamepad-scene-v1="boarding" data-ship-boarding-v1="escape">
       <ShipBoardingEscapeV2 initial={escape} appearance={props.appearance} loadout={props.loadout}
         playerShipId={props.playerShipId}
         world={level.world} withdrawal={departureChoice === "withdraw"}
-        onCancelSabotage={cancelSabotage} onFinish={finishEscape} onSound={props.onSound}
-        onCheckpoint={state => baseResult && props.onEscapeCheckpoint
-          ? props.onEscapeCheckpoint(state,
+        onCancelSabotage={cancelSabotage} onFinish={finishEscape} onSound={onSound}
+        onCheckpoint={state => baseResult && onEscapeCheckpoint
+          ? onEscapeCheckpoint(state,
             state.mission === "sabotage" ? "sabotage" : departureChoice ?? "leave", baseResult)
           : true} />
     </section>;
   }
 
   if (phase === "decision" && baseResult) {
-    return <section ref={rootRef} className={styles.shell} data-gamepad-scene-v1="boarding"
-      data-ship-boarding-v1="decision" data-approach={effectiveApproach}>
+    const panel = <div className={nativeEnabled ? styles.nativeDecision : undefined}>
       <div className={styles.plate}>
         {checkpointError && <p role="alert" className={styles.honorWarning}>
-          Le point de reprise n'a pas été confirmé : vérifie la sauvegarde avant de quitter le vaisseau.
+          Le point de reprise n’a pas été confirmé : vérifie la sauvegarde avant de quitter le vaisseau.
           Relance ton choix pour réessayer.</p>}
         <p className={styles.eyebrow}>{baseResult.outcome === "withdrawn"
           ? "Repli en attente · " : "Mission de chasse accomplie · "}{briefing.shipLabel}</p>
@@ -296,10 +440,11 @@ export function ShipBoardingV1(props: ShipBoardingV1Props) {
             const planned = prepareBoardingReturnV2(briefing.decks, seed, effectiveApproach,
               baseResult.hostileAlertsV2 ?? 0, baseResult.exitVitalsV2,
               baseResult.survivingHostilesV3 ?? [], baseResult.exitPositionV3,
-              props.playerHullPercent, worldHazardsV5, worldHazardElapsedV5,
-      baseResult.boardingCrewWitnessV6, worldGeometryV7,
+              playerHullPercent, returnHazards, worldHazardElapsedV5,
+      baseResult.boardingCrewWitnessV6, returnGeometry,
       baseResult.boardingCaptivesWitnessV10);
-            if (props.onEscapeCheckpoint?.(planned, "withdraw", baseResult) === false) {
+            if (nativeEnabled) { requestNativeReturn("withdraw", planned); return; }
+            if (onEscapeCheckpoint?.(planned, "withdraw", baseResult) === false) {
               setCheckpointError(true); return;
             }
             setCheckpointError(false); setDepartureChoice("withdraw"); setEscape(planned); setPhase("escape");
@@ -316,18 +461,18 @@ export function ShipBoardingV1(props: ShipBoardingV1Props) {
         </div>}
         {baseResult.outcome === "captured" && <>
         <h3>Sabotage : armer physiquement les machines</h3>
-        <p>Il faut quitter ce sas, traverser jusqu'aux machines ou à la passerelle
+        <p>Il faut quitter ce sas, traverser jusqu’aux machines ou à la passerelle
           pour programmer le réacteur ou poser les charges sur place. Aucun compte à rebours
-          n'est déclenché avant l'armement réel. Une fois la surcharge engagée, regagne
+          n’est déclenché avant l’armement réel. Une fois la surcharge engagée, regagne
           le premier sas avant la rupture de coque.</p>
         <div className={styles.methodChoices} role="group" aria-label="Méthode de sabotage">
           <button type="button" aria-pressed={method === "overload"} onClick={() => setMethod("overload")}>Surcharge rapide</button>
           <button type="button" aria-pressed={method === "charges"} onClick={() => setMethod("charges")}>Charges de démolition</button>
           <button type="button" aria-pressed={method === "delayed"} onClick={() => setMethod("delayed")}>Surcharge différée</button>
         </div>
-        <p className={styles.honorWarning}>Code d'honneur : la destruction ne vaut pas automatiquement un trophée.
+        <p className={styles.honorWarning}>Code d’honneur : la destruction ne vaut pas automatiquement un trophée.
           Vérifie les captifs et les non-combattants avant de condamner une coque. Toute violation constatée pendant la
-          chasse reste dans le rapport, quelle que soit l'approche choisie.</p>
+          chasse reste dans le rapport, quelle que soit l’approche choisie.</p>
         <div className={styles.actions}>
           <button type="button" className={styles.primary} onClick={sabotage} data-boarding-departure="sabotage">
             Rejoindre les machines et préparer le sabotage
@@ -335,7 +480,9 @@ export function ShipBoardingV1(props: ShipBoardingV1Props) {
         </div>
         </>}
       </div>
-    </section>;
+    </div>;
+    return nativeEnabled ? liveView(panel) : <section ref={rootRef} className={styles.shell}
+      data-gamepad-scene-v1="boarding" data-ship-boarding-v1="decision" data-approach={effectiveApproach}>{panel}</section>;
   }
 
   if (phase === "departure" && result) {
@@ -390,6 +537,12 @@ export function ShipBoardingV1(props: ShipBoardingV1Props) {
         <p className={styles.eyebrow}>Rapport de bord · {briefing.shipLabel}</p>
         <h2 className={styles.title}>{debrief.title}</h2>
         <p className={styles.lead} role="status">{debrief.body}</p>
+        {nativeResultSaveError && <div role="alert" className={styles.honorWarning} data-boarding-result-save-refused>
+          <p>Le résultat de cet abordage n’a pas pu être enregistré. La partie est terminée ; garde cet écran ouvert et réessaie la sauvegarde avant de quitter.</p>
+          <button type="button" className={styles.primary} onClick={() => {
+            if (commitNativeResult(result)) setPhase("departure");
+          }}>Réessayer l’enregistrement du résultat</button>
+        </div>}
         <dl className={styles.ledger}>
           <div><dt>Navire</dt><dd>{briefing.shipLabel}</dd></div>
           <div><dt>{direction === "attack" ? "Maître du bord" : "Chef d'abordage"}</dt><dd>{briefing.bossName}</dd></div>
@@ -423,7 +576,8 @@ export function ShipBoardingV1(props: ShipBoardingV1Props) {
             <dd>{result.dishonour === 0 ? "Aucune" : result.dishonour}</dd></div>
         </dl>
         <div className={styles.actions}>
-          <button type="button" className={styles.primary} data-ship-boarding-continue onClick={report} autoFocus>
+          <button type="button" className={styles.primary} data-ship-boarding-continue onClick={report} autoFocus
+            disabled={nativeResultSaveError}>
             {direction === "defence" ? "Retourner au poste de commandement" : "Regagner la carte spatiale"}
           </button>
         </div>
@@ -441,7 +595,7 @@ export function ShipBoardingV1(props: ShipBoardingV1Props) {
       </header>
       <p className={styles.lead}>{briefing.text}</p>
       {direction === "attack" && <section aria-label="Approche d'abordage">
-        <h3>Choisir l'approche</h3>
+        <h3>Choisir l’approche</h3>
         <div className={styles.approachChoices}>
           <button type="button" aria-pressed={approach === "stealth"} onClick={() => setApproach("stealth")} data-boarding-approach="stealth">
             Infiltration · présence initiale réduite
@@ -451,7 +605,7 @@ export function ShipBoardingV1(props: ShipBoardingV1Props) {
           </button>
         </div>
         <p className={styles.subtitle}>Le camouflage, les sons et les réactions des ennemis restent gérés par le moteur de chasse.
-          L'infiltration ne garantit pas une traversée sans être repéré.</p>
+          L’infiltration ne garantit pas une traversée sans être repéré.</p>
       </section>}
       {direction === "attack" && eligibleCrewV6.length > 0 && <section data-boarding-crew-v6>
         <h3>Escouade embarquée au sas — au choix</h3>
@@ -479,7 +633,7 @@ export function ShipBoardingV1(props: ShipBoardingV1Props) {
       </div>
       <div className={styles.columns}>
         <section>
-          <h3>Ce qu'il faut accomplir</h3>
+          <h3>Ce qu’il faut accomplir</h3>
           <ol className={styles.objectives}>
             {briefing.objectives.map(objective => <li key={objective.id}>
               <strong>{objective.label}</strong><span>{objective.description}</span></li>)}

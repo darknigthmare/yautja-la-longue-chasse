@@ -3,6 +3,8 @@ import { boardingReturnHazardDamageV7, stepBoardingReturnMotionV7,
 import type { BoardingCrewActorV6, BoardingCrewStepV6 } from "./shipBoardingCrewV6";
 import { blockBoardingFollowerByHostilesV12, stepBoardingFollowerNavigationV12 }
   from "./shipBoardingFollowerNavigationV12";
+import { clampPlatformMotionTraceV13, type PlatformMotionTraceSegmentV13 }
+  from "./platformMotionTraceV13";
 
 const clamp=(x:number,lo:number,hi:number)=>Math.min(hi,Math.max(lo,x));
 
@@ -21,6 +23,7 @@ export function stepBoardingCrewPhysicsV8(
     if(member.status==="embarked"||member.status==="left-behind"||!member.physicalBodyV8)return member;
     const next={...member},start=member.physicalBodyV8;
     let body:BoardingReturnBodyV7=start;
+    const trace:PlatformMotionTraceSegmentV13[]=[];
     const center=start.x+start.width/2,feet=start.y+start.height;
     if(input.recall&&next.status==="active")next.order="follow";
     if(input.carry&&next.status==="downed"&&!carrying&&
@@ -38,12 +41,13 @@ export function stepBoardingCrewPhysicsV8(
         body=stepBoardingFollowerNavigationV12(body,hunter,world,input.dt,{
           speed:next.health<next.maxHealth*.3?100:185,
           followDistance:64,hatchInset:58,
-        },input.atHatch);
+        },input.atHatch,trace);
       }else{
         const resting=next.status==="downed"?{...body,climbing:false}:body;
-        body=stepBoardingReturnMotionV7(resting,world,{
+        const moved=stepBoardingReturnMotionV7(resting,world,{
           desiredProgress:center,dt:input.dt,jump:false,climbUp:false,climbDown:false,
-        }).body;
+        });
+        body=moved.body;trace.push(...moved.trace);
       }
       const destination=body.x+body.width/2,direction=Math.sign(destination-center);
       let barrierX=destination;
@@ -53,15 +57,18 @@ export function stepBoardingCrewPhysicsV8(
         if(direction>0&&center<=limit&&barrierX>limit)barrierX=Math.min(barrierX,limit);
         if(direction<0&&center>=limit&&barrierX<limit)barrierX=Math.max(barrierX,limit);
       }
-      if(barrierX!==destination)
+      if(barrierX!==destination){
         body={...body,x:clamp(barrierX-body.width/2,0,world.width-body.width),velocityX:0};
-      body=blockBoardingFollowerByHostilesV12(start,body,world,input.contacts);
+        trace.splice(0,trace.length,...clampPlatformMotionTraceV13(
+          trace,direction>0?{maxX:body.x}:{minX:body.x}));
+      }
+      body=blockBoardingFollowerByHostilesV12(start,body,world,input.contacts,trace);
     }
     next.physicalBodyV8=body;
     next.at=body.x+body.width/2;
     if(next.status==="active"){
       const damage=boardingReturnHazardDamageV7(world,start,body,
-        input.nativeElapsed,input.dt,next.damageRemainderV8??0);
+        input.nativeElapsed,input.dt,next.damageRemainderV8??0,trace);
       let accumulated=damage.damage+damage.residual;
       if(input.sabotageArmed||input.reactorDisarmed)for(const breach of input.breaches){
         if(input.sealedBreaches.includes(breach.id))continue;

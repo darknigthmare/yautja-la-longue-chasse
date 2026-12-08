@@ -7,7 +7,8 @@ import { build } from "esbuild";
 const root = fileURLToPath(new URL("../", import.meta.url));
 const result = await build({ stdin: {
   contents: `export * from './app/game/systems/shipBoardingResumeV4';
-export * from './app/game/systems/shipBoardingResolutionV2';`,
+export * from './app/game/systems/shipBoardingResolutionV2';
+export { drawSpaceTravelContactV1 } from './app/game/systems/spaceTravelBoardingV1';`,
   resolveDir: root,
 }, bundle: true, write: false, format: "esm", platform: "node",
   logLevel: "silent" });
@@ -63,9 +64,22 @@ test("missing checkpoint is legacy-compatible; foreign owner and future version 
   assert.equal(m.inspectShipBoardingResumeV4(null,owner).status,"absent");
   const original=prepare();
   assert.equal(m.inspectShipBoardingResumeV4(original,"wrong-campaign").status,"invalid-save");
-  assert.equal(m.inspectShipBoardingResumeV4({...original,version:2},owner).status,"future-version");
+  assert.equal(m.inspectShipBoardingResumeV4({...original,version:3},owner).status,"future-version");
   const corrupt={...original,contactId:"../different-hull"};
   assert.equal(m.inspectShipBoardingResumeV4(corrupt,owner).status,"invalid-save");
+});
+
+test("the route owner's full live contact is projected onto the checkpoint identity",()=>{
+  const original=prepare();
+  const liveContact=Array.from({length:100},(_,i)=>m.drawSpaceTravelContactV1(owner,
+    `voyage-v159-${i+1}`,"route-oseris-cinder")).find(Boolean);
+  assert.ok(liveContact);
+  const captured=m.captureShipBoardingResumeV4(owner,liveContact,"stealth",original.decision,base,original.escape);
+  assert.ok(captured,"GameClient passes the complete SpaceTravelContact, including presentation fields");
+  assert.equal(captured.contactId,liveContact.contactId);
+  assert.equal(captured.seed,liveContact.seed);
+  assert.equal(Object.hasOwn(captured,"shipName"),false);
+  assert.equal(Object.hasOwn(captured,"direction"),false);
 });
 
 test("closed hatch without separation or invented docked flag is not a recoverable running victory",()=>{

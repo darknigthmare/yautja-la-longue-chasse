@@ -146,7 +146,7 @@
       "category": "qa",
       "id": "browser-keyboard",
       "status": "pending",
-      "detail": "4 scénarios Chromium du véritable composant de retour exécutés : libération, déplacement/pause, portage unique, sas/départ et avertissement de checkpoint. Parcours GameClient complet, sabotage et échelles en navigateur encore à couvrir."
+      "detail": "V13 : 4 scénarios Chromium du vrai host/Canvas/HUD exécutés, continuité, armement/désarmement, portage partagé, sas/poussée, refus/reprise et archive native rechargée. Parcours GameClient complet et navigation globale restent à qualifier."
     },
     {
       "category": "qa",
@@ -170,7 +170,7 @@
       "category": "qa",
       "id": "native-hunt-hazard-v5-2-node",
       "status": "tested-local",
-      "detail": "Tests des dangers source, altitudes, exposition et cycles exécutés dans les 177 tests locaux V12. Trace multi-segments collision/glissement non couverte ; voir rapport V12."
+      "detail": "Régressions V13 exécutées pour faux contacts diagonaux, dangers réellement traversés après collision, temps immobile, cycles et subdivisions. Portée et résultat global dans docs/ship-boarding-v13-validation-20261208.md."
     },
     {
       "category": "qa",
@@ -188,7 +188,7 @@
       "category": "qa",
       "id": "resume-inflight-hunt",
       "status": "missing",
-      "detail": "Pas de restauration en pleine mission HuntCanvas; V4 commence après la transition d'évacuation"
+      "detail": "La version 2 restaure la décision et le retour dans HuntCanvas. Reprise durable du combat initial avant cette décision encore absente."
     },
     {
       "category": "qa",
@@ -260,7 +260,7 @@
       "category": "source",
       "id": "actual-hostile-survivors",
       "status": "wired",
-      "detail": "Unités ennemies vivantes réutilisées comme checkpoints de retour, non IA complète"
+      "detail": "V13 : mêmes instances ennemies, cerveaux, blessures, positions et projectiles pendant aller/décision/retour. Contacts abstraits conservés seulement pour archives version 1."
     },
     {
       "category": "source",
@@ -307,8 +307,8 @@
     {
       "category": "source",
       "id": "boarding-crew-full-huntcanvas-v6",
-      "status": "missing",
-      "detail": "Corps 2D, plateformes et échelles réels raccordés V7–V12 ; même instance HuntCanvas, mémoire IA, projectiles en cours et ascenseurs dynamiques pendant le retour toujours non livrés."
+      "status": "wired",
+      "detail": "V13 conserve le même HuntCanvas et ses corps/IA/projectiles/couverts pendant le retour. Les ascenseurs dynamiques et la navigation globale restent manquants ; cette entrée ne les certifie pas."
     },
     {
       "category": "source",
@@ -338,13 +338,13 @@
       "category": "source",
       "id": "companions-evacuation",
       "status": "wired",
-      "detail": "Deux acolytes recrutés et résidents, déploiement natif, suivi 2D V8/V12, blessures/portage/embarquement/abandon et règlement atomique ExpeditionRoster. Navigation globale et combat natif au retour restent ouverts."
+      "detail": "Acolytes recrutés et résidents, déploiement puis retour dans les mêmes acteurs natifs V13 ; soins réellement consommés, portage partagé, sas et règlement ExpeditionRoster. Navigation globale encore ouverte."
     },
     {
       "category": "source",
       "id": "crew-ai-persistent",
-      "status": "missing",
-      "detail": "V9 : ennemis réellement survivants conservent X/Y et taille et ne bloquent plus un autre étage; l'IA et combat du HuntCanvas au retour restent simplifiés, non persistants"
+      "status": "wired",
+      "detail": "V13 conserve et restaure les cerveaux natifs, alertes historiques, projectiles et corps dans une seule chasse. Aucun nouveau pathfinding global ou comportement d’ascenseur certifié."
     },
     {
       "category": "source",
@@ -373,8 +373,8 @@
     {
       "category": "source",
       "id": "enemy-deck-tactical-ai-v9",
-      "status": "missing",
-      "detail": "Combat tactique 2D complet, IA qui patrouille/contourne/attaque à la hauteur réelle, réaction aux acolytes et portes de la coque toujours à raccorder au HuntCanvas original"
+      "status": "wired",
+      "detail": "Le chemin V13 réutilise le combat natif HuntCanvas au retour, aux positions réelles. Même simulation et projectiles ; IA globale, portes mobiles et ascenseurs restent à développer."
     },
     {
       "category": "source",
@@ -386,7 +386,7 @@
       "category": "source",
       "id": "escape-restore-v4",
       "status": "wired",
-      "detail": "Point de reprise par voyage/identité de contact, sauvegardé avant le retour puis tous les 4 s et sur pause"
+      "detail": "Archives version 1 compatibles. Version 2 : snapshot natif lié au propriétaire/contact à la décision et au retour, événements irréversibles, pauses, soins et intervalle natif de 15 s ; refus bloquant et retry explicite."
     },
     {
       "category": "source",
@@ -404,13 +404,13 @@
       "category": "source",
       "id": "hostile-return-confrontation",
       "status": "wired",
-      "detail": "Évitement par camouflage humain, repoussement; aucun second trophée"
+      "detail": "V13 : attaques, couvert, dégâts et camouflage natifs du même monde. Gardes encore vivants contournés seulement après séparation sûre ; aucun kill synthétique de retour."
     },
     {
       "category": "source",
       "id": "hunter-vitals",
       "status": "wired",
-      "detail": "Santé et énergie reprises du résultat de HuntCanvas"
+      "detail": "Santé/énergie natives conservées pendant tout le retour V13 ; soins avec médicomps consommés. Seul le reçu final arrondit la protection en pourcentage entier."
     },
     {
       "category": "source",
@@ -434,7 +434,7 @@
       "category": "source",
       "id": "native-hunt-hazard-v5-2",
       "status": "wired",
-      "detail": "Ancien relevé au sol conservé pour V5 ; monde V7 traite les corps 2D et V12 pondère l'exposition sur le segment de déplacement et les cycles. Trace exacte d'un mouvement collision/glissement encore absente."
+      "detail": "Retour natif V13 : dangers existants du Canvas plus avaries de pression distinctes. Compatibilité version 1 : trace composée du solveur (contact/glissement/repos) transmise au calcul d’exposition V7/V8/V10."
     },
     {
       "category": "source",
@@ -446,7 +446,7 @@
       "category": "source",
       "id": "reactor-manual-disarm-v5",
       "status": "wired",
-      "detail": "Maintien 5,5 s sur la console réelle pour annuler une surcharge armée ; départ physique toujours requis, CI et navigateur non qualifiés"
+      "detail": "Désarmement physique natif V13 : maintien de 5,5 s aux machines, interruption, compte à rebours et avaries encore actifs. La coque désarmée exige toujours sas et séparation."
     },
     {
       "category": "source",
@@ -674,7 +674,7 @@
       "category": "source",
       "id": "v12-body-hazard-exposure",
       "status": "wired",
-      "detail": "Chevauchement du corps entier et temps d'exposition cyclique intégrés sur le segment linéaire avant/après ; évite les faux contacts diagonaux du rectangle englobant. Chemin multi-segments collision/glissement non tracé."
+      "detail": "Correctif V12 de chevauchement/cycles conservé ; V13 transmet en plus les segments réels de collision/glissement/repos pour le retour version 1, sans changer son format de sauvegarde."
     },
     {
       "category": "qa",
@@ -687,6 +687,54 @@
       "id": "v12-browser-component",
       "status": "tested-local",
       "detail": "4 scénarios clavier Chromium du véritable composant ; script reproductible scripts/qa-ship-boarding-v12.mjs. Fixture contrôlée près du sas, sans campagne complète, manette/tactile ou art 1:1 validé."
+    },
+    {
+      "category": "source",
+      "id": "v13-single-native-session",
+      "status": "wired",
+      "detail": "Même chemin/clé React de HuntCanvas et même GameState entre aller, décision et retour ; props moteur fixées malgré les clones de sauvegarde campagne."
+    },
+    {
+      "category": "source",
+      "id": "v13-native-ship-mechanisms",
+      "status": "wired",
+      "detail": "Mécanismes réacteur/vannes/sas/séparation uniquement : mouvement, combat et dangers existants restent natifs. Sas lié à insertion.origin et au vrai plancher."
+    },
+    {
+      "category": "source",
+      "id": "v13-native-checkpoint-v2",
+      "status": "wired",
+      "detail": "Nouvelle enveloppe version 2 avec snapshot natif vérifié, identités/monotonie/soins contrôlés, alertes sérialisées ; anciens formats et imports conservés."
+    },
+    {
+      "category": "source",
+      "id": "v13-checkpoint-refusal-ui",
+      "status": "wired",
+      "detail": "Simulation bloquée sur refus ; retry accessible dans le dialogue de pause et Reprendre désactivé. Suspendre/sortir attend une confirmation durable."
+    },
+    {
+      "category": "source",
+      "id": "v13-terminal-atomic-result",
+      "status": "wired",
+      "detail": "Résultat physique réglé avant vignette pour routes natives ; fermeture finale sans second règlement, refus terminal visible et retry du même résultat. Aucun checkpoint running réintroduit après succès."
+    },
+    {
+      "category": "source",
+      "id": "v13-collision-motion-trace",
+      "status": "wired",
+      "detail": "Trace composée exposée sans modifier API quatre arguments ; exposition des anciennes évacuations calculée après contraintes effectives, sans segment diagonal fictif."
+    },
+    {
+      "category": "qa",
+      "id": "v13-local-regression-and-typecheck",
+      "status": "tested-local",
+      "detail": "238/238 tests locaux dans 17 fichiers, TypeScript complet réussi et lint de 26 fichiers sans erreur ; reprises natives/legacy, alertes/soins, vrais acteurs/IA/projectiles, trajectoires de collision et reçu/journal. Preuves qa-v13 et rapport V13."
+    },
+    {
+      "category": "qa",
+      "id": "v13-browser-native-host",
+      "status": "tested-local",
+      "detail": "4/4 scénarios Chromium 158.0.8127.0 sur le vrai host/Canvas/HUD, aucune erreur JS/console/requête/asset, 167 ressources Git exactes et huit captures. Même instance pendant aller/décision/retour, reprise V2, cartes planétaires masquées, résultat refusé deux fois puis accepté. Fixture contrôlée ; campagne GameClient complète, manette, tactile, performance et art non certifiés."
     }
   ]
 }

@@ -1,5 +1,7 @@
 # Abordage spatial V2 — sabotage, retour au vaisseau et règles de chasse
 
+**État actuel, 8 décembre 2026 :** voir [la validation V13](ship-boarding-v13-validation-20261208.md). Les nouveaux abordages offensifs conservent maintenant le même `HuntCanvas` pendant la décision et le retour, avec une enveloppe native version 2. Les sections V2–V12 ci-dessous documentent l'évolution et les contrats historiques ; leurs limites de moteur simplifié ne décrivent plus le chemin natif V13. Les archives version 1 restent compatibles.
+
 Date : 7 décembre 2026. Branche : feature/ship-boarding-sabotage-escape-v2-20261207.
 Portée : exploration spatiale (itinéraires V159 et bataille de Clan Ship), pas le mode ClanWars/RTS.
 

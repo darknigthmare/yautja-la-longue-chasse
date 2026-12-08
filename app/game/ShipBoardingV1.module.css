@@ -70,6 +70,23 @@
 .secondary { border: 1px solid var(--boarding-line); background: transparent; color: var(--boarding-ink); }
 .primary:focus-visible, .secondary:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 .field { min-width: 0; width: 100%; isolation: isolate; border: 1px solid var(--boarding-line); border-radius: 2px; overflow: hidden; }
+.nativeBar { padding: 12px clamp(12px,2vw,24px); border-bottom: 1px solid #a68b57; background: linear-gradient(110deg,#0c1917,#1c211c); color: #ebebd9; }
+.nativeHeading { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.nativeReadings { display: flex; flex-wrap: wrap; gap: 9px 24px; font-size: .85rem; font-variant-numeric: tabular-nums; }
+.nativeBar[data-sabotage-armed="true"] .nativeReadings { color: #ffba91; }
+.nativeEvent { margin: 8px 0; font-size: .85rem; color: #d3ddce; }
+.nativeActions { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
+.nativeActions button { min-height: 44px; padding: 8px 12px; border: 1px solid #6b826e; border-radius: 3px; background: #1d352c; color: #eff5dd; font: inherit; font-size: .8rem; cursor: pointer; touch-action: none; user-select: none; }
+.nativeActions button:active { background: #6a6941; }
+.nativeActions button:disabled { opacity: .5; cursor: default; }
+.nativeActions button:focus-visible { outline: 2px solid #ffe4a0; outline-offset: 3px; }
+.nativeActions progress { width: min(260px,100%); accent-color: #b7c389; }
+.nativeHold { margin: 7px 0; color: #f0d7a1; font-variant-numeric: tabular-nums; }
+.nativePassengers { margin-top: 9px; font-size: .8rem; }
+.nativePassengers summary { min-height: 28px; cursor: pointer; }
+.nativePassengers ul { display: flex; flex-wrap: wrap; gap: 5px 25px; padding-left: 18px; }
+.nativeDecision { position: fixed; inset: 0; z-index: 200; overflow: auto; display: grid; align-items: center; padding: clamp(12px,3vw,32px); background: #020807df; backdrop-filter: blur(4px); }
+.nativeDecision > .plate { width: 100%; box-sizing: border-box; }
 .loading { margin: 0; padding: 24px; }
 @media (max-width: 760px) {
   .columns { grid-template-columns: 1fr; gap: 16px; }

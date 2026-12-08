@@ -1,4 +1,5 @@
 import { resolvePlatformMotion, overlapsSolidPlatform } from "./platformCollision";
+import type { PlatformMotionTraceSegmentV13 } from "./platformMotionTraceV13";
 import { stepBoardingCaptiveNavigationV11, blockBoardingCaptiveByHostilesV11 } from "./shipBoardingCaptiveNavigationV11";
 import { isHazardActive, type WorldBlueprint } from "./worldBlueprints";
 import { boardingReturnHazardDamageV7, stepBoardingReturnMotionV7,
@@ -211,6 +212,7 @@ export function stepBoardingReturnCaptivesV10(
       a.status="carried";carrying=true;
     }
     const original=a.body;
+    const trace:PlatformMotionTraceSegmentV13[]=[];
     if(a.status==="carried"){
       a.body={...a.body,
         x:clamp(playerCenter-a.body.width/2-24,0,i.world.width-a.body.width),
@@ -222,19 +224,20 @@ export function stepBoardingReturnCaptivesV10(
       // civilian speed. No artificial platform or escape-hatch warp is made.
       const speed=a.health<a.maxHealth*.35?65:95;
       const stepped=stepBoardingCaptiveNavigationV11(
-        a.body,i.player,i.world,dt,speed,i.atHatch);
+        a.body,i.player,i.world,dt,speed,i.atHatch,trace);
       a.body=blockBoardingCaptiveByHostilesV11(
-        a.body,stepped,i.world,i.contacts??[]);
+        a.body,stepped,i.world,i.contacts??[],trace);
     }else{
       // Entraves or injury stop walking, not gravity. In particular a captive
       // downed on the last hunt frame or on a ladder must settle on a real
       // support after the handoff instead of remaining suspended in the hull.
-      a.body=stepBoardingReturnMotionV7({...a.body,velocityX:0,climbing:false},i.world,{
+      const moved=stepBoardingReturnMotionV7({...a.body,velocityX:0,climbing:false},i.world,{
         desiredProgress:center,dt,jump:false,climbUp:false,climbDown:false,
-      }).body;
+      });
+      a.body=moved.body;trace.push(...moved.trace);
     }
     if(a.status==="freed"||a.status==="restrained"){
-      const harm=boardingReturnHazardDamageV7(i.world,original,a.body,i.elapsed,dt,a.damageRemainder);
+      const harm=boardingReturnHazardDamageV7(i.world,original,a.body,i.elapsed,dt,a.damageRemainder,trace);
       let total=harm.damage+harm.residual;
       if(i.armed||i.reactorDisarmed)for(const breach of i.breaches??[]){
         if(i.sealedBreaches?.includes(breach.id))continue;

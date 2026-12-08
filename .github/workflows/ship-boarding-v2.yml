@@ -6,6 +6,8 @@ on:
     paths:
       - 'app/game/ShipBoarding*'
       - 'app/game/systems/shipBoarding*'
+      - 'app/game/systems/platformCollision.ts'
+      - 'app/game/systems/platformMotionTraceV13.ts'
       - 'app/game/save.ts'
       - 'app/game/types.ts'
       - 'app/game/GameClient.tsx'
@@ -15,10 +17,13 @@ on:
       - 'app/game/SpaceRoutesPanelV159*'
       - 'app/game/systems/spaceTravelBoardingV1.ts'
       - 'tests/ship-boarding*.test.mjs'
+      - 'tests/platform-collision.test.mjs'
       - 'tests/hunt-physical-retreat-v1.test.mjs'
       - 'tests/space-travel-boarding-v1.test.mjs'
       - 'scripts/qa-ship-boarding-v12.mjs'
       - 'scripts/fixtures/ship-boarding-v12.tsx'
+      - 'scripts/qa-ship-boarding-v13.mjs'
+      - 'scripts/fixtures/ship-boarding-v13.tsx'
       - '.github/workflows/ship-boarding-v2.yml'
   workflow_dispatch:
 
@@ -54,6 +59,7 @@ jobs:
             /build/sites-vite-plugin.ts
             /scripts/game-build-identity.ts
             /scripts/fixtures/ship-boarding-v12.tsx
+            /scripts/fixtures/ship-boarding-v13.tsx
             /content/the-pit/les-masques-brises/
             /public/game/ship-interior/
             /public/game/ships/v12/
@@ -86,6 +92,10 @@ jobs:
           tests/ship-boarding-captive-combat-v12.test.mjs
           tests/ship-boarding-rescue-physics-v12.test.mjs
           tests/ship-boarding-return-physics-v7.test.mjs
+          tests/ship-boarding-native-systems-v13.test.mjs
+          tests/ship-boarding-native-session-v13.test.mjs
+          tests/ship-boarding-native-resume-v13.test.mjs
+          tests/platform-collision.test.mjs
           tests/space-travel-boarding-v1.test.mjs
       - name: Verify that planetary retreat and enemy-hull retreat never mix
         run: node --experimental-strip-types --test --test-concurrency=1 tests/hunt-physical-retreat-v1.test.mjs
