@@ -12,6 +12,7 @@ const bundle = await build({
   stdin: { contents: `
     export * from "./app/game/producedArsenal.ts";
     export * from "./app/game/modularWeapons.ts";
+    export * from "./app/game/systems/modularWeaponMeleePose.ts";
     export { hunterAppearanceHasMask } from "./app/game/userHunterVariants.ts";
     export { heavyHitPieceV146 } from "./app/game/systems/hunterCustomizationV146.ts";
     export { armorWearPieceIsWornV172 } from "./app/game/hunterArmorWearV172.ts";

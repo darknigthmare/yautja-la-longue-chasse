@@ -26,6 +26,7 @@ const bundle = await build({
     export { stepHuntPlasmaLock } from "./app/game/systems/huntPlasmaTargeting.ts";
     export * from "./app/game/producedArsenal.ts";
     export * from "./app/game/modularWeapons.ts";
+    export * from "./app/game/systems/modularWeaponMeleePose.ts";
     export { createHuntMeleeState } from "./app/game/systems/huntMeleeCombat.ts";
     export * from "./app/game/userHunterVariants.ts";
     export * from "./app/game/hunterRig.ts";

@@ -12,6 +12,8 @@ import { producedArsenalAimRegistration, producedArsenalNockedArrowRegistration,
   selectedProducedArsenal, type ProducedArsenalVisual } from "./producedArsenal";
 import { hunterWeaponIsCarried, hunterWeaponUsesHandAim } from "./systems/huntSystems";
 import { modularWeaponKit, solveModularWeapon } from "./modularWeapons";
+import { modularWeaponMeleePose } from "./systems/modularWeaponMeleePose";
+import type { HuntMeleeState } from "./systems/huntMeleeCombat";
 import PieceZoneLayerV148 from "./PieceZoneLayerV148";
 import HunterArmorWearLayerV172 from "./HunterArmorWearLayerV172";
 import type { CustomizationV146 } from "./systems/hunterCustomizationV146";
@@ -99,6 +101,8 @@ export interface HunterRigPreviewProps {
   extractionProgress?: number;
   aimAngle?: number;
   recoil?: number;
+  /** Existing combat clock for a real attack preview; locomotion never starts a chain strike. */
+  weaponMeleeState?: HuntMeleeState;
   debugBones?: boolean;
   heavyWearV146?: CustomizationV146["heavyWear"];
   /** Opt-in preview only: resizes current cutouts; NEVER changes game collision, bones or 1:1 art. */
@@ -384,6 +388,7 @@ export function HunterRigPreview({
   extractionProgress = 0,
   aimAngle,
   recoil = 0,
+  weaponMeleeState,
   debugBones = false,
   heavyWearV146,
   previewBodyBuildV186 = false,
@@ -480,11 +485,15 @@ export function HunterRigPreview({
     z: number, slot: string, opacity = 1): React.ReactNode => {
     const fit = producedArsenalRigPlacement(visual);
     const kit = modularWeaponKit(visual.id);
+    const meleeProfile = weaponMeleeState?.profile;
+    const attacksThisModel = visual.id === producedHand?.id && meleeProfile?.weaponId === carriedWeaponId &&
+      (!meleeProfile?.modelId || meleeProfile.modelId === kit?.modelId);
     if (kit&&!kit.parts.some(part=>failedModularAssets[part.src])) return <span key={slot} data-modular-visual={visual.src} data-modular-model={kit.modelId}>
       {solveModularWeapon(kit, { deployment: visual.registration.anchor==='wrist-blades'&&kit.includesHousing ? bladesExtended ? 1 : 0 :
         visual.registration.anchor==='wrist-gauntlet'?gauntletOpen?1:0:
         visual.registration.anchor==='wrist-shield'?aiming?1:0:producedArsenalCarryDeployment(frame.pose), recoil,
-        attack: aiming ? 0 : Math.min(1, Math.abs(speed) / 250), phase }).map(({part,matrix:partMatrix})=>{
+        ...modularWeaponMeleePose(attacksThisModel && frame.pose !== "climb" && frame.pose !== "extract"
+          ? weaponMeleeState : null) }).map(({part,matrix:partMatrix})=>{
         const transform = multiplyAffine(matrix, multiplyAffine(fit.sourceToRig, partMatrix));
         const placement = {x:0,y:0,width:part.sourceRect.width,height:part.sourceRect.height};
         includeFrameLayer(transform, placement, opacity);

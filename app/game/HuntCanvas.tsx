@@ -6,6 +6,7 @@ import { producedArsenalAimRegistration, producedArsenalNockedArrowRegistration,
   producedArsenalWristCannonRegistration, producedArsenalMuzzlePoint, producedArsenalWristbladeBone, producedArsenalWristbladeRegistration,
   selectedProducedArsenal, type ProducedArsenalVisual } from "./producedArsenal";
 import { modularWeaponKit, solveModularWeapon, type ModularWeaponPose } from "./modularWeapons";
+import { modularWeaponMeleePose } from "./systems/modularWeaponMeleePose";
 import { drawUserHunterVariantLayer, hunterAppearanceHasMask, normalizeUserHunterVariant, retargetUserHunterRigFrame, userHunterVariantLayers,
   userHunterVariantParts } from "./userHunterVariants";
 import { huntStructuralBarrierV94 } from "./systems/huntStructuralBarrierV94";
@@ -4574,9 +4575,12 @@ function drawHunterHandWeapon(
         ? producedArsenalAimRegistration(relativeBoneMatrix(frame, HUNTER_BIND_FRAME, "handFront"),
             state.player.aimAngle, produced.registration.rigPivot)
         : undefined;
+      const meleeProfile = state.player.melee.profile;
+      const attacksThisModel = meleeProfile?.weaponId === weaponId &&
+        (!meleeProfile.modelId || meleeProfile.modelId === modularWeaponKit(produced.id)?.modelId);
       drawProducedArsenalLayer(context, assets, produced, frame, bone, {
         modularPose: { deployment: compact ? 0 : 1, recoil: clamp(state.player.weaponCooldown * 8, 0, 1),
-          attack: state.player.melee.phase === "idle" ? 0 : 1, phase: state.elapsed,
+          ...modularWeaponMeleePose(!compact && attacksThisModel ? state.player.melee : null),
           projectileVisible: !weaponProjectileInFlight&&state.player.weaponAmmo[state.player.activeWeaponSlot]!==0 },
         registration,
       });

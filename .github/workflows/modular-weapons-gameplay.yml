@@ -10,6 +10,8 @@ on:
       - 'app/game/WeaponModelGameplayDetails.tsx'
       - 'app/game/modularWeapons.ts'
       - 'app/game/modularWeaponInspection.ts'
+      - 'app/game/systems/modularWeaponMeleePose.ts'
+      - 'app/game/systems/modularWeaponActionPreview.ts'
       - 'app/game/producedArsenal.ts'
       - 'app/game/data.ts'
       - 'app/game/types.ts'
@@ -43,6 +45,9 @@ on:
       - 'tests/modular-weapons.test.mjs'
       - 'tests/modular-weapon-inspection.test.mjs'
       - 'tests/modular-weapon-catalogue-reuse.test.mjs'
+      - 'tests/modular-weapon-melee-pose.test.mjs'
+      - 'tests/modular-weapon-melee-render.test.mjs'
+      - 'tests/modular-weapon-action-preview.test.mjs'
       - 'package.json'
       - 'package-lock.json'
       - '.github/workflows/modular-weapons-gameplay.yml'
@@ -131,6 +136,9 @@ jobs:
           tests/modular-weapons.test.mjs
           tests/modular-weapon-inspection.test.mjs
           tests/modular-weapon-catalogue-reuse.test.mjs
+          tests/modular-weapon-melee-pose.test.mjs
+          tests/modular-weapon-melee-render.test.mjs
+          tests/modular-weapon-action-preview.test.mjs
       - name: Verify the generated gameplay register matches production code
         run: |
           node production/modular-weapons-20261207/gameplay/export-profiles.mjs
