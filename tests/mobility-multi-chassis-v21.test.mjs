@@ -185,6 +185,7 @@ test('real garage, driving controller, overlay and ownership registry all use th
  const yard=readFileSync('app/game/MobilityDrivingYard.tsx','utf8');
  const controller=readFileSync('app/game/systems/mobility/controller.ts','utf8');
  const registry=readFileSync('app/game/systems/ownershipRegistryV1.ts','utf8');
+ const progression=readFileSync('app/game/systems/acquisitionProgressionV1.ts','utf8');
  assert.match(garage,/buy-chassis-v21/);
  assert.match(garage,/data-owned-chassis-v21/);
  assert.match(garage,/chassisArg/);
@@ -193,6 +194,9 @@ test('real garage, driving controller, overlay and ownership registry all use th
  assert.match(yard,/ownedChassisV21/);
  assert.match(controller,/state.active.chassisIdV21!==active.chassisIdV21/);
  assert.match(registry,/Achat de châssis V21/);
+ assert.match(progression,/vehicle-instance:/);
+ assert.match(progression,/chassis.purchaseCostV21/);
+ assert.match(progression,/mobileStats\(model,chassis\)/);
 });
 
 test('V21 physical recovery archives the exact chassis and bills towing without restoring it',()=>{
