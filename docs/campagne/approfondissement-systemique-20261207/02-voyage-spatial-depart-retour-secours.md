@@ -8,7 +8,7 @@
 
 ## Complément d'audit et production R1 — 8 décembre 2026
 
-La version opérationnelle des contrats, des lacunes réelles, du parcours avec panne/détour/retour et des interactions avec les systèmes V159, V87, V85, Clan Ship et abordage est détaillée dans [SYS02-VOYAGE-SPATIAL-CONTINUITE-R1-20261208.md](SYS02-VOYAGE-SPATIAL-CONTINUITE-R1-20261208.md). Les [46 scénarios de QA](SYS02-MATRICE-QA-R1-20261208.csv) demeurent à exécuter. Ne pas interpréter le carnet V159 de routes et ses 36 incidents comme une preuve d'atterrissage physique, de carburant, d'avaries et de secours entièrement joués.
+La version opérationnelle des contrats, des lacunes réelles, du parcours avec panne/détour/retour et des interactions avec les systèmes V159, V87, V85, Clan Ship et abordage est détaillée dans [SYS02-VOYAGE-SPATIAL-CONTINUITE-R1-20261208.md](SYS02-VOYAGE-SPATIAL-CONTINUITE-R1-20261208.md). Les [46 scénarios de QA](SYS02-MATRICE-QA-R1-20261208.csv) demeurent à exécuter. Les [36 incidents de route issus de V6 ont chacun un parcours physique et des conséquences proposées à produire](SYS02-INCIDENTS-36-MATRICE-R2-20261208.csv), avec ID, source et état non terminé. Ne pas interpréter le carnet V159 de routes et ses 36 incidents comme une preuve d'atterrissage physique, de carburant, d'avaries et de secours entièrement joués.
 
 ## Contrat de parcours et machine d'états
 
