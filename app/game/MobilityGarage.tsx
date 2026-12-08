@@ -4,9 +4,10 @@ import type {SaveGame} from './types';
 import type {GameSfxId} from './sound';
 import type {SceneAudioPort} from './systems/sceneAudio';
 import {MOBILITY_CATALOGUE,MOBILITY_MODULES,SAND_SKIMMER_MODEL,TROPHY_CARRIER_MODEL,mobilityStats,mobilityRankIndex} from './systems/mobility/catalogue';
-import {createMobilityLedger,FORGE_DELIVERY_MARKS,FORGE_DELIVERY_MODEL,mobilitySandSkimmerProof,mobilityServiceQuote,mobilityTrophyConvoyAvailable,mobilityForgeCoolingOfferV1,SERPENT_HUNT_BIKE_V1,SERPENT_HUNT_QUEST_V1,mobilitySerpentHuntOffer,type MobilityOrder} from './systems/mobility/ledger';
+import {createMobilityLedger,FORGE_DELIVERY_MARKS,FORGE_DELIVERY_MODEL,mobilitySandSkimmerProof,mobilityServiceQuote,mobilityTrophyConvoyAvailable,mobilityForgeCoolingOfferV1,SERPENT_HUNT_BIKE_V1,SERPENT_HUNT_QUEST_V1,mobilitySerpentHuntOffer,wreckArmorOfferV22,type MobilityOrder} from './systems/mobility/ledger';
 import {mobilityUpgradePreview,MOBILITY_BUILD_PLANS_V1,mobilityBuildNextV1,MOBILITY_STAT_LABELS} from './systems/mobility/workshop';
 import {CHASSIS_LIMIT_PER_MODEL_V21,CHASSIS_TOTAL_LIMIT_V21,chassisCountV21} from './systems/mobility/chassisV21';
+import {WRECK_SALVAGE_V22} from './systems/mobility/wreckSalvageV22';
 import type {MobilityWriter} from './systems/mobility/controller';
 import MobilityDrivingYard from './MobilityDrivingYard';
 import MobilitySourcePreview from './MobilitySourcePreview';
@@ -42,6 +43,7 @@ export default function MobilityGarage({save,suspended=false,onCommand,onMountCo
     !!ledger.serpentHuntRewardV1;
  const serpentOffer=mobilitySerpentHuntOffer(save,ledger);
  const forgeGift=mobilityForgeCoolingOfferV1(ledger);
+ const recoveredWreckOffer=wreckArmorOfferV22(ledger,model.id,selectedChassisIdV21);
  const claimAllowed=paidAllowed&&reward?.status==='available'&&mobilityRankIndex(save.profile.rankId)>=mobilityRankIndex('blooded');
  const purchaseRequirements=[
   !ledger.circulationPermit?'Passer le permis avec le Grav-Sled de formation.':null,
@@ -162,6 +164,36 @@ export default function MobilityGarage({save,suspended=false,onCommand,onMountCo
       {model.kind==='machine'&&<div className={styles.modules}>{MOBILITY_MODULES.map(mod=>{const preview=mobilityUpgradePreview(ledger,model.id,mod.id,selectedChassisIdV21);
        const cost=mobilityServiceQuote(ledger,model.id,'upgrade',mod.id,selectedChassisIdV21);return <article key={mod.id}><strong>{mod.name} · {owned.upgrades[mod.id]}/3</strong><p>{mod.description}</p>{preview&&<div data-upgrade-preview={mod.id}><p className={styles.hint}>Avant → après · état {preview.condition.toFixed(1)} %, sans cargaison</p><dl className={styles.comparison}>{MOBILITY_STAT_LABELS.map(stat=>{const scale='scale' in stat?stat.scale:1;const before=preview.current[stat.key]*scale,after=preview.next[stat.key]*scale;return <div key={stat.key}><dt>{stat.label}</dt><dd>{before.toFixed(stat.decimals)} → <strong>{after.toFixed(stat.decimals)}</strong> {stat.unit}</dd></div>;})}</dl></div>}<button disabled={!paidAllowed||cost===null||save.profile.clanMarks<(cost??Infinity)} onClick={()=>order({type:'upgrade',modelId:model.id,module:mod.id,expectedCost:cost!,...chassisArg})}>{cost===null?'Niveau maximal':`Installer · ${cost} marques`}</button></article>;})}</div>}
      </section>}
+     {!selectedChassisIdV21&&model.id===WRECK_SALVAGE_V22.carrierModelId&&baseChassis&&
+       <section className={styles.notice} data-wreck-recovery-v22={ledger.wreckSalvageV22?.installation?
+         'installed':ledger.wreckSalvageV22?'recovered':'unfound'}>
+         <h4>Ravin des épaves · récupération physique V22</h4>
+         <p>Un vieil assemblage original de blindage gît au bord de la piste extérieure.
+           Repère deux balises, immobilise la moto, arrime la pièce et reviens au sas avec la charge.
+           La découverte ne remet aucun châssis ni pièce installée automatiquement.</p>
+         {ledger.wreckSalvageV22?<p>Pièce rapportée par la sortie n° {ledger.wreckSalvageV22.runId}.
+           {ledger.wreckSalvageV22.installation?' Assemblage déjà reforgé sur '+
+             (ledger.wreckSalvageV22.installation.chassisIdV21??'le châssis historique')+'.':
+             ' Choisis une machine et fais installer son blindage au comptoir.'}</p>:
+           <button type="button" disabled={!canDrive}
+             onClick={()=>order({type:'start',modelId:model.id,loaned:false,route:WRECK_SALVAGE_V22.route})}>
+             Partir récupérer l’assemblage au ravin
+           </button>}
+       </section>}
+     {owned&&model.kind==='machine'&&ledger.wreckSalvageV22&&!ledger.wreckSalvageV22.installation&&
+       <section className={styles.notice} data-wreck-armor-refit-v22={recoveredWreckOffer.eligible?'ready':'blocked'}>
+         <h4>Refonte de l’épave · blindage de l’exemplaire sélectionné</h4>
+         <p>{recoveredWreckOffer.reason}</p>
+         <p>Pose unique de +1 niveau de blindage (maximum 3), après récupération
+           physique. Coût d’atelier : {WRECK_SALVAGE_V22.installMarks} Marques.</p>
+         <button type="button" disabled={!paidAllowed||!recoveredWreckOffer.eligible||
+           save.profile.clanMarks<WRECK_SALVAGE_V22.installMarks||recoveredWreckOffer.runId===null}
+           onClick={()=>{if(recoveredWreckOffer.runId!==null)
+             order({type:'install-wreck-armor-v22',modelId:model.id,...chassisArg,
+               runId:recoveredWreckOffer.runId,expectedCost:WRECK_SALVAGE_V22.installMarks});}}>
+           Forger et installer la pièce récupérée · {WRECK_SALVAGE_V22.installMarks} Marques
+         </button>
+       </section>}
      {!selectedChassisIdV21&&model.id===FORGE_DELIVERY_MODEL&&ledger.forgeDelivery&&<section className={styles.notice}
        data-mobility-forge-cooling-reward={ledger.forgeCoolingRewardV1?'claimed':forgeGift.eligible?'available':'blocked'}>
        <h4>Pièce de récupération · échangeur thermique</h4>
