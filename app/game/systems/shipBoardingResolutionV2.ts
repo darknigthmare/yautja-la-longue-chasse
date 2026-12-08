@@ -1,4 +1,7 @@
 import type { ShipBoardingDeckV1, ShipBoardingResultV1 } from "./shipBoardingV1";
+import { boardingCaptivesOutcomeV10, prepareBoardingReturnCaptivesV10,
+  stepBoardingReturnCaptivesV10, type BoardingCaptiveWitnessV10,
+  type BoardingReturnCaptiveV10 } from "./shipBoardingCaptivesV10";
 import { boardingCrewOutcomeV6, prepareBoardingCrewV6, stepBoardingCrewV6,
   type BoardingCrewActorV6, type BoardingCrewWitnessV6 } from "./shipBoardingCrewV6";
 import { projectBoardingReturnWorldV7, stepBoardingReturnMotionV7,
@@ -97,6 +100,8 @@ export interface BoardingEscapeStateV2 {
   nativeDamageRemainderV5?: number;
   /** V6: only companions physically observed during the outbound HuntCanvas. */
   crewV6?: readonly BoardingCrewActorV6[];
+  /** V10: eyewitness captives, individually tracked through the same hull. */
+  captivesV10?: readonly BoardingReturnCaptiveV10[];
   /** V7 optional: same real 2D platforms/ladders/hazards as outbound hunt. */
   returnWorldV7?: BoardingReturnWorldV7;
   returnBodyV7?: BoardingReturnBodyV7;
@@ -152,6 +157,11 @@ export interface BoardingEscapeInputV2 {
   recallCrew?: boolean;
   carryCrew?: boolean;
   leaveCrew?: boolean;
+  /** V10: prisoner release and recovery are deliberate interactions;
+   * evacuation/abandonment is never inferred from opening a ship's hangar. */
+  releaseCaptive?: boolean;
+  carryCaptive?: boolean;
+  leaveCaptives?: boolean;
   /** V7 physical traverse on the original platform solver, not sprite-only. */
   jump?: boolean;
   climbUp?: boolean;
@@ -212,6 +222,7 @@ export function prepareBoardingEscapeV2(
   realWorldElapsedV5 = 0,
   boardingCrewWitnessV6?: BoardingCrewWitnessV6,
   returnGeometryV7?: BoardingReturnWorldSourceV7,
+  captiveWitnessV10?: BoardingCaptiveWitnessV10,
 ): BoardingEscapeStateV2 {
   if (!decks.length || !decks.every(deck => Number.isFinite(deck.width) && deck.width > 0)) {
     throw new Error("An escape needs a complete, valid boarding-deck route.");
@@ -228,6 +239,8 @@ export function prepareBoardingEscapeV2(
   if (returnGeometryV7 && !real2dV7) throw new Error("Physical return geometry does not match the outbound hull.");
   const crewV6 = prepareBoardingCrewV6(boardingCrewWitnessV6, distance, real2dV7?.world);
   if (boardingCrewWitnessV6 && !crewV6) throw new Error("Unreliable crew testimony cannot launch an escape.");
+  const captivesV10=prepareBoardingReturnCaptivesV10(captiveWitnessV10,real2dV7?.world);
+  if(captiveWitnessV10 && !captivesV10)throw new Error("No authored physical captive found in outbound testimony.");
   const startProgress = exitPosition && Number.isFinite(exitPosition.x) &&
     Number.isFinite(exitPosition.worldWidth) &&
     Math.abs(exitPosition.worldWidth - distance) <= 1 &&
@@ -346,6 +359,7 @@ export function prepareBoardingEscapeV2(
       nativeDamageRemainderV5: 0,
     }),
     ...(crewV6 === undefined ? {} : { crewV6 }),
+    ...(captivesV10 === undefined ? {} : { captivesV10 }),
     ...(real2dV7 === undefined ? {} : {
       returnWorldV7: real2dV7.world,
       returnBodyV7: real2dV7.body,
@@ -386,10 +400,11 @@ export function prepareBoardingReturnV2(
   realWorldElapsedV5 = 0,
   boardingCrewWitnessV6?: BoardingCrewWitnessV6,
   returnGeometryV7?: BoardingReturnWorldSourceV7,
+  captiveWitnessV10?: BoardingCaptiveWitnessV10,
 ): BoardingEscapeStateV2 {
   const planned = prepareBoardingEscapeV2(decks, seed, "delayed", approach, hostileAlerts, vitals,
     survivors, exitPosition, playerHullPercent, realWorldHazardsV5, realWorldElapsedV5,
-    boardingCrewWitnessV6, returnGeometryV7);
+    boardingCrewWitnessV6, returnGeometryV7, captiveWitnessV10);
   const returnHazards = (approach === "assault" || hostileAlerts > 0)
     ? planned.hazards.filter(hazard =>
       hazard.kind === "security" || hazard.kind === "bulkhead" || hazard.kind === "sentry") : [];
@@ -716,7 +731,17 @@ export function stepBoardingEscapeV2(
     physicalHunterV8: returnBodyV7,
   });
   const crewSnapshot = crewV6 === undefined ? {} : { crewV6 };
-  if (integrity <= 0) return { ...state, ...nativeSnapshot, ...crewSnapshot, ...physicalSnapshotV7,
+  const captivesV10=state.captivesV10 && state.returnWorldV7 && returnBodyV7
+    ? stepBoardingReturnCaptivesV10(state.captivesV10,{
+      dt,progress,distance:state.distance,elapsed:state.nativeElapsedV5 ?? 0,
+      player:returnBodyV7,world:state.returnWorldV7,
+      release:!!input.releaseCaptive,carry:!!input.carryCaptive,
+      interact:!!input.interact,
+      atHatch:progress>=state.distance && atFloorConsoleV7,
+      leave:!!input.leaveCaptives,armed:sabotageArmed,
+    }) : state.captivesV10;
+  const captiveSnapshotV10=captivesV10===undefined?{}:{captivesV10};
+  if (integrity <= 0) return { ...state, ...nativeSnapshot, ...crewSnapshot, ...captiveSnapshotV10, ...physicalSnapshotV7,
     secondsLeft, integrity: 0, progress, cleared, energyPercent, cloaked, contacts,
     sealedBreaches, valveSeconds, oxygenPercent, pressureDamageRemainder,
     sabotageArmed, armingSeconds, disarmHoldSecondsV5,
@@ -727,24 +752,28 @@ export function stepBoardingEscapeV2(
     // with 0.2 s remaining is NOT an automatic escape.
     const crewAccountedFor = !crewV6 || crewV6.every(member =>
       member.status === "embarked" || member.status === "left-behind");
+    const captivesAccountedFor = !captivesV10 || captivesV10.every(a=>
+      a.status==="embarked"||a.status==="left-behind"||a.status==="dead");
     // Interlock only when the hunter's REAL body stands at the floor-level
     // docking hatch. Standing on an upper catwalk is not the airlock.
     const hatchFootingV7 = atFloorConsoleV7;
-    const hatchSeconds = input.interact && crewAccountedFor && hatchFootingV7
+    const hatchSeconds = input.interact && crewAccountedFor &&
+      captivesAccountedFor && hatchFootingV7
       ? Math.min(state.hatchRequiredSeconds, state.hatchSeconds + dt) : 0;
     const hatchSealed = hatchSeconds >= state.hatchRequiredSeconds;
-    return { ...state, ...nativeSnapshot, ...crewSnapshot, ...physicalSnapshotV7,
+    return { ...state, ...nativeSnapshot, ...crewSnapshot, ...captiveSnapshotV10, ...physicalSnapshotV7,
       secondsLeft, integrity, progress: state.distance,
       cleared, energyPercent, cloaked, contacts, sabotageArmed, armingSeconds, disarmHoldSecondsV5,
       sealedBreaches, valveSeconds, oxygenPercent, pressureDamageRemainder,
       cuttingSeconds: 0, hatchSeconds, hatchSealed,
       status: "running",
       event: !crewAccountedFor ? "Escouade incomplète au sas : rassemble les chasseurs, porte le blessé ou confirme explicitement un abandon." :
+        !captivesAccountedFor ? "Captif encore à bord : escorte-le au sas, porte-le ou assume explicitement son abandon." :
         !hatchFootingV7 ? "Le sas est au niveau inférieur : descends de la passerelle sur le vrai plan 2D." :
         hatchSealed ? "Sas pressurisé et verrouillé. Amarres larguées : propulse-toi hors du périmètre d'explosion." :
           "Sas de retour atteint. Maintiens E / A pour fermer la trappe et sécuriser l'embarquement." };
   }
-  return { ...state, ...nativeSnapshot, ...crewSnapshot, ...physicalSnapshotV7,
+  return { ...state, ...nativeSnapshot, ...crewSnapshot, ...captiveSnapshotV10, ...physicalSnapshotV7,
     secondsLeft, integrity, progress, cuttingSeconds, cleared, energyPercent, cloaked,
     contacts, sabotageArmed, armingSeconds, disarmHoldSecondsV5, sealedBreaches, valveSeconds,
     oxygenPercent, pressureDamageRemainder, event };
@@ -781,6 +810,8 @@ export function boardingEscapeDockedV2(state: BoardingEscapeStateV2): boolean {
     state.contacts.every(hostile => hostile.status !== "active") &&
     (!state.crewV6 || state.crewV6.every(member =>
       member.status === "embarked" || member.status === "left-behind")) &&
+    (!state.captivesV10 || state.captivesV10.every(a=>
+      a.status==="embarked"||a.status==="left-behind"||a.status==="dead")) &&
     state.hatchSealed === true &&
     state.hatchSeconds >= state.hatchRequiredSeconds &&
     state.hatchRequiredSeconds >= 1 &&
