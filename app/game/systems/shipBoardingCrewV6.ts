@@ -1,4 +1,4 @@
-import { EXPEDITION_MEMBER_HEALTH, expeditionMember, expeditionMemberIds,
+import { EXPEDITION_MEMBER_HEALTH, expeditionMember,
   type ExpeditionMemberId } from "./planetInsertion";
 import type { MissionResult } from "../types";
 import type { HuntInsertionOutcome } from "./huntInsertion";
