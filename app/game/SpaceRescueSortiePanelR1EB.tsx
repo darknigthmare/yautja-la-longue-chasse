@@ -2,6 +2,7 @@
 
 import {useId, useState} from "react";
 import SpaceRescuePilotPanelR1EC from "./SpaceRescuePilotPanelR1EC";
+import SpaceRescueDockingPanelR1ED from "./SpaceRescueDockingPanelR1ED";
 import {
   inspectRescueSortieR1EB, RESCUE_CUTTER_R1EB, RESCUE_SORTIE_PRICE_R1EB,
   type RescueSortieOriginR1EB, type RescueSortieRecordR1EB,
@@ -85,10 +86,12 @@ export default function SpaceRescueSortiePanelR1EB({
         <p role="status">Contact avec la <strong>zone</strong> du SOS. Pas encore d'arrimage,
           de transfert de personne, de soin ni de remorquage. Cette limite est volontaire
           tant que les scènes et manifestes ne sont pas raccordés.</p>
-        <button type="button" disabled={disabled}
+        <button type="button" disabled={disabled||!!info.docking&&info.docking.phase!=='clear'}
           onClick={()=>sortie('recall')}>Rappeler le cotre sans extraction</button>
       </>}
       {info.pilot&&<SpaceRescuePilotPanelR1EC readout={info} disabled={disabled} send={issue} />}
+      {info.pilot&&info.phase==='on-station'&&
+        <SpaceRescueDockingPanelR1ED readout={info} disabled={disabled} send={issue} />}
       {info.phase==='outbound'&&info.pilot&&<button type="button"
         disabled={disabled||info.pilot.throttle!==0} onClick={()=>sortie('recall')}>
         Ordonner le demi-tour à poussée nulle
