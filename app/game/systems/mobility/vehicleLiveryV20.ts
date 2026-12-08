@@ -32,7 +32,8 @@ export function normalizeVehicleLiveryV20(raw:unknown):VehicleLiveryV20|null {
     signal:typeof raw.signal==="string"?raw.signal.toLowerCase():null};
 }
 export function vehicleLiveryMatchesV20(a:VehicleLiveryV20,b:VehicleLiveryV20):boolean {
-  return VEHICLE_LIVERY_ZONES_V20.every(zone=>a[zone]===b[zone]);
+  return VEHICLE_LIVERY_ZONES_V20.every(zone=>
+    (a[zone]?.toLowerCase()??null)===(b[zone]?.toLowerCase()??null));
 }
 export function vehicleLiveryForV20(record:{liveryV20?:VehicleLiveryV20}|null|undefined):VehicleLiveryV20 {
   return record?.liveryV20??DEFAULT_VEHICLE_LIVERY_V20;
