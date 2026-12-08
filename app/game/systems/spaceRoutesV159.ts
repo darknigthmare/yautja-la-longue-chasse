@@ -650,7 +650,8 @@ export type SpaceRoutesActionV159 =
   | { kind: 'hull-diagnose' | 'hull-stabilize' | 'send-distress' | 'install-hull-kit' }
   | { kind: 'rescue-homing'; command:'turn'|'band'; direction:-1|1 }
   | { kind: 'rescue-homing'; command:'scan'|'transmit'|'request-clan'|'reset' }
-  | { kind: 'rescue-sortie'; command:RescueSortieOrderR1EB['kind'] }
+  | { kind: 'rescue-sortie'; command:Exclude<RescueSortieOrderR1EB['kind'],'pilot-steer'|'pilot-throttle'> }
+  | { kind: 'rescue-sortie'; command:'pilot-steer'|'pilot-throttle'; direction:-1|1 }
   | { kind: 'orbital-act'; signalId: string; flightHull: ShipId; observation: OrbitalSignalObservationV175 };
 export interface SpaceRoutesResultV159 {
   accepted: boolean; changed: boolean; state: SpaceRoutesStateV159 | null; message: string;
@@ -820,9 +821,11 @@ export function actSpaceRoutesV159(raw: unknown, action: SpaceRoutesActionV159, 
         Number(context.clanMarks) < RESCUE_SORTIE_PRICE_R1EB)
         return deny('Réserve de marques insuffisante pour carburant et préparation du cotre de secours.');
     } else if (!current) return deny('Aucun cotre réservé sur ce signal.');
-    const command:RescueSortieOrderR1EB = action.command === 'reserve'
-      ? {kind:'reserve',proof:context.rescueCrewProof!}
-      : {kind:action.command};
+    let command:RescueSortieOrderR1EB;
+    if (action.command === 'reserve') command = {kind:'reserve',proof:context.rescueCrewProof!};
+    else if (action.command === 'pilot-steer' || action.command === 'pilot-throttle')
+      command = {kind:action.command,direction:action.direction};
+    else command = {kind:action.command};
     const result = actRescueSortieR1EB(current,origin,acknowledgement.proof,command);
     if (!result) return deny('Ordre de sortie invalide, équipage non prouvé ou trajet déjà terminé.');
     state.rescueSortieLogR1EB = [...(state.rescueSortieLogR1EB ?? [])
@@ -834,8 +837,15 @@ export function actSpaceRoutesV159(raw: unknown, action: SpaceRoutesActionV159, 
       inbound:'Rappel engagé : le cotre doit encore parcourir les segments de retour.',
       'closed-no-extraction':'Cotre revenu au point de départ, sans évacuation ni remorquage.',
     };
+    const pilot = result.readout.pilot;
+    const navLine = pilot
+      ? ' Pilotage C1 : position ' + result.readout.legsFromBase + '/' + result.readout.legsRequired +
+        ', dérive latérale ' + pilot.lateral + ', poussée ' + pilot.throttle + '/2, ' +
+        'coque du cotre ' + pilot.integrityPercent + ' %, impacts ' + pilot.impacts +
+        ', actions tactiques ' + pilot.tacticalTicks + '.'
+      : ' Navigation segmentée historique sans cockpit C1.';
     return {accepted:true,changed:true,state,message:steps[result.readout.phase] +
-      ' Réserve actuelle : ' + result.readout.fuelRemaining + '/' + result.readout.fuelLoaded + '.',
+      ' Réserve actuelle : ' + result.readout.fuelRemaining + '/' + result.readout.fuelLoaded + '.' + navLine,
       ...(action.command === 'reserve'
         ? {clanMarksAfterRescueR1EB:Number(context.clanMarks) - RESCUE_SORTIE_PRICE_R1EB} : {})};
   }
