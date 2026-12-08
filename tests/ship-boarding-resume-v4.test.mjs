@@ -155,7 +155,8 @@ test("V5 disarm checkpoint survives legacy V4 schema without forging an explosio
   assert.equal(loaded.status,"valid");
   assert.equal(loaded.state.escape.reactorDisarmedV5,true);
   assert.equal(loaded.state.escape.method,"none");
-  assert.deepEqual(loaded.state.escape.breaches,[]);
+  assert.deepEqual(loaded.state.escape.breaches,state.breaches,
+    "a successful manual shutdown does not erase the existing hull breach");
   const forged=structuredClone(stored);
   forged.escape.disarmHoldSecondsV5=0;
   assert.equal(m.inspectShipBoardingResumeV4(forged,owner).status,"invalid-save");
