@@ -155,16 +155,22 @@ export default memo(function CompanionResidencePanel({ controlled, site, suspend
          </details>
         <details data-living-young-blood-recruitment className={styles.preparation}>
           <summary>Chasseurs historiques avant leur film · {HISTORICAL_YOUNG_BLOODS_V1.length} individus</summary>
-          <p>Jungle Hunter peut accompagner avant 1987, City Hunter avant 1997, puis Scar, Celtic et Chopper
-            jusqu’au rite de 2004. Chacun repart dans sa propre continuité à l’année correspondante. Son représentant original
-            n’apparaît qu’après cette échéance ; les masques et armes du mort ne sont jamais copiés comme récompenses.</p>
+          <p>Jungle Hunter (1987), City Hunter (1997), Scar, Celtic, Chopper et Wolf (événements AVP de 2004),
+            puis le Crucified/Classic et les chasseurs de la réserve (2010), Fugitive et Upgrade (2018)
+            conservent leurs identités et leurs fenêtres historiques. Chaque personnage part lorsque sa mission de film commence.
+            Berserker, Falconer, Tracker et Upgrade ne proposent qu’une trêve de fan-game dans la voie Bad Blood,
+            jamais un recrutement honorable gratuit. Les équipements filmiques ne changent pas de propriétaire.</p>
           {HISTORICAL_YOUNG_BLOODS_V1.map(person=>{
             const issue=historicalYoungBloodGateV1(save,person.id),contact=state.contacts.find(c=>c.id===person.id);
             return <div key={person.id} data-living-young-blood-offer={person.id}>
               <strong>{person.name} · {person.sourceContinuity} · avant {person.fateYear}</strong>
-              <p>Rang Blooded, {person.minimumHonor} honneur, {person.requiredMissionIds.join(' + ')} ;
+              <p>Rang {person.requiredRank}, {person.minimumHonor} honneur
+                {("factionGate" in person && person.factionGate==="bad-blood")
+                  ?" · Pacte Bad Blood exclusivement (alternative non canonique)":""},
+                missions {person.requiredMissionIds.join(' + ')} ;
                 nouvelle chasse {person.missionId}, score {person.minimumScore} et {person.minimumScans} scans,
-                trois épreuves puis alcôve à 25 marques.</p>
+                trois épreuves de consentement et alcôve à {COMPANION_RESIDENCE_DEFINITIONS.find(x=>x.id===person.id)?.installationCost} marques.
+                Les marques financent l'alcôve, jamais la personne.</p>
               <p>{contact?"Contact : "+contact.stage:issue?"Verrouillé : "+issue:
                 "Rencontre possible aux archives : pacte temporaire jusqu'au rite historique."}</p>
             </div>;
@@ -172,9 +178,12 @@ export default memo(function CompanionResidencePanel({ controlled, site, suspend
         </details>
         <details data-known-young-blood-recruitment className={styles.preparation}>
           <summary>Acolytes connus et héritiers mémoriels · {KNOWN_YOUNG_BLOOD_COMPANIONS_V1.length} parcours</summary>
-          <p>Trois Young Blood d’AVP 2004 sont morts ; leurs représentants sont des personnages originaux sans filiation canonique imposée.
-            Exalted et Dark restent des individus historiques connus : leur collaboration est une histoire alternative du fan-game, pas une réécriture officielle.
-            Jungle Hunter et City Hunter possèdent également des représentants originaux qui n’apparaissent qu’après 1987/1997.</p>
+          <p>Les représentants mémoriels des chasseurs disparus sont des Yautja ORIGINAUX, sans filiation
+            canonique supposée. Ils apparaissent après le destin de Jungle Hunter, City Hunter, Scar/Celtic/Chopper,
+            Wolf, Classic, Berserker/Falconer/Tracker et Fugitive/Upgrade. Les pactes des Super Predators
+            et leurs successeurs violents exigent la voie Bad Blood et ne sont pas des alliances honorables.
+            Exalted et Dark restent des personnages vivants de leur propre continuité, invités seulement dans
+            des rencontres alternatives non canoniques.</p>
           {KNOWN_YOUNG_BLOOD_COMPANIONS_V1.map(profile=>{
             const issue=knownYoungBloodGateV1(save,profile.id),contact=state.contacts.find(row=>row.id===profile.id);
             return <div key={profile.id} data-known-young-blood-offer={profile.id}>
@@ -220,6 +229,7 @@ function ContactCard({ contact, save, site, stationId, ready, canNavigate, act, 
   const definition = companionRecruitmentDefinition(contact.id)!;
   const ally = companionResidenceDefinition(contact.id)!;
   const historicalContact = historicalYoungBloodV1(contact.id);
+  const knownContact = knownYoungBloodProfileV1(contact.id);
   const step = definition.steps[contact.step];
   const archive = site === 'personal' ? 'clan-archives' : 'archives';
   const stepRoom = step ? site === 'personal' ? step.personalRoom : step.clanRoom : archive;
@@ -239,10 +249,9 @@ function ContactCard({ contact, save, site, stationId, ready, canNavigate, act, 
         ?? 'Chasse et trois préparations nécessaires ; départ prévu pour ' +
           historicalContact.sourceContinuity + ' en ' + historicalContact.fateYear + '.'}
     </p>}
-    {knownYoungBloodProfileV1(contact.id) && <p className={styles.requirement}
+    {knownContact && <p className={styles.requirement}
       data-known-young-blood-gate={contact.id}>
-      {knownYoungBloodGateV1(save, contact.id as 'avp-scar-memory' | 'avp-celtic-memory' |
-        'avp-chopper-memory' | 'phg-exalted-guest' | 'avp-dark-guest')
+      {knownYoungBloodGateV1(save, knownContact.id)
         ?? 'Conditions préalables remplies ; l’accord exige encore une nouvelle chasse et trois décisions.'}
     </p>}
     {contact.stage === 'discovered' && <button type="button" disabled={!ready || stationId !== archive} data-companion-action={`accept-contact:${contact.id}`}
