@@ -1,6 +1,6 @@
 import type { SaveGame } from "../types";
 import {
-  HOUND_FORGE_HARNESS_BONUS_V18, HOUND_KENNEL_LOCATION_V147, HOUNDS_MAX_V147,
+  HOUND_FORGE_HARNESS_BONUS_V18, HOUNDS_MAX_V147,
   isFutureHuntingHoundsV147, isResidentHoundIdV147,
   normalizeHuntingHoundsV147, type HuntingHoundsV147,
 } from "./huntingHoundsV147";
