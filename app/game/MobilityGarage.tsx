@@ -92,7 +92,7 @@ export default function MobilityGarage({save,suspended=false,onCommand,onMountCo
      <div className={styles.heading}><div><small>{model.family} · palier {model.tier}</small><h3>{model.name}</h3></div><span className={styles.tag}>{owned||save.mountsV153?.mounts.some(v=>v.id===model.id)?'POSSESSION CONFIRMÉE':modeLabels[model.acquisitionMode]}</span></div>
      {baseChassis&&model.kind==='machine'&&<section className={styles.notice} data-owned-chassis-v21={selectedChassisIdV21??'legacy'}>
        <h4>Châssis physiques · {modelChassisCountV21}/{CHASSIS_LIMIT_PER_MODEL_V21}</h4>
-       <label htmlFor="vehicle-chassis-v21">Choisir l'exemplaire réellement possédé</label>
+       <label htmlFor="vehicle-chassis-v21">Choisir l’exemplaire réellement possédé</label>
        <select id="vehicle-chassis-v21" value={selectedChassisIdV21??''} disabled={!allowed}
          onChange={event=>setSelectedChassisV21(event.target.value||null)}>
          <option value="">Premier exemplaire · historique {baseChassis.acquiredBy==='quest'?'(récompense)':'(achat)'}</option>
