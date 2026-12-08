@@ -331,7 +331,7 @@ import {
   huntPodRecoveryPersistenceKey, stepHuntPodRecovery, type HuntPodSafetyInput, type HuntPodSafety,
 } from "./systems/huntPodRecovery";
 import {
-  DEFAULT_PLAN, expeditionMember, expeditionMemberAppearance, expeditionMemberLoadout,
+  DEFAULT_PLAN, expeditionMember, expeditionMemberIds, expeditionMemberAppearance, expeditionMemberLoadout,
   normalizePlanetInsertionPlan, planetInsertionPressure, samePlanetInsertion,
   type ExpeditionMemberId, type PlanetInsertionPlan,
 } from "./systems/planetInsertion";
@@ -12648,16 +12648,14 @@ export default function HuntCanvas({
   });
   const [frozenInsertionShipId] = useState(insertionShipId);
   const [frozenLoyaltyPledges] = useState(() => {
-    const selected=new Set<ExpeditionMemberId>(frozenInsertion.team==="triad"?
-      (frozenInsertion.memberIds ?? ["karhek","saketh"]):[]);
+    const selected=new Set<ExpeditionMemberId>(expeditionMemberIds(frozenInsertion));
     // The verified campaign projection takes precedence over legacy callers,
     // including when it explicitly has zero eligible pledges.
     const all=loyaltyCombatV26 ? loyaltyCombatV26.pledgedIds : loyaltyPledgedIds ?? [];
     return new Set<ExpeditionMemberId>(all.filter(id=>selected.has(id)));
   });
   const [frozenLoyaltyMasteryV26] = useState(() => {
-    const selected=new Set<ExpeditionMemberId>(frozenInsertion.team==="triad"?
-      (frozenInsertion.memberIds ?? ["karhek","saketh"]):[]);
+    const selected=new Set<ExpeditionMemberId>(expeditionMemberIds(frozenInsertion));
     const stats=new Map<ExpeditionMemberId,number>();
     if(loyaltyCombatV26?.proof!=="companion-residence-field-receipts")return stats;
     for(const entry of loyaltyCombatV26.members){
