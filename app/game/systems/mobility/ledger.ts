@@ -396,6 +396,8 @@ export function actMobility(campaign:MobilityCampaign, command:MobilityCommand, 
     const hall=state.trophyHallRefit;
     const validHonor=integer(campaign.profile.honor,DERELICT_RECOVERY_V23.requiredHonor);
     if(state.derelictV23||state.active||state.recoveryDebt>0||
+       chassisCountV21(state,DERELICT_RECOVERY_V23.lostModelId)>=CHASSIS_LIMIT_PER_MODEL_V21||
+       state.owned.length+(state.chassisV21?.entries.length??0)>=CHASSIS_TOTAL_LIMIT_V21||
        !state.circulationPermit||!hall||!validHonor||!derelictClanAccessV23(campaign)||
        mobilityRankIndex(campaign.profile.rankId)<mobilityRankIndex('blooded')||
        !state.owned.some(v=>v.id===DERELICT_RECOVERY_V23.carrierModelId)||
@@ -412,7 +414,7 @@ export function actMobility(campaign:MobilityCampaign, command:MobilityCommand, 
   }else if(command.type==='commission-derelict-v23'){
     const permit=state.derelictV23,recovered=permit?.recovered;
     if(state.active||state.recoveryDebt>0||!derelictClanAccessV23(campaign)||
-       !recovered||!!permit?.commissioned||command.runId!==recovered.runId||
+       !permit||!recovered||!!permit.commissioned||command.runId!==recovered.runId||
        !state.circulationPermit||
        mobilityRankIndex(campaign.profile.rankId)<mobilityRankIndex('blooded'))
       return refuse('Réception impossible : carcasse non rapportée, mandat suspendu ou remise déjà faite.');
