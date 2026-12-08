@@ -64,7 +64,7 @@ test("SYS-01 actual Canvas generates an abandoned result only after physical ext
   const built = await build({
     stdin: { contents: source.replace("export default function HuntCanvas", "function HuntCanvas") +
       '\nexport { makeGameState, orderHuntRetreatV1, resultFor, captureCheckpoint, serializeActiveHuntCheckpoint, deserializeActiveHuntCheckpoint };\n' +
-      'export { defaultSave } from "./save";\nexport { MISSION_BY_ID } from "./data";',
+      'export { defaultSave } from "./save";\nexport { MISSION_BY_ID } from "./data";\nexport { createShipBoardingV1 } from "./systems/shipBoardingV1";',
       resolveDir: fileURLToPath(new URL("../app/game/", import.meta.url)), sourcefile: fileURLToPath(url), loader: "tsx" },
     bundle: true, write: false, format: "cjs", platform: "node", jsx: "automatic",
     loader: { ".module.css": "empty" }, external: ["react", "react/jsx-runtime", "react-dom"], logLevel: "silent",
@@ -83,6 +83,29 @@ test("SYS-01 actual Canvas generates an abandoned result only after physical ext
   assert.equal(boardingState.dropShip, null, "enemy boarding has no planetary transport");
   assert.notEqual(boardingState.phase, "extraction");
   assert.equal(boardingState.retreatRequestedV1, state.retreatRequestedV1);
+  // V6: the same REAL HuntCanvas can place recruited Yautja bodies at the
+  // entry airlock without adding off-world patrols or an extra dropship.
+  const realHull = r.createShipBoardingV1({
+    direction:"attack",shipClassId:"rodeur-epine",seed:27,
+    enemyName:"Rôdeur Épine",approach:"stealth",
+  });
+  assert.deepEqual(realHull.errors,[]);
+  const runId="boarding-v6:voyage-v159-4:epine-ronce-grise";
+  const triad={version:1,method:"ship",team:"triad",memberIds:["karhek","saketh"]};
+  const realBoarded=r.makeGameState(realHull.mission,save.loadout,save.inventory,
+    "hunter",save.appearance,false,false,realHull.encounterRun,
+    save.exploration,triad,runId,undefined,realHull.level);
+  assert.deepEqual(realBoarded.insertion.companions.map(x=>x.id),["karhek","saketh"]);
+  assert.deepEqual(realBoarded.insertion.patrolIds,[],
+    "no enemy wave should be imported from planetary insertion");
+  assert.equal(realBoarded.dropShip,null);
+  assert.equal(realBoarded.insertion.companions[0].status,"active");
+  const witnessed=r.resultFor(realBoarded,realHull.mission,"hunter","abandoned");
+  assert.equal(witnessed.boardingCrewWitnessV6.runId,runId);
+  assert.deepEqual(witnessed.boardingCrewWitnessV6.plan.memberIds,["karhek","saketh"],
+    "the default pair must remain explicitly identified even if insertion normalization omits it");
+  assert.equal(witnessed.boardingCrewWitnessV6.members.length,2);
+  assert.ok(witnessed.boardingCrewWitnessV6.members.every(x=>x.health>0&&x.x>0));
   // SYS-01 keeps the real, original physical extraction for a planetary hunt.
   assert.equal(r.orderHuntRetreatV1(state), null);
   assert.equal(state.phase, "extraction");
