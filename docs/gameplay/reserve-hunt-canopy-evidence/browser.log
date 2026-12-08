@@ -1,0 +1,113 @@
+PASS Planning describes all three physical play modes
+PASS Market and deployment still use the real campaign writer
+PASS Owned acolyte and hound join the manifest
+PASS Connected map has seven authored sectors
+PASS New sortie freezes the V2 layout and charges only once
+PASS New sortie freezes tactical rules with the same manifest
+PASS New sortie freezes habitat and canopy rules in the same launch receipt
+PASS Active terrain replaces the preparation masthead
+PASS Scene starts paused until native resources are ready
+PASS Tactical map names seven real sectors
+PASS Choosing a cap leaves positions ticks and durable bytes unchanged
+PASS The selected cap describes a physical route
+PASS Desktop tactical pause keeps its footer actions in the viewport
+PASS Pause tabs respond to the keyboard
+PASS Pause focus remains inside the modal when wrapping backwards
+PASS Terrain occupies at least 65 percent at 1440x900
+RESOURCE {"at":1796758945085,"processes":[{"type":"browser","rssKiB":107504},{"type":"renderer","rssKiB":395024},{"type":"GPU","rssKiB":100652},{"type":"network.mojom.NetworkService","rssKiB":87232}]}
+PASS Native acolyte and hound descend into the same hunt
+PASS Isometric screen movement changes both ground coordinates
+PASS Scan consumes energy and creates a timed trail overlay
+PASS Squad order changes to hold
+PASS Squad order changes to track
+PASS Squad order returns to follow
+PASS Two brief order presses between physics frames are both consumed
+PASS Settings suspension freezes physics
+PASS Closing settings requires a deliberate resume
+PASS Window blur freezes the field
+PASS A fresh key press works after release outside the window
+PASS Physical entrance changes from isometric to side view
+RESOURCE {"at":1796758954934,"processes":[{"type":"browser","rssKiB":107508},{"type":"renderer","rssKiB":447404},{"type":"GPU","rssKiB":109760},{"type":"network.mojom.NetworkService","rssKiB":86964}]}
+PASS Rejected field write freezes the input stream
+PASS Rejected field write preserves previous bytes
+PASS Retry replays exactly the rejected command
+PASS Reload restores exact scene actors and elevation
+PASS Mobile tactical pause keeps its footer actions in the viewport
+PASS Terrain occupies at least 55 percent at 390x844
+PASS No horizontal document overflow at390
+PASS All touch controls fit390x844
+PASS Touch controls retain44px targets
+PASS Terrain occupies at least 55 percent at 360x800
+PASS All controls fit360x800 without horizontal overflow
+PASS The lateral passage requires and executes a real jump
+PASS The next entrance opens combat with depth
+RESOURCE {"at":1796758964935,"processes":[{"type":"browser","rssKiB":108100},{"type":"renderer","rssKiB":529424},{"type":"GPU","rssKiB":105524},{"type":"network.mojom.NetworkService","rssKiB":87684}]}
+PASS Depth input changes lane without lateral teleport
+PASS Dodge spends energy and starts its cooldown
+RESOURCE {"at":1796758974934,"processes":[{"type":"browser","rssKiB":107856},{"type":"renderer","rssKiB":543516},{"type":"GPU","rssKiB":107732},{"type":"network.mojom.NetworkService","rssKiB":87688}]}
+PASS A quieter isometric hub follows the combat clearing
+RESOURCE {"at":1796758984934,"processes":[{"type":"browser","rssKiB":107840},{"type":"renderer","rssKiB":574228},{"type":"GPU","rssKiB":122920},{"type":"network.mojom.NetworkService","rssKiB":87568}]}
+RESOURCE {"at":1796758994935,"processes":[{"type":"browser","rssKiB":107508},{"type":"renderer","rssKiB":574532},{"type":"GPU","rssKiB":111728},{"type":"network.mojom.NetworkService","rssKiB":86880}]}
+PASS Keyboard stun and context interaction capture the original prey
+PASS Contact HUD shows real target resistance and caisson progress
+PASS Resolving the manifest replaces the stale cap with the ship return
+RESOURCE {"at":1796759004934,"processes":[{"type":"browser","rssKiB":107256},{"type":"renderer","rssKiB":507568},{"type":"GPU","rssKiB":121240},{"type":"network.mojom.NetworkService","rssKiB":86728}]}
+RESOURCE {"at":1796759014935,"processes":[{"type":"browser","rssKiB":107212},{"type":"renderer","rssKiB":493936},{"type":"GPU","rssKiB":113868},{"type":"network.mojom.NetworkService","rssKiB":86760}]}
+RESOURCE {"at":1796759024934,"processes":[{"type":"browser","rssKiB":107960},{"type":"renderer","rssKiB":504636},{"type":"GPU","rssKiB":112216},{"type":"network.mojom.NetworkService","rssKiB":86776}]}
+PASS Physical return settles the same captive once
+PASS Surviving companions physically return before settlement
+PASS Archive releases the sortie for the next preparation
+PASS Next sortie can leave the returned group aboard
+PASS Unarmed hybrid hunt strips armor biomask gauntlet and weapons
+RESOURCE {"at":1796759034938,"processes":[{"type":"browser","rssKiB":107524},{"type":"renderer","rssKiB":541948},{"type":"GPU","rssKiB":121764},{"type":"network.mojom.NetworkService","rssKiB":86772}]}
+PASS Header return flushes remaining hybrid inputs before exiting
+PASS Independent encounter keeps the human original armament
+RESOURCE {"at":1796759044934,"processes":[{"type":"browser","rssKiB":108764},{"type":"renderer","rssKiB":402128},{"type":"GPU","rssKiB":98712},{"type":"network.mojom.NetworkService","rssKiB":88592}]}
+PASS An armed human announces a real attack on the terrain
+PASS Enemy intent targeting and impact render through the same encounter
+PASS Encounter memory and attack feedback survive an exact reload
+RESOURCE {"at":1796759054935,"processes":[{"type":"browser","rssKiB":108544},{"type":"renderer","rssKiB":406468},{"type":"GPU","rssKiB":114668},{"type":"network.mojom.NetworkService","rssKiB":88756}]}
+PASS Belt habitat renders six climbable trees and cover at three depths
+RESOURCE {"at":1796759064935,"processes":[{"type":"browser","rssKiB":109320},{"type":"renderer","rssKiB":438516},{"type":"GPU","rssKiB":109848},{"type":"network.mojom.NetworkService","rssKiB":88340}]}
+PASS Standing in the far reed island gives real optical shelter
+PASS Tree access has a contextual climb command
+PASS The climb gains height over time while keeping its ground plane
+PASS Reload preserves the exact in-progress tree climb
+PASS Canopy foliage gives shelter at the actual branch height
+PASS The branch displays its physically linked leap target
+PASS A linked leap interpolates position instead of teleporting
+PASS The second branch retains independent depth and elevation
+RESOURCE {"at":1796759074936,"processes":[{"type":"browser","rssKiB":109216},{"type":"renderer","rssKiB":534052},{"type":"GPU","rssKiB":115848},{"type":"network.mojom.NetworkService","rssKiB":88788}]}
+PASS The near-plane tree is reached through the actual ground depth
+PASS Canopy mobile controls remain44px and inside the viewport
+PASS The touch descent returns to the matching tree foot
+PASS A brief pointer tap climbs the same tree without holding interact
+PASS A brief pointer leap reaches the linked front-plane branch
+RESOURCE {"at":1796759084937,"processes":[{"type":"browser","rssKiB":109248},{"type":"renderer","rssKiB":508724},{"type":"GPU","rssKiB":103768},{"type":"network.mojom.NetworkService","rssKiB":88788}]}
+PASS Keyboard activation of the focused descent button returns to ground
+PASS Button activation without a pointer sequence climbs and descends once
+PASS The aerial encounter freezes the owned netgun and the actual purchased alien
+RESOURCE {"at":1796759094936,"processes":[{"type":"browser","rssKiB":108772},{"type":"renderer","rssKiB":449516},{"type":"GPU","rssKiB":115768},{"type":"network.mojom.NetworkService","rssKiB":88756}]}
+RESOURCE {"at":1796759104938,"processes":[{"type":"browser","rssKiB":109192},{"type":"renderer","rssKiB":454068},{"type":"GPU","rssKiB":110204},{"type":"network.mojom.NetworkService","rssKiB":88640}]}
+RESOURCE {"at":1796759114938,"processes":[{"type":"browser","rssKiB":109160},{"type":"renderer","rssKiB":482024},{"type":"GPU","rssKiB":117276},{"type":"network.mojom.NetworkService","rssKiB":88640}]}
+RESOURCE {"at":1796759124939,"processes":[{"type":"browser","rssKiB":109128},{"type":"renderer","rssKiB":496984},{"type":"GPU","rssKiB":106852},{"type":"network.mojom.NetworkService","rssKiB":88200}]}
+PASS A nearly vertical net uses its real projectile instead of a melee arc
+PASS The branch offers two explicit aerial actions and a grounded landing marker
+PASS Aerial touch buttons remain44px without horizontal overflow
+RESOURCE {"at":1796759134939,"processes":[{"type":"browser","rssKiB":108540},{"type":"renderer","rssKiB":490124},{"type":"GPU","rssKiB":98900},{"type":"network.mojom.NetworkService","rssKiB":88184}]}
+PASS A brief touch commits a moving aerial strike with a locked landing point
+PASS Reload in flight preserves the exact action energy and paid balance
+PASS The restored overlay keeps the committed point instead of retargeting
+PASS Mobile flight keeps the full hunter and landing clear of the target HUD
+PASS A successful aerial neutralization has its own recovery and does not capture automatically
+PASS Desktop flight keeps the full hunter and landing clear of the target HUD
+PASS Down plus attack commits the lethal dive through the real keyboard bindings
+RESOURCE {"at":1796759144939,"processes":[{"type":"browser","rssKiB":109468},{"type":"renderer","rssKiB":606420},{"type":"GPU","rssKiB":107628},{"type":"network.mojom.NetworkService","rssKiB":88436}]}
+PASS Capture remains a separate physical action on the same alien identity
+RESOURCE {"at":1796759154939,"processes":[{"type":"browser","rssKiB":108676},{"type":"renderer","rssKiB":458232},{"type":"GPU","rssKiB":105252},{"type":"network.mojom.NetworkService","rssKiB":88436}]}
+RESOURCE {"at":1796759164938,"processes":[{"type":"browser","rssKiB":109236},{"type":"renderer","rssKiB":449844},{"type":"GPU","rssKiB":113660},{"type":"network.mojom.NetworkService","rssKiB":88444}]}
+RESOURCE {"at":1796759174942,"processes":[{"type":"browser","rssKiB":108672},{"type":"renderer","rssKiB":467964},{"type":"GPU","rssKiB":109720},{"type":"network.mojom.NetworkService","rssKiB":88420}]}
+PASS Aerial hunt returns the original captive to stasis exactly once
+PASS No browser exceptions
+PASS Every requested native asset is available
+{"passed":88,"errors":[],"missing":[]}
