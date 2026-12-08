@@ -109,7 +109,7 @@ export default function ShipBoardingEscapeV2({
         }
         return;
       }
-      if (["ArrowLeft", "ArrowRight", "Space"].includes(event.code)) event.preventDefault();
+      if (["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Space"].includes(event.code)) event.preventDefault();
       if (!pausedRef.current) pressed.current.add(event.code);
     };
     const up = (event: KeyboardEvent) => pressed.current.delete(event.code);
@@ -146,6 +146,9 @@ export default function ShipBoardingEscapeV2({
         disarm: held("KeyR") || held("disarm") || !!pad?.buttons[3]?.pressed,
         recallCrew: held("KeyV") || held("recallCrew") || !!pad?.buttons[12]?.pressed,
         carryCrew: held("KeyG") || held("carryCrew") || !!pad?.buttons[1]?.pressed,
+        jump: held("KeyZ") || held("KeyW") || held("jump") || !!pad?.buttons[5]?.pressed,
+        climbUp: held("ArrowUp") || held("climbUp") || !!pad?.buttons[12]?.pressed,
+        climbDown: held("ArrowDown") || held("climbDown") || !!pad?.buttons[13]?.pressed,
       };
       if (input.forward !== input.backward) setFacing(input.forward ? 1 : -1);
       setState(previous => stepBoardingEscapeV2(previous, input, dt));
@@ -207,6 +210,9 @@ export default function ShipBoardingEscapeV2({
   const atDockingHatch = state.progress >= state.distance &&
     state.status === "running" && !state.hatchSealed;
   const escapingInShip = state.hatchSealed && state.status === "running";
+  const physicalRiseV7 = state.returnWorldV7 && state.returnBodyV7
+    ? Math.max(0, state.returnWorldV7.floorY -
+      (state.returnBodyV7.y + state.returnBodyV7.height)) : 0;
   const unaccountedCrewV6 = state.crewV6?.filter(member =>
     member.status !== "embarked" && member.status !== "left-behind") ?? [];
   const sabotage = state.mission === "sabotage";
@@ -364,6 +370,12 @@ export default function ShipBoardingEscapeV2({
       {state.nativeHazardsV5 !== undefined &&
         <span>Dangers de pont issus de la chasse : {state.nativeHazardsV5.length} ·
           aucun obstacle supplémentaire inventé</span>}
+      {state.returnWorldV7 && <span data-real-boarding-return-v7>
+        Retour 2D : {state.returnWorldV7.platforms.length} plateformes,
+        {state.returnWorldV7.climbables.length} échelles/chaînes ·
+        altitude {Math.round(physicalRiseV7)} unités ·
+        {state.returnBodyV7?.grounded ? " au sol" : " en déplacement vertical"}
+      </span>}
       <span>Progression : {Math.round(state.progress / state.distance * 100)}%</span>
       <span>{sabotage ? "Sabotage " + (state.sabotageArmed ? "armé" : "à préparer") + " : " +
         (state.method === "overload" ? "Surcharge immédiate" :
@@ -372,6 +384,7 @@ export default function ShipBoardingEscapeV2({
         "Retour normal · sans explosion"}</span>
     </div>
     <div className={styles.escapeStage} data-stage-deck={room?.kind ?? "corridor"} data-emergency={sabotage}
+      data-return-physics-v7={!!state.returnWorldV7}
       data-ship-launch={state.hatchSealed}
       aria-label={"Coursive d'évacuation : " + (room?.label ?? "pont de retour")}>
       <div className={styles.escapeRibs} aria-hidden="true"
@@ -437,7 +450,8 @@ export default function ShipBoardingEscapeV2({
           {pending.kind === "steam" ? "〰" : "⛨"}
         </div>
       )}
-      <div className={styles.escapeRig} data-moving={moving} data-cloaked={state.cloaked}>
+      <div className={styles.escapeRig} data-moving={moving} data-cloaked={state.cloaked}
+        style={state.returnWorldV7 ? {bottom: 27 + physicalRiseV7 * PIXELS_PER_WORLD_UNIT} : undefined}>
         <Suspense fallback={<span className={styles.escapeRigFallback}>Chasseur</span>}>
           <HunterRigPreview appearance={appearance} armorId={loadout.armorId} weaponIds={loadout.weaponIds}
             gearIds={loadout.gearIds} size={124} pose={moving ? "run" : "idle"}
@@ -508,6 +522,11 @@ export default function ShipBoardingEscapeV2({
       <button type="button" {...hold("cloak")}>Camouflage · C</button>
       <button type="button" {...hold("repel")}>Repousser · F / X</button>
       {sabotage && state.sabotageArmed && <button type="button" {...hold("disarm")}>Désarmer au terminal · R / Y</button>}
+      {state.returnWorldV7 && !state.hatchSealed && <>
+        <button type="button" {...hold("jump")}>Sauter · Z / W / RB</button>
+        <button type="button" {...hold("climbUp")}>Monter · ↑ / Haut</button>
+        <button type="button" {...hold("climbDown")}>Descendre · ↓ / Bas</button>
+      </>}
       {unaccountedCrewV6.length > 0 && !state.hatchSealed && <>
         <button type="button" {...hold("recallCrew")}>Ordonner suivre · V / Haut</button>
         <button type="button" {...hold("carryCrew")}>Porter un blessé à portée · G / B</button>
@@ -521,6 +540,9 @@ export default function ShipBoardingEscapeV2({
       Manette : stick horizontal, gâchette droite, A pour interagir, X pour repousser, LB pour se camoufler.
       Maintiens C pour traverser une tourelle en restant invisible, mais conserve suffisamment d'énergie.
       R / Y est réservé au désarmement manuel après armement et seulement à la console d’origine.
+      Sur le parcours 2D, Z ou W / RB permet de sauter au-dessus des plateformes;
+      ↑ et ↓ à portée d'une échelle actionnent l'escalade. Le même solveur
+      de collisions que la chasse initiale bloque les murs et les planchers.
       Les membres de la triade avancent physiquement selon leur vitesse : ralentis pour les retrouver,
       rappelle-les avec V ou porte un blessé avec G à proximité. L'interaction E au sas
       confirme leur embarquement réel. Partir sans eux exige une confirmation distincte.
