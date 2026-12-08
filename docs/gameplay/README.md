@@ -1,5 +1,14 @@
 # Production gameplay — Recrutements, fidélité, équipements et propriétés
 
+## V22 — Registre de production des sprites modulaires et animations 1:1 (huit domaines)
+
+- **[Bible de production V22](personnalisation-art-registre-production-v22.md)** : 8 domaines (Acolytes, compagnons, chiens, montures, véhicules, vaisseaux personnels, Clan Ship, maisons), provenance, morphotypes, vues, pièces séparées, gestes, critères de certification 1:1 et recette.
+- **[File de tâches source-aware](../../app/game/systems/customizationAssetQueueV22.ts)** : dérivée des vrais registres d'acteurs et de biens ; tickets déterministes, priorités P0/P1/P2, 0 propriété ou recrue accordée, 0 sprite nouveau certifié.
+- **[Inventaire Dev et export CSV](../../app/dev/customization-production-v22.tsx)** : filtres catégorie/étape/statut/recherche, 120 cartes visibles pour éviter le surcharge UI, export intégral du filtre pour lots de production.
+- **[Contrôles V22](../../tests/customization-asset-queue-v22.test.mjs)** : stabilité/identifiants, couverture des 8 catégories, vues G/D/dos/face/démasqué, 6 calibrages des Yautja connus et compatibilité avec les précédents registres.
+- **Statut :** code en PR de développement stackée, **non fusionnée et non publiée** ; aucun atlas, sprite, animation ou certification artistique 1:1 n'est déclaré créé. Les tests de CI restent à vérifier sur le SHA définitif, tout comme l'intégration V21 parallèle.
+
+
 ## V21 — Plusieurs châssis physiques d'un même véhicule
 
 - **[Bible multi-châssis V21](garage-multi-chassis-v21.md)** : achat réel d'un exemplaire supplémentaire pour les **machines effectivement vendues** aux Forges, trois exemplaires maximum par modèle, cinquante au total ; ancien modèle V1 conservé sans migration destructive.
