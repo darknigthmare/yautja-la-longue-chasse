@@ -563,7 +563,37 @@ export function stepBoardingEscapeV2(
       progress >= b.from && progress <= b.to)) {
     oxygenPercent = Math.min(100, oxygenPercent + dt * 3);
   }
-  if (integrity <= 0) return { ...state, secondsLeft, integrity: 0, progress, cleared, energyPercent, cloaked, contacts,
+  // V5.2: damage over time from hazards physically authored in the same
+  // HuntCanvas hull. A hidden tab has no dt; timers use the actual mission's
+  // phase, not a random replacement trap on the way back.
+  let nativeDamageRemainderV5 = state.nativeDamageRemainderV5 ?? 0;
+  let nativeElapsedV5 = state.nativeElapsedV5 ?? 0;
+  if (state.nativeHazardsV5 !== undefined) {
+    for (const native of state.nativeHazardsV5) {
+      const cycle = native.cycle;
+      const active = !cycle || cycle.activeSeconds > 0 &&
+        ((nativeElapsedV5 + dt * .5 + cycle.phaseSeconds) % cycle.periodSeconds +
+          cycle.periodSeconds) % cycle.periodSeconds < cycle.activeSeconds;
+      if (!active) continue;
+      const movement = Math.abs(progress - state.progress);
+      const traversed = Math.max(0,
+        Math.min(Math.max(state.progress, progress), native.to) -
+        Math.max(Math.min(state.progress, progress), native.from));
+      const exposure = movement > 0 ? dt * traversed / movement :
+        progress >= native.from && progress <= native.to ? dt : 0;
+      if (exposure > 0) {
+        nativeDamageRemainderV5 += exposure * native.damagePerSecond;
+        event = "Danger du pont réel : " + native.kind + " (relevé lors de l'abordage).";
+      }
+    }
+    const damage = Math.floor(nativeDamageRemainderV5);
+    nativeDamageRemainderV5 -= damage;
+    integrity = Math.max(0, integrity - damage);
+    nativeElapsedV5 = Math.min(100_000, nativeElapsedV5 + dt);
+  }
+  const nativeSnapshot = state.nativeHazardsV5 === undefined ? {} :
+    { nativeElapsedV5, nativeDamageRemainderV5 };
+  if (integrity <= 0) return { ...state, ...nativeSnapshot, secondsLeft, integrity: 0, progress, cleared, energyPercent, cloaked, contacts,
     sealedBreaches, valveSeconds, oxygenPercent, pressureDamageRemainder,
     sabotageArmed, armingSeconds, disarmHoldSecondsV5,
     status: "lost", cuttingSeconds: 0, event: "La protection cède dans les coursives." };
@@ -574,7 +604,7 @@ export function stepBoardingEscapeV2(
     const hatchSeconds = input.interact
       ? Math.min(state.hatchRequiredSeconds, state.hatchSeconds + dt) : 0;
     const hatchSealed = hatchSeconds >= state.hatchRequiredSeconds;
-    return { ...state, secondsLeft, integrity, progress: state.distance,
+    return { ...state, ...nativeSnapshot, secondsLeft, integrity, progress: state.distance,
       cleared, energyPercent, cloaked, contacts, sabotageArmed, armingSeconds, disarmHoldSecondsV5,
       sealedBreaches, valveSeconds, oxygenPercent, pressureDamageRemainder,
       cuttingSeconds: 0, hatchSeconds, hatchSealed,
@@ -582,7 +612,7 @@ export function stepBoardingEscapeV2(
       event: hatchSealed ? "Sas pressurisé et verrouillé. Amarres larguées : propulse-toi hors du périmètre d'explosion." :
         "Sas de retour atteint. Maintiens E / A pour fermer la trappe et sécuriser l'embarquement." };
   }
-  return { ...state, secondsLeft, integrity, progress, cuttingSeconds, cleared, energyPercent, cloaked,
+  return { ...state, ...nativeSnapshot, secondsLeft, integrity, progress, cuttingSeconds, cleared, energyPercent, cloaked,
     contacts, sabotageArmed, armingSeconds, disarmHoldSecondsV5, sealedBreaches, valveSeconds,
     oxygenPercent, pressureDamageRemainder, event };
 }
