@@ -12,6 +12,7 @@ import {
   stepShipEscapeV9, type ShipBoardingApproachV9, type ShipEscapeStateV9, type ShipReturnModeV10,
 } from "./systems/shipBoardingEscapeV9";
 import { shipEscapeCrewContactsV10 } from "./systems/shipEscapeCrewV10";
+import { shipEscapeLineOfSightV13 } from "./systems/shipEscapeBulkheadVisionV13";
 import { shipEscapeLiftPassagesV11 } from "./systems/shipEscapeDeckV11";
 import { shipElevatorFrameV8 } from "./systems/shipElevatorCabinV8";
 import styles from "./ShipBoardingEscapeV9.module.css";
@@ -223,6 +224,9 @@ export default function ShipBoardingEscapeV9({
           {guards.map(guard=><div className={styles.guard} key={guard.id}
             data-guard-doctrine-v10={guard.doctrine}
             data-reinforcement-v10={guard.reinforcement}
+            data-occluded-v13={!shipEscapeLineOfSightV13(
+              plan,game.openedGateIds,guard.x,game.x,
+            ).clear}
             style={{left:guard.x}} aria-hidden="true"
             title={guard.label}><span/><i/></div>)}
           <div className={styles.yautja}
