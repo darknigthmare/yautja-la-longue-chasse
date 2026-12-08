@@ -4,6 +4,7 @@ import { Suspense, lazy, useEffect, useRef, useState, type PointerEvent, type Ke
 import type { HunterAppearance, Loadout } from "./types";
 import type { GameSfxId } from "./sound";
 import type { WorldBlueprint } from "./systems/worldBlueprints";
+import { expeditionMember, expeditionMemberAppearance, expeditionMemberLoadout } from "./systems/planetInsertion";
 import ShipHullImage from "./ShipHullImage";
 import { shipForId, shipProfileAssetPath, type ShipId } from "./shipCatalogue";
 const HunterRigPreview = lazy(() => import("./HunterRigPreview"));
@@ -51,6 +52,7 @@ export default function ShipBoardingEscapeV2({
   const checkpointRef = useRef(onCheckpoint);
   const lastCheckpointAt = useRef(0);
   const [checkpointError, setCheckpointError] = useState(false);
+  const [confirmLeaveCrewV6, setConfirmLeaveCrewV6] = useState(false);
   useEffect(() => { activeState.current = state; }, [state]);
   const disarmReported = useRef(false);
   useEffect(() => {
@@ -142,6 +144,8 @@ export default function ShipBoardingEscapeV2({
         cloak: held("KeyC") || held("cloak") || !!pad?.buttons[4]?.pressed,
         repel: held("KeyF") || held("KeyJ") || held("repel") || !!pad?.buttons[2]?.pressed,
         disarm: held("KeyR") || held("disarm") || !!pad?.buttons[3]?.pressed,
+        recallCrew: held("KeyV") || held("recallCrew") || !!pad?.buttons[12]?.pressed,
+        carryCrew: held("KeyG") || held("carryCrew") || !!pad?.buttons[1]?.pressed,
       };
       if (input.forward !== input.backward) setFacing(input.forward ? 1 : -1);
       setState(previous => stepBoardingEscapeV2(previous, input, dt));
@@ -203,6 +207,8 @@ export default function ShipBoardingEscapeV2({
   const atDockingHatch = state.progress >= state.distance &&
     state.status === "running" && !state.hatchSealed;
   const escapingInShip = state.hatchSealed && state.status === "running";
+  const unaccountedCrewV6 = state.crewV6?.filter(member =>
+    member.status !== "embarked" && member.status !== "left-behind") ?? [];
   const sabotage = state.mission === "sabotage";
   const pending = nextBoardingEscapeHazardV2(state);
   const breach = state.sabotageArmed || state.reactorDisarmedV5
@@ -286,6 +292,37 @@ export default function ShipBoardingEscapeV2({
     {state.reactorDisarmedV5 && <p role="status" className={styles.escapeCancellation}>
       Réacteur désarmé à la console. Le compte à rebours est arrêté, mais les brèches restent dangereuses. Regagne le sas.
     </p>}
+    {state.crewV6 && !state.hatchSealed && <div className={styles.escapeDocking}
+      data-boarding-crew-v6 role="group" aria-label="Évacuation des acolytes">
+      <strong>Escouade réelle · {state.crewV6.filter(m => m.status === "embarked").length}
+        /{state.crewV6.length} embarqués</strong>
+      {state.crewV6.map(member => <span key={member.id} data-crew-state={member.status}>
+        {expeditionMember(member.id)?.name} · {member.status === "embarked" ? "embarquée" :
+          member.status === "left-behind" ? "laissée à bord" :
+          member.status === "carried" ? "portée par le chasseur" :
+          member.status === "downed" ? "blessure grave, porter à portée" :
+          member.order === "hold" ? "en position, ordonne suivre" : "en mouvement"} ·
+        Santé {Math.round(member.health)}/{member.maxHealth} ·
+        {Math.round(Math.max(0, state.distance - member.at))} unités du sas
+      </span>)}
+      {unaccountedCrewV6.length > 0 && <span>Le sas restera verrouillé tant que ces membres ne seront
+        pas physiquement embarqués ou explicitement laissés derrière.</span>}
+      {atDockingHatch && unaccountedCrewV6.length > 0 && !confirmLeaveCrewV6 &&
+        <button type="button" className={styles.escapeCrewLeaveButton} disabled={paused}
+          onClick={() => setConfirmLeaveCrewV6(true)}>Envisager de partir sans les membres absents</button>}
+      {atDockingHatch && unaccountedCrewV6.length > 0 && confirmLeaveCrewV6 &&
+        <div className={styles.escapeCancellation}>
+          <strong>Confirmer l'abandon de {unaccountedCrewV6.length} acolyte(s) ?</strong>
+          <span>Ils ne seront pas sauvés par le rapport. Leur statut en campagne deviendra
+            « porté disparu » après une sauvegarde réellement confirmée.</span>
+          <button type="button" disabled={paused} onClick={() => {
+            pressed.current.clear(); touch.current.clear();
+            setState(current => stepBoardingEscapeV2(current, {leaveCrew:true}, .08));
+            setConfirmLeaveCrewV6(false);
+          }}>Confirmer le départ sans eux</button>
+          <button type="button" onClick={() => setConfirmLeaveCrewV6(false)}>Annuler</button>
+        </div>}
+    </div>}
     {escapingInShip && <div className={styles.escapeDocking} data-boarding-escape-thrust>
       <strong>Propulsion d'évasion · sécurité des débris</strong>
       <span>Le sas est scellé. Maintiens D / → pour décoller et mettre ton navire
@@ -365,6 +402,22 @@ export default function ShipBoardingEscapeV2({
         </div>)}
       {breach && <div className={styles.escapePressureValve} aria-hidden="true"
         style={{ left: screenX(breach.from - 24) }}>◆</div>}
+      {state.crewV6?.filter(member => member.status !== "embarked" &&
+        member.status !== "left-behind" && member.status !== "carried" &&
+        Math.abs(member.at - state.progress) < 630).map(member =>
+        <div key={member.id} className={styles.escapeCrewRig}
+          data-crew-actor={member.id} data-crew-status={member.status}
+          style={{ left: screenX(member.at) }}>
+          <Suspense fallback={<span>{expeditionMember(member.id)?.name}</span>}>
+            <HunterRigPreview appearance={expeditionMemberAppearance(member.id)}
+              armorId={expeditionMemberLoadout(member.id).armorId}
+              weaponIds={expeditionMemberLoadout(member.id).weaponIds}
+              gearIds={expeditionMemberLoadout(member.id).gearIds}
+              size={80} pose={member.status === "active" ? "run" : "idle"}
+              phase={(member.at % 170) / 170} facing={1}
+              label={expeditionMember(member.id)?.name ?? "Acolyte Yautja"} />
+          </Suspense>
+        </div>)}
       {state.contacts.filter(enemy => enemy.status === "active" &&
         Math.abs(enemy.at - state.progress) < 630).map(enemy =>
         <div className={styles.escapeStageContact} key={enemy.id}
@@ -455,6 +508,10 @@ export default function ShipBoardingEscapeV2({
       <button type="button" {...hold("cloak")}>Camouflage · C</button>
       <button type="button" {...hold("repel")}>Repousser · F / X</button>
       {sabotage && state.sabotageArmed && <button type="button" {...hold("disarm")}>Désarmer au terminal · R / Y</button>}
+      {unaccountedCrewV6.length > 0 && !state.hatchSealed && <>
+        <button type="button" {...hold("recallCrew")}>Ordonner suivre · V / Haut</button>
+        <button type="button" {...hold("carryCrew")}>Porter un blessé à portée · G / B</button>
+      </>}
     </div>
     <p className={styles.escapeHelp}>Maintiens D ou → pour avancer, Maj pour sprinter, E près d'une porte pour l'ouvrir.
       Échap ou Start permet de suspendre et reprendre la simulation sans perdre le temps restant.
@@ -464,6 +521,9 @@ export default function ShipBoardingEscapeV2({
       Manette : stick horizontal, gâchette droite, A pour interagir, X pour repousser, LB pour se camoufler.
       Maintiens C pour traverser une tourelle en restant invisible, mais conserve suffisamment d'énergie.
       R / Y est réservé au désarmement manuel après armement et seulement à la console d’origine.
+      Les membres de la triade avancent physiquement selon leur vitesse : ralentis pour les retrouver,
+      rappelle-les avec V ou porte un blessé avec G à proximité. L'interaction E au sas
+      confirme leur embarquement réel. Partir sans eux exige une confirmation distincte.
       Les touches tactiles se maintiennent.
       Le chrono se suspend si la fenêtre n'est plus active.</p>
   </section>;
