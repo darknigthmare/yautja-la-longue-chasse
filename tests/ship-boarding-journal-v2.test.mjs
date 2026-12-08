@@ -117,3 +117,21 @@ test("real space route and leg are stored for wreck history without minting salv
   assert.equal(m.inspectShipBoardingJournalV2(old, owner).status, "valid",
     "old records did not have route segments and must remain loadable");
 });
+
+test("V5 final chronicle records actual disarm without pretending to destroy or own a hull",()=>{
+  const rescued={outcome:"extracted",shipFate:"spared",approach:"stealth",
+    dishonour:0,reactorDisarmedV5:true};
+  const saved=m.appendShipBoardingJournalV2(null,owner,event(31,rescued,8));
+  assert.ok(saved);
+  assert.equal(saved.entries[0].reactorDisarmedV5,true);
+  assert.equal(saved.entries[0].sabotageMethod,null);
+  assert.equal(m.inspectShipBoardingJournalV2(saved,owner).status,"valid");
+  const falseDestruction=structuredClone(saved);
+  falseDestruction.entries[0].outcome="destroyed";
+  assert.equal(m.inspectShipBoardingJournalV2(falseDestruction,owner).status,"invalid-save");
+  const falseAcquisition=structuredClone(saved);
+  falseAcquisition.entries[0].fate="prize";
+  assert.equal(m.inspectShipBoardingJournalV2(falseAcquisition,owner).status,"invalid-save");
+  const old=m.appendShipBoardingJournalV2(null,owner,event(32));
+  assert.equal(old.entries[0].reactorDisarmedV5,undefined);
+});
