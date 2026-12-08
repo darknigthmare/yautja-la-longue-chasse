@@ -75,15 +75,19 @@ export function loyaltyMasteryReadoutV26(arc:LoyaltyArcV1|null|undefined):Loyalt
       (arc.status==="awaiting-debrief" && chapters===6) ||
       arc.receipts.length !== chapters+(arc.status==="awaiting-debrief"?1:0) ||
       (["pledged","independent"].includes(arc.status) && chapters!==6) ||
-      (arc.status==="active" && chapters===6))
+      (arc.status==="active" && chapters===6) ||
+      (arc.status==="pledged" && arc.lastChoiceId!=="pledged") ||
+      (arc.status==="independent" && arc.lastChoiceId!=="independent") ||
+      (arc.status==="awaiting-debrief" && arc.lastChoiceId!==null))
     return BLANK;
-  if (arc.status==="independent") return {
-    ...BLANK, confirmedChapters:6, awaitingDebrief:false,
-  };
 
   const closed={...arc, receipts:arc.receipts.slice(0,chapters)};
   const confirmedXp=loyaltyExperienceV1(closed);
   const cooperationLevel=loyaltyCooperationLevelV1(closed);
+  if (arc.status==="independent") return {
+    confirmedChapters:6, confirmedXp, cooperationLevel,
+    damageCandidate:0, pledged:false, awaitingDebrief:false,
+  };
   const milestone=[...LOYALTY_MASTERY_MILESTONES_V26].reverse()
     .find(stage=>chapters>=stage.chapters && confirmedXp>=stage.minimumXp);
   return {
