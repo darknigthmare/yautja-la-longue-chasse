@@ -1,5 +1,14 @@
 # Production gameplay — Recrutements, fidélité, équipements et propriétés
 
+## V25 — Couverture, regroupement et extraction de la triade, ordres tactiques physiques
+
+- **[Bible des cinq postures et recette V25](triade-ordres-tactiques-physiques-v25.md)** : Suivre, Tenir, Couvrir, Regrouper, Extraction. Le garde passe devant le joueur ; le partenaire en regroupement revient derrière sans engager des patrouilles sans attaque ; l'extraction exige de rejoindre la balise **à pied** avant le vrai embarquement.
+- **[Règles de formation sans état fictif](../../app/game/systems/huntTacticalOrdersV25.ts)** et **[simulation réelle](../../app/game/systems/huntInsertion.ts)** : collisions, obstacles, cadence, fatigue/soins, hostiles réels, line-of-sight et reprise des ordres en checkpoint. Aucun droit de propriété, XP, rang ou statistique offert.
+- **[Commandes dans la chasse](../../app/game/HuntCanvas.tsx)** : trois boutons individuels supplémentaires, statuts et refus explicites hors de la phase extraction ; Suivre/Tenir/Stabiliser/Abandon préexistants inchangés.
+- **[Tests du vrai moteur](../../tests/hunt-insertion.test.mjs)** et [**CI V25**](../../.github/workflows/yautja-triad-tactics-v25.yml) : trajectoire devant/derrière, ennemis, checkpoint, tentatives de téléportation et sas. **Code poussé en branche séparée ; CI et QA navigateur du SHA final à confirmer.**
+- **À réconcilier avant fusion :** la maîtrise V22 du jeu et la loyauté V23 de la PR #281 ne doivent pas cumuler accidentellement leurs propres bonus de dégâts. La V25 ne change aucun de ces calculs.
+
+
 ## V22 — Ravin des épaves et refonte d'une pièce récupérée
 
 - **[Bible des épaves V22](recuperation-epaves-ravin-v22.md)** : véritable sortie de récupération au ravin périphérique avec deux balises avant arrimage de 25 kg, troisième balise, retour au sas et remise du véhicule. Un vieux morceau de blindage est récupéré, **pas une seconde moto**, et les images 1:1 de ce contenu sont toujours à produire.
