@@ -1,5 +1,13 @@
 # Production gameplay — Recrutements, fidélité, équipements et propriétés
 
+## V23 — Exercices tactiques des acolytes au cercle physique
+
+- **[Bible des exercices et doctrines V23](acolytes-entrainement-tactique-v23.md)** : Saar-Kesh pisteur et Vrakh-Sen garde possèdent chacun trois situations de simulation distinctes, le mentor Blooded joueur, une preuve de chasse et de vraies stations sur la coque occupée.
+- **[Scripts de simulation et règles](../../app/game/systems/companionTrainingV23.ts)** et **[transaction sauvegardée](../../app/game/systems/companionResidence.ts)** : accord, chambre installée, choix vérifiés, annulation non payante, preuve V22 unique et fatigue 30/60, récupérée uniquement par extraction vivante.
+- **[Atelier de quartier](../../app/game/CompanionResidencePanel.tsx)** : défis de poste et état par cadet ; [combat réel](../../app/game/systems/huntInsertion.ts) : spécialiste pisteur suivant à 220 au lieu de 205, défenseur tenant un couloir à sélection 115 au lieu de 100 et frappe bornée à 108.
+- **[Mission et HUD](../../app/game/HuntCanvas.tsx)**, **[catalogue en lecture seule](../../app/game/systems/acquisitionProgressionV1.ts)** : doctrine figée à l'entrée de chasse, stats de source non transmises aux héros historiques.
+- **[Tests](../../tests/companion-residence.test.mjs)**, [**CI V23**](../../.github/workflows/yautja-cadet-training-v23.yml) et [**29 tâches V23/V24**](plan-production-ecosysteme-v1.csv) : code poussé sur la PR #269, Node, typecheck, lint et navigateur du HEAD à valider. Les vrais duels en 2D et les sprites 1:1 ne sont pas déclarés livrés.
+
 ## V24 — Remorque articulée, collision et intégrité de rapatriement
 
 - **[Bible V24 et contrôle des limites](remorquage-articule-v24.md)** : les droits Yautja de récupération V23 sont inchangés ; la pièce transporte toujours une carcasse **ordinaire originale sans propriétaire**, jamais le bien d’un héros connu ou d’un clan allié.
