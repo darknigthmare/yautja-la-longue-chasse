@@ -36,7 +36,7 @@ function command(save,action) {
   assert.equal(routes.inspectSpaceRoutesV159(result.state,owner).status,'valid');
   return {...save,spaceRoutesV159:result.state,profile:{...save.profile,clanMarks:result.clanMarks}};
 }
-const quote=n=>({kind:'buy-kit',expectedPurchaseCount:n,expectedPriceMarks:supplies.SPACE_HULL_KIT_PRICE_R1D});
+const quote=n=>({kind:'buy-kit',expectedPurchaseSerial:n,expectedPriceMarks:supplies.SPACE_HULL_KIT_PRICE_R1D});
 const kitCount=s=>supplies.hullKitStockR1D(s.spaceRoutesV159.shipHullSuppliesR1D);
 const integrity=s=>routes.spaceHullForPersonalShipV159(s.spaceRoutesV159,
   {shipId:ship.shipId,instanceId:ship.instanceId})?.integrityPercent;
@@ -50,6 +50,7 @@ test('SYS-02 R1D — purchase at the actual Clan Ship hangar debits real marks o
   assert.equal(first.state.hullConditionsR1C[0].integrityPercent,45);
   s=command(s,quote(0));
   assert.equal(kitCount(s),1);
+  assert.equal(stocks(s).purchaseSerial,1);
   assert.equal(stocks(s).purchases[0].source,'clan-ship-hangar');
   const before=structuredClone(s);
   assert.equal(dock.actSpaceHullDockServiceR1D(s,quote(0)).accepted,false,'stale quote must not double debit');
@@ -83,7 +84,7 @@ test('SYS-02 R1D — two-slot locker, quote, currency, room, ownership and suspe
   assert.equal(dock.actSpaceHullDockServiceR1D({...s,clanShipDocking:{...s.clanShipDocking,roomId:'conseil'}},quote(2)).accepted,false);
   assert.equal(dock.actSpaceHullDockServiceR1D({...s,clanShipDocking:{...s.clanShipDocking,status:'docked'}},quote(2)).accepted,false);
   assert.equal(dock.actSpaceHullDockServiceR1D({...s,shipAcquisitionV89:null},quote(2)).accepted,false);
-  assert.equal(dock.actSpaceHullDockServiceR1D(s,{kind:'buy-kit',expectedPurchaseCount:2,expectedPriceMarks:91}).accepted,false);
+  assert.equal(dock.actSpaceHullDockServiceR1D(s,{kind:'buy-kit',expectedPurchaseSerial:2,expectedPriceMarks:91}).accepted,false);
 });
 
 test('SYS-02 R1D — a purchased kit can be carried on the same V159 hull and installed once on a live route',()=>{
@@ -183,4 +184,32 @@ test('SYS-02 R1D — UI exists only at the reached hangar and the GameClient com
   assert.match(hub,/ShipHullMaintenancePanelR1D/);
   assert.match(client,/actSpaceHullDockServiceR1D\(current,action\)/);
   assert.match(client,/spaceRoutesV159:result.state,\s*profile:\{\.\.\.current.profile,clanMarks:result.clanMarks\}/);
+});
+
+test('SYS-02 R1D — a long campaign can buy beyond 64 kits without recycling IDs or retaining an infinite archive',()=>{
+  let supply;
+  let marks=90*70;
+  const seen=new Set();
+  for(let n=1;n<=66;n++){
+    const bought=supplies.purchaseSpaceHullKitR1D(supply,owner,identity,marks);
+    assert.ok(bought, 'purchase '+n);
+    assert.equal(bought.supply.purchaseSerial,n);
+    assert.equal(seen.has(bought.purchaseId),false,'no recycled receipt ID');
+    seen.add(bought.purchaseId);
+    marks=bought.clanMarks;
+    const damaged={...shipDamage(37)[0],diagnosed:true};
+    const repaired=supplies.installSpaceHullKitR1D(bought.supply,owner,identity,damaged,null);
+    assert.ok(repaired,'consumption '+n);
+    assert.equal(repaired.hull.integrityPercent,62);
+    supply=repaired.supply;
+    assert.equal(supplies.hullKitStockR1D(supply),0);
+    assert.ok(supply.purchases.length<=64);
+    assert.ok(supply.uses.length<=64);
+    assert.deepEqual(supplies.inspectSpaceHullSupplyR1D(supply,owner),supply);
+  }
+  assert.equal(supply.purchaseSerial,66);
+  assert.equal(supply.purchases.length,64);
+  assert.equal(supply.uses.length,64);
+  assert.match(supply.purchases[0].id,/:3$/);
+  assert.equal(marks,4*90);
 });
