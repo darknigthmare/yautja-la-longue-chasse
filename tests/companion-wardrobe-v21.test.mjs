@@ -91,6 +91,8 @@ test("V21 panel renders in SSR with explicit restrictions and actual hunt + quar
   const expanded=source("app/game/CompanionWardrobePanelV21.tsx");
   assert.match(expanded,/data-acolyte-wardrobe-preset/);
   assert.match(expanded,/COMPANION_WARDROBE_PRESETS_V21/);
+  assert.match(expanded,/data-acolyte-face-preview/);
+  assert.match(expanded,/maskWorn=\{!unmaskedPreview\}/);
   const page=source("app/game/CompanionResidencePanel.tsx");
   const quarters=source("app/game/CompanionQuartersScene.tsx");
   const canvas=source("app/game/HuntCanvas.tsx");
