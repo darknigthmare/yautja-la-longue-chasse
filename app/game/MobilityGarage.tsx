@@ -61,7 +61,7 @@ export default function MobilityGarage({save,suspended=false,onCommand,onMountCo
    hauler.condition>=DERELICT_RECOVERY_V23.requiredCondition&&
    hauler.energy>=DERELICT_RECOVERY_V23.requiredEnergy;
  const canCommissionDerelict=paidAllowed&&lawful&&!!derelict?.recovered&&!derelict.commissioned&&
-   save.profile.clanMarks>=DERELICT_RECOVERY_V23.restorationMarks&&
+   save.profile.clanMarks>=DERELICT_RECOVERY_V23.restorationMarks&&!derelict?.returnedToClan&&
    chassisCountV21(ledger,DERELICT_RECOVERY_V23.lostModelId)<CHASSIS_LIMIT_PER_MODEL_V21&&
    ledger.owned.length+(ledger.chassisV21?.entries.length??0)+Number(!!ledger.derelictV23?.commissioned)<CHASSIS_TOTAL_LIMIT_V21;
  const claimAllowed=paidAllowed&&reward?.status==='available'&&mobilityRankIndex(save.profile.rankId)>=mobilityRankIndex('blooded');
@@ -107,7 +107,7 @@ export default function MobilityGarage({save,suspended=false,onCommand,onMountCo
      </button>}
    </section>}
    <section className={styles.notice} data-derelict-clearance-v23={
-     !derelict?'unrecognized':derelict.commissioned?'commissioned':
+     !derelict?'unrecognized':derelict.returnedToClan?'returned-to-clan':derelict.commissioned?'commissioned':
      derelict.recovered?'hauled':'authorized'}>
      <strong>Maître des Forges · droit de récupération V23</strong>
      <p>Le clan identifie une carcasse complète de transport ordinaire comme abandonnée,
@@ -126,7 +126,10 @@ export default function MobilityGarage({save,suspended=false,onCommand,onMountCo
          onClick={()=>order({type:'start',modelId:DERELICT_RECOVERY_V23.carrierModelId,
            loaned:false,route:DERELICT_RECOVERY_V23.route})}>
          Sortir le porteur personnel · rapatrier le véhicule
-       </button></>:!derelict.commissioned?<><p>Carcasse réellement rapportée par la sortie
+       </button></>:derelict.returnedToClan?<p>La carcasse a été restituée volontairement
+         au maître des Forges pour le clan. Aucun châssis personnel, aucune
+         vente ni récompense artificielle : son dossier reste aux archives.</p>:
+       !derelict.commissioned?<><p>Carcasse réellement rapportée par la sortie
          n° {derelict.recovered.runId}. Inspection et réimmatriculation aux
          Forges : {DERELICT_RECOVERY_V23.restorationMarks} Marques. Le véhicule
          reste hors service jusqu’à réparation et recharge payées séparément.</p>
@@ -136,6 +139,11 @@ export default function MobilityGarage({save,suspended=false,onCommand,onMountCo
            if(result?.accepted){setSelected(DERELICT_RECOVERY_V23.lostModelId);
              setSelectedChassisV21(DERELICT_RECOVERY_V23.chassisIdV21);}}}>
          Confirmer la réimmatriculation · {DERELICT_RECOVERY_V23.restorationMarks} Marques
+       </button>
+       <button type="button" disabled={!paidAllowed||!lawful}
+         onClick={()=>order({type:'return-derelict-to-clan-v23',
+           runId:derelict.recovered!.runId})}>
+         Restituer la carcasse au clan · aucun châssis personnel
        </button></>:<><p>Châssis récupéré et identifié :
          <strong> {derelict.commissioned.vehicle.chassisIdV21}</strong>.
          État {derelict.commissioned.vehicle.condition.toFixed(0)} %,
