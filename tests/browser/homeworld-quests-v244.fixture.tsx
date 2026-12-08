@@ -14,6 +14,7 @@ import { defaultSave, exportSave, parseSaveImport } from '../../app/game/save';
 import { actMobility, createMobilityLedger } from '../../app/game/systems/mobility/ledger';
 import { actMountsV153 } from '../../app/game/systems/mobility/mountsV153';
 import { TRAVERSAL_CHECKPOINT_KEY_V236, ownsTraversalCheckpointV236, planTraversalReturnV236, traversalCompanionsV236 } from '../../app/game/systems/homeworldTraversalCheckpointV236';
+import { prepareOpenTravelSettlementV229 } from '../../app/game/systems/openTravelSettlementV229';
 import type { SaveGame } from '../../app/game/types';
 
 if (!location.pathname.startsWith('/qa-v244/')) throw new Error('Use the isolated /qa-v244/ path.');
@@ -110,6 +111,17 @@ function Fixture() {
         onCommand={command => { const result = actMobility(current.current, command); if (result.accepted && result.state) replace({ ...current.current, mobilityV1: result.state, profile: { ...current.current.profile, clanMarks: result.clanMarks } }); return result; }}
         onMountCommand={command => { const result = actMountsV153(current.current, command); if (result.accepted && result.state) replace({ ...current.current, mountsV153: result.state, profile: { ...current.current.profile, clanMarks: result.clanMarks } }); return result; }}
         openWorld={{ companions: traversalCompanionsV236(save), expeditions: save.homeworld.expeditions as Readonly<Record<string, unknown>>, wilds: save.homeworldWildsV229,
+          onWildsReport: (exit, travel) => {
+            const settled = prepareOpenTravelSettlementV229(current.current, exit, travel);
+            if (settled.status === 'already-settled') return { status: 'already-settled' };
+            if (settled.status === 'refused') return { status: 'write-refused', message: settled.message };
+            try {
+              if (Object.keys(settled.update).length) replace({ ...current.current, ...settled.update });
+            } catch {
+              return { status: 'write-refused', message: 'Écriture du retour de recette non confirmée.' };
+            }
+            return { status: 'accepted' };
+          },
           onEnterRegion: () => ({ status: 'gate-refused', message: 'Entrée régionale désactivée dans cette recette.' }), onTraversalReturnV236: (_exit, checkpoint, regionId) => {
             if (regionId || !ownsTraversalCheckpointV236(checkpoint)) return { accepted: false, lines: ['Relevé de recette sans propriété.'] };
             const result = planTraversalReturnV236(current.current, checkpoint);

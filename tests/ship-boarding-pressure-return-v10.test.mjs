@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { homeworldSceneSsrV78 } from "./helpers/homeworld-scene-ssr-v78.mjs";
+import { boardingSourceContractV14 } from "./helpers/ship-boarding-contract-v14.mjs";
 
 const qa=homeworldSceneSsrV78();
 const escape=qa.load("app/game/systems/shipBoardingEscapeV9.ts");
@@ -89,10 +90,25 @@ test("native boardings pass their real leak and repair primitives to the route-b
   const primitiveCount=game.level.terrain?.primitives?.filter(p=>p.kind==="vacuum-leak").length??0;
   assert(primitiveCount>0);
   const ui=fs.readFileSync("app/game/ShipBoardingEscapeV9.tsx","utf8");
-  const shell=fs.readFileSync("app/game/ShipBoardingV1.tsx","utf8");
+  const shell=boardingSourceContractV14();
   assert.match(ui,/pressurePrimitives=EMPTY_ESCAPE_PRIMITIVES_V10/);
   assert.match(ui,/data-pressure-repair-v10=/);
   assert.match(ui,/game\.pressurePercentV10/);
   assert.match(ui,/stepShipEscapeV9\(gameRef\.current/);
-  assert.match(shell,/pressurePrimitives=\{level\.terrain\?\.primitives\}/);
+  const request={direction:"attack",shipClassId:"escorte-coloniale",seed:42,enemyName:"Vaisseau QA"};
+  const layout=qa.load("app/game/systems/shipBoardingLayoutV14.ts");
+  const mounted=shell.callback("boarding",{...request,effectiveApproach:"stealth",
+    nativeSnapshot:null,legacyResume:null,createIntegratedShipBoardingV14:layout.createIntegratedShipBoardingV14})();
+  assert.equal(mounted.level,layout.createIntegratedShipBoardingV14({...request,approach:"stealth"}).level);
+  assert.ok(mounted.level.terrain.primitives.some(p=>p.kind==="vacuum-leak"));
+  assert.ok(mounted.level.terrain.primitives.some(p=>p.kind==="pressure-plate"));
+  const canvas=shell.elements("HuntCanvas");
+  assert.equal(canvas.length,1);
+  assert.equal(canvas[0].props.get("customLevel"),"level",
+    "the return keeps the authored native terrain, including its actual leak and valve IDs");
+  assert.equal(canvas[0].props.get("boardingReturnRequestV13"),"nativeRequest");
+  const historical=shell.callback("boarding",{...request,effectiveApproach:"stealth",
+    nativeSnapshot:null,legacyResume:{version:1},createIntegratedShipBoardingV14:layout.createIntegratedShipBoardingV14})();
+  assert.equal(historical.interior,null,"a legacy saved escape must retain its historical geometry");
+  assert.equal(shell.elements("ShipBoardingEscapeV2")[0].props.get("world"),"level.world");
 });

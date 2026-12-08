@@ -138,7 +138,7 @@ export function drawBoardingCaptivesV16(
     context.save();
     context.globalAlpha = actor.status === "dead" ? .35 : 1;
     withVisionSignature(context, {
-      material: actor.status === "dead" ? "corpse" : actor.species === "yautja" ? "yautja" : "fauna",
+      material: actor.status === "dead" ? "corpse" : actor.species === "yautja-prisoner" ? "yautja" : "fauna",
       alive: actor.status !== "dead",
     }, () => {
       const drawn = pose && drawSprite(context, pose.spriteId, images, pose.x, pose.y, pose.extent, pose.scaleBy, pose.facing);

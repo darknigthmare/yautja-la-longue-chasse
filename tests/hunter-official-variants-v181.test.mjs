@@ -195,8 +195,19 @@ test("V181 user interface is wired into customization via the existing durable s
   const guide = read("docs/customisation-yautja-v181-references.md");
   assert.match(ui, /Voir la référence/);
   assert.match(ui, /Sprite spécifique manquant/);
-  assert.match(ui, /setLimit\(current => current \+ 24\)/);
+  assert.match(ui, /const PAGE_SIZE_V252 = 12;/);
+  assert.match(ui, /Math\.ceil\(filtered\.length \/ PAGE_SIZE_V252\)/);
+  assert.match(ui, /filtered\.slice\(start, start \+ PAGE_SIZE_V252\)/);
+  assert.match(ui, /disabled=\{currentPage === 0\} onClick=\{\(\) => changePage\(currentPage - 1\)\}>Page précédente/);
+  assert.match(ui, /disabled=\{currentPage \+ 1 >= pages\} onClick=\{\(\) => changePage\(currentPage \+ 1\)\}>Page suivante/);
+  assert.match(ui, /const resetPage = \(\) => setPage\(0\)/);
+  assert.match(ui, /setSlot\(event\.target\.value as typeof slot\); resetPage\(\);/);
   assert.match(client, /<HunterOfficialVariantArchiveV181/);
-  assert.match(client, /applyHunterOfficialVariantV181\(current.appearance, variantId\)/);
+  const archiveBinding = client.slice(client.indexOf("<HunterOfficialVariantArchiveV181"),
+    client.indexOf('id="customization-chromatic-editor"'));
+  assert.match(archiveBinding, /onApply=\{\(variantId, arsenalModelId\) =>/);
+  assert.match(archiveBinding, /const applied = commitCustomizationV146\(current => \(\{/);
+  assert.match(archiveBinding, /appearance: applyHunterOfficialVariantV181\(current.appearance, variantId, arsenalModelId\)/);
+  assert.match(archiveBinding, /if \(!applied\) return;/);
   assert.match(guide, /Hunting Grounds/);
 });

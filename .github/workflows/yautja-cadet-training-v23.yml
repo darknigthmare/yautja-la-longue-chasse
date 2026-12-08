@@ -126,7 +126,7 @@ jobs:
         run: node node_modules/next/dist/bin/next typegen
       - name: Typecheck all game modules
         run: >-
-          node --max-old-space-size=2816 --max-semi-space-size=16
+          node --max-old-space-size=4096 --max-semi-space-size=16
           node_modules/typescript/bin/tsc --noEmit --incremental false
       - name: Lint station, mentor, moving arena and owning reducer
         run: >-

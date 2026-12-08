@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { homeworldSceneSsrV78 } from "./helpers/homeworld-scene-ssr-v78.mjs";
+import { boardingSourceContractV14 } from "./helpers/ship-boarding-contract-v14.mjs";
 
 const qa=homeworldSceneSsrV78();
 const escape=qa.load("app/game/systems/shipBoardingEscapeV9.ts");
@@ -124,21 +125,63 @@ test("V9 closure reader accepts new withdrawal loss but rejects forged fate/extr
   }],2),null);
 });
 
-test("V10 return wiring exposes both trajectories, withdrawal animation and route outcome",()=>{
-  const shell=fs.readFileSync("app/game/ShipBoardingV1.tsx","utf8");
+test("legacy V10 presentation and native departure callbacks preserve both physical trajectories",()=>{
+  const shell=boardingSourceContractV14();
   const view=fs.readFileSync("app/game/ShipBoardingEscapeV9.tsx","utf8");
   const travel=fs.readFileSync("app/game/systems/spaceTravelBoardingV1.ts","utf8");
   const css=fs.readFileSync("app/game/ShipBoardingEscapeV9.module.css","utf8");
-  assert.match(shell,/data-boarding-return-v10/);
-  assert.match(shell,/setReturnModeV10\("intact"\)/);
-  assert.match(shell,/setReturnModeV10\("sabotage"\)/);
-  assert.match(shell,/mode=\{returnModeV10\}/);
   assert.match(view,/data-return-intact=\{mode==="intact"\}/);
   assert.match(view,/data-return-mode-v10=\{mode\}/);
   assert.match(view,/data-ship-escape-v9-success/);
   assert.match(css,/data-return-intact="true"/);
   assert.match(travel,/lost-on-retreat/);
-  assert.match(shell,/onClick=\{leaveIntact\}/);
+  const resolution=qa.load("app/game/systems/shipBoardingResolutionV2.ts");
+  const authored=ship.createDeepShipBoardingV5({direction:"attack",shipClassId:"escorte-coloniale",seed:42});
+  const requests=[],inputChanges=[],checkpointFlags=[];
+  const requestBindings={nativeDurableV14:false,checkpointError:false,nativeRequestId:{current:0},
+    setCheckpointError:value=>checkpointFlags.push(value),setNativeInput:value=>inputChanges.push(value),
+    setNativeRequest:value=>requests.push(value)};
+  const baseResult={outcome:"captured",dishonour:0,
+    exitVitalsV2:{health:27,maxHealth:100,energy:9,maxEnergy:100},
+    exitPositionV3:{x:authored.level.world.width-300,worldWidth:authored.level.world.width}};
+  const bindings={...resolution,baseResult,briefing:authored.briefing,seed:42,effectiveApproach:"stealth",
+    playerHullPercent:81,returnHazards:authored.level.world.hazards,worldHazardElapsedV5:110,
+    returnGeometry:undefined,nativeEnabled:true,method:"overload",
+    requestNativeReturn:shell.callback("requestNativeReturn",requestBindings)};
+  const select=shell.callback("selectDeparture",bindings),sabotage=shell.callback("sabotage",bindings);
+  // Neither a renderer, a result writer nor a phase-changing setter exists in
+  // this context. A choice must request a physical return, never settle it.
+  select("leave");select("claim");sabotage();
+  assert.deepEqual(requests.map(request=>request.decision),["leave","claim","sabotage"]);
+  assert.deepEqual(requests.map(request=>request.id),[1,2,3]);
+  for(const request of requests){
+    const state=request.initial;
+    assert.equal(state.status,"running");assert.equal(state.sabotageArmed,false);
+    assert.equal(state.hatchSealed,false);assert.equal(state.shipSeparation,0);
+    assert.equal(state.progress,300);assert.equal(state.integrity,27);
+    assert.equal(state.energyPercent,9);assert.equal(state.playerHullPercent,81);
+    assert.equal(state.nativeElapsedV5,110);
+    assert.equal(state.mission,request.decision==="sabotage"?"sabotage":"return");
+    assert.equal(state.secondsLeft,request.decision==="sabotage"?state.secondsTotal:0);
+    assert.throws(()=>resolution.resolveBoardingDepartureV2(baseResult,request.decision,"stealth",state),
+      /completed return|unfinished reactor escape/,"the decision alone grants neither extraction nor prize");
+  }
+  assert.deepEqual(checkpointFlags,[false,false,false]);assert.equal(inputChanges.length,3);
+  // A refused durable decision keeps the same receipt and cannot submit the
+  // next route. The real callback performs its retry before any state setter.
+  const pinned={snapshot:{checkpoint:{phase:"extraction"}}},attempts=[];
+  const refused=shell.callback("requestNativeReturn",{...requestBindings,nativeDurableV14:true,
+    checkpointError:true,nativeDecisionPersistenceV14:{current:pinned},
+    nativeCheckpoint:payload=>{attempts.push(payload);return false;}});
+  refused("leave",requests[0].initial);
+  assert.deepEqual(attempts,[pinned]);assert.equal(requests.length,3);
+  assert.equal(checkpointFlags.length,3);assert.equal(inputChanges.length,3);
+  const canvas=shell.elements("HuntCanvas")[0];
+  assert.equal(canvas.props.get("boardingReturnRequestV13"),"nativeRequest");
+  assert.equal(canvas.props.get("boardingInputV13"),"nativeInput");
+  const legacy=shell.elements("ShipBoardingEscapeV2")[0];
+  assert.equal(legacy.props.get("initial"),"escape");
+  assert.equal(legacy.props.get("onFinish"),"finishEscape");
 });
 
 test("new original ship classes preserve distinct physical return routes",()=>{
@@ -158,12 +201,24 @@ test("new original ship classes preserve distinct physical return routes",()=>{
 test("actual acquired player ship asset is used for the departure film, not a stolen enemy or invented hull",()=>{
   const client=fs.readFileSync("app/game/GameClient.tsx","utf8");
   const handoff=fs.readFileSync("app/game/SpaceTravelBoardingHandoffV1.tsx","utf8");
-  const board=fs.readFileSync("app/game/ShipBoardingV1.tsx","utf8");
+  const board=boardingSourceContractV14();
   const exit=fs.readFileSync("app/game/ShipBoardingEscapeV9.tsx","utf8");
   const styles=fs.readFileSync("app/game/ShipBoardingEscapeV9.module.css","utf8");
   assert.match(client,/personalShipId: spacePersonalShipV159\(save\)\.owned/);
   assert.match(handoff,/"personalShipId"/);
-  assert.match(board,/personalShipId=\{props\.personalShipId\}/);
+  const catalogue=qa.load("app/game/shipCatalogue.ts");
+  const own="classic-predator-spaceship";
+  const selected=board.evaluate(board.initializer("playerShipId"),{props:{personalShipId:own}});
+  assert.equal(selected,own);
+  assert.equal(board.evaluate(board.initializer("playerShipId"),{props:{}}),undefined,
+    "an absent ownership handoff cannot mint a hull");
+  const nativeHull=board.elements("ShipHullImage").find(node=>node.props.get("src")?.includes("shipProfileAssetPath"));
+  assert.ok(nativeHull);
+  const nativePath=board.evaluate(nativeHull.props.get("src"),{playerShipId:selected,
+    shipProfileAssetPath:catalogue.shipProfileAssetPath});
+  assert.equal(nativePath,catalogue.shipProfileAssetPath(own));
+  assert.equal(board.elements("ShipBoardingEscapeV2")[0].props.get("playerShipId"),"playerShipId",
+    "legacy saved escapes receive that same owned ship");
   assert.match(exit,/shipTopAssetPath\(confirmedHull\)/);
   assert.match(exit,/data-personal-hull-v10=/);
   assert.match(exit,/personalHullImageFailed/);

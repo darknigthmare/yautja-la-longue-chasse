@@ -9,6 +9,9 @@ const v2 = source.load('app/game/systems/reserveHuntSimulationV2.ts');
 const terrain = source.load('app/game/systems/reserveHuntWorldsV2.ts');
 const api = source.load('app/game/systems/reserveHuntV1.ts');
 const saves = source.load('app/game/save.ts');
+const tactics = source.load('app/game/systems/reserveHuntTacticsV1.ts');
+const habitat = source.load('app/game/systems/reserveHuntHabitatV1.ts');
+const canopy = source.load('app/game/systems/reserveHuntCanopyV1.ts');
 const world = id => terrain.reserveHuntWorldV2(id);
 const scene = (field, id = field.hybrid.sceneId) => terrain.reserveHuntSceneV2(field.worldId, id);
 const distance = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
@@ -17,7 +20,9 @@ function create(options = {}) {
   const base = v1.createReserveHuntFieldV1({ runId: 'hybrid:simulation:1', shipId: 'classic-predator-spaceship', draft,
     loadout: options.loadout ?? saves.defaultSave().loadout, paidCost: 64, launchRevision: 1,
     prey: options.prey ?? [{ id: 'prey:one', definitionId: 'sere-voss', source: 'stasis' }], supports: options.supports ?? [] });
-  return options.legacy ? base : v2.upgradeReserveHuntFieldV2(base);
+  if (options.legacy) return base;
+  const field = v2.upgradeReserveHuntFieldV2(base);
+  return options.canopy ? canopy.enableReserveHuntCanopyV1(habitat.enableReserveHuntHabitatV1(tactics.enableReserveHuntTacticsV1(field))) : field;
 }
 function step(field, input = {}, count = 1) {
   let result = field;
@@ -283,8 +288,8 @@ test('Capture reste un maintien local; un changement de secteur ne respawn pas l
   field = step(field, { interact: true }); assert.equal(field.prey[0].status, 'captured'); assert.equal(field.prey[0].id, prey.id);
 });
 
-test('la capture ne traverse pas un angle de racine et reprend du côté libre', () => {
-  let field = ready(); const identity = field.prey[0].id, sector = 'vharuun-landing';
+test('la capture habitat-v2 ne traverse pas un angle de racine et reprend du côté libre', () => {
+  let field = ready({ canopy: true }); const identity = field.prey[0].id, sector = 'vharuun-landing';
   field = place(field, sector, { x: 326, y: 195 });
   field = place(field, sector, { x: 385, y: 136 }, identity);
   field.prey[0].status = 'stunned'; field.prey[0].stun = 100; field.prey[0].stunnedUntil = field.tick + 450;

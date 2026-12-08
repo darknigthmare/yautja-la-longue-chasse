@@ -2,21 +2,25 @@ import type { BiomaskId } from "../types";
 import { MASK_OPTIONS } from "../hunterLookOptions";
 import { referenceBiomaskV62, preservedBiomaskV62 } from "../biomaskCatalogueV62";
 import { conceptBiomaskV133 } from "../conceptBiomasksV133";
+import { findBiomaskEdition } from "../biomaskEditions.ts";
 import { hunterMaskRigPath, hunterMaskThumbnailPath } from "../hunterVisuals";
 import { HUNTER_PRESETS } from "../hunterLore";
 
 /**
  * Current ACTUAL selectable mask IDs only: not all masks in the art bible,
- * not 46 freshly certified source assets, and no new free player unlocks.
+ * not a certification of their source art, and no new free player unlocks.
  */
 export type BiomaskProvenanceV24 =
-  "reference-guided" | "preserved-original" | "concept-original" | "clan-original";
+  "reference-guided" | "preserved-original" | "concept-original" | "clan-original" | "source-edition";
 export type BiomaskEvidenceV24 =
   "registered-path-unverified" | "inherited-shape-not-unique";
 export interface BiomaskProductionRecordV24 {
   id: BiomaskId;
   label: string;
   sourceWork: string;
+  sourceUrl: string | null;
+  /** Registry provenance only; an available edition is not certified source art. */
+  sourceEdition: { id: string; edition: string; label: string } | null;
   provenance: BiomaskProvenanceV24;
   evidence: BiomaskEvidenceV24;
   thumbnailPath: string;
@@ -57,13 +61,17 @@ export const CURRENT_BIOMASK_PRODUCTION_V24: readonly BiomaskProductionRecordV24
     const source = referenceBiomaskV62(id);
     const preserved = preservedBiomaskV62(id);
     const concept = conceptBiomaskV133(id);
+    const edition = findBiomaskEdition(id);
     const provenance: BiomaskProvenanceV24 = source ? "reference-guided"
-      : preserved ? "preserved-original" : concept ? "concept-original" : "clan-original";
+      : preserved ? "preserved-original" : concept ? "concept-original"
+        : edition ? "source-edition" : "clan-original";
     return {
       id,label:option.label,
       provenance,
-      sourceWork:source?.work ?? (preserved ? "La Longue Chasse / " + preserved.detail
+      sourceWork:edition?.work ?? source?.work ?? (preserved ? "La Longue Chasse / " + preserved.detail
         : concept ? "La Longue Chasse / concept V133" : "La Longue Chasse / Elder original"),
+      sourceUrl:edition?.source ?? null,
+      sourceEdition:edition ? { id:edition.id, edition:edition.edition, label:edition.editionLabel } : null,
       evidence:preserved ? "inherited-shape-not-unique" : "registered-path-unverified",
       thumbnailPath:hunterMaskThumbnailPath(id),rigPath:hunterMaskRigPath(id),
       originalSharedShapeId:preserved?.legacyMaskId ?? null,
@@ -81,6 +89,7 @@ export const BIOMASK_PRODUCTION_COUNTS_V24 = Object.freeze({
   preservedOriginal:CURRENT_BIOMASK_PRODUCTION_V24.filter(x=>x.provenance==="preserved-original").length,
   conceptOriginal:CURRENT_BIOMASK_PRODUCTION_V24.filter(x=>x.provenance==="concept-original").length,
   clanOriginal:CURRENT_BIOMASK_PRODUCTION_V24.filter(x=>x.provenance==="clan-original").length,
+  sourceEditions:CURRENT_BIOMASK_PRODUCTION_V24.filter(x=>x.provenance==="source-edition").length,
   sourceFidelityCertified:0,
   actualFileVerifiedInStaticCatalogue:0,
   distinctShapesCertified:0,

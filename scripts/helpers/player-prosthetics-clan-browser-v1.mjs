@@ -20,7 +20,7 @@ function memoryStorage() {
 /** A second declared campaign, with a native manual checkpoint at the interior
  * entrance. No callback, React state, actor position or service is injected
  * after launch; all walking, contact, treatment and writes use the real UI. */
-export async function runClanMedicalQa({ browser, origin, q, check, report, output }) {
+export async function runClanMedicalQa({ browser, origin, q, check, report, output, screenshots = true }) {
   const declared = q.defaultSave('2026-12-08T12:00:00.000Z');
   declared.profile.hunterName = 'Clan reconstruction QA';
   declared.profile.clanMarks = 80; declared.settings.masterVolume = 0;
@@ -53,6 +53,9 @@ export async function runClanMedicalQa({ browser, origin, q, check, report, outp
   try {
     clan = await context.newPage(); clan.setDefaultTimeout(45000);
     clan.on('pageerror', error => report.errors.push('clan: ' + error.message));
+    clan.on('response', response => {
+      if (response.status() === 404 && /\/game\//.test(response.url())) report.missingAssets.push(new URL(response.url()).pathname);
+    });
     await clan.addInitScript(entries => {
       if (!sessionStorage.getItem('medical-clan-fixture-loaded')) {
         for (const [key, value] of entries) localStorage.setItem(key, value);
@@ -67,8 +70,40 @@ export async function runClanMedicalQa({ browser, origin, q, check, report, outp
     await hub.waitFor(); await clan.bringToFront();
     check('Clan: actual GameClient restores the declared interior entrance', await hub.isVisible(), fixture);
     const viewport = clan.locator('[data-homeworld-viewport]');
-    const actorView = clan.locator('[data-homeworld-actor]');
-    const position = () => actorView.evaluate(element => ({ x: Number(element.dataset.x), y: Number(element.dataset.y) }));
+    // Let the real loader finish, or use its visible retry control. A DOM
+    // actor behind the loading gate is not proof that movement is available.
+    report.clanAnimationStartup = [];
+    for (let attempt = 0; attempt < 3; attempt++) {
+      const observed = await clan.waitForFunction(() => {
+        const gate = document.querySelector('[data-homeworld-motion-loading-v74]');
+        if (gate?.getAttribute('role') === 'alert') return 'retry';
+        const actor = document.querySelector('[data-homeworld-actor]');
+        // The native actor is a 0×0 ground anchor. Its painted descendant,
+        // rather than that intentional empty socket, must be visible/decoded.
+        const sprite = actor && [...actor.querySelectorAll('img')].some(image => {
+          const box = image.getBoundingClientRect();
+          return image.complete && image.naturalWidth > 0 && box.width > 0 && box.height > 0 &&
+            getComputedStyle(image).visibility !== 'hidden';
+        });
+        return !gate && sprite ? 'ready' : false;
+      });
+      const state = await observed.jsonValue(); await observed.dispose();
+      if (state === 'ready') {
+        report.clanAnimationStartup.push({ state: 'ready', retries: attempt });
+        break;
+      }
+      const message = await clan.locator('[data-homeworld-motion-loading-v74]').innerText();
+      report.clanAnimationStartup.push({ state: 'retry', attempt: attempt + 1, message });
+      assert(attempt < 2, `native clan animations unavailable after two retries: ${message}`);
+      await clan.getByRole('button', { name: 'Réessayer les animations', exact: true }).click();
+    }
+    check('Clan: original animation loading completes before avatar movement',
+      report.clanAnimationStartup.at(-1)?.state === 'ready', report.clanAnimationStartup);
+    const position = () => clan.evaluate(() => {
+      const element = document.querySelector('[data-homeworld-actor]');
+      if (!element) throw new Error('The native clan actor is absent');
+      return { x: Number(element.dataset.x), y: Number(element.dataset.y) };
+    });
     const entry = await position();
     check('Clan: the physician has not been reached by fixture injection',
       q.nearestHomeworldInteriorTargetV64(room, entry)?.pointId !== 'medbay-service', entry);
@@ -123,7 +158,7 @@ export async function runClanMedicalQa({ browser, origin, q, check, report, outp
       transformed.prostheticsV1.receipts.length === treated.prostheticsV1.receipts.length + 1 &&
       transformed.prostheticsV1.limbs['left-arm']?.prosthesis?.reason === 'elective' &&
       transformed.profile.honor === fixture.honor, transformed.prostheticsV1);
-    await clan.screenshot({ path: path.join(output, 'clan-reconstruction.png'), fullPage: true });
+    if (screenshots) await clan.screenshot({ path: path.join(output, 'clan-reconstruction.png'), fullPage: true });
     // The modal suspends movement. Leave using its real back control, then walk
     // away. There is intentionally no fabricated remote service callback.
     await clan.getByRole('button', { name: /Retour à la cité/ }).first().click();
@@ -141,7 +176,7 @@ export async function runClanMedicalQa({ browser, origin, q, check, report, outp
     report.clanFailure = error.message;
     if (clan) {
       report.clanBody = (await clan.locator('body').innerText().catch(() => '')).slice(0, 10000);
-      await clan.screenshot({ path: path.join(output, 'clan-failure.png'), fullPage: true }).catch(() => {});
+      if (screenshots) await clan.screenshot({ path: path.join(output, 'clan-failure.png'), fullPage: true }).catch(() => {});
     }
     throw error;
   } finally { await context.close(); }

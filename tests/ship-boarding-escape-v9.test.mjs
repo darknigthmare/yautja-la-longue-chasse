@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { homeworldSceneSsrV78 } from "./helpers/homeworld-scene-ssr-v78.mjs";
+import { boardingSourceContractV14 } from "./helpers/ship-boarding-contract-v14.mjs";
 
 const qa = homeworldSceneSsrV78();
 const escape = qa.load("app/game/systems/shipBoardingEscapeV9.ts");
@@ -158,7 +159,7 @@ test("closure receipts reject invented reward fields, noncanonical approaches an
 
 test("UI really mounts a navigable escape and post-evacuation detonation before the saved report", () => {
   const ui = fs.readFileSync("app/game/ShipBoardingEscapeV9.tsx", "utf8");
-  const shell = fs.readFileSync("app/game/ShipBoardingV1.tsx", "utf8");
+  const shell = boardingSourceContractV14();
   const travel = fs.readFileSync("app/game/systems/spaceTravelBoardingV1.ts", "utf8");
   assert.match(ui, /stepShipEscapeV9/);
   assert.match(ui, /data-reactor-overload-v9/);
@@ -169,9 +170,21 @@ test("UI really mounts a navigable escape and post-evacuation detonation before 
   assert.match(ui, /navigator\.getGamepads/);
   assert.match(ui, /data-boarding-explosion-v9/);
   assert.match(ui, /data-ship-escape-v9-failed/);
-  assert.match(shell, /data-boarding-v9-sabotage/);
-  assert.match(shell, /data-boarding-v9-intact/);
-  assert.match(shell, /tuneShipBoardingApproachV9/);
-  assert.match(shell, /aftermathV9/);
+  const choices=shell.elements("button").filter(node=>node.props.has("data-boarding-departure"));
+  assert.equal(choices.find(node=>node.props.get("data-boarding-departure")==='"sabotage"').props.get("onClick"),"sabotage");
+  assert.equal(choices.find(node=>node.props.get("data-boarding-departure")==='"leave"').props.get("onClick"),'() => selectDeparture("leave")');
+  const native=shell.elements("HuntCanvas")[0],hud=shell.elements("ShipBoardingNativeHudV13")[0];
+  assert.equal(native.props.get("boardingReturnRequestV13"),"nativeRequest");
+  assert.equal(native.props.get("onBoardingFinishV13"),"finishNative");
+  assert.equal(hud.props.get("state"),"nativeSession.escape");
+  assert.equal(hud.props.get("onInput"),"setNativeInput");
+  for(const [direction,legacyResume,expected] of [["attack",null,true],["attack",{version:1},false],["defence",null,false]])
+    assert.equal(shell.evaluate(shell.initializer("nativeEnabled"),{direction,legacyResume}),expected);
+  const departure=shell.elements("section").find(node=>node.props.get("data-ship-boarding-v1")==='"departure"');
+  assert.ok(departure,"the native physical return still precedes a departure vignette");
+  assert.equal(departure.props.get("data-ship-fate"),'result.shipFate ?? "unknown"');
+  assert.ok(shell.elements("div").some(node=>node.props.get("className")==="styles.cinematicBlast"));
+  assert.ok(shell.elements("button").some(node=>node.props.has("data-boarding-cinematic-continue")&&
+    node.props.get("onClick")==='() => setPhase("debrief")'));
   assert.match(travel, /boardingClosuresV9/);
 });

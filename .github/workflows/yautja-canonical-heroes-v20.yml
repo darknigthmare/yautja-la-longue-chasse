@@ -91,6 +91,9 @@ jobs:
             /scripts/
             /tests/
             /docs/gameplay/acolytes-quetes-loyaute-v2.json
+            /docs/gameplay/arcs-heritage-v2.json
+            /docs/gameplay/arcs-loyaute-compagnons-v2.json
+            /docs/gameplay/plan-production-ecosysteme-v1.csv
             /package.json
             /package-lock.json
             /tsconfig.json
@@ -107,6 +110,7 @@ jobs:
             /public/game/clan-ship/props/manifest.json
             /content/the-pit/les-masques-brises/art-index.v1.json
             /content/the-pit/les-masques-brises/extension.v1.json
+            /content/the-pit/les-masques-brises/poses.v209.json
             /.openai/hosting.json
             /build/
       - name: Node 22 with locked dependencies

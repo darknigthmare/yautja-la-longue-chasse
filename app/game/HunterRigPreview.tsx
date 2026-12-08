@@ -32,6 +32,7 @@ import { hunterFarGreaveColorPieceV178, pieceForArmorSlotV146 } from "./hunterPi
 import { hunterLaserEmitter, hunterLaserHex, hunterLaserRays } from "./hunterLaserOptics";
 import { HunterMarksOverlayV146, SkinPatternSurfaceV146 } from "./HunterCosmeticOverlaysV146";
 import UserHunterPaintedSurfaceV251 from "./UserHunterPaintedSurfaceV251";
+import { userHunterColorDescriptor } from "./userHunterColors";
 import DecalSurfaceV133 from "./DecalSurfaceV133";
 import { maskChromaticsForAppearanceV131 } from "./hunterChromaticsV113";
 import { HUNTER_SKIN_FILTERS_V114, HUNTER_DREAD_FILTERS_V114, HUNTER_ARMOR_FILTERS_V114 } from "./hunterPaletteFiltersV114";

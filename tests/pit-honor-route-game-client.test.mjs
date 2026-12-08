@@ -16,9 +16,12 @@ async function moduleAt(relative) {
     bundle: true, platform: 'node', format: 'esm', target: 'es2022', write: false });
   return import('data:text/javascript;base64,' + Buffer.from(result.outputFiles[0].text).toString('base64'));
 }
-const [saves, gallery, firstEdition, arcade] = await Promise.all([
+const [saves, gallery, firstEdition, arcade, rescueRecovery, rescuePresence, rescueIntervention] = await Promise.all([
   moduleAt('../app/game/systems/pitSave.ts'), moduleAt('../app/game/systems/pitHonorGalleryV1.ts'),
   moduleAt('../app/game/systems/pitFirstEdition.ts'), moduleAt('../app/game/systems/pitArcade.ts'),
+  moduleAt('../app/game/systems/spaceRescueRecoveryPresenceR1EH.ts'),
+  moduleAt('../app/game/systems/spaceRescuePresenceR1EE.ts'),
+  moduleAt('../app/game/systems/spaceRescuePresenceR1EF.ts'),
 ]);
 
 function implementation(name, environment) {
@@ -42,12 +45,16 @@ function fixture({ saved = saves.createPitSave(owner), location = 'deck', screen
   const storage = { getItem: key => { calls.reads++; return values.get(key) ?? null; },
     setItem: (key, value) => { calls.writes++; values.set(key, value); }, removeItem: key => { calls.writes++; values.delete(key); } };
   const env = { ...saves, ...gallery, ...firstEdition, hubLocation: location, screen, shipStationOpen: screen === 'ship-station',
+    currentSpaceRescueRecoveryR1EH: rescueRecovery.currentSpaceRescueRecoveryR1EH,
+    spaceRescuePlayerPresenceR1EE: rescuePresence.spaceRescuePlayerPresenceR1EE,
+    activeSpaceRescuePresenceR1EF: rescueIntervention.activeSpaceRescuePresenceR1EF,
     saveRef: { current: { createdAt: owner } }, pendingTrophyCommitRef: { current: pending },
     setToast: value => calls.toasts.push(value), setPitHonorRoute: value => calls.routes.push(value),
     setPitReturnScreen: value => calls.returns.push(value), setPitUnlockedCosmeticIds: value => calls.cosmetics.push(value),
     setPitCircuitRuns: value => calls.circuit.push(value), setPitDescentRuns: value => calls.descent.push(value),
     loadPitSave: options => saves.loadPitSave({ ...options, storage }), go: value => calls.screens.push(value) };
   env.pitRunSnapshots = implementation('pitRunSnapshots', env);
+  env.rescuePhysicalActivityRefusalR1EE = implementation('rescuePhysicalActivityRefusalR1EE', env);
   return { calls, values, env, open: implementation('openPit', env) };
 }
 

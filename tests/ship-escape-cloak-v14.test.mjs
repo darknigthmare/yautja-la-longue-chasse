@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { homeworldSceneSsrV78 } from "./helpers/homeworld-scene-ssr-v78.mjs";
+import { boardingSourceContractV14 } from "./helpers/ship-boarding-contract-v14.mjs";
 
 const qa=homeworldSceneSsrV78();
 const cloak=qa.load("app/game/systems/shipEscapeCloakV14.ts");
@@ -102,16 +103,35 @@ test("old V9/V10 callsites remain valid when no cloak input is provided",()=>{
   assert(frame.state.cloakChargeV14<=100);
 });
 
-test("keyboard F, gamepad configuration and touch have one real physical cloak control",()=>{
+test("legacy F and native configured keyboard, gamepad and touch keep their actual cloak controls",()=>{
   const ui=fs.readFileSync("app/game/ShipBoardingEscapeV9.tsx","utf8");
-  const shell=fs.readFileSync("app/game/ShipBoardingV1.tsx","utf8");
+  const shell=boardingSourceContractV14();
   const css=fs.readFileSync("app/game/ShipBoardingEscapeV9.module.css","utf8");
   assert.match(ui,/if\(k==="f"\)return "cloak"/);
   assert.match(ui,/pad\?\.buttons\[cloakButton\]/);
   assert.match(ui,/data-wrist-cloak-v14=/);
   assert.match(ui,/data-cloaked-v14=/);
   assert.match(ui,/cloak:"Basculer le camouflage optique"/);
-  assert.match(shell,/cloakButton=\{props\.huntAccessibility\?\.gamepadButtons\.cloak \?\? 3\}/);
+  const controls=qa.load("app/game/systems/controlBindings.ts");
+  const bindings={...controls.DEFAULT_CONTROL_BINDINGS,"hunt.toggleCloak":["KeyZ"]};
+  const accessibility={gamepadButtons:{cloak:7}};
+  const runtime=shell.stateValue("runtime",{configuration:{},
+    props:{controlBindings:bindings,huntAccessibility:accessibility}});
+  const mounted=shell.elements("HuntCanvas")[0];
+  assert.ok(mounted.spreads.includes("runtime"));
+  assert.equal(mounted.props.has("controlBindings"),false,"no later prop may replace the pinned configuration");
+  assert.equal(mounted.props.has("huntAccessibility"),false);
+  assert.equal(runtime.controlBindings,bindings);assert.equal(runtime.huntAccessibility,accessibility);
+  assert.equal(controls.matchesControlAction("hunt.toggleCloak","KeyZ",runtime.controlBindings),true);
+  assert.equal(controls.matchesControlAction("hunt.toggleCloak","KeyC",runtime.controlBindings),false);
+  assert.equal(runtime.huntAccessibility.gamepadButtons.cloak,7);
+  const canvas=boardingSourceContractV14("app/game/HuntCanvas.tsx");
+  const touch=canvas.elements("ActionButton").find(node=>node.props.get("shortcut")?.includes('"hunt.toggleCloak"'));
+  assert.ok(touch);assert.equal(touch.props.get("active"),"ui.cloaked");
+  const pressed=[];canvas.evaluate(touch.props.get("onPress"),{pressAction:action=>pressed.push(action)})();
+  assert.deepEqual(pressed,["cloak"]);
+  assert.match(canvas.source,/\[buttons\.cloak,\s*"cloak"\]/,
+    "the native gamepad uses the forwarded button mapping, not a hard-coded index");
   assert.match(css,/data-cloaked-v14="true"/);
   assert.doesNotMatch(ui,/grantShip|grantMarks|lootCredits/);
 });

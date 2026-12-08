@@ -10,7 +10,8 @@ import { execFileSync, spawnSync } from "node:child_process";
 import fs from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { RUNTIME_AUDIO_ADMISSION_20261208 as audioAdmission, verifyRuntimeAudioAdmission20261208 } from "./lib/runtime-audio-admission-20261208.mjs";
+import { RUNTIME_AUDIO_ADMISSION_20261208 as audioAdmission } from "./lib/runtime-audio-admission-20261208.mjs";
+import { RUNTIME_AUDIO_GENERATION_20261208 as audioGeneration, verifyRuntimeAudioGeneration20261208 } from "./lib/runtime-audio-generation-20261208.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const inventoryPath = "docs/qa/current-integration-20261103/runtime-inputs.json";
@@ -46,6 +47,7 @@ ensureCommit(historicalMain);
 ensureCommit(manifestSource);
 ensureCommit(audioAdmission.sourceCommit);
 ensureCommit(audioAdmission.sourceParent);
+ensureCommit(audioGeneration.sourceCommit);
 const inventoryBytes = execFileSync("git", ["show", historicalMain + ":" + inventoryPath], { cwd: root, maxBuffer: 16 * 1024 * 1024 });
 const [registerBytes, manifestBytes] = await Promise.all([
   fs.readFile(path.join(root, registerPath)), fs.readFile(path.join(root, manifestPath)),
@@ -86,10 +88,16 @@ for (const [commit, file, expectedBlob] of [
   [audioAdmission.sourceCommit, audioAdmission.path, audioAdmission.current.gitBlob],
   [audioAdmission.sourceCommit, audioAdmission.producer.script, audioAdmission.producer.scriptGitBlob],
   [audioAdmission.sourceCommit, audioAdmission.producer.source, audioAdmission.producer.sourceGitBlob],
+  [audioGeneration.sourceCommit, audioAdmission.path, audioAdmission.current.gitBlob],
+  [audioGeneration.sourceCommit, audioGeneration.script.path, audioGeneration.script.gitBlob],
+  [audioGeneration.sourceCommit, audioGeneration.sound.path, audioGeneration.sound.gitBlob],
 ]) assert.equal(git(["rev-parse", commit + ":" + file]), expectedBlob, "Audio admission must bind the exact historical/source object: " + file);
 assert.deepEqual(git(["cat-file", "-p", audioAdmission.sourceCommit]).split("\n").filter(line => line.startsWith("parent ")),
   ["parent " + audioAdmission.sourceParent], "The audio producer revision must retain its exact parent");
 const historicalAudioBytes = execFileSync("git", ["cat-file", "blob", audioAdmission.previous.gitBlob], { cwd: root, maxBuffer: 1024 * 1024 });
+const previousAudioBytes = execFileSync("git", ["cat-file", "blob", audioAdmission.current.gitBlob], { cwd: root, maxBuffer: 1024 * 1024 });
+const audioScriptBytes = execFileSync("git", ["cat-file", "blob", audioGeneration.script.gitBlob], { cwd: root, maxBuffer: 1024 * 1024 });
+const audioSoundBytes = execFileSync("git", ["cat-file", "blob", audioGeneration.sound.gitBlob], { cwd: root, maxBuffer: 1024 * 1024 });
 const replacements = new Map();
 for (const replacement of register.replacements) {
   const file = replacement.path;
@@ -128,7 +136,7 @@ for (const file of files) {
   const entry = tree.get(file);
   assert.ok(entry?.type === "blob" && ["100644", "100755"].includes(entry.mode), "Missing regular HEAD blob: " + file);
   if (replacements.has(file)) assert.equal(entry.id, replacements.get(file).current.gitBlob, "Final source must preserve the declared replacement: " + file);
-  if (file === audioAdmission.path) assert.equal(entry.id, audioAdmission.current.gitBlob, "Final source must preserve the admitted audio declaration");
+  if (file === audioAdmission.path) assert.equal(entry.id, audioGeneration.current.gitBlob, "Final source must preserve the generated audio declaration");
 }
 execFileSync("git", ["sparse-checkout", "add", "--stdin"], {
   cwd: root, input: files.map(file => "/" + file).join("\n") + "\n", stdio: ["pipe", "inherit", "inherit"],
@@ -153,9 +161,11 @@ for (const file of files) {
       scope: "Explicit technical source replacement; historical pin verified on the original blob and preserved unchanged. No visual or canonical approval.",
     });
   } else if (file === audioAdmission.path) {
-    currentAudioReceipts.push(verifyRuntimeAudioAdmission20261208({
-      historicalPin: pins.get(file), historicalBytes: historicalAudioBytes, currentBytes: bytes, headGitBlob: tree.get(file).id,
-    }));
+    currentAudioReceipts.push({ ...await verifyRuntimeAudioGeneration20261208({
+      historicalPin: pins.get(file), historicalBytes: historicalAudioBytes, previousBytes: previousAudioBytes,
+      currentBytes: bytes, headGitBlob: tree.get(file).id, scriptBytes: audioScriptBytes, soundBytes: audioSoundBytes,
+      audioRoot: path.join(root, "public/audio"),
+    }), currentSourceCommit: sourceCommit });
   } else if (pins.has(file)) {
     assert.equal(row.bytes, pins.get(file).bytes, "Unlisted public input size changed: " + file);
     assert.equal(row.sha256, pins.get(file).sha256, "Unlisted public input bytes changed: " + file);

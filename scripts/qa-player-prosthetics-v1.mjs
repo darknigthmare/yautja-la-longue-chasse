@@ -2,6 +2,7 @@
  * station traversal, treatment, durable write and reload use the real UI. */
 import assert from "node:assert/strict";
 import fs from "node:fs/promises";
+import { writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
@@ -14,11 +15,20 @@ import { fixtureExports, runClanMedicalQa } from "./helpers/player-prosthetics-c
 const root = fileURLToPath(new URL("../", import.meta.url));
 const output = path.resolve(root, process.env.YAUTJA_PROSTHETICS_QA_OUTPUT ?? "outputs/qa-player-prosthetics-v1");
 const runtimeKind = process.env.YAUTJA_PROSTHETICS_QA_RUNTIME ?? "vite";
+const scenario = process.env.YAUTJA_PROSTHETICS_QA_SCOPE ?? "all";
+const screenshotOption = process.env.YAUTJA_PROSTHETICS_QA_SCREENSHOTS ?? "1";
 assert(["vite", "bundle"].includes(runtimeKind), "Choose vite or bundle for the local QA host");
+assert(["all", "ship", "clan"].includes(scenario), "Choose all, ship or clan for the native medical scenario");
+assert(["0", "1"].includes(screenshotOption), "Choose 0 or 1 for medical QA screenshots");
+const screenshots = screenshotOption === "1";
 await fs.mkdir(output, { recursive: true });
-const report = { scope: "Original GameClient with declared ship and clan campaigns; serious torso injuries are initial fixtures. Native station approach, treatment and full reload are attempted. This is not a played hunt or art certification.",
-  runtimeKind, recordedAt: new Date().toISOString(), checks: [], errors: [], missingAssets: [], passed: false };
-const check = (name, value, detail) => { report.checks.push({ name, passed: !!value, detail }); assert(value, name); console.log("PASS " + name); };
+const report = { scope: `Original GameClient; requested medical scenario: ${scenario}. Serious torso injuries are declared campaign fixtures. Native station approach, treatment and full reload are attempted. This is not a played hunt or art certification.`,
+  runtimeKind, scenario, screenshots, recordedAt: new Date().toISOString(), phase: "running", checks: [], errors: [], missingAssets: [], passed: false };
+// Persist observed progress before any later browser/host resource failure.
+// A killed process leaves passed:false and phase:running, never an old result.
+const checkpointReport = () => writeFileSync(path.join(output, "report.json"), JSON.stringify(report, null, 2));
+checkpointReport();
+const check = (name, value, detail) => { report.checks.push({ name, passed: !!value, detail }); checkpointReport(); assert(value, name); console.log("PASS " + name); };
 console.log("Preparing declared native campaign fixtures");
 const bundle = await build({ stdin: { contents: `
   export { defaultSave, normalizeSave, parseSaveImport, SAVE_STORAGE_KEY } from './app/game/save';
@@ -36,7 +46,7 @@ declared.prostheticsV1 = q.recordPlayerSevereInjuryV1(undefined, declared.create
   { confirmedSevere: true, protectedEncounter: false }).state;
 const initial = q.normalizeSave(declared);
 assert(q.parseSaveImport(JSON.stringify(initial)).save, "Declared campaign must be valid");
-report.fixture = { owner: initial.createdAt, marks: initial.profile.clanMarks, honor: initial.profile.honor,
+if (scenario !== "clan") report.fixture = { owner: initial.createdAt, marks: initial.profile.clanMarks, honor: initial.profile.honor,
   rank: initial.profile.rankId, medicalRevision: initial.prostheticsV1.revision };
 let server, browser, page;
 try {
@@ -53,6 +63,7 @@ try {
   console.log("Launching browser against " + (server.origin ?? "http://127.0.0.1:4116"));
   browser = await chromium.launch({ executablePath: process.env.CHROMIUM_EXECUTABLE ?? "/usr/bin/chromium", headless: true,
     args: runtime?.args ?? ["--no-sandbox", "--disable-dev-shm-usage", "--mute-audio"] });
+  if (scenario !== "clan") {
   page = await browser.newPage({ viewport: { width: 1440, height: 1100 }, reducedMotion: "reduce" });
   page.setDefaultTimeout(45000);
   page.on("pageerror", error => report.errors.push(error.message));
@@ -114,22 +125,24 @@ try {
   check("Ship medical care cannot perform a consented elective clan operation",
     await workshop.getByRole("button", { name: "Poser · 40 marques", exact: true }).isDisabled() &&
     await workshop.getByText("Rejoignez l’atelier de la Maison des soins pour une transformation volontaire.", { exact: true }).isVisible());
-  await page.screenshot({ path: path.join(output, "physical-treatment.png"), fullPage: true });
+  if (screenshots) await page.screenshot({ path: path.join(output, "physical-treatment.png"), fullPage: true });
   await page.reload({ waitUntil: "domcontentloaded" });
   await page.locator('[data-campaign-menu="main"]').waitFor();
   const reloaded = await disk();
   check("The medical result survives a complete browser reload", reloaded.prostheticsV1.limbs.torso.condition === "sound" &&
     reloaded.prostheticsV1.receipts.length === 1 && reloaded.profile.clanMarks === report.fixture.marks);
   await page.close(); page = null;
-  await runClanMedicalQa({ browser, origin: server.origin ?? "http://127.0.0.1:4116", q, check, report, output });
+  }
+  if (scenario !== "ship") await runClanMedicalQa({ browser, origin: server.origin ?? "http://127.0.0.1:4116", q, check, report, output, screenshots });
   check("No browser runtime exception", report.errors.length === 0, report.errors);
   report.passed = true;
 } catch (error) {
   report.failure = error.message;
   if (page) { report.body = (await page.locator("body").innerText().catch(() => "")).slice(0,12000);
-    await page.screenshot({ path: path.join(output, "failure.png"), fullPage: true }).catch(() => {}); }
+    if (screenshots) await page.screenshot({ path: path.join(output, "failure.png"), fullPage: true }).catch(() => {}); }
   process.exitCode = 1;
 } finally {
+  report.phase = report.passed ? "passed" : "failed";
   report.missingAssets = [...new Set(report.missingAssets)];
   await fs.writeFile(path.join(output, "report.json"), JSON.stringify(report, null, 2));
   console.log(JSON.stringify({ passed: report.passed, checks: report.checks.length, failure: report.failure, errors: report.errors,

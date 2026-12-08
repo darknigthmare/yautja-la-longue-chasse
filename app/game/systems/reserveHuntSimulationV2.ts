@@ -329,7 +329,9 @@ export function reserveHuntCanCaptureV2(field: ReserveHuntFieldV1, preyId: strin
   if (!scene) return false;
   return h.canopy
     ? !reserveHuntCanopyBusyV1(field) && reserveHabitatSightLineV1(scene, field.player, h.player.z, prey, h.actors[preyId].z)
-    : lineClear(scene, field.player, prey, 4);
+    // Older sorties retain their recorded distance/elevation capture contract.
+    // New departures explicitly opt into habitat-v2 and its solid-corner test.
+    : true;
 }
 function stun(field: ReserveHuntFieldV1, prey: ReserveFieldPreyV1, amount: number): void {
   prey.stun = Math.min(100, prey.stun + amount);

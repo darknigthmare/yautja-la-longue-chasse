@@ -7,6 +7,7 @@ import path from 'node:path';
 import os from 'node:os';
 import {fileURLToPath, pathToFileURL} from 'node:url';
 import {RUNTIME_AUDIO_ADMISSION_20261208 as audioAdmission, verifyRuntimeAudioAdmission20261208} from '../scripts/lib/runtime-audio-admission-20261208.mjs';
+import {RUNTIME_AUDIO_GENERATION_20261208 as audioGeneration, verifyRuntimeAudioGeneration20261208} from '../scripts/lib/runtime-audio-generation-20261208.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const gitBytes = args => execFileSync('git', args, {cwd: root, maxBuffer: 8 * 1024 * 1024});
@@ -48,18 +49,16 @@ const historicalAudioBytes = gitBytes(['show', declaration.historicalMain + ':' 
 const currentAudioBytes = gitBytes(['show', audioAdmission.sourceCommit + ':' + audioAdmission.path]);
 const audioInput = {
   historicalPin: historicalRows.get(audioAdmission.path), historicalBytes: historicalAudioBytes,
-  currentBytes: currentAudioBytes, headGitBlob: git(['rev-parse', 'HEAD:' + audioAdmission.path]),
+  currentBytes: currentAudioBytes, headGitBlob: git(['rev-parse', audioAdmission.sourceCommit + ':' + audioAdmission.path]),
 };
 
-test('current audio admission preserves the immutable historical pin and exact source revision', async () => {
+test('intermediate 57-slot audio admission preserves the immutable historical pin and exact source revision', () => {
   assert.equal(audioAdmission.historicalCommit, declaration.historicalMain);
   assert.deepEqual(git(['cat-file', '-p', audioAdmission.sourceCommit]).split('\n').filter(line => line.startsWith('parent ')),
     ['parent ' + audioAdmission.sourceParent]);
   assert.equal(git(['rev-parse', audioAdmission.sourceParent + ':' + audioAdmission.path]), audioAdmission.previous.gitBlob);
   assert.equal(git(['rev-parse', audioAdmission.sourceCommit + ':' + audioAdmission.path]), audioAdmission.current.gitBlob);
-  const mounted = await fs.readFile(path.join(root, audioAdmission.path));
-  assert(mounted.equals(currentAudioBytes));
-  const receipt = verifyRuntimeAudioAdmission20261208({...audioInput, currentBytes: mounted});
+  const receipt = verifyRuntimeAudioAdmission20261208(audioInput);
   assert.deepEqual(receipt.historical, {...audioAdmission.previous, sourceCommit: declaration.historicalMain});
   assert.deepEqual(receipt.current, {...audioAdmission.current, sourceCommit: audioAdmission.sourceCommit});
   assert.equal(receipt.change.preservedSlots, 56);
@@ -69,7 +68,7 @@ test('current audio admission preserves the immutable historical pin and exact s
   });
 });
 
-test('the original audio producer reproduces the admitted current bytes without writing any assets', async t => {
+test('the original audio producer reproduces the intermediate 57-slot bytes without writing any assets', async t => {
   const directory = await fs.mkdtemp(path.join(os.tmpdir(), 'yautja-audio-origin-'));
   t.after(() => fs.rm(directory, {recursive: true, force: true}));
   const scriptBytes = gitBytes(['show', audioAdmission.sourceCommit + ':' + audioAdmission.producer.script]);
@@ -90,7 +89,7 @@ test('the original audio producer reproduces the admitted current bytes without 
   assert.equal(JSON.stringify(result.manifest, null, 2) + '\n', currentAudioBytes.toString('utf8'));
 });
 
-test('current audio rejects changed size, same-size corruption, historical substitution and wrong HEAD', async t => {
+test('intermediate audio admission rejects changed size, same-size corruption, historical substitution and wrong source blob', async t => {
   const directory = await fs.mkdtemp(path.join(os.tmpdir(), 'yautja-audio-corrupt-'));
   t.after(() => fs.rm(directory, {recursive: true, force: true}));
   const file = path.join(directory, 'manifest.json');
@@ -105,7 +104,7 @@ test('current audio rejects changed size, same-size corruption, historical subst
   assert.throws(() => verifyRuntimeAudioAdmission20261208({...audioInput, headGitBlob: audioAdmission.previous.gitBlob}), /HEAD must preserve/);
 });
 
-test('current audio admission cannot bless a rewritten historical receipt or corrupted original blob', () => {
+test('intermediate audio admission cannot bless a rewritten historical receipt or corrupted original blob', () => {
   const historicalBytes = Buffer.from(historicalAudioBytes);
   historicalBytes[10] ^= 1;
   assert.throws(() => verifyRuntimeAudioAdmission20261208({...audioInput, historicalBytes}), /Historical audio manifest SHA256 changed/);
@@ -113,6 +112,63 @@ test('current audio admission cannot bless a rewritten historical receipt or cor
   assert.throws(() => verifyRuntimeAudioAdmission20261208({...audioInput, historicalPin: {
     path: audioAdmission.path, bytes: audioAdmission.current.bytes, sha256: audioAdmission.current.sha256,
   }}), /original audio inventory pin must stay unchanged/);
+});
+
+const generatedAudioInput = {
+  historicalPin: audioInput.historicalPin, historicalBytes: historicalAudioBytes,
+  previousBytes: currentAudioBytes, currentBytes: await fs.readFile(path.join(root, audioGeneration.path)),
+  headGitBlob: git(['rev-parse', 'HEAD:' + audioGeneration.path]),
+  scriptBytes: gitBytes(['show', audioGeneration.sourceCommit + ':' + audioGeneration.script.path]),
+  soundBytes: gitBytes(['show', audioGeneration.sourceCommit + ':' + audioGeneration.sound.path]),
+  audioRoot: path.join(root, 'public/audio'),
+};
+
+test('78-slot current audio is reproduced from exact published sources while both earlier receipts remain intact', async () => {
+  assert.equal(git(['rev-parse', audioGeneration.sourceCommit + ':' + audioGeneration.path]), audioAdmission.current.gitBlob);
+  assert.notEqual(audioGeneration.current.gitBlob, audioAdmission.current.gitBlob,
+    'The producer commit contains the prior manifest and must not be cited as containing the newly generated blob');
+  for (const input of [audioGeneration.script, audioGeneration.sound]) {
+    assert.equal(git(['rev-parse', audioGeneration.sourceCommit + ':' + input.path]), input.gitBlob);
+  }
+  const receipt = await verifyRuntimeAudioGeneration20261208(generatedAudioInput);
+  assert.deepEqual(receipt.historical, {...audioAdmission.previous, sourceCommit: audioAdmission.historicalCommit});
+  assert.deepEqual(receipt.previousAdmission.current, {...audioAdmission.current, sourceCommit: audioAdmission.sourceCommit});
+  assert.deepEqual(receipt.current, audioGeneration.current);
+  assert.equal(receipt.generation.sourceCommit, audioGeneration.sourceCommit);
+  assert.equal(receipt.generation.slots, 78);
+  assert.equal(receipt.generation.preservedSlots, 57);
+  assert.equal(receipt.generation.recordings, 38);
+  assert.equal(receipt.generation.reproducedExactBytes, true);
+});
+
+test('78-slot admission rejects altered bytes, wrong HEAD, stale input and changed producer sources', async () => {
+  const altered = Buffer.from(generatedAudioInput.currentBytes);
+  altered[altered.indexOf('mask-flash')] ^= 1;
+  await assert.rejects(verifyRuntimeAudioGeneration20261208({...generatedAudioInput, currentBytes: altered}), /Generated current audio manifest SHA256 changed/);
+  await assert.rejects(verifyRuntimeAudioGeneration20261208({...generatedAudioInput, currentBytes: altered.subarray(1)}), /Generated current audio manifest size changed/);
+  await assert.rejects(verifyRuntimeAudioGeneration20261208({...generatedAudioInput, currentBytes: currentAudioBytes}), /Generated current audio manifest size changed/);
+  await assert.rejects(verifyRuntimeAudioGeneration20261208({...generatedAudioInput, headGitBlob: audioAdmission.current.gitBlob}), /HEAD must preserve the exact generated audio blob/);
+  const scriptBytes = Buffer.from(generatedAudioInput.scriptBytes); scriptBytes[0] ^= 1;
+  await assert.rejects(verifyRuntimeAudioGeneration20261208({...generatedAudioInput, scriptBytes}), /Audio producer SHA256 changed/);
+  const soundBytes = Buffer.from(generatedAudioInput.soundBytes); soundBytes[0] ^= 1;
+  await assert.rejects(verifyRuntimeAudioGeneration20261208({...generatedAudioInput, soundBytes}), /Audio slot source SHA256 changed/);
+});
+
+test('the current audio proof rejects a corrupted recording even when its size and the committed manifest are unchanged', async t => {
+  const audioRoot = await fs.mkdtemp(path.join(os.tmpdir(), 'yautja-audio-source-corrupt-'));
+  t.after(() => fs.rm(audioRoot, {recursive: true, force: true}));
+  const sources = JSON.parse(currentAudioBytes).entries.flatMap(row => row.sources);
+  for (const recording of sources) {
+    const name = decodeURIComponent(new URL(recording.url, 'https://local.invalid').pathname).slice('/audio/'.length);
+    const target = path.join(audioRoot, name);
+    await fs.mkdir(path.dirname(target), {recursive: true});
+    await fs.copyFile(path.join(root, 'public/audio', name), target);
+  }
+  const name = decodeURIComponent(new URL(sources[0].url, 'https://local.invalid').pathname).slice('/audio/'.length);
+  const target = path.join(audioRoot, name), bytes = await fs.readFile(target);
+  bytes[bytes.length - 1] ^= 1;
+  await fs.writeFile(target, bytes);
+  await assert.rejects(verifyRuntimeAudioGeneration20261208({...generatedAudioInput, audioRoot}), /Reproduced current audio manifest SHA256 changed/);
 });
 
 test('all 837 historical public paths admit exactly four original PNG replacements and one audio revision', () => {

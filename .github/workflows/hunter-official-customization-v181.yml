@@ -61,6 +61,7 @@ jobs:
           sparse-checkout: |
             /app/game/
             /public/game/assets/v15/trophies/manifest.json
+            /public/game/customisation/biomasks/archives/neca-viper-series-12/b-rig.png
             /tests/hunter-official-variants-v181.test.mjs
             /tests/hunter-official-additions-v182.test.mjs
             /tests/hunter-official-additions-v183.test.mjs

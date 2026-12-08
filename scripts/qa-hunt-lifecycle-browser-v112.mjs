@@ -99,19 +99,45 @@ try{
  const frame=()=>page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
  const capture=async name=>{
   await native.ready(page);
-  const original=await page.screenshot({animations:'disabled',fullPage:name==='mapped-workshop-phone'});
-  // Keep the full native capture in the artifact. The 100 KB limit applies only
-  // to the inline log preview, whose entropy increases with actual scene artwork.
+  const fullPage=name==='mapped-workshop-phone',viewport=page.viewportSize();
+  assert.ok(viewport&&viewport.width>0&&viewport.height>0,'A known native viewport is required');
+  const expectedHeight=fullPage?await page.evaluate(()=>Math.max(
+   window.innerHeight,document.documentElement.scrollHeight,document.body.scrollHeight,
+  )):viewport.height;
+  const original=await page.screenshot({animations:'disabled',fullPage});
+  // The full screenshot is the native evidence. The separate log preview keeps
+  // the existing 100 KB budget; both dimensions are bounded so a tall mobile
+  // page cannot exceed it merely because its content has grown. Never replace
+  // the native PNG with this reduced, palette-based consultation image.
   const metadata=await sharp(original).metadata();
   assert.ok(metadata.format==='png'&&metadata.width>0&&metadata.height>0&&original.length<=8*1024*1024,'Bounded native PNG capture required');
+  assert.equal(metadata.width,viewport.width,'Native capture must preserve the viewport width');
+  assert.equal(metadata.height,expectedHeight,'Native capture must preserve the complete requested scene height');
   const nativeFile=name+'-native.png';await fs.writeFile(path.join(out,nativeFile),original);
-  let png;
-  for(const width of [640,480,320,240]){
-   png=await sharp(original).resize({width,withoutEnlargement:true}).png({palette:true,colours:32,dither:0,compressionLevel:9}).toBuffer();
+  let png,previewBounds;
+  for(const bounds of [{width:640,height:960},{width:480,height:720},{width:320,height:480},{width:240,height:360}]){
+   png=await sharp(original).resize({...bounds,fit:'inside',withoutEnlargement:true})
+    .png({palette:true,colours:32,dither:0,compressionLevel:9}).toBuffer();
+   previewBounds=bounds;
    if(png.length<=100000)break;
   }
-  assert.ok(png.length<=100000);await fs.writeFile(path.join(out,name+'.png'),png);
-  captures.push({file:name+'.png',bytes:png.length,nativeFile,nativeBytes:original.length,nativeWidth:metadata.width,nativeHeight:metadata.height,nativeSha256:createHash('sha256').update(original).digest('hex'),scope:'Original native PNG retained unchanged; bounded inline preview only.'});console.log('V112_LIFECYCLE_CAPTURE_BEGIN:'+name+':'+png.toString('base64')+':V112_LIFECYCLE_CAPTURE_END');
+  assert.ok(png&&png.length<=100000,'Bounded inline PNG preview required');
+  const preview=await sharp(png).metadata();
+  assert.ok(preview.format==='png'&&preview.width>0&&preview.height>0&&
+   preview.width<=previewBounds.width&&preview.height<=previewBounds.height,'Preview must fit both declared bounds');
+  const previewFile=name+'.png';await fs.writeFile(path.join(out,previewFile),png);
+  const record={file:previewFile,bytes:png.length,nativeFile,nativeBytes:original.length,
+   nativeWidth:metadata.width,nativeHeight:metadata.height,
+   nativeSha256:createHash('sha256').update(original).digest('hex'),
+   previewWidth:preview.width,previewHeight:preview.height,previewBounds,
+   previewSha256:createHash('sha256').update(png).digest('hex'),
+   fullPage,viewportWidth:viewport.width,viewportHeight:viewport.height,
+   scope:'Original native PNG retained byte-for-byte with live geometry verified; separate bounded consultation preview only.'};
+  captures.push(record);
+  const log='V112_LIFECYCLE_CAPTURE_ARTIFACT:'+JSON.stringify(record);
+  assert.ok(Buffer.byteLength(log,'utf8')<=100000,'Bounded capture metadata log required');
+  console.log(log);
+  console.log('V112_LIFECYCLE_CAPTURE_BEGIN:'+name+':'+png.toString('base64')+':V112_LIFECYCLE_CAPTURE_END');
  };
  try{
   await page.waitForFunction(()=>window.__huntLifecycleV112?.runtime&&window.__huntLifecycleV112.state(),null,{timeout:45000});

@@ -33,6 +33,11 @@ test("V140 original cloth, net, dreads and armor retain their existing independe
   assert.match(home,/channel="dreads"[^>]*baseFilter=\{dreadFilter\}[^>]*filter: dreadFilter/);
   assert.match(home,/data-homeworld-layer="armor"/);
   assert.match(home,/const filter = HUNTER_ARMOR_FILTERS_V114\[/);
-  assert.match(home,/channel="armor"[^>]*baseFilter=\{filter\}[^>]*clipPath, filter \}\}/);
+  const armor = home.slice(home.indexOf('{showArmor &&'), home.indexOf('if (!plate.wrap)'));
+  assert.match(armor,/const \{ src: path, placement \} = hunterNativeArmorAsset\(morphId, plate.id, plate.greave\)/);
+  assert.match(armor,/channel="armor"[^>]*placement=\{placement\} materialInRigFrame[^>]*baseFilter=\{filter\}/);
+  assert.match(armor,/base=\{<img[^>]*src=\{path\} style=\{\{ \.\.\.imageStyle, inset: "auto", filter,/);
+  assert.match(armor,/left: `\$\{placement.x \/ 256 \* 100\}%`, top: `\$\{placement.y \/ 384 \* 100\}%`/);
+  assert.match(armor,/width: `\$\{placement.width \/ 256 \* 100\}%`, height: `\$\{placement.height \/ 384 \* 100\}%`/);
   assert.match(home,/data-homeworld-biomask-pigment-v131/);
 });

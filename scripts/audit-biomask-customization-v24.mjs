@@ -70,6 +70,7 @@ for (const mask of original) {
   const rig=await inspect(mask.rigPath);
   records.push({
     id:mask.id,label:mask.label,sourceWork:mask.sourceWork,
+    sourceUrl:mask.sourceUrl,sourceEdition:mask.sourceEdition,
     provenance:mask.provenance,evidence:mask.evidence,
     originalSharedShapeId:mask.originalSharedShapeId,
     usedByPresetIds:mask.usedByPresetIds,multiplePresetUsers:mask.multiplePresetUsers,

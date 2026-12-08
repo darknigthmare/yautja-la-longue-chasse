@@ -6,6 +6,10 @@ export * from './app/game/systems/trophyWorkshopCommitV94';
 export * from './app/game/save';
 export { blackGodStatusV162 } from './app/game/systems/blackGodV162';
 export { tribunalAccessV147 } from './app/game/systems/honorTribunalV147';
+export { currentSpaceRescueRecoveryR1EH } from './app/game/systems/spaceRescueRecoveryPresenceR1EH';
+export { spaceRescuePlayerPresenceR1EE } from './app/game/systems/spaceRescuePresenceR1EE';
+export { activeSpaceRescuePresenceR1EF } from './app/game/systems/spaceRescuePresenceR1EF';
+export { normalizeSpaceRoutesV159 } from './app/game/systems/spaceRoutesV159';
 `,resolveDir:process.cwd(),loader:'ts'},bundle:true,write:false,platform:'node',format:'esm',logLevel:'silent'});
 const a=await import('data:text/javascript;base64,'+Buffer.from(bundled.outputFiles[0].text).toString('base64'));
 const owner='2026-10-16T00:00:00.000Z', date='2026-10-16T12:00:00.000Z',key='workshop-test';
@@ -57,6 +61,8 @@ const {transform} = await import('esbuild');
 const source = await readFile(new URL('../app/game/GameClient.tsx', import.meta.url),'utf8');
 const tree=ts.createSourceFile('GameClient.tsx',source,ts.ScriptTarget.Latest,true,ts.ScriptKind.TSX);
 function callback(name){let found;function visit(node){if(ts.isVariableDeclaration(node)&&node.name.getText(tree)===name)found=node.initializer;ts.forEachChild(node,visit);}visit(tree);assert.ok(found&&ts.isCallExpression(found),name);return found.arguments[0].getText(tree);}
+function nativeFunction(name){let found;function visit(node){if(ts.isFunctionDeclaration(node)&&node.name?.text===name)found=node;ts.forEachChild(node,visit);}visit(tree);assert.ok(found,name);return found.getText(tree);}
+function localCallback(name){let found;function visit(node){if(ts.isVariableDeclaration(node)&&node.name.getText(tree)===name)found=node.initializer;ts.forEachChild(node,visit);}visit(tree);assert.ok(found&&ts.isArrowFunction(found),name);return found.getText(tree);}
 const parentCode=await transform(`export function mount(initial,target,api,io,date){
  const saveRef={current:initial},sessionAliveRef={current:true},pendingTrophyCommitRef={current:null};
  const campaignOperationRef={current:null},nurseryWriteAttemptRef={current:null},pendingSocialWriteRef={current:null},pendingTerminalRunRef={current:null},activeHuntSessionRef={current:null};
@@ -101,12 +107,19 @@ test('an ended parent session cannot create or retry a rite write',()=>{const s=
 // Pending rites also own the parent mutation boundary, including the interval
 // before React has published saveFailure and after the workshop has closed.
 const {runInNewContext}=await import('node:vm');
+const rescueDependencies={currentSpaceRescueRecoveryR1EH:a.currentSpaceRescueRecoveryR1EH,
+ spaceRescuePlayerPresenceR1EE:a.spaceRescuePlayerPresenceR1EE,activeSpaceRescuePresenceR1EF:a.activeSpaceRescuePresenceR1EF};
+const rescueHelpers=runInNewContext(ts.transpileModule(`${nativeFunction('rescueRecoveryOwnsSceneR1EH')}
+ ${nativeFunction('rescuePhysicalActivityRefusalR1EE')}
+ ({rescueRecoveryOwnsSceneR1EH,rescuePhysicalActivityRefusalR1EE});`,
+ {compilerOptions:{module:ts.ModuleKind.None,target:ts.ScriptTarget.ES2022}}).outputText,rescueDependencies);
 for(const name of ['persist','persistNursery','persistSocialProgress','go','launchMission','resetProgress','confirmCompleteImport','confirmImport','saveManagedCheckpoint','returnToMainMenu','persistExplorationProgress','completeMission','exportComplete','readArchiveFile','openPit','openMap','openStationScreen','openHomeworldService'])test(`actual ${name} cannot discard or overwrite an unconfirmed rite`,async()=>{
  const messages=[],pending={current:{}};
- const env={pendingTrophyCommitRef:pending,sessionAliveRef:{current:true},saveRef:{current:{createdAt:owner}},setToast:m=>messages.push(m),setSaveTransferMessage:m=>messages.push(m),setCampaignSaveMessage:m=>messages.push(m)};
+ const env={...rescueDependencies,...rescueHelpers,pendingTrophyCommitRef:pending,sessionAliveRef:{current:true},saveRef:{current:a.defaultSave(owner)},setToast:m=>messages.push(m),setSaveTransferMessage:m=>messages.push(m),setCampaignSaveMessage:m=>messages.push(m)};
  // These callbacks check campaign access before they reach the rite guard.
  env.blackGodStatusV162 = a.blackGodStatusV162;
  env.tribunalAccessV147 = a.tribunalAccessV147;
+ env.normalizeSpaceRoutesV159 = a.normalizeSpaceRoutesV159;
  // These callbacks also read the current location before the rite guard to
  // protect driving and active clan raids. Model the workshop location while
  // keeping every mutation dependency absent.
@@ -132,5 +145,15 @@ test('checkpoint and title import affordances explain that a trophy receipt bloc
 });
 
 test('ship acquisition has the same early guard before changing a room',()=>{
- assert.match(source,/const openShipAcquisitionV89 = \(\) => \{\s*if \(pendingTrophyCommitRef\.current\)/);
+ const messages=[],pending={current:{}},save=a.defaultSave(owner),before=JSON.stringify(save);
+ assert.equal(rescueHelpers.rescuePhysicalActivityRefusalR1EE(save),null,
+  'the real rescue guard must allow the workshop fixture to reach its pending-rite guard');
+ const code=ts.transpileModule(`(${localCallback('openShipAcquisitionV89')})`,
+  {compilerOptions:{module:ts.ModuleKind.None,target:ts.ScriptTarget.ES2022}}).outputText;
+ // No room setter, archive writer or acquisition action exists in this VM:
+ // reaching any mutation before the rite refusal would fail the test.
+ runInNewContext(code,{...rescueHelpers,saveRef:{current:save},pendingTrophyCommitRef:pending,
+  setToast:message=>messages.push(message)})();
+ assert.deepEqual(messages,['Le rite en attente doit être confirmé avant de rejoindre le chantier naval.']);
+ assert.ok(pending.current);assert.equal(JSON.stringify(save),before);
 });

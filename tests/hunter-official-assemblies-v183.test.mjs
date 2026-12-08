@@ -7,6 +7,7 @@ const root = new URL("../",import.meta.url).pathname;
 const entry = [
   'export * from "./app/game/hunterOfficialAssembliesV183.ts";',
   'export { officialVariantByIdV181, HUNTER_OFFICIAL_VARIANTS_V181 } from "./app/game/hunterOfficialVariantsV181.ts";',
+  'export { findBiomaskEdition } from "./app/game/biomaskEditions.ts";',
   'export { defaultSave, normalizeHunterAppearanceV146 } from "./app/game/save.ts";',
 ].join("\n");
 const {outputFiles} = await build({
@@ -15,6 +16,9 @@ const {outputFiles} = await build({
   loader:{".json":"json"},logLevel:"silent",
 });
 const api = await import("data:text/javascript;base64,"+Buffer.from(outputFiles[0].text).toString("base64"));
+const availableAssemblyModules = new Map([
+  ["v182-viper-masque-accessoire-viper-biomask-amovible", "mask-edition-archive-neca-viper-series-12-archive-b"],
+]);
 
 test("V183 assembly presets are source-backed and use unique part slots",()=>{
   const list = api.HUNTER_OFFICIAL_ASSEMBLIES_V183;
@@ -33,13 +37,37 @@ test("V183 assembly presets are source-backed and use unique part slots",()=>{
       assert(v, "missing source variant "+partId);
       assert(!slots.has(v.slot), "duplicate slot "+v.slot+" in "+assembly.id);
       slots.add(v.slot);
-      assert.equal(v.integration,"reference-a-illustrer");
+      const historical=api.HUNTER_OFFICIAL_VARIANTS_V181.find(part=>part.id===partId);
+      assert.equal(historical.integration,"reference-a-illustrer","the source inventory retains its original qualification");
+      assert.equal(v.integration,availableAssemblyModules.has(partId)?"reuse-module":"reference-a-illustrer",
+        "only explicitly verified local editions promote an assembly reference: "+partId);
     }
     for(const slot of assembly.exclusiveSlots??[]){
       assert(!slots.has(slot), "can't exclude a slot that's also equipped");
     }
   }
   assert(all >= 88, 'newer source-bound assemblies can be appended');
+});
+
+test("V183 Viper reuse is backed by the exact source edition, placement and real PNG while remaining uncertified 1:1",()=>{
+  for(const [partId,editionKey] of availableAssemblyModules){
+    assert(api.HUNTER_OFFICIAL_ASSEMBLIES_V183.some(assembly=>assembly.partIds.includes(partId)));
+    const part=api.officialVariantByIdV181(partId);
+    assert.equal(part.integration,"reuse-module");
+    assert.deepEqual(part.native,{field:"biomaskId",value:editionKey});
+    const edition=api.findBiomaskEdition(editionKey);
+    assert(edition);
+    assert.equal(edition.edition,"archive-b");
+    assert(edition.officialIds.includes(partId));
+    assert.equal(edition.face,"/game/customisation/biomasks/archives/neca-viper-series-12/b-rig.png");
+    assert(Object.values(edition.placement).every(Number.isFinite));
+    assert(edition.placement.width>0&&edition.placement.height>0);
+    const bytes=readFileSync(root+"public"+edition.face);
+    assert.deepEqual([...bytes.subarray(0,8)],[137,80,78,71,13,10,26,10]);
+    assert.equal(bytes.toString("ascii",12,16),"IHDR");
+    assert(bytes.readUInt32BE(16)>0&&bytes.readUInt32BE(20)>0);
+    assert.match(part.note,/fidélité 1:1 non certifiée/);
+  }
 });
 
 test("V183 one-click assembly preserves unrelated choices and baseline gear",()=>{

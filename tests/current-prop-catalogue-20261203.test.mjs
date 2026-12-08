@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {fileURLToPath} from 'node:url';
 import fs from 'node:fs/promises';
-import {inspectCurrentCatalogue20261203,loadCurrentCatalogue20261203,currentCatalogueTree20261203} from '../scripts/materialize-current-prop-catalogue-20261203.mjs';
+import {inspectCurrentCatalogue20261203,loadCurrentCatalogue20261203,currentCatalogueTree20261203,nativeRuntimePins20261208} from '../scripts/materialize-current-prop-catalogue-20261203.mjs';
 
 function fixture(count){
  const specs=Array.from({length:800},(_,index)=>{
@@ -17,6 +17,29 @@ function fixture(count){
   tree.set(file,{mode:'100644',type:'blob',id:(index+1).toString(16).padStart(40,'0')});
  return{specs,availableRuntimeIds,tree};
 }
+test('the official native snapshot mounts all 676 original inputs and its 20 additional sources before qualification',async()=>{
+ const root=fileURLToPath(new URL('../',import.meta.url));
+ const native=JSON.parse(await fs.readFile(new URL('../docs/v113-runtime-public-inputs.json',import.meta.url),'utf8'));
+ const before=JSON.stringify(native),pins=nativeRuntimePins20261208(native,currentCatalogueTree20261203(root));
+ assert.equal(native.originalRuntimeInputs.length,676);assert.equal(pins.size,696);
+ const cntlip=native.originalRuntimeInputs.find(row=>row.path==='public/game/homeworld/city-v1/cntlip-service.webp');
+ assert(cntlip,'The native Cnt’lip service is part of the original snapshot');
+ assert.deepEqual(pins.get(cntlip.path),cntlip);
+ assert.deepEqual(new Set(pins.keys()),new Set([...native.runtimeAssets,...native.assets.map(row=>row.path),...native.provenance.map(row=>row.path)]));
+ assert.equal(JSON.stringify(native),before,'Materialization may not rewrite the original byte pins');
+});
+test('native snapshot materialization rejects unpinned, duplicated and nonregular inputs before mounting files',()=>{
+ const file='public/game/fixture.webp',pin={path:file,bytes:12,sha256:'a'.repeat(64)};
+ const native={schemaVersion:1,release:'V113',runtimeAssets:[file],originalRuntimeInputs:[pin],assets:[],provenance:[]};
+ const tree=new Map([[file,{mode:'100644',type:'blob',id:'b'.repeat(40)}]]);
+ assert.equal(nativeRuntimePins20261208(native,tree).size,1);
+ assert.throws(()=>nativeRuntimePins20261208({...native,originalRuntimeInputs:[]},tree),/exact pin/);
+ assert.throws(()=>nativeRuntimePins20261208({...native,runtimeAssets:[file,file]},tree),/Duplicate native runtime/);
+ assert.throws(()=>nativeRuntimePins20261208({...native,assets:[pin]},tree),/Duplicate native source/);
+ assert.throws(()=>nativeRuntimePins20261208({...native,provenance:[{...pin,path:'../outside.webp'}]},tree),/Unsafe native provenance/);
+ assert.throws(()=>nativeRuntimePins20261208(native,new Map()),/Missing regular native/);
+ assert.throws(()=>nativeRuntimePins20261208(native,new Map([[file,{mode:'120000',type:'blob',id:'b'.repeat(40)}]])),/Missing regular native/);
+});
 test('real current catalogue exports equal the complete regular HEAD pairs without a dated admission count',async()=>{
  const root=fileURLToPath(new URL('../',import.meta.url));
  const {api}=await loadCurrentCatalogue20261203(root);

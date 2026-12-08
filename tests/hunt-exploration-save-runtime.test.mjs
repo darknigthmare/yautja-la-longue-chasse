@@ -30,11 +30,13 @@ export {huntRetreatCheckpointValidV1} from "./systems/huntRetreatV1";
 export {restoredHoundFieldV147,updateHoundV147};
 export {restoreHoundMarkV147} from "./systems/huntingHoundsV147";
 export {cloneHuntInsertion,restoreHuntInsertion,samePlanetInsertion,insertionCheckpointConsistent,updateHuntInsertionCompanions,updateHuntPodRecovery};
+export {fieldSupplyCheckpointMatchesV3,huntSupportCheckpointMatchesV2};
 export {isValidSerializedWeaponBleed,updateWeaponBleeding};
 export {isValidSerializedLaserMineNetwork,updateLaserMines,recoverPlayerLaserMine};
 export {cloneLaserMineNetwork} from "./systems/laserMineNetwork";
 export {defaultSave} from "./save";
-export {MISSION_BY_ID} from "./data";
+export {MISSION_BY_ID,DIFFICULTY_BY_ID,GEAR_BY_ID} from "./data";
+export {createArsenalRuntime,effectiveGearStats} from "./systems/arsenal";
 export {ACHERON_VACUUM_MISSION} from "./systems/acheronVacuum";
 export * from "./systems/canopyTraversalV112";
 export * from "./systems/fieldStashV112";
@@ -70,10 +72,13 @@ const plain = value => JSON.parse(JSON.stringify(value));
 const missionId = "jungle-vey";
 const rooms = world.worldScreensFor(missionId).screens;
 function fixture() {
+  const campaign = nativeHelpers.defaultSave("2026-10-28T00:00:00.000Z");
   const player = Object.fromEntries(["previousY", "velocityX", "velocityY", "medicomps", "activeWeaponSlot", "aimAngle", "gauntletOpen", "bladeExtension", "attackFlash", "invulnerability", "meleeCooldown", "weaponCooldown", "weaponChargeSeconds", "scanCooldown", "healCooldown"].map(key => [key, 0]));
   Object.assign(player, { x: rooms[2].startX + 100, y: 400, width: 72, height: 116, health: 80, maxHealth: 100, stamina: 80, maxStamina: 100, energy: 50, maxEnergy: 100, facing: 1, grounded: true, cloaked: false, maskOn: true, aiming: false, climbing: false, aimPoint: { x: 100, y: 100 }, weaponAmmo: [6, -1], dreadAngles: [], dreadVelocities: [] });
   const state = Object.fromEntries(["ecologySpawnIndex", "honor", "kills", "scans", "supportKills", "damageTaken", "trophyExtraction", "nextProjectileId", "nextSignalId"].map(key => [key, 0]));
-  Object.assign(state, { phase: "tracking", elapsed: 120, cameraX: 0, cameraY: 0, player, visitedScreenIds: [rooms[0].id, rooms[2].id], world: { width: 8400, missionId }, nextCheckpointIndex: 1, bossVulnerabilityMultiplier: 1, bossThermalVisibility: 1, boss: { x: 7400, y: 400, width: 120, height: 150, health: 300, maxHealth: 300, alive: true, active: false }, bossMechanics: { missionId }, aiBrains: {}, mud: {}, arsenal: { slots: [{}, {}], activeEffects: [] }, trophyRitual: null, trophyClaim: null, trophyVictory: null, dropShip: null });
+  Object.assign(state, { phase: "tracking", elapsed: 120, cameraX: 0, cameraY: 0, player, visitedScreenIds: [rooms[0].id, rooms[2].id], world: { width: 8400, missionId }, nextCheckpointIndex: 1, bossVulnerabilityMultiplier: 1, bossThermalVisibility: 1, boss: { x: 7400, y: 400, width: 120, height: 150, health: 300, maxHealth: 300, alive: true, active: false }, bossMechanics: { missionId }, aiBrains: {}, mud: {},
+    arsenal: nativeHelpers.createArsenalRuntime({ loadout: campaign.loadout, inventory: campaign.inventory, difficultyId: "hunter" }),
+    trophyRitual: null, trophyClaim: null, trophyVictory: null, dropShip: null });
   for (const key of ["enemies", "projectiles", "scentNodes", "noiseEvents", "tracks", "scanNodes", "recoveryNodes", "purgeConsoleNodes", "regularTrophyDrops", "honorEvents", "traps"]) state[key] = [];
   for (const key of ["spawnedWaves", "completedObjectives", "brokenPillarIds"]) state[key] = new Set();
   for (const key of ["secondWindUsed", "energyWeaponsLocked", "bossHitPillar", "playerUsedRangedWeapon", "playerUsedEnergyWeapon", "trophyExtracting", "trophyCarried", "rangedBossViolation"]) state[key] = false;

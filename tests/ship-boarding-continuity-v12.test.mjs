@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { homeworldSceneSsrV78 } from "./helpers/homeworld-scene-ssr-v78.mjs";
+import { boardingNativeRuntimeV14, boardingSourceContractV14 } from "./helpers/ship-boarding-contract-v14.mjs";
 
 const qa=homeworldSceneSsrV78();
 const continuity=qa.load("app/game/systems/shipBoardingContinuityV12.ts");
@@ -95,16 +96,36 @@ test("forged, foreign or ungenerated door/valve IDs cannot enter the evacuation 
   }
 });
 
-test("scene-local state is delivered once by live HuntCanvas before the report; receipt format stays unchanged",()=>{
+test("native return preserves the live world and V12 receipts remain readable",async()=>{
   const hunter=fs.readFileSync("app/game/HuntCanvas.tsx","utf8");
-  const shell=fs.readFileSync("app/game/ShipBoardingV1.tsx","utf8");
+  const shell=boardingSourceContractV14();
   const visual=fs.readFileSync("app/game/ShipBoardingEscapeV9.tsx","utf8");
   assert.match(hunter,/onBoardingTerrainV12/);
   assert.match(hunter,/snapshotBoardingTerrainV12/);
   assert.match(hunter,/boardingTerrainRefV12\.current/);
-  assert.match(shell,/terrainAtVictoryV12/);
-  assert.match(shell,/onBoardingTerrainV12=\{setTerrainAtVictoryV12\}/);
-  assert.match(shell,/initialTerrainV12=\{terrainAtVictoryV12\}/);
+  const canvases=shell.elements("HuntCanvas");
+  assert.equal(canvases.length,1,"combat, decision and return share one native mount");
+  for(const [name,value] of Object.entries({key:"level.id",customLevel:"level",
+    nativeBoardingV13:"nativeEnabled",boardingReturnRequestV13:"nativeRequest",
+    onBoardingDecisionV13:"nativeDecision",onBoardingCheckpointV13:"nativeCheckpoint"}))
+    assert.equal(canvases[0].props.get(name),value);
+  const {r,ship,make,plan:prepare}=await boardingNativeRuntimeV14();
+  const state=make(),primitives=ship.level.terrain.primitives;
+  const door=primitives.find(p=>p.kind==="sealed-door"),leak=primitives.find(p=>p.kind==="vacuum-leak");
+  assert.ok(door&&leak);
+  state.elapsed=110;
+  state.customTerrainV1={state:r.createHuntTerrainStateV1(),footDepth:0};
+  state.customTerrainV1.state.openedAt={[door.id]:82.5,[leak.id]:103};
+  const world=state.world,terrain=state.customTerrainV1,player=state.player,enemies=state.enemies;
+  const opened=JSON.stringify(terrain.state.openedAt);
+  assert.equal(r.beginBoardingDecisionV13(state,"abandoned"),true);
+  assert.equal(r.beginBoardingReturnV13(state,{id:1,decision:"withdraw",initial:prepare(state)}),true);
+  assert.equal(state.world,world);assert.equal(state.customTerrainV1,terrain);
+  assert.equal(state.player,player);assert.equal(state.enemies,enemies);
+  assert.equal(state.customLevel.terrain.primitives,primitives);
+  assert.equal(JSON.stringify(terrain.state.openedAt),opened,"opened doors and repaired leaks are not reset at departure");
+  assert.equal(state.boardingReturnV13.escape.hazards.length,0,"native actors do not receive duplicate abstract gates");
+  assert.equal(state.boardingReturnV13.escape.cleared.length,0,"departure does not fabricate cleared obstacles");
   assert.match(visual,/createShipEscapeV9\(plan,approach,mode,pressurePrimitives,initialTerrainV12\)/);
   const legacy={
     tripId:"voyage-v159-3",contactId:"test-contact",
@@ -176,15 +197,15 @@ test("corrupt vitals are refused without altering source-of-truth ship property"
 });
 
 
-test("energy and wrist cloak are also inherited from combat, with no free battery reset",()=>{
+test("energy and wrist cloak survive both legacy handoff and native return without a free reset",async()=>{
   const snap=continuity.snapshotBoardingTerrainV12(captured,{
     healthRatio:.27,staminaRatio:.46,energyRatio:.09,cloaked:true,
   });
   assert.equal(snap.energyRatio,.09);
   assert.equal(snap.cloaked,true);
-  const state=continuity.boardingTerrainContinuityV12(plan,primitives,"intact",snap);
-  assert.equal(state.hunterEnergyPercent,9);
-  assert.equal(state.hunterCloaked,true);
+  const legacyState=continuity.boardingTerrainContinuityV12(plan,primitives,"intact",snap);
+  assert.equal(legacyState.hunterEnergyPercent,9);
+  assert.equal(legacyState.hunterCloaked,true);
   const started=escape.createShipEscapeV9(plan,"furtif","intact",primitives,snap);
   assert.equal(started.health,27);
   assert.equal(started.stamina,46);
@@ -198,9 +219,21 @@ test("energy and wrist cloak are also inherited from combat, with no free batter
   const hunter=fs.readFileSync("app/game/HuntCanvas.tsx","utf8");
   assert.match(hunter,/energyRatio:game\.player\.maxEnergy>0/);
   assert.match(hunter,/cloaked:game\.player\.cloaked/);
-  const panel=fs.readFileSync("app/game/ShipBoardingV1.tsx","utf8");
-  assert.match(panel,/nativeExit\.hunterEnergyPercent/);
-  assert.match(panel,/nativeExit\.hunterCloaked/);
+  const {r,make,plan:prepare}=await boardingNativeRuntimeV14();
+  const state=make(),player=state.player;
+  Object.assign(player,{health:player.maxHealth*.27,stamina:player.maxStamina*.46,
+    energy:player.maxEnergy*.09,cloaked:true});
+  const before=JSON.stringify(player);
+  assert.equal(r.beginBoardingDecisionV13(state,"abandoned"),true);
+  assert.equal(r.beginBoardingReturnV13(state,{id:1,decision:"withdraw",initial:prepare(state)}),true);
+  assert.equal(state.player,player);assert.equal(JSON.stringify(player),before);
+  assert.ok(Math.abs(state.boardingReturnV13.escape.energyPercent-9)<1e-8);
+  assert.equal(state.boardingReturnV13.escape.cloaked,true);
+  const checkpoint=r.captureCheckpoint(state,"resume");
+  assert.equal(checkpoint.player.health,player.health);
+  assert.equal(checkpoint.player.stamina,player.stamina);
+  assert.equal(checkpoint.player.energy,player.energy);
+  assert.equal(checkpoint.player.cloaked,true);
 });
 
 test("fake energy ratios and nonboolean cloak state are rejected at the scene boundary",()=>{

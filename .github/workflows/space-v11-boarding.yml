@@ -68,6 +68,7 @@ jobs:
             /public/game/assets/v28/sprite-review/manifest.json
             /content/the-pit/les-masques-brises/art-index.v1.json
             /content/the-pit/les-masques-brises/extension.v1.json
+            /content/the-pit/les-masques-brises/poses.v209.json
             /.openai/hosting.json
             /build/
       - name: Node 22 and npm cache

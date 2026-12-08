@@ -14,6 +14,7 @@ const categories: Record<BiomaskProvenanceV24,string> = {
   "preserved-original":"Créations de clan avec silhouette V3 partagée",
   "concept-original":"Concepts originaux V133",
   "clan-original":"Créations originales du clan",
+  "source-edition":"Éditions issues du registre de sources · fidélité à vérifier",
 };
 
 export default function BiomaskProductionBoardV24() {
@@ -57,16 +58,17 @@ export default function BiomaskProductionBoardV24() {
     {open && <>
       <p className={styles.warning}>
         Inventaire des masques actuellement sélectionnables, pas un chiffre de masques
-        « manquants » réconcilié avec tous les DLC. L'image prévisualisée peut être
+        « manquants » réconcilié avec tous les DLC. L’image prévisualisée peut être
         une source, une approximation ou un asset partagé ; aucun lien public
         ne prouve un fichier présent, une silhouette officielle ou une animation
-        certifiée. Le script d'audit V24 inspecte les fichiers de la branche.
+        certifiée. Le script d’audit V24 inspecte les fichiers de la branche.
       </p>
       <div className={styles.counts} data-biomask-counts-v24>
         <span>{count.referenceGuided} références guidées</span>
         <span>{count.preservedOriginal} originaux V3 conservés</span>
         <span>{count.conceptOriginal} concepts V133</span>
         <span>{count.clanOriginal} création originale supplémentaire</span>
+        <span>{count.sourceEditions} éditions de sources, non certifiées 1:1</span>
         <span>{count.hunterPresets} presets de personnages reliés</span>
         <span>{count.masksUsedByMultiplePresets} masques utilisés par plusieurs presets (à revoir)</span>
         <span>{count.sourceFidelityCertified} biomasks certifiés 1:1 par cet audit</span>
@@ -95,8 +97,8 @@ export default function BiomaskProductionBoardV24() {
         data-biomask-verify-paths-v24 onClick={()=>void verifyDisplayed()}>
         {checking?"Vérification des fichiers visibles…":"Vérifier les fichiers des filtres"}
       </button>
-      <p>Les résultats « accessible » ne vérifient que le chemin HTTP et le type d'image.
-        Seul l'audit hors navigateur vérifie la transparence, l'empreinte et la taille réelle.</p>
+      <p>Les résultats « accessible » ne vérifient que le chemin HTTP et le type d’image.
+        Seul l’audit hors navigateur vérifie la transparence, l’empreinte et la taille réelle.</p>
 
       <details className={styles.statDetails} data-dev-phg-mask-source-v241>
         <summary>Sources PHG à réconcilier · {PHG_MASK_SOURCE_COUNTS_V241.geometry} formes,
@@ -123,7 +125,7 @@ export default function BiomaskProductionBoardV24() {
             <p>{entry.sourceEvidence}</p>
             <p>{entry.nextAction}</p>
             {entry.conceptStudyMaskId && <p>Étude originale liée : {entry.conceptStudyMaskId}.
-              Ce n'est pas un modèle officiel PHG certifié.</p>}
+              Ce n’est pas un modèle officiel PHG certifié.</p>}
             {entry.nativeMaskId && <p>Masque du jeu concerné : {entry.nativeMaskId}.</p>}
             <a href={entry.sourceUrl} target="_blank" rel="noopener noreferrer">
               Voir la source PHG
@@ -138,13 +140,17 @@ export default function BiomaskProductionBoardV24() {
           <strong>{mask.label}</strong>
           <small>{mask.id} · {categories[mask.provenance]}</small>
           <p>Source : {mask.sourceWork}</p>
+          {mask.sourceEdition && <p>Édition : {mask.sourceEdition.label} ({mask.sourceEdition.edition}).</p>}
+          {mask.sourceUrl && <a href={mask.sourceUrl} target="_blank" rel="noopener noreferrer">
+            Voir la source de l’édition
+          </a>}
           {!!mask.usedByPresetIds.length && <p>
             Utilisations en fiches de chasseurs : {mask.usedByPresetIds.join(", ")}.
             {mask.multiplePresetUsers?" Masque partagé par plusieurs profils : identité visuelle à vérifier, pas une faute canonique démontrée.":""}
           </p>}
           {mask.originalSharedShapeId && <p>
             Forme visuelle actuelle héritée de {mask.originalSharedShapeId} :
-            ce n'est pas encore une nouvelle coque indépendante.
+            ce n’est pas encore une nouvelle coque indépendante.
           </p>}
           <p>Fidélité 1:1, pièce distincte et animation : non certifiées par cet inventaire.</p>
           <details>

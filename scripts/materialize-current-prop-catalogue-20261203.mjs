@@ -10,12 +10,37 @@ import {fileURLToPath,pathToFileURL} from 'node:url';
 const ROOT=fileURLToPath(new URL('../',import.meta.url));
 const OUTPUT='outputs/qa-asset-raccords-20261120';
 const DECLARATION='scripts/runtime-v113-inputs.json';
+const NATIVE_DECLARATION='docs/v113-runtime-public-inputs.json';
 const PNG_REGISTRY='docs/qa/biome-decor-source-png-inputs-20261203.json';
 const PNG_REGISTRY_BLOB='f5a0a88e41742a6807abb2b2b0957bd92c945e01';
 const local=file=>typeof file==='string'&&/^[A-Za-z0-9._/-]+$/.test(file)&&!path.isAbsolute(file)&&file.split('/').every(part=>part&&part!=='.'&&part!=='..');
 const sha=raw=>createHash('sha256').update(raw).digest('hex');
 const blob=raw=>createHash('sha1').update('blob '+raw.length+'\0').update(raw).digest('hex');
 const git=(root,args)=>execFileSync('git',args,{cwd:root,encoding:'utf8',maxBuffer:64*1024*1024,stdio:['ignore','pipe','pipe']}).trim();
+/** The official snapshot verifies these original bytes, so a sparse checkout
+ * must mount their complete declared set before invoking that snapshot. */
+export function nativeRuntimePins20261208(native,tree){
+ assert(native?.schemaVersion===1&&native.release==='V113');
+ for(const key of ['runtimeAssets','originalRuntimeInputs','assets','provenance'])assert(Array.isArray(native[key]),key);
+ const runtime=new Set(native.runtimeAssets);assert.equal(runtime.size,native.runtimeAssets.length,'Duplicate native runtime path');
+ const originals=new Map();
+ for(const row of native.originalRuntimeInputs){
+  assert(local(row.path)&&row.path.startsWith('public/')&&runtime.has(row.path),'Unexpected original native input');
+  assert(!originals.has(row.path),'Duplicate original native pin');originals.set(row.path,row);
+ }
+ assert.equal(originals.size,runtime.size,'Every original native runtime path needs its exact pin');
+ const pins=new Map(originals);
+ for(const [kind,rows]of [['asset',native.assets],['provenance',native.provenance]])for(const row of rows){
+  assert(local(row.path)&&(kind==='asset'?row.path.startsWith('public/'):
+   row.path.startsWith('art-source/v113/')||row.path.startsWith('docs/suivi-production/v113')),'Unsafe native provenance path');
+  assert(!pins.has(row.path),'Duplicate native source path');pins.set(row.path,row);
+ }
+ for(const [file,row]of pins){
+  assert(Number.isSafeInteger(row.bytes)&&row.bytes>0&&/^[a-f0-9]{64}$/.test(row.sha256),'Invalid native byte pin: '+file);
+  const entry=tree.get(file);assert(entry&&entry.type==='blob'&&['100644','100755'].includes(entry.mode),'Missing regular native Git leaf: '+file);
+ }
+ return pins;
+}
 export function currentCatalogueTree20261203(root=ROOT){
  const commit=git(root,['rev-parse','HEAD']);
  const rows=git(root,['ls-tree','-r','-z','--full-tree',commit]).split('\0').filter(Boolean).map(line=>{
@@ -82,6 +107,9 @@ export async function materializeCurrentCatalogue20261203(root=ROOT){
  for(const key of ['SOURCE_COMMIT','ASSET_RACCORDS_SOURCE_COMMIT','ENVIRONMENT_PROP_RACCORD_SOURCE_COMMIT'])if(process.env[key])assert.equal(process.env[key],sourceCommit,'Source pin differs: '+key);
  assert.equal(git(root,['config','--bool','--default','false','--get','core.sparseCheckoutCone']),'false','Non-cone sparse checkout required');
  const tree=currentCatalogueTree20261203(root),{api,sourceFiles}=await loadCurrentCatalogue20261203(root);
+ const nativeDeclarationBefore=await fingerprint(root,NATIVE_DECLARATION,tree);
+ const nativeDeclaration=JSON.parse(await fs.readFile(path.join(root,NATIVE_DECLARATION),'utf8'));
+ const nativePins=nativeRuntimePins20261208(nativeDeclaration,tree);
  const sourceBefore=await Promise.all(sourceFiles.map(file=>fingerprint(root,file,tree)));
  const inspected=inspectCurrentCatalogue20261203({specs:api.ENVIRONMENT_PROP_SPECS,availableRuntimeIds:api.ENVIRONMENT_PROP_AVAILABLE_RUNTIME_IDS,tree});
  execFileSync('git',['sparse-checkout','add','--stdin'],{cwd:root,input:'/'+PNG_REGISTRY+'\n',stdio:['pipe','inherit','inherit']});
@@ -106,12 +134,14 @@ export async function materializeCurrentCatalogue20261203(root=ROOT){
   ...Object.values(api.HOMEWORLD_REGIONS_V68).map(row=>row.panorama),...Object.values(api.REGION_FAUNA_ART_V68).map(row=>row.src)];
  for(const id of ['city-hunter','jungle-hunter'])for(const part of ['base','lid'])nativeUrls.push(api.gauntletRigSpriteV139(id,part));
  const nativePaths=nativeUrls.map(url=>{assert(typeof url==='string'&&url.startsWith('/game/'));const file='public'+url;assert(local(file));return file;});
- const files=[...new Set([...currentInputPaths,...nativePaths])].sort();
+ const files=[...new Set([...currentInputPaths,...nativePaths,...nativePins.keys()])].sort();
  for(const file of files){const entry=tree.get(file);assert(entry&&entry.type==='blob'&&['100644','100755'].includes(entry.mode),'Missing native HEAD input: '+file);}
  execFileSync('git',['sparse-checkout','add','--stdin'],{cwd:root,input:files.map(file=>'/'+file).join('\n')+'\n',stdio:['pipe','inherit','inherit']});
  const entries=[];for(const file of files){
   const row=await fingerprint(root,file,tree),pin=originalPins.get(file);
   if(pin){assert.equal(row.gitBlob,pin.gitBlob,'Original batch HEAD pin changed: '+file);assert.equal(row.mode,pin.mode);assert.equal(row.bytes,pin.bytes);if(pin.sha256Declared)assert.equal(row.sha256,pin.sha256Declared,'Original PNG metadata differs: '+file);}
+  const nativePin=nativePins.get(file);
+  if(nativePin){assert.equal(row.bytes,nativePin.bytes,'Original V113 native size changed: '+file);assert.equal(row.sha256,nativePin.sha256,'Original V113 native bytes changed: '+file);}
   entries.push(row);
  }
  const actual=new Map(entries.map(row=>[row.path,row])),specs=new Map(api.ENVIRONMENT_PROP_SPECS.map(row=>[row.id,row]));
@@ -128,6 +158,7 @@ export async function materializeCurrentCatalogue20261203(root=ROOT){
  assert.deepEqual(sourceAfter,sourceBefore,'Projection sources changed during materialization');
  assert.deepEqual(await fingerprint(root,DECLARATION,tree),declarationBefore,'Snapshot declaration changed during materialization');
  assert.deepEqual(await fingerprint(root,PNG_REGISTRY,tree),pngRegistryBefore,'PNG registry changed during materialization');
+ assert.deepEqual(await fingerprint(root,NATIVE_DECLARATION,tree),nativeDeclarationBefore,'Original V113 native declaration changed during materialization');
  assert.equal(git(root,['rev-parse','HEAD']),sourceCommit);assert.equal(git(root,['rev-parse','HEAD:app']),sourceAppTree);
  const out=path.join(root,OUTPUT);await fs.mkdir(out,{recursive:true});
  const outStat=await fs.lstat(out);assert(outStat.isDirectory()&&!outStat.isSymbolicLink()&&await fs.realpath(out)===out);
@@ -137,6 +168,7 @@ export async function materializeCurrentCatalogue20261203(root=ROOT){
  const materialization={schemaVersion:1,schema:'yautja.current-v19-materialization.v1',status:'PASS',sourceCommit,sourceAppTree,
   scope:'Exact currently declared master/runtime pairs and unchanged adjacent native scene inputs, materialized before the official snapshot. No new availability, pixel changes, substitutes, historical pin changes or artistic approval.',
   files:entries.length,bytes:entries.reduce((sum,row)=>sum+row.bytes,0),substituteAssets:false,immutablePublicPinsVerified:0,humanArtReview:false,canonCertified:false,
+  v113NativePinsVerified:nativePins.size,v113NativeDeclaration:nativeDeclarationBefore,
   declaredPairs:inspected.declaredAvailable,declaredPairFiles:inspected.admittedPaths.length,currentCatalogueInputs:currentInputPaths.length,originalPngFiles:258,batchManifest:actual.get(batch.path),pngRegistry:pngRegistryBefore,declaration:declarationBefore,sourceBefore,sourceAfter,entries};
  for(const [name,value]of [['catalogue-presence.json',presence],['materialization-catalogue.json',materialization],['current-catalogue-inputs-20261203.json',materialization]])
   await fs.writeFile(path.join(out,name),JSON.stringify(value,null,2)+'\n');

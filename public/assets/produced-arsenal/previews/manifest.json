@@ -2198,6 +2198,60 @@
       "height": 512,
       "nativeSha256": "11b5c00caf3a77445e37ae24f2a069e1fb095ca19a714e562fc9f2510b7017ef",
       "sha256": "17d41ce914f53ef78c0cff2da6a91c851d1f74dfc0f63e7342c6ed14e749c27e"
+    },
+    {
+      "id": "user-observations-bone-crown-weapon-1",
+      "src": "/assets/produced-arsenal/previews/user-observations-bone-crown-weapon-1.webp",
+      "nativeSrc": "/assets/produced-arsenal/user-observations-bone-crown-weapon-1.png",
+      "width": 49,
+      "height": 512,
+      "nativeSha256": "f3c6d5929515b8bdf7033d60381b50e49d21056b1a295dc70338a5c3a63e026a",
+      "sha256": "179f598b3e36a686e38bbe124dda2c824359b7c1e1206b1bd3fb3de52c5ce8f2"
+    },
+    {
+      "id": "user-observations-bone-crown-weapon-2",
+      "src": "/assets/produced-arsenal/previews/user-observations-bone-crown-weapon-2.webp",
+      "nativeSrc": "/assets/produced-arsenal/user-observations-bone-crown-weapon-2.png",
+      "width": 46,
+      "height": 512,
+      "nativeSha256": "7b8c801f8f0cfe8f80b9bb3fc2ed3393e5ad8df31f365a6d01635c3bc5a005e7",
+      "sha256": "d67cebed26aad7ac6e9cf415e0fa2266fe49a82ea3c97eee0b91d8f96f73128f"
+    },
+    {
+      "id": "user-observations-bone-crown-weapon-3",
+      "src": "/assets/produced-arsenal/previews/user-observations-bone-crown-weapon-3.webp",
+      "nativeSrc": "/assets/produced-arsenal/user-observations-bone-crown-weapon-3.png",
+      "width": 152,
+      "height": 154,
+      "nativeSha256": "cb1e5e831c834fe487951dfec39468ed50d37dd2043bf265910c96a66cd3fe7a",
+      "sha256": "d46cee9e467c3789786ac60b38aacc5338df7a7306d1c05ba3d51a109dd9a097"
+    },
+    {
+      "id": "user-observations-bone-crown-weapon-4",
+      "src": "/assets/produced-arsenal/previews/user-observations-bone-crown-weapon-4.webp",
+      "nativeSrc": "/assets/produced-arsenal/user-observations-bone-crown-weapon-4.png",
+      "width": 165,
+      "height": 109,
+      "nativeSha256": "7929a88dc5d3f2fd1fd7a4777f5a03779900108113ecf27fcc9dc288a89162da",
+      "sha256": "f67f9619b66564bd37339a1f2cb00df4e1562b302fa3eda53e148dc583ee2ad7"
+    },
+    {
+      "id": "user-observations-bone-crown-weapon-5",
+      "src": "/assets/produced-arsenal/previews/user-observations-bone-crown-weapon-5.webp",
+      "nativeSrc": "/assets/produced-arsenal/user-observations-bone-crown-weapon-5.png",
+      "width": 60,
+      "height": 199,
+      "nativeSha256": "6c4642540a45e13fcee191e59bf35b74599813602fe59e545f844a93591c01ff",
+      "sha256": "cdece78fa83f840edf69d72cb88e3fa8b516e0b78ca6f738238cda98c4577db5"
+    },
+    {
+      "id": "user-observations-bone-crown-weapon-6",
+      "src": "/assets/produced-arsenal/previews/user-observations-bone-crown-weapon-6.webp",
+      "nativeSrc": "/assets/produced-arsenal/user-observations-bone-crown-weapon-6.png",
+      "width": 88,
+      "height": 119,
+      "nativeSha256": "1042703ce3110b0b61d9715746bc6b3ec953b5f0bd9282b5f2178f9140a262b5",
+      "sha256": "8cd54facf450c3b398c4e9cf318a88b8b7a6f98e42e56281f313a83d27945b9c"
     }
   ]
 }

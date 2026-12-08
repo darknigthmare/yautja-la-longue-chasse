@@ -14,6 +14,7 @@ const built=await build({stdin:{
       'export * as options from "./app/game/hunterLookOptions.ts";',
       'export * as references from "./app/game/biomaskCatalogueV62.ts";',
       'export * as concepts from "./app/game/conceptBiomasksV133.ts";',
+      'export * as editions from "./app/game/biomaskEditions.ts";',
       'export * as roster from "./app/game/hunterLore.ts";',
       'export * as phg from "./app/game/systems/biomaskSourceReconciliationV241.ts";',
     ].join("\n"),resolveDir:root,loader:"ts"},
@@ -24,17 +25,36 @@ const api=await import("data:text/javascript;base64,"+
 const registry=api.production.CURRENT_BIOMASK_PRODUCTION_V24;
 const totals=api.production.BIOMASK_PRODUCTION_COUNTS_V24;
 
-test("V24 tracks all and only genuinely selectable mask IDs, without claiming missing 46 were reconciled",()=>{
+test("V24 tracks the exact union of 33 historical masks and 442 source editions without certifying their art",()=>{
   const selected=api.options.MASK_OPTIONS.filter(option=>option.id!==null);
-  assert.equal(selected.length,33);
+  const historicalIds=[
+    ...api.references.REFERENCE_BIOMASKS_V62.map(mask=>mask.id),
+    ...api.references.PRESERVED_BIOMASKS_V62.map(mask=>mask.id),
+    ...api.concepts.Y_A_U_T_J_A_CONCEPT_MASKS_V133.map(mask=>mask.id),
+    "elder",
+  ];
+  const editionIds=api.editions.EQUIPPABLE_BIOMASK_EDITIONS.map(edition=>edition.key);
+  assert.equal(historicalIds.length,33);
+  assert.equal(editionIds.length,442);
+  const expectedIds=new Set([...historicalIds,...editionIds]);
+  assert.equal(expectedIds.size,475,"source editions have distinct keys from the historical masks");
+  assert.equal(selected.length,475);
+  assert.deepEqual(new Set(selected.map(option=>option.id)),expectedIds);
   assert.equal(registry.length,selected.length);
-  assert.equal(totals.registered,33);
+  assert.equal(totals.registered,475);
   assert.equal(new Set(registry.map(item=>item.id)).size,registry.length);
   assert.deepEqual(new Set(registry.map(item=>item.id)),new Set(selected.map(item=>item.id)));
   assert.equal(totals.referenceGuided,api.references.REFERENCE_BIOMASKS_V62.length);
   assert.equal(totals.preservedOriginal,api.references.PRESERVED_BIOMASKS_V62.length);
   assert.equal(totals.conceptOriginal,api.concepts.Y_A_U_T_J_A_CONCEPT_MASKS_V133.length);
   assert.equal(totals.clanOriginal,1);
+  assert.deepEqual(registry.filter(mask=>mask.provenance==="clan-original").map(mask=>mask.id),["elder"]);
+  assert.equal(totals.sourceEditions,442);
+  assert.deepEqual(new Set(registry.filter(mask=>mask.provenance==="source-edition").map(mask=>mask.id)),
+    new Set(editionIds));
+  assert.equal(totals.sourceFidelityCertified,0);
+  assert.equal(totals.actualFileVerifiedInStaticCatalogue,0);
+  assert.equal(totals.distinctShapesCertified,0);
   assert.equal(totals.hunterPresets,api.roster.HUNTER_PRESETS.length);
   assert.equal(registry.reduce((total,mask)=>total+mask.usedByPresetIds.length,0),
     api.roster.HUNTER_PRESETS.filter(p=>p.biomaskId!==null).length,
@@ -42,6 +62,28 @@ test("V24 tracks all and only genuinely selectable mask IDs, without claiming mi
   assert.equal(totals.masksUsedByMultiplePresets,registry.filter(x=>x.multiplePresetUsers).length);
   assert.ok(registry.every(item=>item.actualFileVerified===false&&item.sourceFidelityCertified===false&&
     item.ownershipGranted===false&&item.distinctShapeCertified===false));
+});
+
+test("V24 preserves every source edition's exact work, edition and source instead of labelling it Elder original",()=>{
+  for(const edition of api.editions.EQUIPPABLE_BIOMASK_EDITIONS){
+    const mask=api.production.biomaskProductionByIdV24(edition.key);
+    assert.ok(mask,edition.key);
+    assert.equal(mask.provenance,"source-edition",edition.key);
+    assert.equal(mask.sourceWork,edition.work);
+    assert.equal(mask.sourceUrl,edition.source);
+    assert.deepEqual(mask.sourceEdition,{id:edition.id,edition:edition.edition,label:edition.editionLabel});
+    assert.equal(mask.rigPath,edition.face);
+    assert.equal(mask.evidence,"registered-path-unverified");
+    assert.equal(mask.sourceFidelityCertified,false);
+    assert.equal(mask.actualFileVerified,false);
+    assert.equal(mask.distinctShapeCertified,false);
+    assert.equal(mask.ownershipGranted,false);
+  }
+  assert.equal(api.production.biomaskProductionQueryV24({provenance:"source-edition"}).length,442);
+  for(const mask of registry.filter(mask=>mask.provenance!=="source-edition")){
+    assert.equal(mask.sourceEdition,null);
+    assert.equal(mask.sourceUrl,null);
+  }
 });
 
 test("V24 makes inherited V3 shells and conceptual masks explicit without minting film equipment",()=>{
@@ -85,6 +127,11 @@ test("V24 file auditor checks real PNG/WebP bytes, alpha, hashes, missing status
     assert.ok(report.uniquePaths>=totals.registered);
     assert.equal(report.disclaimer.includes("never verified 1:1"),true);
     for(const entry of report.masks){
+      const source=api.production.biomaskProductionByIdV24(entry.id);
+      assert.equal(entry.provenance,source.provenance);
+      assert.equal(entry.sourceWork,source.sourceWork);
+      assert.equal(entry.sourceUrl,source.sourceUrl);
+      assert.deepEqual(entry.sourceEdition,source.sourceEdition);
       assert.ok(["missing","present-alpha","present-no-alpha"].includes(entry.thumbnail.status),entry.id);
       assert.ok(["missing","present-alpha","present-no-alpha"].includes(entry.rig.status),entry.id);
       assert.equal(entry.sourceFidelityCertified,false);
@@ -102,6 +149,10 @@ test("V24 is connected to Dev inventory with filters and never creates an acquis
   assert.match(page,/BiomaskProductionBoardV24/);
   assert.match(board,/data-dev-biomask-production-v24/);
   assert.match(board,/data-biomask-provenance-v24/);
+  assert.match(board,/"source-edition":"Éditions issues du registre de sources/);
+  assert.match(board,/count\.sourceEditions/);
+  assert.match(board,/mask\.sourceEdition\.label/);
+  assert.match(board,/href=\{mask\.sourceUrl\}/);
   assert.match(board,/data-biomask-verify-paths-v24/);
   assert.match(board,/method:"HEAD"/);
   assert.match(board,/contentType\.startsWith\("image\/"/);
