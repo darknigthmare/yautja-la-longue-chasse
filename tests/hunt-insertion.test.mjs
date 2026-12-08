@@ -607,3 +607,27 @@ test('native extraction interaction refuses remote members, then starts their bo
   assert.deepEqual(plain(completed[0].insertionOutcome.leftBehind), []);
   assert.deepEqual([...restoredPhases].sort(), ['boarding', 'departure']);
 });
+
+
+test('V22 earned companion mastery is a bounded real strike and cadence modifier, never a global boost',()=>{
+  const ordinary=escortEncounter(), trained=escortEncounter(), foreign=escortEncounter(), overLimit=escortEncounter();
+  for(const sample of [ordinary,trained,foreign,overLimit]){
+    r.updateRegularEnemy(sample.f.state,sample.enemy,sample.f.mission,1/60);
+    assert.equal(sample.f.state.aiBrains[sample.enemy.id].mode,'engage');
+  }
+  r.updateHuntInsertionCompanions(ordinary.f.state,ordinary.f.mission,1/60);
+  r.updateHuntInsertionCompanions(trained.f.state,trained.f.mission,1/60,new Set(['karhek']),
+    {karhek:{damageBonus:4,attackCooldownMultiplier:.94}});
+  r.updateHuntInsertionCompanions(foreign.f.state,foreign.f.mission,1/60,undefined,
+    {'pred-jungle-pre1987':{damageBonus:4,attackCooldownMultiplier:.94}});
+  r.updateHuntInsertionCompanions(overLimit.f.state,overLimit.f.mission,1/60,undefined,
+    {karhek:{damageBonus:999,attackCooldownMultiplier:0}});
+  assert.equal(ordinary.enemy.health,91,'baseline escort hit');
+  assert.equal(trained.enemy.health,85,'existing pledged +2 stacks with earned bounded +4');
+  assert.equal(foreign.enemy.health,91,'a film hunter absent from this mission grants no bonus');
+  assert.equal(overLimit.enemy.health,87,'a malformed injected modifier cannot exceed +4');
+  close(trained.member.attackCooldown,ordinary.member.attackCooldown*.94);
+  close(overLimit.member.attackCooldown,ordinary.member.attackCooldown*.94);
+  assert.equal(trained.f.state.insertion.companions.length,2,'mastery never spawns another actor');
+  assert.equal(ordinary.f.state.insertion.companions.length,2);
+});
