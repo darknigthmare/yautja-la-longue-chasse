@@ -81,8 +81,8 @@ test("V6 downed ally cannot auto-board: player must carry or explicitly leave th
   // the roster settlement will be conservative and must not mint a healed ally.
   const medical=m.boardingCrewOutcomeV6(downed,state.crewV6,true);
   assert.equal(medical.members[0].health,0);
-  assert.equal(m.validBoardingCrewOutcomeV6(downed,medical,true),false,
-    "a casualty at 0 HP requires field stabilization before native roster extraction");
+  assert.equal(m.validBoardingCrewOutcomeV6(downed,medical,true),true,
+    "a physically carried unconscious hunter remains a medical evacuation, not a fictional recovery");
 });
 test("V6 abandonment is explicit and marks only real unembarked members missing",()=>{
   let state=start();
