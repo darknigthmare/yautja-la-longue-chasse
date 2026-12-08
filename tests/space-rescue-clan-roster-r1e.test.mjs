@@ -103,6 +103,14 @@ test('SYS-02 R1E: authenticated radio receipt survives campaign export/import wi
   let campaign=earnedCrew();
   campaign.profile.honor=250; campaign.profile.rankId='blooded';
   campaign=playShipAcquisitionV161(qa,campaign);
+  // Leave the actual clan hangar before using the owned hull on a route.
+  let berth=campaign.clanShipDocking;
+  for(const type of ['return-to-personal','undock']){
+    const result=docking.actClanShipDocking(berth,{type},{ownerCreatedAt:owner,personalShipId:SHIP});
+    assert.equal(result.accepted,true,result.message);
+    berth=result.state;
+  }
+  campaign={...campaign,clanShipDocking:berth};
   const ship=routes.spacePersonalShipV159(campaign);
   assert.ok(ship.instanceId);
   const context={ownerCreatedAt:owner,ship};
