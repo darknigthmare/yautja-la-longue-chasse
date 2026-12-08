@@ -539,8 +539,7 @@ function companionProfiles(save: SaveGame): AcquisitionProgressionProfileV1[] {
       const canChooseWardrobeV21 = isOriginalYautjaWardrobeEligibleV21(def.id);
       const outfitV21 = canChooseWardrobeV21 && agreementRecorded
         ? companionWardrobeForV21(residence.state, def.id) : null;
-      const masteryEligible = agreementRecorded && isCompanionMasteryEligibleV22(def.id);
-      const fieldMastery = masteryEligible
+      const fieldMastery = agreementRecorded && isCompanionMasteryEligibleV22(def.id)
         ? companionMasterySnapshotV22(def.id, companionMasteryRecordForV22(residence.state, def.id))
         : null;
       const tier = young ? (young.rarity === "légendaire" ? 5 : young.rarity === "élite" ? 4 : 3)
