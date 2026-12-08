@@ -430,9 +430,14 @@ test("armed reactor can be manually disarmed ONLY at its console with uninterrup
   assert.equal(state.sabotageArmed,false);
   assert.ok(startedAt>state.secondsLeft || state.secondsLeft===0);
   assert.equal(state.secondsTotal,0);
-  assert.deepEqual(state.breaches,[]);
+  assert.equal(state.breaches.length,1,"damaged piping must survive the shutdown");
+  assert.equal(state.breaches[0].kind,"fire");
   assert.equal(state.oxygenPercent,100,"stopping a reactor does not fabricate new oxygen");
-  assert.equal(state.hazards.some(x=>x.id==="reactor-seal"),false);
+  const damaged=state;
+  for(let i=0;i<5;i++)
+    state=m.stepBoardingEscapeV2(state,{forward:true,sprint:true},.1);
+  assert.ok(state.oxygenPercent < damaged.oxygenPercent,
+    "already burning compartments must remain dangerous without an explosion");
   for (let i=0;i<1300&&state.status==="running";i++)
     state=m.stepBoardingEscapeV2(state,{forward:true,sprint:true,interact:true,repel:true},.1);
   assert.equal(state.status,"docked");
