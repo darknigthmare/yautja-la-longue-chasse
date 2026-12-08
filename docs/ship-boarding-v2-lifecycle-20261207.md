@@ -622,3 +622,88 @@ le pathfinding des ascenseurs et étages du `HuntCanvas`. Les
 persistante et les sous-ponts ne sont pas encore des scènes
 complètes en continuité. Des plateformes et échelles existent,
 pas une flotte d'intérieurs 1:1 validée artistiquement.
+
+## V8 — escorte Yautja en coordonnées 2D (lot codé, qualification encore ouverte)
+
+Les deux acolytes recrutés et **effectivement observés** pendant
+l'abordage aller ne reviennent plus seulement comme marqueurs X.
+`prepareBoardingCrewV6` reconstruit dans la coque miroir un
+`physicalBodyV8` pour chaque véritable acteur, depuis son centre
+`boardingCrewWitnessV6.members[].x/y`. Les dimensions du corps
+proviennent du gabarit `EXPEDITION_MEMBER_SIZE` réel du projet,
+jamais de chiffres propres à un PNJ inventé.
+
+Le moteur `shipBoardingCrewPhysicsV8.ts` utilise le **même
+`stepBoardingReturnMotionV7` que le chasseur** : balayage de collision
+avec les vraies plateformes solides et unidirectionnelles, gravité,
+sauts balistiques depuis le sol et escalade par une échelle ou
+chaîne effectivement présente dans le plan de départ.
+
+**Ordres et secourisme** :
+- Un compagnon `follow` se déplace à sa vitesse bornée, diminuée
+  par ses blessures; `hold` conserve sa position, sous réserve de
+  la gravité et des dangers du pont. La commande de rappel repasse
+  explicitement les membres actifs en `follow`.
+- Quand le compagnon et le chasseur ne sont pas au même étage,
+  l'acolyte recherche un *point de passage existant* parmi les
+  échelles traversant leur intervalle vertical. Il doit rejoindre
+  cette échelle, grimper physiquement et retrouver le plancher.
+  Un obstacle bas déclenche une tentative de saut avec le vrai
+  solveur. Un chemin impossible ne donne jamais une téléportation
+  de secours : le chasseur doit ouvrir une voie ou laisser le
+  compagnon au risque de subir les conséquences.
+- Le contact pour porter un membre à 0 PV exige la proximité
+  **horizontale et verticale**; une victime allongée sur une
+  passerelle n'est pas récupérable depuis le couloir dessous.
+  Après le portage, son corps suit le corps réel du chasseur,
+  conserve 0 PV et réduit la vitesse de celui-ci.
+- Le retour au sas ne crédite comme embarqué qu'un acolyte à
+  portée, au **bon plancher**. Un camarade sur le pont supérieur
+  n'est pas « extrait » par proximité de X. L'abandon exige une
+  confirmation explicite, enregistrée avant la fermeture du menu.
+- Les dégâts environnementaux dépendent du **rectangle réel X/Y**
+  et du cycle de la machine d'origine (plasma, vapeur, etc.).
+  `damageRemainderV8` conserve les fractions de dégâts entre
+  deux pas et entre deux reprises. Les brèches atmosphériques
+  persistantes gardent leur effet indépendamment de l'arrêt du
+  réacteur.
+
+**Images et scène** : les rigs Yautja modulaires utilisés
+pendant la chasse sont rendus à leur altitude réelle. Les
+plateformes, passerelles, échelles et volumes dangereux sont
+dessinés à partir des objets de `returnWorldV7` plutôt qu'un
+décor qui aurait l'air praticable sans collision. C'est
+un rendu technique; les gestes de portage, de montée, les
+variantes artistiques de chaque clan et les intérieurs de
+vaisseaux 1:1 demandent encore une production dédiée.
+
+**Reprises** : chaque membre V8 porte un objet `physicalBodyV8`
+facultatif et un `damageRemainderV8` facultatif; le validateur
+V4 refuse une position sous la coque, un gabarit modifié,
+un faux acteur, un compteur de dégâts hors limite et des
+coordonnées X incompatibles. `GameClient` empêche le
+retour en arrière d'un membre définitivement embarqué ou
+abandonné, toute guérison non autorisée, la disparition
+du corps physique et les déplacements irréalistes entre
+checkpoints d'une même mission. Les anciens V6/V7
+**sans corps V8** continuent par leur ancienne simulation
+compatible, sans inventer des positions en hauteur.
+
+**Tests écrits** :
+`tests/ship-boarding-crew-physics-v8.test.mjs` (obstacle,
+saut, ascension, bonne hauteur pour porter/embarquer,
+dangers périodiques, position Y et checkpoint),
+`tests/hunt-physical-retreat-v1.test.mjs` (les deux vrais corps
+relevés depuis `HuntCanvas`),
+ainsi que la matrice de non-régression V6/V7.
+Le nouveau fichier est ajouté au workflow CI.
+**Tests GitHub Actions et navigateur à confirmer**.
+
+**Toujours incomplet :** recherche d'itinéraires élaborée
+entre étages multiples, ascenseurs et écoutilles mobiles,
+coopération tactique pendant la retraite (actuellement
+les survivants ennemis restent un contact simplifié),
+PNJ non-Yautja et captifs, continuité exacte des
+animations de combat, scènes d'atterrissage et
+textures/cinématiques 1:1. L'escorte V8 n'est pas
+un moteur de jeu intégralement refondu.
