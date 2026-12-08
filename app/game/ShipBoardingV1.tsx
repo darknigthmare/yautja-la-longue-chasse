@@ -337,7 +337,7 @@ export function ShipBoardingV1(props: ShipBoardingV1Props) {
         <h2 className={styles.title}>{!escaped ? "Perte de la liaison du chasseur" :
           result.outcome === "withdrawn" ? "Retraite effectuée — aucune prise" :
           destroyed ? "Sas verrouillé. Propulsion d'évasion." :
-          result.shipFate === "prize" ? "La prise est remise au clan" : "Le chasseur quitte le bâtiment"}</h2>
+          result.shipFate === "prize" ? "Prise revendiquée — inspection et remorquage à confirmer" : "Le chasseur quitte le bâtiment"}</h2>
         <div className={styles.cinematicSpace} data-destroyed={destroyed}>
           <div className={styles.cinematicEnemyHull} role="img" aria-label={"Coque du " + briefing.shipLabel} />
           {escaped && <div className={styles.cinematicHunterShip}
