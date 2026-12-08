@@ -196,7 +196,8 @@ export function pendingSpaceTravelContactV1(
   if (ship.docked) return null;
   const state = readState(rawRoutes);
   const trip = state?.trip;
-  if (!state || !trip || pendingSpaceIncidentV159(state)) return null;
+  // SYS-02 : aucun nouveau contact sorti du tirage d'aller durant un vrai retour.
+  if (!state || !trip || trip.returnV1 || pendingSpaceIncidentV159(state)) return null;
   const contact = drawSpaceTravelContactV1(state.ownerCreatedAt, trip.tripId, trip.routeId);
   return contact && trip.legsDone === contact.atLeg ? contact : null;
 }
@@ -215,8 +216,9 @@ const fill = (text: string, values: Record<string, string | number>) =>
 export function spaceTravelAdvanceBlockedV1(
   rawRoutes: unknown, action: Pick<SpaceRoutesActionV159, "kind">, ship: Pick<SpacePersonalShipV159, "docked">,
 ): string | null {
-  if (action.kind !== "advance") return null;
+  if (action.kind !== "advance" && action.kind !== "begin-return") return null;
   const contact = pendingSpaceTravelContactV1(rawRoutes, ship);
+  // A hostile that has made contact cannot be erased by turning around before defending.
   return contact?.stance === "hostile" ? fill(D.text.blocked, { ship: contact.shipName }) : null;
 }
 
