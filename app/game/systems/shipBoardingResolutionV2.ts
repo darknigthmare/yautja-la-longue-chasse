@@ -509,6 +509,20 @@ export function stepBoardingEscapeV2(
     }
     break;
   }
+  // V7 uses the exact original swept 2D collision solver after the return's
+  // live doors/hostile contact interlocks. Physical walls, platforms and
+  // climbable shafts cannot be crossed by advancing a progress counter.
+  let returnBodyV7 = state.returnBodyV7;
+  if (state.returnWorldV7 && returnBodyV7) {
+    const physical = stepBoardingReturnMotionV7(returnBodyV7, state.returnWorldV7, {
+      desiredProgress: progress, dt, jump: !!input.jump,
+      climbUp: !!input.climbUp, climbDown: !!input.climbDown,
+    });
+    progress = physical.progress;
+    returnBodyV7 = physical.body;
+    if (physical.hitWall && Math.abs(progress - state.progress) < 1)
+      event = "Obstacle du vrai pont : saute ou emprunte l'échelle de l'aller.";
+  }
   let sabotageArmed = state.sabotageArmed;
   let armingSeconds = state.armingSeconds;
   // An armed charge is not cancellable from a menu. Returning in person to
@@ -607,7 +621,9 @@ export function stepBoardingEscapeV2(
   let nativeDamageRemainderV5 = state.nativeDamageRemainderV5 ?? 0;
   let nativeElapsedV5 = state.nativeElapsedV5 ?? 0;
   if (state.nativeHazardsV5 !== undefined) {
-    for (const native of state.nativeHazardsV5) {
+    // When the full 2D source is present, its height-aware rectangles take
+    // over: floor-only projections must not damage the hunter twice.
+    for (const native of state.returnWorldV7 ? [] : state.nativeHazardsV5) {
       const cycle = native.cycle;
       const active = !cycle || cycle.activeSeconds > 0 &&
         ((nativeElapsedV5 + dt * .5 + cycle.phaseSeconds) % cycle.periodSeconds +
@@ -631,6 +647,18 @@ export function stepBoardingEscapeV2(
   }
   const nativeSnapshot = state.nativeHazardsV5 === undefined ? {} :
     { nativeElapsedV5, nativeDamageRemainderV5 };
+  let returnDamageRemainderV7 = state.returnDamageRemainderV7 ?? 0;
+  if (state.returnWorldV7 && state.returnBodyV7 && returnBodyV7) {
+    const received = boardingReturnHazardDamageV7(
+      state.returnWorldV7, state.returnBodyV7, returnBodyV7,
+      (state.nativeElapsedV5 ?? 0), dt, returnDamageRemainderV7,
+    );
+    returnDamageRemainderV7 = received.residual;
+    integrity = Math.max(0, integrity - received.damage);
+    if (received.damage > 0) event = "Danger du pont original : combinaison touchée par une installation réelle.";
+  }
+  const physicalSnapshotV7 = state.returnWorldV7 && returnBodyV7
+    ? { returnBodyV7, returnDamageRemainderV7 } : {};
   // A companion must walk across the same resolved doors, contacts and
   // recorded environmental hazards. Downed crew cannot teleport to the hatch.
   const crewV6 = state.crewV6 === undefined ? undefined : stepBoardingCrewV6(state.crewV6, {
@@ -643,7 +671,8 @@ export function stepBoardingEscapeV2(
     nativeElapsed: nativeElapsedV5,
   });
   const crewSnapshot = crewV6 === undefined ? {} : { crewV6 };
-  if (integrity <= 0) return { ...state, ...nativeSnapshot, ...crewSnapshot, secondsLeft, integrity: 0, progress, cleared, energyPercent, cloaked, contacts,
+  if (integrity <= 0) return { ...state, ...nativeSnapshot, ...crewSnapshot, ...physicalSnapshotV7,
+    secondsLeft, integrity: 0, progress, cleared, energyPercent, cloaked, contacts,
     sealedBreaches, valveSeconds, oxygenPercent, pressureDamageRemainder,
     sabotageArmed, armingSeconds, disarmHoldSecondsV5,
     status: "lost", cuttingSeconds: 0, event: "La protection cède dans les coursives." };
@@ -653,19 +682,27 @@ export function stepBoardingEscapeV2(
     // with 0.2 s remaining is NOT an automatic escape.
     const crewAccountedFor = !crewV6 || crewV6.every(member =>
       member.status === "embarked" || member.status === "left-behind");
-    const hatchSeconds = input.interact && crewAccountedFor
+    // Interlock only when the hunter's REAL body stands at the floor-level
+    // docking hatch. Standing on an upper catwalk is not the airlock.
+    const hatchFootingV7 = !state.returnWorldV7 || !!returnBodyV7 &&
+      returnBodyV7.grounded && Math.abs(returnBodyV7.y + returnBodyV7.height -
+        state.returnWorldV7.floorY) <= 3;
+    const hatchSeconds = input.interact && crewAccountedFor && hatchFootingV7
       ? Math.min(state.hatchRequiredSeconds, state.hatchSeconds + dt) : 0;
     const hatchSealed = hatchSeconds >= state.hatchRequiredSeconds;
-    return { ...state, ...nativeSnapshot, ...crewSnapshot, secondsLeft, integrity, progress: state.distance,
+    return { ...state, ...nativeSnapshot, ...crewSnapshot, ...physicalSnapshotV7,
+      secondsLeft, integrity, progress: state.distance,
       cleared, energyPercent, cloaked, contacts, sabotageArmed, armingSeconds, disarmHoldSecondsV5,
       sealedBreaches, valveSeconds, oxygenPercent, pressureDamageRemainder,
       cuttingSeconds: 0, hatchSeconds, hatchSealed,
       status: "running",
       event: !crewAccountedFor ? "Escouade incomplète au sas : rassemble les chasseurs, porte le blessé ou confirme explicitement un abandon." :
+        !hatchFootingV7 ? "Le sas est au niveau inférieur : descends de la passerelle sur le vrai plan 2D." :
         hatchSealed ? "Sas pressurisé et verrouillé. Amarres larguées : propulse-toi hors du périmètre d'explosion." :
           "Sas de retour atteint. Maintiens E / A pour fermer la trappe et sécuriser l'embarquement." };
   }
-  return { ...state, ...nativeSnapshot, ...crewSnapshot, secondsLeft, integrity, progress, cuttingSeconds, cleared, energyPercent, cloaked,
+  return { ...state, ...nativeSnapshot, ...crewSnapshot, ...physicalSnapshotV7,
+    secondsLeft, integrity, progress, cuttingSeconds, cleared, energyPercent, cloaked,
     contacts, sabotageArmed, armingSeconds, disarmHoldSecondsV5, sealedBreaches, valveSeconds,
     oxygenPercent, pressureDamageRemainder, event };
 }
