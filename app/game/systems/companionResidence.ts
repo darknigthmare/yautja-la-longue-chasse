@@ -508,7 +508,10 @@ export function inspectCompanionResidence(raw: unknown, ownerCreatedAt: string):
     for (const entry of raw.bracersV24) {
       const record = normalizeAcolyteBracerV24(entry);
       if (!record || bracersV24.some(old=>old.memberId===record.memberId) ||
-          !members.some(member=>member.id===record.memberId)) return invalid;
+          !members.some(member=>member.id===record.memberId) ||
+          (companionResidenceDefinition(record.memberId)?.source === 'pilot' &&
+           !contacts.some(contact=>contact.id===record.memberId && contact.stage==='recruited')))
+        return invalid;
       bracersV24.push(record);
     }
   }
