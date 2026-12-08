@@ -108,7 +108,10 @@ function validEscape(raw: unknown, decision: ShipBoardingResumeV4["decision"], a
     "hatchRequiredSeconds", "hatchSealed", "shipSeparation",
     "requiredSeparation", "playerHullPercent", "event",
   ];
-  const optionalV5 = ["disarmHoldSecondsV5", "reactorDisarmedV5"].filter(key => key in raw);
+  const optionalV5 = [
+    "disarmHoldSecondsV5", "reactorDisarmedV5",
+    "nativeHazardsV5", "nativeElapsedV5", "nativeDamageRemainderV5",
+  ].filter(key => key in raw);
   if (!exact(raw, [...keys, ...optionalV5]) || raw.status !== "running" || raw.approach !== approach ||
       !include(["return", "sabotage"], raw.mission) ||
       raw.mission !== (decision === "sabotage" ? "sabotage" : "return") ||
@@ -154,6 +157,31 @@ function validEscape(raw: unknown, decision: ShipBoardingResumeV4["decision"], a
     cursor = deck.to;
   }
   if (cursor !== raw.distance || route[route.length - 1].kind !== "airlock") return false;
+  const hasNative = raw.nativeHazardsV5 !== undefined;
+  if (hasNative !== (raw.nativeElapsedV5 !== undefined) ||
+      hasNative !== (raw.nativeDamageRemainderV5 !== undefined)) return false;
+  if (hasNative) {
+    if (!finite(raw.nativeElapsedV5, 0, 100_000) ||
+        !finite(raw.nativeDamageRemainderV5, 0, 1) ||
+        !Array.isArray(raw.nativeHazardsV5) || raw.nativeHazardsV5.length > 100) return false;
+    const nativeIds = new Set<string>();
+    for (const native of raw.nativeHazardsV5) {
+      if (!isObj(native) || !exact(native,
+          ["id", "kind", "from", "to", "damagePerSecond", "cycle"]) ||
+          !boundedText(native.id, 160) || nativeIds.has(native.id) ||
+          !boundedText(native.kind, 90) ||
+          !finite(native.from, 0, raw.distance) ||
+          !finite(native.to, native.from + .001, raw.distance) ||
+          !finite(native.damagePerSecond, 0, 100)) return false;
+      const cycle = native.cycle;
+      if (cycle !== null && (!isObj(cycle) ||
+          !exact(cycle, ["periodSeconds", "activeSeconds", "phaseSeconds"]) ||
+          !finite(cycle.periodSeconds, .001, 100_000) ||
+          !finite(cycle.activeSeconds, 0, cycle.periodSeconds) ||
+          !finite(cycle.phaseSeconds, -100_000, 100_000))) return false;
+      nativeIds.add(native.id);
+    }
+  }
   const hazards = raw.hazards;
   if (!Array.isArray(hazards) || hazards.length > 35) return false;
   const hazardIds = new Set<string>();
