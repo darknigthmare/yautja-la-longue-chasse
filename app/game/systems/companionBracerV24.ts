@@ -151,15 +151,19 @@ export function acolyteBracerRepairQuoteV25(inventory:PlayerInventory|undefined,
 export function acolyteBracerAppearanceV24(
   appearance:HunterAppearance, record:AcolyteBracerV24|null|undefined,
 ):HunterAppearance {
-  if(!record?.worn || !normalizeAcolyteBracerV24(record))return appearance;
+  if(!record?.worn || !normalizeAcolyteBracerV24(record) ||
+      acolyteBracerConditionV25(record)===0)return appearance;
+  const wornMetal=acolyteBracerConditionV25(record)<=25;
   const plates={...appearance.piecesV146};
   const base=plates.bracer;
   plates.bracer={
     primary:base?.primary??null,
     secondary:base?.secondary??null,
-    accent:record.clanId==="CL7"?"#D6A272":"#A4B5CB",
+    accent:wornMetal
+      ? record.clanId==="CL7"?"#816B57":"#6B7582"
+      : record.clanId==="CL7"?"#D6A272":"#A4B5CB",
     light:base?.light??null,
-    finish:"polished",
+    finish:wornMetal?"matte":"polished",
   };
   return {...appearance,piecesV146:plates};
 }
