@@ -6,6 +6,7 @@ import type { ShipBoardingResumeV4 } from "./systems/shipBoardingResumeV4";
 import type { BoardingEscapeStateV2 } from "./systems/shipBoardingResolutionV2";
 import { resumeMatchesAuthoredRouteV4 } from "./systems/shipBoardingResumeV4";
 import { sameBoardingWorldV7 } from "./systems/shipBoardingReturnPhysicsV7";
+import { matchingAuthoredBoardingCaptivesV10 } from "./systems/shipBoardingCaptivesV10";
 import { createShipBoardingV1 } from "./systems/shipBoardingV1";
 import { spaceTravelBoardingLaunchV1, type SpaceTravelContactV1 } from "./systems/spaceTravelBoardingV1";
 
@@ -42,7 +43,9 @@ export default function SpaceTravelBoardingHandoffV1({ contact, hunter, onComple
   }) : null;
   const restored = resume && authored && resumeMatchesAuthoredRouteV4(resume, authored.briefing.decks) &&
     (!resume.escape.returnWorldV7 ||
-      sameBoardingWorldV7(resume.escape.returnWorldV7, authored.level.world))
+      sameBoardingWorldV7(resume.escape.returnWorldV7, authored.level.world)) &&
+    matchingAuthoredBoardingCaptivesV10(
+      resume.baseResult.boardingCaptivesWitnessV10,authored.captivesV10)
     ? resume : null;
   if (resume && !restored) return <div role="alert" data-boarding-resume-incompatible
     style={{ position: "fixed", inset: 0, zIndex: 2147483000,
