@@ -30,7 +30,7 @@ export default function SpaceRescueHomingPanelR1E({origin,record,crewReady,disab
   const beamX=160+Math.cos(aim)*87;
   const beamY=116-Math.sin(aim)*87;
   const issue=(action:SpaceRoutesActionV159)=>{
-    if(!canAct)return;
+    if(disabled||(!canAct&&!(action.kind==='rescue-homing'&&action.command==='reset')))return;
     const outcome=onAction(action);
     setMessage(outcome.message);
   };
@@ -122,6 +122,11 @@ export default function SpaceRescueHomingPanelR1E({origin,record,crewReady,disab
         Veille des Astres, Suture Noire et Garde du Seuil, disponibles à leurs postes.
         Le journal conserve la balise en attendant ; il ne crée pas un équipage de secours.</p>}
     </>}
+    {r.ordersUsed>0&&r.phase!=='acknowledged'&&
+      <button type="button" className={styles.restart} disabled={disabled}
+        onClick={()=>issue({kind:'rescue-homing',command:'reset'})}>
+        Recommencer le réglage sans effacer le SOS
+      </button>}
     {r.phase==='acknowledged'&&<p role="status">
       <strong>Réponse RADIO confirmée.</strong> Le personnel du clan a reconnu le signal.
       La navette, l'arrimage, l'évacuation et le remorquage restent des opérations distinctes
