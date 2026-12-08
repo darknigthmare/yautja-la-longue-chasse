@@ -277,13 +277,18 @@ export function prepareBoardingReturnV2(
 ): BoardingEscapeStateV2 {
   const planned = prepareBoardingEscapeV2(decks, seed, "delayed", approach, hostileAlerts, vitals,
     survivors, exitPosition, playerHullPercent);
+  const returnHazards = (approach === "assault" || hostileAlerts > 0)
+    ? planned.hazards.filter(hazard =>
+      hazard.kind === "security" || hazard.kind === "bulkhead" || hazard.kind === "sentry") : [];
   return {
     ...planned, mission: "return", method: "none", secondsTotal: 0, secondsLeft: 0,
     sabotageArmed: false, armingAt: 0, armingSeconds: 0, armingRequiredSeconds: 0,
     breaches: [], sealedBreaches: [], valveSeconds: 0,
     pressureDamageRemainder: 0, oxygenPercent: 100,
-    hazards: (approach === "assault" || hostileAlerts > 0)
-      ? planned.hazards.filter(hazard => hazard.kind === "security" || hazard.kind === "bulkhead" || hazard.kind === "sentry") : [],
+    // Never carry "cleared" ids belonging to sabotage-only or removed hazards.
+    // They used to violate checkpoint monotonicity on a mid-hull withdrawal.
+    hazards: returnHazards,
+    cleared: planned.cleared.filter(id => returnHazards.some(hazard => hazard.id === id)),
     event: "La chasse est accomplie. Retraverse les ponts et rejoins le sas d'amarrage.",
   };
 }
