@@ -15,6 +15,7 @@ export { makeGameState, makeEnemy, applyHuntInsertion, updateHuntInsertionCompan
   serializeActiveHuntCheckpoint, deserializeActiveHuntCheckpoint, restoreCheckpoint, resultFor, interact, updatePlayer, snapshot,
   emitNoise };
 export * from './systems/huntInsertion';
+export * from './systems/huntTacticalOrdersV25';
 export { ACHERON_VACUUM_MISSION } from './systems/acheronVacuum';
 export { DEFAULT_PLAN, EXPEDITION_MEMBER_SIZE } from './systems/planetInsertion';
 export { WORLD_BLUEPRINTS_BY_MISSION, worldBlueprintFor } from './systems/worldBlueprints';
@@ -630,4 +631,104 @@ test('V22 earned companion mastery is a bounded real strike and cadence modifier
   close(overLimit.member.attackCooldown,ordinary.member.attackCooldown*.94);
   assert.equal(trained.f.state.insertion.companions.length,2,'mastery never spawns another actor');
   assert.equal(ordinary.f.state.insertion.companions.length,2);
+});
+
+
+test('V25 five real tactical orders are distinct, bounded and do not invent early extraction',()=>{
+  const orders=r.HUNT_TACTICAL_ORDERS_V25;
+  assert.deepEqual(plain(orders), ['follow','hold','guard','regroup','extract']);
+  assert.ok(orders.every(order=>r.validHuntTacticalOrderV25(order)));
+  assert.equal(r.validHuntTacticalOrderV25('teleport'),false);
+  const base={memberIndex:0,leaderCenterX:1000,leaderFacing:1,extractionX:1800,extracting:false};
+  const guard=r.huntTacticalGoalV25({...base,order:'guard'});
+  const regroup=r.huntTacticalGoalV25({...base,order:'regroup'});
+  const hold=r.huntTacticalGoalV25({...base,order:'hold'});
+  const returnEarly=r.huntTacticalGoalV25({...base,order:'extract'});
+  const returnActual=r.huntTacticalGoalV25({...base,order:'extract',extracting:true});
+  assert.equal(guard.x,1075,'guard physically screens in front of the player');
+  assert.equal(regroup.x,945,'regroup deliberately falls behind the player');
+  assert.equal(hold.advance,false,'hold does not follow a moved goal');
+  assert.equal(returnEarly.extractionGoal,false,'early extraction never routes to a beacon');
+  assert.equal(returnActual.extractionGoal,true);
+  assert.equal(returnActual.x,1750);
+  assert.equal(r.huntTacticalMayTargetV25({order:'regroup',immediateThreat:false,distanceToLeader:40}),false);
+  assert.equal(r.huntTacticalMayTargetV25({order:'extract',immediateThreat:true,distanceToLeader:800}),true);
+  assert.equal(r.huntTacticalMayTargetV25({order:'guard',immediateThreat:false,distanceToLeader:900}),false);
+  assert.equal(r.huntTacticalMayTargetV25({order:'guard',immediateThreat:false,distanceToLeader:100}),true);
+});
+
+test('V25 guard and regroup travel using the native physical sweep, holding teammate stays still',()=>{
+  const f=arena(), [actor,other]=f.state.insertion.companions;
+  const leader=f.state.player;
+  Object.assign(leader,{x:900,facing:1});
+  assert.equal(r.commandHuntCompanion(f.state,other.id,'hold'),true);
+  const fixed=other.x;
+  assert.equal(r.commandHuntCompanion(f.state,actor.id,'guard'),true);
+  let largestStep=0,previousX=actor.x;
+  step(f,7,()=>{
+    largestStep=Math.max(largestStep,Math.abs(actor.x-previousX));
+    previousX=actor.x;
+  });
+  assert.equal(actor.order,'guard');
+  assert.ok(actor.x>leader.x,'guard crosses physically to protective front position');
+  assert.ok(largestStep<=400/60+.5,'no instant snap or illegal speed');
+  close(other.x,fixed);
+  const guardX=actor.x;
+  assert.equal(r.commandHuntCompanion(f.state,actor.id,'regroup'),true);
+  step(f,4);
+  assert.ok(actor.x<leader.x,'regroup moves physically behind the player');
+  assert.ok(actor.x<guardX-60);
+  assert.equal(r.commandHuntCompanion(f.state,actor.id,'follow'),true);
+  assert.equal(actor.order,'follow');
+});
+
+test('V25 extract command requires the actual extraction phase and still needs the true boarding checks',()=>{
+  const f=arena(),[actor,other]=f.state.insertion.companions;
+  f.state.world.extraction={...f.state.world.extraction,x:1600};
+  Object.assign(f.state.player,{x:800,facing:1});
+  other.order='hold';other.x=2700;
+  assert.equal(r.commandHuntCompanion(f.state,actor.id,'extract'),false);
+  f.state.phase='extraction';
+  assert.equal(r.commandHuntCompanion(f.state,actor.id,'extract'),true);
+  assert.equal(actor.order,'extract');
+  assert.equal(r.beginHuntCompanionBoarding(f.state.insertion,f.state.world),false,
+    'an order is not a magical extraction or ship boarding');
+  step(f,13);
+  assert.ok(actor.x>1350 && actor.x<1800,'member reaches the true beacon by walking/running');
+  assert.equal(actor.status,'active');
+  assert.equal(r.beginHuntCompanionBoarding(f.state.insertion,f.state.world),false,
+    'second distant member and player have not boarded');
+});
+
+test('V25 physical tactical order survives an active checkpoint, forged orders are invalid',()=>{
+  const f=fixture(),id=f.state.insertion.companions[0].id;
+  assert.equal(r.commandHuntCompanion(f.state,id,'guard'),true);
+  const checkpoint=r.captureCheckpoint(f.state,'resume');
+  const restored=r.restoreCheckpoint(fixture().state,checkpoint,'resume');
+  assert.equal(restored.insertion.companions[0].order,'guard');
+  const forged=r.captureCheckpoint(f.state,'resume');
+  forged.insertion.companions[0].order='instant-extract';
+  assert.equal(r.restoreCheckpoint(fixture().state,forged,'resume'),null);
+  const legacy=r.captureCheckpoint(f.state,'resume');
+  legacy.insertion.companions[0].order='hold';
+  assert.equal(r.restoreCheckpoint(fixture().state,legacy,'resume').insertion.companions[0].order,'hold');
+});
+
+test('V25 regroup suppresses opportunistic strikes; guard responds only to visible local threats',()=>{
+  const f=arena(),[actor,other]=f.state.insertion.companions;
+  Object.assign(actor,{x:1050,y:f.state.world.floorY-actor.height,attackCooldown:0,order:'regroup'});
+  other.x=3500;other.order='hold';
+  Object.assign(f.state.player,{x:980,facing:1});
+  const enemy=regular(f,{x:1110,health:100});
+  f.state.aiBrains[enemy.id].mode='engage';
+  f.state.aiBrains[enemy.id].lostContactSeconds=0;
+  enemy.pendingAttackId=null;
+  enemy.pendingAttackTargetId=undefined;
+  r.updateHuntInsertionCompanions(f.state,f.mission,0);
+  assert.equal(enemy.health,100,'no unsolicited pursuit while regrouping');
+  assert.equal(r.commandHuntCompanion(f.state,actor.id,'guard'),true);
+  actor.attackCooldown=0;
+  r.updateHuntInsertionCompanions(f.state,f.mission,0);
+  assert.ok(enemy.health<100,'guard may protect when a nearby enemy actively engages');
+  assert.equal(other.order,'hold');
 });
