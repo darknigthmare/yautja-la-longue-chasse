@@ -260,10 +260,42 @@ test('lore, user choice and source contracts are wired into the same gameplay ob
  assert.match(garage,/data-derelict-clearance-v23/);
  assert.match(garage,/authorize-derelict-v23/);
  assert.match(garage,/commission-derelict-v23/);
+ assert.match(garage,/return-derelict-to-clan-v23/);
  assert.match(yard,/data-derelict-hauled-v23/);
  assert.match(yard,/data-derelict-transported-v23/);
  assert.match(source,/Rapatriement autorisé V23/);
  assert.match(progression,/Rapatriement du Ravin des Anciens V23/);
  assert.equal(V.lostModelId,'clan_hoverbike');
  assert.equal(V.carrierModelId,'trophy_carrier');
+});
+
+// The game must allow an honorable act without compelling property acquisition.
+test('V23 can return a recovered clan vehicle to collective custody without money, XP or a private garage slot',()=>{
+ const s=fixture(),recovered=returned(s).save;
+ const before=JSON.stringify(recovered);
+ const runId=recovered.mobilityV1.derelictV23.recovered.runId;
+ const returnedToClan=act(recovered,{type:'return-derelict-to-clan-v23',runId});
+ assert.equal(returnedToClan.accepted,true,returnedToClan.message);
+ assert.equal(JSON.stringify(recovered),before,'no mutation before campaign save');
+ assert.equal(returnedToClan.clanMarks,recovered.profile.clanMarks);
+ assert.equal(returnedToClan.state.owned.length,2);
+ assert.equal(returnedToClan.state.chassisV21,undefined);
+ assert.equal(returnedToClan.state.derelictV23.commissioned,undefined);
+ assert.deepEqual(returnedToClan.state.derelictV23.returnedToClan,
+   {runId,restitutionRevision:returnedToClan.state.revision});
+ assert.equal(ledger.inspectMobilityLedger(returnedToClan.state,OWNER).status,'valid');
+ const saved=next(recovered,returnedToClan);
+ assert.equal(commission(saved).accepted,false,'a returned clan vessel is not private property');
+ assert.equal(act(saved,{type:'return-derelict-to-clan-v23',runId}).accepted,false,
+   'cannot duplicate a clan donation or change its history');
+ assert.equal(launch(saved).accepted,false,'same derelict cannot be carried away twice');
+ for(const mutate of [
+  x=>x.derelictV23.returnedToClan.runId=999,
+  x=>x.derelictV23.returnedToClan.restitutionRevision=x.derelictV23.recovered.recoveredRevision,
+  x=>x.derelictV23.returnedToClan.extra='new vehicle',
+  x=>x.derelictV23.commissioned={runId,restorationMarks:210,commissionRevision:999,vehicle:{}},
+ ]) {
+   const forged=structuredClone(returnedToClan.state);mutate(forged);
+   assert.equal(ledger.inspectMobilityLedger(forged,OWNER).status,'invalid-save');
+ }
 });
