@@ -64,7 +64,7 @@ test("SYS-01 actual Canvas generates an abandoned result only after physical ext
   const built = await build({
     stdin: { contents: source.replace("export default function HuntCanvas", "function HuntCanvas") +
       '\nexport { makeGameState, orderHuntRetreatV1, resultFor, captureCheckpoint, serializeActiveHuntCheckpoint, deserializeActiveHuntCheckpoint };\n' +
-      'export { defaultSave } from "./save";\nexport { MISSION_BY_ID } from "./data";\nexport { createShipBoardingV1 } from "./systems/shipBoardingV1";\nexport { prepareBoardingReturnV2 } from "./systems/shipBoardingResolutionV2";',
+      'export { defaultSave } from "./save";\nexport { MISSION_BY_ID } from "./data";\nexport { createShipBoardingV1 } from "./systems/shipBoardingV1";\nexport { prepareBoardingReturnV2 } from "./systems/shipBoardingResolutionV2";\nexport { freeBoardingCaptiveV10 } from "./systems/shipBoardingCaptivesV10";',
       resolveDir: fileURLToPath(new URL("../app/game/", import.meta.url)), sourcefile: fileURLToPath(url), loader: "tsx" },
     bundle: true, write: false, format: "cjs", platform: "node", jsx: "automatic",
     loader: { ".module.css": "empty" }, external: ["react", "react/jsx-runtime", "react-dom"], logLevel: "silent",
@@ -142,6 +142,32 @@ test("SYS-01 actual Canvas generates an abandoned result only after physical ext
     assert.equal(actor.physicalBodyV8.x+actor.physicalBodyV8.width/2,actor.at);
     assert.equal(actor.health,source.health);
   }
+  // V10: original non-combatants are really spawned in the outgoing
+  // HuntCanvas, not created after winning by interpreting a ship label.
+  const authoredBarge=Array.from({length:64},(_,i)=>r.createShipBoardingV1({
+    direction:"attack",shipClassId:"barge-ecorcheuse",
+    seed:i+1,approach:"stealth",
+  })).find(ship=>ship.errors.length===0&&ship.captivesV10.length===1);
+  assert.ok(authoredBarge,"an actual authored cargo bay contains the captive");
+  const bargeRun=r.makeGameState(authoredBarge.mission,save.loadout,
+    save.inventory,"hunter",save.appearance,false,false,
+    authoredBarge.encounterRun,save.exploration,
+    undefined,undefined,undefined,authoredBarge.level,
+    undefined,authoredBarge.captivesV10);
+  assert.equal(bargeRun.boardingCaptivesV10.length,1);
+  assert.equal(bargeRun.boardingCaptivesV10[0].status,"restrained");
+  const actor=bargeRun.boardingCaptivesV10[0];
+  const savedWitness=r.resultFor(bargeRun,authoredBarge.mission,"hunter","abandoned");
+  assert.equal(savedWitness.boardingCaptivesWitnessV10.actors[0].id,actor.id);
+  assert.equal(savedWitness.boardingCaptivesWitnessV10.actors[0].status,"restrained");
+  bargeRun.player.x=actor.x;bargeRun.player.y=bargeRun.world.floorY-bargeRun.player.height;
+  assert.equal(r.freeBoardingCaptiveV10(bargeRun.boardingCaptivesV10,
+    bargeRun.player,bargeRun.world),actor.id);
+  assert.equal(bargeRun.boardingCaptivesV10[0].status,"freed");
+  const freedWitness=r.resultFor(bargeRun,authoredBarge.mission,"hunter","abandoned");
+  assert.equal(freedWitness.boardingCaptivesWitnessV10.actors[0].status,"freed");
+  const prisonerCheckpoint=r.captureCheckpoint(bargeRun,"resume");
+  assert.equal(prisonerCheckpoint.boardingCaptivesV10[0].status,"freed");
   // SYS-01 keeps the real, original physical extraction for a planetary hunt.
   assert.equal(r.orderHuntRetreatV1(state), null);
   assert.equal(state.phase, "extraction");
