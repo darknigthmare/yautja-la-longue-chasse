@@ -116,7 +116,7 @@ export interface CadetDrillReceiptV23 {
   proof: CadetDrillProofV23;
   choiceIds: string[];
   mentorId: "player";
-  completedAt: string;
+  completedRevision: number;
 }
 export interface CadetDrillSessionV23 {
   proof: CadetDrillProofV23;
@@ -179,7 +179,7 @@ export function validCadetTrainingRecordV23(raw: unknown): raw is CadetTrainingR
   for (const receipt of raw.completed) {
     if (!plain(receipt) || !exact(receipt, ["proof", "choiceIds", "mentorId", "completedAt"]) ||
         !validProof(receipt.proof) || receipt.mentorId !== "player" ||
-        !safeText(receipt.completedAt) || Number.isNaN(Date.parse(receipt.completedAt as string)) ||
+        !safeCount(receipt.completedRevision) || Number(receipt.completedRevision) < 1 ||
         !Array.isArray(receipt.choiceIds) || receipt.choiceIds.length !== program.stages.length ||
         !receipt.choiceIds.every(safeText) || !acceptedChoices(program, receipt.choiceIds))
       return false;
