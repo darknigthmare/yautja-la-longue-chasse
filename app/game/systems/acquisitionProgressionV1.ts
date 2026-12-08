@@ -29,6 +29,7 @@ import { SHIP_ACQUISITION_BINDING_V89 } from "./shipAcquisitionV89";
 import { tribunalAccessV147 } from "./honorTribunalV147";
 import type { OwnershipKindV1 } from "./ownershipRegistryV1";
 import { ADDITIONAL_STAT_BLUEPRINTS_V1 } from "./acquisitionStatBlueprintsV1";
+import { companionWardrobeForV21, isOriginalYautjaWardrobeEligibleV21 } from "./companionWardrobeV21";
 
 /**
  * Catalogue de lecture, NON fournisseur d'acquisition.
@@ -531,6 +532,11 @@ function companionProfiles(save: SaveGame): AcquisitionProgressionProfileV1[] {
       const owned = agreementRecorded && member?.relation !== "suspended" && !departedHistorical;
       const loyalty = residence.state?.loyalty?.find(record => record.id === def.id);
       const story = companionLoyaltyContractV1(def.id);
+      // Visibility only: the read-only catalogue never creates or edits the
+      // outfit, charges marks, or claims film gear from a source-locked guest.
+      const canChooseWardrobeV21 = isOriginalYautjaWardrobeEligibleV21(def.id);
+      const outfitV21 = canChooseWardrobeV21 && agreementRecorded
+        ? companionWardrobeForV21(residence.state, def.id) : null;
       const tier = young ? (young.rarity === "légendaire" ? 5 : young.rarity === "élite" ? 4 : 3)
         : historical ? historical.requiredRank==="elite"?4:2
         : rare ? 4 : isCadet ? 1 : crew ? 3 : field ? 2 : 2;
@@ -583,6 +589,19 @@ function companionProfiles(save: SaveGame): AcquisitionProgressionProfileV1[] {
           "XP", loyalty ? "runtime" : "missing"),
         stat("loyaltyCooperationLevel", "Niveau de coopération, distinct du rang", loyalty ? loyaltyCooperationLevelV1(loyalty) : null,
           "/50", loyalty ? "runtime" : "missing"),
+        stat("wardrobeV21Eligibility", "Atelier de tenue V21", canChooseWardrobeV21
+          ? agreementRecorded ? "Original recruté · sur navire et poste physique" : "Original · accord de recrutement requis"
+          : historical || young && !young.sourceStatus.startsWith("original")
+            ? "Tenue de continuité historique verrouillée" : "Atelier individuel non intégré",
+          "", "runtime"),
+        stat("wardrobeV21Dreads", "Dreadlocks personnalisées", outfitV21?.dreadStyleId ?? null,
+          "", outfitV21 ? "runtime" : "missing"),
+        stat("wardrobeV21DreadTint", "Pigment des dreadlocks", outfitV21?.dreadTintId ?? null,
+          "", outfitV21 ? "runtime" : "missing"),
+        stat("wardrobeV21ArmorTint", "Pigment d'armure", outfitV21?.armorTintId ?? null,
+          "", outfitV21 ? "runtime" : "missing"),
+        stat("wardrobeV21LaserTint", "Couleur de la visée", outfitV21?.laserColorId ?? null,
+          "", outfitV21 ? "runtime" : "missing"),
         stat("experience","Expérience et progression individuelle",null,"XP","design-only"),
         stat("loyalty","Niveau de loyauté",null,"/100","design-only"),
         stat("weaponMastery","Maîtrise des armes",null,"/100","design-only"),
