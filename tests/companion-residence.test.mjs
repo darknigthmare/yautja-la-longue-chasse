@@ -1551,3 +1551,119 @@ test('V21 strict save validator rejects duplicated, swapped, forbidden or malfor
   assert.equal(residence.inspectCompanionResidence(tamper([valid]),OWNER).status,'valid');
   assert.equal(qa.load('app/game/save.ts').normalizeSave(save).companionResidence.wardrobesV21.length,1);
 });
+
+
+test('V22 field mastery is paid only for a living original Yautja physically extracted on a bound hunt',()=>{
+  const mastery=qa.load('app/game/systems/companionMasteryV22.ts');
+  assert.equal(mastery.isCompanionMasteryEligibleV22('cadet-sable'),true);
+  assert.equal(mastery.isCompanionMasteryEligibleV22('karhek'),true);
+  assert.equal(mastery.isCompanionMasteryEligibleV22('pred-jungle-pre1987'),false);
+  assert.equal(mastery.isCompanionMasteryEligibleV22('phg-exalted-guest'),false);
+  let save=recruitTriad(travelled()), id='cadet-sable';
+  save=pilot(save,id);
+  save=refit(save,id);
+  save=refit(save,'karhek');
+  const chapter=loyaltyRules.companionLoyaltyContractV1(id).chapters[0];
+  const initialMarks=save.profile.clanMarks, initialRank=save.profile.rankId;
+  assert.equal(save.companionResidence.masteryV22,undefined,
+    'an already completed old campaign mission is not retroactively rewarded');
+  const extra=loyaltyHunt(save,id,chapter,Math.max(chapter.requiredScore,90),
+    Math.max(chapter.requiredScans,4));
+  const history=extra.companionResidence.masteryV22;
+  assert.ok(history?.length>=1,'real deployment earns a field mastery record');
+  const own=history.find(x=>x.id===id);
+  assert.equal(own.receipts.length,1);
+  assert.equal(own.receipts[0].missionId,chapter.missionId);
+  assert.equal(own.receipts[0].runId,'test-loyalty-run');
+  const profile=mastery.companionMasterySnapshotV22(id,own);
+  assert.equal(profile.hunts,1);
+  assert.equal(profile.xp,mastery.companionMasteryRewardV22(own.receipts[0].score,own.receipts[0].scans));
+  assert.equal(profile.damageBonus,0,'no free combat bonus on a single hunt');
+  assert.equal(profile.attackCooldownMultiplier,1);
+  assert.equal(extra.profile.clanMarks,initialMarks);
+  assert.equal(extra.profile.rankId,initialRank);
+  assert.equal(residence.inspectCompanionResidence(history?extra.companionResidence:null,OWNER).status,'valid');
+  assert.equal(residence.evaluateCompanionResidenceCampaign(extra.companionResidence,extra).allowed,true);
+  const loaded=saves.normalizeSave(extra);
+  assert.equal(loaded.companionResidence.masteryV22.find(x=>x.id===id).receipts.length,1);
+  const readonlyCatalogue=qa.load('app/game/systems/acquisitionProgressionV1.ts')
+    .acquisitionProgressionCatalogueV1(loaded);
+  const indexed=readonlyCatalogue.find(entry=>entry.kind==='acolyte'&&entry.id===id);
+  assert.equal(indexed.currentStage,profile.level);
+  assert.equal(indexed.levelSource,'earned-field-mastery');
+  assert.equal(indexed.stats.find(row=>row.id==='masteryV22Xp').value,profile.xp);
+  const left=loyaltyHunt(loaded,id,chapter,99,5,false);
+  assert.equal(left.companionResidence.masteryV22.find(x=>x.id===id).receipts.length,1,
+    'leaving the acolyte behind cannot earn mastery from the player victory');
+  const solo=newHunt(left,chapter.missionId,{version:1,method:'ship',team:'solo'},
+    {score:100,scans:5});
+  assert.equal(solo.companionResidence.masteryV22.find(x=>x.id===id).receipts.length,1,
+    'solo performance never levels a companion in the reserve');
+  const brief=clone(solo.companionResidence);
+  delete brief.masteryV22;
+  assert.equal(residence.inspectCompanionResidence(brief,OWNER).status,'valid',
+    'old saves without mastery still import without migration');
+  const inReserve=perform(solo,{type:'reserve',id},'launch-airlock');
+  assert.equal(inReserve.companionResidence.masteryV22.find(x=>x.id===id).receipts.length,1,
+    'moving into reserve keeps real merit and does not transfer it to another unit');
+});
+
+test('V22 cannot be manufactured with duplicate, wrong-owner, film or arbitrary XP receipts',()=>{
+  const mastery=qa.load('app/game/systems/companionMasteryV22.ts');
+  let save=recruitTriad(travelled());
+  save=pilot(save,'cadet-sable');
+  save=refit(save,'cadet-sable');
+  save=refit(save,'karhek');
+  const chapter=loyaltyRules.companionLoyaltyContractV1('cadet-sable').chapters[0];
+  save=loyaltyHunt(save,'cadet-sable',chapter);
+  const original=clone(save.companionResidence);
+  const first=original.masteryV22.find(row=>row.id==='cadet-sable');
+  const invalidRecords=[
+    [{...first,receipts:[...first.receipts,clone(first.receipts)]}],
+    [{...first,id:'pred-jungle-pre1987'}],
+    [{...first,receipts:[{...first.receipts[0],score:999}]}],
+    [{...first,receipts:[{...first.receipts[0],runId:''}]}],
+    [{...first,receipts:[{...first.receipts[0],missionId:'fictional-secret-challenge'}]}],
+    [{...first,receipts:[{...first.receipts[0],xp:999999}]}],
+    [first,clone(first)],
+  ];
+  for (const candidate of invalidRecords) {
+    const tampered={...original,masteryV22:candidate};
+    assert.equal(residence.inspectCompanionResidence(tampered,OWNER).status,'invalid-save',
+      'strict validator rejects invented or replayed mastery');
+  }
+  assert.equal(residence.inspectCompanionResidence({...original,ownerCreatedAt:'OTHER'},OWNER).status,'invalid-save');
+  assert.equal(mastery.companionMasteryCombatV22(null).damageBonus,0);
+  assert.equal(mastery.companionMasteryCombatV22({
+    id:'pred-jungle-pre1987',receipts:first.receipts}).damageBonus,0);
+  assert.equal(mastery.companionMasteryRewardV22(101,1),0);
+  assert.equal(mastery.companionMasteryRewardV22(80,-1),0);
+});
+
+test('V22 level 50, real technique thresholds, damage and cadence remain bounded',()=>{
+  const mastery=qa.load('app/game/systems/companionMasteryV22.ts');
+  assert.equal(mastery.companionMasteryXpForLevelV22(1),0);
+  assert.equal(mastery.companionMasteryXpForLevelV22(51),Infinity);
+  assert.equal(mastery.companionMasteryLevelForXpV22(0),1);
+  assert.equal(mastery.companionMasteryLevelForXpV22(100000),50);
+  const receipts=Array.from({length:80},(_,i)=>({
+    missionId:'jungle-vey',encounterRun:i,runId:'field-session-'+i,
+    score:95,scans:5,completedAt:'2026-12-08T09:00:00.000Z',
+  }));
+  const record={id:'cadet-cendre',receipts};
+  assert.equal(mastery.validCompanionMasteryRecordV22(record),true);
+  const snapshot=mastery.companionMasterySnapshotV22(record.id,record);
+  assert.equal(snapshot.level,50,'maximum level follows a substantial number of successful hunts');
+  assert.equal(snapshot.hunts,80);
+  assert.equal(snapshot.nextLevelXp,null);
+  assert.equal(snapshot.damageBonus,4);
+  assert.equal(snapshot.attackCooldownMultiplier,.94);
+  assert.equal(snapshot.unlockedMilestones.length,6);
+  assert.deepEqual(mastery.companionMasteryCombatV22(record),
+    {damageBonus:4,attackCooldownMultiplier:.94});
+  assert.equal(mastery.validCompanionMasteryRecordV22({...record,receipts:[...receipts,receipts[0]]}),false);
+  assert.equal(mastery.validCompanionMasteryRecordV22({
+    ...record,receipts:Array.from({length:129},(_,i)=>({...receipts[0],encounterRun:i}))}),false);
+  assert.equal(mastery.companionMasterySnapshotV22('cadet-sable',record).level,1,
+    'another identity never borrows the master skills');
+});
