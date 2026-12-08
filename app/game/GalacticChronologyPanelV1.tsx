@@ -46,7 +46,7 @@ export default function GalacticChronologyPanelV1({ save }: { save: SaveGame }) 
       <ul>{threatened.map(entry=><li key={entry.id} data-personal-quest-deadline={entry.id}
         data-departure-priority={entry.priority}
         style={{padding:"7px 0",borderBottom:"1px solid #42544a"}}>
-        <strong>{entry.name}</strong> — {entry.film}, départ {entry.departureYear}.
+        <strong>{entry.name}</strong> — {entry.film}, départ {entry.fateYear}.
         {" "}{entry.arrivalsRemaining===0
           ?"Échéance déjà atteinte : départ en attente de réconciliation."
           : entry.arrivalsRemaining===1
