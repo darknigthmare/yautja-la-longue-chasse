@@ -547,10 +547,135 @@ function bloodSheet(reducedMotion = false, reducedGore = false, settled = false)
   }
   return { png: canvas.toDataURL(), evidence };
 }
+
+/** Capture the matrices actually painted by the native suspended-body path.
+ * No separate drawing model is used for the elbow attachment evidence. */
+function suspendedArticulationSheetV273(reducedMotion = false) {
+  begin(1200, 650, 'SUSPENSION · ARTICULATION DES AVANT-BRAS',
+    'Même sprite, mêmes coudes et même câble ; mouvement amorti selon le temps de simulation.');
+  const f = newGame(reducedMotion), g = f.game;
+  const corpse = { id: 'qa-articulated-body', sourceEnemyId: 'mercenary', kind: 'human', x: 180, y: 162,
+    defeatedAt: 0, erased: false, supportId: 'qa-confirmed-ceiling', hangingAt: { x: 180, y: 80 }, suspendedAtV270: 0,
+    flayed: true, marked: false, analyzed: false };
+  g.enemies = [{ id: corpse.id, archetype: corpse.sourceEnemyId, x: 150, y: 100, width: 60, height: 110,
+    alive: false, active: true, health: 0, maxHealth: 100, kind: 'guard', facing: 1 }];
+  g.huntRites.corpses = [corpse];
+  const samples = [];
+  for (let index = 0; index < 3; index++) {
+    g.elapsed = [.30, .95, 2.10][index];
+    const x = 12 + index * 396;
+    card(x, 82, 384, 548, `t = ${g.elapsed.toFixed(2)} s`, reducedMotion ? 'Mouvements réduits · pose stable' : 'Tronc et tête liés au câble · avant-bras libres');
+    const draws: { source: number[]; matrix: number[] }[] = [];
+    const observed = observeCanvasDraws((op, args) => {
+      if (op === 'drawImage' && args[0] === bank.flayedHumanV270) {
+        const m = context.getTransform();
+        draws.push({ source: args.slice(1, 5) as number[], matrix: [m.a, m.b, m.c, m.d, m.e, m.f] });
+      }
+    });
+    const paint = () => {
+      context.save(); context.translate(x + 190, 145); context.scale(4.5, 4.5); context.translate(-180, -80);
+      context.strokeStyle = '#6f7a70'; context.lineWidth = 2;
+      context.beginPath(); context.moveTo(143, 80); context.lineTo(217, 80); context.stroke();
+      native.drawHuntRiteCorpsesV77(observed, g, bank); context.restore();
+    };
+    paint();
+    const before = JSON.stringify(g.huntRites), first = digest([x + 12, 125, 360, 460]);
+    // Repaint on the same opaque backing: a paused frame must be identical.
+    context.fillStyle = '#15231d'; context.fillRect(x + 12, 125, 360, 460);
+    paint();
+    const pose = describeSuspendedCorpseV270({ corpse, width: 60, height: 110, elapsed: g.elapsed, reducedMotion });
+    samples.push({ pose, draws: draws.slice(0, draws.length / 2), digest: first,
+      pauseStable: first === digest([x + 12, 125, 360, 460]), stateUnchanged: before === JSON.stringify(g.huntRites) });
+  }
+  return { png: canvas.toDataURL(), reducedMotion, samples };
+}
+
+function trophyGravitySheetV273(reducedMotion = false) {
+  begin(1200, 680, 'TROPHÉE · LA COLONNE RETOMBE SOUS LE CRÂNE',
+    'Prise du crâne inchangée ; articulation dans le repère du monde, deux orientations du poignet et deux sens.');
+  const samples = [];
+  for (let index = 0; index < 4; index++) {
+    const facing: -1 | 1 = index % 2 ? -1 : 1, rotation = index < 2 ? .55 : -.55;
+    const x = 12 + index % 2 * 594, y = 82 + Math.floor(index / 2) * 292;
+    card(x, y, 582, 280, `${facing === 1 ? 'DROITE' : 'GAUCHE'} · POIGNET ${rotation > 0 ? '+' : '−'}0,55 rad`,
+      reducedMotion ? 'Mouvements réduits · orientation conservée sans oscillation' : 'Cou fixé au crâne · vertèbres distales attirées vers le bas');
+    const anchor = { x: x + 291, y: y + 100 }, size = 160;
+    const draws: { part: string; args: number[]; matrix: number[] }[] = [];
+    const observed = observeCanvasDraws((op, args) => {
+      if (op !== 'drawImage') return;
+      const m = context.getTransform();
+      draws.push({ part: args[0] === bank.humanSkullV270 ? 'skull' : 'spine',
+        args: args.slice(1) as number[], matrix: [m.a, m.b, m.c, m.d, m.e, m.f] });
+    });
+    const input = { anchor, size, elapsed: .6, progress: .82, facing, rotation, reducedMotion,
+      partId: 'skull-and-spine', skullSource: HUMAN_SKULL_ART_V270.source, neckSource: HUMAN_SKULL_ART_V270.neckSource };
+    drawArticulatedTrophyV270(observed, { skull: bank.humanSkullV270, spine: bank.hunterTrophies['trophy-spine'] }, input);
+    const first = digest([x + 12, y + 30, 558, 220]);
+    context.fillStyle = '#15231d'; context.fillRect(x + 12, y + 30, 558, 220);
+    drawArticulatedTrophyV270(context, { skull: bank.humanSkullV270, spine: bank.hunterTrophies['trophy-spine'] }, input);
+    samples.push({ facing, rotation, anchor, size, draws, pauseStable: first === digest([x + 12, y + 30, 558, 220]) });
+  }
+  return { png: canvas.toDataURL(), reducedMotion, samples };
+}
+
+/** Sequential, silent filmstrip of admitted native rites; exported only in QA.
+ * The runner encodes these actual canvas frames without a video-generation model. */
+let ritualMotionV273: ReturnType<typeof newGame> | null = null;
+let ritualMotionStageV273: 'flay' | 'harvest-skull' | 'hang' | 'complete' = 'flay';
+let ritualMotionFrameIndexV273 = -1;
+function ritualMotionFrameV273(frameIndex: number) {
+  if (frameIndex === 0) {
+    ritualMotionV273 = newGame(); ritualMotionStageV273 = 'flay'; ritualMotionFrameIndexV273 = -1;
+    const g = ritualMotionV273.game, p = g.player;
+    Object.assign(p, { x: 1100, y: 624 - p.height, previousY: 624 - p.height,
+      grounded: true, climbing: false, velocityX: 0, velocityY: 0, facing: 1 });
+    g.world.climbables = [{ id: 'qa-motion-tree', x: p.x + p.width / 2 + 46 - 164, y: 248,
+      width: 132, height: 376, kind: 'tree', routeId: 'canopy', climbSpeedMultiplier: 1, staminaPerSecond: 3, dismounts: [] }];
+    const enemy = native.makeEnemy('qa-motion-body', 'colonial-marine', mission.id, 1120, g.world.width, 80, 10, 0, 1, 1);
+    Object.assign(enemy, { x: p.x + p.width / 2 + 10, y: 564, width: 40, height: 60, health: 80, maxHealth: 80, scanned: true });
+    g.enemies = [enemy]; g.elapsed = 1; g.phase = 'tracking'; native.damageEnemy(g, mission, enemy, 80, 'melee');
+    const result = startHuntRiteV77(g.huntRites, enemy.id, 'flay', native.riteContextV77(g));
+    if (!result.accepted) throw new Error(result.message);
+    g.huntRites = result.state; g.riteOperationDamageStart = g.damageTaken;
+  }
+  if (!ritualMotionV273 || frameIndex !== ritualMotionFrameIndexV273 + 1) throw new Error('Motion frames must be captured in sequence.');
+  ritualMotionFrameIndexV273 = frameIndex;
+  const g = ritualMotionV273.game, p = g.player, corpse = g.huntRites.corpses[0];
+  if (frameIndex > 0) {
+    g.elapsed += .05; native.updateHuntRitesV77(g, .05);
+    g.goreParticles = stepHuntBloodV270(g.goreParticles, .05, g.world);
+  }
+  if (!g.huntRites.operation && ritualMotionStageV273 !== 'complete') {
+    const start = (action: 'harvest-skull' | 'carry' | 'hang') => {
+      const support = native.riteRuntimeOptionsV112(g).supports[0];
+      const result = startHuntRiteV77(g.huntRites, corpse.id, action, native.riteContextV77(g), { supportId: support.id });
+      if (!result.accepted) throw new Error(`${action}: ${result.message}`);
+      g.huntRites = result.state; g.riteOperationDamageStart = g.damageTaken;
+    };
+    if (ritualMotionStageV273 === 'flay') { start('harvest-skull'); ritualMotionStageV273 = 'harvest-skull'; }
+    else if (ritualMotionStageV273 === 'harvest-skull') {
+      start('carry'); native.syncCarcassTransportV112(g); start('hang'); ritualMotionStageV273 = 'hang';
+    } else ritualMotionStageV273 = 'complete';
+  }
+  const labels = { flay: 'DÉPEÇAGE · COUPES ET ÉCLABOUSSURES', 'harvest-skull': 'TROPHÉE · SÉPARATION ET LEVÉE',
+    hang: 'SUSPENSION · DEUX TRACTIONS DU CÂBLE', complete: 'CORPS SUSPENDU · AMORTISSEMENT DES MEMBRES' };
+  begin(1000, 620, labels[ritualMotionStageV273],
+    'Capture du rendu natif en scène contrôlée · 20 images/s · temps de simulation réel · sans piste sonore');
+  context.save(); context.beginPath(); context.rect(24, 90, 952, 490); context.clip();
+  context.translate(455, 556); context.scale(2.75, 2.75); context.translate(-p.x - p.width / 2, -p.y - p.height);
+  context.strokeStyle = '#45614f'; context.lineWidth = .65; context.beginPath();
+  context.moveTo(p.x - 100, p.y + p.height); context.lineTo(p.x + p.width + 140, p.y + p.height); context.stroke();
+  native.drawHuntRiteCorpsesV77(context, g, bank); drawHuntBloodV270(context, g.goreParticles);
+  native.drawHunterLayered(context, g, loadout, appearance, bank, 1, false); context.restore();
+  return { png: canvas.toDataURL(), frameIndex, elapsed: frameIndex / 20, stage: ritualMotionStageV273,
+    receiptIds: g.huntRites.completedEventIds.filter((id: string) => /^(flay|harvest-skull|hang):/.test(id)),
+    particles: g.goreParticles.length, completed: ritualMotionStageV273 === 'complete' };
+}
 const qa = {
   assets() { return { missing: renderer.missingAssets, bodyParts: Object.entries(bank.hunterBodyParts).filter(([, v]) => !!v).length,
     flayed: [bank.flayedHumanV270.naturalWidth, bank.flayedHumanV270.naturalHeight],
     humanSkull: [bank.humanSkullV270.naturalWidth, bank.humanSkullV270.naturalHeight] }; },
   medicalSheet, medicalTailSheet, haulingSheet, haulingCloakSheet, suspendedSheet, trophiesSheet, harvestSheet, fieldAnatomySheet, fieldworkContactSheetV272, bloodSheet,
+  suspendedArticulationSheetV273, trophyGravitySheetV273, ritualMotionFrameV273,
 };
 (window as unknown as { huntFeedbackQA: typeof qa }).huntFeedbackQA = qa;

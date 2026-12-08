@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
+import { spawn } from 'node:child_process';
 import { createServer } from 'node:http';
 import { readFileSync } from 'node:fs';
 import { mkdir, readFile, realpath, writeFile } from 'node:fs/promises';
@@ -231,6 +232,92 @@ try {
   await check('reduced feedback uses at most three stationary impact dots per fluid', async () => {
     const r = await page.evaluate(() => window.huntFeedbackQA.bloodSheet(true, true));
     assert.ok(r.evidence.every(e => e.count <= 3 && e.stationary)); return capture('species-blood-reduced', r);
+  });
+  for (const reduced of [false, true]) await check(`native V273 suspended sprite articulates its forearms and preserves paused frames (reduced=${reduced})`, async () => {
+    const r = await page.evaluate(reduced => window.huntFeedbackQA.suspendedArticulationSheetV273(reduced), reduced);
+    assert.ok(r.samples.every(sample => sample.pauseStable && sample.stateUnchanged));
+    for (const sample of r.samples) {
+      assert.deepEqual(sample.pose.anchor, { x: 180, y: 80 });
+      assert.ok(Math.abs(sample.pose.cableLength - r.samples[0].pose.cableLength) < 1e-8);
+      assert.equal(sample.draws.length, reduced ? 1 : 3);
+    }
+    if (reduced) {
+      assert.equal(new Set(r.samples.map(sample => sample.digest)).size, 1);
+      assert.ok(r.samples.every(sample => sample.pose.limbSway === 0));
+    } else {
+      assert.equal(new Set(r.samples.map(sample => sample.digest)).size, 3);
+      for (const sample of r.samples) {
+        const [body, ...arms] = sample.draws;
+        assert.ok(arms.every(arm => arm.source[1] > body.source[1] && arm.source[3] < body.source[3]));
+        assert.ok(arms.some(arm => Math.abs(arm.matrix[1] - body.matrix[1]) > 1e-4));
+      }
+    }
+    return capture(reduced ? 'suspension-forearms-reduced' : 'suspension-forearms', r);
+  });
+  for (const reduced of [false, true]) await check(`native V273 trophy spine follows gravity through both wrist rotations and facings (reduced=${reduced})`, async () => {
+    const r = await page.evaluate(reduced => window.huntFeedbackQA.trophyGravitySheetV273(reduced), reduced);
+    // Native Canvas translations are rounded by Chromium (observed neck error
+    // 0.00001092 px). Keep a subpixel gate; pure solver tests retain 1e-8.
+    const nativeMatrixTolerance = .001;
+    const point = (draw, x, y) => ({ x: draw.matrix[0] * x + draw.matrix[2] * y + draw.matrix[4],
+      y: draw.matrix[1] * x + draw.matrix[3] * y + draw.matrix[5] });
+    for (const sample of r.samples) {
+      assert.equal(sample.pauseStable, true);
+      const skull = sample.draws.find(draw => draw.part === 'skull'), spine = sample.draws.filter(draw => draw.part === 'spine');
+      assert.equal(spine.length, 8);
+      const [sx, sy, sw, sh, dx, dy, dw, dh] = skull.args;
+      const neck = point(skull, dx + (642 - sx) / sw * dw, dy + (1114 - sy) / sh * dh);
+      const root = point(spine[0], 0, 0);
+      sample.neckError = Math.hypot(neck.x - root.x, neck.y - root.y);
+      sample.maximumLengthError = 0; sample.maximumJointError = 0;
+      assert.ok(sample.neckError < nativeMatrixTolerance, `native Canvas neck error ${sample.neckError}`);
+      for (let index = 0; index < spine.length; index++) {
+        const start = point(spine[index], 0, 0), end = point(spine[index], 0, spine[index].args[7] - .6);
+        assert.ok(end.y > start.y);
+        sample.maximumLengthError = Math.max(sample.maximumLengthError,
+          Math.abs(Math.hypot(end.x - start.x, end.y - start.y) - sample.size * .66 / 8));
+        assert.ok(sample.maximumLengthError < nativeMatrixTolerance);
+        if (index + 1 < spine.length) {
+          const next = point(spine[index + 1], 0, 0);
+          sample.maximumJointError = Math.max(sample.maximumJointError, Math.hypot(next.x - end.x, next.y - end.y));
+          assert.ok(sample.maximumJointError < nativeMatrixTolerance);
+        } else assert.ok(Math.abs(Math.atan2(-(end.x - start.x), end.y - start.y)) < .2);
+      }
+    }
+    return capture(reduced ? 'trophy-gravity-reduced' : 'trophy-gravity', r);
+  });
+  if (process.env.HUNT_FEEDBACK_QA_VIDEO === '1') await check('V273 silent native filmstrip completes flaying, extraction and cable suspension with one receipt each', async () => {
+    const destination = resolve(output, 'native-ritual-motion.mp4');
+    const encoder = spawn(process.env.FFMPEG_PATH ?? 'ffmpeg', ['-hide_banner', '-loglevel', 'error', '-y',
+      '-f', 'image2pipe', '-framerate', '20', '-vcodec', 'png', '-i', 'pipe:0', '-an',
+      '-c:v', 'libx264', '-threads', '1', '-preset', 'fast', '-crf', '21', '-pix_fmt', 'yuv420p',
+      '-movflags', '+faststart', destination], { stdio: ['pipe', 'ignore', 'pipe'] });
+    let encoderError = '', last, maximumParticles = 0;
+    encoder.stderr.on('data', data => { encoderError += data.toString(); });
+    encoder.stdin.on('error', error => { encoderError += String(error); });
+    const finished = new Promise((resolve, reject) => {
+      encoder.once('error', reject);
+      encoder.once('exit', code => code === 0 ? resolve() : reject(new Error(`ffmpeg ${code}: ${encoderError}`)));
+    });
+    // Install a handler immediately: early encoder failure must not become an
+    // unhandled rejection while the browser is producing its first frame.
+    const outcome = finished.then(() => null, error => error);
+    try {
+      for (let index = 0; index < 300; index++) {
+        const { png, ...evidence } = await page.evaluate(index => window.huntFeedbackQA.ritualMotionFrameV273(index), index);
+        await new Promise((resolve, reject) => encoder.stdin.write(Buffer.from(png.split(',')[1], 'base64'),
+          error => error ? reject(error) : resolve()));
+        last = evidence; maximumParticles = Math.max(maximumParticles, evidence.particles);
+      }
+      encoder.stdin.end();
+      const error = await outcome; if (error) throw error;
+    } catch (error) { encoder.stdin.destroy(); encoder.kill(); await outcome; throw error; }
+    assert.equal(last.completed, true);
+    assert.deepEqual(last.receiptIds.map(id => id.split(':')[0]).sort(), ['flay', 'hang', 'harvest-skull']);
+    assert.ok(maximumParticles <= 240);
+    const bytes = await readFile(destination);
+    return { frames: 300, framesPerSecond: 20, durationSeconds: 15, silent: true, maximumParticles, last,
+      video: { file: 'native-ritual-motion.mp4', bytes: bytes.length, sha256: hash(bytes) } };
   });
   await page.evaluate(() => window.huntFeedbackQA.medicalSheet());
   await page.screenshot({ path: resolve(output, 'browser-overview.png'), fullPage: true });
