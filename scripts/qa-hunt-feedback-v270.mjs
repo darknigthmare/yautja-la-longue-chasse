@@ -109,7 +109,30 @@ try {
     assert.equal(new Set(r.samples.map(s => s.digest)).size, 3); assert.ok(r.samples[0].hand.y > r.samples[2].hand.y);
     assert.equal(r.receiptCount, 1); assert.equal(r.skulls, 1); assert.equal(r.operationComplete, true);
     assert.notEqual(r.hashes[0], r.hashes[1]); assert.notEqual(r.hashes[1], r.hashes[2]);
+    for (const { layers } of r.samples.slice(1)) {
+      assert.ok(layers.leg >= 0 && layers.armor >= 0 && layers.skull > Math.max(layers.leg, layers.armor));
+      assert.ok(layers.hand > layers.skull, 'the gripping hand stays in front of the visible skull');
+    }
     return capture('human-skull-extraction', r);
+  });
+  await check('two genuine custom anatomies keep feet planted and free both hands for incision and skull lifting', async () => {
+    const r = await page.evaluate(() => window.huntFeedbackQA.fieldAnatomySheet());
+    assert.equal(r.evidence.length, 2);
+    for (const variant of r.evidence) {
+      assert.equal(variant.loadedParts, 30); assert.deepEqual(variant.missing, []);
+      assert.deepEqual(variant.frames.map(frame => frame.carriedDraws), [1, 0, 0, 1]);
+      assert.deepEqual(variant.frames.map(frame => frame.skullDraws), [0, 0, 1, 0]);
+      assert.deepEqual(variant.frames.map(frame => frame.bladeVisible), [false, true, false, false]);
+      assert.ok(variant.frames.slice(1, 3).every(frame => frame.footDrift < 1e-6));
+      assert.ok(variant.frames[2].hand.y < variant.frames[1].hand.y - 20);
+      assert.ok(variant.frames[2].progress >= .62 && variant.frames[2].progress < .66);
+      const layers = variant.frames[2].layers;
+      assert.ok(layers.leg >= 0 && layers.armor >= 0 && layers.skull > Math.max(layers.leg, layers.armor));
+      assert.ok(layers.hand > layers.skull, 'the selected hand grips the head in front of its armor');
+      assert.equal(new Set(variant.frames.map(frame => frame.digest)).size, 4);
+      assert.equal(variant.interrupted, true); assert.equal(variant.skullReceipts, 0);
+    }
+    return capture('custom-anatomy-fieldwork', r);
   });
   await check('four fluid families render separately and only Yautja blood emits light', async () => {
     const r = await page.evaluate(() => window.huntFeedbackQA.bloodSheet());

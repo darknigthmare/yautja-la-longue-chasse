@@ -14,7 +14,22 @@ const bone = (label:string):AnatomyPartV112 => ({action:"harvest-bone",partId:"b
  * V18 equipment partId is never anatomical proof. This new field specimen does
  * not rename or consume the source's existing equipment trophy. */
 export const HUMAN_SKULL_PREY_IDS_V270 = Object.freeze([
-  "colonial-marine", "colonial-sniper", "oseris-iv--vey-jungle-marine", "common--colonial-patrol",
+  // Armed legacy encounter waves in data.ts.
+  "rifle-soldier", "scout", "heavy",
+  // Explicit human combatants in enemyRosterV7.ts (not the synthetic/automaton entries).
+  "colonial-marine", "owlf-commando", "colonial-sniper", "frontier-raider", "corporate-heavy",
+  // ecologyV8.ts describes these opponents' weapons, attacks or combat roles.
+  // Support personnel, the infected colonist and unknown humanoids stay excluded.
+  "oseris-iv--vey-jungle-marine", "oseris-iv--owlf-counterhunter", "oseris-iv--canopy-sniper",
+  "oseris-iv--frontier-poacher", "oseris-iv--corporate-juggernaut",
+  "nivalis-k--ice-salvager", "nivalis-k--cryo-prospector", "nivalis-k--refinery-trooper",
+  "naraka-delta--marsh-poacher", "naraka-delta--mud-sniper",
+  "serekh-9--dune-raider", "serekh-9--silica-miner", "serekh-9--caravan-guard",
+  "serekh-9--corporate-desert-ranger", "serekh-9--fossil-archaeologist",
+  "pelagos-m--pelagic-diver", "pelagos-m--rig-security", "pelagos-m--abyss-harpooner", "pelagos-m--tide-smuggler",
+  "mycora-v--spore-cultist", "mycora-v--quarantine-trooper",
+  "acheron-sigma--relic-raider", "acheron-sigma--mercenary-guardian", "acheron-sigma--ruin-zealot", "acheron-sigma--combat-engineer",
+  "common--colonial-patrol",
 ] as const);
 const humanSkull:AnatomyPartV112 = {action:"harvest-skull",partId:"skull",label:"Crâne et colonne",
   massKg:2.4,volumeUnits:3,seconds:4.2,requiresFlay:false,fragility:.55};

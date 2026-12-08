@@ -31,6 +31,21 @@ test('fluid identity preserves red humans, white synthetics and acid while reser
     assert.equal(profile.glow > 0, id === 'yautja');
   }
 });
+test('catalogue occupations do not masquerade as species and mechanical prey emits no organic blood', () => {
+  for (const archetype of ['nivalis-k--xenobiologist-field', 'acheron-sigma--mercenary-guardian', 'human-drone-operator']) {
+    const source = { kind: 'human', archetype };
+    assert.equal(huntBloodProfileV270(source).id, 'human', archetype);
+    assert.ok(burst({ source }).every(p => p.fluid === 'human' && !p.glow), archetype);
+  }
+  for (const archetype of ['acheron-sigma--ancient-guardian', 'acheron-sigma--nanite-swarm', 'jungle-smuggler-drone', 'sentinel-drone']) {
+    const source = { kind: 'human', category: 'other', archetype };
+    assert.equal(huntBloodProfileV270(source).id, 'mechanical', archetype);
+    for (const intensity of ['hit', 'kill', 'trophy', 'flay', 'drip']) assert.deepEqual(burst({ source, intensity }), [], archetype);
+  }
+  assert.equal(huntBloodProfileV270({ kind: 'beast', archetype: 'apex-predator' }).id, 'alien');
+  assert.equal(huntBloodProfileV270({ kind: 'human', archetype: 'weyland-security-synth' }).id, 'synthetic');
+  assert.ok(burst({ source: { archetype: 'working-joe' } }).every(p => p.fluid === 'synthetic' && !p.glow));
+});
 test('discrete bursts are reproducible, finite, and reduced options retain only quiet feedback', () => {
   const a = burst({ intensity: 'trophy', source: 'yautja' });
   assert.deepEqual(a, burst({ intensity: 'trophy', source: 'yautja' }));
@@ -56,6 +71,37 @@ test('empty edges and decorative non-collision surfaces do not catch blood', () 
     const [moved] = stepHuntBloodV270([p], .05, { floorY: 600, platforms: [platform] });
     assert.equal(moved.settled, undefined);
   }
+});
+test('fast drops hit a thin ledge at its crossing point rather than their final horizontal position', () => {
+  const p = { ...burst()[0], x: 0, y: 0, radius: 1, velocityX: 200, velocityY: 200, life: 1, maxLife: 1 };
+  const [caught] = stepHuntBloodV270([p], .1, { floorY: 100, platforms: [{ id: 'thin', x: 6, y: 10, width: 1 }] });
+  assert.equal(caught.settled, true); assert.equal(caught.surfaceId, 'thin');
+  near(caught.x, 20 * 9 / 27.2); near(caught.y, 9.5);
+  const [missed] = stepHuntBloodV270([p], .1, { floorY: 100, platforms: [{ id: 'late', x: 19, y: 10, width: 2 }] });
+  assert.equal(missed.settled, undefined, 'crossing below the ledge then reaching its x must not teleport blood upward');
+  near(missed.x, 20); near(missed.y, 27.2);
+});
+test('stains follow their real moving support, fall when it disappears, and never renew their fade', () => {
+  const p = { ...burst()[0], x: 120, y: 148, radius: 2, velocityX: 0, velocityY: 90, life: 1, maxLife: 1 };
+  const [caught] = stepHuntBloodV270([p], .05, { floorY: 190, platforms: [{ id: 'rail', x: 100, y: 154, width: 80 }] });
+  assert.equal(caught.surfaceId, 'rail'); near(caught.surfaceOffsetX, 20);
+  const world = { floorY: 190, platforms: [{ id: 'rail', x: 145, y: 180, width: 80 }] };
+  assert.deepEqual(stepHuntBloodV270([caught], 0, world), [caught], 'pause freezes the stain even if a caller changes a support');
+  const [moved] = stepHuntBloodV270([caught], .05, world);
+  near(moved.x, 165); near(moved.y, 179.5); assert.equal(moved.surfaceY, 180);
+  const [released] = stepHuntBloodV270([moved], .05, { floorY: 190, platforms: [] });
+  assert.equal(released.settled, false); assert.equal(released.surfaceId, undefined);
+  assert.ok(released.y > moved.y); assert.ok(released.life <= .8);
+  let particles = [released], remaining = released.life, reachedFloor = false;
+  for (let i = 0; i < 20; i++) {
+    particles = stepHuntBloodV270(particles, .05, { floorY: 190 });
+    if (!particles.length) break;
+    assert.ok(particles[0].life < remaining, 're-impact must consume the old fade, not grant a new stain lifetime');
+    near(particles[0].maxLife, caught.maxLife);
+    remaining = particles[0].life;
+    reachedFloor ||= particles[0].settled && particles[0].surfaceY === 190;
+  }
+  assert.equal(reachedFloor, true); assert.equal(particles.length, 0);
 });
 test('pause never advances fluid motion and reduced motion remains at the impact point', () => {
   const p = burst(); assert.deepEqual(stepHuntBloodV270(p, 0, { floorY: 600 }), p);
@@ -91,6 +137,15 @@ test('suspension keeps the exact structural anchor and a constant pendulum cable
     near(Math.hypot(p.ankles.x - p.anchor.x, p.ankles.y - p.anchor.y), p.cableLength);
     if (length === undefined) length = p.cableLength; else near(p.cableLength, length);
     assert.ok(Math.abs(p.rotation) <= .12);
+  }
+});
+test('a removed head leaves a neck emitter attached to the same swinging body', () => {
+  for (const elapsed of [12, 12.5, 14, 25]) {
+    const pose = describeSuspendedCorpseV270(hanging({ elapsed }));
+    near(Math.hypot(pose.neck.x - pose.ankles.x, pose.neck.y - pose.ankles.y), pose.bodyHeight * .75);
+    near(Math.hypot(pose.head.x - pose.neck.x, pose.head.y - pose.neck.y), pose.bodyHeight * .13);
+    near(pose.neck.x, pose.ankles.x - Math.sin(pose.rotation) * pose.bodyHeight * .75);
+    assert.ok(pose.neck.y < pose.head.y);
   }
 });
 test('the last hoist sample meets the first attached sample without a body or cable jump', () => {

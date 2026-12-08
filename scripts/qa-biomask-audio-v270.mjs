@@ -1,5 +1,6 @@
 /** Browser proof with the real Congo MP3 files; no microphone, oscillator or fake media events. */
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { createServer } from "node:http";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { resolve, extname, sep } from "node:path";
@@ -8,15 +9,17 @@ import { build } from "esbuild";
 import { chromium } from "playwright-core";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
-const out = resolve(root, "outputs/qa-biomask-audio-v270");
+const out = resolve(root, process.env.BIOMASK_QA_OUTPUT ?? "outputs/qa-biomask-audio-v270");
+const hash = bytes => createHash("sha256").update(bytes).digest("hex");
 mkdirSync(out, { recursive: true });
 const bundle = await build({ absWorkingDir: root, entryPoints: ["tests/browser/biomask-audio-v270.fixture.tsx"],
-  bundle: true, write: false, jsx: "automatic", platform: "browser", target: "es2022", external: ["/game/*"], outfile: "/tmp/biomask-v270/fixture.js", logLevel: "silent" });
+  bundle: true, write: false, metafile: true, jsx: "automatic", platform: "browser", target: "es2022", external: ["/game/*"], outfile: "/tmp/biomask-v270/fixture.js", logLevel: "silent" });
 const js = bundle.outputFiles.find(file => file.path.endsWith(".js"));
 const css = bundle.outputFiles.find(file => file.path.endsWith(".css"));
 const html = '<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Biomasque V270</title><link rel="stylesheet" href="/fixture.css"><style>body{margin:0;padding:24px;background:#090e10;color:#e3e5e3;font:15px Arial,sans-serif}main{max-width:880px;margin:auto}h1{font-size:23px;font-weight:600}p{color:#a7b0aa;line-height:1.55}.controls{display:flex;flex-wrap:wrap;margin:15px 0;gap:6px}button,select{font:inherit}button{border:1px solid #53675c;background:#15241f;color:#e0e9df;padding:8px 11px;border-radius:3px;cursor:pointer}button:disabled{opacity:.5}button[aria-pressed=true]{border-color:#ea8d75}output{display:block;color:#a6b0a7;margin-top:12px;font:12px monospace}@media(max-width:500px){body{padding:10px}}</style></head><body><div id="root"></div><script src="/fixture.js"></script></body></html>';
 const publicRoot = resolve(root, "public");
 const missing = new Set();
+const assets = new Map();
 const server = createServer((request, response) => {
   const path = new URL(request.url || "/", "http://localhost").pathname;
   if (path === "/") { response.writeHead(200, { "Content-Type": "text/html;charset=utf-8" }); response.end(html); return; }
@@ -26,6 +29,7 @@ const server = createServer((request, response) => {
   const file = resolve(publicRoot, "." + decodeURIComponent(path));
   if (!file.startsWith(publicRoot + sep) || !existsSync(file)) { missing.add(path); response.writeHead(404); response.end(); return; }
   const bytes = readFileSync(file);
+  assets.set(path, { bytes: bytes.length, sha256: hash(bytes) });
   const type = { ".mp3": "audio/mpeg", ".webp": "image/webp" }[extname(file)] || "application/octet-stream";
   const range = /^bytes=(\d+)-(\d*)$/.exec(request.headers.range || "");
   if (range) {
@@ -37,6 +41,8 @@ const server = createServer((request, response) => {
 });
 
 const report = { scope: "Production voice-bank component + native field reducer in an isolated fixture; no full campaign run.",
+  createdAt: new Date().toISOString(), bundleSha256: hash(js.contents),
+  sourceSha256: Object.fromEntries(Object.keys(bundle.metafile.inputs).filter(file => !file.includes("node_modules/")).map(file => [file, hash(readFileSync(resolve(root, file)))])),
   checks: [], errors: [], missingAssets: [], passed: false };
 let browser;
 let debugPage;
@@ -102,11 +108,23 @@ try {
   report.checks.push("Game pause and simulated visibilitychange stop playback/progress; explicit resume finishes analysis then confirms saved memory.");
   await page.getByRole("button", { name: "Écouter la phrase", exact: true }).click();
   await phase("playing");
+  await page.getByRole("button", { name: "Mettre l’écoute en pause", exact: true }).click();
+  await phase("paused");
+  await player.evaluate(audio => { audio.currentTime = audio.duration * 0.4; });
+  await page.waitForFunction(() => document.querySelector("[data-biomask-audio-progress]")?.getAttribute("data-biomask-audio-progress") === "40");
+  const traceAt40 = await hud.locator("path[data-lit]").evaluateAll(paths => paths.map(path => path.getAttribute("d")));
+  await player.evaluate(audio => { audio.currentTime = audio.duration * 0.7; });
+  await page.waitForFunction(() => document.querySelector("[data-biomask-audio-progress]")?.getAttribute("data-biomask-audio-progress") === "70");
+  assert.notDeepEqual(await hud.locator("path[data-lit]").evaluateAll(paths => paths.map(path => path.getAttribute("d"))), traceAt40);
+  assert.equal(await player.evaluate(audio => audio.paused), true);
+  assert.equal(await hud.getAttribute("data-biomask-audio-phase"), "paused");
+  await page.getByRole("button", { name: "Reprendre l’écoute", exact: true }).click();
+  await phase("playing");
   await player.evaluate(audio => { audio.currentTime = 0; });
   await finishClip();
   await phase("finished");
   assert.equal(await page.locator("[data-qa-completed]").textContent(), "radios-a");
-  report.checks.push("Replaying and seeking finish as restitution, never as a new capture.");
+  report.checks.push("Replay can pause/resume; seeking while paused updates the real trace/time without autoplay or a new capture.");
   await page.reload();
   assert.equal(await hud.count(), 0);
   assert.equal(await page.locator("[data-qa-completed]").textContent(), "radios-a");
@@ -117,9 +135,11 @@ try {
   assert.match(await player.getAttribute("src"), /pirogue-radio\.mp3$/);
   await finishClip();
   await page.waitForFunction(() => document.querySelector("audio").getAttribute("src")?.endsWith("guetteur-radio.mp3"));
+  assert.equal(await page.locator('input[name][value="guetteur"]').isChecked(), true);
+  assert.match(await page.locator('[data-earth-voice] p').allTextContents().then(text => text.join(" ")), /Ici le guetteur/);
   await finishClip();
   await phase("stored");
-  report.checks.push("Radio B captures the two real phrases sequentially before the final memory acknowledgement.");
+  report.checks.push("Radio B plays both real phrases in sequence and advances the selected voice/transcript before final acknowledgement.");
   await context.close();
 
   const reduced = await browser.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: "reduce" });
@@ -132,12 +152,19 @@ try {
   assert.equal(await small.locator("[data-biomask-audio-motion]").getAttribute("data-biomask-audio-motion"), "reduced");
   assert.equal(await small.locator("[data-biomask-audio-cursor]").count(), 0);
   assert.equal(await small.locator("audio").evaluate(audio => audio.volume), 0);
+  await small.locator('[data-biomask-audio-sampled="true"]').waitFor();
+  await small.getByRole("button", { name: "Mettre l’écoute en pause", exact: true }).click();
+  const reducedPlayer = small.locator("audio");
+  await reducedPlayer.evaluate(audio => { audio.currentTime = audio.duration * .25; });
+  await small.locator('[data-biomask-audio-progress="25"]').waitFor();
+  const futureBars = await small.locator("path[data-lit]").evaluateAll(paths => paths.slice(19).map(path => path.getAttribute("d")));
+  assert.ok(futureBars.every(path => / 69\.00V69\.00$/.test(path)), "reduced capture must not reveal future samples");
   assert.equal(await small.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
   await small.locator("[data-biomask-audio-phase]").screenshot({ path: resolve(out, "03-mobile-mouvement-reduit.png") });
   await small.getByRole("button", { name: "Interrompre l’écoute", exact: true }).click();
   await small.locator('[data-biomask-audio-phase="interrupted"]').waitFor();
   assert.match(await small.locator("[data-qa-completed]").textContent(), /radios-a/);
-  report.checks.push("390 px reduced-motion view has no sweep/overflow; muted playback and interruption preserve the confirmed memory.");
+  report.checks.push("390 px reduced-motion capture reveals only heard samples without sweep/overflow; muted pause and interruption preserve memory.");
   await reduced.close();
 
   const unavailable = await browser.newContext();
@@ -151,6 +178,25 @@ try {
   assert.ok(await missingPage.getByText("Audio indisponible · transcription conservée", { exact: true }).isVisible());
   report.checks.push("Missing media keeps an empty trace and explicit transcript fallback; confirmed gameplay memory survives.");
   await unavailable.close();
+  const partial = await browser.newContext();
+  const partialPage = await partial.newPage();
+  partialPage.on("pageerror", error => report.errors.push(error.message));
+  await partialPage.route("**/pirogue-radio.mp3", route => route.fulfill({ status: 404, body: "" }));
+  await partialPage.goto(base);
+  await partialPage.locator("[data-qa-capture]").click();
+  await partialPage.locator('[data-biomask-audio-phase="capturing"]').waitFor();
+  await partialPage.locator("[data-qa-next]").click();
+  await partialPage.locator("[data-qa-capture]").click();
+  await partialPage.waitForFunction(() => document.querySelector("audio").getAttribute("src")?.endsWith("guetteur-radio.mp3") && !document.querySelector("audio").paused);
+  assert.equal(await partialPage.locator('[data-earth-voice-unavailable]').getAttribute('data-earth-voice-unavailable'), "pirogue");
+  assert.equal(await partialPage.locator('input[name][value="guetteur"]').isChecked(), true);
+  await partialPage.locator("audio").evaluate(audio => { audio.playbackRate = 3; });
+  await partialPage.locator('[data-biomask-audio-phase="stored"]').waitFor();
+  assert.match(await partialPage.locator('[data-qa-completed]').textContent(), /radios-a,radios-b/);
+  assert.equal(await partialPage.locator('[data-biomask-audio-sampled]').getAttribute('data-biomask-audio-sampled'), 'true');
+  await partialPage.locator('[data-earth-voice]').screenshot({ path: resolve(out, "04-file-reprise.png") });
+  report.checks.push("A missing first B clip is named and skipped; the second real clip plays with its own selected transcript, and memory is preserved.");
+  await partial.close();
   assert.deepEqual(report.errors, []);
   report.passed = true;
 } catch (error) {
@@ -167,6 +213,8 @@ try {
   throw error;
 } finally {
   report.missingAssets = [...missing];
+  report.assets = Object.fromEntries(assets);
+  report.sourceSha256["scripts/qa-biomask-audio-v270.mjs"] = hash(readFileSync(fileURLToPath(import.meta.url)));
   writeFileSync(resolve(out, "report.json"), JSON.stringify(report, null, 2));
   await browser?.close();
   await new Promise(resolve => server.close(resolve));

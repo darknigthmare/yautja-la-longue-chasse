@@ -22,6 +22,7 @@ type VoiceSession = {
   index: number;
   output: CongoOutput;
   frequency: CongoFrequency;
+  unavailable: readonly CongoVoice["id"][];
 };
 const sourceFor = (session: VoiceSession) => base + session.queue[session.index].id + "-" + session.output + ".mp3";
 
@@ -47,6 +48,8 @@ const EarthCongoVoiceBank = forwardRef<EarthCongoVoiceBankHandle, {
   const recorded = CONGO_VOICES.filter(voice => congoVoiceRecorded(voice, view.completed));
   const hasSelection = recorded.includes(selected);
   const imitationDone = view.completed.includes("imitation");
+  const unavailable = session?.unavailable ?? [];
+  const playbackActive = session?.intent === "playback" && playing;
 
   useEffect(() => {
     const player = audio.current;
@@ -80,6 +83,7 @@ const EarthCongoVoiceBank = forwardRef<EarthCongoVoiceBankHandle, {
     currentSession.current = next;
     stopped.current = false;
     setSession(next);
+    if (next.intent === "capture") setSelected(next.queue[next.index]);
     setError(false);
     setPlaying(false);
     player.volume = Number.isFinite(volume) ? Math.max(0, Math.min(volume, 1)) : 0;
@@ -88,9 +92,7 @@ const EarthCongoVoiceBank = forwardRef<EarthCongoVoiceBankHandle, {
     setMedia("loading");
     void player.play().catch((reason: unknown) => {
       if (currentSession.current !== next || stopped.current || (reason instanceof DOMException && reason.name === "AbortError")) return;
-      setError(true);
-      setPlaying(false);
-      setMedia("failed");
+      mediaFailed(next);
     });
   }
 
@@ -101,16 +103,15 @@ const EarthCongoVoiceBank = forwardRef<EarthCongoVoiceBankHandle, {
       playSession(current, true);
       return;
     }
-    playSession({ key: ++sequence.current, intent: "playback", queue: [selected], index: 0, output, frequency: selected.frequency });
+    playSession({ key: ++sequence.current, intent: "playback", queue: [selected], index: 0, output, frequency: selected.frequency, unavailable: [] });
   }
 
   useImperativeHandle(captureRef, () => ({
     capture(frequency) {
       if (blocked) return;
       const queue = CONGO_VOICES.filter(voice => voice.frequency === frequency);
-      setSelected(queue[0]);
       // This call stays inside the successful interaction gesture, allowing game audio without autoplay tricks.
-      playSession({ key: ++sequence.current, intent: "capture", queue, index: 0, output: "radio", frequency });
+      playSession({ key: ++sequence.current, intent: "capture", queue, index: 0, output: "radio", frequency, unavailable: [] });
     },
   }));
 
@@ -123,6 +124,25 @@ const EarthCongoVoiceBank = forwardRef<EarthCongoVoiceBankHandle, {
     } else setMedia("ended");
   }
 
+  function mediaFailed(expected = currentSession.current) {
+    const current = currentSession.current;
+    if (!current || current !== expected || stopped.current) return;
+    const id = current.queue[current.index].id;
+    const unavailable = [...new Set([...current.unavailable, id])];
+    // A damaged first radio extract must not discard the next usable one. The
+    // native saved voice memory is untouched, and each unavailable clip is named.
+    if (current.intent === "capture" && current.index + 1 < current.queue.length) {
+      playSession({ ...current, unavailable, index: current.index + 1 });
+    } else {
+      const failed = { ...current, unavailable };
+      currentSession.current = failed;
+      setSession(failed);
+      setError(true);
+      setPlaying(false);
+      setMedia("failed");
+    }
+  }
+
   return <section className={styles.bank} aria-labelledby={group + "-title"} data-earth-voice>
     <header><h4 id={group + "-title"}><EarthSign id="voix" /> Mémoire vocale</h4>
       <span>{recorded.length} / 3 phrases</span></header>
@@ -130,9 +150,15 @@ const EarthCongoVoiceBank = forwardRef<EarthCongoVoiceBankHandle, {
       intent={session.intent} media={media} confirmed={view.completed.includes(session.frequency === "A" ? "radios-a" : "radios-b")}
       blocked={blocked} title={session.queue[session.index].title + (session.queue.length > 1 ? " · " + (session.index + 1) + "/" + session.queue.length : "")}
       frequency={session.frequency} muted={volume <= 0} />}
+    {unavailable.length > 0 && <p className={styles.unavailable} role="status" data-earth-voice-unavailable={unavailable.join(",")}>
+      {unavailable.length === 1 ? "Extrait indisponible" : "Extraits indisponibles"} : {CONGO_VOICES.filter(voice => unavailable.includes(voice.id)).map(voice => voice.title).join(", ")}.
+      {" "}Les transcriptions et la mémoire enregistrée restent disponibles.
+    </p>}
     {session?.intent === "capture" && (media === "playing" || media === "loading" || media === "paused") && <div className={styles.captureControls}>
       {media === "paused" && <button type="button" className="ghost-button" disabled={blocked}
         onClick={() => playSession(session, true)}>Reprendre l’écoute</button>}
+      {media === "playing" && <button type="button" className="ghost-button" disabled={blocked}
+        onClick={() => audio.current?.pause()}>Mettre l’écoute en pause</button>}
       <button type="button" className="ghost-button" disabled={blocked} onClick={stop}>Interrompre l’écoute</button>
     </div>}
     <fieldset className={styles.slots} disabled={blocked}>
@@ -154,8 +180,8 @@ const EarthCongoVoiceBank = forwardRef<EarthCongoVoiceBankHandle, {
       <label>Restitution <select value={output} disabled={blocked} onChange={event => {
         stop(); setOutput(event.currentTarget.value as CongoOutput);
       }}>{Object.entries(CONGO_OUTPUTS).map(([id, label]) => <option key={id} value={id}>{label}</option>)}</select></label>
-      <button type="button" className="ghost-button" disabled={blocked} onClick={() => { if (playing) stop(); else play(); }}>
-        {playing ? "Arrêter l’écoute" : media === "paused" && session?.intent === "playback" ? "Reprendre l’écoute" : "Écouter la phrase"}</button>
+      <button type="button" className="ghost-button" disabled={blocked} onClick={() => { if (playbackActive) audio.current?.pause(); else play(); }}>
+        {playbackActive ? "Mettre l’écoute en pause" : media === "paused" && session?.intent === "playback" ? "Reprendre l’écoute" : "Écouter la phrase"}</button>
       {!imitationDone && <button type="button" className="alien-button" disabled={!canTransmit || blocked}
         ref={transmitButton} data-earth-field-voice-transmit onClick={() => {
           if (onTransmit(selected.id + "-" + output)) play();
@@ -163,12 +189,16 @@ const EarthCongoVoiceBank = forwardRef<EarthCongoVoiceBankHandle, {
       {error && <span role="status">Lecture audio indisponible. La transcription reste accessible.</span>}
     </div>}
     <audio ref={audio} preload="none" data-earth-voice-audio onPlaying={() => {
-      if (!stopped.current) { setPlaying(true); setMedia("playing"); }
+      if (stopped.current || !currentSession.current) return;
+      if (blocked || document.hidden) { audio.current?.pause(); setPlaying(false); setMedia("paused"); return; }
+      if (!audio.current?.paused && !audio.current?.error) { setPlaying(true); setMedia("playing"); }
     }} onPause={() => {
       if (audio.current?.paused && !audio.current?.ended && !audio.current?.error && !stopped.current) { setPlaying(false); setMedia("paused"); }
-    }} onEnded={mediaEnded} onError={() => {
-      if (!stopped.current) { setError(true); setPlaying(false); setMedia("failed"); }
-    }} />
+    }} onSeeked={() => {
+      if (!stopped.current && audio.current?.paused && !audio.current?.ended && !audio.current?.error) {
+        setPlaying(false); setMedia("paused");
+      }
+    }} onEnded={mediaEnded} onError={() => { if (audio.current?.error) mediaFailed(); }} />
   </section>;
 });
 

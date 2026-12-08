@@ -48,10 +48,31 @@ export default function BiomaskAudioCaptureHudV270({ audio, source, intent, medi
   const hidden = useSyncExternalStore(subscribeVisibility, readHidden, serverFalse);
   const suspended = blocked || hidden;
   const [sample, setSample] = useState<{ source: string; envelope: BiomaskAudioEnvelopeV270 | null }>({ source: "", envelope: null });
-  const [frame, setFrame] = useState({ time: 0, duration: 0, analysisMs: 0 });
+  const [frame, setFrame] = useState({ source: "", time: 0, duration: 0, analysisMs: 0 });
   const analysisClock = useRef(0);
   const envelope = sample.source === source ? sample.envelope : null;
-  const phase = biomaskAudioPhaseV270({ intent, media, confirmed, analysisMs: frame.analysisMs, suspended });
+  const currentFrame = frame.source === source ? frame : { time: 0, duration: 0, analysisMs: 0 };
+  const phase = biomaskAudioPhaseV270({ intent, media, confirmed, analysisMs: currentFrame.analysisMs, suspended });
+
+  useEffect(() => {
+    const player = audio.current;
+    if (!player) return;
+    analysisClock.current = 0;
+    const sync = () => {
+      if (player.getAttribute("src") !== source) return;
+      setFrame({ source, time: player.currentTime, duration: Number.isFinite(player.duration) ? player.duration : 0,
+        analysisMs: analysisClock.current });
+    };
+    // Pausing, ending and seeking can happen between animation samples. Media
+    // events remain authoritative even when the visual animation loop is stopped.
+    const events = ["loadedmetadata", "durationchange", "timeupdate", "seeked", "pause", "ended"] as const;
+    for (const event of events) player.addEventListener(event, sync);
+    const first = requestAnimationFrame(sync);
+    return () => {
+      cancelAnimationFrame(first);
+      for (const event of events) player.removeEventListener(event, sync);
+    };
+  }, [audio, source]);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -97,20 +118,21 @@ export default function BiomaskAudioCaptureHudV270({ audio, source, intent, medi
       if (now - painted >= (reducedMotion ? 120 : 40)) {
         painted = now;
         const player = audio.current;
-        setFrame({ time: player?.currentTime ?? 0, duration: Number.isFinite(player?.duration) ? player!.duration : 0, analysisMs: analysisClock.current });
+        setFrame({ source, time: player?.currentTime ?? 0, duration: Number.isFinite(player?.duration) ? player!.duration : 0, analysisMs: analysisClock.current });
       }
       handle = requestAnimationFrame(render);
     };
     handle = requestAnimationFrame(render);
     return () => cancelAnimationFrame(handle);
-  }, [audio, media, phase, reducedMotion, suspended]);
+  }, [audio, media, phase, reducedMotion, source, suspended]);
 
-  const overview = reducedMotion || ["analysing", "stored", "finished", "paused", "interrupted"].includes(phase);
-  const trace = overview ? biomaskAudioOverviewV270(envelope) : sampleBiomaskAudioTraceV270(envelope, frame.time);
-  const duration = frame.duration || envelope?.duration || 0;
-  const progress = duration > 0 ? Math.max(0, Math.min(1, frame.time / duration)) : 0;
+  const overview = reducedMotion || ["analysing", "stored", "finished"].includes(phase);
+  const heardUntil = intent === "capture" && !["analysing", "stored"].includes(phase) ? currentFrame.time : undefined;
+  const trace = overview ? biomaskAudioOverviewV270(envelope, undefined, heardUntil) : sampleBiomaskAudioTraceV270(envelope, currentFrame.time);
+  const duration = currentFrame.duration || envelope?.duration || 0;
+  const progress = duration > 0 ? Math.max(0, Math.min(1, currentFrame.time / duration)) : 0;
   const complete = phase === "stored" || phase === "finished";
-  const analysisProgress = Math.min(1, frame.analysisMs / BIOMASK_AUDIO_ANALYSIS_MS_V270);
+  const analysisProgress = Math.min(1, currentFrame.analysisMs / BIOMASK_AUDIO_ANALYSIS_MS_V270);
   const cursor = phase === "analysing" ? analysisProgress : progress;
   const active = phase === "capturing" || phase === "playing" || phase === "analysing";
   const subtitle = media === "failed" ? "Audio indisponible · transcription conservée"
@@ -122,7 +144,7 @@ export default function BiomaskAudioCaptureHudV270({ audio, source, intent, medi
     <header className={styles.readout}>
       <span className={styles.channel}>Fréquence {frequency}</span>
       <strong role="status" aria-live="polite">{phaseLabels[phase]}</strong>
-      <span className={styles.clock} aria-hidden>{frame.time.toFixed(1)} s{duration > 0 ? " / " + duration.toFixed(1) : ""}</span>
+      <span className={styles.clock} aria-hidden>{currentFrame.time.toFixed(1)} s{duration > 0 ? " / " + duration.toFixed(1) : ""}</span>
     </header>
     <svg className={styles.band} viewBox="0 0 680 138" role="img" aria-label={envelope ? "Empreinte de la voix enregistrée" : "En attente des données audio"}>
       <g aria-hidden="true">

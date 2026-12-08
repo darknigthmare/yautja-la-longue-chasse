@@ -14,5 +14,6 @@
 .channel select { max-width: 100%; background: #1e2723; color: #f2e6ca; padding: .35rem; border: 1px solid #716454; }
 .channel label { display: inline-flex; flex-wrap: wrap; align-items: center; gap: .4rem; }
 .captureControls { display: flex; flex-wrap: wrap; gap: .5rem; }
+.unavailable { margin: 0; color: #e9b99b; font-size: .83rem; line-height: 1.5; }
 .channel .transcript { width: 100%; margin: 0; color: #d9e9d9; }
 @media (forced-colors: active) { .slot[data-selected="true"] { outline: 2px solid Highlight; } }

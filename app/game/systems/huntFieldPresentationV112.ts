@@ -76,7 +76,7 @@ export function describeHuntFieldWorkV112(input: HuntFieldWorkInputV112): HuntFi
  * unchanged. A distant work point is clamped to natural reach, never stretched. */
 function twoBone(target: RigPoint, first: RigPoint, second: RigPoint, bend: -1 | 1) {
   const a = Math.hypot(first.x, first.y), b = Math.hypot(second.x, second.y);
-  const distance = clamp(Math.hypot(target.x, target.y), Math.abs(a - b) + .01, a + b - .01);
+  const distance = clamp(Math.hypot(target.x, target.y), Math.abs(a - b) + 1e-9, a + b);
   const elbow = Math.acos(clamp((distance * distance - a * a - b * b) / (2 * a * b), -1, 1)) * bend;
   const upper = Math.atan2(target.y, target.x) - Math.atan2(b * Math.sin(elbow), a + b * Math.cos(elbow));
   const firstAngle = Math.atan2(first.y, first.x), secondAngle = Math.atan2(second.y, second.x);
@@ -86,24 +86,52 @@ const at = (frame: HunterRigFrame, bone: keyof HunterRigFrame['bones']) => trans
 
 /** The original articulated body, armor, dreadlocks and equipment all consume
  * this same frame. No replacement character or fabricated sprite clip exists. */
-export function solveHuntFieldWorkRigV112(input: HunterRigInput, work: HuntFieldWorkV112): HunterRigFrame {
+export function solveHuntFieldWorkRigV112(input: HunterRigInput, work: HuntFieldWorkV112,
+  retargetFrame: (frame: HunterRigFrame) => HunterRigFrame = frame => frame,
+): HunterRigFrame {
+  // Measure the selected anatomy before solving contacts. Retargeting a native
+  // solved pose afterward would move both feet and the blade off the body.
+  const solve = (pose: HunterRigInput) => retargetFrame(solveHunterRig(pose));
   const base: HunterRigInput = { ...input, pose: 'idle', phase: 0, facing: work.facing,
-    aimAngle: undefined, handAimAngle: undefined, recoil: 0, jointRotations: undefined,
+    aimAngle: undefined, handAimAngle: undefined, wristAimAngle: undefined, recoil: 0, jointRotations: undefined,
     rootOffset: undefined, rootRotation: 0 };
-  const standing = solveHunterRig(base);
+  const standing = solve(base);
+  const localPoint = (bone: keyof HunterRigFrame['bones']): RigPoint => ({
+    x: standing.localMatrices[bone].e, y: standing.localMatrices[bone].f,
+  });
   const kneel = work.settle * (1 - (work.pull ?? 0) * .62);
   const joints: NonNullable<HunterRigInput['jointRotations']> = {
     pelvis: -.06 * kneel, torso: .42 * kneel, head: .12 * kneel,
   };
   const posed: HunterRigInput = { ...base, rootOffset: { x: 12 * kneel, y: 60 * kneel }, jointRotations: joints };
-  const body = solveHunterRig(posed);
+  const pull = work.pull ?? 0;
+  // The blade occupies its real 13 world units between grip and work site.
+  // During skull lifting the front hand itself becomes the attachment point.
+  const frontTarget = { x: work.workPoint.x - work.facing * HUNT_FIELD_TOOL_LENGTH_V112 * .76 * (1 - pull),
+    y: work.workPoint.y - 2 * (1 - pull) };
+  const backTarget = { x: work.workPoint.x - work.facing * 6, y: work.workPoint.y + 1 };
+  let body = solve(posed);
+  const scale = Math.hypot(body.bones.root.a, body.bones.root.b);
+  const upperArm = localPoint('armFrontLower'), grip = localPoint('handFront');
+  grip.x += 6; grip.y += 13;
+  const reach = (Math.hypot(upperArm.x, upperArm.y) + Math.hypot(grip.x, grip.y)) * scale * .98;
+  const shoulder = at(body, 'armFrontUpper');
+  // A shorter-armed anatomy crouches farther instead of stretching its arm.
+  // Use the entire cut's horizontal span so the root does not chase each stroke.
+  const horizontal = Math.abs(frontTarget.x - work.stroke * 2 - shoulder.x) + 2 * (1 - pull);
+  if (scale > 0 && frontTarget.y > shoulder.y && horizontal < reach) {
+    const lowerBy = frontTarget.y - Math.sqrt(reach * reach - horizontal * horizontal) - shoulder.y;
+    posed.rootOffset = { x: 12 * kneel, y: (60 + clamp(lowerBy / scale, 0, 30)) * kneel };
+    body = solve(posed);
+  }
   const pelvisInverse = invertAffine(body.bones.pelvis);
   // Knees bend, while both original foot pivots remain planted at their idle
   // world positions. This affects artwork only; the PlayerState never moves.
-  for (const [upper, lower, foot, hip, first, second, bend] of [
-    ['legFrontUpper', 'legFrontLower', 'footFront', { x: 26, y: 22 }, { x: 16, y: 62 }, { x: 6, y: 61 }, 1],
-    ['legBackUpper', 'legBackLower', 'footBack', { x: -19, y: 23 }, { x: -18, y: 58 }, { x: -20, y: 66 }, -1],
+  for (const [upper, lower, foot, bend] of [
+    ['legFrontUpper', 'legFrontLower', 'footFront', 1],
+    ['legBackUpper', 'legBackLower', 'footBack', -1],
   ] as const) {
+    const hip = localPoint(upper), first = localPoint(lower), second = localPoint(foot);
     const target = transformPoint(pelvisInverse, at(standing, foot));
     const angles = twoBone({ x: target.x - hip.x, y: target.y - hip.y }, first, second, bend);
     joints[upper] = angles.upper; joints[lower] = angles.lower;
@@ -111,24 +139,28 @@ export function solveHuntFieldWorkRigV112(input: HunterRigInput, work: HuntField
     joints[foot] = -(joints.pelvis ?? 0) - angles.upper - angles.lower;
   }
   const torsoInverse = invertAffine(body.bones.torso);
-  const point = transformPoint(torsoInverse, work.workPoint);
-  for (const [upper, lower, shoulder, first, second, bend, offsetX] of [
-    ['armFrontUpper', 'armFrontLower', { x: 34, y: -73 }, { x: 24, y: 35 }, { x: 27, y: 55 }, -1, 0],
-    ['armBackUpper', 'armBackLower', { x: -39, y: -85 }, { x: -33, y: 35 }, { x: -10, y: 70 }, 1, -10],
+  for (const [upper, lower, hand, bend, worldTarget] of [
+    ['armFrontUpper', 'armFrontLower', 'handFront', -1, frontTarget],
+    ['armBackUpper', 'armBackLower', 'handBack', 1, backTarget],
   ] as const) {
-    const angles = twoBone({ x: point.x - shoulder.x + offsetX, y: point.y - shoulder.y }, first, second, bend);
+    const shoulder = localPoint(upper), first = localPoint(lower), second = localPoint(hand);
+    if (hand === 'handFront') { second.x += 6; second.y += 13; }
+    const point = transformPoint(torsoInverse, worldTarget);
+    const angles = twoBone({ x: point.x - shoulder.x, y: point.y - shoulder.y }, first, second, bend);
     // Enter/leave the pose continuously, including a restored mid-operation.
     joints[upper] = angles.upper * work.settle;
     joints[lower] = angles.lower * work.settle;
   }
-  return solveHunterRig(posed);
+  return solve(posed);
 }
 
 /** Admission uses the same original rig and real tool as the work renderer.
  * The feet stay planted, no segment stretches, and the complete ±2 px stroke
  * must stay in contact. Inspect/analyze ranges and collision remain independent.
  * Only the settled work phase needs contact; approach/secure are transitions. */
-export function huntFieldWorkReachableV112(site: Pick<HuntFieldWorkInputV112, 'player' | 'corpse'>): boolean {
+export function huntFieldWorkReachableV112(site: Pick<HuntFieldWorkInputV112, 'player' | 'corpse'>,
+  retargetFrame?: (frame: HunterRigFrame) => HunterRigFrame,
+): boolean {
   const work = describeHuntFieldWorkV112({ ...site, action: 'flay', elapsed: 1.6, duration: 3.2 });
   if (!work) return false;
   const input: HunterRigInput = {
@@ -140,7 +172,7 @@ export function huntFieldWorkReachableV112(site: Pick<HuntFieldWorkInputV112, 'p
   const center = work.workPoint.x - work.stroke * 2;
   for (const stroke of [-1, 0, 1]) {
     const sample = { ...work, stroke, workPoint: { x: center + stroke * 2, y: work.workPoint.y } };
-    const frame = solveHuntFieldWorkRigV112(input, sample);
+    const frame = solveHuntFieldWorkRigV112(input, sample, retargetFrame);
     if (Math.hypot(frame.anchors.handGrip.x - sample.workPoint.x, frame.anchors.handGrip.y - sample.workPoint.y) >
       HUNT_FIELD_TOOL_LENGTH_V112 - .1) return false;
   }
@@ -214,7 +246,8 @@ export function drawHuntFieldWorkV112(
   const hand = frame.anchors.handGrip;
   const dx = work.workPoint.x - hand.x, dy = work.workPoint.y - hand.y;
   const angle = Math.atan2(dy, dx), toolLength = HUNT_FIELD_TOOL_LENGTH_V112;
-  context.save(); context.globalAlpha = .95 * work.settle * (1 - (work.pull ?? 0));
+  const toolVisibility = work.action === 'harvest-skull' ? 1 - ease((work.progress - .31) / .13) : 1;
+  context.save(); context.globalAlpha = .95 * work.settle * toolVisibility;
   context.translate(hand.x, hand.y); context.rotate(angle);
   context.fillStyle = '#413c2d'; context.strokeStyle = '#ccb98d'; context.lineWidth = 1;
   context.fillRect(-4, -2.5, 7, 5); context.strokeRect(-4, -2.5, 7, 5);

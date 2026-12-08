@@ -13,23 +13,29 @@ const source = await readFile(canvasUrl, 'utf8');
 const built = await build({ stdin: { contents: `${source}
 export { makeGameState, makeEnemy, stepGame, hurtPlayer, damageEnemy, updateHuntRitesV77,
   riteContextV77, riteRuntimeOptionsV112, syncCarcassTransportV112, drawHuntRiteCorpsesV77,
-  createEmptyHunterAssetBank, renderGame, interact, finishTrophyExtraction, captureCheckpoint, resultFor, riteSourceLabelV77 };
+  createEmptyHunterAssetBank, renderGame, interact, finishTrophyExtraction, captureCheckpoint, resultFor, riteSourceLabelV77,
+  currentHuntFieldWorkV112, solvePlayerRigFrame, drawHunterLayeredParts, restoreCheckpoint, serializeActiveHuntCheckpoint };
 export { defaultSave } from './save';
 export { MISSION_BY_ID } from './data';
 export { startHuntRiteV77 } from './systems/ritesOfHuntV77';
 export { restoreRitesRuntimeV77, huntRiteMenuSnapshotV77 } from './systems/huntRitesRuntimeV77';
 export { deliverHarvestV112, harvestInventoryForV112 } from './systems/harvestInventoryV112';
-export { enemyTrophyGameplayForEnemyId } from './enemyTrophyGameplayV18';`,
+export { enemyTrophyGameplayForEnemyId } from './enemyTrophyGameplayV18';
+export { USER_HUNTER_VARIANTS, selectUserHunterVariant, userHunterVariantParts } from './userHunterVariants';
+export { describeSuspendedCorpseV270 } from './systems/huntRitualPresentationV270';
+export const decodeStoredCheckpoint = serialized => deserializeActiveHuntCheckpoint(JSON.parse(serialized));`,
   resolveDir: fileURLToPath(new URL('../app/game/', import.meta.url)), sourcefile: fileURLToPath(canvasUrl), loader: 'tsx' },
   bundle: true, write: false, format: 'cjs', platform: 'node', jsx: 'automatic',
   loader: { '.module.css': 'empty' }, external: ['react', 'react/jsx-runtime', 'react-dom'], logLevel: 'silent' });
 const mod = { exports: {} };
 runInNewContext(built.outputFiles[0].text, { module: mod, exports: mod.exports, require: createRequire(import.meta.url),
-  document: { hidden: false, hasFocus: () => true }, navigator: { getGamepads: () => [] } });
+  document: { hidden: false, hasFocus: () => true, createElement: () => ({ width: 0, height: 0, getContext: () => null }) },
+  navigator: { getGamepads: () => [] } });
 const r = mod.exports;
 const plain = x => JSON.parse(JSON.stringify(x));
-function fixture(archetype = 'colonial-marine', kill = true) {
+function fixture(archetype = 'colonial-marine', kill = true, variantId = null) {
   const save = r.defaultSave('2026-12-08T12:00:00.000Z'); save.inventory.fieldToolIds = ['flaying-tool'];
+  save.appearance = r.selectUserHunterVariant(save.appearance, variantId);
   const mission = r.MISSION_BY_ID['jungle-vey'];
   const state = r.makeGameState(mission, save.loadout, save.inventory, 'hunter', save.appearance, false, false, 7, save.exploration);
   state.world = { ...state.world, platforms: [], hazards: [], covers: [], climbables: [
@@ -65,14 +71,19 @@ function completeRite(f, action) {
   assert.equal(f.state.huntRites.operation, null); r.syncCarcassTransportV112(f.state);
 }
 function recorder() {
-  const calls = [];
+  const calls = [], paints = [], alphaStack = [];
   const context = new Proxy({ globalAlpha: 1, canvas: { width: 1280, height: 720 },
     getTransform: () => ({ a: 1, b: 0, c: 0, d: 1, e: 0, f: 0 }), measureText: text => ({ width: String(text).length * 7 }),
     createLinearGradient: () => ({ addColorStop() {} }), createRadialGradient: () => ({ addColorStop() {} }) }, {
-    get(target, prop) { return prop in target ? target[prop] : (...args) => { calls.push([prop, ...args]); }; },
+    get(target, prop) { return prop in target ? target[prop] : (...args) => {
+      calls.push([prop, ...args]);
+      if (prop === 'save') alphaStack.push(target.globalAlpha);
+      else if (prop === 'restore') target.globalAlpha = alphaStack.pop() ?? 1;
+      else paints.push({ op: prop, args, alpha: target.globalAlpha });
+    }; },
     set(target, prop, value) { target[prop] = value; return true; },
   });
-  return { context, calls };
+  return { context, calls, paints };
 }
 function artBank() {
   const assets = r.createEmptyHunterAssetBank();
@@ -210,13 +221,16 @@ test('native rendering keeps V18 equipment intact and reserves the actual human 
     'partId and objectKind are insufficient anatomical proof for this actual plaque');
   assert.equal(draw.calls.some(c => c[0] === 'drawImage' && c[1] === bank.humanSkullV270), false);
 
-  const human = fixture(); completeRite(human, 'flay');
-  const before = recorder(); r.drawHuntRiteCorpsesV77(before.context, human.state, bank, human.save.appearance);
+  const human = fixture(); human.save.appearance.trophyAdornmentId = 'none'; completeRite(human, 'flay');
+  const before = recorder(); r.drawHuntRiteCorpsesV77(before.context, human.state, bank);
   assert.equal(before.calls.some(c => c[0] === 'clip' && c[1] === 'evenodd'), false, 'unharvested body retains its head');
   startRite(human, 'harvest-skull');
   for (let i = 0; i < 58; i++) human.riteTick();
   const active = recorder(), ledgerBeforeDraw = JSON.stringify(human.state.huntRites);
-  r.drawHuntRiteCorpsesV77(active.context, human.state, bank, human.save.appearance);
+  r.drawHuntRiteCorpsesV77(active.context, human.state, bank);
+  assert.equal(active.calls.some(c => c[0] === 'drawImage' && c[1] === bank.humanSkullV270), false,
+    'the carcass pass cannot paint a held attachment behind its hunter');
+  r.drawHunterLayeredParts(active.context, human.state, human.save.loadout, human.save.appearance, bank, 1, true);
   assert.equal(JSON.stringify(human.state.huntRites), ledgerBeforeDraw, 'showing the lift cannot finish or grant the part');
   const head = active.calls.find(c => c[0] === 'drawImage' && c[1] === bank.humanSkullV270);
   assert.ok(head, 'the dedicated human asset is used by the real active gesture');
@@ -226,7 +240,167 @@ test('native rendering keeps V18 equipment intact and reserves the actual human 
     'the legacy horned alien head cannot replace the human');
   for (let i = 0; i < 100 && human.state.huntRites.operation; i++) human.riteTick();
   assert.equal(human.state.huntRites.completedEventIds.filter(id => id === 'harvest-skull:body').length, 1);
-  const finished = recorder(); r.drawHuntRiteCorpsesV77(finished.context, human.state, bank, human.save.appearance);
+  const finished = recorder(); r.drawHuntRiteCorpsesV77(finished.context, human.state, bank);
   assert.ok(finished.calls.some(c => c[0] === 'clip' && c[1] === 'evenodd'), 'the completed receipt removes the head region from the remaining carcass');
   assert.equal(finished.calls.some(c => c[0] === 'drawImage' && c[1] === bank.humanSkullV270), false, 'the secured part no longer floats over the corpse');
+  r.drawHunterLayeredParts(finished.context, human.state, human.save.loadout, human.save.appearance, bank, 1, true);
+  assert.equal(finished.calls.some(c => c[0] === 'drawImage' && c[1] === bank.humanSkullV270), false, 'a completed extraction no longer paints the held skull');
+});
+
+test('mid-extraction draws the held skull over native and custom legs and armor, with the gripping hand in front', () => {
+  for (const variantId of [null, 'series03-bone-shield-spear', 'series03-gold-trophy-red-cape']) {
+    const f = fixture('colonial-marine', true, variantId), bank = artBank(), appearance = f.save.appearance;
+    appearance.trophyAdornmentId = 'none'; appearance.skinPatternIdV146 = undefined;
+    appearance.chromaticsV113 = null; appearance.piecesV146 = {};
+    const image = id => ({ fixtureId: id, src: `fixture:${id}`, width: 256, height: 384,
+      complete: true, naturalWidth: 256, naturalHeight: 384 });
+    let leg, armor, hand;
+    if (variantId) {
+      const parts = r.userHunterVariantParts(appearance);
+      appearance.userVariant.slotColors = Object.fromEntries(parts.map(part => [part.slot, null]));
+      for (const part of parts) bank.hunterUserVariants[part.id] = image(part.id);
+      leg = bank.hunterUserVariants[parts.find(part => part.slot === 'thigh-front').id];
+      armor = bank.hunterUserVariants[parts.find(part => part.slot === 'chest').id];
+      hand = bank.hunterUserVariants[parts.find(part => part.slot === 'hand-front').id];
+    } else {
+      for (const part of Object.keys(bank.hunterBodyParts)) bank.hunterBodyParts[part] = image(part);
+      bank.hunterArmor.knee = image('native-knee-plate');
+      leg = bank.hunterBodyParts['thigh-front']; armor = bank.hunterArmor.knee; hand = bank.hunterBodyParts['hand-front'];
+    }
+    startRite(f, 'harvest-skull'); while (r.currentHuntFieldWorkV112(f.state).progress < .62) f.riteTick();
+    const draw = recorder(); r.drawHunterLayeredParts(draw.context, f.state,
+      { ...f.save.loadout, weaponIds: [], gearIds: [] }, appearance, bank, 1, true);
+    const images = draw.calls.filter(([op]) => op === 'drawImage').map(([, image]) => image);
+    const headIndex = images.indexOf(bank.humanSkullV270);
+    assert.ok(headIndex > images.lastIndexOf(leg) && images.lastIndexOf(leg) >= 0, `${variantId ?? 'native'}: head clears the knee`);
+    assert.ok(headIndex > images.lastIndexOf(armor) && images.lastIndexOf(armor) >= 0, `${variantId ?? 'native'}: armor cannot hide the head`);
+    assert.ok(images.lastIndexOf(hand) > headIndex, `${variantId ?? 'native'}: fingers cover the held head`);
+    assert.equal(images.filter(image => image === bank.humanSkullV270).length, 1, 'one anatomical head per actor');
+    assert.equal(images.filter(image => image === bank.hunterTrophies['trophy-spine']).length, 8);
+  }
+});
+
+test('the actual hunt solver plants each selected anatomy before solving the working hand', () => {
+  const variants = r.USER_HUNTER_VARIANTS.filter(variant => variant.bindPoints);
+  assert.ok(variants.length >= 76);
+  const point = (frame, bone) => ({ x: frame.bones[bone].e, y: frame.bones[bone].f });
+  const distance = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
+  for (const variant of variants) for (const facing of [-1, 1]) {
+    const f = fixture('colonial-marine', true, variant.id), p = f.state.player;
+    p.facing = facing;
+    const corpse = f.state.huntRites.corpses[0];
+    corpse.x = p.x + p.width / 2 + facing * 30; f.enemy.x = corpse.x - f.enemy.width / 2;
+    f.state.elapsed = 0;
+    const standing = r.solvePlayerRigFrame(f.state, p, undefined, undefined, f.save.appearance);
+    f.state.elapsed = 1;
+    startRite(f, 'flay'); for (let i = 0; i < 30; i++) f.riteTick();
+    const frame = r.solvePlayerRigFrame(f.state), work = r.currentHuntFieldWorkV112(f.state);
+    assert.ok(work); assert.equal(work.facing, facing);
+    for (const foot of ['footFront', 'footBack']) for (const key of ['a', 'b', 'c', 'd', 'e', 'f']) {
+      assert.ok(Math.abs(frame.bones[foot][key] - standing.bones[foot][key]) < 1e-6, `${variant.id}/${facing}: planted ${foot}.${key}`);
+    }
+    for (const [upper, lower] of [['armFrontUpper', 'armFrontLower'], ['armFrontLower', 'handFront'],
+      ['legFrontUpper', 'legFrontLower'], ['legFrontLower', 'footFront']]) {
+      assert.ok(Math.abs(distance(point(frame, upper), point(frame, lower)) -
+        distance(point(standing, upper), point(standing, lower))) < 1e-6, `${variant.id}: authored ${upper} length`);
+    }
+    assert.ok(distance(frame.anchors.handGrip, work.workPoint) <= 13, `${variant.id}: visible blade reaches the actual corpse`);
+    assert.deepEqual(frame, r.solvePlayerRigFrame(f.state, p, undefined, undefined, f.save.appearance),
+      'simulation appearance and explicit render appearance resolve the same frame');
+  }
+});
+
+test('native admission uses selected arm proportions and refreshes the cosmetic choice even while paused', () => {
+  for (const [variantId, offset, customAccepts] of [
+    ['series03-bone-shield-spear', 58, false], ['ref10-heavy-cannon-statue', 69, true],
+  ]) {
+    const f = fixture(), corpse = f.state.huntRites.corpses[0];
+    corpse.x = f.state.player.x + f.state.player.width / 2 + offset;
+    f.enemy.x = corpse.x - f.enemy.width / 2;
+    assert.equal(r.riteRuntimeOptionsV112(f.state).worksiteReachable(corpse), !customAccepts);
+    f.save.appearance = r.selectUserHunterVariant(f.save.appearance, variantId);
+    f.state.paused = true; f.tick();
+    assert.equal(f.state.fieldWorkAppearanceV270, f.save.appearance);
+    f.state.paused = false;
+    const options = r.riteRuntimeOptionsV112(f.state);
+    assert.equal(options.worksiteReachable(corpse), customAccepts, `${variantId}: admission follows this anatomy`);
+    const started = r.startHuntRiteV77(f.state.huntRites, 'body', 'flay', r.riteContextV77(f.state));
+    assert.equal(started.accepted, customAccepts, started.message);
+  }
+});
+
+test('checkpoint storage omits field appearance and a restored hunt retains the current cosmetic choice', () => {
+  const original = fixture('colonial-marine', true, 'series03-bone-shield-spear');
+  startRite(original, 'flay'); original.riteTick();
+  const checkpoint = r.captureCheckpoint(original.state, 'resume');
+  assert.equal('fieldWorkAppearanceV270' in checkpoint, false);
+  const encoded = JSON.stringify(r.serializeActiveHuntCheckpoint(checkpoint, 0));
+  assert.equal(encoded.includes('fieldWorkAppearanceV270'), false);
+  assert.equal(encoded.includes('series03-bone-shield-spear'), false);
+  const decoded = r.decodeStoredCheckpoint(encoded); assert.ok(decoded);
+  const resumed = fixture('colonial-marine', true, 'series03-gold-trophy-red-cape');
+  resumed.state = r.restoreCheckpoint(resumed.state, decoded.checkpoint, 'resume');
+  assert.equal(resumed.state.elapsed, checkpoint.elapsed, resumed.state.message);
+  assert.equal(resumed.state.fieldWorkAppearanceV270, resumed.save.appearance);
+  assert.equal(resumed.state.fieldWorkAppearanceV270.userVariant.variantId, 'series03-gold-trophy-red-cape');
+  assert.deepEqual(plain(resumed.state.huntRites.completedEventIds), plain(checkpoint.huntRites.completedEventIds));
+});
+
+test('field work stows cosmetic hand props and removes the blade before the skull occupies that hand', () => {
+  for (const [variantId, slot] of [['series03-bone-shield-spear', 'shield'], ['series03-gold-trophy-red-cape', 'held-trophy']]) {
+    const f = fixture('colonial-marine', true, variantId), appearance = f.save.appearance;
+    const parts = r.userHunterVariantParts(appearance), carried = parts.find(part => part.slot === slot);
+    assert.ok(carried);
+    appearance.userVariant.slotColors = Object.fromEntries(parts.map(part => [part.slot, null]));
+    const originalSelection = JSON.stringify(appearance), bank = artBank();
+    for (const part of parts) bank.hunterUserVariants[part.id] = {
+      fixtureId: part.id, width: 256, height: 384, complete: true, naturalWidth: 256, naturalHeight: 384,
+    };
+    startRite(f, 'harvest-skull');
+    for (const progress of [.3, .62]) {
+      while (r.currentHuntFieldWorkV112(f.state).progress < progress) f.riteTick();
+      const draw = recorder();
+      r.drawHunterLayeredParts(draw.context, f.state, { ...f.save.loadout, weaponIds: [], gearIds: [] }, appearance, bank, 1, true);
+      assert.equal(draw.calls.some(([op, img]) => op === 'drawImage' && img?.fixtureId === carried.id), false);
+      const blade = draw.paints.find(paint => paint.op === 'fillRect' && paint.args.join(',') === '-4,-2.5,7,5');
+      assert.ok(blade); assert.equal(blade.alpha > 0, progress < .44, 'blade is visible for incision and stowed during lift');
+    }
+    f.state.damageTaken++; f.riteTick(); assert.equal(f.state.huntRites.operation, null);
+    const released = recorder();
+    r.drawHunterLayeredParts(released.context, f.state, { ...f.save.loadout, weaponIds: [], gearIds: [] }, appearance, bank, 1, true);
+    assert.ok(released.calls.some(([op, img]) => op === 'drawImage' && img?.fixtureId === carried.id), `${slot} returns when hands are released`);
+    assert.equal(JSON.stringify(appearance), originalSelection, 'stowing does not change the selected equipment');
+  }
+});
+
+test('native cutting bursts originate at the real working point for flaying and skull harvest', () => {
+  for (const action of ['flay', 'harvest-skull']) {
+    const f = fixture('colonial-marine', true, 'series03-bone-shield-spear'); startRite(f, action);
+    let found = false;
+    for (let i = 0; i < 30 && !found; i++) {
+      const work = r.currentHuntFieldWorkV112(f.state);
+      f.state.goreParticles = []; f.riteTick();
+      if (!f.state.goreParticles.length) continue;
+      assert.ok(f.state.goreParticles.every(p => p.x === work.workPoint.x && p.y === work.workPoint.y), action);
+      assert.ok(Math.abs(work.workPoint.y - (f.state.huntRites.corpses[0].y - 20)) > 1, 'fixture distinguishes the anatomical point from the previous generic offset');
+      found = true;
+    }
+    assert.equal(found, true, `${action}: real work stroke emitted`);
+  }
+});
+
+test('a suspended native carcass drips from its head, then from its remaining neck after a real skull receipt', () => {
+  for (const skullRemoved of [false, true]) {
+    const f = fixture(); if (skullRemoved) completeRite(f, 'harvest-skull');
+    completeRite(f, 'flay'); completeRite(f, 'carry'); completeRite(f, 'hang');
+    const corpse = f.state.huntRites.corpses[0];
+    f.state.elapsed = (Math.floor(f.state.elapsed * 1.5) + 1) / 1.5 + .001;
+    const pose = r.describeSuspendedCorpseV270({ corpse, width: f.enemy.width, height: f.enemy.height, elapsed: f.state.elapsed });
+    assert.ok(pose);
+    const origin = skullRemoved ? pose.neck : pose.head;
+    f.state.goreParticles = []; r.updateHuntRitesV77(f.state, .05);
+    assert.equal(f.state.goreParticles.length, 1);
+    assert.equal(f.state.goreParticles[0].x, origin.x); assert.equal(f.state.goreParticles[0].y, origin.y);
+    assert.notDeepEqual(plain(pose.neck), plain(pose.head), 'the two emitters are spatially distinct');
+  }
 });

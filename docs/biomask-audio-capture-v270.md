@@ -21,6 +21,11 @@ une voix déjà enregistrée. Un retour `false`, y compris un échec d’écritu
 lance ni le média, ni la bande, ni un message de réussite. Le chargement d’une
 partie contenant déjà les voix ne déclenche pas rétroactivement de capture.
 
+L’audit de la suite V270 confirme que cette banque Congo est le seul parcours
+d’enregistrement vocal implémenté. Les leurres sonores de Hunt et d’Isles sont
+des gadgets de diversion : ils ne capturent pas de phrase et ne déclenchent donc
+pas cet affichage d’enregistrement.
+
 ## Présentation et audio
 
 - Bande SVG rouge, glyphes géométriques, repères fins, trace et curseur de capture.
@@ -28,19 +33,29 @@ partie contenant déjà les voix ne déclenche pas rétroactivement de capture.
   interruption et média indisponible.
 - L’enveloppe est calculée sur le PCM décodé du MP3 existant. La fenêtre de trace
   suit `HTMLAudioElement.currentTime`, y compris après un changement de position.
+  Les événements du média synchronisent aussi la trace et le temps en pause,
+  lorsque la boucle d’animation est arrêtée. Un changement de fichier remet
+  l’horloge de présentation à zéro.
   Aucune amplitude aléatoire n’est présentée comme une mesure.
 - Aucun accès au microphone : seules les voix de jeu de
   `public/game/interface/v212/terre-voix/` sont lues/décodées.
 - Un fichier absent ou non décodable conserve une trace vide. La transcription
   et la progression confirmée restent utilisables. Une erreur de décodeur garde
   priorité sur l’événement `pause` que le navigateur peut émettre ensuite.
+  Si le premier extrait B est indisponible, la file tente le second extrait réel
+  et nomme l’extrait manquant. La sélection et la transcription suivent toujours
+  la phrase effectivement lue dans cette file.
 - Le volume est celui déjà fourni par les réglages de voix ; le mode muet garde
   le retour visuel. La lecture audio reste assurée par l’élément média existant,
   sans reroutage Web Audio susceptible de le rendre silencieux.
 - Pause du jeu et onglet caché arrêtent le média. La reprise de l’écoute est
   explicite. L’horloge d’analyse ne progresse pas pendant la suspension.
-- `prefers-reduced-motion` affiche l’enveloppe entière stable, sans balayage.
-  Le statut accessible et le chronomètre restent disponibles.
+  Capture et relecture possèdent aussi une commande manuelle de pause ; reprendre
+  conserve la position d’écoute. En mouvement normal, la pause conserve la fenêtre
+  de trace courante, sans afficher prématurément le reste de la phrase.
+- `prefers-reduced-motion` affiche une enveloppe fixe, sans balayage. Pendant la
+  capture, seuls les échantillons déjà atteints sont révélés ; l’enveloppe complète
+  apparaît à l’analyse. Le statut accessible et le chronomètre restent disponibles.
 - Le changement de média annule l’ancien chargement. Le démontage annule la
   boucle visuelle, arrête/décharge le média et ferme le contexte de décodage.
 
@@ -58,7 +73,7 @@ Le signal dessiné est une enveloppe d’amplitude, pas un spectrogramme scienti
 | `app/game/systems/biomaskAudioCaptureV270.ts` | Enveloppe, échantillonnage, phases et horloge testables. |
 | `app/game/systems/earthCongoVoice.ts` | Filtrage fréquence/contrat/action/réussite, sans mutation parallèle. |
 
-## Vérification
+## Vérification de la révision initiale
 
 Commandes ciblées :
 
@@ -93,6 +108,36 @@ banque, des deux modules purs et de la fixture réussit (`tsc`, aucune émission
 résolution bundler, JSX React, déclarations CSS du dépôt). Le premier typecheck
 global a été interrompu par l’environnement (`exit 137`) et n’est pas présenté
 comme réussi.
+
+## Vérification de la suite V270
+
+La suite ajoute un test de la révélation temporelle en mouvement réduit et
+étend le parcours navigateur pour les défauts constatés lors de l’audit.
+
+```sh
+node --experimental-strip-types --test tests/biomask-audio-capture-v270.test.mjs tests/earth-congo-voice.test.mjs
+BIOMASK_QA_OUTPUT=production/hunt-feedback-v270/followthrough/biomask CHROMIUM_EXECUTABLE=/tmp/chromium node scripts/qa-biomask-audio-v270.mjs
+```
+
+**8 tests Node et 9 contrôles navigateur réussissent**, sans erreur de page ni
+ressource nécessaire manquante hors pannes injectées. Le lint ciblé ne rapporte
+aucune erreur ; l’avertissement antérieur sur la vignette `img` demeure.
+
+Les contrôles supplémentaires suivent une pause manuelle de relecture, deux
+changements de position pendant la pause, la transcription du deuxième extrait
+B, les échantillons futurs encore masqués en mouvement réduit et une fréquence
+B dont seul le premier fichier est volontairement absent. Le second fichier
+est alors effectivement lu et décodé. Les garanties de sauvegarde sont toujours
+vérifiées avec le réducteur de production.
+
+Le rapport et les quatre captures de cette exécution sont conservés dans
+`production/hunt-feedback-v270/followthrough/biomask/`, séparément des preuves
+initiales. Le rapport enregistre les empreintes SHA-256 du bundle, des sources
+compilées, du script de vérification et des médias servis. Les vues de la capture
+mobile en pause et de la reprise du deuxième extrait B ont été inspectées :
+trace partielle lisible, absence de débordement à 390 px, nom du fichier
+indisponible et transcription du guetteur cohérents. Ces captures fixes ne
+prouvent pas une fidélité temporelle au film.
 
 ## Références et limites artistiques
 

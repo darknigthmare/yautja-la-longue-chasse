@@ -4,7 +4,7 @@ import type {PlayerInventory} from "./types";
 import {enemyV7ForId} from "./enemyRosterV7";
 import {ecologyV8EnemyForId} from "./ecologyV8";
 import {CONSERVATION_STEPS_V112,HARVEST_DEPOT_LIMIT_V112,SPECIMEN_STAGE_LABELS_V112,
-  harvestInventoryForV112,flayingToolWorkMultiplierV112,type FieldSpecimenV112} from "./systems/harvestInventoryV112";
+  harvestInventoryForV112,flayingToolWorkMultiplierV112,fieldToolWearPerUseV112,type FieldSpecimenV112} from "./systems/harvestInventoryV112";
 import styles from "./ConservationPanelV112.module.css";
 import {DEFAULT_HUNT_GAMEPAD_V112,HUNT_GAMEPAD_LABELS_V112,type HuntGamepadButtonsV112} from "./systems/huntAccessibilityV112";
 
@@ -47,7 +47,7 @@ export default function ConservationPanelV112({inventory,clanMarks,disabled=fals
     </div><strong>{ledger.specimens.length}/{HARVEST_DEPOT_LIMIT_V112} prises · {clanMarks} marques</strong></div>
     <div className={styles.tool}><div><h3>Entretien du Flaying Tool</h3>
       <p>{owned?"État "+ledger.toolCondition+"/100 · durée de travail ×"+flayingToolWorkMultiplierV112(ledger.toolCondition).toFixed(2):"Outil non acquis : disponible à l’armurerie."}</p>
-      <p>Une opération achevée use de 5 points. Un geste interrompu ne coûte rien. Un outil émoussé reste utilisable ; l’affûtage au poste est gratuit.</p>
+      <p>Une opération achevée use de {fieldToolWearPerUseV112(ledger.reinforcedTool)} points{ledger.reinforcedTool?" avec votre outil renforcé":""}. Un geste interrompu ne coûte rien. Un outil émoussé reste utilisable ; l’affûtage au poste est gratuit.</p>
       </div><button type="button" className="button" disabled={disabled||!owned||ledger.toolCondition===100}
         onClick={()=>act("repair","flaying-tool")}>Affûter gratuitement</button></div>
     <p className={styles.legend}>Étapes : Nettoyer · 2 marques / 3 gestes → Traiter · 4 / 4 → Sécher · 3 / 5 → Monter · 5 / 3. Le coût est payé une seule fois à l’engagement de chaque étape. Jusqu’à 16 opérations en parallèle. Suspendre libère un poste en conservant la prise, les marques déjà payées et les gestes enregistrés ; reprendre ne coûte rien.</p>

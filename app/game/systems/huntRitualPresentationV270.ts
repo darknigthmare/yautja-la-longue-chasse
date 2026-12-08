@@ -11,6 +11,7 @@ export interface SuspendedCorpseV270 {
   anchor: RitualPointV270;
   ankles: RitualPointV270;
   head: RitualPointV270;
+  neck: RitualPointV270;
   /** Rotation of the inverted body from the cable's actual ankle point. */
   rotation: number;
   cableLength: number;
@@ -51,6 +52,7 @@ export function describeSuspendedCorpseV270(input: SuspendedCorpseInputV270): Su
   const headY = bodyHeight * .88;
   return { anchor: { ...support }, ankles,
     head: { x: ankles.x - Math.sin(rotation) * headY, y: ankles.y + Math.cos(rotation) * headY },
+    neck: { x: ankles.x - Math.sin(rotation) * bodyHeight * .75, y: ankles.y + Math.cos(rotation) * bodyHeight * .75 },
     rotation, cableLength: Math.hypot(ankles.x - support.x, ankles.y - support.y),
     cableSlack: hoisting ? (1 - progress) * 9 : 0,
     bodyHeight, bodyWidth, limbSway: input.reducedMotion ? 0 : Math.sin(age * 2.45 - .4) * .045 * Math.exp(-age * .3),
@@ -90,7 +92,7 @@ export function drawSuspendedCorpseV270(context: CanvasRenderingContext2D, pose:
   }
   else if (options.drawBody) options.drawBody(context, { x: -w / 2, y: 1, width: w, height: h });
   else {
-    const explicit = options.flayed && !options.reducedGore && profile.id !== 'synthetic';
+    const explicit = options.flayed && !options.reducedGore && profile.id !== 'synthetic' && profile.id !== 'mechanical';
     const flesh = explicit ? options.kind === 'yautja' ? '#4d6337' : '#762631' : '#26332f';
     const light = explicit ? options.kind === 'yautja' ? '#7c9657' : '#b25a58' : '#48574d';
     const dark = explicit ? '#35171b' : '#15231d';

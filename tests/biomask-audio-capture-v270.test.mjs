@@ -34,6 +34,16 @@ test("Pause et seek suivent le même temps média sans fabriquer une nouvelle ca
   assert.equal(biomaskAudioPhaseV270({ intent: "playback", media: "failed", confirmed: true, analysisMs: 2000 }), "unavailable");
 });
 
+test("La capture à mouvements réduits révèle seulement la portion déjà entendue", () => {
+  const envelope = { duration: 8, peaks: [0.2, 0.4, 0.6, 0.8, 1, 0.5, 0.3, 0.1] };
+  assert.deepEqual(biomaskAudioOverviewV270(envelope, 8, 0), Array(8).fill(0));
+  assert.deepEqual(biomaskAudioOverviewV270(envelope, 8, 2), [0.2, 0.4, 0, 0, 0, 0, 0, 0]);
+  assert.deepEqual(biomaskAudioOverviewV270(envelope, 8, 5), [0.2, 0.4, 0.6, 0.8, 1, 0, 0, 0]);
+  assert.deepEqual(biomaskAudioOverviewV270(envelope, 8, 99), envelope.peaks);
+  assert.deepEqual(biomaskAudioOverviewV270(envelope, 8), envelope.peaks, "a stored phrase may display its complete overview");
+  assert.deepEqual(biomaskAudioOverviewV270(envelope, 8, NaN), Array(8).fill(0));
+});
+
 test("Mémorisé dépend du journal confirmé, jamais du seul chronomètre ou du chargement audio", () => {
   const input = { intent: "capture", media: "ended", confirmed: false, analysisMs: 5000 };
   assert.equal(biomaskAudioPhaseV270(input), "analysing");

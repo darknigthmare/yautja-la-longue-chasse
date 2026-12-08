@@ -56,15 +56,19 @@ export function sampleBiomaskAudioTraceV270(
   });
 }
 
-/** Full-clip trace for the analysis/paused/reduced-motion view. */
-export function biomaskAudioOverviewV270(envelope: BiomaskAudioEnvelopeV270 | null, columns = BIOMASK_AUDIO_COLUMNS_V270): number[] {
+/** Fixed trace for analysis/reduced motion. During capture, only samples at or
+ * before throughSeconds are exposed: decoding a file is not hearing its future. */
+export function biomaskAudioOverviewV270(envelope: BiomaskAudioEnvelopeV270 | null,
+  columns = BIOMASK_AUDIO_COLUMNS_V270, throughSeconds?: number): number[] {
   const count = Math.round(clamp(columns, 1, 256));
   if (!envelope?.peaks.length) return Array(count).fill(0);
+  const heard = throughSeconds === undefined ? envelope.peaks.length
+    : envelope.duration > 0 ? Math.floor(clamp(throughSeconds, 0, envelope.duration) / envelope.duration * envelope.peaks.length) : 0;
   return Array.from({ length: count }, (_, column) => {
     const from = Math.floor(column * envelope.peaks.length / count);
     const to = Math.max(from + 1, Math.floor((column + 1) * envelope.peaks.length / count));
     let peak = 0;
-    for (let index = from; index < Math.min(to, envelope.peaks.length); index += 1) peak = Math.max(peak, clamp(envelope.peaks[index], 0, 1));
+    for (let index = from; index < Math.min(to, heard); index += 1) peak = Math.max(peak, clamp(envelope.peaks[index], 0, 1));
     return peak;
   });
 }
