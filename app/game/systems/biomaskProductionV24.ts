@@ -3,6 +3,7 @@ import { MASK_OPTIONS } from "../hunterLookOptions";
 import { referenceBiomaskV62, preservedBiomaskV62 } from "../biomaskCatalogueV62";
 import { conceptBiomaskV133 } from "../conceptBiomasksV133";
 import { hunterMaskRigPath, hunterMaskThumbnailPath } from "../hunterVisuals";
+import { HUNTER_PRESETS } from "../hunterLore";
 
 /**
  * Current ACTUAL selectable mask IDs only: not all masks in the art bible,
@@ -21,6 +22,10 @@ export interface BiomaskProductionRecordV24 {
   thumbnailPath: string;
   rigPath: string;
   originalSharedShapeId: string | null;
+  /** Existing character presets using this mask ID, not rights to share art. */
+  usedByPresetIds: readonly string[];
+  /** A shared preset assignment requires source review before a unique 1:1 claim. */
+  multiplePresetUsers: boolean;
   /** A PNG/webp being registered does not mean a real checked file exists. */
   actualFileVerified: false;
   sourceFidelityCertified: false;
@@ -62,6 +67,8 @@ export const CURRENT_BIOMASK_PRODUCTION_V24: readonly BiomaskProductionRecordV24
       evidence:preserved ? "inherited-shape-not-unique" : "registered-path-unverified",
       thumbnailPath:hunterMaskThumbnailPath(id),rigPath:hunterMaskRigPath(id),
       originalSharedShapeId:preserved?.legacyMaskId ?? null,
+      usedByPresetIds:HUNTER_PRESETS.filter(p=>p.biomaskId===id).map(p=>p.id),
+      multiplePresetUsers:HUNTER_PRESETS.filter(p=>p.biomaskId===id).length>1,
       actualFileVerified:false,sourceFidelityCertified:false,
       distinctShapeCertified:false,ownershipGranted:false,
       requiredViews:VIEWS,requiredMotions:MOTIONS,productionTasks:TASKS,
@@ -77,6 +84,9 @@ export const BIOMASK_PRODUCTION_COUNTS_V24 = Object.freeze({
   sourceFidelityCertified:0,
   actualFileVerifiedInStaticCatalogue:0,
   distinctShapesCertified:0,
+  hunterPresets:HUNTER_PRESETS.length,
+  presetsWithMask:HUNTER_PRESETS.filter(p=>p.biomaskId!==null).length,
+  masksUsedByMultiplePresets:CURRENT_BIOMASK_PRODUCTION_V24.filter(x=>x.multiplePresetUsers).length,
 });
 
 export function biomaskProductionByIdV24(id: unknown): BiomaskProductionRecordV24 | null {
