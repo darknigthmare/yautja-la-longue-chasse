@@ -1,5 +1,14 @@
 # Production gameplay — Recrutements, fidélité, équipements et propriétés
 
+## V23 — Maîtrise de combat réelle des compagnons à partir des chasses de loyauté
+
+- **[Bible V23 et recette de gameplay](compagnons-maitrise-combat-loyaute-v23.md)** : 2, 4 ou 6 vrais débriefs + seuils d'XP issus de reçus validés → bonus d'attaque +1 / +2 / +3 dans la chasse ; ne remplace ni rang, ni identité, ni les +2 d'un serment pledged déjà présent.
+- **[Projection de campagne](../../app/game/systems/companionCooperationCombatV23.ts)** : sélection de la vraie triade, coque/alcôve, accord, disponibilité, validité des chasses et fenêtre temporelle. Aucun second compteur d'XP ni sauvegarde créée.
+- **[Caps combat légères](../../app/game/systems/companionCooperationMathV23.ts)** et **[frappe dans la vraie simulation](../../app/game/systems/huntInsertion.ts)** : seules les attaques réellement déclenchées reçoivent le bonus ; pas de PV changés ni de manipulation des checkpoints.
+- **[HuntCanvas](../../app/game/HuntCanvas.tsx), [GameClient](../../app/game/GameClient.tsx) et [quartiers](../../app/game/CompanionResidencePanel.tsx)** : préparation avant mission, statistiques figées pendant la chasse et lecture des débriefs confirmés.
+- **[Tests](../../tests/companion-cooperation-combat-v23.test.mjs)** et [CI](../../.github/workflows/companion-cooperation-v23.yml) : cycle d'acquisition réel, six chasses/choix, fraude, indépendance, combat et régressions. **QA du SHA final en attente, PR non fusionnée.**
+
+
 ## V22 — Registre de production des sprites modulaires et animations 1:1 (huit domaines)
 
 - **[Bible de production V22](personnalisation-art-registre-production-v22.md)** : 8 domaines (Acolytes, compagnons, chiens, montures, véhicules, vaisseaux personnels, Clan Ship, maisons), provenance, morphotypes, vues, pièces séparées, gestes, critères de certification 1:1 et recette.
