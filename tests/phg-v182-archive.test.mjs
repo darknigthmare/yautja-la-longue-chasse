@@ -68,7 +68,7 @@ test("V182: forge offers a non-equippable review image, not a gameplay weapon",a
  assert.match(forge,/data-phg-v182-shock-gauntlet-candidate/);
  assert.match(forge,/src="\/game\/assets\/v182\/draft\/jotun-shock-gauntlet-3q\.png"/);
  assert.match(forge,/non équipable/);
- assert.match(forge,/Aucun changement d'arme ou de gameplay/);
+ assert.match(forge,/Aucun changement d(?:'|&apos;)arme ou de gameplay/);
 });
 
 test("V182: bible explicitly disclaims sourced 1-to-1 accuracy and marks crop-only studies",async()=>{

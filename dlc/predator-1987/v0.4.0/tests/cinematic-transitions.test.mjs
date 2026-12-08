@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {runInNewContext} from 'node:vm';
+import * as Film from '../src/film-completion.mjs';
 
 const engine = readFileSync(new URL('../src/browser-engine.js', import.meta.url), 'utf8');
 const data = JSON.parse(readFileSync(new URL('../src/game-data.json', import.meta.url), 'utf8'));
@@ -25,7 +26,7 @@ function scenario(chapterId = 'A01', stepIndex = 0) {
   const nodes = new Map(), writes = [], messages = [], keys = new Set(['KeyD']);
   const document = {body: {dataset: {}}, getElementById(id) {if (!nodes.has(id)) nodes.set(id, node()); return nodes.get(id);}};
   const els = {menu: node(), chapter: node(), chapterContent: node(), toast: node()};
-  const context = {S, D: data, progress, keys, document, els, toastTimer: 0, SPRITES: {get: () => ({})},
+  const context = {S, Film, D: data, progress, keys, document, els, toastTimer: 0, SPRITES: {get: () => ({})},
     chapter: () => S.chapter, campaign: () => S.prologue ? data.prologue : data.campaigns.find(c => c.id === S.campaignId),
     currentStep: () => S.chapter.steps[S.stepIndex] || null,
     stepSatisfied: st => st.type === 'interact' ? !!S.interacted : st.type === 'survive' ? S.stepElapsed >= st.seconds : st.type === 'eliminate' ? S.kills >= st.count : false,
@@ -160,7 +161,7 @@ test('cinematic drawing bypasses world props, walking actors, markers and residu
   const calls = [];
   const context = {S: {mode: 'play', cinematic: {id: 'orbital-prologue'}},
     canvas: {width: 1280, height: 720}, ctx: {clearRect() {}}, document: {body: {dataset: {}}},
-    drawnAssets: new Set(), drawnSprites: [], drawnLinks: [],
+    drawnAssets: new Set(), drawnSprites: [], drawnLinks: [], drawnProcedurals: [],
   };
   for (const name of ['drawBackground', 'drawCinematic', 'drawMenuBackdrop', 'drawWorld', 'drawMarkers', 'drawActors', 'drawEffects', 'drawSceneDetails', 'drawThermalOverlay']) context[name] = () => calls.push(name);
   runInNewContext(between('function draw(){', 'function drawBackground(') + '\ndraw();', context);

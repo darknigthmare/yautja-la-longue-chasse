@@ -1,0 +1,47 @@
+{
+  "id": "vulture-flight-level",
+  "label": "Vautour — ailes intermédiaires",
+  "kind": "sprite",
+  "generator": "OpenAI image_gen builtin",
+  "createdAt": "2026-12-07",
+  "useCase": "identity-preserve",
+  "prompt": "Use case: identity-preserve. Asset type: one transparent 2D game animation pose. The supplied image is the EXACT existing vulture to preserve. Create ONE middle wingbeat pose of the same bird in flight facing right: wings extended nearly level with the shoulder line, broad feathers spread to either side, elbows very slightly flexed, body held level. Preserve the bare red head, hooked pale beak, charcoal-brown feathers, tucked pale claws, tail length, realistic painted game finish, original three-quarter right-facing camera and body proportions. Entire feather silhouette within canvas with safe transparent margin. One bird and one pose only. No scene, no branch, no text, no labels, no duplicate, no grid. Truly transparent background, crisp clean feather alpha without outside glow/shadow. The purpose is to animate the existing game bird without changing its identity.",
+  "transparentRequested": true,
+  "references": [
+    {
+      "path": "assets/vulture-flight.png",
+      "role": "identity-and-style-reference",
+      "sha256": "7b56bc64e697f81845ea5a163ce034c632e109741136f706348a4b87f9e82871",
+      "bytes": 2026318
+    },
+    {
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-092.jpg",
+      "role": "film-flight-occurrence"
+    }
+  ],
+  "file": "assets/vulture-flight-level.png",
+  "generatedSource": "/workspace/scratch/e12f9ee964d2/generated_images/exec-a825432c-0da8-4898-b125-c48e7a9a5fbd.png",
+  "reviewStatus": "reference-guided-candidate",
+  "humanValidated": false,
+  "canonical1to1Validated": false,
+  "frames": 1,
+  "animationStatus": "static-pose",
+  "pixelEdits": [],
+  "limitations": [
+    "Pose de battement intermédiaire reconstruite depuis le candidat existant.",
+    "Le dessin varie entre les poses ; cycle à trois états adapté au jeu, non extraction des images du film."
+  ],
+  "width": 1774,
+  "height": 887,
+  "alphaExtrema": [
+    0,
+    255
+  ],
+  "bounds": {
+    "x": 22,
+    "y": 137,
+    "width": 1729,
+    "height": 645
+  },
+  "sha256": "9a5cda9138f633cb2937443b59c5ad1acfd48019d7de418b6621419b424a2c88"
+}

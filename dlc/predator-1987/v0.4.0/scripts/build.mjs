@@ -58,7 +58,8 @@ export async function buildPredatorDlc({ root = DEFAULT_ROOT } = {}) {
     new Script(source, { filename: path });
     return source;
   }
-  const modules = bundle('src/art-runtime.mjs', '__PREDATOR_ART_API__', ['normalizeArtManifest', 'createSpriteBank', 'spriteRect', 'selectMotionFrame', 'insertionCabinShot', 'characterArtId', 'sceneArtPlan', 'mayRenderSceneProp'])
+  const modules = bundle('src/art-runtime.mjs', '__PREDATOR_ART_API__', ['normalizeArtManifest', 'createSpriteBank', 'spriteRect', 'selectMotionFrame', 'selectActionFrame', 'insertionCabinShot', 'characterArtId', 'guerrillaArtId', 'sceneArtPlan', 'mayRenderSceneProp'])
+    + '\n' + bundle('src/film-completion.mjs', '__PREDATOR_FILM_COMPLETION_API__', ['completeFilmArtPlan', 'advanceVultureFlight', 'MEDICAL_DETAILS', 'sceneMotionState', 'selectVultureFlightPose', 'VULTURE_FLIGHT_POSES'])
     + '\n' + bundle('src/progress.mjs', '__PREDATOR_PROGRESS_API__', ['freshProgress', 'migrateProgress', 'readProgress']);
   const engine = read('src/browser-engine.js');
   new Script(engine, { filename: 'browser-engine.js' });
@@ -78,6 +79,8 @@ export async function buildPredatorDlc({ root = DEFAULT_ROOT } = {}) {
   const isActive = asset => asset.enabled !== false && asset.runtimeUsage !== 'gallery-only';
   const reusedAssetCount = assets.filter(isReused).length;
   const activeAssetCount = assets.filter(isActive).length;
+  const fallbackAssetCount = assets.filter(asset => isActive(asset) && asset.runtimeUsage === 'fallback-only').length;
+  const normalSceneAssetCount = activeAssetCount - fallbackAssetCount;
   const archivedStudyCount = assets.length - activeAssetCount;
   const activeGeneratedAssetCount = assets.filter(asset => isActive(asset) && asset.status === 'generated-candidate').length;
   const activeReusedAssetCount = assets.filter(asset => isActive(asset) && isReused(asset)).length;
@@ -94,7 +97,7 @@ export async function buildPredatorDlc({ root = DEFAULT_ROOT } = {}) {
     delivery: 'relative-images', entry: ENTRY, htmlBytes, htmlSha256: sha256(html),
     runtimeAssetBytes, runtimeFileCount: fingerprints.length, totalRuntimeBytes: htmlBytes + runtimeAssetBytes,
     totalAssetCount: assets.length, generatedAssetCount, reusedAssetCount,
-    activeAssetCount, archivedStudyCount, activeGeneratedAssetCount, activeReusedAssetCount,
+    activeAssetCount, fallbackAssetCount, normalSceneAssetCount, archivedStudyCount, activeGeneratedAssetCount, activeReusedAssetCount,
     articulatedSequenceCount, articulatedFrameCount, articulatedSequences,
     conversion: { format: 'lossless-webp', sharp: sharp.versions.sharp, sourcePngsPreserved: true, resized: false },
     files: [

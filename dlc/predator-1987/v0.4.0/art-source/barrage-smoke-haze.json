@@ -1,0 +1,71 @@
+{
+  "id": "barrage-smoke-haze",
+  "label": "Barrage — voile de fumée résiduelle",
+  "generator": "OpenAI image_gen builtin",
+  "createdAt": "2026-12-07",
+  "prompt": "Use case: stylized-concept. Asset type: one independent transparent 2D game atmosphere sprite for the Predator (1987) jungle barrage aftermath. Both supplied film stills are visual references for the grey haze hanging between trees after the firing. Reconstruct only ONE broad diffuse patch of cool light grey to blue-grey smoke, restrained and low contrast, made of overlapping irregular thin wisps with open translucent gaps, slightly denser near its low center and dissipating upward. This is the quiet residual haze visible through the jungle, without an explosion or a dramatic billowing storm cloud. Wide horizontal composition about 2:1, with generous empty margin on every side and a softly broken silhouette. True RGBA transparency inside the smoke and around it; all outer wisps fade smoothly to zero alpha, no hard boundary. Natural film-like soft layered texture, no painted outline, no glow. Smoke only: omit all people, weapons, trees, leaves, terrain, water, sky, background, fire, sparks, debris, text, frame and watermark. One single static VFX patch, not a sheet or animation sequence.",
+  "transparentRequested": true,
+  "references": [
+    {
+      "role": "film-screencap",
+      "frame": 309,
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-309.jpg",
+      "sha256": "8fbf6ad7892c2cbff939bff2ccc98a99baa5670f023ad7f8bda54760efa2f06c",
+      "inspection": "assistant-full-image",
+      "humanValidated": false
+    },
+    {
+      "role": "film-screencap",
+      "frame": 312,
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-312.jpg",
+      "sha256": "07919d7ed9d06120e8941480af762f216ad1223896d760590438bba1bbb632f1",
+      "inspection": "assistant-full-image",
+      "humanValidated": false
+    }
+  ],
+  "file": "assets/barrage-smoke-haze.png",
+  "generatedSourceBasename": "exec-0187c184-cc19-4390-ab49-3afd517d8a5c.png",
+  "sha256": "737e60126e105331c5aa3dd38bea397a0744fe925a10bdf7abe339ee6257b4eb",
+  "bytes": 1792203,
+  "width": 1774,
+  "height": 887,
+  "mode": "RGBA",
+  "alphaExtrema": [
+    0,
+    253
+  ],
+  "bounds": {
+    "x": 30,
+    "y": 111,
+    "width": 1705,
+    "height": 705
+  },
+  "boundsDefinition": "Alpha greater than 16 for transparent sprites; complete canvas for opaque background. Bounds are metadata only; native pixels are not cropped.",
+  "edgeAlphaMax": 2,
+  "reviewStatus": "reference-guided-candidate",
+  "humanValidated": false,
+  "canonical1to1Validated": false,
+  "frames": 1,
+  "pixelEdits": [],
+  "copyPolicy": "Byte-identical native PNG; no crop, recolor, alpha editing, resampling or format conversion.",
+  "byteIdenticalToGeneratedSource": true,
+  "technical_checks_passed": true,
+  "technicalReport": "docs/BARRAGE_ASSET_REPORT_20261207.json",
+  "limitations": [
+    "Les captures 309 et 312 attestent un voile gris bleuté dans la forêt après le barrage. La forme autonome du patch et les ouvertures de transparence sont reconstruites.",
+    "La sortie est plus dense lorsqu’elle est affichée seule ; le rendu doit rester à faible opacité et ne pas doubler une brume opaque déjà peinte dans le décor.",
+    "Un seul dessin fixe ; le déplacement et le fondu calculés ne constituent pas un cycle dessiné de fumée."
+  ],
+  "visualReview": {
+    "reviewer": "assistant",
+    "observations": "Voile horizontal irrégulier composé de volutes transparentes, sans fond carré peint. Le composite sur damier confirme de vrais trous et un fondu de contour ; l’intensité devra rester modérée en jeu.",
+    "checkerboardInspected": true,
+    "humanReview": false
+  },
+  "rightsRecord": {
+    "sourceKind": "AI-generated reference-guided fan-project candidate",
+    "referenceJpegsDistributed": false,
+    "rightsReviewStatus": "not-established-by-generation",
+    "noteFr": "Les liens et empreintes des captures sont conservés ; les JPEG du film restent hors du dépôt. La génération n’établit pas à elle seule une autorisation de réutilisation des références."
+  }
+}

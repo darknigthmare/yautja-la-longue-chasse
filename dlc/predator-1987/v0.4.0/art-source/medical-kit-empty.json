@@ -1,0 +1,46 @@
+{
+  "id": "medical-kit-empty",
+  "label": "Trousse de soins — compartiments modulaires",
+  "kind": "sprite",
+  "generator": "OpenAI image_gen builtin",
+  "createdAt": "2026-12-07",
+  "useCase": "precise-object-edit",
+  "prompt": "Use case: precise-object-edit. Correct ONLY the left compartment of this open case. Remove the entire remaining silver-bronze injector handle assembly: the large two curved finger grips, the central round opening and metal hub, and its two short upright metal tabs in the middle of the left compartment. All of these parts are one removable tool and must disappear together. Fill the space with dark empty moulded foam/tray. Preserve the two plain straight rods lower left, the black coiled hose below, the fixed case dividers, the hinges and the entire already-empty right tray exactly as shown. Preserve the case silhouette, color, perspective and complete canvas. No additional tools. Real transparent background. This is a purely mechanical prop layer for the game.",
+  "initialPrompt": "Use case: precise-object-edit. Asset type: transparent layered game prop, open medical equipment case for Predator 1987 DLC. Input image 1 is the exact existing game sprite to edit. Keep the SAME complete dark faceted angular hinged case, same open three-quarter perspective, exact left compartment and right instrument tray, hinges, edge wear, metal textures and overall proportions. Remove ONLY these four detachable silver instruments: the large broad oval-ended hook instrument in the right tray, the small oval-ended straight instrument in the right tray, the triangular hinged clamp in the right tray, and the long syringe-like handled metallic implement in the left half. Leave their empty recessed sockets/tray behind. Keep the plain rods, dark coiled hose, supports and original case details already visible. Do not redesign, add a lid, heal/reconstruct characters or add anything outside the case. No labels, cross, text, backdrop, branch, cast floor shadow or hands. Match the realistic hand-painted 2D finish. Entire case centered with safe margins and genuine transparent alpha. The four removed items already exist as separate sprites and will be attached in the game.",
+  "intermediateSource": "/workspace/scratch/c4a5c7de4410/generated_images/exec-3753792a-e254-4db0-8731-121321190805.png",
+  "intermediateDisposition": "Rejected for incomplete injector removal; corrected with built-in image edit.",
+  "transparentRequested": true,
+  "references": [
+    {
+      "role": "existing-game-layer-edit-target",
+      "path": "assets/medical-kit-open.png",
+      "sha256": "225eb739bd347ac7af4dfc4960b950cafd819ca9fa02d769bb55fd218bd1b15b"
+    }
+  ],
+  "file": "assets/medical-kit-empty.png",
+  "generatedSource": "/workspace/scratch/c4a5c7de4410/generated_images/exec-a6fc0aed-a3a7-435f-b36c-2c9b3e6ff611.png",
+  "reviewStatus": "reference-guided-candidate",
+  "humanValidated": false,
+  "canonical1to1Validated": false,
+  "frames": 1,
+  "animationStatus": "static-pose",
+  "pixelEdits": [],
+  "limitations": [
+    "Édition native visant la séparation des couches ; contours cachés et surfaces dégagées reconstruits.",
+    "La fidélité métrique 1:1 au film ne découle pas de cette séparation ; validation artistique humaine non acquise."
+  ],
+  "width": 1713,
+  "height": 918,
+  "alphaExtrema": [
+    0,
+    255
+  ],
+  "bounds": {
+    "x": 34,
+    "y": 19,
+    "width": 1643,
+    "height": 877
+  },
+  "sha256": "5aa36be722b0f352d924900830509273abc51a537ee9b49810a4f29986e34220",
+  "intermediateSha256": "c45500e6e18e23379e242b1809fbf8b552b9de2eda509a750d76987438abc267"
+}

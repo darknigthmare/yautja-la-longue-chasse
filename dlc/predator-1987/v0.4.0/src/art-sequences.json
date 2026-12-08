@@ -180,6 +180,154 @@
       ],
       "humanValidated": false,
       "canonical1to1Validated": false
+    },
+    {
+      "id": "dutch-duel-punch",
+      "asset": "dutch-duel-strike-sheet",
+      "baseAsset": "dutch-duel-wet",
+      "motion": "punch",
+      "clock": "action",
+      "durationSeconds": 0.6,
+      "frameStarts": [
+        0,
+        0.2,
+        0.4,
+        0.7
+      ],
+      "referenceHeight": 602,
+      "chapterIds": [
+        "H15"
+      ],
+      "stepIndices": [
+        2,
+        3
+      ],
+      "frames": [
+        {
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 627,
+            "height": 627
+          },
+          "anchor": {
+            "x": 298,
+            "y": 614
+          }
+        },
+        {
+          "rect": {
+            "x": 627,
+            "y": 0,
+            "width": 627,
+            "height": 627
+          },
+          "anchor": {
+            "x": 298,
+            "y": 615
+          }
+        },
+        {
+          "rect": {
+            "x": 0,
+            "y": 627,
+            "width": 627,
+            "height": 627
+          },
+          "anchor": {
+            "x": 298,
+            "y": 614
+          }
+        },
+        {
+          "rect": {
+            "x": 627,
+            "y": 627,
+            "width": 627,
+            "height": 627
+          },
+          "anchor": {
+            "x": 298,
+            "y": 615
+          }
+        }
+      ],
+      "humanValidated": false,
+      "canonical1to1Validated": false
+    },
+    {
+      "id": "jungle-hunter-duel-punch",
+      "asset": "jungle-hunter-duel-strike-sheet",
+      "baseAsset": "jungle-hunter-unmasked",
+      "motion": "punch",
+      "clock": "action",
+      "durationSeconds": 0.6,
+      "frameStarts": [
+        0,
+        0.2,
+        0.4,
+        0.7
+      ],
+      "referenceHeight": 594,
+      "chapterIds": [
+        "P12"
+      ],
+      "stepIndices": [
+        3,
+        4
+      ],
+      "frames": [
+        {
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 627,
+            "height": 627
+          },
+          "anchor": {
+            "x": 296,
+            "y": 602
+          }
+        },
+        {
+          "rect": {
+            "x": 627,
+            "y": 0,
+            "width": 627,
+            "height": 627
+          },
+          "anchor": {
+            "x": 298,
+            "y": 603
+          }
+        },
+        {
+          "rect": {
+            "x": 0,
+            "y": 627,
+            "width": 627,
+            "height": 627
+          },
+          "anchor": {
+            "x": 297,
+            "y": 603
+          }
+        },
+        {
+          "rect": {
+            "x": 627,
+            "y": 627,
+            "width": 627,
+            "height": 627
+          },
+          "anchor": {
+            "x": 298,
+            "y": 603
+          }
+        }
+      ],
+      "humanValidated": false,
+      "canonical1to1Validated": false
     }
   ]
 }

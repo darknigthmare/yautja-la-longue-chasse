@@ -39,5 +39,8 @@
     "Projection de jeu reconstruite; détails hors champ et disposition complète non certifiés 1:1.",
     "Pose fixe; aucun mouvement dessiné image par image."
   ],
-  "label": "Jungle Hunter — trousse de soins ouverte"
+  "label": "Jungle Hunter — trousse de soins ouverte",
+  "runtimeUsage": "fallback-only",
+  "runtimeRoleNote": "Conservé pour le secours de chargement ; la sélection normale utilise medical-kit-empty.",
+  "supersededBy": "medical-kit-empty"
 }

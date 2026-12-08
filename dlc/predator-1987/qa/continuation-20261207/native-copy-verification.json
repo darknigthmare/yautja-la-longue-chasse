@@ -1,0 +1,105 @@
+{
+  "createdAt": "2026-12-07T04:47:54.337629+00:00",
+  "verified": 11,
+  "assets": [
+    {
+      "id": "anna-gathered-vines",
+      "nativeBasename": "exec-b286628d-936b-489e-97bb-8ca456b7ec1a.png",
+      "file": "assets/anna-gathered-vines.png",
+      "bytes": 1952445,
+      "sha256": "a599ddd41a757b8ccb4d83398f8830c65c0b57401570693d7fa149352c913b71",
+      "byteIdenticalToNative": true,
+      "frames": 1
+    },
+    {
+      "id": "barrage-aftermath-background",
+      "nativeBasename": "exec-cd3f519b-cef7-43e2-b613-9a71123fea61.png",
+      "file": "assets/barrage-aftermath-background.png",
+      "bytes": 3280292,
+      "sha256": "1e29c1a07aa1cd3236a9686c147719854ac131925598ab2d466cd06d8d035a32",
+      "byteIdenticalToNative": true,
+      "frames": 1
+    },
+    {
+      "id": "barrage-cut-palm",
+      "nativeBasename": "exec-960d3a1e-7da3-4d5d-a5bb-eab8541c29fc.png",
+      "file": "assets/barrage-cut-palm.png",
+      "bytes": 2079909,
+      "sha256": "1d337889ec86263504410683405fe6590eb281e138642caf012f0ac6d690988b",
+      "byteIdenticalToNative": true,
+      "frames": 1
+    },
+    {
+      "id": "barrage-smoke-haze",
+      "nativeBasename": "exec-0187c184-cc19-4390-ab49-3afd517d8a5c.png",
+      "file": "assets/barrage-smoke-haze.png",
+      "bytes": 1792203,
+      "sha256": "737e60126e105331c5aa3dd38bea397a0744fe925a10bdf7abe339ee6257b4eb",
+      "byteIdenticalToNative": true,
+      "frames": 1
+    },
+    {
+      "id": "barrage-smoke-puff",
+      "nativeBasename": "exec-52b94b19-d119-4c35-8ab2-14edbd43d0b0.png",
+      "file": "assets/barrage-smoke-puff.png",
+      "bytes": 1431401,
+      "sha256": "e8696153c97ab74a360226a642cf585bfcd02657bed86240ce599f101f5a9a74",
+      "byteIdenticalToNative": true,
+      "frames": 1
+    },
+    {
+      "id": "briefing-hanging-cable",
+      "nativeBasename": "exec-1b830757-2cf8-4f19-a119-fbbb16d29412.png",
+      "file": "assets/briefing-hanging-cable.png",
+      "bytes": 717651,
+      "sha256": "52360121e6fdfd5062b8ef359cea31e38185c8a061a71160f7b87cb5e82ba61d",
+      "byteIdenticalToNative": true,
+      "frames": 1
+    },
+    {
+      "id": "camp-storage-crates-stack",
+      "nativeBasename": "exec-ec60de3c-def5-4bfe-87c5-e2225e6a27b2.png",
+      "file": "assets/camp-storage-crates-stack.png",
+      "bytes": 1638683,
+      "sha256": "80160c8637241cb0cd41e8bde105571b1721dc24717756e0b855d5c1a67e1052",
+      "byteIdenticalToNative": true,
+      "frames": 1
+    },
+    {
+      "id": "dutch-duel-wet",
+      "nativeBasename": "exec-d0ccfc25-9e49-4585-868b-30fb21725f25.png",
+      "file": "assets/dutch-duel-wet.png",
+      "bytes": 1918634,
+      "sha256": "c05828fe8c9f362cceb4f6d532e09192fb83f7f5d8a30ce4de52b63a1e793909",
+      "byteIdenticalToNative": true,
+      "frames": 1
+    },
+    {
+      "id": "dutch-final-run",
+      "nativeBasename": "exec-fe9fc27e-fffd-40f6-8edb-a02c12ec60dc.png",
+      "file": "assets/dutch-final-run.png",
+      "bytes": 1159561,
+      "sha256": "25e9576ad3c1a17674d1854d6ae3cac9395f3f47fb3bac25421f5883890e6619",
+      "byteIdenticalToNative": true,
+      "frames": 1
+    },
+    {
+      "id": "dutch-root-crawl",
+      "nativeBasename": "exec-6c4f17f1-5c8f-42ce-9bd5-9df552ea9cfb.png",
+      "file": "assets/dutch-root-crawl.png",
+      "bytes": 1394752,
+      "sha256": "33af3137f5cd9546be2c3d2e1bc44a16815cc32c0dc7c09f9770d9a8916158c5",
+      "byteIdenticalToNative": true,
+      "frames": 1
+    },
+    {
+      "id": "recon-photographs",
+      "nativeBasename": "exec-f81444ab-e8c0-47f7-9bff-a01c945f565e.png",
+      "file": "assets/recon-photographs.png",
+      "bytes": 2163013,
+      "sha256": "674d93ef62c7332fd7bd139574c26b77f3f652de764417de4e6e4e015764bb92",
+      "byteIdenticalToNative": true,
+      "frames": 1
+    }
+  ]
+}

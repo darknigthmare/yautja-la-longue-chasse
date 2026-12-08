@@ -1,0 +1,66 @@
+{
+  "id": "forest-hit-splinters",
+  "label": "Barrage — éclats de bois et de végétation",
+  "generator": "OpenAI image_gen builtin",
+  "createdAt": "2026-12-07",
+  "prompt": "Use case: stylized-concept. Asset type: one transparent particle patch for a 2D game forest impact effect in the Predator (1987) jungle barrage. References 1 and 2 are actual film frames of the damaged palms, broken thin trunks and fallen jungle vegetation. Reference 3 is the game's existing detailed painted damaged palm sprite; match its muted olive greens, dark brown outer bark and pale tan fibrous broken interiors. Create one small localized airborne burst of approximately 12 irregular woody splinters and tiny green leaf fragments from a damaged jungle trunk. Compose a sparse outward fan of thin, jagged brown and tan wood chips, clearly separated by transparent space, with only 3 or 4 small olive leaf shards. The largest pieces should be narrow and fibrous, roughly 4 times longer than wide, diverse rotations and slightly bent edges; several smaller chips create a tapered dispersal. This is a conservative gameplay reconstruction of the unresolvable tiny debris in the film, not a diagram or faithful claim about exact individual fragments. Side-on game perspective, detailed hand-painted realistic material, subdued overcast jungle light. One single compact effect patch centered on a square canvas, all fragments contained with generous transparent padding. True transparent alpha. No tree, trunk, branch assembly or ground, no characters, no weapons, no bullets, no smoke, no fire, no glow, no cast shadows, no fog, no arrows, no labels, no text, no checkerboard. Render only isolated tiny fragments; preserve alpha gaps between every chip. Single static particle drawing, not a multi-frame sheet.",
+  "transparentRequested": true,
+  "references": [
+    {
+      "role": "film-screencap",
+      "filename": "predator1-bluray-297.jpg",
+      "sha256": "e8dd04457ee79326e01109a68cfcaf3f99bfe92f5c820931a4b8618bc33c30f7",
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-297.jpg"
+    },
+    {
+      "role": "film-screencap",
+      "filename": "predator1-bluray-309.jpg",
+      "sha256": "8fbf6ad7892c2cbff939bff2ccc98a99baa5670f023ad7f8bda54760efa2f06c",
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-309.jpg"
+    },
+    {
+      "role": "existing-game-style",
+      "filename": "barrage-cut-palm.png",
+      "sha256": "1d337889ec86263504410683405fe6590eb281e138642caf012f0ac6d690988b",
+      "file": "assets/barrage-cut-palm.png"
+    }
+  ],
+  "file": "assets/forest-hit-splinters.png",
+  "generatedSourceBasename": "exec-05802799-63bd-4e8f-8bdb-bf61284242b1.png",
+  "sha256": "0bd143d29d22cc6befec3437b083d979a5ce7263b2f5c0b8ace1b34fb6bfd989",
+  "width": 1254,
+  "height": 1254,
+  "alphaExtrema": [
+    0,
+    255
+  ],
+  "bounds": {
+    "x": 182,
+    "y": 217,
+    "width": 896,
+    "height": 797
+  },
+  "boundsThreshold": "alpha > 16",
+  "rawAlphaBounds": [
+    9,
+    31,
+    1214,
+    1208
+  ],
+  "reviewStatus": "reference-guided-candidate",
+  "humanValidated": false,
+  "canonical1to1Validated": false,
+  "frames": 1,
+  "pixelEdits": [],
+  "limitations": [
+    "Les captures297/309 documentent le barrage et la végétation endommagée, sans permettre de mesurer un éclat individuel. Formes, nombre et trajectoire des fragments sont reconstruits.",
+    "Un seul dessin fixe de fragments. Expansion et déplacement du moteur ne constituent pas une animation dessinée image par image.",
+    "Effet décoratif lié au tir du barrage; il ne déclare pas de collision physique du terrain ni de destruction supplémentaire."
+  ],
+  "technicalChecks": {
+    "nonemptyAlpha": true,
+    "visibleContent": true,
+    "nativeBytesPreserved": true,
+    "technical_checks_passed": true
+  }
+}

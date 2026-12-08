@@ -1,0 +1,1309 @@
+{
+  "baseCommit": "d9fb475eb9c7692170e0b2576cdb1cabb45a1491",
+  "priorPngCount": 186,
+  "unchangedPngCount": 186,
+  "assets": [
+    {
+      "id": "anna-captured",
+      "path": "dlc/predator-1987/v0.4.0/assets/anna-captured.png",
+      "sha256": "f835d25ab6f17657a030dc56bc1cf2515a7e17614d0e8d70d8c043719b1172bc",
+      "baselineSha256": "f835d25ab6f17657a030dc56bc1cf2515a7e17614d0e8d70d8c043719b1172bc",
+      "preserved": true
+    },
+    {
+      "id": "anna-extraction-seated",
+      "path": "dlc/predator-1987/v0.4.0/assets/anna-extraction-seated.png",
+      "sha256": "8572b77a119a886c9ca870c77fe0f0a61f5b238e84cb4325a78bf836a5b3bf4c",
+      "baselineSha256": "8572b77a119a886c9ca870c77fe0f0a61f5b238e84cb4325a78bf836a5b3bf4c",
+      "preserved": true
+    },
+    {
+      "id": "anna-gathered-vines",
+      "path": "dlc/predator-1987/v0.4.0/assets/anna-gathered-vines.png",
+      "sha256": "a599ddd41a757b8ccb4d83398f8830c65c0b57401570693d7fa149352c913b71",
+      "baselineSha256": "a599ddd41a757b8ccb4d83398f8830c65c0b57401570693d7fa149352c913b71",
+      "preserved": true
+    },
+    {
+      "id": "anna",
+      "path": "dlc/predator-1987/v0.4.0/assets/anna.png",
+      "sha256": "f7f81df946c039e26d4a54fbd8b7d46197f2ea4276757dc3754118ad37154f33",
+      "baselineSha256": "f7f81df946c039e26d4a54fbd8b7d46197f2ea4276757dc3754118ad37154f33",
+      "preserved": true
+    },
+    {
+      "id": "barrage-aftermath-background",
+      "path": "dlc/predator-1987/v0.4.0/assets/barrage-aftermath-background.png",
+      "sha256": "1e29c1a07aa1cd3236a9686c147719854ac131925598ab2d466cd06d8d035a32",
+      "baselineSha256": "1e29c1a07aa1cd3236a9686c147719854ac131925598ab2d466cd06d8d035a32",
+      "preserved": true
+    },
+    {
+      "id": "barrage-cut-palm",
+      "path": "dlc/predator-1987/v0.4.0/assets/barrage-cut-palm.png",
+      "sha256": "1d337889ec86263504410683405fe6590eb281e138642caf012f0ac6d690988b",
+      "baselineSha256": "1d337889ec86263504410683405fe6590eb281e138642caf012f0ac6d690988b",
+      "preserved": true
+    },
+    {
+      "id": "barrage-smoke-haze",
+      "path": "dlc/predator-1987/v0.4.0/assets/barrage-smoke-haze.png",
+      "sha256": "737e60126e105331c5aa3dd38bea397a0744fe925a10bdf7abe339ee6257b4eb",
+      "baselineSha256": "737e60126e105331c5aa3dd38bea397a0744fe925a10bdf7abe339ee6257b4eb",
+      "preserved": true
+    },
+    {
+      "id": "barrage-smoke-puff",
+      "path": "dlc/predator-1987/v0.4.0/assets/barrage-smoke-puff.png",
+      "sha256": "e8696153c97ab74a360226a642cf585bfcd02657bed86240ce599f101f5a9a74",
+      "baselineSha256": "e8696153c97ab74a360226a642cf585bfcd02657bed86240ce599f101f5a9a74",
+      "preserved": true
+    },
+    {
+      "id": "beach-coast",
+      "path": "dlc/predator-1987/v0.4.0/assets/beach-coast.png",
+      "sha256": "2c1632af65fd5debfb9a3472be5541fb2f8ccf3d92447c347108133b8dc88320",
+      "baselineSha256": "2c1632af65fd5debfb9a3472be5541fb2f8ccf3d92447c347108133b8dc88320",
+      "preserved": true
+    },
+    {
+      "id": "bell206-jetranger",
+      "path": "dlc/predator-1987/v0.4.0/assets/bell206-jetranger.png",
+      "sha256": "1643296820dcca628ec741af41372d41f310221ea8c816d0be4e826f1c02ed10",
+      "baselineSha256": "1643296820dcca628ec741af41372d41f310221ea8c816d0be4e826f1c02ed10",
+      "preserved": true
+    },
+    {
+      "id": "billy-challenge",
+      "path": "dlc/predator-1987/v0.4.0/assets/billy-challenge.png",
+      "sha256": "d30fffc4c6ae6ff6682438acb9293d0dc0e80fb57444bb71870ffb21230cc444",
+      "baselineSha256": "d30fffc4c6ae6ff6682438acb9293d0dc0e80fb57444bb71870ffb21230cc444",
+      "preserved": true
+    },
+    {
+      "id": "billy-civilian",
+      "path": "dlc/predator-1987/v0.4.0/assets/billy-civilian.png",
+      "sha256": "feca5584f44d7ce1942b0db27fa3cdecce7564437c89ad9b2838acc45513db48",
+      "baselineSha256": "feca5584f44d7ce1942b0db27fa3cdecce7564437c89ad9b2838acc45513db48",
+      "preserved": true
+    },
+    {
+      "id": "billy-combat",
+      "path": "dlc/predator-1987/v0.4.0/assets/billy-combat.png",
+      "sha256": "fa68021d89cc7f8093602d50e793f684fd53c17fc2da729e84e270c932c83ee8",
+      "baselineSha256": "fa68021d89cc7f8093602d50e793f684fd53c17fc2da729e84e270c932c83ee8",
+      "preserved": true
+    },
+    {
+      "id": "billy-hunt",
+      "path": "dlc/predator-1987/v0.4.0/assets/billy-hunt.png",
+      "sha256": "fe283a36303ef3898b7eaf77f03e1a7bdcc738a03e4a3db947f743ba76357cf5",
+      "baselineSha256": "fe283a36303ef3898b7eaf77f03e1a7bdcc738a03e4a3db947f743ba76357cf5",
+      "preserved": true
+    },
+    {
+      "id": "billy-insertion-seated",
+      "path": "dlc/predator-1987/v0.4.0/assets/billy-insertion-seated.png",
+      "sha256": "6e52508fe88934ebf8a762a69f5cd7dda2f7f36eb3e317f1548bf14104d0bd47",
+      "baselineSha256": "6e52508fe88934ebf8a762a69f5cd7dda2f7f36eb3e317f1548bf14104d0bd47",
+      "preserved": true
+    },
+    {
+      "id": "blain-civilian",
+      "path": "dlc/predator-1987/v0.4.0/assets/blain-civilian.png",
+      "sha256": "527e71b98a9b6457c937c36f31c8f69782df3b258a84d5cc748f891ec77700dc",
+      "baselineSha256": "527e71b98a9b6457c937c36f31c8f69782df3b258a84d5cc748f891ec77700dc",
+      "preserved": true
+    },
+    {
+      "id": "blain-combat",
+      "path": "dlc/predator-1987/v0.4.0/assets/blain-combat.png",
+      "sha256": "49ab1e61dc6a29c6f0243dd79572b30bed72914f28b5b11f0aa985b3e8d27dda",
+      "baselineSha256": "49ab1e61dc6a29c6f0243dd79572b30bed72914f28b5b11f0aa985b3e8d27dda",
+      "preserved": true
+    },
+    {
+      "id": "blain-hunt",
+      "path": "dlc/predator-1987/v0.4.0/assets/blain-hunt.png",
+      "sha256": "e494341cb02936feb0a0273c57a1cd9e64805eccb068c2a9e8ea50ef2ca705d7",
+      "baselineSha256": "e494341cb02936feb0a0273c57a1cd9e64805eccb068c2a9e8ea50ef2ca705d7",
+      "preserved": true
+    },
+    {
+      "id": "blain-insertion-seated",
+      "path": "dlc/predator-1987/v0.4.0/assets/blain-insertion-seated.png",
+      "sha256": "1c15a40ff79b1c3486cc10e98217203a9b42ab7a66003cddbfb69c0a48ca0dde",
+      "baselineSha256": "1c15a40ff79b1c3486cc10e98217203a9b42ab7a66003cddbfb69c0a48ca0dde",
+      "preserved": true
+    },
+    {
+      "id": "blast-aftermath-background",
+      "path": "dlc/predator-1987/v0.4.0/assets/blast-aftermath-background.png",
+      "sha256": "85e07b9020177c795d5ea86b0a9c1b313e64acb0f81aefe16059a0bfc18efdbd",
+      "baselineSha256": "85e07b9020177c795d5ea86b0a9c1b313e64acb0f81aefe16059a0bfc18efdbd",
+      "preserved": true
+    },
+    {
+      "id": "blast-mushroom-background",
+      "path": "dlc/predator-1987/v0.4.0/assets/blast-mushroom-background.png",
+      "sha256": "71dd9cdfeebd6dd8eb952a801ee1cdf0ac2f3022ccda214f772b34c0da707a37",
+      "baselineSha256": "71dd9cdfeebd6dd8eb952a801ee1cdf0ac2f3022ccda214f772b34c0da707a37",
+      "preserved": true
+    },
+    {
+      "id": "boar",
+      "path": "dlc/predator-1987/v0.4.0/assets/boar.png",
+      "sha256": "554addf2c60eaeb884c312e6f32841bac52ddc104cdc1af47a91a43ea100247f",
+      "baselineSha256": "554addf2c60eaeb884c312e6f32841bac52ddc104cdc1af47a91a43ea100247f",
+      "preserved": true
+    },
+    {
+      "id": "briefing-bottles",
+      "path": "dlc/predator-1987/v0.4.0/assets/briefing-bottles.png",
+      "sha256": "2fd9f354806360fd433707caed7ea1ccdf18e6ab0c3a08c331fe7ffb30a18803",
+      "baselineSha256": "2fd9f354806360fd433707caed7ea1ccdf18e6ab0c3a08c331fe7ffb30a18803",
+      "preserved": true
+    },
+    {
+      "id": "briefing-ceiling-fan",
+      "path": "dlc/predator-1987/v0.4.0/assets/briefing-ceiling-fan.png",
+      "sha256": "cab5346882a7f92e4b6fdaf4c9c062a3d32748241391ac35b595daf52532df79",
+      "baselineSha256": "cab5346882a7f92e4b6fdaf4c9c062a3d32748241391ac35b595daf52532df79",
+      "preserved": true
+    },
+    {
+      "id": "briefing-green-lamp",
+      "path": "dlc/predator-1987/v0.4.0/assets/briefing-green-lamp.png",
+      "sha256": "5584e7d4b9a869a3fd98ba7fd1f2c9ffda7a5b71790120a60f8ca8cf0e4327fc",
+      "baselineSha256": "5584e7d4b9a869a3fd98ba7fd1f2c9ffda7a5b71790120a60f8ca8cf0e4327fc",
+      "preserved": true
+    },
+    {
+      "id": "briefing-hanging-cable",
+      "path": "dlc/predator-1987/v0.4.0/assets/briefing-hanging-cable.png",
+      "sha256": "52360121e6fdfd5062b8ef359cea31e38185c8a061a71160f7b87cb5e82ba61d",
+      "baselineSha256": "52360121e6fdfd5062b8ef359cea31e38185c8a061a71160f7b87cb5e82ba61d",
+      "preserved": true
+    },
+    {
+      "id": "briefing-interior-background",
+      "path": "dlc/predator-1987/v0.4.0/assets/briefing-interior-background.png",
+      "sha256": "5c9313ab14863f9fe2228ae29bd0a50105264a08e66d8f8a2ac28fcae4f6982e",
+      "baselineSha256": "5c9313ab14863f9fe2228ae29bd0a50105264a08e66d8f8a2ac28fcae4f6982e",
+      "preserved": true
+    },
+    {
+      "id": "camp-earth-ground",
+      "path": "dlc/predator-1987/v0.4.0/assets/camp-earth-ground.png",
+      "sha256": "17f43211027ba9dba37368675447bc7116cc4ab23c21fab677bb296e31c61c0a",
+      "baselineSha256": "17f43211027ba9dba37368675447bc7116cc4ab23c21fab677bb296e31c61c0a",
+      "preserved": true
+    },
+    {
+      "id": "camp-earthenware-jug",
+      "path": "dlc/predator-1987/v0.4.0/assets/camp-earthenware-jug.png",
+      "sha256": "4972120e76ee93f93183ce820b435dd5e07c5f078efd88d53683ebb5b92b4fca",
+      "baselineSha256": "4972120e76ee93f93183ce820b435dd5e07c5f078efd88d53683ebb5b92b4fca",
+      "preserved": true
+    },
+    {
+      "id": "camp-fire-smoke",
+      "path": "dlc/predator-1987/v0.4.0/assets/camp-fire-smoke.png",
+      "sha256": "dafb8007a9af0e35f938de147c23b0540ba70727c795929b5b1bd32462bfe2a2",
+      "baselineSha256": "dafb8007a9af0e35f938de147c23b0540ba70727c795929b5b1bd32462bfe2a2",
+      "preserved": true
+    },
+    {
+      "id": "camp-footbridge",
+      "path": "dlc/predator-1987/v0.4.0/assets/camp-footbridge.png",
+      "sha256": "ae5a04308e8613044c6d5de9c41814d7d0cabb985dad48535b7387647c759039",
+      "baselineSha256": "ae5a04308e8613044c6d5de9c41814d7d0cabb985dad48535b7387647c759039",
+      "preserved": true
+    },
+    {
+      "id": "camp-fuel-jerrycan-red",
+      "path": "dlc/predator-1987/v0.4.0/assets/camp-fuel-jerrycan-red.png",
+      "sha256": "0491138ab6ac07d81f2247359d68dc7df82ce4468476d03029148861b4cc662e",
+      "baselineSha256": "0491138ab6ac07d81f2247359d68dc7df82ce4468476d03029148861b4cc662e",
+      "preserved": true
+    },
+    {
+      "id": "camp-helicopter-burned",
+      "path": "dlc/predator-1987/v0.4.0/assets/camp-helicopter-burned.png",
+      "sha256": "b976ace93fbbc5e024ff64c8b7d2f0739246ffb3eaff6661b086f25b1f9de4d3",
+      "baselineSha256": "b976ace93fbbc5e024ff64c8b7d2f0739246ffb3eaff6661b086f25b1f9de4d3",
+      "preserved": true
+    },
+    {
+      "id": "camp-metal-drum",
+      "path": "dlc/predator-1987/v0.4.0/assets/camp-metal-drum.png",
+      "sha256": "b647dcc4b2b689aa619da993f8f98a9d81e7bef9ae185c76903929f165f47734",
+      "baselineSha256": "b647dcc4b2b689aa619da993f8f98a9d81e7bef9ae185c76903929f165f47734",
+      "preserved": true
+    },
+    {
+      "id": "camp-office-background",
+      "path": "dlc/predator-1987/v0.4.0/assets/camp-office-background.png",
+      "sha256": "be631b1cafaa4a83b089a0887cb8cc977bb3ca34c2f2cc540a864813e627a843",
+      "baselineSha256": "be631b1cafaa4a83b089a0887cb8cc977bb3ca34c2f2cc540a864813e627a843",
+      "preserved": true
+    },
+    {
+      "id": "camp-palm-screen",
+      "path": "dlc/predator-1987/v0.4.0/assets/camp-palm-screen.png",
+      "sha256": "c22a48980c07bc8219fbaacd4d115ef62bc85a0418f5b7a376fa4353f6f84d4d",
+      "baselineSha256": "c22a48980c07bc8219fbaacd4d115ef62bc85a0418f5b7a376fa4353f6f84d4d",
+      "preserved": true
+    },
+    {
+      "id": "camp-pump-outflow",
+      "path": "dlc/predator-1987/v0.4.0/assets/camp-pump-outflow.png",
+      "sha256": "9ef95d9122042c0be08eec6d4ce401b03d0f14b8f41a135a71829292c4266594",
+      "baselineSha256": "9ef95d9122042c0be08eec6d4ce401b03d0f14b8f41a135a71829292c4266594",
+      "preserved": true
+    },
+    {
+      "id": "camp-rest-hut-background",
+      "path": "dlc/predator-1987/v0.4.0/assets/camp-rest-hut-background.png",
+      "sha256": "3ead7e6f1bd32f6e93d1d8dc4ce936d0d8c5111944b7886c6570ef1a5c325ab1",
+      "baselineSha256": "3ead7e6f1bd32f6e93d1d8dc4ce936d0d8c5111944b7886c6570ef1a5c325ab1",
+      "preserved": true
+    },
+    {
+      "id": "camp-satchel",
+      "path": "dlc/predator-1987/v0.4.0/assets/camp-satchel.png",
+      "sha256": "8e1eaf62d50535deeaf16210e76b0e33b6d74357c253c469dafc4ec86bd4071b",
+      "baselineSha256": "8e1eaf62d50535deeaf16210e76b0e33b6d74357c253c469dafc4ec86bd4071b",
+      "preserved": true
+    },
+    {
+      "id": "camp-storage-crates-stack",
+      "path": "dlc/predator-1987/v0.4.0/assets/camp-storage-crates-stack.png",
+      "sha256": "80160c8637241cb0cd41e8bde105571b1721dc24717756e0b855d5c1a67e1052",
+      "baselineSha256": "80160c8637241cb0cd41e8bde105571b1721dc24717756e0b855d5c1a67e1052",
+      "preserved": true
+    },
+    {
+      "id": "camp-supply-sacks",
+      "path": "dlc/predator-1987/v0.4.0/assets/camp-supply-sacks.png",
+      "sha256": "4fb20a80a21b29a94b32da4a92d38eab9c10bec474ffe17a50b8c121703f7bab",
+      "baselineSha256": "4fb20a80a21b29a94b32da4a92d38eab9c10bec474ffe17a50b8c121703f7bab",
+      "preserved": true
+    },
+    {
+      "id": "camp-watchpost",
+      "path": "dlc/predator-1987/v0.4.0/assets/camp-watchpost.png",
+      "sha256": "18975dd0d1299458db4a553f0cc729658fce052468f1f4804f55609bf66d4079",
+      "baselineSha256": "18975dd0d1299458db4a553f0cc729658fce052468f1f4804f55609bf66d4079",
+      "preserved": true
+    },
+    {
+      "id": "camp-water-pump",
+      "path": "dlc/predator-1987/v0.4.0/assets/camp-water-pump.png",
+      "sha256": "7d11d9972b3ee1410648dfdc95269f98650f86b0837e3e63a8401a2440a8cb0e",
+      "baselineSha256": "7d11d9972b3ee1410648dfdc95269f98650f86b0837e3e63a8401a2440a8cb0e",
+      "preserved": true
+    },
+    {
+      "id": "camp-wood-crate",
+      "path": "dlc/predator-1987/v0.4.0/assets/camp-wood-crate.png",
+      "sha256": "847efbf0509d434867d95cef781437fd842b83a6a4b4ee25a25f8e0742ec8d97",
+      "baselineSha256": "847efbf0509d434867d95cef781437fd842b83a6a4b4ee25a25f8e0742ec8d97",
+      "preserved": true
+    },
+    {
+      "id": "camp-wood-debris",
+      "path": "dlc/predator-1987/v0.4.0/assets/camp-wood-debris.png",
+      "sha256": "517cc0946f9ce0c3c0be3411efb915d02311674345a9b4f5756536f1ce2a9168",
+      "baselineSha256": "517cc0946f9ce0c3c0be3411efb915d02311674345a9b4f5756536f1ce2a9168",
+      "preserved": true
+    },
+    {
+      "id": "camp-woven-basket",
+      "path": "dlc/predator-1987/v0.4.0/assets/camp-woven-basket.png",
+      "sha256": "a9c259cdd6e28cd911e5d874f1c84a470b9c42ae24ef8b0ee7ae5440fec2e327",
+      "baselineSha256": "a9c259cdd6e28cd911e5d874f1c84a470b9c42ae24ef8b0ee7ae5440fec2e327",
+      "preserved": true
+    },
+    {
+      "id": "canvas-truck",
+      "path": "dlc/predator-1987/v0.4.0/assets/canvas-truck.png",
+      "sha256": "61fa53ac072b4459cbd32a2a03cf39d13fb73c1d95d4eabf7b91f1ab48e66ab8",
+      "baselineSha256": "61fa53ac072b4459cbd32a2a03cf39d13fb73c1d95d4eabf7b91f1ab48e66ab8",
+      "preserved": true
+    },
+    {
+      "id": "civilian-adult",
+      "path": "dlc/predator-1987/v0.4.0/assets/civilian-adult.png",
+      "sha256": "0edef743b5fc6e4557f4f83daee54c477604b46cede37d40d7301c6e2cad497c",
+      "baselineSha256": "0edef743b5fc6e4557f4f83daee54c477604b46cede37d40d7301c6e2cad497c",
+      "preserved": true
+    },
+    {
+      "id": "civilian-young",
+      "path": "dlc/predator-1987/v0.4.0/assets/civilian-young.png",
+      "sha256": "b252e213433981cfba85621a68da84415cc51a1a27c5fb1ade84dcb9611974f6",
+      "baselineSha256": "b252e213433981cfba85621a68da84415cc51a1a27c5fb1ade84dcb9611974f6",
+      "preserved": true
+    },
+    {
+      "id": "cloak-malfunction-arcs",
+      "path": "dlc/predator-1987/v0.4.0/assets/cloak-malfunction-arcs.png",
+      "sha256": "e46dc8b7cefef34c9585f95f7bb5809f346ed69dab32ff8fe17873d4f4064237",
+      "baselineSha256": "e46dc8b7cefef34c9585f95f7bb5809f346ed69dab32ff8fe17873d4f4064237",
+      "preserved": true
+    },
+    {
+      "id": "coastal-campfire",
+      "path": "dlc/predator-1987/v0.4.0/assets/coastal-campfire.png",
+      "sha256": "f560ddc2a1cd1fc7058ad600e5d9611a46bd84982602443f00c444e78f23c4ba",
+      "baselineSha256": "f560ddc2a1cd1fc7058ad600e5d9611a46bd84982602443f00c444e78f23c4ba",
+      "preserved": true
+    },
+    {
+      "id": "coastal-firewood",
+      "path": "dlc/predator-1987/v0.4.0/assets/coastal-firewood.png",
+      "sha256": "0f416c6fbb3ec11b0b65d7087e2bdc12dd166580a6acbade2a68586daa2810f2",
+      "baselineSha256": "0f416c6fbb3ec11b0b65d7087e2bdc12dd166580a6acbade2a68586daa2810f2",
+      "preserved": true
+    },
+    {
+      "id": "coastal-masonry-blocks",
+      "path": "dlc/predator-1987/v0.4.0/assets/coastal-masonry-blocks.png",
+      "sha256": "590cf67fa58b3c30f597c23894fff9bef141af9fd05e00a1ca4a9dafd14cb22f",
+      "baselineSha256": "590cf67fa58b3c30f597c23894fff9bef141af9fd05e00a1ca4a9dafd14cb22f",
+      "preserved": true
+    },
+    {
+      "id": "coastal-rowboat",
+      "path": "dlc/predator-1987/v0.4.0/assets/coastal-rowboat.png",
+      "sha256": "9c251f56525384472186d7dd2f778577868330f83b187778e7ae522fb1626a04",
+      "baselineSha256": "9c251f56525384472186d7dd2f778577868330f83b187778e7ae522fb1626a04",
+      "preserved": true
+    },
+    {
+      "id": "command-chair",
+      "path": "dlc/predator-1987/v0.4.0/assets/command-chair.png",
+      "sha256": "f97ed0b109134db435b22ea0d8b6012c47645217c81018a2303c353325644751",
+      "baselineSha256": "f97ed0b109134db435b22ea0d8b6012c47645217c81018a2303c353325644751",
+      "preserved": true
+    },
+    {
+      "id": "command-desk",
+      "path": "dlc/predator-1987/v0.4.0/assets/command-desk.png",
+      "sha256": "d453e56d9aa043be9cf30cd15a856b036cf6fce8835c4b300fba756c396f45d0",
+      "baselineSha256": "d453e56d9aa043be9cf30cd15a856b036cf6fce8835c4b300fba756c396f45d0",
+      "preserved": true
+    },
+    {
+      "id": "commando-rappel",
+      "path": "dlc/predator-1987/v0.4.0/assets/commando-rappel.png",
+      "sha256": "08543e5baf1881aede57c273a4459117951d4ea7ae666bb609bc791aabb90eb1",
+      "baselineSha256": "08543e5baf1881aede57c273a4459117951d4ea7ae666bb609bc791aabb90eb1",
+      "preserved": true
+    },
+    {
+      "id": "counterweight-log",
+      "path": "dlc/predator-1987/v0.4.0/assets/counterweight-log.png",
+      "sha256": "c96a7ac7c32942816d6330fd7accdd58baf8729b5595b6212e2e0debaa519d66",
+      "baselineSha256": "c96a7ac7c32942816d6330fd7accdd58baf8729b5595b6212e2e0debaa519d66",
+      "preserved": true
+    },
+    {
+      "id": "crashed-helicopter",
+      "path": "dlc/predator-1987/v0.4.0/assets/crashed-helicopter.png",
+      "sha256": "4bca724c7b634189c536f9bea8da640ead83ebdd456b25a58806d17d16571651",
+      "baselineSha256": "4bca724c7b634189c536f9bea8da640ead83ebdd456b25a58806d17d16571651",
+      "preserved": true
+    },
+    {
+      "id": "dillon-civilian",
+      "path": "dlc/predator-1987/v0.4.0/assets/dillon-civilian.png",
+      "sha256": "dde65e0cc4f1f4af2074516353a05138fb81b8abe1bf4e4590ec272f8bbae8b5",
+      "baselineSha256": "dde65e0cc4f1f4af2074516353a05138fb81b8abe1bf4e4590ec272f8bbae8b5",
+      "preserved": true
+    },
+    {
+      "id": "dillon-combat",
+      "path": "dlc/predator-1987/v0.4.0/assets/dillon-combat.png",
+      "sha256": "f93eab88f3c56ff5408ed1928e2f91988e67b46dcf85b2a4fc1ee71e8b261101",
+      "baselineSha256": "f93eab88f3c56ff5408ed1928e2f91988e67b46dcf85b2a4fc1ee71e8b261101",
+      "preserved": true
+    },
+    {
+      "id": "dillon-hunt",
+      "path": "dlc/predator-1987/v0.4.0/assets/dillon-hunt.png",
+      "sha256": "203d8c0ba70cb140ce970498431706f6a2931193521b3d6ab35478569db288e3",
+      "baselineSha256": "203d8c0ba70cb140ce970498431706f6a2931193521b3d6ab35478569db288e3",
+      "preserved": true
+    },
+    {
+      "id": "dillon-insertion-seated",
+      "path": "dlc/predator-1987/v0.4.0/assets/dillon-insertion-seated.png",
+      "sha256": "1564583c8616d3194d8e6f8af65ad32f02042aff64e0352436ce1790ed712b75",
+      "baselineSha256": "1564583c8616d3194d8e6f8af65ad32f02042aff64e0352436ce1790ed712b75",
+      "preserved": true
+    },
+    {
+      "id": "dillon-wounded-r2",
+      "path": "dlc/predator-1987/v0.4.0/assets/dillon-wounded-r2.png",
+      "sha256": "2cc6eed611d651a5f12a5ff33f75e21573cfc6d6e510096fd3484fa832edf64f",
+      "baselineSha256": "2cc6eed611d651a5f12a5ff33f75e21573cfc6d6e510096fd3484fa832edf64f",
+      "preserved": true
+    },
+    {
+      "id": "dillon-wounded",
+      "path": "dlc/predator-1987/v0.4.0/assets/dillon-wounded.png",
+      "sha256": "7ccdb1e7d099e754e5b116bed08bdb6caf34c8418a6add4e0e527f7b85b6510e",
+      "baselineSha256": "7ccdb1e7d099e754e5b116bed08bdb6caf34c8418a6add4e0e527f7b85b6510e",
+      "preserved": true
+    },
+    {
+      "id": "dog-tags-hopper",
+      "path": "dlc/predator-1987/v0.4.0/assets/dog-tags-hopper.png",
+      "sha256": "5629f9335f0742724aee4e3028040cbf9da4cedde2c576750b504c2e461bad89",
+      "baselineSha256": "5629f9335f0742724aee4e3028040cbf9da4cedde2c576750b504c2e461bad89",
+      "preserved": true
+    },
+    {
+      "id": "duffel-bag",
+      "path": "dlc/predator-1987/v0.4.0/assets/duffel-bag.png",
+      "sha256": "672ca68c1dd6b996b02cea7a469f9996d410733ce75fc086707d9a9ce156141a",
+      "baselineSha256": "672ca68c1dd6b996b02cea7a469f9996d410733ce75fc086707d9a9ce156141a",
+      "preserved": true
+    },
+    {
+      "id": "dutch-bank-crawl",
+      "path": "dlc/predator-1987/v0.4.0/assets/dutch-bank-crawl.png",
+      "sha256": "2936754718d92531cd47e2e2032c1dd57c5de4655a1ee59e6805af86453b7a2d",
+      "baselineSha256": "2936754718d92531cd47e2e2032c1dd57c5de4655a1ee59e6805af86453b7a2d",
+      "preserved": true
+    },
+    {
+      "id": "dutch-binoculars",
+      "path": "dlc/predator-1987/v0.4.0/assets/dutch-binoculars.png",
+      "sha256": "8ba1996ee56c9ae74ab1e34a6269149d6ce4c5d0229151ecd7bbcde9fe63aed9",
+      "baselineSha256": "8ba1996ee56c9ae74ab1e34a6269149d6ce4c5d0229151ecd7bbcde9fe63aed9",
+      "preserved": true
+    },
+    {
+      "id": "dutch-civilian",
+      "path": "dlc/predator-1987/v0.4.0/assets/dutch-civilian.png",
+      "sha256": "f50251dfc346af1bac9e6291518b41656e947634a9d5da33b9c6201c7a0aaa45",
+      "baselineSha256": "f50251dfc346af1bac9e6291518b41656e947634a9d5da33b9c6201c7a0aaa45",
+      "preserved": true
+    },
+    {
+      "id": "dutch-combat-walk-sheet",
+      "path": "dlc/predator-1987/v0.4.0/assets/dutch-combat-walk-sheet.png",
+      "sha256": "ddd4447a20816d66ffe0c1fc4ce08c01efe268e02f11abeb3d991596feb4eb8e",
+      "baselineSha256": "ddd4447a20816d66ffe0c1fc4ce08c01efe268e02f11abeb3d991596feb4eb8e",
+      "preserved": true
+    },
+    {
+      "id": "dutch-combat",
+      "path": "dlc/predator-1987/v0.4.0/assets/dutch-combat.png",
+      "sha256": "886b9b07bf452d4f939a5cc5d21137fadae1867a18d45c7e2fe84237bb707d8a",
+      "baselineSha256": "886b9b07bf452d4f939a5cc5d21137fadae1867a18d45c7e2fe84237bb707d8a",
+      "preserved": true
+    },
+    {
+      "id": "dutch-duel-strike-sheet",
+      "path": "dlc/predator-1987/v0.4.0/assets/dutch-duel-strike-sheet.png",
+      "sha256": "00ac34c6f674fe21249699625250f974b3b1d9c97b4b79ea4da7a283a1abcd72",
+      "baselineSha256": "00ac34c6f674fe21249699625250f974b3b1d9c97b4b79ea4da7a283a1abcd72",
+      "preserved": true
+    },
+    {
+      "id": "dutch-duel-wet",
+      "path": "dlc/predator-1987/v0.4.0/assets/dutch-duel-wet.png",
+      "sha256": "c05828fe8c9f362cceb4f6d532e09192fb83f7f5d8a30ce4de52b63a1e793909",
+      "baselineSha256": "c05828fe8c9f362cceb4f6d532e09192fb83f7f5d8a30ce4de52b63a1e793909",
+      "preserved": true
+    },
+    {
+      "id": "dutch-explosive-arrow",
+      "path": "dlc/predator-1987/v0.4.0/assets/dutch-explosive-arrow.png",
+      "sha256": "f5a7777c55f50ad47e298cee6d1eca92e44f58761351a008beb14ca285c3cd80",
+      "baselineSha256": "f5a7777c55f50ad47e298cee6d1eca92e44f58761351a008beb14ca285c3cd80",
+      "preserved": true
+    },
+    {
+      "id": "dutch-extraction-seated",
+      "path": "dlc/predator-1987/v0.4.0/assets/dutch-extraction-seated.png",
+      "sha256": "347e8af4540df23aaff795cc0a8ac8f9da5c6686c262def624a53f49c546867e",
+      "baselineSha256": "347e8af4540df23aaff795cc0a8ac8f9da5c6686c262def624a53f49c546867e",
+      "preserved": true
+    },
+    {
+      "id": "dutch-extraction",
+      "path": "dlc/predator-1987/v0.4.0/assets/dutch-extraction.png",
+      "sha256": "5f6a81b780e117f2221cb1b72581a2dc437dfff0978e6a0906f69110ce8d360f",
+      "baselineSha256": "5f6a81b780e117f2221cb1b72581a2dc437dfff0978e6a0906f69110ce8d360f",
+      "preserved": true
+    },
+    {
+      "id": "dutch-final-run",
+      "path": "dlc/predator-1987/v0.4.0/assets/dutch-final-run.png",
+      "sha256": "25e9576ad3c1a17674d1854d6ae3cac9395f3f47fb3bac25421f5883890e6619",
+      "baselineSha256": "25e9576ad3c1a17674d1854d6ae3cac9395f3f47fb3bac25421f5883890e6619",
+      "preserved": true
+    },
+    {
+      "id": "dutch-hunt-late",
+      "path": "dlc/predator-1987/v0.4.0/assets/dutch-hunt-late.png",
+      "sha256": "c66d32075cc2872b6e555bb884ab6441661e2a13cebe6a35aa350876a4e0f235",
+      "baselineSha256": "c66d32075cc2872b6e555bb884ab6441661e2a13cebe6a35aa350876a4e0f235",
+      "preserved": true
+    },
+    {
+      "id": "dutch-hunt",
+      "path": "dlc/predator-1987/v0.4.0/assets/dutch-hunt.png",
+      "sha256": "2ef9656166446d6901c6df77bf8ec6e24aca578109fb9bf0cde6171805497a08",
+      "baselineSha256": "2ef9656166446d6901c6df77bf8ec6e24aca578109fb9bf0cde6171805497a08",
+      "preserved": true
+    },
+    {
+      "id": "dutch-improvised-spear",
+      "path": "dlc/predator-1987/v0.4.0/assets/dutch-improvised-spear.png",
+      "sha256": "840e235df3b6f13bb9e7e296c78029e89810248c9e832afa1cbcf0b7dd9df5e7",
+      "baselineSha256": "840e235df3b6f13bb9e7e296c78029e89810248c9e832afa1cbcf0b7dd9df5e7",
+      "preserved": true
+    },
+    {
+      "id": "dutch-insertion-seated",
+      "path": "dlc/predator-1987/v0.4.0/assets/dutch-insertion-seated.png",
+      "sha256": "02874a35fd9548f65230dfd42ad34edd8362e7bb423bb56963c7705cf6a047a2",
+      "baselineSha256": "02874a35fd9548f65230dfd42ad34edd8362e7bb423bb56963c7705cf6a047a2",
+      "preserved": true
+    },
+    {
+      "id": "dutch-mud-vest",
+      "path": "dlc/predator-1987/v0.4.0/assets/dutch-mud-vest.png",
+      "sha256": "75a0af0908a156953e8984acc65b7945b38cd11e24dac44842b14a5952af7e48",
+      "baselineSha256": "75a0af0908a156953e8984acc65b7945b38cd11e24dac44842b14a5952af7e48",
+      "preserved": true
+    },
+    {
+      "id": "dutch-mud",
+      "path": "dlc/predator-1987/v0.4.0/assets/dutch-mud.png",
+      "sha256": "54390a705038c58cb8582b45982bbe2e05a64070d1c1e76b92d6235f5a345465",
+      "baselineSha256": "54390a705038c58cb8582b45982bbe2e05a64070d1c1e76b92d6235f5a345465",
+      "preserved": true
+    },
+    {
+      "id": "dutch-river-swim-sheet",
+      "path": "dlc/predator-1987/v0.4.0/assets/dutch-river-swim-sheet.png",
+      "sha256": "6c99f21cd4f83d51b416b8f9a8e89df546d9fcfeb4b18977f66cc69687e26983",
+      "baselineSha256": "6c99f21cd4f83d51b416b8f9a8e89df546d9fcfeb4b18977f66cc69687e26983",
+      "preserved": true
+    },
+    {
+      "id": "dutch-river",
+      "path": "dlc/predator-1987/v0.4.0/assets/dutch-river.png",
+      "sha256": "1775879c56c2468a82c06faf76be3915a99b9bb432df6517941c0dadc6617367",
+      "baselineSha256": "1775879c56c2468a82c06faf76be3915a99b9bb432df6517941c0dadc6617367",
+      "preserved": true
+    },
+    {
+      "id": "dutch-root-crawl",
+      "path": "dlc/predator-1987/v0.4.0/assets/dutch-root-crawl.png",
+      "sha256": "33af3137f5cd9546be2c3d2e1bc44a16815cc32c0dc7c09f9770d9a8916158c5",
+      "baselineSha256": "33af3137f5cd9546be2c3d2e1bc44a16815cc32c0dc7c09f9770d9a8916158c5",
+      "preserved": true
+    },
+    {
+      "id": "dutch-supporting-poncho-duo",
+      "path": "dlc/predator-1987/v0.4.0/assets/dutch-supporting-poncho-duo.png",
+      "sha256": "379b27e51d24d92020cc5a03322b0f3929713602029bf369bc45662c18f433f4",
+      "baselineSha256": "379b27e51d24d92020cc5a03322b0f3929713602029bf369bc45662c18f433f4",
+      "preserved": true
+    },
+    {
+      "id": "dutch-torch",
+      "path": "dlc/predator-1987/v0.4.0/assets/dutch-torch.png",
+      "sha256": "c099705de2e719ba284f8beec5201c89ccebc0646464ac9664784ea414c346c4",
+      "baselineSha256": "c099705de2e719ba284f8beec5201c89ccebc0646464ac9664784ea414c346c4",
+      "preserved": true
+    },
+    {
+      "id": "dutch-waterfall-fall",
+      "path": "dlc/predator-1987/v0.4.0/assets/dutch-waterfall-fall.png",
+      "sha256": "2327173392e9b9ffc4f72411cc02f1e757a35decae706a847e8bf921ab60be75",
+      "baselineSha256": "2327173392e9b9ffc4f72411cc02f1e757a35decae706a847e8bf921ab60be75",
+      "preserved": true
+    },
+    {
+      "id": "extraction-cockpit-overlay",
+      "path": "dlc/predator-1987/v0.4.0/assets/extraction-cockpit-overlay.png",
+      "sha256": "72506ef724c6ac11f1043add754a0cd172736de2511221049aeae6b901e14abf",
+      "baselineSha256": "72506ef724c6ac11f1043add754a0cd172736de2511221049aeae6b901e14abf",
+      "preserved": true
+    },
+    {
+      "id": "extraction-pilot",
+      "path": "dlc/predator-1987/v0.4.0/assets/extraction-pilot.png",
+      "sha256": "2259459157415a8b0fd04698041543991df3b4fb6f62ca65986234f873e2b3ee",
+      "baselineSha256": "2259459157415a8b0fd04698041543991df3b4fb6f62ca65986234f873e2b3ee",
+      "preserved": true
+    },
+    {
+      "id": "fern-cluster",
+      "path": "dlc/predator-1987/v0.4.0/assets/fern-cluster.png",
+      "sha256": "21e3698f18286d3779e4f933682f39d2336035cd44809d22dc6f6f533bec48a8",
+      "baselineSha256": "21e3698f18286d3779e4f933682f39d2336035cd44809d22dc6f6f533bec48a8",
+      "preserved": true
+    },
+    {
+      "id": "final-rock-shelter",
+      "path": "dlc/predator-1987/v0.4.0/assets/final-rock-shelter.png",
+      "sha256": "22f3d728c6bbd1e23a820879bb487dd9e9338918505124cb9156b6100ac8ae9a",
+      "baselineSha256": "22f3d728c6bbd1e23a820879bb487dd9e9338918505124cb9156b6100ac8ae9a",
+      "preserved": true
+    },
+    {
+      "id": "forest-hit-splinters",
+      "path": "dlc/predator-1987/v0.4.0/assets/forest-hit-splinters.png",
+      "sha256": "0bd143d29d22cc6befec3437b083d979a5ce7263b2f5c0b8ace1b34fb6bfd989",
+      "baselineSha256": "0bd143d29d22cc6befec3437b083d979a5ce7263b2f5c0b8ace1b34fb6bfd989",
+      "preserved": true
+    },
+    {
+      "id": "green-blood-leaf",
+      "path": "dlc/predator-1987/v0.4.0/assets/green-blood-leaf.png",
+      "sha256": "06fb51bfede98a523e2aae59cf724439ac16ad16b3c29546fef95d2f4ed7d11c",
+      "baselineSha256": "06fb51bfede98a523e2aae59cf724439ac16ad16b3c29546fef95d2f4ed7d11c",
+      "preserved": true
+    },
+    {
+      "id": "guerrilla-airborne",
+      "path": "dlc/predator-1987/v0.4.0/assets/guerrilla-airborne.png",
+      "sha256": "04062cf3b839195b7417425237b4c5f26206909fcb07f1d5f8471f7c9455032e",
+      "baselineSha256": "04062cf3b839195b7417425237b4c5f26206909fcb07f1d5f8471f7c9455032e",
+      "preserved": true
+    },
+    {
+      "id": "guerrilla-camp-camo",
+      "path": "dlc/predator-1987/v0.4.0/assets/guerrilla-camp-camo.png",
+      "sha256": "7bacc5da9deba4736d3acaa51f3cb2c5c6e4bd3d845d0e3e971693ee5b0baff1",
+      "baselineSha256": "7bacc5da9deba4736d3acaa51f3cb2c5c6e4bd3d845d0e3e971693ee5b0baff1",
+      "preserved": true
+    },
+    {
+      "id": "guerrilla-hut-burned",
+      "path": "dlc/predator-1987/v0.4.0/assets/guerrilla-hut-burned.png",
+      "sha256": "34edb5454c956a71613020c8a53f714cde61ba5f5614be5d3af4d087aa342f6d",
+      "baselineSha256": "34edb5454c956a71613020c8a53f714cde61ba5f5614be5d3af4d087aa342f6d",
+      "preserved": true
+    },
+    {
+      "id": "guerrilla-hut",
+      "path": "dlc/predator-1987/v0.4.0/assets/guerrilla-hut.png",
+      "sha256": "63a32174e5505843d9dac1750fe1af132b7d4f50202333656df5f187900b7449",
+      "baselineSha256": "63a32174e5505843d9dac1750fe1af132b7d4f50202333656df5f187900b7449",
+      "preserved": true
+    },
+    {
+      "id": "guerrilla-machine-gunner",
+      "path": "dlc/predator-1987/v0.4.0/assets/guerrilla-machine-gunner.png",
+      "sha256": "be0624f7980e7e8e6c5fea599bdda02854b91f329ae97f406c49ce9d66cf61db",
+      "baselineSha256": "be0624f7980e7e8e6c5fea599bdda02854b91f329ae97f406c49ce9d66cf61db",
+      "preserved": true
+    },
+    {
+      "id": "guerrilla-olive-beret",
+      "path": "dlc/predator-1987/v0.4.0/assets/guerrilla-olive-beret.png",
+      "sha256": "74f423130cae9eeb87d69ee42b55cc6af6a7e8a8836484f7adb175db40bad1ed",
+      "baselineSha256": "74f423130cae9eeb87d69ee42b55cc6af6a7e8a8836484f7adb175db40bad1ed",
+      "preserved": true
+    },
+    {
+      "id": "guerrilla-pickup-on-blocks",
+      "path": "dlc/predator-1987/v0.4.0/assets/guerrilla-pickup-on-blocks.png",
+      "sha256": "3b49902d2a145165a781d5f4b89fe2f3315e98cb34336132b948638f49b1aaf3",
+      "baselineSha256": "3b49902d2a145165a781d5f4b89fe2f3315e98cb34336132b948638f49b1aaf3",
+      "preserved": true
+    },
+    {
+      "id": "guerrilla-pickup",
+      "path": "dlc/predator-1987/v0.4.0/assets/guerrilla-pickup.png",
+      "sha256": "5d337aaf0c631f68222bb1ea2f9cc4e0c3291d39fac99fabb87c06066dfbbe76",
+      "baselineSha256": "5d337aaf0c631f68222bb1ea2f9cc4e0c3291d39fac99fabb87c06066dfbbe76",
+      "preserved": true
+    },
+    {
+      "id": "guerrilla-rifle",
+      "path": "dlc/predator-1987/v0.4.0/assets/guerrilla-rifle.png",
+      "sha256": "84c61c905edf36c5fd81d2c9f953a77e357c724e5c638df8fcaea11bb5eab62c",
+      "baselineSha256": "84c61c905edf36c5fd81d2c9f953a77e357c724e5c638df8fcaea11bb5eab62c",
+      "preserved": true
+    },
+    {
+      "id": "guerrilla-straw-hat",
+      "path": "dlc/predator-1987/v0.4.0/assets/guerrilla-straw-hat.png",
+      "sha256": "6d56d691386f88612793a9cf657467011ebf4e0e347a26a70a339102ade3a1fa",
+      "baselineSha256": "6d56d691386f88612793a9cf657467011ebf4e0e347a26a70a339102ade3a1fa",
+      "preserved": true
+    },
+    {
+      "id": "hanging-vines",
+      "path": "dlc/predator-1987/v0.4.0/assets/hanging-vines.png",
+      "sha256": "bdbb41bad915058b69a72cc78f1590fee47ddec7ee147e815a95164df3c4687d",
+      "baselineSha256": "bdbb41bad915058b69a72cc78f1590fee47ddec7ee147e815a95164df3c4687d",
+      "preserved": true
+    },
+    {
+      "id": "hawkins-civilian",
+      "path": "dlc/predator-1987/v0.4.0/assets/hawkins-civilian.png",
+      "sha256": "516f41077bac92a7e7d9b1e774ea5d5d19551ba508eef5f46231559c9a2fecfe",
+      "baselineSha256": "516f41077bac92a7e7d9b1e774ea5d5d19551ba508eef5f46231559c9a2fecfe",
+      "preserved": true
+    },
+    {
+      "id": "hawkins-combat",
+      "path": "dlc/predator-1987/v0.4.0/assets/hawkins-combat.png",
+      "sha256": "5691a12daa3a6508cee7bf064636b1da1b9bf33ca6c613f010a35cf0eeeeff4a",
+      "baselineSha256": "5691a12daa3a6508cee7bf064636b1da1b9bf33ca6c613f010a35cf0eeeeff4a",
+      "preserved": true
+    },
+    {
+      "id": "hawkins-insertion-seated",
+      "path": "dlc/predator-1987/v0.4.0/assets/hawkins-insertion-seated.png",
+      "sha256": "ea80220f750da214b00a3a3400e072ac3c3a5c8176e12a70384e91945fe49010",
+      "baselineSha256": "ea80220f750da214b00a3a3400e072ac3c3a5c8176e12a70384e91945fe49010",
+      "preserved": true
+    },
+    {
+      "id": "helicopter-bench-seat",
+      "path": "dlc/predator-1987/v0.4.0/assets/helicopter-bench-seat.png",
+      "sha256": "8ce7712570c018bf004bfa770b7f61466ceab052698389e5a63da3d7fc9c8154",
+      "baselineSha256": "8ce7712570c018bf004bfa770b7f61466ceab052698389e5a63da3d7fc9c8154",
+      "preserved": true
+    },
+    {
+      "id": "helicopter-cabin-background",
+      "path": "dlc/predator-1987/v0.4.0/assets/helicopter-cabin-background.png",
+      "sha256": "60aa7c634d77a3c402c0c5252a54cdf0787101c7ee9b50f82d2a38692e1b24b0",
+      "baselineSha256": "60aa7c634d77a3c402c0c5252a54cdf0787101c7ee9b50f82d2a38692e1b24b0",
+      "preserved": true
+    },
+    {
+      "id": "helicopter-insertion-background",
+      "path": "dlc/predator-1987/v0.4.0/assets/helicopter-insertion-background.png",
+      "sha256": "6e14bdbfe8a2d83ff483ced951f78d296cf621cf13c0b2f032347e2e29031746",
+      "baselineSha256": "6e14bdbfe8a2d83ff483ced951f78d296cf621cf13c0b2f032347e2e29031746",
+      "preserved": true
+    },
+    {
+      "id": "heliport-ground",
+      "path": "dlc/predator-1987/v0.4.0/assets/heliport-ground.png",
+      "sha256": "33401639ca0697b6907b9cae6d378f46636d4dfd8a5f685c065eb58966e50cc6",
+      "baselineSha256": "33401639ca0697b6907b9cae6d378f46636d4dfd8a5f685c065eb58966e50cc6",
+      "preserved": true
+    },
+    {
+      "id": "huey-bell212",
+      "path": "dlc/predator-1987/v0.4.0/assets/huey-bell212.png",
+      "sha256": "77141f8cf90690b247525b5e51484f36fce9e9694ed662c0fbe91eade6b560ac",
+      "baselineSha256": "77141f8cf90690b247525b5e51484f36fce9e9694ed662c0fbe91eade6b560ac",
+      "preserved": true
+    },
+    {
+      "id": "hunter-biomask-existing-v62",
+      "path": "dlc/predator-1987/v0.4.0/assets/hunter-biomask-existing-v62.png",
+      "sha256": "8200cc50718767c07ec461808688a1f3e7135e8e325a71dc16a172a2e29ae709",
+      "baselineSha256": "8200cc50718767c07ec461808688a1f3e7135e8e325a71dc16a172a2e29ae709",
+      "preserved": true
+    },
+    {
+      "id": "hunter-healing-apply",
+      "path": "dlc/predator-1987/v0.4.0/assets/hunter-healing-apply.png",
+      "sha256": "19695824b128c528dd24e314eb72d64dae5380fa7de016e9cd5767a6dbd5ea22",
+      "baselineSha256": "19695824b128c528dd24e314eb72d64dae5380fa7de016e9cd5767a6dbd5ea22",
+      "preserved": true
+    },
+    {
+      "id": "hunter-healing-prep",
+      "path": "dlc/predator-1987/v0.4.0/assets/hunter-healing-prep.png",
+      "sha256": "8e8be22a4e3d926e99bcb5f176cbf5986075686b8c4689e792a7a5f4011b2ede",
+      "baselineSha256": "8e8be22a4e3d926e99bcb5f176cbf5986075686b8c4689e792a7a5f4011b2ede",
+      "preserved": true
+    },
+    {
+      "id": "hunter-trophy-skulls",
+      "path": "dlc/predator-1987/v0.4.0/assets/hunter-trophy-skulls.png",
+      "sha256": "97aec5b2c95902d9b6dda27cc5442251443933c5e8176977814e9883ba19a0d0",
+      "baselineSha256": "97aec5b2c95902d9b6dda27cc5442251443933c5e8176977814e9883ba19a0d0",
+      "preserved": true
+    },
+    {
+      "id": "hunter-wristbomb-open-r2",
+      "path": "dlc/predator-1987/v0.4.0/assets/hunter-wristbomb-open-r2.png",
+      "sha256": "f0ea1c79910e0e11065188e664ecdd3fb7fe4d526a75342003dae5dabc40a5f0",
+      "baselineSha256": "f0ea1c79910e0e11065188e664ecdd3fb7fe4d526a75342003dae5dabc40a5f0",
+      "preserved": true
+    },
+    {
+      "id": "hunter-wristbomb-open",
+      "path": "dlc/predator-1987/v0.4.0/assets/hunter-wristbomb-open.png",
+      "sha256": "75e756fbd6c49f0c40ee9de2d57c83ff882a05c75a5540f700192894b995cb1c",
+      "baselineSha256": "75e756fbd6c49f0c40ee9de2d57c83ff882a05c75a5540f700192894b995cb1c",
+      "preserved": true
+    },
+    {
+      "id": "impact-sparks",
+      "path": "dlc/predator-1987/v0.4.0/assets/impact-sparks.png",
+      "sha256": "481b4c957b5b537f204eee667cde207cf1e9b58c435205ee656cca9c671afbb3",
+      "baselineSha256": "481b4c957b5b537f204eee667cde207cf1e9b58c435205ee656cca9c671afbb3",
+      "preserved": true
+    },
+    {
+      "id": "insertion-canopy-background",
+      "path": "dlc/predator-1987/v0.4.0/assets/insertion-canopy-background.png",
+      "sha256": "452e6aea8322b5ea89d87b6b0fcb99a0e8452c60295ee9de60b30f7e993bb8a2",
+      "baselineSha256": "452e6aea8322b5ea89d87b6b0fcb99a0e8452c60295ee9de60b30f7e993bb8a2",
+      "preserved": true
+    },
+    {
+      "id": "insertion-cassette-player",
+      "path": "dlc/predator-1987/v0.4.0/assets/insertion-cassette-player.png",
+      "sha256": "9845a599f6ade73a87dc02d28817a73f1b5815c42f0f1740e25ba5d530b4f58c",
+      "baselineSha256": "9845a599f6ade73a87dc02d28817a73f1b5815c42f0f1740e25ba5d530b4f58c",
+      "preserved": true
+    },
+    {
+      "id": "insertion-cockpit-background",
+      "path": "dlc/predator-1987/v0.4.0/assets/insertion-cockpit-background.png",
+      "sha256": "566abee243e354f8c63dd9ab318ee4ed5cf5a61cccd9245ab46ca7cf53f0c220",
+      "baselineSha256": "566abee243e354f8c63dd9ab318ee4ed5cf5a61cccd9245ab46ca7cf53f0c220",
+      "preserved": true
+    },
+    {
+      "id": "insertion-door-background",
+      "path": "dlc/predator-1987/v0.4.0/assets/insertion-door-background.png",
+      "sha256": "81ed998b523528a042b33f561c7b5f47a86ca33f5f1f116244d99773bde3321c",
+      "baselineSha256": "81ed998b523528a042b33f561c7b5f47a86ca33f5f1f116244d99773bde3321c",
+      "preserved": true
+    },
+    {
+      "id": "insertion-door-gunner",
+      "path": "dlc/predator-1987/v0.4.0/assets/insertion-door-gunner.png",
+      "sha256": "46b5302029b63bb9bcdd1d05df8535bdf8b1bd336b2feb7cbe973ba2d964e181",
+      "baselineSha256": "46b5302029b63bb9bcdd1d05df8535bdf8b1bd336b2feb7cbe973ba2d964e181",
+      "preserved": true
+    },
+    {
+      "id": "insertion-pilot-back",
+      "path": "dlc/predator-1987/v0.4.0/assets/insertion-pilot-back.png",
+      "sha256": "509e927e519ada7ffb9b44202f6c1853d9287882bee6ce857af2191d53384a3b",
+      "baselineSha256": "509e927e519ada7ffb9b44202f6c1853d9287882bee6ce857af2191d53384a3b",
+      "preserved": true
+    },
+    {
+      "id": "jungle-background",
+      "path": "dlc/predator-1987/v0.4.0/assets/jungle-background.png",
+      "sha256": "96a90cfdaac5b1d1775aeff81ccc7c6b30d4e3d1b5e08b2e28df4d667a07e57e",
+      "baselineSha256": "96a90cfdaac5b1d1775aeff81ccc7c6b30d4e3d1b5e08b2e28df4d667a07e57e",
+      "preserved": true
+    },
+    {
+      "id": "jungle-canopy",
+      "path": "dlc/predator-1987/v0.4.0/assets/jungle-canopy.png",
+      "sha256": "20c631fdd7c146586440c442a549395a5730105f9315ad5908f45561a853fbcb",
+      "baselineSha256": "20c631fdd7c146586440c442a549395a5730105f9315ad5908f45561a853fbcb",
+      "preserved": true
+    },
+    {
+      "id": "jungle-fallen-branches",
+      "path": "dlc/predator-1987/v0.4.0/assets/jungle-fallen-branches.png",
+      "sha256": "17a4f269ac1b72fd75b278da601c9f218a276b5148b50869d6e817a55a65171f",
+      "baselineSha256": "17a4f269ac1b72fd75b278da601c9f218a276b5148b50869d6e817a55a65171f",
+      "preserved": true
+    },
+    {
+      "id": "jungle-ground-leaflitter",
+      "path": "dlc/predator-1987/v0.4.0/assets/jungle-ground-leaflitter.png",
+      "sha256": "296991218f6b684e97b19fc40b499e8db13a9f25a3e3ab531d07e1ef81c13025",
+      "baselineSha256": "296991218f6b684e97b19fc40b499e8db13a9f25a3e3ab531d07e1ef81c13025",
+      "preserved": true
+    },
+    {
+      "id": "jungle-hanging-moss-curtain",
+      "path": "dlc/predator-1987/v0.4.0/assets/jungle-hanging-moss-curtain.png",
+      "sha256": "69314b4da3ff5ae5d0e330ccb753d9887d59c1ec5a1180f40b526339134a870e",
+      "baselineSha256": "69314b4da3ff5ae5d0e330ccb753d9887d59c1ec5a1180f40b526339134a870e",
+      "preserved": true
+    },
+    {
+      "id": "jungle-heart-leaf",
+      "path": "dlc/predator-1987/v0.4.0/assets/jungle-heart-leaf.png",
+      "sha256": "e29efcc80049e36bcbb46d313da8eeca4d5092615a155eb7a91990083da5dff2",
+      "baselineSha256": "e29efcc80049e36bcbb46d313da8eeca4d5092615a155eb7a91990083da5dff2",
+      "preserved": true
+    },
+    {
+      "id": "jungle-hunter-duel-strike-sheet",
+      "path": "dlc/predator-1987/v0.4.0/assets/jungle-hunter-duel-strike-sheet.png",
+      "sha256": "282981e30b24d76a7d1b55a9aad21adccb485d45ef3c07377ba2052e3b24cfe4",
+      "baselineSha256": "282981e30b24d76a7d1b55a9aad21adccb485d45ef3c07377ba2052e3b24cfe4",
+      "preserved": true
+    },
+    {
+      "id": "jungle-hunter-fallen",
+      "path": "dlc/predator-1987/v0.4.0/assets/jungle-hunter-fallen.png",
+      "sha256": "0024bcbdb2936a2ed2fde61187b6a62502b44b74153140e507229de88f8b10f4",
+      "baselineSha256": "0024bcbdb2936a2ed2fde61187b6a62502b44b74153140e507229de88f8b10f4",
+      "preserved": true
+    },
+    {
+      "id": "jungle-hunter-unmasked",
+      "path": "dlc/predator-1987/v0.4.0/assets/jungle-hunter-unmasked.png",
+      "sha256": "f69c14d12d13154b4eeaf92bb69a73f8c0b80210d962fe83511e139c2702e32e",
+      "baselineSha256": "f69c14d12d13154b4eeaf92bb69a73f8c0b80210d962fe83511e139c2702e32e",
+      "preserved": true
+    },
+    {
+      "id": "jungle-hunter",
+      "path": "dlc/predator-1987/v0.4.0/assets/jungle-hunter.png",
+      "sha256": "12d339692c1d34e72035f1b733979a570b6475e799c7d610bdf566b00abbfdc3",
+      "baselineSha256": "12d339692c1d34e72035f1b733979a570b6475e799c7d610bdf566b00abbfdc3",
+      "preserved": true
+    },
+    {
+      "id": "jungle-moss-trunk",
+      "path": "dlc/predator-1987/v0.4.0/assets/jungle-moss-trunk.png",
+      "sha256": "330a80bbbecfba54efb6f1de89463f28c6f44cfd035e229bc12f5c9da5715573",
+      "baselineSha256": "330a80bbbecfba54efb6f1de89463f28c6f44cfd035e229bc12f5c9da5715573",
+      "preserved": true
+    },
+    {
+      "id": "jungle-orb-web",
+      "path": "dlc/predator-1987/v0.4.0/assets/jungle-orb-web.png",
+      "sha256": "aee693fd26dd7a6932287a86df3f67a49c8fd8f431cd526a8a2231116ace4947",
+      "baselineSha256": "aee693fd26dd7a6932287a86df3f67a49c8fd8f431cd526a8a2231116ace4947",
+      "preserved": true
+    },
+    {
+      "id": "log-bridge",
+      "path": "dlc/predator-1987/v0.4.0/assets/log-bridge.png",
+      "sha256": "0beb18b73a81b2c6297f92b8f53e26d2a55b675cb273b093a14fe6374759340e",
+      "baselineSha256": "0beb18b73a81b2c6297f92b8f53e26d2a55b675cb273b093a14fe6374759340e",
+      "preserved": true
+    },
+    {
+      "id": "mac-civilian",
+      "path": "dlc/predator-1987/v0.4.0/assets/mac-civilian.png",
+      "sha256": "349acdacc17fe4841af317374acd48c670053c261c7637fd3d507a65b0b00dec",
+      "baselineSha256": "349acdacc17fe4841af317374acd48c670053c261c7637fd3d507a65b0b00dec",
+      "preserved": true
+    },
+    {
+      "id": "mac-combat",
+      "path": "dlc/predator-1987/v0.4.0/assets/mac-combat.png",
+      "sha256": "d4d7b5c3facd78651d3544f4e74364637e9037b9242140e144c0499d58548b6f",
+      "baselineSha256": "d4d7b5c3facd78651d3544f4e74364637e9037b9242140e144c0499d58548b6f",
+      "preserved": true
+    },
+    {
+      "id": "mac-hunt",
+      "path": "dlc/predator-1987/v0.4.0/assets/mac-hunt.png",
+      "sha256": "5aa30fe9e153427aaf2d1aeaf596c8f6fe6146abfb8ed032539688e9f7320bb9",
+      "baselineSha256": "5aa30fe9e153427aaf2d1aeaf596c8f6fe6146abfb8ed032539688e9f7320bb9",
+      "preserved": true
+    },
+    {
+      "id": "mac-insertion-seated",
+      "path": "dlc/predator-1987/v0.4.0/assets/mac-insertion-seated.png",
+      "sha256": "a4ebc8b502332b84f71a7ce81c17c440a0e264b0883f36139bf115139a9df07f",
+      "baselineSha256": "a4ebc8b502332b84f71a7ce81c17c440a0e264b0883f36139bf115139a9df07f",
+      "preserved": true
+    },
+    {
+      "id": "mac-minigun",
+      "path": "dlc/predator-1987/v0.4.0/assets/mac-minigun.png",
+      "sha256": "4773e5fdfec7862bf74b15511306ba0886efe9d315b3326748ca6182d237234c",
+      "baselineSha256": "4773e5fdfec7862bf74b15511306ba0886efe9d315b3326748ca6182d237234c",
+      "preserved": true
+    },
+    {
+      "id": "mac-razor",
+      "path": "dlc/predator-1987/v0.4.0/assets/mac-razor.png",
+      "sha256": "aba24d738c882373ac46870bdf397119bbfdce5685e423c3b7c9aa8739264b69",
+      "baselineSha256": "aba24d738c882373ac46870bdf397119bbfdce5685e423c3b7c9aa8739264b69",
+      "preserved": true
+    },
+    {
+      "id": "medical-kit-open",
+      "path": "dlc/predator-1987/v0.4.0/assets/medical-kit-open.png",
+      "sha256": "225eb739bd347ac7af4dfc4960b950cafd819ca9fa02d769bb55fd218bd1b15b",
+      "baselineSha256": "225eb739bd347ac7af4dfc4960b950cafd819ca9fa02d769bb55fd218bd1b15b",
+      "preserved": true
+    },
+    {
+      "id": "medical-oval-instrument-large",
+      "path": "dlc/predator-1987/v0.4.0/assets/medical-oval-instrument-large.png",
+      "sha256": "f2c9e8d79cece736642bd0181c0daffb81194eaa8461399f48dcd6c2bb355d94",
+      "baselineSha256": "f2c9e8d79cece736642bd0181c0daffb81194eaa8461399f48dcd6c2bb355d94",
+      "preserved": true
+    },
+    {
+      "id": "medical-oval-instrument-small",
+      "path": "dlc/predator-1987/v0.4.0/assets/medical-oval-instrument-small.png",
+      "sha256": "2d9b23e6b9984c0dde870becdf3a5a076087d63d7f17f78db6dda56e1f32ba8f",
+      "baselineSha256": "2d9b23e6b9984c0dde870becdf3a5a076087d63d7f17f78db6dda56e1f32ba8f",
+      "preserved": true
+    },
+    {
+      "id": "medical-surgical-clamp",
+      "path": "dlc/predator-1987/v0.4.0/assets/medical-surgical-clamp.png",
+      "sha256": "d4a6bf6ae929a9059a33a8158e405fc342e20fa634cfe7e9625c57ff5d13b897",
+      "baselineSha256": "d4a6bf6ae929a9059a33a8158e405fc342e20fa634cfe7e9625c57ff5d13b897",
+      "preserved": true
+    },
+    {
+      "id": "medical-tree-perch",
+      "path": "dlc/predator-1987/v0.4.0/assets/medical-tree-perch.png",
+      "sha256": "a299ab7c51e057b7bbf1f28cbedab9d19b2430fea15b0b5a44437019ddf7eefc",
+      "baselineSha256": "a299ab7c51e057b7bbf1f28cbedab9d19b2430fea15b0b5a44437019ddf7eefc",
+      "preserved": true
+    },
+    {
+      "id": "medical-veterinary-injector",
+      "path": "dlc/predator-1987/v0.4.0/assets/medical-veterinary-injector.png",
+      "sha256": "8ace85adf1ea9fc6167e97523dc8324dd34c8c17f374ea3f324e39b64d2e8858",
+      "baselineSha256": "8ace85adf1ea9fc6167e97523dc8324dd34c8c17f374ea3f324e39b64d2e8858",
+      "preserved": true
+    },
+    {
+      "id": "military-ground-crew",
+      "path": "dlc/predator-1987/v0.4.0/assets/military-ground-crew.png",
+      "sha256": "8fcc0666f80464184afb919c869a317b94c855e1cc621151553d109b10a7bf42",
+      "baselineSha256": "8fcc0666f80464184afb919c869a317b94c855e1cc621151553d109b10a7bf42",
+      "preserved": true
+    },
+    {
+      "id": "military-jeep",
+      "path": "dlc/predator-1987/v0.4.0/assets/military-jeep.png",
+      "sha256": "61a58b819e13549e9a94776d849654dd020574ee70f28505e69c1e42ac4836a0",
+      "baselineSha256": "61a58b819e13549e9a94776d849654dd020574ee70f28505e69c1e42ac4836a0",
+      "preserved": true
+    },
+    {
+      "id": "mud-bank",
+      "path": "dlc/predator-1987/v0.4.0/assets/mud-bank.png",
+      "sha256": "7e4176e095c622f550fd36c6c543c89a61de3690c690153aa24c70cd9b0b4586",
+      "baselineSha256": "7e4176e095c622f550fd36c6c543c89a61de3690c690153aa24c70cd9b0b4586",
+      "preserved": true
+    },
+    {
+      "id": "night-impact-fire",
+      "path": "dlc/predator-1987/v0.4.0/assets/night-impact-fire.png",
+      "sha256": "97179369f51cdf645cd046d5e92c8f6b16ac53995580408f144263b1f235ff94",
+      "baselineSha256": "97179369f51cdf645cd046d5e92c8f6b16ac53995580408f144263b1f235ff94",
+      "preserved": true
+    },
+    {
+      "id": "night-jungle-background",
+      "path": "dlc/predator-1987/v0.4.0/assets/night-jungle-background.png",
+      "sha256": "35b4e0340de7f300e3fc5dfd7fd9e8942511ce2bff9b1a7f4f32635c5731e90b",
+      "baselineSha256": "35b4e0340de7f300e3fc5dfd7fd9e8942511ce2bff9b1a7f4f32635c5731e90b",
+      "preserved": true
+    },
+    {
+      "id": "orbital-earth-background",
+      "path": "dlc/predator-1987/v0.4.0/assets/orbital-earth-background.png",
+      "sha256": "c74910e257b9aff5d3c7a41ee96afbc59fc581b5d1968c29592ed4e13fe6db1e",
+      "baselineSha256": "c74910e257b9aff5d3c7a41ee96afbc59fc581b5d1968c29592ed4e13fe6db1e",
+      "preserved": true
+    },
+    {
+      "id": "orbital-hunter-ship",
+      "path": "dlc/predator-1987/v0.4.0/assets/orbital-hunter-ship.png",
+      "sha256": "8570e1c25013f16c608fd992ac2141ee45449a63c4a21ee71e25e6916638ce56",
+      "baselineSha256": "8570e1c25013f16c608fd992ac2141ee45449a63c4a21ee71e25e6916638ce56",
+      "preserved": true
+    },
+    {
+      "id": "palapa-command-post",
+      "path": "dlc/predator-1987/v0.4.0/assets/palapa-command-post.png",
+      "sha256": "c4874cf4b407db5f6c85fbea8e376201b563164339dee3383139f8cb56bc9a9d",
+      "baselineSha256": "c4874cf4b407db5f6c85fbea8e376201b563164339dee3383139f8cb56bc9a9d",
+      "preserved": true
+    },
+    {
+      "id": "palm-tree",
+      "path": "dlc/predator-1987/v0.4.0/assets/palm-tree.png",
+      "sha256": "c1fe3a490db5ecaf1310197745dc69d5025723c354ff1171e177c799346f6ff4",
+      "baselineSha256": "c1fe3a490db5ecaf1310197745dc69d5025723c354ff1171e177c799346f6ff4",
+      "preserved": true
+    },
+    {
+      "id": "phillips",
+      "path": "dlc/predator-1987/v0.4.0/assets/phillips.png",
+      "sha256": "0d4c1bc888c81a4d2b6d005ff8b385c6b0cd79019a989489f879033e6555aba7",
+      "baselineSha256": "0d4c1bc888c81a4d2b6d005ff8b385c6b0cd79019a989489f879033e6555aba7",
+      "preserved": true
+    },
+    {
+      "id": "poncho-carried-trio",
+      "path": "dlc/predator-1987/v0.4.0/assets/poncho-carried-trio.png",
+      "sha256": "e80524b035290eb4557b73da7af753c5d950e9a218fa73c6ec61a02ab11bded7",
+      "baselineSha256": "e80524b035290eb4557b73da7af753c5d950e9a218fa73c6ec61a02ab11bded7",
+      "preserved": true
+    },
+    {
+      "id": "poncho-civilian",
+      "path": "dlc/predator-1987/v0.4.0/assets/poncho-civilian.png",
+      "sha256": "2dc7502cd7c67d853b0b18412f78a3425d395f733de3cc8e26d4056ecc37df89",
+      "baselineSha256": "2dc7502cd7c67d853b0b18412f78a3425d395f733de3cc8e26d4056ecc37df89",
+      "preserved": true
+    },
+    {
+      "id": "poncho-combat",
+      "path": "dlc/predator-1987/v0.4.0/assets/poncho-combat.png",
+      "sha256": "bd115881f7fcda81137b257a63a80cf7cae93360ff8a43ffff84a88d4f488024",
+      "baselineSha256": "bd115881f7fcda81137b257a63a80cf7cae93360ff8a43ffff84a88d4f488024",
+      "preserved": true
+    },
+    {
+      "id": "poncho-hunt",
+      "path": "dlc/predator-1987/v0.4.0/assets/poncho-hunt.png",
+      "sha256": "0d4050549dbf1cac5b804f61342f2454e856f938f96f38b9bc0e32a0eb325a95",
+      "baselineSha256": "0d4050549dbf1cac5b804f61342f2454e856f938f96f38b9bc0e32a0eb325a95",
+      "preserved": true
+    },
+    {
+      "id": "poncho-insertion-seated",
+      "path": "dlc/predator-1987/v0.4.0/assets/poncho-insertion-seated.png",
+      "sha256": "ade6b29636691a64bc6e4c991aea165a502dc6f54af15e7ffd4600bb0d35feab",
+      "baselineSha256": "ade6b29636691a64bc6e4c991aea165a502dc6f54af15e7ffd4600bb0d35feab",
+      "preserved": true
+    },
+    {
+      "id": "poncho-wounded",
+      "path": "dlc/predator-1987/v0.4.0/assets/poncho-wounded.png",
+      "sha256": "027e125955470a3840a2a3894ff2a9f113edbcc1794b8064570b061c20d91deb",
+      "baselineSha256": "027e125955470a3840a2a3894ff2a9f113edbcc1794b8064570b061c20d91deb",
+      "preserved": true
+    },
+    {
+      "id": "previous-team-hanging-shadow",
+      "path": "dlc/predator-1987/v0.4.0/assets/previous-team-hanging-shadow.png",
+      "sha256": "5bb64af222d76330ac0809a115027f77e7a6aecdeab0f361a95bbd2534cb91bc",
+      "baselineSha256": "5bb64af222d76330ac0809a115027f77e7a6aecdeab0f361a95bbd2534cb91bc",
+      "preserved": true
+    },
+    {
+      "id": "previous-team-support-branch",
+      "path": "dlc/predator-1987/v0.4.0/assets/previous-team-support-branch.png",
+      "sha256": "d1d7810c27b5be0c39c5c6d88203a7f6cac148e491eb02e366587cb1fe830ae1",
+      "baselineSha256": "d1d7810c27b5be0c39c5c6d88203a7f6cac148e491eb02e366587cb1fe830ae1",
+      "preserved": true
+    },
+    {
+      "id": "recon-photographs",
+      "path": "dlc/predator-1987/v0.4.0/assets/recon-photographs.png",
+      "sha256": "674d93ef62c7332fd7bd139574c26b77f3f652de764417de4e6e4e015764bb92",
+      "baselineSha256": "674d93ef62c7332fd7bd139574c26b77f3f652de764417de4e6e4e015764bb92",
+      "preserved": true
+    },
+    {
+      "id": "river-background",
+      "path": "dlc/predator-1987/v0.4.0/assets/river-background.png",
+      "sha256": "975da4103ac31a1f395bad25e07b879f4336db7165c0829f14c3139c79cd514d",
+      "baselineSha256": "975da4103ac31a1f395bad25e07b879f4336db7165c0829f14c3139c79cd514d",
+      "preserved": true
+    },
+    {
+      "id": "rotor-dust",
+      "path": "dlc/predator-1987/v0.4.0/assets/rotor-dust.png",
+      "sha256": "98ac383f514c7e4e25784aa0ffe7f75a6f3161a0e998bf13b98c4cbeb8970d79",
+      "baselineSha256": "98ac383f514c7e4e25784aa0ffe7f75a6f3161a0e998bf13b98c4cbeb8970d79",
+      "preserved": true
+    },
+    {
+      "id": "sandbag-barricade",
+      "path": "dlc/predator-1987/v0.4.0/assets/sandbag-barricade.png",
+      "sha256": "8a4cd72ff3cb2170046e5d2bc51258a940a05bcabb874865a8848c2b4379ef52",
+      "baselineSha256": "8a4cd72ff3cb2170046e5d2bc51258a940a05bcabb874865a8848c2b4379ef52",
+      "preserved": true
+    },
+    {
+      "id": "scorpion-yellow",
+      "path": "dlc/predator-1987/v0.4.0/assets/scorpion-yellow.png",
+      "sha256": "6066157a66e706f5caf0049f4e8f3a688a53732b7e619aef336499663a6d4c38",
+      "baselineSha256": "6066157a66e706f5caf0049f4e8f3a688a53732b7e619aef336499663a6d4c38",
+      "preserved": true
+    },
+    {
+      "id": "spike-trap",
+      "path": "dlc/predator-1987/v0.4.0/assets/spike-trap.png",
+      "sha256": "55a8a7800f1f473570fd8a1945578066e87137b58416424a03c099f9e08c453b",
+      "baselineSha256": "55a8a7800f1f473570fd8a1945578066e87137b58416424a03c099f9e08c453b",
+      "preserved": true
+    },
+    {
+      "id": "trap-leaf-cover",
+      "path": "dlc/predator-1987/v0.4.0/assets/trap-leaf-cover.png",
+      "sha256": "9d393b5a7774fe1ffd018c1e10d997f69df6fc25c356fb41ff6607d37fbd4dd3",
+      "baselineSha256": "9d393b5a7774fe1ffd018c1e10d997f69df6fc25c356fb41ff6607d37fbd4dd3",
+      "preserved": true
+    },
+    {
+      "id": "trap-net-occupied",
+      "path": "dlc/predator-1987/v0.4.0/assets/trap-net-occupied.png",
+      "sha256": "a16dd05543144e15a358b8a5771aab887d346aa634f9756b71c3270be1f0afc3",
+      "baselineSha256": "a16dd05543144e15a358b8a5771aab887d346aa634f9756b71c3270be1f0afc3",
+      "preserved": true
+    },
+    {
+      "id": "trap-net-torn",
+      "path": "dlc/predator-1987/v0.4.0/assets/trap-net-torn.png",
+      "sha256": "71a6790ed20e47f7862becc10a19843bb9a62a8661f97f33dffdb48e3dff51f0",
+      "baselineSha256": "71a6790ed20e47f7862becc10a19843bb9a62a8661f97f33dffdb48e3dff51f0",
+      "preserved": true
+    },
+    {
+      "id": "trap-net",
+      "path": "dlc/predator-1987/v0.4.0/assets/trap-net.png",
+      "sha256": "b968c317307a39a78d2971296fa11044b500408add8dc80d993ab5215b7b4a50",
+      "baselineSha256": "b968c317307a39a78d2971296fa11044b500408add8dc80d993ab5215b7b4a50",
+      "preserved": true
+    },
+    {
+      "id": "vulture-flight",
+      "path": "dlc/predator-1987/v0.4.0/assets/vulture-flight.png",
+      "sha256": "7b56bc64e697f81845ea5a163ce034c632e109741136f706348a4b87f9e82871",
+      "baselineSha256": "7b56bc64e697f81845ea5a163ce034c632e109741136f706348a4b87f9e82871",
+      "preserved": true
+    },
+    {
+      "id": "vulture-perched",
+      "path": "dlc/predator-1987/v0.4.0/assets/vulture-perched.png",
+      "sha256": "923250dac0983cf998742d47e8419e29b0380e06bfcfb37a48239413e60c0703",
+      "baselineSha256": "923250dac0983cf998742d47e8419e29b0380e06bfcfb37a48239413e60c0703",
+      "preserved": true
+    },
+    {
+      "id": "waterfall-background",
+      "path": "dlc/predator-1987/v0.4.0/assets/waterfall-background.png",
+      "sha256": "afe40f471dc986b4b40ae64b5b52fe9de06504df2905397e6b175fd1ef9ad6ad",
+      "baselineSha256": "afe40f471dc986b4b40ae64b5b52fe9de06504df2905397e6b175fd1ef9ad6ad",
+      "preserved": true
+    },
+    {
+      "id": "waterfall-spray",
+      "path": "dlc/predator-1987/v0.4.0/assets/waterfall-spray.png",
+      "sha256": "ad853a1ddbf4219c3cc567fca2d67f5c7fa1d6bb233ad47a36e85e6d9fa24188",
+      "baselineSha256": "ad853a1ddbf4219c3cc567fca2d67f5c7fa1d6bb233ad47a36e85e6d9fa24188",
+      "preserved": true
+    },
+    {
+      "id": "wet-jungle-ground",
+      "path": "dlc/predator-1987/v0.4.0/assets/wet-jungle-ground.png",
+      "sha256": "e6fa68e87d74f1a26d6570bc4a1d4be83d7c3d51a8d4130219a90f4c63665255",
+      "baselineSha256": "e6fa68e87d74f1a26d6570bc4a1d4be83d7c3d51a8d4130219a90f4c63665255",
+      "preserved": true
+    }
+  ]
+}
