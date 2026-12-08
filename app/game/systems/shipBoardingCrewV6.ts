@@ -206,7 +206,8 @@ export function validBoardingCrewOutcomeV6(
         !numeric(member.health, 0, source.health) ||
         (member.status !== "extracted" && member.status !== "left-behind") ||
         (!safe && member.status === "extracted") ||
-        (member.status === "extracted" && member.health <= 0)) return false;
+        (member.status === "extracted" && member.health <= 0 &&
+          source.health > 0)) return false;
     if (member.status === "extracted") {
       extracted.push(member.id);
       if (member.health < member.maxHealth) injured.push(member.id);
