@@ -1,3 +1,4 @@
+import { ADDITIONAL_MODULAR_HERO_ART_V20 } from './additionalHeroArtV20';
 /**
  * Source-grounded, distinct modular sprite piece requirements.
  * ZERO new images are claimed; all sourceAssetPath/pivot/scale fields must
@@ -1229,7 +1230,8 @@ export const KNOWN_HUNTER_MODULAR_ART_V1 = [
     "rigValidationStatus": "UNVERIFIED",
     "gameplayUpgradeStatus": "PLANNED",
     "note": "Planning only; existing film preset doesn't imply new layered sprites."
-  }
+  },
+  ...ADDITIONAL_MODULAR_HERO_ART_V20,
 ] as const;
 export const knownHunterModularArtV1=(actorId:string)=>
   KNOWN_HUNTER_MODULAR_ART_V1.find(assembly=>assembly.actorId===actorId);
@@ -1237,6 +1239,7 @@ export const KNOWN_HUNTER_MODULAR_ART_SUMMARY_V1 = Object.freeze({
   assemblies:KNOWN_HUNTER_MODULAR_ART_V1.length,
   pieces:KNOWN_HUNTER_MODULAR_ART_V1.reduce((sum,assembly)=>sum+assembly.parts.length,0),
   generatedSprites:0,validated1to1:0,
-  existingPresets:["scar","celtic","chopper","jungle-hunter","city-hunter"],
+  existingPresets:["scar","celtic","chopper","jungle-hunter","city-hunter",
+    "wolf","classic-captive","berserker","falconer","tracker","fugitive","assassin"],
   candidateEquipment:["dual-swords","wristblades","plasma-caster","netgun"],
 });
