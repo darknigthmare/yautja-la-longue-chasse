@@ -11,6 +11,14 @@
 .presets button[aria-pressed="true"] { border-color: #e2c47d; background: #476253; }
 .maskSwitch { display: flex; gap: 8px; align-items: center; padding: 8px; border: 1px solid rgba(131,171,159,.28); border-radius: 4px; color: #d7ddc9; font-size: 11px; }
 .maskSwitch input { width: 18px; height: 18px; accent-color: #9ac09d; }
+.platePanel { display: grid; gap: 8px; border-top: 1px solid rgba(135,167,144,.3); padding-top: 12px; }
+.platePanel h4 { margin: 0; color: #decba2; font-size: 13px; }
+.plateGrid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,165px),1fr)); gap: 8px; }
+.plateItem { padding: 8px; display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 48px; background: rgba(15,35,34,.5); border: 1px solid rgba(133,167,152,.34); border-radius: 4px; }
+.plateItem label { font-size: 11px; display: flex; align-items: center; gap: 7px; color: #cdd7cb; }
+.plateItem input[type="checkbox"] { width: 18px; height: 18px; accent-color: #9ac09d; }
+.plateItem input[type="color"] { width: 42px; height: 31px; border-radius: 3px; border: 1px solid #728982; background: transparent; padding: 2px; }
+.plateItem input[type="color"]:disabled { opacity: .4; }
 .fields { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,190px),1fr)); gap: 8px; }
 .fields label { display: grid; gap: 5px; font-size: 11px; color: #d3ddce; }
 .fields select { min-height: 38px; width: 100%; color: #eaece1; background: #1b3234; border: 1px solid #536e67; border-radius: 4px; padding: 7px; font: inherit; }
