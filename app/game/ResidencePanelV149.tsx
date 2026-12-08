@@ -151,7 +151,7 @@ export default function ResidencePanelV149({ house, residence, rankId, disabled,
           </div>
         </section>}
         <section className={styles.block} data-residence-floorplan>
-          <h4>Plan d'aménagement · {house.title}</h4>
+          <h4>Plan d’aménagement · {house.title}</h4>
           <p>Les objets restent uniques et sont déplacés depuis leurs emplacements réels. Le plan ne crée ni meuble ni nouveau droit de propriété.</p>
           <div className={styles.choices} role="group" aria-label="Inspection des pièces">
             {rooms.map(entry=>{
