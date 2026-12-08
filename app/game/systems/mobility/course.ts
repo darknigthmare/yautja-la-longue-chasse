@@ -148,13 +148,21 @@ export function stepMobilityCourse(
   const inSoftGround=s.x>surface.x&&s.x<surface.x+surface.w&&s.y>surface.y&&s.y<surface.y+surface.h;
   // The course represents the skimmer's sand preference and lateral wind.
   const traction=route==='dunes-crossing'?(inSoftGround?1:.66):(inSoftGround?.55:1);
+  // V23 full-body retrieval uses an EXTERNAL tow cradle (longer than
+  // the carrier deck). Its 150 kg inhibits turning and acceleration in the
+  // same fixed-step simulation. Separate trailer collisions remain an art/LD
+  // task; do not pretend this gives a certified multi-body physics rig.
+  const heavyTowV23=route==='derelict-haul'&&s.cargoKg===150;
   const powered=s.energy>0&&s.condition>0;
   s.overheated=s.heat>=98||(s.overheated&&s.heat>40);
   const boost=input.boost&&input.throttle>0&&powered&&!s.overheated;
-  const target=powered&&!input.brake?input.throttle*stats.speed*(input.throttle<0?.35:boost?1.35:1)*traction:0;
-  s.speed=towards(s.speed,target,(input.brake?240:input.throttle===0?45:stats.acceleration)*dt);
+  const target=powered&&!input.brake?
+    input.throttle*stats.speed*(input.throttle<0?.35:boost?1.35:1)*traction*(heavyTowV23?.72:1):0;
+  s.speed=towards(s.speed,target,(input.brake?(heavyTowV23?165:240):
+    input.throttle===0?(heavyTowV23?30:45):stats.acceleration*(heavyTowV23?.68:1))*dt);
   // Low-speed steering remains possible, but a damaged unpowered hull cannot pivot for free.
-  const turn=powered?input.steer*stats.turn*dt*(Math.abs(s.speed)>3?Math.sign(s.speed):.35):0;
+  const turn=powered?input.steer*stats.turn*dt*(Math.abs(s.speed)>3?Math.sign(s.speed):.35)*
+    (heavyTowV23?.65:1):0;
   const wind=route==='dunes-crossing'&&powered&&Math.abs(s.speed)>3?Math.sin(s.tick*dt*.48)*.17*dt:0;
   s.heading=Math.atan2(Math.sin(s.heading+turn+wind),Math.cos(s.heading+turn+wind));
   const x=s.x+Math.cos(s.heading)*s.speed*dt, y=s.y+Math.sin(s.heading)*s.speed*dt;
