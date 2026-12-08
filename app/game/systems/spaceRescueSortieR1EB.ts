@@ -1,0 +1,183 @@
+/**
+ * SYS-02 R1E-B — original clan cutter sortie, a LIMITED playable logistics
+ * vertical slice. A reserved/commanded craft is not a physically docked rescue,
+ * passenger transfer, tow, new player-owned hull, or healed personal ship.
+ * The only external authority for radio acknowledgement is R1E-A.
+ */
+import {
+  inspectRescueCrewProofR1E,
+  type RescueCrewProofR1E,
+  type RescueHomingOriginR1E,
+} from './spaceRescueHomingR1E';
+
+export const RESCUE_SORTIE_R1EB_VERSION = 1 as const;
+export const RESCUE_SORTIE_PRICE_R1EB = 180 as const;
+export const RESCUE_SORTIE_MAX_ORDERS_R1EB = 16;
+export const RESCUE_CUTTER_R1EB = Object.freeze({
+  modelId: 'original-clan-rescue-cutter-r1eb',
+  name: 'Cotre de secours du clan (prototype original)',
+  medicalBerths: 1, passengerPlaces: 2, cargoSlots: 4, towCapacity: 0,
+  origin: 'clan-ship-hangar',
+  artStatus: 'prototype-no-1to1-sprites',
+} as const);
+
+export interface RescueSortieOriginR1EB extends RescueHomingOriginR1E {
+  sourceSystemId: string;
+}
+export type RescueSortieOrderR1EB =
+  | { kind: 'reserve'; proof: RescueCrewProofR1E }
+  | { kind: 'launch' | 'fly-leg' | 'recall' | 'home-leg' };
+export interface RescueSortieRecordR1EB extends RescueSortieOriginR1EB {
+  version: 1;
+  missionId: string;
+  craftInstanceId: string;
+  feeMarks: typeof RESCUE_SORTIE_PRICE_R1EB;
+  orders: RescueSortieOrderR1EB[];
+}
+export type RescueSortiePhaseR1EB =
+  | 'prepared' | 'outbound' | 'on-station' | 'inbound' | 'closed-no-extraction';
+export interface RescueSortieReadoutR1EB {
+  phase: RescueSortiePhaseR1EB;
+  legsRequired: number;
+  legsFromBase: number;
+  fuelLoaded: number;
+  fuelRemaining: number;
+  ordersUsed: number;
+  proof: RescueCrewProofR1E;
+}
+
+const object = (x: unknown): x is Record<string, unknown> =>
+  x !== null && typeof x === 'object' && !Array.isArray(x) &&
+  [Object.prototype, null].includes(Object.getPrototypeOf(x));
+const exact = (x: Record<string, unknown>, fields: readonly string[]) =>
+  Object.keys(x).length === fields.length && fields.every(field => Object.hasOwn(x, field));
+const identifier = (x: unknown): x is string =>
+  typeof x === 'string' && x.length > 0 && x.length <= 160 &&
+  x.trim() === x && !/[\x00-\x1f\x7f]/.test(x);
+const tripId = (x: unknown): x is string =>
+  typeof x === 'string' && /^voyage-v159-[1-9][0-9]*$/.test(x);
+const leg = (x: unknown): x is number => Number.isSafeInteger(x) && Number(x) >= 0 && Number(x) <= 100;
+export const rescueSortieMissionIdR1EB = (trip: string) => 'rescue-sortie-r1eb:' + trip;
+export const rescueSortieCraftInstanceR1EB = (owner: string, trip: string) =>
+  'clan-cutter-r1eb:' + owner + ':' + trip;
+export const rescueSortieLegsR1EB = (origin: RescueSortieOriginR1EB) => Math.max(1, origin.atLeg);
+export const rescueSortieFuelR1EB = (origin: RescueSortieOriginR1EB) =>
+  rescueSortieLegsR1EB(origin) * 2 + 2;
+
+function validOrigin(origin: RescueSortieOriginR1EB): boolean {
+  return identifier(origin.ownerCreatedAt) && tripId(origin.tripId) &&
+    identifier(origin.routeId) && identifier(origin.hullInstanceId) &&
+    identifier(origin.sourceSystemId) && leg(origin.atLeg) && origin.atLeg <= 4 &&
+    rescueSortieCraftInstanceR1EB(origin.ownerCreatedAt, origin.tripId).length <= 160;
+}
+function sameProof(a: RescueCrewProofR1E, b: RescueCrewProofR1E): boolean {
+  return a.ownerCreatedAt === b.ownerCreatedAt && a.rosterRevision === b.rosterRevision &&
+    a.crewIds.every((id, i) => id === b.crewIds[i]) &&
+    a.postIds.every((id, i) => id === b.postIds[i]);
+}
+function step(
+  origin: RescueSortieOriginR1EB,
+  ack: RescueCrewProofR1E,
+  before: RescueSortieReadoutR1EB | null,
+  command: RescueSortieOrderR1EB,
+): RescueSortieReadoutR1EB | null {
+  if (command.kind === 'reserve') {
+    if (before) return null;
+    const proof = inspectRescueCrewProofR1E(command.proof, origin.ownerCreatedAt);
+    if (!proof || proof.rosterRevision < ack.rosterRevision ||
+      !proof.crewIds.every((id, i) => id === ack.crewIds[i]) ||
+      !proof.postIds.every((id, i) => id === ack.postIds[i])) return null;
+    return {
+      phase: 'prepared', legsRequired: rescueSortieLegsR1EB(origin), legsFromBase: 0,
+      fuelLoaded: rescueSortieFuelR1EB(origin), fuelRemaining: rescueSortieFuelR1EB(origin),
+      ordersUsed: 1, proof,
+    };
+  }
+  if (!before || before.ordersUsed >= RESCUE_SORTIE_MAX_ORDERS_R1EB) return null;
+  const next = { ...before, ordersUsed: before.ordersUsed + 1 };
+  if (command.kind === 'launch') {
+    if (before.phase !== 'prepared') return null;
+    next.phase = 'outbound';
+  } else if (command.kind === 'fly-leg') {
+    if (before.phase !== 'outbound' || before.fuelRemaining < 1 ||
+      before.legsFromBase >= before.legsRequired) return null;
+    next.legsFromBase += 1;
+    next.fuelRemaining -= 1;
+    if (next.legsFromBase === next.legsRequired) next.phase = 'on-station';
+  } else if (command.kind === 'recall') {
+    if (!['prepared', 'outbound', 'on-station'].includes(before.phase)) return null;
+    next.phase = before.legsFromBase === 0 ? 'closed-no-extraction' : 'inbound';
+  } else if (command.kind === 'home-leg') {
+    if (before.phase !== 'inbound' || before.legsFromBase === 0 ||
+      before.fuelRemaining < 1) return null;
+    next.legsFromBase -= 1;
+    next.fuelRemaining -= 1;
+    if (next.legsFromBase === 0) next.phase = 'closed-no-extraction';
+  } else return null;
+  return next;
+}
+function parseOrder(raw: unknown, owner: string): RescueSortieOrderR1EB | null {
+  if (!object(raw) || typeof raw.kind !== 'string') return null;
+  if (raw.kind === 'reserve') {
+    const proof = inspectRescueCrewProofR1E(raw.proof, owner);
+    return exact(raw, ['kind', 'proof']) && proof ? { kind: 'reserve', proof } : null;
+  }
+  return exact(raw, ['kind']) && ['launch', 'fly-leg', 'recall', 'home-leg'].includes(raw.kind)
+    ? { kind: raw.kind as 'launch' | 'fly-leg' | 'recall' | 'home-leg' } : null;
+}
+
+/** Strict, identity-bound replay. No caller-supplied fuel, phase or craft ownership. */
+export function inspectRescueSortieR1EB(
+  raw: unknown, origin: RescueSortieOriginR1EB, ackProof: RescueCrewProofR1E,
+): { record: RescueSortieRecordR1EB | null; readout: RescueSortieReadoutR1EB | null } {
+  const invalid = { record: null, readout: null };
+  const ack = inspectRescueCrewProofR1E(ackProof, origin.ownerCreatedAt);
+  if (!validOrigin(origin) || !ack || !object(raw) ||
+    !exact(raw, ['version', 'ownerCreatedAt', 'tripId', 'routeId', 'hullInstanceId',
+      'atLeg', 'sourceSystemId', 'missionId', 'craftInstanceId', 'feeMarks', 'orders']) ||
+    raw.version !== 1 || raw.ownerCreatedAt !== origin.ownerCreatedAt ||
+    raw.tripId !== origin.tripId || raw.routeId !== origin.routeId ||
+    raw.hullInstanceId !== origin.hullInstanceId || raw.atLeg !== origin.atLeg ||
+    raw.sourceSystemId !== origin.sourceSystemId ||
+    raw.missionId !== rescueSortieMissionIdR1EB(origin.tripId) ||
+    raw.craftInstanceId !== rescueSortieCraftInstanceR1EB(origin.ownerCreatedAt, origin.tripId) ||
+    raw.feeMarks !== RESCUE_SORTIE_PRICE_R1EB ||
+    !Array.isArray(raw.orders) || raw.orders.length === 0 ||
+    raw.orders.length > RESCUE_SORTIE_MAX_ORDERS_R1EB) return invalid;
+  const orders: RescueSortieOrderR1EB[] = [];
+  let readout: RescueSortieReadoutR1EB | null = null;
+  for (const rawOrder of raw.orders) {
+    const cmd = parseOrder(rawOrder, origin.ownerCreatedAt);
+    if (!cmd) return invalid;
+    readout = step(origin, ack, readout, cmd);
+    if (!readout) return invalid;
+    orders.push(cmd);
+  }
+  return { record: { ...origin, version: 1,
+    missionId: rescueSortieMissionIdR1EB(origin.tripId),
+    craftInstanceId: rescueSortieCraftInstanceR1EB(origin.ownerCreatedAt, origin.tripId),
+    feeMarks: RESCUE_SORTIE_PRICE_R1EB, orders }, readout };
+}
+
+export function actRescueSortieR1EB(
+  raw: RescueSortieRecordR1EB | null,
+  origin: RescueSortieOriginR1EB,
+  ackProof: RescueCrewProofR1E,
+  command: RescueSortieOrderR1EB,
+): { record: RescueSortieRecordR1EB; readout: RescueSortieReadoutR1EB } | null {
+  const ack = inspectRescueCrewProofR1E(ackProof, origin.ownerCreatedAt);
+  if (!validOrigin(origin) || !ack) return null;
+  const inspected = raw ? inspectRescueSortieR1EB(raw, origin, ack) : null;
+  if (raw && (!inspected?.record || !inspected.readout)) return null;
+  const normalized = parseOrder(command, origin.ownerCreatedAt);
+  if (!normalized) return null;
+  const next = step(origin, ack, inspected?.readout ?? null, normalized);
+  if (!next) return null;
+  const record: RescueSortieRecordR1EB = {
+    ...origin, version: 1, missionId: rescueSortieMissionIdR1EB(origin.tripId),
+    craftInstanceId: rescueSortieCraftInstanceR1EB(origin.ownerCreatedAt, origin.tripId),
+    feeMarks: RESCUE_SORTIE_PRICE_R1EB,
+    orders: [...(inspected?.record.orders ?? []), normalized],
+  };
+  return { record, readout: next };
+}
