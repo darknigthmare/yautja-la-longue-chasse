@@ -607,6 +607,15 @@ export interface MissionResult {
   /** V3 only: living, active hostiles positioned on the *actual* boarding
    * hull when the outbound hunt concluded. Never invents actors or loot. */
   boardingExitPositionV3?: { x: number; worldWidth: number };
+  /** V5.2: world hazard geometry actually active in the outgoing HuntCanvas hull.
+   * Raw authored fixtures, NOT generated return sentries or imaginary doors. */
+  boardingWorldHazardsV5?: {
+    id: string; kind: string; x: number; y: number; width: number; height: number;
+    damagePerSecond: number;
+    cycle: { periodSeconds: number; activeSeconds: number; phaseSeconds: number } | null;
+  }[];
+  /** Simulation time of the same HuntCanvas at exit, for timed real hazards. */
+  boardingHazardElapsedV5?: number;
   boardingHostilesV3?: {
     id: string;
     kind: "human" | "beast" | "yautja";
