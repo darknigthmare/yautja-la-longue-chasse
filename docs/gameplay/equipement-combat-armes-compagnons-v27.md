@@ -73,3 +73,21 @@ Chaque arme portée par une identité doit être revue à l'échelle de son morp
 - Ne pas réintégrer la PR #281 ancienne sans V26.1. Réconcilier aussi la garde-robe V24 de PR #279 et les biomasks V24.1 de PR #282.
 - Aucune perte de données, double arme, promotion de rang ou signature canonique attribuée sans source et sans objet physiquement obtenu.
 - **Non livré :** images/sprites UHD nouveaux, nouveaux projectiles, armes uniques animées, Vercel, fusion dans main, réussite CI tant que les jobs ne sont pas conclus.
+
+
+## V27.1 — Couloir de frappe et sécurité de l'escouade
+
+L'allonge réelle du combistick doit respecter la **présence des autres Yautja**, pas simplement les couverts du décor. La suite V27.1 ajoute une vérification géométrique de la trajectoire entre le centre du porteur et celui de sa cible. Une lance ou une lame ne peut pas traverser le second compagnon pour atteindre un adversaire alors que celui-ci se trouve réellement dans le couloir de frappe.
+
+- **Compagnon debout :** frappe suspendue si son corps est entre la main et la cible, jusqu'à ce qu'une position sûre soit libre.
+- **Compagnon au sol ou laissé derrière :** son corps reste physiquement présent et empêche encore la traversée. Une posture « Tenir » ne rend pas un équipier intangible.
+- **Embarqué ou évacué :** ce corps ne peut pas rester un obstacle fantôme dans le combat, conformément au moteur d'extraction.
+- **Compagnon derrière le tireur ou au-delà de la cible :** la frappe est autorisée si toutes les autres règles sont satisfaites.
+- **Compagnon en hauteur hors de la trajectoire :** ne bloque pas abusivement une attaque au sol.
+- **Coordonnées invalides :** la frappe est refusée, et non miraculeusement prolongée.
+
+Le contrôle utilise un test de segment contre le rectangle du corps, avec **5 unités de marge de sécurité**. C'est une tolérance d'équilibrage et d'animation, pas une dimension officielle d'une lance Yautja. La V27.1 **n'ajoute pas** de dégâts amicaux ou de points de vie : elle évite une frappe incohérente. L'IA peut encore se déplacer réellement, regrouper la formation et tenter sa frappe au prochain cooldown normal.
+
+**Implémentation :** companionMeleeCorridorClearV271 dans app/game/systems/companionCloseCombatV27.ts, appliqué par stepHuntCompanions après la portée et avant la ligne de vue. Les tests incluent un deuxième Yautja placé physiquement entre la lance et sa cible, puis écarté ; aucune hitbox, propriété, statut de mission ou sauvegarde n'est ajoutée.
+
+**À réaliser visuellement :** animation d'évitement de lance entre alliés, échange d'axes de couverture, transition épaule-poignet, effets sonores gestuels et rigging 1:1 de hampe/pointes avant de certifier la chorégraphie. Aucun de ces sprites nouveaux n'est revendiqué dans V27.1.
