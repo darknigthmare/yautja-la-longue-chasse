@@ -130,6 +130,7 @@ import { settleQueenDescentActionV1, type QueenDescentActionResultV1 } from './s
 import { evaluateShipPreparationV88, inspectShipPreparationV88, readShipPreparationFleetV88, type ShipPreparationObservationV88, type ShipPreparationResultV88 } from './systems/shipPreparationV88';
 import { actSpaceRoutesV159, createSpaceRoutesV159, normalizeSpaceRoutesV159, spacePersonalShipV159,
   spaceHullForPersonalShipV159, type SpaceRoutesActionV159, type SpaceRoutesResultV159 } from './systems/spaceRoutesV159';
+import { actSpaceHullDockServiceR1D, type SpaceHullDockActionR1D } from './systems/spaceHullDockServiceR1D';
 import { pendingSpaceTravelContactV1, resolveSpaceTravelContactV1, spaceTravelAdvanceBlockedV1, type SpaceTravelContactResolutionV1, type SpaceTravelContactV1 as SpaceTravelContactStateV1 } from './systems/spaceTravelBoardingV1';
 import type { ShipBoardingResultV1 } from './systems/shipBoardingV1';
 import SpaceTravelContactV1 from './SpaceTravelContactV1';
@@ -2951,6 +2952,30 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     return persistSocialProgress({ warConquestR2M037: result.state })
       ? { ok: true, message: result.message }
       : { ok: false, message: "Le geste attend la confirmation de la sauvegarde." };
+  };
+
+  // SYS-02 R1D: no repair from the star map or a menu. The hunter must actually
+  // be in the Clan Ship hangar; the V159 locker and existing clan marks are
+  // committed in ONE campaign save. Failed writes grant neither kit nor repair.
+  const onHullRepairR1D = (action: SpaceHullDockActionR1D): { accepted:boolean; message:string } => {
+    const current=saveRef.current;
+    let transferPending=true;
+    try { transferPending=archiveTransferPending(window.localStorage); } catch { /* No safe owner attestation. */ }
+    if (!sessionAliveRef.current || current.createdAt!==entry.ownerCreatedAt ||
+        screen!=='clan-ship' || current.clanShipDocking?.status!=='aboard' ||
+        current.clanShipDocking.roomId!=='hangar' || !gameFocusedV89 || settingsOpen ||
+        trophyWorkshop!==null || transferPending || archiveTransferBusy ||
+        !!archiveRecoveryIssue || campaignSaveBusy || campaignOperationRef.current ||
+        resumableHunt || activeHuntSessionRef.current) {
+      return {accepted:false,message:'Rejoignez le hangar actif ; l’atelier ne peut pas modifier une campagne suspendue.'};
+    }
+    const result=actSpaceHullDockServiceR1D(current,action);
+    if (!result.accepted || !result.state) return {accepted:false,message:result.message};
+    if (!persistSocialProgress({spaceRoutesV159:result.state,
+      profile:{...current.profile,clanMarks:result.clanMarks}})) {
+      return {accepted:false,message:'Achat ou réparation non confirmé dans la sauvegarde : rien n’a été remis ni débité.'};
+    }
+    return {accepted:true,message:result.message};
   };
 
   // V159: routes typées. L’action est écrite avant d’être annoncée ; l’écran relit la sauvegarde confirmée.
@@ -6303,6 +6328,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
                 onAction={commitClanShipAction}
                 onOperations={commitClanShipOperations}
                 onHullProject={onClanHullProject}
+                onHullRepairR1D={onHullRepairR1D}
                 elderWorkshop={canWorkWithClanArmorerV172(save) ? (
                   <ElderWorkshopV172 save={save} disabled={settingsOpen || trophyWorkshop !== null || archiveTransferBusy ||
                     !!archiveRecoveryIssue || campaignSaveBusy || !gameFocusedV89} onCommand={onElderWorkshopCommandV172} />
