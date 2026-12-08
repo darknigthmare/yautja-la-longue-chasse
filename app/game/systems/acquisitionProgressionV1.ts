@@ -283,7 +283,41 @@ function mobileProfiles(save: SaveGame): AcquisitionProgressionProfileV1[] {
       stats,source:'mobilityV1.chassisV21 · '+model.source_class,
     } as AcquisitionProgressionProfileV1];
   });
-  return [...catalogueProfiles,...chassisProfiles];
+  // V23's original unclaimed transport has a different acquisition path
+  // from a freshly purchased V21 chassis and must keep its own real stats.
+  const recovered=mobility.status==='valid'?mobility.state?.derelictV23:null;
+  const restored=recovered?.commissioned?.vehicle;
+  const derelictProfiles:AcquisitionProgressionProfileV1[]=restored?(()=>{
+    const model=MOBILITY_CATALOGUE.find(item=>item.id===restored.id);
+    if(!model||model.kind!=='machine')return [];
+    const upgrades=(['drive','armor','cargo','cooling'] as const)
+      .reduce((sum,id)=>sum+restored.upgrades[id],0);
+    const tier=Math.max(1,Math.min(5,model.tier));
+    const stats=[
+      ...mobileStats(model,restored),
+      stat('chassisIdV23','Immatriculation après remise',restored.chassisIdV21,'','runtime'),
+      stat('recoverySourceV23','Site de récupération',recovered!.siteId,'','runtime'),
+      stat('witnessV23','Preuve de chasse consignée',recovered!.proofTrophyId,'','runtime'),
+      stat('recoveryRunV23','Transport réellement achevé',recovered!.recovered?.runId??null,'sortie','runtime'),
+      stat('recoveryCargoV23','Carcasse entière transportée',recovered!.recovered?.cargoKg??null,'kg','runtime'),
+      stat('refitCostV23','Coût de réimmatriculation',recovered!.commissioned!.restorationMarks,'Marques','runtime'),
+      stat('paintV23','Peinture individuelle',restored.liveryV20?.body??'origine','','runtime'),
+    ];
+    return [{
+      kind:'vehicle' as const,id:'vehicle-instance:'+restored.chassisIdV21,
+      label:model.name+' · carcasse rapatriée et réimmatriculée',sourceId:model.id,
+      tier,rarity:grade(tier),recommendedLevel:tierLevel(tier),targetCap:50,
+      levelSource:'native-upgrade-stage' as const,currentStage:1+upgrades,
+      currentStageLabel:'Palier atelier du châssis sauvé (non XP)',owned:true,
+      acquisition:[
+        way('quest','runtime','Droit de récupération accordé par le maître des Forges du clan.'),
+        way('discovery','runtime','Carcasse originale repérée et physiquement rapportée par porteur.'),
+        way('craft','runtime','Réimmatriculation réellement payée aux Forges, état usé conservé.',
+          recovered!.commissioned!.restorationMarks),
+      ],stats,source:'mobilité · Rapatriement du Ravin des Anciens V23',
+    } as AcquisitionProgressionProfileV1];
+  })():[];
+  return [...catalogueProfiles,...chassisProfiles,...derelictProfiles];
 }
 
 /** Proposed 0–10 ship-class balance values: NOT current physics or canon stats. */
