@@ -19,6 +19,7 @@ on:
       - 'tests/companion-armor-dyes-v22.test.mjs'
       - 'tests/companion-armor-details-v23.test.mjs'
       - 'tests/companion-bracer-v24.test.mjs'
+      - 'tests/companion-bracer-maintenance-v25.test.mjs'
       - 'tests/companion-residence.test.mjs'
       - '.github/workflows/acolyte-wardrobe-v21.yml'
   push:
@@ -38,6 +39,7 @@ on:
       - 'tests/companion-armor-dyes-v22.test.mjs'
       - 'tests/companion-armor-details-v23.test.mjs'
       - 'tests/companion-bracer-v24.test.mjs'
+      - 'tests/companion-bracer-maintenance-v25.test.mjs'
       - 'tests/companion-residence.test.mjs'
       - '.github/workflows/acolyte-wardrobe-v21.yml'
   workflow_dispatch:
@@ -93,6 +95,7 @@ jobs:
           tests/companion-armor-dyes-v22.test.mjs
           tests/companion-armor-details-v23.test.mjs
           tests/companion-bracer-v24.test.mjs
+          tests/companion-bracer-maintenance-v25.test.mjs
           tests/companion-residence.test.mjs
       - name: ESLint modified wardrobe and panel
         run: >-
