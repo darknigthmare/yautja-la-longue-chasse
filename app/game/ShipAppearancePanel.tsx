@@ -59,7 +59,7 @@ export default function ShipAppearancePanel({
             aria-pressed={SHIP_PAINT_ZONES.every(zone => (draft[zone]?.toLowerCase() ?? null) === (preset.paint[zone]?.toLowerCase() ?? null))}
             onClick={() => setChanges({ ...preset.paint })}>{preset.label}</button>)}
         </div>
-        <small>Ces peintures n'accordent aucun mandat Enforcer ou Bad Blood, ni changement de moteur.</small>
+        <small>Ces peintures n’accordent aucun mandat Enforcer ou Bad Blood, ni changement de moteur.</small>
       </fieldset>
       <div className={styles.controls}>
         {SHIP_PAINT_ZONES.map(zone => (
