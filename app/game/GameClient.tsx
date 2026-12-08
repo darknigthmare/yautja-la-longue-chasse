@@ -132,6 +132,7 @@ import { actSpaceRoutesV159, createSpaceRoutesV159, normalizeSpaceRoutesV159, sp
   spaceHullForPersonalShipV159, type SpaceRoutesActionV159, type SpaceRoutesResultV159 } from './systems/spaceRoutesV159';
 import { actSpaceHullDockServiceR1D, type SpaceHullDockActionR1D } from './systems/spaceHullDockServiceR1D';
 import { spaceRescueCrewProofR1E } from './systems/spaceRescueCrewProofR1E';
+import { activeSpaceRescuePresenceR1EF } from './systems/spaceRescuePresenceR1EF';
 import { spaceRescueClanVisitRefusalR1E } from './systems/spaceRescueContinuityR1E';
 import { pendingSpaceTravelContactV1, resolveSpaceTravelContactV1, spaceTravelAdvanceBlockedV1, spaceRescueContactBlockedV1, type SpaceTravelContactResolutionV1, type SpaceTravelContactV1 as SpaceTravelContactStateV1 } from './systems/spaceTravelBoardingV1';
 import type { ShipBoardingResultV1 } from './systems/shipBoardingV1';
@@ -1328,6 +1329,11 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
           (!worldResume || worldResume === 'homeworld') && entry.location !== 'mission' && entry.location !== 'new-game') {
         setHubLocation('deck'); setNewGamePhase(null);
         setScreen(loadedSave.buriedCradle.status === 'active' ? 'buried-cradle' : 'buried-cradle-briefing');
+      }
+      // Interior rescue positions belong to the route journal, not to the last
+      // menu bookmark. Reopen the available intervention/repli on reload.
+      if (activeSpaceRescuePresenceR1EF(loadedSave)?.interventionActive) {
+        setHubLocation('deck'); setNewGamePhase(null); setScreen('map');
       }
       setSaveLoadIssue(loaded.failure);
       // Never discard a real hunt merely because its campaign could not be read.
@@ -2845,6 +2851,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     evaluateShipPreparationV88(current.shipPreparationV88, shipPreparationContextV88(current)).ready,
     current.firstInterstellarV173);
   const voyageContextAvailable = (current: SaveGame) => {
+    if (activeSpaceRescuePresenceR1EF(current)?.interventionActive) return false;
     if (!sessionAliveRef.current || current.createdAt !== entry.ownerCreatedAt || !gameFocusedV89 ||
         settingsOpen || trophyWorkshop !== null || archiveTransferBusy || archiveRecoveryIssue || campaignSaveBusy ||
         campaignOperationRef.current || resumableHunt || activeHuntSessionRef.current ||
@@ -2889,6 +2896,9 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
   const openShipAcquisitionV89 = () => {
     if (pendingTrophyCommitRef.current) { setToast("Le rite en attente doit être confirmé avant de rejoindre le chantier naval."); return; }
     const current = saveRef.current;
+    if (activeSpaceRescuePresenceR1EF(current)?.interventionActive) {
+      setToast('Termine le repli de Suture Noire avant de rejoindre le chantier.'); return;
+    }
     if (current.clanShipDocking && current.clanShipDocking.status !== "free-flight") {
       setToast("Désamarre ton vaisseau personnel avant de rejoindre le chantier naval."); return;
     }
@@ -2985,6 +2995,8 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
 
   // V159: routes typées. L’action est écrite avant d’être annoncée ; l’écran relit la sauvegarde confirmée.
   const spaceRouteRefusalV159 = (current: SaveGame): string | null => {
+    if (hardcoreStatusV155(current) === 'death-pending' || hardcoreStatusV155(current) === 'closed')
+      return 'La chronique du chasseur est close : cette opération ne peut pas le rétablir.';
     let transferPending = true;
     try { transferPending = archiveTransferPending(window.localStorage); } catch { /* Cannot attest a free archive transaction. */ }
     if (!sessionAliveRef.current || current.createdAt !== entry.ownerCreatedAt || transferPending || campaignOperationRef.current ||
@@ -3001,6 +3013,11 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     const refused = (message: string): SpaceRoutesResultV159 => ({ accepted: false, changed: false, state: current.spaceRoutesV159 ?? null, message });
     const refusal = spaceRouteRefusalV159(current);
     if (refusal) return refused(refusal);
+    if (action.kind === 'rescue-sortie' && action.command === 'intervention-start' &&
+        (activeHuntSessionRef.current || resumableHunt || current.planetArrival ||
+         current.wolfCastle && current.wolfCastle.status !== 'departed' ||
+         current.buriedCradle && ['active', 'suspended'].includes(current.buriedCradle.status)))
+      return refused('Termine ou reprends la scène active avant de commencer l’intervention de secours.');
     // A finished contact whose durable write was refused must be settled before
     // either sailing forward or starting a return; do not erase its real result.
     const unsettledContact = spaceTravelBoardingV1 && !spaceTravelBoardingV1.fighting &&
@@ -3174,6 +3191,9 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     persistSocialProgress(update), [persistSocialProgress]);
 
   const openGameReserveV66 = useCallback((fresh = false, version: GameReserveChoiceV109 = 1): boolean => {
+    if (activeSpaceRescuePresenceR1EF(saveRef.current)?.interventionActive) {
+      setToast('Termine le repli intérieur avant de partir vers une réserve.'); return false;
+    }
     // The autonomous expedition cannot lend a ship or adult arsenal to a youth save.
     if (!sessionAliveRef.current || saveRef.current.createdAt !== entry.ownerCreatedAt || !mainMenuModeAccessV81(saveRef.current,mainMenuBrowserShipContextV81(saveRef.current))['game-reserve']) return false;
     if (saveRef.current.clanShipDocking && saveRef.current.clanShipDocking.status !== "free-flight") {
@@ -3217,6 +3237,12 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
 
   const go = useCallback(
     (next: Screen) => {
+      if (activeSpaceRescuePresenceR1EF(saveRef.current)?.interventionActive &&
+          !['map', 'title'].includes(next)) {
+        setScreen('map');
+        setToast('L’intervention est encore ouverte. Rejoins le sas ou utilise le retour guidé avant de changer de lieu.');
+        return;
+      }
       if(next!=="clan-war"){if(screen==="clan-war"&&!warHeroExitReadyRef.current){setToast("Mets le raid en pause puis sauvegarde-le, ou ordonne son repli, avant de quitter la guerre.");return;}}
       if (screen === "mobility" && saveRef.current.mobilityV1?.active && next !== "mobility") { setToast("Remise au garage ou retour de sécurité requis avant de quitter l’aire."); return; }
       if (pendingTrophyCommitRef.current) { setToast("Confirmez la sauvegarde du rite ou exportez son résultat avant de changer de lieu."); return; }
@@ -3388,6 +3414,9 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
 
   const commitClanShipAction = useCallback((action: ClanShipDockingAction): boolean => {
     const current = saveRef.current;
+    if (activeSpaceRescuePresenceR1EF(current)?.interventionActive) {
+      setToast('L’intervention à bord doit être terminée avant une manœuvre au Clan Ship.'); return false;
+    }
     if (!sessionAliveRef.current || current.createdAt !== entry.ownerCreatedAt || screen !== "clan-ship" || !gameFocusedV89 || settingsOpen || archiveTransferBusy || archiveRecoveryIssue || campaignSaveBusy || resumableHunt) return false;
     const routeRefusal = spaceRescueClanVisitRefusalR1E(current, action);
     if (routeRefusal) { setToast(routeRefusal); return false; }
@@ -4368,6 +4397,9 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
   }, [archiveRecoveryIssue, archiveTransferBusy, campaignSaveBusy, entry.ownerCreatedAt, mountArrivalHunt, persistSocialProgress, screen, settingsOpen]);
 
   const launchMission = useCallback(() => {
+    if (normalizeSpaceRoutesV159(saveRef.current.spaceRoutesV159, saveRef.current.createdAt)?.trip) {
+      setToast('Termine le voyage et le repli de secours avant de lancer une chasse.'); return;
+    }
     if (blackGodStatusV162(saveRef.current) === "sacrificed") return;
     if(saveRef.current.mobilityV1?.active){setToast("Remise au garage requise avant une chasse : reprends la sortie depuis le comptoir des Forges.");return;}
     if (pendingTrophyCommitRef.current) { setToast("Confirmez le rite en attente avant de lancer une chasse."); return; }

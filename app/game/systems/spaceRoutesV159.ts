@@ -17,6 +17,7 @@ import {
   actRescueSortieR1EB, inspectRescueSortieR1EB, RESCUE_SORTIE_PRICE_R1EB,
   type RescueSortieRecordR1EB, type RescueSortieOrderR1EB,
 } from './spaceRescueSortieR1EB';
+import {activeSpaceRescuePresenceR1EF} from './spaceRescuePresenceR1EF';
 import { activeW3S18RoutePost, type W3S18RoutePost } from './w3S18RoutePost';
 import { commitOrbitalSignalV175, readOrbitalSignalJournalV175, type OrbitalSignalObservationV175, type OrbitalSignalReceiptV175 } from './orbitalSignalsV175';
 
@@ -657,8 +658,11 @@ export type SpaceRoutesActionV159 =
   | { kind: 'hull-diagnose' | 'hull-stabilize' | 'send-distress' | 'install-hull-kit' }
   | { kind: 'rescue-homing'; command:'turn'|'band'; direction:-1|1 }
   | { kind: 'rescue-homing'; command:'scan'|'transmit'|'request-clan'|'reset' }
-  | { kind: 'rescue-sortie'; command:Exclude<RescueSortieOrderR1EB['kind'],'pilot-steer'|'pilot-throttle'|'dock-align'> }
+  | { kind: 'rescue-sortie'; command:Exclude<RescueSortieOrderR1EB['kind'],
+      'pilot-steer'|'pilot-throttle'|'dock-align'|'intervention-move'|'intervention-door'> }
   | { kind: 'rescue-sortie'; command:'pilot-steer'|'pilot-throttle'|'dock-align'; direction:-1|1 }
+  | { kind: 'rescue-sortie'; command:'intervention-move'; x:number; y:number }
+  | { kind: 'rescue-sortie'; command:'intervention-door'; doorId:string }
   | { kind: 'orbital-act'; signalId: string; flightHull: ShipId; observation: OrbitalSignalObservationV175 };
 export interface SpaceRoutesResultV159 {
   accepted: boolean; changed: boolean; state: SpaceRoutesStateV159 | null; message: string;
@@ -690,6 +694,10 @@ export function actSpaceRoutesV159(raw: unknown, action: SpaceRoutesActionV159, 
     return deny('Commande de route illisible.');
   const state = structuredClone(inspected.state ?? createSpaceRoutesV159(context.ownerCreatedAt));
   const hull = spaceHullForPersonalShipV159(state, context.ship);
+  if (action.kind !== 'rescue-sortie' && activeSpaceRescuePresenceR1EF({
+    createdAt:context.ownerCreatedAt, spaceRoutesV159:state,
+  })?.interventionActive) return deny(
+    'L’intervention intérieure est ouverte : termine l’accompagnement ou le repli avant une autre opération de coque.');
 
   if (action.kind === 'orbital-act') {
     if (!context.ship.owned || !context.ship.shipId || context.ship.docked) {
@@ -830,13 +838,20 @@ export function actSpaceRoutesV159(raw: unknown, action: SpaceRoutesActionV159, 
         Number(context.clanMarks) < RESCUE_SORTIE_PRICE_R1EB)
         return deny('Réserve de marques insuffisante pour carburant et préparation du cotre de secours.');
     } else if (!current) return deny('Aucun cotre réservé sur ce signal.');
-    if (trip.legsDone !== signal.atLeg && ['dock-start','dock-approach','dock-clamp-port',
-      'dock-clamp-starboard','dock-seal','dock-equalize','dock-open'].includes(action.command))
+    if (trip.legsDone !== signal.atLeg && (action.command.startsWith('intervention-') ||
+      ['dock-start','dock-approach','dock-clamp-port',
+        'dock-clamp-starboard','dock-seal','dock-equalize','dock-open'].includes(action.command)))
       return deny('La coque ne se trouve plus à la position du SOS. Dégage le sas si nécessaire et ramène le cotre.');
     let command:RescueSortieOrderR1EB;
     if (action.command === 'reserve') command = {kind:'reserve',proof:context.rescueCrewProof!};
     else if (action.command === 'pilot-steer' || action.command === 'pilot-throttle' || action.command === 'dock-align')
       command = {kind:action.command,direction:action.direction};
+    else if (action.command === 'intervention-move') command = {kind:action.command,x:action.x,y:action.y};
+    else if (action.command === 'intervention-door') command = {kind:action.command,doorId:action.doorId};
+    else if (action.command === 'intervention-start' || action.command === 'intervention-assist' ||
+      action.command === 'intervention-board' || action.command === 'intervention-leave-player' ||
+      action.command === 'intervention-release' || action.command === 'intervention-return-rescuer')
+      command = {kind:action.command};
     else command = {kind:action.command};
     const result = actRescueSortieR1EB(current,origin,acknowledgement.proof,command);
     if (!result) return deny('Ordre de sortie invalide, équipage non prouvé ou trajet déjà terminé.');
@@ -845,7 +860,7 @@ export function actSpaceRoutesV159(raw: unknown, action: SpaceRoutesActionV159, 
     const steps:Record<string,string> = {
       prepared:'Cotre original réservé : équipage confirmé et carburant préparé ; aucun décollage encore réalisé.',
       outbound:'Sortie en cours : chaque segment de vol consomme une unité de carburant.',
-      'on-station':'Le cotre est stabilisé au signal. Le poste de sas contrôle l’arrimage ; aucun occupant n’est encore transféré.',
+      'on-station':'Cotre sur la zone du SOS. Le sas ouvert permet une intervention et un embarquement réversible.',
       inbound:'Rappel engagé : le cotre doit encore parcourir les segments de retour.',
       'closed-no-extraction':'Cotre revenu au point de départ, sans évacuation ni remorquage.',
     };
@@ -866,12 +881,19 @@ export function actSpaceRoutesV159(raw: unknown, action: SpaceRoutesActionV159, 
       (docking.portClamp ? 'bâbord fixée' : 'bâbord libre') + ' / ' +
       (docking.starboardClamp ? 'tribord fixée' : 'tribord libre') +
       ', étanchéité ' + (!docking.scanned ? 'à analyser' : docking.sealUnstable ? 'suspecte' : 'prévue stable') +
-      '. Aucun passager déplacé.' : '';
+      '.' : '';
+    const intervention = result.readout.intervention;
+    const interventionLine = intervention
+      ? ' Intervention : Suture Noire ' + (intervention.rescuer.kind === 'cutter'
+        ? 'à bord du cotre' : 'dans ' + intervention.rescuer.roomId) +
+        ', chasseur ' + (intervention.player.kind === 'cutter'
+          ? 'embarqué provisoirement dans le cotre' : 'dans sa coque, ' + intervention.player.roomId) +
+        '. Aucun départ avec passager ni soin n’est confirmé.' : '';
     const returnLine = result.readout.safeReturnSteps !== undefined
       ? ' Retour guidé : manœuvre ' + result.readout.safeReturnSteps +
         ' enregistrée. Le carburant, les avaries et le signal de détresse sont conservés.' : '';
     return {accepted:true,changed:true,state,message:steps[result.readout.phase] +
-      ' Réserve actuelle : ' + result.readout.fuelRemaining + '/' + result.readout.fuelLoaded + '.' + navLine + dockingLine + returnLine,
+      ' Réserve actuelle : ' + result.readout.fuelRemaining + '/' + result.readout.fuelLoaded + '.' + navLine + dockingLine + interventionLine + returnLine,
       ...(action.command === 'reserve'
         ? {clanMarksAfterRescueR1EB:Number(context.clanMarks) - RESCUE_SORTIE_PRICE_R1EB} : {})};
   }

@@ -1,0 +1,99 @@
+import { inspectSpaceRouteHullR1C } from './spaceRouteHullR1C';
+import { inspectRescueHomingR1E, type RescueCrewProofR1E } from './spaceRescueHomingR1E';
+import { inspectRescueSortieR1EB } from './spaceRescueSortieR1EB';
+
+/** A structural campaign view keeps residence independent of the V159 reducer.
+ * The save boundary still owns route topology and acquired-hull validation. */
+export interface SpaceRescuePresenceCampaignR1EF {
+  createdAt: string;
+  spaceRoutesV159?: unknown;
+}
+
+export interface ActiveSpaceRescuePresenceR1EF {
+  crewIds: RescueCrewProofR1E['crewIds'];
+  interventionActive: boolean;
+  playerInCutter: boolean;
+  missionId: string;
+}
+
+const record = (value: unknown): value is Record<string, unknown> =>
+  value !== null && typeof value === 'object' && !Array.isArray(value) &&
+  [Object.prototype, null].includes(Object.getPrototypeOf(value));
+const identifier = (value: unknown): value is string =>
+  typeof value === 'string' && value.length > 0 && value.length <= 160 &&
+  value.trim() === value && !/[\x00-\x1f\x7f]/.test(value);
+const count = (value: unknown, maximum: number): value is number =>
+  Number.isSafeInteger(value) && Number(value) >= 0 && Number(value) <= maximum;
+const exact = (value: Record<string, unknown>, fields: readonly string[]): boolean =>
+  Object.keys(value).length === fields.length && fields.every(field => Object.hasOwn(value, field));
+
+/** No duplicate or malformed trip entry may lend an active occupation. */
+function tripEntry(log: unknown, tripId: string): Record<string, unknown> | null {
+  if (!Array.isArray(log) || log.length > 64) return null;
+  const seen = new Set<string>();
+  let result: Record<string, unknown> | null = null;
+  for (const entry of log) {
+    if (!record(entry) || typeof entry.tripId !== 'string' ||
+      !/^voyage-v159-[1-9][0-9]*$/.test(entry.tripId) || seen.has(entry.tripId)) return null;
+    seen.add(entry.tripId);
+    if (entry.tripId === tripId) result = entry;
+  }
+  return result;
+}
+
+/**
+ * A paid, replayable sortie reserves its three proven specialists until its
+ * actual return. This is an occupation of existing recruits, never a new crew
+ * roster, recruitment, residence assignment or passenger-position checkpoint.
+ * Live availability is deliberately not consulted: the historical proof must
+ * remain valid after its own occupation removes those officers from service.
+ */
+export function activeSpaceRescuePresenceR1EF(
+  save: SpaceRescuePresenceCampaignR1EF,
+): ActiveSpaceRescuePresenceR1EF | null {
+  if (!save || !identifier(save.createdAt)) return null;
+  const routes = save.spaceRoutesV159;
+  if (!record(routes) || routes.version !== 1 || routes.ownerCreatedAt !== save.createdAt ||
+    !count(routes.tripSequence, 10_000) || routes.tripSequence === 0 || !record(routes.trip)) return null;
+  const trip = routes.trip, location = routes.location;
+  if (trip.tripId !== `voyage-v159-${routes.tripSequence}` || !identifier(trip.routeId) ||
+    !identifier(trip.fromSystemId) || !identifier(trip.toSystemId) || trip.fromSystemId === trip.toSystemId ||
+    routes.currentSystemId !== trip.fromSystemId || !record(trip.manifest) ||
+    !count(trip.legsTotal, 100) || trip.legsTotal === 0 || !count(trip.legsDone, trip.legsTotal) ||
+    !record(location) || !exact(location, ['kind', 'routeId', 'fromSystemId', 'toSystemId']) ||
+    location.kind !== 'route' || location.routeId !== trip.routeId ||
+    location.fromSystemId !== trip.fromSystemId || location.toSystemId !== trip.toSystemId) return null;
+  const beacon = trip.distressR1C;
+  if (!record(beacon) || !exact(beacon, ['version', 'hullInstanceId', 'atLeg']) || beacon.version !== 1 ||
+    !identifier(beacon.hullInstanceId) || !count(beacon.atLeg, trip.legsDone)) return null;
+  const manifestShipId = trip.manifest.shipId;
+  const hulls = inspectSpaceRouteHullR1C(routes.hullConditionsR1C, save.createdAt);
+  if (!hulls?.some(hull => hull.hullInstanceId === beacon.hullInstanceId &&
+    hull.shipId === manifestShipId)) return null;
+
+  const signal = tripEntry(routes.distressLogR1C, trip.tripId);
+  const radio = tripEntry(routes.rescueHomingLogR1E, trip.tripId);
+  const sortie = tripEntry(routes.rescueSortieLogR1EB, trip.tripId);
+  if (!signal || !radio || !sortie ||
+    !exact(signal, ['tripId', 'routeId', 'originSystemId', 'atLeg', 'hullInstanceId', 'status']) ||
+    signal.status !== 'relay-acknowledged' || signal.routeId !== trip.routeId ||
+    signal.originSystemId !== trip.fromSystemId || signal.atLeg !== beacon.atLeg ||
+    signal.hullInstanceId !== beacon.hullInstanceId) return null;
+  const acknowledged = inspectRescueHomingR1E(radio, save.createdAt);
+  if (!acknowledged.record || acknowledged.readout?.phase !== 'acknowledged' || !acknowledged.readout.proof ||
+    acknowledged.record.tripId !== trip.tripId || acknowledged.record.routeId !== signal.routeId ||
+    acknowledged.record.atLeg !== signal.atLeg || acknowledged.record.hullInstanceId !== signal.hullInstanceId) return null;
+  const inspected = inspectRescueSortieR1EB(sortie, {
+    ownerCreatedAt: save.createdAt, tripId: trip.tripId, routeId: trip.routeId,
+    hullInstanceId: beacon.hullInstanceId, atLeg: beacon.atLeg, sourceSystemId: trip.fromSystemId,
+  }, acknowledged.readout.proof);
+  if (!inspected.record || !inspected.readout || inspected.readout.phase === 'closed-no-extraction') return null;
+  const intervention = inspected.readout.intervention;
+  const playerInCutter = intervention?.player.kind === 'cutter';
+  return {
+    crewIds: [...inspected.readout.proof.crewIds],
+    interventionActive: !!intervention && (intervention.rescuer.kind === 'source' || playerInCutter),
+    playerInCutter,
+    missionId: inspected.record.missionId,
+  };
+}

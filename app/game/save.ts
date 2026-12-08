@@ -82,6 +82,7 @@ import { normalizeReserveSurvey, reserveSurveySuccessor } from "./systems/reserv
 import { normalizeShipPreparationV88 } from "./systems/shipPreparationV88";
 import { normalizeShipAcquisitionV89 } from "./systems/shipAcquisitionV89";
 import { inspectSpaceRoutesV159 } from "./systems/spaceRoutesV159";
+import {activeSpaceRescuePresenceR1EF} from "./systems/spaceRescuePresenceR1EF";
 import { spaceRescueClanVisitSuccessorR1E } from "./systems/spaceRescueContinuityR1E";
 import { inspectFirstInterstellarV173, firstInterstellarInFlightV173 } from "./systems/firstInterstellarV173";
 import { earthOkavangoAccessV171, earthOkavangoHistoryMatchesV171, earthOkavangoSuccessorV171,
@@ -2243,6 +2244,17 @@ function inspectSavePayload(value: unknown): SaveImportParseResult {
     if (!crewArchive || [...rescueReceipts, ...sortieReceipts].some(proof =>
       proof.rosterRevision > crewArchive.revision ||
       proof.crewIds.some(id => !crewArchive.recruitedNpcIds.includes(id))))
+      return { save: null, failure: "invalid-save" };
+  }
+  const rescuePresence = activeSpaceRescuePresenceR1EF(save);
+  if (rescuePresence?.interventionActive) {
+    const sourceHull = save.spaceRoutesV159?.trip?.distressR1C?.hullInstanceId;
+    // The intervention cannot coexist with another physical visit or borrow a
+    // catalogue hull. Historical, completed rescue logs keep their old proof.
+    if (shipReceiptV161(save).receipt?.instanceId !== sourceHull ||
+        save.clanShipDocking && save.clanShipDocking.status !== 'free-flight' ||
+        save.planetArrival || save.wolfCastle && save.wolfCastle.status !== 'departed' ||
+        save.buriedCradle && ['active', 'suspended'].includes(save.buriedCradle.status))
       return { save: null, failure: "invalid-save" };
   }
   if (earth.state && !earthOkavangoHistoryMatchesV171(save, earth.state)) {

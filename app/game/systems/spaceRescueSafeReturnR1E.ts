@@ -1,6 +1,7 @@
 import type {
   RescueSortieOrderR1EB, RescueSortieReadoutR1EB,
 } from './spaceRescueSortieR1EB';
+import {nextRescueInterventionReturnR1EF} from './spaceRescueInterventionR1EF';
 
 export interface RescueSafeReturnStepR1E {
   command: Exclude<RescueSortieOrderR1EB,
@@ -15,7 +16,9 @@ export interface RescueSafeReturnStepR1E {
  *
  * Each command strictly advances the return procedure. From the supported
  * eight-sector corridor even an open airlock needs at most 20 commands. This
- * fits the separately reserved 32 commands without trimming any old history.
+ * fits the separately reserved 32 navigation commands. R1E-F1 adds a bounded
+ * interior reserve: return the hunter to the source hull, then walk Suture
+ * Noire back aboard before closing the airlock. It grants no evacuation.
  */
 export function nextRescueSafeReturnR1E(
   state: RescueSortieReadoutR1EB,
@@ -26,6 +29,23 @@ export function nextRescueSafeReturnR1E(
 
   if (state.phase === 'prepared') {
     return {command: command('recall'), label: 'Annuler le départ au hangar'};
+  }
+
+  const intervention = state.intervention;
+  if (intervention && (intervention.rescuer.kind !== 'cutter' ||
+    intervention.player.kind !== 'source' || intervention.escorting)) {
+    if (state.phase !== 'on-station' || state.docking?.phase !== 'open') return null;
+    const planned = nextRescueInterventionReturnR1EF(intervention);
+    if (!planned) return null;
+    const labels: Partial<Record<typeof planned.kind, string>> = {
+      'intervention-move': intervention.escorting
+        ? 'Accompagner le chasseur vers le sas de sa coque' : 'Ramener Suture Noire vers le sas',
+      'intervention-door': 'Franchir la porte de retour avec le groupe présent',
+      'intervention-release': 'Terminer l’accompagnement dans la coque du chasseur',
+      'intervention-leave-player': 'Ramener le chasseur du cotre dans sa coque',
+      'intervention-return-rescuer': 'Faire regagner le cotre à Suture Noire',
+    };
+    return {command: planned, label: labels[planned.kind] ?? 'Poursuivre le repli intérieur'};
   }
 
   const docking = state.docking;

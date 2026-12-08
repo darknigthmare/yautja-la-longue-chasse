@@ -7,6 +7,7 @@ import { isClanShipRoomId, type ClanShipRoomId } from './clanShipDocking';
 import { isNearShipInterior25dStation, isShipInterior25dRoomId, type ShipInterior25dRoomId } from './shipInterior25d';
 import { TRIO_MEMBERS, assignExpeditionMember, expeditionMemberIds, inspectExpeditionRoster, isExpeditionCrewId,
   normalizePlanetInsertionPlan, recruitExpeditionMember, type ExpeditionMemberId, type ExpeditionRoster, type PlanetInsertionPlan } from './planetInsertion';
+import { activeSpaceRescuePresenceR1EF } from './spaceRescuePresenceR1EF';
 
 /** C1/C2 of the campaign bible. Recruitment stays in its existing owner for the
  * triad and the clan circle. This ledger owns their refits, never a second copy
@@ -292,7 +293,11 @@ export function inspectCompanionResidence(raw: unknown, ownerCreatedAt: string):
 }
 
 export type CompanionCampaign = Pick<SaveGame, 'createdAt' | 'prologue' | 'missionProgress' | 'profile' | 'expeditionRoster' |
-  'clanShipOperations' | 'clanShipDocking' | 'planetArrival' | 'companionResidence' | 'houndsV147'>;
+  'clanShipOperations' | 'clanShipDocking' | 'planetArrival' | 'companionResidence' | 'houndsV147' | 'spaceRoutesV159'>;
+
+function companionReservedForRescue(save: CompanionCampaign, id: string): boolean {
+  return activeSpaceRescuePresenceR1EF(save)?.crewIds.some(crewId => crewId === id) ?? false;
+}
 
 export function companionHasRecruitment(save: CompanionCampaign, id: CompanionResidentId): boolean {
   const definition = companionResidenceDefinition(id);
@@ -341,6 +346,7 @@ export function registerInstalledExpeditionCrew(save: CompanionCampaign, id: Com
 /** A departure and its briefing offer the same availability for each place. */
 export function expeditionBoardingIssue(save: CompanionCampaign, id: ExpeditionMemberId, shipId: ShipId,
   binding?: Pick<CompanionMissionBinding, 'missionId' | 'encounterRun'>): string | null {
+  if (companionReservedForRescue(save, id)) return 'Cet allié est réservé à la sortie de secours. Attends le retour du cotre.';
   const partner = inspectExpeditionRoster(save.expeditionRoster, save.createdAt).state?.members.find(entry => entry.id === id);
   if (!partner || partner.assignedShipId !== shipId) return 'Affectation à cette coque requise.';
   if (partner.availability === 'missing') return 'Un rapatriement du clan est nécessaire.';
@@ -441,7 +447,7 @@ export function companionResidenceAvailability(save: CompanionCampaign, member: 
   return 'ready';
 }
 function crewBusy(save: CompanionCampaign, member: CompanionResident): boolean {
-  return member.deployment !== null || (member.legacyClanPost || sameCompanionHost(member.assignment, { kind: 'clan', shipId: 'avp-predator-mothership' })) &&
+  return companionReservedForRescue(save, member.id) || member.deployment !== null || (member.legacyClanPost || sameCompanionHost(member.assignment, { kind: 'clan', shipId: 'avp-predator-mothership' })) &&
     save.clanShipOperations?.spaceEncounter?.status === 'active';
 }
 function blankMember(id: CompanionResidentId, legacyClanPost = false): CompanionResident {
@@ -639,6 +645,7 @@ export interface CompanionPresence {
 export function companionResidencePresence(save: CompanionCampaign, target: CompanionHost): CompanionPresence[] {
   const state = inspectCompanionResidence(save.companionResidence, save.createdAt).state;
   if (!state || !evaluateCompanionResidenceCampaign(state, save).allowed) return [];
+  const rescueCrew = new Set<string>(activeSpaceRescuePresenceR1EF(save)?.crewIds ?? []);
   return state.members.flatMap(member => {
     if (!member.assignment || !member.installation || !sameCompanionHost(member.assignment, target) || !companionHasRecruitment(save, member.id)) return [];
     const definition = companionResidenceDefinition(member.id)!;
@@ -646,7 +653,7 @@ export function companionResidencePresence(save: CompanionCampaign, target: Comp
     if (definition.source === 'triad' && target.kind === 'personal' &&
         save.expeditionRoster?.members.find(entry => entry.id === member.id)?.assignedShipId !== target.shipId) return [];
     const insertion = save.planetArrival?.insertion;
-    const deployed = !!member.deployment || definition.fieldReady && target.kind === 'personal' && save.planetArrival?.personalShipId === target.shipId &&
+    const deployed = rescueCrew.has(member.id) || !!member.deployment || definition.fieldReady && target.kind === 'personal' && save.planetArrival?.personalShipId === target.shipId &&
       !!insertion && expeditionMemberIds(insertion).some(id => id === member.id);
     const roomId = companionBerthRoom(target, member.installation.berth);
     const location = member.relation === 'suspended' || availability === 'dead' ? 'closed' :
@@ -665,14 +672,16 @@ export function availableClanResidenceCrew(save: CompanionCampaign): ClanShipNpc
   const inspected = inspectCompanionResidence(save.companionResidence, save.createdAt), state = inspected.state;
   if (inspected.status === 'invalid-save' || inspected.status === 'future-version') return [];
   const presence = companionResidencePresence(save, { kind: 'clan', shipId: 'avp-predator-mothership' });
-  return (save.clanShipOperations?.recruitedNpcIds ?? []).filter(id => !state?.members.some(member => member.id === id) ||
+  const rescueCrew = new Set<string>(activeSpaceRescuePresenceR1EF(save)?.crewIds ?? []);
+  return (save.clanShipOperations?.recruitedNpcIds ?? []).filter(id => !rescueCrew.has(id) && (!state?.members.some(member => member.id === id) ||
     state?.members.some(member => member.id === id && member.legacyClanPost && member.relation === 'active') ||
-    presence.some(member => member.id === id && member.serviceAvailable));
+    presence.some(member => member.id === id && member.serviceAvailable)));
 }
 
 /** Existing interview actors remain available. A managed resident is drawn by
  * the residence layer only; a suspended or transferred appointment disappears. */
 export function companionUsesLegacyClanPost(save: CompanionCampaign, id: ClanShipNpcId): boolean {
+  if (companionReservedForRescue(save, id)) return false;
   const inspected = inspectCompanionResidence(save.companionResidence, save.createdAt);
   if (inspected.status === 'invalid-save' || inspected.status === 'future-version') return false;
   const member = inspected.state?.members.find(entry => entry.id === id);

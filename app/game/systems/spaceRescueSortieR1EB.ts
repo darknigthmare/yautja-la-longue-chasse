@@ -18,6 +18,12 @@ import {
   type RescueDockingOrderR1ED, type RescueDockingReadoutR1ED,
 } from './spaceRescueDockingR1ED';
 import {nextRescueSafeReturnR1E} from './spaceRescueSafeReturnR1E';
+import {
+  initialRescueInterventionR1EF, parseRescueInterventionOrderR1EF,
+  stepRescueInterventionR1EF, RESCUE_INTERVENTION_MAX_ORDERS_R1EF,
+  RESCUE_INTERVENTION_RETURN_STEPS_R1EF,
+  type RescueInterventionOrderR1EF, type RescueInterventionReadoutR1EF,
+} from './spaceRescueInterventionR1EF';
 
 export const RESCUE_SORTIE_R1EB_VERSION = 1 as const;
 export const RESCUE_SORTIE_PRICE_R1EB = 180 as const;
@@ -27,6 +33,11 @@ export const RESCUE_SORTIE_OPERATION_ORDERS_R1EB = RESCUE_SORTIE_MAX_ORDERS_R1EB
 export const RESCUE_SORTIE_RETURN_STEPS_R1EB = 32;
 export const RESCUE_SORTIE_MAX_REPLAY_ORDERS_R1EB =
   RESCUE_SORTIE_MAX_ORDERS_R1EB + RESCUE_SORTIE_RETURN_STEPS_R1EB;
+/** Interior commands have their own bounded allowance. Old navigation caps do
+ * not grow, and an exhausted exploration journal still has a physical exit. */
+export const RESCUE_SORTIE_INTERVENTION_REPLAY_LIMIT_R1EF =
+  RESCUE_SORTIE_MAX_REPLAY_ORDERS_R1EB + RESCUE_INTERVENTION_MAX_ORDERS_R1EF +
+  RESCUE_INTERVENTION_RETURN_STEPS_R1EF;
 export const RESCUE_CUTTER_R1EB = Object.freeze({
   modelId: 'original-clan-rescue-cutter-r1eb',
   name: 'Cotre de secours du clan (prototype original)',
@@ -43,7 +54,8 @@ export type RescueSortieOrderR1EB =
   | { kind: 'launch' | 'fly-leg' | 'recall' | 'home-leg' }
   | { kind: 'safe-return-step' }
   | RescuePilotCommandR1EC
-  | RescueDockingOrderR1ED;
+  | RescueDockingOrderR1ED
+  | RescueInterventionOrderR1EF;
 export interface RescueSortieRecordR1EB extends RescueSortieOriginR1EB {
   version: 1;
   missionId: string;
@@ -67,7 +79,20 @@ export interface RescueSortieReadoutR1EB {
   docking?: RescueDockingReadoutR1ED;
   /** Derived from the journal. Once present, only the return procedure is allowed. */
   safeReturnSteps?: number;
+  /** R1E-F1: positions and boarding are derived, never imported checkpoints. */
+  intervention?: RescueInterventionReadoutR1EF;
+  /** Manual interior commands, excluding the separately reserved safe return. */
+  interventionOrdersUsed?: number;
 }
+
+export const rescueSortieManualOrdersUsedR1EB = (state: RescueSortieReadoutR1EB) =>
+  state.ordersUsed - (state.interventionOrdersUsed ?? 0) - (state.safeReturnSteps ?? 0);
+
+/** Until the passenger arrival contract exists, the player must remain in the
+ * source hull before the cutter closes its airlock and departs. */
+export const rescueInterventionClearForDepartureR1EF = (state: RescueSortieReadoutR1EB) =>
+  !state.intervention || state.intervention.rescuer.kind === 'cutter' &&
+    state.intervention.player.kind === 'source' && !state.intervention.escorting;
 
 const object = (x: unknown): x is Record<string, unknown> =>
   x !== null && typeof x === 'object' && !Array.isArray(x) &&
@@ -102,7 +127,8 @@ const isPilotOrder = (command:RescueSortieOrderR1EB):command is RescuePilotComma
 export function rescueSortieReturnRequiredR1EB(readout: RescueSortieReadoutR1EB): boolean {
   return readout.phase !== 'closed-no-extraction' && (
     readout.safeReturnSteps !== undefined ||
-    readout.ordersUsed >= RESCUE_SORTIE_MAX_ORDERS_R1EB ||
+    rescueSortieManualOrdersUsedR1EB(readout) >= RESCUE_SORTIE_MAX_ORDERS_R1EB ||
+    (readout.interventionOrdersUsed ?? 0) >= RESCUE_INTERVENTION_MAX_ORDERS_R1EF ||
     (readout.pilot?.tacticalTicks ?? 0) >= RESCUE_PILOT_MAX_TICKS_R1EC ||
     (readout.docking?.phase !== 'clear' &&
       (readout.docking?.steps ?? 0) >= RESCUE_DOCKING_MAX_STEPS_R1ED)
@@ -129,7 +155,8 @@ function step(
 ): RescueSortieReadoutR1EB | null {
   if (command.kind === 'safe-return-step') {
     if (!before || safetyReturnStep ||
-      (before.safeReturnSteps ?? 0) >= RESCUE_SORTIE_RETURN_STEPS_R1EB) return null;
+      (before.safeReturnSteps ?? 0) >= RESCUE_SORTIE_RETURN_STEPS_R1EB +
+        (before.intervention ? RESCUE_INTERVENTION_RETURN_STEPS_R1EF : 0)) return null;
     const planned = nextRescueSafeReturnR1E(before);
     if (!planned) return null;
     const returned = step(origin, ack, before, planned.command, true);
@@ -148,10 +175,28 @@ function step(
       ordersUsed: 1, proof,
     };
   }
-  if (!before || before.ordersUsed >= (safetyReturnStep
-    ? RESCUE_SORTIE_MAX_REPLAY_ORDERS_R1EB : RESCUE_SORTIE_MAX_ORDERS_R1EB)) return null;
+  if (!before || before.ordersUsed >= RESCUE_SORTIE_INTERVENTION_REPLAY_LIMIT_R1EF) return null;
+  const interventionOrder = parseRescueInterventionOrderR1EF(command);
+  if (!safetyReturnStep && (interventionOrder
+    ? (before.interventionOrdersUsed ?? 0) >= RESCUE_INTERVENTION_MAX_ORDERS_R1EF
+    : rescueSortieManualOrdersUsedR1EB(before) >= RESCUE_SORTIE_MAX_ORDERS_R1EB)) return null;
   const next = { ...before, ordersUsed: before.ordersUsed + 1 };
-  if (command.kind === 'configure-pilot') {
+  if (interventionOrder) {
+    if (before.phase !== 'on-station' || before.docking?.phase !== 'open' ||
+      !before.pilot || before.pilot.throttle !== 0 || before.pilot.integrityPercent <= 0) return null;
+    if (interventionOrder.kind === 'intervention-start' && rescueSortieReturnRequiredR1EB(before)) return null;
+    const updated = interventionOrder.kind === 'intervention-start'
+      ? before.intervention ? null : initialRescueInterventionR1EF({
+        ownerCreatedAt: origin.ownerCreatedAt, tripId: origin.tripId,
+        hullInstanceId: origin.hullInstanceId,
+        craftInstanceId: rescueSortieCraftInstanceR1EB(origin.ownerCreatedAt, origin.tripId),
+      }, before.proof)
+      : before.intervention
+        ? stepRescueInterventionR1EF(before.intervention, interventionOrder, safetyReturnStep) : null;
+    if (!updated) return null;
+    next.intervention = updated;
+    if (!safetyReturnStep) next.interventionOrdersUsed = (before.interventionOrdersUsed ?? 0) + 1;
+  } else if (command.kind === 'configure-pilot') {
     if (before.phase !== 'prepared' || before.pilot || before.legsFromBase !== 0) return null;
     next.pilot = initialRescuePilotR1EC(origin, before.legsRequired);
   } else if (command.kind === 'launch') {
@@ -168,6 +213,7 @@ function step(
   } else if (command.kind === 'recall') {
     if (!['prepared', 'outbound', 'on-station'].includes(before.phase) ||
       (before.pilot && before.pilot.throttle !== 0) ||
+      !rescueInterventionClearForDepartureR1EF(before) ||
       (before.docking && before.docking.phase !== 'clear')) return null;
     next.phase = before.legsFromBase === 0 ? 'closed-no-extraction' : 'inbound';
   } else if (command.kind === 'home-leg') {
@@ -182,6 +228,7 @@ function step(
     next.docking = initialRescueDockingR1ED(origin);
   } else if (isDockingOrder(command)) {
     if (before.phase !== 'on-station' || !before.docking) return null;
+    if (!rescueInterventionClearForDepartureR1EF(before)) return null;
     const updated = stepRescueDockingR1ED(before.docking,command,before.fuelRemaining,safetyReturnStep);
     if (!updated) return null;
     next.docking = updated.docking;
@@ -201,6 +248,7 @@ function step(
 }
 function parseOrder(raw: unknown, owner: string): RescueSortieOrderR1EB | null {
   if (!object(raw) || typeof raw.kind !== 'string') return null;
+  if (raw.kind.startsWith('intervention-')) return parseRescueInterventionOrderR1EF(raw);
   if (raw.kind === 'reserve') {
     const proof = inspectRescueCrewProofR1E(raw.proof, owner);
     return exact(raw, ['kind', 'proof']) && proof ? { kind: 'reserve', proof } : null;
@@ -243,7 +291,7 @@ export function inspectRescueSortieR1EB(
     raw.craftInstanceId !== rescueSortieCraftInstanceR1EB(origin.ownerCreatedAt, origin.tripId) ||
     raw.feeMarks !== RESCUE_SORTIE_PRICE_R1EB ||
     !Array.isArray(raw.orders) || raw.orders.length === 0 ||
-    raw.orders.length > RESCUE_SORTIE_MAX_REPLAY_ORDERS_R1EB) return invalid;
+    raw.orders.length > RESCUE_SORTIE_INTERVENTION_REPLAY_LIMIT_R1EF) return invalid;
   const orders: RescueSortieOrderR1EB[] = [];
   let readout: RescueSortieReadoutR1EB | null = null;
   for (const rawOrder of raw.orders) {

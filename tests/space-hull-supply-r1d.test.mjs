@@ -42,6 +42,41 @@ const integrity=s=>routes.spaceHullForPersonalShipV159(s.spaceRoutesV159,
   {shipId:ship.shipId,instanceId:ship.instanceId})?.integrityPercent;
 const stocks=s=>s.spaceRoutesV159.shipHullSuppliesR1D;
 
+test('SYS-02 R1E — paid repairs after a distress signal preserve the SOS and its route on save/reload',()=>{
+  let campaign=command(command(fixture(10),quote(0)),quote(1));
+  campaign={...campaign,clanShipDocking:{...campaign.clanShipDocking,status:'free-flight',roomId:'hangar'}};
+  const context={ownerCreatedAt:owner,ship:routes.spacePersonalShipV159(campaign)};
+  const act=action=>{
+    const result=routes.actSpaceRoutesV159(campaign.spaceRoutesV159,action,context);
+    assert.equal(result.accepted,true,result.message);
+    campaign={...campaign,spaceRoutesV159:result.state};
+    const reloaded=saves.parseSaveImport(saves.exportSave(campaign));
+    assert.equal(reloaded.failure,null);
+    campaign=reloaded.save;
+  };
+  act({kind:'engage',routeId:'route-oseris-nivalis'});
+  act({kind:'send-distress'});
+  const beacon=structuredClone(campaign.spaceRoutesV159.trip.distressR1C);
+  const signal=structuredClone(campaign.spaceRoutesV159.distressLogR1C);
+  for(const expected of [35,60]) {
+    act({kind:'hull-diagnose'});
+    act({kind:'install-hull-kit'});
+    assert.equal(integrity(campaign),expected);
+    assert.deepEqual(campaign.spaceRoutesV159.trip.distressR1C,beacon);
+    assert.deepEqual(campaign.spaceRoutesV159.distressLogR1C,signal);
+  }
+  assert.equal(kitCount(campaign),0);
+  assert.equal(stocks(campaign).uses.length,2);
+  const missingReceipt=structuredClone(campaign);
+  delete missingReceipt.spaceRoutesV159.shipHullSuppliesR1D;
+  assert.equal(saves.parseSaveImport(JSON.stringify(missingReceipt)).failure,'invalid-save',
+    'a healthy hull without its historical critical repair evidence cannot attest this SOS');
+  const foreignTrip=structuredClone(campaign);
+  foreignTrip.spaceRoutesV159.shipHullSuppliesR1D.uses[0].tripId='voyage-v159-1';
+  assert.equal(saves.parseSaveImport(JSON.stringify(foreignTrip)).failure,'invalid-save',
+    'a repair from an earlier voyage cannot justify the active distress');
+});
+
 test('SYS-02 R1D — purchase at the actual Clan Ship hangar debits real marks once, no repair on purchase',()=>{
   let s=fixture();
   const first=dock.actSpaceHullDockServiceR1D(s,quote(0));

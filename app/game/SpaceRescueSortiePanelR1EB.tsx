@@ -4,9 +4,10 @@ import {useId, useState} from "react";
 import SpaceRescuePilotPanelR1EC from "./SpaceRescuePilotPanelR1EC";
 import SpaceRescueDockingPanelR1ED from "./SpaceRescueDockingPanelR1ED";
 import SpaceRescueSafeReturnPanelR1E from "./SpaceRescueSafeReturnPanelR1E";
+import SpaceRescueInterventionPanelR1EF from "./SpaceRescueInterventionPanelR1EF";
 import {
   inspectRescueSortieR1EB, RESCUE_CUTTER_R1EB, RESCUE_SORTIE_PRICE_R1EB,
-  rescueSortieReturnRequiredR1EB,
+  rescueSortieReturnRequiredR1EB, rescueInterventionClearForDepartureR1EF,
   type RescueSortieOriginR1EB, type RescueSortieRecordR1EB,
 } from "./systems/spaceRescueSortieR1EB";
 import type {RescueCrewProofR1E} from "./systems/spaceRescueHomingR1E";
@@ -45,7 +46,7 @@ export default function SpaceRescueSortiePanelR1EB({
     <dl className={styles.metrics}>
       <div><dt>Appareil</dt><dd>{RESCUE_CUTTER_R1EB.name}</dd></div>
       <div><dt>Équipage</dt><dd>Veille des Astres · Suture Noire · Garde du Seuil</dd></div>
-      <div><dt>Capacité prévue · embarquement indisponible</dt><dd>{RESCUE_CUTTER_R1EB.passengerPlaces} places,
+      <div><dt>Capacité · passage réversible du chasseur</dt><dd>{RESCUE_CUTTER_R1EB.passengerPlaces} places,
         {" "}{RESCUE_CUTTER_R1EB.medicalBerths} place médicalisée,
         {" "}{RESCUE_CUTTER_R1EB.cargoSlots} unités cargo · remorquage non disponible</dd></div>
     </dl>
@@ -85,15 +86,18 @@ export default function SpaceRescueSortiePanelR1EB({
           onClick={()=>sortie('recall')}>Ordonner le demi-tour</button>
       </div>}
       {info.phase==='on-station'&&<>
-        <p>Signal atteint. {info.pilot?"Le poste de sas permet de préparer l'arrimage.":
-          "Le cotre attend l'ordre de retour."} Le transfert des occupants et de la cargaison
-          est indisponible.</p>
-        <button type="button" disabled={controlsDisabled||!!info.docking&&info.docking.phase!=='clear'}
+        <p role="status">Contact avec la <strong>zone</strong> du SOS.
+          La procédure du sas permet l&apos;approche et le désarrimage.
+          Après ouverture, Suture Noire peut rejoindre le chasseur et l&apos;accompagner au cotre.
+          Ce passage reste réversible ; le retour avec passager reste à intégrer.</p>
+        <button type="button" disabled={controlsDisabled || !rescueInterventionClearForDepartureR1EF(info) || !!info.docking && info.docking.phase !== 'clear'}
           onClick={()=>sortie('recall')}>Rappeler le cotre sans extraction</button>
       </>}
       {info.pilot&&<SpaceRescuePilotPanelR1EC readout={info} disabled={controlsDisabled} send={issue} />}
       {info.pilot&&info.phase==='on-station'&&
         <SpaceRescueDockingPanelR1ED readout={info} disabled={controlsDisabled} send={issue} />}
+      <SpaceRescueInterventionPanelR1EF readout={info}
+        disabled={disabled || !info.intervention && returnRequired} send={issue} />
       {info.phase==='outbound'&&info.pilot&&<button type="button"
         disabled={controlsDisabled||info.pilot.throttle!==0} onClick={()=>sortie('recall')}>
         Ordonner le demi-tour à poussée nulle

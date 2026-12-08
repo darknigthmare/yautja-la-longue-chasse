@@ -26,7 +26,9 @@ const crew=qa.load('app/game/systems/spaceRescueCrewProofR1E.ts');
 const saves=qa.load('app/game/save.ts');
 function readout(save){
   const record=save.spaceRoutesV159.rescueSortieLogR1EB?.[0];
-  return record?sortie.inspectRescueSortieR1EB(record,record,crew.spaceRescueCrewProofR1E(save)).readout:null;
+  const signal=save.spaceRoutesV159.rescueHomingLogR1E?.find(item=>item.tripId===record?.tripId);
+  const proof=signal?radio.inspectRescueHomingR1E(signal,save.createdAt).readout?.proof:null;
+  return record&&proof?sortie.inspectRescueSortieR1EB(record,record,proof).readout:null;
 }
 function act(save,action){
   const result=routes.actSpaceRoutesV159(save.spaceRoutesV159,action,{
