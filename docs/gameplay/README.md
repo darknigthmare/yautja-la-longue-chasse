@@ -1,5 +1,12 @@
 # Production gameplay — Recrutements, fidélité, équipements et propriétés
 
+## V21 — Tenues cosmétiques personnelles des compagnons Yautja originaux
+
+- **[Bible des tenues individuelles V21](compagnons-tenues-individuelles-v21.md)** : les quatre réglages de dreadlocks, pigments et visée du rig existant sont maintenant reliés au **registre de résidence** et à une station physiquement présente, avec contrôle du recrutement, de la coque et de la disponibilité de l'allié.
+- **[Transaction et compatibilité](../../app/game/systems/companionResidence.ts)** : `wardrobesV21` optionnel par individu, `equip-wardrobe` révisé et validé, sauvegarde non destructive et identités filmiques verrouillées. Pas de transfert d'arme, de rang ou de bonus de combat.
+- **[Éditeur à bord](../../app/game/CompanionResidencePanel.tsx)**, **[avatars des quartiers/soins](../../app/game/CompanionQuartersScene.tsx)** et **[chasse réelle](../../app/game/HuntCanvas.tsx)** : aperçus et silhouettes du compagnon concernés ; la chasse fige la tenue à son démarrage.
+- **[Tests](../../tests/companion-residence.test.mjs)** : autorisation du bon atelier, pièces film interdites, achat/recrutement distincts, conservation de l'apparence et intégrité des sauvegardes. **Code poussé sur la PR #269 ; CI du dernier SHA, intégration navigateur, 1:1, fusion et déploiement non certifiés.**
+
 ## V21 — Plusieurs châssis physiques d'un même véhicule
 
 - **[Bible multi-châssis V21](garage-multi-chassis-v21.md)** : achat réel d'un exemplaire supplémentaire pour les **machines effectivement vendues** aux Forges, trois exemplaires maximum par modèle, cinquante au total ; ancien modèle V1 conservé sans migration destructive.
