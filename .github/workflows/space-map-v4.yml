@@ -1,4 +1,4 @@
-name: SPACE-13 Galactic Operations Map QA
+name: SPACE-14 Galactic Operations & Fleet Interception QA
 
 on:
   pull_request:
@@ -9,8 +9,11 @@ on:
       - 'app/game/GalaxyOperationalRadarV4*'
       - 'app/game/systems/galaxyOperationalRadarV4.ts'
       - 'app/game/systems/galaxyShipScaleV4.ts'
+      - 'app/game/systems/spaceFleetInterceptionV14.ts'
       - 'tests/galaxy-operational-radar-v4.test.mjs'
       - 'tests/galaxy-ship-scale-v4.test.mjs'
+      - 'tests/space-fleet-interception-v14.test.mjs'
+      - 'tests/space-traffic-patrol-v3.test.mjs'
       - 'tests/space-checkpoint-rebalance-v4.test.mjs'
       - 'tests/space-hunts-v4.test.mjs'
       - 'app/game/systems/worldBlueprints.ts'
@@ -25,8 +28,11 @@ on:
       - 'app/game/GalaxyOperationalRadarV4*'
       - 'app/game/systems/galaxyOperationalRadarV4.ts'
       - 'app/game/systems/galaxyShipScaleV4.ts'
+      - 'app/game/systems/spaceFleetInterceptionV14.ts'
       - 'tests/galaxy-operational-radar-v4.test.mjs'
       - 'tests/galaxy-ship-scale-v4.test.mjs'
+      - 'tests/space-fleet-interception-v14.test.mjs'
+      - 'tests/space-traffic-patrol-v3.test.mjs'
       - 'tests/space-checkpoint-rebalance-v4.test.mjs'
       - 'tests/space-hunts-v4.test.mjs'
       - 'app/game/systems/worldBlueprints.ts'
@@ -81,7 +87,7 @@ jobs:
       - name: Install locked game dependencies
         run: npm ci --ignore-scripts --no-audit --no-fund
       - name: Verify real orbital operations and ship scale contracts
-        run: npm run test:space-map:v4
+        run: npm run test:space-map:v14
       - name: Generate Next.js types
         run: node node_modules/next/dist/bin/next typegen
       - name: Typecheck all game imports
@@ -93,3 +99,4 @@ jobs:
           app/game/GalaxyOperationalRadarV4.tsx
           app/game/systems/galaxyOperationalRadarV4.ts
           app/game/systems/galaxyShipScaleV4.ts
+          app/game/systems/spaceFleetInterceptionV14.ts
