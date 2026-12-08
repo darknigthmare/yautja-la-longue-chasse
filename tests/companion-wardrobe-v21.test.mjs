@@ -16,7 +16,7 @@ const customized={
 };
 
 test("V21 wardrobe lists only supported existing-rig pigments, not weapons or biology",()=>{
-  assert.equal(rules.WARDROBE_DREAD_STYLES_V21.length,4);
+  assert.equal(rules.WARDROBE_DREAD_STYLES_V21.length,8);
   assert.equal(rules.WARDROBE_DREAD_TINTS_V21.length,3);
   assert.equal(rules.WARDROBE_ARMOR_TINTS_V21.length,3);
   assert.equal(rules.WARDROBE_LASER_TINTS_V21.length,5);
@@ -31,6 +31,11 @@ test("V21 wardrobe lists only supported existing-rig pigments, not weapons or bi
   assert.equal(rules.normalizeCompanionWardrobeStyleV21({...customized,armorTintId:"royal-premium"}),null);
   assert.equal(rules.normalizeCompanionWardrobeStyleV21({...customized,dreadStyleId:"four-armed"}),null);
   assert.equal(rules.normalizeCompanionWardrobeStyleV21(null),null);
+  for(const nativeDread of ["elder","temple","feral","huntress"]) {
+    const original={...initial,dreadStyleId:nativeDread};
+    assert.equal(rules.companionWardrobeBaseV21(original).dreadStyleId,nativeDread,
+      "reset preserves every native source dread style");
+  }
   assert.equal(rules.normalizeCompanionWardrobeStyleV21([]),null);
 });
 
