@@ -2235,9 +2235,11 @@ function inspectSavePayload(value: unknown): SaveImportParseResult {
   // revision that existed, NOT current presence on the day of save import.
   const rescueReceipts = save.spaceRoutesV159?.rescueHomingLogR1E?.flatMap(entry =>
     entry.orders.flatMap(order => order.kind === "request-clan" ? [order.proof] : [])) ?? [];
-  if (rescueReceipts.length) {
+  const sortieReceipts = save.spaceRoutesV159?.rescueSortieLogR1EB?.flatMap(entry =>
+    entry.orders.flatMap(order => order.kind === "reserve" ? [order.proof] : [])) ?? [];
+  if (rescueReceipts.length || sortieReceipts.length) {
     const crewArchive = inspectClanShipOperations(save.clanShipOperations, save.createdAt).state;
-    if (!crewArchive || rescueReceipts.some(proof =>
+    if (!crewArchive || [...rescueReceipts, ...sortieReceipts].some(proof =>
       proof.rosterRevision > crewArchive.revision ||
       proof.crewIds.some(id => !crewArchive.recruitedNpcIds.includes(id))))
       return { save: null, failure: "invalid-save" };
