@@ -28,6 +28,11 @@ import {
   type CompanionResidenceAction, type CompanionResidenceCommand, type CompanionResidenceContext,
   type CompanionResidenceDefinition, type CompanionResidenceObservation, type CompanionResidenceState,
 } from './systems/companionResidence';
+import { companionWardrobeAppearanceV21, companionWardrobeBaseV21, companionWardrobeEqualV21,
+  companionWardrobeForV21, isOriginalYautjaWardrobeEligibleV21, WARDROBE_ARMOR_TINTS_V21,
+  WARDROBE_DREAD_STYLES_V21, WARDROBE_DREAD_TINTS_V21, WARDROBE_LASER_TINTS_V21,
+  type CompanionWardrobeStyleV21 } from './systems/companionWardrobeV21';
+import type { CompanionPilotId } from './systems/companionResidence';
 import styles from './CompanionResidencePanel.module.css';
 
 /** Controlled by the normal campaign writer. The scene supplies live world
@@ -281,6 +286,12 @@ function ResidentCard({ definition, member, state, controlled, site, stationId, 
   const cadet = acolyteProfileV1(definition.id);
   const rare = rareHuntCompanionProfileV1(definition.id);
   const knownYoungBlood = knownYoungBloodProfileV1(definition.id);
+  const originalAppearance = cadet ? acolyteAppearanceV1(cadet.id) : rare ? rareHuntAppearanceV1(rare.id)
+    : knownYoungBlood ? knownYoungBloodAppearanceV1(knownYoungBlood.id) : null;
+  const wardrobeEligible = !!originalAppearance && isOriginalYautjaWardrobeEligibleV21(definition.id);
+  const wornStyle = wardrobeEligible ? companionWardrobeForV21(state, definition.id) : null;
+  const wornAppearance = originalAppearance && wardrobeEligible
+    ? companionWardrobeAppearanceV21(originalAppearance, wornStyle) : originalAppearance;
   const legacy=knownYoungBlood?historicalLegacyConnectionV1(save,knownYoungBlood.id):null;
   const historicalYoungBlood=historicalYoungBloodV1(definition.id);
   const historicalDeadline = historicalYoungBlood
@@ -356,7 +367,7 @@ function ResidentCard({ definition, member, state, controlled, site, stationId, 
     </section>}
     {knownYoungBlood && <>
       <figure className={styles.preview} data-known-young-blood-rig={knownYoungBlood.id}>
-        <HunterRigPreview appearance={knownYoungBloodAppearanceV1(knownYoungBlood.id)}
+        <HunterRigPreview appearance={wornAppearance ?? knownYoungBloodAppearanceV1(knownYoungBlood.id)}
           {...knownYoungBloodLoadoutV1(knownYoungBlood.id)}
           size={148} pose="idle" phase={0} speed={0} facing={1} label={knownYoungBlood.name} />
         <figcaption>{knownYoungBlood.discipline} · rig de secours existant ; art unique 1:1 encore à réaliser.</figcaption>
@@ -393,7 +404,7 @@ function ResidentCard({ definition, member, state, controlled, site, stationId, 
     </section>}
     {rare && <>
       <figure className={styles.preview} data-companion-rare-rig={rare.id}>
-        <HunterRigPreview appearance={rareHuntAppearanceV1(rare.id)} {...rareHuntLoadoutV1(rare.id)}
+        <HunterRigPreview appearance={wornAppearance ?? rareHuntAppearanceV1(rare.id)} {...rareHuntLoadoutV1(rare.id)}
           size={148} pose="idle" phase={0} speed={0} facing={1} label={rare.name} />
         <figcaption>{rare.discipline} · chasse compatible avec le roster existant, art spécifique 1:1 à produire</figcaption>
       </figure>
@@ -449,12 +460,26 @@ function ResidentCard({ definition, member, state, controlled, site, stationId, 
     </section>}
     {cadet && <>
       <figure className={styles.preview} data-companion-acolyte-rig={cadet.id}>
-        <HunterRigPreview appearance={acolyteAppearanceV1(cadet.id)} {...acolyteLoadoutV1(cadet.id)}
+        <HunterRigPreview appearance={wornAppearance ?? acolyteAppearanceV1(cadet.id)} {...acolyteLoadoutV1(cadet.id)}
           size={148} pose="idle" phase={0} speed={0} facing={1} label={cadet.name} />
         <figcaption>{cadet.discipline} · rig jeune Yautja natif · équipement d’apprentissage</figcaption>
       </figure>
       <p className={styles.hint} data-acolyte-loyalty-design={cadet.loyaltyArcId}>Trois épreuves d’accueil puis accord et alcôve payée avant toute chasse en trio. Six contrats personnels utilisant les missions existantes et l’XP de coopération vérifié sont disponibles ; six nouveaux niveaux narratifs et les talents avancés restent à produire.</p>
     </>}
+    {wardrobeEligible && originalAppearance && <CompanionWardrobeEditorV21
+      key={definition.id + ':' + state.revision}
+      id={definition.id as CompanionPilotId} name={definition.name}
+      baseAppearance={originalAppearance}
+      initialStyle={wornStyle ?? companionWardrobeBaseV21(originalAppearance)}
+      loadout={cadet ? acolyteLoadoutV1(cadet.id) : rare ? rareHuntLoadoutV1(rare.id) :
+        knownYoungBlood ? knownYoungBloodLoadoutV1(knownYoungBlood.id) : null}
+      canSave={!!member && ready && member.relation === 'active' && !member.deployment && !member.refit &&
+        availability === 'ready' && !!member.installation && !!member.assignment &&
+        member.assignment.kind === site && member.assignment.shipId === (site === 'personal'
+          ? controlled.selectedShipId : 'avp-predator-mothership') &&
+        stationId === (site === 'personal' ? 'appearance-forge' : 'armurerie')}
+      station={site === 'personal' ? 'appearance-forge' : 'armurerie'}
+      act={act} navigate={navigate} />}
     {art && member?.relation === 'active' && <figure className={styles.preview}><img src={art.src} alt={definition.moduleLabel} loading="lazy" decoding="async" width={art.sourceWidth} height={art.sourceHeight} /><figcaption>{definition.moduleLabel} · installation confirmée</figcaption></figure>}
     <p className={styles.hint}>{definition.fieldReady ? "Les chasseurs de la triade et les cadets reconnus ne sont disponibles qu’après accord, installation et affectation sur la coque de départ." : 'Accueil à bord et présence au réseau. Ce compagnon ne peut pas être ajouté à une équipe de chasse.'}</p>
     {availability === 'recovering' && <button type="button" onClick={() => navigate(site === 'personal' ? 'medical-bay' : 'soins')}>Rejoindre les soins</button>}
@@ -479,4 +504,60 @@ function ResidentCard({ definition, member, state, controlled, site, stationId, 
       </div>
     </>}
   </article>;
+}
+
+
+/** V21 — restricted to an already installed, consenting original ally. This
+ * child is remounted after a successful residence revision, so stale unsaved
+ * previews cannot masquerade as an outfit committed by the campaign writer. */
+function CompanionWardrobeEditorV21({ id, name, baseAppearance, initialStyle, loadout, canSave, station, act, navigate }: {
+  id: CompanionPilotId; name: string;
+  baseAppearance: import('./types').HunterAppearance;
+  initialStyle: CompanionWardrobeStyleV21;
+  loadout: import('./types').Loadout | null;
+  canSave: boolean; station: ShipInterior25dRoomId | ClanShipRoomId;
+  act: (action: CompanionResidenceCommand) => void;
+  navigate: (room: ShipInterior25dRoomId | ClanShipRoomId) => void;
+}) {
+  const [draft, setDraft] = useState<CompanionWardrobeStyleV21>(() => ({ ...initialStyle }));
+  const changed = !companionWardrobeEqualV21(draft, initialStyle);
+  const draftLook = companionWardrobeAppearanceV21(baseAppearance, draft);
+  const fields = [
+    { id: 'dreadStyleId', label: 'Dreadlocks', options: WARDROBE_DREAD_STYLES_V21 },
+    { id: 'dreadTintId', label: 'Pigment des dreadlocks', options: WARDROBE_DREAD_TINTS_V21 },
+    { id: 'armorTintId', label: 'Pigment d’armure', options: WARDROBE_ARMOR_TINTS_V21 },
+    { id: 'laserColorId', label: 'Couleur de visée', options: WARDROBE_LASER_TINTS_V21 },
+  ] as const;
+  return <section className={styles.preparation} data-companion-wardrobe-v21={id}>
+    <strong>Forge de tenue · {name}</strong>
+    <p>Quatre options cosmétiques indépendantes. Les pièces utilisent le rig existant ;
+      aucun biomask filmique, pouvoir, rang, statut juridique ou dégât n’est accordé.</p>
+    {loadout && <figure className={styles.preview} data-companion-wardrobe-preview={id}>
+      <HunterRigPreview appearance={draftLook} {...loadout} size={148} pose="idle"
+        phase={0} speed={0} facing={1} label={name + ' · aperçu non enregistré'} />
+      <figcaption>{changed ? 'Aperçu non sauvegardé' : 'Tenue sauvegardée ou tenue de base'} · art unique 1:1 à produire</figcaption>
+    </figure>}
+    {fields.map(field => <label key={field.id} className={styles.destination}>
+      {field.label}
+      <select value={draft[field.id]} data-companion-wardrobe-field={id + ':' + field.id}
+        onChange={event => setDraft(previous => ({ ...previous, [field.id]: event.target.value }))}>
+        {field.options.map(option => <option key={option} value={option}>{option}</option>)}
+      </select>
+    </label>)}
+    <div className={styles.actions}>
+      <button type="button" disabled={!canSave || !changed}
+        data-companion-wardrobe-save={id}
+        onClick={() => act({ type: 'equip-wardrobe', id, style: { ...draft } })}>
+        Enregistrer la tenue du compagnon
+      </button>
+      <button type="button" onClick={() => setDraft({ ...initialStyle })} disabled={!changed}>
+        Annuler l’aperçu
+      </button>
+      {!canSave && <button type="button" onClick={() => navigate(station)}>
+        Rejoindre la forge physique
+      </button>}
+    </div>
+    {!canSave && <p className={styles.hint}>L’allié doit être recruté, installé ici, disponible et libre de
+      mission ou de travaux. Rejoins la station indiquée avant de confirmer l’atelier.</p>}
+  </section>;
 }
