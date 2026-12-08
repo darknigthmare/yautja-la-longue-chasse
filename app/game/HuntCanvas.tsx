@@ -12651,8 +12651,15 @@ export default function HuntCanvas({
     const selected=new Set<ExpeditionMemberId>(expeditionMemberIds(frozenInsertion));
     // The verified campaign projection takes precedence over legacy callers,
     // including when it explicitly has zero eligible pledges.
-    const all=loyaltyCombatV26 ? loyaltyCombatV26.pledgedIds : loyaltyPledgedIds ?? [];
-    return new Set<ExpeditionMemberId>(all.filter(id=>selected.has(id)));
+    if(loyaltyCombatV26){
+      if(loyaltyCombatV26.proof!=="companion-residence-field-receipts")
+        return new Set<ExpeditionMemberId>();
+      const sworn=new Set(loyaltyCombatV26.members
+        .filter(item=>item.pledged && item.confirmedChapters===6).map(item=>item.id));
+      return new Set<ExpeditionMemberId>(loyaltyCombatV26.pledgedIds.filter(id=>
+        selected.has(id) && sworn.has(id)));
+    }
+    return new Set<ExpeditionMemberId>((loyaltyPledgedIds??[]).filter(id=>selected.has(id)));
   });
   const [frozenLoyaltyMasteryV26] = useState(() => {
     const selected=new Set<ExpeditionMemberId>(expeditionMemberIds(frozenInsertion));
