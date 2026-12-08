@@ -203,6 +203,18 @@
     },
     {
       "category": "qa",
+      "id": "return-yautja-2d-mobile-v8",
+      "status": "pending",
+      "detail": "Rendu vrais échelles et sprite vertical; test tactile/manette, lisibilité petit écran, pose escalade/relevage encore manquants"
+    },
+    {
+      "category": "qa",
+      "id": "return-yautja-2d-save-v8",
+      "status": "pending",
+      "detail": "Checkpoint V4 valide et protège chaque corps 2D, compteur de dégâts, coordonnées, statut embarqué/abandonné; race condition multi-onglets / QA navigateur encore ouverts"
+    },
+    {
+      "category": "qa",
       "id": "sabotage-300-case-matrix",
       "status": "pending",
       "detail": "300 cas de simulation pure exécutés en contrôle isolé; test reproductible ajouté mais non validé par CI"
@@ -438,8 +450,8 @@
     {
       "category": "source",
       "id": "return-authored-2d-crew-v7",
-      "status": "missing",
-      "detail": "Les acolytes V6 utilisent encore des coordonnées X pour le retour, sans pathfinding, y/climbing ni contacts physiques multi-ponts persistants"
+      "status": "wired",
+      "detail": "V8 escorte physiquement les 2 Yautja via les vrais rectangles X/Y, solveur de collision 2D, sauts d'obstacles, choix d'échelles, blessures sur zones réelles, portage corps à corps, sauvegarde; IA tactique avancée et ascenseurs dynamiques restent manquants"
     },
     {
       "category": "source",
@@ -464,6 +476,24 @@
       "id": "return-no-sabotage",
       "status": "wired",
       "detail": "Retour normal requis pour capture et extraction"
+    },
+    {
+      "category": "source",
+      "id": "return-yautja-2d-companions-v8",
+      "status": "wired",
+      "detail": "Acolytes source HuntCanvas en vraie coordonnée 2D, même solveur de plateformes et escalade que le chasseur, saut si mur, altitude/hazards et portage à portée, sans téléportation automatique"
+    },
+    {
+      "category": "source",
+      "id": "return-yautja-2d-minimap-v8",
+      "status": "wired",
+      "detail": "Sprites Yautja modulaires positionnés à altitude physique, vrais passerelles/échelles/dangers représentés; animation de grimpe spécifique 1:1 manquante"
+    },
+    {
+      "category": "source",
+      "id": "return-yautja-2d-pathfinding-v8",
+      "status": "missing",
+      "detail": "Navigation complexe multi-ponts, ascenseurs mobiles, IA combat/cooperative fire et guidage tactique à travers les couloirs restent hors V8 (waypoints échelle conservateurs uniquement)"
     },
     {
       "category": "source",
