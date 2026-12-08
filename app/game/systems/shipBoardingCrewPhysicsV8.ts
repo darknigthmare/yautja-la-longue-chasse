@@ -74,7 +74,18 @@ export function stepBoardingCrewPhysicsV8(
         if(crossed(h.at-22))barrierX=Math.min(barrierX,h.at-22);
       }
       for(const e of input.contacts){
-        if(e.status==="active"&&crossed(e.at-24))barrierX=Math.min(barrierX,e.at-24);
+        if(e.status!=="active")continue;
+        // A genuine hostile on an UPPER deck does not become an invisible
+        // obstacle to a companion walking below it. The original source
+        // provides both enemy centre Y and body height when available.
+        if(e.yV9!==undefined&&e.heightV9!==undefined){
+          const nearAtStart=Math.abs(start.y+start.height/2-e.yV9) <=
+            (start.height+e.heightV9)/2+18;
+          const nearAtEnd=Math.abs(body.y+body.height/2-e.yV9) <=
+            (body.height+e.heightV9)/2+18;
+          if(!nearAtStart&&!nearAtEnd)continue;
+        }
+        if(crossed(e.at-24))barrierX=Math.min(barrierX,e.at-24);
       }
       if(barrierX<moved.progress)
         body={...body,x:clamp(barrierX-body.width/2,0,world.width-body.width),velocityX:0};
