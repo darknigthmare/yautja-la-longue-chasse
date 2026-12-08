@@ -369,7 +369,7 @@ export default function ShipBoardingEscapeV2({
               ?"Échelle repérée, passage à vérifier"
               :boardingCaptiveRouteHintV11(
                 actor.body,state.returnBodyV7,state.returnWorldV7)==="no-direct-ladder"
-                ?"Autre étage : aucun passage direct repéré":"Même hauteur, avancez ensemble"}</em>}
+                ?"Autre étage : aucun passage direct repéré":"Même niveau, accès à vérifier"}</em>}
       </span>)}
       {unaccountedCaptivesV10.length>0&&<span>Un captif présent dans la coque
         doit être physiquement évacué ou explicitement abandonné pour sceller le sas.</span>}
