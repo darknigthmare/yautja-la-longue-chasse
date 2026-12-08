@@ -1675,9 +1675,11 @@ test('V25 real mission return degrades one worn bracer; no fake menu or old-scor
   assert.equal(once.conditionV25,92,'full health return must wear exactly 8');
   assert.equal(once.lastWearV25.loss,8);
   assert.equal(once.lastWearV25.missionId,'jungle-vey');
-  assert.equal(JSON.stringify(start.inventory),JSON.stringify(save.inventory),
-    'wear from a mission does not consume any material or duplicate clan marks');
-  assert.equal(save.profile.clanMarks,start.profile.clanMarks);
+  assert.deepEqual(save.inventory.harvestV112?.archive,start.inventory.harvestV112?.archive,
+    'mission wear must not consume forge materials');
+  const nativeReward=saves.applyMissionResult(start,rawResult('jungle-vey',{score:90,scans:3}));
+  assert.equal(save.profile.clanMarks,nativeReward.profile.clanMarks,
+    'ordinary campaign mission marks remain independent from bracer wear');
   const savedAgain=saves.parseSaveImport(saves.exportSave(save));
   assert.ok(savedAgain.save,savedAgain.failure);
   assert.equal(savedAgain.save.companionResidence.bracersV24[0].conditionV25,92);
