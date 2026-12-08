@@ -49,8 +49,9 @@ const FIELD_CREW = [
       ' : recrue mémorielle originale ou allié invité de fan-game ; aucun personnage mort n’est ressuscité.',
   })),
   ...HISTORICAL_YOUNG_BLOODS_V1.map(person=>({
-    id:person.id,name:person.name,role:'Young Blood historique avant 2004',color:'#aea38f',
-    invitation:'Contrat temporaire avant le départ pour Bouvetøya : chasse, trois décisions, alcôve et départ canonique à l’année 2004.',
+    id:person.id,name:person.name,role:'Young Blood historique avant '+person.fateYear,color:'#aea38f',
+    invitation:'Contrat temporaire avant '+person.sourceContinuity+' ('+person.fateYear+
+      ') : chasse, trois décisions, alcôve et respect de son propre départ historique.',
   })),
 ] as const;
 export const EXPEDITION_MEMBERS = [...TRIO_MEMBERS, ...FIELD_CREW] as const;
