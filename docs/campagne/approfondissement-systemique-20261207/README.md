@@ -6,7 +6,7 @@ Ce dossier complète la [bible de campagne](../BIBLE_DE_CAMPAGNE.md), son [index
 
 ## Reprise de production SYS-02 — 8 décembre 2026
 
-**[SYS-02 R1 — audit de main, voyage spatial et continuité physique](SYS02-VOYAGE-SPATIAL-CONTINUITE-R1-20261208.md)** · **[46 scénarios QA à exécuter](SYS02-MATRICE-QA-R1-20261208.csv)**.
+**[SYS-02 R1 — audit de main, voyage spatial et continuité physique](SYS02-VOYAGE-SPATIAL-CONTINUITE-R1-20261208.md)** · **[46 scénarios QA à exécuter](SYS02-MATRICE-QA-R1-20261208.csv)** · **[36 incidents : source V6, gameplay physique proposé et effets manquants](SYS02-INCIDENTS-36-MATRICE-R2-20261208.csv)**..
 
 Le code existant de navigation V159, d'incidents sourcés, de manœuvre V87 et de liaisons vers abordage est conservé. Ce lot documente les points manquants de **départ/retour physiques, dommages, déroutement, réparation, secours, épaves, identité de manifestes, horloge de campagne et risques chronologiques**, avec un ordre d'intégration R1A–R1H. **Aucune modification de moteur, nouvelle sauvegarde ou recette navigateur n'est revendiquée par ce lot documentaire.** Les fonctionnalités proposées dans la PR d'abordage #270 demeurent distinctes tant que la PR n'est pas fusionnée.
 
