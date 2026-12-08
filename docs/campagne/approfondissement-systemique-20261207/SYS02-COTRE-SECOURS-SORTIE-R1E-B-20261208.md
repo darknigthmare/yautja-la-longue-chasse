@@ -105,20 +105,21 @@ Un remorquage futur nécessite une véritable classe avec traction non nulle, pi
 
 ## 10. Couverture de test et statut réel
 
-**Dans `tests/space-rescue-sortie-r1eb.test.mjs` (10 cas écrits, non encore certifiés en CI)** :
+**Dans `tests/space-rescue-sortie-r1eb.test.mjs` (11 cas écrits, non encore certifiés en CI)** :
 - Réservation refusée sans SOS/accusé ; frais exacts et paiement unique ; équipage/argent manquants.
 - Vol aller avec carburant consommé ; refus d'arrimage implicite et d'ordre impossible.
 - Rappel par segments ; retour sans extraction, récompense ni déplacement du joueur.
 - Verrouillage de la route du joueur tant qu'une sortie est active.
 - Import rejettant identité/propriétaire/frais falsifiés, duplicatas, disparition de la radio ou faux recrutement historique.
 - Compatibilité des anciens carnets radio et rejeu déterministe.
+- Compaction solidaire des journaux SOS, radio et cotre après 64 signaux : ne conserver aucune référence orpheline ; ancien reçu clos volontairement archivé hors du carnet de jeu.
 
 **Tests bloquants restant à fabriquer** :
 - Préparer la vraie mission depuis le Clan Ship et vérifier l'état des NPC dans la scène.
 - Rejouer l'achat + sauvegarde dans Chromium/Firefox/Safari, avec clavier, manette et tactile.
 - Test en faillite d'écriture (quota, perte de session, conflit archive) : ni débit ni attribution.
 - Tester plusieurs périodes de campagne, remplacement historique des équipages et conflit d'opérations.
-- Prolonger la QA au-delà de 64 entrées de SOS : compaction du journal sans orpheliner les reçus de sortie.
+- Compléter la QA de longue campagne au-delà de 64 SOS avec scénarios import/export et continuité de la chronologie. La compaction basique des journaux liés est codée ; une archive historique externe et navigable n'existe pas encore.
 - Captures visuelles comparées aux références, découpe des pivots et validation des animations.
 
 **Définition de fini R1E complète :** au moins une extraction réussie, un échec et un rappel joués physiquement jusqu'au retour, manifestes exacts, économie et horloge persistantes, QA navigateur et assets évalués. **Ce seuil n'est pas atteint.**
