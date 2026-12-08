@@ -3,6 +3,7 @@ import type { MissionDefinition } from "../types";
 import type { HuntTerrainPrimitiveV1 } from "./huntCustomLevelV1";
 import { shipPressureNetworkV8, shipPressureAtWorldX_V8 } from "./shipPressureNetworkV8";
 import { shipEscapeCrewContactsV10 } from "./shipEscapeCrewV10";
+import { shipEscapeGuardCanSeeV13 } from "./shipEscapeBulkheadVisionV13";
 import { boardingTerrainContinuityV12 } from "./shipBoardingContinuityV12";
 import {
   shipEscapeLiftPassagesV11, startShipEscapeDeckV11, stepShipEscapeDeckV11,
@@ -262,8 +263,10 @@ export function stepShipEscapeV9(
   const pressureAt=pressureNet?shipPressureAtWorldX_V8(plan,pressureNet,x):null;
   const room=roomAtV9(plan,x);
   const guards=liftV11.riding?[]:shipEscapeCrewContactsV10(plan,elapsed,previous.approach,alarm);
-  const detected=guards.filter(guard=>
-    Math.abs(guard.x-x)<(crouch?guard.crouchDetectionRange:guard.detectionRange));
+  const detected=guards.filter(guard=>shipEscapeGuardCanSeeV13(
+    plan,openedGateIds,guard.x,x,
+    crouch?guard.crouchDetectionRange:guard.detectionRange,
+  ));
   const nearbyGuards=detected.length;
   // Marines suppress farther away; synth drones retain infrared acquisition;
   // Bad Bloods are more dangerous at close range. Their detected alerts
@@ -274,9 +277,10 @@ export function stepShipEscapeV9(
     (previous.mode==="intact" ? 0.65 : 1);
   alarm=clamp(alarm+(alertGain-(crouch?4:!canSprint?2:0))*dt,0,100);
   const alarmCount=previous.alarmCount+(previous.alarm<75&&alarm>=75?1:0);
-  const guardsHarming=guards.filter(guard=>
-    Math.abs(guard.x-x)<guard.attackRange*
-      (crouch && alarm < 75 ? 0.65 : 1));
+  const guardsHarming=guards.filter(guard=>shipEscapeGuardCanSeeV13(
+    plan,openedGateIds,guard.x,x,
+    guard.attackRange*(crouch && alarm < 75 ? 0.65 : 1),
+  ));
   let damage=guardsHarming.reduce((total,guard)=>
     total+guard.damagePerSecond,0)*(alarm>=75?1.5:1)*dt;
   if(!liftV11.riding&&room?.atmosphere==="low-pressure"){
