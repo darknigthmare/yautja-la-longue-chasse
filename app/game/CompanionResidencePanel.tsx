@@ -307,9 +307,9 @@ function ResidentCard({ definition, member, state, controlled, site, stationId, 
   const loyaltyContract = companionLoyaltyContractV1(definition.id);
   const loyalty = state.loyalty?.find(entry => entry.id === definition.id);
   const loyaltyChapter = loyalty ? loyaltyChapterForV1(loyalty) : null;
-  const masteryEligible = isCompanionMasteryEligibleV22(definition.id);
-  const mastery = masteryEligible ? companionMasterySnapshotV22(definition.id,
-    companionMasteryRecordForV22(state, definition.id)) : null;
+  const mastery = isCompanionMasteryEligibleV22(definition.id)
+    ? companionMasterySnapshotV22(definition.id, companionMasteryRecordForV22(state, definition.id))
+    : null;
   const loyaltyRoom = site === 'personal' ? 'clan-archives' : 'archives';
   const canDebrief = ready && stationId === loyaltyRoom && member?.relation === 'active' && !member.deployment &&
     companionResidenceAvailability(controlled.save, member) === 'ready';
