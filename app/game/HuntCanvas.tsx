@@ -14038,6 +14038,7 @@ export default function HuntCanvas({
     frozenCompanionWardrobesV21,
     frozenMasteryCombatV22,
     frozenLoyaltyMasteryV26,
+    frozenLoyaltyPledges,
     frozenHeavyWear,
     frozenCustomLevel,
     hardcoreHunt,
@@ -14178,11 +14179,8 @@ export default function HuntCanvas({
           <strong style={{ color: definition.color }}>{definition.name}</strong>{' · '}{stateLabel}{' · '}
           {Math.ceil(member.health)}/{member.maxHealth}{' · '}{member.distance <= 125 ? 'à portée' : member.distance < 350 ? 'près de toi' : 'éloigné'}
           <p data-hunt-companion-close-kit-v27={member.id} style={{ margin: '4px 0', fontSize: 12 }}>
-            Arme de garde : {companionCloseCombatLabelV27(closeKitV27)}
-            {' '}· allonge physique {closeKitV27.reach} unités.
-            {closeKitV27.weaponId === null
-              ? " Arme signature non simulée avant sprites/animation spécifiques."
-              : " Aucune arme nouvelle accordée par cette posture."}
+            Mêlée : {companionCloseCombatLabelV27(closeKitV27)}
+            {' '}· portée {closeKitV27.reach}.
           </p>
           {masteryHud && <p data-hunt-companion-mastery-v22={member.id} style={{ margin: '4px 0', fontSize: 12 }}>
             Maîtrise niveau {masteryHud.level}/50 · {masteryHud.xp} XP · +{masteryHud.damageBonus} frappe ·
@@ -14220,7 +14218,7 @@ export default function HuntCanvas({
           </div>
           {member.order === 'extract' && member.status === 'active' && <p data-tactical-extraction-v25={member.id}
             style={{ margin: '6px 0', fontSize: 12 }}>
-            Repli physique vers la balise : le compagnon ne sera évacué qu'après validation du vrai sas et embarquement.
+            Il rejoint la balise, puis attend l’embarquement pour être évacué.
           </p>}
           {member.status === 'downed' && <p style={{ margin: '6px 0', fontSize: 12 }}>Rejoins-le sur un appui dégagé et utilise une charge pour le remettre en mouvement.</p>}
           {member.blockedSeconds > 1 && member.status === 'active' && <p style={{ margin: '6px 0', fontSize: 12 }}>Il attend devant l’obstacle. Reviens vers un passage praticable pour le guider.</p>}

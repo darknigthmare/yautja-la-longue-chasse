@@ -670,7 +670,8 @@ export function evaluateCompanionResidenceCampaign(state: CompanionResidenceStat
     }
   }
   for (const record of state.wardrobesV21 ?? []) {
-    if (!companionHasRecruitment(save, record.id))
+    const definition = companionResidenceDefinition(record.id);
+    if (!definition || !companionHasRecruitment(save, definition.id))
       return { allowed: false, reason: 'Un pigment individuel exige un contrat de recrutement réellement consenti.' };
   }
   for (const contact of state.contacts) {

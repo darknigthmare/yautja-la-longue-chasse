@@ -144,7 +144,7 @@ test('the real companion panel shows inherited testimony without inventing XP or
   assert.match(text,/data-historical-legacy=/);
   assert.match(text,/historicalLegacyConnectionV1/);
   assert.match(text,/legacy\.farewellChoicesRecorded/);
-  assert.match(text,/Les armes, le biomask et l'expérience du chasseur historique ne sont pas hérités automatiquement/);
+  assert.match(text,/Les armes, le biomask et l[’']expérience du chasseur historique ne sont pas hérités automatiquement/);
   assert.match(text,/nextHeirHunt/);
   assert.match(text,/data-heir-loyalty-progress/);
   const dev=readFileSync(new URL('../app/dev/lore-inventory.tsx',import.meta.url),'utf8');

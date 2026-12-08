@@ -336,7 +336,7 @@ export function stepHuntCompanions(state: HuntInsertionState, input: CompanionSt
       leaderFacing:input.player.facing,extractionX:input.world.extraction.x,
       extracting:input.extracting,
     });
-    const target = member.status !== 'active' ? undefined : input.enemies.filter(enemy => enemy.active && enemy.alive && !enemy.boss &&
+    const targets = member.status !== 'active' ? [] : input.enemies.filter(enemy => enemy.active && enemy.alive && !enemy.boss &&
       companionMayEngage(enemy, state, input) &&
       Math.abs(point(enemy).x - leader.x) <= 720 && Math.abs(point(enemy).y - self.y) < 90 &&
       Math.abs(point(enemy).x - self.x) <= (
@@ -351,7 +351,8 @@ export function stepHuntCompanions(state: HuntInsertionState, input: CompanionSt
         distanceToLeader:Math.abs(point(enemy).x - leader.x),
       }) &&
       huntInsertionLineOfSight(self, point(enemy), input.world, input.covers))
-      .sort((a, b) => Math.abs(point(a).x - self.x) - Math.abs(point(b).x - self.x))[0];
+      .sort((a, b) => Math.abs(point(a).x - self.x) - Math.abs(point(b).x - self.x));
+    const target = targets[0];
     const targetX = huntTacticalShouldChaseV25(member.order) && target
       ? point(target).x - Math.sign(point(target).x - self.x) * 76
       : stance.x;
@@ -411,12 +412,21 @@ export function stepHuntCompanions(state: HuntInsertionState, input: CompanionSt
         if (member.health === 0) { member.status = 'downed'; member.velocityX = 0; member.climbing = false; }
       }
     }
-    if (target && member.status === 'active' && member.attackCooldown === 0 &&
-        companionStrikeInReachV27(closeKitV27,point(member),point(target)) &&
-        companionMeleeCorridorClearV271(point(member),point(target),
-          state.companions.filter(comrade=>comrade.id!==member.id)) &&
-        huntInsertionLineOfSight(point(member), point(target), input.world, input.covers)) {
-      member.facing = point(target).x < point(member).x ? -1 : 1;
+    if (targets.length > 0 && member.status === 'active' && member.attackCooldown === 0) {
+      // Keep the pursuit above even when its nearest target is temporarily
+      // screened. At impact, another eligible enemy may have a clear lane.
+      const strikeOrigin = point(member);
+      const friends = [
+        ...state.companions.filter(comrade => comrade.id !== member.id),
+        { x: input.player.x, y: input.player.y, width: input.player.width,
+          height: input.player.height, status: 'active' as const },
+      ];
+      const strikeTarget = targets.find(enemy =>
+        companionStrikeInReachV27(closeKitV27, strikeOrigin, point(enemy)) &&
+        companionMeleeCorridorClearV271(strikeOrigin, point(enemy), friends) &&
+        huntInsertionLineOfSight(strikeOrigin, point(enemy), input.world, input.covers));
+      if (!strikeTarget) continue;
+      member.facing = point(strikeTarget).x < strikeOrigin.x ? -1 : 1;
       const attack = EXPEDITION_MEMBER_ATTACK[member.id];
       const mastery = isCompanionMasteryEligibleV22(member.id) ? input.masteryCombatV22?.[member.id] : null;
       const attackFactor = mastery && Number.isFinite(mastery.attackCooldownMultiplier)
@@ -430,7 +440,7 @@ export function stepHuntCompanions(state: HuntInsertionState, input: CompanionSt
         loyaltyMasteryDamage:input.cooperationDamageBonusV23?.get(member.id),
         pledged:input.loyaltyPledgedIds?.has(member.id) === true,
       });
-      strikes.push({ memberId: member.id, enemyId: target.id,
+      strikes.push({ memberId: member.id, enemyId: strikeTarget.id,
         damage: attack.damage + combined.total });
     }
   }

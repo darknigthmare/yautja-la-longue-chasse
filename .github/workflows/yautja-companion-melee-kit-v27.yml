@@ -8,9 +8,33 @@ on:
     paths:
       - "app/game/systems/companionCloseCombatV27.ts"
       - "app/game/systems/huntInsertion.ts"
+      - "app/game/systems/planetInsertion.ts"
+      - "app/game/systems/huntTacticalOrdersV25.ts"
+      - "app/game/systems/companionMasteryV22.ts"
+      - "app/game/systems/companionCombatBalanceV251.ts"
+      - "app/game/systems/companionLoyaltyMasteryBridgeV26.ts"
+      - "app/game/systems/companionResidence.ts"
       - "app/game/HuntCanvas.tsx"
+      - "app/game/GameClient.tsx"
       - "app/game/CompanionResidencePanel.tsx"
+      - "app/game/MobilityDrivingYard.tsx"
+      - "app/game/MobilityGarage.tsx"
+      - "app/game/systems/mobility/chassisV21.ts"
       - "tests/companion-close-combat-v27.test.mjs"
+      - "tests/companion-close-combat-view-v27.test.mjs"
+      - "tests/companion-loyalty-mastery-bridge-v26.test.mjs"
+      - "tests/hunt-insertion.test.mjs"
+      - "tests/companion-residence.test.mjs"
+      - "tests/mobility-wreck-salvage-v22.test.mjs"
+      - "tests/mobility-multi-chassis-v21.test.mjs"
+      - "tests/temporal-departure-warning-v1.test.mjs"
+      - "tests/historical-legacy-connections-v19.test.mjs"
+      - "tests/helpers/homeworld-scene-ssr-v78.mjs"
+      - "package.json"
+      - "package-lock.json"
+      - "tsconfig.json"
+      - "next.config.*"
+      - "eslint.config.*"
       - "docs/gameplay/equipement-combat-armes-compagnons-v27.md"
       - ".github/workflows/yautja-companion-melee-kit-v27.yml"
 
@@ -18,8 +42,8 @@ permissions:
   contents: read
 
 concurrency:
-  group: yautja-real-melee-v27
-  cancel-in-progress: false
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 
 jobs:
   verify-companion-melee:
@@ -70,17 +94,29 @@ jobs:
         run: >-
           node --experimental-strip-types --test --test-concurrency=1
           tests/companion-close-combat-v27.test.mjs
+          tests/companion-close-combat-view-v27.test.mjs
           tests/companion-loyalty-mastery-bridge-v26.test.mjs
           tests/hunt-insertion.test.mjs
           tests/companion-residence.test.mjs
+          tests/mobility-wreck-salvage-v22.test.mjs
+          tests/mobility-multi-chassis-v21.test.mjs
+          tests/temporal-departure-warning-v1.test.mjs
+          tests/historical-legacy-connections-v19.test.mjs
       - name: Generate project types
         run: node node_modules/next/dist/bin/next typegen
       - name: Typecheck all native game code
+        env:
+          NODE_OPTIONS: --max-old-space-size=4096
         run: npm run typecheck
       - name: Lint updated weapon, combat and UI code
         run: >-
           node node_modules/eslint/bin/eslint.js --max-warnings=0
           app/game/systems/companionCloseCombatV27.ts
+          app/game/systems/companionMasteryV22.ts
+          app/game/systems/companionResidence.ts
+          app/game/systems/mobility/chassisV21.ts
           app/game/systems/huntInsertion.ts
           app/game/HuntCanvas.tsx
           app/game/CompanionResidencePanel.tsx
+          app/game/MobilityDrivingYard.tsx
+          app/game/MobilityGarage.tsx

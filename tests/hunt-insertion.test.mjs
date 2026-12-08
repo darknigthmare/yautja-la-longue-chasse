@@ -68,8 +68,9 @@ function regular(f, { id = 'regular', x = 600, archetype = 'bad-blood-initiate',
 function escortEncounter(order = 'hold') {
   const f = arena(), member = f.state.insertion.companions[0];
   Object.assign(member, { x: 500, y: f.state.world.floorY - member.height, order, attackCooldown: 0, health: 50 });
-  // Keep the leader at the existing follow formation, so a diversion is observable.
-  Object.assign(f.state.player, { x: member.x + member.width / 2 + 100 - f.state.player.width / 2, facing: 1, cloaked: true });
+  // Keep the leader at the existing follow formation, behind the swing lane.
+  // Facing left preserves the follower's position while the hostile is on its right.
+  Object.assign(f.state.player, { x: member.x + member.width / 2 - 100 - f.state.player.width / 2, facing: -1, cloaked: true });
   f.state.insertion.companions[1].x = 2_000;
   f.state.insertion.companions[1].order = 'hold';
   const enemy = regular(f, { x: member.x + 70, health: 100 });
@@ -394,6 +395,9 @@ test('QA-C21 a fleeting contact stops escort attacks until the enemy really reac
   r.updateHuntInsertionCompanions(f.state, f.mission, 1 / 60);
   assert.equal(enemy.health, 100);
   assert.equal(f.state.noiseEvents.length, 0);
+  // The occluded enemy may have turned to search; face the visible escort
+  // again so reacquisition comes from actual perception, not a forged brain.
+  enemy.facing = -1;
   r.updateRegularEnemy(f.state, enemy, f.mission, 1 / 60);
   assert.equal(f.state.aiBrains[enemy.id].lostContactSeconds, 0);
   r.updateHuntInsertionCompanions(f.state, f.mission, 1 / 60);
@@ -446,6 +450,26 @@ test('bounded escort combat supports a detected hostile, damages only reachable 
   step(f, .2); assert.equal(enemy.health, health - 9);
   enemy.boss = false; enemy.x += 200; a.attackCooldown = 0;
   step(f, .2); assert.equal(enemy.health, health - 9, 'hold does not pursue a distant opponent');
+});
+
+test('V27.2 native companion damage and noise wait until the player clears the strike lane', () => {
+  const { f, member, enemy } = escortEncounter();
+  Object.assign(f.state.aiBrains[enemy.id], { mode: 'engage', lostContactSeconds: 0 });
+  const safeX = f.state.player.x;
+  f.state.player.x = member.x + member.width;
+  const health = f.state.player.health;
+  r.updateHuntInsertionCompanions(f.state, f.mission, 0);
+  assert.equal(enemy.health, 100);
+  assert.equal(f.state.player.health, health);
+  assert.equal(member.attackCooldown, 0);
+  assert.equal(member.attackFlash, 0);
+  assert.equal(f.state.noiseEvents.length, 0, 'a refused swing emits no attack noise');
+  f.state.player.x = safeX;
+  r.updateHuntInsertionCompanions(f.state, f.mission, 0);
+  assert.equal(enemy.health, 91);
+  assert.ok(member.attackCooldown > 0);
+  assert.ok(member.attackFlash > 0);
+  assert.ok(f.state.noiseEvents.length > 0, 'the accepted native hit emits its actual melee noise');
 });
 
 test('pledged companion alone receives a bounded real +2 defensive strike, not a global outfit buff',()=>{
@@ -709,7 +733,14 @@ test('V25 physical tactical order survives an active checkpoint, forged orders a
   assert.equal(restored.insertion.companions[0].order,'guard');
   const forged=r.captureCheckpoint(f.state,'resume');
   forged.insertion.companions[0].order='instant-extract';
-  assert.equal(r.restoreCheckpoint(fixture().state,forged,'resume'),null);
+  assert.equal(r.deserializeActiveHuntCheckpoint(r.serializeActiveHuntCheckpoint(forged,0)),null,
+    'a forged tactical order cannot enter a portable archive');
+  const live=fixture().state;
+  const refused=r.restoreCheckpoint(live,forged,'resume');
+  assert.equal(refused.paused,true);
+  assert.match(refused.message,/reprise refusée/);
+  assert.deepEqual(plain(refused.insertion),plain(live.insertion),
+    'refusal keeps the live triad intact instead of applying the forged order');
   const legacy=r.captureCheckpoint(f.state,'resume');
   legacy.insertion.companions[0].order='hold';
   assert.equal(r.restoreCheckpoint(fixture().state,legacy,'resume').insertion.companions[0].order,'hold');

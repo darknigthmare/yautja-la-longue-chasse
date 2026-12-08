@@ -8,19 +8,34 @@ on:
     paths:
       - "app/game/systems/companionLoyaltyMasteryBridgeV26.ts"
       - "app/game/systems/companionCombatBalanceV251.ts"
+      - "app/game/systems/companionMasteryV22.ts"
+      - "app/game/systems/companionLoyaltyContractsV1.ts"
+      - "app/game/systems/companionResidence.ts"
+      - "app/game/systems/planetInsertion.ts"
+      - "app/game/systems/galacticChronologyV1.ts"
       - "app/game/systems/huntInsertion.ts"
       - "app/game/GameClient.tsx"
       - "app/game/HuntCanvas.tsx"
       - "app/game/CompanionResidencePanel.tsx"
       - "tests/companion-loyalty-mastery-bridge-v26.test.mjs"
+      - "tests/companion-residence.test.mjs"
+      - "tests/hunt-insertion.test.mjs"
+      - "tests/temporal-departure-warning-v1.test.mjs"
+      - "tests/historical-legacy-connections-v19.test.mjs"
+      - "tests/helpers/homeworld-scene-ssr-v78.mjs"
+      - "package.json"
+      - "package-lock.json"
+      - "tsconfig.json"
+      - "next.config.*"
+      - "eslint.config.*"
       - ".github/workflows/yautja-companion-loyalty-v26.yml"
 
 permissions:
   contents: read
 
 concurrency:
-  group: yautja-loyalty-bridge-v26
-  cancel-in-progress: false
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 
 jobs:
   verify-campaign-integration:
@@ -78,6 +93,8 @@ jobs:
       - name: Generate project types
         run: node node_modules/next/dist/bin/next typegen
       - name: Typecheck all native code
+        env:
+          NODE_OPTIONS: --max-old-space-size=4096
         run: npm run typecheck
       - name: Lint updated game modules and JSX
         run: >-

@@ -88,6 +88,7 @@ function travelled() {
 }
 function withMainlineVoyages(save, completed=20) {
   const state=routes.createSpaceRoutesV159(OWNER);
+  if(completed===0)return {...save,spaceRoutesV159:state};
   const connection=routes.SPACE_ROUTES_V159[0];
   return {...save,spaceRoutesV159:{...state,
     tripSequence:completed,
@@ -302,7 +303,7 @@ test('two rare original hunters require real Elite, justice, honor and several p
     }
     save=perform(save,{type:'recruit',id:candidate.id});
     assert.equal(residence.companionHasRecruitment(save,candidate.id),true);
-    assert.equal(save.expeditionRoster.members.some(member=>member.id===candidate.id),false,
+    assert.equal(save.expeditionRoster?.members.some(member=>member.id===candidate.id)??false,false,
       'a newly recruited rare hunter stays in reserve until a paid berth');
     const paid=save.profile.clanMarks;
     save=refit(save,candidate.id);
@@ -404,6 +405,7 @@ test('six real field chapters of loyalty require a deployed companion, distinct 
 
 test('rare champions may finish loyalty independently; no rank, marks, ship or historical character is granted',()=>{
   let save=travelled();
+  const originalAppearance=clone(save.appearance);
   save={...save,profile:{...save.profile,rankId:'elite',acquiredRankIdV166:'elite',honor:6000}};
   save=recruitTriad(save);
   save=pilot(save,'serpent-vanguard');
@@ -431,7 +433,8 @@ test('rare champions may finish loyalty independently; no rank, marks, ship or h
   assert.equal(save.profile.rankId,'elite','no promotion by loyalty');
   assert.equal(save.expeditionRoster.members.filter(m=>m.id===id).length,1,'no clone');
   assert.equal(save.mobilityV1?.owned?.some(vehicle=>vehicle.id==='blade_fighter_viper')??false,false);
-  assert.equal(save.appearance.presetId,'custom','original historical Viper not automatically equipped');
+  assert.deepEqual(save.appearance,originalAppearance,
+    'recruitment and loyalty preserve the player appearance without equipping historical Viper');
 });
 
 test('existing veteran Ash-Scar earns a real six-hunt personal storyline without being recruited a second time',()=>{
@@ -448,7 +451,9 @@ test('existing veteran Ash-Scar earns a real six-hunt personal storyline without
   assert.equal(incomplete,1,'no XP granted by accepting a story');
   for(const chapter of story.chapters){
     save=loyaltyHunt(save,'ash-scar',chapter);
-    save=perform(save,{type:'loyalty-respond',id:'ash-scar',choiceId:'respect'});
+    const choice=chapter.choiceOptions.find(option=>option.accepted&&option.ending!=='independent');
+    assert.ok(choice,'the chapter offers an accepted path towards the pledge');
+    save=perform(save,{type:'loyalty-respond',id:'ash-scar',choiceId:choice.id});
   }
   assert.equal(save.companionResidence.loyalty[0].status,'pledged');
   assert.equal(save.companionResidence.loyalty[0].receipts.length,6);
@@ -481,7 +486,9 @@ test('Sevrak pledge grants exactly one ordinary clan bike after six live hunts, 
   save={...save,mobilityV1:ledger};
   for(const chapter of loyaltyRules.companionLoyaltyContractV1('serpent-vanguard').chapters){
     save=loyaltyHunt(save,'serpent-vanguard',chapter);
-    save=perform(save,{type:'loyalty-respond',id:'serpent-vanguard',choiceId:'respect'});
+    const choice=chapter.choiceOptions.find(option=>option.accepted&&option.ending!=='independent');
+    assert.ok(choice,'the chapter offers an accepted path towards the pledge');
+    save=perform(save,{type:'loyalty-respond',id:'serpent-vanguard',choiceId:choice.id});
   }
   assert.equal(save.companionResidence.loyalty[0].status,'pledged');
   const offer=mobility.mobilitySerpentHuntOffer(save,save.mobilityV1);
@@ -538,7 +545,9 @@ test('already purchased clan bike is acknowledged without a duplicate or repair'
   save=perform(save,{type:'begin-loyalty',id:'serpent-vanguard'});
   for(const chapter of loyaltyRules.companionLoyaltyContractV1('serpent-vanguard').chapters){
     save=loyaltyHunt(save,'serpent-vanguard',chapter);
-    save=perform(save,{type:'loyalty-respond',id:'serpent-vanguard',choiceId:'respect'});
+    const choice=chapter.choiceOptions.find(option=>option.accepted&&option.ending!=='independent');
+    assert.ok(choice,'the chapter offers an accepted path towards the pledge');
+    save=perform(save,{type:'loyalty-respond',id:'serpent-vanguard',choiceId:choice.id});
   }
   const ledger={...mobility.createMobilityLedger(OWNER),circulationPermit:true};
   save={...save,mobilityV1:ledger};
@@ -1567,8 +1576,9 @@ test('V22 field mastery is paid only for a living original Yautja physically ext
   const initialMarks=save.profile.clanMarks, initialRank=save.profile.rankId;
   assert.equal(save.companionResidence.masteryV22,undefined,
     'an already completed old campaign mission is not retroactively rewarded');
-  const extra=loyaltyHunt(save,id,chapter,Math.max(chapter.requiredScore,90),
-    Math.max(chapter.requiredScans,4));
+  const score=Math.max(chapter.requiredScore,90),scans=Math.max(chapter.requiredScans,4);
+  const ordinaryMission=saves.applyMissionResult(save,rawResult(chapter.missionId,{score,scans}));
+  const extra=loyaltyHunt(save,id,chapter,score,scans);
   const history=extra.companionResidence.masteryV22;
   assert.ok(history?.length>=1,'real deployment earns a field mastery record');
   const own=history.find(x=>x.id===id);
@@ -1580,7 +1590,9 @@ test('V22 field mastery is paid only for a living original Yautja physically ext
   assert.equal(profile.xp,mastery.companionMasteryRewardV22(own.receipts[0].score,own.receipts[0].scans));
   assert.equal(profile.damageBonus,0,'no free combat bonus on a single hunt');
   assert.equal(profile.attackCooldownMultiplier,1);
-  assert.equal(extra.profile.clanMarks,initialMarks);
+  assert.ok(ordinaryMission.profile.clanMarks>initialMarks,'a real replay retains its ordinary mission reward');
+  assert.equal(extra.profile.clanMarks,ordinaryMission.profile.clanMarks,
+    'companion mastery adds no currency beyond the ordinary mission reward');
   assert.equal(extra.profile.rankId,initialRank);
   assert.equal(residence.inspectCompanionResidence(history?extra.companionResidence:null,OWNER).status,'valid');
   assert.equal(residence.evaluateCompanionResidenceCampaign(extra.companionResidence,extra).allowed,true);

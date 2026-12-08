@@ -31,7 +31,7 @@ const record=(v:unknown):v is Record<string,unknown>=>
   (Object.getPrototypeOf(v)===Object.prototype||Object.getPrototypeOf(v)===null);
 const exact=(v:Record<string,unknown>,keys:readonly string[])=>Object.keys(v).length===keys.length&&
   keys.every(key=>Object.hasOwn(v,key));
-const int=(v:unknown,lo:number,hi:number)=>typeof v==='number'&&Number.isSafeInteger(v)&&v>=lo&&v<=hi;
+const int=(v:unknown,lo:number,hi:number):v is number=>typeof v==='number'&&Number.isSafeInteger(v)&&v>=lo&&v<=hi;
 const range=(v:unknown,lo:number,hi:number)=>typeof v==='number'&&Number.isFinite(v)&&v>=lo&&v<=hi;
 export function paidChassisModelV21(id:string):MobilityDefinition|null {
   const d=mobilityDefinition(id);

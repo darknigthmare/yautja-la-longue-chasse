@@ -63,7 +63,7 @@ function trial(){
   const actor=state.companions[0],partner=state.companions[1];
   Object.assign(actor,{x:500,y:area.floorY-actor.height,attackCooldown:0,order:"hold"});
   Object.assign(partner,{x:1900,order:"hold"});
-  const player={x:570,y:area.floorY-112,width:64,height:112,facing:1};
+  const player={x:350,y:area.floorY-112,width:64,height:112,facing:1};
   const enemy={id:"attacking",x:actor.x+130,y:area.floorY-112,width:64,height:112,
     active:true,alive:true,boss:false,
     pendingAttackId:"live-telegraph",pendingAttackTargetId:"hunter"};
@@ -161,4 +161,87 @@ test("V27.1 real squad cannot strike through a partner's standing body, but can 
   const accepted=t.step();
   assert.equal(accepted.length,1,"once the partner is physically out of the corridor the hit is allowed");
   assert.equal(accepted[0].enemyId,t.enemy.id);
+});
+
+test("V27.2 the player's physical body blocks a strike until the lane is clear",()=>{
+  for(const order of ["follow","guard"]){
+    const t=trial();
+    t.actor.order=order;
+    t.input.player.x=570;
+    assert.equal(t.step().length,0,"the player is part of the squad's protected swing corridor");
+    assert.equal(t.actor.attackCooldown,0,"a refused strike consumes no attack cooldown");
+    assert.equal(t.actor.attackFlash,0,"a refused strike produces no impact animation");
+    t.input.player.x=350;
+    const hits=t.step();
+    assert.equal(hits.length,1,"moving the player behind the attacker frees the same target");
+    assert.equal(hits[0].enemyId,t.enemy.id);
+    assert.equal(hits[0].damage,triad.EXPEDITION_MEMBER_ATTACK.karhek.damage);
+  }
+});
+
+function screenedThreat(order="hold"){
+  const t=trial();
+  t.actor.order=order;
+  t.input.player.x=250;
+  Object.assign(t.partner,{x:550,y:t.actor.y,status:"downed",health:0});
+  t.enemy.x=595;
+  const clearEnemy={...t.enemy,id:"clear-left",x:400,pendingAttackId:"second-live-telegraph"};
+  t.input.enemies.push(clearEnemy);
+  t.input.enemyBrains[clearEnemy.id]={mode:"engage",lostContactSeconds:0};
+  return {...t,clearEnemy};
+}
+
+test("V27.2 a screened nearest enemy does not suppress a clear eligible threat",()=>{
+  for(const order of ["hold","follow","guard","regroup","extract"]){
+    const t=screenedThreat(order);
+    const hits=t.step();
+    assert.equal(hits.length,1,order+": a second eligible threat remains defendable");
+    assert.equal(hits[0].enemyId,t.clearEnemy.id,order+": the screened target is never struck");
+    assert.equal(t.actor.facing,-1,"the fighter faces the actual impact target");
+    assert.equal(t.actor.x,500,"choosing an impact target does not teleport the fighter");
+    assert.equal(t.partner.health,0,"the downed blocker takes no friendly damage");
+  }
+});
+
+test("V27.2 alternate strikes retain target eligibility and defensive-order restrictions",()=>{
+  const cases=[
+    ["boss",t=>{t.clearEnemy.boss=true;}],
+    ["dead",t=>{t.clearEnemy.alive=false;}],
+    ["inactive",t=>{t.clearEnemy.active=false;}],
+    ["fleeing",t=>{t.input.enemyBrains[t.clearEnemy.id].mode="flee";}],
+    ["lost contact",t=>{t.input.enemyBrains[t.clearEnemy.id].lostContactSeconds=1;}],
+    ["unengaged",t=>{
+      t.clearEnemy.pendingAttackId=null;
+      t.input.enemyBrains[t.clearEnemy.id].mode="idle";
+    }],
+  ];
+  for(const [label,mutate] of cases){
+    const t=screenedThreat();
+    mutate(t);
+    assert.equal(t.step().length,0,label+": a screened threat cannot authorize an otherwise forbidden target");
+  }
+  for(const order of ["regroup","extract"]){
+    const t=screenedThreat(order);
+    t.clearEnemy.pendingAttackId=null;
+    assert.equal(t.step().length,0,order+": only a currently telegraphed squad attack permits defence");
+  }
+});
+
+test("V27.2 a screened pursuit target still produces physical approach outside strike range",()=>{
+  const t=trial();
+  t.actor.order="follow";
+  t.enemy.x=720;
+  Object.assign(t.partner,{x:600,y:t.actor.y,status:"downed",health:0});
+  t.input.delta=1/60;
+  assert.equal(t.step().length,0,"no impact crosses the partner or exceeds the weapon reach");
+  assert.ok(t.actor.x>500&&t.actor.x<505,"the existing follow motion keeps approaching its target");
+  assert.equal(t.actor.attackCooldown,0,"a movement intention is not a spent attack");
+});
+
+test("V27.2 friend geometry is symmetric and never ignores a body overlapping the swing origin",()=>{
+  const body={x:48,y:-32,width:48,height:64,status:"active"};
+  assert.equal(kit.companionMeleeCorridorClearV271({x:130,y:0},{x:0,y:0},[body]),false);
+  assert.equal(kit.companionMeleeCorridorClearV271({x:65,y:0},{x:180,y:0},[body]),false,
+    "overlapping actors must physically clear one another before a strike");
+  assert.equal(kit.companionMeleeCorridorClearV271({x:130,y:0},{x:0,y:0},[{...body,y:110}]),true);
 });

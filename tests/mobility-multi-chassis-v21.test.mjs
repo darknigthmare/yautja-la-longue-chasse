@@ -26,7 +26,7 @@ function fixture(){
    mobilityV1:state};
 }
 const command=(s,order)=>ledger.actMobility(s,{
- ...order,ownerCreatedAt:s.createdAt,expectedRevision:s.mobilityV1.revision,
+ ownerCreatedAt:s.createdAt,expectedRevision:s.mobilityV1.revision,...order,
 });
 const advance=(s,result)=>({...s,profile:{...s.profile,clanMarks:result.clanMarks},mobilityV1:result.state});
 const buy=s=>command(s,{type:'buy-chassis-v21',modelId:BIKE,expectedCost:PRICE});

@@ -180,7 +180,7 @@ export default memo(function CompanionResidencePanel({ controlled, site, suspend
                 missions {person.requiredMissionIds.join(' + ')} ;
                 nouvelle chasse {person.missionId}, score {person.minimumScore} et {person.minimumScans} scans,
                 trois épreuves de consentement et alcôve à {COMPANION_RESIDENCE_DEFINITIONS.find(x=>x.id===person.id)?.installationCost} marques.
-                Les marques financent l'alcôve, jamais la personne.</p>
+                Les marques financent l’alcôve, jamais la personne.</p>
               <p>{contact?"Contact : "+contact.stage:issue?"Verrouillé : "+issue:
                 "Rencontre possible aux archives : pacte temporaire jusqu'au rite historique."}</p>
             </div>;
@@ -337,18 +337,15 @@ function ResidentCard({ definition, member, state, controlled, site, stationId, 
     <dl className={styles.facts}><div><dt>Affectation</dt><dd>{assignment}</dd></div><div><dt>Quartier</dt><dd>{member?.installation ? definition.moduleLabel : 'Aucune installation personnelle'}</dd></div></dl>
     {fieldIdentityV27 && approachKitV27 && holdKitV27 && <section
       className={styles.preparation} data-companion-kit-v27={fieldIdentityV27.id}>
-      <strong>Équipement de mêlée réellement déclaré</strong>
-      <p>Statistiques de terrain propres à ce Yautja :
-        {' '}{EXPEDITION_MEMBER_HEALTH[fieldIdentityV27.id]} PV ;
-        {' '}{EXPEDITION_MEMBER_ATTACK[fieldIdentityV27.id].damage} dégâts de base ;
-        {' '}{EXPEDITION_MEMBER_ATTACK[fieldIdentityV27.id].cooldown} s entre frappes avant maîtrise.</p>
+      <strong>Équipement de mêlée</strong>
+      <p>{EXPEDITION_MEMBER_HEALTH[fieldIdentityV27.id]} PV ·
+        {' '}{EXPEDITION_MEMBER_ATTACK[fieldIdentityV27.id].damage} dégâts de base ·
+        {' '}{EXPEDITION_MEMBER_ATTACK[fieldIdentityV27.id].cooldown} s entre les frappes, avant les bonus de maîtrise.</p>
       <p>Suivre / Couvrir : {companionCloseCombatLabelV27(approachKitV27)}
-        {' '}({approachKitV27.reach} unités de portée physique).
-        {' '}Tenir / Regrouper : {companionCloseCombatLabelV27(holdKitV27)}
-        {' '}({holdKitV27.reach} unités).</p>
-      <p>Choix déterminé uniquement par les deux armes du personnage.
-        Armes signatures, masques, projectiles et techniques des films non transférés ;
-        aucun nouveau sprite 1:1, achat, XP ou rang accordé par ce panneau.</p>
+        {' '}(portée {approachKitV27.reach}).
+        {' '}Tenir / Regrouper / Extraire : {companionCloseCombatLabelV27(holdKitV27)}
+        {' '}(portée {holdKitV27.reach}).</p>
+      <p>Le compagnon adapte sa garde à tes ordres avec les armes de son équipement.</p>
     </section>}
     {mastery && <section className={styles.preparation} data-companion-mastery-v22={definition.id}>
       <strong>Maîtrise personnelle · niveau {mastery.level} / {MASTERY_V22_LEVEL_CAP}</strong>
@@ -383,7 +380,7 @@ function ResidentCard({ definition, member, state, controlled, site, stationId, 
     {farewell && <section data-historical-farewell={farewell.id} className={styles.preparation}>
       <strong>Adieux historiques : {farewell.title}</strong>
       <p>Trois conversations originales du fan-game, aux archives avant la date du film.
-        Elles n'inventent ni survie alternative, ni objet, ni nouvelle animation certifiée 1:1.</p>
+        Elles n’inventent ni survie alternative, ni objet, ni nouvelle animation certifiée 1:1.</p>
       <p data-historical-farewell-progress={farewell.id}>
         {farewellRecord?.choiceIds.length??0} / {farewell.steps.length} entretiens enregistrés.
         {farewellRecord?.choiceIds.length===farewell.steps.length
@@ -429,7 +426,7 @@ function ResidentCard({ definition, member, state, controlled, site, stationId, 
       <p><em>Dialogue original à produire : « {legacy.voiceLine} »</em></p>
       <p>Source historique déjà rencontrée par le joueur :
         {legacy.playerMetSource?" oui, dossier réel conservé.":" non, uniquement sources externes et mémoire collective."}
-        {" "}Entretiens d'adieux consignés : {legacy.farewellChoicesRecorded} / {legacy.farewellChoicesTotal}.
+        {" "}Entretiens d’adieux consignés : {legacy.farewellChoicesRecorded} / {legacy.farewellChoicesTotal}.
         {" "}Chapitres de loyauté historiques conservés : {legacy.originalLoyaltyChapters} / 6.
       </p>
       <p data-heir-loyalty-progress={legacy.successorId}>
@@ -440,7 +437,7 @@ function ResidentCard({ definition, member, state, controlled, site, stationId, 
       </p>
       {legacy.nextHeirHunt && <p>Prochaine chasse personnelle propre au nouveau Yautja :
         {" "}{legacy.nextHeirHunt}. Son accord et son déploiement restent soumis à leurs propres conditions.</p>}
-      <p>Les armes, le biomask et l'expérience du chasseur historique ne sont pas hérités automatiquement.
+      <p>Les armes, le biomask et l’expérience du chasseur historique ne sont pas hérités automatiquement.
         Ce nouveau personnage conserve son identité et sa loyauté personnelles.</p>
     </section>}
     {rare && <>

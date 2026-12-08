@@ -219,7 +219,8 @@ test("V26 latest gameplay strike combines V22 field + V26 loyalty without stacki
   Object.assign(cadet,{x:300,y:open.floorY-cadet.height,order:"hold",attackCooldown:0});
   const first=insertion.companions.find(x=>x.id==="karhek");
   first.x=1500;first.order="hold";
-  const player={x:390,y:open.floorY-112,width:64,height:112,facing:1,grounded:true};
+  // The threatened leader stands behind the cadet, outside the actual swing lane.
+  const player={x:180,y:open.floorY-112,width:64,height:112,facing:1,grounded:true};
   const enemy={id:"attacker",x:370,y:open.floorY-112,width:64,height:112,
     active:true,alive:true,boss:false,pendingAttackId:"telegraph",pendingAttackTargetId:"hunter"};
   const base={delta:0,elapsed:1,world:open,player,enemies:[enemy],extracting:false};

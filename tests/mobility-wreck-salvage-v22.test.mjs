@@ -22,8 +22,8 @@ function startSave(armor=0){
    mobilityV1:s};
 }
 function command(save, order){
- return ledger.actMobility(save,{...order,ownerCreatedAt:save.createdAt,
-  expectedRevision:save.mobilityV1.revision});
+ return ledger.actMobility(save,{ownerCreatedAt:save.createdAt,
+  expectedRevision:save.mobilityV1.revision,...order});
 }
 function updated(save,result){
  return {...save,mobilityV1:result.state,profile:{...save.profile,clanMarks:result.clanMarks}};
@@ -181,7 +181,7 @@ test('one recovered module can target a V21 additional owned chassis without cha
  assert.equal(refit.state.wreckSalvageV22.installation.chassisIdV21,id);
  assert.equal(ledger.inspectMobilityLedger(refit.state,OWNER).status,'valid');
 });
-test('fraud, full armor, insufficient marks, wrong owner, stale revision and bad station are rejected',()=>{
+test('fraud, full armor, insufficient marks, wrong owner, stale revision and unowned chassis are rejected',()=>{
  const save=startSave(3);
  const completed=completedRoute(save);
  const found=command(completed,{type:'return',runId:completed.mobilityV1.active.id});
@@ -199,7 +199,7 @@ test('fraud, full armor, insufficient marks, wrong owner, stale revision and bad
   {type:'install-wreck-armor-v22',modelId:BIKE,runId:1,expectedCost:COST,ownerCreatedAt:'foreign'},
   {type:'install-wreck-armor-v22',modelId:BIKE,runId:1,expectedCost:COST,expectedRevision:0},
   {type:'install-wreck-armor-v22',modelId:BIKE,runId:1,expectedCost:COST,chassisIdV21:'chassis-v21-9999'},
- ])assert.equal(command(ready,cmd).accepted,false);
+ ])assert.equal(command(ready,cmd).accepted,false,JSON.stringify(cmd));
  assert.equal(command({...ready,profile:{...ready.profile,clanMarks:COST-1}},
    {type:'install-wreck-armor-v22',modelId:BIKE,runId:1,expectedCost:COST}).accepted,false);
  const debt=structuredClone(ready);debt.mobilityV1.recoveryDebt=20;

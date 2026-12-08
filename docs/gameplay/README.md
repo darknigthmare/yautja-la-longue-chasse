@@ -1,12 +1,13 @@
 # Production gameplay — Recrutements, fidélité, équipements et propriétés
 
-## V27 — Mêlée des compagnons : combistick et wristblades réellement équipés
+## V27.2 — Mêlée des compagnons : armes équipées, joueur protégé et cible accessible
 
 - **[Bible des armes portées V27](equipement-combat-armes-compagnons-v27.md)** : portée/stance et slots d'armes existantes, distinction des créations originales, des personnages de films et des héritiers, production d'animations et pièces 1:1 toujours ouverte.
 - **[Source Loadout et portée](../../app/game/systems/companionCloseCombatV27.ts)** : combistick physique 146 unités, wristblades 108, défense rapprochée d'appoint 108 si le kit ne déclare aucune des deux. Choix dynamique Suivre/Couvrir contre Tenir/Regrouper/Extraction ; **aucun nouveau canon, disc, masque ou arme signature créé**.
-- **[Vrai combat d'escorte V27.1](../../app/game/systems/huntInsertion.ts)** et **[HuntCanvas](../../app/game/HuntCanvas.tsx)** : ligne de vue, couverts, ennemi engagé et physique inchangés ; le corps animé choisit son **vrai emplacement d'arme**. Un coup est **bloqué par le corps d'un camarade placé physiquement sur la trajectoire** (même à terre), sans inventer des dégâts amis. Aucun bonus de dégâts ajouté au plafond V26.1.
+- **[Combat d'escorte V27.2](../../app/game/systems/huntInsertion.ts)** et **[HuntCanvas](../../app/game/HuntCanvas.tsx)** : le joueur et les compagnons bloquent une frappe traversant leur corps. Le compagnon peut frapper une autre cible engagée dont le couloir est libre, en conservant sa poursuite physique et le plafond V26.1. Une frappe refusée ne consomme aucun cooldown et n'émet aucun bruit d'impact.
 - **[Fiche d'allié dans les quartiers](../../app/game/CompanionResidencePanel.tsx)** : PV, frappe, cadence et source des deux postures, sans mutation de l'inventaire ni faux accès aux équipements historiques.
-- **[Tests du kit et de la portée réelle](../../tests/companion-close-combat-v27.test.mjs)** et [**CI V27**](../../.github/workflows/yautja-companion-melee-kit-v27.yml) : roster complet, deux slots, frappe à 130 unités, mur/LOS, ennemi en fuite, boss et refus de prétention d'art certifié. **Tests CI/browser à confirmer sur SHA définitif, branche non fusionnée.**
+- **[Tests de combat](../../tests/companion-close-combat-v27.test.mjs)**, **[projection et quartiers](../../tests/companion-close-combat-view-v27.test.mjs)** et [**CI V27**](../../.github/workflows/yautja-companion-melee-kit-v27.yml) : 35 profils, 350 combinaisons de projection, portée, couverts, corps alliés, cible alternative et progression vérifiée. Les résultats d'exécution et les limites sont consignés dans la bible V27.
+- **[Recette navigateur](../../scripts/qa-companion-melee-browser-v27.mjs)** : composant de chasse réel, commandes pointeur/clavier et rencontres préparées. Compilation effectuée ; **exécution navigateur bloquée par l'absence de Chromium**, sans validation visuelle revendiquée. Branche non fusionnée.
 
 
 ## V26 — Loyauté personnelle réellement branchée à la maîtrise terrain sans bonus cumulatif

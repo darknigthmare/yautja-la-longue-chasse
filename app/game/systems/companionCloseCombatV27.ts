@@ -69,9 +69,9 @@ export function companionCloseCombatKitV27(
 }
 
 export function companionCloseCombatLabelV27(kit:HuntCloseCombatKitV27):string {
-  return kit.weaponId==="combistick" ? "Combistick de l'équipement"
-    : kit.weaponId==="wristblades" ? "Wristblades de l'équipement"
-    : "Défense rapprochée (arme signature non certifiée)";
+  return kit.weaponId==="combistick" ? "Combistick"
+    : kit.weaponId==="wristblades" ? "Lames de poignet"
+    : "Défense rapprochée";
 }
 
 /**
@@ -88,7 +88,7 @@ export const companionStrikeInReachV27 = (
 
 /**
  * V27.1: no spear/lame can travel THROUGH the living (or physically downed)
- * second member to strike a target. This checks only collision geometry,
+ * squad member or player to strike a target. This checks only collision geometry,
  * without giving allies invulnerability or fabricating actual friendly damage.
  */
 export interface CompanionMeleeFriendV271 {

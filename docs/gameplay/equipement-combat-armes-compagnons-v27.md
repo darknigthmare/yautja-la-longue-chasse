@@ -2,7 +2,7 @@
 
 **Projet :** Yautja — La Longue Chasse. **Date :** 8 décembre 2026.  
 **Branche :** V27 empilée sur PR #284, qui dépend de la triade tactique V25.1 et de la maîtrise terrain du propriétaire #269.  
-**Statut :** code de portée/équipement, rendu existant, fiche quartier et tests ajoutés. Pas d'images inédites, de certification 1:1, de nouveaux objets, de fusion ou déploiement.
+**Statut :** V27.2 : couloir protégeant également le joueur, sélection d'une frappe réalisable, contrôles exécutés et réparations des blocages hérités. Le détail des preuves et de leurs limites figure à la fin de ce document. Branche de travail ouverte, sans nouvelle production artistique ni fusion.
 
 ## 1. Le manque corrigé
 
@@ -91,3 +91,85 @@ Le contrôle utilise un test de segment contre le rectangle du corps, avec **5 u
 **Implémentation :** companionMeleeCorridorClearV271 dans app/game/systems/companionCloseCombatV27.ts, appliqué par stepHuntCompanions après la portée et avant la ligne de vue. Les tests incluent un deuxième Yautja placé physiquement entre la lance et sa cible, puis écarté ; aucune hitbox, propriété, statut de mission ou sauvegarde n'est ajoutée.
 
 **À réaliser visuellement :** animation d'évitement de lance entre alliés, échange d'axes de couverture, transition épaule-poignet, effets sonores gestuels et rigging 1:1 de hampe/pointes avant de certifier la chorégraphie. Aucun de ces sprites nouveaux n'est revendiqué dans V27.1.
+
+## V27.2 — Protection du joueur et choix d'une cible accessible
+
+### Deux défauts reproduits avec le moteur du jeu
+
+1. Ka’rhek à `x=500`, le joueur à `x=570` et un ennemi à `x=630`, au même niveau : le contrôle V27.1 ne prenait en compte que l'autre compagnon. La lance pouvait donc atteindre l'ennemi à travers le joueur.
+2. Un ennemi proche masqué par un compagnon pouvait monopoliser la sélection. Le moteur refusait le coup, mais ne considérait pas un autre ennemi engagé et dégagé à portée. Le même second ennemi était frappé dès que le premier était retiré de la scène.
+
+Le rectangle réel du joueur rejoint désormais les corps protégés par le contrôle du couloir. Un chevauchement avec l'origine du coup reste bloquant. Il n'existe pas d'exemption permettant de frapper à travers un joueur superposé au compagnon.
+
+La décision de poursuite et la décision de frappe sont désormais distinctes dans `stepHuntCompanions` :
+
+- le déplacement conserve la cible admissible la plus proche et les règles physiques existantes ;
+- après le déplacement, le moteur cherche une cible admissible dont la portée, le couloir et la ligne de vue autorisent effectivement le coup ;
+- les restrictions liées aux ordres, à l'engagement, à la perte de contact et aux boss restent appliquées à toutes les cibles candidates ;
+- un refus de frappe ne consomme aucun cooldown, ne produit aucun flash d'impact et n'émet aucun bruit de mêlée dans `HuntCanvas` ;
+- le dégagement réel du joueur ou du compagnon permet la prochaine frappe normale.
+
+Si le joueur reste dans le passage vers l'unique ennemi, le compagnon attend une trajectoire libre. Cette tranche ne lui ajoute pas de chemin de contournement. L'acquisition en ordre **Tenir** reste limitée à 100 unités comme auparavant, même si la portée géométrique des lames est de 108.
+
+### Lisibilité et projection vers le rig
+
+Le HUD affiche l'arme et sa portée avec les libellés **Combistick**, **Lames de poignet** et **Défense rapprochée**. La fiche de quartier présente les statistiques de base et les deux groupes de postures, y compris **Extraire**. Les avertissements de fabrication des sprites restent dans cette documentation.
+
+Le roster actuel comporte **35 profils**. `tests/companion-close-combat-view-v27.test.mjs` exécute la projection réelle `companionPlayerState` sur **350 combinaisons** : 35 profils × 5 ordres × 2 orientations. Il vérifie le slot équipé, l'extension des lames, les coordonnées et PV propres au compagnon, ainsi que l'absence de mutation de l'état du joueur. Deux cartes de quartier sont également rendues en SSR et comparées à leurs données individuelles. Cela vérifie les données transmises au rig et le HTML ; cela ne qualifie pas les pixels des armes.
+
+### Réparations nécessaires à la validation
+
+La première exécution locale sur le commit `47319a07c6e1d5231c44396a64494c29b29799d4` échouait avant les tests : `companionMasteryRecordForV22` mélangeait une déclaration de fonction et une flèche. Le contrôle TypeScript révélait aussi deux expressions JSX incomplètes dans le garage et la piste de récupération. Ces trois erreurs de syntaxe sont corrigées.
+
+Le typage utilise maintenant la définition reconnue du résident pour vérifier son recrutement et le prédicat numérique réel pour les révisions d'achat de châssis. Les contrôles de possession, de coût et de révision conservent leurs exigences. Les erreurs JSX d'apostrophes signalées par ESLint et la dépendance manquante de l'instantané de serment dans l'effet de chasse sont également corrigées.
+
+Les scénarios de test hérités ont été réconciliés avec les contrats de production : journal vide pour zéro voyage, roster éventuellement absent avant affectation, apparence comparée à sa valeur initiale, consentement final choisi dans le chapitre réellement défini, récompense de maîtrise comparée à la récompense normale de mission. Une reprise refusée conserve l'état courant en pause et rejette l'archive, conformément au moteur existant.
+
+Les helpers de test des châssis et de la récupération n'écrasent plus les faux propriétaire et numéro de révision transmis par les tests de fraude. Les scénarios positifs de soutien placent le joueur hors du couloir ; des cas négatifs dédiés vérifient son effet bloquant.
+
+### CI et recette navigateur
+
+Les workflows V26 et V27 isolent maintenant leur groupe de concurrence par workflow et PR/référence, et annulent les exécutions devenues obsolètes dans ce groupe. Les filtres de chemins couvrent les tests exécutés et les dépendances directes modifiées. Le contrôle TypeScript complet reste obligatoire et dispose d'une limite de heap de 4 Gio, valeur avec laquelle le contrôle global a effectivement terminé dans l'environnement de travail. La limite locale par défaut échouait par manque de mémoire ; un essai à 6 Gio a été arrêté avec le code 137.
+
+Une recette ciblée est disponible :
+
+```bash
+CHROMIUM_EXECUTABLE_PATH=/chemin/vers/chromium \
+  node scripts/qa-companion-melee-browser-v27.mjs
+```
+
+Elle monte le composant `HuntCanvas` et prévoit des clics réels sur les ordres, le contrôle du cooldown, la protection des corps, la cible alternative et l'activation au clavier en largeur 390 px. Les rencontres sont préparées par une fixture et les ressources visuelles utilisent leurs replis habituels ; il ne s'agit pas d'une campagne complète.
+
+**Cette recette n'a exécuté aucun scénario dans l'environnement de travail du 8 décembre.** Le lanceur `/usr/bin/chromium` existe, mais son binaire cible est absent. Le téléchargement standard Playwright a été refusé avec HTTP 403. La compilation de la fixture ne remplace pas l'exécution navigateur ; aucune capture ni validation artistique n'en découle.
+
+### Résultats effectivement obtenus le 8 décembre 2026
+
+Environnement local : Node **24.22.3**, TypeScript **5.9.3**, dépendances du `package-lock.json` installées par `npm ci --ignore-scripts --no-audit --no-fund`. Les workflows utilisent toujours Node 22 ; leur résultat doit être vérifié séparément sur le commit publié.
+
+| Contrôle | Résultat et portée |
+| --- | --- |
+| Neuf suites ciblées ci-dessous | **150 tests réussis, 0 échec, 0 ignoré**, 42,83 s. Ensemble de simulations natives, validations de reçus/sauvegardes, contrôles SSR et assertions de raccordement source. |
+| Projection du rig et cartes de quartier | **3 tests**, dont 350 combinaisons de profil/ordre/orientation. Vérification des données et du HTML, pas des pixels. |
+| `node node_modules/next/dist/bin/next typegen` | Réussi. |
+| `node --max-old-space-size=4096 node_modules/typescript/bin/tsc --noEmit` | **Réussi sur le `tsconfig.json` complet**, après les corrections de syntaxe et de typage. Aucun mode strict désactivé ni dépendance remplacée. |
+| ESLint `--max-warnings=0` | Réussi sur les neuf modules de production modifiés, les huit fichiers de tests modifiés/créés et les deux fichiers de recette navigateur. |
+| YAML et `git diff --check` | Réussis. |
+| Compilation esbuild de la recette navigateur | Réussie ; le lancement du navigateur est ensuite bloqué avant le premier scénario. |
+| GitHub Actions et publication | À constater sur le SHA distant ; les résultats locaux ne sont pas un statut CI ni un déploiement. |
+
+Commande de la dernière exécution groupée :
+
+```bash
+node --experimental-strip-types --test --test-concurrency=1 \
+  tests/companion-close-combat-v27.test.mjs \
+  tests/companion-close-combat-view-v27.test.mjs \
+  tests/companion-loyalty-mastery-bridge-v26.test.mjs \
+  tests/companion-residence.test.mjs \
+  tests/hunt-insertion.test.mjs \
+  tests/mobility-wreck-salvage-v22.test.mjs \
+  tests/mobility-multi-chassis-v21.test.mjs \
+  tests/temporal-departure-warning-v1.test.mjs \
+  tests/historical-legacy-connections-v19.test.mjs
+```
+
+Les mêmes neuf suites sont inscrites dans le workflow V27. La fidélité artistique, les animations modulaires nouvelles, une campagne complète dans le navigateur et la réconciliation des branches avant fusion restent des travaux distincts.

@@ -144,8 +144,8 @@ export default function MobilityGarage({save,suspended=false,onCommand,onMountCo
          return !!order({type:'paint',modelId:model.id,paint,expectedCost:VEHICLE_LIVERY_COST_V20,...chassisArg})?.accepted;
        }}/>}
      {owned&&model.kind==='machine'&&<section className={styles.notice} data-mobility-build-planner>
-       <h4>Plans de préparation de l'engin</h4>
-       <p>Un plan indique les prochains modules à installer. L'atelier conserve le coût, le rang, le permis et les validations du registre d'origine. Une commande installe un seul module.</p>
+       <h4>Plans de préparation de l’engin</h4>
+       <p>Un plan indique les prochains modules à installer. L’atelier conserve le coût, le rang, le permis et les validations du registre d’origine. Une commande installe un seul module.</p>
        <label>Doctrine du véhicule
          <select value={buildPlan} disabled={!allowed} onChange={event=>setBuildPlan(event.target.value)} data-mobility-build-select>
            {MOBILITY_BUILD_PLANS_V1.map(plan=><option key={plan.id} value={plan.id}>{plan.label}</option>)}
@@ -175,11 +175,11 @@ export default function MobilityGarage({save,suspended=false,onCommand,onMountCo
            {ledger.wreckSalvageV22.installation?' Assemblage déjà reforgé sur '+
              (ledger.wreckSalvageV22.installation.chassisIdV21??'le châssis historique')+'.':
              ' Choisis une machine et fais installer son blindage au comptoir.'}</p>:
-           <p>Préparation au ravin : coque 65 % minimum et énergie 70 % minimum.</p>
+           <><p>Préparation au ravin : coque 65 % minimum et énergie 70 % minimum.</p>
            <button type="button" disabled={!canDrive||baseChassis.condition<65||baseChassis.energy<70}
              onClick={()=>order({type:'start',modelId:model.id,loaned:false,route:WRECK_SALVAGE_V22.route})}>
              Partir récupérer l’assemblage au ravin
-           </button>}
+           </button></>}
        </section>}
      {owned&&model.kind==='machine'&&ledger.wreckSalvageV22&&!ledger.wreckSalvageV22.installation&&
        <section className={styles.notice} data-wreck-armor-refit-v22={recoveredWreckOffer.eligible?'ready':'blocked'}>
@@ -198,7 +198,7 @@ export default function MobilityGarage({save,suspended=false,onCommand,onMountCo
      {!selectedChassisIdV21&&model.id===FORGE_DELIVERY_MODEL&&ledger.forgeDelivery&&<section className={styles.notice}
        data-mobility-forge-cooling-reward={ledger.forgeCoolingRewardV1?'claimed':forgeGift.eligible?'available':'blocked'}>
        <h4>Pièce de récupération · échangeur thermique</h4>
-       <p>Après la livraison réellement achevée, l'atelier propose un module de refroidissement
+       <p>Après la livraison réellement achevée, l’atelier propose un module de refroidissement
          restauré à installer sur la même moto. Une pièce par contrat, aucun nouveau véhicule ni rang accordé.</p>
        <p>{forgeGift.reason}</p>
        {ledger.forgeCoolingRewardV1?<p>Reçu unique enregistré · refroidissement
