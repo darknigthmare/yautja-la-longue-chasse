@@ -1,7 +1,7 @@
 import {createIslesPresentationStoreV269, parseIslesAppearancePacketV269, parseIslesPresentationPacketV269,
   islesPresentationSessionValidV269, islesRecordV269, ISLES_PRESENTATION_LIMITS_V269,
   type IslesAppearancePacketV269, type IslesPresentationPacketV269} from "./islesHunterPresentationV269";
-import {createIslesVocalStoreV270, parseIslesVocalPacketV270, type IslesVocalPacketV270} from "./islesVocalProtocolV270";
+import {createIslesVocalStoreV270, parseIslesVocalPacketV270, ISLES_VOCAL_LIMITS_V270, type IslesVocalPacketV270} from "./islesVocalProtocolV270";
 /** The Isles V1 · minimal network room for the test island (production step 2: 2 then 6 players).
  * Server-side and transport-free: the WebSocket service (scripts/serve-isles-room-v1.mjs) feeds it
  * messages and broadcasts its snapshots. Movement is predicted by each client and checked here
@@ -41,6 +41,13 @@ export type IslesServerMessageV1 =
   | {t: "vocal"; id: string; packet: IslesVocalPacketV270};
 
 interface Seat extends IslesNetPlayerV1 { lastInputAt: number; lastSeq: number; lastStrikeAt: number; spawnIndex: number }
+
+/** Local delivery metadata only; the enclosed message keeps the existing wire format. */
+export interface IslesRoomDeliveryV271 {
+  message: Extract<IslesServerMessageV1, {t: "presentation" | "vocal"}>;
+  /** A delayed live start is heard only by seats present when that event arrived. */
+  audience?: readonly string[];
+}
 
 export interface IslesRoomOptionsV1 {
   map: IslesMapV1;
@@ -90,6 +97,9 @@ export function createIslesRoomV1(options: IslesRoomOptionsV1) {
   const vocals = createIslesVocalStoreV270(cosmetics.clock);
   const appearances = new Map<string, IslesAppearancePacketV269>(), presentations = new Map<string, IslesPresentationPacketV269>();
   const presentationAt = new Map<string, number>(), appearanceAt = new Map<string, number>();
+  const publishedPresentations = new Map<string, Pick<IslesPresentationPacketV269, "session" | "revision" | "seq" | "t">>();
+  const pendingPresentations = new Set<string>();
+  const pendingVocals = new Map<string, {packet: Extract<IslesVocalPacketV270, {action: "start"}>; audience: string[]; requiredSequence: number; admittedAt: number}>();
   const syncCosmetics = () => { const members = [...seats.values()]; cosmetics.sync(members); vocals.sync(members); };
   const spawns = (map.markers.netSpawns ?? map.markers.spawn).map(([x, z]) => tileCenterV1(map, x, z));
   const preyHome = options.preyStart ?? markerV1(map, "prey");
@@ -111,6 +121,41 @@ export function createIslesRoomV1(options: IslesRoomOptionsV1) {
     ...(seat.presentationSession ? {presentationSession: seat.presentationSession} : {})});
   const publicPrey = (): IslesNetPreyV1 => ({id: prey.id, x: prey.x, z: prey.z, facing: prey.facing, health: prey.health, alive: prey.alive, killedBy: prey.killedBy});
 
+  const publishPresentation = (id: string, packet: IslesPresentationPacketV269, now: number): Extract<IslesServerMessageV1, {t: "presentation"}> => {
+    presentationAt.set(id, now); publishedPresentations.set(id, {session: packet.session, revision: packet.revision, seq: packet.seq, t: packet.t});
+    pendingPresentations.delete(id); return {t: "presentation", id, packet};
+  };
+  const publishedPoseFresh = (id: string, requiredSequence: number, nowMs: number): boolean => {
+    const sent = publishedPresentations.get(id), clock = cosmetics.clock(id);
+    if (!sent || !clock || sent.session !== clock.session || sent.revision !== clock.revision || sent.seq < requiredSequence) return false;
+    const at = sent.t * 1000 + clock.offsetMs;
+    return nowMs >= at && nowMs - at <= ISLES_PRESENTATION_LIMITS_V269.freshMs;
+  };
+  /** One latest pose and at most one start per seat; no timer or event history is allocated. */
+  const flushPresentations = (now: number): IslesRoomDeliveryV271[] => {
+    if (!Number.isFinite(now) || now < 0) return [];
+    const out: IslesRoomDeliveryV271[] = [], nowMs = now * 1000;
+    for (const id of pendingPresentations) {
+      const packet = presentations.get(id);
+      if (!seats.has(id) || !packet) { pendingPresentations.delete(id); continue; }
+      if (now - (presentationAt.get(id) ?? -Infinity) >= .04) out.push({message: publishPresentation(id, packet, now)});
+    }
+    // Poses precede voices in this same delivery batch, including a tick caused by a join.
+    for (const [id, pending] of pendingVocals) {
+      const packet = pending.packet, clock = cosmetics.clock(id), view = vocals.view(id, nowMs);
+      const age = clock ? nowMs - (packet.t * 1000 + clock.offsetMs) : Infinity;
+      if (!seats.has(id) || now < pending.admittedAt || !clock || clock.session !== packet.session || clock.revision !== packet.revision ||
+          view?.voice?.seq !== packet.seq || age < -ISLES_VOCAL_LIMITS_V270.futureToleranceMs || age > ISLES_VOCAL_LIMITS_V270.startAgeMs || age >= packet.duration * 1000) {
+        pendingVocals.delete(id); continue;
+      }
+      if (!publishedPoseFresh(id, pending.requiredSequence, nowMs)) continue;
+      pendingVocals.delete(id);
+      const audience = pending.audience.filter(member => seats.has(member));
+      if (audience.length) out.push({message: {t: "vocal", id, packet}, audience});
+    }
+    return out;
+  };
+
   return {
     /** Seats a player, or refuses when the session already holds maxPlayers (8). */
     join(name: string, now: number, presentationSession?: string): {id: string; reply: IslesServerMessageV1} | {id: null; reply: IslesServerMessageV1} {
@@ -128,7 +173,8 @@ export function createIslesRoomV1(options: IslesRoomOptionsV1) {
     },
     leave(id: string): IslesServerMessageV1 | null {
       if (!seats.delete(id)) return null;
-      appearances.delete(id); presentations.delete(id); presentationAt.delete(id); appearanceAt.delete(id); syncCosmetics();
+      appearances.delete(id); presentations.delete(id); presentationAt.delete(id); appearanceAt.delete(id);
+      publishedPresentations.delete(id); pendingPresentations.delete(id); pendingVocals.delete(id); syncCosmetics();
       return {t: "left", id};
     },
     /** Cosmetic envelopes are attached to the socket's seat, never to a peer-supplied actor ID. */
@@ -136,25 +182,37 @@ export function createIslesRoomV1(options: IslesRoomOptionsV1) {
       const packet = parseIslesAppearancePacketV269(raw);
       if (!seats.has(id) || !packet || now - (appearanceAt.get(id) ?? -Infinity) < .25 || !cosmetics.appearance(id, packet, now * 1000)) return null;
       appearances.set(id, packet); presentations.delete(id); appearanceAt.set(id, now);
+      publishedPresentations.delete(id); pendingPresentations.delete(id); pendingVocals.delete(id);
       return {t: "appearance", id, packet};
     },
     presentation(id: string, raw: unknown, now: number): IslesServerMessageV1 | null {
       const packet = parseIslesPresentationPacketV269(raw);
-      if (!seats.has(id) || !packet || now - (presentationAt.get(id) ?? -Infinity) < .04 || !cosmetics.presentation(id, packet, now * 1000)) return null;
-      presentations.set(id, packet); presentationAt.set(id, now);
-      return {t: "presentation", id, packet};
+      if (!seats.has(id) || !packet || !cosmetics.receivePresentation(id, packet, now * 1000).accepted) return null;
+      presentations.set(id, packet); pendingPresentations.add(id);
+      // Publication cadence never discards the newest validated snapshot or its source clock.
+      return now - (presentationAt.get(id) ?? -Infinity) >= .04 ? publishPresentation(id, packet, now) : null;
     },
     /** A live transient only. Identity comes from the socket seat; no join/snapshot replay exists. */
     vocal(id: string, raw: unknown, now: number): IslesServerMessageV1 | null {
       const packet = parseIslesVocalPacketV270(raw);
-      return seats.has(id) && packet && vocals.receive(id, packet, now * 1000) ? {t: "vocal", id, packet} : null;
+      if (!seats.has(id) || !packet) return null;
+      const accepted = vocals.receive(id, packet, now * 1000), pending = pendingVocals.get(id);
+      // A newer refused event is consumed by the vocal store as well. It cannot leave an older start queued.
+      if (pending && vocals.view(id, now * 1000)?.voice?.seq !== pending.packet.seq) pendingVocals.delete(id);
+      if (!accepted) return null;
+      if (packet.action === "stop") { pendingVocals.delete(id); return {t: "vocal", id, packet}; }
+      const requiredSequence = presentations.get(id)?.seq ?? Infinity;
+      if (publishedPoseFresh(id, requiredSequence, now * 1000)) { pendingVocals.delete(id); return {t: "vocal", id, packet}; }
+      pendingVocals.set(id, {packet, requiredSequence, admittedAt: now, audience: [...seats.keys()]});
+      return null;
     },
     /** A join restores only the current appearance and pose; transient cues are baselines. */
     presentationReplay(now: number = 0): IslesServerMessageV1[] {
       const out: IslesServerMessageV1[] = [];
       for (const [id, packet] of appearances) {
         out.push({t: "appearance", id, packet});
-        const frame = presentations.get(id); if (frame) out.push({t: "presentation", id, packet: {...frame, baseline: true, ageMs: Math.min(60000, Math.max(0, now - (presentationAt.get(id) ?? now)) * 1000)}});
+        const frame = presentations.get(id), clock = cosmetics.clock(id);
+        if (frame && clock) out.push({t: "presentation", id, packet: {...frame, baseline: true, ageMs: Math.min(60000, Math.max(0, now * 1000 - clock.receivedAt))}});
       }
       return out;
     },
@@ -190,7 +248,7 @@ export function createIslesRoomV1(options: IslesRoomOptionsV1) {
       return {reply: {t: "strike-result", seq: message.seq, ok: true, health: 0}, broadcast: {t: "kill", prey: prey.id, by: seat.id, name: seat.name}};
     },
     /** Advances the prey and builds the snapshot sent to every player. Returns idle players to drop. */
-    tick(now: number, dt: number): {snapshot: IslesServerMessageV1; idle: string[]} {
+    tick(now: number, dt: number): {snapshot: IslesServerMessageV1; idle: string[]; outbound: IslesRoomDeliveryV271[]} {
       tick++;
       if (!prey.alive && now >= prey.respawnAt) {
         Object.assign(prey, {alive: true, health: net.preyHealth, killedBy: null, x: preyHome.x, z: preyHome.z});
@@ -208,7 +266,7 @@ export function createIslesRoomV1(options: IslesRoomOptionsV1) {
         }
       }
       const idle = [...seats.values()].filter(seat => now - seat.lastInputAt > net.idleTimeoutSeconds).map(seat => seat.id);
-      return {snapshot: {t: "snapshot", tick, time: now, players: [...seats.values()].map(publicPlayer), prey: publicPrey()}, idle};
+      return {snapshot: {t: "snapshot", tick, time: now, players: [...seats.values()].map(publicPlayer), prey: publicPrey()}, idle, outbound: flushPresentations(now)};
     },
     size: () => seats.size,
     player: (id: string) => { const seat = seats.get(id); return seat ? publicPlayer(seat) : null; },

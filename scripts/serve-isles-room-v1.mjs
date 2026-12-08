@@ -93,6 +93,11 @@ export async function createIslesRoomServerV1({allowedOrigins = [], clock, preyS
     socket.write(encodeFrame(1, JSON.stringify(message)));
   };
   const broadcast = message => { for (const client of clients.values()) if (client.id) send(client.socket, message); };
+  const dispatch = delivery => {
+    if (!room.player(delivery.message.id)) return;
+    for (const client of clients.values()) if (client.id && (!delivery.audience || delivery.audience.includes(client.id))) send(client.socket, delivery.message);
+  };
+  const publishTick = result => { broadcast(result.snapshot); for (const delivery of result.outbound) dispatch(delivery); };
   const close = (client, code = 1000) => {
     if (client.closed) return;
     client.closed = true;
@@ -153,7 +158,7 @@ export async function createIslesRoomServerV1({allowedOrigins = [], clock, preyS
           client.id = joined.id;
           clearTimeout(client.helloTimer);
           // Establish membership before any cosmetic replay, including for existing clients.
-          broadcast(room.tick(now(), 0).snapshot);
+          publishTick(room.tick(now(), 0));
           for (const replay of room.presentationReplay(now())) send(socket, replay);
           continue;
         }
@@ -178,10 +183,10 @@ export async function createIslesRoomServerV1({allowedOrigins = [], clock, preyS
   let last = now();
   const timer = setInterval(() => {
     const at = now();
-    const {snapshot, idle} = room.tick(at, at - last);
+    const result = room.tick(at, at - last);
     last = at;
-    for (const client of clients.values()) if (client.id && idle.includes(client.id)) close(client, 1001);
-    broadcast(snapshot);
+    for (const client of clients.values()) if (client.id && result.idle.includes(client.id)) close(client, 1001);
+    publishTick(result);
   }, 1000 / tuning.net.snapshotHz);
   timer.unref?.();
   server.on('close', () => clearInterval(timer));

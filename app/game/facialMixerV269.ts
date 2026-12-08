@@ -18,6 +18,7 @@ type Layer = Pick<YautjaFaceSampleV267, "jawOpen" | "throatCompression" | "upper
 interface Blend { from: Layer; at: number; audioAt: number; duration: number }
 export interface YautjaFaceMixerV269 {
   lastInput?: number; clock: number; paused: boolean;
+  dead?: boolean; deathBlend?: { from: YautjaFaceSampleV267; at: number };
   voiceToken?: object; voice: Layer; blend?: Blend;
   gazeX: number; gazeY: number; attention: number; exertion: number;
   observeEvent?: number; observeStarted?: number; blinkEvent?: number; blinkStarted?: number;
@@ -27,6 +28,7 @@ const finite = (n: number | undefined, fallback = 0) => Number.isFinite(n) ? n! 
 const clamp = (n: number, min = 0, max = 1) => Math.min(max, Math.max(min, finite(n)));
 const smooth = (n: number) => { const t = clamp(n); return t * t * (3 - 2 * t); };
 const neutral = (): Layer => ({ jawOpen: 0, throatCompression: 0, upperFaceTension: 0, browLift: 0, leftBlink: 0, rightBlink: 0, mandibles: { upperLeft: 0, upperRight: 0, lowerLeft: 0, lowerRight: 0 } });
+const neutralFace = (family: YautjaFaceSampleV267["family"]): YautjaFaceSampleV267 => ({ ...neutral(), family, cue: "idle", gazeX: 0, gazeY: 0 });
 export function createYautjaFaceMixerV269(): YautjaFaceMixerV269 {
   return { clock: 0, paused: false, voice: neutral(), gazeX: 0, gazeY: 0, attention: 0, exertion: 0 };
 }
@@ -58,12 +60,39 @@ function voiceLayer(family: YautjaFaceSampleV267["family"], voice?: YautjaFaceVo
  */
 export function sampleYautjaFaceMixerV269(mixer: YautjaFaceMixerV269, args: Parameters<typeof sampleYautjaFaceV267>[0] & {
   voice?: YautjaFaceVoiceV269; observeAt?: number; blinkAt?: number; intent?: YautjaFaceIntentV269; paused?: boolean;
+  /** Confirmed simulation life state. A corpse must not keep tracking, breathing or blinking. */
+  alive?: boolean;
 }): YautjaFaceSampleV267 {
   const now = finite(args.now, mixer.lastInput ?? 0), family = yautjaFaceFamilyV267(args.morph);
-  if (mixer.lastInput !== undefined && now < mixer.lastInput) Object.assign(mixer, createYautjaFaceMixerV269(), { lastInput: undefined, voiceToken: undefined, blend: undefined, sample: undefined, observeEvent: undefined, observeStarted: undefined, blinkEvent: undefined, blinkStarted: undefined });
-  const first = mixer.lastInput === undefined, dt = first || mixer.paused || args.paused ? 0 : Math.max(0, now - mixer.lastInput!);
+  if (mixer.lastInput !== undefined && now < mixer.lastInput) Object.assign(mixer, createYautjaFaceMixerV269(), { lastInput: undefined, voiceToken: undefined, blend: undefined, sample: undefined, observeEvent: undefined, observeStarted: undefined, blinkEvent: undefined, blinkStarted: undefined, dead: undefined, deathBlend: undefined });
+  const first = mixer.lastInput === undefined;
+  let dt = first || mixer.paused || args.paused ? 0 : Math.max(0, now - mixer.lastInput!);
   if (first) mixer.clock = now; else mixer.clock += dt;
   mixer.lastInput = now; mixer.paused = !!args.paused;
+  if (args.alive === false) {
+    if (!mixer.dead) {
+      mixer.dead = true; mixer.deathBlend = { from: mixer.sample ?? neutralFace(family), at: mixer.clock };
+      mixer.voiceToken = undefined; mixer.voice = neutral(); mixer.blend = undefined;
+      mixer.gazeX = 0; mixer.gazeY = 0; mixer.attention = 0; mixer.exertion = 0;
+      mixer.observeEvent = undefined; mixer.observeStarted = undefined; mixer.blinkEvent = undefined; mixer.blinkStarted = undefined;
+    }
+    // A bounded relaxation uses scene time, then becomes exactly still. In particular,
+    // no periodic idle blink or effort oscillation can animate an unattended corpse.
+    const from = mixer.deathBlend!.from, amount = smooth((mixer.clock - mixer.deathBlend!.at) / .24);
+    const result: YautjaFaceSampleV267 = amount === 1 ? neutralFace(family) : { ...blendLayers(from, neutral(), amount), family, cue: "idle",
+      gazeX: from.gazeX * (1 - amount), gazeY: from.gazeY * (1 - amount) };
+    if (args.maskWorn) { result.jawOpen = 0; result.throatCompression = 0; result.mandibles = neutral().mandibles; }
+    mixer.sample = result; return result;
+  }
+  if (mixer.dead) {
+    // A fresh life can accept a new receipt, but starts at the last displayed pose.
+    // The owning runtime consumes old events; no living layer is restored here.
+    mixer.dead = false; mixer.deathBlend = undefined;
+    mixer.voice = mixer.sample ? { ...mixer.sample, mandibles: { ...mixer.sample.mandibles } } : neutral();
+    mixer.blend = { from: mixer.voice, at: mixer.clock, audioAt: 0, duration: .16 };
+    mixer.gazeX = mixer.sample?.gazeX ?? 0; mixer.gazeY = mixer.sample?.gazeY ?? 0;
+    mixer.attention = 0; mixer.exertion = 0; dt = 0;
+  }
   if (args.paused && mixer.sample) return mixer.sample;
   if (args.observeAt !== mixer.observeEvent) { mixer.observeEvent = args.observeAt; mixer.observeStarted = args.observeAt === undefined ? undefined : mixer.clock + args.observeAt - now; }
   if (args.blinkAt !== mixer.blinkEvent) { mixer.blinkEvent = args.blinkAt; mixer.blinkStarted = args.blinkAt === undefined ? undefined : mixer.clock + args.blinkAt - now; }

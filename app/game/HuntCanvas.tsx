@@ -10,7 +10,7 @@ import { drawHunterMaskEyes } from "./hunterMaskEyes";
 import { compositeHunterCloak } from "./hunterCloakCanvas";
 import { decorateHunterFaceRaster } from "./hunterFaceDecorations";
 import { composeYautjaFacialRasterV267 } from "./facialCanvasV267";
-import { sampleYautjaCloakV267, yautjaCloakStyleForMaskV267, yautjaMaskHasLensesV267, selectedYautjaCloakProfile, normalizeYautjaEffectsPreferences } from "./biomaskStealthEffectsV267";
+import { yautjaMaskHasLensesV267, selectedYautjaCloakProfile, normalizeYautjaEffectsPreferences } from "./biomaskStealthEffectsV267";
 
 import { drawHuntEffectV209, queueHuntEffectsV209, type HuntEffectSheetsV209 } from "./huntEffectsV209";
 import { producedArsenalAimRegistration, producedArsenalNockedArrowRegistration, producedArsenalRigPlacement, producedArsenalVisualFor, producedArsenalVisualsFor,
@@ -49,7 +49,7 @@ import {
   MISSIONS,
 } from "./data";
 import { defaultSave } from "./save";
-import { getHuntFacePerformance, triggerHuntFaceCue, pulseHunterMask, transitionHunterCloak, sampleHuntFace, attachHuntVocalReceipt, clearHuntFacePerformance, setHuntFaceIntent, releaseHuntFaceVoice, bindHunterMask, clearHunterMask, sampleHunterMask, adoptHunterMaskFlash } from "./huntFacePerformance";
+import { getHuntFacePerformance, triggerHuntFaceCue, pulseHunterMask, transitionHunterCloak, sampleHunterCloak, sampleHuntFace, attachHuntVocalReceipt, clearHuntFacePerformance, setHuntFaceIntent, releaseHuntFaceVoice, bindHunterMask, clearHunterMask, sampleHunterMask, adoptHunterMaskFlash } from "./huntFacePerformance";
 import { trophyHuntVisualForDefinitionId } from "./trophyVisualRegistry";
 import FieldPackV112 from "./FieldPackV112";
 import {drawFieldStashesV112} from "./fieldStashRenderingV112";
@@ -2041,6 +2041,7 @@ function makeGameState(
   }
   spawnEligibleWaves(state, mission, difficulty, "start", null);
   applyHuntInsertion(state, mission, difficulty);
+  getHuntFacePerformance(state).cloakProfile = selectedYautjaCloakProfile(appearance);
   return state;
 }
 
@@ -5234,7 +5235,7 @@ function drawHunterLayeredParts(
     drawAtomicBodyPart(context, assets, frame, appearance, "head",
       player.maskOn && assets.hunterMask ? assets.hunterCoveredHead : null,
       !player.maskOn || !hunterMaskCoversFace(appearance) ? sampleHuntFace(state, { morph: appearance.bodyMorphId,
-        now: state.elapsed, reduceMotion: reducedMotion, paused: state.paused }) : undefined);
+        now: state.elapsed, reduceMotion: reducedMotion, paused: state.paused, alive: state.phase !== "dead" }) : undefined);
     for (const partId of HUNTER_FRONT_PARTS) {
       drawAtomicBodyPart(context, assets, frame, appearance, partId);
     }
@@ -5393,13 +5394,13 @@ function drawHunterLayeredParts(
 }
 
 function drawHuntMaskLenses(context: CanvasRenderingContext2D, state: GameState, appearance: HunterAppearance,
-  frame: HunterRigFrame, reducedMotion: boolean, multiplier = 1): void {
-  if (!state.player.maskOn || !appearance.biomaskId || !yautjaMaskHasLensesV267(appearance.biomaskId)) return;
+  frame: HunterRigFrame, reducedMotion: boolean, multiplier = 1): number {
+  if (!state.player.maskOn || !appearance.biomaskId || !yautjaMaskHasLensesV267(appearance.biomaskId)) return 0;
   const preferences = normalizeYautjaEffectsPreferences(appearance.effectsV267);
   const flash = sampleHunterMask(state, { now: state.elapsed, aiming: state.player.aiming,
     scanning: state.scanPulse > 0, reducedFlashes: reducedMotion,
     automatic: preferences.automaticEyeFlash, intensity: preferences.eyeFlashIntensity });
-  if (flash <= 0) return;
+  if (flash <= 0) return 0;
   context.save(); applyAffine(context, relativeBoneMatrix(frame, HUNTER_BIND_FRAME, "head"));
   withVisionSignature(context, { material: "technology", heat: .8, electrical: 1, predtech: 1 }, () =>
     drawHunterMaskEyes(context, { maskId: appearance.biomaskId!,
@@ -5407,6 +5408,7 @@ function drawHuntMaskLenses(context: CanvasRenderingContext2D, state: GameState,
       intensity: flash * multiplier, color: appearance.lightsV146?.lenses ?? "#ffe0a2", reduceFlashes: reducedMotion,
       registeredSource: hunterMaskRigPath(appearance.biomaskId!) }));
   context.restore();
+  return flash * multiplier;
 }
 
 /** V146: procedural marks in head-bone source space (same paths as the DOM preview). */
@@ -5696,6 +5698,7 @@ function drawDropShipExtraction(
   if (!visual.visible) return;
 
   if (visual.beamStrength > 0) {
+    withVisionSignature(context, { material: "technology", heat: .65, electrical: 1, predtech: 1 }, () => {
     const beam = context.createLinearGradient(
       extractionX - 96,
       0,
@@ -5728,6 +5731,7 @@ function drawDropShipExtraction(
     );
     context.stroke();
     context.restore();
+    });
   }
 
   // Procedural silhouette keeps the transport readable even before a bespoke
@@ -6096,6 +6100,9 @@ function drawHuntPods(context: CanvasRenderingContext2D, state: GameState, asset
       // No full-screen flash and no displacement of any collision body.
       const core = Math.max(0, 1 - age / .6);
       if (core > 0) {
+        // The source is an active energy event. Its sprite and optional fallback
+        // share the same signature, independently of their painted orange palette.
+        withVisionSignature(context, { material: "plasma", heat: .98, electrical: .9, predtech: 1 }, () => {
         const radius = 55 + 140 * Math.min(1, age / .3);
         context.save();
         context.globalAlpha = core;
@@ -6112,6 +6119,7 @@ function drawHuntPods(context: CanvasRenderingContext2D, state: GameState, asset
           context.fillStyle = glow; context.fillRect(pod.x - radius, pod.y - 60 - radius, radius * 2, radius * 2);
         }
         context.restore();
+        });
       }
       if (age < 1.1) {
         const radius = 25 + (HUNT_POD_RECOVERY.blastRadius - 25) * (1 - (1 - age / 1.1) ** 2);
@@ -7177,13 +7185,11 @@ function renderGame(
   withVisionSignature(context, { material: "yautja" }, () => drawHuntCompanions(context, state, assets));
   withVisionSignature(context, { material: "fauna" }, () => drawHoundV147(context, state, assets.houndPortraitV147, assets.houndPortraitEntryV147));
   const facePerformance = getHuntFacePerformance(state);
-  const cloakProfile = selectedYautjaCloakProfile(appearance);
-  facePerformance.cloakProfile = cloakProfile;
-  const cloakFrame = sampleYautjaCloakV267({
-    profile: cloakProfile, cloaked: state.player.cloaked,
-    changedAt: facePerformance.cloakAt, fromAmount: facePerformance.cloakFrom,
-    rupture: facePerformance.cloakRupture, now: state.elapsed, reduceMotion: reducedMotion,
+  const cloakFrame = sampleHunterCloak(state, {
+    profile: selectedYautjaCloakProfile(appearance), cloaked: state.player.cloaked,
+    now: state.elapsed, reduceMotion: reducedMotion,
   });
+  const cloakProfile = cloakFrame.profile;
   const boardingVisual = state.dropShip
     ? dropShipVisual(state.dropShip, state.world.extraction.x)
     : null;
@@ -12825,6 +12831,12 @@ export async function createModularHunterCanvasRenderer(options: {
   const canvas = document.createElement("canvas"); canvas.width = 384; canvas.height = 512;
   const context = canvas.getContext("2d", { willReadFrequently: true });
   if (!context) throw new Error("Le rendu du chasseur modulaire demande Canvas 2D.");
+  // The Isles keeps optical emission after refracting the physical mask. The same
+  // registered contours and head transform are rendered into this separate layer.
+  const maskOpticsCanvas = document.createElement("canvas"); maskOpticsCanvas.width = canvas.width; maskOpticsCanvas.height = canvas.height;
+  const opticsContext = maskOpticsCanvas.getContext("2d");
+  if (!opticsContext) throw new Error("Le rendu des optiques du chasseur demande Canvas 2D.");
+  let maskOpticsIntensity = 0;
   const defaults = defaultSave("2026-12-08T00:00:00.000Z");
   const game = makeGameState(MISSIONS[0], loadout, defaults.inventory, "hunter", appearance, true, false, "visual-compositor");
   const visualAppearance = hunterAppearanceForLoadedVariant(appearance, bank);
@@ -12835,6 +12847,8 @@ export async function createModularHunterCanvasRenderer(options: {
   let lastReceipt: YautjaVocalReceipt | undefined;
   return {
     canvas,
+    maskOpticsCanvas,
+    get maskOpticsIntensity() { return maskOpticsIntensity; },
     /** Ground anchor in top-left texture coordinates, independent of the current pose. */
     footAnchor: { x: .5, y: 436 / 512 },
     missingAssets,
@@ -12873,8 +12887,15 @@ export async function createModularHunterCanvasRenderer(options: {
         { mud: frame.mud, alive: frame.alive, deadFor: frame.deadFor,
           weaponHeat: frame.weaponHeat, plasmaHeat: frame.plasmaHeat });
       markVisionProcessed(canvas, vision);
+      opticsContext.setTransform(1, 0, 0, 1, 0, 0); opticsContext.clearRect(0, 0, maskOpticsCanvas.width, maskOpticsCanvas.height);
+      maskOpticsIntensity = 0;
+      // Other visions already include the emissive material in the spectral body
+      // texture. User variant masks need their own registered optical contours.
+      if (vision === "normal" && !frame.paused && frame.alive !== false && bank.hunterMask && !normalizeUserHunterVariant(visualAppearance.userVariant)) {
+        maskOpticsIntensity = drawHuntMaskLenses(opticsContext, game, visualAppearance, externalHunterFrames.get(game)!, options.reducedMotion ?? false);
+      }
     },
-    dispose() { if (disposed) return; disposed = true; externalHunterFrames.delete(game); hunterDeathVisionAtV269.delete(game); clearHuntFacePerformance(game); canvas.width = 1; canvas.height = 1; },
+    dispose() { if (disposed) return; disposed = true; externalHunterFrames.delete(game); hunterDeathVisionAtV269.delete(game); clearHuntFacePerformance(game); canvas.width = 1; canvas.height = 1; maskOpticsCanvas.width = 1; maskOpticsCanvas.height = 1; maskOpticsIntensity = 0; },
   };
 }
 

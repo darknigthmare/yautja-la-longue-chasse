@@ -8,7 +8,8 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
-const base = "724eb64e0c5a7c599b137a4f3057201c80e282df";
+const base = process.env.YAUTJA_RESTORATION_TYPES_BASE ?? "724eb64e0c5a7c599b137a4f3057201c80e282df";
+if (!/^[0-9a-f]{40}$/.test(base)) throw Error("The strict comparison base must be an exact 40-character commit SHA.");
 const changed = execFileSync("git", ["diff", "--name-only", base], { cwd: root, encoding: "utf8" });
 const added = execFileSync("git", ["ls-files", "--others", "--exclude-standard"], { cwd: root, encoding: "utf8" });
 const targets = [...new Set((changed + "\n" + added).split("\n").filter(file => /^(?:app\/|tests\/browser\/).*\.tsx?$/.test(file)))].sort();
@@ -22,11 +23,15 @@ const parsed = ts.parseJsonConfigFileContent({ ...config.config,
 }, ts.sys, root, undefined, configPath);
 const hash = bytes => createHash("sha256").update(bytes).digest("hex");
 const sourceSha256 = Object.fromEntries(targets.map(file => [file, hash(readFileSync(path.join(root, file)))]));
+console.log(JSON.stringify({ phase: "create-program", base, targets: targets.length, strict: parsed.options.strict }));
 const program = ts.createProgram(parsed.fileNames, parsed.options);
+console.log(JSON.stringify({ phase: "program-created", sourceFiles: program.getSourceFiles().length }));
 const diagnostics = [...parsed.errors, ...program.getOptionsDiagnostics()];
+console.log(JSON.stringify({ phase: "options-checked", diagnostics: diagnostics.length }));
 for (const target of targets) {
   const file = program.getSourceFile(path.join(root, target));
   if (!file) throw Error("Missing target " + target);
+  console.log("Checking " + target);
   diagnostics.push(...program.getSyntacticDiagnostics(file), ...program.getSemanticDiagnostics(file));
   console.log("Checked " + target);
 }
@@ -37,7 +42,7 @@ const result = { status: diagnostics.length || changedDuringCheck.length ? "FAIL
   diagnostics: diagnostics.map(d => ({ code: d.code, file: d.file ? path.relative(root, d.file.fileName) : null,
     line: d.file && d.start !== undefined ? d.file.getLineAndCharacterOfPosition(d.start).line + 1 : null,
     message: ts.flattenDiagnosticMessageText(d.messageText, "\n") })),
-  scope: "Strict syntactic and semantic diagnostics of every changed app/browser-fixture TypeScript file, resolving real dependencies. Not a full repository tsc or production build.",
+  scope: "Strict syntactic and semantic diagnostics of every app/browser-fixture TypeScript file changed since the recorded base, including untracked files and resolving real dependencies. Not a full repository tsc or production build.",
 };
 const out = path.resolve(root, process.env.YAUTJA_RESTORATION_CHECKS_OUTPUT ?? "production/restoration-20261208/checks");
 mkdirSync(out, { recursive: true });

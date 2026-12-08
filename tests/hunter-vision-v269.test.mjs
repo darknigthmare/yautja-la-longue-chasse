@@ -57,8 +57,9 @@ test("bad runtime values cannot create nonfinite spectral colours", () => {
 });
 
 test("per-actor overrides restore even on failure and do not leak mud into the next actor", () => {
-  const target = { fillStyle: "" }, context = createVisionCanvasContext(target, "thermal");
-  const paintSkin = () => withHunterVisionPartV269(context, "skin", () => { context.fillStyle = "#ffffff"; return target.fillStyle; });
+  const target = { fillStyle: "", painted: "", fillRect() { this.painted = this.fillStyle; } };
+  const context = createVisionCanvasContext(target, "thermal");
+  const paintSkin = () => withHunterVisionPartV269(context, "skin", () => { context.fillStyle = "#ffffff"; context.fillRect(0, 0, 1, 1); return target.painted; });
   const ordinary = paintSkin();
   const muddy = withHunterVisionSignalsV269(context, { mud: 1 }, paintSkin);
   assert.notEqual(muddy, ordinary);
@@ -66,7 +67,7 @@ test("per-actor overrides restore even on failure and do not leak mud into the n
   assert.throws(() => withHunterVisionSignalsV269(context, { mud: 1 }, () => { paintSkin(); throw Error("interrupted paint"); }));
   assert.equal(paintSkin(), ordinary);
   const outer = withVisionSignature(context, { material: "vegetation" }, () => {
-    paintSkin(); context.fillStyle = "#ffffff"; return target.fillStyle;
+    paintSkin(); context.fillStyle = "#ffffff"; context.fillRect(0, 0, 1, 1); return target.painted;
   });
   assert.notEqual(outer, ordinary);
   const unchanged = { fillStyle: "" }, normal = createVisionCanvasContext(unchanged, "normal");

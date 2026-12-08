@@ -10,6 +10,8 @@ interface FaceRuntime {
   pendingPrevious?:{faceCue?:{cue:YautjaFaceCueV267;at:number};vocalReceipt?:YautjaVocalReceipt};
   observeAt?:number;blinkAt?:number;intent?:YautjaFaceIntentV269;mixer?:YautjaFaceMixerV269;
   receiptIdentity?:YautjaVocalReceipt;receiptAge?:number;invalidReceipts?:WeakSet<YautjaVocalReceipt>;
+  /** Scene-time watermark consumes gestures observed before/during death. */
+  inactiveFaceAt?:number;
   maskFlashAt?:number;
   maskOptics?:YautjaMaskOpticsV270;
   cloakProfile?:YautjaCloakStyleV267;cloakAt?:number;cloakFrom?:number;cloakTarget?:boolean;cloakRupture?:YautjaCloakRupture;
@@ -24,6 +26,7 @@ export function clearHuntFacePerformance(owner:object):void{runtimes.delete(owne
 export function triggerHuntFaceCue(owner:object,cue:YautjaFaceCueV267,at:number,receipt?:YautjaVocalReceipt|null):void{
   if(!Number.isFinite(at))return;
   const runtime=getHuntFacePerformance(owner);
+  if(cue!=="idle"&&runtime.inactiveFaceAt!==undefined&&at<=runtime.inactiveFaceAt)return;
   if(cue==="observe"){runtime.observeAt=at;return;}
   if(cue==="blink"){runtime.blinkAt=at;return;}
   if(cue==="idle"){releaseHuntFaceVoice(owner);runtime.observeAt=undefined;runtime.blinkAt=undefined;return;}
@@ -44,7 +47,8 @@ export function attachHuntVocalReceipt(owner:object,receipt:YautjaVocalReceipt|n
 /** Release the pose, not the audio channel. Its owning scene still stops the real voice. */
 export function releaseHuntFaceVoice(owner:object):void {
   const runtime=getHuntFacePerformance(owner);
-  if(runtime.vocalReceipt){runtime.invalidReceipts??=new WeakSet();runtime.invalidReceipts.add(runtime.vocalReceipt);}
+  for(const receipt of [runtime.vocalReceipt,runtime.pendingPrevious?.vocalReceipt])
+    if(receipt){runtime.invalidReceipts??=new WeakSet();runtime.invalidReceipts.add(receipt);}
   runtime.faceCue=undefined;runtime.vocalReceipt=undefined;runtime.pendingPrevious=undefined;
 }
 /** Partial updates are permitted; pass gaze:null / exertion:0 to return naturally to rest. */
@@ -77,12 +81,32 @@ export function pulseHunterMask(owner:object,now:number,cause:YautjaMaskFlashCau
   runtime.maskFlashAt=now;return true;
 }
 export function transitionHunterCloak(owner:object,cloaked:boolean,profile:YautjaCloakStyleV267,now:number,rupture:YautjaCloakRupture="manual"):void{
+  if(!Number.isFinite(now)||now<0)return;
   const runtime=getHuntFacePerformance(owner);
+  // Repeated gameplay notifications do not restart an owned transition or replace its cause.
+  if(runtime.cloakTarget===cloaked&&runtime.cloakAt!==undefined&&now>=runtime.cloakAt)return;
   const amount=sampleYautjaCloakV267({profile:runtime.cloakProfile??profile,cloaked:runtime.cloakTarget??!cloaked,now,changedAt:runtime.cloakAt,fromAmount:runtime.cloakFrom,rupture:runtime.cloakRupture}).cloakAmount;
   runtime.cloakProfile=profile;runtime.cloakAt=now;runtime.cloakFrom=amount;runtime.cloakTarget=cloaked;runtime.cloakRupture=rupture;
 }
-export function sampleHuntFace(owner:object,args:Parameters<typeof sampleYautjaFaceV267>[0]&{paused?:boolean}){
-  const runtime=getHuntFacePerformance(owner),event=runtime.faceCue;
+/** Render and gameplay sample the transition's profile, never a newly selected menu preference. */
+export function sampleHunterCloak(owner:object,input:{profile:YautjaCloakStyleV267;cloaked:boolean;now:number;reduceMotion?:boolean}){
+  const runtime=getHuntFacePerformance(owner);
+  // A restored, already-cloaked actor may not have a transition event yet. Its
+  // first interruption still belongs to the appearance it resumed with.
+  const profile=runtime.cloakProfile??=input.profile;
+  return {profile,...sampleYautjaCloakV267({profile,cloaked:input.cloaked,now:input.now,
+    changedAt:runtime.cloakAt,fromAmount:runtime.cloakFrom,rupture:runtime.cloakRupture,reduceMotion:input.reduceMotion})};
+}
+export function sampleHuntFace(owner:object,args:Parameters<typeof sampleYautjaFaceV267>[0]&{paused?:boolean;alive?:boolean}){
+  const runtime=getHuntFacePerformance(owner);
+  if(Number.isFinite(args.now)&&runtime.mixer?.lastInput!==undefined&&args.now<runtime.mixer.lastInput)
+    runtime.inactiveFaceAt=undefined;
+  if(args.alive===false){
+    releaseHuntFaceVoice(owner);
+    runtime.observeAt=undefined;runtime.blinkAt=undefined;runtime.intent={gaze:null,exertion:0};
+    if(Number.isFinite(args.now))runtime.inactiveFaceAt=args.now;
+  }
+  const event=runtime.faceCue;
   let voice:YautjaFaceVoiceV269|undefined;
   // An asynchronous request may span renders. Keep its still-audible predecessor until acceptance.
   const receipt=runtime.vocalReceipt??runtime.pendingPrevious?.vocalReceipt;

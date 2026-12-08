@@ -1,7 +1,17 @@
 import { getVisionResponse, inferVisionSignature, visionSignatureKey, type VisionMode, type VisionSignature } from "./visionMaterials.ts";
+import { spectralCanvasColorV271 } from "./visionPaintV271.ts";
 
-interface VisionContextState { target: CanvasRenderingContext2D; proxy: CanvasRenderingContext2D; mode: VisionMode; signature?: VisionSignature }
+interface VisionContextState {
+  target: CanvasRenderingContext2D; proxy: CanvasRenderingContext2D; mode: VisionMode; signature?: VisionSignature;
+  colors: Map<string, string>;
+}
+type GradientMethod = "createLinearGradient" | "createRadialGradient" | "createConicGradient";
+interface GradientRecord {
+  method: GradientMethod; args: number[]; stops: [number, string][];
+  variants: Map<string, CanvasGradient>;
+}
 const states = new WeakMap<CanvasRenderingContext2D, VisionContextState>();
+const gradients = new WeakMap<CanvasGradient, GradientRecord>();
 const metadata = new WeakMap<object, VisionSignature>();
 const immutableSources = new WeakSet<object>();
 const processed = new WeakMap<object, VisionMode>();
@@ -44,6 +54,7 @@ function spectralRaster(state: VisionContextState, source: CanvasImageSource, di
   const [width, height] = dimensions(source);
   if (!width || !height || typeof document === "undefined") return { image: source, sx: 1, sy: 1 };
   const signature = state.signature ?? metadata.get(source) ?? inferVisionSignature("src" in source ? String(source.src) : "");
+  const blackNeutral = state.target.globalCompositeOperation === "lighter" || state.target.globalCompositeOperation === "screen";
   // Immutable image sources are cached; live facial meshes and other canvases are sampled anew.
   const immutable = immutableSources.has(source) || typeof HTMLImageElement !== "undefined" && source instanceof HTMLImageElement;
   let id = sourceIds.get(source);
@@ -53,7 +64,7 @@ function spectralRaster(state: VisionContextState, source: CanvasImageSource, di
   const density = Math.min(1, 2 ** Math.ceil(Math.log2(Math.max(1 / 1024, displayScale))));
   const scale = Math.min(density, 1024 / Math.max(width, height));
   const w = Math.max(1, Math.round(width * scale)), h = Math.max(1, Math.round(height * scale));
-  const key = `${id}:${state.mode}:${visionSignatureKey(signature)}:${w}:${h}`;
+  const key = `${id}:${state.mode}:${visionSignatureKey(signature)}:${blackNeutral ? "additive" : "paint"}:${w}:${h}`;
   const existing = immutable ? cache.get(key) : undefined;
   if (existing) {
     cache.delete(key); cache.set(key, existing); cacheHits++;
@@ -77,7 +88,11 @@ function spectralRaster(state: VisionContextState, source: CanvasImageSource, di
     for (let p = 0; p < image.data.length; p += 4) {
       if (!image.data[p + 3]) continue;
       const luma = (image.data[p] * 54 + image.data[p + 1] * 183 + image.data[p + 2] * 19) >> 8;
-      const rgb = lut[luma]; image.data[p] = rgb[0]; image.data[p + 1] = rgb[1]; image.data[p + 2] = rgb[2];
+      const rgb = lut[luma];
+      // Black-backed VFX sheets use lighter/screen instead of transparent alpha.
+      // A black atlas pixel must still contribute zero light after conversion.
+      const intensity = blackNeutral ? Math.max(image.data[p], image.data[p + 1], image.data[p + 2]) / 255 : 1;
+      image.data[p] = Math.round(rgb[0] * intensity); image.data[p + 1] = Math.round(rgb[1] * intensity); image.data[p + 2] = Math.round(rgb[2] * intensity);
     }
     const mapped = performance.now();
     ctx.putImageData(image, 0, 0); rasterizations++;
@@ -101,13 +116,62 @@ function spectralRaster(state: VisionContextState, source: CanvasImageSource, di
   return { image: canvas, sx: w / width, sy: h / height };
 }
 
-function spectralStyle(style: string | CanvasGradient | CanvasPattern, mode: VisionMode, signature?: VisionSignature) {
-  if (mode === "normal" || typeof style !== "string") return style;
-  const match = /^#([\da-f]{6})([\da-f]{2})?$/i.exec(style);
-  if (!match) return style;
-  const rgb = [0, 2, 4].map(i => parseInt(match[1].slice(i, i + 2), 16));
-  const color = getVisionResponse(mode, signature ?? { material: "terrain" }, (rgb[0] * .2126 + rgb[1] * .7152 + rgb[2] * .0722) / 255);
-  return `#${color.map(value => value.toString(16).padStart(2, "0")).join("")}${match[2] ?? ""}`;
+function spectralStyle(style: string | CanvasGradient | CanvasPattern, state: VisionContextState) {
+  if (state.mode === "normal") return style;
+  const blackNeutral = state.target.globalCompositeOperation === "lighter" || state.target.globalCompositeOperation === "screen";
+  const signature = state.signature ?? { material: "terrain" as const };
+  const scope = `${state.mode}:${visionSignatureKey(signature)}:${blackNeutral ? 1 : 0}`;
+  if (typeof style === "string") {
+    const key = `${scope}:${style}`, cached = state.colors.get(key);
+    if (cached !== undefined) return cached;
+    const color = spectralCanvasColorV271(style, state.mode, signature, blackNeutral);
+    if (state.colors.size >= 256) state.colors.delete(state.colors.keys().next().value!);
+    state.colors.set(key, color); return color;
+  }
+  const record = gradients.get(style as CanvasGradient);
+  if (!record) return style;
+  const cached = record.variants.get(scope);
+  if (cached) return cached;
+  // Gradient coordinates follow the draw transform. Reuse the same geometry;
+  // never bake the current transform into the original or its converted copy.
+  const create = state.target[record.method] as (...args: number[]) => CanvasGradient;
+  const converted = create.apply(state.target, record.args);
+  for (const [offset, color] of record.stops) converted.addColorStop(offset,
+    spectralCanvasColorV271(color, state.mode, signature, blackNeutral));
+  if (record.variants.size >= 8) record.variants.delete(record.variants.keys().next().value!);
+  record.variants.set(scope, converted); return converted;
+}
+
+/** Record only gradients created through this scene's adapter. Native validation
+ * happens first; invalid stops never enter the record. No browser prototype is changed. */
+function trackGradient(target: CanvasRenderingContext2D, method: GradientMethod, args: number[]): CanvasGradient {
+  const create = target[method] as (...values: number[]) => CanvasGradient;
+  const gradient = create.apply(target, args);
+  gradients.set(gradient, { method, args, stops: [], variants: new Map() });
+  const add = gradient.addColorStop;
+  gradient.addColorStop = function (offset: number, color: string) {
+    add.call(this, offset, color);
+    const record = gradients.get(this);
+    if (record) { record.stops.push([offset, color]); record.variants.clear(); }
+  };
+  return gradient;
+}
+
+/** Convert at paint time: a reused style belongs to the currently drawn object's
+ * signature, while save/restore, style getters and later normal draws keep the art. */
+function withSpectralPaint<T>(state: VisionContextState, kind: "fill" | "stroke" | "image", paint: () => T): T {
+  if (state.mode === "normal") return paint();
+  const target = state.target, fill = target.fillStyle, stroke = target.strokeStyle, shadow = target.shadowColor;
+  try {
+    if (kind === "fill") target.fillStyle = spectralStyle(fill, state);
+    if (kind === "stroke") target.strokeStyle = spectralStyle(stroke, state);
+    if (target.shadowBlur || target.shadowOffsetX || target.shadowOffsetY) target.shadowColor = spectralStyle(shadow, state) as string;
+    return paint();
+  } finally {
+    if (kind === "fill") target.fillStyle = fill;
+    if (kind === "stroke") target.strokeStyle = stroke;
+    target.shadowColor = shadow;
+  }
 }
 
 /** Local rendering adapter: never changes the browser's Canvas prototype or saved art. */
@@ -116,10 +180,21 @@ export function createVisionCanvasContext(target: CanvasRenderingContext2D, mode
   const old = states.get(target);
   if (mode === "normal") { if (old) { old.mode = mode; old.signature = undefined; } return target; }
   if (old) { old.mode = mode; old.signature = undefined; return old.proxy; }
-  const state = { target, mode } as VisionContextState;
+  const state = { target, mode, colors: new Map() } as VisionContextState;
   const methods = new Map<PropertyKey, unknown>();
   const proxy = new Proxy(target, {
     get(real, key) {
+      if (methods.has(key)) return methods.get(key);
+      if (key === "createLinearGradient" || key === "createRadialGradient" || key === "createConicGradient") {
+        const method = (...args: number[]) => trackGradient(real, key, args);
+        methods.set(key, method); return method;
+      }
+      if (key === "fill" || key === "fillRect" || key === "fillText" || key === "stroke" || key === "strokeRect" || key === "strokeText") {
+        const kind = key.startsWith("fill") ? "fill" : "stroke";
+        const method = (...args: unknown[]) => withSpectralPaint(state, kind, () =>
+          (Reflect.get(real, key, real) as (...values: unknown[]) => unknown).apply(real, args));
+        methods.set(key, method); return method;
+      }
       if (key === "drawImage") return (source: CanvasImageSource, ...args: number[]) => {
         const [width, height] = dimensions(source);
         const [x, y, w, h] = args.length === 8 ? args.slice(4) : args.length === 4 ? args : [args[0], args[1], width, height];
@@ -137,10 +212,12 @@ export function createVisionCanvasContext(target: CanvasRenderingContext2D, mode
         const density = Math.max(Math.hypot(matrix.a, matrix.b) * Math.abs(w / sourceWidth),
           Math.hypot(matrix.c, matrix.d) * Math.abs(h / sourceHeight));
         const raster = spectralRaster(state, source, Number.isFinite(density) ? density : 1);
-        if (args.length === 8) {
-          real.drawImage(raster.image, args[0] * raster.sx, args[1] * raster.sy, args[2] * raster.sx, args[3] * raster.sy, args[4], args[5], args[6], args[7]);
-        } else if (args.length === 4) real.drawImage(raster.image, args[0], args[1], args[2], args[3]);
-        else { const [w, h] = dimensions(source); real.drawImage(raster.image, args[0], args[1], w, h); }
+        withSpectralPaint(state, "image", () => {
+          if (args.length === 8) {
+            real.drawImage(raster.image, args[0] * raster.sx, args[1] * raster.sy, args[2] * raster.sx, args[3] * raster.sy, args[4], args[5], args[6], args[7]);
+          } else if (args.length === 4) real.drawImage(raster.image, args[0], args[1], args[2], args[3]);
+          else { const [w, h] = dimensions(source); real.drawImage(raster.image, args[0], args[1], w, h); }
+        });
       };
       const value = Reflect.get(real, key, real);
       if (typeof value !== "function") return value;
@@ -151,8 +228,7 @@ export function createVisionCanvasContext(target: CanvasRenderingContext2D, mode
       // Recoloring filters belong before spectral conversion. A source's skin hue
       // must not rotate an already-blue cold signature into a false warm colour.
       if (key === "filter" && state.mode !== "normal") return Reflect.set(real, key, "none", real);
-      const styled = key === "fillStyle" || key === "strokeStyle" || key === "shadowColor";
-      return Reflect.set(real, key, styled ? spectralStyle(value, state.mode, state.signature) : value, real);
+      return Reflect.set(real, key, value, real);
     },
   });
   state.proxy = proxy; states.set(target, state); states.set(proxy, state);

@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "createdAt": "2026-12-08T18:04:38.050Z",
+  "diagnosticOnly": true,
+  "scope": "Real production presentation/vocal stores. Established zero clock offset, older and newer valid poses delivered one millisecond apart after a receiver stall.",
+  "observed": {
+    "olderAccepted": true,
+    "newerAccepted": false,
+    "firstView": {
+      "receivedAt": 100,
+      "ageMs": 802,
+      "fresh": false
+    },
+    "firstVoiceAccepted": false,
+    "firstVoice": {
+      "session": "burst-proof-v271",
+      "revision": 1,
+      "seq": 1,
+      "receivedAt": 902,
+      "voice": null
+    },
+    "laterPoseAccepted": true,
+    "laterVoiceAccepted": true
+  },
+  "sourceSha256": {
+    "app/game/isles/islesHunterPresentationV269.ts": "7383f5e8ed1bef7f8e0c852b223780dda5a3313e961a47497783dba4f5581256",
+    "app/game/isles/islesVocalProtocolV270.ts": "2d1fd67466ad55db4ce596324423c9df6c73bfc6cfd7fe776f0089adbb772335",
+    "scripts/diagnose-isles-presentation-burst-v271.mjs": "d208fd785e20bccdddcf00ab438f8abc064391eea7ea9554420048a0ea1d78d2"
+  },
+  "limitations": [
+    "This deterministic reproduction establishes the packet-burst behavior, not retrospective causality of a particular browser timeout."
+  ]
+}
