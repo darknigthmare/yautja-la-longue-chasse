@@ -1415,7 +1415,8 @@ test('V21 original acolyte wardrobe requires a recruited and installed hunter at
   const base=wardrobe.companionWardrobeBaseV21(triad.expeditionMemberAppearance(id));
   const style={...base,dreadStyleId:'braided',dreadTintId:'umber',
     armorTintId:'gunmetal',laserColorId:'violet',
-    plateColorsV22:{chest:'#7A8F99',shoulder:'#72818F'}};
+    plateColorsV22:{chest:'#7A8F99',shoulder:'#72818F'},
+    plateDetailsV23:{chest:{secondary:'#AA9988',accent:'#BBCCDD',finish:'matte'}}};
   assert.equal(save.companionResidence.wardrobesV21,undefined,
     'old saves do not silently create dress-up grants');
   refused(save,{type:'set-wardrobe',id,style,expectedStyle:null},'appearance-forge');
@@ -1435,6 +1436,9 @@ test('V21 original acolyte wardrobe requires a recruited and installed hunter at
   assert.equal(gameAppearance.laserColorId,'violet');
   assert.equal(gameAppearance.piecesV146.chest.primary,'#7A8F99');
   assert.equal(gameAppearance.piecesV146.shoulder.primary,'#72818F');
+  assert.equal(gameAppearance.piecesV146.chest.secondary,'#AA9988');
+  assert.equal(gameAppearance.piecesV146.chest.accent,'#BBCCDD');
+  assert.equal(gameAppearance.piecesV146.chest.finish,'matte');
   assert.equal(gameAppearance.bodyMorphId,triad.expeditionMemberAppearance(id).bodyMorphId);
   assert.equal(gameAppearance.biomaskId,triad.expeditionMemberAppearance(id).biomaskId);
   assert.deepEqual(triad.expeditionMemberLoadout(id),triad.expeditionMemberLoadout(id),
@@ -1455,9 +1459,11 @@ test('V21 wardrobe is individual and survives reserve; invalid colors, time, gue
   save=pilot(save,'cadet-sable');save=refit(save,'cadet-sable');
   save=pilot(save,'cadet-cendre');save=refit(save,'cadet-cendre');
   const a={dreadStyleId:'braided',dreadTintId:'umber',armorTintId:'bronze',
-    laserColorId:'cyan',plateColorsV22:{chest:'#678A90'}};
+    laserColorId:'cyan',plateColorsV22:{chest:'#678A90'},
+    plateDetailsV23:{bracer:{secondary:'#AABBCC',finish:'polished'}}};
   const b={dreadStyleId:'veteran',dreadTintId:'ashen',armorTintId:'obsidian',
-    laserColorId:'amber',plateColorsV22:{shoulder:'#435866'}};
+    laserColorId:'amber',plateColorsV22:{shoulder:'#435866'},
+    plateDetailsV23:{shoulder:{accent:'#DDBBCC',finish:'matte'}}};
   save=perform(save,{type:'set-wardrobe',id:'cadet-sable',style:a,expectedStyle:null},'appearance-forge');
   save=perform(save,{type:'set-wardrobe',id:'cadet-cendre',style:b,expectedStyle:null},'appearance-forge');
   assert.deepEqual(save.companionResidence.wardrobesV21.map(x=>x.id).sort(),['cadet-cendre','cadet-sable']);
@@ -1493,6 +1499,13 @@ test('V21 wardrobe is individual and survives reserve; invalid colors, time, gue
     const imp=clone(save);
     imp.companionResidence.wardrobesV21[0].style[field]=value;
     assert.equal(residence.inspectCompanionResidence(imp.companionResidence,OWNER).status,'invalid-save');
+  }
+  for(const alteredDetail of [{chest:{finish:'gold'}},{gauntlet:{accent:'#FFFFFF'}},
+    {bracer:{secondary:'#ABC'}},{chest:{finish:'bone'}}]){
+    const altered=clone(save);
+    altered.companionResidence.wardrobesV21[0].style.plateDetailsV23=alteredDetail;
+    assert.equal(residence.inspectCompanionResidence(altered.companionResidence,OWNER).status,'invalid-save',
+      'V23 never mints a gold finish, biomask or nonexistent color zone');
   }
   for(const alteredDye of [{chest:'not-a-color'},{biomask:'#FFFFFF'},{chest:'#123'}]){
     const altered=clone(save);
