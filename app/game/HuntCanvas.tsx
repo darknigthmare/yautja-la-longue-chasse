@@ -334,6 +334,9 @@ import {
   normalizePlanetInsertionPlan, planetInsertionPressure, samePlanetInsertion,
   type ExpeditionMemberId, type PlanetInsertionPlan,
 } from "./systems/planetInsertion";
+import { companionWardrobeAppearanceV21, companionWardrobeForV21,
+  isOriginalYautjaWardrobeEligibleV21, normalizeCompanionWardrobeStyleV21,
+  type CompanionWardrobeRecordV21 } from "./systems/companionWardrobeV21";
 import {
   aidHuntCompanion, beginHuntCompanionBoarding, canAidHuntCompanion, cloneHuntInsertion,
   completeHuntCompanionBoarding, createHuntInsertion, huntInsertionLineOfSight, huntInsertionOutcome, huntInsertionPatrols,
@@ -400,6 +403,9 @@ interface HuntCanvasProps {
   insertionShipId?: ShipId;
   /** Only verified personal pledges, not the general recruitment roster. */
   loyaltyPledgedIds?: readonly ExpeditionMemberId[];
+  /** Personal outfit snapshot, read only from the current save and frozen for
+   * the hunt. No damage, movement, rights or source-locked heroes change. */
+  companionWardrobesV21?: readonly CompanionWardrobeRecordV21[];
   loadout: Loadout;
   inventory: PlayerInventory;
   difficulty: DifficultyId;
@@ -12569,6 +12575,7 @@ export default function HuntCanvas({
   insertionRunId,
   insertionShipId,
   loyaltyPledgedIds,
+  companionWardrobesV21,
   loadout,
   inventory,
   difficulty,
@@ -12614,6 +12621,11 @@ export default function HuntCanvas({
   });
   const [frozenInsertionShipId] = useState(insertionShipId);
   const [frozenLoyaltyPledges] = useState(() => new Set<ExpeditionMemberId>(loyaltyPledgedIds ?? []));
+  const [frozenCompanionWardrobesV21] = useState<CompanionWardrobeRecordV21[]>(() =>
+    (companionWardrobesV21 ?? []).filter(record =>
+      isOriginalYautjaWardrobeEligibleV21(record.id) &&
+      normalizeCompanionWardrobeStyleV21(record.style) !== null)
+      .map(record => ({ id: record.id, style: { ...record.style } })));
   const activeBindings = controlBindings ?? DEFAULT_CONTROL_BINDINGS;
   const activeAccessibility = huntAccessibility ?? DEFAULT_HUNT_ACCESSIBILITY_CANVAS_V112;
   const externallyPausedRef=useRef(externallyPaused);
@@ -13161,7 +13173,11 @@ export default function HuntCanvas({
     // player's appearance would turn a save or equipment change into an identity swap.
     assets.insertionCompanions = {};
     for (const member of game.insertion.companions) {
-      const look = expeditionMemberAppearance(member.id), kit = expeditionMemberLoadout(member.id);
+      const base = expeditionMemberAppearance(member.id);
+      const look = companionWardrobeAppearanceV21(base,
+        isOriginalYautjaWardrobeEligibleV21(member.id)
+          ? companionWardrobeForV21({ wardrobesV21: frozenCompanionWardrobesV21 }, member.id) : null);
+      const kit = expeditionMemberLoadout(member.id);
       const bank: AssetBank = { ...assets, insertionCompanions: undefined, hunterBodyFull: null, hunterMask: null, hunterDreads: null,
         hunterBodyParts: { ...assets.hunterBodyParts }, hunterNetParts: { ...assets.hunterNetParts },
         hunterArmor: { ...assets.hunterArmor }, hunterGauntlet: { base: null, lid: null } };
