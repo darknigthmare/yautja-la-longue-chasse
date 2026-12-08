@@ -7,7 +7,7 @@ import vm from "node:vm";
 import ts from "typescript";
 import {build} from "esbuild";
 import {Linter} from "eslint";
-const compiled=await build({stdin:{contents:`export * from "./app/game/save";export * from "./app/game/systems/harvestInventoryV112";`,resolveDir:process.cwd(),loader:"ts"},bundle:true,write:false,platform:"node",format:"esm",logLevel:"silent"});
+const compiled=await build({stdin:{contents:`export * from "./app/game/save";export * from "./app/game/systems/harvestInventoryV112";export {huntCargoWasExtractedV1} from "./app/game/systems/huntRetreatV1";`,resolveDir:process.cwd(),loader:"ts"},bundle:true,write:false,platform:"node",format:"esm",logLevel:"silent"});
 const api=await import("data:text/javascript;base64,"+Buffer.from(compiled.outputFiles[0].text).toString("base64"));
 const source=await readFile(new URL("../app/game/GameClient.tsx",import.meta.url),"utf8");
 const ast=ts.createSourceFile("GameClient.tsx",source,ts.ScriptTarget.Latest,true,ts.ScriptKind.TSX);
@@ -130,7 +130,7 @@ test("terminal delivery preflight retains an incompatible result without retirin
   let writes=0,clears=0;
   const bindings={saveRef,pendingTrophyCommitRef:{current:null},sessionAliveRef:{current:true},missionSettlementRef:{current:false},
     checkHuntSessionForSettlement:()=>true,activeHuntSessionRef:{current:{runId:"live"}},
-    deliverHarvestV112:api.deliverHarvestV112,setPendingHuntResult:x=>pending.push(x),setToast:x=>toasts.push(x),
+    deliverHarvestV112:api.deliverHarvestV112,huntCargoWasExtractedV1:api.huntCargoWasExtractedV1,setPendingHuntResult:x=>pending.push(x),setToast:x=>toasts.push(x),
     writeSaveWithStatus:()=>{writes++;throw Error("must not write");},clearHuntSession:()=>{clears++;}};
   const finish=callback("completeMission",bindings);
   const result={missionId:"jungle-vey",outcome:"success",harvestEncounterRunV112:0,specimensV112:[specimen],toolUseIdsV112:["jungle-vey:0:flay:prey"]};

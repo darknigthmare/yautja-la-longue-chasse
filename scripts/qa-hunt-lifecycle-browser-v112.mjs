@@ -40,6 +40,7 @@ const bundle=await build({absWorkingDir:root,entryPoints:['tests/browser/hunt-li
    const declarations=names.map(name=>'const '+name+'='+extractCallback(source,name)+';').join('\n');
    return{loader:'tsx',resolveDir,contents:
     'import {applyMissionResult,writeSaveWithStatus,reconcileSaveWrite} from "./save";\n'+
+    'import {huntCargoWasExtractedV1} from "./systems/huntRetreatV1";\n'+
     'import {normalizePlanetInsertionPlan,settleExpeditionOutcome} from "./systems/planetInsertion";\n'+
     'import {isShipId} from "./shipCatalogue";\n'+
     'import {settleClanShipMission} from "./systems/clanShipOperations";\n'+

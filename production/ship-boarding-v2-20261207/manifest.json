@@ -783,6 +783,54 @@
       "id": "v14-browser-campaign-checkpoint",
       "status": "tested-local",
       "detail": "5/5 groupes dans 4 scénarios Chromium 158 : sauvegarde initiale, blessure/IA/tir, refus, suspension/rechargement du combat, décision/retour, conflit durable et perte terminale. 8 captures, 20 empreintes conformes, 162 ressources Git exactes, 0 erreur. Vraie Handoff et APIs SaveGame ; GameClient/journal/roster complet, deux onglets réels, manette/tactile/art/performance non certifiés."
+    },
+    {
+      "category": "systems",
+      "id": "v15-atomic-campaign-settlement",
+      "status": "wired",
+      "detail": "Fonction commune GameClient : contact capturé, route, marques, journal, roster et effacement de reprise préparés ensemble ; acquittement par le propriétaire existant. Rapport : docs/ship-boarding-v15-validation-20261208.md."
+    },
+    {
+      "category": "systems",
+      "id": "v15-committed-native-receipt",
+      "status": "wired",
+      "detail": "Engagement V3 lié aux participants, au sas confirmé, aux dispositions irréversibles, aux alertes et au déshonneur déjà enregistrés ; anciennes enveloppes conservées."
+    },
+    {
+      "category": "qa",
+      "id": "v15-campaign-settlement-node",
+      "status": "tested-local",
+      "detail": "15 tests du helper de production passent, dont véritable sauvegarde/chargement, mort native, témoins manquants, sas, déshonneur et borne de transport. Inclus dans la passe 294/294 ; voir rapport V15."
+    },
+    {
+      "category": "qa",
+      "id": "v15-gameclient-owner-node",
+      "status": "tested-local",
+      "detail": "7 tests exécutent les callbacks exacts de GameClient avec les vrais writer et réconciliation : refus, confirmation perdue, garde de session, résultat périmé, clôture unique."
+    },
+    {
+      "category": "qa",
+      "id": "v15-complete-campaign-browser-software",
+      "status": "tested-local",
+      "detail": "4/4 groupes, trois scénarios et dix captures sous Chromium158 en rendu logiciel explicite ; vrais journal, roster, marques, route et checkpoint. Rendu accéléré et campagne jouée sans poses de test non qualifiés."
+    },
+    {
+      "category": "qa",
+      "id": "v15-two-page-ordered-conflict",
+      "status": "tested-local",
+      "detail": "Deux pages du même navigateur, deux propriétaires : le second règle le résultat natif puis poursuit SPACE-E24 ; deux réessais périmés conservent ses octets exacts. Aucun verrou universel des écritures simultanées revendiqué."
+    },
+    {
+      "category": "qa",
+      "id": "v15-uncertain-write-reconciliation",
+      "status": "tested-local",
+      "detail": "Écriture réellement faite puis lecture de confirmation refusée ; reçu exact récupéré sans seconde écriture primaire ni double paiement, et résultat complet conservé au rechargement."
+    },
+    {
+      "category": "qa",
+      "id": "v15-static-analysis-ci-gates",
+      "status": "wired",
+      "detail": "Checkout réduit corrigé pour native-asset-origin ; CI conserve les tests et TypeScript complet, plus lint des neuf fichiers. Lint local huit fichiers réussi ; analyses complètes locales interrompues par les limites mémoire. Lire les résultats CI du commit publié."
     }
   ]
 }
