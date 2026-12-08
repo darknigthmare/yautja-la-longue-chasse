@@ -25,7 +25,7 @@ import {
   companionBerthCapacity, companionHasRecruitment, companionHostLabel,
   companionRecruitmentDefinition, companionResidenceAvailability, companionResidenceDefinition,
   companionResidencePresence, createCompanionResidence, inspectCompanionResidence,
-  companionTrainingAvailabilityV24, cadetSparringAvailabilityV24,
+  companionTrainingAvailabilityV24, cadetSparringAvailabilityV24, cadetTrainingStationAvailabilityV25,
   type CompanionContact, type CompanionHost, type CompanionResident,
   type CompanionResidenceAction, type CompanionResidenceCommand, type CompanionResidenceContext,
   type CompanionResidenceDefinition, type CompanionResidenceObservation, type CompanionResidenceState,
@@ -37,8 +37,9 @@ import { companionWardrobeAppearanceV21, companionWardrobeBaseV21, companionWard
 import type { CompanionPilotId } from './systems/companionResidence';
 import { companionMasteryRecordForV22, companionMasterySnapshotV22,
   isCompanionMasteryEligibleV22, MASTERY_V22_LEVEL_CAP } from './systems/companionMasteryV22';
-import { CADET_DRILL_V23_FATIGUE_CAP, cadetDrillProgramV23,
+import { CADET_DRILL_V23_FATIGUE_CAP, CADET_DRILL_V23_LIMIT, cadetDrillProgramV23,
   cadetTrainingRecordForV23, cadetTrainingProofAvailableV23 } from './systems/companionTrainingV23';
+import { CADET_SPARRING_MENTORS_V25, isCadetSparringMentorV25 } from './systems/cadetMentorsV25';
 import styles from './CompanionResidencePanel.module.css';
 
 /** Controlled by the normal campaign writer. The scene supplies live world
@@ -324,8 +325,15 @@ function ResidentCard({ definition, member, state, controlled, site, stationId, 
     ? { kind:'personal', shipId:controlled.selectedShipId }
     : { kind:'clan', shipId:'avp-predator-mothership' };
   const drillAvailability = cadet ? companionTrainingAvailabilityV24(save, trainingHost, cadet.id) : null;
-  const sparringAvailability = cadet ? cadetSparringAvailabilityV24(save, trainingHost, cadet.id) : null;
+  const activeSparringMentorId = training?.active?.arenaV24 && isCadetSparringMentorV25(training.active.mentorId)
+    ? training.active.mentorId : null;
+  const sparringAvailability = cadet && activeSparringMentorId
+    ? cadetSparringAvailabilityV24(save, trainingHost, cadet.id, activeSparringMentorId) : null;
+  const trainingStationAvailability = cadet ? cadetTrainingStationAvailabilityV25(save, trainingHost, cadet.id) : null;
   const drillStationReady = ready && stationId === drillRoom && !!drillAvailability?.allowed;
+  const drillStartReady = drillStationReady && !!trainingStationAvailability?.allowed && !!nextDrillProof &&
+    (training?.fatigue ?? 0) < CADET_DRILL_V23_FATIGUE_CAP &&
+    (training?.completed.length ?? 0) < CADET_DRILL_V23_LIMIT;
   const sparringReady = drillStationReady && !!sparringAvailability?.allowed &&
     (!training?.active || training.active.site === site && training.active.shipId === trainingHost.shipId);
   const loyaltyRoom = site === 'personal' ? 'clan-archives' : 'archives';
@@ -498,14 +506,15 @@ function ResidentCard({ definition, member, state, controlled, site, stationId, 
       data-cadet-drill-v23={cadet.id} data-cadet-drill-active={training?.active ? 'yes' : 'no'}>
       <strong>Entraînement tactique · {drillProgram.title}</strong>
       <p>Une nouvelle extraction vivante avec ce cadet ouvre une séance au cercle.
-        Lance-Fendue peut encadrer l’exercice mobile lorsqu’il est installé et disponible à bord.</p>
+        Choisis un instructeur recruté, installé et disponible à bord pour encadrer l’exercice mobile.</p>
       <p>Doctrine : {training?.completed.length ? (drillProgram.specialty === 'tracking' ? 'Pistage' : 'Arrière-garde') + ' · confirmée' :
         'non acquise'} · Séances : {training?.completed.length ?? 0}
         {' '}· Fatigue : {training?.fatigue ?? 0}/{CADET_DRILL_V23_FATIGUE_CAP}.
         La fatigue baisse uniquement après une nouvelle extraction réussie.</p>
-      {training?.active?.arenaV24 ? <>
-        <CadetSparringArenaV24 key={`${cadet.id}:${training.active.arenaV24.startedRevision}`}
+      {training?.active?.arenaV24 && activeSparringMentorId ? <>
+        <CadetSparringArenaV24 key={`${cadet.id}:${training.active.arenaV24.startedRevision}:${activeSparringMentorId}`}
           cadetId={cadet.id} sessionRevision={training.active.arenaV24.startedRevision}
+          mentorId={activeSparringMentorId}
           appearance={wornAppearance ?? acolyteAppearanceV1(cadet.id)} enabled={sparringReady}
           onComplete={tape=>act({type:'finish-cadet-sparring',id:cadet.id,
             startedRevision:training.active!.arenaV24!.startedRevision,tape})}
@@ -538,21 +547,36 @@ function ResidentCard({ definition, member, state, controlled, site, stationId, 
         <p>{nextDrillProof
           ? 'Nouvelle preuve disponible : '+nextDrillProof.missionId+' · tentative '+nextDrillProof.encounterRun
           : 'Aucune nouvelle preuve : repars en chasse avec ce cadet et extrais-le vivant.'}</p>
-        <button type="button" disabled={!sparringReady || !nextDrillProof ||
-          (training?.fatigue??0)>=CADET_DRILL_V23_FATIGUE_CAP}
-          data-cadet-sparring-begin={cadet.id}
-          onClick={()=>act({type:'begin-cadet-sparring',id:cadet.id})}>Exercice mobile avec Lance-Fendue</button>
-        {!sparringAvailability?.allowed && <p>{sparringAvailability?.reason}</p>}
-        <button type="button" disabled={!drillStationReady || !nextDrillProof ||
-          (training?.fatigue??0)>=CADET_DRILL_V23_FATIGUE_CAP}
+        {!trainingStationAvailability?.allowed && <p role="status">{trainingStationAvailability?.reason}</p>}
+        {(training?.completed.length ?? 0) >= CADET_DRILL_V23_LIMIT &&
+          <p>Le dossier a atteint sa limite de séances vérifiées.</p>}
+        {CADET_SPARRING_MENTORS_V25.map(mentor => {
+          const availability = cadetSparringAvailabilityV24(save, trainingHost, cadet.id, mentor.id);
+          return <div key={mentor.id} className={styles.preparation}
+            data-cadet-mentor-choice={`${cadet.id}:${mentor.id}`}>
+            <strong>{mentor.name} · {mentor.role}</strong>
+            <p>{mentor.summary}</p>
+            <p data-cadet-mentor-availability={mentor.id}>{availability.reason}</p>
+            <button type="button" disabled={!drillStartReady || !availability.allowed}
+              data-cadet-sparring-begin={cadet.id} data-cadet-sparring-mentor={mentor.id}
+              onClick={()=>act({type:'begin-cadet-sparring',id:cadet.id,mentorId:mentor.id})}>
+              Exercice mobile avec {mentor.name}
+            </button>
+          </div>;
+        })}
+        <button type="button" disabled={!drillStartReady}
           data-cadet-drill-begin={cadet.id}
           onClick={()=>act({type:'begin-cadet-drill',id:cadet.id})}>Guider les trois situations tactiques</button>
       </>}
       {!drillStationReady && <button type="button" disabled={!ready}
         onClick={()=>navigate(drillRoom)}>Rejoindre le cercle d’entraînement</button>}
-      {training?.completed.some(receipt=>receipt.mentorId==='lance-fendue') &&
-        <p data-cadet-sparring-completed={cadet.id}>Exercices mobiles validés avec Lance-Fendue :{' '}
-          {training.completed.filter(receipt=>receipt.mentorId==='lance-fendue').length}.</p>}
+      {CADET_SPARRING_MENTORS_V25.map(mentor => {
+        const completed = training?.completed.filter(receipt => receipt.mentorId === mentor.id).length ?? 0;
+        return completed > 0 ? <p key={mentor.id} data-cadet-sparring-completed={cadet.id}
+          data-cadet-sparring-completed-mentor={mentor.id}>
+          Exercices mobiles validés avec {mentor.name} : {completed}.
+        </p> : null;
+      })}
     </section>}
     {cadet && <>
       <figure className={styles.preview} data-companion-acolyte-rig={cadet.id}>

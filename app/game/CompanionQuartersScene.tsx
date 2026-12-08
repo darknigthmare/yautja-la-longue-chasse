@@ -14,6 +14,7 @@ import residentHoundArt from './data/residentHoundArtV147.json';
 import { isResidentHoundIdV147 } from './systems/huntingHoundsV147';
 import { expeditionMemberAppearance, expeditionMemberLoadout, type ExpeditionMemberId } from './systems/planetInsertion';
 import { acolyteAppearanceV1, acolyteLoadoutV1, isAcolyteCandidateV1 } from './systems/acolyteProfilesV1';
+import { isCadetSparringMentorV25 } from './systems/cadetMentorsV25';
 import { isRareHuntCompanionV1 } from './systems/rareHuntCompanionsV1';
 import { isKnownYoungBloodV1 } from './systems/knownYoungBloodCompanionsV1';
 import { companionWardrobeAppearanceV21, companionWardrobeForV21,
@@ -116,7 +117,7 @@ export default memo(function CompanionQuartersScene({ save, site, shipId, roomId
         style={{ left:position.x, top:position.y, zIndex:floorY + (site === 'personal' ? 20 : 0) }}>
         <ResidentActor entry={entry} site={site} save={save} />
         <div className={styles.label}><strong>{entry.definition.name}</strong>
-          <span>{entry.id === 'lance-fendue' ? 'Mentor · cercle réservé' : 'Exercice en cours'}</span>
+          <span>{isCadetSparringMentorV25(entry.id) ? 'Mentor · cercle réservé' : 'Exercice en cours'}</span>
         </div>
       </div>;
     })}

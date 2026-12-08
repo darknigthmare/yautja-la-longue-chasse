@@ -108,8 +108,8 @@ export function createCadetSparringV24(cadetId: AcolyteCandidateIdV1): CadetSpar
   return { cadetId, tick: 0, phase: 0, phaseTick: 0, status: 'running',
     player: { x: 80, y: 280 }, ally: cadetId === 'cadet-cendre' ? { x: 530, y: 70 } : null,
     allyFollowing: false, actionDown: false, guardUntil: 0, blocks: 0,
-    message: cadetId === 'cadet-sable' ? 'Lance-Fendue : relève la trace avant de poursuivre.'
-      : 'Lance-Fendue : rejoins le poste, puis prépare le repli.' };
+    message: cadetId === 'cadet-sable' ? 'Le mentor demande de relever la trace avant de poursuivre.'
+      : 'Le mentor demande de rejoindre le poste, puis de préparer le repli.' };
 }
 
 export function cadetSparringSceneV24(state: CadetSparringStateV24): CadetSparringSceneV24 {
@@ -191,7 +191,7 @@ export function stepCadetSparringV24(state: CadetSparringStateV24,
         }
         if (action) {
           if (at(next.player, EXIT) && at(next.ally, EXIT)) {
-            next.status = 'success'; next.message = 'Partenaire évacué. Lance-Fendue valide la piste et le retour.';
+            next.status = 'success'; next.message = 'Partenaire évacué. La piste et le retour sont prêts à être confirmés par le mentor.';
           } else next.message = 'Le sas attend le chasseur ET son partenaire. Reviens vers l’allié s’il a perdu ta piste.';
         }
       }
@@ -221,7 +221,7 @@ export function stepCadetSparringV24(state: CadetSparringStateV24,
       }
     } else if (next.phase === 2 && action) {
       if (at(next.player, EXIT) && next.ally?.x === 80 && next.blocks === GUARD_PULSES.length) {
-        next.status = 'success'; next.message = 'Passage verrouillé après évacuation. Lance-Fendue valide l’arrière-garde.';
+        next.status = 'success'; next.message = 'Passage verrouillé après évacuation. L’arrière-garde est prête à être confirmée par le mentor.';
       } else next.message = 'Rejoins le sas pour fermer derrière le groupe.';
     }
   }

@@ -6,6 +6,8 @@ Lot développé à partir de `2ca32887c5ffad4a9cc42cf04d17b8ca38577421`, sur la 
 
 Les sept suites Node du lot passent : **145 tests, aucun échec** — 119 pour entraînement, chasse, résidence et catalogue, plus 26 pour les registres de propriété et de châssis concernés par les corrections de types. ESLint et le contrôle TypeScript global passent. Les limites de recette sont consignées dans la section Validation. Cette livraison sur branche ne constitue pas une fusion ni une publication Vercel.
 
+**Évolution V25 :** le [raccordement de Dhar’sek et le choix du mentor](acolytes-mentors-clan-v25.md) étendent ces exercices sans changer leur moteur. Cette suite précise la réservation du cercle, la compatibilité des anciennes séances et les nouvelles preuves de recette ; les résultats V24 ci-dessous restent ceux de leur lot d’origine.
+
 ## Accès en jeu
 
 1. Recruter Saar-Kesh ou Vrakh-Sen par leur parcours existant, puis installer leur alcôve sur une coque autorisée.

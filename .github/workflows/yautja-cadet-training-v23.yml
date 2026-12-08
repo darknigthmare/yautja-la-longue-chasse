@@ -1,4 +1,4 @@
-name: Yautja V23–V24 Cadet Training — station, mentor and movement QA
+name: Yautja V23–V25 Cadet Training — station, mentors and movement QA
 
 on:
   pull_request:
@@ -7,6 +7,7 @@ on:
       - 'app/game/systems/companionTrainingV23.ts'
       - 'app/game/systems/companionMasteryV22.ts'
       - 'app/game/systems/cadetSparringV24.ts'
+      - 'app/game/systems/cadetMentorsV25.ts'
       - 'app/game/systems/ownershipRegistryV1.ts'
       - 'app/game/systems/mobility/chassisV21.ts'
       - 'app/game/CadetSparringArenaV24.*'
@@ -21,6 +22,8 @@ on:
       - 'tests/hunt-insertion.test.mjs'
       - 'tests/cadet-sparring-v24.test.mjs'
       - 'tests/helpers/cadet-sparring-v24.mjs'
+      - 'tests/fixtures/cadet-mentors-v25/**'
+      - 'scripts/qa-cadet-mentors-v25.mjs'
       - 'tests/acquisition-progression-v1.test.mjs'
       - 'tests/ownership-workshops-v1.test.mjs'
       - 'tests/mobility-multi-chassis-v21.test.mjs'
@@ -32,6 +35,7 @@ on:
       - 'app/game/systems/companionTrainingV23.ts'
       - 'app/game/systems/companionMasteryV22.ts'
       - 'app/game/systems/cadetSparringV24.ts'
+      - 'app/game/systems/cadetMentorsV25.ts'
       - 'app/game/systems/ownershipRegistryV1.ts'
       - 'app/game/systems/mobility/chassisV21.ts'
       - 'app/game/CadetSparringArenaV24.*'
@@ -46,6 +50,8 @@ on:
       - 'tests/hunt-insertion.test.mjs'
       - 'tests/cadet-sparring-v24.test.mjs'
       - 'tests/helpers/cadet-sparring-v24.mjs'
+      - 'tests/fixtures/cadet-mentors-v25/**'
+      - 'scripts/qa-cadet-mentors-v25.mjs'
       - 'tests/acquisition-progression-v1.test.mjs'
       - 'tests/ownership-workshops-v1.test.mjs'
       - 'tests/mobility-multi-chassis-v21.test.mjs'
@@ -119,13 +125,16 @@ jobs:
       - name: Generate project types
         run: node node_modules/next/dist/bin/next typegen
       - name: Typecheck all game modules
-        run: npm run typecheck
+        run: >-
+          node --max-old-space-size=2816 --max-semi-space-size=16
+          node_modules/typescript/bin/tsc --noEmit --incremental false
       - name: Lint station, mentor, moving arena and owning reducer
         run: >-
           node node_modules/eslint/bin/eslint.js --max-warnings=0
           app/game/systems/companionTrainingV23.ts
           app/game/systems/companionMasteryV22.ts
           app/game/systems/cadetSparringV24.ts
+          app/game/systems/cadetMentorsV25.ts
           app/game/systems/ownershipRegistryV1.ts
           app/game/systems/mobility/chassisV21.ts
           app/game/systems/companionResidence.ts
@@ -136,3 +145,7 @@ jobs:
           app/game/CadetSparringArenaV24.tsx
           tests/cadet-sparring-v24.test.mjs
           tests/helpers/cadet-sparring-v24.mjs
+          tests/companion-residence.test.mjs
+          tests/fixtures/cadet-mentors-v25/fixture.tsx
+          tests/fixtures/cadet-mentors-v25/campaign.mjs
+          scripts/qa-cadet-mentors-v25.mjs

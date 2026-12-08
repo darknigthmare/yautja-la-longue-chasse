@@ -34,6 +34,7 @@ import { companionMasteryRecordForV22, companionMasterySnapshotV22,
   isCompanionMasteryEligibleV22 } from "./companionMasteryV22";
 import { cadetTrainingRecordForV23, cadetTrainingDoctrineV23,
   cadetTrainingProofAvailableV23 } from "./companionTrainingV23";
+import { cadetSparringMentorV25 } from "./cadetMentorsV25";
 
 /**
  * Catalogue de lecture, NON fournisseur d'acquisition.
@@ -676,6 +677,9 @@ function companionProfiles(save: SaveGame): AcquisitionProgressionProfileV1[] {
           "séances", trainingV23 ? "runtime" : "missing"),
         stat("trainingV24MentorSessions", "Exercices mobiles validés avec Lance-Fendue", trainingV23
           ? trainingV23.completed.filter(receipt => receipt.mentorId === 'lance-fendue').length : null,
+          "séances", trainingV23 ? "runtime" : "missing"),
+        stat("trainingV25AshScarSessions", "Exercices mobiles validés avec " + cadetSparringMentorV25('ash-scar')!.name, trainingV23
+          ? trainingV23.completed.filter(receipt => receipt.mentorId === 'ash-scar').length : null,
           "séances", trainingV23 ? "runtime" : "missing"),
         stat("trainingV23Fatigue", "Fatigue du cadet à la salle d'entraînement", trainingV23?.fatigue ?? null,
           "/60", trainingV23 ? "runtime" : "missing"),

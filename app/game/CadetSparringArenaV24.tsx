@@ -3,7 +3,9 @@
 /* eslint-disable @next/next/no-img-element -- existing measured companion artwork */
 import { useCallback, useEffect, useId, useRef, useState, useSyncExternalStore, type KeyboardEvent, type PointerEvent } from 'react';
 import HunterRigPreview from './HunterRigPreview';
+import HomeworldNpcSpriteV84 from './HomeworldNpcSpriteV84';
 import { COMPANION_PILOT_ART } from './companionPilotArt';
+import { CLAN_SHIP_CREW_ART_ROLES, clanShipCrewArtIdentity } from './clanShipCrew';
 import { HUNTER_RIG_CANVAS } from './hunterRig';
 import type { HunterAppearance } from './types';
 import { acolyteAppearanceV1, acolyteLoadoutV1, acolyteProfileV1, type AcolyteCandidateIdV1 } from './systems/acolyteProfilesV1';
@@ -13,11 +15,14 @@ import {
   createCadetSparringV24, stepCadetSparringV24, cadetSparringSceneV24,
   type CadetSparringFrameV24, type CadetSparringInputV24,
 } from './systems/cadetSparringV24';
+import { cadetSparringMentorV25, cadetSparringCoachingV25,
+  type CadetSparringMentorIdV25 } from './systems/cadetMentorsV25';
 import styles from './CadetSparringArenaV24.module.css';
 
 export interface CadetSparringArenaV24Props {
   cadetId: AcolyteCandidateIdV1;
   sessionRevision: number;
+  mentorId?: CadetSparringMentorIdV25;
   enabled: boolean;
   appearance?: HunterAppearance;
   onComplete: (tape: CadetSparringFrameV24[]) => boolean;
@@ -39,7 +44,7 @@ const CONTROLS: readonly { control: Control; label: string; glyph: string }[] = 
 ];
 const TICK_MS = 1000 / CADET_SPARRING_V24_TICK_HZ;
 const PLAYER_WIDTH = 52;
-const MENTOR_ART = COMPANION_PILOT_ART['lance-fendue'];
+const LANCE_FENDUE_ART = COMPANION_PILOT_ART['lance-fendue'];
 const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)';
 const reducedMotionSnapshot = () => window.matchMedia(REDUCED_MOTION_QUERY).matches;
 const reducedMotionServerSnapshot = () => true;
@@ -53,10 +58,10 @@ function subscribeReducedMotion(notify: () => void) {
  * attempt; a reload restarts it, and only its replayable input tape is offered
  * to the residence transaction. A successful animation is not a saved reward. */
 export default function CadetSparringArenaV24(props: CadetSparringArenaV24Props) {
-  return <CadetSparringAttemptV24 key={`${props.cadetId}:${props.sessionRevision}`} {...props} />;
+  return <CadetSparringAttemptV24 key={`${props.cadetId}:${props.sessionRevision}:${props.mentorId ?? 'lance-fendue'}`} {...props} />;
 }
 
-function CadetSparringAttemptV24({ cadetId, sessionRevision, enabled, appearance, onComplete, onCancel }: CadetSparringArenaV24Props) {
+function CadetSparringAttemptV24({ cadetId, sessionRevision, mentorId = 'lance-fendue', enabled, appearance, onComplete, onCancel }: CadetSparringArenaV24Props) {
   const [view, setView] = useState(() => ({ game: createCadetSparringV24(cadetId), moving: false, facing: 1 as -1 | 1 }));
   const [playing, setPlaying] = useState(false);
   const [lastEnabled, setLastEnabled] = useState(enabled);
@@ -81,6 +86,7 @@ function CadetSparringAttemptV24({ cadetId, sessionRevision, enabled, appearance
   const scene = cadetSparringSceneV24(game);
   const running = enabled && playing && game.status === 'running';
   const cadet = acolyteProfileV1(cadetId)!;
+  const mentor = cadetSparringMentorV25(mentorId)!;
   const secondsLeft = Math.ceil((CADET_SPARRING_V24_MAX_TICKS - game.tick) / CADET_SPARRING_V24_TICK_HZ);
   const actionLabel = cadetId === 'cadet-cendre' && game.phase === 1 ? 'Parer' : 'Scanner / agir';
 
@@ -162,7 +168,7 @@ function CadetSparringAttemptV24({ cadetId, sessionRevision, enabled, appearance
         pendingActionRef.current = false;
         setPlaying(false);
         setNotice(runtime.game.status === 'success'
-          ? 'Exercice réussi. Fais confirmer le compte rendu par Lance-Fendue.'
+          ? `Exercice réussi. Fais confirmer le compte rendu par ${mentor.name}.`
           : 'Tentative interrompue. Tu peux recommencer sans consommer la preuve de chasse.');
         return;
       }
@@ -171,7 +177,7 @@ function CadetSparringAttemptV24({ cadetId, sessionRevision, enabled, appearance
     frame = requestAnimationFrame(tick);
     const controls = controlsRef.current;
     return () => { cancelAnimationFrame(frame); controls.clear(); pendingActionRef.current = false; };
-  }, [enabled, playing, pause]);
+  }, [enabled, playing, pause, mentor.name]);
 
   function begin() {
     if (!enabled || inputLimit || runtimeRef.current.game.status !== 'running') return;
@@ -255,14 +261,21 @@ function CadetSparringAttemptV24({ cadetId, sessionRevision, enabled, appearance
   }
 
   return <section className={styles.panel} data-cadet-sparring-v24={cadetId}
+    data-sparring-mentor={mentorId}
     data-sparring-session={sessionRevision} data-sparring-status={game.status}
     data-sparring-paused={running ? 'no' : 'yes'} data-sparring-tick={game.tick} data-sparring-phase={game.phase}
     data-sparring-phase-tick={game.phaseTick}>
     <header className={styles.header}>
-      <div className={styles.mentor} aria-hidden="true"><img src={MENTOR_ART.src} alt="" draggable={false} /></div>
+      <div className={styles.mentor} aria-hidden="true">
+        {mentorId === 'ash-scar'
+          ? <span className={styles.mentorAnchor}><HomeworldNpcSpriteV84
+            npcId={clanShipCrewArtIdentity('ash-scar')} role={CLAN_SHIP_CREW_ART_ROLES['ash-scar']}
+            height={64} facing={-1} /></span>
+          : <img src={LANCE_FENDUE_ART.src} alt="" draggable={false} />}
+      </div>
       <div><span className={styles.eyebrow}>Cercle d’entraînement</span>
         <h6>{cadet.name} · exercice supervisé</h6>
-        <p>Lance-Fendue observe et valide ton parcours.</p>
+        <p>{mentor.name} · {mentor.role}</p>
       </div>
     </header>
     <div className={styles.progress}>
@@ -270,6 +283,9 @@ function CadetSparringAttemptV24({ cadetId, sessionRevision, enabled, appearance
       <span>{secondsLeft} s</span>
     </div>
     <p className={styles.instruction}>{scene.instruction}</p>
+    <p className={styles.coaching} data-sparring-coaching={mentorId}>
+      {cadetSparringCoachingV25(mentorId, cadetId, game.phase)}
+    </p>
     <div ref={areaRef} className={styles.controlsArea} tabIndex={0} role="group"
       aria-label={`Arène d’entraînement de ${cadet.name}`} aria-describedby={hintId}
       onKeyDown={event => keyboard(event, true)} onKeyUp={event => keyboard(event, false)}
@@ -354,11 +370,11 @@ function CadetSparringAttemptV24({ cadetId, sessionRevision, enabled, appearance
         ? <button type="button" data-sparring-pause onClick={() => pause()}>Pause</button>
         : <button type="button" data-sparring-start disabled={!enabled || inputLimit} onClick={begin}>{game.tick ? 'Reprendre' : 'Lancer l’exercice'}</button>)}
       {game.status === 'success' && <button type="button" data-sparring-submit disabled={!enabled || recorded} onClick={record}>
-        {recorded ? 'Compte rendu enregistré' : 'Confirmer avec Lance-Fendue'}</button>}
+        {recorded ? 'Compte rendu enregistré' : `Confirmer avec ${mentor.name}`}</button>}
       <button type="button" data-sparring-restart disabled={recorded} onClick={restart}>Recommencer</button>
       <button type="button" data-sparring-cancel disabled={recorded} onClick={cancel}>Annuler la séance</button>
     </div>
-    {!enabled && <p className={styles.notice}>Le cercle, le cadet et Lance-Fendue doivent être disponibles sur ce vaisseau pour continuer.</p>}
+    {!enabled && <p className={styles.notice}>Le cercle, le cadet et {mentor.name} doivent être disponibles sur ce vaisseau pour continuer.</p>}
     <p className={styles.notice} role="status" aria-live="polite">{notice}</p>
   </section>;
 }

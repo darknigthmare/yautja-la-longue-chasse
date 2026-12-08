@@ -1,0 +1,131 @@
+{
+  "scope": "Source snapshot immediately after successful V25 browser QA; no gameplay or fixture source changed after that run.",
+  "baseCommit": "edd5e1cd369527f1cb15d187a338dfa19f5daade",
+  "baseCommitMeaning": "The browser report sourceCommit and Git asset provenance identify the parent commit; the tested JavaScript was bundled from the modified V25 working tree.",
+  "sources": [
+    {
+      "path": "app/game/CadetSparringArenaV24.module.css",
+      "bytes": 3534,
+      "sha256": "526e3130ee797089b9704b99a584026773b7a6143ed271d419db775260b1cb11"
+    },
+    {
+      "path": "app/game/CadetSparringArenaV24.tsx",
+      "bytes": 21843,
+      "sha256": "362ec2ca9547804618235df56a649cc372ffa18dd347a29af76e15a0402c090d"
+    },
+    {
+      "path": "app/game/CompanionQuartersScene.tsx",
+      "bytes": 12382,
+      "sha256": "cddbfde2f56d6c560d18923d690e71be8866cb0f09a1bfe19fc88448e39526ba"
+    },
+    {
+      "path": "app/game/CompanionResidencePanel.tsx",
+      "bytes": 56633,
+      "sha256": "69a5d3504e4d7cb9d074e8da611d713dceed9db06be420a86adc722c4e07aab1"
+    },
+    {
+      "path": "app/game/systems/acquisitionProgressionV1.ts",
+      "bytes": 59357,
+      "sha256": "2fca2620f66e0ffccd7c969e3436542e7ca03999c9afecf4fd743004fcf10c1b"
+    },
+    {
+      "path": "app/game/systems/cadetMentorsV25.ts",
+      "bytes": 2900,
+      "sha256": "4fa9a64757265aa758d7e710bce623fcd978c399526f6703be06e10f3245d0bc"
+    },
+    {
+      "path": "app/game/systems/cadetSparringV24.ts",
+      "bytes": 14628,
+      "sha256": "6e263ae9d340993006060d07ebd5c6b26a068f8875d7a152b80c33e01aa61fcc"
+    },
+    {
+      "path": "app/game/systems/companionResidence.ts",
+      "bytes": 129263,
+      "sha256": "8ac2fd61f4db131e204b3bac69e89e2dc7f302417be57cf32560046daa0989dd"
+    },
+    {
+      "path": "app/game/systems/companionTrainingV23.ts",
+      "bytes": 14227,
+      "sha256": "583d7bc6e2dc9727057c9459bff7f0f59ce60ded127052dfd6e787c7a7c830b5"
+    },
+    {
+      "path": "package-lock.json",
+      "bytes": 392821,
+      "sha256": "46cee2f3e51c7258b618a6668228cf907d9a2df9c5febe82227f61cdc7bd46d9"
+    },
+    {
+      "path": "scripts/qa-cadet-mentors-v25.mjs",
+      "bytes": 19021,
+      "sha256": "e2c1be02ed07b841777ea9631a53c9a378916bf903c48791e5658cf22109081d"
+    },
+    {
+      "path": "tests/companion-residence.test.mjs",
+      "bytes": 158032,
+      "sha256": "d6a650749234eef26095d673cdfd3865fe8dcc6311922d51cc5843f8d12f177a"
+    },
+    {
+      "path": "tests/fixtures/cadet-mentors-v25/campaign.mjs",
+      "bytes": 10870,
+      "sha256": "06f1cb80af9d28ee32b4073c68f4ff263a44a487c2cf42d7475a674d9decf218"
+    },
+    {
+      "path": "tests/fixtures/cadet-mentors-v25/fixture.tsx",
+      "bytes": 5734,
+      "sha256": "6a1b8d86bd377c3a0cc2986fc026d80527d83b5c8512ec038bae2ebf4ac15436"
+    },
+    {
+      "path": "tests/helpers/cadet-sparring-v24.mjs",
+      "bytes": 2963,
+      "sha256": "1f8f663d21d21a9f029ec5bb362fda45d9ce752937974f025b00a91746a90392"
+    },
+    {
+      "path": "tests/helpers/homeworld-scene-ssr-v78.mjs",
+      "bytes": 2288,
+      "sha256": "3f584f4c7d49d5e39abc99488db144091b61d4c54ee6bde0b00c16e613ea935a"
+    }
+  ],
+  "executedBundles": [
+    {
+      "path": "fixture.js",
+      "bytes": 7368535,
+      "sha256": "25a5a731a47fac14fe76551aa8c09c83236514c5c45c2b8f8b1a80ef91040f8f"
+    },
+    {
+      "path": "fixture.css",
+      "bytes": 14444,
+      "sha256": "0d7c9ff3eea7919ff42fe68a6daf30e7a3af6dfaa57c7ab91b994b2691caf8e3"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "browser-report.json",
+      "bytes": 16683,
+      "sha256": "f9bf2c1f7a95122196e31b56afe0fe0ecd58adb50d96a3176ed03b65f5230a2e"
+    },
+    {
+      "path": "ash-scar-desktop.png",
+      "bytes": 159842,
+      "sha256": "49cdf1be3cc40df5ba948f22693cf0c0e02abe088fff9ac9cb36df3d4cfd7cdc"
+    },
+    {
+      "path": "ash-scar-mobile.png",
+      "bytes": 85158,
+      "sha256": "2995523ac7a601ae3dca9bd91be68c824c18e32b879e75dafe8d84884d41be00"
+    },
+    {
+      "path": "lance-fendue-desktop.png",
+      "bytes": 158871,
+      "sha256": "8e5daa7b434fd1802ecc6bf93fe4ba92066af73a0db1c74d051921b960a76cb6"
+    },
+    {
+      "path": "lance-fendue-mobile.png",
+      "bytes": 84489,
+      "sha256": "8e40cb987d863b23a50d5d7cc2fdf54e70a1f8d0176f26c34e9d9107641cc167"
+    },
+    {
+      "path": "panel-ash-scar-completed.png",
+      "bytes": 63350,
+      "sha256": "6741c1dd50d8961f83fc2c6d40d789d49f39d39cdc173cba5b72dd753f20a8cc"
+    }
+  ]
+}

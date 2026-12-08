@@ -3,6 +3,7 @@ import { isAcolyteCandidateV1, type AcolyteCandidateIdV1 } from "./acolyteProfil
 import { validCompanionMasteryReceiptV22, type CompanionMasteryReceiptV22 } from "./companionMasteryV22";
 import { replayCadetSparringV24, validCadetSparringTapeV24,
   type CadetSparringFrameV24 } from "./cadetSparringV24";
+import { isCadetSparringMentorV25, type CadetSparringMentorIdV25 } from "./cadetMentorsV25";
 
 /**
  * V23 — ACTUAL workshop station and authoring bridge for the TWO original cadets.
@@ -117,7 +118,7 @@ export interface CadetDrillProofV23 {
 export interface CadetDrillReceiptV23 {
   proof: CadetDrillProofV23;
   choiceIds: string[];
-  mentorId: "player" | "lance-fendue";
+  mentorId: "player" | CadetSparringMentorIdV25;
   completedRevision: number;
   /** Added only by a successful replay of the V24 movement exercise. */
   arenaV24?: CadetSparringLeaseV24 & { tape: CadetSparringFrameV24[] };
@@ -128,7 +129,7 @@ export interface CadetDrillSessionV23 {
   site: "personal" | "clan";
   shipId: string;
   choiceIds: string[];
-  mentorId: "player" | "lance-fendue";
+  mentorId: "player" | CadetSparringMentorIdV25;
   /** The station reservation survives reload. An unfinished movement attempt
    * restarts from the entrance; it never becomes a completion on reload. */
   arenaV24?: CadetSparringLeaseV24;
@@ -153,6 +154,17 @@ const exact = (obj: Record<string, unknown>, fields: readonly string[]) =>
 const safeCount = (n: unknown) => Number.isSafeInteger(n) && Number(n) >= 0;
 const safeText = (t: unknown) => typeof t === "string" && t.length >= 1 && t.length <= 160 &&
   t.trim() === t && !/[\x00-\x1f\x7f]/.test(t);
+function validChoiceIds(raw: unknown, maximum: number): raw is string[] {
+  if (!Array.isArray(raw) || Object.getPrototypeOf(raw) !== Array.prototype || raw.length > maximum ||
+      Reflect.ownKeys(raw).length !== raw.length + 1) return false;
+  // Array#every skips holes and invokes accessors. Inspect the data properties
+  // before reading a choice so imported in-memory saves cannot skip a stage.
+  for (let index = 0; index < raw.length; index += 1) {
+    const descriptor = Object.getOwnPropertyDescriptor(raw, String(index));
+    if (!descriptor?.enumerable || !('value' in descriptor) || !safeText(descriptor.value)) return false;
+  }
+  return true;
+}
 const validProof = (proof: unknown): proof is CadetDrillProofV23 =>
   plain(proof) && exact(proof, ["missionId", "encounterRun", "runId"]) &&
   safeText(proof.missionId) && safeCount(proof.encounterRun) && safeText(proof.runId);
@@ -207,16 +219,16 @@ export function validCadetTrainingRecordV23(raw: unknown): raw is CadetTrainingR
     if (!exact(receipt, ["proof", "choiceIds", "mentorId", "completedRevision", ...(arena ? ['arenaV24'] : [])]) ||
         !validProof(receipt.proof) ||
         !safeCount(receipt.completedRevision) || Number(receipt.completedRevision) < 1 ||
-        !Array.isArray(receipt.choiceIds))
+        !validChoiceIds(receipt.choiceIds, program.stages.length))
       return false;
     if (arena) {
-      if (receipt.mentorId !== 'lance-fendue' || receipt.choiceIds.length !== 0 ||
+      if (!isCadetSparringMentorV25(receipt.mentorId) || receipt.choiceIds.length !== 0 ||
           !plain(receipt.arenaV24) || !exact(receipt.arenaV24, ['version', 'startedRevision', 'tape']) ||
           !validArenaLeaseV24(receipt.arenaV24) ||
           Number(receipt.arenaV24.startedRevision) >= Number(receipt.completedRevision) ||
           !verifiedTapeV24(raw.id, receipt.arenaV24.tape)) return false;
     } else if (receipt.mentorId !== 'player' || receipt.choiceIds.length !== program.stages.length ||
-        !receipt.choiceIds.every(safeText) || !acceptedChoices(program, receipt.choiceIds)) return false;
+        !acceptedChoices(program, receipt.choiceIds)) return false;
     const key = receipt.proof.missionId + ":" + receipt.proof.encounterRun;
     if (used.has(key)) return false;
     used.add(key);
@@ -227,14 +239,14 @@ export function validCadetTrainingRecordV23(raw: unknown): raw is CadetTrainingR
     const arena = Object.hasOwn(active, 'arenaV24');
     if (!exact(active, ["proof", "site", "shipId", "choiceIds", "mentorId", ...(arena ? ['arenaV24'] : [])]) ||
         !validProof(active.proof) || !["personal", "clan"].includes(String(active.site)) ||
-        !safeText(active.shipId) || !Array.isArray(active.choiceIds) ||
+        !safeText(active.shipId) || !validChoiceIds(active.choiceIds, program.stages.length) ||
         used.has(active.proof.missionId + ":" + active.proof.encounterRun)) return false;
     if (arena) {
-      if (active.mentorId !== 'lance-fendue' || active.choiceIds.length !== 0 ||
+      if (!isCadetSparringMentorV25(active.mentorId) || active.choiceIds.length !== 0 ||
           !plain(active.arenaV24) || !exact(active.arenaV24, ['version', 'startedRevision']) ||
           !validArenaLeaseV24(active.arenaV24)) return false;
     } else if (active.mentorId !== 'player' || active.choiceIds.length >= program.stages.length ||
-        !active.choiceIds.every(safeText) || !acceptedChoices(program, active.choiceIds)) return false;
+        !acceptedChoices(program, active.choiceIds)) return false;
   }
   return true;
 }

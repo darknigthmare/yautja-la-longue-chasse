@@ -1,5 +1,12 @@
 # Production gameplay — Recrutements, fidélité, équipements et propriétés
 
+## V25 — Dhar’sek et le choix d’un instructeur réel
+
+- **[Contrat des mentors V25](acolytes-mentors-clan-v25.md)** : Dhar’sek « Balafre de Cendre » rejoint Lance-Fendue après son accord du Clan Ship et son installation gérée sur la coque du cadet. Un poste historique seul ne suffit pas.
+- **[Identités et conseils](../../app/game/systems/cadetMentorsV25.ts)**, **[choix au cercle](../../app/game/CompanionResidencePanel.tsx)** : deux mentors pour les mêmes exercices V24, conseils par phase, portrait propre et comptes rendus attribués à l’instructeur réservé ; les doctrines et récompenses restent inchangées.
+- **[Réservation et compatibilité](../../app/game/systems/companionResidence.ts)** : une nouvelle séance par cercle, un seul cadet par mentor, anciennes séances textuelles conservées, interruption pendant une opération et annulation après transfert/réserve/suspension. Le rite Elder V168 reste un parcours du joueur.
+- **Validation locale :** 153 tests Node réussis ; quatre combinaisons cadet/mentor jouées dans Chromium, tactile, pause, refus d’écriture et rechargement vérifiés. [Recette, captures et portée exacte](acolytes-mentors-clan-v25.md#vérification-du-lot) conservées dans le dépôt ; la CI, la fusion et la publication restent distinctes.
+
 ## V24 — Lance-Fendue et exercices mobiles des deux cadets
 
 - **[Livraison et contrat V24](acolytes-mentorat-arene-v24.md)** : mentor recruté, installé sur la coque et disponible ; une seule séance à la fois, présence déplacée de l’alcôve au cercle.
