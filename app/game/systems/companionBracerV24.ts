@@ -92,6 +92,7 @@ export function wearAcolyteBracerV25(record:AcolyteBracerV24,
   outcome:{runId:string;missionId:MissionId;encounterRun:number;health:number;maxHealth:number}):AcolyteBracerV24 {
   if(!record.worn || record.lastWearV25?.runId===outcome.runId ||
     !normalizeAcolyteBracerV24(record) || !outcome.runId || outcome.runId.length>160 ||
+    /[\x00-\x1f\x7f]/.test(outcome.runId) ||
     !MISSIONS_V25.includes(outcome.missionId) ||
     !Number.isSafeInteger(outcome.encounterRun) || outcome.encounterRun<0 ||
     !Number.isFinite(outcome.health) || !Number.isFinite(outcome.maxHealth) ||
