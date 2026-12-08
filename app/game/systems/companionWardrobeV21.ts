@@ -8,7 +8,7 @@ import { knownYoungBloodProfileV1 } from "./knownYoungBloodCompanionsV1";
  * biomasks, weapons, DNA mutations, boosts, a rank or a recruitment ticket.
  * Known film guests remain source locked; new original heirs remain independent.
  */
-export const WARDROBE_DREAD_STYLES_V21 = ["classic", "ringed", "braided", "veteran"] as const satisfies readonly DreadStyleId[];
+export const WARDROBE_DREAD_STYLES_V21 = ["classic", "ringed", "braided", "veteran", "elder", "temple", "feral", "huntress"] as const satisfies readonly DreadStyleId[];
 export const WARDROBE_DREAD_TINTS_V21 = ["obsidian", "umber", "ashen"] as const satisfies readonly DreadTintId[];
 export const WARDROBE_ARMOR_TINTS_V21 = ["bronze", "gunmetal", "obsidian"] as const satisfies readonly ArmorTintId[];
 export const WARDROBE_LASER_TINTS_V21 = ["amber", "cyan", "crimson", "violet", "electric"] as const satisfies readonly LaserColorId[];
