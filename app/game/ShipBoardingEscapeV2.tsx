@@ -465,10 +465,11 @@ export default function ShipBoardingEscapeV2({
               label={expeditionMember(member.id)?.name ?? "Acolyte Yautja"} />
           </Suspense>
         </div>)}
-      {state.contacts.filter(enemy => enemy.status === "active" &&
+      {state.contacts.filter(enemy =>
         Math.abs(enemy.at - state.progress) < 630).map(enemy =>
         <div className={styles.escapeStageContact} key={enemy.id}
           aria-hidden="true" data-contact-kind={enemy.kind}
+          data-contact-status={enemy.status}
           data-observed-height-v9={enemy.yV9 !== undefined}
           style={{ left: screenX(enemy.at),
             ...(state.returnWorldV7 && enemy.yV9 !== undefined &&
