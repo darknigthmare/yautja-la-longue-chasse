@@ -6,6 +6,7 @@ import {MobilityHeldControls,MobilityPadGate,type MobilityControl} from './syste
 import {controlActionShortcut} from './controlBindingLabels';
 import {mobilityDefinition} from './systems/mobility/catalogue';
 import {vehicleLiveryForV20} from './systems/mobility/vehicleLiveryV20';
+import {ownedChassisV21} from './systems/mobility/chassisV21';
 import {shipHullPaintMatrix} from './systems/shipAppearance';
 import {COURSE_STEP,COURSE_MAX_TICKS,mobilityCourseLayout,mobilityYardNpcs,parkedAtDepot,type MobilityInput} from './systems/mobility/course';
 import {MobilityDriveController,type MobilityWriter} from './systems/mobility/controller';
@@ -25,8 +26,8 @@ export default function MobilityDrivingYard(props:Props){
  const latest=useRef(props),pauseRef=useRef(true),held=useRef(new MobilityHeldControls()),padGate=useRef(new MobilityPadGate()),neutralRef=useRef(false),canvasRef=useRef<SVGSVGElement|null>(null);
  const active=props.state.active!;
  const model=mobilityDefinition(active.modelId)!;
- const vehiclePaint=active.loaned?null:
-   vehicleLiveryForV20(props.state.owned.find(item=>item.id===active.modelId));
+ const activeOwnedChassis=active.loaned?null:ownedChassisV21(props.state,active.modelId,active.chassisIdV21);
+ const vehiclePaint=activeOwnedChassis?vehicleLiveryForV20(activeOwnedChassis):null;
  const vehiclePaintFilterId="vehicle-livery-v20-"+useId().replace(/[^a-zA-Z0-9_-]/g,"");
  const delivery=active.route==='forge-delivery';
  const dunes=active.route==='dunes-crossing';
@@ -122,7 +123,8 @@ export default function MobilityDrivingYard(props:Props){
    <span>Balises <b>{course.checkpoint}/3</b></span><span>Retour cargo <b>{course.cargoDelivered?'effectué':'à faire'}</b></span>
   </div>
   <svg ref={canvasRef} viewBox="0 0 1000 620" role="img" tabIndex={0} aria-label={layout.name+', sas au sud-ouest, trois balises numérotées et carré de chargement'} className={styles.track}
-    data-owned-vehicle-livery-v20={vehiclePaint?.body??'original'}>
+    data-owned-vehicle-livery-v20={vehiclePaint?.body??'original'}
+    data-physical-chassis-v21={active.chassisIdV21??'historical'}>
    {vehiclePaint?.body&&<defs><filter id={vehiclePaintFilterId} colorInterpolationFilters="sRGB">
      <feColorMatrix type="matrix" values={shipHullPaintMatrix(vehiclePaint.body)}/>
    </filter></defs>}
@@ -144,6 +146,20 @@ export default function MobilityDrivingYard(props:Props){
     {vehiclePaint?.trim&&<path d="M-31 -24 L16 -24 L31 -10" fill="none"
       stroke={vehiclePaint.trim} strokeWidth="4" strokeLinecap="round" opacity=".8"/>}
     {vehiclePaint?.signal&&<circle cx="33" cy="-7" r="5" fill={vehiclePaint.signal}/>}
+    {activeOwnedChassis&&<g data-mobility-module-overlay-v21={active.chassisIdV21??'historical'}
+      aria-label="Équipements réellement installés (schéma vectoriel original)">
+      {activeOwnedChassis.upgrades.armor>0&&<path d="M-39 -22 L-39 16 L-24 21 M10 -28 L29 -21 L34 12"
+        stroke="#98A8B1" fill="none" strokeWidth={2+activeOwnedChassis.upgrades.armor*2} opacity=".9"/>}
+      {activeOwnedChassis.upgrades.cargo>0&&<g fill="#B49A70" opacity=".85">
+        <rect x="-33" y="16" width="13" height={8+activeOwnedChassis.upgrades.cargo*3} rx="3"/>
+        <rect x="15" y="16" width="13" height={8+activeOwnedChassis.upgrades.cargo*3} rx="3"/>
+      </g>}
+      {activeOwnedChassis.upgrades.drive>0&&<circle cx="-29" cy="-4"
+        r={4+activeOwnedChassis.upgrades.drive*2} fill="#65C0D4" opacity=".75"/>}
+      {activeOwnedChassis.upgrades.cooling>0&&<path d="M-4 -25 L8 -25"
+        stroke="#9DDAE5" strokeWidth={activeOwnedChassis.upgrades.cooling*2}
+        strokeLinecap="round" opacity=".9"/>}
+    </g>}
     <path d="M26 0 L42 0 M34 -6 L42 0 L34 6" fill="none" stroke="#b7ecdc" strokeWidth="3" transform={`rotate(${course.heading*180/Math.PI})`}/>
     {course.cargoKg>0&&<rect x="-8" y="18" width="16" height="12" fill="#c19859"/>}
    </g>
