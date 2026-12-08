@@ -474,7 +474,7 @@ export function inspectSpaceRoutesV159(raw: unknown, ownerCreatedAt: string): {
       const route = record(value) ? spaceRouteV159(value.routeId) : null;
       if (!record(value) || !exact(value, ['tripId', 'routeId', 'originSystemId', 'atLeg', 'hullInstanceId', 'status']) ||
         !tripIdValid(value.tripId) || !route || !route.systems.includes(String(value.originSystemId)) ||
-        !count(value.atLeg, 64) || typeof value.hullInstanceId !== 'string' || value.hullInstanceId.length < 1 ||
+        !count(value.atLeg, route.legs + 1) || typeof value.hullInstanceId !== 'string' || value.hullInstanceId.length < 1 ||
         value.hullInstanceId.length > 160 || value.status !== 'sent-unacknowledged' ||
         distressLogR1C.some(item => item.tripId === value.tripId)) return invalid;
       distressLogR1C.push({tripId:String(value.tripId),routeId:route.id,
