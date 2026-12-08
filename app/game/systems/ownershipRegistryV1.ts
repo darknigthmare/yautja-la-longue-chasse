@@ -161,6 +161,25 @@ export function ownershipRegistryV1(save: SaveGame): readonly OwnershipRowV1[] {
       (chassis.liveryV20?" · peinture "+(paint.body??"origine"):"")));
   }
 
+  // This is a separate, legally recommissioned ordinary chassis — not the
+  // equipment of a known Yautja, nor a film/NECA/faction prize.
+  if(machines.status==="valid"&&machines.state?.derelictV23?.commissioned){
+    const recovery=machines.state.derelictV23, vehicle=recovery.commissioned.vehicle;
+    const active=machines.state.active?.chassisIdV21===vehicle.chassisIdV21;
+    const state=active?"En sortie":vehicle.condition<25||vehicle.energy<10
+      ?"Immobilisé · réparations nécessaires":"Au garage";
+    result.push(row("vehicle",vehicle.chassisIdV21,
+      (mobilityDefinition(vehicle.id)?.name??vehicle.id)+" · carcasse rapatriée",
+      state,"Garage des Forges","owned","mobilityV1.derelictV23",
+      "Rapatriement autorisé V23 · maître des Forges · trophée témoin "+
+      recovery.proofTrophyId+" · sortie "+recovery.commissioned.runId+
+      " · restauration "+recovery.commissioned.restorationMarks+" Marques",
+      "Modules "+Object.values(vehicle.upgrades).reduce((sum,n)=>sum+n,0)+
+      "/12 · état "+Math.round(vehicle.condition)+"% · réserve "+Math.round(vehicle.energy)+
+      "% · distance "+Math.round(vehicle.distance)+
+      (vehicle.liveryV20?" · livrée V20 enregistrée":"")));
+  }
+
   const ownedShip = shipReceiptV161(save);
   if (ownedShip.status === "owned" && ownedShip.receipt) {
     result.push(row("personal-ship", ownedShip.receipt.instanceId,
