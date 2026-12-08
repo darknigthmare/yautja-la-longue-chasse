@@ -1659,7 +1659,7 @@ test('V22 level 50, real technique thresholds, damage and cadence remain bounded
   assert.equal(snapshot.damageBonus,4);
   assert.equal(snapshot.attackCooldownMultiplier,.94);
   assert.equal(snapshot.unlockedMilestones.length,6);
-  assert.deepEqual(mastery.companionMasteryCombatV22(record),
+  assert.deepEqual(clone(mastery.companionMasteryCombatV22(record)),
     {damageBonus:4,attackCooldownMultiplier:.94});
   assert.equal(mastery.validCompanionMasteryRecordV22({...record,receipts:[...receipts,receipts[0]]}),false);
   assert.equal(mastery.validCompanionMasteryRecordV22({
