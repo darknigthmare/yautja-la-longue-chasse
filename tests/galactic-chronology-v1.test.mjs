@@ -157,7 +157,7 @@ test('an unfinished pre-2004 recruitment call is cancelled at the film departure
 
 
 test('film epochs 1987 and 1997 retire Jungle and City hunters while opening different memorial Yautja',()=>{
-  assert.equal(chrono.HISTORICAL_FILM_FATES_V1.length,5);
+  assert.equal(chrono.HISTORICAL_FILM_FATES_V1.length,12);
   for(const [id,preset,year,before,after,successor] of [
     ['pred-jungle-pre1987','jungle-hunter',1987,3,4,'pred-jungle-memory'],
     ['pred2-city-pre1997','city-hunter',1997,7,8,'pred2-city-memory']
