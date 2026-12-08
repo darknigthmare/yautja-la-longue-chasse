@@ -22,7 +22,8 @@ import { isHistoricalYoungBloodV1 } from './systems/historicalYoungBloodsV1';
 import type { ClanShipNpcId } from './systems/clanShipOperations';
 import { projectShipInterior25d } from './systems/shipInterior25d';
 import {
-  companionResidencePresence, type CompanionHost, type CompanionPilotId, type CompanionPresence,
+  companionResidencePresence, companionTemporaryPatientsV28,
+  type CompanionHost, type CompanionPilotId, type CompanionPresence, type CompanionTemporaryPatientV28,
 } from './systems/companionResidence';
 import styles from './CompanionQuartersScene.module.css';
 
@@ -44,9 +45,8 @@ export function companionQuarterSocket(site: 'personal' | 'clan', berth: number)
     : { x: 300 + Math.floor(berth / 6) * 410, y: 470, width: 310, height: 210 };
 }
 export function companionMedicalSocket(site: 'personal' | 'clan', id: string, patientIds: readonly string[] = [id]) {
-  // At most four installed personal residents or five field hunters can need
-  // this gallery. Place the actual patients rather than treating every ally
-  // other than Ka’rhek as the same second person.
+  // Place the actual patients across the rear gallery, keeping a stable slot
+  // for every identity shown together in this room.
   const index = Math.max(0, patientIds.indexOf(id));
   const count = Math.max(1, patientIds.length);
   const first = site === 'personal' ? 310 : 270;
@@ -64,12 +64,18 @@ export default memo(function CompanionQuartersScene({ save, site, shipId, roomId
   save: SaveGame; site: 'personal' | 'clan'; shipId: ShipId; roomId: string;
   suppressedAvatarIds?: readonly string[];
 }) {
-  const entries = useMemo(() => companionResidencePresence(save, site === 'personal'
-    ? { kind: 'personal', shipId } : { kind: 'clan', shipId: 'avp-predator-mothership' }), [save, site, shipId]);
-  const patients = entries.filter(entry => entry.avatarVisible && entry.location === 'medical' &&
-    !isResidentHoundIdV147(entry.id) && entry.avatarRoomId === roomId && !suppressedAvatarIds.includes(entry.id))
+  const { entries, temporaryPatients } = useMemo(() => {
+    const host: CompanionHost = site === 'personal'
+      ? { kind: 'personal', shipId } : { kind: 'clan', shipId: 'avp-predator-mothership' };
+    return { entries: companionResidencePresence(save, host),
+      temporaryPatients: companionTemporaryPatientsV28(save, host) };
+  }, [save, site, shipId]);
+  const installedPatients = entries.filter(entry => entry.avatarVisible && entry.location === 'medical' &&
+    !isResidentHoundIdV147(entry.id) && entry.avatarRoomId === roomId && !suppressedAvatarIds.includes(entry.id));
+  const installedPatientIds = new Set(installedPatients.map(entry => entry.id));
+  const patients = [...installedPatients, ...temporaryPatients.filter(entry =>
+    entry.avatarRoomId === roomId && !installedPatientIds.has(entry.id) && !suppressedAvatarIds.includes(entry.id))]
     .sort((a, b) => a.id.localeCompare(b.id));
-  const patientIds = patients.map(entry => entry.id);
   return <>{entries.filter(entry => entry.quarterVisible && entry.roomId === roomId).map(entry => {
     const socket = companionQuarterSocket(site, entry.installation.berth);
     const position = point(site, socket.x, socket.y);
@@ -90,21 +96,63 @@ export default memo(function CompanionQuartersScene({ save, site, shipId, roomId
         : <div className={styles.label}><strong>{entry.definition.name}</strong><span>{entry.definition.moduleLabel} · {locationLabel[entry.location]}</span></div>}
     </div>;
   })}
-    {patients.map(entry => {
+    <CompanionMedicalGalleryV28 key={patients.map(entry => entry.id).join(':')}
+      patients={patients} site={site} save={save} />
+  </>;
+});
+
+const MEDICAL_PATIENTS_PER_PAGE_V28 = 5;
+function CompanionMedicalGalleryV28({ patients, site, save }: {
+  patients: readonly (CompanionPresence | CompanionTemporaryPatientV28)[];
+  site: CompanionHost['kind']; save: SaveGame;
+}) {
+  const [page, setPage] = useState(0);
+  const pageCount = Math.ceil(patients.length / MEDICAL_PATIENTS_PER_PAGE_V28);
+  const currentPage = Math.max(0, Math.min(page, pageCount - 1));
+  const firstPatient = currentPage * MEDICAL_PATIENTS_PER_PAGE_V28;
+  const visible = patients.slice(firstPatient, firstPatient + MEDICAL_PATIENTS_PER_PAGE_V28);
+  const patientIds = visible.map(entry => entry.id);
+  const controls = point(site, 615, site === 'personal' ? 20 : 470);
+  return <>
+    {pageCount > 1 && <div className={styles.label} role="group" aria-label="Patients de la baie médicale"
+      data-companion-medical-pages={pageCount} data-companion-medical-page={currentPage + 1}
+      style={{ left: controls.x, top: controls.y - (site === 'personal' ? 147 : 168) - 160,
+        zIndex: site === 'personal' ? 32 : 472, width: 620, maxWidth: 620,
+        display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 12, pointerEvents: 'auto' }}
+      onPointerDown={event => event.stopPropagation()} onPointerUp={event => event.stopPropagation()}
+      onKeyDown={event => event.stopPropagation()} onKeyUp={event => event.stopPropagation()}
+      onClick={event => event.stopPropagation()}>
+      <button type="button" disabled={currentPage === 0} style={{ minHeight: 44 }}
+        data-companion-medical-previous aria-label="Voir les patients précédents"
+        onClick={event => { event.stopPropagation(); setPage(Math.max(0, currentPage - 1)); }}>
+        Précédents
+      </button>
+      <span aria-live="polite">Patients {firstPatient + 1}–{Math.min(firstPatient + visible.length, patients.length)} sur {patients.length}
+        {' · '}groupe {currentPage + 1}/{pageCount}</span>
+      <button type="button" disabled={currentPage + 1 === pageCount} style={{ minHeight: 44 }}
+        data-companion-medical-next aria-label="Voir les patients suivants"
+        onClick={event => { event.stopPropagation(); setPage(Math.min(pageCount - 1, currentPage + 1)); }}>
+        Suivants
+      </button>
+    </div>}
+    {visible.map(entry => {
       const socket = companionMedicalSocket(site, entry.id, patientIds), position = point(site, socket.x, socket.y);
+      const temporary = !('installation' in entry);
+      const status = temporary ? 'Admission temporaire · soins nécessaires' : 'En soins · indisponible';
       return <div key={`medical:${entry.id}`} className={`${styles.quarter} ${styles.medical}`} data-companion-medical={entry.id}
         data-companion-medical-x={socket.x} data-companion-medical-y={socket.y}
+        data-companion-medical-admission={temporary ? 'temporary' : undefined}
         style={{ left: position.x, top: position.y, zIndex: site === 'personal' ? 31 : 471 }}>
         <span className={styles.gallery} style={{ width: socket.width }} aria-hidden="true" />
         <ResidentActor entry={entry} site={site} save={save} />
         <div className={styles.label} data-companion-medical-label={entry.id}
-          style={{ top: socket.labelTop }} title={`${entry.definition.name} · En soins · services suspendus`}>
-          <strong>{entry.definition.name}</strong><span>En soins · indisponible</span>
+          style={{ top: socket.labelTop }} title={`${entry.definition.name} · ${status}`}>
+          <strong>{entry.definition.name}</strong><span>{status}</span>
         </div>
       </div>;
     })}
   </>;
-});
+}
 
 function NativeBitmap({ asset, width, height }: { asset: NativeArt; width: number; height: number }) {
   const [failed, setFailed] = useState(false);
@@ -116,7 +164,10 @@ function NativeBitmap({ asset, width, height }: { asset: NativeArt; width: numbe
       width: asset.sourceWidth * scale, height: asset.sourceHeight * scale, pointerEvents: 'none' }} />;
 }
 
-function ResidentActor({ entry, site, save }: { entry: CompanionPresence; site: CompanionHost['kind']; save: SaveGame }) {
+function ResidentActor({ entry, site, save }: {
+  entry: Pick<CompanionPresence, 'id' | 'definition' | 'location'>;
+  site: CompanionHost['kind']; save: SaveGame;
+}) {
   const definition = entry.definition;
   const art = definition.source === 'pilot' ? pilotArt[definition.id as CompanionPilotId] : null;
   const isAcolyte = isAcolyteCandidateV1(definition.id);

@@ -131,9 +131,9 @@ export default function InsertionPlanPanel({ plan, missionId, shipId, ownerCreat
             {!entry && <button type="button" className="ghost-button" disabled={busy} onClick={() => onRecruit(member.id)}>
               {clanCrew ? 'Inscrire depuis l’alcôve équipée' : `Recruter ${member.name}`}
             </button>}
-            {unavailable && <button type="button" className="ghost-button" disabled={busy || clanMarks < careCost}
+            {unavailable && <button type="button" className="ghost-button" disabled={busy}
               onClick={() => onCare(member.id, entry.availability as 'recovering' | 'missing')}>
-              {entry.availability === 'missing' ? 'Rapatriement du clan' : 'Soins du clan'} · {careCost} marques
+              {entry.availability === 'missing' ? 'Organiser le rapatriement' : 'Rejoindre les soins'} · {careCost} marques au poste
             </button>}
             {entry && !unavailable && !assigned && !clanCrew && <button type="button" className="ghost-button" disabled={busy}
               onClick={() => onAssign(member.id, shipId)}>

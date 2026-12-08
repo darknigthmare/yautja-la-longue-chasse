@@ -20,7 +20,7 @@ import { CLAN_SHIP_RECRUITS, evaluateClanShipAccess, inspectClanShipOperations, 
 import { CLAN_SHIP_INTERIOR_METRICS, CLAN_SHIP_INTERIOR_ROOMS } from './clanShipInterior';
 import { isClanShipRoomId, type ClanShipRoomId } from './clanShipDocking';
 import { isNearShipInterior25dStation, isShipInterior25dRoomId, type ShipInterior25dRoomId } from './shipInterior25d';
-import { TRIO_MEMBERS, assignExpeditionMember, expeditionMemberIds, inspectExpeditionRoster, isExpeditionCrewId,
+import { TRIO_MEMBERS, EXPEDITION_CARE_COST, careForExpeditionMember, assignExpeditionMember, expeditionMember, expeditionMemberIds, inspectExpeditionRoster, isExpeditionCrewId,
   normalizePlanetInsertionPlan, recruitExpeditionMember, expeditionMemberAppearance, type ExpeditionMemberId, type ExpeditionRoster, type PlanetInsertionPlan } from './planetInsertion';
 
 /** C1/C2 of the campaign bible. Recruitment stays in its existing owner for the
@@ -706,6 +706,7 @@ export type CompanionResidenceCommand =
   | { type: 'historical-farewell-choice'; id: import('./historicalFarewellsV1').HistoricalFarewellIdV1;
       stepId:string; choiceId:string }
   | { type: 'equip-wardrobe'; id: CompanionPilotId; style: CompanionWardrobeStyleV21 }
+  | { type: 'care-expedition'; id: ExpeditionMemberId; expectedAvailability: 'recovering' | 'missing' }
   | { type: 'plan-refit'; id: CompanionResidentId; host: CompanionHost }
   | { type: 'fund-refit' | 'complete-refit' | 'cancel-refit' | 'reserve' | 'suspend' | 'resume'; id: CompanionResidentId }
   | { type: 'expand-clan-quarters' };
@@ -745,6 +746,130 @@ export function companionResidenceAvailability(save: CompanionCampaign, member: 
   }
   return 'ready';
 }
+
+export interface CompanionCareOfferV28 {
+  id: ExpeditionMemberId;
+  expectedAvailability: 'recovering' | 'missing';
+  cost: number;
+  allowed: boolean;
+  reason: string;
+  location: { site: 'personal' | 'clan'; roomId: ShipInterior25dRoomId | ClanShipRoomId; host: CompanionHost } | null;
+}
+
+export interface CompanionTemporaryPatientV28 {
+  id: ExpeditionMemberId;
+  definition: CompanionResidenceDefinition;
+  location: 'medical';
+  avatarRoomId: 'soins';
+}
+
+function companionCareIssueV28(save: CompanionCampaign, state: CompanionResidenceState, id: ExpeditionMemberId,
+  purpose: 'service' | 'presence'): string | null {
+  const member = state.members.find(candidate => candidate.id === id);
+  if (!companionHasRecruitment(save, id)) return 'Un accord de recrutement réel est requis pour cette prise en charge.';
+  if (isHistoricalYoungBloodV1(id)) {
+    const gate = historicalYoungBloodGateV1(save, id);
+    if (gate) return gate;
+  }
+  if (member?.relation === 'suspended') return 'L’accord de ce chasseur est suspendu.';
+  if (purpose === 'service' && member?.refit) return 'Termine ou annule le réaménagement avant cette prise en charge.';
+  const insertion = save.planetArrival?.insertion;
+  if (member?.deployment || insertion && expeditionMemberIds(insertion).includes(id) || purpose === 'service' &&
+      (member && crewBusy(save, member) || save.clanShipOperations?.spaceEncounter?.status === 'active'))
+    return 'Le retour de mission doit être confirmé avant cette prise en charge.';
+  if (isExpeditionCrewId(id) && !expeditionCrewMatchesCabins(save))
+    return 'Le registre de terrain doit correspondre aux affectations réelles.';
+  return null;
+}
+
+/** Reserve and pre-residence recruits use the clan's medical service without
+ * receiving a permanent berth or a new hull assignment. Their roster state is
+ * the evidence of a current admission; payment and player proximity do not
+ * decide whether the patient exists. */
+export function companionTemporaryPatientsV28(save: CompanionCampaign, target: CompanionHost): CompanionTemporaryPatientV28[] {
+  if (target.kind !== 'clan' || target.shipId !== 'avp-predator-mothership') return [];
+  const inspected = inspectCompanionResidence(save.companionResidence, save.createdAt);
+  const roster = inspectExpeditionRoster(save.expeditionRoster, save.createdAt).state;
+  if (!roster || inspected.status === 'invalid-save' || inspected.status === 'future-version') return [];
+  const state = inspected.state ?? createCompanionResidence(save.createdAt);
+  if (!evaluateCompanionResidenceCampaign(state, save).allowed) return [];
+  return roster.members.flatMap(entry => {
+    const member = state.members.find(candidate => candidate.id === entry.id);
+    const definition = companionResidenceDefinition(entry.id);
+    if (entry.availability !== 'recovering' || !definition?.fieldReady || member?.assignment || member?.installation ||
+        companionCareIssueV28(save, state, entry.id, 'presence')) return [];
+    return [{ id: entry.id, definition, location: 'medical' as const, avatarRoomId: 'soins' as const }];
+  });
+}
+
+/** A paid service offer is reconstructed from the same campaign, roster and
+ * physical observation used by the transaction. It grants no berth, equipment
+ * or field experience, and never advances both recovery stages at once. */
+export function companionCareOfferV28(context: CompanionResidenceContext, id: CompanionResidentId): CompanionCareOfferV28 | null {
+  const { save } = context;
+  const fieldMember = expeditionMember(id), definition = companionResidenceDefinition(id);
+  if (!fieldMember || !definition?.fieldReady || !companionHasRecruitment(save, id)) return null;
+  const roster = inspectExpeditionRoster(save.expeditionRoster, save.createdAt).state;
+  const entry = roster?.members.find(member => member.id === fieldMember.id);
+  if (!entry || entry.availability === 'ready') return null;
+  const inspected = inspectCompanionResidence(save.companionResidence, save.createdAt);
+  const state = inspected.state ?? createCompanionResidence(save.createdAt);
+  const member = state.members.find(candidate => candidate.id === id);
+  const stage = entry.availability;
+  const assignedHost = member?.assignment ?? null;
+  const clanHost: CompanionHost = { kind: 'clan', shipId: 'avp-predator-mothership' };
+  const serviceHost = assignedHost ?? clanHost;
+  // A personal hull can receive a repatriation through either side of its
+  // actual docking connection. Medical care stays on the patient's own host.
+  const location: CompanionCareOfferV28['location'] = stage === 'missing'
+    ? serviceHost.kind === 'personal' && context.site === 'personal'
+      ? { site: 'personal', roomId: 'launch-airlock', host: serviceHost }
+      : { site: 'clan', roomId: 'hangar', host: clanHost }
+    : serviceHost.kind === 'personal'
+      ? { site: 'personal', roomId: 'medical-bay', host: serviceHost }
+      : { site: 'clan', roomId: 'soins', host: clanHost };
+  const offer: CompanionCareOfferV28 = { id: fieldMember.id, expectedAvailability: stage,
+    cost: EXPEDITION_CARE_COST[stage], allowed: false, reason: '', location };
+  const refuse = (reason: string): CompanionCareOfferV28 => ({ ...offer, reason });
+  if (inspected.status === 'invalid-save' || inspected.status === 'future-version')
+    return refuse('Le registre enregistré doit être récupéré avant tout soin.');
+  if (!context.active || !count(save.profile.clanMarks))
+    return refuse('Le service demande une campagne active et un solde valide.');
+  if (state.revision >= Number.MAX_SAFE_INTEGER - 1 || !evaluateCompanionResidenceCampaign(state, save).allowed)
+    return refuse('Les accords de ce compagnon doivent correspondre à la campagne active.');
+  if (!context.ownedShipIds.includes(context.selectedShipId))
+    return refuse('La coque sélectionnée doit appartenir à cette campagne.');
+  const issue = companionCareIssueV28(save, state, fieldMember.id, 'service');
+  if (issue) return refuse(issue);
+  if (assignedHost?.kind === 'personal' &&
+      (assignedHost.shipId !== context.selectedShipId || entry.assignedShipId !== assignedHost.shipId))
+    return refuse('Rejoins la coque réellement affectée à ce chasseur.');
+  if (assignedHost?.kind === 'clan' && entry.assignedShipId !== null)
+    return refuse('Le dossier médical et l’affectation du registre de terrain ne correspondent pas.');
+  if (member?.assignment && !sameCompanionHost(member.installation?.host, member.assignment))
+    return refuse('Le quartier affecté à ce chasseur doit être réellement installé.');
+  if (stage === 'recovering') {
+    const patient = assignedHost
+      ? companionResidencePresence(save, assignedHost).some(candidate =>
+        candidate.id === id && candidate.location === 'medical' && candidate.avatarVisible)
+      : companionTemporaryPatientsV28(save, clanHost).some(candidate => candidate.id === id);
+    if (!patient) return refuse('Une présence médicale réelle sur le navire affecté est requise avant les soins.');
+  }
+  if (context.site !== location.site || companionObservationRoom(context) !== location.roomId)
+    return refuse(stage === 'missing' ? 'Rejoins le quai indiqué pour organiser le rapatriement.'
+      : 'Approche le poste de soins indiqué pour traiter ce chasseur.');
+  const docking = save.clanShipDocking;
+  if (stage === 'missing' || context.site === 'clan') {
+    if (docking?.ownerCreatedAt !== save.createdAt || docking.personalShipId !== context.selectedShipId ||
+        docking.status !== (context.site === 'personal' ? 'docked' : 'aboard'))
+      return refuse('La coque sélectionnée doit être réellement amarrée au Clan Ship.');
+  }
+  if (save.profile.clanMarks < offer.cost) return refuse(`Ce service demande ${offer.cost} marques du clan.`);
+  return { ...offer, allowed: true, reason: stage === 'missing'
+    ? 'Le rapatriement ramène ce chasseur en récupération. Les soins restent une étape distincte.'
+    : 'Les soins rétablissent ce chasseur. Son affectation et les conditions de départ restent inchangées.' };
+}
+
 function crewBusy(save: CompanionCampaign, member: CompanionResident): boolean {
   return member.deployment !== null || (member.legacyClanPost || sameCompanionHost(member.assignment, { kind: 'clan', shipId: 'avp-predator-mothership' })) &&
     save.clanShipOperations?.spaceEncounter?.status === 'active';
@@ -782,6 +907,8 @@ function validCommand(action: unknown): action is CompanionResidenceAction {
   if (action.type === 'equip-wardrobe') return exact(action, [...base, 'id', 'style']) &&
     isOriginalYautjaWardrobeEligibleV21(action.id) && isExpeditionCrewId(action.id) &&
     normalizeCompanionWardrobeStyleV21(action.style) !== null;
+  if (action.type === 'care-expedition') return exact(action, [...base, 'id', 'expectedAvailability']) &&
+    !!expeditionMember(action.id) && ['recovering', 'missing'].includes(String(action.expectedAvailability));
   if (action.type === 'begin-loyalty') return exact(action, [...base, 'id']) && isLoyalPilotV1(action.id);
   if (action.type === 'loyalty-respond') return exact(action, [...base, 'id', 'choiceId']) &&
     isLoyalPilotV1(action.id) && identity(action.choiceId);
@@ -819,6 +946,17 @@ export function actCompanionResidence(action: CompanionResidenceAction, context:
     return { accepted: true, changed: true, state: next, clanMarks: balance, message, ...(roster ? { expeditionRoster: roster } : {}) };
   };
   const same = (message: string): CompanionResidenceResult => ({ accepted: true, changed: false, state: current, clanMarks: marks, message });
+  if (action.type === 'care-expedition') {
+    const offer = companionCareOfferV28(context, action.id);
+    if (!offer || offer.expectedAvailability !== action.expectedAvailability)
+      return refuse('L’état médical de ce chasseur a changé. Relis le dossier avant cette action.');
+    if (!offer.allowed) return refuse(offer.reason);
+    const care = careForExpeditionMember(save.expeditionRoster, save.createdAt, action.id, marks, action.expectedAvailability);
+    if (!care) return refuse('Le service n’a pas pu être confirmé avec ce registre et ce solde.');
+    return finish(action.expectedAvailability === 'missing'
+      ? 'Rapatriement confirmé : le chasseur est en récupération. Rejoins les soins pour la seconde étape.'
+      : 'Soins confirmés : le chasseur est rétabli. Son affectation et les conditions de départ restent inchangées.', care.clanMarks, care.roster);
+  }
   const archive = room === 'clan-archives' || room === 'archives';
   if (action.type === 'historical-farewell-choice'){
     if(!archive)return refuse('Un adieu personnel se tient aux archives réelles du Clan Ship.');
@@ -1089,8 +1227,7 @@ export function availableClanResidenceCrew(save: CompanionCampaign): ClanShipNpc
   const presence = companionResidencePresence(save, { kind: 'clan', shipId: 'avp-predator-mothership' });
   return (save.clanShipOperations?.recruitedNpcIds ?? []).filter(id =>
     !state?.loyalty?.some(arc => arc.id === id && arc.status === 'independent') && (
-      !state?.members.some(member => member.id === id) ||
-      state?.members.some(member => member.id === id && member.legacyClanPost && member.relation === 'active') ||
+      companionUsesLegacyClanPost(save, id) ||
       presence.some(member => member.id === id && member.serviceAvailable)
     ));
 }
@@ -1100,6 +1237,11 @@ export function availableClanResidenceCrew(save: CompanionCampaign): ClanShipNpc
 export function companionUsesLegacyClanPost(save: CompanionCampaign, id: ClanShipNpcId): boolean {
   const inspected = inspectCompanionResidence(save.companionResidence, save.createdAt);
   if (inspected.status === 'invalid-save' || inspected.status === 'future-version') return false;
+  if (companionResidenceDefinition(id)?.fieldReady) {
+    const roster = inspectExpeditionRoster(save.expeditionRoster, save.createdAt);
+    if (roster.status === 'invalid-save' || roster.status === 'future-version' ||
+        roster.state?.members.some(member => member.id === id && member.availability !== 'ready')) return false;
+  }
   const member = inspected.state?.members.find(entry => entry.id === id);
   return !member || member.legacyClanPost && member.relation === 'active';
 }

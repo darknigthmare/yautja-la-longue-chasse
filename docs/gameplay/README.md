@@ -1,5 +1,14 @@
 # Production gameplay — Recrutements, fidélité, équipements et propriétés
 
+## V28 — Soins et rapatriement aux postes de bord
+
+- **[Parcours, sauvegarde et recette V28](soins-rapatriement-compagnons-v28.md)** : les soins proposés depuis la fiche d'un blessé sont désormais confirmés au poste médical de son véritable navire. Le briefing indique le service à rejoindre ; le paiement exige sa présence physique.
+- **[Transaction de résidence](../../app/game/systems/companionResidence.ts)** : rapatriement de 60 marques vers `recovering`, puis soins de 20 marques vers `ready`. Propriétaire, révision, stade attendu, accords, coque, mission et observation sont relus avant le débit. Le writer habituel enregistre le solde, le roster et la révision ensemble.
+- **[Fiche et commandes](../../app/game/CompanionResidencePanel.tsx)**, **[patients](../../app/game/CompanionQuartersScene.tsx)** : prix, solde, destination et refus affichés ; les réservistes et anciennes triades peuvent recevoir une admission temporaire au clan sans obtenir d'alcôve ni changer d'affectation. La galerie montre cinq patients par page. Les anciens postes du clan restent indisponibles pendant leur convalescence.
+- **[Tests du service](../../tests/companion-recovery-v28.test.mjs)**, **[composants](../../tests/companion-recovery-view-v28.test.mjs)** et **[session native](../../tests/companion-recovery-session-v28.test.mjs)** : commandes réelles, SSR et callbacks de `GameClient`, erreurs de stockage et rapprochement d'une écriture non confirmée. Ces preuves ne constituent pas une partie navigateur.
+- **Qualification locale :** 212 tests réussis dans 14 suites, typage strict du projet complet, lint de 21 fichiers et contrôle du workflow. La recette navigateur reste ouverte ; les résultats distants doivent être vérifiés sur le SHA publié.
+- **Intégration :** même branche de travail que V27, PR #285 conservée en brouillon. Les exercices de #269 et l'atelier/durabilité de #279 restent à réconcilier avant fusion ; leurs nouvelles réservations ne sont pas déclarées intégrées ici.
+
 ## V27.3 — Mêlée des compagnons : passage physique et diagnostic de frappe
 
 - **[Bible des armes portées V27](equipement-combat-armes-compagnons-v27.md)** : portée/stance et slots d'armes existantes, distinction des créations originales, des personnages de films et des héritiers, production d'animations et pièces 1:1 toujours ouverte.

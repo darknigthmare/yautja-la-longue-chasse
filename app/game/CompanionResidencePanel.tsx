@@ -16,7 +16,8 @@ import { historicalLegacyConnectionV1 } from './systems/historicalLegacyConnecti
 import { companionLoyaltyContractV1, loyaltyChapterForV1, loyaltyExperienceV1, loyaltyCooperationLevelV1 } from './systems/companionLoyaltyContractsV1';
 import { loyaltyMasteryReadoutV26 } from './systems/companionLoyaltyMasteryBridgeV26';
 import { companionCloseCombatKitV27, companionCloseCombatLabelV27 } from './systems/companionCloseCombatV27';
-import { expeditionMember, EXPEDITION_MEMBER_ATTACK, EXPEDITION_MEMBER_HEALTH } from './systems/planetInsertion';
+import { expeditionMember, EXPEDITION_CARE_COST, EXPEDITION_MEMBER_ATTACK, EXPEDITION_MEMBER_HEALTH } from './systems/planetInsertion';
+import { HOUND_KENNEL_NAME_V147, isResidentHoundIdV147 } from './systems/huntingHoundsV147';
 import { COMPANION_QUARTER_ART } from './companionQuarterArt';
 import { SHIP_INTERIOR_25D_ROOMS, type ShipInterior25dRoomId } from './systems/shipInterior25d';
 import { CLAN_SHIP_INTERIOR_ROOMS } from './systems/clanShipInterior';
@@ -24,10 +25,10 @@ import type { ClanShipRoomId } from './systems/clanShipDocking';
 import { evaluateClanShipAccess } from './systems/clanShipOperations';
 import {
   COMPANION_RESIDENCE_DEFINITIONS, actCompanionResidence,
-  companionBerthCapacity, companionHasRecruitment, companionHostLabel,
+  companionBerthCapacity, companionCareOfferV28, companionHasRecruitment, companionHostLabel,
   companionRecruitmentDefinition, companionResidenceAvailability, companionResidenceDefinition,
   companionResidencePresence, createCompanionResidence, inspectCompanionResidence,
-  type CompanionContact, type CompanionHost, type CompanionResident,
+  type CompanionCareOfferV28, type CompanionContact, type CompanionHost, type CompanionResident,
   type CompanionResidenceAction, type CompanionResidenceCommand, type CompanionResidenceContext,
   type CompanionResidenceDefinition, type CompanionResidenceObservation, type CompanionResidenceState,
 } from './systems/companionResidence';
@@ -59,7 +60,7 @@ export interface CompanionResidencePanelProps {
 const roomLabel = (site: 'personal' | 'clan', room: string): string => site === 'personal'
   ? SHIP_INTERIOR_25D_ROOMS[room as ShipInterior25dRoomId]?.label ?? room
   : CLAN_SHIP_INTERIOR_ROOMS[room as ClanShipRoomId]?.label ?? room;
-const availabilityLabel = { ready: 'Disponible', recovering: 'En soins', missing: 'Porté disparu', suspended: 'Accord suspendu', dead: 'Décédé' };
+const availabilityLabel = { ready: 'Disponible', recovering: 'Soins nécessaires', missing: 'Porté disparu', suspended: 'Accord suspendu', dead: 'Décédé' };
 
 export default memo(function CompanionResidencePanel({ controlled, site, suspended, stationId, observe, onNavigate }: CompanionResidencePanelProps) {
   const { save, selectedShipId, ownedShipIds } = controlled;
@@ -93,6 +94,7 @@ export default memo(function CompanionResidencePanel({ controlled, site, suspend
   };
   const navigate = (room: ShipInterior25dRoomId | ClanShipRoomId) => { if (available) onNavigate(room); };
   const stationReady = available && stationId !== null;
+  const careContext = open ? context() : null;
   return <details className={styles.panel} data-companion-residence-panel data-companion-site={site}
     onToggle={event => setOpen(event.currentTarget.open)}>
     <summary><span>Compagnons <small>Accords et quartiers</small></span>
@@ -219,7 +221,9 @@ export default memo(function CompanionResidencePanel({ controlled, site, suspend
         {known.length === 0 && <p className={styles.empty}>Aucun allié recruté. Le rang et la découverte d’un dossier ne font apparaître personne à bord.</p>}
         <div className={styles.grid}>{known.map(definition => <ResidentCard key={`${definition.id}:${selectedShipId}:${site}`}
           definition={definition} member={state.members.find(member => member.id === definition.id)} state={state}
-          controlled={controlled} site={site} stationId={stationId} ready={stationReady} atDock={atDock} act={act} navigate={navigate} />)}</div>
+          controlled={controlled} site={site} stationId={stationId} ready={stationReady} atDock={atDock}
+          careOffer={careContext ? companionCareOfferV28(careContext, definition.id) : null}
+          canNavigate={available} act={act} navigate={navigate} />)}</div>
       </section>
       {site === 'clan' && <section className={styles.capacity} aria-label="Capacité des quartiers du clan">
         <div><h4>Ponts du clan · {state.clanCapacity} personnes</h4><p>Joueur compris : {state.clanCapacity - 1} emplacements pour les alliés. Les capacités 7 / 13 / 19 n’attribuent aucun occupant.</p></div>
@@ -280,9 +284,11 @@ function ContactCard({ contact, save, site, stationId, ready, canNavigate, act, 
   </article>;
 }
 
-function ResidentCard({ definition, member, state, controlled, site, stationId, ready, atDock, act, navigate }: {
+function ResidentCard({ definition, member, state, controlled, site, stationId, ready, atDock,
+  careOffer, canNavigate = ready, act, navigate }: {
   definition: CompanionResidenceDefinition; member?: CompanionResident; state: CompanionResidenceState;
   controlled: CompanionResidenceControlled; site: 'personal' | 'clan'; stationId: string | null; ready: boolean; atDock: boolean;
+  careOffer?: CompanionCareOfferV28 | null; canNavigate?: boolean;
   act: (action: CompanionResidenceCommand) => void; navigate: (room: ShipInterior25dRoomId | ClanShipRoomId) => void;
 }) {
   const [destination, setDestination] = useState(site === 'clan' ? 'clan' : `personal:${controlled.selectedShipId}`);
@@ -533,7 +539,14 @@ function ResidentCard({ definition, member, state, controlled, site, stationId, 
       act={act} navigate={navigate} />}
     {art && member?.relation === 'active' && <figure className={styles.preview}><img src={art.src} alt={definition.moduleLabel} loading="lazy" decoding="async" width={art.sourceWidth} height={art.sourceHeight} /><figcaption>{definition.moduleLabel} · installation confirmée</figcaption></figure>}
     <p className={styles.hint}>{definition.fieldReady ? "Les chasseurs de la triade et les cadets reconnus ne sont disponibles qu’après accord, installation et affectation sur la coque de départ." : 'Accueil à bord et présence au réseau. Ce compagnon ne peut pas être ajouté à une équipe de chasse.'}</p>
-    {availability === 'recovering' && <button type="button" onClick={() => navigate(site === 'personal' ? 'medical-bay' : 'soins')}>Rejoindre les soins</button>}
+    {careOffer && <CompanionCareSectionV28 offer={careOffer} clanMarks={save.profile.clanMarks}
+      host={site === 'personal' ? { kind: 'personal', shipId: controlled.selectedShipId }
+        : { kind: 'clan', shipId: 'avp-predator-mothership' }}
+      canNavigate={canNavigate} act={act} navigate={navigate} />}
+    {availability === 'recovering' && isResidentHoundIdV147(definition.id) &&
+      <p className={styles.requirement} data-companion-kennel-care-v28={definition.id}>
+        Fais soigner {definition.name} au {HOUND_KENNEL_NAME_V147}. Rejoins le chenil depuis la cité.
+      </p>}
     {refit ? <div className={styles.refit}>
       <strong>{refit.stage === 'funded' ? 'Fournitures réservées' : 'Réaménagement programmé'}</strong><p>{companionHostLabel(refit.host)} · {refit.stage === 'funded' ? refit.reservedMarks : definition.installationCost} marques{refit.stage === 'funded' ? ' en réserve' : ' à réserver'}</p>
       <p>L’affectation précédente reste active jusqu’à la confirmation des travaux.</p>
@@ -555,6 +568,37 @@ function ResidentCard({ definition, member, state, controlled, site, stationId, 
       </div>
     </>}
   </article>;
+}
+
+function CompanionCareSectionV28({ offer, clanMarks, host, canNavigate, act, navigate }: {
+  offer: CompanionCareOfferV28; clanMarks: number; host: CompanionHost; canNavigate: boolean;
+  act: (action: CompanionResidenceCommand) => void;
+  navigate: (room: ShipInterior25dRoomId | ClanShipRoomId) => void;
+}) {
+  const missing = offer.expectedAvailability === 'missing';
+  const location = offer.location;
+  const sameHost = location?.site === host.kind && location.host.shipId === host.shipId;
+  return <section className={styles.preparation} data-companion-care-v28={offer.id}
+    data-companion-care-stage={offer.expectedAvailability}>
+    <strong>{missing ? 'Rapatriement du clan' : 'Soins du clan'}</strong>
+    <p>{offer.cost} marques · {clanMarks} marques disponibles.</p>
+    {location && <p>Poste requis : {roomLabel(location.site, location.roomId)} · {companionHostLabel(location.host)}.</p>}
+    {missing && <p>Après le rapatriement, des soins de {EXPEDITION_CARE_COST.recovering} marques
+      seront encore nécessaires à la baie médicale.</p>}
+    {!offer.allowed && <p className={styles.requirement} data-companion-care-reason-v28>{offer.reason}</p>}
+    <div className={styles.actions}>
+      <button type="button" disabled={!offer.allowed} data-companion-action={`care-expedition:${offer.id}`}
+        onClick={() => { if (offer.allowed) act({ type: 'care-expedition', id: offer.id,
+          expectedAvailability: offer.expectedAvailability }); }}>
+        {missing ? 'Confirmer le rapatriement' : 'Faire soigner'} · {offer.cost} marques
+      </button>
+      {!offer.allowed && location && sameHost && <button type="button" disabled={!canNavigate}
+        data-companion-care-navigate-v28={offer.id}
+        onClick={() => { if (canNavigate) navigate(location.roomId); }}>
+        Rejoindre {roomLabel(location.site, location.roomId)}
+      </button>}
+    </div>
+  </section>;
 }
 
 

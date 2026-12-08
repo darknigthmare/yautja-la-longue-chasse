@@ -1,4 +1,4 @@
-name: Yautja V27 — Real Companion Melee Kits
+name: Yautja V27–V28 — Companion Melee and Recovery
 
 on:
   push:
@@ -19,6 +19,8 @@ on:
       - "app/game/HuntCanvas.tsx"
       - "app/game/GameClient.tsx"
       - "app/game/CompanionResidencePanel.tsx"
+      - "app/game/CompanionQuartersScene.tsx"
+      - "app/game/InsertionPlanPanel.tsx"
       - "app/game/MobilityDrivingYard.tsx"
       - "app/game/MobilityGarage.tsx"
       - "app/game/systems/mobility/chassisV21.ts"
@@ -28,11 +30,16 @@ on:
       - "tests/companion-loyalty-mastery-bridge-v26.test.mjs"
       - "tests/hunt-insertion.test.mjs"
       - "tests/companion-residence.test.mjs"
+      - "tests/companion-recovery-v28.test.mjs"
+      - "tests/companion-recovery-view-v28.test.mjs"
+      - "tests/companion-recovery-session-v28.test.mjs"
+      - "tests/planet-insertion.test.mjs"
       - "tests/mobility-wreck-salvage-v22.test.mjs"
       - "tests/mobility-multi-chassis-v21.test.mjs"
       - "tests/temporal-departure-warning-v1.test.mjs"
       - "tests/historical-legacy-connections-v19.test.mjs"
       - "tests/helpers/homeworld-scene-ssr-v78.mjs"
+      - "tests/helpers/companion-care-session-v28.mjs"
       - "tests/browser/companion-melee-v27.fixture.jsx"
       - "scripts/qa-companion-melee-browser-v27.mjs"
       - "package.json"
@@ -41,6 +48,7 @@ on:
       - "next.config.*"
       - "eslint.config.*"
       - "docs/gameplay/equipement-combat-armes-compagnons-v27.md"
+      - "docs/gameplay/soins-rapatriement-compagnons-v28.md"
       - ".github/workflows/yautja-companion-melee-kit-v27.yml"
 
 permissions:
@@ -95,7 +103,7 @@ jobs:
           cache: npm
       - name: Install checked-in packages without desktop downloads
         run: npm ci --ignore-scripts --no-audit --no-fund
-      - name: Equipped weapons, physical repositioning, squad and mission receipts
+      - name: Equipped weapons, movement, recovery and durable mission receipts
         run: >-
           node --experimental-strip-types --test --test-concurrency=1
           tests/companion-close-combat-v27.test.mjs
@@ -104,6 +112,10 @@ jobs:
           tests/companion-loyalty-mastery-bridge-v26.test.mjs
           tests/hunt-insertion.test.mjs
           tests/companion-residence.test.mjs
+          tests/companion-recovery-v28.test.mjs
+          tests/companion-recovery-view-v28.test.mjs
+          tests/companion-recovery-session-v28.test.mjs
+          tests/planet-insertion.test.mjs
           tests/mobility-wreck-salvage-v22.test.mjs
           tests/mobility-multi-chassis-v21.test.mjs
           tests/temporal-departure-warning-v1.test.mjs
@@ -114,7 +126,7 @@ jobs:
         env:
           NODE_OPTIONS: --max-old-space-size=4096
         run: npm run typecheck
-      - name: Lint updated weapon, combat and UI code
+      - name: Lint updated combat, medical service and UI code
         run: >-
           node node_modules/eslint/bin/eslint.js --max-warnings=0
           app/game/systems/companionCloseCombatV27.ts
@@ -124,10 +136,17 @@ jobs:
           app/game/systems/mobility/chassisV21.ts
           app/game/systems/huntInsertion.ts
           app/game/HuntCanvas.tsx
+          app/game/GameClient.tsx
           app/game/CompanionResidencePanel.tsx
+          app/game/CompanionQuartersScene.tsx
+          app/game/InsertionPlanPanel.tsx
           app/game/MobilityDrivingYard.tsx
           app/game/MobilityGarage.tsx
           tests/companion-melee-reposition-v27.test.mjs
           tests/companion-close-combat-view-v27.test.mjs
+          tests/companion-recovery-v28.test.mjs
+          tests/companion-recovery-view-v28.test.mjs
+          tests/companion-recovery-session-v28.test.mjs
+          tests/helpers/companion-care-session-v28.mjs
           scripts/qa-companion-melee-browser-v27.mjs
           tests/browser/companion-melee-v27.fixture.jsx
