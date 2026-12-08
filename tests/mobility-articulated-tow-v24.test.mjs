@@ -124,4 +124,6 @@ test('screen renders the same independent trailer yaw and integrity as native ph
  assert.match(ui,/course\.towV24\?\.heading/);
  assert.match(ui,/course.towV24.integrity/);
  assert.match(ui,/data-derelict-transported-v23/);
+ assert.match(ui,/data-articulated-trailer-integrity-v24/);
+ assert.match(ui,/data-tow-too-damaged-v24/);
 });
