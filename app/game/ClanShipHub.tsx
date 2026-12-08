@@ -10,6 +10,8 @@ import { useMenuGamepad } from "./useMenuGamepad";
 import { tribunalAccessV147, tribunalClanShipDepartureV147 } from "./systems/honorTribunalV147";
 import ClanShipInterior from "./ClanShipInterior";
 import ClanShipOperationsPanel from "./ClanShipOperationsPanel";
+import ShipHullMaintenancePanelR1D from "./ShipHullMaintenancePanelR1D";
+import type { SpaceHullDockActionR1D } from "./systems/spaceHullDockServiceR1D";
 import type { CompanionResidenceControlled } from "./CompanionResidencePanel";
 import type { ClanShipIncidentControlled } from "./ClanShipIncidentPanel";
 import type { ClanShipReturnEscortControlled } from "./ClanShipReturnEscortScene";
@@ -39,6 +41,8 @@ export interface ClanShipHubProps {
   createSceneAudio?: () => SceneAudioPort | null;
   returnEscort?: ClanShipReturnEscortControlled;
   elderWorkshop?: ReactNode;
+  /** SYS-02: paid refit from actual hangar, acknowledged by the SaveGame owner. */
+  onHullRepairR1D?: (action: SpaceHullDockActionR1D) => { accepted:boolean; message:string };
 }
 
 type Room = { id: ClanShipRoomId; name: string; detail: string; action: string; service?: ClanShipService; number: string };
@@ -62,7 +66,7 @@ const STATUS = {
 } as const;
 const STEPS = ["Approche", "Amarrage", "À bord"];
 
-export default function ClanShipHub({ state, save, selectedShipId, suspended, temporarySession = false, onAction, onOperations, onHullProject, onService, onExit, onOpenSettings, companions, incidents, returnEscort, elderWorkshop, createSceneAudio }: ClanShipHubProps) {
+export default function ClanShipHub({ state, save, selectedShipId, suspended, temporarySession = false, onAction, onOperations, onHullProject, onService, onExit, onOpenSettings, companions, incidents, returnEscort, elderWorkshop, createSceneAudio, onHullRepairR1D }: ClanShipHubProps) {
   const rootRef = useRef<HTMLElement>(null);
   const primaryRef = useRef<HTMLButtonElement>(null);
   const [failure, setFailure] = useState<{ signature: string; message: string } | null>(null);
@@ -263,6 +267,10 @@ export default function ClanShipHub({ state, save, selectedShipId, suspended, te
               onTargetReached={clearTarget}
               onTargetCancelled={clearTarget}
             />
+            {state.roomId === 'hangar' && !temporarySession && onHullRepairR1D && (
+              <ShipHullMaintenancePanelR1D save={save} disabled={suspended || operationsOpen}
+                onAction={onHullRepairR1D} />
+            )}
           </div>
         ) : (
           <section className={styles.dockingPanel} aria-labelledby="clan-ship-docking-title">
