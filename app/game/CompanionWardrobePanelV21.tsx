@@ -13,6 +13,7 @@ import styles from "./CompanionWardrobePanelV21.module.css";
 
 const dreadNames: Record<CompanionWardrobeStyleV21["dreadStyleId"], string> = {
   classic:"Classiques", ringed:"Cerclées", braided:"Tressées", veteran:"Vétéran",
+  elder:"Anciennes", temple:"Temple", feral:"Feral", huntress:"Chasseuse",
 };
 const tintNames: Record<CompanionWardrobeStyleV21["dreadTintId"], string> = {
   obsidian:"Obsidienne", umber:"Terre sombre", ashen:"Cendres",
