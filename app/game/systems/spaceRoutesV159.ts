@@ -617,7 +617,7 @@ export type SpaceRoutesActionV159 =
   | { kind: 'return-steer' | 'return-throttle'; direction: -1 | 1 }
   | { kind: 'hull-diagnose' | 'hull-stabilize' | 'send-distress' | 'install-hull-kit' }
   | { kind: 'rescue-homing'; command:'turn'|'band'; direction:-1|1 }
-  | { kind: 'rescue-homing'; command:'scan'|'transmit'|'request-clan' }
+  | { kind: 'rescue-homing'; command:'scan'|'transmit'|'request-clan'|'reset' }
   | { kind: 'orbital-act'; signalId: string; flightHull: ShipId; observation: OrbitalSignalObservationV175 };
 export interface SpaceRoutesResultV159 {
   accepted: boolean; changed: boolean; state: SpaceRoutesStateV159 | null; message: string;
@@ -730,6 +730,14 @@ export function actSpaceRoutesV159(raw: unknown, action: SpaceRoutesActionV159, 
     const origin={ownerCreatedAt:context.ownerCreatedAt,tripId:trip.tripId,
       routeId:trip.routeId,hullInstanceId:signal.hullInstanceId,atLeg:signal.atLeg};
     const current=state.rescueHomingLogR1E?.find(entry=>entry.tripId===trip.tripId)??null;
+    if (action.command==='reset') {
+      const radio=current?inspectRescueHomingR1E(current,context.ownerCreatedAt).readout:null;
+      if (!current || !radio || radio.phase==='acknowledged')
+        return deny('Réinitialisation indisponible : aucune tentative ou réponse du clan déjà confirmée.');
+      state.rescueHomingLogR1E=(state.rescueHomingLogR1E??[]).filter(entry=>entry.tripId!==trip.tripId);
+      return {accepted:true,changed:true,state,message:
+        'Console radio réinitialisée. Le SOS d’origine et son journal restent intacts ; aucun secours ajouté.'};
+    }
     let cmd:RescueHomingOrderR1E;
     if (action.command==='turn'||action.command==='band')
       cmd={kind:action.command,direction:action.direction};
