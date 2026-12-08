@@ -12,7 +12,7 @@ export const MOBILITY_YARD = {
   mud: { x: 630, y: 430, w: 100, h: 115 },
   cargo: { x: 820, y: 130, kg: 25 },
 } as const;
-export type MobilityRoute = 'forge-delivery' | 'dunes-crossing' | 'trophy-convoy' | 'wreck-recovery';
+export type MobilityRoute = 'forge-delivery' | 'dunes-crossing' | 'trophy-convoy' | 'wreck-recovery' | 'derelict-haul';
 
 export const FORGE_DELIVERY_YARD = {
   ...MOBILITY_YARD,
@@ -53,11 +53,25 @@ const TROPHY_CONVOY_YARD = {
   cargo: { x: 140, y: 140, kg: 75 },
 } as const;
 
+/** Full recovered chassis is 150 kg, requiring the personal Trophy Carrier
+ * and its demonstrated cargo capacity. A hoverbike cannot carry the wreck.
+ * This is a clan-owned original-game derelict, not a film hero's vehicle. */
+export const DERELICT_HAUL_YARD_V23={
+  ...MOBILITY_YARD,
+  name:'Ravin des Anciens · rapatriement de carcasse',
+  track:'M140 490 V115 H840 V490 Z',
+  checkpoints:[{x:140,y:285},{x:140,y:140},{x:830,y:465}],
+  obstacles:[{x:325,y:225,w:355,h:155},{x:700,y:240,w:65,h:95}],
+  mud:{x:104,y:180,w:110,h:260},
+  cargo:{x:140,y:140,kg:150},
+} as const;
+
 const routes = {
   'forge-delivery': FORGE_DELIVERY_YARD,
   'dunes-crossing': DUNES_CROSSING_YARD,
   'trophy-convoy': TROPHY_CONVOY_YARD,
   'wreck-recovery': WRECK_RECOVERY_YARD_V22,
+  'derelict-haul': DERELICT_HAUL_YARD_V23,
 } as const;
 export const isMobilityRoute = (route: unknown): route is MobilityRoute =>
   typeof route==='string'&&Object.hasOwn(routes,route);
