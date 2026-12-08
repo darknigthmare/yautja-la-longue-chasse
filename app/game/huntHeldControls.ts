@@ -7,6 +7,11 @@ export class HuntHeldControls<Action extends string> {
     return this.sources.has(action);
   }
 
+  /** Distinguish a live source from a late release or lost-capture event. */
+  hasSource(action: Action, source: HuntHoldSource): boolean {
+    return this.sources.get(action)?.has(source) ?? false;
+  }
+
   /** Report the moment an action first becomes held. */
   hold(action: Action, source: HuntHoldSource): boolean {
     const held = this.sources.get(action);

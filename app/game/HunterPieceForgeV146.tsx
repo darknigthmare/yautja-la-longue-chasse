@@ -42,6 +42,7 @@ import { HUNTER_BODY_OPTIONS_V178, HUNTER_HEAD_OPTIONS_V178, selectHunterBodyV17
 import { PHG_BODY_REFERENCES_V177, PHG_COSMETIC_GAPS_V177, PHG_NAMED_REFERENCES_V177, applyPhgBodyReferenceV177, phgBodyReferenceV177, type PhgNamedCosmeticV177 } from "./phgCustomizationReferencesV177";
 import HunterColorLibrary, { HunterPigmentPicker } from "./HunterColorLibrary";
 import { applyHunterPigmentToPiece, applyHunterPigmentsToPiece } from "./hunterColorCatalog.ts";
+import { normalizeYautjaEffectsPreferences, YAUTJA_CLOAK_PROFILES_V267 } from "./biomaskStealthEffectsV267";
 import styles from "./HunterPieceForgeV146.module.css";
 
 type Tab = "anatomy" | "pieces" | "palettes" | "lights" | "body" | "phg" | "outfits" | "clan" | "forge";
@@ -394,6 +395,25 @@ export default function HunterPieceForgeV146({
           onClick={() => setLight(id, null)}>Par défaut</button>
       </label><HunterPigmentPicker label={`Nuancier · ${HUNTER_LIGHT_LABELS_V146[id]}`} disabled={disabled}
         currentHex={draft.lightsV146?.[id]} onPick={hex => setLight(id, hex)} /></div>)}
+      <fieldset className={styles.group}>
+        <legend>Lentilles et camouflage</legend>
+        <label>Profil de camouflage
+          <select data-cloak-profile-v267 disabled={disabled}
+            value={normalizeYautjaEffectsPreferences(draft.effectsV267).cloakProfile}
+            onChange={event => setDraft(current => ({...current,presetId:"custom",effectsV267:normalizeYautjaEffectsPreferences({...current.effectsV267,cloakProfile:event.target.value})}))}>
+            <option value="auto">Selon le biomask</option>
+            {Object.entries(YAUTJA_CLOAK_PROFILES_V267).map(([id,profile])=><option key={id} value={id}>{profile.label}</option>)}
+          </select>
+        </label>
+        <label><input type="checkbox" disabled={disabled} checked={normalizeYautjaEffectsPreferences(draft.effectsV267).automaticEyeFlash}
+          onChange={event=>setDraft(current=>({...current,presetId:"custom",effectsV267:normalizeYautjaEffectsPreferences({...current.effectsV267,automaticEyeFlash:event.target.checked})}))}/>
+          Flashes des lentilles à l’activation, au scan et à la visée</label>
+        <label>Intensité des lentilles
+          <input type="range" min="0" max="1" step=".05" disabled={disabled} value={normalizeYautjaEffectsPreferences(draft.effectsV267).eyeFlashIntensity}
+            onChange={event=>setDraft(current=>({...current,presetId:"custom",effectsV267:normalizeYautjaEffectsPreferences({...current.effectsV267,eyeFlashIntensity:Number(event.target.value)})}))}/>
+        </label>
+        <p className={styles.note}>Le flash manuel reste disponible en chasse. Feral conserve son masque osseux ouvert. Ces réglages suivent la tenue enregistrée.</p>
+      </fieldset>
       <p className={styles.note}>L’écran du brassard reprend aussi sa teinte en jeu et dans l’aperçu. Le sang reste vert.</p>
     </div>}
 

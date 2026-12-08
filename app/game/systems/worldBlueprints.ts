@@ -745,7 +745,7 @@ function hazardBehavior(kind: HazardKind, variant: number): HazardBehavior {
   }
 }
 
-function surfaceBehavior(
+export function surfaceBehavior(
   material: SurfaceMaterial,
 ): Omit<TrackSurface, keyof WorldRect | "id" | "material"> {
   switch (material) {

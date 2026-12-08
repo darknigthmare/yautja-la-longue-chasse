@@ -39,6 +39,8 @@ export interface SceneAudioSample {
   gain: number;
   pan: number;
   lowpassHz: number;
+  /** Keep an authored recording intact; apply only click-free attack/release edges. */
+  preserveEnvelope?: boolean;
 }
 
 export interface RecordedSceneAudioPort extends Pick<SceneAudioPort, "unlock" | "stop" | "dispose"> {
@@ -129,7 +131,7 @@ export class GameSceneAudio implements SceneAudioPort, RecordedSceneAudioPort {
         envelope.connect(effects);
       }
       voice = { source, envelope, nodes, loop: false, context };
-      this.beginVoice(voice, context.currentTime, buffer.duration, gain);
+      this.beginVoice(voice, context.currentTime, buffer.duration, gain, sample.preserveEnvelope);
       return true;
     } catch {
       if (voice && this.voices.has(voice)) this.stopVoice(voice, 0);
@@ -223,11 +225,14 @@ export class GameSceneAudio implements SceneAudioPort, RecordedSceneAudioPort {
     this.beginVoice({ source, envelope, nodes: [source, filter, envelope], loop, context }, start, duration, gain);
   }
 
-  private beginVoice(voice: Voice, start: number, duration: number, gain: number): void {
+  private beginVoice(voice: Voice, start: number, duration: number, gain: number, preserveEnvelope = false): void {
     const parameter = voice.envelope.gain;
     parameter.setValueAtTime(SILENCE, start);
     parameter.linearRampToValueAtTime(gain, start + (voice.loop ? .35 : Math.min(.018, duration * .15)));
-    if (!voice.loop) parameter.exponentialRampToValueAtTime(SILENCE, start + duration);
+    if (!voice.loop) {
+      if (preserveEnvelope) parameter.setValueAtTime(gain, start + Math.max(.02, duration - .015));
+      parameter.exponentialRampToValueAtTime(SILENCE, start + duration);
+    }
     this.voices.add(voice);
     voice.source.onended = () => this.releaseVoice(voice);
     voice.source.start(start);

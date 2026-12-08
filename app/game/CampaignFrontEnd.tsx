@@ -4,6 +4,7 @@ import {useCallback,useEffect,useRef,useState,lazy,Suspense,type ComponentType} 
 import {flushSync} from 'react-dom';
 import CampaignMainMenu,{type CampaignMenuEntry} from './CampaignMainMenu';
 import { defaultSave, loadSaveWithStatus } from './save';
+import {islesHunterLoadoutV268,islesSelectedShipV268} from "./isles/islesHunterLoadoutV268";
 import type { SaveGame } from './types';
 import { mainMenuModeAccessV81, mainMenuBrowserShipContextV81, type MainMenuGameModeV81 } from './systems/mainMenuModesV81';
 import type { ChronicleAccessContext } from './systems/clanChronicle';
@@ -71,7 +72,8 @@ export default function CampaignFrontEnd({SessionComponent}:{SessionComponent:Co
  const validId=(id:number):id is CampaignSlotId=>CAMPAIGN_SLOT_IDS.includes(id as CampaignSlotId);
  if(bonusMode)return <Suspense fallback={<p role="status">Ouverture du mode libre…</p>}><BonusModes key={bonusMode} mode={bonusMode} settings={modeCampaign?.settings??defaultSave().settings} onExit={showMenu} /></Suspense>;
  if(clanWarOpen)return <Suspense fallback={<p role="status">Ouverture des exercices des clans…</p>}><ClanWarPanelV85 save={modeCampaign??defaultSave()} onClose={()=>setClanWarOpen(false)} /></Suspense>;
- if(islesOpen)return <Suspense fallback={<p role="status">Ouverture de The Isles…</p>}><IslesModeV1 onExit={()=>setIslesOpen(false)} /></Suspense>;
+ if(islesOpen){const campaign=modeCampaign??defaultSave();let shipId,storage=null;try{storage=window.localStorage;shipId=islesSelectedShipV268(campaign,storage);}catch{/* Storage is optional. */}
+  return <Suspense fallback={<p role="status">Ouverture de The Isles…</p>}><IslesModeV1 hunter={islesHunterLoadoutV268(campaign,{shipId,storage})} onExit={()=>setIslesOpen(false)} /></Suspense>;}
  if(spritesOpen)return <Suspense fallback={<p role="status">Ouverture des archives visuelles…</p>}><RecentSpriteLibraryV85 onClose={()=>setSpritesOpen(false)} /></Suspense>;
  if(mausoleumOpen)return <Suspense fallback={<p role="status">Ouverture des archives…</p>}><Mausoleum save={null} source="menu" onExit={()=>setMausoleumOpen(false)} /></Suspense>;
  if(entry)return <SessionComponent key={entry.token} entry={entry} onMainMenu={showMenu} />;

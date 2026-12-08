@@ -1,6 +1,7 @@
 // Explicit extension also works in the Node strip-types test runner.
 import { OptionalAudioFiles } from "./audioFiles.ts";
 import { GameSceneAudio } from "./systems/sceneAudio.ts";
+import { YautjaVocalAudio } from "./systems/yautjaVocalAudio.ts";
 
 export type GameMusicContext = "menu" | "ship" | "galaxy" | "exploration" | "combat" | "boss" | "homeworld" | "cradle-return" | "ceremony-m006";
 
@@ -63,6 +64,7 @@ export type GameSfxId =
   | "yautja-growl"
   | "yautja-roar"
   | "yautja-pain"
+  | "yautja-breath"
   | "weapon-switch"
   | "medicomp"
   | "armor-repair"
@@ -86,6 +88,24 @@ export type GameSfxId =
   | "vacuum-field-warning"
   | "vacuum-field-active"
   | "vacuum-field-clear";
+
+/** Optional authored vocal takes, inventory slots rather than gameplay dispatch IDs. */
+export type YautjaVocalRecordingId =
+  "yautja-click-01"
+  | "yautja-click-02"
+  | "yautja-click-03"
+  | "yautja-growl-01"
+  | "yautja-growl-02"
+  | "yautja-growl-03"
+  | "yautja-roar-01"
+  | "yautja-roar-02"
+  | "yautja-roar-03"
+  | "yautja-pain-01"
+  | "yautja-pain-02"
+  | "yautja-pain-03"
+  | "yautja-breath-01"
+  | "yautja-breath-02"
+  | "yautja-breath-03";
 
 export interface GameAudioOptions { manifestUrl?: string }
 
@@ -158,6 +178,7 @@ export class GameAudio {
   private cloakFileActive = false;
   private fileAudio: OptionalAudioFiles;
   private readonly sceneVoices = new Set<GameSceneAudio>();
+  private fallbackVocalChannel: YautjaVocalAudio | null = null;
 
   constructor(options: GameAudioOptions = {}) {
     this.fileAudio = new OptionalAudioFiles(() => this.context && this.effects && this.music ? { context: this.context, effects: this.effects, music: this.music } : null, options.manifestUrl);
@@ -173,6 +194,18 @@ export class GameAudio {
     });
     if (this.disposed) voice.dispose();
     else this.sceneVoices.add(voice);
+    return voice;
+  }
+
+  /** Dedicated owned voice, with receipts driven by the existing AudioContext clock. */
+  createYautjaVocalChannel(): YautjaVocalAudio {
+    const voice = new YautjaVocalAudio({
+      graph: () => this.readyTime() === null || !this.context || !this.effects ? null : { context: this.context, effects: this.effects },
+      unlock: () => this.unlock(),
+      sample: id => this.fileAudio.getRecordedSfx(id),
+      released: () => this.sceneVoices.delete(voice),
+    });
+    if (this.disposed) voice.dispose(); else this.sceneVoices.add(voice);
     return voice;
   }
 
@@ -554,6 +587,7 @@ export class GameAudio {
       case "yautja-growl":
       case "yautja-roar":
       case "yautja-pain":
+      case "yautja-breath":
         this.yautjaCueV267(id);
         break;
       case "weapon-switch":
@@ -729,32 +763,17 @@ export class GameAudio {
     });
   }
 
-  /** V267: original synthetic placeholders, never sampled film vocals. */
-  private yautjaCueV267(id: "mask-flash" | "yautja-click" | "yautja-growl" | "yautja-roar" | "yautja-pain"): void {
+  /** Explicit fallback for legacy callers; scene integrations own their dedicated channel. */
+  private yautjaCueV267(id: "mask-flash" | "yautja-click" | "yautja-growl" | "yautja-roar" | "yautja-pain" | "yautja-breath"): void {
+    if (id !== "mask-flash") {
+      this.fallbackVocalChannel ??= this.createYautjaVocalChannel();
+      this.fallbackVocalChannel.cue(id.slice(7) as "click" | "growl" | "roar" | "pain" | "breath");
+      return;
+    }
     if (this.fileAudio.playSfx(id)) return;
-    const at = this.readyTime();
-    if (at === null) return;
-    if (id === "mask-flash") {
-      this.tone(560, {at, duration:.095, endFrequency:1190, gain:.045, type:"sine", filterFrequency:2200});
-      this.noise({at:at+.015, duration:.095, gain:.019, filterType:"bandpass", filterFrequency:2000});
-      return;
-    }
-    if (id === "yautja-click") {
-      for (const [index,offset] of [0,.085,.173,.255].entries()) {
-        this.noise({at:at+offset, duration:.034, gain:.04, filterType:"bandpass",
-          filterFrequency:1350+index*190, endFilterFrequency:750});
-        this.tone(215+index*22,{at:at+offset,duration:.038,endFrequency:155,gain:.032,type:"triangle",filterFrequency:1000});
-      }
-      return;
-    }
-    const roar = id === "yautja-roar", pain = id === "yautja-pain";
-    const duration = roar ? 1.15 : pain ? .46 : .78;
-    this.noise({at, duration, gain:roar ? .09 : .065, filterType:"lowpass",
-      filterFrequency:roar?900:760, endFilterFrequency:roar?210:165});
-    this.tone(roar?88:pain?122:102,{at,duration,endFrequency:roar?42:pain?66:58,
-      gain:roar ? .12 : .087,type:"sawtooth",filterFrequency:roar?750:650});
-    this.tone(roar?134:172,{at:at+.045,duration:duration*.86,endFrequency:70,
-      gain:.042,type:"triangle",filterFrequency:830});
+    const at = this.readyTime(); if (at === null) return;
+    this.tone(560, {at, duration:.095, endFrequency:1190, gain:.045, type:"sine", filterFrequency:2200});
+    this.noise({at:at+.015, duration:.095, gain:.019, filterType:"bandpass", filterFrequency:2000});
   }
 
   medicomp(): void {

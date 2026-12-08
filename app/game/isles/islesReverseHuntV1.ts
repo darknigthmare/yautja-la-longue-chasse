@@ -5,6 +5,7 @@
 import {heightAtV1, isWalkableV1, kindAtV1, markerV1, tileAtV1, tileCenterV1, type IslesMapV1} from "./islesMapV1";
 import {createIslesActorV1, stepIslesActorV1, type IslesActorV1, type IslesCloakTuningV1, type IslesMoveInputV1, type IslesMovementTuningV1} from "./islesMovementV1";
 import {findPathV1, nearestWalkableV1} from "./islesPathV1";
+import {visibleIslesCompanionTargetV268, type IslesCompanionTargetV268} from "./islesCompanionTargetV268";
 
 export type ReverseRoleIdV1 = "tracker" | "marksman" | "demolition" | "medic" | "radio" | "warden";
 export type ReversePieceIdV1 = "radio" | "battery" | "flares";
@@ -46,6 +47,9 @@ export interface ReverseHuntRulesV1 {
 export type HumanStatusV1 = "active" | "downed" | "dead" | "trophy" | "escaped";
 
 export interface ReverseHumanV1 {
+  fieldErasedV268?:boolean;
+  riteInvestigateV268?:{x:number;z:number;remaining:number};
+  restrainedForV268?:number;
   id: string; role: ReverseRoleIdV1; name: string;
   x: number; z: number; facing: number;
   health: number;
@@ -81,6 +85,11 @@ export type ReverseOutcomeKindV1 = "fuite" | "tenir" | "abattu" | "autodestructi
 export interface ReverseOutcomeV1 { winner: "humans" | "yautja"; kind: ReverseOutcomeKindV1; humanScore: number; honor: number; escaped: number; alive: number }
 
 export interface ReverseHuntStateV1 {
+  mitigateDamageV268?: (amount:number,attackerId?:string)=>number;
+  supportTargetsV268?: readonly IslesCompanionTargetV268[];
+  damageSupportV268?: (id:string,amount:number)=>void;
+  thermalVisibilityV268?:number;
+  decoysV268?: {x:number;z:number;range:number}[];
   seed: number;
   rng: number;
   time: number;
@@ -225,7 +234,9 @@ function canSee(state: ReverseHuntStateV1, map: IslesMapV1, rules: ReverseHuntRu
 const alive = (h: ReverseHumanV1) => h.status === "active" || h.status === "downed";
 const armedActive = (h: ReverseHumanV1) => h.status === "active" && h.armed && h.disarmedFor <= 0;
 
-function damageYautja(state: ReverseHuntStateV1, amount: number, source: string) {
+function damageYautja(state: ReverseHuntStateV1, amount: number, source: string, attackerId?:string) {
+  amount=state.mitigateDamageV268?.(amount,attackerId)??amount;
+  if(!(amount>0))return;
   const y = state.yautja;
   if (y.health <= 0 || state.outcome) return;
   y.health = Math.max(0, y.health - amount);
@@ -326,7 +337,16 @@ function stepHumans(state: ReverseHuntStateV1, map: IslesMapV1, rules: ReverseHu
   const radioLink = state.humans.some(h => h.role === "radio" && alive(h));
   for (const human of state.humans) {
     if (human.status === "dead" || human.status === "trophy" || human.status === "escaped") continue;
+    if(human.status==="active"&&(human.restrainedForV268??0)>0){human.restrainedForV268=Math.max(0,human.restrainedForV268!-dt);continue;}
     const role = rules.roles[human.role];
+    const companion=yautjaUp&&y.duel.phase!=="active"&&state.damageSupportV268?visibleIslesCompanionTargetV268(
+      {...human,y:heightAtV1(map,...tileAtV1(map,human.x,human.z))},a,state.supportTargetsV268,
+      (from,to)=>lineOfSightV1(map,from,to,rules.perception.bushCover)):null;
+    const target=companion??a;
+    if(human.riteInvestigateV268){const intent=human.riteInvestigateV268;intent.remaining-=dt;if(intent.remaining<=0)delete human.riteInvestigateV268;
+      else if(human.status==="active"&&!companion&&!canSee(state,map,rules,human)){goTo(map,human,intent,"rite:"+intent.x+":"+intent.z);walk(map,human,role.speed,dt,intent);continue;}}
+    const decoy=state.decoysV268?.find(d=>distance(human,d)<d.range);
+    if(decoy&&human.status==="active"&&!companion&&!canSee(state,map,rules,human)){goTo(map,human,decoy,"decoy:"+decoy.x+":"+decoy.z);walk(map,human,role.speed,dt,decoy);continue;}
     human.fireTimer = Math.max(0, human.fireTimer - dt);
     human.abilityTimer = Math.max(0, human.abilityTimer - dt);
     if (human.disarmedFor > 0) {
@@ -336,9 +356,12 @@ function stepHumans(state: ReverseHuntStateV1, map: IslesMapV1, rules: ReverseHu
     if (human.status === "downed") {
       human.bleed -= dt;
       if (human.bleed <= 0) { eliminate(state, rules, human, "dead", false); continue; }
-      if (yautjaUp && distance(human, a) < rules.downed.pistolRange && human.fireTimer <= 0 && canSee(state, map, rules, human)) {
+      if (yautjaUp && distance(human, target) < rules.downed.pistolRange && human.fireTimer <= 0 && (companion||canSee(state, map, rules, human))) {
         human.fireTimer = rules.downed.pistolSeconds;
-        if (nextRandom(state) < 0.4) damageYautja(state, rules.downed.pistolDamage, human.name + " au pistolet");
+        if (nextRandom(state) < 0.4) {
+          if(companion)state.damageSupportV268!(companion.id,rules.downed.pistolDamage);
+          else damageYautja(state, rules.downed.pistolDamage, human.name + " au pistolet",human.id);
+        }
       }
       continue;
     }
@@ -366,7 +389,8 @@ function stepHumans(state: ReverseHuntStateV1, map: IslesMapV1, rules: ReverseHu
     }
     if (state.known && (state.known.marked > state.time || state.known.at === state.time)) state.known.at = state.time;
     const knownFresh = state.known && state.time - state.known.at < rules.perception.memorySeconds;
-    const threat = yautjaUp && knownFresh ? state.known! : null;
+    // A visible escort is a local threat, not a radio fix or a biomask mark on the player.
+    const threat = companion??(yautjaUp && knownFresh ? state.known! : null);
 
     // Surrender when alone, hurt and the hunter is close (decided once per human).
     if (human.armed && !human.surrenderDecided && human.health < rules.surrender.healthBelow && threat && distance(human, threat) < 12 &&
@@ -388,20 +412,23 @@ function stepHumans(state: ReverseHuntStateV1, map: IslesMapV1, rules: ReverseHu
 
     if (duelActive) {
       human.goal = "duel"; moveTarget = a; key = "duel:" + Math.round(a.x) + "," + Math.round(a.z);
-      if (distance(human, a) < 2 && human.fireTimer <= 0) { human.fireTimer = rules.duel.humanStrikeSeconds; damageYautja(state, rules.duel.humanDamage, "duel"); }
+      if (distance(human, a) < 2 && human.fireTimer <= 0) { human.fireTimer = rules.duel.humanStrikeSeconds; damageYautja(state, rules.duel.humanDamage, "duel",human.id); }
     } else if (landed) {
       human.goal = "embarquer"; moveTarget = state.extraction; key = "extraction";
     } else if (threat && human.armed && human.disarmedFor <= 0 && distance(human, threat) < role.range + 6) {
       human.goal = "combat";
-      const d = distance(human, a);
+      const d = distance(human, target);
       human.facing = Math.atan2(threat.x - human.x, threat.z - human.z);
-      const seesNow = human.seenAt === state.time;
+      const seesNow = !!companion||human.seenAt === state.time;
       if (seesNow && d <= role.range) {
         shooting = true;
         if (human.fireTimer <= 0) {
           human.fireTimer = role.fireSeconds;
-          const chance = role.accuracy * (a.cloaked ? rules.perception.cloakedHitFactor : 1) * (1 - 0.5 * d / role.range);
-          if (nextRandom(state) < chance) damageYautja(state, role.damage, human.name + " (" + role.weapon + ")");
+          const chance = role.accuracy * (target.cloaked ? rules.perception.cloakedHitFactor : 1) * (1 - 0.5 * d / role.range);
+          if (nextRandom(state) < chance) {
+            if(companion)state.damageSupportV268!(companion.id,role.damage);
+            else damageYautja(state, role.damage, human.name + " (" + role.weapon + ")",human.id);
+          }
         }
       } else if (human.health < 35 && d < 10) {
         human.goal = "repli";
@@ -521,7 +548,12 @@ function stepWildlife(state: ReverseHuntStateV1, map: IslesMapV1, rules: Reverse
       beast.fleeing = 6; beast.repelled = true;
     }
     const targets: {x: number; z: number; hit: () => void}[] = [];
-    if (state.yautja.health > 0) targets.push({x: a.x, z: a.z, hit: () => damageYautja(state, w.damage, "jaguar")});
+    if (state.yautja.health > 0) targets.push({x: a.x, z: a.z, hit: () => damageYautja(state, w.damage, "jaguar",beast.id)});
+    const companion=state.yautja.health>0&&state.yautja.duel.phase!=="active"&&state.damageSupportV268?visibleIslesCompanionTargetV268(
+      {...beast,y:heightAtV1(map,...tileAtV1(map,beast.x,beast.z))},a,state.supportTargetsV268,
+      (from,to)=>lineOfSightV1(map,from,to,rules.perception.bushCover)):null;
+    if(companion&&Math.abs(companion.y-heightAtV1(map,...tileAtV1(map,beast.x,beast.z)))<=2.5)
+      targets.push({x:companion.x,z:companion.z,hit:()=>state.damageSupportV268!(companion.id,w.damage)});
     for (const h of state.humans) if (h.status === "active") targets.push({x: h.x, z: h.z, hit: () => hurtByBeast(state, rules, h, w.damage)});
     const nearest = targets.sort((p, q) => distance(p, beast) - distance(q, beast))[0];
     let goal = {x: beast.wanderX, z: beast.wanderZ};
@@ -589,6 +621,11 @@ export function stepReverseHuntV1(state: ReverseHuntStateV1, input: ReverseHuntI
         y.actor = {...y.actor, cloaked: false, revealSeconds: 3};
         state.known = {x: a.x, z: a.z, at: state.time, marked: state.time + 4};
         say(state, "Un piège se déclenche sous le Yautja.");
+      } else if(trap.armed&&y.duel.phase!=="active"&&state.damageSupportV268){
+        const member=state.supportTargetsV268?.find(target=>target.health>0&&target.y<.5&&
+          Math.hypot(trap.x-target.x,trap.z-target.z)<(rules.roles.demolition.trapRadius??1));
+        if(member){trap.armed=false;state.damageSupportV268(member.id,rules.roles.demolition.trapDamage??0);
+          say(state,"Un piège se déclenche sous un partenaire.");}
       }
     }
     // Duel offer when one armed human is left.
@@ -717,4 +754,19 @@ export function reversePhaseLabelV1(state: ReverseHuntStateV1, rules: ReverseHun
   if (state.time < rules.phases.searchEnd) return "Recherche des pièces";
   if (state.time < rules.phases.lastStand) return "Chasse";
   return "Dernières minutes";
+}
+
+/** Applies a real shared-arsenal impact without bypassing surrender, downing, trophies or duel rules. */
+export function applyReverseWeaponHitV268(state:ReverseHuntStateV1,rules:ReverseHuntRulesV1,
+  hit:{targetId:string;amount:number;melee:boolean;restrain:number}):boolean {
+  if(state.outcome||state.yautja.health<=0||!Number.isFinite(hit.amount)||hit.amount<0)return false;
+  if(state.yautja.duel.phase==="active"&&(!hit.melee||hit.targetId!==state.yautja.duel.humanId))return false;
+  const human=state.humans.find(h=>h.id===hit.targetId);
+  if(human&&(human.status==="active"||human.status==="downed")){
+    if(hit.restrain>0)human.restrainedForV268=Math.max(human.restrainedForV268??0,hit.restrain);
+    if(hit.amount>0)hurtHuman(state,rules,human,hit.amount);return true;
+  }
+  const animal=state.wildlife.find(a=>a.id===hit.targetId&&a.health>0);
+  if(animal){animal.health=Math.max(0,animal.health-hit.amount);return true;}
+  return false;
 }

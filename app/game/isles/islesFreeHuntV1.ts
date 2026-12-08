@@ -8,6 +8,7 @@ import {findPathWindowV1, nearestWalkableV1} from "./islesPathV1";
 import {recordAltarFragment} from "./islesAltarFragmentsV211";
 import {islesReputationV1, type IslesProfileV1, type IslesReadyWeapon, type IslesTrophyV1} from "./islesSaveV1";
 import type {IslesWorldSiteV1} from "./islesWorldGenV1";
+import {visibleIslesCompanionTargetV268, type IslesCompanionTargetV268} from "./islesCompanionTargetV268";
 
 interface HumanRules { label: string; model: string; armed: boolean; specialist?: boolean; health: number; damage?: number; range?: number; fireSeconds?: number; accuracy?: number; speed: number; thermal?: boolean; color: string }
 interface AnimalRules { label: string; model: string; health: number; damage: number; speed: number; temper: "charge-when-hurt" | "hunter" | "ambush" | "tracker"; aggroRange: number }
@@ -43,6 +44,8 @@ export interface FreeHuntRulesV1 {
 export type FreeNpcStateV1 = "idle" | "patrol" | "investigate" | "combat" | "flee" | "dead";
 
 export interface FreeNpcV1 {
+  riteInvestigateV268?:{x:number;z:number;remaining:number};
+  restrainedForV268?: number;
   id: string;
   type: string;
   role: "human" | "animal" | "helicopter";
@@ -79,6 +82,11 @@ export interface FreeNpcV1 {
 export interface FreeHuntInputV1 extends IslesMoveInputV1 { useReadyWeapon?: boolean; strike: boolean; plasma: boolean; trophyHeld: boolean; interact: boolean }
 
 export interface FreeHuntStateV1 {
+  mitigateDamageV268?: (amount:number,attackerId?:string)=>number;
+  supportTargetsV268?: readonly IslesCompanionTargetV268[];
+  damageSupportV268?: (id:string,amount:number)=>void;
+  thermalVisibilityV268?:number;
+  decoysV268?: {x:number;z:number;range:number}[];
   seed: number;
   rng: number;
   time: number;
@@ -298,7 +306,7 @@ function canSee(state: FreeHuntStateV1, map: IslesMapV1, rules: FreeHuntRulesV1,
   const d = dist(npc, a);
   const moving = Math.hypot(a.vx, a.vz) > 0.6;
   let range = a.revealSeconds > 0 || a.swimming || a.wading ? p.revealed : a.cloaked ? (moving ? p.cloakedMoving : p.cloakedStill) : night ? p.nightRange : p.dayRange;
-  if (a.cloaked && rules.humans[npc.type]?.thermal) range = Math.max(range, p.thermalCloaked);
+  if (a.cloaked && rules.humans[npc.type]?.thermal) range = Math.max(range, p.thermalCloaked*(state.thermalVisibilityV268??1));
   if (d > range) return false;
   const ahead = (Math.sin(npc.facing) * (a.x - npc.x) + Math.cos(npc.facing) * (a.z - npc.z)) / (d || 1);
   if (d > 3 && ahead < p.coneDot) return false;
@@ -401,7 +409,7 @@ function onKill(state: FreeHuntStateV1, world: FreeHuntWorldV1, rules: FreeHuntR
   }
 }
 
-function hurtNpc(state: FreeHuntStateV1, world: FreeHuntWorldV1, rules: FreeHuntRulesV1, npc: FreeNpcV1, amount: number, weapon: "blade" | "plasma") {
+function hurtNpc(state: FreeHuntStateV1, world: FreeHuntWorldV1, rules: FreeHuntRulesV1, npc: FreeNpcV1, amount: number, weapon: "blade" | "plasma" | "other") {
   if (npc.state === "dead" || npc.role === "helicopter") return;
   npc.health -= amount; npc.hurt = true;
   npc.lastSeen = {x: state.player.actor.x, z: state.player.actor.z};
@@ -410,9 +418,11 @@ function hurtNpc(state: FreeHuntStateV1, world: FreeHuntWorldV1, rules: FreeHunt
   else if (npc.role === "human") { npc.state = "flee"; npc.pathKey = ""; }
 }
 
-function hurtPlayer(state: FreeHuntStateV1, amount: number, source: string) {
+function hurtPlayer(state: FreeHuntStateV1, amount: number, source: string, attackerId?:string) {
   const p = state.player;
   if (p.dead) return;
+  amount=state.mitigateDamageV268?.(amount,attackerId)??amount;
+  if (!(amount>0)) return;
   p.health -= amount; p.lastHurt = state.time;
   if (p.health <= 0) {
     p.health = 0; p.dead = true; p.trophy = null;
@@ -472,6 +482,17 @@ function stepNpcs(state: FreeHuntStateV1, world: FreeHuntWorldV1, rules: FreeHun
   const leader = state.npcs.find(npc => npc.unique === "bounty" && npc.state !== "dead");
   for (const npc of state.npcs) {
     if (npc.state === "dead") continue;
+    if((npc.restrainedForV268??0)>0){npc.restrainedForV268=Math.max(0,npc.restrainedForV268!-dt);npc.moving=false;npc.running=false;continue;}
+    const companion=!state.player.dead&&state.damageSupportV268?visibleIslesCompanionTargetV268(
+      {...npc,y:heightAtV1(map,...tileAtV1(map,npc.x,npc.z))},a,state.supportTargetsV268,
+      (from,to)=>lineOfSightFreeV1(map,from,to,rules.perception.bushCover)):null;
+    const target=companion??a;
+    if(npc.riteInvestigateV268){const intent=npc.riteInvestigateV268;intent.remaining-=dt;
+      if(intent.remaining<=0)delete npc.riteInvestigateV268;
+      else if(npc.role==="human"&&!companion&&!canSee(state,map,rules,npc,clock.night)){npc.state="investigate";npc.goalX=intent.x;npc.goalZ=intent.z;npc.timer=intent.remaining;
+        plan(map,npc,intent,"rite:"+intent.x+":"+intent.z);walk(map,npc,(rules.humans[npc.type]?.speed??2.4)*.7,dt,intent);continue;}}
+    const decoy=state.decoysV268?.find(d=>dist(npc,d)<d.range);
+    if(decoy&&npc.state!=="combat"&&npc.role!=="helicopter"){npc.state="investigate";npc.goalX=decoy.x;npc.goalZ=decoy.z;plan(map,npc,decoy,"decoy:"+decoy.x+":"+decoy.z);walk(map,npc,2.4,dt,decoy);continue;}
     npc.fireTimer = Math.max(0, npc.fireTimer - dt);
     npc.timer -= dt;
     npc.running = false;
@@ -485,30 +506,35 @@ function stepNpcs(state: FreeHuntStateV1, world: FreeHuntWorldV1, rules: FreeHun
     }
     if (npc.role === "human") {
       const human = rules.humans[npc.type];
-      const sees = canSee(state, map, rules, npc, clock.night);
-      if (sees) { npc.seeing += dt; npc.lastSawAt = state.time; npc.lastSeen = {x: a.x, z: a.z}; } else npc.seeing = Math.max(0, npc.seeing - dt);
+      const seesHunter = canSee(state, map, rules, npc, clock.night), sees = !!companion || seesHunter;
+      // Escort visibility informs the chase, but never fabricates a sighting of the concealed player.
+      if (seesHunter) npc.lastSawAt = state.time;
+      if (sees) { npc.seeing += dt; npc.lastSeen = {x: target.x, z: target.z}; } else npc.seeing = Math.max(0, npc.seeing - dt);
       if (!npc.armed) {
-        if (sees && !a.cloaked && dist(npc, a) < 15 && npc.state !== "flee") { npc.state = "flee"; npc.pathKey = ""; say(state, "Un " + human.label + " vous a vu et s’enfuit."); }
+        if (sees && !target.cloaked && dist(npc, target) < 15 && npc.state !== "flee") { npc.state = "flee"; npc.pathKey = ""; say(state, "Un " + human.label + " a vu un chasseur et s’enfuit."); }
         if (npc.state === "flee") {
           const refuge = point(map, "witnessRefuge");
           plan(map, npc, refuge, "refuge"); npc.running = true; walk(map, npc, human.speed * 1.3, dt, refuge);
-          if (dist(npc, refuge) < 12 && state.time - npc.reported > 60) { npc.reported = state.time; raiseAlert(state, rules, world, a.x, a.z, "un témoin a prévenu le village", true); npc.state = "idle"; }
+          if (dist(npc, refuge) < 12 && state.time - npc.reported > 60) { npc.reported = state.time; raiseAlert(state, rules, world, npc.lastSeen?.x??a.x, npc.lastSeen?.z??a.z, "un témoin a prévenu le village", true); npc.state = "idle"; }
           continue;
         }
       } else {
         if (sees) {
           npc.state = "combat";
-          if (npc.seeing > rules.perception.reportSeconds && state.time - npc.reported > 10) { npc.reported = state.time; raiseAlert(state, rules, world, a.x, a.z, "un " + human.label + " a donné l’alerte"); }
+          if (npc.seeing > rules.perception.reportSeconds && state.time - npc.reported > 10) { npc.reported = state.time; raiseAlert(state, rules, world, target.x, target.z, "un " + human.label + " a donné l’alerte"); }
         } else if (npc.state === "combat") { npc.state = "investigate"; npc.goalX = npc.lastSeen?.x ?? npc.x; npc.goalZ = npc.lastSeen?.z ?? npc.z; npc.timer = 12; npc.pathKey = ""; }
         if (npc.state === "combat" && !state.player.dead) {
-          const d = dist(npc, a);
-          npc.facing = Math.atan2(a.x - npc.x, a.z - npc.z);
+          const d = dist(npc, target);
+          npc.facing = Math.atan2(target.x - npc.x, target.z - npc.z);
           const range = human.range ?? 20, damage = (npc.unique === "bounty" ? rules.bounty.damage : npc.unique === "chief" ? rules.mission.chief.damage : human.damage) ?? 10;
           if (d <= range && npc.fireTimer <= 0 && sees) {
             npc.fireTimer = human.fireSeconds ?? 1.2;
-            const chance = (human.accuracy ?? 0.4) * (a.cloaked ? 0.35 : 1) * (1 - 0.5 * d / range);
-            if (random(state) < chance) hurtPlayer(state, damage, (npc.name ?? human.label) + " tire");
-          } else if (d > range * 0.8) { plan(map, npc, a, "chase:" + Math.round(a.x / 6) + ":" + Math.round(a.z / 6)); npc.running = true; walk(map, npc, human.speed * 1.2, dt, a); }
+            const chance = (human.accuracy ?? 0.4) * (target.cloaked ? 0.35 : 1) * (1 - 0.5 * d / range);
+            if (random(state) < chance) {
+              if(companion)state.damageSupportV268!(companion.id,damage);
+              else hurtPlayer(state, damage, (npc.name ?? human.label) + " tire",npc.id);
+            }
+          } else if (d > range * 0.8) { plan(map, npc, target, "chase:" + Math.round(target.x / 6) + ":" + Math.round(target.z / 6)); npc.running = true; walk(map, npc, human.speed * 1.2, dt, target); }
           else npc.moving = false;
           continue;
         }
@@ -541,32 +567,36 @@ function stepNpcs(state: FreeHuntStateV1, world: FreeHuntWorldV1, rules: FreeHun
     }
     // Animals.
     const animal = rules.animals[npc.type];
-    const d = dist(npc, a);
+    const d = dist(npc, target);
     const legendary = npc.unique === "legendary";
-    const aggro = state.player.dead ? 0 : a.cloaked ? Math.min(animal.aggroRange, rules.perception.cloakedMoving) : animal.aggroRange;
+    const aggro = state.player.dead ? 0 : target.cloaked ? Math.min(animal.aggroRange, rules.perception.cloakedMoving) : animal.aggroRange;
     const hostile = animal.temper === "hunter" || animal.temper === "ambush" || animal.temper === "tracker" ? d < aggro : npc.hurt && d < 12;
     if (animal.temper === "tracker" && d < rules.perception.dogScent && !state.player.dead) {
       // Dogs follow the scent and give the hunter's position to their handlers.
-      for (const other of state.npcs) if (other.unique === "responder" && other.role === "human") { other.state = "investigate"; other.goalX = a.x; other.goalZ = a.z; other.timer = 10; other.pathKey = ""; }
+      for (const other of state.npcs) if (other.unique === "responder" && other.role === "human") { other.state = "investigate"; other.goalX = target.x; other.goalZ = target.z; other.timer = 10; other.pathKey = ""; }
     }
     if (hostile) {
       npc.state = "combat"; npc.running = true;
-      npc.facing = Math.atan2(a.x - npc.x, a.z - npc.z);
+      npc.facing = Math.atan2(target.x - npc.x, target.z - npc.z);
       // A bite needs reach: a hunter on a roof, a cliff or the canopy is out of it.
-      const below = a.y - heightAtV1(map, ...tileAtV1(map, npc.x, npc.z));
+      const below = target.y - heightAtV1(map, ...tileAtV1(map, npc.x, npc.z));
       if (d < 1.6 && below > MELEE_REACH_UP) npc.moving = false;
       else if (d < 1.6) {
         npc.moving = false;
-        if (npc.fireTimer <= 0) { npc.fireTimer = 1.2; hurtPlayer(state, legendary ? rules.legendary.damage : animal.damage, npc.name ?? animal.label); }
+        if (npc.fireTimer <= 0) { npc.fireTimer = 1.2;
+          const damage=legendary?rules.legendary.damage:animal.damage;
+          if(companion)state.damageSupportV268!(companion.id,damage);
+          else hurtPlayer(state,damage,npc.name??animal.label,npc.id);
+        }
       } else {
-        plan(map, npc, a, "hunt:" + Math.round(a.x / 4) + ":" + Math.round(a.z / 4));
-        walk(map, npc, animal.speed, dt, a);
+        plan(map, npc, target, "hunt:" + Math.round(target.x / 4) + ":" + Math.round(target.z / 4));
+        walk(map, npc, animal.speed, dt, target);
       }
       continue;
     }
     if (npc.hurt && animal.temper === "charge-when-hurt") {
       npc.state = "flee"; npc.running = true;
-      const away = {x: npc.x + (npc.x - a.x), z: npc.z + (npc.z - a.z)};
+      const away = {x: npc.x + (npc.x - target.x), z: npc.z + (npc.z - target.z)};
       plan(map, npc, away, "flee:" + Math.round(away.x / 8) + ":" + Math.round(away.z / 8)); walk(map, npc, animal.speed, dt, away);
       continue;
     }
@@ -810,4 +840,14 @@ function interact(state: FreeHuntStateV1, world: FreeHuntWorldV1, rules: FreeHun
     state.trial = {index: 0, start: state.time};
     say(state, "Épreuve : passez par les neuf anneaux de la canopée sans toucher le sol.");
   }
+}
+
+/** The shared arsenal feeds the existing kill/honour/mission reducer, including civilian faults. */
+export function applyFreeHuntWeaponHitV268(state:FreeHuntStateV1,world:FreeHuntWorldV1,rules:FreeHuntRulesV1,
+  hit:{targetId:string;amount:number;melee:boolean;restrain:number;source?:"hunter"|"hound"|"companion"}):boolean {
+  const npc=state.npcs.find(n=>n.id===hit.targetId);
+  if(!npc||npc.state==="dead"||state.player.dead||!Number.isFinite(hit.amount)||hit.amount<0)return false;
+  if(hit.restrain>0)npc.restrainedForV268=Math.max(npc.restrainedForV268??0,hit.restrain);
+  if(hit.amount>0)hurtNpc(state,world,rules,npc,hit.amount,hit.source&&hit.source!=="hunter"?"other":hit.melee?"blade":"plasma");
+  return true;
 }

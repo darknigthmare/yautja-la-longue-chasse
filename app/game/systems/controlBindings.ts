@@ -34,6 +34,7 @@ export const CONTROL_ACTION_DEFINITIONS = [
   { id: "hunt.moveUp", context: "hunt", behavior: "hold", label: "Se déplacer vers le haut" },
   { id: "hunt.moveDown", context: "hunt", behavior: "hold", label: "Se déplacer vers le bas" },
   { id: "hunt.jump", context: "hunt", behavior: "press", label: "Sauter" },
+  { id: "hunt.leap", context: "hunt", behavior: "hold", label: "Préparer le bond (relâcher pour lancer)" },
   { id: "hunt.melee", context: "hunt", behavior: "press", label: "Attaque de mêlée" },
   { id: "hunt.weaponPrimary", context: "hunt", behavior: "press", label: "Utiliser l’arme" },
   { id: "hunt.selectWeaponOne", context: "hunt", behavior: "press", label: "Sélectionner l’arme 1" },
@@ -41,6 +42,7 @@ export const CONTROL_ACTION_DEFINITIONS = [
   { id: "hunt.nextWeapon", context: "hunt", behavior: "press", label: "Arme suivante" },
   { id: "hunt.aim", context: "hunt", behavior: "hold", label: "Viser / courir dans la cité" },
   { id: "hunt.toggleMask", context: "hunt", behavior: "press", label: "Activer le biomask" },
+  { id: "hunt.cycleVision", context: "hunt", behavior: "press", label: "Changer de vision" },
   { id: "hunt.scan", context: "hunt", behavior: "press", label: "Scanner" },
   { id: "hunt.wristcompTrack", context: "hunt", behavior: "press", label: "Relever une piste au Wristcomp" },
   { id: "hunt.toggleCloak", context: "hunt", behavior: "press", label: "Activer le camouflage" },
@@ -298,6 +300,8 @@ const OPTIONAL_KEYBOARD_MIGRATIONS: readonly (readonly [ControlActionId, string,
   // V147: the hunting hound's order also has an on-screen button.
   ["hunt.houndOrder", "KeyT", "L’ordre au chien de chasse"],
   ["hunt.wristcompTrack", "KeyG", "Le relevé de piste au Wristcomp"],
+  ["hunt.leap", "KeyB", "Le bond du chasseur"],
+  ["hunt.cycleVision", "KeyF", "Le changement de vision"],
 ];
 const OPTIONAL_KEYBOARD_ACTIONS: ReadonlySet<ControlActionId> = new Set(OPTIONAL_KEYBOARD_MIGRATIONS.map(([id]) => id));
 
@@ -317,6 +321,7 @@ export const DEFAULT_CONTROL_BINDINGS = freezeBindings({
   "hunt.moveUp": ["KeyZ", "ArrowUp"],
   "hunt.moveDown": ["KeyS", "ArrowDown"],
   "hunt.jump": ["Space"],
+  "hunt.leap": ["KeyB"],
   "hunt.melee": ["KeyJ"],
   "hunt.weaponPrimary": ["KeyK"],
   "hunt.selectWeaponOne": ["Digit1", "Numpad1"],
@@ -324,6 +329,7 @@ export const DEFAULT_CONTROL_BINDINGS = freezeBindings({
   "hunt.nextWeapon": ["KeyR"],
   "hunt.aim": ["ShiftLeft", "ShiftRight"],
   "hunt.toggleMask": ["KeyM"],
+  "hunt.cycleVision": ["KeyF"],
   "hunt.scan": ["KeyV"],
   "hunt.wristcompTrack": ["KeyG"],
   "hunt.toggleCloak": ["KeyC"],

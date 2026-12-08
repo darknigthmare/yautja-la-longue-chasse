@@ -1,3 +1,4 @@
+import { normalizeYautjaEffectsPreferences } from "./biomaskStealthEffectsV267";
 import { isLastLooksLedger, lastLooksSuccessor } from "./systems/lastLooks";
 import { EQUIPPABLE_BIOMASK_EDITIONS } from "./biomaskEditions.ts";
 import { EARTH_EMERGENCY_HONOR } from "./systems/earthExtractionWindows";
@@ -812,6 +813,7 @@ function normalizeAppearance(source: unknown): HunterAppearance {
   if (Object.keys(piecesV146).length) appearance.piecesV146 = piecesV146;
   const lightsV146 = normalizeLightsV146(source.lightsV146);
   if (Object.keys(lightsV146).length) appearance.lightsV146 = lightsV146;
+  if (source.effectsV267 && typeof source.effectsV267 === "object" && !Array.isArray(source.effectsV267)) appearance.effectsV267 = normalizeYautjaEffectsPreferences(source.effectsV267);
   const marksV146 = normalizeMarksDisplayV146(source.marksV146);
   if (Object.keys(marksV146).length) appearance.marksV146 = marksV146;
   if (isOneOf(source.skinPatternIdV146, SKIN_PATTERN_IDS_V146)) appearance.skinPatternIdV146 = source.skinPatternIdV146;
@@ -845,7 +847,7 @@ function normalizeAppearance(source: unknown): HunterAppearance {
     // that can remain attached to a manually altered combination of modules.
     if (!matchesAuthoredModules || hasCustomChromaticsV113(appearance.chromaticsV113) ||
       armorPlateStyles !== undefined || hasCustomPiecesV146(appearance.piecesV146, appearance.lightsV146) ||
-      appearance.marksV146 !== undefined || appearance.skinPatternIdV146 !== undefined ||
+      appearance.effectsV267 !== undefined || appearance.marksV146 !== undefined || appearance.skinPatternIdV146 !== undefined ||
       appearance.phgBodyReferenceIdV177 !== undefined ||
       (Object.keys(extrasV180).length > 0 || officialSelectionsV181 !== undefined || morphologyProfileV185 !== undefined || assembliesV188 !== undefined)) appearance.presetId = "custom";
   }

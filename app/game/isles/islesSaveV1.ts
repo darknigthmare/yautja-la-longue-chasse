@@ -2,6 +2,7 @@
  * writes the campaign slots (decision of 21 November 2026: no effect on the campaign). */
 
 import {altarCodexEntry, altarFragments} from "./islesAltarFragmentsV211";
+import {normalizeIslesFieldcraftV268, type IslesFieldcraftPersistentV268} from "./islesFieldcraftV268";
 
 export const ISLES_PROFILE_KEY_V1 = "yautja.isles.profile.v1";
 export const ISLES_PROFILE_VERSION_V1 = 1;
@@ -36,6 +37,7 @@ export function isIslesBossSpoilKindV1(value: unknown): value is IslesBossSpoilK
 export type IslesReadyWeapon = "blade" | "plasma";
 
 export interface IslesProfileV1 {
+  fieldcraftV268?: IslesFieldcraftPersistentV268;
   readyWeapon: IslesReadyWeapon;
   version: 1;
   honor: number;
@@ -109,8 +111,10 @@ export function migrateIslesProfileV1(raw: unknown): IslesProfileV1 {
   if (value.missions && typeof value.missions === "object") {
     for (const [key, state] of Object.entries(value.missions as Record<string, unknown>)) if (state === "done" && key.length <= 40) missions[key] = "done";
   }
+  const fieldcraft=normalizeIslesFieldcraftV268(value.fieldcraftV268);
   return {
     version: 1,
+    ...(fieldcraft ? {fieldcraftV268:fieldcraft} : {}),
     readyWeapon: value.readyWeapon === "plasma" ? "plasma" : "blade",
     honor: count(value.honor),
     reputationPenalty: Math.round(count(value.reputationPenalty, 9)),

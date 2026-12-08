@@ -1,4 +1,5 @@
 "use client";
+import type { YautjaVocalFactory } from "./systems/yautjaVocalAudio";
 import type {WarHeroHunterV116} from "./systems/clanWarHeroContractV116";
 import type {GameSfxId,GameMusicContext} from "./sound";
 
@@ -47,7 +48,7 @@ type CouncilSection = typeof COUNCIL_TOOL_GROUPS[number]["tools"][number][0];
 
 const fold = (value: string) => value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 /** Latest workbook figures and route planning, without invented campaign acquisitions. */
-export default function ClanWarBibleV6Panel({ active = true, gauntletId = "jungle-hunter", holographic = false, createSceneAudio, campaignRoutesPanel, campaignOwnerCreatedAt, w3S10Campaign,huntAccessibility,heroHunter=null,onHeroSound,onHeroMusicContext,onHeroInputOwnerChange,onHeroExitReadyChange }: { huntAccessibility?: unknown; active?: boolean; gauntletId?: string; holographic?: boolean; createSceneAudio?: () => RecordedSceneAudioPort | null; campaignRoutesPanel?: ReactNode; campaignOwnerCreatedAt?: string; w3S10Campaign?: W3S10MountCampaign;heroHunter?:WarHeroHunterV116|null;onHeroSound?:(sound:GameSfxId)=>void;onHeroMusicContext?:(context:GameMusicContext|null)=>void;onHeroInputOwnerChange?:(owns:boolean)=>void;onHeroExitReadyChange?:(ready:boolean)=>void }) {
+export default function ClanWarBibleV6Panel({ active = true, gauntletId = "jungle-hunter", holographic = false, createSceneAudio, createYautjaVocalAudio, campaignRoutesPanel, campaignOwnerCreatedAt, w3S10Campaign,huntAccessibility,heroHunter=null,onHeroSound,onHeroMusicContext,onHeroInputOwnerChange,onHeroExitReadyChange }: { huntAccessibility?: unknown; active?: boolean; gauntletId?: string; holographic?: boolean; createSceneAudio?: () => RecordedSceneAudioPort | null; createYautjaVocalAudio?: YautjaVocalFactory; campaignRoutesPanel?: ReactNode; campaignOwnerCreatedAt?: string; w3S10Campaign?: W3S10MountCampaign;heroHunter?:WarHeroHunterV116|null;onHeroSound?:(sound:GameSfxId)=>void;onHeroMusicContext?:(context:GameMusicContext|null)=>void;onHeroInputOwnerChange?:(owns:boolean)=>void;onHeroExitReadyChange?:(ready:boolean)=>void }) {
   const [privateRules, setPrivateRules] = useState<WarRulesV6 | null>(null);
   const [importName, setImportName] = useState(""), [importError, setImportError] = useState(""), [importBusy, setImportBusy] = useState(false);
   const importTicket = useRef(0);
@@ -147,7 +148,7 @@ export default function ClanWarBibleV6Panel({ active = true, gauntletId = "jungl
         {activeGroup.tools.map(([id, label, title]) => <button type="button" key={id} data-war-tool-id={id} aria-label={label} aria-pressed={section === id} onClick={() => setSection(id)}>{title}<span aria-hidden="true">{section === id ? "●" : "+"}</span></button>)}
       </nav>
     </div>
-    <div hidden={section !== "missions"}><ClanWarOperationsV115
+    <div hidden={section !== "missions"}><ClanWarOperationsV115 createYautjaVocalAudio={createYautjaVocalAudio}
       key={rulesGeneration+":"+(requestedRtsPilot??"free")}
       rules={rules} active={active && section === "missions" && !sourceOpen && !rulesOpen}
       persist={rules === DEFAULT_WAR_RULES_V6} initialScenarioId={requestedRtsPilot} gauntletId={gauntletId} holographic={holographic} createSceneAudio={createSceneAudio}

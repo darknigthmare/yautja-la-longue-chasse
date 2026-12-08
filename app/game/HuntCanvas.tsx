@@ -1,8 +1,14 @@
 "use client";
 
+import { VISION_MODES, cycleVisionMode, effectiveVisionMode, getSessionVisionMode, setSessionVisionMode, inferVisionSignature, type VisionMode, type VisionSignature } from "./visionMaterials";
+import { createVisionCanvasContext, withVisionSignature, unwrapVisionCanvasContext, markVisionImageImmutable } from "./visionCanvas";
 import { sampleYautjaFaceV267, type YautjaFaceCueV267, type YautjaFaceSampleV267 } from "./facialPerformanceV267";
+import type { YautjaVocalAudio, YautjaVocalFactory, YautjaVocalCue, YautjaVocalReceipt } from "./systems/yautjaVocalAudio";
+import { drawHunterMaskEyes } from "./hunterMaskEyes";
+import { compositeHunterCloak } from "./hunterCloakCanvas";
+import { decorateHunterFaceRaster } from "./hunterFaceDecorations";
 import { composeYautjaFacialRasterV267 } from "./facialCanvasV267";
-import { sampleYautjaCloakV267, yautjaCloakStyleForMaskV267, yautjaMaskFlashV267, yautjaMaskHasLensesV267 } from "./biomaskStealthEffectsV267";
+import { sampleYautjaCloakV267, yautjaCloakStyleForMaskV267, yautjaMaskFlashV267, yautjaMaskHasLensesV267, selectedYautjaCloakProfile, normalizeYautjaEffectsPreferences } from "./biomaskStealthEffectsV267";
 
 import { drawHuntEffectV209, queueHuntEffectsV209, type HuntEffectSheetsV209 } from "./huntEffectsV209";
 import { producedArsenalAimRegistration, producedArsenalNockedArrowRegistration, producedArsenalRigPlacement, producedArsenalVisualFor, producedArsenalVisualsFor,
@@ -38,7 +44,10 @@ import {
   DIFFICULTY_BY_ID,
   GEAR_BY_ID,
   WEAPON_BY_ID,
+  MISSIONS,
 } from "./data";
+import { defaultSave } from "./save";
+import { getHuntFacePerformance, triggerHuntFaceCue, pulseHunterMask, transitionHunterCloak, sampleHuntFace, attachHuntVocalReceipt, clearHuntFacePerformance } from "./huntFacePerformance";
 import { trophyHuntVisualForDefinitionId } from "./trophyVisualRegistry";
 import FieldPackV112 from "./FieldPackV112";
 import {drawFieldStashesV112} from "./fieldStashRenderingV112";
@@ -96,6 +105,9 @@ import { canopyNavigationV112, type CanopyNavigationV112 } from "./systems/canop
 import { describeHuntFieldWorkV112, solveHuntFieldWorkRigV112, drawHuntFieldWorkV112,
   describePreparedCorpseV112, drawPreparedCorpseV112, huntFieldWorkReachableV112 } from "./systems/huntFieldPresentationV112";
 import { drawFlexibleCanopySupportV112, drawCanopyRestSurfaceV112, drawCanopyNavigationMarkersV112 } from "./systems/canopySupportRendererV112";
+import { advancePredatorLeapMotion, interruptPredatorLeap, predatorLeapPreview, predatorLeapState, updatePredatorLeap, type PredatorLeapWorld } from "./systems/predatorLeapHunt";
+import { samplePredatorLeapPose, solvePredatorLeapRig } from "./hunterLeapPose";
+import { drawPredatorLeapPreview } from "./predatorLeapCanvas";
 import { freshJumpAssistState, stepJumpAssist, predictLandingWithinBuffer, type JumpAssistState, type JumpAssistResult } from "./systems/jumpAssist";
 import { discoverWorldScreen, normalizeVisitedScreenIds } from "./systems/explorationMap";
 import {
@@ -409,6 +421,7 @@ interface HuntCanvasProps {
   reducedGore: boolean;
   screenShake: boolean;
   highContrastVision: boolean;
+  createYautjaVocalAudio?: YautjaVocalFactory;
   onSound?(sound: GameSfxId): void;
   onMusicContext?(context: GameMusicContext | null): void;
   explorationProgress?: ExplorationProgress;
@@ -445,6 +458,7 @@ type Action =
   | "up"
   | "down"
   | "jump"
+  | "leap"
   | "melee"
   | "weapon"
   | "weaponOne"
@@ -452,6 +466,7 @@ type Action =
   | "weaponNext"
   | "aim"
   | "mask"
+  | "vision"
   | "maskFlash"
   | "yautjaClick"
   | "yautjaGrowl"
@@ -495,7 +510,7 @@ const CLIMB_TRAVERSAL = {
 
 const MEDICOMP_PHASE_SECONDS = { preparation: 0.65, application: 1.25 } as const;
 const MEDICOMP_INTERRUPTING_ACTIONS: readonly Action[] = [
-  "left", "right", "up", "down", "jump", "melee", "weapon", "weaponOne", "weaponTwo",
+  "left", "right", "up", "down", "jump", "leap", "melee", "weapon", "weaponOne", "weaponTwo",
   "weaponNext", "mask", "scan", "wristcompTrack", "cloak", "gearOne", "gearTwo", "interact", "podSelfDestruct",
 ];
 
@@ -526,9 +541,6 @@ interface PlayerState extends Vec2 {
   cloaked: boolean;
   maskOn: boolean;
   /** Cosmetic timestamps use the pause-safe hunt clock. */
-  cloakAtV267?: number;
-  maskFlashAtV267?: number;
-  faceCueV267?: { cue: YautjaFaceCueV267; at: number };
   aiming: boolean;
   aimAngle: number;
   aimPoint: Vec2;
@@ -870,7 +882,7 @@ function toggleHunterMask(state: GameState, appearance: HunterAppearance): void 
     return;
   }
   state.player.maskOn = !state.player.maskOn;
-  if (state.player.maskOn) state.player.maskFlashAtV267 = state.elapsed;
+  if (state.player.maskOn && normalizeYautjaEffectsPreferences(appearance.effectsV267).automaticEyeFlash) pulseHunterMask(state, state.elapsed);
   announce(state, state.player.maskOn ? "Biomask verrouillé." : "Biomask retiré.", 1.4, "routine");
   queueSound(state, state.player.maskOn ? "mask-on" : "mask-off");
 }
@@ -934,6 +946,8 @@ type HuntDialogGamepadAction = "previous" | "next" | "activate";
 type CorpseRiteGamepadActionV112 = HuntDialogGamepadAction | "close";
 
 interface InputHub {
+  /** Cancelling a touch/pointer hold must never commit a prepared leap. */
+  leapCancelled?: boolean;
   accessibility?: HuntAccessibilityV112;
   holdTogglesV112?: HoldToggleStateV112;
   gripReleaseV112?: boolean;
@@ -1092,6 +1106,8 @@ function canReadHuntHeritageFieldV152(state: GameState, marker: HeritageFieldMar
 }
 
 interface UiSnapshot {
+  leap?: { phase: string; charge: number; valid: boolean; cost: number };
+  visionMode: VisionMode;
   heritageField: { x: number; readable: boolean } | null;
   wristcomp: WristcompState;
   wristcompTrackUnavailable?: string;
@@ -1187,6 +1203,7 @@ const HUNT_CONTROL_ACTIONS: Readonly<
   "hunt.moveUp": "up",
   "hunt.moveDown": "down",
   "hunt.jump": "jump",
+  "hunt.leap": "leap",
   "hunt.melee": "melee",
   "hunt.weaponPrimary": "weapon",
   "hunt.selectWeaponOne": "weaponOne",
@@ -1194,6 +1211,7 @@ const HUNT_CONTROL_ACTIONS: Readonly<
   "hunt.nextWeapon": "weaponNext",
   "hunt.aim": "aim",
   "hunt.toggleMask": "mask",
+  "hunt.cycleVision": "vision",
   "hunt.scan": "scan",
   "hunt.wristcompTrack": "wristcompTrack",
   "hunt.toggleCloak": "cloak",
@@ -1213,6 +1231,7 @@ function isHeldKeyboardAction(action: Action): boolean {
     action === "up" ||
     action === "down" ||
     action === "jump" ||
+    action === "leap" ||
     action === "aim"
   );
 }
@@ -1220,6 +1239,7 @@ function isHeldKeyboardAction(action: Action): boolean {
 const DEFAULT_HUNT_ACCESSIBILITY_CANVAS_V112 = normalizeHuntAccessibilityV112(undefined);
 
 const EMPTY_UI: UiSnapshot = {
+  visionMode: "normal",
   heritageField: null,
   smartDiscFlight: null,
   wristcomp: EMPTY_WRISTCOMP,
@@ -1354,6 +1374,8 @@ function currentCanopyNavigationV112(state: GameState): CanopyNavigationV112 {
       state.phase === "dead" || state.phase === "finished" });
 }
 
+const externalHunterFrames = new WeakMap<object, HunterRigFrame>();
+
 function solvePlayerRigFrame(
   state: GameState,
   player: PlayerState = state.player,
@@ -1361,6 +1383,8 @@ function solvePlayerRigFrame(
   wristAimAngle?: number,
   appearance?: HunterAppearance,
 ): HunterRigFrame {
+  const externalFrame = player === state.player ? externalHunterFrames.get(state) : undefined;
+  if (externalFrame) return appearance?.userVariant ? retargetUserHunterRigFrame(appearance, externalFrame) : externalFrame;
   let pose: HunterRigPose;
   let phase: number;
   let extractionProgress = state.trophyExtraction;
@@ -1413,6 +1437,10 @@ function solvePlayerRigFrame(
       player.height -
       HUNTER_RIG_CANVAS.groundY,
   };
+  const leapPose = !player.climbing && !state.trophyExtracting &&
+    !(state.trophyVictory && !state.trophyVictory.complete)
+    ? samplePredatorLeapPose(predatorLeapState(state), player.velocityY) : null;
+  if (leapPose) Object.assign(rigInput, leapPose);
   const fieldWork = currentHuntFieldWorkV112(state, player);
   const finishFrame = (frame: HunterRigFrame) => appearance?.userVariant ? retargetUserHunterRigFrame(appearance, frame) : frame;
   if (fieldWork) return finishFrame(solveHuntFieldWorkRigV112(rigInput, fieldWork));
@@ -1423,7 +1451,7 @@ function solvePlayerRigFrame(
       return finishFrame(solveCanopyGripRigV112(rigInput, canopySwingPointV112(swing, support)));
     }
   }
-  return finishFrame(solveHunterRig(rigInput));
+  return finishFrame(leapPose ? solvePredatorLeapRig(rigInput, predatorLeapState(state)) : solveHunterRig(rigInput));
 }
 
 function wristCannonActionBlocked(state: GameState): boolean {
@@ -3267,10 +3295,10 @@ function queueSound(state: GameState, sound: GameSfxId): void {
   }
 }
 
-function forceDecloak(state: GameState): boolean {
+function forceDecloak(state: GameState, rupture: "manual" | "water" | "damage" | "energy" = "manual"): boolean {
   if (!state.player.cloaked) return false;
   state.player.cloaked = false;
-  state.player.cloakAtV267 = state.elapsed;
+  transitionHunterCloak(state, false, getHuntFacePerformance(state).cloakProfile ?? "classic-1987", state.elapsed, rupture);
   queueSound(state, "cloak-off");
   return true;
 }
@@ -3527,6 +3555,7 @@ function snapshot(state: GameState, mission: MissionDefinition): UiSnapshot {
     heritageField: heritageField?.active() ? {
       x: heritageField.marker.x, readable: canReadHuntHeritageFieldV152(state, heritageField.marker),
     } : null,
+    visionMode: effectiveVisionMode(getSessionVisionMode(state), state.player.maskOn),
     smartDiscFlight: disc ? (disc.returning ? "returning" : "outbound") : null,
     wristcomp: state.wristcomp ?? EMPTY_WRISTCOMP,
     wristcompTrackUnavailable: state.trophyExtracting || (state.trophyVictory && !state.trophyVictory.complete) ||
@@ -3537,6 +3566,8 @@ function snapshot(state: GameState, mission: MissionDefinition): UiSnapshot {
     acheronSignal: acheronCues.get(state)?.detected?.kind ?? null,
     guardianArena: arena ? { removed: arena.removed, warning: arena.warning?.label ?? null } : null,
     canopyNavigationV112: currentCanopyNavigationV112(state),
+    leap: { phase: predatorLeapState(state).phase, charge: predatorLeapState(state).charge,
+      valid: predatorLeapPreview(state)?.valid ?? true, cost: predatorLeapPreview(state)?.staminaCost ?? 22 },
     houndV147: houndUiV147(state),
     podRecovery: state.insertion?.podRecovery ? {
       ...huntPodSafety(state.insertion.podRecovery, huntPodAnchors(state.insertion.plan, state.world), podSafetyInput(state)),
@@ -4155,9 +4186,12 @@ function drawRegisteredLayer(
         recolored ? undefined : options.placement,
         recolored ? "none" : options.filter ?? "none")
     : null;
+  const facePainted = options.facialPerformanceV267 && options.placement && options.chromatics
+    ? decorateHunterFaceRaster(decorated ?? recolored ?? image, options.placement, options.chromatics.appearance,
+        !!(decorated || recolored), decorated || recolored ? "none" : options.filter ?? "none") : null;
   context.save();
   context.globalAlpha *= options.alpha ?? 1;
-  if (options.filter && !recolored && !decorated) context.filter = options.filter;
+  if (options.filter && !recolored && !decorated && !facePainted) context.filter = options.filter;
   applyAffine(context, matrix);
   if (options.registration) applyAffine(context, options.registration);
   context.translate(options.translateX ?? 0, options.translateY ?? 0);
@@ -4177,16 +4211,19 @@ function drawRegisteredLayer(
     for (const rect of options.clip) context.rect(...rect);
     context.clip();
   }
-  const sourceRaster = decorated ?? recolored ?? image;
+  const sourceRaster = facePainted ?? decorated ?? recolored ?? image;
+  // These producers return completed, cached rasters. Only the articulated
+  // mesh and shared wrap/pattern buffers remain live across frames.
+  if (facePainted || decorated || recolored) markVisionImageImmutable(sourceRaster);
   const articulated = options.facialPerformanceV267 && options.placement
-    ? composeYautjaFacialRasterV267(sourceRaster, options.placement, options.facialPerformanceV267, !!(decorated || recolored))
+    ? composeYautjaFacialRasterV267(sourceRaster, options.placement, options.facialPerformanceV267, !!(facePainted || decorated || recolored))
     : null;
   context.drawImage(
     articulated ?? sourceRaster,
-    articulated || decorated || recolored ? 0 : options.placement?.x ?? 0,
-    articulated || decorated || recolored ? 0 : options.placement?.y ?? 0,
-    articulated || decorated || recolored ? HUNTER_RIG_CANVAS.width : options.placement?.width ?? HUNTER_RIG_CANVAS.width,
-    articulated || decorated || recolored ? HUNTER_RIG_CANVAS.height : options.placement?.height ?? HUNTER_RIG_CANVAS.height,
+    articulated || facePainted || decorated || recolored ? 0 : options.placement?.x ?? 0,
+    articulated || facePainted || decorated || recolored ? 0 : options.placement?.y ?? 0,
+    articulated || facePainted || decorated || recolored ? HUNTER_RIG_CANVAS.width : options.placement?.width ?? HUNTER_RIG_CANVAS.width,
+    articulated || facePainted || decorated || recolored ? HUNTER_RIG_CANVAS.height : options.placement?.height ?? HUNTER_RIG_CANVAS.height,
   );
   if (options.wear) {
     const wear = armorWearCanvasV172(image, options.wear, options.placement, options.clip);
@@ -4323,10 +4360,11 @@ function drawWrappedLayerV145(
 ): void {
   if (!image || !limb || typeof document === "undefined") return;
   const canvas = WRAP_CANVAS_V145.canvas ?? (WRAP_CANVAS_V145.canvas = document.createElement("canvas"));
-  canvas.width = HUNTER_RIG_CANVAS.width;
-  canvas.height = HUNTER_RIG_CANVAS.height;
-  const local = canvas.getContext("2d");
+  if (canvas.width !== HUNTER_RIG_CANVAS.width) canvas.width = HUNTER_RIG_CANVAS.width;
+  if (canvas.height !== HUNTER_RIG_CANVAS.height) canvas.height = HUNTER_RIG_CANVAS.height;
+  const local = canvas.getContext("2d", { willReadFrequently: true });
   if (!local) return;
+  local.clearRect(0, 0, canvas.width, canvas.height);
   drawRegisteredLayer(local, image, HUNTER_BIND_FRAME, boneId, options);
   local.globalCompositeOperation = "destination-in";
   local.drawImage(limb, 0, 0, HUNTER_RIG_CANVAS.width, HUNTER_RIG_CANVAS.height);
@@ -4380,10 +4418,12 @@ function drawSkinPatternV146(
   if (!pattern || !image || typeof document === "undefined") return;
   const tile = skinPatternTileV146(pattern, appearance.piecesV146?.["skin-pattern"]);
   const canvas = PATTERN_CANVAS_V146.canvas ?? (PATTERN_CANVAS_V146.canvas = document.createElement("canvas"));
-  canvas.width = HUNTER_RIG_CANVAS.width;
-  canvas.height = HUNTER_RIG_CANVAS.height;
-  const local = canvas.getContext("2d");
+  if (canvas.width !== HUNTER_RIG_CANVAS.width) canvas.width = HUNTER_RIG_CANVAS.width;
+  if (canvas.height !== HUNTER_RIG_CANVAS.height) canvas.height = HUNTER_RIG_CANVAS.height;
+  const local = canvas.getContext("2d", { willReadFrequently: true });
   if (!local || !tile) return;
+  local.globalCompositeOperation = "source-over";
+  local.clearRect(0, 0, canvas.width, canvas.height);
   local.drawImage(image, placement?.x ?? 0, placement?.y ?? 0,
     placement?.width ?? HUNTER_RIG_CANVAS.width, placement?.height ?? HUNTER_RIG_CANVAS.height);
   local.globalCompositeOperation = "source-in";
@@ -4425,7 +4465,7 @@ function drawAtomicBodyPart(
       decalZone:partId==="head"?"face":partId==="torso"?"body":undefined,
       facialPerformanceV267: partId === "head" && !coveredHead ? facialPerformanceV267 : undefined },
   );
-  drawSkinPatternV146(context, source, frame, boneId, appearance,
+  if (!(partId === "head" && !coveredHead && facialPerformanceV267 && hunterBodyPartPlacement(appearance.bodyMorphId, partId, appearance.headStyleId))) drawSkinPatternV146(context, source, frame, boneId, appearance,
     hunterBodyPartPlacement(appearance.bodyMorphId, partId, appearance.headStyleId), hunterBodyPartClipV62(appearance.bodyMorphId, partId));
   if (!hunterBodyPartHasNet(appearance.bodyMorphId, partId)) return;
   drawRegisteredLayer(
@@ -4887,6 +4927,12 @@ function drawUserHunterInHunt(
   return true;
 }
 
+function hunterMaskCoversFace(appearance: HunterAppearance): boolean {
+  return Boolean(appearance.biomaskId &&
+    hunterBodyPartPath(appearance.bodyMorphId, "head", appearance.headStyleId, appearance.biomaskId) !==
+    hunterBodyPartPath(appearance.bodyMorphId, "head", appearance.headStyleId));
+}
+
 function drawHunterLayered(
   context: CanvasRenderingContext2D,
   state: GameState,
@@ -5094,8 +5140,7 @@ function drawHunterLayered(
   if (atomicBodyReady) {
     drawAtomicBodyPart(context, assets, frame, appearance, "head",
       player.maskOn && assets.hunterMask ? assets.hunterCoveredHead : null,
-      !player.maskOn ? sampleYautjaFaceV267({ morph: appearance.bodyMorphId,
-        cue: player.faceCueV267?.cue, cueAt: player.faceCueV267?.at,
+      !player.maskOn || !hunterMaskCoversFace(appearance) ? sampleHuntFace(state, { morph: appearance.bodyMorphId,
         now: state.elapsed, reduceMotion: reducedMotion }) : undefined);
     for (const partId of HUNTER_FRONT_PARTS) {
       drawAtomicBodyPart(context, assets, frame, appearance, partId);
@@ -5238,24 +5283,11 @@ function drawHunterLayered(
     );
   }
   // V146 earned marks: skin marks always, biomask marks only on the worn mask.
-  drawMarksV146(context, frame, appearance, "skin", hunterMaskRigPlacement(appearance.biomaskId ?? "jungle", appearance.bodyMorphId, appearance.headStyleId));
+  if (!atomicBodyReady || appearance.headStyleId === "legacy-clan" || player.maskOn && hunterMaskCoversFace(appearance)) drawMarksV146(context, frame, appearance, "skin", hunterMaskRigPlacement(appearance.biomaskId ?? "jungle", appearance.bodyMorphId, appearance.headStyleId));
   if (player.maskOn && appearance.biomaskId) {
     drawMarksV146(context, frame, appearance, "biomask", hunterMaskRigPlacement(appearance.biomaskId, appearance.bodyMorphId, appearance.headStyleId));
     if (assets.hunterMask && yautjaMaskHasLensesV267(appearance.biomaskId)) {
-      const flash = yautjaMaskFlashV267({ maskId: appearance.biomaskId, now: state.elapsed,
-        firedAt: player.maskFlashAtV267, aiming: player.aiming,
-        scanning: state.scanPulse > 0, reducedFlashes: reducedMotion });
-      context.save();
-      context.fillStyle = hunterLaserHex(appearance);
-      context.shadowColor = hunterLaserHex(appearance);
-      context.shadowBlur = reducedMotion ? 0 : flash * 11;
-      context.globalAlpha *= Math.min(1, (player.aiming ? .65 : .36) + flash * .6);
-      for (const port of hunterLaserEmitter(frame, appearance.biomaskId, appearance.bodyMorphId, appearance.headStyleId)) {
-        context.beginPath();
-        context.arc(port.x, port.y, 1.2 + flash * .75, 0, Math.PI * 2);
-        context.fill();
-      }
-      context.restore();
+      drawHuntMaskLenses(context, state, appearance, frame, reducedMotion);
     }
   }
 
@@ -5263,6 +5295,24 @@ function drawHunterLayered(
     drawClaimedTrophyLayers(context, assets, frame, state.trophyClaim);
   }
   if (fieldWork) drawHuntFieldWorkV112(context, fieldWork, frame, { reducedMotion });
+  context.restore();
+}
+
+function drawHuntMaskLenses(context: CanvasRenderingContext2D, state: GameState, appearance: HunterAppearance,
+  frame: HunterRigFrame, reducedMotion: boolean, multiplier = 1): void {
+  if (!state.player.maskOn || !appearance.biomaskId || !yautjaMaskHasLensesV267(appearance.biomaskId)) return;
+  const preferences = normalizeYautjaEffectsPreferences(appearance.effectsV267);
+  const flash = yautjaMaskFlashV267({ maskId: appearance.biomaskId, now: state.elapsed,
+    firedAt: getHuntFacePerformance(state).maskFlashAt, aiming: state.player.aiming,
+    scanning: state.scanPulse > 0, reducedFlashes: reducedMotion,
+    automatic: preferences.automaticEyeFlash, intensity: preferences.eyeFlashIntensity });
+  if (flash <= 0) return;
+  context.save(); applyAffine(context, relativeBoneMatrix(frame, HUNTER_BIND_FRAME, "head"));
+  withVisionSignature(context, { material: "technology", heat: .8, electrical: 1, predtech: 1 }, () =>
+    drawHunterMaskEyes(context, { maskId: appearance.biomaskId!,
+      placement: hunterMaskRigPlacement(appearance.biomaskId!, appearance.bodyMorphId, appearance.headStyleId),
+      intensity: flash * multiplier, color: appearance.lightsV146?.lenses ?? "#ffe0a2", reduceFlashes: reducedMotion,
+      registeredSource: hunterMaskRigPath(appearance.biomaskId!) }));
   context.restore();
 }
 
@@ -6019,6 +6069,7 @@ function renderGame(
   reducedMotion = false,
   heavyWearV146?: CustomizationV146["heavyWear"],
 ): void {
+  context = createVisionCanvasContext(context, effectiveVisionMode(getSessionVisionMode(state), state.player.maskOn));
   context.setTransform(deviceScale, 0, 0, deviceScale, 0, 0);
   context.clearRect(0, 0, VIEW_WIDTH, VIEW_HEIGHT);
 
@@ -6186,13 +6237,13 @@ function renderGame(
       context.restore();
     }
   }
-  drawAmbientFauna(
+  withVisionSignature(context, { material: "fauna" }, () => drawAmbientFauna(
     context,
     state,
     mission,
     worldScreenLayout.screens,
     assets,
-  );
+  ));
   for (const zone of state.world.climbables) {
     drawWorldClimbable(
       context,
@@ -6368,7 +6419,12 @@ function renderGame(
     ) continue;
     const hazardPhase = hazardPhaseAt(hazard, state.elapsed);
     if (hazardPhase === "inactive") continue;
-    drawWorldHazard(
+    const hazardSignature: VisionSignature = /lava|heat-burst|steam-vent|abyssal-vent/.test(hazard.kind)
+      ? { material: "fire", heat: hazard.kind === "lava" ? 1 : .86 }
+      : /electrical|laser|nanite/.test(hazard.kind) ? { material: "technology", electrical: 1 }
+      : /water|flood|wave|tidal|ice|whiteout/.test(hazard.kind) ? { material: "water" }
+      : /flora|spore|mycelial|bloom/.test(hazard.kind) ? { material: "vegetation" } : { material: "terrain" };
+    withVisionSignature(context, hazardSignature, () => drawWorldHazard(
       context,
       hazard,
       hazardPhase,
@@ -6377,7 +6433,7 @@ function renderGame(
       hazard.kind === "whiteout" || hazard.kind === "ash-squall" || hazard.kind === "glass-storm"
         ? sampleWind(state.world.wind, state.elapsed, hazard.x).x
         : 0,
-    );
+    ));
   }
 
   for (const effect of state.arsenal.activeEffects) {
@@ -6587,6 +6643,7 @@ function renderGame(
   ) {
     const corpseImage = bossSprite(mission, assets);
     const corpseAlpha = state.phase === "trophy" ? 0.82 : 0.48;
+    withVisionSignature(context, enemyVisionSignature(state.boss, state.elapsed, state.bossDefeatedAt), () => {
     if (mission.id === "swamp-hydra" && assets.adultHydra) {
       drawAdultHydra(context, assets.adultHydra, state.boss, state.elapsed,
         adultHydraCue(state.boss, state.elapsed, 0, state.bossDefeatedAt), corpseAlpha, reducedMotion);
@@ -6621,6 +6678,7 @@ function renderGame(
         context.restore();
       }
     }
+    });
   }
 
   if (!reducedMotion && state.bossDefeatedAt !== null) {
@@ -6752,6 +6810,9 @@ function renderGame(
     const alpha =
       telegraphAlpha *
       (enemy.boss ? Math.max(0.18, state.bossThermalVisibility) : 1);
+    const signature = enemyVisionSignature(enemy, state.elapsed);
+    if (enemy.boss) signature.mud = 1 - state.bossThermalVisibility;
+    withVisionSignature(context, signature, () => {
     if (enemy.boss && mission.id === "swamp-hydra" && assets.adultHydra) {
       const windup = mission.boss.attacks.find(attack => attack.id === enemy.pendingAttackId)?.telegraphMs ?? 0;
       const cue = adultHydraCue(enemy, state.elapsed, windup / 1000, state.bossDefeatedAt);
@@ -6791,6 +6852,7 @@ function renderGame(
         enemy.facing,
       );
     }
+    });
     if (enemy.boss && enemy.alive) {
       const centerX = enemy.x + enemy.width / 2;
       const centerY = enemy.y + enemy.height / 2;
@@ -6963,7 +7025,8 @@ function renderGame(
   }
 
   for (const projectile of state.projectiles) {
-    drawHunterProjectile(context, state, appearance, assets, projectile);
+    withVisionSignature(context, { material: /plasma|energy/.test(projectile.weaponId ?? "") ? "plasma" : "metal" },
+      () => drawHunterProjectile(context, state, appearance, assets, projectile));
   }
   for (const particle of state.goreParticles) {
     const alpha = clamp(particle.life / particle.maxLife, 0, 1);
@@ -7006,14 +7069,18 @@ function renderGame(
   // Chasseur assemblé en couches indépendantes.
   if (state.phase !== "dead" && state.phase !== "finished") {
     drawCanopyNavigationMarkersV112(context, currentCanopyNavigationV112(state).markers);
+    drawPredatorLeapPreview(context, predatorLeapPreview(state), state.player.stamina);
   }
-  drawHuntCompanions(context, state, assets);
-  drawHoundV147(context, state, assets.houndPortraitV147, assets.houndPortraitEntryV147);
-  const hunterAlpha = sampleYautjaCloakV267({
-    profile: yautjaCloakStyleForMaskV267(appearance.biomaskId),
-    cloaked: state.player.cloaked, changedAt: state.player.cloakAtV267,
-    now: state.elapsed, reduceMotion: reducedMotion,
-  }).alpha;
+  withVisionSignature(context, { material: "yautja" }, () => drawHuntCompanions(context, state, assets));
+  withVisionSignature(context, { material: "fauna" }, () => drawHoundV147(context, state, assets.houndPortraitV147, assets.houndPortraitEntryV147));
+  const facePerformance = getHuntFacePerformance(state);
+  const cloakProfile = selectedYautjaCloakProfile(appearance);
+  facePerformance.cloakProfile = cloakProfile;
+  const cloakFrame = sampleYautjaCloakV267({
+    profile: cloakProfile, cloaked: state.player.cloaked,
+    changedAt: facePerformance.cloakAt, fromAmount: facePerformance.cloakFrom,
+    rupture: facePerformance.cloakRupture, now: state.elapsed, reduceMotion: reducedMotion,
+  });
   const boardingVisual = state.dropShip
     ? dropShipVisual(state.dropShip, state.world.extraction.x)
     : null;
@@ -7023,16 +7090,22 @@ function renderGame(
     (state.dropShip?.phase === "boarding" &&
       (boardingVisual?.boardingProgress ?? 0) > 0.93);
   if (!hunterInsideShip) {
-    drawHunterLayered(
-      context,
-      state,
-      loadout,
-      appearance,
-      assets,
-      hunterAlpha,
-      reducedMotion,
-      heavyWearV146,
-    );
+    const vision = effectiveVisionMode(getSessionVisionMode(state), state.player.maskOn);
+    compositeHunterCloak(unwrapVisionCanvasContext(context), {
+      bounds: { x: state.player.x - state.player.width * 1.15, y: state.player.y - state.player.height * .6,
+        width: state.player.width * 3.3, height: state.player.height * 1.85 },
+      profile: cloakProfile, amount: cloakFrame.cloakAmount, now: state.elapsed,
+      reduceMotion: reducedMotion, rupture: facePerformance.cloakRupture,
+      drawHunter(target) {
+        const spectral = createVisionCanvasContext(target, vision);
+        withVisionSignature(spectral, { material: "yautja", mud: 1 - state.mud.thermalVisibility }, () =>
+          drawHunterLayered(spectral, state, loadout, appearance, assets, 1, reducedMotion, heavyWearV146));
+      },
+    });
+    // A lens flash is emissive, including while the physical mask is camouflaged.
+    if (assets.hunterMask && cloakFrame.cloakAmount > 0) {
+      drawHuntMaskLenses(context, state, appearance, solvePlayerRigFrame(state), reducedMotion, cloakFrame.cloakAmount * .92);
+    }
     drawAimAssist(context, state, loadout, appearance);
   }
   const meleePhaseLabel = huntMeleePhaseLabel(state.player.melee);
@@ -7150,6 +7223,8 @@ function renderGame(
   }
   context.restore();
 
+  // HUD labels and reticles retain their authored, accessible colours.
+  context = unwrapVisionCanvasContext(context);
   const fieldPin = state.wristcomp?.pin;
   if (fieldPin) {
     const x = fieldPin.x - cameraX;
@@ -7675,7 +7750,7 @@ function updateHuntSignals(
     }
     activeHazardDamage += hazard.damagePerSecond;
     if (hazard.revealsCloak && player.cloaked) {
-      forceDecloak(state);
+      forceDecloak(state, /flash-flood|tidal-surge|rogue-wave/.test(hazard.kind) ? "water" : "damage");
       announce(state, "Le danger environnemental révèle le camouflage.", 1.8);
     }
     if (
@@ -7787,6 +7862,7 @@ function hurtPlayer(
 ): void {
   const player = state.player;
   if (
+    !Number.isFinite(amount) || amount <= 0 ||
     player.invulnerability > 0 ||
     state.phase === "dead" ||
     trophyExtractionProtected(state)
@@ -7799,7 +7875,7 @@ function hurtPlayer(
   player.health -= amount;
   if(state.huntRites?.carryingCorpseId)state.huntRites={...state.huntRites,carryingCorpseId:null};
   player.invulnerability = 0.55;
-  forceDecloak(state);
+  forceDecloak(state, "damage");
   state.damageTaken += amount;
   if (state.trophyExtracting) {
     state.trophyExtracting = false;
@@ -7812,7 +7888,7 @@ function hurtPlayer(
   }
   announce(state, `Impact subi : -${Math.round(amount)} intégrité`, 1.4);
   queueSound(state, "hit");
-  player.faceCueV267 = { cue: "pain", at: state.elapsed };
+  triggerHuntFaceCue(state, "pain", state.elapsed);
   queueSound(state, "yautja-pain");
   if (player.medicompTreatment) interruptPlayerMedicomp(state);
 
@@ -8069,6 +8145,16 @@ function riteDeathCellV77(image:HTMLImageElement) {
   }catch{/* Unavailable or opaque cell: the nonexplicit fallback remains visible. */}
   riteDeathCellsV77.set(image,result);return result;
 }
+function enemyVisionSignature(enemy: EnemyState, elapsed: number, defeatedAt?: number | null): VisionSignature {
+  const signature = inferVisionSignature(enemy.archetype);
+  if (ecologyV8EnemyForId(enemy.archetype)?.category === "flora") signature.material = "vegetation";
+  else if (signature.material === "terrain") signature.material = enemy.kind === "human" ? "human"
+    : enemy.kind === "yautja" ? "yautja" : "fauna";
+  signature.alive = enemy.alive;
+  if (!enemy.alive) signature.deadFor = Math.max(0, elapsed - (defeatedAt ?? enemy.riteDefeatedAt ?? elapsed - .85 + enemy.deathAnimation));
+  return signature;
+}
+
 function drawHuntRiteCorpsesV77(context:CanvasRenderingContext2D,state:GameState,assets:AssetBank):void {
   for(const support of carcassSupportsForWorldV112(state.world)){
     if(Math.abs(support.x-state.player.x)>520)continue;
@@ -8084,11 +8170,13 @@ function drawHuntRiteCorpsesV77(context:CanvasRenderingContext2D,state:GameState
     const v8=ecologyV8EnemyForId(enemy.archetype),v7=enemyV7ForId(enemy.archetype);
     const image=v8?assets.enemyV8[v8.id]:v7?assets.enemyV7[v7.id]:null,cell=image?riteDeathCellV77(image):null;
     context.save();context.globalAlpha=.86;
+    withVisionSignature(context, enemyVisionSignature(enemy, state.elapsed, corpse.defeatedAt), () => {
     if(image&&cell){const sourceWidth=image.naturalWidth/6,scale=Math.min(enemy.width/cell.width,enemy.height/cell.height);
       context.drawImage(image,sourceWidth*5,0,sourceWidth,image.naturalHeight,
         corpse.x-cell.pivotX*scale,corpse.y-cell.pivotY*scale,sourceWidth*scale,image.naturalHeight*scale);
     }else{context.fillStyle='#24312ee6';context.strokeStyle='#879183';context.lineWidth=1;
       context.beginPath();context.ellipse(corpse.x,corpse.y-7,Math.max(15,enemy.width*.4),7,0,0,Math.PI*2);context.fill();context.stroke();}
+    });
     if(corpse.supportId&&corpse.hangingAt){
       context.strokeStyle='#d7c39c';context.lineWidth=2.5;context.beginPath();context.moveTo(corpse.hangingAt.x,corpse.hangingAt.y);
       context.lineTo(corpse.x,corpse.y-22);context.stroke();context.fillStyle='#f1dfbc';context.font='10px monospace';context.textAlign='center';
@@ -8497,6 +8585,7 @@ function playerMeleeDodge(
   );
   state.player.velocityX = huntMeleeDodgeVelocity(request.state);
   state.jumpAssist = freshJumpAssistState({ requireRelease: true });
+      interruptPredatorLeap(state);
   announce(state, "Esquive de chasse.", 0.8, "routine");
 }
 
@@ -9642,6 +9731,16 @@ function updateHunterRig(player: PlayerState, delta: number, extracting: boolean
   player.dreadVelocities = dreads.velocities;
 }
 
+function currentPredatorLeapWorld(state: GameState): PredatorLeapWorld {
+  return {
+    platforms: state.world.platforms, floorY: state.world.floorY, minY: state.world.minY ?? 0,
+    minX: 0, maxX: !state.boss.active && state.phase !== "extraction"
+      ? Math.min(state.world.width - state.player.width, state.world.bossArena.x - 90)
+      : state.world.width - state.player.width,
+    gravity: GRAVITY,
+  };
+}
+
 /** Apply one decision from the shared jump controller to the live actor. */
 function applyPlayerJump(
   state: GameState, result: JumpAssistResult, direction: -1 | 1 = state.player.facing,
@@ -9746,7 +9845,7 @@ function updatePlayer(
   if (state.huntRites?.operation && (state.huntRites.operation.action === "flay" || state.huntRites.operation.action === "hang" || state.huntRites.operation.action.startsWith("harvest-"))) {
     const interruptingActions: readonly Action[] = [
       "melee", "weapon", "weaponOne", "weaponTwo", "weaponNext", "aim",
-      "heal", "gearOne", "gearTwo", "cloak", "mask", "scan", "interact", "jump",
+      "heal", "gearOne", "gearTwo", "cloak", "mask", "scan", "interact", "jump", "leap",
     ];
     if (moveAxis !== 0 || climbAxis !== 0 ||
       interruptingActions.some(action => input.pressed.has(action) || isHeld(input, action))) {
@@ -9762,7 +9861,7 @@ function updatePlayer(
     }
   }
   if(state.huntRites?.carryingCorpseId && (climbAxis!==0 ||
-    (['jump','melee','weapon','aim','gearOne','gearTwo','heal','cloak'] as const).some(action=>input.pressed.has(action)||isHeld(input,action)))){
+    (['jump','leap','melee','weapon','aim','gearOne','gearTwo','heal','cloak'] as const).some(action=>input.pressed.has(action)||isHeld(input,action)))){
     state.huntRites={...state.huntRites,carryingCorpseId:null};
     announce(state,'Carcasse déposée avant l’action ; aucune prise perdue.',2);
   }
@@ -9785,16 +9884,24 @@ function updatePlayer(
     );
   }
   if (consume(input, "mask")) toggleHunterMask(state, appearance);
+  if (consume(input, "vision")) {
+    if (!player.maskOn) announce(state, "Équipe le biomask pour changer de vision.", 1.8);
+    else {
+      const mode = setSessionVisionMode(state, cycleVisionMode(getSessionVisionMode(state)));
+      if (normalizeYautjaEffectsPreferences(appearance.effectsV267).automaticEyeFlash) pulseHunterMask(state, state.elapsed);
+      announce(state, `Vision ${VISION_MODES.find(item => item.id === mode)!.label.toLowerCase()}.`, 1.4);
+      queueSound(state, "scan");
+    }
+  }
   if (consume(input, "maskFlash") && player.maskOn && yautjaMaskHasLensesV267(appearance.biomaskId)) {
-    player.maskFlashAtV267 = state.elapsed;
-    queueSound(state, "mask-flash");
+    if (pulseHunterMask(state, state.elapsed)) queueSound(state, "mask-flash");
   }
   for (const [action, cue, sound] of [
     ["yautjaClick", "click", "yautja-click"],
     ["yautjaGrowl", "growl", "yautja-growl"],
     ["yautjaRoar", "roar", "yautja-roar"],
   ] as const) if (consume(input, action)) {
-    player.faceCueV267 = { cue, at: state.elapsed };
+    triggerHuntFaceCue(state, cue, state.elapsed);
     queueSound(state, sound);
   }
   updateAimState(state, input, loadout, delta, inventory, appearance);
@@ -9912,6 +10019,7 @@ function updatePlayer(
     player.climbing = false;
     player.climbZoneId = null;
     state.jumpAssist = freshJumpAssistState({ requireRelease: true });
+      interruptPredatorLeap(state);
     updateHunterRig(player, delta, false);
     input.pressed.clear();
     return;
@@ -9923,6 +10031,42 @@ function updatePlayer(
 
   state.fieldLoadV112 = huntFieldLoadV112(state);
   const fieldLoad = state.fieldLoadV112;
+  const leapPressed = consume(input, "leap");
+  const leapControl = updatePredatorLeap(state, {
+    deltaSeconds: delta, pressed: leapPressed, held: isHeld(input, "leap"),
+    grounded: player.grounded, climbing: player.climbing, stamina: player.stamina,
+    actionLocked: actionLocked || player.aiming || input.leapCancelled === true ||
+      player.melee.phase !== "idle" || player.melee.defensePhase !== "neutral" ||
+      meleeInputQueued || input.pressed.has("weapon") || input.pressed.has("heal"),
+  }, player, currentPredatorLeapWorld(state), {
+    facing: moveAxis === 0 ? player.facing : moveAxis > 0 ? 1 : -1,
+    aim: input.keyboardHeld.has("leap") && input.pointerScreen
+      ? { x: input.pointerScreen.x + state.cameraX, y: input.pointerScreen.y + (state.cameraY ?? 0) }
+      : undefined,
+    movementMultiplier: fieldLoad.movementMultiplier * armor.moveSpeedMultiplier,
+    jumpMultiplier: fieldLoad.jumpMultiplier,
+  });
+  input.leapCancelled = false;
+  if (leapControl.launch && leapControl.plan) {
+    player.stamina = Math.max(0, player.stamina - leapControl.staminaCost);
+    player.velocityX = leapControl.plan.velocityX; player.velocityY = leapControl.plan.velocityY;
+    player.facing = player.velocityX < 0 ? -1 : 1;
+    player.grounded = false; player.climbing = false; player.climbZoneId = null; player.canopySwing = null;
+    player.climbReattachSeconds = CLIMB_TRAVERSAL.releaseSeconds;
+    state.canopyTransfer = undefined;
+    state.jumpAssist = freshJumpAssistState({ requireRelease: true });
+    queueSound(state, "jump");
+    emitNoise(state, "footstep", 0.46, 320, { x: player.x + player.width / 2, y: player.y + player.height });
+  }
+  if (leapControl.reason) announce(state, leapControl.reason === "stamina"
+    ? "Endurance insuffisante pour ce bond." : leapControl.reason === "landing"
+      ? "Bond refusé : choisis une réception dégagée." : leapControl.reason === "support"
+        ? "Prends appui au sol ou sur un arbre pour bondir." : "Bond interrompu par l’action en cours.", 2);
+  const leapPreparing = leapControl.state.phase === "aim";
+  const leapFlying = leapControl.state.phase === "flight";
+  const leapRecovering = leapControl.state.phase === "land";
+  const leapBusy = leapPreparing || leapFlying || leapRecovering;
+  if (leapPreparing) player.velocityX = 0;
   const dodgeVelocity = huntMeleeDodgeVelocity(player.melee);
   const targetVelocity =
     dodgeVelocity !== 0
@@ -9930,7 +10074,7 @@ function updatePlayer(
         armor.moveSpeedMultiplier *
         surfaceMovementMultiplier *
         hazardMovementMultiplier * fieldLoad.movementMultiplier
-      : (actionLocked ? 0 : moveAxis) *
+      : (actionLocked || leapPreparing || leapRecovering ? 0 : moveAxis) *
         300 *
         huntMeleeMovementMultiplier(player.melee) *
         armor.moveSpeedMultiplier *
@@ -9963,7 +10107,7 @@ function updatePlayer(
   const preserveClimbMomentum =
     !actionLocked && !player.grounded && (Boolean(player.canopySwing) || player.climbReattachSeconds > 0) &&
     (moveAxis === 0 || Math.sign(moveAxis) === Math.sign(player.velocityX));
-  if (!preserveClimbMomentum) {
+  if (!preserveClimbMomentum && !leapFlying) {
     player.velocityX +=
       (targetVelocity - player.velocityX) * Math.min(1, delta * 13);
   }
@@ -9976,7 +10120,7 @@ function updatePlayer(
   ) {
     player.facing = moveAxis > 0 ? 1 : -1;
   }
-  if (Math.abs(moveAxis) < 0.1 && !preserveClimbMomentum) {
+  if (Math.abs(moveAxis) < 0.1 && !preserveClimbMomentum && !leapFlying) {
     player.velocityX *= Math.pow(0.0008, delta);
   }
 
@@ -10041,11 +10185,14 @@ function updatePlayer(
     player.climbZoneId = null;
   }
 
-  if (!actionLocked && dodgeRequested) {
+  if (!actionLocked && !leapBusy && dodgeRequested) {
     consume(input, "jump");
     const dodgeDirection: -1 | 1 =
       moveAxis === 0 ? (player.facing === 1 ? -1 : 1) : moveAxis > 0 ? 1 : -1;
     playerMeleeDodge(state, dodgeDirection);
+  } else if (leapBusy) {
+    consume(input, "jump");
+    state.jumpAssist = freshJumpAssistState({ requireRelease: true });
   } else {
     updatePlayerJump(state, input, delta, actionLocked);
   }
@@ -10139,8 +10286,9 @@ function updatePlayer(
     playerWeapon(state, mission, loadout, inventory, appearance);
   }
   if (consume(input, "scan") && !actionLocked) {
+    const scanBefore = state.scanPulse;
     playerScan(state, mission);
-    if (player.maskOn) player.maskFlashAtV267 = state.elapsed;
+    if (state.scanPulse > scanBefore && player.maskOn && normalizeYautjaEffectsPreferences(appearance.effectsV267).automaticEyeFlash) pulseHunterMask(state, state.elapsed);
   }
   if (consume(input, "wristcompTrack") && !actionLocked) playerTrackSurvey(state);
   if (consume(input, "heal") && !actionLocked) playerHeal(state, medicompBusy);
@@ -10156,7 +10304,7 @@ function updatePlayer(
       announce(state, "Camouflage désactivé.", 1.2, "routine");
     } else if (player.energy >= 20) {
       player.cloaked = true;
-      player.cloakAtV267 = state.elapsed;
+      transitionHunterCloak(state, true, selectedYautjaCloakProfile(appearance), state.elapsed);
       announce(state, "Camouflage actif.", 1.2, "routine");
       queueSound(state, "cloak-on");
     } else {
@@ -10170,7 +10318,15 @@ function updatePlayer(
   const motionStart = { x: player.x, y: player.y };
   player.previousY = player.y;
   let swingMotion: PlatformMotionResult | null = null;
-  if (player.climbing && currentClimbZone && player.canopySwing) {
+  let leapImpactVelocity: number | null = null;
+  if (leapFlying && !player.climbing) {
+    const flight = advancePredatorLeapMotion(player, delta, currentPredatorLeapWorld(state));
+    player.x = flight.x; player.y = flight.y;
+    player.velocityX = flight.velocityX; player.velocityY = flight.velocityY;
+    player.grounded = flight.grounded;
+    leapImpactVelocity = flight.impactVelocity;
+    swingMotion = flight;
+  } else if (player.climbing && currentClimbZone && player.canopySwing) {
     const swing = stepCanopySwingV112(player.canopySwing, player, currentClimbZone,
       {moveAxis, climbAxis}, delta, state.world.platforms, state.world.floorY,
       fieldLoad.climbStaminaMultiplier, fieldLoad.movementMultiplier);
@@ -10227,7 +10383,7 @@ function updatePlayer(
     player.grounded = false;
   }
 
-  const impactVelocity = player.velocityY;
+  const impactVelocity = leapImpactVelocity ?? player.velocityY;
   const motion = swingMotion ?? resolvePlatformMotion(
     { ...player, ...motionStart },
     { x: player.x, y: player.y },
@@ -10304,13 +10460,13 @@ function updatePlayer(
   player.stamina = Math.min(
     player.maxStamina,
     player.stamina +
-      (player.climbing ? 0 : player.grounded ? 24 : 14) * delta,
+      (player.climbing || leapBusy ? 0 : player.grounded ? 24 : 14) * delta,
   );
   if (player.cloaked) {
     player.energy -= 16 * delta;
     if (player.energy <= 0) {
       player.energy = 0;
-      forceDecloak(state);
+      forceDecloak(state, "energy");
       announce(state, "Camouflage rompu : réserve épuisée.", 2);
     }
   } else {
@@ -12364,6 +12520,7 @@ function stepGame(
     state.canopyTransfer = undefined;
     state.plasmaLock = null;
     state.jumpAssist = freshJumpAssistState({ requireRelease: true });
+      interruptPredatorLeap(state);
     input.pressed.clear();
     if (!wasPaused) announce(state, interruption === "gamepad-disconnected"
       ? "Manette déconnectée — chasse en pause."
@@ -12378,12 +12535,14 @@ function stepGame(
     state.canopyTransfer = undefined;
     state.plasmaLock = null;
     state.jumpAssist = freshJumpAssistState({ requireRelease: true });
+      interruptPredatorLeap(state);
     input.pressed.clear();
     if(input.gamepadRiteActionsV112)input.gamepadRiteActionsV112.length=0;
     return;
   }
   if (wasPaused) {
     state.jumpAssist = freshJumpAssistState({ requireRelease: true });
+      interruptPredatorLeap(state);
     input.pressed.clear();
     input.gamepadHeld.clear();
     input.gamepadNeedsNeutral = true;
@@ -12473,6 +12632,215 @@ function stepGame(
     (desiredCameraY - state.cameraY) * Math.min(1, delta * 5);
 }
 
+export interface ModularHunterCanvasFrame {
+  seconds: number;
+  pose: HunterRigPose;
+  phase?: number;
+  speed?: number;
+  verticalVelocity?: number;
+  facing?: -1 | 1;
+  maskWorn?: boolean;
+  aiming?: boolean;
+  aimAngle?: number;
+  bladeExtension?: number;
+  weaponSlot?: 0 | 1;
+  faceCue?: { cue: YautjaFaceCueV267; at: number };
+  vocalReceipt?: YautjaVocalReceipt | null;
+  maskFlashAt?: number;
+  /** Shared rig solvers can supply their leap frame without a second sprite pipeline. */
+  rigFrame?: HunterRigFrame;
+}
+
+/** Native modular compositor shared by the hunt and The Isles' depth-tested billboard.
+ * Owns only a visual session. It never advances combat, writes saves or awards progression.
+ */
+export async function createModularHunterCanvasRenderer(options: {
+  appearance: HunterAppearance; loadout: Loadout; reducedMotion?: boolean;
+  gauntletVariantId?: string; heavyWearV146?: CustomizationV146["heavyWear"];
+}) {
+  const appearance = structuredClone(options.appearance), loadout = structuredClone(options.loadout);
+  const bank = createEmptyHunterAssetBank();
+  const tasks: Promise<void>[] = [];
+  const missingAssets: string[] = [];
+  let disposed = false;
+  const queue = (path: string, assign: (image: HTMLImageElement | null) => void) => {
+    tasks.push(loadImage(path).then(image => { if (!image) missingAssets.push(path); if (!disposed) assign(image); }));
+  };
+  const accessory = (path: string, assign: (image: HTMLImageElement | null) => void) => {
+    tasks.push(loadHunterNativeAccessory(appearance.bodyMorphId, path, loadImage).then(image => {
+      if (!image) missingAssets.push(path); if (!disposed) assign(image);
+    }));
+  };
+  queueProducedArsenalRuntime(appearance, loadout, bank, queue);
+  queueUserHunterVariantRuntime(appearance, bank, queue);
+  queue(hunterBodyFullPath(appearance.bodyMorphId), image => { bank.hunterBodyFull = image; });
+  for (const id of HUNTER_BODY_PART_IDS) {
+    queue(hunterBodyPartPath(appearance.bodyMorphId, id, appearance.headStyleId), image => { bank.hunterBodyParts[id] = image; });
+    if (hunterBodyPartHasNet(appearance.bodyMorphId, id)) queue(hunterNetPartPath(appearance.bodyMorphId, id), image => { bank.hunterNetParts[id] = image; });
+  }
+  queue(hunterDreadPath(appearance.dreadStyleId), image => { bank.hunterDreads = image; });
+  if (appearance.biomaskId) {
+    queue(hunterMaskRigPath(appearance.biomaskId), image => { bank.hunterMask = image; });
+    const open = hunterBodyPartPath(appearance.bodyMorphId, "head", appearance.headStyleId);
+    const covered = hunterBodyPartPath(appearance.bodyMorphId, "head", appearance.headStyleId, appearance.biomaskId);
+    if (open !== covered) queue(covered, image => { bank.hunterCoveredHead = image; });
+  }
+  for (const [id, piece, side] of [
+    ["chest", hunterArmorPlate(appearance, "chest"), "front"], ["shoulder", hunterArmorPlate(appearance, "shoulder"), "front"],
+    ["belt", "belt", "front"], ["bracer", "bracer", "front"], ["thigh", "thigh", "front"], ["knee", "knee", "front"],
+    ["thighLower", "thigh-lower", "front"], ["shin", "shin", "front"],
+    ["thighLowerBack", "thigh-lower", "back"], ["shinBack", "shin", "back"],
+  ] as const) queue(hunterNativeArmorAsset(appearance.bodyMorphId, piece, side).src, image => { bank.hunterArmor[id] = image; });
+  for (const [id, path] of Object.entries(HUNTER_EQUIPMENT_V3.plasma)) {
+    if (id !== "laser") accessory(path, image => { bank.hunterPlasma[id as HunterPlasmaAssetId] = image; });
+  }
+  for (const [id, path] of Object.entries(HUNTER_EQUIPMENT_V3.wristblades)) accessory(path, image => { bank.hunterWristblades[id as HunterWristbladeAssetId] = image; });
+  const gauntletColors = gauntletRigColorsV139(appearance);
+  for (const [id, fallback] of Object.entries(HUNTER_EQUIPMENT_V3.gauntlet) as [HunterGauntletAssetId, string][]) {
+    tasks.push(loadGauntletRigPartV141(options.gauntletVariantId ?? "jungle-hunter", id,
+      source => loadHunterNativeAccessory(appearance.bodyMorphId, source, loadImage), fallback, gauntletColors)
+      .then(image => { if (!disposed) bank.hunterGauntlet[id] = image; }));
+  }
+  for (const id of HUNTER_WEAPON_VISUAL_IDS) {
+    const equipped = id === "combistick-folded" ? "combistick" : id === "arrow" ? "yautja-bow" : id;
+    if (loadout.weaponIds.includes(equipped)) queue(hunterRegisteredAssetPath("weapons", id), image => { bank.hunterWeapons[id] = image; });
+  }
+  for (const id of loadout.gearIds) queue(hunterRegisteredAssetPath("gear", id), image => { bank.hunterGear[id] = image; });
+  await Promise.all(tasks);
+  const canvas = document.createElement("canvas"); canvas.width = 384; canvas.height = 512;
+  const context = canvas.getContext("2d");
+  if (!context) throw new Error("Le rendu du chasseur modulaire demande Canvas 2D.");
+  const defaults = defaultSave("2026-12-08T00:00:00.000Z");
+  const game = makeGameState(MISSIONS[0], loadout, defaults.inventory, "hunter", appearance, true, false, "visual-compositor");
+  const visualAppearance = hunterAppearanceForLoadedVariant(appearance, bank);
+  const player = game.player;
+  Object.assign(player, { x: 64, y: 70, width: 256, height: 384, gauntletOpen: 0 });
+  let lastTime = 0;
+  let lastCue: ModularHunterCanvasFrame["faceCue"];
+  return {
+    canvas,
+    /** Ground anchor in top-left texture coordinates, independent of the current pose. */
+    footAnchor: { x: .5, y: 436 / 512 },
+    missingAssets,
+    render(frame: ModularHunterCanvasFrame) {
+      if (disposed) return;
+      const seconds = Number.isFinite(frame.seconds) ? Math.max(0, frame.seconds) : lastTime;
+      const delta = Math.min(.05, Math.max(0, seconds - lastTime)); lastTime = seconds; game.elapsed = seconds;
+      player.velocityX = frame.speed ?? 0; player.velocityY = frame.verticalVelocity ?? 0;
+      player.facing = frame.facing ?? 1; player.maskOn = (frame.maskWorn ?? true) && hunterAppearanceHasMask(visualAppearance);
+      player.aiming = frame.aiming ?? false; player.aimAngle = frame.aimAngle ?? (player.facing > 0 ? 0 : Math.PI);
+      player.bladeExtension = frame.bladeExtension ?? 0; player.activeWeaponSlot = frame.weaponSlot ?? 0;
+      player.grounded = frame.pose !== "jump" && frame.pose !== "fall"; player.climbing = frame.pose === "climb";
+      const dreads = stepHunterDreadsV63({ angles: player.dreadAngles, velocities: player.dreadVelocities }, delta, player.velocityX * player.facing, player.velocityY);
+      player.dreadAngles = dreads.angles; player.dreadVelocities = dreads.velocities;
+      if (frame.faceCue && (frame.faceCue.at !== lastCue?.at || frame.faceCue.cue !== lastCue?.cue)) {
+        triggerHuntFaceCue(game, frame.faceCue.cue, frame.faceCue.at, frame.vocalReceipt ?? null); lastCue = frame.faceCue;
+      } else if (frame.faceCue && frame.vocalReceipt) {
+        getHuntFacePerformance(game).vocalReceipt = frame.vocalReceipt;
+      } else if (!frame.faceCue && lastCue) {
+        const face = getHuntFacePerformance(game);
+        face.faceCue = undefined; face.vocalReceipt = undefined; face.pendingPrevious = undefined;
+        lastCue = undefined;
+      }
+      if (frame.maskFlashAt !== undefined) getHuntFacePerformance(game).maskFlashAt = frame.maskFlashAt;
+      externalHunterFrames.set(game, frame.rigFrame ?? solveHunterRig({ pose: frame.pose, phase: frame.phase ?? seconds * (frame.pose === "run" ? 1.8 : .25),
+        facing: player.facing, speed: player.velocityX, verticalVelocity: player.velocityY, scale: 1,
+        aimAngle: player.aiming ? player.aimAngle : undefined, worldX: 64, worldY: 70 }));
+      context.setTransform(1, 0, 0, 1, 0, 0); context.clearRect(0, 0, canvas.width, canvas.height);
+      drawHunterLayered(context, game, loadout, visualAppearance, bank, 1, options.reducedMotion, options.heavyWearV146);
+    },
+    dispose() { if (disposed) return; disposed = true; externalHunterFrames.delete(game); clearHuntFacePerformance(game); canvas.width = 1; canvas.height = 1; },
+  };
+}
+
+function createEmptyHunterAssetBank(): AssetBank {
+  return {
+    huntEffectsV209: {},
+    hunterCoveredHead: null,
+    background: null,
+    farLake: null,
+    hunterBodyFull: null,
+    hunterBodyParts: Object.fromEntries(
+      HUNTER_BODY_PART_IDS.map((partId) => [partId, null]),
+    ) as Record<HunterBodyPartId, HTMLImageElement | null>,
+    hunterNetParts: Object.fromEntries(
+      HUNTER_BODY_PART_IDS.map((partId) => [partId, null]),
+    ) as Record<HunterBodyPartId, HTMLImageElement | null>,
+    hunterDreads: null,
+    hunterMask: null,
+    hunterArmor: {
+      chest: null,
+      shoulder: null,
+      belt: null,
+      bracer: null,
+      thigh: null,
+      knee: null,
+      thighLower: null,
+      shin: null,
+      thighLowerBack: null,
+      shinBack: null,
+    },
+    hunterPlasma: {
+      mount: null,
+      upperArm: null,
+      lowerArm: null,
+      yoke: null,
+      cannon: null,
+      barrel: null,
+      muzzle: null,
+    },
+    hunterGauntlet: {
+      base: null,
+      lid: null,
+    },
+    hunterWristblades: {
+      housing: null,
+      blades: null,
+    },
+    hunterWeapons: Object.fromEntries(
+      HUNTER_WEAPON_VISUAL_IDS.map((weaponId) => [weaponId, null]),
+    ) as Record<HunterWeaponVisualId, HTMLImageElement | null>,
+    hunterProducedArsenal: {},
+    hunterUserVariants: {},
+    hunterGear: {
+      netgun: null,
+      "motion-sensor": null,
+      "audio-decoy": null,
+      snare: null,
+    },
+    hunterTrophies: Object.fromEntries(
+      HUNTER_TROPHY_VISUAL_IDS.map((trophyId) => [trophyId, null]),
+    ) as Record<HunterTrophyVisualId, HTMLImageElement | null>,
+    treeTrunk: null,
+    vineLadder: null,
+    platformRoot: null,
+    platformStone: null,
+    pilotModule: null,
+    iceRegionTextures: { ice: null, metal: null, relay: null },
+    expansionDeviceTextures: { module: null, bindings: null },
+    platformCrown: null,
+    platformExpedition: null,
+    foregroundFerns: null,
+    foregroundVines: null,
+    foregroundReeds: null,
+    enemyV4: Object.fromEntries(
+      ENEMY_V4_SPRITE_IDS.map((spriteId) => [spriteId, null]),
+    ) as Record<EnemyV4SpriteId, HTMLImageElement | null>,
+    enemyV7: {},
+    enemyV8: {},
+    enemyTrophies: {},
+    campaignTrophies: {},
+    mercenary: null,
+    cryostalker: null,
+    badBlood: null,
+    shipsAtlas: null,
+    preyAtlas: null,
+    masksTrophiesAtlas: null,
+    ranksLasersAtlas: null,
+    environmentProps: {},
+  };
+}
+
 // ---------------------------------------------------------------------------
 // React shell, semantic HUD and lifecycle
 // ---------------------------------------------------------------------------
@@ -12498,6 +12866,7 @@ export default function HuntCanvas({
   screenShake,
   highContrastVision,
   onSound,
+  createYautjaVocalAudio,
   onMusicContext,
   explorationProgress,
   onExplorationProgress,
@@ -12545,6 +12914,8 @@ export default function HuntCanvas({
   const hardcoreDeathRef = useRef(onHardcoreDeath);
   const resumeFailureRef = useRef(onResumeFailure);
   const soundRef = useRef(onSound);
+  const vocalFactoryRef = useRef(createYautjaVocalAudio);
+  vocalFactoryRef.current = createYautjaVocalAudio;
   const restartRef = useRef<() => void>(() => undefined);
   const togglePauseRef = useRef<() => void>(() => undefined);
   const reportFailureRef = useRef<() => void>(() => undefined);
@@ -12712,6 +13083,8 @@ export default function HuntCanvas({
     let alive = true;
     let assetsLoaded = false;
     let runtimeAppearance = appearance;
+    let vocalAudio: YautjaVocalAudio | null = null;
+    const stopVocals = () => { vocalAudio?.stop(); getHuntFacePerformance(game).faceCue = undefined; getHuntFacePerformance(game).vocalReceipt = undefined; };
     let frameId = 0;
     let lastTime = performance.now();
     let accumulator = 0;
@@ -12783,6 +13156,7 @@ export default function HuntCanvas({
       input.houndDirectOrderV147 = null;
       input.gamepadHoundOrderV147 = null;
       game.jumpAssist = freshJumpAssistState({ requireRelease: true });
+      interruptPredatorLeap(game);
       lastTime = performance.now();
       accumulator = 0;
       // Preserve a real focus-loss pause instead of silently resuming after a blur.
@@ -12822,91 +13196,7 @@ export default function HuntCanvas({
     let lastPodPersistenceKey = huntPodRecoveryPersistenceKey(game.insertion.podRecovery);
     let lastMedicompPersistenceKey = medicompPersistenceKey(game.player);
     let lastPersistedCheckpointIndex = game.nextCheckpointIndex;
-    const assets: AssetBank = {
-      huntEffectsV209: {},
-      hunterCoveredHead: null,
-      background: null,
-      farLake: null,
-      hunterBodyFull: null,
-      hunterBodyParts: Object.fromEntries(
-        HUNTER_BODY_PART_IDS.map((partId) => [partId, null]),
-      ) as Record<HunterBodyPartId, HTMLImageElement | null>,
-      hunterNetParts: Object.fromEntries(
-        HUNTER_BODY_PART_IDS.map((partId) => [partId, null]),
-      ) as Record<HunterBodyPartId, HTMLImageElement | null>,
-      hunterDreads: null,
-      hunterMask: null,
-      hunterArmor: {
-        chest: null,
-        shoulder: null,
-        belt: null,
-        bracer: null,
-        thigh: null,
-        knee: null,
-        thighLower: null,
-        shin: null,
-        thighLowerBack: null,
-        shinBack: null,
-      },
-      hunterPlasma: {
-        mount: null,
-        upperArm: null,
-        lowerArm: null,
-        yoke: null,
-        cannon: null,
-        barrel: null,
-        muzzle: null,
-      },
-      hunterGauntlet: {
-        base: null,
-        lid: null,
-      },
-      hunterWristblades: {
-        housing: null,
-        blades: null,
-      },
-      hunterWeapons: Object.fromEntries(
-        HUNTER_WEAPON_VISUAL_IDS.map((weaponId) => [weaponId, null]),
-      ) as Record<HunterWeaponVisualId, HTMLImageElement | null>,
-      hunterProducedArsenal: {},
-      hunterUserVariants: {},
-      hunterGear: {
-        netgun: null,
-        "motion-sensor": null,
-        "audio-decoy": null,
-        snare: null,
-      },
-      hunterTrophies: Object.fromEntries(
-        HUNTER_TROPHY_VISUAL_IDS.map((trophyId) => [trophyId, null]),
-      ) as Record<HunterTrophyVisualId, HTMLImageElement | null>,
-      treeTrunk: null,
-      vineLadder: null,
-      platformRoot: null,
-      platformStone: null,
-      pilotModule: null,
-      iceRegionTextures: { ice: null, metal: null, relay: null },
-      expansionDeviceTextures: { module: null, bindings: null },
-      platformCrown: null,
-      platformExpedition: null,
-      foregroundFerns: null,
-      foregroundVines: null,
-      foregroundReeds: null,
-      enemyV4: Object.fromEntries(
-        ENEMY_V4_SPRITE_IDS.map((spriteId) => [spriteId, null]),
-      ) as Record<EnemyV4SpriteId, HTMLImageElement | null>,
-      enemyV7: {},
-      enemyV8: {},
-      enemyTrophies: {},
-      campaignTrophies: {},
-      mercenary: null,
-      cryostalker: null,
-      badBlood: null,
-      shipsAtlas: null,
-      preyAtlas: null,
-      masksTrophiesAtlas: null,
-      ranksLasersAtlas: null,
-      environmentProps: {},
-    };
+    const assets = createEmptyHunterAssetBank();
     const input = inputRef.current;
     input.accessibility=normalizeHuntAccessibilityV112(activeAccessibility);
     input.holdTogglesV112=stepHoldTogglesV112(undefined,{up:false,aim:false},true);
@@ -13383,6 +13673,9 @@ export default function HuntCanvas({
         runtimeAppearance = hunterAppearanceForLoadedVariant(appearance, assets);
         // A restored checkpoint cannot wear a mask absent from the loaded appearance.
         if (!hunterAppearanceHasMask(runtimeAppearance)) game.player.maskOn = false;
+        input.pressed.clear(); input.keyboardHeld.clear(); input.touchHeld.clear(); input.gamepadHeld.clear();
+        input.gamepadNeedsNeutral = true;
+        interruptPredatorLeap(game);
         assetsLoaded = true;
         lastTime = performance.now();
         accumulator = 0;
@@ -13427,6 +13720,7 @@ export default function HuntCanvas({
       guideLearning = createFirstHuntLearning(firstHuntObservation(game), retryFromCheckpoint);
       setOpeningHint(guideEnabled ? firstHuntHint(guideLearning) : null);
       game.jumpAssist = freshJumpAssistState({ requireRelease: true });
+      interruptPredatorLeap(game);
       game.visitedScreenIds = discoverWorldScreen(
         mission.id,
         [...visitedBeforeRetry, ...game.visitedScreenIds],
@@ -13473,6 +13767,7 @@ export default function HuntCanvas({
       input.pressed.clear();
       input.houndDirectOrderV147 = null;
       game.paused = !game.paused;
+      if (game.paused) stopVocals();
       if (!game.paused) {
         input.gamepadHeld.clear();
         input.gamepadNeedsNeutral = true;
@@ -13480,6 +13775,7 @@ export default function HuntCanvas({
       }
       game.plasmaLock = null;
       game.jumpAssist = freshJumpAssistState({ requireRelease: true });
+      interruptPredatorLeap(game);
       lastObservedPaused = game.paused;
       setUi(snapshot(game, mission));
       emitPersistence(persistHuntRef.current);
@@ -13506,6 +13802,7 @@ export default function HuntCanvas({
       input.pressed.clear();
       game.paused = true;
       game.jumpAssist = freshJumpAssistState({ requireRelease: true });
+      interruptPredatorLeap(game);
       lastObservedPaused = true;
       emitPersistence(suspendHuntRef.current);
     };
@@ -13622,7 +13919,7 @@ export default function HuntCanvas({
           input.keyboardHeld.add(action);
           if (
             !event.repeat &&
-            (action === "left" || action === "right" || action === "jump" || action === "up")
+            (action === "left" || action === "right" || action === "jump" || action === "leap" || action === "up")
           ) {
             input.pressed.add(action);
           }
@@ -13646,8 +13943,10 @@ export default function HuntCanvas({
       }
     };
     const onBlur = () => {
+      stopVocals();
       game.plasmaLock = null;
       game.jumpAssist = freshJumpAssistState({ requireRelease: true });
+      interruptPredatorLeap(game);
       input.gamepadDialogActions = [];
       input.previousGamepadButtons = [];
       input.gamepadNeedsNeutral = true;
@@ -13684,7 +13983,7 @@ export default function HuntCanvas({
     };
     // Native briefing buttons own Enter/Space/Tab; bindings resume after consent.
     const onGameplayKeyDown = (event: KeyboardEvent) => {
-      if (!externallyPausedRef.current && !openingActive) onKeyDown(event);
+      if (assetsLoaded && !externallyPausedRef.current && !openingActive) onKeyDown(event);
     };
     window.addEventListener("keydown", onGameplayKeyDown, { passive: false });
     window.addEventListener("keyup", onKeyUp);
@@ -13747,14 +14046,21 @@ export default function HuntCanvas({
         );
         if (guideEnabled) guideLearning = observeFirstHunt(guideLearning, firstHuntObservation(game));
         for (const sound of game.soundEvents.splice(0)) {
-          soundRef.current?.(sound);
+          if (sound.startsWith("yautja-")) {
+            vocalAudio ??= vocalFactoryRef.current?.() ?? null;
+            const cue = sound.slice(7) as YautjaVocalCue;
+            const receipt = vocalAudio?.cue(cue, {maskClosed: game.player.maskOn && hunterMaskCoversFace(runtimeAppearance)}) ?? null;
+            if (vocalAudio) attachHuntVocalReceipt(game, receipt);
+            else soundRef.current?.(sound);
+          } else soundRef.current?.(sound);
         }
         accumulator -= fixedStep;
       }
       emitExploration();
       flushCorpseRiteGamepadV112(game,input,huntRootRef.current,()=>setUi(snapshot(game,mission)),()=>canvas.focus({preventScroll:true}));
       const dialogActions = input.gamepadDialogActions.splice(0);
-      if (game.paused || game.phase === "dead") {
+      if (game.paused || game.phase === "dead" || game.phase === "finished") {
+        stopVocals();
         navigateHuntDialogWithGamepad(huntDialogRef.current, dialogActions);
       }
       if (game.phase !== lastObservedPhase) {
@@ -13803,6 +14109,7 @@ export default function HuntCanvas({
 
     return () => {
       alive = false;
+      vocalAudio?.dispose();clearHuntFacePerformance(game);
       dismissMissionOpeningRef.current = () => undefined;
       missionOpeningActiveRef.current = false;
       fieldPackActionRefV112.current=()=>undefined;
@@ -13858,14 +14165,14 @@ export default function HuntCanvas({
   ]);
 
   const pressAction = useCallback((action: Action) => {
-    if (missionOpeningActiveRef.current) return;
+    if (!assetsReady || missionOpeningActiveRef.current) return;
     inputRef.current.pressed.add(action);
-  }, []);
+  }, [assetsReady]);
 
   const beginTouchHold = useCallback((action: Action, source: HuntHoldSource) => {
-    if (missionOpeningActiveRef.current || !inputRef.current.touchHeld.hold(action, source)) return;
-    if (action === "left" || action === "right" || action === "jump" || action === "up") pressAction(action);
-  }, [pressAction]);
+    if (!assetsReady || missionOpeningActiveRef.current || !inputRef.current.touchHeld.hold(action, source)) return;
+    if (action === "left" || action === "right" || action === "jump" || action === "leap" || action === "up") pressAction(action);
+  }, [assetsReady, pressAction]);
 
   const endTouchHold = useCallback((action: Action, source: HuntHoldSource) => {
     inputRef.current.touchHeld.release(action, source);
@@ -13882,8 +14189,14 @@ export default function HuntCanvas({
         event.preventDefault();
         endTouchHold(action, event.pointerId);
       },
-      onPointerCancel: (event: ReactPointerEvent<HTMLButtonElement>) => endTouchHold(action, event.pointerId),
-      onLostPointerCapture: (event: ReactPointerEvent<HTMLButtonElement>) => endTouchHold(action, event.pointerId),
+      onPointerCancel: (event: ReactPointerEvent<HTMLButtonElement>) => {
+        if (action === "leap" && inputRef.current.touchHeld.hasSource(action, event.pointerId)) inputRef.current.leapCancelled = true;
+        endTouchHold(action, event.pointerId);
+      },
+      onLostPointerCapture: (event: ReactPointerEvent<HTMLButtonElement>) => {
+        if (action === "leap" && inputRef.current.touchHeld.hasSource(action, event.pointerId)) inputRef.current.leapCancelled = true;
+        endTouchHold(action, event.pointerId);
+      },
       onKeyDown: (event: ReactKeyboardEvent<HTMLButtonElement>) => {
         if (event.key !== " " && event.key !== "Enter") return;
         event.preventDefault();
@@ -13895,6 +14208,9 @@ export default function HuntCanvas({
         endTouchHold(action, event.key);
       },
       onBlur: () => {
+        if (action === "leap" && (inputRef.current.touchHeld.hasSource(action, " ") || inputRef.current.touchHeld.hasSource(action, "Enter"))) {
+          inputRef.current.leapCancelled = true;
+        }
         endTouchHold(action, " ");
         endTouchHold(action, "Enter");
       },
@@ -14205,8 +14521,12 @@ export default function HuntCanvas({
             Masque{" "}
             {!maskAvailable ? "AUCUN" : ui.maskOn ? "ACTIF" : "RETIRÉ"}
           </span>
+          <span data-hunt-vision={ui.visionMode}>Vision {VISION_MODES.find(mode => mode.id === ui.visionMode)?.label}</span>
           <span>{ui.aiming ? "VISÉE CADRÉE" : "VISÉE LIBRE"}</span>
           <span>{ui.climbing ? "GRIMPE" : ui.grounded ? "AU SOL" : "EN L’AIR"}</span>
+          <span data-predator-leap-status={ui.leap?.phase ?? "idle"}>Bond {ui.leap?.phase === "aim"
+            ? `${Math.round(ui.leap.charge * 100)} % · ${ui.leap.valid ? Math.ceil(ui.leap.cost) + " endurance" : "réception bloquée"}`
+            : ui.leap?.phase === "flight" ? "EN VOL" : ui.leap?.phase === "land" ? "RÉCEPTION" : "PRÊT"}</span>
           {ui.exploration.abilityIds.includes("aerial-boost") && <span>
             Impulsion {ui.aerialBoostUsed ? "À RECHARGER AU SOL" : "PRÊTE"} · {controlActionShortcut("hunt.jump", activeBindings)}
           </span>}
@@ -14553,6 +14873,11 @@ export default function HuntCanvas({
           >
             ⤒
           </button>
+          <button type="button" {...makeHoldHandlers("leap")} style={styles.controlButton}
+            data-predator-leap-button aria-label="Préparer le bond — maintenir puis relâcher pour lancer"
+            disabled={ui.paused || ui.phase === "dead" || ui.phase === "finished"}>
+            Bond <small>{controlActionShortcut("hunt.leap", activeBindings)}</small>
+          </button>
         </div>
 
         <div className={presentationStyles.actionControls} role="group" aria-label="Actions tactiles">
@@ -14571,6 +14896,12 @@ export default function HuntCanvas({
               ? "Rappeler le disque" : `${weapon.shortName}${ui.ammo >= 0 ? ` · ${ui.ammo}` : ""}`}
             shortcut={controlActionShortcut("hunt.weaponPrimary", activeBindings)}
             onPress={() => pressAction("weapon")}
+          />
+          <ActionButton
+            label={`Vision · ${VISION_MODES.find(mode => mode.id === ui.visionMode)?.label}`}
+            shortcut={controlActionShortcut("hunt.cycleVision", activeBindings)}
+            disabled={!ui.maskOn || ui.paused || ui.phase === "dead" || ui.phase === "finished"}
+            onPress={() => pressAction("vision")}
           />
           <ActionButton
             label="Scan"
@@ -14632,6 +14963,7 @@ export default function HuntCanvas({
             onPress={() => pressAction("cloak")}
           />
           <ActionButton label="Flash biomask" shortcut="" active={false}
+            disabled={!ui.maskOn || !yautjaMaskHasLensesV267(appearance.biomaskId) || ui.paused || ui.phase === "dead" || ui.phase === "finished"}
             onPress={() => pressAction("maskFlash")} />
           <ActionButton label="Cliquetis" shortcut="" active={false}
             onPress={() => pressAction("yautjaClick")} />
@@ -14675,6 +15007,7 @@ export default function HuntCanvas({
         <span>{controlActionShortcut("hunt.moveLeft", activeBindings)}/{controlActionShortcut("hunt.moveRight", activeBindings)} · déplacement</span>
         <span>{controlActionShortcut("hunt.moveUp", activeBindings)}/{controlActionShortcut("hunt.moveDown", activeBindings)} · grimper ; Haut pour rattraper un support</span>
         <span>{controlActionShortcut("hunt.jump", activeBindings)} · saut (maintenir : plus haut)</span>
+        <span>{controlActionShortcut("hunt.leap", activeBindings)} · maintenir pour préparer le bond, viser une réception avec la souris ou les directions, relâcher pour lancer · annulation par visée</span>
         <span>{controlActionShortcut("hunt.moveLeft", activeBindings)}/{controlActionShortcut("hunt.moveRight", activeBindings)} + {controlActionShortcut("hunt.jump", activeBindings)} · bond entre arbres, lianes et cordes</span>
         <span>{controlActionShortcut("hunt.melee", activeBindings)}/clic · lames légères ou aériennes</span>
         <span>{controlActionShortcut("hunt.moveDown", activeBindings)} + {controlActionShortcut("hunt.melee", activeBindings)} · lourde, brise-garde ou exécution contextuelle</span>
@@ -14686,6 +15019,7 @@ export default function HuntCanvas({
         <span>{controlActionShortcut("hunt.selectWeaponOne", activeBindings)}/{controlActionShortcut("hunt.selectWeaponTwo", activeBindings)} · sélectionner l’arme</span>
         <span>{controlActionShortcut("hunt.weaponPrimary", activeBindings)}/RT · utiliser {weapon.name}</span>
         <span>{controlActionShortcut("hunt.toggleMask", activeBindings)} · biomask</span>
+        <span>{controlActionShortcut("hunt.cycleVision", activeBindings)} · vision naturelle, thermique, électromagnétique et technologie Yautja</span>
         <span>{controlActionShortcut("hunt.scan", activeBindings)}/LB · scan ({WRISTCOMP_SCAN.signatures.cost} énergie)</span>
         <span>{controlActionShortcut("hunt.wristcompTrack", activeBindings)} · relevé de piste ({WRISTCOMP_SCAN.tracks.cost} énergie)</span>
         <span>{controlActionShortcut("hunt.toggleCloak", activeBindings)} · camouflage</span>
@@ -14794,11 +15128,11 @@ function ActionButton({
         ...(disabled ? styles.actionButtonDisabled : null),
       }}
       aria-pressed={active || undefined}
-      aria-label={`${label}${weaponIcon?.shotLocked ? ", lancement brouillé" : ""}, raccourci ${shortcut}`}
+      aria-label={`${label}${weaponIcon?.shotLocked ? ", lancement brouillé" : ""}${shortcut ? `, raccourci ${shortcut}` : ""}`}
     >
       {weaponIcon && <HuntWeaponIcon {...weaponIcon} />}
       <span>{label}{weaponIcon?.shotLocked && <small className={presentationStyles.shotLocked}>Lancement brouillé</small>}</span>
-      <kbd style={styles.kbd}>{shortcut}</kbd>
+      {shortcut && <kbd style={styles.kbd}>{shortcut}</kbd>}
     </button>
   );
 }

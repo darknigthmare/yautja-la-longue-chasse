@@ -1,4 +1,5 @@
 "use client";
+import type { YautjaVocalFactory } from "./systems/yautjaVocalAudio";
 // FIELD_PROPS_20261103
 
 import { useEffect, useId, useMemo, useRef, useState, type CSSProperties } from "react";
@@ -95,7 +96,7 @@ const focusLabels: Record<OuterFocusV115, string> = {
   recon: "Reconnaissance", intercept: "Interception", escort: "Protection de passage",
 };
 const formatTime = (seconds:number) => String(Math.floor(seconds / 60)).padStart(2,"0")+":"+String(seconds%60).padStart(2,"0");
-type Props={rules:WarRulesV6;active?:boolean;persist?:boolean;initialScenarioId?:WarSourceRtsScenarioIdV119|null;gauntletId?:string;holographic?:boolean;createSceneAudio?:()=>RecordedSceneAudioPort|null;heroHunter?:WarHeroHunterV116|null;onHeroSound?:(sound:GameSfxId)=>void;onHeroMusicContext?:(context:GameMusicContext|null)=>void;onHeroInputOwnerChange?:(owns:boolean)=>void;onHeroExitReadyChange?:(ready:boolean)=>void};
+type Props={rules:WarRulesV6;active?:boolean;persist?:boolean;initialScenarioId?:WarSourceRtsScenarioIdV119|null;gauntletId?:string;holographic?:boolean;createSceneAudio?:()=>RecordedSceneAudioPort|null;createYautjaVocalAudio?:YautjaVocalFactory;heroHunter?:WarHeroHunterV116|null;onHeroSound?:(sound:GameSfxId)=>void;onHeroMusicContext?:(context:GameMusicContext|null)=>void;onHeroInputOwnerChange?:(owns:boolean)=>void;onHeroExitReadyChange?:(ready:boolean)=>void};
 
 const tacticalDirections = [
   { action: "up", label: "haut", dx: 0, dy: -1 },
@@ -125,7 +126,7 @@ function describeStealthNeighbors(
   }).join(", ");
 }
 
-export default function ClanWarOperationsV115({rules,active=true,persist=false,initialScenarioId=null,gauntletId="jungle-hunter",holographic=false,createSceneAudio,heroHunter=null,onHeroSound,onHeroMusicContext,onHeroInputOwnerChange,onHeroExitReadyChange}:Props) {
+export default function ClanWarOperationsV115({rules,active=true,persist=false,initialScenarioId=null,gauntletId="jungle-hunter",holographic=false,createSceneAudio,createYautjaVocalAudio,heroHunter=null,onHeroSound,onHeroMusicContext,onHeroInputOwnerChange,onHeroExitReadyChange}:Props) {
   const sourcePilotSiteId=(initialScenarioId==="W3-RTS05"||initialScenarioId==="W3-RTS06")?"W3-K13":
     (initialScenarioId==="W3-RTS03"||initialScenarioId==="W3-RTS04")?"W3-K07":"W3-K02";
   const [world,setWorld]=useState<WarOperationsStateV115>(()=>createWarOperationsV115(rules));
@@ -783,7 +784,7 @@ export default function ClanWarOperationsV115({rules,active=true,persist=false,i
         {rts&&<><span>Escouades <strong>{rts.actors.filter(actor=>actor.side==="ally"&&actor.hp>0).length}</strong></span><span>Tenue <strong>{rts.hold}/{rts.realtime?3:2}</strong></span><span>Commandement <strong>{rts.realtime?"Temps réel":"Alterné"}</strong></span></>}
       </div>}
 
-      {current.hero&&<ClanWarHeroActionV116 run={current.hero}
+      {current.hero&&<ClanWarHeroActionV116 createYautjaVocalAudio={createYautjaVocalAudio} run={current.hero}
         targetName={rules.territories.find(site=>site.id===current.targetId)?.name??current.targetId}
         enabled={active&&hydrated&&!blocked&&commandPanel===null} onCommand={heroCommandV116}
         onSound={onHeroSound} onMusicContext={onHeroMusicContext}

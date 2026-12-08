@@ -28,10 +28,12 @@ export interface IslesActorV1 {
   cloaked: boolean;
   cloakEnergy: number;
   revealSeconds: number;
+  /** Live-only ballistic leap, never part of IslesProfileV1. */
+  leapFlight?: {x:number;z:number;speed:number};
 }
 
 /** World-space movement intent (|move| ≤ 1); `jump` and `cloak` are presses of this step. */
-export interface IslesMoveInputV1 { moveX: number; moveZ: number; run: boolean; jump: boolean; cloak: boolean }
+export interface IslesMoveInputV1 { moveX: number; moveZ: number; run: boolean; jump: boolean; cloak: boolean; leap?: {speed:number;up:number}; dodgeSpeed?:number }
 
 export type IslesMoveEventV1 = "jump" | "land" | "climb-start" | "climb-end" | "swim" | "cloak-on" | "cloak-off" | "revealed";
 
@@ -79,6 +81,12 @@ export function stepIslesActorV1(previous: IslesActorV1, input: IslesMoveInputV1
   const dirZ = magnitude > 1e-4 ? input.moveZ / Math.hypot(input.moveX, input.moveZ) : 0;
   a.running = input.run && magnitude > 0.1 && !a.swimming;
 
+  if (input.leap && (a.grounded || a.climbing) && !a.swimming && !a.wading && Number.isFinite(input.leap.speed) && Number.isFinite(input.leap.up)) {
+    const x=magnitude>.05?dirX:Math.sin(a.facing),z=magnitude>.05?dirZ:Math.cos(a.facing);
+    a.leapFlight={x,z,speed:Math.max(0,Math.min(24,input.leap.speed))};
+    a.vy=Math.max(0,Math.min(18,input.leap.up));a.grounded=false;a.climbing=false;
+    events.push("jump");
+  }
   if (a.climbing) {
     const pushing = magnitude > 0.1 && dirX * a.climbX + dirZ * a.climbZ > m.climbPushDot;
     a.vx = 0; a.vz = 0;
@@ -100,15 +108,15 @@ export function stepIslesActorV1(previous: IslesActorV1, input: IslesMoveInputV1
     }
   } else {
     const speed = a.swimming ? m.swimSpeed : a.running ? m.runSpeed : m.walkSpeed;
-    const targetX = dirX * speed * magnitude, targetZ = dirZ * speed * magnitude;
-    const change = m.acceleration * dt;
+    const targetX = a.leapFlight ? a.leapFlight.x*a.leapFlight.speed : input.dodgeSpeed ? Math.sin(a.facing)*input.dodgeSpeed : dirX * speed * magnitude, targetZ = a.leapFlight ? a.leapFlight.z*a.leapFlight.speed : input.dodgeSpeed ? Math.cos(a.facing)*input.dodgeSpeed : dirZ * speed * magnitude;
+    const change = a.leapFlight ? Infinity : m.acceleration * dt;
     const dx = targetX - a.vx, dz = targetZ - a.vz, delta = Math.hypot(dx, dz);
     if (delta <= change) { a.vx = targetX; a.vz = targetZ; } else { a.vx += dx / delta * change; a.vz += dz / delta * change; }
 
     const limitX = map.width * map.tileMeters - m.radius, limitZ = map.depth * map.tileMeters - m.radius;
     const tryClimb = (block: Footprint, axisX: number, axisZ: number) => {
       const pushing = dirX * axisX + dirZ * axisZ > m.climbPushDot;
-      if (pushing && m.climbable.includes(block.kind) && block.top - a.y <= m.climbMaxHeight && !a.swimming) {
+      if (!a.leapFlight && pushing && m.climbable.includes(block.kind) && block.top - a.y <= m.climbMaxHeight && !a.swimming) {
         a.climbing = true; a.climbTop = block.top; a.climbX = axisX; a.climbZ = axisZ;
         a.vx = 0; a.vz = 0; a.vy = 0;
         events.push("climb-start");
@@ -135,7 +143,8 @@ export function stepIslesActorV1(previous: IslesActorV1, input: IslesMoveInputV1
     a.y += a.vy * dt;
     if (a.y <= floor) {
       if (!a.grounded && previous.vy < -2) events.push("land");
-      a.y = floor; a.vy = 0; a.grounded = true;
+      if (a.leapFlight) { a.vx = 0; a.vz = 0; }
+      a.y = floor; a.vy = 0; a.grounded = true; delete a.leapFlight;
     } else if (a.y > floor + 0.05) {
       a.grounded = false;
     }

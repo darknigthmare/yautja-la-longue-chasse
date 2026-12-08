@@ -163,6 +163,7 @@ export default function DevTravelSession({ destination, onTravel, onExit }: DevT
     return audio;
   }, []);
   const createSceneAudio = useCallback(() => ensureAudio()?.createSceneAudio() ?? null, [ensureAudio]);
+  const createYautjaVocalAudio = useCallback(() => ensureAudio()?.createYautjaVocalChannel() ?? null, [ensureAudio]);
   const playSound = useCallback((id: GameSfxId) => ensureAudio()?.playSfx(id), [ensureAudio]);
   const setHuntMusic = useCallback((context: GameMusicContext | null) => {
     void ensureAudio()?.setMusicContext(context);
@@ -563,7 +564,7 @@ export default function DevTravelSession({ destination, onTravel, onExit }: DevT
               onHandoff={finishArrival}
               onExit={exitArrival}
             />}
-            {inHunt && missionId && huntRunning && <HuntCanvas
+            {inHunt && missionId && huntRunning && <HuntCanvas createYautjaVocalAudio={createYautjaVocalAudio}
               key={huntGeneration.epoch}
               mission={MISSION_BY_ID[missionId]}
               encounterRun={arrivalFixture?.state.encounterRun ?? 1}

@@ -4,6 +4,8 @@
 import { LastLooksPanel } from "./LastLooksPanel";
 import React, { Suspense, useMemo, useRef, useState } from "react";
 import { useWarpPlayableV206 } from "./useWarpPlayableV206";
+import type { YautjaVocalFactory } from "./systems/yautjaVocalAudio";
+import type { GameSfxId } from "./sound";
 import type { MissionResult, SaveGame } from "./types";
 import type { ChronicleAccessContext } from "./systems/clanChronicle";
 import { MISSIONS } from "./data";
@@ -45,6 +47,8 @@ const HuntCanvas = React.lazy(() => import("./HuntCanvas"));
 
 export interface WarpEpochsPanelV165Props {
   save: SaveGame;
+  createYautjaVocalAudio?: YautjaVocalFactory;
+  onSound?: (sound: GameSfxId) => void;
   /** Disponibilité réelle du vaisseau, lue par le client (jamais devinée ici). */
   shipContext?: ChronicleAccessContext;
   /** Écrit l'état dans la sauvegarde ; false si l'écriture est refusée.
@@ -78,7 +82,7 @@ function WarpVillage({ record, inBranch, eligible, onOrder }: {
   </article>;
 }
 
-export default function WarpEpochsPanelV165({ save, shipContext = { personalShipAvailable: false }, onPersist, onClose }: WarpEpochsPanelV165Props) {
+export default function WarpEpochsPanelV165({ save, createYautjaVocalAudio, onSound, shipContext = { personalShipAvailable: false }, onPersist, onClose }: WarpEpochsPanelV165Props) {
   // V167 : un ancien dossier `tantalusV164` est relu dans l'état Warp commun.
   const merged = useMemo(() => mergeLegacyTantalusV167(save.warpEpochsV165, save.tantalusV164, save.createdAt), [save]);
   const state = useMemo(() => merged.state ?? normalizeWarpEpochsV165(save.warpEpochsV165, save.createdAt) ?? createWarpEpochsV165(save.createdAt), [merged, save]);
@@ -109,7 +113,7 @@ export default function WarpEpochsPanelV165({ save, shipContext = { personalShip
   if (hunting && huntMission) {
     return <div className={styles.hunt} data-warp-hunt-v165="W-02">
       <Suspense fallback={<p className={styles.notice} role="status">Ouverture du seuil…</p>}>
-        <HuntCanvas mission={huntMission} encounterRun={branchVisitV165(state, "W-02").huntRuns}
+        <HuntCanvas createYautjaVocalAudio={createYautjaVocalAudio} onSound={onSound} mission={huntMission} encounterRun={branchVisitV165(state, "W-02").huntRuns}
           loadout={save.loadout} inventory={save.inventory} explorationProgress={save.exploration}
           appearance={save.appearance} difficulty={save.settings.difficultyId} controlBindings={save.settings.controlBindings}
           huntAccessibility={save.settings.huntAccessibility} reducedGore={save.settings.reducedGore}

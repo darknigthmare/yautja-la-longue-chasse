@@ -364,6 +364,8 @@ export interface HunterAppearance {
   piecesV146?: HunterPieceColorsV146;
   /** V146: recoloured glowing effects (laser, plasma, display...). */
   lightsV146?: HunterLightsV146;
+  /** Optional cosmetic presets. Runtime pulses and audio clocks are never saved. */
+  effectsV267?: import("./biomaskStealthEffectsV267").YautjaEffectsPreferences;
   /** V146: earned marks the player chose to show, with their colour. */
   marksV146?: HunterMarksDisplayV146;
   /** V146: skin pattern layer (earned), null = none. */

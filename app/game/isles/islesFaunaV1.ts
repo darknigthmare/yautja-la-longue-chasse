@@ -3,6 +3,7 @@
  * of a cell are a pure function of the cell, the seed and the world. Only the cells around the hunter
  * come alive; what was killed is remembered for twenty game minutes, everything else is forgotten.
  * Pure and deterministic: no engine, no clock of the machine, no Math.random. Same state, same input, same result. */
+import {visibleIslesCompanionTargetV268,islesCompanionLineOfSightV268,type IslesCompanionTargetV268} from "./islesCompanionTargetV268";
 import {heightAtV1, kindAtV1, type IslesMapV1} from "./islesMapV1";
 
 /** One species, as written in the data (`temper` and `active` are read as plain strings: an unknown value is harmless). */
@@ -117,7 +118,7 @@ export interface IslesFaunaClockV1 { hour: number; day?: number }
 /** `cloakSight` multiplies the distance a cloaked hunter is seen from when the rain makes the cloak shimmer (default 1). */
 export interface IslesFaunaWeatherV1 { humanSight: number; noiseCover: number; cloakSight?: number }
 /** The hunter as the animals perceive it. `noise` is the reach in metres of a sound made during this step (a plasma shot). */
-export interface IslesFaunaPlayerV1 { x: number; y: number; z: number; cloaked: boolean; moving: boolean; noise?: number }
+export interface IslesFaunaPlayerV1 {supportTargetsV268?:readonly IslesCompanionTargetV268[]; x: number; y: number; z: number; cloaked: boolean; moving: boolean; noise?: number; decoys?: {x:number;y:number;z:number;range:number}[] }
 
 /** Where a species lives. */
 export type IslesFaunaHabitatV1 = "sea" | "bank" | "shore" | "anywhere" | "mountain" | "livestock" | "settled" | "land";
@@ -151,6 +152,7 @@ export type IslesFaunaMoodV1 = "rest" | "idle" | "wander" | "alert" | "flee" | "
 
 /** A living (or freshly killed) animal near the hunter. Position is the feet, in metres; y is up. */
 export interface IslesFaunaAnimalV1 {
+  restrainedForV268?:number;
   /** `cellX:cellZ:groupIndex:memberIndex`: the same animal keeps the same id whenever its cell is loaded. */
   id: string;
   group: string;
@@ -201,7 +203,7 @@ export interface IslesFaunaStateV1 {
 }
 
 export type IslesFaunaEventV1 =
-  | {type: "attack"; animalId: string; damage: number}
+  | {type: "attack"; animalId: string; damage: number; targetId?:string}
   /** Birds taking off: a signal seen from far away. */
   | {type: "flushed"; species: string; x: number; z: number}
   | {type: "spooked"; species: string}
@@ -426,6 +428,7 @@ export function createIslesFaunaV1(seed: number): IslesFaunaStateV1 {
 }
 
 interface StepContext {
+  targetId?:string;
   t: IslesFaunaTuningV1; map: IslesMapV1; player: IslesFaunaPlayerV1; clock: IslesFaunaClockV1; weather: IslesFaunaWeatherV1; dt: number;
   random: () => number; events: IslesFaunaEventV1[];
   animals: IslesFaunaAnimalV1[];
@@ -606,7 +609,7 @@ function flee(c: StepContext, a: IslesFaunaAnimalV1, dx: number, dz: number, d: 
 /** Bites when the cooldown allows, the hunter is within `range` and at about the same height. */
 function strike(c: StepContext, a: IslesFaunaAnimalV1, d: number, range: number): boolean {
   if (d > range || Math.abs(c.player.y - a.y) > c.t.reachHeight) return false;
-  if (a.attackTimer <= 0) { a.attackTimer = c.t.attackSeconds; c.events.push({type: "attack", animalId: a.id, damage: a.damage}); }
+  if (a.attackTimer <= 0) { a.attackTimer = c.t.attackSeconds; c.events.push({type: "attack", animalId: a.id, damage: a.damage,...(c.targetId?{targetId:c.targetId}:{})}); }
   return true;
 }
 
@@ -629,6 +632,8 @@ function think(c: StepContext, a: IslesFaunaAnimalV1): void {
   const resting = !islesFaunaActiveV1(a.active, c.clock.hour) && a.alarm <= 0;
   const sight = islesFaunaSightV1(a, c.clock, c.weather, player, resting, t), sees = d <= sight;
   if (sees) a.alarm = Math.max(a.alarm, t.forgetSeconds);
+  const lure=player.decoys?.find(d=>Math.hypot(d.x-a.x,d.z-a.z)<d.range);
+  if(lure&&!sees&&!a.hurt){a.state="alert";walk(c,a,lure.x-a.x,lure.z-a.z,a.speed*.5);return;}
   const aware = sees || (a.alarm > 0 && d <= t.chaseMeters);
   const pack = a.temper === "pack" && (c.alive.get(a.group) ?? 0) >= t.packMin;
   const temper = a.temper === "pack" ? (pack ? "hunter" : "flee") : a.temper === "tracker" ? "hunter" : a.temper;
@@ -726,7 +731,12 @@ export function stepIslesFaunaV1(state: IslesFaunaStateV1, rules: IslesFaunaRule
   const tile = world.map.tileMeters;
   for (const animal of next.animals) {
     if (!animal.dead) {
-      if (animal.airborne || Math.hypot(animal.x - player.x, animal.z - player.z) <= t.liveRadius) think(context, animal);
+      if((animal.restrainedForV268??0)>0){animal.restrainedForV268=Math.max(0,animal.restrainedForV268!-seconds);continue;}
+      if (animal.airborne || Math.hypot(animal.x - player.x, animal.z - player.z) <= t.liveRadius){
+        const ally=visibleIslesCompanionTargetV268({...animal,facing:animal.yaw},player,player.supportTargetsV268,(a,b)=>islesCompanionLineOfSightV268(world.map,a,b));
+        const activeContext=ally?{...context,targetId:ally.id,player:{...player,...ally,cloaked:!!ally.cloaked}}:context;
+        think(activeContext,animal);
+      }
       continue;
     }
     // A bird killed in flight comes down.

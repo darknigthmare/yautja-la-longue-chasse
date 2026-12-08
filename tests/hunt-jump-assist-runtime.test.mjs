@@ -15,7 +15,7 @@ const ast = ts.createSourceFile("HuntCanvas.tsx", source, ts.ScriptTarget.Latest
 const bundled = await build({
   stdin: {
     contents: `${source.replace("export default function HuntCanvas", "function HuntCanvas")}
-export { makeGameState, applyPlayerJump, updatePlayerJump, updatePlayer, stepGame, pollGamepad, isHeldKeyboardAction, HUNT_CONTROL_ACTIONS, captureCheckpoint, restoreCheckpoint, snapshot, discoverWorldScreen, freshJumpAssistState, matchingControlActions, firstHuntObservation, createFirstHuntLearning, firstHuntHint, serializeActiveHuntCheckpoint, deserializeActiveHuntCheckpoint }; export { defaultSave } from "./save"; export { MISSION_BY_ID } from "./data"; export { DEFAULT_CONTROL_BINDINGS } from "./systems/controlBindings"; export {stepHoldTogglesV112,freshRitualAssistV112} from "./systems/huntAccessibilityV112";`,
+export { hunterAppearanceHasMask, makeGameState, applyPlayerJump, updatePlayerJump, updatePlayer, stepGame, pollGamepad, isHeldKeyboardAction, HUNT_CONTROL_ACTIONS, captureCheckpoint, restoreCheckpoint, snapshot, discoverWorldScreen, freshJumpAssistState, matchingControlActions, firstHuntObservation, createFirstHuntLearning, firstHuntHint, serializeActiveHuntCheckpoint, deserializeActiveHuntCheckpoint }; export { defaultSave } from "./save"; export { MISSION_BY_ID } from "./data"; export { DEFAULT_CONTROL_BINDINGS } from "./systems/controlBindings"; export {stepHoldTogglesV112,freshRitualAssistV112} from "./systems/huntAccessibilityV112"; export {interruptPredatorLeap} from "./systems/predatorLeapHunt";`,
     resolveDir: fileURLToPath(new URL("../app/game/", import.meta.url)),
     sourcefile: fileURLToPath(canvasUrl), loader: "tsx",
   },
@@ -63,7 +63,10 @@ function fixture({ boost = false, missionId = "jungle-vey" } = {}) {
   const input = { keyboardHeld: new Set(), touchHeld: new Set(), gamepadHeld: new Set(), pressed: new Set(), previousGamepadButtons: [], activeGamepadIndex: null, gamepadNeedsNeutral: true, gamepadDialogActions: [], pointerScreen: null };
   const environment = {
     ...runtime, input, game: state, mission, loadout: save.loadout, inventory: save.inventory,
-    appearance: save.appearance, difficulty: "hunter", reducedGore: false, screenShake: false,
+    appearance: save.appearance, runtimeAppearance: save.appearance, difficulty: "hunter", reducedGore: false, screenShake: false,
+    // This movement-only VM has no AudioContext. Observe the lifecycle boundary;
+    // the dedicated vocal suite verifies the actual channel stop/dispose.
+    stoppedVoices: 0, stopVocals() { environment.stoppedVoices += 1; },
     hardcoreHunt: false,
     ecologyRunSeed: "jump-retry", activeBindings: runtime.DEFAULT_CONTROL_BINDINGS,
     Element: class Element {}, lastObservedPaused: false, lastTime: 0, accumulator: 0,
@@ -226,6 +229,7 @@ test("focus loss clears all input devices and ignores held A until neutral on re
   f.poll(); f.down(); f.input.touchHeld.add("jump");
   controller.buttons[0].pressed = true; f.poll();
   f.blur();
+  assert.equal(f.environment.stoppedVoices, 1);
   assert.equal(f.state.paused, true);
   assert.equal(f.state.jumpAssist.requiresRelease, true);
   for (const field of ["keyboardHeld", "touchHeld", "gamepadHeld", "pressed"]) assert.equal(f.input[field].size, 0);

@@ -47,7 +47,7 @@ test("four cloak profiles reverse cleanly and respect reduced motion", () => {
     assert.equal(on.refractionPx,0);
   }
   assert.equal(yautjaCloakStyleForMaskV267("feral"),"feral-2022");
-  assert.equal(yautjaCloakStyleForMaskV267("fugitive"),"upgrade-2018");
+  assert.equal(yautjaCloakStyleForMaskV267("fugitive"),"classic-1987");
 });
 test("13 reference optics remain separate from the open Feral bone mask", () => {
   assert.equal(YAUTJA_OPTICAL_MASKS_V267.length,13);

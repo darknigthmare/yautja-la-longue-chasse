@@ -4,6 +4,9 @@
 
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { hunterAppearanceHasMask, normalizeUserHunterVariant, retargetUserHunterRigFrame, userHunterVariantById, userHunterVariantLayers } from "./userHunterVariants";
+import HunterFaceLayer from "./HunterFaceLayer";
+import HunterMaskEyeOverlay from "./HunterMaskEyeOverlay";
+import type { YautjaFaceSampleV267 } from "./facialPerformanceV267";
 import UserHunterColorLayer from "./UserHunterColorLayer";
 import { userHunterColorDescriptor } from "./userHunterColors";
 import { containHunterPreview, HUNTER_PREVIEW_CANVAS_BOUNDS, transformHunterPreviewBounds,
@@ -119,6 +122,7 @@ export interface HunterRigPreviewProps {
   mountedCarry?: boolean;
   /** Optional physical strand angles supplied by the existing Homeworld simulation. */
   dreadAngles?: readonly number[];
+  facePerformance?: YautjaFaceSampleV267;
 }
 
 const ARMOR_LABEL: Record<ArmorId, string> = {
@@ -396,6 +400,7 @@ export function HunterRigPreview({
   mountedBodyProfileAmount = 0,
   mountedCarry = false,
   dreadAngles,
+  facePerformance,
 }: HunterRigPreviewProps) {
   const viewportRef = useRef<HTMLDivElement>(null);
   const [viewport, setViewport] = useState<HunterPreviewViewport | null>(null);
@@ -683,6 +688,7 @@ export function HunterRigPreview({
   };
   const laserColor = hunterLaserHex(appearance);
   const wornMask = maskWorn ? appearance.biomaskId : null;
+  const faceCovered = maskWorn && hunterBodyPartPath(appearance.bodyMorphId, "head", appearance.headStyleId, wornMask) !== hunterBodyPartPath(appearance.bodyMorphId, "head", appearance.headStyleId);
   const maskPlacement = hunterMaskRigPlacement(appearance.biomaskId ?? "jungle", appearance.bodyMorphId, appearance.headStyleId);
   const ports = !userVariantActive && maskWorn && appearance.biomaskId ? hunterLaserEmitter(frame, appearance.biomaskId, appearance.bodyMorphId, appearance.headStyleId) : null;
   const laserRays = ports && aiming && showsCaster ? hunterLaserRays(ports, reticle) : null;
@@ -806,6 +812,10 @@ export function HunterRigPreview({
         const clipPath = grip ? undefined : hunterBodyPartClipCssV62(appearance.bodyMorphId, partId);
         const skinFilter = hunterBodyPartColorV62(appearance.bodyMorphId, partId, HUNTER_SKIN_FILTERS_V114[appearance.skinId]);
         const layerStyle = { ...fullCanvasImage, zIndex: z, transform: cssMatrix(matrix), clipPath };
+        if (partId === "head" && placement && !faceCovered) return [
+          <HunterFaceLayer key="native-facial-surface" src={path} placement={placement} appearance={appearance}
+            style={layerStyle} baseFilter={skinFilter} performance={facePerformance}/>
+        ];
         return [
           <ChromaticSurfaceV113 key={`chromatic-skin-${partId}`} appearance={appearance} channel="skin" piece="skin"
             maskPath={path} placement={placement} style={layerStyle}
@@ -909,6 +919,8 @@ export function HunterRigPreview({
           slot={`mask-${appearance.biomaskId}`} baseFilter="drop-shadow(0 2px 2px rgb(0 0 0 / .9))"
           base={registeredLayerBase(hunterMaskRigPath(appearance.biomaskId), boneMatrix("head"), 70, `mask-${appearance.biomaskId}`,
             "drop-shadow(0 2px 2px rgb(0 0 0 / .9))", undefined, maskPlacement)} />
+        <HunterMaskEyeOverlay appearance={appearance} placement={maskPlacement} aiming={aiming}
+          style={{ ...fullCanvasImage, zIndex: 73, transform: cssMatrix(boneMatrix("head")) }} />
         {!!heavyWearV146?.biomask && <HunterArmorWearLayerV172 src={hunterMaskRigPath(appearance.biomaskId)}
           piece="biomask" level={heavyWearV146.biomask} placement={maskPlacement}
           style={{ ...fullCanvasImage, zIndex: 70, transform: cssMatrix(boneMatrix("head")) }} />}
@@ -922,7 +934,7 @@ export function HunterRigPreview({
         </span>
       </>}
       {/* V146 skin marks (duel scars) follow the head; they show under the mask. */}
-      {!userVariantActive && hunterMountedBoneVisible("head", layerVisibility) && <span data-rig-skin-marks-v146 aria-hidden="true"
+      {!userVariantActive && (appearance.headStyleId === "legacy-clan" || faceCovered) && hunterMountedBoneVisible("head", layerVisibility) && <span data-rig-skin-marks-v146 aria-hidden="true"
         style={{ ...fullCanvasImage, zIndex: 37, transform: cssMatrix(boneMatrix("head")) }}>
         <HunterMarksOverlayV146 appearance={appearance} layer="skin"
           anchor={maskPlacement} />

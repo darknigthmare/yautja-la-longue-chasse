@@ -1210,6 +1210,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
   const previousScreenRef = useRef<Screen>(screen);
   const audioRef = useRef<GameAudio | null>(null);
   const createSceneAudio = useCallback(() => audioRef.current?.createSceneAudio() ?? null, []);
+  const createYautjaVocalAudio = useCallback(() => audioRef.current?.createYautjaVocalChannel() ?? null, []);
   const activeHuntSessionRef = useRef<ActiveHuntSession | null>(null);
   const activeHuntWriteFailureRef = useRef<string | null>(null);
   const settingsDialogRef = useRef<HTMLElement | null>(null);
@@ -5612,7 +5613,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
 
       {screen === "clan-war" && <section className="screen panel-screen" inert={settingsOpen}>
         <Suspense fallback={<DeferredGameScreen />}>
-          <ClanWarPanelV85 save={save} createSceneAudio={createSceneAudio} onClose={() => go(archiveReturnV85)}
+          <ClanWarPanelV85 save={save} createSceneAudio={createSceneAudio} createYautjaVocalAudio={createYautjaVocalAudio} onClose={() => go(archiveReturnV85)}
             suspended={settingsOpen}
             heroHunter={importWarHeroHunterV116(save,appearanceForModeV147(save,"multiplayer",normalizeHunterAppearanceV146).appearance,null,save.gauntletV134?.equippedId??null)}
             onHeroSound={playGameplaySound} onHeroMusicContext={setWarHeroMusicContext}
@@ -5856,7 +5857,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
         <section className="screen panel-screen" inert={settingsOpen}>
           <div className="screen-safe">
             <Suspense fallback={<DeferredGameScreen />}>
-              <WarpEpochsPanelV165 save={save} shipContext={mainMenuBrowserShipContextV81(save)}
+              <WarpEpochsPanelV165 save={save} createYautjaVocalAudio={createYautjaVocalAudio} onSound={playGameplaySound} shipContext={mainMenuBrowserShipContextV81(save)}
                 onPersist={(state, clearLegacyTantalus) => {
                   const current = saveRef.current;
                   const update: Partial<Pick<SaveGame, "warpEpochsV165" | "tantalusV164" | "prologue">> = {
@@ -7974,6 +7975,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
       {screen === "mission" && selectedMission && (
         <Suspense fallback={<DeferredGameScreen />}>
           <HuntCanvas
+            createYautjaVocalAudio={createYautjaVocalAudio}
             mission={selectedMission}
             houndV147={activeKennelHoundV147(save, huntResumePayload?.insertionShipId ?? selectedShipId)}
             firstHuntGuideEnabled={selectedMission.id === "jungle-vey" && save.missionProgress["jungle-vey"].status !== "completed"}
