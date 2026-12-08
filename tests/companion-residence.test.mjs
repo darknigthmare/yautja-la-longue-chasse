@@ -12,6 +12,9 @@ const filmDeparture=qa.load('app/game/systems/historicalDepartureV1.ts');
 const routes=qa.load('app/game/systems/spaceRoutesV159.ts');
 const loyaltyRules = qa.load('app/game/systems/companionLoyaltyContractsV1.ts');
 const mobility = qa.load('app/game/systems/mobility/ledger.ts');
+const bracers = qa.load('app/game/systems/companionBracerV24.ts');
+const trophyUsageV147 = qa.load('app/game/systems/trophyUsagesV147.ts');
+const harvestV112 = qa.load('app/game/systems/harvestInventoryV112.ts');
 const REGULAR_PILOT_IDS = residence.COMPANION_PILOT_IDS.filter(id =>
   !rare.isRareHuntCompanionV1(id) && !known.isKnownYoungBloodV1(id) && !historic.isHistoricalYoungBloodV1(id));
 const saves = qa.load('app/game/save.ts');
@@ -62,7 +65,9 @@ function perform(save, command, roomId = 'clan-archives', site = 'personal', val
   assert.equal(result.accepted, true, `${command.type}: ${result.message}`);
   assert.equal(JSON.stringify(ctx.save), before, 'pure reducer leaves its campaign unchanged');
   const next = result.changed ? { ...ctx.save, companionResidence: result.state,
-    profile: { ...ctx.save.profile, clanMarks: result.clanMarks }, ...(result.expeditionRoster ? { expeditionRoster: result.expeditionRoster } : {}) } : ctx.save;
+    profile: { ...ctx.save.profile, clanMarks: result.clanMarks },
+    ...(result.inventory ? { inventory: result.inventory } : {}),
+    ...(result.expeditionRoster ? { expeditionRoster: result.expeditionRoster } : {}) } : ctx.save;
   if (result.state) {
     assert.equal(residence.inspectCompanionResidence(result.state, OWNER).status, 'valid', `${command.type}: valid output`);
     assert.equal(residence.evaluateCompanionResidenceCampaign(result.state, next).allowed, true, `${command.type}: campaign evidence`);
@@ -1514,4 +1519,118 @@ test('V21 wardrobe is individual and survives reserve; invalid colors, time, gue
       'invalid armor plate byte must invalidate the imported actor wardrobe');
   }
   assert.equal(residence.inspectCompanionResidence(save.companionResidence,OWNER).status,'valid');
+});
+
+function bracerSourceTrophyV24(id,quality='elite'){
+  return {
+    id,definitionId:'bracer-test-'+id,targetName:'Proie digne de la forge',
+    targetKind:'beast',partId:'skull',condition:'pristine',quality,
+    missionId:'jungle-vey',difficultyId:'hunter',score:85,claimedAt:OWNER,
+    workshop:{completedActions:['clean','prepare'],bestScore:100,lastCompletedAt:OWNER},
+  };
+}
+function materialForBracerV24(save,clanId,id,quality='elite'){
+  const source={...save,trophies:[...save.trophies,bracerSourceTrophyV24(id,quality)]};
+  const traded=trophyUsageV147.applyTrophyUsageV147(source,
+    {kind:'exchange',trophyId:id,clanId,receive:'materials'},OWNER);
+  assert.ok(traded,'trophy material trade must commit before forging');
+  return traded;
+}
+const materialStockV24=(save,clanId)=>harvestV112.normalizeHarvestInventoryV112(
+  save.inventory.harvestV112).archive.find(row=>
+    row.speciesId===trophyUsageV147.EXCHANGE_MATERIAL_SPECIES_V147&&row.partId===clanId);
+
+test('V24 bracer consumes three real clan materials only at the installed companion armory',()=>{
+  let save=recruitTriad(travelled());
+  save=pilot(save,'cadet-sable');
+  save=refit(save,'cadet-sable');
+  save=materialForBracerV24(save,'CL7','smith-a','flawless');
+  assert.equal(materialStockV24(save,'CL7').count,5);
+  const old=JSON.stringify(save);
+  refused(save,{type:'forge-bracer',id:'cadet-sable',clanId:'CL7'},'appearance-forge');
+  refused(save,{type:'forge-bracer',id:'cadet-sable',clanId:'CL7'},'clan-archives');
+  refused(save,{type:'forge-bracer',id:'cadet-sable',clanId:'CL2'},'wall-armory');
+  assert.equal(JSON.stringify(save),old,'non-forge actions have no cost');
+  const marks=save.profile.clanMarks;
+  save=perform(save,{type:'forge-bracer',id:'cadet-sable',clanId:'CL7'},'wall-armory');
+  assert.equal(save.profile.clanMarks,marks,'raw materials replace a money price');
+  assert.equal(materialStockV24(save,'CL7').count,2,'five real material units minus three spent');
+  assert.equal(save.companionResidence.bracersV24.length,1);
+  assert.deepEqual(save.companionResidence.bracersV24[0],{
+    id:'acolyte-bracer:cadet-sable',memberId:'cadet-sable',clanId:'CL7',
+    materialUnits:3,worn:true,
+  });
+  assert.equal(residence.inspectCompanionResidence(save.companionResidence,OWNER).status,'valid');
+  const worn=bracers.acolyteBracerAppearanceV24(triad.expeditionMemberAppearance('cadet-sable'),
+    save.companionResidence.bracersV24[0]);
+  assert.equal(worn.piecesV146.bracer.accent,'#D6A272');
+  assert.equal(worn.biomaskId,triad.expeditionMemberAppearance('cadet-sable').biomaskId);
+  assert.equal(triad.EXPEDITION_MEMBER_HEALTH['cadet-sable'],78,'crafted cosmetics do not mint combat armor');
+  assert.equal(triad.EXPEDITION_MEMBER_ATTACK['cadet-sable'].damage,5);
+  assert.equal(save.inventory.unlockedArmorIds.length,
+    materialForBracerV24(recruitTriad(travelled()),'CL7','smith-unused','flawless').inventory.unlockedArmorIds.length,
+    'bracer does not purchase a loadout armor class');
+  const imported=saves.parseSaveImport(saves.exportSave(save));
+  assert.ok(imported.save,imported.failure);
+  assert.deepEqual(imported.save.companionResidence.bracersV24,save.companionResidence.bracersV24,
+    'source receipts must persist independently from cosmetic wardrobe');
+});
+
+test('V24 cannot forge from absent consent, uninstalled quarters, future inventory, repeat claim or film guest',()=>{
+  let save=materialForBracerV24(travelled(),'CL7','smith-b','elite');
+  refused(save,{type:'forge-bracer',id:'cadet-sable',clanId:'CL7'},'wall-armory');
+  save=recruitTriad(save);
+  save=pilot(save,'cadet-sable');
+  refused(save,{type:'forge-bracer',id:'cadet-sable',clanId:'CL7'},'wall-armory');
+  save=refit(save,'cadet-sable');
+  const wrongOwner=action(save,{type:'forge-bracer',id:'cadet-sable',clanId:'CL7'});
+  const foreign=residence.actCompanionResidence({...wrongOwner,ownerCreatedAt:'another-save'},context(save,'wall-armory'));
+  assert.equal(foreign.accepted,false);
+  const before=JSON.stringify(save);
+  refused(save,{type:'forge-bracer',id:'pred-jungle-pre1987',clanId:'CL7'},'wall-armory');
+  refused(save,{type:'forge-bracer',id:'cadet-sable',clanId:'CL15'},'wall-armory');
+  const foreignInventory={...save,inventory:{...save.inventory,harvestV112:{version:99}}};
+  refused(foreignInventory,{type:'forge-bracer',id:'cadet-sable',clanId:'CL7'},'wall-armory');
+  assert.equal(JSON.stringify(save),before);
+  save=perform(save,{type:'forge-bracer',id:'cadet-sable',clanId:'CL7'},'wall-armory');
+  refused(save,{type:'forge-bracer',id:'cadet-sable',clanId:'CL7'},'wall-armory');
+  assert.equal(save.companionResidence.bracersV24.length,1);
+  assert.equal(materialStockV24(save,'CL7'),undefined);
+  const corrupted=clone(save);
+  corrupted.companionResidence.bracersV24[0].clanId='CL99';
+  assert.equal(residence.inspectCompanionResidence(corrupted.companionResidence,OWNER).status,'invalid-save');
+  const repeated=clone(save);
+  repeated.companionResidence.bracersV24.push(clone(repeated.companionResidence.bracersV24[0]));
+  assert.equal(residence.inspectCompanionResidence(repeated.companionResidence,OWNER).status,'invalid-save');
+});
+
+test('V24 bracer is a single individual object, can be stored, re-equipped and kept on reserve',()=>{
+  let save=recruitTriad(travelled());
+  for(const id of ['cadet-sable','cadet-cendre']) {
+    save=pilot(save,id);
+    save=refit(save,id);
+  }
+  save=materialForBracerV24(save,'CL7','smith-c','elite');
+  save=materialForBracerV24(save,'CL15','smith-d','elite');
+  save=perform(save,{type:'forge-bracer',id:'cadet-sable',clanId:'CL7'},'wall-armory');
+  save=perform(save,{type:'forge-bracer',id:'cadet-cendre',clanId:'CL15'},'wall-armory');
+  assert.equal(save.companionResidence.bracersV24.length,2,'two paid objects, two owners');
+  assert.equal(bracers.acolyteBracerForV24(save.companionResidence,'cadet-sable').clanId,'CL7');
+  assert.equal(bracers.acolyteBracerForV24(save.companionResidence,'cadet-cendre').clanId,'CL15');
+  const owned=bracers.acolyteBracerForV24(save.companionResidence,'cadet-sable');
+  const original=triad.expeditionMemberAppearance('cadet-sable');
+  const beforeRevision=save.companionResidence.revision;
+  refused(save,{type:'set-bracer-worn',id:'cadet-sable',worn:false,expectedWorn:false},'wall-armory');
+  assert.equal(save.companionResidence.revision,beforeRevision);
+  save=perform(save,{type:'set-bracer-worn',id:'cadet-sable',worn:false,expectedWorn:true},'wall-armory');
+  assert.equal(bracers.acolyteBracerForV24(save.companionResidence,'cadet-sable').worn,false);
+  assert.strictEqual(bracers.acolyteBracerAppearanceV24(original,
+    bracers.acolyteBracerForV24(save.companionResidence,'cadet-sable')),original);
+  save=perform(save,{type:'set-bracer-worn',id:'cadet-sable',worn:true,expectedWorn:false},'wall-armory');
+  assert.equal(bracers.acolyteBracerForV24(save.companionResidence,'cadet-sable').worn,true);
+  save=perform(save,{type:'reserve',id:'cadet-sable'},'launch-airlock');
+  assert.equal(bracers.acolyteBracerForV24(save.companionResidence,'cadet-sable').worn,true,
+    'return to reserve does not delete the original bracer');
+  refused(save,{type:'set-bracer-worn',id:'cadet-sable',worn:false,expectedWorn:true},'wall-armory');
+  assert.equal(bracers.acolyteBracerForV24(save.companionResidence,'cadet-cendre').worn,true);
 });
