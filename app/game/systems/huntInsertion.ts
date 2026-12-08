@@ -8,6 +8,8 @@ import { huntStructuralBarrierV94 } from './huntStructuralBarrierV94';
 import { calculateLineOfSightOcclusion, type AiBrain } from './huntSystems';
 import { isHazardActive, resolveNearestSafeGroundX, type WorldBlueprint, type WorldRect } from './worldBlueprints';
 import { createHuntPodRecovery, cloneHuntPodRecovery, restoreHuntPodRecovery, type HuntPodRecovery } from './huntPodRecovery';
+import { isCompanionMasteryEligibleV22, MASTERY_V22_MAX_DAMAGE_BONUS,
+  type CompanionMasteryCombatV22 } from './companionMasteryV22';
 
 export type HuntCompanionOrder = 'follow' | 'hold';
 export type HuntCompanionStatus = 'active' | 'downed' | 'boarding' | 'extracted' | 'left-behind';
@@ -233,6 +235,8 @@ export interface CompanionStepInput {
   /** Six-chapter pledge, frozen for the active hunt. A cosmetic preset or
    * mere recruitment does NOT grant this support bonus. */
   loyaltyPledgedIds?: ReadonlySet<ExpeditionMemberId>;
+  /** Validated V22 earned bonuses; frozen on mission entry, original Yautja only. */
+  masteryCombatV22?: Readonly<Partial<Record<ExpeditionMemberId, CompanionMasteryCombatV22>>>;
   extracting: boolean;
   boardingProgress?: number;
 }
@@ -390,10 +394,16 @@ export function stepHuntCompanions(state: HuntInsertionState, input: CompanionSt
         huntInsertionLineOfSight(point(member), point(target), input.world, input.covers)) {
       member.facing = point(target).x < point(member).x ? -1 : 1;
       const attack = EXPEDITION_MEMBER_ATTACK[member.id];
-      member.attackCooldown = attack.cooldown;
+      const mastery = isCompanionMasteryEligibleV22(member.id) ? input.masteryCombatV22?.[member.id] : null;
+      const attackFactor = mastery && Number.isFinite(mastery.attackCooldownMultiplier)
+        ? clamp(mastery.attackCooldownMultiplier, .94, 1) : 1;
+      const masteryDamage = mastery && Number.isSafeInteger(mastery.damageBonus)
+        ? clamp(mastery.damageBonus, 0, MASTERY_V22_MAX_DAMAGE_BONUS) : 0;
+      member.attackCooldown = attack.cooldown * attackFactor;
       member.attackFlash = .18;
       const loyaltyBonus = input.loyaltyPledgedIds?.has(member.id) ? 2 : 0;
-      strikes.push({ memberId: member.id, enemyId: target.id, damage: attack.damage + loyaltyBonus });
+      strikes.push({ memberId: member.id, enemyId: target.id,
+        damage: attack.damage + loyaltyBonus + masteryDamage });
     }
   }
   return strikes;
