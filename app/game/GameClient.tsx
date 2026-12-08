@@ -2970,6 +2970,13 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     const refused = (message: string): SpaceRoutesResultV159 => ({ accepted: false, changed: false, state: current.spaceRoutesV159 ?? null, message });
     const refusal = spaceRouteRefusalV159(current);
     if (refusal) return refused(refusal);
+    // A finished contact whose durable write was refused must be settled before
+    // either sailing forward or starting a return; do not erase its real result.
+    const unsettledContact = spaceTravelBoardingV1 && !spaceTravelBoardingV1.fighting &&
+      spaceTravelBoardingV1.result && current.spaceRoutesV159?.trip?.tripId === spaceTravelBoardingV1.contact.tripId;
+    if (unsettledContact && (action.kind === 'advance' || action.kind === 'begin-return')) {
+      return refused('Un résultat d’abordage reste à enregistrer : confirmez ce rapport avant de déplacer le vaisseau.');
+    }
     // A ship that has boarded the hunter's vessel holds the route until the boarding is fought.
     const boarded = spaceTravelAdvanceBlockedV1(current.spaceRoutesV159, action, spacePersonalShipV159(current));
     if (boarded) return refused(boarded);
