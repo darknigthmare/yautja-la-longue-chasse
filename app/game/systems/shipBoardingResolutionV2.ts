@@ -739,6 +739,8 @@ export function stepBoardingEscapeV2(
       interact:!!input.interact,
       atHatch:progress>=state.distance && atFloorConsoleV7,
       leave:!!input.leaveCaptives,armed:sabotageArmed,
+      reactorDisarmed:state.reactorDisarmedV5===true,
+      contacts,breaches:state.breaches,sealedBreaches,
     }) : state.captivesV10;
   const captiveSnapshotV10=captivesV10===undefined?{}:{captivesV10};
   if (integrity <= 0) return { ...state, ...nativeSnapshot, ...crewSnapshot, ...captiveSnapshotV10, ...physicalSnapshotV7,
