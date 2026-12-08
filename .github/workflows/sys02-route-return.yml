@@ -6,8 +6,16 @@ on:
     paths:
       - "app/game/systems/spaceRoutesV159.ts"
       - "app/game/systems/spaceTravelBoardingV1.ts"
+      - "app/game/systems/spaceRouteHullR1C.ts"
+      - "app/game/systems/spaceRouteIncidentBattleV1.ts"
+      - "app/game/systems/clanShipSpaceBattleV1.ts"
+      - "app/game/ClanShipSpaceBattleV1.tsx"
+      - "app/game/SpaceRouteIncidentBattleHandoffV1.tsx"
+      - "app/game/GameClient.tsx"
       - "app/game/SpaceRoutesPanelV159.tsx"
       - "tests/space-route-return-sys02.test.mjs"
+      - "tests/space-route-hull-sys02.test.mjs"
+      - "tests/clan-ship-space-battle-v1.test.mjs"
       - "tests/space-routes-v159.test.mjs"
       - "tests/space-travel-boarding-v1.test.mjs"
       - "tests/space-route-incident-battle-v1.test.mjs"
@@ -56,13 +64,23 @@ jobs:
           tests/space-routes-v159.test.mjs
           tests/space-travel-boarding-v1.test.mjs
           tests/space-route-incident-battle-v1.test.mjs
+          tests/clan-ship-space-battle-v1.test.mjs
       - name: SYS-02 reversed route, safe thrust, durable return and SSR
         run: >-
           node --experimental-strip-types --test --test-reporter=spec --test-concurrency=1
           tests/space-route-return-sys02.test.mjs
+          tests/space-route-hull-sys02.test.mjs
+      - name: TypeScript project contract
+        run: node node_modules/typescript/bin/tsc --noEmit
       - name: Lint updated runtime and route interface
         run: >-
           node node_modules/eslint/bin/eslint.js --max-warnings=0
           app/game/systems/spaceRoutesV159.ts
           app/game/systems/spaceTravelBoardingV1.ts
+          app/game/systems/spaceRouteHullR1C.ts
+          app/game/systems/spaceRouteIncidentBattleV1.ts
+          app/game/systems/clanShipSpaceBattleV1.ts
           app/game/SpaceRoutesPanelV159.tsx
+          app/game/SpaceRouteIncidentBattleHandoffV1.tsx
+          app/game/ClanShipSpaceBattleV1.tsx
+          app/game/GameClient.tsx
