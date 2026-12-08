@@ -31,6 +31,7 @@ export default function MobilityDrivingYard(props:Props){
  const vehiclePaintFilterId="vehicle-livery-v20-"+useId().replace(/[^a-zA-Z0-9_-]/g,"");
  const delivery=active.route==='forge-delivery';
  const dunes=active.route==='dunes-crossing';
+ const wreck=active.route==='wreck-recovery';
  const convoy=active.route==='trophy-convoy';
  const layout=mobilityCourseLayout(active.route);
  const sceneAudio=useRef<ReturnType<typeof createMobilityAudio>|null>(null);
@@ -128,16 +129,26 @@ export default function MobilityDrivingYard(props:Props){
    {vehiclePaint?.body&&<defs><filter id={vehiclePaintFilterId} colorInterpolationFilters="sRGB">
      <feColorMatrix type="matrix" values={shipHullPaintMatrix(vehiclePaint.body)}/>
    </filter></defs>}
-   <rect x="0" y="0" width="1000" height="620" rx="18" fill={dunes?'#2c2019':'#171b1d'}/>
+   <rect x="0" y="0" width="1000" height="620" rx="18" fill={wreck?'#272b27':dunes?'#2c2019':'#171b1d'}/>
    <path d={layout.track} fill="none" stroke={dunes?'#5e4735':'#394247'} strokeWidth="110"/>
    <path d={layout.track} fill="none" stroke={dunes?'#c8a06d':'#76818a'} strokeWidth="2" strokeDasharray="10 14"/>
    <rect x={layout.mud.x} y={layout.mud.y} width={layout.mud.w} height={layout.mud.h} fill={dunes?'#927045':'#514633'} opacity=".85"/>
-   <text x={dunes?288:640} y="570" fill="#d2b27b">{dunes?'SABLE · CORRIGE LA DÉRIVE':'CENDRES · ADHÉRENCE RÉDUITE'}</text>
+   <text x={dunes?288:wreck?365:640} y="570" fill="#d2b27b">{wreck?'RAVIN · SOL MEUBLE ET VESTIGES':dunes?'SABLE · CORRIGE LA DÉRIVE':'CENDRES · ADHÉRENCE RÉDUITE'}</text>
    {layout.obstacles.map((o,i)=><rect key={i} x={o.x} y={o.y} width={o.w} height={o.h} rx="12" fill={dunes?'#48332a':'#29292a'} stroke="#a17d42" strokeWidth="4"/>)}
-   <text x="395" y="305" fill="#c8b17e">{dunes?'ROCHE · PASSAGE FERMÉ':'ATELIERS · ACCÈS INTERDIT'}</text>
+   <text x="395" y="305" fill="#c8b17e">{wreck?'RAVIN · ÉBOULIS':dunes?'ROCHE · PASSAGE FERMÉ':'ATELIERS · ACCÈS INTERDIT'}</text>
    <circle cx="140" cy="490" r="50" fill="#254d45" stroke="#8ed9bd" strokeWidth="3"/><text x="82" y="586" fill="#b3e6cf">SAS DU GARAGE</text>
    {layout.checkpoints.map((p,i)=><g key={i}><circle cx={p.x} cy={p.y} r="38" fill="none" stroke={i<course.checkpoint?'#83d1ae':'#dfbd78'} strokeWidth="4"/><text x={p.x-6} y={p.y+7} fill="#fff" fontSize="24">{i+1}</text></g>)}
-   {!course.cargoDelivered&&course.cargoKg===0&&<rect data-mobility-loading-bay x={layout.cargo.x-15} y={layout.cargo.y-18} width="30" height="32" fill="#aa7e44" stroke="#ebc789"/>}
+   {wreck&&!course.cargoDelivered&&course.cargoKg===0&&<g data-wreck-recovery-site-v22
+     transform={`translate(${layout.cargo.x} ${layout.cargo.y})`} role="img"
+     aria-label="Assemblage de blindage original endommagé, non immatriculé">
+     <ellipse rx="39" ry="24" fill="#0c1212" opacity=".7"/>
+     <path d="M-32 10 L-22 -13 L8 -17 L29 -7 L18 14 Z" stroke="#b48d61"
+       strokeWidth="4" fill="#555f5d"/>
+     <path d="M-11 -19 L-4 -5 L8 -4 M-18 2 L-9 13" stroke="#c0ab85"
+       strokeWidth="3" fill="none" strokeLinecap="round"/>
+     <circle cx="23" cy="-12" r="6" stroke="#d4b481" strokeWidth="2" fill="#293735"/>
+   </g>}
+   {!course.cargoDelivered&&course.cargoKg===0&&!wreck&&<rect data-mobility-loading-bay x={layout.cargo.x-15} y={layout.cargo.y-18} width="30" height="32" fill="#aa7e44" stroke="#ebc789"/>
    {npcs.map(n=><g key={n.id} data-mobility-npc={n.state} transform={`translate(${n.x} ${n.y})`}><circle r="34" fill="none" stroke={n.state==='yielding'?'#e9bc73':'#537777'}/><image href={mobilityDefinition(n.modelId)?.previewPath??''} x="-48" y="-36" width="96" height="64"/><text y="-39" textAnchor="middle" fill="#c9dbdb" fontSize="12">{n.state==='yielding'?'CÈDE LE PASSAGE':'CONVOI'}</text></g>)}
    <g transform={`translate(${course.x} ${course.y})`}><ellipse cy="12" rx="37" ry="14" fill="#000" opacity=".5"/>
     {Math.abs(course.speed)>20&&<path d={`M${-Math.cos(course.heading)*35} ${-Math.sin(course.heading)*35} l${-Math.cos(course.heading)*Math.min(55,Math.abs(course.speed)/2)} ${-Math.sin(course.heading)*Math.min(55,Math.abs(course.speed)/2)}`} stroke="#caa66c" strokeWidth="7" opacity=".35"/>}
@@ -164,7 +175,7 @@ export default function MobilityDrivingYard(props:Props){
     {course.cargoKg>0&&<rect x="-8" y="18" width="16" height="12" fill="#c19859"/>}
    </g>
   </svg>
-  <p className={styles.hint}>{delivery?'Prends les deux premières balises à l’ouest. Charge la caisse à l’arrêt au quai nord-ouest, valide la balise est puis décharge au sas. Remise la moto pour faire consigner la livraison.':dunes?'Sur les plaques dures, le Skimmer ralentit. Sur le sable, garde le cap malgré le vent. Charge à la deuxième balise, monte à la troisième, puis rapporte la caisse au sas.':convoy?'Charge le coffre de 75 kg à l’arrêt après la deuxième balise. Franchis la troisième, rapporte le coffre au sas puis remise le porteur.':'Passe les balises dans l’ordre. À la deuxième, freine et charge la caisse. Rapporte-la au sas, à l’arrêt.'} Les convois circulent sur leur voie logistique.</p>
+  <p className={styles.hint}>{wreck?'Ravin des épaves : suis les deux premières balises, immobilise ta moto près du vieux blindage, récupère les 25 kg, passe la troisième balise puis ramène le chargement au sas à l’arrêt. Seul un trajet réussi crée un reçu, à reforger ensuite aux Forges.':delivery?'Prends les deux premières balises à l’ouest. Charge la caisse à l’arrêt au quai nord-ouest, valide la balise est puis décharge au sas. Remise la moto pour faire consigner la livraison.':dunes?'Sur les plaques dures, le Skimmer ralentit. Sur le sable, garde le cap malgré le vent. Charge à la deuxième balise, monte à la troisième, puis rapporte la caisse au sas.':convoy?'Charge le coffre de 75 kg à l’arrêt après la deuxième balise. Franchis la troisième, rapporte le coffre au sas puis remise le porteur.':'Passe les balises dans l’ordre. À la deuxième, freine et charge la caisse. Rapporte-la au sas, à l’arrêt.'} Les convois circulent sur leur voie logistique.</p>
   <div className={styles.actions}><button onClick={paused?resume:pause} disabled={props.suspended||controller.blocked}>{paused?'Reprendre la conduite':'Pause et enregistrer'}</button>
    <button onClick={()=>finish('return')} disabled={props.suspended||!parkedAtDepot(course)||controller.blocked}>Remiser au garage</button>
    <button onClick={()=>{pause();setRecovery(true);}} disabled={props.suspended||controller.blocked}>Retour de sécurité</button>
