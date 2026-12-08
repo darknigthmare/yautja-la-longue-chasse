@@ -34,6 +34,10 @@ export interface ShipBoardingJournalEntryV2 {
   /** Reported by the actual V6 crew scene; never inferred from ship crew text. */
   crewExtractedV6?: number;
   crewMissingV6?: number;
+  /** V10: counted ORIGINAL captive bodies only, never hypothetical victims. */
+  captivesRescuedV10?: number;
+  captivesMissingV10?: number;
+  captivesDeadV10?: number;
 }
 export interface ShipBoardingJournalV2 {
   version: 1;
@@ -65,7 +69,8 @@ function validEntry(raw: unknown): raw is ShipBoardingJournalEntryV2 {
       Object.keys(raw).some(key => !ENTRY_KEYS.includes(key as typeof ENTRY_KEYS[number]) &&
         !["hostileAlertsV2", "contactsEvadedV3", "contactsRepelledV3",
           "routeId", "atLeg", "fromSystemId", "toSystemId", "reactorDisarmedV5",
-          "crewExtractedV6", "crewMissingV6"].includes(key))) return false;
+          "crewExtractedV6", "crewMissingV6",
+          "captivesRescuedV10","captivesMissingV10","captivesDeadV10"].includes(key))) return false;
   const hasRouteFields = ["routeId", "atLeg", "fromSystemId", "toSystemId"]
     .filter(key => Object.hasOwn(raw, key)).length;
   if (hasRouteFields !== 0 && hasRouteFields !== 4) return false;
@@ -82,6 +87,18 @@ function validEntry(raw: unknown): raw is ShipBoardingJournalEntryV2 {
       (hasCrewCountV6 && (!validInteger(raw.crewExtractedV6, 0, 2) ||
         !validInteger(raw.crewMissingV6, 0, 2) ||
         (raw.crewExtractedV6 as number) + (raw.crewMissingV6 as number) !== 2))) return false;
+  const captiveKeys=["captivesRescuedV10","captivesMissingV10","captivesDeadV10"];
+  const captiveCount=captiveKeys.filter(k=>Object.hasOwn(raw,k)).length;
+  if(captiveCount!==0&&captiveCount!==3)return false;
+  if(captiveCount===3){
+    if(!validInteger(raw.captivesRescuedV10,0,3)||
+       !validInteger(raw.captivesMissingV10,0,3)||
+       !validInteger(raw.captivesDeadV10,0,3)||
+       (raw.captivesRescuedV10 as number)+(raw.captivesMissingV10 as number)+
+         (raw.captivesDeadV10 as number)>3||
+       (raw.captivesRescuedV10 as number)+(raw.captivesMissingV10 as number)+
+         (raw.captivesDeadV10 as number)<1)return false;
+  }
   if (Object.hasOwn(raw, "reactorDisarmedV5") && (raw.reactorDisarmedV5 !== true ||
       raw.outcome !== "extracted" || raw.fate !== "spared" || raw.sabotageMethod !== null)) return false;
   if (Object.hasOwn(raw, "contactsEvadedV3") && !validInteger(raw.contactsEvadedV3, 0, 30)) return false;
@@ -173,6 +190,11 @@ export function appendShipBoardingJournalV2(
     ...(recordInput.result.boardingCrewOutcomeV6 ? {
       crewExtractedV6: recordInput.result.boardingCrewOutcomeV6.extracted.length,
       crewMissingV6: recordInput.result.boardingCrewOutcomeV6.leftBehind.length,
+    } : {}),
+    ...(recordInput.result.boardingCaptivesOutcomeV10 ? {
+      captivesRescuedV10:recordInput.result.boardingCaptivesOutcomeV10.rescued.length,
+      captivesMissingV10:recordInput.result.boardingCaptivesOutcomeV10.missing.length,
+      captivesDeadV10:recordInput.result.boardingCaptivesOutcomeV10.dead.length,
     } : {}),
     ...(recordInput.result.hostileAlertsV2 === undefined ? {} :
       { hostileAlertsV2: recordInput.result.hostileAlertsV2 }),
