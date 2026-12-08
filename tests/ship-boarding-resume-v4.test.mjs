@@ -189,6 +189,42 @@ test("V5.2 sourced physical hazards survive checkpoint and reject mutated geomet
   assert.equal(m.inspectShipBoardingResumeV4(fakeCycle,owner).status,"invalid-save");
 });
 
+
+test("V6 a physically observed crew survives V4 checkpoint and cannot be replaced by invented passengers",()=>{
+  const crew={runId:"boarding-v6:"+contact.tripId+":"+contact.contactId,
+    plan:{version:1,method:"ship",team:"triad",memberIds:["karhek","saketh"]},
+    members:[
+      {id:"karhek",x:2400,y:560,health:85,maxHealth:100,status:"active",order:"follow"},
+      {id:"saketh",x:2300,y:560,health:120,maxHealth:120,status:"active",order:"follow"},
+    ],
+  };
+  const crewBase={...base,boardingCrewWitnessV6:crew};
+  const leaving=m.prepareBoardingReturnV2(decks,contact.seed,"stealth",0,crewBase.exitVitalsV2,
+    crewBase.survivingHostilesV3,crewBase.exitPositionV3,100,[],0,crew);
+  assert.deepEqual(leaving.crewV6.map(x=>x.id),["karhek","saketh"]);
+  const snapshot=m.captureShipBoardingResumeV4(owner,contact,"stealth","leave",crewBase,leaving);
+  assert.ok(snapshot,"actual campaign crew can be persisted with original geometry");
+  assert.equal(m.inspectShipBoardingResumeV4(JSON.parse(JSON.stringify(snapshot)),owner).status,"valid");
+  const crewMissing=structuredClone(snapshot);
+  delete crewMissing.escape.crewV6;
+  assert.equal(m.inspectShipBoardingResumeV4(crewMissing,owner).status,"invalid-save");
+  const foreign=structuredClone(snapshot);
+  foreign.baseResult.boardingCrewWitnessV6.runId="boarding-v6:voyage-v159-5:epine-ronce-grise";
+  assert.equal(m.inspectShipBoardingResumeV4(foreign,owner).status,"invalid-save");
+  const created=structuredClone(snapshot);
+  created.escape.crewV6[0].id="unknown-replacement";
+  assert.equal(m.inspectShipBoardingResumeV4(created,owner).status,"invalid-save");
+  const magicallyHealed=structuredClone(snapshot);
+  magicallyHealed.escape.crewV6[0].health=100;
+  assert.equal(m.inspectShipBoardingResumeV4(magicallyHealed,owner).status,"invalid-save");
+  const impossibleHatch=structuredClone(snapshot);
+  impossibleHatch.escape.progress=impossibleHatch.escape.distance;
+  impossibleHatch.escape.hatchSealed=true;
+  impossibleHatch.escape.hatchSeconds=impossibleHatch.escape.hatchRequiredSeconds;
+  assert.equal(m.inspectShipBoardingResumeV4(impossibleHatch,owner).status,"invalid-save",
+    "never seal a hatch while live teammates remain outside");
+});
+
 test("an ongoing escape survives the actual native SaveGame export/import pipeline",async()=>{
   const built=await build({stdin:{
     contents:"export { defaultSave, normalizeSave, exportSave, parseSaveImport } from './app/game/save';",
