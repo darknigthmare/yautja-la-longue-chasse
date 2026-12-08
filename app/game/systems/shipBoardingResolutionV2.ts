@@ -1,4 +1,6 @@
 import type { ShipBoardingDeckV1, ShipBoardingResultV1 } from "./shipBoardingV1";
+import { boardingCrewOutcomeV6, prepareBoardingCrewV6, stepBoardingCrewV6,
+  type BoardingCrewActorV6, type BoardingCrewWitnessV6 } from "./shipBoardingCrewV6";
 
 /**
  * V2 ending of a space-exploration boarding. This is deliberately independent
@@ -86,6 +88,8 @@ export interface BoardingEscapeStateV2 {
   nativeHazardsV5?: readonly BoardingNativeHazardV5[];
   nativeElapsedV5?: number;
   nativeDamageRemainderV5?: number;
+  /** V6: only companions physically observed during the outbound HuntCanvas. */
+  crewV6?: readonly BoardingCrewActorV6[];
   /** A subset of the *actual* living hostiles, reverse-registered onto the
    * same physical deck; no additional enemies are invented on departure. */
   contacts: readonly BoardingHostileContactV3[];
@@ -132,6 +136,11 @@ export interface BoardingEscapeInputV2 {
   repel?: boolean;
   /** Separate emergency control: hold R / gamepad Y at the armed reactor console. */
   disarm?: boolean;
+  /** Radio order, wounded ally pickup, and explicit decision to leave anyone
+   * behind. Never generated from a catalog without a live HuntCanvas witness. */
+  recallCrew?: boolean;
+  carryCrew?: boolean;
+  leaveCrew?: boolean;
 }
 const clamp = (n: number, low: number, high: number) => Math.min(high, Math.max(low, n));
 /** Read actual authored hazard dimensions, and include only threats physically
@@ -185,6 +194,7 @@ export function prepareBoardingEscapeV2(
   /** When supplied, disable legacy invented guards/doors during the return. */
   realWorldHazardsV5?: readonly BoardingWorldHazardSourceV5[],
   realWorldElapsedV5 = 0,
+  boardingCrewWitnessV6?: BoardingCrewWitnessV6,
 ): BoardingEscapeStateV2 {
   if (!decks.length || !decks.every(deck => Number.isFinite(deck.width) && deck.width > 0)) {
     throw new Error("An escape needs a complete, valid boarding-deck route.");
@@ -196,6 +206,8 @@ export function prepareBoardingEscapeV2(
     return next;
   });
   const distance = cursor;
+  const crewV6 = prepareBoardingCrewV6(boardingCrewWitnessV6, distance);
+  if (boardingCrewWitnessV6 && !crewV6) throw new Error("Unreliable crew testimony cannot launch an escape.");
   const startProgress = exitPosition && Number.isFinite(exitPosition.x) &&
     Number.isFinite(exitPosition.worldWidth) &&
     Math.abs(exitPosition.worldWidth - distance) <= 1 &&
@@ -308,6 +320,7 @@ export function prepareBoardingEscapeV2(
         clamp(realWorldElapsedV5, 0, 100_000) : 0,
       nativeDamageRemainderV5: 0,
     }),
+    ...(crewV6 === undefined ? {} : { crewV6 }),
     breaches, sealedBreaches: [], valveSeconds: 0, oxygenPercent: 100,
     pressureDamageRemainder: 0,
     cleared: hazards.filter(hazard => hazard.at <= startProgress).map(hazard => hazard.id),
@@ -340,9 +353,10 @@ export function prepareBoardingReturnV2(
   /** When supplied, disable legacy invented guards/doors during the return. */
   realWorldHazardsV5?: readonly BoardingWorldHazardSourceV5[],
   realWorldElapsedV5 = 0,
+  boardingCrewWitnessV6?: BoardingCrewWitnessV6,
 ): BoardingEscapeStateV2 {
   const planned = prepareBoardingEscapeV2(decks, seed, "delayed", approach, hostileAlerts, vitals,
-    survivors, exitPosition, playerHullPercent, realWorldHazardsV5, realWorldElapsedV5);
+    survivors, exitPosition, playerHullPercent, realWorldHazardsV5, realWorldElapsedV5, boardingCrewWitnessV6);
   const returnHazards = (approach === "assault" || hostileAlerts > 0)
     ? planned.hazards.filter(hazard =>
       hazard.kind === "security" || hazard.kind === "bulkhead" || hazard.kind === "sentry") : [];
@@ -397,7 +411,8 @@ export function stepBoardingEscapeV2(
   if (state.mission === "sabotage" && state.sabotageArmed && secondsLeft === 0) return { ...state, status: "lost", secondsLeft: 0,
     event: "La coque cède avant l'extraction. Liaison avec le navire perdue." };
   const direction = (input.forward ? 1 : 0) - (input.backward ? 1 : 0);
-  const speed = input.sprint ? 365 : 235;
+  const carryingAlly = state.crewV6?.some(member => member.status === "carried") ?? false;
+  const speed = carryingAlly ? (input.sprint ? 155 : 125) : input.sprint ? 365 : 235;
   let progress = clamp(state.progress + direction * speed * dt, 0, state.distance);
   let integrity = state.integrity;
   const energyPercent = clamp(state.energyPercent + (input.cloak ? -dt * 22 : dt * 7), 0, 100);
@@ -593,7 +608,19 @@ export function stepBoardingEscapeV2(
   }
   const nativeSnapshot = state.nativeHazardsV5 === undefined ? {} :
     { nativeElapsedV5, nativeDamageRemainderV5 };
-  if (integrity <= 0) return { ...state, ...nativeSnapshot, secondsLeft, integrity: 0, progress, cleared, energyPercent, cloaked, contacts,
+  // A companion must walk across the same resolved doors, contacts and
+  // recorded environmental hazards. Downed crew cannot teleport to the hatch.
+  const crewV6 = state.crewV6 === undefined ? undefined : stepBoardingCrewV6(state.crewV6, {
+    progress, distance: state.distance, dt, atHatch: progress >= state.distance,
+    interact: !!input.interact, recall: !!input.recallCrew,
+    carry: !!input.carryCrew, leave: !!input.leaveCrew,
+    sabotageArmed, reactorDisarmed: state.reactorDisarmedV5 === true,
+    hazards: state.hazards, cleared, contacts, breaches: state.breaches,
+    sealedBreaches, nativeHazards: state.nativeHazardsV5,
+    nativeElapsed: nativeElapsedV5,
+  });
+  const crewSnapshot = crewV6 === undefined ? {} : { crewV6 };
+  if (integrity <= 0) return { ...state, ...nativeSnapshot, ...crewSnapshot, secondsLeft, integrity: 0, progress, cleared, energyPercent, cloaked, contacts,
     sealedBreaches, valveSeconds, oxygenPercent, pressureDamageRemainder,
     sabotageArmed, armingSeconds, disarmHoldSecondsV5,
     status: "lost", cuttingSeconds: 0, event: "La protection cède dans les coursives." };
@@ -601,18 +628,21 @@ export function stepBoardingEscapeV2(
     // At the return lock the player must consciously secure the hatch. During
     // sabotage the countdown remains live until the hatch is sealed: arriving
     // with 0.2 s remaining is NOT an automatic escape.
-    const hatchSeconds = input.interact
+    const crewAccountedFor = !crewV6 || crewV6.every(member =>
+      member.status === "embarked" || member.status === "left-behind");
+    const hatchSeconds = input.interact && crewAccountedFor
       ? Math.min(state.hatchRequiredSeconds, state.hatchSeconds + dt) : 0;
     const hatchSealed = hatchSeconds >= state.hatchRequiredSeconds;
-    return { ...state, ...nativeSnapshot, secondsLeft, integrity, progress: state.distance,
+    return { ...state, ...nativeSnapshot, ...crewSnapshot, secondsLeft, integrity, progress: state.distance,
       cleared, energyPercent, cloaked, contacts, sabotageArmed, armingSeconds, disarmHoldSecondsV5,
       sealedBreaches, valveSeconds, oxygenPercent, pressureDamageRemainder,
       cuttingSeconds: 0, hatchSeconds, hatchSealed,
       status: "running",
-      event: hatchSealed ? "Sas pressurisé et verrouillé. Amarres larguées : propulse-toi hors du périmètre d'explosion." :
-        "Sas de retour atteint. Maintiens E / A pour fermer la trappe et sécuriser l'embarquement." };
+      event: !crewAccountedFor ? "Escouade incomplète au sas : rassemble les chasseurs, porte le blessé ou confirme explicitement un abandon." :
+        hatchSealed ? "Sas pressurisé et verrouillé. Amarres larguées : propulse-toi hors du périmètre d'explosion." :
+          "Sas de retour atteint. Maintiens E / A pour fermer la trappe et sécuriser l'embarquement." };
   }
-  return { ...state, ...nativeSnapshot, secondsLeft, integrity, progress, cuttingSeconds, cleared, energyPercent, cloaked,
+  return { ...state, ...nativeSnapshot, ...crewSnapshot, secondsLeft, integrity, progress, cuttingSeconds, cleared, energyPercent, cloaked,
     contacts, sabotageArmed, armingSeconds, disarmHoldSecondsV5, sealedBreaches, valveSeconds,
     oxygenPercent, pressureDamageRemainder, event };
 }
@@ -646,6 +676,8 @@ export function boardingEscapeDockedV2(state: BoardingEscapeStateV2): boolean {
     state.route[0]?.from === 0 && end?.to === state.distance &&
     state.hazards.every(hazard => state.cleared.includes(hazard.id)) &&
     state.contacts.every(hostile => hostile.status !== "active") &&
+    (!state.crewV6 || state.crewV6.every(member =>
+      member.status === "embarked" || member.status === "left-behind")) &&
     state.hatchSealed === true &&
     state.hatchSeconds >= state.hatchRequiredSeconds &&
     state.hatchRequiredSeconds >= 1 &&
