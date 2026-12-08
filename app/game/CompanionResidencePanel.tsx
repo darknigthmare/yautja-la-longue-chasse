@@ -371,7 +371,13 @@ function ResidentCard({ definition, member, state, controlled, site, stationId, 
         {" "}Entretiens d'adieux consignés : {legacy.farewellChoicesRecorded} / {legacy.farewellChoicesTotal}.
         {" "}Chapitres de loyauté historiques conservés : {legacy.originalLoyaltyChapters} / 6.
       </p>
-      {legacy.nextHeirHunt && <p>Première chasse personnelle propre au nouveau Yautja :
+      <p data-heir-loyalty-progress={legacy.successorId}>
+        Loyauté propre à cet héritier : {legacy.heirLoyaltyChapters} / 6 chapitre(s) conclu(s).
+        {legacy.heirLoyaltyStatus==="pledged"?" Serment de chasse personnel accompli.":
+          legacy.heirLoyaltyStatus==="independent"?" Ce chasseur a choisi sa propre route.":
+          legacy.heirLoyaltyStatus==="awaiting-debrief"?" Débrief de chasse encore à effectuer aux archives.":""}
+      </p>
+      {legacy.nextHeirHunt && <p>Prochaine chasse personnelle propre au nouveau Yautja :
         {" "}{legacy.nextHeirHunt}. Son accord et son déploiement restent soumis à leurs propres conditions.</p>}
       <p>Les armes, le biomask et l'expérience du chasseur historique ne sont pas hérités automatiquement.
         Ce nouveau personnage conserve son identité et sa loyauté personnelles.</p>
