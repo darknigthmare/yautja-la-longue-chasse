@@ -91,4 +91,9 @@ Les missions d'abordage sont une **chasse Yautja**, pas une opération militaire
 
 **Tests exigés** : route initiale identique après aller-retour; zéro hostile ressuscité; blessures d'acolytes non effacées; captifs comptés au sas ; aucune récompense de fantôme; preuve de destruction vs rapport de perte; non-double règlement; anciens SaveGame; reprise après coupure, deux onglets, manette/tactile, navire bas en coque, et classes de vaisseaux multiples. Les événements de la vraie timeline doivent interdire un acolyte mort/absent à l'époque, ou proposer un héritier **identifié séparément** si la bible le permet.
 
-**État actuel au dépôt :** V4 et disarm V5.1 sont câblés en jeu, CI et rendu 1:1 non validés. Les sections 3–7 sont des chantiers ouverts et ne doivent pas être cochées comme livrées.
+**État actuel au dépôt :** V4 et disarm V5.1 sont câblés en jeu. Le
+désarmement du réacteur **n'efface pas les brèches atmosphériques** et
+la chronique spatiale distingue ce contre-ordre d'une coque intacte
+laissée sans sabotage. Le checkout minimal CI a été ajusté pour contenir
+les manifestes JSON réellement importés par les tests de retour.
+Les tests CI courants et le rendu 1:1 restent à qualifier. Les sections 3–7 sont des chantiers ouverts et ne doivent pas être cochées comme livrées.
