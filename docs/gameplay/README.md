@@ -2,6 +2,16 @@
 
 > **PR #269 — branche de développement, audit V5 (07/12/2026)**. Le lot rassemble les bibles de conception et une **première livraison de code V3 non fusionnée** (2 Acolytes recrutables en réserve et déployables en trio après accord/alcôve, presets cosmétiques et plans de garage, registres de propriété). `main` n'est pas modifié ; aucune CI complète / recette navigateur / fidélité artistique 1:1 n'est encore revendiquée.
 
+## V19 — Sellerie des montures : fatigue réelle, origine et BOND
+
+- **[Bible des selles V19](sellerie-montures-v19.md)** : fabrication à partir de **trois matériaux de clan CL7/CL15**, contre de vrais trophées échangés. Monture préalablement recrutée par épreuves ou tournoi, BOND ≥50, blessures <50 et fatigue <80, sans séance ni chevauchée engagée.
+- **[Métier de forge](../../app/game/systems/mountSaddleForgeV19.ts)** : devis, stock, clan, individu, lieu réel et reçu V153 validés ; applique la nouvelle selle à un seul animal sans achat de monture, coût en Marques ni XP.
+- **[État de monture et effet réel](../../app/game/systems/mobility/mountsV153.ts)** : reçu `saddleForgeV19` facultatif et contrôlé (version, clan, matériaux, réduction), **fatigue -2 par exercice V153 réussi**, mais panique et blessures inchangées. Les registres anciens sans selle restent lisibles.
+- **[UI du comptoir](../../app/game/MobilityMountsV153.tsx)**, [**garage**](../../app/game/MobilityGarage.tsx) et [**transaction durable**](../../app/game/GameClient.tsx) : confirme `mountsV153` et `inventory` ensemble seulement depuis les Forges réelles.
+- **[Stats d'acquisition](../../app/game/systems/acquisitionProgressionV1.ts)** et [**registre propriétaire**](../../app/game/systems/ownershipRegistryV1.ts) : indiquent le clan, la présence de la selle et la fatigue d'entraînement réellement réduite. La coloration cosmétique de selle ne confère pas d'équipement.
+- **[Sept tests V19](../../tests/mount-saddle-forge-v19.test.mjs)** : vrai recrutement, source matériaux, BOND 50, fatigue native 8→6, panique non soignée, anti-duplication, fraude et importation. **Le workflow GitHub sur le commit `90ad983fe5217c825a505d6d63d8922e6ef961bc` a été signalé success sur les deux jobs (`crafting` et `repository-typecheck`).**
+- Le backlog suit **au moins 610 tâches uniques**, dont dix nouveaux `MOUNTCRAFT-xxx`. Les sprites UHD 1:1, pièces séparées, chevauchées avec selle visuellement intégrée, armures et extensions de dressage restent **à produire**.
+
 ## V19 — Mémoire des cinq héritiers après les films
 
 - **[Rapport V19](heritiers-memoires-historiques-v19.md)** : les cinq Yautja originaux Vek'Thar, Rha'Vek, Kha'Rek, Tor'Kaal et Cha'Ruun consultent uniquement les vrais dossiers du chasseur historique qu'ils honorent.
