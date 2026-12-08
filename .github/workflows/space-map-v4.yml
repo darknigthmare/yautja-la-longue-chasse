@@ -63,6 +63,7 @@ jobs:
             !/*/
             /app/
             /tests/
+            /scripts/
             /package.json
             /package-lock.json
             /tsconfig.json
