@@ -111,7 +111,7 @@ export default function MobilityGarage({openWorld,save,suspended=false,onCommand
   if(!openWorld?.onTraversalReturnV236){setTravel(selection);return;}
   const existing=readTraversalCheckpointV236();setPendingTraversal(existing);
   if(existing.observed!==null||existing.failure){setMessage('Reprends ou abandonne explicitement le relevé existant avant de partir.');return;}
-  const baseline=createTraversalBaselineV236(save,selection,{roadNetworkVersion:237,traversalMobilityVersion:238,instancesVersion:241,huntsVersion:242,huntContentVersion:243,questVersion:245});if(!baseline){setMessage('Ce départ n’est plus disponible. Actualise le hangar.');return;}
+  const baseline=createTraversalBaselineV236(save,selection,{roadNetworkVersion:237,traversalMobilityVersion:238,instancesVersion:241,huntsVersion:242,huntContentVersion:243,questVersion:245,companionMotionVersion:246});if(!baseline){setMessage('Ce départ n’est plus disponible. Actualise le hangar.');return;}
   const checkpoint=newTraversalCheckpointV236(baseline,crypto.randomUUID(),crypto.randomUUID());
   const result=writeTraversalCheckpointV236(checkpoint,null);if(!result.persisted){setMessage('Le départ n’a pas pu être enregistré. Aucun relevé existant n’a été remplacé.');refreshCheckpoint();return;}
   checkpointRef.current=checkpoint;setTravel({...selection,resume:resumeTraversalCheckpointV236(checkpoint)});setMessage('Traversée enregistrée.');
@@ -155,6 +155,7 @@ export default function MobilityGarage({openWorld,save,suspended=false,onCommand
   <header className={styles.heading}><div><small>FORGES · COMPTOIR DES CONVOIS</small><h2 id="mobility-title">Registre de mobilité</h2><p>Échanges, entretien et aire de conduite du clan</p></div><div className={styles.balance}><strong>{save.profile.clanMarks.toLocaleString('fr-FR')}</strong><span>marques de clan</span><span>Marque de pilote : {ledger.circulationPermit?'gravée':'à obtenir'}</span><span data-mobility-owned-count={ledger.owned.length}>{ledger.owned.length} engin(s) au hangar</span></div></header>
   {ledger.recoveryDebt>0&&<section className={styles.notice} aria-label="Dû de remorquage"><strong>Récupération à régler · {ledger.recoveryDebt} marques</strong><p>Le retour de sécurité conserve les dommages et la réserve. Les sorties personnelles et l’atelier sont suspendus jusqu’au règlement ; les chasses à pied restent accessibles.</p><button disabled={!allowed||save.profile.clanMarks<ledger.recoveryDebt} onClick={()=>order({type:'settle-recovery',expectedCost:ledger.recoveryDebt})}>Régler le remorquage · {ledger.recoveryDebt} marques</button></section>}
   {travel&&openWorld ? <HomeworldOpenWorldV225 key={travel.resume?.runId??travel.modelId} modelId={travel.modelId} isMount={travel.isMount} convoy={travel.convoy}
+     playerVisualV246={{appearance:save.appearance,armorId:save.loadout.armorId,weaponIds:save.loadout.weaponIds,gearIds:save.loadout.gearIds,gauntletVariantId:save.gauntletV134?.equippedId}}
      immersive knownDiscoveries={openWorld.wilds?.discovered} runId={travel.resume?.runId} resume={travel.resume}
      huntsSetupV242={huntsSetupFromSaveV242(save)}
      huntContentSetupV243={huntContentSetupFromSaveV243(save)}

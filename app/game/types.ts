@@ -168,7 +168,9 @@ export type HunterMorphologyProfileIdV185 =
   | "clan-leader-kenner" | "viper-serpent-clan" | "bionic-phg"
   | "stone-heart-borgia" | "broken-tusk-dachande" | "hive-wars-kenner"
   | "lava-planet-kenner" | "cracked-tusk-kenner"
-  | "wasp-neca-dead-end" | "armored-lost-neca-variant";
+  | "wasp-neca-dead-end" | "armored-lost-neca-variant"
+  | "city-hunter-screen" | "super-falconer-screen" | "super-tracker-screen"
+  | "assassin-upgrade-screen" | "bone-crown-user-reference";
 
 export type HunterBodyBuildIdV180 = "lean" | "balanced" | "powerful" | "colossal";
 export type HunterDreadAdornmentIdV180 = "none" | "bronze-rings" | "bone-bands" | "trophy-ties" | "clan-wraps";

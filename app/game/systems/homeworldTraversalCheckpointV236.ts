@@ -79,10 +79,11 @@ const keys = (v: object, allowed: readonly string[]) => Object.keys(v).length ==
 const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
 const clone = <T>(value: T): T => JSON.parse(JSON.stringify(value)) as T;
 
-export function traversalCompanionsV236(save: SaveGame): OpenCompanionV225[] {
+export function traversalCompanionsV236(save: SaveGame, includeArtIdentity = false): OpenCompanionV225[] {
   const hound = activeHoundV147(save.houndsV147);
   return [
     ...(hound ? [{ kind: 'hound' as const, id: hound.id, name: hound.name, bond: hound.bond,
+      ...(includeArtIdentity && hound.catalogueId ? { catalogueId: hound.catalogueId } : {}),
       ...(houndAptitudeV147(hound.catalogueId) ? { aptitude: houndAptitudeV147(hound.catalogueId) } : {}) }] : []),
     ...(save.clanShipOperations?.recruitedNpcIds ?? []).slice(0, 2).map(id => ({ kind: 'recruit' as const, id, name: CLAN_SHIP_CREW_NAMES[id], bond: 100 })),
   ];
@@ -92,7 +93,7 @@ export function traversalCompanionsV236(save: SaveGame): OpenCompanionV225[] {
  * V242 remains the compatibility default; the Garage opts into later content.
  * Rebuilding a previous departure supplies its exact optional revisions. */
 export function createTraversalBaselineV236(save: SaveGame, selection: TraversalSelectionV236,
-  content: { roadNetworkVersion?: 237; traversalMobilityVersion?: 238; instancesVersion?: 241; huntsVersion?: 242; huntContentVersion?: 243; questVersion?: 244 | 245 } = { roadNetworkVersion: 237, traversalMobilityVersion: 238, instancesVersion: 241, huntsVersion: 242 }): TraversalBaselineV236 | null {
+  content: { companionMotionVersion?: 246; roadNetworkVersion?: 237; traversalMobilityVersion?: 238; instancesVersion?: 241; huntsVersion?: 242; huntContentVersion?: 243; questVersion?: 244 | 245 } = { roadNetworkVersion: 237, traversalMobilityVersion: 238, instancesVersion: 241, huntsVersion: 242 }): TraversalBaselineV236 | null {
   const { modelId, isMount } = selection;
   const foot = modelId === OPEN_FOOT_ID_V227;
   const vehicle = save.mobilityV1?.owned.find(item => item.id === modelId);
@@ -116,6 +117,7 @@ export function createTraversalBaselineV236(save: SaveGame, selection: Traversal
     mountsRevision: isMount ? save.mountsV153!.revision : null,
     setup: {
       worldVersion: 231, explorationVersion: 232,
+      ...(content.companionMotionVersion === 246 ? { companionMotionVersion: 246 as const } : {}),
       ...(content.roadNetworkVersion === 237 ? { roadNetworkVersion: 237 as const } : {}),
       ...(content.traversalMobilityVersion === 238 ? { traversalMobilityVersion: 238 as const } : {}),
       ...(content.instancesVersion === 241 ? { instancesVersion: 241 as const } : {}),
@@ -123,7 +125,7 @@ export function createTraversalBaselineV236(save: SaveGame, selection: Traversal
       ...(content.huntContentVersion === 243 ? { huntContentVersion: 243 as const, huntContentSetupV243: huntContentSetupFromSaveV243(save) } : {}),
       ...(content.questVersion === 244 ? { questVersion: 244 as const, questSetupV244: questSetupFromSaveV244(save) } : {}),
       ...(content.questVersion === 245 ? { questVersion: 245 as const, questSetupV245: questSetupFromSaveV245(save) } : {}),
-      companions: clone(traversalCompanionsV236(save)), convoy: selection.convoy ?? null,
+      companions: clone(traversalCompanionsV236(save, content.companionMotionVersion === 246)), convoy: selection.convoy ?? null,
       expeditions: HOMEWORLD_REGION_IDS_V68.filter(id => !!expeditions[id]).sort(),
       net: save.inventory.unlockedGearIds.includes('netgun' as never), mountBond: isMount ? mount!.bond : 0,
     },
@@ -238,7 +240,7 @@ export function clearTraversalCheckpointV236(observed: string, storage?: Travers
 export function traversalBaselineMatchesV236(checkpoint: TraversalCheckpointV236, save: SaveGame): boolean {
   const { baseline } = checkpoint;
   const current = createTraversalBaselineV236(save, { modelId: baseline.modelId, isMount: baseline.isMount, convoy: baseline.setup.convoy ?? undefined },
-    { roadNetworkVersion: baseline.setup.roadNetworkVersion, traversalMobilityVersion: baseline.setup.traversalMobilityVersion, instancesVersion: baseline.setup.instancesVersion, huntsVersion: baseline.setup.huntsVersion, huntContentVersion: baseline.setup.huntContentVersion, questVersion: baseline.setup.questVersion });
+    { companionMotionVersion: baseline.setup.companionMotionVersion, roadNetworkVersion: baseline.setup.roadNetworkVersion, traversalMobilityVersion: baseline.setup.traversalMobilityVersion, instancesVersion: baseline.setup.instancesVersion, huntsVersion: baseline.setup.huntsVersion, huntContentVersion: baseline.setup.huntContentVersion, questVersion: baseline.setup.questVersion });
   return !!current && same(current, baseline);
 }
 

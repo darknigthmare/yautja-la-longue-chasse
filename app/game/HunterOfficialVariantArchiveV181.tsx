@@ -11,6 +11,7 @@ import {
 import styles from "./HunterOfficialVariantArchiveV181.module.css";
 import HunterOfficialPartArtPreviewV215 from "./HunterOfficialPartArtPreviewV215";
 import { hunterOfficialPartArtStudyV215 } from "./hunterOfficialPartArtV215";
+import { hunterOfficialModularPartV250, hunterOfficialModularPartAppliedV250 } from "./hunterOfficialModularPartsV250";
 
 export const OFFICIAL_SLOT_LABELS_V181: Readonly<Record<HunterOfficialSlotV181, string>> = {
   biomask: "Biomasks",
@@ -109,7 +110,7 @@ export default function HunterOfficialVariantArchiveV181({
 }: HunterOfficialVariantArchivePropsV181) {
   const [slot, setSlot] = useState<"all" | HunterOfficialSlotV181>("all");
   const [medium, setMedium] = useState<"all" | HunterOfficialMediaV181>("all");
-  const [readiness, setReadiness] = useState<"all" | HunterOfficialIntegrationV181>("all");
+  const [readiness, setReadiness] = useState<"all" | HunterOfficialIntegrationV181 | "modular-part-v250">("all");
   const [lot, setLot] = useState<"all" | "v186" | "v185" | "v184" | "v183" | "v182" | "v181">("all");
   const [continuity, setContinuity] = useState<"all" | HunterOfficialContinuityV184>("all");
   const [search, setSearch] = useState("");
@@ -128,7 +129,9 @@ export default function HunterOfficialVariantArchiveV181({
     return HUNTER_OFFICIAL_VARIANTS_V181.filter(item =>
       (slot === "all" || item.slot === slot) &&
       (medium === "all" || item.media === medium) &&
-      (readiness === "all" || item.integration === readiness) &&
+      (readiness === "all" || (readiness === "modular-part-v250"
+        ? !!hunterOfficialModularPartV250(item.id)
+        : item.integration === readiness && !hunterOfficialModularPartV250(item.id))) &&
       (lot === "all" ||
         (lot === "v186" ? item.id.startsWith("v186-") :
         lot === "v185" ? item.id.startsWith("v185-") :
@@ -143,7 +146,8 @@ export default function HunterOfficialVariantArchiveV181({
   }, [slot, medium, readiness, search, lot, continuity, onlyMorphologyV185, selectedProfileV185]);
 
   const count = (kind: HunterOfficialIntegrationV181) =>
-    HUNTER_OFFICIAL_VARIANTS_V181.filter(entry => entry.integration === kind).length;
+    HUNTER_OFFICIAL_VARIANTS_V181.filter(entry => entry.integration === kind && !hunterOfficialModularPartV250(entry.id)).length;
+  const modularCount = HUNTER_OFFICIAL_VARIANTS_V181.filter(entry => hunterOfficialModularPartV250(entry.id)).length;
   const resetPage = () => setLimit(18);
 
   return <section className={styles.archive} aria-label="Archives officielles des pièces Yautja"
@@ -152,12 +156,14 @@ export default function HunterOfficialVariantArchiveV181({
     <p className={styles.intro}>
       Films, jeux et figurines : les références documentées sont regroupées par partie du corps.
       Les formes non dessinées sont enregistrables comme choix de référence, mais ne changent
-      pas artificiellement le sprite actuellement visible. Seuls les modules locaux et les
-      études de teintes et de matières déjà présentes sont applicables immédiatement.
+      pas artificiellement le sprite actuellement visible. Les pièces modulaires raccordées,
+      les modules locaux et les études de teintes et de matières déjà présentes sont applicables.
+      Chaque pièce modulaire indique son corps source et conserve une adaptation à valider.
     </p>
     <p className={styles.counts} role="status">
       <strong>{HUNTER_OFFICIAL_VARIANTS_V181.length}</strong> variantes recensées ·
       {" "}{count("reuse-module")} modules réutilisables ·
+      {" "}{modularCount} références avec pièces modulaires ·
       {" "}{count("teinte-interpretee")} palettes simulées ·
       {" "}{count("etude-materiau-local")} études de matières déjà intégrées ·
       {" "}{count("reference-a-illustrer")} pièces à illustrer
@@ -217,6 +223,7 @@ export default function HunterOfficialVariantArchiveV181({
         <select value={readiness} onChange={event => { setReadiness(event.target.value as typeof readiness); resetPage(); }}>
           <option value="all">Tous les états</option>
           <option value="reuse-module">Module local disponible</option>
+          <option value="modular-part-v250">Pièce modulaire disponible, adaptation à valider</option>
           <option value="teinte-interpretee">Étude de teinte applicable</option>
           <option value="etude-materiau-local">Matière locale existante</option>
           <option value="reference-a-illustrer">Sprite spécifique manquant</option>
@@ -236,9 +243,12 @@ export default function HunterOfficialVariantArchiveV181({
     <div className={styles.items}>
       {filtered.slice(0, limit).map(item => {
         const selected = appearance.officialSelectionsV181?.[item.slot] === item.id;
+        const modular = hunterOfficialModularPartV250(item.id);
+        const sameModularBody = !!modular && appearance.userVariant?.variantId === modular.variantId;
+        const modularApplied = !!modular && hunterOfficialModularPartAppliedV250(appearance, item.id);
         const canUseMaterial = item.integration !== "etude-materiau-local" || officialMaterialAvailableV181(appearance, item);
         return <article key={item.id} className={styles.item} data-official-part-slot={item.slot}
-          data-visual-integration={item.integration}>
+          data-visual-integration={item.integration} data-modular-part-v250={modular?.referenceId}>
           <div className={styles.itemHead}>
             <strong>{item.label}</strong>
             <span className={styles.slotLabel}>{OFFICIAL_SLOT_LABELS_V181[item.slot]}</span>
@@ -248,13 +258,24 @@ export default function HunterOfficialVariantArchiveV181({
           </p>
           <p>{item.sourceTitle} · {item.media} · {item.sourceLevel === "catalogue-secondaire" ?
             "catalogue secondaire" : "source éditeur/fabricant"}</p>
-          <p className={styles.integration}>{item.integration === "reference-a-illustrer" && hunterOfficialPartArtStudyV215(item.id)
+          <p className={styles.integration}>{modular
+            ? "Pièce modulaire disponible, adaptation à valider"
+            : item.integration === "reference-a-illustrer" && hunterOfficialPartArtStudyV215(item.id)
             ? "Étude visuelle disponible · sprite équipable à terminer" : INTEGRATION_LABELS[item.integration]}{canUseMaterial ? "" : " · Cette matière de biomask est incompatible avec la classe actuelle ; référence seule"}</p>
           <p>{item.note}</p>
+          {modular && <p>
+            Corps source : {modular.variant.name}. {modular.parts.length} pièce{modular.parts.length > 1 ? "s" : ""} liée{modular.parts.length > 1 ? "s" : ""}.
+            {sameModularBody ? " L’action restaure uniquement ces pièces sur le corps actuel."
+              : " L’action charge ce corps et son équipement de base avec les pièces indiquées. Les autres réglages d’apparence sont conservés."}
+            {" "}Fidélité 1:1 non certifiée.
+          </p>}
           <HunterOfficialPartArtPreviewV215 referenceId={item.id} />
           <div className={styles.actions}>
-            <button type="button" disabled={disabled || selected} onClick={() => onApply(item.id)}>
-              {selected ? "Sélection enregistrée" : canUseMaterial ? APPLY_LABELS[item.integration] : "Conserver comme référence"}
+            <button type="button" disabled={disabled || (modular ? modularApplied : selected)} onClick={() => onApply(item.id)}>
+              {modular ? modularApplied ? "Pièce modulaire déjà en place"
+                : sameModularBody ? modular.parts.length > 1 ? "Restaurer les pièces correspondantes" : "Restaurer cette pièce"
+                  : "Charger le corps " + modular.variant.name + " avec " + (modular.parts.length > 1 ? "ces pièces" : "cette pièce")
+                : selected ? "Sélection enregistrée" : canUseMaterial ? APPLY_LABELS[item.integration] : "Conserver comme référence"}
             </button>
             <a href={item.sourceUrl} target="_blank" rel="noopener noreferrer"
               aria-label={"Ouvrir la référence de " + item.label}>Voir la référence</a>

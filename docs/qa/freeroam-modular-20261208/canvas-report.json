@@ -1,0 +1,128 @@
+{
+  "cases": [
+    {
+      "id": "foot-classic",
+      "selected": 68,
+      "ready": 68,
+      "failed": 0
+    },
+    {
+      "id": "foot-elder",
+      "selected": 68,
+      "ready": 68,
+      "failed": 0
+    },
+    {
+      "id": "foot-super",
+      "selected": 68,
+      "ready": 68,
+      "failed": 0
+    },
+    {
+      "id": "foot-feral",
+      "selected": 68,
+      "ready": 68,
+      "failed": 0
+    },
+    {
+      "id": "foot-huntress",
+      "selected": 68,
+      "ready": 68,
+      "failed": 0
+    },
+    {
+      "id": "foot-young",
+      "selected": 68,
+      "ready": 68,
+      "failed": 0
+    },
+    {
+      "id": "sand_skimmer-classic",
+      "selected": 66,
+      "ready": 66,
+      "error": 5.684341886080802e-14,
+      "calibration": "native-sockets"
+    },
+    {
+      "id": "sand_skimmer-super",
+      "selected": 66,
+      "ready": 66,
+      "error": 5.684341886080802e-14,
+      "calibration": "native-sockets"
+    },
+    {
+      "id": "sand_skimmer-feral",
+      "selected": 66,
+      "ready": 66,
+      "error": 0,
+      "calibration": "native-sockets"
+    },
+    {
+      "id": "sand_skimmer-young",
+      "selected": 66,
+      "ready": 66,
+      "error": 5.684341886080802e-14,
+      "calibration": "native-sockets"
+    },
+    {
+      "id": "kha_rha-classic",
+      "selected": 66,
+      "ready": 66,
+      "error": 2.842170943040401e-14,
+      "calibration": "native-sockets"
+    },
+    {
+      "id": "kha_rha-super",
+      "selected": 66,
+      "ready": 66,
+      "error": 1.1368683772161603e-13,
+      "calibration": "native-sockets"
+    },
+    {
+      "id": "kha_rha-feral",
+      "selected": 66,
+      "ready": 66,
+      "error": 1.1368683772161603e-13,
+      "calibration": "native-sockets"
+    },
+    {
+      "id": "kha_rha-young",
+      "selected": 66,
+      "ready": 66,
+      "error": 1.1368683772161603e-13,
+      "calibration": "native-sockets"
+    },
+    {
+      "id": "series02-rhino-rider",
+      "selected": 43,
+      "ready": 43,
+      "error": 5.684341886080802e-14,
+      "calibration": "native-sockets"
+    },
+    {
+      "id": "series02-biomech-rider",
+      "selected": 38,
+      "ready": 38,
+      "error": 1.1368683772161603e-13,
+      "calibration": "native-sockets"
+    },
+    {
+      "id": "pigment-red",
+      "selected": 68,
+      "ready": 68,
+      "failed": 0
+    },
+    {
+      "id": "parked",
+      "selected": 0,
+      "ready": 0,
+      "error": 0
+    }
+  ],
+  "reducedMotionStable": true,
+  "idleActuallyChanges": true,
+  "pigmentsChangePixels": true,
+  "limitation": "Native 3/4 body with overhead transport sprites; this capture verifies loaded selected layers and physical anchors, not cinema or multi-view fidelity.",
+  "assetErrors": [],
+  "pageErrors": []
+}

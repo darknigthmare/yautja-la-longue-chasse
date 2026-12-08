@@ -85,6 +85,7 @@ import HunterOfficialVariantArchiveV181 from "./HunterOfficialVariantArchiveV181
 import HunterOfficialAssemblyPickerV183 from "./HunterOfficialAssemblyPickerV183";
 import { applyHunterOfficialAssemblyV183, officialAssemblyByIdV183 } from "./hunterOfficialAssembliesV183";
 import { applyHunterOfficialVariantV181, officialMaterialAvailableV181, officialVariantByIdV181 } from "./hunterOfficialVariantsV181";
+import { hunterOfficialModularPartV250 } from "./hunterOfficialModularPartsV250";
 import HunterChromaticForgeV113 from "./HunterChromaticForgeV113";
 import HunterLookBasics from "./HunterLookBasics";
 import { progressFromSaveV196 } from "./hunterAssembliesV188";
@@ -1169,7 +1170,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
   // One shared facing value for armory and customization; the rear is schematic only.
   const previewFacing: 1 | -1 = previewViewV180 === "left" ? -1 : 1;
   const togglePreviewFacing = () => setPreviewViewV180(current => current === "left" ? "right" : "left");
-  const [previewBodyBuildV186, setPreviewBodyBuildV186] = useState(false);
+  const [previewBodyBuildV186, setPreviewBodyBuildV186] = useState(true);
   const [draftChromaticsV114, setDraftChromaticsV114] = useState<HunterChromaticsV113 | null>(null);
   const [draftAppearanceV146, setDraftAppearanceV146] = useState<HunterAppearance | null>(null);
   const [previewGauntletOpen, setPreviewGauntletOpen] = useState(false);
@@ -7078,7 +7079,10 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
               onApply={variantId => {
                 const variant = officialVariantByIdV181(variantId);
                 if (!variant) return;
-                const confirmation = variant.integration === "reference-a-illustrer"
+                const modularPart = hunterOfficialModularPartV250(variantId);
+                const confirmation = modularPart
+                  ? "Pièce modulaire appliquée. Adaptation à valider, non certifiée 1:1."
+                  : variant.integration === "reference-a-illustrer"
                   ? "Référence enregistrée dans la tenue : sprite officiel non intégré."
                   : variant.integration === "etude-materiau-local"
                     ? officialMaterialAvailableV181(saveRef.current.appearance, variant)
@@ -7093,7 +7097,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
                 }), confirmation);
                 if (!applied) return;
                 setSelectedCatalogueEntryId(null);
-                if (variant.native?.field === "biomaskId") {
+                if (variant.native?.field === "biomaskId" || modularPart?.parts.some(part => part.slot === "mask")) {
                   setPreviewMaskWorn(hunterAppearanceHasMask(saveRef.current.appearance));
                   setPreviewViewV180("right");
                 }
@@ -7142,12 +7146,12 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
                     aria-pressed={previewBodyBuildV186}
                     onClick={() => setPreviewBodyBuildV186(current => !current)}>
                     {previewBodyBuildV186
-                      ? "Désactiver l’étude de corpulence"
-                      : "Comparer les corpulences (simulation)"}
+                      ? "Afficher le gabarit source"
+                      : "Afficher les proportions en jeu"}
                   </button>
                   <p style={{ fontSize: ".82rem", opacity: .8, margin: ".35rem auto", maxWidth: "28rem" }}>
-                    Prévisualisation facultative par échelle du rig V3 existant.
-                    Ce n’est pas un nouveau corps 1:1 et ne modifie ni les collisions ni le gameplay.
+                    Le corps et ses équipements suivent ensemble les proportions choisies pour le monde natal.
+                    Les profils signalés comme références attendent encore leurs pièces dédiées.
                   </p>
                 </div>
                 <div className="customization-rig-stage">
@@ -7160,7 +7164,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
                   /> : <HunterRigPreview
                     className="customization-rig"
                     framing="contain"
-                    previewBodyBuildV186={previewBodyBuildV186}
+                    worldMorphologyV246={previewBodyBuildV186}
                     heavyWearV146={save.customizationV146?.heavyWear}
                     appearance={draftChromaticsV114
                       ? applyBiomaskPigmentV116(draftAppearanceV146 ?? save.appearance, draftChromaticsV114)

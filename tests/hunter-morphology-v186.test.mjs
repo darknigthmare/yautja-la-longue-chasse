@@ -6,6 +6,7 @@ import { build } from "esbuild";
 const root = new URL("../", import.meta.url).pathname;
 const entry = [
   'export * from "./app/game/hunterRigBodyBuildV186.ts";',
+  'export { hunterWorldMorphologyV1 } from "./app/game/hunterWorldMorphologyV1.ts";',
   'export { HUNTER_MORPHOLOGY_PROFILES_V186 } from "./app/game/hunterMorphologyProfilesV186.ts";',
   'export { HUNTER_OFFICIAL_ADDITIONS_V186 } from "./app/game/hunterOfficialAdditionsV186.ts";',
   'export { HUNTER_MORPHOLOGY_PROFILES_V185, HUNTER_MORPH_PROFILE_KIND_LABELS_V186, applyHunterMorphologyProfileV185, normalizeHunterMorphologyProfileV185, hunterPartMatchesMorphologyV185 } from "./app/game/hunterMorphologyProfilesV185.ts";',
@@ -96,23 +97,36 @@ test("V186 opt-in build comparison leaves game rig, hitboxes and legacy saves in
   assert.match(api.HUNTER_BUILD_PREVIEW_FIDELITY_V186, /not-verified-1to1/);
 });
 
-test("V186 only customization calls body-build transform, all other rig usages are opt-out", () => {
+test("customization now uses world proportions while the legacy V186 comparison API remains optional", () => {
   const read = p => readFileSync(root+p, "utf8");
   const preview = read("app/game/HunterRigPreview.tsx");
   const client = read("app/game/GameClient.tsx");
   const archive = read("app/game/HunterOfficialVariantArchiveV181.tsx");
   assert.match(preview, /previewBodyBuildV186 = false/);
   assert.match(preview, /previewBodyBuildAxesV186 \? HUNTER_BUILD_PREVIEW_FIDELITY_V186 : "off"/);
-  assert.match(client, /previewBodyBuildV186=\{previewBodyBuildV186\}/);
-  assert.equal((client.match(/previewBodyBuildV186=\{previewBodyBuildV186\}/g) ?? []).length, 1);
-  assert.match(client, /Comparer les corpulences \(simulation\)/);
+  assert.match(client, /worldMorphologyV246=\{previewBodyBuildV186\}/);
+  assert.equal((client.match(/worldMorphologyV246=\{previewBodyBuildV186\}/g) ?? []).length, 1);
+  assert.match(client, /\[previewBodyBuildV186, setPreviewBodyBuildV186\] = useState\(true\)/);
+  assert.match(client, /Afficher le gabarit source/);
+  assert.match(client, /Afficher les proportions en jeu/);
+  assert.match(preview, /worldMorphologyV246 \? hunterWorldMorphologyV1\(appearance\)/);
   assert.match(archive, /Variantes NECA V186 \(7\)/);
   const look = read("app/game/HunterLookBasics.tsx");
   assert.match(look, /Nature du profil/);
   assert.match(look, /HUNTER_MORPH_PROFILE_KIND_LABELS_V186/);
+
+  const source = api.defaultSave().appearance;
+  const classic = api.hunterWorldMorphologyV1({ ...source, bodyMorphId: "classic" });
+  const superPredator = api.hunterWorldMorphologyV1({ ...source, bodyMorphId: "super" });
+  const assassin = api.hunterWorldMorphologyV1({ ...source, bodyMorphId: "super", morphologyProfileIdV185: "assassin-upgrade-screen" });
+  const young = api.hunterWorldMorphologyV1({ ...source, bodyMorphId: "young" });
+  assert.ok(young.heightScale < classic.heightScale);
+  assert.ok(classic.heightScale < superPredator.heightScale);
+  assert.ok(superPredator.heightScale < assassin.heightScale);
+  assert.match(assassin.artStatus, /proxy/);
 });
 
-test("V186 19 profiles, 406 source parts and 260 art-angle tasks retain unique IDs", () => {
+test("V186 source profiles, 406 source parts and 260 art-angle tasks retain unique IDs", () => {
   const lines = p => readFileSync(root+p, "utf8").trimEnd().split(/\r?\n/);
   assert.equal(lines("docs/customisation-yautja-v181-source-inventory.csv").length, 407);
   assert.equal(lines("docs/customisation-yautja-v185-morphology-profiles.csv").length, 20);

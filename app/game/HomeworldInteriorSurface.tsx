@@ -22,11 +22,11 @@ import { HOMEWORLD_RETURN_CONTACTS_M039, type HomeworldReturnM039 } from './syst
 import { COORDINATION_WORKSHOP_M028, type HomeworldCoordinationM028 } from './systems/homeworldCoordinationM028';
 
 /** Room coordinates are local unprojected ground coordinates, never district coordinates. */
-export default function HomeworldInteriorSurface({ room, activePointId, trophies = [], actorPosition, returnM039, coordinationM028 }: {
+export default function HomeworldInteriorSurface({ room, activePointId, trophies = [], actorPosition, returnM039, coordinationM028, seconds = 0, reducedMotion = false }: {
   room: HomeworldInteriorV64; actorPosition: HomeworldGroundPointV64;
   activePointId: string | null; trophies?: readonly TrophyRecord[];
   returnM039?: HomeworldReturnM039;
-  coordinationM028?: HomeworldCoordinationM028;
+  coordinationM028?: HomeworldCoordinationM028; seconds?: number; reducedMotion?: boolean;
 }) {
   const displayed = room.buildingId === 'trophy-mausoleum' ? homeworldTrophyDisplays(trophies).slice(-8) : [];
   const exit = homeworldProjectGroundV64(room.exit);
@@ -133,7 +133,7 @@ export default function HomeworldInteriorSurface({ room, activePointId, trophies
     })}
     {room.points.map(placement => {
       const point = HOMEWORLD_POINTS.find(point => point.id === placement.pointId);
-      return point ? <HomeworldPointVisualV64 key={point.id} point={{ ...point, x: placement.x, y: placement.y }} active={point.id === activePointId} /> : null;
+      return point ? <HomeworldPointVisualV64 seconds={seconds} reducedMotion={reducedMotion} key={point.id} point={{ ...point, x: placement.x, y: placement.y }} active={point.id === activePointId} /> : null;
     })}
     {workshopGate && (
       <span className={coordinationStyles.gate} data-homeworld-coordination-gate-m028={gateOpen ? 'open' : 'jammed'}

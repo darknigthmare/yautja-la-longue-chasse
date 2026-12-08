@@ -70,7 +70,7 @@
           "y": 229
         },
         "longSideRigPx": 220,
-        "rotationDegrees": 90.0,
+        "rotationDegrees": 90,
         "status": "working-placement"
       },
       "sha256": "aa83482548d2b197b297cc1ca6329489373a343522607187c3de379c8644187b",
@@ -500,7 +500,7 @@
           "y": 32
         },
         "longSideRigPx": 110,
-        "rotationDegrees": 0.0,
+        "rotationDegrees": 0,
         "status": "working-placement",
         "flipX": true
       },
@@ -738,7 +738,7 @@
           "y": 229
         },
         "longSideRigPx": 90,
-        "rotationDegrees": 90.0,
+        "rotationDegrees": 90,
         "status": "working-placement"
       },
       "sha256": "6d883ed3aa2b532b8a9ef9126c85c0145aaad12f12eb6cbf826578e2f02df958",
@@ -855,7 +855,7 @@
           "y": 229
         },
         "longSideRigPx": 220,
-        "rotationDegrees": 90.0,
+        "rotationDegrees": 90,
         "status": "working-placement"
       },
       "sha256": "3479ca9b799477523afdc99211060100b7aa85ffc4bc10a585bf8104c32895b3",
@@ -973,7 +973,7 @@
           "y": 229
         },
         "longSideRigPx": 140,
-        "rotationDegrees": 90.0,
+        "rotationDegrees": 90,
         "status": "working-placement"
       },
       "sha256": "a83688e2e1db69a85bb162a14e98e165ac12a5c711a683e99cf0b636ef4fdaa9",
@@ -1012,7 +1012,7 @@
           "y": 229
         },
         "longSideRigPx": 140,
-        "rotationDegrees": 90.0,
+        "rotationDegrees": 90,
         "status": "working-placement"
       },
       "sha256": "6f1056c7e886f224cb81408a90e78ffdea4abac9e541f09fe95a6425748fe486",
@@ -1324,7 +1324,7 @@
           "y": 229
         },
         "longSideRigPx": 115,
-        "rotationDegrees": 90.0,
+        "rotationDegrees": 90,
         "status": "working-placement"
       },
       "sha256": "081dec49e38338812c7eb224304f4539f9c23b660b08c2eeba2b086d42012d00",
@@ -1366,7 +1366,7 @@
           "y": 229
         },
         "longSideRigPx": 130,
-        "rotationDegrees": 0.0,
+        "rotationDegrees": 0,
         "status": "working-placement",
         "flipX": true
       },
@@ -1521,7 +1521,7 @@
           "y": 229
         },
         "longSideRigPx": 130,
-        "rotationDegrees": 90.0,
+        "rotationDegrees": 90,
         "status": "working-placement"
       },
       "sha256": "ca1d040e2770904aea52802bcd9d4f48e8b3e81adad7b2521d8cad7c33a674a8",
@@ -1638,7 +1638,7 @@
           "y": 32
         },
         "longSideRigPx": 95,
-        "rotationDegrees": 90.0,
+        "rotationDegrees": 90,
         "status": "working-placement"
       },
       "sha256": "cc281895c278fcffba8abe79f1060c93a444d51d7bb5c4cd1bc3aa5e2895978e",
@@ -1792,7 +1792,7 @@
           "y": 229
         },
         "longSideRigPx": 100,
-        "rotationDegrees": 90.0,
+        "rotationDegrees": 90,
         "status": "working-placement"
       },
       "sha256": "fdd1c332a4cf371d2b5fcffca3caeb3fb8c08926106d11a4e95f1e9308845dfa",
@@ -2066,7 +2066,7 @@
           "y": 229
         },
         "longSideRigPx": 100,
-        "rotationDegrees": 90.0,
+        "rotationDegrees": 90,
         "status": "working-placement"
       },
       "sha256": "aef25ca777ea609a05c44edfb39bccac94e3a089e798c4e4f3aa3d865ed0031b",
@@ -2105,7 +2105,7 @@
           "y": 229
         },
         "longSideRigPx": 220,
-        "rotationDegrees": 90.0,
+        "rotationDegrees": 90,
         "status": "working-placement"
       },
       "sha256": "f7d16dbcc72afd326e47f17177c70550308325ec80770f74e02a93fc4f0c2d69",
@@ -2559,7 +2559,7 @@
         "height": 127
       },
       "pivot": {
-        "x": 154.0,
+        "x": 154,
         "y": 109.64999999999999
       },
       "pivotStatus": "source-kit-grip-working-registration",
@@ -2678,7 +2678,7 @@
       },
       "pivot": {
         "x": 93.67,
-        "y": 42.0
+        "y": 42
       },
       "pivotStatus": "source-kit-grip-working-registration",
       "registration": {
@@ -2786,7 +2786,7 @@
       },
       "pivot": {
         "x": 275.08,
-        "y": 18.0
+        "y": 18
       },
       "pivotStatus": "source-kit-grip-working-registration",
       "registration": {
@@ -2857,8 +2857,8 @@
         "height": 190
       },
       "pivot": {
-        "x": 132.0,
-        "y": 96.0
+        "x": 132,
+        "y": 96
       },
       "pivotStatus": "source-kit-grip-working-registration",
       "registration": {
@@ -3007,7 +3007,7 @@
       },
       "pivot": {
         "x": 644.0000000000001,
-        "y": 33.0
+        "y": 33
       },
       "pivotStatus": "source-kit-grip-working-registration",
       "registration": {
@@ -3067,7 +3067,7 @@
       "artStatus": "generated-unvalidated",
       "canonicalFidelity": "not-certified-1-to-1",
       "muzzle": {
-        "x": 133.0,
+        "x": 133,
         "y": 35.28
       }
     },
@@ -3160,7 +3160,7 @@
         "height": 169
       },
       "pivot": {
-        "x": 14.0,
+        "x": 14,
         "y": 147.06
       },
       "pivotStatus": "source-kit-grip-working-registration",
@@ -3232,7 +3232,7 @@
         "height": 272
       },
       "pivot": {
-        "x": 124.0,
+        "x": 124,
         "y": 176.8
       },
       "pivotStatus": "source-kit-grip-working-registration",
@@ -3257,7 +3257,7 @@
       "artStatus": "generated-unvalidated",
       "canonicalFidelity": "not-certified-1-to-1",
       "muzzle": {
-        "x": 46.0,
+        "x": 46,
         "y": 57.12
       }
     },
@@ -3346,7 +3346,7 @@
       },
       "pivot": {
         "x": 463.5,
-        "y": 25.0
+        "y": 25
       },
       "pivotStatus": "source-kit-grip-working-registration",
       "registration": {
@@ -3418,7 +3418,7 @@
       },
       "pivot": {
         "x": 34.72,
-        "y": 78.0
+        "y": 78
       },
       "pivotStatus": "source-kit-grip-working-registration",
       "registration": {
@@ -3690,7 +3690,7 @@
       },
       "pivot": {
         "x": 64.4,
-        "y": 120.0
+        "y": 120
       },
       "pivotStatus": "source-kit-grip-working-registration",
       "registration": {
@@ -3715,7 +3715,7 @@
       "canonicalFidelity": "not-certified-1-to-1",
       "muzzle": {
         "x": 151.34,
-        "y": 33.0
+        "y": 33
       }
     },
     {
@@ -3766,7 +3766,7 @@
         "height": 71
       },
       "pivot": {
-        "x": 39.0,
+        "x": 39,
         "y": 28.8
       },
       "pivotStatus": "source-kit-grip-working-registration",
@@ -3803,7 +3803,7 @@
       },
       "pivot": {
         "x": 646.41,
-        "y": 43.0
+        "y": 43
       },
       "pivotStatus": "source-kit-grip-working-registration",
       "registration": {
@@ -3957,7 +3957,7 @@
       },
       "pivot": {
         "x": 493.5,
-        "y": 79.0
+        "y": 79
       },
       "pivotStatus": "source-kit-grip-working-registration",
       "registration": {
@@ -4054,7 +4054,7 @@
       "canonicalFidelity": "not-certified-1-to-1",
       "muzzle": {
         "x": 3.33,
-        "y": 38.0
+        "y": 38
       }
     },
     {
@@ -4106,7 +4106,7 @@
       },
       "pivot": {
         "x": 54.5,
-        "y": 603.0
+        "y": 603
       },
       "pivotStatus": "source-kit-grip-working-registration",
       "registration": {
@@ -4141,7 +4141,7 @@
         "height": 532
       },
       "pivot": {
-        "x": 42.0,
+        "x": 42,
         "y": 63.96
       },
       "pivotStatus": "source-kit-grip-working-registration",
@@ -4178,7 +4178,7 @@
       },
       "pivot": {
         "x": 42.2,
-        "y": 22.0
+        "y": 22
       },
       "pivotStatus": "source-kit-grip-working-registration",
       "registration": {
@@ -5030,7 +5030,7 @@
       },
       "pivot": {
         "x": 21.5,
-        "y": 455.0
+        "y": 455
       },
       "pivotStatus": "source-kit-grip-working-registration",
       "registration": {
@@ -5088,6 +5088,230 @@
       "revisionOf": null,
       "artStatus": "generated-unvalidated",
       "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "id": "user-observations-bone-crown-weapon-1",
+      "src": "/assets/produced-arsenal/user-observations-bone-crown-weapon-1.png",
+      "width": 69,
+      "height": 722,
+      "bounds": {
+        "x": 1,
+        "y": 1,
+        "width": 68,
+        "height": 721
+      },
+      "pivot": {
+        "x": 34.5,
+        "y": 361
+      },
+      "pivotStatus": "source-kit-grip-working-registration",
+      "registration": {
+        "anchor": "hand-grip",
+        "rigPivot": {
+          "x": 218,
+          "y": 229
+        },
+        "longSideRigPx": 180,
+        "rotationDegrees": 90,
+        "status": "working-placement"
+      },
+      "sha256": "f3c6d5929515b8bdf7033d60381b50e49d21056b1a295dc70338a5c3a63e026a",
+      "bytes": 68277,
+      "referenceIds": [
+        "observations-bone-crown-ref"
+      ],
+      "sourceUrls": [],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "id": "user-observations-bone-crown-weapon-2",
+      "src": "/assets/produced-arsenal/user-observations-bone-crown-weapon-2.png",
+      "width": 71,
+      "height": 785,
+      "bounds": {
+        "x": 1,
+        "y": 1,
+        "width": 69,
+        "height": 783
+      },
+      "pivot": {
+        "x": 35.5,
+        "y": 392.5
+      },
+      "pivotStatus": "source-kit-grip-working-registration",
+      "registration": {
+        "anchor": "hand-grip",
+        "rigPivot": {
+          "x": 218,
+          "y": 229
+        },
+        "longSideRigPx": 180,
+        "rotationDegrees": 90,
+        "status": "working-placement"
+      },
+      "sha256": "7b8c801f8f0cfe8f80b9bb3fc2ed3393e5ad8df31f365a6d01635c3bc5a005e7",
+      "bytes": 58669,
+      "referenceIds": [
+        "observations-bone-crown-ref"
+      ],
+      "sourceUrls": [],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "id": "user-observations-bone-crown-weapon-3",
+      "src": "/assets/produced-arsenal/user-observations-bone-crown-weapon-3.png",
+      "width": 152,
+      "height": 154,
+      "bounds": {
+        "x": 1,
+        "y": 1,
+        "width": 150,
+        "height": 153
+      },
+      "pivot": {
+        "x": 76,
+        "y": 77
+      },
+      "pivotStatus": "source-kit-grip-working-registration",
+      "registration": {
+        "anchor": "hand-grip",
+        "rigPivot": {
+          "x": 218,
+          "y": 229
+        },
+        "longSideRigPx": 57,
+        "rotationDegrees": 0,
+        "status": "working-placement"
+      },
+      "sha256": "cb1e5e831c834fe487951dfec39468ed50d37dd2043bf265910c96a66cd3fe7a",
+      "bytes": 44930,
+      "referenceIds": [
+        "observations-bone-crown-ref"
+      ],
+      "sourceUrls": [],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "id": "user-observations-bone-crown-weapon-4",
+      "src": "/assets/produced-arsenal/user-observations-bone-crown-weapon-4.png",
+      "width": 165,
+      "height": 109,
+      "bounds": {
+        "x": 1,
+        "y": 1,
+        "width": 163,
+        "height": 107
+      },
+      "pivot": {
+        "x": 41.25,
+        "y": 67.58
+      },
+      "pivotStatus": "source-kit-grip-working-registration",
+      "registration": {
+        "anchor": "hand-grip",
+        "rigPivot": {
+          "x": 218,
+          "y": 229
+        },
+        "longSideRigPx": 77,
+        "rotationDegrees": 0,
+        "status": "working-placement"
+      },
+      "sha256": "7929a88dc5d3f2fd1fd7a4777f5a03779900108113ecf27fcc9dc288a89162da",
+      "bytes": 20635,
+      "referenceIds": [
+        "observations-bone-crown-ref"
+      ],
+      "sourceUrls": [],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "muzzle": {
+        "x": 156.75,
+        "y": 19.62
+      }
+    },
+    {
+      "id": "user-observations-bone-crown-weapon-5",
+      "src": "/assets/produced-arsenal/user-observations-bone-crown-weapon-5.png",
+      "width": 60,
+      "height": 199,
+      "bounds": {
+        "x": 0,
+        "y": 1,
+        "width": 60,
+        "height": 197
+      },
+      "pivot": {
+        "x": 33,
+        "y": 17.91
+      },
+      "pivotStatus": "source-kit-grip-working-registration",
+      "registration": {
+        "anchor": "wrist-blades",
+        "rigPivot": {
+          "x": 193,
+          "y": 185
+        },
+        "longSideRigPx": 110,
+        "rotationDegrees": 90,
+        "status": "working-placement"
+      },
+      "sha256": "6c4642540a45e13fcee191e59bf35b74599813602fe59e545f844a93591c01ff",
+      "bytes": 20835,
+      "referenceIds": [
+        "observations-bone-crown-ref"
+      ],
+      "sourceUrls": [],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "id": "user-observations-bone-crown-weapon-6",
+      "src": "/assets/produced-arsenal/user-observations-bone-crown-weapon-6.png",
+      "width": 88,
+      "height": 119,
+      "bounds": {
+        "x": 1,
+        "y": 2,
+        "width": 86,
+        "height": 116
+      },
+      "pivot": {
+        "x": 40.480000000000004,
+        "y": 109.48
+      },
+      "pivotStatus": "source-kit-grip-working-registration",
+      "registration": {
+        "anchor": "shoulder-cannon",
+        "rigPivot": {
+          "x": 161,
+          "y": 126
+        },
+        "longSideRigPx": 68,
+        "rotationDegrees": 0,
+        "status": "working-placement"
+      },
+      "sha256": "1042703ce3110b0b61d9715746bc6b3ec953b5f0bd9282b5f2178f9140a262b5",
+      "bytes": 21726,
+      "referenceIds": [
+        "observations-bone-crown-ref"
+      ],
+      "sourceUrls": [],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "muzzle": {
+        "x": 34.32,
+        "y": 40.46
+      }
     }
   ],
   "entries": [
@@ -8314,6 +8538,168 @@
       ],
       "grouping": "single-component",
       "note": "Adaptation de la référence utilisateur a7ab8bd803da9f68004e4ceaba8e260a.webp. Une seule paire de lames attestée, extraite sous la manchette pour laisser le gantelet indépendant. Surfaces cachées et petits détails reconstruits. Calage de travail.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    },
+    {
+      "id": "user-observations-bone-crown-weapon-1",
+      "label": "Arme d’hast à deux lames courbes · Couronne osseuse — référence fournie",
+      "family": "polearm",
+      "character": "Couronne osseuse — référence fournie",
+      "binding": {
+        "kind": "weapon",
+        "id": "polearm"
+      },
+      "referenceIds": [
+        "observations-bone-crown-ref"
+      ],
+      "sourceUrls": [],
+      "defaultAssetId": "user-observations-bone-crown-weapon-1",
+      "visuals": [
+        {
+          "assetId": "user-observations-bone-crown-weapon-1",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "single-component",
+      "note": "Adaptation de la référence utilisateur reference.webp. Arme séparée du personnage ; surfaces cachées et petits détails reconstruits. Calage de travail.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    },
+    {
+      "id": "user-observations-bone-crown-weapon-2",
+      "label": "Lance à deux pointes · Couronne osseuse — référence fournie",
+      "family": "combistick",
+      "character": "Couronne osseuse — référence fournie",
+      "binding": {
+        "kind": "weapon",
+        "id": "combistick"
+      },
+      "referenceIds": [
+        "observations-bone-crown-ref"
+      ],
+      "sourceUrls": [],
+      "defaultAssetId": "user-observations-bone-crown-weapon-2",
+      "visuals": [
+        {
+          "assetId": "user-observations-bone-crown-weapon-2",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "single-component",
+      "note": "Adaptation de la référence utilisateur reference.webp. Arme séparée du personnage ; surfaces cachées et petits détails reconstruits. Calage de travail.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    },
+    {
+      "id": "user-observations-bone-crown-weapon-3",
+      "label": "Disque à lames et prise centrale · Couronne osseuse — référence fournie",
+      "family": "smart-disc",
+      "character": "Couronne osseuse — référence fournie",
+      "binding": {
+        "kind": "weapon",
+        "id": "smart-disc"
+      },
+      "referenceIds": [
+        "observations-bone-crown-ref"
+      ],
+      "sourceUrls": [],
+      "defaultAssetId": "user-observations-bone-crown-weapon-3",
+      "visuals": [
+        {
+          "assetId": "user-observations-bone-crown-weapon-3",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "single-component",
+      "note": "Adaptation de la référence utilisateur reference.webp. Arme séparée du personnage ; surfaces cachées et petits détails reconstruits. Calage de travail.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    },
+    {
+      "id": "user-observations-bone-crown-weapon-4",
+      "label": "Arme de poing courbe · Couronne osseuse — référence fournie",
+      "family": "spear-gun",
+      "character": "Couronne osseuse — référence fournie",
+      "binding": {
+        "kind": "weapon",
+        "id": "spear-gun"
+      },
+      "referenceIds": [
+        "observations-bone-crown-ref"
+      ],
+      "sourceUrls": [],
+      "defaultAssetId": "user-observations-bone-crown-weapon-4",
+      "visuals": [
+        {
+          "assetId": "user-observations-bone-crown-weapon-4",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "single-component",
+      "note": "Adaptation de la référence utilisateur reference.webp. Arme séparée du personnage ; surfaces cachées et petits détails reconstruits. Calage de travail.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    },
+    {
+      "id": "user-observations-bone-crown-weapon-5",
+      "label": "Trois longues lames de poignet · Couronne osseuse — référence fournie",
+      "family": "wristblades",
+      "character": "Couronne osseuse — référence fournie",
+      "binding": {
+        "kind": "weapon",
+        "id": "wristblades"
+      },
+      "referenceIds": [
+        "observations-bone-crown-ref"
+      ],
+      "sourceUrls": [],
+      "defaultAssetId": "user-observations-bone-crown-weapon-5",
+      "visuals": [
+        {
+          "assetId": "user-observations-bone-crown-weapon-5",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "single-component",
+      "note": "Adaptation de la référence utilisateur reference.webp. Arme séparée du personnage ; surfaces cachées et petits détails reconstruits. Calage de travail.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    },
+    {
+      "id": "user-observations-bone-crown-weapon-6",
+      "label": "Dispositif cylindrique d’épaule · Couronne osseuse — référence fournie",
+      "family": "plasma-caster",
+      "character": "Couronne osseuse — référence fournie",
+      "binding": {
+        "kind": "weapon",
+        "id": "plasma-caster"
+      },
+      "referenceIds": [
+        "observations-bone-crown-ref"
+      ],
+      "sourceUrls": [],
+      "defaultAssetId": "user-observations-bone-crown-weapon-6",
+      "visuals": [
+        {
+          "assetId": "user-observations-bone-crown-weapon-6",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "single-component",
+      "note": "Adaptation de la référence utilisateur reference.webp. Arme séparée du personnage ; surfaces cachées et petits détails reconstruits. Calage de travail.",
       "artStatus": "generated-unvalidated",
       "canonicalFidelity": "not-certified-1-to-1",
       "balanceSource": "la-longue-chasse-game-design"

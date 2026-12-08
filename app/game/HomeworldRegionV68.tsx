@@ -26,6 +26,7 @@ import HomeworldFaunaDisplayV77 from './HomeworldFaunaDisplayV77';
 import {homeworldFaunaSourceUrlsV77,homeworldFaunaDimensionsV77} from './systems/homeworldFaunaV77';
 import { userHunterVariantGroundPlacement } from "./userHunterVariants";
 import HomeworldModularHunter from './HomeworldModularHunter';
+import { useHomeworldReducedMotionV77 } from './useHomeworldReducedMotionV77';
 import HomeworldRegionalWatchV86 from './HomeworldRegionalWatchV86';
 import HomeworldBibleCultureHostV86 from './HomeworldBibleCultureHostV86';
 import BibleSceneCulturalV86 from './BibleSceneCulturalV86';
@@ -87,6 +88,7 @@ function currentYard(save: SaveGame, state: HomeworldRegionStateV68) {
 }
 
 export default function HomeworldRegionV68(props: HomeworldRegionV68Props) {
+  const reducedMotion = useHomeworldReducedMotionV77();
   const { regionId, save, suspended = false } = props, definition = HOMEWORLD_REGIONS_V68[regionId];
   const lastLooksAvailable = useLastLooksAvailable();
   const names = homeworldRegionNames(regionId);
@@ -391,17 +393,17 @@ export default function HomeworldRegionV68(props: HomeworldRegionV68Props) {
   const pointer = (move: Move, pressed: boolean, e: PointerEvent<HTMLButtonElement>) => { e.preventDefault(); if (pressed && !modal && !suspended) { e.currentTarget.setPointerCapture(e.pointerId); touch.current.add(move); } else touch.current.delete(move); };
   const drawActor = (id: string, x: number, y: number, morph: typeof save.appearance.bodyMorphId, dread: typeof save.appearance.dreadStyleId, moving = false, resident?: typeof definition.residents[number]) => {
     if (state.zone === 'village' && villagePaintOccludedV70(definition.buildings, { x, y }, state.actor, { actorHeight: youthWelcome ? 82 : 100 })) return null;
-    const p = project({ x, y }), placement = homeworldModularPlacementV64(morph, 'reference', morph === 'young' ? 82 : 100);
-    const modular=<HomeworldModularHunter morphId={morph} dreadStyleId={dread} style={placement ?? { width: 100, height: 100, top: -100 }} motionPhase={state.tick / 60} speed={moving ? 38 : 0} />;
-    const original=<HomeworldNpcSpriteV84 npcId={id} regionId={regionId} height={morph === 'young' ? 82 : 100} moving={moving} preserveNativeMotion={moving||morph!=='classic'}>{modular}</HomeworldNpcSpriteV84>;
+    const p = project({ x, y }), placement = homeworldModularPlacementV64(morph, 'reference', 100);
+    const modular=<HomeworldModularHunter reducedMotion={reducedMotion} animated worldMorphology morphId={morph} dreadStyleId={dread} style={placement ?? { width: 100, height: 100, top: -100 }} motionPhase={state.tick / 60} speed={moving ? 38 : 0} />;
+    const original=<HomeworldNpcSpriteV84 reducedMotion={reducedMotion} npcId={id} seconds={state.tick / 60} regionId={regionId} height={morph === 'young' ? 82 : 100} moving={moving} preserveNativeMotion={moving||morph!=='classic'}>{modular}</HomeworldNpcSpriteV84>;
     return <span key={id} className={styles.actor} data-region-resident={id} style={{ left: p.x, top: p.y, zIndex: Math.round(y) }}><i className={styles.shadow} />{resident?<HomeworldRegionalWatchV86 query={{regionId,clanName:definition.clan,resident,moving}}>{original}</HomeworldRegionalWatchV86>:original}</span>;
   };
   const drawSupplementalNpc = (npc: VillageServiceNpcV115 | VillageSpecialistV115) => {
     const { point } = npc;
     if (state.zone === 'village' && villagePaintOccludedV70(definition.buildings, point, state.actor, { actorHeight: youthWelcome ? 82 : 100 })) return null;
     const p = project(point), placement = homeworldModularPlacementV64('classic', 'reference', 100);
-    const modular = <HomeworldModularHunter morphId="classic" dreadStyleId="classic" style={placement ?? { width: 100, height: 100, top: -100 }} speed={0} motionPhase={0} />;
-    const body = <HomeworldNpcSpriteV84 npcId={npc.id} role={npc.role} regionId={regionId} height={100}>{modular}</HomeworldNpcSpriteV84>;
+    const modular = <HomeworldModularHunter motionActorId={npc.id} reducedMotion={reducedMotion} animated worldMorphology morphId="classic" dreadStyleId="classic" style={placement ?? { width: 100, height: 100, top: -100 }} speed={0} motionPhase={state.tick / 60} />;
+    const body = <HomeworldNpcSpriteV84 reducedMotion={reducedMotion} npcId={npc.id} seconds={state.tick / 60} role={npc.role} regionId={regionId} height={100}>{modular}</HomeworldNpcSpriteV84>;
     return <span key={npc.id} className={styles.actor}
       data-region-service-host={'buildingId' in npc ? npc.id : undefined}
       data-region-specialist={'activityId' in npc ? npc.id : undefined}
@@ -442,8 +444,8 @@ export default function HomeworldRegionV68(props: HomeworldRegionV68Props) {
           {definition.residents.filter(n => !guests.some(g => g.residentId === n.id)).map(n => { const p = regionResidentPositionV68(n, state.tick); return drawActor(n.id, p.x, p.y, n.morphId, n.dreadStyleId, n.route.length > 1, n); })}
           {guests.filter(g => !g.inside).map(g => { const n = definition.residents.find(r => r.id === g.residentId); return n ? <span key={`guest-${g.residentId}`} data-residence-guest-v150={g.residentId}>{drawActor(`guest-${n.id}`, g.x, g.y, n.morphId, n.dreadStyleId, g.moving, n)}</span> : null; })}
           {HOMEWORLD_VILLAGE_SPECIALISTS_V115.filter(npc => npc.regionId === regionId).map(drawSupplementalNpc)}
-          {props.onBibleSceneAction&&<HomeworldBibleCultureHostV86 regionId={regionId} tick={state.tick} />}
-          <HomeworldVillageLifeV69 regionId={regionId} tick={state.tick} actor={state.actor} actorHeight={youthWelcome ? 82 : 100} activityProgress={activitySession.progress} rect={{ left: camera.x / zoom, top: camera.y / zoom, right: (camera.x + size.width) / zoom, bottom: (camera.y + size.height) / zoom }} />
+          {props.onBibleSceneAction&&<HomeworldBibleCultureHostV86 reducedMotion={reducedMotion} regionId={regionId} tick={state.tick} />}
+          <HomeworldVillageLifeV69 reducedMotion={reducedMotion} regionId={regionId} tick={state.tick} actor={state.actor} actorHeight={youthWelcome ? 82 : 100} activityProgress={activitySession.progress} rect={{ left: camera.x / zoom, top: camera.y / zoom, right: (camera.x + size.width) / zoom, bottom: (camera.y + size.height) / zoom }} />
           {HOMEWORLD_REGION_TRACES_V68.map((p, n) => { const v = project(p); return <span key={p.id} className={`${styles.trace} ${state.traces.includes(p.id) ? styles.collected : ''}`} data-region-trace={p.id} style={{ left: v.x, top: v.y }}><i /><b>{p.label}</b><small>{definition.traceNotes[n]}</small></span>; })}
           {REGION_WARD_IDS_V68.includes(regionId) && REGION_WARD_POSTS_V68.map(p => { const v = project(p); return <span key={p.id} data-region-ward={p.id}><HomeworldNativePropV64 id={`${regionId}-${p.id}`} artId="beacon" art={HOMEWORLD_PROP_ART_V64.beacon} x={v.x} y={v.y} depth={p.y} /><b className={styles.waypoint} style={{ left: v.x, top: v.y + 8 }}>{state.protectedPosts.includes(p.id) ? 'Fixée' : 'À fixer'}</b></span>; })}
           <span className={styles.hazard} data-region-hazard={hazard} style={{ left: HOMEWORLD_REGION_HAZARD_V68.x - 340, top: (HOMEWORLD_REGION_HAZARD_V68.y - 340) * d, width: 680, height: 680 * d, opacity: hazard === 'calm' ? .14 : hazard === 'warning' ? .55 : .85 }}><span>{definition.hazard} · {hazard === 'warning' ? 'Écarte-toi' : hazard === 'active' ? 'Danger' : 'Accalmie'}</span></span>
@@ -514,7 +516,7 @@ export default function HomeworldRegionV68(props: HomeworldRegionV68Props) {
             width={38} height={38} alt="" draggable={false} style={{ display: 'block', margin: '0 auto', objectFit: 'contain' }} />
           <b>Signal de biomasque</b><small>Approcher pour examiner</small>
         </span>}
-        <span className={styles.actor} data-region-player data-youth-appearance={youthWelcome} data-x={state.actor.x} data-y={state.actor.y} style={{ left: position.x, top: position.y, zIndex: Math.round(state.actor.y) }}><i className={styles.shadow} />{cityAtlas ? <HomeworldYouthMotionV74 trainingKey={trainingKey} height={HOMEWORLD_YOUTH_PLATE_V69.physicalHeight} seconds={state.tick / 60} moving={Math.hypot(state.actor.vx,state.actor.vy) > 5} velocity={{x: state.actor.vx, y: state.actor.vy}} lastDirection={youthMotion.direction} distanceWorld={youthMotion.distance} /> : (youthWelcome || hero.exactPreset) && playerPlacement ? <img src={hero.src} alt="" draggable={false} style={{ ...playerPlacement, position: 'absolute', transform: `scaleX(${state.actor.facing})` }} /> : <HomeworldModularHunter morphId={save.appearance.bodyMorphId} dreadStyleId={save.appearance.dreadStyleId} appearance={appearance} showArmor armorId={save.loadout.armorId} hasWristblades={save.loadout.weaponIds.includes("wristblades")} weaponIds={save.loadout.weaponIds} gearIds={save.loadout.gearIds} gauntletVariantId={props.gauntletVariantId} motionPhase={state.tick / 60} speed={Math.hypot(state.actor.vx, state.actor.vy)} style={{ ...(playerPlacement ?? { width: 100, height: 100, top: -100 }), position: 'absolute', transform: `scaleX(${state.actor.facing})` }} />}</span>
+        <span className={styles.actor} data-region-player data-youth-appearance={youthWelcome} data-x={state.actor.x} data-y={state.actor.y} style={{ left: position.x, top: position.y, zIndex: Math.round(state.actor.y) }}><i className={styles.shadow} />{cityAtlas ? <HomeworldYouthMotionV74 reducedMotion={reducedMotion} trainingKey={trainingKey} height={HOMEWORLD_YOUTH_PLATE_V69.physicalHeight} seconds={state.tick / 60} moving={Math.hypot(state.actor.vx,state.actor.vy) > 5} velocity={{x: state.actor.vx, y: state.actor.vy}} lastDirection={youthMotion.direction} distanceWorld={youthMotion.distance} /> : (youthWelcome || hero.exactPreset) && playerPlacement ? <img src={hero.src} alt="" draggable={false} style={{ ...playerPlacement, position: 'absolute', transform: `scaleX(${state.actor.facing})` }} /> : <HomeworldModularHunter reducedMotion={reducedMotion} animated worldMorphology morphId={save.appearance.bodyMorphId} dreadStyleId={save.appearance.dreadStyleId} appearance={appearance} showArmor armorId={save.loadout.armorId} hasWristblades={save.loadout.weaponIds.includes("wristblades")} weaponIds={save.loadout.weaponIds} gearIds={save.loadout.gearIds} gauntletVariantId={props.gauntletVariantId} motionPhase={state.tick / 60} speed={Math.hypot(state.actor.vx, state.actor.vy)} distanceWorld={youthMotion.distance} style={{ ...(playerPlacement ?? { width: 100, height: 100, top: -100 }), position: 'absolute', transform: `scaleX(${state.actor.facing})` }} />}</span>
       </div>
     </div>
     <aside className={styles.objective} inert={modal}>

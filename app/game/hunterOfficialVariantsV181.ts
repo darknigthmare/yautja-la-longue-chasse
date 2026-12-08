@@ -17,6 +17,7 @@ import { HUNTER_OFFICIAL_ADDITIONS_V184 } from "./hunterOfficialAdditionsV184";
 import { HUNTER_OFFICIAL_ADDITIONS_V185 } from "./hunterOfficialAdditionsV185";
 import { HUNTER_OFFICIAL_ADDITIONS_V186 } from "./hunterOfficialAdditionsV186";
 import { PHG_OGRE_BIOMASK_ID_V131, alphaMaskEligibleV131 } from "./phgBiomaskTintsV131";
+import { applyHunterOfficialModularPartV250, hunterOfficialModularPartV250 } from "./hunterOfficialModularPartsV250";
 import type { HunterAppearance, HunterOfficialSlotV181, HunterMorphologyProfileIdV185 } from "./types";
 
 export type HunterOfficialIntegrationV181 = "reuse-module" | "teinte-interpretee" | "etude-materiau-local" | "reference-a-illustrer";
@@ -2938,13 +2939,14 @@ export function normalizeOfficialSelectionsV181(source: unknown): HunterAppearan
 /**
  * Apply a reference through the already-existing durable save callback.
  * Missing art NEVER replaces the active sprite with an unrelated official likeness.
- * Only reuse-module and explicit palette studies modify rendered modules.
+ * Exact V250 source links, reuse-module and explicit palette studies modify rendered modules.
  */
 export function applyHunterOfficialVariantV181(
   appearance: HunterAppearance, id: string,
 ): HunterAppearance {
   const variant = officialVariantByIdV181(id);
   if (!variant) return appearance;
+  if (hunterOfficialModularPartV250(id)) return applyHunterOfficialModularPartV250(appearance, id);
   const refs = { ...(appearance.officialSelectionsV181 ?? {}), [variant.slot]: variant.id };
   const next: HunterAppearance = { ...appearance, presetId: "custom", officialSelectionsV181: refs };
   if (variant.native) {

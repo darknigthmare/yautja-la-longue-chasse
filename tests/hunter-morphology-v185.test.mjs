@@ -6,6 +6,7 @@ import { build } from "esbuild";
 const root = new URL("../", import.meta.url).pathname;
 const entry = [
   'export * from "./app/game/hunterMorphologyProfilesV185.ts";',
+  'export * from "./app/game/hunterMorphologyAssetsV250.ts";',
   'export { HUNTER_OFFICIAL_ADDITIONS_V185 } from "./app/game/hunterOfficialAdditionsV185.ts";',
   'export { HUNTER_OFFICIAL_VARIANTS_V181 } from "./app/game/hunterOfficialVariantsV181.ts";',
   'export { defaultSave, normalizeSave, normalizeHunterAppearanceV146 } from "./app/game/save.ts";',
@@ -18,7 +19,7 @@ const { outputFiles } = await build({
 });
 const api = await import("data:text/javascript;base64," + Buffer.from(outputFiles[0].text).toString("base64"));
 
-test("V185 has 17 sourced morphology references and none creates a new certified biological species", () => {
+test("V185 source identities survive later supplied designs without inventing certified species or completed art", () => {
   const profiles = api.HUNTER_MORPHOLOGY_PROFILES_V185;
   assert(profiles.length >= 17, "V185 original morphology profiles must survive later extensions");
   assert(profiles.some(p => p.id === "wasp-neca-dead-end"));
@@ -27,10 +28,15 @@ test("V185 has 17 sourced morphology references and none creates a new certified
   const existing = new Set(["classic", "elder", "super", "feral", "huntress", "young"]);
   for (const p of profiles) {
     assert(existing.has(p.bodyMorphId), p.id);
-    assert(p.sourceUrls.length >= 1);
+    if (p.classType === "user-reference-design") {
+      assert.equal(p.id, "bone-crown-user-reference");
+      assert.equal(p.sourceUrls.length, 0, "an unattributed supplied drawing must not acquire invented official sources");
+      assert.ok(api.hunterMorphologyVariantV250(p.id)?.referenceSrc, "the supplied image remains available");
+    } else assert(p.sourceUrls.length >= 1);
     assert(p.sourceUrls.every(url => url.startsWith("https://")));
     assert(p.missingParts.length >= 3);
-    assert.equal(p.assetStatus, "reference-only-no-certified-1to1-rig");
+    assert.equal(p.assetStatus, api.hunterMorphologyVariantV250(p.id)
+      ? "generated-modular-awaiting-art-review" : "reference-only-no-certified-1to1-rig");
   }
   assert(profiles.some(p => p.id === "spiked-tail-kenner"));
   assert(profiles.some(p => p.id === "hornhead-life-and-death"));
@@ -162,7 +168,7 @@ test("V185 UI and 399-source CSV are present, without claiming completed 1:1 art
   const bible = file("docs/customisation-yautja-v185-neca-morphologie.md");
   assert.equal(csv.trimEnd().split(/\r?\n/).length, api.HUNTER_OFFICIAL_VARIANTS_V181.length + 1);
   assert.match(csv.split("\n")[0], /"morphology_ref_v185"/);
-  assert.match(ui, /Lignées, morphotypes et figurines NECA/);
+  assert.match(ui, /Archétype ou personnage de référence/);
   assert.match(ui, /non certifiée 1:1/);
   assert.match(catalog, /Morphologies NECA V185 \(37\)/);
   assert.match(catalog, /hunterPartMatchesMorphologyV185/);

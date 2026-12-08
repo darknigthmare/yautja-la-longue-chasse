@@ -27,7 +27,11 @@ export function selectHunterBodyV178(appearance: HunterAppearance, bodyMorphId: 
   const next: HunterAppearance = { ...appearance, presetId: "custom", bodyMorphId: match.id };
   // Choosing an installed anatomy is no longer a named PHG selection.
   delete next.phgBodyReferenceIdV177;
-  next.morphologyProfileIdV185 = compatibleMorphologyReferenceV185(appearance.morphologyProfileIdV185, match.id);
+  // An explicit native-body choice must replace the modular anatomy that
+  // otherwise wins in both renderers. Loading an old save never calls this.
+  delete next.userVariant;
+  next.morphologyProfileIdV185 = appearance.userVariant ? undefined
+    : compatibleMorphologyReferenceV185(appearance.morphologyProfileIdV185, match.id);
   if (next.bodyBuildIdV180 && !hunterBuildAllowedV180(match.id, next.bodyBuildIdV180)) {
     delete next.bodyBuildIdV180;
   }

@@ -46,6 +46,7 @@ export const HUNTER_RIG_BIND_POINTS = {
 
 export type HunterRigPose =
   | "idle"
+  | "walk"
   | "run"
   | "jump"
   | "fall"
@@ -319,6 +320,25 @@ function solvePose(input: HunterRigInput): PoseChannels {
       channels.head -= breath * 0.012;
       channels.armFrontUpper += breath * 0.016;
       channels.armBackUpper -= breath * 0.014;
+      break;
+    }
+
+    case "walk": {
+      // Grounded stalking gait. A walk must not inherit the running bounce,
+      // wide arm swing and forced minimum running amplitude at village speeds.
+      const motion = clamp(Math.abs(input.speed ?? 60) / 120, .25, 1);
+      const stride = Math.sin(cycle) * .32 * motion;
+      channels.pelvis = Math.sin(cycle) * .025 * motion;
+      channels.torso = -.035 - channels.pelvis * .75;
+      channels.head = .025 - channels.torso * .25;
+      channels.legFrontUpper = stride;
+      channels.legBackUpper = -stride;
+      channels.legFrontLower = Math.max(0, -Math.sin(cycle)) * .38 * motion;
+      channels.legBackLower = Math.max(0, Math.sin(cycle)) * .38 * motion;
+      channels.armFrontUpper = -stride * .35;
+      channels.armBackUpper = stride * .35;
+      channels.armFrontLower = .035;
+      channels.armBackLower = -.025;
       break;
     }
 

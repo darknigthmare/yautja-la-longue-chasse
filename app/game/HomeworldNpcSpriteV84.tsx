@@ -4,13 +4,14 @@
 import { useState, type CSSProperties, type ReactNode } from 'react';
 import { homeworldNpcVariantV115 } from './systems/homeworldNpcCastingV115';
 import { homeworldNpcKeyV84, type HomeworldNpcVariantRoleV84 } from './systems/homeworldNpcVariantsV84';
+import { homeworldIdleBreathV1 } from './homeworldRigMotionV1';
 
 /** Stationary actors may use an individual preserved drawing. Existing native
  * walking actors retain their full motion source throughout the route and stops.
  * These individual source assets explicitly have no native walk cycle.
  * Culling remains with the owning scene, so only visible actors request images. */
 export default function HomeworldNpcSpriteV84({
-  npcId, role, regionId, facing = 1, height, moving = false, preserveNativeMotion = false, style, children,
+  npcId, role, regionId, facing = 1, height, moving = false, preserveNativeMotion = false, style, children, seconds = 0, reducedMotion = false,
 }: {
   npcId: string;
   role?: HomeworldNpcVariantRoleV84;
@@ -19,6 +20,8 @@ export default function HomeworldNpcSpriteV84({
   height?: number;
   moving?: boolean;
   preserveNativeMotion?: boolean;
+  seconds?: number;
+  reducedMotion?: boolean;
   style?: CSSProperties;
   children?: ReactNode;
 }) {
@@ -37,6 +40,7 @@ export default function HomeworldNpcSpriteV84({
     data-native-facing={variant.nativeFacing}
     data-display-facing={facing}
     data-native-animation-status={variant.motionStatus}
+    data-idle-motion-v246="single-drawing-breath"
     data-actor-moving={moving}
     src={variant.src} alt="" aria-hidden="true" draggable={false}
     width={variant.sourceWidth} height={variant.sourceHeight}
@@ -46,7 +50,7 @@ export default function HomeworldNpcSpriteV84({
       position: 'absolute', maxWidth: 'none', pointerEvents: 'none', userSelect: 'none',
       left: -variant.pivot.x * scale, top: -variant.pivot.y * scale,
       width: variant.sourceWidth * scale, height: variant.sourceHeight * scale,
-      transform: `scaleX(${facing * variant.nativeFacing})`,
+      transform: `scale(${facing * variant.nativeFacing}, ${homeworldIdleBreathV1(seconds, key, reducedMotion)})`,
       transformOrigin: `${variant.pivot.x * scale}px ${variant.pivot.y * scale}px`,
       ...style,
     }}

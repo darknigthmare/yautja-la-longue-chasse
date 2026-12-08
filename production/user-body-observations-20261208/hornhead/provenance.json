@@ -1,0 +1,116 @@
+{
+  "id": "observations-hornhead",
+  "created": "2026-12-08",
+  "method": "built-in image_gen",
+  "imagegenCall": "exec-f0758dd8-3ab5-4e54-bc10-583d314d5c4c",
+  "prompt": "prompt-01.txt",
+  "promptSha256": "f33f2e489e166333060a3708380e68e093093ddec397c747f6e72ee610c64e01",
+  "sourceKitSha256": "cd1a8971fc4c5193813e858657bf801830c1c004c070c9b502ad3608c9a7619b",
+  "sourceUrls": [
+    "https://avp.fandom.com/wiki/Hornhead",
+    "https://store.necaonline.com/blogs/news/shipping-this-week-predator-series-18-aliens-ultimate-warriors-chucky-body-knocker-and-ultimate-chucky-restock-1",
+    "https://www.toyark.com/wp-content/uploads/2017/06/NECA-Series-18-Predator-Figures-015.jpg",
+    "https://i5.walmartimages.com/asr/36c4dc31-9eff-4836-86c8-75ce80c9c012_3.2fb33ab2a23a15308294e8dd6d4b5cb2.jpeg"
+  ],
+  "sourceFiles": [
+    {
+      "path": "production/user-body-observations-20261208/hornhead/source/existing-biomask-front.png",
+      "sha256": "742afa76354e755d2027442ca7a58e94f3d83e5559e3b4a522c8cf7f95b58a0d",
+      "bytes": 2308725,
+      "size": [
+        734,
+        786
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "production/user-body-observations-20261208/hornhead/source/existing-pit-masked.png",
+      "sha256": "02c6c272c04536b6ccbe9a74180e992b4ce5596ecca0ab09e616358ccf2a5338",
+      "bytes": 2207285,
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "production/user-body-observations-20261208/hornhead/source/existing-pit-unmasked.png",
+      "sha256": "393af404d8847f8c7a2a7580d73a5e4b58fd149082cbaa35595d0c49c4bb7f9d",
+      "bytes": 2208490,
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "production/user-body-observations-20261208/hornhead/source/hornhead-back-sheath-neca.png",
+      "sha256": "ca1d040e2770904aea52802bcd9d4f48e8b3e81adad7b2521d8cad7c33a674a8",
+      "bytes": 1290916,
+      "size": [
+        887,
+        1774
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "production/user-body-observations-20261208/hornhead/source/hornhead-champion-sword-neca.png",
+      "sha256": "2f17ceab06ac84b0b337efb8975e38e03aad39c9bf78fe49865fc049fc0e304b",
+      "bytes": 597139,
+      "size": [
+        802,
+        1960
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "production/user-body-observations-20261208/hornhead/source/hornhead-neca-promotional.jpg",
+      "sha256": "3f6edd42ab8935fc9307fe68b1b462948f4a366acace16c09fa6ad4b8d7aa167",
+      "bytes": 347505,
+      "size": [
+        867,
+        1300
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "production/user-body-observations-20261208/hornhead/source/hornhead-neca-reference.webp",
+      "sha256": "2b839140178e4bf863ca7c056871be2d5f581e54ee6f9c6c49c51313bb58e515",
+      "bytes": 547840,
+      "size": [
+        2400,
+        3600
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "production/user-body-observations-20261208/hornhead/source/hornhead-product-unmasked.jpeg",
+      "sha256": "3c9e2026a2f95a626d6bfd211856c57775ca416fcfcd09fc12e7b608c2f285b0",
+      "bytes": 607180,
+      "size": [
+        2400,
+        3600
+      ],
+      "mode": "RGB"
+    }
+  ],
+  "referenceRoles": {
+    "hornhead-neca-promotional.jpg": "NECA promotional figure photograph; equipped shape and removable mask",
+    "hornhead-product-unmasked.jpeg": "Product figure photograph hosted on Walmart image CDN; exposed face and body",
+    "existing-pit-unmasked.png": "Existing game illustration, source-labelled Hornhead; secondary game painting style",
+    "existing-pit-masked.png": "Existing game illustration inspected for comparison only",
+    "existing-biomask-front.png": "Existing game mask inspected for comparison only, not silently substituted"
+  },
+  "accessLimitations": [
+    "Fandom page inaccessible to the browsing tool; not treated as visually inspected.",
+    "Toyark 2019 gallery and ToyHypeUSA original image pages returned HTTP 403 to local fetch.",
+    "Pinned external game-asset/custom-engine guide URLs were inaccessible; local project contracts were used."
+  ],
+  "artStatus": "generated-unvalidated",
+  "canonicalFidelity": "not-certified-1-to-1",
+  "hiddenSurfacesInferred": [
+    "peau sous les pièces d’armure et sous le filet",
+    "arrière du crâne, racines des dreads, dos et attaches non visibles",
+    "surfaces articulaires et orientation neutre des membres"
+  ]
+}

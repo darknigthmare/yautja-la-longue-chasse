@@ -13,6 +13,7 @@ import {
   setWristbladeCountV188, unlockHintV199, validateAssembliesV188,
   type BeltMountV188, type BeltItemKindV188, type HunterAssembliesV188, type MaskSocketV188, type PlayerProgressV188, type HexColorV188,
 } from "./hunterAssembliesV188";
+import { setBackpackItemV249, setBeltItemV249 } from "./hunterAssemblyEditingV249";
 import styles from "./HunterLookBasics.module.css";
 
 interface Props {
@@ -37,6 +38,11 @@ const KIND_LABEL: Record<BeltItemKindV188, string> = {
   medicomp: "Medicomp", "smart-disc": "Smart disc", combistick: "Combistick replié", "net-launcher": "Lance-filet",
   pouch: "Poche", "trophy-small": "Petit trophée", "trophy-skull": "Crâne-trophée", knife: "Couteau", cell: "Cellule d'énergie",
   injector: "Injecteur", trap: "Piège", mine: "Mine",
+};
+const PACK_KIND_LABEL: Readonly<Record<string, string>> = { ...KIND_LABEL, tool: "Outil", "cable-reel": "Bobine de câble" };
+const PACK_LABEL: Readonly<Record<string, string>> = {
+  none: "Aucun", "field-pack": "Paquetage de chasse", "survival-pack": "Paquetage d’expédition",
+  "trophy-frame": "Râtelier à trophées", "caster-rack": "Support du plasmacaster",
 };
 
 const STUDY_LABELS: Readonly<Record<string, string>> = {
@@ -77,19 +83,18 @@ export default function HunterAssembliesForgeV188({ assemblies, onChange, disabl
   const packModel = BACKPACK_MODELS_V188.find(m => m.id === pack?.modelId);
   const attachments = a.maskAttachments ?? [];
   const setAttachment = (socket: MaskSocketV188, id: string) => {
+    const current = attachments.find(m => m.socket === socket);
+    if (current?.attachmentId === id || (id && !current && attachments.length >= MASK_ATTACHMENT_MAX_V188)) return;
     const others = attachments.filter(m => m.socket !== socket);
-    set({ maskAttachments: id ? [...others, { attachmentId: id, socket }].slice(0, MASK_ATTACHMENT_MAX_V188) : others });
+    set({ maskAttachments: id ? [...others, { ...current, attachmentId: id, socket }] : others });
   };
   const beltItems = a.belt?.items ?? [];
-  const setBelt = (mount: BeltMountV188, kind: string) => {
-    const others = beltItems.filter(i => i.mount !== mount);
-    const items = kind ? [...others, { mount, kind: kind as BeltItemKindV188, itemId: `${kind}-${mount}` }] : others;
-    set({ belt: items.length || a.belt?.colors ? { beltId: a.belt?.beltId ?? "standard", items, colors: a.belt?.colors } : undefined });
-  };
   const dreads = a.dreadColors;
 
   const SECTIONS = [["laser", "Tri-laser"], ["caster", "Canon"], ["blades", "Lames"], ["pack", "Sac"], ["mask", "Masque"], ["belt", "Ceinture"], ["dreads", "Dreads"]] as const;
   return <>
+    <p>Les réglages sont conservés dans la tenue. Les études fixes ci-dessous permettent d’examiner les pièces ;
+      les formes qui n’ont pas encore de calques articulés restent à réaliser.</p>
     <div className={styles.segments} role="group" aria-label="Pièce à régler">
       {SECTIONS.map(([id, label]) => <button key={id} type="button" className={styles.segment}
         aria-pressed={section === id} onClick={() => setSection(id)}>{label}</button>)}
@@ -102,6 +107,13 @@ export default function HunterAssembliesForgeV188({ assemblies, onChange, disabl
         value={laser.dotColors?.[i] ?? laser.color}
         onChange={e => { const d = [...(laser.dotColors ?? [null, null, null])] as [HexColorV188 | null, HexColorV188 | null, HexColorV188 | null];
           d[i] = e.target.value as HexColorV188; set({ triLaser: { ...laser, dotColors: d } }); }} /></label>)}</div>
+      <label className={styles.control}>Intensité lumineuse
+        <input type="range" min={0.2} max={1} step={0.05} value={laser.intensity ?? 1} data-assembly-laser-intensity
+          onChange={event => set({ triLaser: { ...laser, intensity: Number(event.target.value) } })} />
+      </label>
+      <button type="button" className={styles.restore} onClick={() => set({ triLaser: { ...laser, dotColors: undefined } })}>
+        Reprendre la couleur commune sur les trois points
+      </button>
     </fieldset>}
 
     {section === "caster" && <fieldset className={styles.group} disabled={disabled}>
@@ -130,18 +142,55 @@ export default function HunterAssembliesForgeV188({ assemblies, onChange, disabl
         <select value={blades(side)?.bladeIds.length ?? 0} onChange={e => setBlades(side, Number(e.target.value))}>
           <option value={0}>Par défaut</option>{range(4).map(n => <option key={n} value={n}>{n} lame{n > 1 ? "s" : ""}</option>)}
         </select></label>)}
+      {a.wristblades?.map(mount => <details key={mount.side}>
+        <summary>Finitions et déploiement — {mount.side === "left" ? "gauche" : "droit"}</summary>
+        {([["housing", "Boîtier"], ["blade", "Lames"], ["edge", "Tranchant"]] as const).map(([zone, label]) =>
+          <label key={zone} className={styles.control}>{label}<input type="color" value={mount.colors?.[zone] ?? "#7a7f73"}
+            onChange={event => set({ wristblades: a.wristblades!.map(item => item.side === mount.side
+              ? { ...item, colors: { ...item.colors, [zone]: event.target.value as HexColorV188 } } : item) })} /></label>)}
+        {mount.bladeIds.map((id, index) => <label key={id} className={styles.control}>Délai de la lame {index + 1} (ms)
+          <input type="number" min={0} max={1000} step={10} value={mount.bladeStaggerMs?.[index] ?? 0}
+            onChange={event => {
+              const delay = Number(event.target.value);
+              if (!Number.isFinite(delay) || delay < 0 || delay > 1000) return;
+              set({ wristblades: a.wristblades!.map(item => item.side === mount.side ? {
+                ...item, bladeStaggerMs: item.bladeIds.map((_, slot) => slot === index ? delay : item.bladeStaggerMs?.[slot] ?? 0),
+              } : item) });
+            }} />
+        </label>)}
+      </details>)}
       {!!a.wristblades?.length && <AssemblyStudies parts={["wristblade-housing", "wristblade-blade"]} />}
     </fieldset>}
 
     {section === "pack" && <fieldset className={styles.group} disabled={disabled}>
       <legend>Backpack</legend>
-      <label className={styles.control}>Modèle <select value={pack?.modelId ?? "none"}
+      <label className={styles.control}>Modèle <select data-assembly-backpack-model value={pack?.modelId ?? "none"}
         onChange={e => onChange(setBackpackModelV188(assemblies, e.target.value))}>
-        {BACKPACK_MODELS_V188.map(m => <option key={m.id} value={m.id}>{m.id}</option>)}</select></label>
+        {BACKPACK_MODELS_V188.map(m => <option key={m.id} value={m.id}>{PACK_LABEL[m.id] ?? m.id}</option>)}</select></label>
       <p>La finition et le contenu compatible sont conservés. Les compartiments absents, les objets incompatibles
         et le surplus ne sont pas repris dans l’aperçu du nouveau sac.</p>
       {pack && packModel?.openable && <label className={styles.toggle}><input type="checkbox" checked={pack.state === "open"}
         onChange={e => set({ backpack: { ...pack, state: e.target.checked ? "open" : "closed" } })} /> Ouvert (matériel visible)</label>}
+      {pack && <>
+        <div className={styles.swatchRow}>{([["shell", "Coque"], ["lid", "Couvercle"], ["straps", "Sangles"], ["interior", "Intérieur"]] as const)
+          .map(([zone, label]) => <label key={zone} className={styles.swatch}>{label}<input type="color" value={pack.colors?.[zone] ?? "#7a7f73"}
+            onChange={event => set({ backpack: { ...pack, colors: { ...pack.colors, [zone]: event.target.value as HexColorV188 } } })} /></label>)}</div>
+        {!!packModel?.compartments.length && <p>Contenu visuel du paquetage ; les objets de l’inventaire et les charges de combat restent gérés par l’armurerie.</p>}
+        {packModel?.compartments.map(compartment => {
+          const contents = pack.contents[compartment.id] ?? [];
+          return <fieldset key={compartment.id} className={styles.group}>
+            <legend>{compartment.id === "main" ? "Compartiment principal" : compartment.id === "side" ? "Poche latérale" : "Alimentation"} · {contents.length}/{compartment.capacity}</legend>
+            {Array.from({ length: Math.min(contents.length + 1, compartment.capacity) }, (_, index) =>
+              <label key={index} className={styles.control}>{index < contents.length ? `Objet ${index + 1}` : "Ajouter un objet"}
+                <select data-assembly-backpack-compartment={compartment.id} value={contents[index]?.kind ?? ""}
+                  onChange={event => onChange(setBackpackItemV249(assemblies, compartment.id, index, event.target.value))}>
+                  <option value="">{index < contents.length ? "Retirer" : "Choisir"}</option>
+                  {compartment.accepts.map(kind => <option key={kind} value={kind}>{PACK_KIND_LABEL[kind] ?? kind}</option>)}
+                </select>
+              </label>)}
+          </fieldset>;
+        })}
+      </>}
     </fieldset>}
 
     {section === "mask" && <fieldset className={styles.group} disabled={disabled}>
@@ -151,19 +200,40 @@ export default function HunterAssembliesForgeV188({ assemblies, onChange, disabl
         <option value="">Aucune</option>
         {MASK_ATTACHMENTS_V188.filter(d => d.sockets.includes(s.id) && !d.blocksLaser).map(d => {
           const locked = progress ? !isUnlockedV188(d.unlock, progress) : false;
-          return <option key={d.id} value={d.id} disabled={locked} title={locked ? unlockHintV199(d.unlock) : undefined}>{d.id}{locked ? " (verrouillé)" : ""}</option>;
+          const full = !attachments.some(item => item.socket === s.id) && attachments.length >= MASK_ATTACHMENT_MAX_V188;
+          return <option key={d.id} value={d.id} disabled={locked || full} title={locked ? unlockHintV199(d.unlock) : undefined}>{d.id}{locked ? " (verrouillé)" : full ? " (quatre accroches déjà posées)" : ""}</option>;
         })}
       </select></label>)}
+      {attachments.map(attachment => <label key={attachment.socket} className={styles.control}>
+        Couleur — {SOCKETS.find(socket => socket.id === attachment.socket)?.label}
+        <input type="color" value={attachment.color ?? "#b0a080"}
+          onChange={event => set({ maskAttachments: attachments.map(item => item.socket === attachment.socket
+            ? { ...item, color: event.target.value as HexColorV188 } : item) })} />
+      </label>)}
       <AssemblyStudies parts={attachments.map(item => `mask-${item.attachmentId}`)} />
     </fieldset>}
 
     {section === "belt" && <fieldset className={styles.group} disabled={disabled}>
       <legend>Ceinture et équipement porté</legend>
-      {MOUNTS.map(m => <label className={styles.control} key={m.id}>{m.label} <select value={beltItems.find(i => i.mount === m.id)?.kind ?? ""}
-        onChange={e => setBelt(m.id, e.target.value)}>
-        <option value="">Rien</option>
-        {BELT_ITEM_KINDS_V188.filter(k => BELT_COMPAT_V188[k].includes(m.id)).map(k => <option key={k} value={k}>{KIND_LABEL[k]}</option>)}
-      </select></label>)}
+      {MOUNTS.map(m => {
+        const mounted = beltItems.filter(item => item.mount === m.id);
+        return <fieldset className={styles.group} key={m.id}><legend>{m.label} · {mounted.length}/2</legend>
+          {Array.from({ length: Math.min(mounted.length + 1, 2) }, (_, index) => <label className={styles.control} key={index}>
+            {index === 0 ? "Premier objet" : "Second objet"}<select data-assembly-belt-mount={m.id} data-assembly-belt-index={index}
+              value={mounted[index]?.kind ?? ""} onChange={event => onChange(setBeltItemV249(assemblies, m.id, index, event.target.value))}>
+              <option value="">Rien</option>
+              {BELT_ITEM_KINDS_V188.filter(k => BELT_COMPAT_V188[k].includes(m.id)).map(k => <option key={k} value={k}>{KIND_LABEL[k]}</option>)}
+            </select>
+            {mounted[index] && <input type="color" aria-label={`Couleur ${m.label}, objet ${index + 1}`} value={mounted[index].color ?? "#7a7f73"}
+              onChange={event => set({ belt: { ...a.belt!, items: beltItems.map(item => item.itemId === mounted[index].itemId
+                ? { ...item, color: event.target.value as HexColorV188 } : item) } })} />}
+          </label>)}
+        </fieldset>;
+      })}
+      <div className={styles.swatchRow}>{([["strap", "Sangle"], ["buckle", "Boucle"], ["loincloth-front", "Pagne avant"], ["loincloth-back", "Pagne arrière"]] as const)
+        .map(([zone, label]) => <label className={styles.swatch} key={zone}>{label}<input type="color" value={a.belt?.colors?.[zone] ?? "#7a7f73"}
+          onChange={event => set({ belt: { beltId: a.belt?.beltId ?? "standard", items: beltItems,
+            colors: { ...a.belt?.colors, [zone]: event.target.value as HexColorV188 } } })} /></label>)}</div>
       <AssemblyStudies parts={beltItems.map(item => `belt-${item.kind}`)} />
     </fieldset>}
 
@@ -173,6 +243,13 @@ export default function HunterAssembliesForgeV188({ assemblies, onChange, disabl
         onChange={e => set({ dreadColors: { ornament: dreads?.ornament ?? "#b08d3c", ...dreads, hair: e.target.value as HexColorV188 } })} /></label>
       <label className={styles.swatch}>Ornements <input type="color" value={dreads?.ornament ?? "#b08d3c"}
         onChange={e => set({ dreadColors: { hair: dreads?.hair ?? "#2b2118", ...dreads, ornament: e.target.value as HexColorV188 } })} /></label></div>
+      <label className={styles.control}>Pointes des mèches<input type="color" value={dreads?.tips ?? dreads?.hair ?? "#2b2118"}
+        onChange={event => set({ dreadColors: { hair: dreads?.hair ?? "#2b2118", ornament: dreads?.ornament ?? "#b08d3c",
+          ...dreads, tips: event.target.value as HexColorV188 } })} /></label>
+      <button type="button" className={styles.restore} onClick={() => {
+        if (!dreads) return;
+        const next = { ...dreads }; delete next.tips; set({ dreadColors: next });
+      }}>Reprendre la teinte des mèches sur les pointes</button>
     </fieldset>}
 
     {issues.length > 0 && <p className={styles.issues} role="status">À corriger : {issues.map(i => i.code).join(", ")}</p>}

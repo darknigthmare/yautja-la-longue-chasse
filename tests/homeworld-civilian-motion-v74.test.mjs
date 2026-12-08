@@ -41,10 +41,37 @@ test('the paused city clock selects every frame and each independently drawn dir
     const frozenA=renderToStaticMarkup(api.Civilian({role,moving:true,seconds:3.15,facing})),frozenB=renderToStaticMarkup(api.Civilian({role,moving:true,seconds:3.15,facing}));assert.equal(frozenA,frozenB);
   }
 });
-test('named and stationary NPCs preserve the original portrait by default, including their exact source and native scale',()=>{
-  for(const role of api.HOMEWORLD_CIVILIAN_ROLES_V72){const art=api.homeworldCivilianArtV72(role),html=renderToStaticMarkup(api.Civilian({role}));
-    assert(html.includes(art.src));assert(html.includes('data-native-clip="idle"'));assert(html.includes('data-homeworld-civilian-v72="'+role+'"'));
-    const stationary=renderToStaticMarkup(api.Civilian({role,moving:false,seconds:99999,facing:-1}));assert(stationary.includes(art.src));assert(stationary.includes('scaleX(-1)'));}
+test('stationary NPCs retain their original source and ground pivot with bounded idle breath and reduced-motion stability',()=>{
+  const stylesOf=html=>Object.fromEntries(html.match(/style="([^"]*)"/)[1].split(';').filter(Boolean).map(declaration=>{
+    const split=declaration.indexOf(':');return[declaration.slice(0,split),declaration.slice(split+1)];
+  }));
+  const scaleAxes=transform=>{
+    const mirror=transform.match(/^scaleX\((-?[\d.]+)\)$/);
+    if(mirror)return[Number(mirror[1]),1];
+    const scale=transform.match(/^scale\((-?[\d.]+),\s*(-?[\d.]+)\)$/);
+    assert(scale,'a stationary portrait uses only facing and restrained whole-figure breathing');
+    return[Number(scale[1]),Number(scale[2])];
+  };
+  for(const role of api.HOMEWORLD_CIVILIAN_ROLES_V72){
+    const art=api.homeworldCivilianArtV72(role),scale=art.heightWorld/art.alphaBounds.height;
+    const original=renderToStaticMarkup(api.Civilian({role}));
+    assert(original.includes(art.src));assert(original.includes('data-native-clip="idle"'));assert(original.includes('data-homeworld-civilian-v72="'+role+'"'));
+    for(const seconds of[0,.6,1.2,2.4,99999]){
+      const stationary=renderToStaticMarkup(api.Civilian({role,moving:false,seconds,facing:-1}));
+      assert(stationary.includes('data-native-source="'+art.src+'"'));
+      const style=stylesOf(stationary),[sx,sy]=scaleAxes(style.transform);
+      assert.equal(sx,-1);assert(sy>=.997&&sy<=1.003,'idle breathing remains within three tenths of one percent');
+      assert.equal(parseFloat(style.width),art.sourceRect.width*scale);
+      assert.equal(parseFloat(style.height),art.sourceRect.height*scale);
+      const[px,py]=style['transform-origin'].split(' ').map(value=>parseFloat(value));
+      assert.equal(px,art.pivot.x*scale);assert.equal(py,art.pivot.y*scale);
+      assert(Math.abs(parseFloat(style.left)+px+sx*(art.pivot.x*scale-px))<1e-10,'the source foot pivot keeps its horizontal ground position');
+      assert(Math.abs(parseFloat(style.top)+py+sy*(art.pivot.y*scale-py))<1e-10,'breathing never lifts the source foot pivot');
+    }
+    const reduced=seconds=>renderToStaticMarkup(api.Civilian({role,moving:false,seconds,facing:-1,reducedMotion:true}));
+    assert.deepEqual(scaleAxes(stylesOf(reduced(99999)).transform),[-1,1]);
+    assert.equal(reduced(0),reduced(99999),'reduced motion is independent of the scene clock');
+  }
 });
 test('the same 98 residents retain routes, professions and pause behavior while clip offsets and speed come from existing route metadata',async()=>{
   assert.equal(api.HOMEWORLD_RESIDENTS_V69.length,98);

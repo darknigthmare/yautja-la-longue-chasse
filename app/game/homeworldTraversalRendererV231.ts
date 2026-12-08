@@ -1,4 +1,7 @@
 /** Canvas presentation only. Geography/collisions remain owned by the versioned simulation. */
+import { hunterWorldMorphologyV1 } from './hunterWorldMorphologyV1';
+import { drawTraversalAvatarV246, drawTraversalFootHunterV246, type TraversalPlayerVisualV246 } from './homeworldTraversalAvatarV246';
+import { traversalTransportArtV246, traversalTransportGeometryV246, traversalMountedPoseV246 } from './homeworldTraversalRiderV246';
 import {
   capitalPlacesForV231, enemyDefV227, hazardActiveV225,
   herdPositionV225, lifeAnchorV227, obstaclesInCellV225, openConvoysForV231,
@@ -13,6 +16,8 @@ import {
 } from './systems/homeworldTerrainV231';
 import { LIFE_POIS_V227, LIFE_TRAVELLERS_V227 } from './systems/openWorldLifeV227';
 import { homeworldYouthFrameV74, type HomeworldYouthDirectionV74 } from './systems/homeworldYouthMotionV74';
+import { companionPoseV246 } from './systems/homeworldCompanionMotionV246';
+import { traversalHoundFrameV246, traversalHoundSourcesV246 } from './homeworldCompanionArtV246';
 import type { HomeworldRegionIdV68 } from './systems/homeworldRegionsV68';
 import {
   explorationInteractionV232, explorationSiteV232, explorationSitesV232,
@@ -54,6 +59,8 @@ export interface TraversalExplorationViewV240 {
   feedback?: ExplorationFeedbackV240 | null;
 }
 export interface TraversalViewV231 {
+  /** Presentation comes from the current save, independent of the deterministic travel ledger. */
+  playerVisualV246?: TraversalPlayerVisualV246;
   waypoint?: TraversalWaypointV231 | null; zoom?: number; reducedMotion?: boolean;
   knownDiscoveries?: readonly string[];
   route?: readonly Vec[];
@@ -656,21 +663,53 @@ function drawHunter(g: CanvasRenderingContext2D, p: Vec, heading: number, distan
 }
 
 /** The same held native pose serves a ridden and a parked transport. Parking never invents another model or an animation. */
-function drawTransportPoseV238(g: CanvasRenderingContext2D, p: Vec, mode: 'vehicle' | 'mount', modelId: string, heading: number, zoom: number) {
-  const transportId = mode === 'vehicle' && modelId === 'sand_skimmer' ? 'sand-skimmer-traversal'
-    : mode === 'mount' && modelId === 'kha_rha' ? 'kha-rha-traversal' : null;
-  const transport = transportId ? sprite(TERRAIN_SPRITES + transportId + '.webp') : null;
-  if (transport) {
-    const height = mode === 'vehicle' ? 168 : 148, width = height * transport.naturalWidth / transport.naturalHeight;
-    drawGroundShadow(g, p, 36 * zoom); g.save(); g.translate(p.x, p.y); g.scale(zoom, zoom * .8); g.rotate(heading + Math.PI / 2);
-    g.drawImage(transport, -width / 2, -height / 2, width, height); g.restore();
-    return 'native';
+function drawTransportPoseV238(g: CanvasRenderingContext2D, p: Vec, mode: 'vehicle' | 'mount', modelId: string, heading: number, zoom: number,
+  rider?: { visual: TraversalPlayerVisualV246; speed: number; distance: number; reducedMotion?: boolean;
+    report?: (selected: number, ready: number, error: number, calibration: string) => void }) {
+  const art = traversalTransportArtV246(modelId, mode);
+  const transport = art ? sprite(art.src) : null;
+  if (transport && art) {
+    const geometry = traversalTransportGeometryV246(art, transport.naturalWidth, transport.naturalHeight, heading, zoom, p);
+    const morphology = rider ? hunterWorldMorphologyV1(rider.visual.appearance) : null;
+    const pose = rider ? traversalMountedPoseV246(rider.visual.appearance, art, geometry, rider.speed, rider.distance,
+      rider.reducedMotion, morphology!.heightScale, morphology!.widthScale) : null;
+    drawGroundShadow(g, p, 36 * zoom);
+    let selected = 0, ready = 0;
+    const drawRider = (pass: 'far' | 'near' | 'grip') => {
+      if (!rider || !pose) return;
+      const result = drawTraversalAvatarV246(g, rider.visual, pose.frame, true, pass);
+      selected += result.selected; ready += result.ready;
+    };
+    drawRider('far');
+    g.save(); g.translate(p.x, p.y);
+    if (art.mode === 'overhead') { g.scale(zoom, zoom * .8); g.rotate(geometry.rotation);
+      g.drawImage(transport, -geometry.width / 2, -geometry.height / 2, geometry.width, geometry.height); }
+    else { g.scale(zoom * geometry.flip, zoom);
+      g.drawImage(transport, -geometry.width / 2, -geometry.height * (1 - (art.footY ?? 0)), geometry.width, geometry.height); }
+    g.restore();
+    drawRider('near');
+    if (pose && art.mode === 'overhead') {
+      // The sprite is projected on the ground; these short links connect its
+      // authored supports to the rider's elevated grip and fitted stirrups.
+      g.save(); g.strokeStyle = mode === 'mount' ? '#725542' : '#a9aaa0'; g.lineWidth = Math.max(.8, 1.25 * zoom);
+      for (const [sockets, contacts] of [[art.hands, ['handFront', 'handBack']], [art.feet, ['footFront', 'footBack']]] as const) {
+        sockets?.forEach((socket, index) => {
+          const anchor = geometry.point(socket), contact = pose.contacts[contacts[index]];
+          g.beginPath(); g.moveTo(anchor.x, anchor.y); g.lineTo(contact.x, contact.y); g.stroke();
+        });
+      }
+      g.restore();
+    }
+    drawRider('grip');
+    if (pose) rider?.report?.(selected, ready, Math.max(...Object.values(pose.contactError)), art.calibration);
+    return art.mode === 'overhead' ? 'native' : 'catalogue';
   }
   // Catalogue identities without native art keep their existing sensor indicator.
   g.save(); g.translate(p.x, p.y); g.rotate(heading); g.fillStyle = '#c5c6a9'; g.strokeStyle = '#ece1be'; g.lineWidth = 2 * zoom;
   g.beginPath(); g.moveTo(37 * zoom, 0); g.lineTo(-22 * zoom, 18 * zoom); g.lineTo(-15 * zoom, 0); g.lineTo(-22 * zoom, -18 * zoom); g.closePath(); g.fill(); g.stroke(); g.restore();
   return 'indicator';
 }
+export { drawTransportPoseV238 as drawTraversalTransportV246 };
 
 /** A parked asset is a live overlay, independent of the cached geography and the selected destination. */
 function drawParkedTransportMarkerV238(g: CanvasRenderingContext2D, point: Vec, mount: boolean, compact: boolean) {
@@ -952,6 +991,22 @@ function paintMap(g: CanvasRenderingContext2D, b: Bounds, s: OpenWorldStateV225,
 
 export function drawTraversalWorldV231(canvas: HTMLCanvasElement | null, s: OpenWorldStateV225, options: TraversalViewV231 = {}) {
   const g = canvas?.getContext('2d'); if (!canvas || !g) return;
+  const visual = options.playerVisualV246;
+  canvas.dataset.modularPlayerV246 = visual ? visual.appearance.userVariant?.variantId ?? visual.appearance.bodyMorphId : 'legacy';
+  canvas.dataset.mountedRiderV246 = String(!!visual && s.mode !== 'foot');
+  const report = (selected: number, ready: number, error = 0, calibration = 'ground') => {
+    canvas.dataset.playerLayersV246 = String(selected); canvas.dataset.playerLayersReadyV246 = String(ready);
+    canvas.dataset.riderContactErrorV246 = error.toFixed(4); canvas.dataset.riderCalibrationV246 = calibration;
+  };
+  report(0, 0, 0, 'loading');
+  const drawPlayer = (context: CanvasRenderingContext2D, p: Vec, zoom: number) => {
+    if (s.mode !== 'foot') return drawTransportPoseV238(context, p, s.mode, s.modelId, s.heading, zoom,
+      visual ? { visual, speed: s.speed, distance: s.distance, reducedMotion: options.reducedMotion, report } : undefined);
+    if (!visual) return drawHunter(context, p, s.heading, s.distance, s.speed, s.tick, zoom);
+    drawGroundShadow(context, p, 16 * zoom);
+    const result = drawTraversalFootHunterV246(context, visual, { ...p, heading: s.heading, speed: s.speed,
+      distance: s.distance, tick: s.tick, zoom, reducedMotion: options.reducedMotion }); report(result.selected, result.ready);
+  };
   const zone = activeInstanceZoneV241(s);
   if (zone) {
     if (zone.kind === 'elite-wilds') {
@@ -961,8 +1016,7 @@ export function drawTraversalWorldV231(canvas: HTMLCanvasElement | null, s: Open
       let parkedArt = 'none';
       let huntStats: HuntRenderStatsV242 | null = null;
       drawEliteWorldV242(canvas, s, elite, options.instancesV241, options,
-        (context, p, zoom) => s.mode === 'foot' ? drawHunter(context, p, s.heading, s.distance, s.speed, s.tick, zoom)
-          : drawTransportPoseV238(context, p, s.mode, s.modelId, s.heading, zoom),
+        drawPlayer,
         (context, project, zoom, queue) => {
           if (parked && inBounds(parked, projection.bounds, 280)) queue.push({ depth: parked.y, draw: () => {
             const p = project(parked), approach = project(parked.approach), nearby = Math.hypot(s.x - parked.approach.x, s.y - parked.approach.y) < 280;
@@ -1008,7 +1062,7 @@ export function drawTraversalWorldV231(canvas: HTMLCanvasElement | null, s: Open
     }
     delete canvas.dataset.eliteZoneV242;
     drawInstanceWorldV241(canvas, s, zone, options.instancesV241, options,
-      (context, p, zoom) => drawHunter(context, p, s.heading, s.distance, s.speed, s.tick, zoom));
+      drawPlayer);
     return;
   }
   delete canvas.dataset.eliteZoneV242; delete canvas.dataset.eliteVisibleDetailsV242;
@@ -1261,10 +1315,31 @@ export function drawTraversalWorldV231(canvas: HTMLCanvasElement | null, s: Open
     });
   }
   for (const patrol of Object.values(s.patrols)) for (let i = 0; i < 3; i++) { const p = { x: patrol.x + i * 36, y: patrol.y }; enqueue(p, () => drawHunter(g, project(p, z(p)), 0, s.tick, 60, s.tick, zoom)); }
-  for (const companion of s.companions) enqueue(companion, () => {
+  for (const [index, companion] of s.companions.entries()) enqueue(companion, () => {
     const p = project(companion, z(companion));
-    if (companion.kind === 'hound') { drawGroundShadow(g, p, 20 * zoom); drawNative(g, '/game/hounds/v147/field-hound.webp', p, 65 * zoom, .88); }
-    else drawHunter(g, p, s.heading, s.distance, s.speed, s.tick, zoom);
+    const pose = companionPoseV246(companion);
+    if (companion.kind === 'hound') {
+      drawGroundShadow(g, p, 20 * zoom);
+      // Prime the complete native cycle before its first transition. Poses are
+      // selected from the hound's actual travel, not the player's stride clock.
+      for (const src of traversalHoundSourcesV246(companion)) sprite(src);
+      let frame = traversalHoundFrameV246(companion, pose, { reducedMotion: options.reducedMotion,
+        biting: s.tick < (companion.motionV246?.biteUntil ?? 0) });
+      let image = frame ? sprite(frame.src) : null;
+      if (frame && !image) {
+        frame = traversalHoundFrameV246(companion, pose, { reducedMotion: true });
+        image = frame ? sprite(frame.src) : null;
+      }
+      if (frame && image) {
+        const scale = 65 * zoom / frame.referenceBodyHeight;
+        const facing = Math.cos(pose.heading) < -.05 ? -1 : 1;
+        g.save(); g.translate(p.x, p.y);
+        g.scale(facing * (frame.nativeFacing === 'left' ? -1 : 1), 1);
+        g.drawImage(image, -frame.groundPivot.x * scale, -frame.groundPivot.y * scale,
+          frame.width * scale, frame.height * scale); g.restore();
+      } else if (!frame) drawNative(g, '/game/hounds/v147/field-hound.webp', p, 65 * zoom, .88);
+    } else drawHunter(g, p, pose.heading, pose.distance, options.reducedMotion ? 0 : pose.speed,
+      options.reducedMotion ? 0 : s.tick + (index + 1) * 29, zoom);
   });
   if (parked) enqueue(parked, () => {
     const p = project(parked, z(parked)), approach = mobilityAction?.point ?? parked.approach;
@@ -1289,8 +1364,7 @@ export function drawTraversalWorldV231(canvas: HTMLCanvasElement | null, s: Open
   enqueue(s, () => {
     const p = project(s, altitude);
     g.strokeStyle = '#f0deb477'; g.lineWidth = 2 * zoom; g.beginPath(); g.ellipse(p.x, p.y, 25 * zoom, 12 * zoom, 0, 0, Math.PI * 2); g.stroke();
-    if (s.mode === 'foot') drawHunter(g, p, s.heading, s.distance, s.speed, s.tick, zoom);
-    else drawTransportPoseV238(g, p, s.mode, s.modelId, s.heading, zoom);
+    drawPlayer(g, p, zoom);
   });
   actors.sort((a, b) => a.depth - b.depth); for (const actor of actors) actor.draw();
   let feedbackWorldVisible = false;

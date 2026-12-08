@@ -88,7 +88,7 @@ export interface OpenWorldExitV225 { visited: HomeworldRegionIdV68[]; delivered:
  * V225 · Traversée du monde natal : conduite ou monte libre de la capitale aux dix régions, sentiers de
  * frontière, convois réels, chien et recrues qui suivent. Les portes ouvrent la région par onEnterRegion.
  */
-export default function HomeworldOpenWorldV225({ net = false, mountBond = 0, modelId, isMount = false, levels, energy, condition, companions, convoy, expeditions, suspended = false, onEnterRegion, onExit, initialState, knownDiscoveries = EMPTY_DISCOVERIES, immersive = false, runId, resume: restored, onCheckpoint, huntsSetupV242, huntContentSetupV243, questSetupV244, questSetupV245 }: {
+export default function HomeworldOpenWorldV225({ net = false, mountBond = 0, modelId, isMount = false, levels, energy, condition, companions, convoy, expeditions, suspended = false, onEnterRegion, onExit, initialState, knownDiscoveries = EMPTY_DISCOVERIES, immersive = false, runId, resume: restored, onCheckpoint, huntsSetupV242, huntContentSetupV243, questSetupV244, questSetupV245, playerVisualV246 }: {
   net?: boolean; mountBond?: number; modelId: string; isMount?: boolean; levels?: MobilityLevels; energy?: number; condition?: number; companions: OpenCompanionV225[];
   convoy?: OpenConvoyIdV225; expeditions: Readonly<Record<string, unknown>>; suspended?: boolean;
   onEnterRegion: (regionId: HomeworldRegionIdV68, exit: OpenWorldExitV225) => boolean; onExit: (exit: OpenWorldExitV225) => boolean | void;
@@ -100,6 +100,7 @@ export default function HomeworldOpenWorldV225({ net = false, mountBond = 0, mod
   huntContentSetupV243?: HuntContentSetupV243;
   questSetupV244?: RegionalQuestSetupV244;
   questSetupV245?: RegionalQuestSetupV245;
+  playerVisualV246?: TraversalViewV231['playerVisualV246'];
 }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const host = useRef<HTMLElement>(null);
@@ -125,7 +126,7 @@ export default function HomeworldOpenWorldV225({ net = false, mountBond = 0, mod
   const recoveryOpen = checkpointFailed || returnFailed;
   const showMap = mapOpen && !recoveryOpen;
   const dialogOpen = menuOpen || mapOpen || recoveryOpen;
-  const [initial] = useState<OpenWorldStateV225>(() => restored?.state ?? initialState ?? createOpenWorldV225(modelId, { isMount, energy, condition, companions, convoy, expeditions, net, mountBond, worldVersion: 231, explorationVersion: 232, roadNetworkVersion: 237, traversalMobilityVersion: 238, instancesVersion: 241,
+  const [initial] = useState<OpenWorldStateV225>(() => restored?.state ?? initialState ?? createOpenWorldV225(modelId, { isMount, energy, condition, companions, convoy, expeditions, net, mountBond, companionMotionVersion: 246, worldVersion: 231, explorationVersion: 232, roadNetworkVersion: 237, traversalMobilityVersion: 238, instancesVersion: 241,
     ...(huntsSetupV242 ? { huntsVersion: 242, huntsSetupV242 } : {}),
     ...(huntsSetupV242 && huntContentSetupV243 ? { huntContentVersion: 243, huntContentSetupV243 } : {}),
     ...(huntsSetupV242 && questSetupV245 ? { questVersion: 245, questSetupV245 } : huntsSetupV242 && questSetupV244 ? { questVersion: 244, questSetupV244 } : {}) }));
@@ -192,6 +193,7 @@ export default function HomeworldOpenWorldV225({ net = false, mountBond = 0, mod
   const regionCallback = useRef(onEnterRegion); regionCallback.current = onEnterRegion;
   const [sessionRunId] = useState(restored?.runId ?? runId);
   const [setup] = useState<OpenTravelSetupV227>(() => restored?.setup ?? ({ worldVersion: initial.worldVersion ?? 225, explorationVersion: initial.explorationVersion,
+    ...(initial.companionMotionVersion === 246 ? { companionMotionVersion: 246 as const } : {}),
     ...(initial.roadNetworkVersion === 237 ? { roadNetworkVersion: 237 as const } : {}),
     ...(initial.traversalMobilityVersion === 238 ? { traversalMobilityVersion: 238 as const } : {}),
     ...(initial.instancesVersion === 241 ? { instancesVersion: 241 as const } : {}),
@@ -324,11 +326,11 @@ export default function HomeworldOpenWorldV225({ net = false, mountBond = 0, mod
     const transferV239 = stage && route.length ? { ...stage.transfer, footRoute: stage.footRoute.points } : undefined;
     const explorationV240 = knowledge ? { knowledge, focusRegion: selectedRegion, feedback: fieldFeedback } : undefined;
     const instancesV241 = activeZone ? { zoneId: activeZone.id, waypoint: localWaypoint, route: localRoute?.points ?? [] } : undefined;
-    viewRef.current = { ...viewRef.current, zoom, waypoint, knownDiscoveries: discoveries, route, nextPassage: next, transferV239, explorationV240, instancesV241 };
+    viewRef.current = { ...viewRef.current, playerVisualV246, zoom, waypoint, knownDiscoveries: discoveries, route, nextPassage: next, transferV239, explorationV240, instancesV241 };
     // Active frames already draw in RAF; HUD updates must not redraw the whole scene.
     if (paused) drawOpenWorldV225(canvasRef.current, stateRef.current, viewRef.current);
     if (showMap && mapTab === 'atlas') drawTraversalMapV231(mapRef.current, stateRef.current, waypoint, false, discoveries, route, transferV239, explorationV240, instancesV241);
-  }, [zoom, waypoint, showMap, mapTab, discoveries, paused, navigation, routeProgress, knowledge, selectedRegion, fieldFeedback, activeZone, localWaypoint, localRoute, instanceAssets, huntAssets]);
+  }, [zoom, waypoint, showMap, mapTab, discoveries, paused, navigation, routeProgress, knowledge, selectedRegion, fieldFeedback, activeZone, localWaypoint, localRoute, instanceAssets, huntAssets, playerVisualV246]);
 
   useEffect(() => {
     const element = host.current, canvas = canvasRef.current;

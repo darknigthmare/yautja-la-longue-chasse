@@ -349,3 +349,7 @@ La [bible V198](customisation-yautja-v198-comics-relus-etabli-diegetique.md) con
 ## V199 — Lexique lore, clan d’origine et points restants
 
 La [bible V199](customisation-yautja-v199-lore-clan-points-restants.md) consigne le lexique lore, le clan d’origine (plaque/bandeau de crête), la vérification des 12 entrées V189, les catégories PHG hors corps et l’état des tâches artistiques.
+
+## V249 — atelier partagé et profils de films
+
+La [suite V249](customisation-yautja-v249-atelier-et-morphologies.md) rassemble les fonctions déjà disponibles dans le brouillon de la forge, complète les réglages des pièces composées et ajoute City Hunter, Falconer, Tracker et Assassin/Upgrade comme profils source distincts. Elle conserve les six corps et les identifiants de sauvegarde existants. Le [relevé des 34 catégories](customisation-yautja-v249-coverage.csv) distingue références, modules réutilisés, teintes, études fixes et liaisons artistiques manquantes ; il ne déclare pas les profils ou les 406 références certifiés 1:1.
