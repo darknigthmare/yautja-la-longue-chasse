@@ -133,7 +133,8 @@ import type { ShipBoardingResultV1 } from './systems/shipBoardingV1';
 import { appendShipBoardingJournalV2 } from './systems/shipBoardingJournalV2';
 import { eligibleShipBoardingCrewV6 } from './systems/shipBoardingCrewEligibilityV6';
 import { validBoardingCrewOutcomeV6 } from './systems/shipBoardingCrewV6';
-import { validBoardingCaptivesOutcomeV10 } from './systems/shipBoardingCaptivesV10';
+import { validBoardingCaptivesOutcomeV10, matchingAuthoredBoardingCaptivesV10 } from './systems/shipBoardingCaptivesV10';
+import { createShipBoardingV1 } from './systems/shipBoardingV1';
 import { captureShipBoardingResumeV4, matchingShipBoardingResumeV4,
   type ShipBoardingResumeV4 } from './systems/shipBoardingResumeV4';
 import { BOARDING_REACTOR_DISARM_SECONDS_V5, type BoardingEscapeStateV2 } from './systems/shipBoardingResolutionV2';
@@ -3036,9 +3037,16 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     if(resolution.kind==='boarding'){
       const witness=resolution.result.boardingCaptivesWitnessV10;
       const receipt=resolution.result.boardingCaptivesOutcomeV10;
+      const authoredContact=contacted && witness ? createShipBoardingV1({
+        direction:contacted.direction,shipClassId:contacted.shipClassId,
+        seed:contacted.seed,enemyName:contacted.shipName,
+        approach:resolution.result.approach,
+      }) : null;
       if(!validBoardingCaptivesOutcomeV10(witness,receipt,
             resolution.result.returnedToAirlock===true) ||
-          (witness && witness.shipClassId!==contacted?.shipClassId)){
+          (witness && (witness.shipClassId!==contacted?.shipClassId ||
+            !authoredContact ||
+            !matchingAuthoredBoardingCaptivesV10(witness,authoredContact.captivesV10)))){
         setToast("Captifs non attestés dans la coque : sauvetage et récompenses refusés.");
         return false;
       }
