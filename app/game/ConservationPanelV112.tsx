@@ -61,6 +61,9 @@ export default function ConservationPanelV112({inventory,clanMarks,disabled=fals
         <p>Échange d’abord une prise contre des matériaux de clan, puis rends-toi à l’armurerie
           pour forger l’échangeur du tranchant. Ce travail original consomme {FIELD_TOOL_FORGE_V1.materialUnits}
           unités d’une même provenance, sans créer un autre outil ni ajouter de Marques.</p>
+        <p>Tier {FIELD_TOOL_FORGE_V1.tier} · {FIELD_TOOL_FORGE_V1.rarity}
+          · niveau conseillé {FIELD_TOOL_FORGE_V1.recommendedLevel}/{FIELD_TOOL_FORGE_V1.targetLevelCap}
+          (équilibrage original proposé, aucun XP ni rang offert).</p>
         <p>Usure : {FIELD_TOOL_FORGE_V1.baseWear} → {FIELD_TOOL_FORGE_V1.reinforcedWear} points par utilisation.
           {ledger.forgedToolReceiptV1
             ? " Renfort déjà enregistré : " + ledger.forgedToolReceiptV1.materialUnits +
