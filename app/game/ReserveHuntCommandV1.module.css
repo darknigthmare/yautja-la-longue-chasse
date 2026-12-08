@@ -100,6 +100,12 @@
 .globeCross::after { height: 1px; inset: 50% -10px; }
 .orbitLabel { position: absolute; right: 5px; bottom: 17px; color: var(--dim); font-size: 9px; line-height: 1.7; letter-spacing: .12em; text-transform: uppercase; }
 .worldDescription { color: var(--muted); font-size: 12px; padding-top: 17px; border-top: 1px solid var(--line); }
+.terrainRhythm { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; margin-top: 18px; }
+.terrainRhythm article { padding: 17px; border: 1px solid var(--line); background: #10201870; }
+.terrainRhythm span { display: block; font-size: 9px; color: var(--amber); letter-spacing: .12em; margin-bottom: 10px; }
+.terrainRhythm strong { display: block; font-size: 12px; font-weight: 500; }
+.terrainRhythm p { margin: 8px 0 0; color: var(--muted); font-size: 11px; line-height: 1.6; }
+@media (max-width: 700px) { .terrainRhythm { grid-template-columns: 1fr; } }
 .worldFacts { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 14px; padding-top: 16px; }
 .worldFacts dt { color: var(--dim); text-transform: uppercase; font-size: 9px; letter-spacing: .11em; }
 .worldFacts dd { color: var(--ink); margin-top: 3px; font-size: 12px; }

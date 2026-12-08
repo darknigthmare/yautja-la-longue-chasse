@@ -5,6 +5,8 @@
 **Base inspectée :** `cf62986a1df20a0cca1f86b888f4e3b0ddc1cc1c`.
 **Statut documentaire :** contrat de conception et registre de vérification. La section « État vérifié » distingue les éléments effectivement inspectés des objectifs du chantier. Une exigence écrite dans ce document ne constitue pas une attestation de livraison.
 
+**Suite livrée le même jour :** les nouveaux départs de la console utilisent désormais les [territoires hybrides V2](reserve-hunt-hybrid-v2.md) : quatre réserves, vingt-huit secteurs reliés, exploration isométrique, traverses latérales et combat en profondeur. Les descriptions et preuves V1 ci-dessous restent l'historique du premier jalon et le contrat des anciennes sorties déjà engagées. Le registre, le marché, le manifeste et les conséquences de campagne restent communs aux deux moteurs.
+
 ## 1. Intention
 
 Après avoir acquis le droit de gérer un monde Réserve, le joueur prépare une véritable chasse depuis son poste de commandement : choisir le territoire, affecter des captifs déjà possédés, embarquer ses auxiliaires disponibles, établir les équipements et les règles, puis vérifier un manifeste avant l'insertion. Chaque sélection doit changer les acteurs ou les conditions de la sortie jouable et son bilan persistant.
@@ -362,3 +364,9 @@ Les suites voisines exécutées donnent **116 réussites sur 133** après matér
 Les aires de chasse V1 sont compactes et réutilisent un tracé latéral commun. L'acquisition par capture locale est raccordée ; les autres modes de campagne ne disposent pas encore tous d'un événement de capture vivante compatible. Les ressources d'animaux et de montures conservent leurs limites d'animation natives ; leur présence ne certifie pas une nouvelle planche de mouvement ou une validation artistique humaine. Le contrôle manette réutilise le système existant, mais cette recette a joué la chasse au clavier et n'atteste pas un parcours avec manette physique.
 
 La console et sa boucle sont **implémentées, testées en logique et parcourues dans le navigateur**. La certification artistique AAA ou 1:1, un parcours complet de l'application de production et le raccordement des captures de tous les autres modes restent distincts de ces preuves.
+
+### 11.5 Continuation par les territoires hybrides V2
+
+Le [dossier V2](reserve-hunt-hybrid-v2.md) décrit le remplacement des aires latérales communes pour les **nouveaux départs**. Les sorties historiques restent sur leur moteur afin de conserver leur reprise et leur rejeu. Le routage choisit le renderer selon le manifeste actif; il ne migre pas une chasse en cours.
+
+Le jalon V2 ajoute des entrées physiques, des sauts et plateformes, une profondeur de combat réelle, des chemins propres aux quatre mondes, les ordres du groupe, les contournements pour montures et la continuité des mêmes individus entre secteurs. La préparation montre le réseau réellement joué. La vérification consolidée compte **95 tests Réserve réussis**, **11 tests V66 réussis** et **40 contrôles navigateur réussis**. Les preuves et le script reproductible sont référencés dans le dossier V2; les 31 contrôles et les limites spécifiques aux aires V1 restent ci-dessus comme historique, sans être présentés comme la mesure du nouveau terrain.

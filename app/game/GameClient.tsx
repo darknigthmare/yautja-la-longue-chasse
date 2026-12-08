@@ -450,6 +450,7 @@ const GameReserveV66 = React.lazy(() => import("./GameReserveV66"));
 const ReserveSurveyPanel = React.lazy(() => import("./ReserveSurveyPanel"));
 const ReserveHuntCommandV1 = React.lazy(() => import("./ReserveHuntCommandV1"));
 const ReserveHuntFieldV1 = React.lazy(() => import("./ReserveHuntFieldV1"));
+const ReserveHuntFieldV2 = React.lazy(() => import("./ReserveHuntFieldV2"));
 const HuntCanvas = React.lazy(() => import("./HuntCanvas"));
 const PitCanvas = React.lazy(() => import("./PitExperienceV79"));
 const PitNarrativeTrials = React.lazy(() => import("./PitNarrativeTrials"));
@@ -5730,7 +5731,11 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
           onCommand={orderReserveHunt}
           onClose={() => { if (saveRef.current.reserveHuntV1?.active) { reserveFieldExitRef.current?.saveAndExit(); } else go("clan-chronicle"); }}
           onLegacy={() => { openGameReserveV66(false); }}
-          fieldSlot={save.reserveHuntV1?.active ? <ReserveHuntFieldV1 key={save.reserveHuntV1.active.runId} save={save}
+          fieldSlot={save.reserveHuntV1?.active ? save.reserveHuntV1.active.hybrid ? <ReserveHuntFieldV2 key={save.reserveHuntV1.active.runId} save={save}
+            onCommand={orderReserveHunt} reducedMotion={reducedMotionV90} exitRef={reserveFieldExitRef}
+            createSceneAudio={createSceneAudio}
+            externallyPaused={settingsOpen || Boolean(archiveRecoveryIssue) || archiveTransferBusy || campaignSaveBusy || !gameFocusedV89}
+            onExit={returnToMainMenu} onSettings={() => setSettingsOpen(true)} /> : <ReserveHuntFieldV1 key={save.reserveHuntV1.active.runId} save={save}
             onCommand={orderReserveHunt} reducedMotion={reducedMotionV90} exitRef={reserveFieldExitRef}
             externallyPaused={settingsOpen || Boolean(archiveRecoveryIssue) || archiveTransferBusy || campaignSaveBusy || !gameFocusedV89}
             onExit={returnToMainMenu} onSettings={() => setSettingsOpen(true)} /> : undefined} />

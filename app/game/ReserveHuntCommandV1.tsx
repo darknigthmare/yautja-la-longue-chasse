@@ -12,12 +12,13 @@ import {
 } from "./systems/reserveHuntV1";
 import {
   RESERVE_HUNT_MAX_PREY_V1, RESERVE_TRANSPORT_LABELS_V1, reservePreyV1, reservePreyLabelV1, type ReserveArtV1, type ReserveSpeciesV1,
-  type ReserveWorldV1,
 } from "./systems/reserveHuntCatalogueV1";
+import ReserveHuntTerrainMapV2 from "./ReserveHuntTerrainMapV2";
+import { reserveHuntWorldV2 } from "./systems/reserveHuntWorldsV2";
 import styles from "./ReserveHuntCommandV1.module.css";
 
 const STEPS = [
-  { id: "world", label: "Monde", title: "Choisis le terrain de chasse", description: "Une réserve, une voie d’insertion, un point de retour. Le terrain est fixé au départ." },
+  { id: "world", label: "Monde", title: "Choisis le terrain de chasse", description: "Des pistes ouvertes, des passages verticaux et des zones d’affrontement. Chaque réserve possède ses propres itinéraires." },
   { id: "stasis", label: "Stase", title: "Désigne les proies", description: "Déploie tes captifs en stase ou prépare la capture d’une proie locale. Leur identité et leur sort suivent chaque chasse." },
   { id: "squad", label: "Escouade", title: "Compose le groupe de chasse", description: "Engage tes acolytes disponibles, un chien et une monture. Chaque présence occupe une place dans le transport." },
   { id: "equipment", label: "Équipement", title: "Définis les moyens de la traque", description: "Ton armement et celui des proies se préparent séparément. Ton choix s’applique réellement au terrain." },
@@ -28,7 +29,7 @@ type StepId = typeof STEPS[number]["id"];
 type SpeciesFilter = "all" | ReserveSpeciesV1;
 type View = ReturnType<typeof getReserveHuntView>;
 type CrewRow = View["allies"][number] | View["hounds"][number] | View["mounts"][number];
-type ConsoleIntent = { type: "configure"; draft: ReserveHuntDraftV1 } | { type: "buy"; offerId: string } | { type: "launch" } | { type: "archive" } | { type: "restock" };
+type ConsoleIntent = { type: "configure"; draft: ReserveHuntDraftV1 } | { type: "buy"; offerId: string } | { type: "launch"; layout: "hybrid-v2" } | { type: "archive" } | { type: "restock" };
 const SPECIES_LABELS: Record<ReserveSpeciesV1, string> = { human: "Humain", alien: "Extraterrestre", yautja: "Yautja ennemi" };
 const BIOME_LABELS = { jungle: "Jungle", desert: "Canyons arides", ice: "Monde glaciaire" };
 const EQUIPMENT = [
@@ -72,34 +73,6 @@ function NativePortrait({ art, name }: { art?: ReserveArtV1; name: string }) {
       style={art.kind === "sheet" ? { width: `${columns * 100}%`, height: "auto", left: `${-(frame % columns) * 100}%`, top: `${-Math.floor(frame / columns) * 100}%` } : undefined}
       loading="lazy" decoding="async" onError={() => setFailedSrc(art.src)} />
   </span>;
-}
-function TerrainMap({ world, draft }: { world: ReserveWorldV1; draft: ReserveHuntDraftV1 }) {
-  const titleId = useId();
-  const x = (n: number) => 35 + n / world.width * 530;
-  return <div className={styles.insertionMap}>
-    <div className={styles.mapHeader}><strong>Couloir d’insertion</strong><small>Projection latérale · positions du secteur</small></div>
-    <svg viewBox="0 0 600 205" role="img" aria-labelledby={titleId}>
-      <title id={titleId}>{world.name} : extraction à l’ouest, trois secteurs de dépose, voie d’évasion à l’est. Secteur choisi : {world.dropZones.find(zone => zone.id === draft.dropZoneId)?.label}.</title>
-      {[50, 90, 130, 170].map(y => <path key={y} d={`M20 ${y}H580`} stroke="#a0d4b211" />)}
-      {[35, 141, 247, 353, 459, 565].map(cx => <path key={cx} d={`M${cx} 25V185`} stroke="#a0d4b211" />)}
-      <path d="M35 128H565" stroke="#b6efaf55" strokeWidth="2" />
-      <path d="M35 144H565" stroke="#b6efaf22" strokeDasharray="2 7" />
-      {draft.source !== "wild" && <path d={`M${x(world.returnX)} 58H${x(world.dropZones.find(zone => zone.id === draft.dropZoneId)?.x ?? world.returnX)}V100`} fill="none" stroke="#e8ba7299" strokeDasharray="5 5" />}
-      {world.dropZones.map((zone, i) => <g key={zone.id}>
-        <circle cx={x(zone.x)} cy="128" r={zone.id === draft.dropZoneId ? 8 : 5} fill={zone.id === draft.dropZoneId ? "#e8ba72" : "#243d2f"} stroke="#e8ba7280" />
-        {zone.id === draft.dropZoneId && <circle cx={x(zone.x)} cy="128" r="17" fill="none" stroke="#e8ba7244" />}
-        <text x={x(zone.x)} y="103" textAnchor="middle" fill={zone.id === draft.dropZoneId ? "#edc68b" : "#9aaea0"} fontSize="10">{draft.source === "wild" ? "PISTE" : "DÉPOSE"} {i + 1}</text>
-        <text x={x(zone.x)} y="164" textAnchor="middle" fill="#819c88" fontSize="9">{zone.x}</text>
-      </g>)}
-      <path d={`M${x(world.returnX) - 7} 121h14v14h-14Z`} fill="#b6efaf" />
-      <text x={x(world.returnX)} y="103" textAnchor="start" fill="#b6efaf" fontSize="9">RETOUR</text>
-      <path d={`M${x(world.escapeX) - 7} 120l14 8-14 8Z`} fill="none" stroke="#ef8b79" strokeWidth="2" />
-      <text x={x(world.escapeX)} y="103" textAnchor="end" fill="#ef8b79" fontSize="9">ÉVASION</text>
-      <text x="35" y="30" fill="#789380" fontSize="9" letterSpacing="2">OUEST</text><text x="565" y="30" textAnchor="end" fill="#789380" fontSize="9" letterSpacing="2">EST</text>
-      <text x="565" y="192" textAnchor="end" fill="#789380" fontSize="8">Positions dans le terrain de jeu</text>
-    </svg>
-    <div className={styles.mapLegend}><span><i className={styles.legendDot} />Chasseur · retour</span><span><i className={styles.legendDot} data-kind="prey" />{draft.source === "wild" ? "Piste de faune locale" : "Dépose des proies"}</span><span><i className={styles.legendDot} data-kind="escape" />Issue à surveiller</span></div>
-  </div>;
 }
 function CrewGroup({ label, rows, onToggle, disabled, empty, limit }: {
   label: string; rows: readonly CrewRow[]; onToggle: (id: string) => void; disabled: boolean; empty: string; limit?: number;
@@ -177,6 +150,8 @@ export default function ReserveHuntCommandV1({ save, context, onCommand, onClose
   const [notice, setNotice] = useState<{ ok: boolean; message: string } | null>(null);
   const view = getReserveHuntView(save, context), draft = view.state.draft;
   const world = view.worlds.find(candidate => candidate.id === draft.worldId) ?? view.worlds[0];
+  const territory = reserveHuntWorldV2(world.id)!;
+  const drop = territory.dropZones.find(zone => zone.id === draft.dropZoneId) ?? territory.dropZones[0];
   const stage = STEPS.find(candidate => candidate.id === step)!;
   const stageIndex = STEPS.findIndex(candidate => candidate.id === step);
   const active = view.phase !== "planning";
@@ -258,8 +233,14 @@ export default function ReserveHuntCommandV1({ save, context, onCommand, onClose
             </div>
             <article className={styles.planetPanel}><div className={styles.planetInfo}><div><strong>{world.name.toLocaleUpperCase("fr")}</strong><small>{BIOME_LABELS[world.biome]} · terrain de traque</small></div><span className={styles.planetBadge}>COORDONNÉES LIÉES</span></div>
               <div className={styles.globeArea} aria-hidden="true"><div className={styles.globeCross} /><div className={styles.orbit} /><div className={styles.globe}><Image unoptimized src={world.background} width={400} height={400} alt="" className={styles.globeImage} /></div><span className={styles.orbitLabel}>Aperçu du biome<br />Sonde d’intendance</span></div>
-              <p className={styles.worldDescription}>{world.description}</p><dl className={styles.worldFacts}><div><dt>Dépose</dt><dd>{world.dropZones.length} secteurs</dd></div><div><dt>Retour</dt><dd>Navette à l’ouest</dd></div><div><dt>Charge du secteur</dt><dd>{world.capacity} unités</dd></div></dl>
+              <p className={styles.worldDescription}>{territory.description}</p><dl className={styles.worldFacts}><div><dt>Territoire</dt><dd>{territory.scenes.length} secteurs reliés</dd></div><div><dt>Approches</dt><dd>3 formes de terrain</dd></div><div><dt>Charge du secteur</dt><dd>{world.capacity} unités</dd></div></dl>
             </article>
+          </div>}
+
+          {step === "world" && <div className={styles.terrainRhythm} aria-label="Rythme de la chasse">
+            <article><span>01 / REPÉRER</span><strong>Traque isométrique</strong><p>Lis les pistes, contourne les obstacles et choisis le prochain passage.</p></article>
+            <article><span>02 / FRANCHIR</span><strong>Forêt et corniches en 2D</strong><p>Saute les crevasses, prends de la hauteur ou emprunte la voie basse.</p></article>
+            <article><span>03 / AFFRONTER</span><strong>Combat en profondeur</strong><p>Décale-toi, aligne ton attaque et maintiens la pression avec ton groupe.</p></article>
           </div>}
 
           {step === "stasis" && <>
@@ -339,10 +320,10 @@ export default function ReserveHuntCommandV1({ save, context, onCommand, onClose
           </>}
 
           {step === "insertion" && <>
-            <TerrainMap world={world} draft={draft} />
+            <ReserveHuntTerrainMapV2 worldId={world.id} dropZoneId={draft.dropZoneId} mounted={!!draft.mountId} wild={wild} />
             <div className={styles.settingsGrid}>
-              <div className={styles.setting}><label htmlFor={dropId}>{wild ? "Secteur de prospection" : "Secteur de largage des proies"}</label><select id={dropId} value={draft.dropZoneId} onChange={event => configure({ dropZoneId: event.target.value })}>{world.dropZones.map(zone => <option key={zone.id} value={zone.id}>{zone.label}</option>)}</select><p>Le groupe de chasse rejoint le point de retour, à l’ouest du terrain.</p></div>
-              <div className={styles.setting}><label htmlFor={advanceId}>Avance accordée aux proies</label><select id={advanceId} value={draft.headStartSeconds} onChange={event => configure({ headStartSeconds: Number(event.target.value) as ReserveHuntDraftV1['headStartSeconds'] })}>{[0, 15, 30, 60].map(seconds => <option key={seconds} value={seconds}>{seconds === 0 ? "Aucune avance supplémentaire" : `${seconds} secondes`}</option>)}</select><p>Les proies se déplacent dès leur arrivée. Une longue avance rapproche leur fuite.</p></div>
+              <div className={styles.setting}><label htmlFor={dropId}>{wild ? "Secteur de prospection" : "Secteur de largage des proies"}</label><select id={dropId} value={draft.dropZoneId} onChange={event => configure({ dropZoneId: event.target.value })}>{territory.dropZones.map(zone => <option key={zone.id} value={zone.id}>{zone.label}</option>)}</select><p>Le groupe de chasse rejoint la navette, dans le secteur d’arrivée. Les proies sont déposées dans le secteur choisi.</p></div>
+              <div className={styles.setting}><label htmlFor={advanceId}>Avance accordée aux proies</label><select id={advanceId} value={draft.headStartSeconds} onChange={event => configure({ headStartSeconds: Number(event.target.value) as ReserveHuntDraftV1['headStartSeconds'] })}>{[0, 15, 30, 60].map(seconds => <option key={seconds} value={seconds}>{seconds === 0 ? "Aucune avance supplémentaire" : `${seconds} secondes`}</option>)}</select><p>Les proies se dispersent dès leur arrivée. L’avance laisse le temps de changer de secteur ; les pistes permettent de les retrouver.</p></div>
             </div>
             <h3 className={styles.groupHeading}>Règlement de cette chasse</h3><div className={styles.ruleGrid} role="group" aria-label="Règlement de chasse">{DOCTRINES.map(rule => <button type="button" key={rule.id} className={styles.rule} data-rogue={rule.id === 'rogue'} aria-pressed={draft.doctrine === rule.id} onClick={() => configure({ doctrine: rule.id })}><strong>{rule.name}</strong><small>{rule.text}</small></button>)}</div>
             <h3 className={styles.groupHeading}>Moyens de dépose</h3><ul className={styles.transportList}>
@@ -358,7 +339,7 @@ export default function ReserveHuntCommandV1({ save, context, onCommand, onClose
               <section className={styles.reviewBlock}><h3>{wild ? "Proie locale" : "Proies en stase"}</h3>{plannedPrey.length ? <ul>{plannedPrey.map(prey => <li key={prey.id}>{prey.name} · {SPECIES_LABELS[prey.species]}</li>)}</ul> : <p>Aucune proie sélectionnée.</p>}<button type="button" className={styles.reviewEdit} onClick={() => navigate('stasis')}>Modifier les proies →</button></section>
               <section className={styles.reviewBlock}><h3>Groupe de chasse</h3>{selectedCrew.length ? <ul>{selectedCrew.map(row => <li key={row.id}>{row.name} · {row.role}</li>)}</ul> : <p>Chasse en solitaire.</p>}<button type="button" className={styles.reviewEdit} onClick={() => navigate('squad')}>Modifier l’escouade →</button></section>
               <section className={styles.reviewBlock}><h3>Équipement</h3><p>{currentEquipment.name}</p><p>Proies : {draft.preyArmament === 'original' ? 'armement opérationnel' : 'armement neutralisé, armes naturelles intactes'}.</p><button type="button" className={styles.reviewEdit} onClick={() => navigate('equipment')}>Modifier l’armement →</button></section>
-              <section className={styles.reviewBlock}><h3>Insertion et retour</h3><p>{world.dropZones.find(zone => zone.id === draft.dropZoneId)?.label} · avance {draft.headStartSeconds} s.</p><p>Extraction à la navette occidentale. Les individus recapturés ne retournent en stase qu’au retour confirmé.</p><button type="button" className={styles.reviewEdit} onClick={() => navigate('insertion')}>Modifier le déploiement →</button></section>
+              <section className={styles.reviewBlock}><h3>Insertion et retour</h3><p>{drop.label} · avance {draft.headStartSeconds} s.</p><p>Retour par les passages jusqu’à la navette d’insertion. Les individus recapturés ne retournent en stase qu’au retour confirmé.</p><button type="button" className={styles.reviewEdit} onClick={() => navigate('insertion')}>Modifier le déploiement →</button></section>
             </div>
             <p className={styles.warning}>Les proies peuvent s’évader ou mourir. Les alliés peuvent être blessés. Le résultat de la sortie est conservé dans leur registre.</p>
           </>}
@@ -392,7 +373,7 @@ export default function ReserveHuntCommandV1({ save, context, onCommand, onClose
       <div className={styles.confirmBox}><h3>{world.name} · {currentDoctrine.name}</h3><p>{view.quote.preyCount} proie(s) et {selectedCrew.length} allié(s). {currentEquipment.name}. {draft.headStartSeconds} secondes d’avance. Le départ engage <strong>{format(view.quote.cost)} marques</strong> {wild ? "et la capacité de rapatriement de la proie." : "et les caissons sélectionnés."}</p>
         <p className={styles.note}>Ton ancien équipement de campagne reste à bord lorsque tu choisis un défi. Les prises, blessures et évasions seront rapprochées au retour.</p>
         {view.launchIssues.length > 0 && <ul className={styles.refusalList}>{view.launchIssues.map(issue => <li key={issue}>{issue}</li>)}</ul>}
-        <div className={styles.actions}><button type="button" onClick={() => setConfirm(false)}>Revoir la préparation</button><button type="button" className={styles.primary} disabled={!ready} onClick={() => submit({ type: 'launch' })}>Engager la chasse · {format(view.quote.cost)}</button></div>
+        <div className={styles.actions}><button type="button" onClick={() => setConfirm(false)}>Revoir la préparation</button><button type="button" className={styles.primary} disabled={!ready} onClick={() => submit({ type: 'launch', layout: 'hybrid-v2' })}>Engager la chasse · {format(view.quote.cost)}</button></div>
       </div>
     </ClanWarCommandOverlay>
   </section>;
