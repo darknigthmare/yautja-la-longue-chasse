@@ -116,6 +116,7 @@ function validEscape(raw: unknown, decision: ShipBoardingResumeV4["decision"], a
   const optionalV5 = [
     "disarmHoldSecondsV5", "reactorDisarmedV5",
     "nativeHazardsV5", "nativeElapsedV5", "nativeDamageRemainderV5", "crewV6",
+    "returnWorldV7", "returnBodyV7", "returnDamageRemainderV7",
   ].filter(key => key in raw);
   if (!exact(raw, [...keys, ...optionalV5]) || raw.status !== "running" || raw.approach !== approach ||
       !include(["return", "sabotage"], raw.mission) ||
@@ -180,6 +181,63 @@ function validEscape(raw: unknown, decision: ShipBoardingResumeV4["decision"], a
   if (raw.crewV6 !== undefined && raw.hatchSealed &&
       (raw.crewV6 as {status:string}[]).some(member =>
         member.status !== "embarked" && member.status !== "left-behind")) return false;
+  const hasPhysicalV7 = raw.returnWorldV7 !== undefined;
+  if (hasPhysicalV7 !== (raw.returnBodyV7 !== undefined) ||
+      hasPhysicalV7 !== (raw.returnDamageRemainderV7 !== undefined)) return false;
+  if (hasPhysicalV7) {
+    const world = raw.returnWorldV7;
+    const body = raw.returnBodyV7;
+    if (!isObj(world) || !exact(world, ["width","floorY","minY","platforms","climbables","hazards"]) ||
+        world.width !== raw.distance || !finite(world.floorY,100,3000) ||
+        !finite(world.minY,-1200,world.floorY) ||
+        !isObj(body) || !exact(body,
+          ["x","y","width","height","velocityX","velocityY","grounded","climbing"]) ||
+        !finite(body.width,1,300) || !finite(body.height,1,400) ||
+        !finite(body.x,0,world.width - body.width) ||
+        !finite(body.y,world.minY - 500,world.floorY-body.height+.01) ||
+        !finite(body.velocityX,-2000,2000) || !finite(body.velocityY,-1500,1500) ||
+        typeof body.grounded !== "boolean" || typeof body.climbing !== "boolean" ||
+        !finite(raw.returnDamageRemainderV7,0,1) ||
+        !Array.isArray(world.platforms) || world.platforms.length>100 ||
+        !Array.isArray(world.climbables) || world.climbables.length>60 ||
+        !Array.isArray(world.hazards) || world.hazards.length>100) return false;
+    const featureIds=new Set<string>();
+    const validFeature=(feature:unknown,keys:string[])=>{
+      if(!isObj(feature)||!exact(feature,keys)||
+         !boundedText(feature.id,160)||featureIds.has(feature.id as string)||
+         !finite(feature.x,0,world.width)||!finite(feature.y,-1200,4000)||
+         !finite(feature.width,.001,world.width)||!finite(feature.height,.001,1500)||
+         (feature.x as number)+(feature.width as number)>world.width+.001)return false;
+      featureIds.add(feature.id as string);
+      return true;
+    };
+    for(const platform of world.platforms){
+      if(!validFeature(platform,["id","x","y","width","height","collision"])||
+         !isObj(platform)||!include(["solid","one-way"],platform.collision))return false;
+    }
+    for(const ladder of world.climbables){
+      if(!validFeature(ladder,["id","kind","x","y","width","height"])||
+         !isObj(ladder)||!boundedText(ladder.kind,80))return false;
+    }
+    for(const hazard of world.hazards){
+      if(!validFeature(hazard,["id","kind","x","y","width","height","damagePerSecond","cycle"])||
+         !isObj(hazard)||!boundedText(hazard.kind,80)||
+         !finite(hazard.damagePerSecond,0,100))return false;
+      if(hazard.cycle!==null){
+        const cyc=hazard.cycle;
+        if(!isObj(cyc)||!exact(cyc,["periodSeconds","activeSeconds","phaseSeconds"])||
+           !finite(cyc.periodSeconds,.001,100_000)||
+           !finite(cyc.activeSeconds,0,cyc.periodSeconds)||
+           !finite(cyc.phaseSeconds,-100_000,100_000))return false;
+      }
+    }
+    const expected=body.x as number+(body.width as number)/2;
+    if(raw.progress!==world.width && Math.abs(raw.progress-expected)>.01)return false;
+    if(raw.progress===world.width &&
+       (body.x as number)<(world.width as number)-(body.width as number)-1)return false;
+    if(raw.hatchSealed && (!body.grounded ||
+      Math.abs((body.y as number)+(body.height as number)-(world.floorY as number))>3))return false;
+  }
   const hasNative = raw.nativeHazardsV5 !== undefined;
   if (hasNative !== (raw.nativeElapsedV5 !== undefined) ||
       hasNative !== (raw.nativeDamageRemainderV5 !== undefined)) return false;
