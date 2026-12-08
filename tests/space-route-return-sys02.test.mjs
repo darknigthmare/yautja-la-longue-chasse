@@ -228,3 +228,40 @@ test('SYS-02 : rendu SSR du retour et de l’annulation sans prix ni fausse arri
   assert.match(finished,/destination.*non atteinte/s);
   assert.doesNotMatch(finished,/data-last-arrival=/);
 });
+
+test('SYS-02 : SPACE-E24 « route de retour » reste un choix puis exige la manœuvre réelle', () => {
+  let pending=null;
+  for(const entry of routes.SPACE_ROUTES_V159.filter(item=>item.type==='sauvage')){
+    for(let n=1;n<180;n++){
+      const tripId=routes.spaceTripIdV159(n);
+      const drawn=routes.drawSpaceIncidentV159(tripId,entry.id);
+      if(drawn?.incidentId!=='SPACE-E24')continue;
+      const [fromSystemId,toSystemId]=entry.systems;
+      const raw={
+        version:1,ownerCreatedAt:owner,tripSequence:n,
+        location:{kind:'route',routeId:entry.id,fromSystemId,toSystemId},
+        currentSystemId:fromSystemId,
+        trip:{tripId,routeId:entry.id,fromSystemId,toSystemId,manifest:{shipId:ships.DEFAULT_SHIP_ID},
+          legsTotal:entry.legs,legsDone:drawn.atLeg,incident:{...drawn,option:null}},
+        incidentLog:[],arrivals:[],
+      };
+      if(routes.inspectSpaceRoutesV159(raw,owner).status==='valid'){pending=raw;break;}
+    }
+    if(pending)break;
+  }
+  assert.ok(pending,'a sourced E24 must be reproducible with a deterministic route/seed');
+  assert.equal(routes.pendingSpaceIncidentV159(pending).id,'SPACE-E24');
+  const chosen=action(pending,{kind:'choose',option:1});
+  assert.match(chosen.message,/retour choisi/i);
+  assert.equal(chosen.state.trip.returnV1,undefined,'the sourced choice must not teleport automatically');
+  assert.equal(chosen.state.currentSystemId,pending.currentSystemId);
+  assert.equal(chosen.state.arrivals.length,0);
+  assert.equal(chosen.state.incidentLog[0].incidentId,'SPACE-E24');
+  const html=qa.render('app/game/SpaceRoutesPanelV159.tsx',{
+    ownerCreatedAt:owner,state:chosen.state,ship,onAction:()=>({accepted:false,changed:false,state:chosen.state,message:''}),
+  });
+  assert.match(html,/Exécuter le retour choisi à l.incident E24/);
+  const turned=action(chosen.state,{kind:'begin-return'}).state;
+  assert.equal(turned.trip.returnV1.startedFromLeg,pending.trip.legsDone);
+  assert.equal(turned.trip.incident.option,1);
+});
