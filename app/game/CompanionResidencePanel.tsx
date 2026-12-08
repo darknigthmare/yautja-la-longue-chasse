@@ -14,6 +14,7 @@ import { historicalCompanionDeadlinesV13 } from './systems/historicalCompanionDe
 import { historicalFarewellScriptV1, historicalFarewellWindowV1 } from './systems/historicalFarewellsV1';
 import { historicalLegacyConnectionV1 } from './systems/historicalLegacyConnectionsV1';
 import { companionLoyaltyContractV1, loyaltyChapterForV1, loyaltyExperienceV1, loyaltyCooperationLevelV1 } from './systems/companionLoyaltyContractsV1';
+import { loyaltyMasteryReadoutV26 } from './systems/companionLoyaltyMasteryBridgeV26';
 import { COMPANION_QUARTER_ART } from './companionQuarterArt';
 import { SHIP_INTERIOR_25D_ROOMS, type ShipInterior25dRoomId } from './systems/shipInterior25d';
 import { CLAN_SHIP_INTERIOR_ROOMS } from './systems/clanShipInterior';
@@ -443,6 +444,19 @@ function ResidentCard({ definition, member, state, controlled, site, stationId, 
       {loyalty && <p data-loyalty-earned-xp={loyaltyExperienceV1(loyalty)}>
         Coopération : niveau {loyaltyCooperationLevelV1(loyalty)} / 50 · {loyaltyExperienceV1(loyalty)} XP issus de chasses vérifiées.
         Ce niveau ne remplace ni son rang, ni son physique, ni les bonus de combat.
+      </p>}
+      {loyalty && <p data-companion-loyalty-mastery-v26={definition.id}>
+        Débriefs reconnus : {loyaltyMasteryReadoutV26(loyalty).confirmedChapters}/6.
+        Maîtrise de loyauté : +{loyaltyMasteryReadoutV26(loyalty).damageCandidate} dégâts potentiels
+        (ne se cumule pas avec les +0 à +4 de maîtrise de terrain).
+        {loyaltyMasteryReadoutV26(loyalty).awaitingDebrief
+          ? ' Une chasse achevée attend encore sa décision aux archives.'
+          : ''}
+        {loyalty.status==='independent'
+          ? ' Allié indépendant : mémoire conservée, aucun bonus d’escouade.'
+          : historicalLoyaltyClosedV13
+            ? ' Archive historique : ce chasseur ne combat plus dans ta triade.'
+            : ' Applicable uniquement si le compagnon, son accord, sa coque et son alcôve sont valides.'}
       </p>}
       {!loyalty && <>
         <p>Six chasses de loyauté avec ce Yautja physiquement présent dans la triade, suivies de six débriefs aux archives. Aucun score ancien ne valide une étape.</p>
