@@ -63,8 +63,7 @@ export const COMPANION_RESIDENCE_DEFINITIONS: readonly CompanionResidenceDefinit
     installationCost: 60, fieldReady: true,
   })),
   ...KNOWN_YOUNG_BLOOD_COMPANIONS_V1.map(profile => ({
-    id: profile.id, name: profile.name, role: ('role' in profile && typeof profile.role === 'string'
-      ? profile.role : 'Allié Yautja mémoriel ou invité'), source: 'pilot' as const,
+    id: profile.id, name: profile.name, role: profile.discipline, source: 'pilot' as const,
     module: 'hunterAlcove' as const, moduleLabel: profile.sourceStatus.startsWith('original')
       ? 'Alcôve du rite mémoriel' : 'Alcôve d’alliance invitée',
     installationCost: 45, fieldReady: true,
