@@ -1,7 +1,7 @@
 import { EXPEDITION_MEMBER_HEALTH, EXPEDITION_MEMBER_SIZE, expeditionMember,
   type ExpeditionMemberId } from "./planetInsertion";
-import { boardingReturnHazardDamageV7, stepBoardingReturnMotionV7,
-  type BoardingReturnBodyV7, type BoardingReturnWorldV7 } from "./shipBoardingReturnPhysicsV7";
+import type { BoardingReturnBodyV7, BoardingReturnWorldV7 } from "./shipBoardingReturnPhysicsV7";
+import { stepBoardingCrewPhysicsV8 } from "./shipBoardingCrewPhysicsV8";
 import type { MissionResult } from "../types";
 import type { HuntInsertionOutcome } from "./huntInsertion";
 import type { BoardingEscapeHazardV2, BoardingHostileContactV3,
@@ -120,6 +120,8 @@ export function stepBoardingCrewV6(
   crew: readonly BoardingCrewActorV6[], input: BoardingCrewStepV6,
 ): readonly BoardingCrewActorV6[] {
   if (!crew.length || !numeric(input.dt, 0, .15)) return crew;
+  if (input.physicalWorldV8 && input.physicalHunterV8)
+    return stepBoardingCrewPhysicsV8(crew,input);
   let carried = crew.some(member => member.status === "carried");
   return crew.map(member => {
     if (member.status === "embarked" || member.status === "left-behind") return member;
