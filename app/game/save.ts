@@ -2234,7 +2234,7 @@ function inspectSavePayload(value: unknown): SaveImportParseResult {
   // Crew can be reassigned or lost later: require historical recruitment and a
   // revision that existed, NOT current presence on the day of save import.
   const rescueReceipts = save.spaceRoutesV159?.rescueHomingLogR1E?.flatMap(entry =>
-    entry.orders.filter(order => order.kind === "request-clan").map(order => order.proof)) ?? [];
+    entry.orders.flatMap(order => order.kind === "request-clan" ? [order.proof] : [])) ?? [];
   if (rescueReceipts.length) {
     const crewArchive = inspectClanShipOperations(save.clanShipOperations, save.createdAt).state;
     if (!crewArchive || rescueReceipts.some(proof =>
