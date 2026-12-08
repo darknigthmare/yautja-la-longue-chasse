@@ -23,6 +23,8 @@ export interface ChassisGarageV21 {
 export type MobilityChassisReaderV21 = {
   owned:readonly OwnedMobility[];
   chassisV21?:ChassisGarageV21;
+  /** V23: one restored original game-specific derelict, not a shop purchase. */
+  derelictV23?:{commissioned?:{vehicle:OwnedMobility&{chassisIdV21:string}}};
 };
 export const chassisSerialIdV21=(serial:number):string=>
   CHASSIS_SERIAL_PREFIX_V21+String(serial).padStart(4,'0');
@@ -41,7 +43,8 @@ export function paidChassisModelV21(id:string):MobilityDefinition|null {
 }
 export function chassisCountV21(state:MobilityChassisReaderV21,modelId:string):number {
   return Number(state.owned.some(item=>item.id===modelId))+
-    (state.chassisV21?.entries.filter(item=>item.id===modelId).length??0);
+    (state.chassisV21?.entries.filter(item=>item.id===modelId).length??0)+
+    Number(state.derelictV23?.commissioned?.vehicle.id===modelId);
 }
 export function ownedChassisV21(
   state:MobilityChassisReaderV21,modelId:string,
@@ -50,8 +53,10 @@ export function ownedChassisV21(
   if(chassisIdV21===null||chassisIdV21===undefined)
     return state.owned.find(item=>item.id===modelId)??null;
   if(typeof chassisIdV21!=='string')return null;
-  return state.chassisV21?.entries.find(item=>
-    item.id===modelId&&item.chassisIdV21===chassisIdV21)??null;
+  const paid=state.chassisV21?.entries.find(item=>
+    item.id===modelId&&item.chassisIdV21===chassisIdV21);
+  const derelict=state.derelictV23?.commissioned?.vehicle;
+  return paid??(derelict?.id===modelId&&derelict.chassisIdV21===chassisIdV21?derelict:null);
 }
 /** Strict structural validation of the paid, append-only receipt sequence.
  * A local save is not cryptographically signed; monetary authority remains
