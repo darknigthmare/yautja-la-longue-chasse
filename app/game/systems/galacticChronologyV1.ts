@@ -1,3 +1,4 @@
+import { ADDITIONAL_HISTORICAL_FILM_FATES_V20 } from './additionalCanonicalHeroesV20';
 import type { SaveGame } from "../types";
 import { inspectSpaceRoutesV159, type SpaceRoutesStateV159 } from "./spaceRoutesV159";
 
@@ -81,6 +82,7 @@ export const HISTORICAL_FILM_FATES_V1 = [
     film:"Alien vs. Predator (2004)",event:"Départ pour le rite de Bouvetøya" },
   { id:"avp-chopper-pre2004",sourceCharacter:"Chopper",fateYear:2004,successorId:"avp-chopper-memory",
     film:"Alien vs. Predator (2004)",event:"Départ pour le rite de Bouvetøya" },
+  ...ADDITIONAL_HISTORICAL_FILM_FATES_V20,
 ] as const;
 export const HISTORICAL_FILM_DEPARTURE_IDS_V1 = HISTORICAL_FILM_FATES_V1.map(x=>x.id);
 export const HISTORICAL_AVP_DEPARTURE_IDS_V1 = [
