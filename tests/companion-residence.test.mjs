@@ -7,6 +7,8 @@ const residence = qa.load('app/game/systems/companionResidence.ts');
 const rare = qa.load('app/game/systems/rareHuntCompanionsV1.ts');
 const known=qa.load('app/game/systems/knownYoungBloodCompanionsV1.ts');
 const historic=qa.load('app/game/systems/historicalYoungBloodsV1.ts');
+const farewells=qa.load('app/game/systems/historicalFarewellsV1.ts');
+const filmDeparture=qa.load('app/game/systems/historicalDepartureV1.ts');
 const routes=qa.load('app/game/systems/spaceRoutesV159.ts');
 const loyaltyRules = qa.load('app/game/systems/companionLoyaltyContractsV1.ts');
 const mobility = qa.load('app/game/systems/mobility/ledger.ts');
@@ -169,6 +171,86 @@ function loyaltyHunt(save, id, chapter, score = chapter.requiredScore, scans = c
 
 const member = (save, id) => save.companionResidence.members.find(entry => entry.id === id);
 const presence = (save, host = PERSONAL) => residence.companionResidencePresence(save, host);
+
+
+test('Jungle Hunter has three optional farewell decisions on the real archives station, without altering the film',()=>{
+  let save=withMainlineVoyages(travelled(),3);
+  save={...save,profile:{...save.profile,rankId:'elite',acquiredRankIdV166:'elite',honor:7000}};
+  save=pilot(save,'pred-jungle-pre1987');
+  save=refit(save,'pred-jungle-pre1987');
+  const id='pred-jungle-pre1987';
+  const dialogue=farewells.historicalFarewellScriptV1(id);
+  assert.equal(dialogue.steps.length,3);
+  assert.equal(farewells.historicalFarewellWindowV1(save,id).remainingArrivals,1);
+  assert.equal(farewells.historicalFarewellWindowV1(save,id).available,true);
+  assert.equal(save.companionResidence.historicalFarewellsV1,undefined,
+    'old saves do not spontaneously receive farewell entries');
+  for(const [index,step] of dialogue.steps.entries()){
+    refused(save,{type:'historical-farewell-choice',id,stepId:step.id,choiceId:'force'});
+    refused(save,{type:'historical-farewell-choice',id,stepId:step.id,choiceId:'respect'},'training-arena');
+    const beforeMarks=save.profile.clanMarks;
+    save=perform(save,{type:'historical-farewell-choice',id,stepId:step.id,choiceId:'respect'});
+    assert.equal(save.profile.clanMarks,beforeMarks,'farewells do not sell weapons or grant coins');
+    const record=save.companionResidence.historicalFarewellsV1[0];
+    assert.equal(record.choiceIds.length,index+1);
+    assert.equal(record.yearAtFirstChoice,1986);
+    assert.equal(farewells.historicalFarewellInspectionV1(record),true);
+  }
+  const done=save.companionResidence.historicalFarewellsV1[0];
+  const repeated=residence.actCompanionResidence(action(save,{
+    type:'historical-farewell-choice',id,stepId:'farewell',choiceId:'respect'}),context(save));
+  assert.equal(repeated.accepted,true);
+  assert.equal(repeated.changed,false);
+  assert.equal(save.companionResidence.historicalFarewellsV1.length,1);
+  assert.equal(done.choiceIds.length,3);
+  assert.equal(residence.inspectCompanionResidence(save.companionResidence,OWNER).status,'valid');
+  const exportResult=saves.parseSaveImport(saves.exportSave(save));
+  assert.ok(exportResult.save,exportResult.failure);
+  assert.deepEqual(exportResult.save.companionResidence.historicalFarewellsV1,
+    save.companionResidence.historicalFarewellsV1);
+  const old=JSON.stringify(save);
+  const forged=clone(save);
+  forged.companionResidence.historicalFarewellsV1[0].choiceIds[2]='force';
+  assert.equal(residence.inspectCompanionResidence(forged.companionResidence,OWNER).status,'invalid-save');
+  assert.equal(JSON.stringify(save),old,'forged archive cannot mutate original');
+  const future=withMainlineVoyages(save,4);
+  const departure=filmDeparture.historicalDepartureOnArrivalV1(save,future.spaceRoutesV159);
+  assert.equal(departure.accepted,true);
+  const departed={...future,...departure.patch};
+  assert.equal(residence.inspectCompanionResidence(departed.companionResidence,OWNER).status,'valid');
+  assert.equal(departed.companionResidence.members.find(x=>x.id===id).relation,'suspended');
+  assert.equal(departed.companionResidence.historicalFarewellsV1[0].choiceIds.length,3,
+    'film departure preserves the three conversations and never resurrects the actor');
+  refused(departed,{type:'historical-farewell-choice',id,stepId:'farewell',choiceId:'respect'});
+});
+
+test('historic farewells are available only in the final three completed voyages and reject unearned identities',()=>{
+  let distant=withMainlineVoyages(travelled(),0);
+  distant={...distant,profile:{...distant.profile,rankId:'elite',acquiredRankIdV166:'elite',honor:7000}};
+  const story=farewells.historicalFarewellScriptV1('avp-scar-pre2004');
+  assert.equal(story.steps.length,3);
+  assert.equal(farewells.historicalFarewellWindowV1(distant,'avp-scar-pre2004').available,false);
+  assert.equal(farewells.historicalFarewellWindowV1(distant,'avp-scar-pre2004').remainingArrivals,20);
+  let near=withMainlineVoyages(distant,17);
+  assert.equal(farewells.historicalFarewellWindowV1(near,'avp-scar-pre2004').available,true);
+  assert.equal(farewells.historicalFarewellWindowV1(near,'avp-scar-pre2004').remainingArrivals,3);
+  near=pilot(near,'avp-scar-pre2004');
+  near=refit(near,'avp-scar-pre2004');
+  const current=near.companionResidence.revision;
+  refused(near,{type:'historical-farewell-choice',id:'avp-scar-pre2004',
+    stepId:story.steps[1].id,choiceId:'respect'});
+  const committed=perform(near,{type:'historical-farewell-choice',id:'avp-scar-pre2004',
+    stepId:story.steps[0].id,choiceId:'respect'});
+  assert.equal(committed.companionResidence.revision,current+1);
+  assert.equal(committed.companionResidence.historicalFarewellsV1[0].choiceIds.length,1);
+  assert.equal(farewells.historicalFarewellInspectionV1({
+    ...committed.companionResidence.historicalFarewellsV1[0],yearAtFirstChoice:2004}),false,
+    'no adieu can be backdated into the year of the death');
+  const before=JSON.stringify(committed);
+  const otherSave=clone(committed);otherSave.companionResidence.ownerCreatedAt='someone-else';
+  assert.equal(residence.inspectCompanionResidence(otherSave.companionResidence,OWNER).status,'invalid-save');
+  assert.equal(JSON.stringify(committed),before);
+});
 
 test('fresh and historical campaigns stay empty; discovery does not construct a quarter or recruit', () => {
   const initial = fresh(), before = JSON.stringify(initial);
