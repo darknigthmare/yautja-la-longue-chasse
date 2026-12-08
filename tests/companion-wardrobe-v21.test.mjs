@@ -20,6 +20,12 @@ test("V21 wardrobe lists only supported existing-rig pigments, not weapons or bi
   assert.equal(rules.WARDROBE_DREAD_TINTS_V21.length,3);
   assert.equal(rules.WARDROBE_ARMOR_TINTS_V21.length,3);
   assert.equal(rules.WARDROBE_LASER_TINTS_V21.length,5);
+  assert.equal(rules.COMPANION_WARDROBE_PRESETS_V21.length,4);
+  assert.equal(new Set(rules.COMPANION_WARDROBE_PRESETS_V21.map(x=>x.id)).size,4);
+  for(const entry of rules.COMPANION_WARDROBE_PRESETS_V21) {
+    assert.deepEqual(rules.normalizeCompanionWardrobeStyleV21(entry.style),entry.style);
+    assert.ok(entry.label.length>=6);
+  }
   assert.deepEqual(rules.normalizeCompanionWardrobeStyleV21(customized),customized);
   assert.equal(rules.normalizeCompanionWardrobeStyleV21({...customized,biomaskId:"wolf"}),null);
   assert.equal(rules.normalizeCompanionWardrobeStyleV21({...customized,armorTintId:"royal-premium"}),null);
@@ -82,6 +88,9 @@ test("V21 panel renders in SSR with explicit restrictions and actual hunt + quar
   });
   assert.match(html,/data-companion-wardrobe-v21="cadet-sable"/);
   assert.match(html,/Atelier personnel/);
+  const expanded=source("app/game/CompanionWardrobePanelV21.tsx");
+  assert.match(expanded,/data-acolyte-wardrobe-preset/);
+  assert.match(expanded,/COMPANION_WARDROBE_PRESETS_V21/);
   const page=source("app/game/CompanionResidencePanel.tsx");
   const quarters=source("app/game/CompanionQuartersScene.tsx");
   const canvas=source("app/game/HuntCanvas.tsx");
