@@ -58,7 +58,7 @@ test('two original Yautja cadets are real reserve recruits through fresh bound h
   const m = qa.load('app/game/systems/companionResidence.ts');
   const profiles = qa.load('app/game/systems/acolyteProfilesV1.ts');
   assert.deepEqual(profiles.ACOLYTE_PROFILES_V1.map(x=>x.id), ['cadet-sable','cadet-cendre']);
-  assert.equal(m.COMPANION_PILOT_IDS.length, 22);
+  assert.equal(m.COMPANION_PILOT_IDS.length, 36);
   for (const profile of profiles.ACOLYTE_PROFILES_V1) {
     const rec = m.companionRecruitmentDefinition(profile.id);
     const def = m.companionResidenceDefinition(profile.id);
