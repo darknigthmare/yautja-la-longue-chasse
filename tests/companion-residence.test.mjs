@@ -1641,3 +1641,94 @@ test('V24 bracer is a single individual object, can be stored, re-equipped and k
   refused(save,{type:'set-bracer-worn',id:'cadet-sable',worn:false,expectedWorn:true},'wall-armory');
   assert.equal(bracers.acolyteBracerForV24(save.companionResidence,'cadet-cendre').worn,true);
 });
+
+function v25HuntFromRealBoundMission(save,{health=78,status='extracted',wrongRun=false}={}){
+  const memberId='cadet-sable',mateId='karhek';
+  const plan={version:1,method:'ship',team:'triad',memberIds:[mateId,memberId]};
+  const runId='v25-field-'+save.missionProgress['jungle-vey'].attempts;
+  const alive=status==='extracted';
+  const members=[{id:mateId,status:'extracted',health:triad.EXPEDITION_MEMBER_HEALTH[mateId],
+    maxHealth:triad.EXPEDITION_MEMBER_HEALTH[mateId]},
+    {id:memberId,status,health:alive?health:0,maxHealth:triad.EXPEDITION_MEMBER_HEALTH[memberId]}];
+  const outcome={version:1,runId,plan,members,
+    extracted:members.filter(x=>x.status==='extracted').map(x=>x.id),
+    leftBehind:members.filter(x=>x.status==='left-behind').map(x=>x.id),
+    injured:members.filter(x=>x.status==='extracted' && x.health<x.maxHealth).map(x=>x.id)};
+  return newHunt(save,'jungle-vey',plan,{
+    score:90,scans:3,insertionOutcome:outcome,
+    ...(wrongRun?{testSessionRunIdOverride:runId+'-foreign'}:{}),
+  });
+}
+
+test('V25 real mission return degrades one worn bracer; no fake menu or old-score degradation',()=>{
+  let save=recruitTriad(travelled());
+  save=pilot(save,'cadet-sable');
+  save=refit(save,'cadet-sable');
+  save=refit(save,'karhek');
+  save=materialForBracerV24(save,'CL7','smith-real-v25','flawless');
+  save=perform(save,{type:'forge-bracer',id:'cadet-sable',clanId:'CL7'},'wall-armory');
+  const start=clone(save);
+  assert.equal(bracers.acolyteBracerConditionV25(
+    bracers.acolyteBracerForV24(start.companionResidence,'cadet-sable')),100);
+  save=v25HuntFromRealBoundMission(save);
+  const once=bracers.acolyteBracerForV24(save.companionResidence,'cadet-sable');
+  assert.equal(once.conditionV25,92,'full health return must wear exactly 8');
+  assert.equal(once.lastWearV25.loss,8);
+  assert.equal(once.lastWearV25.missionId,'jungle-vey');
+  assert.equal(JSON.stringify(start.inventory),JSON.stringify(save.inventory),
+    'wear from a mission does not consume any material or duplicate clan marks');
+  assert.equal(save.profile.clanMarks,start.profile.clanMarks);
+  const savedAgain=saves.parseSaveImport(saves.exportSave(save));
+  assert.ok(savedAgain.save,savedAgain.failure);
+  assert.equal(savedAgain.save.companionResidence.bracersV24[0].conditionV25,92);
+  save=v25HuntFromRealBoundMission(save,{health:61});
+  const wounded=bracers.acolyteBracerForV24(save.companionResidence,'cadet-sable');
+  assert.equal(wounded.conditionV25,78,'injured but extracted hunter wears 14');
+  assert.equal(wounded.lastWearV25.loss,14);
+  assert.notEqual(wounded.lastWearV25.runId,once.lastWearV25.runId,
+    'each real attempt has its own wear receipt');
+  assert.equal(residence.inspectCompanionResidence(save.companionResidence,OWNER).status,'valid');
+});
+
+test('V25 repairs only at the same physical clan workshop and consumes one source material atomically',()=>{
+  let save=recruitTriad(travelled());
+  save=pilot(save,'cadet-sable');
+  save=refit(save,'cadet-sable');
+  save=refit(save,'karhek');
+  save=materialForBracerV24(save,'CL7','smith-repair-v25','flawless');
+  save=perform(save,{type:'forge-bracer',id:'cadet-sable',clanId:'CL7'},'wall-armory');
+  save=v25HuntFromRealBoundMission(save,{health:60});
+  assert.equal(materialStockV24(save,'CL7').count,2);
+  assert.equal(bracers.acolyteBracerConditionV25(
+    bracers.acolyteBracerForV24(save.companionResidence,'cadet-sable')),86);
+  const before=JSON.stringify(save);
+  refused(save,{type:'repair-bracer',id:'cadet-sable',expectedConditionV25:86},'appearance-forge');
+  refused(save,{type:'repair-bracer',id:'cadet-sable',expectedConditionV25:86},'clan-archives');
+  refused(save,{type:'repair-bracer',id:'cadet-sable',expectedConditionV25:85},'wall-armory');
+  assert.equal(JSON.stringify(save),before,'refused repairs cannot debit materials');
+  const marks=save.profile.clanMarks;
+  save=perform(save,{type:'repair-bracer',id:'cadet-sable',expectedConditionV25:86},'wall-armory');
+  assert.equal(materialStockV24(save,'CL7').count,1);
+  assert.equal(save.profile.clanMarks,marks);
+  assert.equal(save.companionResidence.bracersV24[0].conditionV25,100);
+  assert.equal(save.companionResidence.bracersV24[0].clanId,'CL7');
+  assert.equal(save.companionResidence.bracersV24[0].lastWearV25.loss,14,
+    'repair must preserve the evidence of the preceding battle');
+  refused(save,{type:'repair-bracer',id:'cadet-sable',expectedConditionV25:100},'wall-armory');
+  assert.equal(materialStockV24(save,'CL7').count,1);
+});
+
+test('V25 an authentic runId mismatch or missing ally does not wear someone else\'s unique item',()=>{
+  let save=recruitTriad(travelled());
+  save=pilot(save,'cadet-sable');
+  save=refit(save,'cadet-sable');
+  save=refit(save,'karhek');
+  save=materialForBracerV24(save,'CL15','smith-run-v25','elite');
+  save=perform(save,{type:'forge-bracer',id:'cadet-sable',clanId:'CL15'},'wall-armory');
+  const before=JSON.stringify(save.companionResidence.bracersV24);
+  save=v25HuntFromRealBoundMission(save,{wrongRun:true});
+  assert.equal(JSON.stringify(save.companionResidence.bracersV24),before);
+  save=v25HuntFromRealBoundMission(save,{status:'left-behind'});
+  assert.equal(JSON.stringify(save.companionResidence.bracersV24),before,
+    'a missing hunter cannot have an imaginary equipped-bracer return');
+});
