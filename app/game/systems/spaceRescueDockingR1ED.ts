@@ -6,6 +6,8 @@
  */
 export const RESCUE_DOCKING_R1ED_VERSION = 1 as const;
 export const RESCUE_DOCKING_MAX_STEPS_R1ED = 32;
+/** Ordinary operations; closing/releasing remains possible through the return reserve. */
+export const RESCUE_DOCKING_OPERATION_STEPS_R1ED = RESCUE_DOCKING_MAX_STEPS_R1ED;
 export type RescueDockingPhaseR1ED =
   | 'survey' | 'approach' | 'contact' | 'clamped' | 'sealed'
   | 'equalized' | 'open' | 'clear';

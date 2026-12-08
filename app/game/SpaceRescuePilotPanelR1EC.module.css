@@ -8,7 +8,7 @@
 .metrics p{display:flex;flex-direction:column;min-width:80px;padding:.45rem .65rem;background:#17342a;border-radius:.4rem;margin:0}
 .metrics small{font-size:.72rem;color:#bed3c4}
 .controls{display:flex;gap:.5rem;flex-wrap:wrap;margin:.6rem 0}
-.panel button{background:#1b4936;color:#edf9ef;border:1px solid #85b599;border-radius:.35rem;padding:.55rem .75rem;cursor:pointer}
+.panel button{background:#1b4936;color:#edf9ef;border:1px solid #85b599;border-radius:.35rem;padding:.55rem .75rem;min-height:44px;max-width:100%;cursor:pointer}
 .panel button.primary,.primary{background:#3b7351}
 .panel button:disabled{opacity:.45;cursor:not-allowed}
 .panel button:focus-visible,.panel:focus-visible{outline:3px solid #e8c67a;outline-offset:3px}

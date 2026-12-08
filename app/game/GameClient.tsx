@@ -132,6 +132,7 @@ import { actSpaceRoutesV159, createSpaceRoutesV159, normalizeSpaceRoutesV159, sp
   spaceHullForPersonalShipV159, type SpaceRoutesActionV159, type SpaceRoutesResultV159 } from './systems/spaceRoutesV159';
 import { actSpaceHullDockServiceR1D, type SpaceHullDockActionR1D } from './systems/spaceHullDockServiceR1D';
 import { spaceRescueCrewProofR1E } from './systems/spaceRescueCrewProofR1E';
+import { spaceRescueClanVisitRefusalR1E } from './systems/spaceRescueContinuityR1E';
 import { pendingSpaceTravelContactV1, resolveSpaceTravelContactV1, spaceTravelAdvanceBlockedV1, spaceRescueContactBlockedV1, type SpaceTravelContactResolutionV1, type SpaceTravelContactV1 as SpaceTravelContactStateV1 } from './systems/spaceTravelBoardingV1';
 import type { ShipBoardingResultV1 } from './systems/shipBoardingV1';
 import SpaceTravelContactV1 from './SpaceTravelContactV1';
@@ -3220,6 +3221,10 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
       if (screen === "mobility" && saveRef.current.mobilityV1?.active && next !== "mobility") { setToast("Remise au garage ou retour de sécurité requis avant de quitter l’aire."); return; }
       if (pendingTrophyCommitRef.current) { setToast("Confirmez la sauvegarde du rite ou exportez son résultat avant de changer de lieu."); return; }
       const currentFirstTrip = saveRef.current;
+      if (next === "clan-ship" && currentFirstTrip.spaceRoutesV159?.trip &&
+          (!currentFirstTrip.clanShipDocking || currentFirstTrip.clanShipDocking.status === "free-flight")) {
+        setToast("Termine le trajet spatial et le retour du cotre avant d’approcher le Clan Ship."); return;
+      }
       if (["homeworld", "map", "mission", "briefing", "game-reserve", "clan-ship", "wolf-castle"].includes(next) &&
           firstInterstellarInFlightV173(currentFirstTrip.firstInterstellarV173, currentFirstTrip.createdAt)) {
         setScreen("first-interstellar-v173");
@@ -3272,6 +3277,9 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
 
   const openClanShip = useCallback(() => {
     const current = saveRef.current;
+    if (current.spaceRoutesV159?.trip && (!current.clanShipDocking || current.clanShipDocking.status === "free-flight")) {
+      setToast("Termine le trajet spatial et le retour du cotre avant d’approcher le Clan Ship."); return;
+    }
     if (!tribunalAccessV147(current.tribunalV147).clanShip && !tribunalClanShipDepartureV147(current.clanShipDocking?.status)) {
       setToast("Le navire de clan est fermé pendant l’exil."); return;
     }
@@ -3381,6 +3389,8 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
   const commitClanShipAction = useCallback((action: ClanShipDockingAction): boolean => {
     const current = saveRef.current;
     if (!sessionAliveRef.current || current.createdAt !== entry.ownerCreatedAt || screen !== "clan-ship" || !gameFocusedV89 || settingsOpen || archiveTransferBusy || archiveRecoveryIssue || campaignSaveBusy || resumableHunt) return false;
+    const routeRefusal = spaceRescueClanVisitRefusalR1E(current, action);
+    if (routeRefusal) { setToast(routeRefusal); return false; }
     if (action.type === 'move-room' && action.roomId === 'soins' && current.clanShipDocking?.roomId === 'hangar' &&
         current.clanShipReturnEscort?.phase === 'escorting' && current.clanShipReturnEscort.actors[0].roomId === 'hangar') {
       setToast('Accompagne toute l’équipe jusqu’au passage avant de changer de salle.'); return false;
@@ -3398,7 +3408,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     }
     setSelectedShipId(personalShipId);
     if (action.type === "undock" || action.type === "cancel-approach" ||
-        (action.type === "return-to-personal" && tribunalAccessV147(current.tribunalV147).clanShip)) {
+        (action.type === "return-to-personal" && !current.spaceRoutesV159?.trip && tribunalAccessV147(current.tribunalV147).clanShip)) {
       setHubLocation("deck"); setScreen("deck");
     }
     setToast(result.message);

@@ -1,7 +1,9 @@
 # SYS-02 — R1E-C1 et R1E-D1 : vol tactique du cotre et rendez-vous de sas
 
+**Actualisation du 8 décembre :** le [bilan de continuité et validation](SYS02-CONTINUITE-REPRISE-VALIDATION-R1E-20261208.md) décrit les correctifs réunis, les 204 tests locaux et les 8 groupes Chromium exécutés dans un harness isolé. Les sections ci-dessous restent la spécification de ces prototypes ; l’évacuation physique demeure à produire.
+
 **Date : 8 décembre 2026. Lot ajouté à la PR #278 (brouillon, non fusionnée).**
-**Statut : code R1E-C1/D1 écrit en branche, tests ajoutés. TypeScript, GitHub Actions et recette navigateur sur le commit final NON CERTIFIÉS.**
+**Statut actuel : prototype codé et testé localement ; voir le bilan courant pour la compilation, les empreintes et le parcours Chromium. GitHub Actions et recette intégrale de campagne restent à qualifier sur la version publiée.**
 **Ne PAS déclarer « secouru » ou « vaisseau intact après mission » tant que le cycle R1E-E–I n'a pas été réellement implémenté.**
 
 ## 1. Pourquoi ce lot est distinct du simple SOS
@@ -99,7 +101,7 @@ Dans la branche de PR #278 :
 - `tests/space-rescue-docking-r1ed.test.mjs` : 6 tests de préconditions, arrimage complet, joint instable, pinces, anti-fraude et UI.
 - `.github/workflows/sys02-route-return.yml` inclut ces tests et les nouveaux modules/TSX dans le typecheck et ESLint.
 
-**Non certifiés à ce stade :** résultat GitHub Actions sur le SHA définitif, navigateur dans les trois modes d'entrée, accessibilité clavier/manette/tactile, performances, images 1:1, vraie physique orbitale et réaction des personnes, test d'import après plusieurs périodes chronologiques et séquences en monde ouvert.
+**Qualification actuelle :** les 15 tests C1/D1 passent dans la suite de 204 tests. Le parcours Chromium couvre les consoles, le clavier, la reprise et la disposition mobile. Résultat GitHub Actions sur le SHA définitif, parcours intégral de campagne, manette, appareil tactile, lecteur d’écran, performances, images 1:1, vraie physique orbitale, personnes et périodes chronologiques restent à vérifier séparément.
 
 ## 9. Parcours cible complet après ces deux verticales
 

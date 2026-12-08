@@ -1,0 +1,47 @@
+{
+  "scope": "Isolated production SpaceRoutesPanelV159, rescue components and reducers; real campaign import/export. Storage-failure injection is in the harness, not a full GameClient run.",
+  "node": "v24.22.3",
+  "browser": "158.0.8127.0",
+  "commit": "10219e71ddbbda18ee48ca105ef57520af9000be",
+  "worktree": "M  .github/workflows/sys02-route-return.yml\nM  app/game/ClanShipHub.tsx\nM  app/game/GameClient.tsx\nM  app/game/SpaceRescueDockingPanelR1ED.module.css\nM  app/game/SpaceRescueDockingPanelR1ED.tsx\nM  app/game/SpaceRescueHomingPanelR1E.tsx\nM  app/game/SpaceRescuePilotPanelR1EC.module.css\nM  app/game/SpaceRescuePilotPanelR1EC.tsx\nM  app/game/SpaceRescueSafeReturnPanelR1E.tsx\nM  app/game/SpaceRescueSortiePanelR1EB.module.css\nM  app/game/SpaceRescueSortiePanelR1EB.tsx\nM  app/game/save.ts\nM  app/game/systems/spaceRescueDockingR1ED.ts\nM  app/game/systems/spaceRescuePilotR1EC.ts\nM  app/game/systems/spaceRescueSortieR1EB.ts\nM  app/game/systems/spaceRoutesV159.ts\nA  scripts/qa-space-rescue-browser-r1e.mjs\nA  tests/browser/space-rescue-r1e/fixture.tsx\nM  tests/space-hull-supply-r1d.test.mjs\nM  tests/space-rescue-clan-roster-r1e.test.mjs\nM  tests/space-rescue-docking-r1ed.test.mjs\nM  tests/space-rescue-homing-r1e.test.mjs\nM  tests/space-rescue-pilot-r1ec.test.mjs\nA  tests/space-rescue-return-budget-r1e.test.mjs\nM  tests/space-rescue-sortie-r1eb.test.mjs\n?? app/game/systems/spaceRescueContinuityR1E.ts\n?? tests/helpers/space-rescue-campaign-r1e.mjs\n?? tests/space-rescue-continuity-r1e.test.mjs",
+  "sourceSha256": {
+    "app/game/SpaceRoutesPanelV159.tsx": "bc55f5835b5088b491c860d3f82329a14926f4a70a43fcd8ea198884f8731c61",
+    "app/game/SpaceRescuePilotPanelR1EC.tsx": "7d57b4a59bcb72b34f341444e1235f9d343a7592577c3fee2af512dc2967e733",
+    "app/game/SpaceRescueDockingPanelR1ED.tsx": "0c62a187b133f4f0f5444d8c17ebe621a1c57e4a80bbfe7b0782cfd26424b026",
+    "app/game/SpaceRescueSortiePanelR1EB.tsx": "a048779ea5109c24a869e6ff05b09ba158263f18e3d211e7bb266d9aea027c16",
+    "app/game/SpaceRescueSafeReturnPanelR1E.tsx": "35164aeccb3f175f68832c7bd6d51a0565ad817fc6fdd7743026a241a2325e95",
+    "app/game/systems/spaceRescueSafeReturnR1E.ts": "726dff703833bef1dcd38b9e7ad4a09091a4ad70c95af27a25c8a2471eb4875a",
+    "app/game/systems/spaceTravelBoardingV1.ts": "694f2f903d381c3d7a3230f4a3ffb6eee45a3639ff0979cd79e11d45e199e350",
+    "app/game/SpaceRescueHomingPanelR1E.tsx": "b14da903398730323e2f82b0d50188219c0f9bc891676adfbfda47189ae82595",
+    "app/game/SpaceRescueHomingPanelR1E.module.css": "a69fb95fbb0ed4da271dc5b4e88229fbc553d2311569b9306340bc6d21781233",
+    "app/game/systems/spaceRescueHomingR1E.ts": "b51df26e527c7e93fc7e5d8a851f95a517eaabf46bd86eb3fb13d7bc63aa3f4d",
+    "app/game/SpaceRescuePilotPanelR1EC.module.css": "04192a36ff7c61752ce67348b5e3b6b9c3f8807fdecfd1631bc001f4a68bcac9",
+    "app/game/SpaceRescueDockingPanelR1ED.module.css": "4b8a86429566647efbe1974607ffa8e2620c469c9fe9b93442bf8a4ddfa51d2f",
+    "app/game/SpaceRescueSortiePanelR1EB.module.css": "45f99b9a92ce5285aba2792f05eab8d48e2227a08580d0a36afda6c6a25f46f2",
+    "tests/browser/space-rescue-r1e/fixture.tsx": "6ff3a5d3fb0bb55c09e727ac992d1dee47f933f66da88494840b7675bdaacf9f",
+    "tests/helpers/space-rescue-campaign-r1e.mjs": "094267182910a926da82257a9fae9c4c55107997605d8e52e007b924c9149f0d",
+    "scripts/qa-space-rescue-browser-r1e.mjs": "8f9058868bfbffd2ec50b9e8c49f278688c2e0986af9d244517153c3b608e436",
+    "app/game/systems/spaceRoutesV159.ts": "3254d68516eb7e92c5c5c5a07656d3aedde8b5ae5dd8f0a30346d0ac8d8ddffd",
+    "app/game/systems/spaceRescueSortieR1EB.ts": "28733a8f18a2b7cf86b2d4c255674528c69f2e0f853a71af9a086339877f8f7e",
+    "app/game/systems/spaceRescuePilotR1EC.ts": "4fa8ce67ca9c49524250aeb2e33ebc61c5c91aacdb81981c603042b7d7993576",
+    "app/game/systems/spaceRescueDockingR1ED.ts": "662737ac83ac79d7f9b1eee087706f0c61ab0b05ccaea00167dec5705aa2a623"
+  },
+  "checks": [
+    "Reservation storage refusal: no fee, no record, saved campaign unchanged.",
+    "Paid reservation/import, Tab focus and keyboard manual flight, repeat suppression, bounds, exactly one dispatched command for child-button Space, hazard avoided.",
+    "Dock scan conceals target; visual separation 240.8→120.4→0.0px; two clamps, pressure/open, full campaign reload, safe closure and piloted return without extraction or hull repair.",
+    "Docking step budget recovered through 12 explicit safe commands, including reload mid-separation; only the safe command enabled.",
+    "Pilot budget reached at 80 commands: physical origin cancellation remains possible without resetting history.",
+    "Production hostile/report guard rejects reservation and new operations, but allows 7 explicit safe-return commands for an already active cutter; simulated unsettled-report context stays pending.",
+    "320px viewport: full route panel has no horizontal page overflow; rendered rescue buttons are at least 66.8px high under production CSS.",
+    "Two simultaneous pilot consoles plus radio use unique SVG gradient IDs."
+  ],
+  "errors": [],
+  "screenshots": [
+    "01-sas-avant-scan.png",
+    "02-sas-ouvert.png",
+    "03-retour-sans-extraction.png",
+    "04-mobile-320px.png"
+  ],
+  "passed": true
+}

@@ -15,6 +15,7 @@ on:
       - "app/game/systems/spaceRescuePilotR1EC.ts"
       - "app/game/systems/spaceRescueDockingR1ED.ts"
       - "app/game/systems/spaceRescueSafeReturnR1E.ts"
+      - "app/game/systems/spaceRescueContinuityR1E.ts"
       - "app/game/SpaceRescueSortiePanelR1EB.tsx"
       - "app/game/SpaceRescuePilotPanelR1EC.tsx"
       - "app/game/SpaceRescueSafeReturnPanelR1E.tsx"
@@ -44,6 +45,20 @@ on:
       - "tests/space-rescue-docking-r1ed.test.mjs"
       - "tests/space-rescue-safe-return-r1e.test.mjs"
       - "tests/space-rescue-contact-lock-r1e.test.mjs"
+      - "tests/space-rescue-return-budget-r1e.test.mjs"
+      - "tests/space-rescue-continuity-r1e.test.mjs"
+      - "tests/browser/space-rescue-r1e/**"
+      - "scripts/qa-space-rescue-browser-r1e.mjs"
+      - "tests/helpers/space-rescue-campaign-r1e.mjs"
+      - "tests/helpers/homeworld-scene-ssr-v78.mjs"
+      - "tests/helpers/ship-receipt-v161.mjs"
+      - "tests/clan-ship-docking.test.mjs"
+      - "tests/clan-ship-save.test.mjs"
+      - "tests/clan-ship-operations-save.test.mjs"
+      - "tests/save-storage-status.test.mjs"
+      - "package.json"
+      - "package-lock.json"
+      - "tsconfig.json"
       - "tests/clan-ship-space-battle-v1.test.mjs"
       - "tests/space-routes-v159.test.mjs"
       - "tests/space-travel-boarding-v1.test.mjs"
@@ -69,7 +84,7 @@ jobs:
     env:
       ELECTRON_SKIP_BINARY_DOWNLOAD: "1"
       NEXT_TELEMETRY_DISABLED: "1"
-      NODE_OPTIONS: "--max-old-space-size=6144"
+      NODE_OPTIONS: "--max-old-space-size=3072"
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -85,7 +100,6 @@ jobs:
             /tests/
             /scripts/
             /types/
-            /data/
             /.openai/hosting.json
             /build/sites-vite-plugin.ts
             /content/the-pit/les-masques-brises/art-index.v1.json
@@ -112,6 +126,10 @@ jobs:
           tests/space-travel-boarding-v1.test.mjs
           tests/space-route-incident-battle-v1.test.mjs
           tests/clan-ship-space-battle-v1.test.mjs
+          tests/clan-ship-docking.test.mjs
+          tests/clan-ship-save.test.mjs
+          tests/clan-ship-operations-save.test.mjs
+          tests/save-storage-status.test.mjs
       - name: SYS-02 reversed route, safe thrust, durable return and SSR
         run: >-
           node --experimental-strip-types --test --test-reporter=spec --test-concurrency=1
@@ -125,6 +143,8 @@ jobs:
           tests/space-rescue-docking-r1ed.test.mjs
           tests/space-rescue-safe-return-r1e.test.mjs
           tests/space-rescue-contact-lock-r1e.test.mjs
+          tests/space-rescue-return-budget-r1e.test.mjs
+          tests/space-rescue-continuity-r1e.test.mjs
       - name: Generate Next.js route types
         run: node node_modules/next/dist/bin/next typegen
       - name: TypeScript project contract
@@ -143,6 +163,7 @@ jobs:
           app/game/systems/spaceRescuePilotR1EC.ts
           app/game/systems/spaceRescueDockingR1ED.ts
           app/game/systems/spaceRescueSafeReturnR1E.ts
+          app/game/systems/spaceRescueContinuityR1E.ts
           app/game/systems/spaceRouteIncidentBattleV1.ts
           app/game/systems/clanShipSpaceBattleV1.ts
           app/game/SpaceRoutesPanelV159.tsx
@@ -157,3 +178,19 @@ jobs:
           app/game/SpaceRouteIncidentBattleHandoffV1.tsx
           app/game/ClanShipSpaceBattleV1.tsx
           app/game/GameClient.tsx
+          scripts/qa-space-rescue-browser-r1e.mjs
+          tests/browser/space-rescue-r1e/fixture.tsx
+      - name: Install pinned Chromium for rescue browser checks
+        run: node node_modules/playwright-core/cli.js install --with-deps chromium
+      - name: Rescue cockpit, airlock and save recovery in Chromium
+        env:
+          QA_RESCUE_OUTPUT: ${{ runner.temp }}/sys02-space-rescue-browser
+        run: node scripts/qa-space-rescue-browser-r1e.mjs
+      - name: Upload rescue browser report and screenshots
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: sys02-rescue-browser-${{ github.event.pull_request.head.sha || github.sha }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/sys02-space-rescue-browser/
+          if-no-files-found: warn
+          retention-days: 14

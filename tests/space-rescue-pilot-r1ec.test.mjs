@@ -1,8 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
 import {homeworldSceneSsrV78} from './helpers/homeworld-scene-ssr-v78.mjs';
-import {playShipAcquisitionV161} from './helpers/ship-receipt-v161.mjs';
+import {createRescueCampaignR1E,rescueCampaignCheckpointR1E} from './helpers/space-rescue-campaign-r1e.mjs';
 
 const qa=homeworldSceneSsrV78();
 const radio=qa.load('app/game/systems/spaceRescueHomingR1E.ts');
@@ -11,16 +10,14 @@ const sortie=qa.load('app/game/systems/spaceRescueSortieR1EB.ts');
 const pilot=qa.load('app/game/systems/spaceRescuePilotR1EC.ts');
 const hull=qa.load('app/game/systems/spaceRouteHullR1C.ts');
 const saves=qa.load('app/game/save.ts');
+const crew=qa.load('app/game/systems/spaceRescueCrewProofR1E.ts');
 const owner='2026-12-08T15:15:00.000Z';
-const starter=saves.defaultSave(owner);
-starter.profile.rankId='blooded';starter.profile.honor=300;
-const owned=playShipAcquisitionV161(qa,starter);
+const owned=createRescueCampaignR1E(qa,owner);
 const ship=routes.spacePersonalShipV159(owned);
 assert.ok(ship.owned&&ship.instanceId);
-const proof={ownerCreatedAt:owner,rosterRevision:11,
-  crewIds:['star-watch','black-suture','threshold-guard'],
-  postIds:['conseil','soins','hangar']};
-const context={ownerCreatedAt:owner,ship,clanMarks:500,rescueCrewProof:proof};
+const proof=crew.spaceRescueCrewProofR1E(owned);
+assert.ok(proof,'the recruited officers must be available at their actual posts');
+const context={ownerCreatedAt:owner,ship,clanMarks:owned.profile.clanMarks,rescueCrewProof:proof};
 const cutter=command=>({kind:'rescue-sortie',command});
 const steering=(command,direction)=>({kind:'rescue-sortie',command,direction});
 const beacon=command=>({kind:'rescue-homing',command});
@@ -28,6 +25,8 @@ function take(raw,action,ctx=context) {
   const result=routes.actSpaceRoutesV159(raw,action,ctx);
   assert.equal(result.accepted,true,result.message);
   assert.equal(routes.inspectSpaceRoutesV159(result.state,owner).status,'valid');
+  if(action.kind==='rescue-sortie'&&action.command==='reserve')
+    assert.equal(result.clanMarksAfterRescueR1EB,ctx.clanMarks-sortie.RESCUE_SORTIE_PRICE_R1EB);
   return result.state;
 }
 function ready() {
@@ -74,6 +73,12 @@ test('R1E-C1 must be opted into while prepared and keeps R1E-B old saves readabl
   assert.equal(info(s).phase,'prepared');
   assert.equal(routes.actSpaceRoutesV159(s,cutter('configure-pilot'),context).accepted,false);
   assert.equal(routes.actSpaceRoutesV159(s,cutter('fly-leg'),context).accepted,false);
+  let legacy=ready();
+  for(const cmd of ['launch','fly-leg','recall','home-leg'])legacy=command(legacy,cmd);
+  const imported=saves.parseSaveImport(saves.exportSave(rescueCampaignCheckpointR1E(owned,legacy)));
+  assert.ok(imported.save,imported.failure);
+  assert.equal(info(imported.save.spaceRoutesV159).pilot,undefined);
+  assert.equal(info(imported.save.spaceRoutesV159).phase,'closed-no-extraction');
 });
 
 test('R1E-C1 manual arrival and home are two physical-tactical trajectories, never extraction',()=>{
@@ -124,11 +129,22 @@ test('R1E-C1 collision damages only rescue cutter and survives re-import/replay'
   const copy=structuredClone(s);
   assert.deepEqual(info(copy),info(s));
   assert.equal(routes.inspectSpaceRoutesV159(copy,owner).status,'valid');
-  const missingRoster={...owned,spaceRoutesV159:s};
-  assert.throws(()=>saves.exportSave(missingRoster),
-    'source campaign cannot export forged historical clan recruits');
-  assert.equal(saves.parseSaveImport(JSON.stringify(missingRoster)).failure,
-    'invalid-save','import also rejects missing historical clan recruits');
+  const saved=rescueCampaignCheckpointR1E(owned,s);
+  const loaded=saves.parseSaveImport(saves.exportSave(saved));
+  assert.ok(loaded.save,loaded.failure);
+  assert.deepEqual(info(loaded.save.spaceRoutesV159),info(s));
+  assert.equal(loaded.save.profile.clanMarks,owned.profile.clanMarks-sortie.RESCUE_SORTIE_PRICE_R1EB);
+  assert.equal(loaded.save.spaceRoutesV159.hullConditionsR1C[0].integrityPercent,0);
+  const reloaded=saves.parseSaveImport(saves.exportSave(loaded.save));
+  assert.ok(reloaded.save,reloaded.failure);
+  assert.equal(reloaded.save.profile.clanMarks,loaded.save.profile.clanMarks,'replay must not debit the fee twice');
+  assert.deepEqual(info(reloaded.save.spaceRoutesV159),info(s));
+  const withoutRecruit=structuredClone(saved);
+  withoutRecruit.clanShipOperations.recruitedNpcIds=
+    withoutRecruit.clanShipOperations.recruitedNpcIds.filter(id=>id!=='star-watch');
+  assert.throws(()=>saves.exportSave(withoutRecruit),/invalid campaign save/);
+  assert.equal(saves.parseSaveImport(JSON.stringify(withoutRecruit)).failure,'invalid-save',
+    'the same receipt must fail when its historical crew is absent');
 });
 
 test('R1E-C1 overburn at 2 throttle must fail without fuel loss or hidden movement',()=>{
@@ -203,6 +219,11 @@ test('R1E-C1 navigation is not a timeline advance, rescue or extra player ship',
   assert.equal(s.location.kind,'route');
   assert.equal(s.hullConditionsR1C[0].hullInstanceId,ship.instanceId);
   assert.equal(s.rescueSortieLogR1EB.length,1);
-  assert.match(readFileSync('app/game/SpaceRescuePilotPanelR1EC.tsx','utf8'),/data-rescue-pilot-r1ec/);
-  assert.match(readFileSync('app/game/SpaceRescuePilotPanelR1EC.tsx','utf8'),/aria-label/);
+  const checkpoint=rescueCampaignCheckpointR1E(owned,s);
+  const imported=saves.parseSaveImport(saves.exportSave(checkpoint));
+  assert.ok(imported.save,imported.failure);
+  assert.deepEqual(imported.save.shipAcquisitionV89,owned.shipAcquisitionV89);
+  assert.equal(imported.save.profile.playTimeSeconds,owned.profile.playTimeSeconds);
+  assert.deepEqual(imported.save.missionProgress,owned.missionProgress);
+  assert.equal(imported.save.spaceRoutesV159.trip.tripId,s.trip.tripId);
 });

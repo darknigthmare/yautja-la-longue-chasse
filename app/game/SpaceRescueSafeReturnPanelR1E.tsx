@@ -1,7 +1,7 @@
 "use client";
 
 import {useId} from 'react';
-import type {RescueSortieReadoutR1EB} from './systems/spaceRescueSortieR1EB';
+import {rescueSortieReturnRequiredR1EB, type RescueSortieReadoutR1EB} from './systems/spaceRescueSortieR1EB';
 import {nextRescueSafeReturnR1E} from './systems/spaceRescueSafeReturnR1E';
 import type {SpaceRoutesActionV159} from './systems/spaceRoutesV159';
 import styles from './SpaceRescueSortiePanelR1EB.module.css';
@@ -17,9 +17,12 @@ export default function SpaceRescueSafeReturnPanelR1E({
   const next = nextRescueSafeReturnR1E(readout);
   if (!next) return null;
   const returning = readout.safeReturnSteps !== undefined;
-  return <section aria-labelledby={titleId} data-rescue-safe-return-r1e
+  const required = rescueSortieReturnRequiredR1EB(readout);
+  return <section className={styles.returnProcedure} aria-labelledby={titleId} data-rescue-safe-return-r1e
+    data-rescue-return-required={required?true:undefined}
     data-return-steps={readout.safeReturnSteps ?? 0}>
     <h4 id={titleId}>{returning ? 'Retour guidé engagé' : 'Retour guidé au hangar'}</h4>
+    {required&&!returning&&<p role="status">Limite de manœuvres atteinte : sécurise le sas et ramène le cotre.</p>}
     <p>{returning
       ? 'Poursuis les manœuvres indiquées. Le sas doit être dégagé avant le trajet de retour.'
       : 'Engager cette procédure met fin aux opérations sur le signal. L’équipage guide le dégagement du sas et le retour, une manœuvre à la fois.'}</p>

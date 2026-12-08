@@ -1,5 +1,7 @@
 # SYS-02 R1E — Retour du cotre, journaux saturés et reprise après abordage
 
+**Bilan ultérieur du même jour :** [continuité des coques et validation Chromium](SYS02-CONTINUITE-REPRISE-VALIDATION-R1E-20261208.md). Les contrôles navigateur y sont désormais exécutés dans un harness isolé ; les limitations historiques de cette fiche restent datées. Les vrais transferts physiques demeurent à produire.
+
 **8 décembre 2026 — correction du prototype R1E-B/C1/D1, préparée pour la PR #278.**
 
 Cette livraison prolonge le [pilotage et le sas tactiques](SYS02-PILOTAGE-SAS-TACTIQUE-R1E-C1-D1-20261208.md). Le cotre reste une création originale du jeu, avec une mobilisation à **180 marques**, deux places passagers prévues, une couchette médicale prévue, quatre unités cargo prévues et **aucune capacité de remorquage**. Ce lot ne modifie ni son acquisition ni ses capacités et ne crée aucun passager.

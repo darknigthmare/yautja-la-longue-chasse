@@ -5,11 +5,11 @@
 .radar{max-width:680px;margin:.7rem auto}
 .radar svg{width:100%;height:auto;display:block}
 .metrics{display:flex;flex-wrap:wrap;gap:.45rem;margin:.75rem 0}
-.metrics div{background:#21333b;padding:.48rem .6rem;border-radius:.35rem;min-width:135px}
+.metrics div{background:#21333b;padding:.48rem .6rem;border-radius:.35rem;min-width:min(135px,100%);max-width:100%;overflow-wrap:anywhere;box-sizing:border-box}
 .metrics dt{color:#afcbd2;font-size:.75rem}
 .metrics dd{margin:.2rem 0 0;font-weight:650}
 .controls{display:flex;flex-wrap:wrap;gap:.5rem;margin:.65rem 0}
-.panel button{background:#234e55;color:#f5fbfb;border:1px solid #8cc4c5;padding:.6rem .8rem;border-radius:.35rem;cursor:pointer}
+.panel button{background:#234e55;color:#f5fbfb;border:1px solid #8cc4c5;padding:.6rem .8rem;border-radius:.35rem;min-height:44px;max-width:100%;cursor:pointer}
 .panel button:disabled{opacity:.45;cursor:not-allowed}
 .panel button.primary,.primary{background:#326577}
 .panel button:focus-visible{outline:3px solid #e8c67a;outline-offset:3px}

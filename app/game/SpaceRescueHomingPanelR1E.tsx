@@ -20,6 +20,7 @@ export default function SpaceRescueHomingPanelR1E({origin,record,crewReady,disab
   onAction:(action:SpaceRoutesActionV159)=>SpaceRoutesResultV159;
 }) {
   const titleId=useId();
+  const sweepId=useId();
   const [message,setMessage]=useState("");
   const r=rescueHomingReadoutR1E(record,origin);
   const canAct=!disabled&&r.ordersUsed<24;
@@ -35,7 +36,7 @@ export default function SpaceRescueHomingPanelR1E({origin,record,crewReady,disab
     setMessage(outcome.message);
   };
   const key=(e:KeyboardEvent<HTMLElement>)=>{
-    if(e.repeat||!canAct)return;
+    if(e.target!==e.currentTarget||!canAct)return;
     const codes:Record<string,SpaceRoutesActionV159>={
       ArrowLeft:{kind:'rescue-homing',command:'turn',direction:-1},
       ArrowRight:{kind:'rescue-homing',command:'turn',direction:1},
@@ -46,6 +47,7 @@ export default function SpaceRescueHomingPanelR1E({origin,record,crewReady,disab
     const cmd=codes[e.code];
     if(!cmd)return;
     e.preventDefault();e.stopPropagation();
+    if(e.repeat||!searching)return;
     issue(cmd);
   };
   return <section className={styles.panel} data-rescue-homing-r1e data-radio-phase={r.phase}
@@ -60,7 +62,7 @@ export default function SpaceRescueHomingPanelR1E({origin,record,crewReady,disab
       aria-label={`Signal direction ${r.bearing}, fréquence ${r.band}, qualité ${r.quality} %, statut ${r.phase}`}>
       <svg viewBox="0 0 320 144" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
         <defs>
-          <linearGradient id="rescueRadarSweepR1E" x1="0" y1="0" x2="1" y2="1">
+          <linearGradient id={sweepId} x1="0" y1="0" x2="1" y2="1">
             <stop offset="0" stopColor="#284f47" stopOpacity=".4"/>
             <stop offset="1" stopColor="#91d3b1" stopOpacity=".04"/>
           </linearGradient>
@@ -70,7 +72,7 @@ export default function SpaceRescueHomingPanelR1E({origin,record,crewReady,disab
         <path d="M25 117 A135 135 0 0 1 295 117 M67 117 A93 93 0 0 1 253 117 M110 117 A50 50 0 0 1 210 117"
           fill="none" stroke="#417b65" strokeWidth="1" strokeDasharray="3 4"/>
         <path d={`M160 116 L${beamX.toFixed(2)} ${beamY.toFixed(2)} L160 116`}
-          fill="url(#rescueRadarSweepR1E)" stroke="#a9e3ad" strokeWidth="2"/>
+          fill={`url(#${sweepId})`} stroke="#a9e3ad" strokeWidth="2"/>
         <circle cx="160" cy="116" r="6" fill="#ade7c4" />
         <path d="M153 124 L167 124" stroke="#d7f0dc" strokeWidth="1.5"/>
         {r.phase!=='search'&&<>

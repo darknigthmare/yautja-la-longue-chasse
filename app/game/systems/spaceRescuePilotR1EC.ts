@@ -8,6 +8,8 @@
  */
 export const RESCUE_PILOT_R1EC_VERSION = 1 as const;
 export const RESCUE_PILOT_MAX_TICKS_R1EC = 80;
+/** Ordinary operations; the sortie owns a separate, bounded return reserve. */
+export const RESCUE_PILOT_OPERATION_TICKS_R1EC = RESCUE_PILOT_MAX_TICKS_R1EC;
 export type RescuePilotAxisR1EC = -2 | -1 | 0 | 1 | 2;
 export type RescuePilotThrottleR1EC = 0 | 1 | 2;
 export type RescuePilotHazardR1EC = 'debris' | 'ion' | 'wreck-fragments';

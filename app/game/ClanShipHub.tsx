@@ -88,6 +88,9 @@ export default function ClanShipHub({ state, save, selectedShipId, suspended, te
   const signature = `${state.ownerCreatedAt}:${state.status}:${state.roomId}:${state.personalShipId}`;
   const error = failure?.signature === signature ? failure.message : "";
   const aboard = state.status === "aboard";
+  // Older saves could contain an active route and an unfinished clan visit.
+  // Keep the route intact and expose only the existing exit transitions.
+  const routeRecovery = !temporarySession && !!save.spaceRoutesV159?.trip;
   const status = STATUS[state.status];
   const personalId = state.status === "free-flight" ? selectedShipId : state.personalShipId;
   const personal = shipForId(personalId);
@@ -111,14 +114,14 @@ export default function ClanShipHub({ state, save, selectedShipId, suspended, te
     };
   }, [createSceneAudio, save.createdAt]);
   useEffect(() => {
-    operationsAudioRef.current?.sync(operations, aboard && !suspended && !document.hidden && document.hasFocus());
-  }, [operations, aboard, suspended]);
+    operationsAudioRef.current?.sync(operations, aboard && !routeRecovery && !suspended && !document.hidden && document.hasFocus());
+  }, [operations, aboard, routeRecovery, suspended]);
   const actOperations = useCallback((action: ClanShipOperationsAction) => {
-    if (suspended || !onOperations || !operations) return false;
+    if (suspended || routeRecovery || !onOperations || !operations) return false;
     const accepted = onOperations(action);
     operationsAudioRef.current?.issued(operations, action, accepted);
     return accepted;
-  }, [onOperations, operations, suspended]);
+  }, [onOperations, operations, routeRecovery, suspended]);
 
   const act = useCallback((action: ClanShipDockingAction) => {
     if (suspended) return false;
@@ -131,7 +134,7 @@ export default function ClanShipHub({ state, save, selectedShipId, suspended, te
   const clanShipClosed = !tribunalAccessV147(save.tribunalV147).clanShip;
   const goBack = useCallback(() => {
     if (suspended) return;
-    if (clanShipClosed) {
+    if (clanShipClosed || routeRecovery) {
       const departure = tribunalClanShipDepartureV147(state.status);
       if (departure) act({ type: departure });
       else onExit();
@@ -144,47 +147,67 @@ export default function ClanShipHub({ state, save, selectedShipId, suspended, te
     }
     else if (state.status === "approach") act({ type: "cancel-approach" });
     else onExit();
-  }, [act, clanShipClosed, onExit, state.status, suspended]);
+  }, [act, clanShipClosed, routeRecovery, onExit, state.status, suspended]);
 
-  useMenuGamepad(rootRef, !suspended && (!aboard || clanShipClosed), `clan-ship-${state.status}`, goBack);
+  useMenuGamepad(rootRef, !suspended && (!aboard || clanShipClosed || routeRecovery), `clan-ship-${state.status}`, goBack);
 
   useEffect(() => {
-    if (suspended || (aboard && !clanShipClosed)) return;
+    if (suspended || (aboard && !clanShipClosed && !routeRecovery)) return;
     const frame = requestAnimationFrame(() => primaryRef.current?.focus({ preventScroll: true }));
     return () => cancelAnimationFrame(frame);
-  }, [state.status, suspended, aboard, clanShipClosed]);
+  }, [state.status, suspended, aboard, clanShipClosed, routeRecovery]);
 
   const onKeyDown = (event: KeyboardEvent<HTMLElement>) => {
-    if (suspended || (aboard && !clanShipClosed) || event.repeat || event.defaultPrevented || event.key !== "Escape") return;
+    if (suspended || (aboard && !clanShipClosed && !routeRecovery) || event.repeat || event.defaultPrevented || event.key !== "Escape") return;
     event.preventDefault();
     event.stopPropagation();
     goBack();
   };
 
   const enterRoomService = useCallback(() => {
-    if (suspended) return;
+    if (suspended || routeRecovery) return;
     if (state.roomId === 'conseil' && onOperations && operations) {
       operationsAudioRef.current?.open(operations, !document.hidden && document.hasFocus());
       setCrewFocus(null); setOperationsOpen(true); return;
     }
     if (room.service) onService(room.service);
-  }, [onService, onOperations, operations, room.service, state.roomId, suspended]);
+  }, [onService, onOperations, operations, room.service, state.roomId, routeRecovery, suspended]);
   const openOperations = useCallback((npcId?: ClanShipNpcId) => {
-    if (!suspended && onOperations && operations) {
+    if (!suspended && !routeRecovery && onOperations && operations) {
       operationsAudioRef.current?.open(operations, !document.hidden && document.hasFocus());
       setCrewFocus(npcId ?? null); setOperationsOpen(true);
     }
-  }, [onOperations, operations, suspended]);
+  }, [onOperations, operations, routeRecovery, suspended]);
   const closeOperations = useCallback(() => { operationsAudioRef.current?.close(); setOperationsOpen(false); }, []);
   useEffect(() => {
-    if (suspended || operationsOpen || !aboard) return;
+    if (suspended || routeRecovery || operationsOpen || !aboard) return;
     const frame = requestAnimationFrame(() => rootRef.current?.querySelector<HTMLElement>('[data-interior-world]')?.focus({ preventScroll: true }));
     return () => cancelAnimationFrame(frame);
-  }, [aboard, operationsOpen, suspended]);
+  }, [aboard, operationsOpen, routeRecovery, suspended]);
   const changeInteriorRoom = useCallback((roomId: ClanShipRoomId) => act({ type: "move-room", roomId }), [act]);
   const returnToPersonal = useCallback(() => { act({ type: "return-to-personal" }); }, [act]);
   const clearTarget = useCallback(() => setTargetRoomId(null), []);
   const targetName = ROOMS.find((entry) => entry.id === targetRoomId)?.name;
+
+  if (routeRecovery) {
+    const departure = tribunalClanShipDepartureV147(state.status);
+    const label = departure === "cancel-approach" ? "Annuler l’approche enregistrée"
+      : departure === "undock" ? "Confirmer le désamarrage enregistré"
+        : departure === "return-to-personal" ? "Clore la présence enregistrée à bord" : "Reprendre le trajet";
+    return <section ref={rootRef} className={styles.hub} aria-label="Reprise du trajet spatial"
+      aria-hidden={suspended || undefined} data-clan-ship-status={state.status}
+      data-space-route-visit-recovery onKeyDown={onKeyDown}>
+      <div className={styles.dockingPanel}>
+        <h1>Un trajet spatial reste ouvert</h1>
+        <p>Cette ancienne sauvegarde conserve aussi une escale au Clan Ship.
+          Termine les étapes de sortie enregistrées pour reprendre le trajet et son éventuelle mission de secours.</p>
+        <p>Le journal de route, la coque et le cotre restent conservés. Les services du clan attendent la fin de cette reprise.</p>
+        <button ref={primaryRef} type="button" className={styles.primaryButton} disabled={suspended}
+          data-clan-ship-action={departure ?? undefined} onClick={goBack}>{label}</button>
+        {error && <p role="status">{error}</p>}
+      </div>
+    </section>;
+  }
 
   if (clanShipClosed) {
     const departure = tribunalClanShipDepartureV147(state.status);

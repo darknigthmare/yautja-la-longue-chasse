@@ -86,6 +86,7 @@ function earnedCrew(){
   save=act(save,'accept-mandate');
   save=interior(save,'ship-triage-route');
   save=interior(save,'ship-seal-check');
+  save=field(save,'field-jungle-survey');
   save=field(save,'field-ice-route');
   for(const id of ['star-watch','black-suture','threshold-guard']){
     const def=ops.CLAN_SHIP_RECRUITS.find(item=>item.id===id);

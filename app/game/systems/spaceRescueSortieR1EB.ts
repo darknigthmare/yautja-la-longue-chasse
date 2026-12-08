@@ -10,11 +10,11 @@ import {
   type RescueHomingOriginR1E,
 } from './spaceRescueHomingR1E';
 import {
-  initialRescuePilotR1EC, stepRescuePilotR1EC,
+  initialRescuePilotR1EC, stepRescuePilotR1EC, RESCUE_PILOT_MAX_TICKS_R1EC,
   type RescuePilotCommandR1EC, type RescuePilotReadoutR1EC,
 } from './spaceRescuePilotR1EC';
 import {
-  initialRescueDockingR1ED, stepRescueDockingR1ED,
+  initialRescueDockingR1ED, stepRescueDockingR1ED, RESCUE_DOCKING_MAX_STEPS_R1ED,
   type RescueDockingOrderR1ED, type RescueDockingReadoutR1ED,
 } from './spaceRescueDockingR1ED';
 import {nextRescueSafeReturnR1E} from './spaceRescueSafeReturnR1E';
@@ -22,6 +22,7 @@ import {nextRescueSafeReturnR1E} from './spaceRescueSafeReturnR1E';
 export const RESCUE_SORTIE_R1EB_VERSION = 1 as const;
 export const RESCUE_SORTIE_PRICE_R1EB = 180 as const;
 export const RESCUE_SORTIE_MAX_ORDERS_R1EB = 96;
+export const RESCUE_SORTIE_OPERATION_ORDERS_R1EB = RESCUE_SORTIE_MAX_ORDERS_R1EB;
 /** Separate reserve: old full journals remain readable and can still fly home. */
 export const RESCUE_SORTIE_RETURN_STEPS_R1EB = 32;
 export const RESCUE_SORTIE_MAX_REPLAY_ORDERS_R1EB =
@@ -96,6 +97,29 @@ const isDockingOrder = (command:RescueSortieOrderR1EB):command is RescueDockingO
   command.kind.startsWith('dock-');
 const isPilotOrder = (command:RescueSortieOrderR1EB):command is RescuePilotCommandR1EC =>
   command.kind.startsWith('pilot-');
+
+/** Shared UI signal. Reaching a normal cap must expose the preserved return path. */
+export function rescueSortieReturnRequiredR1EB(readout: RescueSortieReadoutR1EB): boolean {
+  return readout.phase !== 'closed-no-extraction' && (
+    readout.safeReturnSteps !== undefined ||
+    readout.ordersUsed >= RESCUE_SORTIE_MAX_ORDERS_R1EB ||
+    (readout.pilot?.tacticalTicks ?? 0) >= RESCUE_PILOT_MAX_TICKS_R1EC ||
+    (readout.docking?.phase !== 'clear' &&
+      (readout.docking?.steps ?? 0) >= RESCUE_DOCKING_MAX_STEPS_R1ED)
+  );
+}
+
+/**
+ * Compatibility entry point for callers requesting one return maneuver. The
+ * canonical planner remains nextRescueSafeReturnR1E; never send its primitive
+ * command directly, because the journal and hostile-contact guard distinguish
+ * this explicit return step from an ordinary maneuver.
+ */
+export function rescueSortieReturnOrderR1EB(
+  readout: RescueSortieReadoutR1EB,
+): {kind:'safe-return-step'} | null {
+  return nextRescueSafeReturnR1E(readout) ? {kind:'safe-return-step'} : null;
+}
 function step(
   origin: RescueSortieOriginR1EB,
   ack: RescueCrewProofR1E,

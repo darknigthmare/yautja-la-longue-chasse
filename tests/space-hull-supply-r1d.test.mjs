@@ -126,6 +126,51 @@ test('SYS-02 R1D — repairs near 100 are clamped, destroyed hull cannot consume
   assert.equal(kitCount(broken),1,'destroyed hull does not consume a kit for fictitious resurrection');
 });
 
+test('SYS-02 R1D — repairs after SOS preserve the beacon and the campaign through reload',()=>{
+  let s=command(command(fixture(10),quote(0)),quote(1));
+  const context={ownerCreatedAt:owner,ship:{owned:true,shipId:ship.shipId,instanceId:ship.instanceId,
+    source:'recu-chantier-v89',reason:null,docked:false}};
+  const act=action=>{
+    const result=routes.actSpaceRoutesV159(s.spaceRoutesV159,action,context);
+    assert.equal(result.accepted,true,result.message);
+    s={...s,spaceRoutesV159:result.state};
+    return result;
+  };
+  act({kind:'engage',routeId:'route-oseris-nivalis'});
+  act({kind:'send-distress'});
+  const signal=structuredClone(s.spaceRoutesV159.distressLogR1C);
+  const beacon=structuredClone(s.spaceRoutesV159.trip.distressR1C);
+  for(const expected of [35,60]){
+    act({kind:'hull-diagnose'});
+    act({kind:'install-hull-kit'});
+    assert.equal(integrity(s),expected);
+    assert.equal(routes.inspectSpaceRoutesV159(s.spaceRoutesV159,owner).status,'valid');
+    const loaded=saves.parseSaveImport(saves.exportSave({...s,clanShipDocking:null}));
+    assert.ok(loaded.save,loaded.failure);
+    s=loaded.save;
+    assert.deepEqual(s.spaceRoutesV159.distressLogR1C,signal);
+    assert.deepEqual(s.spaceRoutesV159.trip.distressR1C,beacon);
+    assert.equal(s.profile.clanMarks,420,'the two purchases were paid only once');
+  }
+  assert.equal(kitCount(s),0);
+  assert.equal(routes.actSpaceRoutesV159(s.spaceRoutesV159,{kind:'send-distress'},context).accepted,false);
+  assert.equal(routes.actSpaceRoutesV159(s.spaceRoutesV159,{kind:'install-hull-kit'},context).accepted,false);
+  for(const mutate of [
+    state=>{delete state.shipHullSuppliesR1D;},
+    state=>{state.shipHullSuppliesR1D.uses[0].tripId='voyage-v159-1';},
+    state=>{state.hullConditionsR1C[0].hullInstanceId='another-hull';},
+    state=>{delete state.distressLogR1C;},
+    state=>{state.distressLogR1C=[];},
+  ]){
+    const forged=structuredClone(s.spaceRoutesV159);mutate(forged);
+    assert.equal(routes.inspectSpaceRoutesV159(forged,owner).status,'invalid-save');
+  }
+  act({kind:'cancel-before-movement'});
+  assert.equal(s.spaceRoutesV159.trip,null);
+  assert.equal(s.spaceRoutesV159.retreatLogV1.at(-1).outcome,'cancelled-before-movement');
+  assert.equal(integrity(s),60);
+});
+
 test('SYS-02 R1D — damaged hull and purchased kits survive SaveGame export/import with unchanged marks',()=>{
   let s=command(fixture(38),quote(0));
   s=command(s,{kind:'diagnose-hull'});

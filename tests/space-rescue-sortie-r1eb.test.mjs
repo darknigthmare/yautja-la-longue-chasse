@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {homeworldSceneSsrV78} from './helpers/homeworld-scene-ssr-v78.mjs';
-import {playShipAcquisitionV161} from './helpers/ship-receipt-v161.mjs';
+import {createRescueCampaignR1E,rescueCampaignCheckpointR1E} from './helpers/space-rescue-campaign-r1e.mjs';
 
 const qa=homeworldSceneSsrV78();
 const sorties=qa.load('app/game/systems/spaceRescueSortieR1EB.ts');
@@ -9,16 +9,15 @@ const radio=qa.load('app/game/systems/spaceRescueHomingR1E.ts');
 const routes=qa.load('app/game/systems/spaceRoutesV159.ts');
 const hull=qa.load('app/game/systems/spaceRouteHullR1C.ts');
 const saves=qa.load('app/game/save.ts');
+const crew=qa.load('app/game/systems/spaceRescueCrewProofR1E.ts');
 const owner='2026-12-08T12:45:00.000Z';
-const starter=saves.defaultSave(owner);
-starter.profile.rankId='blooded';starter.profile.honor=250;
-const owned=playShipAcquisitionV161(qa,starter);
+const owned=createRescueCampaignR1E(qa,owner);
+owned.profile.clanMarks=360; // Opening test balance: two reservations worth of marks.
 const ship=routes.spacePersonalShipV159(owned);
 assert.ok(ship.owned && ship.instanceId);
-const proof={ownerCreatedAt:owner,rosterRevision:11,
-  crewIds:['star-watch','black-suture','threshold-guard'],
-  postIds:['conseil','soins','hangar']};
-const context={ownerCreatedAt:owner,ship,clanMarks:360,rescueCrewProof:proof};
+const proof=crew.spaceRescueCrewProofR1E(owned);
+assert.ok(proof);
+const context={ownerCreatedAt:owner,ship,clanMarks:owned.profile.clanMarks,rescueCrewProof:proof};
 const sortie=command=>({kind:'rescue-sortie',command});
 const homing=command=>({kind:'rescue-homing',command});
 function act(state,action,ctx=context) {
@@ -27,18 +26,18 @@ function act(state,action,ctx=context) {
   assert.equal(routes.inspectSpaceRoutesV159(result.state,owner).status,'valid');
   return result;
 }
-function distress() {
+function distress(percent=0) {
   let state=act(null,{kind:'engage',routeId:'route-oseris-nivalis'}).state;
   const damage=hull.recordSpaceRouteBattleHullR1C(undefined,{
     ownerCreatedAt:owner,hullInstanceId:ship.instanceId,shipId:ship.shipId,
-    tripId:state.trip.tripId,incidentId:'SPACE-E33',hullLeft:0,
+    tripId:state.trip.tripId,incidentId:'SPACE-E33',hullLeft:percent,
   });
   assert.ok(damage);
   state={...state,hullConditionsR1C:damage};
   return act(state,{kind:'send-distress'}).state;
 }
-function acknowledged() {
-  let s=distress();
+function acknowledged(percent=0) {
+  let s=distress(percent);
   const origin={ownerCreatedAt:owner,tripId:s.trip.tripId,routeId:s.trip.routeId,
     hullInstanceId:ship.instanceId,atLeg:s.trip.distressR1C.atLeg};
   const aim=radio.rescueHomingTargetR1E(origin);
@@ -88,6 +87,50 @@ test('absence of funds, false roster or unavailable posts cannot reserve a cutte
   assert.equal(routes.actSpaceRoutesV159(s,sortie('reserve'),
     {...context,rescueCrewProof:{...proof,rosterRevision:3}}).accepted,false);
   assert.equal(routes.actSpaceRoutesV159(s,sortie('reserve'),{...context,clanMarks:-5}).accepted,false);
+});
+
+test('a beacon left behind after moving cannot debit marks or dispatch a cutter to the wrong sector',()=>{
+  let s=acknowledged(10);
+  s=act(s,{kind:'hull-diagnose'}).state;
+  s=act(s,{kind:'hull-stabilize'}).state;
+  s=act(s,{kind:'advance'}).state;
+  assert.equal(s.trip.legsDone,1);
+  assert.equal(s.trip.distressR1C.atLeg,0);
+  const before=structuredClone(s);
+  const result=routes.actSpaceRoutesV159(s,sortie('reserve'),context);
+  assert.equal(result.accepted,false);
+  assert.equal(result.clanMarksAfterRescueR1EB,undefined);
+  assert.deepEqual(s,before);
+  assert.equal(s.rescueSortieLogR1EB,undefined);
+  assert.ok(saves.parseSaveImport(saves.exportSave(rescueCampaignCheckpointR1E(owned,s))).save);
+});
+
+test('a historical cutter at an obsolete beacon may return but cannot establish a new docking contact',()=>{
+  let s=act(acknowledged(),sortie('reserve')).state;
+  // An old version allowed the hull to move before reservation. Preserve that
+  // readable checkpoint, while preventing it from claiming a new rendezvous.
+  s.trip.legsDone=1;
+  assert.equal(routes.inspectSpaceRoutesV159(s,owner).status,'valid');
+  for(const command of ['configure-pilot','launch'])s=act(s,sortie(command)).state;
+  for(const command of ['pilot-steer','pilot-throttle'])
+    s=act(s,{kind:'rescue-sortie',command,direction:1}).state;
+  s=act(s,sortie('pilot-burn')).state;
+  for(const command of ['pilot-throttle','pilot-steer'])
+    s=act(s,{kind:'rescue-sortie',command,direction:-1}).state;
+  s=act(s,sortie('pilot-hold')).state;
+  assert.equal(routes.actSpaceRoutesV159(s,sortie('dock-start'),context).accepted,false);
+  s=act(s,sortie('recall')).state;
+  for(const command of ['pilot-steer','pilot-throttle'])
+    s=act(s,{kind:'rescue-sortie',command,direction:1}).state;
+  s=act(s,sortie('pilot-burn')).state;
+  for(const command of ['pilot-throttle','pilot-steer'])
+    s=act(s,{kind:'rescue-sortie',command,direction:-1}).state;
+  s=act(s,sortie('pilot-dock')).state;
+  assert.equal(info(s).readout.phase,'closed-no-extraction');
+  assert.equal(s.trip.legsDone,1);
+  assert.equal(s.trip.distressR1C.atLeg,0);
+  assert.equal(s.arrivals.length,0);
+  assert.ok(saves.parseSaveImport(saves.exportSave(rescueCampaignCheckpointR1E(owned,s))).save);
 });
 
 test('outbound legs burn finite fuel and reach only the beacon zone, not an extraction',()=>{
@@ -152,28 +195,46 @@ test('tampering with craft identity, owner, fuel log and impossible movement rej
 
 test('a sortie without valid radio history, or with a duplicated record, cannot import',()=>{
   const s=act(acknowledged(),sortie('reserve')).state;
+  const checkpoint=rescueCampaignCheckpointR1E(owned,s);
+  const valid=saves.parseSaveImport(saves.exportSave(checkpoint));
+  assert.ok(valid.save,valid.failure);
+  assert.equal(valid.save.profile.clanMarks,180);
+  assert.deepEqual(info(valid.save.spaceRoutesV159),info(s));
   const missingRadio=structuredClone(s);
   delete missingRadio.rescueHomingLogR1E;
   assert.equal(routes.inspectSpaceRoutesV159(missingRadio,owner).status,'invalid-save');
   const doubled=structuredClone(s);
   doubled.rescueSortieLogR1EB.push(structuredClone(doubled.rescueSortieLogR1EB[0]));
   assert.equal(routes.inspectSpaceRoutesV159(doubled,owner).status,'invalid-save');
-  const missingRoster={...owned,spaceRoutesV159:s};
-  assert.throws(()=>saves.exportSave(missingRoster),
-    'source campaign cannot export forged historical clan recruitments');
-  assert.equal(saves.parseSaveImport(JSON.stringify(missingRoster)).failure,
-    'invalid-save','import also rejects missing historical clan recruitments');
+  for(const invalidRoutes of [missingRadio,doubled]){
+    const invalid={...checkpoint,spaceRoutesV159:invalidRoutes};
+    assert.throws(()=>saves.exportSave(invalid),/invalid campaign save/);
+    assert.equal(saves.parseSaveImport(JSON.stringify(invalid)).failure,'invalid-save');
+  }
+  const missingRecruitments=structuredClone(checkpoint);
+  missingRecruitments.clanShipOperations.recruitedNpcIds=
+    missingRecruitments.clanShipOperations.recruitedNpcIds.filter(id=>id!=='star-watch');
+  assert.throws(()=>saves.exportSave(missingRecruitments),/invalid campaign save/);
+  assert.equal(saves.parseSaveImport(JSON.stringify(missingRecruitments)).failure,
+    'invalid-save','source campaign cannot forge missing historical clan recruitments');
 });
 
 test('legacy R1E-A save still parses and new sortie replay remains deterministic',()=>{
   const base=acknowledged();
   assert.equal(routes.inspectSpaceRoutesV159(base,owner).status,'valid');
+  const importedBase=saves.parseSaveImport(saves.exportSave(rescueCampaignCheckpointR1E(owned,base)));
+  assert.ok(importedBase.save,importedBase.failure);
+  assert.equal(importedBase.save.spaceRoutesV159.rescueSortieLogR1EB,undefined);
   let s=act(base,sortie('reserve')).state;
   s=act(s,sortie('launch')).state;
   s=act(s,sortie('fly-leg')).state;
   const copy=structuredClone(s);
   assert.deepEqual(info(copy).readout,info(s).readout);
   assert.equal(routes.inspectSpaceRoutesV159(copy,owner).status,'valid');
+  const imported=saves.parseSaveImport(saves.exportSave(rescueCampaignCheckpointR1E(owned,s)));
+  assert.ok(imported.save,imported.failure);
+  assert.deepEqual(info(imported.save.spaceRoutesV159),info(s));
+  assert.equal(imported.save.profile.clanMarks,180);
 });
 
 test('original craft has explicit capacity and no unimplemented towing rights',()=>{

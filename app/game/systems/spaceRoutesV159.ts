@@ -425,10 +425,15 @@ export function inspectSpaceRoutesV159(raw: unknown, ownerCreatedAt: string): {
       const beacon = t.distressR1C;
       if (!record(beacon) || !exact(beacon, ['version','hullInstanceId','atLeg']) ||
         beacon.version !== 1 || typeof beacon.hullInstanceId !== 'string' ||
-        !count(beacon.atLeg, Number(t.legsDone)) ||
-        !hullConditionsR1C?.some(entry => entry.hullInstanceId === beacon.hullInstanceId &&
-          entry.shipId === manifestShipId &&
-          entry.integrityPercent <= 15)) return invalid;
+        !count(beacon.atLeg, Number(t.legsDone))) return invalid;
+      const signalledHull = hullConditionsR1C?.find(entry =>
+        entry.hullInstanceId === beacon.hullInstanceId && entry.shipId === manifestShipId);
+      // The beacon is a historical event. A paid repair on this same trip may
+      // raise integrity above the emission threshold without erasing its SOS.
+      const repairedAfterCriticalDamage = shipHullSuppliesR1D?.hullInstanceId === beacon.hullInstanceId &&
+        shipHullSuppliesR1D.shipId === manifestShipId &&
+        shipHullSuppliesR1D.uses.some(use => use.tripId === t.tripId && use.before <= 15);
+      if (!signalledHull || (signalledHull.integrityPercent > 15 && !repairedAfterCriticalDamage)) return invalid;
       distressR1C = {version:1, hullInstanceId:beacon.hullInstanceId,atLeg:Number(beacon.atLeg)};
     }
     trip = { tripId: t.tripId, routeId: entry.id, fromSystemId: t.fromSystemId, toSystemId: t.toSystemId,
@@ -511,6 +516,7 @@ export function inspectSpaceRoutesV159(raw: unknown, ownerCreatedAt: string): {
       currentDistress.hullInstanceId !== trip.distressR1C.hullInstanceId ||
       currentDistress.atLeg !== trip.distressR1C.atLeg)) return invalid;
   }
+  if (trip?.distressR1C && !distressLogR1C.some(signal => signal.tripId === trip.tripId)) return invalid;
   const rescueHomingLogR1E: RescueHomingRecordR1E[]=[];
   if (Object.hasOwn(raw, 'rescueHomingLogR1E')) {
     if (!Array.isArray(raw.rescueHomingLogR1E) || raw.rescueHomingLogR1E.length > LOG_LIMIT ||
@@ -818,10 +824,15 @@ export function actSpaceRoutesV159(raw: unknown, action: SpaceRoutesActionV159, 
     if (action.command === 'reserve') {
       if (current || trip.returnV1 || !context.rescueCrewProof)
         return deny('Le départ du cotre exige trois postes disponibles et aucun retour déjà engagé.');
+      if (trip.legsDone !== signal.atLeg)
+        return deny('La coque a quitté la position du SOS : départ du cotre refusé. Le signal historique est conservé.');
       if (!Number.isSafeInteger(context.clanMarks) ||
         Number(context.clanMarks) < RESCUE_SORTIE_PRICE_R1EB)
         return deny('Réserve de marques insuffisante pour carburant et préparation du cotre de secours.');
     } else if (!current) return deny('Aucun cotre réservé sur ce signal.');
+    if (trip.legsDone !== signal.atLeg && ['dock-start','dock-approach','dock-clamp-port',
+      'dock-clamp-starboard','dock-seal','dock-equalize','dock-open'].includes(action.command))
+      return deny('La coque ne se trouve plus à la position du SOS. Dégage le sas si nécessaire et ramène le cotre.');
     let command:RescueSortieOrderR1EB;
     if (action.command === 'reserve') command = {kind:'reserve',proof:context.rescueCrewProof!};
     else if (action.command === 'pilot-steer' || action.command === 'pilot-throttle' || action.command === 'dock-align')
@@ -834,22 +845,27 @@ export function actSpaceRoutesV159(raw: unknown, action: SpaceRoutesActionV159, 
     const steps:Record<string,string> = {
       prepared:'Cotre original réservé : équipage confirmé et carburant préparé ; aucun décollage encore réalisé.',
       outbound:'Sortie en cours : chaque segment de vol consomme une unité de carburant.',
-      'on-station':'Le cotre atteint la zone radio. Aucun arrimage ni transfert physique de passager n’est encore implémenté.',
+      'on-station':'Le cotre est stabilisé au signal. Le poste de sas contrôle l’arrimage ; aucun occupant n’est encore transféré.',
       inbound:'Rappel engagé : le cotre doit encore parcourir les segments de retour.',
       'closed-no-extraction':'Cotre revenu au point de départ, sans évacuation ni remorquage.',
     };
     const pilot = result.readout.pilot;
     const navLine = pilot
-      ? ' Pilotage C1 : position ' + result.readout.legsFromBase + '/' + result.readout.legsRequired +
+      ? ' Pilotage manuel : position ' + result.readout.legsFromBase + '/' + result.readout.legsRequired +
         ', dérive latérale ' + pilot.lateral + ', poussée ' + pilot.throttle + '/2, ' +
         'coque du cotre ' + pilot.integrityPercent + ' %, impacts ' + pilot.impacts +
         ', actions tactiques ' + pilot.tacticalTicks + '.'
-      : ' Navigation segmentée historique sans cockpit C1.';
+      : ' Navigation segmentée historique.';
     const docking = result.readout.docking;
-    const dockingLine = docking ? ' R1E-D1 : contact ' + docking.phase +
+    const dockingPhase = docking ? ({
+      survey:'inspection', approach:'approche', contact:'contact établi', clamped:'pinces verrouillées',
+      sealed:'joint isolé', equalized:'pression équilibrée', open:'trappes ouvertes', clear:'séparation terminée',
+    } as const)[docking.phase] : '';
+    const dockingLine = docking ? ' Sas : ' + dockingPhase +
       ', séparation ' + docking.range + '/2, pinces ' +
-      (docking.portClamp ? 'P' : '-') + (docking.starboardClamp ? 'S' : '-') +
-      ', étanchéité ' + (docking.sealUnstable ? 'suspecte' : 'prévue stable') +
+      (docking.portClamp ? 'bâbord fixée' : 'bâbord libre') + ' / ' +
+      (docking.starboardClamp ? 'tribord fixée' : 'tribord libre') +
+      ', étanchéité ' + (!docking.scanned ? 'à analyser' : docking.sealUnstable ? 'suspecte' : 'prévue stable') +
       '. Aucun passager déplacé.' : '';
     const returnLine = result.readout.safeReturnSteps !== undefined
       ? ' Retour guidé : manœuvre ' + result.readout.safeReturnSteps +
@@ -860,7 +876,8 @@ export function actSpaceRoutesV159(raw: unknown, action: SpaceRoutesActionV159, 
         ? {clanMarksAfterRescueR1EB:Number(context.clanMarks) - RESCUE_SORTIE_PRICE_R1EB} : {})};
   }
   if (action.kind === 'send-distress') {
-    if (!hull || hull.integrityPercent > 15 || context.ship.docked || trip.distressR1C)
+    if (!hull || hull.integrityPercent > 15 || !context.ship.owned || context.ship.docked ||
+      context.ship.shipId !== trip.manifest.shipId || trip.distressR1C)
       return deny('Balise de détresse indisponible, déjà transmise ou coque incorrecte.');
     trip.distressR1C = { version:1, hullInstanceId:hull.hullInstanceId, atLeg:trip.legsDone };
     state.distressLogR1C = [...(state.distressLogR1C ?? []), {

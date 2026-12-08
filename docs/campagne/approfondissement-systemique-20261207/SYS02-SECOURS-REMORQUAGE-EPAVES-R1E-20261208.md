@@ -1,5 +1,7 @@
 # SYS-02 R1E — Sauvetages interstellaires, remorquage, évacuation et épaves visitées
 
+**Bilan ultérieur du même jour :** [continuité des coques et validation Chromium](SYS02-CONTINUITE-REPRISE-VALIDATION-R1E-20261208.md). Les contrôles navigateur y sont désormais exécutés dans un harness isolé ; les limitations historiques de cette fiche restent datées. Les vrais transferts physiques demeurent à produire.
+
 **État au 8 décembre 2026 : R1E-A radio codé ; [R1E-B cotre, réservation et vol segmenté](SYS02-COTRE-SECOURS-SORTIE-R1E-B-20261208.md) ajouté à la PR #278 en prototype, CI non confirmée. Les sous-verticales [R1E-C1/D1 — pilotage 2D et procédure de sas](SYS02-PILOTAGE-SAS-TACTIQUE-R1E-C1-D1-20261208.md) sont maintenant codées en prototypes, CI et navigateur à confirmer. Cette spécification R1E-C2/D2/E–I de secours réellement physique reste À PRODUIRE.**
 
 **8 décembre 2026 — spécification de la mission physique complète, NON implémentée par ce dossier.**

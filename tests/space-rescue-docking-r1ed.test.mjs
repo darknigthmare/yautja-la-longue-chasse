@@ -1,8 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
 import {homeworldSceneSsrV78} from './helpers/homeworld-scene-ssr-v78.mjs';
-import {playShipAcquisitionV161} from './helpers/ship-receipt-v161.mjs';
+import {createRescueCampaignR1E,rescueCampaignCheckpointR1E} from './helpers/space-rescue-campaign-r1e.mjs';
 
 const qa=homeworldSceneSsrV78();
 const radio=qa.load('app/game/systems/spaceRescueHomingR1E.ts');
@@ -11,15 +10,14 @@ const sortie=qa.load('app/game/systems/spaceRescueSortieR1EB.ts');
 const docking=qa.load('app/game/systems/spaceRescueDockingR1ED.ts');
 const hull=qa.load('app/game/systems/spaceRouteHullR1C.ts');
 const saves=qa.load('app/game/save.ts');
+const crew=qa.load('app/game/systems/spaceRescueCrewProofR1E.ts');
 const owner='2026-12-08T15:15:00.000Z';
-const starter=saves.defaultSave(owner);
-starter.profile.rankId='blooded';starter.profile.honor=300;
-const owned=playShipAcquisitionV161(qa,starter);
+const owned=createRescueCampaignR1E(qa,owner);
 const ship=routes.spacePersonalShipV159(owned);
-const proof={ownerCreatedAt:owner,rosterRevision:11,
-  crewIds:['star-watch','black-suture','threshold-guard'],
-  postIds:['conseil','soins','hangar']};
-const context={ownerCreatedAt:owner,ship,clanMarks:500,rescueCrewProof:proof};
+const proof=crew.spaceRescueCrewProofR1E(owned);
+assert.ok(ship.owned&&ship.instanceId);
+assert.ok(proof);
+const context={ownerCreatedAt:owner,ship,clanMarks:owned.profile.clanMarks,rescueCrewProof:proof};
 const cutter=command=>({kind:'rescue-sortie',command});
 const directional=(command,direction)=>({kind:'rescue-sortie',command,direction});
 const beacon=command=>({kind:'rescue-homing',command});
@@ -27,9 +25,11 @@ function take(raw,action) {
   const result=routes.actSpaceRoutesV159(raw,action,context);
   assert.equal(result.accepted,true,result.message);
   assert.equal(routes.inspectSpaceRoutesV159(result.state,owner).status,'valid');
+  if(action.kind==='rescue-sortie'&&action.command==='reserve')
+    assert.equal(result.clanMarksAfterRescueR1EB,context.clanMarks-sortie.RESCUE_SORTIE_PRICE_R1EB);
   return result.state;
 }
-function onStation(){
+function onStation(hold=true){
   let s=take(null,{kind:'engage',routeId:'route-oseris-nivalis'});
   const damage=hull.recordSpaceRouteBattleHullR1C(undefined,{
     ownerCreatedAt:owner,hullInstanceId:ship.instanceId,shipId:ship.shipId,
@@ -51,7 +51,7 @@ function onStation(){
   s=take(s,cutter('pilot-burn'));
   s=take(s,directional('pilot-throttle',-1));
   s=take(s,directional('pilot-steer',-1));
-  s=take(s,cutter('pilot-hold'));
+  if(hold)s=take(s,cutter('pilot-hold'));
   return s;
 }
 function info(s) {
@@ -64,7 +64,10 @@ function info(s) {
 const command=(s,cmd)=>take(s,cutter(cmd));
 
 test('R1E-D1 docking cannot begin before a manually held 2D rescue craft',()=>{
-  let s=onStation();
+  let s=onStation(false);
+  assert.equal(info(s).phase,'outbound');
+  assert.equal(routes.actSpaceRoutesV159(s,cutter('dock-start'),context).accepted,false);
+  s=command(s,'pilot-hold');
   assert.equal(info(s).phase,'on-station');
   assert.equal(info(s).docking,undefined);
   assert.equal(routes.actSpaceRoutesV159(s,cutter('dock-approach'),context).accepted,false);
@@ -92,6 +95,10 @@ test('R1E-D1 safe branch requires scan, exact alignment, two clamps, pressure an
   for(const cmd of ['dock-clamp-port','dock-clamp-starboard','dock-seal','dock-equalize','dock-open'])
     s=command(s,cmd);
   assert.equal(info(s).docking.phase,'open');
+  const loaded=saves.parseSaveImport(saves.exportSave(rescueCampaignCheckpointR1E(owned,s)));
+  assert.ok(loaded.save,loaded.failure);
+  assert.deepEqual(info(loaded.save.spaceRoutesV159),info(s),'open-door state must survive full campaign import');
+  s=loaded.save.spaceRoutesV159;
   assert.equal(routes.actSpaceRoutesV159(s,cutter('recall'),context).accepted,false,
     'do not silently depart with pressurized door open');
   assert.equal(s.arrivals.length,0);
@@ -117,9 +124,12 @@ test('R1E-D1 safe branch requires scan, exact alignment, two clamps, pressure an
 });
 
 test('R1E-D1 hull-leak prototype cannot equalize and must use safe disconnection',()=>{
-  const origin={ownerCreatedAt:'2026-12-08T16:00:00.000Z',tripId:'voyage-v159-1',
+  const leakOwner='2026-12-08T16:00:00.000Z';
+  const leakCampaign=createRescueCampaignR1E(qa,leakOwner);
+  const leakShip=routes.spacePersonalShipV159(leakCampaign);
+  const origin={ownerCreatedAt:leakOwner,tripId:'voyage-v159-1',
     routeId:'route-oseris-nivalis',
-    hullInstanceId:'coque-personnelle-v161:2026-12-08T16:00:00.000Z',
+    hullInstanceId:leakShip.instanceId,
     atLeg:0,sourceSystemId:'system-oseris'};
   let d=docking.initialRescueDockingR1ED(origin);
   assert.equal(d.sealUnstable,true);
@@ -167,10 +177,21 @@ test('R1E-D1 save replay rejects forged open doors or bypassed pressure even aft
   assert.equal(routes.inspectSpaceRoutesV159(structuredClone(s),owner).status,'valid');
 });
 
-test('R1E-D1 docking overlay has its own controls and never claims a rescue or a real interior',()=>{
-  const source=readFileSync('app/game/SpaceRescueDockingPanelR1ED.tsx','utf8');
-  assert.match(source,/data-rescue-docking-r1ed/);
-  assert.match(source,/aria-label/);
-  assert.match(source,/Aucune personne ni cargaison/);
+test('R1E-D1 opening a dock leaves ownership, campaign time, cargo and personal distress unchanged',()=>{
+  let s=command(onStation(),'dock-start');
+  const before=structuredClone(s);
+  s=command(s,'dock-scan');
+  s=take(s,directional('dock-align',-1));
+  for(const cmd of ['dock-approach','dock-approach','dock-clamp-port',
+    'dock-clamp-starboard','dock-seal','dock-equalize','dock-open'])s=command(s,cmd);
+  const loaded=saves.parseSaveImport(saves.exportSave(rescueCampaignCheckpointR1E(owned,s)));
+  assert.ok(loaded.save,loaded.failure);
+  assert.deepEqual(loaded.save.shipAcquisitionV89,owned.shipAcquisitionV89);
+  assert.deepEqual(loaded.save.missionProgress,owned.missionProgress);
+  assert.equal(loaded.save.profile.playTimeSeconds,owned.profile.playTimeSeconds);
+  assert.deepEqual(loaded.save.spaceRoutesV159.trip.manifest,before.trip.manifest);
+  assert.deepEqual(loaded.save.spaceRoutesV159.trip.distressR1C,before.trip.distressR1C);
+  assert.deepEqual(loaded.save.spaceRoutesV159.arrivals,before.arrivals);
+  assert.deepEqual(loaded.save.spaceRoutesV159.hullConditionsR1C,before.hullConditionsR1C);
   assert.equal(sortie.RESCUE_CUTTER_R1EB.towCapacity,0);
 });
