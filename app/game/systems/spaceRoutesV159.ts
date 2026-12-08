@@ -847,6 +847,14 @@ export function actSpaceRoutesV159(raw: unknown, action: SpaceRoutesActionV159, 
       tripId:trip.tripId,routeId:trip.routeId,originSystemId:trip.fromSystemId,
       atLeg:trip.legsDone,hullInstanceId:hull.hullInstanceId,status:'sent-unacknowledged' as const,
     }].slice(-LOG_LIMIT);
+    // Keep bounded R1E logs in lockstep with the SOS authority. Otherwise
+    // distress #65 could evict an older beacon yet leave an invalid orphaned
+    // radio/cutter record, making the entire campaign save unreadable.
+    const retainedSignals = new Set(state.distressLogR1C.map(entry => entry.tripId));
+    if (state.rescueHomingLogR1E)
+      state.rescueHomingLogR1E = state.rescueHomingLogR1E.filter(entry => retainedSignals.has(entry.tripId));
+    if (state.rescueSortieLogR1EB)
+      state.rescueSortieLogR1EB = state.rescueSortieLogR1EB.filter(entry => retainedSignals.has(entry.tripId));
     return { accepted:true,changed:true,state,message:
       'Balise de détresse enregistrée sur cette route. Aucun secours, transfert de passagers ou réparation n’est encore confirmé.' };
   }
