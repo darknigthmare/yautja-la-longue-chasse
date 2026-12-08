@@ -26,7 +26,8 @@ permissions:
 
 concurrency:
   group: hull-paint-v15-${{ github.event.pull_request.number || github.ref }}
-  cancel-in-progress: true
+  # Complete one genuine paint QA despite concurrent changes in this branch.
+  cancel-in-progress: false
 
 jobs:
   owned-hull-paint:
