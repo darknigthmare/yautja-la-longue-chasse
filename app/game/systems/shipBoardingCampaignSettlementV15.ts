@@ -106,7 +106,7 @@ function nativeResultMatchesV15(resume: ShipBoardingNativeResumeV14, result: Shi
 function prepare(
   current: SaveGame, resolution: SpaceTravelContactResolutionV1, expectedContact: SpaceTravelContactV1,
 ): SpaceTravelContactSettlementV15 {
-  if (!isBoundedJsonValue(resolution) || !expectedContact) return refuse("Rapport d’abordage illisible : aucun résultat n’a été écrit.");
+  if (!isBoundedJsonValue(resolution as unknown) || !expectedContact) return refuse("Rapport d’abordage illisible : aucun résultat n’a été écrit.");
   const ship = spacePersonalShipV159(current);
   const contacted = pendingSpaceTravelContactV1(current.spaceRoutesV159, ship);
   if (!contacted || contactKeys.some(key => contacted[key] !== expectedContact[key]))
