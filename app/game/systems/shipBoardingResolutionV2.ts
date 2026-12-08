@@ -222,7 +222,7 @@ export function prepareBoardingEscapeV2(
   const real2dV7 = returnGeometryV7 === undefined ? undefined
     : projectBoardingReturnWorldV7(returnGeometryV7, distance);
   if (returnGeometryV7 && !real2dV7) throw new Error("Physical return geometry does not match the outbound hull.");
-  const crewV6 = prepareBoardingCrewV6(boardingCrewWitnessV6, distance);
+  const crewV6 = prepareBoardingCrewV6(boardingCrewWitnessV6, distance, real2dV7?.world);
   if (boardingCrewWitnessV6 && !crewV6) throw new Error("Unreliable crew testimony cannot launch an escape.");
   const startProgress = exitPosition && Number.isFinite(exitPosition.x) &&
     Number.isFinite(exitPosition.worldWidth) &&
@@ -676,7 +676,9 @@ export function stepBoardingEscapeV2(
     sabotageArmed, reactorDisarmed: state.reactorDisarmedV5 === true,
     hazards: state.hazards, cleared, contacts, breaches: state.breaches,
     sealedBreaches, nativeHazards: state.nativeHazardsV5,
-    nativeElapsed: nativeElapsedV5,
+    nativeElapsed: state.nativeElapsedV5 ?? 0,
+    physicalWorldV8: state.returnWorldV7,
+    physicalHunterV8: returnBodyV7,
   });
   const crewSnapshot = crewV6 === undefined ? {} : { crewV6 };
   if (integrity <= 0) return { ...state, ...nativeSnapshot, ...crewSnapshot, ...physicalSnapshotV7,
