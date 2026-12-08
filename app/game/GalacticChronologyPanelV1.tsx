@@ -36,13 +36,13 @@ export default function GalacticChronologyPanelV1({ save }: { save: SaveGame }) 
       {t.nextYear!==null?" Prochain cycle : "+t.nextYear+" dans "+t.nextVoyages+" arrivée(s) validée(s).":
         "Dernier cycle de l'échelle actuellement disponible."}
     </p>
-    {t.status!=="mainline" && <p>Termine un accès au voyage spatial et un journal de route valide avant de rencontrer les chasseurs de l'histoire principale.</p>}
+    {t.status!=="mainline" && <p>Termine un accès au voyage spatial et un journal de route valide avant de rencontrer les chasseurs de l’histoire principale.</p>}
     {!!threatened.length && <section data-personal-quest-deadlines-v1 style={{padding:"12px",
       border:"1px solid #806d47",borderRadius:6,background:"#1e2728"}}>
       <strong>Préparer les départs de tes compagnons · {threatened.length} dossier(s)</strong>
       {!!urgent.length && <p role="status">Attention : {urgent.length} compagnon(s) ou reconnaissance(s) doivent être
         terminés avant un prochain seuil historique. Tu peux retarder le voyage pour finir leurs missions
-        de loyauté. Un rang qui ne change pas l'année ne déclenche aucune disparition.</p>}
+        de loyauté. Un rang qui ne change pas l’année ne déclenche aucune disparition.</p>}
       <ul>{threatened.map(entry=><li key={entry.id} data-personal-quest-deadline={entry.id}
         data-departure-priority={entry.priority}
         style={{padding:"7px 0",borderBottom:"1px solid #42544a"}}>
@@ -62,7 +62,7 @@ export default function GalacticChronologyPanelV1({ save }: { save: SaveGame }) 
         <div style={{fontSize:12,marginTop:4,color:"#ead9ae"}}>{entry.nextAction}</div>
         <div style={{fontSize:11,marginTop:4}}>
           Après son départ, un porteur original de mémoire ({entry.successorId})
-          pourra être rencontré sous conditions, sans copie de l'acteur historique.
+          pourra être rencontré sous conditions, sans copie de l’acteur historique.
         </div>
       </li>)}</ul>
     </section>}
@@ -71,19 +71,19 @@ export default function GalacticChronologyPanelV1({ save }: { save: SaveGame }) 
         before?"Le monde évolue avant le rite AVP de 2004":
           "Le rite AVP appartient au passé, les chasseurs survivants conservent leurs propres chroniques"}</strong>
       {!!living.length && <ul>{living.map(person=><li key={person.id}>
-        {person.sourceCharacter} — encore vivant sur la ligne principale jusqu'au départ pour {person.film} en {person.fateYear},
-        sous conditions de contrat et d'alcôve
+        {person.sourceCharacter} — encore vivant sur la ligne principale jusqu’au départ pour {person.film} en {person.fateYear},
+        sous conditions de contrat et d’alcôve
       </li>)}</ul>}
       {!!departed.length && <ul>{departed.map(person=><li key={person.id}>
         {person.sourceCharacter} — départ historique de {person.film} ({person.fateYear}) déjà passé.
-        Aucun contrat n'annule sa destinée, aucune arme n'est transférée
+        Aucun contrat n’annule sa destinée, aucune arme n’est transférée
       </li>)}</ul>}
       {!!historicalSuccessors.length && <p>Représentants mémoriels originaux ouverts après leur époque :
         {" "}{historicalSuccessors.map(x=>x.name).join(", ")}.
         Ils conservent des identités séparées, sans relation familiale canonique supposée.</p>}
       {historicalDeparturePendingV1(save) && <p role="status">
         Un ancien équipage doit encore être réconcilié : le prochain voyage validé libérera son quartier.
-        Il est déjà indisponible en chasse et invisible à bord après l'événement.
+        Il est déjà indisponible en chasse et invisible à bord après l’événement.
       </p>}
     </div>
     <p><small>Les autres personnages ont leurs propres continuités : Exalted et Dark sont des invités de fan-game,
