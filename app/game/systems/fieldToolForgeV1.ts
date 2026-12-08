@@ -1,5 +1,6 @@
 import type { PlayerInventory, SaveGame } from "../types";
-import { fieldToolWearPerUseV112, normalizeHarvestInventoryV112 } from "./harvestInventoryV112";
+import { fieldToolWearPerUseV112, normalizeHarvestInventoryV112,
+  type FieldToolForgeReceiptV1 } from "./harvestInventoryV112";
 import { EXCHANGE_MATERIAL_SPECIES_V147, TROPHY_EXCHANGE_CLANS_V147 } from "./trophyUsagesV147";
 
 /**
@@ -89,8 +90,16 @@ export function forgeReinforcedFieldToolV1(
     entry.speciesId === source.speciesId && entry.partId === source.partId
       ? remaining > 0 ? [{ ...entry, count: remaining, qualityTotal: remainingQuality }] : []
       : [entry]);
-  const forged = normalizeHarvestInventoryV112({ ...current, archive, reinforcedTool: true });
-  if (!forged || !forged.reinforcedTool) return refuse("Forge non validée : aucun matériau ni droit modifié.");
+  const proof: FieldToolForgeReceiptV1 = {
+    version: 1, clanId: clanId as FieldToolForgeReceiptV1["clanId"],
+    materialUnits: FIELD_TOOL_FORGE_V1.materialUnits,
+  };
+  const forged = normalizeHarvestInventoryV112({
+    ...current, archive, reinforcedTool: true, forgedToolReceiptV1: proof,
+  });
+  if (!forged || !forged.reinforcedTool ||
+      forged.forgedToolReceiptV1?.clanId !== clanId) return refuse(
+        "Forge non validée : aucun matériau ni droit modifié.");
 
   return {
     ok: true,
