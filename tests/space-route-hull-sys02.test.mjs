@@ -84,6 +84,8 @@ test('SYS-02 R1C — real-time battle starts on the last saved hull, not regener
   const old=engine.createSpaceBattleStateV1(7);
   assert.equal(next.player.hull,engine.SPACE_BATTLE_CONFIG_V1.player.hull*0.31);
   assert.equal(old.player.hull,engine.SPACE_BATTLE_CONFIG_V1.player.hull);
+  assert.throws(()=>engine.createSpaceBattleStateV1(7,{initialHullPercent:101}),/invalide/);
+  assert.throws(()=>engine.createSpaceBattleStateV1(7,{initialHullPercent:-1}),/invalide/);
   assert.equal(engine.spaceBattleResultV1({...next,outcome:'defeat'}).hullLeft,31);
   const component=readFileSync('app/game/ClanShipSpaceBattleV1.tsx','utf8');
   const handoff=readFileSync('app/game/SpaceRouteIncidentBattleHandoffV1.tsx','utf8');
