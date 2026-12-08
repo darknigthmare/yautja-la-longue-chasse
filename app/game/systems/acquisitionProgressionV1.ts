@@ -302,6 +302,12 @@ function mobileProfiles(save: SaveGame): AcquisitionProgressionProfileV1[] {
       stat('witnessV23','Preuve de chasse consignée',recovered!.proofTrophyId,'','runtime'),
       stat('recoveryRunV23','Transport réellement achevé',recovered!.recovered?.runId??null,'sortie','runtime'),
       stat('recoveryCargoV23','Carcasse entière transportée',recovered!.recovered?.cargoKg??null,'kg','runtime'),
+      stat('towIntegrityV24','Intégrité de remorque à l’arrivée',
+        recovered!.recovered?.towIntegrityV24??null,'%',
+        recovered!.recovered?.towIntegrityV24!==undefined?'runtime':'missing'),
+      stat('towCollisionImpactsV24','Impacts relevés pendant le rapatriement',
+        recovered!.recovered?.impacts??null,'chocs',
+        recovered!.recovered?'runtime':'missing'),
       stat('refitCostV23','Coût de réimmatriculation',recovered!.commissioned!.restorationMarks,'Marques','runtime'),
       stat('paintV23','Peinture individuelle',restored.liveryV20?.body??'origine','','runtime'),
     ];
