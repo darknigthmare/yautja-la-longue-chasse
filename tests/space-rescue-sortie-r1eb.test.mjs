@@ -179,3 +179,31 @@ test('original craft has explicit capacity and no unimplemented towing rights',(
   assert.equal(sorties.RESCUE_CUTTER_R1EB.medicalBerths,1);
   assert.equal(sorties.RESCUE_CUTTER_R1EB.artStatus,'prototype-no-1to1-sprites');
 });
+
+
+test('bounded SOS history drops archived radio/cutter receipts together without corrupting newer saves',()=>{
+  let original=act(acknowledged(),sortie('reserve')).state;
+  original=act(original,sortie('recall')).state; // historical sortie is closed without extraction
+  const oldSignal=original.distressLogR1C[0];
+  const entry=routes.spaceRouteV159(original.trip.routeId);
+  const nextId=routes.spaceTripIdV159(65);
+  const drawn=routes.drawSpaceIncidentV159(nextId,entry.id);
+  const trip={...original.trip,tripId:nextId,legsDone:0,legsTotal:entry.legs,
+    incident:drawn?{...drawn,option:null}:null};
+  delete trip.distressR1C;
+  const olderSignals=Array.from({length:63},(_,i)=>({
+    ...oldSignal,tripId:routes.spaceTripIdV159(i+2),
+    status:'sent-unacknowledged',
+  }));
+  const state={...original,tripSequence:65,trip,
+    distressLogR1C:[oldSignal,...olderSignals]};
+  assert.equal(routes.inspectSpaceRoutesV159(state,owner).status,'valid',
+    'synthetic older beacons are separately identified and old sortie is closed');
+  const recorded=act(state,{kind:'send-distress'}).state;
+  assert.equal(recorded.distressLogR1C.length,64);
+  assert.equal(recorded.distressLogR1C[0].tripId,'voyage-v159-2');
+  assert.equal(recorded.distressLogR1C.at(-1).tripId,nextId);
+  assert.equal(recorded.rescueHomingLogR1E.length,0);
+  assert.equal(recorded.rescueSortieLogR1EB.length,0);
+  assert.equal(routes.inspectSpaceRoutesV159(recorded,owner).status,'valid');
+});
