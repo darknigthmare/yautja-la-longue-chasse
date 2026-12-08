@@ -1,5 +1,14 @@
 # Production gameplay — Recrutements, fidélité, équipements et propriétés
 
+## V26 — Loyauté personnelle réellement branchée à la maîtrise terrain sans bonus cumulatif
+
+- **[Bible complète de réconciliation V26](reconciliation-maitrise-terrain-loyaute-v26.md)** : sources V22 (maîtrise de terrain 1–50), V1/V23 (six chasses personnelles, XP de coopération et serment), plafonnement V25.1 : max(terrain 0–4, loyauté 0–3) + serment réel 0/2 = **6 dégâts au maximum**, jamais +9.
+- **[Pont de gameplay source-aware](../../app/game/systems/companionLoyaltyMasteryBridgeV26.ts)** : pas de deuxième registre ni recrutement inventé ; lit le vrai SaveGame, ses reçus, son foyer, ses deux passagers prêts, la coque, le lease de mission et la chronologie. Un débrief en attente n'accorde pas le nouveau palier ; le chasseur indépendant conserve son XP sans rejoindre de force l'escouade.
+- **[Départ en mission](../../app/game/GameClient.tsx)**, **[combat et HUD](../../app/game/HuntCanvas.tsx)**, **[salles du clan](../../app/game/CompanionResidencePanel.tsx)** : photographie V22/V26 au lancement, bonus de technique plafonné par la vraie simulation de frappe, affichage distinct des XP de terrain, de loyauté et du serment.
+- **[Tests du vrai cycle](../../tests/companion-loyalty-mastery-bridge-v26.test.mjs)** et [**CI V26**](../../.github/workflows/yautja-companion-loyalty-v26.yml) : recrutement réel de Saar-Kesh, six contrats/débriefs, sauvegardes, anti-fraude, cohérence du roster, dégâts du moteur et sorties historiques. **Code poussé, CI/QA sur SHA final à confirmer ; pas de fusion ni publication.**
+- **À ne pas fusionner brut :** ancienne PR #281 (pré-V22) ajouterait une deuxième fois son bonus de loyauté ; ce pont en reprend le comportement sans écraser les travaux de #279 et #282 ni inventer d'assets 1:1.
+
+
 ## V25 — Couverture, regroupement et extraction de la triade, ordres tactiques physiques
 
 - **[Contrat de plafonnement V25.1](../../app/game/systems/companionCombatBalanceV251.ts)** : les gains de maîtrise terrain V22 et de loyauté V23 prennent le **meilleur** niveau de dégâts (≤+4) plutôt que de s'ajouter ; serment réel +2 séparé, total maximum +6. Le moteur actuel conserve sa puissance V22 ; la PR #281 doit encore être réconciliée avant que sa source V23 soit effectivement raccordée.
