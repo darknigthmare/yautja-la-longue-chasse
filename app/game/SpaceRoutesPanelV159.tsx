@@ -62,6 +62,7 @@ export default function SpaceRoutesPanelV159({ ownerCreatedAt, state, ship, disa
   const trip = view.trip;
   const returnV1 = trip?.returnV1 ?? null;
   const lastRetreatV1 = view.retreatLogV1?.at(-1) ?? null;
+  const lastDistressR1C = view.distressLogR1C?.at(-1) ?? null;
   const hullR1C = spaceHullForPersonalShipV159(view, ship);
   const hullStatusR1C = hullR1C ? routeHullStatusR1C(hullR1C.integrityPercent) : null;
   const neutralContactBeforeReturn = pendingSpaceTravelContactV1(view, ship)?.stance === "passant";
@@ -151,6 +152,13 @@ export default function SpaceRoutesPanelV159({ ownerCreatedAt, state, ship, disa
               n'accorde ni réparation gratuite ni droits sur une autre coque.</p>
           )}
         </section>
+      )}
+
+      {!trip && lastDistressR1C && (
+        <p className={styles.note} data-space-last-distress-r1c={lastDistressR1C.tripId}>
+          Dernière détresse : signal émis sur {lastDistressR1C.routeId}, à l'étape {lastDistressR1C.atLeg}.
+          {" "}Aucun secours confirmé. Le journal de signal subsiste après la fin du voyage.
+        </p>
       )}
 
       {confirmW3S18Post && !trip && (
