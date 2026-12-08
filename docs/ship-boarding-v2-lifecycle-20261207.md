@@ -856,3 +856,115 @@ extension `tests/hunt-physical-retreat-v1.test.mjs` sur la
 vraie Barge écorcheuse, tests du journal, workflow de
 l'abordage. Le CI, le build complet, les contrôles
 manette, tactile et navigateur restent à confirmer.
+
+## V11 — captif libéré, échelles et gardes bidirectionnels (code branché, CI non encore qualifiée)
+
+Le captif **original et déjà observé par HuntCanvas** sur la Barge
+écorcheuse utilise désormais pendant la **fuite** la même projection 2D
+et le même solveur de plateformes que le chasseur :
+shipBoardingCaptiveNavigationV11.ts. La fonction est appelée par le
+retour V10 existant; elle ne crée aucun nouveau captif.
+
+- La poursuite conserve une vitesse de non-combattant plafonnée, réduite
+  si la santé tombe sous 35 %. Le personnage se rapproche de la
+  **véritable échelle/chaîne** présente entre ses pieds et ceux du
+  chasseur, s'aligne puis grimpe par pas physiques, sans saut de pont
+  fictif. Une collision infranchissable reste infranchissable.
+- Une petite cloison réellement rencontrée peut déclencher une
+  tentative de saut résolue physiquement; un obstacle trop haut ou une
+  plateforme sans échelle n'entraîne jamais de téléportation. La route
+  générale multi-ponts, les lifts et les portes animées restent à
+  développer.
+- Au retour au sas, l'acteur doit toujours atteindre sa **hauteur
+  d'embarquement**. Le garde survivant bloque aussi bien une progression
+  vers la droite que vers la gauche sur le même pont; un garde de
+  passerelle supérieure ne crée pas de barrage invisible en dessous.
+  Un garde repoussé demeure vivant, mais ne bloque plus ce passage.
+- Aucun champ nouveau de sauvegarde : corps, blessures, fractions de
+  dégâts et statut déjà intégrés aux snapshots V10 suffisent. Une
+  session ancienne sans témoin de captif ne gagne aucun PNJ.
+- Le comportement de libération, portage, abandon volontaire,
+  pressurisation du sas, explosion et reçu rescued/missing/dead de
+  V10 reste inchangé. Le code V11 n'accorde aucun honneur,
+  récompense, vaisseau ou trophée de façon autonome.
+
+**Recette automatisée ajoutée** :
+tests/ship-boarding-captives-v11.test.mjs, branchée au workflow
+ship-boarding-v2.yml, couvre ascension par vraie échelle, échelle
+absente, survivant réellement bloquant dans les deux sens, ennemi d'un
+autre étage et refus de l'embarquement depuis une coursive supérieure.
+Ce sont des tests écrits, **pas une affirmation de CI, build ou
+validation navigateur réussis**.
+
+### V11 n'est pas le pathfinding global définitif
+
+Le véritable trajet entre plusieurs ponts, échelles interrompues,
+ascenseurs mobiles, couloirs dépressurisés, portes verrouillées et
+choix de détour nécessite un graphe dynamique **issu de la même
+instance** HuntCanvas. Un personnage à court de chemin devra avertir
+le joueur (« voie inaccessible », « accès bloqué »), être escorté vers
+une alternative réellement ouvrable, porté depuis sa position
+physique s'il est blessé, ou rester à bord après confirmation
+d'abandon. Aucun « bouton sauver tous les survivants » ne doit
+contourner l'absence de passage.
+
+## V12 à V15 — suites de chantier ciblées, NON CODÉES par le lot V11
+
+### V12 — IA tactique de retraite et protection des non-combattants
+- Les ennemis vivants reprennent leurs positions, santé, vigilance,
+  ligne de vue, munitions, délais de réarmement et affiliation de
+  l'instance aller. Patrouille, poursuite et tir doivent fonctionner
+  sur la même grille de collision 2D, jamais sur une seconde liste
+  abstraite de gardes.
+- Projectiles et effets de tirs ont une trajectoire et des collisions
+  avec cloison, chasseur, acolytes et personnes non armées. Un coup
+  reçu laisse une blessure mesurée et une cause de mort prouvable.
+- L'ordre « protéger » d'un acolyte ne vaut que pour un membre
+  réellement présent : protection rapprochée, tir de couverture et
+  suppression de menace sans fabriquer une immunité au captif.
+- Poursuivants et renforts doivent traverser sas et ponts existants
+  selon alarme et itinéraire; aucune apparition automatique derrière
+  une cloison scellée.
+
+### V13 — conséquences Yautja avec preuves et doctrine de clan
+- Distinguer une proie menaçante (chasse honorable), un défenseur
+  hostile, un civil sans défense, un captif libéré, un prisonnier tué
+  accidentellement, une mort causée par sabotage et une exécution
+  volontaire. Aucune pénalité ne doit découler d'une victime supposée.
+- Garder le camouflage et la ruse comme tactiques potentiellement
+  honorables. Les Bad Blood peuvent agir autrement, mais les
+  conséquences dépendent des témoins, de la faction, du code et
+  de la doctrine du clan, pas d'une moralité universelle ajoutée.
+- Journal/contrat de chasse, réputation, droit de réclamer une prise
+  et fidélité d'un acolyte sont résolus **une fois** par rencontre,
+  à partir de faits et preuves sauvegardés.
+
+### V14 — prise effective, remorque et épave visitable
+- Revendiquer un bord survivant ne crée pas automatiquement un
+  vaisseau pilotable. Il faut relever son état, neutraliser la menace,
+  démontrer l'autorité de prise puis organiser l'équipage et la
+  navigation/remorque. Le navire devient un objet de flotte **après**
+  règlement positif auprès du clan/chantier.
+- Une coque explosée peut laisser une épave seulement si les
+  débris/coordonnées/orbite sont conservés par l'événement. Elle peut
+  être dangereuse, inaccessible ou pillée par un rival.
+- Les récupérations (trophées, équipement, pièces détachées, marchandises)
+  ont provenance, capacité de cargo, intégrité, propriété et prix.
+  Une ressource non prélevée physiquement ne figure pas dans le butin.
+
+### V15 — fin de mission cinématique fidèle et QA multi-supports
+- Départ depuis son vrai vaisseau avec silhouette, équipage et dégâts
+  réels. Trois variantes au minimum : coque laissée intacte,
+  sabotage armé puis explosion à distance, fuite ratée.
+- Le timing des plans suit les événements simulés : fermeture du sas,
+  découplage, accélération en fonction de la coque du joueur,
+  distance de sécurité et rupture de la cible. Une surcharge
+  physiquement désarmée ne peut jouer l'explosion.
+- Les animations en parties séparées, VFX (feu/vide/cryo), SFX et
+  décors des intérieurs requièrent un inventaire de références,
+  dessins réellement produits et revue artistique pour toute
+  mention « 1:1 ». CSS blockout ≠ sprite final.
+- Tests impératifs : clavier, manette, tactile, navigateur,
+  sauvegarde/reprise, perte de focus, correction temporelle,
+  identité d'acolyte, impossibilité d'extraire à travers un étage,
+  explosion avant distance sûre et double crédit après recharge.
