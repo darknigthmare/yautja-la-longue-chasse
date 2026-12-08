@@ -95,6 +95,9 @@ test("V24 is connected to Dev inventory with filters and never creates an acquis
   assert.match(page,/BiomaskProductionBoardV24/);
   assert.match(board,/data-dev-biomask-production-v24/);
   assert.match(board,/data-biomask-provenance-v24/);
+  assert.match(board,/data-biomask-verify-paths-v24/);
+  assert.match(board,/method:"HEAD"/);
+  assert.match(board,/contentType\.startsWith\("image\/"/);
   assert.match(board,/Chemins candidats et travaux à accomplir/);
   assert.doesNotMatch(src,/(applySave|grantItem|purchaseBiomask|unlockMask|setSave)\(/);
 });
