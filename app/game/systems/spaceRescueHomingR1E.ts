@@ -103,8 +103,8 @@ function step(before:RescueHomingReadoutR1E,cmd:RescueHomingOrderR1E):RescueHomi
     if(state.phase!=='search'||state.band+cmd.direction<0||state.band+cmd.direction>2)return null;
     state.band+=cmd.direction;
   }else if(cmd.kind==='scan'){
-    if(state.phase!=='search'||state.echoes>=3)return null;
-    state.echoes+=1;
+    if(state.phase!=='search')return null;
+    state.echoes=Math.min(3,state.echoes+1);
     const bearingError=Math.abs(state.bearing-state.targetBearing);
     const bandError=Math.abs(state.band-state.targetBand);
     state.quality=Math.max(0,100-25*bearingError-35*bandError);
