@@ -13,6 +13,8 @@ import {
   type ExpeditionMemberId, type PlanetInsertionPlan,
 } from "./planetInsertion";
 import { galacticChronologyV1, historicalFilmFateV1 } from "./galacticChronologyV1";
+import { isCompanionMasteryEligibleV22, validCompanionMasteryRecordV22,
+  type CompanionMasteryRecordV22 } from "./companionMasteryV22";
 
 /**
  * V26 — reconciles the older loyalty work of PR #281 with the real
@@ -48,12 +50,14 @@ export interface VerifiedLoyaltyCombatV26 {
   members: readonly VerifiedLoyaltyCombatMemberV26[];
   /** Identical to members with pledged=true; not a new clan ownership list. */
   pledgedIds: readonly ExpeditionMemberId[];
+  /** Only truly owned, current-vessel V22 records; not the whole raw save. */
+  fieldRecords: readonly CompanionMasteryRecordV22[];
   /** The input is used only at mission start and never persisted. */
   proof: "companion-residence-field-receipts";
 }
 
 const EMPTY: VerifiedLoyaltyCombatV26 = Object.freeze({
-  members: [], pledgedIds: [], proof: "companion-residence-field-receipts",
+  members: [], pledgedIds: [], fieldRecords: [], proof: "companion-residence-field-receipts",
 });
 
 const BLANK: LoyaltyMasteryReadoutV26 = Object.freeze({
@@ -132,15 +136,17 @@ export function verifiedLoyaltyCombatForHuntV26(
   const host={kind:"personal" as const,shipId};
   const year=galacticChronologyV1(save).year;
   const members:VerifiedLoyaltyCombatMemberV26[]=[];
+  const fieldRecords:CompanionMasteryRecordV22[]=[];
   for(const id of expeditionMemberIds(normalized)) {
     const member=checked.state.members.find(candidate=>candidate.id===id);
     const arc=checked.state.loyalty?.find(candidate=>candidate.id===id);
     const film=historicalFilmFateV1(id);
-    if (!member || !arc || !companionHasRecruitment(save,id) ||
+    if (!member || !companionHasRecruitment(save,id) ||
         member.relation!=="active" || !member.installation ||
         !sameCompanionHost(member.assignment,host) ||
         !sameCompanionHost(member.installation.host,host) ||
-        member.refit || (film && (year===null || year>=film.fateYear)))
+        member.refit || arc?.status==="independent" ||
+        (film && (year===null || year>=film.fateYear)))
       continue;
     if (member.deployment && (
         member.deployment.shipId!==shipId || !session ||
@@ -148,14 +154,22 @@ export function verifiedLoyaltyCombatForHuntV26(
         member.deployment.encounterRun!==session.encounterRun))
       continue;
 
+    // Original-Yautja field mastery is earned by physical extraction even
+    // WITHOUT accepting a personal loyalty story. Never remove this path.
+    const record=checked.state.masteryV22?.find(candidate=>candidate.id===id);
+    if (record && isCompanionMasteryEligibleV22(id) &&
+        validCompanionMasteryRecordV22(record))
+      fieldRecords.push(record);
+
+    if (!arc)continue;
     const progress=loyaltyMasteryReadoutV26(arc);
-    if (arc.status==="independent" ||
-        (!progress.damageCandidate && !progress.pledged)) continue;
+    if (!progress.damageCandidate && !progress.pledged)continue;
     members.push({id,...progress});
   }
   return {
     members,
     pledgedIds:members.filter(entry=>entry.pledged).map(entry=>entry.id),
+    fieldRecords,
     proof:"companion-residence-field-receipts",
   };
 }
