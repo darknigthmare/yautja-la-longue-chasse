@@ -29,6 +29,8 @@ export interface ShipBoardingJournalEntryV2 {
   /** Side-run completion facts, separate from the hunt's recorded kills. */
   contactsEvadedV3?: number;
   contactsRepelledV3?: number;
+  /** V5: actual sustained operation at the reactor console, not a menu cancellation. */
+  reactorDisarmedV5?: true;
 }
 export interface ShipBoardingJournalV2 {
   version: 1;
@@ -59,7 +61,7 @@ function validEntry(raw: unknown): raw is ShipBoardingJournalEntryV2 {
   if (!record(raw) || !ENTRY_KEYS.every(key => Object.hasOwn(raw, key)) ||
       Object.keys(raw).some(key => !ENTRY_KEYS.includes(key as typeof ENTRY_KEYS[number]) &&
         !["hostileAlertsV2", "contactsEvadedV3", "contactsRepelledV3",
-          "routeId", "atLeg", "fromSystemId", "toSystemId"].includes(key))) return false;
+          "routeId", "atLeg", "fromSystemId", "toSystemId", "reactorDisarmedV5"].includes(key))) return false;
   const hasRouteFields = ["routeId", "atLeg", "fromSystemId", "toSystemId"]
     .filter(key => Object.hasOwn(raw, key)).length;
   if (hasRouteFields !== 0 && hasRouteFields !== 4) return false;
@@ -71,6 +73,8 @@ function validEntry(raw: unknown): raw is ShipBoardingJournalEntryV2 {
         raw.fromSystemId === raw.toSystemId) return false;
   }
   if (Object.hasOwn(raw, "hostileAlertsV2") && !validInteger(raw.hostileAlertsV2, 0, 10000)) return false;
+  if (Object.hasOwn(raw, "reactorDisarmedV5") && (raw.reactorDisarmedV5 !== true ||
+      raw.outcome !== "extracted" || raw.fate !== "spared" || raw.sabotageMethod !== null)) return false;
   if (Object.hasOwn(raw, "contactsEvadedV3") && !validInteger(raw.contactsEvadedV3, 0, 30)) return false;
   if (Object.hasOwn(raw, "contactsRepelledV3") && !validInteger(raw.contactsRepelledV3, 0, 30)) return false;
   if (typeof raw.tripId !== "string" || !TRIP.test(raw.tripId) ||
@@ -156,6 +160,7 @@ export function appendShipBoardingJournalV2(
     escapeSeconds: recordInput.result.escapeSeconds ?? null,
     escapeIntegrity: recordInput.result.escapeIntegrity ?? null,
     sabotageMethod: recordInput.result.sabotageMethod ?? null,
+    ...(recordInput.result.reactorDisarmedV5 === true ? { reactorDisarmedV5: true as const } : {}),
     ...(recordInput.result.hostileAlertsV2 === undefined ? {} :
       { hostileAlertsV2: recordInput.result.hostileAlertsV2 }),
     ...(recordInput.result.returnContactsV3 === undefined ? {} : {
