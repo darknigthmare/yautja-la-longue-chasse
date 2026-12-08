@@ -412,6 +412,52 @@ test("cancelled sabotage cannot be misreported as a fired reactor; armed reactor
 });
 
 
+
+test("V5.2 return uses real HuntCanvas floor hazards, not fabricated security gates",()=>{
+  const actual=[
+    {id:"vent-deck-7",kind:"steam-vent",x:1700,y:575,width:80,height:70,
+      damagePerSecond:30,cycle:null},
+    {id:"upper-deck-only",kind:"laser-grid",x:1930,y:90,width:45,height:25,
+      damagePerSecond:90,cycle:null},
+  ];
+  const state=m.prepareBoardingReturnV2(DECKS,18,"assault",0,undefined,[],
+    undefined,100,actual,14);
+  assert.deepEqual(state.hazards,[],"no phantom blast doors may be added after a factual source report");
+  assert.equal(state.nativeHazardsV5.length,1,"upper deck hazards cannot be flattened onto the floor");
+  assert.deepEqual(state.nativeHazardsV5[0],{
+    id:"vent-deck-7",kind:"steam-vent",from:1320,to:1400,damagePerSecond:30,cycle:null,
+  });
+  assert.equal(state.nativeElapsedV5,14);
+  const started={...state,progress:1310};
+  const exposed=m.stepBoardingEscapeV2(started,{forward:true,sprint:true},.1);
+  assert.ok(exposed.progress>1320);
+  assert.ok(exposed.integrity<started.integrity);
+  assert.ok(exposed.nativeElapsedV5>started.nativeElapsedV5);
+  assert.equal(m.stepBoardingEscapeV2(exposed,{},0),exposed,
+    "suspended browser ticks must not damage the hunter or advance a hazard cycle");
+  const noHazards=m.prepareBoardingReturnV2(DECKS,18,"assault",0,undefined,[],
+    undefined,100,[],14);
+  assert.deepEqual(noHazards.nativeHazardsV5,[]);
+  assert.deepEqual(noHazards.hazards,[]);
+  const legacy=m.prepareBoardingReturnV2(DECKS,18,"assault");
+  assert.equal(legacy.nativeHazardsV5,undefined);
+  assert.ok(legacy.hazards.length>0,"old sessions remain compatible with V2's prior layout");
+});
+
+test("V5.2 original periodic hazard cycle remains aligned after departure",()=>{
+  const fixture=[{id:"laser",kind:"laser-grid",x:1700,y:570,width:80,height:70,
+    damagePerSecond:40,cycle:{periodSeconds:10,activeSeconds:1,phaseSeconds:0}}];
+  let inactive=m.prepareBoardingReturnV2(DECKS,24,"stealth",0,undefined,[],
+    undefined,100,fixture,5);
+  inactive={...inactive,progress:1350};
+  for(let i=0;i<5;i++)inactive=m.stepBoardingEscapeV2(inactive,{},.1);
+  assert.equal(inactive.integrity,100,"the exact source cycle is inactive at elapsed 5s");
+  const active={...inactive,nativeElapsedV5:10};
+  const hit=m.stepBoardingEscapeV2(active,{},.1);
+  assert.ok(hit.integrity<active.integrity,"the same source hazard is active again at 10s");
+  assert.equal(hit.nativeHazardsV5[0].cycle.periodSeconds,10);
+});
+
 test("armed reactor can be manually disarmed ONLY at its console with uninterrupted R/Y hold", () => {
   let state = m.prepareBoardingEscapeV2(DECKS, 47, "charges", "assault");
   for (let i=0; i<700 && !state.sabotageArmed; i++)
