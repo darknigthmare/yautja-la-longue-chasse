@@ -3,6 +3,11 @@ import { GALAXY_SYSTEM_REGISTRY } from '../galaxyRegistry';
 import { isShipId, type ShipId } from '../shipCatalogue';
 import type { SaveGame } from '../types';
 import { shipReceiptV161 } from './shipReceiptV161';
+import {
+  inspectSpaceRouteHullR1C, recordSpaceRouteBattleHullR1C, routeHullForShipR1C,
+  routeHullStatusR1C, serviceSpaceRouteHullR1C, SPACE_ROUTE_HULL_RESTRICTED_R1C,
+  type SpaceRouteHullR1C,
+} from './spaceRouteHullR1C';
 import { activeW3S18RoutePost, type W3S18RoutePost } from './w3S18RoutePost';
 import { commitOrbitalSignalV175, readOrbitalSignalJournalV175, type OrbitalSignalObservationV175, type OrbitalSignalReceiptV175 } from './orbitalSignalsV175';
 
@@ -214,6 +219,8 @@ export interface SpaceTripV159 {
   legsTotal: number; legsDone: number; incident: SpaceTripIncidentV159 | null;
   /** SYS-02 : retrait en cours sur la route V159 déjà engagée ; aucun second voyage. */
   returnV1?: SpaceRouteReturnV1;
+  /** A beacon is a recorded call, NOT a resolved rescue or free evacuation. */
+  distressR1C?: { version: 1; hullInstanceId: string; atLeg: number };
 }
 /** Les crans sont des unités de pilotage de jeu et NON des vitesses ou distances canoniques. */
 export interface SpaceRouteReturnV1 {
@@ -248,6 +255,8 @@ export interface SpaceRoutesStateV159 {
   arrivals: SpaceArrivalRecordV159[];
   /** SYS-02 : sorties avortées, gardées distinctes des arrivées et sans prime. */
   retreatLogV1?: SpaceRouteRetreatRecordV1[];
+  /** Damage is tied to V161 instance, not a cosmetic ship-model ID. */
+  hullConditionsR1C?: SpaceRouteHullR1C[];
   /** Explicit approval for the next departure from the real W3-S18 post. */
   w3S18Passage?: W3S18PassageAgreementV159;
   orbitalSignals?: OrbitalSignalReceiptV175[];
@@ -318,16 +327,21 @@ export function inspectSpaceRoutesV159(raw: unknown, ownerCreatedAt: string): {
   const invalid = { status: 'invalid-save' as const, state: null };
   if (!record(raw) || !optionalPassageKeys(raw, ['version', 'ownerCreatedAt', 'tripSequence', 'location', 'currentSystemId', 'trip', 'incidentLog', 'arrivals',
         ...(Object.hasOwn(raw, 'orbitalSignals') ? ['orbitalSignals'] : []),
-        ...(Object.hasOwn(raw, 'retreatLogV1') ? ['retreatLogV1'] : [])]) ||
+        ...(Object.hasOwn(raw, 'retreatLogV1') ? ['retreatLogV1'] : []),
+        ...(Object.hasOwn(raw, 'hullConditionsR1C') ? ['hullConditionsR1C'] : [])]) ||
       raw.version !== 1 || typeof ownerCreatedAt !== 'string' || raw.ownerCreatedAt !== ownerCreatedAt ||
       !count(raw.tripSequence) || !knownSystem(raw.currentSystemId) ||
       !Array.isArray(raw.incidentLog) || raw.incidentLog.length > LOG_LIMIT ||
       !Array.isArray(raw.arrivals) || raw.arrivals.length > LOG_LIMIT) return invalid;
   const orbitalSignals = readOrbitalSignalJournalV175(raw.orbitalSignals);
   if (Object.hasOwn(raw, 'orbitalSignals') && !orbitalSignals) return invalid;
+  const hullConditionsR1C = Object.hasOwn(raw, 'hullConditionsR1C')
+    ? inspectSpaceRouteHullR1C(raw.hullConditionsR1C, ownerCreatedAt) : null;
+  if (Object.hasOwn(raw, 'hullConditionsR1C') && !hullConditionsR1C) return invalid;
   const sequence = Number(raw.tripSequence);
   const tripIdValid = (id: unknown): id is string => typeof id === 'string' &&
     /^voyage-v159-[1-9][0-9]*$/.test(id) && Number(id.slice('voyage-v159-'.length)) <= sequence;
+  if (hullConditionsR1C?.some(entry => Number(entry.lastBattleTripId.slice('voyage-v159-'.length)) > sequence)) return invalid;
   const w3S18Passage = readW3S18Passage(raw.w3S18Passage, spaceTripIdV159(sequence + 1), raw.currentSystemId);
   if (Object.hasOwn(raw, 'w3S18Passage') && (!w3S18Passage || raw.trip !== null || sequence >= 10_000)) return invalid;
   // Trip
@@ -335,7 +349,8 @@ export function inspectSpaceRoutesV159(raw: unknown, ownerCreatedAt: string): {
   if (raw.trip !== null) {
     const t = raw.trip;
     if (!record(t) || !exact(t, ['tripId', 'routeId', 'fromSystemId', 'toSystemId', 'manifest', 'legsTotal', 'legsDone', 'incident',
-          ...(Object.hasOwn(t, 'returnV1') ? ['returnV1'] : [])]) ||
+          ...(Object.hasOwn(t, 'returnV1') ? ['returnV1'] : []),
+          ...(Object.hasOwn(t, 'distressR1C') ? ['distressR1C'] : [])]) ||
         t.tripId !== spaceTripIdV159(sequence) || sequence === 0) return invalid;
     const entry = spaceRouteV159(t.routeId);
     if (!entry || !knownSystem(t.fromSystemId) || !entry.systems.includes(t.fromSystemId) ||
@@ -376,10 +391,21 @@ export function inspectSpaceRoutesV159(raw: unknown, ownerCreatedAt: string): {
         lateral: Number(back.lateral), speed: back.speed as SpaceRouteReturnV1['speed'],
         setbacks: Number(back.setbacks) };
     }
+    let distressR1C: SpaceTripV159['distressR1C'];
+    if (Object.hasOwn(t, 'distressR1C')) {
+      const beacon = t.distressR1C;
+      if (!record(beacon) || !exact(beacon, ['version','hullInstanceId','atLeg']) ||
+        beacon.version !== 1 || typeof beacon.hullInstanceId !== 'string' ||
+        !count(beacon.atLeg, Number(t.legsDone)) || beacon.atLeg !== t.legsDone ||
+        !hullConditionsR1C?.some(entry => entry.hullInstanceId === beacon.hullInstanceId &&
+          entry.shipId === t.manifest.shipId &&
+          entry.integrityPercent <= 15)) return invalid;
+      distressR1C = {version:1, hullInstanceId:beacon.hullInstanceId,atLeg:Number(beacon.atLeg)};
+    }
     trip = { tripId: t.tripId, routeId: entry.id, fromSystemId: t.fromSystemId, toSystemId: t.toSystemId,
       manifest: { shipId: t.manifest.shipId, ...(passage ? { w3S18Passage: passage } : {}) },
       legsTotal: Number(t.legsTotal), legsDone: Number(t.legsDone), incident,
-      ...(returnV1 ? { returnV1 } : {}) };
+      ...(returnV1 ? { returnV1 } : {}), ...(distressR1C ? { distressR1C } : {}) };
   }
   // Location (STATE5-18) must agree with the trip.
   const l = raw.location;
@@ -441,6 +467,7 @@ export function inspectSpaceRoutesV159(raw: unknown, ownerCreatedAt: string): {
   return { status: 'valid', state: {
     version: 1, ownerCreatedAt, tripSequence: sequence, location, currentSystemId: raw.currentSystemId,
     trip, incidentLog, arrivals, ...(Object.hasOwn(raw, 'retreatLogV1') ? { retreatLogV1 } : {}),
+    ...(hullConditionsR1C ? { hullConditionsR1C } : {}),
     ...(w3S18Passage ? { w3S18Passage } : {}), ...(orbitalSignals ? { orbitalSignals } : {}),
   } };
 }
@@ -451,6 +478,8 @@ export const normalizeSpaceRoutesV159 = (raw: unknown, ownerCreatedAt: string) =
 
 export interface SpacePersonalShipV159 {
   owned: boolean; shipId: ShipId | null;
+  /** Physical instance receipt from the acquisition scene, NOT a new hull grant. */
+  instanceId?: string;
   source: 'recu-chantier-v89' | null; reason: string | null;
   /** Le vaisseau est amarré au Clan Ship : aucune route, même un voyage déjà engagé. */
   docked: boolean;
@@ -469,7 +498,8 @@ export function spacePersonalShipV159(
     reason: 'Le vaisseau personnel est amarré au Clan Ship : désamarre-le avant de prendre une route.' };
   const owned = shipReceiptV161(save);
   if (owned.receipt && isShipId(owned.receipt.shipId))
-    return { owned: true, shipId: owned.receipt.shipId, source: 'recu-chantier-v89', reason: null, docked };
+    return { owned: true, shipId: owned.receipt.shipId, instanceId: owned.receipt.instanceId,
+      source: 'recu-chantier-v89', reason: null, docked };
   return { owned: false, shipId: null, source: null, docked, reason: owned.reason ?? 'Aucun vaisseau personnel possédé.' };
 }
 
@@ -480,6 +510,34 @@ export function spacePersonalShipV159(
  * la coque du reçu, qui ne peut plus changer : seul un voyage antérieur se trouve
  * dans ce cas.
  */
+/** Never apply a hull condition for a different owned hull or an unproven model. */
+export function spaceHullForPersonalShipV159(
+  state: SpaceRoutesStateV159 | null | undefined, ship: SpacePersonalShipV159,
+): SpaceRouteHullR1C | null {
+  return routeHullForShipR1C(state?.hullConditionsR1C, ship);
+}
+
+/** Settle hull damage together with the existing incident choice in one save write. */
+export function recordRouteBattleHullV159(
+  state: SpaceRoutesStateV159, context: SpaceRoutesContextV159,
+  evidence: {tripId: string; incidentId: string; hullLeft: number},
+): SpaceRoutesStateV159 | null {
+  const inspected = inspectSpaceRoutesV159(state, context.ownerCreatedAt).state;
+  const trip = inspected?.trip;
+  if (!inspected || !trip || !context.ship.instanceId || !context.ship.owned ||
+      context.ship.docked || context.ship.shipId !== trip.manifest.shipId ||
+      trip.tripId !== evidence.tripId || trip.incident?.incidentId !== evidence.incidentId ||
+      trip.incident.option === null ||
+      !inspected.incidentLog.some(log => log.tripId === evidence.tripId && log.incidentId === evidence.incidentId)) return null;
+  const entries = recordSpaceRouteBattleHullR1C(inspected.hullConditionsR1C, {
+    ownerCreatedAt: context.ownerCreatedAt,
+    hullInstanceId: context.ship.instanceId, shipId: trip.manifest.shipId,
+    tripId: evidence.tripId, incidentId: evidence.incidentId, hullLeft: evidence.hullLeft,
+  });
+  if (!entries) return null;
+  return { ...inspected, hullConditionsR1C: entries };
+}
+
 export function spaceLegacyTripV159(state: SpaceRoutesStateV159 | null, ship: SpacePersonalShipV159): boolean {
   return !!state?.trip && !ship.docked && (!ship.owned || ship.shipId !== state.trip.manifest.shipId);
 }
@@ -493,6 +551,7 @@ export type SpaceRoutesActionV159 =
   | { kind: 'choose'; option: 0 | 1 }
   | { kind: 'cancel-before-movement' | 'begin-return' | 'return-align' | 'return-burn' | 'return-dock' }
   | { kind: 'return-steer' | 'return-throttle'; direction: -1 | 1 }
+  | { kind: 'hull-diagnose' | 'hull-stabilize' | 'send-distress' }
   | { kind: 'orbital-act'; signalId: string; flightHull: ShipId; observation: OrbitalSignalObservationV175 };
 export interface SpaceRoutesResultV159 {
   accepted: boolean; changed: boolean; state: SpaceRoutesStateV159 | null; message: string;
@@ -515,6 +574,7 @@ export function actSpaceRoutesV159(raw: unknown, action: SpaceRoutesActionV159, 
   if (!action || typeof action !== 'object' || !('kind' in action) || typeof action.kind !== 'string')
     return deny('Commande de route illisible.');
   const state = structuredClone(inspected.state ?? createSpaceRoutesV159(context.ownerCreatedAt));
+  const hull = spaceHullForPersonalShipV159(state, context.ship);
 
   if (action.kind === 'orbital-act') {
     if (!context.ship.owned || !context.ship.shipId || context.ship.docked) {
@@ -568,6 +628,22 @@ export function actSpaceRoutesV159(raw: unknown, action: SpaceRoutesActionV159, 
 
   const trip = state.trip;
   if (!trip) return deny('Aucun voyage engagé.');
+  if (action.kind === 'hull-diagnose' || action.kind === 'hull-stabilize') {
+    if (context.ship.docked || context.ship.shipId !== trip.manifest.shipId)
+      return deny('Le diagnostic demande la coque du voyage en cours, non amarrée.');
+    const result = serviceSpaceRouteHullR1C(state.hullConditionsR1C, context.ownerCreatedAt,
+      context.ship, action.kind === 'hull-diagnose' ? 'diagnose' : 'stabilize');
+    if (!result) return deny('Diagnostic ou redistribution indisponible : coque incorrecte, déjà traitée ou inutilisable.');
+    state.hullConditionsR1C = result.records;
+    return { accepted: true, changed: true, state, message: result.message };
+  }
+  if (action.kind === 'send-distress') {
+    if (!hull || hull.integrityPercent > 15 || context.ship.docked || trip.distressR1C)
+      return deny('Balise de détresse indisponible, déjà transmise ou coque incorrecte.');
+    trip.distressR1C = { version:1, hullInstanceId:hull.hullInstanceId, atLeg:trip.legsDone };
+    return { accepted:true,changed:true,state,message:
+      'Balise de détresse enregistrée sur cette route. Aucun secours, transfert de passagers ou réparation n’est encore confirmé.' };
+  }
 
   // SYS-02 R1B — une route engagée se retire par ses segments parcourus.
   // Pas d'arrivée à la destination initiale, pas de prime et pas de nouveau voyage.
@@ -590,6 +666,7 @@ export function actSpaceRoutesV159(raw: unknown, action: SpaceRoutesActionV159, 
   }
   if (action.kind === 'begin-return') {
     if (context.ship.docked) return deny('Le vaisseau est immobilisé au Clan Ship.');
+    if (hull?.integrityPercent === 0) return deny('Coque détruite : le repli motorisé est impossible. Enregistrez une détresse.');
     if (trip.returnV1) return deny('La manœuvre de repli est déjà engagée : terminez le retour.');
     if (trip.legsDone === 0) return deny('Aucun segment parcouru : annulez la route avant le mouvement.');
     if (pendingSpaceIncidentV159(state)) return deny('Résolvez d’abord l’incident rencontré avant de pouvoir vous retirer.');
@@ -619,7 +696,9 @@ export function actSpaceRoutesV159(raw: unknown, action: SpaceRoutesActionV159, 
     if (action.kind === 'return-throttle') {
       if (!['burn', 'brake'].includes(back.phase) || (action.direction !== -1 && action.direction !== 1))
         return deny('Commande de vitesse indisponible à cette phase.');
-      const upper = back.phase === 'brake' ? 1 : 2;
+      const upper = back.phase === 'brake' || (hull && hull.integrityPercent <= SPACE_ROUTE_HULL_RESTRICTED_R1C) ? 1 : 2;
+      if (hull && hull.integrityPercent <= SPACE_ROUTE_HULL_RESTRICTED_R1C && !hull.stabilized)
+        return deny('Poussée verrouillée par sécurité : diagnostiquez et stabilisez temporairement les commandes.');
       const next = Math.max(0, Math.min(upper, back.speed + action.direction)) as SpaceRouteReturnV1['speed'];
       if (next === back.speed) return deny('Le cran de vitesse est déjà en butée.');
       back.speed = next;
@@ -627,6 +706,9 @@ export function actSpaceRoutesV159(raw: unknown, action: SpaceRoutesActionV159, 
     }
     if (action.kind === 'return-burn') {
       if (back.phase !== 'burn' || back.speed === 0) return deny('Alignez puis engagez un cran de poussée avant d’avancer.');
+      if (hull?.integrityPercent === 0 ||
+          (hull && hull.integrityPercent <= SPACE_ROUTE_HULL_RESTRICTED_R1C && !hull.stabilized))
+        return deny('La coque ne peut pas pousser en sécurité : diagnostic, mode dégradé ou balise de détresse.');
       if (back.speed > 1) {
         if (back.setbacks >= 10000) return deny('Limite d’avaries de pilotage atteinte : ce checkpoint doit être examiné.');
         back.speed = 0;
@@ -671,6 +753,12 @@ export function actSpaceRoutesV159(raw: unknown, action: SpaceRoutesActionV159, 
   if (action.kind !== 'advance') return deny('Ordre de route inconnu.');
   if (trip.returnV1) return deny('Repli engagé : utilisez le poste de pilotage du retour, sans sauter les segments.');
   if (context.ship.docked) return deny(context.ship.reason ?? 'Le vaisseau personnel est amarré au Clan Ship.');
+  if (hull) {
+    const condition = routeHullStatusR1C(hull.integrityPercent);
+    if (condition === 'disabled') return deny('Coque détruite : aucun nouveau segment possible. Utilisez la détresse.');
+    if ((condition === 'restricted' || condition === 'critical') && !hull.stabilized)
+      return deny('Intégrité de coque critique pour la poussée : effectuez le diagnostic et la redistribution provisoire avant de poursuivre.');
+  }
   const legacy = spaceLegacyTripV159(state, context.ship);
   if (pendingSpaceIncidentV159(state)) return deny('Un incident attend ton choix avant de poursuivre la route.');
   if (trip.legsDone < trip.legsTotal) trip.legsDone += 1;
