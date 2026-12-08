@@ -84,3 +84,58 @@ export const companionStrikeInReachV27 = (
   Number.isFinite(source.x)&&Number.isFinite(source.y)&&
   Number.isFinite(target.x)&&Number.isFinite(target.y)&&
   Math.hypot(source.x-target.x,source.y-target.y) <= kit.reach;
+
+
+/**
+ * V27.1: no spear/lame can travel THROUGH the living (or physically downed)
+ * second member to strike a target. This checks only collision geometry,
+ * without giving allies invulnerability or fabricating actual friendly damage.
+ */
+export interface CompanionMeleeFriendV271 {
+  x:number;y:number;width:number;height:number;
+  status:"active"|"downed"|"left-behind"|"boarding"|"extracted";
+}
+
+function finitePointV271(value:{x:number;y:number}):boolean {
+  return Number.isFinite(value.x)&&Number.isFinite(value.y);
+}
+
+/** Liang-Barsky / slab clipping of a line segment to a rectangular body. */
+function segmentCrossesBodyV271(
+  start:{x:number;y:number},end:{x:number;y:number},
+  body:CompanionMeleeFriendV271,
+):boolean {
+  let enter=0,exit=1;
+  for(const axis of ["x","y"] as const) {
+    const low=body[axis]-5;
+    const high=body[axis]+(axis==="x"?body.width:body.height)+5;
+    const span=end[axis]-start[axis];
+    if(Math.abs(span)<1e-9){
+      if(start[axis]<low||start[axis]>high)return false;
+      continue;
+    }
+    const a=(low-start[axis])/span;
+    const b=(high-start[axis])/span;
+    enter=Math.max(enter,Math.min(a,b));
+    exit=Math.min(exit,Math.max(a,b));
+    if(enter>exit)return false;
+  }
+  // Ignore a body strictly beyond the intended target or entirely behind
+  // the weapon origin; an actor in the actual stroke lane blocks the stroke.
+  return enter<=0.98 && exit>=0.02;
+}
+
+/** Pure physical safety check, irrespective of gear tier or mastery XP. */
+export function companionMeleeCorridorClearV271(
+  source:{x:number;y:number},target:{x:number;y:number},
+  comrades:readonly CompanionMeleeFriendV271[],
+):boolean {
+  if(!finitePointV271(source)||!finitePointV271(target))return false;
+  for(const body of comrades){
+    if(body.status==="extracted"||body.status==="boarding")continue;
+    if(!finitePointV271(body)||!Number.isFinite(body.width)||!Number.isFinite(body.height)||
+       body.width<=0||body.height<=0)return false;
+    if(segmentCrossesBodyV271(source,target,body))return false;
+  }
+  return true;
+}
