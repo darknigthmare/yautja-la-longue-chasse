@@ -72,6 +72,7 @@ for (const mask of original) {
     id:mask.id,label:mask.label,sourceWork:mask.sourceWork,
     provenance:mask.provenance,evidence:mask.evidence,
     originalSharedShapeId:mask.originalSharedShapeId,
+    usedByPresetIds:mask.usedByPresetIds,multiplePresetUsers:mask.multiplePresetUsers,
     thumbnail,rig,
     sourceFidelityCertified:false,
     distinctShapeCertified:false,
