@@ -239,6 +239,10 @@ export interface SpaceRouteRetreatRecordV1 {
   outcome: 'cancelled-before-movement' | 'returned-under-own-power';
   legsRecovered: number; setbacks: number;
 }
+export interface SpaceDistressSignalR1C {
+  tripId: string; routeId: string; originSystemId: string;
+  atLeg: number; hullInstanceId: string; status: 'sent-unacknowledged';
+}
 export interface SpaceIncidentRecordV159 { tripId: string; incidentId: SpaceIncidentIdV159; option: 0 | 1; delayLegs: number }
 export interface SpaceArrivalRecordV159 {
   tripId: string; routeId: string; fromSystemId: string; toSystemId: string; legs: number;
@@ -257,6 +261,8 @@ export interface SpaceRoutesStateV159 {
   retreatLogV1?: SpaceRouteRetreatRecordV1[];
   /** Damage is tied to V161 instance, not a cosmetic ship-model ID. */
   hullConditionsR1C?: SpaceRouteHullR1C[];
+  /** Durable signals remain in the journal even after an aborted route. */
+  distressLogR1C?: SpaceDistressSignalR1C[];
   /** Explicit approval for the next departure from the real W3-S18 post. */
   w3S18Passage?: W3S18PassageAgreementV159;
   orbitalSignals?: OrbitalSignalReceiptV175[];
@@ -328,7 +334,8 @@ export function inspectSpaceRoutesV159(raw: unknown, ownerCreatedAt: string): {
   if (!record(raw) || !optionalPassageKeys(raw, ['version', 'ownerCreatedAt', 'tripSequence', 'location', 'currentSystemId', 'trip', 'incidentLog', 'arrivals',
         ...(Object.hasOwn(raw, 'orbitalSignals') ? ['orbitalSignals'] : []),
         ...(Object.hasOwn(raw, 'retreatLogV1') ? ['retreatLogV1'] : []),
-        ...(Object.hasOwn(raw, 'hullConditionsR1C') ? ['hullConditionsR1C'] : [])]) ||
+        ...(Object.hasOwn(raw, 'hullConditionsR1C') ? ['hullConditionsR1C'] : []),
+        ...(Object.hasOwn(raw, 'distressLogR1C') ? ['distressLogR1C'] : [])]) ||
       raw.version !== 1 || typeof ownerCreatedAt !== 'string' || raw.ownerCreatedAt !== ownerCreatedAt ||
       !count(raw.tripSequence) || !knownSystem(raw.currentSystemId) ||
       !Array.isArray(raw.incidentLog) || raw.incidentLog.length > LOG_LIMIT ||
@@ -460,6 +467,27 @@ export function inspectSpaceRoutesV159(raw: unknown, ownerCreatedAt: string): {
       });
     }
   }
+  const distressLogR1C: SpaceDistressSignalR1C[] = [];
+  if (Object.hasOwn(raw, 'distressLogR1C')) {
+    if (!Array.isArray(raw.distressLogR1C) || raw.distressLogR1C.length > LOG_LIMIT) return invalid;
+    for (const value of raw.distressLogR1C) {
+      const route = record(value) ? spaceRouteV159(value.routeId) : null;
+      if (!record(value) || !exact(value, ['tripId', 'routeId', 'originSystemId', 'atLeg', 'hullInstanceId', 'status']) ||
+        !tripIdValid(value.tripId) || !route || !route.systems.includes(String(value.originSystemId)) ||
+        !count(value.atLeg, 64) || typeof value.hullInstanceId !== 'string' || value.hullInstanceId.length < 1 ||
+        value.hullInstanceId.length > 160 || value.status !== 'sent-unacknowledged' ||
+        distressLogR1C.some(item => item.tripId === value.tripId)) return invalid;
+      distressLogR1C.push({tripId:String(value.tripId),routeId:route.id,
+        originSystemId:String(value.originSystemId),atLeg:Number(value.atLeg),
+        hullInstanceId:value.hullInstanceId,status:'sent-unacknowledged'});
+    }
+    const currentDistress=distressLogR1C.find(signal => signal.tripId === trip?.tripId);
+    if (currentDistress && (!trip?.distressR1C ||
+      currentDistress.routeId !== trip.routeId ||
+      currentDistress.originSystemId !== trip.fromSystemId ||
+      currentDistress.hullInstanceId !== trip.distressR1C.hullInstanceId ||
+      currentDistress.atLeg !== trip.distressR1C.atLeg)) return invalid;
+  }
   // A resolved incident of the active trip is logged exactly once.
   if (trip?.incident?.option !== null && trip?.incident && !incidentLog.some(item =>
     item.tripId === trip!.tripId && item.incidentId === trip!.incident!.incidentId && item.option === trip!.incident!.option)) return invalid;
@@ -468,6 +496,7 @@ export function inspectSpaceRoutesV159(raw: unknown, ownerCreatedAt: string): {
     version: 1, ownerCreatedAt, tripSequence: sequence, location, currentSystemId: raw.currentSystemId,
     trip, incidentLog, arrivals, ...(Object.hasOwn(raw, 'retreatLogV1') ? { retreatLogV1 } : {}),
     ...(hullConditionsR1C ? { hullConditionsR1C } : {}),
+    ...(Object.hasOwn(raw, 'distressLogR1C') ? { distressLogR1C } : {}),
     ...(w3S18Passage ? { w3S18Passage } : {}), ...(orbitalSignals ? { orbitalSignals } : {}),
   } };
 }
@@ -643,6 +672,10 @@ export function actSpaceRoutesV159(raw: unknown, action: SpaceRoutesActionV159, 
     if (!hull || hull.integrityPercent > 15 || context.ship.docked || trip.distressR1C)
       return deny('Balise de détresse indisponible, déjà transmise ou coque incorrecte.');
     trip.distressR1C = { version:1, hullInstanceId:hull.hullInstanceId, atLeg:trip.legsDone };
+    state.distressLogR1C = [...(state.distressLogR1C ?? []), {
+      tripId:trip.tripId,routeId:trip.routeId,originSystemId:trip.fromSystemId,
+      atLeg:trip.legsDone,hullInstanceId:hull.hullInstanceId,status:'sent-unacknowledged' as const,
+    }].slice(-LOG_LIMIT);
     return { accepted:true,changed:true,state,message:
       'Balise de détresse enregistrée sur cette route. Aucun secours, transfert de passagers ou réparation n’est encore confirmé.' };
   }
