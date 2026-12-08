@@ -70,11 +70,6 @@ function validOrigin(origin: RescueSortieOriginR1EB): boolean {
     identifier(origin.sourceSystemId) && leg(origin.atLeg) && origin.atLeg <= 4 &&
     rescueSortieCraftInstanceR1EB(origin.ownerCreatedAt, origin.tripId).length <= 160;
 }
-function sameProof(a: RescueCrewProofR1E, b: RescueCrewProofR1E): boolean {
-  return a.ownerCreatedAt === b.ownerCreatedAt && a.rosterRevision === b.rosterRevision &&
-    a.crewIds.every((id, i) => id === b.crewIds[i]) &&
-    a.postIds.every((id, i) => id === b.postIds[i]);
-}
 function step(
   origin: RescueSortieOriginR1EB,
   ack: RescueCrewProofR1E,
