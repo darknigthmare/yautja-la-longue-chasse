@@ -636,6 +636,9 @@ export interface MissionResult {
     kind: "human" | "beast" | "yautja";
     archetype: string;
     x: number;
+    /** V9: actual centre height and body height of this same surviving enemy. */
+    yV9?: number;
+    heightV9?: number;
     health: number;
     maxHealth: number;
     damage: number;
