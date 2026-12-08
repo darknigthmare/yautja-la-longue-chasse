@@ -56,6 +56,10 @@ export default function GalacticChronologyPanelV1({ save }: { save: SaveGame }) 
           {entry.state==="contact"?"Contact personnel en cours. ":
             "Loyauté "+entry.loyaltyCompleted+"/"+entry.loyaltyTotal+" chapitre(s) terminé(s). "}
           {entry.loyaltyPendingDebrief?"Débrief en attente aux archives. ":""}
+          {entry.farewellTotal>0
+            ?"Adieux : "+entry.farewellCompleted+"/"+entry.farewellTotal+" échanges conservés. ":""}
+          {entry.farewellAvailable&&entry.farewellCompleted<entry.farewellTotal
+            ?"Les adieux sont ouverts aux archives avant le prochain seuil. ":""}
           {entry.paidBerth?"Alcôve installée ou chantier réservé. ":""}
           {entry.inFieldRoster?"Présent au roster de chasse. ":""}
         </div>
