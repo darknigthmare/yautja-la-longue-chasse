@@ -10,8 +10,10 @@ import { isHazardActive, resolveNearestSafeGroundX, type WorldBlueprint, type Wo
 import { createHuntPodRecovery, cloneHuntPodRecovery, restoreHuntPodRecovery, type HuntPodRecovery } from './huntPodRecovery';
 import { isCompanionMasteryEligibleV22, MASTERY_V22_MAX_DAMAGE_BONUS,
   type CompanionMasteryCombatV22 } from './companionMasteryV22';
+import { HUNT_TACTICAL_ORDERS_V25, huntTacticalGoalV25, huntTacticalMayTargetV25,
+  huntTacticalShouldChaseV25, validHuntTacticalOrderV25, type HuntTacticalOrderV25 } from './huntTacticalOrdersV25';
 
-export type HuntCompanionOrder = 'follow' | 'hold';
+export type HuntCompanionOrder = HuntTacticalOrderV25;
 export type HuntCompanionStatus = 'active' | 'downed' | 'boarding' | 'extracted' | 'left-behind';
 export interface HuntCompanion extends WorldRect {
   id: ExpeditionMemberId;
@@ -136,7 +138,7 @@ export function restoreHuntInsertion(raw: unknown, runId: string, world: WorldBl
         !['x', 'y', 'health', 'velocityX', 'velocityY', 'attackCooldown', 'attackFlash', 'invulnerability', 'blockedSeconds'].every(key => finite(member[key])) ||
         typeof member.grounded !== 'boolean' || typeof member.climbing !== 'boolean' || ![-1, 1].includes(member.facing as number) ||
         (member.jumpTargetX !== null && (!finite(member.jumpTargetX) || member.jumpTargetX < 0 || member.jumpTargetX > world.width)) ||
-        !['follow', 'hold'].includes(member.order as string) ||
+        !validHuntTacticalOrderV25(member.order) ||
         !['active', 'downed', 'boarding', 'extracted', 'left-behind'].includes(member.status as string)) return null;
     const body = member as unknown as HuntCompanion;
     if (body.x < 0 || body.x + WIDTH > world.width || body.y < (world.minY ?? 0) - 400 || body.y + HEIGHT > world.floorY + .01 ||
@@ -323,17 +325,31 @@ export function stepHuntCompanions(state: HuntInsertionState, input: CompanionSt
     member.attackFlash = Math.max(0, member.attackFlash - delta);
     member.invulnerability = Math.max(0, member.invulnerability - delta);
     const self = point(member), leader = point(input.player);
-    const escortX = input.extracting && Math.abs(leader.x - input.world.extraction.x) < 230
-      ? input.world.extraction.x + (index === 0 ? -55 : 55)
-      : leader.x - input.player.facing * (100 + index * 95);
+    const stance = huntTacticalGoalV25({
+      order:member.order,memberIndex:index,leaderCenterX:leader.x,
+      leaderFacing:input.player.facing,extractionX:input.world.extraction.x,
+      extracting:input.extracting,
+    });
     const target = member.status !== 'active' ? undefined : input.enemies.filter(enemy => enemy.active && enemy.alive && !enemy.boss &&
       companionMayEngage(enemy, state, input) &&
       Math.abs(point(enemy).x - leader.x) <= 720 && Math.abs(point(enemy).y - self.y) < 90 &&
-      Math.abs(point(enemy).x - self.x) <= (member.order === 'hold' ? 100 : 240) &&
+      Math.abs(point(enemy).x - self.x) <= (
+        member.order === 'hold' ? 100 : member.order === 'follow' ? 240 : 175
+      ) &&
+      huntTacticalMayTargetV25({
+        order:member.order,
+        immediateThreat:!!enemy.pendingAttackId &&
+          (enemy.pendingAttackTargetId === 'hunter' ||
+            state.companions.some(companion =>
+              companion.status === 'active' && companion.id === enemy.pendingAttackTargetId)),
+        distanceToLeader:Math.abs(point(enemy).x - leader.x),
+      }) &&
       huntInsertionLineOfSight(self, point(enemy), input.world, input.covers))
       .sort((a, b) => Math.abs(point(a).x - self.x) - Math.abs(point(b).x - self.x))[0];
-    const targetX = target ? point(target).x - Math.sign(point(target).x - self.x) * 76 : escortX;
-    const canMove = member.status === 'active' && member.order === 'follow';
+    const targetX = huntTacticalShouldChaseV25(member.order) && target
+      ? point(target).x - Math.sign(point(target).x - self.x) * 76
+      : stance.x;
+    const canMove = member.status === 'active' && stance.advance;
     const gap = targetX - self.x;
     const moving = canMove && Math.abs(gap) > 16;
     const direction = moving ? Math.sign(gap) : 0;
@@ -376,7 +392,7 @@ export function stepHuntCompanions(state: HuntInsertionState, input: CompanionSt
     Object.assign(member, { x: collision.x, y: collision.y, velocityX: collision.velocityX, velocityY: collision.velocityY, grounded: collision.grounded });
     if (dangerous) member.velocityX = 0;
     member.blockedSeconds = moving && (collision.hitWall || dangerous) ? Math.min(10, member.blockedSeconds + delta) : 0;
-    if (collision.hitWall && member.grounded && member.status === 'active' && member.order === 'follow') {
+    if (collision.hitWall && member.grounded && member.status === 'active' && canMove) {
       const lowWall = input.world.platforms.some(platform => platform.collision === 'solid' &&
         Math.abs((direction > 0 ? member.x + WIDTH : member.x) - (direction > 0 ? platform.x : platform.x + platform.width)) < 2 &&
         member.y + HEIGHT - platform.y > 0 && member.y + HEIGHT - platform.y <= 105);
