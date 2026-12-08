@@ -1,0 +1,105 @@
+"use client";
+
+import { useState } from "react";
+import HunterRigPreview from "./HunterRigPreview";
+import type { HunterAppearance, Loadout } from "./types";
+import {
+  WARDROBE_DREAD_STYLES_V21, WARDROBE_DREAD_TINTS_V21,
+  WARDROBE_ARMOR_TINTS_V21, WARDROBE_LASER_TINTS_V21,
+  companionWardrobeAppearanceV21, companionWardrobeBaseV21, companionWardrobeEqualV21,
+  type CompanionWardrobeStyleV21,
+} from "./systems/companionWardrobeV21";
+import styles from "./CompanionWardrobePanelV21.module.css";
+
+const dreadNames: Record<CompanionWardrobeStyleV21["dreadStyleId"], string> = {
+  classic:"Classiques", ringed:"Cerclées", braided:"Tressées", veteran:"Vétéran",
+};
+const tintNames: Record<CompanionWardrobeStyleV21["dreadTintId"], string> = {
+  obsidian:"Obsidienne", umber:"Terre sombre", ashen:"Cendres",
+};
+const armorNames: Record<CompanionWardrobeStyleV21["armorTintId"], string> = {
+  bronze:"Bronze", gunmetal:"Acier sombre", obsidian:"Obsidienne",
+};
+const laserNames: Record<CompanionWardrobeStyleV21["laserColorId"], string> = {
+  amber:"Ambre", cyan:"Cyan", crimson:"Rouge", violet:"Violet", electric:"Électrique",
+};
+
+export default function CompanionWardrobePanelV21({
+  id, name, appearance, loadout, saved, canCommit, onApply, onNavigate,
+}: {
+  id:string; name:string; appearance:HunterAppearance; loadout:Loadout;
+  saved:CompanionWardrobeStyleV21 | null;
+  canCommit:boolean; onApply(style:CompanionWardrobeStyleV21):void; onNavigate():void;
+}) {
+  const [open,setOpen]=useState(false);
+  const [pending,setPending]=useState<CompanionWardrobeStyleV21 | null>(null);
+  const original=companionWardrobeBaseV21(appearance);
+  const retained=saved??original;
+  const draft=pending??retained;
+  const hasChanges=!companionWardrobeEqualV21(draft,retained);
+  const preview=companionWardrobeAppearanceV21(appearance,draft);
+  // A wardrobe is the original chasseur's pigment and dread arrangement:
+  // no new gear, biological race, paid biomask or plot-era character.
+  return <details className={styles.panel} data-companion-wardrobe-v21={id}
+    onToggle={event=>setOpen(event.currentTarget.open)}>
+    <summary>Atelier personnel · dreadlocks et palette de {name}</summary>
+    {open&&<div className={styles.content}>
+      <p>Cette tenue concerne uniquement les variations déjà reconnues par le rig Yautja :
+        dreadlocks, leurs pigments, la teinte de l’armure et la couleur du laser.
+        Le masque, les armes, le gabarit biologique, l’ADN, le rang et les statistiques restent inchangés.
+        Les personnages historiques gardent leur apparence originale.</p>
+      <div className={styles.previews} aria-label="Aperçu de la tenue en deux directions">
+        <figure><HunterRigPreview appearance={preview} {...loadout} size={160} pose="idle" phase={0} speed={0}
+          facing={1} label={name}/><figcaption>Vue vers la droite</figcaption></figure>
+        <figure><HunterRigPreview appearance={preview} {...loadout} size={160} pose="idle" phase={0} speed={0}
+          facing={-1} label={name}/><figcaption>Vue vers la gauche</figcaption></figure>
+      </div>
+      <div className={styles.fields}>
+        <label>Coiffure de dreadlocks
+          <select value={draft.dreadStyleId} onChange={event=>{
+            const choice=WARDROBE_DREAD_STYLES_V21.find(item=>item===event.target.value);
+            if(choice)setPending({...draft,dreadStyleId:choice});
+          }}>
+            {WARDROBE_DREAD_STYLES_V21.map(x=><option key={x} value={x}>{dreadNames[x]}</option>)}
+          </select>
+        </label>
+        <label>Teinte dreadlocks
+          <select value={draft.dreadTintId} onChange={event=>{
+            const choice=WARDROBE_DREAD_TINTS_V21.find(item=>item===event.target.value);
+            if(choice)setPending({...draft,dreadTintId:choice});
+          }}>
+            {WARDROBE_DREAD_TINTS_V21.map(x=><option key={x} value={x}>{tintNames[x]}</option>)}
+          </select>
+        </label>
+        <label>Pigment d’armure
+          <select value={draft.armorTintId} onChange={event=>{
+            const choice=WARDROBE_ARMOR_TINTS_V21.find(item=>item===event.target.value);
+            if(choice)setPending({...draft,armorTintId:choice});
+          }}>
+            {WARDROBE_ARMOR_TINTS_V21.map(x=><option key={x} value={x}>{armorNames[x]}</option>)}
+          </select>
+        </label>
+        <label>Couleur du laser de visée
+          <select value={draft.laserColorId} onChange={event=>{
+            const choice=WARDROBE_LASER_TINTS_V21.find(item=>item===event.target.value);
+            if(choice)setPending({...draft,laserColorId:choice});
+          }}>
+            {WARDROBE_LASER_TINTS_V21.map(x=><option key={x} value={x}>{laserNames[x]}</option>)}
+          </select>
+        </label>
+      </div>
+      <div className={styles.actions}>
+        <button type="button" disabled={!canCommit||!hasChanges}
+          data-wardrobe-confirm={id} onClick={()=>onApply({...draft})}>
+          Enregistrer sur ce compagnon
+        </button>
+        <button type="button" onClick={()=>setPending({...original})}>Rétablir sa palette de départ</button>
+        {!canCommit&&<button type="button" onClick={onNavigate}>Rejoindre la forge d’apparence</button>}
+      </div>
+      {!canCommit&&<p className={styles.notice}>Enregistrement uniquement à la forge d’apparence du vaisseau
+        ou à l’armurerie du Clan Ship, après accord, installation du quartier et retour de mission.</p>}
+      <p className={styles.note}>Le changement d'une couleur de laser n’accorde aucun mandat Enforcer,
+        statut Bad Blood ou technologie non possédée. Cette palette est cosmétique.</p>
+    </div>}
+  </details>;
+}
