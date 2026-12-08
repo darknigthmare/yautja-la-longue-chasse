@@ -331,7 +331,12 @@ export default function ShipBoardingEscapeV2({
             « porté disparu » après une sauvegarde réellement confirmée.</span>
           <button type="button" disabled={paused} onClick={() => {
             pressed.current.clear(); touch.current.clear();
-            setState(current => stepBoardingEscapeV2(current, {leaveCrew:true}, .08));
+            // A permanent loss must be committed to the owner-bound save
+            // BEFORE the confirmation disappears from the screen.
+            const next = stepBoardingEscapeV2(activeState.current, {leaveCrew:true}, .08);
+            if (next === activeState.current || !checkpoint(next)) return;
+            activeState.current = next;
+            setState(next);
             setConfirmLeaveCrewV6(false);
           }}>Confirmer le départ sans eux</button>
           <button type="button" onClick={() => setConfirmLeaveCrewV6(false)}>Annuler</button>
