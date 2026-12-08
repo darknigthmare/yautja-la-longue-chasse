@@ -1,0 +1,146 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { build } from "esbuild";
+import { fileURLToPath } from "node:url";
+
+const root=fileURLToPath(new URL("../",import.meta.url));
+const bundle=await build({stdin:{
+  contents:`export * from './app/game/systems/shipBoardingReturnPhysicsV7';
+export * from './app/game/systems/shipBoardingResolutionV2';
+export * from './app/game/systems/shipBoardingResumeV4';`,
+  resolveDir:root,
+},bundle:true,format:"esm",platform:"node",write:false,logLevel:"silent",
+  loader:{".png":"empty",".webp":"empty"}});
+const m=await import("data:text/javascript;base64,"+
+  Buffer.from(bundle.outputFiles[0].text).toString("base64"));
+
+const DECKS=[
+  {kind:"airlock",label:"Sas",startX:0,width:700},
+  {kind:"corridor",label:"Coursive",startX:700,width:900},
+  {kind:"engine-room",label:"Machines",startX:1600,width:800},
+  {kind:"exit-airlock",label:"Porte",startX:2400,width:700},
+];
+const original=()=>({
+  width:3100,floorY:624,minY:0,
+  player:{x:2340,y:504,width:64,height:120,velocityY:0,grounded:true},
+  platforms:[
+    {id:"wall-1",x:1700,y:544,width:24,height:80,collision:"solid"},
+    {id:"catwalk-1",x:1200,y:414,width:320,height:20,collision:"one-way"},
+  ],
+  climbables:[{id:"ladder-1",kind:"ladder",x:1450,y:414,width:36,height:210}],
+  hazards:[{id:"plasma-leak",kind:"electrical-surge",x:1100,y:550,
+    width:90,height:74,damagePerSecond:30,
+    cycle:{periodSeconds:10,activeSeconds:2,phaseSeconds:0}}],
+});
+const returnState=(world=original())=>
+  m.prepareBoardingReturnV2(DECKS,19,"stealth",0,undefined,[],
+    {x:world.player.x+world.player.width/2,worldWidth:world.width},
+    100,[],0,undefined,world);
+
+test("V7 reuses exactly the original platforms and ladder in the reversed hull",()=>{
+  const source=original();
+  const physical=m.projectBoardingReturnWorldV7(source,3100);
+  assert.ok(physical);
+  assert.equal(physical.world.platforms[0].x,1376);
+  assert.equal(physical.world.climbables[0].x,1614);
+  assert.equal(physical.world.hazards[0].x,1910);
+  assert.equal(physical.body.x,696);
+  assert.equal(physical.body.y,504);
+  assert.equal(physical.body.grounded,true);
+  assert.equal(m.sameBoardingWorldV7(physical.world,source),true);
+  assert.equal(m.projectBoardingReturnWorldV7(source,3200),null);
+  const altered={...source,platforms:[{...source.platforms[0],x:1690},source.platforms[1]]};
+  assert.equal(m.sameBoardingWorldV7(physical.world,altered),false);
+  const decorated={...source,platforms:source.platforms.map(p=>({...p,material:"metal",routeId:"ground"})),
+    climbables:source.climbables.map(z=>({...z,staminaPerSecond:2})),
+    hazards:source.hazards.map(h=>({...h,noisePerSecond:0.4}))};
+  assert.equal(m.sameBoardingWorldV7(physical.world,decorated),true,
+    "non-physical metadata must not reject an identical genuine ship");
+});
+
+test("V7 the real swept 2D collider blocks solid bulkhead but permits a deliberate jump",()=>{
+  const world=m.projectBoardingReturnWorldV7(original(),3100).world;
+  const near={...m.projectBoardingReturnWorldV7(original(),3100).body,
+    x:1300,y:504,grounded:true,velocityY:0};
+  const blocked=m.stepBoardingReturnMotionV7(near,world,{
+    desiredProgress:1395,dt:.1,jump:false,climbUp:false,climbDown:false});
+  assert.equal(blocked.hitWall,true);
+  assert.ok(blocked.progress<=1344.001,"cannot go through a closed original solid wall");
+  let airborne=near;
+  for(let i=0;i<2;i++)airborne=m.stepBoardingReturnMotionV7(airborne,world,{
+    desiredProgress:airborne.x+airborne.width/2,dt:.1,jump:i===0,
+    climbUp:false,climbDown:false}).body;
+  assert.ok(airborne.y+airborne.height<544,"hunter is genuinely above the lower bulkhead");
+  const leap=m.stepBoardingReturnMotionV7(airborne,world,{
+    desiredProgress:1395,dt:.1,jump:false,climbUp:false,climbDown:false});
+  assert.ok(leap.progress>1344,"only a physical arc can cross the low wall");
+});
+
+test("V7 original ladder produces vertical movement without a fictional teleport",()=>{
+  const world=m.projectBoardingReturnWorldV7(original(),3100).world;
+  let body={...m.projectBoardingReturnWorldV7(original(),3100).body,
+    x:1614,y:504,grounded:true,velocityY:0};
+  for(let i=0;i<5;i++){
+    body=m.stepBoardingReturnMotionV7(body,world,{
+      desiredProgress:body.x+body.width/2,dt:.1,jump:false,
+      climbUp:true,climbDown:false}).body;
+  }
+  assert.ok(body.y<460,"the original ladder must move the body upwards");
+  assert.ok(body.y+body.height>414,"five ticks cannot teleport to an upper platform");
+  assert.equal(body.climbing,true);
+});
+
+test("V7 height-aware hazards damage floor traversal, not a hunter on an upper catwalk",()=>{
+  const world=m.projectBoardingReturnWorldV7(original(),3100).world;
+  const grounded={x:1930,y:504,width:64,height:120,velocityX:0,
+    velocityY:0,grounded:true,climbing:false};
+  const elevated={...grounded,y:300,grounded:false};
+  assert.equal(m.boardingReturnHazardDamageV7(world,grounded,grounded,0,.1,0).damage,3);
+  assert.equal(m.boardingReturnHazardDamageV7(world,elevated,elevated,0,.1,0).damage,0);
+  assert.equal(m.boardingReturnHazardDamageV7(world,grounded,grounded,5,.1,0).damage,0,
+    "original machine cycle is not active in this phase");
+  assert.equal(m.boardingReturnHazardDamageV7(world,grounded,grounded,10,.1,0).damage,3);
+});
+
+test("V7 real return state and V4 checkpoint preserve body, altitude, collision and geometry",()=>{
+  let state=returnState();
+  assert.ok(state.returnWorldV7);
+  assert.equal(state.returnBodyV7.y,504);
+  assert.equal(state.progress,728);
+  assert.equal(state.returnWorldV7.platforms.length,2);
+  assert.equal(state.hazards.length,0,"observed geometry must not invent a security gate");
+  assert.deepEqual(state.nativeHazardsV5,[],"V7 clock has independent physical source");
+  state=m.stepBoardingEscapeV2(state,{forward:true,sprint:true},.1);
+  assert.ok(state.progress>728);
+  assert.equal(state.returnBodyV7.x+state.returnBodyV7.width/2,state.progress);
+  const owner="2026-12-08T07:00:00.000Z";
+  const contact={tripId:"voyage-v159-4",contactId:"epine-ronce-grise",
+    routeId:"route-oseris-cinder",atLeg:2,shipClassId:"rodeur-epine",seed:19};
+  const base={outcome:"captured",dishonour:0};
+  const checkpoint=m.captureShipBoardingResumeV4(owner,contact,"stealth","leave",base,state);
+  assert.ok(checkpoint,"the legitimate physical state must remain recoverable");
+  assert.equal(m.inspectShipBoardingResumeV4(checkpoint,owner).status,"valid");
+  const changed=structuredClone(checkpoint);
+  changed.escape.returnWorldV7.platforms[0].x-=40;
+  assert.equal(m.inspectShipBoardingResumeV4(changed,owner).status,"valid",
+    "snapshot schema validates shape; sameBoardingWorldV7 must reject the wrong authored topology");
+  assert.equal(m.sameBoardingWorldV7(changed.escape.returnWorldV7,original()),false);
+  const impossible=structuredClone(checkpoint);
+  impossible.escape.returnBodyV7.x=100;
+  assert.equal(m.inspectShipBoardingResumeV4(impossible,owner).status,"invalid-save");
+  const legacy=m.prepareBoardingReturnV2(DECKS,19,"stealth");
+  assert.equal(legacy.returnWorldV7,undefined);
+  assert.equal(legacy.returnBodyV7,undefined);
+});
+
+test("V7 a high platform cannot close the physical floor-level docking airlock",()=>{
+  const originalState=returnState();
+  const width=originalState.returnBodyV7.width, height=originalState.returnBodyV7.height;
+  let state={...originalState,progress:originalState.distance,
+    returnBodyV7:{...originalState.returnBodyV7,
+      x:originalState.distance-width,y:294,grounded:true,velocityY:0}};
+  for(let i=0;i<25;i++) state=m.stepBoardingEscapeV2(state,{interact:true},.1);
+  assert.equal(state.hatchSealed,false);
+  assert.equal(state.status,"running");
+  assert.match(state.event,/niveau inférieur|sas/i);
+});
