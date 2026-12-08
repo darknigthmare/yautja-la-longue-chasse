@@ -34,6 +34,8 @@ La vieille moto **ne transporte pas une carcasse complète**. Seul le `trophy_ca
 
 Le porteur doit partir avec au moins **70 % de coque et 80 % d'énergie**. Une machine de clan en prêt, un cargo décoratif ou un véhicule qui ne vous appartient pas ne convient pas. Le départ conserve son véritable `MobilityRun` dans le même `mobilityV1`.
 
+**Cohérence d'échelle** : dans le catalogue original du fan-game, le porteur fait **3,4 m de long** et la moto récupérée **4,2 m**. La carcasse ne peut donc pas simplement être posée sur le petit plateau. V23 l'affiche **sur un berceau de remorquage externe derrière le porteur**, à proportion de longueur approximative 4,2/3,4. Une fois la charge attachée, le moteur réduit la vitesse cible, le braquage, l'accélération et le freinage de manière déterministe. **Les collisions propres à une remorque articulée ne sont pas encore simulées** : l'attelage véritable, ses articulations et son corps 2D 1:1 restent à produire, et le dessin actuel n'en tient pas lieu.
+
 ### 3. Transport complet sous risques
 
 La piste **Ravin des Anciens** est une zone originale du jeu : trois balises, obstacles, sol meuble, ancienne voie et carcasse de transport dessinée en SVG schématique. Le joueur immobilise le porteur à la deuxième balise, attache **150 kg**, rejoint la troisième, revient au sas et décharge à l'arrêt. Vitesse, maniabilité, collisions, énergie et chaleur utilisent le moteur de conduite déjà existant.
