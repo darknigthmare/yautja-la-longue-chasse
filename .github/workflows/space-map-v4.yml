@@ -11,6 +11,10 @@ on:
       - 'app/game/systems/galaxyShipScaleV4.ts'
       - 'tests/galaxy-operational-radar-v4.test.mjs'
       - 'tests/galaxy-ship-scale-v4.test.mjs'
+      - 'tests/space-checkpoint-rebalance-v4.test.mjs'
+      - 'tests/space-hunts-v4.test.mjs'
+      - 'app/game/systems/worldBlueprints.ts'
+      - 'app/game/systems/spaceHuntPlayableV4.ts'
       - 'package.json'
       - '.github/workflows/space-map-v4.yml'
   push:
@@ -23,6 +27,11 @@ on:
       - 'app/game/systems/galaxyShipScaleV4.ts'
       - 'tests/galaxy-operational-radar-v4.test.mjs'
       - 'tests/galaxy-ship-scale-v4.test.mjs'
+      - 'tests/space-checkpoint-rebalance-v4.test.mjs'
+      - 'tests/space-hunts-v4.test.mjs'
+      - 'app/game/systems/worldBlueprints.ts'
+      - 'app/game/systems/spaceHuntPlayableV4.ts'
+      - 'package.json'
       - '.github/workflows/space-map-v4.yml'
   workflow_dispatch:
 
