@@ -64,7 +64,7 @@ export function inspectWreckSalvageV22(raw:unknown, nextRunId:number,revision:nu
         'paidMarks','installedRevision'])||
        typeof i.modelId!=='string'||i.modelId.length>100||
        !(i.chassisIdV21===null||typeof i.chassisIdV21==='string'&&
-         /^chassis-v21-[0-9]{4}$/.test(i.chassisIdV21))||
+         /^(?:chassis-v21-[0-9]{4}|chassis-v23-derelict-0001)$/.test(i.chassisIdV21))||
        i.module!==WRECK_SALVAGE_V22.component||
        !integer(i.previousLevel,0,2)||i.newLevel!==Number(i.previousLevel)+1||
        i.paidMarks!==WRECK_SALVAGE_V22.installMarks||
