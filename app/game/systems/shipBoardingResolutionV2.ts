@@ -40,6 +40,9 @@ export interface BoardingHostileContactV3 {
   kind: "human" | "beast" | "yautja";
   archetype: string;
   at: number;
+  /** V9: observed real enemy centre altitude and collision height. */
+  yV9?: number;
+  heightV9?: number;
   healthRatio: number;
   damage: number;
   status: "active" | "evaded" | "repelled";
@@ -200,6 +203,7 @@ export function prepareBoardingEscapeV2(
   survivors: readonly {
     id: string; kind: "human" | "beast" | "yautja"; archetype: string;
     x: number; health: number; maxHealth: number; damage: number;
+    yV9?: number; heightV9?: number;
   }[] = [],
   exitPosition?: { x: number; worldWidth: number },
   playerHullPercent = 100,
@@ -321,6 +325,10 @@ export function prepareBoardingEscapeV2(
     observed.add(enemy.id);
     contacts.push({ id: enemy.id, kind: enemy.kind, archetype: enemy.archetype,
       at, healthRatio: clamp(enemy.health / enemy.maxHealth, .01, 1),
+      ...(Number.isFinite(enemy.yV9) && Number.isFinite(enemy.heightV9) &&
+          Number(enemy.heightV9)>0 ? {
+        yV9:Number(enemy.yV9),heightV9:Number(enemy.heightV9),
+      } : {}),
       damage: clamp(enemy.damage, 0, 1000), status: "active",
       encounterSeconds: 0, retaliationSeconds: 0 });
   }
@@ -369,6 +377,7 @@ export function prepareBoardingReturnV2(
   survivors: readonly {
     id: string; kind: "human" | "beast" | "yautja"; archetype: string;
     x: number; health: number; maxHealth: number; damage: number;
+    yV9?: number; heightV9?: number;
   }[] = [],
   exitPosition?: { x: number; worldWidth: number },
   playerHullPercent = 100,
@@ -476,6 +485,14 @@ export function stepBoardingEscapeV2(
       break;
     }
   }
+  // Evaluate this frame's physically projected body for the vertical contact
+  // gate. A survivor standing on an upper catwalk cannot block an empty lower
+  // corridor merely because its X matches the hunter's position.
+  const bodyForContactV9=state.returnWorldV7 && state.returnBodyV7
+    ? stepBoardingReturnMotionV7(state.returnBodyV7,state.returnWorldV7,{
+      desiredProgress:progress,dt,jump:!!input.jump,
+      climbUp:!!input.climbUp,climbDown:!!input.climbDown,
+    }).body : null;
   // Contacts are the surviving agents observed at the end of the outward hunt.
   // Human sentries can be evaded with cloaking; beasts and Yautja sense more
   // than the visible spectrum. A held push repels them but awards no second kill.
@@ -483,6 +500,19 @@ export function stepBoardingEscapeV2(
     if (hostile.status !== "active") continue;
     const threshold = hostile.at - 24;
     if (progress < threshold || state.progress > hostile.at + 24) continue;
+    if (hostile.yV9 !== undefined && hostile.heightV9 !== undefined &&
+        bodyForContactV9 && state.returnBodyV7) {
+      const intersectsHeight=(body: BoardingReturnBodyV7) =>
+        Math.abs(body.y+body.height/2-hostile.yV9!) <=
+          (body.height+hostile.heightV9!)/2+18;
+      if (!intersectsHeight(state.returnBodyV7) &&
+          !intersectsHeight(bodyForContactV9)) {
+        contacts=contacts.map((enemy,n)=>n===index
+          ? {...enemy,status:"evaded" as const}:enemy);
+        event="Survivant contourné sur un autre pont. Aucun affrontement ni trophée inventé.";
+        continue;
+      }
+    }
     const canEvade = cloaked && hostile.kind === "human";
     if (canEvade && progress >= threshold) {
       contacts = contacts.map((contact, n) => n === index ? { ...contact, status: "evaded" as const } : contact);
