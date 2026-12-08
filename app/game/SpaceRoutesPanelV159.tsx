@@ -5,6 +5,7 @@ import { W3S18RoutePostContext } from "./W3S18RoutePostContext";
 import { GalaxyRouteDestinationContext } from "./GalaxyRouteDestinationContext";
 import styles from "./SpaceRoutesPanelV159.module.css";
 import { shipForId } from "./shipCatalogue";
+import { pendingSpaceTravelContactV1 } from "./systems/spaceTravelBoardingV1";
 import {
   SPACE_ROUTE_DESTINATIONS_V159,
   SPACE_ROUTE_TYPES_V159,
@@ -59,6 +60,7 @@ export default function SpaceRoutesPanelV159({ ownerCreatedAt, state, ship, disa
   const trip = view.trip;
   const returnV1 = trip?.returnV1 ?? null;
   const lastRetreatV1 = view.retreatLogV1?.at(-1) ?? null;
+  const neutralContactBeforeReturn = pendingSpaceTravelContactV1(view, ship)?.stance === "passant";
   const itineraryOrigin = trip?.toSystemId ?? view.currentSystemId;
   const itinerary = destination ? planSpaceRouteV159(itineraryOrigin, destination) : null;
   const firstSegment = itinerary?.segments[0];
@@ -265,6 +267,14 @@ export default function SpaceRoutesPanelV159({ ownerCreatedAt, state, ship, disa
             </section>
           )}
           {!returnV1 && !pending && travelContact}
+          {!returnV1 && !pending && travelContact && neutralContactBeforeReturn && trip.legsDone > 0 && (
+            <div className={styles.choices} data-route-neutral-return>
+              <button type="button" className="ghost-button" disabled={disabled}
+                onClick={() => run({ kind: "begin-return" })}>
+                Revenir sans attaquer le navire de passage
+              </button>
+            </div>
+          )}
           {!returnV1 && !pending && !travelContact && (
             <div className={styles.choices} data-route-withdraw-options>
               <button type="button" className="alien-button" disabled={disabled}
