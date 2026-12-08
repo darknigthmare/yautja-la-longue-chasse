@@ -1,0 +1,100 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync, mkdtempSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { execFileSync } from "node:child_process";
+import { build } from "esbuild";
+import { fileURLToPath } from "node:url";
+
+const root=fileURLToPath(new URL("../",import.meta.url));
+const built=await build({stdin:{
+    contents:[
+      'export * as production from "./app/game/systems/biomaskProductionV24.ts";',
+      'export * as options from "./app/game/hunterLookOptions.ts";',
+      'export * as references from "./app/game/biomaskCatalogueV62.ts";',
+      'export * as concepts from "./app/game/conceptBiomasksV133.ts";',
+    ].join("\n"),resolveDir:root,loader:"ts"},
+  bundle:true,platform:"node",format:"esm",write:false,logLevel:"silent",
+});
+const api=await import("data:text/javascript;base64,"+
+  Buffer.from(built.outputFiles[0].text).toString("base64"));
+const registry=api.production.CURRENT_BIOMASK_PRODUCTION_V24;
+const totals=api.production.BIOMASK_PRODUCTION_COUNTS_V24;
+
+test("V24 tracks all and only genuinely selectable mask IDs, without claiming missing 46 were reconciled",()=>{
+  const selected=api.options.MASK_OPTIONS.filter(option=>option.id!==null);
+  assert.equal(selected.length,33);
+  assert.equal(registry.length,selected.length);
+  assert.equal(totals.registered,33);
+  assert.equal(new Set(registry.map(item=>item.id)).size,registry.length);
+  assert.deepEqual(new Set(registry.map(item=>item.id)),new Set(selected.map(item=>item.id)));
+  assert.equal(totals.referenceGuided,api.references.REFERENCE_BIOMASKS_V62.length);
+  assert.equal(totals.preservedOriginal,api.references.PRESERVED_BIOMASKS_V62.length);
+  assert.equal(totals.conceptOriginal,api.concepts.Y_A_U_T_J_A_CONCEPT_MASKS_V133.length);
+  assert.equal(totals.clanOriginal,1);
+  assert.ok(registry.every(item=>item.actualFileVerified===false&&item.sourceFidelityCertified===false&&
+    item.ownershipGranted===false&&item.distinctShapeCertified===false));
+});
+
+test("V24 makes inherited V3 shells and conceptual masks explicit without minting film equipment",()=>{
+  for (const mask of api.references.PRESERVED_BIOMASKS_V62) {
+    const item=api.production.biomaskProductionByIdV24(mask.id);
+    assert.equal(item.provenance,"preserved-original");
+    assert.equal(item.evidence,"inherited-shape-not-unique");
+    assert.equal(item.originalSharedShapeId,mask.legacyMaskId);
+    assert.notEqual(item.id,item.originalSharedShapeId);
+  }
+  for(const item of registry.filter(item=>item.provenance==="concept-original")) {
+    assert.equal(item.sourceFidelityCertified,false);
+    assert.match(item.rigPath,/\/game\/assets\/v133\/concept-masks\//);
+  }
+  for(const id of ["jungle","city","scar","celtic","chopper","wolf","feral","enforcer"]) {
+    const item=api.production.biomaskProductionByIdV24(id);
+    assert.ok(item.sourceWork.length>4);
+    assert.equal(item.provenance,"reference-guided");
+    assert.equal(item.requiredViews.length,5);
+    assert.ok(item.requiredMotions.includes("mask-equip"));
+    assert.ok(item.productionTasks.some(task=>task.includes("pivots")));
+  }
+  assert.equal(api.production.biomaskProductionByIdV24("missing-actor-biomask"),null);
+  assert.equal(api.production.biomaskProductionQueryV24({sharedOnly:true}).length,totals.preservedOriginal);
+  assert.equal(api.production.biomaskProductionQueryV24({name:"SCAR"}).some(mask=>mask.id==="scar"),true);
+});
+
+test("V24 file auditor checks real PNG/WebP bytes, alpha, hashes, missing status and emits a reproducible manifest",()=>{
+  const dir=mkdtempSync(join(tmpdir(),"yautja-mask-v24-"));
+  const file=join(dir,"report.json");
+  try{
+    const stdout=execFileSync(process.execPath,[
+      fileURLToPath(new URL("../scripts/audit-biomask-customization-v24.mjs",import.meta.url)),
+      "--check","--report",file,
+    ],{cwd:root,encoding:"utf8",timeout:120_000});
+    const result=JSON.parse(stdout.trim());
+    const report=JSON.parse(readFileSync(file,"utf8"));
+    assert.equal(report.trackedMasks,totals.registered);
+    assert.equal(report.masks.length,totals.registered);
+    assert.equal(result.invalid,0,"unsafe or corrupted source assets are not silently accepted");
+    assert.ok(report.uniquePaths>=totals.registered);
+    assert.equal(report.disclaimer.includes("never verified 1:1"),true);
+    for(const entry of report.masks){
+      assert.ok(["missing","present-alpha","present-no-alpha"].includes(entry.thumbnail.status),entry.id);
+      assert.ok(["missing","present-alpha","present-no-alpha"].includes(entry.rig.status),entry.id);
+      assert.equal(entry.sourceFidelityCertified,false);
+      assert.equal(entry.animationCertified,false);
+    }
+    const counted=report.statusCounts;
+    assert.equal(Object.values(counted).reduce((a,b)=>a+b,0),report.uniquePaths);
+  }finally{rmSync(dir,{recursive:true,force:true});}
+});
+
+test("V24 is connected to Dev inventory with filters and never creates an acquisition endpoint",()=>{
+  const page=readFileSync(new URL("../app/dev/lore-inventory.tsx",import.meta.url),"utf8");
+  const board=readFileSync(new URL("../app/dev/biomask-production-v24.tsx",import.meta.url),"utf8");
+  const src=readFileSync(new URL("../app/game/systems/biomaskProductionV24.ts",import.meta.url),"utf8");
+  assert.match(page,/BiomaskProductionBoardV24/);
+  assert.match(board,/data-dev-biomask-production-v24/);
+  assert.match(board,/data-biomask-provenance-v24/);
+  assert.match(board,/Chemins candidats et travaux à accomplir/);
+  assert.doesNotMatch(src,/(applySave|grantItem|purchaseBiomask|unlockMask|setSave)\(/);
+});
