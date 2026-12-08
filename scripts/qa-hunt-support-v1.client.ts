@@ -99,15 +99,15 @@ function drawScene(parent: HTMLElement, surface: Surface, bank: HuntSupportAsset
     player: { x: 1200, y: 100, width: 40, height: 90, health: 100, grounded: true, maskOn: true } });
   const gadgetShadowBlur = context.shadowBlur;
   const facing = surface === "light" ? 1 : -1;
-  const houndRows: { catalogueId: string; x: number; phase: HuntHoundDrawStateV1["phase"]; clockSeconds: number; label: string }[] = [
-    { catalogueId: "tracker-hound-2010", x: 190, phase: "idle", clockSeconds: 0, label: "Repos + chaîne physique" },
-    { catalogueId: "tracker-hound-2010", x: 350, phase: "moving", clockSeconds: 0, label: "Foulée A" },
-    { catalogueId: "tracker-hound-2010", x: 495, phase: "moving", clockSeconds: 0.125, label: "Foulée B" },
-    { catalogueId: "tracker-hound-2010", x: 600, phase: "bite", clockSeconds: 0, label: "Morsure" },
-    { catalogueId: "user-preddog-2018", x: 840, phase: "idle", clockSeconds: 0, label: "Repos + chaîne physique" },
-    { catalogueId: "user-preddog-2018", x: 970, phase: "moving", clockSeconds: 0, label: "Foulée A" },
-    { catalogueId: "user-preddog-2018", x: 1115, phase: "moving", clockSeconds: 0.125, label: "Foulée B" },
-    { catalogueId: "user-preddog-2018", x: 1260, phase: "bite", clockSeconds: 0, label: "Morsure" },
+  const houndRows: { catalogueId: string; x: number; phase: HuntHoundDrawStateV1["phase"]; gaitDistance: number; label: string }[] = [
+    { catalogueId: "tracker-hound-2010", x: 190, phase: "idle", gaitDistance: 0, label: "Repos + chaîne physique" },
+    { catalogueId: "tracker-hound-2010", x: 350, phase: "moving", gaitDistance: 0, label: "Foulée A" },
+    { catalogueId: "tracker-hound-2010", x: 495, phase: "moving", gaitDistance: 36, label: "Foulée B" },
+    { catalogueId: "tracker-hound-2010", x: 600, phase: "bite", gaitDistance: 0, label: "Morsure" },
+    { catalogueId: "user-preddog-2018", x: 840, phase: "idle", gaitDistance: 0, label: "Repos + chaîne physique" },
+    { catalogueId: "user-preddog-2018", x: 970, phase: "moving", gaitDistance: 0, label: "Foulée A" },
+    { catalogueId: "user-preddog-2018", x: 1115, phase: "moving", gaitDistance: 36, label: "Foulée B" },
+    { catalogueId: "user-preddog-2018", x: 1260, phase: "bite", gaitDistance: 0, label: "Morsure" },
   ];
   caption(context, "Tracker — molosse 2010 · hauteur 54 px", 405, 159, palette.ink);
   caption(context, "Molosse Assassin 2018 · hauteur 54 px", 1045, 159, palette.ink);

@@ -1,5 +1,11 @@
 # Molosses 2010 et 2018 — identités et poses V1
 
+Le contrat historique ci-dessous est complété par
+[le mouvement et les poses V4](hound-motion-v4.md) : distance réellement
+parcourue, pistage, alerte, incapacité et inscription du collier par pose.
+Le document V4 décrit les comportements actuels qui remplacent l'horloge
+de marche et le redimensionnement indépendant décrits ici.
+
 ## Arbitrages de catalogue
 
 Le catalogue V56 existant contient dix compagnons originaux et l’identité

@@ -22,14 +22,23 @@ import { cloneLaserMineNetwork, isLaserMineNetworkSnapshot, laserMineGeometryVal
   type LaserMineNetworkState, type LaserMineRect, type LaserMineWorld } from "./systems/laserMineNetwork";
 import { drawWorldLaserMines, laserMineWorldFor, nativeLaserMineAsset } from "./laserMineRendering";
 import { createHuntScoutV1, cloneHuntScoutV1, commandHuntScoutV1, tickHuntScoutV1, damageHuntScoutV1,
-  isHuntScoutKindV1, huntScoutCommandMessageV1, HUNT_SCOUT_PROFILES_V1,
-  type HuntScoutKindV1, type HuntScoutCommandV1, type HuntScoutWorldV1, type HuntScoutStateV1 } from "./systems/huntScoutV1";
+  isHuntScoutKindV1, huntScoutCommandMessageV1, HUNT_SCOUT_PROFILES_V1, previewHuntScoutOrderV4,
+  type HuntScoutKindV1, type HuntScoutCommandV1, type HuntScoutWorldV1, type HuntScoutStateV1,
+  type HuntScoutOrderPreviewV4 } from "./systems/huntScoutV1";
 import { isHuntSupportFlightConfigurationV2, cloneHuntSupportFlightConfigurationV2, sameHuntSupportSortieLeaseV2,
   type HuntSupportFlightConfigurationV2, type HuntSupportSortieLeaseV2, type HuntSupportSortieReportV2 } from "./systems/huntSupportFacilitiesV2";
 import { HUNT_SUPPORT_ART_V1, type HuntSupportAssetBankV1 } from "./huntSupportArtV1";
 import { drawHuntScoutV1 } from "./huntScoutRenderingV1";
-import { drawHuntHoundV1 } from "./huntHoundArtV1";
+import { drawHuntHoundV1, huntHoundCollarMetadataOffsetV4, huntHoundCollarRotationV4 } from "./huntHoundArtV1";
+import { stepHuntHoundMotionV4, huntHoundPoseV4, type HuntHoundMotionV4 } from "./huntHoundMotionV4";
+import { stepHuntHoundTrackingV4, restoreHuntHoundTrackingV4 } from "./huntHoundTrackingBridgeV4";
+import { snapshotHoundTrackingV4, restoreHoundTrackingV4, houndTrackingUiV4,
+  type HoundTrackingStateV4, type HoundTrackingUiV4 } from "./systems/houndTrackingV4";
 import HuntScoutOrdersV1 from "./HuntScoutOrdersV1";
+import HuntScoutTargetV4 from "./HuntScoutTargetV4";
+import { beginHuntScoutTargetV4, setHuntScoutTargetPointV4, reselectHuntScoutTargetV4, huntScoutTargetBoundsV4,
+  type HuntScoutTargetStateV4, type HuntScoutTargetBoundsV4 } from "./systems/huntScoutTargetV4";
+import { huntHoundIdentityV1 } from "./huntHoundCatalogueV1";
 import { createFieldGadgetsV1, commandFieldGadgetV1, normalizeFieldGadgetsV1, isFieldGadgetV1,
   type FieldGadgetsStateV1 } from "./systems/fieldGadgetsV1";
 import { buildHuntFieldGadgetContextV1, nearestHuntFieldGadgetTraceV1,
@@ -373,7 +382,7 @@ import {
   HOUND_MARK_SECONDS_V147, createHoundFieldV147, damageHoundFieldV147, houndHuntReportFromFieldV147,
   houndOrderModeV147, houndOrdersV147, issueHoundOrderV147, issueHoundLeashV1, houndStickOrderV147, nextHoundOrderV147,
   pickHoundTargetV147, restoreHoundFieldV147, restoreHoundMarkV147, snapshotHoundFieldV147,
-  stepHoundFieldV147, type FieldPreyV147, type HoundAptitudeV147, type HoundMarkV147, type HoundOrderIdV147,
+  type FieldPreyV147, type HoundAptitudeV147, type HoundMarkV147, type HoundOrderIdV147,
   type HoundFieldSnapshotV147, type HoundFieldV147, type HoundV147,
 } from "./systems/huntingHoundsV147";
 import { HOUND_LEASH_V1, constrainHoundLeashHandV1, isHoundLeashSegmentClearV1, reanchorHoundLeashV1, resizeHoundLeashV1,
@@ -704,6 +713,7 @@ interface MissionCheckpointPayload {
   supportLeaseV2?: HuntSupportSortieLeaseV2;
   fieldSupplyFlightV3?: FieldSupplyFlightV3;
   fieldGadgetsV1?: FieldGadgetsStateV1;
+  houndTrackingV4?: HoundTrackingStateV4;
   wristcomp?: WristcompState;
   /** V147: written only when a hound joined the hunt. */
   houndFieldV147?: HoundFieldSnapshotV147;
@@ -1001,6 +1011,10 @@ interface InputHub {
 }
 
 interface GameState {
+  /** Local targeting intent and bounded planner cache; deliberately not saved. */
+  scoutTargetV4?: HuntScoutTargetStateV4;
+  scoutTargetPreviewsV4?: Partial<Record<"scout" | "patrol", HuntScoutOrderPreviewV4>>;
+  scoutTargetPreviewAtV4?: number;
   supportLeaseV2?: HuntSupportSortieLeaseV2;
   /** Immutable campaign allocation; current charges live only in arsenal. */
   fieldSupplyFlightV3?: FieldSupplyFlightV3;
@@ -1019,6 +1033,9 @@ interface GameState {
   houndMarkV147?: HoundMarkV147 | null;
   houndFacingV147?: -1 | 1;
   houndMovingV1?: boolean;
+  houndTrackingV4?: HoundTrackingStateV4;
+  /** Distance-based presentation only; never checkpoint authority. */
+  houndMotionV4?: HuntHoundMotionV4 | null;
   insertion: HuntInsertionState;
   /** Live session identity, deliberately outside checkpoint authority. */
   insertionRunId: string;
@@ -1142,6 +1159,9 @@ function canReadHuntHeritageFieldV152(state: GameState, marker: HeritageFieldMar
 }
 
 interface UiSnapshot {
+  scoutTargetV4?: HuntScoutTargetStateV4;
+  scoutTargetPreviewsV4?: GameState["scoutTargetPreviewsV4"];
+  scoutTargetBoundsV4?: HuntScoutTargetBoundsV4 | null;
   supportExitPromptV2?: GameState["supportExitPromptV2"];
   fieldGadgetsV1?: { label: string; progress: number; remaining: number; observations: number } | null;
   scoutOwnerV1: { x: number; y: number; facing: -1 | 1 };
@@ -2421,6 +2441,7 @@ function captureCheckpoint(
     huntRites: state.huntRites ? JSON.parse(JSON.stringify(state.huntRites)) : undefined,
     ...(state.fieldGadgetsV1 ? { fieldGadgetsV1: normalizeFieldGadgetsV1(state.fieldGadgetsV1,
       state.huntRites.runId, state.world.missionId)! } : {}),
+    ...(state.houndTrackingV4 ? { houndTrackingV4: snapshotHoundTrackingV4(state.houndTrackingV4) } : {}),
     riteOperationDamageStart: state.riteOperationDamageStart ?? null,
     exploration: normalizeExplorationProgress(state.exploration),
     visitedScreenIds: [...(state.visitedScreenIds ?? [])],
@@ -2890,6 +2911,14 @@ function deserializeActiveHuntCheckpoint(
   ) return null;
 
   if (checkpoint.wristcomp !== undefined && !isWristcompState(checkpoint.wristcomp, checkpoint.elapsed as number)) return null;
+  if (checkpoint.houndTrackingV4 !== undefined) {
+    if (!isJsonObject(checkpoint.huntRites) || typeof checkpoint.huntRites.runId !== "string" ||
+      typeof checkpoint.huntRites.missionId !== "string" || !isJsonObject(checkpoint.houndFieldV147) ||
+      typeof checkpoint.houndFieldV147.houndId !== "string" || !restoreHoundTrackingV4(checkpoint.houndTrackingV4, {
+        runId: checkpoint.huntRites.runId, missionId: checkpoint.huntRites.missionId,
+        houndId: checkpoint.houndFieldV147.houndId, now: checkpoint.elapsed as number,
+      })) return null;
+  }
   if (checkpoint.fieldGadgetsV1 !== undefined) {
     if (!isJsonObject(checkpoint.huntRites) || typeof checkpoint.huntRites.runId !== "string" ||
       typeof checkpoint.huntRites.missionId !== "string") return null;
@@ -3059,8 +3088,9 @@ function restoreCheckpoint(
   }
 
   const houndField = restoredHoundFieldV147(state, checkpoint);
-  return {
+  const restoredGame: GameState = {
     ...state,
+    scoutTargetV4: undefined, scoutTargetPreviewsV4: undefined, scoutTargetPreviewAtV4: undefined,
     ...(checkpoint.supportLeaseV2 ? { supportLeaseV2: { ...checkpoint.supportLeaseV2 } } : {}),
     ...(checkpoint.fieldSupplyFlightV3 ? { fieldSupplyFlightV3: cloneFieldSupplyFlightV3(checkpoint.fieldSupplyFlightV3) } : {}),
     supportExitPromptV2: null,
@@ -3072,7 +3102,10 @@ function restoreCheckpoint(
     fieldGadgetsV1: restoredFieldGadgets ?? undefined,
     houndFieldV147: houndField,
     houndMovingV1: false,
-    houndMarkV147: restoreHoundMarkV147(checkpoint.houndMarkV147, houndField, checkpoint.elapsed, checkpoint.enemies),
+    houndMotionV4: undefined,
+    houndTrackingV4: undefined,
+    houndMarkV147: houndField && houndOrderModeV147(houndField.order, houndField.aptitude) === "track" ? null :
+      restoreHoundMarkV147(checkpoint.houndMarkV147, houndField, checkpoint.elapsed, checkpoint.enemies),
     riteMenuCorpseId: null,
     riteOperationDamageStart: checkpoint.riteOperationDamageStart ?? null,
     exploration,
@@ -3198,6 +3231,13 @@ function restoreCheckpoint(
         ? ["cloak-off", "objective"]
         : ["objective"],
   };
+  if (mode === "resume" && checkpoint.houndTrackingV4 !== undefined) {
+    const tracking = houndField && restoreHuntHoundTrackingV4(checkpoint.houndTrackingV4, restoredGame, houndField);
+    if (!tracking) return { ...state, paused: true,
+      message: "La piste du molosse ne correspond pas aux traces de cette chasse ; reprise refusée.", messageTimer: 5 };
+    restoredGame.houndTrackingV4 = tracking;
+  }
+  return restoredGame;
 }
 
 function updateMissionCheckpoint(state: GameState): void {
@@ -3795,6 +3835,9 @@ function snapshot(state: GameState, mission: MissionDefinition): UiSnapshot {
     plasmaCooldownSeconds: state.player.weaponCooldown,
     weaponMechanics: state.player.weaponMechanics ? normalizeWeaponMechanics(state.player.weaponMechanics) : null,
     scoutOwnerV1: huntScoutWorldV1(state).owner,
+    scoutTargetV4: state.scoutTargetV4 ? { ...state.scoutTargetV4, point: { ...state.scoutTargetV4.point } } : undefined,
+    scoutTargetPreviewsV4: state.scoutTargetPreviewsV4,
+    scoutTargetBoundsV4: state.scoutTargetV4 ? huntScoutTargetBoundsV4(state.scoutTargetV4.kind, huntScoutWorldV1(state)) : undefined,
     fieldGadgetsV1: state.fieldGadgetsV1?.operation ? {
       label: state.fieldGadgetsV1.operation.gadgetId === "wolf-cleaner" ? "Dissolution" : "Prélèvement",
       progress: clamp((state.elapsed - state.fieldGadgetsV1.operation.startedAt) /
@@ -7315,6 +7358,7 @@ function renderGame(
     drawAimAssist(context, state, loadout, appearance);
     drawHuntFieldGadgetsV1(context, assets.huntSupportV1 ?? {}, state,
       solvePlayerRigFrame(state, state.player, undefined, undefined, appearance).anchors.handGrip);
+    drawHuntScoutTargetV4(context, state);
   }
   const meleePhaseLabel = huntMeleePhaseLabel(state.player.melee);
   if (!hunterInsideShip && meleePhaseLabel) {
@@ -10192,6 +10236,81 @@ function selectedHuntScoutKindV1(appearance: HunterAppearance): HuntScoutKindV1 
   return isHuntScoutKindV1(model) ? model : null;
 }
 
+type HuntScoutTargetRequestV4 = { type: "begin"; order: "scout" | "patrol" } |
+  { type: "point" | "pointer"; point: Vec2 } | { type: "cancel" } | { type: "center" } | { type: "reselect" };
+
+function clearHuntScoutTargetV4(state: GameState): void {
+  state.scoutTargetV4 = undefined;
+  state.scoutTargetPreviewsV4 = undefined;
+  state.scoutTargetPreviewAtV4 = undefined;
+}
+
+/** Planning is bounded to the native route-refresh interval, outside React. */
+function refreshHuntScoutTargetV4(state: GameState, force = false): void {
+  const target = state.scoutTargetV4;
+  if (!target) return;
+  if (state.paused || state.player.health <= 0 || state.phase === "dead" || state.phase === "finished") {
+    clearHuntScoutTargetV4(state); return;
+  }
+  if (!force && state.scoutTargetPreviewAtV4 !== undefined && state.elapsed - state.scoutTargetPreviewAtV4 < 0.6) return;
+  const scout = state.player.weaponMechanics?.scoutsV1?.[target.kind];
+  state.scoutTargetPreviewAtV4 = state.elapsed;
+  state.scoutTargetPreviewsV4 = scout ? Object.fromEntries((["scout", "patrol"] as const).map(type =>
+    [type, previewHuntScoutOrderV4(scout, { type, point: target.point }, huntScoutWorldV1(state))])) : undefined;
+}
+
+/** A canvas click only edits a point. The normal simulation consumes the later
+ * explicit order, against current resources, ownership and world geometry. */
+function requestHuntScoutTargetV4(state: GameState, loadout: Loadout, appearance: HunterAppearance,
+  request: HuntScoutTargetRequestV4): boolean {
+  if (request.type === "cancel") { clearHuntScoutTargetV4(state); return true; }
+  const kind = selectedHuntScoutKindV1(appearance);
+  if (!kind || !loadout.weaponIds.includes("recon-drone") || state.paused || state.player.health <= 0 ||
+    state.phase === "dead" || state.phase === "finished" || state.riteMenuCorpseId || state.huntRites?.operation ||
+    state.trophyExtracting || state.supportLeaseV2 && state.supportLeaseV2.kind !== kind) return false;
+  const world = huntScoutWorldV1(state), current = state.scoutTargetV4;
+  if (request.type === "begin" || request.type === "center") {
+    const target = beginHuntScoutTargetV4(kind, request.type === "begin" ? request.order : current?.order ?? "scout",
+      world, { x: state.cameraX, y: state.cameraY ?? 0, width: VIEW_WIDTH, height: VIEW_HEIGHT });
+    if (!target) return false;
+    state.scoutTargetV4 = request.type === "center" ? { ...target, selecting: false } : target;
+  } else {
+    if (!current || current.kind !== kind) return false;
+    if (request.type === "reselect") state.scoutTargetV4 = reselectHuntScoutTargetV4(current);
+    else {
+      if (request.type === "pointer" && !current.selecting) return false;
+      const point = request.type === "pointer" ? {
+        x: request.point.x + state.cameraX, y: request.point.y + (state.cameraY ?? 0),
+      } : request.point;
+      const selected = setHuntScoutTargetPointV4(current, point, world);
+      if (selected === current) return false;
+      state.scoutTargetV4 = selected;
+    }
+  }
+  refreshHuntScoutTargetV4(state, true);
+  return true;
+}
+
+function drawHuntScoutTargetV4(context: CanvasRenderingContext2D, state: GameState): void {
+  const target = state.scoutTargetV4;
+  if (!target || state.paused || state.phase === "dead" || state.phase === "finished") return;
+  const preview = state.scoutTargetPreviewsV4?.[target.order];
+  context.save(); context.strokeStyle = preview?.accepted ? "#9de9ca" : "#efb578";
+  context.lineWidth = 2; context.setLineDash([6, 5]);
+  const route = preview?.route ?? [];
+  if (route.length) {
+    const scout = state.player.weaponMechanics?.scoutsV1?.[target.kind];
+    context.beginPath(); if (scout) context.moveTo(scout.x, scout.y);
+    for (const point of route) context.lineTo(point.x, point.y);
+    context.stroke();
+  }
+  context.setLineDash([]); const { x, y } = target.point;
+  context.beginPath(); context.arc(x, y, 13, 0, Math.PI * 2);
+  context.moveTo(x - 21, y); context.lineTo(x + 21, y);
+  context.moveTo(x, y - 21); context.lineTo(x, y + 21); context.stroke();
+  context.restore();
+}
+
 /** The stable sortie owner is independent of the renewed browser session ID. */
 function fieldSupplyCheckpointMatchesV3(state: Pick<GameState, "fieldSupplyFlightV3">, checkpoint: MissionCheckpointPayload): boolean {
   if (!state.fieldSupplyFlightV3) return checkpoint.fieldSupplyFlightV3 === undefined;
@@ -10268,6 +10387,8 @@ function updateReconDrone(state: GameState, loadout: Loadout, appearance: Hunter
   const mechanics = state.player.weaponMechanics;
   if (!mechanics || !Number.isFinite(delta) || delta <= 0 || state.paused) return;
   const world = huntScoutWorldV1(state);
+  if (state.scoutTargetV4 && state.scoutTargetV4.kind !== selectedHuntScoutKindV1(appearance)) clearHuntScoutTargetV4(state);
+  refreshHuntScoutTargetV4(state);
   // Old six-second checkpoints retain their remaining battery without a second player-energy debit.
   const legacyKind = mechanics.droneModelId;
   if (!state.supportLeaseV2 && isHuntScoutKindV1(legacyKind) && !mechanics.scoutsV1?.[legacyKind] && (mechanics.droneRemainingSeconds ?? 0) > 0) {
@@ -12816,6 +12937,7 @@ interface HoundUiV147 {
   leashDistance: number;
   leashCanAttach: boolean;
   leashLength: number;
+  tracking?: HoundTrackingUiV4;
 }
 
 function attachHoundV147(state: GameState, hound: HoundV147): void {
@@ -12824,6 +12946,8 @@ function attachHoundV147(state: GameState, hound: HoundV147): void {
   state.houndFieldV147 = createHoundFieldV147(hound, at);
   state.houndV147 = { name: hound.name, bond: hound.bond, appearance: hound.appearance, catalogueId: hound.catalogueId };
   state.houndMarkV147 = null;
+  state.houndTrackingV4 = undefined;
+  state.houndMotionV4 = undefined;
 }
 
 /** Checkpoint field of the same hound; otherwise the live one (old checkpoints). */
@@ -12837,22 +12961,37 @@ function restoredHoundFieldV147(state: GameState, checkpoint: MissionCheckpointP
   return field;
 }
 
+/** Validate evidence before the resume gate authorises a live scene. A typed
+ * archive can still name an invented point, another hound or a cleaned trace. */
+function houndTrackingCheckpointMatchesV4(state: GameState, checkpoint: MissionCheckpointPayload): boolean {
+  if (checkpoint.houndTrackingV4 === undefined) return true;
+  const field = restoredHoundFieldV147(state, checkpoint);
+  if (!field) return false;
+  return !!restoreHuntHoundTrackingV4(checkpoint.houndTrackingV4, {
+    ...state, elapsed: checkpoint.elapsed, phase: checkpoint.phase, paused: true,
+    player: checkpoint.player, tracks: checkpoint.tracks, enemies: checkpoint.enemies, boss: checkpoint.boss,
+    insertion: checkpoint.insertion ?? state.insertion,
+    huntRites: checkpoint.huntRites ?? state.huntRites, fieldGadgetsV1: checkpoint.fieldGadgetsV1,
+    world: applyExplorationWorld(worldBlueprintFor(state.world.missionId), normalizeExplorationProgress(checkpoint.exploration)),
+    brokenPillarIds: new Set(checkpoint.brokenPillarIds),
+  }, field);
+}
+
 /** Height above the floor a hound can still reach with a bite or a push (proposé). */
 const HOUND_REACH_ABOVE_FLOOR_V147 = 60;
 
 /**
  * Prey the hound may work on. The hound stays on the ground: every position
  * is projected onto the floor, and only prey standing near the floor can be
- * driven or bitten (tracking follows the scent below any prey). The mission's
- * target (boss) can be tracked but never driven or attacked: the duel belongs
- * to the hunter (proposé).
+ * driven or bitten. Tracking uses observed footprints through V4 and never
+ * calls this combat target adapter. The mission's target cannot be driven or
+ * attacked: the duel belongs to the hunter (proposé).
  */
-function houndPreyV147(state: GameState, tracking: boolean, attackTargetId: string | null = null): FieldPreyV147[] {
+function houndPreyV147(state: GameState, attackTargetId: string | null = null): FieldPreyV147[] {
   const floor = state.world.floorY;
   return state.enemies
     .filter(enemy => enemy.id === attackTargetId && !enemy.alive ||
-      enemy.active && enemy.alive && (tracking ||
-        !enemy.boss && floor - (enemy.y + enemy.height) <= HOUND_REACH_ABOVE_FLOOR_V147))
+      enemy.active && enemy.alive && !enemy.boss && floor - (enemy.y + enemy.height) <= HOUND_REACH_ABOVE_FLOOR_V147)
     .map(enemy => ({ id: enemy.id, x: enemy.x + enemy.width / 2, y: floor, alive: enemy.alive,
       trailAge: Math.max(0, state.elapsed - enemy.lastTrackAt) }));
 }
@@ -12860,13 +12999,24 @@ function houndPreyV147(state: GameState, tracking: boolean, attackTargetId: stri
 const houndOrderDefinitionV147 = (order: HoundOrderIdV147, aptitude?: HoundAptitudeV147) =>
   houndOrdersV147(aptitude).find(entry => entry.id === order);
 
+function houndPresentationV4(state: GameState) {
+  return huntHoundPoseV4({ motion: state.houndMotionV4, dead: state.houndFieldV147?.dead,
+    biteCooldown: state.houndFieldV147?.biteCooldown, trackingPhase: state.houndTrackingV4?.phase });
+}
+
+function nativeHoundCollarOffsetV4(state: GameState, facing: -1 | 1): Vec2 {
+  return huntHoundCollarMetadataOffsetV4(state.houndV147?.catalogueId, {
+    phase: houndPresentationV4(state), facing, gaitDistance: state.houndMotionV4?.distance,
+  }) ?? houndCollarOffsetV1(state.houndV147?.catalogueId, facing);
+}
+
 /** Only closed solids obstruct the chain; one-way platforms remain traversable. */
 function nativeHoundLeashEnvironmentV1(state: GameState, appearance?: HunterAppearance): HoundLeashEnvironmentV1 & { collarOffset: { x: number; y: number } } {
   const houndX = state.houndFieldV147?.x ?? state.player.x;
   const facing = state.houndFacingV147 ?? (state.player.x + state.player.width / 2 >= houndX ? 1 : -1);
   return {
     hand: solvePlayerRigFrame(state, state.player, undefined, undefined, appearance).anchors.handGrip,
-    collarOffset: houndCollarOffsetV1(state.houndV147?.catalogueId, facing),
+    collarOffset: nativeHoundCollarOffsetV4(state, facing),
     obstacles: [
       ...state.world.platforms.filter(platform => platform.collision === "solid"),
       ...state.world.covers.filter(cover => cover.protection >= 0.5 && !state.brokenPillarIds.has(cover.id)),
@@ -12970,15 +13120,22 @@ function updateHoundV147(
   }
   const player = { x: state.player.x + state.player.width / 2, y: state.world.floorY };
   const cycled = consume(input, "houndOrder");
+  let restartTracking = false;
   if (cycled || directOrder) {
-    const target = pickHoundTargetV147(
-      { x: player.x, y: player.y, facing: state.player.facing }, houndPreyV147(state, false));
-    const next = directOrder ?? nextHoundOrderV147(field.order, hound.bond, !!target, field.aptitude);
+    let next = directOrder ?? nextHoundOrderV147(field.order, hound.bond, true, field.aptitude);
+    // Only an attack selection may read combat target positions. Entering
+    // Pister, including through the cycle, must rely on native evidence alone.
+    const target = houndOrderModeV147(next, field.aptitude) === "attack" ? pickHoundTargetV147(
+      { x: player.x, y: player.y, facing: state.player.facing }, houndPreyV147(state)) : null;
+    if (!directOrder && houndOrderModeV147(next, field.aptitude) === "attack" && !target)
+      next = nextHoundOrderV147(field.order, hound.bond, false, field.aptitude);
     const definition = houndOrderDefinitionV147(next, field.aptitude);
     const needsPrey = houndOrderModeV147(next, field.aptitude) === "attack";
     const issued = issueHoundOrderV147(field, next, hound.bond, needsPrey ? target?.id ?? null : null);
     if (issued.ok) {
       field = issued.field;
+      restartTracking = houndOrderModeV147(field.order, field.aptitude) === "track";
+      if (restartTracking) state.houndMarkV147 = null;
       announce(state, `${hound.name} : ${definition?.label ?? next}.`, 1.6);
     } else {
       announce(state, issued.reason === "dead" ? `${hound.name} est mort.`
@@ -12991,10 +13148,11 @@ function updateHoundV147(
   }
   const wasWounded = field.wounded, wasDead = field.dead, fromX = field.x;
   const mode = houndOrderModeV147(field.order, field.aptitude);
-  const prey = houndPreyV147(state, mode === "track", mode === "attack" ? field.targetId : null);
-  const step = stepHoundFieldV147(field, { dt: delta, player, prey, leash });
+  const prey = mode === "track" ? [] : houndPreyV147(state, mode === "attack" ? field.targetId : null);
+  const step = stepHuntHoundTrackingV4(state, field, { dt: delta, player, prey, leash, restart: restartTracking });
   field = step.field;
-  field = finalizeHoundLeashNativeV1(state, field, appearance);
+  state.houndTrackingV4 = step.state;
+  if (mode === "track") state.houndMarkV147 = null;
   for (const event of step.events) {
     const enemy = "preyId" in event ? state.enemies.find(entry => entry.id === event.preyId) : undefined;
     if (event.type === "push" && enemy && enemy.alive) {
@@ -13022,7 +13180,20 @@ function updateHoundV147(
   if (field.dead && !wasDead) announce(state, `${hound.name} est mort. Il ne reviendra pas.`, 4);
   else if (field.wounded && !wasWounded) announce(state, `${hound.name} est blessé et revient au pied.`, 3);
   if (Math.abs(field.x - fromX) > 0.5) state.houndFacingV147 = field.x > fromX ? 1 : -1;
-  state.houndMovingV1 = Math.abs(field.x - fromX) > 0.15;
+  const previousMotion = state.houndMotionV4;
+  state.houndMotionV4 = stepHuntHoundMotionV4(previousMotion, {
+    houndId: field.houndId, x: field.x, y: field.y, deltaSeconds: delta, dead: field.dead,
+  });
+  state.houndFieldV147 = field;
+  // Pose-dependent neck socket must be constrained after motion and damage.
+  field = finalizeHoundLeashNativeV1(state, field, appearance);
+  state.houndMovingV1 = !!state.houndMotionV4?.moving;
+  for (const event of step.trackingEvents) {
+    if (event.type === "evidence-reached") announce(state, `${hound.name} a retrouvé une empreinte.`, 1.6, "routine");
+    else if (event.type === "trail-lost") announce(state, `${hound.name} a perdu la piste. Cherche de nouvelles traces.`, 2.4, "routine");
+    else if (event.type === "trail-blocked") announce(state, event.reason === "leash"
+      ? `${hound.name} est retenu par la laisse.` : `${hound.name} ne peut pas traverser cet obstacle.`, 2, "routine");
+  }
   if (state.houndMarkV147 && (field.dead || state.houndMarkV147.until <= state.elapsed)) state.houndMarkV147 = null;
   state.houndFieldV147 = field;
 }
@@ -13037,6 +13208,7 @@ function houndUiV147(state: GameState): HoundUiV147 | null {
   return { name: hound.name, bond: hound.bond, aptitude: field.aptitude, order: field.order, orderDone: field.orderDone,
     ordersCompleted: field.ordersCompleted, healthShare: field.health / field.maxHealth,
     wounded: field.wounded, dead: field.dead,
+    tracking: houndTrackingUiV4(state.houndTrackingV4),
     leashAttached: !!field.leashV1?.attached, leashTension: field.leashV1?.tension ?? 0,
     leashObstructed: !!field.leashV1?.obstructed, leashDistance,
     leashLength: field.leashV1?.length ?? HOUND_LEASH_V1.length,
@@ -13052,6 +13224,13 @@ function drawHoundV147(
 ): void {
   const field = state.houndFieldV147;
   if (!field) return;
+  const evidence = state.houndTrackingV4?.target;
+  if (!field.dead && evidence) {
+    context.save(); context.strokeStyle = "#d2bd86"; context.lineWidth = 2;
+    context.setLineDash([3, 3]); context.beginPath();
+    context.ellipse(evidence.x, evidence.y - 3, 13, 5, 0, 0, Math.PI * 2); context.stroke();
+    context.restore();
+  }
   const mark = state.houndMarkV147;
   if (mark) {
     const prey = state.enemies.find(entry => entry.id === mark.preyId && entry.alive);
@@ -13068,9 +13247,9 @@ function drawHoundV147(
   const groundY = field.y;
   const nativeBody = drawHuntHoundV1(context, supportArt, state.houndV147?.catalogueId, {
     x: field.x, y: groundY, facing, clockSeconds: state.elapsed, appearance: state.houndV147?.appearance,
-    phase: field.dead ? "dead" : field.biteCooldown > 0.64 ? "bite" : state.houndMovingV1 ? "moving" : "idle",
+    phase: houndPresentationV4(state), gaitDistance: state.houndMotionV4?.distance,
   });
-  if (!nativeBody) {
+  if (!nativeBody && !huntHoundIdentityV1(state.houndV147?.catalogueId)) {
   context.save();
   context.translate(field.x, groundY);
   if (field.dead) { context.rotate(facing * Math.PI / 2.4); context.globalAlpha = 0.7; }
@@ -13095,7 +13274,7 @@ function drawHoundV147(
     context.moveTo(22, -30); context.lineTo(38, -46); context.lineTo(54, -40); context.lineTo(48, -30); context.lineTo(28, -22);
     context.fill(); context.stroke();
     // Legs (four, alternating with movement).
-    const stride = field.dead ? 0 : Math.sin(state.elapsed * 12) * 5;
+    const stride = field.dead || !state.houndMovingV1 ? 0 : Math.sin((state.houndMotionV4?.distance ?? 0) / 36 * Math.PI) * 5;
     context.lineWidth = 4;
     for (const [x, phase] of [[-20, 1], [-12, -1], [14, -1], [22, 1]] as const) {
       context.beginPath(); context.moveTo(x, -18); context.lineTo(x + stride * phase, 0); context.stroke();
@@ -13109,7 +13288,10 @@ function drawHoundV147(
   }
   context.restore();
   }
-  drawHoundLeashV1(context, supportArt, field, facing, houndCollarOffsetV1(state.houndV147?.catalogueId, facing));
+  drawHoundLeashV1(context, supportArt, field, facing, nativeHoundCollarOffsetV4(state, facing),
+    huntHoundCollarRotationV4(state.houndV147?.catalogueId, {
+      phase: houndPresentationV4(state), facing, gaitDistance: state.houndMotionV4?.distance,
+    }) ?? -0.95 * facing);
   if (!field.dead) {
     context.save();
     context.fillStyle = "#07100fd9"; context.fillRect(field.x - 26, groundY - 62, 52, 4);
@@ -13197,12 +13379,14 @@ function stepGame(
   const wasPaused = state.paused;
   const interruption = pollGamepad(input);
   if (wasPaused || interruption || input.pressed.has("pause")) {
+    clearHuntScoutTargetV4(state);
     input.gamepadHoundOrderV147 = null;
     input.houndLeashCommandV1 = null;
     input.houndLeashLengthCommandV1 = null;
     input.scoutCommandV1 = null;
   }
   if (state.phase === "dead" || state.phase === "finished") {
+    clearHuntScoutTargetV4(state);
     input.houndLeashCommandV1 = null;
     input.houndLeashLengthCommandV1 = null;
     input.scoutCommandV1 = null;
@@ -13455,6 +13639,7 @@ export default function HuntCanvas({
   const companionCommandRef = useRef<(id: ExpeditionMemberId, command: HuntCompanionCommand) => void>(() => undefined);
   const podCommandRef = useRef<() => void>(() => undefined);
   const wristcompPinRef = useRef<(id: string | null) => void>(() => undefined);
+  const scoutTargetActionRefV4 = useRef<(request: HuntScoutTargetRequestV4) => boolean>(() => false);
   const riteMenuActionRef = useRef<(action:HuntRiteActionV77|'open'|'close'|'next-corpse')=>void>(()=>undefined);
   const dismissMissionOpeningRef = useRef<() => void>(() => undefined);
   const missionOpeningActiveRef = useRef(false);
@@ -13648,6 +13833,7 @@ export default function HuntCanvas({
       [restoredHunt, restoredRetry].some(saved => saved && (
         !huntSupportCheckpointMatchesV2(game, saved.checkpoint) ||
         !fieldSupplyCheckpointMatchesV3(game, saved.checkpoint) ||
+        !houndTrackingCheckpointMatchesV4(game, saved.checkpoint) ||
         !restoreHuntInsertion(saved.checkpoint.insertion, game.insertion.runId, game.world) ||
         !samePlanetInsertion(saved.checkpoint.insertion?.plan, game.insertion.plan))) ||
       (restoredHunt && !restoreRitesRuntimeV77(restoredHunt.checkpoint.huntRites,game.huntRites.runId,mission.id,
@@ -14598,6 +14784,7 @@ export default function HuntCanvas({
       }
     };
     const onBlur = () => {
+      clearHuntScoutTargetV4(game);
       game.plasmaLock = null;
       game.jumpAssist = freshJumpAssistState({ requireRelease: true });
       input.gamepadDialogActions = [];
@@ -14639,7 +14826,19 @@ export default function HuntCanvas({
     };
     // Native briefing buttons own Enter/Space/Tab; bindings resume after consent.
     const onGameplayKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape" && game.scoutTargetV4) {
+        event.preventDefault(); clearHuntScoutTargetV4(game); setUi(snapshot(game, mission)); return;
+      }
       if (!externallyPausedRef.current && !openingActive) onKeyDown(event);
+    };
+    scoutTargetActionRefV4.current = request => {
+      if (externallyPausedRef.current || openingActive) return false;
+      const accepted = requestHuntScoutTargetV4(game, loadout, runtimeAppearance, request);
+      if (accepted) {
+        if (request.type === "begin") input.pressed.clear();
+        setUi(snapshot(game, mission));
+      }
+      return accepted;
     };
     window.addEventListener("keydown", onGameplayKeyDown, { passive: false });
     window.addEventListener("keyup", onKeyUp);
@@ -14793,6 +14992,7 @@ export default function HuntCanvas({
       companionCommandRef.current = () => undefined;
       podCommandRef.current = () => undefined;
       wristcompPinRef.current = () => undefined;
+      scoutTargetActionRefV4.current = () => false;
     };
   }, [
     firstHuntGuideEnabled,
@@ -15220,6 +15420,10 @@ export default function HuntCanvas({
           onPointerDown={(event) => {
             event.currentTarget.focus();
             updatePointerScreen(event);
+            if (event.button === 0 && inputRef.current.pointerScreen &&
+              scoutTargetActionRefV4.current({ type: "pointer", point: inputRef.current.pointerScreen })) {
+              event.preventDefault(); return;
+            }
             if (event.button === 0) pressAction("melee");
             if (event.button === 2) {
               event.preventDefault();
@@ -15239,6 +15443,7 @@ export default function HuntCanvas({
           onContextMenu={(event) => event.preventDefault()}
           style={{
             ...styles.canvas,
+            cursor: ui.scoutTargetV4?.selecting ? "crosshair" : styles.canvas.cursor,
             width: "100%",
             filter: highContrastVision
               ? "contrast(1.38) saturate(1.26) brightness(1.06)"
@@ -15512,7 +15717,18 @@ export default function HuntCanvas({
           scout={ui.weaponMechanics?.scoutsV1?.[selectedHuntScoutKindV1(appearance)!] ?? null}
           owner={ui.scoutOwnerV1} disabled={ui.paused || ui.phase === "dead" || ui.phase === "finished" ||
             !!frozenSupportSortieV2 && frozenSupportSortieV2.lease.kind !== selectedHuntScoutKindV1(appearance)}
-          onCommand={command => { inputRef.current.scoutCommandV1 = { kind: selectedHuntScoutKindV1(appearance)!, command }; }} /></>}
+          target={ui.scoutTargetV4?.selecting === false ? ui.scoutTargetV4.point : null}
+          orderPreviews={ui.scoutTargetPreviewsV4}
+          onRequestTarget={order => { scoutTargetActionRefV4.current({ type: "begin", order }); canvasRef.current?.focus(); }}
+          onCommand={command => { inputRef.current.scoutCommandV1 = { kind: selectedHuntScoutKindV1(appearance)!, command }; }} />
+        {ui.scoutTargetV4 && ui.scoutTargetBoundsV4 && <HuntScoutTargetV4 state={ui.scoutTargetV4}
+          bounds={ui.scoutTargetBoundsV4} preview={ui.scoutTargetPreviewsV4?.[ui.scoutTargetV4.order]}
+          disabled={ui.paused || ui.phase === "dead" || ui.phase === "finished"}
+          onPoint={point => { scoutTargetActionRefV4.current({ type: "point", point }); }}
+          onCancel={() => { scoutTargetActionRefV4.current({ type: "cancel" }); canvasRef.current?.focus(); }}
+          onChooseCanvas={() => { scoutTargetActionRefV4.current({ type: "reselect" }); canvasRef.current?.focus(); }}
+          onViewCenter={() => { scoutTargetActionRefV4.current({ type: "center" }); }} />}
+        </>}
 
       {/* Bloc : contrôles tactiles et aide clavier/manette. */}
       {assetsReady && ui.fieldGadgetsV1 && !huntDialogOpen && !missionOpeningOpen &&
@@ -15848,6 +16064,10 @@ function HoundOrdersV147({ hound, disabled, shortcut, onOrder, onLeash, onLeashL
       <span role="status">{condition}{!hound.dead && !hound.orderDone ? " · en cours" : ""}</span>
       <meter min={0} max={1} value={hound.healthShare} aria-label={`Santé de ${hound.name}`} />
     </div>
+    {!hound.dead && hound.tracking && hound.tracking.phase !== "idle" &&
+      <p role="status" data-hound-tracking-phase={hound.tracking.phase} style={{ margin: "6px 0", fontSize: 12 }}>
+        <strong>{hound.tracking.label}</strong> · {hound.tracking.detail}
+      </p>}
     {!hound.dead && <div className={presentationStyles.houndButtonsV147} role="group" aria-label="Ordres du chien">
       {houndOrdersV147(hound.aptitude).filter(order => order.defined).map(order => {
         const unlocked = hound.bond >= order.bond;

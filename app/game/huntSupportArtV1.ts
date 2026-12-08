@@ -7,6 +7,15 @@ export interface HuntSupportSpriteV1 {
   nativeFacing: "right" | "left" | "neutral";
   artStatus: "generated-unvalidated" | "existing-unvalidated";
   sourceUrls: string[]; sha256: string;
+  /** Optional per-pose hound measurements, in original bitmap pixels. The
+   * common reference height keeps a crouch from growing to standing height. */
+  houndFrameV4?: {
+    referenceHeight: number;
+    groundPivot: { x: number; y: number };
+    collar: { x: number; y: number };
+    /** Native-right collar-band angle; the D-ring socket stays unchanged. */
+    collarRotation?: number;
+  };
 }
 export type HuntSupportAssetBankV1 = Partial<Record<string, HTMLImageElement | null>>;
 export const HUNT_SUPPORT_ART_V1 = Object.freeze(manifest.assets as HuntSupportSpriteV1[]);

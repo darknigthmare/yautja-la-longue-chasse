@@ -48,6 +48,7 @@ const names = [
   "restoreProjectileAmmo", "settleRecoverableProjectile", "applyProducedWeaponImpactControl", "updateProjectiles",
   "nearestActiveEnemy", "trapPositionForEffect", "revealWithinEffect", "activateGearSlot", "updateHuntTraps",
   "nativeFieldGadgetContextV1", "updateFieldGadgetsV1", "huntScoutWorldV1", "selectedHuntScoutKindV1", "issueHuntScoutCommandV1",
+  "clearHuntScoutTargetV4", "refreshHuntScoutTargetV4",
   "updateReconDrone", "updatePlayerWeaponMechanics", "interruptPlayerWeapons", "hurtPlayer", "trophyExtractionProtected",
 ];
 const declarations = names.map(name => {

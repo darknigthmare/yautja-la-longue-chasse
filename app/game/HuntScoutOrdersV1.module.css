@@ -37,6 +37,9 @@
 .buttons button:focus-visible { outline: 3px solid #f3d88d; outline-offset: 3px; }
 .buttons button:disabled { opacity: .48; cursor: not-allowed; }
 .notice { margin: 7px 0 0; color: #e5bf89; font-size: 11px; }
+.target { margin-top: 9px; padding-top: 8px; border-top: 1px solid #799e8d40; }
+.target strong { font-size: 11px; color: #d3ddc4; }
+.estimate { margin: 5px 0 0; color: #b7c9bd; font-size: 11px; line-height: 1.4; }
 .hint { margin: 7px 0 0; color: #96ac9d; font-size: 10px; line-height: 1.4; }
 @media (max-width: 650px) {
   .orders { padding: 9px; }

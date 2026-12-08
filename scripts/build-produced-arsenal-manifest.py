@@ -303,6 +303,48 @@ def include_modular_weapon_arsenal(result, root=ROOT):
     return retain_installed_arsenal_order(combined, root)
 
 
+def include_hunt_support_arsenal(result, root=ROOT):
+    """Compose support identities from production, retaining installed order only."""
+    bindings = {
+        "clan-wing-scout-original": {"kind": "weapon", "id": "recon-drone"},
+        "wolf-trace-syringe": {"kind": "gear", "id": "wolf-trace-syringe"},
+        "wolf-cleaner": {"kind": "gear", "id": "wolf-cleaner"},
+    }
+    path = root / "production/hunt-support-v1/compiled-arsenal.json"
+    if not path.is_file():
+        installed_path = root / "app/game/data/producedArsenal.json"
+        if installed_path.is_file():
+            installed = json.loads(installed_path.read_text())
+            if any(row.get("id") in bindings for field in ("entries", "assets")
+                   for row in installed.get(field, [])):
+                raise ValueError("Missing hunt-support production source; refusing to discard installed identities")
+        return result
+    payload = json.loads(path.read_text())
+    if (payload.get("schemaVersion") != 1 or payload.get("lot") != "hunt-support-v1"
+            or not isinstance(payload.get("assets"), list) or not isinstance(payload.get("entries"), list)):
+        raise ValueError("Invalid hunt-support production source")
+    assets = unique_by(payload["assets"], "id", "hunt-support image")
+    entries = unique_by(payload["entries"], "id", "hunt-support entry")
+    if set(assets) != set(bindings) or set(entries) != set(bindings):
+        raise ValueError("Hunt-support source must contain all three declared identities")
+    for ident, binding in bindings.items():
+        entry, asset = entries[ident], assets[ident]
+        if (entry.get("binding") != binding or entry.get("defaultAssetId") != ident
+                or entry.get("visuals") != [{"assetId": ident, "role": "main", "state": "default"}]
+                or asset.get("src") != f"/assets/produced-arsenal/{ident}.png"):
+            raise ValueError(f"Invalid hunt-support binding: {ident}")
+        if any(row.get("artStatus") != "generated-unvalidated"
+               or row.get("canonicalFidelity") != "not-certified-1-to-1" for row in (entry, asset)):
+            raise ValueError(f"Unsubstantiated hunt-support fidelity: {ident}")
+        if entry.get("balanceSource") != "la-longue-chasse-game-design":
+            raise ValueError(f"Invalid hunt-support balance source: {ident}")
+    combined = {**result, "assets": [*result["assets"], *payload["assets"]],
+                "entries": [*result["entries"], *payload["entries"]]}
+    unique_by(combined["assets"], "id", "combined support image")
+    unique_by(combined["entries"], "id", "combined support entry")
+    return retain_installed_arsenal_order(combined, root)
+
+
 def validate_compiled_weapon_records(variant, compiled):
     """Use the same weapon contract for complete bodies and equipment collections."""
     variant_id = variant["id"]
@@ -748,7 +790,7 @@ if __name__ == "__main__":
     parser.add_argument("--check", action="store_true", help="Verify catalogue freshness and every native PNG, without writing")
     args = parser.parse_args()
     try:
-        result = include_modular_weapon_arsenal(include_user_variant_arsenal(build(json.loads(args.inventory.read_text()), json.loads(args.assets.read_text()))))
+        result = include_hunt_support_arsenal(include_modular_weapon_arsenal(include_user_variant_arsenal(build(json.loads(args.inventory.read_text()), json.loads(args.assets.read_text())))))
         encoded = json.dumps(result, ensure_ascii=False, indent=2) + "\n"
         if args.check:
             if not args.out.exists() or args.out.read_text() != encoded:

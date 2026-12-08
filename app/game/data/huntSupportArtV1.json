@@ -5,6 +5,45 @@
   "presentation": "Actual discrete drawings. Native Falconer left/right reused. Other left views are runtime mirrors. No interpolated image is counted as a new frame.",
   "assets": [
     {
+      "id": "assassin-hound-2018-alert-right",
+      "src": "/assets/hunt-support-v1/assassin-hound-2018-alert-right.png",
+      "width": 1774,
+      "height": 887,
+      "bounds": {
+        "x": 138,
+        "y": 7,
+        "width": 1498,
+        "height": 860
+      },
+      "pivot": {
+        "x": 887,
+        "y": 867
+      },
+      "nativeFacing": "right",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "sourceUrls": [
+        "https://www.prime1studio.com/tpr-predator-hound/PMTPR-03.html"
+      ],
+      "sha256": "5acbd6451622fee4b1a2f0058e1c1c375b68eaf6016e89cfc3f9ad060ca6c6de",
+      "bytes": 1914957,
+      "transparentPixels": 873865,
+      "visiblePixels": 665865,
+      "boundsAlphaThreshold": 8,
+      "generatedSource": "assassin-alert.png",
+      "houndFrameV4": {
+        "referenceHeight": 840,
+        "groundPivot": {
+          "x": 887,
+          "y": 867
+        },
+        "collar": {
+          "x": 1290,
+          "y": 318
+        }
+      }
+    },
+    {
       "id": "assassin-hound-2018-bite-right",
       "src": "/assets/hunt-support-v1/assassin-hound-2018-bite-right.png",
       "width": 1774,
@@ -32,6 +71,46 @@
       "generatedSource": "exec-f2c4de0b-6ec5-427f-9766-78f91fa39c6b.png"
     },
     {
+      "id": "assassin-hound-2018-down-right",
+      "src": "/assets/hunt-support-v1/assassin-hound-2018-down-right.png",
+      "width": 1774,
+      "height": 887,
+      "bounds": {
+        "x": 34,
+        "y": 400,
+        "width": 1702,
+        "height": 420
+      },
+      "pivot": {
+        "x": 885,
+        "y": 820
+      },
+      "nativeFacing": "right",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "sourceUrls": [
+        "https://www.prime1studio.com/tpr-predator-hound/PMTPR-03.html"
+      ],
+      "sha256": "949f7874a8b1a4fb831a861d88d18512477e85aea62446072d13e9ed8197935c",
+      "bytes": 1571509,
+      "transparentPixels": 998813,
+      "visiblePixels": 560187,
+      "boundsAlphaThreshold": 8,
+      "generatedSource": "exec-04958925-cde8-4069-8949-f12a48c0d0af.png",
+      "houndFrameV4": {
+        "referenceHeight": 840,
+        "groundPivot": {
+          "x": 885,
+          "y": 820
+        },
+        "collar": {
+          "x": 1320,
+          "y": 670
+        },
+        "collarRotation": -0.18
+      }
+    },
+    {
       "id": "assassin-hound-2018-idle-right",
       "src": "/assets/hunt-support-v1/assassin-hound-2018-idle-right.png",
       "width": 1774,
@@ -57,6 +136,45 @@
       "transparentPixels": 716553,
       "boundsAlphaThreshold": 8,
       "generatedSource": "exec-98f38e20-c5d3-48d7-97bf-b445f7b98ce8.png"
+    },
+    {
+      "id": "assassin-hound-2018-sniff-right",
+      "src": "/assets/hunt-support-v1/assassin-hound-2018-sniff-right.png",
+      "width": 1774,
+      "height": 887,
+      "bounds": {
+        "x": 55,
+        "y": 30,
+        "width": 1674,
+        "height": 815
+      },
+      "pivot": {
+        "x": 892,
+        "y": 845
+      },
+      "nativeFacing": "right",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "sourceUrls": [
+        "https://www.prime1studio.com/tpr-predator-hound/PMTPR-03.html"
+      ],
+      "sha256": "c7e342456d544478129ebd6d0d99422a5941b390218c78dca87c141822d19252",
+      "bytes": 2211688,
+      "transparentPixels": 747629,
+      "visiblePixels": 798111,
+      "boundsAlphaThreshold": 8,
+      "generatedSource": "exec-c6e262bd-6792-45ee-b2ef-0a9d74e5c966.png",
+      "houndFrameV4": {
+        "referenceHeight": 840,
+        "groundPivot": {
+          "x": 892,
+          "y": 845
+        },
+        "collar": {
+          "x": 1300,
+          "y": 520
+        }
+      }
     },
     {
       "id": "assassin-hound-2018-stride-a-right",
@@ -323,6 +441,45 @@
       "generatedSource": "exec-135882df-ec35-4501-a424-c8b5b31ec28a.png"
     },
     {
+      "id": "tracker-hound-2010-alert-right",
+      "src": "/assets/hunt-support-v1/tracker-hound-2010-alert-right.png",
+      "width": 1774,
+      "height": 887,
+      "bounds": {
+        "x": 46,
+        "y": 10,
+        "width": 1658,
+        "height": 861
+      },
+      "pivot": {
+        "x": 875,
+        "y": 871
+      },
+      "nativeFacing": "right",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "sourceUrls": [
+        "https://propstore.com/product/predators/sfx-predator-hell-hound-puppet/"
+      ],
+      "sha256": "37c9353aff1f48d76d603e774f3a735fd9ea2dc3c1239c3a350eb4832998fe9a",
+      "bytes": 2297068,
+      "transparentPixels": 654318,
+      "visiblePixels": 692014,
+      "boundsAlphaThreshold": 8,
+      "generatedSource": "exec-7b76c865-686f-4e46-a107-d7c145f68c90.png",
+      "houndFrameV4": {
+        "referenceHeight": 854,
+        "groundPivot": {
+          "x": 875,
+          "y": 871
+        },
+        "collar": {
+          "x": 1300,
+          "y": 335
+        }
+      }
+    },
+    {
       "id": "tracker-hound-2010-bite-right",
       "src": "/assets/hunt-support-v1/tracker-hound-2010-bite-right.png",
       "width": 1774,
@@ -350,6 +507,46 @@
       "generatedSource": "exec-ea48f012-e3df-43b4-8bcd-f36bd49f58a8.png"
     },
     {
+      "id": "tracker-hound-2010-down-right",
+      "src": "/assets/hunt-support-v1/tracker-hound-2010-down-right.png",
+      "width": 1774,
+      "height": 887,
+      "bounds": {
+        "x": 24,
+        "y": 304,
+        "width": 1729,
+        "height": 551
+      },
+      "pivot": {
+        "x": 889,
+        "y": 855
+      },
+      "nativeFacing": "right",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "sourceUrls": [
+        "https://propstore.com/product/predators/sfx-predator-hell-hound-puppet/"
+      ],
+      "sha256": "e31db0c4a626387d309afbd00d26430c1050fae593668fd26cd24cdbaf5b461e",
+      "bytes": 1677635,
+      "transparentPixels": 970055,
+      "visiblePixels": 555984,
+      "boundsAlphaThreshold": 8,
+      "generatedSource": "exec-052a0c9d-a4cb-4405-8b61-bf12c5332bf5.png",
+      "houndFrameV4": {
+        "referenceHeight": 854,
+        "groundPivot": {
+          "x": 889,
+          "y": 855
+        },
+        "collar": {
+          "x": 1250,
+          "y": 680
+        },
+        "collarRotation": -0.18
+      }
+    },
+    {
       "id": "tracker-hound-2010-idle-right",
       "src": "/assets/hunt-support-v1/tracker-hound-2010-idle-right.png",
       "width": 1774,
@@ -375,6 +572,45 @@
       "transparentPixels": 794266,
       "boundsAlphaThreshold": 8,
       "generatedSource": "exec-bc8fe4a3-098a-41cd-bbbe-6ee62c901a6d.png"
+    },
+    {
+      "id": "tracker-hound-2010-sniff-right",
+      "src": "/assets/hunt-support-v1/tracker-hound-2010-sniff-right.png",
+      "width": 1774,
+      "height": 887,
+      "bounds": {
+        "x": 34,
+        "y": 8,
+        "width": 1719,
+        "height": 835
+      },
+      "pivot": {
+        "x": 894,
+        "y": 843
+      },
+      "nativeFacing": "right",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "sourceUrls": [
+        "https://propstore.com/product/predators/sfx-predator-hell-hound-puppet/"
+      ],
+      "sha256": "2fee357bb3f1faf2d7436186d1fdca86b230d2326e1190aa1a026133c82e06a4",
+      "bytes": 2101910,
+      "transparentPixels": 810561,
+      "visiblePixels": 677010,
+      "boundsAlphaThreshold": 8,
+      "generatedSource": "exec-e60268d6-92ec-4659-8c9d-f01d57a66418.png",
+      "houndFrameV4": {
+        "referenceHeight": 854,
+        "groundPivot": {
+          "x": 894,
+          "y": 843
+        },
+        "collar": {
+          "x": 1260,
+          "y": 510
+        }
+      }
     },
     {
       "id": "tracker-hound-2010-stride-a-right",

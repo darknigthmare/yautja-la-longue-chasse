@@ -4,6 +4,29 @@ on:
   pull_request:
     paths:
       - 'app/game/HuntCanvas.tsx'
+      - 'app/game/*Scout*'
+      - 'app/game/*Support*'
+      - 'app/game/*Hound*'
+      - 'app/game/*hound*'
+      - 'app/game/*Gadget*'
+      - 'app/game/systems/*Scout*'
+      - 'app/game/systems/*Support*'
+      - 'app/game/systems/*Hound*'
+      - 'app/game/systems/*hound*'
+      - 'app/game/systems/*Gadget*'
+      - 'app/game/systems/activeHuntSave.ts'
+      - 'app/game/data/huntSupport*.json'
+      - 'app/game/data/residentHound*.json'
+      - 'app/game/data/companionCatalogue*.json'
+      - 'public/assets/hunt-support-v1/**'
+      - 'public/game/sprites/v58/pit/falconer/**'
+      - 'tests/hunt-scout-*.test.mjs'
+      - 'tests/hunt-support-native-*.test.mjs'
+      - 'tests/hunt-hound-*.test.mjs'
+      - 'tests/hound-*.test.mjs'
+      - 'tests/hunting-hounds-*.test.mjs'
+      - 'tests/hunt-field-gadget*.test.mjs'
+      - 'tests/field-gadgets-*.test.mjs'
       - 'app/game/HunterRigPreview.tsx'
       - 'app/game/ModularWeaponInspector.tsx'
       - 'app/game/ProducedArsenalSection.tsx'
@@ -70,7 +93,9 @@ jobs:
             /tests/
             /scripts/build-produced-arsenal-previews.mjs
             /content/**/*.json
-            /public/**/manifest.json
+            /public/**/*.json
+            /public/assets/hunt-support-v1/
+            /public/game/sprites/v58/pit/falconer/
             /public/assets/produced-arsenal/
             /public/assets/modular-weapons/
             /production/modular-weapons-20261207/
@@ -118,6 +143,23 @@ jobs:
           tests/hunt-melee-combat.test.mjs
           tests/platform-collision.test.mjs
           tests/modular-weapons.test.mjs
+      - name: Exercise scout orders, hound tracking and motion, field gadgets and native support saves
+        run: >-
+          node --test --test-reporter=spec --test-concurrency=1
+          tests/hunt-hound-motion-v4.test.mjs
+          tests/hunt-hound-art-v1.test.mjs
+          tests/hound-tracking-v4.test.mjs
+          tests/hunting-hounds-v147.test.mjs
+          tests/hound-leash-v1.test.mjs
+          tests/hunt-scout-target-v4.test.mjs
+          tests/hunt-scout-orders-v4.test.mjs
+          tests/hunt-scout-v1.test.mjs
+          tests/hunt-scout-view-v1.test.mjs
+          tests/hunt-support-native-v4.test.mjs
+          tests/hunt-support-native-v1.test.mjs
+          tests/hunt-field-gadgets-native-v1.test.mjs
+          tests/hunt-field-gadget-bridge-v1.test.mjs
+          tests/field-gadgets-v1.test.mjs
       - name: Verify the generated gameplay register matches production code
         run: |
           node production/modular-weapons-20261207/gameplay/export-profiles.mjs

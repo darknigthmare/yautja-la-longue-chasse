@@ -1,0 +1,202 @@
+{
+  "schemaVersion": 1,
+  "lot": "hunt-support-v1",
+  "sourceNote": "Production handoff recovered from the V1 records. Future builds consume this source, never installed runtime values. Alpha bounds remeasured at the catalogue standard threshold of 128; native PNG bytes, pivots and registration remain unchanged.",
+  "assets": [
+    {
+      "id": "clan-wing-scout-original",
+      "src": "/assets/produced-arsenal/clan-wing-scout-original.png",
+      "width": 1774,
+      "height": 887,
+      "bounds": {
+        "x": 27,
+        "y": 7,
+        "width": 1702,
+        "height": 833
+      },
+      "pivot": {
+        "x": 877,
+        "y": 424
+      },
+      "pivotStatus": "measured-alpha-bounds-working-grip",
+      "registration": {
+        "anchor": "companion",
+        "rigPivot": {
+          "x": 218,
+          "y": 229
+        },
+        "longSideRigPx": 68,
+        "rotationDegrees": 0,
+        "status": "working-placement"
+      },
+      "sha256": "a4d36e0d4f1c897a2fdaa7f8c1967b201cb66fbea6b5ae9e581fcb7dc7afb57c",
+      "bytes": 1325879,
+      "referenceIds": [],
+      "sourceUrls": [],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "id": "wolf-trace-syringe",
+      "src": "/assets/produced-arsenal/wolf-trace-syringe.png",
+      "width": 2172,
+      "height": 724,
+      "bounds": {
+        "x": 99,
+        "y": 202,
+        "width": 1982,
+        "height": 288
+      },
+      "pivot": {
+        "x": 654,
+        "y": 346
+      },
+      "pivotStatus": "measured-alpha-bounds-working-grip",
+      "registration": {
+        "anchor": "gear-mount",
+        "rigPivot": {
+          "x": 218,
+          "y": 229
+        },
+        "longSideRigPx": 24,
+        "rotationDegrees": 0,
+        "status": "working-placement"
+      },
+      "sha256": "b3925a1cb217f0841f3b980dad6a7f95af6978f1f4902982d76821d088262eb8",
+      "bytes": 896719,
+      "referenceIds": [
+        "hot-toys-wolf-avpr"
+      ],
+      "sourceUrls": [
+        "https://www.sideshow.com/collectibles/aliens-vs-predator-requiem-wolf-predator-heavy-weaponry-hot-toys-903149/"
+      ],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "id": "wolf-cleaner",
+      "src": "/assets/produced-arsenal/wolf-cleaner.png",
+      "width": 887,
+      "height": 1774,
+      "bounds": {
+        "x": 223,
+        "y": 139,
+        "width": 388,
+        "height": 1495
+      },
+      "pivot": {
+        "x": 417,
+        "y": 1066
+      },
+      "pivotStatus": "measured-alpha-bounds-working-grip",
+      "registration": {
+        "anchor": "gear-mount",
+        "rigPivot": {
+          "x": 218,
+          "y": 229
+        },
+        "longSideRigPx": 24,
+        "rotationDegrees": 0,
+        "status": "working-placement"
+      },
+      "sha256": "f7d6e25f12bc98a9050b5813270ea38f7cb179a09d92f4035e2d32bc4fb7e86e",
+      "bytes": 950320,
+      "referenceIds": [
+        "hot-toys-wolf-avpr"
+      ],
+      "sourceUrls": [
+        "https://www.sideshow.com/collectibles/aliens-vs-predator-requiem-wolf-predator-heavy-weaponry-hot-toys-903149/"
+      ],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    }
+  ],
+  "entries": [
+    {
+      "id": "clan-wing-scout-original",
+      "label": "Éclaireur ailé du clan — création originale",
+      "family": "reconnaissance animale",
+      "character": "Création originale",
+      "binding": {
+        "kind": "weapon",
+        "id": "recon-drone"
+      },
+      "referenceIds": [],
+      "sourceUrls": [],
+      "defaultAssetId": "clan-wing-scout-original",
+      "visuals": [
+        {
+          "assetId": "clan-wing-scout-original",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "Une identité par animal ou gadget ; les poses ne sont pas des objets supplémentaires.",
+      "note": "Animal original du projet, sans attribution à Falconer ni prétention canonique. Trois poses dessinées, fatigue, repos, ordres et reconnaissance visuelle temporaire.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    },
+    {
+      "id": "wolf-trace-syringe",
+      "label": "Wolf — seringue de traçage",
+      "family": "gadget de terrain",
+      "character": "Wolf",
+      "binding": {
+        "kind": "gear",
+        "id": "wolf-trace-syringe"
+      },
+      "referenceIds": [
+        "hot-toys-wolf-avpr"
+      ],
+      "sourceUrls": [
+        "https://www.sideshow.com/collectibles/aliens-vs-predator-requiem-wolf-predator-heavy-weaponry-hot-toys-903149/"
+      ],
+      "defaultAssetId": "wolf-trace-syringe",
+      "visuals": [
+        {
+          "assetId": "wolf-trace-syringe",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "Une identité par animal ou gadget ; les poses ne sont pas des objets supplémentaires.",
+      "note": "Accessoire attesté par Hot Toys AVPR. Gameplay de prélèvement de traces visible adapté au jeu ; valeurs et durées originales, aucune poursuite omnisciente.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    },
+    {
+      "id": "wolf-cleaner",
+      "label": "Wolf — liquide dissolvant",
+      "family": "gadget de terrain",
+      "character": "Wolf",
+      "binding": {
+        "kind": "gear",
+        "id": "wolf-cleaner"
+      },
+      "referenceIds": [
+        "hot-toys-wolf-avpr"
+      ],
+      "sourceUrls": [
+        "https://www.sideshow.com/collectibles/aliens-vs-predator-requiem-wolf-predator-heavy-weaponry-hot-toys-903149/"
+      ],
+      "defaultAssetId": "wolf-cleaner",
+      "visuals": [
+        {
+          "assetId": "wolf-cleaner",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "Une identité par animal ou gadget ; les poses ne sont pas des objets supplémentaires.",
+      "note": "Accessoire attesté par Hot Toys AVPR. Nettoyage de traces ou corps natifs au contact ; bloque les objectifs, Apex et trophées non récupérés. Ne donne pas de récompense supplémentaire.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    }
+  ]
+}
