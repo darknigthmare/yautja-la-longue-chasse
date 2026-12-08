@@ -8,7 +8,9 @@ import HunterRigPreview from './HunterRigPreview';
 import CompanionWardrobePanelV21 from './CompanionWardrobePanelV21';
 import { isOriginalYautjaWardrobeEligibleV21, companionWardrobeAppearanceV21, companionWardrobeForV21 } from './systems/companionWardrobeV21';
 import { expeditionMemberAppearance, expeditionMemberLoadout, type ExpeditionMemberId } from './systems/planetInsertion';
-import { ACOLYTE_FORGED_BRACER_V24, acolyteBracerForV24, acolyteBracerMaterialQuoteV24 } from './systems/companionBracerV24';
+import { ACOLYTE_FORGED_BRACER_V24, acolyteBracerForV24,
+  acolyteBracerMaterialQuoteV24, acolyteBracerConditionV25,
+  acolyteBracerRepairQuoteV25 } from './systems/companionBracerV24';
 import { TROPHY_EXCHANGE_CLANS_V147 } from './systems/trophyUsagesV147';
 import { acolyteAppearanceV1, acolyteLoadoutV1, acolyteProfileV1 } from './systems/acolyteProfilesV1';
 import { RARE_HUNT_COMPANIONS_V1, rareHuntAppearanceV1, rareHuntLoadoutV1, rareHuntCompanionProfileV1, rareHuntCompanionGateV1 } from './systems/rareHuntCompanionsV1';
@@ -280,6 +282,14 @@ function ResidentCard({ definition, member, state, controlled, site, stationId, 
   const wardrobeLoadout = customWardrobe ? expeditionMemberLoadout(definition.id as ExpeditionMemberId) : null;
   const wardrobe = customWardrobe ? companionWardrobeForV21(state,definition.id) : null;
   const bracer = customWardrobe ? acolyteBracerForV24(state,definition.id) : null;
+  const bracerCondition=bracer ? acolyteBracerConditionV25(bracer) : null;
+  const bracerRepair=bracer ? acolyteBracerRepairQuoteV25(save.inventory,bracer) : null;
+  const atBracerArmory=ready && availability==='ready' && member?.relation==='active' &&
+    !!member.installation && !member.deployment && !member.refit &&
+    stationId === (site==='personal'?'wall-armory':'armurerie') &&
+    (site==='personal' ? member.installation.host.kind==='personal' &&
+      member.installation.host.shipId===controlled.selectedShipId
+    : member.installation.host.kind==='clan');
   const rare = rareHuntCompanionProfileV1(definition.id);
   const knownYoungBlood = knownYoungBloodProfileV1(definition.id);
   const legacy=knownYoungBlood?historicalLegacyConnectionV1(save,knownYoungBlood.id):null;
@@ -335,13 +345,34 @@ function ResidentCard({ definition, member, state, controlled, site, stationId, 
         <p data-acolyte-bracer-receipt={bracer.id}>Reçu unique :
           {bracer.clanId} · {bracer.materialUnits} matériaux ·
           {bracer.worn?' porté actuellement':' rangé au quartier'}.</p>
-        <button type="button" disabled={!ready || availability!=='ready' ||
-            !member.installation || !!member.deployment || !!member.refit ||
-            stationId !== (site==='personal'?'wall-armory':'armurerie')}
+        <label className={styles.requirement} data-acolyte-bracer-condition-v25={definition.id}>
+          Condition du brassard · {bracerCondition}/100
+          <meter min={0} max={100} low={20} high={60} optimum={100}
+            value={bracerCondition??100} aria-label="Condition du brassard forgé" />
+        </label>
+        <p>{bracerCondition===0
+          ? 'Brassard hors service : retour à la forge obligatoire avant de pouvoir le porter.'
+          : 'Usure appliquée uniquement au retour d’une mission avec cet Acolyte extrait vivant.'}</p>
+        {bracer.lastWearV25 && <p>
+          Dernière mission usante : {bracer.lastWearV25.missionId} ·
+          perte {bracer.lastWearV25.loss} points, reçu d’extraction conservé.
+        </p>}
+        <button type="button" disabled={!atBracerArmory || (!bracer.worn && bracerCondition===0)}
           onClick={()=>act({type:'set-bracer-worn',id:definition.id,worn:!bracer.worn,
             expectedWorn:bracer.worn})}>
           {bracer.worn?'Ranger le brassard':'Équiper le brassard'}
         </button>
+        {bracerRepair && <div data-acolyte-bracer-repair-v25={definition.id}>
+          <p>Réparation au métal du clan d’origine · {bracerRepair.available}/
+            {bracerRepair.required} matériau · restauration de
+            {bracerRepair.restored-bracerRepair.current} points.</p>
+          <p>{bracerRepair.reason}</p>
+          <button type="button" disabled={!atBracerArmory||!bracerRepair.eligible}
+            onClick={()=>act({type:'repair-bracer',id:definition.id,
+              expectedConditionV25:bracerCondition??100})}>
+            Réparer le brassard · 1 matériau
+          </button>
+        </div>}
       </> : <>
         <p>La fabrication s’effectue à l’armurerie de la coque où se trouve son vrai quartier.
           Un vêtement du catalogue ne constitue pas un objet possédé.</p>
@@ -349,12 +380,7 @@ function ResidentCard({ definition, member, state, controlled, site, stationId, 
           (ACOLYTE_FORGED_BRACER_V24.allowedClanIds as readonly string[]).includes(clan.id)
         ).map(clan=>{
           const quote=acolyteBracerMaterialQuoteV24(save.inventory,clan.id);
-          const physicallyPresent=ready && availability==='ready' && member.relation==='active' &&
-            !!member.installation && !member.deployment && !member.refit &&
-            stationId === (site==='personal'?'wall-armory':'armurerie') &&
-            (site==='personal' ? member.installation.host.kind==='personal' &&
-              member.installation.host.shipId===controlled.selectedShipId
-            : member.installation.host.kind==='clan');
+          const physicallyPresent=atBracerArmory;
           return <div key={clan.id} data-acolyte-bracer-clan={clan.id}>
             <p>{clan.name} · {quote.available}/{quote.required} matériaux</p>
             <p>{quote.reason}</p>
