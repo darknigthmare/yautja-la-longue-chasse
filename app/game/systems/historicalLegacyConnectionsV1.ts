@@ -99,7 +99,8 @@ export function historicalLegacyConnectionV1(save:LegacySaveV1,successorId:unkno
       ? "Tu as rencontré ce chasseur avant sa mission historique. Son départ est consigné, mais tu n'as pas de dernier entretien complet."
       : script.introNoWitness
     : "Le chasseur historique est encore vivant dans cette époque : aucune mémoire posthume ne peut être réclamée.";
-  const intro=progress===3?script.introWitness:
+  const intro=!passed?defaultIntro:
+    progress===3?script.introWitness:
     progress>0?script.introWitness+" Des témoignages sont incomplets ("+progress+"/3).":defaultIntro;
   return {successorId:script.id,successorName:heir.name,
     sourceId:source.id,sourceName:source.sourceCharacter,sourceFilm:source.film,
