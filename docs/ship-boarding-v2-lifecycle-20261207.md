@@ -707,3 +707,55 @@ PNJ non-Yautja et captifs, continuité exacte des
 animations de combat, scènes d'atterrissage et
 textures/cinématiques 1:1. L'escorte V8 n'est pas
 un moteur de jeu intégralement refondu.
+
+## V9 — survivants ennemis sur le vrai étage, sans effacement de personne
+
+Le retour ne doit pas simuler un garde sur le couloir du bas
+simplement parce que le survivant original partage le même X.
+L'instance aller de `HuntCanvas` transmet désormais, dans le
+rapport `boardingHostilesV3`, deux propriétés **facultatives**
+pour ne pas invalider les anciens rapports : `yV9`, centre Y
+du corps réel, et `heightV9`, hauteur du même corps.
+
+`prepareBoardingReturnV2` conserve ces données au lieu de
+recréer un garde sur le plancher. Avant de reconnaître un contact,
+le moteur calcule la position possible du chasseur par le vrai
+solveur de plateforme; il vérifie qu'il a réellement atteint
+l'abscisse de ce survivant et qu'une partie des deux corps
+pourrait se rencontrer verticalement. Si l'ennemi est sur un
+autre pont, le chasseur peut l'**éviter physiquement**, sans tir,
+sans second trophée ni nouveau décès. Si l'ennemi occupe la
+même hauteur, il conserve son rôle d'obstacle vivant et les
+options de camouflage/repoussement du retour existant.
+
+Les acolytes V8 appliquent le même filtre vertical aux
+survivants enregistrés, évitant les murs invisibles causés
+par un ennemi situé au-dessus d'eux. Un ennemi contourné
+ou repoussé reste **visible à sa position originale en 2D**
+avec un traitement graphique non agressif : son statut
+`evaded` ou `repelled` ne le tue pas et ne le fait pas
+disparaître du vaisseau.
+
+`shipBoardingResumeV4` valide les données X/Y/hauteur,
+leur cohérence avec le rapport original et leur stabilité
+entre deux checkpoints. Une vieille sauvegarde sans Y conserve
+son comportement conservateur pré-V9 : aucun nouvel étage
+n'est fabriqué a posteriori.
+
+**Tests ajoutés** à la suite V7 :
+- hostile authentique au niveau supérieur contourné sans
+  collision et sans perte de PV;
+- hostile de même étage toujours réellement bloquant;
+- adversaire sans Y conservant le contrat historique;
+- report altéré (Y ou taille du garde) refusé au chargement;
+- vérification des données d'ennemis contre les vrais corps
+  `HuntCanvas` présents dans le test d'intégration SYS-01.
+
+**Limites ouvertes :** ce nouveau filtre s'appuie toujours sur
+des contacts de confrontation simplifiés. Le véritable combat
+2D de retraite avec IA, déplacements d'ennemis, coordination,
+cover, cadavres, armes, explosions et collisions sur tous
+les étages n'est pas encore une session unique `HuntCanvas`.
+L'affichage des survivants est une preuve de continuité,
+pas un sprite source-film 1:1 terminé. Le QA navigateur,
+les manettes et le CI des nouveaux commits restent à confirmer.
