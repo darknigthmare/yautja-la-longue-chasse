@@ -125,14 +125,38 @@ pénalité médicale par défaut.
 
 ### Limites fonctionnelles explicites
 
-Le branchement courant produit un traumatisme général du tronc lors d'une défaite
-après le second souffle. Le modèle prend en charge les membres défectueux, perdus
-et les prothèses endommagées ; ces états sont traitables et testés. **Aucun ennemi
-ni danger actuel n'émet encore une preuve anatomique de section de membre.**
-L'option à risque autorise ce type d'événement explicite ; elle ne fabrique pas
-une amputation à partir d'un coup ordinaire ou de la seule barre de santé.
-Un prochain danger scénarisé devra émettre cette preuve avant qu'une perte de
-membre due au combat soit atteignable dans le parcours courant.
+Le retour après échec et second souffle conserve son traumatisme général du tronc.
+La reprise ajoute un seul événement anatomique joué dans la chasse native : le
+coup `guardian-blade` du Gardien des ruines vise explicitement le **bras droit**.
+Cette cible est une chorégraphie originale du jeu, pas une déduction aléatoire du
+côté du personnage ni une prétention de canon. Le coup est annoncé pendant au
+moins **0,9 seconde** ; la parade et l'esquive restent utilisables.
+
+La conséquence anatomique ne se produit que si ce coup atteint réellement le
+joueur, sans invulnérabilité, sans parade et sans absorption par le bouclier, et
+provoque l'utilisation effective d'un médicomp par **Second Wind**. Un coup non
+fatal, un autre mouvement, une attaque dans le vide, une barrière entre les deux
+acteurs ou une séance protégée ne crée aucune section de membre. Même une
+absorption partielle du bouclier exclut cette conséquence ciblée.
+
+- En **Standard** ou **Assisté**, le bras est blessé mais jamais amputé.
+- En **Chasses à risque**, choix enregistré avant le départ, l'événement peut
+  consigner la perte du bras droit. La reconstruction médicale reste gratuite.
+- Si ce bras porte déjà une prothèse, l'événement endommage cette prothèse ; il ne
+  prétend pas sectionner de nouveau le membre naturel déjà perdu.
+
+L'impact garde mission, attaque, membre, tentative, réglage, santé avant coup,
+dégâts effectivement reçus et instant de simulation. Il suit le checkpoint et
+le rechargement, puis le bilan de victoire, défaite ou retrait. Un retry ne
+supprime pas cette trace et n'accorde pas un second Second Wind dans la même
+tentative. Une seule entrée médicale est réglée pour la rencontre : l'entrée
+précise du bras a priorité sur le traumatisme général du tronc. Un nouveau coup
+ultérieur ne transforme jamais un membre déjà perdu en tissu naturel réparable.
+
+La campagne continue à conserver marche et actions essentielles. Ce lot ne
+produit ni nouvelle animation de section ni pièce mécanique validée. Les autres
+attaques, dangers, Réserves V1/V2 et hôtes de combat n'acquièrent pas ce raccord
+par leur simple utilisation du modèle médical.
 
 Le rang et l'honneur acquis ne sont jamais diminués par ce service. La défiance
 traditionaliste est conservée et affichée dans ce dossier local ; elle ne bloque
@@ -186,3 +210,70 @@ Aucun de ces contrôles ne constitue une validation artistique 1:1.
 Les références amont `save-systems` et `custom-engines` du manifeste gamedev n'ont
 pas pu être récupérées pendant cette tranche. Le guide de projet et la documentation
 Next 16.3.5 du paquet local ont été lus ; aucune dépendance n'a été changée.
+
+
+## Reprise : observation native et contrôle de non-régression
+
+Le module `playerProstheticsCombatV1.ts` lie le coup ciblé au domaine médical.
+`HuntCanvas.tsx` enregistre l'événement après l'absorption, la parade et la
+consommation réelle du médicomp. `GameClient.tsx` fournit les règles gelées de la
+campagne et clôture le dossier avec le même bail de chasse.
+
+`tests/player-prosthetics-native-combat-v1.test.mjs` exécute la fermeture native
+du moteur sur des rencontres initiales déclarées : attaque, dégât, Second Wind,
+checkpoint, reprise, bilan, règlement, writer, relecture et reconstruction. Ce
+sont des tests du moteur, pas des captures d'une campagne complète jouée. Les
+recettes historiques ci-dessus restent des relevés de leurs bases originales.
+
+Le script navigateur accepte désormais `YAUTJA_PROSTHETICS_QA_RUNTIME=bundle`
+pour servir le véritable GameClient compilé avec esbuild et le CSS original.
+Ce chemin évite le graphe complet de modules Vite lors d'un rechargement ; il ne
+qualifie pas le build Next de production, le routage serveur ou l'hydratation.
+La seconde campagne déclarée commence à l'entrée de la Maison des soins, puis
+le script marche avec les commandes réelles jusqu'au soigneur, traite, pose une
+prothèse volontaire, quitte le poste et recharge. Aucun état de composant ni
+callback d'opération n'est injecté pendant le parcours.
+
+Les guides `save-systems` et `custom-engines` épinglés ont été retrouvés et lus
+pour cette reprise. Les dépendances du projet sont conservées. Les résultats
+de cette reprise seront consignés séparément de la preuve navigateur initiale,
+qui a échoué et n'est pas réécrite en réussite.
+
+### Résultat de la reprise du 8 décembre 2026
+
+Sur la base intégrée `47f5dbfd9`, les **28 tests médicaux** sont réussis après
+la fusion V270 : **7 groupes natifs** du nouveau raccord et **21 contrôles
+médicaux existants**, inclus dans la suite intégrée. Le contrôle TypeScript
+strict ciblé sur `playerProstheticsV1.ts` et `playerProstheticsCombatV1.ts` est
+réussi ; ESLint sur les modules et scripts médicaux modifiés est réussi.
+
+Le navigateur a validé **10 contrôles sur les composants originaux**, dans
+`scripts/qa-player-prosthetics-panel-v1.mjs`. La recette compose le véritable
+panneau React, les vérifications de proximité natives du navire et du clan, la
+transaction médicale et le writer de campagne. Elle observe la reconstruction
+gratuite d'un bras manquant, le soin du tronc, la transformation volontaire au
+clan, le refus de cette transformation à bord même après consentement, le refus
+à distance et la persistance après rechargement complet du navigateur. Le bras
+naturel demeure manquant sous sa prothèse ; les deux traumatismes restent dans
+l'historique ; les marques passent de 80 à 40 uniquement lors du choix volontaire.
+Le rang et l'honneur acquis restent inchangés ; la défiance locale vaut −4.
+
+Les positions et blessures de cette recette sont des **fixtures déclarées**.
+Elle ne certifie pas un trajet joué du GameClient jusqu'à la Maison des soins,
+les gardes du propriétaire de scène, le routage Next ou les workers de navigation.
+Le script du GameClient complet a été conservé et étendu pour ce trajet et son
+rechargement, mais sa compilation minifiée a été interrompue avec le code 137,
+y compris sans la grosse suite de tests concurrente. Le chemin Vite a également
+rencontré une fermeture de cible navigateur. Ces essais ne sont pas déclarés
+réussis. La preuve historique reste inchangée.
+
+Preuves distinctes, liées aux empreintes des fichiers réellement exécutés :
+
+- `docs/audit-global-20261208/ATELIER_COMPOSANTS_REPRISE_20261208.json` : résultat,
+  périmètre, limites et empreintes des sources ;
+- `docs/audit-global-20261208/ATELIER_COMPOSANTS_REPRISE_20261208.png` : capture
+  inspectée du panneau après les interventions.
+
+La parité médicale des hôtes Réserve V1/V2, les autres événements anatomiques
+authored et les visuels de perte de membre/prothèse restent ouverts. La capture
+de ce panneau ne certifie pas la fidélité artistique 1:1 de ces visuels.

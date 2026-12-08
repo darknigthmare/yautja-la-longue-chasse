@@ -51,7 +51,7 @@ function ProducedArsenalCard({ entry, save, disabled, onEquip }: {
     <h3>{entry.label}</h3>
     {entry.visuals.length > 1 && <div className={styles.views} role="group" aria-label={`Vues de ${entry.label}`}>
       {entry.visuals.map((view, index) => <button key={view.id} type="button"
-        aria-pressed={visual.id === view.id} onClick={() => setViewId(view.id)}>
+        data-produced-view={view.id} aria-pressed={visual.id === view.id} onClick={() => setViewId(view.id)}>
         {viewLabel(view, index)}
       </button>)}
     </div>}

@@ -1,0 +1,80 @@
+{
+  "status": "pass",
+  "checkedAt": "2026-12-08T16:31:49.560982+00:00",
+  "branch": "feat/hunt-rituals-mimicry-medicomp-20261208",
+  "continuationOf": "f48df1835a975ef3e56cf69f1f40afa3742d86f7",
+  "pullRequest": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/290",
+  "tests": {
+    "total": 230,
+    "passed": 230,
+    "failed": 0,
+    "skipped": 0,
+    "files": 17,
+    "command": "node --experimental-strip-types --test --test-reporter=spec --test-concurrency=1 tests/hunt-ritual-blood-v270.test.mjs tests/medicomp-presentation-v270.test.mjs tests/hunt-rituals-feedback-v270.test.mjs tests/hunt-rituals-runtime-v270.test.mjs tests/biomask-audio-capture-v270.test.mjs tests/hunt-medicomp-runtime.test.mjs tests/hunt-rites-v77.test.mjs tests/carcass-anatomy-v112.test.mjs tests/hunt-catalogue-contract-v112.test.mjs tests/hunt-field-presentation-v112.test.mjs tests/isles-fieldcraft-v268.test.mjs tests/earth-congo-voice.test.mjs tests/hunt-fieldwork-anatomy-v270.test.mjs tests/human-skull-conservation-v270.test.mjs tests/harvest-inventory-v112.test.mjs tests/campaign-coop-rewards.test.mjs tests/trophy-usages-v147.test.mjs",
+    "report": "checks/node-test-details.json",
+    "output": "checks/targeted-tests.txt"
+  },
+  "typescript": {
+    "files": 19,
+    "sourceFilesResolved": 927,
+    "diagnostics": 0,
+    "command": "YAUTJA_FEEDBACK_CHECKS_OUTPUT=production/hunt-feedback-v270/followthrough/checks node --max-old-space-size=3072 scripts/check-hunt-feedback-v270.mjs",
+    "scope": "Strict syntactic and semantic diagnostics of every changed app/browser-fixture TypeScript file, resolving real dependencies. Not a full repository tsc or production build.",
+    "report": "checks/typescript-details.json"
+  },
+  "eslint": {
+    "files": 32,
+    "errors": 0,
+    "warnings": 1,
+    "warning": "Existing next/no-img-element on voice bank thumbnails",
+    "report": "checks/eslint-details.json"
+  },
+  "browser": {
+    "hunt": {
+      "checks": 12,
+      "assets": 114,
+      "errors": [],
+      "missing": [],
+      "report": "qa/verification.json"
+    },
+    "biomask": {
+      "checks": 9,
+      "assets": 9,
+      "errors": [],
+      "missing": [],
+      "report": "biomask/report.json"
+    }
+  },
+  "proofConsistency": {
+    "sourceHashAssertions": 723,
+    "uniqueSourceFiles": 646,
+    "assetHashes": 123,
+    "linkedScreenshotHashes": 11,
+    "mismatches": []
+  },
+  "artifactSha256": {
+    "biomask/01-capture-reelle.png": "3de844067f6c57ed958cd071eeb3fea607dc0a0641e5c37ed3067583b03a1a90",
+    "biomask/02-empreinte-memorisee.png": "08b9bf6e699e9a2b527a9534c08721d29d62db02b327f27a713fd72ee5c19df4",
+    "biomask/03-mobile-mouvement-reduit.png": "d672fab39f6971e2eeace6055be899b7959d7752d776aef099c5e94f40f24dde",
+    "biomask/04-file-reprise.png": "d671bee2bd4198f73043028fcbfd1655fe1e92408f4dd29caf50b86973921889",
+    "qa/articulated-trophies.png": "4051199e92e5f3779b6959065ecd66666153e3032b3c4697f1b4c28b10a2ecd8",
+    "qa/browser-overview.png": "2b474d5a590b7b17a45f7b5080ce9e9cab22428f3b259b03865284f92a954e1a",
+    "qa/custom-anatomy-fieldwork.png": "c31baa7842c642c46a26928e06efa7d09fd22c4ef29210dba6536646eaec5d8d",
+    "qa/human-skull-extraction.png": "396c3221c18ecb54280a01aa5a025247bcc8098e394273aaa2d590e7357fe1da",
+    "qa/medicomp-native-sequence.png": "be47d738dc5871d2ac9324a32fa19f196d397485582cf8844864767279c4f7ea",
+    "qa/medicomp-reduced.png": "c5d18009d87f8fd5666f70fb9ec35d74711b024b39e4387272b23feed25160ca",
+    "qa/species-blood-reduced.png": "54109992c92d8b9f395c3191a0064f93749dc9bc2517f45087c08ec8b0eb01e4",
+    "qa/species-blood-settled.png": "965864e90d6cd332d969c05f15032b30ad33af6ffaeb8a4fa3541a637c141f6b",
+    "qa/species-blood.png": "b8f68836c04f8b9d35355f1ab66f5a2a7555faf1195c59f13f40d46ee5b5c6c3",
+    "qa/suspended-body-and-reduced.png": "4524b0ed3cb23e039c74e7286ee295a6ae7d3eb046cda64e8ae8ee8248942b84",
+    "qa/suspension-reduced-motion.png": "3ae5664c7eee482ada57076247ab69528b521254dcc0b647ce74ea9686601fc0",
+    "qa/trophies-reduced-motion.png": "ebd4735f42a2d9df98d27637af0ac5ba4dfc6d872f30c7cc19fca1966f7a9aaa"
+  },
+  "limits": [
+    "The strict check targets changed TypeScript files and their real dependencies; no full repository typecheck or production build is claimed.",
+    "Browser fixtures execute production simulation and rendering with actual media; no full campaign playthrough or comparative film-fidelity certification.",
+    "Only two custom anatomies are visually inspected here. Native rig/contact tests exercise 76 anatomies in both facings.",
+    "Movie-screencaps pages 35 and 36 were inaccessible. The supplied still cannot establish exact animation timing.",
+    "An earlier concurrent strict check exited 137; the final isolated check passed. Missing sparse-checkout media and a redundant fixture startup render were corrected before final browser evidence."
+  ]
+}

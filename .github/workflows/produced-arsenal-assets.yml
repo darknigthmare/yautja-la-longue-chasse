@@ -18,6 +18,11 @@ on:
       - 'production/user-variants-series02/generated/series02-radiant-chest-native.png'
       - 'production/user-variants-series02/source/a7ab8bd803da9f68004e4ceaba8e260a.webp'
       - 'production/arsenal-lot07/**'
+      - 'production/hunt-support-v1/**'
+      - 'app/game/data/huntSupportArtV1.json'
+      - 'public/assets/hunt-support-v1/clan-wing-scout-flight-right.png'
+      - 'public/assets/hunt-support-v1/wolf-trace-syringe.png'
+      - 'public/assets/hunt-support-v1/wolf-cleaner.png'
       - 'production/produced-arsenal/lot*-generated-review.json'
       - 'public/assets/produced-arsenal/**'
       - 'public/assets/user-variants/series02-radiant-equipment/**'
@@ -72,6 +77,11 @@ on:
       - 'production/user-variants-series02/generated/series02-radiant-chest-native.png'
       - 'production/user-variants-series02/source/a7ab8bd803da9f68004e4ceaba8e260a.webp'
       - 'production/arsenal-lot07/**'
+      - 'production/hunt-support-v1/**'
+      - 'app/game/data/huntSupportArtV1.json'
+      - 'public/assets/hunt-support-v1/clan-wing-scout-flight-right.png'
+      - 'public/assets/hunt-support-v1/wolf-trace-syringe.png'
+      - 'public/assets/hunt-support-v1/wolf-cleaner.png'
       - 'production/produced-arsenal/lot*-generated-review.json'
       - 'public/assets/produced-arsenal/**'
       - 'public/assets/user-variants/series02-radiant-equipment/**'
@@ -142,6 +152,11 @@ jobs:
             /production/user-variants-series02/generated/series02-radiant-chest-native.png
             /production/user-variants-series02/source/a7ab8bd803da9f68004e4ceaba8e260a.webp
             /production/arsenal-lot07/
+            /production/hunt-support-v1/
+            /app/game/data/huntSupportArtV1.json
+            /public/assets/hunt-support-v1/clan-wing-scout-flight-right.png
+            /public/assets/hunt-support-v1/wolf-trace-syringe.png
+            /public/assets/hunt-support-v1/wolf-cleaner.png
             /production/produced-arsenal/lot*-generated-review.json
             /public/assets/produced-arsenal/
             /public/assets/user-variants/series02-radiant-equipment/

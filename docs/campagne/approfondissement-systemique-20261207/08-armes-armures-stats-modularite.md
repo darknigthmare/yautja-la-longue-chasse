@@ -2,6 +2,8 @@
 
 **Avenant de la bible de campagne — 7 décembre 2026. Statut : CONCEPTION DÉTAILLÉE / non livré en jeu par cet avenant.**
 
+**Approfondissement R6 — 8 décembre 2026 :** [Armes, modules, usure et récupération](SYS08-ARMES-MODULES-USURE-RECUPERATION-R6-20261208.md). Quatre parcours originaux et douze travaux développent exemplaire et modèle, prêt, corps et montage, point de consommation, panne, récupération et remise. Les [recettes SYS-08](SYS08-SCENARIOS-R6-20261208.json) et les [raccords communs](LOT-PARALLELE-SYS01-SYS04-SYS08-SYS19-R6-20261208.md) restent à exécuter. Cette extension documentaire conserve les livraisons natives et branches voisines à leurs révisions épinglées ; elle ne les déclare pas nouvellement implémentées.
+
 > **Périmètre et priorité.** Toute arme possède une identité distincte, des pièces animées et une logique de gameplay traçable, du gauntlet au canon de plasma ; aucune arme ne se résume à une icône d'inventaire.
 
 **Sources et points de raccord à vérifier lors de l'implémentation :** [bibleResourceV85.ts](../../../app/game/systems/bibleResourceV85.ts) · [BIBLE_DE_CAMPAGNE.md](../../../docs/campagne/BIBLE_DE_CAMPAGNE.md) · [BIBLE_THE_PIT.md](../../../docs/the-pit/BIBLE_THE_PIT.md) · [README.md](../../../docs/customization/phg-v179/README.md). Ce sont des points d'entrée, pas des preuves d'achèvement de toutes les exigences ci-dessous.

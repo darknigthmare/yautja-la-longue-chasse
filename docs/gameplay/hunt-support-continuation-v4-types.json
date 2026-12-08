@@ -1,0 +1,39 @@
+{
+  "status": "PASS_SCOPED",
+  "scope": "Syntactic and semantic diagnostics of all 13 modified TypeScript entrypoints with real dependencies and repository compiler options. Not a full repository tsc or production build.",
+  "typescript": "5.9.3",
+  "strict": true,
+  "targets": [
+    "app/game/HuntCanvas.tsx",
+    "app/game/HuntScoutOrdersV1.tsx",
+    "app/game/HuntScoutTargetV4.tsx",
+    "app/game/huntHoundArtV1.ts",
+    "app/game/huntHoundMotionV4.ts",
+    "app/game/huntHoundTrackingBridgeV4.ts",
+    "app/game/huntSupportArtV1.ts",
+    "app/game/houndLeashRenderingV1.ts",
+    "app/game/systems/houndTrackingV4.ts",
+    "app/game/systems/huntScoutV1.ts",
+    "app/game/systems/huntScoutTargetV4.ts",
+    "scripts/qa-hunt-support-v1.client.ts",
+    "scripts/qa-hound-motion-v4.client.ts"
+  ],
+  "sourceSha256": {
+    "app/game/HuntCanvas.tsx": "b24d495f5ad64947ac945fdfa9253747f585acdce671bf3978a76c546de35c82",
+    "app/game/HuntScoutOrdersV1.tsx": "06b4e95e2529786a18bf37e9949acde8b9325d9c10fd372fb5a5e4ab139d6ce8",
+    "app/game/HuntScoutTargetV4.tsx": "c5df57654cfe3d8f84cda4a0c18d3ef245b7b9ca060c8ada5eb605e0796d6330",
+    "app/game/huntHoundArtV1.ts": "a16a9ee4940234fd8961847465fdde067f72fc2699274e8354698e47bc6fb979",
+    "app/game/huntHoundMotionV4.ts": "b4eb1a935bf227d30518afb42403fbe543637509058246c66d1652a87b579c21",
+    "app/game/huntHoundTrackingBridgeV4.ts": "505ccf0023798a5b2c45aab1c7eb84b652e53e7d985e42b9c7f16066dcd20de0",
+    "app/game/huntSupportArtV1.ts": "f503f7e2bc2ff84e8ea6b9ba14b384bcd97d00af3e02878dddd248fc6895a507",
+    "app/game/houndLeashRenderingV1.ts": "fbd70c0efdb0f23d6c995b84a1d6d287171b2e7879588f7a114cf7b0da7ee1b2",
+    "app/game/systems/houndTrackingV4.ts": "7779a51422f7952afce035611b71ca8b9cb8c50eadaee93f3f0d732aaeff21b9",
+    "app/game/systems/huntScoutV1.ts": "2aa12509dc1debb0570f26046cfcbd9a08618d5326d0a8e220876a1c6dd065ab",
+    "app/game/systems/huntScoutTargetV4.ts": "43777e1203b17e611db70b5718521b8a0b5edd8b98d608eec28bfed29abe90dd",
+    "scripts/qa-hunt-support-v1.client.ts": "7c13f00936399fd20a56435463b7538e6dcb335c3c1b3851a919f59bfc693a21",
+    "scripts/qa-hound-motion-v4.client.ts": "e4baa1e4ed3b39b431cd234e370e5af21f72de3b3b45989c14206193074b581c"
+  },
+  "changedDuringCheck": [],
+  "resolvedSourceFiles": 1286,
+  "diagnostics": []
+}

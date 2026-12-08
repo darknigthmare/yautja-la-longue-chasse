@@ -1,0 +1,37 @@
+{
+  "status": "COMPLETED_WITH_WARNINGS",
+  "command": [
+    "node",
+    "node_modules/eslint/bin/eslint.js",
+    "--max-warnings=0",
+    "app/game/HuntCanvas.tsx",
+    "app/game/HunterRigPreview.tsx",
+    "app/game/ModularWeaponInspector.tsx",
+    "app/game/systems/modularWeaponMeleePose.ts",
+    "app/game/systems/modularWeaponActionPreview.ts",
+    "tests/produced-arsenal-aim.test.mjs",
+    "tests/produced-arsenal-hunt-runtime.test.mjs",
+    "tests/modular-weapon-melee-pose.test.mjs",
+    "tests/modular-weapon-melee-render.test.mjs",
+    "tests/modular-weapon-action-preview.test.mjs",
+    "scripts/qa-modular-weapon-melee.mjs"
+  ],
+  "exitCode": 1,
+  "seconds": 12.593,
+  "files": [
+    "app/game/HuntCanvas.tsx",
+    "app/game/HunterRigPreview.tsx",
+    "app/game/ModularWeaponInspector.tsx",
+    "app/game/systems/modularWeaponMeleePose.ts",
+    "app/game/systems/modularWeaponActionPreview.ts",
+    "tests/produced-arsenal-aim.test.mjs",
+    "tests/produced-arsenal-hunt-runtime.test.mjs",
+    "tests/modular-weapon-melee-pose.test.mjs",
+    "tests/modular-weapon-melee-render.test.mjs",
+    "tests/modular-weapon-action-preview.test.mjs",
+    "scripts/qa-modular-weapon-melee.mjs"
+  ],
+  "errors": 0,
+  "warnings": 2,
+  "note": "The strict command completed all 11 files with zero errors and two inherited unused-variable warnings in produced-arsenal-hunt-runtime.test.mjs. Exit 1 is from --max-warnings=0; this is not described as an exit 0 success."
+}

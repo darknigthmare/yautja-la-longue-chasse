@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
+import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import test from "node:test";
 
@@ -22,34 +23,179 @@ function python(script) {
   assert.equal(result.status, 0, `${result.error ?? ""}\n${result.stdout}\n${result.stderr}`);
 }
 
-test("the repository sources regenerate the exact runtime catalogue and verify every native PNG", () => {
+test("the repository sources regenerate the exact runtime catalogue and verify every native PNG", (t) => {
   const result = spawnSync("python3", ["scripts/build-produced-arsenal-manifest.py", "--check"], {
-    cwd: root, encoding: "utf8", timeout: 60000,
+    // The complete catalogue now verifies 244 native PNGs with the stdlib decoder.
+    cwd: root, encoding: "utf8", timeout: 180000,
   });
   assert.equal(result.status, 0, `${result.error ?? ""}\n${result.stdout}\n${result.stderr}`);
   const report = JSON.parse(result.stdout);
+  const installed = JSON.parse(readFileSync(new URL("../app/game/data/producedArsenal.json", import.meta.url), "utf8"));
+  assert.equal(report.entries, installed.entries.length, "every installed identity survives reconstruction");
+  assert.equal(report.assets, installed.assets.length, "every installed native image remains registered");
+  assert.equal(report.verifiedHuntSupportRecords, 3);
   assert.equal(report.assets, report.verifiedPngFiles);
   assert.equal(report.assets, report.boundVisuals + report.auxiliaryAssets);
   assert.equal(report.checked, true);
+  t.diagnostic(JSON.stringify(report));
 });
 
-test("a standard rebuild preserves compiled variant weapons and every historical entry exactly", () => {
+test("a standard rebuild composes variants, modular weapons and hunt support without losing any historical entry", () => {
   python(`
 baseline = m.build(inventory, assets)
-result = m.include_user_variant_arsenal(baseline)
+result = m.build_runtime_catalogue(inventory, assets)
 installed = json.loads((root / 'app/game/data/producedArsenal.json').read_text())
 assert result == installed
 for field in ('entries', 'assets'):
     rebuilt = {row['id']:row for row in result[field]}
     assert all(rebuilt[row['id']] == row for row in baseline[field])
     assert [row['id'] for row in result[field]] == [row['id'] for row in installed[field]]
-assert result == m.include_user_variant_arsenal(m.build(inventory, assets))
+assert result == m.build_runtime_catalogue(inventory, assets)
 assert all(not entry['id'].startswith('user-ref') for entry in baseline['entries'])
 source_paths = sorted((root / 'production').glob('user-variants-*/compiled/*.json')) + sorted((root / 'production').glob('user-variants-*/accessory-compiled/*.json'))
 compiled = [json.loads(path.read_text()) for path in source_paths]
 assert compiled
 assert {entry['id']:entry for entry in result['entries'] if entry['id'].startswith('user-')} == {entry['id']:entry for item in compiled for entry in item['weapons']}
 assert {asset['id']:asset for asset in result['assets'] if asset['id'].startswith('user-')} == {asset['id']:asset for item in compiled for asset in item['weaponAssets']}
+`);
+});
+
+test("support source receipts rebuild exactly three identities without trusting installed runtime values", () => {
+  python(`
+bindings = json.loads((root / 'production/hunt-support-v1/arsenal-bindings.json').read_text())
+source = json.loads((root / 'app/game/data/huntSupportArtV1.json').read_text())
+ids = {'clan-wing-scout-original', 'wolf-trace-syringe', 'wolf-cleaner'}
+with tempfile.TemporaryDirectory() as temporary:
+    fixture = pathlib.Path(temporary)
+    receipt = fixture / 'app/game/data/huntSupportArtV1.json'; receipt.parent.mkdir(parents=True)
+    metadata = fixture / 'production/hunt-support-v1/arsenal-bindings.json'; metadata.parent.mkdir(parents=True)
+    metadata.write_text(json.dumps(bindings)); receipt.write_text(json.dumps(source))
+    for spec in bindings['entries']:
+        image = next(row for row in source['assets'] if row['id'] == spec['sourceAssetId'])
+        native = fixture / 'public' / image['src'].lstrip('/'); native.parent.mkdir(parents=True, exist_ok=True)
+        native.write_bytes((root / 'public' / image['src'].lstrip('/')).read_bytes())
+    empty = {'assets':[], 'entries':[]}
+    rebuilt = m.include_hunt_support_arsenal(empty, fixture)
+    assert {row['id'] for row in rebuilt['entries']} == ids
+    assert {row['id'] for row in rebuilt['assets']} == ids
+    assert all(row['boundsAlphaMinimum'] == 9 for row in rebuilt['assets'])
+    assert m.include_hunt_support_arsenal(empty, fixture) == rebuilt
+    installed = fixture / 'app/game/data/producedArsenal.json'
+    corrupt = copy.deepcopy(rebuilt)
+    corrupt['entries'][0]['label'] = 'corrupt runtime label'
+    corrupt['assets'][0]['pivot'] = {'x':0, 'y':0}
+    corrupt['entries'].reverse(); corrupt['assets'].reverse()
+    installed.write_text(json.dumps(corrupt))
+    restored = m.include_hunt_support_arsenal(empty, fixture)
+    for field in ('entries', 'assets'):
+        assert [row['id'] for row in restored[field]] == [row['id'] for row in corrupt[field]]
+        assert {row['id']:row for row in restored[field]} == {row['id']:row for row in rebuilt[field]}
+    assert installed.read_text() == json.dumps(corrupt), 'composition must not rewrite installed data'
+    baseline = m.build(inventory, assets)
+    combined = m.include_hunt_support_arsenal(baseline, fixture)
+    for field in ('assets', 'entries'):
+        assert all(row in combined[field] for row in baseline[field]), 'historical source records stay identical'
+    assert empty == {'assets':[], 'entries':[]}
+    rejects(lambda: m.include_hunt_support_arsenal(rebuilt, fixture), 'Duplicate hunt-support')
+    receipt.unlink()
+    rejects(lambda: m.include_hunt_support_arsenal(empty, fixture), 'Missing hunt-support production source')
+    bad = copy.deepcopy(source); bad['schemaVersion'] = 99; receipt.write_text(json.dumps(bad))
+    rejects(lambda: m.include_hunt_support_arsenal(empty, fixture), 'Invalid hunt-support production source')
+    bad = copy.deepcopy(source); bad['assets'].append(copy.deepcopy(bad['assets'][0])); receipt.write_text(json.dumps(bad))
+    rejects(lambda: m.include_hunt_support_arsenal(empty, fixture), 'Duplicate hunt-support source image')
+    bad = copy.deepcopy(source)
+    next(row for row in bad['assets'] if row['id'] == 'wolf-cleaner')['boundsAlphaThreshold'] = True
+    receipt.write_text(json.dumps(bad))
+    rejects(lambda: m.include_hunt_support_arsenal(empty, fixture), 'source image or bounds contract')
+    receipt.write_text(json.dumps(source))
+    bad = copy.deepcopy(bindings); bad['entries'][0]['binding']['id'] = 'plasma-caster'; metadata.write_text(json.dumps(bad))
+    rejects(lambda: m.include_hunt_support_arsenal(empty, fixture), 'identity or binding')
+    bad = copy.deepcopy(bindings); bad['entries'][0]['registration']['rotationDegrees'] = False; metadata.write_text(json.dumps(bad))
+    rejects(lambda: m.include_hunt_support_arsenal(empty, fixture), 'identity or binding')
+    bad = copy.deepcopy(bindings); bad['entries'].pop(); metadata.write_text(json.dumps(bad))
+    rejects(lambda: m.include_hunt_support_arsenal(empty, fixture), 'identity set')
+    bad = copy.deepcopy(bindings); bad['entries'].append(copy.deepcopy(bad['entries'][0])); metadata.write_text(json.dumps(bad))
+    rejects(lambda: m.include_hunt_support_arsenal(empty, fixture), 'Duplicate hunt-support binding')
+    metadata.write_text(json.dumps(bindings))
+    for key, value in [('artStatus', 'validated'), ('canonicalFidelity', 'certified-1-to-1')]:
+        bad = copy.deepcopy(source)
+        next(row for row in bad['assets'] if row['id'] == 'wolf-cleaner')[key] = value
+        receipt.write_text(json.dumps(bad))
+        rejects(lambda: m.include_hunt_support_arsenal(empty, fixture), 'source image or bounds contract')
+`);
+});
+
+test("support bounds use alpha greater than eight without changing historical alpha128 or positive-pixel counts", () => {
+  python(`
+def chunk(kind, payload):
+    return struct.pack('>I', len(payload)) + kind + payload + struct.pack('>I', zlib.crc32(kind + payload) & 0xffffffff)
+row = bytes([0]) + b''.join(bytes([20, 40, 60, alpha]) for alpha in [0, 8, 9, 127, 128, 255])
+png = bytes([137,80,78,71,13,10,26,10]) + chunk(b'IHDR', struct.pack('>IIBBBBB', 6, 1, 8, 6, 0, 0, 0)) + chunk(b'IDAT', zlib.compress(row)) + chunk(b'IEND', b'')
+historical = m.png_alpha_summary(png, include_legacy_stats=True)
+support = m.png_alpha_summary(png, include_legacy_stats=True, bounds_alpha_min=9)
+assert historical['bounds'] == {'x':4, 'y':0, 'width':2, 'height':1}
+assert support['bounds'] == {'x':2, 'y':0, 'width':4, 'height':1}
+assert historical['alpha128Pixels'] == support['alpha128Pixels'] == 2
+assert historical['visiblePixels'] == support['visiblePixels'] == 5
+assert historical['transparentPixels'] == support['transparentPixels'] == 1
+assert historical['alphaPositiveBounds'] == support['alphaPositiveBounds'] == [1,0,6,1]
+for invalid in [True, 0, 256, 9.0]:
+    rejects(lambda: m.png_alpha_summary(png, bounds_alpha_min=invalid), 'Invalid native bounds alpha minimum')
+`);
+});
+
+test("the retained support handoff is a generated receipt and rejects divergent bounds, bindings or fidelity", () => {
+  python(`
+rebuilt = m.include_hunt_support_arsenal({'assets':[], 'entries':[]})
+expected = m.hunt_support_receipt(rebuilt)
+retained = json.loads((root / 'production/hunt-support-v1/compiled-arsenal.json').read_text())
+assert retained == expected
+assert all(row['boundsAlphaMinimum'] == 9 for row in retained['assets'])
+with tempfile.TemporaryDirectory() as temporary:
+    receipt = pathlib.Path(temporary) / 'compiled-arsenal.json'
+    rejects(lambda: m.verify_hunt_support_receipt(rebuilt, receipt), 'Hunt-support receipt is stale')
+    receipt.write_text(json.dumps(expected, ensure_ascii=False, indent=2) + '\\n')
+    assert m.verify_hunt_support_receipt(rebuilt, receipt) == {'verifiedHuntSupportRecords':3}
+    for field, key, value in [('assets', 'boundsAlphaMinimum', 128), ('assets', 'canonicalFidelity', 'certified-1-to-1'),
+                              ('entries', 'binding', {'kind':'weapon', 'id':'plasma-caster'}),
+                              ('entries', 'balanceSource', 'official-canon')]:
+        bad = copy.deepcopy(expected); bad[field][0][key] = value
+        receipt.write_text(json.dumps(bad, ensure_ascii=False, indent=2) + '\\n')
+        before = receipt.read_bytes()
+        rejects(lambda: m.verify_hunt_support_receipt(rebuilt, receipt), 'Hunt-support receipt is stale')
+        assert receipt.read_bytes() == before
+    for field in ('assets', 'entries'):
+        bad = copy.deepcopy(expected); bad[field].pop()
+        receipt.write_text(json.dumps(bad, ensure_ascii=False, indent=2) + '\\n')
+        rejects(lambda: m.verify_hunt_support_receipt(rebuilt, receipt), 'Hunt-support receipt is stale')
+`);
+});
+
+test("the actual check command rejects a stale support catalogue or receipt without overwriting either", () => {
+  python(`
+import subprocess, sys
+with tempfile.TemporaryDirectory() as temporary:
+    output = pathlib.Path(temporary) / 'producedArsenal.json'
+    receipt = pathlib.Path(temporary) / 'compiled-arsenal.json'
+    installed = (root / 'app/game/data/producedArsenal.json').read_text()
+    retained = (root / 'production/hunt-support-v1/compiled-arsenal.json').read_text()
+    stale = json.loads(installed)
+    next(entry for entry in stale['entries'] if entry['id'] == 'wolf-cleaner')['label'] = 'outdated handoff'
+    output.write_text(json.dumps(stale, ensure_ascii=False, indent=2) + '\\n')
+    receipt.write_text(retained)
+    for target, expected_error in [('catalogue', 'Runtime catalogue is stale'), ('receipt', 'Hunt-support receipt is stale')]:
+        if target == 'receipt':
+            output.write_text(installed)
+            stale_receipt = json.loads(retained); stale_receipt['assets'][0]['boundsAlphaMinimum'] = 128
+            receipt.write_text(json.dumps(stale_receipt, ensure_ascii=False, indent=2) + '\\n')
+        before = (output.read_bytes(), receipt.read_bytes())
+        check = subprocess.run([sys.executable, 'scripts/build-produced-arsenal-manifest.py', '--check', '--out', str(output),
+                                '--support-receipt', str(receipt)], cwd=root, capture_output=True, text=True, timeout=60)
+        assert check.returncode == 1, check.stdout + check.stderr
+        assert expected_error in check.stderr, check.stderr
+        assert (output.read_bytes(), receipt.read_bytes()) == before
+        assert (root / 'app/game/data/producedArsenal.json').read_text() == installed
+        assert (root / 'production/hunt-support-v1/compiled-arsenal.json').read_text() == retained
 `);
 });
 

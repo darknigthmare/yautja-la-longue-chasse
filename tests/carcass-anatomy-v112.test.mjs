@@ -3,9 +3,9 @@ import test from "node:test";
 import {build} from "esbuild";
 const compiled=await build({stdin:{contents:`export * from "./app/game/systems/anatomyHarvestV112"; export * from "./app/game/systems/carcassSupportsV112"; export * from "./app/game/systems/ritesOfHuntV77"; export * from "./app/game/systems/huntRitesRuntimeV77"; export * from "./app/game/systems/fieldStashV112";`,resolveDir:process.cwd(),loader:"ts"},bundle:true,write:false,platform:"node",format:"esm",logLevel:"silent"});
 const a=await import("data:text/javascript;base64,"+Buffer.from(compiled.outputFiles[0].text).toString("base64"));
-function scene(species="hell-hound-stalker"){
+function scene(species="hell-hound-stalker",kind="beast"){
   const label=id=>id,player={x:100,y:540,width:40,height:60,health:100,grounded:true,climbing:false};
-  const actors=[{id:"body",archetype:species,kind:"beast",x:110,y:540,width:40,height:60,health:0,maxHealth:100,alive:false,active:true,boss:false,riteDefeatedAt:1,riteIntegrityLossV112:0}];
+  const actors=[{id:"body",archetype:species,kind,x:110,y:540,width:40,height:60,health:0,maxHealth:100,alive:false,active:true,boss:false,riteDefeatedAt:1,riteIntegrityLossV112:0}];
   const options={flayingToolOwned:true,acceptSpecimen:()=>true,supports:[{id:"real-hook",x:145,y:450,suitable:true,maximumMass:170}]};
   let state=a.createRitesOfHuntV77("jungle-vey:7","jungle-vey");
   const context=()=>a.riteRuntimeContextV77(state,player,actors,label,false,options);
@@ -21,12 +21,63 @@ function act(f,action,options={}){
   assert.equal(f.state.operation,null);
 }
 test("anatomical tables are species-specific and never invent universal human or synthetic meat",()=>{
-  assert.equal(a.anatomyPartsV112("colonial-marine").length,0);
+  assert.deepEqual(a.anatomyPartsV112("colonial-marine").map(p=>p.action),["harvest-skull"]);
+  assert.equal(a.anatomyPartsV112("unknown-human").length,0);
   assert.equal(a.anatomyPartsV112("weyland-synth").length,0);
   assert.equal(a.anatomyPartsV112("unknown-species").length,0);
   assert.deepEqual(a.anatomyPartsV112("xeno-drone").map(x=>x.action),["harvest-bone"]);
   assert.ok(a.anatomyPartsV112("hell-hound-stalker").some(p=>p.action==="harvest-hide"));
   assert.ok(Object.keys(a.ANATOMY_CATALOGUE_V112).length>=35);
+});
+test("the explicit human skull stock admits only the allowlisted worthy combatant and rejects protected or mismatched proof",()=>{
+  for(const species of a.HUMAN_SKULL_PREY_IDS_V270){
+    const f=scene(species,"human"),parts=a.huntRiteMenuSnapshotV77(f.state,f.context().actor,"body",true,f.options).parts;
+    assert.deepEqual(parts.map(p=>p.action),["harvest-skull"]);
+    assert.equal(parts[0].label,"Crâne et colonne");assert.equal(parts[0].seconds,4.2);
+    assert.equal(a.startHuntRiteV77(f.state,"body","harvest-skull",f.context()).accepted,true);
+  }
+  for(const [species,kind] of [["weyland-synth","human"],["unknown-human","human"],["xeno-drone","beast"],["colonial-marine","beast"]]){
+    const f=scene(species,kind);
+    assert.equal(a.startHuntRiteV77(f.state,"body","harvest-skull",f.context()).accepted,false,species+"/"+kind);
+    assert.equal(a.huntRiteMenuSnapshotV77(f.state,f.context().actor,"body",true,f.options).parts.some(p=>p.action==="harvest-skull"),false);
+  }
+  for(const flags of [{protectedPrey:true},{worthy:false},{kind:"yautja"}]){
+    const f=scene("colonial-marine","human"),context=f.context();
+    const changed={...context,prey:context.prey.map(p=>({...p,...flags}))};
+    assert.equal(a.startHuntRiteV77(f.state,"body","harvest-skull",changed,{confirmDishonor:true}).accepted,false,
+      "a dishonor confirmation cannot bypass the skull eligibility contract");
+    Object.assign(f.state.corpses[0],flags);
+    assert.equal(a.huntRiteMenuSnapshotV77(f.state,context.actor,"body",true,f.options).parts.length,0);
+  }
+});
+test("human skull extraction uses the same finite quality, pack and interruption contract and validates saved receipts",()=>{
+  const f=scene("colonial-marine","human");f.actors[0].riteIntegrityLossV112=24;f.state.corpses[0].integrity=76;
+  f.options.flayingToolOwned=false;
+  assert.equal(a.startHuntRiteV77(f.state,"body","harvest-skull",f.context()).accepted,false);
+  f.options.flayingToolOwned=true;act(f,"analyze");
+  const preview=a.huntRiteMenuSnapshotV77(f.state,f.context().actor,"body",true,f.options).parts[0];
+  assert.equal(preview.quality,87);
+  f.state=a.startHuntRiteV77(f.state,"body","harvest-skull",f.context()).state;
+  f.options.acceptSpecimen=()=>false;
+  for(let i=0;i<100&&f.state.operation;i++)f.state=a.stepHuntRiteV77(f.state,.05,f.context()).state;
+  assert.equal(f.state.specimensV112.length,0);assert.equal(f.state.completedEventIds.includes("harvest-skull:body"),false);
+  f.options.acceptSpecimen=()=>true;
+  f.state=a.startHuntRiteV77(f.state,"body","harvest-skull",f.context()).state;
+  const protectedContext=f.context();protectedContext.prey[0].protectedPrey=true;
+  f.state=a.stepHuntRiteV77(f.state,.05,protectedContext).state;
+  assert.equal(f.state.operation,null);assert.equal(f.state.specimensV112.length,0);
+  act(f,"harvest-skull");
+  const item=f.state.specimensV112[0];
+  assert.equal(item.id,"jungle-vey:7:body:skull");assert.equal(item.label,"Crâne et colonne");
+  assert.equal(item.quality,preview.quality);assert.equal(item.massKg,2.4);assert.equal(item.volumeUnits,3);
+  assert.equal(a.startHuntRiteV77(f.state,"body","harvest-skull",f.context()).accepted,false);
+  assert.ok(a.restoreRitesRuntimeV77(f.state,f.state.runId,f.state.missionId,f.actors,f.state.elapsed,f.label,f.options));
+  for(const change of [s=>{s.corpses[0].protectedPrey=true},s=>{s.corpses[0].worthy=false},
+    s=>{s.corpses[0].kind="beast"},s=>{s.specimensV112[0].partId="bone"},
+    s=>{s.completedEventIds.push("harvest-skull:body")},s=>{s.specimensV112[0].quality=100}]){
+    const invalid=structuredClone(f.state);change(invalid);
+    assert.equal(a.normalizeRitesOfHuntV77(invalid,f.state.runId,f.state.missionId),null);
+  }
 });
 test("all real hits contribute deterministic damage and excessive finishing damage costs integrity",()=>{
   const precision=a.applyAnatomyDamageV112(0,40,100,100,"melee");

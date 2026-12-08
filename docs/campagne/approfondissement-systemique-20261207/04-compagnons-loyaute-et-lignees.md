@@ -2,6 +2,8 @@
 
 **Avenant de la bible de campagne — 7 décembre 2026. Statut : CONCEPTION DÉTAILLÉE / non livré en jeu par cet avenant.**
 
+**Approfondissement R6 — 8 décembre 2026 :** [Compagnons, loyauté, captivité et relève](SYS04-COMPAGNONS-LOYAUTE-CAPTIVITE-RELEVE-R6-20261208.md). Quatre parcours originaux et douze travaux développent accord et présence réelle, contrats de loyauté existants, soins, absence et captivité, retour et représentant distinct. Les [recettes SYS-04](SYS04-SCENARIOS-R6-20261208.json) et les [raccords communs](LOT-PARALLELE-SYS01-SYS04-SYS08-SYS19-R6-20261208.md) restent à exécuter. Cette extension documentaire conserve les livraisons natives et branches voisines à leurs révisions épinglées ; elle ne les déclare pas nouvellement implémentées.
+
 > **Périmètre et priorité.** Un compagnon n'est pas un bonus statique ; c'est un individu persistant avec son emploi du temps, ses obligations, ses relations et une existence dans la chronologie.
 
 **Sources et points de raccord à vérifier lors de l'implémentation :** [COMPAGNONS_ET_ALLIES_PREMIUM.md](../../../docs/campagne/COMPAGNONS_ET_ALLIES_PREMIUM.md) · [CATALOGUE_COMPAGNONS.md](../../../docs/campagne/CATALOGUE_COMPAGNONS.md) · [WARP_UNIVERSE.md](../../../docs/campagne/WARP_UNIVERSE.md) · [clanShipOperations.ts](../../../app/game/systems/clanShipOperations.ts). Ce sont des points d'entrée, pas des preuves d'achèvement de toutes les exigences ci-dessous.

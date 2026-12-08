@@ -39,11 +39,14 @@ const id = (v: unknown): v is string => typeof v==='string' && /^[a-z0-9][a-z0-9
 /** Fail closed: malformed/cyclic graphs never reach either renderer. */
 export function compileModularWeaponKits(raw: unknown): readonly ModularWeaponKit[] {
   if(!isObject(raw)||raw.schemaVersion!==1||!Array.isArray(raw.kits))return [];
-  const counts=new Map<string,number>();
-  for(const k of raw.kits)if(isObject(k)&&typeof k.id==='string')counts.set(k.id,(counts.get(k.id)??0)+1);
+  const counts=new Map<string,number>(),visualCounts=new Map<string,number>();
+  for(const k of raw.kits)if(isObject(k)){
+    if(typeof k.id==='string')counts.set(k.id,(counts.get(k.id)??0)+1);
+    if(typeof k.visualId==='string')visualCounts.set(k.visualId,(visualCounts.get(k.visualId)??0)+1);
+  }
   const result:ModularWeaponKit[]=[];
   for(const k of raw.kits){
-    if(!isObject(k)||!id(k.id)||k.modelId!==k.id||k.visualId!==k.id||counts.get(k.id)!==1
+    if(!isObject(k)||!id(k.id)||!id(k.modelId)||k.visualId!==k.id||counts.get(k.id)!==1||visualCounts.get(k.visualId)!==1
       ||!Number.isInteger(k.width)||!Number.isInteger(k.height)||!finite(k.width)||!finite(k.height)||k.width<=0||k.height<=0||k.sourceScale!==1
       ||k.sourcePixelUnit!=='native-pixel'||k.artStatus!=='generated-unvalidated'||k.canonicalFidelity!=='not-certified-1-to-1'
       ||typeof k.includesMount!=='boolean'||typeof k.includesHousing!=='boolean'

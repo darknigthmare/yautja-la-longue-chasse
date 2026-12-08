@@ -157,7 +157,7 @@ export async function createIslesRoomServerV1({allowedOrigins = [], clock, preyS
           for (const replay of room.presentationReplay(now())) send(socket, replay);
           continue;
         }
-        if (message.t === 'appearance' || message.t === 'presentation') {
+        if (message.t === 'appearance' || message.t === 'presentation' || message.t === 'vocal') {
           const update = room[message.t](client.id, message.packet, now());
           if (update) broadcast(update);
         }

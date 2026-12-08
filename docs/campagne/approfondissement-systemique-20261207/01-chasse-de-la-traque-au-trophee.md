@@ -2,6 +2,8 @@
 
 **Avenant de la bible de campagne — 7 décembre 2026. Statut : CONCEPTION DÉTAILLÉE / non livré en jeu par cet avenant.**
 
+**Approfondissement R6 — 8 décembre 2026 :** [Chasse, pistes, prélèvement et retour](SYS01-CHASSE-PISTES-PRELEVEMENT-RETOUR-R6-20261208.md). Quatre parcours originaux et douze travaux développent proie et observation distinctes, accès réel à la dépouille, dépôt unique, capture située et réception de la cargaison. Les [recettes SYS-01](SYS01-SCENARIOS-R6-20261208.json) et les [raccords communs](LOT-PARALLELE-SYS01-SYS04-SYS08-SYS19-R6-20261208.md) restent à exécuter. Cette extension documentaire conserve les livraisons natives et branches voisines à leurs révisions épinglées ; elle ne les déclare pas nouvellement implémentées.
+
 **Quatrième raccord de code (R5A, PR à qualifier) :** [réutilisation du terrain régional après une chasse inachevée](SYS01-REPRISE-REGION-INSTANCIEE-R5A.md). Ne prétend pas conserver les blessures des Alphas instanciés ni les déplacer entre régions.
 
 **Troisième raccord de code (R4, PR à qualifier) :** [poursuite de Vey à travers le passage réel du camp à la clairière](SYS01-POURSUITE-INTERSECTEURS-R4.md), dernière position connue et repère biomask. Les régions instanciées et voyages spatiaux restent non implémentés.

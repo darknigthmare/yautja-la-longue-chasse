@@ -1051,6 +1051,7 @@ function validCommand(action: unknown): action is CompanionResidenceAction {
     typeof action.worn==='boolean' && typeof action.expectedWorn==='boolean';
   if (action.type === 'repair-bracer') return exact(action,[...base,'id','expectedConditionV25']) &&
     isOriginalYautjaWardrobeEligibleV21(action.id) &&
+    typeof action.expectedConditionV25 === 'number' &&
     Number.isSafeInteger(action.expectedConditionV25) &&
     action.expectedConditionV25>=0 && action.expectedConditionV25<100;
   if (action.type === 'set-wardrobe') return exact(action, [...base, 'id', 'style', 'expectedStyle']) &&

@@ -1,0 +1,284 @@
+import type { RiteCorpseV77 } from './ritesOfHuntV77';
+import { huntBloodProfileV270, type HuntBloodProfileV270 } from './huntBloodV270.ts';
+
+/** Presentation only. The existing rite owns its real support, collision,
+ * duration, honour and stock. No animation callback can complete a rite. */
+export interface RitualPointV270 { x: number; y: number }
+const clamp = (n: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, n));
+const smooth = (n: number) => { const t = clamp(n, 0, 1); return t * t * (3 - 2 * t); };
+const pointValid = (p: RitualPointV270) => Number.isFinite(p.x) && Number.isFinite(p.y);
+export interface SuspendedCorpseV270 {
+  anchor: RitualPointV270;
+  ankles: RitualPointV270;
+  head: RitualPointV270;
+  neck: RitualPointV270;
+  /** Rotation of the inverted body from the cable's actual ankle point. */
+  rotation: number;
+  cableLength: number;
+  cableSlack: number;
+  bodyHeight: number;
+  bodyWidth: number;
+  limbSway: number;
+  hoisting: boolean;
+  opacity: number;
+}
+export interface SuspendedCorpseInputV270 {
+  corpse: Pick<RiteCorpseV77, 'x' | 'y' | 'erased' | 'supportId' | 'hangingAt' | 'defeatedAt' | 'suspendedAtV270'>;
+  width: number; height: number; elapsed: number; reducedMotion?: boolean;
+  /** Only the confirmed, current hang operation may supply this preview. */
+  hoist?: { support: RitualPointV270; progress: number; dropHeight?: number };
+}
+/** An exact anchor and constant pendulum length, sampled solely from simulation
+ * time. Restoring a legacy corpse never starts a fresh violent swing. */
+export function describeSuspendedCorpseV270(input: SuspendedCorpseInputV270): SuspendedCorpseV270 | null {
+  const { corpse } = input;
+  if (corpse.erased || !pointValid(corpse) || ![input.width, input.height, input.elapsed].every(Number.isFinite) ||
+    input.width <= 0 || input.height <= 0 || input.elapsed < 0) return null;
+  const support = corpse.supportId && corpse.hangingAt ? corpse.hangingAt : input.hoist?.support;
+  if (!support || !pointValid(support)) return null;
+  const hoisting = !corpse.supportId && !!input.hoist;
+  const progress = hoisting ? smooth(Number.isFinite(input.hoist!.progress) ? input.hoist!.progress : 0) : 1;
+  const dropHeight = hoisting ? clamp(input.hoist?.dropHeight ?? 82, 50, 180) : clamp(corpse.y - support.y, 50, 180);
+  const bodyHeight = clamp(Math.min(input.height * .8, dropHeight - 18), 30, 78);
+  const bodyWidth = clamp(input.width * .42, 13, bodyHeight * .58);
+  const finalLength = Math.max(12, dropHeight - bodyHeight);
+  const age = corpse.suspendedAtV270 === undefined ? 60 : Math.max(0, input.elapsed - corpse.suspendedAtV270);
+  const swing = input.reducedMotion || hoisting ? 0 :
+    Math.sin(age * 2.45) * .105 * Math.exp(-age * .42) + Math.sin(age * .71) * .012 * smooth(age / 4);
+  const end = { x: support.x + Math.sin(swing) * finalLength, y: support.y + Math.cos(swing) * finalLength };
+  const start = { x: corpse.x, y: corpse.y - bodyHeight };
+  const ankles = { x: start.x + (end.x - start.x) * progress, y: start.y + (end.y - start.y) * progress };
+  const rotation = -swing + (input.reducedMotion ? 0 : hoisting ? Math.sin(progress * Math.PI) * .16 : 0);
+  const headY = bodyHeight * .88;
+  return { anchor: { ...support }, ankles,
+    head: { x: ankles.x - Math.sin(rotation) * headY, y: ankles.y + Math.cos(rotation) * headY },
+    neck: { x: ankles.x - Math.sin(rotation) * bodyHeight * .75, y: ankles.y + Math.cos(rotation) * bodyHeight * .75 },
+    rotation, cableLength: Math.hypot(ankles.x - support.x, ankles.y - support.y),
+    cableSlack: hoisting ? (1 - progress) * 9 : 0,
+    bodyHeight, bodyWidth, limbSway: input.reducedMotion ? 0 : Math.sin(age * 2.45 - .4) * .045 * Math.exp(-age * .3),
+    hoisting, opacity: hoisting ? smooth(progress / .18) : 1,
+  };
+}
+
+/** Draws restrained inverted anatomy at gameplay scale. This is a procedural
+ * fallback, not an approved character sprite or a claim of film-exact anatomy.
+ * Species-specific artwork may be supplied by the caller through drawBody. */
+export function drawSuspendedCorpseV270(context: CanvasRenderingContext2D, pose: SuspendedCorpseV270,
+  options: { kind: 'human' | 'beast' | 'yautja'; flayed: boolean; reducedGore?: boolean;
+    skullRemoved?: boolean;
+    profile?: HuntBloodProfileV270;
+    /** Reviewed alpha sprite, human only; never substituted for alien fauna. */
+    humanImage?: CanvasImageSource | null;
+    drawBody?: (context: CanvasRenderingContext2D, bounds: { x: number; y: number; width: number; height: number }) => void }): void {
+  const { anchor, ankles } = pose;
+  context.save();
+  context.lineCap = 'round'; context.lineJoin = 'round';
+  context.strokeStyle = '#141a1a'; context.lineWidth = 3.3;
+  context.beginPath(); context.moveTo(anchor.x, anchor.y);
+  context.quadraticCurveTo((anchor.x + ankles.x) / 2 + pose.cableSlack, (anchor.y + ankles.y) / 2, ankles.x, ankles.y); context.stroke();
+  context.strokeStyle = '#a4aaa0'; context.lineWidth = 1.15;
+  context.stroke();
+  // Small metallic crimp at the fixed point; the support itself is not moved.
+  context.fillStyle = '#485551'; context.fillRect(anchor.x - 3.5, anchor.y - 2, 7, 5);
+  context.translate(ankles.x, ankles.y); context.rotate(pose.rotation);
+  context.globalAlpha *= pose.opacity;
+  const h = pose.bodyHeight, w = pose.bodyWidth;
+  const profile = options.profile ?? huntBloodProfileV270({ kind: options.kind });
+  const nativeHuman = options.kind === 'human' && profile.id === 'human' && options.flayed && !options.reducedGore && options.humanImage;
+  if (nativeHuman) {
+    // The attachment is the metal eyelet (510,30), not the top-left of its
+    // transparent 1024×1536 canvas. Preserve the measured aspect ratio.
+    drawFlayedHumanBodyV270(context, nativeHuman, h, options.skullRemoved);
+  }
+  else if (options.drawBody) options.drawBody(context, { x: -w / 2, y: 1, width: w, height: h });
+  else {
+    const explicit = options.flayed && !options.reducedGore && profile.id !== 'synthetic' && profile.id !== 'mechanical';
+    const flesh = explicit ? options.kind === 'yautja' ? '#4d6337' : '#762631' : '#26332f';
+    const light = explicit ? options.kind === 'yautja' ? '#7c9657' : '#b25a58' : '#48574d';
+    const dark = explicit ? '#35171b' : '#15231d';
+    const segment = (x1: number, y1: number, x2: number, y2: number, thickness: number, color = flesh) => {
+      context.lineWidth = thickness; context.strokeStyle = color; context.beginPath(); context.moveTo(x1, y1); context.lineTo(x2, y2); context.stroke();
+      context.lineWidth = Math.max(.6, thickness * .17); context.strokeStyle = light;
+      context.beginPath(); context.moveTo(x1 - thickness * .2, y1 + 1); context.lineTo(x2 - thickness * .2, y2 - 1); context.stroke();
+    };
+    if (options.kind === 'beast') {
+      // Unknown fauna never gets a humanoid muscle layout: a compact neutral
+      // carcass silhouette remains until its own authored body is supplied.
+      context.fillStyle = '#27312b'; context.strokeStyle = '#72816b'; context.lineWidth = 1;
+      context.beginPath(); context.ellipse(0, h * .53, w * .5, h * .38, 0, 0, Math.PI * 2); context.fill(); context.stroke();
+    } else {
+      const kneeY = h * .24, hipY = h * .43, shoulderY = h * .68;
+      for (const side of [-1, 1]) {
+        segment(side * w * .10, 4, side * w * .23, kneeY, w * .20);
+        segment(side * w * .23, kneeY, side * w * .18, hipY, w * .29);
+      }
+      context.fillStyle = flesh; context.strokeStyle = dark; context.lineWidth = 1;
+      context.beginPath(); context.moveTo(-w * .25, hipY - 2); context.quadraticCurveTo(-w * .38, h * .57, -w * .40, shoulderY);
+      context.quadraticCurveTo(0, h * .78, w * .40, shoulderY); context.quadraticCurveTo(w * .38, h * .57, w * .25, hipY - 2);
+      context.closePath(); context.fill(); context.stroke();
+      for (const side of [-1, 1]) {
+        const elbowX = side * w * (.50 + pose.limbSway), elbowY = h * .81;
+        segment(side * w * .37, shoulderY, elbowX, elbowY, w * .16);
+        segment(elbowX, elbowY, side * w * .40 + pose.limbSway * h, h * .96, w * .12);
+      }
+      segment(0, h * .75, 0, h * .80, w * .20, dark);
+      if (!options.skullRemoved) {
+        context.fillStyle = flesh; context.beginPath(); context.ellipse(0, h * .88, w * .24, h * .10, -.03, 0, Math.PI * 2); context.fill();
+        context.fillStyle = dark;
+        for (const side of [-1, 1]) { context.beginPath(); context.ellipse(side * w * .08, h * .90, w * .045, h * .014, 0, 0, Math.PI * 2); context.fill(); }
+      }
+      if (options.kind === 'yautja' && !options.skullRemoved) {
+        context.strokeStyle = '#1c2620'; context.lineWidth = 1.6;
+        for (let i = -2; i <= 2; i++) { context.beginPath(); context.moveTo(i * w * .08, h * .87);
+          context.quadraticCurveTo(i * w * .16, h, i * w * .18 + pose.limbSway * h, h * 1.08); context.stroke(); }
+      }
+      if (explicit) {
+        // Fine muscle striations read at normal scale without filling the whole screen.
+        context.strokeStyle = light; context.lineWidth = .65;
+        for (const side of [-1, 1]) for (let line = 0; line < 4; line++) {
+          context.beginPath(); context.moveTo(side * w * .05, h * (.52 + line * .043));
+          context.quadraticCurveTo(side * w * .19, h * (.53 + line * .045), side * w * .31, h * (.51 + line * .044)); context.stroke();
+        }
+        context.strokeStyle = '#d1b3a0'; context.lineWidth = .65;
+        context.beginPath(); context.moveTo(0, h * .46); context.lineTo(0, h * .72); context.stroke();
+        context.fillStyle = profile.color; context.shadowColor = profile.color; context.shadowBlur = profile.glow * .5;
+        for (const [x, y] of [[-.16, .56], [.20, .70], [-.10, .84]]) {
+          context.beginPath(); context.ellipse(x * w, y * h, 1.3, 2.7, .18, 0, Math.PI * 2); context.fill();
+        }
+        context.shadowBlur = 0;
+      }
+    }
+  }
+  // Lashing always encircles the same ankles, including the hoist transition.
+  if (!nativeHuman) {
+    context.strokeStyle = '#a3a99b'; context.lineWidth = 1.8;
+    for (const y of [2, 5]) { context.beginPath(); context.moveTo(-w * .18, y); context.lineTo(w * .18, y + 1); context.stroke(); }
+  }
+  context.restore();
+}
+
+/** Same registered human body on the ground or cable. A completed anatomical
+ * receipt removes only its head region; the two hanging arms stay intact. */
+export function drawFlayedHumanBodyV270(context: CanvasRenderingContext2D, image: CanvasImageSource,
+  height: number, skullRemoved = false): void {
+  const scale = height / (1514 - 30);
+  context.save();
+  if (skullRemoved) {
+    context.beginPath(); context.rect(-height, -height, height * 3, height * 3);
+    context.rect((410 - 510) * scale, (1144 - 30) * scale, 190 * scale, 195 * scale);
+    context.clip('evenodd');
+  }
+  context.drawImage(image, 323, 7, 364, 1507, (323 - 510) * scale, (7 - 30) * scale,
+    364 * scale, 1507 * scale);
+  context.restore();
+}
+
+export interface TrophySpineJointV270 extends RitualPointV270 { angle: number; length: number }
+export interface TrophySpineV270 { root: RitualPointV270; joints: TrophySpineJointV270[]; tip: RitualPointV270 }
+/** Continuous chain with fixed lengths. Every distal slice begins exactly at
+ * its parent's endpoint; the skull is a separately held rigid attachment. */
+export function solveTrophySpineV270(input: { anchor: RitualPointV270; length: number; elapsed: number;
+  progress?: number; facing?: -1 | 1; reducedMotion?: boolean; segments?: number; rotation?: number }): TrophySpineV270 | null {
+  if (!pointValid(input.anchor) || ![input.length, input.elapsed].every(Number.isFinite) || input.length <= 0 || input.elapsed < 0) return null;
+  const count = clamp(Math.floor(input.segments ?? 8), 3, 12);
+  const length = clamp(input.length, 6, 180) / count;
+  const progress = clamp(input.progress ?? 1, 0, 1);
+  const facing = input.facing === -1 ? -1 : 1;
+  const bend = input.reducedMotion ? 0 : (1 - smooth((progress - .55) / .45)) * .18 + .035;
+  let x = input.anchor.x, y = input.anchor.y;
+  const joints: TrophySpineJointV270[] = [];
+  for (let index = 0; index < count; index++) {
+    const followThrough = input.reducedMotion ? 0 : Math.sin(input.elapsed * 6.2 - index * .38) * bend * (index + 1) / count;
+    const angle = clamp((Number.isFinite(input.rotation) ? input.rotation! : 0) * (1 - index / count) + followThrough * facing, -.72, .72);
+    joints.push({ x, y, angle, length });
+    x -= Math.sin(angle) * length; y += Math.cos(angle) * length;
+  }
+  return { root: { ...input.anchor }, joints, tip: { x, y } };
+}
+export interface TrophyRigImagesV270 { skull: CanvasImageSource | null; spine: CanvasImageSource | null }
+export const HUMAN_SKULL_ART_V270 = Object.freeze({
+  source: { left: 250, top: 96, width: 746, height: 1060 },
+  neckSource: { x: 642, y: 1114 },
+});
+/** Uses the two genuine existing registered sprite layers; source rectangles
+ * are their inspected alpha bounds (256×384 sheets), not invented new assets. */
+export function drawArticulatedTrophyV270(context: CanvasRenderingContext2D, images: TrophyRigImagesV270,
+  input: { anchor: RitualPointV270; size: number; elapsed: number; progress: number; facing: -1 | 1;
+    rotation?: number; reducedMotion?: boolean; reducedGore?: boolean; partId?: string;
+    /** Exact named head alpha bounds, when a real human skull is available. */
+    skullSource?: { left: number; top: number; width: number; height: number };
+    neckSource?: RitualPointV270 }): boolean {
+  if (!images.skull || input.partId === 'mask' || input.partId === 'insignia' || !pointValid(input.anchor) ||
+    !Number.isFinite(input.size) || input.size <= 0) return false;
+  const source = input.skullSource ?? { left: 47, top: 237, width: 76, height: 60 };
+  if (![source.left, source.top, source.width, source.height].every(Number.isFinite) ||
+    source.left < 0 || source.top < 0 || source.width <= 0 || source.height <= 0) return false;
+  const size = clamp(input.size, 12, 180), headHeight = size * .34, headWidth = headHeight * source.width / source.height;
+  const neck = input.neckSource ?? (input.skullSource
+    ? { x: source.left + source.width * .5, y: source.top + source.height * .94 }
+    : { x: 66, y: 272 });
+  if (!pointValid(neck)) return false;
+  const angle = Number.isFinite(input.rotation) ? input.rotation! : 0;
+  context.save(); context.translate(input.anchor.x, input.anchor.y); context.rotate(angle); context.scale(input.facing, 1);
+  if (input.partId !== 'skull' && images.spine) {
+    const spine = solveTrophySpineV270({ anchor: {
+      x: -headWidth / 2 + (neck.x - source.left) / source.width * headWidth,
+      y: -headHeight * .72 + (neck.y - source.top) / source.height * headHeight },
+      length: size * .66, elapsed: input.elapsed, progress: input.progress, facing: input.facing, reducedMotion: input.reducedMotion });
+    if (spine) {
+      const sliceHeight = 115 / spine.joints.length;
+      for (const [index, joint] of spine.joints.entries()) {
+        context.save(); context.translate(joint.x, joint.y); context.rotate(joint.angle);
+        const width = 42 / 115 * size * .66;
+        context.drawImage(images.spine, 65, 210 + index * sliceHeight, 42, sliceHeight,
+          -width / 2, -.3, width, joint.length + .6); context.restore();
+      }
+    }
+  }
+  // Skull neck covers the first vertebral attachment, so no gap opens under motion.
+  context.drawImage(images.skull, source.left, source.top, source.width, source.height,
+    -headWidth / 2, -headHeight * .72, headWidth, headHeight);
+  context.restore();
+  return true;
+}
+
+/** The inspected Cryostalker source really contains a skull and a long spine.
+ * Hydra is three joined skulls, and Leviathan is a single bony fan: their
+ * catalogue labels alone do not authorize inventing a human vertebral chain. */
+export const CAMPAIGN_TROPHY_RIGS_V270 = Object.freeze({
+  'trophy-cryostalker': {
+    bounds: [66, 141, 1632, 849] as const,
+    splitX: 570,
+    joints: [[570, 430], [710, 405], [850, 430], [990, 480], [1130, 555],
+      [1270, 605], [1410, 635], [1540, 645], [1633, 650]] as readonly (readonly [number, number])[],
+  },
+});
+/** The head and all eight spine slices retain the exact named trophy texture.
+ * At reduced motion the source is reconstructed with its original silhouette.
+ * Attachment points are measured artistic registrations, not gameplay bones. */
+export function drawRiggedCampaignTrophyV270(context: CanvasRenderingContext2D, image: CanvasImageSource,
+  definitionId: string, input: { anchor: RitualPointV270; size: number; elapsed: number; progress: number;
+    facing: -1 | 1; rotation?: number; reducedMotion?: boolean }): boolean {
+  if (definitionId !== 'trophy-cryostalker' || !pointValid(input.anchor) ||
+    ![input.size, input.elapsed, input.progress].every(Number.isFinite) || input.size <= 0) return false;
+  const rig = CAMPAIGN_TROPHY_RIGS_V270[definitionId];
+  const [left, top, right, bottom] = rig.bounds;
+  const fullWidth = right - left + 1, fullHeight = bottom - top + 1;
+  const scale = input.size / Math.max(fullWidth, fullHeight);
+  const progress = clamp(input.progress, 0, 1);
+  context.save(); context.translate(input.anchor.x, input.anchor.y);
+  context.rotate(Number.isFinite(input.rotation) ? input.rotation! : 0); context.scale(input.facing * scale, scale);
+  context.translate(-left - fullWidth * .5, -top - fullHeight * .58);
+  context.drawImage(image, left, top, rig.splitX - left, fullHeight, left, top, rig.splitX - left, fullHeight);
+  context.translate(rig.joints[0][0], rig.joints[0][1]);
+  for (let index = 0; index < rig.joints.length - 1; index++) {
+    const [x, y] = rig.joints[index], [nextX, nextY] = rig.joints[index + 1];
+    const rotation = input.reducedMotion ? 0 :
+      Math.sin(input.elapsed * 5.2 - index * .43) * (.022 + (1 - smooth(progress)) * .026);
+    context.rotate(rotation);
+    context.drawImage(image, x, top, nextX - x, fullHeight, 0, top - y, nextX - x + .65, fullHeight);
+    context.translate(nextX - x, nextY - y);
+  }
+  context.restore();
+  return true;
+}

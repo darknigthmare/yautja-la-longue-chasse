@@ -20,6 +20,10 @@ const { outputFiles } = await build({
     'export * from "./app/game/hunterNativeColorCanvas.ts";',
     'export * from "./app/game/hunterRig.ts";',
     'export * from "./app/game/hunterNativeAccessories.ts";',
+    'export * from "./app/game/hunterVisionV269.ts";',
+    'export * from "./app/game/visionCanvas.ts";',
+    'export * from "./app/game/modularWeapons.ts";',
+    'export * from "./app/game/systems/modularWeaponMeleePose.ts";',
     'export { HUNTER_WEAPONS_V3 } from "./app/game/hunterVisuals.ts";',
     'export { hunterWeaponIsCarried, hunterWeaponUsesHandAim } from "./app/game/systems/huntSystems.ts";',
   ].join("\n"), resolveDir: root, loader: "ts" },
@@ -32,7 +36,7 @@ const api = loaded.exports;
 const source = readFileSync(root + "app/game/HuntCanvas.tsx", "utf8");
 const ast = ts.createSourceFile("HuntCanvas.tsx", source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
 const names = ["HUNTER_HAND_WEAPON_PIVOT", "HUNTER_BIND_FRAME", "HUNTER_LOADOUT_ASSET_ROOT", "hunterRegisteredAssetPath", "selectedHandWeapon",
-  "applyAffine", "drawRegisteredLayer", "drawProducedArsenalLayer", "drawHunterHandWeapon"];
+  "clamp", "applyAffine", "drawRegisteredLayer", "drawRegisteredHunterLayer", "drawProducedArsenalLayer", "drawProducedHunterArsenal", "drawHunterHandWeapon"];
 const declarations = names.map(name => {
   const node = ast.statements.find(statement => ts.isFunctionDeclaration(statement) && statement.name?.text === name ||
     ts.isVariableStatement(statement) && statement.declarationList.declarations.some(declaration => declaration.name.getText(ast) === name));
@@ -99,9 +103,9 @@ function fixture(model = "yautja-bow-phg", overrides = {}) {
     : { id: "legacy-bow", naturalWidth: 256, naturalHeight: 384 };
   return {
     appearance, visual, arrow, bow, loadout: { ...save.loadout, weaponIds: ["wristblades", "yautja-bow"] },
-    state: { projectiles: [], trophyExtracting: false,
+    state: { projectiles: [], trophyExtracting: false, elapsed: 0,
       player: { activeWeaponSlot: 1, weaponAmmo: [-1, 6], climbing: false, aiming: true, aimAngle: 0,
-        weaponCooldown: 0, ...overrides } },
+        weaponCooldown: 0, melee: { phase: "idle" }, ...overrides } },
     assets: { hunterProducedArsenal: visual ? { [visual.id]: bow } : {}, hunterWeapons: { "yautja-bow": bow, arrow } },
   };
 }

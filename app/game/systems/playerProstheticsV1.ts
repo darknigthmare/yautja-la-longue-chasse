@@ -1,3 +1,5 @@
+import { isPlayerAnatomicalTraumaV1, playerAnatomicalTraumaRecordV1, type PlayerAnatomicalTraumaV1 } from "./playerProstheticsCombatV1.ts";
+
 /**
  * Player reconstruction, original game rules (not a universal Yautja law).
  * Bionic establishes reconstructive prostheses in PHG. No source establishes
@@ -389,10 +391,10 @@ export function recordPlayerSevereInjuryV1(value: unknown, ownerCreatedAt: strin
     return { ok: true, state, reason: "already-applied" };
   if (state.revision >= Number.MAX_SAFE_INTEGER) return reject("revision-limit");
   const next = structuredClone(state), limb = next.limbs[event.slot];
-  const effectiveSeverity = next.mode === "severe" && event.slot !== "torso" ? event.severity : "serious";
+  const effectiveSeverity = next.mode === "severe" && event.slot !== "torso" && !limb.prosthesis ? event.severity : "serious";
   next.traumas.push({ ...event, severity: effectiveSeverity });
   if (limb.prosthesis) limb.prosthesis.damaged = true;
-  else limb.condition = effectiveSeverity === "severed" ? "missing" : "disabled";
+  else limb.condition = limb.condition === "missing" || effectiveSeverity === "severed" ? "missing" : "disabled";
   limb.stabilized = false;
   next.revision++;
   return { ok: true, state: next, reason: "recorded" };
@@ -414,6 +416,7 @@ export function playerTraumaFromFailedHuntV1(result: {
 /** The same live campaign lease and counted mission settlement authorize the medical entry. */
 export function settlePlayerProstheticsHuntV1(value: unknown, ownerCreatedAt: string, result: {
   missionId: string; outcome: string; secondWindUsed: boolean; completedAt: string;
+  playerAnatomicalTraumaV1?: PlayerAnatomicalTraumaV1;
 }, lease: { ownerSaveCreatedAt: string; missionId: string; runId: string; encounterRun: number },
 progress: { beforeAttempts: number; afterAttempts: number; protectedEncounter: boolean }) {
   const inspected = inspectPlayerProstheticsV1(value, ownerCreatedAt);
@@ -422,7 +425,13 @@ progress: { beforeAttempts: number; afterAttempts: number; protectedEncounter: b
     || !integer(lease.encounterRun) || lease.encounterRun !== progress.beforeAttempts
     || progress.afterAttempts !== progress.beforeAttempts + 1)
     return { ok: false, state: inspected.state, reason: "stale-hunt-lease" };
-  const trauma = playerTraumaFromFailedHuntV1(result, lease.runId, progress.protectedEncounter);
+  if (result.playerAnatomicalTraumaV1 !== undefined &&
+    (!result.secondWindUsed || !isPlayerAnatomicalTraumaV1(result.playerAnatomicalTraumaV1, result.missionId,
+      lease.encounterRun, inspected.state?.mode ?? "standard")))
+    return { ok: false, state: inspected.state, reason: "invalid-anatomical-evidence" };
+  const trauma = !progress.protectedEncounter && result.playerAnatomicalTraumaV1
+    ? playerAnatomicalTraumaRecordV1(result.playerAnatomicalTraumaV1, lease.runId, result.completedAt)
+    : playerTraumaFromFailedHuntV1(result, lease.runId, progress.protectedEncounter);
   return trauma ? recordPlayerSevereInjuryV1(value, ownerCreatedAt, trauma,
     { confirmedSevere: true, protectedEncounter: progress.protectedEncounter })
     : { ok: true, state: inspected.state, reason: progress.protectedEncounter ? "protected-encounter" : "no-severe-trauma" };

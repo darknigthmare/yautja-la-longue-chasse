@@ -1,0 +1,298 @@
+{
+  "schemaVersion": 1,
+  "systemId": "INT-02",
+  "status": "design-only-not-executed",
+  "sourceDocument": "INT02-POSTE-CONVOI-ABORDAGE-R7-20261208.md",
+  "scenarios": [
+    {
+      "id": "INT02-QA-R7-001",
+      "title": "Admission : le convoi hostile emprunte son vrai hôte piloté",
+      "preconditions": [
+        "Une révision d’intégration est nommée ; les raccords du poste, de la rencontre pilotée et de sa reprise sont disponibles ou signalés absents.",
+        "Préparer un poste occupé recevable, une victoire Conquest déjà réglée, un front V85, un convoi terrestre V105 et un exercice V115 séparés.",
+        "Préparer une vraie bataille avec issues boarding-attack, boarding-defence, victoire par destruction et retrait ; conserver campagne, cible, classe, graine et mode.",
+        "Préparer un contact hostile de route, un passant et un état V14/V15 provenant d’un autre propriétaire ; les contrats de branche ne sont pas déclarés intégrés à HEAD."
+      ],
+      "steps": [
+        "Proposer INT02 sans raccord durable du pilotage ou sans transport matériel, puis demander le départ.",
+        "Présenter la seule victoire Conquest, puis un rapport V115 comme autorité du nouveau poste ; tenter de créditer S/M/I ou RAV en cargaison.",
+        "Produire un vrai boarding-attack et vérifier le passage à l’instance à pied avec la même cible, classe, graine et configuration.",
+        "Substituer campagne, classe et graine entre bataille et entrée ; proposer une classe inconnue résolue par fallback comme identité de prise.",
+        "Présenter boarding-defence, victoire par destruction ou retrait comme permission d’entrer offensivement dans S04.",
+        "Renommer un hostile de route en offensive et tenter d’utiliser son archive V14 ou les gardes V15 ; tenter aussi de clore INT02 par le résultat abstrait de substitution.",
+        "Rejouer les anciennes voies natives sans offre INT02 pour vérifier leurs contrats."
+      ],
+      "expected": [
+        "Offre nouvelle refusée avant dépense quand propriétaire, transport ou reprise manquent ; motif concret visible.",
+        "Aucune victoire historique rouverte, aucun exercice promu en campagne et aucune conversion gratuite de ressources ou de personnes.",
+        "Seul le boarding-attack recevable ouvre la scène offensive prévue ; les autres issues gardent leur règlement propre.",
+        "Identité étrangère ou fallback impropre refuse le nouvel engagement matériel sans effacer l’état récupérable.",
+        "Hostile de route reste defence ; V14 conserve sa qualification offensive et V15 ses gardes propres de rencontre de route.",
+        "Aucun résultat abstrait annoncé comme abordage joué, aucun journal concurrent de règlement.",
+        "Les chemins natifs non concernés restent recevables selon leurs propres règles."
+      ],
+      "invariants": [
+        "Domaine stratégique distinct de la scène tactique",
+        "Vrai hôte et identité d’engagement",
+        "Aucun prêt implicite de V15",
+        "Anciennes données et contrats conservés"
+      ],
+      "priority": "P0",
+      "executionStatus": "not-executed"
+    },
+    {
+      "id": "INT02-QA-R7-002",
+      "title": "Changer d’approche ne renouvelle ni adversaires ni objectifs",
+      "preconditions": [
+        "Une instance classe/graine possède la liste finie des vagues, de leurs déclencheurs, du chef et des cellules proposées.",
+        "Chaque acteur de réserve possède un ID, une origine et un trajet ; aucun ID affecté deux fois à une vague et une cellule.",
+        "Les trois approches et leurs routes sont construites dans le même monde, avec les objectifs obligatoires du vrai hôte.",
+        "Un gardien peut être contourné vivant, un autre neutralisé ; un sas de réserve peut être physiquement bloqué."
+      ],
+      "steps": [
+        "Entrer par S04–S05–S06, contourner un garde et neutraliser un autre.",
+        "Déclencher une observation puis changer pour l’assaut par le pont large ; revenir ensuite à l’approche discrète.",
+        "Réserver une unité de renfort derrière le sas bloqué et attendre un événement de simulation admissible, sans modifier l’heure civile.",
+        "Recharger après un état confirmé et vérifier acteurs, blessures, consommations et progression des vagues.",
+        "Prélever la cartouche puis tenter d’afficher un succès de l’hôte sans régler son chef ou les objectifs restants.",
+        "Régler les objectifs recevables, choisir le sabotage puis le désarmement si l’hôte l’autorise ; inspecter de nouveau le budget de forces."
+      ],
+      "expected": [
+        "L’acteur contourné reste vivant ; l’acteur neutralisé ne revient pas au changement d’approche ni à la reprise.",
+        "Réservation distincte d’arrivée ; unité bloquée conservée à son origine sans vague dupliquée à l’intérieur.",
+        "Budget total inchangé à l’alarme, au changement de style ou au désarmement ; seuls les déclencheurs natifs admissibles se produisent.",
+        "Objectifs et chef gardent leur propriétaire ; la cartouche seule ne fabrique pas un succès de mission.",
+        "Les trois approches ont des effets matériels différents : détour et charge limitée, voie large et garde de prise, sabotage et retour sous pression.",
+        "Le même monde conserve dommages, coûts et ennemis connus ; aucune nouvelle instance créée pour sauver une approche devenue difficile."
+      ],
+      "invariants": [
+        "Réserve et acteurs finis",
+        "Objectifs natifs conservés",
+        "Approches jouées dans le même monde",
+        "Aucune réinitialisation opportuniste"
+      ],
+      "priority": "P0",
+      "executionStatus": "not-executed"
+    },
+    {
+      "id": "INT02-QA-R7-003",
+      "title": "Relais, sabotage et contre-geste gardent leurs effets locaux",
+      "preconditions": [
+        "Une observation peut être émise puis reçue par une cellule réelle, avec lieu et ancienneté figés.",
+        "Le relais de S05, ses récepteurs et la console de S07 ont des gestes et conditions réellement raccordés.",
+        "Les retours principal et de détour ont une qualification distincte du simple graphe.",
+        "Sabotage, désarmement, brèches, sas et séparation suivent les conditions de l’hôte intégré ; aucune durée nouvelle inventée."
+      ],
+      "steps": [
+        "Couper le relais avant émission, puis répéter dans une instance de recette distincte après réception confirmée.",
+        "Déplacer le chasseur hors du lieu observé et hors de vue ; neutraliser ensuite le témoin.",
+        "Observer les recherches et les demandes de réserve sans leur fournir la position actuelle du chasseur.",
+        "Tenter d’armer avant les conditions natives, depuis une autre pièce ou avec un passage de sortie non qualifié.",
+        "Armer par le geste recevable, laisser apparaître une avarie puis exécuter physiquement le contre-geste admissible.",
+        "Reprendre après confirmation et parcourir le retour ; tenter de considérer la simple fermeture du sas comme séparation sûre.",
+        "À l’arrivée, remettre une observation à un destinataire joignable puis couper le relais de la coque."
+      ],
+      "expected": [
+        "Coupure avant émission empêche le message concerné ; coupure après réception laisse le récepteur informé.",
+        "Disparition du témoin sans effacement de connaissance reçue ou de dégâts ; recherche fondée sur le lieu observé, sans omniscience.",
+        "Armement distant, précoce ou fondé sur une sortie inexistante refusé ; alternative praticable avant engagement.",
+        "Désarmement recevable arrête seulement ce que prévoit son contrat ; brèches et coûts apparus conservés.",
+        "Retour dans le même monde et selon son compteur natif ; fermeture distincte de séparation requise.",
+        "Rapport reçu au poste conservé malgré coupure ultérieure ; fait ou allégation distingués selon preuve.",
+        "Information sans accès global aux stocks ni verdict automatique sur le chasseur."
+      ],
+      "invariants": [
+        "Observation, émission et réception séparées",
+        "Sabotage et retour réellement situés",
+        "Avaries acquises conservées",
+        "Rumeurs limitées aux récepteurs"
+      ],
+      "priority": "P0",
+      "executionStatus": "not-executed"
+    },
+    {
+      "id": "INT02-QA-R7-004",
+      "title": "La cartouche et le corps porté suivent des routes admissibles",
+      "preconditions": [
+        "Les gabarits de chasseur, cartouche, charge volumineuse et corps porté sont mesurés dans les contrôleurs concernés.",
+        "S05–S06 est le seuil technique interdit au corps porté ; S06–S04 est la voie large et S06–S07–S05–S04 le détour de secours proposé.",
+        "Un acolyte blessé, un captif réellement instancié, une cartouche originale et un dépôt sûr sont présents dans un état de recette explicite.",
+        "Portage partagé V13 et consommation de soin raccordés au vrai propriétaire piloté ; transport matériel admis distinct des services E/F2/H."
+      ],
+      "steps": [
+        "Transporter la petite cartouche par chaque route explicitement admise et tenter ensuite le seuil avec une charge volumineuse.",
+        "Porter l’acolyte puis tenter de prendre le captif sans poser le premier ; tester aussi le cumul avec la cartouche si la charge l’interdit.",
+        "Bloquer réellement le pont large et parcourir le détour avec un corps, y compris virages, portes, caméra et sortie d’animation.",
+        "Bloquer aussi le détour et observer le refus ; déposer un original dans la zone sûre au lieu de le téléporter.",
+        "Consommer un soin recevable puis reprendre ; compter les personnes arrivées au sas et les objets restés au dépôt.",
+        "Proposer E, F2 puis H pour emporter cartouche, monture, autre passager ou pour remorquer la coque.",
+        "Embarquer les éléments admis dans le vrai transport, fermer le sas et atteindre la séparation selon l’hôte."
+      ],
+      "expected": [
+        "Route admise seulement après franchissement physique ; graphe connecté distinct de preuve de gabarit.",
+        "Un seul corps dans le portage partagé ; cumul incompatible imposant une pose réelle et conservant les lieux des originaux.",
+        "Seuil technique refusant corps et grosse charge ; détour libre utilisé, sinon attente, dépôt ou retrait sans passage magique.",
+        "Soin consommé une seule fois chez son propriétaire ; aucune guérison ou réserve recréée par reprise.",
+        "Manifeste limité aux embarqués physiques ; éléments laissés non crédités à destination.",
+        "E/F2/H ne fournissent aucun des transports matériels ou passagers supplémentaires demandés.",
+        "Sort de chaque personne conservé ; disparition hors champ distincte de mort ou de capture."
+      ],
+      "invariants": [
+        "Portage unique",
+        "Charge et routes concrètes",
+        "Conservation des originaux",
+        "E/F2/H hors transport matériel"
+      ],
+      "priority": "P0",
+      "executionStatus": "not-executed"
+    },
+    {
+      "id": "INT02-QA-R7-005",
+      "title": "Recevoir une pièce ne suffit pas à rouvrir le service",
+      "preconditions": [
+        "Berceau arrêté avec remise manuelle de cartouche encore possible en S02 ; aucune dépendance circulaire à la réparation pour cette remise.",
+        "Lot avec provenance, état et autorisation d’emploi ; préparer aussi lot contesté, pièce encore en transit et défaut compatible seulement en apparence.",
+        "Même technicien successivement disponible, affecté à la garde de prise, revenu apte puis revenu en convalescence.",
+        "Zone d’essai, énergie, outils, consommation de pièce et capacité de service appartiennent aux propriétaires désignés."
+      ],
+      "steps": [
+        "Remettre la cartouche à l’aire manuelle pendant que le berceau reste arrêté ; dépasser ensuite sa capacité avec une autre charge.",
+        "Tenter la réparation avec pièce encore en transit, pièce contestée, puis technicien absent ou réservé sur la coque.",
+        "Faire revenir physiquement le technicien apte et confirmer sa reprise de poste ; répéter avec retour en convalescence.",
+        "Monter la cartouche recevable, interrompre après le geste confirmé puis reprendre.",
+        "Laisser une personne ou un outil dans la zone d’essai, puis retirer réellement l’obstacle et exécuter le contrôle.",
+        "Faire échouer l’essai sur le défaut préparé ; dans une variante recevable, obtenir l’essai réussi et lire la capacité disponible.",
+        "Faire revenir les gardes aptes et confirmer leur reprise de poste ; comparer avec gardes encore absents ou en soins."
+      ],
+      "expected": [
+        "Petite réception possible sans berceau réparé ; charge non admise conservée chez son détenteur sans capacité négative.",
+        "Réparation refusée faute de réception, de droit d’emploi ou de personnel ; aucun opérateur créé par le rôle.",
+        "Retour physique, aptitude et reprise de poste confirmée rendent le technicien disponible ; convalescence distincte de présence.",
+        "Reprise du montage sans seconde consommation ; refus d’écriture sans publication de réparation réussie.",
+        "Essai bloqué tant que son enveloppe est occupée ; essai raté conservant coûts, défaut et état dégradé.",
+        "Seule la capacité qualifiée rouvre ; soins, rang, contrôle territorial et stocks stratégiques non accordés par cet essai.",
+        "Une garde revenue peut reprendre sans attendre un remplaçant ; absence, présence apte et convalescence distinguées."
+      ],
+      "invariants": [
+        "Réception distincte de réparation",
+        "Personnel unique et disponible",
+        "Geste et essai distincts",
+        "Retour physique sans relève obligatoire"
+      ],
+      "priority": "P0",
+      "executionStatus": "not-executed"
+    },
+    {
+      "id": "INT02-QA-R7-006",
+      "title": "Prise, garde durable et accusé perdu ne créent aucun doublon",
+      "preconditions": [
+        "Succès tactique captured et coque identifiée ; nouvelles prises distinctes de l’autorité V89 R2-M021.",
+        "Préparer garde seulement réservée, garde réellement présente, équipage insuffisant, transport admis et destination de capacité limitée.",
+        "Le propriétaire intégré conserve la preuve tactique jusqu’à garde durable ; le transfert matériel dispose de reçu local et accusé source.",
+        "Préparer un remorqueur proposé, distinct d’E/F2/H, avec trajet de livraison puis retour séparé."
+      ],
+      "steps": [
+        "Présenter captured seul comme titre de propriété et tenter de renommer l’autorité V89 en titre de prise.",
+        "Réserver une garde absente et demander le retrait de l’archive tactique ; refuser ensuite l’écriture d’une garde réellement arrivée.",
+        "Confirmer la garde durable puis seulement autoriser la suite de clôture selon le propriétaire retenu ; recharger entre ces opérations.",
+        "Acheminer une partie du lot et recevoir seulement ce que la destination peut accepter ; refuser le reste sans annuler la partie reçue.",
+        "Perdre l’accusé après écriture conjointe de l’effet et du reçu destination ; redemander le même transfert puis tenter un remboursement source.",
+        "Recevoir la coque par le moyen admis, puis perdre le remorqueur pendant son retour et rendre le monde de départ indisponible.",
+        "Rouvrir le bilan de prise et les obligations de personnes sans rejouer le transport déjà reçu."
+      ],
+      "expected": [
+        "Succès tactique, garde, droits et réception distincts ; V89 refuse l’identité étrangère.",
+        "Archive tactique non retirée avant garde durable ; refus d’écriture sans perte de preuve ni nouvelle coque.",
+        "Après garde confirmée, reprise du même détenteur, de la même coque et des mêmes engagements, sans journal concurrent.",
+        "Réception partielle conservée avec effet et reçu locaux durables ; biens non reçus gardant leur détenteur.",
+        "Accusé perdu réconcilié sur le même transfert ; aucune seconde réception ni remboursement qui recréerait l’original.",
+        "Coque déjà reçue conservée malgré perte du remorqueur ; perte et sort de son équipe réglés dans leur bilan propre.",
+        "Terminal durable reconnu sans reconstruire le monde de livraison et sans emprunter une capacité E/F2/H."
+      ],
+      "invariants": [
+        "captured distinct de propriété",
+        "Garde durable avant retrait d’archive",
+        "Réception locale avant accusé",
+        "Coque reçue conservée après perte du remorqueur"
+      ],
+      "priority": "P0",
+      "executionStatus": "not-executed"
+    },
+    {
+      "id": "INT02-QA-R7-007",
+      "title": "Les quatre bilans ne masquent pas un compagnon laissé",
+      "preconditions": [
+        "Préparer service éprouvé avec manifeste requis soldé, service incomplet avec effet réel, retrait sans effet matériel et défaite selon le vrai mode.",
+        "Préparer aussi berceau réparé avec un acolyte attendu encore laissé sans réception ni garde recevable, puis une garde de prise volontaire effectivement reçue chez son propriétaire.",
+        "Manifeste requis fixé à l’engagement et enrichi des sauvetages engagés ; soins après réception et transport de retour restent des obligations distinctes.",
+        "Inclure lot facultatif laissé, captif sauvé non recruté, soin consommé, issue native réduite au retrait pour honneur et réparation durable antérieure à une perte extérieure."
+      ],
+      "steps": [
+        "Clore avec service éprouvé et manifeste requis soldé ; laisser ouvertes seulement les obligations compatibles de soin après réception, relève ou retour de transport.",
+        "Clore avec service rétabli mais acolyte requis sans réception ni garde ; tenter de le retirer après blessure du manifeste pour obtenir plein.",
+        "Comparer avec garde de prise volontaire réellement reçue et personne admise en soins, puis avec lot matériel requis encore non reçu.",
+        "Clore avec menace neutralisée ou personnes revenues, mais sans pièce compatible, sans opérateur ou après essai raté.",
+        "Renoncer avant engagement puis, dans une variante jouée, se retirer avec coûts consommés et aucun objectif matériel obtenu.",
+        "Produire la défaite native avec morts confirmés et absents distincts ; conserver tout reçu antérieur.",
+        "Tenter recrutement automatique du captif, deuxième récompense de mission modèle, conversion RAV en stock et annulation de conquête historique.",
+        "Remettre un grief à un destinataire joignable puis tenter un verdict universel à partir d’une rumeur non reçue."
+      ],
+      "expected": [
+        "Plein réservé au service éprouvé et manifeste requis soldé hors défaite ; aucune réception manquante masquée par une obligation ouverte.",
+        "Berceau rétabli avec compagnon ou bien requis laissé donne un bilan partiel ; réparation acquise et capacité obtenue conservées.",
+        "Manifeste non réductible après blessure pour masquer l’absence ; affectation volontaire reçue à la garde et soins après réception distincts d’un retour incomplet.",
+        "Partiel exige un effet réel sans toutes les conditions de plein ; sabotage confirmé possible, restrictions du service conservées si elles existent.",
+        "Différé sans combat ou coût neuf inventés ; retrait joué conservant coûts et règlement natif.",
+        "Défaite native publiée même avec reçus antérieurs ; aucune résurrection ni annulation de réparation durable.",
+        "Captif sauvé journalisable sans recrutement ; absence, blessure, mort et capture distinguées ; aucune conversion inter-domaines ni double récompense.",
+        "Conséquences locales liées à présence et informations reçues ; rang et qualification Bad Blood non déduits d’un simple refus ou retrait."
+      ],
+      "invariants": [
+        "Manifeste requis soldé pour plein",
+        "Service restauré conservé malgré bilan partiel",
+        "Mode natif et honneur conservés",
+        "Conséquences situées"
+      ],
+      "priority": "P0",
+      "executionStatus": "not-executed"
+    },
+    {
+      "id": "INT02-QA-R7-008",
+      "title": "Reprise : règlement confirmé, terminal sans monde et données inconnues",
+      "preconditions": [
+        "Le raccord durable du propriétaire piloté existe sur un SHA nommé ; il ne se limite pas au callback local de HEAD.",
+        "Préparer interruptions en combat, décision, portage, retour, séquence d’ordres, réception et montage.",
+        "Préparer refus avant écriture, écriture confirmée suivie d’un problème de lecture, callback répété, ancienne révision de rendu et import concurrent.",
+        "Préparer archive connue, version future, propriétaire étranger, monde physique incompatible et terminal durable avec monde indisponible.",
+        "Les preuves V15 #270@ccc8a2fe3eef6db16cdea41c32c177e65c214e2a restent identifiées comme celles de leur branche et leurs gardes, sans les compter comme exécution INT02."
+      ],
+      "steps": [
+        "Interrompre à chaque point et reprendre depuis le dernier état confirmé, sans créer une nouvelle instance ni reprendre un équipement non engagé.",
+        "Refuser une écriture et tenter de poursuivre le monde, publier l’issue, retirer l’archive ou poursuivre le montage comme si la confirmation existait.",
+        "Après écriture durable mais lecture problématique, réconcilier contenu exact et reçu sans deuxième écriture rémunératrice.",
+        "Démonter la vue après un ordre confirmé ; reprendre la séquence au bon propriétaire et présenter ensuite le callback répété ou périmé.",
+        "Présenter un terminal durable sans monde compatible ; ensuite présenter une phase physique inachevée avec ce même monde indisponible.",
+        "Importer un ancien format admis, puis des données futures ou étrangères ; vérifier que le refus ne remet pas l’opération à neuf.",
+        "Changer l’heure civile et suspendre le jeu ; lire garde, service, traitement, retour et réserve après reprise."
+      ],
+      "expected": [
+        "Identité et dernière progression durable préservées ; dégâts, coûts, originaux, connaissances et personnes non réinitialisés.",
+        "Refus d’écriture bloquant les effets dépendants ; aucun succès annoncé ni archive nécessaire effacée.",
+        "Réconciliation exacte adoptant ce qui est durable sans recréditer, reconsommer ni récompenser une seconde fois.",
+        "Séquence pilotée partiellement réglée reprise ou refusée explicitement ; aucun journal parallèle ni nouvelle bataille pour masquer le manque.",
+        "Terminal reconnu sans reconstruction ; phase physique inachevée attendant le monde compatible sans téléporter acteurs ou charge.",
+        "Ancien format conservant son lecteur ; données futures et étrangères préservées sans réinitialisation destructive.",
+        "Pause et heure civile sans progression de siège, soins, réparation ou renfort ; horloges distinctes.",
+        "Recette not-executed jusqu’à preuve sur le SHA intégré ; callbacks, banc contrôlé, physique et campagne entière rapportés séparément."
+      ],
+      "invariants": [
+        "Reprise chez le vrai propriétaire",
+        "Terminaux indépendants de la reconstruction du monde",
+        "Inconnus préservés",
+        "Pas de progrès hors simulation"
+      ],
+      "priority": "P0",
+      "executionStatus": "not-executed"
+    }
+  ]
+}

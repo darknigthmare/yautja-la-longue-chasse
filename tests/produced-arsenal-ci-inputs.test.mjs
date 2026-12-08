@@ -75,6 +75,27 @@ function modularInputs() {
   return [...inputs].sort();
 }
 
+function huntSupportInputs() {
+  const source = "production/hunt-support-v1/compiled-arsenal.json";
+  const payload = JSON.parse(readFileSync(join(root, source), "utf8"));
+  const bindingsSource = "production/hunt-support-v1/arsenal-bindings.json";
+  const bindings = JSON.parse(readFileSync(join(root, bindingsSource), "utf8"));
+  const nativeManifest = bindings.sourceManifest;
+  assert.equal(nativeManifest, "app/game/data/huntSupportArtV1.json");
+  const native = JSON.parse(readFileSync(join(root, nativeManifest), "utf8"));
+  const expected = ["clan-wing-scout-original", "wolf-cleaner", "wolf-trace-syringe"];
+  assert.deepEqual(payload.entries.map(entry => entry.id).sort(), expected);
+  assert.deepEqual(payload.assets.map(asset => asset.id).sort(), expected);
+  assert.deepEqual(bindings.entries.map(entry => entry.id).sort(), expected);
+  const nativeInputs = bindings.entries.map(binding => {
+    const records = native.assets.filter(asset => asset.id === binding.sourceAssetId);
+    assert.equal(records.length, 1, `Missing or duplicated native support source: ${binding.sourceAssetId}`);
+    return `public${records[0].src}`;
+  });
+  return [source, bindingsSource, nativeManifest, "app/game/data/producedArsenal.json", "scripts/build-produced-arsenal-manifest.py",
+    ...nativeInputs, ...payload.assets.map(asset => `public${asset.src}`)].sort();
+}
+
 test("arsenal CI triggers and sparse checkout cover every installed standalone equipment evidence file", () => {
   const inputs = accessoryInputs();
   const sparse = workflow.match(/^          sparse-checkout: \|\n((?:            .+\n)+)/m);
@@ -100,5 +121,19 @@ test("arsenal CI triggers and sparse checkout cover every modular master, piece 
   for (const [index, trigger] of triggers.entries()) {
     const patterns = [...trigger[1].matchAll(/      - '([^']+)'/g)].map(match => match[1]);
     assert.deepEqual(uncoveredInputs(inputs, patterns), [], `Modular changes omitted from CI trigger ${index + 1}`);
+  }
+});
+
+test("arsenal CI retains the generated support receipt, primary bindings, image manifest and native source copies", () => {
+  const inputs = huntSupportInputs();
+  const sparse = workflow.match(/^          sparse-checkout: \|\n((?:            .+\n)+)/m);
+  assert.ok(sparse, "The workflow must include the support production handoff in its sparse checkout");
+  assert.deepEqual(uncoveredInputs(inputs, sparse[1].trim().split("\n").map(line => line.trim())), [],
+    "Support production records or native images are missing from the CI checkout");
+  const triggers = [...workflow.matchAll(/^    paths:\n((?:      - '[^']+'\n)+)/gm)];
+  assert.equal(triggers.length, 2);
+  for (const [index, trigger] of triggers.entries()) {
+    const patterns = [...trigger[1].matchAll(/      - '([^']+)'/g)].map(match => match[1]);
+    assert.deepEqual(uncoveredInputs(inputs, patterns), [], `Support changes omitted from CI trigger ${index + 1}`);
   }
 });

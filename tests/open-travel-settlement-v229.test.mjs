@@ -112,6 +112,7 @@ function fixture(initial = seed()) {
     ...qa.load("app/game/systems/homeworldSkiffProofW3S09.ts"),
     ...qa.load("app/game/systems/honorTribunalV147.ts"),
     ...qa.load("app/game/systems/clanChronicle.ts"),
+    ...qa.load("app/game/systems/galacticChronologyV1.ts"),
     ...qa.load("app/game/systems/mobility/access.ts"),
     saveRef: { current: saved.save }, sessionAliveRef: { current: true }, entry: { ownerCreatedAt: OWNER },
     pendingTrophyCommitRef: { current: null }, pendingTerminalRunRef: { current: null }, pendingSocialWriteRef: { current: null },

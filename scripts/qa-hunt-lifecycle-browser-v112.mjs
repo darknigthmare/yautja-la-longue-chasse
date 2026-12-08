@@ -43,9 +43,18 @@ const bundle=await build({absWorkingDir:root,entryPoints:['tests/browser/hunt-li
    const declarations=names.map(name=>'const '+name+'='+extractCallback(source,name)+';').join('\n');
    return{loader:'tsx',resolveDir,contents:
     'import {applyMissionResult,writeSaveWithStatus,reconcileSaveWrite} from "./save";\n'+
+    'import {huntCargoWasExtractedV1} from "./systems/huntRetreatV1";\n'+
+    'import {confirmedMainlineYearV1} from "./systems/galacticChronologyV1";\n'+
+    'import {historicalDepartureOnArrivalV1} from "./systems/historicalDepartureV1";\n'+
+    'import {temporalDepartureWarningV1,temporalDeparturePreflightBlockV1,temporalHistoricalSaveIntegrityV1,temporalConsentMatchesV1,temporalWarningFingerprintV1} from "./systems/temporalDepartureWarningV1";\n'+
+    'import {inspectSpaceRoutesV159} from "./systems/spaceRoutesV159";\n'+
+    'import {forgeReinforcedFieldToolV1} from "./systems/fieldToolForgeV1";\n'+
+    'import {settleCampaignHuntSupportV2} from "./huntSupportCampaignV2";\n'+
+    'import {settleCampaignFieldSupplyV3} from "./fieldSupplyCampaignV3";\n'+
+    'import {settlePlayerProstheticsHuntV1} from "./systems/playerProstheticsV1";\n'+
     'import {normalizePlanetInsertionPlan,settleExpeditionOutcome} from "./systems/planetInsertion";\n'+
     'import {isShipId} from "./shipCatalogue";\n'+
-    'import {settleClanShipMission} from "./systems/clanShipOperations";\n'+
+    'import {settleClanShipMission,evaluateClanShipAccess} from "./systems/clanShipOperations";\n'+
     'import {settleQueenHuntMissionV163} from "./systems/queenHuntV163";\n'+
     'import {tribunalBlocksChroniclePromotionV147} from "./systems/honorTribunalV147";\n'+
     'import {settleTribunalReparationHuntV147} from "./systems/tribunalReparationHuntV147";\n'+
@@ -55,7 +64,8 @@ const bundle=await build({absWorkingDir:root,entryPoints:['tests/browser/hunt-li
     'export function makeGameClientCallbacksV112(h){\n'+
     'const {saveRef,sessionAliveRef,activeHuntSessionRef,setSave,setScreen,setToast,setSaveFailure,setLastResult,clearHuntSession}=h;\n'+
     'const screen="trophies",settingsOpen=false,archiveTransferBusy=false,archiveRecoveryIssue=null,campaignSaveBusy=false;\n'+
-    'const pendingTrophyCommitRef={current:null},pendingTerminalRunRef={current:null},pendingSocialWriteRef={current:null},missionSettlementRef={current:false};\n'+
+    'const pendingTrophyCommitRef={current:null},pendingTerminalRunRef={current:null},pendingTerminalWriteAttemptRef={current:null},pendingSocialWriteRef={current:null},missionSettlementRef={current:false};\n'+
+    'const pendingTemporalProgressionRefV1={current:null},setPendingTemporalProgressionV1=value=>{pendingTemporalProgressionRefV1.current=value;};\n'+
     '// Fixture admits one owned encounter; no whole-GameClient session claim.\n'+
     'const checkHuntSessionForSettlement=()=>sessionAliveRef.current&&activeHuntSessionRef.current!==null,isExplorationMission=()=>false,reconcileHuntWrite=()=>null,explorationWriteFailure=()=>null;\n'+
     'const setPendingHuntResult=value=>{window.__huntLifecycleV112.pendingResult=value;},setHuntResumePayload=()=>{},setHuntRuntimeSave=()=>{},setResumableHunt=()=>{},setLastRewardSummary=()=>{},setSelectedMission=()=>{},playSound=()=>{};\n'+

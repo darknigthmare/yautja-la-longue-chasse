@@ -1,0 +1,1327 @@
+{
+  "schemaVersion": 1,
+  "systemId": "SYS-08",
+  "status": "design-only-not-implemented",
+  "sourceDocument": "SYS08-ARMES-MODULES-USURE-RECUPERATION-R6-20261208.md",
+  "assemblies": [
+    {
+      "id": "SYS08-ASSEMBLY-01",
+      "title": "Le canon et le support prêté",
+      "provenance": "original-game-design",
+      "sourceBindings": [
+        {
+          "path": "app/game/types.ts",
+          "symbol": "PlayerInventory",
+          "limitation": "Le déverrouillage d’un modèle n’attribue pas une instance de canon ou de support prêté."
+        },
+        {
+          "path": "app/game/systems/arsenal.ts",
+          "symbol": "effectiveWeaponStats",
+          "limitation": "Statistiques natives dérivées par modèle ; pas de panne universelle de support."
+        },
+        {
+          "path": "app/game/systems/huntSystems.ts",
+          "symbol": "resolveHunterWeaponAttack",
+          "limitation": "Charge, coûts et récupération par famille ; pas un registre général de pièces."
+        },
+        {
+          "path": "app/game/systems/huntPlasmaTargeting.ts",
+          "symbol": "stepHuntPlasmaLock",
+          "limitation": "Un verrou admissible ne prouve ni tir, ni impact futur."
+        },
+        {
+          "path": "app/game/HuntCanvas.tsx",
+          "symbol": "playerWeapon",
+          "limitation": "Le plasma manuel sans masque reste possible dans le moteur inspecté ; ne pas lui attribuer tous les profils de la branche #268."
+        },
+        {
+          "path": "app/game/systems/hunterCustomizationPersistenceV146.ts",
+          "symbol": "commitHunterCustomizationV146",
+          "limitation": "Écriture et rapprochement de personnalisation existants ; le prêt et le montage individuel sont des raccords futurs."
+        }
+      ],
+      "ownershipPolicy": {
+        "acquisition": [
+          "Le canon est un exemplaire réellement acquis ; le support appartient au clan et possède un droit de prêt explicitement accepté.",
+          "La première tranche doit raccorder les preuves individuelles avant d’exécuter ce parcours ; les listes unlockedWeaponIds ne suffisent pas."
+        ],
+        "assembly": [
+          "Conserver les identités des deux pièces et leurs propriétaires pendant le montage.",
+          "Les matériaux ou adaptateurs consommés possèdent leur propre reçu ; démontage ne les recrée pas."
+        ],
+        "repair": [
+          "Diagnostic du support séparé du canon, de l’armure et de l’état du porteur.",
+          "Confirmer état attendu, devis et matériaux avec la forge native ; aucune recharge ou guérison implicite."
+        ],
+        "transfer": [
+          "La prise et la remise sont physiques ; le canon personnel et le support prêté peuvent avoir des destinations différentes.",
+          "La restitution du prêt exige réception du support par son propriétaire et clôture de la source, ou un dossier de perte accepté qui garde la responsabilité ouverte."
+        ]
+      },
+      "compatibility": {
+        "body": [
+          "Épaule, dos, appuis et débattement compatibles avec le gabarit équipé.",
+          "Aucun membre anatomique créé ou supprimé par un modèle de support."
+        ],
+        "sockets": [
+          "Canon, rotule, bras et verrou identifiés ; chaîne de parents et bouche vérifiées sur les poses utiles.",
+          "Un adaptateur non produit ou un gabarit inconnu ne qualifie pas le montage."
+        ],
+        "energy": [
+          "Le profil de canon retenu déclare sa vraie consommation ; la charge n’est débitée qu’au point natif du tir accepté.",
+          "Le support ne devient pas une seconde réserve d’énergie par analogie."
+        ],
+        "ammo": [
+          "Le plasma de base possède ammo null ; aucune munition solide ou chargeur fictif ajouté.",
+          "Les variantes qui possèdent une réserve ou un réarmement gardent leur propre contrat après intégration."
+        ],
+        "mode": [
+          "Configuration et restrictions figées au départ de la scène.",
+          "Une variante PIT sans canon ou un départ mains nues ne récupère pas cet assemblage par un fallback."
+        ]
+      },
+      "combatContract": {
+        "activation": [
+          "Sélection, déploiement, ligne de visée et disponibilité contrôlés avant l’action.",
+          "Le masque peut autoriser le lock ; l’absence de lock ne retire pas les tirs manuels permis."
+        ],
+        "commitment": [
+          "Le moteur de combat engage tir, cooldown, énergie et projectile ensemble selon son contrat.",
+          "Un tir manqué conserve sa dépense ; l’effet visuel ne produit aucun second projectile."
+        ],
+        "interruption": [
+          "Changer de sélection annule charge et verrou selon le moteur ; les tirs déjà engagés restent acquis.",
+          "Une panne de support autorisée sécurise l’ensemble et conserve les pièces réellement présentes."
+        ],
+        "limits": [
+          "La chaleur des modèles #268 n’est pas déclarée présente dans tout le main.",
+          "Effets, recul visible et shake restent distincts du déplacement physique du corps."
+        ]
+      },
+      "initialStateId": "offered",
+      "states": [
+        {
+          "id": "offered",
+          "meaning": "Le besoin est identifié ; aucun prêt ni pièce supplémentaire attribué.",
+          "transitions": [
+            {
+              "to": "source-held",
+              "condition": "Canon acquis et prêt du support acceptés avec présence et preuve.",
+              "effects": [
+                "Conserver les deux titres et leurs lieux."
+              ]
+            },
+            {
+              "to": "closed-refused",
+              "condition": "Le prêt ou l’obtention est refusé avant remise.",
+              "effects": [
+                "Ne créer aucun équipement."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "source-held",
+          "meaning": "Les pièces sont connues et gardées au point de préparation.",
+          "transitions": [
+            {
+              "to": "fit-check",
+              "condition": "Les deux pièces sont réellement présentées à l’atelier.",
+              "effects": [
+                "Vérifier gabarit, sockets et route de remise."
+              ]
+            },
+            {
+              "to": "closed-refused",
+              "condition": "Annulation avant transfert ou consommation, avec maintien confirmé chez le gardien.",
+              "effects": [
+                "Libérer seulement les réservations intactes."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "fit-check",
+          "meaning": "L’assemblage doit être qualifié.",
+          "transitions": [
+            {
+              "to": "ready",
+              "condition": "Montage recevable effectué et état accepté par son propriétaire.",
+              "effects": [
+                "Lier les pièces sans fusionner leurs droits.",
+                "Figer le profil et les ressources au départ."
+              ]
+            },
+            {
+              "to": "source-held",
+              "condition": "Montage refusé, pièces non consommées et déposées à leur point connu.",
+              "effects": [
+                "Conserver le refus et les originaux."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ready",
+          "meaning": "L’ensemble peut recevoir une commande autorisée.",
+          "transitions": [
+            {
+              "to": "engaged",
+              "condition": "Tir accepté après contrôle de phase, délai, énergie et restriction de mode.",
+              "effects": [
+                "Engager une seule dépense et le projectile natif."
+              ]
+            },
+            {
+              "to": "faulted",
+              "condition": "Incident fonctionnel explicitement autorisé et constaté.",
+              "effects": [
+                "Désactiver seulement la fonction concernée."
+              ]
+            },
+            {
+              "to": "returning",
+              "condition": "Fin d’usage et retour réellement engagé.",
+              "effects": [
+                "Conserver les consommations et les identités."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "engaged",
+          "meaning": "Le tir a franchi son point de consommation.",
+          "transitions": [
+            {
+              "to": "ready",
+              "condition": "Récupération et contrôles natifs de disponibilité terminés.",
+              "effects": [
+                "Ne pas rembourser un tir manqué."
+              ]
+            },
+            {
+              "to": "faulted",
+              "condition": "Incident constaté après engagement.",
+              "effects": [
+                "Conserver le projectile et les coûts déjà acquis."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "faulted",
+          "meaning": "Le support ou une pièce empêche un nouvel usage.",
+          "transitions": [
+            {
+              "to": "returning",
+              "condition": "Ensemble sécurisé et pièces présentes, route recevable réellement suivie.",
+              "effects": [
+                "Ne pas réparer par changement de scène."
+              ]
+            },
+            {
+              "to": "field-search",
+              "condition": "Une pièce a été physiquement séparée et sa dernière position est connue.",
+              "effects": [
+                "Rendre cette pièce indisponible comme montée."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "field-search",
+          "meaning": "Recherche de l’original séparé, sans copie de remplacement.",
+          "transitions": [
+            {
+              "to": "returning",
+              "condition": "Pièce atteinte et reprise en charge réellement confirmée.",
+              "effects": [
+                "Transporter le même original avec son état."
+              ]
+            },
+            {
+              "to": "loss-case",
+              "condition": "Récupération impossible dans cette opération et issue de perte autorisée.",
+              "effects": [
+                "Conserver lieu connu, droits et responsabilité du prêt."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "returning",
+          "meaning": "Les pièces réellement transportées suivent leur trajet de retour.",
+          "transitions": [
+            {
+              "to": "received",
+              "condition": "Destinations atteintes et réception de chaque pièce confirmée localement avec son reçu.",
+              "effects": [
+                "Ne créditer que les pièces réellement remises.",
+                "Laisser chaque original reçu indisponible à sa source."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "received",
+          "meaning": "Les destinataires ont reçu les pièces ; la clôture source attend.",
+          "transitions": [
+            {
+              "to": "ack-pending",
+              "condition": "Le reçu durable existe et son accusé doit être rapproché.",
+              "effects": [
+                "Conserver l’effet sans rejouer la remise."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ack-pending",
+          "meaning": "Réception acquise, confirmation source encore à rapprocher.",
+          "transitions": [
+            {
+              "to": "ack-pending",
+              "condition": "Accusé refusé, absent ou relecture incertaine.",
+              "effects": [
+                "Conserver la même opération et les pièces reçues."
+              ]
+            },
+            {
+              "to": "workshop",
+              "condition": "Accusés reconnus et entretien autorisé nécessaire.",
+              "effects": [
+                "Clore les transferts acquis une seule fois ; garder les droits du prêt tant que la restitution reste ouverte."
+              ]
+            },
+            {
+              "to": "closed-returned",
+              "condition": "Accusés reconnus, canon reçu par son gardien et support effectivement restitué au clan.",
+              "effects": [
+                "Clore le prêt ; conserver l’état réel et les dépenses."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "workshop",
+          "meaning": "Un entretien distinct porte sur les pièces réellement reçues.",
+          "transitions": [
+            {
+              "to": "workshop",
+              "condition": "Travail interrompu ou écriture de service incertaine.",
+              "effects": [
+                "Conserver étapes et matériaux effectivement consommés."
+              ]
+            },
+            {
+              "to": "closed-returned",
+              "condition": "Devis et service confirmés ; canon remis à son gardien et support reçu par le clan avec clôtures reconnues.",
+              "effects": [
+                "Clore l’opération sans créer de recharge ou de soin."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "loss-case",
+          "meaning": "Le matériel manquant et la responsabilité sont constatés.",
+          "transitions": [
+            {
+              "to": "closed-partial",
+              "condition": "Issue partielle durable et propriétaire de chaque obligation ouverte nommés.",
+              "effects": [
+                "Archiver l’opération sans déclarer le prêt intégralement restitué."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "closed-refused",
+          "meaning": "Opération close avant attribution ou consommation.",
+          "transitions": []
+        },
+        {
+          "id": "closed-returned",
+          "meaning": "Canon conservé par son propriétaire, support reçu par le clan, opération close.",
+          "transitions": []
+        },
+        {
+          "id": "closed-partial",
+          "meaning": "Opération close avec perte ou récupération différée explicitement suivie.",
+          "transitions": []
+        }
+      ],
+      "terminalStates": [
+        "closed-refused",
+        "closed-returned",
+        "closed-partial"
+      ],
+      "invariants": [
+        "Ces états décrivent une opération proposée ; aucun import runtime et aucune nouvelle pièce créée par le catalogue.",
+        "Une instance possède un propriétaire et une localisation effective ; modèle débloqué, image et exemplaire restent distincts.",
+        "Une réception acquise reste indisponible à la source ; une confirmation perdue ne rembourse pas l’original.",
+        "L’effet de réception et son reçu sont écrits ensemble chez leur propriétaire local ; aucune atomicité globale entre stockages distincts.",
+        "Un terminal clôt cette opération, sans effacer l’objet, son état ou ses obligations ; une opération future reçoit sa propre identité.",
+        "Canon et support gardent des identités distinctes.",
+        "L’absence de masque ne rend pas illégal un tir manuel autorisé par le moteur.",
+        "Un accusé n’est jamais obtenu en recréant l’objet à la source."
+      ]
+    },
+    {
+      "id": "SYS08-ASSEMBLY-02",
+      "title": "La lame qui doit rester rentrée",
+      "provenance": "original-game-design",
+      "sourceBindings": [
+        {
+          "path": "app/game/data.ts",
+          "symbol": "WEAPONS",
+          "limitation": "Les lames natives consomment de l’endurance, sans carburant ni munition ; les variantes restent à raccorder par leur profil."
+        },
+        {
+          "path": "app/game/systems/huntMeleeCombat.ts",
+          "symbol": "requestHuntMeleeAttack",
+          "limitation": "Action ou file acceptée distincte d’un contact réussi."
+        },
+        {
+          "path": "app/game/systems/huntMeleeCombat.ts",
+          "symbol": "canHuntMeleeHitTarget",
+          "limitation": "Phase active et registre de cibles distincts du nombre de lames visibles."
+        },
+        {
+          "path": "app/game/HuntCanvas.tsx",
+          "symbol": "playerMelee",
+          "limitation": "Le secours historique par wristblades ne constitue pas un droit universel dans les modes à équipement restreint."
+        },
+        {
+          "path": "app/game/systems/hunterCustomizationV146.ts",
+          "symbol": "applyHeavyWearV146",
+          "limitation": "Usure persistante de pièces portées, sans panne mécanique générale de toutes les lames."
+        },
+        {
+          "path": "app/game/systems/hunterCustomizationPersistenceV146.ts",
+          "symbol": "applyHunterForgeWeaponUpgradeV146",
+          "limitation": "Niveau de modèle et matériaux revalidés ; ne fabrique pas un mécanisme individuel par lui-même."
+        }
+      ],
+      "ownershipPolicy": {
+        "acquisition": [
+          "La pièce et son gantelet sont réellement obtenus, ou conservés chez leur propriétaire si la remise échoue.",
+          "Une apparence de lame ne prouve pas sa propriété ou son admission dans le mode."
+        ],
+        "assembly": [
+          "Lame, boîtier, fixation et bras anatomique sont distincts.",
+          "Le déploiement et la rétraction exigent leur volume balayé ; les parties restent à même échelle."
+        ],
+        "repair": [
+          "Distinguer blessure de main, plaque usée et mécanisme bloqué.",
+          "La réparation future du mécanisme réutilise le propriétaire de forge et son devis ; la recette V146 ne devient pas une guérison."
+        ],
+        "transfer": [
+          "Une pièce démontée reçoit un contenant et un gardien réels.",
+          "Le retour de l’atelier exige remise et reçu ; aucun deuxième gantelet en inventaire après rééquipement."
+        ]
+      },
+      "compatibility": {
+        "body": [
+          "Main, avant-bras, armure et posture réellement compatibles.",
+          "Une prothèse ou un morphotype différent demande un montage qualifié séparément."
+        ],
+        "sockets": [
+          "Orientation et fixation propres au modèle ; le nombre de lames ne multiplie pas le budget de contacts.",
+          "Débattement testé sur les poses utiles et dans l’espace de travail."
+        ],
+        "energy": [
+          "Endurance native au point d’acceptation prévu ; aucune réserve énergétique inventée pour les lames de base."
+        ],
+        "ammo": [
+          "Aucune munition pour le profil de lames retenu.",
+          "Une pièce cassée reste un état matériel, pas une charge consommable fictive."
+        ],
+        "mode": [
+          "Restrictions du départ contrôlées dans l’action et le rig.",
+          "Le fallback de chasse classique n’équipe pas une scène explicitement mains nues."
+        ]
+      },
+      "combatContract": {
+        "activation": [
+          "Sélection et mécanisme autorisés avant préparation.",
+          "Déploiement coincé refusé sans attaque invisible."
+        ],
+        "commitment": [
+          "Une action ou mise en file acceptée suit le coût natif.",
+          "Dégât seulement pendant les contacts admissibles du moteur, avec cibles et obstacles contrôlés."
+        ],
+        "interruption": [
+          "La récupération d’action n’est pas sautée par une animation de rangement.",
+          "Une panne conserve la pose sûre attestée ; pas de rétraction forcée à travers le corps."
+        ],
+        "limits": [
+          "L’usure V146 ne prouve pas le futur mécanisme de panne.",
+          "Lames multiples, pose inversée et segments graphiques ne donnent aucun coup supplémentaire."
+        ]
+      },
+      "initialStateId": "offered",
+      "states": [
+        {
+          "id": "offered",
+          "meaning": "Une pièce est proposée à un porteur identifié.",
+          "transitions": [
+            {
+              "to": "fitting",
+              "condition": "Remise autorisée et pièces réellement présentes.",
+              "effects": [
+                "Conserver identité, propriétaire et état."
+              ]
+            },
+            {
+              "to": "closed-refused",
+              "condition": "Droit, présence ou consentement requis manquants avant remise.",
+              "effects": [
+                "Garder la pièce chez son propriétaire."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "fitting",
+          "meaning": "Contrôle d’appui, de fixation et de mouvement.",
+          "transitions": [
+            {
+              "to": "equipped",
+              "condition": "Montage effectué et configuration admise.",
+              "effects": [
+                "Lier la bonne pièce au bon gabarit."
+              ]
+            },
+            {
+              "to": "closed-stored",
+              "condition": "Montage incompatible constaté, pièce déposée et réception confirmée.",
+              "effects": [
+                "Conserver la pièce sans rendre son arme utilisable."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "equipped",
+          "meaning": "L’ensemble est monté et admissible.",
+          "transitions": [
+            {
+              "to": "action",
+              "condition": "Commande de mêlée acceptée par le moteur.",
+              "effects": [
+                "Engager le coût natif une seule fois ; aucun contact encore présumé."
+              ]
+            },
+            {
+              "to": "jammed",
+              "condition": "Défaut fonctionnel autorisé effectivement constaté.",
+              "effects": [
+                "Bloquer seulement le nouvel usage incompatible."
+              ]
+            },
+            {
+              "to": "secured",
+              "condition": "Fin d’usage et rangement physique recevable.",
+              "effects": [
+                "Conserver l’état de l’ensemble."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "action",
+          "meaning": "Préparation, phase active ou récupération du geste.",
+          "transitions": [
+            {
+              "to": "equipped",
+              "condition": "Action terminée, état et mécanisme encore admis.",
+              "effects": [
+                "Conserver registre des contacts et coût acquis."
+              ]
+            },
+            {
+              "to": "jammed",
+              "condition": "Défaut constaté pendant l’action.",
+              "effects": [
+                "Conserver les effets déjà produits ; ne pas rejouer le coup."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "jammed",
+          "meaning": "Le mécanisme ne peut accomplir un nouveau déploiement normal.",
+          "transitions": [
+            {
+              "to": "secured",
+              "condition": "Geste sûr admissible effectué ou transport protecteur réellement mis en place.",
+              "effects": [
+                "Séparer limitation de l’arme et état du porteur."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "secured",
+          "meaning": "La pièce peut être portée en sécurité selon le contrat.",
+          "transitions": [
+            {
+              "to": "at-forge",
+              "condition": "Atelier rejoint avec la même pièce et réception confirmée.",
+              "effects": [
+                "Conserver usure et ressources."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "at-forge",
+          "meaning": "Le poste et la pièce sont réellement disponibles.",
+          "transitions": [
+            {
+              "to": "quoted",
+              "condition": "Diagnostic, opérateur, matériaux et capacité admis.",
+              "effects": [
+                "Présenter état attendu, paiement et issue."
+              ]
+            },
+            {
+              "to": "closed-stored",
+              "condition": "Le porteur choisit le rangement ; dépôt et clôture confirmés.",
+              "effects": [
+                "Ne pas réparer ni soigner par cette décision."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "quoted",
+          "meaning": "Un devis recevable est présenté sans effet acquis.",
+          "transitions": [
+            {
+              "to": "working",
+              "condition": "Accord actuel et même état/matériaux confirmés à l’engagement.",
+              "effects": [
+                "Débiter seulement les entrées de l’étape native."
+              ]
+            },
+            {
+              "to": "at-forge",
+              "condition": "Devis devenu périmé ou refusé avant engagement.",
+              "effects": [
+                "Représenter un devis ; aucune pièce nouvelle."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "working",
+          "meaning": "La réparation conserve son avancement et ses consommations.",
+          "transitions": [
+            {
+              "to": "working",
+              "condition": "Interruption ou confirmation incertaine.",
+              "effects": [
+                "Conserver la même étape ; ne pas rembourser ni redébiter les matériaux acquis."
+              ]
+            },
+            {
+              "to": "received",
+              "condition": "Service terminé et remise de la pièce avec effet et reçu durables.",
+              "effects": [
+                "Conserver identité et propriétaire ; aucun soin ou niveau gratuit."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "received",
+          "meaning": "Pièce rendue ; la clôture doit reconnaître le reçu.",
+          "transitions": [
+            {
+              "to": "received",
+              "condition": "Accusé absent ou écriture de clôture refusée.",
+              "effects": [
+                "Garder l’original indisponible à la source."
+              ]
+            },
+            {
+              "to": "closed-ready",
+              "condition": "Accusé et clôture confirmés, essai de déploiement et restriction de mode recevables.",
+              "effects": [
+                "Clore ce service sur l’ensemble qualifié."
+              ]
+            },
+            {
+              "to": "closed-stored",
+              "condition": "Accusé confirmé mais usage différé ou montage encore inadmis.",
+              "effects": [
+                "Conserver le dépôt réel sans aptitude fabriquée."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "closed-refused",
+          "meaning": "Aucun nouveau droit ou exemplaire attribué.",
+          "transitions": []
+        },
+        {
+          "id": "closed-ready",
+          "meaning": "Service clos, même pièce et montage qualifiés pour une future opération.",
+          "transitions": []
+        },
+        {
+          "id": "closed-stored",
+          "meaning": "Service clos ou refus matérialisé par un dépôt connu ; arme non déclarée utilisable.",
+          "transitions": []
+        }
+      ],
+      "terminalStates": [
+        "closed-refused",
+        "closed-ready",
+        "closed-stored"
+      ],
+      "invariants": [
+        "Ces états décrivent une opération proposée ; aucun import runtime et aucune nouvelle pièce créée par le catalogue.",
+        "Une instance possède un propriétaire et une localisation effective ; modèle débloqué, image et exemplaire restent distincts.",
+        "Une réception acquise reste indisponible à la source ; une confirmation perdue ne rembourse pas l’original.",
+        "L’effet de réception et son reçu sont écrits ensemble chez leur propriétaire local ; aucune atomicité globale entre stockages distincts.",
+        "Un terminal clôt cette opération, sans effacer l’objet, son état ou ses obligations ; une opération future reçoit sa propre identité.",
+        "Gantelet retiré distinct de bras perdu.",
+        "Un coût de réparation ne crée ni santé ni munition.",
+        "Une cible ne reçoit pas plusieurs dégâts du même geste parce que plusieurs lames sont dessinées."
+      ]
+    },
+    {
+      "id": "SYS08-ASSEMBLY-03",
+      "title": "Le lancer au-dessus du ravin",
+      "provenance": "original-game-design",
+      "sourceBindings": [
+        {
+          "path": "app/game/systems/huntSystems.ts",
+          "symbol": "resolveHunterWeaponAttack",
+          "limitation": "Le Combistick possède une récupération pickup ; ne pas lui donner le rappel d’un Smart Disc."
+        },
+        {
+          "path": "app/game/HuntCanvas.tsx",
+          "symbol": "playerWeapon",
+          "limitation": "Charge consommée au lancer accepté ; identité et slot d’origine conservés."
+        },
+        {
+          "path": "app/game/HuntCanvas.tsx",
+          "symbol": "settleRecoverableProjectile",
+          "limitation": "Main utilise encore un dépôt au sol global ; la chute vers support réel vient de la branche #268 à intégrer."
+        },
+        {
+          "path": "app/game/HuntCanvas.tsx",
+          "symbol": "restoreProjectileAmmo",
+          "limitation": "Restitution bornée au slot d’origine ; pas inventaire territorial général."
+        },
+        {
+          "path": "app/game/HuntCanvas.tsx",
+          "symbol": "restoreCheckpoint",
+          "limitation": "Resume et retry ont des effets différents ; le remboursement de retry n’est pas un retour physique."
+        },
+        {
+          "path": "app/game/systems/huntSystems.ts",
+          "symbol": "stepSmartDiscFlight",
+          "limitation": "Contrat de comparaison pour le disque ; ses récupérations de sécurité ne sont pas transférables à toute arme lancée."
+        }
+      ],
+      "ownershipPolicy": {
+        "acquisition": [
+          "Le Combistick utilisé est déjà admissible et réellement disponible dans son contrat de scène.",
+          "La future identité physique territoriale exige un raccord spécifique ; la charge native ne constitue pas ce registre à elle seule."
+        ],
+        "assembly": [
+          "Préserver profil, slot initial et prise au lancer.",
+          "La version intégrée doit inclure la chute vers les supports réels avant de qualifier le parcours à plusieurs niveaux."
+        ],
+        "repair": [
+          "Récupérer rend la charge selon le contrat, sans améliorer ni remettre à neuf un dommage persistant.",
+          "Un objet réellement cassé suit une opération d’atelier distincte ; pas de réparation par ramassage."
+        ],
+        "transfer": [
+          "L’original lancé reste indisponible comme arme portée jusqu’à sa restitution admise.",
+          "Un objet laissé reçoit l’issue autorisée et sa dernière localisation ; aucune copie déposée dans tous les garages."
+        ]
+      },
+      "compatibility": {
+        "body": [
+          "Prise et lancer compatibles avec le porteur et sa charge actuelle.",
+          "La récupération exige un passage réellement praticable au bon niveau."
+        ],
+        "sockets": [
+          "Origine du projectile liée à la main native ; pas de départ depuis le centre arbitraire du sprite.",
+          "Le slot de restitution reste celui de l’arme lancée, même après changement de sélection."
+        ],
+        "energy": [
+          "Le Combistick natif n’exige pas le budget énergétique du Smart Disc.",
+          "Endurance et cadence restent celles du profil réellement équipé."
+        ],
+        "ammo": [
+          "Une charge est engagée pour le lancer puis éventuellement rendue une seule fois.",
+          "Le mode retry garde son remboursement natif avec effacement du projectile ; resume conserve la dépense et l’objet."
+        ],
+        "mode": [
+          "Politique de perte ou reprise annoncée par la scène et son propriétaire.",
+          "Un affichage de trophée ou une reconstitution ne crée pas un exemplaire utilisable."
+        ]
+      },
+      "combatContract": {
+        "activation": [
+          "Lancer accepté seulement avec charge, délai et aptitude admis.",
+          "Le joueur peut conserver l’arme en mêlée selon le moteur."
+        ],
+        "commitment": [
+          "Projectile et charge dépensée restent liés au même événement.",
+          "Une collision manquée ne rembourse pas le lancer."
+        ],
+        "interruption": [
+          "Suspendre ou reprendre la même rencontre conserve l’objet en vol, en chute ou posé selon son snapshot.",
+          "Perdre un support relance la chute dans la géométrie qualifiée, sans téléportation vers un autre étage."
+        ],
+        "limits": [
+          "La correction de support de #268 n’est pas attribuée au main inspecté.",
+          "Les récupérations de sécurité du disque et les règles de retry restent des contrats distincts, pas une récupération canonique universelle."
+        ]
+      },
+      "initialStateId": "prepared",
+      "states": [
+        {
+          "id": "prepared",
+          "meaning": "Arme, charge et parcours de récupération sont admissibles.",
+          "transitions": [
+            {
+              "to": "launched",
+              "condition": "Lancer accepté par le moteur.",
+              "effects": [
+                "Dépenser une charge et créer le projectile lié au slot d’origine."
+              ]
+            },
+            {
+              "to": "closed-unused",
+              "condition": "Le joueur renonce avant lancement et termine la préparation selon le propriétaire.",
+              "effects": [
+                "Conserver la charge non dépensée."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "launched",
+          "meaning": "L’événement de lancer est engagé.",
+          "transitions": [
+            {
+              "to": "flying",
+              "condition": "La simulation poursuit le même projectile.",
+              "effects": [
+                "Conserver identité, coût, vitesse et profil."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "flying",
+          "meaning": "Le projectile suit son trajet et ses collisions.",
+          "transitions": [
+            {
+              "to": "falling",
+              "condition": "Impact ou fin de vol sur une version avec chute récupérable intégrée.",
+              "effects": [
+                "Conserver point atteint, annuler les dégâts et poursuivre la chute native."
+              ]
+            },
+            {
+              "to": "on-support",
+              "condition": "Le premier support admissible reçoit l’objet.",
+              "effects": [
+                "Conserver position et absence de dégâts du pickup."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "falling",
+          "meaning": "L’objet récupérable descend vers un support réel.",
+          "transitions": [
+            {
+              "to": "falling",
+              "condition": "Pause terminée puis simulation reprise sans support encore atteint.",
+              "effects": [
+                "Conserver le même objet et le stock dépensé ; pause sans chute supplémentaire."
+              ]
+            },
+            {
+              "to": "on-support",
+              "condition": "Premier support admissible rencontré par le solveur.",
+              "effects": [
+                "Poser l’objet sans changer de niveau arbitrairement."
+              ]
+            },
+            {
+              "to": "loss-dossier",
+              "condition": "Objet hors domaine récupérable et politique de perte réellement autorisée.",
+              "effects": [
+                "Conserver la dépense et la dernière observation sans inventer un pickup ailleurs."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "on-support",
+          "meaning": "L’original attend au lieu réellement atteint.",
+          "transitions": [
+            {
+              "to": "falling",
+              "condition": "Support disparu ou devenu non porteur.",
+              "effects": [
+                "Reprendre la chute du même objet."
+              ]
+            },
+            {
+              "to": "route-blocked",
+              "condition": "Le joueur ne peut actuellement atteindre le bon niveau.",
+              "effects": [
+                "Garder dernière position et charge indisponible."
+              ]
+            },
+            {
+              "to": "carried",
+              "condition": "Contact de récupération réel et admissible, résultat pris en charge par le propriétaire du snapshot.",
+              "effects": [
+                "Rendre le pickup interactif indisponible avec la restitution native proposée dans la même opération de simulation.",
+                "Conserver le résultat récupérable jusqu’au rapprochement ; aucun crédit durable indépendant du pickup et de son reçu."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "route-blocked",
+          "meaning": "L’accès au pickup est bloqué ; aucune récupération annoncée.",
+          "transitions": [
+            {
+              "to": "on-support",
+              "condition": "Détour réellement franchi et objet toujours présent au support.",
+              "effects": [
+                "Revalider la géométrie et l’identité avant contact."
+              ]
+            },
+            {
+              "to": "loss-dossier",
+              "condition": "Le joueur choisit une issue autorisée laissant cet objet.",
+              "effects": [
+                "Nommer le bien laissé et sa responsabilité ; aucun crédit de retour."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "carried",
+          "meaning": "Le moteur a constaté le ramassage unique.",
+          "transitions": [
+            {
+              "to": "receipt-pending",
+              "condition": "Le raccord persistant doit confirmer l’effet et son reçu dans son écriture locale.",
+              "effects": [
+                "Conserver le pickup indisponible ; ne pas recréer une charge parallèle."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "receipt-pending",
+          "meaning": "La restitution attend confirmation ou reconnaissance de son reçu.",
+          "transitions": [
+            {
+              "to": "receipt-pending",
+              "condition": "Écriture refusée ou relecture incertaine.",
+              "effects": [
+                "Conserver l’opération et ses preuves ; ne pas reprendre un nouveau pickup."
+              ]
+            },
+            {
+              "to": "closed-recovered",
+              "condition": "Effet et reçu durables puis accusé et clôture reconnus.",
+              "effects": [
+                "Une seule charge rendue à la bonne arme, sans réparation."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "loss-dossier",
+          "meaning": "L’objet laissé possède une issue explicite.",
+          "transitions": [
+            {
+              "to": "closed-left",
+              "condition": "Perte ou récupération différée écrite, avec propriétaire des obligations ouvertes.",
+              "effects": [
+                "Clore cette opération sans effacer les droits ni inventer une restitution."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "closed-unused",
+          "meaning": "Aucun lancer engagé ; stock inchangé selon la préparation native.",
+          "transitions": []
+        },
+        {
+          "id": "closed-recovered",
+          "meaning": "L’original et sa charge ont été rapprochés une seule fois.",
+          "transitions": []
+        },
+        {
+          "id": "closed-left",
+          "meaning": "L’objet demeure laissé ou perdu selon la politique confirmée.",
+          "transitions": []
+        }
+      ],
+      "terminalStates": [
+        "closed-unused",
+        "closed-recovered",
+        "closed-left"
+      ],
+      "invariants": [
+        "Ces états décrivent une opération proposée ; aucun import runtime et aucune nouvelle pièce créée par le catalogue.",
+        "Une instance possède un propriétaire et une localisation effective ; modèle débloqué, image et exemplaire restent distincts.",
+        "Une réception acquise reste indisponible à la source ; une confirmation perdue ne rembourse pas l’original.",
+        "L’effet de réception et son reçu sont écrits ensemble chez leur propriétaire local ; aucune atomicité globale entre stockages distincts.",
+        "Un terminal clôt cette opération, sans effacer l’objet, son état ou ses obligations ; une opération future reçoit sa propre identité.",
+        "Pickup et charge rendue ne coexistent pas comme deux originaux.",
+        "Changer de sélection ne change pas le slot de restitution.",
+        "La reprise de jeu retry reste distincte d’une récupération physique en continuité.",
+        "Avant la confirmation persistante, le snapshot ou l’intention du propriétaire conserve ensemble indisponibilité du pickup et restitution proposée ; une reprise ne combine pas une ancienne source disponible et un crédit nouveau."
+      ]
+    },
+    {
+      "id": "SYS08-ASSEMBLY-04",
+      "title": "Le filet gardé pour la sortie",
+      "provenance": "original-game-design",
+      "sourceBindings": [
+        {
+          "path": "app/game/systems/arsenal.ts",
+          "symbol": "ARSENAL_GEAR_SLOT_COUNT",
+          "limitation": "Deux slots natifs ; une mallette ou une réserve ne donne pas un troisième équipement actif."
+        },
+        {
+          "path": "app/game/systems/arsenal.ts",
+          "symbol": "useGearSlot",
+          "limitation": "L’activation acceptée consomme une charge ; le résultat de contention reste ultérieur."
+        },
+        {
+          "path": "app/game/HuntCanvas.tsx",
+          "symbol": "activateGearSlot",
+          "limitation": "Le caller transforme l’événement en piège/effet ; ce n’est pas un système complet de captivité."
+        },
+        {
+          "path": "app/game/systems/huntSystems.ts",
+          "symbol": "stepHuntTrap",
+          "limitation": "Effet de contrôle local limité, sans recrutement, propriété ou transport du captif."
+        },
+        {
+          "path": "app/game/systems/arsenal.ts",
+          "symbol": "normalizeArsenalRuntime",
+          "limitation": "Normalisation de runtime avec fallback ; l’import de campagne doit être admis par le propriétaire."
+        },
+        {
+          "path": "app/game/systems/arsenal.ts",
+          "symbol": "resupplyArsenal",
+          "limitation": "Réinitialisation technique disponible ; sa présence n’autorise pas un ravitaillement gratuit depuis tout écran."
+        }
+      ],
+      "ownershipPolicy": {
+        "acquisition": [
+          "Le modèle Netgun est déverrouillé et admis ; les charges du runtime suivent le contrat historique de la scène.",
+          "Une réserve persistante générale du Netgun reste à produire et exige stock acquis, départ et réception ; elle n’est pas réputée livrée par V3 Wolf."
+        ],
+        "assembly": [
+          "Le lanceur occupe un slot réel et possède sa prise, son profil et sa représentation.",
+          "Le filet dépensé et le lanceur réutilisable gardent des cycles distincts."
+        ],
+        "repair": [
+          "Entretien du lanceur séparé du remplacement des charges consommées.",
+          "Réparer ou ranger le lanceur ne rend pas un filet usagé neuf."
+        ],
+        "transfer": [
+          "Le retour transporte le lanceur effectivement présent et le reliquat attesté.",
+          "Le futur dépôt ne crédite que le stock réellement revenu, effet et reçu dans une écriture locale durable."
+        ]
+      },
+      "compatibility": {
+        "body": [
+          "Prise et activation compatibles avec le porteur au moment du geste.",
+          "Une cible immobilisée ne devient pas une charge transportable sans moyens propres."
+        ],
+        "sockets": [
+          "Conserver les deux emplacements et l’origine native de l’effet.",
+          "Une mallette de préparation reste un objet de poste, pas un slot de combat supplémentaire."
+        ],
+        "energy": [
+          "Le profil Netgun de base utilise ses charges et son cooldown ; aucun carburant universel ajouté."
+        ],
+        "ammo": [
+          "Une charge dépensée à l’activation acceptée reste dépensée si l’effet ne capture aucune cible.",
+          "Les doses Wolf sont engagées à la réussite de leur geste, selon V3 ; ce point différent n’est pas réécrit."
+        ],
+        "mode": [
+          "Cible, mode, objectifs et protections natives revalidés.",
+          "Contention, capture, transport, recrutement et trophée restent des actes distincts."
+        ]
+      },
+      "combatContract": {
+        "activation": [
+          "Sélection, charge et délai admis avant création de l’événement.",
+          "Un geste refusé n’ouvre pas d’effet ni de nouvelle dépense."
+        ],
+        "commitment": [
+          "Consommer une charge à l’activation acceptée puis laisser le moteur résoudre la contention.",
+          "Un filet manqué ne revient pas par le simple bilan."
+        ],
+        "interruption": [
+          "Pause et perte de focus suspendent les horloges prévues ; aucune durée civile hors application.",
+          "La fin d’une entrave ne recrédite pas la charge et ne supprime pas les droits de la cible."
+        ],
+        "limits": [
+          "Main ne fournit pas le stock territorial général proposé ici.",
+          "V3 Wolf conserve ses registres, ses identités de rencontre et ses reprises ; aucune généralisation de son prix ou de ses doses au Netgun."
+        ]
+      },
+      "initialStateId": "preparation",
+      "states": [
+        {
+          "id": "preparation",
+          "meaning": "Le modèle, le stock admis et le mode sont vérifiés chez leur propriétaire.",
+          "transitions": [
+            {
+              "to": "ready",
+              "condition": "Configuration acceptée et ressources de départ confirmées selon le contrat retenu.",
+              "effects": [
+                "Conserver deux slots et une seule réserve réelle."
+              ]
+            },
+            {
+              "to": "closed-cancelled",
+              "condition": "Préparation annulée avant toute consommation ou départ.",
+              "effects": [
+                "Conserver les réserves intactes à leur emplacement."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ready",
+          "meaning": "Lanceur disponible avec ses charges et son délai.",
+          "transitions": [
+            {
+              "to": "activated",
+              "condition": "Geste accepté par le moteur.",
+              "effects": [
+                "Consommer une charge et créer un événement unique."
+              ]
+            },
+            {
+              "to": "exiting",
+              "condition": "Le joueur engage la sortie avec le lanceur présent.",
+              "effects": [
+                "Conserver le reliquat réel."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "activated",
+          "meaning": "Le filet a été dépensé ; son effet reste à résoudre.",
+          "transitions": [
+            {
+              "to": "restraining",
+              "condition": "Contact ou déclenchement admissible effectivement résolu.",
+              "effects": [
+                "Appliquer seulement l’entrave autorisée."
+              ]
+            },
+            {
+              "to": "spent",
+              "condition": "Aucune cible recevable atteinte ou effet bloqué.",
+              "effects": [
+                "Conserver la charge dépensée sans remboursement."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "restraining",
+          "meaning": "Une cible subit la contention temporaire du moteur.",
+          "transitions": [
+            {
+              "to": "spent",
+              "condition": "Effet terminé, échappée ou action de sortie prévue.",
+              "effects": [
+                "Ne produire ni captif transporté, ni recrutement, ni trophée automatique."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "spent",
+          "meaning": "Le consommable ne peut plus être utilisé dans cette sortie.",
+          "transitions": [
+            {
+              "to": "ready",
+              "condition": "Cooldown terminé et lanceur encore admissible.",
+              "effects": [
+                "Garder le nombre réel de charges, y compris zéro."
+              ]
+            },
+            {
+              "to": "exiting",
+              "condition": "Sortie réelle engagée avec l’équipement restant.",
+              "effects": [
+                "Conserver la dépense et les conséquences de la rencontre."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "exiting",
+          "meaning": "Le retour du porteur et de son lanceur est en cours.",
+          "transitions": [
+            {
+              "to": "report-pending",
+              "condition": "Lieu d’accueil réellement atteint et rapport du propriétaire disponible.",
+              "effects": [
+                "Décrire lanceur et charges restantes sans effet de dépôt encore acquis."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "report-pending",
+          "meaning": "Le bilan et le reliquat doivent être reconnus.",
+          "transitions": [
+            {
+              "to": "report-pending",
+              "condition": "Écriture refusée ou résultat courant non attesté.",
+              "effects": [
+                "Conserver le rapport et le même départ ; ne pas recréer la réserve initiale."
+              ]
+            },
+            {
+              "to": "remainder-received",
+              "condition": "Contrat de dépôt intégré, quantité attestée et effet/reçu confirmés dans la même écriture native.",
+              "effects": [
+                "Créditer seulement le reliquat réel et tenir la source indisponible."
+              ]
+            },
+            {
+              "to": "closed-native",
+              "condition": "La scène relève du contrat historique sans réserve persistante ; son résultat natif est confirmé.",
+              "effects": [
+                "Clore selon cette portée sans prétendre une livraison de doses au dépôt."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "remainder-received",
+          "meaning": "Le dépôt a reçu la quantité prouvée du futur raccord.",
+          "transitions": [
+            {
+              "to": "ack-pending",
+              "condition": "La clôture source doit reconnaître le reçu.",
+              "effects": [
+                "Ne pas répéter le crédit à destination."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ack-pending",
+          "meaning": "Le reliquat est reçu, la source attend la reconnaissance.",
+          "transitions": [
+            {
+              "to": "ack-pending",
+              "condition": "Accusé ou relecture encore incertains.",
+              "effects": [
+                "Garder le reliquat indisponible à la source."
+              ]
+            },
+            {
+              "to": "restocking",
+              "condition": "Accusé reconnu et nouveau service de ravitaillement réellement admis.",
+              "effects": [
+                "Clore le retour avant le nouvel achat, avec un devis distinct."
+              ]
+            },
+            {
+              "to": "closed-without-refill",
+              "condition": "Accusé et clôture reconnus ; aucun ravitaillement demandé.",
+              "effects": [
+                "Conserver le stock disponible exact."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "restocking",
+          "meaning": "Un nouveau service distinct vérifie coût, stock et capacité.",
+          "transitions": [
+            {
+              "to": "closed-restocked",
+              "condition": "Paiement, ajout recevable et reçu du service confirmés chez leur propriétaire.",
+              "effects": [
+                "Ajouter seulement les charges réellement achetées."
+              ]
+            },
+            {
+              "to": "closed-without-refill",
+              "condition": "Refus avant engagement du service ou maintien confirmé de son état non consommé.",
+              "effects": [
+                "Conserver le reliquat déjà reçu sans nouveau stock."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "closed-cancelled",
+          "meaning": "Préparation close avant engagement.",
+          "transitions": []
+        },
+        {
+          "id": "closed-native",
+          "meaning": "Sortie historique close sans extension de réserve revendiquée.",
+          "transitions": []
+        },
+        {
+          "id": "closed-without-refill",
+          "meaning": "Retour rapproché, stock exact et aucune recharge gratuite.",
+          "transitions": []
+        },
+        {
+          "id": "closed-restocked",
+          "meaning": "Retour clos et ravitaillement distinct confirmé.",
+          "transitions": []
+        }
+      ],
+      "terminalStates": [
+        "closed-cancelled",
+        "closed-native",
+        "closed-without-refill",
+        "closed-restocked"
+      ],
+      "invariants": [
+        "Ces états décrivent une opération proposée ; aucun import runtime et aucune nouvelle pièce créée par le catalogue.",
+        "Une instance possède un propriétaire et une localisation effective ; modèle débloqué, image et exemplaire restent distincts.",
+        "Une réception acquise reste indisponible à la source ; une confirmation perdue ne rembourse pas l’original.",
+        "L’effet de réception et son reçu sont écrits ensemble chez leur propriétaire local ; aucune atomicité globale entre stockages distincts.",
+        "Un terminal clôt cette opération, sans effacer l’objet, son état ou ses obligations ; une opération future reçoit sa propre identité.",
+        "Lanceur réutilisable distinct du filet consommé.",
+        "Contention distincte de captivité, transport, recrutement et trophée.",
+        "Le stock total ne s’ajoute pas une seconde fois à la capacité du slot."
+      ]
+    }
+  ]
+}

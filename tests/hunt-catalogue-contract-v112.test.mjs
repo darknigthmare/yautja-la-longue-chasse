@@ -38,9 +38,11 @@ const parameter=number=>{
   assert.ok(row,"Parameter identity remains available");assert.equal(typeof row.value,"number");return row;
 };
 
-test("every one of the 39 documented species has its exact compatible production parts and physical values",()=>{
+test("every one of the 39 documented V112 fauna species retains its exact production parts and physical values",()=>{
   assert.equal(species.length,39);
-  assert.deepEqual(Object.keys(api.ANATOMY_CATALOGUE_V112).sort(),[...species].sort());
+  const legacySpecies=Object.keys(api.ANATOMY_CATALOGUE_V112).filter(id=>
+    !id.startsWith("isles:")&&!api.HUMAN_SKULL_PREY_IDS_V270.includes(id));
+  assert.deepEqual(legacySpecies.sort(),[...species].sort());
   const catalogue=rows.filter(row=>/^CAT112-\d+$/.test(row.id)&&row.id!=="CAT112-00");
   assert.equal(catalogue.length,39);
   assert.deepEqual(catalogue.map(row=>row.topic).sort(),[...species].sort());
@@ -58,7 +60,7 @@ test("every one of the 39 documented species has its exact compatible production
     parts+=actual.length;
   }
   assert.equal(parts,56);
-  for(const id of ["colonial-marine","weyland-synth","unknown-species","unknown--plant"]){
+  for(const id of ["unknown-human","weyland-synth","unknown-species","unknown--plant"]){
     assert.deepEqual(api.anatomyPartsV112(id),[]);
     for(const action of ["harvest-hide","harvest-tissue","harvest-bone"])
       assert.equal(api.makeAnatomySpecimenV112("jungle-vey:0","corpse",id,action,100,true),null);

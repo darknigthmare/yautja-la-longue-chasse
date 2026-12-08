@@ -20,15 +20,17 @@ function Fixture(){
   const [facing,setFacing]=useState<1|-1>(1),[blades,setBlades]=useState(true),[aim,setAim]=useState(false);
   function equip(id:string){const result=equipProducedArsenal(save,id);if(!result.ok)return false;
     const written=writeSaveWithStatus(result.save,localStorage,key);if(!written.persisted)return false;
-    setSave(loadSave(localStorage,key));setModel(id);return true;}
+    setSave(loadSave(localStorage,key));return true;}
+  function chooseKit(id:string){const kit=MODULAR_WEAPON_KITS.find(k=>k.id===id);if(!kit)return;
+    setModel(kit.id);equip(kit.modelId);}
   return <>
     <header><p>YAUTJA · LA LONGUE CHASSE</p><h1>Arsenal — pièces et articulations</h1>
       <p>Recette des composants de production · {MODULAR_WEAPON_KITS.length} ensembles modulaires</p></header>
     <main className="workbench"><section>
-      <label>Modèle de contrôle <select data-qa-model value={model} onChange={e=>{setModel(e.target.value);equip(e.target.value);}}>
-        {MODULAR_WEAPON_KITS.map(k=><option key={k.id} value={k.id}>{PRODUCED_ARSENAL.find(e=>e.id===k.id)?.label??k.id}</option>)}
+      <label>Modèle de contrôle <select data-qa-model value={model} onChange={e=>chooseKit(e.target.value)}>
+        {MODULAR_WEAPON_KITS.map(k=><option key={k.id} value={k.id}>{PRODUCED_ARSENAL.find(e=>e.id===k.modelId)?.label??k.id} · {k.visualId}</option>)}
       </select></label>
-      <button data-qa-equip onClick={()=>equip(model)}>Équiper le modèle</button>
+      <button data-qa-equip onClick={()=>chooseKit(model)}>Équiper le modèle</button>
       <ModularWeaponInspector key={model} visualId={model}/>
     </section><section>
       <div className="rig" data-qa-rig><HunterRigPreview appearance={save.appearance} armorId={save.loadout.armorId}

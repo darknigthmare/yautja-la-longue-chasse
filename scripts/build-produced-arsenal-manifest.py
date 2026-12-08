@@ -275,7 +275,7 @@ def retain_installed_arsenal_order(result, root=ROOT):
 
 
 def include_modular_weapon_arsenal(result, root=ROOT):
-    """Append independent mechanical identities; keep every historical record intact."""
+    """Add new identities or exact existing views; never rewrite a historical record."""
     directory = root / "production/modular-weapons-20261207"
     compiled = directory / "compiled-arsenal.json"
     if not compiled.is_file():
@@ -291,15 +291,32 @@ def include_modular_weapon_arsenal(result, root=ROOT):
     verification = json.loads((directory / "verification.json").read_text())
     if verification.get("sourceSha256") != hashlib.sha256(specification).hexdigest():
         raise ValueError("Stale modular-weapon source verification")
+    catalogue_sources = list(dict.fromkeys(weapon["catalogueSource"] for weapon in json.loads(specification)["weapons"]
+                                         if "catalogueSource" in weapon))
+    if catalogue_sources:
+        expected = []
+        for source in catalogue_sources:
+            if not isinstance(source, str) or source.startswith("/") or "\\" in source or any(part in ("", "..") for part in source.split("/")):
+                raise ValueError("Unsafe modular-weapon catalogue source")
+            expected.append({"source": source, "sha256": hashlib.sha256((root / source).read_bytes()).hexdigest()})
+        if verification.get("catalogueSources") != expected:
+            raise ValueError("Stale modular-weapon catalogue verification")
     for entry in payload["entries"]:
         if entry.get("artStatus") != "generated-unvalidated" or entry.get("canonicalFidelity") != "not-certified-1-to-1":
             raise ValueError("Unsubstantiated modular-weapon fidelity")
         if entry.get("binding", {}).get("id") not in set(FAMILY_BINDINGS.values()) | {"energy-rifle", "wrist-gauntlet", "wrist-shield", "articulated-arm", "recon-drone"}:
             raise ValueError("Unbound modular weapon")
-    combined = {**result, "assets": [*result["assets"], *payload["assets"]],
-                "entries": [*result["entries"], *payload["entries"]]}
-    unique_by(combined["assets"], "id", "combined modular asset")
-    unique_by(combined["entries"], "id", "combined modular weapon")
+    combined = {**result}
+    for field in ("assets", "entries"):
+        historical = unique_by(result[field], "id", "historical modular " + field)
+        incoming = unique_by(payload[field], "id", "compiled modular " + field)
+        combined[field] = list(result[field])
+        for ident, record in incoming.items():
+            if ident in historical:
+                if historical[ident] != record:
+                    raise ValueError(f"Divergent historical modular {field}: {ident}")
+            else:
+                combined[field].append(record)
     return retain_installed_arsenal_order(combined, root)
 
 
@@ -593,8 +610,131 @@ def include_user_variant_arsenal(result, root=ROOT):
     return retain_installed_arsenal_order(combined, root)
 
 
-def png_alpha_summary(data, include_legacy_stats=False):
+def include_hunt_support_arsenal(result, root=ROOT):
+    """Compile support identities from their image receipt and shared bindings.
+
+    The installed runtime can supply ordering only. Missing/future production
+    inputs fail before a rebuild can silently erase the scout or Wolf gadgets.
+    """
+    bindings_path = root / "production/hunt-support-v1/arsenal-bindings.json"
+    source_path = root / "app/game/data/huntSupportArtV1.json"
+    if not bindings_path.is_file() or not source_path.is_file():
+        raise ValueError("Missing hunt-support production source")
+    bindings, source = json.loads(bindings_path.read_text()), json.loads(source_path.read_text())
+    if (not isinstance(bindings, dict) or type(bindings.get("schemaVersion")) is not int or bindings["schemaVersion"] != 1
+            or bindings.get("sourceManifest") != "app/game/data/huntSupportArtV1.json"
+            or type(bindings.get("sourceBoundsAlphaThreshold")) is not int
+            or bindings["sourceBoundsAlphaThreshold"] != 8
+            or type(bindings.get("boundsAlphaMinimum")) is not int or bindings["boundsAlphaMinimum"] != 9
+            or not isinstance(bindings.get("entries"), list) or not bindings["entries"]
+            or not isinstance(bindings.get("grouping"), str)
+            or not isinstance(source, dict) or type(source.get("schemaVersion")) is not int or source["schemaVersion"] != 1
+            or not isinstance(source.get("assets"), list)
+            or any(not isinstance(row, dict) or not isinstance(row.get("id"), str)
+                   or not ID_PATTERN.fullmatch(row["id"]) for row in bindings["entries"] + source["assets"])):
+        raise ValueError("Invalid hunt-support production source or bounds contract")
+    specs = unique_by(bindings["entries"], "id", "hunt-support binding")
+    images = unique_by(source["assets"], "id", "hunt-support source image")
+    if set(specs) != {"clan-wing-scout-original", "wolf-cleaner", "wolf-trace-syringe"}:
+        raise ValueError("Invalid hunt-support identity set")
+    additions, assets = [], []
+    for ident, spec in specs.items():
+        source_id = spec.get("sourceAssetId")
+        image = images.get(source_id) if isinstance(source_id, str) else None
+        binding, registration = spec.get("binding"), spec.get("registration")
+        expected_binding = {"kind": "weapon", "id": "recon-drone"} if ident == "clan-wing-scout-original" else {"kind": "gear", "id": ident}
+        if (not ID_PATTERN.fullmatch(ident) or not isinstance(source_id, str)
+                or source_id != ("clan-wing-scout-flight-right" if ident == "clan-wing-scout-original" else ident) or not image
+                or any(not isinstance(spec.get(key), str) or not spec[key].strip()
+                       for key in ("label", "family", "character", "note"))
+                or not isinstance(binding, dict) or set(binding) != {"kind", "id"}
+                or binding != expected_binding
+                or binding.get("kind") not in ("weapon", "gear")
+                or not isinstance(binding.get("id"), str) or not ID_PATTERN.fullmatch(binding["id"])
+                or not isinstance(spec.get("referenceIds"), list)
+                or any(not isinstance(ref, str) or not ID_PATTERN.fullmatch(ref) for ref in spec["referenceIds"])
+                or not isinstance(registration, dict)
+                or not finite_number(registration.get("rotationDegrees"))
+                or registration != {"anchor": "companion" if binding["kind"] == "weapon" else "gear-mount",
+                                    "rigPivot": {"x": 218, "y": 229},
+                                    "longSideRigPx": 68 if binding["kind"] == "weapon" else 24,
+                                    "rotationDegrees": 0, "status": "working-placement"}):
+            raise ValueError(f"Invalid hunt-support identity or binding: {ident}")
+        expected_src = f"/assets/hunt-support-v1/{source_id}.png"
+        native = root / "public" / expected_src.lstrip("/")
+        if (image.get("src") != expected_src or native.resolve() != root.resolve() / "public" / expected_src.lstrip("/")
+                or not native.is_file() or native.is_symlink()
+                or type(image.get("boundsAlphaThreshold")) is not int or image["boundsAlphaThreshold"] != 8
+                or image.get("artStatus") not in ("generated-unvalidated", "existing-unvalidated")
+                or image.get("canonicalFidelity") != "not-certified-1-to-1"
+                or any(type(image.get(key)) is not int or image[key] <= 0 for key in ("width", "height", "bytes"))
+                or not isinstance(image.get("sha256"), str) or not re.fullmatch(r"[a-f0-9]{64}", image["sha256"])
+                or not isinstance(image.get("sourceUrls"), list)
+                or any(not isinstance(url, str) or not url.startswith(("https://", "http://")) for url in image["sourceUrls"])
+                or not isinstance(image.get("bounds"), dict)
+                or set(image["bounds"]) != {"x", "y", "width", "height"}
+                or any(type(value) is not int for value in image["bounds"].values())
+                or not isinstance(image.get("pivot"), dict) or set(image["pivot"]) != {"x", "y"}
+                or any(not finite_number(image["pivot"].get(key)) or not 0 <= image["pivot"][key] <= image[dimension]
+                       for key, dimension in (("x", "width"), ("y", "height")))):
+            raise ValueError(f"Invalid hunt-support source image or bounds contract: {ident}")
+        data = native.read_bytes()
+        if len(data) != image["bytes"] or hashlib.sha256(data).hexdigest() != image["sha256"]:
+            raise ValueError(f"Hunt-support source byte integrity mismatch: {ident}")
+        measured = png_alpha_summary(data, bounds_alpha_min=bindings["boundsAlphaMinimum"])
+        if any(measured[key] != image[key] for key in ("width", "height", "bounds")):
+            raise ValueError(f"Hunt-support source geometry mismatch: {ident}")
+        asset = {"id": ident, "src": f"/assets/produced-arsenal/{ident}.png",
+                 "width": image["width"], "height": image["height"], "bounds": image["bounds"],
+                 "boundsAlphaMinimum": bindings["boundsAlphaMinimum"], "pivot": image["pivot"],
+                 "pivotStatus": "measured-alpha-bounds-working-grip", "registration": registration,
+                 "sha256": image["sha256"], "bytes": image["bytes"], "referenceIds": spec["referenceIds"],
+                 "sourceUrls": image["sourceUrls"], "revisionOf": None,
+                 "artStatus": "generated-unvalidated", "canonicalFidelity": "not-certified-1-to-1"}
+        entry = {"id": ident, "label": spec["label"], "family": spec["family"], "character": spec["character"],
+                 "binding": binding, "referenceIds": asset["referenceIds"], "sourceUrls": asset["sourceUrls"],
+                 "defaultAssetId": ident, "visuals": [{"assetId": ident, "role": "main", "state": "default"}],
+                 "grouping": bindings["grouping"], "note": spec["note"], "artStatus": "generated-unvalidated",
+                 "canonicalFidelity": "not-certified-1-to-1", "balanceSource": "la-longue-chasse-game-design"}
+        assets.append(asset)
+        additions.append(entry)
+    combined = {**result, "assets": [*result["assets"], *assets], "entries": [*result["entries"], *additions]}
+    for field in ("assets", "entries"):
+        unique_by(combined[field], "id", "hunt-support " + field + " across production sources")
+    return retain_installed_arsenal_order(combined, root)
+
+
+def build_runtime_catalogue(inventory, assets, root=ROOT):
+    return include_hunt_support_arsenal(
+        include_modular_weapon_arsenal(include_user_variant_arsenal(build(inventory, assets), root), root), root)
+
+
+def hunt_support_receipt(result):
+    """Retain the V4 handoff as a generated receipt, never a second injection."""
+    identities = ("clan-wing-scout-original", "wolf-trace-syringe", "wolf-cleaner")
+    receipt = {"schemaVersion": 1, "lot": "hunt-support-v1",
+               "sourceManifest": "app/game/data/huntSupportArtV1.json",
+               "sourceBindings": "production/hunt-support-v1/arsenal-bindings.json",
+               "sourceNote": "Generated from the native image receipt and shared bindings. Support bounds retain alpha > 8 (minimum 9); historical arsenal bounds retain minimum 128. Native PNG bytes, pivots and registration remain unchanged."}
+    for field in ("assets", "entries"):
+        records = unique_by([row for row in result[field] if row["id"] in identities], "id", "generated support " + field)
+        if set(records) != set(identities):
+            raise ValueError("Generated support receipt must contain all three identities")
+        receipt[field] = [records[ident] for ident in identities]
+    return receipt
+
+
+def verify_hunt_support_receipt(result, path):
+    expected = json.dumps(hunt_support_receipt(result), ensure_ascii=False, indent=2) + "\n"
+    if not path.is_file() or path.read_text() != expected:
+        raise ValueError("Hunt-support receipt is stale; run scripts/build-produced-arsenal-manifest.py")
+    return {"verifiedHuntSupportRecords": 3}
+
+
+def png_alpha_summary(data, include_legacy_stats=False, bounds_alpha_min=128):
     """Read native non-interlaced RGBA8 alpha with stdlib only. No PNG is rewritten."""
+    if type(bounds_alpha_min) is not int or not 1 <= bounds_alpha_min <= 255:
+        raise ValueError("Invalid native bounds alpha minimum")
     if data[:8] != b"\x89PNG\r\n\x1a\n":
         raise ValueError("Invalid PNG signature")
     position, compressed, header = 8, bytearray(), None
@@ -650,10 +790,10 @@ def png_alpha_summary(data, include_legacy_stats=False):
         elif filter_kind != 0:
             raise ValueError("Invalid PNG scanline filter")
         minimum, maximum = min(minimum, min(alpha)), max(maximum, max(alpha))
-        occupied = [x for x, value in enumerate(alpha) if value >= 128]
+        occupied = [x for x, value in enumerate(alpha) if value >= bounds_alpha_min]
         if occupied:
             left, right, top, bottom = min(left, occupied[0]), max(right, occupied[-1] + 1), min(top, y), y + 1
-            visible += len(occupied)
+        visible += len(occupied) if bounds_alpha_min == 128 else sum(value >= 128 for value in alpha)
         if include_legacy_stats:
             positive = [x for x, value in enumerate(alpha) if value > 0]
             positive_pixels += len(positive)
@@ -664,6 +804,8 @@ def png_alpha_summary(data, include_legacy_stats=False):
         previous = alpha
     if minimum != 0 or maximum < 128:
         raise ValueError("PNG must contain both a transparent background and visible pixels")
+    if right <= left or bottom <= top:
+        raise ValueError("PNG has no pixels at the declared bounds alpha minimum")
     result = {"width": width, "height": height, "alpha128Pixels": visible,
               "bounds": {"x": left, "y": top, "width": right - left, "height": bottom - top}}
     if include_legacy_stats:
@@ -688,7 +830,7 @@ def verify_native_files(result, root=ROOT):
         data = path.read_bytes()
         if len(data) != asset["bytes"] or hashlib.sha256(data).hexdigest() != asset["sha256"]:
             raise ValueError(f"Native byte integrity mismatch for {asset['id']}")
-        summary = png_alpha_summary(data)
+        summary = png_alpha_summary(data, bounds_alpha_min=asset.get("boundsAlphaMinimum", 128))
         for key in ("width", "height", "bounds"):
             if summary[key] != asset[key]:
                 raise ValueError(f"Native {key} mismatch for {asset['id']}")
@@ -745,16 +887,22 @@ if __name__ == "__main__":
     parser.add_argument("--inventory", type=Path, default=SOURCE_DIRECTORY / "inventory.json")
     parser.add_argument("--assets", type=Path, default=SOURCE_DIRECTORY / "native-assets.json")
     parser.add_argument("--out", type=Path, default=ROOT / "app/game/data/producedArsenal.json")
+    parser.add_argument("--support-receipt", type=Path, default=ROOT / "production/hunt-support-v1/compiled-arsenal.json",
+                        help="Generated support handoff to write or verify alongside the catalogue")
     parser.add_argument("--check", action="store_true", help="Verify catalogue freshness and every native PNG, without writing")
     args = parser.parse_args()
     try:
-        result = include_modular_weapon_arsenal(include_user_variant_arsenal(build(json.loads(args.inventory.read_text()), json.loads(args.assets.read_text()))))
+        result = build_runtime_catalogue(json.loads(args.inventory.read_text()), json.loads(args.assets.read_text()))
         encoded = json.dumps(result, ensure_ascii=False, indent=2) + "\n"
         if args.check:
             if not args.out.exists() or args.out.read_text() != encoded:
                 raise ValueError("Runtime catalogue is stale; run scripts/build-produced-arsenal-manifest.py")
-            verification = {**verify_native_files(result), **verify_generation_handoffs(result)}
+            verification = {**verify_hunt_support_receipt(result, args.support_receipt),
+                            **verify_native_files(result), **verify_generation_handoffs(result)}
         else:
+            support_encoded = json.dumps(hunt_support_receipt(result), ensure_ascii=False, indent=2) + "\n"
+            args.support_receipt.parent.mkdir(parents=True, exist_ok=True)
+            args.support_receipt.write_text(support_encoded)
             args.out.parent.mkdir(parents=True, exist_ok=True)
             args.out.write_text(encoded)
             verification = {}

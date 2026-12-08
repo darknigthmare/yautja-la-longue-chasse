@@ -5,7 +5,8 @@ import { lastLooksEarthMarker } from "./systems/lastLooksFieldSites";
 import { useEffect, useId, useRef, type CSSProperties, type KeyboardEvent } from "react";
 import HomeworldModularHunter from "./HomeworldModularHunter";
 import EarthHiveGauge from "./EarthHiveGauge";
-import EarthCongoVoiceBank from "./EarthCongoVoiceBank";
+import EarthCongoVoiceBank, { type EarthCongoVoiceBankHandle } from "./EarthCongoVoiceBank";
+import { congoCapturedFrequencyV270 } from "./systems/earthCongoVoice";
 import EarthHumanNewsV211 from "./EarthHumanNewsV211";
 import EarthFieldManualV211 from "./EarthFieldManualV211";
 import EarthPackOuting from "./EarthPackOuting";
@@ -127,6 +128,7 @@ export default function EarthFieldPanel({ contract, view, indice, appearance, lo
   onOrder(order: EarthFieldOrder): boolean;
 }) {
   const transmitButton = useRef<HTMLButtonElement>(null);
+  const voiceBank = useRef<EarthCongoVoiceBankHandle>(null);
   const board = useRef<HTMLDivElement>(null);
   const mask = useLastLooksAvailable() ? lastLooksEarthMarker(contract) : null;
   const nearMask = mask && view.lane === mask.lane && view.x === mask.x;
@@ -140,7 +142,12 @@ export default function EarthFieldPanel({ contract, view, indice, appearance, lo
   const congo = contract.id === "T-CT-07A";
   const imitates = congo && goal?.id === "imitation";
   const position = { "--field-columns": Math.max(...contract.tiles.map(row => row.length)) } as CSSProperties;
-  const send = (command: EarthFieldCommand) => onOrder({ kind: "field-act", command });
+  const send = (command: EarthFieldCommand) => {
+    const accepted = onOrder({ kind: "field-act", command });
+    const frequency = congoCapturedFrequencyV270(contract.id, goal?.id, command.kind, accepted);
+    if (frequency) voiceBank.current?.capture(frequency);
+    return accepted;
+  };
 
   if (contract.pack && view.pack) return <EarthPackOuting site={contract.pack} view={view} blocked={blocked} send={send} />;
 
@@ -241,7 +248,7 @@ export default function EarthFieldPanel({ contract, view, indice, appearance, lo
         <section className={styles.objective} aria-label="Objectif de terrain" data-earth-field-goal={goal?.id}>
           <h3>{goal?.label ?? (contract.hunt?.duel?.surrenderRequired && view.hunt?.phase === "honored" ? "Ramener les caisses au dépôt"
             : view.hunt?.phase === "secured" || view.hunt?.phase === "honored" ? "Ramener la preuve au dépôt" : "Rejoindre un dépôt avec le relevé")}</h3>
-          {congo && <EarthCongoVoiceBank view={view} blocked={blocked} canTransmit={imitates && !blocker}
+          {congo && <EarthCongoVoiceBank ref={voiceBank} key={contract.id} view={view} blocked={blocked} canTransmit={imitates && !blocker}
             volume={voiceVolume} transmitButton={transmitButton} onTransmit={choice => send({ kind: "interact", choice })} />}
           {contract.id === "T-CT-19A" && goal?.choices?.some(choice => choice.id === "honorer") && <EarthGiftIndexV211 />}
           {(goal?.id === "marque" || goal?.id === "gravures") && goal.at.x === view.x && goal.at.lane === view.lane

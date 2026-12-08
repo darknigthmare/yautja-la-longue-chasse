@@ -206,7 +206,7 @@ substitution.
 | Mallette de nettoyage Wolf | **Raccordée en V3** au poste de reconnaissance : deux nouvelles images ouverte/fermée, dépôt des deux consommables, ravitaillement à 2/3 marques par dose, emport dans les slots et restitution du reliquat. Les 222 fiches d’arsenal sont inchangées ; aucune fiche autonome de mallette n’est ajoutée. | Recette finale suivie dans [la note V3](hunt-support-continuation-v3.md). Les PNG restent `generated-unvalidated` ; aucune fidélité 1:1 certifiée. |
 | Fusil propre à Machiko | L’annonce NECA série 18 atteste un fusil ; aucune entrée de `producedArsenal` ne porte Machiko. Le personnage et des données de combat existent ailleurs, notamment `pitFinishersV80.json`. | Extraire une fiche d’arme autonome pour l’armurerie si souhaité ; ne pas annoncer que Machiko est absente de tout le projet. |
 | Autres accessoires Feral | Le [set ULTRAmate](https://store.necaonline.com/collections/latest-drops/products/prey-ultramate-feral-predator-7-inch-scale-action-figure) mentionne notamment sac magnétique, boules-filets, clamps et détonateur. `figuresComicsV195.ts` les cite déjà, mais ils n’ont pas de fiches autonomes dans `producedArsenal`. | Vérifier les usages représentés et décider d’éventuelles interactions dédiées ; les familles génériques de filet ou de soin ne prouvent pas la livraison de chacun de ces objets. |
-| Animation et fidélité des compagnons | Les nouveaux chiens ont quatre poses droites, dont deux pour la marche ; les gauches sont des miroirs, et aucune pose de mort nouvelle n’est fournie. | Dessins complémentaires et revue à l’échelle réelle. La logique de déplacement ne certifie pas l’anatomie ou une animation complète. |
+| Animation et fidélité des compagnons | V4 porte chaque molosse à sept dessins droits : repos, deux foulées, morsure, flair, alerte et posture couchée pour le décès. Les gauches restent des miroirs. | La revue du renderer à l’échelle réelle est faite ; une animation complète et la validation artistique humaine restent ouvertes. Les tests ne certifient pas la fidélité canonique. |
 | Revue artistique globale | Les 222 fiches gardent les statuts de génération non validée et de fidélité 1:1 non certifiée. | Validation visuelle humaine des proportions, faces cachées, ancrages et silhouettes. Une compilation ou un test vert n’effectue pas cette validation. |
 
 Ce relevé définit des écarts vérifiables du catalogue et du lot. Il ne permet
@@ -255,3 +255,16 @@ La suite utilise les [services V2](hunt-support-facilities-v2.md), les
 [doses persistantes V3](field-supply-v3.md) et les
 [longueurs de chaîne V3](hound-leash-controls-v3.md). Elle ne remplace pas ce
 relevé par une promesse d’arsenal exhaustif.
+
+## 10. Actualisation V4 — 8 décembre 2026
+
+Les comptes d’images des premières sections décrivent le lot V1. La
+[continuation V4](hunt-support-continuation-v4.md) ajoute six PNG natifs de molosses
+et porte le manifeste de soutien de 19 à 25 ressources, sans ajouter de nouvelle
+fiche d’arme ou de compagnon. Le catalogue reste à 222 fiches et 243 ressources.
+
+Pister utilise désormais des empreintes constatées et les relevés Wolf réellement
+validés, avec perte de piste et blocage. Les ordres des éclaireurs acceptent un point
+choisi dans la scène et une réserve calculée pour le trajet. Le générateur du
+catalogue inclut maintenant le handoff des trois objets V1, et leurs miniatures
+manquantes sont produites. Les autres écarts du tableau restent ouverts.

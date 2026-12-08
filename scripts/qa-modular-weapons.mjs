@@ -13,7 +13,8 @@ const screenshotSelection=process.env.YAUTJA_WEAPON_QA_SCREENSHOTS?.split(',');
 const baseSource=process.env.YAUTJA_WEAPON_BASE_CHECKOUT;
 const baseTree=new Map(execFileSync('git',['ls-tree','-r','HEAD','--','public'],{cwd:root,encoding:'utf8',maxBuffer:32*1024*1024}).split('\n').filter(Boolean).map(l=>{const [meta,p]=l.split('\t');return[p,meta.split(' ')[2]];}));
 const bundle=await build({absWorkingDir:root,entryPoints:['tests/browser/modular-weapons.fixture.tsx'],bundle:true,write:false,
-  platform:'browser',format:'iife',jsx:'automatic',target:'es2022',external:['/game/*','/assets/*'],outfile:'/tmp/modular-weapons-qa/fixture.js',logLevel:'silent'});
+  platform:'browser',format:'iife',jsx:'automatic',target:'es2022',define:{'process.env.NODE_ENV':'"production"'},
+  external:['/game/*','/assets/*'],outfile:'/tmp/modular-weapons-qa/fixture.js',logLevel:'silent'});
 const js=bundle.outputFiles.find(f=>f.path.endsWith('.js')),css=bundle.outputFiles.find(f=>f.path.endsWith('.css'));
 const html='<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Yautja modular weapons QA</title><link rel="stylesheet" href="/fixture.css"><style>body{margin:0;padding:24px;background:#0b1412;color:#edf6ee;font:16px Arial,sans-serif}header{border-bottom:1px solid #576749;margin-bottom:20px}header>p:first-child{color:#d1bd7c;letter-spacing:.18em;font-size:12px}h1{font-size:30px}a{color:#d2ddb4}button,select{font:inherit;margin:5px;padding:8px;color:#e4eedb;background:#24372c;border:1px solid #748367;border-radius:4px}button{cursor:pointer}.workbench{display:grid;grid-template-columns:1.6fr 1fr;gap:24px}.workbench>section{min-width:0;padding:16px;border:1px solid #50624b;border-radius:12px;background:#142019}.rig{height:440px}select{max-width:100%}@media(max-width:700px){body{padding:10px}.workbench{display:block}.workbench>section{margin-bottom:14px}.rig{height:320px}h1{font-size:23px}}</style><div id="root"></div><script src="/fixture.js"></script></html>';
 const missing=new Set(),materialized=new Set(),served=new Set(),errors=[],results=[],rendererDiagnostics=[];
@@ -51,15 +52,19 @@ try{
   browser=await chromium.launch({executablePath:process.env.YAUTJA_WEAPON_CHROMIUM??'/usr/bin/chromium',headless:true,args:['--no-sandbox']});
   const page=await browser.newPage({viewport:{width:1440,height:1100}});page.on('pageerror',e=>errors.push(String(e)));
   const cdp=await page.context().newCDPSession(page);
-  await page.goto(base);await page.locator('[data-qa-model]').waitFor();
+  // A sparse base checkout may fetch original rig sprites from Git during the first load.
+  // Keep the normal navigation budget unless this explicit restoration mode is enabled.
+  await page.goto(base,{timeout:process.env.YAUTJA_WEAPON_FETCH_BASE==='1'?180000:30000});await page.locator('[data-qa-model]').waitFor();
   assert.equal(await page.locator('[data-produced-parts] [data-weapon-part]').count(),0,'closed catalogue inspectors do not mount native parts');
   const kits=JSON.parse(readFileSync(resolve(root,'app/game/data/modularWeaponKits.json'),'utf8')).kits;
   for(const kit of kits){
     await page.locator('[data-qa-model]').selectOption(kit.id);await page.locator('[data-qa-equip]').click();
     await page.waitForFunction(()=>[...document.querySelectorAll('[data-qa-rig] img')].every(i=>i.complete&&i.naturalWidth>0));
     const state=JSON.parse(await page.locator('[data-qa-state]').textContent());
-    assert.ok(Object.values(state.appearance.producedArsenalSelections).includes(kit.id),kit.id);
+    assert.ok(Object.values(state.appearance.producedArsenalSelections).includes(kit.modelId),kit.id);
     assert.equal(await page.locator(`.workbench [data-modular-weapon="${kit.id}"] [data-weapon-part]`).count(),kit.parts.length);
+    const catalogueView=page.locator(`[data-produced-arsenal="${kit.modelId}"] [data-produced-view="${kit.visualId}"]`);
+    if(await catalogueView.count())await catalogueView.click();
     const catalogueParts=page.locator(`[data-produced-parts="${kit.modelId}"]`);
     await catalogueParts.locator(':scope > summary').click();
     await page.waitForFunction(id=>{
@@ -87,9 +92,11 @@ try{
     await inspect.getByLabel('Examiner une pièce').selectOption('');
     await inspect.getByRole('button',{name:'Afficher les pivots',exact:true}).click();
     await inspect.getByRole('button',{name:'Pièces écartées',exact:true}).click();
-    await inspect.getByLabel('Déploiement',{exact:true}).focus();
-    await page.keyboard.press('Home');
-    await page.keyboard.press('End');
+    const deployment=inspect.getByLabel('Déploiement',{exact:true});
+    assert.equal(await deployment.count(),kit.parts.some(p=>p.joint.type==='hinge'||p.joint.type==='slide')?1:0,kit.id+' applicable deployment control');
+    if(await deployment.count()){
+      await deployment.focus();await page.keyboard.press('Home');await page.keyboard.press('End');
+    }
     await inspect.getByRole('button',{name:'Assemblage',exact:true}).click();
     await page.locator('[data-qa-facing]').click();await page.locator('[data-qa-blades]').click();
     if(kit.id==='feral-wrist-shield')await page.locator('[data-qa-aim]').click();
@@ -119,7 +126,7 @@ try{
   assert.deepEqual(errors,[]);assert.deepEqual([...missing],[]);
 }catch(e){failure=String(e);console.error(failure);}
 finally{
-  const report={status:failure?'FAIL':'PASS',browser:browser?.version(),failure,results,errors,missing:[...missing],served:served.size,
+  const report={status:failure?'FAIL':'PASS',browser:browser?.version(),reactEnvironment:'production',failure,results,errors,missing:[...missing],served:served.size,
     materializedBaseAssets:[...materialized],notes:'Production components and durable reducer/serializer in an isolated unlocked fixture; not a complete campaign playthrough.'};
   writeFileSync(resolve(out,'verification.json'),JSON.stringify(report,null,2)+'\n');
   if(browser)await browser.close();await new Promise(r=>server.close(r));

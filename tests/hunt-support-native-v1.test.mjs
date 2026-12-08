@@ -18,6 +18,10 @@ const bundle = await build({ stdin: { contents: source.replace("export default f
   export * from './systems/weaponModelGameplay';
   export * from './systems/huntScoutV1';
   export * from './systems/huntingHoundsV147';
+  export {createTrackMark} from './systems/huntSystems';
+  export {huntHoundPoseV4} from './huntHoundMotionV4';
+  export {huntHoundCollarMetadataOffsetV4} from './huntHoundArtV1';
+  export {createFieldGadgetsV1, FIELD_GADGET_SAMPLE_SECONDS_V1, FIELD_GADGET_OBSERVATION_SECONDS_V1} from './systems/fieldGadgetsV1';
   export function decodeSupportCheckpointJson(text) { return deserializeActiveHuntCheckpoint(JSON.parse(text)); }
 `, resolveDir: root + "app/game", loader: "tsx" }, bundle: true, write: false, format: "cjs", platform: "node",
   jsx: "automatic", loader: { ".module.css": "empty" }, external: ["react", "react/jsx-runtime", "react-dom"], logLevel: "silent" });
@@ -239,6 +243,29 @@ function nativeHoundFixture(facing = 1, catalogueId = "original-companion-05") {
   return f;
 }
 
+/** Fixed native footprint with an already acquired Wolf reading, opposite the
+ * hunter's travel. This chain fixture seeds an observation snapshot rather than
+ * testing the syringe interaction. Its owner is inactive and elsewhere: no
+ * live enemy position supplies the destination. */
+function opposedHoundFootprint(f, facing) {
+  f.enemy.active = false;
+  f.enemy.x = f.state.player.x + facing * 700;
+  const floor = f.state.world.floorY;
+  const track = m.createTrackMark({ id: "opposed-chain-footprint", sourceId: f.enemy.id,
+    position: { x: f.state.houndFieldV147.x - facing * 400, y: floor }, facing: -facing,
+    velocityX: -facing * 120, elapsedSeconds: f.state.elapsed,
+    surface: { id: "chain-fixture-mud", x: 0, y: floor, width: f.state.world.width, height: 20,
+      material: "mud", footprintPersistenceSeconds: 30, scentRetention: 1, movementMultiplier: 1, baseNoise: 0.1, mudDepth: 0.4 },
+    mud: { coating: 0.2, wetness: 0.3, thermalVisibility: 1, cloakShimmer: 0, footprintMultiplier: 1, scentMultiplier: 1 } });
+  f.state.tracks = [{ ...track, ownerId: f.enemy.id }];
+  const now = f.state.elapsed, traceId = `track:${track.id}`, signature = `owner:${track.sourceId}`;
+  f.state.fieldGadgetsV1 = { ...m.createFieldGadgetsV1(f.state.insertion.runId, f.state.world.missionId), elapsed: now,
+    sample: { traceId, signature, sampledAt: now, expiresAt: now + m.FIELD_GADGET_SAMPLE_SECONDS_V1 },
+    observations: [{ traceId, sourceId: track.sourceId, signature, x: track.x, y: track.y,
+      createdAt: track.createdAtSeconds, observedAt: now, expiresAt: now + m.FIELD_GADGET_OBSERVATION_SECONDS_V1 }] };
+  return track;
+}
+
 test("native leash stays bound to the real rig hand during prolonged walking in both directions", () => {
   for (const facing of [-1, 1]) {
     const f = nativeHoundFixture(facing), startX = f.state.player.x;
@@ -280,12 +307,12 @@ test("native leash pause cancels a queued release and checkpoint retains the sam
 test("opposed native tracking and player walking actually tension the chain without gaining length from rig pose changes", () => {
   for (const facing of [-1, 1]) {
     const f = nativeHoundFixture(facing);
-    f.enemy.x = f.state.player.x - facing * 700;
-    // Keep this living scent target at its chosen position through the native AI.
-    // Otherwise its mission patrol bounds move it close enough to finish tracking.
-    f.enemy.restrainedUntil = f.state.elapsed + 1000;
-    f.enemy.lastTrackAt = f.state.elapsed;
+    const footprint = opposedHoundFootprint(f, facing);
     m.updateHoundV147(f.state, f.mission, f.input, 1 / 60, "track", null, f.save.appearance);
+    assert.equal(f.state.houndTrackingV4.target?.traceId, `track:${footprint.id}`);
+    assert.equal(f.state.houndTrackingV4.target?.x, footprint.x);
+    assert.equal(f.state.houndTrackingV4.target?.origin, "wolf");
+    assert.notEqual(f.state.houndTrackingV4.target?.x, f.enemy.x);
     const completed = f.state.houndFieldV147.ordersCompleted;
     f.input.keyboardHeld.add(facing === 1 ? "right" : "left");
     let tautFrames = 0;
@@ -306,14 +333,21 @@ test("opposed native tracking and player walking actually tension the chain with
 });
 
 test("both film hounds keep their actual neck socket attached through mirrored turns and taut native walking", () => {
-  for (const [catalogueId, neckX, neckY] of [["tracker-hound-2010", 26, -30], ["user-preddog-2018", 27, -31]]) {
+  for (const catalogueId of ["tracker-hound-2010", "user-preddog-2018"]) {
     for (const facing of [-1, 1]) {
       const f = nativeHoundFixture(facing, catalogueId);
       const verify = label => {
         const field = f.state.houndFieldV147, leash = field.leashV1;
         const actual = m.nativeHoundLeashEnvironmentV1(f.state, f.save.appearance);
-        const neck = { x: field.x + neckX * f.state.houndFacingV147, y: field.y + neckY };
-        assert.deepEqual(plain(actual.collarOffset), { x: neckX * f.state.houndFacingV147, y: neckY });
+        // Expected neck comes from the independently tested bitmap renderer's
+        // pose/metadata contract, not HuntCanvas's native environment adapter.
+        const phase = m.huntHoundPoseV4({ motion: f.state.houndMotionV4, dead: field.dead,
+          biteCooldown: field.biteCooldown, trackingPhase: f.state.houndTrackingV4?.phase });
+        const offset = m.huntHoundCollarMetadataOffsetV4(catalogueId, {
+          phase, facing: f.state.houndFacingV147, gaitDistance: f.state.houndMotionV4?.distance });
+        assert.ok(offset, `${catalogueId}: the selected bitmap has a neck registration`);
+        const neck = { x: field.x + offset.x, y: field.y + offset.y };
+        assert.deepEqual(plain(actual.collarOffset), plain(offset));
         assert.equal(leash?.attached, true, `${catalogueId} ${facing}, ${label}: a clear ground turn preserves the leash`);
         assert.ok(Math.hypot(actual.hand.x - leash.hand.x, actual.hand.y - leash.hand.y) < 0.1,
           `${catalogueId} ${facing}, ${label}: hand drift`);
@@ -336,10 +370,12 @@ test("both film hounds keep their actual neck socket attached through mirrored t
       assert.equal(f.state.elapsed, initialTime);
       assert.equal(f.state.houndFieldV147.leashV1.carrySeconds, initialCarry);
 
-      f.enemy.x = f.state.player.x - facing * 700;
-      f.enemy.restrainedUntil = f.state.elapsed + 1000;
-      f.enemy.lastTrackAt = f.state.elapsed;
+      const footprint = opposedHoundFootprint(f, facing);
       m.updateHoundV147(f.state, f.mission, f.input, 1 / 60, "track", null, f.save.appearance);
+      assert.equal(f.state.houndTrackingV4.target?.traceId, `track:${footprint.id}`);
+      assert.equal(f.state.houndTrackingV4.target?.x, footprint.x);
+      assert.equal(f.state.houndTrackingV4.target?.origin, "wolf");
+      assert.notEqual(f.state.houndTrackingV4.target?.x, f.enemy.x);
       f.input.keyboardHeld.add(facing === 1 ? "right" : "left");
       let tautFrames = 0;
       for (let frame = 0; frame < 180; frame++) {

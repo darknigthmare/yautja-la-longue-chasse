@@ -91,6 +91,51 @@ test("loss of link, deployment and recovery distance produce usable command gate
   assert.equal(buttons(render(grounded, { owner: { x: 310, y: 265, facing: 1 } }))[0].disabled, false);
 });
 
+test("point selection invokes the host picker first, then sends a copied selected world point for either order", () => {
+  const state = make(), commands = [], requests = [];
+  const props = { scout: state, kind: state.kind, owner, onCommand: command => commands.push(command),
+    onRequestTarget: type => requests.push(type) };
+  const find = (element, command) => {
+    if (!element || typeof element !== "object") return null;
+    if (element.props?.["data-scout-command"] === command) return element;
+    return [element.props?.children].flat(Infinity).map(child => find(child, command)).find(Boolean);
+  };
+  const choosing = m.HuntScoutOrdersV1(props);
+  find(choosing, "scout").props.onClick(); find(choosing, "patrol").props.onClick();
+  assert.deepEqual(requests, ["scout", "patrol"]); assert.deepEqual(commands, []);
+  const target = { x: 437, y: 112 }, selected = m.HuntScoutOrdersV1({ ...props, target });
+  find(selected, "scout").props.onClick(); find(selected, "patrol").props.onClick();
+  assert.deepEqual(commands, [{ type: "scout", point: { x: 437, y: 112 } }, { type: "patrol", point: { x: 437, y: 112 } }]);
+  commands[0].point.x = 0;
+  assert.deepEqual(target, { x: 437, y: 112 }); assert.deepEqual(commands[1].point, target);
+  find(selected, "choose-point").props.onClick(); assert.deepEqual(requests, ["scout", "patrol", "scout"]);
+});
+
+test("selected-point previews show actual reserve and refuse only the blocked order", () => {
+  const state = make(), target = { x: 430, y: 168 };
+  const world = { owner, targets: [], obstacles: [{ x: 490, y: 100, width: 30, height: 100 }],
+    bounds: { minX: 0, maxX: 1800, minY: 0, maxY: 400 } };
+  const orderPreviews = Object.fromEntries(["scout", "patrol"].map(type => [type, m.previewHuntScoutOrderV4(state, { type, point: target }, world)]));
+  const html = render(state, { target, orderPreviews, onRequestTarget() {} });
+  assert.match(html, /Reconnaître ici/); assert.match(html, /Patrouiller ici/); assert.match(html, /Changer de point/);
+  assert.match(html, /réserve minimale \d+ %/); assert.match(html, /retour estimé \d+ s/);
+  assert.match(html, /Aucun passage aérien dégagé pour cet ordre/);
+  assert.equal(buttons(html).find(button => button.command === "scout").disabled, false);
+  assert.equal(buttons(html).find(button => button.command === "patrol").disabled, true);
+  assert.equal(buttons(html).find(button => button.command === "recall").disabled, false);
+  assert.ok(buttons(render(state, { target, orderPreviews, onRequestTarget() {}, disabled: true })).every(button => button.disabled));
+});
+
+test("a disposable point preview describes the spent drone without promising a return or a stock refund", () => {
+  const state = make("witch-scout-drone-phg", { charges: 1, cloaked: true }), target = { x: 430, y: 168 };
+  const world = { owner, targets: [], obstacles: [], bounds: { minX: 0, maxX: 1800, minY: 0, maxY: 400 } };
+  const orderPreviews = { scout: m.previewHuntScoutOrderV4(state, { type: "scout", point: target }, world) };
+  const html = render(state, { target, orderPreviews });
+  assert.match(html, /1 unité en réserve/); assert.match(html, /réserve minimale/);
+  assert.doesNotMatch(html, /retour estimé/); assert.match(html, /Ce drone jetable ne revient pas en réserve/);
+  assert.equal(state.charges, 1);
+});
+
 test("Falconer uses separate native directional images at its physical position without mirroring", () => {
   for (const facing of [-1, 1]) {
     const state = make("falconer-drone", { facing }), art = bank(), c = canvas();

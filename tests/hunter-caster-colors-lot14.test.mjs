@@ -16,6 +16,9 @@ const core = await build({
     'export * from "./app/game/hunterRig.ts";',
     'export * from "./app/game/hunterNativeAccessories.ts";',
     'export * from "./app/game/producedArsenal.ts";',
+    'export * from "./app/game/hunterVisionV269.ts";',
+    'export * from "./app/game/visionCanvas.ts";',
+    'export * from "./app/game/modularWeapons.ts";',
   ].join("\n"), resolveDir: root, loader: "ts" },
   bundle: true, write: false, platform: "node", format: "esm", target: "es2022", logLevel: "silent",
 });
@@ -109,22 +112,27 @@ test("LOT14 the real DOM preview supplies the three pigments to its seven native
   assert.ok(fallback.parts.every(part => JSON.stringify(part.colors) === JSON.stringify(authored)));
 });
 
-test("LOT14 the DOM renderer keeps produced monobloc PNGs outside joint-specific caster recolouring", () => {
+test("LOT14 the DOM renderer keeps produced native models outside joint-specific caster recolouring", () => {
   const entries = api.PRODUCED_ARSENAL.filter(entry => entry.binding.id === "plasma-caster");
   assert.ok(entries.some(entry => entry.id === "boar-removable-shoulder-cannon-neca"));
   for (const entry of entries) {
     const result = renderPreview({ ...appearance, producedArsenalSelections: { "plasma-caster": entry.id } });
     const visual = api.producedArsenalEntryVisual(entry);
-    assert.ok(result.markup.includes(`src="${visual.src}"`), entry.id);
-    assert.ok(!result.parts.some(part => part.src === visual.src), entry.id);
-    assert.deepEqual(result.parts.map(part => part.slot), entry.id === "boar-removable-shoulder-cannon-neca" || entry.id.startsWith("user-ref") || entry.id.startsWith("user-series")
+    const kit = api.modularWeaponKit(visual.id);
+    const sources = kit ? kit.parts.map(part => part.src) : [visual.src];
+    for (const src of sources) {
+      assert.ok(result.markup.includes(`src="${src}"`), `${entry.id}:${src}`);
+      assert.ok(!result.parts.some(part => part.src === src), `${entry.id}:${src}`);
+    }
+    assert.deepEqual(result.parts.map(part => part.slot), api.producedArsenalCasterIncludesMount(visual)
       ? [] : layers.slice(0, 4).map(([slot]) => slot));
   }
 });
 
 const source = await readFile(new URL("../app/game/HuntCanvas.tsx", import.meta.url), "utf8");
 const ast = ts.createSourceFile("HuntCanvas.tsx", source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
-const names = ["applyAffine", "drawRegisteredLayer", "drawProducedArsenalLayer"];
+// Keep the real vision wrappers and their painters together in the extracted runtime.
+const names = ["applyAffine", "drawRegisteredLayer", "drawRegisteredHunterLayer", "drawProducedArsenalLayer", "drawProducedHunterArsenal"];
 const declarations = names.map(name => {
   const node = ast.statements.find(statement => ts.isFunctionDeclaration(statement) && statement.name?.text === name);
   assert.ok(node, `production function ${name}`);

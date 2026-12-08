@@ -93,3 +93,31 @@ for (const phase of ['insertion', 'hunt', 'extraction', 'returned', 'incapacitat
     assert.deepEqual(events, ['scheduled', 'scheduled'], 'l’archivage ne relance pas ensuite la vieille arrivée');
   });
 }
+
+for (const kind of ['legacy', 'hybrid', 'planning']) {
+  test(`rendu de campagne réel : ${kind} sélectionne son moteur et conserve les ports de sortie`, () => {
+    const attribute = nodeWhere(node => ts.isJsxAttribute(node) && node.name.getText(tree) === 'fieldSlot'
+      && node.initializer?.getText(tree).includes('save.reserveHuntV1'));
+    const expression = attribute.initializer.expression.getText(tree);
+    const active = kind === 'planning' ? null : { runId: 'reserve-routing', ...(kind === 'hybrid' ? { hybrid: { version: 2 } } : {}) };
+    const save = { reserveHuntV1: { active } }, legacy = Symbol('legacy'), hybrid = Symbol('hybrid');
+    const onCommand = () => {}, onExit = () => {}, createSceneAudio = () => null, exitRef = { current: null };
+    const environment = { React: { createElement: (type, props) => ({ type, props }) }, save,
+      ReserveHuntFieldV1: legacy, ReserveHuntFieldV2: hybrid, orderReserveHunt: onCommand, returnToMainMenu: onExit,
+      createSceneAudio, reserveFieldExitRef: exitRef, reducedMotionV90: true, settingsOpen: true,
+      archiveRecoveryIssue: null, archiveTransferBusy: false, campaignSaveBusy: false, gameFocusedV89: true,
+      setSettingsOpen() {},
+    };
+    const compiled = ts.transpileModule(`const actual = () => (${expression});`, {
+      compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.None, jsx: ts.JsxEmit.React },
+    }).outputText;
+    const rendered = runInNewContext(`(() => { ${compiled}; return actual(); })()`, environment);
+    if (kind === 'planning') { assert.equal(rendered, undefined); return; }
+    assert.equal(rendered.type, kind === 'hybrid' ? hybrid : legacy);
+    assert.equal(rendered.props.save, save);
+    assert.equal(rendered.props.onCommand, onCommand); assert.equal(rendered.props.onExit, onExit);
+    assert.equal(rendered.props.exitRef, exitRef); assert.equal(rendered.props.externallyPaused, true);
+    assert.equal(rendered.props.reducedMotion, true);
+    assert.equal(rendered.props.createSceneAudio, kind === 'hybrid' ? createSceneAudio : undefined);
+  });
+}

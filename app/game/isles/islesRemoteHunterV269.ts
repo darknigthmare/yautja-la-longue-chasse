@@ -2,6 +2,7 @@ import type {ModularHunterCanvasFrame} from "../HuntCanvas";
 import {solvePredatorLeapRig} from "../hunterLeapPose";
 import type {IslesHunterPresentationViewV269} from "./islesHunterPresentationV269";
 import type {IslesViewEntityV1} from "./islesSceneV1";
+import type {YautjaVocalReceipt} from "../systems/yautjaVocalAudio";
 
 /** Observer-local presentation. Network cosmetics never grant damage, gear, vision,
  * movement or inventory; the existing transport remains owner of world position. */
@@ -12,8 +13,12 @@ export interface IslesRemoteHunterInputV269 {
   nowMs: number;
   seconds: number;
   yaw: number;
+  paused?:boolean;
+  vocalReceipt?:YautjaVocalReceipt|null;
+  /** V270 start/stop events own the voice; a stale V269 pose must not restart it. */
+  vocalManaged?:boolean;
 }
-interface EventTimes {session:string;flashToken:number|null;flashAt:number;faceSeq:number;faceAt:number;deadAtMs:number|null}
+interface EventTimes {session:string;revision:number;flashToken:number|null;flashAt:number;faceSeq:number;faceAt:number;deadAtMs:number|null}
 function renderRemote(input:IslesRemoteHunterInputV269,times:EventTimes|null):IslesViewEntityV1 {
   const {id,state,presentation:view,seconds,yaw}=input;
   const entity:IslesViewEntityV1={id:"remote:"+id,kind:"yautja",x:state.x,y:state.y,z:state.z,facing:state.facing,
@@ -21,13 +26,15 @@ function renderRemote(input:IslesRemoteHunterInputV269,times:EventTimes|null):Is
   if(!view)return entity;
   const frame=view.frame, fresh=view.fresh&&!!frame, facing=Math.sin(state.facing-yaw)>=0?1:-1;
   const age=Math.max(0,Math.min(.25,view.ageMs/1000));
-  const output:ModularHunterCanvasFrame={seconds,pose:fresh?frame!.pose:"idle",phase:fresh?frame!.phase+age*(frame!.pose==="run"?1.8:.25):0,
+  const active=!input.paused&&(state.health??1)>0;
+  const output:ModularHunterCanvasFrame={seconds,paused:input.paused,pose:fresh?frame!.pose:"idle",phase:fresh?frame!.phase+age*(frame!.pose==="run"?1.8:.25):0,
     speed:fresh?frame!.speed*40:0,verticalVelocity:fresh?frame!.verticalVelocity*40:0,facing,
     maskWorn:frame?.maskWorn??!!view.profile.appearance.biomaskId,weaponSlot:frame?.weaponSlot??0,
     weaponChargeSeconds:fresh?frame?.weaponChargeSeconds??0:0,weaponHeat:frame?.weaponHeat??0,plasmaHeat:frame?.plasmaHeat??0,
     aiming:fresh?frame!.aiming:false,aimAngle:frame?.aimAngle??0,bladeExtension:fresh?frame!.bladeExtension:0,
-    maskFlashAt:fresh&&view.maskFlashAt!==null?times?.flashAt??-100:-100,
-    faceCue:fresh&&view.faceCue&&times?{cue:view.faceCue.cue==="breath"?"idle":view.faceCue.cue,at:times.faceAt}:undefined,
+    maskFlashAt:active&&fresh&&view.maskFlashAt!==null?times?.flashAt??-100:-100,
+    faceCue:active&&fresh&&!input.vocalManaged&&view.faceCue&&times?{cue:view.faceCue.cue==="breath"?"idle":view.faceCue.cue,at:times.faceAt}:undefined,
+    vocalReceipt:active&&fresh?input.vocalReceipt:undefined,
     faceIntent:{gaze:fresh&&frame?.aiming?{x:Math.cos(frame.aimAngle)*.7,y:Math.sin(frame.aimAngle)*.7,weight:1}:null,
       exertion:fresh?Math.min(1,Math.max(frame!.speed/10,Math.abs(frame!.verticalVelocity)/17.5)):0}};
   if(fresh&&frame?.leap)output.rigFrame=solvePredatorLeapRig({pose:"idle",worldX:64,worldY:70,scale:1,facing,
@@ -52,9 +59,9 @@ export function createIslesRemoteHuntersV269() {
       const {presentation:view,id,seconds,nowMs}=input;
       let state=events.get(id)??null;
       if(view){
-        if(!state||state.session!==view.session){
+        if(!state||state.session!==view.session||state.revision!==view.revision){
           if(!state&&events.size>=7)return renderRemote({...input,presentation:null},null);
-          state={session:view.session,flashToken:null,flashAt:-100,faceSeq:0,faceAt:-100,deadAtMs:null};events.set(id,state);
+          state={session:view.session,revision:view.revision,flashToken:null,flashAt:-100,faceSeq:0,faceAt:-100,deadAtMs:null};events.set(id,state);
         }
         if(view.maskFlashAt!==null&&view.maskFlashAt!==state.flashToken){state.flashToken=view.maskFlashAt;state.flashAt=seconds-Math.max(0,nowMs/1000-view.maskFlashAt);}
         if(view.faceCue&&view.faceCue.seq!==state.faceSeq){state.faceSeq=view.faceCue.seq;state.faceAt=seconds-Math.max(0,nowMs/1000-view.faceCue.at);}

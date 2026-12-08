@@ -47,6 +47,15 @@ const dependencies = await build({
     'export { settleTribunalReparationHuntV147 } from "./app/game/systems/tribunalReparationHuntV147.ts";',
     'export { getChronicleRank } from "./app/game/systems/clanChronicle.ts";',
     'export { settleQueenHuntMissionV163 } from "./app/game/systems/queenHuntV163.ts";',
+    'export { huntCargoWasExtractedV1 } from "./app/game/systems/huntRetreatV1.ts";',
+    'export { inspectPlayerProstheticsV1, settlePlayerProstheticsHuntV1 } from "./app/game/systems/playerProstheticsV1.ts";',
+    'export { confirmedMainlineYearV1 } from "./app/game/systems/galacticChronologyV1.ts";',
+    'export { historicalDepartureOnArrivalV1 } from "./app/game/systems/historicalDepartureV1.ts";',
+    'export { temporalDepartureWarningV1, temporalDeparturePreflightBlockV1, temporalHistoricalSaveIntegrityV1, temporalConsentMatchesV1, temporalWarningFingerprintV1 } from "./app/game/systems/temporalDepartureWarningV1.ts";',
+    'export { normalizeSpaceRoutesV159, inspectSpaceRoutesV159 } from "./app/game/systems/spaceRoutesV159.ts";',
+    'export { currentSpaceRescueRecoveryR1EH } from "./app/game/systems/spaceRescueRecoveryPresenceR1EH.ts";',
+    'export { spaceRescuePlayerPresenceR1EE } from "./app/game/systems/spaceRescuePresenceR1EE.ts";',
+    'export { activeSpaceRescuePresenceR1EF } from "./app/game/systems/spaceRescuePresenceR1EF.ts";',
   ].join('\n'), resolveDir: fileURLToPath(new URL('../', import.meta.url)), loader: 'ts' },
   bundle: true, write: false, format: 'iife', globalName: 'ShipFlowDependencies', platform: 'node', logLevel: 'silent',
 });
@@ -102,6 +111,8 @@ function fixture() {
     // Adult campaign fixture has no uncertain nursery transaction.
     nurseryWriteAttemptRef: { current: null },
     pendingSocialWriteRef: { current: null },
+    pendingTemporalProgressionRefV1: { current: null },
+    setPendingTemporalProgressionV1(value) { environment.pendingTemporalProgressionRefV1.current = value; },
     supportServiceDraftRef: { current: null },
     setSupportServiceWriteBlockedV2() {},
     unreadableHuntRecoveryV2: null,
@@ -179,7 +190,7 @@ function fixture() {
   environment.selectedMission = environment.MISSIONS.find(item => item.id === MISSION_ID);
   environment.entry = { ownerCreatedAt: environment.save.createdAt };
   environment.saveRef = { current: environment.save };
-  for (const name of ['isJsonObject', 'huntConfiguration', 'normalizeHuntConfiguration', 'explorationWriteFailure']) environment[name] = namedFunction(name, environment);
+  for (const name of ['isJsonObject', 'huntConfiguration', 'normalizeHuntConfiguration', 'explorationWriteFailure', 'rescuePhysicalActivityRefusalR1EE']) environment[name] = namedFunction(name, environment);
   environment.clearHuntSession = callback("clearHuntSession", environment);
   environment.reconcileHuntWrite = callback("reconcileHuntWrite", environment);
   environment.persistSocialProgress = callback("persistSocialProgress", environment);

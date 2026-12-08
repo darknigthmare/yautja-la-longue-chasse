@@ -1,8 +1,8 @@
 import type { FieldSpecimenV112 } from "./harvestInventoryV112";
 
-/** Original project balancing. Parts are explicit per species; a human, synth,
- * plant or unknown actor never receives a universal hide/meat/skull table. */
-export type AnatomyActionV112 = "harvest-hide" | "harvest-tissue" | "harvest-bone";
+/** Original project balancing. Parts are explicit per species; there is no
+ * universal human, synthetic, plant or unknown-actor anatomy fallback. */
+export type AnatomyActionV112 = "harvest-hide" | "harvest-tissue" | "harvest-bone" | "harvest-skull";
 export interface AnatomyPartV112 {
   action: AnatomyActionV112; partId: string; label: string; massKg: number;
   volumeUnits: number; seconds: number; requiresFlay: boolean; fragility: number;
@@ -10,7 +10,31 @@ export interface AnatomyPartV112 {
 const hide = (label:string, massKg=2.4):AnatomyPartV112 => ({action:"harvest-hide",partId:"hide",label,massKg,volumeUnits:3,seconds:3.8,requiresFlay:true,fragility:1});
 const tissue = (label:string):AnatomyPartV112 => ({action:"harvest-tissue",partId:"tissue",label,massKg:.4,volumeUnits:1,seconds:2.6,requiresFlay:false,fragility:1.3});
 const bone = (label:string):AnatomyPartV112 => ({action:"harvest-bone",partId:"bone",label,massKg:1.2,volumeUnits:2,seconds:3.4,requiresFlay:false,fragility:.55});
+/** Known armed campaign humans only. A display label, humanoid category or a
+ * V18 equipment partId is never anatomical proof. This new field specimen does
+ * not rename or consume the source's existing equipment trophy. */
+export const HUMAN_SKULL_PREY_IDS_V270 = Object.freeze([
+  // Armed legacy encounter waves in data.ts.
+  "rifle-soldier", "scout", "heavy",
+  // Explicit human combatants in enemyRosterV7.ts (not the synthetic/automaton entries).
+  "colonial-marine", "owlf-commando", "colonial-sniper", "frontier-raider", "corporate-heavy",
+  // ecologyV8.ts describes these opponents' weapons, attacks or combat roles.
+  // Support personnel, the infected colonist and unknown humanoids stay excluded.
+  "oseris-iv--vey-jungle-marine", "oseris-iv--owlf-counterhunter", "oseris-iv--canopy-sniper",
+  "oseris-iv--frontier-poacher", "oseris-iv--corporate-juggernaut",
+  "nivalis-k--ice-salvager", "nivalis-k--cryo-prospector", "nivalis-k--refinery-trooper",
+  "naraka-delta--marsh-poacher", "naraka-delta--mud-sniper",
+  "serekh-9--dune-raider", "serekh-9--silica-miner", "serekh-9--caravan-guard",
+  "serekh-9--corporate-desert-ranger", "serekh-9--fossil-archaeologist",
+  "pelagos-m--pelagic-diver", "pelagos-m--rig-security", "pelagos-m--abyss-harpooner", "pelagos-m--tide-smuggler",
+  "mycora-v--spore-cultist", "mycora-v--quarantine-trooper",
+  "acheron-sigma--relic-raider", "acheron-sigma--mercenary-guardian", "acheron-sigma--ruin-zealot", "acheron-sigma--combat-engineer",
+  "common--colonial-patrol",
+] as const);
+const humanSkull:AnatomyPartV112 = {action:"harvest-skull",partId:"skull",label:"Crâne et colonne",
+  massKg:2.4,volumeUnits:3,seconds:4.2,requiresFlay:false,fragility:.55};
 const entries:readonly [readonly string[], readonly AnatomyPartV112[]][] = [
+  [HUMAN_SKULL_PREY_IDS_V270,[humanSkull]],
   [["hell-hound-stalker","cinder-12--hell-hound-stalker"],[hide("Cuir de chien de chasse"),tissue("Tendon de poursuite")]],
   [["razorback-grazer","nivalis-k--razorback-grazer"],[hide("Peau de brouteur",3.8),bone("Côte dorsale")]],
   [["oseris-iv--vineback-grazer"],[hide("Peau à fibres végétales",3.2),tissue("Ligament dorsal")]],
@@ -79,6 +103,13 @@ export function anatomyPartsV112(speciesId:string):readonly AnatomyPartV112[] {
 export function anatomyPartV112(speciesId:string, action:string):AnatomyPartV112|null {
   return anatomyPartsV112(speciesId).find(part=>part.action===action) ?? null;
 }
+/** Additional admission for the explicit human skull. All historical fauna
+ * parts keep their existing contract; a protected or unworthy human gets no
+ * skull action, even if a caller requests it directly or alters a checkpoint. */
+export function anatomyPartEligibleV112(part:AnatomyPartV112,
+  prey:{kind:string;worthy:boolean;protectedPrey:boolean}):boolean {
+  return part.action!=="harvest-skull" || prey.kind==="human"&&prey.worthy===true&&prey.protectedPrey===false;
+}
 export function anatomyIntegrityV112(loss:unknown):number {
   return typeof loss==="number" && Number.isFinite(loss) ? Math.round(Math.max(0,Math.min(100,100-loss))) : 100;
 }
@@ -102,4 +133,5 @@ export function anatomyBodyMassV112(_speciesId:string,width:number,height:number
 }
 export const ANATOMY_ACTION_LABELS_V112 = Object.freeze({
   "harvest-hide":"Prélever la peau","harvest-tissue":"Prélever le tissu","harvest-bone":"Prélever l'os secondaire",
+  "harvest-skull":"Prélever le crâne et la colonne",
 });

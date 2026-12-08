@@ -23,3 +23,8 @@ art-source/project-recovery-20261117/corpus/** -text -whitespace
 
 # PIT DLC manifests pin the exact bytes of each asset, including JSON files on Windows.
 public/game/dlc/the-pit/pit-*/** -text
+# Preserve these two raw browser failure logs, including tool-emitted final spaces.
+production/modular-weapons-20261207/qa/continuation-20261208b/browser-development-crash.log -text -whitespace
+production/modular-weapons-20261207/qa/continuation-20261208b/browser-launch-unavailable.log -text -whitespace
+# Preserve the recorded pre-integration test failure output without rewriting evidence.
+production/modular-weapons-20261207/qa/continuation-20261208/tests-before-modular-render-expectations.log -text -whitespace

@@ -1,0 +1,61 @@
+TAP version 13
+# node:internal/modules/run_main:107
+#     triggerUncaughtException(
+#     ^
+# AssertionError [ERR_ASSERTION]: native callback is still identifiable:     const invalidResume =
+#     at nativeSlice (file:///workspace/library-files/yautja-runtime-20261208/repository/tests/hunt-support-native-v4.test.mjs:13:10)
+#     at file:///workspace/library-files/yautja-runtime-20261208/repository/tests/hunt-support-native-v4.test.mjs:25:21 {
+#   generatedMessage: false,
+#   code: 'ERR_ASSERTION',
+#   actual: false,
+#   expected: true,
+#   operator: '==',
+#   diff: 'simple'
+# }
+# Node.js v24.22.3
+# Subtest: tests/hunt-support-native-v4.test.mjs
+not ok 1 - tests/hunt-support-native-v4.test.mjs
+  ---
+  duration_ms: 202.786195
+  type: 'test'
+  location: '/workspace/library-files/yautja-runtime-20261208/repository/tests/hunt-support-native-v4.test.mjs:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# node:internal/fs/promises:1345
+#   return new FileHandle(await PromisePrototypeThen(
+#                         ^
+# Error: ENOENT: no such file or directory, open '/workspace/library-files/yautja-runtime-20261208/repository/production/modular-weapons-20261207/spec.json'
+#     at async open (node:internal/fs/promises:1345:25)
+#     at async readFile (node:internal/fs/promises:2003:14)
+#     at async file:///workspace/library-files/yautja-runtime-20261208/repository/tests/produced-arsenal-hunt-runtime.test.mjs:10:40 {
+#   errno: -2,
+#   code: 'ENOENT',
+#   syscall: 'open',
+#   path: '/workspace/library-files/yautja-runtime-20261208/repository/production/modular-weapons-20261207/spec.json'
+# }
+# Node.js v24.22.3
+# Subtest: tests/produced-arsenal-hunt-runtime.test.mjs
+not ok 2 - tests/produced-arsenal-hunt-runtime.test.mjs
+  ---
+  duration_ms: 580.372052
+  type: 'test'
+  location: '/workspace/library-files/yautja-runtime-20261208/repository/tests/produced-arsenal-hunt-runtime.test.mjs:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 0
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 794.811946

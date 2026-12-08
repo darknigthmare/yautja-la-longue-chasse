@@ -1,0 +1,1132 @@
+{
+  "schema": "yautja-audit-reprise/v1",
+  "as_of": "2026-12-08",
+  "review_base_commit": "c81dd0bdafa16cb1952bbb564f79a8708e49854b",
+  "publication_branch": "integration/all-prs-prosthetics-20261208",
+  "publication_status": "Publication et fusion finale à vérifier dans le bilan d’intégration ; cet audit ne les certifie pas.",
+  "review_scope": "Lecture du code, des contrats et des classeurs. Aucun nouveau parcours de jeu ni examen artistique exécuté par cet audit.",
+  "source_scope_note": "Les sources historiques gardent leurs références d’origine. Les sources R lisent le checkout de reprise ; une empreinte en fixe le contenu même si le lien de branche évolue.",
+  "workbooks": [
+    {
+      "path": "production/INVENTAIRE_BIBLE_20261203.xlsx",
+      "sha256": "480cf2bb67a2bcded428424fadf02c75e1c384e06d4ae6655d120f381aeb09c0",
+      "business_date": "2026-12-03",
+      "business_baseline": "843c3e21",
+      "sheets": [
+        {
+          "name": "Synthèse",
+          "rows": 13,
+          "columns": 4
+        },
+        {
+          "name": "Campagne",
+          "rows": 72,
+          "columns": 9
+        },
+        {
+          "name": "Transverses",
+          "rows": 149,
+          "columns": 5
+        },
+        {
+          "name": "Avenants",
+          "rows": 53,
+          "columns": 5
+        },
+        {
+          "name": "Preuves",
+          "rows": 1520,
+          "columns": 3
+        }
+      ],
+      "modified_by_this_audit": false,
+      "campaign_rows": 68,
+      "campaign_statuses": {
+        "Raccordé": 67,
+        "Mission partielle": 1
+      },
+      "partial_mission_ids": [
+        "R2-M017"
+      ],
+      "transverse_rows": 145,
+      "historical_pr_rows": 49,
+      "proof_rows": 1516
+    },
+    {
+      "path": "production/YAUTJA_LOTS_P0_P3_LOT20_20261121.xlsx",
+      "sha256": "0c4eae7493aecf201d592fae92a92150cd95153429aa5b7d927e8fde7893ba9c",
+      "business_date": "2026-12-03",
+      "business_baseline": "843c3e21",
+      "sheets": [
+        {
+          "name": "Synthèse",
+          "rows": 8,
+          "columns": 5
+        },
+        {
+          "name": "P0",
+          "rows": 6,
+          "columns": 7
+        },
+        {
+          "name": "P1",
+          "rows": 9,
+          "columns": 7
+        },
+        {
+          "name": "P2",
+          "rows": 14,
+          "columns": 7
+        },
+        {
+          "name": "P3",
+          "rows": 8,
+          "columns": 7
+        },
+        {
+          "name": "Livraisons",
+          "rows": 11,
+          "columns": 7
+        }
+      ],
+      "modified_by_this_audit": false,
+      "requirements": {
+        "P0": 2,
+        "P1": 5,
+        "P2": 10,
+        "P3": 4
+      },
+      "delivery_rows": 7
+    }
+  ],
+  "metrics": {
+    "campaign_missions": 68,
+    "campaign_connected_at_20261203": 67,
+    "campaign_partial_at_20261203": 1,
+    "bible_r5_systems": 19,
+    "bible_r5_documentation_statuses": {
+      "existing-targeted-deliveries": 1,
+      "deepened-design": 15,
+      "base-fiche-with-neighbor-work": 3
+    },
+    "bible_r6_systems": 19,
+    "bible_r6_documentation_statuses": {
+      "deepened-design": 19
+    },
+    "asset_inventory_rows": 406,
+    "art_angle_backlog_rows": 260,
+    "art_angle_statuses": {
+      "art_status": {
+        "planned-unillustrated": 260
+      },
+      "reference_view_status": {
+        "capture-specific-angle-to-verify": 260
+      },
+      "test_status": {
+        "not-validated": 260
+      }
+    },
+    "biomask_reconciliation_recorded_counts": {
+      "sourceEntries": 406,
+      "biomaskReferences": 60,
+      "distinctNativeMasks": 59,
+      "historicalMissingFlagsReconciled": 46,
+      "currentMissingImageReferences": 0,
+      "currentMissingBindings": 0,
+      "aliasReferences": 1,
+      "unchangedNonBiomaskRows": 346,
+      "remainingNonBiomaskArtReferences": 311,
+      "uniqueInspectedImages": 270,
+      "visualCertified1to1": 0,
+      "notArtisticallyCertifiedReferences": 60,
+      "sourceConfirmationRequired": 0,
+      "primaryVisualReferencesRequired": 0,
+      "inspectedPrimaryReferenceFiles": 3,
+      "artRevisionRequired": 3
+    }
+  },
+  "priorities": [
+    {
+      "id": "AUD-01",
+      "rank": 1,
+      "domain": "Inventaire fiable des assets",
+      "current": "60 références biomask résolues vers 59 identités. Les 46 anciens drapeaux du CSV sont réconciliés. Aucune des 60 références n'est certifiée 1:1. Abyss, Cyclone et Vapor ont des reprises artistiques identifiées.",
+      "gap": "Les 46 exigences canoniques historiques de novembre ont un autre périmètre. Le backlog de 260 vues reste planifié et doit être rapproché des fichiers, sans compter une ligne comme un asset absent.",
+      "action": "Reprendre Abyss, Cyclone et Vapor, puis rapprocher un lot d'armes et de corps de ses fichiers, pivots, vues et références.",
+      "acceptance": "Un identifiant donne le même état dans la page Dev et le suivi. L'existence, le raccord, l'animation et la revue 1:1 restent séparés.",
+      "lore": "Conserver l'édition et la continuité. Séparer forme de masque, teinte, warpaint, individu et morphologie.",
+      "status": "Inventaire rapproché, fidélité ouverte",
+      "sources": [
+        "S01",
+        "S02",
+        "S04",
+        "S05",
+        "R01",
+        "R02"
+      ],
+      "dependencies": "Identifiants source, édition et continuité ; rapprochement des fichiers avant nouveaux lots."
+    },
+    {
+      "id": "AUD-02",
+      "rank": 2,
+      "domain": "Animation du chasseur modulaire",
+      "current": "Les contrats de clips, visage, camouflage, bond et visions sont présents. V270 ajoute des gestes de trophée et de médicomp articulés avec preuves ciblées. Cela ne qualifie pas toutes les actions ni leur fidélité filmique.",
+      "gap": "Un gabarit complet doit servir de référence de posture et de pivots. Chaque morphologie exige ensuite une vérification des contacts et des pièces portées.",
+      "action": "Qualifier marche, course, bond, réception et attaque sur le personnage test, puis propager les pivots et courbes.",
+      "acceptance": "Cinq actions observées à vitesse normale et ralentie. Pieds stables, mains sur les prises, mandibules crédibles, équipement aligné après reprise.",
+      "lore": "Anatomie et gestuelle rattachées à la variante choisie. Le mannequin reste une création du jeu.",
+      "status": "Moteurs présents, animation à qualifier",
+      "sources": [
+        "S02",
+        "S05",
+        "S07",
+        "R03",
+        "R15"
+      ],
+      "dependencies": "Un lot d’assets et un gabarit stables (AUD-01), puis propagation contrôlée aux morphologies."
+    },
+    {
+      "id": "AUD-03",
+      "rank": 3,
+      "domain": "Blessures et atelier de prothèses",
+      "current": "Sept emplacements et coup anatomique du Gardien raccordés ; section seulement en mode severe choisi. Après V270 : 28 tests médicaux réussis et 10 contrôles navigateur du panneau natif, des géométries, de la transaction et du rechargement.",
+      "gap": "Le trajet complet du GameClient jusqu’au poste du clan reste non qualifié. Réserve V1/V2 ne partage pas encore récupération et traumatismes. Prothèses visuelles modulaires et animation anatomique non certifiées.",
+      "action": "Qualifier le trajet complet du GameClient jusqu’au soin, partager récupération et traumatismes avec les Réserves, puis produire une prothèse visible.",
+      "acceptance": "Soins sans fonds, coût et reçu uniques, refus hors poste, ancien dossier conservé. Pas de section en mode standard ni sur dégât générique. Retour fonctionnel possible.",
+      "lore": "Réparation sans sanction d'honneur. Défiance volontaire limitée à la coutume du clan. Aucun statut Bad Blood automatique.",
+      "status": "Tests et panneau qualifiés, parcours complet ouvert",
+      "sources": [
+        "S08",
+        "R03",
+        "R04",
+        "R05",
+        "R06",
+        "R13",
+        "R14",
+        "R15",
+        "R16",
+        "R17"
+      ],
+      "dependencies": "Accès physique et sauvegarde ; retour du blessé (AUD-05), puis modules visuels (AUD-01/02)."
+    },
+    {
+      "id": "AUD-04",
+      "rank": 4,
+      "domain": "Expéditions et proies persistantes",
+      "current": "Vey et Cryostalker ont une continuité ciblée. Réserve V2 livre quatre mondes, 28 secteurs et trois vues avec individus sauvegardés. R6 approfondit identité, pistes, prélèvements et réception ; la grotte SYS-03 reste à produire.",
+      "gap": "R6 précise les transferts à raccorder, sans ajouter de runtime. La Réserve V2 ne ferme pas la grotte, les dépôts et les passages entre régions de SYS-03, ni le parcours complet du GameClient.",
+      "action": "Jouer une grotte à trois niveaux avec une proie identifiée, un dépôt, un repli et un retour qui conservent leurs états.",
+      "acceptance": "Recharger sans dupliquer proie ou objet. Même original extrait puis reçu, piste datée distincte de position cachée, terrain conservé et sortie praticable pour le blessé.",
+      "lore": "Les lieux et créatures originaux sont identifiés. Les références existantes gardent leur silhouette et leurs comportements documentés.",
+      "status": "Continuité ciblée, extension à produire",
+      "sources": [
+        "S10",
+        "S11",
+        "S12",
+        "R07",
+        "R14",
+        "R18",
+        "R19",
+        "R20"
+      ],
+      "dependencies": "Identité persistante des acteurs, checkpoints de terrain et retour physique (AUD-05)."
+    },
+    {
+      "id": "AUD-05",
+      "rank": 5,
+      "domain": "Retour spatial et abordage",
+      "current": "V14 conserve combat, décision et retour. La consolidation relie le plan profond, les éclaireurs et les fournitures aux checkpoints. Le retour à la coque du joueur existe dans SYS-02.",
+      "gap": "R6 approfondit garde, objectifs et réception partielle. Passagers, captifs, montures et fret ont besoin de manifestes et réceptions distincts ; le résultat captured ne donne ni coque acquise ni captif vivant.",
+      "action": "Fermer un abordage avec captif et conteneur, extraction sous sabotage, réception du joueur et des biens réellement embarqués.",
+      "acceptance": "Reprise avant et après désamarrage. Seuls les originaux embarqués sont reçus ; leur garde est conservée avant retrait de l’archive. Aucune coque, dose, prime ou trophée doublé.",
+      "lore": "Conserver l'identité des lieux et navires. Les intérieurs extrapolés restent des adaptations du projet.",
+      "status": "Boucles natives raccordées, manifeste à étendre",
+      "sources": [
+        "S02",
+        "R03",
+        "R08",
+        "R09",
+        "R07",
+        "R18",
+        "R19",
+        "R20"
+      ],
+      "dependencies": "Manifeste réel, disponibilité des compagnons (AUD-06) et règlement unique (AUD-08)."
+    },
+    {
+      "id": "AUD-06",
+      "rank": 6,
+      "domain": "Compagnons réellement disponibles",
+      "current": "V29 partage la préparation de départ ; le bonus combiné +6 atteint le moteur natif d’abordage. R6 approfondit les contrats de loyauté déjà raccordés, les engagements, la captivité et la relève, sans nouveau gameplay.",
+      "gap": "La recette complète V29 reste ouverte. Disponibilité, exercice, soins, équipement, transfert de coque et retour incomplet doivent conserver leurs propriétaires ; ready ne signifie pas embarqué.",
+      "action": "Suivre deux compagnons du soin au quartier, à l'embarquement et au combat, avec un exercice réservé et un changement de coque.",
+      "acceptance": "Un compagnon en soin ou en exercice reste indisponible. Équipement unique, bonus borné et mêmes droits après import et rechargement.",
+      "lore": "Un héritier est une personne distincte. Un catalogue de personnage historique n'accorde ni recrutement ni équipement.",
+      "status": "Règles réunies, parcours complet à qualifier",
+      "sources": [
+        "S14",
+        "S15",
+        "R03",
+        "R10",
+        "R18",
+        "R19",
+        "R20"
+      ],
+      "dependencies": "État de soin et d’exercice partagé, inventaire et place réelle dans la coque."
+    },
+    {
+      "id": "AUD-07",
+      "rank": 7,
+      "domain": "IA, mémoire et alarmes locales",
+      "current": "Suspicion, occlusion, dernière position connue et réception d'alertes existent. Les messages datés, relais et renforts finis de SYS-17 ainsi que les groupes écologiques de SYS-13 sont conçus.",
+      "gap": "Le réseau persistant entre cellules et la mémoire de site ne sont pas une boucle de campagne démontrée par les nouveaux documents.",
+      "action": "Implémenter deux cellules, un relais destructible et une seule escouade disponible, avec messages et recherche sauvegardés.",
+      "acceptance": "Un garde non informé ignore la position cachée. Couper la radio bloque l'envoi futur sans effacer un message reçu. Recharger ne recrée aucun renfort.",
+      "lore": "Les sens et réactions suivent la faction et la proie. Camouflage et thermique n'accordent pas une perception universelle.",
+      "status": "Perception existante, réseau persistant à produire",
+      "sources": [
+        "S16",
+        "S17",
+        "S18",
+        "R07"
+      ],
+      "dependencies": "Perception locale existante et identité durable des cellules de terrain (AUD-04)."
+    },
+    {
+      "id": "AUD-08",
+      "rank": 8,
+      "domain": "Équipement, économie et ateliers",
+      "current": "Achats, forge et réparations ont des propriétaires. SYS-09 et SYS-11 décrivent lots et services interrompus. R6 approfondit les exemplaires d’armes, assemblages, usure et récupération ; ces nouveaux contrats restent à implémenter.",
+      "gap": "Raccorder droits, assemblage compatible, coûts natifs et original récupéré au service. Réparer une arme ne soigne pas son porteur et ne recharge pas automatiquement ses consommables.",
+      "action": "Faire passer une arme identifiée par montage, usage, panne ou perte, récupération physique, réparation et remise, avec interruption du service.",
+      "acceptance": "Même exemplaire et propriétaire. Montage incompatible refusé avant départ. Matières engagées conservées ; paiement, restitution et livraison uniques, sans stock recréé.",
+      "lore": "Honneur, rang, faveurs et matériaux sont distincts. Prix et durées sont des réglages du jeu.",
+      "status": "Services locaux présents, chaîne à compléter",
+      "sources": [
+        "S19",
+        "S20",
+        "R04",
+        "R07",
+        "R18",
+        "R19",
+        "R20"
+      ],
+      "dependencies": "Exemplaires et montages admis par le corps (AUD-01/02), propriétaire de l’arme, spécialiste, registre des transactions et transport (AUD-05)."
+    },
+    {
+      "id": "AUD-09",
+      "rank": 9,
+      "domain": "Rites, honneur et justice",
+      "current": "Le tribunal acquitte sans élément à charge : le défaut initial est résolu. V270 raccorde prélèvement humain, suspension et sang dans la chasse Canvas. Les seuils de carrière restent distincts des reconnaissances narratives ; R2-M017 reste partielle dans Excel.",
+      "gap": "Le Temple conserve des acteurs et animations HuntCanvas à produire. Rang calculé, rite accompli et reconnaissance doivent être clairement distingués dans le parcours.",
+      "action": "Jouer les trois prises qualifiantes du rite et une audience avec absence de preuve, contrainte puis acte établi, en conservant les réparations propres à chaque dossier.",
+      "acceptance": "Un seuil ne vaut pas accomplissement d'un rite. Aucun jugement sans preuve. Le même acte ne crée pas deux dossiers. Ne pas fermer R2-M017 sur un test de données.",
+      "lore": "Distinguer code du clan et faits de source. Exil, désaccord et Bad Blood ne sont pas des synonymes automatiques.",
+      "status": "Défaut d'accusation résolu, rites à qualifier",
+      "sources": [
+        "S01",
+        "S03",
+        "S21",
+        "S23",
+        "R11",
+        "R07",
+        "R15"
+      ],
+      "dependencies": "Rite de R2-M017, preuves d’actes et séparation explicite des reconnaissances."
+    },
+    {
+      "id": "AUD-10",
+      "rank": 10,
+      "domain": "Carrière The PIT",
+      "current": "Le moteur et les résultats disposent d'une sauvegarde séparée par propriétaire. SYS-14 R4 précise carrière, rivalités et retour physique. Le cache anti-répétition actuel est borné.",
+      "gap": "Déclarer un roster et conserver un résultat ne livre pas toutes les rencontres, arènes et animations. Le registre de carrière durable proposé reste à produire.",
+      "action": "Livrer une saison de six combats avec un roster réduit, movesets complets, vestiaire et retour physique, puis étendre le contenu.",
+      "acceptance": "Une défaite non létale ne tue pas l'avatar. Récompense unique après reprise. Clips, hitboxes et transitions vérifiés pour chaque combattant de cette saison.",
+      "lore": "Roster original de base et packs conservent leurs continuités. Une distinction de compétition n'accorde pas automatiquement un rang rituel.",
+      "status": "Moteur présent, carrière située à produire",
+      "sources": [
+        "S01",
+        "S24",
+        "R12",
+        "R07"
+      ],
+      "dependencies": "Roster réduit qualifié (AUD-01/02), propriétaire de carrière et registre durable des résultats."
+    }
+  ],
+  "sources": [
+    {
+      "id": "S01",
+      "title": "Inventaire de la bible au 3 décembre",
+      "path": "production/INVENTAIRE_BIBLE_20261203.xlsx",
+      "ref": "5d78e6aca80488fe974664f5ca56e79dcc61de91",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/5d78e6aca80488fe974664f5ca56e79dcc61de91/production/INVENTAIRE_BIBLE_20261203.xlsx",
+      "detail": "Synthèse B5:B12 ; Campagne A5:I72 ; Transverses A5:E149. Lecture des octets locaux, sans recalcul ni modification.",
+      "provenance": "historical_source_preserved",
+      "sha256": "480cf2bb67a2bcded428424fadf02c75e1c384e06d4ae6655d120f381aeb09c0"
+    },
+    {
+      "id": "S02",
+      "title": "Suivi des lots, lot XX",
+      "path": "production/YAUTJA_LOTS_P0_P3_LOT20_20261121.xlsx",
+      "ref": "5d78e6aca80488fe974664f5ca56e79dcc61de91",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/5d78e6aca80488fe974664f5ca56e79dcc61de91/production/YAUTJA_LOTS_P0_P3_LOT20_20261121.xlsx",
+      "detail": "P0 A5:G6 ; P1 A5:G9 ; P2 A5:G14 ; P3 A5:G8 ; Livraisons A5:G11.",
+      "provenance": "historical_source_preserved",
+      "sha256": "0c4eae7493aecf201d592fae92a92150cd95153429aa5b7d927e8fde7893ba9c"
+    },
+    {
+      "id": "S03",
+      "title": "Bible de campagne et rites",
+      "path": "docs/campagne/BIBLE_DE_CAMPAGNE.md",
+      "ref": "1ff90dd377cb79971ffde64bb93fb046b233b470",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/1ff90dd377cb79971ffde64bb93fb046b233b470/docs/campagne/BIBLE_DE_CAMPAGNE.md",
+      "detail": "R2-M017 ; L-02/L-03/L-04 ; distinction des preuves techniques et de la qualification artistique.",
+      "provenance": "historical_source_preserved",
+      "sha256": "8d97227696dbfa70e08228f41b2e51cbfa8c23b371b8567a6e730586fde56559"
+    },
+    {
+      "id": "S04",
+      "title": "Références de personnalisation",
+      "path": "docs/customisation-yautja-v181-source-inventory.csv",
+      "ref": "5d78e6aca80488fe974664f5ca56e79dcc61de91",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/5d78e6aca80488fe974664f5ca56e79dcc61de91/docs/customisation-yautja-v181-source-inventory.csv",
+      "detail": "406 lignes, 34 emplacements. Compte historique de cette branche ; rapprocher les corrections de masques avant de calculer les manquants courants.",
+      "provenance": "historical_source_preserved",
+      "sha256": "ce9c5d4119e1a92bf8dc9951a6f2742ffc74822de599bbcc44310a2d31596cfc"
+    },
+    {
+      "id": "S05",
+      "title": "Vues de morphologie à produire",
+      "path": "docs/customisation-yautja-v185-art-angle-backlog.csv",
+      "ref": "5d78e6aca80488fe974664f5ca56e79dcc61de91",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/5d78e6aca80488fe974664f5ca56e79dcc61de91/docs/customisation-yautja-v185-art-angle-backlog.csv",
+      "detail": "260 lignes, toutes planned-unillustrated / not-validated dans le fichier lu.",
+      "provenance": "historical_source_preserved",
+      "sha256": "f624921587073db179a76068a2ca8d029fc95d8ab013eea528ef8cb7ec1cb995"
+    },
+    {
+      "id": "S06",
+      "title": "Réconciliation des biomasks",
+      "path": "production/biomasks-editions/reconciliation-20261207.md",
+      "ref": "e9adfef579b2b290d6e709976b3ee1d231e473d5",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/e9adfef579b2b290d6e709976b3ee1d231e473d5/production/biomasks-editions/reconciliation-20261207.md",
+      "detail": "Rapport de #264 : 46 faux manquants corrigés, 60 références pour 59 identités, trois reprises artistiques explicites. Rapport de branche, sans nouvel examen des pixels dans cet audit.",
+      "provenance": "historical_source_preserved",
+      "sha256": "9460f307a9ad6129afea45e14ec8765c0854f6f1d21a91e80219da1a07467f67"
+    },
+    {
+      "id": "S07",
+      "title": "Contrat des animations par sprite",
+      "path": "app/game/hunterSpriteMotion.ts",
+      "ref": "5d78e6aca80488fe974664f5ca56e79dcc61de91",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/5d78e6aca80488fe974664f5ca56e79dcc61de91/app/game/hunterSpriteMotion.ts",
+      "detail": "describePitHunterSpriteMotion / resolveHunterSpriteAtlasFrame ; distingue phases de simulation, clips et existence des dessins.",
+      "provenance": "historical_source_preserved",
+      "sha256": "b4b18761e4b20a98887171dec8d9c18a8141d356823eb4c590b2f6aa46c3c166"
+    },
+    {
+      "id": "S08",
+      "title": "Blessures et secours, conception R3",
+      "path": "docs/campagne/approfondissement-systemique-20261207/SYS07-BLESSURES-SECOURS-RECUPERATION-R3-20261208.md",
+      "ref": "1ff90dd377cb79971ffde64bb93fb046b233b470",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/1ff90dd377cb79971ffde64bb93fb046b233b470/docs/campagne/approfondissement-systemique-20261207/SYS07-BLESSURES-SECOURS-RECUPERATION-R3-20261208.md",
+      "detail": "Conçu, non implémenté par le lot. Carte des propriétaires existants et des politiques de mort.",
+      "provenance": "historical_source_preserved",
+      "sha256": "a9b4403e0826e71691757464cee36ab8ddf0aab7778eeab2e9686bf67430a10c"
+    },
+    {
+      "id": "S09",
+      "title": "Roster et soins de campagne",
+      "path": "app/game/systems/planetInsertion.ts",
+      "ref": "e8ef3b1fafe230ccb0c249ba14b1bea229cba762",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/e8ef3b1fafe230ccb0c249ba14b1bea229cba762/app/game/systems/planetInsertion.ts",
+      "detail": "settleExpeditionOutcome / careForExpeditionMember ; états ready, recovering, missing et reçus bornés.",
+      "provenance": "historical_source_preserved",
+      "sha256": "bce901d9045493f5bbc36b70f0decb00ea083baffe32d4369b1f1a2f315eca9a"
+    },
+    {
+      "id": "S10",
+      "title": "Expéditions à plusieurs niveaux, conception R1",
+      "path": "docs/campagne/approfondissement-systemique-20261207/SYS03-EXPEDITIONS-MULTINIVEAUX-R1-20261208.md",
+      "ref": "1ff90dd377cb79971ffde64bb93fb046b233b470",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/1ff90dd377cb79971ffde64bb93fb046b233b470/docs/campagne/approfondissement-systemique-20261207/SYS03-EXPEDITIONS-MULTINIVEAUX-R1-20261208.md",
+      "detail": "Première tranche proposée : grotte à trois niveaux, graphe d’accès et retour persistant.",
+      "provenance": "historical_source_preserved",
+      "sha256": "ca812ee0e4b08dabf998aad5dbbd51447c6d0c685a681ab6639cd324c0bce11f"
+    },
+    {
+      "id": "S11",
+      "title": "Persistance de proie actuelle",
+      "path": "app/game/systems/huntPreyContinuityV1.ts",
+      "ref": "e8ef3b1fafe230ccb0c249ba14b1bea229cba762",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/e8ef3b1fafe230ccb0c249ba14b1bea229cba762/app/game/systems/huntPreyContinuityV1.ts",
+      "detail": "preyContinuityEnabledV1 ; politique limitée à jungle-vey et ice-cryostalker.",
+      "provenance": "historical_source_preserved",
+      "sha256": "f38e3447dac848d6bfd409e4e530c07fbacba62d148795fbdc98c3d7056cbd62"
+    },
+    {
+      "id": "S12",
+      "title": "Passage de proie entre secteurs",
+      "path": "app/game/systems/huntPreyIntersectorR4.ts",
+      "ref": "e8ef3b1fafe230ccb0c249ba14b1bea229cba762",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/e8ef3b1fafe230ccb0c249ba14b1bea229cba762/app/game/systems/huntPreyIntersectorR4.ts",
+      "detail": "intersectorRouteForPreyR4 ; route écrite entre deux secteurs de jungle-vey.",
+      "provenance": "historical_source_preserved",
+      "sha256": "3e1757a5e8b36016542bec65bcfbd3cfa22f1d7de46b22429e82b0a2bb4195a5"
+    },
+    {
+      "id": "S13",
+      "title": "Retour natif d’abordage V13",
+      "path": "docs/ship-boarding-v13-validation-20261208.md",
+      "ref": "a0041ef937386e183554707aed313d25ab581196",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/a0041ef937386e183554707aed313d25ab581196/docs/ship-boarding-v13-validation-20261208.md",
+      "detail": "Rapport de #270 observé ; pas de nouvelle exécution navigateur par cet audit.",
+      "provenance": "historical_source_preserved",
+      "sha256": "5807616e54006da3f6053badd429702b08ad19ee2bf3f4051f570db2a07ec9e9"
+    },
+    {
+      "id": "S14",
+      "title": "Préflight commun de maîtrise et loyauté",
+      "path": "docs/gameplay/reconciliation-maitrise-terrain-loyaute-v26.md",
+      "ref": "83f9fdc2942f3b44ffd5a0e81fd0e04698851519",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/83f9fdc2942f3b44ffd5a0e81fd0e04698851519/docs/gameplay/reconciliation-maitrise-terrain-loyaute-v26.md",
+      "detail": "Rapport #284. V26 reprend le travail de #281 avec plafond commun plutôt que cumul brut.",
+      "provenance": "historical_source_preserved",
+      "sha256": "cd83f2834c5961694625a890203d80fadd475209ccd7cc2e516c60eac0c83e03"
+    },
+    {
+      "id": "S15",
+      "title": "Soins physiques des compagnons V28",
+      "path": "docs/gameplay/soins-rapatriement-compagnons-v28.md",
+      "ref": "1f96b1326aa1ff1852fca38c043870f44c7b486b",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/1f96b1326aa1ff1852fca38c043870f44c7b486b/docs/gameplay/soins-rapatriement-compagnons-v28.md",
+      "detail": "Rapport #285 : postes réels, coûts et admission. Recette navigateur encore ouverte au snapshot.",
+      "provenance": "historical_source_preserved",
+      "sha256": "7ba82ca973423f78a2d1c067422ddf0167df94ff5159878f443495aaf8fb5dbc"
+    },
+    {
+      "id": "S16",
+      "title": "Perception et mémoire existantes",
+      "path": "app/game/systems/huntSystems.ts",
+      "ref": "e8ef3b1fafe230ccb0c249ba14b1bea229cba762",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/e8ef3b1fafe230ccb0c249ba14b1bea229cba762/app/game/systems/huntSystems.ts",
+      "detail": "AiBrain.lastKnownTarget / receiveAiAlert / calculateLineOfSightOcclusion ; une IA et une mémoire existent déjà.",
+      "provenance": "historical_source_preserved",
+      "sha256": "e075b57f3426afc65657113b3358e73cef174c7b3439255694f4c559e4b66f42"
+    },
+    {
+      "id": "S17",
+      "title": "Réseaux d’alerte, conception R2",
+      "path": "docs/campagne/approfondissement-systemique-20261207/SYS17-ALERTES-RECHERCHE-R2-20261208.md",
+      "ref": "1ff90dd377cb79971ffde64bb93fb046b233b470",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/1ff90dd377cb79971ffde64bb93fb046b233b470/docs/campagne/approfondissement-systemique-20261207/SYS17-ALERTES-RECHERCHE-R2-20261208.md",
+      "detail": "Messages figés, réception réelle, recherche bornée et réserves finies proposés, non livrés par le document.",
+      "provenance": "historical_source_preserved",
+      "sha256": "59a9034eec2822fcde0b75ddf1067c7335b80697c557a7f004aed43a9d1b2083"
+    },
+    {
+      "id": "S18",
+      "title": "Écologie et groupes persistants, conception R2",
+      "path": "docs/campagne/approfondissement-systemique-20261207/SYS13-ECOLOGIE-MEMOIRE-R2-20261208.md",
+      "ref": "1ff90dd377cb79971ffde64bb93fb046b233b470",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/1ff90dd377cb79971ffde64bb93fb046b233b470/docs/campagne/approfondissement-systemique-20261207/SYS13-ECOLOGIE-MEMOIRE-R2-20261208.md",
+      "detail": "Six profils fonctionnels de conception ; les catalogues ne constituent pas une simulation complète.",
+      "provenance": "historical_source_preserved",
+      "sha256": "35476100f2d78561a20598da74d9c867fb5daf99a370ef49cf148189283b903f"
+    },
+    {
+      "id": "S19",
+      "title": "Provenance et ateliers, conception R3",
+      "path": "docs/campagne/approfondissement-systemique-20261207/SYS09-ECONOMIE-PROVENANCE-ATELIERS-R3-20261208.md",
+      "ref": "1ff90dd377cb79971ffde64bb93fb046b233b470",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/1ff90dd377cb79971ffde64bb93fb046b233b470/docs/campagne/approfondissement-systemique-20261207/SYS09-ECONOMIE-PROVENANCE-ATELIERS-R3-20261208.md",
+      "detail": "Réparations et achats déjà présents. Manque la circulation complète avec stock situé et livraison partielle.",
+      "provenance": "historical_source_preserved",
+      "sha256": "96fd9de6a5da286e2866e8f1cbbca93043f81cbe301945aa1068db0cda72a63d"
+    },
+    {
+      "id": "S20",
+      "title": "Services situés et incidents, conception R3",
+      "path": "docs/campagne/approfondissement-systemique-20261207/SYS11-BASES-SERVICES-INCIDENTS-R3-20261208.md",
+      "ref": "1ff90dd377cb79971ffde64bb93fb046b233b470",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/1ff90dd377cb79971ffde64bb93fb046b233b470/docs/campagne/approfondissement-systemique-20261207/SYS11-BASES-SERVICES-INCIDENTS-R3-20261208.md",
+      "detail": "Huit espaces personnels et sept IDs clan sont distincts du projet de quatre ponts ; disponibilité du spécialiste et service à relier.",
+      "provenance": "historical_source_preserved",
+      "sha256": "7a049548295fb7b1793c744315f91def4ee27b24f40b256d9467f97a1b595499"
+    },
+    {
+      "id": "S21",
+      "title": "Progression de carrière au seuil",
+      "path": "app/game/systems/honorProgressionV166.ts",
+      "ref": "e8ef3b1fafe230ccb0c249ba14b1bea229cba762",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/e8ef3b1fafe230ccb0c249ba14b1bea229cba762/app/game/systems/honorProgressionV166.ts",
+      "detail": "promoteRankV166 maintient explicitement la promotion automatique au seuil sur la piste carrière. Ne pas confondre avec les rites narratifs.",
+      "provenance": "historical_source_preserved",
+      "sha256": "9bb98855728e305dec02e5a10a38ce4960638c8e1cc3ea0d14a1428d7a551518"
+    },
+    {
+      "id": "S22",
+      "title": "Délibération du tribunal",
+      "path": "app/game/systems/honorTribunalV147.ts",
+      "ref": "e8ef3b1fafe230ccb0c249ba14b1bea229cba762",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/e8ef3b1fafe230ccb0c249ba14b1bea229cba762/app/game/systems/honorTribunalV147.ts",
+      "detail": "deliberateV147 calcule accusationItems, mais ne l’utilise pas pour choisir le verdict ; la preuve contraire est le chemin d’acquittement lu.",
+      "provenance": "historical_source_preserved",
+      "sha256": "eba90dcda4215af33f39278b9a4b4462040a264437139e7b419f18d14e815cea"
+    },
+    {
+      "id": "S23",
+      "title": "Justice et preuves, conception R1",
+      "path": "docs/campagne/approfondissement-systemique-20261207/SYS06-PREUVES-AUDIENCES-REHABILITATION-R1-20261208.md",
+      "ref": "1ff90dd377cb79971ffde64bb93fb046b233b470",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/1ff90dd377cb79971ffde64bb93fb046b233b470/docs/campagne/approfondissement-systemique-20261207/SYS06-PREUVES-AUDIENCES-REHABILITATION-R1-20261208.md",
+      "detail": "Séparation accusation, preuve, audience et sanction ; écarts V147 explicitement documentés.",
+      "provenance": "historical_source_preserved",
+      "sha256": "12a28615daa6414acfad79db7c75de328c7e11c179b2049d61d6676fb3241cda"
+    },
+    {
+      "id": "S24",
+      "title": "Résultats sauvegardés de The PIT",
+      "path": "app/game/systems/pitSave.ts",
+      "ref": "e8ef3b1fafe230ccb0c249ba14b1bea229cba762",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/e8ef3b1fafe230ccb0c249ba14b1bea229cba762/app/game/systems/pitSave.ts",
+      "detail": "applyPitResult ; déduplication sur fenêtre de 1 024 reçus et propriétaire de campagne. Ce socle existe déjà.",
+      "provenance": "historical_source_preserved",
+      "sha256": "1aec7f91a98f3cedd538ae891faa5de442e6f7003a9f5a3a6d6b1ec3a485eaf8"
+    },
+    {
+      "id": "S25",
+      "title": "Carrière The PIT, conception",
+      "path": "docs/campagne/approfondissement-systemique-20261207/14-the-pit-carriere-rituels-et-resultats.md",
+      "ref": "1ff90dd377cb79971ffde64bb93fb046b233b470",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/1ff90dd377cb79971ffde64bb93fb046b233b470/docs/campagne/approfondissement-systemique-20261207/14-the-pit-carriere-rituels-et-resultats.md",
+      "detail": "Parcours entrée, préparation, match, verdict, vestiaire et épilogue ; scénario proposé de six combats.",
+      "provenance": "historical_source_preserved",
+      "sha256": "affb463bd91b021f097632cc54f3054395fe958c66ca7f8b7ad89a37ec914e5e"
+    },
+    {
+      "id": "S26",
+      "title": "Couverture des dix-neuf systèmes",
+      "path": "docs/campagne/approfondissement-systemique-20261207/COUVERTURE-19-SYSTEMES-R3-20261208.csv",
+      "ref": "1ff90dd377cb79971ffde64bb93fb046b233b470",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/1ff90dd377cb79971ffde64bb93fb046b233b470/docs/campagne/approfondissement-systemique-20261207/COUVERTURE-19-SYSTEMES-R3-20261208.csv",
+      "detail": "Neuf chapitres approfondis en conception ; 108 travaux cumulés. Aucun pourcentage global de jeu terminé ne peut en être déduit.",
+      "provenance": "historical_source_preserved",
+      "sha256": "e3f222ccc2fd84cd8e892ad29692c893173a9da223fbdef42e7ddfe8cbbb68b1"
+    },
+    {
+      "id": "R01",
+      "title": "Réconciliation biomasks et réserves artistiques",
+      "path": "production/biomasks-editions/inventory-reconciliation-20261207.json",
+      "detail": "60 références, 59 identités, 46 drapeaux rapprochés, 0 certification 1:1, 3 reprises artistiques.",
+      "provenance": "base_commit",
+      "base_ref": "c81dd0bdafa16cb1952bbb564f79a8708e49854b",
+      "sha256": "fdd73f0bab17ad40d4cc55938e488c66a10de589ae5940d39749b69063496545",
+      "git_blob_oid": "68f8badf66b20257663f64d9539c5e1f16ba4b12",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/integration/all-prs-prosthetics-20261208/production/biomasks-editions/inventory-reconciliation-20261207.json"
+    },
+    {
+      "id": "R02",
+      "title": "Périmètre du rapprochement des masques",
+      "path": "production/biomasks-editions/reconciliation-20261207.md",
+      "detail": "Le CSV courant et les exigences canoniques de novembre sont deux périmètres distincts.",
+      "provenance": "base_commit",
+      "base_ref": "c81dd0bdafa16cb1952bbb564f79a8708e49854b",
+      "sha256": "9460f307a9ad6129afea45e14ec8765c0854f6f1d21a91e80219da1a07467f67",
+      "git_blob_oid": "ebb3af62847084852ad1ccc3962bdbf8da6a1950",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/integration/all-prs-prosthetics-20261208/production/biomasks-editions/reconciliation-20261207.md"
+    },
+    {
+      "id": "R03",
+      "title": "Intégration et qualification des PR",
+      "path": "docs/audit-global-20261208/INTEGRATION_ET_QUALIFICATION_20261208.md",
+      "detail": "Preuves intermédiaires datées, soin natif partiel, 21 tests médicaux, bonus +6 dans l'abordage. Ne certifie pas la publication finale.",
+      "provenance": "base_commit",
+      "base_ref": "c81dd0bdafa16cb1952bbb564f79a8708e49854b",
+      "sha256": "f44861d4ec66d0ca1875e08229d1442accddc930d814a9bf3da7294fc7e7e72d",
+      "git_blob_oid": "582fc936532b380e75b32b3828a675e1da8fc5e5",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/integration/all-prs-prosthetics-20261208/docs/audit-global-20261208/INTEGRATION_ET_QUALIFICATION_20261208.md"
+    },
+    {
+      "id": "R04",
+      "title": "Atelier de reconstruction",
+      "path": "docs/campagne/atelier-reconstruction-v1-20261208.md",
+      "detail": "Règle anatomique du Gardien et reprise : 28 tests, 10 contrôles de composants. Parcours GameClient complet et art ouverts.",
+      "revision_label": "Reprise locale",
+      "provenance": "working_tree",
+      "base_ref": "c81dd0bdafa16cb1952bbb564f79a8708e49854b",
+      "sha256": "7887001ef52f96d34953af1bad75372dc36122b0fd2c0ff680868716cc855dbf",
+      "git_blob_oid": "374191810662ee800999e7977f601c81b3efde39",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/integration/all-prs-prosthetics-20261208/docs/campagne/atelier-reconstruction-v1-20261208.md"
+    },
+    {
+      "id": "R05",
+      "title": "État et transactions des prothèses",
+      "path": "app/game/systems/playerProstheticsV1.ts",
+      "detail": "Modèle persistant, normalisation, interventions, traumatismes, vitesse bornée et commandes uniques.",
+      "provenance": "base_commit",
+      "base_ref": "c81dd0bdafa16cb1952bbb564f79a8708e49854b",
+      "sha256": "d0c5badb4d339eaf26f8b612d78d3c6d88a10d92bfaf43a5ff25b5838320416a",
+      "git_blob_oid": "ba37585911c14a55b019fdf38f35d0eb9632b39f",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/integration/all-prs-prosthetics-20261208/app/game/systems/playerProstheticsV1.ts"
+    },
+    {
+      "id": "R06",
+      "title": "Présence physique au poste médical",
+      "path": "app/game/systems/playerProstheticsAccessV1.ts",
+      "detail": "Propriétaire, intérieur et portée d'interaction du poste réel.",
+      "provenance": "base_commit",
+      "base_ref": "c81dd0bdafa16cb1952bbb564f79a8708e49854b",
+      "sha256": "2c7f36680a8d813c49122eb701c80ddd21d6b0813e998e4a20bc7517c41d431d",
+      "git_blob_oid": "9db48101ab9b021baacdaf7a995df7a591670e9d",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/integration/all-prs-prosthetics-20261208/app/game/systems/playerProstheticsAccessV1.ts"
+    },
+    {
+      "id": "R07",
+      "title": "Couverture des 19 systèmes R5",
+      "path": "docs/campagne/approfondissement-systemique-20261207/COUVERTURE-19-SYSTEMES-R5-20261208.csv",
+      "detail": "19 lignes : 15 approfondissements de conception, une livraison ciblée et trois fiches avec chantiers voisins.",
+      "provenance": "base_commit",
+      "base_ref": "c81dd0bdafa16cb1952bbb564f79a8708e49854b",
+      "sha256": "4cdb9e042a2047c181d9d7c564c5fad38d3d59aa03feb0e2a29417e8cced0e8e",
+      "git_blob_oid": "7c70d4e86887e7ccf89ce13e30b0fe9abfb3fa26",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/integration/all-prs-prosthetics-20261208/docs/campagne/approfondissement-systemique-20261207/COUVERTURE-19-SYSTEMES-R5-20261208.csv"
+    },
+    {
+      "id": "R08",
+      "title": "Abordage V14 et reprise native",
+      "path": "docs/ship-boarding-v14-validation-20261208.md",
+      "detail": "Preuves initiales V14 et limites de leur hôte navigateur. Pas de nouvelle exécution dans cet audit.",
+      "provenance": "base_commit",
+      "base_ref": "c81dd0bdafa16cb1952bbb564f79a8708e49854b",
+      "sha256": "04527bdc904215ace95400f29013f1b9966f049a6accd50b10809745af4c3dec",
+      "git_blob_oid": "060946e61169af2134ac607f939f1c32892dfa30",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/integration/all-prs-prosthetics-20261208/docs/ship-boarding-v14-validation-20261208.md"
+    },
+    {
+      "id": "R09",
+      "title": "Soutiens et fournitures dans l'abordage",
+      "path": "docs/gameplay/boarding-supports-integration-v14-20261208.md",
+      "detail": "Plan profond, contrats persistants, preuves techniques et limites par hôte.",
+      "provenance": "base_commit",
+      "base_ref": "c81dd0bdafa16cb1952bbb564f79a8708e49854b",
+      "sha256": "9c4ab78c4d5ce6ac1cb46505d1f6bcbdd6b2d2d46729a3bdb4769a3de2714117",
+      "git_blob_oid": "37246fefde4a6302a196435f1f67b7a6e1e45850",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/integration/all-prs-prosthetics-20261208/docs/gameplay/boarding-supports-integration-v14-20261208.md"
+    },
+    {
+      "id": "R10",
+      "title": "Préparation de départ des compagnons V29",
+      "path": "docs/gameplay/preparation-depart-compagnons-v29.md",
+      "detail": "Projection commune, quartier, soins, embarquement et recette navigateur encore ouverte dans la preuve.",
+      "provenance": "base_commit",
+      "base_ref": "c81dd0bdafa16cb1952bbb564f79a8708e49854b",
+      "sha256": "2dc067806bb8a80cd14a4a9376568b5141560a695de1f3ceda3c32d83b987357",
+      "git_blob_oid": "47ac01d8479d1c5790656359d194ff82e041248e",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/integration/all-prs-prosthetics-20261208/docs/gameplay/preparation-depart-compagnons-v29.md"
+    },
+    {
+      "id": "R11",
+      "title": "Délibération du tribunal actuelle",
+      "path": "app/game/systems/honorTribunalV147.ts",
+      "detail": "deliberateV147 acquitte si accusationItems vaut zéro. Écart de l'audit initial corrigé.",
+      "provenance": "base_commit",
+      "base_ref": "c81dd0bdafa16cb1952bbb564f79a8708e49854b",
+      "sha256": "9d67005b982ef5283be1bffe9e76c9b9befc8c952e63839e3be58078777e2881",
+      "git_blob_oid": "a555f09ba17cfec827ea4f02e05cc64aeb90f444",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/integration/all-prs-prosthetics-20261208/app/game/systems/honorTribunalV147.ts"
+    },
+    {
+      "id": "R12",
+      "title": "Carrière et retour du PIT R4",
+      "path": "docs/campagne/approfondissement-systemique-20261207/SYS14-CARRIERE-RIVALITES-RETOUR-R4-20261208.md",
+      "detail": "Contrat de carrière et de retour, indépendance de la campagne, cache borné et travail restant.",
+      "provenance": "base_commit",
+      "base_ref": "c81dd0bdafa16cb1952bbb564f79a8708e49854b",
+      "sha256": "4ab8b5e9a05eea06b14ba5e0e3659933115e194503535449c6c8e1e01a700111",
+      "git_blob_oid": "b846c0f6257c4ef58f290bec5e2ddf9aa85751c3",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/integration/all-prs-prosthetics-20261208/docs/campagne/approfondissement-systemique-20261207/SYS14-CARRIERE-RIVALITES-RETOUR-R4-20261208.md"
+    },
+    {
+      "id": "R13",
+      "title": "Coup anatomique du Gardien",
+      "path": "app/game/systems/playerProstheticsCombatV1.ts",
+      "detail": "Bras droit explicite, préavis 0,9 s, Second Wind réel, preuve validée et section réservée au mode severe. Création du jeu.",
+      "provenance": "base_commit",
+      "base_ref": "c81dd0bdafa16cb1952bbb564f79a8708e49854b",
+      "sha256": "dfc7cb56cb19607befa505faa4a4c762c5b4f937678b757b1bc7e5f805d6c5f0",
+      "git_blob_oid": "842f5111cb2365954ad4df3e0d01ce9a1a4713db",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/integration/all-prs-prosthetics-20261208/app/game/systems/playerProstheticsCombatV1.ts"
+    },
+    {
+      "id": "R14",
+      "title": "Réserves V2 et terrains hybrides",
+      "path": "docs/gameplay/reserve-hunt-hybrid-v2.md",
+      "detail": "Quatre mondes, 28 secteurs, trois vues, preuves initiales et limites du parcours en fixture.",
+      "provenance": "base_commit",
+      "base_ref": "c81dd0bdafa16cb1952bbb564f79a8708e49854b",
+      "sha256": "e01ffb0d73d4b6536e056bcd3f4c41ccf85bea83daddd7117992a762474d4690",
+      "git_blob_oid": "e0ba648befdaf8218b73fcace0781614aef907af",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/integration/all-prs-prosthetics-20261208/docs/gameplay/reserve-hunt-hybrid-v2.md"
+    },
+    {
+      "id": "R15",
+      "title": "Rites, sang, biomasque et médicomp V270",
+      "path": "docs/hunt-feedback-v270.md",
+      "detail": "PR #290 intégrée localement. Raccords réels, preuves ciblées et scènes contrôlées ; aucune certification filmique 1:1 ou parcours complet de campagne.",
+      "provenance": "base_commit",
+      "base_ref": "c81dd0bdafa16cb1952bbb564f79a8708e49854b",
+      "sha256": "0023293983dbc3c9dbd188c44c99e69ef4cf9a572083433937e753ceeaaa65d3",
+      "git_blob_oid": "901799cea21fe716475687eb34397959a1a7f16e",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/integration/all-prs-prosthetics-20261208/docs/hunt-feedback-v270.md"
+    },
+    {
+      "id": "R16",
+      "title": "Régression médicale sur le moteur de chasse",
+      "path": "tests/player-prosthetics-native-combat-v1.test.mjs",
+      "detail": "Sept groupes natifs : attaque, Second Wind, checkpoint, reprise, bilan, writer et reconstruction. Conditions des fixtures déclarées.",
+      "provenance": "base_commit",
+      "base_ref": "c81dd0bdafa16cb1952bbb564f79a8708e49854b",
+      "sha256": "9a4f5671ebf12153d9b8aa1ce1082a3d9cd773bf463ea7eaf1d17bf7b842e9c8",
+      "git_blob_oid": "c288e521775ea88111cf877267a96e7b579b4d13",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/integration/all-prs-prosthetics-20261208/tests/player-prosthetics-native-combat-v1.test.mjs"
+    },
+    {
+      "id": "R17",
+      "title": "Recette navigateur du panneau médical",
+      "path": "docs/audit-global-20261208/ATELIER_COMPOSANTS_REPRISE_20261208.json",
+      "revision_label": "Reprise locale",
+      "detail": "10/10 contrôles du panneau natif, proximité, transactions et reload. Fixtures déclarées ; parcours GameClient complet non certifié.",
+      "provenance": "working_tree",
+      "base_ref": "c81dd0bdafa16cb1952bbb564f79a8708e49854b",
+      "sha256": "9cb09c4da4b3d3b5cef50a040952c4927be631c9be895795d51b9f0304a0f1aa",
+      "git_blob_oid": "f2339aeae6f82203bfa18957790db938c6267163",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/integration/all-prs-prosthetics-20261208/docs/audit-global-20261208/ATELIER_COMPOSANTS_REPRISE_20261208.json"
+    },
+    {
+      "id": "R18",
+      "title": "Couverture documentaire R6 des 19 systèmes",
+      "path": "docs/campagne/approfondissement-systemique-20261207/COUVERTURE-19-SYSTEMES-R6-20261208.csv",
+      "detail": "19 dossiers approfondis en conception. R5 est conservé comme photographie historique ; aucune progression runtime déduite.",
+      "review_ref": "364e21fa65ea3c738f3219e7df5773260cd69c5a",
+      "provenance": "source_commit",
+      "base_ref": "c81dd0bdafa16cb1952bbb564f79a8708e49854b",
+      "sha256": "d3ce3fdf8f062027f150448f40f1cad9dfec4e26c2bec72a525a08b4914e537c",
+      "git_blob_oid": "24059ea526f6001ca1cfa9f3828d87c439933ff6",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/integration/all-prs-prosthetics-20261208/docs/campagne/approfondissement-systemique-20261207/COUVERTURE-19-SYSTEMES-R6-20261208.csv"
+    },
+    {
+      "id": "R19",
+      "title": "Lot R6 chasse, compagnons, armes, abordage",
+      "path": "docs/campagne/approfondissement-systemique-20261207/LOT-PARALLELE-SYS01-SYS04-SYS08-SYS19-R6-20261208.md",
+      "detail": "Quatre nouveaux approfondissements, identités, garde, connaissance et droits ; premières boucles à produire.",
+      "review_ref": "364e21fa65ea3c738f3219e7df5773260cd69c5a",
+      "provenance": "source_commit",
+      "base_ref": "c81dd0bdafa16cb1952bbb564f79a8708e49854b",
+      "sha256": "2ae7283845904ca4bd879d028abb29568685f95cf66e1d56c8ce88b04f1c240e",
+      "git_blob_oid": "6c997616ac14b72edcd7d4cd31d75b57849f6107",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/integration/all-prs-prosthetics-20261208/docs/campagne/approfondissement-systemique-20261207/LOT-PARALLELE-SYS01-SYS04-SYS08-SYS19-R6-20261208.md"
+    },
+    {
+      "id": "R20",
+      "title": "Travaux de production R6",
+      "path": "docs/campagne/approfondissement-systemique-20261207/SUIVI-PRODUCTION-PARALLELE-R6-20261208.csv",
+      "detail": "48 travaux supplémentaires, tous not-implemented, avec dépendances et acceptation.",
+      "review_ref": "364e21fa65ea3c738f3219e7df5773260cd69c5a",
+      "provenance": "source_commit",
+      "base_ref": "c81dd0bdafa16cb1952bbb564f79a8708e49854b",
+      "sha256": "2b423bf8dc687d79bab2f52b13c529e2ba2068f665a6a93f74d5110d378186d3",
+      "git_blob_oid": "dae8cacfdce2697b06229056106b9f312cdb0378",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/integration/all-prs-prosthetics-20261208/docs/campagne/approfondissement-systemique-20261207/SUIVI-PRODUCTION-PARALLELE-R6-20261208.csv"
+    },
+    {
+      "id": "R21",
+      "title": "Vérification documentaire R6",
+      "path": "docs/campagne/approfondissement-systemique-20261207/VERIFICATION-PARALLELE-R6-20261208.json",
+      "detail": "29 fichiers documentaires ; 56 nouvelles recettes non exécutées, 228 tâches et 266 recettes cumulées. Aucun runtime, navigateur ni art exécuté.",
+      "review_ref": "364e21fa65ea3c738f3219e7df5773260cd69c5a",
+      "provenance": "source_commit",
+      "base_ref": "c81dd0bdafa16cb1952bbb564f79a8708e49854b",
+      "sha256": "7bdb4dbc0cc2ec00248e197a0343fbe259c1b6daec502d7b3c7c7e3f43856e92",
+      "git_blob_oid": "fdf3c9db8491ce2bd06048718f2c1fc02bd1e4e9",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/integration/all-prs-prosthetics-20261208/docs/campagne/approfondissement-systemique-20261207/VERIFICATION-PARALLELE-R6-20261208.json"
+    }
+  ],
+  "workbook_reprise": {
+    "path": "production/AUDIT_PRIORITES_YAUTJA_20261208.xlsx",
+    "original_sha256": "d8f778d2fd1090400a89e1df0397e1bdc7f93eb5b3c87d2e01d5aa7a1ff5526e",
+    "previous_reprise_sha256": "eb761dced872bef498a1b42743f3469b7590eaf41396a81d64caeb7b65af459a",
+    "sha256": "4f04e93725d8fee65fb79fa92c761088816a6e7e66ef806c83ebb0374bd0e84c",
+    "checks": {
+      "historical_campaign_values_unchanged": true,
+      "historical_sources_values_and_26_links_unchanged": true,
+      "formulas_unchanged": [
+        [
+          "Priorités",
+          "C5",
+          "=COUNTA('Campagne source'!C6:C73)"
+        ],
+        [
+          "Priorités",
+          "E5",
+          "=COUNTIFS('Campagne source'!E6:E73,\"Raccordé\")"
+        ],
+        [
+          "Priorités",
+          "C6",
+          "=COUNTIFS('Campagne source'!E6:E73,\"Mission partielle\")"
+        ],
+        [
+          "Priorités",
+          "E6",
+          "=COUNT(B10:B19)"
+        ]
+      ],
+      "saved_formula_values": [
+        68,
+        67,
+        1,
+        10
+      ],
+      "sheet_names_frozen_panes_and_print_names_preserved": true,
+      "new_native_hyperlinks_checked": 21,
+      "source_rows": 47,
+      "priority_rows": 10,
+      "formula_errors": [],
+      "recalculation_input_change_and_restore": {
+        "before": [
+          67,
+          1
+        ],
+        "changed": [
+          66,
+          2
+        ],
+        "restored": [
+          67,
+          1
+        ],
+        "finalErrors": "No matches returned by workbook.inspect",
+        "retainedSheetNames": [
+          "Priorités",
+          "Constats",
+          "Sources",
+          "Campagne source"
+        ]
+      },
+      "formula_checker": "passed",
+      "style_checker": "passed",
+      "worksheet_order_checker": "passed",
+      "visual_review": [
+        "Priorités!A1:E19",
+        "Constats!A5:F15",
+        "Sources!A32:G54"
+      ],
+      "native_excel_application_certification": false
+    }
+  },
+  "gameplay_tests_executed_by_this_audit": 0,
+  "artistic_comparisons_executed_by_this_audit": 0,
+  "inherited_validation_note": "Les résultats de jeu cités appartiennent aux preuves identifiées ; ils ne sont ni réexécutés ni additionnés comme un total indépendant par cet audit.",
+  "medical_qa": {
+    "native_test_file": "tests/player-prosthetics-native-combat-v1.test.mjs",
+    "native_test_groups_present": 7,
+    "reported_before_v270_merge": {
+      "existing_groups_passed": 21,
+      "new_native_groups_passed": 7,
+      "integration_commit": "800fcc6cb856cc8977136addba97b4aeb52ff40c"
+    },
+    "post_v270_native_revalidation": {
+      "status": "passed",
+      "tests": 28,
+      "base": "47f5dbfd9",
+      "files": [
+        "tests/player-prosthetics-v1.test.mjs",
+        "tests/player-prosthetics-campaign-v1.test.mjs",
+        "tests/player-prosthetics-native-combat-v1.test.mjs"
+      ],
+      "scope": "21 domain/campaign checks plus 7 actual native engine test groups; parent confirmed all passed in the integrated post-merge suite."
+    },
+    "full_clan_and_reload_browser_qualification": "open",
+    "browser_host_attempt_reported": "Hôte GameClient minifié interrompu par le runtime (exit 137) avant nouvelle recette navigateur.",
+    "reserved_mode_medical_parity": "not_connected_v1_v2",
+    "prosthetic_art_1to1": "not_certified",
+    "report_text": "Sur la base intégrée `47f5dbfd9`, après fusion V270, **28 tests médicaux passent** : 21 contrôles existants et sept nouveaux groupes natifs. Ces derniers exercent la vraie chaîne attaque du boss → dégâts → Second Wind → checkpoint → bilan → writer/rechargement → reconstruction gratuite, à partir de situations de rencontre déclarées. Ils couvrent aussi protection, attaque ordinaire, mauvais emplacement, autre rencontre et répétition. [R04] [R16] [R17]\n\nLa recette Chromium distincte réussit **10 contrôles** avec le panneau React de production, les géométries natives du navire et du clan, la transaction médicale et le writer de campagne. Elle vérifie les soins gratuits, le membre naturel toujours manquant sous sa prothèse, l’intervention volontaire à 40 marques et sa défiance locale −4, le rang et l’honneur inchangés, les refus à bord et à distance, puis la persistance après rechargement complet du navigateur. Les blessures et positions sont des fixtures déclarées. [R17]\n\nCe résultat ne certifie pas le trajet complet du GameClient jusqu’au poste du clan, ses gardes de propriétaire, son routage ou son build Next. La compilation de l’hôte complet a été interrompue avec le code 137. La parité Réserve V1/V2, les prothèses visibles et la certification de l’animation anatomique restent ouvertes. Les essais GameClient antérieurs restent conservés comme essais non concluants. [R04] [R17]",
+    "component_browser_qualification": {
+      "status": "passed",
+      "checks": 10,
+      "passed_checks": 10,
+      "recorded_at": "2026-12-08T16:21:36.443Z",
+      "tested_source_head": "47f5dbfd9",
+      "proof_path": "docs/audit-global-20261208/ATELIER_COMPOSANTS_REPRISE_20261208.json",
+      "proof_sha256": "9cb09c4da4b3d3b5cef50a040952c4927be631c9be895795d51b9f0304a0f1aa",
+      "source_input_hashes_recorded": 634,
+      "screenshot_sha256": "f7ad9b326deaff0dcfa87062a895bd6dd5a4c3a758bc4683e8d1124bb885cffa",
+      "limits": [
+        "The host supplies controlled station observations; it does not execute Homeworld/ship navigation or GameClient owner guards.",
+        "The actual combat-to-save bridge is covered separately by native engine tests.",
+        "This is esbuild delivery, not a Next production build/hydration check.",
+        "No final anatomical loss or prosthesis visual has been certified."
+      ]
+    }
+  },
+  "integration_followup": {
+    "reserve_delta_merge": "20bca17b395967a4c4fdc8ed79a708b2fbdf8f73",
+    "native_medical_and_reserve_fix": "800fcc6cb856cc8977136addba97b4aeb52ff40c",
+    "v270_merge": "47f5dbfd9c4c2ad0723c88a35fd3a5a55979a7f1",
+    "v270_remote_source": "f48df1835a975ef3e56cf69f1f40afa3742d86f7",
+    "final_publication_not_certified_by_this_audit": true,
+    "r6_documentary_source": "364e21fa65ea3c738f3219e7df5773260cd69c5a"
+  },
+  "r6_documentary_update": {
+    "source_ref": "364e21fa65ea3c738f3219e7df5773260cd69c5a",
+    "parent_ref": "8b8362a0464cfb83f1721b5906069a2a9aab630c",
+    "code_review_ref": "e8ef3b1fafe230ccb0c249ba14b1bea229cba762",
+    "scope": "documentary_only",
+    "coverage_rows": 19,
+    "deepened_design": 19,
+    "tasks_added": 48,
+    "task_statuses": [
+      "not-implemented"
+    ],
+    "recorded_checks": {
+      "changedFilesIncludingReports": 29,
+      "changedFilesPresent": 29,
+      "newFilesIncludingReports": 19,
+      "existingFilesModified": 10,
+      "expectedReportsPending": [],
+      "qaR6": {
+        "SYS01-SCENARIOS-R6-20261208.json": 12,
+        "SYS04-SCENARIOS-R6-20261208.json": 12,
+        "SYS08-SCENARIOS-R6-20261208.json": 12,
+        "SYS19-SCENARIOS-R6-20261208.json": 12,
+        "SCENARIOS-INTERSYSTEMES-R6-20261208.json": 8
+      },
+      "qaR6Total": 56,
+      "qaCumulativeTotal": 266,
+      "qaPriorR1R2R3R4R5Total": 210,
+      "hunts": {
+        "count": 4,
+        "states": 56,
+        "transitions": 169,
+        "terminalStates": 13
+      },
+      "relationships": {
+        "count": 4,
+        "states": 61,
+        "transitions": 98,
+        "terminalStates": 16
+      },
+      "assemblies": {
+        "count": 4,
+        "states": 54,
+        "transitions": 79,
+        "terminalStates": 13
+      },
+      "operations": {
+        "count": 4,
+        "states": 65,
+        "transitions": 198,
+        "terminalStates": 16
+      },
+      "catalogsR6Total": 4,
+      "catalogEntriesR6Total": 16,
+      "catalogSourceBindings": 77,
+      "uniqueCatalogSourceBindings": 66,
+      "catalogSourceFiles": 33,
+      "tracking": {
+        "tasksR6": 48,
+        "tasksCumulative": 228,
+        "taskDependencyEdges": 510,
+        "systemCoverage": 19
+      },
+      "bibleHistoricalTextPreserved": true,
+      "priorR1R2R3R4R5DeliverablesPreserved": 75,
+      "newLocalLinks": {
+        "occurrences": 155,
+        "uniqueTargets": 77,
+        "pendingReports": []
+      },
+      "diffWhitespaceClean": true,
+      "hashedFiles": 27
+    },
+    "runtime_tests_executed": 0,
+    "browser_scenarios_executed": 0,
+    "new_art_assets": 0,
+    "changed_files": [
+      "docs/campagne/AVENANT_CYCLES_SYSTEMIQUES_20261207.md",
+      "docs/campagne/BIBLE_DE_CAMPAGNE.md",
+      "docs/campagne/README.md",
+      "docs/campagne/approfondissement-systemique-20261207/01-chasse-de-la-traque-au-trophee.md",
+      "docs/campagne/approfondissement-systemique-20261207/04-compagnons-loyaute-et-lignees.md",
+      "docs/campagne/approfondissement-systemique-20261207/08-armes-armures-stats-modularite.md",
+      "docs/campagne/approfondissement-systemique-20261207/19-abordage-infiltration-sabotage-extraction.md",
+      "docs/campagne/approfondissement-systemique-20261207/COUVERTURE-19-SYSTEMES-R6-20261208.csv",
+      "docs/campagne/approfondissement-systemique-20261207/FEUILLE_DE_ROUTE.md",
+      "docs/campagne/approfondissement-systemique-20261207/LOT-PARALLELE-SYS01-SYS04-SYS08-SYS19-R6-20261208.md",
+      "docs/campagne/approfondissement-systemique-20261207/MATRICE_SCENARIOS_QA.md",
+      "docs/campagne/approfondissement-systemique-20261207/README.md",
+      "docs/campagne/approfondissement-systemique-20261207/SCENARIOS-INTERSYSTEMES-R6-20261208.json",
+      "docs/campagne/approfondissement-systemique-20261207/SUIVI-PRODUCTION-PARALLELE-CUMUL-R6-20261208.csv",
+      "docs/campagne/approfondissement-systemique-20261207/SUIVI-PRODUCTION-PARALLELE-R6-20261208.csv",
+      "docs/campagne/approfondissement-systemique-20261207/SYS01-CHASSE-PISTES-PRELEVEMENT-RETOUR-R6-20261208.md",
+      "docs/campagne/approfondissement-systemique-20261207/SYS01-CHASSES-R6-20261208.json",
+      "docs/campagne/approfondissement-systemique-20261207/SYS01-SCENARIOS-R6-20261208.json",
+      "docs/campagne/approfondissement-systemique-20261207/SYS04-COMPAGNONS-LOYAUTE-CAPTIVITE-RELEVE-R6-20261208.md",
+      "docs/campagne/approfondissement-systemique-20261207/SYS04-RELATIONS-R6-20261208.json",
+      "docs/campagne/approfondissement-systemique-20261207/SYS04-SCENARIOS-R6-20261208.json",
+      "docs/campagne/approfondissement-systemique-20261207/SYS08-ARMES-MODULES-USURE-RECUPERATION-R6-20261208.md",
+      "docs/campagne/approfondissement-systemique-20261207/SYS08-ASSEMBLAGES-R6-20261208.json",
+      "docs/campagne/approfondissement-systemique-20261207/SYS08-SCENARIOS-R6-20261208.json",
+      "docs/campagne/approfondissement-systemique-20261207/SYS19-ABORDAGE-SABOTAGE-PRISE-EXTRACTION-R6-20261208.md",
+      "docs/campagne/approfondissement-systemique-20261207/SYS19-OPERATIONS-R6-20261208.json",
+      "docs/campagne/approfondissement-systemique-20261207/SYS19-SCENARIOS-R6-20261208.json",
+      "docs/campagne/approfondissement-systemique-20261207/VERIFICATION-PARALLELE-R6-20261208.json",
+      "docs/campagne/approfondissement-systemique-20261207/VERIFICATION-PARALLELE-R6-20261208.md"
+    ],
+    "changed_file_count": 29,
+    "diff_only_documentation": true,
+    "cumulative_tasks_count": 228,
+    "cumulative_task_statuses": [
+      "not-implemented"
+    ]
+  },
+  "reviewed_runtime_file_hashes": [
+    {
+      "path": "app/game/GameClient.tsx",
+      "provenance": "base_commit",
+      "base_ref": "c81dd0bdafa16cb1952bbb564f79a8708e49854b",
+      "sha256": "419af71598355790f89a0bce14ed188c3f3e2c3b529d83541086ed3dbad19045"
+    },
+    {
+      "path": "app/game/HuntCanvas.tsx",
+      "provenance": "working_tree",
+      "base_ref": "c81dd0bdafa16cb1952bbb564f79a8708e49854b",
+      "sha256": "28a674f360afb882a3fb12067f6d997c7e2f50e75bb71d7e195f96cb8e3f6203"
+    },
+    {
+      "path": "app/game/systems/playerProstheticsV1.ts",
+      "provenance": "base_commit",
+      "base_ref": "c81dd0bdafa16cb1952bbb564f79a8708e49854b",
+      "sha256": "d0c5badb4d339eaf26f8b612d78d3c6d88a10d92bfaf43a5ff25b5838320416a"
+    },
+    {
+      "path": "app/game/systems/playerProstheticsCombatV1.ts",
+      "provenance": "base_commit",
+      "base_ref": "c81dd0bdafa16cb1952bbb564f79a8708e49854b",
+      "sha256": "dfc7cb56cb19607befa505faa4a4c762c5b4f937678b757b1bc7e5f805d6c5f0"
+    },
+    {
+      "path": "app/game/systems/reserveHuntSimulationV2.ts",
+      "provenance": "base_commit",
+      "base_ref": "c81dd0bdafa16cb1952bbb564f79a8708e49854b",
+      "sha256": "686bf765602eab657898e22162b4691bd7c1fc406ac714c5f98bc41b1ac4c66e"
+    },
+    {
+      "path": "app/game/types.ts",
+      "provenance": "base_commit",
+      "base_ref": "c81dd0bdafa16cb1952bbb564f79a8708e49854b",
+      "sha256": "0680f474dc65750fcbbd0dd26b29690459c6647a9fc3ac5ecb2830f1bd1e8dd7"
+    }
+  ]
+}

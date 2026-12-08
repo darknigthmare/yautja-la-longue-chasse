@@ -1,0 +1,1405 @@
+{
+  "schemaVersion": 1,
+  "systemId": "SYS-04",
+  "status": "design-only-not-implemented",
+  "sourceDocument": "SYS04-COMPAGNONS-LOYAUTE-CAPTIVITE-RELEVE-R6-20261208.md",
+  "relationships": [
+    {
+      "id": "SYS04-RELATION-01",
+      "title": "L’accord au quai",
+      "provenance": "original-game-design",
+      "sourceBindings": [
+        {
+          "path": "app/game/systems/companionResidence.ts",
+          "symbol": "COMPANION_RECRUITMENT",
+          "limitation": "Les routes natives demandent preuves nouvelles et consentement ; ce parcours ne crée aucun contact supplémentaire."
+        },
+        {
+          "path": "app/game/systems/companionResidence.ts",
+          "symbol": "actCompanionResidence",
+          "limitation": "Réducteur de recrutement/refit existant ; la persistance du caller reste nécessaire."
+        },
+        {
+          "path": "app/game/systems/companionResidence.ts",
+          "symbol": "registerInstalledExpeditionCrew",
+          "limitation": "Raccord d’une alcôve installée ; aucun second paiement ni nouveau partenaire."
+        },
+        {
+          "path": "app/game/GameClient.tsx",
+          "symbol": "commitCompanionResidence",
+          "limitation": "Les gardes du caller et le résultat de son writer restent autoritaires."
+        }
+      ],
+      "recruitment": {
+        "routes": [
+          "Contact existant rencontré au poste recevable puis preuve de terrain nouvelle",
+          "Recrutement de service existant raccordé à la réserve par son propriétaire"
+        ],
+        "conditions": [
+          "Identité et campagne exactes",
+          "Preuve liée à une tentative engagée après acceptation",
+          "Choix final libre au lieu requis et écriture confirmée"
+        ],
+        "notGranted": [
+          "Occupation automatique d’un habitat",
+          "Recrutement par ancienne chasse",
+          "Affectation, arme, rang ou second membre après simple dialogue"
+        ]
+      },
+      "commitment": {
+        "assignment": [
+          "L’accord ouvre la réserve ; refit puis installation effective pour une affectation gérée",
+          "L’ancien hôte reste celui du registre jusqu’à la finalisation qualifiée"
+        ],
+        "presence": [
+          "Visiteur, résident et équipier embarqué ne sont pas interchangeables",
+          "La route V29 conduit aux contrôles réels du bon hôte"
+        ],
+        "loyalty": [
+          "Accord initial distinct d’un arc de six actes ou d’un serment"
+        ],
+        "capture": [
+          "Aucune capture ni mort déduite d’un refus de recrutement"
+        ],
+        "departure": [
+          "Retrait libre avant engagement ; sortie physique sûre si une coopération a commencé",
+          "Annulation de refit suit ses consommations et ne rembourse pas une réception déjà durable"
+        ]
+      },
+      "consentRules": [
+        "Accepter une preuve n’est pas accepter le recrutement",
+        "Le même accord déjà durable est reconnu sans deuxième entretien",
+        "Un changement matériel avant application exige relecture du contexte et accord adapté"
+      ],
+      "initialStateId": "r1-contact",
+      "states": [
+        {
+          "id": "r1-contact",
+          "meaning": "Contact connu mais non recruté",
+          "transitions": [
+            {
+              "to": "r1-offer",
+              "condition": "Rencontre réellement tenue au poste recevable",
+              "effects": [
+                "Enregistrer les informations effectivement reçues"
+              ]
+            },
+            {
+              "to": "r1-declined",
+              "condition": "Le contact refuse ou le joueur clôt sans engagement",
+              "effects": [
+                "Conserver le contact et son autonomie sans inscription de membre"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "r1-offer",
+          "meaning": "Coopération proposée avec limites",
+          "transitions": [
+            {
+              "to": "r1-proof-pending",
+              "condition": "Acceptation explicite et propriétaire prêt à lier une nouvelle sortie",
+              "effects": [
+                "Conserver les conditions et le seuil antérieur de tentatives ; aucun recrutement"
+              ]
+            },
+            {
+              "to": "r1-declined",
+              "condition": "Proposition refusée avant engagement",
+              "effects": [
+                "Clore la proposition sans récompense"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "r1-proof-pending",
+          "meaning": "Preuve attendue sur une nouvelle tentative liée",
+          "transitions": [
+            {
+              "to": "r1-proven",
+              "condition": "Le résultat authentique satisfait la preuve et le retour requis est confirmé",
+              "effects": [
+                "Recevoir la preuve sans accord final implicite"
+              ]
+            },
+            {
+              "to": "r1-suspended",
+              "condition": "Retrait ou échec avec retour sûr de la coopération confirmé",
+              "effects": [
+                "Conserver les faits partiels et dépenses ; aucune preuve complète inventée"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "r1-suspended",
+          "meaning": "Contact conservé et coopération suspendue",
+          "transitions": [
+            {
+              "to": "r1-proof-pending",
+              "condition": "Le propriétaire autorise une reprise ou nouvelle tentative explicitement liée",
+              "effects": [
+                "Réutiliser les faits admissibles sans terminer rétroactivement une chasse"
+              ]
+            },
+            {
+              "to": "r1-declined",
+              "condition": "Clôture volontaire après résolution des engagements physiques",
+              "effects": [
+                "Conserver l’histoire sans membre recruté"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "r1-proven",
+          "meaning": "Preuve reçue mais recrutement non accordé",
+          "transitions": [
+            {
+              "to": "r1-agreement-pending",
+              "condition": "Entretien final au bon poste ; acteur et contexte encore admissibles",
+              "effects": [
+                "Préparer la décision sans créer de résident"
+              ]
+            },
+            {
+              "to": "r1-declined",
+              "condition": "Une partie refuse l’accord final",
+              "effects": [
+                "Conserver la preuve sans recrutement"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "r1-agreement-pending",
+          "meaning": "Consentement final à faire confirmer par le propriétaire",
+          "transitions": [
+            {
+              "to": "r1-reserve",
+              "condition": "Consentement explicite et effet plus reçu de recrutement confirmés dans la même écriture locale",
+              "effects": [
+                "Créer uniquement l’accord et la réserve autorisés"
+              ]
+            },
+            {
+              "to": "r1-reconcile",
+              "condition": "Résultat du writer inconnu ou retour de confirmation perdu",
+              "effects": [
+                "Garder opération, contexte et statut indéterminé ; aucun second accord fabriqué"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "r1-reserve",
+          "meaning": "Recrutement confirmé sans affectation",
+          "transitions": [
+            {
+              "to": "r1-refit",
+              "condition": "Commande de travaux admissible : hôte possédé, capacité, ressources et accord actif",
+              "effects": [
+                "Réserver place et moyens selon le propriétaire sans déplacer prématurément l’acteur"
+              ]
+            },
+            {
+              "to": "r1-reserve-closed",
+              "condition": "Choix de rester en réserve",
+              "effects": [
+                "Clore le cas sans alcôve occupée ni bonus de présence"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "r1-refit",
+          "meaning": "Travaux engagés sur l’hôte exact",
+          "transitions": [
+            {
+              "to": "r1-installed",
+              "condition": "Poste physique requis atteint et installation plus reçu confirmés durablement",
+              "effects": [
+                "Finaliser affectation et installation ; ne pas facturer une alcôve déjà payée"
+              ]
+            },
+            {
+              "to": "r1-reserve",
+              "condition": "Annulation autorisée avant finalisation selon le propriétaire des travaux",
+              "effects": [
+                "Libérer seulement les réservations admissibles ; restitutions limitées aux moyens non consommés"
+              ]
+            },
+            {
+              "to": "r1-reconcile",
+              "condition": "Confirmation de finalisation perdue",
+              "effects": [
+                "Conserver la réservation et l’identifiant d’opération ; ne pas recommencer les dépenses"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "r1-installed",
+          "meaning": "Alcôve achevée et affectation confirmée",
+          "transitions": [
+            {
+              "to": "r1-embarked",
+              "condition": "Même hôte, accord actif, disponibilité, équipe et embarquement réel admis par le propriétaire",
+              "effects": [
+                "Lier la mission une fois au partenaire réellement embarqué"
+              ]
+            },
+            {
+              "to": "r1-reserve-closed",
+              "condition": "Commande de réserve admissible confirmée et aucun engagement physique bloquant",
+              "effects": [
+                "Appliquer la réserve sans guérir ou effacer une obligation"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "r1-reconcile",
+          "meaning": "Lecture du propriétaire pour reconnaître ou retenter une seule opération",
+          "transitions": [
+            {
+              "to": "r1-reserve",
+              "condition": "Le reçu de recrutement correspondant atteste un effet déjà durable",
+              "effects": [
+                "Reconnaître l’accord existant sans reconsentement ni nouveau membre"
+              ]
+            },
+            {
+              "to": "r1-installed",
+              "condition": "Le reçu de finalisation correspondant atteste l’installation durable",
+              "effects": [
+                "Reconnaître l’installation sans second débit ni retour à l’ancien hôte"
+              ]
+            },
+            {
+              "to": "r1-agreement-pending",
+              "condition": "Lecture fiable : effet de recrutement absent, contexte original toujours valide",
+              "effects": [
+                "Retenter la même opération sans effet supplémentaire"
+              ]
+            },
+            {
+              "to": "r1-refit",
+              "condition": "Lecture fiable : finalisation absente et chantier encore recevable",
+              "effects": [
+                "Reprendre le chantier détenu par son propriétaire sans nouvelle réservation"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "r1-declined",
+          "meaning": "Proposition close sans recrutement",
+          "transitions": []
+        },
+        {
+          "id": "r1-reserve-closed",
+          "meaning": "Relation consentie conservée en réserve",
+          "transitions": []
+        },
+        {
+          "id": "r1-embarked",
+          "meaning": "Départ admissible effectivement confirmé",
+          "transitions": []
+        }
+      ],
+      "terminalStates": [
+        "r1-declined",
+        "r1-reserve-closed",
+        "r1-embarked"
+      ],
+      "invariants": [
+        "Conception originale non canonique ; aucun acteur ou comportement de jeu créé par ce catalogue.",
+        "Les propriétaires natifs conservent identité, consentement, lieu, état vital, disponibilité, biens et mission ; une projection ne crée pas de registre parallèle.",
+        "Une intention, un reçu préparé ou un terminal de conception ne crédite aucune ressource et ne libère aucun acteur source.",
+        "Entre propriétaires : effet et reçu dans une même écriture locale durable au destinataire, puis acquittement et clôture source ; aucune atomicité globale présumée.",
+        "Acquittement perdu après réception durable : source indisponible, aucune restitution, duplication ou nouvelle demande de consentement pour le même effet ; reprise par lecture du reçu.",
+        "Seule une lecture propriétaire fiable établissant que l’effet est absent permet de retenter ; révision divergente ou version future suspend la mutation sans effacer les faits.",
+        "Les terminaux ferment ce parcours seulement ; ils ne changent pas implicitement l’état vital, les obligations ou l’affectation du personnage.",
+        "Capacité, habitat et catalogue ne recrutent personne ; 7/13/19 compte le joueur.",
+        "Refit préparé, affectation, installation et présence conservent des étapes distinctes.",
+        "Une admissibilité historique conservée après annulation ne crée pas de taxe nouvelle."
+      ]
+    },
+    {
+      "id": "SYS04-RELATION-02",
+      "title": "La dette qui divise",
+      "provenance": "original-game-design",
+      "sourceBindings": [
+        {
+          "path": "app/game/systems/companionResidence.ts",
+          "symbol": "bindCompanionResidenceMission",
+          "limitation": "Lie une vraie mission et sa tentative ; ne réalise pas tout un arc personnel."
+        },
+        {
+          "path": "app/game/systems/companionResidence.ts",
+          "symbol": "settleCompanionResidenceMission",
+          "limitation": "Vérifie les résultats reçus et libère seulement le déploiement correspondant."
+        },
+        {
+          "path": "app/game/systems/huntInsertion.ts",
+          "symbol": "stepHuntCompanions",
+          "limitation": "Présence et gestes physiques natifs ; les refus narratifs enrichis restent un raccord à produire."
+        },
+        {
+          "path": "app/game/systems/planetInsertion.ts",
+          "symbol": "expeditionTrioReady",
+          "limitation": "Le même duo doit être prêt et affecté à la coque retenue ; aucun portrait ne remplit un slot."
+        }
+      ],
+      "recruitment": {
+        "routes": [
+          "Partenaire déjà recruté qui propose un acte de son programme personnel existant"
+        ],
+        "conditions": [
+          "Accord actif",
+          "Éligibilité à la mission et disponibilité physique réelles",
+          "Acceptation de l’acte avant la tentative concernée"
+        ],
+        "notGranted": [
+          "Nouveau recrutement par quête personnelle",
+          "Six contrats terminés par ce seul cas",
+          "Rang, arme signature ou bonus non prouvé"
+        ]
+      },
+      "commitment": {
+        "assignment": [
+          "Bonne coque et installation requises par le contrat natif",
+          "Aucun transfert forcé pour satisfaire une scène"
+        ],
+        "presence": [
+          "Partenaire réellement déployé ; extraction et retour prouvés avant débrief",
+          "Refus exécuté depuis une position de terrain, sans disparition instantanée"
+        ],
+        "loyalty": [
+          "Conserver les six actes existants, leurs preuves, XP et débriefs",
+          "Confiance, respect et convergence ne sont pas un score unique",
+          "V26 choisit max(terrain 0–4, loyauté 0–3), puis serment confirmé 2 : plafond 6"
+        ],
+        "capture": [
+          "Une disparition durant cet acte suspend sa conclusion ; aucun fait de capture inventé"
+        ],
+        "departure": [
+          "Indépendance possible après clôture sûre des engagements",
+          "Historique et XP restent lisibles sans prime de triade pour independent"
+        ]
+      },
+      "consentRules": [
+        "Un ordre incompatible peut être refusé",
+        "Aucune omniscience : réaction fondée sur un fait reçu",
+        "Serment seulement après le dernier acte admissible et une décision libre ; pas de cadeau effaçant un refus"
+      ],
+      "initialStateId": "r2-known",
+      "states": [
+        {
+          "id": "r2-known",
+          "meaning": "Enjeu personnel connu par une information reçue",
+          "transitions": [
+            {
+              "to": "r2-accepted",
+              "condition": "Le partenaire et le joueur acceptent l’acte prévu dans l’arc propriétaire",
+              "effects": [
+                "Conserver les limites et l’étape actuelle sans sauter les précédentes"
+              ]
+            },
+            {
+              "to": "r2-independent",
+              "condition": "Proposition déclinée sans engagement de terrain ni service non résolu",
+              "effects": [
+                "Conserver la relation indépendante et les faits connus"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "r2-accepted",
+          "meaning": "Acte accepté sans déploiement fictif",
+          "transitions": [
+            {
+              "to": "r2-field",
+              "condition": "Préflight valide le même duo, la coque, l’aptitude et la tentative réellement engagée",
+              "effects": [
+                "Lier le déploiement ; figer les projections admissibles pour la sortie"
+              ]
+            },
+            {
+              "to": "r2-independent",
+              "condition": "Retrait accepté avant engagement effectif",
+              "effects": [
+                "Clore la proposition sans prime ni mission jouée"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "r2-field",
+          "meaning": "Partenaire physiquement engagé dans l’acte",
+          "transitions": [
+            {
+              "to": "r2-refusal",
+              "condition": "Ordre incompatible reçu par le partenaire depuis sa situation réelle",
+              "effects": [
+                "Refuser l’ordre et proposer une protection ou un repli praticable sans déliaison magique"
+              ]
+            },
+            {
+              "to": "r2-returned",
+              "condition": "Objectif qualifié, preuves reçues et retour physique du partenaire confirmé",
+              "effects": [
+                "Conserver le résultat ; le débrief reste à faire"
+              ]
+            },
+            {
+              "to": "r2-partial",
+              "condition": "Retraite réelle ou résultat partiel réglé par le propriétaire",
+              "effects": [
+                "Conserver pertes et traces recevables sans terminer l’acte"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "r2-refusal",
+          "meaning": "Désaccord situé, partenaire encore dans le monde",
+          "transitions": [
+            {
+              "to": "r2-field",
+              "condition": "Alternative compatible acceptée et physiquement exécutable",
+              "effects": [
+                "Poursuivre la même tentative sans effacer le refus"
+              ]
+            },
+            {
+              "to": "r2-partial",
+              "condition": "Extraction ou remise sûre réellement accomplie",
+              "effects": [
+                "Clore le risque immédiat en conservant la divergence et le résultat partiel"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "r2-partial",
+          "meaning": "Retour partiel sans débrief de réussite",
+          "transitions": [
+            {
+              "to": "r2-field",
+              "condition": "Le propriétaire autorise une reprise ou une nouvelle tentative liée à cet acte",
+              "effects": [
+                "Conserver les faits antérieurs sans les convertir en victoire"
+              ]
+            },
+            {
+              "to": "r2-independent",
+              "condition": "Fin de coopération explicitement choisie après clôture des obligations",
+              "effects": [
+                "Conserver histoire et dépenses sans prime de loyauté nouvelle"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "r2-returned",
+          "meaning": "Réussite reçue ; décision aux archives attendue",
+          "transitions": [
+            {
+              "to": "r2-debrief-pending",
+              "condition": "Rencontre au lieu requis et validation des reçus de la même étape",
+              "effects": [
+                "Préparer le débrief sans débloquer le palier suivant"
+              ]
+            },
+            {
+              "to": "r2-suspended",
+              "condition": "Acteur ou contexte modifié avant décision",
+              "effects": [
+                "Conserver la réussite en attente sans débrief fictif"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "r2-debrief-pending",
+          "meaning": "Débrief choisi mais écriture à confirmer",
+          "transitions": [
+            {
+              "to": "r2-confirmed",
+              "condition": "Décision libre, effet de débrief et reçu confirmés dans la même écriture locale",
+              "effects": [
+                "Confirmer uniquement les XP et jalons prouvés de cette étape"
+              ]
+            },
+            {
+              "to": "r2-reconcile",
+              "condition": "Statut d’écriture inconnu",
+              "effects": [
+                "Conserver la décision et rechercher le reçu avant toute nouvelle application"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "r2-reconcile",
+          "meaning": "Reprise du même débrief",
+          "transitions": [
+            {
+              "to": "r2-confirmed",
+              "condition": "Le reçu correspondant est déjà durable",
+              "effects": [
+                "Reconnaître le jalon sans rejouer la sortie ou demander une nouvelle décision"
+              ]
+            },
+            {
+              "to": "r2-debrief-pending",
+              "condition": "Lecture fiable démontre absence d’effet et contexte toujours recevable",
+              "effects": [
+                "Retenter seulement la même opération"
+              ]
+            },
+            {
+              "to": "r2-suspended",
+              "condition": "Aucun effet appliqué et contexte devenu incompatible",
+              "effects": [
+                "Conserver le résultat ; suspendre la décision restante"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "r2-suspended",
+          "meaning": "Réussite ou discussion en attente d’un contexte recevable",
+          "transitions": [
+            {
+              "to": "r2-returned",
+              "condition": "Le propriétaire revalide acteur et preuve non réglée",
+              "effects": [
+                "Reprendre le débrief au bon lieu sans répéter la chasse"
+              ]
+            },
+            {
+              "to": "r2-independent",
+              "condition": "Départ libre qualifié, obligations clôturées, aucune décision déjà durable à annuler",
+              "effects": [
+                "Archiver l’étape et les faits sans débrief ou bonus inventé"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "r2-confirmed",
+          "meaning": "Jalon de loyauté durable",
+          "transitions": [
+            {
+              "to": "r2-continued",
+              "condition": "Cet acte n’est pas la conclusion et le partenaire poursuit son arc",
+              "effects": [
+                "Conserver l’ordre des six actes et préparer seulement le suivant"
+              ]
+            },
+            {
+              "to": "r2-pledged",
+              "condition": "Les six contrats, six débriefs et décision de serment sont valides et confirmés par leur propriétaire",
+              "effects": [
+                "Reconnaître le serment ; aucune arme ni hausse de rang"
+              ]
+            },
+            {
+              "to": "r2-independent",
+              "condition": "Conclusion indépendante confirmée par le propriétaire",
+              "effects": [
+                "Conserver les six actes recevables et retirer les droits de triade prévus"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "r2-continued",
+          "meaning": "Acte clos et arc existant poursuivable",
+          "transitions": []
+        },
+        {
+          "id": "r2-pledged",
+          "meaning": "Serment réel reconnu au terme admissible",
+          "transitions": []
+        },
+        {
+          "id": "r2-independent",
+          "meaning": "Autonomie conservée et engagement clos",
+          "transitions": []
+        }
+      ],
+      "terminalStates": [
+        "r2-continued",
+        "r2-pledged",
+        "r2-independent"
+      ],
+      "invariants": [
+        "Conception originale non canonique ; aucun acteur ou comportement de jeu créé par ce catalogue.",
+        "Les propriétaires natifs conservent identité, consentement, lieu, état vital, disponibilité, biens et mission ; une projection ne crée pas de registre parallèle.",
+        "Une intention, un reçu préparé ou un terminal de conception ne crédite aucune ressource et ne libère aucun acteur source.",
+        "Entre propriétaires : effet et reçu dans une même écriture locale durable au destinataire, puis acquittement et clôture source ; aucune atomicité globale présumée.",
+        "Acquittement perdu après réception durable : source indisponible, aucune restitution, duplication ou nouvelle demande de consentement pour le même effet ; reprise par lecture du reçu.",
+        "Seule une lecture propriétaire fiable établissant que l’effet est absent permet de retenter ; révision divergente ou version future suspend la mutation sans effacer les faits.",
+        "Les terminaux ferment ce parcours seulement ; ils ne changent pas implicitement l’état vital, les obligations ou l’affectation du personnage.",
+        "Le cas occupe un acte ou un embranchement du programme existant ; il ne remplace pas ses six missions.",
+        "Aucun palier de loyauté avant débrief ; aucune addition terrain 4 + loyauté 3 + serment 2.",
+        "V22 reste recevable sans arc accepté ; un bonus figé n’est pas recalculé au milieu de la sortie.",
+        "Un service, un soin engagé et le mentorat V25 conservent leurs propres règles de suspension ou annulation."
+      ]
+    },
+    {
+      "id": "SYS04-RELATION-03",
+      "title": "Le partenaire absent",
+      "provenance": "original-game-design",
+      "sourceBindings": [
+        {
+          "path": "app/game/systems/planetInsertion.ts",
+          "symbol": "settleExpeditionOutcome",
+          "limitation": "Produit ready/recovering/missing selon un vrai résultat ; ne prouve pas une capture."
+        },
+        {
+          "path": "app/game/systems/planetInsertion.ts",
+          "symbol": "careForExpeditionMember",
+          "limitation": "Prestations distinctes missing vers recovering puis ready ; pas de libération manuelle jouée implicite."
+        },
+        {
+          "path": "app/game/systems/huntInsertion.ts",
+          "symbol": "aidHuntCompanion",
+          "limitation": "Le Medicomp natif relève réellement le partenaire ; ne le redécrire comme stabilisation seule."
+        },
+        {
+          "path": "app/game/systems/companionResidence.ts",
+          "symbol": "companionResidencePresence",
+          "limitation": "Quartier, avatar médical et disponibilité restent séparés ; absence ne donne pas décès."
+        }
+      ],
+      "recruitment": {
+        "routes": [
+          "Partenaire déjà recruté dont une sortie a établi l’absence"
+        ],
+        "conditions": [
+          "Même identité et campagne",
+          "Résultat de sortie authentique",
+          "Recherche ou secours explicitement engagés selon leur propriétaire"
+        ],
+        "notGranted": [
+          "Recrutement par sauvetage",
+          "Capture ou mort déduite de missing",
+          "Alcôve ou équipe prête par admission médicale"
+        ]
+      },
+      "commitment": {
+        "assignment": [
+          "L’affectation peut conserver une place vide pendant recherche",
+          "Le réserviste admis temporairement reste sans cabine tant que son propre refit n’existe pas"
+        ],
+        "presence": [
+          "Dernier lieu connu distinct du lieu réel confirmé",
+          "Un captif, un porteur, un refuge et un poste médical ne possèdent jamais simultanément des copies du corps"
+        ],
+        "loyalty": [
+          "Une délivrance peut changer un fait de confiance mais ne clôture pas automatiquement l’arc",
+          "Le partenaire secouru conserve son droit de refuser un prochain déploiement"
+        ],
+        "capture": [
+          "Capture confirmée par un événement du mode concerné ; aucune généralisation de Réserves à toute campagne",
+          "Ouvrir une détention ne vaut pas extraction du secteur"
+        ],
+        "departure": [
+          "Retour par déplacement et admission physiques",
+          "Prêt médicalement ne prouve ni installation, ni disponibilité historique, ni embarquement"
+        ]
+      },
+      "consentRules": [
+        "Engager une recherche ne paie pas automatiquement une rançon",
+        "La réception médicale n’implique pas un accord de recrutement",
+        "Une personne capable exprime son choix ; une personne inconsciente est protégée par le secours autorisé sans serment imposé"
+      ],
+      "initialStateId": "r3-missing",
+      "states": [
+        {
+          "id": "r3-missing",
+          "meaning": "Absence constatée ; destin inconnu",
+          "transitions": [
+            {
+              "to": "r3-search",
+              "condition": "Recherche autorisée et équipe réellement préparée",
+              "effects": [
+                "Lier les chercheurs à l’opération sans libérer le disparu"
+              ]
+            },
+            {
+              "to": "r3-unresolved",
+              "condition": "Décision de ne pas engager de recherche immédiate",
+              "effects": [
+                "Conserver missing et les faits ; aucun décès ou retour inventé"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "r3-search",
+          "meaning": "Recherche physiquement engagée",
+          "transitions": [
+            {
+              "to": "r3-evidence",
+              "condition": "Trace ou témoignage réellement observé et reçu",
+              "effects": [
+                "Conserver provenance et degré de certitude"
+              ]
+            },
+            {
+              "to": "r3-unresolved",
+              "condition": "Chercheurs réellement revenus ou remis à un point sûr ; opération suspendue",
+              "effects": [
+                "Conserver la disparition et les coûts engagés"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "r3-evidence",
+          "meaning": "Information recevable sur le destin ou le lieu",
+          "transitions": [
+            {
+              "to": "r3-captive",
+              "condition": "Un événement du mode et une preuve reçue attestent une détention actuelle",
+              "effects": [
+                "Qualifier gardien, lieu et restrictions connus sans délivrance"
+              ]
+            },
+            {
+              "to": "r3-located",
+              "condition": "Partenaire vivant effectivement trouvé hors captivité",
+              "effects": [
+                "Conserver son état physique et sa décision de secours"
+              ]
+            },
+            {
+              "to": "r3-death-confirmed",
+              "condition": "Le propriétaire vital et la politique du mode confirment un décès ; information reçue",
+              "effects": [
+                "Archiver le fait autorisé sans résurrection ni déduction par absence"
+              ]
+            },
+            {
+              "to": "r3-search",
+              "condition": "La piste reste incomplète ou est contredite par un fait reçu",
+              "effects": [
+                "Conserver l’incertitude et poursuivre depuis le lieu réel"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "r3-captive",
+          "meaning": "Détention confirmée, individu encore chez son gardien",
+          "transitions": [
+            {
+              "to": "r3-released",
+              "condition": "Accès réel, contrainte effectivement ouverte et mutation locale de délivrance confirmée",
+              "effects": [
+                "Supprimer seulement la contrainte effectivement levée ; conserver blessure et position"
+              ]
+            },
+            {
+              "to": "r3-unresolved",
+              "condition": "Équipe de secours retirée par trajet sûr sans délivrance",
+              "effects": [
+                "Conserver le captif à son lieu et le dossier ouvert"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "r3-located",
+          "meaning": "Vivant localisé et encore sur le terrain",
+          "transitions": [
+            {
+              "to": "r3-evacuating",
+              "condition": "Secours accepté ou protection urgente recevable, porteur et route physiquement admissibles",
+              "effects": [
+                "Engager une évacuation réelle sans guérison"
+              ]
+            },
+            {
+              "to": "r3-independent",
+              "condition": "Individu capable choisit son autonomie et une sortie sûre est effectivement confirmée",
+              "effects": [
+                "Conserver l’identité et clore ce secours sans affectation forcée"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "r3-released",
+          "meaning": "Contrainte levée mais extraction encore nécessaire",
+          "transitions": [
+            {
+              "to": "r3-evacuating",
+              "condition": "Porteur ou déplacement autonome admissible et chemin réellement ouvert",
+              "effects": [
+                "Lier la charge au corps sans le placer déjà au navire"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "r3-evacuating",
+          "meaning": "Corps en déplacement, contraintes conservées",
+          "transitions": [
+            {
+              "to": "r3-admission-pending",
+              "condition": "Poste médical réellement atteint, capacité et patient vérifiés",
+              "effects": [
+                "Proposer la réception ; aucune seconde présence avant effet durable"
+              ]
+            },
+            {
+              "to": "r3-shelter",
+              "condition": "Dépôt physique dans un refuge admissible et garde plus reçu confirmés localement",
+              "effects": [
+                "Confier la garde une fois ; conserver soins et sortie en attente"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "r3-shelter",
+          "meaning": "Patient reçu dans un refuge réel",
+          "transitions": [
+            {
+              "to": "r3-evacuating",
+              "condition": "Nouveau porteur, route et transfert de garde effectif autorisés",
+              "effects": [
+                "Reprendre le trajet avec le même corps et ses pertes"
+              ]
+            },
+            {
+              "to": "r3-care-closed",
+              "condition": "Relève réelle confirmée et obligation de protection reprise par le refuge",
+              "effects": [
+                "Clore cette opération sans déclarer ready ni effacer le patient"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "r3-admission-pending",
+          "meaning": "Arrivée attestée, réception médicale à confirmer",
+          "transitions": [
+            {
+              "to": "r3-recovering",
+              "condition": "Effet d’admission et reçu écrits ensemble durablement chez le destinataire",
+              "effects": [
+                "Attribuer une seule garde médicale ; acquitter puis clore la source"
+              ]
+            },
+            {
+              "to": "r3-reconcile",
+              "condition": "Écriture ou acquittement sans confirmation fiable",
+              "effects": [
+                "Conserver l’opération et empêcher toute restitution source"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "r3-reconcile",
+          "meaning": "Réception indéterminée à rapprocher du propriétaire",
+          "transitions": [
+            {
+              "to": "r3-recovering",
+              "condition": "Effet et reçu d’admission correspondants déjà durables",
+              "effects": [
+                "Reconnaître le patient reçu sans deuxième paiement, escorte ou consentement"
+              ]
+            },
+            {
+              "to": "r3-admission-pending",
+              "condition": "Lecture fiable établit l’absence d’effet et l’arrivée physique reste admissible",
+              "effects": [
+                "Retenter la même réception sans créer un autre corps"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "r3-recovering",
+          "meaning": "Patient reçu, traitement ou contrôle encore nécessaire",
+          "transitions": [
+            {
+              "to": "r3-ready",
+              "condition": "Commande de soin distincte, état attendu recovering, poste réel et écriture confirmée",
+              "effects": [
+                "Appliquer le soin et sa dépense une fois ; aucune affectation ajoutée"
+              ]
+            },
+            {
+              "to": "r3-care-closed",
+              "condition": "Maintien en soins ou protection durable explicitement confirmé",
+              "effects": [
+                "Conserver le patient et l’inaptitude sans obligation de déploiement"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "r3-ready",
+          "meaning": "Aptitude médicale confirmée, autres conditions à vérifier",
+          "transitions": [
+            {
+              "to": "r3-returned",
+              "condition": "Accord actif, affectation, installation, bonne coque et retour ou embarquement réel validés",
+              "effects": [
+                "Réactiver uniquement la présence et les droits admis"
+              ]
+            },
+            {
+              "to": "r3-reserve",
+              "condition": "Choix de réserve ou indépendance opérationnelle confirmé sans obligation bloquante",
+              "effects": [
+                "Conserver l’accord recevable et aucune cabine automatique"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "r3-unresolved",
+          "meaning": "Recherche close dans ce cas, disparition ou captivité maintenue",
+          "transitions": []
+        },
+        {
+          "id": "r3-death-confirmed",
+          "meaning": "Décès autorisé reçu et conservé",
+          "transitions": []
+        },
+        {
+          "id": "r3-independent",
+          "meaning": "Personne libre et sortie sûre confirmée",
+          "transitions": []
+        },
+        {
+          "id": "r3-care-closed",
+          "meaning": "Protection reprise durablement ; soins conservés",
+          "transitions": []
+        },
+        {
+          "id": "r3-returned",
+          "meaning": "Retour opérationnel réellement autorisé",
+          "transitions": []
+        },
+        {
+          "id": "r3-reserve",
+          "meaning": "Personne prête conservée hors déploiement",
+          "transitions": []
+        }
+      ],
+      "terminalStates": [
+        "r3-unresolved",
+        "r3-death-confirmed",
+        "r3-independent",
+        "r3-care-closed",
+        "r3-returned",
+        "r3-reserve"
+      ],
+      "invariants": [
+        "Conception originale non canonique ; aucun acteur ou comportement de jeu créé par ce catalogue.",
+        "Les propriétaires natifs conservent identité, consentement, lieu, état vital, disponibilité, biens et mission ; une projection ne crée pas de registre parallèle.",
+        "Une intention, un reçu préparé ou un terminal de conception ne crédite aucune ressource et ne libère aucun acteur source.",
+        "Entre propriétaires : effet et reçu dans une même écriture locale durable au destinataire, puis acquittement et clôture source ; aucune atomicité globale présumée.",
+        "Acquittement perdu après réception durable : source indisponible, aucune restitution, duplication ou nouvelle demande de consentement pour le même effet ; reprise par lecture du reçu.",
+        "Seule une lecture propriétaire fiable établissant que l’effet est absent permet de retenter ; révision divergente ou version future suspend la mutation sans effacer les faits.",
+        "Les terminaux ferment ce parcours seulement ; ils ne changent pas implicitement l’état vital, les obligations ou l’affectation du personnage.",
+        "Missing, captif, à terre, blessé, parti et mort sont distincts.",
+        "Le service natif à 60 puis 20 marques garde deux commandes et états attendus ; il ne certifie pas un parcours manuel de libération.",
+        "Une admission temporaire au clan n’installe pas d’alcôve ; un patient sans argent reste visible.",
+        "Les règles de mort suivent SYS07 et le mode propriétaire ; absence ou délai écoulé ne tuent personne."
+      ]
+    },
+    {
+      "id": "SYS04-RELATION-04",
+      "title": "Le nom transmis",
+      "provenance": "original-game-design",
+      "sourceBindings": [
+        {
+          "path": "app/game/systems/companionResidence.ts",
+          "symbol": "companionHasRecruitment",
+          "limitation": "Un représentant distinct exige son propre accord ; aucune identité inférée du catalogue."
+        },
+        {
+          "path": "app/game/systems/companionResidence.ts",
+          "symbol": "companionResidenceAvailability",
+          "limitation": "Disponibilité observée n’établit pas à elle seule une mort historique."
+        },
+        {
+          "path": "app/game/systems/heritageV152.ts",
+          "symbol": "receiveHeritageV152",
+          "limitation": "Legs entre parties distinct du recrutement d’un représentant PNJ ; aucun équipement copié."
+        },
+        {
+          "path": "app/game/systems/clanWarHeroContractV116.ts",
+          "symbol": "importWarHeroHunterV116",
+          "limitation": "Projection militaire en lecture ; elle ne fournit aucun recrutement ou transfert de propriété de campagne."
+        }
+      ],
+      "recruitment": {
+        "routes": [
+          "Rencontre physique d’un représentant original identifié après un départ qualifié",
+          "Nouvelle proposition libre du même clan ou de la même tribu, avec sa propre preuve"
+        ],
+        "conditions": [
+          "Identifiant et corps distincts",
+          "Lien attesté ou explicitement original, sans parenté canonique inventée",
+          "Objectif personnel, preuve propre et accord final recevable"
+        ],
+        "notGranted": [
+          "Résurrection du prédécesseur",
+          "XP, serment, rang, armes ou cabine hérités automatiquement",
+          "Recrutement depuis une archive, un legs V152 ou un import militaire"
+        ]
+      },
+      "commitment": {
+        "assignment": [
+          "Le nouveau partenaire commence en réserve ; son installation suit ses propres conditions"
+        ],
+        "presence": [
+          "Départ du précédent confirmé par son propriétaire",
+          "Nouveau corps et nouvelle présence ; archive ou souvenir ne remet pas l’ancien en scène"
+        ],
+        "loyalty": [
+          "L’ancien récit reste lisible et ne devient pas la mémoire directe du nouveau venu",
+          "Le représentant ouvre son propre arc et peut refuser la vengeance"
+        ],
+        "capture": [
+          "Un prédécesseur disparu ou captif ne devient pas mort afin de débloquer ce parcours"
+        ],
+        "departure": [
+          "Préavis, engagements et chronologie relèvent de SYS16",
+          "Toute arme personnelle ou confiée garde son propriétaire et un seul emplacement original"
+        ]
+      },
+      "consentRules": [
+        "L’accord du prédécesseur ne vaut jamais pour son représentant",
+        "Une parenté inconnue n’est pas inventée pour justifier une relève",
+        "Une remise originale demande mandat, trajet et réception ; un hommage ne les remplace pas"
+      ],
+      "initialStateId": "r4-notice",
+      "states": [
+        {
+          "id": "r4-notice",
+          "meaning": "Préavis ou départ proposé, effets encore à qualifier",
+          "transitions": [
+            {
+              "to": "r4-departed",
+              "condition": "Le propriétaire confirme le départ et les engagements compatibles ; décès seulement si sa politique le prouve",
+              "effects": [
+                "Fermer uniquement les droits réellement échus et conserver les archives"
+              ]
+            },
+            {
+              "to": "r4-deferred",
+              "condition": "Le joueur diffère l’engagement temporel encore non appliqué",
+              "effects": [
+                "Préserver l’état courant sans départ ou mort fictifs"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "r4-departed",
+          "meaning": "Ancien partenaire parti, récit conservé",
+          "transitions": [
+            {
+              "to": "r4-information",
+              "condition": "Témoignage ou archive réellement reçu par le joueur",
+              "effects": [
+                "Conserver ce qui est connu sans révéler un destin inconnu"
+              ]
+            },
+            {
+              "to": "r4-memory",
+              "condition": "Choix d’un hommage seul, aucune rencontre engagée",
+              "effects": [
+                "Conserver les souvenirs sans acteur ni propriété nouvelle"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "r4-information",
+          "meaning": "Informations reçues avec provenance et limites",
+          "transitions": [
+            {
+              "to": "r4-meeting",
+              "condition": "Un représentant distinct atteint réellement le lieu de rencontre",
+              "effects": [
+                "Présenter son identité et son objectif propres"
+              ]
+            },
+            {
+              "to": "r4-memory",
+              "condition": "Aucune rencontre souhaitée ou admissible",
+              "effects": [
+                "Conserver le dossier sans recruter"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "r4-meeting",
+          "meaning": "Représentant rencontré sans accord hérité",
+          "transitions": [
+            {
+              "to": "r4-proof-pending",
+              "condition": "Proposition indépendante acceptée avec sa propre preuve à obtenir",
+              "effects": [
+                "Lier les conditions au nouvel identifiant seulement"
+              ]
+            },
+            {
+              "to": "r4-declined",
+              "condition": "Le représentant ou le joueur refuse la coopération",
+              "effects": [
+                "Conserver l’entretien sans XP ni serment copiés"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "r4-proof-pending",
+          "meaning": "Preuve propre du représentant attendue",
+          "transitions": [
+            {
+              "to": "r4-proven",
+              "condition": "Nouvelle preuve authentique reçue et retour requis accompli",
+              "effects": [
+                "Conserver ses propres faits sans réutiliser les reçus du prédécesseur"
+              ]
+            },
+            {
+              "to": "r4-declined",
+              "condition": "Retrait confirmé après clôture sûre des obligations",
+              "effects": [
+                "Conserver l’histoire sans recrutement"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "r4-proven",
+          "meaning": "Preuve du nouveau venu reçue",
+          "transitions": [
+            {
+              "to": "r4-agreement-pending",
+              "condition": "Entretien final admissible et consentement libre du représentant",
+              "effects": [
+                "Préparer son accord sans créer de cabine"
+              ]
+            },
+            {
+              "to": "r4-declined",
+              "condition": "Refus final de coopération ou de vengeance",
+              "effects": [
+                "Respecter le refus sans réécrire la mort ou le départ précédent"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "r4-agreement-pending",
+          "meaning": "Nouvel accord à confirmer",
+          "transitions": [
+            {
+              "to": "r4-reserve",
+              "condition": "Effet et reçu de recrutement du nouvel identifiant confirmés localement",
+              "effects": [
+                "Créer uniquement sa réserve propre"
+              ]
+            },
+            {
+              "to": "r4-reconcile",
+              "condition": "Confirmation de l’écriture de l’accord perdue",
+              "effects": [
+                "Conserver type et identifiant de l’opération sans réutiliser le reçu de l’ancien"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "r4-reserve",
+          "meaning": "Nouveau partenaire recruté sans biens hérités",
+          "transitions": [
+            {
+              "to": "r4-transfer-offer",
+              "condition": "Remise d’un original proposée par son propriétaire avec mandat et destinataire identifiés",
+              "effects": [
+                "Préparer la remise sans crédit ni déplacement d’objet"
+              ]
+            },
+            {
+              "to": "r4-new-relation",
+              "condition": "Aucune remise originale souhaitée",
+              "effects": [
+                "Clore la rencontre avec l’accord propre du représentant"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "r4-transfer-offer",
+          "meaning": "Remise autorisée mais non accomplie",
+          "transitions": [
+            {
+              "to": "r4-transport",
+              "condition": "Réservation source confirmée et départ physique du bien réellement engagé",
+              "effects": [
+                "Rendre l’original indisponible à la source ; conserver sa garde en transit"
+              ]
+            },
+            {
+              "to": "r4-new-relation",
+              "condition": "Annulation admissible avant mouvement et consommation",
+              "effects": [
+                "Libérer seulement la réservation encore annulable ; aucun objet créé"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "r4-transport",
+          "meaning": "Original unique en transit sous garde identifiée",
+          "transitions": [
+            {
+              "to": "r4-reception-pending",
+              "condition": "Destination atteinte, mandat et capacité de réception vérifiés",
+              "effects": [
+                "Présenter l’original sans l’ajouter une seconde fois à l’inventaire"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "r4-reception-pending",
+          "meaning": "Remise physique proposée au destinataire",
+          "transitions": [
+            {
+              "to": "r4-received",
+              "condition": "Garde et emplacement destinataires plus reçu écrits ensemble durablement",
+              "effects": [
+                "Reconnaître l’original reçu ; source toujours indisponible jusqu’à clôture"
+              ]
+            },
+            {
+              "to": "r4-reconcile",
+              "condition": "Résultat de réception inconnu",
+              "effects": [
+                "Conserver garde et réserve sans remboursement source"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "r4-received",
+          "meaning": "Original reçu durablement, clôture source attendue",
+          "transitions": [
+            {
+              "to": "r4-new-relation",
+              "condition": "Acquittement du même reçu reconnu et clôture source confirmée",
+              "effects": [
+                "Clore sans deuxième crédit ni nouveau consentement"
+              ]
+            },
+            {
+              "to": "r4-reconcile",
+              "condition": "Acquittement perdu ou lecture source interrompue",
+              "effects": [
+                "Garder l’original au destinataire ; ne pas le restituer à la source"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "r4-reconcile",
+          "meaning": "Opération exacte à rapprocher des propriétaires",
+          "transitions": [
+            {
+              "to": "r4-reserve",
+              "condition": "Le reçu du nouvel accord correspondant est durable",
+              "effects": [
+                "Reconnaître l’accord sans reconsentement"
+              ]
+            },
+            {
+              "to": "r4-received",
+              "condition": "Le reçu de remise correspondant prouve garde et effet durables",
+              "effects": [
+                "Reconnaître la réception ; reprendre seulement acquittement puis clôture"
+              ]
+            },
+            {
+              "to": "r4-agreement-pending",
+              "condition": "Lecture fiable : accord absent et contexte toujours recevable",
+              "effects": [
+                "Retenter le même accord du nouvel acteur seulement"
+              ]
+            },
+            {
+              "to": "r4-reception-pending",
+              "condition": "Lecture fiable : remise absente et original toujours physiquement présenté",
+              "effects": [
+                "Retenter la même réception sans libérer la source"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "r4-deferred",
+          "meaning": "Engagement temporel différé sans mutation",
+          "transitions": []
+        },
+        {
+          "id": "r4-memory",
+          "meaning": "Mémoire conservée sans nouvelle relation",
+          "transitions": []
+        },
+        {
+          "id": "r4-declined",
+          "meaning": "Rencontre close sans recrutement",
+          "transitions": []
+        },
+        {
+          "id": "r4-new-relation",
+          "meaning": "Relation distincte confirmée, remises éventuellement clôturées",
+          "transitions": []
+        }
+      ],
+      "terminalStates": [
+        "r4-deferred",
+        "r4-memory",
+        "r4-declined",
+        "r4-new-relation"
+      ],
+      "invariants": [
+        "Conception originale non canonique ; aucun acteur ou comportement de jeu créé par ce catalogue.",
+        "Les propriétaires natifs conservent identité, consentement, lieu, état vital, disponibilité, biens et mission ; une projection ne crée pas de registre parallèle.",
+        "Une intention, un reçu préparé ou un terminal de conception ne crédite aucune ressource et ne libère aucun acteur source.",
+        "Entre propriétaires : effet et reçu dans une même écriture locale durable au destinataire, puis acquittement et clôture source ; aucune atomicité globale présumée.",
+        "Acquittement perdu après réception durable : source indisponible, aucune restitution, duplication ou nouvelle demande de consentement pour le même effet ; reprise par lecture du reçu.",
+        "Seule une lecture propriétaire fiable établissant que l’effet est absent permet de retenter ; révision divergente ou version future suspend la mutation sans effacer les faits.",
+        "Les terminaux ferment ce parcours seulement ; ils ne changent pas implicitement l’état vital, les obligations ou l’affectation du personnage.",
+        "Le type et l’identifiant d’opération verrouillent la branche de réconciliation : un reçu de remise ne prouve pas un recrutement.",
+        "Le représentant ne possède pas les souvenirs directs, XP, équipements, consentements ou serments de l’ancien.",
+        "Un membre de la même tribu peut être original sans filiation biologique canonique inventée.",
+        "V152 conserve sa propriété entre parties ; un tableau mémoriel ou une copie d’archive n’est pas un second original."
+      ]
+    }
+  ]
+}

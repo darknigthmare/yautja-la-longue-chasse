@@ -2,6 +2,8 @@
 
 **Avenant de la bible de campagne — 7 décembre 2026. Statut : CONCEPTION DÉTAILLÉE / non livré en jeu par cet avenant.**
 
+**Approfondissement R6 — 8 décembre 2026 :** [Abordage, sabotage, prise et extraction](SYS19-ABORDAGE-SABOTAGE-PRISE-EXTRACTION-R6-20261208.md). Quatre parcours originaux et douze travaux développent objectif, preuve et personne, portage partagé, sortie réelle, propriété de la coque et retour distinct du service. Les [recettes SYS-19](SYS19-SCENARIOS-R6-20261208.json) et les [raccords communs](LOT-PARALLELE-SYS01-SYS04-SYS08-SYS19-R6-20261208.md) restent à exécuter. Cette extension documentaire conserve les livraisons natives et branches voisines à leurs révisions épinglées ; elle ne les déclare pas nouvellement implémentées.
+
 > **Périmètre et priorité.** L'exemple fondateur : un abordage ne s'arrête pas lorsque l'objectif intérieur est coché ; l'équipage doit récupérer sa cargaison, retrouver le sas, rejoindre son navire et s'échapper, ou capturer le bâtiment.
 
 **Sources et points de raccord à vérifier lors de l'implémentation :** [ShipBoardingV1.tsx](../../../app/game/ShipBoardingV1.tsx) · [shipBoardingV1.ts](../../../app/game/systems/shipBoardingV1.ts) · [SpaceTravelBoardingHandoffV1.tsx](../../../app/game/SpaceTravelBoardingHandoffV1.tsx) · [ship-level-design-v21.md](../../../docs/ship-level-design-v21.md). Ce sont des points d'entrée, pas des preuves d'achèvement de toutes les exigences ci-dessous.

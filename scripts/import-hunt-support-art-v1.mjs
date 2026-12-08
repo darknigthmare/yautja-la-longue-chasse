@@ -6,10 +6,14 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import crypto from 'node:crypto';
+import { spawnSync } from 'node:child_process';
 import sharp from 'sharp';
 
 const root = path.resolve(import.meta.dirname, '..');
 const input = JSON.parse(await fs.readFile(process.argv[2], 'utf8'));
+const arsenalBindings = JSON.parse(await fs.readFile(path.join(root, 'production/hunt-support-v1/arsenal-bindings.json'), 'utf8'));
+if (arsenalBindings.schemaVersion !== 1 || arsenalBindings.sourceBoundsAlphaThreshold !== 8 || arsenalBindings.boundsAlphaMinimum !== 9)
+  throw new Error('Unsupported hunt-support arsenal bounds contract');
 const target = path.join(root, 'public/assets/hunt-support-v1');
 await fs.mkdir(target, { recursive: true });
 const sources = {
@@ -68,38 +72,22 @@ await fs.writeFile(path.join(root, 'app/game/data/huntSupportArtV1.json'), JSON.
   presentation: 'Actual discrete drawings. Native Falconer left/right reused. Other left views are runtime mirrors. No interpolated image is counted as a new frame.',
   assets }, null, 2) + '\n');
 
-// The existing arsenal identity compiler requires this folder. Copies are byte
-// identical, and are inventory thumbnails/carried props rather than new art.
-const arsenalFile = path.join(root, 'app/game/data/producedArsenal.json');
-const arsenal = JSON.parse(await fs.readFile(arsenalFile, 'utf8'));
-for (const spec of [
-  { id: 'clan-wing-scout-original', asset: 'clan-wing-scout-flight-right', label: 'Éclaireur ailé du clan — création originale',
-    kind: 'weapon', equipment: 'recon-drone', family: 'reconnaissance animale', character: 'Création originale',
-    note: 'Animal original du projet, sans attribution à Falconer ni prétention canonique. Trois poses dessinées, fatigue, repos, ordres et reconnaissance visuelle temporaire.' },
-  { id: 'wolf-trace-syringe', asset: 'wolf-trace-syringe', label: 'Wolf — seringue de traçage', kind: 'gear', equipment: 'wolf-trace-syringe',
-    family: 'gadget de terrain', character: 'Wolf', note: 'Accessoire attesté par Hot Toys AVPR. Gameplay de prélèvement de traces visible adapté au jeu ; valeurs et durées originales, aucune poursuite omnisciente.' },
-  { id: 'wolf-cleaner', asset: 'wolf-cleaner', label: 'Wolf — liquide dissolvant', kind: 'gear', equipment: 'wolf-cleaner',
-    family: 'gadget de terrain', character: 'Wolf', note: 'Accessoire attesté par Hot Toys AVPR. Nettoyage de traces ou corps natifs au contact ; bloque les objectifs, Apex et trophées non récupérés. Ne donne pas de récompense supplémentaire.' },
-]) {
-  const source = assets.find(asset => asset.id === spec.asset);
-  if (!source) throw new Error(`Missing required image: ${spec.asset}`);
-  const src = `/assets/produced-arsenal/${spec.id}.png`;
-  await fs.copyFile(path.join(root, 'public', source.src), path.join(root, 'public', src));
-  const asset = { id: spec.id, src, width: source.width, height: source.height, bounds: source.bounds, pivot: source.pivot,
-    pivotStatus: 'measured-alpha-bounds-working-grip', registration: {
-      anchor: spec.kind === 'weapon' ? 'companion' : 'gear-mount', rigPivot: { x: 218, y: 229 },
-      longSideRigPx: spec.kind === 'weapon' ? 68 : 24, rotationDegrees: 0, status: 'working-placement' },
-    sha256: source.sha256, bytes: source.bytes, referenceIds: spec.character === 'Wolf' ? ['hot-toys-wolf-avpr'] : [],
-    sourceUrls: source.sourceUrls, revisionOf: null, artStatus: 'generated-unvalidated', canonicalFidelity: 'not-certified-1-to-1' };
-  const entry = { id: spec.id, label: spec.label, family: spec.family, character: spec.character,
-    binding: { kind: spec.kind, id: spec.equipment }, referenceIds: asset.referenceIds, sourceUrls: source.sourceUrls,
-    defaultAssetId: spec.id, visuals: [{ assetId: spec.id, role: 'main', state: 'default' }],
-    grouping: 'Une identité par animal ou gadget ; les poses ne sont pas des objets supplémentaires.', note: spec.note,
-    artStatus: 'generated-unvalidated', canonicalFidelity: 'not-certified-1-to-1', balanceSource: 'la-longue-chasse-game-design' };
-  arsenal.assets = arsenal.assets.filter(value => value.id !== spec.id); arsenal.assets.push(asset);
-  arsenal.entries = arsenal.entries.filter(value => value.id !== spec.id); arsenal.entries.push(entry);
+// These aliases are byte-identical inventory thumbnails/carried props, not new
+// artwork. The shared source bindings and image receipt own all catalogue values.
+// Bounds keep the importer's strict alpha > 8 rule; the compiler records its
+// equivalent minimum alpha 9, without moving a pivot or rewriting a PNG.
+for (const spec of arsenalBindings.entries) {
+  const source = assets.find(asset => asset.id === spec.sourceAssetId);
+  if (!source) throw new Error(`Missing required image: ${spec.sourceAssetId}`);
+  if (!/^[a-z0-9-]+$/.test(spec.id)) throw new Error('Invalid support arsenal ID');
+  await fs.copyFile(path.join(root, 'public', source.src), path.join(root, 'public/assets/produced-arsenal', `${spec.id}.png`));
 }
-await fs.writeFile(arsenalFile, JSON.stringify(arsenal, null, 2) + '\n');
+const compiled = spawnSync('python3', [path.join(root, 'scripts/build-produced-arsenal-manifest.py')], {
+  cwd: root, encoding: 'utf8',
+});
+if (compiled.error || compiled.status !== 0)
+  throw new Error(`Support catalogue composition failed: ${compiled.error ?? compiled.stderr}`);
+const arsenal = JSON.parse(await fs.readFile(path.join(root, 'app/game/data/producedArsenal.json'), 'utf8'));
 const prompts = input.prompts.map(job => ({ id: job.id, prompt: job.prompt,
   referenceImages: (job.refs ?? job.referenced_image_paths ?? (job.ref ? [job.ref] : [])).map(value => path.basename(value)),
   selectedGeneratedSource: assets.find(asset => asset.id === job.id)?.generatedSource ?? null }));

@@ -105,7 +105,7 @@ export type HuntScoutEventV1 =
   | { type: "deployed"; kind: HuntScoutKindV1; deploymentSerial: number }
   | { type: "pulse"; kind: HuntScoutKindV1; observations: HuntScoutObservationV1[] }
   | { type: "returned" | "link-lost" | "landed" | "spent" | "damaged"; kind: HuntScoutKindV1 };
-export type HuntScoutRejectionV1 = "invalid-world" | "already-deployed" | "no-charges" | "needs-repair" | "exhausted" | "not-deployed" | "link-lost" | "deploying" | "blocked" | "too-far" | "invalid-order";
+export type HuntScoutRejectionV1 = "invalid-world" | "already-deployed" | "no-charges" | "needs-repair" | "exhausted" | "return-reserve" | "not-deployed" | "link-lost" | "deploying" | "blocked" | "too-far" | "invalid-order";
 export interface HuntScoutCommandResultV1 {
   state: HuntScoutStateV1;
   accepted: boolean;
@@ -115,6 +115,8 @@ export interface HuntScoutCommandResultV1 {
 
 const STEP = 1 / 60;
 const EPS = 1e-8;
+const REPATH_SECONDS = 0.6;
+const RETURN_MARGIN_SECONDS = 1.2;
 const MAX_COORDINATE = 1e7;
 const PHASES: readonly HuntScoutPhaseV1[] = ["docked", "deploying", "following", "holding", "scouting", "patrolling", "returning", "landed", "damaged", "spent"];
 const flying = (phase: HuntScoutPhaseV1) => ["deploying", "following", "holding", "scouting", "patrolling", "returning"].includes(phase);
@@ -248,6 +250,100 @@ export function planHuntScoutRouteV1(from: HuntScoutPointV1, to: HuntScoutPointV
   return null;
 }
 
+/** A read-only order preview. All coordinates and routes are copies; neither a
+ * preview nor a refusal spends battery, stock, time or a deployment serial.
+ * Patrol estimates include one sweep through both ends, then a safe return for
+ * reusable scouts. A disposable Witch needs only the sweep and a report pulse.
+ * This is a conservative planning budget, not a promise about moving terrain
+ * or a bearer who subsequently runs away. No V4 data enters V1 checkpoints.
+ */
+export interface HuntScoutOrderPreviewV4 {
+  accepted: boolean;
+  reason: HuntScoutRejectionV1 | null;
+  point: HuntScoutPointV1 | null;
+  route: HuntScoutPointV1[];
+  returnRoute: HuntScoutPointV1[];
+  patrolPoints: HuntScoutPointV1[];
+  outboundSeconds: number | null;
+  returnSeconds: number | null;
+  requiredResource: number | null;
+}
+export type HuntScoutPointCommandV4 = Extract<HuntScoutCommandV1, { type: "scout" | "patrol" }>;
+
+/** Budget acceleration and braking at every corner, plus the time needed to
+ * reverse an existing velocity. A straight-line distance alone misses both
+ * long obstacle detours and the cost of a sharply changed order.
+ */
+function travelSecondsV4(from: HuntScoutPointV1, route: readonly HuntScoutPointV1[], profile: HuntScoutProfileV1): number {
+  let seconds = 0, previous = from;
+  for (const next of route) {
+    const length = distance(previous, next);
+    if (length > EPS) seconds += length <= profile.speed * profile.speed / profile.acceleration
+      ? 2 * Math.sqrt(length / profile.acceleration)
+      : length / profile.speed + profile.speed / profile.acceleration;
+    previous = next;
+  }
+  return seconds + (seconds > 0 ? 2 * profile.speed / profile.acceleration : 0);
+}
+function orderRejectionV4(state: HuntScoutStateV1, world: HuntScoutWorldV1): HuntScoutRejectionV1 | null {
+  if (!validWorld(world) || world.ownerAlive === false) return "invalid-world";
+  if (!flying(state.phase)) return "not-deployed";
+  if (!huntScoutHasLinkV1(state, world)) return "link-lost";
+  if (state.phase === "deploying") return "deploying";
+  return state.resource <= HUNT_SCOUT_PROFILES_V1[state.kind].returnThreshold ? "exhausted" : null;
+}
+function planOrderV4(state: HuntScoutStateV1, command: HuntScoutPointCommandV4, world: HuntScoutWorldV1): HuntScoutOrderPreviewV4 {
+  const profile = HUNT_SCOUT_PROFILES_V1[state.kind];
+  const preview: HuntScoutOrderPreviewV4 = { accepted: false, reason: null, point: null, route: [], returnRoute: [],
+    patrolPoints: [], outboundSeconds: null, returnSeconds: null, requiredResource: null };
+  const reject = (reason: HuntScoutRejectionV1) => ({ ...preview, accepted: false, reason });
+  if (!point(command.point)) return reject("invalid-order");
+  const goal = boundedPoint(command.point, world, profile.radius);
+  preview.point = goal;
+  preview.patrolPoints = command.type === "patrol" ? [-1, 1].map(side =>
+    boundedPoint({ x: goal.x + side * 70, y: goal.y }, world, profile.radius)) : [];
+  const stops = [goal, ...preview.patrolPoints];
+  if (stops.some(stop => distance(stop, world.owner) > profile.linkRange - 40)) return reject("too-far");
+  let previous: HuntScoutPointV1 = state, outboundSeconds = 0, returnSeconds = 0, requiredSeconds = 0;
+  for (const [index, stop] of stops.entries()) {
+    const route = planHuntScoutRouteV1(previous, stop, world, profile.radius);
+    if (!route) return reject("blocked");
+    if (index === 0) preview.route = route;
+    // The link disk is convex: if all route vertices fit, the straight flight
+    // legs fit too. A nearby destination can still require an out-of-link
+    // detour, which would otherwise abort the supposedly accepted order.
+    if (route.some(waypoint => distance(waypoint, world.owner) > profile.linkRange - 40)) return reject("too-far");
+    outboundSeconds += travelSecondsV4(previous, route, profile);
+    let returnReserveSeconds = 0;
+    if (profile.reusable) {
+      const returnRoute = planHuntScoutRouteV1(stop, boundedPoint(world.owner, world, profile.radius), world, profile.radius);
+      if (!returnRoute) return reject("blocked");
+      const duration = travelSecondsV4(stop, returnRoute, profile);
+      if (duration >= returnSeconds) { returnSeconds = duration; preview.returnRoute = returnRoute; }
+      returnReserveSeconds = Math.max(profile.returnThreshold * profile.enduranceSeconds, duration + RETURN_MARGIN_SECONDS);
+    }
+    requiredSeconds = Math.max(requiredSeconds, outboundSeconds + profile.pulseInterval + returnReserveSeconds);
+    previous = stop;
+  }
+  preview.outboundSeconds = outboundSeconds;
+  preview.returnSeconds = returnSeconds;
+  preview.requiredResource = requiredSeconds / profile.enduranceSeconds;
+  if (state.resource + EPS < preview.requiredResource) return reject("return-reserve");
+  return { ...preview, accepted: true };
+}
+export function previewHuntScoutOrderV4(state: HuntScoutStateV1, command: HuntScoutPointCommandV4,
+  world: HuntScoutWorldV1): HuntScoutOrderPreviewV4 {
+  const reason = orderRejectionV4(state, world);
+  if (reason) return { accepted: false, reason, point: null, route: [], returnRoute: [], patrolPoints: [],
+    outboundSeconds: null, returnSeconds: null, requiredResource: null };
+  return planOrderV4(state, command, world);
+}
+
+function assignFlightGoalV4(state: HuntScoutStateV1, goal: HuntScoutPointV1, route: HuntScoutPointV1[] = []): void {
+  state.goal = copyPoint(goal); state.route = route.map(copyPoint);
+  state.repathRemainingSeconds = route.length ? REPATH_SECONDS : 0; state.blockedSeconds = 0;
+}
+
 function setPhase(state: HuntScoutStateV1, phase: HuntScoutPhaseV1): void {
   if (state.phase !== phase) { state.phase = phase; state.phaseSeconds = 0; state.repathRemainingSeconds = 0; state.route = []; state.blockedSeconds = 0; }
   if (!flying(phase) || phase === "deploying") state.cloaked = false;
@@ -265,11 +361,14 @@ export function commandHuntScoutV1(raw: HuntScoutStateV1, command: HuntScoutComm
     if (profile.reusable && state.health <= 0) return reject("needs-repair");
     if (profile.reusable && state.resource < profile.returnThreshold + 0.1) return reject("exhausted");
     const goal = followGoal(state, world);
-    if (!planHuntScoutRouteV1(world.owner, goal, world, profile.radius)) return reject("blocked");
+    const launch = planOrderV4({ ...state, x: world.owner.x, y: world.owner.y, resource: profile.reusable ? state.resource : 1 },
+      { type: "scout", point: goal }, world);
+    if (!launch.accepted) return reject(launch.reason!);
     if (!profile.reusable) { state.charges--; state.resource = 1; state.health = profile.maxHealth; }
     state.x = world.owner.x; state.y = world.owner.y; state.velocityX = 0; state.velocityY = 0; state.facing = world.owner.facing;
-    state.deploymentSerial++; state.goal = goal; state.patrolCenter = null; state.linkLostSeconds = 0;
+    state.deploymentSerial++; state.patrolCenter = null; state.linkLostSeconds = 0;
     state.pulseRemainingSeconds = 0.35; setPhase(state, "deploying");
+    assignFlightGoalV4(state, goal, launch.route);
     events.push({ type: "deployed", kind: state.kind, deploymentSerial: state.deploymentSerial });
   } else if (command.type === "recover") {
     if (!["landed", "damaged"].includes(state.phase)) return reject("not-deployed");
@@ -282,19 +381,24 @@ export function commandHuntScoutV1(raw: HuntScoutStateV1, command: HuntScoutComm
     if (!huntScoutHasLinkV1(state, world)) return reject("link-lost");
     if (command.type === "recall") {
       if (!profile.reusable) { setPhase(state, "spent"); state.velocityX = 0; state.velocityY = 0; events.push({ type: "spent", kind: state.kind }); }
-      else { setPhase(state, "returning"); state.goal = copyPoint(world.owner); }
+      else { setPhase(state, "returning"); assignFlightGoalV4(state, boundedPoint(world.owner, world, profile.radius)); }
     } else {
       if (state.phase === "deploying") return reject("deploying");
       if (state.resource <= profile.returnThreshold) return reject("exhausted");
-      if (command.type === "hold") { setPhase(state, "holding"); state.goal = copyPoint(state); state.velocityX = 0; state.velocityY = 0; }
-      else if (command.type === "follow") { setPhase(state, "following"); state.goal = followGoal(state, world); }
+      if (command.type === "hold") {
+        setPhase(state, "holding"); assignFlightGoalV4(state, state); state.patrolCenter = null; state.velocityX = 0; state.velocityY = 0;
+      } else if (command.type === "follow") {
+        const goal = followGoal(state, world), plan = planOrderV4(state, { type: "scout", point: goal }, world);
+        if (!plan.accepted) return reject(plan.reason!);
+        setPhase(state, "following"); assignFlightGoalV4(state, goal, plan.route); state.patrolCenter = null;
+      }
       else if (command.type === "scout" || command.type === "patrol") {
-        if (!point(command.point)) return reject("invalid-order");
-        const goal = boundedPoint(command.point, world, profile.radius);
-        if (distance(goal, world.owner) > profile.linkRange - 40) return reject("too-far");
-        if (!planHuntScoutRouteV1(state, goal, world, profile.radius)) return reject("blocked");
+        const plan = previewHuntScoutOrderV4(state, command, world);
+        if (!plan.accepted) return reject(plan.reason!);
+        const goal = plan.point!;
         setPhase(state, command.type === "scout" ? "scouting" : "patrolling");
-        state.goal = goal; state.patrolCenter = command.type === "patrol" ? copyPoint(goal) : null;
+        assignFlightGoalV4(state, goal, plan.route); state.patrolCenter = command.type === "patrol" ? copyPoint(goal) : null;
+        if (command.type === "patrol") state.patrolSide = 1;
       } else return reject("invalid-order");
     }
   }
@@ -334,7 +438,7 @@ function move(state: HuntScoutStateV1, world: HuntScoutWorldV1): boolean {
   const profile = HUNT_SCOUT_PROFILES_V1[state.kind];
   if (state.repathRemainingSeconds <= EPS) {
     state.route = planHuntScoutRouteV1(state, state.goal, world, profile.radius) ?? [];
-    state.repathRemainingSeconds = 0.6;
+    state.repathRemainingSeconds = REPATH_SECONDS;
   }
   while (state.route.length > 1 && distance(state, state.route[0]) < 4) state.route.shift();
   const target = state.route[0];
@@ -384,7 +488,21 @@ function tickStep(state: HuntScoutStateV1, world: HuntScoutWorldV1, events: Hunt
   const linked = huntScoutHasLinkV1(state, world), previousLost = state.linkLostSeconds;
   state.linkLostSeconds = linked ? 0 : state.linkLostSeconds + STEP;
   if (!linked && previousLost === 0) events.push({ type: "link-lost", kind: state.kind });
-  if (profile.reusable && (state.resource <= profile.returnThreshold || state.linkLostSeconds >= 0.75) && state.phase !== "returning") setPhase(state, "returning");
+  if (profile.reusable && state.phase !== "returning") {
+    let returnRoute: HuntScoutPointV1[] | null = null;
+    let returnRequired = state.resource <= profile.returnThreshold || state.linkLostSeconds >= 0.75;
+    // Re-evaluate the *physical* route at the same bounded cadence as flight
+    // planning. The margin covers the next check and the initial reversal.
+    if (!returnRequired && state.repathRemainingSeconds <= EPS) {
+      returnRoute = planHuntScoutRouteV1(state, boundedPoint(world.owner, world, profile.radius), world, profile.radius);
+      returnRequired = !returnRoute || state.resource * profile.enduranceSeconds <=
+        travelSecondsV4(state, returnRoute, profile) + RETURN_MARGIN_SECONDS;
+    }
+    if (returnRequired) {
+      setPhase(state, "returning");
+      assignFlightGoalV4(state, boundedPoint(world.owner, world, profile.radius), returnRoute ?? []);
+    }
+  }
   if (!profile.reusable && state.linkLostSeconds >= 2) { setPhase(state, "spent"); state.velocityX = 0; state.velocityY = 0; events.push({ type: "spent", kind: state.kind }); return; }
   if (state.phase === "following") state.goal = followGoal(state, world);
   if (state.phase === "returning") state.goal = boundedPoint(world.owner, world, profile.radius);
@@ -431,7 +549,9 @@ export function huntScoutCommandMessageV1(reason: HuntScoutRejectionV1 | null): 
   const messages: Record<HuntScoutRejectionV1, string> = {
     "invalid-world": "Ordre indisponible dans cette situation.", "already-deployed": "Cet éclaireur est déjà déployé.",
     "no-charges": "Aucun drone jetable en réserve.", "needs-repair": "Réparation ou soins nécessaires avant un nouveau départ.",
-    exhausted: "Réserve insuffisante pour ce départ ; seul l’animal récupère au repos pendant la chasse.", "not-deployed": "Aucun éclaireur déployé pour cet ordre.",
+    exhausted: "Réserve insuffisante pour ce départ ; seul l’animal récupère au repos pendant la chasse.",
+    "return-reserve": "Réserve insuffisante pour terminer cet ordre en sécurité, retour compris pour un éclaireur réutilisable.",
+    "not-deployed": "Aucun éclaireur déployé pour cet ordre.",
     "link-lost": "Liaison perdue : retour autonome ou attente de reconnexion.", deploying: "Déploiement en cours.",
     blocked: "Aucun passage aérien dégagé pour cet ordre.", "too-far": "Rapproche-toi de l’éclaireur ou de son point de reconnaissance.",
     "invalid-order": "Point de reconnaissance invalide.",

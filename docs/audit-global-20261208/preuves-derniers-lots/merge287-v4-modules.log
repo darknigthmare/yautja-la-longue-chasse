@@ -1,0 +1,346 @@
+TAP version 13
+# Subtest: pure tracking acquires only locally sensed evidence and never an unseen distant trace
+ok 1 - pure tracking acquires only locally sensed evidence and never an unseen distant trace
+  ---
+  duration_ms: 2.079487
+  type: 'test'
+  ...
+# Subtest: calibrated Wolf readings are exact observed points and forged/stale readings cannot become a waypoint
+ok 2 - calibrated Wolf readings are exact observed points and forged/stale readings cannot become a waypoint
+  ---
+  duration_ms: 0.762638
+  type: 'test'
+  ...
+# Subtest: tracking rejects hunter trails, future/expired evidence and footprints above the ground hound
+ok 3 - tracking rejects hunter trails, future/expired evidence and footprints above the ground hound
+  ---
+  duration_ms: 0.336689
+  type: 'test'
+  ...
+# Subtest: a reached trace is sniffed once, then the actual trail ends without following its owner
+ok 4 - a reached trace is sniffed once, then the actual trail ends without following its owner
+  ---
+  duration_ms: 8.269078
+  type: 'test'
+  ...
+# Subtest: new actual evidence resumes the same signature; an unrelated fresher trail never hijacks it
+ok 5 - new actual evidence resumes the same signature; an unrelated fresher trail never hijacks it
+  ---
+  duration_ms: 0.395595
+  type: 'test'
+  ...
+# Subtest: removed evidence loses the trail once and cannot reappear from memory after cleanup
+ok 6 - removed evidence loses the trail once and cannot reappear from memory after cleanup
+  ---
+  duration_ms: 0.218243
+  type: 'test'
+  ...
+# Subtest: pause and foreign/backward clocks cannot age, renew or mutate the tracking state
+ok 7 - pause and foreign/backward clocks cannot age, renew or mutate the tracking state
+  ---
+  duration_ms: 0.27043
+  type: 'test'
+  ...
+# Subtest: recall and an unavailable hound interrupt tracking and clear its destination
+ok 8 - recall and an unavailable hound interrupt tracking and clear its destination
+  ---
+  duration_ms: 0.173788
+  type: 'test'
+  ...
+# Subtest: native bridge follows real footprints without querying a hidden living actor's current coordinates
+ok 9 - native bridge follows real footprints without querying a hidden living actor's current coordinates
+  ---
+  duration_ms: 3.973161
+  type: 'test'
+  ...
+# Subtest: a mobile prey cannot drag a stored footprint or create a live enemy mark
+ok 10 - a mobile prey cannot drag a stored footprint or create a live enemy mark
+  ---
+  duration_ms: 6.916587
+  type: 'test'
+  ...
+# Subtest: completed Wolf sampling directs the actual hound to optical evidence without another charge debit
+ok 11 - completed Wolf sampling directs the actual hound to optical evidence without another charge debit
+  ---
+  duration_ms: 3.188949
+  type: 'test'
+  ...
+# Subtest: mask loss prevents new optical acquisition but does not disable the hound's actual nose
+ok 12 - mask loss prevents new optical acquisition but does not disable the hound's actual nose
+  ---
+  duration_ms: 0.464358
+  type: 'test'
+  ...
+# Subtest: a remembered point stops at native solid walls and resumes when the same wall becomes one-way
+ok 13 - a remembered point stops at native solid walls and resumes when the same wall becomes one-way
+  ---
+  duration_ms: 0.74314
+  type: 'test'
+  ...
+# Subtest: surviving native cover blocks a free hound; destroying that cover opens its trail
+ok 14 - surviving native cover blocks a free hound; destroying that cover opens its trail
+  ---
+  duration_ms: 0.715769
+  type: 'test'
+  ...
+# Subtest: the actual short leash stops tracking before evidence, and releasing permits progress without teleporting
+ok 15 - the actual short leash stops tracking before evidence, and releasing permits progress without teleporting
+  ---
+  duration_ms: 28.894985
+  type: 'test'
+  ...
+# Subtest: paused native scene and zero delta preserve motion, clocks, leash and sniff progress exactly
+ok 16 - paused native scene and zero delta preserve motion, clocks, leash and sniff progress exactly
+  ---
+  duration_ms: 0.53431
+  type: 'test'
+  ...
+# Subtest: native recall interrupts the trail immediately and native attack retains its original combat results
+ok 17 - native recall interrupts the trail immediately and native attack retains its original combat results
+  ---
+  duration_ms: 0.77715
+  type: 'test'
+  ...
+# Subtest: accepted repeated Pister and tracker signature cannot farm the same source's completed-order credit
+ok 18 - accepted repeated Pister and tracker signature cannot farm the same source's completed-order credit
+  ---
+  duration_ms: 0.358451
+  type: 'test'
+  ...
+# Subtest: checkpoint round trip keeps the observed point and cannot renew its lifespan or credit
+ok 19 - checkpoint round trip keeps the observed point and cannot renew its lifespan or credit
+  ---
+  duration_ms: 1.110724
+  type: 'test'
+  ...
+# Subtest: strict checkpoint validation rejects ownership, timing, phase and invented trace mutations
+ok 20 - strict checkpoint validation rejects ownership, timing, phase and invented trace mutations
+  ---
+  duration_ms: 0.97975
+  type: 'test'
+  ...
+# Subtest: checkpoint and UI copy only the known state; no scene actors or queued marks are serialized
+ok 21 - checkpoint and UI copy only the known state; no scene actors or queued marks are serialized
+  ---
+  duration_ms: 0.504227
+  type: 'test'
+  ...
+# Subtest: first sample and scene placement never pretend the animal walked from the origin
+ok 22 - first sample and scene placement never pretend the animal walked from the origin
+  ---
+  duration_ms: 1.510355
+  type: 'test'
+  ...
+# Subtest: equivalent actual paths give the same distance and stride at 15, 30, 60 and 144Hz
+ok 23 - equivalent actual paths give the same distance and stride at 15, 30, 60 and 144Hz
+  ---
+  duration_ms: 1.402265
+  type: 'test'
+  ...
+# Subtest: distance follows both axes and changes of direction without cancelling the previous steps
+ok 24 - distance follows both axes and changes of direction without cancelling the previous steps
+  ---
+  duration_ms: 0.250601
+  type: 'test'
+  ...
+# Subtest: a blocked body stops the gait even while an order is still following a trace
+ok 25 - a blocked body stops the gait even while an order is still following a trace
+  ---
+  duration_ms: 0.194377
+  type: 'test'
+  ...
+# Subtest: pause freezes the current frame and rebases placement without accumulating phantom travel
+ok 26 - pause freezes the current frame and rebases placement without accumulating phantom travel
+  ---
+  duration_ms: 0.295517
+  type: 'test'
+  ...
+# Subtest: teleports, long suspensions and invalid samples do not advance a gait or poison later samples
+ok 27 - teleports, long suspensions and invalid samples do not advance a gait or poison later samples
+  ---
+  duration_ms: 0.204313
+  type: 'test'
+  ...
+# Subtest: subthreshold positional jitter has no gait, independent of frame duration
+ok 28 - subthreshold positional jitter has no gait, independent of frame duration
+  ---
+  duration_ms: 0.241457
+  type: 'test'
+  ...
+# Subtest: death overrides attack and tracking and cannot be undone by a stale living sample
+ok 29 - death overrides attack and tracking and cannot be undone by a stale living sample
+  ---
+  duration_ms: 0.258422
+  type: 'test'
+  ...
+# Subtest: explicit incapacity is static while a merely wounded caller can still walk home
+ok 30 - explicit incapacity is static while a merely wounded caller can still walk home
+  ---
+  duration_ms: 0.479219
+  type: 'test'
+  ...
+# Subtest: pose precedence exposes real moving, sniffing and alert states without inventing walk frames
+ok 31 - pose precedence exposes real moving, sniffing and alert states without inventing walk frames
+  ---
+  duration_ms: 0.555502
+  type: 'test'
+  ...
+# Subtest: a selected point is bounded to the physical world and previewing cannot spend or alias the scout
+ok 32 - a selected point is bounded to the physical world and previewing cannot spend or alias the scout
+  ---
+  duration_ms: 6.977456
+  type: 'test'
+  ...
+# Subtest: preview and command reject invalid, unreachable, unlinked or unaffordable points identically
+ok 33 - preview and command reject invalid, unreachable, unlinked or unaffordable points identically
+  ---
+  duration_ms: 4.258673
+  type: 'test'
+  ...
+# Subtest: a second point command turns toward the new point immediately, without following a cached old order
+ok 34 - a second point command turns toward the new point immediately, without following a cached old order
+  ---
+  duration_ms: 3.551406
+  type: 'test'
+  ...
+# Subtest: the reserve includes real obstacle detours, even when the point is comfortably within radio range
+ok 35 - the reserve includes real obstacle detours, even when the point is comfortably within radio range
+  ---
+  duration_ms: 4.424068
+  type: 'test'
+  ...
+# Subtest: a nearby selected point cannot hide a detour that would leave the command link
+ok 36 - a nearby selected point cannot hide a detour that would leave the command link
+  ---
+  duration_ms: 1.119487
+  type: 'test'
+  ...
+# Subtest: a long return starts before the former fixed threshold and reaches its bearer before exhaustion
+ok 37 - a long return starts before the former fixed threshold and reaches its bearer before exhaustion
+  ---
+  duration_ms: 27.286354
+  type: 'test'
+  ...
+# Subtest: both patrol endpoints must fit the link and avoid obstacles before any patrol is accepted
+ok 38 - both patrol endpoints must fit the link and avoid obstacles before any patrol is accepted
+  ---
+  duration_ms: 1.223651
+  type: 'test'
+  ...
+# Subtest: Witch reserves only its outgoing trip and a report, and neither preview nor deactivation refunds the consumed unit
+ok 39 - Witch reserves only its outgoing trip and a report, and neither preview nor deactivation refunds the consumed unit
+  ---
+  duration_ms: 4.273836
+  type: 'test'
+  ...
+# Subtest: deployment also refuses a detour that the remaining reusable reserve cannot fund
+ok 40 - deployment also refuses a detour that the remaining reusable reserve cannot fund
+  ---
+  duration_ms: 0.332672
+  type: 'test'
+  ...
+# Subtest: recall follows a moving bearer and preserves spent battery, without snapping to the original anchor
+ok 41 - recall follows a moving bearer and preserves spent battery, without snapping to the original anchor
+  ---
+  duration_ms: 3.238513
+  type: 'test'
+  ...
+# Subtest: a newly sealed return route causes a recoverable landing instead of phasing through terrain
+ok 42 - a newly sealed return route causes a recoverable landing instead of phasing through terrain
+  ---
+  duration_ms: 4.325041
+  type: 'test'
+  ...
+# Subtest: original animal planning uses endurance, keeps its original identity, and still ignores radio interference
+ok 43 - original animal planning uses endurance, keeps its original identity, and still ignores radio interference
+  ---
+  duration_ms: 1.130993
+  type: 'test'
+  ...
+# Subtest: a V1 checkpoint resumes the revised physical return exactly, with no new persistent budget fields
+ok 44 - a V1 checkpoint resumes the revised physical return exactly, with no new persistent budget fields
+  ---
+  duration_ms: 31.248017
+  type: 'test'
+  ...
+# Subtest: point selection starts at the intersection of live world viewport and native scout bounds
+ok 45 - point selection starts at the intersection of live world viewport and native scout bounds
+  ---
+  duration_ms: 2.067189
+  type: 'test'
+  ...
+# Subtest: invalid viewport, missing bounds and unknown scout/order cannot create a selection
+ok 46 - invalid viewport, missing bounds and unknown scout/order cannot create a selection
+  ---
+  duration_ms: 0.312563
+  type: 'test'
+  ...
+# Subtest: canvas or number selection clamps to the native body radius and copies only editor intent
+ok 47 - canvas or number selection clamps to the native body radius and copies only editor intent
+  ---
+  duration_ms: 0.47253
+  type: 'test'
+  ...
+# Subtest: keyboard/touch nudges share bounds and reject nonfinite input without altering selection
+ok 48 - keyboard/touch nudges share bounds and reject nonfinite input without altering selection
+  ---
+  duration_ms: 0.352312
+  type: 'test'
+  ...
+# Subtest: editing a point preserves actual battery, reserve, elapsed time and flight state
+ok 49 - editing a point preserves actual battery, reserve, elapsed time and flight state
+  ---
+  duration_ms: 1.107199
+  type: 'test'
+  ...
+# Subtest: selection leaves a requested obstacle point visible for the native preview to refuse
+ok 50 - selection leaves a requested obstacle point visible for the native preview to refuse
+  ---
+  duration_ms: 0.433802
+  type: 'test'
+  ...
+# Subtest: actual component exposes labelled numeric bounds, target selection state and separate confirmation wording
+ok 51 - actual component exposes labelled numeric bounds, target selection state and separate confirmation wording
+  ---
+  duration_ms: 11.55406
+  type: 'test'
+  ...
+# Subtest: component nudge and coordinate callbacks only send copied bounded points
+ok 52 - component nudge and coordinate callbacks only send copied bounded points
+  ---
+  duration_ms: 0.863718
+  type: 'test'
+  ...
+# Subtest: canvas, live-view center and cancel are explicit host callbacks, never a point order
+ok 53 - canvas, live-view center and cancel are explicit host callbacks, never a point order
+  ---
+  duration_ms: 0.610954
+  type: 'test'
+  ...
+# Subtest: disabled targeting blocks editor mutations while keeping closing available
+ok 54 - disabled targeting blocks editor mutations while keeping closing available
+  ---
+  duration_ms: 1.389377
+  type: 'test'
+  ...
+# Subtest: keyboard editing isolates scene hotkeys and Escape closes the transient editor
+ok 55 - keyboard editing isolates scene hotkeys and Escape closes the transient editor
+  ---
+  duration_ms: 0.379702
+  type: 'test'
+  ...
+# Subtest: actual native refusal preview is announced and never hides the separate confirmation requirement
+ok 56 - actual native refusal preview is announced and never hides the separate confirmation requirement
+  ---
+  duration_ms: 1.170503
+  type: 'test'
+  ...
+1..56
+# tests 56
+# suites 0
+# pass 56
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 969.78424

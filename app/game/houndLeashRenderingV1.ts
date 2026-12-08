@@ -27,6 +27,7 @@ export function drawHoundLeashV1(
   field: { x: number; y: number; leashV1?: HoundLeashStateV1 },
   facing: -1 | 1 = 1,
   collarOffset: HoundLeashPointV1 = HOUND_COLLAR_OFFSET_V1,
+  collarRotation: number = -0.95 * facing,
 ): HoundLeashDrawResultV1 {
   const result: HoundLeashDrawResultV1 = { linksDrawn: 0, missingIds: [] };
   const state = field.leashV1;
@@ -36,7 +37,7 @@ export function drawHoundLeashV1(
   // The authored pivot is the metal D-ring. The band follows the neck while
   // the clasp and the physical endpoint continue to share that exact socket.
   if (!drawHuntSupportSpriteV1(context, bank, "hound-collar", collar.x, collar.y,
-    { width: 28, facing, rotation: -0.95 * facing, anchor: "authored" })) missing("hound-collar");
+    { width: 28, facing, rotation: Number.isFinite(collarRotation) ? collarRotation : -0.95 * facing, anchor: "authored" })) missing("hound-collar");
   const links = houndLeashLinksV1(state);
   for (let i = 0; i < links.length; i++) {
     const link = links[i];

@@ -1,0 +1,11 @@
+✔ every installed kit stays completely framed in deployed, retracted and exploded inspection poses (46.248997ms)
+✔ one stable chain-cycle frame contains all 257 tested phases without changing native transforms (26.22551ms)
+✔ the formerly clipped native alpha pixels of nine existing models are now in frame (356.61904ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 738.864177

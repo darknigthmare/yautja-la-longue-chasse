@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "scope": "Technical generation, native PNG integrity and targeted behavioral tests; no artistic certification",
+  "catalogue": {
+    "assets": 244,
+    "entries": 223,
+    "nativeBytes": 156815050,
+    "historicAlphaMinimum": 128,
+    "supportAlphaMinimum": 9,
+    "supportSourceThresholdExclusive": 8,
+    "supportIds": [
+      "clan-wing-scout-original",
+      "wolf-trace-syringe",
+      "wolf-cleaner"
+    ]
+  },
+  "semanticDeltaReport": "preuves-arsenal-reprise/yautja-produced-arsenal-with-support-diff-20261208.json",
+  "checks": {
+    "pipeline": {
+      "uniqueScenariosPassed": 12,
+      "initial": {
+        "pass": 10,
+        "fail": 2,
+        "log": "preuves-arsenal-reprise/yautja-produced-arsenal-pipeline-post268-20261208.log"
+      },
+      "targetedRetry": {
+        "pass": 2,
+        "fail": 0,
+        "log": "preuves-arsenal-reprise/yautja-produced-arsenal-pipeline-targeted-20261208.log",
+        "command": "node --experimental-strip-types --test --test-concurrency=1 --test-name-pattern='repository sources|support bounds' tests/produced-arsenal-pipeline.test.mjs"
+      },
+      "retryReason": "Complete native verification exceeded the former 60-second subprocess limit; boundary test assertion confused exclusive right coordinate with width. Timeout is 180 seconds; actual retry check completed in 50 seconds.",
+      "strictRotationRetry": {
+        "pass": 1,
+        "fail": 0,
+        "log": "preuves-arsenal-reprise/yautja-produced-arsenal-support-receipt-final-20261208.log",
+        "reason": "Reject boolean rotationDegrees, which Python dictionary equality alone would accept as zero."
+      }
+    },
+    "colorsBowReuse": {
+      "pass": 17,
+      "fail": 0,
+      "log": "preuves-arsenal-reprise/yautja-review-new268-isolated-20261208.log"
+    },
+    "earlierNativeIntegrityReport": "preuves-arsenal-reprise/yautja-arsenal-native-integrity-post268-20261208.json",
+    "arsenal14Files": {
+      "uniquePassingScenarioNames": 134,
+      "logs": [
+        "preuves-arsenal-reprise/yautja-review-new268-20261208.log",
+        "preuves-arsenal-reprise/yautja-review-new268-isolated-20261208.log",
+        "preuves-arsenal-reprise/arsenal-harness-three-second.log"
+      ],
+      "initialPassingCount": 74,
+      "isolatedPassingCount": 17,
+      "medicalPassingCount": 57,
+      "supersededFailingScenario": "the actual recon drone painter shares its simulation anchor, recomposes loaded parts and falls back as a whole",
+      "replacementProof": "Medical harness now tests complete modular assembly fallback and the actual world scout loop separately; see final57 log. Two initial file-load errors were replaced by complete isolated passing runs."
+    }
+  },
+  "hashes": {
+    "scripts/build-produced-arsenal-manifest.py": "895d795ea33b99fd78f64f539249caac4c4b69178e1f888110b7ed121e576c47",
+    "scripts/import-hunt-support-art-v1.mjs": "cd5eb39db72165702e926d0199deec6176fc05cd96a9ffbd603aec1a8c17e013",
+    "production/hunt-support-v1/arsenal-bindings.json": "79fecca37e8f3dce37f7dbc3a1794bb3e5ecedefc09d22cb685f4d59c2759790",
+    "tests/produced-arsenal-pipeline.test.mjs": "5c5388a9a7b7cdf352d432b00c002a8bb09e618ff1c25a72d4c1206a8e27b2da",
+    "app/game/data/producedArsenal.json": "312ded6317ed179050d562e83f152a527e34bbe78dcf2e450d90f6ad518328ed",
+    "tests/produced-bow-nocking-lot16.test.mjs": "d2f04becac9ad7537864812bb37463204ba81708ed957c65a7b1dbcd441483fb",
+    "app/game/HuntCanvas.tsx": "4c0e0fcf4c13ecf810d94ac13e1e9af2a3f48208103d11327f1d1d36167a772e",
+    "app/game/HunterRigPreview.tsx": "dac4d7e71f7e4dcf5d649d8c20bd87f4aab7ba0b302b29242256546218373e69",
+    "app/game/data/modularWeaponKits.json": "0ee0e2c9d72b0f6b5fd0c46e49d0c5b656e6b88e424a8adfd240ba38ba2bf838"
+  },
+  "headAtRecording": "1956d91e047fccfab0329fc62ce2defd0c40aa09",
+  "independentReview": {
+    "agent": "/root/audit_game_bible_excel",
+    "result": "No new blocking issue found; read-only review of final generator/importer/descriptor/tests, including strict rotation guard."
+  }
+}

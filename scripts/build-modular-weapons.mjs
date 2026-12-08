@@ -2,6 +2,7 @@
 /** Extract authored parts from native images. No generative painting, resampling, or inferred scale. */
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
+import { isDeepStrictEqual } from 'node:util';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 const sharp = (await import(process.env.YAUTJA_WEAPON_SHARP || 'sharp')).default;
@@ -47,11 +48,63 @@ async function output(relative, bytes) {
 async function json(relative, value) { await output(relative,Buffer.from(JSON.stringify(value,null,2)+'\n')); }
 const assets=[], entries=[], kits=[], report=[];
 const ids=new Set();
+const assetRecords=new Map(),entryRecords=new Map(),catalogueCache=new Map(),inspectionCache=new WeakMap();
+const validId=value=>typeof value==='string'&&safeId.test(value);
+function appendRecord(list, records, value, kind) {
+  if(records.has(value.id)) {
+    if(!isDeepStrictEqual(records.get(value.id),value))throw Error('Divergent compiled '+kind+': '+value.id);
+    return;
+  }
+  records.set(value.id,value);list.push(value);
+}
+function uniqueRecords(rows, kind) {
+  if(!Array.isArray(rows))throw Error('Invalid catalogue '+kind);
+  const result=new Map();
+  for(const row of rows) {
+    if(!row||typeof row!=='object'||!validId(row.id)||result.has(row.id))throw Error('Ambiguous/invalid catalogue '+kind+': '+row?.id);
+    result.set(row.id,row);
+  }
+  return result;
+}
+async function catalogueSource(relative) {
+  if(!catalogueCache.has(relative)) {
+    const bytes=await readFile(safePath(relative)),payload=JSON.parse(bytes.toString('utf8'));
+    if(payload.schemaVersion!==1)throw Error('Invalid catalogue source schema');
+    catalogueCache.set(relative,{entries:uniqueRecords(payload.entries,'entry'),assets:uniqueRecords(payload.assets,'asset'),sha256:digest(bytes)});
+  }
+  return catalogueCache.get(relative);
+}
+async function inspectCatalogueAsset(asset, known) {
+  if(inspectionCache.has(asset)&&!known)return inspectionCache.get(asset);
+  const pointValid=p=>p&&finite(p.x)&&finite(p.y)&&p.x>=0&&p.x<=asset.width&&p.y>=0&&p.y<=asset.height;
+  const registration=asset.registration;
+  if(asset.src!==`/assets/produced-arsenal/${asset.id}.png`||!Number.isInteger(asset.width)||!Number.isInteger(asset.height)
+    ||asset.width<=0||asset.height<=0||!pointValid(asset.pivot)||asset.muzzle!==undefined&&!pointValid(asset.muzzle)
+    ||asset.projectileRotationDegrees!==undefined&&!finite(asset.projectileRotationDegrees)
+    ||!anchors.has(registration?.anchor)||!finite(registration?.rigPivot?.x)||!finite(registration?.rigPivot?.y)
+    ||!finite(registration?.longSideRigPx)||registration.longSideRigPx<=0||!finite(registration.rotationDegrees)
+    ||registration.status!=='working-placement'||registration.flipX!==undefined&&typeof registration.flipX!=='boolean'
+    ||asset.artStatus!=='generated-unvalidated'||asset.canonicalFidelity!=='not-certified-1-to-1')throw Error('Invalid catalogue asset metadata: '+asset.id);
+  const bytes=known?.bytes??await readFile(safePath('public'+asset.src));
+  if(asset.sha256!==digest(bytes)||asset.bytes!==bytes.length)throw Error('Catalogue asset bytes differ: '+asset.id);
+  const decoded=known??await sharp(bytes).ensureAlpha().raw().toBuffer({resolveWithObject:true});
+  const {width,height}=decoded.info;
+  if(asset.width!==width||asset.height!==height)throw Error('Catalogue asset dimensions differ: '+asset.id);
+  let x0=width,y0=height,x1=-1,y1=-1;
+  for(let y=0;y<height;y++)for(let x=0;x<width;x++)if(decoded.data[(y*width+x)*4+3]>=128){
+    x0=Math.min(x0,x);y0=Math.min(y0,y);x1=Math.max(x1,x);y1=Math.max(y1,y);
+  }
+  if(x1<0||!isDeepStrictEqual(asset.bounds,{x:x0,y:y0,width:x1-x0+1,height:y1-y0+1}))throw Error('Catalogue asset bounds differ: '+asset.id);
+  inspectionCache.set(asset,bytes);return bytes;
+}
 const sourceCache=new Map();
 const neededMasters=new Set(spec.weapons.filter(w=>w.sourceParts).map(w=>w.sourceParts.modelId));
 for (const weapon of spec.weapons) {
   if (!safeId.test(weapon.id) || ids.has(weapon.id)) throw Error('Invalid/duplicate weapon: '+weapon.id);
   ids.add(weapon.id);
+  const modelId=weapon.modelId??weapon.id, reuse=weapon.catalogueSource!==undefined;
+  if(!validId(modelId)||!reuse&&modelId!==weapon.id)throw Error('A distinct modelId requires catalogueSource: '+weapon.id);
+  if(reuse&&(weapon.sourceParts||weapon.views?.length||weapon.projectileAssetId))throw Error('Catalogue reuse cannot redefine source views: '+weapon.id);
   if (!weapon.sourceUrls?.length) throw Error('Missing reference: '+weapon.id);
   if(!anchors.has(weapon.registration?.anchor)||!states.has(weapon.state??'default'))throw Error('Invalid runtime registration/state: '+weapon.id);
   if(!bindings.has(weapon.binding))throw Error('Invalid weapon family: '+weapon.id);
@@ -82,14 +135,36 @@ for (const weapon of spec.weapons) {
   const pointValid=p=>p&&finite(p.x)&&finite(p.y)&&p.x>=0&&p.x<=width&&p.y>=0&&p.y<=height;
   if(!pointValid(weapon.pivot)||weapon.muzzle&&!pointValid(weapon.muzzle))throw Error('Bad grip/muzzle '+weapon.id);
   const src='/assets/produced-arsenal/'+weapon.id+'.png';
-  await output('public'+src,sourceBytes);
-  const asset={id:weapon.id,src,width,height,bounds,pivot:weapon.pivot,
+  let asset;
+  if(reuse) {
+    const catalogue=await catalogueSource(weapon.catalogueSource),entry=catalogue.entries.get(modelId);
+    asset=catalogue.assets.get(weapon.id);
+    if(!entry||!asset||entry.binding?.kind!=='weapon'||entry.binding.id!==weapon.binding||!Array.isArray(entry.visuals))throw Error('Missing/mismatched catalogue identity: '+weapon.id);
+    const references=entry.visuals.map(view=>view.assetId);
+    if(new Set(references).size!==references.length||!references.includes(weapon.id)
+      ||!entry.visuals.some(view=>view.assetId===entry.defaultAssetId&&view.role==='main')
+      ||entry.visuals.some(view=>!catalogue.assets.has(view.assetId)||!states.has(view.state))
+      ||weapon.state!==undefined&&!entry.visuals.some(view=>view.assetId===weapon.id&&view.state===weapon.state))throw Error('Ambiguous/missing catalogue view: '+weapon.id);
+    if(!isDeepStrictEqual(asset.pivot,weapon.pivot)||!isDeepStrictEqual(asset.registration,weapon.registration)
+      ||!isDeepStrictEqual(asset.muzzle,weapon.muzzle)||asset.projectileRotationDegrees!==weapon.projectileRotationDegrees)throw Error('Catalogue pivot/registration differs: '+weapon.id);
+    // Reuse every referenced record verbatim. Companions remain visuals of this
+    // model, and a second state may add a kit without adding an inventory item.
+    for(const visualId of references) {
+      const record=catalogue.assets.get(visualId);
+      const bytes=await inspectCatalogueAsset(record,visualId===weapon.id?{bytes:sourceBytes,data,info}:undefined);
+      appendRecord(assets,assetRecords,record,'asset');
+      await output('public'+record.src,bytes);
+    }
+    appendRecord(entries,entryRecords,entry,'entry');
+  } else {
+  asset={id:weapon.id,src,width,height,bounds,pivot:weapon.pivot,
     ...(weapon.muzzle?{muzzle:weapon.muzzle}:{}),pivotStatus:'inspected-master-pixel-registration',
     ...(finite(weapon.projectileRotationDegrees)?{projectileRotationDegrees:weapon.projectileRotationDegrees}:{}),
     registration:weapon.registration,sha256:digest(sourceBytes),bytes:sourceBytes.length,
     referenceIds:weapon.referenceIds??[weapon.id+'-reference'],sourceUrls:weapon.sourceUrls,
     revisionOf:null,artStatus:'generated-unvalidated',canonicalFidelity:'not-certified-1-to-1'};
-  assets.push(asset);
+  appendRecord(assets,assetRecords,asset,'asset');
+  await output('public'+src,sourceBytes);
   const views=[{assetId:weapon.id,role:'main',state:weapon.state??'default'}];
   if(weapon.projectileAssetId)views.push({assetId:weapon.projectileAssetId,role:'projectile',state:'default'});
   for(const view of weapon.views??[]) {
@@ -101,17 +176,19 @@ for (const weapon of spec.weapons) {
     const vw=decoded.info.width,vh=decoded.info.height;let x0=vw,y0=vh,x1=-1,y1=-1;
     for(let y=0;y<vh;y++)for(let x=0;x<vw;x++)if(decoded.data[(y*vw+x)*4+3]>=128){x0=Math.min(x0,x);y0=Math.min(y0,y);x1=Math.max(x1,x);y1=Math.max(y1,y);}
     if(x1<0)throw Error('Empty alternative view');
-    const viewSrc='/assets/produced-arsenal/'+view.id+'.png';await output('public'+viewSrc,bytes);
-    assets.push({...asset,id:view.id,src:viewSrc,width:vw,height:vh,bounds:{x:x0,y:y0,width:x1-x0+1,height:y1-y0+1},
-      pivot:view.pivot,registration:view.registration??asset.registration,sha256:digest(bytes),bytes:bytes.length});
+    const viewSrc='/assets/produced-arsenal/'+view.id+'.png';
+    appendRecord(assets,assetRecords,{...asset,id:view.id,src:viewSrc,width:vw,height:vh,bounds:{x:x0,y:y0,width:x1-x0+1,height:y1-y0+1},
+      pivot:view.pivot,registration:view.registration??asset.registration,sha256:digest(bytes),bytes:bytes.length},'asset');
+    await output('public'+viewSrc,bytes);
     views.push({assetId:view.id,role:'main',state:view.state});
   }
-  entries.push({id:weapon.id,label:weapon.label,family:weapon.family,character:weapon.character,
+  appendRecord(entries,entryRecords,{id:weapon.id,label:weapon.label,family:weapon.family,character:weapon.character,
     binding:{kind:'weapon',id:weapon.binding},referenceIds:asset.referenceIds,sourceUrls:weapon.sourceUrls,
     defaultAssetId:weapon.id,visuals:views,
     grouping:'Arme distincte ; les pièces articulées partagent son identité et son échelle.',
     note:weapon.note,artStatus:'generated-unvalidated',canonicalFidelity:'not-certified-1-to-1',
-    balanceSource:'la-longue-chasse-game-design'});
+    balanceSource:'la-longue-chasse-game-design'},'entry');
+  }
   if(!weapon.parts?.length){report.push({id:weapon.id,parts:0,status:'whole-only',nativeSha256:asset.sha256});continue;}
   const definitions=weapon.parts;
   const names=new Set();
@@ -158,7 +235,7 @@ for (const weapon of spec.weapons) {
   }
   if(maxAlphaError||maxVisibleChannelError)throw Error('Reassembly differs: '+weapon.id);
   if(neededMasters.has(weapon.id))sourceCache.set(weapon.id,{data,width,height,owners,partIds:definitions.map(p=>p.id)});
-  kits.push({id:weapon.id,modelId:weapon.id,visualId:weapon.id,width,height,sourceScale:1,
+  kits.push({id:weapon.id,modelId,visualId:weapon.id,width,height,sourceScale:1,
     masterSrc:src,masterSha256:asset.sha256,sourcePixelUnit:'native-pixel',
     includesMount:!!weapon.includesMount,includesHousing:!!weapon.includesHousing,
     sourceView:weapon.sourceView??'side-orthographic-candidate',
@@ -174,5 +251,6 @@ await json(folder+'/compiled-arsenal.json',{schemaVersion:1,assets,entries});
 await json('app/game/data/modularWeaponKits.json',{schemaVersion:1,kits});
 await json(folder+'/verification.json',{schemaVersion:1,source:'spec.json',sourceSha256:digest(specBytes),
   weapons:entries.length,kits:kits.length,parts:kits.reduce((n,k)=>n+k.parts.length,0),
-  meaning:'Pixel-identical reassembly and common source scale; does not certify canonical proportions or unseen surfaces.',items:report});
+  meaning:'Pixel-identical reassembly and common source scale; does not certify canonical proportions or unseen surfaces.',items:report,
+  ...(catalogueCache.size?{catalogueSources:[...catalogueCache].map(([source,value])=>({source,sha256:value.sha256}))}:{})});
 console.log(JSON.stringify({checked:check,weapons:entries.length,kits:kits.length,parts:kits.reduce((n,k)=>n+k.parts.length,0)}));

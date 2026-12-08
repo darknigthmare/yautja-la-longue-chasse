@@ -7,7 +7,11 @@ import vm from "node:vm";
 import ts from "typescript";
 import {build} from "esbuild";
 import {Linter} from "eslint";
-const compiled=await build({stdin:{contents:`export * from "./app/game/save";export * from "./app/game/systems/harvestInventoryV112";`,resolveDir:process.cwd(),loader:"ts"},bundle:true,write:false,platform:"node",format:"esm",logLevel:"silent"});
+const compiled=await build({stdin:{contents:`export * from "./app/game/save";export * from "./app/game/systems/harvestInventoryV112";export {huntCargoWasExtractedV1} from "./app/game/systems/huntRetreatV1";
+export {confirmedMainlineYearV1} from "./app/game/systems/galacticChronologyV1";
+export {historicalDepartureOnArrivalV1} from "./app/game/systems/historicalDepartureV1";
+export {temporalDepartureWarningV1,temporalDeparturePreflightBlockV1,temporalHistoricalSaveIntegrityV1,temporalConsentMatchesV1,temporalWarningFingerprintV1} from "./app/game/systems/temporalDepartureWarningV1";
+export {inspectSpaceRoutesV159} from "./app/game/systems/spaceRoutesV159";`,resolveDir:process.cwd(),loader:"ts"},bundle:true,write:false,platform:"node",format:"esm",logLevel:"silent"});
 const api=await import("data:text/javascript;base64,"+Buffer.from(compiled.outputFiles[0].text).toString("base64"));
 const source=await readFile(new URL("../app/game/GameClient.tsx",import.meta.url),"utf8");
 const ast=ts.createSourceFile("GameClient.tsx",source,ts.ScriptTarget.Latest,true,ts.ScriptKind.TSX);
@@ -39,7 +43,7 @@ test("the lifecycle browser harness binds its real callbacks and persists extrac
     {assert,ts,path,root,fs:{readFile}});
   const generated=await load({path:"hunt-lifecycle-callbacks-v112"});
   const javascript=ts.transpileModule(generated.contents,{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.ESNext}}).outputText;
-  const diagnostics=new Linter().verify(javascript,{languageOptions:{ecmaVersion:2022,sourceType:"module",globals:{window:"readonly"}},rules:{"no-undef":"error"}});
+  const diagnostics=new Linter().verify(javascript,{languageOptions:{ecmaVersion:2022,sourceType:"module",globals:{window:"readonly",structuredClone:"readonly"}},rules:{"no-undef":"error"}});
   assert.deepEqual(diagnostics.map(item=>item.message),[],"Every runtime identifier in the extracted callbacks must have a harness binding");
   const compiled=await build({stdin:{...generated,contents:generated.contents+
     '\nexport {defaultSave,replaceSaveWithStatus,loadSaveWithStatus,SAVE_STORAGE_KEY} from "./save";\n'+
@@ -130,7 +134,7 @@ test("terminal delivery preflight retains an incompatible result without retirin
   let writes=0,clears=0;
   const bindings={saveRef,pendingTrophyCommitRef:{current:null},sessionAliveRef:{current:true},missionSettlementRef:{current:false},
     checkHuntSessionForSettlement:()=>true,activeHuntSessionRef:{current:{runId:"live"}},
-    deliverHarvestV112:api.deliverHarvestV112,setPendingHuntResult:x=>pending.push(x),setToast:x=>toasts.push(x),
+    deliverHarvestV112:api.deliverHarvestV112,huntCargoWasExtractedV1:api.huntCargoWasExtractedV1,setPendingHuntResult:x=>pending.push(x),setToast:x=>toasts.push(x),
     writeSaveWithStatus:()=>{writes++;throw Error("must not write");},clearHuntSession:()=>{clears++;}};
   const finish=callback("completeMission",bindings);
   const result={missionId:"jungle-vey",outcome:"success",harvestEncounterRunV112:0,specimensV112:[specimen],toolUseIdsV112:["jungle-vey:0:flay:prey"]};
@@ -145,7 +149,9 @@ function recoveryHarness(){
   base.inventory.harvestV112.specimens=[{...specimen},{...specimen,id:"jungle-vey:0:other:hide",sourceId:"jungle-vey:0:other"}];
   const saveRef={current:base},pendingSocialWriteRef={current:null},writes=[],toasts=[],reactSaves=[];
   let confirm=false,reconciles=0;
-  const bindings={...api,saveRef,pendingSocialWriteRef,sessionAliveRef:{current:true},pendingTrophyCommitRef:{current:null},
+  const pendingTemporalProgressionRefV1={current:null};
+  const bindings={...api,saveRef,pendingSocialWriteRef,sessionAliveRef:{current:true},pendingTrophyCommitRef:{current:null},structuredClone,
+    pendingTemporalProgressionRefV1,setPendingTemporalProgressionV1:value=>{pendingTemporalProgressionRefV1.current=value;},
     pendingTerminalRunRef:{current:null},activeHuntSessionRef:{current:null},
     screen:"trophies",settingsOpen:false,archiveTransferBusy:false,archiveRecoveryIssue:null,campaignSaveBusy:false,
     setToast:x=>toasts.push(x),setSaveFailure:()=>{},setSave:x=>reactSaves.push(x),

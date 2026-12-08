@@ -105,7 +105,9 @@ export default function HuntRitesMenuV77({menu,onOpen,onClose,onAction,onNextCor
         </div>
         {menu.parts.map(part=><div key={part.action}>
           <button type="button" style={{width:'100%'}} disabled={!part.available} aria-describedby={descriptionId+'-'+part.action} title={part.reason||'Prélèvement définitif. La partie ne repousse pas.'} data-rite-action-v112={part.action} onClick={()=>onAction(part.action)}>
-            <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><use href={'/game/ui/v112/field-harvest-symbols.svg#'+part.action.slice(8)}/></svg>{part.label} · {part.seconds.toFixed(1).replace('.',',')} s · qualité {part.quality}/100
+            <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">{part.action==='harvest-skull'
+              ?<><path d="M12 2c-4 0-7 3-7 6 0 3 2 4 4 5v3h6v-3c2-1 4-2 4-5 0-3-3-6-7-6Z" fill="none" stroke="currentColor" strokeWidth="1.5"/><path d="M8 8h2m4 0h2m-5 4h2m-1 4v6m-2-3h4m-4 3h4" stroke="currentColor" strokeWidth="1.5"/></>
+              :<use href={'/game/ui/v112/field-harvest-symbols.svg#'+part.action.slice(8)}/>}</svg>{part.label} · {part.seconds.toFixed(1).replace('.',',')} s · qualité {part.quality}/100
           </button>
           <small id={descriptionId+'-'+part.action} data-harvest-preview-v112>
             {quantity(part.massKg)} kg · {quantity(part.volumeUnits)} volumes.

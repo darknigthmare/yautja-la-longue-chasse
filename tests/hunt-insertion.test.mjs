@@ -10,7 +10,7 @@ import { build } from 'esbuild';
 const sourceUrl = new URL('../app/game/HuntCanvas.tsx', import.meta.url);
 const source = await readFile(sourceUrl, 'utf8');
 const built = await build({ stdin: { contents: source.replace('export default function HuntCanvas', 'function HuntCanvas') + `
-export { makeGameState, makeEnemy, applyHuntInsertion, updateHuntInsertionCompanions, commandHuntCompanion,
+export { makeGameState, makeEnemy, damageEnemy, applyHuntInsertion, updateHuntInsertionCompanions, commandHuntCompanion,
   visibleHuntCompanionTarget, updateRegularEnemy, updateProjectiles, captureCheckpoint,
   serializeActiveHuntCheckpoint, deserializeActiveHuntCheckpoint, restoreCheckpoint, resultFor, interact, updatePlayer, snapshot,
   emitNoise };
@@ -668,23 +668,51 @@ test('extraction never marks a remote companion evacuated; explicit leaving has 
 });
 
 test('native extraction interaction refuses remote members, then starts their boarding only with the actual ship', () => {
-  const f = arena(); f.state.phase = 'extraction'; f.state.player.x = f.state.world.extraction.x - f.state.player.width / 2;
-  f.state.dropShip = r.createDropShipArrival();
-  for (let i = 0; i < 100; i++) f.state.dropShip = r.stepDropShip(f.state.dropShip, { deltaSeconds: .1, playerAtBeacon: true, requestBoarding: false }).state;
+  const f = arena();
+  const input = { keyboardHeld: new Set(), touchHeld: new Set(), gamepadHeld: new Set(), pressed: new Set(),
+    previousGamepadButtons: [], activeGamepadIndex: null, gamepadNeedsNeutral: true, gamepadDialogActions: [], pointerScreen: null };
+  const completed = [];
+  const frame = () => {
+    f.state.elapsed += 1 / 60;
+    r.updatePlayer(f.state, f.mission, f.save.loadout, f.save.inventory, f.save.appearance, 'hunter', input, 1 / 60, result => completed.push(result));
+    r.updateHuntInsertionCompanions(f.state, f.mission, 1 / 60);
+  };
+  // A successful extraction needs the actual Apex claim. Arrange reachable
+  // bodies in this isolated arena, then let native damage and ritual input
+  // produce the trophy, victory animation and arriving ship.
+  Object.assign(f.state.player, { y: f.state.world.floorY - f.state.player.height,
+    previousY: f.state.world.floorY - f.state.player.height, grounded: true, climbing: false });
+  Object.assign(f.state.boss, { active: true,
+    x: f.state.player.x + f.state.player.width / 2 + 40 - f.state.boss.width / 2,
+    y: f.state.world.floorY - f.state.boss.height, knockbackRestY: f.state.world.floorY - f.state.boss.height });
+  r.damageEnemy(f.state, f.mission, f.state.boss, f.state.boss.maxHealth + 1, 'melee');
+  assert.equal(f.state.phase, 'trophy');
+  r.interact(f.state, f.mission, 'hunter');
+  assert.equal(f.state.trophyExtracting, true);
+  for (let tick = 0; tick < 1200 && f.state.trophyExtracting; tick++) {
+    const ritual = f.state.trophyRitual;
+    if (ritual.phase === 'cue' && ritual.cueElapsedSeconds >= .48)
+      input.pressed.add(ritual.sequence[ritual.cueIndex]);
+    frame();
+  }
+  assert.equal(f.state.phase, 'extraction');
+  assert.equal(f.state.trophyCarried, true);
+  assert.equal(f.state.trophyClaim.definitionId, f.mission.trophy.id);
+  assert.equal(f.state.retreatRequestedV1, false);
+  for (let tick = 0; tick < 600 && (!f.state.trophyVictory.complete || f.state.dropShip.phase !== 'hover'); tick++) frame();
+  assert.equal(f.state.trophyVictory.complete, true);
+  assert.equal(f.state.dropShip.phase, 'hover');
+  assert.equal(completed.length, 0, 'claiming the trophy cannot complete extraction');
+  f.state.player.x = f.state.world.extraction.x - f.state.player.width / 2;
   r.interact(f.state, f.mission, 'hunter');
   assert.notEqual(f.state.dropShip.phase, 'boarding'); assert.match(f.state.message, /Triade incomplète/);
   f.state.insertion.companions.forEach((member, index) => Object.assign(member, {
     x: f.state.world.extraction.x - member.width / 2 + (index ? 55 : -55), grounded: true }));
   r.interact(f.state, f.mission, 'hunter');
   assert.equal(f.state.dropShip.phase, 'boarding'); assert.ok(f.state.insertion.companions.every(member => member.status === 'boarding'));
-  const input = { keyboardHeld: new Set(), touchHeld: new Set(), gamepadHeld: new Set(), pressed: new Set(),
-    previousGamepadButtons: [], activeGamepadIndex: null, gamepadNeedsNeutral: true, gamepadDialogActions: [], pointerScreen: null };
-  const completed = [];
   const restoredPhases = new Set();
   for (let tick = 0; tick < 300 && completed.length === 0; tick++) {
-    f.state.elapsed += 1 / 60;
-    r.updatePlayer(f.state, f.mission, f.save.loadout, f.save.inventory, f.save.appearance, 'hunter', input, 1 / 60, result => completed.push(result));
-    r.updateHuntInsertionCompanions(f.state, f.mission, 1 / 60);
+    frame();
     if (!completed.length && !restoredPhases.has(f.state.dropShip.phase)) {
       const checkpoint = r.captureCheckpoint(f.state, 'resume');
       const archive = r.serializeActiveHuntCheckpoint(checkpoint, 0);

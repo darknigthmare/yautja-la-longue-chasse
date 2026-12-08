@@ -8,17 +8,24 @@ import { createRequire } from "node:module";
 import { build } from "esbuild";
 import { createServer } from "vite";
 import { chromium } from "playwright-core";
+import { playerProstheticsBrowserHostV1 } from "./helpers/player-prosthetics-browser-host-v1.mjs";
+import { fixtureExports, runClanMedicalQa } from "./helpers/player-prosthetics-clan-browser-v1.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
-const output = path.join(root, process.env.YAUTJA_PROSTHETICS_QA_OUTPUT ?? "outputs/qa-player-prosthetics-v1");
+const output = path.resolve(root, process.env.YAUTJA_PROSTHETICS_QA_OUTPUT ?? "outputs/qa-player-prosthetics-v1");
+const runtimeKind = process.env.YAUTJA_PROSTHETICS_QA_RUNTIME ?? "vite";
+assert(["vite", "bundle"].includes(runtimeKind), "Choose vite or bundle for the local QA host");
 await fs.mkdir(output, { recursive: true });
-const report = { scope: "Full development GameClient; a declared legacy starting campaign and serious torso injury, not a played hunt or art certification.",
-  checks: [], errors: [], missingAssets: [], passed: false };
+const report = { scope: "Original GameClient with declared ship and clan campaigns; serious torso injuries are initial fixtures. Native station approach, treatment and full reload are attempted. This is not a played hunt or art certification.",
+  runtimeKind, recordedAt: new Date().toISOString(), checks: [], errors: [], missingAssets: [], passed: false };
 const check = (name, value, detail) => { report.checks.push({ name, passed: !!value, detail }); assert(value, name); console.log("PASS " + name); };
+console.log("Preparing declared native campaign fixtures");
 const bundle = await build({ stdin: { contents: `
   export { defaultSave, normalizeSave, parseSaveImport, SAVE_STORAGE_KEY } from './app/game/save';
-  export { playerTraumaFromFailedHuntV1, recordPlayerSevereInjuryV1 } from './app/game/systems/playerProstheticsV1';`, resolveDir: root, loader: "ts" },
+  export { playerTraumaFromFailedHuntV1, recordPlayerSevereInjuryV1 } from './app/game/systems/playerProstheticsV1';
+  ${fixtureExports}`, resolveDir: root, loader: "ts" },
   bundle: true, write: false, format: "esm", platform: "node", target: "es2022", logLevel: "silent" });
+console.log("Loading compiled fixture builders");
 const q = await import("data:text/javascript;base64," + Buffer.from(bundle.outputFiles[0].text).toString("base64"))
   .catch(error => { throw new Error(error.message); });
 const declared = q.defaultSave("2026-12-08T10:00:00.000Z");
@@ -33,11 +40,17 @@ report.fixture = { owner: initial.createdAt, marks: initial.profile.clanMarks, h
   rank: initial.profile.rankId, medicalRevision: initial.prostheticsV1.revision };
 let server, browser, page;
 try {
-  server = await createServer({ configFile: path.join(root, "desktop/vite.config.ts"), configLoader: "runner",
-    cacheDir: path.join(output, "vite-cache"),
-    server: { host: "127.0.0.1", port: 4116, strictPort: true }, logLevel: "error" });
-  await server.listen();
-  const runtime = process.env.YAUTJA_QA_CHROMIUM_PACKAGE ? createRequire(import.meta.url)(process.env.YAUTJA_QA_CHROMIUM_PACKAGE) : null;
+  console.log("Preparing " + runtimeKind + " GameClient host");
+  if (runtimeKind === "bundle") server = await playerProstheticsBrowserHostV1(root, output);
+  else {
+    server = await createServer({ configFile: path.join(root, "desktop/vite.config.ts"), configLoader: "runner",
+      cacheDir: path.join(output, "vite-cache"),
+      server: { host: "127.0.0.1", port: 4116, strictPort: true }, logLevel: "error" });
+    await server.listen();
+  }
+  const runtimeModule = process.env.YAUTJA_QA_CHROMIUM_PACKAGE ? createRequire(import.meta.url)(process.env.YAUTJA_QA_CHROMIUM_PACKAGE) : null;
+  const runtime = runtimeModule?.default ?? runtimeModule;
+  console.log("Launching browser against " + (server.origin ?? "http://127.0.0.1:4116"));
   browser = await chromium.launch({ executablePath: process.env.CHROMIUM_EXECUTABLE ?? "/usr/bin/chromium", headless: true,
     args: runtime?.args ?? ["--no-sandbox", "--disable-dev-shm-usage", "--mute-audio"] });
   page = await browser.newPage({ viewport: { width: 1440, height: 1100 }, reducedMotion: "reduce" });
@@ -47,7 +60,7 @@ try {
   await page.addInitScript(({key, campaign}) => {
     if (!localStorage.getItem(key)) localStorage.setItem(key, campaign);
   }, { key: q.SAVE_STORAGE_KEY, campaign: JSON.stringify(initial) });
-  await page.goto("http://127.0.0.1:4116", { waitUntil: "domcontentloaded", timeout: 45000 });
+  await page.goto(server.origin ?? "http://127.0.0.1:4116", { waitUntil: "domcontentloaded", timeout: 45000 });
   await page.locator('[data-campaign-menu="main"]').waitFor();
   const disk = () => page.evaluate(() => JSON.parse(localStorage.getItem("yautja-long-hunt.save")));
   await page.locator('[data-menu-section="campaign"]').click();
@@ -93,6 +106,8 @@ try {
   const reloaded = await disk();
   check("The medical result survives a complete browser reload", reloaded.prostheticsV1.limbs.torso.condition === "sound" &&
     reloaded.prostheticsV1.receipts.length === 1 && reloaded.profile.clanMarks === report.fixture.marks);
+  await page.close(); page = null;
+  await runClanMedicalQa({ browser, origin: server.origin ?? "http://127.0.0.1:4116", q, check, report, output });
   check("No browser runtime exception", report.errors.length === 0, report.errors);
   report.passed = true;
 } catch (error) {

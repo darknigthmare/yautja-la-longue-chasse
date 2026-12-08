@@ -2162,6 +2162,42 @@
       "height": 341,
       "nativeSha256": "3609e4b36967244208a5ba5f020df8761735885f3645bbe7610e73dea7b18ef2",
       "sha256": "f2e59b5c41e7cbf1d28dfe8345ed4887c4039988ad44e48d5c32c98933bbd239"
+    },
+    {
+      "id": "clan-wing-scout-original",
+      "src": "/assets/produced-arsenal/previews/clan-wing-scout-original.webp",
+      "nativeSrc": "/assets/produced-arsenal/clan-wing-scout-original.png",
+      "width": 512,
+      "height": 256,
+      "nativeSha256": "a4d36e0d4f1c897a2fdaa7f8c1967b201cb66fbea6b5ae9e581fcb7dc7afb57c",
+      "sha256": "5a3240dc6f18d27e2d226e16472915d514370766ca3c4024735063663ee98f10"
+    },
+    {
+      "id": "wolf-trace-syringe",
+      "src": "/assets/produced-arsenal/previews/wolf-trace-syringe.webp",
+      "nativeSrc": "/assets/produced-arsenal/wolf-trace-syringe.png",
+      "width": 512,
+      "height": 171,
+      "nativeSha256": "b3925a1cb217f0841f3b980dad6a7f95af6978f1f4902982d76821d088262eb8",
+      "sha256": "8065a28e5677db8fcba7cfcd02417636e351060bf7b135f497bede727d455a50"
+    },
+    {
+      "id": "wolf-cleaner",
+      "src": "/assets/produced-arsenal/previews/wolf-cleaner.webp",
+      "nativeSrc": "/assets/produced-arsenal/wolf-cleaner.png",
+      "width": 256,
+      "height": 512,
+      "nativeSha256": "f7d6e25f12bc98a9050b5813270ea38f7cb179a09d92f4035e2d32bc4fb7e86e",
+      "sha256": "bb1617ca07a5aa9b9ab754411e1f5c944f8a881b9920f4dcb44195b26d6c2a83"
+    },
+    {
+      "id": "feral-gauntlet-neca",
+      "src": "/assets/produced-arsenal/previews/feral-gauntlet-neca.webp",
+      "nativeSrc": "/assets/produced-arsenal/feral-gauntlet-neca.png",
+      "width": 377,
+      "height": 512,
+      "nativeSha256": "11b5c00caf3a77445e37ae24f2a069e1fb095ca19a714e562fc9f2510b7017ef",
+      "sha256": "17d41ce914f53ef78c0cff2da6a91c851d1f74dfc0f63e7342c6ed14e749c27e"
     }
   ]
 }

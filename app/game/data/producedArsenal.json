@@ -70,7 +70,7 @@
           "y": 229
         },
         "longSideRigPx": 220,
-        "rotationDegrees": 90,
+        "rotationDegrees": 90.0,
         "status": "working-placement"
       },
       "sha256": "aa83482548d2b197b297cc1ca6329489373a343522607187c3de379c8644187b",
@@ -500,7 +500,7 @@
           "y": 32
         },
         "longSideRigPx": 110,
-        "rotationDegrees": 0,
+        "rotationDegrees": 0.0,
         "status": "working-placement",
         "flipX": true
       },
@@ -738,7 +738,7 @@
           "y": 229
         },
         "longSideRigPx": 90,
-        "rotationDegrees": 90,
+        "rotationDegrees": 90.0,
         "status": "working-placement"
       },
       "sha256": "6d883ed3aa2b532b8a9ef9126c85c0145aaad12f12eb6cbf826578e2f02df958",
@@ -855,7 +855,7 @@
           "y": 229
         },
         "longSideRigPx": 220,
-        "rotationDegrees": 90,
+        "rotationDegrees": 90.0,
         "status": "working-placement"
       },
       "sha256": "3479ca9b799477523afdc99211060100b7aa85ffc4bc10a585bf8104c32895b3",
@@ -973,7 +973,7 @@
           "y": 229
         },
         "longSideRigPx": 140,
-        "rotationDegrees": 90,
+        "rotationDegrees": 90.0,
         "status": "working-placement"
       },
       "sha256": "a83688e2e1db69a85bb162a14e98e165ac12a5c711a683e99cf0b636ef4fdaa9",
@@ -1012,7 +1012,7 @@
           "y": 229
         },
         "longSideRigPx": 140,
-        "rotationDegrees": 90,
+        "rotationDegrees": 90.0,
         "status": "working-placement"
       },
       "sha256": "6f1056c7e886f224cb81408a90e78ffdea4abac9e541f09fe95a6425748fe486",
@@ -1324,7 +1324,7 @@
           "y": 229
         },
         "longSideRigPx": 115,
-        "rotationDegrees": 90,
+        "rotationDegrees": 90.0,
         "status": "working-placement"
       },
       "sha256": "081dec49e38338812c7eb224304f4539f9c23b660b08c2eeba2b086d42012d00",
@@ -1366,7 +1366,7 @@
           "y": 229
         },
         "longSideRigPx": 130,
-        "rotationDegrees": 0,
+        "rotationDegrees": 0.0,
         "status": "working-placement",
         "flipX": true
       },
@@ -1521,7 +1521,7 @@
           "y": 229
         },
         "longSideRigPx": 130,
-        "rotationDegrees": 90,
+        "rotationDegrees": 90.0,
         "status": "working-placement"
       },
       "sha256": "ca1d040e2770904aea52802bcd9d4f48e8b3e81adad7b2521d8cad7c33a674a8",
@@ -1638,7 +1638,7 @@
           "y": 32
         },
         "longSideRigPx": 95,
-        "rotationDegrees": 90,
+        "rotationDegrees": 90.0,
         "status": "working-placement"
       },
       "sha256": "cc281895c278fcffba8abe79f1060c93a444d51d7bb5c4cd1bc3aa5e2895978e",
@@ -1792,7 +1792,7 @@
           "y": 229
         },
         "longSideRigPx": 100,
-        "rotationDegrees": 90,
+        "rotationDegrees": 90.0,
         "status": "working-placement"
       },
       "sha256": "fdd1c332a4cf371d2b5fcffca3caeb3fb8c08926106d11a4e95f1e9308845dfa",
@@ -2066,7 +2066,7 @@
           "y": 229
         },
         "longSideRigPx": 100,
-        "rotationDegrees": 90,
+        "rotationDegrees": 90.0,
         "status": "working-placement"
       },
       "sha256": "aef25ca777ea609a05c44edfb39bccac94e3a089e798c4e4f3aa3d865ed0031b",
@@ -2105,7 +2105,7 @@
           "y": 229
         },
         "longSideRigPx": 220,
-        "rotationDegrees": 90,
+        "rotationDegrees": 90.0,
         "status": "working-placement"
       },
       "sha256": "f7d16dbcc72afd326e47f17177c70550308325ec80770f74e02a93fc4f0c2d69",
@@ -2559,7 +2559,7 @@
         "height": 127
       },
       "pivot": {
-        "x": 154,
+        "x": 154.0,
         "y": 109.64999999999999
       },
       "pivotStatus": "source-kit-grip-working-registration",
@@ -2678,7 +2678,7 @@
       },
       "pivot": {
         "x": 93.67,
-        "y": 42
+        "y": 42.0
       },
       "pivotStatus": "source-kit-grip-working-registration",
       "registration": {
@@ -2786,7 +2786,7 @@
       },
       "pivot": {
         "x": 275.08,
-        "y": 18
+        "y": 18.0
       },
       "pivotStatus": "source-kit-grip-working-registration",
       "registration": {
@@ -2857,8 +2857,8 @@
         "height": 190
       },
       "pivot": {
-        "x": 132,
-        "y": 96
+        "x": 132.0,
+        "y": 96.0
       },
       "pivotStatus": "source-kit-grip-working-registration",
       "registration": {
@@ -3007,7 +3007,7 @@
       },
       "pivot": {
         "x": 644.0000000000001,
-        "y": 33
+        "y": 33.0
       },
       "pivotStatus": "source-kit-grip-working-registration",
       "registration": {
@@ -3067,7 +3067,7 @@
       "artStatus": "generated-unvalidated",
       "canonicalFidelity": "not-certified-1-to-1",
       "muzzle": {
-        "x": 133,
+        "x": 133.0,
         "y": 35.28
       }
     },
@@ -3160,7 +3160,7 @@
         "height": 169
       },
       "pivot": {
-        "x": 14,
+        "x": 14.0,
         "y": 147.06
       },
       "pivotStatus": "source-kit-grip-working-registration",
@@ -3232,7 +3232,7 @@
         "height": 272
       },
       "pivot": {
-        "x": 124,
+        "x": 124.0,
         "y": 176.8
       },
       "pivotStatus": "source-kit-grip-working-registration",
@@ -3257,7 +3257,7 @@
       "artStatus": "generated-unvalidated",
       "canonicalFidelity": "not-certified-1-to-1",
       "muzzle": {
-        "x": 46,
+        "x": 46.0,
         "y": 57.12
       }
     },
@@ -3346,7 +3346,7 @@
       },
       "pivot": {
         "x": 463.5,
-        "y": 25
+        "y": 25.0
       },
       "pivotStatus": "source-kit-grip-working-registration",
       "registration": {
@@ -3418,7 +3418,7 @@
       },
       "pivot": {
         "x": 34.72,
-        "y": 78
+        "y": 78.0
       },
       "pivotStatus": "source-kit-grip-working-registration",
       "registration": {
@@ -3690,7 +3690,7 @@
       },
       "pivot": {
         "x": 64.4,
-        "y": 120
+        "y": 120.0
       },
       "pivotStatus": "source-kit-grip-working-registration",
       "registration": {
@@ -3715,7 +3715,7 @@
       "canonicalFidelity": "not-certified-1-to-1",
       "muzzle": {
         "x": 151.34,
-        "y": 33
+        "y": 33.0
       }
     },
     {
@@ -3766,7 +3766,7 @@
         "height": 71
       },
       "pivot": {
-        "x": 39,
+        "x": 39.0,
         "y": 28.8
       },
       "pivotStatus": "source-kit-grip-working-registration",
@@ -3803,7 +3803,7 @@
       },
       "pivot": {
         "x": 646.41,
-        "y": 43
+        "y": 43.0
       },
       "pivotStatus": "source-kit-grip-working-registration",
       "registration": {
@@ -3957,7 +3957,7 @@
       },
       "pivot": {
         "x": 493.5,
-        "y": 79
+        "y": 79.0
       },
       "pivotStatus": "source-kit-grip-working-registration",
       "registration": {
@@ -4054,7 +4054,7 @@
       "canonicalFidelity": "not-certified-1-to-1",
       "muzzle": {
         "x": 3.33,
-        "y": 38
+        "y": 38.0
       }
     },
     {
@@ -4106,7 +4106,7 @@
       },
       "pivot": {
         "x": 54.5,
-        "y": 603
+        "y": 603.0
       },
       "pivotStatus": "source-kit-grip-working-registration",
       "registration": {
@@ -4141,7 +4141,7 @@
         "height": 532
       },
       "pivot": {
-        "x": 42,
+        "x": 42.0,
         "y": 63.96
       },
       "pivotStatus": "source-kit-grip-working-registration",
@@ -4178,7 +4178,7 @@
       },
       "pivot": {
         "x": 42.2,
-        "y": 22
+        "y": 22.0
       },
       "pivotStatus": "source-kit-grip-working-registration",
       "registration": {
@@ -5030,7 +5030,7 @@
       },
       "pivot": {
         "x": 21.5,
-        "y": 455
+        "y": 455.0
       },
       "pivotStatus": "source-kit-grip-working-registration",
       "registration": {
@@ -5368,7 +5368,7 @@
       },
       "pivot": {
         "x": 41.8,
-        "y": 77
+        "y": 77.0
       },
       "pivotStatus": "source-kit-grip-working-registration",
       "registration": {
@@ -5408,7 +5408,7 @@
       },
       "pivot": {
         "x": 148.8,
-        "y": 77
+        "y": 77.0
       },
       "pivotStatus": "source-kit-grip-working-registration",
       "registration": {
@@ -5489,7 +5489,7 @@
         "height": 288
       },
       "pivot": {
-        "x": 58,
+        "x": 58.0,
         "y": 72.5
       },
       "pivotStatus": "source-kit-grip-working-registration",
@@ -5525,7 +5525,7 @@
         "height": 211
       },
       "pivot": {
-        "x": 87,
+        "x": 87.0,
         "y": 195.96
       },
       "pivotStatus": "source-kit-grip-working-registration",
@@ -5790,7 +5790,7 @@
         "height": 475
       },
       "pivot": {
-        "x": 32,
+        "x": 32.0,
         "y": 181.26
       },
       "pivotStatus": "source-kit-grip-working-registration",
@@ -6084,7 +6084,7 @@
       "artStatus": "generated-unvalidated",
       "canonicalFidelity": "not-certified-1-to-1",
       "muzzle": {
-        "x": 72,
+        "x": 72.0,
         "y": 35.699999999999996
       }
     },
@@ -6100,7 +6100,7 @@
         "height": 665
       },
       "pivot": {
-        "x": 43,
+        "x": 43.0,
         "y": 386.85999999999996
       },
       "pivotStatus": "source-kit-grip-working-registration",
@@ -6137,7 +6137,7 @@
       },
       "pivot": {
         "x": 33.550000000000004,
-        "y": 29
+        "y": 29.0
       },
       "pivotStatus": "source-kit-grip-working-registration",
       "registration": {
@@ -6289,7 +6289,7 @@
         "height": 238
       },
       "pivot": {
-        "x": 40,
+        "x": 40.0,
         "y": 19.28
       },
       "pivotStatus": "source-kit-grip-working-registration",
@@ -6361,7 +6361,7 @@
         "height": 796
       },
       "pivot": {
-        "x": 20,
+        "x": 20.0,
         "y": 438.35
       },
       "pivotStatus": "source-kit-grip-working-registration",
@@ -6433,7 +6433,7 @@
         "height": 998
       },
       "pivot": {
-        "x": 37,
+        "x": 37.0,
         "y": 550.5500000000001
       },
       "pivotStatus": "source-kit-grip-working-registration",
@@ -6469,7 +6469,7 @@
         "height": 152
       },
       "pivot": {
-        "x": 27,
+        "x": 27.0,
         "y": 15.5
       },
       "pivotStatus": "source-kit-grip-working-registration",
@@ -6542,7 +6542,7 @@
       },
       "pivot": {
         "x": 27.5,
-        "y": 18
+        "y": 18.0
       },
       "pivotStatus": "source-kit-grip-working-registration",
       "registration": {
@@ -6577,7 +6577,7 @@
         "height": 142
       },
       "pivot": {
-        "x": 29,
+        "x": 29.0,
         "y": 17.28
       },
       "pivotStatus": "source-kit-grip-working-registration",
@@ -6613,7 +6613,7 @@
         "height": 880
       },
       "pivot": {
-        "x": 17,
+        "x": 17.0,
         "y": 485.1
       },
       "pivotStatus": "source-kit-grip-working-registration",
@@ -6649,7 +6649,7 @@
         "height": 156
       },
       "pivot": {
-        "x": 25,
+        "x": 25.0,
         "y": 15.700000000000001
       },
       "pivotStatus": "source-kit-grip-working-registration",
@@ -6685,7 +6685,7 @@
         "height": 174
       },
       "pivot": {
-        "x": 20,
+        "x": 20.0,
         "y": 35.2
       },
       "pivotStatus": "source-kit-grip-working-registration",
@@ -6758,7 +6758,7 @@
         "height": 208
       },
       "pivot": {
-        "x": 33,
+        "x": 33.0,
         "y": 5.2250000000000005
       },
       "pivotStatus": "source-kit-grip-working-registration",
@@ -6795,7 +6795,7 @@
       },
       "pivot": {
         "x": 144.64000000000001,
-        "y": 242
+        "y": 242.0
       },
       "pivotStatus": "source-kit-grip-working-registration",
       "registration": {
@@ -6821,7 +6821,7 @@
       "canonicalFidelity": "not-certified-1-to-1",
       "muzzle": {
         "x": 108.47999999999999,
-        "y": 33
+        "y": 33.0
       }
     },
     {
@@ -6950,8 +6950,8 @@
         "height": 250
       },
       "pivot": {
-        "x": 51,
-        "y": 28
+        "x": 51.0,
+        "y": 28.0
       },
       "pivotStatus": "source-kit-grip-working-registration",
       "registration": {
@@ -6987,7 +6987,7 @@
       },
       "pivot": {
         "x": 52.00000000000001,
-        "y": 206
+        "y": 206.0
       },
       "pivotStatus": "source-kit-grip-working-registration",
       "registration": {
@@ -7012,8 +7012,8 @@
       "artStatus": "generated-unvalidated",
       "canonicalFidelity": "not-certified-1-to-1",
       "muzzle": {
-        "x": 29,
-        "y": 96
+        "x": 29.0,
+        "y": 96.0
       }
     },
     {
@@ -9291,6 +9291,7 @@
         "width": 1704,
         "height": 835
       },
+      "boundsAlphaMinimum": 9,
       "pivot": {
         "x": 877,
         "y": 424
@@ -9325,6 +9326,7 @@
         "width": 1987,
         "height": 290
       },
+      "boundsAlphaMinimum": 9,
       "pivot": {
         "x": 654,
         "y": 346
@@ -9363,6 +9365,7 @@
         "width": 389,
         "height": 1497
       },
+      "boundsAlphaMinimum": 9,
       "pivot": {
         "x": 417,
         "y": 1066
@@ -9385,6 +9388,45 @@
       ],
       "sourceUrls": [
         "https://www.sideshow.com/collectibles/aliens-vs-predator-requiem-wolf-predator-heavy-weaponry-hot-toys-903149/"
+      ],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "id": "feral-gauntlet-neca",
+      "src": "/assets/produced-arsenal/feral-gauntlet-neca.png",
+      "width": 1076,
+      "height": 1462,
+      "bounds": {
+        "x": 74,
+        "y": 51,
+        "width": 935,
+        "height": 1364
+      },
+      "pivot": {
+        "x": 470,
+        "y": 760
+      },
+      "pivotStatus": "inspected-master-pixel-registration",
+      "registration": {
+        "anchor": "wrist-gauntlet",
+        "rigPivot": {
+          "x": 200,
+          "y": 200
+        },
+        "longSideRigPx": 76,
+        "rotationDegrees": -26,
+        "status": "working-placement"
+      },
+      "sha256": "11b5c00caf3a77445e37ae24f2a069e1fb095ca19a714e562fc9f2510b7017ef",
+      "bytes": 2318251,
+      "referenceIds": [
+        "feral-gauntlet-2024-native"
+      ],
+      "sourceUrls": [
+        "https://store.necaonline.com/products/prey-ultimate-camo-reveal-feral-predator-scale-action-figure-2024-con-exclusive",
+        "https://store.necaonline.com/cdn/shop/files/51726_UNP_1.jpg?v=1719410594"
       ],
       "revisionOf": null,
       "artStatus": "generated-unvalidated",
@@ -15730,6 +15772,36 @@
       ],
       "grouping": "Une identité par animal ou gadget ; les poses ne sont pas des objets supplémentaires.",
       "note": "Accessoire attesté par Hot Toys AVPR. Nettoyage de traces ou corps natifs au contact ; bloque les objectifs, Apex et trophées non récupérés. Ne donne pas de récompense supplémentaire.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    },
+    {
+      "id": "feral-gauntlet-neca",
+      "label": "Feral — gantelet NECA Camo Reveal",
+      "family": "wrist-gauntlet",
+      "character": "Feral",
+      "binding": {
+        "kind": "weapon",
+        "id": "wrist-gauntlet"
+      },
+      "referenceIds": [
+        "feral-gauntlet-2024-native"
+      ],
+      "sourceUrls": [
+        "https://store.necaonline.com/products/prey-ultimate-camo-reveal-feral-predator-scale-action-figure-2024-con-exclusive",
+        "https://store.necaonline.com/cdn/shop/files/51726_UNP_1.jpg?v=1719410594"
+      ],
+      "defaultAssetId": "feral-gauntlet-neca",
+      "visuals": [
+        {
+          "assetId": "feral-gauntlet-neca",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "Arme distincte ; les pièces articulées partagent son identité et son échelle.",
+      "note": "Trois surfaces visibles fixes : doublure et cuff, renfort de gauche dans l’image, plaque extérieure de droite. Projection trois-quarts conservée. Le côté anatomique et les surfaces masquées restent inconnus ; aucune charnière, course, écran, lame ou capacité canonique ne sont inférés. Aucun alias avec le detonator Feral, dont l’identité commune n’est pas prouvée. Tous les pixels du master sont conservés, y compris les résidus alpha 1 aux bords : bornes alpha > 0 [0,0,1040,1462], alpha > 1 [70,48,1012,1418] en coordonnées left/top/right/bottom exclusives. Le pivot et l’échelle de rig sont des placements de travail.",
       "artStatus": "generated-unvalidated",
       "canonicalFidelity": "not-certified-1-to-1",
       "balanceSource": "la-longue-chasse-game-design"

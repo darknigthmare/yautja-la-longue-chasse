@@ -759,6 +759,8 @@ export interface MissionResult {
   /** Permanent discoveries survive success, death and voluntary extraction. */
   exploration?: ExplorationProgress;
   secondWindUsed: boolean;
+  /** One observed, authored Guardian weapon-arm strike; bound to this encounter. */
+  playerAnatomicalTraumaV1?: import("./systems/playerProstheticsCombatV1").PlayerAnatomicalTraumaV1;
   /** V146: armour pieces cracked by heavy hits; applied once to the campaign. */
   wearV146?: { heavyPieces: HunterPieceIdV146[] };
   /** V147: the hound that joined this hunt (orders carried out, wound, death). */

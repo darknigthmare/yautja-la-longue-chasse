@@ -1,0 +1,1239 @@
+{
+  "schemaVersion": 1,
+  "integrationId": "INT-03",
+  "status": "design-only-not-implemented",
+  "sourceDocument": "INT03-PIT-RIVALITE-MANDAT-RELEVE-R7-20261208.md",
+  "systems": [
+    "SYS-04",
+    "SYS-06",
+    "SYS-07",
+    "SYS-08",
+    "SYS-09",
+    "SYS-11",
+    "SYS-12",
+    "SYS-14",
+    "SYS-15",
+    "SYS-16",
+    "SYS-18"
+  ],
+  "provenance": "original-game-design",
+  "startSpaceId": "INT03-S01",
+  "returnSpaceIds": [
+    "INT03-S01",
+    "INT03-S06"
+  ],
+  "goalSpaceIds": [
+    "INT03-S04",
+    "INT03-S05",
+    "INT03-S07",
+    "INT03-S08"
+  ],
+  "sourceBindings": [
+    {
+      "path": "app/game/systems/pitOriginalFightersV56.ts",
+      "symbol": "PIT_ORIGINAL_FIGHTERS_V56",
+      "limitation": "Arid et Mutated sont des originaux jouables au contact ; leurs présences de campagne, biographies et nouvelles animations ne sont pas livrées par ce catalogue."
+    },
+    {
+      "path": "app/game/systems/pitOriginalStagesV56.ts",
+      "symbol": "PIT_ORIGINAL_STAGE_ASSOCIATIONS_V56",
+      "limitation": "Ambre et Sang sont des associations d’exposition ; elles ne prouvent aucun voisinage physique ou monde d’origine."
+    },
+    {
+      "path": "app/game/systems/pitCombat.ts",
+      "symbol": "createPitCombatState",
+      "limitation": "Crée le corps de session et la règle de duel ; ne déplace pas l’individu de campagne."
+    },
+    {
+      "path": "app/game/systems/pitCombat.ts",
+      "symbol": "stepPitCombat",
+      "limitation": "Résout les commandes et fenêtres natives ; une lecture du module ne qualifie pas les animations encore absentes des originaux."
+    },
+    {
+      "path": "app/game/systems/pitPersonalFighterV147.ts",
+      "symbol": "canPitPersonalFighterEnterModeV147",
+      "limitation": "L’avatar est admis en CPU/local/entraînement ; son emploi dans une nouvelle rencontre narrative doit être raccordé et ne crée pas un ID historique."
+    },
+    {
+      "path": "app/game/PitCanvas.tsx",
+      "symbol": "onNarrativeComplete",
+      "limitation": "Le callback des extraits narratifs rapporte en mémoire ; il n’écrit pas une observation durable de campagne."
+    },
+    {
+      "path": "app/game/PitCanvas.tsx",
+      "symbol": "reportedMatchFrameRef",
+      "limitation": "La garde de rapport de session ne remplace ni reçu persistant ni mémoire durable contre tout rejeu."
+    },
+    {
+      "path": "app/game/GameClient.tsx",
+      "symbol": "recordPitMatch",
+      "limitation": "Le rapport historique reste séparé des gains de campagne ; les modes CPU/local généraux n’attendent pas tous l’acquittement au Canvas."
+    },
+    {
+      "path": "app/game/GameClient.tsx",
+      "symbol": "withPitWriteLock",
+      "limitation": "Web Locks ou bail local protègent l’écriture selon leur contrat ; le fallback n’est pas une transaction atomique globale."
+    },
+    {
+      "path": "app/game/GameClient.tsx",
+      "symbol": "openPit",
+      "limitation": "Mémorise un écran de retour ; ne prouve pas une marche dans les espaces proposés."
+    },
+    {
+      "path": "app/game/systems/pitSave.ts",
+      "symbol": "applyPitResult",
+      "limitation": "Le résultat historique admet un combattant J1 première édition ; ne pas y injecter les IDs des originaux comme nouvelle carrière."
+    },
+    {
+      "path": "app/game/systems/pitSave.ts",
+      "symbol": "PIT_SAVE_MAX_APPLIED_RESULT_IDS",
+      "limitation": "La fenêtre de 1 024 identifiants est bornée ; elle ne constitue pas un reçu éternel d’un mandat de campagne."
+    },
+    {
+      "path": "app/game/systems/pitNarrativeTrialsV57.ts",
+      "symbol": "resolvePitNarrativeOutcome",
+      "limitation": "Vérifie le tuple du duel CPU de l’extrait donné ; n’accorde aucune progression, sauvegarde ou politique médicale."
+    },
+    {
+      "path": "app/game/systems/elderPassageJudgmentV168.ts",
+      "symbol": "canJudgeElderPassage",
+      "limitation": "L’admission native n’est pas remplacée par les victoires sportives de cette opération."
+    },
+    {
+      "path": "app/game/systems/elderPassageJudgmentV168.ts",
+      "symbol": "simulateElderPassage",
+      "limitation": "Les solutions de croisement ou de pont gardent leurs cases et contraintes ; un résultat de duel ne les accomplit pas."
+    },
+    {
+      "path": "app/game/systems/elderPassageJudgmentV168.ts",
+      "symbol": "commitElderPassageJudgment",
+      "limitation": "Commandes situées et révision native ; une preuve déjà résolue ne doit pas être rejouée pour l’intégration."
+    },
+    {
+      "path": "app/game/systems/elderMentoringV168.ts",
+      "symbol": "inspectElderMentoring",
+      "limitation": "Le mentorat préalable reste un autre acte avec son propriétaire et sa preuve."
+    },
+    {
+      "path": "app/game/systems/elderAssemblyV168.ts",
+      "symbol": "commitElderAssembly",
+      "limitation": "Dépositions, acceptation de responsabilité et confirmation de relève distinctes ; aucun résultat Pit n’est ajouté comme preuve équivalente."
+    },
+    {
+      "path": "app/game/systems/elderAssemblyV168.ts",
+      "symbol": "canConfirmElderRelief",
+      "limitation": "La relève possède ses conditions natives ; une responsabilité acceptée seule ne l’accomplit pas."
+    },
+    {
+      "path": "app/game/GameClient.tsx",
+      "symbol": "onElderAssemblyCommand",
+      "limitation": "Le caller vérifie l’admission et la persistance sociale avant succès ; ce contrat ne couvre pas automatiquement l’observation narrative proposée."
+    },
+    {
+      "path": "app/game/systems/companionResidence.ts",
+      "symbol": "companionResidenceAvailability",
+      "limitation": "Disponibilité distincte de présence à l’arène ; ni affectation ni chambre ne produit un témoin arrivé."
+    },
+    {
+      "path": "app/game/systems/heritageV152.ts",
+      "symbol": "receiveHeritageV152",
+      "limitation": "Un legs reçu entre parties ne recrute pas un représentant dans la campagne courante."
+    },
+    {
+      "path": "app/game/PitCanvas.tsx",
+      "symbol": "personalAvailableV147",
+      "limitation": "La présentation personnelle est explicitement exclue lorsque narrativeEncounter est présent ; la variante avatar INT03 nécessite un nouveau raccord."
+    },
+    {
+      "path": "app/game/systems/pitFinishersV80.ts",
+      "symbol": "observePitFinisherV80",
+      "limitation": "Le caller fournit le contexte narratif et la conclusion V80 reste non létale ; aucune garantie générale sur d’autres commandes non inspectées."
+    },
+    {
+      "path": "app/game/systems/pitWorkbookConclusionsV107.ts",
+      "symbol": "observePitWorkbookConclusionV107",
+      "limitation": "Le contexte narratif bloque la fatalité hostile V107 ; toute future autodestruction ou commande létale requiert son propre contrôle avant admission."
+    }
+  ],
+  "entryContract": {
+    "eligibility": [
+      "Opération R7 et ses espaces effectivement intégrés à une révision retenue ; sinon rester au statut de conception.",
+      "Propriétaire de campagne identifié, individu admissible et configuration de session recevable ; aucune seconde personne déduite de l’avatar.",
+      "Participants et éventuel observateur présents et disponibles ; dépôt réel des seuls biens confiés.",
+      "Branche complète : admission native au jugement du passage et mentorat préalable déjà confirmé ; les modes Pit habituels et rites anciens restent indépendants de cette préparation.",
+      "Première tranche : J1 de roster réellement admis en CPU narratif, avec observation limitée à la préparation ; aucune présence physique de l’avatar déduite.",
+      "Variante avatar narratif et toute commande de conclusion ou autodestruction ne respectant pas encore la politique non létale : admission bloquée avant raccord qualifié."
+    ],
+    "preservedNative": [
+      "Corps de duel, statistiques Pit et campagne sont séparés ; les routes Arcade/Circuit/Descente restent inchangées.",
+      "Les originaux peuvent combattre malgré progressionAvailable false ; la barrière historique examine J1 et ne se généralise pas à tout adversaire.",
+      "Le jugement, l’assemblée et les preuves déjà acquises gardent leurs vrais propriétaires et ne sont pas redoublés.",
+      "Les règles de consommation, de mort et de sauvegarde appartiennent au mode effectivement admis.",
+      "PitCanvas exclut actuellement personalAvailableV147 dans une rencontre narrative ; les conclusions V80/V107 reçoivent le contexte narratif et conservent leurs protections.",
+      "Sur une route both, les gardes d’admission d’un nouvel acte valent à l’entrée de cet acte ; le trajet de sortie déjà engagé dépend de ses conditions physiques et de garde, sans redemander les preuves ou disponibilités d’une nouvelle séance."
+    ],
+    "notGranted": [
+      "Aucune XP, marque, prime d’honneur ou acquisition de campagne depuis les duels proposés.",
+      "Aucun mentorat, chasse réussie, nomination Adjutant ou reconnaissance Elder obtenu par le seul résultat sportif.",
+      "Aucune biographie, parenté, capacité biologique, animation native ou fidélité 1:1 déduite du nom et de la pose des originaux.",
+      "Aucune ellipse, guérison, présence ou transmission de matériel par le simple retour d’écran.",
+      "Une sélection du profil Jungle Hunter ne transfère pas automatiquement apparence, personne ou inventaire de campagne dans une rencontre narrative."
+    ]
+  },
+  "actors": [
+    {
+      "id": "INT03-A01",
+      "role": "Chasseur et combattant de session",
+      "identityPolicy": "L’individu de campagne, la présentation personnelle et le profil mécanique sont liés sans devenir un seul registre.",
+      "sourceOrProposal": "Avatar V147 existant ; nouveau raccord narratif et présence spatiale à produire.",
+      "availability": [
+        "Campagne et mode recevables.",
+        "Présence et configuration confirmées avant chaque engagement.",
+        "L’avatar narratif exige un raccord spécifique ; la première tranche de roster atteste seulement une préparation de session."
+      ],
+      "cannotDo": [
+        "Entrer en Arcade/Circuit/Descente avec le slot personnel.",
+        "Transformer un reset de session en soin ou résurrection de campagne."
+      ]
+    },
+    {
+      "id": "INT03-A02",
+      "role": "Arid Ermit Yautja, référence de riposte",
+      "identityPolicy": "Même ID original de catalogue ; sa future présence de séance exige un raccord individuel explicite.",
+      "sourceOrProposal": "original-arid-ermit-yautja existe ; dialogue et participation à INT03 proposés, sans clan ni âge inventés.",
+      "availability": [
+        "Profil et ressources disponibles.",
+        "Participation et règle de rencontre admises."
+      ],
+      "cannotDo": [
+        "Recevoir camouflage ou projectile par analogie.",
+        "Devenir un compagnon recruté parce que son portrait est sélectionné."
+      ]
+    },
+    {
+      "id": "INT03-A03",
+      "role": "Yautja Mutated, référence de pression",
+      "identityPolicy": "Même ID original distinct d’Arid ; aucune cause de mutation déduite du dessin.",
+      "sourceOrProposal": "original-mutated-yautja existe ; présence et paroles de séance proposées.",
+      "availability": [
+        "Profil disponible et nouvelle admission au second duel."
+      ],
+      "cannotDo": [
+        "Régénérer ou produire un projectile non défini.",
+        "Effacer le résultat du premier cercle."
+      ]
+    },
+    {
+      "id": "INT03-A04",
+      "role": "Arbitre de séance",
+      "identityPolicy": "Rôle original avec identité, portée d’observation et disponibilité à produire.",
+      "sourceOrProposal": "Aucun arbitre canonique ou nouveau rang du lore attribué.",
+      "availability": [
+        "Présent pour les faits qu’il affirme.",
+        "Autorité limitée de réception effectivement raccordée."
+      ],
+      "cannotDo": [
+        "Lire les commandes futures du CPU.",
+        "Promouvoir le chasseur ou prononcer Bad Blood depuis une rivalité sportive."
+      ]
+    },
+    {
+      "id": "INT03-A05",
+      "role": "Observateur compagnon facultatif",
+      "identityPolicy": "Référence au compagnon réellement recruté et consentant ; aucune duplication depuis la carte.",
+      "sourceOrProposal": "Contrats de résidence et de disponibilité existants, scène de présence proposée.",
+      "availability": [
+        "Accord, lieu et engagements compatibles.",
+        "Arrivée réelle à la séance."
+      ],
+      "cannotDo": [
+        "Guérir par le spectacle.",
+        "Acquérir serment ou XP de loyauté supplémentaire sans son contrat natif."
+      ]
+    },
+    {
+      "id": "INT03-A06",
+      "role": "Témoin et autorité des actes natifs",
+      "identityPolicy": "Rôles du jugement et de l’assemblée conservés ; la preuve reçue ne dépend pas d’une réapparition inventée du témoin.",
+      "sourceOrProposal": "Modules V168 existants ; liaison spatiale à produire.",
+      "availability": [
+        "Point et conditions natifs pour une nouvelle action.",
+        "Preuve antérieure lisible pour sa consultation."
+      ],
+      "cannotDo": [
+        "Faire passer le score sportif pour mentorat ou retour de pack.",
+        "Exiger de rejouer un terminal durable pour le reconnaître."
+      ]
+    },
+    {
+      "id": "INT03-A07",
+      "role": "Représentant éventuel après un départ",
+      "identityPolicy": "Autre individu, autre accord ; aucune filiation biologique présumée.",
+      "sourceOrProposal": "Rencontre future à raccorder aux représentants admis, pas un héritier créé par ce catalogue.",
+      "availability": [
+        "Événement et disponibilité recevables.",
+        "Consentement propre avant toute fonction."
+      ],
+      "cannotDo": [
+        "Hériter automatiquement du corps, des armes ou de la loyauté d’un absent.",
+        "Être recruté par receiveHeritageV152 dans la campagne courante."
+      ]
+    },
+    {
+      "id": "INT03-A08",
+      "role": "Chasseur venant de l’ouest dans le jugement",
+      "identityPolicy": "Acteur de l’épreuve R2-M050, pas unité nouvellement recrutée.",
+      "sourceOrProposal": "Trajet natif du jugement.",
+      "availability": [
+        "Simulation et solution admises selon les points natifs."
+      ],
+      "cannotDo": [
+        "Franchir le goulet encombré par une victoire Pit.",
+        "Être déclaré mort si une simulation de passage échoue."
+      ]
+    },
+    {
+      "id": "INT03-A09",
+      "role": "Chasseur venant de l’est dans le jugement",
+      "identityPolicy": "Autre acteur du même jugement ; les deux trajets restent distincts.",
+      "sourceOrProposal": "Trajet natif du jugement.",
+      "availability": [
+        "Ordre de croisement ou pont réellement préparé."
+      ],
+      "cannotDo": [
+        "Se téléporter sur l’autre rive.",
+        "Produire un second reçu indépendant du même jugement."
+      ]
+    }
+  ],
+  "spaces": [
+    {
+      "id": "INT03-S01",
+      "label": "Accès PIT et ancre de retour retenue",
+      "kind": "existing-anchor",
+      "sourceOrProposal": "openPit conserve cité, pont ou Clan Ship ; l’implantation physique INT03 reste à qualifier.",
+      "units": "Écran/point d’entrée natif ; mètres et seuils physiques non établis.",
+      "anchors": [
+        "Départ admis de l’opération.",
+        "Retour au même contexte recevable."
+      ],
+      "blockingGeometry": [
+        "Passage proposé indisponible tant que ses deux ancres et son corps chargé ne sont pas qualifiés."
+      ],
+      "readability": [
+        "Indiquer le lieu de départ et les personnes réellement présentes."
+      ],
+      "artNeeds": [
+        "Point d’accueil et silhouettes de présence distinctes des portraits indisponibles."
+      ]
+    },
+    {
+      "id": "INT03-S02",
+      "label": "Vestiaire et dépôt de séance",
+      "kind": "proposed-space",
+      "sourceOrProposal": "Espace original à produire ; ne pas le présenter comme livré par le menu de sélection.",
+      "units": "Géométrie à mesurer sur le corps réel.",
+      "anchors": [
+        "Accueil du gardien.",
+        "Dépôt identifié.",
+        "Sortie vers échauffement ou cercle."
+      ],
+      "blockingGeometry": [
+        "Circulation hors des volumes du dépôt et des corps.",
+        "Réception refusée si contenant ou gardien indisponible."
+      ],
+      "readability": [
+        "Objet porté, déposé et rendu visuellement distincts."
+      ],
+      "artNeeds": [
+        "Contenants, prises, portes, positions du gardien et états de dépôt."
+      ]
+    },
+    {
+      "id": "INT03-S03",
+      "label": "Aire d’échauffement",
+      "kind": "proposed-space",
+      "sourceOrProposal": "Espace proposé utilisant seulement les outils d’entraînement admissibles.",
+      "units": "Unités de simulation du contrôleur retenu ; aucune conversion en mètres supposée.",
+      "anchors": [
+        "Zone d’essai.",
+        "Point de sortie libre."
+      ],
+      "blockingGeometry": [
+        "Échauffement séparé du combat engagé et de la file d’attente."
+      ],
+      "readability": [
+        "Préparation, contact et récupération lisibles avec options réduites."
+      ],
+      "artNeeds": [
+        "Télégraphies originales à produire ; les poses V56 actuelles ne les prouvent pas."
+      ]
+    },
+    {
+      "id": "INT03-S04",
+      "label": "Cercle Ambre",
+      "kind": "existing-anchor",
+      "sourceOrProposal": "arena-087-cercle-ambre associé à Arid en V56 ; accès physique et retour INT03 proposés.",
+      "units": "Coordonnées du moteur Pit ; métriques du futur seuil à mesurer.",
+      "anchors": [
+        "Entrée de tentative.",
+        "Aire de duel.",
+        "Sortie admise après résultat ou abandon prévu."
+      ],
+      "blockingGeometry": [
+        "Pas de décor sans collision qualifiée dans les volumes de combat.",
+        "Pas de franchissement depuis un duel encore actif par un simple bilan."
+      ],
+      "readability": [
+        "Distance de riposte, garde et récupération différenciées."
+      ],
+      "artNeeds": [
+        "Animation d’Arid, contact, recul et conclusion non létale."
+      ]
+    },
+    {
+      "id": "INT03-S05",
+      "label": "Cercle Sang",
+      "kind": "existing-anchor",
+      "sourceOrProposal": "arena-085-cercle-sang associé à Mutated en V56 ; aucun voisinage canonique avec Ambre déduit.",
+      "units": "Coordonnées du moteur Pit ; raccord spatial à produire.",
+      "anchors": [
+        "Nouvelle admission.",
+        "Zone de duel.",
+        "Retour au poste de réception."
+      ],
+      "blockingGeometry": [
+        "Corps du profil et bord d’arène conservés.",
+        "Route vers le second duel facultative."
+      ],
+      "readability": [
+        "Engagement lourd et fin de récupération visibles."
+      ],
+      "artNeeds": [
+        "Animations de Mutated sans régénération, appendice offensif ou arme inventés."
+      ]
+    },
+    {
+      "id": "INT03-S06",
+      "label": "Sortie et poste de réception",
+      "kind": "proposed-space",
+      "sourceOrProposal": "Retour physique, rencontre et réception limités proposés ; ne vaut pas infirmerie universelle.",
+      "units": "Enveloppes de passage et de réception à qualifier.",
+      "anchors": [
+        "Attente sûre.",
+        "Remise de biens.",
+        "Réception du fait sportif.",
+        "Sortie sans second duel."
+      ],
+      "blockingGeometry": [
+        "Gardien, acteur et original présents pour la remise.",
+        "Détour ou attente si la coursive est bloquée."
+      ],
+      "readability": [
+        "Distinguer résultat acquis, observation en attente et réception matérielle."
+      ],
+      "artNeeds": [
+        "Gestes de retour, dépôt, salut et variantes d’observateur absent."
+      ]
+    },
+    {
+      "id": "INT03-S07",
+      "label": "Jugement natif du passage",
+      "kind": "existing-anchor",
+      "sourceOrProposal": "R2-M050 : elderPassageJudgmentV168 ; traces, ancrages, simulation et témoin conservés.",
+      "units": "Cases natives du jugement ; pas une distance métrique générale.",
+      "anchors": [
+        "Départ natif.",
+        "Deux traces.",
+        "Deux ancrages.",
+        "Point du témoin."
+      ],
+      "blockingGeometry": [
+        "Goulet encombré et vide du pont selon le moteur.",
+        "Aucune préparation d’ancre depuis une autre case."
+      ],
+      "readability": [
+        "Deux trajectoires et conflit de croisement identifiables."
+      ],
+      "artNeeds": [
+        "Raccord de contexte et de retour ; ne pas compter l’ancienne scène comme nouvel asset R7."
+      ]
+    },
+    {
+      "id": "INT03-S08",
+      "label": "Assemblée et décision de relève",
+      "kind": "existing-anchor",
+      "sourceOrProposal": "Actions Elder V168 et caller social existants ; la liaison physique INT03 reste à produire.",
+      "units": "Poste et révision natifs ; temps narratif distinct des ticks de duel.",
+      "anchors": [
+        "Écoute des dépositions.",
+        "Choix conseil ou voyage.",
+        "Confirmation séparée de relève."
+      ],
+      "blockingGeometry": [
+        "Conditions natives et engagements revalidés.",
+        "Aucun acteur déplacé par un écran de décision."
+      ],
+      "readability": [
+        "Responsabilité acceptée, relève disponible et conséquences connues distinctes."
+      ],
+      "artNeeds": [
+        "Transitions de présence et dialogues de liaison originaux ; représentant non généré par une ellipse."
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "id": "INT03-R01",
+      "to": "INT03-S02",
+      "direction": "both",
+      "uses": [
+        "Chasseur et observateur effectivement présents."
+      ],
+      "requires": [
+        "Deux ancres du passage intégrées.",
+        "Configuration et droits revalidés."
+      ],
+      "blockedBy": [
+        "Personne absente ou passage encore non produit."
+      ],
+      "exitAlternative": [
+        "Rester à l’accès et différer."
+      ],
+      "from": "INT03-S01"
+    },
+    {
+      "id": "INT03-R02",
+      "to": "INT03-S03",
+      "direction": "both",
+      "uses": [
+        "Échauffement facultatif avec corps de session admissible."
+      ],
+      "requires": [
+        "Entrée d’entraînement sans engagement du duel officiel."
+      ],
+      "blockedBy": [
+        "Ressource ou dispositif d’entraînement indisponible."
+      ],
+      "exitAlternative": [
+        "Revenir au vestiaire ou aller au premier cercle si admis."
+      ],
+      "from": "INT03-S02"
+    },
+    {
+      "id": "INT03-R03",
+      "to": "INT03-S04",
+      "direction": "both",
+      "uses": [
+        "Entrée directe au premier duel."
+      ],
+      "requires": [
+        "Règlement confirmé, tuple CPU narratif et participants admis."
+      ],
+      "blockedBy": [
+        "Writer préparatoire ou configuration refusés."
+      ],
+      "exitAlternative": [
+        "Échauffement, attente ou sortie par le vestiaire."
+      ],
+      "from": "INT03-S02"
+    },
+    {
+      "id": "INT03-R04",
+      "to": "INT03-S04",
+      "direction": "both",
+      "uses": [
+        "Fin d’échauffement puis admission distincte."
+      ],
+      "requires": [
+        "État d’entraînement clos sans convertir son score en résultat."
+      ],
+      "blockedBy": [
+        "Commande maintenue ou contexte périmé."
+      ],
+      "exitAlternative": [
+        "Retour au vestiaire, entrées neutralisées."
+      ],
+      "from": "INT03-S03"
+    },
+    {
+      "id": "INT03-R05",
+      "to": "INT03-S06",
+      "direction": "both",
+      "uses": [
+        "Sortie réelle du premier cercle."
+      ],
+      "requires": [
+        "Issue ou abandon admis par le mode.",
+        "Déplacement et réception à produire."
+      ],
+      "blockedBy": [
+        "Combat encore actif, coursive bloquée ou destination non admise."
+      ],
+      "exitAlternative": [
+        "Attente sûre ou détour qualifié ; conserver l’issue déjà durable."
+      ],
+      "from": "INT03-S04"
+    },
+    {
+      "id": "INT03-R06",
+      "to": "INT03-S05",
+      "direction": "both",
+      "uses": [
+        "Second duel facultatif puis retour à la réception."
+      ],
+      "requires": [
+        "Nouvelle admission et disponibilité des participants.",
+        "Au retour, issue du second duel acquise selon son propriétaire."
+      ],
+      "blockedBy": [
+        "Indisponibilité, refus de writer ou voie de retour bloquée."
+      ],
+      "exitAlternative": [
+        "Quitter depuis la réception sans imposer le second duel."
+      ],
+      "from": "INT03-S06"
+    },
+    {
+      "id": "INT03-R07",
+      "to": "INT03-S07",
+      "direction": "both",
+      "uses": [
+        "Raccord vers le jugement déjà admissible."
+      ],
+      "requires": [
+        "Aller vers le jugement : conditions natives et mentorat préalable de la branche complète ; aucune victoire Pit requise par le rite historique.",
+        "Retour : sortie native admise et trajet réellement produit, sans exiger une nouvelle admission au jugement."
+      ],
+      "blockedBy": [
+        "Inadmissibilité, absence de géométrie de liaison ou contexte de campagne incompatible."
+      ],
+      "exitAlternative": [
+        "Conserver le fait reçu et différer ; aucun rite natif ancien n’est bloqué par cette préparation facultative."
+      ],
+      "from": "INT03-S06"
+    },
+    {
+      "id": "INT03-R08",
+      "to": "INT03-S08",
+      "direction": "both",
+      "uses": [
+        "Retour au témoin puis admission à l’assemblée."
+      ],
+      "requires": [
+        "Aller vers l’assemblée : preuves natives recevables ; jugement déjà durable reconnu sans rejeu, présence et conditions de l’assemblée.",
+        "Retour : sortie admise vers le point recevable, sans imposer une responsabilité ou une relève encore refusée."
+      ],
+      "blockedBy": [
+        "Mentorat manquant, jugement non résolu ou nouvelle écriture refusée."
+      ],
+      "exitAlternative": [
+        "Reprendre l’acte natif manquant ou revenir sans décision de relève."
+      ],
+      "from": "INT03-S07"
+    },
+    {
+      "id": "INT03-R09",
+      "to": "INT03-S01",
+      "direction": "both",
+      "uses": [
+        "Sortie sans nouvel engagement."
+      ],
+      "requires": [
+        "Personnes et biens réellement reçus ou dépôt consenti avec obligation attribuée."
+      ],
+      "blockedBy": [
+        "Trajet bloqué ou garde encore non rapprochée."
+      ],
+      "exitAlternative": [
+        "Attendre au poste, emprunter un détour produit ou rapprocher le reçu."
+      ],
+      "from": "INT03-S06"
+    },
+    {
+      "id": "INT03-R10",
+      "to": "INT03-S01",
+      "direction": "both",
+      "uses": [
+        "Retour après décision ou report."
+      ],
+      "requires": [
+        "Acte natif acquis reconnu ; conséquences nouvelles admises à leur point propre.",
+        "Sortie réelle."
+      ],
+      "blockedBy": [
+        "Phase physique non compatible ou obligation sans garde recevable."
+      ],
+      "exitAlternative": [
+        "Conserver le terminal déjà durable, différer le trajet restant."
+      ],
+      "from": "INT03-S08"
+    }
+  ],
+  "beats": [
+    {
+      "id": "INT03-B01",
+      "phase": 1,
+      "spaceId": "INT03-S01",
+      "playerAction": "Rejoindre l’accueil, identifier les présents et préparer ou différer la séance.",
+      "opposition": "Disponibilité des participants, dépôts et configuration.",
+      "readableCue": "Présent, affecté, indisponible et en attente portent des indications distinctes.",
+      "choices": [
+        {
+          "id": "INT03-B01-C1",
+          "action": "Entrer avec les personnes et moyens admis.",
+          "consequence": "Engager seulement la préparation recevable."
+        },
+        {
+          "id": "INT03-B01-C2",
+          "action": "Demander un échauffement.",
+          "consequence": "Ouvrir l’aire admise sans résultat de carrière."
+        },
+        {
+          "id": "INT03-B01-C3",
+          "action": "Différer.",
+          "consequence": "Libérer seulement les réservations encore annulables."
+        }
+      ],
+      "commitment": [
+        "Accord et configuration de cette opération.",
+        "Dépôt seulement après réception de l’original."
+      ],
+      "resumeRule": "Reconnaître préparation et dépôts confirmés ; aucune arrivée ajoutée par un chargement.",
+      "systems": [
+        "SYS-04",
+        "SYS-08",
+        "SYS-09",
+        "SYS-11",
+        "SYS-14",
+        "SYS-18"
+      ]
+    },
+    {
+      "id": "INT03-B02",
+      "phase": 2,
+      "spaceId": "INT03-S03",
+      "playerAction": "Essayer garde, distance, appât et récupération avec les outils d’entraînement admis.",
+      "opposition": "Lecture de la riposte et du mauvais engagement ; aucun verdict officiel.",
+      "readableCue": "Posture ou aide accessible montre l’appui, sans annoncer la future entrée CPU.",
+      "choices": [
+        {
+          "id": "INT03-B02-C1",
+          "action": "Répéter une séquence courte de pression.",
+          "consequence": "Travailler la sortie de récupération sans prime."
+        },
+        {
+          "id": "INT03-B02-C2",
+          "action": "Essayer appât puis punition.",
+          "consequence": "Observer le risque de mauvaise distance."
+        },
+        {
+          "id": "INT03-B02-C3",
+          "action": "Quitter l’échauffement.",
+          "consequence": "Revenir à l’admission du duel sans soin de campagne."
+        }
+      ],
+      "commitment": [
+        "État d’entraînement uniquement."
+      ],
+      "resumeRule": "Reprendre ou quitter selon le mode d’entraînement, sans convertir un reset en soin extérieur.",
+      "systems": [
+        "SYS-07",
+        "SYS-08",
+        "SYS-14",
+        "SYS-18"
+      ]
+    },
+    {
+      "id": "INT03-B03",
+      "phase": 3,
+      "spaceId": "INT03-S04",
+      "playerAction": "Affronter Arid dans le Cercle Ambre en lisant sa riposte de contact.",
+      "opposition": "Contre au contact du profil V56 ; pas de camouflage ou projectile ajoutés.",
+      "readableCue": "Préparation et récupération produites lisibles, signal équivalent son coupé.",
+      "choices": [
+        {
+          "id": "INT03-B03-C1",
+          "action": "Pression courte puis retrait.",
+          "consequence": "Réduire l’exposition ; prolonger une série reste risqué."
+        },
+        {
+          "id": "INT03-B03-C2",
+          "action": "Appâter hors contact puis punir.",
+          "consequence": "Céder de l’espace ou attendre trop longtemps expose à l’horloge."
+        },
+        {
+          "id": "INT03-B03-C3",
+          "action": "Contrôler la distance et se replacer.",
+          "consequence": "Préserver l’allonge utile sans bonus caché d’honneur."
+        }
+      ],
+      "commitment": [
+        "Tentative et tuple de rencontre figés avant simulation.",
+        "Résultat propre au duel ; observation persistante distincte à produire."
+      ],
+      "resumeRule": "Préserver la tentative et le dernier point natif ; un résultat terminal reçu n’est pas rejoué pour reconstituer l’arène.",
+      "systems": [
+        "SYS-07",
+        "SYS-08",
+        "SYS-12",
+        "SYS-14",
+        "SYS-18"
+      ]
+    },
+    {
+      "id": "INT03-B04",
+      "phase": 3,
+      "spaceId": "INT03-S05",
+      "playerAction": "Choisir ou différer le second duel, puis contenir la pression corporelle de Mutated.",
+      "opposition": "Profil plus lourd, engagement et récupération ; aucune régénération déduite du nom.",
+      "readableCue": "Appui lourd et fin d’engagement visibles avant une réponse recevable.",
+      "choices": [
+        {
+          "id": "INT03-B04-C1",
+          "action": "Défendre puis reprendre l’espace.",
+          "consequence": "Préserver une réponse sûre au prix de terrain."
+        },
+        {
+          "id": "INT03-B04-C2",
+          "action": "Répondre après la récupération réellement ouverte.",
+          "consequence": "Punir le geste sans interruption inventée."
+        },
+        {
+          "id": "INT03-B04-C3",
+          "action": "Reporter le second duel.",
+          "consequence": "Conserver le premier résultat et prendre la sortie admise."
+        }
+      ],
+      "commitment": [
+        "Nouvelle admission, sans effacer le duel précédent.",
+        "Coûts et corps restent ceux de la session."
+      ],
+      "resumeRule": "Reprise de la bonne tentative et du bon profil ; préférence courante sans substitution de configuration.",
+      "systems": [
+        "SYS-04",
+        "SYS-07",
+        "SYS-08",
+        "SYS-12",
+        "SYS-14",
+        "SYS-18"
+      ]
+    },
+    {
+      "id": "INT03-B05",
+      "phase": 4,
+      "spaceId": "INT03-S06",
+      "playerAction": "Rejoindre réellement la sortie et recevoir ou laisser en dépôt consenti les biens confiés.",
+      "opposition": "Passage bloqué, gardien absent ou remise encore non durable.",
+      "readableCue": "Résultat sportif, trajet de retour et réception matérielle sont annoncés séparément.",
+      "choices": [
+        {
+          "id": "INT03-B05-C1",
+          "action": "Récupérer l’original au poste.",
+          "consequence": "Réception et reçu locaux avant acquittement de la source."
+        },
+        {
+          "id": "INT03-B05-C2",
+          "action": "Conserver un dépôt recevable.",
+          "consequence": "Gardien, emplacement et obligation de retour restent nommés."
+        },
+        {
+          "id": "INT03-B05-C3",
+          "action": "Attendre ou emprunter le détour produit.",
+          "consequence": "Aucun passage gratuit à travers le blocage."
+        }
+      ],
+      "commitment": [
+        "Présence réelle de chaque personne revenue.",
+        "Réception locale et reçu de chaque original."
+      ],
+      "resumeRule": "Acquittement perdu sans restitution source ; terminal de duel conservé même si le trajet reste en attente.",
+      "systems": [
+        "SYS-04",
+        "SYS-07",
+        "SYS-08",
+        "SYS-09",
+        "SYS-11",
+        "SYS-14",
+        "SYS-18"
+      ]
+    },
+    {
+      "id": "INT03-B06",
+      "phase": 5,
+      "spaceId": "INT03-S06",
+      "playerAction": "Faire recevoir le fait exact et choisir une réponse à la rivalité.",
+      "opposition": "Observation incomplète, désaccord sportif ou demande excessive de qualification rituelle.",
+      "readableCue": "Le constat indique duel, mode et portée ; aucun symbole de chasse ou de rang ajouté.",
+      "choices": [
+        {
+          "id": "INT03-B06-C1",
+          "action": "Accepter le constat limité et demander une revanche.",
+          "consequence": "Créer une intention future, pas une nouvelle victoire."
+        },
+        {
+          "id": "INT03-B06-C2",
+          "action": "Contester un fait précis.",
+          "consequence": "Conserver le résultat acquis et transmettre seulement l’affirmation recevable."
+        },
+        {
+          "id": "INT03-B06-C3",
+          "action": "Clore la discussion.",
+          "consequence": "Aucune hostilité, infraction ou Bad Blood automatique."
+        }
+      ],
+      "commitment": [
+        "Observation future confirmée par son véritable propriétaire et reçue une fois.",
+        "Aucun paiement de campagne ni nouveau résultat historique Pit."
+      ],
+      "resumeRule": "Rapprocher le reçu de campagne ; le callback narratif en mémoire ou le replay seuls ne suffisent pas.",
+      "systems": [
+        "SYS-06",
+        "SYS-12",
+        "SYS-14",
+        "SYS-15",
+        "SYS-16"
+      ]
+    },
+    {
+      "id": "INT03-B07",
+      "phase": 5,
+      "spaceId": "INT03-S07",
+      "playerAction": "Accomplir ou relire le jugement natif du passage : traces, solution, simulation et témoin.",
+      "opposition": "Conflit du goulet et ancrages absents selon la simulation native.",
+      "readableCue": "Les deux trajectoires restent visibles ; le score des duels ne résout pas la géométrie.",
+      "choices": [
+        {
+          "id": "INT03-B07-C1",
+          "action": "Organiser le croisement selon le contrat natif.",
+          "consequence": "Tester l’ordre admissible avant règlement."
+        },
+        {
+          "id": "INT03-B07-C2",
+          "action": "Préparer les deux ancrages puis éprouver le pont.",
+          "consequence": "Atteindre réellement les appuis requis."
+        },
+        {
+          "id": "INT03-B07-C3",
+          "action": "Revenir sans conclure.",
+          "consequence": "Conserver les étapes confirmées ; aucun échec transformé en mort."
+        }
+      ],
+      "commitment": [
+        "Commandes, cases, révision et preuve de R2-M050.",
+        "Aucun mentorat accordé par ce jugement."
+      ],
+      "resumeRule": "Lire une preuve déjà résolue directement ; poursuivre seulement une phase native incomplète compatible.",
+      "systems": [
+        "SYS-06",
+        "SYS-11",
+        "SYS-12",
+        "SYS-15",
+        "SYS-18"
+      ]
+    },
+    {
+      "id": "INT03-B08",
+      "phase": 6,
+      "spaceId": "INT03-S08",
+      "playerAction": "Entendre les actes recevables, choisir une responsabilité puis décider séparément de la relève.",
+      "opposition": "Preuve ou condition manquante, obligation concurrente, préavis devenu obsolète.",
+      "readableCue": "Responsabilité, possibilité de relève et conséquences connues sont distinctes.",
+      "choices": [
+        {
+          "id": "INT03-B08-C1",
+          "action": "Accepter conseil ou voyage selon le contrat natif.",
+          "consequence": "Inscrire la responsabilité sans ellipse automatique."
+        },
+        {
+          "id": "INT03-B08-C2",
+          "action": "Confirmer la relève seulement quand elle est recevable.",
+          "consequence": "Appliquer l’acte natif et ses conséquences nouvelles admises une fois."
+        },
+        {
+          "id": "INT03-B08-C3",
+          "action": "Différer la décision ou la relève.",
+          "consequence": "Conserver preuves et engagements déjà acquis."
+        }
+      ],
+      "commitment": [
+        "Dépositions, acceptation et confirmation sont des commandes natives distinctes.",
+        "Accord temporel futur revalidé avant les nouveaux effets qui l’exigent."
+      ],
+      "resumeRule": "Reconnaître le terminal durable sans nouvelle scène ni reconsentement ; représentants et legs restent des opérations distinctes.",
+      "systems": [
+        "SYS-04",
+        "SYS-09",
+        "SYS-11",
+        "SYS-12",
+        "SYS-15",
+        "SYS-16",
+        "SYS-18"
+      ]
+    }
+  ],
+  "outcomes": [
+    {
+      "id": "INT03-O01",
+      "conditions": [
+        "Opération et branche complète admises ; retour réellement accompli avant les actes finaux.",
+        "Résultats et observations recevables, jugement natif et assemblée confirmés.",
+        "Relève choisie séparément et conditions natives réunies.",
+        "La relève effectivement confirmée classe O01 en priorité, même si une défaite, une égalité ou un jugement incomplet ont précédé les actes ensuite accomplis."
+      ],
+      "received": [
+        "Faits exacts reçus une fois dans leurs domaines.",
+        "Responsabilité native et relève effectivement confirmées.",
+        "Biens réellement remis, sans double inventaire."
+      ],
+      "leftBehind": [
+        "Toute chose laissée en dépôt conserve son emplacement ; aucune copie suit le joueur."
+      ],
+      "openObligations": [
+        "Restitution ou secours encore distincts portent leur propriétaire, sans être effacés par la relève."
+      ],
+      "nativeSettlement": [
+        "Résultats Pit éventuels restent dans le sidecar admissible.",
+        "R2-M050 et V168 règlent leurs propres actes sans nouveau certificat concurrent."
+      ],
+      "laterConsequences": [
+        "Disponibilités évoluent seulement selon événements admis et connaissance reçue.",
+        "Un représentant ultérieur requiert sa propre identité et son accord."
+      ]
+    },
+    {
+      "id": "INT03-O02",
+      "conditions": [
+        "Retour réel et observations recevables acquis ; aucune relève confirmée, donc O01 ne s’applique pas.",
+        "À la clôture, le joueur choisit explicitement de différer un acte nommé : jugement, assemblée ou relève ; il ne choisit ni la clôture sur résultat O04 ni le renoncement O03.",
+        "Une condition native manquante peut motiver ce report choisi ; elle ne suffit pas à classer le bilan sans la décision du joueur."
+      ],
+      "received": [
+        "Faits et preuves déjà durables.",
+        "Responsabilité éventuellement déjà acceptée sans confirmation de relève."
+      ],
+      "leftBehind": [
+        "Dépôts et personnes non déplacés demeurent à leur lieu."
+      ],
+      "openObligations": [
+        "Acte manquant, garde de bien ou rendez-vous différé explicitement conservés."
+      ],
+      "nativeSettlement": [
+        "Aucune ellipse ni reconnaissance nouvelle depuis le temps civil ou les rounds."
+      ],
+      "laterConsequences": [
+        "Nouvelle décision possible dans les conditions réellement disponibles.",
+        "Preuve reçue conservée malgré départ ultérieur de son témoin."
+      ]
+    },
+    {
+      "id": "INT03-O03",
+      "conditions": [
+        "Aucune relève confirmée ; à la clôture, le joueur renonce explicitement au reste du parcours avant un prochain engagement.",
+        "Cette décision ne conserve pas un acte nommé en report O02 et n’est pas la clôture explicitement choisie sur un résultat O04.",
+        "Sortie réellement accomplie ; remises rapprochées ou dépôt consenti gardé."
+      ],
+      "received": [
+        "Résultats déjà réglés et biens réellement rendus."
+      ],
+      "leftBehind": [
+        "Objets laissés chez un gardien explicitement nommé."
+      ],
+      "openObligations": [
+        "Restitutions futures et engagements non annulables conservés."
+      ],
+      "nativeSettlement": [
+        "Aucun combat déjà durable annulé ni résultat fictif ajouté.",
+        "Anciennes missions et rites restent admissibles selon leurs règles."
+      ],
+      "laterConsequences": [
+        "Revanche ou nouvelle opération avec nouvelle identité si souhaitées.",
+        "Aucune pénalité d’honneur inventée pour ce renoncement annoncé."
+      ]
+    },
+    {
+      "id": "INT03-O04",
+      "conditions": [
+        "Défaite ou égalité sportive réglée, ou jugement encore incomplet ; aucune relève confirmée ensuite.",
+        "À la clôture, le joueur choisit explicitement de terminer cette opération sur ce résultat, sans sélectionner le report d’un acte O02 ni le renoncement au parcours O03 ; retour réellement admis.",
+        "La défaite seule ne classe pas O04 : si le joueur poursuit et confirme ensuite la relève, son bilan est O01."
+      ],
+      "received": [
+        "Issue exacte du mode et observations recevables.",
+        "Biens effectivement reçus."
+      ],
+      "leftBehind": [
+        "Équipement ou personne restés ailleurs ne sont pas rapatriés par le KO."
+      ],
+      "openObligations": [
+        "Dépôt, assistance ou reprise native éventuels conservent leurs propriétaires."
+      ],
+      "nativeSettlement": [
+        "Aucune mort Hardcore de campagne depuis le corps de session.",
+        "Le passage manqué reste incomplet selon son moteur ; pas de décès déduit."
+      ],
+      "laterConsequences": [
+        "Nouvelle tentative selon règlement, sans effacement de l’ancienne.",
+        "La défaite de préparation ne retire aucun accès natif déjà acquis."
+      ]
+    }
+  ],
+  "handoffs": [
+    {
+      "id": "INT03-H01",
+      "fromSystem": "SYS-04",
+      "toSystem": "SYS-14",
+      "subject": "Présence et rôle limité de l’observateur",
+      "sourceOwner": "Registre individuel, résidence et engagements admis.",
+      "destinationOwner": "Propriétaire de la séance INT03 à raccorder.",
+      "commitEvidence": [
+        "Accord du même individu.",
+        "Arrivée réelle et réservation admissible du rôle."
+      ],
+      "refusal": [
+        "Absent ou engagé ailleurs ne devient pas témoin.",
+        "Cas V25 : validation suspendue ne devient pas interdiction générale de partir."
+      ]
+    },
+    {
+      "id": "INT03-H02",
+      "fromSystem": "SYS-08",
+      "toSystem": "SYS-09",
+      "subject": "Dépôt et restitution d’un exemplaire réellement confié",
+      "sourceOwner": "Propriétaire et gardien de l’original.",
+      "destinationOwner": "Propriétaire du dépôt puis destinataire réel.",
+      "commitEvidence": [
+        "Prise en charge physique.",
+        "Effet et reçu ensemble dans une écriture durable locale.",
+        "Acquittement puis clôture source."
+      ],
+      "refusal": [
+        "Refus avant réception conserve la garde précédente.",
+        "Acquittement perdu après réception ne restitue pas l’original à la source."
+      ]
+    },
+    {
+      "id": "INT03-H03",
+      "fromSystem": "SYS-14",
+      "toSystem": "SYS-12",
+      "subject": "Observation limitée de la séance proposée",
+      "sourceOwner": "Producteur de résultat narratif à qualifier, lié au tuple et à la tentative admis.",
+      "destinationOwner": "Propriétaire de campagne du raccord INT03, pas writer historique Pit.",
+      "commitEvidence": [
+        "Résultat issu de la simulation admise.",
+        "Réception durable du fait et reçu stable de la même opération."
+      ],
+      "refusal": [
+        "Callback en mémoire ou replay seul insuffisant.",
+        "Version inconnue et écrivain obsolète refusés sans effacer les données.",
+        "Aucun gain de campagne ni insertion forcée d’un original dans les statistiques historiques.",
+        "La première tranche de roster ne produit qu’un fait de préparation ; elle ne prétend pas que l’individu de campagne a physiquement affronté les adversaires."
+      ]
+    },
+    {
+      "id": "INT03-H04",
+      "fromSystem": "SYS-12",
+      "toSystem": "SYS-06",
+      "subject": "Affirmation contestée éventuellement recevable",
+      "sourceOwner": "Observation reçue et contexte de rivalité.",
+      "destinationOwner": "Autorité sociale compétente pour l’affirmation, si elle existe.",
+      "commitEvidence": [
+        "Source, fait précis, réception et portée nommés."
+      ],
+      "refusal": [
+        "Désaccord sportif seul sans tribunal, sanction ou déclaration Bad Blood.",
+        "Copie d’un constat non comptée comme second témoin."
+      ]
+    },
+    {
+      "id": "INT03-H05",
+      "fromSystem": "SYS-14",
+      "toSystem": "SYS-15",
+      "subject": "Consultation d’un fait sportif dans la préparation du dossier",
+      "sourceOwner": "Observation INT03 durable et limitée.",
+      "destinationOwner": "Lecteur du dossier rituel, sans attribution de preuve équivalente.",
+      "commitEvidence": [
+        "Mode, acteurs et portée vérifiables.",
+        "Conditions natives du rite relues séparément."
+      ],
+      "refusal": [
+        "Pas de chasse, mentorat, jugement ou rang produits par une victoire Pit.",
+        "Preuve absente expliquée sans effacer le résultat sportif."
+      ]
+    },
+    {
+      "id": "INT03-H06",
+      "fromSystem": "SYS-15",
+      "toSystem": "SYS-16",
+      "subject": "Relève confirmée et conséquences temporelles réellement admises",
+      "sourceOwner": "Assemblée V168 et preuves narratives natives.",
+      "destinationOwner": "Propriétaires chronologiques retenus lors de l’intégration.",
+      "commitEvidence": [
+        "Commande de responsabilité distincte de confirm-relief.",
+        "Correspondance d’horloge et préavis des nouveaux effets validés avant leur engagement.",
+        "Reçu terminal reconnu directement s’il existe."
+      ],
+      "refusal": [
+        "Pas d’addition des ticks de duel et des années narratives.",
+        "Préavis périmé requalifié avant mutation nouvelle ; ancien acte durable conservé.",
+        "Donnée future inconnue sans nouvelle campagne fraîche."
+      ]
+    },
+    {
+      "id": "INT03-H07",
+      "fromSystem": "SYS-16",
+      "toSystem": "SYS-04",
+      "subject": "Disponibilité et rencontre d’un représentant distinct",
+      "sourceOwner": "Événements de départ ou relève et connaissance reçue.",
+      "destinationOwner": "Registre individuel et accord du représentant admis.",
+      "commitEvidence": [
+        "Autre identité et présence recevable.",
+        "Consentement propre et garde des biens distinctes."
+      ],
+      "refusal": [
+        "Aucun clone, résurrection ou héritage automatique.",
+        "Absence ne prouve pas mort ou captivité."
+      ]
+    },
+    {
+      "id": "INT03-H08",
+      "fromSystem": "SYS-07",
+      "toSystem": "SYS-11",
+      "subject": "Admission d’un vrai patient extérieur à la session, si nécessaire",
+      "sourceOwner": "Propriétaire médical du patient de campagne.",
+      "destinationOwner": "Poste de soin avec personnel et capacité réels.",
+      "commitEvidence": [
+        "Patient présent et diagnostic recevable.",
+        "Service et coût natifs confirmés à leur point d’engagement."
+      ],
+      "refusal": [
+        "KO de session et fatigue visuelle ne créent pas un patient permanent.",
+        "Retour de menu ou échauffement ne guérit pas la campagne."
+      ]
+    }
+  ],
+  "productionGates": [
+    "Choisir une révision intégrée et les propriétaires exacts avant d’activer l’opération.",
+    "Produire la nouvelle rencontre narrative et vérifier son tuple, le rôle de l’avatar et ses limites ; les quatre extraits historiques ne sont pas remplacés.",
+    "Raccorder l’observation durable chez le propriétaire de campagne ; le callback en mémoire et le cache Pit ne la prouvent pas.",
+    "Qualifier géométrie, corps, entrée et retour des espaces proposés ; la topologie seule est insuffisante.",
+    "Produire les télégraphies et animations manquantes des originaux ; conserver leur statut artistique jusqu’à revue humaine.",
+    "Conserver jugement, mentorat et assemblée natifs ; aucune nouvelle condition de duel n’est imposée aux anciennes missions.",
+    "Exécuter séparément les huit recettes sur une révision précise, avec preuves de jeu, sauvegarde et art distinctes.",
+    "Vérifier toutes les commandes réellement exposées : V80/V107 conservent le contexte narratif ; aucune future finition, autodestruction ou séquence létale ne passe sur la seule foi d’un libellé.",
+    "Ne pas activer l’avatar personnel dans narrativeEncounter avant raccord de sa présentation, de son identité admise et de son observation limitée ; le socle l’exclut explicitement."
+  ],
+  "invariants": [
+    "Catalogue de conception sans import runtime.",
+    "Une identité de session ne recrute pas un individu et ne remplace pas son propriétaire de campagne.",
+    "Duel, replay, observation et preuve rituelle sont quatre faits distincts.",
+    "Une réception durable n’est jamais remboursée à la source à cause d’un acquittement perdu.",
+    "Un résultat terminal lisible est reconnu sans reconstruire un monde ancien incompatible.",
+    "Toute phase physique exige encore les acteurs, les ancrages et la configuration compatibles.",
+    "Aucun nouveau gain, rang, mort ou soin de campagne depuis le résultat de session.",
+    "Responsabilité, confirmation de relève et rencontre d’un représentant sont des opérations distinctes.",
+    "Temps simulé, époque et temps civil ne s’additionnent pas implicitement.",
+    "Les statistiques, récits, 68 missions, décisions L-01 à L-10 et programmes de loyauté historiques restent conservés.",
+    "Bilan documentaire exclusif : O01 si relève confirmée ; sinon dernière décision recevable unique de clôture, O04 sur résultat, O02 acte nommé différé, O03 renoncement. Les choix provisoires remplacés ne se cumulent pas ; aucun nouveau moteur de résultat natif n’est créé."
+  ]
+}

@@ -1,9 +1,9 @@
 import {carriedFieldSpecimensV112} from "./fieldStashV112.ts";
 import type { WorldBlueprint } from "./worldBlueprints";
-import { anatomyPartsV112, anatomyIntegrityV112, anatomyBodyMassV112, specimenQualityV112, makeAnatomySpecimenV112 } from "./anatomyHarvestV112.ts";
+import { anatomyPartsV112, anatomyPartEligibleV112, anatomyIntegrityV112, anatomyBodyMassV112, specimenQualityV112, makeAnatomySpecimenV112 } from "./anatomyHarvestV112.ts";
 import { CARCASS_HANG_DROP_V112, carcassFitsSocketV112 } from "./carcassSupportsV112.ts";
 import type { FieldSpecimenV112 } from "./harvestInventoryV112";
-import {fieldLoadV112,TOOL_WEAR_PER_COMPLETION_V112} from "./harvestInventoryV112.ts";
+import {fieldLoadV112,fieldToolWearPerUseV112} from "./harvestInventoryV112.ts";
 import type { ArmorId } from "../types";
 import { expeditionMember } from "./planetInsertion.ts";
 import type { RiteSupportV77 } from "./ritesOfHuntV77";
@@ -24,7 +24,7 @@ export interface RiteRuntimeOptionsV111 {
   readonly maximumSpecimens?:number; readonly harvestArmorId?:ArmorId; readonly toolWorkMultiplier?:number; readonly acceptSpecimen?:(item:FieldSpecimenV112)=>boolean;
   readonly fieldLoad?:()=>HuntRiteFieldLoadV112;
   readonly specimenPreview?:(item:FieldSpecimenV112)=>{accepted:boolean;reason:string;projectedLoad:HuntRiteFieldLoadV112};
-  readonly grounded?:boolean; readonly climbing?:boolean; readonly toolCondition?:number;
+  readonly grounded?:boolean; readonly climbing?:boolean; readonly toolCondition?:number; readonly reinforcedTool?:boolean;
   readonly worksiteBlocked?:(corpse:{x:number;y:number})=>boolean;
   readonly worksiteReachable?:(corpse:RiteWorksiteTargetV77)=>boolean;
 }
@@ -177,7 +177,7 @@ export function huntRiteMenuSnapshotV77(state:RitesOfHuntV77,actor:{x:number;y:n
     Math.hypot(s.x-actor.x,s.y-actor.y)<=180&&corpse.y-s.y>=90&&!state.corpses.some(c=>c.id!==corpse.id&&c.supportId===s.id))
     .sort((a,b)=>Math.hypot(a.x-actor.x,a.y-actor.y)-Math.hypot(b.x-actor.x,b.y-actor.y))[0];
   const canHang=!claimLockedReason&&carrying&&corpse.flayed&&!corpse.supportId&&!!support&&!worksiteLockedReason;
-  const parts=anatomyPartsV112(corpse.sourceEnemyId).map(part=>{
+  const parts=anatomyPartsV112(corpse.sourceEnemyId).filter(part=>anatomyPartEligibleV112(part,corpse)).map(part=>{
     const item=makeAnatomySpecimenV112(state.runId,corpse.id,corpse.sourceEnemyId,part.action,corpse.integrity??100,corpse.analyzed)!;
     const harvested=state.completedEventIds.includes(part.action+':'+corpse.id);
     const preview=harvested?undefined:options.specimenPreview?.(item);
@@ -190,6 +190,7 @@ export function huntRiteMenuSnapshotV77(state:RitesOfHuntV77,actor:{x:number;y:n
       available:reason==='',reason,harvested,projectedLoad:preview?.projectedLoad};
   });
   const condition=typeof options.toolCondition==='number'&&Number.isFinite(options.toolCondition)?Math.max(0,Math.min(100,options.toolCondition)):null;
+  const toolWear=fieldToolWearPerUseV112(options.reinforcedTool===true);
   const operation=state.operation?.corpseId===corpse.id?state.operation:null;
   const operationUsesTool=!!operation&&(operation.action==='flay'||operation.action.startsWith('harvest-'));
   const operationDuration=operation?riteOperationSecondsV77(operation.action,corpse.sourceEnemyId):0;
@@ -198,15 +199,15 @@ export function huntRiteMenuSnapshotV77(state:RitesOfHuntV77,actor:{x:number;y:n
   const operationLabel=operation?parts.find(part=>part.action===operation.action)?.label??
     ({analyze:'Analyser la proie',mark:'Marquer la proie',flay:'Dépecer la carcasse',hang:'Suspendre la carcasse',erase:'Effacer la trace'} as Partial<Record<HuntRiteActionV77,string>>)[operation.action]??'Geste rituel':'';
   return {flaySeconds:riteOperationSecondsV77('flay',corpse.sourceEnemyId,options.toolWorkMultiplier),integrity:corpse.integrity??100,massKg:corpse.massKg??70,carrying,canCarry:carryLockedReason===null,
-    carryLockedReason,worksiteLockedReason,tool:{owned:options.flayingToolOwned===true,condition,wearPerCompletion:TOOL_WEAR_PER_COMPLETION_V112,
-      conditionAfterCompletion:condition===null?null:Math.max(0,condition-TOOL_WEAR_PER_COMPLETION_V112)},stock:{total:parts.length,remaining:parts.filter(part=>!part.harvested).length},
+    carryLockedReason,worksiteLockedReason,tool:{owned:options.flayingToolOwned===true,condition,wearPerCompletion:toolWear,
+      conditionAfterCompletion:condition===null?null:Math.max(0,condition-toolWear)},stock:{total:parts.length,remaining:parts.filter(part=>!part.harvested).length},
     canHang,hangSupportId:canHang?support!.id:null,hangReason:claimLockedReason??(corpse.supportId?'Corps déjà suspendu.':!carrying?'Dépecer puis porter la carcasse jusqu’au crochet.':worksiteLockedReason??(!support?'Pas de crochet libre et assez solide à portée.':'')),
     parts,corpseId:corpse.id,label:corpse.label,analyzed:corpse.analyzed,canAnalyze:analysisLockedReason===null,analysisLockedReason,claimLockedReason,markLockedReason,eraseLockedReason,
     fieldLoad:options.fieldLoad?.(),marked:corpse.marked,flayed:corpse.flayed,canFlay:flayLockedReason===null,flayLockedReason,open,
     ...(nextCorpse&&nextCorpse.id!==corpse.id?{nextCorpseId:nextCorpse.id}:{}),
     operation:operation?{action:operation.action,progress:Math.min(1,operation.elapsed/operationDuration),label:operationLabel,
       secondsTotal:actualDuration,secondsRemaining:Math.max(0,operationDuration-operation.elapsed)*operationMultiplier,
-      toolWear:operationUsesTool?TOOL_WEAR_PER_COMPLETION_V112:0}:null,
+      toolWear:operationUsesTool?toolWear:0}:null,
     witnessCount:corpse.witnesses.length};
 }
 export {createRitesOfHuntV77};

@@ -1,6 +1,6 @@
 # Avenant systémique — les 19 cycles complets
 
-**Socle documentaire : 2026-12-07 · Approfondissements parallèles R1, R2, R3, R4 et R5 : 2026-12-08.** Les nouveaux dossiers R1/R2/R3/R4/R5 sont de la conception ; les livraisons de code SYS-01 sont identifiées séparément ci-dessous.
+**Socle documentaire : 2026-12-07 · Approfondissements R1–R6 et opérations d’intégration R7 : 2026-12-08.** Les nouveaux dossiers R1–R7 sont de la conception ; les livraisons de code SYS-01 sont identifiées séparément ci-dessous.
 
 Les avenants de code SYS-02 sur PR #278 datent du 8 décembre 2026 ; ils sont distincts des dossiers de conception.
 
@@ -36,6 +36,14 @@ Les tableaux de conception initiale ci-dessous décrivent le lot documentaire du
 
 ## Lecture et méthode
 
+**Lot d’intégration R7 du 8 décembre :** [expédition, poste/convoi et parcours du PIT](LOT-PARALLELE-INTEGRATION-INT01-INT02-INT03-R7-20261208.md). Trois opérations originales relient les cycles dans des lieux et décisions de jeu : **24 moments jouables, neuf approches et douze issues**, sans remplacer les missions historiques. [Catalogue INT-01](INT01-PARCOURS-R7-20261208.json) · [INT-02](INT02-PARCOURS-R7-20261208.json) · [INT-03](INT03-PARCOURS-R7-20261208.json). [18 nouveaux travaux](SUIVI-PRODUCTION-PARALLELE-R7-20261208.csv) · [vérification](VERIFICATION-PARALLELE-R7-20261208.md).
+
+**État après R7 :** les **19 dossiers approfondis et 76 parcours par système** sont complétés par **trois opérations transversales**. Le [suivi atteint 246 travaux](SUIVI-PRODUCTION-PARALLELE-CUMUL-R7-20261208.csv) et les recettes déclaratives non exécutées sont au nombre de **290**. La [couverture des 19 systèmes dans ces opérations](COUVERTURE-INTEGRATION-19-SYSTEMES-R7-20261208.csv) renvoie à des moments et remises précis ; elle ne certifie pas une intégration runtime.
+
+**Lot parallèle R6 du 8 décembre :** [chasse, compagnons, armes et abordage](LOT-PARALLELE-SYS01-SYS04-SYS08-SYS19-R6-20261208.md). Chaque système reçoit quatre parcours originaux et douze recettes, plus huit raccords communs : **56 nouvelles recettes non exécutées**. Les catalogues décrivent [quatre chasses](SYS01-CHASSES-R6-20261208.json), [quatre relations](SYS04-RELATIONS-R6-20261208.json), [quatre assemblages](SYS08-ASSEMBLAGES-R6-20261208.json) et [quatre opérations](SYS19-OPERATIONS-R6-20261208.json), sans import runtime. [Suivi R6](SUIVI-PRODUCTION-PARALLELE-R6-20261208.csv) · [vérification](VERIFICATION-PARALLELE-R6-20261208.md).
+
+**Cumul des six passes :** **19 dossiers sur 19 approfondis**, 76 parcours/situations originaux, [228 travaux](SUIVI-PRODUCTION-PARALLELE-CUMUL-R6-20261208.csv) et 266 recettes déclaratives non exécutées. Le [registre des 19 systèmes](COUVERTURE-19-SYSTEMES-R6-20261208.csv) indique les suites de production et les limites d’audit ; cet état ne certifie pas l’implémentation des 19 systèmes. Les observations et rapports antérieurs restent datés par leur passe.
+
 **Lot parallèle R5 du 8 décembre :** [voyages, montures/véhicules et continuité des scènes](LOT-PARALLELE-SYS02-SYS10-SYS18-R5-20261208.md). Chaque système reçoit quatre parcours originaux et douze recettes, plus six raccords communs : **42 nouvelles recettes non exécutées**. Les catalogues décrivent [quatre voyages](SYS02-VOYAGES-R5-20261208.json), [quatre profils de mobilité](SYS10-PROFILS-R5-20261208.json) et [quatre protocoles de passage](SYS18-PROTOCOLES-R5-20261208.json), sans import runtime. [Suivi R5](SUIVI-PRODUCTION-PARALLELE-R5-20261208.csv) · [vérification](VERIFICATION-PARALLELE-R5-20261208.md).
 
 **Cumul des cinq passes :** quinze chapitres approfondis, 60 parcours/situations originaux, [180 travaux](SUIVI-PRODUCTION-PARALLELE-CUMUL-R5-20261208.csv) et 210 recettes déclaratives non exécutées. Le [triage des 19 systèmes](COUVERTURE-19-SYSTEMES-R5-20261208.csv) conserve les limites de chaque audit ; ses observations héritées restent datées par leur passe.
@@ -68,25 +76,25 @@ Les tableaux de conception initiale ci-dessous décrivent le lot documentaire du
 
 | Ordre | Dossier | Dépendances majeures |
 | --- | --- | --- |
-| SYS-01 | [Chasse et trophées](01-chasse-de-la-traque-au-trophee.md) | SYS-13 / 17 / 07 / 09 / 18 |
+| SYS-01 | [Chasse et trophées](01-chasse-de-la-traque-au-trophee.md) · [Approfondissement R6](SYS01-CHASSE-PISTES-PRELEVEMENT-RETOUR-R6-20261208.md) | SYS-13 / 17 / 07 / 09 / 18 |
 | SYS-02 | [Voyages spatiaux](02-voyage-spatial-depart-retour-secours.md) · [R5 détaillé](SYS02-VOYAGES-MANIFESTES-SECOURS-R5-20261208.md) | SYS-08 / 09 / 10 / 16 / 19 |
-| SYS-03 | [Exploration planétaire](03-exploration-planetaire-expedition.md) · [R1 détaillé](SYS03-EXPEDITIONS-MULTINIVEAUX-R1-20261208.md) | SYS-10 / 13 / 12 / 18 |
-| SYS-04 | [Compagnons et acolytes](04-compagnons-loyaute-et-lignees.md) | SYS-07 / 11 / 12 / 16 |
-| SYS-05 | [Guerre et occupation](05-guerre-des-clans-conquete-occupation.md) · [R1 détaillé](SYS05-OCCUPATION-RAVITAILLEMENT-R1-20261208.md) | SYS-07 / 09 / 11 / 13 |
+| SYS-03 | [Exploration planétaire](03-exploration-planetaire-expedition.md) · [R1 détaillé](SYS03-EXPEDITIONS-MULTINIVEAUX-R1-20261208.md) · [Opération R7](INT01-EXPEDITION-GROTTE-PISTE-SECOURS-R7-20261208.md) | SYS-10 / 13 / 12 / 18 |
+| SYS-04 | [Compagnons et acolytes](04-compagnons-loyaute-et-lignees.md) · [Approfondissement R6](SYS04-COMPAGNONS-LOYAUTE-CAPTIVITE-RELEVE-R6-20261208.md) | SYS-07 / 11 / 12 / 16 |
+| SYS-05 | [Guerre et occupation](05-guerre-des-clans-conquete-occupation.md) · [R1 détaillé](SYS05-OCCUPATION-RAVITAILLEMENT-R1-20261208.md) · [Opération R7](INT02-POSTE-CONVOI-ABORDAGE-R7-20261208.md) | SYS-07 / 09 / 11 / 13 |
 | SYS-06 | [Honneur et Enforcers](06-honneur-rites-et-bad-blood.md) · [R1 détaillé](SYS06-PREUVES-AUDIENCES-REHABILITATION-R1-20261208.md) | SYS-01 / 04 / 12 / 15 |
 | SYS-07 | [Blessures, mort et secours](07-mort-blessures-secours-et-recuperation.md) · [R3 détaillé](SYS07-BLESSURES-SECOURS-RECUPERATION-R3-20261208.md) | SYS-04 / 08 / 10 / 11 |
-| SYS-08 | [Armes, modules et statistiques](08-armes-armures-stats-modularite.md) | SYS-09 / 14 / 17 |
+| SYS-08 | [Armes, modules et statistiques](08-armes-armures-stats-modularite.md) · [Approfondissement R6](SYS08-ARMES-MODULES-USURE-RECUPERATION-R6-20261208.md) | SYS-09 / 14 / 17 |
 | SYS-09 | [Économie et acquisition](09-economie-provenance-et-circulation.md) · [R3 détaillé](SYS09-ECONOMIE-PROVENANCE-ATELIERS-R3-20261208.md) | SYS-05 / 08 / 10 / 11 |
 | SYS-10 | [Montures et véhicules](10-montures-vehicules-cycle-de-vie.md) · [R5 détaillé](SYS10-MONTURES-VEHICULES-RECUPERATION-R5-20261208.md) | SYS-02 / 03 / 07 / 11 |
 | SYS-11 | [Habitations et Clan Ships](11-habitations-bases-clan-ships-vie.md) · [R3 détaillé](SYS11-BASES-SERVICES-INCIDENTS-R3-20261208.md) | SYS-04 / 05 / 07 / 09 |
 | SYS-12 | [Quêtes et ramifications](12-quetes-arcs-et-consequences-durables.md) · [R2 détaillé](SYS12-ARCS-CONSEQUENCES-R2-20261208.md) | SYS-01 / 04 / 06 / 16 / 18 |
 | SYS-13 | [IA et écosystèmes](13-ia-ecosystemes-et-memoire.md) · [R2 détaillé](SYS13-ECOLOGIE-MEMOIRE-R2-20261208.md) | SYS-01 / 03 / 05 / 17 |
-| SYS-14 | [THE PIT](14-the-pit-carriere-rituels-et-resultats.md) · [R4 détaillé](SYS14-CARRIERE-RIVALITES-RETOUR-R4-20261208.md) | SYS-07 / 08 / 15 / 18 |
+| SYS-14 | [THE PIT](14-the-pit-carriere-rituels-et-resultats.md) · [R4 détaillé](SYS14-CARRIERE-RIVALITES-RETOUR-R4-20261208.md) · [Opération R7](INT03-PIT-RIVALITE-MANDAT-RELEVE-R7-20261208.md) | SYS-07 / 08 / 15 / 18 |
 | SYS-15 | [Rangs, rites et responsabilités](15-progression-rangs-rites-et-pouvoir.md) · [R4 détaillé](SYS15-RANGS-RITES-RESPONSABILITES-R4-20261208.md) | SYS-06 / 12 / 16 |
 | SYS-16 | [Chronologie et héritiers](16-timeline-vivante-canon-et-heritage.md) · [R4 détaillé](SYS16-CHRONOLOGIE-DEPARTS-HERITIERS-R4-20261208.md) | SYS-04 / 06 / 12 / 15 |
 | SYS-17 | [Furtivité, alarmes et poursuite](17-furtivite-suspicion-alarme-poursuite.md) · [R2 détaillé](SYS17-ALERTES-RECHERCHE-R2-20261208.md) | SYS-01 / 13 / 19 |
 | SYS-18 | [Transitions et cinématiques](18-transitions-cinematiques-et-continuite.md) · [R5 détaillé](SYS18-TRANSITIONS-CINEMATIQUES-CONTINUITE-R5-20261208.md) | SYS-01–19 |
-| SYS-19 | [Abordage et fins de mission](19-abordage-infiltration-sabotage-extraction.md) | SYS-02 / 07 / 08 / 17 / 18 |
+| SYS-19 | [Abordage et fins de mission](19-abordage-infiltration-sabotage-extraction.md) · [Approfondissement R6](SYS19-ABORDAGE-SABOTAGE-PRISE-EXTRACTION-R6-20261208.md) | SYS-02 / 07 / 08 / 17 / 18 |
 
 ## Registre de livraison honnête
 

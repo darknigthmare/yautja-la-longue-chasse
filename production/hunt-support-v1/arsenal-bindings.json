@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "sourceManifest": "app/game/data/huntSupportArtV1.json",
+  "sourceBoundsAlphaThreshold": 8,
+  "boundsAlphaMinimum": 9,
+  "boundsContract": "The support importer measures alpha > 8; native arsenal bounds therefore use alpha >= 9 for this lot only. Historical arsenal assets retain alpha >= 128.",
+  "grouping": "Une identité par animal ou gadget ; les poses ne sont pas des objets supplémentaires.",
+  "entries": [
+    {
+      "id": "clan-wing-scout-original",
+      "sourceAssetId": "clan-wing-scout-flight-right",
+      "label": "Éclaireur ailé du clan — création originale",
+      "family": "reconnaissance animale",
+      "character": "Création originale",
+      "binding": { "kind": "weapon", "id": "recon-drone" },
+      "referenceIds": [],
+      "registration": {
+        "anchor": "companion",
+        "rigPivot": { "x": 218, "y": 229 },
+        "longSideRigPx": 68,
+        "rotationDegrees": 0,
+        "status": "working-placement"
+      },
+      "note": "Animal original du projet, sans attribution à Falconer ni prétention canonique. Trois poses dessinées, fatigue, repos, ordres et reconnaissance visuelle temporaire."
+    },
+    {
+      "id": "wolf-trace-syringe",
+      "sourceAssetId": "wolf-trace-syringe",
+      "label": "Wolf — seringue de traçage",
+      "family": "gadget de terrain",
+      "character": "Wolf",
+      "binding": { "kind": "gear", "id": "wolf-trace-syringe" },
+      "referenceIds": ["hot-toys-wolf-avpr"],
+      "registration": {
+        "anchor": "gear-mount",
+        "rigPivot": { "x": 218, "y": 229 },
+        "longSideRigPx": 24,
+        "rotationDegrees": 0,
+        "status": "working-placement"
+      },
+      "note": "Accessoire attesté par Hot Toys AVPR. Gameplay de prélèvement de traces visible adapté au jeu ; valeurs et durées originales, aucune poursuite omnisciente."
+    },
+    {
+      "id": "wolf-cleaner",
+      "sourceAssetId": "wolf-cleaner",
+      "label": "Wolf — liquide dissolvant",
+      "family": "gadget de terrain",
+      "character": "Wolf",
+      "binding": { "kind": "gear", "id": "wolf-cleaner" },
+      "referenceIds": ["hot-toys-wolf-avpr"],
+      "registration": {
+        "anchor": "gear-mount",
+        "rigPivot": { "x": 218, "y": 229 },
+        "longSideRigPx": 24,
+        "rotationDegrees": 0,
+        "status": "working-placement"
+      },
+      "note": "Accessoire attesté par Hot Toys AVPR. Nettoyage de traces ou corps natifs au contact ; bloque les objectifs, Apex et trophées non récupérés. Ne donne pas de récompense supplémentaire."
+    }
+  ]
+}

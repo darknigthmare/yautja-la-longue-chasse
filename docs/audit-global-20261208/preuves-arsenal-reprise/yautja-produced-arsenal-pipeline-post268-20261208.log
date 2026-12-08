@@ -1,0 +1,70 @@
+✖ the repository sources regenerate the exact runtime catalogue and verify every native PNG (60084.429938ms)
+✔ a standard rebuild composes variants, modular weapons and hunt support without losing any historical entry (21174.764248ms)
+✔ support source receipts rebuild exactly three identities without trusting installed runtime values (8604.944339ms)
+✖ support bounds use alpha greater than eight without changing historical alpha128 or positive-pixel counts (61.066844ms)
+✔ independent variant series require all compiled sources and preserve only installed ordering, never stale values (262.418244ms)
+✔ missing variant sources, orphan weapons and conflicting identities fail before a rebuild can erase them (217.798111ms)
+✔ missing, duplicate and unassigned produced images stop the build instead of silently vanishing (272.316173ms)
+✔ an unmapped gameplay family or an image relabelled as an auxiliary cannot hide a weapon (706.563191ms)
+✔ all rendered firearm models require a finite native launch point inside their source image (148.759743ms)
+✔ PNG alpha is decoded for all five scanline filters and opaque or empty cutouts are rejected (72.648319ms)
+✔ an extra PNG, altered bytes or a symlink is rejected before publication (74.922049ms)
+✔ retained generation handoffs cannot omit an equipment binding or promote an incomplete component (45.262184ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 10
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 91850.452126
+
+✖ failing tests:
+
+test at tests/produced-arsenal-pipeline.test.mjs:25:1
+✖ the repository sources regenerate the exact runtime catalogue and verify every native PNG (60084.429938ms)
+  AssertionError [ERR_ASSERTION]: Error: spawnSync python3 ETIMEDOUT
+  
+  
+  
+  null !== 0
+  
+      at TestContext.<anonymous> (file:///workspace/library-files/yautja-runtime-20261208/repository/tests/produced-arsenal-pipeline.test.mjs:29:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/produced-arsenal-pipeline.test.mjs:104:1
+✖ support bounds use alpha greater than eight without changing historical alpha128 or positive-pixel counts (61.066844ms)
+  AssertionError [ERR_ASSERTION]: 
+  
+  Traceback (most recent call last):
+    File "<string>", line 25, in <module>
+  AssertionError
+  
+  
+  1 !== 0
+  
+      at python (file:///workspace/library-files/yautja-runtime-20261208/repository/tests/produced-arsenal-pipeline.test.mjs:22:10)
+      at TestContext.<anonymous> (file:///workspace/library-files/yautja-runtime-20261208/repository/tests/produced-arsenal-pipeline.test.mjs:105:3)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

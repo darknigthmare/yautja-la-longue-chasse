@@ -19,6 +19,9 @@ const common = [
   'export * from "./app/game/hunterRig.ts";',
   'export * from "./app/game/hunterNativeAccessories.ts";',
   'export * from "./app/game/producedArsenal.ts";',
+  'export * from "./app/game/hunterVisionV269.ts";',
+  'export * from "./app/game/visionCanvas.ts";',
+  'export * from "./app/game/modularWeapons.ts";',
   'export { defaultSave, normalizeSave } from "./app/game/save.ts";',
   'export { WEAPONS, GEAR } from "./app/game/data.ts";',
 ];
@@ -64,7 +67,7 @@ const loaded = { exports: {} };
 new Function("require", "module", "exports", dom.outputFiles[0].text)(createRequire(import.meta.url), loaded, loaded.exports);
 const renderer = loaded.exports;
 
-test("the actual DOM sends all equipped produced models, including pairs and gear, to source-sized colour composition", () => {
+test("the actual DOM sends equipped default models, including modular parts, pairs and gear, to source-sized colour composition while aiming", () => {
   for (const entry of renderer.PRODUCED_ARSENAL) {
     const save = renderer.defaultSave("2026-12-07T10:00:00.000Z");
     save.inventory.unlockedWeaponIds = renderer.WEAPONS.map(item => item.id);
@@ -75,20 +78,32 @@ test("the actual DOM sends all equipped produced models, including pairs and gea
     const current = equipped.save;
     renderer.records.length = 0;
     renderToStaticMarkup(createElement(renderer.HunterRigPreview, { appearance: current.appearance,
-      armorId: current.loadout.armorId, weaponIds: current.loadout.weaponIds, gearIds: current.loadout.gearIds, bladesExtended: true }));
+      armorId: current.loadout.armorId, weaponIds: current.loadout.weaponIds, gearIds: current.loadout.gearIds,
+      bladesExtended: true, aiming: true }));
     for (const visual of renderer.producedArsenalVisualsFor(current.appearance, entry.binding.id)) {
-      const record = renderer.records.find(item => item.src === visual.src);
-      assert.ok(record, `${entry.id}:${visual.id}`);
-      assert.equal(record.piece, expectedPiece(entry.binding));
-      assert.deepEqual(record.colors, pigment);
-      assert.deepEqual(record.placement, renderer.producedArsenalRigPlacement(visual).placement);
+      const kit = renderer.modularWeaponKit(visual.id);
+      const sources = kit ? kit.parts.map(part => ({ src: part.src,
+        placement: { x: 0, y: 0, width: part.sourceRect.width, height: part.sourceRect.height } }))
+        : [{ src: visual.src, placement: renderer.producedArsenalRigPlacement(visual).placement }];
+      for (const { src, placement } of sources) {
+        const record = renderer.records.find(item => item.src === src);
+        assert.ok(record, `${entry.id}:${src}`);
+        assert.equal(record.piece, expectedPiece(entry.binding));
+        assert.deepEqual(record.colors, pigment);
+        assert.deepEqual(record.placement, placement);
+        assert.deepEqual(record.chromatics, current.appearance.chromaticsV113);
+        assert.equal(record.style.transform, record.base.props.style.transform, `${src}: native pivot`);
+        assert.equal(record.style.zIndex, record.base.props.style.zIndex, `${src}: depth`);
+        assert.equal(record.style.opacity, record.base.props.children.props.style.opacity, `${src}: opacity`);
+      }
     }
   }
 });
 
 const source = await readFile(new URL("../app/game/HuntCanvas.tsx", import.meta.url), "utf8");
 const ast = ts.createSourceFile("HuntCanvas.tsx", source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
-const functions = ["applyAffine", "drawRegisteredLayer", "drawProducedArsenalLayer"];
+// Exercise the real vision wrappers and both production painters, not substitutes.
+const functions = ["applyAffine", "drawRegisteredLayer", "drawRegisteredHunterLayer", "drawProducedArsenalLayer", "drawProducedHunterArsenal"];
 const code = functions.map(name => ast.statements.find(node => ts.isFunctionDeclaration(node) && node.name?.text === name).getText(ast)).join("\n");
 const compiled = ts.transpileModule(code, { compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.None } }).outputText;
 const bind = api.solveHunterRig({ pose: "idle", phase: 0, facing: 1, aimAngle: 0 });

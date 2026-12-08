@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 4,
+  "verifiedOn": "2026-12-08",
+  "status": "PASS",
+  "workflow": ".github/workflows/modular-weapons-gameplay.yml",
+  "scope": "Local YAML parsing, shell syntax, preserved workflow pins/options, selected test-file existence, and Git-native matching of sparse checkout and pull-request triggers. No suites or browser were rerun.",
+  "workflowSha256": "ad7a73a3e2f1a735383f952436eddf9c1b723b71ec0a6f1c774a38cfb68c6cfc",
+  "baselineWorkflowSha256": "36ef4d01d56ec3d81b828f790bc6fd4dca1c804d18b7a92f31aab1a2f3471112",
+  "checks": {
+    "yamlParsed": true,
+    "shellStepsParsed": 6,
+    "preservedActionsPins": true,
+    "preservedLockedInstall": true,
+    "preservedReadOnlyPermissions": true,
+    "preservedNodeOptions": true,
+    "jobTimeoutMinutes": 15,
+    "newTestFiles": 14,
+    "newV4TestFiles": 5,
+    "totalUniqueTestFiles": 28,
+    "repositoryInputsPresent": 78,
+    "nativeSupportAssetsCovered": 25,
+    "sparseCheckoutMissing": [],
+    "triggerInputsMissing": [],
+    "negativeSparseProbesPassed": true
+  },
+  "addedTests": [
+    "tests/hunt-hound-motion-v4.test.mjs",
+    "tests/hunt-hound-art-v1.test.mjs",
+    "tests/hound-tracking-v4.test.mjs",
+    "tests/hunting-hounds-v147.test.mjs",
+    "tests/hound-leash-v1.test.mjs",
+    "tests/hunt-scout-target-v4.test.mjs",
+    "tests/hunt-scout-orders-v4.test.mjs",
+    "tests/hunt-scout-v1.test.mjs",
+    "tests/hunt-scout-view-v1.test.mjs",
+    "tests/hunt-support-native-v4.test.mjs",
+    "tests/hunt-support-native-v1.test.mjs",
+    "tests/hunt-field-gadgets-native-v1.test.mjs",
+    "tests/hunt-field-gadget-bridge-v1.test.mjs",
+    "tests/field-gadgets-v1.test.mjs"
+  ],
+  "requiredV4Tests": [
+    "tests/hound-tracking-v4.test.mjs",
+    "tests/hunt-hound-motion-v4.test.mjs",
+    "tests/hunt-scout-orders-v4.test.mjs",
+    "tests/hunt-scout-target-v4.test.mjs",
+    "tests/hunt-support-native-v4.test.mjs"
+  ],
+  "limits": [
+    "This records local configuration/input verification, not a remote GitHub Actions execution.",
+    "No root lib/ or components/ directory exists in HEAD; reviewed local dependency imports are under app/ or public/content JSON covered by the checkout."
+  ]
+}

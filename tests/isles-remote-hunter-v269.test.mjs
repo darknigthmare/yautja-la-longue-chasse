@@ -64,3 +64,26 @@ test('native thermal death age begins on observed death and clears on revival',(
   assert.equal(cooled.signature.alive,false);assert.equal(cooled.signature.deadFor,15);
   assert.equal(map.entity({...input,nowMs:17100,seconds:36}).signature.deadFor,0);
 });
+
+test('V270 remote receipt drives the native face without replaying the old visual cue after stop',()=>{
+  const map=G.createIslesRemoteHuntersV269(),receipt={cue:'roar',duration:2.1,source:'synth',startedAt:1,time:()=>.4};
+  const speaking=map.entity({...input,vocalManaged:true,vocalReceipt:receipt});
+  assert.equal(speaking.hunterFrame.vocalReceipt,receipt);assert.equal(speaking.hunterFrame.faceCue,undefined);
+  const stopped=map.entity({...input,vocalManaged:true,vocalReceipt:null});
+  assert.equal(stopped.hunterFrame.vocalReceipt,null);assert.equal(stopped.hunterFrame.faceCue,undefined);
+  assert.equal(map.entity(input).hunterFrame.faceCue.cue,'growl','legacy visual-only event stays compatible');
+});
+
+test('observer pause, death and stale presentation never pass an audible receipt or optics to the native face',()=>{
+  const receipt={cue:'breath',duration:1.4,source:'synth',startedAt:1,time:()=>.4},map=G.createIslesRemoteHuntersV269();
+  for(const override of [{paused:true},{state:{...input.state,health:0}},{presentation:{...view,fresh:false}}]){
+    const entity=map.entity({...input,vocalManaged:true,vocalReceipt:receipt,...override});
+    assert.equal(entity.hunterFrame.vocalReceipt,undefined);assert.equal(entity.hunterFrame.faceCue,undefined);assert.equal(entity.hunterFrame.maskFlashAt,-100);
+  }
+});
+
+test('appearance revision resets transient event anchors for the newly equipped mask',()=>{
+  const map=G.createIslesRemoteHuntersV269();map.entity(input);
+  const next=map.entity({...input,presentation:{...view,revision:2,maskFlashAt:null,faceCue:null}});
+  assert.equal(next.hunterKitKey,'p1:peer-session-one:2');assert.equal(next.hunterFrame.maskFlashAt,-100);assert.equal(next.hunterFrame.faceCue,undefined);
+});

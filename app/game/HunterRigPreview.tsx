@@ -17,6 +17,8 @@ import { producedArsenalAimRegistration, producedArsenalNockedArrowRegistration,
   selectedProducedArsenal, type ProducedArsenalVisual } from "./producedArsenal";
 import { hunterWeaponIsCarried, hunterWeaponUsesHandAim } from "./systems/huntSystems";
 import { modularWeaponKit, solveModularWeapon } from "./modularWeapons";
+import { modularWeaponMeleePose } from "./systems/modularWeaponMeleePose";
+import type { HuntMeleeState } from "./systems/huntMeleeCombat";
 import PieceZoneLayerV148 from "./PieceZoneLayerV148";
 import HunterEquipmentColorLayer from "./HunterEquipmentColorLayer";
 import { producedArsenalColorPiece, producedArsenalZoneColors } from "./hunterEquipmentColors";
@@ -109,6 +111,8 @@ export interface HunterRigPreviewProps {
   extractionProgress?: number;
   aimAngle?: number;
   recoil?: number;
+  /** Existing combat clock for a real attack preview; locomotion never starts a chain strike. */
+  weaponMeleeState?: HuntMeleeState;
   debugBones?: boolean;
   heavyWearV146?: CustomizationV146["heavyWear"];
   /** Opt-in preview only: resizes current cutouts; NEVER changes game collision, bones or 1:1 art. */
@@ -401,6 +405,7 @@ export function HunterRigPreview({
   extractionProgress = 0,
   aimAngle,
   recoil = 0,
+  weaponMeleeState,
   debugBones = false,
   heavyWearV146,
   previewBodyBuildV186 = false,
@@ -501,23 +506,32 @@ export function HunterRigPreview({
     if (!showGauntlet && visual.registration.anchor === "wrist-gauntlet") return null;
     const fit = producedArsenalRigPlacement(visual);
     const kit = modularWeaponKit(visual.id);
+    const piece = producedArsenalColorPiece(visual);
+    const meleeProfile = weaponMeleeState?.profile;
+    const attacksThisModel = visual.id === producedHand?.id && meleeProfile?.weaponId === carriedWeaponId &&
+      (!meleeProfile?.modelId || meleeProfile.modelId === kit?.modelId);
     if (kit&&!kit.parts.some(part=>failedModularAssets[part.src])) return <span key={slot} data-modular-visual={visual.src} data-modular-model={kit.modelId}>
       {solveModularWeapon(kit, { deployment: visual.registration.anchor==='wrist-blades'&&kit.includesHousing ? bladesExtended ? 1 : 0 :
         visual.registration.anchor==='wrist-gauntlet'?gauntletOpen?1:0:
         visual.registration.anchor==='wrist-shield'?aiming?1:0:producedArsenalCarryDeployment(frame.pose), recoil,
-        attack: aiming ? 0 : Math.min(1, Math.abs(speed) / 250), phase }).map(({part,matrix:partMatrix})=>{
+        ...modularWeaponMeleePose(attacksThisModel && frame.pose !== "climb" && frame.pose !== "extract"
+          ? weaponMeleeState : null) }).map(({part,matrix:partMatrix})=>{
         const transform = multiplyAffine(matrix, multiplyAffine(fit.sourceToRig, partMatrix));
         const placement = {x:0,y:0,width:part.sourceRect.width,height:part.sourceRect.height};
+        const partSlot = `${slot}-${part.id}`;
+        const partZ = z + part.z * .001;
         includeFrameLayer(transform, placement, opacity);
-        return registeredLayerBase(part.src, transform, z+part.z*.001, `${slot}-${part.id}`,
+        const base = registeredLayerBase(part.src, transform, partZ, partSlot,
           undefined, opacity, placement, undefined,()=>setFailedModularAssets(old=>({...old,[part.src]:true})));
+        return piece ? <HunterEquipmentColorLayer key={partSlot} src={part.src} colors={producedArsenalZoneColors(appearance, visual)}
+          chromatics={appearance.chromaticsV113} piece={piece} slot={partSlot} base={base} placement={placement}
+          style={{ zIndex: partZ, opacity, transformOrigin: "0 0", transform: cssMatrix(transform) }} /> : base;
       })}
     </span>;
     const registered = multiplyAffine(matrix, fit.registration);
     includeFrameLayer(registered, fit.placement, opacity);
     const base = registeredLayerBase(visual.src, registered, z,
       slot, undefined, opacity, fit.placement);
-    const piece = producedArsenalColorPiece(visual);
     return piece ? <HunterEquipmentColorLayer key={slot} src={visual.src} colors={producedArsenalZoneColors(appearance, visual)}
       chromatics={appearance.chromaticsV113} piece={piece} slot={slot} base={base} placement={fit.placement}
       style={{ zIndex: z, opacity, transformOrigin: "0 0", transform: cssMatrix(registered) }} /> : base;

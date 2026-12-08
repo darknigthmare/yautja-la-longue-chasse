@@ -169,7 +169,7 @@ import { galacticYearAfterArrivalsV1, temporalDepartureWarningV1, temporalDepart
 import TemporalDepartureDialogV1 from './TemporalDepartureDialogV1';
 import { historicalCompanionDeadlinesV13 } from './systems/historicalCompanionDeadlinesV13';
 import { inspectSpaceRoutesV159 } from './systems/spaceRoutesV159';
-import { pendingSpaceTravelContactV1, resolveSpaceTravelContactV1, spaceTravelAdvanceBlockedV1, spaceRescueContactBlockedV1, type SpaceTravelContactResolutionV1, type SpaceTravelContactV1 as SpaceTravelContactStateV1 } from './systems/spaceTravelBoardingV1';
+import { pendingSpaceTravelContactV1, spaceTravelAdvanceBlockedV1, spaceRescueContactBlockedV1, type SpaceTravelContactResolutionV1, type SpaceTravelContactV1 as SpaceTravelContactStateV1 } from './systems/spaceTravelBoardingV1';
 import { actSpaceHullDockServiceR1D, type SpaceHullDockActionR1D } from './systems/spaceHullDockServiceR1D';
 import { spaceRescueCrewProofR1E } from './systems/spaceRescueCrewProofR1E';
 import { activeSpaceRescuePresenceR1EF, currentSpaceRescueMissionR1EF } from './systems/spaceRescuePresenceR1EF';
@@ -182,16 +182,13 @@ import { currentSpaceRescueRecoveryR1EH, spaceRescueRecoveryCampaignR1EH } from 
 import type { RescueRecoveryReadoutR1EH } from './systems/spaceRescueRecoveryR1EH';
 import { clanShipInteriorRoomRoute } from './systems/clanShipInterior';
 import type { ShipBoardingResultV1 } from './systems/shipBoardingV1';
-import { appendShipBoardingJournalV2 } from './systems/shipBoardingJournalV2';
 import { eligibleShipBoardingCrewV6 } from './systems/shipBoardingCrewEligibilityV6';
-import { validBoardingCrewOutcomeV6 } from './systems/shipBoardingCrewV6';
-import { validBoardingCaptivesOutcomeV10, matchingAuthoredBoardingCaptivesV10 } from './systems/shipBoardingCaptivesV10';
-import { createIntegratedShipBoardingV14 } from './systems/shipBoardingLayoutV14';
 import { prepareBoardingSupportDepartureV14, commitBoardingSupportCheckpointV14, settleBoardingSupportV14, type BoardingNativeTerminalSupportsV14, type BoardingSupportPatchV14 } from './systems/shipBoardingSupportCampaignV14';
 import { captureShipBoardingResumeV4, matchingShipBoardingResumeV4, boardingResumePassengersCanAdvanceV12,
   type ShipBoardingResumeV4 } from './systems/shipBoardingResumeV4';
 import { captureShipBoardingNativeResumeV13, boardingNativeResumeCanAdvanceV13 } from './systems/shipBoardingNativeResumeV13';
 import { prepareShipBoardingNativeCheckpointV14 } from './systems/shipBoardingCampaignCheckpointV14';
+import { prepareSpaceTravelContactSettlementV15 } from './systems/shipBoardingCampaignSettlementV15';
 import type { BoardingNativeConfigurationV14 } from './systems/shipBoardingNativeResumeV14';
 import { BOARDING_REACTOR_DISARM_SECONDS_V5, type BoardingApproachV2, type BoardingEscapeStateV2 } from './systems/shipBoardingResolutionV2';
 import SpaceTravelContactV1 from './SpaceTravelContactV1';
@@ -542,6 +539,7 @@ const ClanLeaderPanelV212 = React.lazy(() => import("./ClanLeaderPanelV212"));
 const EndgamePanelV213 = React.lazy(() => import("./EndgamePanelV213"));
 const ReserveHuntCommandV1 = React.lazy(() => import("./ReserveHuntCommandV1"));
 const ReserveHuntFieldV1 = React.lazy(() => import("./ReserveHuntFieldV1"));
+const ReserveHuntFieldV2 = React.lazy(() => import("./ReserveHuntFieldV2"));
 const HuntCanvas = React.lazy(() => import("./HuntCanvas"));
 const PitCanvas = React.lazy(() => import("./PitExperienceV79"));
 const PitNarrativeTrials = React.lazy(() => import("./PitNarrativeTrials"));
@@ -3756,111 +3754,31 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
       message:fate?.departedIds.length ? result.message+' '+fate.reason : result.message };
   };
 
-  // Ship contacts of a space route (exploration): the route leg and the clan marks are written together,
-  // then announced. Returns whether the save confirmed the answer.
-  const settleSpaceTravelContactV1 = (resolution: SpaceTravelContactResolutionV1, supportReports?: BoardingNativeTerminalSupportsV14): boolean => {
+  // The shared preparation validates the captured contact, route, journal and
+  // passengers before the campaign owner attempts one durable write. A receipt
+  // is acknowledged only after persistSocialProgress confirms or reconciles it.
+  const settleSpaceTravelContactV1 = (
+    resolution: SpaceTravelContactResolutionV1, expectedContact: SpaceTravelContactStateV1,
+    supportReports?: BoardingNativeTerminalSupportsV14,
+  ): boolean => {
     const current = saveRef.current;
     const refusal = spaceRouteRefusalV159(current);
     if (refusal) { setToast(refusal); return false; }
-    if (resolution.kind === "pass" && current.spaceBoardingResumeV4?.version === 3) {
-      setToast("Ce navire est déjà engagé. Reprends l’abordage et son retour physique au sas.");
-      return false;
-    }
-    const result = resolveSpaceTravelContactV1(current.spaceRoutesV159, current.profile.clanMarks, resolution,
-      { ownerCreatedAt: current.createdAt, ship: spacePersonalShipV159(current) });
-    if (!result.accepted) { setToast(result.message); return false; }
-    // Record the actual fate on the same durable write as route and payment.
-    // Foreign, duplicated or malformed journals can never silently overwrite an encounter.
-    const contacted = resolution.kind === 'boarding'
-      ? pendingSpaceTravelContactV1(current.spaceRoutesV159, spacePersonalShipV159(current)) : null;
-    const journal = resolution.kind === 'boarding' && contacted
-      ? appendShipBoardingJournalV2(current.spaceBoardingJournalV2, current.createdAt, {
-        tripId: contacted.tripId, contactId: contacted.contactId,
-        shipClassId: contacted.shipClassId, shipName: contacted.shipName,
-        ...(current.spaceRoutesV159?.trip ? {
-          routeId: contacted.routeId, atLeg: contacted.atLeg,
-          fromSystemId: current.spaceRoutesV159.trip.fromSystemId,
-          toSystemId: current.spaceRoutesV159.trip.toSystemId,
-        } : {}),
-        result: resolution.result, marksDelta: result.clanMarksDelta,
-      }) : null;
-    if (resolution.kind === 'boarding' && !journal) {
-      setToast('Journal d’abordage non validé. Aucun résultat spatial n’a été écrit.');
-      return false;
-    }
-    // Real deployed companions must be settled with the EXACT route result,
-    // crew journal and clan marks. A missing/stale roster refuses the entire
-    // transaction; never pay the boarding reward while silently losing allies.
-    const crewWitness = resolution.kind === 'boarding'
-      ? resolution.result.boardingCrewWitnessV6 : undefined;
-    const crewReceipt = resolution.kind === 'boarding'
-      ? resolution.result.boardingCrewOutcomeV6 : undefined;
-    if (resolution.kind === 'boarding' && !validBoardingCrewOutcomeV6(
-        crewWitness, crewReceipt, resolution.result.returnedToAirlock === true)) {
-      setToast("Résultat des acolytes incohérent : aucun gain ni transfert n'a été validé.");
-      return false;
-    }
-    if(resolution.kind==='boarding'){
-      const witness=resolution.result.boardingCaptivesWitnessV10;
-      const receipt=resolution.result.boardingCaptivesOutcomeV10;
-      const nativeResume = current.spaceBoardingResumeV4;
-      const authoredContact=contacted && witness ? createIntegratedShipBoardingV14({
-        direction:contacted.direction,shipClassId:contacted.shipClassId,
-        seed:contacted.seed,enemyName:contacted.shipName,
-        approach:resolution.result.approach,
-      }, nativeResume?.version === 3 ? nativeResume.nativeV14.snapshot.checkpoint
-        : nativeResume?.version === 2 ? nativeResume.nativeV13.snapshot.checkpoint : undefined,
-        nativeResume?.version === 1) : null;
-      if(!validBoardingCaptivesOutcomeV10(witness,receipt,
-            resolution.result.returnedToAirlock===true) ||
-          (witness && (witness.shipClassId!==contacted?.shipClassId ||
-            !authoredContact ||
-            !matchingAuthoredBoardingCaptivesV10(witness,authoredContact.captivesV10)))){
-        setToast("Captifs non attestés dans la coque : sauvetage et récompenses refusés.");
-        return false;
-      }
-    }
-    let crewRoster = null;
-    if (crewWitness && crewReceipt) {
-      const ownedShip = spacePersonalShipV159(current).shipId;
-      if (!contacted || crewReceipt.runId !==
-            'boarding-v6:' + contacted.tripId + ':' + contacted.contactId || !ownedShip) {
-        setToast("Escouade étrangère à ce contact. Retour et récompenses suspendus.");
-        return false;
-      }
-      // Recheck the resident's actually installed berth and current ship
-      // availability at the ATOMIC commit, not only in the departure menu.
-      // A stale tab cannot claim two borrowed or withdrawn companions.
-      const eligibleNow = eligibleShipBoardingCrewV6(current, ownedShip);
-      if (!crewWitness.plan.memberIds ||
-          crewWitness.plan.memberIds.length !== 2 ||
-          !crewWitness.plan.memberIds.every(id => eligibleNow.includes(id))) {
-        setToast("Acolytes indisponibles ou retirés du navire : résultat d'abordage non enregistré.");
-        return false;
-      }
-      crewRoster = settleExpeditionOutcome(current.expeditionRoster,
-        current.createdAt, crewReceipt.runId, crewReceipt.plan, ownedShip, crewReceipt);
-      if (!crewRoster) {
-        setToast("Acolytes indisponibles ou mission déjà réglée : résultat spatial non enregistré.");
-        return false;
-      }
-    }
+    const prepared = prepareSpaceTravelContactSettlementV15(current, resolution, expectedContact);
+    if (!prepared.accepted) { setToast(prepared.message); return false; }
     let boardingSupportPatch: BoardingSupportPatchV14 = {};
-    if (resolution.kind === "boarding" && contacted && current.spaceBoardingResumeV4?.version === 3) {
-      const support = settleBoardingSupportV14(current, contacted,
+    if (resolution.kind === "boarding" && current.spaceBoardingResumeV4?.version === 3) {
+      const support = settleBoardingSupportV14(current, expectedContact,
         current.spaceBoardingResumeV4.configuration, resolution.result, supportReports);
       if (!support.ok) { setToast(support.message); return false; }
       boardingSupportPatch = support.patch;
     }
-    if (!persistSocialProgress({ spaceRoutesV159: result.state, ...boardingSupportPatch,
-      ...(crewRoster ? { expeditionRoster: crewRoster } : {}),
-      ...(resolution.kind === 'boarding' ? { spaceBoardingResumeV4: null } : {}),
-      ...(journal ? { spaceBoardingJournalV2: journal } : {}),
-      ...(result.clanMarksDelta !== 0 ? { profile: { ...current.profile, clanMarks: result.clanMarks } } : {}) })) {
+    // Route, passengers, journal and real support stock share one durable write.
+    if (!persistSocialProgress({ ...prepared.patch, ...boardingSupportPatch })) {
       setToast('Contact non confirmé dans la sauvegarde. Le dernier relevé enregistré reste conservé ; réessaie.');
       return false;
     }
-    setToast(result.message);
+    setToast(prepared.message);
     return true;
   };
   const cancelTemporalDepartureV1=useCallback(() => {
@@ -4051,7 +3969,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
       setSpaceTravelBoardingV1(null);
       return;
     }
-    const saved = settleSpaceTravelContactV1({ kind: 'boarding', contactId: contact.contactId, tripId: contact.tripId, result });
+    const saved = settleSpaceTravelContactV1({ kind: 'boarding', contactId: contact.contactId, tripId: contact.tripId, result }, contact);
     setSpaceTravelBoardingV1(saved ? null : { contact, fighting: false, result });
   };
   // A fought boarding whose save was refused, still matching the ship met on this leg.
@@ -4087,7 +4005,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
         setToast("Point de reprise abandonné. Aucun trophée, navire ou crédit n'a été attribué.");
       }
     }}
-    onPass={() => { settleSpaceTravelContactV1({ kind: 'pass', contactId: spaceTravelContactV1.contactId, tripId: spaceTravelContactV1.tripId }); }}
+    onPass={() => { settleSpaceTravelContactV1({ kind: 'pass', contactId: spaceTravelContactV1.contactId, tripId: spaceTravelContactV1.tripId }, spaceTravelContactV1); }}
     onSettle={() => { if (spaceTravelUnsettledV1) concludeSpaceTravelBoardingV1(spaceTravelContactV1, spaceTravelUnsettledV1); }} /> : null;
 
   // Combat incidents of a space route (« Piloter soi-même »): the battle's report names one of the incident's two
@@ -6115,7 +6033,8 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
       let next: SaveGame = { ...settled, planetArrival: null, planetArrivalRun: null,
         ...(support.state ? { supportFacilitiesV2: support.state } : {}),
         ...(fieldSupply.state ? { fieldSupplyV3: fieldSupply.state } : {}) };
-      // A failure after the second wind is a general torso trauma, not proof of a severed limb.
+      // An identified Guardian strike carries its exact arm; generic failure
+      // after Second Wind remains a torso trauma and never invents limb loss.
       // The first guided hunt and the supervised youth campaign remain protected.
       const protectedMedicalEncounterV1 = !evaluateClanShipAccess(current).allowed ||
         result.missionId === "jungle-vey" && current.missionProgress["jungle-vey"].status !== "completed";
@@ -7472,7 +7391,11 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
           onCommand={orderReserveHunt}
           onClose={() => { if (saveRef.current.reserveHuntV1?.active) { reserveFieldExitRef.current?.saveAndExit(); } else go("clan-chronicle"); }}
           onLegacy={() => { openGameReserveV66(false); }}
-          fieldSlot={save.reserveHuntV1?.active ? <ReserveHuntFieldV1 key={save.reserveHuntV1.active.runId} save={save}
+          fieldSlot={save.reserveHuntV1?.active ? save.reserveHuntV1.active.hybrid ? <ReserveHuntFieldV2 key={save.reserveHuntV1.active.runId} save={save}
+            onCommand={orderReserveHunt} reducedMotion={reducedMotionV90} exitRef={reserveFieldExitRef}
+            createSceneAudio={createSceneAudio}
+            externallyPaused={settingsOpen || Boolean(archiveRecoveryIssue) || archiveTransferBusy || campaignSaveBusy || !gameFocusedV89}
+            onExit={returnToMainMenu} onSettings={() => setSettingsOpen(true)} /> : <ReserveHuntFieldV1 key={save.reserveHuntV1.active.runId} save={save}
             onCommand={orderReserveHunt} reducedMotion={reducedMotionV90} exitRef={reserveFieldExitRef}
             externallyPaused={settingsOpen || Boolean(archiveRecoveryIssue) || archiveTransferBusy || campaignSaveBusy || !gameFocusedV89}
             onExit={returnToMainMenu} onSettings={() => setSettingsOpen(true)} /> : undefined} />
@@ -10010,6 +9933,9 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
             appearance={campaignAppearanceV146(activeMissionSave)}
             heavyWearV146={activeMissionSave.customizationV146?.heavyWear}
             playerRecoverySpeedV1={playerProstheticsEffectsV1(activeMissionSave.prostheticsV1, activeMissionSave.createdAt).moveSpeedMultiplier}
+            playerInjuryModeV1={inspectPlayerProstheticsV1(activeMissionSave.prostheticsV1, activeMissionSave.createdAt).state?.mode ?? "standard"}
+            playerTraumaEnabledV1={evaluateClanShipAccess(activeMissionSave).allowed &&
+              (selectedMission.id !== "jungle-vey" || activeMissionSave.missionProgress["jungle-vey"].status === "completed")}
             gauntletVariantId={huntResumePayload?.gauntletVariantId ?? hunterGauntlet.equippedId}
             difficulty={activeMissionSave.settings.difficultyId}
             controlBindings={activeMissionSave.settings.controlBindings}
@@ -10256,7 +10182,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
               saveSpaceBoardingNativeCheckpointV14(spaceTravelBoardingV1.contact, approach, configuration, base, persistence)}
             onNativeResult={(result, reports) => {
               const contact = spaceTravelBoardingV1.contact;
-              if (!settleSpaceTravelContactV1({ kind: 'boarding', contactId: contact.contactId, tripId: contact.tripId, result }, reports)) return false;
+              if (!settleSpaceTravelContactV1({ kind: 'boarding', contactId: contact.contactId, tripId: contact.tripId, result }, contact, reports)) return false;
               setSpaceTravelBoardingV1(current => current?.contact.tripId === contact.tripId &&
                 current.contact.contactId === contact.contactId
                 ? { ...current, result, resultRecordedV13: true } : current);

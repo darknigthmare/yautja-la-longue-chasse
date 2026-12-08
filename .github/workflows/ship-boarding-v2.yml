@@ -4,6 +4,8 @@ on:
   pull_request:
     branches: [main]
     paths:
+      - 'next.config.ts'
+      - 'scripts/native-asset-origin-v1.mjs'
       - 'app/game/ShipBoarding*'
       - 'app/game/systems/shipBoarding*'
       - 'app/game/systems/platformCollision.ts'
@@ -20,12 +22,17 @@ on:
       - 'tests/platform-collision.test.mjs'
       - 'tests/hunt-physical-retreat-v1.test.mjs'
       - 'tests/space-travel-boarding-v1.test.mjs'
+      - 'tests/conservation-persistence-ui-v112.test.mjs'
       - 'scripts/qa-ship-boarding-v12.mjs'
       - 'scripts/fixtures/ship-boarding-v12.tsx'
       - 'scripts/qa-ship-boarding-v13.mjs'
       - 'scripts/fixtures/ship-boarding-v13.tsx'
       - 'scripts/qa-ship-boarding-v14.mjs'
       - 'scripts/fixtures/ship-boarding-v14.tsx'
+      - 'scripts/qa-ship-boarding-v15.mjs'
+      - 'scripts/qa-hunt-lifecycle-browser-v112.mjs'
+      - 'scripts/fixtures/ship-boarding-v15.tsx'
+      - 'scripts/fixtures/ship-boarding-campaign-v15.ts'
       - '.github/workflows/ship-boarding-v2.yml'
   workflow_dispatch:
 
@@ -60,9 +67,14 @@ jobs:
             /.openai/hosting.json
             /build/sites-vite-plugin.ts
             /scripts/game-build-identity.ts
+            /scripts/native-asset-origin-v1.mjs
+            /scripts/qa-ship-boarding-v15.mjs
+            /scripts/qa-hunt-lifecycle-browser-v112.mjs
             /scripts/fixtures/ship-boarding-v12.tsx
             /scripts/fixtures/ship-boarding-v13.tsx
             /scripts/fixtures/ship-boarding-v14.tsx
+            /scripts/fixtures/ship-boarding-v15.tsx
+            /scripts/fixtures/ship-boarding-campaign-v15.ts
             /content/the-pit/les-masques-brises/
             /public/game/ship-interior/
             /public/game/ships/v12/
@@ -100,9 +112,23 @@ jobs:
           tests/ship-boarding-native-resume-v13.test.mjs
           tests/ship-boarding-native-lifecycle-v14.test.mjs
           tests/ship-boarding-native-resume-v14.test.mjs
+          tests/ship-boarding-campaign-settlement-v15.test.mjs
+          tests/ship-boarding-campaign-owner-v15.test.mjs
           tests/platform-collision.test.mjs
           tests/space-travel-boarding-v1.test.mjs
       - name: Verify that planetary retreat and enemy-hull retreat never mix
         run: node --experimental-strip-types --test --test-concurrency=1 tests/hunt-physical-retreat-v1.test.mjs
+      - name: Lint changed boarding campaign sources and QA
+        run: >-
+          node node_modules/eslint/bin/eslint.js
+          app/game/GameClient.tsx
+          app/game/systems/shipBoardingCampaignSettlementV15.ts
+          scripts/fixtures/ship-boarding-campaign-v15.ts
+          scripts/fixtures/ship-boarding-v15.tsx
+          scripts/qa-ship-boarding-v15.mjs
+          scripts/qa-hunt-lifecycle-browser-v112.mjs
+          tests/ship-boarding-campaign-settlement-v15.test.mjs
+          tests/ship-boarding-campaign-owner-v15.test.mjs
+          tests/conservation-persistence-ui-v112.test.mjs
       - name: Typecheck full game integration
         run: npm run typecheck
