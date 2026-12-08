@@ -57,6 +57,8 @@ export default function SpaceRoutesPanelV159({ ownerCreatedAt, state, ship, disa
     : mapDestinationId;
   const view = state ?? createSpaceRoutesV159(ownerCreatedAt);
   const trip = view.trip;
+  const returnV1 = trip?.returnV1 ?? null;
+  const lastRetreatV1 = view.retreatLogV1?.at(-1) ?? null;
   const itineraryOrigin = trip?.toSystemId ?? view.currentSystemId;
   const itinerary = destination ? planSpaceRouteV159(itineraryOrigin, destination) : null;
   const firstSegment = itinerary?.segments[0];
@@ -199,25 +201,81 @@ export default function SpaceRoutesPanelV159({ ownerCreatedAt, state, ship, disa
       {trip && tripRoute && (
         <div className={styles.trip} data-trip-id={trip.tripId} data-legs-done={trip.legsDone} data-legs-total={trip.legsTotal}>
           <p>
-            {SPACE_ROUTE_TYPES_V159[tripRoute.type].label} · {spaceSystemNameV159(trip.fromSystemId)} → {spaceSystemNameV159(trip.toSystemId)}
-            {" "}· étape {trip.legsDone}/{trip.legsTotal}
+            {SPACE_ROUTE_TYPES_V159[tripRoute.type].label} · {returnV1
+              ? `Retour vers ${spaceSystemNameV159(trip.fromSystemId)}`
+              : `${spaceSystemNameV159(trip.fromSystemId)} → ${spaceSystemNameV159(trip.toSystemId)}`}
+            {" "}· {returnV1
+              ? `segments repris ${returnV1.legsRecovered}/${returnV1.startedFromLeg}`
+              : `étape ${trip.legsDone}/${trip.legsTotal}`}
           </p>
           <p className={styles.note} data-trip-ship-id={trip.manifest.shipId}>
             Appareil au manifeste · {shipForId(trip.manifest.shipId).name}
           </p>
           {trip.manifest.w3S18Passage && <p className={styles.note} data-w3-s18-passage={trip.routeId}>Accord du poste W3-S18 au manifeste.</p>}
-          <progress max={trip.legsTotal} value={trip.legsDone} aria-label="Progression du trajet" />
+          <progress max={returnV1 ? returnV1.startedFromLeg : trip.legsTotal}
+            value={returnV1 ? returnV1.legsRecovered : trip.legsDone}
+            aria-label={returnV1 ? "Progression des segments de retour" : "Progression du trajet"} />
           {spaceLegacyTripV159(view, ship) && (
             <p className={styles.note} data-legacy-trip>
               Voyage engagé avant l’exigence du reçu de vaisseau : il peut aller jusqu’à son arrivée. Un nouveau départ exigera la mission « Une coque vraiment acquise » conclue au chantier naval.
             </p>
           )}
-          {!pending && travelContact}
-          {!pending && !travelContact && (
-            <button type="button" className="alien-button" disabled={disabled}
-              onClick={() => run({ kind: "advance" })}>
-              {trip.legsDone + 1 >= trip.legsTotal ? "Achever le trajet" : "Parcourir l’étape suivante"}
-            </button>
+          {returnV1 && (
+            <section className={styles.note} data-space-return-v1 data-return-phase={returnV1.phase}
+              aria-label="Pilotage du retour spatial">
+              <h3>Repli piloté · même coque et même route</h3>
+              <p>La destination prévue n'a pas été atteinte. Revenez par les segments déjà parcourus,
+                puis freinez et confirmez le retour au point d'origine.</p>
+              <p role="status">Phase : {returnV1.phase === "align" ? "Alignement"
+                : returnV1.phase === "burn" ? "Poussée du segment" : "Freinage final"}.
+                {" "}Écart : {returnV1.lateral} · Poussée : {returnV1.speed}/2
+                {" "}· Reculs de sécurité : {returnV1.setbacks}</p>
+              <div className={styles.choices}>
+                {returnV1.phase === "align" && (
+                  <>
+                    <button type="button" className="ghost-button" disabled={disabled || returnV1.lateral <= -2}
+                      onClick={() => run({ kind: "return-steer", direction: -1 })}>Corriger à gauche</button>
+                    <button type="button" className="ghost-button" disabled={disabled || returnV1.lateral >= 2}
+                      onClick={() => run({ kind: "return-steer", direction: 1 })}>Corriger à droite</button>
+                    <button type="button" className="alien-button" disabled={disabled || returnV1.lateral !== 0}
+                      onClick={() => run({ kind: "return-align" })}>Confirmer l'axe de retour</button>
+                  </>
+                )}
+                {(returnV1.phase === "burn" || returnV1.phase === "brake") && (
+                  <>
+                    <button type="button" className="ghost-button" disabled={disabled || returnV1.speed <= 0}
+                      onClick={() => run({ kind: "return-throttle", direction: -1 })}>Freiner d'un cran</button>
+                    {returnV1.phase === "burn" && (
+                      <button type="button" className="ghost-button" disabled={disabled || returnV1.speed >= 2}
+                        onClick={() => run({ kind: "return-throttle", direction: 1 })}>Pousser d'un cran</button>
+                    )}
+                    {returnV1.phase === "burn" && (
+                      <button type="button" className="alien-button" disabled={disabled || returnV1.speed === 0}
+                        onClick={() => run({ kind: "return-burn" })}>Traverser le segment de retour</button>
+                    )}
+                    {returnV1.phase === "brake" && (
+                      <button type="button" className="alien-button" disabled={disabled || returnV1.speed !== 0}
+                        onClick={() => run({ kind: "return-dock" })}>Confirmer le retour à l'origine</button>
+                    )}
+                  </>
+                )}
+              </div>
+              <small>Ordres de pilotage à crans, sans distance canonique inventée.
+                Chaque ordre est conservé dans le carnet de route ; l'issue finale n'accorde ni trophée ni navire.</small>
+            </section>
+          )}
+          {!returnV1 && !pending && travelContact}
+          {!returnV1 && !pending && !travelContact && (
+            <div className={styles.choices} data-route-withdraw-options>
+              <button type="button" className="alien-button" disabled={disabled}
+                onClick={() => run({ kind: "advance" })}>
+                {trip.legsDone + 1 >= trip.legsTotal ? "Achever le trajet" : "Parcourir l’étape suivante"}
+              </button>
+              <button type="button" className="ghost-button" disabled={disabled}
+                onClick={() => run({ kind: trip.legsDone === 0 ? "cancel-before-movement" : "begin-return" })}>
+                {trip.legsDone === 0 ? "Annuler avant le premier mouvement" : "Faire demi-tour vers l'origine"}
+              </button>
+            </div>
           )}
           {resolved && trip.incident && trip.incident.option !== null && (
             <p className={styles.resolved} data-incident-resolved={resolved.id}>
@@ -247,6 +305,15 @@ export default function SpaceRoutesPanelV159({ ownerCreatedAt, state, ship, disa
         </article>
       )}
 
+      {!trip && lastRetreatV1 && (
+        <p className={styles.note} data-route-last-retreat={lastRetreatV1.tripId}>
+          Dernier repli : {lastRetreatV1.outcome === "cancelled-before-movement"
+            ? "annulation avant le premier mouvement"
+            : `${lastRetreatV1.legsRecovered} segments parcourus en sens inverse`}.
+          {" "}Retour à {spaceSystemNameV159(lastRetreatV1.originSystemId)} ; destination
+          {" "}{spaceSystemNameV159(lastRetreatV1.avoidedSystemId)} non atteinte. Aucun butin accordé.
+        </p>
+      )}
       {!trip && lastArrival && (
         <p className={styles.resolved} data-last-arrival={lastArrival.tripId}>
           Dernière arrivée : {spaceSystemNameV159(lastArrival.toSystemId)} ({lastArrival.legs} étapes).
