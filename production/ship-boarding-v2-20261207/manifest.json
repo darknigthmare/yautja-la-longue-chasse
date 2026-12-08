@@ -197,6 +197,12 @@
     },
     {
       "category": "qa",
+      "id": "return-authored-2d-controller-v7",
+      "status": "pending",
+      "detail": "Contrôles RB/Z/↑/↓ et touches tactiles de hauteur et échelle à vérifier sur manette et navigateur"
+    },
+    {
+      "category": "qa",
       "id": "sabotage-300-case-matrix",
       "status": "pending",
       "detail": "300 cas de simulation pure exécutés en contrôle isolé; test reproductible ajouté mais non validé par CI"
@@ -428,6 +434,30 @@
       "id": "resume-route-fingerprint",
       "status": "wired",
       "detail": "Géométrie de reprise contrôlée contre les véritables ponts générés de la coque"
+    },
+    {
+      "category": "source",
+      "id": "return-authored-2d-crew-v7",
+      "status": "missing",
+      "detail": "Les acolytes V6 utilisent encore des coordonnées X pour le retour, sans pathfinding, y/climbing ni contacts physiques multi-ponts persistants"
+    },
+    {
+      "category": "source",
+      "id": "return-authored-2d-hazards-v7",
+      "status": "wired",
+      "detail": "Dangers continus réellement posés en 2D, tests distincts selon hauteur; désactive double comptage du relevé 1D V5.2"
+    },
+    {
+      "category": "source",
+      "id": "return-authored-2d-save-v7",
+      "status": "wired",
+      "detail": "Géométrie et acteur V7 facultatifs dans V4 ; validateur strict et contrôle de topologie contre le vaisseau effectivement généré, sans se fier à un monde plus court"
+    },
+    {
+      "category": "source",
+      "id": "return-authored-2d-v7",
+      "status": "wired",
+      "detail": "HuntCanvas émet la géométrie 2D complète de l'aller (plateformes, échelles, dangers, corps réel) ; projection miroir et solveur de collisions natif sur la fuite, avec saut/escalade et altitude"
     },
     {
       "category": "source",
