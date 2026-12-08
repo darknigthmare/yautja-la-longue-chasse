@@ -7,6 +7,7 @@ on:
   pull_request:
     paths:
       - "app/game/systems/huntTacticalOrdersV25.ts"
+      - "app/game/systems/companionCombatBalanceV251.ts"
       - "app/game/systems/huntInsertion.ts"
       - "app/game/HuntCanvas.tsx"
       - "tests/hunt-insertion.test.mjs"
@@ -79,5 +80,6 @@ jobs:
         run: >-
           node node_modules/eslint/bin/eslint.js --max-warnings=0
           app/game/systems/huntTacticalOrdersV25.ts
+          app/game/systems/companionCombatBalanceV251.ts
           app/game/systems/huntInsertion.ts
           app/game/HuntCanvas.tsx
