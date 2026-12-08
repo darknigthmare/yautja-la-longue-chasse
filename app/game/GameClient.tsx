@@ -8308,6 +8308,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
             insertionShipId={huntResumePayload?.insertionShipId}
             loyaltyPledgedIds={activeMissionSave.companionResidence?.loyalty
               ?.filter(arc=>arc.status==='pledged').map(arc=>arc.id) ?? []}
+            companionWardrobesV21={activeMissionSave.companionResidence?.wardrobesV21 ?? []}
             loadout={activeMissionSave.loadout}
             inventory={activeMissionSave.inventory}
             explorationProgress={activeMissionSave.exploration}
