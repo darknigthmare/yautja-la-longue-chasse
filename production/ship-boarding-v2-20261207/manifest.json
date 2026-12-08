@@ -331,7 +331,7 @@
       "category": "source",
       "id": "crew-ai-persistent",
       "status": "missing",
-      "detail": "Les unités réellement survivantes reviennent en checkpoints simplifiés; leur véritable IA/pathfinding/mémoire persistante reste manquante"
+      "detail": "V9 : ennemis réellement survivants conservent X/Y et taille et ne bloquent plus un autre étage; l'IA et combat du HuntCanvas au retour restent simplifiés, non persistants"
     },
     {
       "category": "source",
@@ -344,6 +344,24 @@
       "id": "emergency-valve-isolation",
       "status": "wired",
       "detail": "Vanne manuelle avant compartiment, temps de fermeture et alternative de passage risquée"
+    },
+    {
+      "category": "source",
+      "id": "enemy-deck-altitude-v9",
+      "status": "wired",
+      "detail": "Y et hauteur réelle de chaque survivant observé dans HuntCanvas. Un hostile sur une passerelle ne peut plus bloquer fictivement un couloir inférieur; contournement vérifié sans tuerie/loot, acteur rendu encore visible"
+    },
+    {
+      "category": "source",
+      "id": "enemy-deck-save-v9",
+      "status": "wired",
+      "detail": "V4 checkpoint autorise Y/height optionnels sur anciens contacts et lie leur valeur exactement au survivant source, sans modification à la reprise"
+    },
+    {
+      "category": "source",
+      "id": "enemy-deck-tactical-ai-v9",
+      "status": "missing",
+      "detail": "Combat tactique 2D complet, IA qui patrouille/contourne/attaque à la hauteur réelle, réaction aux acolytes et portes de la coque toujours à raccorder au HuntCanvas original"
     },
     {
       "category": "source",
