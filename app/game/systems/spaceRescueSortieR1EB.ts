@@ -9,10 +9,14 @@ import {
   type RescueCrewProofR1E,
   type RescueHomingOriginR1E,
 } from './spaceRescueHomingR1E';
+import {
+  initialRescuePilotR1EC, stepRescuePilotR1EC,
+  type RescuePilotCommandR1EC, type RescuePilotReadoutR1EC,
+} from './spaceRescuePilotR1EC';
 
 export const RESCUE_SORTIE_R1EB_VERSION = 1 as const;
 export const RESCUE_SORTIE_PRICE_R1EB = 180 as const;
-export const RESCUE_SORTIE_MAX_ORDERS_R1EB = 24;
+export const RESCUE_SORTIE_MAX_ORDERS_R1EB = 96;
 export const RESCUE_CUTTER_R1EB = Object.freeze({
   modelId: 'original-clan-rescue-cutter-r1eb',
   name: 'Cotre de secours du clan (prototype original)',
@@ -26,7 +30,8 @@ export interface RescueSortieOriginR1EB extends RescueHomingOriginR1E {
 }
 export type RescueSortieOrderR1EB =
   | { kind: 'reserve'; proof: RescueCrewProofR1E }
-  | { kind: 'launch' | 'fly-leg' | 'recall' | 'home-leg' };
+  | { kind: 'launch' | 'fly-leg' | 'recall' | 'home-leg' }
+  | RescuePilotCommandR1EC;
 export interface RescueSortieRecordR1EB extends RescueSortieOriginR1EB {
   version: 1;
   missionId: string;
@@ -44,6 +49,8 @@ export interface RescueSortieReadoutR1EB {
   fuelRemaining: number;
   ordersUsed: number;
   proof: RescueCrewProofR1E;
+  /** R1E-C1: derived from commands; optional for legacy segmented sorties. */
+  pilot?: RescuePilotReadoutR1EC;
 }
 
 const object = (x: unknown): x is Record<string, unknown> =>
@@ -90,24 +97,40 @@ function step(
   }
   if (!before || before.ordersUsed >= RESCUE_SORTIE_MAX_ORDERS_R1EB) return null;
   const next = { ...before, ordersUsed: before.ordersUsed + 1 };
-  if (command.kind === 'launch') {
+  if (command.kind === 'configure-pilot') {
+    if (before.phase !== 'prepared' || before.pilot || before.legsFromBase !== 0) return null;
+    next.pilot = initialRescuePilotR1EC(origin, before.legsRequired);
+  } else if (command.kind === 'launch') {
     if (before.phase !== 'prepared') return null;
     next.phase = 'outbound';
   } else if (command.kind === 'fly-leg') {
-    if (before.phase !== 'outbound' || before.fuelRemaining < 1 ||
+    // Older R1E-B campaigns remain replayable; the C1 cockpit does not permit
+    // skipping physical-tactical navigation through this old shortcut.
+    if (before.pilot || before.phase !== 'outbound' || before.fuelRemaining < 1 ||
       before.legsFromBase >= before.legsRequired) return null;
     next.legsFromBase += 1;
     next.fuelRemaining -= 1;
     if (next.legsFromBase === next.legsRequired) next.phase = 'on-station';
   } else if (command.kind === 'recall') {
-    if (!['prepared', 'outbound', 'on-station'].includes(before.phase)) return null;
+    if (!['prepared', 'outbound', 'on-station'].includes(before.phase) ||
+      (before.pilot && before.pilot.throttle !== 0)) return null;
     next.phase = before.legsFromBase === 0 ? 'closed-no-extraction' : 'inbound';
   } else if (command.kind === 'home-leg') {
-    if (before.phase !== 'inbound' || before.legsFromBase === 0 ||
+    if (before.pilot || before.phase !== 'inbound' || before.legsFromBase === 0 ||
       before.fuelRemaining < 1) return null;
     next.legsFromBase -= 1;
     next.fuelRemaining -= 1;
     if (next.legsFromBase === 0) next.phase = 'closed-no-extraction';
+  } else if (before.pilot) {
+    const moved = stepRescuePilotR1EC(before.pilot, {
+      phase:before.phase, legsFromBase:before.legsFromBase,
+      legsRequired:before.legsRequired,fuelRemaining:before.fuelRemaining,
+    },command);
+    if (!moved) return null;
+    next.phase = moved.phase;
+    next.pilot = moved.pilot;
+    next.legsFromBase = moved.legsFromBase;
+    next.fuelRemaining -= moved.fuelSpent;
   } else return null;
   return next;
 }
@@ -117,8 +140,17 @@ function parseOrder(raw: unknown, owner: string): RescueSortieOrderR1EB | null {
     const proof = inspectRescueCrewProofR1E(raw.proof, owner);
     return exact(raw, ['kind', 'proof']) && proof ? { kind: 'reserve', proof } : null;
   }
-  return exact(raw, ['kind']) && ['launch', 'fly-leg', 'recall', 'home-leg'].includes(raw.kind)
-    ? { kind: raw.kind as 'launch' | 'fly-leg' | 'recall' | 'home-leg' } : null;
+  if (raw.kind === 'pilot-steer' || raw.kind === 'pilot-throttle') {
+    return exact(raw, ['kind', 'direction']) && (raw.direction === -1 || raw.direction === 1)
+      ? {kind:raw.kind,direction:raw.direction} : null;
+  }
+  return exact(raw, ['kind']) && [
+    'launch','fly-leg','recall','home-leg','configure-pilot',
+    'pilot-scan','pilot-burn','pilot-hold','pilot-dock',
+  ].includes(raw.kind)
+    ? { kind: raw.kind as
+      'launch' | 'fly-leg' | 'recall' | 'home-leg' | 'configure-pilot' |
+      'pilot-scan' | 'pilot-burn' | 'pilot-hold' | 'pilot-dock' } : null;
 }
 
 /** Strict, identity-bound replay. No caller-supplied fuel, phase or craft ownership. */
