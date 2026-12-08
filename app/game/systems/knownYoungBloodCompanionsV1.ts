@@ -1,3 +1,4 @@
+import { ADDITIONAL_MEMORIAL_HEIRS_V20 } from './additionalCanonicalHeroesV20';
 import type { HunterAppearance, Loadout, MissionId, RankId, SaveGame } from "../types";
 import { rankIndexV166 } from "./honorProgressionV166";
 import { galacticChronologyV1, historicalFilmFateForSourceV1, HISTORICAL_AVP_EVENT_YEAR_V1 } from './galacticChronologyV1';
@@ -829,7 +830,8 @@ export const KNOWN_YOUNG_BLOOD_COMPANIONS_V1 = [
         ]
       }
     ]
-  }
+  },
+  ...ADDITIONAL_MEMORIAL_HEIRS_V20,
 ] as const;
 export type KnownYoungBloodIdV1 = typeof KNOWN_YOUNG_BLOOD_COMPANIONS_V1[number]["id"];
 export const knownYoungBloodProfileV1 = (id:unknown) => KNOWN_YOUNG_BLOOD_COMPANIONS_V1.find(item=>item.id===id);
