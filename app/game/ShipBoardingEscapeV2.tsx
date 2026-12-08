@@ -314,6 +314,10 @@ export default function ShipBoardingEscapeV2({
           member.order === "hold" ? "en position, ordonne suivre" : "en mouvement"} ·
         Santé {Math.round(member.health)}/{member.maxHealth} ·
         {Math.round(Math.max(0, state.distance - member.at))} unités du sas
+        {member.physicalBodyV8 && state.returnWorldV7 &&
+          <> · hauteur {Math.round(state.returnWorldV7.floorY -
+            (member.physicalBodyV8.y + member.physicalBodyV8.height))} unités
+            {member.physicalBodyV8.climbing ? " · en escalade" : ""}</>}
       </span>)}
       {unaccountedCrewV6.length > 0 && <span>Le sas restera verrouillé tant que ces membres ne seront
         pas physiquement embarqués ou explicitement laissés derrière.</span>}
@@ -398,18 +402,33 @@ export default function ShipBoardingEscapeV2({
         style={{ left: screenX(deck.from), width: (deck.to - deck.from) * PIXELS_PER_WORLD_UNIT }}>
         <span>{deck.label}</span>
       </div>)}
-      {world?.platforms.map(platform => <div key={platform.id}
-        className={styles.escapePhysicalGantry} aria-hidden="true"
-        style={{ left: screenX(world.width - platform.x - platform.width),
-          bottom: 42 + (world.floorY - platform.y) * PIXELS_PER_WORLD_UNIT,
-          width: platform.width * PIXELS_PER_WORLD_UNIT, height: 7 }} />)}
-      {world?.hazards.map(hazard => <div key={hazard.id}
-        className={styles.escapePhysicalFixture} aria-hidden="true"
-        data-native-hazard-v5={state.nativeHazardsV5?.some(item => item.id === hazard.id) ?? false}
-        style={{ left: screenX(world.width - hazard.x - hazard.width),
-          bottom: 42 + (world.floorY - hazard.y - hazard.height) * PIXELS_PER_WORLD_UNIT,
-          width: Math.max(12, hazard.width * PIXELS_PER_WORLD_UNIT),
-          height: Math.max(14, hazard.height * PIXELS_PER_WORLD_UNIT) }} />)}
+      {(state.returnWorldV7?.platforms ?? world?.platforms ?? []).map(platform =>
+        <div key={platform.id} className={styles.escapePhysicalGantry} aria-hidden="true"
+          data-real-platform-v8={!!state.returnWorldV7}
+          data-platform-collision={platform.collision}
+          style={{ left: screenX(state.returnWorldV7 ? platform.x :
+              world!.width - platform.x - platform.width),
+            bottom: 42 + ((state.returnWorldV7?.floorY ?? world!.floorY) - platform.y) *
+              PIXELS_PER_WORLD_UNIT,
+            width: platform.width * PIXELS_PER_WORLD_UNIT,
+            height: Math.max(7, platform.height * PIXELS_PER_WORLD_UNIT) }} />)}
+      {state.returnWorldV7?.climbables.map(ladder => <div key={ladder.id}
+        className={styles.escapePhysicalLadderV8} aria-hidden="true"
+        data-real-ladder-v8={ladder.kind}
+        style={{ left: screenX(ladder.x),
+          bottom: 42 + (state.returnWorldV7!.floorY-ladder.y-ladder.height)*PIXELS_PER_WORLD_UNIT,
+          height: ladder.height*PIXELS_PER_WORLD_UNIT,
+          width: Math.max(12,ladder.width*PIXELS_PER_WORLD_UNIT) }} />)}
+      {(state.returnWorldV7?.hazards ?? world?.hazards ?? []).map(hazard =>
+        <div key={hazard.id} className={styles.escapePhysicalFixture} aria-hidden="true"
+          data-native-hazard-v5={!!state.returnWorldV7 ||
+            state.nativeHazardsV5?.some(item => item.id === hazard.id) === true}
+          style={{ left: screenX(state.returnWorldV7 ? hazard.x :
+              world!.width-hazard.x-hazard.width),
+            bottom: 42 + ((state.returnWorldV7?.floorY ?? world!.floorY) -
+              hazard.y-hazard.height)*PIXELS_PER_WORLD_UNIT,
+            width: Math.max(12,hazard.width*PIXELS_PER_WORLD_UNIT),
+            height: Math.max(14,hazard.height*PIXELS_PER_WORLD_UNIT) }} />)}
       {(state.sabotageArmed || state.reactorDisarmedV5) && state.breaches.map(item =>
         <div key={item.id} className={styles.escapePressureZone} aria-hidden="true"
           data-pressure-type={item.kind} data-sealed={state.sealedBreaches.includes(item.id)}
@@ -424,13 +443,19 @@ export default function ShipBoardingEscapeV2({
         Math.abs(member.at - state.progress) < 630).map(member =>
         <div key={member.id} className={styles.escapeCrewRig}
           data-crew-actor={member.id} data-crew-status={member.status}
-          style={{ left: screenX(member.at) }}>
+          style={{ left: screenX(member.at),
+            ...(member.physicalBodyV8 && state.returnWorldV7 ? {
+              bottom: 35 + (state.returnWorldV7.floorY -
+                (member.physicalBodyV8.y+member.physicalBodyV8.height)) *
+                PIXELS_PER_WORLD_UNIT,
+            } : {}),
+          }}>
           <Suspense fallback={<span>{expeditionMember(member.id)?.name}</span>}>
             <HunterRigPreview appearance={expeditionMemberAppearance(member.id)}
               armorId={expeditionMemberLoadout(member.id).armorId}
               weaponIds={expeditionMemberLoadout(member.id).weaponIds}
               gearIds={expeditionMemberLoadout(member.id).gearIds}
-              size={80} pose={member.status === "active" ? "run" : "idle"}
+              size={80} pose={member.status === "active" && member.order === "follow" ? "run" : "idle"}
               phase={(member.at % 170) / 170} facing={1}
               label={expeditionMember(member.id)?.name ?? "Acolyte Yautja"} />
           </Suspense>
