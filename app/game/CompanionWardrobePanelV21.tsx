@@ -4,7 +4,10 @@ import { useState } from "react";
 import HunterRigPreview from "./HunterRigPreview";
 import type { HunterRigPose } from "./hunterRig";
 import type { HunterAppearance, Loadout } from "./types";
-import { COMPANION_ARMOR_DYE_PIECES_V22 } from "./systems/companionArmorDyesV22";
+import { COMPANION_ARMOR_DYE_PIECES_V22, type CompanionArmorPlateIdV22 } from "./systems/companionArmorDyesV22";
+import { COMPANION_PLATE_FINISHES_V23, type CompanionArmorDetailV23,
+  type CompanionPlateFinishV23 } from "./systems/companionArmorDetailsV23";
+import { hunterPieceV146 } from "./hunterPiecesV146";
 import {
   WARDROBE_DREAD_STYLES_V21, WARDROBE_DREAD_TINTS_V21,
   WARDROBE_ARMOR_TINTS_V21, WARDROBE_LASER_TINTS_V21, COMPANION_WARDROBE_PRESETS_V21,
@@ -49,6 +52,17 @@ export default function CompanionWardrobePanelV21({
   const draft=pending??retained;
   const hasChanges=!companionWardrobeEqualV21(draft,retained);
   const preview=companionWardrobeAppearanceV21(appearance,draft);
+  const updatePlateDetail=(pieceId:CompanionArmorPlateIdV22,
+    zone:keyof CompanionArmorDetailV23,value:string|null) => {
+    const byPlate={...(draft.plateDetailsV23??{})};
+    const detail={...(byPlate[pieceId]??{})};
+    if(value===null) delete detail[zone];
+    else if(zone==="finish") detail.finish=value as CompanionPlateFinishV23;
+    else detail[zone]=value.toUpperCase();
+    if(Object.keys(detail).length) byPlate[pieceId]=detail;
+    else delete byPlate[pieceId];
+    setPending({...draft,plateDetailsV23:byPlate});
+  };
   // A wardrobe is the original chasseur's pigment and dread arrangement:
   // no new gear, biological race, paid biomask or plot-era character.
   return <details className={styles.panel} data-companion-wardrobe-v21={id}
@@ -57,7 +71,7 @@ export default function CompanionWardrobePanelV21({
     {open&&<div className={styles.content}>
       <p>Cette tenue concerne uniquement les variations déjà reconnues par le rig Yautja :
         dreadlocks, leurs pigments, la teinte de l’armure, les peintures des plaques
-        d’armure déjà présentes et la couleur du laser.
+        d’armure déjà présentes, leurs sangles/gravures et la couleur du laser.
         Le masque, les armes, le gabarit biologique, l’ADN, le rang et les statistiques restent inchangés.
         Les personnages historiques gardent leur apparence originale.</p>
       <label className={styles.maskSwitch}>
@@ -94,6 +108,7 @@ export default function CompanionWardrobePanelV21({
             aria-pressed={companionWardrobeEqualV21(draft,preset.style)}
             onClick={()=>setPending({...preset.style,
               ...(draft.plateColorsV22 ? {plateColorsV22:{...draft.plateColorsV22}} : {}),
+              ...(draft.plateDetailsV23 ? {plateDetailsV23:{...draft.plateDetailsV23}} : {}),
             })}>{preset.label}</button>)}
         </div>
       </div>
@@ -160,6 +175,49 @@ export default function CompanionWardrobePanelV21({
           })}
         </div>
       </section>
+      <details className={styles.plateAdvanced} data-companion-plate-details-v23>
+        <summary>Zones avancées · sangles, gravures et finitions (huit plaques)</summary>
+        <p>Les zones sont issues des plaques déjà animées par le rig V146 : elles ne créent
+          pas de pièce. La finition mate ou polie est libre ; les versions en os ou en or
+          restent liées à leurs récompenses et ne sont pas offertes ici.</p>
+        <div className={styles.advancedGrid}>
+          {COMPANION_ARMOR_DYE_PIECES_V22.map(piece=>{
+            const zones=hunterPieceV146(piece.id).zones;
+            const detail=draft.plateDetailsV23?.[piece.id];
+            const baseColor="#687F7B";
+            return <div key={piece.id} className={styles.advancedPiece}
+              data-acolyte-plate-detail={piece.id}>
+              <strong>{piece.label}</strong>
+              {(["secondary","accent"] as const).map(zone=>zones[zone] &&
+                <div key={zone} className={styles.advancedZone}>
+                  <label>
+                    <input type="checkbox" checked={detail?.[zone]!==undefined}
+                      onChange={event=>updatePlateDetail(piece.id,zone,
+                        event.target.checked?baseColor:null)}/>
+                    {zones[zone]}
+                  </label>
+                  <input type="color" aria-label={piece.label+" · "+zones[zone]}
+                    value={detail?.[zone]??baseColor}
+                    disabled={detail?.[zone]===undefined}
+                    onChange={event=>updatePlateDetail(piece.id,zone,event.target.value)}/>
+                </div>
+              )}
+              <label className={styles.finish}>
+                Finition (sur la plaque existante)
+                <select value={detail?.finish??"original"}
+                  onChange={event=>{
+                    const finish=COMPANION_PLATE_FINISHES_V23.find(x=>x===event.target.value);
+                    updatePlateDetail(piece.id,"finish",finish??null);
+                  }}>
+                  <option value="original">D’origine</option>
+                  {COMPANION_PLATE_FINISHES_V23.map(finish=>
+                    <option key={finish} value={finish}>{finish==="matte"?"Mat":"Métal poli"}</option>)}
+                </select>
+              </label>
+            </div>;
+          })}
+        </div>
+      </details>
       <div className={styles.actions}>
         <button type="button" disabled={!canCommit||!hasChanges}
           data-wardrobe-confirm={id} onClick={()=>onApply({...draft},saved)}>
