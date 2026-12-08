@@ -66,7 +66,7 @@ export function stationRoomObstaclesV7(roomId: StationRoomV6): StationObstacleV7
   }
 }
 const clamp=(n:number,a:number,b:number)=>Math.min(b,Math.max(a,n));
-export function stationWalkNearV7(a: StationWalkPointV7, b: StationWalkPointV7, radius = STATION_INTERIOR_BOUNDS_V7.doorRadius) {
+export function stationWalkNearV7(a: StationWalkPointV7, b: StationWalkPointV7, radius: number = STATION_INTERIOR_BOUNDS_V7.doorRadius) {
   return Number.isFinite(a.x) && Number.isFinite(a.y) && Number.isFinite(b.x) && Number.isFinite(b.y) &&
     Math.hypot(a.x-b.x,(a.y-b.y)*1.13) <= radius;
 }
