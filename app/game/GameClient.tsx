@@ -128,7 +128,8 @@ import { abandonQueenHuntContractV163, emptyQueenHuntV163, evaluateQueenHuntAcce
 import type { QueenDescentAction } from './systems/queenDescent';
 import { settleQueenDescentActionV1, type QueenDescentActionResultV1 } from './systems/queenDescentActionV1';
 import { evaluateShipPreparationV88, inspectShipPreparationV88, readShipPreparationFleetV88, type ShipPreparationObservationV88, type ShipPreparationResultV88 } from './systems/shipPreparationV88';
-import { actSpaceRoutesV159, createSpaceRoutesV159, normalizeSpaceRoutesV159, spacePersonalShipV159, type SpaceRoutesActionV159, type SpaceRoutesResultV159 } from './systems/spaceRoutesV159';
+import { actSpaceRoutesV159, createSpaceRoutesV159, normalizeSpaceRoutesV159, spacePersonalShipV159,
+  spaceHullForPersonalShipV159, type SpaceRoutesActionV159, type SpaceRoutesResultV159 } from './systems/spaceRoutesV159';
 import { pendingSpaceTravelContactV1, resolveSpaceTravelContactV1, spaceTravelAdvanceBlockedV1, type SpaceTravelContactResolutionV1, type SpaceTravelContactV1 as SpaceTravelContactStateV1 } from './systems/spaceTravelBoardingV1';
 import type { ShipBoardingResultV1 } from './systems/shipBoardingV1';
 import SpaceTravelContactV1 from './SpaceTravelContactV1';
@@ -8398,6 +8399,9 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
       {spaceRouteIncidentBattleV1?.fighting && (
         <Suspense fallback={<p role="status">Le vaisseau se met en ordre de combat…</p>}>
           <SpaceRouteIncidentBattleHandoffV1 pilot={spaceRouteIncidentBattleV1.pilot} suspended={settingsOpen}
+            initialHullPercent={spaceHullForPersonalShipV159(
+              normalizeSpaceRoutesV159(save.spaceRoutesV159, save.createdAt), spacePersonalShipV159(save),
+            )?.integrityPercent}
             hunter={{ loadout: save.loadout, inventory: save.inventory, appearance: save.appearance, difficulty: save.settings.difficultyId,
               controlBindings: save.settings.controlBindings, huntAccessibility: save.settings.huntAccessibility,
               reducedGore: save.settings.reducedGore, screenShake: save.settings.screenShake,
