@@ -14,31 +14,31 @@ Un nouveau voyage fictif ou une téléportation au hangar aurait contourné les 
 ## 2. Implémentation de la boucle jouable
 
 **Points d'entrée modifiés :**
-- \`app/game/systems/spaceRoutesV159.ts\` : actions typées, pilotage déterministe, validation stricte, journal de repli dans le même carnet, départ suivant lié au prochain tripId.
-- \`app/game/SpaceRoutesPanelV159.tsx\` : gestes et retour de télémétrie, progression et bilan directement au poste de route déjà affiché sur la carte et dans la guerre des clans.
-- \`app/game/systems/spaceTravelBoardingV1.ts\` : un contact hostile déjà engagé ne disparaît pas via un ordre de demi-tour ; les contacts de l'aller ne sont pas redéclenchés durant le parcours inverse.
-- \`tests/space-route-return-sys02.test.mjs\` : 8 scénarios ajoutés, indépendants du nombre de tests des suites historiques.
-- \`.github/workflows/sys02-route-return.yml\` : job ciblé de qualification par GitHub Actions (suite V159, contacts, combat et nouveau repli, plus lint ciblé).
+- `app/game/systems/spaceRoutesV159.ts` : actions typées, pilotage déterministe, validation stricte, journal de repli dans le même carnet, départ suivant lié au prochain tripId.
+- `app/game/SpaceRoutesPanelV159.tsx` : gestes et retour de télémétrie, progression et bilan directement au poste de route déjà affiché sur la carte et dans la guerre des clans.
+- `app/game/systems/spaceTravelBoardingV1.ts` : un contact hostile déjà engagé ne disparaît pas via un ordre de demi-tour ; les contacts de l'aller ne sont pas redéclenchés durant le parcours inverse.
+- `tests/space-route-return-sys02.test.mjs` : 8 scénarios ajoutés, indépendants du nombre de tests des suites historiques.
+- `.github/workflows/sys02-route-return.yml` : job ciblé de qualification par GitHub Actions (suite V159, contacts, combat et nouveau repli, plus lint ciblé).
 
 ### Phases réellement pilotées par action
 
-1. **Avant tout mouvement :** \`cancel-before-movement\` ferme le trip, préserve le propriétaire, l'ID du voyage et le registre de coque et inscrit une annulation sans arrivée ni prime. Cette annulation n'invente pas de remboursement de carburant W3-S18.
-2. **Après au moins un segment :** \`begin-return\` conserve le \`tripId\`, l'ID de la coque et la destination évitée, puis crée \`trip.returnV1\` avec le nombre exact de segments déjà parcourus.
-3. **Aligner :** \`return-steer\` corrige un écart de -2 à +2 crans ; \`return-align\` exige l'écart zéro.
-4. **Pousser :** \`return-throttle\` passe entre 0 et 2 crans. \`return-burn\` à 1 cran récupère un segment ; à 2 crans, recule vers le repère sûr et incrémente le compteur d'erreurs **sans récupérer de segment**. La limite de compteurs reste bornée.
-5. **Freiner :** après le dernier segment, le poste exige vitesse nulle puis \`return-dock\`, sans possibilité de terminer par \`advance\` (qui effectuerait à tort un trajet vers la destination).
-6. **Consigner :** \`trip=null\`, \`location=system(origin)\`, journal \`retreatLogV1\` séparé de \`arrivals\`, incidents passés conservés. Une route non atteinte n'est jamais ajoutée comme arrivée et aucun trophée, acquisition ou rang n'est distribué.
+1. **Avant tout mouvement :** `cancel-before-movement` ferme le trip, préserve le propriétaire, l'ID du voyage et le registre de coque et inscrit une annulation sans arrivée ni prime. Cette annulation n'invente pas de remboursement de carburant W3-S18.
+2. **Après au moins un segment :** `begin-return` conserve le `tripId`, l'ID de la coque et la destination évitée, puis crée `trip.returnV1` avec le nombre exact de segments déjà parcourus.
+3. **Aligner :** `return-steer` corrige un écart de -2 à +2 crans ; `return-align` exige l'écart zéro.
+4. **Pousser :** `return-throttle` passe entre 0 et 2 crans. `return-burn` à 1 cran récupère un segment ; à 2 crans, recule vers le repère sûr et incrémente le compteur d'erreurs **sans récupérer de segment**. La limite de compteurs reste bornée.
+5. **Freiner :** après le dernier segment, le poste exige vitesse nulle puis `return-dock`, sans possibilité de terminer par `advance` (qui effectuerait à tort un trajet vers la destination).
+6. **Consigner :** `trip=null`, `location=system(origin)`, journal `retreatLogV1` séparé de `arrivals`, incidents passés conservés. Une route non atteinte n'est jamais ajoutée comme arrivée et aucun trophée, acquisition ou rang n'est distribué.
 7. **Replanifier :** la carte V159 étant revenue au système de départ, le joueur peut engager une autre liaison disponible, avec le prochain ID de voyage et un nouveau risque d'incident. **Le jeu ne facture pas encore un carburant matériel pour cette nouvelle route : ne pas le prétendre.**
 
 **Raccrochement source :** SPACE-E24, « Un cap changé », propose « route de retour ». Choisir cette seconde option **enregistre la décision**, puis le pilote doit **exécuter** le repli : le dialogue ne téléporte pas la coque. Cela ne transforme pas encore les 35 autres incidents en scènes interactives complètes.
 
 ## 3. Sauvegardes, gardes et limites
 
-- Les nouvelles propriétés \`trip.returnV1\` et \`spaceRoutesV159.retreatLogV1\` sont **facultatives**, dans le schéma versionné V159. Les parties antérieures sans ces champs restent acceptées par \`inspectSpaceRoutesV159\`.
+- Les nouvelles propriétés `trip.returnV1` et `spaceRoutesV159.retreatLogV1` sont **facultatives**, dans le schéma versionné V159. Les parties antérieures sans ces champs restent acceptées par `inspectSpaceRoutesV159`.
 - Chaque checkpoint relu vérifie propriétaire, tripId, route, segment d'origine, progression, phase, correction latérale, vitesse, limites de compteur et correspondance entre log d'arrivées et logs de retraites. Une version future ou un autre propriétaire est refusé sans effacement par la logique de sauvegarde.
 - Une tentative d'incident non résolu au segment courant bloque le début du repli : la décision ne peut pas être effacée. Un vaisseau encore amarré au Clan Ship ne peut pas piloter.
-- La passerelle de contact refuse \`begin-return\` si un assaillant hostile est déjà en attente, empêchant un contournement gratuit. Aucun contact supplémentaire n'est tiré durant le parcours inverse dans ce premier modèle discret.
-- Les transitions sont produites en mémoire puis **écrites par \`GameClient.persistSocialProgress\` déjà existant** ; si l'écriture durable échoue, l'ancien état reste présenté au joueur et la manœuvre n'est pas revendiquée comme confirmée.
+- La passerelle de contact refuse `begin-return` si un assaillant hostile est déjà en attente, empêchant un contournement gratuit. Aucun contact supplémentaire n'est tiré durant le parcours inverse dans ce premier modèle discret.
+- Les transitions sont produites en mémoire puis **écrites par `GameClient.persistSocialProgress` déjà existant** ; si l'écriture durable échoue, l'ancien état reste présenté au joueur et la manœuvre n'est pas revendiquée comme confirmée.
 - Le carnet conserve les 64 derniers replis au plus et ne déduit aucune nouvelle coque acquise de l'issue de ce repli.
 - Les crans ne sont pas des kilomètres, secondes ou newtons canoniques. Le rendu utilise le poste actuel, pas une nouvelle planche de sprites 1:1.
 
@@ -59,7 +59,7 @@ Un nouveau voyage fictif ou une téléportation au hangar aurait contourné les 
 
 ## 5. Recettes de qualification
 
-La suite \`tests/space-route-return-sys02.test.mjs\` spécifie :
+La suite `tests/space-route-return-sys02.test.mjs` spécifie :
 - annulation avant le mouvement sans arrivée, puis nouvel ID de voyage ;
 - manœuvre contrôlée alignement → poussée → recul si trop vite → freinage → retour ;
 - incident E33 d'abord réglé, puis 2 segments de retour, avec journal intact ;
