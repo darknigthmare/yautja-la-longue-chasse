@@ -11,7 +11,8 @@ import { createHuntPodRecovery, cloneHuntPodRecovery, restoreHuntPodRecovery, ty
 import { isCompanionMasteryEligibleV22, MASTERY_V22_MAX_DAMAGE_BONUS,
   type CompanionMasteryCombatV22 } from './companionMasteryV22';
 import { combineCompanionCombatBonusesV251 } from './companionCombatBalanceV251';
-import { companionCloseCombatKitV27, companionStrikeInReachV27 } from './companionCloseCombatV27';
+import { companionCloseCombatKitV27, companionStrikeInReachV27,
+  companionMeleeCorridorClearV271 } from './companionCloseCombatV27';
 import { huntTacticalGoalV25, huntTacticalMayTargetV25,
   huntTacticalShouldChaseV25, validHuntTacticalOrderV25, type HuntTacticalOrderV25 } from './huntTacticalOrdersV25';
 
@@ -412,6 +413,8 @@ export function stepHuntCompanions(state: HuntInsertionState, input: CompanionSt
     }
     if (target && member.status === 'active' && member.attackCooldown === 0 &&
         companionStrikeInReachV27(closeKitV27,point(member),point(target)) &&
+        companionMeleeCorridorClearV271(point(member),point(target),
+          state.companions.filter(comrade=>comrade.id!==member.id)) &&
         huntInsertionLineOfSight(point(member), point(target), input.world, input.covers)) {
       member.facing = point(target).x < point(member).x ? -1 : 1;
       const attack = EXPEDITION_MEMBER_ATTACK[member.id];
