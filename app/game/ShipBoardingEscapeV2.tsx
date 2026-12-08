@@ -208,7 +208,11 @@ export default function ShipBoardingEscapeV2({
   const screenX = (routeX: number) =>
     "calc(36% + " + ((routeX - state.progress) * PIXELS_PER_WORLD_UNIT).toFixed(2) + "px)";
   const atDockingHatch = state.progress >= state.distance &&
-    state.status === "running" && !state.hatchSealed;
+    state.status === "running" && !state.hatchSealed &&
+    (!state.returnWorldV7 || !!state.returnBodyV7 &&
+      state.returnBodyV7.grounded &&
+      Math.abs(state.returnBodyV7.y + state.returnBodyV7.height -
+        state.returnWorldV7.floorY) <= 3);
   const escapingInShip = state.hatchSealed && state.status === "running";
   const physicalRiseV7 = state.returnWorldV7 && state.returnBodyV7
     ? Math.max(0, state.returnWorldV7.floorY -
