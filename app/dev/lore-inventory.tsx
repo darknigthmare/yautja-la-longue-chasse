@@ -7,6 +7,7 @@ import {
 } from "../game/systems/loreCoverageAuditV5";
 import { loreCandidateStatsV5 } from "../game/systems/loreCandidateStatsV5";
 import { KNOWN_YOUNG_BLOOD_COMPANIONS_V1, KNOWN_YOUNG_BLOOD_DEFERRED_V1 } from "../game/systems/knownYoungBloodCompanionsV1";
+import { HISTORICAL_LEGACY_DIALOGUES_V1 } from '../game/systems/historicalLegacyConnectionsV1';
 import { KNOWN_HUNTER_MODULAR_ART_V1, KNOWN_HUNTER_MODULAR_ART_SUMMARY_V1 } from "../game/systems/knownYoungBloodModularArtV1";
 import { HUNTER_ARCHETYPE_DESIGNS_V5, HUNTER_ARCHETYPE_COUNTS_V5 } from "../game/systems/hunterArchetypeDesignV5";
 import styles from "./lore-inventory.module.css";
@@ -83,8 +84,8 @@ export default function LoreCoverageInventoryV5() {
           </div>
         </details>
         <details className={styles.statDetails} data-dev-known-young-blood-v8>
-          <summary>Acolytes connus et héritiers · {KNOWN_YOUNG_BLOOD_COMPANIONS_V1.length} dossiers recrutables sous conditions, 30 chasses personnelles</summary>
-          <p>Les trois Young Blood morts d'AVP 2004 restent morts : leurs représentants sont des personnages originaux.
+          <summary>Acolytes connus et héritiers · {KNOWN_YOUNG_BLOOD_COMPANIONS_V1.length} dossiers recrutables sous conditions, {KNOWN_YOUNG_BLOOD_COMPANIONS_V1.length*6} chasses personnelles</summary>
+          <p>Les cinq chasseurs morts des films (Jungle Hunter, City Hunter, Scar, Celtic et Chopper) restent morts : leurs représentants sont des personnages originaux.
             Les personnages vivants Exalted et Dark n'acceptent qu'une rencontre alternative explicitement non canonique, avec rang et autonomie propres.
             Aucune nouvelle sprite fidèle 1:1 ni arme célèbre n'est déclarée intégrée par ces fiches.</p>
           <div className={styles.archetypes}>
@@ -101,6 +102,22 @@ export default function LoreCoverageInventoryV5() {
             </article>)}
           </div>
           <p>Autres noms surveillés, mais non attribués comme compagnons : {KNOWN_YOUNG_BLOOD_DEFERRED_V1.map(x=>x.sourceId+" ("+x.status+")").join(", ")}.</p>
+        </details>
+        <details className={styles.statDetails} data-dev-historical-legacy-v19>
+          <summary>Héritiers et derniers témoignages · {HISTORICAL_LEGACY_DIALOGUES_V1.length} origines à préserver</summary>
+          <p>Le suivi ne déclare ni ressemblance parfaite, ni lien de sang canonique, ni nouveaux sprites.
+            Il distingue les témoignages réellement enregistrés par le joueur des récits transmis par une tribu.</p>
+          <div className={styles.archetypes}>
+            {HISTORICAL_LEGACY_DIALOGUES_V1.map(record=><article key={record.id}
+              data-dev-heir-memory-blueprint={record.id}>
+              <strong>{record.id}</strong>
+              <p>{record.motive}</p>
+              <small>Texte source si témoignage réel : {record.introWitness}</small>
+              <small>Texte de repli sans archive du joueur : {record.introNoWitness}</small>
+              <p>État du contenu : dialogues originaux présents comme données, affichage contextuel V19 raccordé.
+                Cinématiques, niveaux de vengeance, équipements et animations 1:1 toujours à produire et auditer.</p>
+            </article>)}
+          </div>
         </details>
         <details className={styles.statDetails} data-dev-lore-archetypes-v5>
           <summary>{HUNTER_ARCHETYPE_COUNTS_V5.proposed} archétypes de métier/compétence proposés (aucune race nouvelle)</summary>
