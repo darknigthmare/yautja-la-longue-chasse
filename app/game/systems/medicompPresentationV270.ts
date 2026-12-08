@@ -2,6 +2,7 @@ import {
   invertAffine, solveHunterRig, transformPoint,
   type HunterRigFrame, type HunterRigInput, type RigPoint,
 } from '../hunterRig.ts';
+import { CANOPY_BACK_HAND_GRIP_V112 } from './canopyGripPresentationV112.ts';
 
 /** Existing gameplay durations. The sub-phases below are an authored adaptation,
  * not a claim that the 1987 shot lasts 1.9 seconds. */
@@ -98,6 +99,12 @@ export function medicompWoundAnchorV270(frame: HunterRigFrame): RigPoint {
 export function medicompKitAnchorV270(frame: HunterRigFrame): RigPoint {
   return transformPoint(frame.bones.pelvis, { x: -40, y: 12 });
 }
+/** Palm contact on the existing kit body, which is painted upright at the
+ * pelvis anchor. The wrist itself is not a grasping point. */
+export function medicompKitGripV274(frame: HunterRigFrame): RigPoint {
+  const kit = medicompKitAnchorV270(frame), scale = Math.hypot(frame.bones.root.a, frame.bones.root.b);
+  return { x: kit.x - 13 * scale * frame.facing, y: kit.y + 3 * scale };
+}
 
 /** Same skeleton and registrations as the equipped hunter. The original foot
  * pivots remain planted through the crouch; arms use their original lengths. */
@@ -138,13 +145,18 @@ export function solveMedicompRigV270(input: HunterRigInput, treatment: MedicompP
   const scale = Math.hypot(frame.bones.root.a, frame.bones.root.b);
   const frontTarget = { x: mix(kit.x + 14 * scale * frame.facing, wound.x - 19 * scale * frame.facing, treatment.toolReach),
     y: mix(kit.y - 2 * scale, wound.y - 12 * scale, treatment.toolReach) };
-  const backTarget = { x: kit.x - 13 * scale * frame.facing, y: kit.y + 3 * scale };
+  const backTarget = medicompKitGripV274(frame);
   for (const [upper, lower, hand, bend, worldTarget] of [
     ['armFrontUpper', 'armFrontLower', 'handFront', -1, frontTarget],
     ['armBackUpper', 'armBackLower', 'handBack', 1, backTarget],
   ] as const) {
     const shoulder = localPoint(upper), first = localPoint(lower), second = localPoint(hand);
     if (hand === 'handFront') { second.x += 6; second.y += 13; }
+    else {
+      // Include the registered palm in the second segment, just as the front
+      // grip does. Targeting only the wrist left the fingers below the box.
+      second.x += CANOPY_BACK_HAND_GRIP_V112.x; second.y += CANOPY_BACK_HAND_GRIP_V112.y;
+    }
     const point = transformPoint(inverseTorso, worldTarget);
     const angles = twoBone({ x: point.x - shoulder.x, y: point.y - shoulder.y }, first, second, bend);
     joints[upper] = angles.upper * amount; joints[lower] = angles.lower * amount;

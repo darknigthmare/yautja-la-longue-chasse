@@ -2,8 +2,9 @@
 // @ts-expect-error QA-only export appended by scripts/qa-hunt-feedback-v270.mjs.
 import { qaHuntFeedbackV270 as native } from '../../app/game/HuntCanvas';
 import { defaultSave } from '../../app/game/save';
+import type { HunterAppearance } from '../../app/game/types';
 import { MISSION_BY_ID } from '../../app/game/data';
-import { medicompKitAnchorV270, sampleMedicompV270 } from '../../app/game/systems/medicompPresentationV270';
+import { medicompKitAnchorV270, medicompKitGripV274, sampleMedicompV270 } from '../../app/game/systems/medicompPresentationV270';
 import { describeSuspendedCorpseV270, drawArticulatedTrophyV270, solveTrophySpineV270, HUMAN_SKULL_ART_V270 } from '../../app/game/systems/huntRitualPresentationV270';
 import { createHuntBloodBurstV270, drawHuntBloodV270, stepHuntBloodV270, huntBloodProfileV270 } from '../../app/game/systems/huntBloodV270';
 import { startHuntRiteV77, riteOperationSecondsV77 } from '../../app/game/systems/ritesOfHuntV77';
@@ -48,14 +49,14 @@ function digest(rect: [number, number, number, number]) {
   for (const byte of data) hash = Math.imul(hash ^ byte, 16777619) >>> 0;
   return hash.toString(16);
 }
-type ObservedPaint = 'drawImage' | 'fillRect' | 'moveTo' | 'lineTo' | 'quadraticCurveTo' | 'stroke';
+type ObservedPaint = 'drawImage' | 'fillRect' | 'moveTo' | 'lineTo' | 'quadraticCurveTo' | 'stroke' | 'ellipse' | 'roundRect';
 function observeCanvasDraws(onPaint: (op: ObservedPaint, args: unknown[], alpha: number) => void,
   canvasContext: CanvasRenderingContext2D = context) {
   return new Proxy(canvasContext, {
     get(target, property) {
       const value = Reflect.get(target, property, target);
       if (property === 'drawImage' || property === 'fillRect' || property === 'moveTo' || property === 'lineTo' ||
-        property === 'quadraticCurveTo' || property === 'stroke') return (...args: unknown[]) => {
+        property === 'quadraticCurveTo' || property === 'stroke' || property === 'ellipse' || property === 'roundRect') return (...args: unknown[]) => {
         onPaint(property, args, target.globalAlpha); return Reflect.apply(value, target, args);
       };
       return typeof value === 'function' ? value.bind(target) : value;
@@ -66,7 +67,7 @@ function observeCanvasDraws(onPaint: (op: ObservedPaint, args: unknown[], alpha:
 function layerOrder(images: unknown[], leg: unknown, armor: unknown, skull: unknown, hand: unknown) {
   return { leg: images.lastIndexOf(leg), armor: images.lastIndexOf(armor), skull: images.indexOf(skull), hand: images.lastIndexOf(hand) };
 }
-function newGame(reducedMotion = false, reducedGore = false, selectedAppearance = appearance) {
+function newGame(reducedMotion = false, reducedGore = false, selectedAppearance: HunterAppearance = appearance) {
   const game = native.makeGameState(mission, loadout, save.inventory, 'hunter', selectedAppearance, reducedGore, false, 0, save.exploration);
   game.world = { ...game.world, platforms: [], covers: [], hazards: [], climbables: [] };
   game.enemies = []; game.insertion.patrolIds = []; game.insertion.alertedIds = [];
@@ -109,6 +110,71 @@ function medicalSheet(reducedMotion = false, reducedGore = false) {
   fixture.tick(8);
   return { png: canvas.toDataURL(), samples, sounds: fixture.sounds, health: p.health, maxHealth: p.maxHealth,
     charges: p.medicomps, reducedMotion, reducedGore };
+}
+
+async function medicalGripSheetV274(variantId: string | null = null, facing: -1 | 1 = 1, reducedMotion = false) {
+  begin(1200, 790, 'MÉDICOMP · PAUME EN APPUI ET DOIGTS SUR LA PINCE',
+    'Soin natif, mêmes phases et même charge ; la main arrière tient le boîtier et les doigts restent devant les objets.');
+  const selected = selectUserHunterVariant(appearance, variantId), parts = userHunterVariantParts(selected);
+  if (selected.userVariant) selected.userVariant.slotColors = Object.fromEntries(parts.map(part => [part.slot, null]));
+  const selectedRenderer = variantId ? await native.createModularHunterCanvasRenderer({ appearance: selected, loadout }) : renderer;
+  const selectedBank = selectedRenderer.qaBank;
+  const f = newGame(reducedMotion, false, selected), g = f.game, p = g.player;
+  Object.assign(p, { x: 1100, y: 624 - p.height, previousY: 624 - p.height,
+    grounded: true, climbing: false, velocityX: 0, velocityY: 0, facing });
+  g.phase = 'tracking';
+  const standing = native.solvePlayerRigFrame({ ...g, elapsed: 0 }, p, undefined, undefined, selected);
+  const sprite = (slot: string) => variantId
+    ? selectedBank.hunterUserVariants[parts.find(part => part.slot === slot)!.id]
+    : selectedBank.hunterBodyParts[slot];
+  const carried = parts.find(part => part.slot === 'shield' || part.slot === 'held-trophy');
+  const samples = [], clocks = [.35, .80, 1.08, 1.64, 1.82, 1.94];
+  f.input.pressed.add('heal'); f.tick();
+  let treatmentClock = 0;
+  for (let index = 0; index < clocks.length; index++) {
+    while (treatmentClock < clocks[index] - 1e-8) {
+      const step = Math.min(1 / 60, clocks[index] - treatmentClock);
+      f.tick(1, step); treatmentClock += step;
+    }
+    const treatment = sampleMedicompV270(p.medicompTreatment, { reducedMotion });
+    const frame = native.solvePlayerRigFrame(g, p, undefined, undefined, selected);
+    const palm = transformPoint(frame.bones.handBack, CANOPY_BACK_HAND_GRIP_V112), grip = medicompKitGripV274(frame);
+    const x = 12 + index % 3 * 396, y = 82 + Math.floor(index / 3) * 348;
+    card(x, y, 384, 336, treatment?.label.toUpperCase() ?? 'SOIN TERMINÉ · MAINS LIBRES',
+      `${treatmentClock.toFixed(2)} s · ${treatment ? treatment.pain > .9 ? 'réaction douloureuse' : 'même appui sur le boîtier' : 'une charge utilisée'}`);
+    let order = 0, kitIndex = -1, toolIndex = -1, backHandIndex = -1, frontHandIndex = -1, carriedDraws = 0;
+    const observed = observeCanvasDraws((op, args, alpha) => {
+      order++;
+      if (op === 'roundRect' && args.join(',') === '-26,-8,52,23,3' && alpha > 1e-8) kitIndex = order;
+      if (op === 'fillRect' && args[2] === 5 && args[3] === 3 && alpha > 1e-8) kitIndex = order;
+      if (op === 'ellipse' && args.slice(0, 4).join(',') === '-4,0,7,4' && alpha > 1e-8) toolIndex = order;
+      if (op === 'drawImage') {
+        if (args[0] === sprite('hand-back')) backHandIndex = order;
+        if (args[0] === sprite('hand-front')) frontHandIndex = order;
+        if (carried && args[0] === selectedBank.hunterUserVariants[carried.id]) carriedDraws++;
+      }
+    });
+    const paint = (target: CanvasRenderingContext2D) => {
+      context.save(); context.beginPath(); context.rect(x + 8, y + 29, 368, 277); context.clip();
+      context.translate(x + 192, y + 293); context.scale(2.4, 2.4);
+      context.translate(-p.x - p.width / 2, -p.y - p.height);
+      native.drawHunterLayered(target, g, loadout, selected, selectedBank, 1, reducedMotion); context.restore();
+    };
+    paint(observed);
+    const first = digest([x + 8, y + 29, 368, 277]);
+    g.paused = true; f.tick(3); g.paused = false;
+    context.fillStyle = '#15231d'; context.fillRect(x + 8, y + 29, 368, 277); paint(context);
+    const footDrift = Math.max(...['footFront', 'footBack'].map(foot =>
+      Math.hypot(frame.bones[foot].e - standing.bones[foot].e, frame.bones[foot].f - standing.bones[foot].f)));
+    samples.push({ elapsed: treatmentClock, treatment, palm, grip,
+      palmError: Math.hypot(palm.x - grip.x, palm.y - grip.y), footDrift,
+      kitIndex, toolIndex, backHandIndex, frontHandIndex, carriedDraws,
+      pauseStable: first === digest([x + 8, y + 29, 368, 277]), digest: first });
+  }
+  return { png: canvas.toDataURL(), variantId, facing, reducedMotion, samples, sounds: f.sounds,
+    charges: p.medicomps, health: p.health, maxHealth: p.maxHealth, treatmentComplete: !p.medicompTreatment,
+    loadedParts: variantId ? Object.values(selectedBank.hunterUserVariants).filter(Boolean).length : 15,
+    missing: selectedRenderer.missingAssets };
 }
 function medicalTailSheet() {
   begin(1000, 570, 'MÉDICOMP · RETOUR DE LA PINCE ET FERMETURE',
@@ -303,6 +369,59 @@ function suspendedSheet(reducedMotion = false, reducedGore = false) {
     hashes.push(digest([x + 40, 130, 230, 330]));
   }
   return { png: canvas.toDataURL(), poses, hashes };
+}
+
+function suspendedDripSheetV274() {
+  begin(1200, 620, 'CORPS SUSPENDU · LE SANG SUIT LA SÉPARATION',
+    'Gouttes émises par le rite natif : tête avant séparation, cou pendant la levée, même cou après le reçu.');
+  const f = newGame(), g = f.game, p = g.player;
+  Object.assign(p, { x: 1100, y: 624 - p.height, previousY: 624 - p.height,
+    grounded: true, climbing: false, velocityX: 0, velocityY: 0, facing: 1 });
+  g.world.climbables = [{ id: 'qa-drip-tree', x: 1000, y: 248, width: 132, height: 376,
+    kind: 'tree', routeId: 'canopy', climbSpeedMultiplier: 1, staminaPerSecond: 3, dismounts: [] }];
+  const enemy = native.makeEnemy('qa-drip-body', 'colonial-marine', mission.id, 1120, g.world.width, 80, 10, 0, 1, 1);
+  Object.assign(enemy, { x: 1120, y: 564, width: 40, height: 60, health: 80, maxHealth: 80, scanned: true });
+  g.enemies = [enemy]; g.elapsed = 1; g.phase = 'tracking'; native.damageEnemy(g, mission, enemy, 80, 'melee');
+  const start = (action: 'flay' | 'carry' | 'hang' | 'harvest-skull') => {
+    const support = native.riteRuntimeOptionsV112(g).supports[0];
+    const result = startHuntRiteV77(g.huntRites, enemy.id, action, native.riteContextV77(g), { supportId: support.id });
+    if (!result.accepted) throw new Error(result.message);
+    g.huntRites = result.state; g.riteOperationDamageStart = g.damageTaken;
+  };
+  // Keep the emitted particle at its exact source for measurement. This fixture
+  // advances native rites, and deliberately does not integrate fluid flight.
+  const tick = () => { g.elapsed += .01; native.updateHuntRitesV77(g, .01); };
+  for (const action of ['flay', 'carry', 'hang'] as const) {
+    start(action); for (let n = 0; n < 800 && g.huntRites.operation; n++) tick();
+    native.syncCarcassTransportV112(g);
+  }
+  start('harvest-skull');
+  const samples = [];
+  for (let index = 0; index < 3; index++) {
+    if (index === 1) for (let n = 0; n < 800 && (native.currentHuntFieldWorkV112(g)?.progress ?? 1) < .50; n++) tick();
+    if (index === 2) for (let n = 0; n < 800 && g.huntRites.operation; n++) tick();
+    g.goreParticles = [];
+    for (let n = 0; n < 80 && !g.goreParticles.some((drop: { velocityY: number }) => drop.velocityY > 0); n++) tick();
+    const drop = g.goreParticles.find((particle: { velocityY: number }) => particle.velocityY > 0);
+    if (!drop) throw new Error('The finite native suspended-body drip did not emit.');
+    const corpse = g.huntRites.corpses[0];
+    const pose = describeSuspendedCorpseV270({ corpse, width: enemy.width, height: enemy.height, elapsed: g.elapsed })!;
+    const work = native.currentHuntFieldWorkV112(g), receipts = g.huntRites.completedEventIds.filter((id: string) => id === `harvest-skull:${enemy.id}`).length;
+    const expected = index ? pose.neck : pose.head, x = 12 + index * 396;
+    card(x, 82, 384, 516, ['AVANT LA SÉPARATION', 'TÊTE LEVÉE · REÇU ENCORE ABSENT', 'APRÈS LE REÇU'][index],
+      `${work ? Math.round(work.progress * 100) + ' % du geste' : 'prélèvement terminé'} · goutte ${index ? 'au cou' : 'à la tête'}`);
+    context.save(); context.beginPath(); context.rect(x + 8, 118, 368, 444); context.clip();
+    context.translate(x + 190, 145); context.scale(4.5, 4.5); context.translate(-pose.anchor.x, -pose.anchor.y);
+    context.strokeStyle = '#6f7a70'; context.lineWidth = 2;
+    context.beginPath(); context.moveTo(pose.anchor.x - 37, pose.anchor.y); context.lineTo(pose.anchor.x + 37, pose.anchor.y); context.stroke();
+    native.drawHuntRiteCorpsesV77(context, g, bank); drawHuntBloodV270(context, [drop]);
+    context.strokeStyle = '#ddc78c'; context.lineWidth = .4;
+    context.beginPath(); context.arc(drop.x, drop.y, 3.2, 0, Math.PI * 2); context.stroke(); context.restore();
+    samples.push({ progress: work?.progress ?? 1, receipts, anchor: pose.anchor, head: pose.head, neck: pose.neck,
+      drop: { x: drop.x, y: drop.y, fluid: drop.fluid }, expected,
+      sourceError: Math.hypot(drop.x - expected.x, drop.y - expected.y) });
+  }
+  return { png: canvas.toDataURL(), samples };
 }
 function trophiesSheet(reducedMotion = false) {
   begin(1000, 580, 'TROPHÉES · TÊTE ET COLONNE ARTICULÉE', 'Crâne humain dédié, cou enregistré et huit segments liés ; trophée Cryostalker conservé avec sa texture exacte.');
@@ -675,7 +794,7 @@ const qa = {
   assets() { return { missing: renderer.missingAssets, bodyParts: Object.entries(bank.hunterBodyParts).filter(([, v]) => !!v).length,
     flayed: [bank.flayedHumanV270.naturalWidth, bank.flayedHumanV270.naturalHeight],
     humanSkull: [bank.humanSkullV270.naturalWidth, bank.humanSkullV270.naturalHeight] }; },
-  medicalSheet, medicalTailSheet, haulingSheet, haulingCloakSheet, suspendedSheet, trophiesSheet, harvestSheet, fieldAnatomySheet, fieldworkContactSheetV272, bloodSheet,
+  medicalSheet, medicalTailSheet, medicalGripSheetV274, haulingSheet, haulingCloakSheet, suspendedSheet, suspendedDripSheetV274, trophiesSheet, harvestSheet, fieldAnatomySheet, fieldworkContactSheetV272, bloodSheet,
   suspendedArticulationSheetV273, trophyGravitySheetV273, ritualMotionFrameV273,
 };
 (window as unknown as { huntFeedbackQA: typeof qa }).huntFeedbackQA = qa;

@@ -115,6 +115,30 @@ try {
     assert.equal(r.charges, 0); assert.ok(Math.abs(r.health / r.maxHealth - .81) < 1e-6);
     return capture('medicomp-return-and-stow', r);
   });
+  for (const scenario of [
+    { variantId: null, facing: 1, reduced: false, file: 'medicomp-palm-and-fingers' },
+    { variantId: 'series03-bone-shield-spear', facing: -1, reduced: false, file: 'medicomp-custom-left' },
+    { variantId: null, facing: -1, reduced: true, file: 'medicomp-grip-reduced' },
+  ]) await check(`native V274 medicomp keeps its rear palm on the kit and fingers above held props (${scenario.file})`, async () => {
+    const r = await page.evaluate(s => window.huntFeedbackQA.medicalGripSheetV274(s.variantId, s.facing, s.reduced), scenario);
+    assert.deepEqual(r.missing, []); assert.equal(r.treatmentComplete, true);
+    assert.equal(r.charges, 0); assert.ok(Math.abs(r.health / r.maxHealth - .81) < 1e-6);
+    assert.equal(r.sounds.filter(sound => sound === 'yautja-pain').length, 1);
+    assert.ok(r.samples.every(sample => sample.pauseStable));
+    for (const sample of r.samples.slice(0, 4)) {
+      assert.equal(sample.treatment.settle, 1); assert.ok(sample.palmError < 1e-6);
+      assert.ok(sample.footDrift < 1e-6); assert.ok(sample.kitIndex >= 0 && sample.backHandIndex > sample.kitIndex);
+      assert.ok(sample.toolIndex >= 0 && sample.frontHandIndex > sample.toolIndex);
+    }
+    assert.ok(r.samples[2].treatment.pain > .9);
+    assert.equal(r.samples[4].toolIndex, -1); assert.ok(r.samples[4].backHandIndex > r.samples[4].kitIndex);
+    assert.equal(r.samples[5].kitIndex, -1); assert.equal(r.samples[5].toolIndex, -1);
+    if (scenario.variantId) {
+      assert.equal(r.loadedParts, 30);
+      assert.deepEqual(r.samples.map(sample => sample.carriedDraws), [0, 0, 0, 0, 0, 1]);
+    }
+    return capture(scenario.file, r);
+  });
   await check('six native hauling phases connect both hands to the admitted socket and finish with one attached body', async () => {
     const r = await page.evaluate(() => window.huntFeedbackQA.haulingSheet()); checkHaulingEvidence(r);
     assert.ok(r.samples[2].hand.y > r.samples[1].hand.y + 3); assert.ok(r.samples[4].hand.y > r.samples[3].hand.y + 3);
@@ -154,6 +178,14 @@ try {
   await check('reduced motion suppresses pendulum oscillation without changing the support', async () => {
     const r = await page.evaluate(() => window.huntFeedbackQA.suspendedSheet(true));
     assert.equal(r.hashes[0], r.hashes[1]); assert.equal(r.poses[0].rotation, 0); return capture('suspension-reduced-motion', r);
+  });
+  await check('native V274 suspended extraction moves the drip to the visible neck before its final receipt', async () => {
+    const r = await page.evaluate(() => window.huntFeedbackQA.suspendedDripSheetV274());
+    assert.ok(r.samples[0].progress < .44); assert.ok(r.samples[1].progress >= .44 && r.samples[1].progress < 1);
+    assert.deepEqual(r.samples.map(sample => sample.receipts), [0, 0, 1]);
+    assert.ok(r.samples.every(sample => sample.sourceError < 1e-8 && sample.drop.fluid === 'human'));
+    assert.ok(r.samples.every(sample => sample.anchor.x === r.samples[0].anchor.x && sample.anchor.y === r.samples[0].anchor.y));
+    return capture('suspended-skull-drip', r);
   });
   await check('human and exact Cryostalker spines animate independently from their rigid heads', async () => {
     const r = await page.evaluate(() => window.huntFeedbackQA.trophiesSheet());

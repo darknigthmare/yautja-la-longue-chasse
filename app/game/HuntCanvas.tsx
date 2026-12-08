@@ -1377,6 +1377,15 @@ function currentHuntFieldWorkV112(state: GameState, player: PlayerState = state.
     duration, player, corpse: { ...corpse, width: body.width, height: body.height } }, { reducedMotion });
 }
 
+/** The visible separation happens during the admitted gesture, before its
+ * final receipt. The body mask and its drip emitter must share that boundary. */
+function huntCorpseSkullRemovedV274(state: GameState, corpseId: string): boolean {
+  if (state.huntRites.completedEventIds.includes(`harvest-skull:${corpseId}`)) return true;
+  const operation = state.huntRites.operation;
+  return operation?.corpseId === corpseId && operation.action === "harvest-skull" &&
+    (currentHuntFieldWorkV112(state)?.progress ?? 0) >= .44;
+}
+
 /** The current admitted hang owns this pose; a corpse drawn in the background
  * or a companion facade cannot start a second hauling animation. */
 function currentHuntSuspensionV271(state: GameState, player: PlayerState = state.player) {
@@ -5042,6 +5051,14 @@ function drawUserHunterInHunt(
   context.save();
   context.globalAlpha = alpha;
   for (const event of events.sort((a, b) => a.z - b.z)) event.draw();
+  if (medicomp && medicomp.settle > 0) {
+    const backHand = layers.find(layer => layer.part.slot === "hand-back");
+    if (backHand) drawLayer(backHand);
+    if (medicomp.toolVisibility > 0) {
+      const frontHand = layers.find(layer => layer.part.slot === "hand-front");
+      if (frontHand) drawLayer(frontHand);
+    }
+  }
   if (fieldWork) {
     const heldSkull = drawHarvestedSkullInHandV270(context, state, assets, frame, fieldWork);
     if (heldSkull || fieldWork.bladeVisibility > 0) {
@@ -5484,7 +5501,15 @@ function drawHunterLayeredParts(
       drawAtomicBodyPart(context, assets, frame, appearance, "hand-front");
     }
   }
-  if (medicomp) drawMedicompV270(context, medicomp, frame, { blood: !state.reducedGore, reducedMotion });
+  if (medicomp) {
+    drawMedicompV270(context, medicomp, frame, { blood: !state.reducedGore, reducedMotion });
+    if (atomicBodyReady && medicomp.settle > 0) {
+      // The kit rests in the rear palm, and the clamp handle sits under the
+      // front fingers. Redraw only the hands, using their selected skin/vision.
+      drawAtomicBodyPart(context, assets, frame, appearance, "hand-back");
+      if (medicomp.toolVisibility > 0) drawAtomicBodyPart(context, assets, frame, appearance, "hand-front");
+    }
+  }
   context.restore();
 }
 
@@ -8307,7 +8332,7 @@ function updateHuntRitesV77(state:GameState,delta:number):void {
         elapsed: state.elapsed, reducedMotion: state.reducedMotionV270 });
       if (!pose) continue;
       state.goreParticles = appendHuntBloodV270(state.goreParticles, createHuntBloodBurstV270({
-        ...(state.huntRites.completedEventIds.includes(`harvest-skull:${corpse.id}`) ? pose.neck : pose.head),
+        ...(huntCorpseSkullRemovedV274(state, corpse.id) ? pose.neck : pose.head),
         source: { kind: corpse.kind, archetype: corpse.sourceEnemyId,
           category: (ecologyV8EnemyForId(corpse.sourceEnemyId) ?? enemyV7ForId(corpse.sourceEnemyId))?.category }, intensity: "drip",
         seed: Math.round(state.elapsed * 1000 + corpse.x), reducedMotion: state.reducedMotionV270,
@@ -8448,10 +8473,7 @@ function drawHuntRiteCorpsesV77(context:CanvasRenderingContext2D,state:GameState
     if(!enemy)continue;
     const v8=ecologyV8EnemyForId(enemy.archetype),v7=enemyV7ForId(enemy.archetype);
     const human = huntBloodProfileV270({ kind: corpse.kind, archetype: corpse.sourceEnemyId, category: (v8 ?? v7)?.category }).id === "human";
-    const skullWork = state.huntRites.operation?.corpseId === corpse.id && state.huntRites.operation.action === "harvest-skull"
-      ? currentHuntFieldWorkV112(state) : null;
-    const skullRemoved = state.huntRites.completedEventIds.includes(`harvest-skull:${corpse.id}`) ||
-      !!skullWork && skullWork.progress >= .44;
+    const skullRemoved = huntCorpseSkullRemovedV274(state, corpse.id);
     const nativeFlayedBody = human && corpse.flayed && !state.reducedGore && assets.flayedHumanV270;
     const image=v8?assets.enemyV8[v8.id]:v7?assets.enemyV7[v7.id]:null,cell=image?riteDeathCellV77(image):null;
     const operation = state.huntRites.operation?.corpseId === corpse.id && state.huntRites.operation.action === "hang"
