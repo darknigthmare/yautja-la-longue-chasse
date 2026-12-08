@@ -221,6 +221,13 @@ function mobileProfiles(save: SaveGame): AcquisitionProgressionProfileV1[] {
         stat("forgeCoolingReceipt", "Reçu de la pièce de récupération",
           mobility.state?.forgeCoolingRewardV1?.runId ?? null, "n° de sortie",
           mobility.status === "valid" ? "runtime" : "missing"),
+        stat("wreckReturnV22", "Assemblage trouvé au ravin extérieur",
+          mobility.state?.wreckSalvageV22?.runId??null, "n° de sortie",
+          mobility.status === "valid" ? "runtime" : "missing"),
+        stat("wreckRefitV22", "Refonte du blindage récupéré",
+          mobility.state?.wreckSalvageV22?.installation?.modelId ??
+            (mobility.state?.wreckSalvageV22 ? "en attente de forge" : null), "",
+          mobility.status === "valid" ? "runtime" : "missing"),
       ] : []),
     ];
     return {
@@ -250,6 +257,12 @@ function mobileProfiles(save: SaveGame): AcquisitionProgressionProfileV1[] {
       stat('bodyPaintV20','Peinture carrosserie',chassis.liveryV20?.body??'origine','','runtime'),
       stat('trimPaintV20','Peinture carénage',chassis.liveryV20?.trim??'origine','','runtime'),
       stat('signalPaintV20','Feux de position',chassis.liveryV20?.signal??'origine','','runtime'),
+      stat('wreckArmorV22','Blindage récupéré au ravin',
+        mobility.state?.wreckSalvageV22?.installation?.chassisIdV21===chassis.chassisIdV21
+          ? mobility.state.wreckSalvageV22.installation.newLevel
+          : null,'/3',
+        mobility.state?.wreckSalvageV22?.installation?.chassisIdV21===chassis.chassisIdV21
+          ? 'runtime':'missing'),
     ];
     return [{
       kind:'vehicle' as const,id:'vehicle-instance:'+chassis.chassisIdV21,
