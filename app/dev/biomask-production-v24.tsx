@@ -61,6 +61,8 @@ export default function BiomaskProductionBoardV24() {
         <span>{count.preservedOriginal} originaux V3 conservés</span>
         <span>{count.conceptOriginal} concepts V133</span>
         <span>{count.clanOriginal} création originale supplémentaire</span>
+        <span>{count.hunterPresets} presets de personnages reliés</span>
+        <span>{count.masksUsedByMultiplePresets} masques utilisés par plusieurs presets (à revoir)</span>
         <span>{count.sourceFidelityCertified} biomasks certifiés 1:1 par cet audit</span>
       </div>
       <div className={styles.filters}>
