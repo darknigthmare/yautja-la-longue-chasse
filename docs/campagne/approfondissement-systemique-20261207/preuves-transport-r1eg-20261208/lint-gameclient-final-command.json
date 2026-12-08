@@ -1,0 +1,12 @@
+{
+  "command": [
+    "node",
+    "--max-old-space-size=3072",
+    "node_modules/eslint/bin/eslint.js",
+    "--max-warnings=0",
+    "app/game/GameClient.tsx"
+  ],
+  "exitCode": 0,
+  "durationSeconds": 29.458,
+  "reason": "Final GameClient scene container ref added after full gates; no reducer change"
+}
