@@ -1,6 +1,10 @@
 import type { ShipBoardingDeckV1, ShipBoardingResultV1 } from "./shipBoardingV1";
 import { boardingCrewOutcomeV6, prepareBoardingCrewV6, stepBoardingCrewV6,
   type BoardingCrewActorV6, type BoardingCrewWitnessV6 } from "./shipBoardingCrewV6";
+import { projectBoardingReturnWorldV7, stepBoardingReturnMotionV7,
+  boardingReturnHazardDamageV7,
+  type BoardingReturnBodyV7, type BoardingReturnWorldV7,
+  type BoardingReturnWorldSourceV7 } from "./shipBoardingReturnPhysicsV7";
 
 /**
  * V2 ending of a space-exploration boarding. This is deliberately independent
@@ -90,6 +94,10 @@ export interface BoardingEscapeStateV2 {
   nativeDamageRemainderV5?: number;
   /** V6: only companions physically observed during the outbound HuntCanvas. */
   crewV6?: readonly BoardingCrewActorV6[];
+  /** V7 optional: same real 2D platforms/ladders/hazards as outbound hunt. */
+  returnWorldV7?: BoardingReturnWorldV7;
+  returnBodyV7?: BoardingReturnBodyV7;
+  returnDamageRemainderV7?: number;
   /** A subset of the *actual* living hostiles, reverse-registered onto the
    * same physical deck; no additional enemies are invented on departure. */
   contacts: readonly BoardingHostileContactV3[];
@@ -141,6 +149,10 @@ export interface BoardingEscapeInputV2 {
   recallCrew?: boolean;
   carryCrew?: boolean;
   leaveCrew?: boolean;
+  /** V7 physical traverse on the original platform solver, not sprite-only. */
+  jump?: boolean;
+  climbUp?: boolean;
+  climbDown?: boolean;
 }
 const clamp = (n: number, low: number, high: number) => Math.min(high, Math.max(low, n));
 /** Read actual authored hazard dimensions, and include only threats physically
@@ -195,6 +207,7 @@ export function prepareBoardingEscapeV2(
   realWorldHazardsV5?: readonly BoardingWorldHazardSourceV5[],
   realWorldElapsedV5 = 0,
   boardingCrewWitnessV6?: BoardingCrewWitnessV6,
+  returnGeometryV7?: BoardingReturnWorldSourceV7,
 ): BoardingEscapeStateV2 {
   if (!decks.length || !decks.every(deck => Number.isFinite(deck.width) && deck.width > 0)) {
     throw new Error("An escape needs a complete, valid boarding-deck route.");
@@ -206,6 +219,9 @@ export function prepareBoardingEscapeV2(
     return next;
   });
   const distance = cursor;
+  const real2dV7 = returnGeometryV7 === undefined ? undefined
+    : projectBoardingReturnWorldV7(returnGeometryV7, distance);
+  if (returnGeometryV7 && !real2dV7) throw new Error("Physical return geometry does not match the outbound hull.");
   const crewV6 = prepareBoardingCrewV6(boardingCrewWitnessV6, distance);
   if (boardingCrewWitnessV6 && !crewV6) throw new Error("Unreliable crew testimony cannot launch an escape.");
   const startProgress = exitPosition && Number.isFinite(exitPosition.x) &&
@@ -321,6 +337,11 @@ export function prepareBoardingEscapeV2(
       nativeDamageRemainderV5: 0,
     }),
     ...(crewV6 === undefined ? {} : { crewV6 }),
+    ...(real2dV7 === undefined ? {} : {
+      returnWorldV7: real2dV7.world,
+      returnBodyV7: real2dV7.body,
+      returnDamageRemainderV7: 0,
+    }),
     breaches, sealedBreaches: [], valveSeconds: 0, oxygenPercent: 100,
     pressureDamageRemainder: 0,
     cleared: hazards.filter(hazard => hazard.at <= startProgress).map(hazard => hazard.id),
@@ -354,9 +375,11 @@ export function prepareBoardingReturnV2(
   realWorldHazardsV5?: readonly BoardingWorldHazardSourceV5[],
   realWorldElapsedV5 = 0,
   boardingCrewWitnessV6?: BoardingCrewWitnessV6,
+  returnGeometryV7?: BoardingReturnWorldSourceV7,
 ): BoardingEscapeStateV2 {
   const planned = prepareBoardingEscapeV2(decks, seed, "delayed", approach, hostileAlerts, vitals,
-    survivors, exitPosition, playerHullPercent, realWorldHazardsV5, realWorldElapsedV5, boardingCrewWitnessV6);
+    survivors, exitPosition, playerHullPercent, realWorldHazardsV5, realWorldElapsedV5,
+    boardingCrewWitnessV6, returnGeometryV7);
   const returnHazards = (approach === "assault" || hostileAlerts > 0)
     ? planned.hazards.filter(hazard =>
       hazard.kind === "security" || hazard.kind === "bulkhead" || hazard.kind === "sentry") : [];
