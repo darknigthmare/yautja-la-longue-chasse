@@ -81,6 +81,7 @@ import {
 } from "./hunterLookOptions";
 import { HOUND_KENNEL_LOCATION_V147, isResidentHoundIdV147 } from "./systems/huntingHoundsV147";
 import { forgeHoundHarnessV18 } from "./systems/houndHarnessForgeV18";
+import { forgeMountSaddleV19 } from "./systems/mountSaddleForgeV19";
 import { activeKennelHoundV147, applyKennelActionV147, kennelRefusalTextV147, residentKennelAdmissionsV147 } from "./systems/houndKennelV147";
 import HunterPieceForgeV146, { type CustomizationApplyV146 } from "./HunterPieceForgeV146";
 import { HUNTER_LASER_SPECTRA, customHunterLaserHex, hunterLaserSpectrum, setHunterLaserAppearance } from "./hunterLaserOptics";
@@ -2732,6 +2733,26 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     setToast(result.message);
     return {accepted:true,message:result.message,state:saveRef.current.mountsV153??null};
   },[entry.ownerCreatedAt,screen,stationReturnScreen,archiveTransferBusy,archiveRecoveryIssue,campaignSaveBusy,resumableHunt,gameFocusedV89,settingsOpen,persistSocialProgress]);
+
+  const commitMountSaddleV19 = useCallback((mountId:string,clanId:string):boolean=>{
+    const current=saveRef.current;
+    if(!sessionAliveRef.current||current.createdAt!==entry.ownerCreatedAt||screen!=="mobility"||
+       stationReturnScreen!=="homeworld"||!atMobilityForge(current)||!gameFocusedV89||
+       settingsOpen||archiveTransferBusy||!!archiveRecoveryIssue||campaignSaveBusy||
+       !!resumableHunt||!!activeHuntSessionRef.current){
+      setToast("Sellerie indisponible : rejoins le véritable comptoir des Forges.");
+      return false;
+    }
+    const result=forgeMountSaddleV19(current,mountId,clanId,{atStable:true});
+    if(!result.ok){setToast(result.message);return false;}
+    const committed=persistSocialProgress({
+      inventory:result.save.inventory,mountsV153:result.save.mountsV153,
+    });
+    setToast(committed?result.message:
+      "Sellerie non enregistrée : ni matériaux ni équipement accordés.");
+    return committed;
+  },[entry.ownerCreatedAt,screen,stationReturnScreen,gameFocusedV89,settingsOpen,
+     archiveTransferBusy,archiveRecoveryIssue,campaignSaveBusy,resumableHunt,persistSocialProgress]);
 
   // V156 : chevauchée sur l'aire. Une seule écriture confirme à la fois le
   // registre des chevauchées et, au retour, le registre des montures.
@@ -6743,7 +6764,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
               Réglages
             </button>
           </div>}
-      {screen === "mobility" && (<Suspense fallback={<DeferredGameScreen />}><MobilityGarage key={save.createdAt} save={save} suspended={settingsOpen || Boolean(trophyWorkshop) || archiveTransferBusy || Boolean(archiveRecoveryIssue) || campaignSaveBusy} onCommand={commitMobility} onMountCommand={commitMounts} onRideCommand={commitMountRide} onClose={() => go("homeworld")} onSound={playGameplaySound} createSceneAudio={createSceneAudio} /></Suspense>)}
+      {screen === "mobility" && (<Suspense fallback={<DeferredGameScreen />}><MobilityGarage key={save.createdAt} save={save} suspended={settingsOpen || Boolean(trophyWorkshop) || archiveTransferBusy || Boolean(archiveRecoveryIssue) || campaignSaveBusy} onCommand={commitMobility} onMountCommand={commitMounts} onRideCommand={commitMountRide} onSaddleForge={commitMountSaddleV19} onClose={() => go("homeworld")} onSound={playGameplaySound} createSceneAudio={createSceneAudio} /></Suspense>)}
       {screen === "justice" && (
         <Suspense fallback={<DeferredGameScreen />}>
           <JusticePanel progress={save.justice} jurisdictionId={justiceJurisdiction}
