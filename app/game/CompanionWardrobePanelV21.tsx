@@ -5,6 +5,7 @@ import HunterRigPreview from "./HunterRigPreview";
 import type { HunterRigPose } from "./hunterRig";
 import type { HunterAppearance, Loadout } from "./types";
 import { COMPANION_ARMOR_DYE_PIECES_V22, type CompanionArmorPlateIdV22 } from "./systems/companionArmorDyesV22";
+import { acolyteBracerAppearanceV24, type AcolyteBracerV24 } from "./systems/companionBracerV24";
 import { COMPANION_PLATE_FINISHES_V23, type CompanionArmorDetailV23,
   type CompanionPlateFinishV23 } from "./systems/companionArmorDetailsV23";
 import { hunterPieceV146 } from "./hunterPiecesV146";
@@ -35,10 +36,11 @@ const laserNames: Record<CompanionWardrobeStyleV21["laserColorId"], string> = {
 };
 
 export default function CompanionWardrobePanelV21({
-  id, name, appearance, loadout, saved, canCommit, onApply, onNavigate,
+  id, name, appearance, loadout, saved, forgedBracer, canCommit, onApply, onNavigate,
 }: {
   id:string; name:string; appearance:HunterAppearance; loadout:Loadout;
   saved:CompanionWardrobeStyleV21 | null;
+  forgedBracer?:AcolyteBracerV24|null;
   canCommit:boolean; onApply(style:CompanionWardrobeStyleV21,
     expectedStyle:CompanionWardrobeStyleV21|null):void; onNavigate():void;
 }) {
@@ -51,7 +53,7 @@ export default function CompanionWardrobePanelV21({
   const retained=saved??original;
   const draft=pending??retained;
   const hasChanges=!companionWardrobeEqualV21(draft,retained);
-  const preview=companionWardrobeAppearanceV21(appearance,draft);
+  const preview=acolyteBracerAppearanceV24(companionWardrobeAppearanceV21(appearance,draft),forgedBracer);
   const updatePlateDetail=(pieceId:CompanionArmorPlateIdV22,
     zone:keyof CompanionArmorDetailV23,value:string|null) => {
     const byPlate={...(draft.plateDetailsV23??{})};
@@ -80,6 +82,9 @@ export default function CompanionWardrobePanelV21({
           data-acolyte-face-preview={id}/>
         Examiner le visage original sans biomask (aperçu seulement, masque équipé inchangé)
       </label>
+      {forgedBracer&&<p data-acolyte-forged-bracer-preview={id}>
+        Brassard personnel : {forgedBracer.clanId}, {forgedBracer.worn?'porté':'rangé'}
+        (métal du clan représenté sur la pièce native du rig).</p>}
       <div className={styles.rigControls} data-acolyte-pose-preview={id}>
         <label>Posture du rig
           <select value={rigPose} onChange={event=>{
