@@ -80,6 +80,7 @@ jobs:
           tests/ship-escape-decks-v11.test.mjs
           tests/ship-boarding-continuity-v12.test.mjs
           tests/ship-escape-bulkhead-vision-v13.test.mjs
+          tests/ship-escape-cloak-v14.test.mjs
           tests/space-travel-boarding-v1.test.mjs
       - name: Generate current Next.js types
         run: node node_modules/next/dist/bin/next typegen
@@ -91,6 +92,7 @@ jobs:
           app/game/systems/shipEscapeDeckV11.ts
           app/game/systems/shipBoardingContinuityV12.ts
           app/game/systems/shipEscapeBulkheadVisionV13.ts
+          app/game/systems/shipEscapeCloakV14.ts
           app/game/systems/shipBoardingEscapeV9.ts
           app/game/systems/shipEscapeCrewV10.ts
           app/game/systems/shipElevatorCabinV8.ts
