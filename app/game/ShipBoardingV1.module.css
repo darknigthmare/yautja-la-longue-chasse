@@ -327,3 +327,23 @@
 .escapeStageContact[data-contact-status="repelled"] {
   opacity:.32; filter:grayscale(.7); box-shadow:none;
 }
+
+/* V10: deliberately provisional original captive marker. No licensed 1:1
+   character art is implied until a source-specific modular sprite exists. */
+.escapeCaptiveRigV10 {
+  position:absolute;z-index:2;transform:translateX(-50%);
+  display:grid;place-items:center;pointer-events:none;
+  width:30px;height:76px;color:#c7c3b0;
+  text-shadow:0 2px 6px #000b;font-size:42px;
+  border-bottom:3px solid #718a81;filter:drop-shadow(0 3px 4px #01070aaa);
+}
+.escapeCaptiveRigV10[data-captive-status="restrained"]{
+  border:2px solid #c39970;background:#3c342752;
+}
+.escapeCaptiveRigV10[data-captive-status="downed"]{
+  opacity:.64;transform:translateX(-50%) rotate(-63deg);
+}
+.escapeCaptiveRigV10[data-captive-status="carried"]{
+  opacity:.8;border-color:#a6c2ab;
+}
+.escapeCaptiveRigV10[data-captive-status="dead"]{opacity:.28;filter:grayscale(1);}
