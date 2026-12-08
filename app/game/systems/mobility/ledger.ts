@@ -9,6 +9,8 @@ import { DEFAULT_VEHICLE_LIVERY_V20, VEHICLE_LIVERY_COST_V20,
 import { CHASSIS_LIMIT_PER_MODEL_V21, CHASSIS_TOTAL_LIMIT_V21,
   chassisCountV21, chassisSerialIdV21, inspectChassisGarageV21,
   ownedChassisV21, paidChassisModelV21, type ChassisGarageV21 } from './chassisV21';
+import { WRECK_SALVAGE_V22, inspectWreckSalvageV22,
+  type WreckSalvageV22 } from './wreckSalvageV22';
 export interface OwnedMobility {
   id: string; acquiredBy: 'purchase'|'quest'; condition: number; energy: number; bond: number;
   upgrades: MobilityLevels; distance: number;
@@ -57,6 +59,8 @@ export interface MobilityLedger {
   forgeCoolingRewardV1?: ForgeCoolingRewardV1;
   /** Optional V21 secondary physically purchased hulls in this SAME ledger. */
   chassisV21?: ChassisGarageV21;
+  /** A real, one-time physical recovered component on the wilderness track. */
+  wreckSalvageV22?:WreckSalvageV22;
 }
 export const mobilityTrophyHallSlots = (ledger?: MobilityLedger | null): 4|6 => ledger?.trophyHallRefit ? 6 : 4;
 export type MobilityOrder =
@@ -64,6 +68,7 @@ export type MobilityOrder =
   | { type:'claim-sand-skimmer'; trophyId:string }
   | { type:'claim-serpent-bike'; questId:typeof SERPENT_HUNT_QUEST_V1 }
   | { type:'claim-forge-cooling'; runId:number }
+  | { type:'install-wreck-armor-v22'; runId:number; modelId:string; expectedCost:number; chassisIdV21?:string }
   | { type:'refit-trophy-hall'; trophyId:string; expectedCost:number }
   | { type:'settle-recovery'; expectedCost:number }
   | { type:'buy'; modelId:string; expectedCost:number }
@@ -96,12 +101,15 @@ export function inspectMobilityLedger(raw:unknown,owner:string): {status:'absent
   if(record(raw.trainingReward)&&typeof raw.trainingReward.version==='number'&&raw.trainingReward.version>1)return {status:'future-version',state:null};
   if(record(raw.chassisV21)&&typeof raw.chassisV21.version==='number'&&raw.chassisV21.version>1)
     return {status:'future-version',state:null};
+  if(record(raw.wreckSalvageV22)&&typeof raw.wreckSalvageV22.version==='number'&&raw.wreckSalvageV22.version>1)
+    return {status:'future-version',state:null};
   if(raw.version!==1||raw.ownerCreatedAt!==owner||!Number.isFinite(Date.parse(owner))||!keys(raw,['version','ownerCreatedAt','revision','circulationPermit','owned','active','nextRunId','lastReport','spentMarks','repairCount','recoveryDebt','recoveryCount','trainingReward',
        ...(Object.hasOwn(raw,'forgeDelivery')?['forgeDelivery']:[]),...(Object.hasOwn(raw,'sandSkimmer')?['sandSkimmer']:[]),
        ...(Object.hasOwn(raw,'trophyHallRefit')?['trophyHallRefit']:[]),
        ...(Object.hasOwn(raw,'serpentHuntRewardV1')?['serpentHuntRewardV1']:[]),
        ...(Object.hasOwn(raw,'forgeCoolingRewardV1')?['forgeCoolingRewardV1']:[]),
-       ...(Object.hasOwn(raw,'chassisV21')?['chassisV21']:[])])||
+       ...(Object.hasOwn(raw,'chassisV21')?['chassisV21']:[]),
+       ...(Object.hasOwn(raw,'wreckSalvageV22')?['wreckSalvageV22']:[])])||
      !integer(raw.revision)||typeof raw.circulationPermit!=='boolean'||!Array.isArray(raw.owned)||raw.owned.length>50||!integer(raw.nextRunId,1)||!integer(raw.spentMarks)||!integer(raw.repairCount)||!integer(raw.recoveryDebt)||!integer(raw.recoveryCount))return bad;
   const reward=raw.trainingReward;
   if(reward!==null&&(!record(reward)||!keys(reward,['version','runId','status','course'])||reward.version!==1||
@@ -128,6 +136,18 @@ export function inspectMobilityLedger(raw:unknown,owner:string): {status:'absent
   if(record(reward)&&((reward.status==='claimed')!==ids.has('scout_grav_sled')))return bad;
   if(Object.hasOwn(raw,'chassisV21')&&!inspectChassisGarageV21(
       raw.chassisV21,raw.owned as OwnedMobility[],raw.spentMarks,raw.revision))return bad;
+  if(Object.hasOwn(raw,'wreckSalvageV22')){
+    const receipt=inspectWreckSalvageV22(raw.wreckSalvageV22,raw.nextRunId,raw.revision);
+    if(!receipt||!ids.has(WRECK_SALVAGE_V22.carrierModelId)||!raw.circulationPermit)return bad;
+    if(receipt.installation){
+      const target=ownedChassisV21(raw as unknown as MobilityLedger,
+        receipt.installation.modelId,receipt.installation.chassisIdV21);
+      const model=mobilityDefinition(receipt.installation.modelId);
+      if(!target||!model||model.kind!=='machine'||
+         target.upgrades.armor<receipt.installation.newLevel||
+         raw.spentMarks<WRECK_SALVAGE_V22.installMarks)return bad;
+    }
+  }
 
   const eligibleForgeBike=raw.owned.some(v=>v.id===FORGE_DELIVERY_MODEL &&
     (v.acquiredBy==='purchase' || v.acquiredBy==='quest' &&
@@ -185,6 +205,8 @@ export function inspectMobilityLedger(raw:unknown,owner:string): {status:'absent
     if(a.modelId===SAND_SKIMMER_MODEL&&route!=='dunes-crossing')return bad;
     if(route&&(!raw.circulationPermit||a.course.cargoDelivered&&a.course.checkpoint!==3))return bad;
     if(route==='forge-delivery'&&(a.loaned||a.modelId!==FORGE_DELIVERY_MODEL||!eligibleForgeBike||delivery!==undefined))return bad;
+    if(route===WRECK_SALVAGE_V22.route&&(a.loaned||a.modelId!==WRECK_SALVAGE_V22.carrierModelId||
+      !eligibleForgeBike||Object.hasOwn(a,'chassisIdV21')||Object.hasOwn(raw,'wreckSalvageV22')))return bad;
     if(route==='dunes-crossing'&&(a.loaned||a.modelId!==SAND_SKIMMER_MODEL||!skimmer))return bad;
     if((route==='trophy-convoy'||a.modelId===TROPHY_CARRIER_MODEL)&&
       (route!=='trophy-convoy'||a.modelId!==TROPHY_CARRIER_MODEL||!a.loaned&&!hall))return bad;
@@ -273,6 +295,23 @@ export function mobilityForgeCoolingOfferV1(state:MobilityLedger|null|undefined)
   if(bike.upgrades.cooling>=3)return {eligible:false,reason:'Refroidissement déjà au maximum : aucun niveau gratuit au-delà du plafond.',runId};
   return {eligible:true,reason:'Une pièce de refroidissement réparée après livraison est prête. Installation unique dans la moto existante.',runId};
 }
+/** The recovered assembly stays a proof, NOT a new vehicle or free armor.
+ * Refit needs a second physical action and a precisely costed garage receipt. */
+export function wreckArmorOfferV22(
+  state:MobilityLedger|null|undefined,modelId:string,chassisIdV21?:string,
+):{eligible:boolean;reason:string;runId:number|null;cost:number} {
+  const receipt=state?.wreckSalvageV22;
+  const fail=(reason:string)=>({eligible:false,reason,runId:receipt?.runId??null,cost:WRECK_SALVAGE_V22.installMarks});
+  if(!receipt)return fail('Ramène physiquement le composant depuis le ravin des épaves.');
+  if(receipt.installation)return fail('Le composant de l’épave a déjà été installé une seule fois.');
+  if(!state||state.active||state.recoveryDebt>0)return fail('Remise la machine et règle tout remorquage avant la forge.');
+  const target=ownedChassisV21(state,modelId,chassisIdV21);
+  const model=mobilityDefinition(modelId);
+  if(!target||model?.kind!=='machine')return fail('Choisis un véhicule personnel réellement détenu.');
+  if(target.upgrades.armor>=3)return fail('Le blindage de ce châssis est déjà au maximum.');
+  return {eligible:true,reason:'Assemblage récupéré au ravin : refonte unique de blindage au comptoir.',
+    runId:receipt.runId,cost:WRECK_SALVAGE_V22.installMarks};
+}
 export function mobilityTrophyConvoyAvailable(campaign:MobilityCampaignEvidence):boolean {
   return exhibitedTrophyId(campaign)!==null;
 }
@@ -313,6 +352,25 @@ export function actMobility(campaign:MobilityCampaign, command:MobilityCommand, 
     state.owned.push({id:'scout_grav_sled',acquiredBy:'quest',condition:reward.course.condition,energy:reward.course.energy,
       bond:0,upgrades:emptyMobilityLevels(),distance:reward.course.distance});
     reward.status='claimed';message='Le clan te confie ce Grav-Sled. Son usure et sa réserve restent celles du retour ; aucune place à bord n’est créée.';
+  }else if(command.type==='install-wreck-armor-v22'){
+    const offer=wreckArmorOfferV22(state,command.modelId,command.chassisIdV21);
+    if(!offer.eligible||offer.runId!==command.runId||!state.circulationPermit)
+      return refuse(offer.reason);
+    const target=ownedChassisV21(state,command.modelId,command.chassisIdV21);
+    const model=mobilityDefinition(command.modelId);
+    if(!target||!model||mobilityRankIndex(campaign.profile.rankId)<mobilityRankIndex(model.minimumRank))
+      return refuse('Le rang du châssis et sa possession doivent être confirmés.');
+    if(command.expectedCost!==WRECK_SALVAGE_V22.installMarks||
+       !pay(WRECK_SALVAGE_V22.installMarks))
+      return refuse('Le devis de refonte a changé ou les Marques sont insuffisantes.');
+    const previousLevel=target.upgrades.armor;
+    target.upgrades.armor++;
+    state.wreckSalvageV22!.installation={
+      modelId:command.modelId,chassisIdV21:command.chassisIdV21??null,
+      module:'armor',previousLevel,newLevel:previousLevel+1,
+      paidMarks:WRECK_SALVAGE_V22.installMarks,installedRevision:state.revision+1,
+    };
+    message='Blindage de récupération reforgé pour le châssis choisi. Un seul composant, aucune réparation ni seconde coque gratuite.';
   }else if(command.type==='claim-forge-cooling'){
     const offer=mobilityForgeCoolingOfferV1(state);
     if(!offer.eligible||command.runId!==offer.runId)return refuse(offer.reason);
@@ -386,6 +444,10 @@ export function actMobility(campaign:MobilityCampaign, command:MobilityCommand, 
         return refuse('L’agrandissement de la Salle des trophées remet le porteur personnel.');
     }else if(!training&&(command.loaned||!owned||model.id===TROPHY_CARRIER_MODEL))
       return refuse('Modèle non possédé ou prêt incompatible.');
+    if(route===WRECK_SALVAGE_V22.route&&
+       (model.id!==WRECK_SALVAGE_V22.carrierModelId||command.loaned||
+        !!state.wreckSalvageV22||!owned||!state.circulationPermit))
+      return refuse('La récupération du ravin exige ta moto personnelle et un composant non déjà ramené.');
     if(route==='forge-delivery'&&(model.id!==FORGE_DELIVERY_MODEL||
       !(owned?.acquiredBy==='purchase' || owned?.acquiredBy==='quest' &&
         state.serpentHuntRewardV1?.fulfillment==='granted-bike')||state.forgeDelivery))
@@ -401,6 +463,7 @@ export function actMobility(campaign:MobilityCampaign, command:MobilityCommand, 
       ...(route?{route}:{}),...(command.chassisIdV21?{chassisIdV21:command.chassisIdV21}:{})};
     message=route==='trophy-convoy'?(command.loaned?'Porteur prêté par le clan.':'Porteur personnel sorti.')+' Rapporte le coffre de 75 kg au sas.':
       route==='dunes-crossing'?'Piste des dunes ouverte. Surveille la dérive latérale et les portions rocheuses.':
+      route===WRECK_SALVAGE_V22.route?'Piste du ravin ouverte. Trouve la pièce après les balises, attache la charge, reviens au sas et remise la moto.':
       route==='forge-delivery'?'Contrat ouvert. Rejoins le quai nord-ouest et rapporte la caisse au sas.':
       training?'Prêt de formation ouvert, sans propriété ni récompense de rang.':'Engin sorti sur l’aire des convois.';
   }else if(command.type==='drive'){
@@ -430,7 +493,20 @@ export function actMobility(campaign:MobilityCampaign, command:MobilityCommand, 
       state.recoveryDebt+=fee;state.recoveryCount++;
     }
     state.active=null;
-    if(passed&&active.route==='forge-delivery'){
+    if(passed&&active.route===WRECK_SALVAGE_V22.route&&command.type==='return'){
+      // Exact native cargo and true finish/ticks are verified by the shared
+      // physical course before issuing the ONE non-transferable receipt.
+      state.wreckSalvageV22={
+        version:1,siteId:WRECK_SALVAGE_V22.siteId,runId:active.id,
+        carrierModelId:WRECK_SALVAGE_V22.carrierModelId,
+        cargoKg:WRECK_SALVAGE_V22.cargoKg,ticks:active.course.tick,
+        distance:active.course.distance,impacts:active.course.impacts,
+        finalCondition:active.course.condition,
+      };
+      message='Assemblage trouvé au ravin et réellement rapporté. La refonte du blindage attend aux Forges, sans nouveau véhicule.';
+    }else if(active.route===WRECK_SALVAGE_V22.route&&command.type==='return'){
+      message='Ravin parcouru sans récupération complète. Rien n’est inscrit comme butin.';
+    }else if(passed&&active.route==='forge-delivery'){
       if(!integer(marks+FORGE_DELIVERY_MARKS))return refuse('Le solde a atteint sa limite. La sortie reste enregistrée.');
       state.forgeDelivery={runId:active.id,marks:FORGE_DELIVERY_MARKS};
       marks+=FORGE_DELIVERY_MARKS;
