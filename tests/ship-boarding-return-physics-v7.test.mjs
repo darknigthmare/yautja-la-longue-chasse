@@ -133,6 +133,61 @@ test("V7 real return state and V4 checkpoint preserve body, altitude, collision 
   assert.equal(legacy.returnBodyV7,undefined);
 });
 
+
+test("V9 a real survivor on an upper catwalk is physically evaded, not a phantom ground-level roadblock",()=>{
+  const enemy={id:"remaining-crew",kind:"human",archetype:"guard",
+    x:1300,yV9:358,heightV9:112,health:50,maxHealth:100,damage:12};
+  const known=(observed)=>m.prepareBoardingReturnV2(DECKS,19,"stealth",0,
+    undefined,[observed],{x:2372,worldWidth:3100},100,[],0,undefined,original());
+  const high=known(enemy);
+  assert.equal(high.contacts.length,1);
+  assert.equal(high.contacts[0].at,1800);
+  assert.equal(high.contacts[0].yV9,358);
+  const approach={...high,progress:1768,returnBodyV7:{
+    ...high.returnBodyV7,x:1736,y:504,grounded:true,velocityY:0}};
+  const evaded=m.stepBoardingEscapeV2(approach,{forward:true,sprint:true},.1);
+  assert.equal(evaded.contacts[0].status,"evaded",
+    "never fabricate an encounter with an enemy on a physically different deck");
+  assert.equal(evaded.integrity,approach.integrity);
+  assert.ok(evaded.progress>1776);
+  const close=known({...enemy,yV9:568});
+  const nearby={...close,progress:1768,returnBodyV7:{
+    ...close.returnBodyV7,x:1736,y:504,grounded:true,velocityY:0}};
+  const blocked=m.stepBoardingEscapeV2(nearby,{forward:true,sprint:true},.1);
+  assert.equal(blocked.contacts[0].status,"active",
+    "same-floor genuine surviving crew still blocks the route until confronted");
+  assert.ok(blocked.progress<=blocked.contacts[0].at-24);
+  const historical=known((({yV9,heightV9,...old})=>old)(enemy));
+  assert.equal(historical.contacts[0].yV9,undefined);
+  assert.equal(m.stepBoardingEscapeV2({...historical,progress:1768,
+    returnBodyV7:{...historical.returnBodyV7,x:1736,y:504,grounded:true,velocityY:0}},
+    {forward:true,sprint:true},.1).contacts[0].status,"active",
+    "an old V3 survivor with no physical Y evidence remains subject to legacy safety rules");
+});
+
+test("V9 a saved survivor cannot be moved to a different floor to bypass a confrontation",()=>{
+  const enemy={id:"remaining-crew",kind:"human",archetype:"guard",
+    x:1300,yV9:358,heightV9:112,health:50,maxHealth:100,damage:12};
+  const escape=m.prepareBoardingReturnV2(DECKS,19,"stealth",0,undefined,
+    [enemy],{x:2372,worldWidth:3100},100,[],0,undefined,original());
+  const owner="2026-12-08T09:00:00.000Z";
+  const contact={tripId:"voyage-v159-4",contactId:"epine-ronce-grise",
+    routeId:"route-oseris-cinder",atLeg:2,shipClassId:"rodeur-epine",seed:19};
+  const base={outcome:"captured",dishonour:0,survivingHostilesV3:[enemy]};
+  const saved=m.captureShipBoardingResumeV4(owner,contact,"stealth","leave",base,escape);
+  assert.ok(saved);
+  assert.equal(m.inspectShipBoardingResumeV4(saved,owner).status,"valid");
+  const fake=structuredClone(saved);
+  fake.escape.contacts[0].yV9=568;
+  assert.equal(m.inspectShipBoardingResumeV4(fake,owner).status,"invalid-save");
+  const incomplete=structuredClone(saved);
+  delete incomplete.escape.contacts[0].heightV9;
+  assert.equal(m.inspectShipBoardingResumeV4(incomplete,owner).status,"invalid-save");
+  const sourceMoved=structuredClone(saved);
+  sourceMoved.baseResult.survivingHostilesV3[0].heightV9=240;
+  assert.equal(m.inspectShipBoardingResumeV4(sourceMoved,owner).status,"invalid-save");
+});
+
 test("V7 a high platform cannot close the physical floor-level docking airlock",()=>{
   const originalState=returnState();
   const width=originalState.returnBodyV7.width, height=originalState.returnBodyV7.height;
