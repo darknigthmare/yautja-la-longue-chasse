@@ -6,6 +6,10 @@
 
 **Sources et points de raccord à vérifier lors de l'implémentation :** [GalaxyMapPanel.tsx](../../../app/game/GalaxyMapPanel.tsx) · [clanShipDocking.ts](../../../app/game/systems/clanShipDocking.ts) · [clanShipSpaceEncounter.ts](../../../app/game/systems/clanShipSpaceEncounter.ts) · [BIBLE_DE_CAMPAGNE.md](../../../docs/campagne/BIBLE_DE_CAMPAGNE.md). Ce sont des points d'entrée, pas des preuves d'achèvement de toutes les exigences ci-dessous.
 
+## Complément d'audit et production R1 — 8 décembre 2026
+
+La version opérationnelle des contrats, des lacunes réelles, du parcours avec panne/détour/retour et des interactions avec les systèmes V159, V87, V85, Clan Ship et abordage est détaillée dans [SYS02-VOYAGE-SPATIAL-CONTINUITE-R1-20261208.md](SYS02-VOYAGE-SPATIAL-CONTINUITE-R1-20261208.md). Les [46 scénarios de QA](SYS02-MATRICE-QA-R1-20261208.csv) demeurent à exécuter. Ne pas interpréter le carnet V159 de routes et ses 36 incidents comme une preuve d'atterrissage physique, de carburant, d'avaries et de secours entièrement joués.
+
 ## Contrat de parcours et machine d'états
 
 1. preflight : vérifier carburant/énergie, atmosphère visée, intégrité, équipage, fret, cargaison dangereuse, rang/autorisation et destination
