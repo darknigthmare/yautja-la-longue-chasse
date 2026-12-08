@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, useSyncExternalStore, type RefObject } from "react";
 import {
-  advanceBiomaskAnalysisV270, BIOMASK_AUDIO_ANALYSIS_MS_V270, biomaskAudioOverviewV270, biomaskAudioPhaseV270,
+  advanceBiomaskAnalysisV270, BIOMASK_AUDIO_ANALYSIS_MS_V270, biomaskAudioGlyphV272, biomaskAudioOverviewV270, biomaskAudioPhaseV270,
   buildBiomaskAudioEnvelopeV270, sampleBiomaskAudioTraceV270,
   type BiomaskAudioEnvelopeV270, type BiomaskAudioIntentV270, type BiomaskAudioPhaseV270, type BiomaskMediaStatusV270,
 } from "./systems/biomaskAudioCaptureV270";
@@ -10,6 +10,7 @@ import styles from "./BiomaskAudioCaptureHudV270.module.css";
 
 const phaseLabels: Record<BiomaskAudioPhaseV270, string> = {
   acquiring: "Acquisition du signal", capturing: "Capture vocale", analysing: "Analyse de l’empreinte",
+  buffering: "Signal en attente", seeking: "Repérage du signal",
   stored: "Empreinte mémorisée", playing: "Restitution vocale", paused: "Écoute en pause",
   finished: "Restitution terminée", interrupted: "Écoute interrompue", unavailable: "Lecture indisponible",
 };
@@ -59,13 +60,13 @@ export default function BiomaskAudioCaptureHudV270({ audio, source, intent, medi
     if (!player) return;
     analysisClock.current = 0;
     const sync = () => {
-      if (player.getAttribute("src") !== source) return;
+      if (player.getAttribute("src") !== source || player.seeking) return;
       setFrame({ source, time: player.currentTime, duration: Number.isFinite(player.duration) ? player.duration : 0,
         analysisMs: analysisClock.current });
     };
     // Pausing, ending and seeking can happen between animation samples. Media
     // events remain authoritative even when the visual animation loop is stopped.
-    const events = ["loadedmetadata", "durationchange", "timeupdate", "seeked", "pause", "ended"] as const;
+    const events = ["loadedmetadata", "durationchange", "timeupdate", "seeked", "pause", "waiting", "ended"] as const;
     for (const event of events) player.addEventListener(event, sync);
     const first = requestAnimationFrame(sync);
     return () => {
@@ -107,7 +108,7 @@ export default function BiomaskAudioCaptureHudV270({ audio, source, intent, medi
   }, [source]);
 
   useEffect(() => {
-    if (suspended || ["stored", "finished", "interrupted", "unavailable", "paused"].includes(phase)) return;
+    if (suspended || ["stored", "finished", "interrupted", "unavailable", "paused", "acquiring", "buffering", "seeking"].includes(phase)) return;
     let handle = 0;
     let previous = 0;
     let painted = 0;
@@ -118,7 +119,8 @@ export default function BiomaskAudioCaptureHudV270({ audio, source, intent, medi
       if (now - painted >= (reducedMotion ? 120 : 40)) {
         painted = now;
         const player = audio.current;
-        setFrame({ source, time: player?.currentTime ?? 0, duration: Number.isFinite(player?.duration) ? player!.duration : 0, analysisMs: analysisClock.current });
+        if (player?.getAttribute("src") === source && !player.seeking) setFrame({ source, time: player.currentTime,
+          duration: Number.isFinite(player.duration) ? player.duration : 0, analysisMs: analysisClock.current });
       }
       handle = requestAnimationFrame(render);
     };
@@ -126,19 +128,26 @@ export default function BiomaskAudioCaptureHudV270({ audio, source, intent, medi
     return () => cancelAnimationFrame(handle);
   }, [audio, media, phase, reducedMotion, source, suspended]);
 
-  const overview = reducedMotion || ["analysing", "stored", "finished"].includes(phase);
-  const heardUntil = intent === "capture" && !["analysing", "stored"].includes(phase) ? currentFrame.time : undefined;
+  // Keep the analysis layout/cursor when the game is paused during analysis.
+  // Phase alone becomes "paused", but that must not restore a moving trace.
+  const analysisStage = intent === "capture" && (media === "ended" || media === "failed");
+  const overview = reducedMotion || analysisStage || phase === "finished";
+  const heardUntil = intent === "capture" && !analysisStage ? currentFrame.time : undefined;
   const trace = overview ? biomaskAudioOverviewV270(envelope, undefined, heardUntil) : sampleBiomaskAudioTraceV270(envelope, currentFrame.time);
   const duration = currentFrame.duration || envelope?.duration || 0;
   const progress = duration > 0 ? Math.max(0, Math.min(1, currentFrame.time / duration)) : 0;
   const complete = phase === "stored" || phase === "finished";
   const analysisProgress = Math.min(1, currentFrame.analysisMs / BIOMASK_AUDIO_ANALYSIS_MS_V270);
-  const cursor = phase === "analysing" ? analysisProgress : progress;
+  // A trailing window writes its newest sample at the right edge. The lower
+  // rail shows whole-clip progress; only the later analysis sweeps the overview.
+  const cursor = analysisStage ? analysisProgress : overview ? progress : 1;
+  const glyph = biomaskAudioGlyphV272(currentFrame.time, analysisStage ? currentFrame.analysisMs : undefined);
   const active = phase === "capturing" || phase === "playing" || phase === "analysing";
   const subtitle = media === "failed" ? "Audio indisponible · transcription conservée"
     : phase === "interrupted" && confirmed ? "Mémoire conservée" : muted ? "Son coupé" : title;
 
   return <section className={styles.hud} data-biomask-audio-phase={phase} data-biomask-audio-sampled={!!envelope}
+    data-biomask-audio-glyph={glyph} data-biomask-audio-analysis={Math.round(analysisProgress * 100)}
     data-biomask-audio-motion={reducedMotion ? "reduced" : "full"} data-biomask-audio-muted={muted}
     data-biomask-audio-progress={Math.round(progress * 100)} aria-label="Biomasque · mémoire sonore">
     <header className={styles.readout}>
@@ -149,7 +158,8 @@ export default function BiomaskAudioCaptureHudV270({ audio, source, intent, medi
     <svg className={styles.band} viewBox="0 0 680 138" role="img" aria-label={envelope ? "Empreinte de la voix enregistrée" : "En attente des données audio"}>
       <g aria-hidden="true">
         <path className={styles.brackets} d="M38 10H12V128H38M654 10H672V128H654M76 22V116M648 22V116" />
-        {glyphs.map((path, index) => <path key={index} className={styles.glyph} d={path} transform={`translate(33 ${18 + index * 25}) scale(1.05)`} />)}
+        {glyphs.map((path, index) => <path key={index} className={styles.glyph}
+          data-active={complete || reducedMotion || index === glyph} d={path} transform={`translate(33 ${18 + index * 25}) scale(1.05)`} />)}
         <path className={styles.grid} d="M92 34H634M92 51H634M92 69H634M92 87H634M92 104H634" />
         <path className={styles.baseline} d="M92 69H634" />
         {trace.map((amplitude, index) => {
@@ -158,8 +168,12 @@ export default function BiomaskAudioCaptureHudV270({ audio, source, intent, medi
           return <path key={index} className={styles.trace} data-lit={complete || reducedMotion || !overview || index / trace.length <= cursor}
             d={`M${x.toFixed(2)} ${(69 - height).toFixed(2)}V${(69 + height).toFixed(2)}`} />;
         })}
-        {!reducedMotion && active && <path className={styles.cursor} data-biomask-audio-cursor d={`M${(94 + cursor * 538).toFixed(2)} 26V112`} />}
-        <path className={styles.footerMarks} d="M96 120H135M143 120H155M163 120H175M183 120H195M604 120H634" />
+        {!reducedMotion && active && <path className={styles.cursor} data-biomask-audio-cursor
+          d={`M${(94 + cursor * 538).toFixed(2)} 26V112`} />}
+        <path className={styles.footerMarks} d="M94 120H632M94 117V123M228.5 118V122M363 118V122M497.5 118V122M632 117V123" />
+        <path className={styles.progressRail} data-biomask-audio-rail
+          d={`M94 120H${(94 + (analysisStage ? analysisProgress : progress) * 538).toFixed(2)}`} />
+        {complete && <path className={styles.lock} d="M86 34V22H102M624 22H640V34M86 104V116H102M624 116H640V104" />}
       </g>
     </svg>
     <footer><span>{subtitle}</span><span>{complete ? "●" : "◌"} {intent === "capture" ? "MÉMOIRE" : "MIMÉTISME"}</span></footer>

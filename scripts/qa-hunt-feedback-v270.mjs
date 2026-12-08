@@ -27,7 +27,7 @@ const bundle = await build({ absWorkingDir: root, entryPoints: ['tests/browser/h
         const anchor = '    canvas,\n    /** Ground anchor in top-left texture coordinates';
         assert.ok(contents.includes(anchor), 'exact native renderer return identified');
         contents = contents.replace(anchor, '    qaBank: bank,\n    canvas,\n    /** Ground anchor in top-left texture coordinates');
-        contents += '\nexport const qaHuntFeedbackV270 = { makeGameState, makeEnemy, stepGame, damageEnemy, updateHuntRitesV77, riteContextV77, riteRuntimeOptionsV112, syncCarcassTransportV112, currentHuntSuspensionV271, forceDecloak, renderGame, solvePlayerRigFrame, drawHunterLayered, drawHuntRiteCorpsesV77, drawNamedTrophyAtAnchor, createModularHunterCanvasRenderer };\n';
+        contents += '\nexport const qaHuntFeedbackV270 = { makeGameState, makeEnemy, stepGame, damageEnemy, updateHuntRitesV77, riteContextV77, riteRuntimeOptionsV112, syncCarcassTransportV112, currentHuntFieldWorkV112, currentHuntSuspensionV271, forceDecloak, renderGame, solvePlayerRigFrame, drawHunterLayered, drawHuntRiteCorpsesV77, drawNamedTrophyAtAnchor, createModularHunterCanvasRenderer };\n';
       }
       return { contents, loader: extension === 'css' ? (args.path.endsWith('.module.css') ? 'local-css' : 'css') : extension };
     });
@@ -172,6 +172,33 @@ try {
       assert.ok(layers.hand > layers.skull, 'the gripping hand stays in front of the visible skull');
     }
     return capture('human-skull-extraction', r);
+  });
+  for (const facing of [1, -1]) await check(`native V272 skull extraction braces, releases and lifts with synchronized cut sounds (${facing})`, async () => {
+    const r = await page.evaluate(facing => window.huntFeedbackQA.fieldworkContactSheetV272('harvest-skull', false, facing), facing);
+    assert.equal(r.receipts, 1); assert.equal(r.operationComplete, true);
+    assert.deepEqual(r.sounds, ['field-work', 'field-work', 'field-work', 'field-secure']);
+    assert.ok(r.samples.every(sample => sample.footDrift < 1e-6));
+    for (const sample of r.samples.slice(0, 2)) {
+      assert.equal(sample.braceWeight, 1); assert.ok(sample.braceError < .01);
+      assert.ok(sample.handlePaintIndex >= 0 && sample.lastHandIndex > sample.handlePaintIndex,
+        'fingers cover the real blade grip');
+    }
+    assert.ok(r.samples[2].bloodParticles > 0, 'the separation is visible at its actual event');
+    assert.ok(r.samples.slice(2).every(sample => sample.bladeVisibility === 0));
+    assert.ok(r.samples.slice(4).every(sample => sample.braceWeight === 0));
+    assert.ok(r.samples.at(-1).hand.y < r.samples[0].hand.y - 20);
+    for (const { layers } of r.samples.slice(2)) assert.ok(layers.skull > layers.armor && layers.hand > layers.skull);
+    return capture(facing === 1 ? 'fieldwork-contact-and-release' : 'fieldwork-contact-and-release-left', r);
+  });
+  await check('native V272 reduced-motion flaying keeps both grips fixed across all three authored cuts', async () => {
+    const r = await page.evaluate(() => window.huntFeedbackQA.fieldworkContactSheetV272('flay', true));
+    assert.equal(r.receipts, 1); assert.equal(r.operationComplete, true);
+    assert.deepEqual(r.sounds, ['field-work', 'field-work', 'field-work', 'field-secure']);
+    for (const sample of r.samples) {
+      assert.equal(sample.stroke, 0); assert.ok(sample.footDrift < 1e-6 && sample.braceError < .01);
+      assert.deepEqual(sample.hand, r.samples[0].hand); assert.deepEqual(sample.palm, r.samples[0].palm);
+    }
+    return capture('fieldwork-reduced-motion', r);
   });
   await check('two genuine custom anatomies keep feet planted and free both hands for incision and skull lifting', async () => {
     const r = await page.evaluate(() => window.huntFeedbackQA.fieldAnatomySheet());

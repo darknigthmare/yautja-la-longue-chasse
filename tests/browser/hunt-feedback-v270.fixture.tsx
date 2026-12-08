@@ -11,6 +11,8 @@ import { selectUserHunterVariant, userHunterVariantParts } from '../../app/game/
 import { huntSuspensionCableV271 } from '../../app/game/systems/huntSuspensionPresentationV271';
 import { getHuntFacePerformance } from '../../app/game/huntFacePerformance';
 import { sampleYautjaCloakV267, selectedYautjaCloakProfile } from '../../app/game/biomaskStealthEffectsV267';
+import { transformPoint } from '../../app/game/hunterRig';
+import { CANOPY_BACK_HAND_GRIP_V112 } from '../../app/game/systems/canopyGripPresentationV112';
 
 const canvas = document.createElement('canvas'); canvas.id = 'feedback';
 canvas.style.width = 'min(100%, 1200px)'; canvas.style.height = 'auto';
@@ -28,6 +30,7 @@ bank.flayedHumanV270 = await image('/game/rituals/v270/flayed-human.png');
 bank.humanSkullV270 = await image('/game/rituals/v270/human-skull.png');
 bank.hunterTrophies['trophy-spine'] = await image('/game/assets/v3/actors/yautja/hunter/trophies/registered/trophy-spine.webp');
 bank.campaignTrophies['trophy-cryostalker'] = await image('/game/assets/v15/trophies/trophy-cryostalker.webp');
+bank.enemyV7['colonial-marine'] = await image('/game/sprites/v7/enemies/humanoid-badblood/colonial-marine-sheet.png');
 
 function begin(width: number, height: number, title: string, detail: string) {
   canvas.width = width; canvas.height = height;
@@ -447,6 +450,81 @@ async function fieldAnatomySheet() {
   }
   return { png: canvas.toDataURL(), evidence };
 }
+function fieldworkContactSheetV272(action: 'flay' | 'harvest-skull' = 'harvest-skull', reducedMotion = false, facing: -1 | 1 = 1) {
+  begin(1200, 790, action === 'flay' ? 'DÉPEÇAGE · COUPES CONTRÔLÉES' : 'TROPHÉE · APPUI, SÉPARATION ET LEVÉE',
+    reducedMotion ? 'Mouvements réduits : contacts stables ; les coupes, sons et reçus suivent le temps réel du rite.' :
+      'La paume maintient le corps puis se libère ; la lame, les sons et les éclaboussures partagent les mêmes temps forts.');
+  const f = newGame(reducedMotion), g = f.game, p = g.player;
+  Object.assign(p, { x: 1100, y: 624 - p.height, previousY: 624 - p.height,
+    grounded: true, climbing: false, velocityX: 0, velocityY: 0, facing });
+  const enemy = native.makeEnemy('qa-contact-body', 'colonial-marine', mission.id, 1120, g.world.width, 80, 10, 0, 1, 1);
+  Object.assign(enemy, { x: p.x + p.width / 2 + facing * 30 - 20, y: 564, width: 40, height: 60,
+    health: 80, maxHealth: 80, scanned: true });
+  g.enemies = [enemy]; g.elapsed = 1; g.phase = 'tracking'; native.damageEnemy(g, mission, enemy, 80, 'melee');
+  const start = (selected: 'flay' | 'harvest-skull') => {
+    const result = startHuntRiteV77(g.huntRites, enemy.id, selected, native.riteContextV77(g));
+    if (!result.accepted) throw new Error(result.message);
+    g.huntRites = result.state; g.riteOperationDamageStart = g.damageTaken;
+  };
+  const tick = (seconds = 1 / 60) => {
+    g.elapsed += seconds; native.updateHuntRitesV77(g, seconds);
+    g.goreParticles = stepHuntBloodV270(g.goreParticles, seconds, g.world);
+  };
+  if (action === 'harvest-skull') {
+    start('flay'); for (let n = 0; n < 800 && g.huntRites.operation; n++) tick();
+    if (!g.huntRites.corpses[0].flayed) throw new Error('Preparation must be confirmed before the skull sequence.');
+  }
+  g.goreParticles = []; g.soundEvents = [];
+  const standing = native.solvePlayerRigFrame({ ...g, elapsed: 0 }); start(action);
+  const targets = action === 'harvest-skull' ? [.20, .29, .445, .53, .70, .86] : [.22, .30, .42, .50, .66, .76];
+  const names = action === 'harvest-skull' ? ['COUPE 1', 'COUPE 2', 'SÉPARATION', 'LEVÉE', 'MAIN LIBÉRÉE', 'PRISE ARTICULÉE'] :
+    ['COUPE 1 · ENTRÉE', 'COUPE 1 · SORTIE', 'COUPE 2 · ENTRÉE', 'COUPE 2 · SORTIE', 'COUPE 3 · ENTRÉE', 'COUPE 3 · SORTIE'];
+  const samples = [];
+  for (let index = 0; index < targets.length; index++) {
+    for (let n = 0; n < 800; n++) {
+      const current = native.currentHuntFieldWorkV112(g);
+      if (!current || current.progress + 1e-8 >= targets[index]) break;
+      tick(Math.min(1 / 60, (targets[index] - current.progress) * current.duration));
+    }
+    const work = native.currentHuntFieldWorkV112(g);
+    if (!work) throw new Error('The operation ended before its contact sample.');
+    const frame = native.solvePlayerRigFrame(g), palm = transformPoint(frame.bones.handBack, CANOPY_BACK_HAND_GRIP_V112);
+    const x = 12 + index % 3 * 396, y = 82 + Math.floor(index / 3) * 348;
+    card(x, y, 384, 336, names[index], `${Math.round(work.progress * 100)} % · ${work.braceWeight > .99 ? 'paume en appui' : work.braceWeight > 0 ? 'appui relâché progressivement' : 'main libre'}`);
+    const images: unknown[] = [];
+    let handlePaintIndex = -1, paintIndex = 0, lastHandIndex = -1;
+    const observed = observeCanvasDraws((op, args, alpha) => {
+      paintIndex++;
+      if (op === 'drawImage') {
+        images.push(args[0]);
+        if (args[0] === bank.hunterBodyParts['hand-front']) lastHandIndex = paintIndex;
+      }
+      if (op === 'fillRect' && args.join(',') === '-4,-2.5,7,5' && alpha > 0) handlePaintIndex = paintIndex;
+    });
+    context.save(); context.beginPath(); context.rect(x + 8, y + 29, 368, 277); context.clip();
+    context.translate(x + (facing === 1 ? 155 : 229), y + 293); context.scale(2.4, 2.4);
+    context.translate(-p.x - p.width / 2, -p.y - p.height);
+    context.strokeStyle = '#45614f'; context.lineWidth = .65; context.beginPath();
+    context.moveTo(p.x - 55, p.y + p.height); context.lineTo(p.x + p.width + 55, p.y + p.height); context.stroke();
+    native.drawHuntRiteCorpsesV77(observed, g, bank);
+    drawHuntBloodV270(observed, g.goreParticles, { reducedMotion });
+    native.drawHunterLayered(observed, g, loadout, appearance, bank, 1, reducedMotion);
+    context.restore();
+    const footDrift = Math.max(...['footFront', 'footBack'].map(foot =>
+      Math.hypot(frame.bones[foot].e - standing.bones[foot].e, frame.bones[foot].f - standing.bones[foot].f)));
+    samples.push({ progress: work.progress, stroke: work.stroke, hand: frame.anchors.handGrip, palm, bracePoint: work.bracePoint,
+      braceWeight: work.braceWeight, braceError: Math.hypot(palm.x - work.bracePoint.x, palm.y - work.bracePoint.y),
+      bladeVisibility: work.bladeVisibility, footDrift, handlePaintIndex, lastHandIndex,
+      bloodParticles: g.goreParticles.length, digest: digest([x + 8, y + 29, 368, 277]),
+      layers: layerOrder(images, bank.hunterBodyParts['thigh-front'], bank.hunterArmor.knee,
+        bank.humanSkullV270, bank.hunterBodyParts['hand-front']) });
+  }
+  for (let n = 0; n < 800 && g.huntRites.operation; n++) tick();
+  return { png: canvas.toDataURL(), action, reducedMotion, facing, samples,
+    receipts: g.huntRites.completedEventIds.filter((id: string) => id === `${action}:${enemy.id}`).length,
+    sounds: g.soundEvents.filter((sound: string) => sound === 'field-work' || sound === 'field-secure'),
+    operationComplete: g.huntRites.operation === null };
+}
 function bloodSheet(reducedMotion = false, reducedGore = false, settled = false) {
   begin(1000, 500, settled ? 'FLUIDES · DÉPÔTS SUR LES SURFACES' : 'FLUIDES · PROJECTION À L’IMPACT',
     'Rouge humain · vert Yautja émissif · fluide acide non émissif · synthétique clair.');
@@ -473,6 +551,6 @@ const qa = {
   assets() { return { missing: renderer.missingAssets, bodyParts: Object.entries(bank.hunterBodyParts).filter(([, v]) => !!v).length,
     flayed: [bank.flayedHumanV270.naturalWidth, bank.flayedHumanV270.naturalHeight],
     humanSkull: [bank.humanSkullV270.naturalWidth, bank.humanSkullV270.naturalHeight] }; },
-  medicalSheet, medicalTailSheet, haulingSheet, haulingCloakSheet, suspendedSheet, trophiesSheet, harvestSheet, fieldAnatomySheet, bloodSheet,
+  medicalSheet, medicalTailSheet, haulingSheet, haulingCloakSheet, suspendedSheet, trophiesSheet, harvestSheet, fieldAnatomySheet, fieldworkContactSheetV272, bloodSheet,
 };
 (window as unknown as { huntFeedbackQA: typeof qa }).huntFeedbackQA = qa;

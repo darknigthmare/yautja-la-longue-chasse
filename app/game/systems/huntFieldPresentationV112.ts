@@ -84,10 +84,22 @@ function twoBone(target: RigPoint, first: RigPoint, second: RigPoint, bend: -1 |
 }
 const at = (frame: HunterRigFrame, bone: keyof HunterRigFrame['bones']) => transformPoint(frame.bones[bone], { x: 0, y: 0 });
 
+/** Optional support-hand contact used by newer authored field gestures.
+ * Without this option the original V112 admission and pose remain unchanged. */
+export interface HuntFieldWorkRigOptionsV112 {
+  backPalmTarget: RigPoint;
+  backPalmWeight: number;
+  backPalmOffset: RigPoint;
+  /** A tool can reach farther than a bare supporting hand. A body outside
+   * natural palm reach keeps that arm in its authored relaxed pose. */
+  allowFreeHand?: boolean;
+}
+
 /** The original articulated body, armor, dreadlocks and equipment all consume
  * this same frame. No replacement character or fabricated sprite clip exists. */
 export function solveHuntFieldWorkRigV112(input: HunterRigInput, work: HuntFieldWorkV112,
   retargetFrame: (frame: HunterRigFrame) => HunterRigFrame = frame => frame,
+  supportHand?: HuntFieldWorkRigOptionsV112,
 ): HunterRigFrame {
   // Measure the selected anatomy before solving contacts. Retargeting a native
   // solved pose afterward would move both feet and the blade off the body.
@@ -109,7 +121,7 @@ export function solveHuntFieldWorkRigV112(input: HunterRigInput, work: HuntField
   // During skull lifting the front hand itself becomes the attachment point.
   const frontTarget = { x: work.workPoint.x - work.facing * HUNT_FIELD_TOOL_LENGTH_V112 * .76 * (1 - pull),
     y: work.workPoint.y - 2 * (1 - pull) };
-  const backTarget = { x: work.workPoint.x - work.facing * 6, y: work.workPoint.y + 1 };
+  const backTarget = supportHand?.backPalmTarget ?? { x: work.workPoint.x - work.facing * 6, y: work.workPoint.y + 1 };
   let body = solve(posed);
   const scale = Math.hypot(body.bones.root.a, body.bones.root.b);
   const upperArm = localPoint('armFrontLower'), grip = localPoint('handFront');
@@ -119,9 +131,62 @@ export function solveHuntFieldWorkRigV112(input: HunterRigInput, work: HuntField
   // A shorter-armed anatomy crouches farther instead of stretching its arm.
   // Use the entire cut's horizontal span so the root does not chase each stroke.
   const horizontal = Math.abs(frontTarget.x - work.stroke * 2 - shoulder.x) + 2 * (1 - pull);
+  let lowerBy = 0;
   if (scale > 0 && frontTarget.y > shoulder.y && horizontal < reach) {
-    const lowerBy = frontTarget.y - Math.sqrt(reach * reach - horizontal * horizontal) - shoulder.y;
-    posed.rootOffset = { x: 12 * kneel, y: (60 + clamp(lowerBy / scale, 0, 30)) * kneel };
+    lowerBy = clamp((frontTarget.y - Math.sqrt(reach * reach - horizontal * horizontal) - shoulder.y) / scale, 0, 30);
+  }
+  let freeSupportHand = false;
+  if (supportHand && scale > 0) {
+    const upper = localPoint('armBackLower'), palm = localPoint('handBack');
+    palm.x += supportHand.backPalmOffset.x; palm.y += supportHand.backPalmOffset.y;
+    const backReach = (Math.hypot(upper.x, upper.y) + Math.hypot(palm.x, palm.y)) * scale * .98;
+    if (supportHand.allowFreeHand) {
+      // Choose the support from the fully settled incision pose, independently
+      // of entry, stroke and skull lift. The hand cannot abruptly switch between
+      // supported and free as the same operation stands up or resumes.
+      const braceBody = kneel === 1 ? body : solve({ ...base, rootOffset: { x: 12, y: 60 },
+        jointRotations: { pelvis: -.06, torso: .42, head: .12 } });
+      const referenceShoulder = at(braceBody, 'armBackUpper');
+      const horizontalReach = Math.abs(backTarget.x - referenceShoulder.x);
+      const minimumLowering = horizontalReach < backReach
+        ? (backTarget.y - Math.sqrt(backReach * backReach - horizontalReach * horizontalReach) - referenceShoulder.y) / scale
+        : Infinity;
+      freeSupportHand = minimumLowering > 80;
+      if (!freeSupportHand) {
+        // A two-bone arm also has a minimum radius: a high body very close to
+        // the elbow cannot be forced into contact by folding the forearm away.
+        const referenceDistance = Math.hypot(horizontalReach,
+          backTarget.y - referenceShoulder.y - Math.max(0, minimumLowering) * scale);
+        const minimumReach = Math.abs(Math.hypot(upper.x, upper.y) - Math.hypot(palm.x, palm.y)) * scale;
+        freeSupportHand = referenceDistance < minimumReach + 1e-6;
+      }
+      if (!freeSupportHand && minimumLowering > 30) {
+        const crouched = solve({ ...base, rootOffset: { x: 12, y: 60 + minimumLowering },
+          jointRotations: { pelvis: -.06, torso: .42, head: .12 } });
+        const inverse = invertAffine(crouched.bones.pelvis);
+        // A shorter leg can reach its folding limit before the rear arm reaches
+        // the body. Prefer a free hand over lifting either planted foot.
+        for (const [upperLeg, lowerLeg, foot] of [
+          ['legFrontUpper', 'legFrontLower', 'footFront'], ['legBackUpper', 'legBackLower', 'footBack'],
+        ] as const) {
+          const hip = localPoint(upperLeg), first = localPoint(lowerLeg), second = localPoint(foot);
+          const target = transformPoint(inverse, at(standing, foot));
+          const radius = Math.hypot(target.x - hip.x, target.y - hip.y);
+          const a = Math.hypot(first.x, first.y), b = Math.hypot(second.x, second.y);
+          if (radius < Math.abs(a - b) + 1e-6 || radius > a + b) freeSupportHand = true;
+        }
+      }
+    }
+    const backShoulder = at(body, 'armBackUpper'), backHorizontal = Math.abs(backTarget.x - backShoulder.x);
+    if (!freeSupportHand && supportHand.backPalmWeight > 0 && backTarget.y > backShoulder.y && backHorizontal < backReach) {
+      // The supporting hand is independent of the lifted head. As it releases,
+      // its demand for a deeper crouch fades, so it cannot pull the torso down.
+      const backLower = (backTarget.y - Math.sqrt(backReach * backReach - backHorizontal * backHorizontal) - backShoulder.y) / scale;
+      lowerBy = Math.max(lowerBy, Math.max(0, backLower) * clamp(supportHand.backPalmWeight, 0, 1));
+    }
+  }
+  if (lowerBy > 0) {
+    posed.rootOffset = { x: 12 * kneel, y: (60 + clamp(lowerBy, 0, supportHand && !freeSupportHand ? 80 : 30)) * kneel };
     body = solve(posed);
   }
   const pelvisInverse = invertAffine(body.bones.pelvis);
@@ -145,11 +210,13 @@ export function solveHuntFieldWorkRigV112(input: HunterRigInput, work: HuntField
   ] as const) {
     const shoulder = localPoint(upper), first = localPoint(lower), second = localPoint(hand);
     if (hand === 'handFront') { second.x += 6; second.y += 13; }
+    else if (supportHand) { second.x += supportHand.backPalmOffset.x; second.y += supportHand.backPalmOffset.y; }
     const point = transformPoint(torsoInverse, worldTarget);
     const angles = twoBone({ x: point.x - shoulder.x, y: point.y - shoulder.y }, first, second, bend);
     // Enter/leave the pose continuously, including a restored mid-operation.
-    joints[upper] = angles.upper * work.settle;
-    joints[lower] = angles.lower * work.settle;
+    const weight = hand === 'handBack' && supportHand ? freeSupportHand ? 0 : clamp(supportHand.backPalmWeight, 0, 1) : work.settle;
+    joints[upper] = angles.upper * weight;
+    joints[lower] = angles.lower * weight;
   }
   return solve(posed);
 }

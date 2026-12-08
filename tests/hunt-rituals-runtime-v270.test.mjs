@@ -365,6 +365,12 @@ test('field work stows cosmetic hand props and removes the blade before the skul
       assert.equal(draw.calls.some(([op, img]) => op === 'drawImage' && img?.fixtureId === carried.id), false);
       const blade = draw.paints.find(paint => paint.op === 'fillRect' && paint.args.join(',') === '-4,-2.5,7,5');
       assert.ok(blade); assert.equal(blade.alpha > 0, progress < .44, 'blade is visible for incision and stowed during lift');
+      if (progress < .44) {
+        const handle = draw.calls.findIndex(([op, ...args]) => op === 'fillRect' && args.join(',') === '-4,-2.5,7,5');
+        const front = parts.find(part => part.slot === 'hand-front');
+        const fingers = draw.calls.findLastIndex(([op, img]) => op === 'drawImage' && img?.fixtureId === front.id);
+        assert.ok(fingers > handle, 'the real fingers cover the tool grip rather than the handle covering the hand');
+      }
     }
     f.state.damageTaken++; f.riteTick(); assert.equal(f.state.huntRites.operation, null);
     const released = recorder();
@@ -374,7 +380,7 @@ test('field work stows cosmetic hand props and removes the blade before the skul
   }
 });
 
-test('native cutting bursts originate at the real working point for flaying and skull harvest', () => {
+test('native cutting bursts originate at the incision on the body for flaying and skull harvest', () => {
   for (const action of ['flay', 'harvest-skull']) {
     const f = fixture('colonial-marine', true, 'series03-bone-shield-spear'); startRite(f, action);
     let found = false;
@@ -382,12 +388,89 @@ test('native cutting bursts originate at the real working point for flaying and 
       const work = r.currentHuntFieldWorkV112(f.state);
       f.state.goreParticles = []; f.riteTick();
       if (!f.state.goreParticles.length) continue;
-      assert.ok(f.state.goreParticles.every(p => p.x === work.workPoint.x && p.y === work.workPoint.y), action);
-      assert.ok(Math.abs(work.workPoint.y - (f.state.huntRites.corpses[0].y - 20)) > 1, 'fixture distinguishes the anatomical point from the previous generic offset');
+      assert.ok(f.state.goreParticles.every(p => p.x === work.incisionPoint.x && p.y === work.incisionPoint.y), action);
+      assert.ok(Math.abs(work.incisionPoint.y - (f.state.huntRites.corpses[0].y - 20)) > 1, 'fixture distinguishes the anatomical point from the previous generic offset');
       found = true;
     }
     assert.equal(found, true, `${action}: real work stroke emitted`);
   }
+});
+
+test('native V272 cut accents and skull separation are independent of frame partition and tool wear', () => {
+  function collect(action, seconds, condition = 100, reducedGore = false) {
+    const f = fixture(); f.state.riteToolInitialConditionV112 = condition;
+    f.state.reducedGore = reducedGore; startRite(f, action);
+    const bursts = [], sounds = [], startedAt = f.state.elapsed;
+    for (let i = 0; i < 1000 && f.state.huntRites.operation; i++) {
+      const before = r.currentHuntFieldWorkV112(f.state);
+      f.state.goreParticles = []; f.state.soundEvents = []; f.state.elapsed += seconds;
+      r.updateHuntRitesV77(f.state, seconds);
+      const currentSounds = f.state.soundEvents.filter(sound => sound === 'field-work' || sound === 'field-secure');
+      sounds.push(...currentSounds);
+      assert.equal(currentSounds.includes('field-work'), f.state.goreParticles.length > 0,
+        'the physical cut and its quiet work sound share one simulation event');
+      if (f.state.goreParticles.length) {
+        assert.ok(f.state.goreParticles.every(p => Math.hypot(p.x - before.incisionPoint.x,
+          p.y - before.incisionPoint.y) < 1e-8), 'all accents originate at the fixed incision');
+        bursts.push({ progress: before.progress, particles: plain(f.state.goreParticles).map(p => ({
+          ...p, x: +p.x.toFixed(7), y: +p.y.toFixed(7), previousX: +p.previousX.toFixed(7), previousY: +p.previousY.toFixed(7),
+        })) });
+      }
+    }
+    assert.equal(f.state.huntRites.operation, null);
+    assert.equal(f.state.huntRites.completedEventIds.filter(id => id === `${action}:body`).length, 1);
+    assert.equal(f.state.huntRites.specimensV112.filter(item => item.partId === 'skull').length,
+      action === 'harvest-skull' ? 1 : 0);
+    assert.deepEqual(sounds, ['field-work', 'field-work', 'field-work', 'field-secure']);
+    f.state.goreParticles = []; f.riteTick();
+    assert.equal(f.state.goreParticles.length, 0, 'settling the receipt does not repeat the separation');
+    return { bursts, duration: f.state.elapsed - startedAt };
+  }
+  for (const action of ['flay', 'harvest-skull']) {
+    const normal = collect(action, 1 / 60), coarse = collect(action, .09), worn = collect(action, .05, 20);
+    const counts = action === 'harvest-skull' ? [5, 5, 22] : [5, 5, 5];
+    assert.deepEqual(normal.bursts.map(burst => burst.particles.length), counts);
+    assert.deepEqual(coarse.bursts.map(burst => burst.particles), normal.bursts.map(burst => burst.particles));
+    assert.deepEqual(worn.bursts.map(burst => burst.particles), normal.bursts.map(burst => burst.particles));
+    assert.ok(worn.duration > normal.duration * 1.4, 'tool wear slows the admitted operation, not the number of cuts');
+    if (action === 'harvest-skull') assert.ok(normal.bursts.every(burst => burst.progress < .44),
+      'no new blood cuts are emitted while the head is already held above the body');
+    assert.deepEqual(collect(action, .05, 100, true).bursts.map(burst => burst.particles.length), [3, 3, 3]);
+  }
+});
+
+test('native V272 field work freezes contacts in reduced motion and resumes without replaying cut effects', () => {
+  const f = fixture(); f.state.reducedMotionV270 = true; startRite(f, 'flay');
+  for (let i = 0; i < 18; i++) f.riteTick();
+  const firstWork = r.currentHuntFieldWorkV112(f.state), firstFrame = plain(r.solvePlayerRigFrame(f.state));
+  assert.equal(firstWork.stroke, 0);
+  for (let i = 0; i < 7; i++) f.riteTick();
+  const laterWork = r.currentHuntFieldWorkV112(f.state), laterFrame = plain(r.solvePlayerRigFrame(f.state));
+  assert.equal(laterWork.stroke, 0);
+  assert.deepEqual(laterFrame.bones.handFront, firstFrame.bones.handFront);
+  assert.deepEqual(laterFrame.bones.handBack, firstFrame.bones.handBack);
+  assert.deepEqual(laterFrame.bones.footFront, firstFrame.bones.footFront);
+  f.state.reducedMotionV270 = false;
+  assert.deepEqual(plain(r.solvePlayerRigFrame(f.state, f.state.player, undefined, undefined,
+    f.save.appearance, true)).bones.handFront, laterFrame.bones.handFront,
+  'an explicit renderer preference also steadies the operation');
+  f.state.reducedMotionV270 = true;
+  const checkpoint = r.captureCheckpoint(f.state, 'resume');
+  const resumed = fixture(); resumed.state.reducedMotionV270 = true;
+  resumed.state = r.restoreCheckpoint(resumed.state, checkpoint, 'resume');
+  assert.equal(resumed.state.huntRites.operation.elapsed, f.state.huntRites.operation.elapsed);
+  assert.deepEqual(plain(r.solvePlayerRigFrame(resumed.state)).bones.handFront, laterFrame.bones.handFront);
+  resumed.state.goreParticles = [];
+  r.updateHuntRitesV77(resumed.state, 0);
+  assert.equal(resumed.state.goreParticles.length, 0, 'restoring the same clock emits no old cut');
+  resumed.state.paused = true;
+  const paused = JSON.stringify({ player: resumed.state.player, rites: resumed.state.huntRites, blood: resumed.state.goreParticles });
+  resumed.tick(30);
+  assert.equal(JSON.stringify({ player: resumed.state.player, rites: resumed.state.huntRites, blood: resumed.state.goreParticles }), paused);
+  resumed.state.paused = false; resumed.state.damageTaken++; resumed.riteTick();
+  assert.equal(resumed.state.huntRites.operation, null);
+  assert.equal(resumed.state.huntRites.completedEventIds.includes('flay:body'), false);
+  assert.equal(resumed.state.goreParticles.length, 0, 'an interruption cannot masquerade as a final cut');
 });
 
 test('a suspended native carcass drips from its head, then from its remaining neck after a real skull receipt', () => {

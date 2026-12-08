@@ -1,7 +1,7 @@
 /** Presentation of the existing voice-memory events. No microphone or gameplay mutation. */
 export type BiomaskAudioIntentV270 = "capture" | "playback";
-export type BiomaskMediaStatusV270 = "loading" | "playing" | "paused" | "ended" | "stopped" | "failed";
-export type BiomaskAudioPhaseV270 = "acquiring" | "capturing" | "analysing" | "stored" | "playing" | "paused" | "finished" | "interrupted" | "unavailable";
+export type BiomaskMediaStatusV270 = "loading" | "playing" | "buffering" | "seeking" | "paused" | "ended" | "stopped" | "failed";
+export type BiomaskAudioPhaseV270 = "acquiring" | "capturing" | "buffering" | "seeking" | "analysing" | "stored" | "playing" | "paused" | "finished" | "interrupted" | "unavailable";
 
 export const BIOMASK_AUDIO_ANALYSIS_MS_V270 = 720;
 export const BIOMASK_AUDIO_COLUMNS_V270 = 72;
@@ -39,20 +39,28 @@ export function buildBiomaskAudioEnvelopeV270(
   return { duration: length / sampleRate, peaks };
 }
 
-/** A trailing oscilloscope window follows media time, so seeking and pausing remain truthful. */
+/** A trailing oscilloscope window follows media time. Aggregate each display
+ * interval instead of point-sampling it: a short consonant/impact between two
+ * display columns must survive the reduction. Only fully heard envelope bins
+ * are exposed; the currently decoding bin may still contain future samples. */
 export function sampleBiomaskAudioTraceV270(
   envelope: BiomaskAudioEnvelopeV270 | null, seconds: number,
   columns = BIOMASK_AUDIO_COLUMNS_V270, windowSeconds = 1.65,
 ): number[] {
   const count = Math.round(clamp(columns, 1, 256));
-  if (!envelope || envelope.duration <= 0 || !envelope.peaks.length) return Array(count).fill(0);
+  if (!envelope || !Number.isFinite(envelope.duration) || envelope.duration <= 0 || !envelope.peaks.length) return Array(count).fill(0);
   const end = clamp(seconds, 0, envelope.duration);
   const window = clamp(windowSeconds, 0.05, 10);
+  const heard = Math.min(envelope.peaks.length, Math.floor(end / envelope.duration * envelope.peaks.length));
   return Array.from({ length: count }, (_, column) => {
-    const time = end - window + column / Math.max(1, count - 1) * window;
-    if (time < 0 || time > envelope.duration) return 0;
-    const index = Math.min(envelope.peaks.length - 1, Math.floor(time / envelope.duration * envelope.peaks.length));
-    return clamp(envelope.peaks[index], 0, 1);
+    const from = end - window + column / count * window;
+    const to = end - window + (column + 1) / count * window;
+    if (to <= 0 || from >= envelope.duration) return 0;
+    const first = Math.max(0, Math.floor(from / envelope.duration * envelope.peaks.length));
+    const last = Math.min(heard, Math.ceil(to / envelope.duration * envelope.peaks.length));
+    let peak = 0;
+    for (let index = first; index < last; index += 1) peak = Math.max(peak, clamp(envelope.peaks[index], 0, 1));
+    return peak;
   });
 }
 
@@ -91,7 +99,16 @@ export function biomaskAudioPhaseV270({ intent, media, confirmed, analysisMs, su
   }
   if (suspended) return "paused";
   if (media === "loading") return "acquiring";
+  if (media === "buffering") return "buffering";
+  if (media === "seeking") return "seeking";
   return intent === "capture" ? "capturing" : "playing";
+}
+
+/** Four mask glyphs follow the same clocks as the trace. There is deliberately
+ * no independent CSS/random oscillator to keep moving through a paused signal. */
+export function biomaskAudioGlyphV272(seconds: number, analysisMs?: number): number {
+  if (analysisMs !== undefined) return Math.min(3, Math.floor(clamp(analysisMs, 0, BIOMASK_AUDIO_ANALYSIS_MS_V270) / BIOMASK_AUDIO_ANALYSIS_MS_V270 * 4));
+  return Math.floor(Math.max(0, finite(seconds)) / 0.28) % 4;
 }
 
 export function advanceBiomaskAnalysisV270(elapsedMs: number, deltaMs: number, media: BiomaskMediaStatusV270, suspended: boolean): number {
