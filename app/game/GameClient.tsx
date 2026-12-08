@@ -52,6 +52,7 @@ import { actMountsV153, type MountCommandV153, type MountReceiptV153 } from "./s
 import { actMountRideV156, type MountRideCommandV156, type MountRideReceiptV156 } from "./systems/mobility/mountRidingV156";
 import { acceptTrophyTutorialCheckpointV6, inspectTrophyTutorialV6, type TrophyTutorialStateV6 } from "./systems/trophyTutorialV6";
 import ConservationPanelV112, {type ConservationPanelActionV112} from "./ConservationPanelV112";
+import { craftResidenceSconceV1 } from "./systems/residenceForgeV1";
 import { forgeReinforcedFieldToolV1 } from "./systems/fieldToolForgeV1";
 import {startConservationV112,workConservationV112,pauseConservationV112,resumeConservationV112,repairFieldToolV112,archiveMountedSpecimenV112,deliverHarvestV112,harvestInventoryForV112,capacityForArmorV112} from "./systems/harvestInventoryV112";
 import { normalizeHuntAccessibilityV112 } from "./systems/huntAccessibilityV112";
@@ -3890,6 +3891,24 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     if (!change.ok) return { ok: false, message: change.reason };
     return persistSocialProgress({ residenceV149: change.state }) ? { ok: true, message: change.message } : { ok: false, message: "Sauvegarde refusée ; rien n’a changé." };
   }, [entry.ownerCreatedAt, persistSocialProgress]);
+  const craftResidenceSconceActionV1 = useCallback((houseId: string, clanId: string): { ok: boolean; message: string } => {
+    const current=saveRef.current;
+    const region=current.homeworldRegionV68;
+    if(!sessionAliveRef.current||current.createdAt!==entry.ownerCreatedAt||screen!=="homeworld-region-v68"||
+       settingsOpen||archiveTransferBusy||!!archiveRecoveryIssue||campaignSaveBusy||!region||
+       region.zone!=="interior")return {ok:false,message:"Fabrication suspendue : rejoins l'intérieur de ta maison."};
+    const atHouseId=houseForBuildingV149(region.regionId,region.buildingId)?.id??null;
+    const context={
+      rankId:current.profile.rankId,atHouseId,
+      regionAllowed:(regionId:string)=>canEnterHomeworldRegionV68(current,regionId).allowed,
+    };
+    const made=craftResidenceSconceV1(current,houseId,clanId,context);
+    if(!made.ok)return {ok:false,message:made.message};
+    if(!persistSocialProgress({
+      inventory:made.save.inventory,residenceV149:made.save.residenceV149,
+    }))return {ok:false,message:"Forge non confirmée : aucun matériau ni objet accordé."};
+    return {ok:true,message:made.message};
+  },[entry.ownerCreatedAt,screen,settingsOpen,archiveTransferBusy,archiveRecoveryIssue,campaignSaveBusy,persistSocialProgress]);
   const residenceLifeActionV150 = useCallback((action: { kind: "invite"; guestId: string } | { kind: "inspect" } | { kind: "read"; id: string }): { ok: boolean; message: string } => {
     const current = saveRef.current;
     if (!sessionAliveRef.current || current.createdAt !== entry.ownerCreatedAt) return { ok: false, message: "Session expirée." };
@@ -6381,6 +6400,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
               const legacySite = legacyOriginEndingR2(save) ? legacyResidenceSiteR2(save, house.id) : null;
               return <>
                 <ResidencePanelV149 house={house} residence={save.residenceV149} rankId={save.profile.rankId} disabled={disabled} threshold={threshold}
+                  forgingSave={save} onForge={clanId=>craftResidenceSconceActionV1(house.id,clanId)}
                   displayedTrophies={residenceTrophiesR2M038(save, house.id)}
                   regionAllowed={regionId => canEnterHomeworldRegionV68(save, regionId).allowed} onAction={action => residenceActionV149(house.id, action)} />
                 {legacySite && !legacySceneRefusalR2(save, legacySite, "cohort") && <button type="button" className="ghost-button"
