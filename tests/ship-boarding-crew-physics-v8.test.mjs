@@ -188,6 +188,15 @@ test("V8 source-bound companions roundtrip through checkpoint with exact 2D bodi
   const healed=structuredClone(saved);
   healed.escape.crewV6[0].health=300;
   assert.equal(m.inspectShipBoardingResumeV4(healed,owner).status,"invalid-save");
+  const falseBoarding=structuredClone(saved);
+  falseBoarding.escape.crewV6[0].status="embarked";
+  assert.equal(m.inspectShipBoardingResumeV4(falseBoarding,owner).status,"invalid-save",
+    "no companion can appear at the airlock before reaching its physical floor");
+  const falseCarry=structuredClone(saved);
+  falseCarry.escape.crewV6[0].status="carried";
+  falseCarry.escape.crewV6[0].health=0;
+  assert.equal(m.inspectShipBoardingResumeV4(falseCarry,owner).status,"invalid-save",
+    "a remotely carried ally may not be minted from a floor across the ship");
   const backward=m.prepareBoardingReturnV2(DECKS,19,"stealth");
   assert.equal(backward.crewV6,undefined,"old solo boarding saves remain solo");
 });
