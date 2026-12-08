@@ -1685,7 +1685,14 @@ test('V23 Saar-Kesh drill requires a real earned extraction, personal training s
   save=loyaltyHunt(save,id,chapter,Math.max(chapter.requiredScore,90),Math.max(chapter.requiredScans,4));
   const balance=save.profile.clanMarks,rank=save.profile.rankId;
   refused(save,{type:'begin-cadet-drill',id},'clan-archives');
+  refused(save,{type:'begin-cadet-drill',id},'entrainement','clan',
+    'the training post of another ship cannot grant a session');
   refused(save,{type:'begin-cadet-drill',id:'cadet-cendre'},'training-arena');
+  const staleTrainingAction={...action(save,{type:'begin-cadet-drill',id}),
+    expectedRevision:save.companionResidence.revision-1};
+  assert.equal(residence.actCompanionResidence(staleTrainingAction,
+    context(save,'training-arena')).accepted,false,
+    'an obsolete revision cannot issue a second drill');
   save=perform(save,{type:'begin-cadet-drill',id},'training-arena');
   let record=save.companionResidence.trainingV23[0];
   assert.equal(record.active.choiceIds.length,0);
