@@ -2,6 +2,15 @@
 
 > **PR #269 — branche de développement, audit V5 (07/12/2026)**. Le lot rassemble les bibles de conception et une **première livraison de code V3 non fusionnée** (2 Acolytes recrutables en réserve et déployables en trio après accord/alcôve, presets cosmétiques et plans de garage, registres de propriété). `main` n'est pas modifié ; aucune CI complète / recette navigateur / fidélité artistique 1:1 n'est encore revendiquée.
 
+## V17 — Meuble artisanal unique depuis les ressources des clans
+
+- **[Bible des matériaux et mobilier V17](mobilier-maison-materiaux-v17.md)** : fabrication dans l'intérieur de la résidence active avec mission de seuil, rang, respect et droit d'aménager reconnus.
+- **[Métier de forge pour la maison](../../app/game/systems/residenceForgeV1.ts)** : deux matériaux d'échange **CL7 ou CL15** sont consommés pour créer une **applique mémorielle forgée** originale, identifiée par la maison d'origine et unique même après transfert. Aucun nouveau droit de propriété, meuble duplicable ou XP gratuit.
+- **[Panneau intérieur de maison](../../app/game/ResidencePanelV149.tsx)** : compte le stock réel par clan, montre la disponibilité selon l'adresse et permet de fabriquer, puis de placer via les emplacements du coffre/établi/exposition V149 déjà gérés. **Aucun sprite 1:1 inédit n'est certifié** ; le nom de l'applique est une création du jeu.
+- **[Écriture durable](../../app/game/GameClient.tsx)** : vérifie la session, l'intérieur réel, les droits et le propriétaire puis confirme atomiquement l'inventaire consommé et l'objet unique dans `residenceV149`. Le moteur bloque aussi les déménagements anciens mal normalisés.
+- **[7 tests V17](../../tests/residence-forge-v1.test.mjs)** : source matérielle, cadeau unique, maison verrouillée, déménagement, qualité conservée, placement physique et écriture indivisible. Le premier passage CI a identifié puis permis de corriger un déménagement mal formé ; la nouvelle exécution est à vérifier.
+- Le suivi comprend **au moins 573 tâches uniques**, avec **8 nouveaux chantiers `HOMECRAFT-xxx`** séparant gameplay, tests, art et recettes complémentaires.
+
 ## V16 — Fabrication matérielle à partir de vrais trophées
 
 - **[Bible des matériaux et fabrications V16](recyclage-trophees-artisanat-v16.md)** : 2 matériaux d'échange CL7 ou CL15, fabrication physique à l'armurerie et renfort du Flaying Tool. Les futures recettes pour Acolytes, chiens, montures, véhicules, vaisseaux, Clan Ships et maisons sont toujours **à produire**.
@@ -145,8 +154,8 @@ Lire d'abord **[V4 — 15 voies, niveaux et statistiques par catégorie](economi
 
 ## Suivi et validations
 
-- [Backlog CSV pour Excel : au moins 565 tâches identifiées](plan-production-ecosysteme-v1.csv) — import UTF-8 ; colonnes ID, jalon, domaine, priorité, état, modules sources, demande, acceptation et dépendance. Chaque `ARC-001..020` est une vraie mission narrative **à implémenter** sur six épisodes.
-- [Test statique de conformité](../../tests/acolyte-story-design-v2.test.mjs) — commande proposée : `node --test tests/acolyte-story-design-v2.test.mjs` après checkout de la PR. Le test vérifie les statuts non implémentés, 20 arcs, 120 chapitres, les liens d'héritiers originaux, au moins 565 tâches et des ID uniques.
+- [Backlog CSV pour Excel : au moins 573 tâches identifiées](plan-production-ecosysteme-v1.csv) — import UTF-8 ; colonnes ID, jalon, domaine, priorité, état, modules sources, demande, acceptation et dépendance. Chaque `ARC-001..020` est une vraie mission narrative **à implémenter** sur six épisodes.
+- [Test statique de conformité](../../tests/acolyte-story-design-v2.test.mjs) — commande proposée : `node --test tests/acolyte-story-design-v2.test.mjs` après checkout de la PR. Le test vérifie les statuts non implémentés, 20 arcs, 120 chapitres, les liens d'héritiers originaux, au moins 573 tâches et des ID uniques.
 - **Preuves statiques du connecteur** : fichiers JSON et CSV relus et cohérence structurelle contrôlée. Les tests Node et le parcours navigateur **ne sont pas déclarés exécutés** par les documents.
 - **Excel et bibles** : `docs/YAUTJA_V112_SUIVI.xlsx` et classeurs précédents, bible V6 et suivi Clan War V140 restent sources à rapprocher **cellule par cellule** par les futures tâches INT-009/KNOWN-001 ; ne jamais écrire « Excel entièrement intégré » sur la base de cette PR.
 
