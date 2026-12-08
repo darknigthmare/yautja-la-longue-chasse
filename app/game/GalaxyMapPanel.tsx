@@ -62,6 +62,9 @@ import {
 import strategicStyles from "./GalaxyStrategicV1.module.css";
 import SpaceHuntBoardV4 from "./SpaceHuntBoardV4";
 import SpaceStationPortV6 from "./SpaceStationPortV6";
+import GalaxyOperationalRadarV4 from "./GalaxyOperationalRadarV4";
+import { galaxyOperationalContactsV4, type GalaxyRadarContactV4 } from "./systems/galaxyOperationalRadarV4";
+import { galaxyShipScreenScaleV4 } from "./systems/galaxyShipScaleV4";
 import { SPACE_HUNT_SITES_V4 } from "./systems/spaceHuntSitesV4";
 import {
   planSpaceCourseV3,
@@ -325,6 +328,7 @@ export default function GalaxyMapPanel({
     planetId: state.planetId,
   });
   const [stageAspect, setStageAspect] = useState(16 / 9);
+  const [stagePixelWidth,setStagePixelWidth] = useState(1280);
   const stageAspectRef = useRef(stageAspect);
   const [flight, setFlight] = useState(() => initialFlightForLevel(state.level, stageAspect));
   const flightRef = useRef(flight);
@@ -340,6 +344,7 @@ export default function GalaxyMapPanel({
     systemId: string; x: number; y: number; aspect: number; sequence: number;
   } | null>(null);
   const selectedShip = shipForId(selectedShipId);
+  const mapShipScaleV4=galaxyShipScreenScaleV4(selectedShipId,state.level,mapZoom,stagePixelWidth);
 
   const clearFlightInputs = useCallback(() => {
     heldKeysRef.current.clear();
@@ -438,6 +443,14 @@ export default function GalaxyMapPanel({
     y: mapAnchor.y + (position.y - mapAnchor.y) * mapZoom,
   });
   const displayedSystemId = state.level === "system" ? selection.system?.id : null;
+  const radarContactsV4=useMemo(()=>galaxyOperationalContactsV4({
+    systemId:displayedSystemId??null,
+    confirmedYear,
+    surveyedBodyIds:orbitalLog?.routes.galaxySurveys?.find(row=>row.systemId===displayedSystemId)?.bodyIds??[],
+    stationRecon:orbitalLog?.routes.stationReconV3,
+    orbitalReceipts:orbitalLog?.routes.orbitalSignals,
+  }),[displayedSystemId,confirmedYear,orbitalLog?.routes.galaxySurveys,
+    orbitalLog?.routes.stationReconV3,orbitalLog?.routes.orbitalSignals]);
   const systemSignals = displayedSystemId && orbitalLog ? orbitalSignalsInV175(displayedSystemId) : [];
   const patrolWatch = displayedSystemId
     ? trafficWatchForV3(orbitalLog?.routes.trafficWatchV3, displayedSystemId, confirmedYear)
@@ -767,6 +780,8 @@ export default function GalaxyMapPanel({
     if (!stage || typeof ResizeObserver === "undefined") return;
     const observer = new ResizeObserver(([entry]) => {
       if (!entry || entry.contentRect.height <= 0) return;
+      const pixels=Math.round(entry.contentRect.width);
+      setStagePixelWidth(previous=>Math.abs(previous-pixels)>2?pixels:previous);
       const nextAspect = Math.min(4, Math.max(0.75, entry.contentRect.width / entry.contentRect.height));
       const previousAspect = stageAspectRef.current;
       if (Math.abs(nextAspect - previousAspect) < 0.005) return;
@@ -1122,6 +1137,8 @@ export default function GalaxyMapPanel({
               selectedTrafficId={selectedTrafficId}
               onTrafficSelect={traceTraffic}
               preferredRoutes={new Set(itinerary?.segments.map(segment => segment.route.id) ?? [])}
+              radarContacts={radarContactsV4}
+              stagePixelWidth={stagePixelWidth}
             />
           ) : previewBody ? (
             <PlanetDossier
@@ -1171,11 +1188,14 @@ export default function GalaxyMapPanel({
                 data-flight-mode={flight.mode}
                 data-ship-flip={shipVisualPose.scaleX}
                 data-ship-rotation={shipVisualPose.rotationDegrees}
+                data-ship-role-v4={mapShipScaleV4.role}
+                data-ship-size-v4={mapShipScaleV4.widthPx}
                 style={{
                   "--ship-x": `${flight.position.x / stageAspect}%`,
                   "--ship-y": `${flight.position.y}%`,
                   "--ship-rotation": `${shipVisualPose.rotationDegrees}deg`,
                   "--ship-flip": shipVisualPose.scaleX,
+                  "--map-ship-width":mapShipScaleV4.widthPx+"px",
                 } as CSSProperties}
                 aria-label={`${selectedShip.name}, ${flightMessage}`}
               >
@@ -1380,6 +1400,27 @@ export default function GalaxyMapPanel({
             )}
           </div>
         </section>
+        {displayedSystemId && orbitalLog && (
+          <GalaxyOperationalRadarV4
+            systemName={selection.system?.name??displayedSystemId}
+            contacts={radarContactsV4}
+            position={flight.position}
+            aspect={stageAspect}
+            disabled={orbitalControlsDisabled}
+            onApproach={contact=>{
+              if(orbitalControlsDisabled||suspendedRef.current)return;
+              stageRef.current?.focus({preventScroll:true});
+              traceFlightTarget("radar-"+contact.id,contact.title,
+                galaxyFlightPointFromMapPosition(contact.position,stageAspectRef.current),
+                contact.kind==="signal");
+            }}
+            onInspectBody={bodyId=>{
+              if(suspendedRef.current)return;
+              const index=items.findIndex(item=>item.id===bodyId);
+              if(index>=0)focusItem(index);
+            }}
+          />
+        )}
         <div className={strategicStyles.atlasToggleRow}>
           <p>Archives interstellaires : 30 fronts ClanWars, réserves, stations et chronologies.</p>
           <button type="button" className={strategicStyles.atlasButton}
