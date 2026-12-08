@@ -16,9 +16,9 @@ test("V22 builds a reproducible eight-domain queue with unique production identi
   assert.equal(summary.tickets, first.length);
   assert.equal(summary.owners, new Set(first.map(item => item.kind + ":" + item.ownerId)).size);
   assert.deepEqual(Object.keys(summary.byKind).sort(), [
-    "acolyte", "clan-ship", "companion", "h ou nd", "house",
+    "acolyte", "clan-ship", "companion", "hound", "house",
     "mount", "personal-ship", "vehicle",
-  ].map(item=>item.replaceAll(" ","")).sort());
+  ].sort());
   assert.ok(Object.values(summary.byKind).every(count => count > 0));
   assert.equal(summary.certified1to1, 0,
     "planning records must never be treated as certified art");
