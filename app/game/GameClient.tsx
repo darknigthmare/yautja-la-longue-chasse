@@ -3128,7 +3128,9 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
           previous.escape.contacts.length !== checkpoint.escape.contacts.length ||
           previous.escape.contacts.some(contact => {
             const next = checkpoint.escape.contacts.find(item => item.id === contact.id);
-            return !next || (contact.status !== "active" && next.status === "active");
+            return !next || next.at !== contact.at ||
+              next.yV9 !== contact.yV9 || next.heightV9 !== contact.heightV9 ||
+              (contact.status !== "active" && next.status === "active");
           }) ||
           (Boolean(previous.escape.crewV6) !== Boolean(checkpoint.escape.crewV6)) ||
           (previous.escape.crewV6?.some(member => {
