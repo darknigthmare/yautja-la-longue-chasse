@@ -38,6 +38,7 @@ const dependencies = await build({
     'export { tribunalBlocksChroniclePromotionV147 } from "./app/game/systems/honorTribunalV147.ts";',
     'export { getChronicleRank } from "./app/game/systems/clanChronicle.ts";',
     'export { settleQueenHuntMissionV163 } from "./app/game/systems/queenHuntV163.ts";',
+    'export { huntCargoWasExtractedV1 } from "./app/game/systems/huntRetreatV1.ts";',
   ].join('\n'), resolveDir: fileURLToPath(new URL('../', import.meta.url)), loader: 'ts' },
   bundle: true, write: false, format: 'iife', globalName: 'ShipFlowDependencies', platform: 'node', logLevel: 'silent',
 });
