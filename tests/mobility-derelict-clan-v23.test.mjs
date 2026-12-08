@@ -134,8 +134,8 @@ test('V23 external tow handles a longer derelict with slower acceleration and st
  assert(Math.abs(heavy.heading)<Math.abs(noTow.heading),'a longer towed chassis turns less sharply');
  const yard=readFileSync('app/game/MobilityDrivingYard.tsx','utf8');
  assert.match(yard,/data-derelict-transported-v23/);
- assert.match(yard,/transform=\{\`rotate\(/);
- assert.match(yard,/x="-198" y="-23" width="118"/,
+ assert.match(yard,/data-articulated-trailer-v24/);
+ assert.match(yard,/x="-59" y="-25" width="118"/,
    'large derelict is depicted behind, not unrealistically on the short carrier deck');
 });
 
