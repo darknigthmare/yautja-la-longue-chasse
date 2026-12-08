@@ -692,6 +692,26 @@ export function boardingEscapeDockedV2(state: BoardingEscapeStateV2): boolean {
  * V2 intentionally distinguishes a captured prize, an intact ship left behind,
  * and a hull actually destroyed. Honour comes only from the existing code rules.
  */
+function resolvedCrewV6(base: ShipBoardingResultV1, escape: BoardingEscapeStateV2, safe: boolean):
+  Pick<ShipBoardingResultV1, "boardingCrewOutcomeV6"> {
+  if (!base.boardingCrewWitnessV6) {
+    if (escape.crewV6?.length) throw new Error("Unobserved companions cannot be awarded at departure.");
+    return {};
+  }
+  if (!escape.crewV6) throw new Error("The boarding crew must be physically accounted for.");
+  const receipt = boardingCrewOutcomeV6(base.boardingCrewWitnessV6, escape.crewV6, safe);
+  if (!receipt) throw new Error("Invalid companion extraction roster.");
+  return { boardingCrewOutcomeV6: receipt };
+}
+
+/** A real failed physical return loses any squad not confirmed on a safe ship. */
+export function resolveBoardingLostV6(base: ShipBoardingResultV1, approach: BoardingApproachV2,
+  escape: BoardingEscapeStateV2): ShipBoardingResultV1 {
+  if (escape.status !== "lost") throw new Error("Cannot call an unfinished return a loss.");
+  return { ...base, outcome: "lost", approach, shipFate: "undetermined",
+    returnedToAirlock: false, ...resolvedCrewV6(base, escape, false) };
+}
+
 export function resolveBoardingDepartureV2(
   base: ShipBoardingResultV1, departure: BoardingDepartureV2,
   approach: BoardingApproachV2, escape?: BoardingEscapeStateV2,
@@ -707,10 +727,12 @@ export function resolveBoardingDepartureV2(
     } } : {};
     if (departure === "claim") {
       if (escape.reactorDisarmedV5) throw new Error("A disarmed reactor cannot retroactively mint a captured prize.");
-      return { ...base, approach, shipFate: "prize", returnedToAirlock: true, ...contacts };
+      return { ...base, approach, shipFate: "prize", returnedToAirlock: true,
+        ...resolvedCrewV6(base, escape, true), ...contacts };
     }
     return { ...base, outcome: "extracted", approach, shipFate: "spared", returnedToAirlock: true,
-      ...(escape.reactorDisarmedV5 ? { reactorDisarmedV5: true } : {}), ...contacts };
+      ...(escape.reactorDisarmedV5 ? { reactorDisarmedV5: true } : {}),
+      ...resolvedCrewV6(base, escape, true), ...contacts };
   }
   if (!escape || escape.mission !== "sabotage" || escape.method === "none" || escape.status === "running" ||
     (escape.status === "docked" && !boardingEscapeDockedV2(escape))) {
@@ -725,6 +747,7 @@ export function resolveBoardingDepartureV2(
     escapeSeconds: Math.round(escape.secondsTotal - escape.secondsLeft),
     escapeIntegrity: escape.integrity,
     returnedToAirlock,
+    ...resolvedCrewV6(base, escape, returnedToAirlock),
     ...(escape.contacts.length ? { returnContactsV3: {
       evaded: escape.contacts.filter(c => c.status === "evaded").length,
       repelled: escape.contacts.filter(c => c.status === "repelled").length,
@@ -748,6 +771,7 @@ export function resolveBoardingWithdrawalV3(
   return {
     ...base, outcome: returnedToAirlock ? "withdrawn" : "lost",
     shipFate: "undetermined", approach, returnedToAirlock,
+    ...resolvedCrewV6(base, escape, returnedToAirlock),
     ...(escape.contacts.length ? { returnContactsV3: {
       evaded: escape.contacts.filter(c => c.status === "evaded").length,
       repelled: escape.contacts.filter(c => c.status === "repelled").length,
