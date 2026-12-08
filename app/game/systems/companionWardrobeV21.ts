@@ -4,6 +4,8 @@ import { isRareHuntCompanionV1 } from "./rareHuntCompanionsV1";
 import { knownYoungBloodProfileV1 } from "./knownYoungBloodCompanionsV1";
 import { applyCompanionArmorDyesV22, normalizeCompanionArmorDyesV22,
   sameCompanionArmorDyesV22, type CompanionArmorDyesV22 } from "./companionArmorDyesV22";
+import { applyCompanionArmorDetailsV23, normalizeCompanionArmorDetailsV23,
+  sameCompanionArmorDetailsV23, type CompanionArmorDetailsV23 } from "./companionArmorDetailsV23";
 
 /** V21 — Personal appearance of original, genuinely recruited Yautja allies.
  * These are existing-rig pigments and dread arrangements, NOT new body parts,
@@ -22,6 +24,8 @@ export interface CompanionWardrobeStyleV21 {
   laserColorId: typeof WARDROBE_LASER_TINTS_V21[number];
   /** V22: optional dyes of already owned/rendered armor plates. No new gear. */
   plateColorsV22?: CompanionArmorDyesV22;
+  /** V23: secondary straps, engravings and polished/matte finish on real plates. */
+  plateDetailsV23?: CompanionArmorDetailsV23;
 }
 export interface CompanionWardrobeRecordV21 { id: string; style: CompanionWardrobeStyleV21 }
 /** Four original clan display recipes, not items or Enforcer/Bad Blood status. */
@@ -58,20 +62,24 @@ export const isOriginalYautjaWardrobeEligibleV21 = (id: unknown): id is string =
 
 export function normalizeCompanionWardrobeStyleV21(value: unknown): CompanionWardrobeStyleV21 | null {
   const hasPlateColors=pureRecord(value) && Object.hasOwn(value,"plateColorsV22");
+  const hasPlateDetails=pureRecord(value) && Object.hasOwn(value,"plateDetailsV23");
   if (!pureRecord(value) ||
     !exact(value, ["dreadStyleId", "dreadTintId", "armorTintId", "laserColorId",
-      ...(hasPlateColors?["plateColorsV22"]:[])]) ||
+      ...(hasPlateColors?["plateColorsV22"]:[]),
+      ...(hasPlateDetails?["plateDetailsV23"]:[])]) ||
     !(WARDROBE_DREAD_STYLES_V21 as readonly unknown[]).includes(value.dreadStyleId) ||
     !(WARDROBE_DREAD_TINTS_V21 as readonly unknown[]).includes(value.dreadTintId) ||
     !(WARDROBE_ARMOR_TINTS_V21 as readonly unknown[]).includes(value.armorTintId) ||
     !(WARDROBE_LASER_TINTS_V21 as readonly unknown[]).includes(value.laserColorId)) return null;
   const plateColorsV22=hasPlateColors ? normalizeCompanionArmorDyesV22(value.plateColorsV22) : null;
-  if (hasPlateColors && !plateColorsV22) return null;
+  const plateDetailsV23=hasPlateDetails ? normalizeCompanionArmorDetailsV23(value.plateDetailsV23) : null;
+  if ((hasPlateColors && !plateColorsV22) || (hasPlateDetails && !plateDetailsV23)) return null;
   return { dreadStyleId:value.dreadStyleId as CompanionWardrobeStyleV21["dreadStyleId"],
     dreadTintId:value.dreadTintId as CompanionWardrobeStyleV21["dreadTintId"],
     armorTintId:value.armorTintId as CompanionWardrobeStyleV21["armorTintId"],
     laserColorId:value.laserColorId as CompanionWardrobeStyleV21["laserColorId"],
-    ...(hasPlateColors ? {plateColorsV22:plateColorsV22!} : {}) };
+    ...(hasPlateColors ? {plateColorsV22:plateColorsV22!} : {}),
+    ...(hasPlateDetails ? {plateDetailsV23:plateDetailsV23!} : {}) };
 }
 
 export function companionWardrobeBaseV21(appearance: HunterAppearance): CompanionWardrobeStyleV21 {
@@ -87,17 +95,19 @@ export function companionWardrobeBaseV21(appearance: HunterAppearance): Companio
 export function companionWardrobeAppearanceV21(base: HunterAppearance,
   style: CompanionWardrobeStyleV21 | null | undefined): HunterAppearance {
   if (!style || !normalizeCompanionWardrobeStyleV21(style)) return base;
-  return applyCompanionArmorDyesV22({ ...base,
+  const baseWithPrimary=applyCompanionArmorDyesV22({ ...base,
     dreadStyleId:style.dreadStyleId,
     dreadTintId:style.dreadTintId,
     armorTintId:style.armorTintId,
     laserColorId:style.laserColorId }, style.plateColorsV22);
+  return applyCompanionArmorDetailsV23(baseWithPrimary,style.plateDetailsV23);
 }
 
 export function companionWardrobeEqualV21(a: CompanionWardrobeStyleV21, b: CompanionWardrobeStyleV21): boolean {
   return a.dreadStyleId === b.dreadStyleId && a.dreadTintId === b.dreadTintId &&
     a.armorTintId === b.armorTintId && a.laserColorId === b.laserColorId &&
-    sameCompanionArmorDyesV22(a.plateColorsV22,b.plateColorsV22);
+    sameCompanionArmorDyesV22(a.plateColorsV22,b.plateColorsV22) &&
+    sameCompanionArmorDetailsV23(a.plateDetailsV23,b.plateDetailsV23);
 }
 
 export const companionWardrobeForV21 = (
