@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import HunterRigPreview from "./HunterRigPreview";
+import type { HunterRigPose } from "./hunterRig";
 import type { HunterAppearance, Loadout } from "./types";
 import { COMPANION_ARMOR_DYE_PIECES_V22 } from "./systems/companionArmorDyesV22";
 import {
@@ -12,6 +13,10 @@ import {
 } from "./systems/companionWardrobeV21";
 import styles from "./CompanionWardrobePanelV21.module.css";
 
+const RIG_POSES_V22: readonly {id:HunterRigPose;label:string}[] = [
+  {id:"idle",label:"Repos"}, {id:"run",label:"Course"}, {id:"jump",label:"Saut"},
+  {id:"fall",label:"Chute"}, {id:"climb",label:"Escalade"}, {id:"extract",label:"Extraction"},
+];
 const dreadNames: Record<CompanionWardrobeStyleV21["dreadStyleId"], string> = {
   classic:"Classiques", ringed:"Cerclées", braided:"Tressées", veteran:"Vétéran",
   elder:"Anciennes", temple:"Temple", feral:"Feral", huntress:"Chasseuse",
@@ -36,6 +41,8 @@ export default function CompanionWardrobePanelV21({
 }) {
   const [open,setOpen]=useState(false);
   const [unmaskedPreview,setUnmaskedPreview]=useState(false);
+  const [rigPose,setRigPose]=useState<HunterRigPose>("idle");
+  const [rigPhase,setRigPhase]=useState(0);
   const [pending,setPending]=useState<CompanionWardrobeStyleV21 | null>(null);
   const original=companionWardrobeBaseV21(appearance);
   const retained=saved??original;
@@ -59,10 +66,24 @@ export default function CompanionWardrobePanelV21({
           data-acolyte-face-preview={id}/>
         Examiner le visage original sans biomask (aperçu seulement, masque équipé inchangé)
       </label>
+      <div className={styles.rigControls} data-acolyte-pose-preview={id}>
+        <label>Posture du rig
+          <select value={rigPose} onChange={event=>{
+            const next=RIG_POSES_V22.find(item=>item.id===event.target.value);
+            if(next)setRigPose(next.id);
+          }}>
+            {RIG_POSES_V22.map(item=><option key={item.id} value={item.id}>{item.label}</option>)}
+          </select>
+        </label>
+        <label>Phase de mouvement · {Math.round(rigPhase*100)} %
+          <input type="range" min={0} max={1} step={0.05} value={rigPhase}
+            onChange={event=>setRigPhase(Number(event.target.value))}/>
+        </label>
+      </div>
       <div className={styles.previews} aria-label="Aperçu de la tenue en deux directions">
-        <figure><HunterRigPreview appearance={preview} {...loadout} size={160} pose="idle" phase={0} speed={0} maskWorn={!unmaskedPreview}
+        <figure><HunterRigPreview appearance={preview} {...loadout} size={160} pose={rigPose} phase={rigPhase} speed={0} maskWorn={!unmaskedPreview}
           facing={1} label={name}/><figcaption>Vue vers la droite</figcaption></figure>
-        <figure><HunterRigPreview appearance={preview} {...loadout} size={160} pose="idle" phase={0} speed={0} maskWorn={!unmaskedPreview}
+        <figure><HunterRigPreview appearance={preview} {...loadout} size={160} pose={rigPose} phase={rigPhase} speed={0} maskWorn={!unmaskedPreview}
           facing={-1} label={name}/><figcaption>Vue vers la gauche</figcaption></figure>
       </div>
       <div className={styles.presets} role="group" aria-label="Ensembles du clan">
