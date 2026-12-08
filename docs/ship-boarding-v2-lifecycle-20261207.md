@@ -978,3 +978,11 @@ contourner l'absence de passage.
 La première tranche V12 est maintenant reliée : impacts hostiles sur le captif dans le vrai HuntCanvas, suivi physique partagé des captifs/acolytes jusqu'au pont et au sas, portage unique, reprise compatible avec les anciens doubles portages, exposition des corps aux dangers et corrections des consoles/désarmement. **177 tests locaux passent**, ainsi que le contrôle TypeScript complet. Un script reproductible vérifie quatre scénarios clavier du vrai composant de retour.
 
 La description détaillée, les commandes exécutées, la fixture historique et les limites sont dans [le rapport V12](ship-boarding-v12-validation-20261208.md). Le manifeste distingue désormais les contrôles locaux exécutés des validations encore attendues. La même instance d'IA native pendant la fuite, les ascenseurs dynamiques, les prises/épaves, les assets 1:1 et la campagne navigateur complète restent ouverts ; le plan V12–V15 ci-dessus demeure valable pour ces parties non livrées.
+
+## Lots de continuité V13–V14 — état du 8 décembre 2026
+
+Le [lot V13](ship-boarding-v13-validation-20261208.md) conserve maintenant le même HuntCanvas entre l'objectif, la décision et le retour, avec ses corps, IA, projectiles, blessures et mécanismes de sas/réacteur. Son enveloppe native version 2 reprend la décision ou le retour ; les anciens retours version 1 restent compatibles.
+
+Le [lot V14](ship-boarding-v14-validation-20261208.md) ajoute la reprise du combat initial de route dans une enveloppe version 3. L'écriture initiale précède la simulation, l'équipement engagé reste figé après rechargement, les refus d'écriture bloquent le combat et la mort finale est réglée avant le débrief. La rencontre engagée ne peut plus être remise à neuf par un relais ou par l'effacement de son point depuis la carte ; son repli reste physique jusqu'au sas.
+
+Les régressions locales comptent **260 tests réussis** dans 19 fichiers. Le rapport V14 conserve les commandes, les autres contrôles exécutés et les limites du parcours navigateur. Les ascenseurs dynamiques, la navigation globale, les droits de prise, les épaves, les cinématiques approuvées et la qualification de la campagne complète restent dans la feuille de route. La PR #270 demeure en brouillon.

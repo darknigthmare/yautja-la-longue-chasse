@@ -416,6 +416,9 @@ interface HuntCanvasProps {
   onBoardingCheckpointV13?(persistence: HuntPersistencePayload, session: BoardingNativeSessionV13): boolean;
   onBoardingFinishV13?(event: { report: MissionResult; escape: BoardingEscapeStateV2 }): void;
   onBoardingSuspendV13?(): void;
+  /** Presence gives the boarding host durable ownership of the outbound hunt. */
+  onBoardingHuntCheckpointV14?(persistence: HuntPersistencePayload): boolean;
+  onBoardingHuntFinishV14?(report: MissionResult): void;
   encounterRun: number;
   insertionPlan?: PlanetInsertionPlan;
   /** Session identity is renewed when ownership of a suspended hunt is claimed. */
@@ -2857,7 +2860,7 @@ function persistencePayloadFor(state: GameState): HuntPersistencePayload | null 
   if (!snapshot) return null;
   return {
     snapshot,
-    retryCheckpoint: !state.boardingReturnV13 && state.lastCheckpoint
+    retryCheckpoint: !boardingNativeHuntLifecycleV14.has(state) && !state.boardingReturnV13 && state.lastCheckpoint
       ? serializeActiveHuntCheckpoint(
           state.lastCheckpoint,
           state.nextCheckpointIndex,
@@ -12808,13 +12811,75 @@ function stepHuntCustomExtensionsV1(state: GameState, mission: MissionDefinition
 /** Durable ownership belongs to the boarding host, never to the planetary sidecar. */
 const boardingNativePersistenceV13 = new WeakMap<GameState, () => boolean>();
 
+interface BoardingNativeHuntLifecycleV14 {
+  checkpoint: (payload: HuntPersistencePayload) => boolean;
+  finish: (report: MissionResult) => void;
+  elapsed: number;
+  key: string | null;
+  finished: boolean;
+}
+const boardingNativeHuntLifecycleV14 = new WeakMap<GameState, BoardingNativeHuntLifecycleV14>();
+
+/** Only a route-owned native hunt opts into irreversible combat and outbound saves. */
+function attachBoardingNativeHuntLifecycleV14(state: GameState,
+  checkpoint: BoardingNativeHuntLifecycleV14["checkpoint"],
+  finish: BoardingNativeHuntLifecycleV14["finish"]): boolean {
+  if (!state.nativeBoardingV13 || !state.customLevel?.id.startsWith("ship-boarding-")) return false;
+  boardingNativeHuntLifecycleV14.set(state, { checkpoint, finish, elapsed: state.elapsed, key: null, finished: false });
+  return true;
+}
+
+/** Discrete combat changes are saved immediately; motion and cooling clocks use the periodic save. */
+function boardingNativeHuntPersistenceKeyV14(state: GameState): string {
+  return JSON.stringify([
+    state.phase, state.damageTaken, state.kills, state.scans, state.supportKills, state.secondWindUsed,
+    state.player.health, state.player.medicomps, state.player.weaponAmmo,
+    medicompPersistenceKey(state.player), state.nextProjectileId, state.arsenal.sequence,
+    state.arsenal.slots.map(slot => slot.charges), state.nextCheckpointIndex,
+    [...state.completedObjectives], state.boardingRaisedAlertIdsV13,
+    state.enemies.map(enemy => [enemy.id, enemy.health, enemy.alive, enemy.active, enemy.scanned]),
+    [state.boss.health, state.boss.alive, state.boss.active, state.boss.scanned],
+    state.insertion.companions.map(member => [member.id, member.health, member.status, member.order]),
+    state.boardingCaptivesV10?.map(actor => [actor.id, actor.health, actor.status]),
+    state.trophyCarried, state.trophyClaim?.id,
+    state.regularTrophyDrops.map(drop => [drop.id, drop.collected]),
+  ]);
+}
+
+/** Refusal freezes these exact actors. A retry records them without healing or rebuilding the hull. */
+function checkpointBoardingNativeHuntV14(state: GameState, force = false): boolean {
+  const lifecycle = boardingNativeHuntLifecycleV14.get(state);
+  if (!lifecycle || lifecycle.finished || state.phase === "dead" || state.phase === "finished") return false;
+  if (state.boardingReturnV13) return true;
+  if (state.boardingCheckpointBlockedV13 && !force) return false;
+  const key = boardingNativeHuntPersistenceKeyV14(state);
+  if (!force && lifecycle.key === key && state.elapsed - lifecycle.elapsed < 15) return true;
+  const payload = persistencePayloadFor(state);
+  let accepted = false;
+  try { accepted = payload !== null && lifecycle.checkpoint(payload) === true; } catch { /* Treat a failed write as a refusal. */ }
+  if (accepted) {
+    lifecycle.key = key;
+    lifecycle.elapsed = state.elapsed;
+    state.boardingCheckpointBlockedV13 = false;
+  } else {
+    state.boardingCheckpointBlockedV13 = true;
+    state.paused = true;
+    announce(state, "Point de reprise refusé. Réessaie l'enregistrement avant de reprendre l'abordage.", 8, "tactical");
+  }
+  return accepted;
+}
+
 function retryBoardingNativeCheckpointV13(state: GameState): boolean {
-  if (!state.boardingReturnV13 || !state.boardingCheckpointBlockedV13 ||
+  if ((!state.boardingReturnV13 && !boardingNativeHuntLifecycleV14.has(state)) || !state.boardingCheckpointBlockedV13 ||
       state.phase === "dead" || state.phase === "finished") return false;
-  if (boardingNativePersistenceV13.get(state)?.() === false) return false;
+  const accepted = state.boardingReturnV13 ? boardingNativePersistenceV13.get(state)?.() !== false
+    : checkpointBoardingNativeHuntV14(state, true);
+  if (!accepted) return false;
   state.boardingCheckpointBlockedV13 = false;
   state.paused = true;
-  announce(state, "Point de reprise confirmé. Reprends l'évacuation lorsque tu es prêt.", 5, "tactical");
+  announce(state, state.boardingReturnV13
+    ? "Point de reprise confirmé. Reprends l'évacuation lorsque tu es prêt."
+    : "Point de reprise confirmé. Reprends l'abordage lorsque tu es prêt.", 5, "tactical");
   return true;
 }
 
@@ -12980,6 +13045,36 @@ function stepBoardingNativeReturnV13(
 }
 
 function stepGame(
+  state: GameState,
+  mission: MissionDefinition,
+  loadout: Loadout,
+  inventory: PlayerInventory,
+  appearance: HunterAppearance,
+  difficulty: DifficultyId,
+  input: InputHub,
+  delta: number,
+  finish: (result: MissionResult) => void,
+): void {
+  const lifecycle = boardingNativeHuntLifecycleV14.get(state);
+  if (lifecycle && !state.boardingReturnV13 && lifecycle.key === null &&
+      (state.boardingCheckpointBlockedV13 || !checkpointBoardingNativeHuntV14(state, true))) {
+    input.pressed.clear();
+    return;
+  }
+  stepHuntSimulation(state, mission, loadout, inventory, appearance, difficulty, input, delta, finish);
+  if (!lifecycle || state.boardingReturnV13 || lifecycle.finished) return;
+  if (state.phase === "dead") {
+    // Second Wind has already run in hurtPlayer. This encounter cannot be rewound to a living archive.
+    lifecycle.finished = true;
+    state.failureReported = true;
+    state.paused = true;
+    lifecycle.finish(resultFor(state, mission, difficulty, "failed"));
+    return;
+  }
+  checkpointBoardingNativeHuntV14(state);
+}
+
+function stepHuntSimulation(
   state: GameState,
   mission: MissionDefinition,
   loadout: Loadout,
@@ -13213,6 +13308,8 @@ export default function HuntCanvas({
   onBoardingCheckpointV13,
   onBoardingFinishV13,
   onBoardingSuspendV13,
+  onBoardingHuntCheckpointV14,
+  onBoardingHuntFinishV14,
   encounterRun,
   insertionPlan,
   insertionRunId,
@@ -13258,6 +13355,7 @@ export default function HuntCanvas({
     boardingCaptivesV10?.map(actor=>({...actor})) ?? []);
   const isShipBoardingHost = frozenCustomLevel?.id.startsWith("ship-boarding-") === true;
   const [frozenNativeBoardingV13] = useState(() => nativeBoardingV13 && isShipBoardingHost);
+  const [frozenNativeHuntV14] = useState(() => frozenNativeBoardingV13 && !!onBoardingHuntCheckpointV14);
   const [frozenPreyContinuityV1] = useState(() => preyContinuityV1 ?? null);
   const [frozenInsertion] = useState(() => normalizePlanetInsertionPlan(insertionPlan) ?? { ...DEFAULT_PLAN });
   const [frozenHound] = useState(() => {
@@ -13276,10 +13374,12 @@ export default function HuntCanvas({
   const previouslyFocusedRef = useRef<HTMLElement | null>(null);
   const finishRef = useRef(onFinish);
   const nativeBoardingCallbacksRefV13 = useRef({ onBoardingDecisionV13, onBoardingStateV13,
-    onBoardingCheckpointV13, onBoardingFinishV13, onBoardingSuspendV13 });
+    onBoardingCheckpointV13, onBoardingFinishV13, onBoardingSuspendV13,
+    onBoardingHuntCheckpointV14, onBoardingHuntFinishV14 });
   const nativeBoardingInputRefV13 = useRef(boardingInputV13);
+  const nativeBoardingPendingReturnRefV13 = useRef(boardingReturnRequestV13);
   const nativeBoardingRequestSeenRefV13 = useRef<number | null>(null);
-  const beginBoardingReturnRefV13 = useRef<(request: BoardingNativeReturnRequestV13) => void>(() => undefined);
+  const beginBoardingReturnRefV13 = useRef<((request: BoardingNativeReturnRequestV13) => void) | null>(null);
   const retryBoardingCheckpointRefV13 = useRef<() => void>(() => undefined);
   const customEscortRefV1 = useRef(onCustomEscortV1);
   const abortRef = useRef(onAbort);
@@ -13342,12 +13442,15 @@ export default function HuntCanvas({
 
   useEffect(() => {
     nativeBoardingCallbacksRefV13.current = { onBoardingDecisionV13, onBoardingStateV13,
-      onBoardingCheckpointV13, onBoardingFinishV13, onBoardingSuspendV13 };
+      onBoardingCheckpointV13, onBoardingFinishV13, onBoardingSuspendV13,
+      onBoardingHuntCheckpointV14, onBoardingHuntFinishV14 };
     nativeBoardingInputRefV13.current = boardingInputV13;
   }, [onBoardingDecisionV13, onBoardingStateV13, onBoardingCheckpointV13, onBoardingFinishV13,
-    onBoardingSuspendV13, boardingInputV13]);
+    onBoardingSuspendV13, onBoardingHuntCheckpointV14, onBoardingHuntFinishV14, boardingInputV13]);
   useEffect(() => {
-    if (!boardingReturnRequestV13 || nativeBoardingRequestSeenRefV13.current === boardingReturnRequestV13.id) return;
+    nativeBoardingPendingReturnRefV13.current = boardingReturnRequestV13;
+    if (!boardingReturnRequestV13 || !beginBoardingReturnRefV13.current ||
+        nativeBoardingRequestSeenRefV13.current === boardingReturnRequestV13.id) return;
     nativeBoardingRequestSeenRefV13.current = boardingReturnRequestV13.id;
     beginBoardingReturnRefV13.current(boardingReturnRequestV13);
   }, [boardingReturnRequestV13]);
@@ -13400,8 +13503,8 @@ export default function HuntCanvas({
 
   const huntDialogOpen = !externallyPaused && (
     (missionOpeningOpen && assetsReady) ||
-    (ui.paused && ui.phase !== "dead" && ui.phase !== "finished") ||
-    ui.phase === "dead");
+    (!missionOpeningOpen && ui.paused && ui.phase !== "dead" && ui.phase !== "finished") ||
+    (ui.phase === "dead" && !frozenNativeHuntV14));
 
   useEffect(() => {
     if (!huntDialogOpen) return;
@@ -13471,7 +13574,7 @@ export default function HuntCanvas({
         fallbackFocusTarget?.focus({ preventScroll: true });
       }
     };
-  }, [huntDialogOpen, missionOpeningOpen]);
+  }, [huntDialogOpen, missionOpeningOpen, ui.boardingCheckpointBlockedV13]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -13534,16 +13637,17 @@ export default function HuntCanvas({
       game.paused = true;
       window.queueMicrotask(() => resumeFailureRef.current?.());
     }
-    // A presentation gate never advances the simulation and never rewrites a save.
+    // The presentation gate never advances the simulation. Native boarding first records its real insertion.
     // Any native/legacy resume (including a passage checkpoint) skips this briefing.
     const openingRunId = `${mission.id}:${encounterRun}`;
     let openingActive = !invalidResume && resumeSnapshot == null &&
       resumeRetryCheckpoint == null && openingSeenRunRef.current !== openingRunId;
+    let openingInterruptedV14 = false;
     if (resumeSnapshot != null || resumeRetryCheckpoint != null) openingSeenRunRef.current = openingRunId;
     missionOpeningActiveRef.current = openingActive;
     setMissionOpeningOpen(openingActive);
     dismissMissionOpeningRef.current = () => {
-      if (!openingActive) return;
+      if (!openingActive || game.boardingCheckpointBlockedV13) return;
       openingActive = false;
       openingSeenRunRef.current = openingRunId;
       missionOpeningActiveRef.current = false;
@@ -14127,7 +14231,7 @@ export default function HuntCanvas({
     const restart = () => {
       // V155: a Hardcore death is final; the retry and relay are never offered.
       if (hardcoreHunt && game.phase === "dead") return;
-      if (game.boardingReturnV13) return;
+      if (game.boardingReturnV13 || boardingNativeHuntLifecycleV14.has(game)) return;
       const retryFromCheckpoint = Boolean(game.lastCheckpoint);
       const visitedBeforeRetry = game.visitedScreenIds;
       const explorationBeforeRetry = game.exploration;
@@ -14189,10 +14293,25 @@ export default function HuntCanvas({
     let nativeDecisionNotifiedV13 = false;
     const attachNativeBoardingPersistenceV13 = () => {
       if (!game.nativeBoardingV13) return;
+      if (frozenNativeHuntV14 && !invalidResume) attachBoardingNativeHuntLifecycleV14(game, payload => {
+        const accepted = nativeBoardingCallbacksRefV13.current.onBoardingHuntCheckpointV14?.(payload) === true;
+        if (accepted) {
+          lastRitePersistenceKey = ritePersistenceKeyV77(game.huntRites);
+          lastPersistedWristcomp = game.wristcomp;
+          lastPodPersistenceKey = huntPodRecoveryPersistenceKey(game.insertion.podRecovery);
+          lastMedicompPersistenceKey = medicompPersistenceKey(game.player);
+          lastPersistedElapsed = game.elapsed;
+          lastPersistedCheckpointIndex = game.nextCheckpointIndex;
+        }
+        return accepted;
+      }, report => {
+        (nativeBoardingCallbacksRefV13.current.onBoardingHuntFinishV14 ?? finishRef.current)(report);
+      });
       boardingNativePersistenceV13.set(game, () => {
         const session = game.boardingReturnV13;
+        if (!session) return checkpointBoardingNativeHuntV14(game, true);
         const payload = persistencePayloadFor(game);
-        if (!session || !payload) return false;
+        if (!payload) return false;
         const accepted = nativeBoardingCallbacksRefV13.current.onBoardingCheckpointV13?.(payload, session) !== false;
         if (accepted) {
           lastPersistedElapsed = game.elapsed;
@@ -14229,7 +14348,11 @@ export default function HuntCanvas({
       setUi(snapshot(game, mission));
     };
     retryBoardingCheckpointRefV13.current = () => {
-      retryBoardingNativeCheckpointV13(game);
+      const accepted = retryBoardingNativeCheckpointV13(game);
+      if (accepted && openingActive && !openingInterruptedV14) {
+        game.paused = false;
+        lastObservedPaused = false;
+      }
       input.pressed.clear(); input.keyboardHeld.clear(); input.touchHeld.clear(); input.gamepadHeld.clear();
       input.gamepadNeedsNeutral = true; input.gamepadDialogActions.length = 0;
       if (game.boardingReturnV13) nativeBoardingCallbacksRefV13.current.onBoardingStateV13?.(game.boardingReturnV13, game.paused);
@@ -14239,18 +14362,21 @@ export default function HuntCanvas({
       handler: ((payload: HuntPersistencePayload) => void) | undefined,
     ) => {
       emitExploration();
-      const payload = persistencePayloadFor(game);
-      if (!payload) return;
-      if (game.boardingReturnV13) {
+      if (game.boardingReturnV13 || boardingNativeHuntLifecycleV14.has(game)) {
+        if (game.phase === "dead" || game.phase === "finished") return;
         if (game.boardingCheckpointBlockedV13) return;
         if (boardingNativePersistenceV13.get(game)?.() === false) {
           game.boardingCheckpointBlockedV13 = true;
           game.paused = true;
-          announce(game, "Point de reprise refusé. Réessaie l'enregistrement avant de reprendre l'évacuation.", 8, "tactical");
+          announce(game, "Point de reprise refusé. Réessaie l'enregistrement avant de reprendre l'abordage.", 8, "tactical");
           setUi(snapshot(game, mission));
           return;
         }
-      } else handler?.(payload);
+      } else {
+        const payload = persistencePayloadFor(game);
+        if (!payload) return;
+        handler?.(payload);
+      }
       lastRitePersistenceKey = ritePersistenceKeyV77(game.huntRites);
       lastPersistedWristcomp = game.wristcomp;
       lastPodPersistenceKey = huntPodRecoveryPersistenceKey(game.insertion.podRecovery);
@@ -14286,6 +14412,7 @@ export default function HuntCanvas({
     requestAbortRef.current = () => {
       // V155: abandoning cannot turn a Hardcore death into an interrupted hunt.
       if (hardcoreHunt && game.phase === "dead") return;
+      if (game.boardingCheckpointBlockedV13 || boardingNativeHuntLifecycleV14.has(game) && game.phase === "dead") return;
       if (game.boardingReturnV13) return;
       input.pressed.clear();
       if (game.player.cloaked) {
@@ -14325,11 +14452,13 @@ export default function HuntCanvas({
     requestSuspendRef.current = () => {
       if (game.phase === "dead" || game.phase === "finished") return;
       input.pressed.clear();
+      input.keyboardHeld.clear(); input.touchHeld.clear(); input.gamepadHeld.clear();
+      input.gamepadNeedsNeutral = true; input.gamepadDialogActions.length = 0;
       game.paused = true;
       game.jumpAssist = freshJumpAssistState({ requireRelease: true });
       lastObservedPaused = true;
       if (game.nativeBoardingV13) {
-        if (!game.boardingReturnV13) return;
+        if (!game.boardingReturnV13 && !boardingNativeHuntLifecycleV14.has(game)) return;
         const accepted = boardingNativePersistenceV13.get(game)?.() !== false;
         game.boardingCheckpointBlockedV13 = !accepted;
         setUi(snapshot(game, mission));
@@ -14470,6 +14599,7 @@ export default function HuntCanvas({
       }
     };
     const onBlur = () => {
+      if (openingActive) openingInterruptedV14 = true;
       game.plasmaLock = null;
       game.jumpAssist = freshJumpAssistState({ requireRelease: true });
       input.gamepadDialogActions = [];
@@ -14549,6 +14679,7 @@ export default function HuntCanvas({
         accumulator = 0;
         const interruption = pollGamepad(input);
         if (interruption && !game.paused) {
+          openingInterruptedV14 = true;
           game.paused = true;
           lastObservedPaused = true;
           setUi(snapshot(game, mission));
@@ -14613,8 +14744,8 @@ export default function HuntCanvas({
       if (game.phase !== lastObservedPhase) {
         lastObservedPhase = game.phase;
         if (game.phase === "dead") {
-          invalidateHuntRef.current?.();
-          // The sidecar is retired first; the session still knows the mission.
+          if (!boardingNativeHuntLifecycleV14.has(game)) invalidateHuntRef.current?.();
+          // A route-owned boarding settles its own archive; Hardcore still receives the real death.
           if (hardcoreHunt) hardcoreDeathRef.current?.();
         }
       }
@@ -14653,6 +14784,15 @@ export default function HuntCanvas({
       }
       frameId = requestAnimationFrame(frame);
     };
+    // A resumed decision may be clicked while this lazy Canvas is still mounting.
+    // Consume its request only after the actual restored world and callbacks exist.
+    const pendingNativeReturnV13 = nativeBoardingPendingReturnRefV13.current;
+    if (!invalidResume && pendingNativeReturnV13 &&
+        nativeBoardingRequestSeenRefV13.current !== pendingNativeReturnV13.id) {
+      publishNativeDecisionV13();
+      nativeBoardingRequestSeenRefV13.current = pendingNativeReturnV13.id;
+      beginBoardingReturnRefV13.current(pendingNativeReturnV13);
+    }
     frameId = requestAnimationFrame(frame);
 
     return () => {
@@ -14682,9 +14822,10 @@ export default function HuntCanvas({
       requestAbortRef.current = () => undefined;
       requestRetreatRefV1.current = () => undefined;
       requestSuspendRef.current = () => undefined;
-      beginBoardingReturnRefV13.current = () => undefined;
+      beginBoardingReturnRefV13.current = null;
       retryBoardingCheckpointRefV13.current = () => undefined;
       boardingNativePersistenceV13.delete(game);
+      boardingNativeHuntLifecycleV14.delete(game);
       pauseForHostRef.current = () => undefined;
       companionCommandRef.current = () => undefined;
       podCommandRef.current = () => undefined;
@@ -14699,6 +14840,7 @@ export default function HuntCanvas({
     frozenHeavyWear,
     frozenCustomLevel,
     frozenNativeBoardingV13,
+    frozenNativeHuntV14,
     frozenBoardingCaptivesV10,
     frozenPreyContinuityV1,
     hardcoreHunt,
@@ -14804,6 +14946,9 @@ export default function HuntCanvas({
     "--hunt-sky": mission.palette.sky,
     color: styles.shell.color,
     fontFamily: styles.shell.fontFamily,
+    // Boarding handoffs own layer 2147483000. Their body portal must sit just
+    // above that owner, while planetary dialogs retain the stylesheet layer.
+    ...(isShipBoardingHost ? { zIndex: 2_147_483_001 } : {}),
   } as CSSProperties;
   const hasLocalMap = mission.id === PILOT_MISSION_ID || mission.id === ICE_MISSION_ID ||
     isExpansionExplorationMission(mission.id);
@@ -15195,7 +15340,7 @@ export default function HuntCanvas({
                 rite.
               </p>
               {ui.boardingCheckpointBlockedV13 && <p role="alert" style={styles.modalCopy}>
-                Le point de reprise n’a pas été enregistré. Réessaie la sauvegarde avant de reprendre l’évacuation.
+                Le point de reprise n’a pas été enregistré. Réessaie la sauvegarde avant de reprendre l’abordage.
               </p>}
               <FieldPackV112 {...ui.fieldPackV112} onAction={(action,id)=>fieldPackActionRefV112.current(action,id)}/>
               {companionOrders()}
@@ -15214,7 +15359,7 @@ export default function HuntCanvas({
                   style={styles.primaryButton}>
                   Réessayer la sauvegarde
                 </button>}
-                {(!frozenNativeBoardingV13 || ui.boardingReturnActiveV13 && !!onBoardingSuspendV13) && <button
+                {(!frozenNativeBoardingV13 || (ui.boardingReturnActiveV13 || frozenNativeHuntV14) && !!onBoardingSuspendV13) && <button
                   type="button"
                   onClick={() => requestSuspendRef.current()}
                   style={styles.secondaryButton}
@@ -15233,6 +15378,7 @@ export default function HuntCanvas({
                   type="button"
                   onClick={() => requestAbortRef.current()}
                   style={styles.ghostButton}
+                  disabled={ui.boardingCheckpointBlockedV13}
                 >
                   {isShipBoardingHost ? "Décrocher et regagner le sas d'amarrage" : "Abandonner la chasse"}
                 </button>}
@@ -15278,7 +15424,7 @@ export default function HuntCanvas({
           </HuntViewportDialogV79>
         ) : null}
 
-        {!externallyPaused && ui.phase === "dead" ? (
+        {!externallyPaused && ui.phase === "dead" && !frozenNativeHuntV14 ? (
           <div style={styles.modalBackdrop} data-hunt-dialog-backdrop>
             <div
               ref={huntDialogRef}
@@ -15561,9 +15707,16 @@ export default function HuntCanvas({
             <p>{opening.context}</p>
             <ol>{opening.steps.map(step => <li key={step.id}>{step.label}</li>)}</ol>
             <p className={presentationStyles.openingHint}>Prends le temps de lire. La chasse et son horloge attendent ton départ.</p>
+            {ui.boardingCheckpointBlockedV13 && <p role="alert">
+              Le point de reprise initial n’a pas été enregistré. Réessaie la sauvegarde pour commencer l’abordage.
+            </p>}
             <div className={presentationStyles.openingActions}>
-              <button type="button" style={styles.primaryButton} onClick={() => dismissMissionOpeningRef.current()}>Commencer la chasse</button>
-              <button type="button" style={styles.ghostButton} onClick={() => dismissMissionOpeningRef.current()}>Passer le briefing</button>
+              {ui.boardingCheckpointBlockedV13 && <button type="button" data-native-boarding-retry-v14
+                style={styles.primaryButton} onClick={() => retryBoardingCheckpointRefV13.current()}>Réessayer la sauvegarde</button>}
+              <button type="button" style={styles.primaryButton} disabled={ui.boardingCheckpointBlockedV13}
+                onClick={() => dismissMissionOpeningRef.current()}>Commencer la chasse</button>
+              <button type="button" style={styles.ghostButton} disabled={ui.boardingCheckpointBlockedV13}
+                onClick={() => dismissMissionOpeningRef.current()}>Passer le briefing</button>
             </div>
           </div>
         </div>

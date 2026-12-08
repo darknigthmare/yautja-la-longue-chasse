@@ -18,8 +18,9 @@ export interface SpaceTravelContactV1Props {
   disabled?: boolean;
   /** A boarding of this contact was fought but its result is not saved yet: only the retry is offered. */
   unsettled?: boolean;
-  /** Exact still-pending contact has an owner-bound saved airlock exit. */
+  /** Exact still-pending contact has an owner-bound saved boarding. */
   resumeAvailable?: boolean;
+  resumePhase?: "hunt" | "decision" | "return";
   /** Start the boarding: attack for a passing ship, defence for a hostile one. */
   onEngage(): void;
   /** Let a passing ship go and sail the next leg. Never offered for a hostile ship. */
@@ -32,7 +33,7 @@ export interface SpaceTravelContactV1Props {
 
 /** See {@link SpaceTravelContactV1Props}. */
 export default function SpaceTravelContactV1({ contact, disabled = false, unsettled = false,
-  resumeAvailable = false, onEngage, onPass, onSettle,
+  resumeAvailable = false, resumePhase = "return", onEngage, onPass, onSettle,
   onDiscardResume }: SpaceTravelContactV1Props) {
   const view = spaceTravelContactViewV1(contact);
   return (
@@ -45,9 +46,13 @@ export default function SpaceTravelContactV1({ contact, disabled = false, unsett
       <p className={styles.hail}>{contact.hail}</p>
       <p className={styles.note}>{view.summary}</p>
       {resumeAvailable && <p role="status" className={styles.note} data-space-boarding-resume-v4>
-        Un retour physique est enregistré pour ce contact. Reprends l'évacuation avec tes
-        blessures, tes adversaires, les portes et le chronomètre conservés. Il est
-        impossible de laisser passer ce navire pendant qu'une telle mission est en cours.
+        {resumePhase === "hunt"
+          ? "Le combat d’abordage est enregistré. Reprends avec ton équipement engagé, tes blessures, les adversaires et le temps écoulé conservés."
+          : resumePhase === "decision"
+            ? "L’objectif est atteint et ton choix est en attente. L’état de la coque et de ses occupants est conservé."
+            : "Le retour au sas est enregistré. Reprends l’évacuation avec tes blessures, les adversaires et le chronomètre conservés."}
+        {" "}Ce navire reste engagé tant que l’abordage est en cours.
+        {resumePhase === "hunt" && " Pour te replier, reprends la rencontre puis regagne physiquement le sas."}
       </p>}
       <ul className={styles.stakes} aria-label="Enjeux de l’abordage">
         {view.stakes.map((line) => <li key={line}>{line}</li>)}
@@ -65,7 +70,7 @@ export default function SpaceTravelContactV1({ contact, disabled = false, unsett
         <div className={styles.actions}>
           <button type="button" className="alien-button" disabled={disabled}
             data-space-travel-engage={contact.direction} onClick={onEngage}>
-            {resumeAvailable ? "Reprendre l'évacuation depuis le dernier sas" :
+            {resumeAvailable ? resumePhase === "return" ? "Reprendre l’évacuation" : "Reprendre l’abordage" :
               contact.stance === "hostile" ? view.actions.defend : view.actions.board}
           </button>
           {resumeAvailable && onDiscardResume && <button type="button"

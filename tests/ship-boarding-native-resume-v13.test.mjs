@@ -167,7 +167,7 @@ test("V13 native bindings refuse wrong hull, invented carry and distant or upper
   ];
   for(const mutate of variants)assert.equal(r.inspectShipBoardingResumeV4(changed(saved,mutate),owner).status,"invalid-save");
   assert.equal(r.inspectShipBoardingResumeV4(saved,"other-owner").status,"invalid-save");
-  assert.equal(r.inspectShipBoardingResumeV4(plain({...saved,version:3}),owner).status,"future-version");
+  assert.equal(r.inspectShipBoardingResumeV4(plain({...saved,version:4}),owner).status,"future-version");
 });
 
 test("V13 native state rejects claim without actual completed objective evidence",()=>{

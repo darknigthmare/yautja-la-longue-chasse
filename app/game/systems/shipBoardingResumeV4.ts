@@ -2,6 +2,7 @@ import type { ShipBoardingResultV1 } from "./shipBoardingV1";
 import type { BoardingApproachV2, BoardingEscapeStateV2 } from "./shipBoardingResolutionV2";
 import { exact, isObj, int, boundedId, include, approaches, decisions, validBase, validEscape } from "./shipBoardingResumeShapeV13";
 import { inspectShipBoardingNativeResumeV13, type ShipBoardingNativeResumeV13 } from "./shipBoardingNativeResumeV13";
+import { inspectShipBoardingNativeResumeV14, type ShipBoardingNativeResumeV14 } from "./shipBoardingNativeResumeV14";
 import type { BoardingReturnBodyV7 } from "./shipBoardingReturnPhysicsV7";
 
 /** A single active escape belonging to an actual encountered space-route ship.
@@ -24,7 +25,7 @@ export interface ShipBoardingResumeContactV4 {
   tripId: string; contactId: string; routeId: string; atLeg: number;
   shipClassId: string; seed: number;
 }
-export type ShipBoardingSavedResumeV13 = ShipBoardingResumeV4 | ShipBoardingNativeResumeV13;
+export type ShipBoardingSavedResumeV13 = ShipBoardingResumeV4 | ShipBoardingNativeResumeV13 | ShipBoardingNativeResumeV14;
 export type ShipBoardingResumeInspectionV4 = {
   status: "absent" | "valid" | "invalid-save" | "future-version";
   state: ShipBoardingSavedResumeV13 | null;
@@ -37,7 +38,8 @@ export function inspectShipBoardingResumeV4(raw: unknown, ownerCreatedAt: string
   const absent: ShipBoardingResumeInspectionV4 = { status: "absent", state: null };
   if (raw === undefined || raw === null) return absent;
   if (isObj(raw) && raw.version === 2) return inspectShipBoardingNativeResumeV13(raw,ownerCreatedAt);
-  if (isObj(raw) && typeof raw.version === "number" && raw.version > 2)
+  if (isObj(raw) && raw.version === 3) return inspectShipBoardingNativeResumeV14(raw,ownerCreatedAt);
+  if (isObj(raw) && typeof raw.version === "number" && raw.version > 3)
     return { status: "future-version", state: null };
   const invalid: ShipBoardingResumeInspectionV4 = { status: "invalid-save", state: null };
   if (!isObj(raw) || !exact(raw, [

@@ -146,7 +146,7 @@
       "category": "qa",
       "id": "browser-keyboard",
       "status": "pending",
-      "detail": "V13 : 4 scénarios Chromium du vrai host/Canvas/HUD exécutés, continuité, armement/désarmement, portage partagé, sas/poussée, refus/reprise et archive native rechargée. Parcours GameClient complet et navigation globale restent à qualifier."
+      "detail": "V13 : 4 scénarios Chromium du host/Canvas/HUD. V14 étend le parcours à la vraie Handoff et au propriétaire de checkpoint/SaveGame. Campagne GameClient complète, navigation globale et tous supports restent à qualifier."
     },
     {
       "category": "qa",
@@ -187,8 +187,8 @@
     {
       "category": "qa",
       "id": "resume-inflight-hunt",
-      "status": "missing",
-      "detail": "La version 2 restaure la décision et le retour dans HuntCanvas. Reprise durable du combat initial avant cette décision encore absente."
+      "status": "tested-local",
+      "detail": "V14 : reprise réelle du combat initial en V3 avec équipement/blessures/IA/tirs conservés ; 260 tests et 5 groupes navigateur réussis. Handoff et propriétaire SaveGame réels, poses et triade contrôlées ; détails et limites dans docs/ship-boarding-v14-validation-20261208.md."
     },
     {
       "category": "qa",
@@ -200,7 +200,7 @@
       "category": "qa",
       "id": "resume-two-tabs",
       "status": "pending",
-      "detail": "Écriture simultanée de points de reprise sur deux onglets à auditer en navigateur"
+      "detail": "V14 ajoute un parcours navigateur avec écriture externe sur le même stockage et refus de campagne périmée. Deux campagnes pilotées simultanément dans deux onglets restent à qualifier."
     },
     {
       "category": "qa",
@@ -735,6 +735,54 @@
       "id": "v13-browser-native-host",
       "status": "tested-local",
       "detail": "4/4 scénarios Chromium 158.0.8127.0 sur le vrai host/Canvas/HUD, aucune erreur JS/console/requête/asset, 167 ressources Git exactes et huit captures. Même instance pendant aller/décision/retour, reprise V2, cartes planétaires masquées, résultat refusé deux fois puis accepté. Fixture contrôlée ; campagne GameClient complète, manette, tactile, performance et art non certifiés."
+    },
+    {
+      "category": "source",
+      "id": "v14-native-checkpoint-v3",
+      "status": "wired",
+      "detail": "Enveloppe native version 3 avec configuration figée et phases hunt/decision/return ; aucun baseResult fictif pendant combat. Vérifications de coque, acteurs, tirs, matériel, rites et histoire irréversible ; versions 1/2 conservées."
+    },
+    {
+      "category": "source",
+      "id": "v14-campaign-checkpoint-owner",
+      "status": "wired",
+      "detail": "Helper de production partagé GameClient/QA : vrai contact en attente, première écriture elapsed=0 et configuration campagne, reprise du même engagement seulement. Transaction SaveGame distincte de la préparation."
+    },
+    {
+      "category": "source",
+      "id": "v14-outbound-persistence-lifecycle",
+      "status": "wired",
+      "detail": "Enregistrement avant simulation, événements de combat et cadence 15 secondes ; pause/perte de focus/suspension contrôlées. Refus ou exception fige les mêmes corps et propose une nouvelle tentative accessible."
+    },
+    {
+      "category": "source",
+      "id": "v14-outbound-terminal-death",
+      "status": "wired",
+      "detail": "Second Souffle natif conservé ; mort finale de rencontre V14 transmise une fois avant débrief, transaction de résultat immédiate, refus affiché et même résultat réessayable. Aucun relais de résurrection sur cette rencontre engagée."
+    },
+    {
+      "category": "source",
+      "id": "v14-no-route-rewind",
+      "status": "wired",
+      "detail": "V3 engagée : abandon du checkpoint sur carte masqué et refusé, passage du contact et actions de route refusés dans les handlers. Le repli passe par les corps natifs et le sas."
+    },
+    {
+      "category": "source",
+      "id": "v14-boarding-dialog-layer",
+      "status": "wired",
+      "detail": "Dialogue portalisé au-dessus de la vraie Handoff ; focus/inert attend le montage du briefing et suit le déblocage de sauvegarde. Couche planétaire conservée."
+    },
+    {
+      "category": "qa",
+      "id": "v14-local-regression-and-typecheck",
+      "status": "tested-local",
+      "detail": "260/260 tests locaux sur 19 fichiers, dont 22 nouveaux tests V14 ; TypeScript complet et lint de 14 fichiers sans erreur ni avertissement. Commandes, journaux et empreintes dans qa-v14."
+    },
+    {
+      "category": "qa",
+      "id": "v14-browser-campaign-checkpoint",
+      "status": "tested-local",
+      "detail": "5/5 groupes dans 4 scénarios Chromium 158 : sauvegarde initiale, blessure/IA/tir, refus, suspension/rechargement du combat, décision/retour, conflit durable et perte terminale. 8 captures, 20 empreintes conformes, 162 ressources Git exactes, 0 erreur. Vraie Handoff et APIs SaveGame ; GameClient/journal/roster complet, deux onglets réels, manette/tactile/art/performance non certifiés."
     }
   ]
 }

@@ -5,8 +5,9 @@ import { ShipBoardingV1, type ShipBoardingV1Props } from "./ShipBoardingV1";
 import type { ShipBoardingResultV1 } from "./systems/shipBoardingV1";
 import type { ShipBoardingResumeV4 } from "./systems/shipBoardingResumeV4";
 import { inspectShipBoardingNativeResumeV13, type ShipBoardingSavedResumeV13 } from "./systems/shipBoardingNativeResumeV13";
+import { inspectShipBoardingNativeResumeV14, type BoardingNativeConfigurationV14 } from "./systems/shipBoardingNativeResumeV14";
 import type { HuntPersistencePayload } from "./HuntCanvas";
-import type { BoardingEscapeStateV2 } from "./systems/shipBoardingResolutionV2";
+import type { BoardingApproachV2, BoardingEscapeStateV2 } from "./systems/shipBoardingResolutionV2";
 import { resumeMatchesAuthoredRouteV4 } from "./systems/shipBoardingResumeV4";
 import { sameBoardingWorldV7 } from "./systems/shipBoardingReturnPhysicsV7";
 import { matchingAuthoredBoardingCaptivesV10 } from "./systems/shipBoardingCaptivesV10";
@@ -21,8 +22,8 @@ export type SpaceTravelBoardingHunterV1 = Pick<ShipBoardingV1Props, "loadout" | 
  * Hand-off from a space-route contact to the on-foot boarding: boarding a ship
  * met on the way (attack) or defending one's own ship (defence). Covers the
  * viewport. `onComplete` fires once with the boarding's result; `onExit`
- * (attack only) fires when the player casts off from the briefing, before any
- * fighting, and reports no result.
+ * (attack only) leaves the briefing or a confirmed suspended native encounter,
+ * and reports no result.
  *
  * Load it lazily inside `Suspense`: it pulls the hunt runtime.
  *
@@ -31,7 +32,7 @@ export type SpaceTravelBoardingHunterV1 = Pick<ShipBoardingV1Props, "loadout" | 
  * <SpaceTravelBoardingHandoffV1 contact={contact} hunter={hunter} onComplete={settle} onExit={close} />
  */
 export default function SpaceTravelBoardingHandoffV1({ contact, hunter, onComplete, onExit,
-  resume, onCheckpoint, onNativeCheckpoint, onNativeResult }: {
+  resume, onCheckpoint, onNativeCheckpoint, onNativeCheckpointV14, onNativeResult }: {
   contact: SpaceTravelContactV1;
   hunter: SpaceTravelBoardingHunterV1;
   onComplete(result: ShipBoardingResultV1): void;
@@ -40,6 +41,8 @@ export default function SpaceTravelBoardingHandoffV1({ contact, hunter, onComple
   onCheckpoint?(state: BoardingEscapeStateV2,
     decision: ShipBoardingResumeV4["decision"], base: ShipBoardingResultV1): boolean;
   onNativeCheckpoint?(base: ShipBoardingResultV1, persistence: HuntPersistencePayload): boolean;
+  onNativeCheckpointV14?(approach: BoardingApproachV2, configuration: BoardingNativeConfigurationV14,
+    base: ShipBoardingResultV1 | null, persistence: HuntPersistencePayload): boolean;
   onNativeResult?(result: ShipBoardingResultV1): boolean;
 }) {
   // Newly persisted frames are not new mount instructions. The current native
@@ -53,20 +56,23 @@ export default function SpaceTravelBoardingHandoffV1({ contact, hunter, onComple
     entryResume.routeId === contact.routeId && entryResume.atLeg === contact.atLeg && entryResume.seed === contact.seed &&
     entryResume.shipClassId === contact.shipClassId;
   const restored = entryResume && authored && bindingMatches &&
-    (entryResume.version === 2
-      ? inspectShipBoardingNativeResumeV13(entryResume, entryResume.ownerCreatedAt).status === "valid"
-      : resumeMatchesAuthoredRouteV4(entryResume, authored.briefing.decks) &&
-        (!entryResume.escape.returnWorldV7 || sameBoardingWorldV7(entryResume.escape.returnWorldV7, authored.level.world))) &&
-    matchingAuthoredBoardingCaptivesV10(
-      entryResume.baseResult.boardingCaptivesWitnessV10,authored.captivesV10)
+    (entryResume.version === 3
+      ? inspectShipBoardingNativeResumeV14(entryResume, entryResume.ownerCreatedAt).status === "valid"
+      : (entryResume.version === 2
+        ? inspectShipBoardingNativeResumeV13(entryResume, entryResume.ownerCreatedAt).status === "valid"
+        : resumeMatchesAuthoredRouteV4(entryResume, authored.briefing.decks) &&
+          (!entryResume.escape.returnWorldV7 || sameBoardingWorldV7(entryResume.escape.returnWorldV7, authored.level.world))) &&
+        matchingAuthoredBoardingCaptivesV10(
+          entryResume.baseResult.boardingCaptivesWitnessV10, authored.captivesV10))
     ? entryResume : null;
   if (entryResume && !restored) return <div role="alert" data-boarding-resume-incompatible
     style={{ position: "fixed", inset: 0, zIndex: 2147483000,
       overflow: "auto", padding: 32, background: "#05080a", color: "#ecf4ed" }}>
     <h2>Le plan du vaisseau ne correspond pas au point de reprise</h2>
     <p>La progression enregistrée n’a pas été modifiée et aucune récompense n’a été validée.
-      Retourne à la carte, puis abandonne explicitement ce point de reprise pour
-      recommencer l’abordage si la version des ponts a changé.</p>
+      {entryResume.version === 3
+        ? " Retourne à la carte ; ce point de reprise reste conservé et nécessite une version compatible des ponts pour continuer."
+        : " Retourne à la carte, puis abandonne explicitement ce point de reprise pour recommencer l’abordage si la version des ponts a changé."}</p>
     <button type="button" onClick={onExit}>Retour à la carte spatiale</button>
   </div>;
   return <div data-space-travel-boarding={contact.direction} data-contact-id={contact.contactId}
@@ -74,6 +80,7 @@ export default function SpaceTravelBoardingHandoffV1({ contact, hunter, onComple
     <ShipBoardingV1 {...spaceTravelBoardingLaunchV1(contact)} {...hunter}
       boardingRunIdV6={"boarding-v6:" + contact.tripId + ":" + contact.contactId}
       resume={restored} onEscapeCheckpoint={onCheckpoint} onNativeCheckpoint={onNativeCheckpoint}
+      onNativeCheckpointV14={onNativeCheckpointV14}
       onNativeResult={onNativeResult}
       onComplete={onComplete} onExit={onExit} />
   </div>;

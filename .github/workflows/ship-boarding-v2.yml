@@ -24,6 +24,8 @@ on:
       - 'scripts/fixtures/ship-boarding-v12.tsx'
       - 'scripts/qa-ship-boarding-v13.mjs'
       - 'scripts/fixtures/ship-boarding-v13.tsx'
+      - 'scripts/qa-ship-boarding-v14.mjs'
+      - 'scripts/fixtures/ship-boarding-v14.tsx'
       - '.github/workflows/ship-boarding-v2.yml'
   workflow_dispatch:
 
@@ -60,6 +62,7 @@ jobs:
             /scripts/game-build-identity.ts
             /scripts/fixtures/ship-boarding-v12.tsx
             /scripts/fixtures/ship-boarding-v13.tsx
+            /scripts/fixtures/ship-boarding-v14.tsx
             /content/the-pit/les-masques-brises/
             /public/game/ship-interior/
             /public/game/ships/v12/
@@ -95,6 +98,8 @@ jobs:
           tests/ship-boarding-native-systems-v13.test.mjs
           tests/ship-boarding-native-session-v13.test.mjs
           tests/ship-boarding-native-resume-v13.test.mjs
+          tests/ship-boarding-native-lifecycle-v14.test.mjs
+          tests/ship-boarding-native-resume-v14.test.mjs
           tests/platform-collision.test.mjs
           tests/space-travel-boarding-v1.test.mjs
       - name: Verify that planetary retreat and enemy-hull retreat never mix

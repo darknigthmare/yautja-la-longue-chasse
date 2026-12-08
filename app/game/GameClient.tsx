@@ -138,7 +138,9 @@ import { createShipBoardingV1 } from './systems/shipBoardingV1';
 import { captureShipBoardingResumeV4, matchingShipBoardingResumeV4, boardingResumePassengersCanAdvanceV12,
   type ShipBoardingResumeV4 } from './systems/shipBoardingResumeV4';
 import { captureShipBoardingNativeResumeV13, boardingNativeResumeCanAdvanceV13 } from './systems/shipBoardingNativeResumeV13';
-import { BOARDING_REACTOR_DISARM_SECONDS_V5, type BoardingEscapeStateV2 } from './systems/shipBoardingResolutionV2';
+import { prepareShipBoardingNativeCheckpointV14 } from './systems/shipBoardingCampaignCheckpointV14';
+import type { BoardingNativeConfigurationV14 } from './systems/shipBoardingNativeResumeV14';
+import { BOARDING_REACTOR_DISARM_SECONDS_V5, type BoardingApproachV2, type BoardingEscapeStateV2 } from './systems/shipBoardingResolutionV2';
 import SpaceTravelContactV1 from './SpaceTravelContactV1';
 import { pendingSpaceRouteIncidentPilotV1, resolveSpaceRouteIncidentBattleV1, spaceRouteIncidentChooseBlockedV1, type SpaceRouteIncidentBattleReportV1, type SpaceRouteIncidentPilotV1 as SpaceRouteIncidentPilotStateV1 } from './systems/spaceRouteIncidentBattleV1';
 import SpaceRouteIncidentPilotV1 from './SpaceRouteIncidentPilotV1';
@@ -2981,6 +2983,8 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     const refused = (message: string): SpaceRoutesResultV159 => ({ accepted: false, changed: false, state: current.spaceRoutesV159 ?? null, message });
     const refusal = spaceRouteRefusalV159(current);
     if (refusal) return refused(refusal);
+    if (current.spaceBoardingResumeV4?.version === 3)
+      return refused("La route attend la fin de l’abordage engagé. Reprends le combat ou son retour au sas.");
     // A ship that has boarded the hunter's vessel holds the route until the boarding is fought.
     const boarded = spaceTravelAdvanceBlockedV1(current.spaceRoutesV159, action, spacePersonalShipV159(current));
     if (boarded) return refused(boarded);
@@ -3002,6 +3006,10 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     const current = saveRef.current;
     const refusal = spaceRouteRefusalV159(current);
     if (refusal) { setToast(refusal); return false; }
+    if (resolution.kind === "pass" && current.spaceBoardingResumeV4?.version === 3) {
+      setToast("Ce navire est déjà engagé. Reprends l’abordage et son retour physique au sas.");
+      return false;
+    }
     const result = resolveSpaceTravelContactV1(current.spaceRoutesV159, current.profile.clanMarks, resolution,
       { ownerCreatedAt: current.createdAt, ship: spacePersonalShipV159(current) });
     if (!result.accepted) { setToast(result.message); return false; }
@@ -3108,7 +3116,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
       return false;
     }
     const previous = matchingShipBoardingResumeV4(current.spaceBoardingResumeV4, current.createdAt, contact);
-    if (previous?.version === 2) {
+    if (current.spaceBoardingResumeV4 && !previous || previous && previous.version !== 1) {
       setToast("Une reprise native est déjà enregistrée : elle ne peut pas être remplacée par un ancien état d'évacuation.");
       return false;
     }
@@ -3197,6 +3205,25 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     }
     return true;
   };
+  const saveSpaceBoardingNativeCheckpointV14 = (
+    contact: SpaceTravelContactStateV1, approach: BoardingApproachV2,
+    configuration: BoardingNativeConfigurationV14, base: ShipBoardingResultV1 | null,
+    persistence: HuntPersistencePayload,
+  ): boolean => {
+    const current = saveRef.current;
+    const checkpoint = current.createdAt === entry.ownerCreatedAt
+      ? prepareShipBoardingNativeCheckpointV14(current, contact, approach, configuration, base, persistence)
+      : null;
+    if (!checkpoint) {
+      setToast("Reprise refusée : le contact, l’équipement ou la progression ne correspondent plus à cet abordage.");
+      return false;
+    }
+    if (!persistSocialProgress({ spaceBoardingResumeV4: checkpoint })) {
+      setToast("L’abordage attend la confirmation de sa sauvegarde. Réessaie depuis le dialogue de pause.");
+      return false;
+    }
+    return true;
+  };
   const engageSpaceTravelContactV1 = (contact: SpaceTravelContactStateV1) => {
     const refusal = spaceRouteRefusalV159(saveRef.current);
     if (refusal) { setToast(refusal); return; }
@@ -3221,8 +3248,10 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
   const spaceTravelContactPromptV1 = spaceTravelContactV1 ? <SpaceTravelContactV1 contact={spaceTravelContactV1}
     disabled={settingsOpen || trophyWorkshop !== null || archiveTransferBusy || !!archiveRecoveryIssue || campaignSaveBusy || spaceTravelFightingV1}
     unsettled={!!spaceTravelUnsettledV1} resumeAvailable={!!resumeSpaceBoardingV4}
+    resumePhase={resumeSpaceBoardingV4?.version === 3 ? resumeSpaceBoardingV4.nativeV14.phase :
+      resumeSpaceBoardingV4?.version === 2 ? resumeSpaceBoardingV4.nativeV13.phase : "return"}
     onEngage={() => engageSpaceTravelContactV1(spaceTravelContactV1)}
-    onDiscardResume={() => {
+    onDiscardResume={resumeSpaceBoardingV4?.version === 3 ? undefined : () => {
       const current = saveRef.current;
       const stillPending = pendingSpaceTravelContactV1(current.spaceRoutesV159, spacePersonalShipV159(current));
       const resume = stillPending
@@ -3231,6 +3260,10 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
       if (!stillPending || !resume || stillPending.contactId !== spaceTravelContactV1.contactId ||
         stillPending.tripId !== spaceTravelContactV1.tripId) {
         setToast("Le point de reprise ne correspond plus à ce voyage.");
+        return;
+      }
+      if (resume.version === 3) {
+        setToast("Cet abordage est engagé. Reprends la rencontre puis regagne physiquement le sas pour te replier.");
         return;
       }
       if (persistSocialProgress({ spaceBoardingResumeV4: null })) {
@@ -8597,6 +8630,8 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
               saveSpaceBoardingCheckpointV4(spaceTravelBoardingV1.contact, state, decision, base)}
             onNativeCheckpoint={(base, persistence) =>
               saveSpaceBoardingNativeCheckpointV13(spaceTravelBoardingV1.contact, base, persistence)}
+            onNativeCheckpointV14={(approach, configuration, base, persistence) =>
+              saveSpaceBoardingNativeCheckpointV14(spaceTravelBoardingV1.contact, approach, configuration, base, persistence)}
             onNativeResult={result => {
               const contact = spaceTravelBoardingV1.contact;
               if (!settleSpaceTravelContactV1({ kind: 'boarding', contactId: contact.contactId, tripId: contact.tripId, result })) return false;

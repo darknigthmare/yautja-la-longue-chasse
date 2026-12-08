@@ -64,7 +64,7 @@ test("missing checkpoint is legacy-compatible; foreign owner and future version 
   assert.equal(m.inspectShipBoardingResumeV4(null,owner).status,"absent");
   const original=prepare();
   assert.equal(m.inspectShipBoardingResumeV4(original,"wrong-campaign").status,"invalid-save");
-  assert.equal(m.inspectShipBoardingResumeV4({...original,version:3},owner).status,"future-version");
+  assert.equal(m.inspectShipBoardingResumeV4({...original,version:4},owner).status,"future-version");
   const corrupt={...original,contactId:"../different-hull"};
   assert.equal(m.inspectShipBoardingResumeV4(corrupt,owner).status,"invalid-save");
 });
