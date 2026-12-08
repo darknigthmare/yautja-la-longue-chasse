@@ -48,7 +48,7 @@ Les boutons sont affichés dans `SpaceRoutesPanelV159` : télémétrie de coque,
 
 ## 4. Distinctions à préserver absolument
 
-- **Geste de stabilisation ≠ réparation** : aucune pièce consommée, aucun stock réécrit, aucune amélioration de `integrityPercent`. Le chantier de réparation avec pièces/atelier reste R1C-2.
+- **Geste de stabilisation ≠ réparation** : aucune pièce consommée, aucun stock réécrit, aucune amélioration de `integrityPercent`. Une [première réparation avec kit R1D-M](SYS02-ATELIER-KITS-REPARATION-R1D-20261208.md) existe séparément au hangar/pendant un voyage avec un vrai débit de marques et un reçu de pièce utilisée ; les réparations spécialisées par module restent R1C-2.
 - **Bilan de coque ≠ dégâts propres au module** : la simulation de propulsion asymétrique, d'avarie de refroidissement, d'énergie et de salles pressurisées nécessite des événements spécifiques du moteur et leurs composants.
 - **Balise émise ≠ secours arrivé** : le monde ne connaît pas encore l'escadrille, la navette, la disponibilité, les places à bord et le calendrier. Une coque à 0 % demeure immobilisée ; R1E doit intégrer une véritable issue de récupération/évacuation pour éviter une impasse de campagne.
 - **Prise de vaisseau au combat ≠ propriété** : pas d'ajout de coque à la flotte sans le SYS-19 (droit de prise, équipage, remorquage, réparations, dépôt).
