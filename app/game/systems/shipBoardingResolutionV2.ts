@@ -838,12 +838,29 @@ function resolvedCrewV6(base: ShipBoardingResultV1, escape: BoardingEscapeStateV
   return { boardingCrewOutcomeV6: receipt };
 }
 
+/** A real prisoner can only be claimed saved after actual authenticated
+ * presence in the outward hunt and an alive physical embarkation at the hatch.
+ * Neither a captured ship's name nor a cutscene awards a rescue. */
+function resolvedCaptivesV10(base:ShipBoardingResultV1,escape:BoardingEscapeStateV2,safe:boolean):
+  Pick<ShipBoardingResultV1,"boardingCaptivesOutcomeV10"> {
+  if(!base.boardingCaptivesWitnessV10){
+    if(escape.captivesV10?.length)throw new Error("Unobserved captive cannot be rescued.");
+    return {};
+  }
+  if(!escape.captivesV10)throw new Error("A witnessed prisoner must remain accountable.");
+  const receipt=boardingCaptivesOutcomeV10(
+    base.boardingCaptivesWitnessV10,escape.captivesV10,safe);
+  if(!receipt)throw new Error("Unverifiable captive extraction report.");
+  return {boardingCaptivesOutcomeV10:receipt};
+}
+
 /** A real failed physical return loses any squad not confirmed on a safe ship. */
 export function resolveBoardingLostV6(base: ShipBoardingResultV1, approach: BoardingApproachV2,
   escape: BoardingEscapeStateV2): ShipBoardingResultV1 {
   if (escape.status !== "lost") throw new Error("Cannot call an unfinished return a loss.");
   return { ...base, outcome: "lost", approach, shipFate: "undetermined",
-    returnedToAirlock: false, ...resolvedCrewV6(base, escape, false) };
+    returnedToAirlock: false, ...resolvedCrewV6(base, escape, false),
+    ...resolvedCaptivesV10(base,escape,false) };
 }
 
 export function resolveBoardingDepartureV2(
@@ -862,11 +879,11 @@ export function resolveBoardingDepartureV2(
     if (departure === "claim") {
       if (escape.reactorDisarmedV5) throw new Error("A disarmed reactor cannot retroactively mint a captured prize.");
       return { ...base, approach, shipFate: "prize", returnedToAirlock: true,
-        ...resolvedCrewV6(base, escape, true), ...contacts };
+        ...resolvedCrewV6(base, escape, true), ...resolvedCaptivesV10(base,escape,true), ...contacts };
     }
     return { ...base, outcome: "extracted", approach, shipFate: "spared", returnedToAirlock: true,
       ...(escape.reactorDisarmedV5 ? { reactorDisarmedV5: true } : {}),
-      ...resolvedCrewV6(base, escape, true), ...contacts };
+      ...resolvedCrewV6(base, escape, true), ...resolvedCaptivesV10(base,escape,true), ...contacts };
   }
   if (!escape || escape.mission !== "sabotage" || escape.method === "none" || escape.status === "running" ||
     (escape.status === "docked" && !boardingEscapeDockedV2(escape))) {
@@ -882,6 +899,7 @@ export function resolveBoardingDepartureV2(
     escapeIntegrity: escape.integrity,
     returnedToAirlock,
     ...resolvedCrewV6(base, escape, returnedToAirlock),
+    ...resolvedCaptivesV10(base,escape,returnedToAirlock),
     ...(escape.contacts.length ? { returnContactsV3: {
       evaded: escape.contacts.filter(c => c.status === "evaded").length,
       repelled: escape.contacts.filter(c => c.status === "repelled").length,
@@ -906,6 +924,7 @@ export function resolveBoardingWithdrawalV3(
     ...base, outcome: returnedToAirlock ? "withdrawn" : "lost",
     shipFate: "undetermined", approach, returnedToAirlock,
     ...resolvedCrewV6(base, escape, returnedToAirlock),
+    ...resolvedCaptivesV10(base,escape,returnedToAirlock),
     ...(escape.contacts.length ? { returnContactsV3: {
       evaded: escape.contacts.filter(c => c.status === "evaded").length,
       repelled: escape.contacts.filter(c => c.status === "repelled").length,
