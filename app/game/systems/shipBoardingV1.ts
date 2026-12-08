@@ -586,6 +586,10 @@ export function shipBoardingOutcomeV1(
       typeof enemy.archetype === "string" && enemy.archetype.length <= 100 &&
       ["human", "beast", "yautja"].includes(enemy.kind) &&
       Number.isFinite(enemy.x) && enemy.x >= 0 &&
+      (enemy.yV9 === undefined && enemy.heightV9 === undefined ||
+        Number.isFinite(enemy.yV9) && Number.isFinite(enemy.heightV9) &&
+        Number(enemy.yV9) >= -500 && Number(enemy.yV9) <= 4000 &&
+        Number(enemy.heightV9) > 0 && Number(enemy.heightV9) <= 1500) &&
       Number.isFinite(enemy.health) && Number.isFinite(enemy.maxHealth) &&
       enemy.maxHealth > 0 && enemy.health > 0 && enemy.health <= enemy.maxHealth &&
       Number.isFinite(enemy.damage) && enemy.damage >= 0).slice(0, 30) } : {};
