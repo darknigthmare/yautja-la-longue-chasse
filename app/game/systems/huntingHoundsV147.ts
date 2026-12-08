@@ -155,6 +155,24 @@ export function nextBondThresholdV147(bond: number): number | null {
 
 export type HoundConditionV147 = "ready" | "wounded" | "dead";
 
+/** One originally designed, clan-forged protection; not a new animal race.
+ * A dead hound keeps the physical receipt as a memorial, never fights again. */
+export interface HoundForgeHarnessV18 {
+  version: 1;
+  clanId: "CL7" | "CL15";
+  materialUnits: 2;
+  healthBonus: 8;
+}
+export const HOUND_FORGE_HARNESS_BONUS_V18 = 8;
+
+export function normalizeHoundForgeHarnessV18(value: unknown): HoundForgeHarnessV18 | null {
+  if (!isRecord(value) || Object.keys(value).length !== 4 ||
+      value.version !== 1 || (value.clanId !== "CL7" && value.clanId !== "CL15") ||
+      value.materialUnits !== 2 || value.healthBonus !== HOUND_FORGE_HARNESS_BONUS_V18)
+    return null;
+  return {version:1,clanId:value.clanId,materialUnits:2,healthBonus:8};
+}
+
 export interface HoundV147 {
   /** Stable identity; a dead identity is never recruited again. */
   id: string;
@@ -162,6 +180,7 @@ export interface HoundV147 {
   /** Visual reference in companionCatalogueV56, when one was chosen. */
   catalogueId: string | null;
   appearance?: AnimalAppearance;
+  forgeHarnessV18?: HoundForgeHarnessV18;
   bond: number;
   condition: HoundConditionV147;
   /** Last session that changed the bond and how much it already gave. */
@@ -201,9 +220,12 @@ export function normalizeHoundV147(raw: unknown): HoundV147 | null {
   const sessionGain = sessionId && typeof raw.sessionGain === "number" && Number.isFinite(raw.sessionGain)
     ? Math.max(0, Math.min(HOUND_SESSION_GAIN_CAP_V147, Math.floor(raw.sessionGain))) : 0;
   const appearance = normalizeAnimalAppearance(raw.appearance);
+  const forged = raw.forgeHarnessV18 === undefined ? null : normalizeHoundForgeHarnessV18(raw.forgeHarnessV18);
+  if (raw.forgeHarnessV18 !== undefined && !forged) return null;
   return {
     id: raw.id, name,
     ...(appearance && hasAnimalAppearance(appearance) ? { appearance } : {}),
+    ...(forged ? {forgeHarnessV18:forged} : {}),
     catalogueId: typeof raw.catalogueId === "string" && ID_PATTERN.test(raw.catalogueId) ? raw.catalogueId : null,
     bond: clampBondV147(raw.bond),
     condition,
@@ -527,7 +549,10 @@ export const HOUND_FIELD_V147 = Object.freeze({
 
 export function createHoundFieldV147(hound: HoundV147, at: { x: number; y: number }, maxHealth?: number): HoundFieldV147 {
   const aptitude = houndAptitudeV147(hound.catalogueId);
-  const health = maxHealth ?? (aptitude ? HOUND_APTITUDES_V147[aptitude].health : 60);
+  // Only actual saved forge receipts change the live battle simulation.
+  // Optional maxHealth comes from a checkpoint and must not be double-buffed.
+  const health = maxHealth ?? ((aptitude ? HOUND_APTITUDES_V147[aptitude].health : 60) +
+    (hound.forgeHarnessV18?.healthBonus ?? 0));
   return { houndId: hound.id, ...(aptitude ? { aptitude } : {}), x: at.x, y: at.y,
     health, maxHealth: health, order: "recall", targetId: null,
     biteCooldown: 0, orderDone: true, ordersCompleted: 0, markedIds: [], wounded: false, dead: false };
