@@ -88,12 +88,13 @@ test('known companions remain in their original recruitment owner; group arcs do
 test('production CSV retains all baseline deliverables and traceable artisanat recipes', () => {
   const csv = readFileSync(new URL('../docs/gameplay/plan-production-ecosysteme-v1.csv', import.meta.url), 'utf8').replace(/^\uFEFF/, '');
   const lines = csv.trim().split(/\r?\n/);
-  assert.ok(lines.length >= 584, 'at least 573 prior tasks plus ten documented historical farewell works must remain');
+  assert.ok(lines.length >= 591, 'at least 583 prior tasks plus seven documented heirs/memory works must remain');
   const ids = lines.slice(1).map(line => line.split(',')[0]);
   assert.equal(new Set(ids).size, ids.length);
   for(let n=1;n<=16;n++)assert.ok(ids.includes('MATCRAFT-'+String(n).padStart(3,'0')), 'missing crafting receipt '+n);
   for(let n=1;n<=8;n++)assert.ok(ids.includes('HOMECRAFT-'+String(n).padStart(3,'0')), 'missing home crafting trace '+n);
   for(let n=1;n<=10;n++)assert.ok(ids.includes('FARE-'+String(n).padStart(3,'0')), 'missing historical farewell task '+n);
+  for(let n=1;n<=7;n++)assert.ok(ids.includes('HEIR-'+String(n).padStart(3,'0')), 'missing source-aware heir continuity task '+n);
   for (let i = 1; i <= 20; i++) {
     assert.ok(ids.includes('ARC-' + String(i).padStart(3, '0')));
   }
