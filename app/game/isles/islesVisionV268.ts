@@ -28,6 +28,9 @@ export function islesEntityVisionSignatureV268(entity: {
   }
   if (entity.kind === "vehicle" || entity.kind === "plane") return { material: "technology", heat: entity.moving ? 0.65 : 0.2, electrical: 0.65 };
   if (entity.kind === "projectile") return { material: "plasma", heat: 1, electrical: 1, predtech: 1 };
+  // The scene reapplies this signature on every render, including its aiming,
+  // wristcomp and leap markers. Keep their authored technological emission.
+  if (entity.kind === "marker") return { material: "technology", predtech: 1 };
   if (entity.kind === "piece" || entity.kind === "beacon") return { material: "technology", electrical: 0.7 };
   return { material: "mineral", heat: 0.12 };
 }
