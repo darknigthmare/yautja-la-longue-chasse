@@ -1,9 +1,9 @@
 /** Presentation plan for the campaign hunter in THE PIT. No combat state or save is changed. */
 import type { ArmorId, GearId, HunterAppearance, WeaponId } from "./types";
-import { hunterAppearanceHasMask, normalizeUserHunterVariant, userHunterVariantLayers, type UserHunterPart } from "./userHunterVariants";
+import { hunterAppearanceHasMask, normalizeUserHunterVariant, userHunterVariantLayers, userHunterBiomaskFitV1, type UserHunterPart } from "./userHunterVariants";
 import { HUNTER_BODY_PART_BONES, HUNTER_EQUIPMENT_V3, HUNTER_GEAR_V3, HUNTER_TROPHIES_V3, HUNTER_WEAPONS_V3,
   hunterArmorPlate, hunterBodyPartHasNet, hunterBodyPartPath, hunterBodyPartPlacement, hunterDreadPath,
-  hunterMaskRigPath, hunterMaskRigPlacement, hunterNetPartPath, hunterWristbladeRegistrationMatrix, type HunterBodyPartId } from "./hunterVisuals";
+  hunterMaskRigPath, hunterMaskRigPlacement, hunterMaskFitV1, hunterNetPartPath, hunterWristbladeRegistrationMatrix, type HunterBodyPartId } from "./hunterVisuals";
 import { hunterBodyPartClipV62, hunterBodyPartColorV62, type HunterLayerPlacement } from "./hunterHeadArtV62";
 import { hunterNativeArmorAsset } from "./hunterNativeOutfits";
 import { hunterNativeAccessoryForSource, type HunterNativeAccessoryAsset } from "./hunterNativeAccessories";
@@ -80,8 +80,9 @@ const plans = new Map<string, PitPersonalArtPlan>();
  * its shell/glyph colors, so that one selected source must reload when edited. */
 export function pitPersonalFighterArtKey(raw: PitPersonalAppearanceV147, loadout = PIT_PERSONAL_DEFAULT_LOADOUT): string {
   const a = pitPersonalAppearance(raw), selection = normalizeUserHunterVariant(a.userVariant);
+  const maskFit = selection ? userHunterBiomaskFitV1(a) : a.biomaskId ? hunterMaskFitV1(a) : null;
   return JSON.stringify([selection ? [selection.variantId, Object.entries(selection.partOverrides).sort(([a], [b]) => a.localeCompare(b))] : null,
-    a.bodyMorphId, a.headStyleId, a.biomaskId, a.dreadStyleId, a.armorStyleId, a.armorPlateStyles,
+    a.bodyMorphId, a.headStyleId, a.biomaskId, maskFit ? [maskFit.key, maskFit.settings] : null, a.dreadStyleId, a.armorStyleId, a.armorPlateStyles,
     a.trophyAdornmentId, a.producedArsenalSelections, loadout.armorId, loadout.weaponIds, loadout.gearIds,
     // Grading is part of the native source plan; RGB pigments remain runtime inputs.
     a.skinId, a.dreadTintId, a.armorTintId,
@@ -161,7 +162,8 @@ export function getPitPersonalFighterArtPlan(raw: PitPersonalAppearanceV147,
       gauntletRigSpriteV139("jungle-hunter", part, gauntletRigColorsV139(a)), "armFrontLower", 47, "gauntlet",
       { fit: gauntletFrontArmMatrixV145(morph, true) }, false);
     if (masked && a.biomaskId) layers.push({ id: "mask", src: hunterMaskRigPath(a.biomaskId),
-      placement: hunterMaskRigPlacement(a.biomaskId, morph, a.headStyleId), bone: "head", depth: 70,
+      placement: hunterMaskRigPlacement(a.biomaskId, morph, a.headStyleId), bone: "head",
+      fit: hunterMaskFitV1(a).matrix, depth: 70 + hunterMaskFitV1(a).settings.depthOffset,
       channel: "biomask", piece: "biomask", decalZone: "biomask" });
     if (a.trophyAdornmentId === "skull-spine") for (const [id, depth, x, y, scale, px, py] of [
       ["spine", 12, -10, -4, .62, 85, 216], ["skull", 13, 28, 2, .58, 99, 210], ["bindings", 14, 68, 2, .5, 85, 210],

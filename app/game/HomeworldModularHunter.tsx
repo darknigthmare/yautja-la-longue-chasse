@@ -15,7 +15,7 @@ import { maskChromaticsForAppearanceV131 } from "./hunterChromaticsV113";
 import { HUNTER_SKIN_FILTERS_V114, HUNTER_DREAD_FILTERS_V114, HUNTER_ARMOR_FILTERS_V114 } from "./hunterPaletteFiltersV114";
 import type { HunterBodyMorphId, DreadStyleId, HunterAppearance, ArmorId, WeaponId, GearId } from "./types";
 import type { HunterBodyPartId } from "./hunterVisuals";
-import { hunterBodyFullPath, hunterBodyPartPath, hunterBodyPartPlacement, hunterDreadPath, hunterMaskRigPath, hunterMaskRigPlacement, HUNTER_ASSET_ROOT_V3, HUNTER_BODY_PART_IDS, hunterArmorPlate, HUNTER_EQUIPMENT_V3, hunterWristbladeRegistrationMatrix } from "./hunterVisuals";
+import { hunterBodyFullPath, hunterBodyPartPath, hunterBodyPartPlacement, hunterDreadPath, hunterMaskRigPath, hunterMaskRigPlacement, hunterMaskFitV1, HUNTER_ASSET_ROOT_V3, HUNTER_BODY_PART_IDS, hunterArmorPlate, HUNTER_EQUIPMENT_V3, hunterWristbladeRegistrationMatrix } from "./hunterVisuals";
 import { gauntletFrontArmMatrixV145, gauntletRigColorsV139, gauntletRigSpriteV139 } from "./systems/gauntletRigSpritesV139";
 import { hunterBodyPartColorV62, hunterBodyPartClipCssV62 } from "./hunterHeadArtV62";
 import { HUNTER_DREAD_STRANDS_V63, solveHunterDreadsV63, solveHunterSideDreadsV145 } from "./hunterDreadsV63";
@@ -199,7 +199,11 @@ export default function HomeworldModularHunter({ morphId, dreadStyleId, classNam
       {appearance?.biomaskId && (() => {
         const path = hunterMaskRigPath(appearance.biomaskId);
         const placement = hunterMaskRigPlacement(appearance.biomaskId, morphId, appearance.headStyleId);
-        return <span data-homeworld-biomask-pigment-v131 style={{ ...imageStyle, zIndex: 71 }}>
+        const fit = hunterMaskFitV1({ ...appearance, bodyMorphId: morphId, biomaskId: appearance.biomaskId });
+        const m = fit.matrix;
+        return <span data-homeworld-biomask-pigment-v131 data-biomask-fit-key={fit.key}
+          style={{ ...imageStyle, zIndex: 71 + fit.settings.depthOffset, transformOrigin: "0 0",
+            transform: `translate(${m.e / 256 * 100}%, ${m.f / 384 * 100}%) matrix(${m.a}, ${m.b}, ${m.c}, ${m.d}, 0, 0)` }}>
           <ChromaticSurfaceV113 channel="biomask" piece="biomask"
             appearance={{ chromaticsV113: maskChromaticsForAppearanceV131(appearance), piecesV146: appearance.piecesV146 }}
             maskPath={path} placement={placement} style={imageStyle}

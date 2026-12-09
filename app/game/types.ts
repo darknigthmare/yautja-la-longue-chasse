@@ -342,6 +342,8 @@ export interface HunterAppearance {
   headStyleId?: HunterHeadStyleId;
   skinId: HunterSkinId;
   biomaskId: BiomaskId | null;
+  /** Independent registration per mask × actual head/body; absent retains historical fits. */
+  biomaskFitsV1?: import("./biomaskFitProfilesV1").BiomaskFitProfilesV1;
   dreadStyleId: DreadStyleId;
   dreadTintId: DreadTintId;
   armorStyleId: HunterArmorStyleId;

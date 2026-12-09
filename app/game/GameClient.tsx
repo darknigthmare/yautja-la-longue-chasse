@@ -109,6 +109,7 @@ import HunterChromaticForgeV113 from "./HunterChromaticForgeV113";
 import HunterLookBasics from "./HunterLookBasics";
 import { progressFromSaveV196 } from "./hunterAssembliesV188";
 import { applyHunterLookChoice, type HunterLookField } from "./hunterLookAppearance";
+import { preserveBiomaskFitsV1 } from "./biomaskFitProfilesV1";
 import { hunterAppearanceHasMask } from "./userHunterVariants";
 import {
   ARMOR_STYLE_OPTIONS, ARMOR_TINT_OPTIONS, DREAD_OPTIONS,
@@ -6796,7 +6797,10 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
       appearance: applyHunterLookChoice(current.appearance, field, appearance[field]),
     }), "Apparence enregistrée.")) {
       setSelectedCatalogueEntryId(null);
-      if (field === "userVariant") setPreviewMaskWorn(hunterAppearanceHasMask(saveRef.current.appearance));
+      if (field === "userVariant" || field === "biomaskFitsV1") {
+        setPreviewMaskWorn(hunterAppearanceHasMask(saveRef.current.appearance));
+        if (field === "biomaskFitsV1") setPreviewViewV180(current => current === "rear" ? "right" : current);
+      }
     }
   }, [commitCustomizationV146, equipBiomask, updateAppearance]);
 
@@ -6870,7 +6874,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
   const applyShipLoadout = useCallback(
     (loadout: Loadout, appearance: HunterAppearance) => {
       setSelectedCatalogueEntryId(null);
-      const persisted = persist({ ...save, loadout, appearance });
+      const persisted = persist({ ...save, loadout, appearance: preserveBiomaskFitsV1(save.appearance, appearance) });
       setPreviewMaskWorn(hunterAppearanceHasMask(persisted.appearance));
       setToast(
         persisted.appearance.presetId === appearance.presetId
@@ -6886,7 +6890,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     (presetId: HunterLorePresetId) => {
       const preset = HUNTER_PRESETS.find((entry) => entry.id === presetId);
       if (!preset) return;
-      const appearance = appearanceForPreset(presetId);
+      const appearance = preserveBiomaskFitsV1(save.appearance, appearanceForPreset(presetId));
       const loadout = loadoutForPreset(presetId);
 
       setSelectedCatalogueEntryId(null);
@@ -6923,7 +6927,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
         return;
       }
       setSelectedCatalogueEntryId(entry.id);
-      const appearance: HunterAppearance = {
+      const appearance: HunterAppearance = preserveBiomaskFitsV1(save.appearance, {
         ...selection,
         laserColorId: save.appearance.laserColorId ?? "crimson",
         trophyAdornmentId:
@@ -6931,7 +6935,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
           save.trophies.length === 0
             ? "none"
             : selection.trophyAdornmentId,
-      };
+      });
       const referencePresetId = referencePresetForCatalogueEntry(entry);
       const referencePreset = HUNTER_PRESET_BY_ID[referencePresetId];
       const referenceLoadout = loadoutForPreset(referencePresetId);
@@ -9643,6 +9647,10 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
                 key={save.createdAt + ":pieces:" + JSON.stringify([save.appearance.piecesV146 ?? null, save.appearance.lightsV146 ?? null, save.appearance.marksV146 ?? null, save.appearance.skinPatternIdV146 ?? null])}
                 save={save}
                 onPreview={setDraftAppearanceV146}
+                onInspectMask={appearance => {
+                  setPreviewMaskWorn(hunterAppearanceHasMask(appearance));
+                  setPreviewViewV180(current => current === "rear" ? "right" : current);
+                }}
                 disabled={settingsOpen || campaignSaveBusy || archiveTransferBusy || !!archiveRecoveryIssue}
                 allowEquipmentUpgrades={!newGamePhase && chromaticFacilityV115 !== "lab"}
                 onToolUpgrade={!newGamePhase && chromaticFacilityV115 !== "lab" && !resumableHunt ? (apply, confirmation) => {

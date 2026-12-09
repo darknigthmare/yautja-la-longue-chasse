@@ -5,6 +5,7 @@ import { isPitCareerProgress } from "./systems/pitCampaignCareerSave";
 import { normalizeBadlandsNativeProgressV1 } from './systems/badlandsNativeProgressV1';
 import { normalizeAmengiCampaignProgressV1 } from './systems/amengiCampaignV1';
 import { normalizeYautjaEffectsPreferences } from "./biomaskStealthEffectsV267";
+import { normalizeBiomaskFitProfilesV1 } from "./biomaskFitProfilesV1";
 import { isLastLooksLedger, lastLooksSuccessor } from "./systems/lastLooks";
 import { EQUIPPABLE_BIOMASK_EDITIONS } from "./biomaskEditions.ts";
 import { EARTH_EMERGENCY_HONOR } from "./systems/earthExtractionWindows";
@@ -833,6 +834,8 @@ function normalizeAppearance(source: unknown): HunterAppearance {
   if (producedArsenalSelections) appearance.producedArsenalSelections = producedArsenalSelections;
   const userVariant = normalizeUserHunterVariant(source.userVariant);
   if (userVariant) { appearance.userVariant = userVariant; appearance.presetId = "custom"; }
+  const biomaskFitsV1 = normalizeBiomaskFitProfilesV1(source.biomaskFitsV1);
+  if (Object.keys(biomaskFitsV1).length) appearance.biomaskFitsV1 = biomaskFitsV1;
   // V188: structural normalisation only; unlock conditions are checked by the forge.
   const assembliesV188 = normalizeAssembliesV188(source.assembliesV188);
   if (assembliesV188) appearance.assembliesV188 = assembliesV188;
@@ -883,7 +886,7 @@ function normalizeAppearance(source: unknown): HunterAppearance {
     // that can remain attached to a manually altered combination of modules.
     if (!matchesAuthoredModules || hasCustomChromaticsV113(appearance.chromaticsV113) ||
       armorPlateStyles !== undefined || hasCustomPiecesV146(appearance.piecesV146, appearance.lightsV146) ||
-      appearance.effectsV267 !== undefined || appearance.marksV146 !== undefined || appearance.skinPatternIdV146 !== undefined ||
+      appearance.biomaskFitsV1 !== undefined || appearance.effectsV267 !== undefined || appearance.marksV146 !== undefined || appearance.skinPatternIdV146 !== undefined ||
       appearance.phgBodyReferenceIdV177 !== undefined ||
       (Object.keys(extrasV180).length > 0 || officialSelectionsV181 !== undefined || morphologyProfileV185 !== undefined || assembliesV188 !== undefined)) appearance.presetId = "custom";
   }

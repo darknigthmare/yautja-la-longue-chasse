@@ -249,6 +249,8 @@ import {
   hunterDreadPath,
   hunterMaskRigPath,
   hunterMaskRigPlacement,
+  hunterMaskFitV1,
+  hunterMaskMatrixV1,
   hunterNetPartPath,
   hunterWristbladeRegistrationMatrix,
   type HunterBodyPartId,
@@ -6703,6 +6705,17 @@ function drawHunterLayeredParts(
     return missionWear || heavy ? { light: missionWear * 3, heavy } : undefined;
   };
 
+  const maskFit = hunterMaskFitV1(appearance);
+  const reorderHeadAttachments = player.maskOn && !!appearance.biomaskId && maskFit.settings.depthOffset !== 0;
+  const headAttachments: { depth: number; tieOrder: number; draw: () => void }[] = [];
+  // Preserve the published immediate order for old saves. An explicit depth
+  // adjustment sorts only the head's caster plates, side dreads and biomask.
+  // Equal depths follow the DOM/PIT order: side dreads, mask group, caster.
+  const headAttachment = (depth: number, draw: () => void, tieOrder = 3) => {
+    if (reorderHeadAttachments) headAttachments.push({ depth, tieOrder, draw });
+    else draw();
+  };
+
   context.save();
   context.globalAlpha = alpha;
 
@@ -6892,20 +6905,22 @@ function drawHunterLayeredParts(
   // pass: each plate again, masked to its limb, over that limb.
   drawWrappedLayerV145(context, assets.hunterArmor.shoulder, assets.hunterBodyParts["upper-arm-front"], frame, "armFrontUpper", shoulderPlate);
   // V145 side dreadlocks fall in front of the near shoulder (rear strands stay behind).
-  if (assets.hunterDreads) {
-    solveHunterSideDreadsV145(frame, appearance.bodyMorphId, appearance.dreadStyleId, appearance.headStyleId, player.dreadAngles).forEach((strand) => {
-      drawRegisteredLayer(context, assets.hunterDreads, frame, "head", {
-        filter: dreadFilter(appearance.dreadTintId),
-        chromatics: { appearance, channel: "dreads", piece: "dreads" },
-        pivot: HUNTER_DREAD_ROOT,
-        rotation: strand.angle,
-        scaleX: strand.scale,
-        scaleY: strand.scale,
-        translateX: strand.x,
-        translateY: strand.y,
+  headAttachment(66, () => {
+    if (assets.hunterDreads) {
+      solveHunterSideDreadsV145(frame, appearance.bodyMorphId, appearance.dreadStyleId, appearance.headStyleId, player.dreadAngles).forEach((strand) => {
+        drawRegisteredLayer(context, assets.hunterDreads, frame, "head", {
+          filter: dreadFilter(appearance.dreadTintId),
+          chromatics: { appearance, channel: "dreads", piece: "dreads" },
+          pivot: HUNTER_DREAD_ROOT,
+          rotation: strand.angle,
+          scaleX: strand.scale,
+          scaleY: strand.scale,
+          translateX: strand.x,
+          translateY: strand.y,
+        });
       });
-    });
-  }
+    }
+  }, 0);
   if (loadout.armorId !== "scout") {
     // The front forearm carries the bracer under the wrist computer.
     drawRegisteredLayer(
@@ -6977,68 +6992,68 @@ function drawHunterLayeredParts(
 
   // Toute la tête du caster suit la chaîne yoke > cannon > barrel > muzzle.
   if (hasPlasmaCaster) {
-    if (!casterIncludesMount) drawRegisteredLayer(
-      context,
-      assets.hunterPlasma.yoke,
-      frame,
-      "casterYoke",
-      { pieceTint: { appearance, piece: "caster" } },
-    );
+    if (!casterIncludesMount) headAttachment(59, () => {
+      drawRegisteredLayer(context, assets.hunterPlasma.yoke, frame, "casterYoke", {
+        pieceTint: { appearance, piece: "caster" },
+      });
+    });
     if (producedCaster) {
-      if (!casterBehindBody) drawProducedArsenalLayer(context, assets, producedCaster, frame, "casterCannon", { appearance });
+      if (!casterBehindBody) headAttachment(60, () => {
+        drawProducedArsenalLayer(context, assets, producedCaster, frame, "casterCannon", { appearance });
+      });
     } else {
-      drawRegisteredLayer(
-        context,
-        assets.hunterPlasma.cannon,
-        frame,
-        "casterCannon",
-        { pieceTint: { appearance, piece: "caster" } },
-      );
-      drawRegisteredLayer(
-        context,
-        assets.hunterPlasma.barrel,
-        frame,
-        "casterBarrel",
-        { pieceTint: { appearance, piece: "caster" } },
-      );
-      drawRegisteredLayer(
-        context,
-        assets.hunterPlasma.muzzle,
-        frame,
-        "casterMuzzle",
-        { pieceTint: { appearance, piece: "caster" } },
-      );
+      headAttachment(60, () => {
+        drawRegisteredLayer(context, assets.hunterPlasma.cannon, frame, "casterCannon", {
+          pieceTint: { appearance, piece: "caster" },
+        });
+      });
+      headAttachment(61, () => {
+        drawRegisteredLayer(context, assets.hunterPlasma.barrel, frame, "casterBarrel", {
+          pieceTint: { appearance, piece: "caster" },
+        });
+      });
+      headAttachment(62, () => {
+        drawRegisteredLayer(context, assets.hunterPlasma.muzzle, frame, "casterMuzzle", {
+          pieceTint: { appearance, piece: "caster" },
+        });
+      });
     }
   }
 
   // Le biomask recouvre la tête du caster comme dans l'aperçu DOM
   // (mask z=70, caster z<=63).
-  if (player.maskOn && appearance.biomaskId) {
-    drawRegisteredLayer(
-      context,
-      assets.hunterMask,
-      frame,
-      "head",
-      {
-        placement: hunterMaskRigPlacement(appearance.biomaskId, appearance.bodyMorphId, appearance.headStyleId),
-        chromatics: {
-          appearance: { ...appearance,
-            chromaticsV113: maskChromaticsForAppearanceV131(appearance) },
-          channel: "biomask",
-          piece: "biomask",
+  headAttachment(70 + maskFit.settings.depthOffset, () => {
+    if (player.maskOn && appearance.biomaskId) {
+      drawRegisteredLayer(
+        context,
+        assets.hunterMask,
+        frame,
+        "head",
+        {
+          placement: hunterMaskRigPlacement(appearance.biomaskId, appearance.bodyMorphId, appearance.headStyleId),
+          registration: hunterMaskFitV1(appearance).matrix,
+          chromatics: {
+            appearance: { ...appearance,
+              chromaticsV113: maskChromaticsForAppearanceV131(appearance) },
+            channel: "biomask",
+            piece: "biomask",
+          },
+          decalZone:"biomask", wear: wearFor("biomask"),
         },
-        decalZone:"biomask", wear: wearFor("biomask"),
-      },
-    );
-  }
+      );
+    }
+  }, 1);
   // V146 earned marks: skin marks always, biomask marks only on the worn mask.
   if (!atomicBodyReady || appearance.headStyleId === "legacy-clan" || player.maskOn && hunterMaskCoversFace(appearance)) drawMarksV146(context, frame, appearance, "skin", hunterMaskRigPlacement(appearance.biomaskId ?? "jungle", appearance.bodyMorphId, appearance.headStyleId));
-  if (player.maskOn && appearance.biomaskId) {
-    drawMarksV146(context, frame, appearance, "biomask", hunterMaskRigPlacement(appearance.biomaskId, appearance.bodyMorphId, appearance.headStyleId));
-    if (assets.hunterMask && yautjaMaskHasLensesV267(appearance.biomaskId)) {
-      drawHuntMaskLenses(context, state, appearance, frame, reducedMotion, 1, performanceOwner);
+  headAttachment(70 + maskFit.settings.depthOffset, () => {
+    if (player.maskOn && appearance.biomaskId) {
+      drawMarksV146(context, frame, appearance, "biomask", hunterMaskRigPlacement(appearance.biomaskId, appearance.bodyMorphId, appearance.headStyleId));
+      if (assets.hunterMask && yautjaMaskHasLensesV267(appearance.biomaskId)) {
+        drawHuntMaskLenses(context, state, appearance, frame, reducedMotion, 1, performanceOwner);
+      }
     }
-  }
+  }, 2);
+  for (const attachment of headAttachments.sort((a, b) => a.depth - b.depth || a.tieOrder - b.tieOrder)) attachment.draw();
 
   if (!medicomp && !fieldWork && !suspension && state.trophyCarried && state.trophyClaim) {
     drawClaimedTrophyLayers(context, assets, frame, state.trophyClaim, state);
@@ -7079,7 +7094,7 @@ function drawHuntMaskLenses(context: CanvasRenderingContext2D, state: GameState,
     scanning: state.scanPulse > 0, reducedFlashes: reducedMotion,
     automatic: preferences.automaticEyeFlash, intensity: preferences.eyeFlashIntensity });
   if (flash <= 0) return 0;
-  context.save(); applyAffine(context, relativeBoneMatrix(frame, HUNTER_BIND_FRAME, "head"));
+  context.save(); applyAffine(context, hunterMaskMatrixV1(appearance, relativeBoneMatrix(frame, HUNTER_BIND_FRAME, "head")));
   withVisionSignature(context, { material: "technology", heat: .8, electrical: 1, predtech: 1 }, () =>
     drawHunterMaskEyes(context, { maskId: appearance.biomaskId!,
       placement: hunterMaskRigPlacement(appearance.biomaskId!, appearance.bodyMorphId, appearance.headStyleId),
@@ -7111,7 +7126,8 @@ function drawHunterMarksV146(
   const shown = marks.filter(([id]) => markLayerV146(id) === layer);
   if (!shown.length || typeof Path2D === "undefined") return;
   context.save();
-  applyAffine(context, relativeBoneMatrix(frame, HUNTER_BIND_FRAME, "head"));
+  const head = relativeBoneMatrix(frame, HUNTER_BIND_FRAME, "head");
+  applyAffine(context, layer === "biomask" ? hunterMaskMatrixV1(appearance, head) : head);
   context.lineCap = "round";
   context.lineJoin = "round";
   context.globalAlpha *= 0.9;
@@ -7145,7 +7161,7 @@ function drawAimAssist(
       hunterWeaponUsesHandAim(activeWeaponId) || resolveWeaponModelGameplay(activeWeaponId,
         selectedProducedArsenal(appearance, activeWeaponId)?.id).rangedPrimary ? player.aimAngle : undefined,
       hunterModelUsesWristAimV275(activeWeaponId, appearance) ? wristCannonAimAngle(state) : undefined);
-    const rays = hunterLaserRays(hunterLaserEmitter(frame, appearance.biomaskId, appearance.bodyMorphId, appearance.headStyleId), target);
+    const rays = hunterLaserRays(hunterLaserEmitter(frame, appearance.biomaskId, appearance.bodyMorphId, appearance.headStyleId, appearance.biomaskFitsV1), target);
     context.strokeStyle = color;
     context.fillStyle = color;
     context.lineWidth = 1.25;

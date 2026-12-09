@@ -22,6 +22,8 @@ import {conceptMaskRigPlacementV137} from "./conceptMaskFitV137.ts";
 import socketData from "./data/biomaskSocket.json" with { type: "json" };
 import { HUNTER_HEAD_FAMILY_V62, hunterHeadArtV62, type HunterLayerPlacement } from "./hunterHeadArtV62.ts";
 import type { HunterArmorPlateSlot, HunterArmorPlateStyles } from "./hunterArmorAppearance";
+import { nativeBiomaskFitKeyV1, resolveBiomaskFitV1 } from "./biomaskFitProfilesV1.ts";
+import { multiplyAffine, type AffineMatrix } from "./hunterRig.ts";
 
 export const HUNTER_ASSET_ROOT =
   "/game/assets/v2/actors/yautja/hunter" as const;
@@ -176,6 +178,22 @@ export function hunterMaskRigPlacement(
     width: base.width * scale,
     height: base.height * scale,
   };
+}
+
+type NativeBiomaskAppearanceV1 = Pick<HunterAppearance,
+  "biomaskId" | "bodyMorphId" | "headStyleId" | "biomaskFitsV1">;
+
+/** All worn layers use this one local correction; thumbnails keep their source registration. */
+export function hunterMaskFitV1(appearance: NativeBiomaskAppearanceV1) {
+  const maskId = appearance.biomaskId ?? "jungle";
+  const placement = hunterMaskRigPlacement(maskId, appearance.bodyMorphId, appearance.headStyleId);
+  const key = nativeBiomaskFitKeyV1(maskId, appearance.bodyMorphId, appearance.headStyleId);
+  return { ...resolveBiomaskFitV1(key, placement, appearance.biomaskFitsV1), placement };
+}
+
+export function hunterMaskMatrixV1(appearance: NativeBiomaskAppearanceV1, headMatrix: AffineMatrix): AffineMatrix {
+  const fit = hunterMaskFitV1(appearance);
+  return fit.status === "inherited" ? headMatrix : multiplyAffine(headMatrix, fit.matrix);
 }
 
 export function hunterDreadPath(dreadId: DreadStyleId): string {

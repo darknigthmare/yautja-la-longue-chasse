@@ -18,6 +18,7 @@ import {
 import { DECAL_FIELDS_V133, DECAL_ZONES_V133, yautjaDecalV133 } from "./yautjaDecalsV133";
 import HunterAssembliesForgeV188 from "./HunterAssembliesForgeV188";
 import BiomaskEditions from "./BiomaskEditions";
+import BiomaskFitEditorV1 from "./BiomaskFitEditorV1";
 import BiomaskArchive from "./BiomaskArchive";
 import ProducedBodyStudy from "./ProducedBodyStudy";
 import UserHunterVariantEditor from "./UserHunterVariantEditor";
@@ -286,6 +287,8 @@ export default function HunterLookBasics({
           <LookSelect label="Biomask" value={appearance.biomaskId} options={MASK_OPTIONS} disabled={Boolean(appearance.userVariant)}
             onSelect={value => choose("biomaskId", value)} />
           {appearance.userVariant && <p>Le visage et le masque de ce corps se choisissent dans Variantes modulaires.</p>}
+          <BiomaskFitEditorV1 appearance={appearance} disabled={disabled}
+            onChange={next => choose("biomaskFitsV1", next.biomaskFitsV1)} />
           <BiomaskArchive />
           <fieldset disabled={Boolean(appearance.userVariant)} style={{ border: 0, margin: 0, padding: 0 }}>
             <BiomaskEditions equipped={appearance.biomaskId} onEquip={id => choose("biomaskId", id)} />
