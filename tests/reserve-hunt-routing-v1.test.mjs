@@ -30,6 +30,11 @@ function callback(name, environment) {
   return actualFunction(declaration.initializer.arguments[0], environment);
 }
 
+function captureWriteRef() {
+  const declaration = nodeWhere(node => ts.isVariableDeclaration(node) && node.name.getText(tree) === 'reserveCapturePendingUpdateRefV1');
+  return actualFunction(declaration.initializer, { useRef: current => ({ current }) });
+}
+
 function effectWith(fragment, environment) {
   const call = nodeWhere(node => ts.isCallExpression(node) && node.expression.getText(tree) === 'useEffect' &&
     node.arguments[0]?.getText(tree).includes(fragment));
@@ -44,6 +49,7 @@ for (const phase of ['insertion', 'hunt', 'extraction', 'returned', 'incapacitat
     const current = { reserveHuntV1: { active: { phase } }, planetArrival: { status: 'complete' } };
     const before = JSON.stringify(current);
     const environment = { screen: 'reserve-command', badlandsNativePlayingV1: false,
+      reserveCapturePendingUpdateRefV1: captureWriteRef(),
       saveRef: { current }, setScreen: value => screens.push(value), setToast() {} };
 
     assert.equal(callback('mountArrivalHunt', environment)({}, {}), false);
@@ -94,6 +100,67 @@ for (const phase of ['insertion', 'hunt', 'extraction', 'returned', 'incapacitat
     assert.deepEqual(events, ['scheduled', 'scheduled'], 'l’archivage ne relance pas ensuite la vieille arrivée');
   });
 }
+
+test('navigation réelle : une capture attend sa confirmation avant tout changement de lieu', () => {
+  const screens = [], notices = [], current = {}, pending = captureWriteRef();
+  assert.equal(pending.current, null, 'the real ref initializer starts without a navigation lock');
+  pending.current = 'exact pending capture update';
+  const environment = {
+    screen: 'clan-chronicle', saveRef: { current }, reserveCapturePendingUpdateRefV1: pending,
+    setScreen: value => screens.push(value), setToast: value => notices.push(value),
+  };
+  const go = callback('go', environment);
+  for (const destination of ['deck', 'title', 'reserve-command']) go(destination);
+  assert.deepEqual(screens, [], 'none of the requested destinations unmounts the pending command');
+  assert.equal(notices.length, 3);
+  for (const notice of notices) assert.match(notice, /Confirme l’enregistrement de la capture/);
+  assert.equal(pending.current, 'exact pending capture update', 'navigation cannot consume the proposal');
+  assert.deepEqual(current, {}, 'routing does not manufacture capture proof or modify the campaign');
+});
+
+test('capture non confirmée et opération de vie conservent leurs deux protections de navigation', () => {
+  const screens = [], notices = [], opened = [], current = { lifePathsV1: { active: { missionId: 'fixture-routing-only' } } };
+  const before = JSON.stringify(current), pending = captureWriteRef();
+  pending.current = 'exact pending capture update';
+  const environment = { saveRef: { current }, reserveCapturePendingUpdateRefV1: pending,
+    setScreen: value => screens.push(value), setLifePathsOpen: value => opened.push(value),
+    setToast: value => notices.push(value) };
+  const go = callback('go', environment);
+  go('deck');
+  assert.deepEqual(screens, [], 'the capture retry remains mounted before any career redirection');
+  assert.deepEqual(opened, []);
+  assert.match(notices.at(-1), /Confirme l’enregistrement de la capture/);
+  pending.current = null;
+  go('deck');
+  assert.deepEqual(screens, ['clan-chronicle'], 'the active career owns navigation after the capture confirms');
+  assert.deepEqual(opened, [true]);
+  assert.match(notices.at(-1), /opération de vie/);
+  assert.equal(JSON.stringify(current), before, 'neither routing guard changes either ledger');
+});
+
+test('le vrai bouton Vie ne démonte pas le dossier qui conserve une capture non confirmée', () => {
+  const entry = nodeWhere(node => ts.isJsxOpeningElement(node) && node.tagName.getText(tree) === 'button' &&
+    node.attributes.properties.some(attribute => ts.isJsxAttribute(attribute) && attribute.name.getText(tree) === 'data-life-path-entry-v1'));
+  const expression = name => entry.attributes.properties.find(attribute =>
+    ts.isJsxAttribute(attribute) && attribute.name.getText(tree) === name).initializer.expression;
+  const pending = captureWriteRef(), notices = [];
+  pending.current = 'exact pending capture update';
+  let opened = false;
+  const environment = { campaignSaveBusy: false, archiveTransferBusy: false, archiveRecoveryIssue: null,
+    resumableHunt: null, save: {}, reserveCaptureWritePendingV1: true,
+    reserveCapturePendingUpdateRefV1: pending, setToast: value => notices.push(value),
+    setLifePathsOpen: update => { opened = update(opened); } };
+  assert.equal(actualFunction(expression('disabled'), environment), true);
+  const handler = actualFunction(expression('onClick'), environment);
+  handler();
+  assert.equal(opened, false, 'a stale rendered handler also keeps the exact capture command mounted');
+  assert.equal(pending.current, 'exact pending capture update');
+  assert.match(notices.at(-1), /Confirme l’enregistrement de la capture/);
+  pending.current = null; environment.reserveCaptureWritePendingV1 = false;
+  assert.equal(actualFunction(expression('disabled'), environment), false);
+  handler();
+  assert.equal(opened, true, 'the ordinary career navigation resumes after confirmation');
+});
 
 for (const kind of ['legacy', 'hybrid', 'planning']) {
   test(`rendu de campagne réel : ${kind} sélectionne son moteur et conserve les ports de sortie`, () => {

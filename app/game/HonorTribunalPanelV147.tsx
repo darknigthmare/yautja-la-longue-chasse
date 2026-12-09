@@ -6,10 +6,11 @@ import { applyTribunalActionToSaveV147 } from "./save";
 import { CHRONICLE_RANK_LABELS } from "./systems/clanChronicle";
 import {
   GRAVITY_LABELS_V147, INFRACTIONS_V147, JUDGE_LABELS_V147, REPARATION_TRIAL_RULE_V147, TRACE_KIND_LABELS_V147,
-  accusationCaseV147, baseGravityV147, callableWitnesses, defenseTraces, tribunalStatusV147,
+  accusationCaseV147, baseGravityV147, callableWitnesses, defenseTraces, tribunalStatusV147, tribunalExileDeclarationV147,
   type TribunalActionV147, type TribunalOutcomeV147,
 } from "./systems/honorTribunalV147";
 import { reparationReturnReadyV147 } from "./systems/tribunalReparationHuntV147";
+import { getHunterSocialStandingV1 } from "./systems/hunterSocialStandingV1";
 import { YautjaTermV67 } from "./YautjaTranslationV67";
 import justiceStyles from "./JusticePanel.module.css";
 import styles from "./HonorTribunalPanelV147.module.css";
@@ -23,7 +24,7 @@ export interface HonorTribunalPanelV147Props {
 }
 
 const OUTCOME_LABELS: Record<TribunalOutcomeV147, string> = {
-  acquitted: "Acte non établi", blame: "Blâme", judgment: "Jugement : réparation et gel du rang", exile: "Exil (voie Bad Blood)",
+  acquitted: "Acte non établi", blame: "Blâme", judgment: "Jugement : réparation et gel du rang", exile: "Exil du clan",
 };
 const STEP_LABELS = { accusation: "1 · L'accusation", defense: "2 · Tes preuves", witnesses: "3 · Tes témoins", deliberation: "4 · Le verdict" } as const;
 const SHOWS_LABELS = { act: "établit l'acte", constraint: "montre une contrainte", contrary: "contredit l'accusation" } as const;
@@ -36,6 +37,7 @@ export default function HonorTribunalPanelV147({ save, onCommit, onNotify }: Hon
   useEffect(() => { current.current = save; }, [save]);
   const tribunal = save.tribunalV147 ?? null;
   const status = tribunalStatusV147(tribunal);
+  const standing = getHunterSocialStandingV1(save);
   const trial = tribunal?.trial ?? null;
   const infraction = trial ? tribunal!.infractions.find(i => i.id === trial.infractionId) ?? null : null;
   const pending = tribunal?.infractions.filter(i => !i.verdictId) ?? [];
@@ -63,6 +65,12 @@ export default function HonorTribunalPanelV147({ save, onCommit, onNotify }: Hon
       <div><dt>Rang</dt><dd>{CHRONICLE_RANK_LABELS[save.profile.rankId]}{status.frozen ? " · gelé" : ""}</dd></div>
       <div><dt>Seconde chance</dt><dd>{tribunal?.secondChanceUsed ? "Déjà donnée" : "Disponible"}</dd></div>
     </dl>
+    <details className={styles.history}><summary>Droits et charges auprès du clan</summary>
+      <p>{standing.clanOfficeAllowed ? "Tu peux présenter une candidature à une charge du clan. Le rang, les épreuves et le mandat propre à cette charge restent nécessaires."
+        : "Les nouvelles charges officielles sont suspendues. Les rangs, trophées et actes déjà reconnus restent dans ta chronique."}</p>
+      {standing.reasons.length > 0 && <ul>{standing.reasons.map(reason => <li key={reason}>{reason}</li>)}</ul>}
+      <p>L’exil volontaire ne crée aucun crime. Une prothèse réparatrice, une défaite ou une apparence particulière ne déclarent pas un Bad Blood.</p>
+    </details>
     <p role="status" aria-live="polite" className={justiceStyles.message}>{message || (pending.length
       ? "Les relevés conservés restent à présenter. Chaque affaire est jugée sur les pièces et les témoins entendus au procès ; aucun verdict n'est prononcé avant ta comparution."
       : tribunal?.verdicts.length ? "Toutes les affaires enregistrées ont été jugées. Leurs pièces et leurs verdicts restent au dossier."
@@ -128,8 +136,9 @@ export default function HonorTribunalPanelV147({ save, onCommit, onNotify }: Hon
     </section>}
 
     {tribunal?.exile && <section className={justiceStyles.detention} aria-labelledby="tribunal-v147-exile">
-      <h4 id="tribunal-v147-exile">{tribunal.exile.definitive ? "Exil définitif" : "Exil · voie Bad Blood"}</h4>
-      <p><YautjaTermV67 term="ic-jit" /></p>
+      <h4 id="tribunal-v147-exile">{status.label}</h4>
+      {tribunalExileDeclarationV147(tribunal) === "bad-blood" ? <p><YautjaTermV67 term="ic-jit" /> · déclaration prononcée pour les faits établis.</p>
+        : <p>Cette exclusion du clan ne te déclare pas Bad Blood.</p>}
       <p>L&apos;accès à la cité et au navire de clan est fermé. Tes rangs restent écrits, mais tu ne peux plus en gagner dans le clan.</p>
       {status.canSurrender && <button type="button" onClick={() => perform({ type: "surrender" })}>Se rendre au clan (seule seconde chance)</button>}
     </section>}

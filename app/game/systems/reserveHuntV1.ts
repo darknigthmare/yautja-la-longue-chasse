@@ -10,7 +10,7 @@ import { canHoundJoinHuntV147, type HuntingHoundsV147 } from './huntingHoundsV14
 import { inspectMountsV153, mountProfileV153, type MountsV153 } from './mobility/mountsV153';
 import { mobilityDefinition } from './mobility/catalogue';
 import { RESERVE_HUNT_WORLDS_V1, RESERVE_HUNT_OFFERS_V1, RESERVE_STASIS_CAPACITY_V1,
-  reserveWorldV1, reservePreyV1, reservePreyLabelV1, reserveNativePreyV1, type ReserveArtV1, type ReserveTransportV1 } from './reserveHuntCatalogueV1';
+  reserveWorldV1, reservePreyV1, reserveMarketPreyV1, reservePreyLabelV1, reserveNativePreyV1, type ReserveArtV1, type ReserveTransportV1 } from './reserveHuntCatalogueV1';
 import { createReserveHuntFieldV1, stepReserveHuntField, reserveHuntFieldValidV1, reserveHuntInputValidV1,
   type ReserveHuntInputV1, type ReserveHuntFieldV1 } from './reserveHuntSimulationV1';
 import { upgradeReserveHuntFieldV2 } from './reserveHuntSimulationV2';
@@ -19,6 +19,9 @@ import { createReserveHuntRecoveryV1, reserveHuntMedicalViewV1, settleReserveHun
 import { enableReserveHuntHabitatV1 } from './reserveHuntHabitatV1';
 import { enableReserveHuntCanopyV1 } from './reserveHuntCanopyV1';
 import { enableReserveHuntRescueV1 } from './reserveHuntRescueV1';
+import { consumeEndgameCaptureIntakeV1, readEndgameCaptureReceiptV1 } from './endgameV213';
+import type { EndgameCaptureReceiptV1 } from './endgameCaptureIntakeV1';
+import { RESERVE_SOURCE_PREY_ID_V1, reserveHuntIntakeSaveValidV1, reserveHuntIntakeViewV1, reserveSourceCaptureSequenceV1 } from './reserveHuntIntakeV1';
 export type { ReserveHuntInputV1, ReserveHuntFieldV1 } from './reserveHuntSimulationV1';
 
 export interface ReserveHuntDraftV1 {
@@ -29,7 +32,8 @@ export interface ReserveHuntDraftV1 {
 export interface ReserveCaptiveV1 {
   id: string; definitionId: string; status: 'stasis' | 'deployed' | 'dead' | 'escaped';
   provenance: { kind: 'market'; offerId: string; paidMarks: number; acquiredRevision: number } |
-    { kind: 'capture'; runId: string; worldId: string; acquiredRevision: number };
+    { kind: 'capture'; runId: string; worldId: string; acquiredRevision: number } |
+    { kind: 'endgame-capture'; receipt: EndgameCaptureReceiptV1; acquiredRevision: number };
   recaptures: number; lastRunId: string | null;
 }
 export interface ReserveHuntContextV1 { shipId: ShipId | null; personalShipAvailable: boolean }
@@ -40,6 +44,7 @@ export interface ReserveHuntReportV1 {
 }
 type CommandPayload =
   | { type: 'buy'; offerId: string }
+  | { type: 'admit-capture'; captureId: string; expectedSourceRevision: number }
   | { type: 'configure'; draft: ReserveHuntDraftV1 }
   | { type: 'launch'; layout?: 'hybrid-v2'; encounterRules?: 'tactics-v1'; terrainRules?: 'habitat-v1' | 'habitat-v2' | 'habitat-v3' | 'habitat-v4'; medicalRules?: 'recovery-v1'; rescueRules?: 'support-rescue-v1' }
   | { type: 'field-advance'; frames: ReserveHuntInputV1[] }
@@ -92,7 +97,9 @@ function contextValid(v: unknown): v is ReserveHuntContextV1 {
 function commandValid(v: unknown): v is ReserveHuntCommandV1 {
   if (!record(v) || typeof v.ownerCreatedAt !== 'string' || !integer(v.expectedRevision) || !commandIdValid(v.commandId)) return false;
   const base = ['type', 'ownerCreatedAt', 'expectedRevision', 'commandId'];
-  if (v.type === 'buy') return exact(v, [...base, 'offerId']) && typeof v.offerId === 'string' && /^shipment:[1-9][0-9]{0,5}:[a-z-]+$/.test(v.offerId) && !!reservePreyV1(v.offerId.split(':')[2]);
+  if (v.type === 'buy') return exact(v, [...base, 'offerId']) && typeof v.offerId === 'string' && /^shipment:[1-9][0-9]{0,5}:[a-z-]+$/.test(v.offerId) && !!reserveMarketPreyV1(v.offerId.split(':')[2]);
+  if (v.type === 'admit-capture') return exact(v, [...base, 'captureId', 'expectedSourceRevision']) &&
+    reserveSourceCaptureSequenceV1(v.captureId, v.ownerCreatedAt) !== null && integer(v.expectedSourceRevision, 1);
   if (v.type === 'configure') return exact(v, [...base, 'draft']) && draftValid(v.draft);
   if (v.type === 'field-advance') return exact(v, [...base, 'frames']) && Array.isArray(v.frames) && v.frames.length > 0 && v.frames.length <= 120 && v.frames.every(reserveHuntInputValidV1);
   if (v.type === 'launch') {
@@ -114,14 +121,15 @@ function reportValid(v: unknown, state: ReserveHuntStateV1): v is ReserveHuntRep
       !integer(v.honorIncidents, 0, v.ticks as number) || !uniqueStrings(v.capturedIds, 8) || !uniqueStrings(v.killedIds, 8) ||
       !uniqueStrings(v.escapedIds, 8) || !uniqueStrings(v.injuredSupportIds, 4) || !uniqueStrings(v.missingAllyIds, 2)) return false;
   const outcomes = [...v.capturedIds, ...v.killedIds, ...v.escapedIds];
-  return new Set(outcomes).size === outcomes.length && outcomes.every(id => /^stasis:[1-9][0-9]{0,5}:[a-z-]+$/.test(id) || id.startsWith(`native:reserve:${state.ownerCreatedAt}:`));
+  return new Set(outcomes).size === outcomes.length && outcomes.every(id => /^stasis:[1-9][0-9]{0,5}:[a-z-]+$/.test(id) ||
+    id.startsWith(`native:reserve:${state.ownerCreatedAt}:`) || reserveSourceCaptureSequenceV1(id, state.ownerCreatedAt) !== null);
 }
 export function normalizeReserveHuntV1(raw: unknown, owner: string): ReserveHuntStateV1 | null {
   if (!record(raw) || !exact(raw, ['version', 'ownerCreatedAt', 'revision', 'lastCommand', 'lastContext', 'purchasedOfferIds', 'captives', 'draft', 'active', 'history', 'nextRun', 'spentMarks', 'marketShipment', 'shipmentAfterRun']) ||
       raw.version !== 1 || raw.ownerCreatedAt !== owner || !Number.isFinite(Date.parse(owner)) || !integer(raw.revision) ||
       !integer(raw.nextRun, 1, 1_000_000) || !integer(raw.marketShipment, 1, 999999) || !integer(raw.shipmentAfterRun, 0, (raw.nextRun as number) - 1) ||
       !integer(raw.spentMarks) || !draftValid(raw.draft) ||
-      !uniqueStrings(raw.purchasedOfferIds, RESERVE_HUNT_OFFERS_V1.length) || !raw.purchasedOfferIds.every(id => id.startsWith(`shipment:${raw.marketShipment}:`) && !!reservePreyV1(id.split(':')[2])) ||
+      !uniqueStrings(raw.purchasedOfferIds, RESERVE_HUNT_OFFERS_V1.length) || !raw.purchasedOfferIds.every(id => id.startsWith(`shipment:${raw.marketShipment}:`) && !!reserveMarketPreyV1(id.split(':')[2])) ||
       !Array.isArray(raw.captives) || raw.captives.length > 64 || !Array.isArray(raw.history) || raw.history.length > 32) return null;
   if (raw.revision === 0 ? raw.lastCommand !== null || raw.lastContext !== null || raw.captives.length > 0 || raw.active !== null || raw.history.length > 0 || raw.nextRun !== 1 || raw.spentMarks !== 0 :
       !commandValid(raw.lastCommand) || raw.lastCommand.ownerCreatedAt !== owner || raw.lastCommand.expectedRevision !== raw.revision - 1 || !contextValid(raw.lastContext)) return null;
@@ -134,27 +142,39 @@ export function normalizeReserveHuntV1(raw: unknown, owner: string): ReserveHunt
         !integer(source.acquiredRevision, 1, state.revision) || !integer(captive.recaptures, 0, state.nextRun - 1) ||
         (captive.lastRunId !== null && (typeof captive.lastRunId !== 'string' || !captive.lastRunId.startsWith(`reserve:${owner}:`)))) return null;
     if (source.kind === 'market') {
-      if (typeof source.offerId !== 'string') return null;
+      if (typeof source.offerId !== 'string' || !reserveMarketPreyV1(def.id)) return null;
       const shipment = Number(source.offerId.split(':')[1]);
       if (!exact(source, ['kind', 'offerId', 'paidMarks', 'acquiredRevision']) || !integer(shipment, 1, state.marketShipment) ||
           source.offerId !== `shipment:${shipment}:${def.id}` || captive.id !== `stasis:${shipment}:${def.id}` || source.paidMarks !== def.price ||
           shipment === state.marketShipment && !state.purchasedOfferIds.includes(source.offerId)) return null;
     } else if (source.kind === 'capture') {
       if (!exact(source, ['kind', 'runId', 'worldId', 'acquiredRevision']) || typeof source.runId !== 'string' ||
-          !source.runId.startsWith(`reserve:${owner}:`) || !reserveWorldV1(source.worldId) || def.species !== 'alien' ||
+          !source.runId.startsWith(`reserve:${owner}:`) || !reserveWorldV1(source.worldId) || def.species !== 'alien' || !reserveMarketPreyV1(def.id) ||
           captive.id !== `native:${source.runId}:${def.id}`) return null;
+    } else if (source.kind === 'endgame-capture') {
+      const receipt = readEndgameCaptureReceiptV1(source.receipt, owner);
+      if (!exact(source, ['kind', 'receipt', 'acquiredRevision']) || !receipt ||
+          def.id !== RESERVE_SOURCE_PREY_ID_V1 || captive.id !== receipt.captureId) return null;
     } else return null;
     ids.add(captive.id);
   }
   if (state.spentMarks < state.captives.reduce((sum, captive) => sum + (captive.provenance.kind === 'market' ? captive.provenance.paidMarks : 0), 0) ||
       state.draft.preyIds.some(id => !ids.has(id)) || state.history.some(report => !reportValid(report, state)) ||
       new Set(state.history.map(report => report.runId)).size !== state.history.length) return null;
+  const admission = state.lastCommand;
+  if (admission?.type === 'admit-capture') {
+    const admitted = state.captives.find(captive => captive.id === admission.captureId);
+    if (!admitted || admitted.provenance.kind !== 'endgame-capture' || admitted.status !== 'stasis' || admitted.recaptures !== 0 ||
+        admitted.lastRunId !== null || admitted.provenance.acquiredRevision !== state.revision || state.active !== null) return null;
+  }
   if (state.active !== null) {
     if (!reserveHuntFieldValidV1(state.active) || !draftValid(state.active.draft) ||
         state.active.runId !== `reserve:${owner}:${state.nextRun - 1}` || state.active.launchRevision > state.revision ||
         !equal(state.active.draft, state.draft) || state.active.prey.some(prey => prey.source === 'stasis' && !state.captives.some(captive => captive.id === prey.id && captive.definitionId === prey.definitionId)) ||
         (state.draft.source === 'stasis' ? !equal(state.active.prey.map(prey => prey.id), state.draft.preyIds) : state.active.prey.length !== 1 ||
           state.active.prey[0].id !== `native:${state.active.runId}:${reserveNativePreyV1(state.draft.worldId).id}`)) return null;
+    if (state.active.prey.some(prey => prey.definitionId === RESERVE_SOURCE_PREY_ID_V1 &&
+        (prey.source !== 'stasis' || !state.captives.some(captive => captive.id === prey.id && captive.provenance.kind === 'endgame-capture')))) return null;
     const terminal = state.active.phase === 'returned' || state.active.phase === 'incapacitated';
     if (terminal !== state.history.some(report => report.runId === state.active!.runId)) return null;
     if (!terminal && state.active.prey.some(prey => prey.source === 'stasis' && state.captives.find(captive => captive.id === prey.id)?.status !== 'deployed')) return null;
@@ -186,6 +206,7 @@ function accessIssue(save: SaveGame, context: ReserveHuntContextV1): string | nu
     return 'Termine le trajet, l’insertion ou le désamarrage avant de préparer la chasse.';
   if (save.gameReserveV66?.status === 'active') return 'Rapporte d’abord l’expédition Réserve déjà engagée.';
   if (save.reserveSurvey?.phase === 'field') return 'Reviens de la prospection en cours.';
+  if (save.endgameV213?.captureIntakeV1?.active) return 'Termine ou abandonne la traque de capture avant de préparer une autre sortie.';
   return null;
 }
 function cargoCapacity(context: ReserveHuntContextV1): number {
@@ -222,13 +243,15 @@ function supportRows(save: SaveGame, draft: ReserveHuntDraftV1, context: Reserve
 export function getReserveHuntView(save: SaveGame, provided?: ReserveHuntContextV1) {
   const normalized = normalizeReserveHuntV1(save.reserveHuntV1, save.createdAt);
   const state = normalized ?? createReserveHuntV1(save.createdAt), context = contextFor(save, provided);
-  const accessReason = save.reserveHuntV1 != null && !normalized ? 'Le registre de stase est incompatible. Conserve la sauvegarde et restaure une copie valide.' : accessIssue(save, context);
+  const accessReason = save.reserveHuntV1 != null && !normalized ? 'Le registre de stase est incompatible. Conserve la sauvegarde et restaure une copie valide.' :
+    !reserveHuntIntakeSaveValidV1(save) ? 'Le registre de capture ne correspond plus à la stase. Conserve la sauvegarde et restaure une copie valide.' : accessIssue(save, context);
   const { allies, hounds, mounts } = supportRows(save, state.draft, context);
   const field = state.active, phase = !field ? 'planning' as const : field.phase === 'returned' || field.phase === 'incapacitated' ? 'debrief' as const : 'field' as const;
   const captives = state.captives.map(captive => {
     const definition = reservePreyV1(captive.definitionId)!;
     const origin = captive.provenance.kind === 'market' ? `Caisson du marché · ${captive.provenance.paidMarks} marques` :
-      `Capturé vivant sur ${reserveWorldV1(captive.provenance.worldId)!.name}`;
+      captive.provenance.kind === 'endgame-capture' ? `Capturé vivant au filet sur ${captive.provenance.receipt.origin}` :
+        `Capturé vivant sur ${reserveWorldV1(captive.provenance.worldId)!.name}`;
     return { ...definition, ...captive, name: reservePreyLabelV1(definition.id, captive.id), sourceLabel: `${origin}${captive.recaptures ? ` · ${captive.recaptures} recapture(s)` : ''}`,
       selected: state.draft.preyIds.includes(captive.id), available: captive.status === 'stasis',
       reason: captive.status === 'stasis' ? null : captive.status === 'deployed' ? 'Déjà engagé dans la chasse.' : captive.status === 'dead' ? 'Individu mort.' : 'Individu échappé.' };
@@ -270,6 +293,7 @@ export function getReserveHuntView(save: SaveGame, provided?: ReserveHuntContext
     !resolvedAfterConvoi && state.purchasedOfferIds.length < RESERVE_HUNT_OFFERS_V1.length ? 'Le prochain convoi arrive après ton retour de chasse ou le transfert de ce stock.' :
       state.marketShipment >= 999999 ? 'Ce registre a atteint sa limite de convois.' : null);
   return { state, context, accessReason, phase, worlds: RESERVE_HUNT_WORLDS_V1, offers, captives, allies, hounds, mounts, launchIssues, quote,
+    intake: reserveHuntIntakeViewV1(save, accessReason ?? (shipReceiptV161(save).receipt ? null : 'Un vaisseau personnel acquis est requis pour l’admission en stase.'), phase, stasisUsed),
     medical: reserveHuntMedicalViewV1(save),
     nativePrey, restock: { available: restockReason === null, reason: restockReason, shipment: state.marketShipment } };
 }
@@ -319,6 +343,7 @@ export function runReserveHuntCommand(save: SaveGame, command: ReserveHuntComman
   if (!commandValid(command) || command.ownerCreatedAt !== save.createdAt) return refuse('Commande ou campagne incompatible.');
   const view = getReserveHuntView(save, provided), previous = view.state;
   if (save.reserveHuntV1 != null && !normalizeReserveHuntV1(save.reserveHuntV1, save.createdAt)) return refuse('Registre de stase incompatible.');
+  if (!reserveHuntIntakeSaveValidV1(save)) return refuse('Le registre de capture ne correspond plus à la stase.');
   if (previous.lastCommand?.commandId === command.commandId) {
     return equal(previous.lastCommand, command) ? { ok: true, message: 'Cette commande est déjà confirmée.', state: previous, update: {} } : refuse('Cet identifiant appartient déjà à une autre commande.');
   }
@@ -353,7 +378,20 @@ export function runReserveHuntCommand(save: SaveGame, command: ReserveHuntComman
   } else {
     if (view.accessReason) return refuse(view.accessReason);
     if (state.active) return refuse('Termine et archive la chasse engagée.');
-    if (command.type === 'buy') {
+    if (command.type === 'admit-capture') {
+      const pending = view.intake.pending, receipt = save.endgameV213?.captureIntakeV1?.pending;
+      if (!pending || !receipt || pending.captureId !== command.captureId) return refuse('Cette prise vivante n’attend plus son admission en stase.');
+      if (!pending.available) return refuse(pending.reason ?? 'Admission indisponible.');
+      if (pending.sourceRevision !== command.expectedSourceRevision) return refuse('Le registre de capture a changé. Recharge son dernier état.');
+      if (state.captives.some(captive => captive.id === command.captureId)) return refuse('Cet individu figure déjà au registre de stase.');
+      const source = consumeEndgameCaptureIntakeV1(save.endgameV213!, command.captureId, command.expectedSourceRevision, command);
+      if (!source) return refuse('La prise ne peut plus être transférée depuis ce reçu.');
+      state.captives.push({ id: command.captureId, definitionId: RESERVE_SOURCE_PREY_ID_V1, status: 'stasis',
+        provenance: { kind: 'endgame-capture', receipt: structuredClone(receipt), acquiredRevision: state.revision + 1 },
+        recaptures: 0, lastRunId: null });
+      update.endgameV213 = source;
+      message = `${pending.name} admis en stase. Cet individu conserve sa provenance de ${pending.origin}.`;
+    } else if (command.type === 'buy') {
       const offer = view.offers.find(item => item.id === command.offerId);
       if (!offer?.available) return refuse(offer?.reason ?? 'Ce caisson appartient à un autre convoi.');
       state.purchasedOfferIds.push(offer.id);
@@ -413,6 +451,7 @@ function reservedActorsUnchanged(before: SaveGame, after: SaveGame): boolean {
  * and compare the paid balance and returned companions in the same transaction. */
 export function reserveHuntSuccessor(previousSave: SaveGame, nextSave: SaveGame): boolean {
   if (previousSave.createdAt !== nextSave.createdAt) return false;
+  if (!reserveHuntIntakeSaveValidV1(previousSave) || !reserveHuntIntakeSaveValidV1(nextSave)) return false;
   const before = normalizeReserveHuntV1(previousSave.reserveHuntV1, previousSave.createdAt);
   const after = normalizeReserveHuntV1(nextSave.reserveHuntV1, nextSave.createdAt);
   if (previousSave.reserveHuntV1 != null && !before || nextSave.reserveHuntV1 != null && !after) return false;
@@ -424,5 +463,6 @@ export function reserveHuntSuccessor(previousSave: SaveGame, nextSave: SaveGame)
     const expected = result.update[key] ?? previousSave[key];
     if (!equal(expected, nextSave[key])) return false;
   }
+  if (after.lastCommand.type === 'admit-capture' && !equal(result.update.endgameV213, nextSave.endgameV213)) return false;
   return true;
 }

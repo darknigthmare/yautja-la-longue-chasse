@@ -14,11 +14,12 @@ export const EARTH_DUEL_KEYS_V208: Readonly<Record<string, string>> = Object.fre
 });
 const E_ORDER = ["finish", "identify", "harvest"] as const;
 
-export default function EarthDuelSceneV208({ sourceId, phase, target, cue, cueSprite, opening, actions, blocked, onAction, spareLabel, finishLabel, defenselessAtDecision, unarmedAtDecision, captureMethod, hasBiomask = true }: {
+export default function EarthDuelSceneV208({ sourceId, phase, target, cue, cueSprite, opening, actions, blocked, onAction, spareLabel, finishLabel, defenselessAtDecision, unarmedAtDecision, captureMethod, hasBiomask = true, targetArt }: {
   sourceId?: string; cueSprite?: EarthCueSprite; phase?: EarthFieldHuntView["phase"];
   target: string; cue: "charge" | "guard" | "danger" | "escape" | null; opening: boolean;
   actions: readonly string[]; blocked: boolean; onAction: (action: string) => void; spareLabel?: string;
   finishLabel?: string; defenselessAtDecision?: boolean; unarmedAtDecision?: boolean; captureMethod?: "net"; hasBiomask?: boolean;
+  targetArt?: { src: string; width: number; height: number; groundY: number };
 }) {
   const onGround = phase === "down" || phase === "identified" || phase === "secured";
   const carverSurrenders = sourceId === "T-CT-04A" && phase === "decision";
@@ -60,11 +61,16 @@ export default function EarthDuelSceneV208({ sourceId, phase, target, cue, cueSp
               : "M-9 -66 L-25 -52 L-31 -63 M9 -66 L25 -52 L31 -63"} />
             {!unarmedAtDecision && <path className={styles.droppedWeapon} d={kneeling ? "M37 -4 L58 -4 L70 -7 L58 -10 L37 -10 Z"
               : "M36 -5 L81 -5 L81 -9 L59 -9 L59 -12 L46 -12 L46 -9 L36 -9 Z"} />}
-          </g> : hasSprite
+          </g> : targetArt
+          ? <image className={styles.body} data-earth-duel-native-target={targetArt.src} href={targetArt.src} x={-targetArt.width / 2} y={-targetArt.groundY}
+            width={targetArt.width} height={targetArt.height} preserveAspectRatio="xMidYMid meet" />
+          : hasSprite
           ? <image href={`/game/earth/hunts/${sourceId}/${pose}.webp`} x="-89" y="-116" width="178" height="120" preserveAspectRatio="xMidYMax meet" />
           : <g className={styles.body}><path d="M-20 0 L-16 -60 Q0 -80 16 -60 L20 0 Z" /></g>}
         {heldInNet && <g data-earth-duel-net fill="none" stroke="currentColor" strokeWidth="1.5">
-          <path style={{ fill: "none", stroke: "#d2b988" }} d="M-36 0 L-42 -86 L38 -86 L34 0 Z M-40 -70 L34 0 M-41 -86 L35 -16 M-20 -86 L37 -33 M0 -86 L38 -51 M21 -86 L38 -70 M-36 0 L38 -70 M-38 -18 L38 -86 M-39 -37 L17 -86 M-40 -57 L-3 -86" />
+          <path style={{ fill: "none", stroke: "#d2b988" }} d={targetArt
+            ? "M-117 1 L-120 -105 L119 -105 L115 1 Z M-119 -80 L-37 1 M-119 -105 L-12 1 M-92 -105 L15 1 M-65 -105 L42 1 M-38 -105 L69 1 M-11 -105 L96 1 M16 -105 L116 -5 M43 -105 L117 -31 M70 -105 L118 -57 M97 -105 L119 -83 M-117 1 L-11 -105 M-90 1 L16 -105 M-63 1 L43 -105 M-36 1 L70 -105 M-9 1 L97 -105 M18 1 L118 -99 M45 1 L117 -71 M72 1 L116 -43 M99 1 L115 -15 M-118 -26 L-39 -105 M-119 -54 L-68 -105 M-120 -82 L-97 -105"
+            : "M-36 0 L-42 -86 L38 -86 L34 0 Z M-40 -70 L34 0 M-41 -86 L35 -16 M-20 -86 L37 -33 M0 -86 L38 -51 M21 -86 L38 -70 M-36 0 L38 -70 M-38 -18 L38 -86 M-39 -37 L17 -86 M-40 -57 L-3 -86"} />
         </g>}
         {cue === "danger" && <path d="M-20 -50 L-260 -50" className={styles.line} />}
         {cue === "guard" && <rect x="-30" y="-70" width="10" height="60" className={styles.shield} />}</g>

@@ -1,3 +1,5 @@
+import { keepsBirthPreludeV1, normalizeBirthPreludeV1, type BirthPreludeV1 } from "./birthOriginsV1";
+
 /** The detached latch and staged net are original nursery props. All distances use
  * the same fixed-step canvas coordinates as the prologue. */
 export const NURSERY_OPENING = {
@@ -18,6 +20,8 @@ const MOTIONS = ["rest", "warning", "charge", "recover"] as const;
 type Motion = typeof MOTIONS[number];
 
 export interface NurseryOpening {
+  /** Optional first childhood route; older checkpoints keep their original entry. */
+  birthPreludeV1?: BirthPreludeV1;
   stage: Stage;
   x: number;
   facing: -1 | 1;
@@ -190,6 +194,8 @@ export function stepNurseryOpening(previous: NurseryOpening, move: -1 | 0 | 1, u
 export function normalizeNurseryOpening(raw: unknown): NurseryOpening | null {
   if (!raw || typeof raw !== "object" || Array.isArray(raw)) return null;
   const state = raw as NurseryOpening;
+  const birthPreludeV1 = state.birthPreludeV1 === undefined ? undefined : normalizeBirthPreludeV1(state.birthPreludeV1);
+  if (birthPreludeV1 === null) return null;
   const finite = (n: unknown, from: number, to: number) => typeof n === "number" && Number.isFinite(n) && n >= from && n <= to;
   const count = (n: unknown, to: number) => typeof n === "number" && Number.isSafeInteger(n) && n >= 0 && n <= to;
   if (!STAGES.includes(state.stage) || !MOTIONS.includes(state.motion) ||
@@ -214,13 +220,15 @@ export function normalizeNurseryOpening(raw: unknown): NurseryOpening | null {
       state.openingResolved !== finished || state.openingSuccess !== (finished && state.rescues === 0)) return null;
   return { stage: state.stage, x: state.x, facing: state.facing, walking: false, beastX: state.beastX, tactic: state.tactic,
     motion: state.motion, ticks: state.ticks, coverTicks: state.coverTicks, pushes: state.pushes,
-    rescues: state.rescues, openingResolved: state.openingResolved, openingSuccess: state.openingSuccess };
+    rescues: state.rescues, openingResolved: state.openingResolved, openingSuccess: state.openingSuccess,
+    ...(birthPreludeV1 ? { birthPreludeV1 } : {}) };
 }
 
 /** This was an additive scene. Saves already in or beyond the duel remain playable. */
 export function keepsNurseryOpening(previous: NurseryOpening | undefined, next: NurseryOpening | undefined): boolean {
   if (!previous) return true;
   if (!next || next.rescues < previous.rescues || previous.tactic && next.tactic !== previous.tactic) return false;
+  if (!keepsBirthPreludeV1(previous.birthPreludeV1, next.birthPreludeV1)) return false;
   if (previous.openingResolved) return next.openingResolved && next.openingSuccess === previous.openingSuccess && next.rescues === previous.rescues;
   if (previous.stage === "rescue" && next.stage === "drive") return true;
   return STAGES.indexOf(next.stage) >= STAGES.indexOf(previous.stage) &&

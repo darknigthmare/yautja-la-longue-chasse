@@ -10,7 +10,7 @@ import ts from 'typescript';
 // storage I/O are supplied by the harness. This is not a browser or hydration test.
 const root = process.cwd(), filename = path.join(root, 'app/game/GameClient.tsx');
 const source = ts.createSourceFile(filename, fs.readFileSync(filename, 'utf8'), ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
-const callbackNames = ['persistSocialProgress', 'commitCompanionResidence', 'companionBriefingActiveV29',
+const callbackNames = ['trackReserveCaptureWriteV1', 'persistSocialProgress', 'commitCompanionResidence', 'companionBriefingActiveV29',
   'recruitExpeditionHunter', 'assignExpeditionHunter', 'reserveExpeditionHunter', 'go',
   'commitClanShipAction',
   'visitCompanionDestinationV29', 'visitCompanionCareV28', 'visitCompanionPreparationV29'];
@@ -19,9 +19,11 @@ function recordIdentifiers(node) {
   if (ts.isIdentifier(node)) referenced.add(node.text);
   ts.forEachChild(node, recordIdentifiers);
 }
+const nativeHelperNames = ['rescueRecoveryOwnsSceneR1EH', 'reserveIntakeStateChangedV1'];
 const nativeHelpers = source.statements.filter(statement => ts.isFunctionDeclaration(statement)
-  && statement.name?.text === 'rescueRecoveryOwnsSceneR1EH');
-assert.equal(nativeHelpers.length, 1, 'the native recovery scene guard must exist exactly once');
+  && nativeHelperNames.includes(statement.name?.text));
+for (const name of nativeHelperNames) assert.equal(nativeHelpers.filter(statement => statement.name?.text === name).length, 1,
+  `the native ${name} helper must exist exactly once`);
 nativeHelpers.forEach(recordIdentifiers);
 function visit(node) {
   if (ts.isVariableDeclaration(node) && ts.isIdentifier(node.name) && callbackNames.includes(node.name.text)) {
@@ -44,11 +46,12 @@ const imports = source.statements.filter(ts.isImportDeclaration).flatMap(stateme
 });
 const closure = [
   'sessionAliveRef', 'saveRef', 'pendingTrophyCommitRef', 'pendingTerminalRunRef', 'pendingSocialWriteRef',
+  'reserveCapturePendingUpdateRefV1', 'setReserveCaptureWritePendingV1',
   'pendingTemporalRouteRefV1', 'pendingTemporalProgressionRefV1', 'activeHuntSessionRef',
   'setToast', 'setSaveFailure', 'setSave', 'setPendingTemporalProgressionV1', 'reconcileHuntWrite',
   'entry', 'screen', 'badlandsNativePlayingV1', 'gameFocusedV89', 'settingsOpen', 'archiveTransferBusy', 'archiveRecoveryIssue',
   'campaignSaveBusy', 'campaignOperationRef', 'trophyWorkshop', 'resumableHunt', 'pendingHuntResult',
-  'warHeroExitReadyRef', 'setScreen', 'setHubLocation', 'setTrophyTutorialOpen', 'playSound', 'setSelectedShipId',
+  'warHeroExitReadyRef', 'setScreen', 'setHubLocation', 'setTrophyTutorialOpen', 'playSound', 'setSelectedShipId', 'setLifePathsOpen',
 ];
 const compiled = await build({ stdin: { contents: `${imports.join('\n')}
 ${nativeHelpers.map(statement => statement.getText(source)).join('\n')}
@@ -181,6 +184,8 @@ export function careSessionV28({ availability = 'recovering', screen = 'clan-shi
   const bindings = {
     sessionAliveRef: { current: true }, saveRef: { current: loaded.save },
     pendingTrophyCommitRef: { current: null }, pendingTerminalRunRef: { current: null }, pendingSocialWriteRef: { current: null },
+    reserveCapturePendingUpdateRefV1: { current: null }, reserveCaptureWritePendingV1: false,
+    setReserveCaptureWritePendingV1: pending => { bindings.reserveCaptureWritePendingV1 = pending; },
     pendingTemporalRouteRefV1: { current: null }, pendingTemporalProgressionRefV1: { current: null }, activeHuntSessionRef: { current: null },
     setToast: message => messages.push(message), setSaveFailure: failure => failures.push(failure),
     setSave: save => confirmed.push(save), setPendingTemporalProgressionV1: () => { throw Error('medical care changed the calendar'); },
@@ -191,6 +196,7 @@ export function careSessionV28({ availability = 'recovering', screen = 'clan-shi
     warHeroExitReadyRef: { current: true }, setScreen: destination => destinations.push(destination),
     setHubLocation: () => {}, setTrophyTutorialOpen: () => {}, playSound: () => {},
     setSelectedShipId: shipId => selectedShips.push(shipId),
+    setLifePathsOpen: () => { throw Error('companion care opened an active career'); },
   };
   const personalRoom = availability === 'missing' ? 'launch-airlock' : 'medical-bay';
   const point = personalPatient ? api.personal.SHIP_INTERIOR_25D_ROOMS[personalRoom].station.approach

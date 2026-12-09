@@ -35,6 +35,7 @@ import { isFuturePathObjectsV158, normalizePathObjectsV158 } from "./systems/pat
 import { isFutureHeritageV152, keepsHeritageLineageV152, normalizeHeritageV152 } from "./systems/heritageV152";
 import { hardcoreStatusV155, isFutureHardcoreV155, normalizeHardcoreV155, recordHardcoreDeathV155 } from "./systems/hardcoreV155";
 import { isFutureBlackGodV162, normalizeBlackGodV162 } from "./systems/blackGodV162";
+import { inspectLifePathsV1, lifePathsSuccessorV1, retiredLifeWriteAllowedV1 } from "./systems/lifePathsV1";
 import { inspectMountsV153 } from "./systems/mobility/mountsV153";
 import { inspectMountRidesV156 } from "./systems/mobility/mountRidingV156";
 import { inspectTrophyTutorialV6 } from "./systems/trophyTutorialV6";
@@ -88,6 +89,7 @@ import { isHomeworldContractsV68 } from "./systems/homeworldContractsV68";
 import { normalizeGameReserveV66, gameReserveV66Supported } from "./systems/gameReserveV66";
 import { normalizeReserveSurvey, reserveSurveySuccessor } from "./systems/reserveSurvey";
 import { normalizeReserveHuntV1, reserveHuntSuccessor } from "./systems/reserveHuntV1";
+import { reserveHuntIntakeFutureVersionV1, reserveHuntIntakeHasProofV1, reserveHuntIntakeSaveValidV1 } from "./systems/reserveHuntIntakeV1";
 import { normalizeShipPreparationV88 } from "./systems/shipPreparationV88";
 import { normalizeShipAcquisitionV89 } from "./systems/shipAcquisitionV89";
 import { inspectSpaceRoutesV159, spacePersonalShipV159 } from "./systems/spaceRoutesV159";
@@ -133,7 +135,7 @@ import { isFutureShipAppearance, normalizeShipAppearance } from "./systems/shipA
 import { isFuturePlayerAnchorage, normalizePlayerAnchorage } from "./systems/playerAnchorage";
 import { normalizeClanLeaderV212 } from "./systems/clanLeaderV212";
 import { normalizeEndgameV213 } from "./systems/endgameV213";
-import { endgameArenaInfractionV213, keepsEndgameConductV213 } from "./systems/endgameCampaignV213";
+import { endgameArenaInfractionV213, endgameCaptureIntakeSuccessorV1, keepsEndgameConductV213 } from "./systems/endgameCampaignV213";
 import { normalizeWildsV229 } from "./systems/homeworldWildsV229";
 import { normalizeHuntsCampaignV242 } from "./systems/homeworldHuntsV242";
 import { normalizeHuntContentCampaignV243 } from "./systems/homeworldHuntDiscoveryV243";
@@ -1525,6 +1527,13 @@ export function normalizeSave(value: unknown): SaveGame {
       hardcoreV155: source.hardcoreV155 === null ? null : normalizeHardcoreV155(source.hardcoreV155, validIsoDate(source.createdAt, fallback.createdAt)),
     }),
     // V162: written only once the Black God trial has been attempted; old saves keep their exact shape.
+    ...(source.lifePathsV1 === undefined ? {} : {
+      lifePathsV1: (() => {
+        const inspected = inspectLifePathsV1(source.lifePathsV1, validIsoDate(source.createdAt, fallback.createdAt));
+        return inspected.status === "valid" || inspected.status === "absent" ? inspected.state
+          : source.lifePathsV1 as SaveGame["lifePathsV1"];
+      })(),
+    }),
     ...(source.blackGodV162 === undefined ? {} : {
       blackGodV162: source.blackGodV162 === null ? null : normalizeBlackGodV162(source.blackGodV162, validIsoDate(source.createdAt, fallback.createdAt)),
     }),
@@ -1728,6 +1737,8 @@ export interface SaveImportParseResult {
   protectedSupportFacilitiesV2?: true;
   /** A corrupt supply ledger cannot be replaced with a legacy full-stock backup. */
   protectedFieldSupplyV3?: true;
+  /** Source capture consumption must not rewind to a pre-admission backup. */
+  protectedReserveCaptureIntakeV1?: true;
 }
 
 export type SaveLoadFailure =
@@ -1827,6 +1838,11 @@ export function reconcileSaveWrite(
 }
 
 function inspectSavePayload(value: unknown): SaveImportParseResult {
+  const result = inspectSavePayloadContent(value);
+  return !result.save && reserveHuntIntakeHasProofV1(value) ? { ...result, protectedReserveCaptureIntakeV1: true } : result;
+}
+
+function inspectSavePayloadContent(value: unknown): SaveImportParseResult {
   if (!isRecord(value)) return { save: null, failure: "invalid-save" };
   if (value.version !== undefined &&
       (!Number.isInteger(value.version) || Number(value.version) < 0)) {
@@ -2028,6 +2044,14 @@ function inspectSavePayload(value: unknown): SaveImportParseResult {
   if (value.blackGodV162 !== undefined && value.blackGodV162 !== null) {
     if (isFutureBlackGodV162(value.blackGodV162)) return { save: null, failure: "future-version" };
     if (typeof value.createdAt !== "string" || !normalizeBlackGodV162(value.blackGodV162, value.createdAt)) return { save: null, failure: "invalid-save" };
+  }
+  const lifePaths = inspectLifePathsV1(value.lifePathsV1, typeof value.createdAt === "string" ? value.createdAt : "");
+  if (lifePaths.status === "future-version" || lifePaths.status === "invalid-save") return { save: null, failure: lifePaths.status };
+  if (lifePaths.state?.retirement) {
+    const testament = normalizeHeritageV152(value.heritageV152, String(value.createdAt))?.testament;
+    if (!testament || testament.trigger !== "elder-retirement" || testament.id !== lifePaths.state.retirement.testamentId ||
+        Date.parse(lifePaths.state.retirement.at) < Date.parse(testament.sealedAt))
+      return { save: null, failure: "invalid-save" };
   }
   // A newer or foreign route log cannot be silently dropped during import/export.
   if (value.spaceRoutesV159 !== undefined && value.spaceRoutesV159 !== null) {
@@ -2298,6 +2322,8 @@ function inspectSavePayload(value: unknown): SaveImportParseResult {
   if (isRecord(value.lastLooks) && Number(value.lastLooks.version) > 1) return { save: null, failure: "future-version" };
   if (value.lastLooks !== undefined && !isLastLooksLedger(value.lastLooks)) return { save: null, failure: "invalid-save" };
   if (isRecord(value.reserveHuntV1) && Number(value.reserveHuntV1.version) > 1) return { save: null, failure: "future-version" };
+  if (reserveHuntIntakeFutureVersionV1(value)) return { save: null, failure: "future-version" };
+  if (!reserveHuntIntakeSaveValidV1(value)) return { save: null, failure: "invalid-save" };
   if (value.reserveHuntV1 != null && !normalizeReserveHuntV1(value.reserveHuntV1, campaignOwner)) {
     return { save: null, failure: "invalid-save" };
   }
@@ -2509,7 +2535,8 @@ export function loadSaveWithStatus(
   // Falling back to an older backup on a downgraded client could silently roll
   // back a valid future campaign. Keep both files untouched instead.
   if (primary?.failure === "future-version") return fresh("future-version");
-  if (primary?.protectedHonorLedger || primary?.protectedSupportFacilitiesV2 || primary?.protectedFieldSupplyV3) return fresh("invalid-save");
+  if (primary?.protectedHonorLedger || primary?.protectedSupportFacilitiesV2 || primary?.protectedFieldSupplyV3 ||
+      primary?.protectedReserveCaptureIntakeV1) return fresh("invalid-save");
   try {
     const backup = storage.getItem(saveBackupKey(key));
     const recovered = backup === null ? null : parseSaveImport(backup).save;
@@ -2547,7 +2574,8 @@ function persistCampaign(
   const requested: SaveGame = {
     // Keep an invalid reserve reviewable in the refused result. Normalizing it
     // would either throw or erase stock before the caller can inspect the issue.
-    ...(validated.save ?? (validated.protectedSupportFacilitiesV2 || validated.protectedFieldSupplyV3 ? save : normalizeSave(save))),
+    ...(validated.save ?? (validated.protectedSupportFacilitiesV2 || validated.protectedFieldSupplyV3 ||
+      validated.protectedReserveCaptureIntakeV1 ? save : normalizeSave(save))),
     updatedAt: new Date().toISOString(),
   };
   const failed = (failure: SaveWriteFailure, retryable = requested): SaveWriteResult =>
@@ -2570,7 +2598,8 @@ function persistCampaign(
       const parsed = parseSaveImport(previousSerialized);
       previous = parsed.save;
       if (!replaceExisting && !previous) {
-        if (parsed.failure === "future-version" || parsed.protectedHonorLedger || parsed.protectedSupportFacilitiesV2 || parsed.protectedFieldSupplyV3) return failed("protected-save");
+        if (parsed.failure === "future-version" || parsed.protectedHonorLedger || parsed.protectedSupportFacilitiesV2 ||
+            parsed.protectedFieldSupplyV3 || parsed.protectedReserveCaptureIntakeV1) return failed("protected-save");
         const recovered = loadSaveWithStatus(storage, key);
         if (recovered.source !== "backup" || recovered.save.createdAt !== requested.createdAt) {
           return failed("protected-save");
@@ -2581,6 +2610,8 @@ function persistCampaign(
     }
     if (!replaceExisting && previous) {
       if (previous.createdAt !== requested.createdAt) return failed("save-conflict");
+      if (!lifePathsSuccessorV1(previous, requested) || !retiredLifeWriteAllowedV1(previous, requested))
+        return failed("save-conflict", previous);
       if (!spaceRescuePlayerSuccessorR1EE(previous, requested)) return failed("save-conflict", previous);
       if (!spaceRescueClanVisitSuccessorR1E(previous, requested)) return failed("save-conflict", previous);
       if (!spaceRescueTransportSuccessorR1EG(previous, requested)) return failed("save-conflict", previous);
@@ -2692,6 +2723,7 @@ function persistCampaign(
       if (!keepsEndgameConductV213(previous.endgameV213, requested.endgameV213)) {
         return failed("save-conflict", previous);
       }
+      if (!endgameCaptureIntakeSuccessorV1(previous, requested)) return failed("save-conflict", previous);
       if (JSON.stringify(previousEarth ?? null) !== JSON.stringify(requestedEarth ?? null)) {
         const hull = shipReceiptV161(previous).receipt;
         const access = hull && earthOkavangoAccessV171(previous, hull.shipId);

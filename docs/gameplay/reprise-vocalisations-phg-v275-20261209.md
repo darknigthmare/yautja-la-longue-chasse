@@ -41,7 +41,7 @@ L'inventaire détaillé couvre vingt armes et huit catégories d'équipements Pr
 
 Les corrections principales portent sur les chargeurs et tirs immédiats du canon portatif et de l'Œil de Râ, le Trident lançable et récupérable en un exemplaire, le Crossbolt guidé, la traction du fouet-chaîne Oni depuis son boîtier de poignet, les séquences Alpha Sickle/Elder Sword, les combos lourds, la fente des doubles épées Exalted, l'appui au sol requis par Jotun et les brûlures du Wrist Launcher et de l'épée de Father.
 
-Cinq nouveaux modèles ont une identité sélectionnable et un PNG distinct : Alpha Sickle, Elder Sword, Crossbolt PHG, Wrist Launcher et chaîne Oni repliée. Le builder intègre une source additive vérifiée ; les pivots, attaches et bouches de tir appartiennent au catalogue. Voir [provenance et calage des cinq modèles](phg-art-v275-20261209.md).
+Cinq nouveaux modèles ont une identité sélectionnable et un PNG distinct : Alpha Sickle, Elder Sword, Crossbolt PHG, Wrist Launcher et chaîne Oni repliée. Leurs cinq aperçus WebP, palettes de référence et pigments étendus sont également raccordés. Le registre de combat dérivé contient désormais 231 armes. La correction conserve à l'identique les 250 aperçus historiques et les 237 palettes précédentes ; les preuves de préservation figurent dans `checks/ci-assets-correction.json`. Le builder intègre une source additive vérifiée ; les pivots, attaches et bouches de tir appartiennent au catalogue. Voir [provenance et calage des cinq modèles](phg-art-v275-20261209.md).
 
 ## Reprise The Isles
 
@@ -53,7 +53,9 @@ Cette preuve emploie des motifs Canvas déclarés pour contrôler les ressources
 
 Les tests de simulation, de contact, de sauvegarde et de mécanique de combat utilisent les modules réels. Les scénarios natifs appellent les fonctions de HuntCanvas et les fabriques de mission ; ils ne se limitent pas à la présence de chaînes de caractères.
 
-La dernière passe consolidée des fichiers définitifs a réussi **302 tests sur 302 dans 27 fichiers**, sans échec, annulation ni test ignoré. Les empreintes des sources sont restées identiques pendant l'exécution. La commande exacte, les empreintes et le journal natif sont conservés dans `checks/tests.json` et `checks/tests.log`. Les décomptes par domaine ci-dessous sont inclus dans cette passe ; ils ne s'ajoutent pas aux 302 tests.
+La passe fonctionnelle archivée avec le premier commit a réussi **302 tests sur 302 dans 27 fichiers**, sans échec, annulation ni test ignoré. Les empreintes des sources sont restées identiques pendant l'exécution. La commande exacte, les empreintes et le journal natif sont conservés dans `checks/tests.json` et `checks/tests.log`. Les décomptes par domaine ci-dessous sont inclus dans cette passe ; ils ne s'ajoutent pas aux 302 tests.
+
+Après correction des dérivés d'assets, une passe élargie a confirmé les mêmes 302 tests fonctionnels et huit autres contrôles. Trois contrôles historiques ont échoué localement faute de leurs entrées dans le checkout partiel (reçus accessoires/support et anciens PNG). Le journal et la classification exacte restent conservés dans `checks/extended-local-tests.json` ; ces résultats ne sont pas transformés en succès. Les workflows GitHub avec les entrées complètes vérifient ces trois périmètres.
 
 - `node scripts/test-phg-mimicry-v275.mjs` : 62 tests ciblés, dont douze scénarios natifs.
 - Les neuf suites d'arsenal documentées dans l'audit : 117 tests ; vingt-neuf contrôles supplémentaires de visée et de poignet.

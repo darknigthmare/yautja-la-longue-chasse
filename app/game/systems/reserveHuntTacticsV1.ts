@@ -62,6 +62,7 @@ const profile = (prey: ReserveFieldPreyV1): TacticalProfile => {
   if (prey.definitionId === 'vek-thaar') return { role: 'stalker', kind: 'blade', sight: 620, hearing: 1.1, scent: 0, windup: 15, recovery: 32, reach: 94, retreatAt: .25 };
   if (prey.definitionId === 'khar-vek') return { role: 'netmaster', kind: 'net', sight: 600, hearing: 1.1, scent: 0, windup: 24, recovery: 58, reach: 270, retreatAt: .2 };
   if (prey.definitionId === 'cryo-slate') return { role: 'heavy', kind: 'slam', sight: 420, hearing: 1.3, scent: 130, windup: 27, recovery: 58, reach: 112, retreatAt: .2 };
+  if (prey.definitionId === 'nivalis-cryostalker') return { role: 'beast', kind: 'charge', sight: 440, hearing: 1.4, scent: 150, windup: 26, recovery: 46, reach: 240, retreatAt: .2 };
   if (def.species === 'alien') return { role: 'beast', kind: 'charge', sight: 450, hearing: 1.4, scent: prey.definitionId === 'hound-obsidian' ? 230 : 140, windup: 24, recovery: 42, reach: 260, retreatAt: .2 };
   if (prey.definitionId === 'ilya-rhen') return { role: 'sniper', kind: 'shot', sight: 650, hearing: .9, scent: 0, windup: 30, recovery: 65, reach: def.range, retreatAt: .45 };
   return { role: 'human', kind: 'burst', sight: 520, hearing: 1, scent: 0, windup: 21, recovery: 48, reach: def.range, retreatAt: .35 };

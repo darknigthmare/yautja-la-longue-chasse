@@ -80,6 +80,21 @@ test("le tribunal et la voie Bad Blood contrôlent l’accès au Black God sans 
   assert.equal(BG.sacrificeBlackGodV162({ ...victoriousBadBlood, justice: recognized.justice }, choice, gone).ok, true);
 });
 
+test("un exilé libre n’est pas un Bad Blood et une peine d’exil conserve son motif propre", () => {
+  const recognized = legend();
+  const voluntary = { ...recognized, justice: { ...recognized.justice, originChoice: "rupture", declaration: "exiled" } };
+  assert.equal(BG.blackGodTrialAccessV162(voluntary).allowed, true);
+  const T = source.load("app/game/systems/honorTribunalV147.ts");
+  const sentenced = { ...voluntary, tribunalV147: { ...T.emptyHonorTribunalV147(),
+    freeze: { verdictId: "ver-1", rankId: "elder" },
+    exile: { verdictId: "ver-1", definitive: true, surrendered: false, previousDeclaration: "recognized", sanctionDeclaration: "exiled" },
+  } };
+  const access = BG.blackGodTrialAccessV162(sentenced);
+  assert.equal(access.allowed, false);
+  assert.match(access.reasons.join(" "), /exil prononcé/);
+  assert.doesNotMatch(access.reasons.join(" "), /La voie Bad Blood/);
+});
+
 test("accès refusé sans seuil d’honneur, sans titre Philosopher, après une mort Hardcore", () => {
   const noPhilo = BG.blackGodTrialAccessV162({ ...legend(), endgameV213: { philosopher: false } });
   assert.equal(noPhilo.allowed, false);

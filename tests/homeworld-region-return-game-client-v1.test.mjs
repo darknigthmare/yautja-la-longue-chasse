@@ -28,6 +28,14 @@ function callback(name, environment) {
     { compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.None } });
   return new Function(...Object.keys(environment), compiled.outputText)(...Object.values(environment));
 }
+function nativeHelper(name) {
+  const declarations = ast.statements.filter(node => ts.isFunctionDeclaration(node) && node.name?.text === name);
+  assert.equal(declarations.length, 1, `actual ${name} helper exists exactly once`);
+  const compiled = ts.transpileModule(`${declarations[0].getText(ast)}\nreturn ${name};`,
+    { compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.None } });
+  return new Function(compiled.outputText)();
+}
+const reserveIntakeStateChangedV1 = nativeHelper("reserveIntakeStateChangedV1");
 const OWNER = "2026-12-09T08:00:00.000Z";
 const FIRST_AT = "2026-12-09T09:00:00.000Z";
 const RETRY_AT = "2026-12-09T10:00:00.000Z";
@@ -76,6 +84,9 @@ function client(initial = saves.defaultSave(OWNER), regionId = REGION, campaignS
     saveRef: { current: initialWrite.save }, sessionAliveRef: { current: true },
     pendingTrophyCommitRef: { current: null }, pendingTerminalRunRef: { current: null },
     pendingSocialWriteRef: { current: null }, activeHuntSessionRef: { current: null },
+    reserveCapturePendingUpdateRefV1: { current: null }, reserveCaptureWritePendingV1: false,
+    reserveIntakeStateChangedV1,
+    setReserveCaptureWritePendingV1: pending => { env.reserveCaptureWritePendingV1 = pending; },
     // These callbacks must not be used by a homeworld-only report.
     isExplorationMission: () => assert.fail("no active exploration"),
     explorationWriteFailure: () => assert.fail("no exploration write"),
@@ -87,6 +98,7 @@ function client(initial = saves.defaultSave(OWNER), regionId = REGION, campaignS
     setToast: message => toasts.push(message),
     setRegionHuntV1: value => { closed.push(value); env.regionHuntV1 = value; },
   };
+  env.trackReserveCaptureWriteV1 = callback("trackReserveCaptureWriteV1", env);
   env.persistSocialProgress = callback("persistSocialProgress", env);
   return { env, clock, disk, bytes, writes, saveFailures, published, closed, toasts,
     complete: callback("completeRegionHuntV1", env),

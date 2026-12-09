@@ -76,6 +76,8 @@ function fixture(initialOverrides = {}) {
   const environment = { ...api, structuredClone, crypto: { randomUUID: () => '00000000-0000-4000-8000-' + String(++nextRun).padStart(12, '0') },
     save: initial, saveRef: { current: initial }, entry: { ownerCreatedAt: initial.createdAt }, progressRef: { current: initial.homeworld },
     sessionAliveRef: { current: true }, pendingTrophyCommitRef: { current: null }, pendingTerminalRunRef: { current: null }, pendingSocialWriteRef: { current: null }, activeHuntSessionRef: { current: null },
+    reserveCapturePendingUpdateRefV1: { current: null }, reserveCaptureWritePendingV1: false,
+    setReserveCaptureWritePendingV1(value) { environment.reserveCaptureWritePendingV1 = value; },
     actorRef: { current: api.createHomeworldWorldActorV77() }, interiorRef: { current: null }, dialogStateRef: { current: null }, levelRefV77: { current: '0' },
     suspendedRef: { current: false }, pausedRef: { current: false }, youthWelcome: false,
     clearInputs() {}, setAnnouncement() {}, setSaveFailure() {}, setHubLocation() {},
@@ -89,7 +91,7 @@ function fixture(initialOverrides = {}) {
     writeSaveWithStatus(save) { const result = api.writeSaveWithStatus(save, storage, key); writes.push(result.persisted); return result; },
     reconcileSaveWrite(attempt, owner) { return api.reconcileSaveWrite(attempt, owner, storage, key); },
   };
-  for (const name of ['persistSocialProgress', 'persistHomeworldProgress', 'pointInCurrentSpace', 'commitHomeworldRegionV68', 'openHomeworldRegionV68', 'settleResidenceLifeForRegionV150', 'checkpointHomeworldRegionV68', 'fieldHomeworldRegionV68', 'submitContractV68']) environment[name] = callback(name, environment);
+  for (const name of ['reserveIntakeStateChangedV1', 'trackReserveCaptureWriteV1', 'persistSocialProgress', 'persistHomeworldProgress', 'pointInCurrentSpace', 'commitHomeworldRegionV68', 'openHomeworldRegionV68', 'settleResidenceLifeForRegionV150', 'checkpointHomeworldRegionV68', 'fieldHomeworldRegionV68', 'submitContractV68']) environment[name] = callback(name, environment);
   environment.onProgress = environment.persistHomeworldProgress;
   const select = pointId => {
     const room = api.homeworldInteriorForPointV64(pointId);

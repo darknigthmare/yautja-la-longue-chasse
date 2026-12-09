@@ -72181,6 +72181,164 @@
       ]
     },
     {
+      "paletteId": "arsenal-alpha-sickle-phg",
+      "sampleId": "alpha-sickle-phg",
+      "pigments": [
+        {
+          "hex": "#927249",
+          "sampledShare": 0.044705
+        },
+        {
+          "hex": "#5d4731",
+          "sampledShare": 0.055302
+        },
+        {
+          "hex": "#bb9f74",
+          "sampledShare": 0.074508
+        },
+        {
+          "hex": "#1a110b",
+          "sampledShare": 0.023843
+        },
+        {
+          "hex": "#f0ebdd",
+          "sampledShare": 0.008544
+        },
+        {
+          "hex": "#80583e",
+          "sampledShare": 0.002351
+        },
+        {
+          "hex": "#674623",
+          "sampledShare": 0.003179
+        },
+        {
+          "hex": "#55301d",
+          "sampledShare": 0.001391
+        },
+        {
+          "hex": "#b48059",
+          "sampledShare": 0.001027
+        }
+      ]
+    },
+    {
+      "paletteId": "arsenal-elder-sword-phg",
+      "sampleId": "elder-sword-phg",
+      "pigments": [
+        {
+          "hex": "#4f4841",
+          "sampledShare": 0.090158
+        },
+        {
+          "hex": "#8d8c81",
+          "sampledShare": 0.083781
+        },
+        {
+          "hex": "#725b48",
+          "sampledShare": 0.002115
+        },
+        {
+          "hex": "#ecefe5",
+          "sampledShare": 0.002733
+        },
+        {
+          "hex": "#b6dcd0",
+          "sampledShare": 0.001497
+        }
+      ]
+    },
+    {
+      "paletteId": "arsenal-city-wrist-launcher-phg",
+      "sampleId": "city-wrist-launcher-phg",
+      "pigments": [
+        {
+          "hex": "#5d5e53",
+          "sampledShare": 0.041385
+        },
+        {
+          "hex": "#6d5c47",
+          "sampledShare": 0.011333
+        },
+        {
+          "hex": "#d9d6cb",
+          "sampledShare": 0.001042
+        },
+        {
+          "hex": "#a6a599",
+          "sampledShare": 0.003188
+        },
+        {
+          "hex": "#cbbca1",
+          "sampledShare": 0.00101
+        }
+      ]
+    },
+    {
+      "paletteId": "arsenal-oni-chain-whip-phg",
+      "sampleId": "oni-chain-whip-phg",
+      "pigments": [
+        {
+          "hex": "#7d736e",
+          "sampledShare": 0.038787
+        },
+        {
+          "hex": "#514845",
+          "sampledShare": 0.097312
+        },
+        {
+          "hex": "#aba19d",
+          "sampledShare": 0.019425
+        },
+        {
+          "hex": "#c1bbbe",
+          "sampledShare": 0.002694
+        }
+      ]
+    },
+    {
+      "paletteId": "arsenal-feral-crossbolt-gun-phg",
+      "sampleId": "feral-crossbolt-gun-phg",
+      "pigments": [
+        {
+          "hex": "#765943",
+          "sampledShare": 0.014503
+        },
+        {
+          "hex": "#47474f",
+          "sampledShare": 0.020205
+        },
+        {
+          "hex": "#493221",
+          "sampledShare": 0.013573
+        },
+        {
+          "hex": "#71747e",
+          "sampledShare": 0.005981
+        },
+        {
+          "hex": "#4a0d0c",
+          "sampledShare": 0.001921
+        },
+        {
+          "hex": "#f7ece1",
+          "sampledShare": 0.001828
+        },
+        {
+          "hex": "#b38460",
+          "sampledShare": 0.003471
+        },
+        {
+          "hex": "#534741",
+          "sampledShare": 0.012519
+        },
+        {
+          "hex": "#a0a2ac",
+          "sampledShare": 0.00282
+        }
+      ]
+    },
+    {
       "paletteId": "arsenal-accessory-city-plasmacaster-effect",
       "sampleId": "city-plasmacaster-blast-effect",
       "pigments": [

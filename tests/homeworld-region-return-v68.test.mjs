@@ -30,6 +30,7 @@ const trees = new Map(await Promise.all(['GameClient.tsx', 'HomeworldRegionV68.t
 function callback(file, name, environment) {
   const tree = trees.get(file); let implementation;
   function visit(node) {
+    if (ts.isFunctionDeclaration(node) && node.name?.getText(tree) === name) implementation = node;
     if (ts.isVariableDeclaration(node) && node.name.getText(tree) === name) {
       implementation = ts.isCallExpression(node.initializer) ? node.initializer.arguments[0] : node.initializer;
     }
@@ -60,6 +61,8 @@ function fixture() {
     ...api, structuredClone, crypto: { randomUUID: () => 'region-return-run' }, save: initial, saveRef: { current: initial },
     entry: { ownerCreatedAt: initial.createdAt }, sessionAliveRef: { current: true }, pendingTrophyCommitRef: { current: null }, pendingTerminalRunRef: { current: null },
     pendingSocialWriteRef: { current: null }, nurseryWriteAttemptRef: { current: null }, activeHuntSessionRef: { current: null },
+    reserveCapturePendingUpdateRefV1: { current: null }, reserveCaptureWritePendingV1: false,
+    setReserveCaptureWritePendingV1(value) { root.reserveCaptureWritePendingV1 = value; },
     setToast(message) { notices.push(message); }, setSaveFailure() {}, setNurseryPersistenceError() {},
     setSave(save) { root.save = save; transitions.push(['save', save.homeworldRegionV68 === null]); },
     setHomeworldArrivalV67(arrival) { arrivals.push(arrival); transitions.push(['arrival', arrival.pointId]); },
@@ -76,7 +79,7 @@ function fixture() {
     writeSaveWithStatus(save) { const result = api.writeSaveWithStatus(save, storage, key); writes.push(result); return result; },
     reconcileSaveWrite(attempt, owner) { return api.reconcileSaveWrite(attempt, owner, storage, key); },
   };
-  for (const name of ['persist', 'persistSocialProgress', 'commitHomeworldRegionV68', 'openHomeworldRegionV68', 'settleResidenceLifeForRegionV150', 'checkpointHomeworldRegionV68', 'fieldHomeworldRegionV68', 'reachCityHomeworldRegionV68']) root[name] = callback('GameClient.tsx', name, root);
+  for (const name of ['reserveIntakeStateChangedV1', 'trackReserveCaptureWriteV1', 'persist', 'persistSocialProgress', 'commitHomeworldRegionV68', 'openHomeworldRegionV68', 'settleResidenceLifeForRegionV150', 'checkpointHomeworldRegionV68', 'fieldHomeworldRegionV68', 'reachCityHomeworldRegionV68']) root[name] = callback('GameClient.tsx', name, root);
   assert.equal(root.openHomeworldRegionV68('ash-marches'), true);
   const walking = structuredClone(root.saveRef.current.homeworldRegionV68);
   // An actual city interaction creates this arrival; no terminal flag is forged.

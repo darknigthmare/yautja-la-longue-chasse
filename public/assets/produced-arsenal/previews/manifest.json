@@ -2252,6 +2252,51 @@
       "height": 119,
       "nativeSha256": "1042703ce3110b0b61d9715746bc6b3ec953b5f0bd9282b5f2178f9140a262b5",
       "sha256": "8cd54facf450c3b398c4e9cf318a88b8b7a6f98e42e56281f313a83d27945b9c"
+    },
+    {
+      "id": "alpha-sickle-phg",
+      "src": "/assets/produced-arsenal/previews/alpha-sickle-phg.webp",
+      "nativeSrc": "/assets/produced-arsenal/alpha-sickle-phg.png",
+      "width": 512,
+      "height": 213,
+      "nativeSha256": "4212f0844acf0fd3c3d36eb62503f03ed8c67df745ad8c3bf65aebd2d4f9168c",
+      "sha256": "97d761e86f3c2aa441f7e779c6e95c185c7dd427b5f5d666f039bc673cb0fc9b"
+    },
+    {
+      "id": "elder-sword-phg",
+      "src": "/assets/produced-arsenal/previews/elder-sword-phg.webp",
+      "nativeSrc": "/assets/produced-arsenal/elder-sword-phg.png",
+      "width": 512,
+      "height": 171,
+      "nativeSha256": "8dc643606a8bd8e80e9c587d3241f2dd1683419fc19aabf8441735bd222941df",
+      "sha256": "b9c17c662b4daf2d4875f61654e18bacf200c119447537b6ce409931ed84d2d0"
+    },
+    {
+      "id": "city-wrist-launcher-phg",
+      "src": "/assets/produced-arsenal/previews/city-wrist-launcher-phg.webp",
+      "nativeSrc": "/assets/produced-arsenal/city-wrist-launcher-phg.png",
+      "width": 512,
+      "height": 256,
+      "nativeSha256": "5d56fa4c9cc5bd23be4cddaaac1f7a8b343515edfbd041ac322d6444e05f6a55",
+      "sha256": "cc4054e2a14b79d83a70ac525adeb6cc239261e83fed82aa7fa64e489d5cd36f"
+    },
+    {
+      "id": "oni-chain-whip-phg",
+      "src": "/assets/produced-arsenal/previews/oni-chain-whip-phg.webp",
+      "nativeSrc": "/assets/produced-arsenal/oni-chain-whip-phg.png",
+      "width": 512,
+      "height": 171,
+      "nativeSha256": "ae9f7910084fe926cd04f937c1525526b81d308f6e709750245e07bbfdc5a323",
+      "sha256": "0525e574afbfe16549fb58cab18ad6013f1157401efbd5bceacffb4ae15ac116"
+    },
+    {
+      "id": "feral-crossbolt-gun-phg",
+      "src": "/assets/produced-arsenal/previews/feral-crossbolt-gun-phg.webp",
+      "nativeSrc": "/assets/produced-arsenal/feral-crossbolt-gun-phg.png",
+      "width": 512,
+      "height": 171,
+      "nativeSha256": "21cbe057d9c577abb1e4a713f8a8862eb5b7c50990b418463a3ddca09fdf28f0",
+      "sha256": "05c02a9c38ac9f227bb7247916b3407c7e4db19332d705254bb00813782f83ca"
     }
   ]
 }

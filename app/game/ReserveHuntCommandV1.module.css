@@ -21,6 +21,9 @@
   box-sizing: border-box;
 }
 .console *, .console *::before, .console *::after { box-sizing: border-box; }
+.commandBody { display: contents; }
+.pendingWrite { margin-top: 16px; padding: 18px; border: 1px solid var(--amber); background: #211b10; color: var(--ink); }
+.pendingWrite p { margin-bottom: 12px; }
 .console::before {
   content: "";
   position: absolute;

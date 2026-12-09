@@ -11,6 +11,12 @@
  */
 import { advanceEarthHunt, createEarthHunt, type EarthFieldHunt, type EarthFieldHuntView, type EarthHuntAction } from "./earthFieldHunts";
 import { advanceQueenDescent, emptyQueenDescent, parseQueenDescent, QUEEN_DESCENT_QUEEN_INTERVAL, type QueenDescentAction, type QueenDescentState } from "./queenDescent";
+import { ENDGAME_CAPTURE_MAX_ACTIONS_V1, ENDGAME_CAPTURE_MAX_REVISION_V1, ENDGAME_CAPTURE_MAX_SEQUENCE_V1,
+  endgameCaptureIdV1, normalizeEndgameCaptureIntakeV1, normalizeEndgameCaptureReceiptV1,
+  readEndgameCaptureReserveCommandV1, readEndgameCaptureSourceCommandV1, replayEndgameCaptureActionsV1,
+  type EndgameCaptureAttemptV1, type EndgameCaptureIntakeV1, type EndgameCaptureReceiptV1,
+  type EndgameCaptureReserveCommandV1 } from "./endgameCaptureIntakeV1";
+export type { EndgameCaptureReceiptV1 } from "./endgameCaptureIntakeV1";
 
 const cue = (kind: "charge" | "guard" | "danger" | "escape", line: string) => ({ kind, line });
 const live = (target: string, rule: string, l: [string, string, string], vitality = 3): EarthFieldHunt => ({
@@ -86,6 +92,8 @@ export interface EndgameV213 {
   huntCaptures?: Partial<Record<string, number>>;
   /** V229 : bêtes du monde natal capturées au filet et lâchées dans la réserve. */
   wildReserve?: string[];
+  /** Explicitly opted-in captures only; old hold/reserve counters are unchanged. */
+  captureIntakeV1?: EndgameCaptureIntakeV1;
 }
 
 export interface EndgameContextV213 {
@@ -130,10 +138,10 @@ export function captiveAvailableV218(captive: CaptiveIdV213, ctx: Pick<EndgameCo
 }
 
 export type EndgameCommandV213 =
-  | { type: "capture-start"; captive: CaptiveIdV213 } | { type: "capture"; action: EarthHuntAction }
+  | { type: "capture-start"; captive: CaptiveIdV213; intakeRules?: "reserve-v1" } | { type: "capture"; action: EarthHuntAction }
   | { type: "capture-release" }
   | { type: "release"; captive: CaptiveIdV213 }
-  | { type: "hunt-capture"; missionId: string }
+  | { type: "hunt-capture"; missionId: string; intakeRules?: "reserve-v1" }
   | { type: "defend-start"; territory: TerritoryIdV213 } | { type: "defend"; action: EarthHuntAction }
   | { type: "arena-start"; captive: CaptiveIdV213 } | { type: "arena"; action: EarthHuntAction }
   | { type: "hive"; hiveId: AdjudicatorHiveIdV213; action: QueenDescentAction; revision: number }
@@ -176,6 +184,81 @@ export const endgameTitlesV213 = (s: EndgameV213 | null | undefined) =>
   [s?.warlord && "Warlord", s?.adjudicator && "Adjudicator", s?.philosopher && "Philosopher"].filter(Boolean) as string[];
 
 export function actEndgameV213(raw: EndgameV213 | null | undefined, cmd: EndgameCommandV213, ctx: EndgameContextV213):
+  { ok: true; state: EndgameV213; message: string } | { ok: false; message: string } {
+  const state = raw ?? emptyEndgameV213(ctx.owner);
+  const no = (message: string) => ({ ok: false as const, message });
+  const ledger = state.captureIntakeV1 === undefined ? null : readAttachedCaptureIntakeV1(state);
+  if (state.captureIntakeV1 !== undefined && !ledger) return no("La provenance de cette prise ne peut pas être reprise.");
+  const optedStart = (cmd.type === "capture-start" || cmd.type === "hunt-capture") && cmd.intakeRules !== undefined;
+  if (optedStart) {
+    const command = readEndgameCaptureSourceCommandV1(cmd);
+    if (!command || command.type !== "capture-start" && command.type !== "hunt-capture")
+      return no("Cette piste ne permet pas de transfert individuel vers la stase.");
+    if (ledger?.pending) return no("Transfère d’abord le Cryostalker déjà embarqué avant de reprendre une nouvelle capture.");
+    // Reserve room for every bounded gesture and the closing admission before
+    // issuing another identity; reaching a counter limit cannot strand a take.
+    if (ledger && (ledger.revision >= ENDGAME_CAPTURE_MAX_REVISION_V1 - ENDGAME_CAPTURE_MAX_ACTIONS_V1 - 2 ||
+        ledger.issuedSequence >= ENDGAME_CAPTURE_MAX_SEQUENCE_V1))
+      return no("Le registre des prises a atteint sa limite.");
+    if (command.type === "capture-start" && !ctx.huntedOrigins?.includes("Nivalis-K"))
+      return no("Chasse d’abord sur Nivalis-K avant d’y préparer une capture destinée à la stase.");
+    const ordinal = command.type === "hunt-capture" ? (state.huntCaptures?.[command.missionId] ?? 0) + 1 : undefined;
+    const completions = command.type === "hunt-capture" ? ctx.huntCompletions?.[command.missionId] : undefined;
+    if (ordinal !== undefined && (!Number.isSafeInteger(ordinal) || ordinal < 1 ||
+        !Number.isSafeInteger(completions) || completions! < ordinal)) return no("Aucune piste de capture jouée n’est disponible sur Nivalis-K.");
+    const result = actEndgameCoreV213(raw, cmd, ctx);
+    if (!result.ok) return result;
+    const sequence = (ledger?.issuedSequence ?? 0) + 1;
+    const active: EndgameCaptureAttemptV1 = { version: 1, ownerCreatedAt: ctx.owner, captureId: endgameCaptureIdV1(ctx.owner, sequence),
+      sequence, captive: "cryostalker", origin: "Nivalis-K", method: "net", startCommand: command,
+      ...(ordinal !== undefined ? { missionOrdinal: ordinal } : {}), actions: [] };
+    const captureIntakeV1: EndgameCaptureIntakeV1 = { version: 1, ownerCreatedAt: ctx.owner, revision: (ledger?.revision ?? 0) + 1,
+      issuedSequence: sequence, closedThrough: ledger?.closedThrough ?? 0, active, pending: null,
+      lastCommand: { type: "source", expectedRevision: ledger?.revision ?? 0, command } };
+    return { ...result, state: { ...result.state, captureIntakeV1 } };
+  }
+  if (!ledger?.active || cmd.type !== "capture" && cmd.type !== "capture-release") return actEndgameCoreV213(raw, cmd, ctx);
+  if (state.owner !== ctx.owner) return no("Cette prise appartient à une autre campagne.");
+  if (!ctx.clanLeader) return no("La fin de jeu s’ouvre au Clan Leader.");
+  if (ledger.revision >= ENDGAME_CAPTURE_MAX_REVISION_V1) return no("Le registre des prises a atteint sa limite.");
+  const command = readEndgameCaptureSourceCommandV1(cmd);
+  if (!command || command.type !== "capture" && command.type !== "capture-release") return no("Geste de capture inconnu.");
+  const lastCommand = { type: "source" as const, expectedRevision: ledger.revision, command };
+  if (command.type === "capture-release") {
+    // Abandoning a versioned approach also frees a full gesture log. The old
+    // release command still requires an immobilized target in the core reducer.
+    const result = state.capture?.view.phase === "decision" ? actEndgameCoreV213(raw, cmd, ctx) : {
+      ok: true as const, state: { ...state, capture: null },
+      message: "Tu interromps l’approche. Le Cryostalker repart libre ; aucun captif ni trophée n’est ajouté.",
+    };
+    if (!result.ok) return result;
+    return { ...result, state: { ...result.state, captureIntakeV1: { ...ledger, revision: ledger.revision + 1,
+      closedThrough: ledger.issuedSequence, active: null, pending: null, lastCommand } } };
+  }
+  if (ledger.revision >= ENDGAME_CAPTURE_MAX_REVISION_V1 - 1 || ledger.active.actions.length >= ENDGAME_CAPTURE_MAX_ACTIONS_V1)
+    return no("Cette approche ne peut plus être poursuivie. Abandonne la capture pour reprendre une nouvelle piste.");
+  const attempt = { ...ledger.active, actions: [...ledger.active.actions, command.action] };
+  const played = replayEndgameCaptureActionsV1(RESERVE_CAPTIVES_V213.cryostalker.hunt, attempt.actions);
+  if (!played) return no("Ce geste ne poursuit pas la capture en cours.");
+  if (played.phase === "honored" && attempt.missionOrdinal !== undefined) {
+    const completions = ctx.huntCompletions?.["ice-cryostalker"];
+    if (!Number.isSafeInteger(completions) || completions! < attempt.missionOrdinal)
+      return no("Cette piste de capture ne correspond plus à une chasse disponible.");
+  }
+  const result = actEndgameCoreV213(raw, cmd, ctx);
+  if (!result.ok) return result;
+  const captured = played.phase === "honored";
+  const failed = played.phase === "defeated" || played.phase === "escaped";
+  const captureIntakeV1: EndgameCaptureIntakeV1 = { ...ledger, revision: ledger.revision + 1,
+    closedThrough: failed ? ledger.issuedSequence : ledger.closedThrough,
+    active: captured || failed ? null : attempt,
+    pending: captured ? { ...attempt, outcome: "captured" } : null, lastCommand };
+  return { ...result, state: { ...result.state, hold: captured ? state.hold : result.state.hold, captureIntakeV1 },
+    ...(captured ? { message: result.message + " Le Cryostalker attend son transfert en stase." } : {}) };
+}
+
+/** Compatibility path: no ledger is introduced by an old command or save. */
+function actEndgameCoreV213(raw: EndgameV213 | null | undefined, cmd: EndgameCommandV213, ctx: EndgameContextV213):
   { ok: true; state: EndgameV213; message: string } | { ok: false; message: string } {
   const s: EndgameV213 = raw ?? emptyEndgameV213(ctx.owner);
   const no = (message: string) => ({ ok: false as const, message });
@@ -325,6 +408,54 @@ export function actEndgameV213(raw: EndgameV213 | null | undefined, cmd: Endgame
   }
 }
 
+/** A Reserve provenance carries this complete proof after the source register
+ * closes. Replaying it does not depend on a retained Endgame report. */
+export function readEndgameCaptureReceiptV1(raw: unknown, owner: string): EndgameCaptureReceiptV1 | null {
+  return normalizeEndgameCaptureReceiptV1(raw, owner, RESERVE_CAPTIVES_V213.cryostalker.hunt);
+}
+
+function readAttachedCaptureIntakeV1(state: EndgameV213): EndgameCaptureIntakeV1 | null {
+  const ledger = normalizeEndgameCaptureIntakeV1(state.captureIntakeV1, state.owner, RESERVE_CAPTIVES_V213.cryostalker.hunt);
+  if (!ledger) return null;
+  const active = ledger.active;
+  if (active) {
+    const capture = state.capture;
+    const played = replayEndgameCaptureActionsV1(RESERVE_CAPTIVES_V213.cryostalker.hunt, active.actions);
+    if (!capture || typeof capture !== "object" || Array.isArray(capture) || !played ||
+        capture.captive !== "cryostalker" ||
+        Object.keys(capture).some(key => !["captive", "missionId", "view"].includes(key)) ||
+        capture.missionId !== (active.startCommand.type === "hunt-capture" ? "ice-cryostalker" : undefined) ||
+        !capture.view || typeof capture.view !== "object" || Array.isArray(capture.view)) return null;
+    const keys: (keyof EarthFieldHuntView)[] = ["phase", "playerHealth", "targetHealth", "exchange", "opening", "lastEvent"];
+    if (Object.keys(capture.view).some(key => !keys.includes(key as keyof EarthFieldHuntView)) ||
+        keys.some(key => capture.view[key] !== played[key])) return null;
+    if (active.missionOrdinal !== undefined) {
+      const taken = state.huntCaptures?.["ice-cryostalker"] ?? 0;
+      if (!Number.isSafeInteger(taken) || taken < 0 || taken + 1 !== active.missionOrdinal) return null;
+    }
+  }
+  if (ledger.pending?.missionOrdinal !== undefined) {
+    const taken = state.huntCaptures?.["ice-cryostalker"] ?? 0;
+    if (!Number.isSafeInteger(taken) || taken < ledger.pending.missionOrdinal) return null;
+  }
+  return ledger;
+}
+
+/** Close the held identity as one half of the same campaign transaction which
+ * admits it into Reserve. A consumed attempt cannot be consumed again. */
+export function consumeEndgameCaptureIntakeV1(state: EndgameV213, captureId: string, expectedRevision: number,
+  reserveCommand: EndgameCaptureReserveCommandV1): EndgameV213 | null {
+  const before = normalizeEndgameV213(state, state.owner);
+  const ledger = before?.captureIntakeV1;
+  const command = readEndgameCaptureReserveCommandV1(reserveCommand);
+  if (!before || !ledger?.pending || ledger.active || ledger.pending.captureId !== captureId ||
+      !Number.isSafeInteger(expectedRevision) || ledger.revision !== expectedRevision || ledger.revision >= ENDGAME_CAPTURE_MAX_REVISION_V1 ||
+      !command || command.ownerCreatedAt !== before.owner || command.captureId !== captureId || command.expectedSourceRevision !== expectedRevision) return null;
+  return { ...before, captureIntakeV1: { ...ledger, revision: ledger.revision + 1,
+    closedThrough: ledger.issuedSequence, pending: null,
+    lastCommand: { type: "admit-reserve", captureId, expectedRevision, reserveCommand: command } } };
+}
+
 /** Lecture prudente : un titre sans ses preuves est écarté. */
 export function normalizeEndgameV213(value: unknown, owner: string): EndgameV213 | undefined {
   if (typeof value !== "object" || value === null || Array.isArray(value)) return undefined;
@@ -347,6 +478,11 @@ export function normalizeEndgameV213(value: unknown, owner: string): EndgameV213
   if (v.capture?.missionId !== undefined && (typeof v.capture.missionId !== "string" ||
     HUNT_CAPTIVES_V221[v.capture.missionId] !== v.capture.captive)) return undefined;
   const base = { ...emptyEndgameV213(owner), ...v, hold, reserve, hives } as EndgameV213;
+  if (v.captureIntakeV1 !== undefined) {
+    const ledger = readAttachedCaptureIntakeV1(base);
+    if (!ledger) return undefined;
+    base.captureIntakeV1 = ledger;
+  }
   if (base.warlord && heldCount(base) < RESERVE_TERRITORIES_V213.length) return undefined;
   const qmDescent = base.queenMother?.descent ? parseQueenDescent(base.queenMother.descent) : null;
   if (base.adjudicator && (!base.warlord || !qmDescent || qmDescent.bestExtracted < QUEEN_MOTHER_FLOOR_V213)) return undefined;

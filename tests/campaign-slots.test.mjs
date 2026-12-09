@@ -6,7 +6,9 @@ const compiled = await build({ stdin: { contents: `
 export * from "./app/game/systems/campaignSlots";
 export * from "./app/game/systems/archiveTransaction";
 export * from "./app/game/systems/archiveTransferGuard";
-export {defaultSave, SAVE_STORAGE_KEY, SAVE_VERSION} from "./app/game/save";
+export {defaultSave, writeSaveWithStatus, SAVE_STORAGE_KEY, SAVE_VERSION} from "./app/game/save";
+export {actLifePathV1, lifePathRetiredV1} from "./app/game/systems/lifePathsV1";
+export {sealHeritageTestamentV152} from "./app/game/systems/heritageV152";
 export {createDefaultShipProgression, SHIP_PROGRESSION_STORAGE_KEY} from "./app/game/systems/progression";
 export {createPitSave, pitSaveStorageKey, PIT_SAVE_STORAGE_KEY, PIT_SAVE_VERSION} from "./app/game/systems/pitSave";
 export {createPitReplayArchive, pitReplayStorageKey} from "./app/game/systems/pitReplayStorage";
@@ -42,6 +44,46 @@ function advance(s, seconds) { const save = JSON.parse(s.getItem(MAIN)); save.pr
 async function migrated(s = fixture()) { const result = await p.migrateLegacyCampaignSlot(s); assert.equal(result.ok, true, result.message); return s; }
 function assertPreserved(original, s) { for (const [key, value] of original) assert.equal(s.getItem(key), value, key); }
 const replacementOptions=(s,id=1)=>({expectedRevision:revision(s,id),expectedOwnerCreatedAt:doc(s,id).ownerCreatedAt});
+
+test("a retired chronicle preserves old checkpoints but refuses to reopen them from the active campaign or another slot", async () => {
+  const ancestor = p.defaultSave(owner);
+  ancestor.profile = { ...ancestor.profile, rankId: "elder", acquiredRankIdV166: "elder", honor: 12500 };
+  const sealed = p.sealHeritageTestamentV152(ancestor, { trigger: "elder-retirement", weaponId: "combistick" }, "2026-12-02T10:00:00.000Z");
+  assert.equal(sealed.ok, true, sealed.reason);
+  const living = { ...ancestor, heritageV152: sealed.state };
+  const s = await migrated(store([[MAIN, JSON.stringify(living)]]));
+  const manual = await p.saveCampaignCheckpoint(1, { kind: "manual", index: 1, expectedRevision: revision(s) }, s);
+  assert.equal(manual.ok, true, manual.message);
+  const livingCheckpoint = doc(s).checkpoints.find(c => c.id === "manual-1");
+  assert.ok(livingCheckpoint);
+  const result = p.actLifePathV1(living, { type: "retire", acknowledge: true, expectedRevision: 0 }, "2026-12-03T10:00:00.000Z");
+  assert.equal(result.ok, true, result.message);
+  const retired = p.writeSaveWithStatus({ ...living, lifePathsV1: result.state }, s);
+  assert.equal(retired.persisted, true, retired.failure);
+
+  // The working save is already final, even before a retired checkpoint exists.
+  const activeBytes = [...s.values];
+  const fromWorking = await p.activateCampaignCheckpoint(1, "manual-1", { expectedRevision: revision(s) }, s);
+  assert.equal(fromWorking.failure, "protected-save"); assert.match(fromWorking.message, /retraite/);
+  assertPreserved(activeBytes, s);
+  assert.deepEqual(doc(s).checkpoints.find(c => c.id === "manual-1"), livingCheckpoint);
+
+  const closed = await p.saveCampaignCheckpoint(1, { kind: "manual", index: 2, expectedRevision: revision(s) }, s);
+  assert.equal(closed.ok, true, closed.message);
+  const restored = await p.activateCampaignCheckpoint(1, "manual-2", { expectedRevision: revision(s) }, s);
+  assert.equal(restored.ok, true, restored.message);
+  assert.equal(p.lifePathRetiredV1(restored.save), true, "the final chronicle itself remains readable");
+  assert.deepEqual(restored.save.heritageV152, living.heritageV152);
+
+  assert.equal((await p.createCampaignSlot(2, "Une autre chasse", s)).ok, true);
+  const other = await p.activateCampaignCheckpoint(2, "auto-1", { expectedRevision: revision(s, 2) }, s);
+  assert.equal(other.ok, true, other.message);
+  const otherBytes = [...s.values];
+  const fromOther = await p.activateCampaignCheckpoint(1, "manual-1", { expectedRevision: revision(s) }, s);
+  assert.equal(fromOther.failure, "protected-save"); assert.match(fromOther.message, /retraite/);
+  assertPreserved(otherBytes, s);
+  assert.deepEqual(doc(s).checkpoints.find(c => c.id === "manual-1"), livingCheckpoint);
+});
 
 test('V63 confirmed replacement of the active campaign commits its owner and retains all checkpoints plus newest progress',async()=>{
  const s=await migrated();

@@ -45,6 +45,7 @@ function client(overrides = {}) {
   let checkpointKind = null, legacyBusy = false, clinicalCalls = 0;
   const environment = {
     screen: "deck", badlandsNativePlayingV1: false,
+    reserveCapturePendingUpdateRefV1: { current: null },
     pendingTrophyCommitRef: { current: null }, sessionAliveRef: { current: true }, hydrated: true,
     campaignOperationRef: { current: false }, archiveTransferBusy: false, pendingHuntResult: null,
     saveFailure: null, nurseryPersistenceHealthyRef: { current: true }, campaignCatalog: catalog,

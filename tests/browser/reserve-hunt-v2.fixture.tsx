@@ -7,6 +7,7 @@ import ReserveHuntFieldV2 from '../../app/game/ReserveHuntFieldV2';
 import { defaultSave, writeSaveWithStatus, parseSaveImport } from '../../app/game/save';
 import { runReserveHuntCommand, getReserveHuntView, type ReserveHuntCommandV1 as Command } from '../../app/game/systems/reserveHuntV1';
 import type { ReserveHuntInputV1 } from '../../app/game/systems/reserveHuntSimulationV1';
+import { reserveHuntCanCaptureV2 } from '../../app/game/systems/reserveHuntSimulationV2';
 import { recruitExpeditionMember, assignExpeditionMember } from '../../app/game/systems/planetInsertion';
 import { recruitHoundV147, emptyHuntingHoundsV147 } from '../../app/game/systems/huntingHoundsV147';
 import { normalizeHuntAccessibilityV112, rebindHuntGamepadV112 } from '../../app/game/systems/huntAccessibilityV112';
@@ -109,13 +110,16 @@ function Fixture() {
         const target = field.prey.find(prey => !['captured', 'dead', 'escaped'].includes(prey.status));
         if (!target) return {};
         if (field.hybrid.actors[target.id].sceneId !== field.hybrid.sceneId) return pilot.travel(field, field.hybrid.actors[target.id].sceneId);
+        // E is contextual: requesting capture out of reach can climb a nearby
+        // trunk instead. Hold it only when the native capture geometry allows it.
         return goal === 'approach' ? pilot.toward(field, target)
-          : { ...pilot.toward(field, target), attack: 'stun', capture: true };
+          : { ...pilot.toward(field, target), attack: 'stun', capture: reserveHuntCanCaptureV2(field, target.id) };
       }
       if (goal === 'return') {
         const extraction = worlds.reserveHuntWorldV2(field.worldId)!.extraction;
         return extraction.sceneId !== field.hybrid.sceneId ? pilot.travel(field, extraction.sceneId)
-          : { ...pilot.toward(field, extraction), extract: true };
+          : { ...pilot.toward(field, extraction), extract: field.hybrid.player.grounded && field.hybrid.player.z < 1
+            && pilot.distance(field.player, extraction) <= extraction.radius };
       }
       return typeof goal === 'string' ? pilot.travel(field, goal) : pilot.toward(field, goal);
     };

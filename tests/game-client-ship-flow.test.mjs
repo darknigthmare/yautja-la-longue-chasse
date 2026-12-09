@@ -112,6 +112,8 @@ function fixture() {
     // Adult campaign fixture has no uncertain nursery transaction.
     nurseryWriteAttemptRef: { current: null },
     pendingSocialWriteRef: { current: null },
+    reserveCapturePendingUpdateRefV1: { current: null }, reserveCaptureWritePendingV1: false,
+    setReserveCaptureWritePendingV1(value) { environment.reserveCaptureWritePendingV1 = value; },
     pendingTemporalProgressionRefV1: { current: null },
     pendingTemporalRouteRefV1: { current: null }, campaignOperationRef: { current: null },
     gameFocusedV89: true, trophyWorkshop: null, pendingHuntResult: null,
@@ -194,9 +196,10 @@ function fixture() {
   environment.selectedMission = environment.MISSIONS.find(item => item.id === MISSION_ID);
   environment.entry = { ownerCreatedAt: environment.save.createdAt };
   environment.saveRef = { current: environment.save };
-  for (const name of ['isJsonObject', 'huntConfiguration', 'normalizeHuntConfiguration', 'explorationWriteFailure', 'rescuePhysicalActivityRefusalR1EE']) environment[name] = namedFunction(name, environment);
+  for (const name of ['isJsonObject', 'huntConfiguration', 'normalizeHuntConfiguration', 'explorationWriteFailure', 'rescuePhysicalActivityRefusalR1EE', 'reserveIntakeStateChangedV1']) environment[name] = namedFunction(name, environment);
   environment.clearHuntSession = callback("clearHuntSession", environment);
   environment.reconcileHuntWrite = callback("reconcileHuntWrite", environment);
+  environment.trackReserveCaptureWriteV1 = callback("trackReserveCaptureWriteV1", environment);
   environment.persistSocialProgress = callback("persistSocialProgress", environment);
   environment.companionBriefingActiveV29 = callback("companionBriefingActiveV29", environment);
   environment.flushHuntSupportServiceV2 = callback("flushHuntSupportServiceV2", environment);

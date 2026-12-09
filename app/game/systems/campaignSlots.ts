@@ -14,6 +14,7 @@ import type { SaveGame } from "../types";
 import { heritageClaimOfCampaignV152, heritageMaskLabelV152, heritageTestamentOfCampaignV152, heritageWeaponLabelV152, receiveHeritageV152 } from "./heritageV152";
 import { createHardcoreStateV155, hardcoreDeathRecordedV155, hardcoreStatusV155, type HardcoreStatusV155 } from "./hardcoreV155";
 import { blackGodSacrificedV162, blackGodStatusV162, type BlackGodStatusV162 } from "./blackGodV162";
+import { lifePathRetiredV1 } from "./lifePathsV1";
 import { ARCHIVE_TRANSFER_JOURNAL_KEY, archiveTransferPending } from "./archiveTransferGuard";
 import { applyArchiveTransaction, withArchiveTransferLock, type ArchiveStorage, type ArchiveReplacement } from "./archiveTransaction";
 import { createCompleteArchive, importCompleteArchive, parseCompleteArchive, prepareCompleteArchiveImport, COMPLETE_ARCHIVE_FORMAT, type CompleteArchive } from "./completeArchive";
@@ -54,6 +55,8 @@ export interface CampaignSlotSummary {
   hardcoreV155?: Exclude<HardcoreStatusV155, "none">;
   /** V162: Black God (hors canon) : victoire ou sacrifice ; absent tant que l'épreuve n'est pas remportée. */
   blackGodV162?: Exclude<BlackGodStatusV162, "none">;
+  /** Derived from the validated life-path journal; a retired chronicle remains readable. */
+  lifePathRetiredV1?: boolean;
 }
 /** V155: options fixées à la création d'une partie (proposé : le mode Hardcore ne change plus ensuite). */
 export interface CampaignCreationOptionsV155 { hardcore?: boolean; trainingBody?: TrainingArchetypeKeyV214 }
@@ -215,6 +218,7 @@ export function loadCampaignSlots(storage: ArchiveStorage | null = browserStorag
       if (status !== "none") catalog.slots[slot.slotId - 1].hardcoreV155 = status;
       const blackGod = blackGodStatusV162(slot.latest);
       if (blackGod !== "none") catalog.slots[slot.slotId - 1].blackGodV162 = blackGod;
+      if (slot.latest && lifePathRetiredV1(slot.latest)) catalog.slots[slot.slotId - 1].lifePathRetiredV1 = true;
     }
   } catch (error) { catalog.status = "blocked"; catalog.failure = error instanceof Refusal ? error.failure : "read-failed"; catalog.legacy = "blocked"; }
   return catalog;
@@ -768,6 +772,9 @@ export async function activateCampaignCheckpoint(id: CampaignSlotId, checkpointI
     if ((target.checkpoints.some(c => blackGodSacrificedV162(c.archive.campaign)) ||
         (working?.createdAt === target.ownerCreatedAt && blackGodSacrificedV162(working))) && !blackGodSacrificedV162(chosen.archive.campaign))
       fail("protected-save", "Chronique close par le sacrifice : cette sauvegarde antérieure reste conservée mais ne peut pas être chargée.");
+    if ((target.checkpoints.some(c => lifePathRetiredV1(c.archive.campaign)) ||
+        (working?.createdAt === target.ownerCreatedAt && lifePathRetiredV1(working))) && !lifePathRetiredV1(chosen.archive.campaign))
+      fail("protected-save", "Chronique transmise après retraite : cette sauvegarde antérieure reste conservée mais ne peut pas rouvrir cette vie de chasseur.");
     // Take the immutable target before rotating autos; loading auto-1 in the
     // current party must not accidentally load the newly captured auto-1.
     const desired = checkArchive(JSON.stringify(chosen.archive));

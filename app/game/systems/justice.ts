@@ -113,7 +113,24 @@ function issueEligibleWarrants(p:JusticeProgress){
   }
 }
 function endIntervention(p:JusticeProgress){p.intervention.stage="none";p.intervention.jurisdictionId=null;p.intervention.cooldownTicks=1800;}
-export function getJusticeStatus(value:JusticeProgress){const p=normalizeJusticeProgress(value);const labels:Record<JusticeDeclaration,string>={recognized:"Chasseur reconnu",exiled:"Exilé volontaire",accused:"Accusé sous mandat","bad-blood":"Déclaré Bad Blood",conditional:"Libération sous conditions"};return {declaration:p.declaration,label:labels[p.declaration],activeWarrantCount:p.warrants.filter(w=>w.status==="active").length,notoriety:p.clandestineNotoriety,detained:p.detention!==null};}
+export function getJusticeStatus(value:JusticeProgress){const p=normalizeJusticeProgress(value);const labels:Record<JusticeDeclaration,string>={recognized:"Chasseur reconnu",exiled:p.originChoice==="rupture"?"Exilé volontaire":"Exilé du clan",accused:"Accusé sous mandat","bad-blood":"Déclaré Bad Blood",conditional:"Libération sous conditions"};return {declaration:p.declaration,label:labels[p.declaration],activeWarrantCount:p.warrants.filter(w=>w.status==="active").length,notoriety:p.clandestineNotoriety,detained:p.detention!==null};}
+
+/** Local campaign rule: refusing an unproven accusation never establishes Bad Blood. */
+export function justiceDefianceAccessV1(value: JusticeProgress): { allowed: boolean; reason: string } {
+  const p = normalizeJusticeProgress(value);
+  if (p.declaration === "bad-blood") return { allowed: false, reason: "La déclaration Bad Blood est déjà inscrite." };
+  const territory = p.intervention.jurisdictionId;
+  if (p.detention || p.intervention.stage !== "summoned" || !territory)
+    return { allowed: false, reason: "Le prévôt doit d’abord présenter une sommation applicable après vérification de ton identité." };
+  const established = activeWarrants(p, territory).some(w => {
+    const incident = p.incidents.find(i => i.id === w.incidentId);
+    return incident?.actualOffender === "player" && !incident.resolved && p.evidence.some(e =>
+      e.incidentId === incident.id && e.reliability === "authentic" && e.transmittedTo.includes("homeworld"));
+  });
+  return established
+    ? { allowed: true, reason: "Cette sommation concerne un acte établi. La refuser publiquement ouvre la voie Bad Blood selon le code de ce clan." }
+    : { allowed: false, reason: "Une accusation non établie ne suffit pas à te déclarer Bad Blood. Présente les pièces de ta défense ou prends la route de repli." };
+}
 export function getJusticeRouteControl(value:JusticeProgress,id:JusticeJurisdictionId){
   const p=normalizeJusticeProgress(value);const warrants=activeWarrants(p,id);const identified=p.identifications.some(i=>i.jurisdictionId===id);
   const kind=p.detention?"detained":!warrants.length?"clear":p.intervention.cooldownTicks>0||p.intervention.remainingBudget===0?"cooldown":identified?"summons":"identity-check";
@@ -217,12 +234,15 @@ export function applyJusticeAction(value:JusticeProgress,action:JusticeAction):J
       for(const w of p.warrants.filter(w=>w.incidentId===incident.id)){w.status="resolved";w.resolution=action.method;}
       p.detention.warrantIds=p.detention.warrantIds.filter(id=>p.warrants.some(w=>w.id===id&&w.status==="active"));
       if(!p.detention.warrantIds.length){p.pressure[p.detention.jurisdictionId]=0;p.detention=null;endIntervention(p);}
-      if(!p.warrants.some(w=>w.status==="active"))p.declaration=action.method==="exoneration"?(p.originChoice==="rupture"?"exiled":"recognized"):"conditional";
+      // Releasing this case cannot repeal a separate Bad Blood declaration or clan verdict.
+      if(!p.warrants.some(w=>w.status==="active")&&p.declaration!=="bad-blood")p.declaration=action.method==="exoneration"?(p.originChoice==="rupture"?"exiled":"recognized"):"conditional";
       return reply(true,action.method==="exoneration"?"L'innocence est reconnue sur cette affaire. Ton équipement est inchangé.":action.method==="restitution"?"L'intermédiaire remet la prise sous contrôle des archives. Tu es libéré sous conditions ; ce dossier ne provoquera plus d'arrestation. Aucun trophée personnel ni crédit n'est retiré.":"Libération sous conditions enregistrée pour ce dossier. Elle ne constitue pas une réhabilitation générale et n'efface pas les autres affaires.");
     }
     case "defy-warrant":{
       if(!p.warrants.some(w=>w.status==="active"))return reply(false,"Aucun jugement de retour n'est en cours ; l'exil seul n'est pas un crime.");
       if(p.declaration==="bad-blood")return reply(true,"La déclaration Bad Blood est déjà inscrite.");
+      const access=justiceDefianceAccessV1(p);
+      if(!access.allowed)return reply(false,access.reason);
       p.declaration="bad-blood";p.clandestineNotoriety=clamp(p.clandestineNotoriety+3,0,20);
       // This public refusal is relayed to allied routes. Neutral ports and frontier authorities are not subscribed.
       for(const warrant of p.warrants.filter(w=>w.status==="active"))if(!warrant.jurisdictionIds.includes("clan-core"))warrant.jurisdictionIds.push("clan-core");

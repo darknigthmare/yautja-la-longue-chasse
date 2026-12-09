@@ -15,6 +15,7 @@ import {
   RESERVE_HUNT_MAX_PREY_V1, RESERVE_TRANSPORT_LABELS_V1, reservePreyV1, reservePreyLabelV1, type ReserveArtV1, type ReserveSpeciesV1,
 } from "./systems/reserveHuntCatalogueV1";
 import ReserveHuntTerrainMapV2 from "./ReserveHuntTerrainMapV2";
+import ReserveHuntIntakePanelV1, { type ReserveHuntCommandResponseV1 } from "./ReserveHuntIntakePanelV1";
 import { reserveHuntWorldV2 } from "./systems/reserveHuntWorldsV2";
 import styles from "./ReserveHuntCommandV1.module.css";
 
@@ -30,7 +31,7 @@ type StepId = typeof STEPS[number]["id"];
 type SpeciesFilter = "all" | ReserveSpeciesV1;
 type View = ReturnType<typeof getReserveHuntView>;
 type CrewRow = View["allies"][number] | View["hounds"][number] | View["mounts"][number];
-type ConsoleIntent = { type: "configure"; draft: ReserveHuntDraftV1 } | { type: "buy"; offerId: string } | { type: "launch"; layout: "hybrid-v2"; encounterRules: "tactics-v1"; terrainRules: "habitat-v4"; rescueRules: "support-rescue-v1"; medicalRules: "recovery-v1" } | { type: "archive" } | { type: "restock" };
+type ConsoleIntent = { type: "configure"; draft: ReserveHuntDraftV1 } | { type: "buy"; offerId: string } | { type: "admit-capture"; captureId: string; expectedSourceRevision: number } | { type: "launch"; layout: "hybrid-v2"; encounterRules: "tactics-v1"; terrainRules: "habitat-v4"; rescueRules: "support-rescue-v1"; medicalRules: "recovery-v1" } | { type: "archive" } | { type: "restock" };
 const SPECIES_LABELS: Record<ReserveSpeciesV1, string> = { human: "Humain", alien: "Extraterrestre", yautja: "Yautja ennemi" };
 const BIOME_LABELS = { jungle: "Jungle", desert: "Canyons arides", ice: "Monde glaciaire" };
 const EQUIPMENT = [
@@ -137,7 +138,7 @@ function HuntDebrief({ view, onArchive }: { view: View; onArchive: () => void })
 export default function ReserveHuntCommandV1({ save, context, onCommand, onClose, onLegacy, fieldSlot, blocked = false }: {
   save: SaveGame;
   context?: ReserveHuntContextV1;
-  onCommand: (command: ReserveCommand) => { ok: boolean; message: string };
+  onCommand: (command: ReserveCommand) => ReserveHuntCommandResponseV1;
   onClose: () => void;
   onLegacy?: () => void;
   fieldSlot?: ReactNode;
@@ -153,6 +154,13 @@ export default function ReserveHuntCommandV1({ save, context, onCommand, onClose
   const [market, setMarket] = useState(false);
   const [confirm, setConfirm] = useState(false);
   const [notice, setNotice] = useState<{ ok: boolean; message: string } | null>(null);
+  const [pendingCommand, setPendingCommand] = useState<ReserveCommand | null>(null);
+  const pendingCommandRef = useRef<ReserveCommand | null>(null), retryButton = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (!pendingCommand) return;
+    retryButton.current?.focus({ preventScroll: true });
+    retryButton.current?.scrollIntoView({ block: "nearest" });
+  }, [pendingCommand]);
   const view = getReserveHuntView(save, context), draft = view.state.draft;
   const world = view.worlds.find(candidate => candidate.id === draft.worldId) ?? view.worlds[0];
   const territory = reserveHuntWorldV2(world.id)!;
@@ -174,20 +182,27 @@ export default function ReserveHuntCommandV1({ save, context, onCommand, onClose
   const owned = view.captives.filter(matches), offers = view.offers.filter(matches);
 
   const navigate = (next: StepId) => {
+    if (pendingCommandRef.current) return;
     setStep(next); setConfirm(false);
     requestAnimationFrame(() => { sectionHeading.current?.focus({ preventScroll: true }); sectionHeading.current?.scrollIntoView({ block: "nearest" }); });
   };
-  const close = () => { if (confirm) setConfirm(false); else onClose(); };
+  const close = () => { if (pendingCommandRef.current) return; if (confirm) setConfirm(false); else onClose(); };
   const menuButtons = normalizeHuntAccessibilityV112(save.settings.huntAccessibility).gamepadButtons;
-  useMenuGamepad(root, !blocked && (!active || view.phase === "debrief"), `${save.createdAt}:${active ? view.phase : step}:${market}`, close,
+  useMenuGamepad(root, !blocked && (!active || view.phase === "debrief"), `${save.createdAt}:${active ? view.phase : step}:${market}:${Boolean(pendingCommand)}`, close,
     { confirmButton: menuButtons.jump, backButton: menuButtons.interact });
-  const submit = (intent: ConsoleIntent) => {
-    if (blocked) return { ok: false, message: "La préparation est suspendue." };
-    const id = `${view.state.revision}:${++sequence.current}`;
-    const result = onCommand({ ...intent, ownerCreatedAt: save.createdAt, expectedRevision: view.state.revision, commandId: `reserve-ui:${id}` });
+  const dispatch = (command: ReserveCommand): ReserveHuntCommandResponseV1 => {
+    const result = onCommand(command);
     setNotice(result);
-    if (result.ok && (intent.type === "launch" || intent.type === "archive")) setConfirm(false);
+    const pending = !result.ok && (result.retryable || pendingCommandRef.current) ? command : null;
+    pendingCommandRef.current = pending;
+    setPendingCommand(pending);
+    if (result.ok && (command.type === "launch" || command.type === "archive")) setConfirm(false);
     return result;
+  };
+  const submit = (intent: ConsoleIntent) => {
+    if (blocked || pendingCommandRef.current) return { ok: false, message: "La préparation est suspendue. Confirme d’abord l’ordre en attente." };
+    const id = `${view.state.revision}:${++sequence.current}`;
+    return dispatch({ ...intent, ownerCreatedAt: save.createdAt, expectedRevision: view.state.revision, commandId: `reserve-ui:${id}` });
   };
   const configure = (patch: Partial<ReserveHuntDraftV1>) => submit({ type: "configure", draft: { ...draft, ...patch } });
   const togglePrey = (id: string) => configure({ preyIds: draft.preyIds.includes(id) ? draft.preyIds.filter(value => value !== id) : [...draft.preyIds, id] });
@@ -211,6 +226,7 @@ export default function ReserveHuntCommandV1({ save, context, onCommand, onClose
 
   return <section ref={root} className={styles.console} inert={blocked} aria-labelledby={titleId} data-reserve-command-v1={view.phase}
     data-reserve-command-revision={view.state.revision} data-reserve-terrain-active={terrainActive} onKeyDown={handleKey}>
+    <div className={styles.commandBody} inert={Boolean(pendingCommand)}>
     {terrainActive ? <h1 id={titleId} className={styles.srOnly}>Réserve · {world.name}</h1> : header}
     {locked ? <div className={styles.locked}>
       <div className={styles.lockedArt}><Icon kind="lock" /></div><div><p className={styles.eyebrow}>DROIT D’INTENDANCE</p><h2>Une réserve se mérite.</h2>
@@ -252,6 +268,9 @@ export default function ReserveHuntCommandV1({ save, context, onCommand, onClose
           </div>}
 
           {step === "stasis" && <>
+            <ReserveHuntIntakePanelV1 intake={view.intake} blocked={blocked} onAdmit={(captureId, sourceRevision) => {
+              submit({ type: "admit-capture", captureId, expectedSourceRevision: sourceRevision });
+            }} />
             <div className={styles.sourceChoice} role="group" aria-label="Origine des proies">
               <button type="button" className={styles.rule} aria-pressed={!wild} onClick={() => configure({ source: 'stasis' })}><strong>Depuis la stase</strong><small>Choisis les captifs déjà présents dans tes caissons.</small></button>
               <button type="button" className={styles.rule} aria-pressed={wild} onClick={() => { if (configure({ source: 'wild', preyIds: [] }).ok) setMarket(false); }}><strong>Capturer une proie locale</strong><small>Traque un adulte de la faune du secteur et ramène-le vivant.</small></button>
@@ -278,7 +297,7 @@ export default function ReserveHuntCommandV1({ save, context, onCommand, onClose
               </div>
               <div className={styles.restock}><button type="button" disabled={!view.restock.available} onClick={() => submit({ type: 'restock' })}>Appeler le prochain convoi</button><p>{view.restock.reason ?? 'Un nouveau convoi présente ses caissons. Aucun achat n’est engagé par cet appel.'}</p></div>
               {!offers.length && <div className={styles.empty}><Icon kind="stasis" /><h3>Aucun caisson correspondant</h3><p>Modifie le filtre ou le nom recherché.</p></div>}
-            </> : !view.captives.length ? <div className={styles.empty}><Icon kind="stasis" /><h3>La soute attend ses premières proies.</h3><p>Acquiers un caisson au marché des convoyeurs. Les individus recapturés au cours de tes sorties reviennent ici après l’extraction.</p><button type="button" className={styles.toolbarButton} onClick={() => setMarket(true)}>Ouvrir le marché des caissons →</button></div> : <>
+            </> : !view.captives.length ? <div className={styles.empty}><Icon kind="stasis" /><h3>La soute attend ses premières proies.</h3><p>{view.intake.pending ? "La prise vivante présentée ci-dessus attend son admission. " : ""}Acquiers un caisson au marché des convoyeurs ou ramène une nouvelle prise. Les individus recapturés au cours de tes sorties reviennent ici après l’extraction.</p><button type="button" className={styles.toolbarButton} onClick={() => setMarket(true)}>Ouvrir le marché des caissons →</button></div> : <>
               <div className={styles.cardGrid}>
                 {owned.map(prey => <article key={prey.id} className={styles.person} data-selected={prey.selected} data-disabled={!prey.available && !prey.selected || !prey.selected && draft.preyIds.length >= RESERVE_HUNT_MAX_PREY_V1}>
                   <div className={styles.personArt}><NativePortrait art={prey.art} name={prey.name} /><span className={styles.badge} data-tone={prey.status === 'stasis' ? undefined : 'red'}>{STATUS_LABELS[prey.status]}</span><span className={styles.ordinal}>{SPECIES_LABELS[prey.species].toLocaleUpperCase("fr")}</span></div>
@@ -391,8 +410,7 @@ export default function ReserveHuntCommandV1({ save, context, onCommand, onClose
         {stageIndex < STEPS.length - 1 && <button type="button" onClick={() => navigate(STEPS[stageIndex + 1].id)}>Suivant · {STEPS[stageIndex + 1].label} →</button>}
       </div></div>
     </>}
-    {notice && (!active || !notice.ok) && <p className={styles.message} data-error={!notice.ok} role={notice.ok ? 'status' : 'alert'}>{notice.message}</p>}
-    <ClanWarCommandOverlay open={confirm && !active && !locked} onClose={() => setConfirm(false)} title="Autoriser le déploiement" eyebrow="DERNIÈRE TRANSMISSION AVANT LARGAGE" kind="dialog">
+    <ClanWarCommandOverlay open={confirm && !active && !locked && !pendingCommand} onClose={() => setConfirm(false)} title="Autoriser le déploiement" eyebrow="DERNIÈRE TRANSMISSION AVANT LARGAGE" kind="dialog">
       <div className={styles.confirmBox}><h3>{world.name} · {currentDoctrine.name}</h3><p>{view.quote.preyCount} proie(s) et {selectedCrew.length} allié(s). {currentEquipment.name}. {draft.headStartSeconds} secondes d’avance. Le départ engage <strong>{format(view.quote.cost)} marques</strong> {wild ? "et la capacité de rapatriement de la proie." : "et les caissons sélectionnés."}</p>
         <p className={styles.note}>Ton ancien équipement de campagne reste à bord lorsque tu choisis un défi. Les prises, blessures et évasions seront rapprochées au retour.</p>
         <p className={styles.note}>Récupération : {view.medical.modeLabel}. Une mise hors combat laisse un traumatisme du tronc, sans perte de membre. Les soins essentiels sont gratuits au retour.</p>
@@ -400,5 +418,14 @@ export default function ReserveHuntCommandV1({ save, context, onCommand, onClose
         <div className={styles.actions}><button type="button" onClick={() => setConfirm(false)}>Revoir la préparation</button><button type="button" className={styles.primary} disabled={!ready} onClick={() => submit({ type: 'launch', layout: 'hybrid-v2', encounterRules: 'tactics-v1', terrainRules: 'habitat-v4', rescueRules: 'support-rescue-v1', medicalRules: 'recovery-v1' })}>Engager la chasse · {format(view.quote.cost)}</button></div>
       </div>
     </ClanWarCommandOverlay>
+    </div>
+    {notice && (!active || !notice.ok) && <p className={styles.message} data-error={!notice.ok} role={notice.ok ? 'status' : 'alert'}>{notice.message}</p>}
+    {pendingCommand && <aside className={styles.pendingWrite} role="alert" data-reserve-write-pending="intake-console">
+      <p>Le dernier ordre attend sa confirmation. Les autres commandes restent suspendues jusqu’à sa reprise.</p>
+      <button ref={retryButton} type="button" disabled={blocked} data-reserve-write-retry
+        onClick={() => { const pending = pendingCommandRef.current; if (!blocked && pending) dispatch(pending); }}>
+        Réessayer l’enregistrement
+      </button>
+    </aside>}
   </section>;
 }

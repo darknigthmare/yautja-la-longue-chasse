@@ -28,7 +28,7 @@
 import type { BiomaskId, SaveGame, WeaponId } from "../types";
 import { BLACK_GOD_TRIAL_DEATH_V218, hardcoreDeathRecordedV155, isFutureHardcoreV155, recordHardcoreDeathV155, type HardcoreStateV155 } from "./hardcoreV155";
 import { BLACK_GOD_HONOR_THRESHOLD_V166 } from "./honorProgressionV166";
-import { rankTrialsBlockedV147 } from "./honorTribunalV147";
+import { rankTrialsBlockedV147, tribunalExileDeclarationV147 } from "./honorTribunalV147";
 import {
   isFutureHeritageV152, normalizeHeritageV152, sealBlackGodSacrificeTestamentV152, type HeritageStateV152,
 } from "./heritageV152";
@@ -108,7 +108,7 @@ type AccessSource = Pick<SaveGame, "createdAt" | "profile" | "prologue"> & Justi
   { blackGodV162?: unknown; hardcoreV155?: unknown; endgameV213?: { philosopher?: boolean } | null };
 
 function blackGodBadBloodV162(save: JusticeSourceV162): boolean {
-  return save.justice?.declaration === "bad-blood" || Boolean(save.tribunalV147?.exile);
+  return save.justice?.declaration === "bad-blood" || tribunalExileDeclarationV147(save.tribunalV147) === "bad-blood";
 }
 /** Accès à l'épreuve finale. La victoire déjà acquise n'a plus besoin du seuil (« le rang acquis reste »). */
 export function blackGodTrialAccessV162(save: AccessSource): { allowed: boolean; reasons: string[] } {
@@ -120,6 +120,8 @@ export function blackGodTrialAccessV162(save: AccessSource): { allowed: boolean;
   if (state.victoryAt) return { allowed: false, reasons: ["L’épreuve finale est déjà remportée."] };
   if (hardcoreDeathRecordedV155(save)) reasons.push("Chronique Hardcore : la mort est définitive.");
   if (blackGodBadBloodV162(save)) reasons.push("La voie Bad Blood ne donne pas accès à l’épreuve du Black God.");
+  else if (save.tribunalV147?.exile)
+    reasons.push("L’exil prononcé suspend les épreuves du clan. Il ne te déclare pas à lui seul Bad Blood.");
   else if (rankTrialsBlockedV147(save.tribunalV147))
     reasons.push("Le rang est gelé : termine la réparation avant l’épreuve du Black God.");
   if (save.profile.honor < BLACK_GOD_HONOR_THRESHOLD_V162)

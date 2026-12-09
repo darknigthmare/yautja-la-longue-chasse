@@ -76,7 +76,17 @@ export const RESERVE_HUNT_OFFERS_V1: readonly ReservePreyDefinitionV1[] = [
     danger: 5, transport: 'pod', cargo: 2, price: 380, art: sheet('humanoid-badblood', 'bad-blood-cloaked-stalker'),
     maxHealth: 175, speed: 79, damage: 12, range: 280, enemyStatus: 'hostile-yautja' },
 ] as const;
-export const reservePreyV1 = (id: unknown) => RESERVE_HUNT_OFFERS_V1.find(prey => prey.id === id);
+/** A source-captured animal keeps its species and origin. This definition is not
+ * a convoy offer, a renamed named alpha, or a new native spawn in the Reserve. */
+export const RESERVE_HUNT_CAPTURE_PREY_V1: readonly ReservePreyDefinitionV1[] = [
+  { id: 'nivalis-cryostalker', name: 'Cryostalker de Nivalis-K', species: 'alien', role: 'Prédateur glaciaire',
+    description: 'Individu immobilisé au filet sur Nivalis-K, puis ramené vivant. Sa provenance suit ses déploiements et ses recaptures.',
+    danger: 4, transport: 'heavy', cargo: 3, price: 0,
+    art: { src: '/game/sprites/cryostalker.webp', kind: 'image' },
+    maxHealth: 140, speed: 70, damage: 10, range: 80, enemyStatus: 'wild' },
+];
+export const reserveMarketPreyV1 = (id: unknown) => RESERVE_HUNT_OFFERS_V1.find(prey => prey.id === id);
+export const reservePreyV1 = (id: unknown) => reserveMarketPreyV1(id) ?? RESERVE_HUNT_CAPTURE_PREY_V1.find(prey => prey.id === id);
 export function reservePreyLabelV1(definitionId: string, instanceId: string): string {
   const definition = reservePreyV1(definitionId), name = definition?.name ?? definitionId;
   if (instanceId.startsWith('stasis:') || instanceId.startsWith('shipment:')) {
@@ -84,6 +94,8 @@ export function reservePreyLabelV1(definitionId: string, instanceId: string): st
     return shipment === 1 ? `${name} · convoi 1` : `${definition?.role ?? name} · C${shipment}-${String(RESERVE_HUNT_OFFERS_V1.findIndex(prey => prey.id === definitionId) + 1).padStart(2, '0')}`;
   }
   if (instanceId.startsWith('native:')) return `${name} · trace ${instanceId.split(':').at(-2)}`;
+  if (definitionId === 'nivalis-cryostalker' && instanceId.startsWith('capture:endgame:'))
+    return `${name} · prise ${instanceId.split(':').at(-1)}`;
   return name;
 }
 export const RESERVE_TRANSPORT_LABELS_V1: Record<ReserveTransportV1, string> = {

@@ -92,12 +92,13 @@ const ast = ts.createSourceFile("GameClient.tsx", source, ts.ScriptTarget.Latest
 function nativeCallback(name, environment) {
   let declaration;
   function visit(node) {
-    if (ts.isVariableDeclaration(node) && node.name.getText(ast) === name) declaration = node;
+    if ((ts.isVariableDeclaration(node) || ts.isFunctionDeclaration(node)) && node.name?.getText(ast) === name) declaration = node;
     else ts.forEachChild(node, visit);
   }
   visit(ast);
   assert.ok(declaration, `actual ${name} callback exists`);
-  const compiled = ts.transpileModule(`return (${declaration.initializer.arguments[0].getText(ast)});`,
+  const expression = ts.isFunctionDeclaration(declaration) ? declaration.getText(ast) : declaration.initializer.arguments[0].getText(ast);
+  const compiled = ts.transpileModule(`return (${expression});`,
     { compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.None } });
   return new Function(...Object.keys(environment), compiled.outputText)(...Object.values(environment));
 }
@@ -112,12 +113,15 @@ function returnedClient(hasTrauma, writeFails = false) {
       missionId: identity.missionId, attackId: "guardian-blade", encounterRun: 0, mode: "severe", elapsed: 15,
       healthBefore: 8, appliedDamage: 32, maxHealth: 100, shieldAbsorbed: false, secondWindTriggered: true }) } : {}) };
   const c = { fail: writeFails, writes: [], screens: [], cleared: [], messages: [], pending: null,
-    failure: null, returnRunId: null, lastResult: null, stored: structuredClone(initial) };
+    failure: null, returnRunId: null, lastResult: null, captureWritePending: false, stored: structuredClone(initial) };
   const env = {
     saveRef: { current: initial }, sessionAliveRef: { current: true }, missionSettlementRef: { current: false },
     pendingTrophyCommitRef: { current: null }, pendingTerminalRunRef: { current: null },
     pendingTerminalWriteAttemptRef: { current: null }, activeHuntSessionRef: { current: session },
     nurseryWriteAttemptRef: { current: null }, pendingSocialWriteRef: { current: null },
+    reserveCapturePendingUpdateRefV1: { current: null },
+    setReserveCaptureWritePendingV1: value => { c.captureWritePending = value; },
+    reserveIntakeStateChangedV1: nativeCallback("reserveIntakeStateChangedV1", {}),
     checkHuntSessionForSettlement: () => true,
     deliverHarvestV112: () => ({ ok: true }), huntCargoWasExtractedV1: () => false,
     settleCampaignHuntSupportV2: () => ({ ok: true }), settleCampaignFieldSupplyV3: () => ({ ok: true }),
@@ -143,6 +147,7 @@ function returnedClient(hasTrauma, writeFails = false) {
     reconcileSaveWrite: () => ({ status: "retry", save: null, failure: null }),
     clearActiveHuntSave: ({ expectedRunId }) => c.cleared.push(expectedRunId),
   };
+  env.trackReserveCaptureWriteV1 = nativeCallback("trackReserveCaptureWriteV1", env);
   return Object.assign(c, { env, result, complete: nativeCallback("completeMission", env), persist: nativeCallback("persist", env),
     social: nativeCallback("persistSocialProgress", env) });
 }
@@ -186,4 +191,21 @@ test("an unconfirmed native return retains its lease and blocks medical changes 
   assert.equal(c.stored.missionProgress[identity.missionId].attempts, 1);
   assert.equal(c.stored.prostheticsV1.traumas.length, 1);
   assert.equal(playerMedicalReturnViewV1(c.stored.prostheticsV1, owner, identity, !c.failure).status, "confirmed");
+});
+
+test("an unresolved capture writer protects the confirmed medical dossier from a different social action", () => {
+  const c = returnedClient(true);
+  c.complete(c.result, true);
+  const medicalBefore = structuredClone(c.stored.prostheticsV1), writesBefore = c.writes.length;
+  assert.equal(c.env.reserveCapturePendingUpdateRefV1.current, null);
+  assert.equal(c.captureWritePending, false);
+  // This is the pending writer boundary, not a played capture. Execute its
+  // real tracker so both synchronous protection and rendered state participate.
+  c.env.trackReserveCaptureWriteV1("pending-capture-command");
+  assert.equal(c.social({ prostheticsV1: c.env.saveRef.current.prostheticsV1 }), false);
+  assert.equal(c.writes.length, writesBefore);
+  assert.deepEqual(c.stored.prostheticsV1, medicalBefore);
+  assert.equal(c.env.reserveCapturePendingUpdateRefV1.current, "pending-capture-command");
+  assert.equal(c.captureWritePending, true);
+  assert.match(c.messages.at(-1), /capture attend sa confirmation/);
 });

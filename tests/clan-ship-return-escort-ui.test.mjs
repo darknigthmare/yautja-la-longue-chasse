@@ -104,13 +104,16 @@ function client(initial) {
     removeItem: key => values.delete(key),
   };
   const written = saves.writeSaveWithStatus(initial, disk); assert.equal(written.persisted, true, written.failure);
-  const state = { failure: null, published: [], toasts: [] };
+  const state = { failure: null, published: [], toasts: [], captureWritePending: false };
   const env = {
     sessionAliveRef: { current: true }, saveRef: { current: written.save }, entry: { ownerCreatedAt: initial.createdAt },
     screen: 'clan-ship', gameFocusedV89: true, settingsOpen: false, trophyWorkshop: null,
     archiveTransferBusy: false, archiveRecoveryIssue: null, campaignSaveBusy: false, resumableHunt: null,
     activeHuntSessionRef: { current: null }, pendingTrophyCommitRef: { current: null }, pendingTerminalRunRef: { current: null },
     pendingSocialWriteRef: { current: null }, actClanShipReturnEscort: escort.actClanShipReturnEscort,
+    reserveCapturePendingUpdateRefV1: { current: null },
+    setReserveCaptureWritePendingV1: value => { state.captureWritePending = value; },
+    reserveIntakeStateChangedV1: callback('reserveIntakeStateChangedV1', {}),
     tribunalAccessV147, tribunalClanShipDepartureV147,
     confirmedMainlineYearV1, currentSpaceRescueRecoveryR1EH, activeSpaceRescuePresenceR1EF,
     spaceRescuePlayerPresenceR1EE, spaceRescueClanVisitRefusalR1E,
@@ -122,6 +125,7 @@ function client(initial) {
     reconcileSaveWrite: (attempt, owner) => saves.reconcileSaveWrite(attempt, owner, disk),
     setSaveFailure: value => { state.failure = value; }, setSave: save => state.published.push(save), setToast: value => state.toasts.push(value),
   };
+  env.trackReserveCaptureWriteV1 = callback('trackReserveCaptureWriteV1', env);
   env.persistSocialProgress = callback('persistSocialProgress', env);
   return { env, state, disk, values, run: (command, observation) => callback('commitClanShipReturnEscort', env)(action(env.saveRef.current, command), observation),
     retry: () => callback('retryClanShipReturnEscort', env)() };

@@ -14,19 +14,22 @@ import { chromium } from "playwright-core";
 import { endgameHonorFixtureV20 } from "../tests/helpers/endgame-honor-fixture-v20.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const output = path.join(root, "outputs/qa-culture-v20-20261206/endgame/browser");
+const output = process.env.CULTURE_ENDGAME_QA_OUTPUT
+  ? path.resolve(process.env.CULTURE_ENDGAME_QA_OUTPUT)
+  : path.join(root, "outputs/qa-culture-v20-20261206/endgame/browser");
 const hash = value => createHash("sha256").update(value).digest("hex");
 const gameClient = await fs.readFile(path.join(root, "app/game/GameClient.tsx"), "utf8");
 const ast = ts.createSourceFile("GameClient.tsx", gameClient, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
 function callback(name) {
   const found = [];
   const visit = node => {
-    if (ts.isVariableDeclaration(node) && node.name.getText(ast) === name) found.push(node.initializer.arguments[0].getText(ast));
+    if (ts.isFunctionDeclaration(node) && node.name?.getText(ast) === name) found.push(node.getText(ast));
+    else if (ts.isVariableDeclaration(node) && node.name.getText(ast) === name) found.push(node.initializer.arguments[0].getText(ast));
     else ts.forEachChild(node, visit);
   };
   visit(ast); assert.equal(found.length, 1, "production callback " + name); return found[0];
 }
-const callbacks = Object.fromEntries(["persistSocialProgress", "elderRiteAvailable", "onEndgameCommandV213"].map(name => [name, callback(name)]));
+const callbacks = Object.fromEntries(["reserveIntakeStateChangedV1", "trackReserveCaptureWriteV1", "persistSocialProgress", "elderRiteAvailable", "onEndgameCommandV213"].map(name => [name, callback(name)]));
 const stages = endgameHonorFixtureV20();
 const honor = (save, value) => ({ ...save, profile: { ...save.profile, honor: value } });
 const seeds = { front: honor(stages.front, 17_999), extract: honor(stages.beforeExtract, 17_999),
@@ -40,6 +43,12 @@ import {endgameContextFromSaveV213 as endgameContextV213} from './app/game/syste
 import {getChronicleRank} from './app/game/systems/clanChronicle';
 import {isExplorationMission} from './app/game/systems/explorationProgress';
 import {tribunalBlocksChroniclePromotionV147} from './app/game/systems/honorTribunalV147';
+import {confirmedMainlineYearV1} from './app/game/systems/galacticChronologyV1';
+import {historicalDepartureOnArrivalV1} from './app/game/systems/historicalDepartureV1';
+import {inspectSpaceRoutesV159} from './app/game/systems/spaceRoutesV159';
+import {temporalHistoricalSaveIntegrityV1, temporalDepartureWarningV1, temporalConsentMatchesV1,
+  temporalWarningFingerprintV1, temporalDeparturePreflightBlockV1} from './app/game/systems/temporalDepartureWarningV1';
+
 import {loadSaveWithStatus,writeSaveWithStatus as durableWrite,replaceSaveWithStatus,reconcileSaveWrite as durableReconcile} from './app/game/save';
 const seeds=${JSON.stringify(seeds)}, key='qa-culture-endgame-v20';
 let rejectPrimary=false;
@@ -58,13 +67,19 @@ function Fixture(){
   const [failure,setSaveFailure]=useState(null),[notice,setToast]=useState('');
   const sessionAliveRef=useRef(true),activeHuntSessionRef=useRef(null),pendingSocialWriteRef=useRef(null);
   const pendingTrophyCommitRef=useRef(null),pendingTerminalRunRef=useRef(null);
+  const reserveCapturePendingUpdateRefV1=useRef(null);
+  const pendingTemporalProgressionRefV1=useRef(null),pendingTemporalRouteRefV1=useRef(null);
+  const [temporalProgression,setPendingTemporalProgressionV1]=useState(null);
+  const [captureWritePending,setReserveCaptureWritePendingV1]=useState(false);
+  const reserveIntakeStateChangedV1=${callbacks.reserveIntakeStateChangedV1};
+  const trackReserveCaptureWriteV1=${callbacks.trackReserveCaptureWriteV1};
   const entry={ownerCreatedAt:initial.createdAt},screen='clan-chronicle',gameFocusedV89=true;
   const settingsOpen=false,archiveTransferBusy=false,archiveRecoveryIssue=null,campaignSaveBusy=false,resumableHunt=null;
   const persistSocialProgress=${callbacks.persistSocialProgress};
   const elderRiteAvailable=${callbacks.elderRiteAvailable};
   const onEndgameCommandV213=${callbacks.onEndgameCommandV213};
-  window.readEndgameHonorV20=()=>{const primary=localStorage.getItem(key);return{live:snapshot(saveRef.current),durable:snapshot(JSON.parse(primary)),primary,failure};};
-  window.prepareEndgameHonorV20=name=>{rejectPrimary=false;pendingSocialWriteRef.current=null;const next=replace(structuredClone(seeds[name]));saveRef.current=next;setSave(next);setSaveFailure(null);};
+  window.readEndgameHonorV20=()=>{const primary=localStorage.getItem(key);return{live:snapshot(saveRef.current),durable:snapshot(JSON.parse(primary)),primary,failure,captureWritePending,temporalProgression};};
+  window.prepareEndgameHonorV20=name=>{rejectPrimary=false;pendingSocialWriteRef.current=null;trackReserveCaptureWriteV1(null);const next=replace(structuredClone(seeds[name]));saveRef.current=next;setSave(next);setSaveFailure(null);};
   window.setEndgameHonorV20=honor=>{const current=saveRef.current,next=replace({...current,profile:{...current.profile,honor}});saveRef.current=next;setSave(next);};
   window.rejectEndgameWriteV20=()=>{rejectPrimary=true;};
   window.commandEndgameHonorV20=onEndgameCommandV213;
@@ -151,7 +166,9 @@ try {
     await activate(extract);assert.equal((await read()).primary,ready.primary);assert.deepEqual((await read()).live,ready.live);
     assert.match(await panel.innerText(),/Le geste attend la confirmation de sauvegarde/);
     check("Final extraction remains locked below 18000; a refused write grants no Adjudicator title");
-    await activate(extract);await page.waitForFunction(()=>window.readEndgameHonorV20().live.state.adjudicator);
+    assert.equal(await extract.isDisabled(),true,"the original gesture stays disabled while its exact command awaits retry");
+    const retry=panel.locator('[data-reserve-write-retry]');assert.equal(await retry.isVisible(),true);
+    await activate(retry);await page.waitForFunction(()=>window.readEndgameHonorV20().live.state.adjudicator);
     const acquired=await read();await reload();assert.deepEqual((await read()).live,acquired.live);
     check("Retry commits the actual extraction and acquired Adjudicator title once, surviving reload");
 

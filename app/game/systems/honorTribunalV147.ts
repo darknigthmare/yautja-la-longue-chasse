@@ -8,7 +8,8 @@
  *   l'honneur, des échecs de chasse ou de THE PIT : un système de jeu doit
  *   appeler `recordInfractionV147` avec l'acte réellement commis.
  * - Le procès est joué : accusation, preuves de la défense, témoins, verdict.
- * - Peines : blâme, épreuve de réparation, gel du rang, exil (voie Bad Blood).
+ * - Peines : blâme, épreuve de réparation, gel du rang, exil. La déclaration
+ *   Bad Blood est une conséquence distincte des fautes graves désignées par ce clan.
  *   Le gel bloque la montée de rang jusqu'à l'épreuve de réparation ; le rang
  *   acquis reste, même si l'honneur repasse sous le seuil.
  * - Rédemption : se rendre (JUST-09), subir l'épreuve imposée et revenir ; une
@@ -62,12 +63,14 @@ export interface InfractionDefinitionV147 {
   /** Gravité proposée par la bible. `repeatGravity` : « blâme, puis jugement si répété ». */
   readonly gravity: TribunalGravityV147;
   readonly repeatGravity?: TribunalGravityV147;
+  /** Campaign clan rule, not a universal Yautja law; only an established exile verdict applies it. */
+  readonly declaresBadBlood?: true;
 }
 
 export const INFRACTIONS_V147: readonly InfractionDefinitionV147[] = Object.freeze([
-  { id: "kill-pregnant-or-child", label: "Tuer une femme enceinte ou un enfant", canonSource: "Interdit et peine du clan jouable ; Leona et l'enfant au jouet dans Predator 2", gravity: "exile" },
-  { id: "kill-yautja-outside-duel", label: "Tuer un Yautja hors duel sanctionné ou hors traque d'un Bad Blood", canonSource: "Interdit du clan jouable ; d'autres autorités règlent les conflits de Predators et Badlands", gravity: "exile" },
-  { id: "forbidden-hybrid-or-tech", label: "Hybridation ou technologie interdite", canonSource: "Interdit du clan jouable ; augmentation dans The Predator, matériel volé des bios Rogue Space Tribe (NECA)", gravity: "exile" },
+  { id: "kill-pregnant-or-child", label: "Tuer une femme enceinte ou un enfant", canonSource: "Interdit et peine du clan jouable ; Leona et l'enfant au jouet dans Predator 2", gravity: "exile", declaresBadBlood: true },
+  { id: "kill-yautja-outside-duel", label: "Tuer un Yautja hors duel sanctionné ou hors traque d'un Bad Blood", canonSource: "Interdit du clan jouable ; d'autres autorités règlent les conflits de Predators et Badlands", gravity: "exile", declaresBadBlood: true },
+  { id: "forbidden-hybrid-or-tech", label: "Hybridation ou technologie interdite", canonSource: "Interdit du clan jouable ; augmentation dans The Predator, matériel volé des bios Rogue Space Tribe (NECA). Une prothèse réparatrice ne constitue pas cette infraction.", gravity: "exile", declaresBadBlood: true },
   { id: "unblooded-hunts-humans", label: "Unblooded qui chasse des humains", canonSource: "Interdit des novices dans le roman Aliens vs. Predator: Prey (1994, Steve Perry & Stephani Perry), repris par le clan jouable", gravity: "judgment" },
   { id: "kill-defenseless-or-unworthy", label: "Tuer une proie sans défense ou indigne", canonSource: "Code du clan jouable ; interprétation de Dutch pour Anna (Predator), Naru captive laissée par Feral (Prey)", gravity: "judgment" },
   { id: "leave-tech-or-fallen", label: "Laisser sa technologie ou un frère tombé à l'ennemi", canonSource: "Devoir du clan jouable ; technologie perdue dans Concrete Jungle, corps de Scar emporté dans AVP", gravity: "blame", repeatGravity: "judgment" },
@@ -173,6 +176,8 @@ export interface HonorTribunalV147 {
   reparation: TribunalReparationV147 | null;
   exile: {
     verdictId: string; definitive: boolean; surrendered: boolean;
+    /** Absent in historical V147 archives, where every exile explicitly declared Bad Blood. */
+    sanctionDeclaration?: "exiled" | "bad-blood";
     /** Déclaration de justice d'avant l'exil, rendue au retour. */
     previousDeclaration: JusticeDeclaration;
   } | null;
@@ -254,11 +259,17 @@ export function normalizeHonorTribunalV147(value: unknown): HonorTribunalV147 | 
     t.freeze = { verdictId: value.freeze.verdictId as string, rankId: value.freeze.rankId };
   if (record(value.exile)) {
     const v = verdictOf(value.exile.verdictId);
+    if (value.exile.sanctionDeclaration !== undefined &&
+        !oneOf(value.exile.sanctionDeclaration, ["exiled", "bad-blood"] as const)) return null;
+    const cause = t.infractions.find(i => i.id === v?.infractionId);
+    // A corrupted field cannot turn a specifically declared grave offence into a civil exile.
+    if (value.exile.sanctionDeclaration === "exiled" && cause && INFRACTION_BY_ID[cause.kind].declaresBadBlood) return null;
     if (v?.outcome === "exile") t.exile = {
       verdictId: v.id, definitive: v.definitive || value.exile.definitive === true,
       surrendered: value.exile.surrendered === true && !v.definitive,
-      previousDeclaration: oneOf(value.exile.previousDeclaration, DECLARATIONS) && value.exile.previousDeclaration !== "bad-blood"
+      previousDeclaration: oneOf(value.exile.previousDeclaration, DECLARATIONS)
         ? value.exile.previousDeclaration : "recognized",
+      ...(value.exile.sanctionDeclaration === undefined ? {} : { sanctionDeclaration: value.exile.sanctionDeclaration }),
     };
   }
   if (record(value.reparation) && oneOf(value.reparation.kind, ["reparation", "imposed"] as const) &&
@@ -429,6 +440,11 @@ export function tribunalAccessV147(t: HonorTribunalV147 | null | undefined): { c
   return { city: !exiled, clanShip: !exiled };
 }
 
+/** Preserve historical declarations without interpreting every new exile as Bad Blood. */
+export function tribunalExileDeclarationV147(t: HonorTribunalV147 | null | undefined): "exiled" | "bad-blood" | null {
+  return t?.exile ? t.exile.sanctionDeclaration ?? "bad-blood" : null;
+}
+
 export interface TribunalStatusV147 {
   pendingCount: number; trialOpen: boolean; frozen: boolean; exiled: boolean; definitiveExile: boolean;
   reparationPending: boolean; canSurrender: boolean; label: string;
@@ -438,7 +454,8 @@ export function tribunalStatusV147(t: HonorTribunalV147 | null | undefined): Tri
   const pendingCount = s.infractions.filter(i => !i.verdictId).length;
   const exiled = !!s.exile, definitiveExile = !!s.exile?.definitive;
   const canSurrender = exiled && !definitiveExile && !s.exile!.surrendered && !s.secondChanceUsed;
-  const label = definitiveExile ? "Exil définitif" : exiled ? (s.exile!.surrendered ? "Exilé · épreuve imposée en cours" : "Exilé · voie Bad Blood")
+  const exileLabel = tribunalExileDeclarationV147(s) === "bad-blood" ? "Exilé · déclaré Bad Blood" : "Exilé du clan";
+  const label = definitiveExile ? `${exileLabel} · définitif` : exiled ? (s.exile!.surrendered ? `${exileLabel} · épreuve imposée en cours` : exileLabel)
     : s.freeze ? "Rang gelé · épreuve de réparation due" : s.trial ? "Procès en cours" : pendingCount ? "Affaire en attente de procès" : "Aucune affaire";
   return { pendingCount, trialOpen: !!s.trial, frozen: !!s.freeze, exiled, definitiveExile,
     reparationPending: !!s.reparation, canSurrender, label };
@@ -621,15 +638,18 @@ export function applyTribunalActionV147(value: HonorTribunalV147 | null | undefi
           orderedAt: context.now, hunt: null };
         return reply(true, `Jugement${d.reduced ? " (peine descendue d'un cran)" : ""} : ${lost} points d'honneur perdus, rang gelé jusqu'à l'épreuve de réparation. Le rang acquis reste.`);
       }
-      // Exil : voie Bad Blood.
-      const previous = t.exile?.previousDeclaration ?? (declaration === "bad-blood" ? "recognized" : declaration);
-      t.exile = { verdictId: verdict.id, definitive: d.definitive, surrendered: false, previousDeclaration: previous };
+      // Exile and Bad Blood are separate consequences. Repeated theft, for example,
+      // can end membership without inventing murder. A prior declaration stays in force.
+      const previous = t.exile?.previousDeclaration ?? declaration;
+      const sanctionDeclaration = tribunalExileDeclarationV147(t) === "bad-blood" || INFRACTION_BY_ID[infraction.kind].declaresBadBlood
+        ? "bad-blood" : "exiled";
+      t.exile = { verdictId: verdict.id, definitive: d.definitive, surrendered: false, previousDeclaration: previous, sanctionDeclaration };
       t.freeze = { verdictId: verdict.id, rankId: context.rankId };
       t.reparation = null;
-      declaration = "bad-blood";
+      declaration = previous === "bad-blood" ? "bad-blood" : sanctionDeclaration;
       return reply(true, d.definitive
-        ? `Seconde faute après la seconde chance : exil définitif. ${lost} points d'honneur perdus. Tes rangs restent écrits.`
-        : `Exil : ${lost} points d'honneur perdus (l'honneur du rang en cours). Tu perds l'accès à la cité et au navire de clan ; tes rangs restent écrits mais tu ne peux plus en gagner dans le clan.`);
+        ? `Seconde faute après la seconde chance : exil définitif. ${lost} points d'honneur perdus. Tes rangs restent écrits.${sanctionDeclaration === "bad-blood" ? " Le clan maintient la déclaration Bad Blood pour les faits établis." : " Cet exil ne déclare pas à lui seul un Bad Blood."}`
+        : `Exil : ${lost} points d'honneur perdus (l'honneur du rang en cours). Tu perds l'accès à la cité et au navire de clan ; tes rangs restent écrits mais tu ne peux plus en gagner dans le clan.${sanctionDeclaration === "bad-blood" ? " Le clan te déclare Bad Blood pour cette faute grave établie au procès." : " Cet exil ne déclare pas à lui seul un Bad Blood."}`);
     }
     case "complete-reparation": {
       const r = t.reparation;

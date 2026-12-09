@@ -6,17 +6,36 @@ on:
       - 'app/game/save.ts'
       - 'app/game/types.ts'
       - 'app/game/GameClient.tsx'
+      - 'app/game/ClanChroniclePanel.tsx'
+      - 'app/game/EndgamePanelV213.tsx'
+      - 'app/game/EarthDuelSceneV208.tsx'
+      - 'app/game/EarthDuelSceneV208.module.css'
+      - 'app/game/ClanLeaderPanelV212.module.css'
       - 'package.json'
       - 'package-lock.json'
       - 'app/game/ReserveHunt*.tsx'
       - 'app/game/ReserveHunt*.module.css'
       - 'app/game/systems/reserveHunt*.ts'
       - 'app/game/systems/playerProsthetics*.ts'
+      - 'app/game/systems/endgameV213.ts'
+      - 'app/game/systems/endgameCampaignV213.ts'
+      - 'app/game/systems/endgameCaptureIntakeV1.ts'
       - 'tests/reserve-hunt-*.test.mjs'
+      - 'tests/endgame-capture-intake-v1.test.mjs'
+      - 'tests/endgame-v213.test.mjs'
+      - 'tests/endgame-hunted-origins-v218.test.mjs'
+      - 'tests/endgame-hunt-captures-v221.test.mjs'
+      - 'tests/endgame-culture-v18.test.mjs'
+      - 'tests/endgame-honor-v20.test.mjs'
+      - 'tests/endgame-consequences-v19.test.mjs'
+      - 'tests/save-storage-status.test.mjs'
+      - 'tests/save-social-reconciliation.test.mjs'
+      - 'tests/save-recovery-import.test.mjs'
       - 'tests/game-reserve-v66.test.mjs'
       - 'tests/clan-war-gauntlets-v133.test.mjs'
       - 'tests/gauntlet-mission-v141.test.mjs'
       - 'tests/browser/reserve-hunt-v2.fixture.tsx'
+      - 'tests/browser/reserve-intake-v1.fixture.tsx'
       - 'tests/helpers/reserve-hunt-driver-v2.mjs'
       - 'tests/helpers/homeworld-scene-ssr-v78.mjs'
       - 'tests/helpers/ship-receipt-v161.mjs'
@@ -24,25 +43,49 @@ on:
       - 'scripts/qa-reserve-canopy-legacy.mjs'
       - 'scripts/qa-reserve-continuation-browser.mjs'
       - 'scripts/qa-reserve-habitat-browser.mjs'
+      - 'scripts/qa-reserve-intake-browser.mjs'
       - 'tests/helpers/reserve-rescue-campaign-v1.mjs'
       - 'tests/helpers/reserve-habitat-campaign-v4.mjs'
+      - 'tests/helpers/reserve-intake-campaign-v1.mjs'
+      - 'public/game/sprites/cryostalker.webp'
+      - 'public/game/interface/v209/climat/givre-peripherique.webp'
+      - 'public/game/interface/v209/hydre/remplissage.webp'
       - '.github/workflows/reserve-hunt-tactics.yml'
   pull_request:
     paths:
       - 'app/game/save.ts'
       - 'app/game/types.ts'
       - 'app/game/GameClient.tsx'
+      - 'app/game/ClanChroniclePanel.tsx'
+      - 'app/game/EndgamePanelV213.tsx'
+      - 'app/game/EarthDuelSceneV208.tsx'
+      - 'app/game/EarthDuelSceneV208.module.css'
+      - 'app/game/ClanLeaderPanelV212.module.css'
       - 'package.json'
       - 'package-lock.json'
       - 'app/game/ReserveHunt*.tsx'
       - 'app/game/ReserveHunt*.module.css'
       - 'app/game/systems/reserveHunt*.ts'
       - 'app/game/systems/playerProsthetics*.ts'
+      - 'app/game/systems/endgameV213.ts'
+      - 'app/game/systems/endgameCampaignV213.ts'
+      - 'app/game/systems/endgameCaptureIntakeV1.ts'
       - 'tests/reserve-hunt-*.test.mjs'
+      - 'tests/endgame-capture-intake-v1.test.mjs'
+      - 'tests/endgame-v213.test.mjs'
+      - 'tests/endgame-hunted-origins-v218.test.mjs'
+      - 'tests/endgame-hunt-captures-v221.test.mjs'
+      - 'tests/endgame-culture-v18.test.mjs'
+      - 'tests/endgame-honor-v20.test.mjs'
+      - 'tests/endgame-consequences-v19.test.mjs'
+      - 'tests/save-storage-status.test.mjs'
+      - 'tests/save-social-reconciliation.test.mjs'
+      - 'tests/save-recovery-import.test.mjs'
       - 'tests/game-reserve-v66.test.mjs'
       - 'tests/clan-war-gauntlets-v133.test.mjs'
       - 'tests/gauntlet-mission-v141.test.mjs'
       - 'tests/browser/reserve-hunt-v2.fixture.tsx'
+      - 'tests/browser/reserve-intake-v1.fixture.tsx'
       - 'tests/helpers/reserve-hunt-driver-v2.mjs'
       - 'tests/helpers/homeworld-scene-ssr-v78.mjs'
       - 'tests/helpers/ship-receipt-v161.mjs'
@@ -50,8 +93,13 @@ on:
       - 'scripts/qa-reserve-canopy-legacy.mjs'
       - 'scripts/qa-reserve-continuation-browser.mjs'
       - 'scripts/qa-reserve-habitat-browser.mjs'
+      - 'scripts/qa-reserve-intake-browser.mjs'
       - 'tests/helpers/reserve-rescue-campaign-v1.mjs'
       - 'tests/helpers/reserve-habitat-campaign-v4.mjs'
+      - 'tests/helpers/reserve-intake-campaign-v1.mjs'
+      - 'public/game/sprites/cryostalker.webp'
+      - 'public/game/interface/v209/climat/givre-peripherique.webp'
+      - 'public/game/interface/v209/hydre/remplissage.webp'
       - '.github/workflows/reserve-hunt-tactics.yml'
   workflow_dispatch:
 permissions:
@@ -232,6 +280,9 @@ jobs:
             /public/game/homeworld/v71/cinder-ground.png
             /public/game/assets/v2/environments/jungle/foreground/
             /public/game/sprites/hunter.webp
+            /public/game/sprites/cryostalker.webp
+            /public/game/interface/v209/climat/givre-peripherique.webp
+            /public/game/interface/v209/hydre/remplissage.webp
       - name: Use Node 22
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
@@ -268,6 +319,18 @@ jobs:
             tests/reserve-hunt-habitat-all-sectors-v3.test.mjs \
             tests/reserve-hunt-habitat-campaign-v4.test.mjs \
             tests/reserve-hunt-habitat-renderer-v2.test.mjs \
+            tests/endgame-capture-intake-v1.test.mjs \
+            tests/reserve-hunt-intake-campaign-v1.test.mjs \
+            tests/reserve-hunt-intake-renderer-v1.test.mjs \
+            tests/endgame-v213.test.mjs \
+            tests/endgame-hunted-origins-v218.test.mjs \
+            tests/endgame-hunt-captures-v221.test.mjs \
+            tests/endgame-culture-v18.test.mjs \
+            tests/endgame-honor-v20.test.mjs \
+            tests/endgame-consequences-v19.test.mjs \
+            tests/save-storage-status.test.mjs \
+            tests/save-social-reconciliation.test.mjs \
+            tests/save-recovery-import.test.mjs \
             tests/game-reserve-v66.test.mjs \
             tests/clan-war-gauntlets-v133.test.mjs \
             tests/gauntlet-mission-v141.test.mjs \
@@ -277,12 +340,23 @@ jobs:
         timeout-minutes: 8
         run: |
           node_modules/.bin/eslint \
+            app/game/save.ts \
+            app/game/GameClient.tsx \
+            app/game/ClanChroniclePanel.tsx \
+            app/game/EndgamePanelV213.tsx \
+            app/game/EarthDuelSceneV208.tsx \
+            app/game/ReserveHuntIntakePanelV1.tsx \
             app/game/ReserveHuntCommandV1.tsx \
             app/game/ReserveHuntFieldV2.tsx \
             app/game/ReserveHuntTacticalMapV2.tsx \
             app/game/ReserveHuntHabitatLayerV1.tsx \
             app/game/ReserveHuntCanopyOverlayV1.tsx \
             app/game/systems/reserveHuntV1.ts \
+            app/game/systems/reserveHuntIntakeV1.ts \
+            app/game/systems/reserveHuntCatalogueV1.ts \
+            app/game/systems/endgameV213.ts \
+            app/game/systems/endgameCampaignV213.ts \
+            app/game/systems/endgameCaptureIntakeV1.ts \
             app/game/systems/reserveHuntMedicalV1.ts \
             app/game/systems/reserveHuntSimulationV1.ts \
             app/game/systems/reserveHuntSimulationV2.ts \
@@ -295,6 +369,8 @@ jobs:
             app/game/systems/reserveHuntControlsV3.ts \
             app/game/systems/reserveHuntRescueV1.ts \
             tests/reserve-hunt-renderer-v2.test.mjs \
+            tests/reserve-hunt-routing-v1.test.mjs \
+            tests/save-social-reconciliation.test.mjs \
             tests/reserve-hunt-medical-v1.test.mjs \
             tests/reserve-hunt-habitat-worlds-v1.test.mjs \
             tests/reserve-hunt-habitat-v1.test.mjs \
@@ -309,13 +385,20 @@ jobs:
             tests/reserve-hunt-habitat-all-sectors-v3.test.mjs \
             tests/reserve-hunt-habitat-campaign-v4.test.mjs \
             tests/reserve-hunt-habitat-renderer-v2.test.mjs \
+            tests/endgame-capture-intake-v1.test.mjs \
+            tests/reserve-hunt-intake-campaign-v1.test.mjs \
+            tests/reserve-hunt-intake-renderer-v1.test.mjs \
             tests/helpers/reserve-rescue-campaign-v1.mjs \
             tests/helpers/reserve-habitat-campaign-v4.mjs \
+            tests/helpers/reserve-intake-campaign-v1.mjs \
+            tests/helpers/homeworld-scene-ssr-v78.mjs \
             tests/browser/reserve-hunt-v2.fixture.tsx \
+            tests/browser/reserve-intake-v1.fixture.tsx \
             scripts/qa-reserve-hybrid-browser.mjs \
             scripts/qa-reserve-canopy-legacy.mjs \
             scripts/qa-reserve-continuation-browser.mjs \
             scripts/qa-reserve-habitat-browser.mjs \
+            scripts/qa-reserve-intake-browser.mjs \
             2>&1 | tee outputs/reserve-hunt-tactics/eslint.log
       - name: Install the Chromium headless shell pinned by playwright-core
         id: browser-install
@@ -344,6 +427,12 @@ jobs:
         env:
           RESERVE_HABITAT_QA_OUTPUT: outputs/reserve-hunt-habitat-v4
         run: node scripts/qa-reserve-habitat-browser.mjs 2>&1 | tee outputs/reserve-hunt-tactics/habitat-browser.log
+      - name: Exercise played capture, stasis admission, exact retry and recapture
+        if: ${{ !cancelled() && steps.browser-install.outcome == 'success' }}
+        timeout-minutes: 8
+        env:
+          RESERVE_INTAKE_QA_OUTPUT: outputs/reserve-hunt-intake-v1
+        run: node scripts/qa-reserve-intake-browser.mjs 2>&1 | tee outputs/reserve-hunt-tactics/intake-browser.log
       - name: Preserve screenshots, source hashes and reports even on failure
         if: always()
         uses: actions/upload-artifact@v4
@@ -354,5 +443,6 @@ jobs:
             outputs/reserve-hunt-hybrid-v2/
             outputs/reserve-hunt-continuation-v3/
             outputs/reserve-hunt-habitat-v4/
+            outputs/reserve-hunt-intake-v1/
           retention-days: 14
           if-no-files-found: warn

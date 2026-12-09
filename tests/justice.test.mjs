@@ -15,6 +15,10 @@ const detain=(p=warrant())=>{
  p=act(p,{type:"request-control",jurisdictionId:"homeworld"}).progress;
  return act(p,{type:"answer-control",response:"surrender"}).progress;
 };
+const summon=(p=warrant())=>{
+ p=act(p,{type:"request-control",jurisdictionId:"homeworld"}).progress;
+ return act(p,{type:"answer-control",response:"cooperate"}).progress;
+};
 test("honour, failed hunts and PIT results have no path into judicial facts",()=>{
  const p=normalizeJusticeProgress({version:1,honor:-999,pitWins:100,failedHunts:50});
  assert.deepEqual(p,defaultJusticeProgress());
@@ -98,7 +102,7 @@ test("a valid contest can close a forged case before detention",()=>{
  assert.equal(r.ok,true);assert.equal(r.progress.detention,null);assert.equal(r.progress.warrants[0].status,"resolved");
 });
 test("explicit refusal declares Bad Blood once without changing capture doctrine",()=>{
- const first=act(warrant(),{type:"defy-warrant"});assert.equal(first.ok,true);assert.equal(first.progress.declaration,"bad-blood");
+ const first=act(summon(),{type:"defy-warrant"});assert.equal(first.ok,true);assert.equal(first.progress.declaration,"bad-blood");
  const again=act(first.progress,{type:"defy-warrant"});assert.equal(again.changed,false);assert.deepEqual(again.progress,first.progress);
  assert.equal(first.progress.warrants[0].policy,"capture-alive");assert.equal(first.progress.honor,undefined);
 });
@@ -174,7 +178,7 @@ test("the actual panel renders the conscious entry choices and a detention with 
 });
 
 test("a conscious public refusal relays active warrants only to allied routes, with identification still required",()=>{
- const before=warrant();
+ const before=summon();
  const result=act(before,{type:"defy-warrant"});
  assert.deepEqual(result.progress.warrants[0].jurisdictionIds,["homeworld","clan-core"]);
  assert.equal(getJusticeRouteControl(result.progress,"clan-core").kind,"identity-check");
@@ -184,4 +188,26 @@ test("a conscious public refusal relays active warrants only to allied routes, w
  }
  assert.equal(act(result.progress,{type:"defy-warrant"}).changed,false);
  assert.deepEqual(before.warrants[0].jurisdictionIds,["homeworld"]);
+});
+
+test("Bad Blood refusal needs a known summons for an established act, never a forged accusation",()=>{
+ const unknownOrder=warrant();
+ const rejected=act(unknownOrder,{type:"defy-warrant"});
+ assert.equal(rejected.ok,false);assert.equal(rejected.changed,false);assert.deepEqual(rejected.progress,unknownOrder);
+ const accused=summon(warrant("investigator"));
+ const falseCase=act(accused,{type:"defy-warrant"});
+ assert.equal(falseCase.ok,false);assert.equal(falseCase.changed,false);assert.equal(falseCase.progress.declaration,"accused");
+ assert.match(falseCase.message,/accusation non établie/);
+ assert.equal(j.justiceDefianceAccessV1(summon()).allowed,true);
+});
+
+test("restitution of one case does not erase the separate Bad Blood declaration",()=>{
+ const bad=act(summon(),{type:"defy-warrant"}).progress;
+ const detained=act(bad,{type:"answer-control",response:"surrender"}).progress;
+ assert.ok(detained.detention);
+ const result=act(detained,{type:"resolve-case",incidentId:"ritual-trophy-case",method:"restitution"});
+ assert.equal(result.ok,true);assert.equal(result.progress.detention,null);
+ assert.equal(result.progress.warrants[0].status,"resolved");
+ assert.equal(result.progress.declaration,"bad-blood");
+ assert.deepEqual(normalizeJusticeProgress(JSON.parse(JSON.stringify(result.progress))),result.progress);
 });

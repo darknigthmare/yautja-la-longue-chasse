@@ -21,12 +21,12 @@ const ast = ts.createSourceFile("GameClient.tsx", source, ts.ScriptTarget.Latest
 function callback(name, environment) {
   let declaration;
   const visit = node => {
-    if (ts.isVariableDeclaration(node) && node.name.getText(ast) === name) declaration = node;
+    if ((ts.isVariableDeclaration(node) || ts.isFunctionDeclaration(node)) && node.name?.getText(ast) === name) declaration = node;
     else ts.forEachChild(node, visit);
   };
   visit(ast);
   assert.ok(declaration, name);
-  const implementation = declaration.initializer.arguments[0];
+  const implementation = ts.isFunctionDeclaration(declaration) ? declaration : declaration.initializer.arguments[0];
   const compiled = ts.transpileModule(`const handler = ${implementation.getText(ast)};`, {
     compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.None },
   }).outputText;
@@ -116,6 +116,8 @@ function fixture(initial = seed()) {
     ...qa.load("app/game/systems/mobility/access.ts"),
     saveRef: { current: saved.save }, sessionAliveRef: { current: true }, entry: { ownerCreatedAt: OWNER },
     pendingTrophyCommitRef: { current: null }, pendingTerminalRunRef: { current: null }, pendingSocialWriteRef: { current: null },
+    reserveCapturePendingUpdateRefV1: { current: null }, reserveCaptureWritePendingV1: false,
+    setReserveCaptureWritePendingV1(value) { environment.reserveCaptureWritePendingV1 = value; },
     activeHuntSessionRef: { current: null }, screen: "mobility", stationReturnScreen: "homeworld", gameFocusedV89: true,
     settingsOpen: false, archiveTransferBusy: false, archiveRecoveryIssue: null, campaignSaveBusy: false, resumableHunt: null,
     setSave(value) { observations.save = value; }, setSaveFailure(value) { observations.failure = value; },
@@ -124,7 +126,7 @@ function fixture(initial = seed()) {
     writeSaveWithStatus(value) { observations.writes++; observations.updates.push(structuredClone(value)); return saves.writeSaveWithStatus(value, disk); },
     reconcileSaveWrite(attempt, owner) { return saves.reconcileSaveWrite(attempt, owner, disk); },
   };
-  for (const name of ["persistSocialProgress", "canCommitOpenTravelV229", "commitHomeworldRegionV68", "openHomeworldRegionV68", "onWildsReportV229"])
+  for (const name of ["reserveIntakeStateChangedV1", "trackReserveCaptureWriteV1", "persistSocialProgress", "canCommitOpenTravelV229", "commitHomeworldRegionV68", "openHomeworldRegionV68", "onWildsReportV229"])
     environment[name] = callback(name, environment);
   return { disk, observations, environment, current: () => environment.saveRef.current };
 }
