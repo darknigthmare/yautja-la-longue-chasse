@@ -32,7 +32,10 @@ test('private V112 publication rejects altered source and Git identity while kee
    const target=path.join(context.root,relativePath),original=await fs.readFile(target);
    try{
     await fs.chmod(target,0o644);await fs.appendFile(target,'\n');await fs.chmod(target,0o444);
-    await assert.rejects(verifyHistoricalHomeworldPublicationV112(context),/Historical V112 (?:publication size|Git HEAD) changed/);
+    const expectedFailure=relativePath==='.git/HEAD'
+     ? {name:'AssertionError',message:/^Historical Git metadata changed: \.git\/HEAD$/}
+     : {name:'AssertionError',message:/^Historical V112 publication size changed: app\/game\/ClanWarAtlasV95\.tsx(?:\n|$)/};
+    await assert.rejects(verifyHistoricalHomeworldPublicationV112(context),expectedFailure);
    }finally{await fs.chmod(target,0o644);await fs.writeFile(target,original);await fs.chmod(target,0o444);}
   }
   await verifyHistoricalHomeworldPublicationV112(context);

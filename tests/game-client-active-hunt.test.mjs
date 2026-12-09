@@ -35,8 +35,19 @@ test("GameClient freezes one departure before mounting its monotonic hunt sessio
   assert.ok(mountBlock);
   assert.match(
     launchBlock,
-    /const runtimeWrite = writeSaveWithStatus\(normalizeSave\(saveRef\.current\)\)/,
+    /const runtimeWrite = writeCampaignAfterMimicryV276\(normalizeSave\(saveRef\.current\)\)/,
   );
+  // The departure still requires the durable native writer. V276 reconciles
+  // pending capture/mimicry ownership before it can reach that same writer.
+  const campaignWriter = source.match(
+    /const writeCampaignAfterMimicryV276 = useCallback[\s\S]*?(?=\n\n  const persist = useCallback)/,
+  )?.[0];
+  assert.ok(campaignWriter);
+  assert.match(campaignWriter, /const failure = reconcileMimicryAttemptV276\(\)/);
+  assert.match(campaignWriter, /if \(failure\) return \{ save: next, persisted: false, failure \}/);
+  assert.match(campaignWriter, /return writeSaveWithStatus\(requested\)/);
+  assert.match(launchBlock, /if \(!runtimeWrite\.persisted\) \{[\s\S]*?return;\s*\}/);
+  assert(launchBlock.indexOf("if (!runtimeWrite.persisted)") < launchBlock.indexOf("const runId = createHuntRunId()"));
   assert.match(launchBlock, /const runtimeSave = runtimeWrite\.save/);
   assert.match(launchBlock, /setSave\(runtimeSave\)/);
   assert.match(launchBlock, /setSaveFailure\(runtimeWrite\.failure\)/);

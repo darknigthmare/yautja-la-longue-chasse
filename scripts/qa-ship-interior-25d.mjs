@@ -118,13 +118,27 @@ async function assertStorage(label) {
   report.storageChecks.push({ label, sha256: sha256(JSON.stringify(actual)) });
 }
 
-async function observe(element = ship()) {
-  return element.evaluate(root => {
+function readShipInteriorSnapshot(elementOrRequest) {
+    const request = elementOrRequest instanceof Element ? null : elementOrRequest;
+    const candidates = request ? [...document.querySelectorAll(request.selector)].filter(element =>
+      element.getClientRects().length && getComputedStyle(element).visibility !== 'hidden' &&
+      !element.closest('[inert],[hidden],[aria-hidden="true"]')) : [];
+    const root = request ? (candidates.length === 1 ? candidates[0] : null) : elementOrRequest;
+    if (!root || (request?.roomId && root.getAttribute('data-ship-room') !== request.roomId)) return null;
     const rectangle = node => {
       const box = node.getBoundingClientRect();
       return { x: box.x, y: box.y, width: box.width, height: box.height, right: box.right, bottom: box.bottom };
     };
     const actor = root.querySelector('[data-ship-actor]'), world = root.querySelector('[data-ship-world]');
+    const viewport = root.querySelector('[data-ship-viewport]');
+    if (!actor || !world || !viewport) return null;
+    const images = request ? [...root.querySelectorAll('img')].map(image => ({
+      src: image.currentSrc || image.src, complete: image.complete,
+      width: image.naturalWidth, height: image.naturalHeight,
+    })) : [];
+    if (request && (!world.offsetWidth || !viewport.clientWidth || !viewport.clientHeight ||
+      !root.querySelector('[data-ship-actor] [data-hunter-rig]')?.getClientRects().length ||
+      !images.length || images.some(image => !image.complete || !image.width || !image.height))) return null;
     return {
       room: root.getAttribute('data-ship-room'), deck: root.getAttribute('data-ship-deck'),
       x: Number(root.getAttribute('data-player-x')), y: Number(root.getAttribute('data-player-y')),
@@ -134,7 +148,7 @@ async function observe(element = ship()) {
       actor: { ...rectangle(actor), depth: Number(actor.getAttribute('data-actor-depth')),
         zIndex: Number(getComputedStyle(actor).zIndex) },
       world: { ...rectangle(world), transform: getComputedStyle(world).transform, layoutWidth: world.offsetWidth },
-      viewport: rectangle(root.querySelector('[data-ship-viewport]')),
+      viewport: rectangle(viewport),
       fixtures: [...root.querySelectorAll('[data-ship-fixture]')].map(fixture => ({
         id: fixture.getAttribute('data-ship-fixture'), depth: Number(fixture.getAttribute('data-fixture-depth')),
         occluding: fixture.getAttribute('data-occluding') === 'true',
@@ -145,21 +159,40 @@ async function observe(element = ship()) {
       projection: root.getAttribute('data-ship-projection'),
       focusWithin: root.contains(document.activeElement),
       overflow: { viewport: innerWidth, document: document.documentElement.scrollWidth, body: document.body.scrollWidth },
+      ...(request ? { images } : {}),
     };
-  });
+}
+
+async function observe(element = ship()) {
+  return element.evaluate(readShipInteriorSnapshot);
 }
 
 async function ready(roomId) {
-  await ship().waitFor({ timeout: 120000 });
-  if (roomId) await page.locator(activeShip + '[data-ship-room="' + roomId + '"]').waitFor();
-  await ship().locator('[data-ship-actor] [data-hunter-rig]').waitFor();
+  const deadline = Date.now() + 120000;
+  const remaining = () => {
+    const milliseconds = deadline - Date.now();
+    assert.ok(milliseconds > 0, 'The native ship did not finish its visible layout within 120 seconds.');
+    return milliseconds;
+  };
+  await ship().waitFor({ timeout: remaining() });
+  if (roomId) await page.locator(activeShip + '[data-ship-room="' + roomId + '"]').waitFor({ timeout: remaining() });
+  await ship().locator('[data-ship-actor] [data-hunter-rig]').waitFor({ timeout: remaining() });
   const images = await ship().evaluate(async root => {
     const images = [...root.querySelectorAll('img')];
     await Promise.all(images.map(image => image.decode()));
     return images.map(image => ({ src: image.currentSrc || image.src, width: image.naturalWidth, height: image.naturalHeight }));
   });
   assert.ok(images.length > 0 && images.every(image => image.width > 0 && image.height > 0), 'Every native image must decode.');
-  const observed = await observe();
+  // React can suspend the already mounted room while image.decode() yields.
+  // Read visibility and geometry in one browser callback, so a hidden stale
+  // tree is never mistaken for a rendered room. Exact dimension assertions
+  // below remain unchanged and still reject any non-zero incorrect width.
+  const frame = await page.waitForFunction(readShipInteriorSnapshot, {
+    selector: '[data-dev-session="ship"] [data-ship-interior="2.5d"]', roomId: roomId ?? null,
+  }, { polling: 'raf', timeout: remaining() });
+  let observed;
+  try { observed = await frame.jsonValue(); }
+  finally { await frame.dispose(); }
   assert.equal(observed.projection, 'homeworld-35');
   assert.equal(observed.deck, rooms[observed.room].deck);
   assert.equal(observed.world.layoutWidth, rooms[observed.room].width);
@@ -167,7 +200,7 @@ async function ready(roomId) {
   assert.ok(Number.isFinite(observed.x) && Number.isFinite(observed.y));
   assert.ok(observed.overflow.document <= observed.overflow.viewport + 1 && observed.overflow.body <= observed.overflow.viewport + 1,
     'The native interior must not overflow the page horizontally.');
-  report.rooms.push({ room: observed.room, deck: observed.deck, x: observed.x, y: observed.y, decodedImages: images.length });
+  report.rooms.push({ room: observed.room, deck: observed.deck, x: observed.x, y: observed.y, decodedImages: observed.images.length });
   return observed;
 }
 

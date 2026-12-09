@@ -267,6 +267,8 @@ jobs:
             /public/game/ship-interior/v23/medbay-bed.webp
             /public/game/ship-interior/v23/training-emitter.webp
             /public/game/ship-interior/v23/trophy-plinth.webp
+            /public/game/amengi-v1/runtime/manifest.json
+            /public/game/amengi-v1/production-v2/manifest.json
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: "22"

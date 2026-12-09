@@ -7,7 +7,7 @@ import {formationCampaignRoute,formationModel} from './helpers/solo-v90-played-r
 import {p} from './helpers/solo-v67-campaign-route.mjs';
 import {homeworldQaModelV64} from '../scripts/homeworld-qa-model-v64.mjs';
 
-const tribunal=homeworldQaModelV64(process.cwd(),['honorTribunalV147.ts','spaceRescuePresenceR1EF.ts','spaceRescueRecoveryPresenceR1EH.ts','spaceRescuePresenceR1EE.ts','mimicrySaveReferencesV276.ts']);
+const tribunal=homeworldQaModelV64(process.cwd(),['honorTribunalV147.ts','spaceRescuePresenceR1EF.ts','spaceRescueRecoveryPresenceR1EH.ts','spaceRescuePresenceR1EE.ts','mimicrySaveReferencesV276.ts','lifeActivitiesV2.ts']);
 
 const source=await readFile(new URL('../app/game/GameClient.tsx',import.meta.url),'utf8'),tree=ts.createSourceFile('GameClient.tsx',source,ts.ScriptTarget.Latest,true,ts.ScriptKind.TSX);
 function find(name){let found;function visit(n){if(ts.isVariableDeclaration(n)&&n.name.getText(tree)===name)found=n;ts.forEachChild(n,visit);}visit(tree);assert(found,'actual GameClient declaration '+name);return found;}

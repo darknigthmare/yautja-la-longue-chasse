@@ -2,6 +2,8 @@
 @source "./";
 @source "../desktop";
 @source "../content";
+@source "../public/game/amengi-v1/runtime/manifest.json";
+@source "../public/game/amengi-v1/production-v2/manifest.json";
 @source "../public/game/assets/v14/hunter-kit/manifest.json";
 @source "../public/game/assets/v15/trophies/manifest.json";
 @source "../public/game/assets/v16/franchise-trophies/manifest.json";
