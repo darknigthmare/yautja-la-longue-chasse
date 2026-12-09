@@ -75,9 +75,16 @@ export function createIslesNetClientV1(url: string, name: string, onChange: () =
       snapshotTick = message.tick; cosmetics.sync(message.players); vocals.sync(message.players);
       buffer.push({time: message.time, receivedAt: performance.now(), players: message.players, prey: message.prey});
       while (buffer.length > 30) buffer.shift();
-    } else if (message.t === "appearance") { if (message.id !== id) cosmetics.appearance(message.id, message.packet, performance.now()); }
-    else if (message.t === "presentation") { if (message.id !== id) cosmetics.presentation(message.id, message.packet, performance.now()); }
-    else if (message.t === "vocal") { if (message.id !== id) vocals.receive(message.id, message.packet, performance.now()); }
+      onChange();
+    } else if (message.t === "appearance") { if (message.id !== id && cosmetics.appearance(message.id, message.packet, performance.now())) onChange(); }
+    else if (message.t === "presentation") { if (message.id !== id && cosmetics.receivePresentation(message.id, message.packet, performance.now()).accepted) onChange(); }
+    else if (message.t === "vocal") {
+      if (message.id !== id) {
+        vocals.receive(message.id, message.packet, performance.now());
+        // Rejected newer events may consume a sequence and silence its old voice.
+        onChange();
+      }
+    }
     else if (message.t === "correction") correction = {x: message.x, y: message.y, z: message.z};
     else if (message.t === "kill") note((message.by === id ? "Vous abattez" : message.name + " abat") + " le sanglier.");
     else if (message.t === "strike-result" && !message.ok && message.reason) note("Coup refusé : " + message.reason + ".");
