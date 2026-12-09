@@ -18,6 +18,7 @@ import type { PitPresentationCamera } from "./systems/pitCamera";
 import { resolvePitArenaProductionKit, type PitArenaProductionKit, type PitArenaProductionPlane, type PitArenaProductionManifest } from "./pitArenaProduction";
 import { getPitFloorTileSizeV79, getPitStageRearGroundBandV79, getPitStageRearGroundMaterialSizeV79 } from "./pitStageLayoutV79";
 import { PIT_BADLANDS_AMBER_CAVE_V1, PIT_BADLANDS_AMBER_CAVE_ART_V1 } from './systems/pitBadlandsArenaV1';
+import { BADLANDS_CRYSTAL_ART_V1, BADLANDS_CRYSTAL_ARENA_V1, BADLANDS_CRYSTAL_BOX_V1 } from './systems/pitBadlandsDestructionV1';
 
 /** These six bitmap passes are presentation only. They never alter the arena or replay. */
 export type PitArenaPlaneId = "P0" | "P1" | "P2" | "P3" | "P4" | "P5";
@@ -215,7 +216,8 @@ export function getPitArenaFloorCrop(art: PitArenaArtDefinition, image: Pick<HTM
 function getLegacyPitArenaArtPaths(arenaId: PitArenaId): readonly string[] {
   const art = PIT_ARENA_ART_DEFINITIONS[arenaId];
   if (!art) return [];
-  return [...new Set([art.backdrop, art.floor.src, ...Object.values(art.planes).flatMap(plane => plane.map(item => item.src))])];
+  return [...new Set([art.backdrop, art.floor.src, ...Object.values(art.planes).flatMap(plane => plane.map(item => item.src)),
+    ...(arenaId === BADLANDS_CRYSTAL_ARENA_V1 ? [BADLANDS_CRYSTAL_ART_V1] : [])])];
 }
 
 export function getPitArenaArtPaths(arenaId: PitArenaId): readonly string[] {
@@ -737,6 +739,37 @@ export function drawPitArenaForeground(context: CanvasRenderingContext2D, state:
       { ...camera, arenaId: options.sceneArenaId }, bank, { ...options, sceneArenaId: undefined });
   }
   if (!bank || bank.cancelled || bank.arenaId !== state.arenaId) return { drawnPlanes: [], missingPaths: [] };
+  if (state.arenaId === BADLANDS_CRYSTAL_ARENA_V1 && state.badlandsDestructionV1) {
+    const sprite = bank.images.get(BADLANDS_CRYSTAL_ART_V1);
+    if (!sprite) return { drawnPlanes: [], missingPaths: [BADLANDS_CRYSTAL_ART_V1] };
+    const transform = getPitArenaLayerTransform(state.arenaId, 'P4', camera, options.reducedMotion);
+    const groundY = PIT_ARENAS[state.arenaId].groundY;
+    context.save();
+    try {
+      context.translate(transform.translateX, transform.translateY); context.scale(transform.scale, transform.scale);
+      for (const crystal of state.badlandsDestructionV1.crystals) {
+        const { width, height } = BADLANDS_CRYSTAL_BOX_V1;
+        if (crystal.phase === 'warning' || crystal.phase === 'falling') {
+          context.fillStyle = options.highContrast ? '#fff27a' : '#f6bc52';
+          context.globalAlpha = options.reducedMotion ? .7 : .45 + .2 * Math.sin(crystal.phaseFrames * .4);
+          context.fillRect(crystal.x - width * .7, groundY - 5, width * 1.4, 5);
+        }
+        context.globalAlpha = crystal.hp === 1 ? .78 : 1;
+        if (crystal.phase === 'spent') {
+          // Reuse the same source bitmap in three small, grounded debris pieces.
+          for (let piece = 0; piece < 3; piece += 1) {
+            context.save(); context.translate(crystal.x + (piece - 1) * 13, groundY);
+            context.rotate((piece - 1) * .55);
+            context.drawImage(sprite, -width * .16, -height * .2, width * .32, height * .2); context.restore();
+          }
+        } else {
+          const shake = crystal.phase === 'warning' && !options.reducedMotion ? Math.sin(crystal.phaseFrames * 2.4) * 2 : 0;
+          context.drawImage(sprite, crystal.x - width / 2 + shake, groundY - crystal.y - height, width, height);
+        }
+      }
+    } finally { context.restore(); }
+    return { drawnPlanes: ['P5'], missingPaths: [] };
+  }
   if (bank.productionKit) {
     const plane = bank.productionKit.planes.find(entry => entry.id === "P5");
     const drawn = plane ? drawProductionPlane(context, plane, state, camera, bank, options) : false;

@@ -3,8 +3,12 @@
 import type { ReserveHuntFieldV1, ReserveHuntInputV1, ReserveFieldPreyV1 } from './reserveHuntSimulationV1';
 import type { ReserveHybridMotionV2 } from './reserveHuntSimulationV2';
 import { reservePreyV1 } from './reserveHuntCatalogueV1';
-import { reserveHuntSceneV2, reserveScenePointClearV2, type ReservePointV2, type ReserveHuntSceneV2 } from './reserveHuntWorldsV2';
-import { reserveHuntHabitatSceneV1, type ReserveHabitatCoverV1, type ReserveHabitatPerchV1, type ReserveHabitatTreeV1 } from './reserveHuntHabitatWorldsV1';
+import { reserveHuntSceneV2, reserveScenePointClearV2, reserveSceneProjectV2, type ReservePointV2, type ReserveHuntSceneV2 } from './reserveHuntWorldsV2';
+import type { ReserveHabitatCoverV1, ReserveHabitatTreeV1 } from './reserveHuntHabitatWorldsV1';
+import { reserveHuntHabitatSceneForRulesV1 } from './reserveHuntHabitatWorldsV2';
+import { reserveHuntHabitatArcClearV2, reserveHuntHabitatBodyClearV2, reserveHuntHabitatInputVectorV2,
+  reserveHuntHabitatLandingPointV2, reserveHuntHabitatPerchContainsV2, reserveHuntHabitatPerchOffsetV2,
+  reserveHuntHabitatPerchPointV2, reserveHuntHabitatSupportedV2, type ReserveHabitatPerchV2 } from './reserveHuntHabitatGeometryV2';
 
 export type ReserveHabitatModeV1 = 'ground' | 'climb' | 'perch' | 'leap' | 'descend';
 interface HabitatPoint extends ReservePointV2 { z: number }
@@ -18,7 +22,7 @@ export interface ReserveHabitatActorV1 {
   exposedUntil: number; movingUntil: number; canopyUntil: number;
   shelter: { sceneId: string; coverId: string; until: number } | null;
 }
-export interface ReserveHuntHabitatStateV1 { version: 1 | 2; actors: Record<string, ReserveHabitatActorV1> }
+export interface ReserveHuntHabitatStateV1 { version: 1 | 2 | 3; actors: Record<string, ReserveHabitatActorV1> }
 export interface ReserveHuntCoverReadoutV1 {
   id: string; label: string; kind: ReserveHabitatCoverV1['kind']; concealed: boolean;
   reason: 'hidden' | 'moving' | 'exposed' | 'too-high' | 'none'; revealTicks: number;
@@ -36,13 +40,14 @@ const actorState = (): ReserveHabitatActorV1 => ({ perchId: null, traversal: nul
 const actors = (field: ReserveHuntFieldV1) => [{ id: 'player', actor: field.player, motion: field.hybrid!.player },
   ...[...field.prey, ...field.supports].map(actor => ({ id: actor.id, actor, motion: field.hybrid!.actors[actor.id] }))];
 const actorById = (field: ReserveHuntFieldV1, id: string) => actors(field).find(entry => entry.id === id);
-const treeOf = (sceneId: string, id: string) => reserveHuntHabitatSceneV1(sceneId)?.trees.find(tree => tree.id === id);
-const perchOf = (sceneId: string, id: string | null) => reserveHuntHabitatSceneV1(sceneId)?.perches.find(perch => perch.id === id);
+const habitatOf = (field: ReserveHuntFieldV1, sceneId: string) => reserveHuntHabitatSceneForRulesV1(sceneId, field.hybrid?.habitat?.version);
+const treeOf = (field: ReserveHuntFieldV1, sceneId: string, id: string) => habitatOf(field, sceneId)?.trees.find(tree => tree.id === id);
+const perchOf = (field: ReserveHuntFieldV1, sceneId: string, id: string | null) => habitatOf(field, sceneId)?.perches.find(perch => perch.id === id);
 const inCover = (point: ReservePointV2, z: number, cover: ReserveHabitatCoverV1) => point.x >= cover.x + 10 && point.x <= cover.x + cover.width - 10
   && point.y >= cover.y + 10 && point.y <= cover.y + cover.height - 10 && z >= cover.minZ && z <= cover.maxZ;
 
-export function enableReserveHuntHabitatV1(field: ReserveHuntFieldV1, version: 1 | 2 = 1): ReserveHuntFieldV1 {
-  if (version !== 1 && version !== 2) throw new TypeError('Version de végétation inconnue.');
+export function enableReserveHuntHabitatV1(field: ReserveHuntFieldV1, version: 1 | 2 | 3 = 1): ReserveHuntFieldV1 {
+  if (version !== 1 && version !== 2 && version !== 3) throw new TypeError('Version de végétation inconnue.');
   if (!field.hybrid?.tactics || field.tick !== 0 || field.phase !== 'insertion') throw new TypeError('Les règles de végétation se choisissent au lancement tactique.');
   if (field.hybrid.habitat) return structuredClone(field);
   const next = structuredClone(field);
@@ -52,7 +57,7 @@ export function enableReserveHuntHabitatV1(field: ReserveHuntFieldV1, version: 1
 export function reserveHuntActorCoverV1(field: ReserveHuntFieldV1, actorId: string): ReserveHuntCoverReadoutV1 | null {
   const habitat = field.hybrid?.habitat, entry = habitat && actorById(field, actorId);
   if (!habitat || !entry) return null;
-  const cover = reserveHuntHabitatSceneV1(entry.motion.sceneId)?.covers.filter(cover => inCover(entry.actor, entry.motion.z, cover))
+  const cover = habitatOf(field, entry.motion.sceneId)?.covers.filter(cover => inCover(entry.actor, entry.motion.z, cover))
     .sort((a, b) => b.density - a.density || a.id.localeCompare(b.id))[0];
   if (!cover) return null;
   const state = habitat.actors[actorId], exposed = state.exposedUntil > field.tick, moving = state.movingUntil > field.tick;
@@ -66,12 +71,12 @@ export function reserveHuntHabitatCanSeeV1(field: ReserveHuntFieldV1, observer: 
   if (!field.hybrid?.habitat) return true;
   const target = actorById(field, targetId), readout = reserveHuntActorCoverV1(field, targetId);
   if (!target || !readout || readout.reason === 'exposed') return true;
-  const cover = reserveHuntHabitatSceneV1(target.motion.sceneId)!.covers.find(cover => cover.id === readout.id)!;
+  const cover = habitatOf(field, target.motion.sceneId)!.covers.find(cover => cover.id === readout.id)!;
   const range = distance(observer, target.actor), sameCover = inCover(observer, observerZ, cover);
   const above = observerZ - target.motion.z >= 95 && !['canopy', 'wreckage', 'rocks'].includes(cover.kind);
   const stillRange = above ? 270 : 52 + (1 - cover.density) * 90;
   const revealRange = readout.reason === 'moving'
-    ? field.hybrid.habitat.version === 2 ? Math.max(170, stillRange) : 170
+    ? field.hybrid.habitat.version >= 2 ? Math.max(170, stillRange) : 170
     : stillRange;
   return range <= revealRange || sameCover && range <= 100;
 }
@@ -98,13 +103,25 @@ function segmentClear(scene: ReserveHuntSceneV2, a: ReservePointV2, b: ReservePo
 }
 function nearestTree(field: ReserveHuntFieldV1, id: string): ReserveHabitatTreeV1 | undefined {
   const entry = actorById(field, id);
-  if (!entry || !entry.motion.grounded || Math.abs(entry.motion.z) > .1) return;
+  const modern = field.hybrid?.habitat?.version === 3;
+  if (!entry || !entry.motion.grounded || !modern && Math.abs(entry.motion.z) > .1) return;
   const scene = reserveHuntSceneV2(field.worldId, entry.motion.sceneId)!;
-  return reserveHuntHabitatSceneV1(entry.motion.sceneId)?.trees.filter(tree => distance(tree, entry.actor) <= 64 && segmentClear(scene, entry.actor, tree))
+  // A usable portal is already the ground interaction here. Its approach may
+  // overlap a trunk (notably Avar's root ramp); do not trap travel in a repeated
+  // climb/descend cycle. Perched actors and historical sorties keep their rules.
+  if (modern && id === 'player' && entry.motion.z < 1 && field.tick - entry.motion.lastPortalTick >= 24
+    && scene.portals.some(portal => distance(entry.actor, portal) <= portal.radius && (!field.player.mounted || portal.clearance === 'wide'))) return;
+  return habitatOf(field, entry.motion.sceneId)?.trees.filter(tree => {
+    if (distance(tree, entry.actor) > 64) return false;
+    if (!modern) return segmentClear(scene, entry.actor, tree);
+    const target = perchOf(field, scene.id, tree.entryPerchId), from = { ...entry.actor, z: entry.motion.z };
+    return !!target && target.z > from.z + .1 && reserveHuntHabitatSupportedV2(scene, from, 0)
+      && reserveHuntHabitatArcClearV2(scene, from, target);
+  })
     .sort((a, b) => distance(a, entry.actor) - distance(b, entry.actor) || a.id.localeCompare(b.id))[0];
 }
-function linkedPerches(sceneId: string, perchId: string): ReserveHabitatPerchV1[] {
-  const habitat = reserveHuntHabitatSceneV1(sceneId);
+function linkedPerches(field: ReserveHuntFieldV1, sceneId: string, perchId: string): ReserveHabitatPerchV2[] {
+  const habitat = habitatOf(field, sceneId);
   return habitat?.links.filter(link => link.fromPerchId === perchId || link.toPerchId === perchId)
     .map(link => habitat.perches.find(perch => perch.id === (link.fromPerchId === perchId ? link.toPerchId : link.fromPerchId))!).filter(Boolean) ?? [];
 }
@@ -113,15 +130,20 @@ export function reserveHuntHabitatReadoutV1(field: ReserveHuntFieldV1): ReserveH
   const empty: ReserveHuntHabitatReadoutV1 = { enabled: !!state, mode: 'ground', treeId: null, perchId: null, z: h?.player.z ?? 0,
     prompt: null, canInteract: false, leapTargets: [], cover: null };
   if (!h || !state) return empty;
-  const perch = perchOf(h.sceneId, state.perchId), tree = perch ? treeOf(h.sceneId, perch.treeId) : nearestTree(field, 'player');
+  const perch = perchOf(field, h.sceneId, state.perchId), tree = perch ? treeOf(field, h.sceneId, perch.treeId) : nearestTree(field, 'player');
+  const modern = h.habitat?.version === 3, scene = reserveHuntSceneV2(field.worldId, h.sceneId)!;
+  const landing = modern && perch && tree ? reserveHuntHabitatLandingPointV2(scene, tree, perch.z) : null;
+  const descentClear = !modern || !perch || !!landing && reserveHuntHabitatArcClearV2(scene, { ...field.player, z: h.player.z }, landing);
   const mode = state.traversal?.kind ?? (perch ? 'perch' : 'ground');
   const blocked = field.phase !== 'hunt' || !!h.transition && field.tick - h.transition.tick < 18 || h.dodgeUntil > field.tick;
   return { ...empty, mode, treeId: state.traversal?.treeId ?? tree?.id ?? null, perchId: state.perchId,
     prompt: state.traversal ? mode === 'leap' ? 'Bond vers la branche' : mode === 'climb' ? 'Ascension' : 'Descente'
-      : perch ? 'Descendre au pied de l’arbre' : tree ? field.player.mounted ? 'Descendre de la monture pour grimper' : `Grimper · ${tree.label}` : null,
-    canInteract: !blocked && !state.traversal && !field.player.mounted && !!tree,
-    leapTargets: perch ? linkedPerches(h.sceneId, perch.id).map(next => ({ perchId: next.id, label: treeOf(h.sceneId, next.treeId)?.label ?? 'Branche',
-      direction: next.x >= field.player.x ? 1 as const : -1 as const, depth: Math.abs(next.y - perch.y) < 10 ? 'same' as const : next.y < perch.y ? 'back' as const : 'front' as const })) : [],
+      : perch ? !descentClear ? 'Rejoins le tronc pour descendre sur un appui libre' : landing && landing.z > 0 ? 'Descendre sur le palier' : 'Descendre au pied de l’arbre'
+        : tree ? field.player.mounted ? 'Descendre de la monture pour grimper' : `Grimper · ${tree.label}` : null,
+    canInteract: !blocked && !state.traversal && !field.player.mounted && !!tree && descentClear,
+    leapTargets: perch ? linkedPerches(field, h.sceneId, perch.id).map(next => ({ perchId: next.id, label: treeOf(field, h.sceneId, next.treeId)?.label ?? 'Branche',
+      direction: (modern ? reserveSceneProjectV2(scene, next).x >= reserveSceneProjectV2(scene, field.player).x : next.x >= field.player.x) ? 1 as const : -1 as const,
+      depth: Math.abs(next.y - perch.y) < 10 ? 'same' as const : next.y < perch.y ? 'back' as const : 'front' as const })) : [],
     cover: reserveHuntActorCoverV1(field, 'player') };
 }
 const duration = (kind: ReserveHabitatTraversalV1['kind'], from: HabitatPoint, to: HabitatPoint) => kind === 'climb' ? 42 : kind === 'descend' ? 32 : clamp(Math.ceil(distance(from, to) / 11), 18, 42);
@@ -131,10 +153,13 @@ function traversalPoint(traversal: ReserveHabitatTraversalV1, tick: number): Hab
     y: traversal.from.y + (traversal.to.y - traversal.from.y) * t,
     z: traversal.from.z + (traversal.to.z - traversal.from.z) * t + (traversal.kind === 'leap' ? Math.sin(Math.PI * t) * 48 : 0) };
 }
-function beginTraversal(field: ReserveHuntFieldV1, actorId: string, kind: ReserveHabitatTraversalV1['kind'], tree: ReserveHabitatTreeV1, target: ReserveHabitatPerchV1 | null): boolean {
+function beginTraversal(field: ReserveHuntFieldV1, actorId: string, kind: ReserveHabitatTraversalV1['kind'], tree: ReserveHabitatTreeV1, target: ReserveHabitatPerchV2 | null): boolean {
   const h = field.hybrid!, entry = actorById(field, actorId)!, state = h.habitat!.actors[actorId];
-  const from = { x: entry.actor.x, y: entry.actor.y, z: entry.motion.z }, to = target ? { x: target.x, y: target.y, z: target.z } : { x: tree.x, y: tree.y, z: 0 };
-  if (!segmentClear(reserveHuntSceneV2(field.worldId, entry.motion.sceneId)!, from, to)) return false;
+  const scene = reserveHuntSceneV2(field.worldId, entry.motion.sceneId)!, modern = h.habitat!.version === 3;
+  const from = { x: entry.actor.x, y: entry.actor.y, z: entry.motion.z };
+  const to = target ? { x: target.x, y: target.y, z: target.z } : modern ? reserveHuntHabitatLandingPointV2(scene, tree, from.z) : { x: tree.x, y: tree.y, z: 0 };
+  if (!to || (modern ? kind === 'climb' && (!entry.motion.grounded || !reserveHuntHabitatSupportedV2(scene, from, 0) || to.z <= from.z + .1)
+    || !reserveHuntHabitatArcClearV2(scene, from, to, kind === 'leap' ? 48 : 0) : !segmentClear(scene, from, to))) return false;
   state.traversal = { kind, sceneId: entry.motion.sceneId, treeId: tree.id, fromPerchId: state.perchId,
     toPerchId: target?.id ?? null, startedTick: field.tick, finishTick: field.tick + duration(kind, from, to), from, to };
   state.perchId = null; state.exposedUntil = Math.max(state.exposedUntil, field.tick + 18); state.movingUntil = field.tick + 6;
@@ -152,8 +177,10 @@ function advanceTraversal(field: ReserveHuntFieldV1, actorId: string): boolean {
   if (field.tick >= traversal.finishTick) {
     state.perchId = traversal.toPerchId; state.traversal = null; entry.motion.grounded = true;
     entry.motion.z = traversal.to.z; state.exposedUntil = Math.max(state.exposedUntil, field.tick + (traversal.kind === 'leap' ? 24 : 10));
-    if (!state.perchId) { entry.motion.lastSafeX = entry.actor.x; entry.motion.lastSafeY = entry.actor.y; }
-    if (actorId === 'player') field.lastEvent = state.perchId ? 'Appui assuré. Déplace-toi sur la branche ; saute vers une liaison ou redescends au tronc.' : 'Retour au sol. La végétation peut de nouveau masquer ta silhouette.';
+    if (!state.perchId && (field.hybrid!.habitat!.version !== 3 || traversal.to.z === 0)) { entry.motion.lastSafeX = entry.actor.x; entry.motion.lastSafeY = entry.actor.y; }
+    if (actorId === 'player') field.lastEvent = state.perchId ? 'Appui assuré. Déplace-toi sur la branche ; saute vers une liaison ou redescends au tronc.'
+      : field.hybrid!.habitat!.version === 3 && traversal.to.z > 0 ? 'Appui retrouvé sur le palier. Saute ou reprends la montée depuis le tronc.'
+        : 'Retour au sol. La végétation peut de nouveau masquer ta silhouette.';
   }
   return true;
 }
@@ -162,19 +189,32 @@ export function updateReserveHuntHabitatPlayerV1(field: ReserveHuntFieldV1, inpu
   const h = field.hybrid!, state = h.habitat?.actors.player;
   if (!state) return false;
   if (advanceTraversal(field, 'player')) return true;
-  const perch = perchOf(h.sceneId, state.perchId), scene = reserveHuntSceneV2(field.worldId, h.sceneId)!;
+  const perch = perchOf(field, h.sceneId, state.perchId), scene = reserveHuntSceneV2(field.worldId, h.sceneId)!, modern = h.habitat!.version === 3;
   if (perch) {
-    const tree = treeOf(h.sceneId, perch.treeId)!;
+    const tree = treeOf(field, h.sceneId, perch.treeId)!;
     if (input.interact && !h.player.previousInteract && allowInteract) {
-      beginTraversal(field, 'player', 'descend', tree, null); field.lastEvent = 'Descente vers le pied de l’arbre.'; return true;
+      const begun = beginTraversal(field, 'player', 'descend', tree, null);
+      field.lastEvent = modern && !begun ? 'Rejoins le tronc avant de descendre : le trajet traverse un palier.'
+        : modern && state.traversal!.to.z > 0 ? 'Descente vers le palier sous la ramure.' : 'Descente vers le pied de l’arbre.'; return true;
     }
     if (input.jump && !h.player.previousJump) {
-      const choices = linkedPerches(h.sceneId, perch.id), sx = input.move ?? field.player.facing, sy = input.moveY ?? 0;
-      const target = choices.map(next => ({ next, dot: (next.x - field.player.x) * (sy ? input.move ?? 0 : sx) + (next.y - field.player.y) * sy }))
+      const choices = linkedPerches(field, h.sceneId, perch.id), sx = input.move ?? field.player.facing, sy = input.moveY ?? 0;
+      const direction = modern ? reserveHuntHabitatInputVectorV2(scene, sy ? input.move ?? 0 : sx, sy) : null;
+      const target = choices.map(next => ({ next, dot: (next.x - field.player.x) * (direction ? direction.x : sy ? input.move ?? 0 : sx) + (next.y - field.player.y) * (direction ? direction.y : sy) }))
         .filter(choice => choice.dot > 0).sort((a, b) => b.dot - a.dot || a.next.id.localeCompare(b.next.id))[0]?.next;
-      if (target && beginTraversal(field, 'player', 'leap', treeOf(h.sceneId, target.treeId)!, target)) {
+      if (target && beginTraversal(field, 'player', 'leap', treeOf(field, h.sceneId, target.treeId)!, target)) {
         field.lastEvent = 'Bond engagé vers la branche reliée.';
       } else field.lastEvent = 'Aucune branche reliée dans cette direction. Reprends appui ou redescends.';
+      return true;
+    }
+    if (modern) {
+      const direction = reserveHuntHabitatInputVectorV2(scene, input.move ?? 0, input.moveY ?? 0), axis = perch.axis ?? { x: 1, y: 0 };
+      const offset = clamp(reserveHuntHabitatPerchOffsetV2(perch, field.player) + (direction.x * axis.x + direction.y * axis.y) * 4.1, -perch.width / 2 + 18, perch.width / 2 - 18);
+      const point = reserveHuntHabitatPerchPointV2(perch, offset);
+      if (reserveHuntHabitatArcClearV2(scene, { ...field.player, z: h.player.z }, point)) { field.player.x = point.x; field.player.y = point.y; }
+      h.player.z = perch.z; h.player.vz = 0; h.player.grounded = true;
+      const length = Math.hypot(direction.x, direction.y);
+      if (length) { h.player.aimX = direction.x / length; h.player.aimY = direction.y / length; if (input.move) field.player.facing = input.move; }
       return true;
     }
     const nextX = clamp(field.player.x + (input.move ?? 0) * 4.1, perch.x - perch.width / 2 + 18, perch.x + perch.width / 2 - 18);
@@ -184,7 +224,7 @@ export function updateReserveHuntHabitatPlayerV1(field: ReserveHuntFieldV1, inpu
     return true;
   }
   if (input.interact && !h.player.previousInteract && allowInteract && !field.player.mounted && h.dodgeUntil <= field.tick) {
-    const tree = nearestTree(field, 'player'), target = tree && perchOf(h.sceneId, tree.entryPerchId);
+    const tree = nearestTree(field, 'player'), target = tree && perchOf(field, h.sceneId, tree.entryPerchId);
     if (tree && target && beginTraversal(field, 'player', 'climb', tree, target)) {
       field.lastEvent = 'Ascension du tronc. Ta position et les bruits de déplacement restent perceptibles.'; return true;
     }
@@ -201,7 +241,7 @@ export function recordReserveHuntHabitatMotionV1(field: ReserveHuntFieldV1, prev
   // Version 1 keeps its historical 60-unit/s cutoff. New departures register
   // real walking, including the slow human profiles (48–58 units/s), while
   // ignoring numerical corrections smaller than .01 authored unit.
-  const movementEpsilon = habitat.version === 2 ? .01 : 2;
+  const movementEpsilon = habitat.version >= 2 ? .01 : 2;
   for (const entry of actors(field)) {
     const before = actorById(previous, entry.id)!, state = habitat.actors[entry.id];
     if (before.motion.sceneId === entry.motion.sceneId && (distance(entry.actor, before.actor) > movementEpsilon || Math.abs(entry.motion.z - before.motion.z) > movementEpsilon)) state.movingUntil = field.tick + 6;
@@ -218,7 +258,7 @@ export function reserveHuntPreyShelterGoalV1(field: ReserveHuntFieldV1, prey: Re
   if (!state || !memory || memory.sceneId !== at.sceneId || field.tick - memory.tick > 360 || field.tick >= h.preyEscapeTick - 600) {
     if (state) state.shelter = null; return null;
   }
-  const habitat = reserveHuntHabitatSceneV1(at.sceneId), scene = reserveHuntSceneV2(field.worldId, at.sceneId)!;
+  const habitat = habitatOf(field, at.sceneId), scene = reserveHuntSceneV2(field.worldId, at.sceneId)!;
   if (!habitat) return null;
   if (state.shelter && (state.shelter.sceneId !== at.sceneId || state.shelter.until <= field.tick)) state.shelter = null;
   let cover = state.shelter && habitat.covers.find(cover => cover.id === state.shelter!.coverId);
@@ -244,20 +284,20 @@ export function updateReserveHuntHabitatPreyV1(field: ReserveHuntFieldV1, prey: 
   const h = field.hybrid!, state = h.habitat?.actors[prey.id], at = h.actors[prey.id];
   if (!state) return false;
   if (advanceTraversal(field, prey.id)) return true;
-  const perch = perchOf(at.sceneId, state.perchId);
+  const perch = perchOf(field, at.sceneId, state.perchId);
   if (perch) {
     if (prey.status !== 'active' || field.tick >= state.canopyUntil || sensed && prey.definitionId === 'vek-thaar' && (!h.canopy || h.canopy.rivals[prey.id].leaps >= 2)) {
-      beginTraversal(field, prey.id, 'descend', treeOf(at.sceneId, perch.treeId)!, null); return true;
+      beginTraversal(field, prey.id, 'descend', treeOf(field, at.sceneId, perch.treeId)!, null); return true;
     }
     at.z = perch.z; at.grounded = true; at.vz = 0; return false;
   }
   if (prey.status !== 'active' || reservePreyV1(prey.definitionId)?.species !== 'yautja' || sensed || !memory || memory.sceneId !== at.sceneId
     || field.tick - memory.tick < 30 || field.tick - memory.tick > 300 || state.canopyUntil > field.tick || field.tick >= h.preyEscapeTick - 600) return false;
-  const tree = reserveHuntHabitatSceneV1(at.sceneId)?.trees.filter(tree => distance(tree, prey) < 260 && distance(tree, memory) > 110)
+  const tree = habitatOf(field, at.sceneId)?.trees.filter(tree => distance(tree, prey) < 260 && distance(tree, memory) > 110)
     .sort((a, b) => distance(a, prey) - distance(b, prey) || a.id.localeCompare(b.id))[0];
   if (!tree) return false;
   if (distance(prey, tree) > 58) { navigate(prey, at, { sceneId: at.sceneId, x: tree.x, y: tree.y }, reservePreyV1(prey.definitionId)!.speed); return true; }
-  const target = perchOf(at.sceneId, tree.entryPerchId);
+  const target = perchOf(field, at.sceneId, tree.entryPerchId);
   if (target && beginTraversal(field, prey.id, 'climb', tree, target)) { state.canopyUntil = field.tick + 240; state.shelter = null; return true; }
   return false;
 }
@@ -270,49 +310,57 @@ const record = (value: unknown): value is Record<string, unknown> => !!value && 
 const exact = (value: Record<string, unknown>, keys: readonly string[]) => Object.keys(value).length === keys.length && keys.every(key => Object.hasOwn(value, key));
 const integer = (value: unknown, min: number, max: number): value is number => Number.isSafeInteger(value) && (value as number) >= min && (value as number) <= max;
 const number = (value: unknown, min: number, max: number): value is number => typeof value === 'number' && Number.isFinite(value) && value >= min && value <= max;
-function pointValid(point: unknown, scene: ReserveHuntSceneV2): point is HabitatPoint {
+function pointValid(point: unknown, scene: ReserveHuntSceneV2, modern = false): point is HabitatPoint {
   return record(point) && exact(point, ['x', 'y', 'z']) && number(point.x, 18, scene.width - 18) && number(point.y, 18, scene.height - 18)
-    && number(point.z, 0, 260) && reserveScenePointClearV2(scene, { x: point.x as number, y: point.y as number }, 18);
+    && number(point.z, 0, 260) && (modern ? reserveHuntHabitatBodyClearV2(scene, point as unknown as HabitatPoint)
+      : reserveScenePointClearV2(scene, { x: point.x as number, y: point.y as number }, 18));
 }
 const near = (a: number, b: number) => Math.abs(a - b) < .00001;
 export function reserveHuntHabitatValidV1(field: ReserveHuntFieldV1, value: unknown): value is ReserveHuntHabitatStateV1 {
-  if (!field.hybrid?.tactics || !record(value) || !exact(value, ['version', 'actors']) || value.version !== 1 && value.version !== 2 || !record(value.actors)) return false;
+  if (!field.hybrid?.tactics || !record(value) || !exact(value, ['version', 'actors']) || value.version !== 1 && value.version !== 2 && value.version !== 3 || !record(value.actors)) return false;
+  const modern = value.version === 3;
   const entries = actors(field);
   if (Object.keys(value.actors).length !== entries.length || !entries.every(entry => Object.hasOwn(value.actors as object, entry.id))) return false;
   for (const entry of entries) {
     const state = value.actors[entry.id], scene = reserveHuntSceneV2(field.worldId, entry.motion.sceneId)!;
+    if (modern && !reserveHuntHabitatSupportedV2(scene, { x: entry.motion.lastSafeX, y: entry.motion.lastSafeY, z: 0 })) return false;
     if (!record(state) || !exact(state, ['perchId', 'traversal', 'exposedUntil', 'movingUntil', 'canopyUntil', 'shelter'])
       || !integer(state.exposedUntil, 0, field.tick + 150) || !integer(state.movingUntil, 0, field.tick + 6) || !integer(state.canopyUntil, 0, field.tick + 360)) return false;
     if (state.shelter !== null) {
       if (!record(state.shelter) || !exact(state.shelter, ['sceneId', 'coverId', 'until']) || state.shelter.sceneId !== entry.motion.sceneId
         || !integer(state.shelter.until, field.tick + 1, field.tick + 180)) return false;
       const coverId = state.shelter.coverId;
-      if (!reserveHuntHabitatSceneV1(entry.motion.sceneId)?.covers.some(cover => cover.id === coverId && cover.minZ === 0 && cover.kind !== 'canopy')) return false;
+      if (!habitatOf(field, entry.motion.sceneId)?.covers.some(cover => cover.id === coverId && cover.minZ === 0 && cover.kind !== 'canopy')) return false;
     }
     if (state.perchId !== null) {
       if (typeof state.perchId !== 'string' || state.traversal !== null) return false;
-      const perch = perchOf(scene.id, state.perchId);
-      if (!perch || !entry.motion.grounded || entry.motion.vz !== 0 || !near(entry.motion.z, perch.z) || !near(entry.actor.y, perch.y)
-        || !number(entry.actor.x, perch.x - perch.width / 2 + 18, perch.x + perch.width / 2 - 18)) return false;
+      const perch = perchOf(field, scene.id, state.perchId);
+      if (!perch || !entry.motion.grounded || entry.motion.vz !== 0 || (modern ? !reserveHuntHabitatPerchContainsV2(perch, { ...entry.actor, z: entry.motion.z })
+        : !near(entry.motion.z, perch.z) || !near(entry.actor.y, perch.y) || !number(entry.actor.x, perch.x - perch.width / 2 + 18, perch.x + perch.width / 2 - 18))) return false;
     }
     if (state.traversal !== null) {
       const traversal = state.traversal;
       if (!record(traversal) || !exact(traversal, ['kind', 'sceneId', 'treeId', 'fromPerchId', 'toPerchId', 'startedTick', 'finishTick', 'from', 'to'])
         || !['climb', 'leap', 'descend'].includes(traversal.kind as string) || traversal.sceneId !== scene.id || !integer(traversal.startedTick, 1, field.tick)
-        || !integer(traversal.finishTick, field.tick + 1, field.tick + 42) || !pointValid(traversal.from, scene) || !pointValid(traversal.to, scene)
+        || !integer(traversal.finishTick, field.tick + 1, field.tick + 42) || !pointValid(traversal.from, scene, modern) || !pointValid(traversal.to, scene, modern)
         || traversal.finishTick !== traversal.startedTick + duration(traversal.kind as ReserveHabitatTraversalV1['kind'], traversal.from, traversal.to)
-        || entry.motion.grounded || entry.motion.vz !== 0 || state.perchId !== null || !segmentClear(scene, traversal.from, traversal.to)) return false;
-      const tree = treeOf(scene.id, traversal.treeId as string), from = perchOf(scene.id, traversal.fromPerchId as string | null), to = perchOf(scene.id, traversal.toPerchId as string | null);
+        || entry.motion.grounded || entry.motion.vz !== 0 || state.perchId !== null || (modern ? !reserveHuntHabitatArcClearV2(scene, traversal.from, traversal.to, traversal.kind === 'leap' ? 48 : 0) : !segmentClear(scene, traversal.from, traversal.to))) return false;
+      const tree = treeOf(field, scene.id, traversal.treeId as string), from = perchOf(field, scene.id, traversal.fromPerchId as string | null), to = perchOf(field, scene.id, traversal.toPerchId as string | null);
       if (!tree || traversal.fromPerchId !== null && !from || traversal.toPerchId !== null && !to) return false;
-      if (traversal.kind === 'climb' && (from || !to || to.id !== tree.entryPerchId || traversal.from.z !== 0 || distance(traversal.from, tree) > 64)) return false;
-      if (traversal.kind === 'descend' && (!from || to || from.treeId !== tree.id || traversal.to.z !== 0 || !near(traversal.to.x, tree.x) || !near(traversal.to.y, tree.y))) return false;
-      if (traversal.kind === 'leap' && (!from || !to || to.treeId !== tree.id || !linkedPerches(scene.id, from.id).some(perch => perch.id === to.id))) return false;
-      if (from && (!near(traversal.from.z, from.z) || !near(traversal.from.y, from.y) || !number(traversal.from.x, from.x - from.width / 2 + 18, from.x + from.width / 2 - 18))) return false;
+      if (traversal.kind === 'climb' && (from || !to || to.id !== tree.entryPerchId || (modern ? !reserveHuntHabitatSupportedV2(scene, traversal.from, 0) || traversal.to.z <= traversal.from.z + .1 : traversal.from.z !== 0) || distance(traversal.from, tree) > 64)) return false;
+      const landing = modern && from ? reserveHuntHabitatLandingPointV2(scene, tree, from.z) : null;
+      if (traversal.kind === 'descend' && (!from || to || from.treeId !== tree.id || (modern ? !landing || !near(traversal.to.z, landing.z) : traversal.to.z !== 0) || !near(traversal.to.x, tree.x) || !near(traversal.to.y, tree.y))) return false;
+      if (traversal.kind === 'leap' && (!from || !to || to.treeId !== tree.id || !linkedPerches(field, scene.id, from.id).some(perch => perch.id === to.id))) return false;
+      if (from && (modern ? !reserveHuntHabitatPerchContainsV2(from, traversal.from) : !near(traversal.from.z, from.z) || !near(traversal.from.y, from.y) || !number(traversal.from.x, from.x - from.width / 2 + 18, from.x + from.width / 2 - 18))) return false;
       if (to && (!near(traversal.to.x, to.x) || !near(traversal.to.y, to.y) || !near(traversal.to.z, to.z))) return false;
       const expected = traversalPoint(traversal as unknown as ReserveHabitatTraversalV1, field.tick);
       if (!near(entry.actor.x, expected.x) || !near(entry.actor.y, expected.y) || !near(entry.motion.z, expected.z)) return false;
     }
     if (scene.mode === 'belt' && state.perchId === null && state.traversal === null && entry.motion.grounded && !near(entry.motion.z, 0)) return false;
+    // Honest native platform-edge frames use their centre for support. The
+    // stricter 18-unit margin belongs to authored landings, not saved walking.
+    if (modern && state.perchId === null && state.traversal === null && entry.motion.grounded
+      && !reserveHuntHabitatSupportedV2(scene, { ...entry.actor, z: entry.motion.z }, 0)) return false;
     if ((state.perchId || state.traversal) && (entry.id === 'player' ? field.player.mounted : !('definitionId' in entry.actor) || reservePreyV1(entry.actor.definitionId)?.species !== 'yautja')) return false;
   }
   return true;

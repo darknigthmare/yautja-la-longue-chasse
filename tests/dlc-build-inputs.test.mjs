@@ -4,9 +4,13 @@ import { execFileSync } from "node:child_process";
 import fs from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
-import { BADLANDS_BUILD_INPUTS_20261209, BADLANDS_PUBLIC_INPUTS_20261209, BADLANDS_SCREEN_PRODUCER_INPUTS_20261209, materializeDlcBuildInputs, planDlcBuildInputs, verifyDlcBuildInputs } from "../scripts/materialize-dlc-build-inputs.mjs";
+import { BADLANDS_BUILD_INPUTS_20261209, BADLANDS_PUBLIC_INPUTS_20261209, BADLANDS_SCREEN_PRODUCER_INPUTS_20261209, BADLANDS_EXPANSION_PRODUCER_INPUTS_20261209, BADLANDS_CONTINUATION_PRODUCER_INPUTS_20261209, materializeDlcBuildInputs, planDlcBuildInputs, verifyDlcBuildInputs } from "../scripts/materialize-dlc-build-inputs.mjs";
 
 const screenMasters = ["/game/badlands-screen-20261209/prime-scorpion.png", "/game/badlands-screen-20261209/kwei-cockpit-screen.png"];
+const expansionMasters = ["/game/badlands-expansion-20261209/amber-stalactite.png", "/game/badlands-expansion-20261209/prime-coast-layered.png"];
+const previousPose = "public/game/badlands-codex-20261209/prime-coast.png";
+const continuationMaster = "public/game/badlands-continuation-20261209/wristblade-dart.png";
+const expansionSource = () => ({assets: expansionMasters.map(path => ({path, referenceInputs: [{sourcePath: previousPose}]}))});
 
 async function fixture(t) {
   const root = await fs.mkdtemp(path.join(os.tmpdir(), "yautja-dlc-inputs-"));
@@ -32,6 +36,14 @@ async function fixture(t) {
   for (const file of BADLANDS_SCREEN_PRODUCER_INPUTS_20261209) await write(file, "tracked Badlands screen producer for " + file);
   await write(BADLANDS_SCREEN_PRODUCER_INPUTS_20261209[1], JSON.stringify({assets: screenMasters.map(path => ({path}))}));
   for (const file of screenMasters) await write("public" + file, "tracked screen master " + file);
+  for (const file of BADLANDS_EXPANSION_PRODUCER_INPUTS_20261209) await write(file, "tracked Badlands expansion producer for " + file);
+  for (const file of BADLANDS_CONTINUATION_PRODUCER_INPUTS_20261209) await write(file, "tracked Badlands continuation producer for " + file);
+  await write(BADLANDS_CONTINUATION_PRODUCER_INPUTS_20261209[1], JSON.stringify({assets:[{master:continuationMaster}]}));
+  await write(continuationMaster, "tracked isolated blade master");
+  await write(BADLANDS_EXPANSION_PRODUCER_INPUTS_20261209[1], JSON.stringify(expansionSource()));
+  for (const file of expansionMasters) await write("public" + file, "tracked expansion master " + file);
+  await write(previousPose, "previous generated pose reference");
+  await write("public/game/badlands-expansion-20261209/unreferenced.png", "unused expansion master");
   await write("public/game/badlands-screen-20261209/unreferenced.png", "unused source outside the declared export");
   await write("dlc/predator-badlands/runtime/originals/unrelated.png", "source art outside the producer plan");
   await write("public/game/unrelated/image.png", "unrelated public image");
@@ -56,17 +68,22 @@ test("the current catalogue restores PREY, nested player images and declared ove
     "dlc/predator-badlands/runtime/build.py", "dlc/predator-badlands/runtime/backdrops/amber-cave.webp",
     "dlc/predator-badlands/runtime/sprite-sheets/dek_unarmed.webp",
     "dlc/predator-badlands/runtime/screen-sprites-20261209.json", "dlc/predator-badlands/runtime/screen-backdrops-20261209.json",
-    ...BADLANDS_SCREEN_PRODUCER_INPUTS_20261209, ...screenMasters.map(file => "public" + file)]) assert.ok(paths.includes(file), file);
+    ...BADLANDS_SCREEN_PRODUCER_INPUTS_20261209, ...screenMasters.map(file => "public" + file),
+    ...BADLANDS_EXPANSION_PRODUCER_INPUTS_20261209, ...expansionMasters.map(file => "public" + file), previousPose,
+    ...BADLANDS_CONTINUATION_PRODUCER_INPUTS_20261209, continuationMaster]) assert.ok(paths.includes(file), file);
   assert.ok(!paths.includes("dlc/predator-badlands/runtime/originals/unrelated.png"));
   assert.ok(!paths.includes("public/game/unrelated/image.png"));
   assert.ok(!paths.includes("public/game/badlands-screen-20261209/unreferenced.png"));
+  assert.ok(!paths.includes("public/game/badlands-expansion-20261209/unreferenced.png"));
   assert.equal(new Set(paths).size, paths.length);
 });
 
-test("the screen exporter source declaration restores its exact PNG masters from sparse Git", async t => {
+test("the screen and expansion declarations restore exact PNG masters and previous poses from sparse Git", async t => {
   const { root, git } = await fixture(t);
   git("sparse-checkout", "init", "--no-cone"); git("sparse-checkout", "set", "--no-cone", "/app/");
-  const sources = [...BADLANDS_SCREEN_PRODUCER_INPUTS_20261209, ...screenMasters.map(file => "public" + file)];
+  const sources = [...BADLANDS_SCREEN_PRODUCER_INPUTS_20261209, ...screenMasters.map(file => "public" + file),
+    ...BADLANDS_EXPANSION_PRODUCER_INPUTS_20261209, ...expansionMasters.map(file => "public" + file), previousPose,
+    ...BADLANDS_CONTINUATION_PRODUCER_INPUTS_20261209, continuationMaster];
   for (const file of sources) await assert.rejects(fs.stat(path.join(root, file)), {code: "ENOENT"});
   const receipt = await materializeDlcBuildInputs(root);
   for (const file of sources) {
@@ -77,6 +94,24 @@ test("the screen exporter source declaration restores its exact PNG masters from
   }
   await verifyDlcBuildInputs(receipt, root);
   assert.equal(git("diff", "--name-only").toString(), "");
+});
+
+test("expansion declarations cannot restore unrelated or escaping masters or previous poses", async t => {
+  const {root, git, write} = await fixture(t), declaration = BADLANDS_EXPANSION_PRODUCER_INPUTS_20261209[1];
+  for (const bad of [
+    {assets: [{path: "/game/unrelated/image.png"}]},
+    {assets: [{path: "/game/badlands-expansion-20261209/../image.png"}]},
+    {assets: [{path: expansionMasters[0], referenceInputs: [{sourcePath: "public/game/unrelated/image.png"}]}]},
+    {assets: [{path: expansionMasters[0], referenceInputs: [{sourcePath: "public/game/badlands-codex-20261209/../image.png"}]}]},
+  ]) {
+    await write(declaration, JSON.stringify(bad)); git("add", "."); git("commit", "-qm", "invalid expansion declaration");
+    assert.throws(() => planDlcBuildInputs(root), /versioned PNG folder/);
+  }
+  await write(declaration, JSON.stringify(expansionSource()));
+  const master = path.join(root, "public" + expansionMasters[0]);
+  await fs.unlink(master); await fs.symlink("../unrelated/image.png", master);
+  git("add", "."); git("commit", "-qm", "linked expansion master");
+  assert.throws(() => planDlcBuildInputs(root), /regular tracked file/);
 });
 
 test("a source declaration cannot import unrelated public files, traversal paths or linked PNG masters", async t => {

@@ -23,6 +23,7 @@ export const BADLANDS_BUILD_INPUTS_20261209 = Object.freeze([
   ...["build.py", "index.template.html", "sprites.css", "codex.css", "sprites.json", "sprites.webp",
     "supplement.json", "supplement.webp", "new-sprites.json", "new-backdrops.json",
     "screen-sprites-20261209.json", "screen-backdrops-20261209.json",
+    "expansion-sprites-20261209.json", "expansion-backdrops-20261209.json", "continuation-sprites-20261209.json",
     "expedition-data.js", "hunt-kit.js", "expedition.js", "codex-data.js", "field-renderer.js",
     "roles.js", "browser.js", "backdrops", "sprite-sheets"].map(file => "dlc/predator-badlands/runtime/" + file),
 ]);
@@ -33,6 +34,14 @@ export const BADLANDS_PUBLIC_INPUTS_20261209 = Object.freeze([
 export const BADLANDS_SCREEN_PRODUCER_INPUTS_20261209 = Object.freeze([
   "scripts/build-badlands-screen-assets.mjs",
   "art-source/predator-badlands/screen-20261209/generation.json",
+]);
+export const BADLANDS_EXPANSION_PRODUCER_INPUTS_20261209 = Object.freeze([
+  "scripts/build-badlands-expansion-assets.mjs",
+  "art-source/predator-badlands/expansion-20261209/generation.json",
+]);
+export const BADLANDS_CONTINUATION_PRODUCER_INPUTS_20261209 = Object.freeze([
+  "scripts/build-badlands-continuation-assets.mjs",
+  "art-source/predator-badlands/continuation-20261209/generation.json",
 ]);
 const git = (root, args) => execFileSync("git", args, { cwd: root, maxBuffer: 32 * 1024 * 1024 });
 const hash = (algorithm, bytes) => createHash(algorithm).update(bytes).digest("hex");
@@ -82,6 +91,28 @@ export function planDlcBuildInputs(root = projectRoot) {
     assert.ok(typeof asset?.path === "string" && /^\/game\/badlands-screen-20261209\/[a-z0-9]+(?:-[a-z0-9]+)*\.png$/.test(asset.path),
       "Badlands screen master must stay in its versioned PNG folder: " + asset?.path);
     addTrackedFile("public" + asset.path);
+  }
+  for (const file of BADLANDS_EXPANSION_PRODUCER_INPUTS_20261209) addTrackedFile(file);
+  for (const file of BADLANDS_CONTINUATION_PRODUCER_INPUTS_20261209) addTrackedFile(file);
+  const continuationSource = JSON.parse(git(root, ["show", sourceCommit + ":" + BADLANDS_CONTINUATION_PRODUCER_INPUTS_20261209[1]]));
+  assert.ok(Array.isArray(continuationSource.assets), "Badlands continuation declaration is required");
+  for (const asset of continuationSource.assets) {
+    assert.ok(typeof asset?.master === "string" && /^public\/game\/badlands-continuation-20261209\/[a-z0-9]+(?:-[a-z0-9]+)*\.png$/.test(asset.master), "Badlands continuation master must stay in its versioned folder");
+    addTrackedFile(asset.master);
+  }
+  const expansionSource = JSON.parse(git(root, ["show", sourceCommit + ":" + BADLANDS_EXPANSION_PRODUCER_INPUTS_20261209[1]]));
+  assert.ok(Array.isArray(expansionSource.assets), "Badlands expansion asset declaration is required");
+  for (const asset of expansionSource.assets) {
+    assert.ok(typeof asset?.path === "string" && /^\/game\/badlands-expansion-20261209\/[a-z0-9]+(?:-[a-z0-9]+)*\.png$/.test(asset.path),
+      "Badlands expansion master must stay in its versioned PNG folder: " + asset?.path);
+    addTrackedFile("public" + asset.path);
+    // The exporter also verifies previous generated source poses by their hashes.
+    // Remote production photographs remain reference metadata, never build inputs.
+    for (const input of asset.referenceInputs ?? []) if (input.sourcePath) {
+      assert.ok(/^public\/game\/badlands-(?:codex|screen)-20261209\/[a-z0-9]+(?:-[a-z0-9]+)*\.png$/.test(input.sourcePath),
+        "Badlands previous source must stay in a versioned PNG folder: " + input.sourcePath);
+      addTrackedFile(input.sourcePath);
+    }
   }
   for (const pack of catalogue) {
     const rootPath = local(pack.sourceRoot);

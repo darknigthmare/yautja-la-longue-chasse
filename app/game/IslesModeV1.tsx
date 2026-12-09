@@ -32,6 +32,7 @@ import type {ModularHunterCanvasFrame} from "./HuntCanvas";
 import {buildIslesHunterAppearanceV269,type IslesHunterPresentationFrameV269} from "./isles/islesHunterPresentationV269";
 import {createIslesRemoteHuntersV269,type IslesRemoteHunterInputV269} from "./isles/islesRemoteHunterV269";
 import {createIslesRemoteAudioV270,type IslesRemoteAudioPeerV270} from "./isles/islesRemoteAudioV270";
+import {publishIslesVocalOnsetV272} from "./isles/islesVocalOnsetV272";
 import {createYautjaMaskOpticsV270,type YautjaMaskFlashCauseV270} from "./biomaskOpticsV270";
 import {createIslesWorldClockV269} from "./isles/islesWorldClockV269";
 import {createIslesNetClientV1,islesRoomUrlV1} from "./isles/islesNetClientV1";
@@ -373,7 +374,7 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
       const receipt=vocals.cue(cue,{maskClosed});
       if(!receipt)return;
       faceCue={cue,at:seconds,receipt};
-      const sent=(realtime??localNet)?.sendVocal({action:"start",cue,variant:receipt.variant??0,duration:receipt.duration,maskClosed})??false;
+      const sent=publishIslesVocalOnsetV272(realtime??localNet,presentationFrame,{action:"start",cue,variant:receipt.variant??0,duration:receipt.duration,maskClosed});
       if(sent)networkVocal=receipt;
       else stopNetworkVocal();
     };
@@ -478,12 +479,15 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
         heat: createIslesHeatV1((bossesJson as unknown as IslesBossesRulesV1).heat), fauna: createIslesFaunaV1(seed), people: createIslesPeopleV1(seed), trophies: createIslesTrophyStateV1(), honor: 0, health: armor.maxHealth, hurtAt: -99, plasmaAt: -99, deadFor: 0, log: [] as string[]};
     })() : null;
     // The room of the hunt with others: the same world (its seed comes from the code), the other hunters, the shared deaths and clock.
+    // A synchronous transport seam may notify while its client is being built.
+    // Install the audio refresh only after its listener and both clients exist.
+    let onRemoteChange=()=>{};
     const hunterId = (globalThis.crypto?.randomUUID?.() ?? String(Math.random()).slice(2)).slice(0, 36);
     const realtime: IslesRealtimeClientV1 | null = living && roomCode ? createIslesRealtimeClientV1({projectUrl: cloudConfigJson.url, publishableKey: cloudConfigJson.publishableKey,
-      code: roomCode, id: hunterId, name: roomName, open: roomSocket??(url => new WebSocket(url) as unknown as IslesSocketV1), clock: () => performance.now()}) : null;
+      code: roomCode, id: hunterId, name: roomName, open: roomSocket??(url => new WebSocket(url) as unknown as IslesSocketV1), clock: () => performance.now(),onChange:()=>onRemoteChange()}) : null;
     // The existing loopback test-island protocol can be hosted by a client fixture.
     // Standard game sessions never enable this seam and retain their authorities.
-    const localNet=kind==="view"&&localRoom&&islesRoomUrlV1(localRoom.url)?createIslesNetClientV1(localRoom.url,localRoom.name,()=>{}):null;
+    const localNet=kind==="view"&&localRoom&&islesRoomUrlV1(localRoom.url)?createIslesNetClientV1(localRoom.url,localRoom.name,()=>onRemoteChange()):null;
     const remoteHunters=createIslesRemoteHuntersV269();
     let networkVocal:YautjaVocalReceipt|null=null;
     const stopNetworkVocal=()=>{if(networkVocal){(realtime??localNet)?.sendVocal({action:"stop"});networkVocal=null;}};
@@ -725,6 +729,25 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
     let acc = 0, last = performance.now(), raf = 0, stopped = false, seconds = 0;
     /** QA only (window.__islesV1.forceWeather): a weather type imposed on the surface, null for the natural one. */
     let qaWeather: string | null = null;
+
+    // Network arrivals must not wait for simulation or drawing to try a fresh
+    // voice. Rendering shares this exact projection for spatial updates/expiry.
+    // Always supply every visible peer: the audio owner releases missing slots.
+    const refreshRemoteAudio=()=>{
+      const peerNow=performance.now(),audioPeers:(IslesRemoteAudioPeerV270&{state:IslesRemoteHunterInputV269["state"]})[]=[];
+      if(stopped)return{peerNow,audioPeers};
+      for(const other of realtime?.remotes(peerNow).slice(0,5)??[]){
+        if(other.state.inside!==(inside?.placeId??null))continue;
+        audioPeers.push({id:other.id,state:other.state,presentation:realtime!.presentation(other.id,peerNow),vocal:realtime!.vocal(other.id,peerNow)});
+      }
+      for(const other of localNet?.view(ISLES_REALTIME_TIMING_V1.viewDelayMs).players.slice(0,7)??[]){
+        audioPeers.push({id:other.id,state:other,presentation:localNet!.presentation(other.id,peerNow),vocal:localNet!.vocal(other.id,peerNow)});
+      }
+      remoteAudio.update({nowMs:peerNow,listener:{x:actor.x,y:actor.y,z:actor.z,yaw},peers:audioPeers,paused:pausedNow,hidden:document.hidden});
+      return{peerNow,audioPeers};
+    };
+    onRemoteChange=()=>{refreshRemoteAudio();};
+    refreshRemoteAudio();
 
     const setPause=(next:boolean)=>{
       pausedNow=next;keys.clear();pressed.clear();keyboardCodes.clear();gamepadCodes.clear();gamepadNeedsNeutral=true;acc=0;last=performance.now();
@@ -1508,15 +1531,7 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
         y: heightAtV1(map, ...tileAtV1(map, chopper.x, chopper.z)) + siegeRules.waves.altitude, z: chopper.z, facing: 0, size: [14, 4, 4], color: "#4a5444"});
       // Same native compositor and observer vision for both transports; absent
       // cosmetic packets retain the older peer's established simple-volume body.
-      const peerNow=performance.now(),peerIds:string[]=[],audioPeers:(IslesRemoteAudioPeerV270&{state:IslesRemoteHunterInputV269["state"]})[]=[];
-      for(const other of realtime?.remotes(peerNow).slice(0,5)??[]){
-        if(other.state.inside!==(inside?.placeId??null))continue;
-        audioPeers.push({id:other.id,state:other.state,presentation:realtime!.presentation(other.id,peerNow),vocal:realtime!.vocal(other.id,peerNow)});
-      }
-      for(const other of localNet?.view(ISLES_REALTIME_TIMING_V1.viewDelayMs).players.slice(0,7)??[]){
-        audioPeers.push({id:other.id,state:other,presentation:localNet!.presentation(other.id,peerNow),vocal:localNet!.vocal(other.id,peerNow)});
-      }
-      remoteAudio.update({nowMs:peerNow,listener:{x:actor.x,y:actor.y,z:actor.z,yaw},peers:audioPeers,paused:pausedNow,hidden:document.hidden});
+      const {peerNow,audioPeers}=refreshRemoteAudio(),peerIds:string[]=[];
       for(const peer of audioPeers){peerIds.push(peer.id);list.push(remoteHunters.entity({id:peer.id,state:peer.state,presentation:peer.presentation,
         nowMs:peerNow,seconds,yaw,paused:pausedNow,vocalReceipt:remoteAudio.receipt(peer.id),vocalManaged:(peer.vocal?.seq??0)>0}));}
       remoteHunters.retain(peerIds);
@@ -1552,7 +1567,7 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
       // Road traffic thinned by the hour (islesTrafficShowsV1): rush hours full, the small hours nearly empty.
       if (living) for (const v of living.vehicles) if (islesTrafficShowsV1(v, worldHour() % 24, trafficRules, living.riding)) list.push({id: v.id, kind: "vehicle",
         model: v.kind === "helicoptere" ? islesHelicopterModelV1(heliRules, {line: v.lineId}) : livingJson.transports[v.kind as keyof typeof livingJson.transports]?.model, x: v.x, y: v.y, z: v.z,
-        facing: v.yaw, size: [v.length, v.width, v.height], color: VEHICLE_COLORS[v.cls] ?? "#8d949c"});
+        facing: v.yaw, moving: !v.stopped && v.speed > 0, size: [v.length, v.width, v.height], color: VEHICLE_COLORS[v.cls] ?? "#8d949c"});
       if (living) for (const person of islesPeopleViewV1(living.people)) {
         if (Math.hypot(person.x - actor.x, person.z - actor.z) > 140) continue;
         list.push({id: person.id, kind: "npc", model: person.model ?? undefined, x: person.x, y: person.y, z: person.z, facing: person.yaw,
@@ -1925,6 +1940,7 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
     }
     return () => {
       stopped = true;
+      onRemoteChange=()=>{};
       prepareAtRack.current = () => {};
       window.clearTimeout(mapTimer);
       cancelAnimationFrame(raf);

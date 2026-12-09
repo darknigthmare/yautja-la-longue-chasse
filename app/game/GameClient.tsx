@@ -5,6 +5,8 @@ import { huntCargoWasExtractedV1 } from "./systems/huntRetreatV1";
 import { preySectorLabelR4 } from "./systems/huntPreyIntersectorR4";
 import { settlePitCareerWin } from "./systems/pitCampaignCareerSave";
 import ProducedArsenalSection from "./ProducedArsenalSection";
+import { badlandsNativeReportSavePatchV1 } from "./systems/badlandsNativeProgressV1";
+import { atBadlandsDesertThresholdV1, badlandsBaseDepartureRefusalV1, badlandsEquipmentEraV1, BADLANDS_NATIVE_ARSENAL_IDS_V1 } from "./systems/badlandsBaseIntegrationV1";
 import { equipProducedArsenal, producedArsenalById, producedArsenalVisualFor, selectedProducedArsenal, type ProducedArsenalVisual } from "./producedArsenal";
 import { LastLooksContext } from "./LastLooksContext";
 import { advanceLook, type LookChange } from "./systems/lastLooks";
@@ -510,6 +512,7 @@ const ClanWarGauntletLockerV132 = React.lazy(() => import("./ClanWarGauntletLock
 const RecentSpriteLibraryV85 = React.lazy(() => import("./RecentSpriteLibraryV85"));
 const Mausoleum = React.lazy(() => import("./Mausoleum"));
 const HomeworldHub = React.lazy(() => import("./HomeworldHub"));
+const BadlandsNativeHuntV1 = React.lazy(() => import("./BadlandsNativeHuntV1"));
 const NurseryPrologueScreen = React.lazy(() => import("./NurseryPrologueScreen"));
 const OriginFirstShockO6 = React.lazy(() => import("./OriginFirstShockO6"));
 const OriginCohortRaceO6 = React.lazy(() => import("./OriginCohortRaceO6"));
@@ -627,6 +630,7 @@ type Screen =
   | "pit-narrative"
   | "map"
   | "armory"
+  | "badlands-native"
   | "customization"
   | "trophies"
   | "codex"
@@ -1224,6 +1228,8 @@ function rescuePhysicalActivityRefusalR1EE(save: SaveGame): string | null {
 function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMainMenu: () => void }) {
   const gameFocusedV89 = useSyncExternalStore(subscribeGameFocusV89, readGameFocusV89, serverGameFocusV89);
   const reducedMotionV90 = useHomeworldReducedMotionV77();
+  const [badlandsNativePlayingV1, setBadlandsNativePlayingV1] = useState(false);
+  const [badlandsNativeReturnV1, setBadlandsNativeReturnV1] = useState<"homeworld" | "armory">("armory");
   const [screen, setScreen] = useState<Screen>(entry.location === "new-game" ? "customization" : entry.location === "mission" ? "title" : entry.location === 'rescue-transport' ? 'map' : entry.location);
   const [chronicleReturnScreen, setChronicleReturnScreen] = useState<"deck" | "title" | "homeworld">("deck");
   const [legacyVisitR2, setLegacyVisitR2] = useState<{
@@ -2551,7 +2557,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
 
   // City choices are acknowledged only after durable storage confirms the write.
   // A failed write must not announce a completed investigation or apply a reward.
-  const persistSocialProgress = useCallback((update: Partial<Pick<SaveGame, "supportFacilitiesV2" | "fieldSupplyV3" | "loadout" | "appearance" | "prologue" | "quatzaRij" | "bloodedTempleV174" | "eliteRecognitionV174" | "buriedCradle" | "warNarrativeR2M035" | "warConquestR2M037" | "elderPassageJudgmentV168" | "elderMentoringV168" | "elderAssemblyV168" | "elderWorkshopV172" | "eliteMasteryV170" | "companionResidence" | "clanShipIncidents" | "clanShipTrophyHearing" | "clanShipReturnEscort" | "inventory" | "profile" | "homeworld" | "justice" | "tribunalV147" | "gameReserveV66" | "reserveHuntV1" | "lastLooks" | "clanLeaderV212" | "endgameV213" | "homeworldWildsV229" | "homeworldHuntsV242" | "homeworldHuntContentV243" | "homeworldQuestsV244" | "homeworldQuestsV245" | "reserveSurvey" | "homeworldPassageV67" | "homeworldRegionV68" | "shipPreparationV88" | "shipAcquisitionV89" | "gauntletV134" | "spaceRoutesV159" | "spaceBoardingJournalV2" | "spaceBoardingResumeV4" | "firstInterstellarV173" | "earthV171" | "queenHuntV163" | "clanShipDocking" | "clanShipOperations" | "clanHullProjectV171" | "wolfCastle" | "planetArrival" | "planetArrivalRun" | "expeditionRoster" | "shipInsertionEnergy" | "shipAppearance" | "playerAnchorage" | "mobilityV1" | "mountsV153" | "mountRidesV156" | "trophyTutorialV6" | "houndsV147" | "prostheticsV1" | "residenceV149" | "residenceLifeV150" | "originV151" | "legacyFinaleR2" | "residenceScenesV154" | "pathObjectsV158" | "heritageV152" | "hardcoreV155" | "blackGodV162" | "minorArcsV160" | "warpEpochsV165" | "tantalusV164">>, reviewedTemporal?:TemporalConsentV1): boolean => {
+  const persistSocialProgress = useCallback((update: Partial<Pick<SaveGame, "codex" | "badlandsNativeV1" | "supportFacilitiesV2" | "fieldSupplyV3" | "loadout" | "appearance" | "prologue" | "quatzaRij" | "bloodedTempleV174" | "eliteRecognitionV174" | "buriedCradle" | "warNarrativeR2M035" | "warConquestR2M037" | "elderPassageJudgmentV168" | "elderMentoringV168" | "elderAssemblyV168" | "elderWorkshopV172" | "eliteMasteryV170" | "companionResidence" | "clanShipIncidents" | "clanShipTrophyHearing" | "clanShipReturnEscort" | "inventory" | "profile" | "homeworld" | "justice" | "tribunalV147" | "gameReserveV66" | "reserveHuntV1" | "lastLooks" | "clanLeaderV212" | "endgameV213" | "homeworldWildsV229" | "homeworldHuntsV242" | "homeworldHuntContentV243" | "homeworldQuestsV244" | "homeworldQuestsV245" | "reserveSurvey" | "homeworldPassageV67" | "homeworldRegionV68" | "shipPreparationV88" | "shipAcquisitionV89" | "gauntletV134" | "spaceRoutesV159" | "spaceBoardingJournalV2" | "spaceBoardingResumeV4" | "firstInterstellarV173" | "earthV171" | "queenHuntV163" | "clanShipDocking" | "clanShipOperations" | "clanHullProjectV171" | "wolfCastle" | "planetArrival" | "planetArrivalRun" | "expeditionRoster" | "shipInsertionEnergy" | "shipAppearance" | "playerAnchorage" | "mobilityV1" | "mountsV153" | "mountRidesV156" | "trophyTutorialV6" | "houndsV147" | "prostheticsV1" | "residenceV149" | "residenceLifeV150" | "originV151" | "legacyFinaleR2" | "residenceScenesV154" | "pathObjectsV158" | "heritageV152" | "hardcoreV155" | "blackGodV162" | "minorArcsV160" | "warpEpochsV165" | "tantalusV164">>, reviewedTemporal?:TemporalConsentV1): boolean => {
     if (!sessionAliveRef.current) return false;
     const current = saveRef.current;
     if (pendingTrophyCommitRef.current) {
@@ -2561,7 +2567,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
       setToast("Termine la sauvegarde du résultat de chasse avant de poursuivre le dossier.");
       return false;
     }
-    const updateSerialized = JSON.stringify({ supportFacilitiesV2: update.supportFacilitiesV2, fieldSupplyV3: update.fieldSupplyV3, loadout: update.loadout, appearance: update.appearance, prologue: update.prologue, warNarrativeR2M035: update.warNarrativeR2M035, warConquestR2M037: update.warConquestR2M037, bloodedTempleV174: update.bloodedTempleV174, eliteRecognitionV174: update.eliteRecognitionV174, buriedCradle: update.buriedCradle, elderPassageJudgmentV168: update.elderPassageJudgmentV168, elderWorkshopV172: update.elderWorkshopV172, companionResidence: update.companionResidence, clanShipIncidents: update.clanShipIncidents, clanShipTrophyHearing: update.clanShipTrophyHearing, clanShipReturnEscort: update.clanShipReturnEscort, inventory: update.inventory, profile: update.profile, homeworld: update.homeworld, justice: update.justice, tribunalV147: update.tribunalV147, gameReserveV66: update.gameReserveV66, reserveHuntV1: update.reserveHuntV1, lastLooks: update.lastLooks, clanLeaderV212: update.clanLeaderV212, endgameV213: update.endgameV213, homeworldWildsV229: update.homeworldWildsV229, homeworldHuntsV242: update.homeworldHuntsV242, homeworldHuntContentV243: update.homeworldHuntContentV243, homeworldQuestsV244: update.homeworldQuestsV244, homeworldQuestsV245: update.homeworldQuestsV245, reserveSurvey: update.reserveSurvey, homeworldPassageV67: update.homeworldPassageV67, homeworldRegionV68: update.homeworldRegionV68, shipPreparationV88: update.shipPreparationV88, shipAcquisitionV89: update.shipAcquisitionV89, gauntletV134: update.gauntletV134, spaceRoutesV159: update.spaceRoutesV159, spaceBoardingJournalV2: update.spaceBoardingJournalV2, spaceBoardingResumeV4: update.spaceBoardingResumeV4, firstInterstellarV173: update.firstInterstellarV173, earthV171: update.earthV171, queenHuntV163: update.queenHuntV163, clanShipDocking: update.clanShipDocking, clanShipOperations: update.clanShipOperations, wolfCastle: update.wolfCastle, planetArrival: update.planetArrival, planetArrivalRun: update.planetArrivalRun, expeditionRoster: update.expeditionRoster, shipInsertionEnergy: update.shipInsertionEnergy, shipAppearance: update.shipAppearance, playerAnchorage: update.playerAnchorage, mobilityV1: update.mobilityV1, mountsV153: update.mountsV153, mountRidesV156: update.mountRidesV156, trophyTutorialV6: update.trophyTutorialV6, houndsV147: update.houndsV147, prostheticsV1: update.prostheticsV1, residenceV149: update.residenceV149, residenceLifeV150: update.residenceLifeV150, originV151: update.originV151, legacyFinaleR2: update.legacyFinaleR2, residenceScenesV154: update.residenceScenesV154, pathObjectsV158: update.pathObjectsV158, heritageV152: update.heritageV152, hardcoreV155: update.hardcoreV155, blackGodV162: update.blackGodV162, minorArcsV160: update.minorArcsV160, warpEpochsV165: update.warpEpochsV165, tantalusV164: update.tantalusV164 });
+    const updateSerialized = JSON.stringify({ codex: update.codex, badlandsNativeV1: update.badlandsNativeV1, supportFacilitiesV2: update.supportFacilitiesV2, fieldSupplyV3: update.fieldSupplyV3, loadout: update.loadout, appearance: update.appearance, prologue: update.prologue, warNarrativeR2M035: update.warNarrativeR2M035, warConquestR2M037: update.warConquestR2M037, bloodedTempleV174: update.bloodedTempleV174, eliteRecognitionV174: update.eliteRecognitionV174, buriedCradle: update.buriedCradle, elderPassageJudgmentV168: update.elderPassageJudgmentV168, elderWorkshopV172: update.elderWorkshopV172, companionResidence: update.companionResidence, clanShipIncidents: update.clanShipIncidents, clanShipTrophyHearing: update.clanShipTrophyHearing, clanShipReturnEscort: update.clanShipReturnEscort, inventory: update.inventory, profile: update.profile, homeworld: update.homeworld, justice: update.justice, tribunalV147: update.tribunalV147, gameReserveV66: update.gameReserveV66, reserveHuntV1: update.reserveHuntV1, lastLooks: update.lastLooks, clanLeaderV212: update.clanLeaderV212, endgameV213: update.endgameV213, homeworldWildsV229: update.homeworldWildsV229, homeworldHuntsV242: update.homeworldHuntsV242, homeworldHuntContentV243: update.homeworldHuntContentV243, homeworldQuestsV244: update.homeworldQuestsV244, homeworldQuestsV245: update.homeworldQuestsV245, reserveSurvey: update.reserveSurvey, homeworldPassageV67: update.homeworldPassageV67, homeworldRegionV68: update.homeworldRegionV68, shipPreparationV88: update.shipPreparationV88, shipAcquisitionV89: update.shipAcquisitionV89, gauntletV134: update.gauntletV134, spaceRoutesV159: update.spaceRoutesV159, spaceBoardingJournalV2: update.spaceBoardingJournalV2, spaceBoardingResumeV4: update.spaceBoardingResumeV4, firstInterstellarV173: update.firstInterstellarV173, earthV171: update.earthV171, queenHuntV163: update.queenHuntV163, clanShipDocking: update.clanShipDocking, clanShipOperations: update.clanShipOperations, wolfCastle: update.wolfCastle, planetArrival: update.planetArrival, planetArrivalRun: update.planetArrivalRun, expeditionRoster: update.expeditionRoster, shipInsertionEnergy: update.shipInsertionEnergy, shipAppearance: update.shipAppearance, playerAnchorage: update.playerAnchorage, mobilityV1: update.mobilityV1, mountsV153: update.mountsV153, mountRidesV156: update.mountRidesV156, trophyTutorialV6: update.trophyTutorialV6, houndsV147: update.houndsV147, prostheticsV1: update.prostheticsV1, residenceV149: update.residenceV149, residenceLifeV150: update.residenceLifeV150, originV151: update.originV151, legacyFinaleR2: update.legacyFinaleR2, residenceScenesV154: update.residenceScenesV154, pathObjectsV158: update.pathObjectsV158, heritageV152: update.heritageV152, hardcoreV155: update.hardcoreV155, blackGodV162: update.blackGodV162, minorArcsV160: update.minorArcsV160, warpEpochsV165: update.warpEpochsV165, tantalusV164: update.tantalusV164 });
     const pending = pendingSocialWriteRef.current;
     if (pending) {
       const recovered = reconcileSaveWrite(pending.attempt, current.createdAt);
@@ -4183,6 +4189,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
 
   const go = useCallback(
     (next: Screen, arrivalMessage?: string) => {
+      if (screen === "badlands-native" && badlandsNativePlayingV1 && next !== "badlands-native") { setToast("Termine la sortie ou abandonne depuis sa pause, puis enregistre le rapport avant de quitter."); return; }
       if (saveRef.current.reserveHuntV1?.active && next !== "reserve-command") {
         setScreen("reserve-command"); setToast("Rapporte les survivants et confirme le bilan de réserve avant de changer de destination."); return;
       }
@@ -4259,7 +4266,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
       if (next !== "trophies") setTrophyTutorialOpen(false);
       setScreen(next);
     },
-    [playSound, screen],
+    [playSound, screen, badlandsNativePlayingV1],
   );
 
   const openClanShip = useCallback(() => {
@@ -4533,6 +4540,20 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     homeworld: HomeworldProgress; campaignMessage: string | null; writeAttempt: SaveWriteResult | null;
   } | null>(null);
   const regionHuntActiveV1 = regionHuntV1 !== null && regionHuntV1.owner === save.createdAt;
+  const startBadlandsNativeV1 = useCallback((origin: "homeworld" | "armory"): boolean => {
+    const current = saveRef.current;
+    if (!sessionAliveRef.current || current.createdAt !== entry.ownerCreatedAt || screen !== origin ||
+        settingsOpen || archiveTransferBusy || !!archiveRecoveryIssue || campaignSaveBusy || regionHuntV1 ||
+        badlandsNativePlayingV1 || !!pendingSocialWriteRef.current) return false;
+    if (resumableHunt || activeHuntSessionRef.current) { setToast("Reprends ou abandonne la chasse suspendue avant la sortie côtière."); return false; }
+    if (origin === "armory" && hubLocation !== "homeworld") { setToast("Rejoins le monde natal puis le seuil du Désert de Verre pour cette sortie côtière."); return false; }
+    if (!tribunalAccessV147(current.tribunalV147).city) { setToast("La cité est fermée pendant l’exil."); return false; }
+    const refused = badlandsBaseDepartureRefusalV1(current);
+    if (refused) { setToast(refused); return false; }
+    if (origin === "homeworld" && !atBadlandsDesertThresholdV1(current)) { setToast("Rejoins le seuil du Désert de Verre et enregistre ta position avant le départ côtier."); return false; }
+    setBadlandsNativeReturnV1(origin); setBadlandsNativePlayingV1(false); go("badlands-native"); return true;
+  }, [entry.ownerCreatedAt, screen, settingsOpen, archiveTransferBusy, archiveRecoveryIssue, campaignSaveBusy,
+    regionHuntV1, badlandsNativePlayingV1, resumableHunt, hubLocation, go]);
   const startRegionHuntV1 = useCallback((regionId: string): boolean => {
     const current = saveRef.current;
     if (!sessionAliveRef.current || current.createdAt !== entry.ownerCreatedAt || screen !== "homeworld" || regionHuntV1 ||
@@ -6248,6 +6269,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
       setToast(choice.failure === "capacity-exceeded"
         ? "Cette combinaison dépasse l’emport de l’armure. Choisis une armure plus adaptée ou un équipement plus léger."
         : choice.failure === "locked" ? "Cette famille d’armes n’est pas encore débloquée."
+          : choice.failure === "era-unavailable" ? "Les modèles Badlands attendent l’âge lointain confirmé par tes voyages."
           : "Ce modèle n’est plus disponible dans l’arsenal.");
       return false;
     }
@@ -6952,11 +6974,13 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
       : screen === "homeworld-passage-v67" && save.homeworldPassageV67?.status === "at-biome" ? save.homeworldPassageV67.regionId : null,
     gameReserveId: save.gameReserveV66?.reserveId ?? null,
   });
-  const checkpointBlockedReason = pendingTrophyCommit ? "Un rite attend sa sauvegarde : réessayez ou exportez son résultat avant de quitter."
+  const checkpointBlockedReason = screen === "badlands-native" && badlandsNativePlayingV1 ? "Le rapport de la sortie Badlands est enregistré au retour. Termine ou abandonne cette sortie avant de créer un checkpoint."
+    : pendingTrophyCommit ? "Un rite attend sa sauvegarde : réessayez ou exportez son résultat avant de quitter."
     : pendingHuntResult || saveFailure ? "La progression principale attend sa sauvegarde. Réessayez avant de créer un checkpoint."
     : ["homeworld-expedition", "glass-desert-expedition"].includes(screen) ? "Rapportez ou quittez l’expédition avant de sauvegarder son retour. Une expédition non rapportée n’est pas un checkpoint."
     : screen === "mission" ? "Suspendez la chasse depuis sa pause pour enregistrer un checkpoint manuel ou changer de partie." : null;
   const saveManagedCheckpoint = useCallback(async (kind: "manual" | "auto", index?: number, expectedRevision?: number): Promise<boolean> => {
+    if (screen === "badlands-native" && badlandsNativePlayingV1) return false;
     if (pendingTrophyCommitRef.current || !sessionAliveRef.current || !hydrated || campaignOperationRef.current || archiveTransferBusy || pendingHuntResult || (saveFailure && !((screen === "prologue" || screen === "youth-training" || screen === "solo-v66" || screen === "solo-v67" || screen === "solo-v68" || screen === "solo-v69" || screen === "solo-v70" || screen === "solo-v90") && nurseryPersistenceHealthyRef.current))) return false;
     const catalog = kind === "manual" ? campaignCatalog : loadCampaignSlots();
     const slot = catalog?.slots.find(item => item.id === entry.slotId);
@@ -6973,7 +6997,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
       if (sessionAliveRef.current) setCampaignSaveMessage(error instanceof Error ? error.message : "Sauvegarde non confirmée. Aucun changement de partie effectué.");
       return false;
     } finally { campaignOperationRef.current = false; if (sessionAliveRef.current) setCampaignSaveBusy(false); }
-  }, [archiveTransferBusy, campaignCatalog, campaignLocation, campaignMenuSceneKey, entry.slotId, hydrated, pendingHuntResult, saveFailure, screen]);
+  }, [archiveTransferBusy, campaignCatalog, campaignLocation, campaignMenuSceneKey, entry.slotId, hydrated, pendingHuntResult, saveFailure, screen, badlandsNativePlayingV1]);
   const latestCampaignCheckpointRef = useRef(saveManagedCheckpoint);
   useEffect(() => { latestCampaignCheckpointRef.current = saveManagedCheckpoint; }, [saveManagedCheckpoint]);
   useEffect(() => {
@@ -6982,6 +7006,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     return () => window.clearTimeout(timer);
   }, [campaignLocation, hydrated]);
   const returnToMainMenu = useCallback(async () => {
+    if (screen === "badlands-native" && badlandsNativePlayingV1) { setToast("Termine ou abandonne la sortie Badlands puis enregistre son rapport."); return; }
     if(screen==="clan-war"&&!warHeroExitReadyRef.current){setToast("Mets le raid en pause puis sauvegarde-le, ou ordonne son repli, avant de quitter la guerre.");return;}
     if (pendingTrophyCommitRef.current) { setCampaignSaveMessage("Rite non confirmé : réessayez sa sauvegarde ou exportez son résultat avant de quitter."); return; }
     if (!sessionAliveRef.current) { onMainMenu(); return; }
@@ -6991,7 +7016,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     // Invalidate synchronous and delayed child callbacks BEFORE removing the tree.
     sessionAliveRef.current = false; activeHuntSessionRef.current = null; ++archiveSelectionRef.current;
     onMainMenu();
-  }, [checkpointBlockedReason, onMainMenu, saveManagedCheckpoint, screen]);
+  }, [checkpointBlockedReason, onMainMenu, saveManagedCheckpoint, screen, badlandsNativePlayingV1]);
   useEffect(() => {
     if (!hydrated || !sessionAliveRef.current) return;
     const timer = window.setInterval(() => {
@@ -7045,7 +7070,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
   // chronicle, never to buttons behind the film-departure confirmation.
   const menuGamepadEnabled = temporalDecisionOpen || Boolean(archiveRecoveryIssue) ||
     (!trophyWorkshop && !trophyTutorialOpen && (settingsOpen || Boolean(pendingHuntResult) ||
-    !["prologue", "youth-training", "solo-v66", "solo-v67", "solo-v68", "solo-v69", "solo-v70", "solo-v90", "homeworld-region-v68", "homeworld-passage-v67", "game-reserve", "reserve-command", "mobility", "mission", "deck", "ship", "clan-ship", "wolf-castle", "planet-arrival", "buried-cradle", "map", "medbay", "training", "pit", "pit-narrative", "mausoleum", "homeworld", "homeworld-expedition", "glass-desert-expedition"].includes(screen)));
+    !(screen === "badlands-native" && badlandsNativePlayingV1) && !["prologue", "youth-training", "solo-v66", "solo-v67", "solo-v68", "solo-v69", "solo-v70", "solo-v90", "homeworld-region-v68", "homeworld-passage-v67", "game-reserve", "reserve-command", "mobility", "mission", "deck", "ship", "clan-ship", "wolf-castle", "planet-arrival", "buried-cradle", "map", "medbay", "training", "pit", "pit-narrative", "mausoleum", "homeworld", "homeworld-expedition", "glass-desert-expedition"].includes(screen)));
   const conservationPadButtonsV112=normalizeHuntAccessibilityV112(save.settings.huntAccessibility).gamepadButtons;
   const conservationPadActiveV112=!temporalDecisionOpen&&!trophyTutorialOpen&&!settingsOpen&&!pendingHuntResult&&!archiveRecoveryIssue&&(screen==="armory"||screen==="trophies");
   useMenuGamepad(gameShellRef, menuGamepadEnabled&&!warHeroOwnsInput, `${screen}:${settingsOpen}:${Boolean(pendingHuntResult)}:${Boolean(archiveRecoveryIssue)}:${warHeroOwnsInput}:${temporalDecisionOpen}`, menuBack,
@@ -7796,6 +7821,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
               </section>}
                 suspended={screen !== "homeworld" || settingsOpen || trophyWorkshop !== null || regionHuntActiveV1}
                 onRegionHuntV1={startRegionHuntV1} regionHuntIdsV1={HOMEWORLD_REGION_HUNT_IDS_V1}
+                onBadlandsCoastV1={() => startBadlandsNativeV1("homeworld")}
                 kennelLockedByHunt={!!resumableHunt}
                 onKennelActionV147={action => {
                   if (resumableHunt || activeHuntSessionRef.current) {
@@ -8864,6 +8890,13 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
               gamepadButtons={conservationPadButtonsV112} onClose={menuBack}
                   disabled={settingsOpen||archiveTransferBusy||!!archiveRecoveryIssue||campaignSaveBusy} onAction={performConservationActionV112}/>
                 <p>Emport de l’armure : {capacityForArmorV112(save.loadout.armorId).massKg} kg / {capacityForArmorV112(save.loadout.armorId).volumeUnits} volumes. Au maximum : déplacement −32 %, saut −16 %, effort d’escalade +60 %, bruit +80 %. Une partie trop lourde reste sur la proie.</p>
+                <ArmorySection title="Badlands · Yautja Prime">
+                  <p>Le Littoral des Strates prolonge le Désert de Verre sur Yautja Prime. Tu peux aussi partir depuis son seuil dans le monde natal. Ton chasseur, tes armes et tes équipements restent ceux de ta campagne.</p>
+                  {badlandsBaseDepartureRefusalV1(save) && <p>{badlandsBaseDepartureRefusalV1(save)}</p>}
+                  {save.badlandsNativeV1 && <p>{save.badlandsNativeV1.victories} retour(s) réussi(s) · {save.badlandsNativeV1.scans} scan(s) conservé(s) dans le journal Badlands.</p>}
+                  <button type="button" className="button" data-badlands-native-open disabled={hubLocation !== "homeworld" || settingsOpen || archiveTransferBusy || !!archiveRecoveryIssue || campaignSaveBusy || !!resumableHunt || badlandsNativePlayingV1 || !!badlandsBaseDepartureRefusalV1(save)}
+                    onClick={() => startBadlandsNativeV1("armory")}>Préparer la chasse sur Yautja Prime</button>
+                </ArmorySection>
                 <ProducedArsenalSection save={save} onEquip={selectProducedArsenal}
                   disabled={settingsOpen || archiveTransferBusy || !!archiveRecoveryIssue || campaignSaveBusy} />
                 <ArmorySection title="Armes de chasse">
@@ -10203,6 +10236,28 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
 
       {settingsDialogR1EE}
 
+      {screen === "badlands-native" && <Suspense fallback={<DeferredGameScreen />}>
+        <BadlandsNativeHuntV1 key={save.createdAt} save={save} onSound={playGameplaySound}
+          suspended={settingsOpen || archiveTransferBusy || Boolean(archiveRecoveryIssue) || campaignSaveBusy}
+          returnLabel={badlandsNativeReturnV1 === "homeworld" ? "au seuil du Désert de Verre" : "à l’armurerie"}
+          onActivity={setBadlandsNativePlayingV1} onExit={() => go(badlandsNativeReturnV1)}
+          onEquip={modelId => {
+            const current = saveRef.current;
+            if (!sessionAliveRef.current || current.createdAt !== entry.ownerCreatedAt || badlandsNativePlayingV1 ||
+                settingsOpen || archiveTransferBusy || archiveRecoveryIssue || campaignSaveBusy ||
+                !BADLANDS_NATIVE_ARSENAL_IDS_V1.some(id => id === modelId) || !badlandsEquipmentEraV1(current).available) return false;
+            const choice = equipProducedArsenal(current, modelId);
+            if (!choice.ok) return false;
+            return persistSocialProgress({ loadout: choice.save.loadout, appearance: choice.save.appearance });
+          }}
+          onReport={result => {
+            const current = saveRef.current;
+            if (!sessionAliveRef.current || current.createdAt !== entry.ownerCreatedAt || settingsOpen || archiveTransferBusy || archiveRecoveryIssue || campaignSaveBusy) return false;
+            const patch = badlandsNativeReportSavePatchV1(current, result);
+            if (!patch || !persistSocialProgress(patch)) return false;
+            setBadlandsNativePlayingV1(false); setScreen(badlandsNativeReturnV1); return true;
+          }} />
+      </Suspense>}
       {regionHuntActiveV1 && regionHuntV1 && (
         <Suspense fallback={<p role="status">Le sentier de chasse se dessine…</p>}>
           <HomeworldRegionHuntFromSaveV1 key={regionHuntV1.owner + ":" + regionHuntV1.regionId + ":" + regionHuntV1.seed} save={save}

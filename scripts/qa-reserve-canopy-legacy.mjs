@@ -6,14 +6,15 @@ import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
-// Read-only gameplay audit against the final habitat-v1 reference. Generated
+// Read-only gameplay audit against an exact frozen reference. Generated
 // evidence goes only to the explicitly requested report location.
 // Usage: node scripts/qa-reserve-canopy-legacy.mjs <report.json> [baseline-commit]
 const root = path.resolve(fileURLToPath(new URL('../', import.meta.url)));
 if (!process.argv[2]) throw Error('Usage: node scripts/qa-reserve-canopy-legacy.mjs <report.json> [baseline-commit]');
 const reportFile = path.resolve(process.argv[2]);
 const ref = process.argv[3] ?? 'fc15b58065195598bda4ba33f1a8494380b34bd2';
-const includeCanopy = process.argv.includes('--include-canopy');
+const includeContinuation = process.argv.includes('--include-continuation');
+const includeCanopy = process.argv.includes('--include-canopy') || includeContinuation;
 if (!/^[a-f0-9]{40}$/i.test(ref)) throw Error('Baseline must be an exact 40-character commit SHA.');
 const requirePackage = createRequire(path.join(root, 'package.json'));
 const ts = requirePackage('typescript');
@@ -53,6 +54,7 @@ function source(revision) {
     v1: get('systems/reserveHuntSimulationV1.ts'), v2: get('systems/reserveHuntSimulationV2.ts'),
     tactics: get('systems/reserveHuntTacticsV1.ts'), habitat: get('systems/reserveHuntHabitatV1.ts'),
     ...(includeCanopy ? { canopy: get('systems/reserveHuntCanopyV1.ts') } : {}),
+    ...(includeContinuation ? { rescue: get('systems/reserveHuntRescueV1.ts') } : {}),
     data: get('systems/reserveHuntHabitatWorldsV1.ts'), worlds: get('systems/reserveHuntWorldsV2.ts'),
     domain: get('systems/reserveHuntV1.ts'), saves: get('save.ts'), catalogue: get('systems/reserveHuntCatalogueV1.ts'),
     count: () => cache.size,
@@ -61,7 +63,7 @@ function source(revision) {
 }
 const baseline = source(ref), current = source(null);
 const report = { baseline: ref, current: execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8' }).trim(),
-  comparesWorkingTree: true, includeCanopy, startedAt, harnessSha256: sha256(fs.readFileSync(fileURLToPath(import.meta.url))),
+  comparesWorkingTree: true, includeCanopy, includeContinuation, startedAt, harnessSha256: sha256(fs.readFileSync(fileURLToPath(import.meta.url))),
   scenarios: [], comparedSnapshots: 0, effectiveTicks: 0, pass: false };
 function create(api, worldId, contract, supports = true) {
   const draft = { ...api.domain.createReserveHuntV1('audit-owner').draft, worldId, headStartSeconds: 0,
@@ -74,9 +76,11 @@ function create(api, worldId, contract, supports = true) {
       { id: 'ally:hound', kind: 'hound', name: 'Molosse', maxHealth: 100 },
       { id: 'ally:mount', kind: 'mount', name: 'Monture', maxHealth: 200 }] : [] });
   if (contract !== 'v1') f = api.v2.upgradeReserveHuntFieldV2(f);
-  if (['tactics-v1', 'habitat-v1', 'habitat-v2'].includes(contract)) f = api.tactics.enableReserveHuntTacticsV1(f);
-  if (contract === 'habitat-v1' || contract === 'habitat-v2') f = api.habitat.enableReserveHuntHabitatV1(f);
-  if (contract === 'habitat-v2') f = api.canopy.enableReserveHuntCanopyV1(f);
+  if (['tactics-v1', 'habitat-v1', 'habitat-v2', 'habitat-v3', 'support-rescue-v1'].includes(contract)) f = api.tactics.enableReserveHuntTacticsV1(f);
+  if (['habitat-v1', 'habitat-v2', 'habitat-v3', 'support-rescue-v1'].includes(contract))
+    f = api.habitat.enableReserveHuntHabitatV1(f, contract === 'habitat-v3' || contract === 'support-rescue-v1' ? 2 : 1);
+  if (['habitat-v2', 'habitat-v3', 'support-rescue-v1'].includes(contract)) f = api.canopy.enableReserveHuntCanopyV1(f);
+  if (contract === 'support-rescue-v1') f = api.rescue.enableReserveHuntRescueV1(f);
   return f;
 }
 function scenario(name, build, run) {
@@ -86,7 +90,8 @@ function scenario(name, build, run) {
     assert.equal(JSON.stringify(right), JSON.stringify(left), name + ' differs at tick ' + left.tick);
     assert(baseline.v1.reserveHuntFieldValidV1(left), name + ' baseline invalid at ' + left.tick);
     assert(current.v1.reserveHuntFieldValidV1(right), name + ' current invalid at ' + right.tick);
-    assert(!right.hybrid?.rescue, 'Old sortie acquired new rescue rules');
+    if (!includeContinuation) assert(!right.hybrid?.rescue, 'Old sortie acquired new rescue rules');
+    assert(right.hybrid?.habitat?.version !== 3, 'Old sortie acquired the extended terrain catalogue');
     if (!includeCanopy) assert(!right.hybrid?.canopy, 'Old sortie acquired new optional extension');
     stats.snapshots++; report.comparedSnapshots++;
   }
@@ -128,7 +133,7 @@ function place(f, api, actorId, sceneId, point) {
   return f;
 }
 try {
-  for (const world of ['vharuun', 'avar-kesh', 'khar-duun', 'iskhel']) for (const contract of ['v1', 'v2', 'tactics-v1', 'habitat-v1', ...(includeCanopy ? ['habitat-v2'] : [])]) {
+  for (const world of ['vharuun', 'avar-kesh', 'khar-duun', 'iskhel']) for (const contract of ['v1', 'v2', 'tactics-v1', 'habitat-v1', ...(includeCanopy ? ['habitat-v2'] : []), ...(includeContinuation ? ['habitat-v3', 'support-rescue-v1'] : [])]) {
     scenario(world + ':' + contract, api => create(api, world, contract), s => {
       for (let n = 0; n < 360; n++) {
         const input = n < 120 ? {} : { move: Math.floor(n / 45) % 3 - 1, moveY: Math.floor(n / 60) % 3 - 1,
@@ -176,6 +181,29 @@ try {
     s.step(); assert(s.get().hybrid.habitat.actors['prey:5'].traversal, 'Old hostile starts real climb');
     s.step({}, 42); assert(s.get().hybrid.habitat.actors['prey:5'].perchId, 'Old hostile is perched');
     s.step({}, 250); assert.equal(s.get().hybrid.habitat.actors['prey:5'].perchId, null, 'Old hostile eventually descends');
+  });
+  if (includeContinuation) scenario('vharuun:support-rescue-v1:interruption-and-retreat', api => create(api, 'vharuun', 'support-rescue-v1'), s => {
+    // Explicit deterministic simulation fixture, distinct from the played
+    // campaign/browser receipts. Both implementations receive identical actors.
+    s.amend(f => { for (const prey of f.prey) prey.status = 'escaped'; return f; });
+    s.step({}, 210);
+    s.amend(f => {
+      f = structuredClone(f);
+      Object.assign(f.player, { x: 300, y: 520, hp: 100, cooldown: 0, cloak: false, mounted: false });
+      Object.assign(f.hybrid.player, { z: 0, vz: 0, grounded: true, lastSafeX: 300, lastSafeY: 520, previousInteract: false });
+      const patient = f.supports[0], at = f.hybrid.actors[patient.id];
+      Object.assign(patient, { x: 330, y: 520, hp: 0, status: 'down', cooldown: 0 });
+      Object.assign(at, { sceneId: f.hybrid.sceneId, z: 0, vz: 0, grounded: true, lastSafeX: 330, lastSafeY: 520, route: [], routeGoal: '', routeTick: f.tick });
+      return f;
+    });
+    const held = { rescue: true, interact: true, capture: true, extract: true };
+    s.step(held, 20); assert.equal(s.get().hybrid.rescue.attempt.progress, 20);
+    s.step(); assert.equal(s.get().hybrid.rescue.attempt, null);
+    s.step(held, 60); assert.equal(s.get().supports[0].hp, 20);
+    s.step(held, 180);
+    assert.equal(s.get().phase, 'hunt', 'The historic release latch still prevents a second interaction');
+    assert.equal(s.get().supports[0].status, 'extracted', 'The same historic support reaches the shuttle');
+    s.step(); assert.equal(s.get().hybrid.rescue.awaitRelease, false);
   });
   report.pass = true;
 } catch (error) {

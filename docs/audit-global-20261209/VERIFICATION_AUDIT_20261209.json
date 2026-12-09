@@ -1,53 +1,86 @@
 {
+  "schema": "yautja-audit-workbook-verification/v2",
   "date": "2026-12-09",
-  "scope": "Dated revision of the actual XLSX; no native Excel execution.",
-  "source": {
+  "scope": "Append-only Actualisation sheet and documentary delta; no game tests or native Excel execution.",
+  "integration_snapshot": "94bd52a57dbb571f6382a68923d9041c64fff967",
+  "previous_revision": {
+    "commit": "4be0fc43143527d56f9b1b6400baa9640f840259",
+    "local_equivalent_commit": "a5aec668a06b50ed066118d407dd15e8b5d38e3a",
+    "same_tree_verified": true,
+    "tree": "5b142f0c6db76ef75bd6cf500ad639f64e0b0a5a",
+    "path": "docs/audit-global-20261209/AUDIT_PRIORITES_YAUTJA_20261209.xlsx",
+    "sha256": "31ae71be0b43bbc52295a82f9d4842d89e499e1a7a85b5c2b1acdca301c4e82c",
+    "git_blob": "cd908c666be6e7e85bcf1d2ad2821fc60020dd61",
+    "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/4be0fc43143527d56f9b1b6400baa9640f840259/docs/audit-global-20261209/AUDIT_PRIORITES_YAUTJA_20261209.xlsx",
+    "historical_integration_commit": "8ede58f567779ba1f728babbff3266a0b33d5d14",
+    "historical_source_pr_count": 25
+  },
+  "historical_source": {
     "path": "docs/audit-global-20261208/AUDIT_PRIORITES_YAUTJA_REPRISE_20261208.xlsx",
     "sha256": "ec83aa4a15567e5cd0ca171c1e031d6d4323d874266206d81c13e6ee29fdd878"
   },
   "result": {
     "path": "docs/audit-global-20261209/AUDIT_PRIORITES_YAUTJA_20261209.xlsx",
-    "sha256": "31ae71be0b43bbc52295a82f9d4842d89e499e1a7a85b5c2b1acdca301c4e82c",
-    "bytes": 25544
+    "sha256": "4863549c13704fba76cf63c9f3e904159bcdf0ae3c666c0fe1264deb13c10ff3",
+    "bytes": 35065
   },
   "checks": {
-    "sheet_order_preserved": true,
+    "sheet_order_preserved_and_actualisation_appended": true,
+    "previous_four_sheet_values_preserved": true,
     "historical_campaign_sheet_values_preserved": true,
     "campaign_rows_preserved": 68,
-    "formulas_preserved": 4,
+    "campaign_statuses_preserved": {
+      "Raccordé": 67,
+      "Mission partielle": 1
+    },
+    "priorities_preserved": 10,
+    "historical_formulas_preserved": 4,
+    "new_formula": "Actualisation!C5=COUNTA(B35:B60)",
+    "total_formulas": 5,
     "formula_caches": {
       "missions": 68,
       "connected": 67,
       "partial": 1,
-      "priorities": 10
+      "priorities": 10,
+      "source_prs": 26
     },
-    "sensitivity": {
-      "computed": {
-        "missions": 68,
-        "connected": 67,
-        "partial": 1,
-        "priorities": 10
-      },
-      "changedCounts": [
-        66,
-        2
+    "source_count_sensitivity": {
+      "historical": [
+        [
+          "Missions",
+          68,
+          "Raccordées au 3 décembre",
+          67
+        ],
+        [
+          "Partielle",
+          1,
+          "Priorités proposées",
+          10
+        ]
       ],
-      "restored": true,
-      "campaignRowsPreserved": 68,
-      "formulasPreserved": 4,
-      "nativeExcelExecution": false
+      "sourcePrCount": 26,
+      "sourcePrCountWithOneRemoved": 25,
+      "restored": true
     },
-    "historic_native_links_preserved": 52,
-    "new_native_links": 10,
-    "total_native_links": 62,
+    "previous_native_links_preserved": 62,
+    "new_native_links": 11,
+    "total_native_links": 73,
+    "calculation_settings_preserved": true,
+    "previous_print_scopes_and_freeze_panes_preserved": true,
+    "new_print_scope": "Actualisation!B2:F75",
+    "rendered_and_reviewed": [
+      "Actualisation!B2:F14",
+      "Actualisation!B16:F27",
+      "Actualisation!B32:F41",
+      "Actualisation!B62:F75"
+    ],
+    "native_excel_execution": false,
     "formula_checker": "passed",
     "style_checker": "passed",
-    "rendered_and_reviewed": [
-      "Priorités!B2:E19",
-      "Constats!B5:F10",
-      "Sources!B60:G70"
-    ],
-    "native_excel_execution": false
+    "print_layout_checker": "passed",
+    "formulas_preserved": 4,
+    "validator_receipt": "ACTUALISATION_WORKBOOK_CHECKS_20261209.json"
   },
   "calculation_settings": {
     "calcMode": "autoNoTable",

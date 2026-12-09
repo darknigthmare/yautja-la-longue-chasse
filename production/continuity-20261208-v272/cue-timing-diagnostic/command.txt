@@ -1,0 +1,2 @@
+node scripts/diagnose-isles-cue-timing-v272.mjs
+Observation before V272 application edits; four deterministic cases, not the cause of the V271 browser timeout.

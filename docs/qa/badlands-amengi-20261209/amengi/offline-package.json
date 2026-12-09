@@ -1,0 +1,22 @@
+{
+  "schema": "yautja.amengi.offline-package-check.v2",
+  "date": "2026-12-09",
+  "verified": true,
+  "archiveSha256": "49ad6730fcc967f48582710620961cea931d408ee5d38f7a3a5fd4f4902e7b40",
+  "entries": 49,
+  "packagePngsMatchingMasters": 20,
+  "retainedOriginalPngs": 12,
+  "archivedPreviousOriginalPngs": 8,
+  "originalPngOpenedInChromium": "AME-P03",
+  "includes": [
+    "GALERIE_AMENGI.html",
+    "BIBLE_AMENGI.pdf",
+    "BIBLE_AMENGI.md",
+    "campaigns.json",
+    "REVUE_APPARENCES_20261209.md",
+    "appearance-references.json"
+  ],
+  "networkRequired": false,
+  "externalRequests": [],
+  "pageErrors": []
+}

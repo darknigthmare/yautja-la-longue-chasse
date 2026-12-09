@@ -1,0 +1,57 @@
+{
+  "createdAt": "2026-12-09T09:28:50.048045+00:00",
+  "files": [
+    "app/game/EarthCongoVoiceBank.tsx",
+    "app/game/HuntCanvas.tsx",
+    "app/game/systems/carcassTransportV277.ts",
+    "app/game/systems/huntBloodV270.ts",
+    "app/game/systems/huntRitualPresentationV270.ts",
+    "scripts/qa-biomask-continuity-v277.mjs",
+    "scripts/qa-hunt-feedback-mounted-v277.mjs",
+    "scripts/qa-hunt-ritual-visibility-v277.mjs",
+    "tests/browser/hunt-feedback-mounted-v277.fixture.jsx",
+    "tests/browser/hunt-ritual-visibility-v277.fixture.jsx",
+    "tests/hunt-blood-motion-preference-v277.test.mjs",
+    "tests/hunt-carcass-transport-v277.test.mjs",
+    "tests/hunt-ritual-reattach-v275.test.mjs",
+    "tests/hunt-ritual-visibility-v277.test.mjs"
+  ],
+  "sourceSha256": {
+    "app/game/EarthCongoVoiceBank.tsx": "9d1e9ba69b1d9b32cc0f9ce9c207b74e1aa02dd6d58402330a190ce8d28ac164",
+    "app/game/HuntCanvas.tsx": "0eec059e5af333280e981570c8ef8aabaa2412b34bfe2e0ab60ebc422c3bd8af",
+    "app/game/systems/carcassTransportV277.ts": "b1743287769de3034f41a6a3c91d8dc1b46206a523db2d800bfccb851d1d9fb1",
+    "app/game/systems/huntBloodV270.ts": "389c96d80983bda4a2613b76258dd67f78be888cd9ec3c36ae3a8436ead9fb72",
+    "app/game/systems/huntRitualPresentationV270.ts": "cf3acd38d871da6bd76b5eaca202aee7b74fa2ef2fae72dcd67e66e16f1d2e6d",
+    "scripts/qa-biomask-continuity-v277.mjs": "030825508cb1891f3829247b795676981a5f8695bd5b89e06514ab0f0b7d22fe",
+    "scripts/qa-hunt-feedback-mounted-v277.mjs": "0dc955c382af1b85dfcbc113e4955071fa9597a93bf1856fc287263bd1f39f57",
+    "scripts/qa-hunt-ritual-visibility-v277.mjs": "35ebf33c3b09f5a79f24d5310c23bcd75c75446bdb8750d9e45980c57da494be",
+    "tests/browser/hunt-feedback-mounted-v277.fixture.jsx": "9376947a1346b9c84d3d6d6cb7db1c3a5c07a32d4bd5d00de06353b45749d2fc",
+    "tests/browser/hunt-ritual-visibility-v277.fixture.jsx": "04d30ca47a9e15afbd4d2ea1cc4f4a49536c6478c9e390e0bdfadf66ad405f42",
+    "tests/hunt-blood-motion-preference-v277.test.mjs": "40aea1b887eb40cb966be549820df8323f55cff565e690cfc686ab18c976e993",
+    "tests/hunt-carcass-transport-v277.test.mjs": "309da324fd2ef3c97875ab8a9bc3cf1b85e58dd6db28f0021f712aff7e61f561",
+    "tests/hunt-ritual-reattach-v275.test.mjs": "8cbfe76b620644ea8a3b4794f75123f28493cb4840bcbe1d0dd2932c0d88e63e",
+    "tests/hunt-ritual-visibility-v277.test.mjs": "af4bfb23d48e0c87eb23c34a1111ae35ce7fca7fd9ba180c3a494c8e22335973"
+  },
+  "changedDuringRun": [],
+  "exitCode": 0,
+  "errors": 0,
+  "warnings": 1,
+  "messages": [
+    {
+      "file": "app/game/EarthCongoVoiceBank.tsx",
+      "messages": [
+        {
+          "ruleId": "@next/next/no-img-element",
+          "severity": 1,
+          "message": "Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element",
+          "line": 193,
+          "column": 11,
+          "nodeType": "JSXOpeningElement",
+          "endLine": 193,
+          "endColumn": 106
+        }
+      ]
+    }
+  ],
+  "passed": true
+}

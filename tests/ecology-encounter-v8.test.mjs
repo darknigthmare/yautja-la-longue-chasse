@@ -21,13 +21,15 @@ async function loadTsModule(relativePath, injected = {}) {
     exports: loadedModule.exports,
     require(specifier) {
       if (specifier === "./ecologyV8") return injected.ecology;
+      if (specifier === "./badlandsFaunaV1.ts") return injected.badlands;
       throw new Error(`Unexpected import: ${specifier}`);
     },
   });
   return loadedModule.exports;
 }
 
-const ecology = await loadTsModule("app/game/ecologyV8.ts");
+const badlands = await loadTsModule("app/game/badlandsFaunaV1.ts");
+const ecology = await loadTsModule("app/game/ecologyV8.ts", { badlands });
 const encounters = await loadTsModule("app/game/ecologyEncounterV8.ts", {
   ecology,
 });

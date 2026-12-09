@@ -17,6 +17,7 @@ import EnemyTrophyPreview from "./EnemyTrophyPreview";
 import YautjaTranslationV67 from "./YautjaTranslationV67";
 import HomeworldFaunaCatalogueV77 from "./HomeworldFaunaCatalogueV77";
 import AlienBaseArchiveV1 from "./AlienBaseArchiveV1";
+import { BADLANDS_FAUNA_V1 } from "./badlandsFaunaV1";
 
 const CATEGORY_LABELS: Record<EcologyV8Category, string> = {
   fauna: "Faune",
@@ -252,6 +253,29 @@ export default function EnemyBestiaryV8({
           );
         })}
       </div>
+      <section aria-labelledby="badlands-coast-bestiary-title" data-badlands-coast-bestiary-v1>
+        <header className="enemy-bestiary-v8-heading"><div>
+          <p className="eyebrow">Yautja Prime · Désert de Verre</p>
+          <h2 id="badlands-coast-bestiary-title">Observations du Littoral des Strates</h2>
+          <p>Les scans de la sortie côtière alimentent ces relevés.</p>
+        </div><span className="enemy-bestiary-count">
+          {BADLANDS_FAUNA_V1.filter(enemy => discoveredEnemyIdSet.has(enemy.id)).length} / {BADLANDS_FAUNA_V1.length} identifiées
+        </span></header>
+        <div className="enemy-bestiary-grid">{BADLANDS_FAUNA_V1.map(enemy => {
+          const known = discoveredEnemyIdSet.has(enemy.id);
+          return <article key={enemy.id} className={`enemy-bestiary-card category-fauna${known ? '' : ' is-locked'}`}
+            data-badlands-coast-species={enemy.id} data-discovered={known}>
+            <figure><img src={enemy.sheetPath} alt={known ? enemy.name : 'Signature biologique non identifiée'}
+              loading="lazy" decoding="async" style={{ width: '100%', height: 180, objectFit: 'contain',
+                filter: known ? undefined : 'brightness(.12) blur(4px)' }} /></figure>
+            <div className="enemy-bestiary-card-copy"><h3>{known ? enemy.name : 'Signature non identifiée'}</h3>
+              <p>{known ? enemy.behavior : 'Scanner cette forme de vie sur le littoral et enregistrer le rapport de sortie.'}</p>
+              {known && <dl><div><dt>Présence</dt><dd>Littoral des Strates</dd></div>
+                <div><dt>Menace</dt><dd>{enemy.threat}/4</dd></div></dl>}
+            </div>
+          </article>;
+        })}</div>
+      </section>
       <HomeworldFaunaCatalogueV77 />
       <AlienBaseArchiveV1 />
     </section>

@@ -4,12 +4,14 @@ import { readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import test from "node:test";
 import { build } from "esbuild";
+import { confirmedBadlandsEraFixtureV1 } from './helpers/badlands-era-fixture-v1.mjs';
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const raw = JSON.parse(await readFile(root + "app/game/data/producedArsenal.json", "utf8"));
 const bundle = await build({
   stdin: { contents: `
     export * from "./app/game/producedArsenal.ts";
+    export { createSpaceRoutesV159, SPACE_ROUTES_V159 } from "./app/game/systems/spaceRoutesV159.ts";
     export { WEAPONS, WEAPON_BY_ID, GEAR, PRODUCED_WEAPON_FAMILY_IDS } from "./app/game/data.ts";
     export { effectiveWeaponStats } from "./app/game/systems/arsenal.ts";
     export { resolveHunterWeaponAttack, hunterMeleeWeaponFor, hunterWeaponUsesHandAim,
@@ -23,6 +25,7 @@ const m = await import("data:text/javascript;base64," + Buffer.from(bundle.outpu
 
 function saveFixture() {
   return {
+    ...confirmedBadlandsEraFixtureV1(m),
     ownerMarker: "do-not-replace",
     inventory: {
       unlockedWeaponIds: m.WEAPONS.map(weapon => weapon.id),

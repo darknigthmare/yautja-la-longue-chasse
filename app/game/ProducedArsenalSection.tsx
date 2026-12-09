@@ -70,7 +70,8 @@ function ProducedArsenalCard({ entry, save, disabled, onEquip, viewId, onView }:
       disabled={disabled || equipped || !!unavailable} onClick={() => onEquip(entry.id)}>
       {equipped ? "Équipé" : unavailable === "locked" ? save.profile.honor < equipment.unlock.minimumHonor
         ? `${equipment.unlock.minimumHonor} honneur requis` : "Famille à débloquer en campagne"
-        : unavailable === "capacity-exceeded" ? "Emport de l’armure insuffisant" : "Équiper"}
+        : unavailable === "capacity-exceeded" ? "Emport de l’armure insuffisant"
+          : unavailable === "era-unavailable" ? "Âge lointain à atteindre" : "Équiper"}
     </button>
     <details className={styles.details}>
       <summary>Référence et variantes</summary>

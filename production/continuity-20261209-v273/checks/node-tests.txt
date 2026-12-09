@@ -1,0 +1,412 @@
+TAP version 13
+# Subtest: transformed sources preserve all original bytes and reject ambiguous anchors
+ok 1 - transformed sources preserve all original bytes and reject ambiguous anchors
+  ---
+  duration_ms: 41.663972
+  type: 'test'
+  ...
+# Subtest: fixed windows count only completed renders and keep texture requests separate from callbacks
+ok 2 - fixed windows count only completed renders and keep texture requests separate from callbacks
+  ---
+  duration_ms: 11.72
+  type: 'test'
+  ...
+# Subtest: a stale render accumulator cannot create a complete sample
+ok 3 - a stale render accumulator cannot create a complete sample
+  ---
+  duration_ms: 2.307941
+  type: 'test'
+  ...
+# Subtest: texture callback wrapper forwards exceptions without swallowing them
+ok 4 - texture callback wrapper forwards exceptions without swallowing them
+  ---
+  duration_ms: 1.861936
+  type: 'test'
+  ...
+# Subtest: departed and superseded native decodes dispose instead of resurrecting a hunter
+ok 5 - departed and superseded native decodes dispose instead of resurrecting a hunter
+  ---
+  duration_ms: 8.393601
+  type: 'test'
+  ...
+# Subtest: global decoder bound survives rapid leave and rejoin
+ok 6 - global decoder bound survives rapid leave and rejoin
+  ---
+  duration_ms: 4.755981
+  type: 'test'
+  ...
+# Subtest: a failed native decode stays in fallback until appearance changes
+ok 7 - a failed native decode stays in fallback until appearance changes
+  ---
+  duration_ms: 1.315165
+  type: 'test'
+  ...
+# Subtest: a cue-free pose cannot spend the following source-paced flash slot in a received batch
+ok 8 - a cue-free pose cannot spend the following source-paced flash slot in a received batch
+  ---
+  duration_ms: 6.892735
+  type: 'test'
+  ...
+# Subtest: a new facial fallback cue can follow a cue-free pose, while optics and face share the actual cue budget
+ok 9 - a new facial fallback cue can follow a cue-free pose, while optics and face share the actual cue budget
+  ---
+  duration_ms: 0.887629
+  type: 'test'
+  ...
+# Subtest: new-cue flood remains bounded to 25ms and duplicate or cue-free poses do not move that budget
+ok 10 - new-cue flood remains bounded to 25ms and duplicate or cue-free poses do not move that budget
+  ---
+  duration_ms: 1.751279
+  type: 'test'
+  ...
+# Subtest: baseline and stale event IDs stay consumed without spending the next genuine live cue slot
+ok 11 - baseline and stale event IDs stay consumed without spending the next genuine live cue slot
+  ---
+  duration_ms: 4.042304
+  type: 'test'
+  ...
+# Subtest: a newer fresh flash survives slow simulation and removal/re-equip without being ordered by its old simulation anchor
+ok 12 - a newer fresh flash survives slow simulation and removal/re-equip without being ordered by its old simulation anchor
+  ---
+  duration_ms: 3.555725
+  type: 'test'
+  ...
+# Subtest: a 700ms source-aged flash is dark even when simulation advanced only 250ms and the current pose is fresh
+ok 13 - a 700ms source-aged flash is dark even when simulation advanced only 250ms and the current pose is fresh
+  ---
+  duration_ms: 0.658325
+  type: 'test'
+  ...
+# Subtest: stale presentation cancels native optics and return of fresh pose cannot revive the consumed source flash
+ok 14 - stale presentation cancels native optics and return of fresh pose cannot revive the consumed source flash
+  ---
+  duration_ms: 1.394127
+  type: 'test'
+  ...
+# Subtest: a negative sentinel clears a still-young native pulse without reopening its event watermark
+ok 15 - a negative sentinel clears a still-young native pulse without reopening its event watermark
+  ---
+  duration_ms: 0.273054
+  type: 'test'
+  ...
+# Subtest: the actual layered-body render guard preserves the factory optical clock across its second mask binding
+ok 16 - the actual layered-body render guard preserves the factory optical clock across its second mask binding
+  ---
+  duration_ms: 677.881341
+  type: 'test'
+  ...
+# Subtest: pause, death and mask removal consume both active and newly received flashes without replay on recovery
+ok 17 - pause, death and mask removal consume both active and newly received flashes without replay on recovery
+  ---
+  duration_ms: 4.747908
+  type: 'test'
+  ...
+# Subtest: invalid optical times fail closed and consume the rejected event, while local frames use scene time by default
+ok 18 - invalid optical times fail closed and consume the rejected event, while local frames use scene time by default
+  ---
+  duration_ms: 0.370608
+  type: 'test'
+  ...
+# Subtest: zone scopes release real instanced objects while all eight shared shapes survive until their final owner
+ok 19 - zone scopes release real instanced objects while all eight shared shapes survive until their final owner
+  ---
+  duration_ms: 8.91812
+  type: 'test'
+  ...
+# Subtest: skinned clones free private materials and bone textures without invalidating their sibling or cached template
+ok 20 - skinned clones free private materials and bone textures without invalidating their sibling or cached template
+  ---
+  duration_ms: 4.109949
+  type: 'test'
+  ...
+# Subtest: texture maps and shader uniform arrays share one disposal despite repeated material references
+ok 21 - texture maps and shader uniform arrays share one disposal despite repeated material references
+  ---
+  duration_ms: 0.577515
+  type: 'test'
+  ...
+# Subtest: shared ImageBitmap data closes once after its textures, while the global Three cache retains its own bitmap
+ok 22 - shared ImageBitmap data closes once after its textures, while the global Three cache retains its own bitmap
+  ---
+  duration_ms: 0.517515
+  type: 'test'
+  ...
+# Subtest: a departed asynchronous model bind never clones, and the same pending asset remains usable by a live entity
+ok 23 - a departed asynchronous model bind never clones, and the same pending asset remains usable by a live entity
+  ---
+  duration_ms: 1.065355
+  type: 'test'
+  ...
+# Subtest: closing a model cache before its queued load starts launches no new loader
+ok 24 - closing a model cache before its queued load starts launches no new loader
+  ---
+  duration_ms: 0.255731
+  type: 'test'
+  ...
+# Subtest: late primary and run assets release every scene, texture and skeleton after scene closure
+ok 25 - late primary and run assets release every scene, texture and skeleton after scene closure
+  ---
+  duration_ms: 7.096812
+  type: 'test'
+  ...
+# Subtest: a rejected model keeps its fallback and is not fetched repeatedly in the same scene
+ok 26 - a rejected model keeps its fallback and is not fetched repeatedly in the same scene
+  ---
+  duration_ms: 0.390889
+  type: 'test'
+  ...
+# Subtest: production zone streaming preserves the four unit prop buffers through repeated unload and reload
+ok 27 - production zone streaming preserves the four unit prop buffers through repeated unload and reload
+  ---
+  duration_ms: 276.827433
+  type: 'test'
+  ...
+# Subtest: production removal releases every fallback kind and hidden originals only once
+ok 28 - production removal releases every fallback kind and hidden originals only once
+  ---
+  duration_ms: 28.924667
+  type: 'test'
+  ...
+# Subtest: production async model replacement releases material arrays, skeletons and mixer bindings without a stale attachment
+ok 29 - production async model replacement releases material arrays, skeletons and mixer bindings without a stale attachment
+  ---
+  duration_ms: 33.036786
+  type: 'test'
+  ...
+# Subtest: production scene disposal closes shadow targets once, aborts its private loader, and rejects late decodes
+ok 30 - production scene disposal closes shadow targets once, aborts its private loader, and rejects late decodes
+  ---
+  duration_ms: 20.578945
+  type: 'test'
+  ...
+# Subtest: production native attachments release remote canvases while retaining the reusable local hunter texture
+ok 31 - production native attachments release remote canvases while retaining the reusable local hunter texture
+  ---
+  duration_ms: 24.063259
+  type: 'test'
+  ...
+# Subtest: production native painter completing after scene closure is disposed without attaching
+ok 32 - production native painter completing after scene closure is disposed without attaching
+  ---
+  duration_ms: 26.665316
+  type: 'test'
+  ...
+# Subtest: native optical emission owns separate actor textures and releases them across detach, reattach and exit
+ok 33 - native optical emission owns separate actor textures and releases them across detach, reattach and exit
+  ---
+  duration_ms: 54.836531
+  type: 'test'
+  ...
+# Subtest: production marker stays technological through repeated material traversal and returns its authored colour
+ok 34 - production marker stays technological through repeated material traversal and returns its authored colour
+  ---
+  duration_ms: 52.092045
+  type: 'test'
+  ...
+# Subtest: production marker respects an explicit material override on its next frame
+ok 35 - production marker respects an explicit material override on its next frame
+  ---
+  duration_ms: 18.677868
+  type: 'test'
+  ...
+# Subtest: production vehicle updates stopped to moving to stopped on the same materials without losing its custom paint
+ok 36 - production vehicle updates stopped to moving to stopped on the same materials without losing its custom paint
+  ---
+  duration_ms: 15.098756
+  type: 'test'
+  ...
+# Subtest: production scene leaves terrain and vegetation cold while updating nearby technological markers
+ok 37 - production scene leaves terrain and vegetation cold while updating nearby technological markers
+  ---
+  duration_ms: 8.053842
+  type: 'test'
+  ...
+# Subtest: production native attachment receives each observer vision and keeps the spectral canvas outside the second material conversion
+ok 38 - production native attachment receives each observer vision and keeps the spectral canvas outside the second material conversion
+  ---
+  duration_ms: 18.87709
+  type: 'test'
+  ...
+# Subtest: hex shorthand, explicit alpha and legacy/modern RGB follow the same material response
+ok 39 - hex shorthand, explicit alpha and legacy/modern RGB follow the same material response
+  ---
+  duration_ms: 2.651239
+  type: 'test'
+  ...
+# Subtest: paint brightness cannot invent heat and original normal colours remain unchanged
+ok 40 - paint brightness cannot invent heat and original normal colours remain unchanged
+  ---
+  duration_ms: 0.451933
+  type: 'test'
+  ...
+# Subtest: additive paint retains black's zero contribution and independent alpha
+ok 41 - additive paint retains black's zero contribution and independent alpha
+  ---
+  duration_ms: 0.51263
+  type: 'test'
+  ...
+# Subtest: reused fill and stroke styles sample each drawn object's current signature
+ok 42 - reused fill and stroke styles sample each drawn object's current signature
+  ---
+  duration_ms: 5.597474
+  type: 'test'
+  ...
+# Subtest: save/restore and a return to natural vision recover exact authored styles
+ok 43 - save/restore and a return to natural vision recover exact authored styles
+  ---
+  duration_ms: 0.356073
+  type: 'test'
+  ...
+# Subtest: linear, radial and conic gradients retain geometry, stops and alpha without source mutation
+ok 44 - linear, radial and conic gradients retain geometry, stops and alpha without source mutation
+  ---
+  duration_ms: 1.875313
+  type: 'test'
+  ...
+# Subtest: adding a gradient stop invalidates only its converted variants
+ok 45 - adding a gradient stop invalidates only its converted variants
+  ---
+  duration_ms: 0.745094
+  type: 'test'
+  ...
+# Subtest: a failed draw restores source styles and the enclosing material scope
+ok 46 - a failed draw restores source styles and the enclosing material scope
+  ---
+  duration_ms: 0.34707
+  type: 'test'
+  ...
+# Subtest: gameplay rendering keeps the engaged cloak profile when the appearance preference changes
+ok 47 - gameplay rendering keeps the engaged cloak profile when the appearance preference changes
+  ---
+  duration_ms: 6.351081
+  type: 'test'
+  ...
+# Subtest: reversing a ruptured decloak uses its actual amount and old cause before the next profile begins
+ok 48 - reversing a ruptured decloak uses its actual amount and old cause before the next profile begins
+  ---
+  duration_ms: 2.037311
+  type: 'test'
+  ...
+# Subtest: duplicate target notifications preserve transition timing, amount and rupture ownership
+ok 49 - duplicate target notifications preserve transition timing, amount and rupture ownership
+  ---
+  duration_ms: 1.332663
+  type: 'test'
+  ...
+# Subtest: invalid transition requests leave the current visible state intact
+ok 50 - invalid transition requests leave the current visible state intact
+  ---
+  duration_ms: 0.286569
+  type: 'test'
+  ...
+# Subtest: baseline and cleared scenes use their own appearance without inheriting another actor transition
+ok 51 - baseline and cleared scenes use their own appearance without inheriting another actor transition
+  ---
+  duration_ms: 0.330885
+  type: 'test'
+  ...
+# Subtest: reduced motion snaps the visible target while retaining the engaged profile and no refraction or rim
+ok 52 - reduced motion snaps the visible target while retaining the engaged profile and no refraction or rim
+  ---
+  duration_ms: 0.937198
+  type: 'test'
+  ...
+# Subtest: a resumed already-cloaked hunter keeps its appearance profile on the first forced interruption
+ok 53 - a resumed already-cloaked hunter keeps its appearance profile on the first forced interruption
+  ---
+  duration_ms: 0.608128
+  type: 'test'
+  ...
+# Subtest: confirmed death settles the last visible voice, gaze and effort, then becomes exactly still
+ok 54 - confirmed death settles the last visible voice, gaze and effort, then becomes exactly still
+  ---
+  duration_ms: 6.20496
+  type: 'test'
+  ...
+# Subtest: a first observed dead head does not begin a spontaneous blink or invent an expression
+ok 55 - a first observed dead head does not begin a spontaneous blink or invent an expression
+  ---
+  duration_ms: 0.459548
+  type: 'test'
+  ...
+# Subtest: a receipt consumed at death cannot resume after revival, but a fresh audible receipt can
+ok 56 - a receipt consumed at death cannot resume after revival, but a fresh audible receipt can
+  ---
+  duration_ms: 0.644614
+  type: 'test'
+  ...
+# Subtest: death also invalidates the still-audible predecessor of an asynchronous pending request
+ok 57 - death also invalidates the still-audible predecessor of an asynchronous pending request
+  ---
+  duration_ms: 0.387289
+  type: 'test'
+  ...
+# Subtest: gestures observed before or during death are consumed, while a new living gesture works
+ok 58 - gestures observed before or during death are consumed, while a new living gesture works
+  ---
+  duration_ms: 0.472494
+  type: 'test'
+  ...
+# Subtest: death does not advance through pause, and resume completes the release without replay
+ok 59 - death does not advance through pause, and resume completes the release without replay
+  ---
+  duration_ms: 0.425196
+  type: 'test'
+  ...
+# Subtest: revival during facial release begins at the displayed articulation and accepts a new voice
+ok 60 - revival during facial release begins at the displayed articulation and accepts a new voice
+  ---
+  duration_ms: 0.477706
+  type: 'test'
+  ...
+# Subtest: closed masks contain the settling lower face and a fresh owner has independent life state
+ok 61 - closed masks contain the settling lower face and a fresh owner has independent life state
+  ---
+  duration_ms: 0.459733
+  type: 'test'
+  ...
+# Subtest: all native morphologies preserve positive face-mesh winding throughout death relaxation
+ok 62 - all native morphologies preserve positive face-mesh winding throughout death relaxation
+  ---
+  duration_ms: 65.064508
+  type: 'test'
+  ...
+# Subtest: real mask identity gates runtime flashes, including Feral and removal
+ok 63 - real mask identity gates runtime flashes, including Feral and removal
+  ---
+  duration_ms: 1.603935
+  type: 'test'
+  ...
+# Subtest: manual pulse remains usable with automatic flashes disabled
+ok 64 - manual pulse remains usable with automatic flashes disabled
+  ---
+  duration_ms: 0.350921
+  type: 'test'
+  ...
+# Subtest: native adoption uses event age once and cannot replay across pause, mask change or rewind
+ok 65 - native adoption uses event age once and cannot replay across pause, mask change or rewind
+  ---
+  duration_ms: 1.307119
+  type: 'test'
+  ...
+# Subtest: events received without a worn mask are consumed, never delayed until equip
+ok 66 - events received without a worn mask are consumed, never delayed until equip
+  ---
+  duration_ms: 1.765822
+  type: 'test'
+  ...
+# Subtest: cloak changes profile without recomputing the current amount under the new duration
+ok 67 - cloak changes profile without recomputing the current amount under the new duration
+  ---
+  duration_ms: 1.841662
+  type: 'test'
+  ...
+1..67
+# tests 67
+# suites 0
+# pass 67
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 6296.480859

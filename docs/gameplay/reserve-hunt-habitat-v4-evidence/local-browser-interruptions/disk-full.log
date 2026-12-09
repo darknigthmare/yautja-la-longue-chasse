@@ -1,0 +1,82 @@
+PASS Planning describes all three physical play modes
+PASS Market and deployment still use the real campaign writer
+PASS Owned acolyte and hound join the manifest
+PASS Connected map has seven authored sectors
+PASS New sortie freezes the V2 layout and charges only once
+PASS New sortie freezes tactical rules with the same manifest
+PASS New sortie freezes habitat, canopy and rescue rules in the same launch receipt
+PASS Active terrain replaces the preparation masthead
+PASS Scene starts paused until native resources are ready
+PASS Tactical map names seven real sectors
+PASS Choosing a cap leaves positions ticks and durable bytes unchanged
+PASS The selected cap describes a physical route
+PASS Desktop tactical pause keeps its footer actions in the viewport
+PASS Pause tabs respond to the keyboard
+PASS Pause focus remains inside the modal when wrapping backwards
+RESOURCE {"at":1796810267105,"processes":[{"type":"browser","rssKiB":95000},{"type":"renderer","rssKiB":475204},{"type":"GPU","rssKiB":106952},{"type":"network.mojom.NetworkService","rssKiB":68860}],"jsHeap":{"usedBytes":37052824,"totalBytes":59408384,"limitBytes":662000000}}
+PASS Terrain occupies at least 65 percent at 1440x900
+PASS Native acolyte and hound descend into the same hunt
+PASS Isometric screen movement changes both ground coordinates
+PASS Scan consumes energy and creates a timed trail overlay
+PASS Squad order changes to hold
+PASS Squad order changes to track
+PASS Squad order returns to follow
+PASS Two brief order presses between physics frames are both consumed
+PASS Settings suspension freezes physics
+PASS Closing settings requires a deliberate resume
+PASS Window blur freezes the field
+PASS A fresh key press works after release outside the window
+RESOURCE {"at":1796810277098,"processes":[{"type":"browser","rssKiB":95048},{"type":"renderer","rssKiB":491636},{"type":"GPU","rssKiB":111312},{"type":"network.mojom.NetworkService","rssKiB":68860}],"jsHeap":{"usedBytes":39913664,"totalBytes":60719104,"limitBytes":662000000}}
+PASS Physical entrance changes from isometric to side view
+PASS Rejected field write freezes the input stream
+PASS Rejected field write preserves previous bytes
+PASS Retry replays exactly the rejected command
+PASS Reload restores exact scene actors and elevation
+PASS Mobile tactical pause keeps its footer actions in the viewport
+PASS Terrain occupies at least 55 percent at 390x844
+PASS No horizontal document overflow at390
+PASS All touch controls fit390x844
+PASS Touch controls retain44px targets
+PASS Terrain occupies at least 55 percent at 360x800
+PASS All controls fit360x800 without horizontal overflow
+RESOURCE {"at":1796810287105,"processes":[{"type":"browser","rssKiB":95144},{"type":"renderer","rssKiB":536068},{"type":"GPU","rssKiB":99132},{"type":"network.mojom.NetworkService","rssKiB":68820}],"jsHeap":{"usedBytes":34456600,"totalBytes":114319360,"limitBytes":662000000}}
+PASS The lateral passage requires and executes a real jump
+PASS The next entrance opens combat with depth
+PASS Depth input changes lane without lateral teleport
+PASS Dodge spends energy and starts its cooldown
+RESOURCE {"at":1796810297102,"processes":[{"type":"browser","rssKiB":95220},{"type":"renderer","rssKiB":536828},{"type":"GPU","rssKiB":96920},{"type":"network.mojom.NetworkService","rssKiB":68836}],"jsHeap":{"usedBytes":57151388,"totalBytes":106192896,"limitBytes":662000000}}
+RESOURCE {"at":1796810307098,"processes":[{"type":"browser","rssKiB":95412},{"type":"renderer","rssKiB":530664},{"type":"GPU","rssKiB":104912},{"type":"network.mojom.NetworkService","rssKiB":68828}],"jsHeap":{"usedBytes":37063324,"totalBytes":104882176,"limitBytes":662000000}}
+PASS A quieter isometric hub follows the combat clearing
+RESOURCE {"at":1796810317102,"processes":[{"type":"browser","rssKiB":94864},{"type":"renderer","rssKiB":542924},{"type":"GPU","rssKiB":105540},{"type":"network.mojom.NetworkService","rssKiB":68208}],"jsHeap":{"usedBytes":47483412,"totalBytes":104882176,"limitBytes":662000000}}
+PASS Keyboard stun and context interaction capture the original prey
+PASS Contact HUD shows real target resistance and caisson progress
+PASS Resolving the manifest replaces the stale cap with the ship return
+RESOURCE {"at":1796810327101,"processes":[{"type":"browser","rssKiB":94816},{"type":"renderer","rssKiB":521856},{"type":"GPU","rssKiB":119120},{"type":"network.mojom.NetworkService","rssKiB":68244}],"jsHeap":{"usedBytes":52866832,"totalBytes":107241472,"limitBytes":662000000}}
+RESOURCE {"at":1796810337099,"processes":[{"type":"browser","rssKiB":94504},{"type":"renderer","rssKiB":506596},{"type":"GPU","rssKiB":108092},{"type":"network.mojom.NetworkService","rssKiB":68244}],"jsHeap":{"usedBytes":42310080,"totalBytes":106192896,"limitBytes":662000000}}
+RESOURCE {"at":1796810347098,"processes":[{"type":"browser","rssKiB":94564},{"type":"renderer","rssKiB":509808},{"type":"GPU","rssKiB":109616},{"type":"network.mojom.NetworkService","rssKiB":68232}],"jsHeap":{"usedBytes":39111340,"totalBytes":105930752,"limitBytes":662000000}}
+RESOURCE {"at":1796810357099,"processes":[{"type":"browser","rssKiB":94500},{"type":"renderer","rssKiB":511632},{"type":"GPU","rssKiB":103836},{"type":"network.mojom.NetworkService","rssKiB":68232}],"jsHeap":{"usedBytes":52376592,"totalBytes":106979328,"limitBytes":662000000}}
+RESOURCE {"at":1796810367098,"processes":[{"type":"browser","rssKiB":94740},{"type":"renderer","rssKiB":514556},{"type":"GPU","rssKiB":103020},{"type":"network.mojom.NetworkService","rssKiB":68232}],"jsHeap":{"usedBytes":54960240,"totalBytes":107470848,"limitBytes":662000000}}
+RESOURCE {"at":1796810377099,"processes":[{"type":"browser","rssKiB":94508},{"type":"renderer","rssKiB":525268},{"type":"GPU","rssKiB":105056},{"type":"network.mojom.NetworkService","rssKiB":68232}],"jsHeap":{"usedBytes":42594700,"totalBytes":106717184,"limitBytes":662000000}}
+PASS Physical return settles the same captive once
+PASS Surviving companions physically return before settlement
+PASS Archive releases the sortie for the next preparation
+PASS Next sortie can leave the returned group aboard
+PASS Unarmed hybrid hunt strips armor biomask gauntlet and weapons
+PASS Header return flushes remaining hybrid inputs before exiting
+PASS Independent encounter keeps the human original armament
+RESOURCE {"at":1796810387100,"processes":[{"type":"browser","rssKiB":97056},{"type":"renderer","rssKiB":422348},{"type":"GPU","rssKiB":119976},{"type":"network.mojom.NetworkService","rssKiB":69868}],"jsHeap":{"usedBytes":31694160,"totalBytes":43778048,"limitBytes":662000000}}
+PASS An armed human announces a real attack on the terrain
+node:internal/fs/promises:1451
+      (await PromisePrototypeThen(
+       ^
+
+Error: ENOSPC: no space left on device, write
+    at async write (node:internal/fs/promises:1451:8)
+    at async writeFileHandle (node:internal/fs/promises:1153:7)
+    at async file:///workspace/scratch/cd3bf84d4652/yautja-reserve/scripts/qa-reserve-hybrid-browser.mjs:549:2 {
+  errno: -28,
+  code: 'ENOSPC',
+  syscall: 'write'
+}
+
+Node.js v24.22.3

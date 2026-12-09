@@ -115,5 +115,6 @@ La [passe sur les gestes, la présence et les rangs](CORRECTIONS_DU_JEU_20261206
 
 Quand une nouvelle œuvre ou une scène contredit un exemple, consigner **l’œuvre, sa version, la scène, les individus concernés et ce qu’elle permet d’affirmer** dans le dossier correspondant. Puis relire les quêtes qui employaient l’ancienne formulation. Une traduction de fan ou une biographie de figurine peut mener à une piste précise. Sa portée et son origine restent visibles jusqu’au texte utilisé en jeu. [Langue des dialogues](../LANGUE_YAUTJA.md) · [Noms yautja déjà retenus](../NOMS_YAUTJA.md) · [Lexique de la campagne](../LEXIQUE_LORE_YAUTJA.md)
 
+### Application aux nouvelles campagnes Amengi · 9 décembre 2026
 
-
+La [bible des camps et de la mémoire d'Alpha](../amengi/BIBLE_AMENGI.md) applique la fiche de relecture à vingt missions de production et vingt personnages originaux. Elle distingue les statues identifiées par le réalisateur, la continuité d'Alpha chez NECA et les ajouts propres au Littoral des Strates. Voir [Kaail, les Amengi et leur héritage](ALPHA_ET_AMENGI.md) pour les limites de transfert ; les [données associées](../amengi/campaigns.json) marquent les missions comme spécifiées, encore non jouables.

@@ -14,6 +14,8 @@ interface FaceRuntime {
   inactiveFaceAt?:number;
   maskFlashAt?:number;
   maskOptics?:YautjaMaskOpticsV270;
+  /** Optional observer monotonic time for remote optics; body/face time is unchanged. */
+  maskOpticsNow?:number;
   cloakProfile?:YautjaCloakStyleV267;cloakAt?:number;cloakFrom?:number;cloakTarget?:boolean;cloakRupture?:YautjaCloakRupture;
 }
 /** Object identity isolates scenes, replays and new loads. None of this is serialized. */
@@ -56,20 +58,24 @@ export function setHuntFaceIntent(owner:object,intent:YautjaFaceIntentV269):void
   const runtime=getHuntFacePerformance(owner),previous=runtime.intent??{};
   runtime.intent={...previous,...intent,gaze:intent.gaze===undefined?previous.gaze:intent.gaze?{...intent.gaze}:null};
 }
-export function bindHunterMask(owner:object,input:{maskId:string|null|undefined;worn:boolean;now:number}):void {
+export function bindHunterMask(owner:object,input:{maskId:string|null|undefined;worn:boolean;now:number;opticsNow?:number}):void {
   const runtime=getHuntFacePerformance(owner);runtime.maskOptics??=createYautjaMaskOpticsV270();
-  runtime.maskOptics.bind(input);runtime.maskFlashAt=runtime.maskOptics.firedAt??undefined;
+  runtime.maskOpticsNow=input.opticsNow;
+  runtime.maskOptics.bind({...input,now:runtime.maskOpticsNow??input.now});runtime.maskFlashAt=runtime.maskOptics.firedAt??undefined;
 }
 export function clearHunterMask(owner:object):void {
   const runtime=getHuntFacePerformance(owner);runtime.maskOptics?.clear();runtime.maskFlashAt=undefined;
 }
 export function sampleHunterMask(owner:object,input:Parameters<YautjaMaskOpticsV270["sample"]>[0]):number {
-  const runtime=getHuntFacePerformance(owner),value=runtime.maskOptics?.sample(input)??0;
+  const runtime=getHuntFacePerformance(owner),value=runtime.maskOptics?.sample({...input,now:runtime.maskOpticsNow??input.now})??0;
   if(runtime.maskOptics)runtime.maskFlashAt=runtime.maskOptics.firedAt??undefined;
   return value;
 }
 export function adoptHunterMaskFlash(owner:object,input:{token:string|number;at:number;now:number}):void {
-  const runtime=getHuntFacePerformance(owner);runtime.maskOptics?.adopt(input);
+  const runtime=getHuntFacePerformance(owner);runtime.maskOptics?.adopt({...input,now:runtime.maskOpticsNow??input.now});
+  // The frame's absent/stale sentinel cancels the visible pulse but preserves
+  // the source-event watermark; invalid adoption alone would leave it running.
+  if(input.at<0)runtime.maskOptics?.clear();
   runtime.maskFlashAt=runtime.maskOptics?.firedAt??undefined;
 }
 export function pulseHunterMask(owner:object,now:number,cause:YautjaMaskFlashCauseV270="manual",automatic=true):boolean {

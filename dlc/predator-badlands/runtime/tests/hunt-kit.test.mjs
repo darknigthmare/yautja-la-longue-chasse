@@ -176,15 +176,17 @@ test('throwing uses finite loaded blades, honors cooldown and leaves recoverable
   assert.equal(s.huntKit.blades.dropped.length, 2);
 });
 
-test('triangle trap arms visibly, damages one enemy once and consumes a finite charge', () => {
+test('Energy Snare arms visibly, restrains without automatic damage and consumes a recoverable charge', () => {
   const {G} = engine(), s = play(G), e = nearEnemy(s);
   s.player.x = 350; s.player.depth = e.depth;
   G.action(s, 'triangle-trap'); const t = s.huntKit.traps[0];
   assert.ok(t); assert.equal(s.huntKit.trapCells, 1);
   e.x = t.x; e.cooldown = 2; const hp = e.hp;
   seconds(G, s, .5); assert.equal(e.hp, hp);
-  seconds(G, s, .4); assert.equal(e.hp, hp - 48); assert.equal(s.huntKit.traps.length, 0);
-  seconds(G, s, .5); assert.equal(e.hp, hp - 48);
+  seconds(G, s, .4); assert.equal(e.hp, hp); assert.equal(t.phase, 'holding');
+  const x=e.x;seconds(G,s,.5);assert.equal(e.hp,hp);assert.equal(e.x,x);
+  G.action(s,'trap-disarm');assert.equal(t.phase,'disarmed');
+  s.player.x=t.x;G.action(s,'trap-recover');assert.equal(s.huntKit.traps.length,0);assert.equal(s.huntKit.trapCells,2);
 });
 
 test('scan reports nearby same-plane objects and anchors, never entities behind a column', () => {

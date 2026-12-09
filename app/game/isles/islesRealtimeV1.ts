@@ -412,9 +412,14 @@ export function createIslesRealtimeClientV1(options: {projectUrl: string; publis
     } else if (frame.event === "broadcast" && object(frame.payload)) {
       const message = islesRealtimeParseV1(frame.payload.event, frame.payload.payload, rules);
       if (!message || message.from === options.id || status !== "open" || !hunters().slice(0, ISLES_ROOM_MAX_HUNTERS_V1).some(v => v.id === message.from)) return;
-      if (message.type === "appearance") { cosmetics.appearance(message.from, message.packet, options.clock()); return; }
-      if (message.type === "presentation") { cosmetics.presentation(message.from, message.packet, options.clock()); return; }
-      if (message.type === "vocal") { vocals.receive(message.from, message.packet, options.clock()); return; }
+      if (message.type === "appearance") { if (cosmetics.appearance(message.from, message.packet, options.clock())) changed(); return; }
+      if (message.type === "presentation") { if (cosmetics.receivePresentation(message.from, message.packet, options.clock()).accepted) changed(); return; }
+      if (message.type === "vocal") {
+        vocals.receive(message.from, message.packet, options.clock());
+        // A refused newer sequence can still clear the old voice. Notify after
+        // the store consumes it, without waiting for another scene frame.
+        changed(); return;
+      }
       if (message.type === "state") {
         // V1 legacy t is the adjustable simulation clock. Only V269 session-tagged states promise monotonic t.
         if (message.session) {
@@ -424,7 +429,7 @@ export function createIslesRealtimeClientV1(options: {projectUrl: string; publis
         const list = samples.get(message.from) ?? [];
         list.push({at: options.clock(), state: message.state});
         while (list.length > 20) list.shift();
-        samples.set(message.from, list);
+        samples.set(message.from, list); changed();
       } else { inbox.push(message); if (inbox.length > 256) inbox.shift(); }
     } else if (frame.event === "phx_error" || frame.event === "phx_close") { status = "error"; clearRoom(); changed(); }
   };
