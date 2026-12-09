@@ -116,6 +116,7 @@ on:
       - 'tests/helpers/homeworld-scene-ssr-v78.mjs'
       - 'tests/helpers/ship-receipt-v161.mjs'
       - 'scripts/qa-reserve-hybrid-browser.mjs'
+      - 'scripts/lib/qa-reserve-deployment-browser-v1.mjs'
       - 'scripts/qa-reserve-canopy-legacy.mjs'
       - 'scripts/qa-reserve-continuation-browser.mjs'
       - 'scripts/qa-reserve-habitat-browser.mjs'
@@ -265,6 +266,7 @@ on:
       - 'tests/helpers/homeworld-scene-ssr-v78.mjs'
       - 'tests/helpers/ship-receipt-v161.mjs'
       - 'scripts/qa-reserve-hybrid-browser.mjs'
+      - 'scripts/lib/qa-reserve-deployment-browser-v1.mjs'
       - 'scripts/qa-reserve-canopy-legacy.mjs'
       - 'scripts/qa-reserve-continuation-browser.mjs'
       - 'scripts/qa-reserve-habitat-browser.mjs'
@@ -728,6 +730,7 @@ jobs:
             tests/browser/reserve-hunt-v2.fixture.tsx \
             tests/browser/reserve-intake-v1.fixture.tsx \
             scripts/qa-reserve-hybrid-browser.mjs \
+            scripts/lib/qa-reserve-deployment-browser-v1.mjs \
             scripts/qa-reserve-canopy-legacy.mjs \
             scripts/qa-reserve-continuation-browser.mjs \
             scripts/qa-reserve-habitat-browser.mjs \
