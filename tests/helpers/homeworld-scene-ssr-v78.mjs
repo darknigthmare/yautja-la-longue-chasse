@@ -21,7 +21,7 @@ export function homeworldSceneSsrV78(root=process.cwd()){
    target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.CommonJS,jsx:ts.JsxEmit.ReactJSX,esModuleInterop:true,
   }}).outputText.replace(/\bimport\.meta\.url\b/g,JSON.stringify(pathToFileURL(resolved).href));
   const localRequire=specifier=>{
-   if(specifier==='react'||specifier==='react/jsx-runtime')return requirePackage(specifier);
+   if(specifier==='react'||specifier==='react/jsx-runtime'||specifier==='next/dynamic'||specifier==='next/link'||specifier==='next/image')return requirePackage(specifier);
    if(!specifier.startsWith('.'))throw Error('Unsupported SSR dependency: '+specifier);
    const candidate=path.resolve(path.dirname(resolved),specifier),next=[candidate,candidate+'.ts',candidate+'.tsx',candidate+'.json'].find(p=>fs.existsSync(p)&&fs.statSync(p).isFile());
    if(!next)throw Error('Missing SSR source: '+candidate);

@@ -1,0 +1,27 @@
+{
+  "preIsolationAttempts": [
+    {
+      "heapLimitMiB": 3072,
+      "exitCode": -9,
+      "result": "Process killed before any target diagnostic was recorded."
+    },
+    {
+      "heapLimitMiB": 1536,
+      "exitCode": -6,
+      "result": "V8 heap out of memory around 1524 MiB; no target diagnostic recorded."
+    }
+  ],
+  "resolution": "Checker now preserves real dependencies and all diagnostics while isolating GameClient and the remaining targets in two sequential fresh processes. Final outcome is in typescript-details.json.",
+  "beforeHostRestart": {
+    "gameclient": "SIGKILL after createProgram; the isolated Program had resolved 2549 sources.",
+    "remaining": "Two invalid error-property reads in the browser fixture were identified and corrected to use failure."
+  },
+  "finalRun": {
+    "status": "PASS",
+    "heapLimitMiB": 3072,
+    "targets": 23,
+    "resolvedSources": 2553,
+    "diagnostics": 0,
+    "workers": "Two sequential processes after host recovery; GameClient fully checked."
+  }
+}

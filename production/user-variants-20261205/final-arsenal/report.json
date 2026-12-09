@@ -1,0 +1,79 @@
+{
+  "timestampUtc": "2026-12-05T07:35:28.549790+00:00",
+  "head": "a4a83d844a98c6611cb81d2aff19521fb95d43f8",
+  "checks": [
+    {
+      "name": "generator-check",
+      "command": [
+        "python3",
+        "scripts/build-produced-arsenal-manifest.py",
+        "--check"
+      ],
+      "exitCode": 0,
+      "durationSeconds": 33.367,
+      "log": "production/user-variants-20261205/final-arsenal/generator-check.log"
+    },
+    {
+      "name": "catalogue-tests",
+      "command": [
+        "node",
+        "--test",
+        "--test-concurrency=1",
+        "tests/produced-arsenal-pipeline.test.mjs",
+        "tests/produced-arsenal.test.mjs"
+      ],
+      "exitCode": 0,
+      "durationSeconds": 36.042,
+      "log": "production/user-variants-20261205/final-arsenal/catalogue-tests.log"
+    }
+  ],
+  "passed": true,
+  "runtimeCatalogue": {
+    "entries": 91,
+    "assets": 110,
+    "userVariantWeapons": 49
+  },
+  "generatorResult": {
+    "entries": 91,
+    "assets": 110,
+    "boundVisuals": 101,
+    "auxiliaryAssets": 9,
+    "checked": true,
+    "verifiedPngFiles": 110,
+    "nativeBytes": 66623723,
+    "generationReviewFiles": 6,
+    "retainedGenerationImagesVerified": 12,
+    "output": "/workspace/scratch/64c95c4496d8/yautja/app/game/data/producedArsenal.json"
+  },
+  "testResult": {
+    "tests": 19,
+    "pass": 19,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "verifiedWorkingTreeFiles": {
+    "app/game/data/producedArsenal.json": {
+      "sha256": "d23087c4f49304a5949164e48e7bd4c473876e6f4f8b66898ad50e61a06b9193",
+      "bytes": 215881
+    },
+    "app/game/data/userHunterVariants.json": {
+      "sha256": "de1bc5547cfcc09c03e746ec30fb79529496fe7a6e4aa72d03f869d335cafcd0",
+      "bytes": 483125
+    },
+    "scripts/build-produced-arsenal-manifest.py": {
+      "sha256": "940c126d4fd5148fbcf68e2533b12e0cf763ba18019adbb7f2b4e6cd83b8c82a",
+      "bytes": 30603
+    },
+    "tests/produced-arsenal-pipeline.test.mjs": {
+      "sha256": "5972cf9bd5543ffd55931225190c7c68ac788883741ada36f0f9ed4df1c81f06",
+      "bytes": 12748
+    },
+    "tests/produced-arsenal.test.mjs": {
+      "sha256": "503d705589cb946982b518630afbe55bd1904738b6f1b27fe3348d1dc2ce4e6d",
+      "bytes": 13532
+    }
+  },
+  "scope": "Official generator --check and the two catalogue/pipeline suites only; current working tree after final reaggregation on LOT14."
+}

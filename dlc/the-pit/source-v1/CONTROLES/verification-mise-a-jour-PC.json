@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "kind": "yautja-pit-pc-update",
+  "createdAt": "2026-09-20T13:48:19.660Z",
+  "version": "1.0.43",
+  "minimumBaseVersion": "1.0.41",
+  "overlayFiles": 122,
+  "overlayBytes": 188952116,
+  "baseline": {
+    "exhaustivePublicDiff": true,
+    "files": 82,
+    "addedPanoramas": 80,
+    "modifiedReviewFiles": 2,
+    "totalBytes": 184472285,
+    "sourceReportSha256": "16fa874b8b6b2718574e233dea05ae615da1e3ecebf805485793e8154b61c7b8"
+  },
+  "installer": {
+    "bytes": 271061,
+    "sha256": "1eef01020db3f7a112dc3e899adf5317536f9379eb1d3313f5bb5605d3c786ef",
+    "externalModules": [
+      "node:module",
+      "node:crypto",
+      "node:stream",
+      "node:stream/promises",
+      "node:os",
+      "node:path",
+      "node:url",
+      "fs",
+      "node:fs",
+      "node:fs/promises",
+      "node:events",
+      "node:string_decoder"
+    ]
+  },
+  "smoke": {
+    "passed": true,
+    "nodeRuntime": "24.19.0",
+    "electronRuntimeTested": false,
+    "electronVersion": null,
+    "fullDeliveredOverlayInstalled": true,
+    "updatedFiles": 122,
+    "preservedFiles": 2,
+    "exactOriginalAsarRestored": true,
+    "saveAndExistingDlcPreserved": true,
+    "emptyOriginalDirectoryPreserved": true
+  }
+}

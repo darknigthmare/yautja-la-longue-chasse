@@ -1,0 +1,100 @@
+{
+  "id": "dek-sword-badlands",
+  "label": "Dek — épée déployée (Badlands)",
+  "family": "sword",
+  "character": "Dek",
+  "binding": "sword",
+  "source": "production/modular-weapons-20261207/generated/dek-sword-badlands.png",
+  "sourceUrls": [
+    "https://store.necaonline.com/products/predator-badlands-ultimate-dek-training-armor-7-inch-scale-action-figure",
+    "https://store.necaonline.com/cdn/shop/files/legal_and_logo_51752_UNP_1_jpg.png"
+  ],
+  "pivot": {
+    "x": 281,
+    "y": 398
+  },
+  "registration": {
+    "anchor": "hand-grip",
+    "rigPivot": {
+      "x": 218,
+      "y": 229
+    },
+    "longSideRigPx": 190,
+    "rotationDegrees": 90,
+    "status": "working-placement"
+  },
+  "note": "État déployé d’après les photographies NECA. Poignée/garde et lame sont séparées à la jointure visible ; articulation laissée fixe car le mécanisme de pliage interne ne se déduit pas de cette projection. Aucun redimensionnement de pièce, fidélité au prop final non certifiée.",
+  "parts": [
+    {
+      "id": "hilt",
+      "label": "Poignée et garde",
+      "pivot": {
+        "x": 281,
+        "y": 398
+      },
+      "region": {
+        "type": "remainder"
+      },
+      "joint": {
+        "type": "fixed"
+      },
+      "z": 2,
+      "role": "grip"
+    },
+    {
+      "id": "blade",
+      "label": "Lame étendue et inserts osseux",
+      "parentId": "hilt",
+      "pivot": {
+        "x": 536,
+        "y": 369
+      },
+      "region": {
+        "type": "polygon",
+        "points": [
+          [
+            560,
+            0
+          ],
+          [
+            2048,
+            0
+          ],
+          [
+            2048,
+            768
+          ],
+          [
+            502,
+            768
+          ],
+          [
+            502,
+            451
+          ],
+          [
+            529,
+            430
+          ],
+          [
+            550,
+            403
+          ],
+          [
+            550,
+            342
+          ],
+          [
+            560,
+            331
+          ]
+        ]
+      },
+      "joint": {
+        "type": "fixed"
+      },
+      "z": 1,
+      "role": "blade"
+    }
+  ]
+}

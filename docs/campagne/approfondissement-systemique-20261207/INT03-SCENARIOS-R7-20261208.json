@@ -1,0 +1,261 @@
+{
+  "schemaVersion": 1,
+  "systemId": "INT-03",
+  "status": "design-only-not-executed",
+  "sourceDocument": "INT03-PIT-RIVALITE-MANDAT-RELEVE-R7-20261208.md",
+  "scenarios": [
+    {
+      "id": "INT03-QA-R7-001",
+      "title": "Admettre le bon corps de session sans prétendre que l’avatar narratif existe déjà",
+      "preconditions": [
+        "Retenir une future révision intégrée et les propriétaires exacts ; ces recettes restent non exécutées dans R7.",
+        "Préparer un J1 de roster admis, un profil personnel V147, les deux originaux V56 et un observateur recruté mais absent.",
+        "La première tranche doit qualifier une séance CPU narrative ; la version finale avec chasseur personnel n’est activable qu’après son raccord explicite."
+      ],
+      "steps": [
+        "Lire personalAvailableV147 et tenter le slot personnel dans narrativeEncounter avant ce raccord.",
+        "Lancer la première tranche avec le J1 de roster réellement admis ; comparer individu de campagne, nom affiché, profil mécanique et résultat de session.",
+        "Tenter de compter l’observateur absent comme témoin, puis le faire réellement arriver avec un accord recevable.",
+        "Après intégration de la variante personnelle seulement, revalider tuple, configuration et présentation ; tenter Arcade/Circuit/Descente par le même slot.",
+        "Différer l’opération et lancer un rite historique pour lequel les conditions natives étaient déjà acquises."
+      ],
+      "expected": [
+        "L’exclusion native de la présentation personnelle en rencontre narrative est reconnue ; aucune sélection mécanique ne la contourne.",
+        "La première tranche de roster atteste seulement une préparation de session, sans prétendre que l’individu de campagne a physiquement affronté les adversaires.",
+        "Les originaux peuvent combattre malgré progressionAvailable false ; ce drapeau ne crée ni carrière ni absence de gameplay.",
+        "L’observateur devient témoin seulement des faits qu’il peut réellement observer ; affectation et présence restent séparées.",
+        "La variante personnelle conserve les restrictions natives et ne modifie aucun ID de replay historique.",
+        "L’opération facultative n’ajoute aucun prérequis aux anciennes missions, rites ou parties."
+      ],
+      "invariants": [
+        "Individu distinct de profil",
+        "Limite avatar narrative explicite",
+        "Présence réelle",
+        "Aucune nouvelle barrière historique"
+      ],
+      "priority": "P0",
+      "executionStatus": "not-executed"
+    },
+    {
+      "id": "INT03-QA-R7-002",
+      "title": "Faire fonctionner trois conduites face à deux profils différents",
+      "preconditions": [
+        "Les deux nouvelles rencontres et leurs animations utiles sont intégrées et disponibles ; sinon noter précisément la tranche bloquée.",
+        "Conserver les profils V56 d’Arid et de Mutated, leurs capacités et les fenêtres réelles du moteur.",
+        "Préparer options de son et de mouvement réduits ainsi que clavier, manette et tactile disponibles."
+      ],
+      "steps": [
+        "Face à Arid, essayer pression courte puis retrait, appât hors contact et contrôle de distance.",
+        "Rejouer les mêmes conduites dans une nouvelle tentative face à Mutated ; observer appui lourd et récupération.",
+        "Tenter une longue séquence mal engagée, une interruption hors fenêtre et une retraite tardive au bord.",
+        "Couper son et secousse ; vérifier la lisibilité de l’engagement et de la fin de récupération.",
+        "Ouvrir l’échauffement, répéter et réinitialiser, puis comparer résultats officiels et état extérieur du chasseur."
+      ],
+      "expected": [
+        "Chaque conduite possède un risque et un moyen de réponse concret ; aucune n’obtient une note d’honneur arbitraire.",
+        "Arid garde sa riposte de contact ; Mutated garde sa pression corporelle sans régénération, projectile ou camouflage ajoutés.",
+        "Le moteur décide contacts, interruptions et verdict ; un effet visuel ne promet pas une ouverture absente.",
+        "Les signaux essentiels restent accessibles sans son ni secousse ; une pose statique seule ne qualifie pas les télégraphies animées.",
+        "Entraînement et reset ne produisent ni victoire de carrière ni guérison de campagne ; les coûts restent ceux du mode."
+      ],
+      "invariants": [
+        "Capacités natives",
+        "Approches aux effets observables",
+        "Rendu distinct de logique",
+        "Échauffement sans gain"
+      ],
+      "priority": "P1",
+      "executionStatus": "not-executed"
+    },
+    {
+      "id": "INT03-QA-R7-003",
+      "title": "Vérifier effectivement la conclusion non létale et toutes les commandes exposées",
+      "preconditions": [
+        "Le raccord fournit narrativeEncounter aux mêmes propriétaires de conclusion ; V80 et V107 sont disponibles dans leur portée native.",
+        "Préparer victoire, défaite et égalité avec différentes préférences de gore, de finisher et de mouvement.",
+        "Identifier toute commande supplémentaire réellement exposée par la révision, y compris une éventuelle autodestruction."
+      ],
+      "steps": [
+        "Terminer un duel avec KO et lire les options transmises à observePitFinisherV80 et observePitWorkbookConclusionV107.",
+        "Changer les préférences après début de la conclusion et tenter de déclencher une fatalité hostile V107.",
+        "Essayer chaque commande de conclusion depuis les entrées réellement prises en charge ; provoquer perte de focus puis retour avec touche maintenue.",
+        "Présenter une variante future qui expose une commande létale sans contrôle de cette politique et tenter son admission.",
+        "Comparer santé du corps de session, état de campagne et journal Hardcore après l’issue."
+      ],
+      "expected": [
+        "V80 reçoit le contexte narratif et conserve la conclusion non létale ; V107 refuse FATALITE_2 dans ce contexte.",
+        "Le simple texte du briefing n’est jamais utilisé comme preuve qu’une commande est désactivée.",
+        "Une commande nouvelle non qualifiée empêche l’admission de cette variante avant simulation ; aucune autodestruction n’est supposée absente sur la seule foi du titre.",
+        "Pause et reprise ne relancent ni commande maintenue ni seconde conclusion.",
+        "Le KO ne produit ni mort Hardcore, ni trophée anatomique, ni soin de campagne ; le résultat sportif demeure exact."
+      ],
+      "invariants": [
+        "Politique transmise au vrai caller",
+        "Conclusion située",
+        "Admission des variantes bloquante",
+        "Corps de session isolé"
+      ],
+      "priority": "P0",
+      "executionStatus": "not-executed"
+    },
+    {
+      "id": "INT03-QA-R7-004",
+      "title": "Recevoir une observation limitée sans doubler le résultat sportif ni la récompense",
+      "preconditions": [
+        "Une future observation INT03 possède producteur, tentative, tuple admis, propriétaire de campagne et reçu stable.",
+        "Préparer un match CPU général J1 première édition contre un original, un extrait narratif, un replay et une archive dépassant la fenêtre récente de Pit.",
+        "Le writer de destination peut refuser ou écrire puis ne pas confirmer sa relecture."
+      ],
+      "steps": [
+        "Comparer le rapport CPU général et le chemin narrativeEncounter avant le writer historique.",
+        "Produire l’observation limitée, refuser son écriture puis afficher ou revoir le replay.",
+        "Rétablir l’écriture et rapprocher la même opération ; répéter l’accusé et présenter un ancien résultat inconnu du cache récent.",
+        "Demander une revanche puis contester un fait précis dans le dialogue de rivalité.",
+        "Consulter honneur, marques, XP, rang, inventaire et statistiques historiques."
+      ],
+      "expected": [
+        "La barrière native de statistiques examine J1 ; la présence d’un adversaire original ne suffit pas à affirmer que tout rapport CPU est exclu.",
+        "Le callback narratif en mémoire et le replay ne certifient pas une observation durable ; le refus conserve le résultat récupérable et son état en attente.",
+        "L’effet et son reçu sont rapprochés une fois ; le cache de 1 024 IDs n’est pas utilisé comme mémoire illimitée du mandat.",
+        "La revanche reste une intention nouvelle ; le désaccord sportif ne produit ni sanction, ni Bad Blood, ni effacement du résultat acquis.",
+        "Aucune seconde XP, marque, prime d’honneur ou acquisition de campagne n’est attribuée par cette réception."
+      ],
+      "invariants": [
+        "Writer historique distinct",
+        "Reçu durable de portée limitée",
+        "Cache borné",
+        "Rivalité sans sanction automatique"
+      ],
+      "priority": "P0",
+      "executionStatus": "not-executed"
+    },
+    {
+      "id": "INT03-QA-R7-005",
+      "title": "Retour, détour et restitution gardent les originaux et personnes réels",
+      "preconditions": [
+        "Les routes du premier cercle, du second cercle et de la sortie sont intégrées avec leurs vrais gabarits.",
+        "Un bien a été réellement confié au dépôt ; un observateur est présent et une autre personne est seulement affectée.",
+        "Une coursive peut être bloquée ; le destinataire du bien peut recevoir puis perdre l’accusé."
+      ],
+      "steps": [
+        "Terminer le premier duel et choisir de sortir sans lancer le second.",
+        "Bloquer la coursive, chercher le détour qualifié ou attendre au point sûr ; tenter de sortir par le seul écran de bilan.",
+        "Rejoindre le dépôt, faire recevoir l’original puis interrompre avant l’acquittement source.",
+        "Reprendre et comparer le gardien, le destinataire, le bien porté et l’objet qui resterait en dépôt consenti.",
+        "Demander un soin pour une fatigue de session puis pour un véritable patient de campagne."
+      ],
+      "expected": [
+        "Le deuxième duel demeure facultatif ; le premier résultat acquis ne dépend pas de son lancement.",
+        "Le bilan ne téléporte personne et ne traverse aucun obstacle ; la topologie documentaire n’est pas prise pour preuve de passage.",
+        "La réception acquise reste chez le destinataire ; l’accusé perdu ne restitue pas l’original au dépôt.",
+        "Seules les personnes réellement revenues sont présentes ; tout dépôt restant possède lieu, gardien et obligation explicites.",
+        "La fatigue de session ne crée pas une blessure permanente ; un patient réel garde diagnostic, admission, capacité, praticien et coût natifs."
+      ],
+      "invariants": [
+        "Sortie réellement accomplie",
+        "Original unique",
+        "Affectation distincte de présence",
+        "Service médical situé"
+      ],
+      "priority": "P0",
+      "executionStatus": "not-executed"
+    },
+    {
+      "id": "INT03-QA-R7-006",
+      "title": "Relier la séance au jugement sans substituer une victoire aux preuves natives",
+      "preconditions": [
+        "Préparer un chasseur admis au jugement natif et un autre qui ne l’est pas, quel que soit leur score Pit.",
+        "Préparer le mentorat préalable confirmé, un jugement incomplet et une autre partie dont le jugement est déjà durable.",
+        "Les points du jugement et le trajet de liaison sont réellement accessibles dans la révision retenue."
+      ],
+      "steps": [
+        "Présenter un résultat sportif comme preuve de mentorat, de chasse ou de réussite du passage.",
+        "Avec le chasseur admissible, lire les traces et tester l’ordre de croisement natif avec un réglage qui encombre le goulet.",
+        "Reprendre l’acte incomplet et essayer une solution native recevable ; vérifier séparément la voie du pont et ses deux ancrages.",
+        "Tenter de préparer une ancre sans rejoindre sa case, puis rendre compte au témoin au bon point.",
+        "Ouvrir le jugement déjà confirmé après départ d’un ancien observateur."
+      ],
+      "expected": [
+        "Le résultat sportif reste reçu dans sa portée, sans remplacer aucune condition native.",
+        "L’échec de simulation laisse l’épreuve incomplète selon son moteur ; aucune mort des deux chasseurs n’est déduite.",
+        "Les deux solutions gardent leurs conditions spatiales et leur règlement existants ; le score Pit ne prépare aucun appui.",
+        "La commande située et la révision sont vérifiées ; le succès n’est annoncé qu’après persistance par son caller.",
+        "Le terminal déjà durable est reconnu sans rejouer le jugement ni faire réapparaître son témoin ; aucun deuxième reçu concurrent n’est créé."
+      ],
+      "invariants": [
+        "Preuves par origine",
+        "Points réellement atteints",
+        "Jugement natif conservé",
+        "Reconnaissance sans rejeu"
+      ],
+      "priority": "P0",
+      "executionStatus": "not-executed"
+    },
+    {
+      "id": "INT03-QA-R7-007",
+      "title": "Choisir responsabilité et relève comme deux engagements différents",
+      "preconditions": [
+        "Le dossier possède les preuves natives requises ou un motif de refus précis ; l’assemblée et son caller sont intégrés.",
+        "Préparer un contexte temporel pour les nouveaux effets R7 avec personnes, obligations et correspondance d’horloge explicitement admis.",
+        "Un compagnon peut changer de disponibilité entre lecture et confirmation du préavis.",
+        "Préparer quatre variantes de clôture avec le même échec sportif antérieur : relève ensuite confirmée, acte nommé différé, renoncement, et clôture explicitement choisie sur le résultat ; inclure un jugement encore incomplet."
+      ],
+      "steps": [
+        "Entendre les dépositions encore nécessaires, accepter conseil ou engagement itinérant puis consulter l’état avant confirm-relief.",
+        "Différer la relève et attendre hors ligne ; comparer époque, responsabilité et disponibilité.",
+        "Relire le préavis, modifier un engagement pertinent puis tenter la confirmation ancienne.",
+        "Confirmer un contexte recevable, interrompre après écriture mais avant fin de présentation, puis reprendre.",
+        "Examiner séparément le cas natif V25 du mentor pendant une opération spatiale.",
+        "Jouer les quatre variantes, puis remplacer un choix provisoire par la poursuite effective des actes avant clôture ; comparer les bilans avec leurs décisions finales et leurs reçus."
+      ],
+      "expected": [
+        "L’acceptation de responsabilité ne confirme pas la relève et ne produit pas seule l’ellipse.",
+        "Les rounds, le temps civil et les 80 années narratives du contrat de relève ne s’additionnent pas implicitement.",
+        "Le préavis des nouveaux effets est revalidé avant leur mutation ; une divergence ne supprime pas les preuves ou trajets déjà durables.",
+        "Le reçu terminal est reconnu sans reconsentement ni répétition des dépositions ; la présentation peut reprendre sans nouvelle récompense.",
+        "Le cas V25 conserve sa validation suspendue puis récupérable, sans interdiction générale de lancer l’opération spatiale.",
+        "Une ancienne reconnaissance demeure recevable ; aucun effet R7 n’est appliqué rétroactivement pour réparer arbitrairement l’histoire.",
+        "Un seul bilan : O01 lorsque la relève est confirmée, même après une défaite ; sinon O04 seulement pour la clôture choisie sur le résultat, O02 pour le report explicite d’un acte nommé, O03 pour le renoncement. Échec ou condition manquante seuls ne classent pas le retour ; un choix provisoire remplacé ne crée pas une seconde issue."
+      ],
+      "invariants": [
+        "Commandes séparées",
+        "Horloges situées",
+        "Accord contextualisé",
+        "Ancien acquis conservé"
+      ],
+      "priority": "P0",
+      "executionStatus": "not-executed"
+    },
+    {
+      "id": "INT03-QA-R7-008",
+      "title": "Conserver l’histoire face aux versions inconnues, modes et représentants distincts",
+      "preconditions": [
+        "Préparer une archive compatible, une version future inconnue, un reçu terminal lisible et une ancienne arène devenue incompatible.",
+        "Un départ connu possède sa source de connaissance ; un représentant distinct peut être rencontré selon son propre contrat.",
+        "Un legs entre parties existe séparément ; aucune réception de legs n’a eu lieu dans cette opération."
+      ],
+      "steps": [
+        "Reprendre avant puis après les réceptions, depuis un nouveau bail navigateur ; tenter une mutation depuis l’ancien écrivain.",
+        "Reconnaître le terminal durable sans reconstruire l’arène ; tenter ensuite de reprendre une phase physique non compatible.",
+        "Charger une version future inconnue et ouvrir un replay ou un entraînement de l’identité historique.",
+        "Faire rencontrer un représentant, consulter son accord, ses objets et sa disponibilité.",
+        "Tenter de recruter ce représentant en appelant la réception de legs d’une nouvelle partie ou d’effacer une preuve après départ du témoin."
+      ],
+      "expected": [
+        "L’identité stable de l’opération ne change pas avec le bail ; l’ancien écrivain ne produit aucune seconde mutation.",
+        "Le terminal lisible est reconnu directement ; la phase physique incompatible reste conservée et refusée à l’admission.",
+        "La version future n’est pas remplacée par une séance fraîche ; replay et entraînement ne ressuscitent aucun individu de campagne.",
+        "Le représentant garde identité, présence et consentement propres, sans filiation ou équipement automatiquement hérités.",
+        "Le legs reste dans son domaine entre parties ; une observation déjà reçue ne disparaît pas avec son témoin."
+      ],
+      "invariants": [
+        "Données conservées",
+        "Terminal distinct de reconstruction",
+        "Représentant distinct",
+        "Legs et recrutement séparés"
+      ],
+      "priority": "P0",
+      "executionStatus": "not-executed"
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+Reused verified Node PASS with unchanged production and test sources.
+{"name":"typescript","command":["/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node","--max-old-space-size=1024","scripts/check-restoration-types-20261208.mjs"],"status":"FAIL","exitCode":null,"signal":"SIGABRT","durationMs":8176,"log":"typescript.txt","logSha256":"b7b4caf01de7856bda6df6d73560edecded9cc22bd0c5878854e4fe203d2ec48"}
+FAIL

@@ -1,0 +1,54 @@
+{
+  "catalogueSha256": "c2b24f92841ccf33cc8984622a50afb19af2f174e7195752c2116696b6d592b9",
+  "assetCount": 244,
+  "verifiedBytes": 156815050,
+  "integrityFailures": [],
+  "dimensionFailures": [],
+  "boundsAlpha128Differences": [
+    {
+      "id": "clan-wing-scout-original",
+      "recorded": {
+        "x": 25,
+        "y": 6,
+        "width": 1704,
+        "height": 835
+      },
+      "actualAlpha128": {
+        "x": 27,
+        "y": 7,
+        "width": 1702,
+        "height": 833
+      }
+    },
+    {
+      "id": "wolf-trace-syringe",
+      "recorded": {
+        "x": 98,
+        "y": 201,
+        "width": 1987,
+        "height": 290
+      },
+      "actualAlpha128": {
+        "x": 99,
+        "y": 202,
+        "width": 1982,
+        "height": 288
+      }
+    },
+    {
+      "id": "wolf-cleaner",
+      "recorded": {
+        "x": 222,
+        "y": 138,
+        "width": 389,
+        "height": 1497
+      },
+      "actualAlpha128": {
+        "x": 223,
+        "y": 139,
+        "width": 388,
+        "height": 1495
+      }
+    }
+  ]
+}

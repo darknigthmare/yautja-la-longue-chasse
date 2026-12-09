@@ -31,7 +31,7 @@ const save = defaultSave("2026-12-06T10:00:00.000Z");
 function Host() {
   return <Suspense fallback={<p>Chargement…</p>}>
     <RegionHunt regionId="cold-crown" seed={seed} {...homeworldRegionHunterFromSaveV1(save)} screenShake={false}
-      onComplete={() => undefined} onExit={() => undefined} />
+      onComplete={() => true} onExit={() => undefined} />
   </Suspense>;
 }
 createRoot(document.getElementById("root")!).render(<Host />);

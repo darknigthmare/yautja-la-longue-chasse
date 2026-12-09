@@ -1,0 +1,85 @@
+{
+  "schema": "yautja.clan-war-validation.v237",
+  "date": "2026-12-04",
+  "baseCommit": "f1cc311988636e1b923e1d47f80bdf977df32328",
+  "tests": {
+    "command": "node --experimental-strip-types --test --test-concurrency=1 tests/clan-war-assault-hud.test.mjs tests/clan-war-assault-arrivals-and-contact.test.mjs tests/clan-war-unit-sprites.test.mjs tests/clan-war-assault-art-v234.test.mjs tests/clan-war-operations-v115.test.mjs tests/clan-war-assault-special-v117.test.mjs tests/clan-war-four-modes-v144.test.mjs tests/clan-war-four-modes-v145.test.mjs tests/clan-war-assault-command-v235.test.mjs tests/clan-war-assault-terrain-v236.test.mjs tests/clan-war-assault-care-v237.test.mjs tests/clan-war-assault-replay-v115.test.mjs tests/clan-war-four-modes-v136.test.mjs tests/clan-war-four-modes-v137.test.mjs tests/clan-war-four-modes-v138.test.mjs tests/clan-war-four-modes-v139.test.mjs tests/clan-war-four-modes-v142.test.mjs tests/clan-war-four-modes-v143.test.mjs tests/clan-war-four-modes-pr55-v144.test.mjs tests/clan-war-rts25d-v234.test.mjs tests/clan-war-rts-logistics-v235.test.mjs tests/clan-war-rts-tactics-v236.test.mjs tests/clan-war-rts-mission-contracts-v237.test.mjs tests/clan-war-independent-art-v235.test.mjs tests/clan-war-art-expansion-v236.test.mjs tests/clan-war-art-actions-v237.test.mjs tests/clan-war-combat-presentation-v237.test.mjs",
+    "exitCode": 0,
+    "pass": 213,
+    "fail": 0,
+    "skipped": 0,
+    "durationMs": 54807.641095,
+    "files": 27,
+    "log": "validation-tests.txt",
+    "scopeNote": "Regression covers affected assault commands, care and physical return, replay CLI, RTS V234-V237, runtime art and presentation; successful mission contract fixtures sometimes neutralize opponents to isolate conditions and do not certify combat balance."
+  },
+  "targetedTypes": {
+    "command": "node --max-old-space-size=2048 node_modules/typescript/bin/tsc --noEmit --incremental false --pretty false --skipLibCheck --strict --allowImportingTsExtensions --target es2022 --lib dom,dom.iterable,esnext --module esnext --moduleResolution bundler --resolveJsonModule --esModuleInterop --allowSyntheticDefaultImports --jsx react-jsx next-env.d.ts app/game/ClanWarRts25dV234.tsx app/game/ClanWarRtsMissionPanelV237.tsx app/game/ClanWarRtsTacticsPanelV236.tsx app/game/clanWarRts25dRendererV234.ts app/game/ClanWarArtGalleryV235.tsx app/game/ClanWarOperationsV115.tsx app/game/ClanWarAssaultStageV234.tsx app/game/ClanWarAssaultCommandDockV235.tsx",
+    "exitCode": 0,
+    "diagnostics": 0,
+    "strict": true,
+    "log": "validation-typescript.txt"
+  },
+  "uiLint": {
+    "command": "node node_modules/eslint/bin/eslint.js app/game/ClanWarRts25dV234.tsx app/game/ClanWarRtsMissionPanelV237.tsx app/game/clanWarRts25dRendererV234.ts app/game/ClanWarArtGalleryV235.tsx app/game/systems/clanWarCombatArtV235.ts app/game/systems/clanWarCombatPresentationV237.ts app/game/systems/clanWarRtsMissionContractsV237.ts",
+    "exitCode": 0,
+    "errors": 0,
+    "warnings": 3,
+    "warningRule": "@next/next/no-img-element",
+    "log": "validation-ui-lint.txt"
+  },
+  "previewBundle": {
+    "exitCode": 0,
+    "runtime": "esbuild",
+    "scenes": [
+      "RTS",
+      "Art gallery",
+      "Operations / assault"
+    ],
+    "entryWasTemporary": true,
+    "log": "validation-preview-build.txt",
+    "fullNextBuild": false
+  },
+  "localGlobalChecks": {
+    "status": "not-run-for-v237",
+    "gatesDisabled": false,
+    "nextConfigChanged": false,
+    "dependenciesChanged": false,
+    "previousWaveEvidence": "../clan-war-v236/validation.json",
+    "reason": "The previous global build attempts were killed without diagnostics. Targeted strict types and preview compilation are reported separately; remote status must be inspected for the exact published V237 commit."
+  },
+  "reviews": {
+    "assault": "Independent review of U17/U18, interrupted support, stranded patients and physical return found no reproduced blocking defect.",
+    "rtsPresentation": "Independent review identified four interface/presentation defects, all fixed before the final test and type pass: terminal resume menu, delivered object label, disabled generic hazards still drawn, unseen enemy muzzle effects."
+  },
+  "browser": {
+    "v237FlowValidated": false,
+    "blocker": "The shared local preview served a different active Traversée worktree; it was not stopped or replaced. Browser connection itself is available again.",
+    "fpsMeasured": false,
+    "note": "No V237 final browser outcome is inferred from this local record; check later PR/deployment evidence if available."
+  },
+  "runtimeAssets": {
+    "totalPng": 490,
+    "addedPng": 30,
+    "addedLateralAttackFrames": 24,
+    "addedMissionObjects": 6,
+    "walkingRolesBothDirections": 29,
+    "effectiveAttackRoleDirectionBindings": 6,
+    "missingAttackRoleDirectionBindings": 54,
+    "sourcePngThisWave": 5,
+    "retainedSourcePngThisWave": 4,
+    "humanArtValidated": false,
+    "canonCertified": false,
+    "rgbaExtractionDifferences": 0,
+    "u15Attack": "refused-no-image-no-retry",
+    "inventory": "runtime-inventory.json",
+    "extractionAudit": "art-extraction-audit.json"
+  },
+  "publication": {
+    "branch": "feat/clan-war-rts25d-assault-art",
+    "pr": 254,
+    "draft": true,
+    "remoteBuild": "Not inferred from local results; check exact published commit.",
+    "productionMerge": false
+  }
+}

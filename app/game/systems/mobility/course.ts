@@ -1,5 +1,7 @@
 /** Fixed-step, deterministic driving yard. No film/hunt completion or reward lives here. */
 import { mobilityDefinition, mobilityStats, TROPHY_CARRIER_MODEL, type MobilityLevels } from './catalogue.ts';
+import {TOW_RIG_V24,validTowRigV24,followTowHeadingV24,towRigCollisionV24,damageTowRigV24,
+  type TowRigV24} from './towRigV24';
 export const COURSE_STEP = 1 / 60;
 export const COURSE_MAX_TICKS = 72_000;
 export const MOBILITY_YARD = {
@@ -12,7 +14,7 @@ export const MOBILITY_YARD = {
   mud: { x: 630, y: 430, w: 100, h: 115 },
   cargo: { x: 820, y: 130, kg: 25 },
 } as const;
-export type MobilityRoute = 'forge-delivery' | 'dunes-crossing' | 'trophy-convoy';
+export type MobilityRoute = 'forge-delivery' | 'dunes-crossing' | 'trophy-convoy' | 'wreck-recovery' | 'derelict-haul' | 'badlands-coast';
 
 export const FORGE_DELIVERY_YARD = {
   ...MOBILITY_YARD,
@@ -31,6 +33,20 @@ const DUNES_CROSSING_YARD = {
   cargo: { x: 870, y: 490, kg: 25 },
 } as const;
 
+/** This is a traversable original wilderness recovery course, not an instant
+ * loot button. A derelict assembly must be loaded after two checkpoints and
+ * physically returned to the Forge depot in the existing fixed-step physics.
+ */
+export const WRECK_RECOVERY_YARD_V22 = {
+  ...MOBILITY_YARD,
+  name:'Ravin des épaves · retour au comptoir',
+  track:'M140 490 H870 V125 H140 Z',
+  checkpoints:[{x:470,y:490},{x:870,y:490},{x:870,y:125}],
+  obstacles:[{x:330,y:235,w:325,h:150},{x:750,y:215,w:55,h:100}],
+  mud:{x:255,y:425,w:445,h:120},
+  cargo:{x:870,y:490,kg:25},
+} as const;
+
 const TROPHY_CONVOY_YARD = {
   ...MOBILITY_YARD,
   name: 'Convoi de la Salle des trophées',
@@ -39,10 +55,40 @@ const TROPHY_CONVOY_YARD = {
   cargo: { x: 140, y: 140, kg: 75 },
 } as const;
 
+/** A driveable subtrail of the existing Glass Desert. The player's registered
+ * bike, fuel, collision damage and cargo all use the shared native simulation.
+ * These coordinates are authored gameplay, not a reconstruction of film scale.
+ */
+export const BADLANDS_COAST_YARD_V1 = {
+  ...MOBILITY_YARD,
+  name: 'Littoral des Strates · patrouille en skiff',
+  track: 'M140 490 H870 V125 H140 Z',
+  checkpoints: [{ x: 470, y: 490 }, { x: 870, y: 490 }, { x: 870, y: 125 }],
+  obstacles: [{ x: 330, y: 235, w: 325, h: 150 }, { x: 744, y: 228, w: 62, h: 120 }],
+  mud: { x: 275, y: 430, w: 425, h: 110 },
+  cargo: { x: 870, y: 490, kg: 25 },
+} as const;
+
+/** Full recovered chassis is 150 kg, requiring the personal Trophy Carrier
+ * and its demonstrated cargo capacity. A hoverbike cannot carry the wreck.
+ * This is a clan-owned original-game derelict, not a film hero's vehicle. */
+export const DERELICT_HAUL_YARD_V23={
+  ...MOBILITY_YARD,
+  name:'Ravin des Anciens · rapatriement de carcasse',
+  track:'M140 490 V115 H840 V490 Z',
+  checkpoints:[{x:140,y:285},{x:140,y:140},{x:830,y:465}],
+  obstacles:[{x:325,y:225,w:355,h:155},{x:700,y:240,w:65,h:95}],
+  mud:{x:104,y:180,w:110,h:260},
+  cargo:{x:140,y:140,kg:150},
+} as const;
+
 const routes = {
   'forge-delivery': FORGE_DELIVERY_YARD,
   'dunes-crossing': DUNES_CROSSING_YARD,
   'trophy-convoy': TROPHY_CONVOY_YARD,
+  'wreck-recovery': WRECK_RECOVERY_YARD_V22,
+  'derelict-haul': DERELICT_HAUL_YARD_V23,
+  'badlands-coast': BADLANDS_COAST_YARD_V1,
 } as const;
 export const isMobilityRoute = (route: unknown): route is MobilityRoute =>
   typeof route==='string'&&Object.hasOwn(routes,route);
@@ -53,6 +99,8 @@ export interface MobilityCourseState {
   x: number; y: number; heading: number; speed: number; tick: number; energy: number;
   heat: number; condition: number; distance: number; impacts: number; hitCooldown: number;
   npcTicks: [number, number]; checkpoint: number; cargoKg: number; cargoDelivered: boolean; overheated: boolean;
+  /** Present only after attaching the V24 trailer in the original derelict haul. */
+  towV24?:TowRigV24;
 }
 export interface MobilityNpcPose { id: string; modelId: string; x: number; y: number; heading: number; state: 'moving'|'yielding' }
 const bounded = (n: number, min: number, max: number) => Math.min(max, Math.max(min, n));
@@ -70,7 +118,12 @@ export function validMobilityInput(v: unknown): v is MobilityInput {
 export function validMobilityCourse(v: unknown, route?: MobilityRoute): v is MobilityCourseState {
   if (!v || typeof v !== 'object' || Array.isArray(v)) return false;
   const s = v as MobilityCourseState;
-  if (Object.keys(s).length !== 16) return false;
+  const hasTow=Object.hasOwn(s,'towV24');
+  if(Object.keys(s).length!==(hasTow?17:16)||hasTow&&
+    (route!==TOW_RIG_V24.route||!validTowRigV24(s.towV24)||s.checkpoint<2||
+      !(s.cargoKg===TOW_RIG_V24.payloadKg||
+        (s.cargoKg===0&&s.cargoDelivered&&s.checkpoint===3))))
+    return false;
   const finite = (n: unknown, lo: number, hi: number) => typeof n === 'number' && Number.isFinite(n) && n >= lo && n <= hi;
   return Array.isArray(s.npcTicks) && s.npcTicks.length === 2 && s.npcTicks.every(t => Number.isSafeInteger(t) && t >= 0 && t <= s.tick) && finite(s.x,18,982) && finite(s.y,18,602) && finite(s.heading,-Math.PI,Math.PI) && finite(s.speed,-160,240) &&
     Number.isSafeInteger(s.tick) && s.tick >= 0 && s.tick <= COURSE_MAX_TICKS && finite(s.energy,0,100) && finite(s.heat,0,100) &&
@@ -105,7 +158,8 @@ export function parkedAtDepot(s: MobilityCourseState): boolean {
   return Math.hypot(s.x-140,s.y-490)<=50 && Math.abs(s.speed)<6;
 }
 export function mobilityCoursePassed(s: MobilityCourseState): boolean {
-  return s.checkpoint===3 && s.cargoDelivered && s.condition>=50 && s.tick>=600 && parkedAtDepot(s);
+  return s.checkpoint===3 && s.cargoDelivered && s.condition>=50 && s.tick>=600 &&
+    (!s.towV24||s.towV24.integrity>=TOW_RIG_V24.minimumIntegrity)&&parkedAtDepot(s);
 }
 export function stepMobilityCourse(
   previous: MobilityCourseState, input: MobilityInput, modelId: string, levels: MobilityLevels, route?: MobilityRoute,
@@ -119,26 +173,44 @@ export function stepMobilityCourse(
   const inSoftGround=s.x>surface.x&&s.x<surface.x+surface.w&&s.y>surface.y&&s.y<surface.y+surface.h;
   // The course represents the skimmer's sand preference and lateral wind.
   const traction=route==='dunes-crossing'?(inSoftGround?1:.66):(inSoftGround?.55:1);
+  // V24: full-size exterior trailer has its own articulated heading, hull
+  // collision envelope and integrity. Old V23 sessions without the optional
+  // towV24 are upgraded on their next native physics step, not on save import.
+  const heavyTowV23=route===TOW_RIG_V24.route&&s.cargoKg===TOW_RIG_V24.payloadKg;
+  if(heavyTowV23&&!s.towV24)s.towV24={heading:s.heading,integrity:100};
   const powered=s.energy>0&&s.condition>0;
   s.overheated=s.heat>=98||(s.overheated&&s.heat>40);
   const boost=input.boost&&input.throttle>0&&powered&&!s.overheated;
-  const target=powered&&!input.brake?input.throttle*stats.speed*(input.throttle<0?.35:boost?1.35:1)*traction:0;
-  s.speed=towards(s.speed,target,(input.brake?240:input.throttle===0?45:stats.acceleration)*dt);
+  const target=powered&&!input.brake?
+    input.throttle*stats.speed*(input.throttle<0?.35:boost?1.35:1)*traction*(heavyTowV23?.72:1):0;
+  s.speed=towards(s.speed,target,(input.brake?(heavyTowV23?165:240):
+    input.throttle===0?(heavyTowV23?30:45):stats.acceleration*(heavyTowV23?.68:1))*dt);
   // Low-speed steering remains possible, but a damaged unpowered hull cannot pivot for free.
-  const turn=powered?input.steer*stats.turn*dt*(Math.abs(s.speed)>3?Math.sign(s.speed):.35):0;
+  const turn=powered?input.steer*stats.turn*dt*(Math.abs(s.speed)>3?Math.sign(s.speed):.35)*
+    (heavyTowV23?.65:1):0;
   const wind=route==='dunes-crossing'&&powered&&Math.abs(s.speed)>3?Math.sin(s.tick*dt*.48)*.17*dt:0;
   s.heading=Math.atan2(Math.sin(s.heading+turn+wind),Math.cos(s.heading+turn+wind));
   const x=s.x+Math.cos(s.heading)*s.speed*dt, y=s.y+Math.sin(s.heading)*s.speed*dt;
   const movingNpc=mobilityYardNpcs(s.npcTicks,s);
   movingNpc.forEach((npc,i)=>{ if(npc.state==='moving') s.npcTicks[i]++; });
   const trafficHit=movingNpc.some(p=>Math.hypot(x-p.x,y-p.y)<36);
+  const projectedTow=heavyTowV23&&s.towV24?
+    followTowHeadingV24(s.towV24,s.heading,dt):null;
+  const towHit=!!projectedTow&&towRigCollisionV24(
+    x,y,s.heading,projectedTow,layout,movingNpc.map(p=>({x:p.x,y:p.y})));
   s.hitCooldown=Math.max(0,s.hitCooldown-dt);
-  if(courseCollision(x,y,route)||trafficHit){
+  if(courseCollision(x,y,route)||trafficHit||towHit){
     if(Math.abs(s.speed)>12&&s.hitCooldown===0){
-      s.condition=bounded(s.condition-Math.abs(s.speed)*.12*(1-stats.collisionResistance),0,100);s.impacts++;s.hitCooldown=.7;
+      s.condition=bounded(s.condition-Math.abs(s.speed)*.12*(1-stats.collisionResistance),0,100);
+      if(towHit&&projectedTow)s.towV24=damageTowRigV24(
+        s.towV24??projectedTow,s.speed);
+      s.impacts++;s.hitCooldown=.7;
     }
     s.speed=0;
-  }else{ s.distance+=Math.hypot(x-s.x,y-s.y);s.x=x;s.y=y; }
+  }else{
+    s.distance+=Math.hypot(x-s.x,y-s.y);s.x=x;s.y=y;
+    if(projectedTow)s.towV24=projectedTow;
+  }
   const effort=Math.abs(s.speed)>1;
   s.energy=bounded(s.energy-(effort?stats.energyUse*(boost?4:1)*dt:0),0,100);
   s.heat=bounded(s.heat+(boost?16:-stats.cooling)*dt,0,100);
@@ -147,7 +219,14 @@ export function stepMobilityCourse(
   if(targetGate&&Math.hypot(s.x-targetGate.x,s.y-targetGate.y)<55)s.checkpoint++;
   if(input.interact&&Math.abs(s.speed)<6){
     const cargo=layout.cargo;
-    if(!s.cargoDelivered&&s.cargoKg===0&&s.checkpoint>=2&&Math.hypot(s.x-cargo.x,s.y-cargo.y)<55&&stats.capacity>=cargo.kg)s.cargoKg=cargo.kg;
+    if(!s.cargoDelivered&&s.cargoKg===0&&s.checkpoint>=2&&Math.hypot(s.x-cargo.x,s.y-cargo.y)<55&&stats.capacity>=cargo.kg){
+      const initialTow:TowRigV24={heading:s.heading,integrity:100};
+      if(route!==TOW_RIG_V24.route||!towRigCollisionV24(
+        s.x,s.y,s.heading,initialTow,layout,movingNpc.map(p=>({x:p.x,y:p.y})))){
+        s.cargoKg=cargo.kg;
+        if(route===TOW_RIG_V24.route)s.towV24=initialTow;
+      }
+    }
     else if(s.cargoKg===cargo.kg&&parkedAtDepot(s)&&(!route||s.checkpoint===3)){s.cargoKg=0;s.cargoDelivered=true;}
   }
   s.tick++;

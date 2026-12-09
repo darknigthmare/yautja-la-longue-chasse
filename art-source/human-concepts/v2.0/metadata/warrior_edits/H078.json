@@ -1,0 +1,21 @@
+{
+  "id": "H078",
+  "source": "/workspace/scratch/6ac184d37189/generated_images/exec-7d77e98c-cb7d-4fc2-8338-ea5ea437f84d.png",
+  "prompt": "Use case: precise-object-edit, identity-preserve. EDIT IMAGE 1 minimally, image 2 is exact identity reference only. This is fictional adult Lin Meizhen, Shanghai 1955. Keep EVERYTHING exactly as is: identical face, two short braids, blue work jacket, original radio strap and radio, trousers, tools, wire, body stance, olive-grey studio background and full head-to-shoes framing. Correct ONLY the hand holding the pistol at image right. Keep the pistol pointed down. Her index finger MUST be clearly visibly STRAIGHT, pressed against the OUTSIDE of the pistol frame ABOVE the trigger guard. The trigger guard is an entirely EMPTY dark oval with NO finger inside it. Her remaining three fingers hold the grip normally and the thumb rests on the opposite side. This is a relaxed safe prop-gun resting pose, no aiming or firing. Add no straps or objects, no text or other edits.",
+  "initial_prompt": "Use case: identity-preserve and precise-object-edit. Image 1 is the full-body edit target, H078 Lin Meizhen, fictional Chinese radio technician and veteran, adult 28, Shanghai in 1955. Image 2 is her exact face and upper-clothing reference. Make only one small equipment change: her lowered left hand (image right), which currently carries coiled wire and a tool bag, now holds a credible small dark-metal 1950s semi-automatic pistol with plain grip pointed down next to her thigh, trigger finger straight outside guard. The wire and little tool bag are hung from her existing radio bag instead. Preserve her other hand holding the existing radio strap and retain the radio. Do not add any new chest straps or torso gear. Preserve precisely her face, hair with two short braids, expression, complexion, age, slim proportions, blue work jacket, pale inner shirt, charcoal loose trousers and black shoes. Preserve exact studio background in dark olive-grey, realistic soft lighting, portrait-compatible upper clothing, same full-head-to-shoes vertical framing, same stance, feet entirely visible. Photorealistic believable prop gun, no lasers or optics, no shooting, no extra people, no text, no collage, no border.",
+  "initial_generated_source": "/workspace/scratch/6ac184d37189/generated_images/exec-1fdfe682-6891-49ec-abc4-3b76921403c0.png",
+  "inspection": "Visage, tresses, veste bleue, unique sangle de radio, silhouette et cadrage préservés. Pistolet années 1950 visible en position basse ; fil et outils suspendus au poste. Une passe ciblée a clarifié la main, mais le détail des doigts reste petit à l'échelle plein pied. Portrait original conservé.",
+  "generation_mode": "builtin_image_gen",
+  "edit_target": "/workspace/scratch/6ac184d37189/recovered_warriors/extracted_v1/full_body/H078_full_body.png",
+  "identity_reference": "/workspace/scratch/6ac184d37189/recovered_warriors/extracted_v1/portraits/H078_portrait.png",
+  "final_path": "/workspace/scratch/6ac184d37189/output/human_warriors/full_body/H078_full_body.png",
+  "dimensions": [
+    1024,
+    1536
+  ],
+  "bytes": 1795894,
+  "sha256": "5465a3c869d591ffefcb72a9c3dd029866e9f306a87406e190b41743d6a36d7b",
+  "portrait_preserved": true,
+  "portrait_sha256": "960199429966738984b31772603dbb3f7c7e93097f4c0307df4c83b0d129978b",
+  "status": "complete"
+}

@@ -1,4 +1,4 @@
-import { PIT_ARENAS, PIT_FIGHTERS, type PitCombatState } from './systems/pitCombat';
+import { PIT_ARENAS, PIT_FIGHTERS, type PitCombatState, type PitFighterState } from './systems/pitCombat';
 import { samplePitFinisherSceneV80, type PitFinisherViewV80 } from './systems/pitFinishersV80';
 import { drawPitCombatBitmapFighter, getPitCombatGroundFootprint, getPitCombatBitmapVisualBounds, type PitCombatBitmapArtBank } from './pitCombatBitmapArt';
 import { drawActorContactShadow } from './spriteContact';
@@ -16,9 +16,17 @@ export function pitFinisherRotationLiftV80(bounds: {x:number;y:number;width:numb
 }
 
 /** Reuses delivered character pixels. These transforms are choreography, not newly authored poses. */
+export interface PitFinisherActorOverride {
+  appliesTo(fighter: PitFighterState): boolean;
+  bounds(fighter: PitFighterState, frame: number, groundY: number): { x: number; y: number; width: number; height: number } | null;
+  draw(context: CanvasRenderingContext2D, fighter: PitFighterState, frame: number, groundY: number): boolean;
+  effectColor?(family: string, authored: string): string;
+}
+
 export function drawPitFinisherActorsV80(context: CanvasRenderingContext2D, combat: PitCombatState,
   view: PitFinisherViewV80, bank: PitCombatBitmapArtBank | null, highContrast = false, engineVersion?: number,
-  companionBank?: PitCompanionArtBank | null, droneBank?: PitFalconerDroneArtBank | null): boolean {
+  companionBank?: PitCompanionArtBank | null, droneBank?: PitFalconerDroneArtBank | null,
+  actorOverride?: PitFinisherActorOverride): boolean {
   const scene = samplePitFinisherSceneV80(view, combat);
   if (!scene) return false;
   const groundY = PIT_ARENAS[combat.arenaId].groundY;
@@ -27,10 +35,11 @@ export function drawPitFinisherActorsV80(context: CanvasRenderingContext2D, comb
     const definition = PIT_FIGHTERS[fighter.definitionId];
     const options = { combat, simulationFrame: frame, reducedMotion: scene.reducedMotion, engineVersion, highContrast };
     const contact = getPitCombatGroundFootprint(bank, fighter, options);
+    const personal = actorOverride?.appliesTo(fighter) ? actorOverride : null;
     const rotation = scene.rotation[fighter.slot];
     // A whole delivered plate/registered pose remains above the support plane.
     // This conservative padding is not claimed as an authored lying pose.
-    const fallLift = pitFinisherRotationLiftV80(getPitCombatBitmapVisualBounds(fighter,groundY), fighter.x,groundY-fighter.y,rotation);
+    const fallLift = pitFinisherRotationLiftV80(personal?.bounds(fighter, frame, groundY) ?? getPitCombatBitmapVisualBounds(fighter,groundY), fighter.x,groundY-fighter.y,rotation);
     drawActorContactShadow(context, contact.x, groundY, contact.halfWidth, fighter.y + fallLift);
     context.save();
     try {
@@ -38,7 +47,7 @@ export function drawPitFinisherActorsV80(context: CanvasRenderingContext2D, comb
       context.rotate(rotation);
       context.translate(-fighter.x, -(groundY - fighter.y));
       context.globalAlpha *= scene.alpha[fighter.slot];
-      const painted = drawPitCombatBitmapFighter(context, bank, fighter, groundY, options);
+      const painted = personal?.draw(context, fighter, frame, groundY) || drawPitCombatBitmapFighter(context, bank, fighter, groundY, options);
       if (!painted) {
         context.font = '12px sans-serif'; context.textAlign = 'center'; context.fillStyle = '#eaf4e8';
         context.fillText('Visuel natif indisponible', fighter.x, groundY - definition.bodyHeight / 2);
@@ -69,7 +78,8 @@ export function drawPitFinisherActorsV80(context: CanvasRenderingContext2D, comb
   // weapons stay in their character plate; these are clearly separate impact cues.
   context.save();
   try {
-    context.strokeStyle = scene.nonlethal ? '#9bddc9' : '#e9bb75';
+    const authoredColor = scene.nonlethal ? '#9bddc9' : '#e9bb75';
+    context.strokeStyle = actorOverride?.appliesTo(winner) ? actorOverride.effectColor?.(scene.family, authoredColor) ?? authoredColor : authoredColor;
     context.lineWidth = 2;
     context.globalAlpha = scene.reducedMotion ? .6 : Math.max(0, 1 - impactAge / .09) * .75;
     if (scene.family === 'plasma' || scene.family === 'bolt') {

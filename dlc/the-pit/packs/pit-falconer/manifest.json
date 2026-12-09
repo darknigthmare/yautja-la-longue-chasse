@@ -1,0 +1,220 @@
+{
+  "schemaVersion": 1,
+  "gameId": "yautja-the-pit",
+  "contentVersion": "pit-dlc-v1",
+  "id": "pit-falconer",
+  "fighterId": "falconer",
+  "title": "Falconer — Les herbes du dernier duel",
+  "stageIds": [
+    "arena-dlc-falconer-01",
+    "arena-dlc-falconer-02"
+  ],
+  "files": [
+    {
+      "path": "assets/game/sprites/v5/film-plates/falconer.png",
+      "size": 823446,
+      "sha256": "7e4ba9c28474f7fd5d13f1d23fbef186f2c26c54edbdf6f9faacb65396c912f3"
+    },
+    {
+      "path": "assets/stages/panorama.png",
+      "size": 2698587,
+      "sha256": "8b2e09ad382b7623ff2ab3ee0a35da41916ac66592a5e9b1b74f1b38f1f356f8"
+    },
+    {
+      "path": "assets/data/fighter.json",
+      "size": 2992,
+      "sha256": "3da39271bbb8cf6b0e447bfc813417fd9601aef4949a1e28f462732543d98b6e"
+    },
+    {
+      "path": "assets/data/animations.json",
+      "size": 3,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "path": "assets/data/stages.json",
+      "size": 1420,
+      "sha256": "84919684b708ef5748d7e518980cef008dad097210b86c2d07f348b542f1fdb8"
+    },
+    {
+      "path": "assets/data/challenges.json",
+      "size": 2268,
+      "sha256": "11e8e762f9bffc0a97e4e7d5718b5eee5d9c815b0d52c342ecaf796044e8403c"
+    }
+  ],
+  "content": {
+    "fighterId": "falconer",
+    "title": "Falconer — Les herbes du dernier duel",
+    "sourceWork": "Predators (2010)",
+    "sourceUrls": [
+      "https://www.20thcenturystudios.com/movies/predators",
+      "https://store.necaonline.com/blogs/news/closer-look-predators-series-7-camo-cloaked-falconer-predator-action-figure"
+    ],
+    "sourceVerification": [
+      {
+        "url": "https://www.20thcenturystudios.com/movies/predators",
+        "status": "read",
+        "scope": "Le synopsis officiel confirme la planète extraterrestre, le groupe de guerriers humains et une nouvelle lignée de chasseurs."
+      },
+      {
+        "url": "https://store.necaonline.com/blogs/news/closer-look-predators-series-7-camo-cloaked-falconer-predator-action-figure",
+        "status": "read",
+        "scope": "NECA confirme Falconer dans Predators (2010) et l’accessoire oiseau mécanique."
+      }
+    ],
+    "continuityNote": "Falconer du film de 2010. La prairie rappelle son duel ; la lisière de guet est un prolongement original. Son appareil de reconnaissance est mécanique, pas un animal magique ni un système de vol du personnage.",
+    "intro": "Le drone replie ses ailes. Dans les herbes, Falconer laisse venir son adversaire à portée de lame.",
+    "ending": "Les hautes herbes se redressent derrière les combattants. Le drone reprend son balayage au-dessus de la lisière.",
+    "lore": [
+      "Falconer est distinct du pisteur Tracker et de Berserker.",
+      "L’accessoire volant est documenté par NECA ; les défis portent sur la technique du jeu, sans promettre un nouveau contrôle de drone."
+    ],
+    "narrativeStatus": "Scénario d’exhibition original, sans modification de la fin de l’œuvre source.",
+    "selectable": true,
+    "stages": [
+      {
+        "slug": "prairie",
+        "name": "Prairie du duel",
+        "setting": "Clairière de hautes herbes sur la planète-réserve.",
+        "visualTheme": "Nuit bleue, herbes argentées, ligne de forêt lointaine et grande ouverture sur le ciel ; herbe basse sur le plan praticable.",
+        "landmarks": [
+          "Hautes herbes en arrière-plan",
+          "Souche basse à gauche",
+          "Lumière de lune oblique",
+          "Lisière sombre en arc"
+        ],
+        "canonicalStatus": "Prairie du film évoquée ; scène recomposée pour la lisibilité.",
+        "palette": {
+          "sky": "#142333",
+          "ground": "#46524b",
+          "accent": "#a6c8bf"
+        },
+        "id": "arena-dlc-falconer-01",
+        "sector": 0
+      },
+      {
+        "slug": "guetteur",
+        "name": "Lisière du guetteur",
+        "setting": "Lisière attenante à la prairie, zone originale de reconnaissance.",
+        "visualTheme": "Tronc incliné, branches plus denses, reflets métalliques discrets d’un drone posé et herbes identiques.",
+        "landmarks": [
+          "Tronc incliné hors collision",
+          "Drone mécanique posé en profondeur",
+          "Racines apparentes",
+          "Ouverture sur la prairie à gauche"
+        ],
+        "canonicalStatus": "Lieu original attaché à la prairie ; pas de point de guet canonique nommé.",
+        "palette": {
+          "sky": "#112322",
+          "ground": "#3a4b3d",
+          "accent": "#88b9af"
+        },
+        "id": "arena-dlc-falconer-02",
+        "sector": 1
+      }
+    ],
+    "connection": {
+      "fromStage": "prairie",
+      "toStage": "guetteur",
+      "description": "La prairie devient progressivement un sous-bois sans rupture de sol ; son horizon reste visible depuis le bord de la lisière.",
+      "canonicalStatus": "Jonction et distances adaptées pour le jeu de combat latéral.",
+      "competitiveRule": "Aucun dégât de décor ; traversée commune aux deux combattants."
+    },
+    "challenges": [
+      {
+        "id": "falconer-challenge-1",
+        "title": "Accepter le duel",
+        "objective": "Remporter un match complet avec Falconer.",
+        "kind": "victory",
+        "target": 1,
+        "cosmeticReward": "falconer-cosmetic-1",
+        "subject": "player",
+        "requireVictory": true,
+        "stageSlugs": [
+          "prairie",
+          "guetteur"
+        ],
+        "playerFighterId": "falconer",
+        "role": "play-fighter"
+      },
+      {
+        "id": "falconer-challenge-2",
+        "title": "Fermer la distance",
+        "objective": "Remporter le match complet après deux projections réussies.",
+        "kind": "throws",
+        "target": 2,
+        "cosmeticReward": "falconer-cosmetic-2",
+        "subject": "player",
+        "requireVictory": true,
+        "stageSlugs": [
+          "prairie",
+          "guetteur"
+        ],
+        "playerFighterId": "falconer",
+        "role": "play-fighter"
+      },
+      {
+        "id": "falconer-challenge-3",
+        "title": "Une seule ouverture",
+        "objective": "Remporter le match entier sans perdre de vie ni concéder de manche.",
+        "kind": "perfect",
+        "target": 1,
+        "cosmeticReward": "falconer-cosmetic-3",
+        "subject": "player",
+        "requireVictory": true,
+        "stageSlugs": [
+          "prairie",
+          "guetteur"
+        ],
+        "playerFighterId": "falconer",
+        "role": "play-fighter"
+      }
+    ],
+    "rewards": [
+      "falconer-cosmetic-1",
+      "falconer-cosmetic-2",
+      "falconer-cosmetic-3"
+    ],
+    "rewardDefinitions": [
+      {
+        "id": "falconer-cosmetic-1",
+        "type": "title",
+        "label": "Veilleur des herbes",
+        "description": "Récompense de présentation dans THE PIT. Aucun bonus de statistiques, équipement, monnaie ou progression de campagne.",
+        "exclusiveToPack": "falconer"
+      },
+      {
+        "id": "falconer-cosmetic-2",
+        "type": "banner",
+        "label": "Clairière sous la lune",
+        "description": "Récompense de présentation dans THE PIT. Aucun bonus de statistiques, équipement, monnaie ou progression de campagne.",
+        "exclusiveToPack": "falconer"
+      },
+      {
+        "id": "falconer-cosmetic-3",
+        "type": "profile-frame",
+        "label": "Aile du guetteur",
+        "description": "Récompense de présentation dans THE PIT. Aucun bonus de statistiques, équipement, monnaie ou progression de campagne.",
+        "exclusiveToPack": "falconer"
+      }
+    ],
+    "rewardPolicy": "Cosmétiques THE PIT uniquement ; progression conservée si le pack est retiré, cosmétiques masqués tant que le pack est absent.",
+    "id": "pit-falconer",
+    "stageIds": [
+      "arena-dlc-falconer-01",
+      "arena-dlc-falconer-02"
+    ],
+    "silhouetteKind": "yautja",
+    "role": "fighter",
+    "artStatus": "generated",
+    "panorama": {
+      "width": 2172,
+      "height": 724,
+      "groundRatio": 0.8,
+      "viewportWidthRatio": 0.6,
+      "sectorOffsets": [
+        0,
+        0.4
+      ]
+    }
+  }
+}

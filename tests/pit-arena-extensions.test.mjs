@@ -2,14 +2,18 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { build } from "esbuild";
 
-const compilation = await build({ stdin: { contents: 'export * from "./app/game/systems/pitArenaExtensions"; export * from "./app/game/systems/pitFirstEdition"; export * from "./app/game/systems/pitCombat"; export * from "./app/game/pitArenaProduction"; export * from "./app/game/pitArenaRendering"; export * from "./app/game/systems/pitReplay";', loader: "ts", resolveDir: process.cwd() }, write: false, bundle: true, platform: "node", format: "esm", logLevel: "silent" });
+const compilation = await build({ stdin: { contents: 'export * from "./app/game/systems/pitDlcCatalogue"; export * from "./app/game/systems/pitArenaExtensions"; export * from "./app/game/systems/pitFirstEdition"; export * from "./app/game/systems/pitCombat"; export * from "./app/game/pitArenaProduction"; export * from "./app/game/pitArenaRendering"; export * from "./app/game/systems/pitReplay";', loader: "ts", resolveDir: process.cwd() }, write: false, bundle: true, platform: "node", format: "esm", logLevel: "silent" });
 const api = await import("data:text/javascript;base64," + Buffer.from(compilation.outputFiles[0].text).toString("base64"));
 
 test("explicit reviewed duel IDs extend, but never replace, the eight historical arenas", () => {
   assert.equal(api.PIT_FIRST_EDITION_ARENA_IDS.length, 8);
   const enabledExtensions = api.PIT_ARENA_PRODUCTION_MANIFEST.stages.filter(stage => stage.runtimeEnabled && stage.runtimeExtension);
-  assert.equal(api.PIT_EXTENSION_ARENA_IDS.length, enabledExtensions.length);
-  assert.equal(api.PIT_ARENA_IDS.length, 8 + enabledExtensions.length);
+  const panoramaId = 'arena-badlands-amber-cave';
+  assert.deepEqual([...api.PIT_EXTENSION_ARENA_IDS].sort(), [
+    ...enabledExtensions.map(stage => stage.runtimeExtension.arenaId), panoramaId,
+  ].sort());
+  assert.equal(new Set(api.PIT_EXTENSION_ARENA_IDS).size, api.PIT_EXTENSION_ARENA_IDS.length);
+  assert.deepEqual(api.PIT_ARENA_IDS, [...api.PIT_FIRST_EDITION_ARENA_IDS, ...api.PIT_EXTENSION_ARENA_IDS, ...api.PIT_DLC_STAGE_IDS]);
   assert.deepEqual(api.PIT_ARENA_IDS.slice(0, 8), api.PIT_FIRST_EDITION_ARENA_IDS);
   for (const id of api.PIT_EXTENSION_ARENA_IDS) {
     const number = api.PIT_EXTENSION_ARENAS[id].catalogueNumber;
@@ -19,7 +23,8 @@ test("explicit reviewed duel IDs extend, but never replace, the eight historical
     assert.equal(api.getPitArenaExtension(id, number + 1), null);
     assert.deepEqual(api.PIT_ARENAS[id], { ...extension, palette: { ...extension.palette }, layers: [] });
     assert.equal(extension.implementedSectors, 1);
-    assert.equal(extension.interactivePropsImplemented, false);
+    // Only the amber cave implements training props; other extensions stay neutral.
+    assert.equal(extension.interactivePropsImplemented, id === panoramaId, id);
     assert.equal(extension.transitionsImplemented, false);
     assert.equal(extension.competitiveHazards, false);
     for (const key of ["width", "height", "groundY", "leftWall", "rightWall", "spawnX"])

@@ -108,17 +108,17 @@ export interface WarpBranchV165 {
 }
 
 export const WARP_BRANCHES_V165: readonly WarpBranchV165[] = [
-  { id: "W-01", label: "Scandinavie viking, 841", canonFrame: "Scandinavie viking, 841 (Killer of Killers)", proposedScene: "fjord en hiver, chasse d'un guerrier champion", year: 841,
+  { id: "W-01", label: "Scandinavie viking, 841", canonFrame: "Le récit d’Ursa dans Killer of Killers se déroule en 841. Le fjord scandinave est un lieu créé pour cette expédition.", proposedScene: "fjord en hiver, chasse d'un guerrier champion", year: 841,
     canonHeroes: [{ id: "ursa", name: "Ursa", year: 841, killable: false }], status: "jouable" },
   { id: "W-02", label: "Japon féodal, 1629", canonFrame: "Japon féodal, 1629 (duel des frères en 1609) (Killer of Killers)", proposedScene: "château de nuit, duel au sabre", year: 1629,
     canonHeroes: [{ id: "kenji", name: "Kenji", year: 1629, killable: false }], status: "jouable" },
-  { id: W03_HARBOR_BRANCH, label: "Le port des Caraïbes, 1715", canonFrame: "1715 (pistolet de Predator 2)", proposedScene: "première reconnaissance du quai et des registres du port", year: 1715,
+  { id: W03_HARBOR_BRANCH, label: "Le port des Caraïbes, 1715", canonFrame: "Le port est une création du jeu. Son année reprend la date gravée sur le pistolet de Predator 2.", proposedScene: "première reconnaissance du quai et des registres du port", year: 1715,
     canonHeroes: [], status: "jouable" },
   { id: W04_PLAINS_BRANCH, label: "Grandes Plaines, 1719", canonFrame: "Grandes Plaines, 1719 (Prey)", proposedScene: "première reconnaissance de la coulée et de la lisière, sans équipement lourd", year: 1719,
     canonHeroes: [{ id: "naru", name: "Naru", year: 1719, killable: false }], status: "jouable" },
   { id: "W-05", label: "Le hangar et la piste, 1942", canonFrame: "1942 (Killer of Killers)", proposedScene: "reconnaissance du hangar, de la piste et des couloirs de vol", year: 1942,
     canonHeroes: [{ id: "torres", name: "Torres", year: 1942, killable: false }], status: "jouable" },
-  { id: "W-GB", label: "XVIIIe siècle, piste de Greyback", canonFrame: "Greyback sur Terre au XVIIIe siècle contre des pirates (bio NECA, résumée par la bible)", proposedScene: "reconnaissance de la crique des Deux Feux et du signe de Greyback", year: null,
+  { id: "W-GB", label: "XVIIIe siècle, piste de Greyback", canonFrame: "La crique s’inspire du récit de pirates Predator: 1718. NECA identifie son chasseur au jeune Greyback dans l’édition Golden Angel.", proposedScene: "reconnaissance de la crique des Deux Feux et du signe de Greyback", year: null,
     canonHeroes: [], status: "jouable" },
   // Exception du 20 novembre 2026 : seule destination future du Warp. Le
   // classeur V6 n'a pas d'époque 2204 ; le cadre vient de la section
@@ -239,7 +239,10 @@ export interface WarpBranchVisitV165 {
 export interface WarpEchoV165 { id: string; fromBranchId: WarpBranchIdV165; toBranchId: WarpBranchIdV165; text: string; effect: string }
 export type WarpSurveyR2 = { tripId: string; stage: "marker" | "complete"; nicheVisited: boolean };
 export type WarpSurveyActionR2 = { kind: "marker" | "niche" | "return"; at: number };
+export type CinderVerdict = "mercy" | "enforcers";
 export interface WarpEpochsStateV165 {
+  cinderChapter?: number;
+  cinderVerdict?: CinderVerdict;
   version: 1;
   ownerCreatedAt: string;
   /** STATE5-25 */
@@ -399,6 +402,10 @@ export function normalizeWarpEpochsV165(value: unknown, ownerCreatedAt: string):
       !(value.activeTripBranchId === null || branchId(value.activeTripBranchId)) ||
       !oneOf(value.warpReturnReservation, ["inactive", "reservee", "utilisee"] as const) ||
       !count(value.tripCount) || !record(value.components) || !record(value.branchVisitState) || !Array.isArray(value.echoes)) return null;
+  const chapter = value.cinderChapter;
+  if (chapter !== undefined && (typeof chapter !== "number" || !Number.isInteger(chapter) || chapter < 1 || chapter > 8 || !value.warpModuleInstalled)) return null;
+  const verdict = value.cinderVerdict;
+  if (verdict !== undefined && (!oneOf(verdict, ["mercy", "enforcers"] as const) || chapter !== 8)) return null;
   const consumedEventIds = idList(value.consumedEventIds, 2000);
   if (!consumedEventIds) return null;
   const components: WarpEpochsStateV165["components"] = {};
@@ -562,9 +569,8 @@ export function normalizeWarpEpochsV165(value: unknown, ownerCreatedAt: string):
   }
   const trophyTrips: Partial<Record<WarpContractBranch, string>> = {};
   for (const branch of WARP_CONTRACT_BRANCHES) {
-    const visit = branchVisitState[branch];
-    const duel = visit?.branchEncounter;
-    if (duel && visit?.trophy && warpEncounterView(branch, duel).phase === "complete") trophyTrips[branch] = duel.tripId;
+    const trip = warpContractTrophyTripV215(branch, branchVisitState[branch]);
+    if (trip) trophyTrips[branch] = trip;
   }
   const contractsR2 = readWarpContractBook(value.contractsR2, {
     events: consumedEventIds, activeTripId: value.activeWarpTripId, activeBranch: value.activeTripBranchId,
@@ -602,6 +608,8 @@ export function normalizeWarpEpochsV165(value: unknown, ownerCreatedAt: string):
   }
   return {
     version: WARP_EPOCHS_V165_VERSION, ownerCreatedAt,
+    ...(chapter ? { cinderChapter: chapter } : {}),
+    ...(verdict ? { cinderVerdict: verdict } : {}),
     warpQuestOutcome: value.warpQuestOutcome, questStartChoice: value.questStartChoice as WarpEpochsStateV165["questStartChoice"],
     components, installChoice: value.installChoice as WarpEpochsStateV165["installChoice"],
     warpModuleInstalled: value.warpModuleInstalled, warpBranchId: value.warpBranchId as WarpBranchIdV165 | null,
@@ -1125,8 +1133,24 @@ export function isWarpBranchEncounterSuccessorV165(previous: WarpEpochsStateV165
 }
 
 export function warpContractAvailableV165(state: WarpEpochsStateV165, branch: WarpContractBranch): boolean {
-  const visit = branchVisitV165(state, branch);
-  return !!visit.trophy && !!visit.branchEncounter && warpEncounterView(branch, visit.branchEncounter).phase === "complete";
+  return warpContractTrophyTripV215(branch, branchVisitV165(state, branch)) !== null;
+}
+
+/**
+ * V215 — voyage où la prise de l'époque a été scellée ; les contrats rejouables partent après lui
+ * (bible, « Missions du Warp » : une fois l'époque terminée, elle donne des chasses procédurales).
+ * W-01 : trophée de la falaise (cliffW01). W-02 : trophée de la chasse complète, époque terminée.
+ * Autres branches : duel archivé (V165/V209).
+ */
+export function warpContractTrophyTripV215(branch: WarpContractBranch, visit: WarpBranchVisitV165 | undefined): string | null {
+  if (!visit?.trophy) return null;
+  if (branch === "W-01") return visit.epochCompleted && visit.cliffW01 ? visit.cliffW01.tripId : null;
+  if (branch === "W-02") {
+    const trip = /voyage (warp-trip-[1-9][0-9]{0,6})/.exec(visit.trophy.circumstances)?.[1];
+    return visit.epochCompleted && trip ? trip : null;
+  }
+  const duel = visit.branchEncounter;
+  return duel && warpEncounterView(branch, duel).phase === "complete" ? duel.tripId : null;
 }
 
 export function departWarpContractV165(state: WarpEpochsStateV165, ctx: WarpAccessContextV165): WarpUpdateV165 {

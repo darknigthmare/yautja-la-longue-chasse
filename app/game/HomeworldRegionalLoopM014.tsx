@@ -2,6 +2,7 @@
 
 import type { CSSProperties } from "react";
 import HomeworldNativePropV64 from "./HomeworldNativePropV64";
+import { trainingSpritePathV214, type TrainingArchetypeKeyV214 } from "./trainingArchetypesV214";
 import { HOMEWORLD_YOUTH_PLATE_V69 } from "./systems/homeworldAccessV69";
 import { HOMEWORLD_OUTSKIRTS_ART_V71, HOMEWORLD_OUTSKIRTS_GROUND_V71 } from "./systems/homeworldOutskirtsArtV71";
 import { HOMEWORLD_PROP_ART_V64 } from "./systems/homeworldArtV64";
@@ -14,6 +15,7 @@ import styles from "./HomeworldRegionalLoopM014.module.css";
 
 type Props = {
   loop: HomeworldRegionalLoopM014;
+  trainingKey?: TrainingArchetypeKeyV214;
   suspended: boolean;
   notice: string;
   onCommand: (command: RegionalLoopCommandM014) => void;
@@ -26,7 +28,7 @@ const positionPercent = (step: number) => 8 + 11 * step;
 const pathOffset = (route: RegionalLoopRouteM014 | null, step: number) =>
   0.5 * (route === "high" ? [0, -12, -23, -41, -56, -58, -62, -64][step] : [0, 2, 11, 19, 27, 21, 15, 8][step]);
 
-export default function HomeworldRegionalLoopM014({ loop, suspended, notice, onCommand, onCity, onSettings }: Props) {
+export default function HomeworldRegionalLoopM014({ loop, trainingKey, suspended, notice, onCommand, onCity, onSettings }: Props) {
   const passage = loop.passage;
   const region = REGIONAL_LOOP_M014[loop.reports.length];
   const lane = region && passage?.route ? region[passage.route] : null;
@@ -65,8 +67,8 @@ export default function HomeworldRegionalLoopM014({ loop, suspended, notice, onC
         </div>
         {steps.map(step => <span key={step} className={step <= passage.position ? styles.stepReached : styles.step}
           style={{ left: positionPercent(step) + "%", marginTop: pathOffset(passage.route, step) }} />)}
-        <span className={styles.hunter} style={{ left: positionPercent(passage.position) + "%", marginTop: pathOffset(passage.route, passage.position),
-          backgroundImage: "url(" + HOMEWORLD_YOUTH_PLATE_V69.src + ")" }} />
+        <span className={styles.hunter} data-regional-training-marker={trainingKey} style={{ left: positionPercent(passage.position) + "%", marginTop: pathOffset(passage.route, passage.position),
+          backgroundImage: "url(" + (trainingKey ? trainingSpritePathV214(trainingKey, "portrait", "right") : HOMEWORLD_YOUTH_PLATE_V69.src) + ")" }} />
         {fauna && passage.route && passage.position >= 5 && passage.observation !== "alert" && <span className={styles.prey}
           style={{ "--prey-art": "url(" + fauna.src + ")", "--prey-frame": passage.observation === "observed" ? "0%" : passage.still ? "33.333%" : "100%" } as CSSProperties} />}
       </div>

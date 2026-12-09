@@ -1,0 +1,70 @@
+{
+  "feature": "hunt-feedback-v270",
+  "base": "0c41709e384a198e4083f3bf564b17630d9d6bcc",
+  "assets": [
+    {
+      "file": "public/game/rituals/v270/flayed-human.png",
+      "sha256": "8e451c5333d6ca00313501c1a7dda82a819a9def80fe8768cfe282cefb90a1c9",
+      "bytes": 1532253,
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "alphaRange": [
+        0,
+        254
+      ],
+      "transparentPixels": 1273168,
+      "sourceBoundsXYWH": [
+        323,
+        7,
+        364,
+        1507
+      ],
+      "attachmentSourceXY": [
+        510,
+        30
+      ],
+      "generation": "OpenAI imagegen; original game artwork inspired by user request",
+      "artReview": "Inspected by assistant and rendered in browser; not human-approved film-fidelity certification"
+    },
+    {
+      "file": "public/game/rituals/v270/human-skull.png",
+      "sha256": "4176dfdbe2978ab06cbb306b9a80a0f23759345f65631ef5855e34568351b50a",
+      "bytes": 1502338,
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "transparentPixels": 1007150,
+      "sourceBoundsXYWH": [
+        250,
+        96,
+        746,
+        1060
+      ],
+      "attachmentSourceXY": [
+        642,
+        1114
+      ],
+      "generation": "OpenAI imagegen; original game artwork inspired by user request",
+      "artReview": "Inspected by assistant and rendered in browser; not human-approved film-fidelity certification"
+    }
+  ],
+  "runtimeUse": {
+    "flayed-human.png": "Biological human flayed corpses only, ground and actual hanging support. Cable and body animation remain separate. Completed harvest-skull dynamically masks only the registered head region.",
+    "human-skull.png": "Explicit harvest-skull specimen only; separate existing vertebral layer is split into eight articulated segments. No replacement of V18 equipment identity."
+  },
+  "accessibility": "Both new detailed images are omitted from the asset queue when reducedGore is enabled. Reduced motion retains the pose without pendulum or follow-through oscillation.",
+  "sourceReferenceLimits": [
+    "User supplied fixed 199x108 thermal still; insufficient to establish exact animation timing.",
+    "Movie-screencaps pages 35 and 36 could not be retrieved; no frame-by-frame fidelity claim."
+  ],
+  "promptsFile": "production/hunt-feedback-v270/art-prompts.md"
+}

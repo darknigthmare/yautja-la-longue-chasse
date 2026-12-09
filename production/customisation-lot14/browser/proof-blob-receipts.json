@@ -1,0 +1,152 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-05",
+  "repository": "darknigthmare/yautja-la-longue-chasse",
+  "status": "all-final-browser-proof-blobs-created-and-verified",
+  "scope": "The nine final LOT14 browser proof PNG files only. Native generated assets are excluded.",
+  "encoding": "base64",
+  "transport": {
+    "chunkCharacters": 24000,
+    "chunkContentDisplayed": false,
+    "bytesTransformed": false
+  },
+  "verification": {
+    "pngHeadersAndDimensionsVerified": true,
+    "sha256CalculatedFromLocalBytes": true,
+    "gitHashObjectComparedWithIndependentGitBlobSha1": true,
+    "returnedGitBlobShaMatchesLocal": true,
+    "finalScreenshotRerunCompared": true
+  },
+  "count": 9,
+  "totalBytes": 6402526,
+  "files": [
+    {
+      "path": "production/customisation-lot14/browser/backpack-preserved-settings.png",
+      "bytes": 737657,
+      "dimensions": [
+        1515,
+        1857
+      ],
+      "sha256": "1c721a8d207599a6d6a4697d7488f00cb1d42fada527cff5c25ead13e8bdb103",
+      "expectedGitBlobSha": "53d8fc451f8d7e0766adfc3ea182ddcbabe34265",
+      "returnedGitBlobSha": "53d8fc451f8d7e0766adfc3ea182ddcbabe34265",
+      "verified": true
+    },
+    {
+      "path": "production/customisation-lot14/browser/bad-blood-deluxe-sword-neca-left.png",
+      "bytes": 657384,
+      "dimensions": [
+        1671,
+        1857
+      ],
+      "sha256": "cc4e7c13ad3058b30e2514cac525327bf160c8a10cb197a7f6d1fb98ea1091a4",
+      "expectedGitBlobSha": "71dc2c59e414aeb8b5deb5b113e6beb8352c7a76",
+      "returnedGitBlobSha": "71dc2c59e414aeb8b5deb5b113e6beb8352c7a76",
+      "verified": true
+    },
+    {
+      "path": "production/customisation-lot14/browser/bad-blood-deluxe-sword-neca-right.png",
+      "bytes": 655746,
+      "dimensions": [
+        1582,
+        1857
+      ],
+      "sha256": "e1e9f4902261c521ab444ca1f738847835170b826e36f8ef6a031b8ec2c0c83e",
+      "expectedGitBlobSha": "2c1c1f30f2c10bbe28377dfea250bf774c43358b",
+      "returnedGitBlobSha": "2c1c1f30f2c10bbe28377dfea250bf774c43358b",
+      "verified": true
+    },
+    {
+      "path": "production/customisation-lot14/browser/bad-blood-ultimate-spear-neca-left.png",
+      "bytes": 654498,
+      "dimensions": [
+        1671,
+        1857
+      ],
+      "sha256": "a5d1cc1237490807181baa8fe84d896a2291e3a650819c80db677c970033e796",
+      "expectedGitBlobSha": "453bc71aba0ffce726cb53d20cb4f1d9f380d730",
+      "returnedGitBlobSha": "453bc71aba0ffce726cb53d20cb4f1d9f380d730",
+      "verified": true
+    },
+    {
+      "path": "production/customisation-lot14/browser/bad-blood-ultimate-spear-neca-right.png",
+      "bytes": 655280,
+      "dimensions": [
+        1709,
+        1857
+      ],
+      "sha256": "61d9ea5558f43586d2cffbf07951717647bd2d48d87e2247ab15fca1b7a94d45",
+      "expectedGitBlobSha": "74023b72de9d94bc9a4b7bdea2cdde1df9cd930f",
+      "returnedGitBlobSha": "74023b72de9d94bc9a4b7bdea2cdde1df9cd930f",
+      "verified": true
+    },
+    {
+      "path": "production/customisation-lot14/browser/caster-native-colours.png",
+      "bytes": 1036170,
+      "dimensions": [
+        1515,
+        1857
+      ],
+      "sha256": "882f872822681c7a7e615b229a4df8d748f5ed464a35374670134e31fd7b09e4",
+      "expectedGitBlobSha": "36beb010efafe0b33f2bf15738636d19177cead0",
+      "returnedGitBlobSha": "36beb010efafe0b33f2bf15738636d19177cead0",
+      "verified": true
+    },
+    {
+      "path": "production/customisation-lot14/browser/feral-equipped-study.png",
+      "bytes": 738147,
+      "dimensions": [
+        1522,
+        1823
+      ],
+      "sha256": "41c8c683ef864d4f7d1f6db4292696bd9cdb094db6ca8bb82c5ca00b666c4583",
+      "expectedGitBlobSha": "2a5f3382c05cf7d276c361b9a2d73cee3fed8383",
+      "returnedGitBlobSha": "2a5f3382c05cf7d276c361b9a2d73cee3fed8383",
+      "verified": true
+    },
+    {
+      "path": "production/customisation-lot14/browser/native-alpha-compositing.png",
+      "bytes": 521719,
+      "dimensions": [
+        1600,
+        1040
+      ],
+      "sha256": "9eb329aad49a4109ec27365c7627e4469a0973455a03263807d7ef8cc09d10e5",
+      "expectedGitBlobSha": "246d60645b945dffe600244d93dd49f4bd50e536",
+      "returnedGitBlobSha": "246d60645b945dffe600244d93dd49f4bd50e536",
+      "verified": true
+    },
+    {
+      "path": "production/customisation-lot14/browser/valkyrie-equipped-study.png",
+      "bytes": 745925,
+      "dimensions": [
+        1516,
+        1823
+      ],
+      "sha256": "19d9eb61128da4ce5ccc0aa18d32364e88b78458a86594e95353fab1a7c0b97f",
+      "expectedGitBlobSha": "0c0272fabde96628a9c1116fba903875c9de971b",
+      "returnedGitBlobSha": "0c0272fabde96628a9c1116fba903875c9de971b",
+      "verified": true
+    }
+  ],
+  "supersededUploads": [
+    {
+      "path": "production/customisation-lot14/browser/valkyrie-equipped-study.png",
+      "gitBlobSha": "955a32b11ac010f158f6b088c1fc6ddc19a8e0fd",
+      "sha256": "051ea22b152a1d4642c5d2614b1866b3e38150f28f2fc4f4f4c31d793197d633",
+      "bytes": 745911,
+      "reason": "Earlier UI screenshot uploaded before the final browser rerun; excluded from the final nine-file publication mapping."
+    }
+  ],
+  "operations": {
+    "finalFiles": 9,
+    "unchangedUiBlobsReusedAfterFinalRerun": 7,
+    "newFinalBlobsAfterRerun": 2,
+    "treeCreated": false,
+    "commitCreated": false,
+    "refUpdated": false,
+    "pullRequestChanged": false,
+    "sourceFilesModified": false,
+    "testsRun": false
+  }
+}

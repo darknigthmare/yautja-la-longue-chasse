@@ -1,0 +1,115 @@
+{
+  "schema": "yautja-audit-reprise-verification/v1",
+  "as_of": "2026-12-08",
+  "source_review_base": "298fab71e2a238288160c7dd3d3b4817e056879f",
+  "source_sha256": "4f04e93725d8fee65fb79fa92c761088816a6e7e66ef806c83ebb0374bd0e84c",
+  "output_sha256": "ec83aa4a15567e5cd0ca171c1e031d6d4323d874266206d81c13e6ee29fdd878",
+  "campaign_rows_unchanged": 68,
+  "formula_count_unchanged": 4,
+  "formula_values": [
+    68,
+    67,
+    1,
+    10
+  ],
+  "historical_source_links_unchanged": 47,
+  "new_source_links": 5,
+  "source_links_total": 52,
+  "csv_priority_rows": 10,
+  "r7_documentary_metrics": {
+    "systems": 19,
+    "system_status": "proposed-integration-not-implemented",
+    "cumulative_tasks": 246,
+    "task_status": "not-implemented",
+    "scenario_files": 28,
+    "unique_scenarios": 290,
+    "scenario_status": "not-executed",
+    "runtime_tests_executed_by_this_audit": 0,
+    "artistic_reviews_executed_by_this_audit": 0
+  },
+  "resume_updates": [
+    {
+      "as_of": "2026-12-08",
+      "topic": "Continuité médicale des Réserves",
+      "integration_commit": "544df2889eb4a1519b34bf4303f28ff39a097b27",
+      "source_commit": "aa0e14e92a0cfb1711378033bd6067d0ee8bf9ed",
+      "source": "docs/gameplay/reserve-hunt-medical-v1.md",
+      "technical_state": "Intégré ; 8 nouveaux tests et 24 existants réussis, soit 32 tests ciblés.",
+      "browser_state": "Parcours visuel GameClient et Réserves en cours de vérification sur la branche intégrée.",
+      "artistic_state": "Prothèses reference-only, qualification artistique ouverte.",
+      "verification_attribution": "Rapport de l’agent d’intégration, recoupé avec le document de vérification du complément ; aucun de ces tests n’est attribué à l’audit de classeur."
+    }
+  ],
+  "integration_target_heads": [
+    {
+      "pr": 267,
+      "sha": "e3222da6b7f63512127d00689eb9d182ec2a5b4d"
+    },
+    {
+      "pr": 270,
+      "sha": "1fb989279a93e86fadc93b76b4f3b93299e5996b"
+    },
+    {
+      "pr": 289,
+      "sha": "99489b58ce7e626a1ca0e66cb51f15cf798bd23d"
+    },
+    {
+      "pr": 290,
+      "sha": "0f3aa75423a083ddef066fdeb82fe8bfb97fea01",
+      "previous_reviewed_head": "11092e71109653d6bb04b65b05f2df04771b05cc"
+    },
+    {
+      "pr": 292,
+      "sha": "a87c9d81f3b6db1194100e0f73f279c155086e2e"
+    }
+  ],
+  "changed_cells_in_declared_scope": 97,
+  "original_source_cells_preserved": true,
+  "defined_print_names_and_settings_preserved": true,
+  "source_worksheet_order_preserved": [
+    "Priorités",
+    "Constats",
+    "Sources",
+    "Campagne source"
+  ],
+  "recalculation": {
+    "initial": [
+      68,
+      67,
+      1,
+      10
+    ],
+    "changed": [
+      66,
+      2
+    ],
+    "restored": [
+      68,
+      67,
+      1,
+      10
+    ],
+    "formulaErrors": "{\"kind\":\"notice\",\"message\":\"Cell search matched 0 entries.\"}",
+    "authoringEngine": "@oai/artifact-tool",
+    "nativeExcelOpened": false
+  },
+  "typography_check_pass": true,
+  "visual_review": {
+    "before": [
+      "Priorités",
+      "Constats"
+    ],
+    "after": [
+      "Priorités",
+      "Constats rows 5-10",
+      "Constats rows 11-15",
+      "Sources rows 54-60"
+    ],
+    "result": "Les textes modifiés sont lisibles, sans débordement observé dans les rendus Artifact Tool. Les lignes ont été ajustées à leur contenu."
+  },
+  "limitations": [
+    "Aucune ouverture par Microsoft Excel natif dans cette session.",
+    "Aucun test de gameplay ou jugement artistique nouveau par cet audit.",
+    "Les résultats de branches antérieures restent attachés à leur version ; les têtes en intégration nécessitent leur propre qualification."
+  ]
+}

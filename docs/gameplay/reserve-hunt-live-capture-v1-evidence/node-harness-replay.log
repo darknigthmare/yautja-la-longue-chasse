@@ -1,0 +1,202 @@
+TAP version 13
+# Subtest: navigation réelle : le manifeste insertion possède la scène jusqu’à son archivage
+ok 1 - navigation réelle : le manifeste insertion possède la scène jusqu’à son archivage
+  ---
+  duration_ms: 276.048266
+  type: 'test'
+  ...
+# Subtest: reprise réelle : une ancienne arrivée ne remplace pas le manifeste insertion
+ok 2 - reprise réelle : une ancienne arrivée ne remplace pas le manifeste insertion
+  ---
+  duration_ms: 26.753018
+  type: 'test'
+  ...
+# Subtest: navigation réelle : le manifeste hunt possède la scène jusqu’à son archivage
+ok 3 - navigation réelle : le manifeste hunt possède la scène jusqu’à son archivage
+  ---
+  duration_ms: 62.896042
+  type: 'test'
+  ...
+# Subtest: reprise réelle : une ancienne arrivée ne remplace pas le manifeste hunt
+ok 4 - reprise réelle : une ancienne arrivée ne remplace pas le manifeste hunt
+  ---
+  duration_ms: 20.488379
+  type: 'test'
+  ...
+# Subtest: navigation réelle : le manifeste extraction possède la scène jusqu’à son archivage
+ok 5 - navigation réelle : le manifeste extraction possède la scène jusqu’à son archivage
+  ---
+  duration_ms: 72.645434
+  type: 'test'
+  ...
+# Subtest: reprise réelle : une ancienne arrivée ne remplace pas le manifeste extraction
+ok 6 - reprise réelle : une ancienne arrivée ne remplace pas le manifeste extraction
+  ---
+  duration_ms: 16.504856
+  type: 'test'
+  ...
+# Subtest: navigation réelle : le manifeste returned possède la scène jusqu’à son archivage
+ok 7 - navigation réelle : le manifeste returned possède la scène jusqu’à son archivage
+  ---
+  duration_ms: 51.090809
+  type: 'test'
+  ...
+# Subtest: reprise réelle : une ancienne arrivée ne remplace pas le manifeste returned
+ok 8 - reprise réelle : une ancienne arrivée ne remplace pas le manifeste returned
+  ---
+  duration_ms: 21.48689
+  type: 'test'
+  ...
+# Subtest: navigation réelle : le manifeste incapacitated possède la scène jusqu’à son archivage
+ok 9 - navigation réelle : le manifeste incapacitated possède la scène jusqu’à son archivage
+  ---
+  duration_ms: 75.037747
+  type: 'test'
+  ...
+# Subtest: reprise réelle : une ancienne arrivée ne remplace pas le manifeste incapacitated
+ok 10 - reprise réelle : une ancienne arrivée ne remplace pas le manifeste incapacitated
+  ---
+  duration_ms: 20.779906
+  type: 'test'
+  ...
+# Subtest: navigation réelle : une capture attend sa confirmation avant tout changement de lieu
+ok 11 - navigation réelle : une capture attend sa confirmation avant tout changement de lieu
+  ---
+  duration_ms: 24.019135
+  type: 'test'
+  ...
+# Subtest: rendu de campagne réel : legacy sélectionne son moteur et conserve les ports de sortie
+ok 12 - rendu de campagne réel : legacy sélectionne son moteur et conserve les ports de sortie
+  ---
+  duration_ms: 18.881509
+  type: 'test'
+  ...
+# Subtest: rendu de campagne réel : hybrid sélectionne son moteur et conserve les ports de sortie
+ok 13 - rendu de campagne réel : hybrid sélectionne son moteur et conserve les ports de sortie
+  ---
+  duration_ms: 14.386852
+  type: 'test'
+  ...
+# Subtest: rendu de campagne réel : planning sélectionne son moteur et conserve les ports de sortie
+ok 14 - rendu de campagne réel : planning sélectionne son moteur et conserve les ports de sortie
+  ---
+  duration_ms: 12.443218
+  type: 'test'
+  ...
+# Subtest: an unconfirmed exact primary is acknowledged without another write and its observation advances
+ok 15 - an unconfirmed exact primary is acknowledged without another write and its observation advances
+  ---
+  duration_ms: 47.334966
+  type: 'test'
+  ...
+# Subtest: quota failure and a silently dropped write permit retry only while the original bytes remain
+ok 16 - quota failure and a silently dropped write permit retry only while the original bytes remain
+  ---
+  duration_ms: 11.453267
+  type: 'test'
+  ...
+# Subtest: a temporary reconciliation read denial retains the receipt for a later retry
+ok 17 - a temporary reconciliation read denial retains the receipt for a later retry
+  ---
+  duration_ms: 4.81168
+  type: 'test'
+  ...
+# Subtest: a different primary from the same owner remains a conflict and does not refresh observation
+ok 18 - a different primary from the same owner remains a conflict and does not refresh observation
+  ---
+  duration_ms: 3.602134
+  type: 'test'
+  ...
+# Subtest: equivalent parsed data with different bytes cannot be mistaken for the attempted write
+ok 19 - equivalent parsed data with different bytes cannot be mistaken for the attempted write
+  ---
+  duration_ms: 3.40361
+  type: 'test'
+  ...
+# Subtest: a foreign owner, storage key or storage instance cannot use an old receipt
+ok 20 - a foreign owner, storage key or storage instance cannot use an old receipt
+  ---
+  duration_ms: 4.223464
+  type: 'test'
+  ...
+# Subtest: a replaced campaign cannot be adopted or overwritten by the previous owner's receipt
+ok 21 - a replaced campaign cannot be adopted or overwritten by the previous owner's receipt
+  ---
+  duration_ms: 6.525006
+  type: 'test'
+  ...
+# Subtest: a newer local observation cannot be rewound even if the old attempted bytes reappear
+ok 22 - a newer local observation cannot be rewound even if the old attempted bytes reappear
+  ---
+  duration_ms: 4.553409
+  type: 'test'
+  ...
+# Subtest: caller mutation or a fabricated result cannot change the private attempted bytes
+ok 23 - caller mutation or a fabricated result cannot change the private attempted bytes
+  ---
+  duration_ms: 4.115437
+  type: 'test'
+  ...
+# Subtest: GameClient retries the identical city choice without duplicating it or changing inventory
+ok 24 - GameClient retries the identical city choice without duplicating it or changing inventory
+  ---
+  duration_ms: 7.55187
+  type: 'test'
+  ...
+# Subtest: GameClient refreshes then rejects a different stale action before it can erase the confirmed one
+ok 25 - GameClient refreshes then rejects a different stale action before it can erase the confirmed one
+  ---
+  duration_ms: 5.025804
+  type: 'test'
+  ...
+# Subtest: GameClient also requires a fresh action when a different social subsystem triggered recovery
+ok 26 - GameClient also requires a fresh action when a different social subsystem triggered recovery
+  ---
+  duration_ms: 4.04869
+  type: 'test'
+  ...
+# Subtest: GameClient retries quota failures and continues to refuse a genuinely concurrent writer
+ok 27 - GameClient retries quota failures and continues to refuse a genuinely concurrent writer
+  ---
+  duration_ms: 5.867003
+  type: 'test'
+  ...
+# Subtest: GameClient drops an old owner's pending receipt without rolling a replacement back
+ok 28 - GameClient drops an old owner's pending receipt without rolling a replacement back
+  ---
+  duration_ms: 5.113684
+  type: 'test'
+  ...
+# Subtest: a detached campaign cannot commit a queued social decision
+ok 29 - a detached campaign cannot commit a queued social decision
+  ---
+  duration_ms: 0.973208
+  type: 'test'
+  ...
+# Subtest: GameClient refuses social writes while preserving a pending trophy receipt, then resumes
+ok 30 - GameClient refuses social writes while preserving a pending trophy receipt, then resumes
+  ---
+  duration_ms: 2.444386
+  type: 'test'
+  ...
+# Subtest: GameClient preserves the played capture and admission lock through quota failure and exact retry
+ok 31 - GameClient preserves the played capture and admission lock through quota failure and exact retry
+  ---
+  duration_ms: 837.409359
+  type: 'test'
+  ...
+# Subtest: GameClient preserves the played capture and admission lock through readback failure and exact retry
+ok 32 - GameClient preserves the played capture and admission lock through readback failure and exact retry
+  ---
+  duration_ms: 393.340611
+  type: 'test'
+  ...
+1..32
+# tests 32
+# suites 0
+# pass 32
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 8257.540709

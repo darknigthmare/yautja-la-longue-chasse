@@ -1,0 +1,373 @@
+{
+  "schema": "yautja.delegated-global-typecheck.api-batch.v1",
+  "scopeSha256": "fa355995216838a7b11807cb14d664313e68d1b60bdcec5f8a9f8a574cee980d",
+  "completeFullProgramCreated": true,
+  "fullRootCount": 1559,
+  "fullSourceFileCount": 3087,
+  "fullSyntacticDiagnosticsCollected": true,
+  "configurationOptionsGlobalDiagnosticsCollected": true,
+  "noEmitResult": {
+    "emitSkipped": false,
+    "diagnosticCount": 0,
+    "emittedFiles": []
+  },
+  "noFileOrRuleExcluded": true,
+  "startIndex": 2213,
+  "nextIndex": 2278,
+  "completedFiles": [
+    {
+      "index": 2213,
+      "path": "app/game/systems/clanWarAssaultContactV141.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2214,
+      "path": "app/game/systems/clanWarAssaultRegroupV144.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2215,
+      "path": "app/game/systems/clanWarCommandV98.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2216,
+      "path": "app/game/systems/clanWarAssaultV106.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2217,
+      "path": "app/game/systems/clanWarPlanetVisualProfileV134.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2218,
+      "path": "app/game/systems/clanWarAtlasVisualV142.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2219,
+      "path": "app/game/systems/clanWarBaseScreenV144.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2220,
+      "path": "app/game/systems/clanWarBraceV143.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2221,
+      "path": "app/game/systems/clanWarCanyonV85.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2222,
+      "path": "app/game/data/clanWarConsoleArt.json",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2223,
+      "path": "app/game/systems/clanWarConsoleArt.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2224,
+      "path": "app/game/systems/clanWarConvoyRouteV105.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2225,
+      "path": "app/game/systems/clanWarCouncilAuditV146.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2226,
+      "path": "app/game/systems/clanWarCouncilReviewV147.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2227,
+      "path": "app/game/systems/clanWarDebriefV144.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2228,
+      "path": "app/game/data/earthRiversNaturalEarth110mV127.json",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2229,
+      "path": "app/game/data/earthLakesNaturalEarth110mV127.json",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2230,
+      "path": "app/game/data/earthLandNaturalEarth110mV126.json",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2231,
+      "path": "app/game/systems/clanWarEarthV126.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2232,
+      "path": "app/game/systems/clanWarEarthHydrologyV127.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2233,
+      "path": "app/game/systems/clanWarEarthMetricV127.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2234,
+      "path": "app/game/data/clanWarOriginalPlacesV120.json",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2235,
+      "path": "app/game/data/clanWarLoreFramesV120.json",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2236,
+      "path": "app/game/data/clanWarHomageAssaultV120.json",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2237,
+      "path": "app/game/data/clanWarHomageOuterV120.json",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2238,
+      "path": "app/game/data/clanWarHomageStealthV120.json",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2239,
+      "path": "app/game/data/clanWarHomageRtsV120.json",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2240,
+      "path": "app/game/systems/clanWarVariantAtlasV120.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2241,
+      "path": "app/game/systems/clanWarWorldClimateV126.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2242,
+      "path": "app/game/systems/clanWarEnemyProfilesV126.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2243,
+      "path": "app/game/systems/clanWarEncounterDirectorV127.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2244,
+      "path": "app/game/systems/clanWarExerciseV6.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2245,
+      "path": "app/game/systems/clanWarFenceV94.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2246,
+      "path": "app/game/data/clanWarFieldArt.json",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2247,
+      "path": "app/game/systems/clanWarFieldArt.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2248,
+      "path": "app/game/systems/clanWarFieldControls.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2249,
+      "path": "app/game/systems/clanWarFocusV142.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2250,
+      "path": "app/game/systems/huntPlasmaTargeting.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2251,
+      "path": "app/game/systems/gauntletMissionVisualV141.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2252,
+      "path": "app/game/FieldPackV112.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2253,
+      "path": "app/game/systems/trophyHarvestV111.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2254,
+      "path": "app/game/systems/explorationMap.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2255,
+      "path": "app/game/ExplorationMap.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2256,
+      "path": "app/game/systems/firstHuntGuide.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2257,
+      "path": "app/game/FirstHuntGuide.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2258,
+      "path": "app/game/systems/huntRitesRuntimeV77.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2259,
+      "path": "app/game/HuntFieldGuideV112.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2260,
+      "path": "app/game/HydraHeadArchive.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2261,
+      "path": "app/game/data/fieldBiomaskCellsV214.json",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2262,
+      "path": "app/game/systems/trophyRitual.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2263,
+      "path": "app/game/HuntFieldHud.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2264,
+      "path": "app/game/HuntCanopyHudV112.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2265,
+      "path": "app/game/HuntRitualMeterV112.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2266,
+      "path": "app/game/HuntRitesMenuV77.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2267,
+      "path": "app/game/PilotExplorationMap.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2268,
+      "path": "app/game/IceExplorationMap.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2269,
+      "path": "app/game/ExpansionExplorationMap.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2270,
+      "path": "app/game/systems/explorationRegions.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2271,
+      "path": "app/game/systems/huntFieldPresentationV112.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2272,
+      "path": "app/game/systems/heritageFieldV152.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2273,
+      "path": "app/game/systems/huntFieldFeedbackV112.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2274,
+      "path": "app/game/systems/planetArrivalSpatial.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2275,
+      "path": "app/game/systems/huntWristcomp.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2276,
+      "path": "app/game/HuntWristcomp.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2277,
+      "path": "app/game/HuntCanvas.tsx",
+      "diagnosticCount": 0
+    }
+  ],
+  "stopReason": "release-complete-program-checker-cache-at-rss-threshold",
+  "diagnostics": [],
+  "formattedDiagnostics": "",
+  "durationSeconds": 18.346575835,
+  "finalMemoryKiB": {
+    "rss": 1745308,
+    "heapTotal": 1621416,
+    "heapUsed": 1596908,
+    "external": 25072,
+    "arrayBuffers": 207
+  },
+  "processResourceUsage": {
+    "userCPUTime": 37833620,
+    "systemCPUTime": 2517298,
+    "maxRSS": 1745308,
+    "sharedMemorySize": 0,
+    "unsharedDataSize": 0,
+    "unsharedStackSize": 0,
+    "minorPageFault": 550265,
+    "majorPageFault": 0,
+    "swappedOut": 0,
+    "fsRead": 0,
+    "fsWrite": 56,
+    "ipcSent": 0,
+    "ipcReceived": 0,
+    "signalsCount": 0,
+    "voluntaryContextSwitches": 20692,
+    "involuntaryContextSwitches": 833
+  }
+}

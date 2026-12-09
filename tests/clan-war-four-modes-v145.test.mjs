@@ -46,11 +46,14 @@ function pair(){
   for(const id of teams){
    const deployed=api.deployAssaultUnitV115(state,id,rules);
    assert.equal(deployed.accepted,true,deployed.message);state=deployed.state;
+   // V235: leave a real exchange between two physical arrivals at the bastion.
+   state=api.stepAssaultV115(state,rules).state;
   }
   const [guardian,targetId]=teams;
-  state={...state,active:{...state.active,assault:{...state.active.assault,
-   actors:state.active.assault.actors.map(u=>u.teamId===guardian?{...u,x:18,hp:28}:
-    u.teamId===targetId?{...u,x:22,hp:28}:u)}}};
+  // V145 exercises historical synthetic HP independently of V237 readiness.
+  state={...state,active:{...state.active,assault:{...state.active.assault,supportV237:undefined,
+   actors:state.active.assault.actors.map(u=>u.teamId===guardian?{...u,x:18,hp:28,assaultReadinessV237:undefined}:
+    u.teamId===targetId?{...u,x:22,hp:28,assaultReadinessV237:undefined}:u)}}};
   return {state,guardian,target:targetId};
  }
  assert.fail("No affordable pair from source V6");

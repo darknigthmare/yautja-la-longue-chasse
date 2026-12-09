@@ -1,0 +1,774 @@
+✔ LOT14 caster layers share their DOM and Canvas pigments while retaining authored detail zones (2.89081ms)
+✔ LOT14 assembly pigment preserves a finish even when the inherited piece had no colour (0.241587ms)
+✔ LOT14 missing, invalid and unsupported caster pigments fall back to existing piece colours (0.750811ms)
+✔ LOT14 the real DOM preview supplies the three pigments to its seven native caster layers (30.593817ms)
+✔ LOT14 the DOM renderer keeps produced native models outside joint-specific caster recolouring (187.427508ms)
+✔ LOT14 the actual Canvas layer painter consumes caster pigments without changing bone transforms (26.811224ms)
+✔ LOT14 the Canvas painter keeps authored monobloc pixels when no appearance colour is requested (36.180464ms)
+✖ tests/hunter-equipment-colors.test.mjs (2115.630053ms)
+✔ only models with existing chain joints expose the combat preview; fixed Warrior and Assassin stay fixed (4.38395ms)
+✔ preview retains each model, upgrade cadence, reach and native attack request (2.525669ms)
+✔ scrubbing follows preparation, damaging window, recovery and rest at the native boundaries (2.342097ms)
+✔ forward seeks and ordinary small simulation steps yield the same frozen visual pose (8.06553ms)
+✔ a seek longer than the combat delta cap still reaches its true time and complete rest (0.486581ms)
+✔ paused samples, backwards seeks and malformed times do not mutate the source action (1.336658ms)
+✔ one full-amplitude camera contains every changing-amplitude attack pose, including separated parts (34.416934ms)
+✔ the real extraction and catalogue merge retain one historical model, its companion and native bytes across two kits (2701.738603ms)
+✔ equipping and the real campaign export/import preserve model identity while each state selects its own kit (715.452664ms)
+✖ tests/modular-weapon-catalogue-reuse.test.mjs (6189.443819ms)
+✔ every installed kit stays completely framed in deployed, retracted and exploded inspection poses (43.968206ms)
+✔ one stable chain-cycle frame contains all 257 tested phases without changing native transforms (28.435889ms)
+✔ the formerly clipped native alpha pixels of nine existing models are now in frame (370.525379ms)
+✔ idle and cancelled combat stay at native rest without a scene clock (21.743775ms)
+✔ all real techniques use their authored preparation, contact and recovery durations (7.221382ms)
+✔ native chain transforms are continuous at preparation, contact and recovery boundaries (4.415328ms)
+✔ the live engine crosses phase boundaries without changing the visual action clock (3.147851ms)
+✔ pause and a JSON-restored checkpoint reproduce the same pose without modifying the saved state (6.514997ms)
+✔ 30, 60 and 144 Hz reach the same native chain pose at matching simulation times (3.03955ms)
+✔ a buffered combo starts its own local cycle after a settled recovery (0.558757ms)
+✔ pose sampling cannot alter combat timing, contact bookkeeping or identities (3.156013ms)
+✔ fixed Warrior and Assassin pieces stay fixed through every sampled attack phase (0.90497ms)
+✔ invalid preview inputs rest safely and all finite samples stay bounded (0.417268ms)
+✖ the actual DOM and Canvas agree on every articulated piece throughout real melee phases on both sides (6.903742ms)
+✖ walking speed and the global clock cannot initiate or retime a weapon strike (1.080229ms)
+✖ pause and checkpoint restoration reproduce the same chain pose without another animation clock (0.765444ms)
+✖ a different weapon or native model cannot animate the carried chain (0.488733ms)
+✖ climbing and trophy extraction keep carried chains at rest even with a retained melee state (0.663082ms)
+✖ Assassin and Warrior remain fixed native assemblies during a melee action (0.582031ms)
+✖ a missing articulated piece falls back to one complete master, never a partial or duplicate weapon (0.612697ms)
+✔ every installed part exactly reconstructs its native master with no overlapping or missing pixels (12540.527651ms)
+✔ invalid graph, duplicated identity, non-finite motion and false source scale fail closed (2.001543ms)
+✔ child hinges follow their parent pivot while common source scale remains unchanged (0.393373ms)
+✔ bad pose values are bounded without corrupting the part graph (4.103085ms)
+✔ a complete cannon and a separate support never occupy the same attachment twice (2.170383ms)
+✔ a separated support keeps the exact native pixels and shared scale of its parent assembly (208.908088ms)
+✔ native aim compensates real articulated hand rotation while preserving grip, scale and reflection (3.057808ms)
+✖ the actual DOM and Canvas agree on native firing axes and exact grips on both sides (2.581493ms)
+ℹ 20 installed native models, including every historical firearm and grapple
+✖ each produced rifle fires from its visible native launch point across aim, facing and body scale (0.614009ms)
+ℹ 15 installed firearms tested across aim, facing and body scale
+✖ each native shoulder cannon fires from the muzzle actually drawn on the articulated cannon (1.741418ms)
+ℹ 39 native shoulder cannons with authored muzzles
+✖ complete user-reference and series03 cannons keep their rendered native base on the firing-side shoulder through poses and aiming (1.017667ms)
+✖ the actual modular Hunt painter renders complete native cannons behind the torso and head without duplicate supports (0.874875ms)
+✖ only the exact active cannon replaces its linked carried image in DOM and Hunt Canvas, preserving the other Narin cannon and ordinary backpacks (2.464419ms)
+✖ Narin's active cannon keeps its own opposite shoulder in DOM, Hunt Canvas and the firing origin (0.464077ms)
+✖ native shoulder cannon aim closes against its muzzle after a direction change, including the custom rig (1.161149ms)
+✖ compact modular cannon aiming and real climb shots use the moving barrel (0.638695ms)
+✖ a worn custom biomask acquires the real caster lock even if the historical mask was absent (0.579107ms)
+✖ the grappling hook still launches from the rendered hand (0.200297ms)
+✖ rifle targeting agrees with the native muzzle rendered after the aim update (0.285453ms)
+✖ a newly aimed rifle, calibrated bow or mounted grapple reaches the pointer after a nearby angle or facing change (0.396087ms)
+✖ the authored legacy bow aim convention remains unchanged in both renderers (0.324771ms)
+✖ the Assassin cannon mounts to the forearm, retains its gauntlet and shares its exact muzzle with the shot (0.52023ms)
+✔ wrist aim raises its own forearm and leaves the other arm and legacy hand pose unchanged (0.688299ms)
+✖ the mounted cannon follows the resting/climbing/extracting arm instead of residual aim (0.318932ms)
+✖ the Assassin cannon and Warrior flail preserve the historical master placement and fall back only as a complete assembly (0.394775ms)
+✖ the actual recon drone painter shares its simulation anchor, recomposes loaded parts and falls back as a whole (1.436096ms)
+✖ the Jotun emitter follows the real raised forearm and shares its sonic origin between Canvas, DOM and targeting (0.293434ms)
+✖ a calibrated Dek bow launches at its visible arrow point and leaves the historical bow convention intact (0.277401ms)
+✔ the runtime loads only equipped native models, their states and pairs (9.513475ms)
+✔ both produced net launchers use the real gear charges, cooldown and prey restraint without changing weapons (11.484314ms)
+✖ produced melee models load from their selected family and enter the actual melee runtime (4.427014ms)
+✖ native hand sprites share placement and aim transforms, select compact states and preserve colors (10.115848ms)
+✖ new melee families enter the real melee runtime and the whip restrains only after contact (3.425832ms)
+✖ the energy rifle charges, fires beyond the hand, spends its real energy and never uses a caster lock (5.705388ms)
+✖ LOT16 PHG bow and handheld caster load their native models, charge, spend resources and hit through the real hunt runtime (2.313645ms)
+✔ the hook flies without disc steering, pulls only the struck prey, and restores exactly one charge (3.052309ms)
+✖ the Assassin cannon consumes energy once, respects cooldown across slot changes, and hits through the real collision path (1.971269ms)
+✔ wrist shots respect jamming, energy and occupied-arm states without charging or acquiring shoulder lock (10.641156ms)
+✔ a wall stops the grapple before its control effect and manual recall preserves ammunition (1.636814ms)
+✔ spear and shuriken become physical pickups while rifle rounds are consumed (4.786817ms)
+✔ charged energy-rifle splash uses the real cover-aware collision path (2.991539ms)
+✖ native thrown sprites and selected caster effects render without borrowing rifle art (2.132337ms)
+✖ the actual rifle action empties a magazine, reloads from its remaining supply and cancels reload on a slot change (1.509736ms)
+✖ the actual wrist cannon refuses an overheated shot without consuming energy or resetting heat on a switch (1.657685ms)
+✖ the actual shield action creates only a timed guard and the articulated arm only accelerates caster acquisition (1.582634ms)
+✔ deferred burst projectiles cannot hit during their delay or paused time (1.669853ms)
+✖ real shield impacts reduce frontal damage, leave rear and area damage intact, and overload against limited energy (1.912311ms)
+✖ native scouts retain only temporary visible observations, pause, and distinguish Falconer return from disposable Witch recall (3.529987ms)
+✖ pause interruption cancels charge and reload without clearing heat or ammo and hunt end recalls temporary equipment (2.429458ms)
+✖ a ranged hunter extends the selected backup blades during melee startup and damages only after deployment (2.43841ms)
+✖ the selected Jotun gauntlet applies a sonic impact only inside its visible cone while computer gauntlets only mark (2.101602ms)
+✖ the delivered Feral gauntlet marks only its two nearest visible in-cone targets with its authored support costs (2.427013ms)
+✖ Feral, Jungle and City targeting gauntlets respect occupied-forearm, energy, jam and cooldown gates and become usable again (1.909047ms)
+✖ every delivered melee model in the modular batch applies its own identity, damage, target cap and contact control (2.200558ms)
+ℹ 24 actual installed melee models from this production batch
+✖ the delivered Lasershot cannon launches a recoverable claw from its mount and Ancient Disc retains guided return (1.57338ms)
+✔ the actual arsenal section exposes every logical model once with its native default image (244.976126ms)
+✔ Feral's separated blade is available for inspection but never replaces the complete equipped weapon (21.720111ms)
+✔ the Assassin blade equips the existing wrist housing and follows its deployment state (11.09613ms)
+✔ each equipped model is present in the real hunter DOM, including every modular piece, paired blades and gear (18249.323541ms)
+ℹ 223 equipped models; 62 modular visuals and all 228 component images checked
+✔ stored models follow the real climbing/extraction pose state without adding inventory items (27.237547ms)
+✔ legacy art stays visible until selected and inactive saved models stay off the rig (4.321143ms)
+✔ a source containing the complete Boar caster arm does not duplicate the legacy articulation (2.057334ms)
+✔ complete shoulder assemblies keep their own support and modular cannons preserve the historical mount and depth contracts (105.874115ms)
+✔ independent articulated arms replace only the support and retain a complete legacy or selected native cannon (30.105302ms)
+✔ the actual field HUD resolves all twenty playable weapon families, including all four supports, to existing artwork sources (1.017286ms)
+✔ the field HUD uses each explicitly selected weapon model and retains the shot lock state (6.866585ms)
+✖ LOT16 the native bow preview nocks the existing arrow only while aiming on both facings (25.740055ms)
+✖ LOT16 Canvas draws the native bow and existing arrow under the same hand aim without scaling the arrow as a PNG bow (0.824811ms)
+✖ LOT16 produced and legacy bows use the same aiming, cooldown and in-flight arrow visibility gates (3.786546ms)
+✔ LOT16 the actual HuntCanvas preload keeps the arrow when a native bow replaces only the bow body (2.811693ms)
+✔ LOT16 the legacy bow and arrow retain their original two-sided aim transforms in both renderers (34.216283ms)
+✔ real blade projections and boss heavy hits stop under a solid ceiling, while a one-way underside remains passable (68.756446ms)
+✔ a throw passes upward through a thin one-way ledge and lands on its top, without snapping back to its old floor (9.013089ms)
+✔ grounded prey and bosses pushed off an elevated support descend onto the first lower solid or one-way platform (24.930275ms)
+✔ a flying species returns to its captured flight altitude after the real projection, including a ceiling contact (4.564274ms)
+✔ a real diagonal projection can meet both a wall and a ceiling in the same frame without crossing either face (8.759935ms)
+✔ the actual mid-projection checkpoint retains its vertical impulse, pauses it and resumes with independent state (15.631434ms)
+✔ a protective cover stops native whip contact, restraint and pull before any enemy state changes (98.702671ms)
+✔ native blades cannot apply wounds through cover; open, soft and destroyed cover retain real contact (15.216058ms)
+✔ every delivered melee kit, including both Combisticks, waits for an unobstructed actual contact (359.232573ms)
+ℹ 28 real modular melee models checked against protective cover and an open path
+✔ real newly launched modular projectiles cannot bypass a nearby cover or structural wall during their launch grace (112.532123ms)
+ℹ 24 real modular models fired into both cover and structural walls
+✔ launch grace permits leaving the containing cover but never skips a second obstacle (5.548111ms)
+✔ structural launch overlap stays blocked while a disc can physically leave the wall it has just hit (5.636081ms)
+✔ every delivered Smart Disc shares one contact budget across outbound flight and return (14.229759ms)
+✔ a blocked or expired disc return preserves the existing one-time safety recovery (2.979719ms)
+✔ real Jotun knockback stops regular prey and bosses at structural walls while open and one-way paths stay free (51.060101ms)
+✔ new hostile shots respect the same immediate cover protection (4.706026ms)
+ℹ tests 125
+ℹ suites 0
+ℹ pass 74
+ℹ fail 51
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 63542.972938
+
+✖ failing tests:
+
+test at tests/hunter-equipment-colors.test.mjs:1:1
+✖ tests/hunter-equipment-colors.test.mjs (2115.630053ms)
+  'test failed'
+
+test at tests/modular-weapon-catalogue-reuse.test.mjs:1:1
+✖ tests/modular-weapon-catalogue-reuse.test.mjs (6189.443819ms)
+  'test failed'
+
+test at tests/modular-weapon-melee-render.test.mjs:172:1
+✖ the actual DOM and Canvas agree on every articulated piece throughout real melee phases on both sides (6.903742ms)
+  ReferenceError [Error]: registeredHunterVisionPartV269 is not defined
+      at drawProducedArsenalLayer (evalmachine.<anonymous>:29:64)
+      at Object.drawHunterHandWeapon [as paint] (evalmachine.<anonymous>:59:13)
+      at paint (file:///workspace/library-files/yautja-runtime-20261208/repository/tests/modular-weapon-melee-render.test.mjs:130:5)
+      at assertNativeAgreement (file:///workspace/library-files/yautja-runtime-20261208/repository/tests/modular-weapon-melee-render.test.mjs:159:51)
+      at TestContext.<anonymous> (file:///workspace/library-files/yautja-runtime-20261208/repository/tests/modular-weapon-melee-render.test.mjs:180:21)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17)
+
+test at tests/modular-weapon-melee-render.test.mjs:191:1
+✖ walking speed and the global clock cannot initiate or retime a weapon strike (1.080229ms)
+  ReferenceError [Error]: registeredHunterVisionPartV269 is not defined
+      at drawProducedArsenalLayer (evalmachine.<anonymous>:29:64)
+      at Object.drawHunterHandWeapon [as paint] (evalmachine.<anonymous>:59:13)
+      at paint (file:///workspace/library-files/yautja-runtime-20261208/repository/tests/modular-weapon-melee-render.test.mjs:130:5)
+      at assertNativeAgreement (file:///workspace/library-files/yautja-runtime-20261208/repository/tests/modular-weapon-melee-render.test.mjs:159:51)
+      at TestContext.<anonymous> (file:///workspace/library-files/yautja-runtime-20261208/repository/tests/modular-weapon-melee-render.test.mjs:196:25)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+
+test at tests/modular-weapon-melee-render.test.mjs:206:1
+✖ pause and checkpoint restoration reproduce the same chain pose without another animation clock (0.765444ms)
+  ReferenceError [Error]: registeredHunterVisionPartV269 is not defined
+      at drawProducedArsenalLayer (evalmachine.<anonymous>:29:64)
+      at Object.drawHunterHandWeapon [as paint] (evalmachine.<anonymous>:59:13)
+      at paint (file:///workspace/library-files/yautja-runtime-20261208/repository/tests/modular-weapon-melee-render.test.mjs:130:5)
+      at assertNativeAgreement (file:///workspace/library-files/yautja-runtime-20261208/repository/tests/modular-weapon-melee-render.test.mjs:159:51)
+      at TestContext.<anonymous> (file:///workspace/library-files/yautja-runtime-20261208/repository/tests/modular-weapon-melee-render.test.mjs:211:22)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+
+test at tests/modular-weapon-melee-render.test.mjs:221:1
+✖ a different weapon or native model cannot animate the carried chain (0.488733ms)
+  ReferenceError [Error]: registeredHunterVisionPartV269 is not defined
+      at drawProducedArsenalLayer (evalmachine.<anonymous>:29:64)
+      at Object.drawHunterHandWeapon [as paint] (evalmachine.<anonymous>:59:13)
+      at paint (file:///workspace/library-files/yautja-runtime-20261208/repository/tests/modular-weapon-melee-render.test.mjs:130:5)
+      at assertNativeAgreement (file:///workspace/library-files/yautja-runtime-20261208/repository/tests/modular-weapon-melee-render.test.mjs:159:51)
+      at TestContext.<anonymous> (file:///workspace/library-files/yautja-runtime-20261208/repository/tests/modular-weapon-melee-render.test.mjs:224:18)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+
+test at tests/modular-weapon-melee-render.test.mjs:235:1
+✖ climbing and trophy extraction keep carried chains at rest even with a retained melee state (0.663082ms)
+  ReferenceError [Error]: registeredHunterVisionPartV269 is not defined
+      at drawProducedArsenalLayer (evalmachine.<anonymous>:29:64)
+      at Object.drawHunterHandWeapon [as paint] (evalmachine.<anonymous>:59:13)
+      at paint (file:///workspace/library-files/yautja-runtime-20261208/repository/tests/modular-weapon-melee-render.test.mjs:130:5)
+      at assertNativeAgreement (file:///workspace/library-files/yautja-runtime-20261208/repository/tests/modular-weapon-melee-render.test.mjs:159:51)
+      at TestContext.<anonymous> (file:///workspace/library-files/yautja-runtime-20261208/repository/tests/modular-weapon-melee-render.test.mjs:240:18)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+
+test at tests/modular-weapon-melee-render.test.mjs:246:1
+✖ Assassin and Warrior remain fixed native assemblies during a melee action (0.582031ms)
+  ReferenceError [Error]: registeredHunterVisionPartV269 is not defined
+      at drawProducedArsenalLayer (evalmachine.<anonymous>:29:64)
+      at Object.drawHunterHandWeapon [as paint] (evalmachine.<anonymous>:59:13)
+      at paint (file:///workspace/library-files/yautja-runtime-20261208/repository/tests/modular-weapon-melee-render.test.mjs:130:5)
+      at assertNativeAgreement (file:///workspace/library-files/yautja-runtime-20261208/repository/tests/modular-weapon-melee-render.test.mjs:159:51)
+      at TestContext.<anonymous> (file:///workspace/library-files/yautja-runtime-20261208/repository/tests/modular-weapon-melee-render.test.mjs:250:18)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+
+test at tests/modular-weapon-melee-render.test.mjs:258:1
+✖ a missing articulated piece falls back to one complete master, never a partial or duplicate weapon (0.612697ms)
+  ReferenceError [Error]: registeredHunterVisionPartV269 is not defined
+      at drawProducedArsenalLayer (evalmachine.<anonymous>:29:64)
+      at Object.drawHunterHandWeapon [as paint] (evalmachine.<anonymous>:59:13)
+      at paint (file:///workspace/library-files/yautja-runtime-20261208/repository/tests/modular-weapon-melee-render.test.mjs:130:5)
+      at TestContext.<anonymous> (file:///workspace/library-files/yautja-runtime-20261208/repository/tests/modular-weapon-melee-render.test.mjs:265:22)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at tests/produced-arsenal-aim.test.mjs:255:1
+✖ the actual DOM and Canvas agree on native firing axes and exact grips on both sides (2.581493ms)
+  ReferenceError [Error]: registeredHunterVisionPartV269 is not defined
+      at drawProducedArsenalLayer (evalmachine.<anonymous>:32:64)
+      at Object.drawHunterHandWeapon (evalmachine.<anonymous>:62:13)
+      at TestContext.<anonymous> (file:///workspace/library-files/yautja-runtime-20261208/repository/tests/produced-arsenal-aim.test.mjs:264:13)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+
+test at tests/produced-arsenal-aim.test.mjs:286:1
+✖ each produced rifle fires from its visible native launch point across aim, facing and body scale (0.614009ms)
+  ReferenceError [Error]: externalHunterFrames is not defined
+      at Object.solvePlayerRigFrame (evalmachine.<anonymous>:319:53)
+      at TestContext.<anonymous> (file:///workspace/library-files/yautja-runtime-20261208/repository/tests/produced-arsenal-aim.test.mjs:296:29)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at tests/produced-arsenal-aim.test.mjs:310:1
+✖ each native shoulder cannon fires from the muzzle actually drawn on the articulated cannon (1.741418ms)
+  ReferenceError [Error]: isHuntScoutKindV1 is not defined
+      at Object.playerWeapon (evalmachine.<anonymous>:475:23)
+      at TestContext.<anonymous> (file:///workspace/library-files/yautja-runtime-20261208/repository/tests/produced-arsenal-aim.test.mjs:318:13)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at tests/produced-arsenal-aim.test.mjs:336:1
+✖ complete user-reference and series03 cannons keep their rendered native base on the firing-side shoulder through poses and aiming (1.017667ms)
+  ReferenceError [Error]: withHunterVisionPartV269 is not defined
+      at Object.drawProducedArsenalLayer (evalmachine.<anonymous>:34:5)
+      at TestContext.<anonymous> (file:///workspace/library-files/yautja-runtime-20261208/repository/tests/produced-arsenal-aim.test.mjs:353:13)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at tests/produced-arsenal-aim.test.mjs:373:1
+✖ the actual modular Hunt painter renders complete native cannons behind the torso and head without duplicate supports (0.874875ms)
+  ReferenceError [Error]: externalHunterFrames is not defined
+      at Object.solvePlayerRigFrame (evalmachine.<anonymous>:319:53)
+      at TestContext.<anonymous> (file:///workspace/library-files/yautja-runtime-20261208/repository/tests/produced-arsenal-aim.test.mjs:389:54)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at tests/produced-arsenal-aim.test.mjs:408:1
+✖ only the exact active cannon replaces its linked carried image in DOM and Hunt Canvas, preserving the other Narin cannon and ordinary backpacks (2.464419ms)
+  ReferenceError [Error]: externalHunterFrames is not defined
+      at Object.solvePlayerRigFrame (evalmachine.<anonymous>:319:53)
+      at TestContext.<anonymous> (file:///workspace/library-files/yautja-runtime-20261208/repository/tests/produced-arsenal-aim.test.mjs:430:56)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at tests/produced-arsenal-aim.test.mjs:448:1
+✖ Narin's active cannon keeps its own opposite shoulder in DOM, Hunt Canvas and the firing origin (0.464077ms)
+  ReferenceError [Error]: withHunterVisionPartV269 is not defined
+      at Object.drawProducedArsenalLayer (evalmachine.<anonymous>:34:5)
+      at TestContext.<anonymous> (file:///workspace/library-files/yautja-runtime-20261208/repository/tests/produced-arsenal-aim.test.mjs:462:15)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at tests/produced-arsenal-aim.test.mjs:474:1
+✖ native shoulder cannon aim closes against its muzzle after a direction change, including the custom rig (1.161149ms)
+  ReferenceError [Error]: externalHunterFrames is not defined
+      at solvePlayerRigFrame (evalmachine.<anonymous>:319:53)
+      at Object.updateAimState (evalmachine.<anonymous>:643:19)
+      at TestContext.<anonymous> (file:///workspace/library-files/yautja-runtime-20261208/repository/tests/produced-arsenal-aim.test.mjs:488:13)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at tests/produced-arsenal-aim.test.mjs:502:1
+✖ compact modular cannon aiming and real climb shots use the moving barrel (0.638695ms)
+  ReferenceError [Error]: externalHunterFrames is not defined
+      at solvePlayerRigFrame (evalmachine.<anonymous>:319:53)
+      at Object.updateAimState (evalmachine.<anonymous>:643:19)
+      at TestContext.<anonymous> (file:///workspace/library-files/yautja-runtime-20261208/repository/tests/produced-arsenal-aim.test.mjs:519:15)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at tests/produced-arsenal-aim.test.mjs:552:1
+✖ a worn custom biomask acquires the real caster lock even if the historical mask was absent (0.579107ms)
+  ReferenceError [Error]: externalHunterFrames is not defined
+      at solvePlayerRigFrame (evalmachine.<anonymous>:319:53)
+      at Object.updateAimState (evalmachine.<anonymous>:643:19)
+      at TestContext.<anonymous> (file:///workspace/library-files/yautja-runtime-20261208/repository/tests/produced-arsenal-aim.test.mjs:565:11)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at tests/produced-arsenal-aim.test.mjs:573:1
+✖ the grappling hook still launches from the rendered hand (0.200297ms)
+  ReferenceError [Error]: externalHunterFrames is not defined
+      at Object.solvePlayerRigFrame (evalmachine.<anonymous>:319:53)
+      at TestContext.<anonymous> (file:///workspace/library-files/yautja-runtime-20261208/repository/tests/produced-arsenal-aim.test.mjs:577:27)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at tests/produced-arsenal-aim.test.mjs:586:1
+✖ rifle targeting agrees with the native muzzle rendered after the aim update (0.285453ms)
+  ReferenceError [Error]: externalHunterFrames is not defined
+      at Object.solvePlayerRigFrame (evalmachine.<anonymous>:319:53)
+      at TestContext.<anonymous> (file:///workspace/library-files/yautja-runtime-20261208/repository/tests/produced-arsenal-aim.test.mjs:594:27)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at tests/produced-arsenal-aim.test.mjs:610:1
+✖ a newly aimed rifle, calibrated bow or mounted grapple reaches the pointer after a nearby angle or facing change (0.396087ms)
+  ReferenceError [Error]: externalHunterFrames is not defined
+      at solvePlayerRigFrame (evalmachine.<anonymous>:319:53)
+      at Object.updateAimState (evalmachine.<anonymous>:643:19)
+      at TestContext.<anonymous> (file:///workspace/library-files/yautja-runtime-20261208/repository/tests/produced-arsenal-aim.test.mjs:624:13)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at tests/produced-arsenal-aim.test.mjs:640:1
+✖ the authored legacy bow aim convention remains unchanged in both renderers (0.324771ms)
+  ReferenceError [Error]: registeredHunterVisionPartV269 is not defined
+      at drawRegisteredLayer (evalmachine.<anonymous>:25:18)
+      at Object.drawHunterHandWeapon (evalmachine.<anonymous>:94:9)
+      at TestContext.<anonymous> (file:///workspace/library-files/yautja-runtime-20261208/repository/tests/produced-arsenal-aim.test.mjs:646:13)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at tests/produced-arsenal-aim.test.mjs:655:1
+✖ the Assassin cannon mounts to the forearm, retains its gauntlet and shares its exact muzzle with the shot (0.52023ms)
+  ReferenceError [Error]: withHunterVisionPartV269 is not defined
+      at drawProducedArsenalLayer (evalmachine.<anonymous>:34:5)
+      at Object.drawHunterWristCannon (evalmachine.<anonymous>:109:5)
+      at TestContext.<anonymous> (file:///workspace/library-files/yautja-runtime-20261208/repository/tests/produced-arsenal-aim.test.mjs:667:13)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at tests/produced-arsenal-aim.test.mjs:710:1
+✖ the mounted cannon follows the resting/climbing/extracting arm instead of residual aim (0.318932ms)
+  ReferenceError [Error]: withHunterVisionPartV269 is not defined
+      at drawProducedArsenalLayer (evalmachine.<anonymous>:34:5)
+      at Object.drawHunterWristCannon (evalmachine.<anonymous>:109:5)
+      at TestContext.<anonymous> (file:///workspace/library-files/yautja-runtime-20261208/repository/tests/produced-arsenal-aim.test.mjs:719:13)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at tests/produced-arsenal-aim.test.mjs:749:1
+✖ the Assassin cannon and Warrior flail preserve the historical master placement and fall back only as a complete assembly (0.394775ms)
+  ReferenceError [Error]: withHunterVisionPartV269 is not defined
+      at drawProducedArsenalLayer (evalmachine.<anonymous>:34:5)
+      at drawHunterWristCannon (evalmachine.<anonymous>:109:5)
+      at TestContext.<anonymous> (file:///workspace/library-files/yautja-runtime-20261208/repository/tests/produced-arsenal-aim.test.mjs:768:5)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at tests/produced-arsenal-aim.test.mjs:792:1
+✖ the actual recon drone painter shares its simulation anchor, recomposes loaded parts and falls back as a whole (1.436096ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  0 !== 1
+  
+      at TestContext.<anonymous> (file:///workspace/library-files/yautja-runtime-20261208/repository/tests/produced-arsenal-aim.test.mjs:808:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/produced-arsenal-aim.test.mjs:830:1
+✖ the Jotun emitter follows the real raised forearm and shares its sonic origin between Canvas, DOM and targeting (0.293434ms)
+  ReferenceError [Error]: registeredHunterVisionPartV269 is not defined
+      at drawProducedArsenalLayer (evalmachine.<anonymous>:32:64)
+      at Object.drawHunterWeaponMechanisms (evalmachine.<anonymous>:126:9)
+      at TestContext.<anonymous> (file:///workspace/library-files/yautja-runtime-20261208/repository/tests/produced-arsenal-aim.test.mjs:837:13)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at tests/produced-arsenal-aim.test.mjs:859:1
+✖ a calibrated Dek bow launches at its visible arrow point and leaves the historical bow convention intact (0.277401ms)
+  ReferenceError [Error]: externalHunterFrames is not defined
+      at Object.solvePlayerRigFrame (evalmachine.<anonymous>:319:53)
+      at TestContext.<anonymous> (file:///workspace/library-files/yautja-runtime-20261208/repository/tests/produced-arsenal-aim.test.mjs:864:27)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at tests/produced-arsenal-hunt-runtime.test.mjs:230:1
+✖ produced melee models load from their selected family and enter the actual melee runtime (4.427014ms)
+  ReferenceError [Error]: registeredHunterVisionPartV269 is not defined
+      at drawProducedArsenalLayer (evalmachine.<anonymous>:45:64)
+      at Object.drawHunterHandWeapon (evalmachine.<anonymous>:75:13)
+      at TestContext.<anonymous> (file:///workspace/library-files/yautja-runtime-20261208/repository/tests/produced-arsenal-hunt-runtime.test.mjs:256:15)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at tests/produced-arsenal-hunt-runtime.test.mjs:270:1
+✖ native hand sprites share placement and aim transforms, select compact states and preserve colors (10.115848ms)
+  ReferenceError [Error]: registeredHunterVisionPartV269 is not defined
+      at drawProducedArsenalLayer (evalmachine.<anonymous>:45:64)
+      at Object.drawHunterHandWeapon (evalmachine.<anonymous>:75:13)
+      at TestContext.<anonymous> (file:///workspace/library-files/yautja-runtime-20261208/repository/tests/produced-arsenal-hunt-runtime.test.mjs:275:11)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at tests/produced-arsenal-hunt-runtime.test.mjs:297:1
+✖ new melee families enter the real melee runtime and the whip restrains only after contact (3.425832ms)
+  ReferenceError [Error]: disturbCloak is not defined
+      at Object.playerMelee (evalmachine.<anonymous>:384:5)
+      at TestContext.<anonymous> (file:///workspace/library-files/yautja-runtime-20261208/repository/tests/produced-arsenal-hunt-runtime.test.mjs:300:13)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at tests/produced-arsenal-hunt-runtime.test.mjs:319:1
+✖ the energy rifle charges, fires beyond the hand, spends its real energy and never uses a caster lock (5.705388ms)
+  ReferenceError [Error]: disturbCloak is not defined
+      at Object.playerWeapon (evalmachine.<anonymous>:661:5)
+      at TestContext.<anonymous> (file:///workspace/library-files/yautja-runtime-20261208/repository/tests/produced-arsenal-hunt-runtime.test.mjs:328:11)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at tests/produced-arsenal-hunt-runtime.test.mjs:352:1
+✖ LOT16 PHG bow and handheld caster load their native models, charge, spend resources and hit through the real hunt runtime (2.313645ms)
+  ReferenceError [Error]: registeredHunterVisionPartV269 is not defined
+      at drawProducedArsenalLayer (evalmachine.<anonymous>:45:64)
+      at Object.drawHunterHandWeapon (evalmachine.<anonymous>:75:13)
+      at TestContext.<anonymous> (file:///workspace/library-files/yautja-runtime-20261208/repository/tests/produced-arsenal-hunt-runtime.test.mjs:374:15)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at tests/produced-arsenal-hunt-runtime.test.mjs:445:1
+✖ the Assassin cannon consumes energy once, respects cooldown across slot changes, and hits through the real collision path (1.971269ms)
+  ReferenceError [Error]: disturbCloak is not defined
+      at Object.playerWeapon (evalmachine.<anonymous>:661:5)
+      at TestContext.<anonymous> (file:///workspace/library-files/yautja-runtime-20261208/repository/tests/produced-arsenal-hunt-runtime.test.mjs:450:11)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at tests/produced-arsenal-hunt-runtime.test.mjs:543:1
+✖ native thrown sprites and selected caster effects render without borrowing rifle art (2.132337ms)
+  ReferenceError [Error]: producedArsenalColorPiece is not defined
+      at Object.drawHunterProjectile (evalmachine.<anonymous>:200:25)
+      at TestContext.<anonymous> (file:///workspace/library-files/yautja-runtime-20261208/repository/tests/produced-arsenal-hunt-runtime.test.mjs:549:11)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at tests/produced-arsenal-hunt-runtime.test.mjs:560:1
+✖ the actual rifle action empties a magazine, reloads from its remaining supply and cancels reload on a slot change (1.509736ms)
+  ReferenceError [Error]: disturbCloak is not defined
+      at Object.playerWeapon (evalmachine.<anonymous>:661:5)
+      at TestContext.<anonymous> (file:///workspace/library-files/yautja-runtime-20261208/repository/tests/produced-arsenal-hunt-runtime.test.mjs:565:13)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at tests/produced-arsenal-hunt-runtime.test.mjs:583:1
+✖ the actual wrist cannon refuses an overheated shot without consuming energy or resetting heat on a switch (1.657685ms)
+  ReferenceError [Error]: disturbCloak is not defined
+      at Object.playerWeapon (evalmachine.<anonymous>:661:5)
+      at TestContext.<anonymous> (file:///workspace/library-files/yautja-runtime-20261208/repository/tests/produced-arsenal-hunt-runtime.test.mjs:587:13)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at tests/produced-arsenal-hunt-runtime.test.mjs:604:1
+✖ the actual shield action creates only a timed guard and the articulated arm only accelerates caster acquisition (1.582634ms)
+  ReferenceError [Error]: disturbCloak is not defined
+      at Object.playerWeapon (evalmachine.<anonymous>:661:5)
+      at TestContext.<anonymous> (file:///workspace/library-files/yautja-runtime-20261208/repository/tests/produced-arsenal-hunt-runtime.test.mjs:606:11)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at tests/produced-arsenal-hunt-runtime.test.mjs:648:1
+✖ real shield impacts reduce frontal damage, leave rear and area damage intact, and overload against limited energy (1.912311ms)
+  ReferenceError [Error]: disturbCloak is not defined
+      at Object.playerWeapon (evalmachine.<anonymous>:661:5)
+      at TestContext.<anonymous> (file:///workspace/library-files/yautja-runtime-20261208/repository/tests/produced-arsenal-hunt-runtime.test.mjs:654:13)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at tests/produced-arsenal-hunt-runtime.test.mjs:663:1
+✖ native scouts retain only temporary visible observations, pause, and distinguish Falconer return from disposable Witch recall (3.529987ms)
+  ReferenceError [Error]: disturbCloak is not defined
+      at Object.playerWeapon (evalmachine.<anonymous>:661:5)
+      at TestContext.<anonymous> (file:///workspace/library-files/yautja-runtime-20261208/repository/tests/produced-arsenal-hunt-runtime.test.mjs:680:13)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at tests/produced-arsenal-hunt-runtime.test.mjs:754:1
+✖ pause interruption cancels charge and reload without clearing heat or ammo and hunt end recalls temporary equipment (2.429458ms)
+  ReferenceError [Error]: disturbCloak is not defined
+      at Object.playerWeapon (evalmachine.<anonymous>:661:5)
+      at TestContext.<anonymous> (file:///workspace/library-files/yautja-runtime-20261208/repository/tests/produced-arsenal-hunt-runtime.test.mjs:771:11)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at tests/produced-arsenal-hunt-runtime.test.mjs:778:1
+✖ a ranged hunter extends the selected backup blades during melee startup and damages only after deployment (2.43841ms)
+  ReferenceError [Error]: disturbCloak is not defined
+      at Object.playerMelee (evalmachine.<anonymous>:384:5)
+      at TestContext.<anonymous> (file:///workspace/library-files/yautja-runtime-20261208/repository/tests/produced-arsenal-hunt-runtime.test.mjs:787:11)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at tests/produced-arsenal-hunt-runtime.test.mjs:801:1
+✖ the selected Jotun gauntlet applies a sonic impact only inside its visible cone while computer gauntlets only mark (2.101602ms)
+  ReferenceError [Error]: disturbCloak is not defined
+      at Object.playerWeapon (evalmachine.<anonymous>:661:5)
+      at TestContext.<anonymous> (file:///workspace/library-files/yautja-runtime-20261208/repository/tests/produced-arsenal-hunt-runtime.test.mjs:814:11)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at tests/produced-arsenal-hunt-runtime.test.mjs:836:1
+✖ the delivered Feral gauntlet marks only its two nearest visible in-cone targets with its authored support costs (2.427013ms)
+  ReferenceError [Error]: disturbCloak is not defined
+      at Object.playerWeapon (evalmachine.<anonymous>:661:5)
+      at TestContext.<anonymous> (file:///workspace/library-files/yautja-runtime-20261208/repository/tests/produced-arsenal-hunt-runtime.test.mjs:857:11)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at tests/produced-arsenal-hunt-runtime.test.mjs:872:1
+✖ Feral, Jungle and City targeting gauntlets respect occupied-forearm, energy, jam and cooldown gates and become usable again (1.909047ms)
+  ReferenceError [Error]: disturbCloak is not defined
+      at Object.playerWeapon (evalmachine.<anonymous>:661:5)
+      at TestContext.<anonymous> (file:///workspace/library-files/yautja-runtime-20261208/repository/tests/produced-arsenal-hunt-runtime.test.mjs:903:13)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at tests/produced-arsenal-hunt-runtime.test.mjs:911:1
+✖ every delivered melee model in the modular batch applies its own identity, damage, target cap and contact control (2.200558ms)
+  ReferenceError [Error]: disturbCloak is not defined
+      at Object.playerMelee (evalmachine.<anonymous>:384:5)
+      at TestContext.<anonymous> (file:///workspace/library-files/yautja-runtime-20261208/repository/tests/produced-arsenal-hunt-runtime.test.mjs:921:13)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at tests/produced-arsenal-hunt-runtime.test.mjs:936:1
+✖ the delivered Lasershot cannon launches a recoverable claw from its mount and Ancient Disc retains guided return (1.57338ms)
+  ReferenceError [Error]: disturbCloak is not defined
+      at Object.playerWeapon (evalmachine.<anonymous>:661:5)
+      at TestContext.<anonymous> (file:///workspace/library-files/yautja-runtime-20261208/repository/tests/produced-arsenal-hunt-runtime.test.mjs:941:13)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at tests/produced-bow-nocking-lot16.test.mjs:148:1
+✖ LOT16 the native bow preview nocks the existing arrow only while aiming on both facings (25.740055ms)
+  ReferenceError [Error]: modularWeaponMeleePose is not defined
+      at Object.drawHunterHandWeapon (evalmachine.<anonymous>:212:24)
+      at TestContext.<anonymous> (file:///workspace/library-files/yautja-runtime-20261208/repository/tests/produced-bow-nocking-lot16.test.mjs:167:13)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+
+test at tests/produced-bow-nocking-lot16.test.mjs:174:1
+✖ LOT16 Canvas draws the native bow and existing arrow under the same hand aim without scaling the arrow as a PNG bow (0.824811ms)
+  ReferenceError [Error]: modularWeaponMeleePose is not defined
+      at Object.drawHunterHandWeapon (evalmachine.<anonymous>:212:24)
+      at TestContext.<anonymous> (file:///workspace/library-files/yautja-runtime-20261208/repository/tests/produced-bow-nocking-lot16.test.mjs:181:13)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+
+test at tests/produced-bow-nocking-lot16.test.mjs:197:1
+✖ LOT16 produced and legacy bows use the same aiming, cooldown and in-flight arrow visibility gates (3.786546ms)
+  ReferenceError [Error]: modularWeaponMeleePose is not defined
+      at Object.drawHunterHandWeapon (evalmachine.<anonymous>:212:24)
+      at TestContext.<anonymous> (file:///workspace/library-files/yautja-runtime-20261208/repository/tests/produced-bow-nocking-lot16.test.mjs:214:13)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)

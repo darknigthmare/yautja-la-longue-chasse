@@ -1,0 +1,54 @@
+PASS native component finishes loading its requested artwork and admits through its real briefing button
+PASS keyboard Medicomp enters preparation; actual pause freezes treatment and Canvas without consuming its charge
+PASS resumed native treatment emits one real synthesized pain voice, consumes one dose and completes healing
+PASS real directional input interrupts preparation; explicit resume finishes with one remaining dose and no replayed first cry
+PASS a live system motion preference preserves paused blood and quiets its existing burst on resume
+PASS native rite buttons analyse, flay and extract one human skull through real rAF without duplicate receipts
+PASS a real keyboard reversal carries the same body continuously without a second movement per simulation tick
+PASS native hang attaches the same corpse; a restored support can receive it again without a second ritual receipt
+PASS walking away leaves the suspended body and cable at the same structural socket
+{
+  "passed": true,
+  "checks": [
+    {
+      "name": "native component finishes loading its requested artwork and admits through its real briefing button",
+      "status": "pass"
+    },
+    {
+      "name": "keyboard Medicomp enters preparation; actual pause freezes treatment and Canvas without consuming its charge",
+      "status": "pass"
+    },
+    {
+      "name": "resumed native treatment emits one real synthesized pain voice, consumes one dose and completes healing",
+      "status": "pass"
+    },
+    {
+      "name": "real directional input interrupts preparation; explicit resume finishes with one remaining dose and no replayed first cry",
+      "status": "pass"
+    },
+    {
+      "name": "a live system motion preference preserves paused blood and quiets its existing burst on resume",
+      "status": "pass"
+    },
+    {
+      "name": "native rite buttons analyse, flay and extract one human skull through real rAF without duplicate receipts",
+      "status": "pass"
+    },
+    {
+      "name": "a real keyboard reversal carries the same body continuously without a second movement per simulation tick",
+      "status": "pass"
+    },
+    {
+      "name": "native hang attaches the same corpse; a restored support can receive it again without a second ritual receipt",
+      "status": "pass"
+    },
+    {
+      "name": "walking away leaves the suspended body and cable at the same structural socket",
+      "status": "pass"
+    }
+  ],
+  "assets": 152,
+  "missing": [],
+  "errors": [],
+  "out": "/workspace/scratch/1c0b76eab9eb/yautja-gore/production/hunt-feedback-v277/mounted/attempt01"
+}

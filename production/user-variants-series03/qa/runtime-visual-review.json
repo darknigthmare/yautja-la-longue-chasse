@@ -1,0 +1,129 @@
+{
+  "status": "PASS",
+  "scope": "Revue fonctionnelle et visuelle des nouveaux personnages et accessoires; validation artistique 1:1 encore ouverte.",
+  "counts": {
+    "characters": 29,
+    "anatomyParts": 435,
+    "characterEquipment": 416,
+    "weaponModels": 43,
+    "accessoryCollections": 3,
+    "accessoryParts": 6
+  },
+  "finalFingerprints": {
+    "catalogueFileSha256": "1fc8eb4da1b544a162dfaf948ad35b6cc2db23fae561f6de0cc7c6a6508948b5",
+    "arsenalFileSha256": "272e6eecb00666ce65f6a04b474bfd59ed01287bd9488d36e220f3b0e0cb0bb5",
+    "catalogueObjectSha256": "a4684e18048d1dfe0027657e32536334bc2277c713f22a298e5989e64bf70e03",
+    "arsenalObjectSha256": "990eff177701ced948473c57069f932b2cecbc191e15f72b1701e5fd2776b7f8"
+  },
+  "runs": [
+    {
+      "report": "browser-final/verification.json",
+      "status": "PASS",
+      "scenarios": 168,
+      "poseFacingCombinations": 384,
+      "characters": 29,
+      "collections": 3,
+      "note": "Passe complète avant correction des canons portés. Les doublons découverts visuellement sont corrigés dans les passes suivantes."
+    },
+    {
+      "report": "browser-carried-weapons/verification.json",
+      "status": "PASS",
+      "scenarios": 31,
+      "poseFacingCombinations": 60,
+      "characters": 5,
+      "note": "Quatre propriétaires corrigés, deux modèles Narin et régression du backpack de Flame. Ancrage latéral de Narin vérifié ensuite."
+    },
+    {
+      "report": "browser-narin-shoulder/verification.json",
+      "status": "PASS",
+      "reportedScenarios": 7,
+      "executedScenarios": 6,
+      "poseFacingCombinations": 12,
+      "characters": 1,
+      "note": "Le cas générique de masque étranger ne trouve pas de deuxième preset dans ce lancement limité à Narin et ne constitue pas un contrôle supplémentaire; ce mélange avait déjà été exercé dans la passe complète. Les deux modèles de canons et leurs attaches opposées sont vérifiés ici."
+    }
+  ],
+  "unitRecheck": {
+    "report": "qa/narin-aim-recheck.json",
+    "tap": "qa/narin-aim-recheck.tap",
+    "status": "PASS",
+    "counts": {
+      "tests": 17,
+      "suites": 0,
+      "pass": 17,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "sourcesUnchanged": true
+  },
+  "errors": [],
+  "missingAssets": [],
+  "resolvedFindings": [
+    {
+      "issue": "Une représentation de canon portée doublait le même modèle actif.",
+      "owners": [
+        "series03-cyber-jawmask",
+        "series03-grey-red-chain",
+        "series03-dark-plated-red-eyes",
+        "series03-narin-twin-cannon"
+      ],
+      "resolution": "Cinq liens carriedWeaponEntryId explicites; le filtre partagé retire seulement la représentation du modèle exact actuellement rendu. Le canon Narin restant et les backpacks sans lien sont conservés."
+    },
+    {
+      "issue": "Deux canons portés regardaient à gauche alors que leurs modèles actifs visaient +X.",
+      "owners": [
+        "series03-cyber-jawmask",
+        "series03-grey-red-chain"
+      ],
+      "resolution": "Miroir technique déclaré du sprite porté et translation maintenant le point de potence; aucun étirement ni modification des bases anatomiques."
+    },
+    {
+      "issue": "Le premier canon Narin actif rejoignait le second sur la même épaule.",
+      "owners": [
+        "series03-narin-twin-cannon"
+      ],
+      "resolution": "shoulderBone armBackUpper explicite pour le premier modèle; défaut armFrontUpper inchangé pour le second et les anciens modèles. Même attache dans DOM, Hunt Canvas et origine du projectile."
+    }
+  ],
+  "inspectedCaptures": [
+    "browser-final/contact-first-nine.png",
+    "browser-final/review-presets-02.png",
+    "browser-final/review-presets-03.png",
+    "browser-final/review-presets-04.png",
+    "browser-final/series03-black-panther-horned-leader-underbody-dom.png",
+    "browser-final/series03-twin-breather-assembled-dom.png",
+    "browser-final/series03-flame-armored-swordsman-assembled-dom.png",
+    "browser-final/series03-sun-crown-dual-pistols-assembled-dom.png",
+    "browser-final/series03-ivory-gold-engraved-mask-combined-dom.png",
+    "browser-final/series03-ivory-gold-engraved-mask-without-mask-dom.png",
+    "browser-carried-weapons/user-series03-grey-red-chain-weapon-1-equipped-dom.png",
+    "browser-narin-shoulder/user-series03-narin-twin-cannon-weapon-1-equipped-dom.png",
+    "browser-narin-shoulder/user-series03-narin-twin-cannon-weapon-2-equipped-dom.png"
+  ],
+  "limits": [
+    "Tous les actifs restent generated-unvalidated et aucune fidélité artistique 1:1 n’est certifiée. Les revers, poses neutres, pieds cachés et sous-couches non montrées restent des reconstructions documentées.",
+    "Les trois collections de masques ne créent aucun corps supplémentaire. Sur27, les pointes latérales appartiennent aux dreads et leur nombre généré diffère de la référence; sur28, les défenses sont reformulées dans la vue frontale.",
+    "La famille plasma-caster conserve un seul modèle de tir actif; les deux modèles Narin sont sélectionnables séparément, le second canon porté reste visuel. Aucun double tir n’est ajouté.",
+    "La queue suit le bassin; couronne, appendices faciaux, bouclier et trophée sont des éléments visuels indépendants, sans nouveau système de combat.",
+    "La revue utilise les composants de production, la sauvegarde réelle, Homeworld, le peintre Canvas partagé et des tests du peintre de Hunt. Aucune mission complète n’a été terminée pour cette qualification."
+  ],
+  "dependencyDifferences": [
+    {
+      "name": "react",
+      "declared": "19.2.8",
+      "observed": "19.2.6"
+    },
+    {
+      "name": "react-dom",
+      "declared": "19.2.8",
+      "observed": "19.2.6"
+    },
+    {
+      "name": "playwright-core",
+      "declared": "1.63.0",
+      "observed": "1.62.1"
+    }
+  ]
+}

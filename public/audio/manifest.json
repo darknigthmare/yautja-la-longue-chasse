@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "ac0b45554d00406a617c66c141f4abb1a3b717bb9dedf0e16f5fc5424ba16685",
+  "version": "c7c87d1198a7d4de689560c5d62559e90ec276bea7c643e18ce29defde6ad3a7",
   "entries": [
     {
       "id": "ui",
@@ -175,6 +175,48 @@
           "sha256": "6e7cef893466b939a2bcf7bb1705b85447cbc6f1fce44dc350f8575dba8ec516"
         }
       ],
+      "fallback": "procedural"
+    },
+    {
+      "id": "mask-flash",
+      "category": "sfx",
+      "folder": "sfx/mask-flash",
+      "sources": [],
+      "fallback": "procedural"
+    },
+    {
+      "id": "yautja-click",
+      "category": "sfx",
+      "folder": "sfx/yautja-click",
+      "sources": [],
+      "fallback": "procedural"
+    },
+    {
+      "id": "yautja-growl",
+      "category": "sfx",
+      "folder": "sfx/yautja-growl",
+      "sources": [],
+      "fallback": "procedural"
+    },
+    {
+      "id": "yautja-roar",
+      "category": "sfx",
+      "folder": "sfx/yautja-roar",
+      "sources": [],
+      "fallback": "procedural"
+    },
+    {
+      "id": "yautja-pain",
+      "category": "sfx",
+      "folder": "sfx/yautja-pain",
+      "sources": [],
+      "fallback": "procedural"
+    },
+    {
+      "id": "yautja-breath",
+      "category": "sfx",
+      "folder": "sfx/yautja-breath",
+      "sources": [],
       "fallback": "procedural"
     },
     {
@@ -427,6 +469,153 @@
       "category": "sfx",
       "folder": "sfx/vacuum-field-clear",
       "sources": [],
+      "fallback": "procedural"
+    },
+    {
+      "id": "yautja-click-01",
+      "category": "sfx",
+      "folder": "sfx/yautja-click-01",
+      "sources": [],
+      "fallback": "procedural"
+    },
+    {
+      "id": "yautja-click-02",
+      "category": "sfx",
+      "folder": "sfx/yautja-click-02",
+      "sources": [],
+      "fallback": "procedural"
+    },
+    {
+      "id": "yautja-click-03",
+      "category": "sfx",
+      "folder": "sfx/yautja-click-03",
+      "sources": [],
+      "fallback": "procedural"
+    },
+    {
+      "id": "yautja-growl-01",
+      "category": "sfx",
+      "folder": "sfx/yautja-growl-01",
+      "sources": [],
+      "fallback": "procedural"
+    },
+    {
+      "id": "yautja-growl-02",
+      "category": "sfx",
+      "folder": "sfx/yautja-growl-02",
+      "sources": [],
+      "fallback": "procedural"
+    },
+    {
+      "id": "yautja-growl-03",
+      "category": "sfx",
+      "folder": "sfx/yautja-growl-03",
+      "sources": [],
+      "fallback": "procedural"
+    },
+    {
+      "id": "yautja-roar-01",
+      "category": "sfx",
+      "folder": "sfx/yautja-roar-01",
+      "sources": [],
+      "fallback": "procedural"
+    },
+    {
+      "id": "yautja-roar-02",
+      "category": "sfx",
+      "folder": "sfx/yautja-roar-02",
+      "sources": [],
+      "fallback": "procedural"
+    },
+    {
+      "id": "yautja-roar-03",
+      "category": "sfx",
+      "folder": "sfx/yautja-roar-03",
+      "sources": [],
+      "fallback": "procedural"
+    },
+    {
+      "id": "yautja-pain-01",
+      "category": "sfx",
+      "folder": "sfx/yautja-pain-01",
+      "sources": [],
+      "fallback": "procedural"
+    },
+    {
+      "id": "yautja-pain-02",
+      "category": "sfx",
+      "folder": "sfx/yautja-pain-02",
+      "sources": [],
+      "fallback": "procedural"
+    },
+    {
+      "id": "yautja-pain-03",
+      "category": "sfx",
+      "folder": "sfx/yautja-pain-03",
+      "sources": [],
+      "fallback": "procedural"
+    },
+    {
+      "id": "yautja-breath-01",
+      "category": "sfx",
+      "folder": "sfx/yautja-breath-01",
+      "sources": [],
+      "fallback": "procedural"
+    },
+    {
+      "id": "yautja-breath-02",
+      "category": "sfx",
+      "folder": "sfx/yautja-breath-02",
+      "sources": [],
+      "fallback": "procedural"
+    },
+    {
+      "id": "yautja-breath-03",
+      "category": "sfx",
+      "folder": "sfx/yautja-breath-03",
+      "sources": [],
+      "fallback": "procedural"
+    },
+    {
+      "id": "mimicry-congo-releve",
+      "category": "sfx",
+      "folder": "sfx/mimicry-congo-releve",
+      "sources": [
+        {
+          "url": "/audio/sfx/mimicry-congo-releve/releve-voix.mp3?v=1d3b871f7b555d61",
+          "mime": "audio/mpeg",
+          "bytes": 34676,
+          "sha256": "1d3b871f7b555d61742db125f571f806a2e2ff02069248bf112fef724c71c6a1"
+        }
+      ],
+      "fallback": "procedural"
+    },
+    {
+      "id": "mimicry-congo-pirogue",
+      "category": "sfx",
+      "folder": "sfx/mimicry-congo-pirogue",
+      "sources": [
+        {
+          "url": "/audio/sfx/mimicry-congo-pirogue/pirogue-voix.mp3?v=1937856c730cc5c9",
+          "mime": "audio/mpeg",
+          "bytes": 28940,
+          "sha256": "1937856c730cc5c9593d201cd06fa0b5bfa1b837a94e2c6cc9bad2557ba83845"
+        }
+      ],
+      "fallback": "procedural"
+    },
+    {
+      "id": "mimicry-congo-guetteur",
+      "category": "sfx",
+      "folder": "sfx/mimicry-congo-guetteur",
+      "sources": [
+        {
+          "url": "/audio/sfx/mimicry-congo-guetteur/guetteur-voix.mp3?v=878882b44f855beb",
+          "mime": "audio/mpeg",
+          "bytes": 29396,
+          "sha256": "878882b44f855beb19314b5fbf128dccac0b6adfbf21eb59725e93cc775d1bb9"
+        }
+      ],
       "fallback": "procedural"
     },
     {

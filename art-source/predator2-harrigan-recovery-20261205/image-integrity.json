@@ -1,0 +1,54 @@
+{
+  "schema": "yautja.harrigan-image-integrity.20261205.v1",
+  "status": "PASS",
+  "decoder": "Pillow",
+  "images": [
+    {
+      "sourcePath": "art-source/predator2-harrigan-recovery-20261205/harrigan-portrait-three-quarter-candidate.png",
+      "publicPath": "public/game/dlc-recovery/predator2-harrigan-20261205/harrigan-portrait-three-quarter-candidate.png",
+      "bytes": 1874161,
+      "sha256": "909fa0ed67247acecc66bb8498ca86761c3b69542f78f143fa4c9059f640a3c6",
+      "gitBlob": "becbef50997d776ed3a5853b1fa2941c223bb345",
+      "width": 1426,
+      "height": 1103,
+      "mode": "RGBA",
+      "copiesByteIdentical": true,
+      "pixelTransforms": [],
+      "alpha": {
+        "min": 0,
+        "max": 255,
+        "transparentPixels": 782122,
+        "opaquePixels": 339,
+        "partialPixels": 790417,
+        "bboxAlphaGreaterThan8": [
+          49,
+          16,
+          1386,
+          1088
+        ],
+        "marginsAlphaGreaterThan8": {
+          "left": 49,
+          "top": 16,
+          "right": 40,
+          "bottom": 15
+        }
+      }
+    },
+    {
+      "sourcePath": "art-source/predator2-harrigan-recovery-20261205/references/film-harrigan-shotgun.jpeg",
+      "publicPath": "public/game/dlc-recovery/predator2-harrigan-20261205/references/film-harrigan-shotgun.jpeg",
+      "bytes": 422210,
+      "sha256": "4252f8b4ea97acf4e389a32952c20b777128c8c7be00cecb9aaa84b05d241c80",
+      "gitBlob": "06a2d268a08bd1450df819d73d9b860d18356399",
+      "width": 1800,
+      "height": 968,
+      "mode": "RGB",
+      "copiesByteIdentical": true,
+      "pixelTransforms": []
+    }
+  ],
+  "nativePngs": 1,
+  "nativeReferences": 1,
+  "humanArtValidated": false,
+  "canonCertified": false
+}

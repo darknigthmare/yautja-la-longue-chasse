@@ -2,6 +2,10 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
 
+// Lightweight source-wiring checks only. Native checkpoint/resource behavior
+// is exercised by field-supply-native-v3 and hunt-support-native-v1; actual
+// campaign callbacks and durable transactions by game-client-ship-flow and
+// hunt-support-recovery-v2. Keep this suite independent of their compilation.
 const source = (await readFile(
   new URL("../app/game/GameClient.tsx", import.meta.url),
   "utf8",
@@ -31,13 +35,29 @@ test("GameClient freezes one departure before mounting its monotonic hunt sessio
   assert.ok(mountBlock);
   assert.match(
     launchBlock,
-    /const runtimeWrite = writeSaveWithStatus\(normalizeSave\(saveRef\.current\)\)/,
+    /const runtimeWrite = writeCampaignAfterMimicryV276\(normalizeSave\(saveRef\.current\)\)/,
   );
+  // The departure still requires the durable native writer. V276 reconciles
+  // pending capture/mimicry ownership before it can reach that same writer.
+  const campaignWriter = source.match(
+    /const writeCampaignAfterMimicryV276 = useCallback[\s\S]*?(?=\n\n  const persist = useCallback)/,
+  )?.[0];
+  assert.ok(campaignWriter);
+  assert.match(campaignWriter, /const failure = reconcileMimicryAttemptV276\(\)/);
+  assert.match(campaignWriter, /if \(failure\) return \{ save: next, persisted: false, failure \}/);
+  assert.match(campaignWriter, /return writeSaveWithStatus\(requested\)/);
+  assert.match(launchBlock, /if \(!runtimeWrite\.persisted\) \{[\s\S]*?return;\s*\}/);
+  assert(launchBlock.indexOf("if (!runtimeWrite.persisted)") < launchBlock.indexOf("const runId = createHuntRunId()"));
   assert.match(launchBlock, /const runtimeSave = runtimeWrite\.save/);
   assert.match(launchBlock, /setSave\(runtimeSave\)/);
   assert.match(launchBlock, /setSaveFailure\(runtimeWrite\.failure\)/);
   assert.match(launchBlock, /const runId = createHuntRunId\(\)/);
   assert.match(launchBlock, /persistSocialProgress\(\{ planetArrival: arrival, planetArrivalRun: run/);
+  assert.match(launchBlock, /prepareCampaignHuntSupportV2\(runtimeSave, runId, selectedMission\.id\)/);
+  assert.match(launchBlock, /prepareCampaignFieldSupplyV3\(runtimeSave, runId, selectedMission\.id\)/);
+  assert.match(launchBlock, /supportSortieV2: supportDeparture\.flight/);
+  assert.match(launchBlock, /fieldSupplyFlightV3: fieldSupplyDeparture\.flight/);
+  assert.match(launchBlock, /persistSocialProgress\(\{[\s\S]*?supportFacilitiesV2: supportDeparture\.state,[\s\S]*?fieldSupplyV3: fieldSupplyDeparture\.state/);
   assert.match(launchBlock, /activeHuntSessionRef\.current = null/);
   assert.match(launchBlock, /setScreen\("planet-arrival"\)/);
   assert.doesNotMatch(launchBlock, /setScreen\(['"]mission['"]\)/);
@@ -67,6 +87,8 @@ test("GameClient resumes exact normalized configuration without applying a resul
   assert.match(source, /onSuspendHunt=\{suspendActiveHunt\}/);
   assert.match(source, /onInvalidateHunt=\{invalidateActiveHuntPersistence\}/);
   assert.match(source, /onResumeFailure=\{rejectActiveHuntResume\}/);
+  assert.match(source, /supportSortieV2=\{huntResumePayload\?\.supportSortieV2\}/);
+  assert.match(source, /fieldSupplyFlightV3=\{huntResumePayload\?\.fieldSupplyFlightV3\}/);
 
   const suspendBlock = source.match(
     /const suspendActiveHunt = useCallback\([\s\S]*?\n  \);\n\n  const checkHuntSessionForSettlement/,
@@ -98,10 +120,16 @@ test("HuntCanvas captures bounded snapshots at safe lifecycle boundaries", () =>
   assert.match(huntSource, /game\.elapsed - lastPersistedElapsed >= 15/);
   assert.match(huntSource, /window\.addEventListener\("pagehide", onBlur\)/);
   assert.match(huntSource, /emitPersistence\(suspendHuntRef\.current\)/);
-  assert.match(
-    huntSource,
-    /const invalidResume =\s*\(resumeSnapshot != null && !restoredHunt\) \|\|\s*\(resumeRetryCheckpoint != null && !restoredRetry\)/,
-  );
+  const invalidResumeBlock = huntSource.match(/const invalidResume =[\s\S]*?(?=\n    if \(restoredHunt && !invalidResume\))/)?.[0];
+  assert.ok(invalidResumeBlock);
+  assert.match(invalidResumeBlock, /\(resumeSnapshot != null && !restoredHunt\)/);
+  assert.match(invalidResumeBlock, /\(resumeRetryCheckpoint != null && !restoredRetry\)/);
+  assert.match(invalidResumeBlock, /\[restoredHunt, restoredRetry\]\.some\(saved => saved &&/);
+  assert.match(invalidResumeBlock, /!huntSupportCheckpointMatchesV2\(game, saved\.checkpoint\)/);
+  assert.match(invalidResumeBlock, /!fieldSupplyCheckpointMatchesV3\(game, saved\.checkpoint\)/);
+  assert.match(invalidResumeBlock, /!restoreHuntInsertion\(saved\.checkpoint\.insertion, game\.insertion\.runId, game\.world\)/);
+  assert.match(invalidResumeBlock, /!samePlanetInsertion\(saved\.checkpoint\.insertion\?\.plan, game\.insertion\.plan\)/);
+  assert.match(huntSource, /else if \(invalidResume\) \{\s*game\.paused = true;\s*window\.queueMicrotask\(\(\) => resumeFailureRef\.current\?\.\(\)\)/);
   assert.match(huntSource, />\s*Suspendre et sauvegarder\s*</);
 });
 
@@ -130,17 +158,39 @@ test("retry immediately replaces the pre-death active sidecar", () => {
   assert.match(restartBlock, /emitPersistence\(persistHuntRef\.current\)/);
 });
 
-test("death invalidates the living sidecar before a sanctioned retry", () => {
-  assert.match(
-    source,
-    /const invalidateActiveHuntPersistence = useCallback\(\(\) => \{[\s\S]*?clearActiveHuntSave\(\{ expectedRunId: session\.runId, expectedSequence: session\.sequence \}\)[\s\S]*?session\.lastPersisted = null/,
-  );
-  assert.match(
-    huntSource,
-    /if \(game\.phase !== lastObservedPhase\) \{[\s\S]*?if \(game\.phase === "dead"\) \{\s*invalidateHuntRef\.current\?\.\(\)/,
-  );
+test("managed death preserves a durable retry while terminal and legacy retirement clear only their owned sidecar", () => {
+  const invalidateBlock = source.match(/const invalidateActiveHuntPersistence = useCallback\([\s\S]*?(?=\n\n  const offerUnreadableHuntRecoveryV2)/)?.[0];
+  assert.ok(invalidateBlock);
+  assert.match(invalidateBlock, /supportReport\?: HuntSupportSortieReportV2, fieldSupplyReport\?: FieldSupplyReportV3/);
+  assert.match(invalidateBlock, /reconcileHuntWrite\(\)/);
+  assert.match(invalidateBlock, /if \(\(session\?\.configuration\.supportSortieV2 !== undefined \|\| session\?\.configuration\.fieldSupplyFlightV3 !== undefined\) &&\s*!supportReport && !fieldSupplyReport\) return;/);
+  assert.match(invalidateBlock, /if \(!retireArrivalRecovery\(session, false, \{ supportReport, fieldSupplyReport \}\)\) \{[\s\S]*?return;[\s\S]*?\}\s*const result = session \? clearActiveHuntSave\(\{ expectedRunId: session\.runId, expectedSequence: session\.sequence \}\)/);
+  assert.match(invalidateBlock, /if \(session\) session\.lastPersisted = null/);
+  const deathBlock = huntSource.match(/if \(game\.phase !== lastObservedPhase\) \{[\s\S]*?(?=\n      if \(game\.paused !== lastObservedPaused\))/)?.[0];
+  assert.ok(deathBlock);
+  // Route-owned boarding has its own durable settlement. The ordinary managed
+  // retry remains inside that ownership guard, with its exact resource gate.
+  assert.match(deathBlock, /if \(game\.phase === "dead"\) \{\s*if \(!boardingNativeHuntLifecycleV14\.has\(game\)\) \{\s*if \(\(game\.supportLeaseV2 \|\| game\.fieldSupplyFlightV3\) && !hardcoreHunt\) \{/);
+  assert.match(deathBlock, /const retryPayload = supportRetryPayloadV2\(game, insertionRetryCheckpointV2\);\s*if \(retryPayload\) persistHuntRef\.current\?\.\(retryPayload\)/);
+  assert.match(deathBlock, /invalidateHuntRef\.current\?\.\(hardcoreHunt \? huntSupportReportV2\(game, "failed"\) : undefined,/);
+  assert.match(deathBlock, /hardcoreHunt && game\.fieldSupplyFlightV3 \? fieldSupplyReportFromArsenalV3\(game\.fieldSupplyFlightV3, game\.arsenal, "failed"\) \?\? undefined : undefined/);
+  assert(deathBlock.indexOf('persistHuntRef.current?.(retryPayload)') < deathBlock.indexOf('invalidateHuntRef.current?.('));
+  assert(deathBlock.indexOf('invalidateHuntRef.current?.(') < deathBlock.indexOf('hardcoreDeathRef.current?.()'));
   assert.match(
     huntSource,
     /const restart = \(\) => \{[\s\S]*?lastObservedPhase = game\.phase[\s\S]*?emitPersistence\(persistHuntRef\.current\)/,
   );
+});
+
+test("a corrupt managed resume offers a choice and explicit renunciation persists before deleting the exact sidecar", () => {
+  const rejectBlock = source.match(/const rejectActiveHuntResume = useCallback\([\s\S]*?(?=\n\n  const confirmUnreadableHuntRecoveryV2)/)?.[0];
+  const confirmBlock = source.match(/const confirmUnreadableHuntRecoveryV2 = useCallback\([\s\S]*?(?=\n\n  const keepUnreadableHuntRecoveryV2)/)?.[0];
+  assert.ok(rejectBlock); assert.ok(confirmBlock);
+  assert.match(rejectBlock, /if \(offerUnreadableHuntRecoveryV2\(session, session\?\.configuration\)\) return;/);
+  assert(rejectBlock.indexOf('offerUnreadableHuntRecoveryV2(') < rejectBlock.indexOf('retireArrivalRecovery('));
+  assert.match(confirmBlock, /saveRef\.current\.createdAt !== expected\.ownerSaveCreatedAt\) return false/);
+  assert.match(confirmBlock, /if \(!retireArrivalRecovery\(expected, true, \{ renounce: expected \}\)\) return false/);
+  assert.match(confirmBlock, /clearActiveHuntSave\(\{ expectedRunId: expected\.runId, expectedSequence: expected\.sequence \}\)/);
+  assert(confirmBlock.indexOf('retireArrivalRecovery(') < confirmBlock.indexOf('clearActiveHuntSave('));
+  assert.match(confirmBlock, /if \(!cleared\.cleared\) \{[\s\S]*?return false;\s*\}\s*activeHuntSessionRef\.current = null/);
 });

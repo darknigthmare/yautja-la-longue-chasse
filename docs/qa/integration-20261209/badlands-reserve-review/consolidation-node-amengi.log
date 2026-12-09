@@ -1,0 +1,16 @@
+TAP version 13
+# Subtest: twenty Amengi stay visible in the source catalogue and cannot replace a Yautja body
+ok 1 - twenty Amengi stay visible in the source catalogue and cannot replace a Yautja body
+  ---
+  duration_ms: 143.782826
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 894.232365

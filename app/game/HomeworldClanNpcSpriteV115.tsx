@@ -4,16 +4,17 @@
 import {useState,type CSSProperties,type ReactNode} from 'react';
 import {homeworldNpcKeyV84} from './systems/homeworldNpcVariantsV84';
 import {homeworldClanNpcSourceV115} from './systems/homeworldClanCastingV115';
+import {homeworldIdleBreathV1} from './homeworldRigMotionV1';
 
 /** An explicit stationary casting binds one civic host to its own clan.
  * Source drawings retain their original pose and orientation. The measured
  * body height sets scale; weapon bounds do not move or resize the actor.
  * The owning scene controls visibility and only requests its current host. */
 export default function HomeworldClanNpcSpriteV115({
- npcId,regionId,facing=1,height,moving=false,preserveNativeMotion=false,style,children,
+ npcId,regionId,facing=1,height,moving=false,preserveNativeMotion=false,style,children,seconds,reducedMotion=false,
 }:{
  npcId:string;regionId:string;facing?:-1|1;height?:number;moving?:boolean;
- preserveNativeMotion?:boolean;style?:CSSProperties;children?:ReactNode;
+ preserveNativeMotion?:boolean;style?:CSSProperties;children?:ReactNode;seconds?:number;reducedMotion?:boolean;
 }){
  const [failedSource,setFailedSource]=useState<string|null>(null);
  const key=homeworldNpcKeyV84(npcId,regionId),source=homeworldClanNpcSourceV115(key,regionId);
@@ -28,6 +29,7 @@ export default function HomeworldClanNpcSpriteV115({
   data-native-source={source.src}
   data-native-sha256={source.sha256}
   data-native-clip="idle" data-native-frame="0"
+  data-idle-motion-v251={seconds === undefined ? undefined : "single-drawing-breath"}
   data-native-animation-status={source.motionStatus}
   data-native-facing={source.nativeFacing}
   data-display-facing={source.nativeFacing}
@@ -42,6 +44,8 @@ export default function HomeworldClanNpcSpriteV115({
    position:'absolute',maxWidth:'none',pointerEvents:'none',userSelect:'none',
    left:-source.pivot.x*scale,top:-source.pivot.y*scale,
    width:source.sourceWidth*scale,height:source.sourceHeight*scale,
+   transform:seconds === undefined ? undefined : `scaleY(${homeworldIdleBreathV1(seconds,key,reducedMotion)})`,
+   transformOrigin:seconds === undefined ? undefined : `${source.pivot.x*scale}px ${source.pivot.y*scale}px`,
    ...style,
   }}
  />;

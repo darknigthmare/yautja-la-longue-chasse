@@ -1,0 +1,47 @@
+{
+  "id": "vulture-flight-down",
+  "label": "Vautour — battement descendant",
+  "kind": "sprite",
+  "generator": "OpenAI image_gen builtin",
+  "createdAt": "2026-12-07",
+  "useCase": "identity-preserve",
+  "prompt": "Use case: identity-preserve. Asset type: one transparent 2D game animation pose for the Predator (1987) jungle discovery scene. Input image is the EXACT existing dark vulture sprite and is the identity, materials, palette and perspective reference. Create ONE next wingbeat pose of this SAME bird: both wings sweep DOWN below the shoulder line in the power stroke. Keep the red bare head, hooked pale beak, individual charcoal brown feathers, tail, tucked pale claws, body length and right-facing three-quarter camera consistent. Body remains level, head at same angle. The near wing goes diagonally down-left; the far wing down-right behind the body, anatomically distinct. Entire bird including all feather tips with generous transparent margins. Realistic detailed hand-painted 2D game art matching reference; no toy or cartoon look. Single bird, one pose only, no duplicate, no grid, no text, no labels, no scenery. Genuine clean transparent alpha; no painted glow or shadow around the silhouette. This is a conservative animation interpolation, not a new animal design.",
+  "transparentRequested": true,
+  "references": [
+    {
+      "path": "assets/vulture-flight.png",
+      "role": "identity-and-style-reference",
+      "sha256": "7b56bc64e697f81845ea5a163ce034c632e109741136f706348a4b87f9e82871",
+      "bytes": 2026318
+    },
+    {
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-092.jpg",
+      "role": "film-flight-occurrence"
+    }
+  ],
+  "file": "assets/vulture-flight-down.png",
+  "generatedSource": "/workspace/scratch/e12f9ee964d2/generated_images/exec-db1d841e-af29-402b-810b-771f10412c6b.png",
+  "reviewStatus": "reference-guided-candidate",
+  "humanValidated": false,
+  "canonical1to1Validated": false,
+  "frames": 1,
+  "animationStatus": "static-pose",
+  "pixelEdits": [],
+  "limitations": [
+    "Pose intermédiaire reconstruite depuis le sprite existant ; la capture du film atteste le départ mais ne fournit pas un cycle net.",
+    "Le corps et la tête sont recalés par un pivot anatomique ; plume par plume, mouvement et durée non certifiés 1:1."
+  ],
+  "width": 1536,
+  "height": 1024,
+  "alphaExtrema": [
+    0,
+    254
+  ],
+  "bounds": {
+    "x": 192,
+    "y": 151,
+    "width": 1212,
+    "height": 858
+  },
+  "sha256": "17c0b9ce1b53d77fc5c29d447ab1ed6ab294bd5d425534c69e335ff690651be3"
+}

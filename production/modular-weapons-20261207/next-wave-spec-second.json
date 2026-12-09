@@ -1,0 +1,780 @@
+{
+  "schemaVersion": 1,
+  "weapons": [
+    {
+      "id": "renegade-battle-blade-neca",
+      "label": "Renegade — Battle Blade (NECA TRU 2015)",
+      "family": "polearm",
+      "character": "Renegade",
+      "binding": "polearm",
+      "source": "production/modular-weapons-20261207/generated/renegade-battle-blade-neca.png",
+      "referenceIds": [
+        "renegade-039",
+        "renegade-044"
+      ],
+      "sourceUrls": [
+        "https://store.necaonline.com/blogs/tru-exclusives/172397959-toys-r-us-exclusive-pre-order-alien-vs-predator-action-figure-2-pack-with-mini-comic",
+        "https://www.toyark.com/2015/08/25/toyark-first-look-alien-vs-predator-toys-r-us-exclusive-kenner-style-2-pack-by-neca-174021",
+        "https://www.toyark.com/wp-content/uploads/2015/08/TRU-Alien-vs-Predaator-Exclusive-039-scaled.jpg",
+        "https://www.toyark.com/wp-content/uploads/2015/08/TRU-Alien-vs-Predaator-Exclusive-044-scaled.jpg"
+      ],
+      "pivot": {
+        "x": 810,
+        "y": 296
+      },
+      "registration": {
+        "anchor": "hand-grip",
+        "rigPivot": {
+          "x": 218,
+          "y": 229
+        },
+        "longSideRigPx": 210,
+        "rotationDegrees": -70,
+        "status": "working-placement"
+      },
+      "sourceView": "reference-derived-side-profile",
+      "hiddenSurfaceStatus": "opposite-face-and-hand-occluded-grip-not-validated; fixed assembly only",
+      "note": "Version brune du coffret NECA Toys R Us 2015. Cinq pièces natives à la même échelle : corps brun, hampe nervurée de prise, fourche opposée, grande lame courbe et pointe axiale. Toutes sont fixes. Le pivot de jeu utilise la prise au tube annelé, visible sur la photo 044 à deux mains ; la photo 039 documente aussi une prise plus proche de la grande lame. Les photos ne démontrent ni télescopage, ni charnière, ni lame amovible ; la petite portion de prise masquée par les doigts a été reconstruite par le master généré. Les détails et proportions restent non certifiés 1:1, et le placement sur le chasseur est provisoire.",
+      "parts": [
+        {
+          "id": "body",
+          "label": "Corps brun et colliers fixes",
+          "pivot": {
+            "x": 1100,
+            "y": 294
+          },
+          "region": {
+            "type": "remainder"
+          },
+          "joint": {
+            "type": "fixed"
+          },
+          "role": "body",
+          "z": 3
+        },
+        {
+          "id": "ribbed-shaft",
+          "label": "Hampe nervurée de prise",
+          "parentId": "body",
+          "pivot": {
+            "x": 810,
+            "y": 296
+          },
+          "region": {
+            "type": "rect",
+            "x": 674,
+            "y": 0,
+            "width": 276,
+            "height": 724
+          },
+          "joint": {
+            "type": "fixed"
+          },
+          "role": "grip",
+          "z": 1
+        },
+        {
+          "id": "opposite-fork",
+          "label": "Fourche opposée et ses deux pointes fixes",
+          "parentId": "body",
+          "pivot": {
+            "x": 620,
+            "y": 294
+          },
+          "region": {
+            "type": "rect",
+            "x": 0,
+            "y": 0,
+            "width": 674,
+            "height": 724
+          },
+          "joint": {
+            "type": "fixed"
+          },
+          "role": "blade",
+          "z": 2
+        },
+        {
+          "id": "axial-tip",
+          "label": "Pointe axiale argentée",
+          "parentId": "body",
+          "pivot": {
+            "x": 2010,
+            "y": 302
+          },
+          "region": {
+            "type": "polygon",
+            "points": [
+              [
+                1965,
+                271
+              ],
+              [
+                2172,
+                271
+              ],
+              [
+                2172,
+                350
+              ],
+              [
+                1905,
+                350
+              ],
+              [
+                1905,
+                316
+              ],
+              [
+                1925,
+                296
+              ],
+              [
+                1948,
+                281
+              ]
+            ]
+          },
+          "joint": {
+            "type": "fixed"
+          },
+          "role": "tip",
+          "z": 2
+        },
+        {
+          "id": "crescent-blade",
+          "label": "Grande lame courbe argentée",
+          "parentId": "body",
+          "pivot": {
+            "x": 1660,
+            "y": 356
+          },
+          "region": {
+            "type": "polygon",
+            "points": [
+              [
+                1180,
+                724
+              ],
+              [
+                2005,
+                724
+              ],
+              [
+                2005,
+                350
+              ],
+              [
+                1800,
+                325
+              ],
+              [
+                1769,
+                331
+              ],
+              [
+                1722,
+                330
+              ],
+              [
+                1660,
+                337
+              ],
+              [
+                1600,
+                352
+              ],
+              [
+                1549,
+                366
+              ],
+              [
+                1519,
+                369
+              ],
+              [
+                1461,
+                371
+              ],
+              [
+                1397,
+                372
+              ],
+              [
+                1350,
+                377
+              ],
+              [
+                1313,
+                387
+              ],
+              [
+                1286,
+                399
+              ],
+              [
+                1180,
+                399
+              ]
+            ]
+          },
+          "joint": {
+            "type": "fixed"
+          },
+          "role": "blade",
+          "z": 2
+        }
+      ]
+    },
+    {
+      "id": "renegade-rifle-neca",
+      "label": "Renegade — fusil (NECA TRU 2015)",
+      "family": "rifle",
+      "character": "Renegade",
+      "binding": "rifle",
+      "source": "production/modular-weapons-20261207/generated/renegade-rifle-neca.png",
+      "referenceIds": [
+        "renegade-046",
+        "renegade-039"
+      ],
+      "sourceUrls": [
+        "https://store.necaonline.com/blogs/tru-exclusives/172397959-toys-r-us-exclusive-pre-order-alien-vs-predator-action-figure-2-pack-with-mini-comic",
+        "https://www.toyark.com/2015/08/25/toyark-first-look-alien-vs-predator-toys-r-us-exclusive-kenner-style-2-pack-by-neca-174021",
+        "https://www.toyark.com/wp-content/uploads/2015/08/TRU-Alien-vs-Predaator-Exclusive-046-scaled.jpg",
+        "https://www.toyark.com/wp-content/uploads/2015/08/TRU-Alien-vs-Predaator-Exclusive-039-scaled.jpg"
+      ],
+      "pivot": {
+        "x": 277,
+        "y": 611
+      },
+      "registration": {
+        "anchor": "hand-grip",
+        "rigPivot": {
+          "x": 218,
+          "y": 229
+        },
+        "longSideRigPx": 145,
+        "rotationDegrees": 0,
+        "status": "working-placement"
+      },
+      "sourceView": "reference-derived-side-profile",
+      "hiddenSurfaceStatus": "opposite-face-and-hand-occluded-grip-not-validated; no detachable magazine or internal mechanism demonstrated",
+      "note": "Fusil brun/argent du coffret NECA Toys R Us 2015, distinct des autres éditions. Quatre pièces natives fixes : corps avec plaque supérieure et détente, poignée arrière, grande boucle inférieure de protection et bloc avant. La boucle et les reliefs argentés restent des éléments fixes ; aucun chargeur, recul mécanique ou mode de rechargement canonique n’est inventé. La poignée partiellement masquée et la face opposée demandent une validation ultérieure. L’énergie et la cadence des tirs relèvent uniquement du gameplay du projet.",
+      "muzzle": {
+        "x": 1726,
+        "y": 343
+      },
+      "parts": [
+        {
+          "id": "body",
+          "label": "Corps sculpté, plaque supérieure et détente",
+          "pivot": {
+            "x": 800,
+            "y": 298
+          },
+          "region": {
+            "type": "remainder"
+          },
+          "joint": {
+            "type": "fixed"
+          },
+          "role": "body",
+          "z": 2
+        },
+        {
+          "id": "grip",
+          "label": "Poignée arrière et base de prise",
+          "parentId": "body",
+          "pivot": {
+            "x": 277,
+            "y": 611
+          },
+          "region": {
+            "type": "polygon",
+            "points": [
+              [
+                0,
+                438
+              ],
+              [
+                253,
+                438
+              ],
+              [
+                315,
+                410
+              ],
+              [
+                364,
+                399
+              ],
+              [
+                418,
+                415
+              ],
+              [
+                484,
+                427
+              ],
+              [
+                500,
+                445
+              ],
+              [
+                500,
+                720
+              ],
+              [
+                470,
+                745
+              ],
+              [
+                450,
+                770
+              ],
+              [
+                470,
+                790
+              ],
+              [
+                470,
+                887
+              ],
+              [
+                0,
+                887
+              ]
+            ]
+          },
+          "joint": {
+            "type": "fixed"
+          },
+          "role": "grip",
+          "z": 1
+        },
+        {
+          "id": "lower-guard",
+          "label": "Grande boucle de protection inférieure",
+          "parentId": "body",
+          "pivot": {
+            "x": 899,
+            "y": 492
+          },
+          "region": {
+            "type": "polygon",
+            "points": [
+              [
+                0,
+                887
+              ],
+              [
+                1160,
+                887
+              ],
+              [
+                1130,
+                600
+              ],
+              [
+                1040,
+                480
+              ],
+              [
+                980,
+                447
+              ],
+              [
+                910,
+                442
+              ],
+              [
+                870,
+                449
+              ],
+              [
+                852,
+                465
+              ],
+              [
+                820,
+                500
+              ],
+              [
+                800,
+                515
+              ],
+              [
+                825,
+                620
+              ],
+              [
+                730,
+                650
+              ],
+              [
+                500,
+                720
+              ],
+              [
+                470,
+                745
+              ],
+              [
+                450,
+                770
+              ],
+              [
+                470,
+                790
+              ],
+              [
+                470,
+                887
+              ]
+            ]
+          },
+          "joint": {
+            "type": "fixed"
+          },
+          "role": "housing",
+          "z": 1
+        },
+        {
+          "id": "muzzle-block",
+          "label": "Bloc avant fixe",
+          "parentId": "body",
+          "pivot": {
+            "x": 1654,
+            "y": 343
+          },
+          "region": {
+            "type": "polygon",
+            "points": [
+              [
+                1554,
+                167
+              ],
+              [
+                1774,
+                167
+              ],
+              [
+                1774,
+                887
+              ],
+              [
+                1490,
+                887
+              ],
+              [
+                1490,
+                449
+              ],
+              [
+                1538,
+                422
+              ],
+              [
+                1524,
+                383
+              ],
+              [
+                1507,
+                353
+              ],
+              [
+                1487,
+                325
+              ],
+              [
+                1535,
+                295
+              ],
+              [
+                1549,
+                247
+              ]
+            ]
+          },
+          "joint": {
+            "type": "fixed"
+          },
+          "role": "barrel",
+          "z": 3
+        }
+      ]
+    },
+    {
+      "id": "golden-angel-smart-disc-neca",
+      "label": "Golden Angel — Smart Disc ouvert (NECA Ultimate)",
+      "family": "smart-disc",
+      "character": "Golden Angel",
+      "binding": "smart-disc",
+      "source": "production/modular-weapons-20261207/generated/golden-angel-smart-disc-neca.png",
+      "referenceIds": [
+        "golden-034",
+        "golden-035"
+      ],
+      "sourceUrls": [
+        "https://necaonline.com/2018/02/predator-2-7-scale-action-figure-ultimate-elder-the-golden-angel/",
+        "https://www.toyark.com/2019/01/30/elder-predator-the-golden-angel-ultimate-figure-by-neca-exclusive-1st-look-photo-shoot-330751",
+        "https://www.toyark.com/wp-content/uploads/2019/01/Elder-The-Golden-Angel-Predator-NECA-034.jpg",
+        "https://www.toyark.com/wp-content/uploads/2019/01/Elder-The-Golden-Angel-Predator-NECA-035.jpg"
+      ],
+      "pivot": {
+        "x": 769,
+        "y": 507
+      },
+      "registration": {
+        "anchor": "hand-grip",
+        "rigPivot": {
+          "x": 218,
+          "y": 229
+        },
+        "longSideRigPx": 85,
+        "rotationDegrees": 0,
+        "status": "working-placement"
+      },
+      "sourceView": "reference-derived-open-broad-face-projection",
+      "hiddenSurfaceStatus": "reverse-face-and-ring-occlusions-not-validated; open and closed accessory sculpts do not establish continuous kinematics",
+      "note": "Disque ouvert de NECA Ultimate Elder The Golden Angel, édition livrée en 2019. Le master V2 conserve quatre ouvertures du moyeu et les ajours des deux demi-couronnes. Trois pièces natives fixes : moyeu central et demi-couronnes gauche/droite. Les photos montrent deux accessoires distincts ouverts et fermés ; elles ne prouvent pas un mécanisme continu de coulissement ou de charnière. Aucun repli complet n’est donc simulé. La séparation de l’inspecteur sert à examiner les découpes, sans prétendre révéler des surfaces cachées. Projection et dimensions physiques non certifiées 1:1.",
+      "projectileRotationDegrees": 0,
+      "parts": [
+        {
+          "id": "hub",
+          "label": "Moyeu central ajouré et ponts fixes",
+          "pivot": {
+            "x": 769,
+            "y": 507
+          },
+          "region": {
+            "type": "remainder"
+          },
+          "joint": {
+            "type": "fixed"
+          },
+          "role": "grip",
+          "z": 3
+        },
+        {
+          "id": "left-half-ring",
+          "label": "Demi-couronne gauche ajourée",
+          "parentId": "hub",
+          "pivot": {
+            "x": 591,
+            "y": 425
+          },
+          "region": {
+            "type": "polygon",
+            "points": [
+              [
+                0,
+                0
+              ],
+              [
+                768,
+                0
+              ],
+              [
+                768,
+                300
+              ],
+              [
+                735,
+                300
+              ],
+              [
+                735,
+                324
+              ],
+              [
+                707,
+                330
+              ],
+              [
+                675,
+                341
+              ],
+              [
+                648,
+                358
+              ],
+              [
+                627,
+                380
+              ],
+              [
+                612,
+                406
+              ],
+              [
+                602,
+                435
+              ],
+              [
+                594,
+                467
+              ],
+              [
+                592,
+                502
+              ],
+              [
+                596,
+                537
+              ],
+              [
+                607,
+                570
+              ],
+              [
+                623,
+                602
+              ],
+              [
+                645,
+                630
+              ],
+              [
+                673,
+                651
+              ],
+              [
+                704,
+                668
+              ],
+              [
+                736,
+                681
+              ],
+              [
+                736,
+                710
+              ],
+              [
+                768,
+                710
+              ],
+              [
+                768,
+                1024
+              ],
+              [
+                0,
+                1024
+              ]
+            ]
+          },
+          "joint": {
+            "type": "fixed"
+          },
+          "role": "blade",
+          "z": 1
+        },
+        {
+          "id": "right-half-ring",
+          "label": "Demi-couronne droite ajourée",
+          "parentId": "hub",
+          "pivot": {
+            "x": 950,
+            "y": 438
+          },
+          "region": {
+            "type": "polygon",
+            "points": [
+              [
+                768,
+                0
+              ],
+              [
+                1536,
+                0
+              ],
+              [
+                1536,
+                1024
+              ],
+              [
+                768,
+                1024
+              ],
+              [
+                768,
+                710
+              ],
+              [
+                800,
+                710
+              ],
+              [
+                800,
+                681
+              ],
+              [
+                837,
+                669
+              ],
+              [
+                874,
+                644
+              ],
+              [
+                908,
+                611
+              ],
+              [
+                931,
+                572
+              ],
+              [
+                945,
+                531
+              ],
+              [
+                948,
+                487
+              ],
+              [
+                940,
+                443
+              ],
+              [
+                922,
+                401
+              ],
+              [
+                891,
+                366
+              ],
+              [
+                854,
+                342
+              ],
+              [
+                812,
+                329
+              ],
+              [
+                800,
+                327
+              ],
+              [
+                800,
+                300
+              ],
+              [
+                768,
+                300
+              ]
+            ]
+          },
+          "joint": {
+            "type": "fixed"
+          },
+          "role": "blade",
+          "z": 1
+        }
+      ]
+    }
+  ]
+}

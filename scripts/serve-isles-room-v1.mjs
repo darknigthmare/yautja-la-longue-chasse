@@ -15,7 +15,7 @@ import {build} from 'esbuild';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const GUID = '258EAFA5-E914-47DA-95CA-C5AB0DC85B11';
-const MAX_FRAME = 4096;
+const MAX_FRAME = 16384; // V269: one bounded native appearance; movement stays compact.
 const MAX_MESSAGES_PER_SECOND = 60;
 const HELLO_TIMEOUT_MS = 10000;
 const MAX_BUFFER_BYTES = 64 * 1024;
@@ -93,6 +93,11 @@ export async function createIslesRoomServerV1({allowedOrigins = [], clock, preyS
     socket.write(encodeFrame(1, JSON.stringify(message)));
   };
   const broadcast = message => { for (const client of clients.values()) if (client.id) send(client.socket, message); };
+  const dispatch = delivery => {
+    if (!room.player(delivery.message.id)) return;
+    for (const client of clients.values()) if (client.id && (!delivery.audience || delivery.audience.includes(client.id))) send(client.socket, delivery.message);
+  };
+  const publishTick = result => { broadcast(result.snapshot); for (const delivery of result.outbound) dispatch(delivery); };
   const close = (client, code = 1000) => {
     if (client.closed) return;
     client.closed = true;
@@ -147,14 +152,21 @@ export async function createIslesRoomServerV1({allowedOrigins = [], clock, preyS
         if (!message) continue;
         if (!client.id) {
           if (message.t !== 'hello') continue;
-          const joined = room.join(message.name, now());
+          const joined = room.join(message.name, now(), message.presentationSession);
           send(socket, joined.reply);
           if (!joined.id) { close(client, 1013); return; }
           client.id = joined.id;
           clearTimeout(client.helloTimer);
+          // Establish membership before any cosmetic replay, including for existing clients.
+          publishTick(room.tick(now(), 0));
+          for (const replay of room.presentationReplay(now())) send(socket, replay);
           continue;
         }
-        if (message.t === 'input') { const correction = room.input(client.id, message, now()); if (correction) send(socket, correction); }
+        if (message.t === 'appearance' || message.t === 'presentation' || message.t === 'vocal') {
+          const update = room[message.t](client.id, message.packet, now());
+          if (update) broadcast(update);
+        }
+        else if (message.t === 'input') { const correction = room.input(client.id, message, now()); if (correction) send(socket, correction); }
         else if (message.t === 'strike') {
           const result = room.strike(client.id, message, now());
           send(socket, result.reply);
@@ -171,10 +183,10 @@ export async function createIslesRoomServerV1({allowedOrigins = [], clock, preyS
   let last = now();
   const timer = setInterval(() => {
     const at = now();
-    const {snapshot, idle} = room.tick(at, at - last);
+    const result = room.tick(at, at - last);
     last = at;
-    for (const client of clients.values()) if (client.id && idle.includes(client.id)) close(client, 1001);
-    broadcast(snapshot);
+    for (const client of clients.values()) if (client.id && result.idle.includes(client.id)) close(client, 1001);
+    publishTick(result);
   }, 1000 / tuning.net.snapshotHz);
   timer.unref?.();
   server.on('close', () => clearInterval(timer));

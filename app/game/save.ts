@@ -1,3 +1,14 @@
+import { inspectMimicryProfileV276, normalizeMimicryProfileV276 } from "./systems/mimicryProfileV276";
+import { mimicryCapturedGoalsV276 } from "./systems/mimicryCapturedGoalsV276";
+import { availableMimicryClipsV275 } from "./systems/mimicryTrapsV275";
+import { isPitCareerProgress } from "./systems/pitCampaignCareerSave";
+import { normalizeBadlandsNativeProgressV1 } from './systems/badlandsNativeProgressV1';
+import { normalizeAmengiCampaignProgressV1 } from './systems/amengiCampaignV1';
+import { normalizeYautjaEffectsPreferences } from "./biomaskStealthEffectsV267";
+import { isLastLooksLedger, lastLooksSuccessor } from "./systems/lastLooks";
+import { EQUIPPABLE_BIOMASK_EDITIONS } from "./biomaskEditions.ts";
+import { EARTH_EMERGENCY_HONOR } from "./systems/earthExtractionWindows";
+import { inspectPlayerProstheticsV1, isPlayerProstheticsSuccessorV1, playerProstheticsNewInterventionCostV1 } from "./systems/playerProstheticsV1";
 import { phgBodyReferenceV177 } from "./phgCustomizationReferencesV177";
 import { huntCargoWasExtractedV1, normalizeConfirmedHuntRetreatV1 } from "./systems/huntRetreatV1";
 import { normalizePreyContinuityV1 } from "./systems/huntPreyContinuityV1";
@@ -8,7 +19,7 @@ import {
   resolveAcquiredRankV166,
 } from "./systems/honorProgressionV166";
 import { applyCampaignCoopGuestReward, projectCampaignCoopGuestReward, type CampaignCoopGuestReward, type CommittedCampaignCoopHunt } from "./systems/campaignCoopRewards";
-import { honorForCampaignRankV169, honorSourcesStatusV169, settleHonorSourcesV169 } from "./systems/honorSourcesV169";
+import { hasEarthGiftHonorReceipt, honorForCampaignRankV169, honorSourcesStatusV169, settleHonorSourcesV169 } from "./systems/honorSourcesV169";
 import { inspectMobilityLedger } from "./systems/mobility/ledger";
 import { isFutureResidenceV149, normalizeResidenceV149 } from "./systems/residenceV149";
 import { isFutureResidenceLifeV150, normalizeResidenceLifeV150 } from "./systems/residenceLifeV150";
@@ -28,6 +39,10 @@ import { isFuturePathObjectsV158, normalizePathObjectsV158 } from "./systems/pat
 import { isFutureHeritageV152, keepsHeritageLineageV152, normalizeHeritageV152 } from "./systems/heritageV152";
 import { hardcoreStatusV155, isFutureHardcoreV155, normalizeHardcoreV155, recordHardcoreDeathV155 } from "./systems/hardcoreV155";
 import { isFutureBlackGodV162, normalizeBlackGodV162 } from "./systems/blackGodV162";
+import { inspectLifePathsV1, lifePathsSuccessorV1, retiredLifeWriteAllowedV1 } from "./systems/lifePathsV1";
+import { inspectApprenticeMentorshipV2, apprenticeMentorshipSuccessorV2 } from "./systems/apprenticeMentorshipV2";
+import { inspectBadBloodPredationV2, badBloodPredationSuccessorV2, predationJusticeConsistentV2 } from "./systems/badBloodPredationV2";
+import { lifeActivitiesCompatibleV2, lifeActivityWriteAllowedV2 } from "./systems/lifeActivitiesV2";
 import { inspectMountsV153 } from "./systems/mobility/mountsV153";
 import { inspectMountRidesV156 } from "./systems/mobility/mountRidingV156";
 import { inspectTrophyTutorialV6 } from "./systems/trophyTutorialV6";
@@ -53,9 +68,10 @@ import { isFutureRegionalLoopM014, isRegionalLoopSuccessorM014, regionalLoopMatc
 import { archiveTransferPending } from "./systems/archiveTransferGuard";
 import { defaultJusticeProgress, normalizeJusticeProgress } from "./systems/justice";
 import {
-  applyTribunalActionV147, effectiveRankV147, normalizeHonorTribunalV147, recordInfractionV147,
+  applyTribunalActionV147, effectiveRankV147, keepsTribunalDossierV147, normalizeHonorTribunalV147, recordInfractionV147,
   tribunalVersionStatusV147, type RecordInfractionInputV147, type TribunalActionResultV147, type TribunalActionV147,
 } from "./systems/honorTribunalV147";
+import { isTribunalSaveSuccessorV147, tribunalEvidenceMatchesCampaignV147 } from "./systems/tribunalReparationSaveV147";
 import { defaultHomeworldProgress, normalizeHomeworldProgress } from "./systems/homeworld";
 import { triadCityHasNewTempleOrderM016, triadCityMatchesSaveM016, triadCityMatchesWriteM016 } from "./systems/homeworldTriadM016";
 import {normalizeCntlipLedgerV77} from './systems/cntlipLedgerV77';
@@ -79,12 +95,27 @@ import { isNpcMissionsV66 } from "./systems/homeworldNpcMissionsV66";
 import { isHomeworldContractsV68 } from "./systems/homeworldContractsV68";
 import { normalizeGameReserveV66, gameReserveV66Supported } from "./systems/gameReserveV66";
 import { normalizeReserveSurvey, reserveSurveySuccessor } from "./systems/reserveSurvey";
+import { normalizeReserveHuntV1, reserveHuntSuccessor } from "./systems/reserveHuntV1";
+import { reserveHuntIntakeFutureVersionV1, reserveHuntIntakeHasProofV1, reserveHuntIntakeSaveValidV1 } from "./systems/reserveHuntIntakeV1";
 import { normalizeShipPreparationV88 } from "./systems/shipPreparationV88";
 import { normalizeShipAcquisitionV89 } from "./systems/shipAcquisitionV89";
-import { inspectSpaceRoutesV159 } from "./systems/spaceRoutesV159";
+import { inspectSpaceRoutesV159, spacePersonalShipV159 } from "./systems/spaceRoutesV159";
+import {activeSpaceRescuePresenceR1EF, currentSpaceRescueMissionR1EF} from "./systems/spaceRescuePresenceR1EF";
+import {spaceRescueContactBlockedV1} from "./systems/spaceTravelBoardingV1";
+import { spaceRescueClanVisitSuccessorR1E } from "./systems/spaceRescueContinuityR1E";
+import { spaceRescueTransportSuccessorR1EG } from "./systems/spaceRescueTransportContinuityR1EG";
+import { spaceRescueCampaignMatchesR1EE, spaceRescuePlayerSuccessorR1EE } from "./systems/spaceRescuePresenceR1EE";
+import { inspectShipBoardingJournalV2 } from "./systems/shipBoardingJournalV2";
+import { inspectShipBoardingResumeV4 } from "./systems/shipBoardingResumeV4";
+import {spaceRescueRecoveryCampaignMatchesR1EH, spaceRescueRecoverySuccessorR1EH} from './systems/spaceRescueRecoveryPresenceR1EH';
+import {spaceRescueCrewProofR1E} from './systems/spaceRescueCrewProofR1E';
+import { isHuntSupportFacilitiesV2, restoreHuntSupportFacilitiesV2 } from "./systems/huntSupportFacilitiesV2";
+import { isFieldSupplyV3, restoreFieldSupplyV3 } from "./systems/fieldSupplyV3";
 import { inspectFirstInterstellarV173, firstInterstellarInFlightV173 } from "./systems/firstInterstellarV173";
+import { earthPackInfraction, PACK_SITES } from "./systems/earthPackOuting";
 import { earthOkavangoAccessV171, earthOkavangoHistoryMatchesV171, earthOkavangoSuccessorV171,
   inspectEarthOkavangoV171 } from "./systems/earthOkavangoV171";
+import { earthHuntInfractionV171 } from "./systems/earthHuntInfractionV171";
 import { shipReceiptV161 } from "./systems/shipReceiptV161";
 import { inspectClanShipDocking } from "./systems/clanShipDocking";
 import { evaluateClanShipAccess, evaluateClanShipOperationsCampaign, inspectClanShipOperations } from "./systems/clanShipOperations";
@@ -109,11 +140,19 @@ import { expeditionTrioReady, inspectExpeditionRoster } from "./systems/planetIn
 import { hasShipInsertionDebit, inspectShipInsertionEnergy } from "./systems/shipInsertionEnergy";
 import { isFutureShipAppearance, normalizeShipAppearance } from "./systems/shipAppearance";
 import { isFuturePlayerAnchorage, normalizePlayerAnchorage } from "./systems/playerAnchorage";
+import { normalizeClanLeaderV212 } from "./systems/clanLeaderV212";
+import { normalizeEndgameV213 } from "./systems/endgameV213";
+import { endgameArenaInfractionV213, endgameCaptureIntakeSuccessorV1, keepsEndgameConductV213 } from "./systems/endgameCampaignV213";
+import { normalizeWildsV229 } from "./systems/homeworldWildsV229";
+import { normalizeHuntsCampaignV242 } from "./systems/homeworldHuntsV242";
+import { normalizeHuntContentCampaignV243 } from "./systems/homeworldHuntDiscoveryV243";
+import { normalizeQuestCampaignV244 } from "./systems/homeworldQuestsV244";
+import { normalizeQuestCampaignV245 } from "./systems/homeworldQuestsV245";
 import { emptyGauntletCampaignV134, normalizeGauntletCampaignV134 } from "./systems/gauntletCampaignV134";
 import { inspectMinorArcsV160, recordMinorArcsHuntResultV160 } from "./systems/minorArcsV160";
 import { inspectQueenHuntV163, normalizeQueenHuntV163, QUEEN_HUNT_VERSION_V163 } from "./systems/queenHuntV163";
 import { mainMenuShipContextV81 } from "./systems/mainMenuModesV81";
-import { inspectWarpEpochsV165, isWarpBranchEncounterSuccessorV165, isWarpContractSuccessorV165, warpAccessContextFromSaveV165, isWarpFieldSurveySuccessorV165, isWarpFjordSuccessorW01, isWarpHarborSuccessorW03, isWarpPlainsSuccessorW04, isWarpSurveySuccessorR2 } from "./systems/warpEpochsV165";
+import { inspectWarpEpochsV165, isWarpBranchEncounterSuccessorV165, isWarpContractSuccessorV165, warpConditionsV165, warpAccessContextFromSaveV165, isWarpFieldSurveySuccessorV165, isWarpFjordSuccessorW01, isWarpHarborSuccessorW03, isWarpPlainsSuccessorW04, isWarpSurveySuccessorR2 } from "./systems/warpEpochsV165";
 import { legacyFinaleMatchesSaveR2, legacyFinaleSuccessorR2, normalizeLegacyFinaleR2 } from "./systems/legacyFinaleR2";
 import { isWarpCommonSuccessorR2, warpCommonViewR2 } from "./systems/warpCommonRouteR2";
 import { inspectTantalusLedgerV164, normalizeTantalusLedgerV164 } from "./systems/tantalusV164";
@@ -126,6 +165,7 @@ import {
   MISSIONS,
   MISSION_BY_ID,
   WEAPONS,
+  PRODUCED_WEAPON_FAMILY_IDS,
 } from "./data";
 import {
   HUNTER_PRESETS,
@@ -133,7 +173,15 @@ import {
   type HunterLorePresetId,
 } from "./hunterLore";
 import { ENEMY_V7_DEFINITIONS } from "./enemyRosterV7";
+import { BADLANDS_FAUNA_V1 } from "./badlandsFaunaV1";
 import { normalizeHunterArmorPlateStyles } from "./hunterArmorAppearance";
+import { normalizeHunterExtrasV180 } from "./hunterCustomizationV180";
+import { normalizeAssembliesV188 } from "./hunterAssembliesV188";
+import { normalizeHunterMorphologyProfileV185 } from "./hunterMorphologyProfilesV185";
+import { normalizeOfficialSelectionsV181 } from "./hunterOfficialVariantsV181";
+import { normalizeProducedArsenalSelections } from "./producedArsenal";
+import { normalizeUserHunterVariant } from "./userHunterVariants";
+import { reconcileHunterBodyIdentityV253 } from "./hunterBodyIdentityV253";
 import { HUNTER_PIECE_IDS_V146, hasCustomPiecesV146, normalizeLightsV146,
   normalizePieceColorsV146, type HunterPieceIdV146 } from "./hunterPiecesV146";
 import { SKIN_PATTERN_IDS_V146, applyHeavyWearV146, earnedCosmeticsV146,
@@ -143,7 +191,7 @@ import { canStartWarNarrativeR2M035, hasWarNarrativeCampaignR2M035, inspectWarNa
   isWarNarrativeSuccessorR2M035 } from "./systems/warNarrativeR2M035";
 import { conquestMatchesCampaignR2M037, inspectConquestR2M037, isConquestSuccessorR2M037 } from "./systems/warConquestR2M037";
 import { applyHoundHuntReportV147, huntSessionIdV147, isFutureHuntingHoundsV147,
-  normalizeHoundHuntReportV147, normalizeHuntingHoundsV147 } from "./systems/huntingHoundsV147";
+  normalizeHoundHuntReportV147, normalizeHuntingHoundsV147, invalidHoundHarnessReceiptV18 } from "./systems/huntingHoundsV147";
 import {
   ECOLOGY_V8_BOSS_ENEMY_IDS,
   ECOLOGY_V8_ENEMIES,
@@ -219,6 +267,9 @@ export const DEFAULT_HUNTER_APPEARANCE: Readonly<HunterAppearance> = {
 };
 
 const WEAPON_IDS = WEAPONS.map((weapon) => weapon.id);
+const STARTER_WEAPON_IDS = WEAPONS.filter((weapon) =>
+  weapon.unlock.minimumHonor === 0 && weapon.unlock.requiredMissionId === null,
+).map((weapon) => weapon.id);
 const GEAR_IDS = GEAR.map((gear) => gear.id);
 const ARMOR_IDS = ARMORS.map((armor) => armor.id);
 const DIFFICULTY_IDS = DIFFICULTIES.map((difficulty) => difficulty.id);
@@ -251,6 +302,7 @@ const HUNTER_ARMOR_STYLE_IDS = [
   "feral",
 ] as const;
 const BIOMASK_IDS = [
+  ...EQUIPPABLE_BIOMASK_EDITIONS.map(edition => edition.key),
   "jungle",
   "city",
   "elder",
@@ -315,6 +367,7 @@ const DISCOVERABLE_ENEMY_IDS = [
   ...new Set([
     ...ENEMY_V7_DEFINITIONS.map(({ id }) => id),
     ...ECOLOGY_V8_ENEMIES.map(({ id }) => id),
+    ...BADLANDS_FAUNA_V1.map(({ id }) => id),
   ]),
 ] as readonly string[];
 const DISCOVERABLE_ENEMY_ID_SET = new Set(DISCOVERABLE_ENEMY_IDS);
@@ -346,13 +399,7 @@ const DIFFICULTY_ORDER: Readonly<Record<DifficultyId, number>> = {
 };
 
 function initialWeaponUpgrades(): Record<WeaponId, UpgradeLevel> {
-  return {
-    wristblades: 0,
-    combistick: 0,
-    "plasma-caster": 0,
-    "smart-disc": 0,
-    "yautja-bow": 0,
-  };
+  return Object.fromEntries(WEAPON_IDS.map((id) => [id, 0])) as Record<WeaponId, UpgradeLevel>;
 }
 
 function initialGearUpgrades(): Record<GearId, UpgradeLevel> {
@@ -361,6 +408,8 @@ function initialGearUpgrades(): Record<GearId, UpgradeLevel> {
     "motion-sensor": 0,
     "audio-decoy": 0,
     snare: 0,
+    "wolf-trace-syringe": 0,
+    "wolf-cleaner": 0,
   };
 }
 
@@ -429,11 +478,7 @@ export function defaultSave(now = new Date().toISOString()): SaveGame {
     inventory: {
       fieldToolIds: [],
       harvestV112: emptyHarvestInventoryV112(),
-      unlockedWeaponIds: [
-        "wristblades",
-        "combistick",
-        "plasma-caster",
-      ],
+      unlockedWeaponIds: [...STARTER_WEAPON_IDS],
       unlockedGearIds: ["motion-sensor", "audio-decoy"],
       unlockedArmorIds: ["hunter"],
       weaponUpgrades: initialWeaponUpgrades(),
@@ -774,12 +819,26 @@ function normalizeAppearance(source: unknown): HunterAppearance {
       : DEFAULT_HUNTER_APPEARANCE.laserColorId,
     chromaticsV113: migrateLegacyPhgAppearanceV115(source),
   };
+  const extrasV180 = normalizeHunterExtrasV180(source, appearance.bodyMorphId);
+  Object.assign(appearance, extrasV180);
+  const morphologyProfileV185=normalizeHunterMorphologyProfileV185(
+    source.morphologyProfileIdV185, appearance.bodyMorphId,
+  );
+  if(morphologyProfileV185)appearance.morphologyProfileIdV185=morphologyProfileV185;
+  const officialSelectionsV181 = normalizeOfficialSelectionsV181(source.officialSelectionsV181);
+  if (officialSelectionsV181) appearance.officialSelectionsV181 = officialSelectionsV181;
+  const producedArsenalSelections = normalizeProducedArsenalSelections(source.producedArsenalSelections);
+  if (producedArsenalSelections) appearance.producedArsenalSelections = producedArsenalSelections;
+  const userVariant = normalizeUserHunterVariant(source.userVariant);
+  if (userVariant) { appearance.userVariant = userVariant; appearance.presetId = "custom"; }
+  // V188: structural normalisation only; unlock conditions are checked by the forge.
+  const assembliesV188 = normalizeAssembliesV188(source.assembliesV188);
+  if (assembliesV188) appearance.assembliesV188 = assembliesV188;
   // V146 fields are written only when present, so older appearances keep
   // their exact shape (and their bytes) after normalisation.
   const armorPlateStyles = normalizeHunterArmorPlateStyles(source.armorPlateStyles);
   if (armorPlateStyles) appearance.armorPlateStyles = armorPlateStyles;
-  // Keep only reviewed reference IDs whose nearest existing rig matches the save.
-  // An incompatible user-edited morph drops the reference rather than rebranding it.
+  // Preserve only reviewed references whose installed rig matches the save.
   const phgReferenceV177 = phgBodyReferenceV177(source.phgBodyReferenceIdV177);
   if (phgReferenceV177?.closestRuntimeMorph === appearance.bodyMorphId) {
     appearance.phgBodyReferenceIdV177 = phgReferenceV177.id;
@@ -788,6 +847,7 @@ function normalizeAppearance(source: unknown): HunterAppearance {
   if (Object.keys(piecesV146).length) appearance.piecesV146 = piecesV146;
   const lightsV146 = normalizeLightsV146(source.lightsV146);
   if (Object.keys(lightsV146).length) appearance.lightsV146 = lightsV146;
+  if (source.effectsV267 && typeof source.effectsV267 === "object" && !Array.isArray(source.effectsV267)) appearance.effectsV267 = normalizeYautjaEffectsPreferences(source.effectsV267);
   const marksV146 = normalizeMarksDisplayV146(source.marksV146);
   if (Object.keys(marksV146).length) appearance.marksV146 = marksV146;
   if (isOneOf(source.skinPatternIdV146, SKIN_PATTERN_IDS_V146)) appearance.skinPatternIdV146 = source.skinPatternIdV146;
@@ -821,11 +881,16 @@ function normalizeAppearance(source: unknown): HunterAppearance {
     // that can remain attached to a manually altered combination of modules.
     if (!matchesAuthoredModules || hasCustomChromaticsV113(appearance.chromaticsV113) ||
       armorPlateStyles !== undefined || hasCustomPiecesV146(appearance.piecesV146, appearance.lightsV146) ||
-      appearance.marksV146 !== undefined || appearance.skinPatternIdV146 !== undefined ||
-      appearance.phgBodyReferenceIdV177 !== undefined) appearance.presetId = "custom";
+      appearance.effectsV267 !== undefined || appearance.marksV146 !== undefined || appearance.skinPatternIdV146 !== undefined ||
+      appearance.phgBodyReferenceIdV177 !== undefined ||
+      (Object.keys(extrasV180).length > 0 || officialSelectionsV181 !== undefined || morphologyProfileV185 !== undefined || assembliesV188 !== undefined)) appearance.presetId = "custom";
   }
 
-  return appearance;
+  // Reconcile only an admitted body. Missing/invalid presets keep the native
+  // reference fallback, including the existing Assassin proxy.
+  return appearance.userVariant
+    ? reconcileHunterBodyIdentityV253(appearance, appearance.userVariant.variantId)
+    : appearance;
 }
 
 function normalizeMissionProgress(
@@ -1172,8 +1237,22 @@ export function normalizeSave(value: unknown): SaveGame {
   const fallback = defaultSave(now);
   const source = migrateSavePayload(value);
   if (!source) {
+    if (isRecord(value) && (value.supportFacilitiesV2 !== undefined || value.fieldSupplyV3 !== undefined)) {
+      throw new Error("Cannot normalize an invalid hunt support facilities ledger");
+    }
     return fallback;
   }
+
+  // A damaged reserve must never become an absent ledger: the facility's
+  // one-time legacy migration could otherwise grant its starter stock again.
+  const supportFacilitiesV2 = source.supportFacilitiesV2 === undefined ? undefined
+    : typeof source.createdAt === "string" && validIsoDate(source.createdAt, "") === source.createdAt
+      ? restoreHuntSupportFacilitiesV2(source.supportFacilitiesV2, source.createdAt) : null;
+  if (supportFacilitiesV2 === null) throw new Error("Cannot normalize an invalid hunt support facilities ledger");
+  const fieldSupplyV3 = source.fieldSupplyV3 === undefined ? undefined
+    : typeof source.createdAt === "string" && validIsoDate(source.createdAt, "") === source.createdAt
+      ? restoreFieldSupplyV3(source.fieldSupplyV3, source.createdAt) : null;
+  if (fieldSupplyV3 === null) throw new Error("Cannot normalize an invalid field supply ledger");
 
   const rawProfile = isRecord(source.profile) ? source.profile : {};
   const rawInventory = isRecord(source.inventory)
@@ -1194,9 +1273,7 @@ export function normalizeSave(value: unknown): SaveGame {
   // Core starter tools can never disappear from a damaged or old save.
   const unlockedWeaponIds = [
     ...new Set<WeaponId>([
-      "wristblades",
-      "combistick",
-      "plasma-caster",
+      ...STARTER_WEAPON_IDS,
       ...uniqueAllowedIds(
         rawInventory.unlockedWeaponIds,
         WEAPON_IDS,
@@ -1245,6 +1322,16 @@ export function normalizeSave(value: unknown): SaveGame {
     rawProfile.honor,
     fallback.profile.honor,
   );
+  // Additive content migration: an existing campaign keeps the new families
+  // its already-earned honor and mission records unlock. Selecting artwork
+  // never grants a family and does not participate in this calculation.
+  for (const id of PRODUCED_WEAPON_FAMILY_IDS) {
+    const definition = WEAPONS.find((weapon) => weapon.id === id)!;
+    const missionId = definition.unlock.requiredMissionId;
+    if (honor >= definition.unlock.minimumHonor &&
+      (missionId === null || missionProgress[missionId].status === "completed") &&
+      !unlockedWeaponIds.includes(id)) unlockedWeaponIds.push(id);
+  }
   const tribunalV147 = source.tribunalV147 === undefined || source.tribunalV147 === null
     ? null : normalizeHonorTribunalV147(source.tribunalV147);
   const acquiredRankId = campaignRankForHonor(honor, rawProfile.acquiredRankIdV166, tribunalV147, source.honorSourcesV169);
@@ -1342,6 +1429,7 @@ export function normalizeSave(value: unknown): SaveGame {
       armorUpgrades,
     ),
     appearance: normalizeAppearance(source.appearance),
+    ...(isPitCareerProgress(source.pitCareer, validIsoDate(source.createdAt, fallback.createdAt)) ? { pitCareer: source.pitCareer } : {}),
     ...(source.trophyTutorialV6 === undefined ? {} : {
       trophyTutorialV6: inspectTrophyTutorialV6(source.trophyTutorialV6, validIsoDate(source.createdAt, fallback.createdAt)).state,
     }),
@@ -1403,9 +1491,19 @@ export function normalizeSave(value: unknown): SaveGame {
       customizationV146: normalizeCustomizationV146(source.customizationV146, raw => ({ ...normalizeAppearance(raw) })),
     }),
     // V147: written only when present so older saves keep their exact shape.
+    // Unsupported dossiers are retained verbatim; inspectSavePayload blocks their writes.
+    ...(source.prostheticsV1 === undefined ? {} : {
+      prostheticsV1: (() => {
+        const inspected = inspectPlayerProstheticsV1(source.prostheticsV1, validIsoDate(source.createdAt, fallback.createdAt));
+        return inspected.status === "ready" || inspected.status === "legacy" ? inspected.state
+          : source.prostheticsV1 as SaveGame["prostheticsV1"];
+      })(),
+    }),
     ...(source.houndsV147 === undefined || source.houndsV147 === null ? {} : {
       houndsV147: normalizeHuntingHoundsV147(source.houndsV147),
     }),
+    ...(supportFacilitiesV2 === undefined ? {} : { supportFacilitiesV2 }),
+    ...(fieldSupplyV3 === undefined ? {} : { fieldSupplyV3 }),
     ...(source.mountsV153 === undefined ? {} : {
       mountsV153: inspectMountsV153(source.mountsV153,validIsoDate(source.createdAt,fallback.createdAt)).state,
     }),
@@ -1436,17 +1534,54 @@ export function normalizeSave(value: unknown): SaveGame {
       hardcoreV155: source.hardcoreV155 === null ? null : normalizeHardcoreV155(source.hardcoreV155, validIsoDate(source.createdAt, fallback.createdAt)),
     }),
     // V162: written only once the Black God trial has been attempted; old saves keep their exact shape.
+    ...(source.lifePathsV1 === undefined ? {} : {
+      lifePathsV1: (() => {
+        const inspected = inspectLifePathsV1(source.lifePathsV1, validIsoDate(source.createdAt, fallback.createdAt));
+        return inspected.status === "valid" || inspected.status === "absent" ? inspected.state
+          : source.lifePathsV1 as SaveGame["lifePathsV1"];
+      })(),
+    }),
+    ...(source.apprenticeMentorshipV2 === undefined ? {} : {
+      apprenticeMentorshipV2: (() => {
+        const inspected = inspectApprenticeMentorshipV2(source.apprenticeMentorshipV2, validIsoDate(source.createdAt, fallback.createdAt));
+        return inspected.status === "valid" || inspected.status === "absent" ? inspected.state
+          : source.apprenticeMentorshipV2 as SaveGame["apprenticeMentorshipV2"];
+      })(),
+    }),
+    ...(source.badBloodPredationV2 === undefined ? {} : {
+      badBloodPredationV2: (() => {
+        const inspected = inspectBadBloodPredationV2(source.badBloodPredationV2, validIsoDate(source.createdAt, fallback.createdAt));
+        return inspected.status === "valid" || inspected.status === "absent" ? inspected.state
+          : source.badBloodPredationV2 as SaveGame["badBloodPredationV2"];
+      })(),
+    }),
     ...(source.blackGodV162 === undefined ? {} : {
       blackGodV162: source.blackGodV162 === null ? null : normalizeBlackGodV162(source.blackGodV162, validIsoDate(source.createdAt, fallback.createdAt)),
     }),
     ...(source.spaceRoutesV159 === undefined ? {} : {
       spaceRoutesV159: inspectSpaceRoutesV159(source.spaceRoutesV159, validIsoDate(source.createdAt, fallback.createdAt)).state,
     }),
+    // V2: keep the historical route-boarding journal only when it exists.
+    ...(source.spaceBoardingJournalV2 === undefined ? {} : {
+      spaceBoardingJournalV2: inspectShipBoardingJournalV2(source.spaceBoardingJournalV2,
+        validIsoDate(source.createdAt, fallback.createdAt)).state,
+    }),
+    ...(source.spaceBoardingResumeV4 === undefined ? {} : {
+      spaceBoardingResumeV4: inspectShipBoardingResumeV4(source.spaceBoardingResumeV4,
+        validIsoDate(source.createdAt, fallback.createdAt)).state,
+    }),
     ...(source.firstInterstellarV173 === undefined ? {} : {
       firstInterstellarV173: inspectFirstInterstellarV173(source.firstInterstellarV173, validIsoDate(source.createdAt, fallback.createdAt)).state,
     }),
     ...(source.earthV171 === undefined ? {} : {
       earthV171: inspectEarthOkavangoV171(source.earthV171, validIsoDate(source.createdAt, fallback.createdAt)).state,
+    }),
+    ...(source.mimicryProfileV276 === undefined ? {} : {
+      mimicryProfileV276: normalizeMimicryProfileV276(source.mimicryProfileV276, {
+        owner: validIsoDate(source.createdAt, fallback.createdAt),
+        availableClipIds: availableMimicryClipsV275(mimicryCapturedGoalsV276(null, source.earthV171,
+          validIsoDate(source.createdAt, fallback.createdAt))).map(clip => clip.id),
+      }),
     }),
     // V160 : écrit seulement s'il existe déjà ; un registre illisible est retiré
     // ici, mais inspectSavePayload refuse avant tout import une version future.
@@ -1489,6 +1624,15 @@ export function normalizeSave(value: unknown): SaveGame {
     }),
     ...(source.shipAppearance === undefined ? {} : { shipAppearance: normalizeShipAppearance(source.shipAppearance) }),
     ...(source.playerAnchorage === undefined ? {} : { playerAnchorage: normalizePlayerAnchorage(source.playerAnchorage) }),
+    ...(normalizeWildsV229(source.homeworldWildsV229, validIsoDate(source.createdAt, fallback.createdAt)) ? { homeworldWildsV229: normalizeWildsV229(source.homeworldWildsV229, validIsoDate(source.createdAt, fallback.createdAt)) } : {}),
+    ...(normalizeBadlandsNativeProgressV1(source.badlandsNativeV1, validIsoDate(source.createdAt, fallback.createdAt)) ? { badlandsNativeV1: normalizeBadlandsNativeProgressV1(source.badlandsNativeV1, validIsoDate(source.createdAt, fallback.createdAt)) } : {}),
+    ...(normalizeAmengiCampaignProgressV1(source.amengiCampaignV1, validIsoDate(source.createdAt, fallback.createdAt)) ? { amengiCampaignV1: normalizeAmengiCampaignProgressV1(source.amengiCampaignV1, validIsoDate(source.createdAt, fallback.createdAt)) } : {}),
+    ...(normalizeHuntsCampaignV242(source.homeworldHuntsV242, validIsoDate(source.createdAt, fallback.createdAt)) ? { homeworldHuntsV242: normalizeHuntsCampaignV242(source.homeworldHuntsV242, validIsoDate(source.createdAt, fallback.createdAt)) } : {}),
+    ...(normalizeHuntContentCampaignV243(source.homeworldHuntContentV243, validIsoDate(source.createdAt, fallback.createdAt)) ? { homeworldHuntContentV243: normalizeHuntContentCampaignV243(source.homeworldHuntContentV243, validIsoDate(source.createdAt, fallback.createdAt)) } : {}),
+    ...(normalizeQuestCampaignV244(source.homeworldQuestsV244, validIsoDate(source.createdAt, fallback.createdAt)) ? { homeworldQuestsV244: normalizeQuestCampaignV244(source.homeworldQuestsV244, validIsoDate(source.createdAt, fallback.createdAt)) } : {}),
+    ...(normalizeQuestCampaignV245(source.homeworldQuestsV245, validIsoDate(source.createdAt, fallback.createdAt)) ? { homeworldQuestsV245: normalizeQuestCampaignV245(source.homeworldQuestsV245, validIsoDate(source.createdAt, fallback.createdAt)) } : {}),
+    ...(normalizeEndgameV213(source.endgameV213, validIsoDate(source.createdAt, fallback.createdAt)) ? { endgameV213: normalizeEndgameV213(source.endgameV213, validIsoDate(source.createdAt, fallback.createdAt)) } : {}),
+    ...(normalizeClanLeaderV212(source.clanLeaderV212, validIsoDate(source.createdAt, fallback.createdAt)) ? { clanLeaderV212: normalizeClanLeaderV212(source.clanLeaderV212, validIsoDate(source.createdAt, fallback.createdAt)) } : {}),
     codex: { unlockedEntryIds, scanCounts, discoveredEnemyIds },
     exploration: normalizeExplorationProgress(source.exploration),
     statistics: {
@@ -1577,6 +1721,10 @@ export function normalizeSave(value: unknown): SaveGame {
     homeworldRegionV68: normalizeHomeworldRegionV68(source.homeworldRegionV68),
     homeworldPassageV67: normalizeHomeworldPassageV67(source.homeworldPassageV67),
     gameReserveV66: normalizeGameReserveV66(source.gameReserveV66),
+    ...(isLastLooksLedger(source.lastLooks) ? { lastLooks: source.lastLooks } : {}),
+    ...(source.reserveHuntV1 === undefined ? {} : {
+      reserveHuntV1: normalizeReserveHuntV1(source.reserveHuntV1, validIsoDate(source.createdAt, fallback.createdAt)),
+    }),
     ...(source.reserveSurvey === undefined ? {} : {
       reserveSurvey: normalizeReserveSurvey(source.reserveSurvey, validIsoDate(source.createdAt, fallback.createdAt)),
     }),
@@ -1614,6 +1762,12 @@ export interface SaveImportParseResult {
   save: SaveGame | null;
   failure: SaveImportFailure | null;
   protectedHonorLedger?: true;
+  /** Invalid/future scout stock cannot fall back to an older, replenished reserve. */
+  protectedSupportFacilitiesV2?: true;
+  /** A corrupt supply ledger cannot be replaced with a legacy full-stock backup. */
+  protectedFieldSupplyV3?: true;
+  /** Source capture consumption must not rewind to a pre-admission backup. */
+  protectedReserveCaptureIntakeV1?: true;
 }
 
 export type SaveLoadFailure =
@@ -1713,14 +1867,46 @@ export function reconcileSaveWrite(
 }
 
 function inspectSavePayload(value: unknown): SaveImportParseResult {
+  const result = inspectSavePayloadContent(value);
+  return !result.save && reserveHuntIntakeHasProofV1(value) ? { ...result, protectedReserveCaptureIntakeV1: true } : result;
+}
+
+function inspectSavePayloadContent(value: unknown): SaveImportParseResult {
   if (!isRecord(value)) return { save: null, failure: "invalid-save" };
   if (value.version !== undefined &&
       (!Number.isInteger(value.version) || Number(value.version) < 0)) {
-    return { save: null, failure: "invalid-save" };
+    return { save: null, failure: "invalid-save",
+      ...(value.supportFacilitiesV2 === undefined ? {} : { protectedSupportFacilitiesV2: true as const }),
+      ...(value.fieldSupplyV3 === undefined ? {} : { protectedFieldSupplyV3: true as const }) };
   }
   if (Number(value.version) > SAVE_VERSION) {
-    return { save: null, failure: "future-version" };
+    return { save: null, failure: "future-version",
+      ...(value.supportFacilitiesV2 === undefined ? {} : { protectedSupportFacilitiesV2: true as const }),
+      ...(value.fieldSupplyV3 === undefined ? {} : { protectedFieldSupplyV3: true as const }) };
   }
+  if (value.supportFacilitiesV2 !== undefined) {
+    const raw = value.supportFacilitiesV2;
+    if (isRecord(raw) && Number.isInteger(raw.version) && Number(raw.version) > 2) {
+      return { save: null, failure: "future-version", protectedSupportFacilitiesV2: true };
+    }
+    if (typeof value.createdAt !== "string" || validIsoDate(value.createdAt, "") !== value.createdAt ||
+        !isHuntSupportFacilitiesV2(raw, value.createdAt)) {
+      return { save: null, failure: "invalid-save", protectedSupportFacilitiesV2: true };
+    }
+  }
+  if (value.fieldSupplyV3 !== undefined) {
+    const raw = value.fieldSupplyV3;
+    if (isRecord(raw) && Number.isInteger(raw.version) && Number(raw.version) > 3) {
+      return { save: null, failure: "future-version", protectedFieldSupplyV3: true };
+    }
+    if (typeof value.createdAt !== "string" || validIsoDate(value.createdAt, "") !== value.createdAt ||
+        !isFieldSupplyV3(raw, value.createdAt)) {
+      return { save: null, failure: "invalid-save", protectedFieldSupplyV3: true };
+    }
+  }
+  const medical = inspectPlayerProstheticsV1(value.prostheticsV1, typeof value.createdAt === "string" ? value.createdAt : "");
+  if (medical.status === "future") return { save: null, failure: "future-version" };
+  if (medical.status === "invalid" || medical.status === "foreign") return { save: null, failure: "invalid-save" };
   const tutorial = inspectTrophyTutorialV6(value.trophyTutorialV6, typeof value.createdAt === "string" ? value.createdAt : "");
   if (tutorial.status === "future") return { save: null, failure: "future-version" };
   if (tutorial.status === "invalid") return { save: null, failure: "invalid-save" };
@@ -1798,8 +1984,13 @@ function inspectSavePayload(value: unknown): SaveImportParseResult {
     if (!isRecord(progress) || progress.status === "locked" || progress.attempts !== arrival.state.encounterRun ||
         (arrivalRun.state?.difficultyId === "elder" && !value.storyCompleted)) return { save: null, failure: "invalid-save" };
   }
+  // A completed old arrival can remain as history when the hunter later walks
+  // off the rescue cutter. The complete rescue proof is checked below.
+  const completedArrivalBeforeRescue = arrival.state?.status === "complete" &&
+    isRecord(value.clanShipDocking) && isRecord(value.clanShipDocking.arrival) &&
+    value.clanShipDocking.arrival.kind === "rescue-cutter";
   if ((castle.state && castle.state.status !== "departed" && arrival.state) ||
-      ((castle.state && castle.state.status !== "departed" || arrival.state) &&
+      ((castle.state && castle.state.status !== "departed" || arrival.state && !completedArrivalBeforeRescue) &&
        isRecord(value.clanShipDocking) && value.clanShipDocking.status !== "free-flight")) {
     return { save: null, failure: "invalid-save" };
   }
@@ -1831,6 +2022,8 @@ function inspectSavePayload(value: unknown): SaveImportParseResult {
   if (isFutureTrophyUsagesV147(value.trophyUsagesV147)) return { save: null, failure: "future-version" };
   if (isFutureHuntingHoundsV147(value.houndsV147))
     return { save: null, failure: "future-version" };
+  if (invalidHoundHarnessReceiptV18(value.houndsV147))
+    return { save: null, failure: "invalid-save" };
   // V147: a newer or unreadable tribunal record is refused, never silently cleared.
   // V168 trial archives are owned by the pilot branch until the canonical rites exist.
   // Refuse to replace them with a campaign that cannot read those receipts.
@@ -1881,12 +2074,47 @@ function inspectSavePayload(value: unknown): SaveImportParseResult {
     if (isFutureBlackGodV162(value.blackGodV162)) return { save: null, failure: "future-version" };
     if (typeof value.createdAt !== "string" || !normalizeBlackGodV162(value.blackGodV162, value.createdAt)) return { save: null, failure: "invalid-save" };
   }
+  const lifePaths = inspectLifePathsV1(value.lifePathsV1, typeof value.createdAt === "string" ? value.createdAt : "");
+  if (lifePaths.status === "future-version" || lifePaths.status === "invalid-save") return { save: null, failure: lifePaths.status };
+  const apprentices = inspectApprenticeMentorshipV2(value.apprenticeMentorshipV2, typeof value.createdAt === "string" ? value.createdAt : "");
+  if (apprentices.status === "future-version" || apprentices.status === "invalid-save") return { save: null, failure: apprentices.status };
+  const predation = inspectBadBloodPredationV2(value.badBloodPredationV2, typeof value.createdAt === "string" ? value.createdAt : "");
+  if (predation.status === "future-version" || predation.status === "invalid-save") return { save: null, failure: predation.status };
+  if (!lifeActivitiesCompatibleV2(value as unknown as SaveGame) || !predationJusticeConsistentV2(value as unknown as SaveGame))
+    return { save: null, failure: "invalid-save" };
+  if (lifePaths.state?.retirement) {
+    const testament = normalizeHeritageV152(value.heritageV152, String(value.createdAt))?.testament;
+    if (!testament || testament.trigger !== "elder-retirement" || testament.id !== lifePaths.state.retirement.testamentId ||
+        Date.parse(lifePaths.state.retirement.at) < Date.parse(testament.sealedAt))
+      return { save: null, failure: "invalid-save" };
+  }
   // A newer or foreign route log cannot be silently dropped during import/export.
   if (value.spaceRoutesV159 !== undefined && value.spaceRoutesV159 !== null) {
     const routes = inspectSpaceRoutesV159(value.spaceRoutesV159, typeof value.createdAt === "string" ? value.createdAt : "");
     if (routes.status === "future-version" || routes.status === "invalid-save") return { save: null, failure: routes.status };
   }
+  const boardingJournal = inspectShipBoardingJournalV2(value.spaceBoardingJournalV2,
+    typeof value.createdAt === "string" ? value.createdAt : "");
+  if (boardingJournal.status === "future-version" || boardingJournal.status === "invalid-save") {
+    return { save: null, failure: boardingJournal.status };
+  }
+  const boardingResume = inspectShipBoardingResumeV4(value.spaceBoardingResumeV4,
+    typeof value.createdAt === "string" ? value.createdAt : "");
+  if (boardingResume.status === "future-version" || boardingResume.status === "invalid-save") {
+    return { save: null, failure: boardingResume.status };
+  }
   const campaignOwner = typeof value.createdAt === "string" ? value.createdAt : "";
+  // An active, foreign or newer Amengi journal must never disappear silently.
+  if (value.amengiCampaignV1 !== undefined) {
+    if (isRecord(value.amengiCampaignV1) && Number(value.amengiCampaignV1.version) > 1)
+      return { save: null, failure: "future-version" };
+    if (!normalizeAmengiCampaignProgressV1(value.amengiCampaignV1, campaignOwner))
+      return { save: null, failure: "invalid-save" };
+  }
+  if (value.pitCareer !== undefined) {
+    if (isRecord(value.pitCareer) && Number(value.pitCareer.version) > 1) return { save: null, failure: "future-version" };
+    if (!isPitCareerProgress(value.pitCareer, campaignOwner)) return { save: null, failure: "invalid-save" };
+  }
   const firstInterstellar = inspectFirstInterstellarV173(value.firstInterstellarV173, campaignOwner);
   if (firstInterstellar.status === "future-version")
     return { save: null, failure: "future-version" };
@@ -1895,6 +2123,12 @@ function inspectSavePayload(value: unknown): SaveImportParseResult {
   const earth = inspectEarthOkavangoV171(value.earthV171, campaignOwner);
   if (earth.status === "future-version") return { save: null, failure: "future-version" };
   if (earth.status === "invalid") return { save: null, failure: "invalid-save" };
+  if (value.mimicryProfileV276 !== undefined && value.mimicryProfileV276 !== null) {
+    const mimicry = inspectMimicryProfileV276(value.mimicryProfileV276, { owner: campaignOwner,
+      availableClipIds: availableMimicryClipsV275(mimicryCapturedGoalsV276(null, earth.state, campaignOwner)).map(clip => clip.id) });
+    if (mimicry.status === "future-version") return { save: null, failure: "future-version" };
+    if (mimicry.status !== "valid") return { save: null, failure: "invalid-save" };
+  }
   // V160 : un registre de mini-arcs plus récent ou d'un autre propriétaire n'est jamais effacé à l'import.
   if (value.minorArcsV160 !== undefined && value.minorArcsV160 !== null) {
     const arcs = inspectMinorArcsV160(value.minorArcsV160, typeof value.createdAt === "string" ? value.createdAt : "");
@@ -2133,6 +2367,14 @@ function inspectSavePayload(value: unknown): SaveImportParseResult {
   }
   if (isRecord(value.gameReserveV66) && Number(value.gameReserveV66.version) > 6) return { save: null, failure: "future-version" };
   if (!gameReserveV66Supported(value.gameReserveV66) || value.gameReserveV66 && isRecord(value.prologue)) return { save: null, failure: "invalid-save" };
+  if (isRecord(value.lastLooks) && Number(value.lastLooks.version) > 1) return { save: null, failure: "future-version" };
+  if (value.lastLooks !== undefined && !isLastLooksLedger(value.lastLooks)) return { save: null, failure: "invalid-save" };
+  if (isRecord(value.reserveHuntV1) && Number(value.reserveHuntV1.version) > 1) return { save: null, failure: "future-version" };
+  if (reserveHuntIntakeFutureVersionV1(value)) return { save: null, failure: "future-version" };
+  if (!reserveHuntIntakeSaveValidV1(value)) return { save: null, failure: "invalid-save" };
+  if (value.reserveHuntV1 != null && !normalizeReserveHuntV1(value.reserveHuntV1, campaignOwner)) {
+    return { save: null, failure: "invalid-save" };
+  }
   if (isRecord(value.reserveSurvey) && Number(value.reserveSurvey.version) > 1) return { save: null, failure: "future-version" };
   if (value.reserveSurvey != null && !normalizeReserveSurvey(value.reserveSurvey, campaignOwner)) {
     return { save: null, failure: "invalid-save" };
@@ -2164,6 +2406,9 @@ function inspectSavePayload(value: unknown): SaveImportParseResult {
   const selectedAdjutant = isRecord(value.homeworld) ? value.homeworld.adjutantM029 : undefined;
   if (isRecord(selectedAdjutant) && Number(selectedAdjutant.version) > 1) return { save: null, failure: "future-version" };
   const save = normalizeSave(value);
+  if (!tribunalEvidenceMatchesCampaignV147(save)) {
+    return { save: null, failure: "invalid-save" };
+  }
   if (isRecord(value.legacyFinaleR2) && Number(value.legacyFinaleR2.version) > 2) {
     return { save: null, failure: "future-version" };
   }
@@ -2230,6 +2475,44 @@ function inspectSavePayload(value: unknown): SaveImportParseResult {
   if (firstInterstellar.state && (shipReceiptV161(save).receipt?.instanceId !== firstInterstellar.state.hullInstanceId ||
       (save.spaceRoutesV159?.trip && firstInterstellarInFlightV173(firstInterstellar.state, campaignOwner))))
     return { save: null, failure: "invalid-save" };
+  // R1E: a radio acknowledgement must not import fictitious clan recruits.
+  // Crew can be reassigned or lost later: require historical recruitment and a
+  // revision that existed, NOT current presence on the day of save import.
+  const rescueReceipts = save.spaceRoutesV159?.rescueHomingLogR1E?.flatMap(entry =>
+    entry.orders.flatMap(order => order.kind === "request-clan" ? [order.proof] : [])) ?? [];
+  const sortieReceipts = save.spaceRoutesV159?.rescueSortieLogR1EB?.flatMap(entry =>
+    entry.orders.flatMap(order => order.kind === "reserve" ? [order.proof] : [])) ?? [];
+  const recoveryReceipts = save.spaceRoutesV159?.rescueRecoveryLogR1EH?.flatMap(entry =>
+    entry.orders.flatMap(order => order.kind === 'reserve' ? [order.proof] : [])) ?? [];
+  if (rescueReceipts.length || sortieReceipts.length || recoveryReceipts.length) {
+    const crewArchive = inspectClanShipOperations(save.clanShipOperations, save.createdAt).state;
+    if (!crewArchive || [...rescueReceipts, ...sortieReceipts, ...recoveryReceipts].some(proof =>
+      proof.rosterRevision > crewArchive.revision ||
+      proof.crewIds.some(id => !crewArchive.recruitedNpcIds.includes(id))))
+      return { save: null, failure: "invalid-save" };
+  }
+  if (!spaceRescueCampaignMatchesR1EE(save) || !spaceRescueRecoveryCampaignMatchesR1EH(save))
+    return { save: null, failure: "invalid-save" };
+  const rescuePresence = activeSpaceRescuePresenceR1EF(save);
+  const rescueTransport = currentSpaceRescueMissionR1EF(save)?.readout.transport;
+  // An imported F2 contract may not bypass the hostile-contact admission that
+  // protects the live command. The source leg is fixed throughout transport.
+  if (rescueTransport && rescueTransport.phase !== 'closed' &&
+      spaceRescueContactBlockedV1(save.spaceRoutesV159,
+        {kind:'rescue-sortie',command:'transport-step'},
+        {ownerCreatedAt:save.createdAt,ship:spacePersonalShipV159(save)}))
+    return {save:null,failure:'invalid-save'};
+  if (rescuePresence?.interventionActive) {
+    const sourceHull = save.spaceRoutesV159?.trip?.distressR1C?.hullInstanceId;
+    const ownedHull = shipReceiptV161(save).receipt;
+    // The intervention cannot coexist with another physical visit or borrow a
+    // catalogue hull. Historical, completed rescue logs keep their old proof.
+    if (ownedHull?.instanceId !== sourceHull || ownedHull?.shipId !== save.spaceRoutesV159?.trip?.manifest.shipId ||
+        save.clanShipDocking && save.clanShipDocking.status !== 'free-flight' ||
+        save.planetArrival && save.planetArrival.status !== 'complete' || save.wolfCastle && save.wolfCastle.status !== 'departed' ||
+        save.buriedCradle && ['active', 'suspended'].includes(save.buriedCradle.status))
+      return { save: null, failure: "invalid-save" };
+  }
   if (earth.state && !earthOkavangoHistoryMatchesV171(save, earth.state)) {
     return { save: null, failure: "invalid-save" };
   }
@@ -2300,7 +2583,8 @@ export function loadSaveWithStatus(
   // Falling back to an older backup on a downgraded client could silently roll
   // back a valid future campaign. Keep both files untouched instead.
   if (primary?.failure === "future-version") return fresh("future-version");
-  if (primary?.protectedHonorLedger) return fresh("invalid-save");
+  if (primary?.protectedHonorLedger || primary?.protectedSupportFacilitiesV2 || primary?.protectedFieldSupplyV3 ||
+      primary?.protectedReserveCaptureIntakeV1) return fresh("invalid-save");
   try {
     const backup = storage.getItem(saveBackupKey(key));
     const recovered = backup === null ? null : parseSaveImport(backup).save;
@@ -2336,7 +2620,10 @@ function persistCampaign(
 ): SaveWriteResult {
   const validated = inspectSavePayload(save);
   const requested: SaveGame = {
-    ...(validated.save ?? normalizeSave(save)),
+    // Keep an invalid reserve reviewable in the refused result. Normalizing it
+    // would either throw or erase stock before the caller can inspect the issue.
+    ...(validated.save ?? (validated.protectedSupportFacilitiesV2 || validated.protectedFieldSupplyV3 ||
+      validated.protectedReserveCaptureIntakeV1 ? save : normalizeSave(save))),
     updatedAt: new Date().toISOString(),
   };
   const failed = (failure: SaveWriteFailure, retryable = requested): SaveWriteResult =>
@@ -2359,7 +2646,8 @@ function persistCampaign(
       const parsed = parseSaveImport(previousSerialized);
       previous = parsed.save;
       if (!replaceExisting && !previous) {
-        if (parsed.failure === "future-version" || parsed.protectedHonorLedger) return failed("protected-save");
+        if (parsed.failure === "future-version" || parsed.protectedHonorLedger || parsed.protectedSupportFacilitiesV2 ||
+            parsed.protectedFieldSupplyV3 || parsed.protectedReserveCaptureIntakeV1) return failed("protected-save");
         const recovered = loadSaveWithStatus(storage, key);
         if (recovered.source !== "backup" || recovered.save.createdAt !== requested.createdAt) {
           return failed("protected-save");
@@ -2370,6 +2658,34 @@ function persistCampaign(
     }
     if (!replaceExisting && previous) {
       if (previous.createdAt !== requested.createdAt) return failed("save-conflict");
+      if (!lifePathsSuccessorV1(previous, requested) || !retiredLifeWriteAllowedV1(previous, requested))
+        return failed("save-conflict", previous);
+      if (!apprenticeMentorshipSuccessorV2(previous, requested) || !badBloodPredationSuccessorV2(previous, requested) ||
+          !lifeActivityWriteAllowedV2(previous, requested)) return failed("save-conflict", previous);
+      if (!spaceRescuePlayerSuccessorR1EE(previous, requested)) return failed("save-conflict", previous);
+      if (!spaceRescueClanVisitSuccessorR1E(previous, requested)) return failed("save-conflict", previous);
+      if (!spaceRescueTransportSuccessorR1EG(previous, requested)) return failed("save-conflict", previous);
+      if (!spaceRescueRecoverySuccessorR1EH(previous, requested, spaceRescueCrewProofR1E(previous)))
+        return failed("save-conflict", previous);
+      if (!isPlayerProstheticsSuccessorV1(previous.prostheticsV1, requested.prostheticsV1, previous.createdAt))
+        return failed("save-conflict", previous);
+      const medicalCostV1 = playerProstheticsNewInterventionCostV1(previous.prostheticsV1, requested.prostheticsV1, previous.createdAt);
+      if (medicalCostV1 !== null && requested.profile.clanMarks !== previous.profile.clanMarks - medicalCostV1)
+        return failed("save-conflict", previous);
+      const previousSupport = previous.supportFacilitiesV2;
+      const requestedSupport = requested.supportFacilitiesV2;
+      if (previousSupport && (!requestedSupport || requestedSupport.revision < previousSupport.revision ||
+          (requestedSupport.revision === previousSupport.revision &&
+            JSON.stringify(requestedSupport) !== JSON.stringify(previousSupport)))) {
+        return failed("save-conflict", previous);
+      }
+      const previousSupply = previous.fieldSupplyV3;
+      const requestedSupply = requested.fieldSupplyV3;
+      if (previousSupply && (!requestedSupply || requestedSupply.revision < previousSupply.revision ||
+          (requestedSupply.revision === previousSupply.revision &&
+            JSON.stringify(requestedSupply) !== JSON.stringify(previousSupply)))) {
+        return failed("save-conflict", previous);
+      }
       if (previous.prologue?.ceremonyM006 !== requested.prologue?.ceremonyM006 ||
           previous.prologue?.templeTriadFirstM017 !== requested.prologue?.templeTriadFirstM017) return failed("save-conflict", previous);
       // This receipt ledger belongs to the confirmed campaign write. Refuse a
@@ -2390,6 +2706,18 @@ function persistCampaign(
       if (!keepsFirstLessonO6(previous, requested) ||
           !legacyFinaleSuccessorR2(previous.legacyFinaleR2, requested.legacyFinaleR2) ||
           !keepsHeritageLineageV152(previous.heritageV152, requested.heritageV152)) {
+        return failed("save-conflict", previous);
+      }
+      const previousVerdict = previous.warpEpochsV165?.cinderVerdict;
+      const requestedVerdict = requested.warpEpochsV165?.cinderVerdict;
+      const previousChapter = previous.warpEpochsV165?.cinderChapter ?? 0;
+      const requestedChapter = requested.warpEpochsV165?.cinderChapter ?? 0;
+      if ((previousVerdict && requestedVerdict !== previousVerdict) || requestedChapter < previousChapter) {
+        return failed("save-conflict", previous);
+      }
+      if ((previousVerdict !== requestedVerdict || requestedChapter > previousChapter) && (
+          previous.warpEpochsV165?.activeWarpTripId || warpConditionsV165(previous.warpEpochsV165 ?? null,
+            warpAccessContextFromSaveV165(previous, mainMenuShipContextV81(previous, storage))).length > 0)) {
         return failed("save-conflict", previous);
       }
       const previousWarp = previous.warpEpochsV165?.commonRouteR2;
@@ -2438,13 +2766,25 @@ function persistCampaign(
       }
       const previousEarth = previous.earthV171;
       const requestedEarth = requested.earthV171;
+      if (!keepsTribunalDossierV147(previous.tribunalV147, requested.tribunalV147) ||
+          !isTribunalSaveSuccessorV147(previous, requested, RANK_THRESHOLDS[previous.profile.rankId])) {
+        return failed("save-conflict", previous);
+      }
+      if (!keepsEndgameConductV213(previous.endgameV213, requested.endgameV213)) {
+        return failed("save-conflict", previous);
+      }
+      if (!endgameCaptureIntakeSuccessorV1(previous, requested)) return failed("save-conflict", previous);
       if (JSON.stringify(previousEarth ?? null) !== JSON.stringify(requestedEarth ?? null)) {
         const hull = shipReceiptV161(previous).receipt;
         const access = hull && earthOkavangoAccessV171(previous, hull.shipId);
         if (!requestedEarth || !access?.allowed ||
             !earthOkavangoSuccessorV171(previousEarth, requestedEarth, access.fieldAdmission)) return failed("save-conflict", previous);
       }
+      if (!lastLooksSuccessor(previous.lastLooks, requested.lastLooks)) return failed("save-conflict", previous);
       if (!reserveSurveySuccessor(previous.reserveSurvey, requested.reserveSurvey, previous.createdAt)) {
+        return failed("save-conflict", previous);
+      }
+      if (!reserveHuntSuccessor(previous, requested)) {
         return failed("save-conflict", previous);
       }
       const previousPassage = previous.elderPassageJudgmentV168;
@@ -2528,8 +2868,18 @@ function persistCampaign(
 
   let snapshot = requested;
   if (!replaceExisting) {
+    for (const infraction of [earthHuntInfractionV171(previous, snapshot), endgameArenaInfractionV213(previous, snapshot)]) {
+      if (!infraction) continue;
+      const recorded = recordInfractionV147(snapshot.tribunalV147, infraction);
+      // The action and its mask record must persist together, including retries.
+      if (!recorded) return failed("save-conflict", previous ?? requested);
+      snapshot = { ...snapshot, tribunalV147: recorded.tribunal };
+    }
     const earth = requested.earthV171;
     const lastEarthOrder = earth?.orders.at(-1);
+    if (previous && earth && lastEarthOrder?.kind === "window-emergency" && earth.orders.length === (previous.earthV171?.orders.length ?? 0) + 1) {
+      snapshot = { ...snapshot, profile: { ...snapshot.profile, honor: Math.max(0, previous.profile.honor - EARTH_EMERGENCY_HONOR) } };
+    }
     if (previous && earth && lastEarthOrder?.kind === "field-argos" &&
         (lastEarthOrder.action.kind === "tick" || lastEarthOrder.action.kind === "exit") &&
         earth.orders.length !== previous.earthV171?.orders.length) {
@@ -2540,7 +2890,18 @@ function persistCampaign(
         ...snapshot, profile: { ...snapshot.profile, honor: Math.max(0, snapshot.profile.honor - honorLoss) },
       };
     }
+    if (previous && earth && lastEarthOrder?.kind === "field-act" && earth.orders.length === (previous.earthV171?.orders.length ?? 0) + 1) {
+      const lastDeparture = earth.orders.findLast(order => order.kind === "field-prepare");
+      if (lastDeparture?.kind === "field-prepare" && PACK_SITES.some(site => site.id === lastDeparture.contractId)) {
+        const journal = inspectEarthOkavangoV171(earth, requested.createdAt).view.field;
+        const evidence = !journal.active && earthPackInfraction(journal.last, requested.updatedAt);
+        const accusation = evidence && recordInfractionV147(snapshot.tribunalV147, evidence);
+        if (accusation) snapshot = { ...snapshot, tribunalV147: accusation.tribunal };
+      }
+    }
     snapshot = settleHonorSourcesV169(snapshot, previous);
+    if (previous && earth && lastEarthOrder?.kind === "field-gift" && earth.orders.length === (previous.earthV171?.orders.length ?? 0) + 1 &&
+        !hasEarthGiftHonorReceipt(snapshot.honorSourcesV169, lastEarthOrder.gift)) return failed("save-conflict", previous);
   }
   if (coopReward) {
     // Award only against the current, already persisted guest campaign.
@@ -3214,6 +3575,8 @@ export interface TribunalSaveUpdateV147 {
 export function applyTribunalActionToSaveV147(save: SaveGame, action: TribunalActionV147, now = new Date().toISOString()): TribunalSaveUpdateV147 {
   const tribunal = save.tribunalV147 ?? null;
   const result = applyTribunalActionV147(tribunal, action, {
+    ownerCreatedAt: save.createdAt,
+    missionProgress: save.missionProgress,
     honor: save.profile.honor, rankId: save.profile.rankId,
     currentRankThreshold: RANK_THRESHOLDS[save.profile.rankId],
     missionsCompleted: save.statistics.missionsCompleted,

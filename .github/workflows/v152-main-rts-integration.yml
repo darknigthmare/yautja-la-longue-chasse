@@ -17,6 +17,7 @@ jobs:
           filter: blob:none
           sparse-checkout-cone-mode: false
           sparse-checkout: |
+            /public/game/p0-sprites-20261113/
             /package.json
             /package-lock.json
             /tsconfig*.json
@@ -35,6 +36,15 @@ jobs:
             /docs/Yautja_ClanWar_V151_Quatre_Modes_Verrou.xlsx
             /docs/Yautja_ClanWar_V152_RTS_Deux_Onglets.xlsx
             /public/**/manifest.json
+            /content/the-pit/les-masques-brises/poses.v209.json
+            /public/audio/
+            /public/game/clan-ship/props/archive-terminal-v1.webp
+            /public/game/clan-ship/props/armory-rack-v1.webp
+            /public/game/clan-ship/props/council-table-v1.webp
+            /public/game/p0-sprites-20261113/props/barrier-intact.png
+            /public/game/p0-sprites-20261113/props/medical-empty.png
+            /public/game/p0-sprites-20261113/props/relay-active.png
+            /public/game/p0-sprites-20261113/props/supply-sealed.png
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22'
@@ -62,6 +72,18 @@ jobs:
       - run: npx --no-install playwright-core install --with-deps chromium
       - name: Two tabs and native RTS lock
         run: |
+          set -o pipefail
+          mkdir -p outputs/clan-war-v115-multitab-v151 outputs/clan-war-v152-rts-lock
           export AUDIT_CHROME_EXECUTABLE="$(node -e 'process.stdout.write(require("playwright-core").chromium.executablePath())')"
-          node scripts/qa-clan-war-v115-multitab-v151.mjs
-          node scripts/qa-clan-war-rts-two-tabs-v152.mjs
+          node scripts/qa-clan-war-v115-multitab-v151.mjs 2>&1 | tee outputs/clan-war-v115-multitab-v151/browser.log
+          node scripts/qa-clan-war-rts-two-tabs-v152.mjs 2>&1 | tee outputs/clan-war-v152-rts-lock/browser.log
+      - name: Preserve native browser evidence on success or failure
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: v152-main-native-browser-${{ github.event.pull_request.head.sha || github.sha }}-${{ github.run_attempt }}
+          path: |
+            outputs/clan-war-v115-multitab-v151/
+            outputs/clan-war-v152-rts-lock/
+          retention-days: 14
+          if-no-files-found: warn

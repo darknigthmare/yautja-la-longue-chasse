@@ -1,0 +1,24 @@
+✔ a sparse checkout hydrates newly declared HEAD inputs without expanding to unrelated assets or admission (182.50746ms)
+✔ a modified working declaration cannot authorize extra materialization and fails exact-byte validation (132.790085ms)
+✔ declared scope rejects duplicates, escapes and admission before any hydration (387.053509ms)
+✔ missing HEAD inputs and tracked symlinks are rejected before materializing any path (271.300049ms)
+✔ materialization still rejects changed working bytes and published public pins (211.55274ms)
+✔ a complete inventory above the old log cap stays byte-exact while its log is bounded metadata (75.148886ms)
+✔ malformed, duplicated, reordered and incorrectly totaled candidates cannot get a receipt (8.704704ms)
+✔ neither an admitted inventory nor its receipt can be a source of its own snapshot (0.459692ms)
+✔ the receipt log enforces its byte cap even for oversized or multibyte metadata (0.381048ms)
+✔ the actual producer wrapper dependencies are declared while admission output remains outside them (169.019273ms)
+✔ only the two exact qualification branches or explicit dispatch disable admission and browser jobs (39.274618ms)
+✔ snapshot rejection compares every byte and reports both exact identities without a Buffer diff (4.144034ms)
+✔ streamed fingerprints preserve exact legacy bytes, hashes, schema and caller order (17.213554ms)
+✔ concurrent inventory hashing bounds real open handles and read buffers without whole-file reads (31.930783ms)
+✔ missing inputs and close failures propagate while queued fingerprints still finish (12.12168ms)
+✔ native pins and V113 source boundaries still reject changed, truncated and symlinked inputs (10.400618ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2510.048012

@@ -1,0 +1,43 @@
+{
+  "id": "dutch-explosive-arrow",
+  "generator": "OpenAI image_gen builtin",
+  "createdAt": "2026-12-05",
+  "prompt": "Create one independent transparent 2D game sprite of Dutch's improvised arrow prop from the night hunt in Predator (1987), guided by the close-up in reference image 1. Image 2 is ONLY the detailed painted natural materials finish of our game. Preserve the thin rough wooden shaft, short small pointed head and compact dark cloth-bound enlarged section immediately behind the head shown in the film. Show the complete visual prop horizontally, tip to the left, shaft straight with simple understated rear end, faithful rugged uneven material; infer obscured shaft conservatively. This is purely an exterior fictional cinematic prop, no internal construction or labels. Do not invent a grenade, modern missile, electronics or an oversized metal arrowhead. Only one arrow, no bow, hands, person, scene, text or cast shadow. High-detail restrained hand-painted 2D, readable silhouette and soft neutral lighting. Full length fits with transparent margins. True alpha background.",
+  "transparentRequested": true,
+  "references": [
+    {
+      "role": "film-screencap",
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-553.jpg",
+      "sha256": "1a08c2316cc55ee66a67f522c4852d8d2dc44db1ffc3d99198120ca6254d93a3"
+    },
+    {
+      "role": "existing-game-asset-style-reference",
+      "url": "../assets/trap-net.png",
+      "sha256": "b968c317307a39a78d2971296fa11044b500408add8dc80d993ab5215b7b4a50"
+    }
+  ],
+  "file": "assets/dutch-explosive-arrow.png",
+  "generatedSourceBasename": "exec-6b3947c2-3675-44fe-8376-0e2f5492ab1d.png",
+  "sha256": "f5a7777c55f50ad47e298cee6d1eca92e44f58761351a008beb14ca285c3cd80",
+  "width": 2172,
+  "height": 724,
+  "alphaExtrema": [
+    0,
+    255
+  ],
+  "bounds": {
+    "x": 48,
+    "y": 288,
+    "width": 2079,
+    "height": 159
+  },
+  "reviewStatus": "reference-guided-candidate",
+  "humanValidated": false,
+  "frames": 1,
+  "pixelEdits": [],
+  "limitations": [
+    "Projection de jeu reconstruite; détails hors champ et disposition complète non certifiés 1:1.",
+    "Pose fixe; aucun mouvement dessiné image par image."
+  ],
+  "label": "Dutch — flèche explosive"
+}

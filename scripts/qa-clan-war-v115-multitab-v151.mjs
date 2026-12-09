@@ -10,23 +10,24 @@ import {resolve} from "node:path";
 import {fileURLToPath} from "node:url";
 import {build} from "esbuild";
 import {chromium} from "playwright-core";
+import {createPinnedNativePublicServerV94} from "./qa-native-public-server-v94-20261203.mjs";
 const root=fileURLToPath(new URL("../",import.meta.url));
+const nativePublic=createPinnedNativePublicServerV94({root});
 const out=resolve(root,process.env.CLAN_WAR_V151_QA_OUTPUT||"outputs/clan-war-v115-multitab-v151");
 const key="yautja.clan-war.v115.operations.fenced.v2";
 const sentinel="v151-unrelated-hunter-campaign";
-const bundle=await build({absWorkingDir:root,
+const bundle=await build({external:['/game/*'],absWorkingDir:root,
   entryPoints:["tests/browser/clan-war-v151-four-modes.fixture.tsx"],
   bundle:true,platform:"browser",format:"iife",jsx:"automatic",
-  write:false,outfile:"v151-real-ops.js",logLevel:"warning"});
+  write:false,outfile:"v151-real-ops.js",logLevel:"warning",external:["/game/*"]});
 const js=bundle.outputFiles.find(x=>x.path.endsWith(".js"))?.contents;
 const css=bundle.outputFiles.find(x=>x.path.endsWith(".css"))?.contents;
 assert.ok(js&&css,"Production V115 and CSS need to bundle");
-const servedFieldArt=new Map();
 const html=`<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>V151 deux onglets V115</title><style>body{background:#0d1f24;color:#eaf8ee;font-family:system-ui;margin:0}*{box-sizing:border-box}button,select{min-height:38px}</style><link rel="stylesheet" href="/v151.css"></head><body><div id="root"></div><script src="/v151.js"></script></body></html>`;
 const nativeHttpErrors=[];
 const nativeAssetReceipts=new Map();
-function serveNativePublic(pathname,response){
- if(!pathname.startsWith("/game/")&&!pathname.startsWith("/audio/"))return false;
+function serveMountedAudio(pathname,response){
+ if(!pathname.startsWith("/audio/"))return false;
  let decoded;
  try{decoded=decodeURIComponent(pathname);}catch{
   nativeHttpErrors.push({path:pathname,status:400,reason:"Invalid URL encoding"});
@@ -34,7 +35,7 @@ function serveNativePublic(pathname,response){
  }
  const parts=decoded.slice(1).split("/");
  if(parts.some(part=>!part||part==="."||part===".."||/[\\\0\r\n]/.test(part))||
-    !["game","audio"].includes(parts[0])){
+    parts[0]!=="audio"){
   nativeHttpErrors.push({path:pathname,status:403,reason:"Non-literal public path"});
   response.writeHead(403);response.end("Non-literal native path");return true;
  }
@@ -50,7 +51,6 @@ function serveNativePublic(pathname,response){
   if(actual!==file||!metadata.isFile()||metadata.isSymbolicLink())throw new Error("Non-literal source file");
   const receipt={path:"public"+decoded,bytes:bytes.length,sha256:createHash("sha256").update(bytes).digest("hex")};
   nativeAssetReceipts.set(decoded,receipt);
-  if(/\/props\/|clan-field-20261103/.test(decoded))servedFieldArt.set(decoded,receipt);
   response.writeHead(200,{"content-type":type});response.end(bytes);
  }).catch(error=>{
   nativeHttpErrors.push({path:pathname,status:404,message:error.message});
@@ -58,13 +58,14 @@ function serveNativePublic(pathname,response){
  });
  return true;
 }
-const server=createServer((req,res)=>{
+const server=createServer(async(req,res)=>{
   const url=new URL(req.url??"/","http://127.0.0.1");
   if(url.pathname==="/"){res.writeHead(200,{"content-type":"text/html;charset=utf-8"});res.end(html);return;}
   if(url.pathname==="/v151.js"){res.writeHead(200,{"content-type":"text/javascript;charset=utf-8"});res.end(js);return;}
   if(url.pathname==="/v151.css"){res.writeHead(200,{"content-type":"text/css;charset=utf-8"});res.end(css);return;}
   if(url.pathname==="/favicon.ico"){res.writeHead(204);res.end();return;}
-  if(serveNativePublic(url.pathname,res))return;
+  if(await nativePublic.serve(req,res))return;
+  if(serveMountedAudio(url.pathname,res))return;
   nativeHttpErrors.push({path:url.pathname,status:404,reason:"Unmapped fixture resource"});
   res.writeHead(404);res.end("No mocked missions or art");
 });
@@ -110,11 +111,13 @@ async function freshPair(url,scenario){
   // A scenario owns an isolated origin storage partition, including its IDB
   // fence. Its A/B tabs share that partition throughout the whole scenario.
   const hadPreviousContext=Boolean(ctx);await ctx?.close();ctx=await browser.newContext({locale:"fr-FR",viewport:{width:1280,height:850}});
+  ctx.on("page",page=>nativePublic.observe(page,new URL(url).origin));
   const a=await ctx.newPage(),b=await ctx.newPage();
   for(const [id,page] of [["A",a],["B",b]]){
     page.setDefaultTimeout(30000);page.on("pageerror",error=>errors.push(scenario+" "+id+": "+error.message));
     await page.goto(url,{waitUntil:"domcontentloaded"});await op(page).waitFor({timeout:40000});
     await op(page).locator('[data-war-command="briefing"]').waitFor({state:"visible"});
+    await readyMountedNativeArtwork(page);
   }
   await a.evaluate(k=>localStorage.setItem(k,"hunter-campaign-safe"),sentinel);
   assert.equal(await read(a),null);assert.equal(await read(b),null);
@@ -219,6 +222,7 @@ try{
   await op(unsupported).getByRole("button",{name:/^Lancer :/}).click();
   await op(unsupported).getByRole("alert").filter({hasText:/Verrouillage sécurisé indisponible/}).waitFor();
   assert.equal(await readRaw(unsupported),null);
+  await readyMountedNativeArtwork(unsupported);
   await unsupported.close();
   pass("Missing Web Locks leaves persistent archive unchanged",{readOnly:true});
 
@@ -264,6 +268,12 @@ try{
     window.timerLockHeld=true;return new Promise(resolve=>{window.releaseTimerLock=resolve;});
   });});
   await b.waitForFunction(()=>window.timerLockHeld===true);
+  // The field intentionally opens in tactical pause. Start it through its
+  // native command while B owns the lock, so the following wait exercises
+  // blocked timer writes rather than merely observing a paused simulation.
+  await a.bringToFront();
+  await op(a).getByRole("button",{name:"Lancer l’assaut",exact:true}).click();
+  await op(a).getByRole("button",{name:"Pause",exact:true}).waitFor();
   const frozenTick=(await read(a)).active.tick;
   await a.waitForTimeout(1800);
   assert.equal((await read(a)).active.tick,frozenTick);
@@ -360,24 +370,47 @@ try{
   assert.equal(await a.evaluate(k=>localStorage.getItem(k),sentinel),"hunter-campaign-safe");
   assert.deepEqual(errors,[]);
   assert.deepEqual(nativeHttpErrors,[],"All requested native public resources must be served from committed source bytes");
+  await Promise.all([a,b].map(page=>readyMountedNativeArtwork(page)));nativePublic.assertSuccessful();
   assert.equal(checks.length,14);
   const sourceAfter=await appSnapshot();assert.equal(sourceAfter.sha256,sourceBefore.sha256,"Application source changed during native QA");
   assert.equal(sha(await readFile(fileURLToPath(import.meta.url))),recipeSha256,"QA recipe changed during run");
-  const report={schema:151,browserVersion:browser.version(),sourceBefore,sourceAfter,recipeSha256,contexts,servedFieldArt:[...servedFieldArt.values()],nativeAssets:[...nativeAssetReceipts.values()],scope:"Two real V115 panels, Web Locks and shared localStorage: contended writes, unavailable lock and stale reset. Only cooperating tabs, not legacy writers, other devices, cloud or full GameClient.",
+  const report={schema:151,browserVersion:browser.version(),sourceBefore,sourceAfter,recipeSha256,contexts,servedFieldArt:nativePublic.evidence().assets.filter(item=>/\/props\/|clan-field-20261103/.test(item.path)),nativeAssets:[...nativePublic.evidence().assets,...nativeAssetReceipts.values()],nativePublic:nativePublic.evidence(),scope:"Two real V115 panels, Web Locks and shared localStorage: contended writes, unavailable lock and stale reset. Only cooperating tabs, not legacy writers, other devices, cloud or full GameClient.",
     checked:checks.length,preventedStaleReset:true,verifiedFocusRefresh:true,localOnly:true,
     sourceModes:["outer","stealth"],campaignUnchanged:true,oneToOneValidated:0,
     checks,errors,artApproved:false,campaignProbe:"Unrelated sentinel key only; no full SaveGame is mounted",
     clockFixture:"Date.now is advanced only in the disclosed simultaneous-due scenario; the native timers and persisted records are unchanged",
+    artworkPreparation:"All mounted source images, including lazy art in closed dialogs, are explicitly requested and decoded by this isolated QA fixture.",
     contextIsolation:"Each scenario uses a fresh BrowserContext; A/B share storage within that scenario, no localStorage or IDB deletion"};
   await writeFile(resolve(out,"v151-two-tab-operations-proof.json"),JSON.stringify(report,null,2)+"\n");
   console.log(JSON.stringify({checked:report.checked,preventedStaleReset:report.preventedStaleReset,
     modes:report.sourceModes,errors:report.errors.length},null,2));
   await ctx.close();
 }catch(error){
-  await writeFile(resolve(out,"failure.json"),JSON.stringify({passed:false,checked:checks.length,checks,errors,message:error.message,stack:error.stack,sourceBefore,sourceAfter:await appSnapshot(),recipeSha256},null,2)+"\n");
+  console.log("V151_BROWSER_FAILURE "+JSON.stringify({status:"FAIL",checked:checks.length,checks,errors,
+    nativePublic:nativePublic.evidence(),mountedArtwork:await mountedArtworkState(a),message:error.message}));
+  await writeFile(resolve(out,"failure.json"),JSON.stringify({passed:false,checked:checks.length,checks,errors,nativePublic:nativePublic.evidence(),message:error.message,stack:error.stack,sourceBefore,sourceAfter:await appSnapshot(),recipeSha256},null,2)+"\n");
   await a?.screenshot({path:resolve(out,"failure.png"),fullPage:false}).catch(()=>{});
   throw error;
 }finally{
   await browser?.close();
   if(online){server.closeAllConnections();await new Promise(done=>server.close(done));}
+}
+
+/** This standalone fixture eagerly requests and decodes every mounted original
+ * image, including lazy artwork inside closed native dialogs. Hidden artwork
+ * admission is a disclosed preload only, never a gameplay or fidelity result. */
+async function readyMountedNativeArtwork(page){
+  await page.evaluate(async()=>{
+    const images=[...document.images];
+    for(const image of images)image.loading="eager";
+    await Promise.all(images.map(image=>image.decode()));
+  });
+  await nativePublic.ready(page);
+}
+async function mountedArtworkState(page){
+  return await page?.evaluate(()=>[...document.images].map(image=>({
+    src:image.getAttribute("src"),currentSrc:image.currentSrc,loading:image.loading,
+    complete:image.complete,naturalWidth:image.naturalWidth,naturalHeight:image.naturalHeight,
+    closedDialog:Boolean(image.closest("dialog:not([open])")),
+  }))).catch(()=>[])??[];
 }

@@ -1,0 +1,1418 @@
+{
+  "variant": {
+    "id": "ref12-crowned-cyber-hunter",
+    "name": "Guerrier cybernétique à couronne de pointes",
+    "referenceId": "ref-12",
+    "description": "Masque acier à couronne de grandes pointes et yeux rouges; Plastron mécaniquement sculpté; Câblage abdominal.",
+    "fullBodySrc": "/assets/user-variants/ref12-crowned-cyber-hunter/full.png",
+    "referenceSrc": "/assets/user-variants/ref-12.webp",
+    "bindPoints": {
+      "root": {
+        "x": 128,
+        "y": 366
+      },
+      "pelvis": {
+        "x": 128.0,
+        "y": 177.9
+      },
+      "torso": {
+        "x": 128.0,
+        "y": 177.9
+      },
+      "head": {
+        "x": 128.0,
+        "y": 88.98
+      },
+      "armBackUpper": {
+        "x": 88.49451,
+        "y": 102.66
+      },
+      "armBackLower": {
+        "x": 68.74177,
+        "y": 148.83
+      },
+      "handBack": {
+        "x": 52.58043,
+        "y": 195.0
+      },
+      "armFrontUpper": {
+        "x": 167.50549,
+        "y": 102.66
+      },
+      "armFrontLower": {
+        "x": 187.25823,
+        "y": 148.83
+      },
+      "handFront": {
+        "x": 203.41957,
+        "y": 195.0
+      },
+      "legBackUpper": {
+        "x": 106.45155,
+        "y": 195.0
+      },
+      "legBackLower": {
+        "x": 92.08592,
+        "y": 263.4
+      },
+      "footBack": {
+        "x": 84.9031,
+        "y": 342.06
+      },
+      "legFrontUpper": {
+        "x": 149.54845,
+        "y": 195.0
+      },
+      "legFrontLower": {
+        "x": 163.91408,
+        "y": 263.4
+      },
+      "footFront": {
+        "x": 171.0969,
+        "y": 342.06
+      }
+    },
+    "artStatus": "generated-unvalidated",
+    "fidelityNote": "Référence utilisateur conservée. 736 × 1230 : personnage entier, un angle, nombreuses superpositions et appareil dorsal très étendu. Parties cachées/reconstituées : Pied levé et support masqués par le socle, Surfaces arrière, contacts sous les plaques, Ne pas intégrer le socle comme partie anatomique. Base de montage entièrement couverte par une sous-couche robotique opaque, conformément au personnage cybernétique.; Première génération rejetée sans image par modération de sortie; la version conservée emploie une sous-couche robotique couverte.; Anatomie et revers non visibles de la source ne sont pas certifiés 1:1.; Support dorsal affecté au slot backpack; les canons restent des armes séparées.",
+    "defaultPartIds": [
+      "ref12-crowned-cyber-hunter-head",
+      "ref12-crowned-cyber-hunter-torso",
+      "ref12-crowned-cyber-hunter-pelvis",
+      "ref12-crowned-cyber-hunter-upper-arm-back",
+      "ref12-crowned-cyber-hunter-upper-arm-front",
+      "ref12-crowned-cyber-hunter-forearm-back",
+      "ref12-crowned-cyber-hunter-forearm-front",
+      "ref12-crowned-cyber-hunter-hand-back",
+      "ref12-crowned-cyber-hunter-hand-front",
+      "ref12-crowned-cyber-hunter-thigh-back",
+      "ref12-crowned-cyber-hunter-thigh-front",
+      "ref12-crowned-cyber-hunter-shin-back",
+      "ref12-crowned-cyber-hunter-shin-front",
+      "ref12-crowned-cyber-hunter-foot-back",
+      "ref12-crowned-cyber-hunter-foot-front",
+      "ref12-crowned-cyber-hunter-mask",
+      "ref12-crowned-cyber-hunter-dreads",
+      "ref12-crowned-cyber-hunter-shoulder-back",
+      "ref12-crowned-cyber-hunter-shoulder-front",
+      "ref12-crowned-cyber-hunter-chest",
+      "ref12-crowned-cyber-hunter-gauntlet-back",
+      "ref12-crowned-cyber-hunter-gauntlet-front",
+      "ref12-crowned-cyber-hunter-belt",
+      "ref12-crowned-cyber-hunter-thigh-armor-back",
+      "ref12-crowned-cyber-hunter-thigh-armor-front",
+      "ref12-crowned-cyber-hunter-greave-back",
+      "ref12-crowned-cyber-hunter-greave-front",
+      "ref12-crowned-cyber-hunter-foot-armor-back",
+      "ref12-crowned-cyber-hunter-foot-armor-front",
+      "ref12-crowned-cyber-hunter-backpack"
+    ],
+    "weaponEntryIds": [
+      "user-ref12-crowned-cyber-hunter-weapon-1",
+      "user-ref12-crowned-cyber-hunter-weapon-2",
+      "user-ref12-crowned-cyber-hunter-weapon-3",
+      "user-ref12-crowned-cyber-hunter-weapon-4"
+    ]
+  },
+  "parts": [
+    {
+      "id": "ref12-crowned-cyber-hunter-head",
+      "variantId": "ref12-crowned-cyber-hunter",
+      "slot": "head",
+      "name": "Tête",
+      "src": "/assets/user-variants/ref12-crowned-cyber-hunter/head.png",
+      "bone": "head",
+      "z": 40,
+      "placement": {
+        "x": 94.94272,
+        "y": 30.52983,
+        "width": 66.52267,
+        "height": 72.23628
+      },
+      "removable": false
+    },
+    {
+      "id": "ref12-crowned-cyber-hunter-torso",
+      "variantId": "ref12-crowned-cyber-hunter",
+      "slot": "torso",
+      "name": "Torse",
+      "src": "/assets/user-variants/ref12-crowned-cyber-hunter/torso.png",
+      "bone": "torso",
+      "z": 25,
+      "placement": {
+        "x": 76.57757,
+        "y": 75.83055,
+        "width": 103.25298,
+        "height": 119.16945
+      },
+      "removable": false
+    },
+    {
+      "id": "ref12-crowned-cyber-hunter-pelvis",
+      "variantId": "ref12-crowned-cyber-hunter",
+      "slot": "pelvis",
+      "name": "Bassin",
+      "src": "/assets/user-variants/ref12-crowned-cyber-hunter/pelvis.png",
+      "bone": "pelvis",
+      "z": 27,
+      "placement": {
+        "x": 89.22912,
+        "y": 154.59666,
+        "width": 78.358,
+        "height": 93.05012
+      },
+      "removable": false
+    },
+    {
+      "id": "ref12-crowned-cyber-hunter-upper-arm-back",
+      "variantId": "ref12-crowned-cyber-hunter",
+      "slot": "upper-arm-back",
+      "name": "Bras arrière",
+      "src": "/assets/user-variants/ref12-crowned-cyber-hunter/upper-arm-back.png",
+      "bone": "armBackUpper",
+      "z": 18,
+      "placement": {
+        "x": 58.62053,
+        "y": 90.11456,
+        "width": 43.66826,
+        "height": 70.60382
+      },
+      "removable": false
+    },
+    {
+      "id": "ref12-crowned-cyber-hunter-upper-arm-front",
+      "variantId": "ref12-crowned-cyber-hunter",
+      "slot": "upper-arm-front",
+      "name": "Bras avant",
+      "src": "/assets/user-variants/ref12-crowned-cyber-hunter/upper-arm-front.png",
+      "bone": "armFrontUpper",
+      "z": 35,
+      "placement": {
+        "x": 154.11933,
+        "y": 90.11456,
+        "width": 44.07637,
+        "height": 70.60382
+      },
+      "removable": false
+    },
+    {
+      "id": "ref12-crowned-cyber-hunter-forearm-back",
+      "variantId": "ref12-crowned-cyber-hunter",
+      "slot": "forearm-back",
+      "name": "Avant-bras arrière",
+      "src": "/assets/user-variants/ref12-crowned-cyber-hunter/forearm-back.png",
+      "bone": "armBackLower",
+      "z": 20,
+      "placement": {
+        "x": 43.9284,
+        "y": 137.45585,
+        "width": 39.179,
+        "height": 65.70644
+      },
+      "removable": false
+    },
+    {
+      "id": "ref12-crowned-cyber-hunter-forearm-front",
+      "variantId": "ref12-crowned-cyber-hunter",
+      "slot": "forearm-front",
+      "name": "Avant-bras avant",
+      "src": "/assets/user-variants/ref12-crowned-cyber-hunter/forearm-front.png",
+      "bone": "armFrontLower",
+      "z": 37,
+      "placement": {
+        "x": 174.11695,
+        "y": 137.45585,
+        "width": 38.77088,
+        "height": 65.70644
+      },
+      "removable": false
+    },
+    {
+      "id": "ref12-crowned-cyber-hunter-hand-back",
+      "variantId": "ref12-crowned-cyber-hunter",
+      "slot": "hand-back",
+      "name": "Main arrière",
+      "src": "/assets/user-variants/ref12-crowned-cyber-hunter/hand-back.png",
+      "bone": "handBack",
+      "z": 51,
+      "placement": {
+        "x": 40.66348,
+        "y": 187.24582,
+        "width": 28.97613,
+        "height": 38.77088
+      },
+      "removable": false
+    },
+    {
+      "id": "ref12-crowned-cyber-hunter-hand-front",
+      "variantId": "ref12-crowned-cyber-hunter",
+      "slot": "hand-front",
+      "name": "Main avant",
+      "src": "/assets/user-variants/ref12-crowned-cyber-hunter/hand-front.png",
+      "bone": "handFront",
+      "z": 52,
+      "placement": {
+        "x": 187.58473,
+        "y": 187.24582,
+        "width": 28.1599,
+        "height": 38.77088
+      },
+      "removable": false
+    },
+    {
+      "id": "ref12-crowned-cyber-hunter-thigh-back",
+      "variantId": "ref12-crowned-cyber-hunter",
+      "slot": "thigh-back",
+      "name": "Cuisse arrière",
+      "src": "/assets/user-variants/ref12-crowned-cyber-hunter/thigh-back.png",
+      "bone": "legBackUpper",
+      "z": 12,
+      "placement": {
+        "x": 81.06683,
+        "y": 178.2673,
+        "width": 32.64916,
+        "height": 99.57995
+      },
+      "removable": false
+    },
+    {
+      "id": "ref12-crowned-cyber-hunter-thigh-front",
+      "variantId": "ref12-crowned-cyber-hunter",
+      "slot": "thigh-front",
+      "name": "Cuisse avant",
+      "src": "/assets/user-variants/ref12-crowned-cyber-hunter/thigh-front.png",
+      "bone": "legFrontUpper",
+      "z": 28,
+      "placement": {
+        "x": 142.28401,
+        "y": 178.2673,
+        "width": 33.46539,
+        "height": 99.57995
+      },
+      "removable": false
+    },
+    {
+      "id": "ref12-crowned-cyber-hunter-shin-back",
+      "variantId": "ref12-crowned-cyber-hunter",
+      "slot": "shin-back",
+      "name": "Jambe arrière",
+      "src": "/assets/user-variants/ref12-crowned-cyber-hunter/shin-back.png",
+      "bone": "legBackLower",
+      "z": 14,
+      "placement": {
+        "x": 72.08831,
+        "y": 249.27924,
+        "width": 36.3222,
+        "height": 102.84487
+      },
+      "removable": false
+    },
+    {
+      "id": "ref12-crowned-cyber-hunter-shin-front",
+      "variantId": "ref12-crowned-cyber-hunter",
+      "slot": "shin-front",
+      "name": "Jambe avant",
+      "src": "/assets/user-variants/ref12-crowned-cyber-hunter/shin-front.png",
+      "bone": "legFrontLower",
+      "z": 30,
+      "placement": {
+        "x": 148.40573,
+        "y": 249.27924,
+        "width": 36.73031,
+        "height": 102.84487
+      },
+      "removable": false
+    },
+    {
+      "id": "ref12-crowned-cyber-hunter-foot-back",
+      "variantId": "ref12-crowned-cyber-hunter",
+      "slot": "foot-back",
+      "name": "Pied arrière",
+      "src": "/assets/user-variants/ref12-crowned-cyber-hunter/foot-back.png",
+      "bone": "footBack",
+      "z": 16,
+      "placement": {
+        "x": 59.02864,
+        "y": 332.53461,
+        "width": 37.13842,
+        "height": 31.01671
+      },
+      "removable": false
+    },
+    {
+      "id": "ref12-crowned-cyber-hunter-foot-front",
+      "variantId": "ref12-crowned-cyber-hunter",
+      "slot": "foot-front",
+      "name": "Pied avant",
+      "src": "/assets/user-variants/ref12-crowned-cyber-hunter/foot-front.png",
+      "bone": "footFront",
+      "z": 32,
+      "placement": {
+        "x": 161.46539,
+        "y": 332.53461,
+        "width": 36.73031,
+        "height": 31.01671
+      },
+      "removable": false
+    },
+    {
+      "id": "ref12-crowned-cyber-hunter-mask",
+      "variantId": "ref12-crowned-cyber-hunter",
+      "slot": "mask",
+      "name": "Couronne biomask à yeux rouges",
+      "src": "/assets/user-variants/ref12-crowned-cyber-hunter/mask.png",
+      "bone": "head",
+      "z": 70,
+      "placement": {
+        "x": 102.88528,
+        "y": 11.00742,
+        "width": 54.41522,
+        "height": 71.66918
+      },
+      "removable": true
+    },
+    {
+      "id": "ref12-crowned-cyber-hunter-dreads",
+      "variantId": "ref12-crowned-cyber-hunter",
+      "slot": "dreads",
+      "name": "Câbles dreadlocks noirs",
+      "src": "/assets/user-variants/ref12-crowned-cyber-hunter/dreads.png",
+      "bone": "head",
+      "z": 62,
+      "placement": {
+        "x": 90.7465,
+        "y": 34.0589,
+        "width": 75.76273,
+        "height": 67.05868
+      },
+      "removable": true
+    },
+    {
+      "id": "ref12-crowned-cyber-hunter-shoulder-back",
+      "variantId": "ref12-crowned-cyber-hunter",
+      "slot": "shoulder-back",
+      "name": "Épaulière mécanique gauche image",
+      "src": "/assets/user-variants/ref12-crowned-cyber-hunter/shoulder-back.png",
+      "bone": "armBackUpper",
+      "z": 45,
+      "placement": {
+        "x": 66.88752,
+        "y": 81.00011,
+        "width": 39.34639,
+        "height": 59.93379
+      },
+      "removable": true
+    },
+    {
+      "id": "ref12-crowned-cyber-hunter-shoulder-front",
+      "variantId": "ref12-crowned-cyber-hunter",
+      "slot": "shoulder-front",
+      "name": "Épaulière mécanique droite image",
+      "src": "/assets/user-variants/ref12-crowned-cyber-hunter/shoulder-front.png",
+      "bone": "armFrontUpper",
+      "z": 46,
+      "placement": {
+        "x": 151.02182,
+        "y": 79.74258,
+        "width": 43.1136,
+        "height": 61.61027
+      },
+      "removable": true
+    },
+    {
+      "id": "ref12-crowned-cyber-hunter-chest",
+      "variantId": "ref12-crowned-cyber-hunter",
+      "slot": "chest",
+      "name": "Cuirasse mécanique festonnée",
+      "src": "/assets/user-variants/ref12-crowned-cyber-hunter/chest.png",
+      "bone": "torso",
+      "z": 44,
+      "placement": {
+        "x": 96.6066,
+        "y": 93.5734,
+        "width": 61.11248,
+        "height": 76.69863
+      },
+      "removable": true
+    },
+    {
+      "id": "ref12-crowned-cyber-hunter-gauntlet-back",
+      "variantId": "ref12-crowned-cyber-hunter",
+      "slot": "gauntlet-back",
+      "name": "Gantelet mécanique gauche image",
+      "src": "/assets/user-variants/ref12-crowned-cyber-hunter/gauntlet-back.png",
+      "bone": "armBackLower",
+      "z": 47,
+      "placement": {
+        "x": 40.92719,
+        "y": 134.652,
+        "width": 41.03744,
+        "height": 55.73309
+      },
+      "removable": true
+    },
+    {
+      "id": "ref12-crowned-cyber-hunter-gauntlet-front",
+      "variantId": "ref12-crowned-cyber-hunter",
+      "slot": "gauntlet-front",
+      "name": "Gantelet mécanique droit image",
+      "src": "/assets/user-variants/ref12-crowned-cyber-hunter/gauntlet-front.png",
+      "bone": "armFrontLower",
+      "z": 48,
+      "placement": {
+        "x": 174.87267,
+        "y": 135.49007,
+        "width": 39.78141,
+        "height": 54.8952
+      },
+      "removable": true
+    },
+    {
+      "id": "ref12-crowned-cyber-hunter-belt",
+      "variantId": "ref12-crowned-cyber-hunter",
+      "slot": "belt",
+      "name": "Bassin blindé",
+      "src": "/assets/user-variants/ref12-crowned-cyber-hunter/belt.png",
+      "bone": "pelvis",
+      "z": 53,
+      "placement": {
+        "x": 90.7465,
+        "y": 161.05137,
+        "width": 75.34415,
+        "height": 49.45594
+      },
+      "removable": true
+    },
+    {
+      "id": "ref12-crowned-cyber-hunter-thigh-armor-back",
+      "variantId": "ref12-crowned-cyber-hunter",
+      "slot": "thigh-armor-back",
+      "name": "Cuissard à losanges gauche image",
+      "src": "/assets/user-variants/ref12-crowned-cyber-hunter/thigh-armor-back.png",
+      "bone": "legBackUpper",
+      "z": 36,
+      "placement": {
+        "x": 81.53777,
+        "y": 180.74989,
+        "width": 44.36933,
+        "height": 71.24989
+      },
+      "removable": true
+    },
+    {
+      "id": "ref12-crowned-cyber-hunter-thigh-armor-front",
+      "variantId": "ref12-crowned-cyber-hunter",
+      "slot": "thigh-armor-front",
+      "name": "Cuissard à losanges droit image",
+      "src": "/assets/user-variants/ref12-crowned-cyber-hunter/thigh-armor-front.png",
+      "bone": "legFrontUpper",
+      "z": 38,
+      "placement": {
+        "x": 136.37157,
+        "y": 180.33094,
+        "width": 44.78791,
+        "height": 71.66918
+      },
+      "removable": true
+    },
+    {
+      "id": "ref12-crowned-cyber-hunter-greave-back",
+      "variantId": "ref12-crowned-cyber-hunter",
+      "slot": "greave-back",
+      "name": "Jambière mécanique gauche image",
+      "src": "/assets/user-variants/ref12-crowned-cyber-hunter/greave-back.png",
+      "bone": "legBackLower",
+      "z": 39,
+      "placement": {
+        "x": 73.9964,
+        "y": 246.55405,
+        "width": 43.5461,
+        "height": 91.78162
+      },
+      "removable": true
+    },
+    {
+      "id": "ref12-crowned-cyber-hunter-greave-front",
+      "variantId": "ref12-crowned-cyber-hunter",
+      "slot": "greave-front",
+      "name": "Jambière mécanique droite image",
+      "src": "/assets/user-variants/ref12-crowned-cyber-hunter/greave-front.png",
+      "bone": "legFrontLower",
+      "z": 41,
+      "placement": {
+        "x": 138.87622,
+        "y": 246.55429,
+        "width": 45.63889,
+        "height": 91.78114
+      },
+      "removable": true
+    },
+    {
+      "id": "ref12-crowned-cyber-hunter-foot-armor-back",
+      "variantId": "ref12-crowned-cyber-hunter",
+      "slot": "foot-armor-back",
+      "name": "Pied mécanique gauche image",
+      "src": "/assets/user-variants/ref12-crowned-cyber-hunter/foot-armor-back.png",
+      "bone": "footBack",
+      "z": 44,
+      "placement": {
+        "x": 60.19026,
+        "y": 332.88961,
+        "width": 49.39228,
+        "height": 35.20582
+      },
+      "removable": true
+    },
+    {
+      "id": "ref12-crowned-cyber-hunter-foot-armor-front",
+      "variantId": "ref12-crowned-cyber-hunter",
+      "slot": "foot-armor-front",
+      "name": "Pied mécanique droit image",
+      "src": "/assets/user-variants/ref12-crowned-cyber-hunter/foot-armor-front.png",
+      "bone": "footFront",
+      "z": 45,
+      "placement": {
+        "x": 147.67319,
+        "y": 332.47066,
+        "width": 51.90375,
+        "height": 35.20582
+      },
+      "removable": true
+    },
+    {
+      "id": "ref12-crowned-cyber-hunter-backpack",
+      "variantId": "ref12-crowned-cyber-hunter",
+      "slot": "backpack",
+      "name": "Support dorsal articulé sans canons",
+      "src": "/assets/user-variants/ref12-crowned-cyber-hunter/backpack.png",
+      "bone": "torso",
+      "z": 6,
+      "placement": {
+        "x": 72.74762,
+        "y": 37.83082,
+        "width": 121.38798,
+        "height": 97.65434
+      },
+      "removable": true
+    }
+  ],
+  "weapons": [
+    {
+      "id": "user-ref12-crowned-cyber-hunter-weapon-1",
+      "label": "Lame croissant gauche · Guerrier cybernétique à couronne de pointes",
+      "family": "wristblades",
+      "character": "Guerrier cybernétique à couronne de pointes",
+      "binding": {
+        "kind": "weapon",
+        "id": "wristblades"
+      },
+      "referenceIds": [
+        "ref-12"
+      ],
+      "sourceUrls": [],
+      "defaultAssetId": "user-ref12-crowned-cyber-hunter-weapon-1",
+      "visuals": [
+        {
+          "assetId": "user-ref12-crowned-cyber-hunter-weapon-1",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "single-component",
+      "note": "Adaptation de la référence utilisateur b0bab706ea50301783c2e69e8efed807.webp. Arme séparée du personnage ; surfaces cachées et petits détails reconstruits. Calage de travail.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    },
+    {
+      "id": "user-ref12-crowned-cyber-hunter-weapon-2",
+      "label": "Lame croissant droite · Guerrier cybernétique à couronne de pointes",
+      "family": "wristblades",
+      "character": "Guerrier cybernétique à couronne de pointes",
+      "binding": {
+        "kind": "weapon",
+        "id": "wristblades"
+      },
+      "referenceIds": [
+        "ref-12"
+      ],
+      "sourceUrls": [],
+      "defaultAssetId": "user-ref12-crowned-cyber-hunter-weapon-2",
+      "visuals": [
+        {
+          "assetId": "user-ref12-crowned-cyber-hunter-weapon-2",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "single-component",
+      "note": "Adaptation de la référence utilisateur b0bab706ea50301783c2e69e8efed807.webp. Arme séparée du personnage ; surfaces cachées et petits détails reconstruits. Calage de travail.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    },
+    {
+      "id": "user-ref12-crowned-cyber-hunter-weapon-3",
+      "label": "Canon dorsal long · Guerrier cybernétique à couronne de pointes",
+      "family": "plasma-caster",
+      "character": "Guerrier cybernétique à couronne de pointes",
+      "binding": {
+        "kind": "weapon",
+        "id": "plasma-caster"
+      },
+      "referenceIds": [
+        "ref-12"
+      ],
+      "sourceUrls": [],
+      "defaultAssetId": "user-ref12-crowned-cyber-hunter-weapon-3",
+      "visuals": [
+        {
+          "assetId": "user-ref12-crowned-cyber-hunter-weapon-3",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "single-component",
+      "note": "Adaptation de la référence utilisateur b0bab706ea50301783c2e69e8efed807.webp. Arme séparée du personnage ; surfaces cachées et petits détails reconstruits. Calage de travail.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    },
+    {
+      "id": "user-ref12-crowned-cyber-hunter-weapon-4",
+      "label": "Lanceur dorsal rectangulaire · Guerrier cybernétique à couronne de pointes",
+      "family": "plasma-caster",
+      "character": "Guerrier cybernétique à couronne de pointes",
+      "binding": {
+        "kind": "weapon",
+        "id": "plasma-caster"
+      },
+      "referenceIds": [
+        "ref-12"
+      ],
+      "sourceUrls": [],
+      "defaultAssetId": "user-ref12-crowned-cyber-hunter-weapon-4",
+      "visuals": [
+        {
+          "assetId": "user-ref12-crowned-cyber-hunter-weapon-4",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "single-component",
+      "note": "Adaptation de la référence utilisateur b0bab706ea50301783c2e69e8efed807.webp. Arme séparée du personnage ; surfaces cachées et petits détails reconstruits. Calage de travail.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    }
+  ],
+  "weaponAssets": [
+    {
+      "id": "user-ref12-crowned-cyber-hunter-weapon-1",
+      "src": "/assets/produced-arsenal/user-ref12-crowned-cyber-hunter-weapon-1.png",
+      "width": 228,
+      "height": 119,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 228,
+        "height": 118
+      },
+      "pivot": {
+        "x": 186.95999999999998,
+        "y": 77.35000000000001
+      },
+      "pivotStatus": "source-kit-grip-working-registration",
+      "registration": {
+        "anchor": "wrist-blades",
+        "rigPivot": {
+          "x": 193,
+          "y": 185
+        },
+        "longSideRigPx": 90,
+        "rotationDegrees": 0,
+        "status": "working-placement"
+      },
+      "sha256": "aff2785c96eaa09969f7690cdca825cd54395903a5927af7057d5f0ee2022dff",
+      "bytes": 28165,
+      "referenceIds": [
+        "ref-12"
+      ],
+      "sourceUrls": [],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "id": "user-ref12-crowned-cyber-hunter-weapon-2",
+      "src": "/assets/produced-arsenal/user-ref12-crowned-cyber-hunter-weapon-2.png",
+      "width": 217,
+      "height": 120,
+      "bounds": {
+        "x": 0,
+        "y": 1,
+        "width": 216,
+        "height": 118
+      },
+      "pivot": {
+        "x": 34.72,
+        "y": 78.0
+      },
+      "pivotStatus": "source-kit-grip-working-registration",
+      "registration": {
+        "anchor": "wrist-blades",
+        "rigPivot": {
+          "x": 193,
+          "y": 185
+        },
+        "longSideRigPx": 90,
+        "rotationDegrees": 0,
+        "status": "working-placement"
+      },
+      "sha256": "8148949b4c534b6c6c45464f4e6b161363dd731eb257a7aac759cbdf27559a8e",
+      "bytes": 27486,
+      "referenceIds": [
+        "ref-12"
+      ],
+      "sourceUrls": [],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "id": "user-ref12-crowned-cyber-hunter-weapon-3",
+      "src": "/assets/produced-arsenal/user-ref12-crowned-cyber-hunter-weapon-3.png",
+      "width": 448,
+      "height": 120,
+      "bounds": {
+        "x": 0,
+        "y": 1,
+        "width": 447,
+        "height": 118
+      },
+      "pivot": {
+        "x": 385.28,
+        "y": 75.6
+      },
+      "pivotStatus": "source-kit-grip-working-registration",
+      "registration": {
+        "anchor": "shoulder-cannon",
+        "rigPivot": {
+          "x": 161,
+          "y": 126
+        },
+        "longSideRigPx": 90,
+        "rotationDegrees": 0,
+        "status": "working-placement",
+        "flipX": true
+      },
+      "sha256": "4fb5ef52621ef0ec721352a73129c6782bd6123b08ca8d8ed30fbbc2b077898c",
+      "bytes": 72815,
+      "referenceIds": [
+        "ref-12"
+      ],
+      "sourceUrls": [],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "muzzle": {
+        "x": 4.48,
+        "y": 50.4
+      }
+    },
+    {
+      "id": "user-ref12-crowned-cyber-hunter-weapon-4",
+      "src": "/assets/produced-arsenal/user-ref12-crowned-cyber-hunter-weapon-4.png",
+      "width": 317,
+      "height": 139,
+      "bounds": {
+        "x": 1,
+        "y": 1,
+        "width": 316,
+        "height": 137
+      },
+      "pivot": {
+        "x": 110.94999999999999,
+        "y": 90.35000000000001
+      },
+      "pivotStatus": "source-kit-grip-working-registration",
+      "registration": {
+        "anchor": "shoulder-cannon",
+        "rigPivot": {
+          "x": 161,
+          "y": 126
+        },
+        "longSideRigPx": 90,
+        "rotationDegrees": 16,
+        "status": "working-placement",
+        "flipX": false
+      },
+      "sha256": "2fdfc8a9018b588e7f9d1aaf0ce6207edf559504f038cc0510dc081493889f56",
+      "bytes": 56090,
+      "referenceIds": [
+        "ref-12"
+      ],
+      "sourceUrls": [],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "muzzle": {
+        "x": 297.97999999999996,
+        "y": 44.480000000000004
+      }
+    }
+  ],
+  "verification": {
+    "id": "ref12-crowned-cyber-hunter",
+    "sourceKitSha256": "d2a7773465c1bf04989e8391ae50e8cb508cfd48cd028ddcd3b01c7a07391b20",
+    "equipmentSources": {},
+    "fullCrop": [
+      0,
+      0,
+      490,
+      865
+    ],
+    "bodyCrop": [
+      490,
+      30,
+      440,
+      838
+    ],
+    "sourceBodySize": [
+      440,
+      838
+    ],
+    "bodyPartCount": 15,
+    "bodyReconstructionMaxRGBAError": 0,
+    "gearCount": 15,
+    "weaponCount": 4,
+    "assets": [
+      {
+        "path": "public/assets/user-variants/ref12-crowned-cyber-hunter/head.png",
+        "width": 163,
+        "height": 177,
+        "sha256": "2434669a4e5f77929ac0d85a8cae1bf8d433f2fad6d621c75cdd96917391a910",
+        "bytes": 38758,
+        "visiblePixels": 13617,
+        "transparentPixels": 15234,
+        "bounds": [
+          0,
+          0,
+          163,
+          177
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref12-crowned-cyber-hunter/torso.png",
+        "width": 253,
+        "height": 292,
+        "sha256": "dc17fdd5f42ada8272afd77e512ebb99e5c2bcd315ead43193bd75b1f74603bc",
+        "bytes": 115479,
+        "visiblePixels": 41633,
+        "transparentPixels": 32243,
+        "bounds": [
+          0,
+          0,
+          253,
+          292
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref12-crowned-cyber-hunter/pelvis.png",
+        "width": 192,
+        "height": 228,
+        "sha256": "8df4f6a58acad462a31e4383aeacfea200296d18dfba6ed67862c4d854c2870e",
+        "bytes": 56860,
+        "visiblePixels": 21156,
+        "transparentPixels": 22620,
+        "bounds": [
+          0,
+          0,
+          192,
+          228
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref12-crowned-cyber-hunter/upper-arm-back.png",
+        "width": 107,
+        "height": 173,
+        "sha256": "db994f1d5b67f59b1db9420ed890158f9bb10f0f1211b61533588f8e38b5ec75",
+        "bytes": 23122,
+        "visiblePixels": 7419,
+        "transparentPixels": 11092,
+        "bounds": [
+          0,
+          0,
+          107,
+          173
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref12-crowned-cyber-hunter/upper-arm-front.png",
+        "width": 108,
+        "height": 173,
+        "sha256": "421de10a7854ae1f27506b5659b36ab170ca804525c2a1adedeac3eb9a90609b",
+        "bytes": 23819,
+        "visiblePixels": 7640,
+        "transparentPixels": 11044,
+        "bounds": [
+          0,
+          0,
+          108,
+          173
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref12-crowned-cyber-hunter/forearm-back.png",
+        "width": 96,
+        "height": 161,
+        "sha256": "e5d89dac9d265b678d829126ec09a8dc292431f4a2d85f166b9767c946a9a13a",
+        "bytes": 21741,
+        "visiblePixels": 6896,
+        "transparentPixels": 8560,
+        "bounds": [
+          0,
+          0,
+          96,
+          161
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref12-crowned-cyber-hunter/forearm-front.png",
+        "width": 95,
+        "height": 161,
+        "sha256": "7db5a831ed105c4f88717fc6c2ab2eb53a8b8d30f9baef080bf828cca4aec290",
+        "bytes": 21830,
+        "visiblePixels": 6863,
+        "transparentPixels": 8432,
+        "bounds": [
+          0,
+          0,
+          95,
+          161
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref12-crowned-cyber-hunter/hand-back.png",
+        "width": 71,
+        "height": 95,
+        "sha256": "d57e8a1877e42891ffa7741c358da8a966cbe0c4757d9f061bb703d5b0f7dfd1",
+        "bytes": 11312,
+        "visiblePixels": 3353,
+        "transparentPixels": 3392,
+        "bounds": [
+          0,
+          0,
+          71,
+          95
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref12-crowned-cyber-hunter/hand-front.png",
+        "width": 69,
+        "height": 95,
+        "sha256": "8271e1312f57dec1f81bc85864ad3ef1f16007efe073d687ac5fe1a5dfa1b586",
+        "bytes": 11280,
+        "visiblePixels": 3349,
+        "transparentPixels": 3206,
+        "bounds": [
+          0,
+          0,
+          69,
+          95
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref12-crowned-cyber-hunter/thigh-back.png",
+        "width": 80,
+        "height": 244,
+        "sha256": "837981e45f710d7fbdd023337d052250854f740b2422b98be8184578e00ad49c",
+        "bytes": 37834,
+        "visiblePixels": 14140,
+        "transparentPixels": 5380,
+        "bounds": [
+          0,
+          0,
+          80,
+          244
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref12-crowned-cyber-hunter/thigh-front.png",
+        "width": 82,
+        "height": 244,
+        "sha256": "3f5c28d81494a0777ce1462438bc6567f33aea78c544b4db8e5599c727a476c2",
+        "bytes": 39125,
+        "visiblePixels": 14670,
+        "transparentPixels": 5338,
+        "bounds": [
+          0,
+          0,
+          82,
+          244
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref12-crowned-cyber-hunter/shin-back.png",
+        "width": 89,
+        "height": 252,
+        "sha256": "fc11c75c3befeedcdc338851badc427d61d11d48a378bcb2f44f331c5c07ecd7",
+        "bytes": 35308,
+        "visiblePixels": 13172,
+        "transparentPixels": 9256,
+        "bounds": [
+          0,
+          0,
+          89,
+          252
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref12-crowned-cyber-hunter/shin-front.png",
+        "width": 90,
+        "height": 252,
+        "sha256": "75041e6955fec1da7e56ca52b3463d185c73e5fd90010007a205211cd2d3e5e7",
+        "bytes": 35258,
+        "visiblePixels": 13093,
+        "transparentPixels": 9587,
+        "bounds": [
+          0,
+          0,
+          90,
+          252
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref12-crowned-cyber-hunter/foot-back.png",
+        "width": 91,
+        "height": 76,
+        "sha256": "bf43d16b6b34d7e0193bc487ee89f2db719a01785f9d9e807e13d1ed001d7422",
+        "bytes": 12729,
+        "visiblePixels": 4032,
+        "transparentPixels": 2884,
+        "bounds": [
+          0,
+          0,
+          91,
+          76
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref12-crowned-cyber-hunter/foot-front.png",
+        "width": 90,
+        "height": 76,
+        "sha256": "b543b8aa78005a3e3a2e9a0ea2a6985ea4cddf12ad0cdeb7d094eadf71f644e9",
+        "bytes": 12667,
+        "visiblePixels": 3962,
+        "transparentPixels": 2878,
+        "bounds": [
+          0,
+          0,
+          90,
+          76
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref12-crowned-cyber-hunter/mask.png",
+        "width": 133,
+        "height": 186,
+        "sha256": "c2216d41dffc739844db597124f69eac97625217a850c6220f7b7874deaeab8a",
+        "bytes": 46345,
+        "visiblePixels": 15227,
+        "transparentPixels": 9511,
+        "bounds": [
+          0,
+          0,
+          133,
+          186
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref12-crowned-cyber-hunter/dreads.png",
+        "width": 201,
+        "height": 189,
+        "sha256": "661e870ffca88ba3625ddd9c333c58f100d6a4d7d7685634aca4be98e645829b",
+        "bytes": 59474,
+        "visiblePixels": 20643,
+        "transparentPixels": 17346,
+        "bounds": [
+          0,
+          0,
+          201,
+          189
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref12-crowned-cyber-hunter/shoulder-back.png",
+        "width": 98,
+        "height": 107,
+        "sha256": "1c4b1fd04edb0ce73ca2a553c2b2f6c67de44f6ac5ce103a078a0dfa9f5375aa",
+        "bytes": 22757,
+        "visiblePixels": 7814,
+        "transparentPixels": 2672,
+        "bounds": [
+          0,
+          0,
+          98,
+          107
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref12-crowned-cyber-hunter/shoulder-front.png",
+        "width": 99,
+        "height": 111,
+        "sha256": "3b95f6cbbe3508c1b9b6b3756081b1adce3f3a9557e3225ce03a5eaa22711392",
+        "bytes": 23147,
+        "visiblePixels": 7891,
+        "transparentPixels": 3098,
+        "bounds": [
+          0,
+          0,
+          99,
+          111
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref12-crowned-cyber-hunter/chest.png",
+        "width": 164,
+        "height": 175,
+        "sha256": "36cbe0f1d920185c917535bbd418d4951b80c16489d13d420cab756fcc47e13a",
+        "bytes": 56288,
+        "visiblePixels": 20466,
+        "transparentPixels": 8234,
+        "bounds": [
+          0,
+          0,
+          164,
+          175
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref12-crowned-cyber-hunter/gauntlet-back.png",
+        "width": 103,
+        "height": 134,
+        "sha256": "9dd46155e4bfaaae72c9a057a30a144d37ae6a08dc20481eff3cdacef843477d",
+        "bytes": 19919,
+        "visiblePixels": 6166,
+        "transparentPixels": 7636,
+        "bounds": [
+          7,
+          6,
+          92,
+          124
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref12-crowned-cyber-hunter/gauntlet-front.png",
+        "width": 101,
+        "height": 134,
+        "sha256": "ea9664ab90b93a4f224764feb96fed94ad999730ae0e9a314e93347081d5f9c3",
+        "bytes": 19771,
+        "visiblePixels": 6052,
+        "transparentPixels": 7482,
+        "bounds": [
+          11,
+          7,
+          95,
+          124
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref12-crowned-cyber-hunter/belt.png",
+        "width": 172,
+        "height": 108,
+        "sha256": "dc21c78138ae2a5ba0dd51825008fe37f5607cc59c24bad77745b0fee1a1ac26",
+        "bytes": 32001,
+        "visiblePixels": 11054,
+        "transparentPixels": 7522,
+        "bounds": [
+          0,
+          0,
+          172,
+          108
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref12-crowned-cyber-hunter/thigh-armor-back.png",
+        "width": 102,
+        "height": 150,
+        "sha256": "10be3a601a2e3e6b7be5ce2e34d49b6572b3d1531904ac3799deec18bcff5cb6",
+        "bytes": 34552,
+        "visiblePixels": 11961,
+        "transparentPixels": 3339,
+        "bounds": [
+          0,
+          0,
+          102,
+          150
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref12-crowned-cyber-hunter/thigh-armor-front.png",
+        "width": 104,
+        "height": 149,
+        "sha256": "0da1cd969eb946951640f2ed5fdfe913a2f2d8e122540f97a039275846f1027d",
+        "bytes": 33950,
+        "visiblePixels": 11745,
+        "transparentPixels": 3751,
+        "bounds": [
+          0,
+          0,
+          104,
+          149
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref12-crowned-cyber-hunter/greave-back.png",
+        "width": 107,
+        "height": 160,
+        "sha256": "1ac5f7f42bcd77ab35f1ec5cdb74d6f4132ae4610cae3ab7242eb5edbb22335c",
+        "bytes": 26947,
+        "visiblePixels": 9575,
+        "transparentPixels": 7545,
+        "bounds": [
+          11,
+          3,
+          104,
+          156
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref12-crowned-cyber-hunter/greave-front.png",
+        "width": 107,
+        "height": 160,
+        "sha256": "9032cf7dd1d027d4832b419bb5a542655d4b0be0d9ee8924990ab669a66e7af0",
+        "bytes": 27218,
+        "visiblePixels": 9598,
+        "transparentPixels": 7522,
+        "bounds": [
+          4,
+          3,
+          97,
+          156
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref12-crowned-cyber-hunter/foot-armor-back.png",
+        "width": 108,
+        "height": 82,
+        "sha256": "1f4a892ef2bd1edb66d4b001833d82c05a393030ef243b95e444ed01578c18a4",
+        "bytes": 17259,
+        "visiblePixels": 5588,
+        "transparentPixels": 3268,
+        "bounds": [
+          0,
+          0,
+          108,
+          82
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref12-crowned-cyber-hunter/foot-armor-front.png",
+        "width": 108,
+        "height": 83,
+        "sha256": "c374c8184595c24251c57ea47cfab837c13a59e58e40fb3380b93571df7647b4",
+        "bytes": 17770,
+        "visiblePixels": 5687,
+        "transparentPixels": 3277,
+        "bounds": [
+          0,
+          0,
+          108,
+          83
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref12-crowned-cyber-hunter/backpack.png",
+        "width": 206,
+        "height": 300,
+        "sha256": "ef8b24a29e656453aeb144ab2b601d64a88a94d88ed773b01e254dd2dbe1d81e",
+        "bytes": 102529,
+        "visiblePixels": 35069,
+        "transparentPixels": 26731,
+        "bounds": [
+          0,
+          0,
+          206,
+          300
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref12-crowned-cyber-hunter/full.png",
+        "width": 1024,
+        "height": 1536,
+        "sha256": "370ed9e617d17202d1fbebc03943e2b8b3774ab05444d9b5f89db0805c1e7cd0",
+        "bytes": 1237641,
+        "visiblePixels": 506728,
+        "transparentPixels": 1066136,
+        "bounds": [
+          163,
+          44,
+          863,
+          1473
+        ]
+      },
+      {
+        "path": "public/assets/produced-arsenal/user-ref12-crowned-cyber-hunter-weapon-1.png",
+        "width": 228,
+        "height": 119,
+        "sha256": "aff2785c96eaa09969f7690cdca825cd54395903a5927af7057d5f0ee2022dff",
+        "bytes": 28165,
+        "visiblePixels": 8912,
+        "transparentPixels": 18220,
+        "bounds": [
+          0,
+          0,
+          228,
+          119
+        ]
+      },
+      {
+        "path": "public/assets/produced-arsenal/user-ref12-crowned-cyber-hunter-weapon-2.png",
+        "width": 217,
+        "height": 120,
+        "sha256": "8148949b4c534b6c6c45464f4e6b161363dd731eb257a7aac759cbdf27559a8e",
+        "bytes": 27486,
+        "visiblePixels": 8703,
+        "transparentPixels": 17337,
+        "bounds": [
+          0,
+          0,
+          217,
+          120
+        ]
+      },
+      {
+        "path": "public/assets/produced-arsenal/user-ref12-crowned-cyber-hunter-weapon-3.png",
+        "width": 448,
+        "height": 120,
+        "sha256": "4fb5ef52621ef0ec721352a73129c6782bd6123b08ca8d8ed30fbbc2b077898c",
+        "bytes": 72815,
+        "visiblePixels": 28082,
+        "transparentPixels": 25678,
+        "bounds": [
+          0,
+          0,
+          448,
+          120
+        ]
+      },
+      {
+        "path": "public/assets/produced-arsenal/user-ref12-crowned-cyber-hunter-weapon-4.png",
+        "width": 317,
+        "height": 139,
+        "sha256": "2fdfc8a9018b588e7f9d1aaf0ce6207edf559504f038cc0510dc081493889f56",
+        "bytes": 56090,
+        "visiblePixels": 19571,
+        "transparentPixels": 24492,
+        "bounds": [
+          0,
+          0,
+          317,
+          139
+        ]
+      }
+    ],
+    "artStatus": "generated-unvalidated",
+    "canonicalFidelity": "not-certified-1-to-1"
+  }
+}

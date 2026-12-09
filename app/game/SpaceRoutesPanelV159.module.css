@@ -140,3 +140,17 @@
   margin: 0;
   font-size: 0.85rem;
 }
+
+.boardingHistory {
+  margin-top: 0.6rem;
+  padding: 0.8rem;
+  border: 1px solid rgba(142, 172, 164, 0.4);
+  background: rgba(8, 18, 21, 0.9);
+}
+.boardingHistory h3 { margin: 0 0 0.4rem; font-size: 0.95rem; }
+.boardingHistory ol { margin: 0.6rem 0 0; padding-left: 1.35rem; display: grid; gap: 0.35rem; }
+.boardingHistory li { padding: 0.3rem 0; border-bottom: 1px solid rgba(142, 172, 164, 0.17); }
+.boardingHistory li strong { display: block; font-size: 0.88rem; }
+.boardingHistory li span { display: block; font-size: 0.8rem; color: #b6c8c6; }
+.boardingHistory li[data-boarding-fate="destroyed"] { border-left: 2px solid #c65e45; padding-left: 0.55rem; }
+.boardingHistory li[data-boarding-fate="prize"] { border-left: 2px solid #b99649; padding-left: 0.55rem; }

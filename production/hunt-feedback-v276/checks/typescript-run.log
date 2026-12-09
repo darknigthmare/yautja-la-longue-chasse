@@ -1,0 +1,22 @@
+Starting TypeScript worker remaining: 2 target(s), base 0dbc7535cd4a27638b43feaf4cd1d031911ecc72
+{"kind":"typescript-memory","worker":"remaining","stage":"beforeCreateProgram","seconds":0.689007629,"rss":105861120,"heapTotal":26247168,"heapUsed":15622424,"external":31487860,"arrayBuffers":9259151}
+{"kind":"typescript-memory","worker":"remaining","stage":"afterCreateProgram","seconds":6.900900081,"rss":775053312,"heapTotal":664391680,"heapUsed":575267296,"external":36171334,"arrayBuffers":1310869}
+Checked app/game/HuntCanvas.tsx
+Checked app/game/systems/ritesOfHuntV77.ts
+{"kind":"typescript-memory","worker":"remaining","stage":"afterDiagnostics","seconds":15.708040228,"rss":1080713216,"heapTotal":957272064,"heapUsed":879181936,"external":37289414,"arrayBuffers":2428949}
+{
+  "status": "PASS",
+  "checkedFiles": 2,
+  "sourceFiles": 862,
+  "diagnostics": [],
+  "changedDuringCheck": [],
+  "uncheckedTargets": [],
+  "workers": [
+    {
+      "id": "remaining",
+      "status": "PASS",
+      "exitCode": 0,
+      "signal": null
+    }
+  ]
+}

@@ -77,10 +77,28 @@ jobs:
             /.openai/hosting.json
             /public/**/manifest.json
             /public/game/ship-interior/
+            /public/game/interface/v200/drawer.webp
+            /public/game/hud/field/chronometer.webp
+            /public/game/hud/field/cloak-off.webp
+            /public/game/hud/field/endurance.webp
+            /public/game/hud/field/energy.webp
+            /public/game/hud/field/integrity.webp
+            /public/game/hud/v202/objective-scanner.webp
+            /public/game/interface/v213/biomasks/jungle.webp
+            /public/game/vfx/v209/oseris-iv/ambiance.webp
+            /public/game/vfx/v209/oseris-iv/annonce-attaque.webp
+            /public/game/vfx/v209/oseris-iv/extraction.webp
+            /public/game/vfx/v209/oseris-iv/impact.webp
+            /public/game/vfx/v209/oseris-iv/mort-boss.webp
             /public/game/planet-arrival/
             /public/game/cinematics/batch-01-20261105/
             /production/wolf-castle-arrival-20261104/art-manifest*.json
             /production/wolf-castle-arrival-20261104/runtime-art-v2.json
+            /public/game/interface/
+            /public/game/customisation/biomasks/rig-heads/
+            /public/game/ships/
+            /public/game/hud/
+            /public/game/vfx/
       - name: Include the castle, arrival and real campaign artwork
         run: |
           node --input-type=module <<'NODE'

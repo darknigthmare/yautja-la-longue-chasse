@@ -6,9 +6,9 @@ import os from 'node:os';
 import path from 'node:path';
 import {createHash} from 'node:crypto';
 import {gunzipSync} from 'node:zlib';
-import {execFileSync} from 'node:child_process';
 import {pathToFileURL} from 'node:url';
 import {assertNoExternalGitPathOverrides,historicalGitEnvironment} from './historical-git.mjs';
+import {initializePrivateHistoricalGit20261203,verifyPrivateHistoricalGit20261203,installHistoricalContextDependencies20261203,executeHistoricalNodeCommand20261203} from './historical-document-context-20261203.mjs';
 import {reviewedSharedPreimages,restoreHistoricalSharedPreimages,verifyHistoricalSharedPreimages,verifyHistoricalSharedTree} from './historical-shared-inputs.mjs';
 
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
@@ -27,7 +27,7 @@ async function verifyFiles(root, rows) {
 export function createHistoricalExcelContext({repository, manifestPath, manifestSha256, archiveSha256, sourceCommit, release, hardLinkShared = false, sharedPreimages = [], writableSharedCopies = [], legacyCapsuleWithoutTree = false}) {
   let pending;
   async function prepare() {
-    if (sharedPreimages.length || writableSharedCopies.length) assertNoExternalGitPathOverrides();
+    assertNoExternalGitPathOverrides();
     const manifestBytes = await fsp.readFile(path.join(repository, local(manifestPath)));
     assert.equal(sha(manifestBytes), manifestSha256, 'Original ' + release + ' manifest changed');
     const manifest = JSON.parse(manifestBytes);
@@ -58,6 +58,11 @@ export function createHistoricalExcelContext({repository, manifestPath, manifest
         const bytes = Buffer.from(row.base64, 'base64'); assert.equal(bytes.length, row.bytes); assert.equal(sha(bytes), row.sha256);
         const target = path.join(root, row.path); await fsp.mkdir(path.dirname(target), {recursive: true}); await fsp.writeFile(target, bytes, {mode: 0o444, flag: 'wx'});
       }
+      const hasPackage = manifest.sources.some(row => row.path === 'package.json');
+      const hasLock = manifest.sources.some(row => row.path === 'package-lock.json');
+      assert.equal(hasPackage, hasLock, 'Historical dependency inputs must include both package and lock');
+      const privateSourceGit = (preimages.length || fixtureInputs.length || hasPackage) && !manifest.sources.some(row => row.path.startsWith('.git/'))
+        ? await initializePrivateHistoricalGit20261203({root,repository,sourceCommit}) : null;
       verifyHistoricalSharedTree({root, sourceCommit, rows: fixtureInputs});
       const restoredShared = await restoreHistoricalSharedPreimages({root, repository, sourceCommit, preimages, shared: manifest.shared, legacyCapsuleWithoutTree});
       // Package-contained evidence rejects symlinks by design. Keep those files
@@ -74,14 +79,18 @@ export function createHistoricalExcelContext({repository, manifestPath, manifest
         }
         else await fsp.symlink(path.join(repository, row.path), target);
       }
-      await fsp.symlink(path.join(repository, 'node_modules'), path.join(root, 'node_modules'), 'dir');
+      const privateDependencies = hasPackage ? await installHistoricalContextDependencies20261203({root,sourceCommit}) : null;
+      await fsp.symlink(privateDependencies?.nodeModules ?? path.join(repository, 'node_modules'), path.join(root, 'node_modules'), 'dir');
       process.once('exit', () => fs.rmSync(root, {recursive: true, force: true}));
-      return {root, manifest, unchangedShared, restoredPaths, restoredShared, writableSharedPaths};
+      return {root, manifest, unchangedShared, restoredPaths, restoredShared, writableSharedPaths, privateSourceGit, privateDependencies};
     } catch (error) {await fsp.rm(root, {recursive: true, force: true}); throw error;}
   }
   const get = () => pending ??= prepare();
   async function verify() {
-    const context = await get(); await verifyFiles(context.root, context.manifest.sources); await verifyFiles(repository, context.unchangedShared);
+    const context = await get();
+    if (context.privateSourceGit) await verifyPrivateHistoricalGit20261203(context.privateSourceGit);
+    if (context.privateDependencies) await context.privateDependencies.verify();
+    await verifyFiles(context.root, context.manifest.sources); await verifyFiles(repository, context.unchangedShared);
     await verifyHistoricalSharedPreimages({root: context.root, repository, ...context.restoredShared});
     for (const row of context.manifest.sources) {const stat = await fsp.lstat(path.join(context.root, row.path)); assert.equal(stat.isSymbolicLink(), false); assert.equal(stat.mode & 0o222, 0, 'Private historical source is writable: ' + row.path);}
     const copies = new Set(context.manifest.materializedShared);
@@ -115,9 +124,10 @@ export function createHistoricalExcelContext({repository, manifestPath, manifest
     if (context.restoredPaths.size) await verify();
     const env = context.restoredPaths.size || context.writableSharedPaths.size ? historicalGitEnvironment() : {...process.env};
     delete env.NODE_TEST_CONTEXT;
-    let output;
-    try {output = execFileSync(process.execPath, ['--experimental-strip-types', '--test', '--test-reporter=tap', '--test-concurrency=1', ...files], {cwd: context.root, env, encoding: 'utf8', timeout: 300000, maxBuffer: 8 * 1024 * 1024});}
-    catch (error) {throw new Error('Original ' + release + ' assertions failed:\n' + String(error.stdout ?? '') + String(error.stderr ?? ''), {cause: error});}
+    const captured=await executeHistoricalNodeCommand20261203({root:context.root,
+      args:['--experimental-strip-types','--test','--test-reporter=tap','--test-concurrency=1',...files],
+      dependencies:context.privateDependencies,env,timeout:300000,maxBuffer:8*1024*1024,label:'Original '+release+' assertions'});
+    const output=captured.stdout;process.stderr.write(captured.stderr);
     assert.match(output, /# fail 0(?:\r?\n|$)/); assert.match(output, /# skipped 0(?:\r?\n|$)/);
     if (fullSuite) assert.match(output, new RegExp('# tests ' + context.manifest.expectedAssertions + '(?:\\r?\\n|$)'));
     await verify(); return {sourceCommit, files, output, currentRuntimeCovered: false};

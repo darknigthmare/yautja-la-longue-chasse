@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 4,
+  "verifiedOn": "2026-12-08",
+  "baselineCommit": "069056e2215eb1cc529bd4b9c7820bfde98aa6d5",
+  "status": "PASS",
+  "scope": "Production-source reconstruction, exact runtime freshness, native PNG byte/alpha integrity and CI input coverage. No campaign, art or canon certification.",
+  "catalogue": {
+    "entries": 222,
+    "nativeAssets": 243,
+    "boundVisuals": 234,
+    "auxiliaryAssets": 9,
+    "nativeBytes": 154496799,
+    "nativePNGsModifiedByThisCorrection": 0
+  },
+  "testRun": {
+    "command": "node --experimental-strip-types --test --test-concurrency=1 --test-name-pattern='^(?!the repository sources regenerate)' tests/produced-arsenal-pipeline.test.mjs tests/produced-arsenal-ci-inputs.test.mjs",
+    "passed": 16,
+    "failed": 0,
+    "skipped": 0,
+    "durationMs": 89941.206129,
+    "nativeIntegrityTestDurationMs": 63036.961022,
+    "note": "The runner also executed the native-integrity test despite the negative filter; all 16 tests completed successfully on the final corrected source and runtime."
+  },
+  "fixes": [
+    {
+      "kind": "canonical-json-format",
+      "rotationNumbersNormalized": 60,
+      "numericValuesChanged": 0
+    },
+    {
+      "kind": "source-composition",
+      "supportIdentities": 3,
+      "installedRuntimeUsedFor": "ordering only"
+    },
+    {
+      "kind": "alpha-bounds",
+      "alphaThreshold": 128,
+      "nativePixelsEdited": false
+    }
+  ],
+  "supportAssets": [
+    {
+      "id": "clan-wing-scout-original",
+      "nativeSha256": "a4d36e0d4f1c897a2fdaa7f8c1967b201cb66fbea6b5ae9e581fcb7dc7afb57c",
+      "bytes": 1325879,
+      "dimensions": [
+        1774,
+        887
+      ],
+      "bounds": {
+        "x": 27,
+        "y": 7,
+        "width": 1702,
+        "height": 833
+      },
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "id": "wolf-trace-syringe",
+      "nativeSha256": "b3925a1cb217f0841f3b980dad6a7f95af6978f1f4902982d76821d088262eb8",
+      "bytes": 896719,
+      "dimensions": [
+        2172,
+        724
+      ],
+      "bounds": {
+        "x": 99,
+        "y": 202,
+        "width": 1982,
+        "height": 288
+      },
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "id": "wolf-cleaner",
+      "nativeSha256": "f7d6e25f12bc98a9050b5813270ea38f7cb179a09d92f4035e2d32bc4fb7e86e",
+      "bytes": 950320,
+      "dimensions": [
+        887,
+        1774
+      ],
+      "bounds": {
+        "x": 223,
+        "y": 139,
+        "width": 388,
+        "height": 1495
+      },
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    }
+  ],
+  "sourceHashes": {
+    "scripts/build-produced-arsenal-manifest.py": "49891affd8cf2dc0fc06b7d578aa391057eb48f16d7c56472865c1a02322739b",
+    "production/hunt-support-v1/compiled-arsenal.json": "6b75024aefda543842f525db4e2daaf5e2dd682ae3e56d6f89d922b86da7ab9c",
+    "app/game/data/producedArsenal.json": "03f7f75fd73ad5ce9fc936bd4b481a6f65e96be82bb67a7755bc8a44b94e1354",
+    ".github/workflows/produced-arsenal-assets.yml": "004dbe3ce9f7a58c1d652f846ccbe6cf700fbde2888391b40fb085ff5010ad0f",
+    "tests/produced-arsenal-pipeline.test.mjs": "e6702d84c095952941920fc8e27bb1c0baaa5a9ee0b5ff17ff4736ea066a7640",
+    "tests/produced-arsenal-ci-inputs.test.mjs": "a2613c7ba01f70e2830eea736e22a7623fcba4ecd34409570fc5616fe9a7eb27"
+  },
+  "limits": [
+    "The metadata standard is alpha >= 128; native PNGs, pivots and registrations were preserved.",
+    "The 120-second native test timeout accommodates the complete alpha decode on a shared runner; no integrity gate was removed.",
+    "This receipt does not verify a remote CI execution or certify the artistic fidelity of any asset."
+  ]
+}

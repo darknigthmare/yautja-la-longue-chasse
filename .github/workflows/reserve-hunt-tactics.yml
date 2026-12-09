@@ -1,0 +1,539 @@
+name: Reserve hunts — tactics, persistence and browser recipe
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'app/game/save.ts'
+      - 'app/game/types.ts'
+      - 'app/game/GameClient.tsx'
+      - 'app/game/ClanChroniclePanel.tsx'
+      - 'app/game/EndgamePanelV213.tsx'
+      - 'app/game/EarthDuelSceneV208.tsx'
+      - 'app/game/EarthDuelSceneV208.module.css'
+      - 'app/game/ClanLeaderPanelV212.module.css'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'app/game/ReserveHunt*.tsx'
+      - 'app/game/ReserveHunt*.module.css'
+      - 'app/game/systems/reserveHunt*.ts'
+      - 'app/game/systems/playerProsthetics*.ts'
+      - 'app/game/systems/endgameV213.ts'
+      - 'app/game/systems/endgameCampaignV213.ts'
+      - 'app/game/systems/endgameCaptureIntakeV1.ts'
+      - 'tests/reserve-hunt-*.test.mjs'
+      - 'tests/endgame-capture-intake-v1.test.mjs'
+      - 'tests/endgame-v213.test.mjs'
+      - 'tests/endgame-hunted-origins-v218.test.mjs'
+      - 'tests/endgame-hunt-captures-v221.test.mjs'
+      - 'tests/endgame-culture-v18.test.mjs'
+      - 'tests/endgame-honor-v20.test.mjs'
+      - 'tests/endgame-consequences-v19.test.mjs'
+      - 'tests/save-storage-status.test.mjs'
+      - 'tests/save-social-reconciliation.test.mjs'
+      - 'tests/save-recovery-import.test.mjs'
+      - 'tests/game-reserve-v66.test.mjs'
+      - 'tests/clan-war-gauntlets-v133.test.mjs'
+      - 'tests/gauntlet-mission-v141.test.mjs'
+      - 'tests/browser/reserve-hunt-v2.fixture.tsx'
+      - 'tests/browser/reserve-intake-v1.fixture.tsx'
+      - 'tests/helpers/reserve-hunt-driver-v2.mjs'
+      - 'tests/helpers/homeworld-scene-ssr-v78.mjs'
+      - 'tests/helpers/ship-receipt-v161.mjs'
+      - 'scripts/qa-reserve-hybrid-browser.mjs'
+      - 'scripts/qa-reserve-canopy-legacy.mjs'
+      - 'scripts/qa-reserve-continuation-browser.mjs'
+      - 'scripts/qa-reserve-habitat-browser.mjs'
+      - 'scripts/qa-reserve-intake-browser.mjs'
+      - 'tests/helpers/reserve-rescue-campaign-v1.mjs'
+      - 'tests/helpers/reserve-habitat-campaign-v4.mjs'
+      - 'tests/helpers/reserve-intake-campaign-v1.mjs'
+      - 'tests/homeworld-region-return-game-client-v1.test.mjs'
+      - 'tests/companion-recovery-session-v28.test.mjs'
+      - 'tests/companion-departure-session-v29.test.mjs'
+      - 'tests/campaign-menu-ui.test.mjs'
+      - 'tests/campaign-checkpoint-navigation-v1.test.mjs'
+      - 'tests/trophy-workshop-commit-v94.test.mjs'
+      - 'tests/game-client-exploration-persistence.test.mjs'
+      - 'tests/hunt-support-game-client-v2.test.mjs'
+      - 'tests/homeworld-region-return-v68.test.mjs'
+      - 'tests/conservation-persistence-ui-v112.test.mjs'
+      - 'tests/ship-boarding-campaign-owner-v15.test.mjs'
+      - 'tests/game-client-ship-flow.test.mjs'
+      - 'tests/open-travel-settlement-v229.test.mjs'
+      - 'tests/field-tool-purchase-ui-v111.test.mjs'
+      - 'tests/homeworld-contracts-v68-integration.test.mjs'
+      - 'tests/homeworld-build5-origin-residence-integration.test.mjs'
+      - 'tests/clan-ship-return-escort-ui.test.mjs'
+      - 'tests/hunt-support-recovery-v2.test.mjs'
+      - 'tests/helpers/companion-care-session-v28.mjs'
+      - 'tests/helpers/game-client-capture-write-v1.mjs'
+      - 'scripts/qa-culture-endgame-v20-20261206.mjs'
+      - 'scripts/qa-culture-leader-v20-20261206.mjs'
+      - 'scripts/qa-hunt-lifecycle-browser-v112.mjs'
+      - 'public/game/sprites/cryostalker.webp'
+      - 'public/game/interface/v209/climat/givre-peripherique.webp'
+      - 'public/game/interface/v209/hydre/remplissage.webp'
+      - '.github/workflows/reserve-hunt-tactics.yml'
+  pull_request:
+    paths:
+      - 'app/game/save.ts'
+      - 'app/game/types.ts'
+      - 'app/game/GameClient.tsx'
+      - 'app/game/ClanChroniclePanel.tsx'
+      - 'app/game/EndgamePanelV213.tsx'
+      - 'app/game/EarthDuelSceneV208.tsx'
+      - 'app/game/EarthDuelSceneV208.module.css'
+      - 'app/game/ClanLeaderPanelV212.module.css'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'app/game/ReserveHunt*.tsx'
+      - 'app/game/ReserveHunt*.module.css'
+      - 'app/game/systems/reserveHunt*.ts'
+      - 'app/game/systems/playerProsthetics*.ts'
+      - 'app/game/systems/endgameV213.ts'
+      - 'app/game/systems/endgameCampaignV213.ts'
+      - 'app/game/systems/endgameCaptureIntakeV1.ts'
+      - 'tests/reserve-hunt-*.test.mjs'
+      - 'tests/endgame-capture-intake-v1.test.mjs'
+      - 'tests/endgame-v213.test.mjs'
+      - 'tests/endgame-hunted-origins-v218.test.mjs'
+      - 'tests/endgame-hunt-captures-v221.test.mjs'
+      - 'tests/endgame-culture-v18.test.mjs'
+      - 'tests/endgame-honor-v20.test.mjs'
+      - 'tests/endgame-consequences-v19.test.mjs'
+      - 'tests/save-storage-status.test.mjs'
+      - 'tests/save-social-reconciliation.test.mjs'
+      - 'tests/save-recovery-import.test.mjs'
+      - 'tests/game-reserve-v66.test.mjs'
+      - 'tests/clan-war-gauntlets-v133.test.mjs'
+      - 'tests/gauntlet-mission-v141.test.mjs'
+      - 'tests/browser/reserve-hunt-v2.fixture.tsx'
+      - 'tests/browser/reserve-intake-v1.fixture.tsx'
+      - 'tests/helpers/reserve-hunt-driver-v2.mjs'
+      - 'tests/helpers/homeworld-scene-ssr-v78.mjs'
+      - 'tests/helpers/ship-receipt-v161.mjs'
+      - 'scripts/qa-reserve-hybrid-browser.mjs'
+      - 'scripts/qa-reserve-canopy-legacy.mjs'
+      - 'scripts/qa-reserve-continuation-browser.mjs'
+      - 'scripts/qa-reserve-habitat-browser.mjs'
+      - 'scripts/qa-reserve-intake-browser.mjs'
+      - 'tests/helpers/reserve-rescue-campaign-v1.mjs'
+      - 'tests/helpers/reserve-habitat-campaign-v4.mjs'
+      - 'tests/helpers/reserve-intake-campaign-v1.mjs'
+      - 'tests/homeworld-region-return-game-client-v1.test.mjs'
+      - 'tests/companion-recovery-session-v28.test.mjs'
+      - 'tests/companion-departure-session-v29.test.mjs'
+      - 'tests/campaign-menu-ui.test.mjs'
+      - 'tests/campaign-checkpoint-navigation-v1.test.mjs'
+      - 'tests/trophy-workshop-commit-v94.test.mjs'
+      - 'tests/game-client-exploration-persistence.test.mjs'
+      - 'tests/hunt-support-game-client-v2.test.mjs'
+      - 'tests/homeworld-region-return-v68.test.mjs'
+      - 'tests/conservation-persistence-ui-v112.test.mjs'
+      - 'tests/ship-boarding-campaign-owner-v15.test.mjs'
+      - 'tests/game-client-ship-flow.test.mjs'
+      - 'tests/open-travel-settlement-v229.test.mjs'
+      - 'tests/field-tool-purchase-ui-v111.test.mjs'
+      - 'tests/homeworld-contracts-v68-integration.test.mjs'
+      - 'tests/homeworld-build5-origin-residence-integration.test.mjs'
+      - 'tests/clan-ship-return-escort-ui.test.mjs'
+      - 'tests/hunt-support-recovery-v2.test.mjs'
+      - 'tests/helpers/companion-care-session-v28.mjs'
+      - 'tests/helpers/game-client-capture-write-v1.mjs'
+      - 'scripts/qa-culture-endgame-v20-20261206.mjs'
+      - 'scripts/qa-culture-leader-v20-20261206.mjs'
+      - 'scripts/qa-hunt-lifecycle-browser-v112.mjs'
+      - 'public/game/sprites/cryostalker.webp'
+      - 'public/game/interface/v209/climat/givre-peripherique.webp'
+      - 'public/game/interface/v209/hydre/remplissage.webp'
+      - '.github/workflows/reserve-hunt-tactics.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+defaults:
+  run:
+    shell: bash
+concurrency:
+  group: reserve-hunt-tactics-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  typecheck:
+    name: Full repository TypeScript graph
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Checkout the complete source graph and selected runtime assets
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /package.json
+            /package-lock.json
+            /app/
+            /content/the-pit/les-masques-brises/
+            /scripts/
+            /tests/
+            /types/
+            /desktop/
+            /db/
+            /drizzle/
+            /worker/
+            /drizzle.config.ts
+            /next-env.d.ts
+            /next.config.ts
+            /tsconfig.json
+            /proxy.ts
+            /vite.config.ts
+            /postcss.config.mjs
+            /eslint.config.mjs
+            /.openai/hosting.json
+            /build/sites-vite-plugin.ts
+            /dlc/prey-2022/tools/
+            /dlc/prey-2022/runtime/
+            /dlc/prey-2022/v0.6.0/src/
+            /dlc/prey-2022/v0.6.0/assets/icons/
+            /dlc/prey-2022/v0.6.0/JOUER_PREY_DLC_V0_6.html
+            /public/**/*.json
+      - name: Use Node 22
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Install the locked dependency tree
+        id: dependencies
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Typecheck the existing global project
+        run: |
+          mkdir -p outputs/reserve-hunt-typecheck
+          npm run typecheck -- --pretty false 2>&1 | tee outputs/reserve-hunt-typecheck/typecheck.log
+      - name: Preserve the global typecheck result
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reserve-hunt-global-typecheck
+          path: outputs/reserve-hunt-typecheck/
+          retention-days: 14
+          if-no-files-found: warn
+  reserve-hunt:
+    name: Reserve and legacy regressions, then the real browser recipe
+    # Keep the browser's OS/font baseline stable instead of inheriting a new
+    # ubuntu-latest image and its large system-library upgrades mid-recipe.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - name: Checkout the complete source graph and selected runtime assets
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /package.json
+            /package-lock.json
+            /app/
+            /content/the-pit/les-masques-brises/
+            /scripts/
+            /tests/
+            /types/
+            /desktop/
+            /db/
+            /drizzle/
+            /worker/
+            /drizzle.config.ts
+            /next-env.d.ts
+            /next.config.ts
+            /tsconfig.json
+            /proxy.ts
+            /vite.config.ts
+            /postcss.config.mjs
+            /eslint.config.mjs
+            /.openai/hosting.json
+            /build/sites-vite-plugin.ts
+            /dlc/prey-2022/tools/
+            /dlc/prey-2022/runtime/
+            /dlc/prey-2022/v0.6.0/src/
+            /dlc/prey-2022/v0.6.0/assets/icons/
+            /dlc/prey-2022/v0.6.0/JOUER_PREY_DLC_V0_6.html
+            /public/**/*.json
+            /public/game/sprites/v7/enemies/fauna/
+            /public/game/sprites/v7/enemies/humanoid-badblood/
+            /public/game/assets/v3/actors/yautja/hunter/
+            /public/game/assets/v2/actors/yautja/hunter/
+            /public/game/ships/v14/game-preserve-ship.webp
+            /public/game/props/v4/
+            /public/game/companions/actors-v1/
+            /public/game/backgrounds/jungle-depth-v4.webp
+            /public/game/assets/v2/environments/jungle/layers/far-lake.webp
+            /public/game/backgrounds/desert-depth-v8.png
+            /public/game/backgrounds/ice-depth-v4.webp
+            /public/game/ships/v12/game-preserve-ship.webp
+            /public/game/ships/v14/classic-predator-spaceship.webp
+            /public/game/ships/v12/classic-predator-spaceship.webp
+            /public/game/sprites/v62/heads/classic-head.png
+            /public/game/sprites/v62/masks/jungle.png
+            /public/game/customisation/biomasks/rig-heads/classic-legacy-clan.webp
+            /public/game/customisation/biomasks/rig-heads/classic-reference.webp
+            /public/game/assets/v139/rig-gauntlets/jungle-hunter/
+            /public/game/ship-interior/v21/wall-machinery.webp
+            /public/game/assets/v19/biome-decor/desert/clm/clm-anchor-rope-01-straight.webp
+            /public/game/assets/v19/biome-decor/desert/clm/clm-canyon-rock-face-01-straight.webp
+            /public/game/assets/v19/biome-decor/desert/clm/clm-mine-ladder-01-straight.webp
+            /public/game/assets/v19/biome-decor/desert/cov/cov-buried-cargo-02-broad.webp
+            /public/game/assets/v19/biome-decor/desert/cov/cov-obsidian-glass-fin-01-narrow.webp
+            /public/game/assets/v19/biome-decor/desert/cov/cov-obsidian-glass-fin-02-broad.webp
+            /public/game/assets/v19/biome-decor/desert/plt/plt-eroded-arch-01-low-wide.webp
+            /public/game/assets/v19/biome-decor/desert/plt/plt-mining-gantry-01-low-wide.webp
+            /public/game/assets/v19/biome-decor/desert/plt/plt-sandstone-ledge-01-low-wide.webp
+            /public/game/assets/v19/biome-decor/desert/plt/plt-vitrified-glass-slab-01-low-wide.webp
+            /public/game/assets/v19/biome-decor/ice/clm/clm-crystal-column-01-straight.webp
+            /public/game/assets/v19/biome-decor/ice/clm/clm-ice-wall-04-interrupted.webp
+            /public/game/assets/v19/biome-decor/ice/clm/clm-maintenance-rope-01-straight.webp
+            /public/game/assets/v19/biome-decor/ice/cov/cov-fractured-ice-pillar-01-narrow.webp
+            /public/game/assets/v19/biome-decor/ice/cov/cov-frozen-cargo-stack-02-broad.webp
+            /public/game/assets/v19/biome-decor/ice/cov/cov-overturned-drill-02-broad.webp
+            /public/game/assets/v19/biome-decor/ice/haz/haz-cryo-steam-vent-02-linear.webp
+            /public/game/assets/v19/biome-decor/ice/haz/haz-thin-ice-02-linear.webp
+            /public/game/assets/v19/biome-decor/ice/orn/orn-bone-cache-04-fallen.webp
+            /public/game/assets/v19/biome-decor/ice/orn/orn-emergency-beacon-01-single.webp
+            /public/game/assets/v19/biome-decor/ice/plt/plt-crystal-bridge-01-low-wide.webp
+            /public/game/assets/v19/biome-decor/ice/plt/plt-frozen-wreck-deck-01-low-wide.webp
+            /public/game/assets/v19/biome-decor/ice/plt/plt-glacier-shelf-01-low-wide.webp
+            /public/game/assets/v19/biome-decor/ice/plt/plt-mine-gantry-01-low-wide.webp
+            /public/game/assets/v19/biome-decor/ice/srf/srf-black-ice-02-trail.webp
+            /public/game/assets/v19/biome-decor/ice/srf/srf-frost-shard-trail-02-trail.webp
+            /public/game/assets/v19/biome-decor/ice/srf/srf-snowdrift-track-02-trail.webp
+            /public/game/assets/v19/biome-decor/jungle/clm/clm-buttress-trunk-01-straight.webp
+            /public/game/assets/v19/biome-decor/jungle/clm/clm-hanging-vine-01-straight.webp
+            /public/game/assets/v19/biome-decor/jungle/cov/cov-ruined-idol-01-narrow.webp
+            /public/game/assets/v19/biome-decor/jungle/cov/cov-ruined-idol-04-fallen.webp
+            /public/game/assets/v19/biome-decor/jungle/cov/cov-strangler-root-wall-01-narrow.webp
+            /public/game/assets/v19/biome-decor/jungle/cov/cov-strangler-root-wall-02-broad.webp
+            /public/game/assets/v19/biome-decor/jungle/cov/cov-supply-palisade-02-broad.webp
+            /public/game/assets/v19/biome-decor/jungle/haz/haz-flooded-sinkhole-02-linear.webp
+            /public/game/assets/v19/biome-decor/jungle/orn/orn-lake-reeds-02-pair.webp
+            /public/game/assets/v19/biome-decor/jungle/orn/orn-storm-flower-01-single.webp
+            /public/game/assets/v19/biome-decor/jungle/orn/orn-transponder-debris-04-fallen.webp
+            /public/game/assets/v19/biome-decor/jungle/plt/plt-canopy-crown-01-low-wide.webp
+            /public/game/assets/v19/biome-decor/jungle/plt/plt-expedition-deck-01-low-wide.webp
+            /public/game/assets/v19/biome-decor/jungle/plt/plt-mossy-ruin-slab-01-low-wide.webp
+            /public/game/assets/v19/biome-decor/jungle/plt/plt-root-bridge-01-low-wide.webp
+            /public/game/assets/v19/biome-decor/jungle/srf/srf-crushed-fern-bed-02-trail.webp
+            /public/game/assets/v19/biome-decor/jungle/srf/srf-footprint-mud-02-trail.webp
+            /public/game/assets/v19/biome-decor/jungle/srf/srf-rain-puddle-02-trail.webp
+            /public/game/assets/v19/biome-decor/volcano/srf/srf-obsidian-shard-bed-03-ridge.webp
+            /public/game/homeworld/v75/landscape-ground-materials-native.png
+            /public/game/homeworld/v71/cinder-ground.png
+            /public/game/assets/v2/environments/jungle/foreground/
+            /public/game/sprites/hunter.webp
+            /public/game/sprites/cryostalker.webp
+            /public/game/interface/v209/climat/givre-peripherique.webp
+            /public/game/interface/v209/hydre/remplissage.webp
+      - name: Use Node 22
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Install the locked dependency tree
+        id: dependencies
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Run the reserve, canopy and legacy regression suites
+        timeout-minutes: 15
+        run: |
+          mkdir -p outputs/reserve-hunt-tactics
+          node --experimental-strip-types --test --test-reporter=spec --test-concurrency=1 \
+            tests/reserve-hunt-v1.test.mjs \
+            tests/reserve-hunt-campaign-v1.test.mjs \
+            tests/reserve-hunt-renderer-v1.test.mjs \
+            tests/reserve-hunt-routing-v1.test.mjs \
+            tests/reserve-hunt-worlds-v2.test.mjs \
+            tests/reserve-hunt-simulation-v2.test.mjs \
+            tests/reserve-hunt-campaign-v2.test.mjs \
+            tests/reserve-hunt-medical-v1.test.mjs \
+            tests/reserve-hunt-renderer-v2.test.mjs \
+            tests/reserve-hunt-tactics-v1.test.mjs \
+            tests/reserve-hunt-tactics-campaign-v1.test.mjs \
+            tests/reserve-hunt-habitat-worlds-v1.test.mjs \
+            tests/reserve-hunt-habitat-v1.test.mjs \
+            tests/reserve-hunt-habitat-campaign-v1.test.mjs \
+            tests/reserve-hunt-canopy-v1.test.mjs \
+            tests/reserve-hunt-canopy-campaign-v1.test.mjs \
+            tests/reserve-hunt-controls-v3.test.mjs \
+            tests/reserve-hunt-habitat-motion-v2.test.mjs \
+            tests/reserve-hunt-rescue-v1.test.mjs \
+            tests/reserve-hunt-rescue-campaign-v1.test.mjs \
+            tests/reserve-hunt-habitat-worlds-v2.test.mjs \
+            tests/reserve-hunt-habitat-all-sectors-v3.test.mjs \
+            tests/reserve-hunt-habitat-campaign-v4.test.mjs \
+            tests/reserve-hunt-habitat-renderer-v2.test.mjs \
+            tests/endgame-capture-intake-v1.test.mjs \
+            tests/reserve-hunt-intake-campaign-v1.test.mjs \
+            tests/reserve-hunt-intake-renderer-v1.test.mjs \
+            tests/endgame-v213.test.mjs \
+            tests/endgame-hunted-origins-v218.test.mjs \
+            tests/endgame-hunt-captures-v221.test.mjs \
+            tests/endgame-culture-v18.test.mjs \
+            tests/endgame-honor-v20.test.mjs \
+            tests/endgame-consequences-v19.test.mjs \
+            tests/save-storage-status.test.mjs \
+            tests/save-social-reconciliation.test.mjs \
+            tests/save-recovery-import.test.mjs \
+            tests/game-reserve-v66.test.mjs \
+            tests/clan-war-gauntlets-v133.test.mjs \
+            tests/gauntlet-mission-v141.test.mjs \
+            2>&1 | tee outputs/reserve-hunt-tactics/node-tests.log
+      - name: Keep shared GameClient persistence and navigation harnesses connected
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
+        timeout-minutes: 10
+        run: |
+          node --experimental-strip-types --test --test-reporter=spec --test-concurrency=1 \
+            tests/homeworld-region-return-game-client-v1.test.mjs \
+            tests/companion-recovery-session-v28.test.mjs \
+            tests/companion-departure-session-v29.test.mjs \
+            tests/campaign-menu-ui.test.mjs \
+            tests/campaign-checkpoint-navigation-v1.test.mjs \
+            tests/trophy-workshop-commit-v94.test.mjs \
+            tests/game-client-exploration-persistence.test.mjs \
+            tests/hunt-support-game-client-v2.test.mjs \
+            tests/homeworld-region-return-v68.test.mjs \
+            tests/conservation-persistence-ui-v112.test.mjs \
+            tests/ship-boarding-campaign-owner-v15.test.mjs \
+            tests/game-client-ship-flow.test.mjs \
+            tests/open-travel-settlement-v229.test.mjs \
+            tests/field-tool-purchase-ui-v111.test.mjs \
+            tests/homeworld-contracts-v68-integration.test.mjs \
+            tests/homeworld-build5-origin-residence-integration.test.mjs \
+            tests/clan-ship-return-escort-ui.test.mjs \
+            tests/hunt-support-recovery-v2.test.mjs \
+            2>&1 | tee outputs/reserve-hunt-tactics/shared-callback-tests.log
+      - name: Lint the reserve integration and verification sources
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
+        timeout-minutes: 8
+        run: |
+          node_modules/.bin/eslint \
+            app/game/save.ts \
+            app/game/GameClient.tsx \
+            app/game/ClanChroniclePanel.tsx \
+            app/game/EndgamePanelV213.tsx \
+            app/game/EarthDuelSceneV208.tsx \
+            app/game/ReserveHuntIntakePanelV1.tsx \
+            app/game/ReserveHuntCommandV1.tsx \
+            app/game/ReserveHuntFieldV2.tsx \
+            app/game/ReserveHuntTacticalMapV2.tsx \
+            app/game/ReserveHuntHabitatLayerV1.tsx \
+            app/game/ReserveHuntCanopyOverlayV1.tsx \
+            app/game/systems/reserveHuntV1.ts \
+            app/game/systems/reserveHuntIntakeV1.ts \
+            app/game/systems/reserveHuntCatalogueV1.ts \
+            app/game/systems/endgameV213.ts \
+            app/game/systems/endgameCampaignV213.ts \
+            app/game/systems/endgameCaptureIntakeV1.ts \
+            app/game/systems/reserveHuntMedicalV1.ts \
+            app/game/systems/reserveHuntSimulationV1.ts \
+            app/game/systems/reserveHuntSimulationV2.ts \
+            app/game/systems/reserveHuntTacticsV1.ts \
+            app/game/systems/reserveHuntHabitatV1.ts \
+            app/game/systems/reserveHuntHabitatWorldsV1.ts \
+            app/game/systems/reserveHuntHabitatWorldsV2.ts \
+            app/game/systems/reserveHuntHabitatGeometryV2.ts \
+            app/game/systems/reserveHuntCanopyV1.ts \
+            app/game/systems/reserveHuntControlsV3.ts \
+            app/game/systems/reserveHuntRescueV1.ts \
+            tests/reserve-hunt-renderer-v2.test.mjs \
+            tests/reserve-hunt-routing-v1.test.mjs \
+            tests/save-social-reconciliation.test.mjs \
+            tests/reserve-hunt-medical-v1.test.mjs \
+            tests/reserve-hunt-habitat-worlds-v1.test.mjs \
+            tests/reserve-hunt-habitat-v1.test.mjs \
+            tests/reserve-hunt-habitat-campaign-v1.test.mjs \
+            tests/reserve-hunt-canopy-v1.test.mjs \
+            tests/reserve-hunt-canopy-campaign-v1.test.mjs \
+            tests/reserve-hunt-controls-v3.test.mjs \
+            tests/reserve-hunt-habitat-motion-v2.test.mjs \
+            tests/reserve-hunt-rescue-v1.test.mjs \
+            tests/reserve-hunt-rescue-campaign-v1.test.mjs \
+            tests/reserve-hunt-habitat-worlds-v2.test.mjs \
+            tests/reserve-hunt-habitat-all-sectors-v3.test.mjs \
+            tests/reserve-hunt-habitat-campaign-v4.test.mjs \
+            tests/reserve-hunt-habitat-renderer-v2.test.mjs \
+            tests/endgame-capture-intake-v1.test.mjs \
+            tests/reserve-hunt-intake-campaign-v1.test.mjs \
+            tests/reserve-hunt-intake-renderer-v1.test.mjs \
+            tests/helpers/reserve-rescue-campaign-v1.mjs \
+            tests/helpers/reserve-habitat-campaign-v4.mjs \
+            tests/helpers/reserve-intake-campaign-v1.mjs \
+            tests/helpers/homeworld-scene-ssr-v78.mjs \
+            tests/browser/reserve-hunt-v2.fixture.tsx \
+            tests/browser/reserve-intake-v1.fixture.tsx \
+            scripts/qa-reserve-hybrid-browser.mjs \
+            scripts/qa-reserve-canopy-legacy.mjs \
+            scripts/qa-reserve-continuation-browser.mjs \
+            scripts/qa-reserve-habitat-browser.mjs \
+            scripts/qa-reserve-intake-browser.mjs \
+            scripts/qa-culture-endgame-v20-20261206.mjs \
+            scripts/qa-culture-leader-v20-20261206.mjs \
+            scripts/qa-hunt-lifecycle-browser-v112.mjs \
+            tests/campaign-checkpoint-navigation-v1.test.mjs \
+            tests/campaign-menu-ui.test.mjs \
+            tests/clan-ship-return-escort-ui.test.mjs \
+            tests/conservation-persistence-ui-v112.test.mjs \
+            tests/field-tool-purchase-ui-v111.test.mjs \
+            tests/game-client-exploration-persistence.test.mjs \
+            tests/game-client-ship-flow.test.mjs \
+            tests/helpers/companion-care-session-v28.mjs \
+            tests/helpers/game-client-capture-write-v1.mjs \
+            tests/homeworld-build5-origin-residence-integration.test.mjs \
+            tests/homeworld-contracts-v68-integration.test.mjs \
+            tests/homeworld-region-return-game-client-v1.test.mjs \
+            tests/homeworld-region-return-v68.test.mjs \
+            tests/hunt-support-game-client-v2.test.mjs \
+            tests/hunt-support-recovery-v2.test.mjs \
+            tests/open-travel-settlement-v229.test.mjs \
+            tests/ship-boarding-campaign-owner-v15.test.mjs \
+            tests/trophy-workshop-commit-v94.test.mjs \
+            2>&1 | tee outputs/reserve-hunt-tactics/eslint.log
+      - name: Install the Chromium headless shell pinned by playwright-core
+        id: browser-install
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
+        timeout-minutes: 12
+        # npm ci pins playwright-core; its bundled CLI selects the matching browser
+        # revision. No separate Playwright package or host Chrome is substituted.
+        run: node node_modules/playwright-core/cli.js install --with-deps --only-shell chromium
+      - name: Exercise preparation, traversal, diving attacks and tactical encounters
+        if: ${{ !cancelled() && steps.browser-install.outcome == 'success' }}
+        timeout-minutes: 10
+        env:
+          RESERVE_QA_OUTPUT: outputs/reserve-hunt-hybrid-v2
+        run: |
+          mkdir -p outputs/reserve-hunt-tactics
+          node scripts/qa-reserve-hybrid-browser.mjs 2>&1 | tee outputs/reserve-hunt-tactics/browser.log
+      - name: Exercise remapped controls, interruption saves and physical rescue
+        if: ${{ !cancelled() && steps.browser-install.outcome == 'success' }}
+        timeout-minutes: 8
+        env:
+          RESERVE_CONTINUATION_QA_OUTPUT: outputs/reserve-hunt-continuation-v3
+        run: node scripts/qa-reserve-continuation-browser.mjs 2>&1 | tee outputs/reserve-hunt-tactics/continuation-browser.log
+      - name: Exercise all-sector habitat, projected branches and supported landings
+        if: ${{ !cancelled() && steps.browser-install.outcome == 'success' }}
+        timeout-minutes: 8
+        env:
+          RESERVE_HABITAT_QA_OUTPUT: outputs/reserve-hunt-habitat-v4
+        run: node scripts/qa-reserve-habitat-browser.mjs 2>&1 | tee outputs/reserve-hunt-tactics/habitat-browser.log
+      - name: Exercise played capture, stasis admission, exact retry and recapture
+        if: ${{ !cancelled() && steps.browser-install.outcome == 'success' }}
+        timeout-minutes: 8
+        env:
+          RESERVE_INTAKE_QA_OUTPUT: outputs/reserve-hunt-intake-v1
+        run: node scripts/qa-reserve-intake-browser.mjs 2>&1 | tee outputs/reserve-hunt-tactics/intake-browser.log
+      - name: Preserve screenshots, source hashes and reports even on failure
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reserve-hunt-tactics-browser-evidence
+          path: |
+            outputs/reserve-hunt-tactics/
+            outputs/reserve-hunt-hybrid-v2/
+            outputs/reserve-hunt-continuation-v3/
+            outputs/reserve-hunt-habitat-v4/
+            outputs/reserve-hunt-intake-v1/
+          retention-days: 14
+          if-no-files-found: warn

@@ -1,0 +1,356 @@
+{
+  "reviewDate": "2026-12-04",
+  "scope": "Actual component callbacks; delayed File.text promises; React/presentation/decoder effects stubbed; no browser rendering claim",
+  "sourceFile": "app/game/ClanWarRts25dV234.tsx",
+  "sourceSha256": "5d94dda7289c2f30f8a0ca39a0af0784a79dc340e83c698b1ccc5105ec2576c8",
+  "functions": [
+    {
+      "name": "applyResumed",
+      "line": 334,
+      "sha256": "69946739503c0c4ec2c64363132786f8c4aac824dc7bac564abd412c12553a47"
+    },
+    {
+      "name": "importCheckpoint",
+      "line": 342,
+      "sha256": "7096c0e42d58b137d21d30af51ee491616e716dd042f039507324764eb7747f0"
+    },
+    {
+      "name": "deploy",
+      "line": 381,
+      "sha256": "ff44203ee332ab532ac2d6f3921ce99d6d4e970833c1ccabbe622a8bba443484"
+    },
+    {
+      "name": "togglePause",
+      "line": 388,
+      "sha256": "da9a32a9206bf8cb2a4bce9f757f7000820b791f59ce62c11c499d6eed59e1d5"
+    },
+    {
+      "name": "returnToClan",
+      "line": 372,
+      "sha256": "d0dc8c62fe2723efad7f299042f366383ef016e275decb0e22e1fb91d53edced"
+    }
+  ],
+  "passed": 7,
+  "failed": 0,
+  "results": [
+    {
+      "name": "a delayed import cannot replace a battle resumed through deploy",
+      "passed": true,
+      "before": {
+        "state": {
+          "name": "live",
+          "time": 17,
+          "paused": false,
+          "phase": "active",
+          "mission": {
+            "id": "W3-RTS07"
+          },
+          "terrain": {
+            "start": {
+              "x": 0,
+              "y": 0
+            }
+          },
+          "units": [
+            {
+              "id": "u",
+              "side": "ally",
+              "hp": 10,
+              "status": "active",
+              "x": 0,
+              "y": 0
+            }
+          ]
+        },
+        "notice": "",
+        "menu": null,
+        "sessionStarts": 0,
+        "applied": 0,
+        "closed": 0,
+        "saved": 0,
+        "cleaned": 0,
+        "generation": 2
+      },
+      "after": {
+        "state": {
+          "name": "live",
+          "time": 17,
+          "paused": false,
+          "phase": "active",
+          "mission": {
+            "id": "W3-RTS07"
+          },
+          "terrain": {
+            "start": {
+              "x": 0,
+              "y": 0
+            }
+          },
+          "units": [
+            {
+              "id": "u",
+              "side": "ally",
+              "hp": 10,
+              "status": "active",
+              "x": 0,
+              "y": 0
+            }
+          ]
+        },
+        "notice": "",
+        "menu": null,
+        "sessionStarts": 0,
+        "applied": 0,
+        "closed": 0,
+        "saved": 0,
+        "cleaned": 0,
+        "generation": 2
+      }
+    },
+    {
+      "name": "a delayed import cannot replace a battle resumed through togglePause",
+      "passed": true,
+      "after": {
+        "state": {
+          "name": "live",
+          "time": 17,
+          "paused": false,
+          "phase": "active",
+          "mission": {
+            "id": "W3-RTS07"
+          },
+          "terrain": {
+            "start": {
+              "x": 0,
+              "y": 0
+            }
+          },
+          "units": [
+            {
+              "id": "u",
+              "side": "ally",
+              "hp": 10,
+              "status": "active",
+              "x": 0,
+              "y": 0
+            }
+          ]
+        },
+        "notice": "",
+        "menu": null,
+        "sessionStarts": 0,
+        "applied": 0,
+        "closed": 0,
+        "saved": 0,
+        "cleaned": 0,
+        "generation": 2
+      }
+    },
+    {
+      "name": "a successful return to clan invalidates an outstanding import",
+      "passed": true,
+      "after": {
+        "state": {
+          "name": "live",
+          "time": 12,
+          "paused": true,
+          "phase": "active",
+          "mission": {
+            "id": "W3-RTS07"
+          },
+          "terrain": {
+            "start": {
+              "x": 0,
+              "y": 0
+            }
+          },
+          "units": [
+            {
+              "id": "u",
+              "side": "ally",
+              "hp": 10,
+              "status": "active",
+              "x": 0,
+              "y": 0
+            }
+          ]
+        },
+        "notice": "",
+        "menu": "pause",
+        "sessionStarts": 0,
+        "applied": 0,
+        "closed": 1,
+        "saved": 1,
+        "cleaned": 0,
+        "generation": 2
+      }
+    },
+    {
+      "name": "a blocked return keeps the current battle and cancels the outstanding import",
+      "passed": true,
+      "after": {
+        "state": {
+          "name": "live",
+          "time": 12,
+          "paused": true,
+          "phase": "active",
+          "mission": {
+            "id": "W3-RTS07"
+          },
+          "terrain": {
+            "start": {
+              "x": 0,
+              "y": 0
+            }
+          },
+          "units": [
+            {
+              "id": "u",
+              "side": "ally",
+              "hp": 10,
+              "status": "active",
+              "x": 0,
+              "y": 0
+            }
+          ]
+        },
+        "notice": "",
+        "menu": "pause",
+        "sessionStarts": 0,
+        "applied": 0,
+        "closed": 0,
+        "saved": 1,
+        "cleaned": 0,
+        "generation": 2
+      }
+    },
+    {
+      "name": "the actual unmount cleanup invalidates an outstanding import",
+      "passed": true,
+      "after": {
+        "state": {
+          "name": "live",
+          "time": 12,
+          "paused": true,
+          "phase": "active",
+          "mission": {
+            "id": "W3-RTS07"
+          },
+          "terrain": {
+            "start": {
+              "x": 0,
+              "y": 0
+            }
+          },
+          "units": [
+            {
+              "id": "u",
+              "side": "ally",
+              "hp": 10,
+              "status": "active",
+              "x": 0,
+              "y": 0
+            }
+          ]
+        },
+        "notice": "",
+        "menu": "pause",
+        "sessionStarts": 0,
+        "applied": 0,
+        "closed": 0,
+        "saved": 0,
+        "cleaned": 1,
+        "generation": 2
+      }
+    },
+    {
+      "name": "the newest import wins when file reads complete out of order",
+      "passed": true,
+      "after": {
+        "state": {
+          "name": "newer",
+          "time": 4,
+          "paused": true,
+          "phase": "active",
+          "mission": {
+            "id": "W3-RTS07"
+          },
+          "terrain": {
+            "start": {
+              "x": 0,
+              "y": 0
+            }
+          },
+          "units": []
+        },
+        "notice": "Position importée en pause. Les positions et archives locales sont conservées.",
+        "menu": "pause",
+        "sessionStarts": 1,
+        "applied": 1,
+        "closed": 0,
+        "saved": 0,
+        "cleaned": 0,
+        "generation": 3
+      }
+    },
+    {
+      "name": "a valid current import still applies and pauses the imported battle",
+      "passed": true,
+      "after": {
+        "state": {
+          "name": "imported",
+          "time": 4,
+          "paused": true,
+          "phase": "active",
+          "mission": {
+            "id": "W3-RTS07"
+          },
+          "terrain": {
+            "start": {
+              "x": 0,
+              "y": 0
+            }
+          },
+          "units": []
+        },
+        "notice": "Position importée en pause. Les positions et archives locales sont conservées.",
+        "menu": "pause",
+        "sessionStarts": 1,
+        "applied": 1,
+        "closed": 0,
+        "saved": 0,
+        "cleaned": 0,
+        "generation": 2
+      }
+    }
+  ],
+  "mutationSensitivity": {
+    "removingDeployInvalidationReproducesOriginalBug": true,
+    "result": {
+      "state": {
+        "name": "stale-import",
+        "time": 4,
+        "paused": true,
+        "phase": "active",
+        "mission": {
+          "id": "W3-RTS07"
+        },
+        "terrain": {
+          "start": {
+            "x": 0,
+            "y": 0
+          }
+        },
+        "units": []
+      },
+      "notice": "Position importée en pause. Les positions et archives locales sont conservées.",
+      "menu": "pause",
+      "sessionStarts": 1,
+      "applied": 1,
+      "closed": 0,
+      "saved": 0,
+      "cleaned": 0,
+      "generation": 2
+    }
+  }
+}

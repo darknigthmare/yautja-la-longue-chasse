@@ -1,0 +1,1282 @@
+TAP version 13
+# Subtest: two deterministic gear slots spend charges, respect cooldowns and round-trip
+ok 1 - two deterministic gear slots spend charges, respect cooldowns and round-trip
+  ---
+  duration_ms: 4.248556
+  type: 'test'
+  ...
+# Subtest: upgrade purchases are immutable, consume clan marks and stop at level two
+ok 2 - upgrade purchases are immutable, consume clan marks and stop at level two
+  ---
+  duration_ms: 0.746936
+  type: 'test'
+  ...
+# Subtest: upgrades and difficulty expose directly applicable runtime values
+ok 3 - upgrades and difficulty expose directly applicable runtime values
+  ---
+  duration_ms: 1.19384
+  type: 'test'
+  ...
+# Subtest: audio and accessibility settings resolve and apply through an adapter
+ok 4 - audio and accessibility settings resolve and apply through an adapter
+  ---
+  duration_ms: 0.83573
+  type: 'test'
+  ...
+# Subtest: l’armurerie confirme le niveau et son débit après l’écriture durable
+ok 5 - l’armurerie confirme le niveau et son débit après l’écriture durable
+  ---
+  duration_ms: 28.534271
+  type: 'test'
+  ...
+# Subtest: a campaign strike has deterministic startup, active and recovery
+ok 6 - a campaign strike has deterministic startup, active and recovery
+  ---
+  duration_ms: 113.393225
+  type: 'test'
+  ...
+# Subtest: hitboxes and target registration exist only during active frames
+ok 7 - hitboxes and target registration exist only during active frames
+  ---
+  duration_ms: 0.801539
+  type: 'test'
+  ...
+# Subtest: one active action hits each target once and respects its authored cap
+ok 8 - one active action hits each target once and respects its authored cap
+  ---
+  duration_ms: 0.314244
+  type: 'test'
+  ...
+# Subtest: buffer rejects early presses and accepts only the late active or recovery window
+ok 9 - buffer rejects early presses and accepts only the late active or recovery window
+  ---
+  duration_ms: 0.954018
+  type: 'test'
+  ...
+# Subtest: the same timed input stream always produces the same melee state
+ok 10 - the same timed input stream always produces the same melee state
+  ---
+  duration_ms: 1.186609
+  type: 'test'
+  ...
+# Subtest: legacy or malformed saved melee state recovers safely to idle
+ok 11 - legacy or malformed saved melee state recovers safely to idle
+  ---
+  duration_ms: 0.269246
+  type: 'test'
+  ...
+# Subtest: HuntCanvas consumes the pure melee phases and applies real hit reactions
+ok 12 - HuntCanvas consumes the pure melee phases and applies real hit reactions
+  ---
+  duration_ms: 4.838475
+  type: 'test'
+  ...
+# Subtest: advanced hunt techniques expose authored risk, target locks and contextual gates
+ok 13 - advanced hunt techniques expose authored risk, target locks and contextual gates
+  ---
+  duration_ms: 0.518982
+  type: 'test'
+  ...
+# Subtest: an accepted locked technique leaves its target untouched until the active hit
+ok 14 - an accepted locked technique leaves its target untouched until the active hit
+  ---
+  duration_ms: 215.758211
+  type: 'test'
+  ...
+# Subtest: projection and execution reject bosses or invalid ranges and lock one vulnerable prey
+ok 15 - projection and execution reject bosses or invalid ranges and lock one vulnerable prey
+  ---
+  duration_ms: 0.598512
+  type: 'test'
+  ...
+# Subtest: vertical projection launches once and lands exactly on its captured floor
+ok 16 - vertical projection launches once and lands exactly on its captured floor
+  ---
+  duration_ms: 0.295997
+  type: 'test'
+  ...
+# Subtest: parry has one early active window and a deterministic cooldown
+ok 17 - parry has one early active window and a deterministic cooldown
+  ---
+  duration_ms: 0.309686
+  type: 'test'
+  ...
+# Subtest: a Wristblade riposte requires a live parry window and cannot strike another target
+ok 18 - a Wristblade riposte requires a live parry window and cannot strike another target
+  ---
+  duration_ms: 0.568468
+  type: 'test'
+  ...
+# Subtest: the native hunt routes a successful parry through normal melee collision and hit registration
+ok 19 - the native hunt routes a successful parry through normal melee collision and hit registration
+  ---
+  duration_ms: 180.307822
+  type: 'test'
+  ...
+# Subtest: dodge exposes only an opening invulnerability window and directional movement
+ok 20 - dodge exposes only an opening invulnerability window and directional movement
+  ---
+  duration_ms: 0.349487
+  type: 'test'
+  ...
+# Subtest: V1 saves migrate to light combat and malformed locked techniques fail closed
+ok 21 - V1 saves migrate to light combat and malformed locked techniques fail closed
+  ---
+  duration_ms: 0.620816
+  type: 'test'
+  ...
+# Subtest: HuntCanvas wires every advanced technique to contextual controls and hit resolution
+ok 22 - HuntCanvas wires every advanced technique to contextual controls and hit resolution
+  ---
+  duration_ms: 17.740748
+  type: 'test'
+  ...
+# Subtest: LOT13 both anatomy editors clear an incompatible named profile before draft preview
+ok 23 - LOT13 both anatomy editors clear an incompatible named profile before draft preview
+  ---
+  duration_ms: 2.377465
+  type: 'test'
+  ...
+# Subtest: LOT13 both editors keep only compatible builds and profiles across all installed anatomies
+ok 24 - LOT13 both editors keep only compatible builds and profiles across all installed anatomies
+  ---
+  duration_ms: 9.522608
+  type: 'test'
+  ...
+# Subtest: LOT13 an explicit anatomy choice clears PHG identity even when the runtime body stays the same
+ok 25 - LOT13 an explicit anatomy choice clears PHG identity even when the runtime body stays the same
+  ---
+  duration_ms: 0.527175
+  type: 'test'
+  ...
+# Subtest: LOT13 a Super Colossus to Young draft and its restored save have the same valid anatomy and equipment
+ok 26 - LOT13 a Super Colossus to Young draft and its restored save have the same valid anatomy and equipment
+  ---
+  duration_ms: 7.215199
+  type: 'test'
+  ...
+# Subtest: LOT13 unknown anatomy identifiers leave the forge draft untouched
+ok 27 - LOT13 unknown anatomy identifiers leave the forge draft untouched
+  ---
+  duration_ms: 0.289437
+  type: 'test'
+  ...
+# Subtest: V196 : assembliesV188 branché dans types, sauvegarde, choix et forge
+ok 28 - V196 : assembliesV188 branché dans types, sauvegarde, choix et forge
+  ---
+  duration_ms: 3.201857
+  type: 'test'
+  ...
+# Subtest: V198 : établi diégétique — tiroirs (tablist), bulles d'aide (popover), sous-sections des pièces
+ok 29 - V198 : établi diégétique — tiroirs (tablist), bulles d'aide (popover), sous-sections des pièces
+  ---
+  duration_ms: 0.317819
+  type: 'test'
+  ...
+# Subtest: V188 caster : socle + 1..3 articulations + 1..4 segments de canon
+ok 30 - V188 caster : socle + 1..3 articulations + 1..4 segments de canon
+  ---
+  duration_ms: 2.292146
+  type: 'test'
+  ...
+# Subtest: V188 tri-laser : couleur commune et surcharge par point
+ok 31 - V188 tri-laser : couleur commune et surcharge par point
+  ---
+  duration_ms: 0.245851
+  type: 'test'
+  ...
+# Subtest: V188 wristblades : boîtier + 1..4 lames, un ensemble par côté
+ok 32 - V188 wristblades : boîtier + 1..4 lames, un ensemble par côté
+  ---
+  duration_ms: 0.152179
+  type: 'test'
+  ...
+# Subtest: V188 backpack : ouverture, compartiments, capacité et types
+ok 33 - V188 backpack : ouverture, compartiments, capacité et types
+  ---
+  duration_ms: 1.974206
+  type: 'test'
+  ...
+# Subtest: V188 biomask : accroches conditionnelles, emplacement unique, laser dégagé
+ok 34 - V188 biomask : accroches conditionnelles, emplacement unique, laser dégagé
+  ---
+  duration_ms: 0.323488
+  type: 'test'
+  ...
+# Subtest: V188 ceinture : emplacements compatibles, 2 objets max par point
+ok 35 - V188 ceinture : emplacements compatibles, 2 objets max par point
+  ---
+  duration_ms: 0.488667
+  type: 'test'
+  ...
+# Subtest: V189 : trophées suspendus dans le dos (PHG)
+ok 36 - V189 : trophées suspendus dans le dos (PHG)
+  ---
+  duration_ms: 0.171879
+  type: 'test'
+  ...
+# Subtest: V188 dreads : couleur des mèches et des ornements indépendantes
+ok 37 - V188 dreads : couleur des mèches et des ornements indépendantes
+  ---
+  duration_ms: 0.282476
+  type: 'test'
+  ...
+# Subtest: V188 normalisation : sauvegarde partiellement invalide nettoyée sans erreur
+ok 38 - V188 normalisation : sauvegarde partiellement invalide nettoyée sans erreur
+  ---
+  duration_ms: 0.68323
+  type: 'test'
+  ...
+# Subtest: V196 : chargement de sauvegarde sans progression — accroches conservées (contrôle structurel)
+ok 39 - V196 : chargement de sauvegarde sans progression — accroches conservées (contrôle structurel)
+  ---
+  duration_ms: 0.353132
+  type: 'test'
+  ...
+# Subtest: V196 : progression depuis la sauvegarde (rang acquis, trophées)
+ok 40 - V196 : progression depuis la sauvegarde (rang acquis, trophées)
+  ---
+  duration_ms: 0.321575
+  type: 'test'
+  ...
+# Subtest: LOT14 switching caster shoulder preserves the authored base, parts and colours
+ok 41 - LOT14 switching caster shoulder preserves the authored base, parts and colours
+  ---
+  duration_ms: 3.434208
+  type: 'test'
+  ...
+# Subtest: LOT14 caster count controls retain authored part prefixes without new ID collisions
+ok 42 - LOT14 caster count controls retain authored part prefixes without new ID collisions
+  ---
+  duration_ms: 0.763731
+  type: 'test'
+  ...
+# Subtest: LOT14 backpack model changes retain colours, allowed opening and same-compartment contents
+ok 43 - LOT14 backpack model changes retain colours, allowed opening and same-compartment contents
+  ---
+  duration_ms: 0.533484
+  type: 'test'
+  ...
+# Subtest: LOT14 a new caster receives defaults and clearing its mount removes only that override
+ok 44 - LOT14 a new caster receives defaults and clearing its mount removes only that override
+  ---
+  duration_ms: 0.852966
+  type: 'test'
+  ...
+# Subtest: LOT14 caster controls reject invalid inputs and leave unchanged configurations intact
+ok 45 - LOT14 caster controls reject invalid inputs and leave unchanged configurations intact
+  ---
+  duration_ms: 0.339192
+  type: 'test'
+  ...
+# Subtest: LOT14 every supported caster length preserves the retained prefix and unrelated assemblies
+ok 46 - LOT14 every supported caster length preserves the retained prefix and unrelated assemblies
+  ---
+  duration_ms: 1.760134
+  type: 'test'
+  ...
+# Subtest: LOT14 backpack changes enforce destination types and capacities without relocating contents
+ok 47 - LOT14 backpack changes enforce destination types and capacities without relocating contents
+  ---
+  duration_ms: 0.589879
+  type: 'test'
+  ...
+# Subtest: LOT14 non-opening backpacks close while retaining colours, and none clears only the backpack
+ok 48 - LOT14 non-opening backpacks close while retaining colours, and none clears only the backpack
+  ---
+  duration_ms: 0.410549
+  type: 'test'
+  ...
+# Subtest: LOT14 unchanged or unknown backpack choices preserve the original draft
+ok 49 - LOT14 unchanged or unknown backpack choices preserve the original draft
+  ---
+  duration_ms: 0.594045
+  type: 'test'
+  ...
+# Subtest: LOT14 real UI assembly edits survive the look transition and save round-trip without changing inventory
+ok 50 - LOT14 real UI assembly edits survive the look transition and save round-trip without changing inventory
+  ---
+  duration_ms: 17.730643
+  type: 'test'
+  ...
+# Subtest: LOT14 caster layers share their DOM and Canvas pigments while retaining authored detail zones
+ok 51 - LOT14 caster layers share their DOM and Canvas pigments while retaining authored detail zones
+  ---
+  duration_ms: 2.57314
+  type: 'test'
+  ...
+# Subtest: LOT14 assembly pigment preserves a finish even when the inherited piece had no colour
+ok 52 - LOT14 assembly pigment preserves a finish even when the inherited piece had no colour
+  ---
+  duration_ms: 0.175215
+  type: 'test'
+  ...
+# Subtest: LOT14 missing, invalid and unsupported caster pigments fall back to existing piece colours
+ok 53 - LOT14 missing, invalid and unsupported caster pigments fall back to existing piece colours
+  ---
+  duration_ms: 0.542468
+  type: 'test'
+  ...
+# Subtest: LOT14 the real DOM preview supplies the three pigments to its seven native caster layers
+ok 54 - LOT14 the real DOM preview supplies the three pigments to its seven native caster layers
+  ---
+  duration_ms: 28.59333
+  type: 'test'
+  ...
+# Subtest: LOT14 the DOM renderer keeps produced monobloc PNGs outside caster recolouring
+ok 55 - LOT14 the DOM renderer keeps produced monobloc PNGs outside caster recolouring
+  ---
+  duration_ms: 11.562142
+  type: 'test'
+  ...
+# Subtest: LOT14 the actual Canvas layer painter consumes caster pigments without changing bone transforms
+ok 56 - LOT14 the actual Canvas layer painter consumes caster pigments without changing bone transforms
+  ---
+  duration_ms: 20.858797
+  type: 'test'
+  ...
+# Subtest: LOT14 the Canvas painter falls back normally and never recolours produced monoblocs
+ok 57 - LOT14 the Canvas painter falls back normally and never recolours produced monoblocs
+  ---
+  duration_ms: 2.518427
+  type: 'test'
+  ...
+# Subtest: choosing a baseline Dread tint reveals it while preserving tips, rings, and unrelated channels
+ok 58 - choosing a baseline Dread tint reveals it while preserving tips, rings, and unrelated channels
+  ---
+  duration_ms: 4.31797
+  type: 'test'
+  ...
+# Subtest: a baseline armour tint clears armour primaries and keeps component finishes and equipment
+ok 59 - a baseline armour tint clears armour primaries and keeps component finishes and equipment
+  ---
+  duration_ms: 0.925746
+  type: 'test'
+  ...
+# Subtest: repicking a baseline skin tone clears the superficial colour while keeping the other layers
+ok 60 - repicking a baseline skin tone clears the superficial colour while keeping the other layers
+  ---
+  duration_ms: 0.239972
+  type: 'test'
+  ...
+# Subtest: the wardrobe keeps authored palettes when only the silhouette or biomask changes
+ok 61 - the wardrobe keeps authored palettes when only the silhouette or biomask changes
+  ---
+  duration_ms: 0.215735
+  type: 'test'
+  ...
+# Subtest: V185 has 17 sourced morphology references and none creates a new certified biological species
+ok 62 - V185 has 17 sourced morphology references and none creates a new certified biological species
+  ---
+  duration_ms: 0.905705
+  type: 'test'
+  ...
+# Subtest: V185 lore semantics: no biological tail, no Hornhead race, Amengi is other species, Feral is an individual
+ok 63 - V185 lore semantics: no biological tail, no Hornhead race, Amengi is other species, Feral is an individual
+  ---
+  duration_ms: 0.300783
+  type: 'test'
+  ...
+# Subtest: V185 applies existing Feral or Super rig only, keeps masks, chromatics, backpack and cyber arms
+ok 64 - V185 applies existing Feral or Super rig only, keeps masks, chromatics, backpack and cyber arms
+  ---
+  duration_ms: 1.703558
+  type: 'test'
+  ...
+# Subtest: V185 source profile survives save/outfit normalization, and old saves remain untouched
+ok 65 - V185 source profile survives save/outfit normalization, and old saves remain untouched
+  ---
+  duration_ms: 6.863087
+  type: 'test'
+  ...
+# Subtest: V185 manually changing the actual rig invalidates a mismatched morphology reference
+ok 66 - V185 manually changing the actual rig invalidates a mismatched morphology reference
+  ---
+  duration_ms: 0.272581
+  type: 'test'
+  ...
+# Subtest: V185 adds 37 individually sourced NECA parts and preserves the 362 earlier IDs
+ok 67 - V185 adds 37 individually sourced NECA parts and preserves the 362 earlier IDs
+  ---
+  duration_ms: 0.357329
+  type: 'test'
+  ...
+# Subtest: V185 morphology filter includes the earlier compatible NECA gear, not just duplicate new entries
+ok 68 - V185 morphology filter includes the earlier compatible NECA gear, not just duplicate new entries
+  ---
+  duration_ms: 4.528357
+  type: 'test'
+  ...
+# Subtest: V185 UI and 399-source CSV are present, without claiming completed 1:1 art
+ok 69 - V185 UI and 399-source CSV are present, without claiming completed 1:1 art
+  ---
+  duration_ms: 2.045393
+  type: 'test'
+  ...
+# Subtest: V186 adds Wasp and armored Lost as character or gear variants, never as hereditary species
+ok 70 - V186 adds Wasp and armored Lost as character or gear variants, never as hereditary species
+  ---
+  duration_ms: 2.027447
+  type: 'test'
+  ...
+# Subtest: V186 NECA Series11 parts keep two independently referenced equipment identities
+ok 71 - V186 NECA Series11 parts keep two independently referenced equipment identities
+  ---
+  duration_ms: 0.667086
+  type: 'test'
+  ...
+# Subtest: V186 reference saves do not transform Wasp to a new rig or change actual weapons
+ok 72 - V186 reference saves do not transform Wasp to a new rig or change actual weapons
+  ---
+  duration_ms: 2.132886
+  type: 'test'
+  ...
+# Subtest: V186 opt-in build comparison leaves game rig, hitboxes and legacy saves intact
+ok 73 - V186 opt-in build comparison leaves game rig, hitboxes and legacy saves intact
+  ---
+  duration_ms: 0.457119
+  type: 'test'
+  ...
+# Subtest: V186 only customization calls body-build transform, all other rig usages are opt-out
+ok 74 - V186 only customization calls body-build transform, all other rig usages are opt-out
+  ---
+  duration_ms: 1.70422
+  type: 'test'
+  ...
+# Subtest: V186 19 profiles, 406 source parts and 260 art-angle tasks retain unique IDs
+ok 75 - V186 19 profiles, 406 source parts and 260 art-angle tasks retain unique IDs
+  ---
+  duration_ms: 3.803404
+  type: 'test'
+  ...
+# Subtest: six exact official references own separate read-only studies; no fallback is invented
+ok 76 - six exact official references own separate read-only studies; no fallback is invented
+  ---
+  duration_ms: 4.234795
+  type: 'test'
+  ...
+# Subtest: native study pixels, dimensions, real alpha and nonoverlapping crops remain intact
+ok 77 - native study pixels, dimensions, real alpha and nonoverlapping crops remain intact
+  ---
+  duration_ms: 112.524326
+  type: 'test'
+  ...
+# Subtest: malformed crops, duplicate identities and automatic rig/art promotion fail closed
+ok 78 - malformed crops, duplicate identities and automatic rig/art promotion fail closed
+  ---
+  duration_ms: 1.595786
+  type: 'test'
+  ...
+# Subtest: LOT16 Super Colossus to Valkyrie removes the incompatible build before the fixed-study preview
+ok 79 - LOT16 Super Colossus to Valkyrie removes the incompatible build before the fixed-study preview
+  ---
+  duration_ms: 10.396224
+  type: 'test'
+  ...
+# Subtest: LOT16 a lean Classic to Berserker PHG removes only its invalid build and preserves the exact identity
+ok 80 - LOT16 a lean Classic to Berserker PHG removes only its invalid build and preserves the exact identity
+  ---
+  duration_ms: 0.382286
+  type: 'test'
+  ...
+# Subtest: LOT16 every valid source anatomy and build gives the same PHG draft and normalized appearance
+ok 81 - LOT16 every valid source anatomy and build gives the same PHG draft and normalized appearance
+  ---
+  duration_ms: 45.557575
+  type: 'test'
+  ...
+# Subtest: LOT16 a compatible powerful build survives PHG selection without acquiring a balanced study
+ok 82 - LOT16 a compatible powerful build survives PHG selection without acquiring a balanced study
+  ---
+  duration_ms: 0.466553
+  type: 'test'
+  ...
+# Subtest: LOT16 PHG, named profile and anatomy transitions stay exclusive through saved outfits and reload
+ok 83 - LOT16 PHG, named profile and anatomy transitions stay exclusive through saved outfits and reload
+  ---
+  duration_ms: 4.170898
+  type: 'test'
+  ...
+# Subtest: zone plate exposes the original while the browser prepares the recolour
+ok 84 - zone plate exposes the original while the browser prepares the recolour
+  ---
+  duration_ms: 33.699728
+  type: 'test'
+  ...
+# Subtest: V113 masks still position their pigment in the authored rig frame
+ok 85 - V113 masks still position their pigment in the authored rig frame
+  ---
+  duration_ms: 1.824621
+  type: 'test'
+  ...
+# Subtest: the shared recolour preserves fractional source alpha, placement and filter
+ok 86 - the shared recolour preserves fractional source alpha, placement and filter
+  ---
+  duration_ms: 6.039526
+  type: 'test'
+  ...
+# Subtest: V148 zones split a plate into dark, middle and bright shares
+ok 87 - V148 zones split a plate into dark, middle and bright shares
+  ---
+  duration_ms: 37.784735
+  type: 'test'
+  ...
+# Subtest: V148 each zone takes its own colour; a pale colour shows on a dark zone
+ok 88 - V148 each zone takes its own colour; a pale colour shows on a dark zone
+  ---
+  duration_ms: 1.343375
+  type: 'test'
+  ...
+# Subtest: V148 untouched zones keep the plate's pixels; overlay mode leaves them transparent
+ok 89 - V148 untouched zones keep the plate's pixels; overlay mode leaves them transparent
+  ---
+  duration_ms: 0.4311
+  type: 'test'
+  ...
+# Subtest: V148 piece colours are read from the appearance
+ok 90 - V148 piece colours are read from the appearance
+  ---
+  duration_ms: 0.35787
+  type: 'test'
+  ...
+# Subtest: V148 renderers use zones on every layer, including gauntlet, blades, caster and weapons
+ok 91 - V148 renderers use zones on every layer, including gauntlet, blades, caster and weapons
+  ---
+  duration_ms: 3.246505
+  type: 'test'
+  ...
+# Subtest: V148 finishes change the shading; bone and gold bring their own colours and must be earned
+ok 92 - V148 finishes change the shading; bone and gold bring their own colours and must be earned
+  ---
+  duration_ms: 1.195922
+  type: 'test'
+  ...
+# Subtest: LOT15 long equipped native weapons remain whole in narrow and short preview frames on both sides
+ok 93 - LOT15 long equipped native weapons remain whole in narrow and short preview frames on both sides
+  ---
+  duration_ms: 48.744088
+  type: 'test'
+  ...
+# Subtest: LOT15 resizing the actual preview recalculates its camera instead of clipping the native weapon
+ok 94 - LOT15 resizing the actual preview recalculates its camera instead of clipping the native weapon
+  ---
+  duration_ms: 1.942759
+  type: 'test'
+  ...
+# Subtest: LOT15 every selected native model and paired piece fits, including belt gear and aimed firearms
+ok 95 - LOT15 every selected native model and paired piece fits, including belt gear and aimed firearms
+  ---
+  duration_ms: 277.366007
+  type: 'test'
+  ...
+# Subtest: LOT15 a folded or coiled carried model is measured from the actual displayed state
+ok 96 - LOT15 a folded or coiled carried model is measured from the actual displayed state
+  ---
+  duration_ms: 3.886569
+  type: 'test'
+  ...
+# Subtest: LOT15 framing composes the optional body study without stretching the camera or losing equipment
+ok 97 - LOT15 framing composes the optional body study without stretching the camera or losing equipment
+  ---
+  duration_ms: 3.027925
+  type: 'test'
+  ...
+# Subtest: LOT15 default scene actors retain raw registration, dimensions and ground origin without an observer
+ok 98 - LOT15 default scene actors retain raw registration, dimensions and ground origin without an observer
+  ---
+  duration_ms: 13.896962
+  type: 'test'
+  ...
+# Subtest: LOT15 zero-sized or hidden frames stay unready, recover on resize and never emit invalid transforms
+ok 99 - LOT15 zero-sized or hidden frames stay unready, recover on resize and never emit invalid transforms
+  ---
+  duration_ms: 1.722106
+  type: 'test'
+  ...
+# Subtest: LOT15 the pure camera contains negative bounds with one uniform scale and rejects unusable sizes
+ok 100 - LOT15 the pure camera contains negative bounds with one uniform scale and rejects unusable sizes
+  ---
+  duration_ms: 0.324779
+  type: 'test'
+  ...
+# Subtest: aim, targeting and projectiles use the active weapon anchor
+ok 101 - aim, targeting and projectiles use the active weapon anchor
+  ---
+  duration_ms: 2597.455999
+  type: 'test'
+  ...
+# Subtest: Canvas renders registered V3 atoms through rig-relative matrices
+ok 102 - Canvas renders registered V3 atoms through rig-relative matrices
+  ---
+  duration_ms: 6.4207
+  type: 'test'
+  ...
+# Subtest: selected loadout and extracted trophy use registered atomic layers
+ok 103 - selected loadout and extracted trophy use registered atomic layers
+  ---
+  duration_ms: 4.382547
+  type: 'test'
+  ...
+# Subtest: runtime keeps seven dreads and hides launched hand ammunition
+ok 104 - runtime keeps seven dreads and hides launched hand ammunition
+  ---
+  duration_ms: 3.068466
+  type: 'test'
+  ...
+# Subtest: every bind bone rotates on the exact exported sprite pivot
+ok 105 - every bind bone rotates on the exact exported sprite pivot
+  ---
+  duration_ms: 2.023461
+  type: 'test'
+  ...
+# Subtest: neutral equipment inherits the body while extraction starts at bind
+ok 106 - neutral equipment inherits the body while extraction starts at bind
+  ---
+  duration_ms: 2.848184
+  type: 'test'
+  ...
+# Subtest: the bow aim channel raises both arms to a drawable firing grip
+ok 107 - the bow aim channel raises both arms to a drawable firing grip
+  ---
+  duration_ms: 0.493964
+  type: 'test'
+  ...
+# Subtest: the canonical rig remains continuous through cyclic locomotion
+ok 108 - the canonical rig remains continuous through cyclic locomotion
+  ---
+  duration_ms: 0.704993
+  type: 'test'
+  ...
+# Subtest: facing mirrors every public anchor around the canonical root
+ok 109 - facing mirrors every public anchor around the canonical root
+  ---
+  duration_ms: 1.182703
+  type: 'test'
+  ...
+# Subtest: the muzzle follows exact aim and barrel recoil
+ok 110 - the muzzle follows exact aim and barrel recoil
+  ---
+  duration_ms: 0.260743
+  type: 'test'
+  ...
+# Subtest: LOT13 adding wristblades preserves authored IDs, housing, colors, delays and the other arm
+ok 111 - LOT13 adding wristblades preserves authored IDs, housing, colors, delays and the other arm
+  ---
+  duration_ms: 1.947496
+  type: 'test'
+  ...
+# Subtest: LOT13 reducing wristblades keeps the matching blade and delay prefixes
+ok 112 - LOT13 reducing wristblades keeps the matching blade and delay prefixes
+  ---
+  duration_ms: 0.253813
+  type: 'test'
+  ...
+# Subtest: LOT13 zero removes only the chosen wrist override and clears an otherwise empty configuration
+ok 113 - LOT13 zero removes only the chosen wrist override and clears an otherwise empty configuration
+  ---
+  duration_ms: 0.165009
+  type: 'test'
+  ...
+# Subtest: LOT13 a newly configured wrist receives only its own generic slots
+ok 114 - LOT13 a newly configured wrist receives only its own generic slots
+  ---
+  duration_ms: 0.153281
+  type: 'test'
+  ...
+# Subtest: LOT13 invalid wrist/count inputs and unchanged counts preserve the original draft
+ok 115 - LOT13 invalid wrist/count inputs and unchanged counts preserve the original draft
+  ---
+  duration_ms: 0.148163
+  type: 'test'
+  ...
+# Subtest: LOT13 wristblade edits survive the real look transition and save round-trip
+ok 116 - LOT13 wristblade edits survive the real look transition and save round-trip
+  ---
+  duration_ms: 9.906776
+  type: 'test'
+  ...
+# Subtest: native aim compensates real articulated hand rotation while preserving grip, scale and reflection
+ok 117 - native aim compensates real articulated hand rotation while preserving grip, scale and reflection
+  ---
+  duration_ms: 2.824979
+  type: 'test'
+  ...
+# Subtest: the actual DOM and Canvas agree on native firing axes and exact grips on both sides
+ok 118 - the actual DOM and Canvas agree on native firing axes and exact grips on both sides
+  ---
+  duration_ms: 202.35448
+  type: 'test'
+  ...
+# Subtest: each produced rifle fires from its visible native launch point across aim, facing and body scale
+ok 119 - each produced rifle fires from its visible native launch point across aim, facing and body scale
+  ---
+  duration_ms: 15.499057
+  type: 'test'
+  ...
+# Subtest: the grappling hook still launches from the rendered hand
+ok 120 - the grappling hook still launches from the rendered hand
+  ---
+  duration_ms: 0.782089
+  type: 'test'
+  ...
+# Subtest: rifle targeting agrees with the native muzzle rendered after the aim update
+ok 121 - rifle targeting agrees with the native muzzle rendered after the aim update
+  ---
+  duration_ms: 6.864259
+  type: 'test'
+  ...
+# Subtest: a newly aimed rifle shot reaches the pointer after a nearby angle or facing change
+ok 122 - a newly aimed rifle shot reaches the pointer after a nearby angle or facing change
+  ---
+  duration_ms: 22.141611
+  type: 'test'
+  ...
+# 112 final trajectories; maximum pointer-ray error 0.00024430475092231064 px (broken-tusk-rifle-neca:from1:to-1:range90:y30)
+# Subtest: the authored legacy bow aim convention remains unchanged in both renderers
+ok 123 - the authored legacy bow aim convention remains unchanged in both renderers
+  ---
+  duration_ms: 19.168779
+  type: 'test'
+  ...
+# Subtest: the Assassin cannon mounts to the forearm, retains its gauntlet and shares its exact muzzle with the shot
+ok 124 - the Assassin cannon mounts to the forearm, retains its gauntlet and shares its exact muzzle with the shot
+  ---
+  duration_ms: 50.687639
+  type: 'test'
+  ...
+# Subtest: wrist aim raises its own forearm and leaves the other arm and legacy hand pose unchanged
+ok 125 - wrist aim raises its own forearm and leaves the other arm and legacy hand pose unchanged
+  ---
+  duration_ms: 1.592881
+  type: 'test'
+  ...
+# Subtest: the mounted cannon follows the resting/climbing/extracting arm instead of residual aim
+ok 126 - the mounted cannon follows the resting/climbing/extracting arm instead of residual aim
+  ---
+  duration_ms: 14.520472
+  type: 'test'
+  ...
+# Subtest: the runtime loads only equipped native models, their states and pairs
+ok 127 - the runtime loads only equipped native models, their states and pairs
+  ---
+  duration_ms: 5.338468
+  type: 'test'
+  ...
+# Subtest: both produced net launchers use the real gear charges, cooldown and prey restraint without changing weapons
+ok 128 - both produced net launchers use the real gear charges, cooldown and prey restraint without changing weapons
+  ---
+  duration_ms: 6.286047
+  type: 'test'
+  ...
+# Subtest: produced melee models load from their selected family and enter the actual melee runtime
+ok 129 - produced melee models load from their selected family and enter the actual melee runtime
+  ---
+  duration_ms: 10.926013
+  type: 'test'
+  ...
+# Subtest: native hand sprites share placement and aim transforms, select compact states and preserve colors
+ok 130 - native hand sprites share placement and aim transforms, select compact states and preserve colors
+  ---
+  duration_ms: 1.827335
+  type: 'test'
+  ...
+# Subtest: new melee families enter the real melee runtime and the whip restrains only after contact
+ok 131 - new melee families enter the real melee runtime and the whip restrains only after contact
+  ---
+  duration_ms: 7.46235
+  type: 'test'
+  ...
+# Subtest: the energy rifle charges, fires beyond the hand, spends its real energy and never uses a caster lock
+ok 132 - the energy rifle charges, fires beyond the hand, spends its real energy and never uses a caster lock
+  ---
+  duration_ms: 4.196547
+  type: 'test'
+  ...
+# Subtest: LOT16 PHG bow and handheld caster load their native models, charge, spend resources and hit through the real hunt runtime
+ok 133 - LOT16 PHG bow and handheld caster load their native models, charge, spend resources and hit through the real hunt runtime
+  ---
+  duration_ms: 8.294526
+  type: 'test'
+  ...
+# Subtest: the hook flies without disc steering, pulls only the struck prey, and restores exactly one charge
+ok 134 - the hook flies without disc steering, pulls only the struck prey, and restores exactly one charge
+  ---
+  duration_ms: 1.788356
+  type: 'test'
+  ...
+# Subtest: the Assassin cannon consumes energy once, respects cooldown across slot changes, and hits through the real collision path
+ok 135 - the Assassin cannon consumes energy once, respects cooldown across slot changes, and hits through the real collision path
+  ---
+  duration_ms: 1.499491
+  type: 'test'
+  ...
+# Subtest: wrist shots respect jamming, energy and occupied-arm states without charging or acquiring shoulder lock
+ok 136 - wrist shots respect jamming, energy and occupied-arm states without charging or acquiring shoulder lock
+  ---
+  duration_ms: 7.038511
+  type: 'test'
+  ...
+# Subtest: a wall stops the grapple before its control effect and manual recall preserves ammunition
+ok 137 - a wall stops the grapple before its control effect and manual recall preserves ammunition
+  ---
+  duration_ms: 1.234341
+  type: 'test'
+  ...
+# Subtest: spear and shuriken become physical pickups while rifle rounds are consumed
+ok 138 - spear and shuriken become physical pickups while rifle rounds are consumed
+  ---
+  duration_ms: 15.790017
+  type: 'test'
+  ...
+# Subtest: charged energy-rifle splash uses the real cover-aware collision path
+ok 139 - charged energy-rifle splash uses the real cover-aware collision path
+  ---
+  duration_ms: 30.43204
+  type: 'test'
+  ...
+# Subtest: native thrown sprites and selected caster effects render without borrowing rifle art
+ok 140 - native thrown sprites and selected caster effects render without borrowing rifle art
+  ---
+  duration_ms: 37.890906
+  type: 'test'
+  ...
+# Subtest: the repository sources regenerate the exact runtime catalogue and verify every native PNG
+ok 141 - the repository sources regenerate the exact runtime catalogue and verify every native PNG
+  ---
+  duration_ms: 27260.132236
+  type: 'test'
+  ...
+# Subtest: missing, duplicate and unassigned produced images stop the build instead of silently vanishing
+ok 142 - missing, duplicate and unassigned produced images stop the build instead of silently vanishing
+  ---
+  duration_ms: 59.919736
+  type: 'test'
+  ...
+# Subtest: an unmapped gameplay family or an image relabelled as an auxiliary cannot hide a weapon
+ok 143 - an unmapped gameplay family or an image relabelled as an auxiliary cannot hide a weapon
+  ---
+  duration_ms: 58.283679
+  type: 'test'
+  ...
+# Subtest: all rendered firearm models require a finite native launch point inside their source image
+not ok 144 - all rendered firearm models require a finite native launch point inside their source image
+  ---
+  duration_ms: 48.636395
+  type: 'test'
+  location: '/workspace/scratch/4dc85fec7c5a/yautja/tests/produced-arsenal-pipeline.test.mjs:68:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    
+    
+    Traceback (most recent call last):
+      File "<string>", line 16, in <module>
+    AssertionError
+    
+    
+    1 !== 0
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 0
+  actual: 1
+  operator: 'strictEqual'
+  stack: |-
+    python (file:///workspace/scratch/4dc85fec7c5a/yautja/tests/produced-arsenal-pipeline.test.mjs:22:10)
+    TestContext.<anonymous> (file:///workspace/scratch/4dc85fec7c5a/yautja/tests/produced-arsenal-pipeline.test.mjs:69:3)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    Test.postRun (node:internal/test_runner/test:1542:19)
+    Test.run (node:internal/test_runner/test:1467:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: PNG alpha is decoded for all five scanline filters and opaque or empty cutouts are rejected
+ok 145 - PNG alpha is decoded for all five scanline filters and opaque or empty cutouts are rejected
+  ---
+  duration_ms: 38.755248
+  type: 'test'
+  ...
+# Subtest: an extra PNG, altered bytes or a symlink is rejected before publication
+ok 146 - an extra PNG, altered bytes or a symlink is rejected before publication
+  ---
+  duration_ms: 58.208656
+  type: 'test'
+  ...
+# Subtest: retained generation handoffs cannot omit an equipment binding or promote an incomplete component
+ok 147 - retained generation handoffs cannot omit an equipment binding or promote an incomplete component
+  ---
+  duration_ms: 67.967028
+  type: 'test'
+  ...
+# Subtest: the actual arsenal section exposes every logical model once with its native default image
+ok 148 - the actual arsenal section exposes every logical model once with its native default image
+  ---
+  duration_ms: 28.305794
+  type: 'test'
+  ...
+# Subtest: Feral's separated blade is available for inspection but never replaces the complete equipped weapon
+ok 149 - Feral's separated blade is available for inspection but never replaces the complete equipped weapon
+  ---
+  duration_ms: 12.130598
+  type: 'test'
+  ...
+# Subtest: the Assassin blade equips the existing wrist housing and follows its deployment state
+ok 150 - the Assassin blade equips the existing wrist housing and follows its deployment state
+  ---
+  duration_ms: 9.045636
+  type: 'test'
+  ...
+# Subtest: each equipped model is present in the real hunter DOM, including paired blades and gear
+ok 151 - each equipped model is present in the real hunter DOM, including paired blades and gear
+  ---
+  duration_ms: 283.970418
+  type: 'test'
+  ...
+# Subtest: stored models follow the real climbing/extraction pose state without adding inventory items
+ok 152 - stored models follow the real climbing/extraction pose state without adding inventory items
+  ---
+  duration_ms: 19.979302
+  type: 'test'
+  ...
+# Subtest: legacy art stays visible until selected and inactive saved models stay off the rig
+ok 153 - legacy art stays visible until selected and inactive saved models stay off the rig
+  ---
+  duration_ms: 4.646055
+  type: 'test'
+  ...
+# Subtest: a source containing the complete Boar caster arm does not duplicate the legacy articulation
+ok 154 - a source containing the complete Boar caster arm does not duplicate the legacy articulation
+  ---
+  duration_ms: 1.75065
+  type: 'test'
+  ...
+# Subtest: the actual field HUD resolves all sixteen weapon families to existing artwork sources
+ok 155 - the actual field HUD resolves all sixteen weapon families to existing artwork sources
+  ---
+  duration_ms: 0.982081
+  type: 'test'
+  ...
+# Subtest: the field HUD uses each explicitly selected weapon model and retains the shot lock state
+ok 156 - the field HUD uses each explicitly selected weapon model and retains the shot lock state
+  ---
+  duration_ms: 1.58512
+  type: 'test'
+  ...
+# Subtest: legacy appearances stay additive and malformed produced references disappear
+ok 157 - legacy appearances stay additive and malformed produced references disappear
+  ---
+  duration_ms: 17.956807
+  type: 'test'
+  ...
+# Subtest: an earlier-sorting new model does not change the default art of an existing saved heavy weapon
+ok 158 - an earlier-sorting new model does not change the default art of an existing saved heavy weapon
+  ---
+  duration_ms: 2.53352
+  type: 'test'
+  ...
+# Subtest: a reduced catalogue retains explicit choices and falls back within the correct family
+ok 159 - a reduced catalogue retains explicit choices and falls back within the correct family
+  ---
+  duration_ms: 0.406142
+  type: 'test'
+  ...
+# Subtest: LOT14 Bad Blood models preserve legacy defaults and both chosen identities across weapon switching and reload
+ok 160 - LOT14 Bad Blood models preserve legacy defaults and both chosen identities across weapon switching and reload
+  ---
+  duration_ms: 8.962432
+  type: 'test'
+  ...
+# Subtest: every model selection survives the real campaign serializer and reload
+ok 161 - every model selection survives the real campaign serializer and reload
+  ---
+  duration_ms: 62.01171
+  type: 'test'
+  ...
+# Subtest: LOT15 net models share one gear slot and preserve legacy appearance across switching and real reload
+ok 162 - LOT15 net models share one gear slot and preserve legacy appearance across switching and real reload
+  ---
+  duration_ms: 15.214216
+  type: 'test'
+  ...
+# Subtest: LOT16 PHG bow and handheld caster preserve legacy models, unlocks and selections through real campaign reload
+ok 163 - LOT16 PHG bow and handheld caster preserve legacy models, unlocks and selections through real campaign reload
+  ---
+  duration_ms: 12.024389
+  type: 'test'
+  ...
+# Subtest: existing campaign evidence unlocks new families; a cosmetic choice grants nothing
+ok 164 - existing campaign evidence unlocks new families; a cosmetic choice grants nothing
+  ---
+  duration_ms: 3.639877
+  type: 'test'
+  ...
+# Subtest: failed durable writes report failure even when a selection reducer succeeded
+ok 165 - failed durable writes report failure even when a selection reducer succeeded
+  ---
+  duration_ms: 0.903983
+  type: 'test'
+  ...
+# Subtest: the wrist cannon is additive to old selections and an undelivered flintlock cannot be equipped
+ok 166 - the wrist cannon is additive to old selections and an undelivered flintlock cannot be equipped
+  ---
+  duration_ms: 2.225335
+  type: 'test'
+  ...
+# Subtest: every declared produced model and preferred image is admitted once, with native PNG bytes
+ok 167 - every declared produced model and preferred image is admitted once, with native PNG bytes
+  ---
+  duration_ms: 303.18869
+  type: 'test'
+  ...
+# Subtest: states, paired components and Emissary views do not create extra inventory weapons
+ok 168 - states, paired components and Emissary views do not create extra inventory weapons
+  ---
+  duration_ms: 1.191526
+  type: 'test'
+  ...
+# Subtest: all models equip their own functional family without granting or mutating inventory
+ok 169 - all models equip their own functional family without granting or mutating inventory
+  ---
+  duration_ms: 0.978365
+  type: 'test'
+  ...
+# Subtest: locked families and malformed selection IDs fail closed
+ok 170 - locked families and malformed selection IDs fail closed
+  ---
+  duration_ms: 0.962281
+  type: 'test'
+  ...
+# Subtest: bad asset identity, duplicate models and invalid family bindings are not compiled
+ok 171 - bad asset identity, duplicate models and invalid family bindings are not compiled
+  ---
+  duration_ms: 3.240025
+  type: 'test'
+  ...
+# Subtest: a firearm without its native launch point is not exposed as an equipable model
+ok 172 - a firearm without its native launch point is not exposed as an equipable model
+  ---
+  duration_ms: 6.837007
+  type: 'test'
+  ...
+# Subtest: native grip maps exactly to the same rig pivot under scale and rotation
+ok 173 - native grip maps exactly to the same rig pivot under scale and rotation
+  ---
+  duration_ms: 0.396277
+  type: 'test'
+  ...
+# Subtest: inspected left-facing firearm profiles point along rig +X without inverting their grip
+ok 174 - inspected left-facing firearm profiles point along rig +X without inverting their grip
+  ---
+  duration_ms: 0.589068
+  type: 'test'
+  ...
+# Subtest: new ranged profiles have distinct resources, firing behavior and recovery
+ok 175 - new ranged profiles have distinct resources, firing behavior and recovery
+  ---
+  duration_ms: 0.526593
+  type: 'test'
+  ...
+# Subtest: each new melee family drives real combo state with its own reach and cadence
+ok 176 - each new melee family drives real combo state with its own reach and cadence
+  ---
+  duration_ms: 1.20074
+  type: 'test'
+  ...
+# Subtest: LOT14 Valkyrie is the dedicated PHG study only at its exact morph and build
+ok 177 - LOT14 Valkyrie is the dedicated PHG study only at its exact morph and build
+  ---
+  duration_ms: 75.541006
+  type: 'test'
+  ...
+# Subtest: LOT14 Feral stays dedicated to the Prey profile and cannot supply generic or PHG anatomy
+ok 178 - LOT14 Feral stays dedicated to the Prey profile and cannot supply generic or PHG anatomy
+  ---
+  duration_ms: 2.943328
+  type: 'test'
+  ...
+# Subtest: LOT14 named and PHG study selections round-trip without replacing cosmetics, assemblies or arsenal
+ok 179 - LOT14 named and PHG study selections round-trip without replacing cosmetics, assemblies or arsenal
+  ---
+  duration_ms: 20.863934
+  type: 'test'
+  ...
+# Subtest: LOT16 the unreceived Samurai image adds no study and keeps the existing PHG reference fallback
+ok 180 - LOT16 the unreceived Samurai image adds no study and keeps the existing PHG reference fallback
+  ---
+  duration_ms: 7.189249
+  type: 'test'
+  ...
+# Subtest: LOT16 cleopatra accepts only its exact PHG identity, anatomy and balanced build
+ok 181 - LOT16 cleopatra accepts only its exact PHG identity, anatomy and balanced build
+  ---
+  duration_ms: 4.375096
+  type: 'test'
+  ...
+# Subtest: LOT16 cleopatra renders the received native study and falls back only to a real available view
+ok 182 - LOT16 cleopatra renders the received native study and falls back only to a real available view
+  ---
+  duration_ms: 5.544269
+  type: 'test'
+  ...
+# Subtest: LOT16 cleopatra remains selectable through a corrected PHG draft, save and build changes
+ok 183 - LOT16 cleopatra remains selectable through a corrected PHG draft, save and build changes
+  ---
+  duration_ms: 8.703211
+  type: 'test'
+  ...
+# Subtest: body studies follow the exact morph and build and never borrow a missing body's illustration
+ok 184 - body studies follow the exact morph and build and never borrow a missing body's illustration
+  ---
+  duration_ms: 1.641846
+  type: 'test'
+  ...
+# Subtest: a named morphology profile cannot inherit an unrelated reference image
+ok 185 - a named morphology profile cannot inherit an unrelated reference image
+  ---
+  duration_ms: 0.283247
+  type: 'test'
+  ...
+# Subtest: named Hunting Grounds references require a dedicated identity and an exact build
+ok 186 - named Hunting Grounds references require a dedicated identity and an exact build
+  ---
+  duration_ms: 3.279304
+  type: 'test'
+  ...
+# Subtest: archived clothing remains in the catalogue but cannot be selected as a body reference
+ok 187 - archived clothing remains in the catalogue but cannot be selected as a body reference
+  ---
+  duration_ms: 8.948521
+  type: 'test'
+  ...
+# Subtest: equipped references take priority over any active original working template
+ok 188 - equipped references take priority over any active original working template
+  ---
+  duration_ms: 0.22581
+  type: 'test'
+  ...
+# Subtest: the retained Greyback study is dedicated while the mismatched Berserker attempt stays archived
+ok 189 - the retained Greyback study is dedicated while the mismatched Berserker attempt stays archived
+  ---
+  duration_ms: 1.535745
+  type: 'test'
+  ...
+# Subtest: named Greyback selection persists without absorbing an unrelated PHG identity
+ok 190 - named Greyback selection persists without absorbing an unrelated PHG identity
+  ---
+  duration_ms: 0.601637
+  type: 'test'
+  ...
+# Subtest: LOT13 Alpha is a dedicated front study and never substitutes another profile, build or PHG class
+ok 191 - LOT13 Alpha is a dedicated front study and never substitutes another profile, build or PHG class
+  ---
+  duration_ms: 1.130824
+  type: 'test'
+  ...
+# Subtest: views retain their true angle and missing views do not become reflected profiles or a synthetic rear
+ok 192 - views retain their true angle and missing views do not become reflected profiles or a synthetic rear
+  ---
+  duration_ms: 0.375506
+  type: 'test'
+  ...
+# Subtest: invalid assets and ambiguous study or view identities are rejected
+ok 193 - invalid assets and ambiguous study or view identities are rejected
+  ---
+  duration_ms: 0.322686
+  type: 'test'
+  ...
+# Subtest: retained native PNGs are published with matching identities, dimensions and hashes
+ok 194 - retained native PNGs are published with matching identities, dimensions and hashes
+  ---
+  duration_ms: 48.649015
+  type: 'test'
+  ...
+# Subtest: the actual rendered study uses native art dimensions and keeps its fixed-reference role clear
+ok 195 - the actual rendered study uses native art dimensions and keeps its fixed-reference role clear
+  ---
+  duration_ms: 2.737517
+  type: 'test'
+  ...
+# Subtest: an unavailable named reference displays an empty state without broken images or active view buttons
+not ok 196 - an unavailable named reference displays an empty state without broken images or active view buttons
+  ---
+  duration_ms: 1.507703
+  type: 'test'
+  location: '/workspace/scratch/4dc85fec7c5a/yautja/tests/produced-body-studies.test.mjs:280:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /data-produced-body-empty/. Input:
+    
+    '<section class="ProducedBodyStudy_study" aria-labelledby="_R_0_" data-produced-body-study="cleopatra-phg-equipped-lot16"><header class="ProducedBodyStudy_header"><h3 id="_R_0_">Étude de référence</h3><span>Étude équipée</span></header><div class="ProducedBodyStudy_views" role="group" aria-label="Vues disponibles de l’étude"><button type="button" aria-pressed="true">Trois quarts</button></div><figure class="ProducedBodyStudy_figure"><div class="ProducedBodyStudy_stage"><img src="/assets/produced-bodies/huntress-balanced-cleopatra-equipped-three-quarter-lot16.png" width="1024" height="1536" alt="Cleopatra · étude équipée PHG — Trois quarts" loading="lazy" decoding="async" data-produced-body-asset="huntress-balanced-cleopatra-equipped-three-quarter-lot16"/></div><figcaption data-produced-body-view="three-quarter">Cleopatra · étude équipée PHG — Trois quarts</figcaption></figure><p class="ProducedBodyStudy_caption">Étude visuelle fixe. Votre équipement reste visible dans l’aperçu du chasseur.</p><details class="ProducedBodyStudy_details"><summary>Référence et état de l’étude</summary><p>Étude équipée de Cleopatra guidée par la figure gauche du rendu final Game-res Head Hoppers/IllFonic. Vue trois-quarts, biomask or/noir à ornements égyptiens, plastron turquoise, plaques et tissus documentés, disque levé et pieds entiers. Or plus lumineux et contrasté ; gravures, panneau suspendu et tissage régularisés, disque légèrement plus frontal. Marges solides très courtes de 6 px en haut et 12 px à droite ; RGB sous alpha nul et résidus alpha 1 natifs conservés sans retouche. Référence limitée à PHG cleopatra et huntress-balanced, sans association générique ni profil film/NECA. Une étude fixe, aucune vue opposée, animation ou fidélité 1:1 validée.</p><p>Recréation générée, fidélité 1:1 à vérifier. Les couleurs et accessoires de cette étude restent fixes.</p><ul><li><a href="https://headhoppersstudios.artstation.com/projects/QrAl53" target="_blank" rel="noopener noreferrer">Source 1</a></li></ul></details></section>'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: '<section class="ProducedBodyStudy_study" aria-labelledby="_R_0_" data-produced-body-study="cleopatra-phg-equipped-lot16"><header class="ProducedBodyStudy_header"><h3 id="_R_0_">Étude de référence</h3><span>Étude équipée</span></header><div class="ProducedBodyStudy_views" role="group" aria-label="Vues disponibles de l’étude"><button type="button" aria-pressed="true">Trois quarts</button></div><figure class="ProducedBodyStudy_figure"><div class="ProducedBodyStudy_stage"><img src="/assets/produced-bodies/huntress-balanced-cleopatra-equipped-three-quarter-lot16.png" width="1024" height="1536" alt="Cleopatra · étude équipée PHG — Trois quarts" loading="lazy" decoding="async" data-produced-body-asset="huntress-balanced-cleopatra-equipped-three-quarter-lot16"/></div><figcaption data-produced-body-view="three-quarter">Cleopatra · étude équipée PHG — Trois quarts</figcaption></figure><p class="ProducedBodyStudy_caption">Étude visuelle fixe. Votre équipement reste visible dans l’aperçu du chasseur.</p><details class="ProducedBodyStudy_details"><summary>Référence et état de l’étude</summary><p>Étude équipée de Cleopatra guidée par la figure gauche du rendu final Game-res Head Hoppers/IllFonic. Vue trois-quarts, biomask or/noir à ornements égyptiens, plastron turquoise, plaques et tissus documentés, disque levé et pieds entiers. Or plus lumineux et contrasté ; gravures, panneau suspendu et tissage régularisés, disque légèrement plus frontal. Marges solides très courtes de 6 px en haut et 12 px à droite ; RGB sous alpha nul et résidus alpha 1 natifs conservés sans retouche. Référence limitée à PHG cleopatra et huntress-balanced, sans association générique ni profil film/NECA. Une étude fixe, aucune vue opposée, animation ou fidélité 1:1 validée.</p><p>Recréation générée, fidélité 1:1 à vérifier. Les couleurs et accessoires de cette étude restent fixes.</p><ul><li><a href="https://headhoppersstudios.artstation.com/projects/QrAl53" target="_blank" rel="noopener noreferrer">Source 1</a></li></ul></details></section>'
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (file:///workspace/scratch/4dc85fec7c5a/yautja/tests/produced-body-studies.test.mjs:288:12)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    Test.postRun (node:internal/test_runner/test:1542:19)
+    Test.run (node:internal/test_runner/test:1467:12)
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: existing saved body choices continue to round-trip with the equipped appearance and arsenal intact
+ok 197 - existing saved body choices continue to round-trip with the equipped appearance and arsenal intact
+  ---
+  duration_ms: 0.365972
+  type: 'test'
+  ...
+# Subtest: LOT16 the native bow preview nocks the existing arrow only while aiming on both facings
+ok 198 - LOT16 the native bow preview nocks the existing arrow only while aiming on both facings
+  ---
+  duration_ms: 67.959808
+  type: 'test'
+  ...
+# Subtest: LOT16 Canvas draws the native bow and existing arrow under the same hand aim without scaling the arrow as a PNG bow
+ok 199 - LOT16 Canvas draws the native bow and existing arrow under the same hand aim without scaling the arrow as a PNG bow
+  ---
+  duration_ms: 1.934657
+  type: 'test'
+  ...
+# Subtest: LOT16 produced and legacy bows use the same aiming, cooldown and in-flight arrow visibility gates
+ok 200 - LOT16 produced and legacy bows use the same aiming, cooldown and in-flight arrow visibility gates
+  ---
+  duration_ms: 2.483144
+  type: 'test'
+  ...
+# Subtest: LOT16 the actual HuntCanvas preload keeps the arrow when a native bow replaces only the bow body
+ok 201 - LOT16 the actual HuntCanvas preload keeps the arrow when a native bow replaces only the bow body
+  ---
+  duration_ms: 2.353759
+  type: 'test'
+  ...
+# Subtest: LOT16 the legacy bow and arrow retain their original two-sided aim transforms in both renderers
+ok 202 - LOT16 the legacy bow and arrow retain their original two-sided aim transforms in both renderers
+  ---
+  duration_ms: 37.019732
+  type: 'test'
+  ...
+# Subtest: the retained City hand belongs only to its existing five-hand reference and remains a read-only study
+ok 203 - the retained City hand belongs only to its existing five-hand reference and remains a read-only study
+  ---
+  duration_ms: 11.748202
+  type: 'test'
+  ...
+# Subtest: the City preview preserves the corrected native PNG and never publishes the rejected six-digit attempt
+ok 204 - the City preview preserves the corrected native PNG and never publishes the rejected six-digit attempt
+  ---
+  duration_ms: 3.889524
+  type: 'test'
+  ...
+1..204
+# tests 204
+# suites 0
+# pass 202
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 59572.877437

@@ -1,11 +1,14 @@
 import type {FieldSpecimenV112,HarvestInventoryV112} from "./systems/harvestInventoryV112";
 import type { HuntAccessibilityV112 } from "./systems/huntAccessibilityV112";
 import type { HunterChromaticsV113 } from "./hunterChromaticsV113";
+import type { HunterAssembliesV188 } from "./hunterAssembliesV188";
 import type { HunterArmorPlateStyles } from "./hunterArmorAppearance";
 import type { HunterSkinToneId } from "./hunterSkinTones";
 import type { HunterPieceColorsV146, HunterLightsV146, HunterPieceIdV146 } from "./hunterPiecesV146";
 import type { HunterMarksDisplayV146, SkinPatternIdV146, CustomizationV146 } from "./systems/hunterCustomizationV146";
 import type { HoundHuntReportV147, HuntingHoundsV147 } from "./systems/huntingHoundsV147";
+import type { HuntSupportFacilitiesV2, HuntSupportSortieReportV2 } from "./systems/huntSupportFacilitiesV2";
+import type { FieldSupplyV3, FieldSupplyReportV3 } from "./systems/fieldSupplyV3";
 /**
  * Shared game contracts.
  *
@@ -60,7 +63,23 @@ export type WeaponId =
   | "combistick"
   | "plasma-caster"
   | "smart-disc"
-  | "yautja-bow";
+  | "yautja-bow"
+  | "polearm"
+  | "sword"
+  | "heavy-melee"
+  | "rifle"
+  | "energy-rifle"
+  | "wrist-cannon"
+  | "spear-gun"
+  | "shuriken"
+  | "hook"
+  | "grappling-hook"
+  | "whip"
+  | "wrist-gauntlet"
+  | "recon-drone"
+  | "laser-mine"
+  | "wrist-shield"
+  | "articulated-arm";
 
 /** Permanent field tools are carried independently of the two charged gear slots. */
 export type FieldToolId = "flaying-tool";
@@ -69,7 +88,9 @@ export type GearId =
   | "netgun"
   | "motion-sensor"
   | "audio-decoy"
-  | "snare";
+  | "snare"
+  | "wolf-trace-syringe"
+  | "wolf-cleaner";
 
 export type ArmorId = "scout" | "hunter" | "berserker";
 
@@ -132,6 +153,50 @@ export type HunterBodyMorphId =
   | "feral"
   | "huntress"
   | "young";
+
+/** V180: corpulence indépendante de la silhouette/référence canonique. */
+/** V181: references from official franchise media. A selected reference is not a validated sprite. */
+export type HunterOfficialSlotV181 =
+  | "biomask" | "masque-teinte" | "predlocks" | "dreads-teinte"
+  | "peau-motif" | "peau-teinte" | "armure-teinte" | "armure-piece"
+  | "visage" | "peinture" | "prosthetique" | "gauntlet"
+  | "plasmacaster" | "dos" | "trophee" | "arme"
+  | "faceplates" | "masque-accessoire" | "main-alternative"
+  | "arme-secondaire" | "gadget" | "bouclier"
+  | "mandibules" | "tete-alternative" | "plastron" | "armure-dos"
+  | "lames-poignet" | "anatomie" | "bras-gauche" | "bras-droit"
+  | "epaule-gauche" | "epaule-droite" | "dos-ornement" | "projectile";
+export type HunterOfficialSelectionsV181 = Partial<Record<HunterOfficialSlotV181, string>>;
+
+/** V185: sourced morphological individuals/families, never 17 proven biological species. */
+export type HunterMorphologyProfileIdV185 =
+  | "classic-jungle-screen" | "super-berserker-screen" | "feral-prey-screen"
+  | "elder-greyback-screen"
+  | "alpha-neca-founder" | "spiked-tail-kenner" | "hornhead-life-and-death"
+  | "stalker-kenner-glow" | "ghost-kenner-series16" | "nightstorm-kenner"
+  | "clan-leader-kenner" | "viper-serpent-clan" | "bionic-phg"
+  | "stone-heart-borgia" | "broken-tusk-dachande" | "hive-wars-kenner"
+  | "lava-planet-kenner" | "cracked-tusk-kenner"
+  | "wasp-neca-dead-end" | "armored-lost-neca-variant"
+  | "city-hunter-screen" | "super-falconer-screen" | "super-tracker-screen"
+  | "assassin-upgrade-screen" | "bone-crown-user-reference";
+
+export type HunterBodyBuildIdV180 = "lean" | "balanced" | "powerful" | "colossal";
+export type HunterDreadAdornmentIdV180 = "none" | "bronze-rings" | "bone-bands" | "trophy-ties" | "clan-wraps";
+export type HunterFaceMandiblesIdV180 = "natural" | "scarred" | "broken-tusk" | "asymmetric";
+export type HunterFaceEyesIdV180 = "natural" | "clouded" | "scarred";
+export type HunterBackpackIdV180 = "none" | "field-pack" | "trophy-frame" | "caster-rack" | "survival-pack";
+export type HunterBackArmorIdV180 = "none" | "spine-plates" | "ceremonial" | "reinforced" | "bone";
+export type HunterCyberLimbIdV180 = "none" | "clan-forged" | "bionic-hunter" | "field-repair" | "relic";
+export type HunterCyberEyeIdV180 = "none" | "optic-replacement" | "clan-sensor";
+export interface HunterCyberneticsV180 {
+  leftArm?: HunterCyberLimbIdV180;
+  rightArm?: HunterCyberLimbIdV180;
+  leftLeg?: HunterCyberLimbIdV180;
+  rightLeg?: HunterCyberLimbIdV180;
+  leftEye?: HunterCyberEyeIdV180;
+  rightEye?: HunterCyberEyeIdV180;
+}
 
 export type HunterArmorStyleId =
   | "classic"
@@ -197,6 +262,7 @@ export type HunterPresetId =
   | "hashori";
 
 export type BiomaskId =
+  | import("./biomaskEditions.ts").EquippedBiomaskEditionId
   | "jungle"
   | "city"
   | "elder"
@@ -279,6 +345,24 @@ export interface HunterAppearance {
   dreadStyleId: DreadStyleId;
   dreadTintId: DreadTintId;
   armorStyleId: HunterArmorStyleId;
+  /** V181: franchise reference ids per slot, saved separately from real rendered parts. */
+  officialSelectionsV181?: HunterOfficialSelectionsV181;
+  /** Stable produced model IDs, independent of image revisions and gameplay unlocks. */
+  producedArsenalSelections?: Partial<Record<WeaponId | GearId, string>>;
+  /** User-reference character and replaceable parts; cosmetic only, normalized by save.ts. */
+  userVariant?: import("./userHunterVariants").UserHunterVariantSelection;
+  /** V180: options additionnelles, jamais de nouveaux sprites certifiés sans contrôle artistique. */
+  /** V185 source profile for existing rig; not a claim of a new Yautja race or 1:1 sprite. */
+  morphologyProfileIdV185?: HunterMorphologyProfileIdV185;
+  bodyBuildIdV180?: HunterBodyBuildIdV180;
+  dreadAdornmentIdV180?: HunterDreadAdornmentIdV180;
+  faceMandiblesIdV180?: HunterFaceMandiblesIdV180;
+  faceEyesIdV180?: HunterFaceEyesIdV180;
+  backpackIdV180?: HunterBackpackIdV180;
+  backArmorIdV180?: HunterBackArmorIdV180;
+  cyberneticsV180?: HunterCyberneticsV180;
+  /** V188: pièces composées (caster, lames, sac, accroches de masque, ceinture, tri-laser, couleurs des dreads). Optionnel. */
+  assembliesV188?: HunterAssembliesV188;
   /** Optional silhouette overrides; the actual equipped armor lives in Loadout. */
   armorPlateStyles?: HunterArmorPlateStyles;
   armorTintId: ArmorTintId;
@@ -291,6 +375,8 @@ export interface HunterAppearance {
   piecesV146?: HunterPieceColorsV146;
   /** V146: recoloured glowing effects (laser, plasma, display...). */
   lightsV146?: HunterLightsV146;
+  /** Optional cosmetic presets. Runtime pulses and audio clocks are never saved. */
+  effectsV267?: import("./biomaskStealthEffectsV267").YautjaEffectsPreferences;
   /** V146: earned marks the player chose to show, with their colour. */
   marksV146?: HunterMarksDisplayV146;
   /** V146: skin pattern layer (earned), null = none. */
@@ -596,6 +682,55 @@ export interface TrophyClaim {
 }
 
 export interface MissionResult {
+  /** Unique hostiles which really raised an alert on a custom ship boarding. Zero
+   * means no raised alerts recorded, NOT a proof of an unseen or pacifist run. */
+  boardingHostileAlertsV2?: number;
+  /** Health/energy observed at the actual ship airlock extraction. Not part
+   * of normal campaign hunts; the return must not refill the hunter. */
+  boardingExitVitalsV2?: {
+    health: number; maxHealth: number; energy: number; maxEnergy: number;
+  };
+  /** V3 only: living, active hostiles positioned on the *actual* boarding
+   * hull when the outbound hunt concluded. Never invents actors or loot. */
+  boardingExitPositionV3?: { x: number; worldWidth: number };
+  /** V5.2: world hazard geometry actually active in the outgoing HuntCanvas hull.
+   * Raw authored fixtures, NOT generated return sentries or imaginary doors. */
+  /** V6: only companions whose bodies were active in this HuntCanvas boarding
+   * are eligible to appear on the return. Not a colony dropship manifest. */
+  boardingCrewWitnessV6?: {
+    runId: string;
+    plan: import("./systems/planetInsertion").PlanetInsertionPlan;
+    members: {
+      id: import("./systems/planetInsertion").ExpeditionMemberId;
+      x: number; y: number; health: number; maxHealth: number;
+      status: import("./systems/huntInsertion").HuntCompanionStatus;
+      order: import("./systems/huntInsertion").HuntCompanionOrder;
+    }[];
+  };
+  /** V7: one exact authored 2D world and hunter physical body at the outbound
+   * extraction checkpoint; never regenerated independently on the return. */
+  boardingWorldGeometryV7?: import("./systems/shipBoardingReturnPhysicsV7").BoardingReturnWorldSourceV7;
+  /** V10: eyewitness report from actual original captive bodies in HuntCanvas. */
+  boardingCaptivesWitnessV10?: import("./systems/shipBoardingCaptivesV10").BoardingCaptiveWitnessV10;
+  boardingWorldHazardsV5?: {
+    id: string; kind: string; x: number; y: number; width: number; height: number;
+    damagePerSecond: number;
+    cycle: { periodSeconds: number; activeSeconds: number; phaseSeconds: number } | null;
+  }[];
+  /** Simulation time of the same HuntCanvas at exit, for timed real hazards. */
+  boardingHazardElapsedV5?: number;
+  boardingHostilesV3?: {
+    id: string;
+    kind: "human" | "beast" | "yautja";
+    archetype: string;
+    x: number;
+    /** V9: actual centre height and body height of this same surviving enemy. */
+    yV9?: number;
+    heightV9?: number;
+    health: number;
+    maxHealth: number;
+    damage: number;
+  }[];
   /** Actual companion extraction, bound to the live mission lease. */
   insertionOutcome?: import("./systems/huntInsertion").HuntInsertionOutcome;
   missionId: MissionId;
@@ -626,10 +761,16 @@ export interface MissionResult {
   /** Permanent discoveries survive success, death and voluntary extraction. */
   exploration?: ExplorationProgress;
   secondWindUsed: boolean;
+  /** One observed, authored Guardian weapon-arm strike; bound to this encounter. */
+  playerAnatomicalTraumaV1?: import("./systems/playerProstheticsCombatV1").PlayerAnatomicalTraumaV1;
   /** V146: armour pieces cracked by heavy hits; applied once to the campaign. */
   wearV146?: { heavyPieces: HunterPieceIdV146[] };
   /** V147: the hound that joined this hunt (orders carried out, wound, death). */
   houndV147?: HoundHuntReportV147;
+  /** V2: actual scout return, bound to the campaign's owner and sortie run lease. */
+  supportSortieV2?: HuntSupportSortieReportV2;
+  /** V3: unused Wolf doses read from the native arsenal, bound to the departure. */
+  fieldSupplyV3?: FieldSupplyReportV3;
   completedAt: string;
 }
 
@@ -725,6 +866,15 @@ export interface GameSettings {
 }
 
 export interface SaveGame {
+  /** Life careers use existing justice, cadets and war proofs; absent on legacy saves. */
+  lifePathsV1?: import("./systems/lifePathsV1").LifePathsStateV1 | null;
+  /** Individual apprentices and replayed training, separate from a ship berth. */
+  apprenticeMentorshipV2?: import("./systems/apprenticeMentorshipV2").ApprenticeMentorshipStateV2 | null;
+  /** Deliberate predation and its causal judicial record. */
+  badBloodPredationV2?: import("./systems/badBloodPredationV2").BadBloodPredationStateV2 | null;
+  pitCareer?: import("./systems/pitCampaignCareerSave").PitCareerProgress;
+  /** Medical reconstruction and voluntary implants, bound to this campaign owner. */
+  prostheticsV1?: import("./systems/playerProstheticsV1").PlayerProstheticsStateV1 | null;
   /** Optional pedagogical workshop; never a harvested trophy or promotion. */
   trophyTutorialV6?: import("./systems/trophyTutorialV6").TrophyTutorialStateV6 | null;
   /** Physical PLAN08 expedition, with distinct victory, crest and debrief receipts. */
@@ -768,6 +918,9 @@ export interface SaveGame {
   /** Physical city/biome connector; separate from expedition evidence. */
   homeworldPassageV67?: HomeworldPassageStateV67 | null;
   gameReserveV66?: GameReserveV66State | null;
+  lastLooks?: import("./systems/lastLooks").LastLooksLedger;
+  /** Managed reserve hunts: owned stasis occupants, a frozen manifest and its live field session. */
+  reserveHuntV1?: import("./systems/reserveHuntV1").ReserveHuntStateV1 | null;
   reserveSurvey?: import("./systems/reserveSurvey").ReserveSurveyRecord | null;
   /** Physical station inspections only; no hull acquisition or travel credit. */
   shipPreparationV88?: ShipPreparationStateV88 | null;
@@ -788,6 +941,20 @@ export interface SaveGame {
   shipInsertionEnergy?: import("./systems/shipInsertionEnergy").ShipInsertionEnergy | null;
   shipAppearance?: import("./systems/shipAppearance").ShipAppearance;
   playerAnchorage?: import("./systems/playerAnchorage").PlayerAnchorage;
+  /** V212 : ruches écrites et voie du clan (Clan Leader, bible L-08) ; absent des anciennes sauvegardes. */
+  clanLeaderV212?: import("./systems/clanLeaderV212").ClanLeaderV212;
+  /** V213 : réserve (captifs, intrus), Warlord, Adjudicator (Reine Mère), Philosopher. */
+  endgameV213?: import("./systems/endgameV213").EndgameV213;
+  /** V229 : registre des terres sauvages du monde natal (honneur, matériaux, trophées, captures, lieux). */
+  homeworldWildsV229?: import("./systems/homeworldWildsV229").HomeworldWildsV229;
+  /** Played Badlands coastal sorties; separate from historical campaign missions. */
+  badlandsNativeV1?: import("./systems/badlandsNativeProgressV1").BadlandsNativeProgressV1;
+  /** Two Amengi chronicles, bound to this campaign; memory equipment is never saved here. */
+  amengiCampaignV1?: import("./systems/amengiCampaignV1").AmengiCampaignProgressV1;
+  homeworldHuntsV242?: import("./systems/homeworldHuntsV242").HuntsCampaignStateV242;
+  homeworldHuntContentV243?: import("./systems/homeworldHuntDiscoveryV243").HuntContentCampaignV243;
+  homeworldQuestsV244?: import("./systems/homeworldQuestsV244").RegionalQuestCampaignV244;
+  homeworldQuestsV245?: import("./systems/homeworldQuestsV245").RegionalQuestCampaignV245;
   /** V134: versioned cosmetic gauntlet, research claims and owner binding; older saves may omit. */
   gauntletV134?: import("./systems/gauntletCampaignV134").GauntletCampaignV134 | null;
   /** V146: outfits, mode outfits, clan palette, earned cosmetics, heavy wear. */
@@ -798,6 +965,10 @@ export interface SaveGame {
   trophyUsagesV147?: import("./systems/trophyUsagesV147").TrophyUsagesV147 | null;
   /** V147: recruited hunting hounds, bond, wounds and permanent deaths. */
   houndsV147?: HuntingHoundsV147 | null;
+  /** V2: owner-bound aviary/drone reserves; absence alone permits legacy migration. */
+  supportFacilitiesV2?: HuntSupportFacilitiesV2;
+  /** V3: Wolf case stocks at the depot; carried doses belong to native arsenal slots. */
+  fieldSupplyV3?: FieldSupplyV3;
   /** V147: infractions, played trials, verdicts, rank freeze and exile; older saves may omit. */
   tribunalV147?: import("./systems/honorTribunalV147").HonorTribunalV147 | null;
   /** V149: first residence, local respect, moves (BUILD5-07). Absent until first used. */
@@ -819,10 +990,17 @@ export interface SaveGame {
   blackGodV162?: import("./systems/blackGodV162").BlackGodStateV162 | null;
   /** V159: routes spatiales typées, voyage engagé et position du vaisseau (STATE5-18/19); absent des anciennes sauvegardes. */
   spaceRoutesV159?: import("./systems/spaceRoutesV159").SpaceRoutesStateV159 | null;
+  /** V2: verified fate of boarded route contacts; independent of ship ownership. */
+  spaceBoardingJournalV2?: import("./systems/shipBoardingJournalV2").ShipBoardingJournalV2 | null;
+  /** V4: one validated ongoing evacuation bound to the route encounter.
+   * This is a checkpoint only; never a ship prize or mission reward. */
+  spaceBoardingResumeV4?: import("./systems/shipBoardingResumeV4").ShipBoardingSavedResumeV13 | null;
   /** Owner-bound journal of the independent first interstellar journey. */
   firstInterstellarV173?: import("./systems/firstInterstellarV173").FirstInterstellarStateV173 | null;
   /** Optional survey journal tied to the registered hull and R2-M023 return. */
   earthV171?: import("./systems/earthOkavangoV171").EarthOkavangoStateV171 | null;
+  /** V276: confirmed trap programming, isolated to this campaign; no deployed devices or free recordings. */
+  mimicryProfileV276?: import("./systems/mimicryProfileV276").MimicryProfileV276 | null;
   /** V160 : mini-arcs Lost Tribe / Serpent Clan, champ additif créé à la première épreuve acceptée. */
   minorArcsV160?: import("./systems/minorArcsV160").MinorArcsV160 | null;
   /** V163: contrats Queen Hunt et jalon firstQueenResolved ; champ additif, absent des anciennes sauvegardes. */

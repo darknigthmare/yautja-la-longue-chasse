@@ -1,0 +1,10 @@
+PASS The real regional component is bundled and only its canvas is a declared result fixture
+PASS The original briefing opens without reporting or accepting a result
+PASS The original mapper renders a withdrawal debrief without claiming a trophy
+PASS A false acknowledgement keeps the same debrief and offers an explicit retry
+PASS An interrupted acknowledgement also preserves the report without an unhandled browser exception
+PASS The browser fixture renders its declared-result and controlled-callback scope
+PASS Only a true acknowledgement closes the host, with exactly the original result on every attempt
+PASS An acknowledged component still mounted during host transition cannot report twice
+PASS Turning back from the original briefing reports no hunt result
+PASS All report-contract scenarios finish without browser runtime errors

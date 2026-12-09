@@ -1,0 +1,1315 @@
+{
+  "variant": {
+    "id": "series03-dino-tomic-green",
+    "name": "Chasseur vert, armure argent gravé",
+    "referenceId": "series03-dino-tomic-green-ref",
+    "description": "Chasseur vert, armure argent gravé.",
+    "fullBodySrc": "/assets/user-variants/series03-dino-tomic-green/full.png",
+    "referenceSrc": "/assets/user-variants/series03-dino-tomic-green-ref.webp",
+    "bindPoints": {
+      "root": {
+        "x": 128,
+        "y": 366
+      },
+      "pelvis": {
+        "x": 128.0,
+        "y": 177.9
+      },
+      "torso": {
+        "x": 128.0,
+        "y": 177.9
+      },
+      "head": {
+        "x": 128.0,
+        "y": 88.98
+      },
+      "armBackUpper": {
+        "x": 95.32657,
+        "y": 102.66
+      },
+      "armBackLower": {
+        "x": 78.98986,
+        "y": 148.83
+      },
+      "handBack": {
+        "x": 65.62346,
+        "y": 195.0
+      },
+      "armFrontUpper": {
+        "x": 160.67343,
+        "y": 102.66
+      },
+      "armFrontLower": {
+        "x": 177.01014,
+        "y": 148.83
+      },
+      "handFront": {
+        "x": 190.37654,
+        "y": 195.0
+      },
+      "legBackUpper": {
+        "x": 110.17813,
+        "y": 195.0
+      },
+      "legBackLower": {
+        "x": 98.29689,
+        "y": 263.4
+      },
+      "footBack": {
+        "x": 92.35626,
+        "y": 342.06
+      },
+      "legFrontUpper": {
+        "x": 145.82187,
+        "y": 195.0
+      },
+      "legFrontLower": {
+        "x": 157.70311,
+        "y": 263.4
+      },
+      "footFront": {
+        "x": 163.64374,
+        "y": 342.06
+      }
+    },
+    "artStatus": "generated-unvalidated",
+    "fidelityNote": "Référence utilisateur conservée. 906 × 881 — vue partielle ou pose dynamique. Parties cachées/reconstituées : visage sous le masque lorsqu’il est caché, surfaces sous équipement, angles absents de la source, bas des jambes et pieds hors champ ou masqués, pose frontale neutre reconstruite. Sculpture de la référence portant la signature Dino Tomic. Les verts vifs, la crête crânienne naturelle, la barbe noire, les dreadlocks à pointes vertes et l’asymétrie de l’épaule sont conservés dans l’adaptation.; Base corrigée par édition native pour supprimer la barbe intégrée. Celle-ci est une pièce indépendante rattachée à la tête; les pointes vertes naturelles restent dans l’anatomie.; Corps en quinze segments portant un short opaque, équipements séparés dont les deux filets ajourés de cuisse. La grande épaulière n’est pas dupliquée de l’autre côté.; Le support crânien dorsal est un équipement distinct; le canon possède son propre modèle d’arme. Les chaînes pendantes très fines de la sculpture et certains motifs de gravure ne sont pas reproduits à l’identique.; Chevelure située derrière l’anatomie supérieure pour préserver la crête naturelle et éviter une jointure horizontale au cou; cette couche unique ne reproduit pas toutes les mèches frontales. Barbe indépendante ajustée sous les mandibules, bandes de cuir sur les chevilles. Calage sans étirement; statut generated-unvalidated, aucune validation artistique 1:1.",
+    "defaultPartIds": [
+      "series03-dino-tomic-green-head",
+      "series03-dino-tomic-green-torso",
+      "series03-dino-tomic-green-pelvis",
+      "series03-dino-tomic-green-upper-arm-back",
+      "series03-dino-tomic-green-upper-arm-front",
+      "series03-dino-tomic-green-forearm-back",
+      "series03-dino-tomic-green-forearm-front",
+      "series03-dino-tomic-green-hand-back",
+      "series03-dino-tomic-green-hand-front",
+      "series03-dino-tomic-green-thigh-back",
+      "series03-dino-tomic-green-thigh-front",
+      "series03-dino-tomic-green-shin-back",
+      "series03-dino-tomic-green-shin-front",
+      "series03-dino-tomic-green-foot-back",
+      "series03-dino-tomic-green-foot-front",
+      "series03-dino-tomic-green-dreads",
+      "series03-dino-tomic-green-facial-tendrils",
+      "series03-dino-tomic-green-chest-accent",
+      "series03-dino-tomic-green-shoulder-front",
+      "series03-dino-tomic-green-gauntlet-back",
+      "series03-dino-tomic-green-gauntlet-front",
+      "series03-dino-tomic-green-belt",
+      "series03-dino-tomic-green-loincloth",
+      "series03-dino-tomic-green-thigh-clothing-back",
+      "series03-dino-tomic-green-thigh-clothing-front",
+      "series03-dino-tomic-green-thigh-armor-back",
+      "series03-dino-tomic-green-thigh-armor-front",
+      "series03-dino-tomic-green-knee-back",
+      "series03-dino-tomic-green-knee-front",
+      "series03-dino-tomic-green-greave-back",
+      "series03-dino-tomic-green-greave-front",
+      "series03-dino-tomic-green-foot-armor-back",
+      "series03-dino-tomic-green-foot-armor-front",
+      "series03-dino-tomic-green-backpack"
+    ],
+    "weaponEntryIds": [
+      "user-series03-dino-tomic-green-weapon-1"
+    ]
+  },
+  "parts": [
+    {
+      "id": "series03-dino-tomic-green-head",
+      "variantId": "series03-dino-tomic-green",
+      "slot": "head",
+      "name": "Tête",
+      "src": "/assets/user-variants/series03-dino-tomic-green/head.png",
+      "bone": "head",
+      "z": 40,
+      "placement": {
+        "x": 102.85294,
+        "y": 24.0,
+        "width": 50.09689,
+        "height": 76.13149
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-dino-tomic-green-torso",
+      "variantId": "series03-dino-tomic-green",
+      "slot": "torso",
+      "name": "Torse",
+      "src": "/assets/user-variants/series03-dino-tomic-green/torso.png",
+      "bone": "torso",
+      "z": 25,
+      "placement": {
+        "x": 85.10208,
+        "y": 77.84429,
+        "width": 85.59862,
+        "height": 115.38062
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-dino-tomic-green-pelvis",
+      "variantId": "series03-dino-tomic-green",
+      "slot": "pelvis",
+      "name": "Bassin",
+      "src": "/assets/user-variants/series03-dino-tomic-green/pelvis.png",
+      "bone": "pelvis",
+      "z": 27,
+      "placement": {
+        "x": 92.39965,
+        "y": 158.70934,
+        "width": 71.39792,
+        "height": 81.25952
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-dino-tomic-green-upper-arm-back",
+      "variantId": "series03-dino-tomic-green",
+      "slot": "upper-arm-back",
+      "name": "Bras arrière",
+      "src": "/assets/user-variants/series03-dino-tomic-green/upper-arm-back.png",
+      "bone": "armBackUpper",
+      "z": 18,
+      "placement": {
+        "x": 70.50692,
+        "y": 92.43945,
+        "width": 36.09343,
+        "height": 66.07266
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-dino-tomic-green-upper-arm-front",
+      "variantId": "series03-dino-tomic-green",
+      "slot": "upper-arm-front",
+      "name": "Bras avant",
+      "src": "/assets/user-variants/series03-dino-tomic-green/upper-arm-front.png",
+      "bone": "armFrontUpper",
+      "z": 35,
+      "placement": {
+        "x": 149.59689,
+        "y": 92.43945,
+        "width": 35.50173,
+        "height": 66.07266
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-dino-tomic-green-forearm-back",
+      "variantId": "series03-dino-tomic-green",
+      "slot": "forearm-back",
+      "name": "Avant-bras arrière",
+      "src": "/assets/user-variants/series03-dino-tomic-green/forearm-back.png",
+      "bone": "armBackLower",
+      "z": 20,
+      "placement": {
+        "x": 58.27855,
+        "y": 139.18339,
+        "width": 32.74048,
+        "height": 62.52249
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-dino-tomic-green-forearm-front",
+      "variantId": "series03-dino-tomic-green",
+      "slot": "forearm-front",
+      "name": "Avant-bras avant",
+      "src": "/assets/user-variants/series03-dino-tomic-green/forearm-front.png",
+      "bone": "armFrontLower",
+      "z": 37,
+      "placement": {
+        "x": 164.98097,
+        "y": 139.18339,
+        "width": 32.74048,
+        "height": 62.52249
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-dino-tomic-green-hand-back",
+      "variantId": "series03-dino-tomic-green",
+      "slot": "hand-back",
+      "name": "Main arrière",
+      "src": "/assets/user-variants/series03-dino-tomic-green/hand-back.png",
+      "bone": "handBack",
+      "z": 51,
+      "placement": {
+        "x": 53.74221,
+        "y": 188.49135,
+        "width": 25.64014,
+        "height": 44.77163
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-dino-tomic-green-hand-front",
+      "variantId": "series03-dino-tomic-green",
+      "slot": "hand-front",
+      "name": "Main avant",
+      "src": "/assets/user-variants/series03-dino-tomic-green/hand-front.png",
+      "bone": "handFront",
+      "z": 52,
+      "placement": {
+        "x": 176.42042,
+        "y": 188.49135,
+        "width": 25.83737,
+        "height": 44.77163
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-dino-tomic-green-thigh-back",
+      "variantId": "series03-dino-tomic-green",
+      "slot": "thigh-back",
+      "name": "Cuisse arrière",
+      "src": "/assets/user-variants/series03-dino-tomic-green/thigh-back.png",
+      "bone": "legBackUpper",
+      "z": 12,
+      "placement": {
+        "x": 85.891,
+        "y": 180.99654,
+        "width": 30.17647,
+        "height": 94.47405
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-dino-tomic-green-thigh-front",
+      "variantId": "series03-dino-tomic-green",
+      "slot": "thigh-front",
+      "name": "Cuisse avant",
+      "src": "/assets/user-variants/series03-dino-tomic-green/thigh-front.png",
+      "bone": "legFrontUpper",
+      "z": 28,
+      "placement": {
+        "x": 139.93253,
+        "y": 180.99654,
+        "width": 30.3737,
+        "height": 94.47405
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-dino-tomic-green-shin-back",
+      "variantId": "series03-dino-tomic-green",
+      "slot": "shin-back",
+      "name": "Jambe arrière",
+      "src": "/assets/user-variants/series03-dino-tomic-green/shin-back.png",
+      "bone": "legBackLower",
+      "z": 14,
+      "placement": {
+        "x": 73.4654,
+        "y": 251.60554,
+        "width": 35.50173,
+        "height": 98.81315
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-dino-tomic-green-shin-front",
+      "variantId": "series03-dino-tomic-green",
+      "slot": "shin-front",
+      "name": "Jambe avant",
+      "src": "/assets/user-variants/series03-dino-tomic-green/shin-front.png",
+      "bone": "legFrontLower",
+      "z": 30,
+      "placement": {
+        "x": 146.83564,
+        "y": 251.60554,
+        "width": 35.50173,
+        "height": 98.81315
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-dino-tomic-green-foot-back",
+      "variantId": "series03-dino-tomic-green",
+      "slot": "foot-back",
+      "name": "Pied arrière",
+      "src": "/assets/user-variants/series03-dino-tomic-green/foot-back.png",
+      "bone": "footBack",
+      "z": 16,
+      "placement": {
+        "x": 61.63149,
+        "y": 334.04844,
+        "width": 38.06574,
+        "height": 31.95156
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-dino-tomic-green-foot-front",
+      "variantId": "series03-dino-tomic-green",
+      "slot": "foot-front",
+      "name": "Pied avant",
+      "src": "/assets/user-variants/series03-dino-tomic-green/foot-front.png",
+      "bone": "footFront",
+      "z": 32,
+      "placement": {
+        "x": 156.30277,
+        "y": 334.04844,
+        "width": 37.67128,
+        "height": 31.95156
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-dino-tomic-green-dreads",
+      "variantId": "series03-dino-tomic-green",
+      "slot": "dreads",
+      "name": "Dreadlocks noires aux pointes vertes",
+      "src": "/assets/user-variants/series03-dino-tomic-green/dreads.png",
+      "bone": "head",
+      "z": 17,
+      "placement": {
+        "x": 79.73244,
+        "y": 21.264,
+        "width": 96.53512,
+        "height": 122.79563
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-dino-tomic-green-facial-tendrils",
+      "variantId": "series03-dino-tomic-green",
+      "slot": "facial-tendrils",
+      "name": "Barbe noire de tentacules",
+      "src": "/assets/user-variants/series03-dino-tomic-green/facial-tendrils.png",
+      "bone": "head",
+      "z": 65,
+      "placement": {
+        "x": 116.11875,
+        "y": 73.59,
+        "width": 23.76249,
+        "height": 29.99528
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-dino-tomic-green-chest-accent",
+      "variantId": "series03-dino-tomic-green",
+      "slot": "chest-accent",
+      "name": "Collier de crocs et défenses",
+      "src": "/assets/user-variants/series03-dino-tomic-green/chest-accent.png",
+      "bone": "torso",
+      "z": 45,
+      "placement": {
+        "x": 101.2672,
+        "y": 88.98,
+        "width": 53.46561,
+        "height": 66.3093
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-dino-tomic-green-shoulder-front",
+      "variantId": "series03-dino-tomic-green",
+      "slot": "shoulder-front",
+      "name": "Grande épaulière argentée à pointes",
+      "src": "/assets/user-variants/series03-dino-tomic-green/shoulder-front.png",
+      "bone": "armFrontUpper",
+      "z": 46,
+      "placement": {
+        "x": 143.59413,
+        "y": 78.72,
+        "width": 49.01014,
+        "height": 60.80888
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-dino-tomic-green-gauntlet-back",
+      "variantId": "series03-dino-tomic-green",
+      "slot": "gauntlet-back",
+      "name": "Brassard arrière en lames et gravures",
+      "src": "/assets/user-variants/series03-dino-tomic-green/gauntlet-back.png",
+      "bone": "armBackLower",
+      "z": 47,
+      "placement": {
+        "x": 55.8527,
+        "y": 140.88602,
+        "width": 40.3337,
+        "height": 58.15557
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-dino-tomic-green-gauntlet-front",
+      "variantId": "series03-dino-tomic-green",
+      "slot": "gauntlet-front",
+      "name": "Brassard avant orné",
+      "src": "/assets/user-variants/series03-dino-tomic-green/gauntlet-front.png",
+      "bone": "armFrontLower",
+      "z": 48,
+      "placement": {
+        "x": 162.01486,
+        "y": 141.4004,
+        "width": 35.93119,
+        "height": 50.01621
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-dino-tomic-green-belt",
+      "variantId": "series03-dino-tomic-green",
+      "slot": "belt",
+      "name": "Pectoral de ceinture aux petits crânes",
+      "src": "/assets/user-variants/series03-dino-tomic-green/belt.png",
+      "bone": "pelvis",
+      "z": 53,
+      "placement": {
+        "x": 98.29689,
+        "y": 165.588,
+        "width": 59.40623,
+        "height": 48.13953
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-dino-tomic-green-loincloth",
+      "variantId": "series03-dino-tomic-green",
+      "slot": "loincloth",
+      "name": "Pagne brun sombre",
+      "src": "/assets/user-variants/series03-dino-tomic-green/loincloth.png",
+      "bone": "pelvis",
+      "z": 54,
+      "placement": {
+        "x": 96.81173,
+        "y": 181.32,
+        "width": 62.37654,
+        "height": 64.97556
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-dino-tomic-green-thigh-clothing-back",
+      "variantId": "series03-dino-tomic-green",
+      "slot": "thigh-clothing-back",
+      "name": "Filet ajouré de cuisse arrière",
+      "src": "/assets/user-variants/series03-dino-tomic-green/thigh-clothing-back.png",
+      "bone": "legBackUpper",
+      "z": 33,
+      "placement": {
+        "x": 80.47502,
+        "y": 191.58,
+        "width": 38.61405,
+        "height": 57.08164
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-dino-tomic-green-thigh-clothing-front",
+      "variantId": "series03-dino-tomic-green",
+      "slot": "thigh-clothing-front",
+      "name": "Filet ajouré de cuisse avant",
+      "src": "/assets/user-variants/series03-dino-tomic-green/thigh-clothing-front.png",
+      "bone": "legFrontUpper",
+      "z": 33,
+      "placement": {
+        "x": 136.91093,
+        "y": 191.58,
+        "width": 38.61405,
+        "height": 57.58235
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-dino-tomic-green-thigh-armor-back",
+      "variantId": "series03-dino-tomic-green",
+      "slot": "thigh-armor-back",
+      "name": "Cuissard arrière en plaques gravées",
+      "src": "/assets/user-variants/series03-dino-tomic-green/thigh-armor-back.png",
+      "bone": "legBackUpper",
+      "z": 36,
+      "placement": {
+        "x": 82.70275,
+        "y": 191.58,
+        "width": 34.15858,
+        "height": 54.87772
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-dino-tomic-green-thigh-armor-front",
+      "variantId": "series03-dino-tomic-green",
+      "slot": "thigh-armor-front",
+      "name": "Cuissard avant en plaques gravées",
+      "src": "/assets/user-variants/series03-dino-tomic-green/thigh-armor-front.png",
+      "bone": "legFrontUpper",
+      "z": 38,
+      "placement": {
+        "x": 139.13867,
+        "y": 191.58,
+        "width": 34.15858,
+        "height": 55.29058
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-dino-tomic-green-knee-back",
+      "variantId": "series03-dino-tomic-green",
+      "slot": "knee-back",
+      "name": "Genouillère arrière argentée",
+      "src": "/assets/user-variants/series03-dino-tomic-green/knee-back.png",
+      "bone": "legBackLower",
+      "z": 42,
+      "placement": {
+        "x": 84.18791,
+        "y": 249.72,
+        "width": 28.21796,
+        "height": 30.0744
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-dino-tomic-green-knee-front",
+      "variantId": "series03-dino-tomic-green",
+      "slot": "knee-front",
+      "name": "Genouillère avant argentée",
+      "src": "/assets/user-variants/series03-dino-tomic-green/knee-front.png",
+      "bone": "legFrontLower",
+      "z": 42,
+      "placement": {
+        "x": 143.59413,
+        "y": 249.72,
+        "width": 28.21796,
+        "height": 29.68383
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-dino-tomic-green-greave-back",
+      "variantId": "series03-dino-tomic-green",
+      "slot": "greave-back",
+      "name": "Grève arrière argentée et sanglée",
+      "src": "/assets/user-variants/series03-dino-tomic-green/greave-back.png",
+      "bone": "legBackLower",
+      "z": 39,
+      "placement": {
+        "x": 77.62913,
+        "y": 273.66,
+        "width": 29.45427,
+        "height": 71.82
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-dino-tomic-green-greave-front",
+      "variantId": "series03-dino-tomic-green",
+      "slot": "greave-front",
+      "name": "Grève avant argentée et sanglée",
+      "src": "/assets/user-variants/series03-dino-tomic-green/greave-front.png",
+      "bone": "legFrontLower",
+      "z": 41,
+      "placement": {
+        "x": 148.71486,
+        "y": 273.66,
+        "width": 29.85775,
+        "height": 71.82
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-dino-tomic-green-foot-armor-back",
+      "variantId": "series03-dino-tomic-green",
+      "slot": "foot-armor-back",
+      "name": "Bande de cuir arrière",
+      "src": "/assets/user-variants/series03-dino-tomic-green/foot-armor-back.png",
+      "bone": "footBack",
+      "z": 44,
+      "placement": {
+        "x": 79.73244,
+        "y": 331.8,
+        "width": 20.79218,
+        "height": 20.79218
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-dino-tomic-green-foot-armor-front",
+      "variantId": "series03-dino-tomic-green",
+      "slot": "foot-armor-front",
+      "name": "Bande de cuir avant",
+      "src": "/assets/user-variants/series03-dino-tomic-green/foot-armor-front.png",
+      "bone": "footFront",
+      "z": 45,
+      "placement": {
+        "x": 155.47538,
+        "y": 331.8,
+        "width": 20.79218,
+        "height": 19.73941
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-dino-tomic-green-backpack",
+      "variantId": "series03-dino-tomic-green",
+      "slot": "backpack",
+      "name": "Trophée crânien sur support dorsal",
+      "src": "/assets/user-variants/series03-dino-tomic-green/backpack.png",
+      "bone": "torso",
+      "z": 6,
+      "placement": {
+        "x": 141.95336,
+        "y": 25.71,
+        "width": 46.35106,
+        "height": 92.34
+      },
+      "removable": true
+    }
+  ],
+  "weapons": [
+    {
+      "id": "user-series03-dino-tomic-green-weapon-1",
+      "label": "Canon d’épaule argenté ouvragé · Chasseur vert, armure argent gravé",
+      "family": "plasma-caster",
+      "character": "Chasseur vert, armure argent gravé",
+      "binding": {
+        "kind": "weapon",
+        "id": "plasma-caster"
+      },
+      "referenceIds": [
+        "series03-dino-tomic-green-ref"
+      ],
+      "sourceUrls": [],
+      "defaultAssetId": "user-series03-dino-tomic-green-weapon-1",
+      "visuals": [
+        {
+          "assetId": "user-series03-dino-tomic-green-weapon-1",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "single-component",
+      "note": "Adaptation de la référence utilisateur b96163c1de3b3b36c9dd048e893967ea.webp. Arme séparée du personnage ; surfaces cachées et petits détails reconstruits. Calage de travail.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    }
+  ],
+  "weaponAssets": [
+    {
+      "id": "user-series03-dino-tomic-green-weapon-1",
+      "src": "/assets/produced-arsenal/user-series03-dino-tomic-green-weapon-1.png",
+      "width": 148,
+      "height": 274,
+      "bounds": {
+        "x": 1,
+        "y": 1,
+        "width": 146,
+        "height": 273
+      },
+      "pivot": {
+        "x": 32.56,
+        "y": 249.34
+      },
+      "pivotStatus": "source-kit-grip-working-registration",
+      "registration": {
+        "anchor": "shoulder-cannon",
+        "rigPivot": {
+          "x": 161,
+          "y": 126
+        },
+        "longSideRigPx": 58,
+        "rotationDegrees": 0,
+        "status": "working-placement"
+      },
+      "sha256": "0d1c29783250b6053cf78e02159ce7eccf9b9bef5068182c4921207dd70f3ed7",
+      "bytes": 41747,
+      "referenceIds": [
+        "series03-dino-tomic-green-ref"
+      ],
+      "sourceUrls": [],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "muzzle": {
+        "x": 130.24,
+        "y": 41.1
+      }
+    }
+  ],
+  "verification": {
+    "id": "series03-dino-tomic-green",
+    "sourceKitSha256": "6583ea66b4cf6d121798c2396224bafb09758a1e7f187bfaf234606dd5699430",
+    "equipmentSources": {
+      "generated/series03-dino-tomic-green-gauntlet-back-registered.png": "dc79fa8c46a2da942e2d2d6c694c56e99af30c2f2a95d116032ca5881dc4fd1a",
+      "generated/series03-dino-tomic-green-gauntlet-front-registered.png": "dd5a339b3f8a0b3f3131ca6f4bbff7722d49b6bc6a5b52307aba60edcaa6ba59"
+    },
+    "fullCrop": [
+      20,
+      10,
+      373,
+      866
+    ],
+    "bodyCrop": [
+      412,
+      12,
+      373,
+      864
+    ],
+    "sourceBodySize": [
+      753,
+      1734
+    ],
+    "bodyPartCount": 15,
+    "bodyReconstructionMaxRGBAError": 0,
+    "gearCount": 19,
+    "weaponCount": 1,
+    "assets": [
+      {
+        "path": "public/assets/user-variants/series03-dino-tomic-green/head.png",
+        "width": 254,
+        "height": 386,
+        "sha256": "3aa0350ebb6a6002a2cfc2802ab7cadf37026cc3936d320bd898280867749a54",
+        "bytes": 155462,
+        "visiblePixels": 63182,
+        "transparentPixels": 34862,
+        "bounds": [
+          0,
+          0,
+          254,
+          386
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-dino-tomic-green/torso.png",
+        "width": 434,
+        "height": 585,
+        "sha256": "9372b8ae2d8d0a76fc935d6cd0945fc1e16a9adc1fb6b41ffb10e17fc8ba139d",
+        "bytes": 320552,
+        "visiblePixels": 155502,
+        "transparentPixels": 98388,
+        "bounds": [
+          0,
+          0,
+          434,
+          585
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-dino-tomic-green/pelvis.png",
+        "width": 362,
+        "height": 412,
+        "sha256": "8cbf900c3c1f717c2f8c78f027d25bfdaf0f8edf2be48364f3a09fdd85bba59d",
+        "bytes": 140787,
+        "visiblePixels": 71317,
+        "transparentPixels": 77827,
+        "bounds": [
+          0,
+          0,
+          362,
+          412
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-dino-tomic-green/upper-arm-back.png",
+        "width": 183,
+        "height": 335,
+        "sha256": "b1ccab780577766d501fe29a5e65383f7deb7f21d7f83a9fb673e279912ded3e",
+        "bytes": 54774,
+        "visiblePixels": 24229,
+        "transparentPixels": 37076,
+        "bounds": [
+          0,
+          0,
+          183,
+          335
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-dino-tomic-green/upper-arm-front.png",
+        "width": 180,
+        "height": 335,
+        "sha256": "fac545e5759c04510b3d029fa7a6a94d78432074871b7be9e40650124155cffb",
+        "bytes": 54759,
+        "visiblePixels": 23571,
+        "transparentPixels": 36729,
+        "bounds": [
+          0,
+          0,
+          180,
+          335
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-dino-tomic-green/forearm-back.png",
+        "width": 166,
+        "height": 317,
+        "sha256": "8cd22559a4fa7cbcd50e687ed59acd61af0b16bf6f587c322a911e10d80986b3",
+        "bytes": 55079,
+        "visiblePixels": 24677,
+        "transparentPixels": 27945,
+        "bounds": [
+          0,
+          0,
+          166,
+          317
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-dino-tomic-green/forearm-front.png",
+        "width": 166,
+        "height": 317,
+        "sha256": "b1e278899042cd9f9a904e85b4129e6c3fbf48cc6f877f12a7fab69e95c68c6e",
+        "bytes": 55214,
+        "visiblePixels": 24423,
+        "transparentPixels": 28199,
+        "bounds": [
+          0,
+          0,
+          166,
+          317
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-dino-tomic-green/hand-back.png",
+        "width": 130,
+        "height": 227,
+        "sha256": "5eb83bfd31cd6f6b0f7c1f0fa50a5caf90d9c0cbc55f0cc9d6e988b27a8ec84b",
+        "bytes": 43259,
+        "visiblePixels": 17207,
+        "transparentPixels": 12303,
+        "bounds": [
+          0,
+          0,
+          130,
+          227
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-dino-tomic-green/hand-front.png",
+        "width": 131,
+        "height": 227,
+        "sha256": "a49503d785bda43e073d6bbd3d36519fc30bd9518888ce5a1d2fcfe7c7b9d166",
+        "bytes": 43251,
+        "visiblePixels": 17373,
+        "transparentPixels": 12364,
+        "bounds": [
+          0,
+          0,
+          131,
+          227
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-dino-tomic-green/thigh-back.png",
+        "width": 153,
+        "height": 479,
+        "sha256": "9011c5af43362f2edb88cfafe04310db7755a46ed36ffbff5b0d941e685a263c",
+        "bytes": 111320,
+        "visiblePixels": 55674,
+        "transparentPixels": 17613,
+        "bounds": [
+          0,
+          0,
+          153,
+          479
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-dino-tomic-green/thigh-front.png",
+        "width": 154,
+        "height": 479,
+        "sha256": "7bb32cdcfa52b73855651a536c3334e977f3146c0767f0f9dca165bd8ae2f578",
+        "bytes": 112496,
+        "visiblePixels": 56184,
+        "transparentPixels": 17582,
+        "bounds": [
+          0,
+          0,
+          154,
+          479
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-dino-tomic-green/shin-back.png",
+        "width": 180,
+        "height": 501,
+        "sha256": "39a9c787867b7341713772fb17f182de02443217ca17fc9f450ab34f574c5b67",
+        "bytes": 105040,
+        "visiblePixels": 50690,
+        "transparentPixels": 39490,
+        "bounds": [
+          0,
+          0,
+          180,
+          501
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-dino-tomic-green/shin-front.png",
+        "width": 180,
+        "height": 501,
+        "sha256": "f27c3d742ae88c08fc300bb1563b418516755622ef95389e03e43ad3327162cc",
+        "bytes": 107327,
+        "visiblePixels": 51333,
+        "transparentPixels": 38847,
+        "bounds": [
+          0,
+          0,
+          180,
+          501
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-dino-tomic-green/foot-back.png",
+        "width": 193,
+        "height": 162,
+        "sha256": "93356f5cef730591e2aee4d436c60dd990d8cc09e4b7ab817b55da7a3feff814",
+        "bytes": 43495,
+        "visiblePixels": 18920,
+        "transparentPixels": 12346,
+        "bounds": [
+          0,
+          0,
+          193,
+          162
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-dino-tomic-green/foot-front.png",
+        "width": 191,
+        "height": 162,
+        "sha256": "2c5d15ab7a8b2ea0751c3f8a64f8ae7dcf003a03a1c2a110e2a13cc6afc0e85c",
+        "bytes": 44407,
+        "visiblePixels": 18752,
+        "transparentPixels": 12190,
+        "bounds": [
+          0,
+          0,
+          191,
+          162
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-dino-tomic-green/dreads.png",
+        "width": 261,
+        "height": 332,
+        "sha256": "fe9ed14d8a4bd410b957bdcc2322fbf9cc9897798b2db875f88372f0c1673716",
+        "bytes": 108542,
+        "visiblePixels": 42074,
+        "transparentPixels": 44578,
+        "bounds": [
+          0,
+          0,
+          261,
+          332
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-dino-tomic-green/facial-tendrils.png",
+        "width": 122,
+        "height": 154,
+        "sha256": "d7b3631f470ff13191605e63255f27567eb4f8018fd3eafdf017c378be8f96bf",
+        "bytes": 30481,
+        "visiblePixels": 10999,
+        "transparentPixels": 7789,
+        "bounds": [
+          0,
+          0,
+          122,
+          154
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-dino-tomic-green/chest-accent.png",
+        "width": 179,
+        "height": 222,
+        "sha256": "a0654036f46505d5f97c3724e5873441dfb343412dfb51469f97e1c9ec411011",
+        "bytes": 42575,
+        "visiblePixels": 12787,
+        "transparentPixels": 26951,
+        "bounds": [
+          0,
+          0,
+          179,
+          222
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-dino-tomic-green/shoulder-front.png",
+        "width": 216,
+        "height": 268,
+        "sha256": "6f3510d35acb420edf58ed50a475a20396d2f94dbf23a169daa2d72fb403c982",
+        "bytes": 96049,
+        "visiblePixels": 34066,
+        "transparentPixels": 23822,
+        "bounds": [
+          0,
+          0,
+          216,
+          268
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-dino-tomic-green/gauntlet-back.png",
+        "width": 109,
+        "height": 159,
+        "sha256": "9bebfae638cc7f8b59d8ace9e4c26717efb7ff6ba41232353cb5a9dd9c4926c8",
+        "bytes": 35693,
+        "visiblePixels": 11460,
+        "transparentPixels": 5871,
+        "bounds": [
+          0,
+          0,
+          109,
+          159
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-dino-tomic-green/gauntlet-front.png",
+        "width": 80,
+        "height": 160,
+        "sha256": "29192e11693d5b2452a86f0ad3c93ca97b80c23a98335efa7f0347e6fa79a6c4",
+        "bytes": 31086,
+        "visiblePixels": 9975,
+        "transparentPixels": 2825,
+        "bounds": [
+          0,
+          0,
+          80,
+          160
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-dino-tomic-green/belt.png",
+        "width": 174,
+        "height": 141,
+        "sha256": "c44f1ac4ae46652315bf40ca2d9108b3db504381380701d61011fa0a7a561e2e",
+        "bytes": 54420,
+        "visiblePixels": 17835,
+        "transparentPixels": 6699,
+        "bounds": [
+          0,
+          0,
+          174,
+          141
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-dino-tomic-green/loincloth.png",
+        "width": 168,
+        "height": 175,
+        "sha256": "e75ab0e7f38b8482b8f5ec4589b7eb6e784cad99090084892c9e823354098aff",
+        "bytes": 51101,
+        "visiblePixels": 23828,
+        "transparentPixels": 5572,
+        "bounds": [
+          0,
+          0,
+          168,
+          175
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-dino-tomic-green/thigh-clothing-back.png",
+        "width": 115,
+        "height": 170,
+        "sha256": "feeb547c6d6cc4175acdb50553a5e1b7cd723399525472f1ba69ef36acb0e253",
+        "bytes": 37936,
+        "visiblePixels": 10558,
+        "transparentPixels": 8992,
+        "bounds": [
+          0,
+          0,
+          115,
+          170
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-dino-tomic-green/thigh-clothing-front.png",
+        "width": 114,
+        "height": 170,
+        "sha256": "1c7f82a671257e9f74503d4133158dd9a85cf3885373c3c338a1cf18e376eea3",
+        "bytes": 39106,
+        "visiblePixels": 10763,
+        "transparentPixels": 8617,
+        "bounds": [
+          0,
+          0,
+          114,
+          170
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-dino-tomic-green/thigh-armor-back.png",
+        "width": 122,
+        "height": 196,
+        "sha256": "fb05d0b234540e69a9a36ff106773c9228bce00d836b3aa780c9c441078d7b0d",
+        "bytes": 47927,
+        "visiblePixels": 16904,
+        "transparentPixels": 7008,
+        "bounds": [
+          0,
+          0,
+          122,
+          196
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-dino-tomic-green/thigh-armor-front.png",
+        "width": 118,
+        "height": 191,
+        "sha256": "5a77879f5cea7b22ba5dbf8f128a93a3d2ce40f90e5f8528654e8db06dd01456",
+        "bytes": 48582,
+        "visiblePixels": 16790,
+        "transparentPixels": 5748,
+        "bounds": [
+          0,
+          0,
+          118,
+          191
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-dino-tomic-green/knee-back.png",
+        "width": 76,
+        "height": 81,
+        "sha256": "33a0c42a16eaf1797ce52cc6c9cf74b0d8eddff37cbc807434c9843c59deaaf1",
+        "bytes": 14094,
+        "visiblePixels": 4753,
+        "transparentPixels": 1403,
+        "bounds": [
+          0,
+          0,
+          76,
+          81
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-dino-tomic-green/knee-front.png",
+        "width": 77,
+        "height": 81,
+        "sha256": "9c5a3500313b8fe6ef20b8387dd9a8c2c98af026746fdbbab0354a76b7800620",
+        "bytes": 14740,
+        "visiblePixels": 4894,
+        "transparentPixels": 1343,
+        "bounds": [
+          0,
+          0,
+          77,
+          81
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-dino-tomic-green/greave-back.png",
+        "width": 73,
+        "height": 178,
+        "sha256": "d0eda88f86003e6db2fed067d259f367ad817a062d347f12f0dac49f2bc167e4",
+        "bytes": 27944,
+        "visiblePixels": 9730,
+        "transparentPixels": 3264,
+        "bounds": [
+          0,
+          0,
+          73,
+          178
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-dino-tomic-green/greave-front.png",
+        "width": 74,
+        "height": 178,
+        "sha256": "628fbc0d152d507e3c1666d81b08536f21136fbc5cbaaef4d7bda217f35bc468",
+        "bytes": 27954,
+        "visiblePixels": 9745,
+        "transparentPixels": 3427,
+        "bounds": [
+          0,
+          0,
+          74,
+          178
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-dino-tomic-green/foot-armor-back.png",
+        "width": 77,
+        "height": 77,
+        "sha256": "34168813421ee9319cff741e1f134dd36166c7467055d6c0120a33918fab3914",
+        "bytes": 12265,
+        "visiblePixels": 4675,
+        "transparentPixels": 1254,
+        "bounds": [
+          0,
+          0,
+          77,
+          77
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-dino-tomic-green/foot-armor-front.png",
+        "width": 79,
+        "height": 75,
+        "sha256": "2c49807f9f3acfe3ad9dc0f80c62c8f110d8e474ce1ced4f93fa61faa084b07b",
+        "bytes": 12171,
+        "visiblePixels": 4666,
+        "transparentPixels": 1259,
+        "bounds": [
+          0,
+          0,
+          79,
+          75
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-dino-tomic-green/backpack.png",
+        "width": 128,
+        "height": 255,
+        "sha256": "992a47349458c1057ea4a40cd2c3bb515e399fe880ac485fc30a6eebf7a7775d",
+        "bytes": 35860,
+        "visiblePixels": 10797,
+        "transparentPixels": 21843,
+        "bounds": [
+          0,
+          0,
+          128,
+          255
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-dino-tomic-green/full.png",
+        "width": 1024,
+        "height": 1536,
+        "sha256": "00b02a69c4635df69a5e1d7599d59b1c23ea0a465618dcd36ba52f983ff0fda3",
+        "bytes": 1182577,
+        "visiblePixels": 466481,
+        "transparentPixels": 1106383,
+        "bounds": [
+          215,
+          85,
+          809,
+          1464
+        ]
+      },
+      {
+        "path": "public/assets/produced-arsenal/user-series03-dino-tomic-green-weapon-1.png",
+        "width": 148,
+        "height": 274,
+        "sha256": "0d1c29783250b6053cf78e02159ce7eccf9b9bef5068182c4921207dd70f3ed7",
+        "bytes": 41747,
+        "visiblePixels": 13512,
+        "transparentPixels": 27040,
+        "bounds": [
+          0,
+          0,
+          148,
+          274
+        ]
+      }
+    ],
+    "artStatus": "generated-unvalidated",
+    "canonicalFidelity": "not-certified-1-to-1",
+    "bodyHandSideBoundary": 0.19,
+    "series": "series03",
+    "sourceReferenceSha256": "45c97e22cb0451ceb145b4c1b2c6dd07b212f9f6c16f7039f6f482a997ddffcd",
+    "layoutSha256": "493fa45e31ac5f134af5688729f20454fe4f3daf2204ef6dc8d9d5433d87648b",
+    "inventorySubjectSha256": "3d442339190fa5cb2c94d35a38ba05e26c75d44489b009d658942a230f9233b1",
+    "sourceBodyOverride": {
+      "path": "production/user-variants-series03/generated/series03-dino-tomic-green-body.png",
+      "sha256": "ec782b179468c5f7453802aa28abc92070d39f4010336db40a3dfff464f12ce3"
+    }
+  }
+}

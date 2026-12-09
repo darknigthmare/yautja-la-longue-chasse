@@ -1,0 +1,85 @@
+{
+  "date": "2026-12-09",
+  "checkoutCommit": "8ede58f567779ba1f728babbff3266a0b33d5d14",
+  "workingTreeChanges": true,
+  "scope": "Local browser regression of the real desktop GameClient; script changes only. Native scenes, movement, transitions, reducers and writer are not replaced. Gamepad input is controlled by the original harness.",
+  "overall": "incomplete-renderer-crash",
+  "browserVersion": "158.0.8127.0",
+  "passedScenarios": 12,
+  "failedScenarios": 1,
+  "reachedScenarios": 13,
+  "firstFailure": {
+    "name": "Seven physical rooms and six existing services preserve their room and return position",
+    "passed": false,
+    "message": "locator.click: Target crashed \nCall log:\n\u001b[2m  - waiting for locator('[data-interior-interact]')\u001b[22m\n"
+  },
+  "runtimeJavaScriptErrors": [],
+  "missingDuringRun": [
+    "/game/ship-interior/v21/console-navigation.webp"
+  ],
+  "missingAssetRestoredAfterRun": {
+    "path": "public/game/ship-interior/v21/console-navigation.webp",
+    "sha256": "64091fd62bc94577fe85fe152bd64dba7cea9933eafc5a148042d1e763adbb2a",
+    "bytes": 126112
+  },
+  "doorConfirmation": [
+    {
+      "room": "hangar",
+      "targetRoom": "soins",
+      "x": 180.37,
+      "y": 637.81,
+      "distance": 52.44533344350096,
+      "interactionReach": 64
+    }
+  ],
+  "walking": {
+    "samples": 530,
+    "rooms": [
+      "hangar",
+      "soins",
+      "trophees",
+      "archives",
+      "conseil"
+    ],
+    "transitions": [
+      {
+        "purpose": "soins-to-conseil",
+        "rooms": [
+          "soins",
+          "trophees",
+          "archives",
+          "conseil"
+        ],
+        "samples": 228
+      }
+    ]
+  },
+  "before": {
+    "passedScenarios": 6,
+    "failure": {
+      "name": "Choosing a room hands focus to walking and a fresh key interrupts the guided route",
+      "passed": false,
+      "message": "A direction must take control from the room route without another floor click"
+    },
+    "sourceScriptSha256": "bc179b8316595502c521244e9f51629b3f892140f1c3c9743238518a6ac9d649"
+  },
+  "afterSourceSha256": {
+    "scripts/qa-clan-ship-browser.mjs": "491767cb714fa0007eee02d8d3e9bdad86248bfad09dc1c0eb9a51ca3bd673b9",
+    "app/game/GameClient.tsx": "36303de6cd6894567cd076279cb8eaefdfa1bb7bca607058b8ba40fbe7ffebc0",
+    "app/game/ClanShipInterior.tsx": "d6da49bbfc3d61fa536de15ecefebc7c184bc1a44b1efe209ce8bf4fbffd9e82",
+    "app/game/ClanShipHub.tsx": "a99d005fd6061e00a6a8591cbc043e8df4777f06f3d655ecd59992fe2912ae3a",
+    "app/game/systems/clanShipInterior.ts": "3621ce6e04f8a20a3ada7058b540c5964d9d194e70f723fcf3371e1576d79219",
+    "app/game/systems/clanShipDocking.ts": "6b884c585170865a8c621e4d43f7ab6876fa9901a63de2065658231a80e26c8b",
+    "desktop/vite.config.ts": "9841936593273e14d4d246856412c8ad81ad386be15cab7aa8f82d37058ed2be",
+    "package-lock.json": "402954cd546ed76dfb48ef1e7c41685ff882ff943cb58db45cb09a74b1dc2a87"
+  },
+  "lint": "passed",
+  "command": "CHROMIUM_EXECUTABLE=/tmp/chromium CLAN_SHIP_QA_OUTPUT=outputs/qa-clan-ship-20261209-after node scripts/qa-clan-ship-browser.mjs",
+  "limits": [
+    "12 completed scenarios do not certify the full suite.",
+    "The renderer crashed during scenario 13; no specific crash cause is asserted.",
+    "One image was absent in this sparse checkout during the run, restored afterward without a fresh browser rerun.",
+    "Five historical rooms were physically observed; neither all seven historical rooms nor the two added facilities are qualified by this incomplete run.",
+    "No gameplay runtime or artistic validation is changed by the harness correction."
+  ]
+}

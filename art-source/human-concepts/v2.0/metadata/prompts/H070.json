@@ -1,0 +1,40 @@
+{
+  "id": "H070",
+  "mode": "built-in image_gen",
+  "full_body": "Use case: historical-scene. ONE individual vertical2:3 full-body casting photograph of Zofia Brzezińska, original Polish textile mechanic age29 from Łódź circa1892. Medium height, broad sturdy working shoulders and average body, very fair freckled skin with faint machine-oil smudges, heart-shaped face, firm jaw, alert gray-blue eyes, straight dark blonde hair tightly pinned into low bun, concentrated unsmiling but hopeful expression. Plausible late-Victorian industrial working clothing: modest high-neck cream blouse with rolled practical sleeves, dark fitted wool waistcoat, long plain navy skirt above sturdy lace-up leather ankle boots, heavy dark work apron with tool pockets. Plain nineteenth-century adjustable monkey wrench with screw handle held lowered, unlit small period oil lantern at other hand, closed leather notebook in apron pocket, small polished wooden loom shuttle on belt. Entire head and both feet fully visible with generous margins, equipment entirely inside, neutral three-quarter standing pose, anatomically correct hands. Cinematic photorealistic survival-game casting, real pores, believable cotton wool metal oil wear. Simple dark olive-gray studio backdrop, soft readable side light and subtle ground shadow. No modern power tools or LEDs, no goggles on face, no fantasy, no celebrity, no text/logo/watermark/border/collage, no extra people or gore.",
+  "portrait": "Use case: identity-preserve. ONE individual square1:1 head-and-shoulders portrait of exactly Zofia Brzezińska from reference, Polish textile mechanic aged29 circa1892. Preserve fair freckled skin, heart-shaped face, firm jaw, gray-blue eyes, pinned dark blonde hair bun, slight oil smudges, modest high-neck cream blouse and dark wool waistcoat. Concentrated unsmiling hopeful expression, eye-level slightly three-quarter portrait. Entire hair and head inside frame with margin, shoulders and upper chest crop, natural pores and textile fibers, no glamour makeup. Same cinematic photorealism, plain dark olive-gray studio backdrop and soft readable side light. No identity or age change, no modern details, no text/logo/watermark/border/collage or other person.",
+  "revision_v2": {
+    "armed_at_selection": true,
+    "primary_weapon": "Revolver",
+    "edits": [
+      {
+        "id": "H070",
+        "status": "complete",
+        "mode": "built-in image_gen",
+        "prompt": "Use case: identity-preserve; precise-object-edit. Asset type: individual full-body realistic character casting photograph for a fictional science-fiction hunting reserve game. Input image 1 is the full-body EDIT TARGET. Input image 2 is the SAME PERSON'S portrait, an identity reference only. Subject: Zofia Brzezińska, a 29-year-old textile mechanic and armed clandestine courier, Łódź circa 1892. Primary request: Move only the wrench from her hand to the existing apron tool pocket, and put a plain historically credible late-nineteenth-century small revolver in that now free lowered hand, muzzle safely down, finger outside trigger guard. Worn blued steel and dark wooden grip, simple visible cylinder, no modern polymer, no optics. Keep the oil lantern in the other hand and all upper clothing exactly. Invariants: preserve rigorously the exact recognizable face, facial proportions, age, skin tone, hair, facial hair, eye direction, build, height, clothing colors, upper torso garments, worn textures, footwear, stance and quiet dark olive-grey studio backdrop from the edit target. The second image confirms the identical face and upper clothing; do not turn this into a portrait. Change only the necessary lowered hand position and weapon/tool placement described above, concentrated below the waist; preserve the existing upper composition. Full body from top of hair or hat through both complete feet visible with margins, a single person centered, vertical 2:3 composition. Same photorealistic cinematic studio light. Normal human anatomy, exactly two arms and two hands. No other characters, no collage, no labels, no captions, no text, no logo, no border, no blood, no action scene. The visible weapon establishes a credible armed warrior while preserving this person's existing identity.",
+        "referenced_image_paths": [
+          "/workspace/scratch/6ac184d37189/recovered_warriors/extracted_v1/full_body/H070_full_body.png",
+          "/workspace/scratch/6ac184d37189/recovered_warriors/extracted_v1/portraits/H070_portrait.png"
+        ],
+        "portrait_preserved": true,
+        "generated_source": "/workspace/scratch/6ac184d37189/generated_images/exec-1ef47290-70da-4503-886e-e82b9dc874f7.png",
+        "output_path": "/workspace/scratch/6ac184d37189/output/human_warriors/full_body/H070_full_body.png",
+        "output_relative_path": "full_body/H070_full_body.png",
+        "width": 1024,
+        "height": 1536,
+        "bytes": 1951553,
+        "sha256": "ba0469b6105812a6b9a38e9eca1daf9d7d7824145a539fb419ac81bc35473f53",
+        "visual_review": {
+          "passed": true,
+          "note": "Revolver à barillet visible tenu bas; clé rangée dans la poche du tablier et lanterne conservée. Visage, cheveux, blouse et gilet cohérents avec portrait initial. Cadrage tête et deux pieds complets.",
+          "identity_checked_against_original_portrait": true,
+          "weapon_visible": true,
+          "full_body_uncropped": true
+        },
+        "completed_at": "2026-09-16T20:16:11.889260+00:00"
+      }
+    ],
+    "full_body_current": "full_body/H070_full_body.png",
+    "portrait_current": "portraits/H070_portrait.png"
+  }
+}

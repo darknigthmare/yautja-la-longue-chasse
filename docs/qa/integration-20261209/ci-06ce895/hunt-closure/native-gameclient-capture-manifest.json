@@ -1,0 +1,134 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "06ce89577d40f76aca8a8afa3aa1e5c37ef7e286",
+  "workflowRunId": 48303455645,
+  "jobId": 148301558902,
+  "artifactId": 16284759361,
+  "zipSha256": "707bcaafc124f3a1390761b1bec5849b7a297139ab613170b57ce449a690579f",
+  "zipBytes": 12715581,
+  "expiresAtUtc": "2027-01-08T12:42:41Z",
+  "retainedLocalZip": "/tmp/hunt-native-gameclient-06ce895.zip",
+  "captureFilesArchivedInGit": false,
+  "verification": "All 17 native PNG files were read from the verified original ZIP; byte counts, SHA-256 and IHDR dimensions match the raw report. This does not constitute artistic approval.",
+  "captures": [
+    {
+      "file": "01-field-before-work.png",
+      "bytes": 1064423,
+      "sha256": "910380d560332a1df5e1ac949c6a50d84658ca0df1a892306a19588c34d2768e",
+      "width": 1280,
+      "height": 1496
+    },
+    {
+      "file": "01b-native-active-flay-stroke.png",
+      "bytes": 1057127,
+      "sha256": "0a34457893734bb5cb81e0657d6df011d43abe8121cbb132778d654fea0a78fe",
+      "width": 1280,
+      "height": 1496
+    },
+    {
+      "file": "02-restored-flay-paused.png",
+      "bytes": 720327,
+      "sha256": "1c7819733a85ea695fee213b5c9b6473b8c7146e975cbb59fa068c03e806663c",
+      "width": 1280,
+      "height": 1406
+    },
+    {
+      "file": "03a-native-active-hide-work.png",
+      "bytes": 205538,
+      "sha256": "ee2f8f8ed2bb53c9458b87a5e668c501b8824db3feafaa4eed273cad64140ce8",
+      "width": 320,
+      "height": 1257
+    },
+    {
+      "file": "03-native-harvest-complete.png",
+      "bytes": 183086,
+      "sha256": "5c9da6e9443f433fa83e1759e3e20ea20eea5a4310e705ed0789928d9d14832d",
+      "width": 320,
+      "height": 1257
+    },
+    {
+      "file": "04-recovered-native-field-pack.png",
+      "bytes": 119125,
+      "sha256": "a4a152d3253f70fced0f5cd75f82fffb879b8936048a9cfa578666ce8e994b3c",
+      "width": 320,
+      "height": 1079
+    },
+    {
+      "file": "05-field-menu-390.png",
+      "bytes": 204926,
+      "sha256": "da221bdcd5ecbaf85e9259cbad3c5d081368aaddb2d1df83999e6d0ca5b2ac7c",
+      "width": 390,
+      "height": 1241
+    },
+    {
+      "file": "05-field-menu-320.png",
+      "bytes": 167677,
+      "sha256": "da9a8d886553dd8700accc29028f4d332f0f7e44b48ae40a2738417f0250d79a",
+      "width": 320,
+      "height": 1257
+    },
+    {
+      "file": "06-native-field-settlement.png",
+      "bytes": 609814,
+      "sha256": "5c95a7f0866d8b8331e79501a45125341f387bba87b6b0f100eb2cb30b01fa60",
+      "width": 1280,
+      "height": 917
+    },
+    {
+      "file": "07-native-conserved-part.png",
+      "bytes": 725576,
+      "sha256": "60511c1cc078531e2ecdd73cfd84ca5025d492853d90cf0f335c5123ecb4fc7a",
+      "width": 1280,
+      "height": 1718
+    },
+    {
+      "file": "08-canopy-canonical-insertion.png",
+      "bytes": 1090461,
+      "sha256": "a2665c612b077bca2ecf19205ce3ee1c5a63157b29129698db4d00335b718c87",
+      "width": 1280,
+      "height": 1450
+    },
+    {
+      "file": "08b-native-entry-canopy-hud.png",
+      "bytes": 1151685,
+      "sha256": "729f7ae02c31e6ab5ff785692cd9cbcb39e430bb7fc7ab2f265ed22696f04b26",
+      "width": 1280,
+      "height": 1554
+    },
+    {
+      "file": "09-first-native-rest.png",
+      "bytes": 1182820,
+      "sha256": "3a130aaec0d3591a705dfa47ee8516723e05946b8a7c9a655d7a407787580d3f",
+      "width": 1280,
+      "height": 1554
+    },
+    {
+      "file": "10-pendulum-restored-paused.png",
+      "bytes": 763029,
+      "sha256": "06309cba661d4e664f650e7689f6687ef3afe0945912e0e2afa544427bcf64ec",
+      "width": 1280,
+      "height": 1389
+    },
+    {
+      "file": "11-native-pumped-pendulum.png",
+      "bytes": 1199893,
+      "sha256": "2618c4232b39cb5e870691c3f8100342b64ff1ffac6ba15eebb072af90b94b4e",
+      "width": 1280,
+      "height": 1554
+    },
+    {
+      "file": "12-release-grace-restored.png",
+      "bytes": 787067,
+      "sha256": "33446dc89d8208d959b00c0ad7ed058f30ee6a01919405521d841c9c08324654",
+      "width": 1280,
+      "height": 1389
+    },
+    {
+      "file": "13-native-next-vine-caught.png",
+      "bytes": 1293140,
+      "sha256": "0b1a869c97d7a84e4ae5992a06428c1a49f43545614d75275a26829144c9f44d",
+      "width": 1280,
+      "height": 1554
+    }
+  ]
+}

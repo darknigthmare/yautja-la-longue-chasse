@@ -228,7 +228,7 @@ test("HuntCanvas carries and extracts the acquired trophy identity", async () =>
   assert.match(source, /partId: mission\.trophy\.partId/);
   assert.match(
     source,
-    /drawClaimedTrophyLayers\(context, assets, frame, state\.trophyClaim\)/,
+    /drawClaimedTrophyLayers\(context, assets, frame, state\.trophyClaim, state\)/,
   );
   assert.match(
     source,

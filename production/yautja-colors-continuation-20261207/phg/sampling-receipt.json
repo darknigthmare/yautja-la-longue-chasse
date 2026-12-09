@@ -1,0 +1,3530 @@
+{
+  "schemaVersion": 1,
+  "method": "opaque-pixel-weighted-clusters-v2",
+  "samplerSha256": "89e834d50f8377b213867ac9b000933f8a9bd1f7683accdeb10dab4f582b00a3",
+  "pythonLibraries": {
+    "Pillow": "13.0.0",
+    "numpy": "2.3.5"
+  },
+  "extendedSamplerSha256": "55c9d41df0772e9f8f065bfcc4b458b8eb1903ba8422db14e76c4cd9315459d8",
+  "extendedMethod": "opaque-perceptual-pigments-v1",
+  "selectionPreparationScriptSha256": "e4b1c60d21a2eb85f4957c8af90227cd648f9c3929bc7f8df5b2a38dbc03de78",
+  "selectionManifestSha256": "0aeab9ccc24bdb1b568058719f410305ce95b0bcf6a056d322e3e9bd7f1b4309",
+  "baselineReferenceSha256": "53fc135e62c29d3664353a544077e204216886298d51af722401ba9f384ad324",
+  "reviewDecisionsSha256": "79fe6f76d767a3f379863af8b030d6f83589626b8e5b1a211856736f29daa94f",
+  "continuationScriptSha256": "4a781188fe1489be9f84399a698173ae502ce8c50c6d589c6c553593f65e40f7",
+  "archiveCombinationLedgerSha256": "5cb72f90ccf2d6ed52e02fc2a6d1cd24e7492ab92f68a747b8db738fa50e29d1",
+  "archiveCombinationLedgerEntry": "YAUTJA_PHG_RECONSTRUIT_156/DREADS_COMBINAISONS.json",
+  "paletteCount": 19,
+  "sampleCount": 55,
+  "extraPigmentCount": 113,
+  "byResolution": {
+    "unresolved-name-image-link": 58,
+    "sampled-reference-art": 4,
+    "mapped-existing-reconstruction": 8,
+    "unresolved-official-name-and-image": 1,
+    "unresolved-pattern-and-pigment-reference": 9,
+    "sampled-character-concept": 6
+  },
+  "samples": [
+    {
+      "paletteId": "phg-continuation-dreads-brown-silver",
+      "sampleId": "dreads",
+      "assetId": "dread_brun",
+      "sourceArchive": "YAUTJA_PHG_PEAUX_DREADS_PARURES_04_SUR_04.zip",
+      "sourceEntry": "YAUTJA_PHG_RECONSTRUIT_156/textures/dreadlocks/dread_brun.png",
+      "sourceSha256": "2f5aaa3d10343b827132760f86e71a7676a066bfb976cfc083336d87130c4557",
+      "expectedSha256": "2f5aaa3d10343b827132760f86e71a7676a066bfb976cfc083336d87130c4557",
+      "sourceHashMatchesCatalogue": true,
+      "colors": {
+        "primary": "#4f372a",
+        "secondary": "#422c21",
+        "accent": "#715e4f"
+      },
+      "pigments": [
+        {
+          "hex": "#22130b",
+          "sampledShare": 0.002137
+        }
+      ],
+      "extraPigmentCount": 1,
+      "width": 1254,
+      "height": 1254,
+      "alphaThreshold": 224,
+      "eligibleOpaquePixels": 1572516,
+      "sampledOpaquePixels": 32761
+    },
+    {
+      "paletteId": "phg-continuation-dreads-brown-silver",
+      "sampleId": "rings",
+      "assetId": "anneau_argent_brosse",
+      "sourceArchive": "YAUTJA_PHG_PEAUX_DREADS_PARURES_04_SUR_04.zip",
+      "sourceEntry": "YAUTJA_PHG_RECONSTRUIT_156/textures/anneaux/anneau_argent_brosse.png",
+      "sourceSha256": "5c1e0d62527fd5ae25746c9ebd99f7c605dc34c5c282dc0eaa0f44b79bbe799c",
+      "expectedSha256": "5c1e0d62527fd5ae25746c9ebd99f7c605dc34c5c282dc0eaa0f44b79bbe799c",
+      "sourceHashMatchesCatalogue": true,
+      "colors": {
+        "primary": "#b3b3b3",
+        "secondary": "#8a898a",
+        "accent": "#dededd"
+      },
+      "pigments": [],
+      "extraPigmentCount": 0,
+      "width": 1254,
+      "height": 1254,
+      "alphaThreshold": 224,
+      "eligibleOpaquePixels": 1572516,
+      "sampledOpaquePixels": 32761
+    },
+    {
+      "paletteId": "phg-continuation-dreads-marbled-bronze",
+      "sampleId": "dreads",
+      "assetId": "dread_marbre_gris_noir",
+      "sourceArchive": "YAUTJA_PHG_PEAUX_DREADS_PARURES_01_SUR_04.zip",
+      "sourceEntry": "YAUTJA_PHG_RECONSTRUIT_156/textures/dreadlocks/dread_marbre_gris_noir.png",
+      "sourceSha256": "0a0b2b1e1f9f5949be2648241dd957bbc802e9d87d180cc83dea9b731c944df8",
+      "expectedSha256": "0a0b2b1e1f9f5949be2648241dd957bbc802e9d87d180cc83dea9b731c944df8",
+      "sourceHashMatchesCatalogue": true,
+      "colors": {
+        "primary": "#3c3a3c",
+        "secondary": "#141215",
+        "accent": "#696666"
+      },
+      "pigments": [],
+      "extraPigmentCount": 0,
+      "width": 1254,
+      "height": 1254,
+      "alphaThreshold": 224,
+      "eligibleOpaquePixels": 1572516,
+      "sampledOpaquePixels": 32761
+    },
+    {
+      "paletteId": "phg-continuation-dreads-marbled-bronze",
+      "sampleId": "rings",
+      "assetId": "anneau_bronze_vieilli",
+      "sourceArchive": "YAUTJA_PHG_PEAUX_DREADS_PARURES_03_SUR_04.zip",
+      "sourceEntry": "YAUTJA_PHG_RECONSTRUIT_156/textures/anneaux/anneau_bronze_vieilli.png",
+      "sourceSha256": "12a16f90127e4c7f7d651cf6c1745f6c83357731c8cac6c7209ab7568d5a1f91",
+      "expectedSha256": "12a16f90127e4c7f7d651cf6c1745f6c83357731c8cac6c7209ab7568d5a1f91",
+      "sourceHashMatchesCatalogue": true,
+      "colors": {
+        "primary": "#6c4c2c",
+        "secondary": "#563d25",
+        "accent": "#b2854e"
+      },
+      "pigments": [
+        {
+          "hex": "#926c3e",
+          "sampledShare": 0.106315
+        }
+      ],
+      "extraPigmentCount": 1,
+      "width": 1254,
+      "height": 1254,
+      "alphaThreshold": 224,
+      "eligibleOpaquePixels": 1572516,
+      "sampledOpaquePixels": 32761
+    },
+    {
+      "paletteId": "phg-continuation-dreads-banded-red",
+      "sampleId": "dreads",
+      "assetId": "dread_annele_gris_noir",
+      "sourceArchive": "YAUTJA_PHG_PEAUX_DREADS_PARURES_03_SUR_04.zip",
+      "sourceEntry": "YAUTJA_PHG_RECONSTRUIT_156/textures/dreadlocks/dread_annele_gris_noir.png",
+      "sourceSha256": "573771cd86e32f22717d57305c850270dec1610d41dbafc1906267eb8d827c90",
+      "expectedSha256": "573771cd86e32f22717d57305c850270dec1610d41dbafc1906267eb8d827c90",
+      "sourceHashMatchesCatalogue": true,
+      "colors": {
+        "primary": "#252425",
+        "secondary": "#141314",
+        "accent": "#7f7d7a"
+      },
+      "pigments": [
+        {
+          "hex": "#4f4b49",
+          "sampledShare": 0.090199
+        }
+      ],
+      "extraPigmentCount": 1,
+      "width": 1254,
+      "height": 1254,
+      "alphaThreshold": 224,
+      "eligibleOpaquePixels": 1572516,
+      "sampledOpaquePixels": 32761
+    },
+    {
+      "paletteId": "phg-continuation-dreads-banded-red",
+      "sampleId": "rings",
+      "assetId": "anneau_rouge_emaille",
+      "sourceArchive": "YAUTJA_PHG_PEAUX_DREADS_PARURES_03_SUR_04.zip",
+      "sourceEntry": "YAUTJA_PHG_RECONSTRUIT_156/textures/anneaux/anneau_rouge_emaille.png",
+      "sourceSha256": "331ea8d33f4e29758136b5428700e12cf8250283c613f959109031cc7fe9bfdb",
+      "expectedSha256": "331ea8d33f4e29758136b5428700e12cf8250283c613f959109031cc7fe9bfdb",
+      "sourceHashMatchesCatalogue": true,
+      "colors": {
+        "primary": "#680f0e",
+        "secondary": "#420303",
+        "accent": "#801f1c"
+      },
+      "pigments": [
+        {
+          "hex": "#a23831",
+          "sampledShare": 0.005952
+        },
+        {
+          "hex": "#7c312d",
+          "sampledShare": 0.002747
+        },
+        {
+          "hex": "#2f0403",
+          "sampledShare": 0.002778
+        }
+      ],
+      "extraPigmentCount": 3,
+      "width": 1254,
+      "height": 1254,
+      "alphaThreshold": 224,
+      "eligibleOpaquePixels": 1572516,
+      "sampledOpaquePixels": 32761
+    },
+    {
+      "paletteId": "phg-continuation-dreads-green-bronze",
+      "sampleId": "dreads",
+      "assetId": "dread_vert",
+      "sourceArchive": "YAUTJA_PHG_PEAUX_DREADS_PARURES_03_SUR_04.zip",
+      "sourceEntry": "YAUTJA_PHG_RECONSTRUIT_156/textures/dreadlocks/dread_vert.png",
+      "sourceSha256": "9bba74d78d3b394df86dc7f590a1cd9a0dbd8574f08fba5961694224f1228f19",
+      "expectedSha256": "9bba74d78d3b394df86dc7f590a1cd9a0dbd8574f08fba5961694224f1228f19",
+      "sourceHashMatchesCatalogue": true,
+      "colors": {
+        "primary": "#66693d",
+        "secondary": "#56582e",
+        "accent": "#7f8256"
+      },
+      "pigments": [
+        {
+          "hex": "#373918",
+          "sampledShare": 0.013583
+        }
+      ],
+      "extraPigmentCount": 1,
+      "width": 1254,
+      "height": 1254,
+      "alphaThreshold": 224,
+      "eligibleOpaquePixels": 1572516,
+      "sampledOpaquePixels": 32761
+    },
+    {
+      "paletteId": "phg-continuation-dreads-green-bronze",
+      "sampleId": "rings",
+      "assetId": "anneau_bronze_vieilli",
+      "sourceArchive": "YAUTJA_PHG_PEAUX_DREADS_PARURES_03_SUR_04.zip",
+      "sourceEntry": "YAUTJA_PHG_RECONSTRUIT_156/textures/anneaux/anneau_bronze_vieilli.png",
+      "sourceSha256": "12a16f90127e4c7f7d651cf6c1745f6c83357731c8cac6c7209ab7568d5a1f91",
+      "expectedSha256": "12a16f90127e4c7f7d651cf6c1745f6c83357731c8cac6c7209ab7568d5a1f91",
+      "sourceHashMatchesCatalogue": true,
+      "colors": {
+        "primary": "#6c4c2c",
+        "secondary": "#563d25",
+        "accent": "#b2854e"
+      },
+      "pigments": [
+        {
+          "hex": "#926c3e",
+          "sampledShare": 0.106315
+        }
+      ],
+      "extraPigmentCount": 1,
+      "width": 1254,
+      "height": 1254,
+      "alphaThreshold": 224,
+      "eligibleOpaquePixels": 1572516,
+      "sampledOpaquePixels": 32761
+    },
+    {
+      "paletteId": "phg-continuation-dreads-marbled-orange-silver",
+      "sampleId": "dreads",
+      "assetId": "dread_marbre_orange_noir",
+      "sourceArchive": "YAUTJA_PHG_PEAUX_DREADS_PARURES_02_SUR_04.zip",
+      "sourceEntry": "YAUTJA_PHG_RECONSTRUIT_156/textures/dreadlocks/dread_marbre_orange_noir.png",
+      "sourceSha256": "54931cd2fa7519a4b25a6ed43bc8546a03e562e5b19e463b41ef878b2829123b",
+      "expectedSha256": "54931cd2fa7519a4b25a6ed43bc8546a03e562e5b19e463b41ef878b2829123b",
+      "sourceHashMatchesCatalogue": true,
+      "colors": {
+        "primary": "#2d211b",
+        "secondary": "#5c2813",
+        "accent": "#b0521f"
+      },
+      "pigments": [
+        {
+          "hex": "#863510",
+          "sampledShare": 0.040017
+        },
+        {
+          "hex": "#5d4131",
+          "sampledShare": 0.014865
+        },
+        {
+          "hex": "#874e2d",
+          "sampledShare": 0.011263
+        },
+        {
+          "hex": "#401b0e",
+          "sampledShare": 0.01575
+        },
+        {
+          "hex": "#50443c",
+          "sampledShare": 0.018894
+        },
+        {
+          "hex": "#cb6e37",
+          "sampledShare": 0.002961
+        },
+        {
+          "hex": "#7a5039",
+          "sampledShare": 0.002595
+        },
+        {
+          "hex": "#a55c35",
+          "sampledShare": 0.001221
+        }
+      ],
+      "extraPigmentCount": 8,
+      "width": 1254,
+      "height": 1254,
+      "alphaThreshold": 224,
+      "eligibleOpaquePixels": 1572516,
+      "sampledOpaquePixels": 32761
+    },
+    {
+      "paletteId": "phg-continuation-dreads-marbled-orange-silver",
+      "sampleId": "rings",
+      "assetId": "anneau_argent_brosse",
+      "sourceArchive": "YAUTJA_PHG_PEAUX_DREADS_PARURES_04_SUR_04.zip",
+      "sourceEntry": "YAUTJA_PHG_RECONSTRUIT_156/textures/anneaux/anneau_argent_brosse.png",
+      "sourceSha256": "5c1e0d62527fd5ae25746c9ebd99f7c605dc34c5c282dc0eaa0f44b79bbe799c",
+      "expectedSha256": "5c1e0d62527fd5ae25746c9ebd99f7c605dc34c5c282dc0eaa0f44b79bbe799c",
+      "sourceHashMatchesCatalogue": true,
+      "colors": {
+        "primary": "#b3b3b3",
+        "secondary": "#8a898a",
+        "accent": "#dededd"
+      },
+      "pigments": [],
+      "extraPigmentCount": 0,
+      "width": 1254,
+      "height": 1254,
+      "alphaThreshold": 224,
+      "eligibleOpaquePixels": 1572516,
+      "sampledOpaquePixels": 32761
+    },
+    {
+      "paletteId": "phg-continuation-dreads-marbled-green-bronze",
+      "sampleId": "dreads",
+      "assetId": "dread_marbre_vert_noir",
+      "sourceArchive": "YAUTJA_PHG_PEAUX_DREADS_PARURES_02_SUR_04.zip",
+      "sourceEntry": "YAUTJA_PHG_RECONSTRUIT_156/textures/dreadlocks/dread_marbre_vert_noir.png",
+      "sourceSha256": "331dbde4f99943c0f4adf695b030599f66887dab897cc61633d43188054aec88",
+      "expectedSha256": "331dbde4f99943c0f4adf695b030599f66887dab897cc61633d43188054aec88",
+      "sourceHashMatchesCatalogue": true,
+      "colors": {
+        "primary": "#262622",
+        "secondary": "#191813",
+        "accent": "#4d4e3b"
+      },
+      "pigments": [],
+      "extraPigmentCount": 0,
+      "width": 1254,
+      "height": 1254,
+      "alphaThreshold": 224,
+      "eligibleOpaquePixels": 1572516,
+      "sampledOpaquePixels": 32761
+    },
+    {
+      "paletteId": "phg-continuation-dreads-marbled-green-bronze",
+      "sampleId": "rings",
+      "assetId": "anneau_bronze_vieilli",
+      "sourceArchive": "YAUTJA_PHG_PEAUX_DREADS_PARURES_03_SUR_04.zip",
+      "sourceEntry": "YAUTJA_PHG_RECONSTRUIT_156/textures/anneaux/anneau_bronze_vieilli.png",
+      "sourceSha256": "12a16f90127e4c7f7d651cf6c1745f6c83357731c8cac6c7209ab7568d5a1f91",
+      "expectedSha256": "12a16f90127e4c7f7d651cf6c1745f6c83357731c8cac6c7209ab7568d5a1f91",
+      "sourceHashMatchesCatalogue": true,
+      "colors": {
+        "primary": "#6c4c2c",
+        "secondary": "#563d25",
+        "accent": "#b2854e"
+      },
+      "pigments": [
+        {
+          "hex": "#926c3e",
+          "sampledShare": 0.106315
+        }
+      ],
+      "extraPigmentCount": 1,
+      "width": 1254,
+      "height": 1254,
+      "alphaThreshold": 224,
+      "eligibleOpaquePixels": 1572516,
+      "sampledOpaquePixels": 32761
+    },
+    {
+      "paletteId": "phg-continuation-dreads-red-speckled-silver",
+      "sampleId": "dreads",
+      "assetId": "dread_rouge_mouchete_noir",
+      "sourceArchive": "YAUTJA_PHG_PEAUX_DREADS_PARURES_04_SUR_04.zip",
+      "sourceEntry": "YAUTJA_PHG_RECONSTRUIT_156/textures/dreadlocks/dread_rouge_mouchete_noir.png",
+      "sourceSha256": "25cf6b23215c6159ede39342ae49664503458d0088bb61cc77bede06e43992b3",
+      "expectedSha256": "25cf6b23215c6159ede39342ae49664503458d0088bb61cc77bede06e43992b3",
+      "sourceHashMatchesCatalogue": true,
+      "colors": {
+        "primary": "#64261c",
+        "secondary": "#240907",
+        "accent": "#80443b"
+      },
+      "pigments": [
+        {
+          "hex": "#42140e",
+          "sampledShare": 0.056775
+        },
+        {
+          "hex": "#45312c",
+          "sampledShare": 0.002503
+        }
+      ],
+      "extraPigmentCount": 2,
+      "width": 1254,
+      "height": 1254,
+      "alphaThreshold": 224,
+      "eligibleOpaquePixels": 1572516,
+      "sampledOpaquePixels": 32761
+    },
+    {
+      "paletteId": "phg-continuation-dreads-red-speckled-silver",
+      "sampleId": "rings",
+      "assetId": "anneau_argent_brosse",
+      "sourceArchive": "YAUTJA_PHG_PEAUX_DREADS_PARURES_04_SUR_04.zip",
+      "sourceEntry": "YAUTJA_PHG_RECONSTRUIT_156/textures/anneaux/anneau_argent_brosse.png",
+      "sourceSha256": "5c1e0d62527fd5ae25746c9ebd99f7c605dc34c5c282dc0eaa0f44b79bbe799c",
+      "expectedSha256": "5c1e0d62527fd5ae25746c9ebd99f7c605dc34c5c282dc0eaa0f44b79bbe799c",
+      "sourceHashMatchesCatalogue": true,
+      "colors": {
+        "primary": "#b3b3b3",
+        "secondary": "#8a898a",
+        "accent": "#dededd"
+      },
+      "pigments": [],
+      "extraPigmentCount": 0,
+      "width": 1254,
+      "height": 1254,
+      "alphaThreshold": 224,
+      "eligibleOpaquePixels": 1572516,
+      "sampledOpaquePixels": 32761
+    },
+    {
+      "paletteId": "phg-continuation-dreads-blue-banded-silver",
+      "sampleId": "dreads",
+      "assetId": "dread_bleu_gris_annele_noir",
+      "sourceArchive": "YAUTJA_PHG_PEAUX_DREADS_PARURES_02_SUR_04.zip",
+      "sourceEntry": "YAUTJA_PHG_RECONSTRUIT_156/textures/dreadlocks/dread_bleu_gris_annele_noir.png",
+      "sourceSha256": "dedc7fecf46fb13cd0fd9b91c99dc2f2646d20caf3c1d19f6d6a98e2abd5f27e",
+      "expectedSha256": "dedc7fecf46fb13cd0fd9b91c99dc2f2646d20caf3c1d19f6d6a98e2abd5f27e",
+      "sourceHashMatchesCatalogue": true,
+      "colors": {
+        "primary": "#232124",
+        "secondary": "#34353a",
+        "accent": "#667383"
+      },
+      "pigments": [
+        {
+          "hex": "#444a57",
+          "sampledShare": 0.119624
+        }
+      ],
+      "extraPigmentCount": 1,
+      "width": 1254,
+      "height": 1254,
+      "alphaThreshold": 224,
+      "eligibleOpaquePixels": 1572516,
+      "sampledOpaquePixels": 32761
+    },
+    {
+      "paletteId": "phg-continuation-dreads-blue-banded-silver",
+      "sampleId": "rings",
+      "assetId": "anneau_argent_brosse",
+      "sourceArchive": "YAUTJA_PHG_PEAUX_DREADS_PARURES_04_SUR_04.zip",
+      "sourceEntry": "YAUTJA_PHG_RECONSTRUIT_156/textures/anneaux/anneau_argent_brosse.png",
+      "sourceSha256": "5c1e0d62527fd5ae25746c9ebd99f7c605dc34c5c282dc0eaa0f44b79bbe799c",
+      "expectedSha256": "5c1e0d62527fd5ae25746c9ebd99f7c605dc34c5c282dc0eaa0f44b79bbe799c",
+      "sourceHashMatchesCatalogue": true,
+      "colors": {
+        "primary": "#b3b3b3",
+        "secondary": "#8a898a",
+        "accent": "#dededd"
+      },
+      "pigments": [],
+      "extraPigmentCount": 0,
+      "width": 1254,
+      "height": 1254,
+      "alphaThreshold": 224,
+      "eligibleOpaquePixels": 1572516,
+      "sampledOpaquePixels": 32761
+    },
+    {
+      "paletteId": "phg-continuation-dreads-marbled-red",
+      "sampleId": "dreads",
+      "assetId": "dread_marbre_gris_noir",
+      "sourceArchive": "YAUTJA_PHG_PEAUX_DREADS_PARURES_01_SUR_04.zip",
+      "sourceEntry": "YAUTJA_PHG_RECONSTRUIT_156/textures/dreadlocks/dread_marbre_gris_noir.png",
+      "sourceSha256": "0a0b2b1e1f9f5949be2648241dd957bbc802e9d87d180cc83dea9b731c944df8",
+      "expectedSha256": "0a0b2b1e1f9f5949be2648241dd957bbc802e9d87d180cc83dea9b731c944df8",
+      "sourceHashMatchesCatalogue": true,
+      "colors": {
+        "primary": "#3c3a3c",
+        "secondary": "#141215",
+        "accent": "#696666"
+      },
+      "pigments": [],
+      "extraPigmentCount": 0,
+      "width": 1254,
+      "height": 1254,
+      "alphaThreshold": 224,
+      "eligibleOpaquePixels": 1572516,
+      "sampledOpaquePixels": 32761
+    },
+    {
+      "paletteId": "phg-continuation-dreads-marbled-red",
+      "sampleId": "rings",
+      "assetId": "anneau_rouge_emaille",
+      "sourceArchive": "YAUTJA_PHG_PEAUX_DREADS_PARURES_03_SUR_04.zip",
+      "sourceEntry": "YAUTJA_PHG_RECONSTRUIT_156/textures/anneaux/anneau_rouge_emaille.png",
+      "sourceSha256": "331ea8d33f4e29758136b5428700e12cf8250283c613f959109031cc7fe9bfdb",
+      "expectedSha256": "331ea8d33f4e29758136b5428700e12cf8250283c613f959109031cc7fe9bfdb",
+      "sourceHashMatchesCatalogue": true,
+      "colors": {
+        "primary": "#680f0e",
+        "secondary": "#420303",
+        "accent": "#801f1c"
+      },
+      "pigments": [
+        {
+          "hex": "#a23831",
+          "sampledShare": 0.005952
+        },
+        {
+          "hex": "#7c312d",
+          "sampledShare": 0.002747
+        },
+        {
+          "hex": "#2f0403",
+          "sampledShare": 0.002778
+        }
+      ],
+      "extraPigmentCount": 3,
+      "width": 1254,
+      "height": 1254,
+      "alphaThreshold": 224,
+      "eligibleOpaquePixels": 1572516,
+      "sampledOpaquePixels": 32761
+    },
+    {
+      "paletteId": "phg-continuation-gator-smash-capture",
+      "sampleId": "skin-menu",
+      "sourceFile": "production/yautja-colors-continuation-20261207/phg/selections/phg-continuation-gator-smash-capture__skin-menu.png",
+      "sourceSha256": "5a218816aff72fea744118844b10ffd2dfa90c0f99dce18ca63814aa3cf6ae5a",
+      "sourceUrl": "https://forum.predator.illfonic.com/uploads/default/original/2X/5/5b8f8fed2f1776f6a5ff19d680eac5e41af9e208.jpeg",
+      "polygons": [
+        [
+          [
+            1137,
+            552
+          ],
+          [
+            1144,
+            548
+          ],
+          [
+            1153,
+            555
+          ],
+          [
+            1151,
+            563
+          ],
+          [
+            1143,
+            566
+          ],
+          [
+            1136,
+            561
+          ]
+        ],
+        [
+          [
+            1128,
+            584
+          ],
+          [
+            1137,
+            579
+          ],
+          [
+            1145,
+            585
+          ],
+          [
+            1148,
+            593
+          ],
+          [
+            1140,
+            601
+          ],
+          [
+            1133,
+            598
+          ]
+        ],
+        [
+          [
+            1116,
+            570
+          ],
+          [
+            1124,
+            563
+          ],
+          [
+            1134,
+            569
+          ],
+          [
+            1126,
+            578
+          ],
+          [
+            1117,
+            579
+          ]
+        ],
+        [
+          [
+            1167,
+            572
+          ],
+          [
+            1172,
+            575
+          ],
+          [
+            1175,
+            584
+          ],
+          [
+            1166,
+            588
+          ],
+          [
+            1161,
+            582
+          ]
+        ]
+      ],
+      "originalReferenceSha256": "7fbbd314732e9a0701e446ab0b09950ff7cdd87800e8a7f60839f791012bb2b0",
+      "originalReferenceFile": "halloween-build-01.jpg",
+      "originalReferenceDimensions": [
+        1920,
+        1080
+      ],
+      "selectionFingerprint": "4a12098da775e7cb495aa68e832701e1b5e37c349a3e38a2a7c99681a78bdbb4",
+      "selectedRegionSha256": "5a218816aff72fea744118844b10ffd2dfa90c0f99dce18ca63814aa3cf6ae5a",
+      "selectedRegionDimensions": [
+        60,
+        54
+      ],
+      "sourceKind": "community-named-game-capture",
+      "sourceEdition": "Predator: Hunting Grounds · captures de menu et de partie publiées par TheSenate, octobre 2020",
+      "extraPigmentCount": 0,
+      "width": 60,
+      "height": 54,
+      "alphaThreshold": 224,
+      "eligibleOpaquePixels": 860,
+      "sampledOpaquePixels": 860,
+      "officialColorCertification": false
+    },
+    {
+      "paletteId": "phg-continuation-gator-smash-capture",
+      "sampleId": "skin-shadows",
+      "sourceFile": "production/yautja-colors-continuation-20261207/phg/selections/phg-continuation-gator-smash-capture__skin-shadows.png",
+      "sourceSha256": "0ca8f9c3617db162e6c432dd3f76d6b9afec09a3235033e45cbf8e023085e136",
+      "sourceUrl": "https://forum.predator.illfonic.com/uploads/default/original/2X/5/5b8f8fed2f1776f6a5ff19d680eac5e41af9e208.jpeg",
+      "polygons": [
+        [
+          [
+            1233,
+            688
+          ],
+          [
+            1251,
+            691
+          ],
+          [
+            1247,
+            698
+          ],
+          [
+            1236,
+            694
+          ]
+        ],
+        [
+          [
+            1213,
+            714
+          ],
+          [
+            1221,
+            708
+          ],
+          [
+            1232,
+            715
+          ],
+          [
+            1223,
+            721
+          ]
+        ],
+        [
+          [
+            1263,
+            718
+          ],
+          [
+            1275,
+            711
+          ],
+          [
+            1289,
+            715
+          ],
+          [
+            1280,
+            722
+          ]
+        ],
+        [
+          [
+            1173,
+            725
+          ],
+          [
+            1182,
+            719
+          ],
+          [
+            1195,
+            724
+          ],
+          [
+            1185,
+            730
+          ]
+        ],
+        [
+          [
+            1194,
+            737
+          ],
+          [
+            1209,
+            731
+          ],
+          [
+            1224,
+            739
+          ],
+          [
+            1210,
+            747
+          ]
+        ],
+        [
+          [
+            1235,
+            743
+          ],
+          [
+            1250,
+            735
+          ],
+          [
+            1266,
+            742
+          ],
+          [
+            1254,
+            749
+          ]
+        ],
+        [
+          [
+            1293,
+            725
+          ],
+          [
+            1305,
+            716
+          ],
+          [
+            1318,
+            721
+          ],
+          [
+            1309,
+            729
+          ]
+        ]
+      ],
+      "originalReferenceSha256": "7fbbd314732e9a0701e446ab0b09950ff7cdd87800e8a7f60839f791012bb2b0",
+      "originalReferenceFile": "halloween-build-01.jpg",
+      "originalReferenceDimensions": [
+        1920,
+        1080
+      ],
+      "selectionFingerprint": "3f5f8115e6bd14888f83c032898859096008b6645730282bf7da2b9f06f8d8fa",
+      "selectedRegionSha256": "0ca8f9c3617db162e6c432dd3f76d6b9afec09a3235033e45cbf8e023085e136",
+      "selectedRegionDimensions": [
+        146,
+        62
+      ],
+      "sourceKind": "community-named-game-capture",
+      "sourceEdition": "Predator: Hunting Grounds · captures de menu et de partie publiées par TheSenate, octobre 2020",
+      "extraPigmentCount": 1,
+      "width": 146,
+      "height": 62,
+      "alphaThreshold": 224,
+      "eligibleOpaquePixels": 1204,
+      "sampledOpaquePixels": 1204,
+      "officialColorCertification": false
+    },
+    {
+      "paletteId": "phg-continuation-elder-golden-capture",
+      "sampleId": "mask-menu",
+      "sourceFile": "production/yautja-colors-continuation-20261207/phg/selections/phg-continuation-elder-golden-capture__mask-menu.png",
+      "sourceSha256": "edde97490071781f25923be1e386bc94656012fdcd9040ebc226a11c702d8294",
+      "sourceUrl": "https://forum.predator.illfonic.com/uploads/default/original/2X/5/5b8f8fed2f1776f6a5ff19d680eac5e41af9e208.jpeg",
+      "polygons": [
+        [
+          [
+            1211,
+            374
+          ],
+          [
+            1222,
+            374
+          ],
+          [
+            1233,
+            370
+          ],
+          [
+            1246,
+            369
+          ],
+          [
+            1247,
+            373
+          ],
+          [
+            1240,
+            377
+          ],
+          [
+            1223,
+            381
+          ],
+          [
+            1210,
+            379
+          ]
+        ],
+        [
+          [
+            1271,
+            342
+          ],
+          [
+            1276,
+            345
+          ],
+          [
+            1280,
+            348
+          ],
+          [
+            1276,
+            357
+          ],
+          [
+            1272,
+            358
+          ]
+        ],
+        [
+          [
+            1193,
+            296
+          ],
+          [
+            1199,
+            291
+          ],
+          [
+            1202,
+            292
+          ],
+          [
+            1200,
+            298
+          ],
+          [
+            1195,
+            302
+          ]
+        ]
+      ],
+      "originalReferenceSha256": "7fbbd314732e9a0701e446ab0b09950ff7cdd87800e8a7f60839f791012bb2b0",
+      "originalReferenceFile": "halloween-build-01.jpg",
+      "originalReferenceDimensions": [
+        1920,
+        1080
+      ],
+      "selectionFingerprint": "08e9748681b074057c80515e28ccb0584f7fa5b9d0938f58d1e7c1f10edffc25",
+      "selectedRegionSha256": "edde97490071781f25923be1e386bc94656012fdcd9040ebc226a11c702d8294",
+      "selectedRegionDimensions": [
+        88,
+        91
+      ],
+      "sourceKind": "community-named-game-capture",
+      "sourceEdition": "Predator: Hunting Grounds · captures de menu et de partie publiées par TheSenate, octobre 2020",
+      "extraPigmentCount": 1,
+      "width": 88,
+      "height": 91,
+      "alphaThreshold": 224,
+      "eligibleOpaquePixels": 434,
+      "sampledOpaquePixels": 434,
+      "officialColorCertification": false
+    },
+    {
+      "paletteId": "phg-continuation-elder-golden-capture",
+      "sampleId": "mask-gameplay",
+      "sourceFile": "production/yautja-colors-continuation-20261207/phg/selections/phg-continuation-elder-golden-capture__mask-gameplay.png",
+      "sourceSha256": "5b8fb9adaf3a6e00d9c733f1bbb95b81f7cf566f52e68a6237e31a36fe502deb",
+      "sourceUrl": "https://forum.predator.illfonic.com/uploads/default/original/2X/b/b9e3522e2b3d3ce41919a154dc737c6591c5d55d.jpeg",
+      "polygons": [
+        [
+          [
+            799,
+            650
+          ],
+          [
+            818,
+            652
+          ],
+          [
+            842,
+            658
+          ],
+          [
+            861,
+            651
+          ],
+          [
+            875,
+            649
+          ],
+          [
+            885,
+            662
+          ],
+          [
+            871,
+            674
+          ],
+          [
+            849,
+            680
+          ],
+          [
+            823,
+            672
+          ],
+          [
+            805,
+            665
+          ]
+        ],
+        [
+          [
+            1054,
+            267
+          ],
+          [
+            1076,
+            282
+          ],
+          [
+            1094,
+            300
+          ],
+          [
+            1099,
+            320
+          ],
+          [
+            1084,
+            311
+          ],
+          [
+            1068,
+            292
+          ]
+        ]
+      ],
+      "originalReferenceSha256": "925bd2d159c7bb317281ed4a310f8409f9da68e6795111963708cc0fdef229fb",
+      "originalReferenceFile": "halloween-build-02.jpg",
+      "originalReferenceDimensions": [
+        1920,
+        1080
+      ],
+      "selectionFingerprint": "a0d033fb47a12efed09ad8ba11ae9c58d2a006237be4ea7aec862ec50b165755",
+      "selectedRegionSha256": "5b8fb9adaf3a6e00d9c733f1bbb95b81f7cf566f52e68a6237e31a36fe502deb",
+      "selectedRegionDimensions": [
+        301,
+        414
+      ],
+      "sourceKind": "community-named-game-capture",
+      "sourceEdition": "Predator: Hunting Grounds · captures de menu et de partie publiées par TheSenate, octobre 2020",
+      "extraPigmentCount": 4,
+      "width": 301,
+      "height": 414,
+      "alphaThreshold": 224,
+      "eligibleOpaquePixels": 2352,
+      "sampledOpaquePixels": 2352,
+      "officialColorCertification": false
+    },
+    {
+      "paletteId": "phg-continuation-red-speckled-silver-capture",
+      "sampleId": "dreads-gameplay",
+      "sourceFile": "production/yautja-colors-continuation-20261207/phg/selections/phg-continuation-red-speckled-silver-capture__dreads-gameplay.png",
+      "sourceSha256": "55c607a3fa31f6402242d452066e8c6cd239be67af7f778d090a20098d4f02d4",
+      "sourceUrl": "https://forum.predator.illfonic.com/uploads/default/original/2X/b/b9e3522e2b3d3ce41919a154dc737c6591c5d55d.jpeg",
+      "polygons": [
+        [
+          [
+            646,
+            424
+          ],
+          [
+            658,
+            427
+          ],
+          [
+            652,
+            445
+          ],
+          [
+            640,
+            440
+          ]
+        ],
+        [
+          [
+            675,
+            475
+          ],
+          [
+            686,
+            479
+          ],
+          [
+            690,
+            500
+          ],
+          [
+            682,
+            520
+          ],
+          [
+            673,
+            517
+          ],
+          [
+            671,
+            495
+          ]
+        ],
+        [
+          [
+            595,
+            548
+          ],
+          [
+            607,
+            549
+          ],
+          [
+            606,
+            568
+          ],
+          [
+            596,
+            576
+          ],
+          [
+            587,
+            571
+          ]
+        ],
+        [
+          [
+            664,
+            359
+          ],
+          [
+            676,
+            356
+          ],
+          [
+            675,
+            373
+          ],
+          [
+            666,
+            382
+          ],
+          [
+            655,
+            378
+          ]
+        ],
+        [
+          [
+            704,
+            445
+          ],
+          [
+            714,
+            442
+          ],
+          [
+            717,
+            464
+          ],
+          [
+            709,
+            475
+          ],
+          [
+            703,
+            469
+          ]
+        ]
+      ],
+      "originalReferenceSha256": "925bd2d159c7bb317281ed4a310f8409f9da68e6795111963708cc0fdef229fb",
+      "originalReferenceFile": "halloween-build-02.jpg",
+      "originalReferenceDimensions": [
+        1920,
+        1080
+      ],
+      "selectionFingerprint": "9ff74fb0ecde593ea64ac175dae561b2ff9136df85d2ffa92c885a4a8ab292d4",
+      "selectedRegionSha256": "55c607a3fa31f6402242d452066e8c6cd239be67af7f778d090a20098d4f02d4",
+      "selectedRegionDimensions": [
+        131,
+        221
+      ],
+      "sourceKind": "community-named-game-capture",
+      "sourceEdition": "Predator: Hunting Grounds · captures de menu et de partie publiées par TheSenate, octobre 2020",
+      "extraPigmentCount": 0,
+      "width": 131,
+      "height": 221,
+      "alphaThreshold": 224,
+      "eligibleOpaquePixels": 2050,
+      "sampledOpaquePixels": 2050,
+      "officialColorCertification": false
+    },
+    {
+      "paletteId": "phg-continuation-red-speckled-silver-capture",
+      "sampleId": "rings-gameplay",
+      "sourceFile": "production/yautja-colors-continuation-20261207/phg/selections/phg-continuation-red-speckled-silver-capture__rings-gameplay.png",
+      "sourceSha256": "db5bbbc5a9c6d50b9800168a95c3f8a82ceab9a4cfd48cef3b4c977ca5a308e0",
+      "sourceUrl": "https://forum.predator.illfonic.com/uploads/default/original/2X/b/b9e3522e2b3d3ce41919a154dc737c6591c5d55d.jpeg",
+      "polygons": [
+        [
+          [
+            1096,
+            536
+          ],
+          [
+            1103,
+            537
+          ],
+          [
+            1100,
+            554
+          ],
+          [
+            1094,
+            555
+          ]
+        ],
+        [
+          [
+            1193,
+            633
+          ],
+          [
+            1203,
+            630
+          ],
+          [
+            1210,
+            648
+          ],
+          [
+            1200,
+            651
+          ]
+        ],
+        [
+          [
+            684,
+            442
+          ],
+          [
+            694,
+            445
+          ],
+          [
+            688,
+            468
+          ],
+          [
+            680,
+            465
+          ]
+        ]
+      ],
+      "originalReferenceSha256": "925bd2d159c7bb317281ed4a310f8409f9da68e6795111963708cc0fdef229fb",
+      "originalReferenceFile": "halloween-build-02.jpg",
+      "originalReferenceDimensions": [
+        1920,
+        1080
+      ],
+      "selectionFingerprint": "488bc3ebd591cc0a6faf006e8621d66e5f94e8d4616f89f3aa9822f2941160c2",
+      "selectedRegionSha256": "db5bbbc5a9c6d50b9800168a95c3f8a82ceab9a4cfd48cef3b4c977ca5a308e0",
+      "selectedRegionDimensions": [
+        531,
+        210
+      ],
+      "sourceKind": "community-named-game-capture",
+      "sourceEdition": "Predator: Hunting Grounds · captures de menu et de partie publiées par TheSenate, octobre 2020",
+      "extraPigmentCount": 2,
+      "width": 531,
+      "height": 210,
+      "alphaThreshold": 224,
+      "eligibleOpaquePixels": 608,
+      "sampledOpaquePixels": 608,
+      "officialColorCertification": false
+    },
+    {
+      "paletteId": "phg-continuation-class-scout-m-concept",
+      "sampleId": "skin-concept",
+      "sourceFile": "production/yautja-colors-continuation-20261207/phg/selections/phg-continuation-class-scout-m-concept__skin-concept.png",
+      "sourceSha256": "6e96eb38fc9d4667ac6c22bc94b4909fd565621bc5644f6f4791f542d0453618",
+      "sourceUrl": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator-hg-art-096-ivan-dedov.jpg",
+      "polygons": [
+        [
+          [
+            770,
+            1120
+          ],
+          [
+            970,
+            1110
+          ],
+          [
+            1000,
+            1230
+          ],
+          [
+            970,
+            1280
+          ],
+          [
+            780,
+            1290
+          ],
+          [
+            750,
+            1220
+          ]
+        ],
+        [
+          [
+            650,
+            1700
+          ],
+          [
+            720,
+            1690
+          ],
+          [
+            760,
+            1780
+          ],
+          [
+            740,
+            1880
+          ],
+          [
+            680,
+            1870
+          ],
+          [
+            640,
+            1800
+          ]
+        ]
+      ],
+      "originalReferenceSha256": "16f813bbf053bf38a22400e4d48057e0c5e3193c692187c4d877bea221886d35",
+      "originalReferenceFile": "ivan-dedov-scout-m.jpg",
+      "originalReferenceDimensions": [
+        1920,
+        3072
+      ],
+      "selectionFingerprint": "9212e7b986863776c5e2db39bdbef80d15bb346d13c1ce3091204841f3e69162",
+      "selectedRegionSha256": "6e96eb38fc9d4667ac6c22bc94b4909fd565621bc5644f6f4791f542d0453618",
+      "selectedRegionDimensions": [
+        361,
+        771
+      ],
+      "sourceKind": "creator-concept-art-via-attributed-mirror",
+      "sourceEdition": "Concept de classe PHG par Ivan Dedov · illustration, pas capture du shader par défaut",
+      "extraPigmentCount": 4,
+      "width": 361,
+      "height": 771,
+      "alphaThreshold": 224,
+      "eligibleOpaquePixels": 55252,
+      "sampledOpaquePixels": 27626,
+      "officialColorCertification": false
+    },
+    {
+      "paletteId": "phg-continuation-class-scout-m-concept",
+      "sampleId": "armor-concept",
+      "sourceFile": "production/yautja-colors-continuation-20261207/phg/selections/phg-continuation-class-scout-m-concept__armor-concept.png",
+      "sourceSha256": "a0c18e8b8fdecf2bb47fe2c6dd7c8d1b1b6387a0c46fc0ded1bdab88aae819c8",
+      "sourceUrl": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator-hg-art-096-ivan-dedov.jpg",
+      "polygons": [
+        [
+          [
+            320,
+            1150
+          ],
+          [
+            390,
+            1120
+          ],
+          [
+            480,
+            1160
+          ],
+          [
+            430,
+            1270
+          ],
+          [
+            330,
+            1300
+          ],
+          [
+            295,
+            1250
+          ]
+        ],
+        [
+          [
+            890,
+            790
+          ],
+          [
+            1040,
+            760
+          ],
+          [
+            1100,
+            820
+          ],
+          [
+            1070,
+            920
+          ],
+          [
+            940,
+            960
+          ],
+          [
+            880,
+            900
+          ]
+        ]
+      ],
+      "originalReferenceSha256": "16f813bbf053bf38a22400e4d48057e0c5e3193c692187c4d877bea221886d35",
+      "originalReferenceFile": "ivan-dedov-scout-m.jpg",
+      "originalReferenceDimensions": [
+        1920,
+        3072
+      ],
+      "selectionFingerprint": "7b87544e9f5ca3ef7fd4a4306429f2b77441dae639dd28b3706ef4aa10973ade",
+      "selectedRegionSha256": "a0c18e8b8fdecf2bb47fe2c6dd7c8d1b1b6387a0c46fc0ded1bdab88aae819c8",
+      "selectedRegionDimensions": [
+        806,
+        541
+      ],
+      "sourceKind": "creator-concept-art-via-attributed-mirror",
+      "sourceEdition": "Concept de classe PHG par Ivan Dedov · illustration, pas capture du shader par défaut",
+      "extraPigmentCount": 2,
+      "width": 806,
+      "height": 541,
+      "alphaThreshold": 224,
+      "eligibleOpaquePixels": 54177,
+      "sampledOpaquePixels": 27089,
+      "officialColorCertification": false
+    },
+    {
+      "paletteId": "phg-continuation-class-scout-m-concept",
+      "sampleId": "mask-concept",
+      "sourceFile": "production/yautja-colors-continuation-20261207/phg/selections/phg-continuation-class-scout-m-concept__mask-concept.png",
+      "sourceSha256": "5ae557befbb9dc393b1b9afd039e3ef57d64c5c6481d3f84626a611a137123ee",
+      "sourceUrl": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator-hg-art-096-ivan-dedov.jpg",
+      "polygons": [
+        [
+          [
+            800,
+            240
+          ],
+          [
+            940,
+            190
+          ],
+          [
+            1070,
+            220
+          ],
+          [
+            1020,
+            350
+          ],
+          [
+            900,
+            400
+          ],
+          [
+            790,
+            380
+          ]
+        ],
+        [
+          [
+            780,
+            470
+          ],
+          [
+            920,
+            460
+          ],
+          [
+            950,
+            540
+          ],
+          [
+            850,
+            585
+          ],
+          [
+            790,
+            550
+          ]
+        ]
+      ],
+      "originalReferenceSha256": "16f813bbf053bf38a22400e4d48057e0c5e3193c692187c4d877bea221886d35",
+      "originalReferenceFile": "ivan-dedov-scout-m.jpg",
+      "originalReferenceDimensions": [
+        1920,
+        3072
+      ],
+      "selectionFingerprint": "517aed82652fa2e54d4faf4e65b2e1a50ac164d118eab2b008bebd527caf4320",
+      "selectedRegionSha256": "5ae557befbb9dc393b1b9afd039e3ef57d64c5c6481d3f84626a611a137123ee",
+      "selectedRegionDimensions": [
+        291,
+        396
+      ],
+      "sourceKind": "creator-concept-art-via-attributed-mirror",
+      "sourceEdition": "Concept de classe PHG par Ivan Dedov · illustration, pas capture du shader par défaut",
+      "extraPigmentCount": 3,
+      "width": 291,
+      "height": 396,
+      "alphaThreshold": 224,
+      "eligibleOpaquePixels": 57917,
+      "sampledOpaquePixels": 28959,
+      "officialColorCertification": false
+    },
+    {
+      "paletteId": "phg-continuation-class-scout-m-concept",
+      "sampleId": "dreads-concept",
+      "sourceFile": "production/yautja-colors-continuation-20261207/phg/selections/phg-continuation-class-scout-m-concept__dreads-concept.png",
+      "sourceSha256": "74303faa9988ab06d949b8698bc07529e4c2f3beb9828f21b6bac334bff17ef4",
+      "sourceUrl": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator-hg-art-096-ivan-dedov.jpg",
+      "polygons": [
+        [
+          [
+            1052,
+            480
+          ],
+          [
+            1077,
+            480
+          ],
+          [
+            1077,
+            527
+          ],
+          [
+            1052,
+            527
+          ]
+        ],
+        [
+          [
+            700,
+            580
+          ],
+          [
+            718,
+            580
+          ],
+          [
+            718,
+            634
+          ],
+          [
+            700,
+            634
+          ]
+        ],
+        [
+          [
+            1100,
+            438
+          ],
+          [
+            1118,
+            438
+          ],
+          [
+            1118,
+            475
+          ],
+          [
+            1100,
+            475
+          ]
+        ]
+      ],
+      "originalReferenceSha256": "16f813bbf053bf38a22400e4d48057e0c5e3193c692187c4d877bea221886d35",
+      "originalReferenceFile": "ivan-dedov-scout-m.jpg",
+      "originalReferenceDimensions": [
+        1920,
+        3072
+      ],
+      "selectionFingerprint": "91ffd4ce100d107b4ce5d3a6a329da02126af700d03813cd1b0aa9a9b5d46923",
+      "selectedRegionSha256": "74303faa9988ab06d949b8698bc07529e4c2f3beb9828f21b6bac334bff17ef4",
+      "selectedRegionDimensions": [
+        419,
+        197
+      ],
+      "sourceKind": "creator-concept-art-via-attributed-mirror",
+      "sourceEdition": "Concept de classe PHG par Ivan Dedov · illustration, pas capture du shader par défaut",
+      "extraPigmentCount": 0,
+      "width": 419,
+      "height": 197,
+      "alphaThreshold": 224,
+      "eligibleOpaquePixels": 3015,
+      "sampledOpaquePixels": 3015,
+      "officialColorCertification": false
+    },
+    {
+      "paletteId": "phg-continuation-class-scout-m-concept",
+      "sampleId": "outfit-concept",
+      "sourceFile": "production/yautja-colors-continuation-20261207/phg/selections/phg-continuation-class-scout-m-concept__outfit-concept.png",
+      "sourceSha256": "bcc57afabab156ac359c2e70bdad85023e2e6907a4fe4aaaf42e4b04a235ba40",
+      "sourceUrl": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator-hg-art-096-ivan-dedov.jpg",
+      "polygons": [
+        [
+          [
+            645,
+            1520
+          ],
+          [
+            685,
+            1530
+          ],
+          [
+            710,
+            1545
+          ],
+          [
+            720,
+            1570
+          ],
+          [
+            678,
+            1562
+          ],
+          [
+            645,
+            1548
+          ]
+        ],
+        [
+          [
+            650,
+            1595
+          ],
+          [
+            690,
+            1580
+          ],
+          [
+            715,
+            1594
+          ],
+          [
+            709,
+            1615
+          ],
+          [
+            673,
+            1625
+          ],
+          [
+            640,
+            1620
+          ]
+        ]
+      ],
+      "originalReferenceSha256": "16f813bbf053bf38a22400e4d48057e0c5e3193c692187c4d877bea221886d35",
+      "originalReferenceFile": "ivan-dedov-scout-m.jpg",
+      "originalReferenceDimensions": [
+        1920,
+        3072
+      ],
+      "selectionFingerprint": "ed73db106510c54cb4bbf2daa9d433d08428892db367284c261c48261a593c13",
+      "selectedRegionSha256": "bcc57afabab156ac359c2e70bdad85023e2e6907a4fe4aaaf42e4b04a235ba40",
+      "selectedRegionDimensions": [
+        81,
+        106
+      ],
+      "sourceKind": "creator-concept-art-via-attributed-mirror",
+      "sourceEdition": "Concept de classe PHG par Ivan Dedov · illustration, pas capture du shader par défaut",
+      "extraPigmentCount": 0,
+      "width": 81,
+      "height": 106,
+      "alphaThreshold": 224,
+      "eligibleOpaquePixels": 4409,
+      "sampledOpaquePixels": 4409,
+      "officialColorCertification": false
+    },
+    {
+      "paletteId": "phg-continuation-class-hunter-m-concept",
+      "sampleId": "skin-concept",
+      "sourceFile": "production/yautja-colors-continuation-20261207/phg/selections/phg-continuation-class-hunter-m-concept__skin-concept.png",
+      "sourceSha256": "4a4dc6e9befc261564f1e388ac5c76926120a0233387fdf2ea08b87f8fa62dd4",
+      "sourceUrl": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator-hg-art-095-ivan-dedov.jpg",
+      "polygons": [
+        [
+          [
+            770,
+            1120
+          ],
+          [
+            970,
+            1110
+          ],
+          [
+            1000,
+            1230
+          ],
+          [
+            970,
+            1280
+          ],
+          [
+            780,
+            1290
+          ],
+          [
+            750,
+            1220
+          ]
+        ],
+        [
+          [
+            650,
+            1700
+          ],
+          [
+            720,
+            1690
+          ],
+          [
+            760,
+            1780
+          ],
+          [
+            740,
+            1880
+          ],
+          [
+            680,
+            1870
+          ],
+          [
+            640,
+            1800
+          ]
+        ]
+      ],
+      "originalReferenceSha256": "be245ca25e542ee65fd9c0399ac4b95c62d3308d249e9cc4bac34f195bee2932",
+      "originalReferenceFile": "ivan-dedov-hunter-m.jpg",
+      "originalReferenceDimensions": [
+        1920,
+        3072
+      ],
+      "selectionFingerprint": "c706685dea82af0c1041cf216da81de3e9b289e53fa791c12906f87a21fecdf6",
+      "selectedRegionSha256": "4a4dc6e9befc261564f1e388ac5c76926120a0233387fdf2ea08b87f8fa62dd4",
+      "selectedRegionDimensions": [
+        361,
+        771
+      ],
+      "sourceKind": "creator-concept-art-via-attributed-mirror",
+      "sourceEdition": "Concept de classe PHG par Ivan Dedov · illustration, pas capture du shader par défaut",
+      "extraPigmentCount": 5,
+      "width": 361,
+      "height": 771,
+      "alphaThreshold": 224,
+      "eligibleOpaquePixels": 55252,
+      "sampledOpaquePixels": 27626,
+      "officialColorCertification": false
+    },
+    {
+      "paletteId": "phg-continuation-class-hunter-m-concept",
+      "sampleId": "armor-concept",
+      "sourceFile": "production/yautja-colors-continuation-20261207/phg/selections/phg-continuation-class-hunter-m-concept__armor-concept.png",
+      "sourceSha256": "8337e9f1143423552886a325767ce54b23ccbd72e5d8d4e0f9d6b7bc96db2709",
+      "sourceUrl": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator-hg-art-095-ivan-dedov.jpg",
+      "polygons": [
+        [
+          [
+            320,
+            1150
+          ],
+          [
+            390,
+            1120
+          ],
+          [
+            480,
+            1160
+          ],
+          [
+            430,
+            1270
+          ],
+          [
+            330,
+            1300
+          ],
+          [
+            295,
+            1250
+          ]
+        ],
+        [
+          [
+            890,
+            790
+          ],
+          [
+            1040,
+            760
+          ],
+          [
+            1100,
+            820
+          ],
+          [
+            1070,
+            920
+          ],
+          [
+            940,
+            960
+          ],
+          [
+            880,
+            900
+          ]
+        ]
+      ],
+      "originalReferenceSha256": "be245ca25e542ee65fd9c0399ac4b95c62d3308d249e9cc4bac34f195bee2932",
+      "originalReferenceFile": "ivan-dedov-hunter-m.jpg",
+      "originalReferenceDimensions": [
+        1920,
+        3072
+      ],
+      "selectionFingerprint": "9422be44f5e31c028ac7dd30f6abeb1447e54dccd2a86a3943e8ea79581a036b",
+      "selectedRegionSha256": "8337e9f1143423552886a325767ce54b23ccbd72e5d8d4e0f9d6b7bc96db2709",
+      "selectedRegionDimensions": [
+        806,
+        541
+      ],
+      "sourceKind": "creator-concept-art-via-attributed-mirror",
+      "sourceEdition": "Concept de classe PHG par Ivan Dedov · illustration, pas capture du shader par défaut",
+      "extraPigmentCount": 4,
+      "width": 806,
+      "height": 541,
+      "alphaThreshold": 224,
+      "eligibleOpaquePixels": 54177,
+      "sampledOpaquePixels": 27089,
+      "officialColorCertification": false
+    },
+    {
+      "paletteId": "phg-continuation-class-hunter-m-concept",
+      "sampleId": "face-concept",
+      "sourceFile": "production/yautja-colors-continuation-20261207/phg/selections/phg-continuation-class-hunter-m-concept__face-concept.png",
+      "sourceSha256": "dd363278244cd36e91dc88aa90cd614f38f2f4ed95790d69f58a45ae1984656b",
+      "sourceUrl": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator-hg-art-095-ivan-dedov.jpg",
+      "polygons": [
+        [
+          [
+            815,
+            270
+          ],
+          [
+            935,
+            245
+          ],
+          [
+            1060,
+            295
+          ],
+          [
+            1070,
+            400
+          ],
+          [
+            1010,
+            530
+          ],
+          [
+            920,
+            590
+          ],
+          [
+            805,
+            510
+          ],
+          [
+            765,
+            400
+          ]
+        ]
+      ],
+      "originalReferenceSha256": "be245ca25e542ee65fd9c0399ac4b95c62d3308d249e9cc4bac34f195bee2932",
+      "originalReferenceFile": "ivan-dedov-hunter-m.jpg",
+      "originalReferenceDimensions": [
+        1920,
+        3072
+      ],
+      "selectionFingerprint": "eb8edc04f76e97e06474e6edd33b6b1e0815c1d1dc92be734b65ded6c19d0272",
+      "selectedRegionSha256": "dd363278244cd36e91dc88aa90cd614f38f2f4ed95790d69f58a45ae1984656b",
+      "selectedRegionDimensions": [
+        306,
+        346
+      ],
+      "sourceKind": "creator-concept-art-via-attributed-mirror",
+      "sourceEdition": "Concept de classe PHG par Ivan Dedov · illustration, pas capture du shader par défaut",
+      "extraPigmentCount": 7,
+      "width": 306,
+      "height": 346,
+      "alphaThreshold": 224,
+      "eligibleOpaquePixels": 75191,
+      "sampledOpaquePixels": 25064,
+      "officialColorCertification": false
+    },
+    {
+      "paletteId": "phg-continuation-class-hunter-m-concept",
+      "sampleId": "dreads-concept",
+      "sourceFile": "production/yautja-colors-continuation-20261207/phg/selections/phg-continuation-class-hunter-m-concept__dreads-concept.png",
+      "sourceSha256": "f7b5ea716b53d057ab01e2084a0eeac406666af262a2074938dc6d5f7b0c2dc1",
+      "sourceUrl": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator-hg-art-095-ivan-dedov.jpg",
+      "polygons": [
+        [
+          [
+            1052,
+            480
+          ],
+          [
+            1077,
+            480
+          ],
+          [
+            1077,
+            527
+          ],
+          [
+            1052,
+            527
+          ]
+        ],
+        [
+          [
+            700,
+            580
+          ],
+          [
+            718,
+            580
+          ],
+          [
+            718,
+            634
+          ],
+          [
+            700,
+            634
+          ]
+        ],
+        [
+          [
+            1100,
+            438
+          ],
+          [
+            1118,
+            438
+          ],
+          [
+            1118,
+            475
+          ],
+          [
+            1100,
+            475
+          ]
+        ]
+      ],
+      "originalReferenceSha256": "be245ca25e542ee65fd9c0399ac4b95c62d3308d249e9cc4bac34f195bee2932",
+      "originalReferenceFile": "ivan-dedov-hunter-m.jpg",
+      "originalReferenceDimensions": [
+        1920,
+        3072
+      ],
+      "selectionFingerprint": "b43608005de3f128b90712ce0e19afc1a9a6d691e54426a9b0cae103eced9be2",
+      "selectedRegionSha256": "f7b5ea716b53d057ab01e2084a0eeac406666af262a2074938dc6d5f7b0c2dc1",
+      "selectedRegionDimensions": [
+        419,
+        197
+      ],
+      "sourceKind": "creator-concept-art-via-attributed-mirror",
+      "sourceEdition": "Concept de classe PHG par Ivan Dedov · illustration, pas capture du shader par défaut",
+      "extraPigmentCount": 0,
+      "width": 419,
+      "height": 197,
+      "alphaThreshold": 224,
+      "eligibleOpaquePixels": 3015,
+      "sampledOpaquePixels": 3015,
+      "officialColorCertification": false
+    },
+    {
+      "paletteId": "phg-continuation-class-hunter-m-concept",
+      "sampleId": "outfit-concept",
+      "sourceFile": "production/yautja-colors-continuation-20261207/phg/selections/phg-continuation-class-hunter-m-concept__outfit-concept.png",
+      "sourceSha256": "48b02bd9318258e27027e30fc0f8edcbfaef024a689522443a479ecb6ec7e960",
+      "sourceUrl": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator-hg-art-095-ivan-dedov.jpg",
+      "polygons": [
+        [
+          [
+            805,
+            1740
+          ],
+          [
+            850,
+            1740
+          ],
+          [
+            850,
+            1805
+          ],
+          [
+            805,
+            1805
+          ]
+        ]
+      ],
+      "originalReferenceSha256": "be245ca25e542ee65fd9c0399ac4b95c62d3308d249e9cc4bac34f195bee2932",
+      "originalReferenceFile": "ivan-dedov-hunter-m.jpg",
+      "originalReferenceDimensions": [
+        1920,
+        3072
+      ],
+      "selectionFingerprint": "eb95c072b95762e7560c1fb0e0b97ced3933a6f2208a831de0f09cefc31081fb",
+      "selectedRegionSha256": "48b02bd9318258e27027e30fc0f8edcbfaef024a689522443a479ecb6ec7e960",
+      "selectedRegionDimensions": [
+        46,
+        66
+      ],
+      "sourceKind": "creator-concept-art-via-attributed-mirror",
+      "sourceEdition": "Concept de classe PHG par Ivan Dedov · illustration, pas capture du shader par défaut",
+      "extraPigmentCount": 0,
+      "width": 46,
+      "height": 66,
+      "alphaThreshold": 224,
+      "eligibleOpaquePixels": 3036,
+      "sampledOpaquePixels": 3036,
+      "officialColorCertification": false
+    },
+    {
+      "paletteId": "phg-continuation-class-berserker-m-concept",
+      "sampleId": "skin-concept",
+      "sourceFile": "production/yautja-colors-continuation-20261207/phg/selections/phg-continuation-class-berserker-m-concept__skin-concept.png",
+      "sourceSha256": "36e409641bc88a2d897e2c637fad5eb942fb9b71906690d40a1dd45faf1660f2",
+      "sourceUrl": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator-hg-art-092-ivan-dedov.jpg",
+      "polygons": [
+        [
+          [
+            770,
+            1120
+          ],
+          [
+            970,
+            1110
+          ],
+          [
+            1000,
+            1230
+          ],
+          [
+            970,
+            1280
+          ],
+          [
+            780,
+            1290
+          ],
+          [
+            750,
+            1220
+          ]
+        ]
+      ],
+      "originalReferenceSha256": "8b355fe08df13ec48d3121093c754f4a408b17650a608c59974c69cdb2c477fd",
+      "originalReferenceFile": "ivan-dedov-berserker-m.jpg",
+      "originalReferenceDimensions": [
+        1920,
+        3072
+      ],
+      "selectionFingerprint": "0df854ce7f04ee41054344906f08d260bc0690baca07ff7f782c7fd7cf40ac08",
+      "selectedRegionSha256": "36e409641bc88a2d897e2c637fad5eb942fb9b71906690d40a1dd45faf1660f2",
+      "selectedRegionDimensions": [
+        251,
+        181
+      ],
+      "sourceKind": "creator-concept-art-via-attributed-mirror",
+      "sourceEdition": "Concept de classe PHG par Ivan Dedov · illustration, pas capture du shader par défaut",
+      "extraPigmentCount": 4,
+      "width": 251,
+      "height": 181,
+      "alphaThreshold": 224,
+      "eligibleOpaquePixels": 38116,
+      "sampledOpaquePixels": 19058,
+      "officialColorCertification": false
+    },
+    {
+      "paletteId": "phg-continuation-class-berserker-m-concept",
+      "sampleId": "armor-concept",
+      "sourceFile": "production/yautja-colors-continuation-20261207/phg/selections/phg-continuation-class-berserker-m-concept__armor-concept.png",
+      "sourceSha256": "2ec77760b8450ca95160999616eb18ad4141bf45c8d8de25765de16debe9d25e",
+      "sourceUrl": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator-hg-art-092-ivan-dedov.jpg",
+      "polygons": [
+        [
+          [
+            320,
+            1150
+          ],
+          [
+            390,
+            1120
+          ],
+          [
+            480,
+            1160
+          ],
+          [
+            430,
+            1270
+          ],
+          [
+            330,
+            1300
+          ],
+          [
+            295,
+            1250
+          ]
+        ],
+        [
+          [
+            890,
+            790
+          ],
+          [
+            1040,
+            760
+          ],
+          [
+            1100,
+            820
+          ],
+          [
+            1070,
+            920
+          ],
+          [
+            940,
+            960
+          ],
+          [
+            880,
+            900
+          ]
+        ]
+      ],
+      "originalReferenceSha256": "8b355fe08df13ec48d3121093c754f4a408b17650a608c59974c69cdb2c477fd",
+      "originalReferenceFile": "ivan-dedov-berserker-m.jpg",
+      "originalReferenceDimensions": [
+        1920,
+        3072
+      ],
+      "selectionFingerprint": "44d90da4fbe2336702d7c337c9df23186d9236a1b4a550162dc5d10128b4ccc9",
+      "selectedRegionSha256": "2ec77760b8450ca95160999616eb18ad4141bf45c8d8de25765de16debe9d25e",
+      "selectedRegionDimensions": [
+        806,
+        541
+      ],
+      "sourceKind": "creator-concept-art-via-attributed-mirror",
+      "sourceEdition": "Concept de classe PHG par Ivan Dedov · illustration, pas capture du shader par défaut",
+      "extraPigmentCount": 3,
+      "width": 806,
+      "height": 541,
+      "alphaThreshold": 224,
+      "eligibleOpaquePixels": 54177,
+      "sampledOpaquePixels": 27089,
+      "officialColorCertification": false
+    },
+    {
+      "paletteId": "phg-continuation-class-berserker-m-concept",
+      "sampleId": "mask-concept",
+      "sourceFile": "production/yautja-colors-continuation-20261207/phg/selections/phg-continuation-class-berserker-m-concept__mask-concept.png",
+      "sourceSha256": "5ae557befbb9dc393b1b9afd039e3ef57d64c5c6481d3f84626a611a137123ee",
+      "sourceUrl": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator-hg-art-092-ivan-dedov.jpg",
+      "polygons": [
+        [
+          [
+            800,
+            240
+          ],
+          [
+            940,
+            190
+          ],
+          [
+            1070,
+            220
+          ],
+          [
+            1020,
+            350
+          ],
+          [
+            900,
+            400
+          ],
+          [
+            790,
+            380
+          ]
+        ],
+        [
+          [
+            780,
+            470
+          ],
+          [
+            920,
+            460
+          ],
+          [
+            950,
+            540
+          ],
+          [
+            850,
+            585
+          ],
+          [
+            790,
+            550
+          ]
+        ]
+      ],
+      "originalReferenceSha256": "8b355fe08df13ec48d3121093c754f4a408b17650a608c59974c69cdb2c477fd",
+      "originalReferenceFile": "ivan-dedov-berserker-m.jpg",
+      "originalReferenceDimensions": [
+        1920,
+        3072
+      ],
+      "selectionFingerprint": "3deb5dcabbca369e0e50865c5ddb8dddd691eaba285896ffe72ad9ca21566f1f",
+      "selectedRegionSha256": "5ae557befbb9dc393b1b9afd039e3ef57d64c5c6481d3f84626a611a137123ee",
+      "selectedRegionDimensions": [
+        291,
+        396
+      ],
+      "sourceKind": "creator-concept-art-via-attributed-mirror",
+      "sourceEdition": "Concept de classe PHG par Ivan Dedov · illustration, pas capture du shader par défaut",
+      "extraPigmentCount": 3,
+      "width": 291,
+      "height": 396,
+      "alphaThreshold": 224,
+      "eligibleOpaquePixels": 57917,
+      "sampledOpaquePixels": 28959,
+      "officialColorCertification": false
+    },
+    {
+      "paletteId": "phg-continuation-class-berserker-m-concept",
+      "sampleId": "dreads-concept",
+      "sourceFile": "production/yautja-colors-continuation-20261207/phg/selections/phg-continuation-class-berserker-m-concept__dreads-concept.png",
+      "sourceSha256": "331f1db342c6a5bfb2727414c6a39ed3e6a2384eb4ddfbe60946dd80b793ad08",
+      "sourceUrl": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator-hg-art-092-ivan-dedov.jpg",
+      "polygons": [
+        [
+          [
+            1052,
+            480
+          ],
+          [
+            1077,
+            480
+          ],
+          [
+            1077,
+            527
+          ],
+          [
+            1052,
+            527
+          ]
+        ],
+        [
+          [
+            700,
+            580
+          ],
+          [
+            718,
+            580
+          ],
+          [
+            718,
+            634
+          ],
+          [
+            700,
+            634
+          ]
+        ],
+        [
+          [
+            1100,
+            438
+          ],
+          [
+            1118,
+            438
+          ],
+          [
+            1118,
+            475
+          ],
+          [
+            1100,
+            475
+          ]
+        ]
+      ],
+      "originalReferenceSha256": "8b355fe08df13ec48d3121093c754f4a408b17650a608c59974c69cdb2c477fd",
+      "originalReferenceFile": "ivan-dedov-berserker-m.jpg",
+      "originalReferenceDimensions": [
+        1920,
+        3072
+      ],
+      "selectionFingerprint": "c58ae67df8e5779786f37ed8a6e82c7d38d66d37b9d26e17667b3ff356ef62ba",
+      "selectedRegionSha256": "331f1db342c6a5bfb2727414c6a39ed3e6a2384eb4ddfbe60946dd80b793ad08",
+      "selectedRegionDimensions": [
+        419,
+        197
+      ],
+      "sourceKind": "creator-concept-art-via-attributed-mirror",
+      "sourceEdition": "Concept de classe PHG par Ivan Dedov · illustration, pas capture du shader par défaut",
+      "extraPigmentCount": 0,
+      "width": 419,
+      "height": 197,
+      "alphaThreshold": 224,
+      "eligibleOpaquePixels": 3015,
+      "sampledOpaquePixels": 3015,
+      "officialColorCertification": false
+    },
+    {
+      "paletteId": "phg-continuation-class-berserker-m-concept",
+      "sampleId": "outfit-concept",
+      "sourceFile": "production/yautja-colors-continuation-20261207/phg/selections/phg-continuation-class-berserker-m-concept__outfit-concept.png",
+      "sourceSha256": "5d805d0ac0d96d671c6f17641f279c5f3d7041fb0a6543d92eb719be8e9f5402",
+      "sourceUrl": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator-hg-art-092-ivan-dedov.jpg",
+      "polygons": [
+        [
+          [
+            730,
+            1455
+          ],
+          [
+            850,
+            1450
+          ],
+          [
+            925,
+            1460
+          ],
+          [
+            850,
+            1490
+          ],
+          [
+            740,
+            1488
+          ]
+        ]
+      ],
+      "originalReferenceSha256": "8b355fe08df13ec48d3121093c754f4a408b17650a608c59974c69cdb2c477fd",
+      "originalReferenceFile": "ivan-dedov-berserker-m.jpg",
+      "originalReferenceDimensions": [
+        1920,
+        3072
+      ],
+      "selectionFingerprint": "d6f76b27ced6cd06a011b9592b8f9c8448bd552d776c5a1b52b8bdbd01381f4d",
+      "selectedRegionSha256": "5d805d0ac0d96d671c6f17641f279c5f3d7041fb0a6543d92eb719be8e9f5402",
+      "selectedRegionDimensions": [
+        196,
+        41
+      ],
+      "sourceKind": "creator-concept-art-via-attributed-mirror",
+      "sourceEdition": "Concept de classe PHG par Ivan Dedov · illustration, pas capture du shader par défaut",
+      "extraPigmentCount": 0,
+      "width": 196,
+      "height": 41,
+      "alphaThreshold": 224,
+      "eligibleOpaquePixels": 5736,
+      "sampledOpaquePixels": 5736,
+      "officialColorCertification": false
+    },
+    {
+      "paletteId": "phg-continuation-class-scout-f-concept",
+      "sampleId": "skin-concept",
+      "sourceFile": "production/yautja-colors-continuation-20261207/phg/selections/phg-continuation-class-scout-f-concept__skin-concept.png",
+      "sourceSha256": "eda7fb245a55b4c56fe420249a69baca1433051a0e232e1e26bdc52882c22e2c",
+      "sourceUrl": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator-hg-art-089-ivan-dedov.jpg",
+      "polygons": [
+        [
+          [
+            790,
+            1200
+          ],
+          [
+            940,
+            1180
+          ],
+          [
+            1090,
+            1260
+          ],
+          [
+            1000,
+            1310
+          ],
+          [
+            820,
+            1300
+          ]
+        ],
+        [
+          [
+            680,
+            1710
+          ],
+          [
+            730,
+            1730
+          ],
+          [
+            770,
+            1860
+          ],
+          [
+            725,
+            1920
+          ],
+          [
+            665,
+            1810
+          ]
+        ]
+      ],
+      "originalReferenceSha256": "e0e15684b4fdda63f8d99f4191b6d9e2adc8253c80f54db1709437d09c629698",
+      "originalReferenceFile": "ivan-dedov-scout-f.jpg",
+      "originalReferenceDimensions": [
+        1920,
+        3072
+      ],
+      "selectionFingerprint": "82c4020b67a75fb9c071c2def64a9f30a16de34133514414875b419c9d10086c",
+      "selectedRegionSha256": "eda7fb245a55b4c56fe420249a69baca1433051a0e232e1e26bdc52882c22e2c",
+      "selectedRegionDimensions": [
+        426,
+        741
+      ],
+      "sourceKind": "creator-concept-art-via-attributed-mirror",
+      "sourceEdition": "Concept de classe PHG par Ivan Dedov · illustration, pas capture du shader par défaut",
+      "extraPigmentCount": 5,
+      "width": 426,
+      "height": 741,
+      "alphaThreshold": 224,
+      "eligibleOpaquePixels": 39612,
+      "sampledOpaquePixels": 19806,
+      "officialColorCertification": false
+    },
+    {
+      "paletteId": "phg-continuation-class-scout-f-concept",
+      "sampleId": "armor-concept",
+      "sourceFile": "production/yautja-colors-continuation-20261207/phg/selections/phg-continuation-class-scout-f-concept__armor-concept.png",
+      "sourceSha256": "0258899904ccc9e996c0bba92bdeda8ee4a52b23af1f5a871a09533ba7c86488",
+      "sourceUrl": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator-hg-art-089-ivan-dedov.jpg",
+      "polygons": [
+        [
+          [
+            355,
+            1160
+          ],
+          [
+            410,
+            1130
+          ],
+          [
+            465,
+            1170
+          ],
+          [
+            440,
+            1275
+          ],
+          [
+            360,
+            1310
+          ],
+          [
+            320,
+            1260
+          ]
+        ],
+        [
+          [
+            880,
+            840
+          ],
+          [
+            1030,
+            820
+          ],
+          [
+            1060,
+            880
+          ],
+          [
+            1010,
+            930
+          ],
+          [
+            890,
+            920
+          ]
+        ]
+      ],
+      "originalReferenceSha256": "e0e15684b4fdda63f8d99f4191b6d9e2adc8253c80f54db1709437d09c629698",
+      "originalReferenceFile": "ivan-dedov-scout-f.jpg",
+      "originalReferenceDimensions": [
+        1920,
+        3072
+      ],
+      "selectionFingerprint": "1be1583c6f442d122f84dd90070b3925cb06a401807e012da02d9004eceab78c",
+      "selectedRegionSha256": "0258899904ccc9e996c0bba92bdeda8ee4a52b23af1f5a871a09533ba7c86488",
+      "selectedRegionDimensions": [
+        741,
+        491
+      ],
+      "sourceKind": "creator-concept-art-via-attributed-mirror",
+      "sourceEdition": "Concept de classe PHG par Ivan Dedov · illustration, pas capture du shader par défaut",
+      "extraPigmentCount": 2,
+      "width": 741,
+      "height": 491,
+      "alphaThreshold": 224,
+      "eligibleOpaquePixels": 32097,
+      "sampledOpaquePixels": 32097,
+      "officialColorCertification": false
+    },
+    {
+      "paletteId": "phg-continuation-class-scout-f-concept",
+      "sampleId": "face-concept",
+      "sourceFile": "production/yautja-colors-continuation-20261207/phg/selections/phg-continuation-class-scout-f-concept__face-concept.png",
+      "sourceSha256": "f7dc8b761aa273463b64980f904b3a0b3e8b6fde7bfe6e1c6600f589d772cb80",
+      "sourceUrl": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator-hg-art-089-ivan-dedov.jpg",
+      "polygons": [
+        [
+          [
+            850,
+            300
+          ],
+          [
+            970,
+            300
+          ],
+          [
+            1070,
+            365
+          ],
+          [
+            1060,
+            490
+          ],
+          [
+            1000,
+            595
+          ],
+          [
+            875,
+            615
+          ],
+          [
+            825,
+            540
+          ],
+          [
+            800,
+            410
+          ]
+        ]
+      ],
+      "originalReferenceSha256": "e0e15684b4fdda63f8d99f4191b6d9e2adc8253c80f54db1709437d09c629698",
+      "originalReferenceFile": "ivan-dedov-scout-f.jpg",
+      "originalReferenceDimensions": [
+        1920,
+        3072
+      ],
+      "selectionFingerprint": "6afb14e3fce5880929d502074c51999367c767f2f1a4ac2623f3df2066e50219",
+      "selectedRegionSha256": "f7dc8b761aa273463b64980f904b3a0b3e8b6fde7bfe6e1c6600f589d772cb80",
+      "selectedRegionDimensions": [
+        271,
+        316
+      ],
+      "sourceKind": "creator-concept-art-via-attributed-mirror",
+      "sourceEdition": "Concept de classe PHG par Ivan Dedov · illustration, pas capture du shader par défaut",
+      "extraPigmentCount": 7,
+      "width": 271,
+      "height": 316,
+      "alphaThreshold": 224,
+      "eligibleOpaquePixels": 66571,
+      "sampledOpaquePixels": 22191,
+      "officialColorCertification": false
+    },
+    {
+      "paletteId": "phg-continuation-class-scout-f-concept",
+      "sampleId": "dreads-concept",
+      "sourceFile": "production/yautja-colors-continuation-20261207/phg/selections/phg-continuation-class-scout-f-concept__dreads-concept.png",
+      "sourceSha256": "70d0010720197b21333d907ab19c01891521478eda7c18d3e388676c721fea11",
+      "sourceUrl": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator-hg-art-089-ivan-dedov.jpg",
+      "polygons": [
+        [
+          [
+            1055,
+            460
+          ],
+          [
+            1070,
+            465
+          ],
+          [
+            1087,
+            490
+          ],
+          [
+            1083,
+            512
+          ],
+          [
+            1063,
+            501
+          ]
+        ],
+        [
+          [
+            731,
+            590
+          ],
+          [
+            747,
+            590
+          ],
+          [
+            747,
+            649
+          ],
+          [
+            731,
+            649
+          ]
+        ]
+      ],
+      "originalReferenceSha256": "e0e15684b4fdda63f8d99f4191b6d9e2adc8253c80f54db1709437d09c629698",
+      "originalReferenceFile": "ivan-dedov-scout-f.jpg",
+      "originalReferenceDimensions": [
+        1920,
+        3072
+      ],
+      "selectionFingerprint": "49f3fb739168073a51dd12d2336738ce9b8f1ccecb7386f77d11441e1bb14032",
+      "selectedRegionSha256": "70d0010720197b21333d907ab19c01891521478eda7c18d3e388676c721fea11",
+      "selectedRegionDimensions": [
+        357,
+        190
+      ],
+      "sourceKind": "creator-concept-art-via-attributed-mirror",
+      "sourceEdition": "Concept de classe PHG par Ivan Dedov · illustration, pas capture du shader par défaut",
+      "extraPigmentCount": 1,
+      "width": 357,
+      "height": 190,
+      "alphaThreshold": 224,
+      "eligibleOpaquePixels": 1996,
+      "sampledOpaquePixels": 1996,
+      "officialColorCertification": false
+    },
+    {
+      "paletteId": "phg-continuation-class-scout-f-concept",
+      "sampleId": "outfit-concept",
+      "sourceFile": "production/yautja-colors-continuation-20261207/phg/selections/phg-continuation-class-scout-f-concept__outfit-concept.png",
+      "sourceSha256": "398f9ad6afe3a9326bf236771f87fab6866e922e935dbbf47dd119811513de6b",
+      "sourceUrl": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator-hg-art-089-ivan-dedov.jpg",
+      "polygons": [
+        [
+          [
+            850,
+            1530
+          ],
+          [
+            950,
+            1530
+          ],
+          [
+            960,
+            1740
+          ],
+          [
+            935,
+            1820
+          ],
+          [
+            865,
+            1790
+          ]
+        ]
+      ],
+      "originalReferenceSha256": "e0e15684b4fdda63f8d99f4191b6d9e2adc8253c80f54db1709437d09c629698",
+      "originalReferenceFile": "ivan-dedov-scout-f.jpg",
+      "originalReferenceDimensions": [
+        1920,
+        3072
+      ],
+      "selectionFingerprint": "33c0673c8c1b19244f677508d3500c3c89230f16c96ef74e33a824f020ef2d8e",
+      "selectedRegionSha256": "398f9ad6afe3a9326bf236771f87fab6866e922e935dbbf47dd119811513de6b",
+      "selectedRegionDimensions": [
+        111,
+        291
+      ],
+      "sourceKind": "creator-concept-art-via-attributed-mirror",
+      "sourceEdition": "Concept de classe PHG par Ivan Dedov · illustration, pas capture du shader par défaut",
+      "extraPigmentCount": 0,
+      "width": 111,
+      "height": 291,
+      "alphaThreshold": 224,
+      "eligibleOpaquePixels": 26736,
+      "sampledOpaquePixels": 26736,
+      "officialColorCertification": false
+    },
+    {
+      "paletteId": "phg-continuation-class-hunter-f-concept",
+      "sampleId": "skin-concept",
+      "sourceFile": "production/yautja-colors-continuation-20261207/phg/selections/phg-continuation-class-hunter-f-concept__skin-concept.png",
+      "sourceSha256": "ebd2c10ea3879b5c6b4a2abfe5b73c983fdb18f3a2dc4736f490ba90b4de8bc4",
+      "sourceUrl": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator-hg-art-086-ivan-dedov.jpg",
+      "polygons": [
+        [
+          [
+            790,
+            1200
+          ],
+          [
+            940,
+            1180
+          ],
+          [
+            1090,
+            1260
+          ],
+          [
+            1000,
+            1310
+          ],
+          [
+            820,
+            1300
+          ]
+        ],
+        [
+          [
+            680,
+            1710
+          ],
+          [
+            730,
+            1730
+          ],
+          [
+            770,
+            1860
+          ],
+          [
+            725,
+            1920
+          ],
+          [
+            665,
+            1810
+          ]
+        ]
+      ],
+      "originalReferenceSha256": "9eff7c047de3280bceb0ecfcb7affede7cfc59a5bec94fb74b331dd208f67e5b",
+      "originalReferenceFile": "ivan-dedov-hunter-f.jpg",
+      "originalReferenceDimensions": [
+        1920,
+        3072
+      ],
+      "selectionFingerprint": "7a21c95340f3faa6000b3fb6bf2feb82659d826199148df595522544264a9130",
+      "selectedRegionSha256": "ebd2c10ea3879b5c6b4a2abfe5b73c983fdb18f3a2dc4736f490ba90b4de8bc4",
+      "selectedRegionDimensions": [
+        426,
+        741
+      ],
+      "sourceKind": "creator-concept-art-via-attributed-mirror",
+      "sourceEdition": "Concept de classe PHG par Ivan Dedov · illustration, pas capture du shader par défaut",
+      "extraPigmentCount": 3,
+      "width": 426,
+      "height": 741,
+      "alphaThreshold": 224,
+      "eligibleOpaquePixels": 39612,
+      "sampledOpaquePixels": 19806,
+      "officialColorCertification": false
+    },
+    {
+      "paletteId": "phg-continuation-class-hunter-f-concept",
+      "sampleId": "armor-concept",
+      "sourceFile": "production/yautja-colors-continuation-20261207/phg/selections/phg-continuation-class-hunter-f-concept__armor-concept.png",
+      "sourceSha256": "069c4e9674de7ae33dea52b2ff3199180f8a477de3c44b3481254cdee4ac844a",
+      "sourceUrl": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator-hg-art-086-ivan-dedov.jpg",
+      "polygons": [
+        [
+          [
+            355,
+            1160
+          ],
+          [
+            410,
+            1130
+          ],
+          [
+            465,
+            1170
+          ],
+          [
+            440,
+            1275
+          ],
+          [
+            360,
+            1310
+          ],
+          [
+            320,
+            1260
+          ]
+        ],
+        [
+          [
+            880,
+            840
+          ],
+          [
+            1030,
+            820
+          ],
+          [
+            1060,
+            880
+          ],
+          [
+            1010,
+            930
+          ],
+          [
+            890,
+            920
+          ]
+        ]
+      ],
+      "originalReferenceSha256": "9eff7c047de3280bceb0ecfcb7affede7cfc59a5bec94fb74b331dd208f67e5b",
+      "originalReferenceFile": "ivan-dedov-hunter-f.jpg",
+      "originalReferenceDimensions": [
+        1920,
+        3072
+      ],
+      "selectionFingerprint": "dbc0f041c3ad97ae581a2a4c192e38666510b7e84fb9052b78a29498e86fe3e8",
+      "selectedRegionSha256": "069c4e9674de7ae33dea52b2ff3199180f8a477de3c44b3481254cdee4ac844a",
+      "selectedRegionDimensions": [
+        741,
+        491
+      ],
+      "sourceKind": "creator-concept-art-via-attributed-mirror",
+      "sourceEdition": "Concept de classe PHG par Ivan Dedov · illustration, pas capture du shader par défaut",
+      "extraPigmentCount": 3,
+      "width": 741,
+      "height": 491,
+      "alphaThreshold": 224,
+      "eligibleOpaquePixels": 32097,
+      "sampledOpaquePixels": 32097,
+      "officialColorCertification": false
+    },
+    {
+      "paletteId": "phg-continuation-class-hunter-f-concept",
+      "sampleId": "mask-concept",
+      "sourceFile": "production/yautja-colors-continuation-20261207/phg/selections/phg-continuation-class-hunter-f-concept__mask-concept.png",
+      "sourceSha256": "70914d0a9d64b9fa3e8d86d8136f713691b5fb4aa2d64429877175b5c4a5e388",
+      "sourceUrl": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator-hg-art-086-ivan-dedov.jpg",
+      "polygons": [
+        [
+          [
+            835,
+            300
+          ],
+          [
+            970,
+            265
+          ],
+          [
+            1080,
+            330
+          ],
+          [
+            1020,
+            450
+          ],
+          [
+            900,
+            480
+          ],
+          [
+            810,
+            430
+          ]
+        ],
+        [
+          [
+            815,
+            555
+          ],
+          [
+            945,
+            550
+          ],
+          [
+            955,
+            620
+          ],
+          [
+            850,
+            665
+          ],
+          [
+            810,
+            630
+          ]
+        ]
+      ],
+      "originalReferenceSha256": "9eff7c047de3280bceb0ecfcb7affede7cfc59a5bec94fb74b331dd208f67e5b",
+      "originalReferenceFile": "ivan-dedov-hunter-f.jpg",
+      "originalReferenceDimensions": [
+        1920,
+        3072
+      ],
+      "selectionFingerprint": "2c66f5ca040bd19ab4199e23d650a32591c8fd3e8044bea01929e358f020091d",
+      "selectedRegionSha256": "70914d0a9d64b9fa3e8d86d8136f713691b5fb4aa2d64429877175b5c4a5e388",
+      "selectedRegionDimensions": [
+        271,
+        401
+      ],
+      "sourceKind": "creator-concept-art-via-attributed-mirror",
+      "sourceEdition": "Concept de classe PHG par Ivan Dedov · illustration, pas capture du shader par défaut",
+      "extraPigmentCount": 4,
+      "width": 271,
+      "height": 401,
+      "alphaThreshold": 224,
+      "eligibleOpaquePixels": 53187,
+      "sampledOpaquePixels": 26594,
+      "officialColorCertification": false
+    },
+    {
+      "paletteId": "phg-continuation-class-hunter-f-concept",
+      "sampleId": "dreads-concept",
+      "sourceFile": "production/yautja-colors-continuation-20261207/phg/selections/phg-continuation-class-hunter-f-concept__dreads-concept.png",
+      "sourceSha256": "6a12929bb58d5def7fe1dd90fa13c13d26e29fb94fcf15afb236d8fac9b3c287",
+      "sourceUrl": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator-hg-art-086-ivan-dedov.jpg",
+      "polygons": [
+        [
+          [
+            1055,
+            460
+          ],
+          [
+            1070,
+            465
+          ],
+          [
+            1087,
+            490
+          ],
+          [
+            1083,
+            512
+          ],
+          [
+            1063,
+            501
+          ]
+        ],
+        [
+          [
+            731,
+            590
+          ],
+          [
+            747,
+            590
+          ],
+          [
+            747,
+            649
+          ],
+          [
+            731,
+            649
+          ]
+        ]
+      ],
+      "originalReferenceSha256": "9eff7c047de3280bceb0ecfcb7affede7cfc59a5bec94fb74b331dd208f67e5b",
+      "originalReferenceFile": "ivan-dedov-hunter-f.jpg",
+      "originalReferenceDimensions": [
+        1920,
+        3072
+      ],
+      "selectionFingerprint": "e2632765534fe00f8fa14ba4dbad7dac716c2496fcae909d300e693085476426",
+      "selectedRegionSha256": "6a12929bb58d5def7fe1dd90fa13c13d26e29fb94fcf15afb236d8fac9b3c287",
+      "selectedRegionDimensions": [
+        357,
+        190
+      ],
+      "sourceKind": "creator-concept-art-via-attributed-mirror",
+      "sourceEdition": "Concept de classe PHG par Ivan Dedov · illustration, pas capture du shader par défaut",
+      "extraPigmentCount": 1,
+      "width": 357,
+      "height": 190,
+      "alphaThreshold": 224,
+      "eligibleOpaquePixels": 1996,
+      "sampledOpaquePixels": 1996,
+      "officialColorCertification": false
+    },
+    {
+      "paletteId": "phg-continuation-class-hunter-f-concept",
+      "sampleId": "outfit-concept",
+      "sourceFile": "production/yautja-colors-continuation-20261207/phg/selections/phg-continuation-class-hunter-f-concept__outfit-concept.png",
+      "sourceSha256": "753527359319bf449299d9f851c3c27c733caa5fd665646f169830b7b1298764",
+      "sourceUrl": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator-hg-art-086-ivan-dedov.jpg",
+      "polygons": [
+        [
+          [
+            850,
+            1530
+          ],
+          [
+            950,
+            1530
+          ],
+          [
+            960,
+            1740
+          ],
+          [
+            935,
+            1820
+          ],
+          [
+            865,
+            1790
+          ]
+        ]
+      ],
+      "originalReferenceSha256": "9eff7c047de3280bceb0ecfcb7affede7cfc59a5bec94fb74b331dd208f67e5b",
+      "originalReferenceFile": "ivan-dedov-hunter-f.jpg",
+      "originalReferenceDimensions": [
+        1920,
+        3072
+      ],
+      "selectionFingerprint": "a309de57bc6281e88a16be9059d2bb464e4b5f2e612cde5ae0cfbb4a6ca4272c",
+      "selectedRegionSha256": "753527359319bf449299d9f851c3c27c733caa5fd665646f169830b7b1298764",
+      "selectedRegionDimensions": [
+        111,
+        291
+      ],
+      "sourceKind": "creator-concept-art-via-attributed-mirror",
+      "sourceEdition": "Concept de classe PHG par Ivan Dedov · illustration, pas capture du shader par défaut",
+      "extraPigmentCount": 1,
+      "width": 111,
+      "height": 291,
+      "alphaThreshold": 224,
+      "eligibleOpaquePixels": 26736,
+      "sampledOpaquePixels": 26736,
+      "officialColorCertification": false
+    },
+    {
+      "paletteId": "phg-continuation-class-berserker-f-concept",
+      "sampleId": "skin-concept",
+      "sourceFile": "production/yautja-colors-continuation-20261207/phg/selections/phg-continuation-class-berserker-f-concept__skin-concept.png",
+      "sourceSha256": "230266b1fd4a5bb24ea42bfc4b9e592547fffba584a05b9d807be90bbd9d80e4",
+      "sourceUrl": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator-hg-art-084-ivan-dedov.jpg",
+      "polygons": [
+        [
+          [
+            790,
+            1200
+          ],
+          [
+            940,
+            1180
+          ],
+          [
+            1090,
+            1260
+          ],
+          [
+            1000,
+            1310
+          ],
+          [
+            820,
+            1300
+          ]
+        ],
+        [
+          [
+            680,
+            1710
+          ],
+          [
+            730,
+            1730
+          ],
+          [
+            770,
+            1860
+          ],
+          [
+            725,
+            1920
+          ],
+          [
+            665,
+            1810
+          ]
+        ]
+      ],
+      "originalReferenceSha256": "ab4f7a9909032ed22a70ea6063ad0ac8d1373e55baab1ae686997b12294d60c5",
+      "originalReferenceFile": "ivan-dedov-berserker-f.jpg",
+      "originalReferenceDimensions": [
+        1920,
+        3072
+      ],
+      "selectionFingerprint": "d080baf7e23cbaeb7c6e78f00811d3cf515d3f11904e6605de637e2759c403af",
+      "selectedRegionSha256": "230266b1fd4a5bb24ea42bfc4b9e592547fffba584a05b9d807be90bbd9d80e4",
+      "selectedRegionDimensions": [
+        426,
+        741
+      ],
+      "sourceKind": "creator-concept-art-via-attributed-mirror",
+      "sourceEdition": "Concept de classe PHG par Ivan Dedov · illustration, pas capture du shader par défaut",
+      "extraPigmentCount": 4,
+      "width": 426,
+      "height": 741,
+      "alphaThreshold": 224,
+      "eligibleOpaquePixels": 39612,
+      "sampledOpaquePixels": 19806,
+      "officialColorCertification": false
+    },
+    {
+      "paletteId": "phg-continuation-class-berserker-f-concept",
+      "sampleId": "armor-concept",
+      "sourceFile": "production/yautja-colors-continuation-20261207/phg/selections/phg-continuation-class-berserker-f-concept__armor-concept.png",
+      "sourceSha256": "9915e0605bc90d415c85ef1029976a3d4612f4940c4ae783e209c922979768c9",
+      "sourceUrl": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator-hg-art-084-ivan-dedov.jpg",
+      "polygons": [
+        [
+          [
+            355,
+            1160
+          ],
+          [
+            410,
+            1130
+          ],
+          [
+            465,
+            1170
+          ],
+          [
+            440,
+            1275
+          ],
+          [
+            360,
+            1310
+          ],
+          [
+            320,
+            1260
+          ]
+        ],
+        [
+          [
+            880,
+            840
+          ],
+          [
+            1030,
+            820
+          ],
+          [
+            1060,
+            880
+          ],
+          [
+            1010,
+            930
+          ],
+          [
+            890,
+            920
+          ]
+        ]
+      ],
+      "originalReferenceSha256": "ab4f7a9909032ed22a70ea6063ad0ac8d1373e55baab1ae686997b12294d60c5",
+      "originalReferenceFile": "ivan-dedov-berserker-f.jpg",
+      "originalReferenceDimensions": [
+        1920,
+        3072
+      ],
+      "selectionFingerprint": "3e97ead88c8049f060cdb4d7348de6de5d06e55bb5815e2ee1801ea1c6af7bc1",
+      "selectedRegionSha256": "9915e0605bc90d415c85ef1029976a3d4612f4940c4ae783e209c922979768c9",
+      "selectedRegionDimensions": [
+        741,
+        491
+      ],
+      "sourceKind": "creator-concept-art-via-attributed-mirror",
+      "sourceEdition": "Concept de classe PHG par Ivan Dedov · illustration, pas capture du shader par défaut",
+      "extraPigmentCount": 2,
+      "width": 741,
+      "height": 491,
+      "alphaThreshold": 224,
+      "eligibleOpaquePixels": 32097,
+      "sampledOpaquePixels": 32097,
+      "officialColorCertification": false
+    },
+    {
+      "paletteId": "phg-continuation-class-berserker-f-concept",
+      "sampleId": "mask-concept",
+      "sourceFile": "production/yautja-colors-continuation-20261207/phg/selections/phg-continuation-class-berserker-f-concept__mask-concept.png",
+      "sourceSha256": "478b3de7ff66f1295bcb55c296839caace4946a372af71d90c40daf2e1e68478",
+      "sourceUrl": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator-hg-art-084-ivan-dedov.jpg",
+      "polygons": [
+        [
+          [
+            835,
+            300
+          ],
+          [
+            970,
+            265
+          ],
+          [
+            1080,
+            330
+          ],
+          [
+            1020,
+            450
+          ],
+          [
+            900,
+            480
+          ],
+          [
+            810,
+            430
+          ]
+        ],
+        [
+          [
+            815,
+            555
+          ],
+          [
+            945,
+            550
+          ],
+          [
+            955,
+            620
+          ],
+          [
+            850,
+            665
+          ],
+          [
+            810,
+            630
+          ]
+        ]
+      ],
+      "originalReferenceSha256": "ab4f7a9909032ed22a70ea6063ad0ac8d1373e55baab1ae686997b12294d60c5",
+      "originalReferenceFile": "ivan-dedov-berserker-f.jpg",
+      "originalReferenceDimensions": [
+        1920,
+        3072
+      ],
+      "selectionFingerprint": "e45a5464d5aff01f860ccc5968debeb995282212882c91abaa5cb993eaa98ada",
+      "selectedRegionSha256": "478b3de7ff66f1295bcb55c296839caace4946a372af71d90c40daf2e1e68478",
+      "selectedRegionDimensions": [
+        271,
+        401
+      ],
+      "sourceKind": "creator-concept-art-via-attributed-mirror",
+      "sourceEdition": "Concept de classe PHG par Ivan Dedov · illustration, pas capture du shader par défaut",
+      "extraPigmentCount": 4,
+      "width": 271,
+      "height": 401,
+      "alphaThreshold": 224,
+      "eligibleOpaquePixels": 53187,
+      "sampledOpaquePixels": 26594,
+      "officialColorCertification": false
+    },
+    {
+      "paletteId": "phg-continuation-class-berserker-f-concept",
+      "sampleId": "dreads-concept",
+      "sourceFile": "production/yautja-colors-continuation-20261207/phg/selections/phg-continuation-class-berserker-f-concept__dreads-concept.png",
+      "sourceSha256": "6a12929bb58d5def7fe1dd90fa13c13d26e29fb94fcf15afb236d8fac9b3c287",
+      "sourceUrl": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator-hg-art-084-ivan-dedov.jpg",
+      "polygons": [
+        [
+          [
+            1055,
+            460
+          ],
+          [
+            1070,
+            465
+          ],
+          [
+            1087,
+            490
+          ],
+          [
+            1083,
+            512
+          ],
+          [
+            1063,
+            501
+          ]
+        ],
+        [
+          [
+            731,
+            590
+          ],
+          [
+            747,
+            590
+          ],
+          [
+            747,
+            649
+          ],
+          [
+            731,
+            649
+          ]
+        ]
+      ],
+      "originalReferenceSha256": "ab4f7a9909032ed22a70ea6063ad0ac8d1373e55baab1ae686997b12294d60c5",
+      "originalReferenceFile": "ivan-dedov-berserker-f.jpg",
+      "originalReferenceDimensions": [
+        1920,
+        3072
+      ],
+      "selectionFingerprint": "7d5cd38ab6757b780d404eb2e7f95cb42ea41eb2c3b780e091f6e3e29b03b638",
+      "selectedRegionSha256": "6a12929bb58d5def7fe1dd90fa13c13d26e29fb94fcf15afb236d8fac9b3c287",
+      "selectedRegionDimensions": [
+        357,
+        190
+      ],
+      "sourceKind": "creator-concept-art-via-attributed-mirror",
+      "sourceEdition": "Concept de classe PHG par Ivan Dedov · illustration, pas capture du shader par défaut",
+      "extraPigmentCount": 1,
+      "width": 357,
+      "height": 190,
+      "alphaThreshold": 224,
+      "eligibleOpaquePixels": 1996,
+      "sampledOpaquePixels": 1996,
+      "officialColorCertification": false
+    },
+    {
+      "paletteId": "phg-continuation-class-berserker-f-concept",
+      "sampleId": "outfit-concept",
+      "sourceFile": "production/yautja-colors-continuation-20261207/phg/selections/phg-continuation-class-berserker-f-concept__outfit-concept.png",
+      "sourceSha256": "5dcf5896c0460a30a34a8be015c277a912ffd05c2981f60de8a10833ff7a3a24",
+      "sourceUrl": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator-hg-art-084-ivan-dedov.jpg",
+      "polygons": [
+        [
+          [
+            850,
+            1530
+          ],
+          [
+            950,
+            1530
+          ],
+          [
+            960,
+            1740
+          ],
+          [
+            935,
+            1820
+          ],
+          [
+            865,
+            1790
+          ]
+        ]
+      ],
+      "originalReferenceSha256": "ab4f7a9909032ed22a70ea6063ad0ac8d1373e55baab1ae686997b12294d60c5",
+      "originalReferenceFile": "ivan-dedov-berserker-f.jpg",
+      "originalReferenceDimensions": [
+        1920,
+        3072
+      ],
+      "selectionFingerprint": "77d1243e2ba33a15c418e5182fad144a33a471779a4c0a342cdf7243ee2f1ded",
+      "selectedRegionSha256": "5dcf5896c0460a30a34a8be015c277a912ffd05c2981f60de8a10833ff7a3a24",
+      "selectedRegionDimensions": [
+        111,
+        291
+      ],
+      "sourceKind": "creator-concept-art-via-attributed-mirror",
+      "sourceEdition": "Concept de classe PHG par Ivan Dedov · illustration, pas capture du shader par défaut",
+      "extraPigmentCount": 0,
+      "width": 111,
+      "height": 291,
+      "alphaThreshold": 224,
+      "eligibleOpaquePixels": 26736,
+      "sampledOpaquePixels": 26736,
+      "officialColorCertification": false
+    },
+    {
+      "paletteId": "phg-continuation-elder-systemic-capture",
+      "sampleId": "mask",
+      "sourceFile": "production/yautja-colors-continuation-20261207/phg/selections/phg-continuation-elder-systemic-capture__mask.png",
+      "sourceSha256": "ecf74df8ee0c752158f9faf564949e20def42e31221825e78ec35d4b7366bd6e",
+      "sourceUrl": "https://forum.predator.illfonic.com/uploads/default/original/2X/5/592843761b3029aac5297cf2693e26463e297330.jpeg",
+      "polygons": [
+        [
+          [
+            2190,
+            170
+          ],
+          [
+            2260,
+            145
+          ],
+          [
+            2360,
+            140
+          ],
+          [
+            2470,
+            150
+          ],
+          [
+            2530,
+            210
+          ],
+          [
+            2490,
+            300
+          ],
+          [
+            2390,
+            380
+          ],
+          [
+            2280,
+            400
+          ],
+          [
+            2170,
+            350
+          ],
+          [
+            2160,
+            280
+          ]
+        ],
+        [
+          [
+            2210,
+            560
+          ],
+          [
+            2280,
+            580
+          ],
+          [
+            2330,
+            560
+          ],
+          [
+            2400,
+            560
+          ],
+          [
+            2450,
+            540
+          ],
+          [
+            2500,
+            520
+          ],
+          [
+            2525,
+            560
+          ],
+          [
+            2500,
+            650
+          ],
+          [
+            2460,
+            720
+          ],
+          [
+            2400,
+            750
+          ],
+          [
+            2320,
+            740
+          ],
+          [
+            2250,
+            710
+          ],
+          [
+            2230,
+            640
+          ]
+        ]
+      ],
+      "originalReferenceSha256": "5aa263e652f4ae87a69bade88370199b5e7c27b30e4554716c4239e73c5b6ed4",
+      "originalReferenceFile": "systemic-elder.jpg",
+      "originalReferenceDimensions": [
+        3840,
+        2160
+      ],
+      "selectionFingerprint": "7b2b57866b8bc5b9dca4de72d732eda98271c889a04a614ad4aec4a5722e7b11",
+      "selectedRegionSha256": "ecf74df8ee0c752158f9faf564949e20def42e31221825e78ec35d4b7366bd6e",
+      "selectedRegionDimensions": [
+        371,
+        611
+      ],
+      "sourceKind": "community-named-game-capture",
+      "sourceEdition": "Capture PHG du menu · Elder / Systemic, juin 2020",
+      "extraPigmentCount": 9,
+      "width": 371,
+      "height": 611,
+      "alphaThreshold": 224,
+      "eligibleOpaquePixels": 120597,
+      "sampledOpaquePixels": 30150,
+      "officialColorCertification": false
+    }
+  ]
+}

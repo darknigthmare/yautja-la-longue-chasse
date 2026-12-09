@@ -16,6 +16,10 @@ export type HuntMeleeTechniqueKind = Exclude<HuntMeleeActionKind, "light" | "rip
 
 export interface HuntMeleeProfile {
   weaponId: string;
+  /** Exact selected visual identity, retained while an attack/queued combo is in flight. */
+  modelId?: string;
+  /** Mechanical extension happens before the swing, and never during its damaging frames. */
+  deploymentSeconds?: number;
   damage: number;
   cooldownSeconds: number;
   reachPx: number;
@@ -265,14 +269,52 @@ const TECHNIQUE_TIMING: Readonly<
 const MAX_ACTION_SEQUENCE = 1_000_000_000;
 const MAX_SAVED_TARGET_IDS = 12;
 
+/** These timings adapt the named PHG moves to LLH; they are not extracted PHG frame data. */
+const PHG_MELEE_FAMILIES_V275: Readonly<Record<string, string>> = {
+  "viking-battle-axe-phg": "heavy-melee", "valkyrie-norse-hammer-phg": "heavy-melee",
+  "war-club-phg": "heavy-melee", "exiled-hook-war-club-phg": "heavy-melee",
+  "exalted-dual-swords-phg": "sword", "alpha-sickle-phg": "sword", "elder-sword-phg": "sword",
+};
+function phgMeleeModelV275(profile: HuntMeleeProfile): string | undefined {
+  return profile.modelId && PHG_MELEE_FAMILIES_V275[profile.modelId] === profile.weaponId ? profile.modelId : undefined;
+}
+export function huntMeleeComboLengthV275(profile: HuntMeleeProfile | null | undefined): 2 | 3 {
+  const model = profile ? phgMeleeModelV275(profile) : undefined;
+  return model === "viking-battle-axe-phg" || model === "exalted-dual-swords-phg" ||
+    model === "exiled-hook-war-club-phg" ? 2 : 3;
+}
+
+function phgComboTimingV275(profile: HuntMeleeProfile, comboIndex: HuntMeleeComboIndex) {
+  const base = COMBO_TIMING[comboIndex], model = phgMeleeModelV275(profile);
+  if (model === "viking-battle-axe-phg") return { ...base,
+    startupSeconds: comboIndex === 0 ? 0.17 : 0.21, activeSeconds: 0.12,
+    recoverySeconds: comboIndex === 0 ? 0.23 : 0.42, damageMultiplier: comboIndex === 0 ? 0.84 : 1.35 };
+  if (model === "exalted-dual-swords-phg") return { ...base,
+    startupSeconds: comboIndex === 0 ? 0.075 : 0.09, activeSeconds: 0.1,
+    recoverySeconds: comboIndex === 0 ? 0.1 : 0.23, damageMultiplier: comboIndex === 0 ? 1 : 1.25 };
+  if (model === "exiled-hook-war-club-phg") return { ...base,
+    startupSeconds: comboIndex === 0 ? 0.12 : 0.16, activeSeconds: 0.1,
+    recoverySeconds: comboIndex === 0 ? 0.16 : 0.3, damageMultiplier: comboIndex === 0 ? 0.9 : 1.25 };
+  if (model === "alpha-sickle-phg") return { ...base,
+    startupSeconds: [0.085, 0.09, 0.14][comboIndex], damageMultiplier: [1, 1.08, 1.4][comboIndex],
+    recoverySeconds: comboIndex === 2 ? 0.34 : base.recoverySeconds };
+  if (model === "elder-sword-phg") return { ...base,
+    startupSeconds: [0.11, 0.16, 0.12][comboIndex], damageMultiplier: [1, 1.48, 1.2][comboIndex] };
+  if ((model === "war-club-phg" || model === "valkyrie-norse-hammer-phg") && comboIndex === 2) return {
+    ...base, startupSeconds: 0.21, damageMultiplier: 1.6, hitStunSeconds: 0.46, knockbackSpeed: 520,
+  };
+  return base;
+}
+
 function resolvedComboTiming(
   comboIndex: HuntMeleeComboIndex,
   profile: HuntMeleeProfile,
 ) {
-  const timing = COMBO_TIMING[comboIndex];
-  const cadenceMultiplier = comboIndex === 2 ? 1.4 : comboIndex === 1 ? 1.04 : 1;
+  const timing = phgComboTimingV275(profile, comboIndex);
+  const cadenceMultiplier = comboIndex === huntMeleeComboLengthV275(profile) - 1 ? 1.4 : comboIndex === 1 ? 1.04 : 1;
   return {
     ...timing,
+    startupSeconds: timing.startupSeconds + (profile.deploymentSeconds ?? 0),
     recoverySeconds: Math.max(
       timing.recoverySeconds,
       profile.cooldownSeconds * cadenceMultiplier -
@@ -294,12 +336,26 @@ function resolvedActionTiming(
       verticalKnockbackSpeed: 0,
       reachMultiplier: 1,
       maxTargetHits: profile.maxTargetHits,
-      breaksGuard: false,
+      breaksGuard: phgMeleeModelV275(profile) === "war-club-phg" && comboIndex === 2,
       isThrow: false,
       isExecution: false,
     };
   }
-  return TECHNIQUE_TIMING[actionKind];
+  const model = phgMeleeModelV275(profile);
+  let timing = TECHNIQUE_TIMING[actionKind];
+  if (actionKind === "heavy") {
+    if (model === "exalted-dual-swords-phg") timing = { ...timing, startupSeconds: 0.18,
+      activeSeconds: 0.14, recoverySeconds: 0.65, damageMultiplier: 1.74, breaksGuard: true,
+      reachMultiplier: 1.18, maxTargetHits: 3, knockbackSpeed: 280, verticalKnockbackSpeed: 0 };
+    else if (model === "viking-battle-axe-phg") timing = { ...timing,
+      startupSeconds: 0.32, activeSeconds: 0.13, recoverySeconds: 0.55, damageMultiplier: 2.2 };
+    else if (model === "valkyrie-norse-hammer-phg") timing = { ...timing,
+      startupSeconds: 0.29, activeSeconds: 0.13, recoverySeconds: 0.56,
+      damageMultiplier: 2.08, knockbackSpeed: 660, hitStunSeconds: 0.58 };
+    else if (model === "exiled-hook-war-club-phg") timing = { ...timing,
+      startupSeconds: 0.25, recoverySeconds: 0.48, damageMultiplier: 2, breaksGuard: true };
+  }
+  return { ...timing, startupSeconds: timing.startupSeconds + (profile.deploymentSeconds ?? 0) };
 }
 
 function finite(value: unknown, fallback: number): number {
@@ -376,6 +432,10 @@ function normalizeProfile(value: unknown): HuntMeleeProfile | null {
   }
   return {
     weaponId: profile.weaponId.slice(0, 80),
+    ...(typeof profile.modelId === "string" && /^[a-z0-9][a-z0-9-]{0,159}$/.test(profile.modelId)
+      ? { modelId: profile.modelId } : {}),
+    ...(typeof profile.deploymentSeconds === "number" && Number.isFinite(profile.deploymentSeconds) && profile.deploymentSeconds > 0
+      ? { deploymentSeconds: Math.min(0.5, profile.deploymentSeconds) } : {}),
     damage: clamp(finite(profile.damage, 0), 0, 1_000_000),
     cooldownSeconds: clamp(finite(profile.cooldownSeconds, 0.26), 0.08, 3),
     reachPx: clamp(finite(profile.reachPx, 1), 1, 2_048),
@@ -521,8 +581,8 @@ export function normalizeHuntMeleeState(value: unknown): HuntMeleeState {
   ) {
     return idleState(actionSequence);
   }
-  const comboIndex =
-    actionKind === "light" ? normalizeComboIndex(candidate.comboIndex) : 0;
+  const comboIndex = (actionKind === "light"
+    ? Math.min(normalizeComboIndex(candidate.comboIndex), huntMeleeComboLengthV275(profile) - 1) : 0) as HuntMeleeComboIndex;
   const timing = resolvedActionTiming(actionKind, comboIndex, profile);
   const maximumPhaseSeconds =
     candidate.phase === "startup"
@@ -546,7 +606,7 @@ export function normalizeHuntMeleeState(value: unknown): HuntMeleeState {
   const buffered =
     actionKind === "light" &&
     Boolean(candidate.buffered) &&
-    comboIndex < HUNT_MELEE_COMBO_LENGTH - 1;
+    comboIndex < huntMeleeComboLengthV275(profile) - 1;
   const queuedProfile = buffered
     ? normalizeProfile(candidate.queuedProfile) ?? profile
     : null;
@@ -625,7 +685,7 @@ export function isHuntMeleeBufferWindowOpen(
     state.phase === "startup" ||
     state.actionKind !== "light" ||
     state.defensePhase !== "neutral" ||
-    state.comboIndex >= HUNT_MELEE_COMBO_LENGTH - 1 ||
+    state.comboIndex >= huntMeleeComboLengthV275(state.profile) - 1 ||
     state.buffered ||
     !state.profile
   ) {
@@ -1020,7 +1080,7 @@ export function stepHuntMeleeCombat(
       };
     } else if (
       state.buffered &&
-      state.comboIndex < HUNT_MELEE_COMBO_LENGTH - 1 &&
+      state.comboIndex < huntMeleeComboLengthV275(state.profile) - 1 &&
       state.queuedProfile
     ) {
       const nextComboIndex = (state.comboIndex + 1) as HuntMeleeComboIndex;
@@ -1159,6 +1219,13 @@ export function huntMeleeMovementMultiplier(
     return state.actionKind === "execution" ? 0.42 : 0.72;
   }
   return 1;
+}
+
+/** A velocity, never a teleport: the caller passes it through the ordinary world collision solver. */
+export function huntMeleeLungeVelocityV275(current: HuntMeleeState): number {
+  const state = normalizeHuntMeleeState(current);
+  return state.phase === "active" && state.actionKind === "heavy" && state.profile &&
+    phgMeleeModelV275(state.profile) === "exalted-dual-swords-phg" ? state.facing * 420 : 0;
 }
 
 export function huntMeleePhaseLabel(

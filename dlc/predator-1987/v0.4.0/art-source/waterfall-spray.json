@@ -1,0 +1,46 @@
+{
+  "id": "waterfall-spray",
+  "label": "Cascade — écume et embruns de raccord",
+  "generator": "OpenAI image_gen builtin",
+  "createdAt": "2026-12-06",
+  "prompt": "Generate ONE isolated transparent 2D game VFX sprite of low white-water spray and foam at the base of a jungle waterfall, based on the water colors and fine turbulent texture in the supplied film frame. Draw only the water effect: a shallow irregular mound of off-white froth spreading horizontally, a small loose crown of droplets and cool grey translucent mist above it. Muted grey-blue daylight, restrained realistic spray, no huge stylized splash, no magic glow. No person, no waterfall wall, no rock, no terrain, no background water plane. Landscape sprite with generous fully transparent margins; soft alpha edges; denser foamy center visibly opaque enough to remain readable over dark river water. One single static transitional spray patch for a fall-to-swim scene; not an animation sheet, no text, no watermark. Preserve the subdued film palette and avoid bright cyan.",
+  "transparentRequested": true,
+  "references": [
+    {
+      "role": "film-screencap",
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-489.jpg",
+      "sha256": "763464ac5f56fd803510fb5544fd3a9ce1713d01363082430b5ca8593b3eb48f",
+      "frame": 489
+    }
+  ],
+  "file": "assets/waterfall-spray.png",
+  "generatedSourceBasename": "exec-bedcd213-c32d-4c72-8a0b-5bc6f578043d.png",
+  "sha256": "ad853a1ddbf4219c3cc567fca2d67f5c7fa1d6bb233ad47a36e85e6d9fa24188",
+  "width": 2172,
+  "height": 724,
+  "alphaExtrema": [
+    0,
+    253
+  ],
+  "bounds": {
+    "x": 156,
+    "y": 204,
+    "width": 1840,
+    "height": 456
+  },
+  "reviewStatus": "reference-guided-candidate",
+  "humanValidated": false,
+  "canonical1to1Validated": false,
+  "frames": 1,
+  "pixelEdits": [],
+  "limitations": [
+    "La capture489 atteste l’écume et les embruns au pied de la cascade ; elle ne permet pas d’isoler exactement la couronne produite par la chute de Dutch.",
+    "Forme isolée reconstruite pour masquer le raccord de la silhouette avec la surface. Le plan du film n’est pas reproduit au pixel près.",
+    "Un seul dessin fixe ; apparition, fondu et déplacement éventuels calculés par le moteur."
+  ],
+  "visualReview": {
+    "reviewer": "assistant",
+    "observations": "Écume horizontale bleu-gris, petites projections et brume translucide ; utiliser au niveau de la surface, pas comme un mur d’eau.",
+    "humanReview": false
+  }
+}

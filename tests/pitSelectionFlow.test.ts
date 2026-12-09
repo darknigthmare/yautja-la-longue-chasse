@@ -39,6 +39,9 @@ test("grid navigation wraps, moves by rows, and skips unavailable fighters", () 
   assert.equal(movePitSelectionIndex(1, "down", 3, [true, true, true, true, true, true]), 4);
   assert.equal(movePitSelectionIndex(1, "up", 3, [true, true, true, true, true, true]), 4);
   assert.equal(movePitSelectionIndex(0, "right", 4, [false, false]), -1);
+  assert.equal(movePitSelectionIndex(0, "down", 3, [false, true, false, false, false, false]), 1);
+  assert.equal(movePitSelectionIndex(0, "up", 3, [true, true, false, false, false, false]), 1);
+  assert.equal(movePitSelectionIndex(0, "down", 3, [true, false, false, false, false, false]), 0);
   assert.equal(movePitSelectionIndex(0, "down", 4, []), -1);
 });
 
@@ -59,6 +62,8 @@ test("holding Escape sends only one selection back command", async () => {
   class EditableElement { closest() { return this; } }
   const handler = runInNewContext(`(() => { ${js}; return handler; })()`, {
     HTMLElement: EditableElement,
+    // The mounted selection menu has no modal consuming this key event.
+    menuRef: { current: { querySelector: () => null } },
     selectionOptionsRef: options, closeSelectionOptions: () => calls.push("close-options"),
     matchesControlAction: () => true, controlBindings: {}, combatRef: { current: null },
     selectionFlowRef: { current: { command: (command: string) => calls.push(command) } },

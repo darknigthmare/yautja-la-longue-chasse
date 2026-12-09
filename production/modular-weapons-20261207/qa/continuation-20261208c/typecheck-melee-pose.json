@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "roots": [
+    "app/game/systems/modularWeaponMeleePose.ts"
+  ],
+  "typescript": "5.9.3",
+  "scope": "Complete dependency graph of the new pure melee-pose module, not the complete HuntCanvas/arsenal UI graphs.",
+  "sourceFiles": 618,
+  "diagnostics": []
+}

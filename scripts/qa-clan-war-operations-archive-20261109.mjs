@@ -21,7 +21,7 @@ const lockName = `${key}.write`;
 const dbName = 'yautja.clan-war.v94.fences', storeName = 'intents';
 const hunterKey = 'p0p1-v115-unrelated-hunter-save-20261109';
 const sha = value => createHash('sha256').update(value).digest('hex');
-const bundle = await build({ absWorkingDir: root, entryPoints: ['tests/browser/clan-war-v151-four-modes.fixture.tsx'],
+const bundle = await build({external:['/game/*'], absWorkingDir: root, entryPoints: ['tests/browser/clan-war-v151-four-modes.fixture.tsx'],
   bundle: true, platform: 'browser', format: 'iife', jsx: 'automatic', write: false, metafile: true,
   outfile: 'archive.js', logLevel: 'warning' });
 const js = bundle.outputFiles.find(file => file.path.endsWith('.js'))?.contents;
@@ -34,7 +34,7 @@ const legacyCommit = '39b601ce1873a1f400d2f545f0fab97691b779e3';
 const legacyFiles = ['app/game/ClanWarOperationsV115.tsx', 'app/game/systems/clanWarOperationsV115.ts'];
 const legacySources = Object.fromEntries(legacyFiles.map(file => [file,
   execFileSync('git', ['show', `${legacyCommit}:${file}`], { cwd: root, encoding: 'utf8' })]));
-const oldBundle = await build({ absWorkingDir: root, entryPoints: ['tests/browser/clan-war-v151-four-modes.fixture.tsx'],
+const oldBundle = await build({external:['/game/*'], absWorkingDir: root, entryPoints: ['tests/browser/clan-war-v151-four-modes.fixture.tsx'],
   bundle: true, platform: 'browser', format: 'iife', jsx: 'automatic', write: false, metafile: true,
   outfile: 'legacy.js', logLevel: 'warning', plugins: [{ name: 'exact-pre-migration-ui-and-model', setup(builder) {
     builder.onLoad({ filter: /(?:ClanWarOperationsV115\.tsx|clanWarOperationsV115\.ts)$/ }, args => {

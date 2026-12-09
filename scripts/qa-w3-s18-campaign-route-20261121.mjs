@@ -37,7 +37,7 @@ const ship = routes.spacePersonalShipV159(owned);
 assert(ship.shipId && ship.owned);
 assert.equal(routes.spacePersonalShipV159(plain).owned, false);
 
-const bundled = await build({entryPoints: ['tests/browser/clan-w3-s18-campaign-route.fixture.tsx'],
+const bundled = await build({external:['/game/*'],entryPoints: ['tests/browser/clan-w3-s18-campaign-route.fixture.tsx'],
   outdir: out, write: false, bundle: true, platform: 'browser', format: 'iife', jsx: 'automatic',
   define: {'process.env.NODE_ENV': '"production"'}, logLevel: 'warning'});
 const scripts = bundled.outputFiles.find(file => file.path.endsWith('.js')).contents;

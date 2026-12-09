@@ -61,7 +61,7 @@ try{
  }
  for(const key of held)await page.keyboard.up(key);
  await click('Pause et enregistrer');const completed=(await stored()).mobilityV1.active.course;report.course=completed;
- check('three ordered gates and real cargo return',completed.checkpoint===3&&completed.cargoDelivered);await shot('yard-completed.png');await click('Remiser au garage');
+ check('three ordered gates and real cargo return',completed.checkpoint===3&&completed.cargoDelivered);await shot('yard-completed.png');await click('Remiser au hangar');
  let save=await stored();check('permit awards no property rank or currency',save.mobilityV1.circulationPermit&&save.mobilityV1.owned.length===0&&save.profile.clanMarks===10000&&save.profile.rankId==='blooded');
  await click('Confirmer l’achat · 420 marques');save=await stored();check('purchase debited exactly once',save.profile.clanMarks===9580&&save.mobilityV1.owned.length===1);
  check('four upgrade previews show the seven actual derived statistics',await page.locator('[data-upgrade-preview]').count()===4&&await page.locator('[data-upgrade-preview] dt').count()===28);

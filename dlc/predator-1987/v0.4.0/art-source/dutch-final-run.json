@@ -1,0 +1,63 @@
+{
+  "id": "dutch-final-run",
+  "generator": "OpenAI image_gen builtin",
+  "createdAt": "2026-12-07",
+  "prompt": "Create ONE isolated full-body 2D game character sprite of Arnold Schwarzenegger as Dutch fleeing through the jungle during the final countdown in Predator (1987). Use the first attached authentic frame632 for the tense forward-running silhouette, and the next frames610/595 for his original recognizable face, short wet dark hair, bare muscular chest, sweat, patchy mud remnants and superficial scrapes. Use the last attached game sprite only for consistent semi-realistic hand-painted rendering, proportions and conservative details of dirty olive military trousers, belt and worn combat boots. Render one strong readable running stride in near side three-quarter view facing screen right: torso leaning forward, one knee advancing, opposite leg pushing behind, arms pumping naturally with empty hands, alarmed determined gaze ahead. All limbs, fingertips, hair and both boots completely inside the image with margin. Single pose, not a motion sheet. Cool subdued night colors with a slight blue rim on the rear edge recalling the distant light in frame632; keep the front and anatomical detail legible at small size. No vest, shirt, gun, bow, knife, armor or extra objects. No jungle, tree, explosion, ground, smoke, cast shadow, speed lines or particles. Clean true transparent alpha background, no halo, colored gradient, vignette or opaque backdrop. No labels, borders, extra people, duplicated limbs or multiple images.",
+  "transparentRequested": true,
+  "references": [
+    {
+      "role": "film-screencap",
+      "filename": "predator1-bluray-632.jpg",
+      "sha256": "ac6bcb15da049417ea206cdb41da1d43b485c22fd5ed285e69121ccdcb920cd1",
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-632.jpg"
+    },
+    {
+      "role": "film-screencap",
+      "filename": "predator1-bluray-610.jpg",
+      "sha256": "22e95ff3a808552371c487074cfe9139db3aeca2127786dd01ad60268a7c2769",
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-610.jpg"
+    },
+    {
+      "role": "film-screencap",
+      "filename": "predator1-bluray-595.jpg",
+      "sha256": "5b5fe0fb2acb9e3b21d5de1b4bcc6b2c7a06ca6c570af4f0b788b29dd0dbfab8",
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-595.jpg"
+    },
+    {
+      "role": "existing-game-style",
+      "filename": "dutch-extraction.png",
+      "sha256": "5f6a81b780e117f2221cb1b72581a2dc437dfff0978e6a0906f69110ce8d360f",
+      "file": "assets/dutch-extraction.png"
+    }
+  ],
+  "file": "assets/dutch-final-run.png",
+  "generatedSourceBasename": "exec-fe9fc27e-fffd-40f6-8edb-a02c12ec60dc.png",
+  "sha256": "25e9576ad3c1a17674d1854d6ae3cac9395f3f47fb3bac25421f5883890e6619",
+  "width": 1086,
+  "height": 1448,
+  "alphaExtrema": [
+    0,
+    255
+  ],
+  "bounds": {
+    "x": 89,
+    "y": 20,
+    "width": 898,
+    "height": 1413
+  },
+  "boundsThreshold": "alpha > 16",
+  "rawAlphaBounds": [
+    37,
+    11,
+    1085,
+    1436
+  ],
+  "reviewStatus": "reference-guided-candidate",
+  "humanValidated": false,
+  "canonical1to1Validated": false,
+  "frames": 1,
+  "pixelEdits": [],
+  "limitations": [
+    "Le plan632 établit la silhouette de fuite, mais il est sombre et une partie des jambes est masquée. Visage, costume et foulée complète sont reconstruits avec595/610 et le sprite existant. Une pose statique de course, pas un cycle animé."
+  ]
+}

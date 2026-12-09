@@ -1,0 +1,13 @@
+{
+  "id": "H068",
+  "mode": "built-in image_gen",
+  "full_body": "Use case: historical-scene. ONE individual vertical2:3 full-body casting photograph of Min Ok-ryeon, original adult Korean woman age41, mountain hunter from Jeolla in Joseon circa1863. Compact lean athletic build, weathered light-medium tan skin, narrow oval face, high cheekbones, watchful dark brown eyes, faint old scar at chin, black hair with a few silver strands tied in a low compact bun. Calm wary expression. Historically plausible modest practical Joseon field clothing, muted moss-brown jeogori jacket over cream underlayer, charcoal long outer skirt secured for rough walking over loose trouser underlayers, cloth lower-leg wraps and worn straw sandals. Simple short horn-composite Korean recurve bow held lowered in one hand, back quiver of wood arrows with plain feather fletching, small sheathed knife, rope coil, cloth thumb-ring case tied at belt. Whole head and both feet fully visible with generous margin, complete bow and gear in frame; neutral three-quarter standing pose, anatomically natural hands. Cinematic photorealistic historical survival-game casting, natural pores and detailed cotton fiber wear. Plain dark olive-gray studio backdrop, soft readable side lighting, subtle ground shadow. No modern archery fittings or scopes, no royal costume, no fantasy, no celebrity, no text/logo/watermark/border/collage, no other people or gore.",
+  "portrait": "Use case: identity-preserve. ONE individual square1:1 head-and-shoulders portrait of exactly Min Ok-ryeon in the reference, Korean mountain hunter age41 circa1863. Preserve narrow oval weathered light-tan face, cheekbones, watchful dark brown eyes, small healed vertical chin scar, black hair tied into low bun with faint silver strands, moss-brown jeogori and cream collar, leather quiver strap. Calm wary expression, eye-level three-quarter gaze. Whole head and hair inside frame with margin, upper chest and shoulders; small quiver glimpse allowed at shoulder without obstructing face. Same cinematic photorealism, natural mature skin texture, plain dark olive-gray studio backdrop and soft readable side lighting. No identity or age change, no glamour makeup, no modern archery items, no text/logo/watermark/border/collage, no other character.",
+  "revision_v2": {
+    "armed_at_selection": true,
+    "primary_weapon": "Arc",
+    "edits": [],
+    "full_body_current": "full_body/H068_full_body.png",
+    "portrait_current": "portraits/H068_portrait.png"
+  }
+}

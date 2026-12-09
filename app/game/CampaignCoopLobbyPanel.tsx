@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import CampaignCoopNetPanelV223 from "./CampaignCoopNetPanelV223";
 import type { CampaignCatalogView } from "./CampaignMainMenu";
 import CampaignCoopExercisePanel from "./CampaignCoopExercisePanel";
 import {
@@ -9,7 +10,8 @@ import {
 } from "./systems/campaignCoopLobby";
 import {
   actOnBrowserCampaignCoopLobby, browserCampaignCoopActor, browserCampaignCoopAvailable,
-  campaignCoopCandidates, readBrowserCampaignCoopLobby, type BrowserCampaignCoopAction,
+  campaignCoopCandidates, campaignCoopRosterCandidatesV223, CAMPAIGN_COOP_CHANGED_V223,
+  readBrowserCampaignCoopLobby, type BrowserCampaignCoopAction,
 } from "./systems/campaignCoopLobbyBrowser";
 import styles from "./CampaignCoopLobby.module.css";
 
@@ -62,15 +64,18 @@ export default function CampaignCoopLobbyPanel({ catalog }: { catalog: CampaignC
       if (event.key === null || event.key === CAMPAIGN_COOP_LOBBY_KEY) refresh();
     }
     window.addEventListener("storage", changed);
+    window.addEventListener(CAMPAIGN_COOP_CHANGED_V223, refresh);
     return () => {
       mounted = false;
       clearTimeout(pending);
       window.removeEventListener("storage", changed);
+      window.removeEventListener(CAMPAIGN_COOP_CHANGED_V223, refresh);
     };
   }, [refresh]);
 
   const candidates = campaignCoopCandidates(catalog);
   const room = snapshot?.room ?? null;
+  const rosterCandidates = campaignCoopRosterCandidatesV223(catalog, room);
   useEffect(() => {
     if (!room || room.closed || room.expiresAt <= now) return;
     const wait = Math.min(2_147_483_647, Math.max(0, room.expiresAt - Date.now()));
@@ -80,8 +85,8 @@ export default function CampaignCoopLobbyPanel({ catalog }: { catalog: CampaignC
 
   const active = campaignCoopLobbyIsOpen(room, candidates, now) ? room : null;
   const host = active?.host.proof === proof;
-  const authorized = active?.guests.filter(seat => candidates.some(owner => sameCampaignCoopOwner(seat, owner))) ?? [];
-  const pending = active?.pending.filter(seat => candidates.some(owner => sameCampaignCoopOwner(seat, owner))) ?? [];
+  const authorized = active?.guests.filter(seat => rosterCandidates.some(owner => sameCampaignCoopOwner(seat, owner))) ?? [];
+  const pending = active?.pending.filter(seat => rosterCandidates.some(owner => sameCampaignCoopOwner(seat, owner))) ?? [];
   const guest = authorized.some(seat => seat.proof === proof);
   const waiting = pending.some(seat => seat.proof === proof);
   const eligible = candidates.filter(owner => !active || ![active.host, ...authorized, ...pending]
@@ -90,7 +95,7 @@ export default function CampaignCoopLobbyPanel({ catalog }: { catalog: CampaignC
   const full = authorized.length + pending.length + 1 >= CAMPAIGN_COOP_MAX_PLAYERS;
   const disabled = busy || !available || snapshot?.unavailable === true;
   const title = (identity: { slotId: number; ownerCreatedAt: string }) =>
-    candidates.find(owner => sameCampaignCoopOwner(owner, identity))?.hunterName ?? "Chronique indisponible";
+    rosterCandidates.find(owner => sameCampaignCoopOwner(owner, identity))?.hunterName ?? "Chronique indisponible";
 
   async function act(action: BrowserCampaignCoopAction) {
     if (disabled || !snapshot || actionRunning.current) return;
@@ -175,5 +180,7 @@ export default function CampaignCoopLobbyPanel({ catalog }: { catalog: CampaignC
       run={command => { void act(command); }} />}
     {active && full && <p>Les trois places du trio sont réservées.</p>}
     <p aria-live="polite" role="status">{message}</p>
+    {available && <CampaignCoopNetPanelV223 owner={chosen ? { slotId: chosen.slotId, ownerCreatedAt: chosen.ownerCreatedAt } : null}
+      hunterName={chosen?.hunterName ?? ""} />}
   </div>;
 }

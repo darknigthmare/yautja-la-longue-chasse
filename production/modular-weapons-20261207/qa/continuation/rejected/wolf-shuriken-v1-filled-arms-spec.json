@@ -1,0 +1,575 @@
+{
+  "id": "wolf-shuriken-avpr",
+  "label": "Wolf — shuriken à six lames (AVPR)",
+  "family": "shuriken",
+  "character": "Wolf",
+  "binding": "shuriken",
+  "source": "production/modular-weapons-20261207/generated/wolf-shuriken-avpr.png",
+  "referenceIds": [
+    "hot-toys-wolf",
+    "wolf-mms443-shuriken-detail",
+    "wolf-shuriken-earlier-edition-comparison"
+  ],
+  "sourceUrls": [
+    "https://www.sideshow.com/collectibles/aliens-vs-predator-requiem-wolf-predator-heavy-weaponry-hot-toys-903149/",
+    "https://jackjackv12.wixsite.com/mysite-2/hot-toys-cleaner-wolf-predator",
+    "https://static.wixstatic.com/media/7a4853_1ca40f5460ab4d16b3ab33409ae591e1~mv2.jpeg",
+    "https://toyanxiety.com/avp2-wolf-predator-shuriken/"
+  ],
+  "pivot": {
+    "x": 535,
+    "y": 744
+  },
+  "registration": {
+    "anchor": "hand-grip",
+    "rigPivot": {
+      "x": 218,
+      "y": 229
+    },
+    "longSideRigPx": 80,
+    "rotationDegrees": 0,
+    "status": "working-placement"
+  },
+  "projectileRotationDegrees": 0,
+  "sourceView": "reference-derived-broad-face-orthographic-projection",
+  "hiddenSurfaceStatus": "not-visible-in-master; twelve-degree hinge demonstration only, no closed-state or hidden-face claim",
+  "note": "Projection générée, non certifiée 1:1 canon. Six lames et poignée décalée conservées. Treize pièces natives : moyeu, six bras fixes et six lames séparées aux raccords visibles. Chaque lame pivote sur son boulon visible propre, jamais sur le centre du moyeu. Rotation de démonstration limitée à 12 degrés; elle ne représente pas un repli complet documenté et peut exposer des faces non dessinées. La photo MMS443 sert de référence principale; la pièce ToyAnxiety antérieure sert seulement de comparaison. Échelle commune native conservée.",
+  "parts": [
+    {
+      "id": "hub",
+      "label": "Moyeu central et poignée décalée",
+      "pivot": {
+        "x": 535,
+        "y": 744
+      },
+      "region": {
+        "type": "remainder"
+      },
+      "joint": {
+        "type": "fixed"
+      },
+      "z": 3,
+      "role": "grip"
+    },
+    {
+      "id": "arm-upper-left",
+      "label": "Bras fixe — haut gauche",
+      "parentId": "hub",
+      "pivot": {
+        "x": 594,
+        "y": 539
+      },
+      "region": {
+        "type": "polygon",
+        "points": [
+          [
+            535,
+            464
+          ],
+          [
+            615,
+            479
+          ],
+          [
+            628,
+            534
+          ],
+          [
+            605,
+            534
+          ],
+          [
+            585,
+            537
+          ],
+          [
+            563,
+            543
+          ]
+        ]
+      },
+      "joint": {
+        "type": "fixed"
+      },
+      "z": 1,
+      "role": "support"
+    },
+    {
+      "id": "blade-upper-left",
+      "label": "Lame articulée — haut gauche",
+      "parentId": "arm-upper-left",
+      "pivot": {
+        "x": 544,
+        "y": 443
+      },
+      "region": {
+        "type": "rect",
+        "x": 0,
+        "y": 180,
+        "width": 650,
+        "height": 320
+      },
+      "joint": {
+        "type": "hinge",
+        "closedDegrees": -12,
+        "openDegrees": 0,
+        "minimum": -12,
+        "maximum": 0
+      },
+      "z": 4,
+      "role": "blade"
+    },
+    {
+      "id": "arm-upper",
+      "label": "Bras fixe — haut",
+      "parentId": "hub",
+      "pivot": {
+        "x": 690,
+        "y": 554
+      },
+      "region": {
+        "type": "polygon",
+        "points": [
+          [
+            666,
+            539
+          ],
+          [
+            718,
+            477
+          ],
+          [
+            742,
+            491
+          ],
+          [
+            756,
+            539
+          ],
+          [
+            716,
+            578
+          ],
+          [
+            700,
+            562
+          ]
+        ]
+      },
+      "joint": {
+        "type": "fixed"
+      },
+      "z": 1,
+      "role": "support"
+    },
+    {
+      "id": "blade-upper",
+      "label": "Lame articulée — haut",
+      "parentId": "arm-upper",
+      "pivot": {
+        "x": 758,
+        "y": 470
+      },
+      "region": {
+        "type": "polygon",
+        "points": [
+          [
+            550,
+            0
+          ],
+          [
+            850,
+            0
+          ],
+          [
+            850,
+            560
+          ],
+          [
+            770,
+            552
+          ],
+          [
+            756,
+            539
+          ],
+          [
+            742,
+            491
+          ],
+          [
+            718,
+            477
+          ],
+          [
+            700,
+            460
+          ],
+          [
+            650,
+            180
+          ],
+          [
+            550,
+            80
+          ]
+        ]
+      },
+      "joint": {
+        "type": "hinge",
+        "closedDegrees": -12,
+        "openDegrees": 0,
+        "minimum": -12,
+        "maximum": 0
+      },
+      "z": 4,
+      "role": "blade"
+    },
+    {
+      "id": "arm-upper-right",
+      "label": "Bras fixe — haut droite",
+      "parentId": "hub",
+      "pivot": {
+        "x": 755,
+        "y": 655
+      },
+      "region": {
+        "type": "polygon",
+        "points": [
+          [
+            748,
+            626
+          ],
+          [
+            849,
+            616
+          ],
+          [
+            852,
+            652
+          ],
+          [
+            815,
+            683
+          ],
+          [
+            757,
+            687
+          ]
+        ]
+      },
+      "joint": {
+        "type": "fixed"
+      },
+      "z": 1,
+      "role": "support"
+    },
+    {
+      "id": "blade-upper-right",
+      "label": "Lame articulée — haut droite",
+      "parentId": "arm-upper-right",
+      "pivot": {
+        "x": 870,
+        "y": 631
+      },
+      "region": {
+        "type": "polygon",
+        "points": [
+          [
+            800,
+            150
+          ],
+          [
+            1140,
+            150
+          ],
+          [
+            1140,
+            620
+          ],
+          [
+            950,
+            710
+          ],
+          [
+            790,
+            710
+          ]
+        ]
+      },
+      "joint": {
+        "type": "hinge",
+        "closedDegrees": -12,
+        "openDegrees": 0,
+        "minimum": -12,
+        "maximum": 0
+      },
+      "z": 4,
+      "role": "blade"
+    },
+    {
+      "id": "arm-lower-right",
+      "label": "Bras fixe — bas droite",
+      "parentId": "hub",
+      "pivot": {
+        "x": 710,
+        "y": 776
+      },
+      "region": {
+        "type": "polygon",
+        "points": [
+          [
+            718,
+            753
+          ],
+          [
+            747,
+            752
+          ],
+          [
+            808,
+            795
+          ],
+          [
+            776,
+            812
+          ],
+          [
+            727,
+            832
+          ],
+          [
+            683,
+            790
+          ]
+        ]
+      },
+      "joint": {
+        "type": "fixed"
+      },
+      "z": 1,
+      "role": "support"
+    },
+    {
+      "id": "blade-lower-right",
+      "label": "Lame articulée — bas droite",
+      "parentId": "arm-lower-right",
+      "pivot": {
+        "x": 803,
+        "y": 827
+      },
+      "region": {
+        "type": "polygon",
+        "points": [
+          [
+            700,
+            850
+          ],
+          [
+            722,
+            830
+          ],
+          [
+            755,
+            810
+          ],
+          [
+            800,
+            780
+          ],
+          [
+            900,
+            730
+          ],
+          [
+            1100,
+            620
+          ],
+          [
+            1254,
+            570
+          ],
+          [
+            1254,
+            940
+          ],
+          [
+            700,
+            940
+          ]
+        ]
+      },
+      "joint": {
+        "type": "hinge",
+        "closedDegrees": -12,
+        "openDegrees": 0,
+        "minimum": -12,
+        "maximum": 0
+      },
+      "z": 4,
+      "role": "blade"
+    },
+    {
+      "id": "arm-lower",
+      "label": "Bras fixe — bas",
+      "parentId": "hub",
+      "pivot": {
+        "x": 614,
+        "y": 811
+      },
+      "region": {
+        "type": "polygon",
+        "points": [
+          [
+            581,
+            811
+          ],
+          [
+            648,
+            809
+          ],
+          [
+            643,
+            858
+          ],
+          [
+            649,
+            913
+          ],
+          [
+            609,
+            896
+          ],
+          [
+            569,
+            874
+          ],
+          [
+            582,
+            848
+          ]
+        ]
+      },
+      "joint": {
+        "type": "fixed"
+      },
+      "z": 1,
+      "role": "support"
+    },
+    {
+      "id": "blade-lower",
+      "label": "Lame articulée — bas",
+      "parentId": "arm-lower",
+      "pivot": {
+        "x": 628,
+        "y": 927
+      },
+      "region": {
+        "type": "rect",
+        "x": 500,
+        "y": 850,
+        "width": 754,
+        "height": 404
+      },
+      "joint": {
+        "type": "hinge",
+        "closedDegrees": -12,
+        "openDegrees": 0,
+        "minimum": -12,
+        "maximum": 0
+      },
+      "z": 4,
+      "role": "blade"
+    },
+    {
+      "id": "arm-left",
+      "label": "Bras fixe — gauche",
+      "parentId": "hub",
+      "pivot": {
+        "x": 505,
+        "y": 594
+      },
+      "region": {
+        "type": "polygon",
+        "points": [
+          [
+            452,
+            536
+          ],
+          [
+            524,
+            575
+          ],
+          [
+            492,
+            613
+          ],
+          [
+            433,
+            579
+          ]
+        ]
+      },
+      "joint": {
+        "type": "fixed"
+      },
+      "z": 1,
+      "role": "support"
+    },
+    {
+      "id": "blade-left",
+      "label": "Lame articulée — gauche",
+      "parentId": "arm-left",
+      "pivot": {
+        "x": 417,
+        "y": 554
+      },
+      "region": {
+        "type": "polygon",
+        "points": [
+          [
+            0,
+            490
+          ],
+          [
+            500,
+            490
+          ],
+          [
+            490,
+            525
+          ],
+          [
+            452,
+            536
+          ],
+          [
+            433,
+            579
+          ],
+          [
+            450,
+            610
+          ],
+          [
+            370,
+            640
+          ],
+          [
+            0,
+            850
+          ]
+        ]
+      },
+      "joint": {
+        "type": "hinge",
+        "closedDegrees": -12,
+        "openDegrees": 0,
+        "minimum": -12,
+        "maximum": 0
+      },
+      "z": 4,
+      "role": "blade"
+    }
+  ]
+}

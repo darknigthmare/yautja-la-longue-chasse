@@ -1,0 +1,46 @@
+{
+  "kind": "targeted-semantic-typecheck",
+  "scope": "named-roots-with-real-imports",
+  "roots": 9,
+  "declarations": 2,
+  "programSources": 2230,
+  "diagnostics": 0,
+  "files": [
+    {
+      "path": "app/game/GameClient.tsx",
+      "sha256": "4ae153d5c84d7bc87f9f4e922d43b2085c0ecec271dbb27dfc2da8f257f7bf4e"
+    },
+    {
+      "path": "app/game/save.ts",
+      "sha256": "bf00060790ee1ca9dc4ada9780544b8dbc2763df51ecddfbf650f0f8cff6dc71"
+    },
+    {
+      "path": "app/game/EndgamePanelV213.tsx",
+      "sha256": "858abcaf1f8138094783465a5b3815646c737d6e3737f8368c797af1bfd248a2"
+    },
+    {
+      "path": "app/game/systems/endgameCampaignV213.ts",
+      "sha256": "b07f07e9ed01cdeca31ebed0573b8b4233b2119d61e97dc09e8be4be13130a7c"
+    },
+    {
+      "path": "app/game/CompanionResidencePanel.tsx",
+      "sha256": "c8ce75ec3f26a51c46919e79c688799a10b00499bdfbb407a0339a76a99f6b3b"
+    },
+    {
+      "path": "app/game/systems/clanShipDialogue.ts",
+      "sha256": "fb0886b2296065458bf047d2c80df0ea028595a43a42ca757eb8d93d0a2dbcf6"
+    },
+    {
+      "path": "app/game/systems/clanShipIncidents.ts",
+      "sha256": "9d0f49e7c416343be295898b7707f0dce05ae91f3aa61f239d70fce55fd369ee"
+    },
+    {
+      "path": "app/game/systems/companionResidence.ts",
+      "sha256": "dfc2d51b333293c2d161db07a6e0b2fefcee51feb949bf505753cd8ff44acf4f"
+    },
+    {
+      "path": "app/game/systems/endgameV213.ts",
+      "sha256": "8fee40343310d248c36aa487f571148cfe56f0fef9c0051cb7cf41e5704ae8ac"
+    }
+  ]
+}

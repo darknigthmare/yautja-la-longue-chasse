@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-04",
+  "tool": "image_gen.imagegen",
+  "baseCommit": "903bd5a2167b42fe30ac7c08e08495d63a7b481b",
+  "assets": [
+    {
+      "id": "super-balanced-training-profile-left-lot11",
+      "studyId": "super-balanced-training",
+      "bodyMorphId": "super",
+      "buildId": "balanced",
+      "view": "profile-left",
+      "bodyRole": "neutral-working-template",
+      "sourceUrls": [
+        "https://necaonline.com/2011/03/predators-7-action-figure-series-2-assortment/"
+      ],
+      "sourceReferences": [
+        "/workspace/scratch/4dc85fec7c5a/yautja/public/assets/produced-bodies/super-balanced-neutral-working-template-front-lot08.png",
+        "/workspace/scratch/8fb556e0c371/references/lot02-bodies/super-neca-series2-group.jpg"
+      ],
+      "prompt": "Use case: identity-preserve. Asset type: one full-body turnaround sprite for the existing Yautja La Longue Chasse customization study. Image 1 is the exact retained FRONT working template and the primary identity, proportions, clothing, palette and rendering reference. Image 2 is a secondary official franchise reference: use only the LEFTMOST unmasked Berserker figure for alien head identity, cranial markings and dreadlocks; do not copy any armor, pose, accessories, other figures or background. Create a separate new view of the SAME full-grown adult Super Predator from image 1, with its broad pale gray mottled cranial shield, branching red-orange forehead markings, dark raised skull ridges, four naturally placed ivory-tusked mandibles, long black dreadlocks with red-orange markings near the head, mottled gray clawed hands and feet. Preserve the same balanced athletic working-template build, exact head-to-body proportions and length of limbs from image 1. Strict LEFT PROFILE: the character looks toward the LEFT edge of the image, the character's anatomical LEFT side faces the camera. Rotate the whole standing body exactly 90 degrees from front. Head, torso, hips, knees and feet all share the side direction. Only one side of the face is visible; no three-quarter torso or head. The far arm and leg may be naturally occluded, without adding or removing limbs. Keep the original opaque matte charcoal high-neck long-sleeved training shirt, straight full-length trousers and plain fabric belt. Keep a quiet upright stance, arms resting slightly away from the torso and relaxed empty hands, with one thumb and four fingers per hand where visible. Use a level near-orthographic camera and soft neutral lighting, with the same realistic painted game-art detail as image 1. One figure only, complete crown-to-toes silhouette centered with eight percent clear margin at top and bottom; portrait composition. TRUE transparent alpha background, no ground, no shadow plane, no halo, no scene, no panels, no text or watermark. Preserve the original training design: no new armor, wrist devices, weapons, backpack, jewelry, extra anatomy or costume embellishment. Side and rear details hidden in the front reference must remain modest working-study reconstruction, not new canonical features."
+    },
+    {
+      "id": "super-balanced-training-profile-right-lot11",
+      "studyId": "super-balanced-training",
+      "bodyMorphId": "super",
+      "buildId": "balanced",
+      "view": "profile-right",
+      "bodyRole": "neutral-working-template",
+      "sourceUrls": [
+        "https://necaonline.com/2011/03/predators-7-action-figure-series-2-assortment/"
+      ],
+      "sourceReferences": [
+        "/workspace/scratch/4dc85fec7c5a/yautja/public/assets/produced-bodies/super-balanced-neutral-working-template-front-lot08.png",
+        "/workspace/scratch/8fb556e0c371/references/lot02-bodies/super-neca-series2-group.jpg"
+      ],
+      "prompt": "Use case: identity-preserve. Asset type: one full-body turnaround sprite for the existing Yautja La Longue Chasse customization study. Image 1 is the exact retained FRONT working template and the primary identity, proportions, clothing, palette and rendering reference. Image 2 is a secondary official franchise reference: use only the LEFTMOST unmasked Berserker figure for alien head identity, cranial markings and dreadlocks; do not copy any armor, pose, accessories, other figures or background. Create a separate new view of the SAME full-grown adult Super Predator from image 1, with its broad pale gray mottled cranial shield, branching red-orange forehead markings, dark raised skull ridges, four naturally placed ivory-tusked mandibles, long black dreadlocks with red-orange markings near the head, mottled gray clawed hands and feet. Preserve the same balanced athletic working-template build, exact head-to-body proportions and length of limbs from image 1. Strict RIGHT PROFILE: the character looks toward the RIGHT edge of the image, the character's anatomical RIGHT side faces the camera. Rotate the whole standing body exactly 90 degrees from front. Head, torso, hips, knees and feet all share the side direction. Only one side of the face is visible; no three-quarter torso or head. The far arm and leg may be naturally occluded, without adding or removing limbs. Keep the original opaque matte charcoal high-neck long-sleeved training shirt, straight full-length trousers and plain fabric belt. Keep a quiet upright stance, arms resting slightly away from the torso and relaxed empty hands, with one thumb and four fingers per hand where visible. Use a level near-orthographic camera and soft neutral lighting, with the same realistic painted game-art detail as image 1. One figure only, complete crown-to-toes silhouette centered with eight percent clear margin at top and bottom; portrait composition. TRUE transparent alpha background, no ground, no shadow plane, no halo, no scene, no panels, no text or watermark. Preserve the original training design: no new armor, wrist devices, weapons, backpack, jewelry, extra anatomy or costume embellishment. Side and rear details hidden in the front reference must remain modest working-study reconstruction, not new canonical features."
+    },
+    {
+      "id": "super-balanced-training-rear-lot11",
+      "studyId": "super-balanced-training",
+      "bodyMorphId": "super",
+      "buildId": "balanced",
+      "view": "rear",
+      "bodyRole": "neutral-working-template",
+      "sourceUrls": [
+        "https://necaonline.com/2011/03/predators-7-action-figure-series-2-assortment/"
+      ],
+      "sourceReferences": [
+        "/workspace/scratch/4dc85fec7c5a/yautja/public/assets/produced-bodies/super-balanced-neutral-working-template-front-lot08.png",
+        "/workspace/scratch/8fb556e0c371/references/lot02-bodies/super-neca-series2-group.jpg"
+      ],
+      "prompt": "Use case: identity-preserve. Asset type: one full-body turnaround sprite for the existing Yautja La Longue Chasse customization study. Image 1 is the exact retained FRONT working template and the primary identity, proportions, clothing, palette and rendering reference. Image 2 is a secondary official franchise reference: use only the LEFTMOST unmasked Berserker figure for alien head identity, cranial markings and dreadlocks; do not copy any armor, pose, accessories, other figures or background. Create a separate new view of the SAME full-grown adult Super Predator from image 1, with its broad pale gray mottled cranial shield, branching red-orange forehead markings, dark raised skull ridges, four naturally placed ivory-tusked mandibles, long black dreadlocks with red-orange markings near the head, mottled gray clawed hands and feet. Preserve the same balanced athletic working-template build, exact head-to-body proportions and length of limbs from image 1. Strict REAR VIEW: the whole character faces directly away from the camera, with back of head, back, buttocks, calves and heels visible. Rotate the whole standing body exactly 180 degrees from front. No face, eye or frontal mandibles visible and no over-the-shoulder head turn. Show the dreadlocks falling naturally down the upper back; do not invent armor underneath them. Head, torso, hips, knees and feet all share the rear direction. Keep the original opaque matte charcoal high-neck long-sleeved training shirt, straight full-length trousers and plain fabric belt. Keep a quiet upright stance, arms resting slightly away from the torso and relaxed empty hands, with one thumb and four fingers per hand where visible. Use a level near-orthographic camera and soft neutral lighting, with the same realistic painted game-art detail as image 1. One figure only, complete crown-to-toes silhouette centered with eight percent clear margin at top and bottom; portrait composition. TRUE transparent alpha background, no ground, no shadow plane, no halo, no scene, no panels, no text or watermark. Preserve the original training design: no new armor, wrist devices, weapons, backpack, jewelry, extra anatomy or costume embellishment. Side and rear details hidden in the front reference must remain modest working-study reconstruction, not new canonical features."
+    }
+  ],
+  "nativePixelsModified": false,
+  "historicalBlockedRequestsRetried": 0
+}

@@ -13,17 +13,17 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const out = path.resolve(root, process.env.CLAN_SHIP_QA_OUTPUT || 'outputs/qa-clan-ship');
 await fs.mkdir(out, { recursive: true });
 const bundle = await build({
-  stdin: { contents: "export {defaultSave,SAVE_STORAGE_KEY} from './app/game/save.ts'; export {isClanShipInteriorWalkable} from './app/game/systems/clanShipInterior.ts';", resolveDir: root },
+  stdin: { contents: "export {defaultSave,SAVE_STORAGE_KEY} from './app/game/save.ts'; export {isClanShipInteriorWalkable,CLAN_SHIP_INTERIOR_ROOMS,CLAN_SHIP_INTERIOR_METRICS} from './app/game/systems/clanShipInterior.ts';", resolveDir: root },
   bundle: true, platform: 'node', format: 'esm', write: false, logLevel: 'silent',
 });
-const { defaultSave, SAVE_STORAGE_KEY, isClanShipInteriorWalkable } = await import('data:text/javascript;base64,' + Buffer.from(bundle.outputFiles[0].text).toString('base64'));
+const { defaultSave, SAVE_STORAGE_KEY, isClanShipInteriorWalkable, CLAN_SHIP_INTERIOR_ROOMS, CLAN_SHIP_INTERIOR_METRICS } = await import('data:text/javascript;base64,' + Buffer.from(bundle.outputFiles[0].text).toString('base64'));
 const seed = defaultSave('2026-11-04T10:00:00.000Z');
 seed.profile.hunterName = 'QA Clan Ship';
 seed.settings.masterVolume = 0;
 const checkoutCommit = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8' }).trim();
 const workingTreeDirty = execFileSync('git', ['status', '--porcelain'], { cwd: root, encoding: 'utf8' }).trim().length > 0;
 const headless = process.env.CLAN_SHIP_HEADLESS !== '0';
-const report = { startedAt: new Date().toISOString(), sourceCommit: process.env.CLAN_SHIP_SOURCE_COMMIT || checkoutCommit, checkoutCommit, workingTreeDirty, runtime: 'actual desktop GameClient via Vite', browserMode: headless ? 'headless' : 'headed', focusTransitions: [], pointerCommands: [], serviceApproaches: [], checks: [], errors: [], missingAssets: [], screenshots: [], walking: { samples: 0, rooms: [], transitions: [] } };
+const report = { startedAt: new Date().toISOString(), sourceCommit: process.env.CLAN_SHIP_SOURCE_COMMIT || checkoutCommit, checkoutCommit, workingTreeDirty, runtime: 'actual desktop GameClient via Vite', browserMode: headless ? 'headless' : 'headed', focusTransitions: [], pointerCommands: [], serviceApproaches: [], doorConfirmations: [], checks: [], errors: [], missingAssets: [], screenshots: [], walking: { samples: 0, rooms: [], transitions: [] } };
 const roomRing = ['hangar', 'armurerie', 'entrainement', 'conseil', 'archives', 'trophees', 'soins'];
 const missing = new Set();
 const loadedRoomArt = new Set();
@@ -211,7 +211,13 @@ try {
     await page.locator('.toast').waitFor({ state: 'hidden', timeout: 5000 });
     // naturalWidth can be available before an asynchronously decoded image is
     // painted. Capture the real, decoded room rather than a transient blank.
-    await clan().locator('img').evaluateAll(images => Promise.all(images.map(image => image.decode())));
+    await clan().locator('img').evaluateAll(images => Promise.all(images.map(async image => {
+      try { await image.decode(); }
+      catch (error) {
+        const path = new URL(image.currentSrc || image.src, location.href).pathname;
+        throw new Error("Native image decode failed: " + path + " (" + image.naturalWidth + "×" + image.naturalHeight + ")", { cause: error });
+      }
+    })));
     await frames();
     if (await interior().count()) {
       const art = await interior().evaluate(element => ({
@@ -302,8 +308,7 @@ try {
     await page.waitForFunction(() => document.activeElement?.hasAttribute('data-interior-world'));
     await page.waitForFunction(() => document.querySelector('[data-clan-interior]')?.getAttribute('data-interior-moving') === 'true');
     const beforeKey = await actor();
-    await page.keyboard.down('ArrowLeft'); await page.waitForTimeout(220); await page.keyboard.up('ArrowLeft');
-    await waitStopped();
+    await holdKeyUntilMovement('ArrowLeft', 'x', -1, beforeKey.x, 30);
     const interrupted = await actor();
     assert.ok(interrupted.x < beforeKey.x - 30, 'A direction must take control from the room route without another floor click');
     assert.equal(interrupted.room, 'hangar');
@@ -338,10 +343,33 @@ try {
   });
   await check('A physical doorway is reached before saving and held confirmation cannot fall through the passage', async () => {
     const door = page.locator('[data-interior-door-target="soins"]');
+    const target = CLAN_SHIP_INTERIOR_ROOMS.hangar.doors.find(entry => entry.targetRoomId === 'soins');
+    assert.ok(target, 'The native medical doorway must exist');
+    const start = await actor();
     await door.click();
-    await page.waitForTimeout(100);
+    await page.waitForFunction(start => {
+      const scene = document.querySelector('[data-clan-interior]');
+      return scene?.getAttribute('data-interior-room') === start.room &&
+        scene.getAttribute('data-interior-moving') === 'true' &&
+        Math.hypot(Number(scene.getAttribute('data-interior-actor-x')) - start.x,
+          Number(scene.getAttribute('data-interior-actor-y')) - start.y) > 2;
+    }, start);
     assert.equal((await stored()).clanShipDocking.roomId, 'hangar', 'Door clicks may not teleport the hunter');
-    await pad(0, true);
+    // A timed press while crossing the hangar can legitimately enter its new
+    // aviary passage. Hold A only once the real actor reaches the requested
+    // doorway's native interaction range. Only the gamepad input is set here;
+    // navigation, scene transitions and save callbacks remain untouched.
+    const confirmedAt = await page.waitForFunction(({ target, reach }) => {
+      const scene = document.querySelector('[data-clan-interior]');
+      if (scene?.getAttribute('data-interior-room') !== 'hangar') return false;
+      const x = Number(scene.getAttribute('data-interior-actor-x'));
+      const y = Number(scene.getAttribute('data-interior-actor-y'));
+      const distance = Math.hypot(x - target.x, y - target.y);
+      if (!Number.isFinite(distance) || distance > reach - 1) return false;
+      window.__clanShipQaPad.buttons[0] = { pressed: true, touched: true, value: 1 };
+      return { room: 'hangar', targetRoom: target.targetRoomId, x, y, distance, interactionReach: reach };
+    }, { target, reach: CLAN_SHIP_INTERIOR_METRICS.interactionReach }, { timeout: 45000 });
+    report.doorConfirmations.push(await confirmedAt.jsonValue());
     await waitVisit('aboard', 'soins'); await frames(); await waitStopped();
     const arrived = await actor();
     await page.waitForTimeout(350);
@@ -661,5 +689,5 @@ try {
   await fs.writeFile(path.join(out, 'report.json'), JSON.stringify(report, null, 2) + '\n');
   if (browser) await browser.close();
   if (server) await server.close();
-  console.log(JSON.stringify({ passed: report.passed, checks: report.checks.length, output: out, missingAssets: missing.size }));
+  console.log(JSON.stringify({ passed: report.passed, checks: report.checks.length, output: out, missingAssets: missing.size, missingAssetPaths: [...missing].sort() }));
 }

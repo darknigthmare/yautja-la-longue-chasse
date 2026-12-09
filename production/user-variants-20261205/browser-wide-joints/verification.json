@@ -1,0 +1,223 @@
+{
+  "date": "2026-12-05",
+  "scope": "Native component pose inspection only",
+  "browser": "153.0.8010.0",
+  "status": "PASS",
+  "catalogueSha256": "b150a0e0c795ec7bc2c8a916ccfcdac7cbcbc8b98ca916b294c756d0c5cee0f2",
+  "variants": [
+    "ref01-comic-blue-dreads",
+    "ref02-heavy-twin-cannon",
+    "ref03-crimson-horned-mask",
+    "ref04-grayscale-heavy",
+    "ref05-gold-mask-jungle",
+    "ref06-dual-red-discs",
+    "ref06-polearm-partner",
+    "ref07-blue-dreads-polearm",
+    "ref08-silver-bone-trophies",
+    "ref09-black-harness-hunter",
+    "ref10-heavy-cannon-statue",
+    "ref11-silver-reference-sheet",
+    "ref12-crowned-cyber-hunter",
+    "ref13-silhouette-a",
+    "ref13-silhouette-b",
+    "ref13-silhouette-c",
+    "ref13-silhouette-d",
+    "ref13-silhouette-e",
+    "ref13-silhouette-f",
+    "ref14-blue-black-ornate",
+    "ref15-dark-maroon-blade",
+    "ref16-phantom",
+    "ref17-axe-cannon-statue",
+    "ref18-gold-blue-skull-belt",
+    "ref19-ancient",
+    "ref19-blooded",
+    "ref19-clan-leader",
+    "ref19-elite",
+    "ref19-unblooded"
+  ],
+  "parts": 820,
+  "completeImages": [
+    {
+      "variant": "ref10-heavy-cannon-statue",
+      "src": "/assets/user-variants/ref10-heavy-cannon-statue/full.png",
+      "parts": 30,
+      "width": 1024,
+      "height": 1536
+    }
+  ],
+  "results": [
+    {
+      "name": "Installed presets are admitted and reviewed native PNGs load correctly",
+      "status": "PASS"
+    },
+    {
+      "name": "Six poses and both directions render matching DOM and Canvas component counts",
+      "status": "PASS"
+    }
+  ],
+  "comparisons": [
+    {
+      "variant": "ref10-heavy-cannon-statue",
+      "pose": "idle",
+      "facing": 1,
+      "width": 512,
+      "height": 768,
+      "visible": 193975
+    },
+    {
+      "variant": "ref10-heavy-cannon-statue",
+      "pose": "idle",
+      "facing": -1,
+      "width": 512,
+      "height": 768,
+      "visible": 193975
+    },
+    {
+      "variant": "ref10-heavy-cannon-statue",
+      "pose": "run",
+      "facing": 1,
+      "width": 512,
+      "height": 768,
+      "visible": 161318
+    },
+    {
+      "variant": "ref10-heavy-cannon-statue",
+      "pose": "run",
+      "facing": -1,
+      "width": 512,
+      "height": 768,
+      "visible": 161317
+    },
+    {
+      "variant": "ref10-heavy-cannon-statue",
+      "pose": "jump",
+      "facing": 1,
+      "width": 512,
+      "height": 768,
+      "visible": 187651
+    },
+    {
+      "variant": "ref10-heavy-cannon-statue",
+      "pose": "jump",
+      "facing": -1,
+      "width": 512,
+      "height": 768,
+      "visible": 187649
+    },
+    {
+      "variant": "ref10-heavy-cannon-statue",
+      "pose": "fall",
+      "facing": 1,
+      "width": 512,
+      "height": 768,
+      "visible": 185438
+    },
+    {
+      "variant": "ref10-heavy-cannon-statue",
+      "pose": "fall",
+      "facing": -1,
+      "width": 512,
+      "height": 768,
+      "visible": 185438
+    },
+    {
+      "variant": "ref10-heavy-cannon-statue",
+      "pose": "climb",
+      "facing": 1,
+      "width": 512,
+      "height": 768,
+      "visible": 181362
+    },
+    {
+      "variant": "ref10-heavy-cannon-statue",
+      "pose": "climb",
+      "facing": -1,
+      "width": 512,
+      "height": 768,
+      "visible": 181362
+    },
+    {
+      "variant": "ref10-heavy-cannon-statue",
+      "pose": "extract",
+      "facing": 1,
+      "width": 512,
+      "height": 768,
+      "visible": 183166
+    },
+    {
+      "variant": "ref10-heavy-cannon-statue",
+      "pose": "extract",
+      "facing": -1,
+      "width": 512,
+      "height": 768,
+      "visible": 183166
+    }
+  ],
+  "errors": [],
+  "missingAssets": [],
+  "servedAssets": [
+    "public/assets/user-variants/ref01-comic-blue-dreads/belt.png",
+    "public/assets/user-variants/ref01-comic-blue-dreads/chest.png",
+    "public/assets/user-variants/ref01-comic-blue-dreads/dreads.png",
+    "public/assets/user-variants/ref01-comic-blue-dreads/foot-armor-back.png",
+    "public/assets/user-variants/ref01-comic-blue-dreads/foot-armor-front.png",
+    "public/assets/user-variants/ref01-comic-blue-dreads/foot-back.png",
+    "public/assets/user-variants/ref01-comic-blue-dreads/foot-front.png",
+    "public/assets/user-variants/ref01-comic-blue-dreads/forearm-back.png",
+    "public/assets/user-variants/ref01-comic-blue-dreads/forearm-front.png",
+    "public/assets/user-variants/ref01-comic-blue-dreads/gauntlet-back.png",
+    "public/assets/user-variants/ref01-comic-blue-dreads/gauntlet-front.png",
+    "public/assets/user-variants/ref01-comic-blue-dreads/greave-back.png",
+    "public/assets/user-variants/ref01-comic-blue-dreads/greave-front.png",
+    "public/assets/user-variants/ref01-comic-blue-dreads/hand-back.png",
+    "public/assets/user-variants/ref01-comic-blue-dreads/hand-front.png",
+    "public/assets/user-variants/ref01-comic-blue-dreads/head.png",
+    "public/assets/user-variants/ref01-comic-blue-dreads/mask.png",
+    "public/assets/user-variants/ref01-comic-blue-dreads/pelvis.png",
+    "public/assets/user-variants/ref01-comic-blue-dreads/shin-back.png",
+    "public/assets/user-variants/ref01-comic-blue-dreads/shin-front.png",
+    "public/assets/user-variants/ref01-comic-blue-dreads/shoulder-back.png",
+    "public/assets/user-variants/ref01-comic-blue-dreads/shoulder-front.png",
+    "public/assets/user-variants/ref01-comic-blue-dreads/thigh-armor-back.png",
+    "public/assets/user-variants/ref01-comic-blue-dreads/thigh-armor-front.png",
+    "public/assets/user-variants/ref01-comic-blue-dreads/thigh-back.png",
+    "public/assets/user-variants/ref01-comic-blue-dreads/thigh-front.png",
+    "public/assets/user-variants/ref01-comic-blue-dreads/torso.png",
+    "public/assets/user-variants/ref01-comic-blue-dreads/trophies.png",
+    "public/assets/user-variants/ref01-comic-blue-dreads/upper-arm-back.png",
+    "public/assets/user-variants/ref01-comic-blue-dreads/upper-arm-front.png",
+    "public/assets/user-variants/ref10-heavy-cannon-statue/backpack.png",
+    "public/assets/user-variants/ref10-heavy-cannon-statue/belt.png",
+    "public/assets/user-variants/ref10-heavy-cannon-statue/chest.png",
+    "public/assets/user-variants/ref10-heavy-cannon-statue/dreads.png",
+    "public/assets/user-variants/ref10-heavy-cannon-statue/foot-armor-back.png",
+    "public/assets/user-variants/ref10-heavy-cannon-statue/foot-armor-front.png",
+    "public/assets/user-variants/ref10-heavy-cannon-statue/foot-back.png",
+    "public/assets/user-variants/ref10-heavy-cannon-statue/foot-front.png",
+    "public/assets/user-variants/ref10-heavy-cannon-statue/forearm-back.png",
+    "public/assets/user-variants/ref10-heavy-cannon-statue/forearm-front.png",
+    "public/assets/user-variants/ref10-heavy-cannon-statue/full.png",
+    "public/assets/user-variants/ref10-heavy-cannon-statue/gauntlet-back.png",
+    "public/assets/user-variants/ref10-heavy-cannon-statue/gauntlet-front.png",
+    "public/assets/user-variants/ref10-heavy-cannon-statue/greave-back.png",
+    "public/assets/user-variants/ref10-heavy-cannon-statue/greave-front.png",
+    "public/assets/user-variants/ref10-heavy-cannon-statue/hand-back.png",
+    "public/assets/user-variants/ref10-heavy-cannon-statue/hand-front.png",
+    "public/assets/user-variants/ref10-heavy-cannon-statue/head.png",
+    "public/assets/user-variants/ref10-heavy-cannon-statue/loincloth.png",
+    "public/assets/user-variants/ref10-heavy-cannon-statue/pelvis.png",
+    "public/assets/user-variants/ref10-heavy-cannon-statue/shin-back.png",
+    "public/assets/user-variants/ref10-heavy-cannon-statue/shin-front.png",
+    "public/assets/user-variants/ref10-heavy-cannon-statue/shoulder-back.png",
+    "public/assets/user-variants/ref10-heavy-cannon-statue/shoulder-front.png",
+    "public/assets/user-variants/ref10-heavy-cannon-statue/thigh-armor-back.png",
+    "public/assets/user-variants/ref10-heavy-cannon-statue/thigh-armor-front.png",
+    "public/assets/user-variants/ref10-heavy-cannon-statue/thigh-back.png",
+    "public/assets/user-variants/ref10-heavy-cannon-statue/thigh-front.png",
+    "public/assets/user-variants/ref10-heavy-cannon-statue/torso.png",
+    "public/assets/user-variants/ref10-heavy-cannon-statue/upper-arm-back.png",
+    "public/assets/user-variants/ref10-heavy-cannon-statue/upper-arm-front.png"
+  ],
+  "historicalAssetsReadFromHead": [],
+  "expectedFailureInjection": []
+}

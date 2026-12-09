@@ -1,0 +1,796 @@
+{
+  "version": 243,
+  "scenario": "W3-RTS17",
+  "fixtureMutations": [],
+  "sourcePeople": [
+    {
+      "id": "W234-W3-RTS17-ALLY-1-M1",
+      "side": "ally",
+      "unitId": "W3-U24",
+      "maxHp": 23.5
+    },
+    {
+      "id": "W234-W3-RTS17-ALLY-1-M2",
+      "side": "ally",
+      "unitId": "W3-U24",
+      "maxHp": 23.5
+    },
+    {
+      "id": "W234-W3-RTS17-ALLY-2-M1",
+      "side": "ally",
+      "unitId": "W3-U17",
+      "maxHp": 23
+    },
+    {
+      "id": "W234-W3-RTS17-ALLY-2-M2",
+      "side": "ally",
+      "unitId": "W3-U17",
+      "maxHp": 23
+    },
+    {
+      "id": "W234-W3-RTS17-ALLY-2-M3",
+      "side": "ally",
+      "unitId": "W3-U17",
+      "maxHp": 23
+    },
+    {
+      "id": "W234-W3-RTS17-ALLY-3-M1",
+      "side": "ally",
+      "unitId": "W3-U19",
+      "maxHp": 22
+    },
+    {
+      "id": "W234-W3-RTS17-ALLY-3-M2",
+      "side": "ally",
+      "unitId": "W3-U19",
+      "maxHp": 22
+    },
+    {
+      "id": "W234-W3-RTS17-ALLY-3-M3",
+      "side": "ally",
+      "unitId": "W3-U19",
+      "maxHp": 22
+    },
+    {
+      "id": "W234-W3-RTS17-RIVAL-1-M1",
+      "side": "enemy",
+      "unitId": "W3-U24",
+      "maxHp": 23.5
+    },
+    {
+      "id": "W234-W3-RTS17-RIVAL-1-M2",
+      "side": "enemy",
+      "unitId": "W3-U24",
+      "maxHp": 23.5
+    },
+    {
+      "id": "W234-W3-RTS17-RIVAL-2-M1",
+      "side": "enemy",
+      "unitId": "W3-U07",
+      "maxHp": 24
+    },
+    {
+      "id": "W234-W3-RTS17-RIVAL-2-M2",
+      "side": "enemy",
+      "unitId": "W3-U07",
+      "maxHp": 24
+    },
+    {
+      "id": "W234-W3-RTS17-RIVAL-2-M3",
+      "side": "enemy",
+      "unitId": "W3-U07",
+      "maxHp": 24
+    },
+    {
+      "id": "W234-W3-RTS17-RIVAL-3-M1",
+      "side": "enemy",
+      "unitId": "W3-U13",
+      "maxHp": 19.5
+    },
+    {
+      "id": "W234-W3-RTS17-RIVAL-3-M2",
+      "side": "enemy",
+      "unitId": "W3-U13",
+      "maxHp": 19.5
+    }
+  ],
+  "sourcePatient": {
+    "id": "W3-RTS17-TRACKED-01",
+    "initialHp": 8
+  },
+  "commands": [
+    {
+      "time": 0,
+      "command": {
+        "kind": "mission-action",
+        "actionId": "W243-W3-RTS17-choose-cargo",
+        "unitIds": []
+      }
+    },
+    {
+      "time": 0,
+      "command": {
+        "kind": "mission-action",
+        "actionId": "W243-W3-RTS17-south-plate-probe",
+        "unitIds": [
+          "W234-W3-RTS17-ALLY-1-M1"
+        ]
+      }
+    },
+    {
+      "time": 0,
+      "command": {
+        "kind": "mission-action",
+        "actionId": "W243-W3-RTS17-north-plate-probe",
+        "unitIds": [
+          "W234-W3-RTS17-ALLY-1-M2"
+        ]
+      }
+    },
+    {
+      "time": 0,
+      "command": {
+        "kind": "move",
+        "unitIds": [
+          "W234-W3-RTS17-ALLY-2-M1"
+        ],
+        "point": {
+          "x": 1214,
+          "y": 756
+        }
+      }
+    },
+    {
+      "time": 0,
+      "command": {
+        "kind": "move",
+        "unitIds": [
+          "W234-W3-RTS17-ALLY-3-M1",
+          "W234-W3-RTS17-ALLY-3-M2",
+          "W234-W3-RTS17-ALLY-3-M3"
+        ],
+        "point": {
+          "x": 1040,
+          "y": 790
+        }
+      }
+    },
+    {
+      "time": 0,
+      "command": {
+        "kind": "mission-action",
+        "actionId": "W243-W3-RTS17-guard",
+        "unitIds": [
+          "W234-W3-RTS17-ALLY-2-M2",
+          "W234-W3-RTS17-ALLY-2-M3"
+        ]
+      }
+    },
+    {
+      "time": 15.599999999999955,
+      "command": {
+        "kind": "mission-action",
+        "actionId": "W243-W3-RTS17-brace",
+        "unitIds": [
+          "W234-W3-RTS17-ALLY-3-M1"
+        ]
+      }
+    },
+    {
+      "time": 15.599999999999955,
+      "command": {
+        "kind": "move",
+        "unitIds": [
+          "W234-W3-RTS17-ALLY-1-M2"
+        ],
+        "point": {
+          "x": 1112,
+          "y": 1320
+        }
+      }
+    },
+    {
+      "time": 15.599999999999955,
+      "command": {
+        "kind": "mission-action",
+        "actionId": "W243-W3-RTS17-rescue",
+        "unitIds": [
+          "W234-W3-RTS17-ALLY-2-M1"
+        ]
+      }
+    },
+    {
+      "time": 19.600000000000133,
+      "command": {
+        "kind": "mission-evacuate",
+        "unitIds": [
+          "W234-W3-RTS17-ALLY-2-M1"
+        ]
+      }
+    },
+    {
+      "time": 19.600000000000133,
+      "command": {
+        "kind": "hold",
+        "unitIds": [
+          "W234-W3-RTS17-ALLY-2-M2",
+          "W234-W3-RTS17-ALLY-2-M3"
+        ]
+      }
+    },
+    {
+      "time": 19.600000000000133,
+      "command": {
+        "kind": "attack-move",
+        "unitIds": [
+          "W234-W3-RTS17-ALLY-1-M1",
+          "W234-W3-RTS17-ALLY-2-M2",
+          "W234-W3-RTS17-ALLY-2-M3"
+        ],
+        "point": {
+          "x": 1810,
+          "y": 1380
+        }
+      }
+    },
+    {
+      "time": 46.29999999999993,
+      "command": {
+        "kind": "attack-move",
+        "unitIds": [
+          "W234-W3-RTS17-ALLY-1-M2"
+        ],
+        "point": {
+          "x": 1810,
+          "y": 1380
+        }
+      }
+    },
+    {
+      "time": 46.29999999999993,
+      "command": {
+        "kind": "mission-action",
+        "actionId": "W243-W3-RTS17-haul",
+        "unitIds": [
+          "W234-W3-RTS17-ALLY-3-M2",
+          "W234-W3-RTS17-ALLY-3-M3"
+        ]
+      }
+    },
+    {
+      "time": 49.99999999999972,
+      "command": {
+        "kind": "move",
+        "unitIds": [
+          "W234-W3-RTS17-ALLY-3-M1"
+        ],
+        "point": {
+          "x": 1430,
+          "y": 1500
+        }
+      }
+    },
+    {
+      "time": 97.19999999999705,
+      "command": {
+        "kind": "mission-evacuate",
+        "unitIds": [
+          "W234-W3-RTS17-ALLY-1-M1",
+          "W234-W3-RTS17-ALLY-1-M2",
+          "W234-W3-RTS17-ALLY-2-M2",
+          "W234-W3-RTS17-ALLY-2-M3",
+          "W234-W3-RTS17-ALLY-3-M1",
+          "W234-W3-RTS17-ALLY-3-M2",
+          "W234-W3-RTS17-ALLY-3-M3"
+        ]
+      }
+    }
+  ],
+  "checkpoints": [
+    {
+      "label": "source-start",
+      "time": 0,
+      "sha256": "b7b78c619b90553cae7a2ee95f688bf848aaa4cd4b0bc1b3ab07e2716200ba35"
+    },
+    {
+      "label": "both-supports-probed",
+      "time": 15.599999999999955,
+      "sha256": "07b7902f8628281634d91aeb70508696482083398b3016183f003acf53192c47"
+    },
+    {
+      "label": "source-patient-carried",
+      "time": 19.600000000000133,
+      "sha256": "3d37ed44975905522e0df9bbf82a88a07b87a703a2c4f4cb827d9147af5860be"
+    },
+    {
+      "label": "finite-support-installed",
+      "time": 46.29999999999993,
+      "sha256": "676b204a6422963ebbc553de2548d45cb480698f15322869ab2a49ff13b5f0ec"
+    },
+    {
+      "label": "same-sled-in-traction",
+      "time": 49.99999999999972,
+      "sha256": "6280adbfe3975b26552ccf8dc84da2f4bed52cbaf7da0f6bf9fb92006780defa"
+    },
+    {
+      "label": "same-cargo-returned",
+      "time": 97.19999999999705,
+      "sha256": "633f6954bda5cfc4d37bad1145149695c9a33d069a8036576b67d905b2caf3a9"
+    },
+    {
+      "label": "same-patient-returned",
+      "time": 97.19999999999705,
+      "sha256": "633f6954bda5cfc4d37bad1145149695c9a33d069a8036576b67d905b2caf3a9"
+    },
+    {
+      "label": "physical-return",
+      "time": 108.5999999999964,
+      "sha256": "1b7e05d406c1e3dec38442762261917c3d27180bf0b4755d8161fbae76e1d22e"
+    }
+  ],
+  "milestones": [
+    {
+      "label": "both-supports-probed",
+      "time": 15.599999999999955,
+      "plates": [
+        {
+          "id": "W243-W3-RTS17-north-plate",
+          "phase": "cracked",
+          "probedAt": 15.533333333333289,
+          "bracedAt": null
+        },
+        {
+          "id": "W243-W3-RTS17-south-plate",
+          "phase": "sound",
+          "probedAt": 9.199999999999978,
+          "bracedAt": null
+        }
+      ],
+      "patient": "stranded",
+      "sled": "stuck",
+      "distance": 0
+    },
+    {
+      "label": "source-patient-carried",
+      "time": 19.600000000000133,
+      "plates": [
+        {
+          "id": "W243-W3-RTS17-north-plate",
+          "phase": "cracked",
+          "probedAt": 15.533333333333289,
+          "bracedAt": null
+        },
+        {
+          "id": "W243-W3-RTS17-south-plate",
+          "phase": "sound",
+          "probedAt": 9.199999999999978,
+          "bracedAt": null
+        }
+      ],
+      "patient": "carried",
+      "sled": "stuck",
+      "distance": 0
+    },
+    {
+      "label": "finite-support-installed",
+      "time": 46.29999999999993,
+      "plates": [
+        {
+          "id": "W243-W3-RTS17-north-plate",
+          "phase": "braced",
+          "probedAt": 15.533333333333289,
+          "bracedAt": 46.23333333333327
+        },
+        {
+          "id": "W243-W3-RTS17-south-plate",
+          "phase": "sound",
+          "probedAt": 9.199999999999978,
+          "bracedAt": null
+        }
+      ],
+      "patient": "carried",
+      "sled": "ready",
+      "distance": 0
+    },
+    {
+      "label": "same-sled-in-traction",
+      "time": 49.99999999999972,
+      "plates": [
+        {
+          "id": "W243-W3-RTS17-north-plate",
+          "phase": "braced",
+          "probedAt": 15.533333333333289,
+          "bracedAt": 46.23333333333327
+        },
+        {
+          "id": "W243-W3-RTS17-south-plate",
+          "phase": "sound",
+          "probedAt": 9.199999999999978,
+          "bracedAt": null
+        }
+      ],
+      "patient": "carried",
+      "sled": "hauling",
+      "distance": 11.000000000000227
+    },
+    {
+      "label": "same-cargo-returned",
+      "time": 97.19999999999705,
+      "plates": [
+        {
+          "id": "W243-W3-RTS17-north-plate",
+          "phase": "braced",
+          "probedAt": 15.533333333333289,
+          "bracedAt": 46.23333333333327
+        },
+        {
+          "id": "W243-W3-RTS17-south-plate",
+          "phase": "sound",
+          "probedAt": 9.199999999999978,
+          "bracedAt": null
+        }
+      ],
+      "patient": "safe",
+      "sled": "returned",
+      "distance": 950
+    },
+    {
+      "label": "same-patient-returned",
+      "time": 97.19999999999705,
+      "plates": [
+        {
+          "id": "W243-W3-RTS17-north-plate",
+          "phase": "braced",
+          "probedAt": 15.533333333333289,
+          "bracedAt": 46.23333333333327
+        },
+        {
+          "id": "W243-W3-RTS17-south-plate",
+          "phase": "sound",
+          "probedAt": 9.199999999999978,
+          "bracedAt": null
+        }
+      ],
+      "patient": "safe",
+      "sled": "returned",
+      "distance": 950
+    },
+    {
+      "label": "physical-return",
+      "time": 108.5999999999964,
+      "plates": [
+        {
+          "id": "W243-W3-RTS17-north-plate",
+          "phase": "braced",
+          "probedAt": 15.533333333333289,
+          "bracedAt": 46.23333333333327
+        },
+        {
+          "id": "W243-W3-RTS17-south-plate",
+          "phase": "sound",
+          "probedAt": 9.199999999999978,
+          "bracedAt": null
+        }
+      ],
+      "patient": "safe",
+      "sled": "returned",
+      "distance": 950
+    }
+  ],
+  "result": "victory",
+  "time": 108.5999999999964,
+  "returned": [
+    "W234-W3-RTS17-ALLY-1-M1",
+    "W234-W3-RTS17-ALLY-1-M2",
+    "W234-W3-RTS17-ALLY-2-M1",
+    "W234-W3-RTS17-ALLY-2-M2",
+    "W234-W3-RTS17-ALLY-3-M1",
+    "W234-W3-RTS17-ALLY-3-M2",
+    "W234-W3-RTS17-ALLY-3-M3"
+  ],
+  "lost": [
+    "W234-W3-RTS17-ALLY-2-M3"
+  ],
+  "sled": {
+    "id": "W243-W3-RTS17-sled",
+    "label": "Charge principale du convoi",
+    "kind": "cargo",
+    "x": 1112,
+    "y": 1680,
+    "level": 0,
+    "status": "extracted",
+    "carrierId": null,
+    "identified": true,
+    "sourceId": "W3-RTS17",
+    "load": 3,
+    "eligibleRoleIds": [
+      "W3-U19"
+    ],
+    "destinationId": null,
+    "phase": "returned",
+    "operatorIds": [],
+    "facing": 1.5707963267948966,
+    "moving": false,
+    "distanceTravelled": 950,
+    "totalDistance": 950,
+    "attachedAt": 49.53333333333308,
+    "returnedAt": 97.16666666666372,
+    "lostAt": null
+  },
+  "patient": {
+    "id": "W3-RTS17-TRACKED-01",
+    "label": "Blessé identifié du convoi",
+    "visualRoleId": "W3-U19",
+    "x": 1027.427443530764,
+    "y": 1707.2557273938237,
+    "hp": 8,
+    "initialHp": 8,
+    "phase": "safe",
+    "carrierId": null,
+    "facing": 0.5576330285623482,
+    "moving": false,
+    "motionSeconds": 59.46666666666585,
+    "distanceTravelled": 2083.0509758601897,
+    "securedAt": 19.600000000000133,
+    "returnedAt": 79.06666666666474,
+    "lostAt": null
+  },
+  "plates": [
+    {
+      "id": "W243-W3-RTS17-north-plate",
+      "label": "Plaque sous le convoi",
+      "x": 1040,
+      "y": 900,
+      "width": 144,
+      "height": 180,
+      "phase": "braced",
+      "capacity": 8,
+      "load": 0,
+      "stress": 0,
+      "probeProgress": 3,
+      "braceProgress": 6,
+      "probedAt": 15.533333333333289,
+      "bracedAt": 46.23333333333327,
+      "warningAt": null,
+      "brokenAt": null
+    },
+    {
+      "id": "W243-W3-RTS17-south-plate",
+      "label": "Appui vers le refuge",
+      "x": 1040,
+      "y": 1080,
+      "width": 144,
+      "height": 180,
+      "phase": "sound",
+      "capacity": 8,
+      "load": 0,
+      "stress": 0,
+      "probeProgress": 3,
+      "braceProgress": 0,
+      "probedAt": 9.199999999999978,
+      "bracedAt": null,
+      "warningAt": null,
+      "brokenAt": null
+    }
+  ],
+  "combat": {
+    "allyShots": 0,
+    "enemyShots": 8,
+    "people": [
+      {
+        "id": "W234-W3-RTS17-ALLY-1-M1",
+        "side": "ally",
+        "hp": 23.5,
+        "status": "evacuated",
+        "x": 1208.3052941650617,
+        "y": 1738.6529349204916
+      },
+      {
+        "id": "W234-W3-RTS17-ALLY-1-M2",
+        "side": "ally",
+        "hp": 11.5,
+        "status": "evacuated",
+        "x": 1204.0512517508446,
+        "y": 1724.928709415965
+      },
+      {
+        "id": "W234-W3-RTS17-ALLY-2-M1",
+        "side": "ally",
+        "hp": 23,
+        "status": "evacuated",
+        "x": 1027.427443530764,
+        "y": 1707.2557273938237
+      },
+      {
+        "id": "W234-W3-RTS17-ALLY-2-M2",
+        "side": "ally",
+        "hp": 23,
+        "status": "evacuated",
+        "x": 1206.7986672463842,
+        "y": 1732.4295300355886
+      },
+      {
+        "id": "W234-W3-RTS17-ALLY-2-M3",
+        "side": "ally",
+        "hp": 0,
+        "status": "down",
+        "x": 1281.433139049205,
+        "y": 1685.7043373097754
+      },
+      {
+        "id": "W234-W3-RTS17-ALLY-3-M1",
+        "side": "ally",
+        "hp": 10,
+        "status": "evacuated",
+        "x": 1184.2852224004355,
+        "y": 1691.4591973377696
+      },
+      {
+        "id": "W234-W3-RTS17-ALLY-3-M2",
+        "side": "ally",
+        "hp": 22,
+        "status": "evacuated",
+        "x": 1085.9746397567935,
+        "y": 1736.1316930408088
+      },
+      {
+        "id": "W234-W3-RTS17-ALLY-3-M3",
+        "side": "ally",
+        "hp": 22,
+        "status": "evacuated",
+        "x": 1131.8247903071174,
+        "y": 1735.0073528769242
+      },
+      {
+        "id": "W234-W3-RTS17-RIVAL-1-M1",
+        "side": "enemy",
+        "hp": 23.5,
+        "status": "active",
+        "x": 1729.3943535328735,
+        "y": 1420.0518841911125
+      },
+      {
+        "id": "W234-W3-RTS17-RIVAL-1-M2",
+        "side": "enemy",
+        "hp": 23.5,
+        "status": "active",
+        "x": 1786.7826435533805,
+        "y": 914.805165555409
+      },
+      {
+        "id": "W234-W3-RTS17-RIVAL-2-M1",
+        "side": "enemy",
+        "hp": 24,
+        "status": "active",
+        "x": 1261.0991531930329,
+        "y": 1631.6066818973836
+      },
+      {
+        "id": "W234-W3-RTS17-RIVAL-2-M2",
+        "side": "enemy",
+        "hp": 24,
+        "status": "active",
+        "x": 1270.066008308548,
+        "y": 1646.8019618038363
+      },
+      {
+        "id": "W234-W3-RTS17-RIVAL-2-M3",
+        "side": "enemy",
+        "hp": 24,
+        "status": "active",
+        "x": 263.92062689351724,
+        "y": 800.6704101398432
+      },
+      {
+        "id": "W234-W3-RTS17-RIVAL-3-M1",
+        "side": "enemy",
+        "hp": 19.5,
+        "status": "active",
+        "x": 274.904914531366,
+        "y": 785.637911992605
+      },
+      {
+        "id": "W234-W3-RTS17-RIVAL-3-M2",
+        "side": "enemy",
+        "hp": 19.5,
+        "status": "active",
+        "x": 258.34440042571265,
+        "y": 784.5528269964158
+      }
+    ]
+  },
+  "rivalPlans": [
+    {
+      "unitId": "W234-W3-RTS17-RIVAL-1-M1",
+      "approach": "ledge",
+      "waypoint": 2,
+      "lastContact": null,
+      "knownBrokenPlateIds": []
+    },
+    {
+      "unitId": "W234-W3-RTS17-RIVAL-1-M2",
+      "approach": "ledge",
+      "waypoint": 1,
+      "lastContact": null,
+      "knownBrokenPlateIds": []
+    },
+    {
+      "unitId": "W234-W3-RTS17-RIVAL-2-M1",
+      "approach": "contact",
+      "waypoint": 2,
+      "lastContact": {
+        "x": 1209.5771179635565,
+        "y": 1721.9030189824916,
+        "unitId": "W234-W3-RTS17-ALLY-1-M2",
+        "observedAt": 108.4999999999964
+      },
+      "knownBrokenPlateIds": []
+    },
+    {
+      "unitId": "W234-W3-RTS17-RIVAL-2-M2",
+      "approach": "contact",
+      "waypoint": 2,
+      "lastContact": {
+        "x": 1209.5771179635565,
+        "y": 1721.9030189824916,
+        "unitId": "W234-W3-RTS17-ALLY-1-M2",
+        "observedAt": 108.4999999999964
+      },
+      "knownBrokenPlateIds": []
+    },
+    {
+      "unitId": "W234-W3-RTS17-RIVAL-2-M3",
+      "approach": "moraine",
+      "waypoint": 1,
+      "lastContact": null,
+      "knownBrokenPlateIds": []
+    },
+    {
+      "unitId": "W234-W3-RTS17-RIVAL-3-M1",
+      "approach": "moraine",
+      "waypoint": 1,
+      "lastContact": null,
+      "knownBrokenPlateIds": []
+    },
+    {
+      "unitId": "W234-W3-RTS17-RIVAL-3-M2",
+      "approach": "moraine",
+      "waypoint": 1,
+      "lastContact": null,
+      "knownBrokenPlateIds": []
+    }
+  ],
+  "cracks": [],
+  "logistics": {
+    "initial": 60,
+    "available": 40,
+    "inCaches": 20,
+    "carried": 0,
+    "dropped": 0,
+    "spent": 0,
+    "total": 60,
+    "balanced": true,
+    "commandPoints": 0,
+    "commandMaximum": 18,
+    "reservedCommand": 0
+  },
+  "campaignApplied": false,
+  "validationScope": {
+    "native": "Source route: the two-rival cornice group is delayed, while five rivals take the moraine; eight enemy shots cause one hunter casualty and persistent wounds during the physical retreat.",
+    "separateBoundaryTests": [
+      "Real ranged combat and locally acquired rival contact memory.",
+      "Overload and climate-driven fracture, occupant casualties and locally heard cracks.",
+      "Single-patient deposit/recovery and casualty; unique sled release/resumption and loss.",
+      "Current versus dated observations, measured support knowledge only after U24 probing.",
+      "Heavy routes, shared ramp/cornice capacity, wind speed and vision, save rejection, legacy migration and partial retreat."
+    ]
+  },
+  "limits": [
+    "Headless production engine route, not a browser playthrough or a frame-rate measurement.",
+    "The native victory preserves one real loss and wounds; it is not a no-casualty solution or proof of optimal play.",
+    "Fracture and abandoned/recovered cargo fixtures are explicitly separate tests, not additional source-only victories.",
+    "One finite sled, one brace kit, loads and wind timings are authored exercise tuning.",
+    "Observed ice and persons remain dated outside line of sight; sound reveals no stability value or exact map marker.",
+    "No campaign territory, common rank, trophy or XP transaction is applied."
+  ]
+}

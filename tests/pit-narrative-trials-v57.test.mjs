@@ -69,6 +69,7 @@ test('the actual Canvas callback branch resolves extension narratives without op
     import {isPitFirstEditionFighterId} from './app/game/systems/pitFirstEdition';
     export async function report(combat, narrativeEncounter) {
       const calls = []; let enteredOrdinaryPersistence = false;
+      const careerDuel = undefined, onCareerVerdict = undefined, bonusTrialRef = {current:null};
       const playbackReplay = false, reportedMatchFrameRef = {current:null};
       const recorderRef = {current:null}, matchResultIdRef = {current:'callback-fixture'}, mode = 'cpu';
       const setRecordedReplay = () => {}, setReplayNotice = () => {}, setAriaAnnouncement = () => {};

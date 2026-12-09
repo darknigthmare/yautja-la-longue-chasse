@@ -5,7 +5,10 @@
   "git": {
     "deploymentEnabled": {
       "codex/npc-*": false,
-      "codex/clan-war-*": false
+      "codex/clan-war-*": false,
+      "qualification/runtime-candidate-20261208": false,
+      "qualification/runtime-candidate-20261209-consolidation-25": false,
+      "qualification/behavior-corrections-20261209": false
     }
   }
 }

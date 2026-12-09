@@ -1,0 +1,19 @@
+{
+  "id": "H076",
+  "source": "/workspace/scratch/6ac184d37189/generated_images/exec-22a62c5b-74a0-4728-8572-b7330d345105.png",
+  "prompt": "Use case: identity-preserve; precise-object-edit. Asset: individual full-body casting image for the fictional game Yautja: The Long Hunt. Input image 1 is the exact full-body edit target H076 Aïcha Ben Salem, Oran, 1943, adult 31. Input image 2 is her portrait and is identity reference only. Change only her held equipment: replace the adjustable wrench in her lowered right hand with a credible compact 1943 service revolver, dark blued metal and plain wooden grip. Hand relaxed at thigh, muzzle angled down safely and index finger straight outside trigger guard; no aiming or firing. Place the wrench tucked simply into her existing belt. Her existing signal pistol holster may stay. Preserve EXACT same face, complexion, expression, hair, headscarf, age, body proportions, worn olive mechanics coveralls, undershirt, rolled sleeves, belt, lamp and boots. Absolutely no new chest strap, vest, insignia or torso accessory. Preserve the upper clothing so the unchanged portrait still matches. Keep the same quiet olive-grey studio background, side lighting, photorealism, full head-to-toe framing with both boots and head fully visible and breathing room. One person only, no text, watermark, labels, border, collage or extra view.",
+  "inspection": "Visage, foulard, haut de combinaison, morphologie et bottes préservés. Revolver de service clairement visible tenu bas, doigt hors détente ; clé déplacée à la ceinture. Portrait original conservé.",
+  "generation_mode": "builtin_image_gen",
+  "edit_target": "/workspace/scratch/6ac184d37189/recovered_warriors/extracted_v1/full_body/H076_full_body.png",
+  "identity_reference": "/workspace/scratch/6ac184d37189/recovered_warriors/extracted_v1/portraits/H076_portrait.png",
+  "final_path": "/workspace/scratch/6ac184d37189/output/human_warriors/full_body/H076_full_body.png",
+  "dimensions": [
+    1024,
+    1536
+  ],
+  "bytes": 1808190,
+  "sha256": "1c30d39d472335c0be5e14f09f7193534f40dcdd6b35a8e243fed0c8268a3ef8",
+  "portrait_preserved": true,
+  "portrait_sha256": "29759ab3f5f6b7aefe4d748fcc543f0b3fa3b5d5a510f4f06ecd82d42f270117",
+  "status": "complete"
+}

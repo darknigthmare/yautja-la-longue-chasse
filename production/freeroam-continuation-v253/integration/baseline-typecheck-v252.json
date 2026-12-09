@@ -1,0 +1,42 @@
+{
+  "checkedAtUtc": "2026-12-09T07:59:36.899215+00:00",
+  "sourceCommit": "a87c9d81f3b6db1194100e0f73f279c155086e2e",
+  "command": [
+    "node",
+    "--max-old-space-size=2048",
+    "node_modules/typescript/bin/tsc",
+    "--noEmit",
+    "--strict",
+    "--skipLibCheck",
+    "--target",
+    "ES2022",
+    "--module",
+    "ESNext",
+    "--moduleResolution",
+    "Bundler",
+    "--resolveJsonModule",
+    "--esModuleInterop",
+    "--jsx",
+    "react-jsx",
+    "--lib",
+    "ES2022,DOM",
+    "--types",
+    "node",
+    "app/game/hunterGoldenAngelScabbardV252.ts",
+    "app/game/GoldenAngelScabbardLayersV252.tsx",
+    "app/game/homeworldTraversalProfilesV252.ts",
+    "app/game/hunterOfficialArsenalLinksV251.ts"
+  ],
+  "exitCode": 2,
+  "seconds": 40.434,
+  "peakRssKiB": 1323128,
+  "directSourceSha256": {
+    "app/game/hunterGoldenAngelScabbardV252.ts": "bcc8db759f78405b955469aa8f5b946e0582efc29ddd16ffe0d4bd18ffe27bb0",
+    "app/game/GoldenAngelScabbardLayersV252.tsx": "5e1279c9f5c30ed7d3cdd109a37484f021c637a6335da5796e6f34dbb71f97b2",
+    "app/game/homeworldTraversalProfilesV252.ts": "e2222a250a2d9b030c8ece138b6023246f3f28e7b1099f57461063efc5374980",
+    "app/game/hunterOfficialArsenalLinksV251.ts": "032ed783e8728596a5e458a51a54d137056cd4213659e034a123e71b1eaf8a3c"
+  },
+  "directSourcesUnchanged": true,
+  "scope": "Four direct modules plus their resolved imports; not the whole game or final production build.",
+  "result": "FAIL"
+}

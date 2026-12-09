@@ -1,0 +1,23 @@
+✔ only unique local art paths are loadable (2.437719ms)
+✔ a failed image remains unavailable while other sprites finish loading (0.489949ms)
+✔ content bounds preserve proportions and invalid crops fall back to the full image (0.241264ms)
+✔ civilian costumes cannot substitute for combat or the mud-covered finale (0.604773ms)
+✔ waterfall and mud-bank art follow the actual two parts of H13 (0.410309ms)
+✔ the collective net is made and triggered in daylight after the night rest (0.207824ms)
+✔ the vertical counterweight uses height and only changes orientation after release (0.199682ms)
+✔ Twin Huey and JetRanger are attached to their own scenes, not substituted (0.496449ms)
+✔ civilian scenery requires an on-screen reference and is never placed in combat themes (0.288286ms)
+✔ V0.3 chapter indices and completed IDs survive the arrival addition (1.581507ms)
+✔ a broken v04 save still recovers an intact v03 without writing to it (0.269396ms)
+✔ new progress normalizes malformed fields without producing shared state (0.212211ms)
+✔ arrival stages are separate, peaceful and keep civilians out of combat targets (0.546745ms)
+✔ the Mac/Dillon chapter requires the film-specific plasma and melee sequence (0.162085ms)
+✔ the observed camp battle and Anna remain outside the hunter combat target list (0.21201ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 603.163657

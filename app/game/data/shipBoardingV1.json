@@ -13,106 +13,817 @@
     "ladderWidth": 34,
     "gantryHeight": 22,
     "trapY": 610,
-    "trap": { "allowed": ["snare", "audio-decoy", "netgun"], "concealment": 0.5 },
+    "trap": {
+      "allowed": [
+        "snare",
+        "audio-decoy",
+        "netgun"
+      ],
+      "concealment": 0.5
+    },
     "checkpointCount": 4,
-    "wind": { "seed": 1, "baseX": 0, "baseY": 0, "gustStrength": 0, "gustPeriodSeconds": 8, "verticalTurbulence": 0 },
-    "platform": { "material": "metal", "noiseMultiplier": 1.2, "trackPersistence": 0.05 },
-    "deck": { "material": "metal", "y": 616, "height": 8, "footprintPersistenceSeconds": 4, "scentRetention": 0.05, "movementMultiplier": 1, "baseNoise": 0.5, "mudDepth": 0 },
-    "cover": { "width": 92, "height": 84, "protection": 0.82 },
-    "climbable": { "ladder": { "climbSpeedMultiplier": 1.05, "staminaPerSecond": 2 }, "chain": { "climbSpeedMultiplier": 0.84, "staminaPerSecond": 4 } },
+    "wind": {
+      "seed": 1,
+      "baseX": 0,
+      "baseY": 0,
+      "gustStrength": 0,
+      "gustPeriodSeconds": 8,
+      "verticalTurbulence": 0
+    },
+    "platform": {
+      "material": "metal",
+      "noiseMultiplier": 1.2,
+      "trackPersistence": 0.05
+    },
+    "deck": {
+      "material": "metal",
+      "y": 616,
+      "height": 8,
+      "footprintPersistenceSeconds": 4,
+      "scentRetention": 0.05,
+      "movementMultiplier": 1,
+      "baseNoise": 0.5,
+      "mudDepth": 0
+    },
+    "cover": {
+      "width": 92,
+      "height": 84,
+      "protection": 0.82
+    },
+    "climbable": {
+      "ladder": {
+        "climbSpeedMultiplier": 1.05,
+        "staminaPerSecond": 2
+      },
+      "chain": {
+        "climbSpeedMultiplier": 0.84,
+        "staminaPerSecond": 4
+      }
+    },
     "hazards": {
-      "airlock-vent": { "kind": "steam-vent", "label": "Sas qui se vide", "y": 380, "height": 244, "damagePerSecond": 14, "movementMultiplier": 0.7, "noisePerSecond": 0.8, "trackMultiplier": 0.3, "revealsCloak": true, "telegraphSeconds": 1.1, "periodSeconds": 7, "activeSeconds": 1.8 },
-      "plasma-leak": { "kind": "electrical-surge", "label": "Fuite de plasma", "y": 548, "height": 76, "damagePerSecond": 18, "movementMultiplier": 0.85, "noisePerSecond": 0.6, "trackMultiplier": 0.5, "revealsCloak": true, "telegraphSeconds": 0.9, "periodSeconds": 6, "activeSeconds": 2 }
+      "airlock-vent": {
+        "kind": "steam-vent",
+        "label": "Sas qui se vide",
+        "y": 380,
+        "height": 244,
+        "damagePerSecond": 14,
+        "movementMultiplier": 0.7,
+        "noisePerSecond": 0.8,
+        "trackMultiplier": 0.3,
+        "revealsCloak": true,
+        "telegraphSeconds": 1.1,
+        "periodSeconds": 7,
+        "activeSeconds": 1.8
+      },
+      "plasma-leak": {
+        "kind": "electrical-surge",
+        "label": "Fuite de plasma",
+        "y": 548,
+        "height": 76,
+        "damagePerSecond": 18,
+        "movementMultiplier": 0.85,
+        "noisePerSecond": 0.6,
+        "trackMultiplier": 0.5,
+        "revealsCloak": true,
+        "telegraphSeconds": 0.9,
+        "periodSeconds": 6,
+        "activeSeconds": 2
+      }
     }
   },
   "scenarios": {
     "attack": {
       "head": "airlock",
-      "guaranteed": ["corridor", "crawlway"],
-      "pool": ["corridor", "crawlway", "cargo-bay"],
-      "arenas": ["engine-room", "bridge"],
+      "guaranteed": [
+        "corridor",
+        "crawlway"
+      ],
+      "pool": [
+        "corridor",
+        "crawlway",
+        "cargo-bay"
+      ],
+      "arenas": [
+        "engine-room",
+        "bridge"
+      ],
       "tail": "exit-airlock",
       "routeLabel": "Coursive d’abordage"
     },
     "defence": {
       "head": "quarters",
-      "guaranteed": ["corridor", "cargo-bay"],
-      "pool": ["corridor", "crawlway", "cargo-bay"],
-      "arenas": ["trophy-hall", "bridge"],
+      "guaranteed": [
+        "corridor",
+        "cargo-bay"
+      ],
+      "pool": [
+        "corridor",
+        "crawlway",
+        "cargo-bay"
+      ],
+      "arenas": [
+        "trophy-hall",
+        "bridge"
+      ],
       "tail": "breach",
       "routeLabel": "Coursive de défense"
     }
   },
   "segments": {
     "airlock": {
-      "label": "Sas d’abordage", "width": 640,
+      "label": "Sas d’abordage",
+      "width": 640,
       "variants": [
-        { "platforms": [{ "dx": 380, "y": 512, "width": 220 }], "covers": [{ "dx": 500 }], "climbables": [], "hazards": [], "traps": [] },
-        { "platforms": [{ "dx": 400, "y": 512, "width": 200 }], "covers": [], "climbables": [], "hazards": [{ "type": "airlock-vent", "dx": 20, "width": 110, "phase": 0.5 }], "traps": [{ "dx": 560 }] }
+        {
+          "platforms": [
+            {
+              "dx": 380,
+              "y": 512,
+              "width": 220
+            }
+          ],
+          "covers": [
+            {
+              "dx": 500
+            }
+          ],
+          "climbables": [],
+          "hazards": [],
+          "traps": []
+        },
+        {
+          "platforms": [
+            {
+              "dx": 400,
+              "y": 512,
+              "width": 200
+            }
+          ],
+          "covers": [],
+          "climbables": [],
+          "hazards": [
+            {
+              "type": "airlock-vent",
+              "dx": 20,
+              "width": 110,
+              "phase": 0.5
+            }
+          ],
+          "traps": [
+            {
+              "dx": 560
+            }
+          ]
+        }
       ]
     },
     "quarters": {
-      "label": "Quartiers du clan", "width": 640,
+      "label": "Quartiers du clan",
+      "width": 640,
       "variants": [
-        { "platforms": [{ "dx": 360, "y": 512, "width": 220 }], "covers": [{ "dx": 470 }], "climbables": [], "hazards": [], "traps": [{ "dx": 600 }] },
-        { "platforms": [{ "dx": 340, "y": 512, "width": 260 }], "covers": [], "climbables": [], "hazards": [], "traps": [{ "dx": 520 }] }
+        {
+          "platforms": [
+            {
+              "dx": 360,
+              "y": 512,
+              "width": 220
+            }
+          ],
+          "covers": [
+            {
+              "dx": 470
+            }
+          ],
+          "climbables": [],
+          "hazards": [],
+          "traps": [
+            {
+              "dx": 600
+            }
+          ]
+        },
+        {
+          "platforms": [
+            {
+              "dx": 340,
+              "y": 512,
+              "width": 260
+            }
+          ],
+          "covers": [],
+          "climbables": [],
+          "hazards": [],
+          "traps": [
+            {
+              "dx": 520
+            }
+          ]
+        }
       ]
     },
     "corridor": {
-      "label": "Coursive", "width": 760,
+      "label": "Coursive",
+      "width": 760,
       "variants": [
-        { "platforms": [{ "dx": 120, "y": 512, "width": 300 }, { "dx": 474, "y": 404, "width": 240 }], "covers": [{ "dx": 300 }], "climbables": [{ "kind": "ladder", "dx": 440, "y": 404, "dismountDx": 60 }], "hazards": [], "traps": [{ "dx": 620 }] },
-        { "platforms": [{ "dx": 200, "y": 512, "width": 360 }], "covers": [{ "dx": 90 }, { "dx": 610 }], "climbables": [], "hazards": [{ "type": "plasma-leak", "dx": 400, "width": 120, "phase": 1.5 }], "traps": [] },
-        { "platforms": [{ "dx": 80, "y": 512, "width": 240 }, { "dx": 440, "y": 512, "width": 240 }], "covers": [{ "dx": 340 }], "climbables": [], "hazards": [], "traps": [{ "dx": 180 }] }
+        {
+          "platforms": [
+            {
+              "dx": 120,
+              "y": 512,
+              "width": 300
+            },
+            {
+              "dx": 474,
+              "y": 404,
+              "width": 240
+            }
+          ],
+          "covers": [
+            {
+              "dx": 300
+            }
+          ],
+          "climbables": [
+            {
+              "kind": "ladder",
+              "dx": 440,
+              "y": 404,
+              "dismountDx": 60
+            }
+          ],
+          "hazards": [],
+          "traps": [
+            {
+              "dx": 620
+            }
+          ]
+        },
+        {
+          "platforms": [
+            {
+              "dx": 200,
+              "y": 512,
+              "width": 360
+            }
+          ],
+          "covers": [
+            {
+              "dx": 90
+            },
+            {
+              "dx": 610
+            }
+          ],
+          "climbables": [],
+          "hazards": [
+            {
+              "type": "plasma-leak",
+              "dx": 400,
+              "width": 120,
+              "phase": 1.5
+            }
+          ],
+          "traps": []
+        },
+        {
+          "platforms": [
+            {
+              "dx": 80,
+              "y": 512,
+              "width": 240
+            },
+            {
+              "dx": 440,
+              "y": 512,
+              "width": 240
+            }
+          ],
+          "covers": [
+            {
+              "dx": 340
+            }
+          ],
+          "climbables": [],
+          "hazards": [],
+          "traps": [
+            {
+              "dx": 180
+            }
+          ]
+        }
       ]
     },
     "crawlway": {
-      "label": "Conduit de ventilation", "width": 820,
+      "label": "Conduit de ventilation",
+      "width": 820,
       "variants": [
-        { "platforms": [{ "dx": 144, "y": 404, "width": 530 }], "covers": [], "climbables": [{ "kind": "ladder", "dx": 110, "y": 404, "dismountDx": 60 }, { "kind": "ladder", "dx": 674, "y": 404, "dismountDx": -40 }], "hazards": [{ "type": "plasma-leak", "dx": 350, "width": 120, "phase": 0 }], "traps": [{ "dx": 400, "y": 398 }] },
-        { "platforms": [{ "dx": 174, "y": 420, "width": 470 }, { "dx": 660, "y": 512, "width": 140 }], "covers": [{ "dx": 30 }], "climbables": [{ "kind": "ladder", "dx": 140, "y": 420, "dismountDx": 60 }], "hazards": [{ "type": "airlock-vent", "dx": 330, "width": 110, "phase": 3 }], "traps": [] }
+        {
+          "platforms": [
+            {
+              "dx": 144,
+              "y": 404,
+              "width": 530
+            }
+          ],
+          "covers": [],
+          "climbables": [
+            {
+              "kind": "ladder",
+              "dx": 110,
+              "y": 404,
+              "dismountDx": 60
+            },
+            {
+              "kind": "ladder",
+              "dx": 674,
+              "y": 404,
+              "dismountDx": -40
+            }
+          ],
+          "hazards": [
+            {
+              "type": "plasma-leak",
+              "dx": 350,
+              "width": 120,
+              "phase": 0
+            }
+          ],
+          "traps": [
+            {
+              "dx": 400,
+              "y": 398
+            }
+          ]
+        },
+        {
+          "platforms": [
+            {
+              "dx": 174,
+              "y": 420,
+              "width": 470
+            },
+            {
+              "dx": 660,
+              "y": 512,
+              "width": 140
+            }
+          ],
+          "covers": [
+            {
+              "dx": 30
+            }
+          ],
+          "climbables": [
+            {
+              "kind": "ladder",
+              "dx": 140,
+              "y": 420,
+              "dismountDx": 60
+            }
+          ],
+          "hazards": [
+            {
+              "type": "airlock-vent",
+              "dx": 330,
+              "width": 110,
+              "phase": 3
+            }
+          ],
+          "traps": []
+        }
       ]
     },
     "cargo-bay": {
-      "label": "Soute", "width": 900,
+      "label": "Soute",
+      "width": 900,
       "variants": [
-        { "platforms": [{ "dx": 110, "y": 512, "width": 250 }, { "dx": 560, "y": 512, "width": 250 }, { "dx": 384, "y": 404, "width": 160 }], "covers": [{ "dx": 150 }, { "dx": 430 }, { "dx": 720 }], "climbables": [{ "kind": "chain", "dx": 350, "y": 404, "dismountDx": 60 }], "hazards": [], "traps": [{ "dx": 840 }] },
-        { "platforms": [{ "dx": 300, "y": 512, "width": 300 }], "covers": [{ "dx": 190 }, { "dx": 660 }], "climbables": [], "hazards": [{ "type": "plasma-leak", "dx": 420, "width": 110, "phase": 2.5 }], "traps": [{ "dx": 790 }] }
+        {
+          "platforms": [
+            {
+              "dx": 110,
+              "y": 512,
+              "width": 250
+            },
+            {
+              "dx": 560,
+              "y": 512,
+              "width": 250
+            },
+            {
+              "dx": 384,
+              "y": 404,
+              "width": 160
+            }
+          ],
+          "covers": [
+            {
+              "dx": 150
+            },
+            {
+              "dx": 430
+            },
+            {
+              "dx": 720
+            }
+          ],
+          "climbables": [
+            {
+              "kind": "chain",
+              "dx": 350,
+              "y": 404,
+              "dismountDx": 60
+            }
+          ],
+          "hazards": [],
+          "traps": [
+            {
+              "dx": 840
+            }
+          ]
+        },
+        {
+          "platforms": [
+            {
+              "dx": 300,
+              "y": 512,
+              "width": 300
+            }
+          ],
+          "covers": [
+            {
+              "dx": 190
+            },
+            {
+              "dx": 660
+            }
+          ],
+          "climbables": [],
+          "hazards": [
+            {
+              "type": "plasma-leak",
+              "dx": 420,
+              "width": 110,
+              "phase": 2.5
+            }
+          ],
+          "traps": [
+            {
+              "dx": 790
+            }
+          ]
+        }
       ]
     },
     "engine-room": {
-      "label": "Salle des machines", "width": 1240, "arena": true,
+      "label": "Salle des machines",
+      "width": 1240,
+      "arena": true,
       "variants": [
-        { "platforms": [{ "dx": 120, "y": 512, "width": 300 }, { "dx": 820, "y": 512, "width": 300 }, { "dx": 504, "y": 404, "width": 280 }], "covers": [{ "dx": 330 }, { "dx": 900 }], "climbables": [{ "kind": "ladder", "dx": 470, "y": 404, "dismountDx": 60 }], "hazards": [{ "type": "airlock-vent", "dx": 580, "width": 110, "phase": 4 }], "traps": [{ "dx": 240 }] },
-        { "platforms": [{ "dx": 160, "y": 512, "width": 340 }, { "dx": 740, "y": 512, "width": 340 }], "covers": [{ "dx": 560 }], "climbables": [], "hazards": [{ "type": "plasma-leak", "dx": 1090, "width": 100, "phase": 1 }], "traps": [{ "dx": 640 }] }
+        {
+          "platforms": [
+            {
+              "dx": 120,
+              "y": 512,
+              "width": 300
+            },
+            {
+              "dx": 820,
+              "y": 512,
+              "width": 300
+            },
+            {
+              "dx": 504,
+              "y": 404,
+              "width": 280
+            }
+          ],
+          "covers": [
+            {
+              "dx": 330
+            },
+            {
+              "dx": 900
+            }
+          ],
+          "climbables": [
+            {
+              "kind": "ladder",
+              "dx": 470,
+              "y": 404,
+              "dismountDx": 60
+            }
+          ],
+          "hazards": [
+            {
+              "type": "airlock-vent",
+              "dx": 580,
+              "width": 110,
+              "phase": 4
+            }
+          ],
+          "traps": [
+            {
+              "dx": 240
+            }
+          ]
+        },
+        {
+          "platforms": [
+            {
+              "dx": 160,
+              "y": 512,
+              "width": 340
+            },
+            {
+              "dx": 740,
+              "y": 512,
+              "width": 340
+            }
+          ],
+          "covers": [
+            {
+              "dx": 560
+            }
+          ],
+          "climbables": [],
+          "hazards": [
+            {
+              "type": "plasma-leak",
+              "dx": 1090,
+              "width": 100,
+              "phase": 1
+            }
+          ],
+          "traps": [
+            {
+              "dx": 640
+            }
+          ]
+        }
       ]
     },
     "bridge": {
-      "label": "Passerelle", "width": 1240, "arena": true,
+      "label": "Passerelle",
+      "width": 1240,
+      "arena": true,
       "variants": [
-        { "platforms": [{ "dx": 200, "y": 512, "width": 320 }, { "dx": 720, "y": 512, "width": 320 }], "covers": [{ "dx": 110 }, { "dx": 1040 }], "climbables": [], "hazards": [], "traps": [{ "dx": 620 }] },
-        { "platforms": [{ "dx": 140, "y": 512, "width": 260 }, { "dx": 494, "y": 404, "width": 260 }, { "dx": 840, "y": 512, "width": 260 }], "covers": [{ "dx": 420 }, { "dx": 770 }], "climbables": [{ "kind": "ladder", "dx": 460, "y": 404, "dismountDx": 60 }], "hazards": [], "traps": [{ "dx": 300 }] }
+        {
+          "platforms": [
+            {
+              "dx": 200,
+              "y": 512,
+              "width": 320
+            },
+            {
+              "dx": 720,
+              "y": 512,
+              "width": 320
+            }
+          ],
+          "covers": [
+            {
+              "dx": 110
+            },
+            {
+              "dx": 1040
+            }
+          ],
+          "climbables": [],
+          "hazards": [],
+          "traps": [
+            {
+              "dx": 620
+            }
+          ]
+        },
+        {
+          "platforms": [
+            {
+              "dx": 140,
+              "y": 512,
+              "width": 260
+            },
+            {
+              "dx": 494,
+              "y": 404,
+              "width": 260
+            },
+            {
+              "dx": 840,
+              "y": 512,
+              "width": 260
+            }
+          ],
+          "covers": [
+            {
+              "dx": 420
+            },
+            {
+              "dx": 770
+            }
+          ],
+          "climbables": [
+            {
+              "kind": "ladder",
+              "dx": 460,
+              "y": 404,
+              "dismountDx": 60
+            }
+          ],
+          "hazards": [],
+          "traps": [
+            {
+              "dx": 300
+            }
+          ]
+        }
       ]
     },
     "trophy-hall": {
-      "label": "Salle des trophées", "width": 1240, "arena": true,
+      "label": "Salle des trophées",
+      "width": 1240,
+      "arena": true,
       "variants": [
-        { "platforms": [{ "dx": 150, "y": 512, "width": 260 }, { "dx": 830, "y": 512, "width": 260 }, { "dx": 484, "y": 404, "width": 280 }], "covers": [{ "dx": 420 }, { "dx": 760 }], "climbables": [{ "kind": "chain", "dx": 450, "y": 404, "dismountDx": 60 }], "hazards": [], "traps": [{ "dx": 620 }] },
-        { "platforms": [{ "dx": 220, "y": 512, "width": 300 }, { "dx": 700, "y": 512, "width": 300 }], "covers": [{ "dx": 100 }, { "dx": 1050 }], "climbables": [], "hazards": [], "traps": [{ "dx": 560 }, { "dx": 680 }] }
+        {
+          "platforms": [
+            {
+              "dx": 150,
+              "y": 512,
+              "width": 260
+            },
+            {
+              "dx": 830,
+              "y": 512,
+              "width": 260
+            },
+            {
+              "dx": 484,
+              "y": 404,
+              "width": 280
+            }
+          ],
+          "covers": [
+            {
+              "dx": 420
+            },
+            {
+              "dx": 760
+            }
+          ],
+          "climbables": [
+            {
+              "kind": "chain",
+              "dx": 450,
+              "y": 404,
+              "dismountDx": 60
+            }
+          ],
+          "hazards": [],
+          "traps": [
+            {
+              "dx": 620
+            }
+          ]
+        },
+        {
+          "platforms": [
+            {
+              "dx": 220,
+              "y": 512,
+              "width": 300
+            },
+            {
+              "dx": 700,
+              "y": 512,
+              "width": 300
+            }
+          ],
+          "covers": [
+            {
+              "dx": 100
+            },
+            {
+              "dx": 1050
+            }
+          ],
+          "climbables": [],
+          "hazards": [],
+          "traps": [
+            {
+              "dx": 560
+            },
+            {
+              "dx": 680
+            }
+          ]
+        }
       ]
     },
     "exit-airlock": {
-      "label": "Sas de retour", "width": 640, "extractionDx": 430,
+      "label": "Sas de retour",
+      "width": 640,
+      "extractionDx": 430,
       "variants": [
-        { "platforms": [{ "dx": 60, "y": 512, "width": 220 }], "covers": [{ "dx": 250 }], "climbables": [], "hazards": [], "traps": [] },
-        { "platforms": [{ "dx": 90, "y": 512, "width": 200 }], "covers": [], "climbables": [], "hazards": [{ "type": "airlock-vent", "dx": 520, "width": 100, "phase": 2 }], "traps": [{ "dx": 200 }] }
+        {
+          "platforms": [
+            {
+              "dx": 60,
+              "y": 512,
+              "width": 220
+            }
+          ],
+          "covers": [
+            {
+              "dx": 250
+            }
+          ],
+          "climbables": [],
+          "hazards": [],
+          "traps": []
+        },
+        {
+          "platforms": [
+            {
+              "dx": 90,
+              "y": 512,
+              "width": 200
+            }
+          ],
+          "covers": [],
+          "climbables": [],
+          "hazards": [
+            {
+              "type": "airlock-vent",
+              "dx": 520,
+              "width": 100,
+              "phase": 2
+            }
+          ],
+          "traps": [
+            {
+              "dx": 200
+            }
+          ]
+        }
       ]
     },
     "breach": {
-      "label": "Brèche de coque", "width": 640, "extractionDx": 400,
+      "label": "Brèche de coque",
+      "width": 640,
+      "extractionDx": 400,
       "variants": [
-        { "platforms": [{ "dx": 60, "y": 512, "width": 220 }], "covers": [{ "dx": 240 }], "climbables": [], "hazards": [{ "type": "airlock-vent", "dx": 520, "width": 100, "phase": 1 }], "traps": [] },
-        { "platforms": [{ "dx": 80, "y": 512, "width": 240 }], "covers": [{ "dx": 110 }], "climbables": [], "hazards": [{ "type": "plasma-leak", "dx": 530, "width": 90, "phase": 3.5 }], "traps": [{ "dx": 280 }] }
+        {
+          "platforms": [
+            {
+              "dx": 60,
+              "y": 512,
+              "width": 220
+            }
+          ],
+          "covers": [
+            {
+              "dx": 240
+            }
+          ],
+          "climbables": [],
+          "hazards": [
+            {
+              "type": "airlock-vent",
+              "dx": 520,
+              "width": 100,
+              "phase": 1
+            }
+          ],
+          "traps": []
+        },
+        {
+          "platforms": [
+            {
+              "dx": 80,
+              "y": 512,
+              "width": 240
+            }
+          ],
+          "covers": [
+            {
+              "dx": 110
+            }
+          ],
+          "climbables": [],
+          "hazards": [
+            {
+              "type": "plasma-leak",
+              "dx": 530,
+              "width": 90,
+              "phase": 3.5
+            }
+          ],
+          "traps": [
+            {
+              "dx": 280
+            }
+          ]
+        }
       ]
     }
   },
@@ -122,51 +833,360 @@
       "label": "Rôdeur Épine",
       "hostMissionId": "jungle-vey",
       "presentationBiome": "ruins",
-      "middleSegments": { "min": 3, "max": 3 },
+      "middleSegments": {
+        "min": 3,
+        "max": 3
+      },
       "crew": "pillards de l’Épine",
-      "master": { "name": "Maître d’équipage de l’Épine", "title": "Patron du rôdeur" },
-      "boardingChief": { "name": "Meneur d’abordage de l’Épine", "title": "Premier sur la coque" },
+      "master": {
+        "name": "Maître d’équipage de l’Épine",
+        "title": "Patron du rôdeur"
+      },
+      "boardingChief": {
+        "name": "Meneur d’abordage de l’Épine",
+        "title": "Premier sur la coque"
+      },
       "bossHealthScale": 0.8,
       "waves": [
-        { "id": "jungle-patrol", "trigger": "start", "objectiveKind": null, "archetype": "rifle-soldier", "count": 3, "health": 50, "damage": 7, "moveSpeed": 130, "threatLevel": 1, "spawnDelaySeconds": 0 },
-        { "id": "vey-guard", "trigger": "objective", "objectiveKind": "recover", "archetype": "heavy", "count": 1, "health": 130, "damage": 12, "moveSpeed": 95, "threatLevel": 2, "spawnDelaySeconds": 1.5 }
+        {
+          "id": "jungle-patrol",
+          "trigger": "start",
+          "objectiveKind": null,
+          "archetype": "rifle-soldier",
+          "count": 3,
+          "health": 50,
+          "damage": 7,
+          "moveSpeed": 130,
+          "threatLevel": 1,
+          "spawnDelaySeconds": 0
+        },
+        {
+          "id": "vey-guard",
+          "trigger": "objective",
+          "objectiveKind": "recover",
+          "archetype": "heavy",
+          "count": 1,
+          "health": 130,
+          "damage": 12,
+          "moveSpeed": 95,
+          "threatLevel": 2,
+          "spawnDelaySeconds": 1.5
+        }
       ],
-      "palette": { "sky": "#07090b", "haze": "#141b1f", "ground": "#0d1114", "platform": "#39464d", "accent": "#9fd8c6", "danger": "#ff5a47" },
-      "backdrop": { "bulkhead": "#0b0f12", "rib": "#1c2529", "conduit": "#2a3a40", "emergency": "#c2261c" }
+      "palette": {
+        "sky": "#07090b",
+        "haze": "#141b1f",
+        "ground": "#0d1114",
+        "platform": "#39464d",
+        "accent": "#9fd8c6",
+        "danger": "#ff5a47"
+      },
+      "backdrop": {
+        "bulkhead": "#0b0f12",
+        "rib": "#1c2529",
+        "conduit": "#2a3a40",
+        "emergency": "#c2261c"
+      }
     },
     {
       "id": "barge-ecorcheuse",
       "label": "Barge écorcheuse",
       "hostMissionId": "volcano-bad-blood",
       "presentationBiome": null,
-      "middleSegments": { "min": 3, "max": 4 },
+      "middleSegments": {
+        "min": 3,
+        "max": 4
+      },
       "crew": "écorcheurs renégats",
-      "master": { "name": "Maître écorcheur", "title": "Renégat de la barge" },
-      "boardingChief": { "name": "Chef d’abordage écorcheur", "title": "Renégat des mâchoires" },
+      "master": {
+        "name": "Maître écorcheur",
+        "title": "Renégat de la barge"
+      },
+      "boardingChief": {
+        "name": "Chef d’abordage écorcheur",
+        "title": "Renégat des mâchoires"
+      },
       "bossHealthScale": 1,
       "waves": [
-        { "id": "volcano-initiates", "trigger": "start", "objectiveKind": null, "archetype": "bad-blood-initiate", "count": 3, "health": 90, "damage": 11, "moveSpeed": 140, "threatLevel": 2, "spawnDelaySeconds": 0 },
-        { "id": "volcano-hounds", "trigger": "objective", "objectiveKind": "recover", "archetype": "razor-hound", "count": 2, "health": 70, "damage": 10, "moveSpeed": 190, "threatLevel": 2, "spawnDelaySeconds": 1 }
+        {
+          "id": "volcano-initiates",
+          "trigger": "start",
+          "objectiveKind": null,
+          "archetype": "bad-blood-initiate",
+          "count": 3,
+          "health": 90,
+          "damage": 11,
+          "moveSpeed": 140,
+          "threatLevel": 2,
+          "spawnDelaySeconds": 0
+        },
+        {
+          "id": "volcano-hounds",
+          "trigger": "objective",
+          "objectiveKind": "recover",
+          "archetype": "razor-hound",
+          "count": 2,
+          "health": 70,
+          "damage": 10,
+          "moveSpeed": 190,
+          "threatLevel": 2,
+          "spawnDelaySeconds": 1
+        }
       ],
-      "palette": { "sky": "#0b0807", "haze": "#201512", "ground": "#130e0c", "platform": "#4d3a33", "accent": "#e0a66a", "danger": "#ff4a2e" },
-      "backdrop": { "bulkhead": "#100b0a", "rib": "#2a1c18", "conduit": "#3d2a22", "emergency": "#d6401f" }
+      "palette": {
+        "sky": "#0b0807",
+        "haze": "#201512",
+        "ground": "#130e0c",
+        "platform": "#4d3a33",
+        "accent": "#e0a66a",
+        "danger": "#ff4a2e"
+      },
+      "backdrop": {
+        "bulkhead": "#100b0a",
+        "rib": "#2a1c18",
+        "conduit": "#3d2a22",
+        "emergency": "#d6401f"
+      }
     },
     {
       "id": "fregate-braise",
       "label": "Frégate Braise",
       "hostMissionId": "jungle-vey",
       "presentationBiome": "ruins",
-      "middleSegments": { "min": 4, "max": 4 },
+      "middleSegments": {
+        "min": 4,
+        "max": 4
+      },
       "crew": "fusiliers de la Braise",
-      "master": { "name": "Capitaine de la Braise", "title": "Maîtresse de la frégate" },
-      "boardingChief": { "name": "Cheffe de détachement de la Braise", "title": "Tête de la colonne d’assaut" },
+      "master": {
+        "name": "Capitaine de la Braise",
+        "title": "Maîtresse de la frégate"
+      },
+      "boardingChief": {
+        "name": "Cheffe de détachement de la Braise",
+        "title": "Tête de la colonne d’assaut"
+      },
       "bossHealthScale": 1.1,
       "waves": [
-        { "id": "jungle-patrol", "trigger": "start", "objectiveKind": null, "archetype": "rifle-soldier", "count": 4, "health": 60, "damage": 9, "moveSpeed": 125, "threatLevel": 2, "spawnDelaySeconds": 0 },
-        { "id": "vey-guard", "trigger": "objective", "objectiveKind": "recover", "archetype": "heavy", "count": 2, "health": 150, "damage": 14, "moveSpeed": 90, "threatLevel": 3, "spawnDelaySeconds": 1.5 }
+        {
+          "id": "jungle-patrol",
+          "trigger": "start",
+          "objectiveKind": null,
+          "archetype": "rifle-soldier",
+          "count": 4,
+          "health": 60,
+          "damage": 9,
+          "moveSpeed": 125,
+          "threatLevel": 2,
+          "spawnDelaySeconds": 0
+        },
+        {
+          "id": "vey-guard",
+          "trigger": "objective",
+          "objectiveKind": "recover",
+          "archetype": "heavy",
+          "count": 2,
+          "health": 150,
+          "damage": 14,
+          "moveSpeed": 90,
+          "threatLevel": 3,
+          "spawnDelaySeconds": 1.5
+        }
       ],
-      "palette": { "sky": "#08090d", "haze": "#161a24", "ground": "#0e1016", "platform": "#3b4254", "accent": "#a9c4f0", "danger": "#ff5a47" },
-      "backdrop": { "bulkhead": "#0b0d13", "rib": "#1c2130", "conduit": "#2b3348", "emergency": "#c2261c" }
+      "palette": {
+        "sky": "#08090d",
+        "haze": "#161a24",
+        "ground": "#0e1016",
+        "platform": "#3b4254",
+        "accent": "#a9c4f0",
+        "danger": "#ff5a47"
+      },
+      "backdrop": {
+        "bulkhead": "#0b0d13",
+        "rib": "#1c2130",
+        "conduit": "#2b3348",
+        "emergency": "#c2261c"
+      }
+    },
+    {
+      "id": "escorte-coloniale",
+      "label": "Escorte coloniale originale",
+      "hostMissionId": "jungle-vey",
+      "presentationBiome": "ruins",
+      "middleSegments": {
+        "min": 5,
+        "max": 6
+      },
+      "crew": "détachement de sécurité coloniale armé",
+      "master": {
+        "name": "Capitaine du convoi",
+        "title": "Commandant du navire d'escorte"
+      },
+      "boardingChief": {
+        "name": "Chef des équipes de pont",
+        "title": "Officier de défense"
+      },
+      "bossHealthScale": 1.12,
+      "waves": [
+        {
+          "id": "jungle-patrol",
+          "trigger": "start",
+          "objectiveKind": null,
+          "archetype": "rifle-soldier",
+          "count": 4,
+          "health": 60,
+          "damage": 9,
+          "moveSpeed": 125,
+          "threatLevel": 2,
+          "spawnDelaySeconds": 0
+        },
+        {
+          "id": "vey-guard",
+          "trigger": "objective",
+          "objectiveKind": "recover",
+          "archetype": "heavy",
+          "count": 2,
+          "health": 150,
+          "damage": 14,
+          "moveSpeed": 90,
+          "threatLevel": 3,
+          "spawnDelaySeconds": 1.5
+        }
+      ],
+      "palette": {
+        "sky": "#08090d",
+        "haze": "#161a24",
+        "ground": "#0e1016",
+        "platform": "#3b4254",
+        "accent": "#a9c4f0",
+        "danger": "#ff5a47"
+      },
+      "backdrop": {
+        "bulkhead": "#0e1b23",
+        "rib": "#263f4c",
+        "conduit": "#485969",
+        "emergency": "#f4aa48"
+      }
+    },
+    {
+      "id": "transport-synth",
+      "label": "Transport de récupération automatisé",
+      "hostMissionId": "jungle-vey",
+      "presentationBiome": "ruins",
+      "middleSegments": {
+        "min": 5,
+        "max": 7
+      },
+      "crew": "automates et vigies de récupération",
+      "master": {
+        "name": "Ordinateur de sécurité",
+        "title": "Superviseur de bord synthétique"
+      },
+      "boardingChief": {
+        "name": "Unité de défense autonome",
+        "title": "Garde de la cargaison"
+      },
+      "bossHealthScale": 1.2,
+      "waves": [
+        {
+          "id": "jungle-patrol",
+          "trigger": "start",
+          "objectiveKind": null,
+          "archetype": "rifle-soldier",
+          "count": 4,
+          "health": 60,
+          "damage": 9,
+          "moveSpeed": 125,
+          "threatLevel": 2,
+          "spawnDelaySeconds": 0
+        },
+        {
+          "id": "vey-guard",
+          "trigger": "objective",
+          "objectiveKind": "recover",
+          "archetype": "heavy",
+          "count": 2,
+          "health": 150,
+          "damage": 14,
+          "moveSpeed": 90,
+          "threatLevel": 3,
+          "spawnDelaySeconds": 1.5
+        }
+      ],
+      "palette": {
+        "sky": "#08090d",
+        "haze": "#161a24",
+        "ground": "#0e1016",
+        "platform": "#3b4254",
+        "accent": "#a9c4f0",
+        "danger": "#ff5a47"
+      },
+      "backdrop": {
+        "bulkhead": "#0c1f24",
+        "rib": "#17383d",
+        "conduit": "#426068",
+        "emergency": "#d2c371"
+      }
+    },
+    {
+      "id": "brouilleur-renegat",
+      "label": "Rôdeur brouilleur de parias",
+      "hostMissionId": "volcano-bad-blood",
+      "presentationBiome": null,
+      "middleSegments": {
+        "min": 4,
+        "max": 6
+      },
+      "crew": "éclaireurs renégats et gardes de prise",
+      "master": {
+        "name": "Maître du brouillage",
+        "title": "Commandant des parias"
+      },
+      "boardingChief": {
+        "name": "Chef d'infiltration",
+        "title": "Garde des sas"
+      },
+      "bossHealthScale": 1.05,
+      "waves": [
+        {
+          "id": "volcano-initiates",
+          "trigger": "start",
+          "objectiveKind": null,
+          "archetype": "bad-blood-initiate",
+          "count": 3,
+          "health": 90,
+          "damage": 11,
+          "moveSpeed": 140,
+          "threatLevel": 2,
+          "spawnDelaySeconds": 0
+        },
+        {
+          "id": "volcano-hounds",
+          "trigger": "objective",
+          "objectiveKind": "recover",
+          "archetype": "razor-hound",
+          "count": 2,
+          "health": 70,
+          "damage": 10,
+          "moveSpeed": 190,
+          "threatLevel": 2,
+          "spawnDelaySeconds": 1
+        }
+      ],
+      "palette": {
+        "sky": "#0b0807",
+        "haze": "#201512",
+        "ground": "#130e0c",
+        "platform": "#4d3a33",
+        "accent": "#e0a66a",
+        "danger": "#ff4a2e"
+      },
+      "backdrop": {
+        "bulkhead": "#1f0e15",
+        "rib": "#3d1c24",
+        "conduit": "#49343a",
+        "emergency": "#e66a3d"
+      }
     }
   ],
   "text": {
@@ -178,15 +1198,36 @@
       "success": "{boss} est tombé face à toi et {ship} appartient au clan.",
       "failureHint": "Lis les traces avant d’avancer, passe par les conduits quand le pont fuit, et garde le sas de retour dégagé.",
       "objectives": {
-        "scan": { "label": "Lire trois traces de l’équipage", "description": "Relève au viseur les trois signatures laissées dans les coursives." },
-        "recover": { "label": "Saisir la prise de bord", "description": "Récupère ce que le bord garde dans ses coffres de coursive." },
-        "boss": { "label": "Affronter {boss}", "description": "Rejoins le pont de commandement ou les machines et défais le maître du bord." },
-        "extract": { "label": "Regagner le sas de retour", "description": "Traverse le dernier pont jusqu’au sas où la Lame de chasse se réamarre." }
+        "scan": {
+          "label": "Lire trois traces de l’équipage",
+          "description": "Relève au viseur les trois signatures laissées dans les coursives."
+        },
+        "recover": {
+          "label": "Saisir la prise de bord",
+          "description": "Récupère ce que le bord garde dans ses coffres de coursive."
+        },
+        "boss": {
+          "label": "Affronter {boss}",
+          "description": "Rejoins le pont de commandement ou les machines et défais le maître du bord."
+        },
+        "extract": {
+          "label": "Regagner le sas de retour",
+          "description": "Traverse le dernier pont jusqu’au sas où la Lame de chasse se réamarre."
+        }
       },
       "debrief": {
-        "captured": { "title": "Navire capturé", "body": "Le maître du bord est tombé et tu as tenu le sas. {ship} est une prise du clan." },
-        "withdrawn": { "title": "Abordage rompu", "body": "Tu as décroché avant la fin. Les grappins sont largués, {ship} reste à son équipage." },
-        "lost": { "title": "Abordage repoussé", "body": "L’équipage de {ship} a tenu son pont. Tu es ramené à bord, blessé." }
+        "captured": {
+          "title": "Navire capturé",
+          "body": "Le maître du bord est tombé et tu as tenu le sas. {ship} est une prise du clan."
+        },
+        "withdrawn": {
+          "title": "Abordage rompu",
+          "body": "Tu as décroché avant la fin. Les grappins sont largués, {ship} reste à son équipage."
+        },
+        "lost": {
+          "title": "Abordage repoussé",
+          "body": "L’équipage de {ship} a tenu son pont. Tu es ramené à bord, blessé."
+        }
       }
     },
     "defence": {
@@ -197,29 +1238,75 @@
       "success": "{boss} est tombé dans ta salle et la dernière brèche est scellée.",
       "failureHint": "Ne laisse pas les intrus te fixer dans la coursive : prends de la hauteur, reprends les râteliers et garde ton souffle pour leur chef.",
       "objectives": {
-        "scan": { "label": "Lire trois traces des intrus", "description": "Relève au viseur les trois signatures laissées par les équipes d’abordage." },
-        "recover": { "label": "Reprendre les râteliers", "description": "Récupère ce que les intrus ont arraché aux râteliers du clan." },
-        "boss": { "label": "Défaire {boss}", "description": "Tiens la salle et défais le chef des équipes d’abordage." },
-        "extract": { "label": "Sceller la dernière brèche", "description": "Atteins la brèche de coque et referme-la : c’est là que l’abordage prend fin." }
+        "scan": {
+          "label": "Lire trois traces des intrus",
+          "description": "Relève au viseur les trois signatures laissées par les équipes d’abordage."
+        },
+        "recover": {
+          "label": "Reprendre les râteliers",
+          "description": "Récupère ce que les intrus ont arraché aux râteliers du clan."
+        },
+        "boss": {
+          "label": "Défaire {boss}",
+          "description": "Tiens la salle et défais le chef des équipes d’abordage."
+        },
+        "extract": {
+          "label": "Sceller la dernière brèche",
+          "description": "Atteins la brèche de coque et referme-la : c’est là que l’abordage prend fin."
+        }
       },
       "debrief": {
-        "repelled": { "title": "Abordage repoussé", "body": "Leur chef est tombé, la dernière brèche est scellée. Le bord reste au clan." },
-        "lost": { "title": "Bord perdu", "body": "Les équipes de {ship} tiennent tes coursives. Le clan devra reprendre son navire autrement." }
+        "repelled": {
+          "title": "Abordage repoussé",
+          "body": "Leur chef est tombé, la dernière brèche est scellée. Le bord reste au clan."
+        },
+        "lost": {
+          "title": "Bord perdu",
+          "body": "Les équipes de {ship} tiennent tes coursives. Le clan devra reprendre son navire autrement."
+        }
       }
     },
     "honourRules": {
-      "target-scanned-before-strike": { "label": "Connaître son adversaire", "description": "Scanne {boss} avant de lui porter le premier coup." },
-      "recover-objective-complete": { "label": "Ne rien laisser au bord", "description": "Ce qui a été pris ou repris revient au clan." },
-      "scan-objective-complete": { "label": "Lire le bord", "description": "Relève les trois traces avant de forcer le dernier pont." },
-      "no-plasma-on-regular-prey": { "label": "Puissance mesurée", "description": "Pas de tir plasma contre les simples matelots." },
-      "duel-kept": { "label": "Le duel tenu", "description": "Quand {boss} accepte le duel, le duel est respecté." },
-      "purge-stopped": { "label": "Ne rien laisser sauter", "description": "Coupe les charges que {boss} arme avant de tomber." }
+      "target-scanned-before-strike": {
+        "label": "Connaître son adversaire",
+        "description": "Scanne {boss} avant de lui porter le premier coup."
+      },
+      "recover-objective-complete": {
+        "label": "Ne rien laisser au bord",
+        "description": "Ce qui a été pris ou repris revient au clan."
+      },
+      "scan-objective-complete": {
+        "label": "Lire le bord",
+        "description": "Relève les trois traces avant de forcer le dernier pont."
+      },
+      "no-plasma-on-regular-prey": {
+        "label": "Puissance mesurée",
+        "description": "Pas de tir plasma contre les simples matelots."
+      },
+      "duel-kept": {
+        "label": "Le duel tenu",
+        "description": "Quand {boss} accepte le duel, le duel est respecté."
+      },
+      "purge-stopped": {
+        "label": "Ne rien laisser sauter",
+        "description": "Coupe les charges que {boss} arme avant de tomber."
+      }
     },
     "honourCode": [
       "Seul un adversaire armé est une proie.",
       "Celui qui jette son arme ou se rend n’est plus chassé.",
       "Chaque coup contre le code laisse une marque au rapport."
     ],
-    "controlActionIds": ["hunt.moveLeft", "hunt.moveRight", "hunt.jump", "hunt.moveUp", "hunt.melee", "hunt.weaponPrimary", "hunt.toggleCloak", "hunt.scan", "hunt.interact"]
+    "controlActionIds": [
+      "hunt.moveLeft",
+      "hunt.moveRight",
+      "hunt.jump",
+      "hunt.moveUp",
+      "hunt.melee",
+      "hunt.weaponPrimary",
+      "hunt.toggleCloak",
+      "hunt.scan",
+      "hunt.interact"
+    ]
   }
 }

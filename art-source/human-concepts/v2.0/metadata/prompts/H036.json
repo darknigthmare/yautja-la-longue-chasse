@@ -1,0 +1,32 @@
+{
+  "id": "H036",
+  "full_body_prompt": "Use case: historical-scene. Asset type: standalone individual full-body photographic character reference for a science-fiction hunting game. Create ONE photorealistic original adult human, entire figure visible from top of head to soles of feet, including hands and period equipment. Vertical 2:3 composition with generous empty margins above head and below feet, no cropping of body or equipment. Dark muted olive-gray seamless studio background, subtle grounding shadow, soft readable cinematic side lighting, natural colors, exceptionally real skin and textile detail, no beauty retouching. Outfit and carried equipment plausible to the date and region in the dossier. This person has been abducted in ordinary period clothes: no futuristic devices, no alien armor. Distinctive believable facial anatomy, practical hairstyle, natural imperfections, expressive alert gaze. No celebrities, text, writing, watermark, logos, frame, grid, collage, gore, additional people. Dossier: {\"age\":40,\"alliance\":\"Elle soigne un adversaire désarmé et refuse qu’on utilise son patient comme appât.\",\"behavior\":\"Elle déplace ses patients entre des abris à deux sorties ; les soins prolongés l’empêchent de surveiller continuellement.\",\"era\":\"Vers 1080\",\"escape\":\"Elle prépare les blessés pour le trajet et organise leur embarquement avec assistance.\",\"gear\":\"Bandes de lin, ciseaux, aiguille, petite lame\",\"id\":\"H036\",\"name\":\"Maryam de la Cour Blanche\",\"origin\":\"Cordoue, al-Andalus\",\"role\":\"Soigneuse auprès d’un atelier\",\"story\":\"Elle a caché un blessé que ses employeurs recherchaient. Elle veut survivre sans dépendre d’un protecteur unique.\",\"trophy\":\"Étui brodé contenant une lettre jamais remise\"}. Specific appearance: 40-year-old Andalusi woman from Córdoba, medium build, olive complexion, long oval face, prominent nose, warm brown eyes, dark wavy hair mostly covered by a plain cream linen head veil. Layered long blue-gray and undyed linen garments, practical leather slippers, linen medical bandages and small cloth pouch containing scissors and needle, an embroidered letter case at waist. No modern medical equipment.",
+  "portrait_prompt": "Use case: identity-preserve. Input image is the identity and outfit reference. Create ONE separate square photorealistic head-and-shoulders portrait of this exact adult character. Preserve exactly face shape, age, skin tone, eyes, hair, facial hair, scars, costume neck and upper shoulders from the reference. Dark muted olive-gray seamless studio background, same soft readable cinematic side lighting and natural colors, highly detailed natural skin, realistic photographic proportions. Head fully visible with margin above hair, both shoulders visible, direct attentive gaze. Frame as square close portrait, head occupying about 55 percent image height. No text, labels, logos, collage, border, additional people, or invented costume. Character: Maryam de la Cour Blanche, age 40.",
+  "revision_v2": {
+    "armed_at_selection": true,
+    "primary_weapon": "Épée courte",
+    "edits": [
+      {
+        "id": "H036",
+        "edit_type": "weapon_added_full_body",
+        "mode": "builtin_image_gen",
+        "prompt": "Use case: identity-preserve, precise-object-edit. Image 1 is the full-body edit target of Maryam de la Cour Blanche H036; Image 2 is the exact face and clothing identity portrait. Make ONE revised full-body studio photograph. Add a plain short iron sword in the lowered empty hand at image left. A modest straight double-edged blade with a simple grip and small guard, plausible in al-Andalus circa 1080. Hold it quietly beside her skirt, point downward and angled slightly outward so the full blade is clearly visible. Keep the other arm holding the rolled linen. Preserve her exact face, age, skin, dark curly hair, cream hooded scarf, blue outer robe, cream inner dress, belt medical tools, embroidered pouch, footwear, body proportions and original expression. Keep neckline and shoulders unchanged and add no chest strap, armour or accessories. Preserve the same muted olive studio background, side lighting, fabric texture and vertical full-body framing with complete head and both feet. Natural hand anatomy and adult fictional character. No blood, text, logos, frame, collage, duplicate person or background change.\n",
+        "reference_images": [
+          "/workspace/scratch/6ac184d37189/recovered_warriors/extracted_v1/full_body/H036_full_body.png",
+          "/workspace/scratch/6ac184d37189/recovered_warriors/extracted_v1/portraits/H036_portrait.png"
+        ],
+        "generated_source": "/workspace/scratch/6ac184d37189/generated_images/exec-025c3ba4-98f5-4f1b-8311-817bc7833e8e.png",
+        "output_file": "/workspace/scratch/6ac184d37189/output/human_warriors/full_body/H036_full_body.png",
+        "width": 1024,
+        "height": 1536,
+        "bytes": 1931691,
+        "sha256": "f00955e1d25619d14f66f4220dc125ac7ddc8011a4ac8b85aeeef1bf469a1d8c",
+        "portrait_preserved": true,
+        "portrait_sha256": "85afbeb493b1176894956a63a8f8ba66cf9499141ab34784e677d2ecc5f0814a",
+        "visual_check": "passed: lowered iron sword fully visible; natural grip; head and both feet in frame; identity, cream headscarf, robe, neckline and medical gear preserved; original portrait consistent."
+      }
+    ],
+    "full_body_current": "full_body/H036_full_body.png",
+    "portrait_current": "portraits/H036_portrait.png"
+  }
+}

@@ -1,0 +1,20 @@
+Machiko Noguchi — Aux portes de Ryushi
+
+Installer ce dossier dans DLC/ThePIT/pit-machiko-noguchi/. Nécessite la mise à jour PIT DLC v1 du jeu.
+
+Le quai attend encore un départ. Machiko s’interpose dans l’enclos vide : elle connaît le prix d’une chasse qui traverse une colonie.
+
+SCÈNES
+Enclos de Ryushi — Colonie de Ryushi ; aire d’élevage recomposée et désertée.
+Quai colonial — Quai de transfert voisin des installations agricoles.
+
+DÉFIS
+Tenir le passage : Remporter un match complet avec Machiko Noguchi.
+Riposte humaine : Remporter le match complet après trois contres de technique confirmés.
+Évacuation rapide : Remporter le match entier en 100 secondes actives de simulation ou moins, toutes manches comprises.
+
+Machiko des comics Dark Horse, distincte de Lex et de Theta. Ryushi et sa colonie servent d’ancrage au premier récit AVP ; les enclos et le quai sont recomposés. Les synopsis éditeur consultés confirment le personnage et ses œuvres, sans fournir les dimensions des installations.
+
+Les dessins et mouvements du combattant reprennent le lot V42 existant. Les états sans animation complète conservent sa pose de repli. Les scènes sont des adaptations originales pour le combat latéral, pas des relevés 1:1.
+
+Retirer le pack rend son contenu indisponible ; la progression sauvegardée reste conservée.

@@ -12,7 +12,7 @@ async function nativeRigRuntime(source) {
   const bundle = await build({
     stdin: {
       contents: `${source.replace("export default function HuntCanvas", "function HuntCanvas")}
-export {makeGameState,solvePlayerRigFrame,solveHunterRig,HUNTER_RIG_CANVAS};
+export {makeGameState,solvePlayerRigFrame,solveHunterRig,HUNTER_RIG_CANVAS,hunterWeaponProjectileOrigin};
 export {transformPoint} from "./hunterRig";
 export {defaultSave} from "./save"; export {MISSION_BY_ID} from "./data";`,
       resolveDir: fileURLToPath(new URL("../app/game/", import.meta.url)),
@@ -72,6 +72,11 @@ test("aim, targeting and projectiles use the active weapon anchor", async () => 
       { x: player.x + player.width / 2, y: player.y + height }, "the rig origin is the real collision body's feet");
     for (const anchor of ["muzzle", "handGrip", "trophyCarry", "maskCenter"])
       nearPoint(frame.anchors[anchor], expected.anchors[anchor], `${anchor} retains the canonical world registration`);
+    nearPoint(runtime.hunterWeaponProjectileOrigin(frame, "plasma-caster", player.aimAngle, save.appearance),
+      frame.anchors.muzzle, "the shared firing adapter preserves the original shoulder muzzle");
+    for (const id of ["combistick", "smart-disc", "yautja-bow", "grappling-hook"])
+      nearPoint(runtime.hunterWeaponProjectileOrigin(frame, id, player.aimAngle, save.appearance),
+        frame.anchors.handGrip, `${id} preserves the original hand firing origin`);
 
     // The same adapter selects the new work pose, with the original foot pivots
     // and equipment anchors. This fixture adds no simulation or collision move.
@@ -104,17 +109,17 @@ test("aim, targeting and projectiles use the active weapon anchor", async () => 
   const weapon = functionSource(source, "playerWeapon", "playerScan");
   const targeting = functionSource(source, "updateAimState", "updateHunterRig");
 
-  assert.match(aimAssist, /hunterLaserRays\(hunterLaserEmitter\(frame, appearance\.biomaskId\), target\)/);
+  // Laser housing follows the worn head family (V62 socket fit): emitter takes morph and head style.
+  assert.match(aimAssist, /hunterLaserRays\(hunterLaserEmitter\(frame, appearance\.biomaskId, appearance\.bodyMorphId, appearance\.headStyleId\), target\)/);
   assert.match(targeting, /selectedHandWeapon\(\s*loadout,\s*player\.activeWeaponSlot,\s*\)/);
-  assert.match(targeting, /frame\.anchors\.handGrip/, "A held weapon's targeting stays attached to its grip");
+  assert.match(targeting, /frame\.anchors\.handGrip/, "Held weapons without a native muzzle retain their hand anchor");
   assert.match(targeting, /frame\.anchors\.muzzle/, "The caster's targeting stays attached to its muzzle");
   assert.match(
     weapon,
     /const rigFrame = solvePlayerRigFrame\([\s\S]*?state,[\s\S]*?player,/,
   );
   assert.match(weapon, /weapon\.id === "plasma-caster"/);
-  assert.match(weapon, /rigFrame\.anchors\.muzzle/);
-  assert.match(weapon, /rigFrame\.anchors\.handGrip/);
+  assert.match(weapon, /hunterWeaponProjectileOrigin\(rigFrame, weapon\.id,/);
 
   assert.doesNotMatch(
     weapon,

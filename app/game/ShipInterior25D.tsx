@@ -20,6 +20,7 @@ import BuriedCradleReturnPanel from './BuriedCradleReturnPanel';
 import { getCradleCrownCondition } from './systems/buriedCradle';
 import { CRADLE_RETURN_MENTOR } from './systems/buriedCradleReturn';
 import type { HunterAppearance } from './types';
+import { isRescueTransferEntryObservationR1EE, type RescueTransferEntryObservationR1EE } from './systems/spaceRescueWalkR1EE';
 import cradleArt from './data/buriedCradleArt.json';
 import type { CompanionResidenceObservation } from "./systems/companionResidence";
 import { SHIP_LEVEL_ART } from "./shipInteriorKit";
@@ -29,12 +30,14 @@ import {
   SHIP_INTERIOR_25D_METRICS as METRICS, SHIP_INTERIOR_25D_ROOMS as ROOMS,
   SHIP_INTERIOR_25D_ROOM_ORDER as ROOM_ORDER, SHIP_INTERIOR_25D_DEFAULT_ROOM as DEFAULT_ROOM,
   projectShipInterior25d, unprojectShipInterior25d, shipInterior25dSpawn,
+  isShipInterior25dRoomId, isShipInterior25dWalkable,
   stepShipInterior25dActor, planShipInterior25dPath, stepShipInterior25dPath,
   nearbyShipInterior25dInteraction, shipInterior25dTransition, shipInterior25dRoomRoute,
   type ShipInterior25dActor, type ShipInterior25dPoint, type ShipInterior25dFixture,
   type ShipInterior25dDoor, type ShipInterior25dArtKey,
 } from "./systems/shipInterior25d";
 import styles from "./ShipInterior25D.module.css";
+import type { PlayerMedicalStationObserverV1 } from "./systems/playerProstheticsAccessV1";
 
 const WALL_HEIGHT = 240;
 const ACTOR_WIDTH = 124;
@@ -79,13 +82,36 @@ const pointOnScreen = (point: ShipInterior25dPoint) => {
 /** The same eight services, on a real ground plane. All coordinates below are
  * physical floor coordinates until the one projection in the renderer. */
 type CampaignVoyages = { prepare?: () => void; travel?: () => void };
+export interface ShipRescueTransferR1EE {
+  /** Supplied only for an already journal-proved return to the hull threshold.
+   * Legacy saves without that receipt keep the ordinary bridge spawn. */
+  restoreKey?: string;
+  /** R1E-F uses this same ground plane. Restore only its replayed source
+   * actor, including its actual room, once its separate intervention is idle. */
+  restoreSource?: { roomId: PhysicalShipStationId; actor: ShipInterior25dActor };
+  entryRefusal?: string | null;
+  onBegin?: (observation: RescueTransferEntryObservationR1EE) => boolean;
+}
+function rescueRestoredFrame(transfer?: ShipRescueTransferR1EE): Frame | null {
+  if (!transfer?.restoreKey) return null;
+  if (transfer.restoreSource) {
+    const { roomId, actor } = transfer.restoreSource;
+    if (!isShipInterior25dRoomId(roomId) || !isShipInterior25dWalkable(roomId, actor) ||
+      (actor.facing !== 1 && actor.facing !== -1)) return null;
+    return { roomId, actor: { ...actor }, phase: 0, moving: false, path: [] };
+  }
+  return { roomId: 'launch-airlock', actor: { ...ROOMS['launch-airlock'].station.approach, facing: 1 }, phase: 0, moving: false, path: [] };
+}
 export default function ShipInterior25D(props: Omit<PhysicalShipDeckProps, "trophyDisplays"> & {
   onOpenPersonalTrophyHall?: () => void;
+  /** Read-only live proximity; unlike an interface shortcut, this never invents presence. */
+  onMedicalStationObserverV1?: (observer: PlayerMedicalStationObserverV1 | null) => void;
   trophyHallSlots?: 4 | 6;
   trophyDisplays?: readonly ShipTrophyExhibitV147[];
   onOpenLegacyArchive?: () => void;
   campaignVoyages?: CampaignVoyages;
   activeShipPaint?: ShipPaint;
+  rescueTransfer?: ShipRescueTransferR1EE;
 }) {
   const {
     appearance, loadout, trophyDisplays = [], trophyHallSlots = 4, rankLabel = "Chasseur",
@@ -102,7 +128,9 @@ export default function ShipInterior25D(props: Omit<PhysicalShipDeckProps, "trop
   const padRef = useRef({ ready: false, interact: false, returnPanel: false });
   const timersRef = useRef(new Set<number>());
   const tapRef = useRef<{ id: number; x: number; y: number; cancelled: boolean } | null>(null);
-  const [frame, setFrame] = useState<Frame>(() => ({ roomId: DEFAULT_ROOM, actor: shipInterior25dSpawn(DEFAULT_ROOM), phase: 0, moving: false, path: [] }));
+  const [frame, setFrame] = useState<Frame>(() => rescueRestoredFrame(props.rescueTransfer) ??
+    { roomId: DEFAULT_ROOM, actor: shipInterior25dSpawn(DEFAULT_ROOM), phase: 0, moving: false, path: [] });
+  const restoredRescueRef = useRef(props.rescueTransfer?.restoreKey);
   const frameRef = useRef(frame);
   const [viewport, setViewport] = useState({ width: 1100, height: 570 });
   const [planOpen, setPlanOpen] = useState(false);
@@ -142,6 +170,19 @@ export default function ShipInterior25D(props: Omit<PhysicalShipDeckProps, "trop
     const current = frameRef.current;
     if (current.moving || current.path.length) publish({ ...current, moving: false, path: [] });
   }, [publish]);
+  const rescueRestoreKey = props.rescueTransfer?.restoreKey;
+  useLayoutEffect(() => {
+    if (!rescueRestoreKey || rescueRestoreKey === restoredRescueRef.current) return;
+    const restored = rescueRestoredFrame(propsRef.current.rescueTransfer);
+    if (!restored) return;
+    restoredRescueRef.current = rescueRestoreKey;
+    controlsRef.current = freshControls();
+    padRef.current = { ready: false, interact: false, returnPanel: false };
+    waypointRef.current = null;
+    frameRef.current = restored;
+    const paint = requestAnimationFrame(() => { setWaypoint(null); publish(restored); });
+    return () => cancelAnimationFrame(paint);
+  }, [rescueRestoreKey, publish]);
   const cancelGuidance = useCallback(() => {
     waypointRef.current = null;
     setWaypoint(null);
@@ -161,10 +202,33 @@ export default function ShipInterior25D(props: Omit<PhysicalShipDeckProps, "trop
     return actual?.type === 'service' ? { site: 'personal', roomId: current.roomId, x: current.actor.x, y: current.actor.y } : null;
   }, []);
 
+  const registerMedicalObserverV1 = props.onMedicalStationObserverV1;
+  useEffect(() => {
+    const observe: PlayerMedicalStationObserverV1 = () => {
+      const current = frameRef.current;
+      const actual = nearbyShipInterior25dInteraction(current.roomId, current.actor);
+      return actual?.type === "service" && actual.station.id === "medical-bay"
+        ? { roomId: current.roomId, x: current.actor.x, y: current.actor.y } : null;
+    };
+    registerMedicalObserverV1?.(observe);
+    return () => registerMedicalObserverV1?.(null);
+  }, [registerMedicalObserverV1]);
+
   const openService = useCallback((id: PhysicalShipStationId, atFixture = false) => {
     if (suspendedRef.current) return;
     stop();
     const active = propsRef.current;
+    if (id === 'launch-airlock' && (active.rescueTransfer?.onBegin || active.rescueTransfer?.entryRefusal)) {
+      const current = frameRef.current;
+      const observation = { roomId: current.roomId, x: current.actor.x, y: current.actor.y };
+      if (!atFixture || !isRescueTransferEntryObservationR1EE(observation)) {
+        notify('Rejoins à pied le poste du sas de départ pour emprunter la liaison avec le cotre.');
+        return;
+      }
+      if (active.rescueTransfer.entryRefusal) { notify(active.rescueTransfer.entryRefusal); return; }
+      if (!active.rescueTransfer.onBegin?.(observation)) notify('Le passage n’a pas été confirmé. Tu restes au poste du sas.');
+      return;
+    }
     active.onInteract?.(id);
     const actions: Record<PhysicalShipStationId, (() => void) | undefined> = {
       "galaxy-map": active.onOpenMap, "wall-armory": active.onOpenArmory,
@@ -174,7 +238,7 @@ export default function ShipInterior25D(props: Omit<PhysicalShipDeckProps, "trop
       "training-arena": active.onOpenTraining, "launch-airlock": active.onOpenAirlock,
     };
     actions[id]?.();
-  }, [stop]);
+  }, [notify, stop]);
 
   const openLegacyArchive = () => {
     if (suspendedRef.current) return;
@@ -403,7 +467,9 @@ export default function ShipInterior25D(props: Omit<PhysicalShipDeckProps, "trop
     const p = pointOnScreen(point);
     return p.x - width / 2 >= camera.x && p.x + width / 2 <= camera.x + cameraWidth && p.y > camera.y && p.y < camera.y + cameraHeight;
   };
-  const interactLabel = nearby?.type === "service" ? "Utiliser · " + nearby.station.label : nearby?.type === "door" ? "Passer · " + nearby.door.label : "Approche une installation";
+  const interactLabel = nearby?.type === 'service' && nearby.station.id === 'launch-airlock' && props.rescueTransfer?.onBegin
+    ? 'Emprunter la liaison vers le cotre'
+    : nearby?.type === "service" ? "Utiliser · " + nearby.station.label : nearby?.type === "door" ? "Passer · " + nearby.door.label : "Approche une installation";
   const actorStyle = { left: actorScreen.x, top: actorScreen.y, zIndex: 20 + Math.round(frame.actor.y) };
   const wall = frame.roomId === "galaxy-map" ? SHIP_LEVEL_ART.wallObservatory : ["trophy-hall", "clan-archives"].includes(frame.roomId) ? SHIP_LEVEL_ART.wallSanctum : SHIP_LEVEL_ART.wallMachinery;
   const stationScreen = pointOnScreen(room.station.approach);
@@ -539,7 +605,7 @@ export default function ShipInterior25D(props: Omit<PhysicalShipDeckProps, "trop
         {touchButton("down", "Marcher vers l’avant", "↓")}{touchButton("right", "Marcher à droite", "→")}
       </div>
       <div className={styles.context}><strong>{nearby?.type === "service" ? nearby.station.label : "Circulation à bord"}</strong>
-        <span>{frame.roomId === "launch-airlock" ? selectedDestination : "Clique au sol pour te déplacer autour des équipements."}</span></div>
+        <span>{frame.roomId === "launch-airlock" ? props.rescueTransfer?.onBegin ? 'Rejoins le poste du sas pour accéder au cotre de secours.' : selectedDestination : "Clique au sol pour te déplacer autour des équipements."}</span></div>
       <div className={styles.actions}>
         {cradleState?.returnVisit && ['extracted', 'reported'].includes(cradleState.status) && <button type="button"
           disabled={suspended} onClick={focusCradleReturn}>Retour du Berceau · Y / Triangle</button>}

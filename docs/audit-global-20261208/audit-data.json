@@ -1,0 +1,1300 @@
+{
+  "as_of": "2026-12-08",
+  "scope": "Audit de lecture, sans exécution de jeu ni certification artistique.",
+  "main_baseline": "e8ef3b1fafe230ccb0c249ba14b1bea229cba762",
+  "bible_head": "1ff90dd377cb79971ffde64bb93fb046b233b470",
+  "workbooks_ref": "5d78e6aca80488fe974664f5ca56e79dcc61de91",
+  "workbook_sha256": {
+    "INVENTAIRE_BIBLE_20261203.xlsx": "480cf2bb67a2bcded428424fadf02c75e1c384e06d4ae6655d120f381aeb09c0",
+    "YAUTJA_LOTS_P0_P3_LOT20_20261121.xlsx": "0c4eae7493aecf201d592fae92a92150cd95153429aa5b7d927e8fde7893ba9c"
+  },
+  "metrics": {
+    "missions": 68,
+    "connected": 67,
+    "partial": 1,
+    "transverses": 145,
+    "prs_tracked": 49,
+    "references": 1516
+  },
+  "priorities": [
+    {
+      "id": "AUD-01",
+      "rank": 1,
+      "domain": "Inventaire fiable des assets",
+      "current": "Le registre de personnalisation lu contient 406 références et le backlog 260 vues encore planifiées. #264 corrige séparément 46 faux manquants. Les classeurs du 3 décembre décrivent un état plus ancien que les branches du 8 décembre.",
+      "gap": "Un fichier présent, une référence de catalogue, une pose animée, un élément équipé et un visuel validé ne sont pas encore rapprochés dans une seule lecture à jour.",
+      "action": "Rapprocher les identités, fichiers, vues, pivots, états de production et SHA dans la page Dev et son export Excel.",
+      "acceptance": "Un même identifiant donne le même état dans la page Dev, le CSV et Excel. Une absence de fichier est détectée. Aucune ligne ne passe à validé 1:1 sans sa revue artistique.",
+      "lore": "Conserver la source et la continuité de chaque entrée. Costume, individu et morphologie ne créent pas automatiquement une espèce.",
+      "sources": [
+        "S01",
+        "S02",
+        "S04",
+        "S05",
+        "S06"
+      ],
+      "prs": [
+        231,
+        252,
+        264,
+        265,
+        280,
+        282
+      ],
+      "next_slice": "Réconcilier d’abord les 60 références biomask, puis un lot d’armes ou de pièces de corps.",
+      "status": "À réaliser"
+    },
+    {
+      "id": "AUD-02",
+      "rank": 2,
+      "domain": "Animation du chasseur modulaire",
+      "current": "Le moteur possède un contrat de clips et de phases. Les branches #265/#267 étendent les variantes, le visage, le camouflage, le bond et les visions ; leurs rapports distinguent tests techniques et fidélité artistique.",
+      "gap": "La qualité des poses, des contacts au sol, des mandibules et de chaque pièce n’est pas acquise par un test de chargement ou une interpolation du rig.",
+      "action": "Qualifier le personnage de test sur marche, course, bond, réception et attaques, puis reporter les pivots et courbes sur les gabarits.",
+      "acceptance": "Cinq actions observées à vitesse normale et ralentie, pieds stables, mains sur les prises, pièces alignées et mêmes contrôles après reprise. Comparaison séparée des vues et du visage aux références.",
+      "lore": "Respecter l’anatomie Yautja et la source de chaque variante. Le mannequin de test reste une création du jeu.",
+      "sources": [
+        "S02",
+        "S05",
+        "S07"
+      ],
+      "prs": [
+        265,
+        266,
+        267,
+        268
+      ],
+      "next_slice": "Un gabarit complet et cinq actions propres avant propagation aux morphologies.",
+      "status": "À réaliser"
+    },
+    {
+      "id": "AUD-03",
+      "rank": 3,
+      "domain": "Blessures et atelier de prothèses",
+      "current": "Les soins, le Medicomp, les compagnons recovering/missing et les postes médicaux ont déjà des propriétaires. SYS-07 R3 reste une conception. #285 ajoute une admission physique des compagnons.",
+      "gap": "Il manque le parcours joueur complet qui relie lésion persistante, stabilisation, diagnostic, réparation ou pose choisie, récupération et retour à la chasse.",
+      "action": "Relier un atelier médical situé au registre de campagne, avec devis, confirmation et restauration fonctionnelle distincte d’une augmentation volontaire.",
+      "acceptance": "Une blessure reste après rechargement. Un soin refusé ne débite rien. La pose ne se fait qu’au poste réel. Un double clic ne double ni coût ni implant. Un choix de difficulté conserve une voie de récupération praticable.",
+      "lore": "La réparation thérapeutique ne reçoit pas de malus automatique. Toute restriction d’augmentation doit être une règle de clan explicitement proposée et sourcée, pas un interdit universel inventé.",
+      "sources": [
+        "S08",
+        "S09",
+        "S15",
+        "S20"
+      ],
+      "prs": [
+        285,
+        286
+      ],
+      "next_slice": "Un bras blessé, un poste médical accessible, réparation et pose volontaire distinctes.",
+      "status": "À réaliser"
+    },
+    {
+      "id": "AUD-04",
+      "rank": 4,
+      "domain": "Expéditions et proies persistantes",
+      "current": "preyContinuityEnabledV1 couvre Vey et Cryostalker ; la route R4 est spécifique à deux secteurs de Vey. Le chapitre SYS-03 propose une grotte à trois niveaux.",
+      "gap": "Cette livraison ciblée ne démontre pas une continuité générale des proies, charges, compagnons et accès entre régions et étages.",
+      "action": "Jouer une expédition à trois niveaux, suivre une proie identifiée, ouvrir une voie de repli et conserver les modifications lors du retour.",
+      "acceptance": "Reload à chaque seuil sans dupliquer proie ou objet. Pont, corde, crue et dépôts gardent leur état. Le blessé conserve une sortie atteignable et la zone Elite ne bloque pas une quête ordinaire.",
+      "lore": "Les créatures et grottes originales sont étiquetées comme telles. Une espèce tirée d’une source conserve silhouette et comportement documentés.",
+      "sources": [
+        "S10",
+        "S11",
+        "S12",
+        "S26"
+      ],
+      "prs": [
+        286
+      ],
+      "next_slice": "Une grotte, une proie, un dépôt et un trajet aller-retour réellement joués.",
+      "status": "À réaliser"
+    },
+    {
+      "id": "AUD-05",
+      "rank": 5,
+      "domain": "Retour spatial et abordage",
+      "current": "#270 décrit la continuité HuntCanvas jusqu’à l’extraction et le règlement. #278 développe secours, réception au clan et transport. Le lot XX avait une qualification plus ancienne des signaux orbitaux.",
+      "gap": "La réception du joueur, de la coque, des passagers, du captif et du fret doit conserver une propriété unique à toutes les sorties et reprises.",
+      "action": "Réconcilier les retours furtif, combat, sabotage et sauvetage avec le même manifeste d’acteurs et de biens.",
+      "acceptance": "Sabotage puis extraction réelle sous chrono. Reload avant et après désamarrage. Aucun passager resté dehors ne suit le joueur. Pas de coque téléportée, de trophée ou de prime doublé.",
+      "lore": "Les intérieurs non documentés restent des adaptations du projet. Les lieux connus gardent leur source et leurs réserves de fidélité.",
+      "sources": [
+        "S02",
+        "S13",
+        "S20",
+        "S26"
+      ],
+      "prs": [
+        270,
+        278
+      ],
+      "next_slice": "Un abordage avec un captif et un conteneur, une issue furtive et une issue sous sabotage.",
+      "status": "À réaliser"
+    },
+    {
+      "id": "AUD-06",
+      "rank": 6,
+      "domain": "Compagnons réellement disponibles",
+      "current": "#269, #279, #284 et #285 développent terrain, garde-robe, maîtrise, soins et réservations. #281 porte un avertissement de cumul de bonus ; V26 fournit la reprise sur plafond commun.",
+      "gap": "L’état prêt, en soin, en entraînement, équipé ou engagé doit être partagé entre les écrans. Les branches parallèles peuvent sinon réintroduire un cumul ou une présence double.",
+      "action": "Fermer une boucle commune de préparation, départ, combat, retour, réparation et soins avant d’ajouter des contrats de loyauté.",
+      "acceptance": "Un compagnon en soin ou en exercice est indisponible au départ. Son équipement reste unique. Le bonus commun ne dépasse pas +6. Import, changement de coque et reload conservent les mêmes droits.",
+      "lore": "Un héritier reste une nouvelle personne. L’équipement d’une identité historique n’est pas offert par sa simple fiche de référence.",
+      "sources": [
+        "S14",
+        "S15",
+        "S20"
+      ],
+      "prs": [
+        269,
+        279,
+        280,
+        281,
+        283,
+        284,
+        285
+      ],
+      "next_slice": "Deux compagnons, une réservation d’exercice, une blessure et un changement de coque.",
+      "status": "À réaliser"
+    },
+    {
+      "id": "AUD-07",
+      "rank": 7,
+      "domain": "IA, mémoire et alarmes locales",
+      "current": "huntSystems possède déjà suspicion, mémoire de position connue, occlusion et réception d’alertes. Les réseaux datés et les réserves finies de SYS-17 ainsi que les groupes écologiques de SYS-13 sont conçus.",
+      "gap": "La mémoire de site et les messages entre cellules ne constituent pas encore une boucle de campagne démontrée par les nouveaux documents.",
+      "action": "Relier un témoin, deux postes et une réserve réelle à des observations datées, puis permettre interruption, recherche et retour au calme.",
+      "acceptance": "Un garde sans observation ni message reçu ignore la position cachée. Couper la radio empêche un envoi futur sans effacer un message reçu. Aucun renfort ne réapparaît par reload.",
+      "lore": "Les sens et réactions suivent la proie ou la faction. Le camouflage et le thermique ne donnent pas un pouvoir universel de voir à travers les murs.",
+      "sources": [
+        "S16",
+        "S17",
+        "S18"
+      ],
+      "prs": [
+        267,
+        286
+      ],
+      "next_slice": "Deux cellules, un relais destructible et une seule escouade disponible.",
+      "status": "À réaliser"
+    },
+    {
+      "id": "AUD-08",
+      "rank": 8,
+      "domain": "Économie et services du clan",
+      "current": "Achats, forge, lots de récolte, réparation et incidents localisés existent. SYS-09 et SYS-11 proposent stock situé, spécialiste, commande interrompue et service avarié ; ces extensions restent conçues.",
+      "gap": "Les transactions locales n’établissent pas une chaîne générale entre prélèvement, transport, atelier, livraison et occupation.",
+      "action": "Raccorder un lot de matière à une commande de réparation d’un service, avec spécialiste présent et livraison partielle.",
+      "acceptance": "Un lot engagé ailleurs est refusé. L’interruption conserve matière consommée et travail effectué. La panne touche le service concerné. Le paiement et la remise ne sont appliqués qu’une fois.",
+      "lore": "Honneur, rang, faveurs et matériaux restent distincts. Prix et durées sont des réglages du jeu, sans prétention canonique.",
+      "sources": [
+        "S19",
+        "S20",
+        "S26"
+      ],
+      "prs": [
+        279,
+        286
+      ],
+      "next_slice": "Un atelier, un spécialiste, un lot et un incident qui ferme puis rouvre le service.",
+      "status": "À réaliser"
+    },
+    {
+      "id": "AUD-09",
+      "rank": 9,
+      "domain": "Rites, honneur et justice",
+      "current": "Excel conserve R2-M017 partielle et les écarts L-03/L-04. promoteRankV166 maintient l’avancement automatique de carrière au seuil. deliberateV147 calcule accusationItems sans l’utiliser dans le choix du verdict.",
+      "gap": "Piste carrière, rang rituel, accusation et fait établi doivent avoir des conditions cohérentes. Une quantité d’XP ou une accusation seule ne doivent pas être présentées comme l’accomplissement d’un rite.",
+      "action": "Terminer la tranche jouée du Temple et relier ses preuves aux rites. Renforcer le dossier de justice avant d’y ajouter une règle de prothèse volontaire.",
+      "acceptance": "Aucun rite accordé par seuil seul. Une accusation sans preuve ne provoque pas de condamnation automatique. Le même acte ne produit qu’un dossier. R2-M017 conserve ses réserves tant que les acteurs et animations natifs manquent.",
+      "lore": "Différencier droit du clan, interprétation de la bible et faits de source. Exil et Bad Blood ne deviennent pas des synonymes automatiques.",
+      "sources": [
+        "S01",
+        "S03",
+        "S21",
+        "S22",
+        "S23"
+      ],
+      "prs": [
+        286
+      ],
+      "next_slice": "Un rite avec trois prises qualifiantes et une audience avec cas sans preuve, contrainte et acte établi.",
+      "status": "À réaliser"
+    },
+    {
+      "id": "AUD-10",
+      "rank": 10,
+      "domain": "Carrière The PIT",
+      "current": "Le moteur et applyPitResult existent avec archive par campagne et déduplication bornée. Excel laisse les vingt rencontres des Masques Brisés et leurs animations/arènes en production. SYS-14 propose le parcours complet de carrière.",
+      "gap": "Roster déclaré, apparence importée et résultat sauvegardé ne suffisent pas à livrer toutes les rencontres, tous les movesets et le retour physique du combattant.",
+      "action": "Livrer une première saison courte avec entrée, préparation, six combats, verdict, vestiaire, rivalité et retour.",
+      "acceptance": "Une défaite non létale ne tue pas l’avatar de campagne. Une récompense ne se répète pas après reload. Chaque combattant de cette saison possède ses vrais clips, hitboxes et transitions ; DLC absent reste verrouillé.",
+      "lore": "Le roster original de base et les packs de licence gardent leur continuité. Le rang de compétition n’accorde pas automatiquement un rang rituel.",
+      "sources": [
+        "S01",
+        "S24",
+        "S25"
+      ],
+      "prs": [
+        266
+      ],
+      "next_slice": "Une saison de six combats avec un roster réduit entièrement qualifié.",
+      "status": "À réaliser"
+    }
+  ],
+  "sources": [
+    {
+      "id": "S01",
+      "title": "Inventaire de la bible au 3 décembre",
+      "path": "production/INVENTAIRE_BIBLE_20261203.xlsx",
+      "ref": "5d78e6aca80488fe974664f5ca56e79dcc61de91",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/5d78e6aca80488fe974664f5ca56e79dcc61de91/production/INVENTAIRE_BIBLE_20261203.xlsx",
+      "detail": "Synthèse B5:B12 ; Campagne A5:I72 ; Transverses A5:E149. Lecture des octets locaux, sans recalcul ni modification."
+    },
+    {
+      "id": "S02",
+      "title": "Suivi des lots, lot XX",
+      "path": "production/YAUTJA_LOTS_P0_P3_LOT20_20261121.xlsx",
+      "ref": "5d78e6aca80488fe974664f5ca56e79dcc61de91",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/5d78e6aca80488fe974664f5ca56e79dcc61de91/production/YAUTJA_LOTS_P0_P3_LOT20_20261121.xlsx",
+      "detail": "P0 A5:G6 ; P1 A5:G9 ; P2 A5:G14 ; P3 A5:G8 ; Livraisons A5:G11."
+    },
+    {
+      "id": "S03",
+      "title": "Bible de campagne et rites",
+      "path": "docs/campagne/BIBLE_DE_CAMPAGNE.md",
+      "ref": "1ff90dd377cb79971ffde64bb93fb046b233b470",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/1ff90dd377cb79971ffde64bb93fb046b233b470/docs/campagne/BIBLE_DE_CAMPAGNE.md",
+      "detail": "R2-M017 ; L-02/L-03/L-04 ; distinction des preuves techniques et de la qualification artistique."
+    },
+    {
+      "id": "S04",
+      "title": "Références de personnalisation",
+      "path": "docs/customisation-yautja-v181-source-inventory.csv",
+      "ref": "5d78e6aca80488fe974664f5ca56e79dcc61de91",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/5d78e6aca80488fe974664f5ca56e79dcc61de91/docs/customisation-yautja-v181-source-inventory.csv",
+      "detail": "406 lignes, 34 emplacements. Compte historique de cette branche ; rapprocher les corrections de masques avant de calculer les manquants courants."
+    },
+    {
+      "id": "S05",
+      "title": "Vues de morphologie à produire",
+      "path": "docs/customisation-yautja-v185-art-angle-backlog.csv",
+      "ref": "5d78e6aca80488fe974664f5ca56e79dcc61de91",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/5d78e6aca80488fe974664f5ca56e79dcc61de91/docs/customisation-yautja-v185-art-angle-backlog.csv",
+      "detail": "260 lignes, toutes planned-unillustrated / not-validated dans le fichier lu."
+    },
+    {
+      "id": "S06",
+      "title": "Réconciliation des biomasks",
+      "path": "production/biomasks-editions/reconciliation-20261207.md",
+      "ref": "e9adfef579b2b290d6e709976b3ee1d231e473d5",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/e9adfef579b2b290d6e709976b3ee1d231e473d5/production/biomasks-editions/reconciliation-20261207.md",
+      "detail": "Rapport de #264 : 46 faux manquants corrigés, 60 références pour 59 identités, trois reprises artistiques explicites. Rapport de branche, sans nouvel examen des pixels dans cet audit."
+    },
+    {
+      "id": "S07",
+      "title": "Contrat des animations par sprite",
+      "path": "app/game/hunterSpriteMotion.ts",
+      "ref": "5d78e6aca80488fe974664f5ca56e79dcc61de91",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/5d78e6aca80488fe974664f5ca56e79dcc61de91/app/game/hunterSpriteMotion.ts",
+      "detail": "describePitHunterSpriteMotion / resolveHunterSpriteAtlasFrame ; distingue phases de simulation, clips et existence des dessins."
+    },
+    {
+      "id": "S08",
+      "title": "Blessures et secours, conception R3",
+      "path": "docs/campagne/approfondissement-systemique-20261207/SYS07-BLESSURES-SECOURS-RECUPERATION-R3-20261208.md",
+      "ref": "1ff90dd377cb79971ffde64bb93fb046b233b470",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/1ff90dd377cb79971ffde64bb93fb046b233b470/docs/campagne/approfondissement-systemique-20261207/SYS07-BLESSURES-SECOURS-RECUPERATION-R3-20261208.md",
+      "detail": "Conçu, non implémenté par le lot. Carte des propriétaires existants et des politiques de mort."
+    },
+    {
+      "id": "S09",
+      "title": "Roster et soins de campagne",
+      "path": "app/game/systems/planetInsertion.ts",
+      "ref": "e8ef3b1fafe230ccb0c249ba14b1bea229cba762",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/e8ef3b1fafe230ccb0c249ba14b1bea229cba762/app/game/systems/planetInsertion.ts",
+      "detail": "settleExpeditionOutcome / careForExpeditionMember ; états ready, recovering, missing et reçus bornés."
+    },
+    {
+      "id": "S10",
+      "title": "Expéditions à plusieurs niveaux, conception R1",
+      "path": "docs/campagne/approfondissement-systemique-20261207/SYS03-EXPEDITIONS-MULTINIVEAUX-R1-20261208.md",
+      "ref": "1ff90dd377cb79971ffde64bb93fb046b233b470",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/1ff90dd377cb79971ffde64bb93fb046b233b470/docs/campagne/approfondissement-systemique-20261207/SYS03-EXPEDITIONS-MULTINIVEAUX-R1-20261208.md",
+      "detail": "Première tranche proposée : grotte à trois niveaux, graphe d’accès et retour persistant."
+    },
+    {
+      "id": "S11",
+      "title": "Persistance de proie actuelle",
+      "path": "app/game/systems/huntPreyContinuityV1.ts",
+      "ref": "e8ef3b1fafe230ccb0c249ba14b1bea229cba762",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/e8ef3b1fafe230ccb0c249ba14b1bea229cba762/app/game/systems/huntPreyContinuityV1.ts",
+      "detail": "preyContinuityEnabledV1 ; politique limitée à jungle-vey et ice-cryostalker."
+    },
+    {
+      "id": "S12",
+      "title": "Passage de proie entre secteurs",
+      "path": "app/game/systems/huntPreyIntersectorR4.ts",
+      "ref": "e8ef3b1fafe230ccb0c249ba14b1bea229cba762",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/e8ef3b1fafe230ccb0c249ba14b1bea229cba762/app/game/systems/huntPreyIntersectorR4.ts",
+      "detail": "intersectorRouteForPreyR4 ; route écrite entre deux secteurs de jungle-vey."
+    },
+    {
+      "id": "S13",
+      "title": "Retour natif d’abordage V13",
+      "path": "docs/ship-boarding-v13-validation-20261208.md",
+      "ref": "a0041ef937386e183554707aed313d25ab581196",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/a0041ef937386e183554707aed313d25ab581196/docs/ship-boarding-v13-validation-20261208.md",
+      "detail": "Rapport de #270 observé ; pas de nouvelle exécution navigateur par cet audit."
+    },
+    {
+      "id": "S14",
+      "title": "Préflight commun de maîtrise et loyauté",
+      "path": "docs/gameplay/reconciliation-maitrise-terrain-loyaute-v26.md",
+      "ref": "83f9fdc2942f3b44ffd5a0e81fd0e04698851519",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/83f9fdc2942f3b44ffd5a0e81fd0e04698851519/docs/gameplay/reconciliation-maitrise-terrain-loyaute-v26.md",
+      "detail": "Rapport #284. V26 reprend le travail de #281 avec plafond commun plutôt que cumul brut."
+    },
+    {
+      "id": "S15",
+      "title": "Soins physiques des compagnons V28",
+      "path": "docs/gameplay/soins-rapatriement-compagnons-v28.md",
+      "ref": "1f96b1326aa1ff1852fca38c043870f44c7b486b",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/1f96b1326aa1ff1852fca38c043870f44c7b486b/docs/gameplay/soins-rapatriement-compagnons-v28.md",
+      "detail": "Rapport #285 : postes réels, coûts et admission. Recette navigateur encore ouverte au snapshot."
+    },
+    {
+      "id": "S16",
+      "title": "Perception et mémoire existantes",
+      "path": "app/game/systems/huntSystems.ts",
+      "ref": "e8ef3b1fafe230ccb0c249ba14b1bea229cba762",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/e8ef3b1fafe230ccb0c249ba14b1bea229cba762/app/game/systems/huntSystems.ts",
+      "detail": "AiBrain.lastKnownTarget / receiveAiAlert / calculateLineOfSightOcclusion ; une IA et une mémoire existent déjà."
+    },
+    {
+      "id": "S17",
+      "title": "Réseaux d’alerte, conception R2",
+      "path": "docs/campagne/approfondissement-systemique-20261207/SYS17-ALERTES-RECHERCHE-R2-20261208.md",
+      "ref": "1ff90dd377cb79971ffde64bb93fb046b233b470",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/1ff90dd377cb79971ffde64bb93fb046b233b470/docs/campagne/approfondissement-systemique-20261207/SYS17-ALERTES-RECHERCHE-R2-20261208.md",
+      "detail": "Messages figés, réception réelle, recherche bornée et réserves finies proposés, non livrés par le document."
+    },
+    {
+      "id": "S18",
+      "title": "Écologie et groupes persistants, conception R2",
+      "path": "docs/campagne/approfondissement-systemique-20261207/SYS13-ECOLOGIE-MEMOIRE-R2-20261208.md",
+      "ref": "1ff90dd377cb79971ffde64bb93fb046b233b470",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/1ff90dd377cb79971ffde64bb93fb046b233b470/docs/campagne/approfondissement-systemique-20261207/SYS13-ECOLOGIE-MEMOIRE-R2-20261208.md",
+      "detail": "Six profils fonctionnels de conception ; les catalogues ne constituent pas une simulation complète."
+    },
+    {
+      "id": "S19",
+      "title": "Provenance et ateliers, conception R3",
+      "path": "docs/campagne/approfondissement-systemique-20261207/SYS09-ECONOMIE-PROVENANCE-ATELIERS-R3-20261208.md",
+      "ref": "1ff90dd377cb79971ffde64bb93fb046b233b470",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/1ff90dd377cb79971ffde64bb93fb046b233b470/docs/campagne/approfondissement-systemique-20261207/SYS09-ECONOMIE-PROVENANCE-ATELIERS-R3-20261208.md",
+      "detail": "Réparations et achats déjà présents. Manque la circulation complète avec stock situé et livraison partielle."
+    },
+    {
+      "id": "S20",
+      "title": "Services situés et incidents, conception R3",
+      "path": "docs/campagne/approfondissement-systemique-20261207/SYS11-BASES-SERVICES-INCIDENTS-R3-20261208.md",
+      "ref": "1ff90dd377cb79971ffde64bb93fb046b233b470",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/1ff90dd377cb79971ffde64bb93fb046b233b470/docs/campagne/approfondissement-systemique-20261207/SYS11-BASES-SERVICES-INCIDENTS-R3-20261208.md",
+      "detail": "Huit espaces personnels et sept IDs clan sont distincts du projet de quatre ponts ; disponibilité du spécialiste et service à relier."
+    },
+    {
+      "id": "S21",
+      "title": "Progression de carrière au seuil",
+      "path": "app/game/systems/honorProgressionV166.ts",
+      "ref": "e8ef3b1fafe230ccb0c249ba14b1bea229cba762",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/e8ef3b1fafe230ccb0c249ba14b1bea229cba762/app/game/systems/honorProgressionV166.ts",
+      "detail": "promoteRankV166 maintient explicitement la promotion automatique au seuil sur la piste carrière. Ne pas confondre avec les rites narratifs."
+    },
+    {
+      "id": "S22",
+      "title": "Délibération du tribunal",
+      "path": "app/game/systems/honorTribunalV147.ts",
+      "ref": "e8ef3b1fafe230ccb0c249ba14b1bea229cba762",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/e8ef3b1fafe230ccb0c249ba14b1bea229cba762/app/game/systems/honorTribunalV147.ts",
+      "detail": "deliberateV147 calcule accusationItems, mais ne l’utilise pas pour choisir le verdict ; la preuve contraire est le chemin d’acquittement lu."
+    },
+    {
+      "id": "S23",
+      "title": "Justice et preuves, conception R1",
+      "path": "docs/campagne/approfondissement-systemique-20261207/SYS06-PREUVES-AUDIENCES-REHABILITATION-R1-20261208.md",
+      "ref": "1ff90dd377cb79971ffde64bb93fb046b233b470",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/1ff90dd377cb79971ffde64bb93fb046b233b470/docs/campagne/approfondissement-systemique-20261207/SYS06-PREUVES-AUDIENCES-REHABILITATION-R1-20261208.md",
+      "detail": "Séparation accusation, preuve, audience et sanction ; écarts V147 explicitement documentés."
+    },
+    {
+      "id": "S24",
+      "title": "Résultats sauvegardés de The PIT",
+      "path": "app/game/systems/pitSave.ts",
+      "ref": "e8ef3b1fafe230ccb0c249ba14b1bea229cba762",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/e8ef3b1fafe230ccb0c249ba14b1bea229cba762/app/game/systems/pitSave.ts",
+      "detail": "applyPitResult ; déduplication sur fenêtre de 1 024 reçus et propriétaire de campagne. Ce socle existe déjà."
+    },
+    {
+      "id": "S25",
+      "title": "Carrière The PIT, conception",
+      "path": "docs/campagne/approfondissement-systemique-20261207/14-the-pit-carriere-rituels-et-resultats.md",
+      "ref": "1ff90dd377cb79971ffde64bb93fb046b233b470",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/1ff90dd377cb79971ffde64bb93fb046b233b470/docs/campagne/approfondissement-systemique-20261207/14-the-pit-carriere-rituels-et-resultats.md",
+      "detail": "Parcours entrée, préparation, match, verdict, vestiaire et épilogue ; scénario proposé de six combats."
+    },
+    {
+      "id": "S26",
+      "title": "Couverture des dix-neuf systèmes",
+      "path": "docs/campagne/approfondissement-systemique-20261207/COUVERTURE-19-SYSTEMES-R3-20261208.csv",
+      "ref": "1ff90dd377cb79971ffde64bb93fb046b233b470",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/1ff90dd377cb79971ffde64bb93fb046b233b470/docs/campagne/approfondissement-systemique-20261207/COUVERTURE-19-SYSTEMES-R3-20261208.csv",
+      "detail": "Neuf chapitres approfondis en conception ; 108 travaux cumulés. Aucun pourcentage global de jeu terminé ne peut en être déduit."
+    }
+  ],
+  "campaign_source": [
+    {
+      "row": 5,
+      "order": 1,
+      "id": "R2-M001",
+      "name": "Pourquoi nous combattons\nYoungling",
+      "bible_status": "Ouverture jouable",
+      "main_status": "Raccordé",
+      "delivery": "Fusionnée dans #196 · Ouverture raccordée · parcours Chrome",
+      "remaining": "Dans la nouvelle partie, le loquet cède et la proie d’exercice atteint la cour. Le joueur récupère l’outil, protège Tov, reprend après rechargement, place l’appât, repousse la proie trois fois avec Saar et termine au filet avant le duel. Chrome et 50 simulations valident le parcours du candidat.\nReste · La recette Chrome cible l’ouverture et sa transition vers le duel. La compilation et le lancement du jeu publié sont vérifiés."
+    },
+    {
+      "row": 6,
+      "order": 2,
+      "id": "R2-M002",
+      "name": "Le filet et les visages\nYoungling",
+      "bible_status": "Cour de la nurserie raccordée",
+      "main_status": "Raccordé",
+      "delivery": "Fusionnée dans #188 · recette Chrome",
+      "remaining": "Sur 65361bb · La boucle d’après-duel concernant barrière, filet et trois camarades reste à produire.\nRecette · Le Canvas natif de la cour valide le déplacement, la barrière et les gestes de Harek, Yena, Tov et Saar. La progression reprend au deuxième geste après rechargement. L’aide à Yena, le retour de l’outil et la sortie sont confirmés.\nCorrectif de composition · Le lint et 47 tests passent. Après une première exécution interrompue par le délai du harnais, la relance confirme Chrome et le contrôle TypeScript ciblé.\nReste · Accessoires et personnages réutilisent les atlas de la nurserie. Donner aux trois jeunes des poses propres et animer leurs gestes reste à produire. Le harnais Chrome joue le choix Yena avec le son désactivé."
+    },
+    {
+      "row": 7,
+      "order": 3,
+      "id": "R2-M003",
+      "name": "Le chemin vers la cité\nYoungling",
+      "bible_status": "Parvis, rencontres et foyer jouables",
+      "main_status": "Raccordé",
+      "delivery": "Guidage, rattrapage et reprise à pied",
+      "remaining": "Saar accompagne deux haltes physiques dans la rue des ateliers et sur la place du Marché. Les signes et Yena au croisement ramènent le joueur à pied. Les deux choix, les repères, les haltes et la pièce de forge sont conservés.\nReste · Les preuves sont acquises par segments. La traversée continue depuis la nurserie jusqu’au foyer et les sons, glyphes et effets dédiés restent à qualifier."
+    },
+    {
+      "row": 8,
+      "order": 4,
+      "id": "R2-M004",
+      "name": "L’épreuve des trois gestes\nYoungling",
+      "bible_status": "Exercices en salle raccordés",
+      "main_status": "Raccordé",
+      "delivery": "Fusionnée dans #197 · Trois gestes jouables · échec et reprise dans Chrome natif",
+      "remaining": "L’épreuve de la Salle des maîtres fait saisir l’anneau, franchir la poutre et atteindre la cible ouverte. Le choix de l’ordre donne un compagnon et les échecs n’effacent pas les ateliers confirmés.\nReste · L’habillage et les bruitages dédiés restent à produire."
+    },
+    {
+      "row": 9,
+      "order": 5,
+      "id": "R2-M005",
+      "name": "La piste avant la prise\nYoungling",
+      "bible_status": "Piste et rapport raccordés",
+      "main_status": "Raccordé",
+      "delivery": "Fusionnée dans #197 · Piste dédiée et rapport jouables · Chrome natif",
+      "remaining": "La piste propre à la fiche s’ouvre après la Salle des maîtres. Le joueur vérifie trois indices, revient d’une fausse piste, observe depuis le point haut et accomplit le retour. Chrome suit la carte et son rechargement. Le moteur vérifie aussi l’autre remise.\nReste · L’habillage de la réserve et la seconde remise dans Chrome restent à vérifier."
+    },
+    {
+      "row": 10,
+      "order": 6,
+      "id": "R2-M006",
+      "name": "Entrer parmi les Unblooded\nYoungling",
+      "bible_status": "Passation, démonstrations et premier atelier",
+      "main_status": "Raccordé",
+      "delivery": "L’ambiance et le thème suivent la passation visible",
+      "remaining": "Un brasero sonore et une composition originale de 1 min 45 accompagnent la passation visible. La musique et l’ambiance respectent la suspension et la sortie. Les trois réponses jouées lors du dépôt des outils sont conservées.\nReste · L’habillage 3D dédié et la qualification de MUS-06 dans la cérémonie M015 restent ouverts."
+    },
+    {
+      "row": 11,
+      "order": 7,
+      "id": "R2-M007",
+      "name": "Le masque et ses lectures\nUnblooded",
+      "bible_status": "Atelier Unblooded jouable",
+      "main_status": "Raccordé",
+      "delivery": "Fusionnée dans #196 · Geste du masque observé dans Chrome · simulation validée",
+      "remaining": "L’élève règle le masque, calibre les cibles, lit quatre surfaces et distingue une signature d’une identité avant de déposer son rapport. Le parcours a été joué jusqu’à la remise dans le banc Chrome. La simulation et le contrôle de types du candidat d’atelier passent.\nReste · La capture est issue d’un essai combiné arrêté après le rapport du masque. La qualification des trois ateliers dans le même parcours se poursuit."
+    },
+    {
+      "row": 12,
+      "order": 8,
+      "id": "R2-M008",
+      "name": "La distance des lames\nUnblooded",
+      "bible_status": "Atelier Unblooded jouable",
+      "main_status": "Raccordé",
+      "delivery": "Fusionnée dans #196 · simulation validée",
+      "remaining": "Dans l’aire, le joueur déploie les lames, règle sa portée, répond au bras mécanique en reculant ou en esquivant, puis range les lames avant le passage étroit et remet le rapport. Le parcours et sa reprise sont contrôlés en simulation.\nReste · La suite de 61 tests couvre les six ateliers. La recette Chrome de cet atelier précis reste à faire."
+    },
+    {
+      "row": 13,
+      "order": 9,
+      "id": "R2-M009",
+      "name": "Ce que le camouflage laisse voir\nUnblooded",
+      "bible_status": "Atelier Unblooded jouable",
+      "main_status": "Raccordé",
+      "delivery": "Fusionnée dans #196 · Flaque et camouflage joués · reprise Chrome",
+      "remaining": "Dans le banc Chrome, l’eau révèle le joueur, la reprise se fait au couvert, l’élève consulte sa trace à l’écran puis attend le signal et franchit la zone discrètement. Le rapport survit au rechargement. Le détour vertical et les six ateliers sont couverts par la simulation.\nReste · La preuve Chrome isole l’atelier de camouflage sur un checkpoint obtenu avec le moteur de jeu."
+    },
+    {
+      "row": 14,
+      "order": 10,
+      "id": "R2-M010",
+      "name": "Le combistick revient à la main\nUnblooded",
+      "bible_status": "Atelier Unblooded jouable",
+      "main_status": "Raccordé",
+      "delivery": "Fusionnée dans #196 · simulation validée",
+      "remaining": "Le joueur ajuste la portée du combistick, le lance sur la cible mobile, franchit la traverse et récupère l’original au sol avant de rendre compte. Les chemins de réussite et de reprise sont joués en simulation.\nReste · La suite de 61 tests couvre les six ateliers. La recette Chrome de cet atelier précis reste à faire."
+    },
+    {
+      "row": 15,
+      "order": 11,
+      "id": "R2-M011",
+      "name": "Le tir qui demande une ligne\nUnblooded",
+      "bible_status": "Atelier Unblooded jouable",
+      "main_status": "Raccordé",
+      "delivery": "Fusionnée dans #196 · simulation validée",
+      "remaining": "Le harpon rencontre la couverture, la récupération est physique et le niveau de la dernière cible varie. Le joueur ajuste sa ligne avant de récupérer l’équipement et déposer le rapport. Le parcours est contrôlé en simulation.\nReste · La suite de 61 tests couvre les six ateliers. La recette Chrome de cet atelier précis reste à faire."
+    },
+    {
+      "row": 16,
+      "order": 12,
+      "id": "R2-M012",
+      "name": "Le piège et le retour\nUnblooded",
+      "bible_status": "Atelier Unblooded jouable",
+      "main_status": "Raccordé",
+      "delivery": "Fusionnée dans #196 · simulation validée",
+      "remaining": "L’élève place la mine d’exercice, préserve le corridor de l’allié, fait passer la cible et récupère le dispositif. Le contrôle de la tentative et de la remise est joué en simulation.\nReste · La suite de 61 tests couvre les six ateliers. La recette Chrome de cet atelier précis reste à faire."
+    },
+    {
+      "row": 17,
+      "order": 13,
+      "id": "R2-M013",
+      "name": "Le soin dans un abri\nUnblooded",
+      "bible_status": "Atelier de soin raccordé",
+      "main_status": "Raccordé",
+      "delivery": "Fusionnée dans #188 · recette Chrome",
+      "remaining": "Sur 65361bb · La cohorte V68 récupère et emploie un medicomp. L’exercice propre avec écran de protection, interruption et reprise reste ouvert.\nRecette · Les deux ordres de soin maintiennent la dose unique et la reprise après interruption. Chrome a rejoué la voie réactive dans les baraquements, de l’atelier et de l’écran à l’alerte, au rechargement, au soin puis au repos.\nReste · Le Canvas s’appuie sur les décors existants, un écran géométrique et des repères dessinés. Les tests couvrent les deux voies. La capture Chrome valide la voie réactive, avec le son désactivé."
+    },
+    {
+      "row": 18,
+      "order": 14,
+      "id": "R2-M014",
+      "name": "La boucle des régions proches\nUnblooded",
+      "bible_status": "Circuit supervisé raccordé",
+      "main_status": "Raccordé",
+      "delivery": "Fusionnée dans #197 · Boucle et bourse jouables · retour et rechargements dans Chrome",
+      "remaining": "Après les six rapports d’atelier et le soin M013, le Maître confie une bourse. Le jeune traverse Désert de Verre, Jungle des Piliers et Bordure. Chaque zone possède deux routes, un appui, une observation et un repli. La boucle finit par la remise des trois rapports et de la bourse au Maître.\nReste · Chrome joue Désert abrité, Jungle haute après repli et Bordure abritée. Les six ateliers et le soin sont fournis par une fixture normalisée. Les autres variantes sont couvertes en test. Les décors existants sont réemployés."
+    },
+    {
+      "row": 19,
+      "order": 15,
+      "id": "R2-M015",
+      "name": "Recevoir la place de Young Blood\nUnblooded",
+      "bible_status": "Partiel",
+      "main_status": "Raccordé",
+      "delivery": "",
+      "remaining": "La reconnaissance V68 produit réellement le rite Young Blood aux côtés de la cohorte. La Bible l’accepte pour M015 dans sa fusion. Position de la cérémonie L-03 encore à harmoniser."
+    },
+    {
+      "row": 20,
+      "order": 16,
+      "id": "R2-M016",
+      "name": "Former la triade\nYoung Blood",
+      "bible_status": "Rencontres et postes jouables dans V90",
+      "main_status": "Raccordé",
+      "delivery": "Trajet continu et répétition des postes",
+      "remaining": "Le guide relie la forge et les terrasses à pied. Le joueur rencontre Saar et Vek, quitte la forge par le seuil, reprend sa position après rechargement puis rejoint les terrasses et la préparation de la triade. Dans l’ordre historique, les rencontres de Yena et Tov ouvrent leur vrai recrutement et leur présence en galerie. Le refus, le changement de rôle et la reprise ont été joués dans Chromium.\nReste · Les nouvelles campagnes utilisent Saar et Vek avant le Temple. Les campagnes qui gardent l’ordre historique peuvent choisir Yena et Tov après V70. Les variantes d’habillage des trois postes restent ouvertes."
+    },
+    {
+      "row": 21,
+      "order": 17,
+      "id": "R2-M017",
+      "name": "Le Temple des Trois Ombres\nYoung Blood",
+      "bible_status": "Nef des Anneaux et Belvédère jouables",
+      "main_status": "Mission partielle",
+      "delivery": "Dossier du Temple et accès à l’expédition",
+      "remaining": "Le rapport du vétéran restitue les secteurs joués, la loge isolée, le portage de Saar au refuge, la purge et le seuil. La triade a franchi le seuil sur Chromium tactile émulé. Le téléphone physique et les chasses qualifiantes du rite restent ouverts.\nLot XV · Le dossier et la préparation de l’expédition lisent le même état du seuil et du rapport. Les volets, la nef et le contrepoids ont des signaux déclenchés par leurs mouvements. Chromium a rejoué le volet, le seuil avec la triade et la reprise.\nLot XVIII · Le dossier affiche le membre réel, la salle et la prise qualifiante. Le témoin enregistre la présentation jouée des prises dans le rite.\nLot XIX · Les trois duels qualifiants annoncent les attaques. Le joueur défend et place les appuis avant la frappe du membre désigné.\nReste · Acteurs et animations dans HuntCanvas. Qualification sur téléphone physique."
+    },
+    {
+      "row": 22,
+      "order": 18,
+      "id": "R2-M018",
+      "name": "Le Quatza-Rij à trois\nYoung Blood",
+      "bible_status": "Texte seul",
+      "main_status": "Raccordé",
+      "delivery": "",
+      "remaining": "Combat natif triade après V90 avec Saar et Vek, équipement, vraies ouvertures et preuves rejouables. L-02 révisée impose le Homeworld. Le Temple Blooded L-04 demeure un chantier séparé."
+    },
+    {
+      "row": 23,
+      "order": 19,
+      "id": "R2-M019",
+      "name": "Revenir avec la triade\nYoung Blood",
+      "bible_status": "Texte seul",
+      "main_status": "Raccordé",
+      "delivery": "Vérifié dans le parcours indiqué · fusion associée à #211",
+      "remaining": "La triade vainc le Quatza‑Rij, ramène le blessé et présente la peau puis le crâne au gardien des rites. Les deux objets portent le même identifiant de chasse et restent liés à la triade après reprise et export.\nReste · Le combat pendant le rite du Temple relève d’une étape séparée."
+    },
+    {
+      "row": 24,
+      "order": 20,
+      "id": "R2-M020",
+      "name": "Porter la marque Blooded\nYoung Blood",
+      "bible_status": "Rite et rang raccordés",
+      "main_status": "Raccordé",
+      "delivery": "Vérifié dans le parcours indiqué · fusion associée à #211",
+      "remaining": "Le même trio a présenté le Quatza‑Rij, joué le rite Blooded puis ouvert le chantier naval. Après restitution des outils, la célébration de cohorte et la visite calme sont jouables et se reprennent avant le salut au témoin.\nReste · L’habillage de la marque, le décor 3D et les sons dédiés restent à produire."
+    },
+    {
+      "row": 25,
+      "order": 21,
+      "id": "R2-M021",
+      "name": "Une coque vraiment acquise\nBlooded",
+      "bible_status": "Partiel",
+      "main_status": "Raccordé",
+      "delivery": "",
+      "remaining": "Reçu nominatif produit après inspection, panne, remise en état, droits et entrée physique attestée. V161 et les routes consomment ce reçu."
+    },
+    {
+      "row": 26,
+      "order": 22,
+      "id": "R2-M022",
+      "name": "Huit salles pour préparer la route\nBlooded",
+      "bible_status": "Partiel",
+      "main_status": "Raccordé",
+      "delivery": "",
+      "remaining": "Prévol physique V88, huit postes utiles, observations liées à la salle et à la coque, persistance. Le choix narratif court/escale reste à vérifier séparément."
+    },
+    {
+      "row": 27,
+      "order": 23,
+      "id": "R2-M023",
+      "name": "Le premier trajet entre les mondes\nBlooded",
+      "bible_status": "Quai interstellaire raccordé",
+      "main_status": "Raccordé",
+      "delivery": "Fusionnée dans #188 · recette Chrome",
+      "remaining": "V173 relie les droits de coque V161, les huit contrôles du prévol V88, les balises, l’amarrage et le quai avant réembarquement. La recette Chrome vérifie la conservation du reçu. La reconnaissance Blooded de la campagne jeunesse est depuis jouable en M020.\nReste · Le quai emploie les médias existants. L’escale est testée dans le moteur. L’enchaînement Chrome complet depuis le rang Blooded de la jeunesse jusqu’au premier trajet reste à vérifier."
+    },
+    {
+      "row": 28,
+      "order": 24,
+      "id": "R2-M024",
+      "name": "La première chasse d’un autre ciel\nBlooded",
+      "bible_status": "Jouable",
+      "main_status": "Raccordé",
+      "delivery": "",
+      "remaining": "Première des huit chasses, chaîne d’objectifs et extraction commune. Les variantes art, acoustique, boss et objectifs spécifiques sont suivies séparément."
+    },
+    {
+      "row": 29,
+      "order": 25,
+      "id": "R2-M024.1",
+      "name": "Sang dans la canopée — Oseris-IV\nBlooded",
+      "bible_status": "Jouable",
+      "main_status": "Raccordé",
+      "delivery": "",
+      "remaining": "Chasse native jungle-vey. Les besoins de variantes d’objectifs, de boss et les médias s’évaluent indépendamment."
+    },
+    {
+      "row": 30,
+      "order": 26,
+      "id": "R2-M024.2",
+      "name": "Chaleur sous la glace — Nivalis-K\nBlooded",
+      "bible_status": "Jouable",
+      "main_status": "Raccordé",
+      "delivery": "",
+      "remaining": "Chasse native ice-cryostalker. Les besoins de variantes d’objectifs, de boss et les médias s’évaluent indépendamment."
+    },
+    {
+      "row": 31,
+      "order": 27,
+      "id": "R2-M024.3",
+      "name": "Le dernier rite — Cinder-12\nBlooded",
+      "bible_status": "Jouable",
+      "main_status": "Raccordé",
+      "delivery": "",
+      "remaining": "Chasse native volcano-bad-blood. Les besoins de variantes d’objectifs, de boss et les médias s’évaluent indépendamment."
+    },
+    {
+      "row": 32,
+      "order": 28,
+      "id": "R2-M024.4",
+      "name": "Les gueules du delta — Naraka-Delta\nBlooded",
+      "bible_status": "Jouable",
+      "main_status": "Raccordé",
+      "delivery": "",
+      "remaining": "Chasse native swamp-hydra. Les besoins de variantes d’objectifs, de boss et les médias s’évaluent indépendamment."
+    },
+    {
+      "row": 33,
+      "order": 29,
+      "id": "R2-M024.5",
+      "name": "Le chant sous les dunes — Serekh-9\nBlooded",
+      "bible_status": "Jouable",
+      "main_status": "Raccordé",
+      "delivery": "",
+      "remaining": "Chasse native desert-sandmaw. Les besoins de variantes d’objectifs, de boss et les médias s’évaluent indépendamment."
+    },
+    {
+      "row": 34,
+      "order": 30,
+      "id": "R2-M024.6",
+      "name": "Sous l'œil de la tempête — Pelagos-M\nBlooded",
+      "bible_status": "Jouable",
+      "main_status": "Raccordé",
+      "delivery": "",
+      "remaining": "Chasse native ocean-leviathan. Les besoins de variantes d’objectifs, de boss et les médias s’évaluent indépendamment."
+    },
+    {
+      "row": 35,
+      "order": 31,
+      "id": "R2-M024.7",
+      "name": "La forêt qui se souvient — Mycora-V\nBlooded",
+      "bible_status": "Jouable",
+      "main_status": "Raccordé",
+      "delivery": "",
+      "remaining": "Chasse native fungal-hivemind. Les besoins de variantes d’objectifs, de boss et les médias s’évaluent indépendamment."
+    },
+    {
+      "row": 36,
+      "order": 32,
+      "id": "R2-M024.8",
+      "name": "Les chasseurs de pierre — Acheron-Sigma\nBlooded",
+      "bible_status": "Jouable",
+      "main_status": "Raccordé",
+      "delivery": "Chasse native · perception du vide",
+      "remaining": "La chasse ruins-ancient-guardian garde ses objectifs et ses assets. Le Gardien perçoit désormais une vibration sur un support partagé et une émission énergétique dégagée. Le biomask affiche le signal.\nReste · Les variantes de décors, les SFX restants et les différences avancées par phase restent en production."
+    },
+    {
+      "row": 37,
+      "order": 33,
+      "id": "R2-M025",
+      "name": "Préparer Xeno Prime\nBlooded",
+      "bible_status": "Texte seul",
+      "main_status": "Raccordé",
+      "delivery": "",
+      "remaining": "Approche Xeno Prime réelle, repères de trajet, test et preuve des préparatifs. Le choix supplémentaire de reconnaissance en variante et l’habillage restent à valider."
+    },
+    {
+      "row": 38,
+      "order": 34,
+      "id": "R2-M026",
+      "name": "La première reine\nBlooded",
+      "bible_status": "Texte seul",
+      "main_status": "Raccordé",
+      "delivery": "",
+      "remaining": "Scène de combat Matriarche du Berceau, progression et état physique, repli/extraction, preuve de victoire ou absence de prise. Le mode Réserve V163 est distinct et reprend le résultat."
+    },
+    {
+      "row": 39,
+      "order": 35,
+      "id": "R2-M027",
+      "name": "Ce que la reine a changé\nBlooded",
+      "bible_status": "Texte seul",
+      "main_status": "Raccordé",
+      "delivery": "",
+      "remaining": "Retour physique à la coque de départ, soin, examen auprès du mentor et choix clan/atelier avec couronne ou preuve de retour persistée."
+    },
+    {
+      "row": 40,
+      "order": 36,
+      "id": "R2-M028",
+      "name": "L’essai de coordination\nBlooded",
+      "bible_status": "Essai à deux équipes raccordé",
+      "main_status": "Raccordé",
+      "delivery": "Fusionnée dans #188 · recette Chrome",
+      "remaining": "Sur 65361bb · Les opérations collectives utilisent rôles et postes. Les Guerres fournissent ordres et terrain. Aucun raccord observé pour la récupération Adjutant à deux équipes et la résolution du blocage au sol.\nRecette · L’épreuve s’ouvre après le débrief du Berceau. Les tests valident les deux équipes, le choix terrain ou délégation, le verrou bloqué, le signal prématuré et la reprise locale jusqu’à la remise de la caisse.\nRecette Chrome · Le joueur confie le terrain, envoie le signal trop tôt, reprend l’exercice et rejoint physiquement l’atelier pour repérer le verrou. Il recharge sur place puis retourne donner l’ordre et le signal. Les deux équipes ramènent la caisse et le reçu survit au rechargement final.\nReste · Le scénario terrain direct est couvert par les tests du moteur. La recette Chrome joue la délégation. La nomination Adjutant et la reconnaissance d’un rang relèvent d’autres fiches."
+    },
+    {
+      "row": 41,
+      "order": 37,
+      "id": "R2-M029",
+      "name": "La fonction Adjutant\nBlooded",
+      "bible_status": "Parcours et fonction raccordés",
+      "main_status": "Raccordé",
+      "delivery": "Fusionnée dans #196 · décision et reprise vérifiées dans Chrome sur le jeu public",
+      "remaining": "Le quai et la nomination sont raccordés. Après le retour des douze jeunes, le chasseur remplit le service du quai et peut différer ou accepter la fonction devant le Leader. Le contrôle sur la production retrouve le dossier et l’unique attribution d’honneur après rechargement.\nReste · Les voix, hologrammes et musiques dédiés sont un chantier de production distinct."
+    },
+    {
+      "row": 42,
+      "order": 38,
+      "id": "R2-M030",
+      "name": "Le seuil du Warp\nBlooded",
+      "bible_status": "Observatoire jouable",
+      "main_status": "Raccordé",
+      "delivery": "Fusionnée dans #197 · Observatoire jouable · trois balises et décision dans Chrome",
+      "remaining": "Le joueur suit trois balises d’anomalie et rejoint le dispositif de l’Observatoire. La décision de privilégier la stabilité ou l’énergie entre au registre de quête.\nReste · Chrome confirme la voie énergie après les trois lectures. La voie stabilité garde son test dédié."
+    },
+    {
+      "row": 43,
+      "order": 39,
+      "id": "R2-M031",
+      "name": "Les pièces d’un retour\nBlooded",
+      "bible_status": "Essais et transport raccordés",
+      "main_status": "Raccordé",
+      "delivery": "Fusionnée dans #197 · Trois pièces et chariot jouables · test refusé et reprise Chrome",
+      "remaining": "Les trois composants passent par leurs établis. Les contrôles refusés ramènent la pièce à l’établi et la progression reprend. Le chariot transporte les composants retestés.\nReste · Chrome rejoue la reprise d’un établi, la variante de la seconde pièce et le transport. Les gestes et sons emploient les ressources du projet."
+    },
+    {
+      "row": 44,
+      "order": 40,
+      "id": "R2-M032",
+      "name": "Installer le module du Warp\nBlooded",
+      "bible_status": "Installation et preuve raccordées",
+      "main_status": "Raccordé",
+      "delivery": "Fusionnée dans #197 · Montage et retour à vide jouables · reçu vérifié dans Chrome",
+      "remaining": "Le chasseur règle les supports, relie les câbles et effectue le test de retour à vide. Le module et la preuve de chronique s’inscrivent dans la même sauvegarde.\nReste · La recette confirme le refus du premier retour, les travaux conservés et l’écriture du module et de la preuve de chronique."
+    },
+    {
+      "row": 45,
+      "order": 41,
+      "id": "R2-M033",
+      "name": "Traverser et revenir\nBlooded",
+      "bible_status": "Reconnaissance W-02 raccordée",
+      "main_status": "Raccordé",
+      "delivery": "Fusionnée dans #197 · Reconnaissance W‑02 et retour jouables · rechargement dans Chrome",
+      "remaining": "Le premier aller-retour joue la reconnaissance physique W‑02, son repère, une alcôve facultative et la remise d’un rapport. Ce trajet garde sa preuve propre de campagne.\nReste · Chrome joue le repère, l’alcôve facultative et le retour avec rapport. Les autres époques ont leur ligne transverse."
+    },
+    {
+      "row": 46,
+      "order": 42,
+      "id": "R2-M034",
+      "name": "Choisir la prochaine route\nBlooded",
+      "bible_status": "Choix et préparation raccordés",
+      "main_status": "Raccordé",
+      "delivery": "Fusionnée dans #196 · Préparation de route raccordée · parcours Chrome",
+      "remaining": "Depuis le quai du Homeworld, le joueur compare chasse, exploration et service, choisit l’exploration à Kaail-Prime, rejoint le sas à pied et confirme le manifeste. Chrome vérifie sa reprise en jeu. Aucun Warp ni arrivée simulée. Les autres options sont couvertes par les règles de comparaison et de transfert.\nReste · Le scénario navigateur termine la préparation de l’exploration. Les itinéraires et leurs conditions de sélection sont testés en domaine."
+    },
+    {
+      "row": 47,
+      "order": 43,
+      "id": "R2-M035",
+      "name": "Un conflit de clan à hauteur de chasseur\nBlooded",
+      "bible_status": "Introduction de campagne jouable",
+      "main_status": "Raccordé",
+      "delivery": "Fusionnée dans #196 · Passage et extraction raccordés · parcours Chrome",
+      "remaining": "Depuis le vrai Conseil, le joueur déclenche le secours, rejoint le passage, couvre l’éclaireur blessé, organise l’extraction puis revient à la balise dans le site transformé. Chrome valide le parcours et le rechargement. Le moteur couvre aussi l’autre choix et le retrait si l’escorte est exposée.\nReste · La recette Chrome joue le secours. Les cas de retrait et l’autre voie sont éprouvés en simulation. Des replis répétés peuvent atteindre la limite de 120 gestes."
+    },
+    {
+      "row": 48,
+      "order": 44,
+      "id": "R2-M036",
+      "name": "Voir le champ depuis les hauteurs\nBlooded",
+      "bible_status": "Introduction RTS jouable",
+      "main_status": "Raccordé",
+      "delivery": "Fusionnée dans #196 · Commandement raccordé · deux chemins Chrome",
+      "remaining": "Le candidat utilise trois formations RTS W3. Le joueur déploie, couvre, déplace et replie, puis descend sur la carte jouable pour ravitailler ou contourner. Chrome valide les deux choix, le repli des trois survivants, le rechargement au sol et le reçu final. Vingt et un tests passent.\nReste · Le mandat du conseil est préparé par les mécanismes existants pour atteindre la scène dans la recette."
+    },
+    {
+      "row": 49,
+      "order": 45,
+      "id": "R2-M037",
+      "name": "La carte a des chemins\nBlooded",
+      "bible_status": "Introduction de conquête raccordée",
+      "main_status": "Raccordé",
+      "delivery": "Fusionnée dans #197 · Conquête raccordée à la campagne · sortie est et double reprise dans Chrome",
+      "remaining": "La campagne ouvre Korthas depuis le pont ou la carte avec Blooded, la coque V161 et le retour du trajet V173. Le joueur tient le passage avec une garde, y livre le convoi, examine les deux niveaux du canyon et rejoint le débouché choisi. La remise du rapport persiste avec ce front de campagne.\nReste · La sortie ouest est vérifiée en test. La sortie est prépare la progression après le rapport. Les trente mondes et les Fronts libres gardent leur registre."
+    },
+    {
+      "row": 50,
+      "order": 46,
+      "id": "R2-M038",
+      "name": "L’histoire dans le meuble\nBlooded",
+      "bible_status": "Atelier et placement raccordés",
+      "main_status": "Raccordé",
+      "delivery": "Fusionnée dans #196 · Mise en exposition raccordée · parcours Chrome",
+      "remaining": "Le parcours passe par l’inspection du trophée d’origine, le support, le rapport de mission et son étiquette avant l’installation. Chrome vérifie la destination vaisseau, l’unicité de l’original, la chronologie et le reçu après rechargement. La destination résidence est couverte par le scénario métier avec le même trophée. 78 tests et le contrôle TypeScript passent.\nReste · La destination résidence est testée au niveau des règles et du rendu, la destination vaisseau dans Chrome."
+    },
+    {
+      "row": 51,
+      "order": 47,
+      "id": "R2-M039",
+      "name": "Revenir chez les siens\nBlooded",
+      "bible_status": "Retour civique raccordé",
+      "main_status": "Raccordé",
+      "delivery": "Fusionnée dans #188 · recette Chrome",
+      "remaining": "Sur 65361bb · Les rues, missions et conversations des activités locales existent. Le retour dédié dont les réactions se fondent sur les chasses effectivement faites reste à raccorder.\nRecette · Le retour rattache les conversations aux chasses terminées. Les tests couvrent les deux contacts natifs, la réparation du même relais et le rapport persistant. Le signal du relais est rendu dans la scène d’origine.\nRecette Chrome · Le trajet de la ville, l’intervention au quai et la reprise après rechargement ont été joués dans Homeworld.\nReste · La variante livrée suit la réparation du relais dans la scène existante. Escorte et piste locale restent des variantes à produire."
+    },
+    {
+      "row": 52,
+      "order": 48,
+      "id": "R2-M040",
+      "name": "Mon domaine de maîtrise\nBlooded",
+      "bible_status": "Jouable dans le dossier",
+      "main_status": "Raccordé",
+      "delivery": "",
+      "remaining": "Terrain de maîtrise quatre disciplines et profil d’une ou deux disciplines démontrées, sauvegardé depuis le dossier."
+    },
+    {
+      "row": 53,
+      "order": 49,
+      "id": "R2-M041",
+      "name": "Préparer la chasse solitaire\nBlooded",
+      "bible_status": "Préparation raccordée au dossier du clan",
+      "main_status": "Raccordé",
+      "delivery": "",
+      "remaining": "Râtelier, plan, marge choisie et départ du solo. Le registre du Quatza lie les étapes et la coque réellement possédée."
+    },
+    {
+      "row": 54,
+      "order": 50,
+      "id": "R2-M042",
+      "name": "Le Quatza-Rij solitaire\nBlooded",
+      "bible_status": "Combat, prélèvement et retour raccordés",
+      "main_status": "Raccordé",
+      "delivery": "Vérifié dans le parcours indiqué · fusion associée à #211",
+      "remaining": "Depuis la coque personnelle, le chasseur se replie, reprend le dossier au pont puis gagne la seconde tentative. La recette interrompt le combat, le reprend dans le même état et remet la peau et le crâne au retour.\nReste · Les sons dédiés restent à produire."
+    },
+    {
+      "row": 55,
+      "order": 51,
+      "id": "R2-M043",
+      "name": "La reconnaissance Elite\nBlooded",
+      "bible_status": "Reconnaissance Elite raccordée",
+      "main_status": "Raccordé",
+      "delivery": "Sous-parcours vérifié dans la recette de #212",
+      "remaining": "Le joueur rejoint à pied le vétéran pour les lames et le plasma, puis le chef pour la simulation. Les trois épreuves débouchent sur un mandat unique, repris à froid, qui ouvre le dossier réel du Berceau. Les deux cérémonies Elite déjà jouables restent accessibles.\nReste · Le décor 3D, les deux musiques et la chasse L‑07 complète restent ouverts."
+    },
+    {
+      "row": 56,
+      "order": 52,
+      "id": "R2-M044",
+      "name": "La coque d’un groupe\nElite",
+      "bible_status": "Inspection extérieure raccordée",
+      "main_status": "Raccordé",
+      "delivery": "Vérifié dans le parcours indiqué · fusion associée à #211",
+      "remaining": "Après la visite de la cale et le rapport sur les deux scellés, le chasseur rencontre le Garde du Seuil au hangar puis la Veille des Astres au conseil. Le choix personnel ouvre les contrats et se relit avec la même coque après rechargement.\nReste · Les décors détaillés et sons dédiés de la visite restent à produire."
+    },
+    {
+      "row": 57,
+      "order": 53,
+      "id": "R2-M045",
+      "name": "Une porte, plusieurs haltes\nElite",
+      "bible_status": "Transfert entre seuils raccordé",
+      "main_status": "Raccordé",
+      "delivery": "",
+      "remaining": "Un même objet, décroché et emballé, traverse deux vrais seuils. La décision rester ou déménager se sauvegarde."
+    },
+    {
+      "row": 58,
+      "order": 54,
+      "id": "R2-M046",
+      "name": "Une mission vraiment collective\nElite",
+      "bible_status": "Escorte raccordée",
+      "main_status": "Raccordé",
+      "delivery": "",
+      "remaining": "Deux rôles et postes vérifiés, escorte jouée jusqu’à la victoire et reçu relu après reprise. Les preuves navigateur fournies ouvrent sur la capacité de 7 personnes."
+    },
+    {
+      "row": 59,
+      "order": 55,
+      "id": "R2-M047",
+      "name": "Ce que la guerre laisse au retour\nElite",
+      "bible_status": "Retour de la Veille Partagée raccordé",
+      "main_status": "Raccordé",
+      "delivery": "Vérifié dans le parcours indiqué · fusion associée à #211",
+      "remaining": "Les deux parcours de la Passe des Cendres sont vérifiés sur la base actuelle. Le joueur retrouve la vétérane, observe le pont détruit, rouvre ce passage ou accompagne les blessés, puis remet le rapport au retour.\nReste · L’accompagnement animé, les déplacements libres et le décor dédié restent ouverts."
+    },
+    {
+      "row": 60,
+      "order": 56,
+      "id": "R2-M048",
+      "name": "La branche qu’on ne possède pas\nElite",
+      "bible_status": "Hameau W‑02 raccordé",
+      "main_status": "Raccordé",
+      "delivery": "Fusionnée dans #188 · recette Chrome",
+      "remaining": "Sur 65361bb · W-02 a trois étapes en branche distincte, dont observation ou duel réel et restituer/recevoir un objet. La mission d’aide à un groupe local de M048, son choix et son reçu restent ouverts.\nRecette · Le Hameau des Cèdres dans W‑02 valide aide limitée et observation. Les choix restent dans la branche et le départ de retour utilise la fenêtre réservée.\nReste · Le hameau progresse par postes et actions du panneau Warp. La traversée incarnée du hameau et son habillage propre restent à produire."
+    },
+    {
+      "row": 61,
+      "order": 57,
+      "id": "R2-M049",
+      "name": "Former sans remplacer\nElite",
+      "bible_status": "Jouable dans le dossier adulte",
+      "main_status": "Raccordé",
+      "delivery": "",
+      "remaining": "Terrain du novice, soutien et décision observés par le mentor et conservés. Accès Elite et honneur de carrière."
+    },
+    {
+      "row": 62,
+      "order": 58,
+      "id": "R2-M050",
+      "name": "Un désaccord à résoudre sur le terrain\nElite",
+      "bible_status": "Jouable dans le dossier adulte",
+      "main_status": "Raccordé",
+      "delivery": "",
+      "remaining": "Le décor enregistre les observations et les deux solutions, puis le témoin enregistre la décision."
+    },
+    {
+      "row": 63,
+      "order": 59,
+      "id": "R2-M051",
+      "name": "Être reconnu Elder\nElite",
+      "bible_status": "Relève Elder narrative raccordée",
+      "main_status": "Raccordé",
+      "delivery": "Relève Elder du prologue vérifiée en jeu",
+      "remaining": "Le conseil lit les actes d’Elite, de mentorat et du jugement du passage. Le joueur joue sa relève puis son engagement. Le rang Elder et le reçu du conseil sont sauvegardés avec le parcours narratif.\nReste · L’habillage audiovisuel du conseil et les missions propres aux engagements local et itinérant restent ouverts."
+    },
+    {
+      "row": 64,
+      "order": 60,
+      "id": "R2-M052",
+      "name": "L’atelier qui fonctionne sans moi\nElder",
+      "bible_status": "Établi Elder raccordé",
+      "main_status": "Raccordé",
+      "delivery": "Fusionnée dans #188 · recette Chrome",
+      "remaining": "Sur 65361bb · Atelier déjà mené par un PNJ, aide bornée, conduite rendue et reçu absents du périmètre observé.\nRecette · Depuis l’armurerie du Clan Ship, Chrome a joué les deux choix de Griffe de Fer, réparation au guide ou montage à froid. Les alignements survivent à un rechargement. La pose puis la remise de l’atelier terminent le reçu, exporté et relu.\nReste · L’établi passe par un panneau intégré et une jauge de crans. L’animation de montage, la bague visible en jeu et l’habillage dédié du poste restent à produire."
+    },
+    {
+      "row": 65,
+      "order": 61,
+      "id": "R2-M053",
+      "name": "Un ancien terrain a changé\nElder",
+      "bible_status": "Retour à Oseris-IV raccordé",
+      "main_status": "Raccordé",
+      "delivery": "Fusionnée dans #188 · recette Chrome",
+      "remaining": "Sur 65361bb · Environnement et activités de retour existent. Aucun rapprochement jouable des anciens relevés du même terrain et des changements actuels attestés.\nRecette · L’entrée Elder franchit le contrôle de l’assemblée et vérifie la première chasse d’Oseris. Le terrain compare l’ancien relevé à la tranchée transformée. Les traversées rive entretenue et canopée adoptée, la reprise et le rapport sont validés dans GameClient.\nReste · Le terrain 2D emploie le panorama existant d’Oseris et des repères propres à ce retour. La recette prépare l’accès avec les fonctions de campagne de chasse, de coque et d’assemblée. Les autres planètes et leurs changements restent à produire."
+    },
+    {
+      "row": 66,
+      "order": 62,
+      "id": "R2-M054",
+      "name": "La décision du successeur\nElder",
+      "bible_status": "Parcours du successeur jouable",
+      "main_status": "Raccordé",
+      "delivery": "Fusionnée dans #196 · Parcours raccordé · trois recettes Chrome",
+      "remaining": "Dans le parcours du successeur, la relève organise les postes, l’approche et l’extraction. Les trois issues déléguer, conseiller et intervenir face au danger sont jouées et reprises après rechargement. La preuve propre de cette épreuve reste distincte des rites Ancient.\nReste · L’épreuve ne confère pas de rang. Les voix et l’habillage artistique propre du successeur restent à qualifier."
+    },
+    {
+      "row": 67,
+      "order": 63,
+      "id": "R2-M055",
+      "name": "L’épreuve de la longue mémoire\nElder",
+      "bible_status": "Épreuve de mémoire jouable",
+      "main_status": "Raccordé",
+      "delivery": "Fusionnée dans #196 · Parcours raccordé · trois recettes Chrome",
+      "remaining": "Le parcours de longue mémoire rassemble trois traces du parcours réellement accompli, confronte ancien souvenir et état présent, puis conserve le choix transmis. Les issues chasse, lieu collectif et enseignement passent dans Chrome avec rechargement.\nReste · La reconnaissance Ancient a ses propres actes et preuves. L’habillage visuel et sonore dédié reste à qualifier."
+    },
+    {
+      "row": 68,
+      "order": 64,
+      "id": "R2-M056",
+      "name": "La reconnaissance Ancient\nElder",
+      "bible_status": "Rite Ancient raccordé",
+      "main_status": "Raccordé",
+      "delivery": "Audiences locale et intime jouées et reprises",
+      "remaining": "La dette d’Oseris passe par les postes du navire. Trois relèves totalisant 325 ans transmettent le passage. L’audience retenue reconnaît Ancient et la reconnaissance reprend à froid.\nReste · L’habillage audiovisuel des cérémonies et les variantes de lieu et de témoignages au-delà des deux audiences jouées restent ouverts."
+    },
+    {
+      "row": 69,
+      "order": 65,
+      "id": "R2-M057",
+      "name": "Le mausolée des chasses racontées\nAncient",
+      "bible_status": "Visite au Mur et casier jouables",
+      "main_status": "Raccordé",
+      "delivery": "Visite Ancient, Mur et casier",
+      "remaining": "Au mausolée, le joueur rejoint physiquement le Mur des Chasses. La lecture du statut réel d’une alcôve enregistre une visite qui reprend à froid. Les masques et le casier gardent leurs actions propres.\nReste · Les campagnes DLC supplémentaires, la piste MUS‑50 et les enregistrements vocaux restent ouverts."
+    },
+    {
+      "row": 70,
+      "order": 66,
+      "id": "R2-M058",
+      "name": "Entrer dans une chronique cinéma\nAncient",
+      "bible_status": "Première chronique originale jouable",
+      "main_status": "Raccordé",
+      "delivery": "Deux lectures de la première chronique originale vérifiées",
+      "remaining": "Au rang Ancient, le joueur prend le masque au mausolée et le pose sur le socle. La Relève des Passes et la Veille de la corniche se jouent avec deux sauvegardes locales indépendantes. Chrome couvre les composants dans le harnais dédié.\nReste · L’habillage de transition, les avatars propres et le raccord des autres chroniques du catalogue restent ouverts."
+    },
+    {
+      "row": 71,
+      "order": 67,
+      "id": "R2-M059",
+      "name": "La nouvelle cohorte revient\nAncient",
+      "bible_status": "Séquence jouée en recette · accès en attente",
+      "main_status": "Raccordé",
+      "delivery": "La cohorte revient après la première leçon E1 jouée",
+      "remaining": "Après la première leçon d’O6-E1 et la reconnaissance Ancient, le joueur ouvre la demeure, installe le support et écoute les quatre jeunes. Le registre conserve le choix et les observations après rechargement.\nReste · Voix, poses et habillage de la demeure restent en production. Les autres issues d’origine sont suivies séparément."
+    },
+    {
+      "row": 72,
+      "order": 68,
+      "id": "R2-M060",
+      "name": "La longue chasse demeure\nAncient, épilogue",
+      "bible_status": "Épilogue joué en recette · accès en attente",
+      "main_status": "Raccordé",
+      "delivery": "Le reçu de leçon ouvre l’épilogue E1",
+      "remaining": "Le reçu joué ouvre l’épilogue E1. Le joueur retrouve ses liens au foyer et peut y transmettre un témoignage. Les parcours de la halte et des archives du vaisseau relisent également les justificatifs de la partie.\nReste · Les autres fins d’origine et la mise en scène dédiée gardent leur suivi."
+    }
+  ],
+  "pr_snapshot": [
+    {
+      "number": 231,
+      "title": "V180–V186 — Yautja 19 morphotypes, 406 variantes sourcées et corps comparés",
+      "head_sha": "332343cb2fac64a05a6748e1fa418efc5a5f0008",
+      "base_sha": "d40a0a45c530ac1663e217f65e382a7740169fc4",
+      "state": "open",
+      "draft": false
+    },
+    {
+      "number": 252,
+      "title": "Raccorder la personnalisation, les campagnes et 800 décors aux essais natifs",
+      "head_sha": "8dc01e07f908471b53771f6e02831dd48223b324",
+      "base_sha": "843c3e21a7a7f4f7e23facdeff85818a2e623f84",
+      "state": "open",
+      "draft": false
+    },
+    {
+      "number": 263,
+      "title": "Predator 1987 : intégration des scènes, veille nocturne et 198 images",
+      "head_sha": "f50f7a248d0c4bba734b768a3489dc170c4c1503",
+      "base_sha": "8dc01e07f908471b53771f6e02831dd48223b324",
+      "state": "open",
+      "draft": true
+    },
+    {
+      "number": 264,
+      "title": "Masques : corriger 46 faux manquants et tracer 3 reprises artistiques",
+      "head_sha": "e9adfef579b2b290d6e709976b3ee1d231e473d5",
+      "base_sha": "8dc01e07f908471b53771f6e02831dd48223b324",
+      "state": "open",
+      "draft": false
+    },
+    {
+      "number": 265,
+      "title": "Reprise Yautja : 34 personnages modulaires et filets détachables",
+      "head_sha": "35fe86b1b28f458b3d086fe79f97b704bade1ddc",
+      "base_sha": "8dc01e07f908471b53771f6e02831dd48223b324",
+      "state": "open",
+      "draft": true
+    },
+    {
+      "number": 266,
+      "title": "Couleurs Yautja : 844 palettes, nuances fines et apparence du Pit",
+      "head_sha": "c082a3b50d151f07856d4307a94f8ec6cbf89892",
+      "base_sha": "4b14dcd0658d5edd87ebfdcc7c903cf4feeee7c9",
+      "state": "open",
+      "draft": true
+    },
+    {
+      "number": 267,
+      "title": "[WIP] Restauration Yautja : visages, camouflage, bond, visions et The Isles",
+      "head_sha": "a93b618717f3039a0cb73bacf88de54aff0236dd",
+      "base_sha": "c082a3b50d151f07856d4307a94f8ec6cbf89892",
+      "state": "open",
+      "draft": true
+    },
+    {
+      "number": 268,
+      "title": "Arsenal : 53 kits natifs et gameplay par modèle",
+      "head_sha": "bf2f02d3065eff26a3b18f3d08935a9fa339530e",
+      "base_sha": "35fe86b1b28f458b3d086fe79f97b704bade1ddc",
+      "state": "open",
+      "draft": true
+    },
+    {
+      "number": 269,
+      "title": "[WIP V25] Yautja — mentorat, exercices mobiles et écosystème",
+      "head_sha": "9aa0c4a1bdce9655d46c5b06d5b3ecfa899d9bf4",
+      "base_sha": "d40a0a45c530ac1663e217f65e382a7740169fc4",
+      "state": "open",
+      "draft": false
+    },
+    {
+      "number": 270,
+      "title": "Abordage spatial V13 : moteur natif continu, reprise et règlement du retour",
+      "head_sha": "a0041ef937386e183554707aed313d25ab581196",
+      "base_sha": "915cabceb15b6f4cb62b576305dc4644fa05964a",
+      "state": "open",
+      "draft": true
+    },
+    {
+      "number": 278,
+      "title": "feat(SYS-02): secours, accueil durable et transport avec retour — WIP",
+      "head_sha": "a094faba08196d32e43c84cd92fbf63af888926f",
+      "base_sha": "e8ef3b1fafe230ccb0c249ba14b1bea229cba762",
+      "state": "open",
+      "draft": true
+    },
+    {
+      "number": 279,
+      "title": "[WIP V25] Yautja — équipement d'Acolyte, durabilité authentifiée et réparation de clan",
+      "head_sha": "88ca2a3e0a5b97cfd90353a9450bde44624602d1",
+      "base_sha": "d2161b51bcb1c0325ec04a4df694ada81501d4ed",
+      "state": "open",
+      "draft": true
+    },
+    {
+      "number": 280,
+      "title": "[WIP V22] Inventaire de production 1:1 — huit domaines, sprites modulaires et export CSV",
+      "head_sha": "1d0f21456add215cf3b14cbb1df7a263b02a633a",
+      "base_sha": "dbcb7d4ddbc03598e85f841270d9c6b1c89f57b1",
+      "state": "open",
+      "draft": true
+    },
+    {
+      "number": 281,
+      "title": "[WIP V23] Compagnons — maîtrise de combat gagnée par vraie loyauté et intégrée en chasse",
+      "head_sha": "d24c1e4dfabac3243a5ab9a28b30413cb7b5180d",
+      "base_sha": "1d0f21456add215cf3b14cbb1df7a263b02a633a",
+      "state": "open",
+      "draft": true
+    },
+    {
+      "number": 282,
+      "title": "[WIP V24.1] Biomasks — fichiers réels et PHG (formes, teintes, warpaints)",
+      "head_sha": "ed96b2ab1039013e0119c39b58b4b91dc519e3d2",
+      "base_sha": "d24c1e4dfabac3243a5ab9a28b30413cb7b5180d",
+      "state": "open",
+      "draft": true
+    },
+    {
+      "number": 283,
+      "title": "[WIP V25.1] Triade tactique + plafond commun de maîtrise/loyauté",
+      "head_sha": "33220c2076147dc45b5c0e594bf39873a42279b7",
+      "base_sha": "6d58a82f16ddee4ae98c1b10b3325f96c6ab512d",
+      "state": "open",
+      "draft": true
+    },
+    {
+      "number": 284,
+      "title": "[WIP V26.1] Compagnons — préflight commun maîtrise terrain + loyauté, combat plafonné",
+      "head_sha": "83f9fdc2942f3b44ffd5a0e81fd0e04698851519",
+      "base_sha": "33220c2076147dc45b5c0e594bf39873a42279b7",
+      "state": "open",
+      "draft": true
+    },
+    {
+      "number": 285,
+      "title": "[WIP V28] Compagnons — soins aux postes, rapatriement et 212 tests locaux",
+      "head_sha": "1f96b1326aa1ff1852fca38c043870f44c7b486b",
+      "base_sha": "83f9fdc2942f3b44ffd5a0e81fd0e04698851519",
+      "state": "open",
+      "draft": true
+    },
+    {
+      "number": 286,
+      "title": "docs(bible): approfondir neuf systèmes en parallèle (R1–R3)",
+      "head_sha": "1ff90dd377cb79971ffde64bb93fb046b233b470",
+      "base_sha": "e8ef3b1fafe230ccb0c249ba14b1bea229cba762",
+      "state": "open",
+      "draft": true
+    },
+    {
+      "number": 287,
+      "title": "Étendre les éclaireurs, les molosses en laisse et les gadgets de Wolf",
+      "head_sha": "98c4ded4426766ce5d55783409084cbf946b7b24",
+      "base_sha": "bf2f02d3065eff26a3b18f3d08935a9fa339530e",
+      "state": "open",
+      "draft": true
+    }
+  ]
+}

@@ -1,4 +1,5 @@
 "use client";
+import type { YautjaVocalFactory } from "./systems/yautjaVocalAudio";
 import type {WarHeroHunterV116} from "./systems/clanWarHeroContractV116";
 import type {GameSfxId,GameMusicContext} from "./sound";
 
@@ -24,6 +25,7 @@ import ClanWarGeoAiV126 from "./ClanWarGeoAiV126";
 import ClanWarSourceMapStudyV128 from "./ClanWarSourceMapStudyV128";
 import ClanWarRtsMissionStudyV129 from "./ClanWarRtsMissionStudyV129";
 import ClanWarRtsSquadsV133 from "./ClanWarRtsSquadsV133";
+import ClanWarRts25dV234 from "./ClanWarRts25dV234";
 import type { RecordedSceneAudioPort } from "./systems/sceneAudio";
 import type { W3S10MountCampaign } from "./systems/w3S10MountAdmission";
 import type { SaveGame } from "./types";
@@ -31,7 +33,7 @@ import type { WarSourceRtsScenarioIdV119 } from "./systems/clanWarRtsScenariosV1
 
 const COUNCIL_TOOL_GROUPS = [
   { id: "front", label: "Mandats", number: "I", description: "Déployer un détachement et préparer les batailles.", tools: [
-    ["missions", "Opérations jouables · 4 modes", "Déploiement"], ["exercise", "Jouer la reconnaissance", "Reconnaissance"], ["rtsSquads", "RTS W3 · escouades", "Escouades"],
+    ["missions", "Opérations jouables · 4 modes", "Déploiement"], ["exercise", "Jouer la reconnaissance", "Reconnaissance"], ["rtsSquads", "RTS W3 · bataille en 2,5D", "RTS 2,5D"],
   ] },
   { id: "forces", label: "Forces et logistique", number: "II", description: "Préparer les effectifs, les ouvrages et leur ravitaillement.", tools: [
     ["teams", "Simuler une équipe", "Préparation des équipes"], ["routes", "Passages de Korthas", "Routes et passages"], ["works", "Logistique et ouvrages", "Ouvrages"], ["specialized", "Six ateliers physiques", "Ateliers"], ["logistics", "Convoi des six ouvrages", "Convoi"],
@@ -47,7 +49,7 @@ type CouncilSection = typeof COUNCIL_TOOL_GROUPS[number]["tools"][number][0];
 
 const fold = (value: string) => value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 /** Latest workbook figures and route planning, without invented campaign acquisitions. */
-export default function ClanWarBibleV6Panel({ active = true, gauntletId = "jungle-hunter", holographic = false, createSceneAudio, campaignRoutesPanel, campaignOwnerCreatedAt, w3S10Campaign,fieldSave=null,heroHunter=null,onHeroSound,onHeroMusicContext,onHeroInputOwnerChange,onHeroExitReadyChange }: { active?: boolean; gauntletId?: string; holographic?: boolean; createSceneAudio?: () => RecordedSceneAudioPort | null; campaignRoutesPanel?: ReactNode; campaignOwnerCreatedAt?: string; w3S10Campaign?: W3S10MountCampaign;fieldSave?:SaveGame|null;heroHunter?:WarHeroHunterV116|null;onHeroSound?:(sound:GameSfxId)=>void;onHeroMusicContext?:(context:GameMusicContext|null)=>void;onHeroInputOwnerChange?:(owns:boolean)=>void;onHeroExitReadyChange?:(ready:boolean)=>void }) {
+export default function ClanWarBibleV6Panel({ active = true, gauntletId = "jungle-hunter", holographic = false, createSceneAudio,createYautjaVocalAudio, campaignRoutesPanel, campaignOwnerCreatedAt, w3S10Campaign, huntAccessibility,fieldSave=null,heroHunter=null,onHeroSound,onHeroMusicContext,onHeroInputOwnerChange,onHeroExitReadyChange }: { huntAccessibility?: unknown; active?: boolean; gauntletId?: string; holographic?: boolean; createSceneAudio?: () => RecordedSceneAudioPort | null; createYautjaVocalAudio?: YautjaVocalFactory; campaignRoutesPanel?: ReactNode; campaignOwnerCreatedAt?: string; w3S10Campaign?: W3S10MountCampaign;fieldSave?:SaveGame|null;heroHunter?:WarHeroHunterV116|null;onHeroSound?:(sound:GameSfxId)=>void;onHeroMusicContext?:(context:GameMusicContext|null)=>void;onHeroInputOwnerChange?:(owns:boolean)=>void;onHeroExitReadyChange?:(ready:boolean)=>void }) {
   const [privateRules, setPrivateRules] = useState<WarRulesV6 | null>(null);
   const [importName, setImportName] = useState(""), [importError, setImportError] = useState(""), [importBusy, setImportBusy] = useState(false);
   const importTicket = useRef(0);
@@ -64,6 +66,7 @@ export default function ClanWarBibleV6Panel({ active = true, gauntletId = "jungl
   }
   const [rulesGeneration, setRulesGeneration] = useState(0);
   const [requestedRtsPilot,setRequestedRtsPilot]=useState<WarSourceRtsScenarioIdV119|null>(null);
+  const [legacyRtsOpen,setLegacyRtsOpen]=useState(false);
   const rules = privateRules ?? DEFAULT_WAR_RULES_V6;
   const { metadata: WAR_BIBLE_V6, entries: WAR_BIBLE_ENTRIES_V6, sections: WAR_BIBLE_SECTIONS_V6, parameters: WAR_PARAMETERS_V6, units: WAR_UNITS_V6, specializations: WAR_SPECIALIZATIONS_V6, territories: WAR_TERRITORIES_V6, passages: WAR_PASSAGES_V6 } = rules;
   const [section, setSection] = useState<CouncilSection>("missions");
@@ -146,7 +149,7 @@ export default function ClanWarBibleV6Panel({ active = true, gauntletId = "jungl
         {activeGroup.tools.map(([id, label, title]) => <button type="button" key={id} data-war-tool-id={id} aria-label={label} aria-pressed={section === id} onClick={() => setSection(id)}>{title}<span aria-hidden="true">{section === id ? "●" : "+"}</span></button>)}
       </nav>
     </div>
-    <div hidden={section !== "missions"}><ClanWarOperationsV115
+    <div hidden={section !== "missions"}><ClanWarOperationsV115 createYautjaVocalAudio={createYautjaVocalAudio}
       key={rulesGeneration+":"+(requestedRtsPilot??"free")}
       rules={rules} active={active && section === "missions" && !sourceOpen && !rulesOpen}
       persist={rules === DEFAULT_WAR_RULES_V6} initialScenarioId={requestedRtsPilot} gauntletId={gauntletId} holographic={holographic} createSceneAudio={createSceneAudio}
@@ -155,7 +158,12 @@ export default function ClanWarBibleV6Panel({ active = true, gauntletId = "jungl
     {section === "geoai" && <ClanWarGeoAiV126/>}
     {section === "w3maps" && <ClanWarSourceMapStudyV128 rules={rules}/>}
     {section === "rts24" && <ClanWarRtsMissionStudyV129 rules={rules}/>}
-     {section === "rtsSquads" && <ClanWarRtsSquadsV133 key={rulesGeneration} rules={rules}/>}
+    {section === "rtsSquads" && <>
+      {!legacyRtsOpen && <ClanWarRts25dV234 key={rulesGeneration} rules={rules} active={active && !sourceOpen && !rulesOpen} createSceneAudio={createSceneAudio}/>}
+      <details onToggle={event=>setLegacyRtsOpen(event.currentTarget.open)}><summary>Archives du commandement par cases</summary>
+        {legacyRtsOpen && <ClanWarRtsSquadsV133 key={rulesGeneration} rules={rules} active={active && !sourceOpen && !rulesOpen} huntAccessibility={huntAccessibility}/>}
+      </details>
+    </>}
     {section === "dossiers" && <ClanWarMissionDossiersV117 rules={rules}
       onOpenSandbox={()=>openOperationsPilotV116(null)}
       onOpenSourceRts={openOperationsPilotV116}/>}

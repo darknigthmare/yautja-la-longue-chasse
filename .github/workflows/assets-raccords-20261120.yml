@@ -1,11 +1,47 @@
 name: Current asset raccords - equipment and physical supports
 
 on:
+  push:
+    branches: [qualification/runtime-candidate-20261208, qualification/runtime-candidate-20261209-consolidation-25]
   pull_request:
     branches: [main]
     paths:
+      - 'scripts/materialize-dlc-build-inputs.mjs'
+      - 'tests/dlc-build-inputs.test.mjs'
+      - 'public/game/dlc/the-pit/**'
+      - 'public/game/the-pit/campaign-rivals/**'
+      - 'scripts/prepare-pit-dlc-web.mjs'
+      - 'desktop/pit-dlc.mjs'
+      - 'dlc/predator-badlands/runtime/new-backdrops.json'
+      - 'dlc/predator-badlands/runtime/tests/test_codex_player.py'
+      - 'dlc/predator-badlands/runtime/tests/test_player.py'
+      - 'docs/BADLANDS_PRODUCTION_20261209.json'
+      - 'docs/BADLANDS_REFERENCES_20261209.md'
+      - 'public/game/badlands-codex-20261209/amber-cave.png'
+      - 'scripts/qa-pit-badlands-amber-v1.mjs'
+      - 'tests/browser/pit-badlands-preview-v1.fixture.tsx'
+      - 'tests/pit-badlands-amber-cave-v1.test.mjs'
+      - 'tests/hunter-dread-inertia-v1.test.mjs'
+      - '.github/workflows/badlands-prime-20261209.yml'
       - 'app/game/**'
       - 'scripts/materialize-asset-raccords-20261120.mjs'
+      - 'scripts/materialize-bible-runtime-20261203.mjs'
+      - 'scripts/lib/runtime-audio-admission-20261208.mjs'
+      - 'scripts/lib/runtime-audio-generation-20261208.mjs'
+      - 'scripts/lib/runtime-audio-mimicry-20261209.mjs'
+      - 'public/audio/manifest.json'
+      - 'scripts/lib/runtime-audio-admission-20261208.mjs'
+      - 'scripts/materialize-current-prop-catalogue-20261203.mjs'
+      - 'scripts/runtime-v113-inputs.json'
+      - 'scripts/snapshot-runtime-v11*.mjs'
+      - 'scripts/lib/runtime-candidate-receipt-20261208.mjs'
+      - 'scripts/lib/native-rig-equipment-observation-20261208.mjs'
+      - 'tests/runtime-candidate-receipt-20261208.test.mjs'
+      - 'docs/qa/biome-decor-source-png-inputs-20261203.json'
+      - 'tests/current-prop-catalogue-20261203.test.mjs'
+      - 'production/RUNTIME_REPLACEMENTS_20261203.json'
+      - 'tests/runtime-replacements-20261203.test.mjs'
+      - 'tests/runtime-audio-mimicry-20261209.test.mjs'
       - 'scripts/qa-asset-raccords-browser-20261120.mjs'
       - 'scripts/qa-environment-prop-raccords-20261120.mjs'
       - 'tests/*raccords*20261120*'
@@ -15,9 +51,16 @@ on:
       - 'tests/environment-prop-registry-v19.test.mjs'
       - 'tests/clan-war-gauntlets-v133.test.mjs'
       - 'docs/qa/current-integration-20261103/runtime-inputs.json'
+      - 'docs/qa/current-integration-20261208/**'
       - '.github/workflows/assets-raccords-20261120.yml'
       - 'package*.json'
   workflow_dispatch:
+    inputs:
+      candidate_only:
+        description: 'Produce and preserve an exact candidate for independent review; no admission or gameplay qualification'
+        type: boolean
+        required: false
+        default: false
 
 permissions:
   contents: read
@@ -30,6 +73,7 @@ env:
   ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
   NEXT_TELEMETRY_DISABLED: '1'
   ASSET_RACCORDS_SOURCE_COMMIT: ${{ github.event.pull_request.head.sha || github.sha }}
+  RUNTIME_CANDIDATE_ONLY: ${{ (github.event_name == 'push' && (github.ref == 'refs/heads/qualification/runtime-candidate-20261208' || github.ref == 'refs/heads/qualification/runtime-candidate-20261209-consolidation-25')) || (github.event_name == 'workflow_dispatch' && inputs.candidate_only) }}
 
 jobs:
   runtime-candidate:
@@ -48,7 +92,16 @@ jobs:
           sparse-checkout: |
             /*
             !/*/
+            /desktop/
+            /public/game/customisation/biomasks/rig-heads/
+            /public/game/interface/v200/
             /app/
+            /dlc/predator-badlands/runtime/new-backdrops.json
+            /dlc/predator-badlands/runtime/tests/test_codex_player.py
+            /dlc/predator-badlands/runtime/tests/test_player.py
+            /docs/BADLANDS_PRODUCTION_20261209.json
+            /docs/BADLANDS_REFERENCES_20261209.md
+            /public/game/badlands-codex-20261209/amber-cave.png
             /tests/
             /scripts/
             /build/
@@ -57,35 +110,72 @@ jobs:
             /.github/workflows/
             /docs/
             /public/**/manifest.json
+            /content/the-pit/les-masques-brises/poses.v209.json
+            /public/game/the-pit/campaign-rivals/
+            /production/CUSTOMISATION_INTEGRATION_20261203.inputs.json
+            /production/RUNTIME_REPLACEMENTS_20261203.json
       - name: Node 22
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22'
       - name: Materialize exact official paths and preserve historical public bytes
-        run: node scripts/materialize-asset-raccords-20261120.mjs runtime
+        run: node scripts/materialize-bible-runtime-20261203.mjs
       - name: Install the unchanged dependency lock without lifecycle scripts
         run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Check bounded candidate receipts and input scope before production
+        run: node --test tests/runtime-candidate-receipt-20261208.test.mjs tests/runtime-fingerprint-bounds-v113.test.mjs
+      - name: Check merged optics, voices, carcass transport and physical signatures
+        env:
+          NODE_OPTIONS: --max-old-space-size=1024
+        run: |
+          set -o pipefail
+          mkdir -p outputs/qa-asset-raccords-20261120
+          node --experimental-strip-types --test --test-reporter=spec --test-concurrency=1 \
+            tests/runtime-audio-mimicry-20261209.test.mjs \
+            tests/isles-optics-clock-v272.test.mjs \
+            tests/isles-vocal-onset-v272.test.mjs \
+            tests/isles-remote-audio-dispatch-v272.test.mjs \
+            tests/isles-vision-render-v272.test.mjs \
+            tests/isles-presentation-v269.test.mjs \
+            tests/isles-remote-hunter-v269.test.mjs \
+            tests/isles-shadow-reuse-v274.test.mjs \
+            tests/hunt-carcass-transport-v277.test.mjs \
+            tests/hunt-ritual-visibility-v277.test.mjs \
+            tests/hunt-blood-motion-preference-v277.test.mjs \
+            tests/hunt-physical-signatures-integration-v1.test.mjs \
+            2>&1 | tee outputs/qa-asset-raccords-20261120/consolidation-regressions.log
+      - name: Hydrate the exact current V19 pairs and original batch before the official snapshot
+        run: node scripts/materialize-current-prop-catalogue-20261203.mjs
       - name: Generate the candidate only through the official V113 program
         id: candidate
         run: node scripts/materialize-asset-raccords-20261120.mjs candidate
       - name: Reproduce the candidate and fingerprint the exact current source
+        shell: bash
         run: |
-          node scripts/snapshot-runtime-v113.mjs --check outputs/qa-asset-raccords-20261120/runtime-inputs.candidate.json
-          node scripts/check-hunt-integration-source-v112.mjs --current
-          git diff --exit-code -- docs/qa/current-integration-20261103/runtime-inputs.json
+          node scripts/snapshot-runtime-v113.mjs --check outputs/qa-asset-raccords-20261120/runtime-inputs.candidate.json 2>&1 | tee outputs/qa-asset-raccords-20261120/runtime-reproduction.log
+          node scripts/check-hunt-integration-source-v112.mjs --current 2>&1 | tee outputs/qa-asset-raccords-20261120/current-source-check.log
+          git diff --exit-code -- docs/qa/current-integration-20261103/runtime-inputs.json docs/qa/current-integration-20261208/
+      - name: State the generation-only qualification boundary
+        if: ${{ env.RUNTIME_CANDIDATE_ONLY == 'true' }}
+        run: >-
+          echo 'CANDIDATE ONLY: the official inventory was generated and reproduced on this exact commit.
+          Its artifact still requires independent review and admission. No browser, build, gameplay, artistic or global PR qualification is claimed.'
       - name: Preserve the official bytes, generator receipt and materialization pins
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: asset-raccords-runtime-${{ github.event.pull_request.head.sha || github.sha }}
-          path: outputs/qa-asset-raccords-20261120/
+          path: |
+            outputs/qa-asset-raccords-20261120/
+            outputs/qa-bible-final-20261203/runtime-materialization.json
           if-no-files-found: error
           retention-days: 30
       - name: Require the committed current inventory to match the official generator
-        if: ${{ !cancelled() && steps.candidate.outcome == 'success' }}
-        run: node scripts/snapshot-runtime-v113.mjs --check docs/qa/current-integration-20261103/runtime-inputs.json
+        if: ${{ !cancelled() && steps.candidate.outcome == 'success' && env.RUNTIME_CANDIDATE_ONLY != 'true' }}
+        run: node scripts/snapshot-runtime-v113.mjs --check docs/qa/current-integration-20261208/runtime-inputs.json
 
   verify:
+    if: ${{ !(github.event_name == 'push' && (github.ref == 'refs/heads/qualification/runtime-candidate-20261208' || github.ref == 'refs/heads/qualification/runtime-candidate-20261209-consolidation-25')) && !(github.event_name == 'workflow_dispatch' && inputs.candidate_only) }}
     name: Equipment continuity, physical support bindings and native browser evidence
     runs-on: ubuntu-24.04
     timeout-minutes: 45
@@ -106,7 +196,17 @@ jobs:
           sparse-checkout: |
             /*
             !/*/
+            /desktop/
+            /public/game/customisation/biomasks/rig-heads/
+            /public/game/interface/v200/
             /app/
+            /dlc/predator-badlands/runtime/new-backdrops.json
+            /dlc/predator-badlands/runtime/tests/test_codex_player.py
+            /dlc/predator-badlands/runtime/tests/test_player.py
+            /docs/BADLANDS_PRODUCTION_20261209.json
+            /docs/BADLANDS_REFERENCES_20261209.md
+            /public/game/badlands-codex-20261209/amber-cave.png
+            /content/the-pit/les-masques-brises/poses.v209.json
             /tests/
             /scripts/
             /build/
@@ -115,16 +215,26 @@ jobs:
             /.github/workflows/
             /docs/
             /public/**/manifest.json
+            /content/the-pit/les-masques-brises/poses.v209.json
+            /public/game/the-pit/campaign-rivals/
+            /public/game/customisation/biomasks/rig-heads/classic-reference.webp
+            /public/game/interface/v200/wheel.webp
+            /public/game/interface/v200/actions/examiner.webp
+            /public/game/interface/v200/actions/suivre.webp
+            /public/game/interface/v200/frame.webp
+            /public/game/interface/v200/actions/partir.webp
+            /production/CUSTOMISATION_INTEGRATION_20261203.inputs.json
+            /production/RUNTIME_REPLACEMENTS_20261203.json
       - name: Node 22
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22'
       - name: Materialize exact official current inputs
-        run: node scripts/materialize-asset-raccords-20261120.mjs runtime
+        run: node scripts/materialize-bible-runtime-20261203.mjs
       - name: Install the unchanged dependency lock without lifecycle scripts
         run: npm ci --ignore-scripts --no-audit --no-fund
       - name: Materialize only available V19 pairs and native adjacent-suite imagery
-        run: node scripts/materialize-asset-raccords-20261120.mjs catalogue
+        run: node scripts/materialize-current-prop-catalogue-20261203.mjs
       - name: Prepare exact GameClient resources without claiming a browser pass
         env:
           ASSET_RACCORDS_PREPARE_ONLY: '1'
@@ -149,6 +259,11 @@ jobs:
           tests/clan-war-gauntlets-v133.test.mjs
           tests/fixtures/environment-prop-raccord-contract-20261120.mjs
           scripts/materialize-asset-raccords-20261120.mjs
+          scripts/lib/native-rig-equipment-observation-20261208.mjs
+          scripts/lib/runtime-candidate-receipt-20261208.mjs
+          tests/runtime-candidate-receipt-20261208.test.mjs
+          scripts/materialize-current-prop-catalogue-20261203.mjs
+          tests/current-prop-catalogue-20261203.test.mjs
           scripts/qa-asset-raccords-browser-20261120.mjs
           scripts/qa-environment-prop-raccords-20261120.mjs
           tests/browser/asset-raccords-20261120.fixture.jsx
@@ -157,10 +272,13 @@ jobs:
         run: |
           set -o pipefail
           node --experimental-strip-types --test --test-reporter=spec --test-concurrency=1 \
+            tests/runtime-replacements-20261203.test.mjs \
+            tests/runtime-audio-mimicry-20261209.test.mjs \
             tests/homeworld-player-equipment-raccords-20261120.test.mjs \
             tests/environment-prop-raccords-20261120.test.mjs \
             tests/environment-prop-registry-v19.test.mjs \
             tests/environment-prop-catalogue-v19.test.mjs \
+            tests/current-prop-catalogue-20261203.test.mjs \
             tests/environment-prop-drawing.test.mjs \
             tests/homeworld-passage-v67.test.mjs \
             tests/homeworld-passage-persistence-v67.test.mjs \
@@ -168,6 +286,10 @@ jobs:
             tests/hunter-rig-origin.test.mjs \
             tests/clan-war-gauntlets-v133.test.mjs \
             2>&1 | tee outputs/qa-asset-raccords-20261120/native-regressions.log
+      - name: Materialize exact DLC inputs and every declared native PIT pack
+        run: |
+          node --test tests/dlc-build-inputs.test.mjs
+          node scripts/materialize-dlc-build-inputs.mjs
       - name: Build the actual Next production application
         run: npm run build:production
       - name: Smoke the compiled Next HTTP server and required resources
@@ -180,7 +302,7 @@ jobs:
       - name: Render actual rigid support plans and record flexible binding metadata separately
         if: ${{ !cancelled() && (steps.native_gameclient.outcome == 'success' || steps.native_gameclient.outcome == 'failure') }}
         run: node scripts/qa-environment-prop-raccords-20261120.mjs
-      - name: Reproduce the actual new regression assertions on the unchanged main baseline
+      - name: Replay the original 2026-11-20 regression recipe on its unchanged historical baseline
         if: ${{ !cancelled() && (steps.native_gameclient.outcome == 'success' || steps.native_gameclient.outcome == 'failure') }}
         run: node scripts/materialize-asset-raccords-20261120.mjs red-baseline
       - name: Fingerprint final source and reject tracked changes from verification
@@ -188,7 +310,7 @@ jobs:
         run: |
           node scripts/check-hunt-integration-source-v112.mjs --current
           git diff --exit-code
-      - name: Preserve raw receipts, expected baseline failures and original captures
+      - name: Preserve raw receipts, dated historical regression failures and original captures
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
@@ -196,5 +318,6 @@ jobs:
           path: |
             outputs/qa-asset-raccords-20261120/
             outputs/qa-environment-prop-raccords-20261120/
+            outputs/qa-bible-final-20261203/runtime-materialization.json
           if-no-files-found: error
           retention-days: 30

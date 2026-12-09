@@ -6,8 +6,10 @@
  * The campaign caller saves the roster and the clan-mark balance together.
  */
 import catalogue from "../data/companionCatalogueV56.json";
+import additionsV251 from "../data/houndCatalogueAdditionsV251.json";
 import residentArt from "../../../public/game/companions/actors-v1/manifest.json";
 import additionalResidentArt from "../data/residentHoundArtV147.json";
+import { huntHoundCatalogueAdditionsV1 } from "../huntHoundCatalogueV1";
 import type { ShipId } from "../shipCatalogue";
 import type { AnimalAppearance } from "./animalAppearance";
 import { companionResidencePresence, type CompanionCampaign } from "./companionResidence";
@@ -38,7 +40,15 @@ export interface HoundCatalogueEntryV147 {
   readonly alphaBounds: readonly [number, number, number, number];
 }
 
-export const HOUND_CATALOGUE_V147: readonly HoundCatalogueEntryV147[] = Object.freeze(catalogue.entries.map(entry => Object.freeze({
+// V251 adds editorial labels to the delivered 2010 identity, not another way
+// to register it. Its bitmap geometry and admission still come from the
+// validated hunt-support manifest, including when that delivery is absent.
+const deliveredHoundAdditions = huntHoundCatalogueAdditionsV1().map(entry => {
+  const editorial = additionsV251.entries.find(candidate => candidate.id === entry.id);
+  return editorial ? { ...entry, name: editorial.name, description: editorial.description } : entry;
+}).filter(entry => !catalogue.entries.some(existing => existing.id === entry.id));
+
+export const HOUND_CATALOGUE_V147: readonly HoundCatalogueEntryV147[] = Object.freeze([...catalogue.entries, ...deliveredHoundAdditions].map(entry => Object.freeze({
   id: entry.id, name: entry.name, description: entry.description, imagePath: entry.imagePath,
   facing: entry.facing === "right" ? "right" as const : "left" as const,
   width: entry.width, height: entry.height,

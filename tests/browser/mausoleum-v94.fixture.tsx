@@ -5,6 +5,7 @@ import { advanceHeritageLineageV152, receiveHeritageV152, sealHeritageTestamentV
 import { defaultSave, loadSaveWithStatus, replaceSaveWithStatus, writeSaveWithStatus } from '../../app/game/save';
 import { CHRONICLE_EVIDENCE, CHRONICLE_RITES, normalizeClanChronicle } from "../../app/game/systems/clanChronicle";
 import { createNurseryCampaign } from "../../app/game/systems/nurseryCampaign";
+import { rebindControlAction } from '../../app/game/systems/controlBindings';
 import type { MausoleumProgress } from '../../app/game/systems/mausoleum';
 
 type Event = { kind: 'write' | 'refused' | 'sound' | 'exit'; value?: unknown };
@@ -18,11 +19,20 @@ type Audit = {
 declare global { interface Window { __mausoleumAuditV94: Audit } }
 const fresh = () => {
   const save = defaultSave('2026-10-16T00:00:00.000Z');
-  return { ...save, settings: { ...save.settings, controlBindings: {
-    ...save.settings.controlBindings,
-    'hunt.moveLeft': ['KeyQ'], 'hunt.moveRight': ['KeyE', 'ArrowRight'],
-    'hunt.interact': ['KeyF'], 'hunt.pause': ['KeyP'],
-  } } };
+  let controlBindings = save.settings.controlBindings;
+  // Move the new vision shortcut first, then free E for the existing movement
+  // recipe. Every action keeps a valid binding through the real rebinding API.
+  const remaps = [
+    ['hunt.cycleVision', ['KeyL']], ['hunt.interact', ['KeyF']],
+    ['hunt.moveLeft', ['KeyQ']], ['hunt.moveRight', ['KeyE', 'ArrowRight']],
+    ['hunt.pause', ['KeyP']],
+  ] as const;
+  for (const [action, keys] of remaps) {
+    const result = rebindControlAction(controlBindings, action, keys);
+    if (!result.accepted) throw new Error(`Fixture control remap refused: ${JSON.stringify(result.issues)}`);
+    controlBindings = result.bindings;
+  }
+  return { ...save, settings: { ...save.settings, controlBindings } };
 };
 const lineageFixture = () => {
   const ancestor = defaultSave('2026-10-15T00:00:00.000Z');
@@ -65,8 +75,15 @@ function Fixture() {
         if (nextAncient) sessionStorage.setItem(ancientFixtureKey, 'yes');
         else sessionStorage.removeItem(ancientFixtureKey);
         audit.events = []; audit.failWrites = false;
-        const result = replaceSaveWithStatus(heir ? lineageFixture() : fresh(), window.localStorage, auditSaveKey);
+        const initialSave = heir ? lineageFixture() : fresh();
+        const result = replaceSaveWithStatus(initialSave, window.localStorage, auditSaveKey);
         if (!result.persisted) throw new Error('Fixture save initialization refused');
+        for (const [action, keys] of Object.entries(initialSave.settings.controlBindings)) {
+          const restored = result.save.settings.controlBindings[action as keyof typeof result.save.settings.controlBindings];
+          if (JSON.stringify(restored) !== JSON.stringify(keys)) {
+            throw new Error(`Fixture controls changed during campaign normalization: ${action}`);
+          }
+        }
         setSave(result.save); setPreview(nextPreview); setSuspended(false); setEpoch(value => value + 1);
       },
       suspend: setSuspended,

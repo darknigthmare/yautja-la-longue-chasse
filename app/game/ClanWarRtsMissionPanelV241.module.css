@@ -1,0 +1,13 @@
+.beacon { padding: .9rem; border: 1px solid #a48f5d80; background: linear-gradient(145deg, #293426, #172b23); }
+.heading { display: grid; gap: .35rem; }
+.heading h3 { margin: 0; color: #e6deba; }
+.heading span { font-size: .8rem; color: #efbe81; letter-spacing: .03em; }
+.beacon[data-signal=off] .heading span { color: #c1d69c; }
+.readings { display: grid; gap: .65rem; margin: 1rem 0; }
+.readings > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: .75rem; border-bottom: 1px solid #a4b29230; padding-bottom: .5rem; }
+.readings dt { color: #b7c5aa; font-size: .82rem; }
+.readings dd { margin: 0; color: #e5e4ce; font-size: .86rem; }
+.actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+.actions button { flex: 1 1 120px; }
+.ammunition { color: #c4cbb2; font-size: .82rem; line-height: 1.55; }
+.warning { border-left: 3px solid #d5ac71; background: #57422866; padding: .65rem .8rem; color: #ecd7ad; }

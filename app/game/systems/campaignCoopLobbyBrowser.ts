@@ -1,14 +1,16 @@
 import { withArchiveTransferLock } from "./archiveTransaction";
 import { loadCampaignSlots } from "./campaignSlots";
 import type { CampaignCoopExerciseCommand } from "./campaignCoopExercise";
+import { hostHandleRemoteV223, type CoopNetMessageV223, type CoopRemotePeerV223 } from "./campaignCoopNetV223";
 import {
-  advanceCampaignCoopLobby, CAMPAIGN_COOP_LOBBY_KEY, parseCampaignCoopLobby,
+  advanceCampaignCoopLobby, CAMPAIGN_COOP_LOBBY_KEY, campaignCoopRemoteCandidatesV223, parseCampaignCoopLobby,
   type CampaignCoopIdentity, type CampaignCoopLobby, type CampaignCoopLobbyCommand, type CampaignCoopLobbyResult,
 } from "./campaignCoopLobby";
 
 const ACTOR_KEY = "yautja-long-hunt.campaign-coop-tab";
 const INVITATION = /^[0-9a-f]{24}$/;
 const TAB_TOKEN = /^[0-9a-f]{64}$/;
+export const CAMPAIGN_COOP_CHANGED_V223 = "yautja-campaign-coop-changed-v223";
 
 interface LobbyCatalog {
   status?: string;
@@ -29,6 +31,17 @@ export function campaignCoopCandidates(catalog: LobbyCatalog | null) {
     (!slot.hardcoreV155 || slot.hardcoreV155 === "alive") &&
     (!slot.blackGodV162 || slot.blackGodV162 === "victory")
     ? [{ slotId: slot.id, ownerCreatedAt: slot.ownerCreatedAt, hunterName: slot.hunterName || "Chasseur sans nom" }] : []);
+}
+
+/** Le choix d'une sauvegarde reste local ; le roster inclut les sièges distants reconnus par l'hôte. */
+export function campaignCoopRosterCandidatesV223(catalog: LobbyCatalog | null, room: CampaignCoopLobby | null) {
+  const local = campaignCoopCandidates(catalog);
+  return [...local, ...campaignCoopRemoteCandidatesV223(room).filter(remote =>
+    !local.some(owner => owner.slotId === remote.slotId && owner.ownerCreatedAt === remote.ownerCreatedAt))];
+}
+
+function notifyCampaignCoopChangedV223() {
+  window.dispatchEvent(new Event(CAMPAIGN_COOP_CHANGED_V223));
 }
 
 type RoomSnapshot = { room: CampaignCoopLobby | null; unavailable: boolean };
@@ -109,12 +122,14 @@ export async function actOnBrowserCampaignCoopLobby(action: BrowserCampaignCoopA
       if (snapshot.unavailable) return { ok: false, reason: "unavailable" };
       const catalog = loadCampaignSlots(window.localStorage);
       if (catalog.status !== "ready" || catalog.workspaceRecoveryAvailable) return { ok: false, reason: "owner" };
-      const result = advanceCampaignCoopLobby(snapshot.room, command, actorProof, campaignCoopCandidates(catalog), Date.now());
+      const result = advanceCampaignCoopLobby(snapshot.room, command, actorProof,
+        campaignCoopRosterCandidatesV223(catalog, snapshot.room), Date.now());
       if (!result.ok) return result;
       const serialized = JSON.stringify(result.room);
       window.localStorage.setItem(CAMPAIGN_COOP_LOBBY_KEY, serialized);
-      return window.localStorage.getItem(CAMPAIGN_COOP_LOBBY_KEY) === serialized
-        ? result : { ok: false, reason: "unavailable" };
+      if (window.localStorage.getItem(CAMPAIGN_COOP_LOBBY_KEY) !== serialized) return { ok: false, reason: "unavailable" };
+      notifyCampaignCoopChangedV223();
+      return result;
     });
     return locked.acquired
       ? { ...locked.value, actorProof, inviteCode: locked.value.ok ? inviteCode : undefined }
@@ -122,4 +137,40 @@ export async function actOnBrowserCampaignCoopLobby(action: BrowserCampaignCoopA
   } catch {
     return { ok: false, reason: "unavailable" };
   }
+}
+
+/**
+ * V223 : l'hôte applique un message reçu d'un invité distant au salon de ce navigateur, sous le même verrou
+ * d'archive que les actions locales. Renvoie l'état du pair et la réponse à lui envoyer.
+ */
+export async function applyRemoteToBrowserLobbyV223(peer: CoopRemotePeerV223, raw: string):
+  Promise<{ peer: CoopRemotePeerV223; reply: CoopNetMessageV223 | null }> {
+  try {
+    if (!browserCampaignCoopAvailable()) return { peer, reply: null };
+    const actorProof = await browserCampaignCoopActor();
+    if (!actorProof) return { peer, reply: null };
+    const locked = await withArchiveTransferLock(() => {
+      const snapshot = readBrowserCampaignCoopLobby();
+      if (snapshot.unavailable || snapshot.room?.host.proof !== actorProof) return { peer, reply: null };
+      const catalog = loadCampaignSlots(window.localStorage);
+      const owners = campaignCoopCandidates(catalog);
+      const out = hostHandleRemoteV223(snapshot.room, peer, raw, owners, Date.now());
+      if (out.room && out.room !== snapshot.room) {
+        const serialized = JSON.stringify(out.room);
+        window.localStorage.setItem(CAMPAIGN_COOP_LOBBY_KEY, serialized);
+        if (window.localStorage.getItem(CAMPAIGN_COOP_LOBBY_KEY) !== serialized) return { peer, reply: null };
+        notifyCampaignCoopChangedV223();
+      }
+      return { peer: out.peer, reply: out.reply };
+    });
+    return locked.acquired ? locked.value : { peer, reply: null };
+  } catch {
+    return { peer, reply: null };
+  }
+}
+
+/** V223 : empreinte d'un code d'invitation saisi par un invité distant (même format que le salon local). */
+export async function campaignCoopInvitationHashV223(code: string): Promise<string | null> {
+  const clean = code.toLowerCase().replace(/[\s-]/g, "");
+  return INVITATION.test(clean) ? hash(clean) : null;
 }

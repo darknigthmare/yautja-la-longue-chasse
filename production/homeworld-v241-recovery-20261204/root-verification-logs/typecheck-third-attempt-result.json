@@ -1,0 +1,16 @@
+{
+  "command": [
+    "node",
+    "--max-old-space-size=2560",
+    "--max-semi-space-size=8",
+    "--optimize-for-size",
+    "node_modules/typescript/bin/tsc",
+    "--noEmit",
+    "--incremental",
+    "false",
+    "--extendedDiagnostics"
+  ],
+  "exitCode": -9,
+  "durationSeconds": 33.073,
+  "maxRssKiB": 2059200
+}

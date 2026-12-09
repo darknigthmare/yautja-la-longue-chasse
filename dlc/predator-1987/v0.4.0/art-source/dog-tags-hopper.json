@@ -1,0 +1,43 @@
+{
+  "id": "dog-tags-hopper",
+  "generator": "OpenAI image_gen builtin",
+  "createdAt": "2026-12-05",
+  "prompt": "Create one independent transparent 2D inventory prop sprite of the military identification tag found by Dutch in Predator (1987). Image one is the actual close-up reference and controls object shape and metal surface. Image two is only the existing game's realistic painted finish, not content. A single small rounded rectangle dog tag lying at the same slight diagonal, dark black rubber perimeter, dulled silver metal, a short loop of small round bead chain attached at its right end. Copy the shallow stamped line layout and the visibly legible HOPPER surname; all other tiny indistinct characters should remain faint and illegible rather than inventing personal numbers. Keep the dark reddish brown grime and weathering of the film prop in a restrained way. Show the tag only, with no hand, fingers, glove, body or background. Mild even lighting, full tag and entire short chain inside wide margins. No extra duplicated tags, large title or logo, ground, cast shadow or scenery. True transparent background.",
+  "transparentRequested": true,
+  "references": [
+    {
+      "role": "film-screencap",
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-097.jpg",
+      "sha256": "2b7132b08665d0c8ee2381a8a70133ab1cfc5be7943095166a55a13b995d6883"
+    },
+    {
+      "role": "existing-game-asset-style-reference",
+      "url": "../assets/trap-net.png",
+      "sha256": "b968c317307a39a78d2971296fa11044b500408add8dc80d993ab5215b7b4a50"
+    }
+  ],
+  "file": "assets/dog-tags-hopper.png",
+  "generatedSourceBasename": "exec-66ea746e-dc7f-4a0c-891f-1a3ff10fc8b6.png",
+  "sha256": "5629f9335f0742724aee4e3028040cbf9da4cedde2c576750b504c2e461bad89",
+  "width": 1774,
+  "height": 887,
+  "alphaExtrema": [
+    0,
+    255
+  ],
+  "bounds": {
+    "x": 355,
+    "y": 216,
+    "width": 1049,
+    "height": 471
+  },
+  "reviewStatus": "reference-guided-candidate",
+  "humanValidated": false,
+  "frames": 1,
+  "pixelEdits": [],
+  "limitations": [
+    "Projection de jeu reconstruite; détails hors champ et disposition complète non certifiés 1:1.",
+    "Pose fixe; aucun mouvement dessiné image par image."
+  ],
+  "label": "Hopper — plaque d’identification"
+}

@@ -4,6 +4,8 @@
 
 **Avenant de la bible de campagne — 7 décembre 2026. Statut : CONCEPTION DÉTAILLÉE / non livré en jeu par cet avenant.**
 
+**Opération transversale R7 — 8 décembre 2026 :** [parcours détaillé](INT01-EXPEDITION-GROTTE-PISTE-SECOURS-R7-20261208.md) développant une annexe originale des Grottes Thermiques sur trois niveaux, avec pistes, voies alternatives, secours et retour chargé. Huit moments jouables, trois approches, quatre issues et six tâches d’intégration appliquent les contrats des cycles ; ils restent à produire et ne remplacent aucun résultat natif ni mission historique. [Lot commun](LOT-PARALLELE-INTEGRATION-INT01-INT02-INT03-R7-20261208.md).
+
 > **Périmètre et priorité.** Une planète est un territoire à explorer par routes et profondeurs réelles ; la découverte n'a de valeur que si son accès, son risque et son retour sont joués.
 
 **Sources et points de raccord à vérifier lors de l'implémentation :** [ExplorationMap.tsx](../../../app/game/ExplorationMap.tsx) · [ExpansionExplorationMap.tsx](../../../app/game/ExpansionExplorationMap.tsx) · [HOMEWORLD-CODEX-V64.md](../../../docs/HOMEWORLD-CODEX-V64.md) · [BIBLE_DE_CAMPAGNE.md](../../../docs/campagne/BIBLE_DE_CAMPAGNE.md). Ce sont des points d'entrée, pas des preuves d'achèvement de toutes les exigences ci-dessous.

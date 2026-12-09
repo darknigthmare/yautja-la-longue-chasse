@@ -1,0 +1,267 @@
+{
+  "schema": "yautja.amengi-production-v2.calibration.v1",
+  "date": "2026-12-09",
+  "coordinateSpace": "original image pixels; production-v2 WebP uses identical canvas dimensions",
+  "method": "Manual visual landmarks and alpha>=16 bounds. Scale corrections estimate matching skull/torso scale against the existing master; they are artistic calibration values, not anatomical measurements.",
+  "formula": "renderScale=actor.height/referenceBodyHeight; draw origin=actor position minus pivot*renderScale. referenceBodyHeight=masterBodyHeightPx/scaleCorrection. Do not normalize each pose to alpha bounds or to current crouched bodyHeightPx.",
+  "precisionNote": "bodyTopY and pivotX are manual landmarks, approximately +/-12px. Scale corrections are approximate; runtime review remains necessary. The deepest foot tip defines feetY. Perspective rear feet can sit a few pixels higher.",
+  "masters": [
+    {
+      "id": "AME-P01",
+      "bodyTopY": 39,
+      "feetY": 1505,
+      "pivotX": 510,
+      "bodyHeightPx": 1466,
+      "referenceBodyHeight": 1466,
+      "pivot": {
+        "x": 510,
+        "y": 1505
+      },
+      "coordinateSpace": "source-png-1024x1536",
+      "runtimeMasterExportScale": 0.75,
+      "scaleCorrection": 1
+    },
+    {
+      "id": "AME-P03",
+      "bodyTopY": 38,
+      "feetY": 1511,
+      "pivotX": 510,
+      "bodyHeightPx": 1473,
+      "referenceBodyHeight": 1473,
+      "pivot": {
+        "x": 510,
+        "y": 1511
+      },
+      "coordinateSpace": "source-png-1024x1536",
+      "runtimeMasterExportScale": 0.75,
+      "scaleCorrection": 1
+    },
+    {
+      "id": "AME-P05",
+      "bodyTopY": 56,
+      "feetY": 1507,
+      "pivotX": 495,
+      "bodyHeightPx": 1451,
+      "referenceBodyHeight": 1451,
+      "pivot": {
+        "x": 495,
+        "y": 1507
+      },
+      "coordinateSpace": "source-png-1024x1536",
+      "runtimeMasterExportScale": 0.75,
+      "scaleCorrection": 1
+    },
+    {
+      "id": "AME-I02",
+      "bodyTopY": 66,
+      "feetY": 1505,
+      "pivotX": 440,
+      "bodyHeightPx": 1439,
+      "referenceBodyHeight": 1439,
+      "pivot": {
+        "x": 440,
+        "y": 1505
+      },
+      "coordinateSpace": "source-png-1024x1536",
+      "runtimeMasterExportScale": 0.75,
+      "scaleCorrection": 1
+    }
+  ],
+  "assets": [
+    {
+      "id": "AME-P01-attack-telegraph",
+      "sourceCharacterId": "AME-P01",
+      "bodyTopY": 67,
+      "feetY": 1479,
+      "pivotX": 500,
+      "scaleCorrection": 0.9,
+      "reviewNotes": [
+        "Knife raised in the original near hand; free claw balances the compressed stance.",
+        "Statue-derived skull, hood, layered olive shell and strapped gear retained."
+      ],
+      "pivot": {
+        "x": 500,
+        "y": 1479
+      },
+      "bodyHeightPx": 1412,
+      "referenceBodyHeight": 1628.889
+    },
+    {
+      "id": "AME-P01-attack-impact",
+      "sourceCharacterId": "AME-P01",
+      "bodyTopY": 291,
+      "feetY": 1342,
+      "pivotX": 440,
+      "scaleCorrection": 0.96,
+      "reviewNotes": [
+        "Original knife delivered forward/down in a low lunge; the free hand is drawn back.",
+        "Both feet and blade tip visible. Crouch must remain lower than the master; do not fit to alpha height."
+      ],
+      "pivot": {
+        "x": 440,
+        "y": 1342
+      },
+      "bodyHeightPx": 1051,
+      "referenceBodyHeight": 1527.083
+    },
+    {
+      "id": "AME-P03-attack-telegraph",
+      "sourceCharacterId": "AME-P03",
+      "bodyTopY": 127,
+      "feetY": 1469,
+      "pivotX": 520,
+      "scaleCorrection": 0.95,
+      "reviewNotes": [
+        "Corrected second attempt: hook stays in the original far arm on image-right; near arm stays empty.",
+        "Boss-derived eyes/forward skull, rib structure, backpack, ropes and relics retained.",
+        "Backpack has only 8px of visible left margin, without visible clipping."
+      ],
+      "pivot": {
+        "x": 520,
+        "y": 1469
+      },
+      "bodyHeightPx": 1342,
+      "referenceBodyHeight": 1550.526
+    },
+    {
+      "id": "AME-P03-attack-impact",
+      "sourceCharacterId": "AME-P03",
+      "bodyTopY": 301,
+      "feetY": 1464,
+      "pivotX": 455,
+      "scaleCorrection": 1.02,
+      "reviewNotes": [
+        "Corrected second attempt: hook in the original far arm, delivered low-right; empty near hand retained.",
+        "Body top excludes the higher backpack; compact completed strike, no separate victim or hit effect."
+      ],
+      "pivot": {
+        "x": 455,
+        "y": 1464
+      },
+      "bodyHeightPx": 1163,
+      "referenceBodyHeight": 1444.118
+    },
+    {
+      "id": "AME-P05-attack-telegraph",
+      "sourceCharacterId": "AME-P05",
+      "bodyTopY": 132,
+      "feetY": 1444,
+      "pivotX": 500,
+      "scaleCorrection": 0.93,
+      "reviewNotes": [
+        "Repaired shell shield pulled close to chest in far arm; original short hooked cleaver retained in near hand.",
+        "Yellow organic eyes, vertical living head ridges, patched armor and ochre cloth retained."
+      ],
+      "pivot": {
+        "x": 500,
+        "y": 1444
+      },
+      "bodyHeightPx": 1312,
+      "referenceBodyHeight": 1560.215
+    },
+    {
+      "id": "AME-P05-attack-impact",
+      "sourceCharacterId": "AME-P05",
+      "bodyTopY": 340,
+      "feetY": 1298,
+      "pivotX": 455,
+      "scaleCorrection": 1.23,
+      "reviewNotes": [
+        "Shield driven forward-right; near arm retains cleaver low and back.",
+        "Image was authored at a smaller character scale to fit shield reach; supplied scale correction prevents shrinking in gameplay.",
+        "Head top excludes the raised shield rim."
+      ],
+      "pivot": {
+        "x": 455,
+        "y": 1298
+      },
+      "bodyHeightPx": 958,
+      "referenceBodyHeight": 1179.675
+    },
+    {
+      "id": "AME-I02-attack-telegraph",
+      "sourceCharacterId": "AME-I02",
+      "bodyTopY": 288,
+      "feetY": 1340,
+      "pivotX": 480,
+      "scaleCorrection": 1.18,
+      "reviewNotes": [
+        "Both hands retract the original spear, aimed up-right. Red tabard, copper armor, long neck and amber eyes retained.",
+        "Spear tips fully in frame. Authoring scale compensation excludes the spear from body sizing."
+      ],
+      "pivot": {
+        "x": 480,
+        "y": 1340
+      },
+      "bodyHeightPx": 1052,
+      "referenceBodyHeight": 1219.492
+    },
+    {
+      "id": "AME-I02-attack-impact",
+      "sourceCharacterId": "AME-I02",
+      "bodyTopY": 429,
+      "feetY": 1187,
+      "pivotX": 355,
+      "scaleCorrection": 1.35,
+      "reviewNotes": [
+        "Forward hand and spear are extended into a low lunge; two-handed grip retained.",
+        "Frame has a smaller full-body drawing to contain spear reach. Manual compensation restores body scale; crouched stance remains lower.",
+        "No complete animation or exact rig continuity is claimed for these independently generated key poses."
+      ],
+      "pivot": {
+        "x": 355,
+        "y": 1187
+      },
+      "bodyHeightPx": 758,
+      "referenceBodyHeight": 1065.926
+    },
+    {
+      "id": "AME-PROP-RESTRAINT-RELAY",
+      "feetY": 1505,
+      "pivotX": 512,
+      "bodyTopY": 31,
+      "recommendedSceneWidth": 85,
+      "reviewNotes": [
+        "Single upright relay with paired prongs, enclosed amber core, access latch, paired conduits and three-foot base.",
+        "Original project prop; no canonical technological claim. It is taller/slimmer than the initial waist-high aspiration; size from measured silhouette."
+      ],
+      "pivot": {
+        "x": 512,
+        "y": 1505
+      },
+      "bodyHeightPx": 1474
+    },
+    {
+      "id": "AME-PROP-ANCESTRAL-RELIQUARY",
+      "feetY": 894,
+      "pivotX": 768,
+      "bodyTopY": 186,
+      "recommendedSceneWidth": 130,
+      "reviewNotes": [
+        "Closed lid, three locking latches and side memory fitting clearly visible.",
+        "No mask, skull, interior contents or false Alpha replica is depicted. Original project container."
+      ],
+      "pivot": {
+        "x": 768,
+        "y": 894
+      },
+      "bodyHeightPx": 708
+    },
+    {
+      "id": "AME-PROP-PARIAH-CISTERN",
+      "feetY": 1001,
+      "pivotX": 768,
+      "bodyTopY": 34,
+      "recommendedSceneWidth": 210,
+      "reviewNotes": [
+        "Repaired seam, clamps, salt stains, valve, outlet, wrapped pipe and feet are visible.",
+        "Original project prop; source depicts a closed repaired state. Repair/disabled gameplay changes are renderer state, not extra sprite frames."
+      ],
+      "pivot": {
+        "x": 768,
+        "y": 1001
+      },
+      "bodyHeightPx": 967
+    }
+  ]
+}

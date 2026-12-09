@@ -1,0 +1,274 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-05",
+  "lot": "customisation-lot15",
+  "reviewer": "independent body/source agent; not the Net Gun generator",
+  "scope": "Read-only comparison of one native arsenal PNG with the complete central primary source figure. No pixel edit, regeneration or catalogue mutation.",
+  "status": "independent-review-complete",
+  "recommendedDisposition": "retain-as-generated-unvalidated-with-documented-deviations",
+  "canonicalFidelity": "not-certified-1-to-1",
+  "humanArtisticValidation": false,
+  "source": {
+    "page": "https://ophionstudios.artstation.com/projects/ob43oB",
+    "title": "Ophion Studios — Predator HG Hunter Weapons",
+    "primaryFile": {
+      "path": "/tmp/lot15-arsenal/ophion-studios-netgun-thecnical-03.jpg",
+      "bytes": 459588,
+      "sha256": "25305c19480c7c1689d956ea71143751a5c764218b9a3409f280ceab41c5864b",
+      "size": [
+        1920,
+        1080
+      ],
+      "mode": "RGB"
+    },
+    "exactFigure": "Central complete exterior view in ophion-studios-netgun-thecnical-03.jpg. Left and right angled figures are not merged.",
+    "supportingFile": {
+      "path": "/tmp/lot15-arsenal/ophion-studios-netgun-thecnical-02.jpg",
+      "bytes": 448335,
+      "sha256": "8f9a0870896f33ee10cf4b50d58101a1c297757d6a3184c1d7367ae32edcfaa1",
+      "size": [
+        1920,
+        1080
+      ],
+      "mode": "RGB"
+    },
+    "supportRole": "Reverse view inspected only to confirm model identity and rear structure; it does not establish a second generated angle."
+  },
+  "native": {
+    "path": "/workspace/scratch/4dc85fec7c5a/yautja/public/assets/produced-arsenal/net-gun-phg.png",
+    "bytes": 2481756,
+    "sha256": "811b1de87eec14b3e34dc4a4f88e94499983bc6924a23e56abd7a97feeacf5f4",
+    "size": [
+      1024,
+      1536
+    ],
+    "mode": "RGBA",
+    "alphaRange": [
+      0,
+      254
+    ],
+    "alphaZeroPixels": 767018,
+    "alphaOnePixels": 5937,
+    "alphaCorePixels": 791467,
+    "alphaAtLeast8Bounds": [
+      176,
+      26,
+      847,
+      1487
+    ],
+    "alphaAtLeast128Bounds": [
+      177,
+      27,
+      846,
+      1486
+    ],
+    "borderAlphaMax": 1
+  },
+  "visualFindings": {
+    "completeness": "Top dome, both side fixtures, the full cylinder/coil band, five long front reliefs and the lower rim remain inside the canvas. No major silhouette clipping is visible.",
+    "identityAndPerspective": "The principal exterior view and asymmetry match the central source: two left-side round hinge/pivot details, two right-side projecting conical fittings, rounded upper shell and tapered lower housing. No copied reverse plate or additional weapon is visible.",
+    "materials": "Dark worn metal, greenish oxidized accents and copper-colored cylinders preserve the material family shown in the source.",
+    "observedDeviations": [
+      "The lower housing looks slightly more elongated and narrow, with a more regular taper; exact proportion equivalence has not been established.",
+      "Cylinder spacing, coil definition, side fittings and the five lower reliefs are regularized or sharpened.",
+      "Wear, scratches and green patina are redistributed; the copper band is warmer and more reflective and the contrast is recomposed."
+    ],
+    "missingOrAdded": "No obvious major assembly absent from the source exterior view is added or omitted. Reverse mechanisms and moving parts are not certified by this single view.",
+    "releaseScope": "One static source-guided PHG model view only; no new animation, angle coverage, hand grip, gameplay mechanics or 1:1 approval is established."
+  },
+  "alphaReview": {
+    "boundsConvention": "[left, top, right-exclusive, bottom-exclusive]",
+    "significantAlphaThreshold": 8,
+    "significantMarginsPixels": {
+      "left": 176,
+      "top": 26,
+      "right": 177,
+      "bottom": 49
+    },
+    "solidSilhouetteContained": true,
+    "borderAlphaMax": 1,
+    "rawPreviewObservation": "view_image displays a gray RGB halo around the model. Read-only RGBA probes at visible halo locations show alpha 0, so those sampled colors do not represent an opaque background.",
+    "haloProbes": [
+      {
+        "xy": [
+          50,
+          500
+        ],
+        "rgba": [
+          25,
+          23,
+          22,
+          0
+        ]
+      },
+      {
+        "xy": [
+          110,
+          500
+        ],
+        "rgba": [
+          60,
+          56,
+          54,
+          0
+        ]
+      },
+      {
+        "xy": [
+          160,
+          500
+        ],
+        "rgba": [
+          113,
+          107,
+          102,
+          0
+        ]
+      },
+      {
+        "xy": [
+          900,
+          800
+        ],
+        "rgba": [
+          13,
+          11,
+          10,
+          0
+        ]
+      },
+      {
+        "xy": [
+          200,
+          1400
+        ],
+        "rgba": [
+          26,
+          25,
+          23,
+          0
+        ]
+      },
+      {
+        "xy": [
+          512,
+          10
+        ],
+        "rgba": [
+          75,
+          72,
+          70,
+          0
+        ]
+      },
+      {
+        "xy": [
+          512,
+          1510
+        ],
+        "rgba": [
+          25,
+          23,
+          21,
+          0
+        ]
+      },
+      {
+        "xy": [
+          1000,
+          1500
+        ],
+        "rgba": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    "nativeResiduals": "5,937 pixels have alpha 1; border maximum is 1. These native residuals are retained unchanged.",
+    "browserCompositing": "Final Chromium proof inspected on checkerboard, light and dark backgrounds: the complete model composes without a visible gray halo. Final capture SHA-256 and scope are recorded in browserReview."
+  },
+  "browserReview": {
+    "date": "2026-12-05",
+    "status": "no-new-blocking-visual-defect-observed",
+    "readOnlyImageReview": true,
+    "verification": {
+      "path": "production/customisation-lot15/browser/verification.json",
+      "status": "PASS",
+      "scenarios": 19,
+      "framingMeasurements": 36,
+      "framingComparisons": 1,
+      "browserErrors": 0,
+      "missingAssets": 0
+    },
+    "hashesStableDuringFinalRead": true,
+    "captures": [
+      {
+        "file": "native-alpha-compositing.png",
+        "sha256": "f855e3128ea5162fcbd9e74bfdbce576a87052523a3ebaa0820346d2840cb7a4",
+        "bytes": 1075297,
+        "dimensions": [
+          1600,
+          1040
+        ],
+        "path": "production/customisation-lot15/browser/native-alpha-compositing.png",
+        "review": "Already inspected on checkerboard, light and dark backgrounds; unchanged SHA-256 confirmed after final browser rerun."
+      },
+      {
+        "file": "preview-framing-comparison.png",
+        "sha256": "348f1d35d54cf5e6e5636c2243f10ee140cd4d441a8778bea866a5e6b39a8b90",
+        "bytes": 161673,
+        "dimensions": [
+          680,
+          532
+        ],
+        "path": "production/customisation-lot15/browser/preview-framing-comparison.png",
+        "review": "Corrected final image reopened and inspected. Left uses the real former customization size min(88%, 440px), right uses explicit contain."
+      },
+      {
+        "file": "framing-netgun-mobile.png",
+        "sha256": "2d7ee16801cd2cf489ffa2d73e1df5cdc0fdbd090f4793efa3e031dd61f42ee2",
+        "bytes": 65278,
+        "dimensions": [
+          366,
+          636
+        ],
+        "path": "production/customisation-lot15/browser/framing-netgun-mobile.png",
+        "review": "SHA-256 changed after rerun, so this final file was reopened and inspected individually."
+      }
+    ],
+    "findings": [
+      "The single native PHG Net Gun is shown completely on checkerboard, light and dark backgrounds, with no visible gray RGB halo or opaque background.",
+      "The corrected comparison shows the full hunter in the previous sizing mode, with the long spear cropped by the right frame boundary. The contain mode keeps the complete hunter and visible spear tip inside its frame.",
+      "The mobile preview shows the complete hunter, visible Net Gun near the hip, and contained bow/wrist blades. No broken image or new anatomical duplication is visible."
+    ],
+    "correctedComparison": {
+      "previousSize": "min(88%, 440px)",
+      "currentSize": "100%",
+      "previousMode": "none",
+      "currentMode": "contain",
+      "oldOversevereComparisonSha256": "b24e04de694dec7bb245b3348a4bc5df71bd5861924d81547318b11f79fe2713",
+      "note": "Two real production component modes inside the QA fixture, using the old customization size for an honest comparison. This is not a full GameClient page before/after screenshot."
+    },
+    "limitations": [
+      "Conservative framing leaves substantial empty space above the character and makes the equipped model small; the mobile screenshot cannot establish fine material or engraving fidelity at that scale.",
+      "The framing controls in the screenshot belong to the QA fixture. Full-page production layout, all responsive contexts and optimal frame filling are not established by these cropped component proofs.",
+      "This review does not certify canonical 1:1 art, a new animation, grip ergonomics, or additional view coverage."
+    ],
+    "changesByReviewer": {
+      "code": false,
+      "catalogues": false,
+      "images": false,
+      "tests": false,
+      "reviewReportOnly": true
+    }
+  },
+  "immutableHandling": {
+    "sourceImagesModified": false,
+    "nativePixelsModified": false,
+    "resized": false,
+    "cropped": false,
+    "regenerated": false
+  }
+}

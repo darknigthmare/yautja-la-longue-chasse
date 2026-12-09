@@ -11,9 +11,9 @@ import type { HunterAppearance, Loadout } from './types';
 import type { SceneAudioPort } from './systems/sceneAudio';
 import { useMenuGamepad } from './useMenuGamepad';
 import { PlanetArrivalAudio } from './systems/planetArrivalAudio';
-import { ARRIVAL_COMPLETION_SPRITES, ARRIVAL_SPRITES, arrivalImpactArtForBiome, carrierArtForShip, planetArtForDestination } from './systems/planetArrivalArt';
+import { ARRIVAL_COMPLETION_SPRITES, ARRIVAL_DESCENT_HEADINGS, ARRIVAL_POD_REAR_HEADING, ARRIVAL_SPRITES, arrivalImpactArtForBiome, carrierArtForShip, planetArtForDestination } from './systems/planetArrivalArt';
 import { ARRIVAL_STAGE, arrivalCarrierPose, arrivalFormationFlightPose, arrivalGroundCamera, arrivalInsertionShipPose,
-  arrivalShipGroundPose, arrivalSurfaceShipGeometry, attachmentToStage, fitArrivalStage } from './systems/planetArrivalSpatial';
+  arrivalShipGroundPose, arrivalSurfaceShipGeometry, arrivalPlanetFrame, arrivalPlanetLayoutFor, attachmentToStage, fitArrivalStage } from './systems/planetArrivalSpatial';
 import { ARRIVAL_CONTACT_MS, arrivalEffectsFrame, arrivalFormationSlots, arrivalHunterEgress,
   arrivalLightGradient, arrivalLighting, arrivalRgba, arrivalShipCloakFrame, arrivalShotLabel } from './systems/planetArrivalPresentation';
 import { arrivalBatchGroundFrame, arrivalBiomeFragments, arrivalFootContacts } from './systems/planetArrivalVfx';
@@ -402,6 +402,8 @@ export default function PlanetArrivalCinematic({ state, appearance, loadout, gau
     : arrivalShotLabel(shot.id, shot.label, insertion.method);
   const p = shot.progress;
   const progress = timeline.elapsedMs / PLANET_ARRIVAL_DURATION_MS;
+  const durationSeconds = PLANET_ARRIVAL_DURATION_MS / 1_000;
+  const elapsedSeconds = timeline.elapsedMs === PLANET_ARRIVAL_DURATION_MS ? durationSeconds : Math.floor(timeline.elapsedMs / 1_000);
   const landed = shot.id === 'landing' || shot.id === 'egress';
   const atmospheric = shot.id === 'atmosphere';
   const carrierVisible = shot.id === 'carrier' || shot.id === 'release' || shipInsertion && (shot.id === 'descent' || atmospheric);
@@ -425,15 +427,24 @@ export default function PlanetArrivalCinematic({ state, appearance, loadout, gau
   const carrierFacing = carrierArt.nose.x < carrierArt.tail.x ? -1 : 1;
   const carrierHeading = angleBetween({ x: carrierArt.tail.x * carrierFacing, y: carrierArt.tail.y },
     { x: carrierArt.nose.x * carrierFacing, y: carrierArt.nose.y }, carrierArt.width, carrierArt.height);
-  const carrierPose = shipInsertion ? arrivalInsertionShipPose(shot.id, motionReduced ? .5 : p)
+  const planetLayout = arrivalPlanetLayoutFor(state.runId);
+  const carrierPose = shipInsertion ? arrivalInsertionShipPose(shot.id, motionReduced ? .5 : p, planetLayout)
     : arrivalCarrierPose(shot.id, motionReduced ? .5 : p);
   const carrierRotation = carrierPose.angle - carrierHeading;
+  // The camera turns behind the craft after the cut to descent. The release jet,
+  // atmospheric shutter motion and grounded sockets retain their own measured views.
+  const rearMix = shot.id === 'descent' ? motionReduced ? Number(p >= .15) : smooth((p - .08) / .14) : 0;
+  const shipDescentMix = sources?.shipDescent && !failedAssets.includes(sources.shipDescent) ? rearMix : 0;
+  const podRearMix = sources?.podRear && !failedAssets.includes(sources.podRear) ? rearMix : 0;
+  const horizonView = planetLayout === 'horizon' && planetVisible && sources?.orbitalHorizon &&
+    !failedAssets.includes(sources.orbitalHorizon);
   const carrierPivot = { x: carrierFacing < 0 ? 1 - shipMotion.pivot.x : shipMotion.pivot.x, y: shipMotion.pivot.y };
   const dominantShipView = shipMotion.to && shipMotion.mix >= .5 ? shipMotion.to : shipMotion.from;
   const flightHeight = FLIGHT_WIDTH * ARRIVAL_SPRITES.podFlight.height / ARRIVAL_SPRITES.podFlight.width;
   const flightHeading = angleBetween(ARRIVAL_SPRITES.podFlight.tail, ARRIVAL_SPRITES.podFlight.nose,
     ARRIVAL_SPRITES.podFlight.width, ARRIVAL_SPRITES.podFlight.height);
   const planetArt = planetArtForDestination(state.destinationId);
+  const planetFrame = arrivalPlanetFrame(shot.id, p, motionReduced, planetLayout);
   // Reduced motion cuts directly to the grounded pose at the same impact cue.
   const surfaceContact = shot.id === 'egress' || (shot.id === 'landing' && p >= PLANET_ARRIVAL_CONTACT_PROGRESS);
   const doorOpen = shot.id === 'egress' ? motionReduced ? 1 : smooth(p / .28) : 0;
@@ -866,7 +877,10 @@ export default function PlanetArrivalCinematic({ state, appearance, loadout, gau
         <div className={styles.spaceBackdrop} aria-hidden="true">{layer(sources?.space, styles.cover, { opacity: .85,
           transform: motionReduced ? 'none' : `translate(${-Math.min(timeline.elapsedMs, 41_000) / 4_000}px, ${Math.min(timeline.elapsedMs, 41_000) / 8_000}px) scale(1.04)` })}</div>
         {!landed && !atmospheric && <div className={styles.orbitalLight} />}
-        {planetVisible && <div className={styles.planet} aria-hidden="true" style={{ left: motionReduced ? '70%' : percent(shot.id === 'descent' ? mix(73, 68, p) : 73), top: motionReduced ? '31%' : percent(shot.id === 'descent' ? mix(12, 3, p) : 12), width: motionReduced ? '55%' : percent(shot.id === 'descent' ? mix(56, 145, smooth(p)) : 56),
+        {horizonView && <div className={styles.orbitalHorizon} data-arrival-planet-layout={planetLayout}>
+          {layer(sources.orbitalHorizon, styles.cover, { transform: motionReduced ? undefined : `scale(${1 + .07 * planetFrame.width / 6200})` })}
+        </div>}
+        {planetVisible && !horizonView && <div className={styles.planet} aria-hidden="true" data-arrival-planet-layout={planetLayout} style={{ left: planetFrame.x, top: planetFrame.y, width: planetFrame.width,
           aspectRatio: planetArt ? planetArt.radiusX * planetArt.width / (planetArt.radiusY * planetArt.height) : 1 }}>
           {planetArt && sources?.planet && !failedAssets.includes(sources.planet) ? <svg className={styles.planetImage} data-arrival-planet-image={sources.planet}
             viewBox={`${(planetArt.center.x - planetArt.radiusX) * planetArt.width} ${(planetArt.center.y - planetArt.radiusY) * planetArt.height} ${2 * planetArt.radiusX * planetArt.width} ${2 * planetArt.radiusY * planetArt.height}`}
@@ -881,7 +895,7 @@ export default function PlanetArrivalCinematic({ state, appearance, loadout, gau
           data-arrival-ship-view-path={dominantShipView.path} data-arrival-ship-view-fallback={shipMotion.fallback}
           data-arrival-ship-view-calibration={dominantShipView.calibration}
           data-arrival-ship-view-pivot-x={carrierPivot.x} data-arrival-ship-view-pivot-y={carrierPivot.y}
-          style={{ left: carrierPose.x, top: carrierPose.y, width: CARRIER_WIDTH, height: carrierHeight,
+          style={{ left: carrierPose.x, top: carrierPose.y, width: CARRIER_WIDTH, height: carrierHeight, opacity: 1 - shipDescentMix,
           transformOrigin: `${carrierPivot.x * 100}% ${carrierPivot.y * 100}%`,
           transform: `translate(-${carrierPivot.x * 100}%,-${carrierPivot.y * 100}%) rotate(${carrierRotation}deg) scale(${carrierPose.scale})` }}>
           <div className={styles.carrierArt} style={{ transform: `scaleX(${carrierFacing})` }}>
@@ -893,8 +907,14 @@ export default function PlanetArrivalCinematic({ state, appearance, loadout, gau
             {anchor('carrier-pivot', shipMotion.pivot.x * CARRIER_WIDTH, shipMotion.pivot.y * carrierHeight)}
           </div>
         </div>}
+        {shipDescentMix > 0 && <div className={styles.carrier} data-arrival-dorsal-view={state.personalShipId}
+          style={{ left: carrierPose.x, top: carrierPose.y, width: CARRIER_WIDTH, height: CARRIER_WIDTH * 2 / 3,
+            opacity: shipDescentMix, transform: `translate(-50%,-50%) rotate(${carrierPose.angle - (ARRIVAL_DESCENT_HEADINGS[state.personalShipId] ?? 0)}deg) scale(${carrierPose.scale})` }}>
+          {layer(sources?.shipDescent, styles.fullAsset)}
+        </div>}
         {atmospheric && <div className={styles.atmosphere} style={{ backgroundColor: '#101923',
           backgroundImage: `linear-gradient(170deg,${arrivalRgba(lighting.haze, .5)},${arrivalRgba(lighting.fill, .18)} 65%,#060c12)` }}>
+          {layer(sources?.orbitalHorizon, styles.cover, { opacity: 1 - smooth(p / .5) })}
           {layer(sources?.clouds, styles.atmosphereClouds, { transform: motionReduced ? 'none' : `translate(${-p * 42}px, ${-p * 30}px) scale(1.15)` })}
           <div className={styles.atmosphereTint} style={{ background: `linear-gradient(180deg,${arrivalRgba(lighting.haze, .35)},${arrivalRgba(lighting.fill, .25)})` }} />
         </div>}
@@ -902,7 +922,7 @@ export default function PlanetArrivalCinematic({ state, appearance, loadout, gau
           const launchPose = arrivalCarrierPose('release', slot.delayMs / 8_000);
           const launchOrigin = attachmentToStage({ ...launchPose, angle: launchPose.angle - baseCarrierHeading },
             (baseCarrierArt.release.x - .5) * CARRIER_WIDTH * baseCarrierFacing, (baseCarrierArt.release.y - .5) * baseCarrierHeight);
-          const flightPose = arrivalFormationFlightPose(shot.id, motionReduced ? .5 : p, launchOrigin, slot.index, slot.delayMs);
+          const flightPose = arrivalFormationFlightPose(shot.id, motionReduced ? .5 : p, launchOrigin, slot.index, slot.delayMs, planetLayout);
           if (!flightPose.visible) return null;
           const releaseAge = p * 8_000 - slot.delayMs;
           const entry = arrivalPodEntryFrame(timeline.elapsedMs - slot.delayMs, motionReduced);
@@ -917,17 +937,22 @@ export default function PlanetArrivalCinematic({ state, appearance, loadout, gau
             data-arrival-pod-phase={entry.phase} data-arrival-pod-shutters={entry.shutters}
             data-arrival-pod-deployment={entry.shuttersOpen} data-arrival-pod-heat={entry.heat}
             data-arrival-pod-hull-heat={entry.hullHeat}
+            data-arrival-rear-view={podRearMix > 0 || undefined}
             style={{ left: flightPose.x, top: flightPose.y, width: FLIGHT_WIDTH, height: flightHeight,
               zIndex: shot.id === 'release' ? 3 : 5,
               transform: `translate(-50%,-50%) rotate(${rotation}deg) scale(${flightPose.scale})` }}>
             {shot.id === 'release' && !motionReduced && effect(slot, 'releaseJet', 'pod-tail', 180, clamp01(1 - releaseAge / 1_920))}
             {atmospheric && effect(slot, 'heatTrail', 'pod-nose', entry.trailWidth, entry.trailOpacity, entry.flutterScale)}
-            <div className={styles.podFlightImage} data-arrival-pod-assembly="true">
+            <div className={styles.podFlightImage} data-arrival-pod-assembly="true" style={{ opacity: 1 - podRearMix }}>
               {flightParts((part, panelRotation) => litLayer(part === 'core' && independentCore ? sources?.podFlightCore : sources?.podFlight,
                 styles.fullAsset, part === 'core' ? 'flight-pod' : `flight-pod-${part}`,
                 rotation + panelRotation, false, 32, 0, entry.hullHeat), entry.shuttersOpen, slot, independentCore)}
             </div>
-            {podGlow(slot, 'flight', entry.shuttersOpen)}
+            {podRearMix > 0 && <div className={styles.podRear} style={{ opacity: podRearMix,
+              transform: `rotate(${flightHeading - ARRIVAL_POD_REAR_HEADING}deg)` }}>
+              {layer(sources?.podRear, styles.fullAsset)}
+            </div>}
+            {podRearMix === 0 && podGlow(slot, 'flight', entry.shuttersOpen)}
             {atmospheric && <div className={styles.podBowShock} data-arrival-pod-bow-shock="true"
               style={{ left: ARRIVAL_SPRITES.podFlight.nose.x * FLIGHT_WIDTH,
                 top: ARRIVAL_SPRITES.podFlight.nose.y * flightHeight, opacity: entry.bowShockOpacity,
@@ -1011,8 +1036,8 @@ export default function PlanetArrivalCinematic({ state, appearance, loadout, gau
       </div>
 
       <footer className={styles.footer}>
-        <div className={styles.progressGroup}><div className={styles.progressLabels}><span>{shotLabel}</span><span>{Math.floor(timeline.elapsedMs / 1_000)} / 62 s</span></div>
-          <div className={styles.progressTrack} role="progressbar" aria-label="Progression de l’arrivée" aria-valuemin={0} aria-valuemax={62} aria-valuenow={Math.floor(timeline.elapsedMs / 1_000)}><span style={{ width: percent(progress * 100) }} />
+        <div className={styles.progressGroup}><div className={styles.progressLabels}><span>{shotLabel}</span><span>{elapsedSeconds.toLocaleString('fr-FR')} / {durationSeconds.toLocaleString('fr-FR')} s</span></div>
+          <div className={styles.progressTrack} role="progressbar" aria-label="Progression de l’arrivée" aria-valuemin={0} aria-valuemax={durationSeconds} aria-valuenow={elapsedSeconds}><span style={{ width: percent(progress * 100) }} />
             {PLANET_ARRIVAL_SHOTS.slice(1).map(item => <i key={item.id} style={{ left: percent(item.startMs / PLANET_ARRIVAL_DURATION_MS * 100) }} />)}</div>
           <p className={styles.assistiveNote} role="status" aria-live="polite">{error || (failedAssets.length ? 'Certains visuels sont indisponibles. Tu peux passer l’arrivée et rejoindre ta mission.' : motionReduced ? 'Mouvements réduits : tableaux fixes, durée et destination conservées.' : 'Échap : pause · Manette : naviguer et confirmer')}</p>
         </div>

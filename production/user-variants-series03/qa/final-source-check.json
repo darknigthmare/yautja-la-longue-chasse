@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "command": [
+    "python",
+    "scripts/build-user-variants-series03.py",
+    "--check"
+  ],
+  "exitCode": 0,
+  "seconds": 4.02,
+  "catalogueFileSha256": "1fc8eb4da1b544a162dfaf948ad35b6cc2db23fae561f6de0cc7c6a6508948b5",
+  "arsenalFileSha256": "272e6eecb00666ce65f6a04b474bfd59ed01287bd9488d36e220f3b0e0cb0bb5"
+}

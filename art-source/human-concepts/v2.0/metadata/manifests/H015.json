@@ -1,0 +1,21 @@
+{
+  "id": "H015",
+  "version": "2.0",
+  "generation_tool": "image_gen built-in",
+  "status": "complete",
+  "full_body": {
+    "path": "full_body/H015_full_body.png",
+    "width": 1024,
+    "height": 1536,
+    "bytes": 2169771,
+    "sha256": "72c0e19f4bfa6bd0c3f30be3ea1ba06a1da31ed114b72a1a18d93dfba46c889a"
+  },
+  "portrait": {
+    "path": "portraits/H015_portrait.png",
+    "width": 1254,
+    "height": 1254,
+    "bytes": 2347593,
+    "sha256": "d0ed5ffa3adf21f0721b18d4ddfc9a77f072d21c5c25e8e51936fb4e83034261"
+  },
+  "revision_files": []
+}

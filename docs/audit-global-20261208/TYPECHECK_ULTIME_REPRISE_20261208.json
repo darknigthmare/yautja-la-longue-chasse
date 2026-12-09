@@ -1,0 +1,37 @@
+{
+  "scope": "Latest V4/V15 integration, after the historical 65-root check. No whole repository or final GameClient typecheck is claimed.",
+  "huntCanvas": {
+    "status": "PASS",
+    "strict": true,
+    "typescript": "5.9.3",
+    "targets": [
+      "app/game/HuntCanvas.tsx"
+    ],
+    "sourceSha256": {
+      "app/game/HuntCanvas.tsx": "734e2a9ce23fe8d3009827081a5459d60fc19482b9b9334fc53a8e87ca2b3523"
+    },
+    "changedDuringCheck": [],
+    "sourceFiles": 1007,
+    "diagnostics": [],
+    "scope": "Strict syntax and semantics for the listed consolidation targets, resolving real dependencies. Not a complete repository tsc or production build."
+  },
+  "incompleteChecks": [
+    {
+      "targets": "11 new support and boarding modules",
+      "attempt": 1,
+      "exitCode": 137,
+      "diagnosticResult": null,
+      "status": "RESOURCE_LIMIT_NOT_A_PASS",
+      "log": "preuves-derniers-lots/typecheck-final-new-modules.log"
+    },
+    {
+      "targets": "11 new support and boarding modules",
+      "attempt": 2,
+      "exitCode": 137,
+      "diagnosticResult": null,
+      "status": "RESOURCE_LIMIT_NOT_A_PASS",
+      "log": "preuves-derniers-lots/typecheck-final-new-modules-isolated.log"
+    }
+  ],
+  "gameClient": "Changed by V15 after historical successful check; behavior qualified by native callback tests, not a fresh successful typecheck."
+}

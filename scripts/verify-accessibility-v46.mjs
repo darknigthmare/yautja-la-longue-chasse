@@ -25,7 +25,7 @@ function App(){
 }
 createRoot(document.getElementById('root')).render(<App/>);
 `;
-const bundle=await build({stdin:{contents:code,loader:'tsx',resolveDir:process.cwd()},bundle:true,write:false,outdir:'bundle',platform:'browser',format:'iife',jsx:'automatic',define:{'process.env.NODE_ENV':'"production"'},logLevel:'silent'});
+const bundle=await build({external:['/game/*'],stdin:{contents:code,loader:'tsx',resolveDir:process.cwd()},bundle:true,write:false,outdir:'bundle',platform:'browser',format:'iife',jsx:'automatic',define:{'process.env.NODE_ENV':'"production"'},logLevel:'silent'});
 const files=new Map(bundle.outputFiles.map(file=>['/'+path.basename(file.path),file.contents]));
 const html='<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="/stdin.css"><style>*{box-sizing:border-box}body{margin:0;background:#050706;color:#d9ccb0;font-family:Arial,sans-serif}button,input,select{font:inherit}</style><div id="root"></div><script src="/stdin.js"></script></html>';
 const server=http.createServer(async(req,res)=>{

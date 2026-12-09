@@ -1,0 +1,13 @@
+✔ LOT16 Super Colossus to Valkyrie removes the incompatible build before the fixed-study preview (15.485451ms)
+✔ LOT16 a lean Classic to Berserker PHG removes only its invalid build and preserves the exact identity (0.701387ms)
+✔ LOT16 every valid source anatomy and build gives the same PHG draft and normalized appearance (56.019857ms)
+✔ LOT16 a compatible powerful build survives PHG selection without acquiring a balanced study (0.697341ms)
+✔ LOT16 PHG, named profile and anatomy transitions stay exclusive through saved outfits and reload (5.438316ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1323.71933

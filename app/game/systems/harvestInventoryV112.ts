@@ -10,9 +10,19 @@ export interface ConservationJobV112 {
   id: string; specimenId: string; fromStage: SpecimenStageV112; toStage: SpecimenStageV112;
   unitsDone: number; unitsRequired: number; costPaid: number; status: "active" | "paused" | "completed";
 }
+/** Additive proof of one physical forging from a trophy-trade material reserve.
+ * Older V112 ledgers may have a reinforcedTool without this source receipt;
+ * retain them with unknown provenance rather than deleting an earned upgrade.
+ */
+export interface FieldToolForgeReceiptV1 {
+  version: 1;
+  clanId: "CL7" | "CL15";
+  materialUnits: 2;
+}
 export interface HarvestInventoryV112 {
   version: 1; specimens: FieldSpecimenV112[]; toolCondition: number;
   reinforcedTool?: true;
+  forgedToolReceiptV1?: FieldToolForgeReceiptV1;
   toolUseIds: string[]; jobs: ConservationJobV112[];
   settledEncounterRuns: Partial<Record<MissionId,number>>;
   archive: Array<{speciesId:string;partId:string;label:string;count:number;qualityTotal:number}>;
@@ -44,6 +54,13 @@ export function normalizeFieldSpecimenV112(raw:unknown): FieldSpecimenV112 | nul
       !id(raw.label) || !Number.isInteger(raw.quality) || !bounded(raw.quality,0,100) ||
       !bounded(raw.massKg,.01,200) || !bounded(raw.volumeUnits,.01,100) ||
       !stages.includes(raw.stage as SpecimenStageV112)) return null;
+  // The added skull specimen has explicit anatomy. Keep older generic materials
+  // compatible, but never import a synthetic/unknown skull or altered measures.
+  if(raw.partId==="skull") {
+    const part=anatomyPartsV112(raw.speciesId).find(p=>p.partId==="skull");
+    if(!part||raw.id!==raw.sourceId+":skull"||raw.label!==part.label||
+      raw.massKg!==part.massKg||raw.volumeUnits!==part.volumeUnits)return null;
+  }
   return {id:raw.id,sourceId:raw.sourceId,speciesId:raw.speciesId,partId:raw.partId,label:raw.label,
     quality:raw.quality,massKg:raw.massKg,volumeUnits:raw.volumeUnits,stage:raw.stage as SpecimenStageV112};
 }
@@ -58,12 +75,21 @@ export function normalizeHarvestInventoryV112(raw:unknown): HarvestInventoryV112
   if(!object(raw.settledEncounterRuns)||Object.entries(raw.settledEncounterRuns).some(([key,value])=>
     !MISSION_IDS.includes(key as MissionId)||!Number.isSafeInteger(value)||(value as number)<0)||
     !Array.isArray(raw.archive)||raw.archive.length>512)return null;
+  const receipt = raw.forgedToolReceiptV1;
+  if (receipt !== undefined &&
+      (!object(receipt) || Object.keys(receipt).length !== 3 ||
+       receipt.version !== 1 || !["CL7","CL15"].includes(String(receipt.clanId)) ||
+       receipt.materialUnits !== 2 || raw.reinforcedTool !== true)) return null;
   const archive:HarvestInventoryV112["archive"]=[];
   for(const entry of raw.archive) {
     if(!object(entry)||!id(entry.speciesId)||!id(entry.partId)||!id(entry.label)||
       !Number.isSafeInteger(entry.count)||!bounded(entry.count,1,Number.MAX_SAFE_INTEGER/100)||
       !Number.isSafeInteger(entry.qualityTotal)||!bounded(entry.qualityTotal,0,entry.count*100)||
       archive.some(a=>a.speciesId===entry.speciesId&&a.partId===entry.partId))return null;
+    if(entry.partId==="skull") {
+      const part=anatomyPartsV112(entry.speciesId).find(p=>p.partId==="skull");
+      if(!part||entry.label!==part.label)return null;
+    }
     archive.push({speciesId:entry.speciesId,partId:entry.partId,label:entry.label,count:entry.count,qualityTotal:entry.qualityTotal});
   }
   const specimens = raw.specimens.map(normalizeFieldSpecimenV112);
@@ -93,6 +119,10 @@ export function normalizeHarvestInventoryV112(raw:unknown): HarvestInventoryV112
   }
   return {version:1,specimens:typed,toolCondition:raw.toolCondition,
     ...(raw.reinforcedTool===true?{reinforcedTool:true}:{}),
+    ...(receipt && object(receipt) ? {forgedToolReceiptV1:{
+      version:1 as const, clanId:receipt.clanId as FieldToolForgeReceiptV1["clanId"],
+      materialUnits:2 as const,
+    }} : {}),
     toolUseIds:[...raw.toolUseIds] as string[],jobs,settledEncounterRuns:{...raw.settledEncounterRuns} as Partial<Record<MissionId,number>>,archive};
 }
 export function harvestInventoryForV112(inventory: Pick<PlayerInventory,"harvestV112">):HarvestInventoryV112 {
@@ -169,6 +199,9 @@ export function deliverHarvestV112(save:SaveGame,rawItems:unknown,rawUseIds:unkn
   const prefix=missionId+":"+run+":";
   if((items as FieldSpecimenV112[]).some(s=>!s.sourceId.startsWith(prefix)||s.id!==s.sourceId+":"+s.partId)||
     (uses as string[]).some(x=>!x.startsWith(prefix)))return refuse("Prélèvement d'une autre rencontre.");
+  if((items as FieldSpecimenV112[]).some(s=>s.partId==="skull"&&
+    (!s.sourceId.slice(prefix.length)||!uses.includes(prefix+"harvest-skull:"+s.sourceId.slice(prefix.length)))))
+    return refuse("Le crâne et la colonne demandent le reçu de leur prélèvement sur cette proie.");
   if(uses.length&&!save.inventory.fieldToolIds.includes("flaying-tool"))return refuse("Aucun outil acquis pour ces opérations.");
   const next=[...ledger.specimens];
   if(success)for(const value of items as FieldSpecimenV112[]) {

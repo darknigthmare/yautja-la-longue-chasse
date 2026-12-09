@@ -1,0 +1,19 @@
+{
+  "id": "ref12-crowned-cyber-hunter",
+  "file": "b0bab706ea50301783c2e69e8efed807.webp",
+  "detail": "SUBJECT: graphite/gunmetal fully armoured cybernetic hunter. Distinctive crown of about 8 outward pointed horns on angular silver-dark biomask, RED eyes, black dreadlocks; scalloped heavy chest plate, mechanical exposed rib cables/abdomen, diamond-tiled thighs, asymmetric pointed shoulder plates, mechanical shin guards and long metal claw toes. Keep mechanical supports and wiring from reference, no machine base or statue stand. Separate complete double crescent wristblade, bulky lateral shoulder-mounted cannon/launcher modules and mechanical articulated backpack. All weapons including long rear mounted rod rendered separately, not fused to middle body. Underlying anatomy beneath complete mechanical armour is a restrained Yautja reconstruction, fully clothed groin with simple dark loincloth; no invented rank badges.",
+  "prompt": "Use case: stylized-concept. A detailed hand-painted 2D game sprite parts sheet, wide3:2, TRANSPARENT background, no text. Image1 determines the exact graphite metallic ROBOT character design. Image2 is ONLY the artistic rendering and layout reference. LEFT THIRD: complete fully armoured cybernetic hunter from image1, red eyes, horn-crowned biomask, black cables/dreadlocks, scalloped chest plate, diamond tiled thighs, armour boots, feet and all original gear. Standing front A-pose with empty open hands, no weapon held, no statue base. MIDDLE THIRD: the same scale/pose fully enclosed mechanical robot base frame, completely opaque black industrial ribbed protective jumpsuit covering all the body continuously including chest, pelvis, legs and neck, NON anatomical mechanical joints, robot claw feet; smooth steel bald alien machine head; outer removable armour, mask and cables removed. No skin, no bare organic anatomy, no nudity. RIGHT THIRD: each removable armour piece cleanly isolated without body attached: horn crown red-eyed biomask, black cable dreadlocks, scalloped breastplate, left/right shoulder plates, left/right gauntlets, pelvic belt armour, diamond tiled thigh shells, left/right greaves, metal feet armour, articulated mechanical backpack. Bottom: separate complete dual crescent forearm blades and two asymmetrical shoulder weapons from image1 (viewer left long barrel cannon, viewer right angular rectangular launcher), with complete mounts. All elements separated by transparent space, whole bodies exactly same height, entire weapons uncropped. Detailed gunmetal textures and tiny red accents exactly as image1. Do not copy statue stand, labels or background.",
+  "revision": "Fully enclosed mechanical undersuit replaces bare underlying anatomy after output moderation rejected prior rendition.",
+  "firstAttempt": {
+    "status": "failed",
+    "reason": "output moderation sexual",
+    "outputCreated": false
+  },
+  "inputImages": [
+    "/workspace/scratch/4e0a7f156b79/references/Yautja The Long Hunt/b0bab706ea50301783c2e69e8efed807.webp",
+    "/workspace/scratch/4e0a7f156b79/yautja/production/user-variants-20261205/generated/ref07-blue-dreads-polearm-kit.png"
+  ],
+  "tool": "image_gen.imagegen",
+  "transparent_background": true,
+  "canonicalFidelity": "not-certified-1-to-1"
+}

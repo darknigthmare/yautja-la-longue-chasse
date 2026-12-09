@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "gameId": "yautja-the-pit",
+  "contentVersion": "pit-dlc-v1",
+  "id": "pit-user-pilot-bullet",
+  "fighterId": "user-pilot-bullet",
+  "title": "Pilote de The Bullet — Arène des captifs",
+  "stageIds": [
+    "arena-dlc-user-pilot-bullet-duel"
+  ],
+  "files": [
+    {
+      "path": "assets/duel.json",
+      "size": 2166,
+      "sha256": "9839507f0334bd656091cef8c2ba9d4342574e8c33944bdaeed8f9035d4d7fea"
+    },
+    {
+      "path": "assets/roster-icon.webp",
+      "size": 22438,
+      "sha256": "b7d2b131bfe0d59f006e8769568fd6630c45fdb630d3319f34544e98c2d68a70"
+    }
+  ],
+  "content": {
+    "id": "pit-user-pilot-bullet",
+    "fighterId": "user-pilot-bullet",
+    "title": "Pilote de The Bullet — Arène des captifs",
+    "sourceWork": "Films — compléments",
+    "sourceUrls": [
+      "https://www.20thcenturystudios.com/movies/predator-killer-of-killers",
+      "https://www.avpcentral.com/pilot-predator-profile",
+      "https://thethirdfloorinc.com/6067/its-here-predator-killer-of-killers-is-now-streaming-on-hulu/"
+    ],
+    "continuityNote": "Cadre commun du film associé par le dossier fourni ; The Bullet est un titre de segment, pas un nom personnel confirmé. Ne pas transformer un combat aérien en sol canonique. Composition latérale adaptée, sans géométrie 1:1 certifiée.",
+    "intro": "Pilote de The Bullet entre en lice sur le terrain « Arène des captifs ».",
+    "ending": "Le titre de cette exhibition peut être équipé après la victoire dans le duel du pack.",
+    "stageIds": [
+      "arena-dlc-user-pilot-bullet-duel"
+    ],
+    "stages": [
+      {
+        "id": "arena-dlc-user-pilot-bullet-duel",
+        "slug": "duel",
+        "name": "Arène des captifs · Pilote de The Bullet",
+        "setting": "Arène finale Yautja",
+        "sector": 0,
+        "visualTheme": "Arène des captifs",
+        "landmarks": [],
+        "canonicalStatus": "Cadre commun du film associé par le dossier fourni ; The Bullet est un titre de segment, pas un nom personnel confirmé. Ne pas transformer un combat aérien en sol canonique. Composition latérale adaptée, sans géométrie 1:1 certifiée.",
+        "palette": {
+          "sky": "#0d1716",
+          "ground": "#2b2921",
+          "accent": "#a2ad83"
+        }
+      }
+    ],
+    "runtimeArenaId": "arena-118-killer-of-killers-2025-yautja-arena",
+    "stageBindingKind": "existing-work-setting",
+    "role": "fighter",
+    "silhouetteKind": "yautja",
+    "artStatus": "not-generated",
+    "selectable": true,
+    "challenges": [
+      {
+        "id": "user-pilot-bullet-exhibition-victory",
+        "title": "Victoire en exhibition",
+        "objective": "Remporter le duel contre le CPU avec Pilote de The Bullet dans l’arène de son pack.",
+        "kind": "victory",
+        "target": 1,
+        "subject": "player",
+        "requireVictory": true,
+        "stageSlugs": [
+          "duel"
+        ],
+        "playerFighterId": "user-pilot-bullet",
+        "role": "play-fighter",
+        "cosmeticReward": "user-pilot-bullet-title-duel"
+      }
+    ],
+    "rewards": [
+      "user-pilot-bullet-title-duel"
+    ],
+    "rewardDefinitions": [
+      {
+        "id": "user-pilot-bullet-title-duel",
+        "type": "title",
+        "label": "Pilote de The Bullet · Victoire en exhibition",
+        "description": "Titre de profil gagné sur Arène des captifs.",
+        "exclusiveToPack": "user-pilot-bullet"
+      }
+    ]
+  }
+}

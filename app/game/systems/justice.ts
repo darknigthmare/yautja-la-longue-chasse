@@ -1,7 +1,7 @@
 /** Justice procedure invented for this fan game. Honour and THE PIT never generate crimes here. */
 export type JusticeJurisdictionId = "homeworld" | "clan-core" | "frontier" | "neutral-station" | "renegade-port";
 export type JusticeOriginChoice = "investigator" | "resale" | "rupture";
-export type JusticeIncidentKind = "ritual-trophy-resale" | "false-accusation" | "detention-escape";
+export type JusticeIncidentKind = "ritual-trophy-resale" | "false-accusation" | "detention-escape" | "yautja-premeditated-assault" | "yautja-murder";
 export type JusticeDeclaration = "recognized" | "exiled" | "accused" | "bad-blood" | "conditional";
 export type JusticeResolution = "restitution" | "exoneration" | "conditional-release";
 export type JusticeStage = "none" | "identity-requested" | "summoned" | "detained";
@@ -23,7 +23,7 @@ export const JUSTICE_ENFORCER_ROLES = [
   {id:"provost",label:"Prévôt",description:"Identifie, expose le mandat et respecte une reddition acceptée."},
 ] as const;
 export interface JusticeIncident { id:string; kind:JusticeIncidentKind; jurisdictionId:JusticeJurisdictionId; actualOffender:"player"|"unknown"; resolved:boolean; resolution:JusticeResolution|null }
-export interface JusticeEvidence { id:string; incidentId:string; kind:"cargo-recording"|"forged-signature"|"archive-alibi"|"custody-record"; reliability:"authentic"|"forged"|"exculpatory"; transmittedTo:JusticeJurisdictionId[] }
+export interface JusticeEvidence { id:string; incidentId:string; kind:"cargo-recording"|"forged-signature"|"archive-alibi"|"custody-record"|"victim-mask-record"; reliability:"authentic"|"forged"|"exculpatory"; transmittedTo:JusticeJurisdictionId[] }
 export interface JusticeIdentification { jurisdictionId:JusticeJurisdictionId; source:"transponder"|"biomask" }
 export interface JusticeWarrant { id:string; incidentId:string; authority:"citadel-enforcers"; jurisdictionIds:JusticeJurisdictionId[]; policy:"capture-alive"; status:"active"|"resolved"; resolution:JusticeResolution|null }
 export interface JusticeProgress {
@@ -34,8 +34,10 @@ export interface JusticeProgress {
   intervention:{ stage:JusticeStage; jurisdictionId:JusticeJurisdictionId|null; remainingBudget:number; cooldownTicks:number };
 }
 const jurisdictionIds=JUSTICE_JURISDICTIONS.map(j=>j.id);
-const incidentKinds:readonly JusticeIncidentKind[]=["ritual-trophy-resale","false-accusation","detention-escape"];
-const incidentIds=["ritual-trophy-case","falsified-mark-case","custody-escape-case"] as const;
+export const JUSTICE_PREDATION_CASES_V2 = ["predation-bp01", "predation-bp02", "predation-bp03", "predation-bp04"] as const;
+export type JusticePredationCaseV2 = typeof JUSTICE_PREDATION_CASES_V2[number];
+const incidentKinds:readonly JusticeIncidentKind[]=["ritual-trophy-resale","false-accusation","detention-escape","yautja-premeditated-assault","yautja-murder"];
+const incidentIds=["ritual-trophy-case","falsified-mark-case","custody-escape-case", ...JUSTICE_PREDATION_CASES_V2] as const;
 const declarations:readonly JusticeDeclaration[]=["recognized","exiled","accused","bad-blood","conditional"];
 const resolutions:readonly JusticeResolution[]=["restitution","exoneration","conditional-release"];
 const finite=(v:unknown,fallback=0)=>typeof v==="number"&&Number.isFinite(v)?v:fallback;
@@ -51,6 +53,8 @@ export function normalizeJusticeProgress(value:unknown):JusticeProgress{
     if(!record(raw)||!incidentIds.includes(raw.id as typeof incidentIds[number])||!incidentKinds.includes(raw.kind as JusticeIncidentKind)||!jurisdiction(raw.jurisdictionId)||p.incidents.some(i=>i.id===raw.id))continue;
     const kind=raw.kind as JusticeIncidentKind;const id=raw.id as string;
     if((id==="ritual-trophy-case"&&kind!=="ritual-trophy-resale")||(id==="falsified-mark-case"&&kind!=="false-accusation")||(id==="custody-escape-case"&&kind!=="detention-escape"))continue;
+    if(JUSTICE_PREDATION_CASES_V2.includes(id as JusticePredationCaseV2)&&kind!=="yautja-premeditated-assault"&&kind!=="yautja-murder")continue;
+    if((kind==="yautja-premeditated-assault"||kind==="yautja-murder")&&!JUSTICE_PREDATION_CASES_V2.includes(id as JusticePredationCaseV2))continue;
     const resolution=resolutions.includes(raw.resolution as JusticeResolution)?raw.resolution as JusticeResolution:null;
     p.incidents.push({id,kind,jurisdictionId:raw.jurisdictionId,actualOffender:kind==="false-accusation"?"unknown":"player",resolved:raw.resolved===true&&resolution!==null,resolution:raw.resolved===true?resolution:null});
   }
@@ -60,7 +64,8 @@ export function normalizeJusticeProgress(value:unknown):JusticeProgress{
     const valid = (raw.id==="cargo-recording"&&incident.kind==="ritual-trophy-resale"&&raw.kind==="cargo-recording"&&raw.reliability==="authentic") ||
       (raw.id==="forged-signature"&&incident.kind==="false-accusation"&&raw.kind==="forged-signature"&&raw.reliability==="forged") ||
       (raw.id==="archive-alibi"&&incident.kind==="false-accusation"&&raw.kind==="archive-alibi"&&raw.reliability==="exculpatory") ||
-      (raw.id==="custody-record"&&incident.kind==="detention-escape"&&raw.kind==="custody-record"&&raw.reliability==="authentic");
+      (raw.id==="custody-record"&&incident.kind==="detention-escape"&&raw.kind==="custody-record"&&raw.reliability==="authentic") ||
+      (raw.id==="record-"+incident.id&&JUSTICE_PREDATION_CASES_V2.includes(incident.id as JusticePredationCaseV2)&&raw.kind==="victim-mask-record"&&raw.reliability==="authentic");
     if(!valid)continue;
     p.evidence.push({id:raw.id,incidentId:incident.id,kind:raw.kind as JusticeEvidence["kind"],reliability:raw.reliability as JusticeEvidence["reliability"],transmittedTo:Array.isArray(raw.transmittedTo)?jurisdictionIds.filter(id=>(raw.transmittedTo as unknown[]).includes(id)):[]});
   }
@@ -100,6 +105,9 @@ export function normalizeJusticeProgress(value:unknown):JusticeProgress{
   }
   if(!p.warrants.some(w=>w.status==="active")&&p.declaration==="accused")p.declaration=p.originChoice==="rupture"?"exiled":"recognized";
   if(p.originChoice==="rupture"&&p.declaration==="recognized")p.declaration="exiled";
+  // The victim's transmitted record concerns a deliberate attack. A release
+  // from custody closes that warrant, never rewrites the act as a lawful duel.
+  if(p.incidents.some(i=>(i.kind==="yautja-premeditated-assault"||i.kind==="yautja-murder")&&p.evidence.some(e=>e.incidentId===i.id&&e.kind==="victim-mask-record"&&e.reliability==="authentic")))p.declaration="bad-blood";
   return p;
 }
 function activeWarrants(p:JusticeProgress,id:JusticeJurisdictionId){return p.warrants.filter(w=>w.status==="active"&&w.jurisdictionIds.includes(id));}
@@ -113,7 +121,24 @@ function issueEligibleWarrants(p:JusticeProgress){
   }
 }
 function endIntervention(p:JusticeProgress){p.intervention.stage="none";p.intervention.jurisdictionId=null;p.intervention.cooldownTicks=1800;}
-export function getJusticeStatus(value:JusticeProgress){const p=normalizeJusticeProgress(value);const labels:Record<JusticeDeclaration,string>={recognized:"Chasseur reconnu",exiled:"Exilé volontaire",accused:"Accusé sous mandat","bad-blood":"Déclaré Bad Blood",conditional:"Libération sous conditions"};return {declaration:p.declaration,label:labels[p.declaration],activeWarrantCount:p.warrants.filter(w=>w.status==="active").length,notoriety:p.clandestineNotoriety,detained:p.detention!==null};}
+export function getJusticeStatus(value:JusticeProgress){const p=normalizeJusticeProgress(value);const labels:Record<JusticeDeclaration,string>={recognized:"Chasseur reconnu",exiled:p.originChoice==="rupture"?"Exilé volontaire":"Exilé du clan",accused:"Accusé sous mandat","bad-blood":"Déclaré Bad Blood",conditional:"Libération sous conditions"};return {declaration:p.declaration,label:labels[p.declaration],activeWarrantCount:p.warrants.filter(w=>w.status==="active").length,notoriety:p.clandestineNotoriety,detained:p.detention!==null};}
+
+/** Local campaign rule: refusing an unproven accusation never establishes Bad Blood. */
+export function justiceDefianceAccessV1(value: JusticeProgress): { allowed: boolean; reason: string } {
+  const p = normalizeJusticeProgress(value);
+  if (p.declaration === "bad-blood") return { allowed: false, reason: "La déclaration Bad Blood est déjà inscrite." };
+  const territory = p.intervention.jurisdictionId;
+  if (p.detention || p.intervention.stage !== "summoned" || !territory)
+    return { allowed: false, reason: "Le prévôt doit d’abord présenter une sommation applicable après vérification de ton identité." };
+  const established = activeWarrants(p, territory).some(w => {
+    const incident = p.incidents.find(i => i.id === w.incidentId);
+    return incident?.actualOffender === "player" && !incident.resolved && p.evidence.some(e =>
+      e.incidentId === incident.id && e.reliability === "authentic" && e.transmittedTo.includes("homeworld"));
+  });
+  return established
+    ? { allowed: true, reason: "Cette sommation concerne un acte établi. La refuser publiquement ouvre la voie Bad Blood selon le code de ce clan." }
+    : { allowed: false, reason: "Une accusation non établie ne suffit pas à te déclarer Bad Blood. Présente les pièces de ta défense ou prends la route de repli." };
+}
 export function getJusticeRouteControl(value:JusticeProgress,id:JusticeJurisdictionId){
   const p=normalizeJusticeProgress(value);const warrants=activeWarrants(p,id);const identified=p.identifications.some(i=>i.jurisdictionId===id);
   const kind=p.detention?"detained":!warrants.length?"clear":p.intervention.cooldownTicks>0||p.intervention.remainingBudget===0?"cooldown":identified?"summons":"identity-check";
@@ -141,11 +166,11 @@ export function applyJusticeAction(value:JusticeProgress,action:JusticeAction):J
       if(!JUSTICE_ORIGIN_CHOICES.some(c=>c.id===action.choice))return reply(false,"Choix inconnu.");
       if(p.originChoice)return reply(p.originChoice===action.choice,"Ce premier choix est déjà enregistré.");
       p.originChoice=action.choice;
-      if(action.choice==="rupture"){p.declaration="exiled";p.clandestineNotoriety=1;return reply(true,"La rupture publique est reconnue : exil volontaire, sans mandat ni changement d'apparence.");}
+      if(action.choice==="rupture"){if(p.declaration!=="bad-blood")p.declaration="exiled";p.clandestineNotoriety=Math.max(1,p.clandestineNotoriety);return reply(true,"La rupture publique est reconnue : exil volontaire. Les faits et déclarations déjà établis restent conservés.");}
       const guilty=action.choice==="resale";const id=guilty?"ritual-trophy-case":"falsified-mark-case";
       p.incidents.push({id,kind:guilty?"ritual-trophy-resale":"false-accusation",actualOffender:guilty?"player":"unknown",jurisdictionId:"homeworld",resolved:false,resolution:null});
       p.evidence.push({id:guilty?"cargo-recording":"forged-signature",incidentId:id,kind:guilty?"cargo-recording":"forged-signature",reliability:guilty?"authentic":"forged",transmittedTo:[]});
-      if(guilty)p.clandestineNotoriety=2;
+      if(guilty)p.clandestineNotoriety=Math.max(2,p.clandestineNotoriety);
       return reply(true,guilty?"L'intermédiaire a reçu ton accord de revente. Un enregistrement existe, mais aucun mandat ne naît avant transmission et identification.":"Une signature accuse ton chasseur. L'accusation n'est pas un fait de culpabilité ; les archives peuvent la contredire.");
     }
     case "transmit-evidence":{
@@ -217,12 +242,15 @@ export function applyJusticeAction(value:JusticeProgress,action:JusticeAction):J
       for(const w of p.warrants.filter(w=>w.incidentId===incident.id)){w.status="resolved";w.resolution=action.method;}
       p.detention.warrantIds=p.detention.warrantIds.filter(id=>p.warrants.some(w=>w.id===id&&w.status==="active"));
       if(!p.detention.warrantIds.length){p.pressure[p.detention.jurisdictionId]=0;p.detention=null;endIntervention(p);}
-      if(!p.warrants.some(w=>w.status==="active"))p.declaration=action.method==="exoneration"?(p.originChoice==="rupture"?"exiled":"recognized"):"conditional";
+      // Releasing this case cannot repeal a separate Bad Blood declaration or clan verdict.
+      if(!p.warrants.some(w=>w.status==="active")&&p.declaration!=="bad-blood")p.declaration=action.method==="exoneration"?(p.originChoice==="rupture"?"exiled":"recognized"):"conditional";
       return reply(true,action.method==="exoneration"?"L'innocence est reconnue sur cette affaire. Ton équipement est inchangé.":action.method==="restitution"?"L'intermédiaire remet la prise sous contrôle des archives. Tu es libéré sous conditions ; ce dossier ne provoquera plus d'arrestation. Aucun trophée personnel ni crédit n'est retiré.":"Libération sous conditions enregistrée pour ce dossier. Elle ne constitue pas une réhabilitation générale et n'efface pas les autres affaires.");
     }
     case "defy-warrant":{
       if(!p.warrants.some(w=>w.status==="active"))return reply(false,"Aucun jugement de retour n'est en cours ; l'exil seul n'est pas un crime.");
       if(p.declaration==="bad-blood")return reply(true,"La déclaration Bad Blood est déjà inscrite.");
+      const access=justiceDefianceAccessV1(p);
+      if(!access.allowed)return reply(false,access.reason);
       p.declaration="bad-blood";p.clandestineNotoriety=clamp(p.clandestineNotoriety+3,0,20);
       // This public refusal is relayed to allied routes. Neutral ports and frontier authorities are not subscribed.
       for(const warrant of p.warrants.filter(w=>w.status==="active"))if(!warrant.jurisdictionIds.includes("clan-core"))warrant.jurisdictionIds.push("clan-core");
@@ -252,5 +280,50 @@ export function advanceJusticeTime(value:JusticeProgress,elapsedTicks:number):Ju
   if(ticks===0||p.detention)return p;
   const wasCooling=p.intervention.cooldownTicks>0;p.intervention.cooldownTicks=Math.max(0,p.intervention.cooldownTicks-ticks);
   if(wasCooling&&p.intervention.cooldownTicks===0)p.intervention.remainingBudget=Math.min(2,p.intervention.remainingBudget+1);
+  return p;
+}
+
+/** These situations belong to different owning combat systems. The new
+ * predation field emits only an intentional ambush; it cannot re-label a duel,
+ * a defensive kill, an Enforcer mandate or the clan-war ledger as murder. */
+export type YautjaViolenceContextV2 = "unprovoked-ambush" | "recognized-duel" | "self-defense" | "enforcer-mandate" | "declared-clan-war";
+export function recordYautjaPredationV2(value: JusticeProgress, event: {
+  caseId: JusticePredationCaseV2; context: YautjaViolenceContextV2; result: "attacked" | "killed";
+}): JusticeProgress {
+  const p = normalizeJusticeProgress(value);
+  if(event.context!=="unprovoked-ambush" || !JUSTICE_PREDATION_CASES_V2.includes(event.caseId) || !["attacked","killed"].includes(event.result))return p;
+  let incident=p.incidents.find(i=>i.id===event.caseId);
+  const alreadyAttacked=!!incident, alreadyKilled=incident?.kind==="yautja-murder";
+  if(!incident){
+    incident={id:event.caseId,kind:"yautja-premeditated-assault",jurisdictionId:"clan-core",actualOffender:"player",resolved:false,resolution:null};
+    p.incidents.push(incident);
+  }
+  if(event.result==="killed"&&!alreadyKilled){
+    incident.kind="yautja-murder";
+    // A later murder cannot hide behind an older release for the assault.
+    incident.resolved=false;incident.resolution=null;
+    for(const warrant of p.warrants.filter(w=>w.incidentId===incident.id)){warrant.status="active";warrant.resolution=null;}
+  }
+  if(!p.evidence.some(e=>e.incidentId===incident.id&&e.kind==="victim-mask-record"))
+    p.evidence.push({id:"record-"+incident.id,incidentId:incident.id,kind:"victim-mask-record",reliability:"authentic",transmittedTo:["homeworld","clan-core"]});
+  // The target's own mask sends an identified distress recording at the first
+  // blow. This concrete transmission is displayed before the player attacks.
+  identify(p,"homeworld","biomask");
+  issueEligibleWarrants(p);
+  p.declaration="bad-blood";
+  if(!alreadyAttacked)p.clandestineNotoriety=clamp(p.clandestineNotoriety+2,0,20);
+  if(event.result==="killed"&&!alreadyKilled)p.clandestineNotoriety=clamp(p.clandestineNotoriety+3,0,20);
+  const kills=p.incidents.filter(i=>i.kind==="yautja-murder").length;
+  const levels=Math.min(5,2+kills);
+  p.pressure.homeworld=Math.max(levels,p.pressure.homeworld);
+  p.pressure["clan-core"]=Math.max(levels,p.pressure["clan-core"]);
+  for(const warrant of p.warrants.filter(w=>JUSTICE_PREDATION_CASES_V2.includes(w.incidentId as JusticePredationCaseV2)&&w.status==="active")){
+    if(!warrant.jurisdictionIds.includes("clan-core"))warrant.jurisdictionIds.push("clan-core");
+    if(kills>=2&&!warrant.jurisdictionIds.includes("frontier"))warrant.jurisdictionIds.push("frontier");
+  }
+  if(kills>=2){
+    p.pressure.frontier=Math.max(2,p.pressure.frontier);
+    for(const e of p.evidence.filter(e=>e.kind==="victim-mask-record"))if(!e.transmittedTo.includes("frontier"))e.transmittedTo.push("frontier");
+  }
   return p;
 }

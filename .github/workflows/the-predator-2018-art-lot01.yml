@@ -7,6 +7,9 @@ on:
     paths:
       - 'dlc/the-predator-2018/**'
       - '.github/workflows/the-predator-2018-art-lot01.yml'
+      - 'docs/qa/current-integration-20261103/runtime-inputs.json'
+      - '.vercelignore'
+      - 'tsconfig.json'
   workflow_dispatch:
 permissions:
   contents: read
@@ -32,6 +35,10 @@ jobs:
       - run: python -m pip install --disable-pip-version-check 'Pillow==12.0.0'
       - name: Verify original 63 files and 51 original v0.5 members
         run: python dlc/the-predator-2018/tools/verify_recovery.py
+      - name: Verify immutable historical evidence and the exact current runtime configuration
+        run: python dlc/the-predator-2018/tools/verify_runtime_config.py
+      - name: Reject corrupted current configuration and rewritten historical evidence
+        run: python dlc/the-predator-2018/tools/test_runtime_config.py
       - name: Verify four actual PNGs, two individual sprites and honest approval status
         shell: python
         run: |
@@ -69,14 +76,6 @@ jobs:
           for asset in missing['priorityLot']:
               assert asset['status'] == 'draft-generated-not-approved'
               assert (root/'production'/asset['file']).is_file()
-          pinned = json.loads(pathlib.Path('docs/qa/current-integration-20261103/runtime-inputs.json').read_text())
-          by_path = {entry['path']: entry for entry in pinned['entries']}
-          assert len(by_path) == len(pinned['entries']) == pinned['files'], 'Runtime input inventory count or path uniqueness mismatch'
-          for name in ('.vercelignore','tsconfig.json'):
-              assert name in by_path, f'Runtime input absent from inventory: {name}'
-              entry = by_path[name]
-              raw = pathlib.Path(name).read_bytes()
-              assert entry['bytes'] == len(raw) and entry['sha256'] == hashlib.sha256(raw).hexdigest(), f'Runtime input pin mismatch: {name}'
           for name in ('verify_recovery.py','run_recovery_qa.py'):
               ast.parse((root/'tools'/name).read_text(),filename=name)
-          print('PASS: 63 recovered files, 51 unchanged v0.5 members, 4 decoded PNGs, 2 individual candidate sprites, 2 updated config inventory entries. No 1:1 or runtime integration certification.')
+          print('PASS: 4 decoded PNGs, 2 individual candidate sprites, 2 exact current config pins, historical inventory and prior admissions preserved. No 1:1 or runtime integration certification.')

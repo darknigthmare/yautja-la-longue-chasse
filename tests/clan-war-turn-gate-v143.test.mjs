@@ -46,8 +46,8 @@ test("no war reset, campaign save mutation or double sidecar is added by the tur
   const panel=read("app/game/ClanWarPanelV85.tsx");
   const writeIndicator = panel.match(/data-war-campaign-write=\{([^}]+)\}/)?.[1];
   assert.equal(writeIndicator, [
-    'tab === "m035" && onNarrativeCommand ? "narrative" :',
-    'tab === "m037" && onConquestCommand ? "conquest" : "none"',
+    '!commandOnly && tab === "m035" && onNarrativeCommand ? "narrative" :',
+    '!commandOnly && tab === "m037" && onConquestCommand ? "conquest" : "none"',
   ].join(" "));
   assert.match(panel,/const result=advanceWarTurnV85\(live\.simulation\)/);
   assert.ok(!panel.includes("onClick={() => { const result = advanceWarTurnV85(simulation)"));

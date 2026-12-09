@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
+import { runInNewContext } from "node:vm";
 import ts from "typescript";
 import { readHunterGauntletV133 } from "../app/game/systems/useHunterGauntletV133.ts";
 import { gauntletStorageKeyV132,serializeGauntletPreferenceV132 } from "../app/game/systems/clanWarGauntletCatalogV132.ts";
@@ -36,9 +37,11 @@ test("gauntlet UI integrates with the REAL ship armory, character and clan war",
   const source=ts.createSourceFile("GameClient.tsx",game,ts.ScriptTarget.Latest,true,ts.ScriptKind.TSX);
   const elementCounts=new Map([["HunterRigPreview",3],["HomeworldHub",1],["HomeworldRegionV68",1],["HomeworldPassageV67",1]]);
   const elements=new Map([...elementCounts.keys()].map(name=>[name,[]]));
+  const huntElements=[];
   function collectElements(node){
     if ((ts.isJsxSelfClosingElement(node)||ts.isJsxOpeningElement(node))&&ts.isIdentifier(node.tagName)) {
       elements.get(node.tagName.text)?.push(node);
+      if(node.tagName.text==="HuntCanvas")huntElements.push(node);
     }
     ts.forEachChild(node,collectElements);
   }
@@ -56,9 +59,30 @@ test("gauntlet UI integrates with the REAL ship armory, character and clan war",
         name+" must use the owner-resolved equipped identity");
     }
   }
-  const huntElement=game.slice(game.indexOf("<HuntCanvas"),game.indexOf("<HuntCanvas")+1300);
-  assert.match(huntElement,/gauntletVariantId=\{huntResumePayload\?\.gauntletVariantId \?\? hunterGauntlet.equippedId\}/);
-  assert.match(rig,/data-gauntlet-equipped=\{selectedGauntlet\?\.id \?\? "jungle-hunter"\}/);
+  assert.equal(huntElements.length,1,"The real hunt must retain one owner-resolved gauntlet prop.");
+  const huntIdentity=huntElements[0].attributes.properties.filter(prop=>
+    ts.isJsxAttribute(prop)&&prop.name.getText(source)==="gauntletVariantId");
+  assert.equal(huntIdentity.length,1);
+  assert.ok(huntIdentity[0].initializer&&ts.isJsxExpression(huntIdentity[0].initializer));
+  assert.equal(huntIdentity[0].initializer.expression?.getText(source),
+    "huntResumePayload?.gauntletVariantId ?? hunterGauntlet.equippedId");
+  // Evaluate the real rig attribute: a restricted hunt exposes no gauntlet,
+  // while normal previews retain both the selected identity and its fallback.
+  const rigSource=ts.createSourceFile("HunterRigPreview.tsx",rig,ts.ScriptTarget.Latest,true,ts.ScriptKind.TSX);
+  const rigIdentities=[];
+  const collectRigIdentity=node=>{
+    if(ts.isJsxAttribute(node)&&node.name.getText(rigSource)==="data-gauntlet-equipped")rigIdentities.push(node);
+    ts.forEachChild(node,collectRigIdentity);
+  };
+  collectRigIdentity(rigSource);
+  assert.equal(rigIdentities.length,1);
+  const identity=rigIdentities[0].initializer;
+  assert.ok(identity&&ts.isJsxExpression(identity)&&identity.expression);
+  const evaluate=context=>runInNewContext("("+identity.expression.getText(rigSource)+")",context);
+  assert.equal(evaluate({showGauntlet:true,selectedGauntlet:{id:"wolf"}}),"wolf");
+  assert.equal(evaluate({showGauntlet:true,selectedGauntlet:undefined}),"jungle-hunter");
+  assert.equal(evaluate({showGauntlet:false,selectedGauntlet:{id:"wolf"}}),"none");
+  assert.equal(evaluate({showGauntlet:false,selectedGauntlet:undefined}),"none");
   assert.match(rig,/data-gauntlet-visual-validation="individual-v139-rig-blockout-not-film-approved"/);
   assert.match(panel,/useHunterGauntletV133\(save.createdAt, save.profile.rankId,save.gauntletV134\)/);
   assert.equal((panel.match(/<ClanWarAtlasV95\b/g)||[]).length,1);

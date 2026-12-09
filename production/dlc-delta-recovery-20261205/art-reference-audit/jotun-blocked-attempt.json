@@ -1,0 +1,39 @@
+{
+  "schema": "yautja.jotun-attempt-blocked.20261205.v1",
+  "date": "2026-12-05",
+  "subject": "Jotun PHG full-body candidate",
+  "tool": "image_gen.imagegen",
+  "status": "blocked-no-output",
+  "blockStage": "output",
+  "errorType": "moderation_blocked",
+  "errorCategory": "other",
+  "requestId": "7ce93ed5-87f3-4226-a9c4-b454052425bc",
+  "generatedImages": 0,
+  "selectedImages": 0,
+  "retryRequests": 0,
+  "promptPath": "production/dlc-delta-recovery-20261205/art-reference-audit/jotun-generation-prompt.txt",
+  "referenceOrder": [
+    {
+      "sourcePath": "production/dlc-delta-recovery-20261205/art-reference-audit/references/psn-jotun-4.jpg",
+      "sha256": "7f337f2fee3aa5b31ef77c3dddbf6f57d07fec7eed1a818cfffaee18b912e133",
+      "bytes": 279903
+    },
+    {
+      "sourcePath": "production/dlc-delta-recovery-20261205/art-reference-audit/references/psn-jotun-3.jpg",
+      "sha256": "236f0c6ef03b45923f0c73cc18b91fafeb71c82a4cecc7682e9b94cb9d829ded",
+      "bytes": 464029
+    },
+    {
+      "sourcePath": "production/dlc-delta-recovery-20261205/art-reference-audit/references/psn-jotun-0.jpg",
+      "sha256": "ab681b2814d40c98ce54169a3c524eecb866f31f934e5bf90fd5da113cf43f18",
+      "bytes": 632280
+    }
+  ],
+  "galleryAdmission": false,
+  "humanArtValidated": false,
+  "notes": [
+    "No Jotun output image was produced.",
+    "The official references establish the PHG adaptation only.",
+    "V182 weapon study is already present in Git and the PHG forge; it is not newly generated or added to the gallery in this pass."
+  ]
+}

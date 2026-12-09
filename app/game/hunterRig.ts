@@ -46,7 +46,9 @@ export const HUNTER_RIG_BIND_POINTS = {
 
 export type HunterRigPose =
   | "idle"
+  | "walk"
   | "run"
+  | "mounted"
   | "jump"
   | "fall"
   | "climb"
@@ -112,6 +114,8 @@ export interface HunterRigInput {
   aimAngle?: number;
   /** Exact desired world-space hand-weapon angle for two-arm aiming poses. */
   handAimAngle?: number;
+  /** Forearm cannon: raise the front arm without moving the other arm into a bow pose. */
+  wristAimAngle?: number;
   /** Normalized barrel recoil, from 0 to 1. */
   recoil?: number;
   /** Normalized extraction animation progress, from 0 to 1. */
@@ -320,6 +324,25 @@ function solvePose(input: HunterRigInput): PoseChannels {
       break;
     }
 
+    case "walk": {
+      // Grounded stalking gait. A walk must not inherit the running bounce,
+      // wide arm swing and forced minimum running amplitude at village speeds.
+      const motion = clamp(Math.abs(input.speed ?? 60) / 120, .25, 1);
+      const stride = Math.sin(cycle) * .32 * motion;
+      channels.pelvis = Math.sin(cycle) * .025 * motion;
+      channels.torso = -.035 - channels.pelvis * .75;
+      channels.head = .025 - channels.torso * .25;
+      channels.legFrontUpper = stride;
+      channels.legBackUpper = -stride;
+      channels.legFrontLower = Math.max(0, -Math.sin(cycle)) * .38 * motion;
+      channels.legBackLower = Math.max(0, Math.sin(cycle)) * .38 * motion;
+      channels.armFrontUpper = -stride * .35;
+      channels.armBackUpper = stride * .35;
+      channels.armFrontLower = .035;
+      channels.armBackLower = -.025;
+      break;
+    }
+
     case "run": {
       const motion = Math.max(0.28, speed);
       const stride = Math.sin(cycle) * 0.76 * motion;
@@ -339,6 +362,24 @@ function solvePose(input: HunterRigInput): PoseChannels {
       channels.armBackUpper = stride * 0.62;
       channels.armFrontLower = Math.max(0, stride) * 0.28;
       channels.armBackLower = Math.max(0, -stride) * 0.28;
+      break;
+    }
+
+    case "mounted": {
+      // Seated hips remain at the saddle anchor; the same bones carry every
+      // modular layer. No independent leg translation or disconnected armour.
+      const settle = Math.sin(cycle * 2) * speed;
+      channels.rootY = settle * 1.1;
+      channels.torso = -0.1;
+      channels.head = 0.08;
+      channels.legFrontUpper = -0.96;
+      channels.legFrontLower = 1.24;
+      channels.legBackUpper = -0.72;
+      channels.legBackLower = 1.04;
+      channels.armFrontUpper = -0.4;
+      channels.armFrontLower = -0.36;
+      channels.armBackUpper = -0.28;
+      channels.armBackLower = -0.3;
       break;
     }
 
@@ -507,11 +548,13 @@ export function solveHunterRig(input: HunterRigInput): HunterRigFrame {
   const rootRotation = finiteOffset(input.rootRotation);
   pose.rootX += finiteOffset(input.rootOffset?.x);
   pose.rootY += finiteOffset(input.rootOffset?.y);
-  if (input.handAimAngle !== undefined) {
+  const armAimAngle = input.handAimAngle ??
+    (input.pose === "climb" || input.pose === "extract" ? undefined : input.wristAimAngle);
+  if (armAimAngle !== undefined) {
     const localHandAim =
       facing > 0
-        ? input.handAimAngle
-        : Math.PI - input.handAimAngle;
+        ? armAimAngle
+        : Math.PI - armAimAngle;
     const clampedHandAim = clamp(localHandAim, -1.05, 0.55);
     const frontArm = solveTwoBoneAim(
       clampedHandAim + 0.38,
@@ -529,8 +572,10 @@ export function solveHunterRig(input: HunterRigInput): HunterRigFrame {
     );
     pose.armFrontUpper = frontArm.upper;
     pose.armFrontLower = frontArm.lower;
-    pose.armBackUpper = stringArm.upper;
-    pose.armBackLower = stringArm.lower;
+    if (input.handAimAngle !== undefined) {
+      pose.armBackUpper = stringArm.upper;
+      pose.armBackLower = stringArm.lower;
+    }
   }
   const scale = Math.max(0.001, input.scale ?? 1);
   const recoil = clamp(input.recoil ?? 0, 0, 1);

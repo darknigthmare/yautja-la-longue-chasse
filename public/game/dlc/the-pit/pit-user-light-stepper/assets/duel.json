@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "fighterId": "user-light-stepper",
+  "arenaId": "arena-dlc-user-light-stepper-duel",
+  "runtimeArenaId": "arena-011-reserve-des-crocs",
+  "association": "original-exhibition",
+  "sourceStatus": "original-selected",
+  "portrait": {
+    "path": "assets/roster-icon.webp",
+    "original": "/game/sprites/v45/roster-icons/f712f27da2ff4e4ef5468a228e285c20ea30df92423d1f5644141fc6953aa7ad.webp",
+    "width": 128,
+    "height": 192,
+    "originalStance": "/game/sprites/v44/user-hunters/f712f27da2ff4e4ef5468a228e285c20ea30df92423d1f5644141fc6953aa7ad.png",
+    "stanceSha256": "f712f27da2ff4e4ef5468a228e285c20ea30df92423d1f5644141fc6953aa7ad",
+    "defaultVariantId": "light-stepper-avec-casque-f712f27da2"
+  },
+  "variants": [
+    {
+      "id": "light-stepper-avec-casque-f712f27da2",
+      "name": "Casque porté",
+      "sprite": "/game/sprites/v44/user-hunters/f712f27da2ff4e4ef5468a228e285c20ea30df92423d1f5644141fc6953aa7ad.png",
+      "sha256": "f712f27da2ff4e4ef5468a228e285c20ea30df92423d1f5644141fc6953aa7ad"
+    },
+    {
+      "id": "light-stepper-sans-casque-5c0377144f",
+      "name": "Visage découvert",
+      "sprite": "/game/sprites/v44/user-hunters/5c0377144feda1e84f5f4c8e5cdfd4fd05b11c20862017aa127f64b6ba0d160f.png",
+      "sha256": "5c0377144feda1e84f5f4c8e5cdfd4fd05b11c20862017aa127f64b6ba0d160f"
+    }
+  ],
+  "moves": {
+    "light": "Frappe courte · adaptation",
+    "medium": "Frappe moyenne · adaptation",
+    "heavy": "Frappe lourde · adaptation",
+    "technique": "Riposte de duel · adaptation"
+  },
+  "techniqueId": "user-balanced-contact-counter",
+  "sourceUrls": [
+    "https://www.avpcentral.com/underrated-predators"
+  ]
+}

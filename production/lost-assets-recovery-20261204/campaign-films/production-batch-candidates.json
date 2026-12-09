@@ -1,0 +1,243 @@
+{
+  "schema": "yautja.film-art-production-candidates.v1",
+  "status": "not-generated-not-approved-1to1",
+  "references": {
+    "predator2": "https://www.20thcenturystudios.com/movies/predator-2",
+    "predator1987": "https://www.20thcenturystudios.com/movies/predator",
+    "kok": "https://www.20thcenturystudios.com/movies/predator-killer-of-killers",
+    "cityLicensed": "https://store.necaonline.com/products/predator-7-scale-action-figure-ultimate-city-hunter",
+    "cityStill": "https://lumiere-a.akamaihd.net/v1/images/image_83514154.jpeg?region=0%2C0%2C1800%2C968",
+    "leonaJerryStill": "https://lumiere-a.akamaihd.net/v1/images/image_cdd9c8fe.jpeg?region=0%2C0%2C1800%2C968",
+    "harriganStill": "https://lumiere-a.akamaihd.net/v1/images/image_8103d8a3.jpeg?region=0%2C0%2C1800%2C968",
+    "squadStill": "https://lumiere-a.akamaihd.net/v1/images/image_6f6628e9.jpeg?region=0%2C0%2C1800%2C968"
+  },
+  "firstBatch": [
+    {
+      "id": "p2-harrigan-detailed-idle",
+      "subject": "Mike Harrigan",
+      "classification": "detailed-version-promised-but-never-delivered",
+      "sourcePromiseAt": "2026-09-29T19:54:01Z",
+      "promiseEvidence": "Retrieved production conversation: P2 V0.3 still requires dedicated per-character/state sprites; source README_V0_3 admits original proxies.",
+      "localReferenceRole": "original delivered framing only, not canonical visual reference",
+      "primaryVisualReferences": [
+        "https://www.20thcenturystudios.com/movies/predator-2",
+        "https://lumiere-a.akamaihd.net/v1/images/image_8103d8a3.jpeg?region=0%2C0%2C1800%2C968"
+      ],
+      "sourceDimensions": [
+        256,
+        384
+      ],
+      "sourceOrientation": "front static drawing with label",
+      "proposedProductionDimensions": [
+        512,
+        768
+      ],
+      "proposedProductionOrientation": "3/4 profile facing right, transparent, full body and held equipment; complementary left pose only after right identity review",
+      "dimensionsStatus": "production proposal, not historical promise",
+      "runtimeRole": "V0.3 drawActor identity, anchored to current laneY and collision state; only replace procedural actor after approved matching gear/state",
+      "runtimeStateRestrictions": "Do not use masked/whole City Hunter for disarmed or wounded P10; no interpolation of a static image counted as authored animation",
+      "readiness": "requires visual identity/artistic review before integration",
+      "referenceRepositoryPath": "dlc/predator-2-1990/recovered-art-v0.2.0/assets/sprites/harrigan.svg"
+    },
+    {
+      "id": "p2-leona-detailed-idle",
+      "subject": "Leona Cantrell",
+      "classification": "detailed-version-promised-but-never-delivered",
+      "sourcePromiseAt": "2026-09-29T19:54:01Z",
+      "promiseEvidence": "Retrieved production conversation: P2 V0.3 still requires dedicated per-character/state sprites; source README_V0_3 admits original proxies.",
+      "localReferenceRole": "original delivered framing only, not canonical visual reference",
+      "primaryVisualReferences": [
+        "https://www.20thcenturystudios.com/movies/predator-2",
+        "https://lumiere-a.akamaihd.net/v1/images/image_cdd9c8fe.jpeg?region=0%2C0%2C1800%2C968"
+      ],
+      "sourceDimensions": [
+        256,
+        384
+      ],
+      "sourceOrientation": "front static drawing with label",
+      "proposedProductionDimensions": [
+        512,
+        768
+      ],
+      "proposedProductionOrientation": "3/4 profile facing right, transparent, full body and held equipment; complementary left pose only after right identity review",
+      "dimensionsStatus": "production proposal, not historical promise",
+      "runtimeRole": "V0.3 drawActor identity, anchored to current laneY and collision state; only replace procedural actor after approved matching gear/state",
+      "runtimeStateRestrictions": "Do not use masked/whole City Hunter for disarmed or wounded P10; no interpolation of a static image counted as authored animation",
+      "readiness": "requires visual identity/artistic review before integration",
+      "referenceRepositoryPath": "dlc/predator-2-1990/recovered-art-v0.2.0/assets/sprites/leona.svg"
+    },
+    {
+      "id": "p2-keyes-detailed-idle",
+      "subject": "Peter Keyes",
+      "classification": "detailed-version-promised-but-never-delivered",
+      "sourcePromiseAt": "2026-09-29T19:54:01Z",
+      "promiseEvidence": "Retrieved production conversation: P2 V0.3 still requires dedicated per-character/state sprites; source README_V0_3 admits original proxies.",
+      "localReferenceRole": "original delivered framing only, not canonical visual reference",
+      "primaryVisualReferences": [
+        "https://www.20thcenturystudios.com/movies/predator-2"
+      ],
+      "sourceDimensions": [
+        256,
+        384
+      ],
+      "sourceOrientation": "front static drawing with label",
+      "proposedProductionDimensions": [
+        512,
+        768
+      ],
+      "proposedProductionOrientation": "3/4 profile facing right, transparent, full body and held equipment; complementary left pose only after right identity review",
+      "dimensionsStatus": "production proposal, not historical promise",
+      "runtimeRole": "V0.3 drawActor identity, anchored to current laneY and collision state; only replace procedural actor after approved matching gear/state",
+      "runtimeStateRestrictions": "Do not use masked/whole City Hunter for disarmed or wounded P10; no interpolation of a static image counted as authored animation",
+      "readiness": "requires visual identity/artistic review before integration",
+      "referenceRepositoryPath": "dlc/predator-2-1990/recovered-art-v0.2.0/assets/sprites/keyes.svg"
+    },
+    {
+      "id": "p2-city-hunter-detailed-idle",
+      "subject": "City Hunter masqué",
+      "classification": "detailed-version-promised-but-never-delivered",
+      "sourcePromiseAt": "2026-09-29T19:54:01Z",
+      "promiseEvidence": "Retrieved production conversation: P2 V0.3 still requires dedicated per-character/state sprites; source README_V0_3 admits original proxies.",
+      "localReferenceRole": "original delivered framing only, not canonical visual reference",
+      "primaryVisualReferences": [
+        "https://www.20thcenturystudios.com/movies/predator-2",
+        "https://lumiere-a.akamaihd.net/v1/images/image_83514154.jpeg?region=0%2C0%2C1800%2C968",
+        "https://store.necaonline.com/products/predator-7-scale-action-figure-ultimate-city-hunter"
+      ],
+      "sourceDimensions": [
+        256,
+        384
+      ],
+      "sourceOrientation": "front static drawing with label",
+      "proposedProductionDimensions": [
+        512,
+        768
+      ],
+      "proposedProductionOrientation": "3/4 profile facing right, transparent, full body and held equipment; complementary left pose only after right identity review",
+      "dimensionsStatus": "production proposal, not historical promise",
+      "runtimeRole": "V0.3 drawActor identity, anchored to current laneY and collision state; only replace procedural actor after approved matching gear/state",
+      "runtimeStateRestrictions": "Do not use masked/whole City Hunter for disarmed or wounded P10; no interpolation of a static image counted as authored animation",
+      "readiness": "requires visual identity/artistic review before integration",
+      "referenceRepositoryPath": "dlc/predator-2-1990/recovered-art-v0.2.0/assets/sprites/city-hunter.svg"
+    },
+    {
+      "id": "kok-grendel-detailed-idle",
+      "subject": "grendel",
+      "classification": "detailed-native-sheet-promised-but-current-sheet-is-schematic",
+      "sourcePromiseAt": "2026-09-29T22:14:31Z",
+      "promiseEvidence": "KOK V0.5 graphical pass explicitly remains; detailed outfit/mask/weapon/period design.",
+      "localReferenceRole": "native sheet/pivot contract and current provisional identity",
+      "primaryVisualReferences": [
+        "https://www.20thcenturystudios.com/movies/predator-killer-of-killers"
+      ],
+      "sourceDimensions": [
+        1152,
+        192
+      ],
+      "sourceCellDimensions": [
+        192,
+        192
+      ],
+      "frames": 6,
+      "sourceOrientation": "front/three-quarter, current authored sheet",
+      "runtimeRole": "existing player and named ground enemy renderer; cell pivot and 6-frame timing must remain compatible",
+      "readiness": "requires detailed official close-ups and individual pose review; no automatic 1:1 certification",
+      "referenceRepositoryPath": "dlc/killer-of-killers/v0.5.0/assets/animations/grendel_idle.png"
+    },
+    {
+      "id": "kok-oni-detailed-idle",
+      "subject": "oni",
+      "classification": "detailed-native-sheet-promised-but-current-sheet-is-schematic",
+      "sourcePromiseAt": "2026-09-29T22:14:31Z",
+      "promiseEvidence": "KOK V0.5 graphical pass explicitly remains; detailed outfit/mask/weapon/period design.",
+      "localReferenceRole": "native sheet/pivot contract and current provisional identity",
+      "primaryVisualReferences": [
+        "https://www.20thcenturystudios.com/movies/predator-killer-of-killers"
+      ],
+      "sourceDimensions": [
+        1152,
+        192
+      ],
+      "sourceCellDimensions": [
+        192,
+        192
+      ],
+      "frames": 6,
+      "sourceOrientation": "front/three-quarter, current authored sheet",
+      "runtimeRole": "existing player and named ground enemy renderer; cell pivot and 6-frame timing must remain compatible",
+      "readiness": "requires detailed official close-ups and individual pose review; no automatic 1:1 certification",
+      "referenceRepositoryPath": "dlc/killer-of-killers/v0.5.0/assets/animations/oni_idle.png"
+    },
+    {
+      "id": "kok-warlord-detailed-idle",
+      "subject": "warlord",
+      "classification": "detailed-native-sheet-promised-but-current-sheet-is-schematic",
+      "sourcePromiseAt": "2026-09-29T22:14:31Z",
+      "promiseEvidence": "KOK V0.5 graphical pass explicitly remains; detailed outfit/mask/weapon/period design.",
+      "localReferenceRole": "native sheet/pivot contract and current provisional identity",
+      "primaryVisualReferences": [
+        "https://www.20thcenturystudios.com/movies/predator-killer-of-killers"
+      ],
+      "sourceDimensions": [
+        1152,
+        192
+      ],
+      "sourceCellDimensions": [
+        192,
+        192
+      ],
+      "frames": 6,
+      "sourceOrientation": "front/three-quarter, current authored sheet",
+      "runtimeRole": "existing player and named ground enemy renderer; cell pivot and 6-frame timing must remain compatible",
+      "readiness": "requires detailed official close-ups and individual pose review; no automatic 1:1 certification",
+      "referenceRepositoryPath": "dlc/killer-of-killers/v0.5.0/assets/animations/warlord_idle.png"
+    },
+    {
+      "id": "kok-ursa-detailed-idle",
+      "subject": "ursa",
+      "classification": "detailed-native-sheet-promised-but-current-sheet-is-schematic",
+      "sourcePromiseAt": "2026-09-29T22:14:31Z",
+      "promiseEvidence": "KOK V0.5 graphical pass explicitly remains; detailed outfit/mask/weapon/period design.",
+      "localReferenceRole": "native sheet/pivot contract and current provisional identity",
+      "primaryVisualReferences": [
+        "https://www.20thcenturystudios.com/movies/predator-killer-of-killers"
+      ],
+      "sourceDimensions": [
+        1152,
+        192
+      ],
+      "sourceCellDimensions": [
+        192,
+        192
+      ],
+      "frames": 6,
+      "sourceOrientation": "front/three-quarter, current authored sheet",
+      "runtimeRole": "existing player and named ground enemy renderer; cell pivot and 6-frame timing must remain compatible",
+      "readiness": "requires detailed official close-ups and individual pose review; no automatic 1:1 certification",
+      "referenceRepositoryPath": "dlc/killer-of-killers/v0.5.0/assets/animations/ursa_idle.png"
+    },
+    {
+      "id": "hopper-jungle-hunter-idle",
+      "subject": "Jungle Hunter",
+      "classification": "planned-native-source-never-delivered",
+      "sourcePromiseAt": "2026-09-29T22:20:43Z",
+      "promiseEvidence": "assets/manifest.json id jungle-hunter-idle, status planned-original-redraw, runtimePath null",
+      "localReferenceRole": "existing procedural layout only",
+      "primaryVisualReferences": [
+        "https://www.20thcenturystudios.com/movies/predator"
+      ],
+      "sourceDimensions": null,
+      "sourceOrientation": null,
+      "proposedProductionDimensions": [
+        512,
+        768
+      ],
+      "proposedProductionOrientation": "profile facing right, complete body, transparent",
+      "runtimeRole": "Hopper drawPred; head/body/weapon and states must remain original species/gear; new renderer required because no image loader currently exists",
+      "readiness": "canonical visible hunter design available; no matching 1:1 claim for invented squad members",
+      "referenceRepositoryPath": "dlc/jim-hopper/v0.5.0/report/screenshots/12_predator_thermal.png"
+    }
+  ],
+  "fullHopperPlan": "campaign-assets-audit.json campaigns[jim-hopper].assetPlan",
+  "referenceCaveat": "Primary studio pages opened 2026-12-04. Direct image URLs taken from those pages; Leona/Jerry and Harrigan image fetches returned tool errors, so no frame-level visual inspection is claimed. Copyrighted footage not imported."
+}

@@ -1,0 +1,1482 @@
+{
+  "schema": "yautja.customisation-lot10.independent-review.20261204.v1",
+  "date": "2026-12-04",
+  "reviewerType": "independent-assistant",
+  "status": "PASS",
+  "openBlockingFindings": [],
+  "baselineCommit": "c33e19e25d2ad570dd70fae141a41b4d54007833",
+  "sourceCommit": "903bd5a2167b42fe30ac7c08e08495d63a7b481b",
+  "previousSourceCommit": "c741751e83c3b1f02a070aea1dd7ec6308de453c",
+  "scope": "Exact-byte recovery of the pinned PR257 LOT10 source delivery into the existing Archives / Sprites gallery. Eight static views of three existing studies plus two equipment source images; no producer runtime, rig, animation, progression or save migration is imported.",
+  "sourceIntegrity": {
+    "schema": "yautja.customisation-lot10.independent-source-checks.20261204.v1",
+    "status": "PASS",
+    "baselineCommit": "c33e19e25d2ad570dd70fae141a41b4d54007833",
+    "sourceCommit": "903bd5a2167b42fe30ac7c08e08495d63a7b481b",
+    "previousSourceCommit": "c741751e83c3b1f02a070aea1dd7ec6308de453c",
+    "sourceTree": "a4df970ad40b0a3b7e8a839d706ae609b8f3cc7c",
+    "sourceTreeEntries": 37418,
+    "baselineTreeEntries": 39626,
+    "baselineBlobEntries": 39622,
+    "baselineGitlinks": 4,
+    "addedNativePngs": 10,
+    "nativeBytes": 10393848,
+    "modifiedOrDeletedPriorPngs": 0,
+    "sourceNativeFilesMatchPinnedGitObjects": true,
+    "installedSourceCopies": [
+      {
+        "sourcePath": "docs/customisation-lot10-delivery.md",
+        "path": "docs/customisation-lot10-delivery.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "98d260c0a07b019fb29069f5092253c135ec890a",
+        "bytes": 11300,
+        "sha256": "da33fa2c422467550baf03367da41ba0e86ccab46f214b2c74fcdcfe9978347c",
+        "matchesPinnedSourceGitObject": true
+      },
+      {
+        "sourcePath": "production/customisation-lot10/arsenal-art-cross-review.json",
+        "path": "production/customisation-lot10/arsenal-art-cross-review.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "f4b4a2a2f5d488fef88dd78d15f8ea8931a28ff0",
+        "bytes": 3270,
+        "sha256": "1ae311d30cd8a43e0dce370fb55b9d3b571c40ba78c841e6681d7edf140473f4",
+        "matchesPinnedSourceGitObject": true
+      },
+      {
+        "sourcePath": "production/customisation-lot10/body-art-cross-review.json",
+        "path": "production/customisation-lot10/body-art-cross-review.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "c2afb58daf27f989fe658a73cb395d3ebab3ae14",
+        "bytes": 43834,
+        "sha256": "467deff0069f6c18f4d8363e7041057e8d8d663a249e2447f4e7b2554becca2e",
+        "matchesPinnedSourceGitObject": true
+      },
+      {
+        "sourcePath": "production/customisation-lot10/body-blob-receipts.json",
+        "path": "production/customisation-lot10/body-blob-receipts.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "5790c71e3cceaabb5259cc78e059af9020569678",
+        "bytes": 3523,
+        "sha256": "eceb1401d709d6e8deef5f0b6569fe19aace2d8723a97d582609464482566260",
+        "matchesPinnedSourceGitObject": true
+      },
+      {
+        "sourcePath": "production/customisation-lot10/body-generation-elder.json",
+        "path": "production/customisation-lot10/body-generation-elder.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "fcece1c0cd5d9450c0354db553fc6991aa4d1906",
+        "bytes": 14566,
+        "sha256": "e86795320234a26840593b4320b521e73802b28a4feb6d9b8a6d8b5717bdad79",
+        "matchesPinnedSourceGitObject": true
+      },
+      {
+        "sourcePath": "production/customisation-lot10/body-generation-huntress.json",
+        "path": "production/customisation-lot10/body-generation-huntress.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "6f49ae41b0ffff9a9b623b163c3a4535ca517988",
+        "bytes": 14019,
+        "sha256": "62fd3a7083e5906bdc467d4fe0f4f2cf6ddab26d63d047e563db4d57ee85d143",
+        "matchesPinnedSourceGitObject": true
+      },
+      {
+        "sourcePath": "production/customisation-lot10/body-generation-plan.json",
+        "path": "production/customisation-lot10/body-generation-plan.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "acea58093787ab7fc845a42b79d67208efa7f772",
+        "bytes": 17096,
+        "sha256": "ab8b41e85a007a8755479f4e98be05f5a7ebdbcef28629cc459c91ed71cff89b",
+        "matchesPinnedSourceGitObject": true
+      },
+      {
+        "sourcePath": "production/customisation-lot10/body-generation-summary.json",
+        "path": "production/customisation-lot10/body-generation-summary.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "3aaf77e1cedc4ea08f96effc74578039cb7e4660",
+        "bytes": 1061,
+        "sha256": "ccb47e4286c19a37d17bebd35b77e08b7adbc57b6c9b574221e3b165fa9f4281",
+        "matchesPinnedSourceGitObject": true
+      },
+      {
+        "sourcePath": "production/customisation-lot10/body-generation-young-plan.json",
+        "path": "production/customisation-lot10/body-generation-young-plan.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "2fe685f40074bac166000dfedbd8751510b289ec",
+        "bytes": 8785,
+        "sha256": "4a92528bcd3bf189e08e6d58e531dbb2e817fe2d6ff01e61a3f406b982e39cde",
+        "matchesPinnedSourceGitObject": true
+      },
+      {
+        "sourcePath": "production/customisation-lot10/body-generation-young.json",
+        "path": "production/customisation-lot10/body-generation-young.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "ddffd519b5c919879f049b40539cb22d5077e028",
+        "bytes": 14800,
+        "sha256": "cfe91e88435d40abde2b686794b7de42784351c035763ddb7b9e1db9eb2ec71a",
+        "matchesPinnedSourceGitObject": true
+      },
+      {
+        "sourcePath": "production/customisation-lot10/body-runtime-coverage.json",
+        "path": "production/customisation-lot10/body-runtime-coverage.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "02528ec1ffd6e3268e1cb4d28a2852263eb7f371",
+        "bytes": 21191,
+        "sha256": "09e957ea29c22f864c9d938d23b3eb561d21d8ca178384dddd8de743b38b6404",
+        "matchesPinnedSourceGitObject": true
+      },
+      {
+        "sourcePath": "production/customisation-lot10/body-runtime-environment.json",
+        "path": "production/customisation-lot10/body-runtime-environment.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "d6c519954fed9b2126a7513c4647965f3fe9fb96",
+        "bytes": 911,
+        "sha256": "8f5caf32301d63dbfb8ddc76ee7273a02c59306ef2d8d03d1383bb784ac8bedd",
+        "matchesPinnedSourceGitObject": true
+      },
+      {
+        "sourcePath": "production/customisation-lot10/body-runtime-integration.md",
+        "path": "production/customisation-lot10/body-runtime-integration.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "f00a5b14eb2bc665e0c5cafbb0944e949cdb4af5",
+        "bytes": 5800,
+        "sha256": "9e8cc83ed382336053bb608a8087ec7df9db5fc3e31025455409e7da9d158f3e",
+        "matchesPinnedSourceGitObject": true
+      },
+      {
+        "sourcePath": "production/customisation-lot10/body-runtime-tests.tap",
+        "path": "production/customisation-lot10/body-runtime-tests.tap",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "ed316d2d3eaa25f5c2094369b20ab8cda0a5098d",
+        "bytes": 3347,
+        "sha256": "1e0dffcfad05f095fd3a0ce27ba4e50b302880e046e46cf2a5a86c9a6618cd8f",
+        "matchesPinnedSourceGitObject": true
+      },
+      {
+        "sourcePath": "production/customisation-lot10/body-runtime-typecheck.json",
+        "path": "production/customisation-lot10/body-runtime-typecheck.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "a10626dcf047ce07cabeb239542eab801cc1e25e",
+        "bytes": 318,
+        "sha256": "fb64c190856bcbb61f99464607e1f650ccbb2d67a1e9023508ecc5ff0ad7dc94",
+        "matchesPinnedSourceGitObject": true
+      },
+      {
+        "sourcePath": "production/customisation-lot10/body-runtime-verification.json",
+        "path": "production/customisation-lot10/body-runtime-verification.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "38b00bd9b680eed52469a622726bd8083e62840f",
+        "bytes": 3384,
+        "sha256": "34810e53f74f60459839e6f9bec19500a02c50f7b09d6317684fe7b6ba2ee6ce",
+        "matchesPinnedSourceGitObject": true
+      },
+      {
+        "sourcePath": "production/customisation-lot10/default-model-compatibility.json",
+        "path": "production/customisation-lot10/default-model-compatibility.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "06a22e4d2e11374b3f4d8b074ecd09b561bb146c",
+        "bytes": 1700,
+        "sha256": "a1a22b33d0306783e1eb89ec234f39e35c6d24fcc1d15ee001f757c391b11449",
+        "matchesPinnedSourceGitObject": true
+      },
+      {
+        "sourcePath": "production/customisation-lot10/verification-test-command.json",
+        "path": "production/customisation-lot10/verification-test-command.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "b70fe8ff80e2f0b28193da9b7ef5f75c9bca56f8",
+        "bytes": 993,
+        "sha256": "64927034d8ae7dc26848ba0660284891c8cd786025dd0fb25a717da4b2ad9770",
+        "matchesPinnedSourceGitObject": true
+      },
+      {
+        "sourcePath": "production/customisation-lot10/verification-tested-inputs.json",
+        "path": "production/customisation-lot10/verification-tested-inputs.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "20118667827b7bebdfed3d2d30e8be25cebd3bbb",
+        "bytes": 3237,
+        "sha256": "22c2505b76553cd2a6826217877ac6ea8956f6bc9c391ce4d4c86d94bc2eea9c",
+        "matchesPinnedSourceGitObject": true
+      },
+      {
+        "sourcePath": "production/customisation-lot10/verification-tests.log",
+        "path": "production/customisation-lot10/verification-tests.log",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "fbb15d858a7c6185d297bd0d1466b54fe108c4ad",
+        "bytes": 17780,
+        "sha256": "6437e231db6ca3240609d1786c94754a91878dce589fb1655c64786de32d38de",
+        "matchesPinnedSourceGitObject": true
+      },
+      {
+        "sourcePath": "production/customisation-lot10/verification.json",
+        "path": "production/customisation-lot10/verification.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "7579b87c4ae6d82f7b79627047a20ba390be605b",
+        "bytes": 6228,
+        "sha256": "bedcbdba18a02f35c905d9960adfeae76de1320242749d20c385050c6f9b5a8c",
+        "matchesPinnedSourceGitObject": true
+      },
+      {
+        "sourcePath": "production/produced-arsenal/lot10-generated-review.json",
+        "path": "production/produced-arsenal/lot10-generated-review.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "296c5070f40ca4f83e91c95a79a986bd6c610daf",
+        "bytes": 17144,
+        "sha256": "ce4aa182bbacca1fc2224b3f6392895ebd34be88cb2e496daa424b4d3816db58",
+        "matchesPinnedSourceGitObject": true
+      },
+      {
+        "sourcePath": "production/produced-arsenal/lot10-github-blob-receipts.json",
+        "path": "production/produced-arsenal/lot10-github-blob-receipts.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "bb3c333fae8f35f52131be5374b9a78c046cc27b",
+        "bytes": 1835,
+        "sha256": "514ea437693ae3b56dceb458e161b7476b1ace9d61a59765ba2a87f6fa683d54",
+        "matchesPinnedSourceGitObject": true
+      },
+      {
+        "sourcePath": "production/produced-arsenal/lot10-integration-audit.json",
+        "path": "production/produced-arsenal/lot10-integration-audit.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "69bd5bedfd0d2dc121e7067efe7af5b129ea8716",
+        "bytes": 10827,
+        "sha256": "141472b683c018f999fcf25ca7cda4ec3cd0cecbae81c0d06be654db6f7f9eea",
+        "matchesPinnedSourceGitObject": true
+      },
+      {
+        "sourcePath": "production/produced-arsenal/lot10-pipeline-verification.json",
+        "path": "production/produced-arsenal/lot10-pipeline-verification.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "cc065b914d5d0de2313a813a101daa17afc29731",
+        "bytes": 5749,
+        "sha256": "45a1d581dd55d0b004c0cbce7996599df8b6731cbad262da24cb6b7e08b0b0d9",
+        "matchesPinnedSourceGitObject": true
+      },
+      {
+        "sourcePath": "public/assets/produced-arsenal/ahab-wrist-blades-neca.png",
+        "path": "public/assets/produced-arsenal/ahab-wrist-blades-neca.png",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "b653b97f526a5ff02cfdb326a7c5b0f30c51f6d7",
+        "bytes": 758295,
+        "sha256": "346ec6eb804bdba8040e458760b259dfebcece97308dd134835b61fceeb6e65f",
+        "matchesPinnedSourceGitObject": true
+      },
+      {
+        "sourcePath": "public/assets/produced-arsenal/exiled-hook-war-club-phg.png",
+        "path": "public/assets/produced-arsenal/exiled-hook-war-club-phg.png",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "c61ae48c4f6abfee7729275decdbc38f906a0e68",
+        "bytes": 1120800,
+        "sha256": "13f1f3393fd7f87fadda0056e6115149da63ee2f7d5f4a7d45f472cda55f83e4",
+        "matchesPinnedSourceGitObject": true
+      },
+      {
+        "sourcePath": "public/assets/produced-bodies/elder-balanced-training-profile-left-lot10.png",
+        "path": "public/assets/produced-bodies/elder-balanced-training-profile-left-lot10.png",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "7f985f0e94d46c8156549046533504aa86046de6",
+        "bytes": 546576,
+        "sha256": "b53e6078c02e197f88d7c01bf98386ec804a2affd8fd0dc157faaa13e7811685",
+        "matchesPinnedSourceGitObject": true
+      },
+      {
+        "sourcePath": "public/assets/produced-bodies/elder-balanced-training-profile-right-lot10.png",
+        "path": "public/assets/produced-bodies/elder-balanced-training-profile-right-lot10.png",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "42161f1ac8767db988a3bd9acd240df4499e840f",
+        "bytes": 517110,
+        "sha256": "80b4b19b4fa2c667c5cc524eca7e0a8292da5328ea67577e7915c6277e71e29f",
+        "matchesPinnedSourceGitObject": true
+      },
+      {
+        "sourcePath": "public/assets/produced-bodies/elder-balanced-training-rear-lot10.png",
+        "path": "public/assets/produced-bodies/elder-balanced-training-rear-lot10.png",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "063be856230156dda2644ec1012a37ec67697c27",
+        "bytes": 866617,
+        "sha256": "11fc62357aad40106bb8e413df989b2b60a24eb47767d7964c61542cf3807eb1",
+        "matchesPinnedSourceGitObject": true
+      },
+      {
+        "sourcePath": "public/assets/produced-bodies/huntress-balanced-training-profile-left-lot10.png",
+        "path": "public/assets/produced-bodies/huntress-balanced-training-profile-left-lot10.png",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "40e2e371ce0396694d854a7f5f02c55798646679",
+        "bytes": 1217995,
+        "sha256": "e2fb89c274dddb64449477033c9bb724186be74457aad438d675d4216d9da8e4",
+        "matchesPinnedSourceGitObject": true
+      },
+      {
+        "sourcePath": "public/assets/produced-bodies/huntress-balanced-training-profile-right-lot10.png",
+        "path": "public/assets/produced-bodies/huntress-balanced-training-profile-right-lot10.png",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "71cb2ac25dd000412e99ec4c333b7a55f6170ed8",
+        "bytes": 1216682,
+        "sha256": "9f89f6559f2c5779a3d4bc2a4b39a4c98f351770ba403ce9a1b320787d199d71",
+        "matchesPinnedSourceGitObject": true
+      },
+      {
+        "sourcePath": "public/assets/produced-bodies/young-lean-training-profile-left-lot10.png",
+        "path": "public/assets/produced-bodies/young-lean-training-profile-left-lot10.png",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "b0ab8ed3fc410817d32befc1ae0b69e112f5e8c9",
+        "bytes": 1271173,
+        "sha256": "e474bd8da01b50e217bb77bbc6177c3896102b0eebaff2dd755ab6a6d2dbebe6",
+        "matchesPinnedSourceGitObject": true
+      },
+      {
+        "sourcePath": "public/assets/produced-bodies/young-lean-training-profile-right-lot10.png",
+        "path": "public/assets/produced-bodies/young-lean-training-profile-right-lot10.png",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "38826ed279de6680ff6e25d2ef32cce373e7d2e9",
+        "bytes": 1275421,
+        "sha256": "397f568a00cbc6a45abd5ecfa4ee0f27120eef1893ddf069f3d343f6425d7b14",
+        "matchesPinnedSourceGitObject": true
+      },
+      {
+        "sourcePath": "public/assets/produced-bodies/young-lean-training-rear-lot10.png",
+        "path": "public/assets/produced-bodies/young-lean-training-rear-lot10.png",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "a3b5a538a7b08efb782d426f82aa19961855bd78",
+        "bytes": 1603179,
+        "sha256": "34dce57c8cf243ffb3a2767f2931aaa68e16f2e1a5473cad1984b3e72dfcd820",
+        "matchesPinnedSourceGitObject": true
+      },
+      {
+        "sourcePath": "app/game/data/producedArsenal.json",
+        "path": "production/customisation-lot10-recovery-20261204/source-records/app/game/data/producedArsenal.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "77dc22dc6794640ca2fcdf69874ac991717424ba",
+        "bytes": 106117,
+        "sha256": "2e74f9c9506fca2381227ac4a7105037ebfd9ce59891a4f8414c8a1a9ab4c221",
+        "matchesPinnedSourceGitObject": true
+      },
+      {
+        "sourcePath": "app/game/data/producedBodyStudies.json",
+        "path": "production/customisation-lot10-recovery-20261204/source-records/app/game/data/producedBodyStudies.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "033e8abb464de041c456c3be817bc04d3215807e",
+        "bytes": 21385,
+        "sha256": "1525bed0b0d147de9dd8d49d0d0794824d6a3c10f005d2996c3f78c874ad040c",
+        "matchesPinnedSourceGitObject": true
+      },
+      {
+        "sourcePath": "production/arsenal-lot07/inventory.json",
+        "path": "production/customisation-lot10-recovery-20261204/source-records/production/arsenal-lot07/inventory.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "43b0f11d440735389dd6ae691d100a4158be3e8b",
+        "bytes": 35624,
+        "sha256": "1cd0ab780900f3c3b1115f21dab51994ba95e754016ae86f80056d072e01d58b",
+        "matchesPinnedSourceGitObject": true
+      },
+      {
+        "sourcePath": "production/arsenal-lot07/native-assets.json",
+        "path": "production/customisation-lot10-recovery-20261204/source-records/production/arsenal-lot07/native-assets.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "9118ed7e6e1e4d99903116d27ebf3bcd2216c844",
+        "bytes": 69904,
+        "sha256": "d62325961a8ec4c3f20713a05564ca5e5899832aab745aaedab9974c40639e46",
+        "matchesPinnedSourceGitObject": true
+      }
+    ],
+    "addedSourcePathsPreserved": 35,
+    "modifiedSourceCataloguesArchivedSeparately": 4,
+    "allCopiedBytes": 10859576,
+    "priorSourceCataloguePreservation": [
+      {
+        "path": "app/game/data/producedBodyStudies.json",
+        "array": "assets",
+        "previousRecords": 9,
+        "addedRecords": 8,
+        "priorCompleteRecordsAndOrderUnchanged": true
+      },
+      {
+        "path": "app/game/data/producedArsenal.json",
+        "array": "assets",
+        "previousRecords": 54,
+        "addedRecords": 2,
+        "priorCompleteRecordsAndOrderUnchanged": true
+      },
+      {
+        "path": "app/game/data/producedArsenal.json",
+        "array": "entries",
+        "previousRecords": 35,
+        "addedRecords": 2,
+        "priorCompleteRecordsAndOrderUnchanged": true
+      }
+    ],
+    "nativeImageChecks": [
+      {
+        "path": "public/assets/produced-arsenal/ahab-wrist-blades-neca.png",
+        "sourceGitBlob": "b653b97f526a5ff02cfdb326a7c5b0f30c51f6d7",
+        "sha256": "346ec6eb804bdba8040e458760b259dfebcece97308dd134835b61fceeb6e65f",
+        "bytes": 758295,
+        "width": 1774,
+        "height": 887,
+        "mode": "RGBA",
+        "alphaBoundsAtLeast": {
+          "1": [
+            73,
+            53,
+            1754,
+            887
+          ],
+          "8": [
+            198,
+            288,
+            1503,
+            689
+          ],
+          "128": [
+            199,
+            289,
+            1502,
+            688
+          ],
+          "250": [
+            200,
+            290,
+            1501,
+            686
+          ]
+        },
+        "alphaCounts": {
+          "zero": 1307728,
+          "oneThroughSeven": 21253,
+          "eightThrough127": 5659,
+          "128Through249": 13083,
+          "250Through255": 225815
+        },
+        "edgeAlphaMaximum": 1,
+        "pixelsEdited": false,
+        "presentInBaselineByPath": false,
+        "presentInBaselineByBlob": false
+      },
+      {
+        "path": "public/assets/produced-arsenal/exiled-hook-war-club-phg.png",
+        "sourceGitBlob": "c61ae48c4f6abfee7729275decdbc38f906a0e68",
+        "sha256": "13f1f3393fd7f87fadda0056e6115149da63ee2f7d5f4a7d45f472cda55f83e4",
+        "bytes": 1120800,
+        "width": 1774,
+        "height": 887,
+        "mode": "RGBA",
+        "alphaBoundsAtLeast": {
+          "1": [
+            0,
+            22,
+            1710,
+            869
+          ],
+          "8": [
+            179,
+            26,
+            1593,
+            860
+          ],
+          "128": [
+            180,
+            27,
+            1593,
+            859
+          ],
+          "250": [
+            181,
+            28,
+            1591,
+            858
+          ]
+        },
+        "alphaCounts": {
+          "zero": 1154152,
+          "oneThroughSeven": 15747,
+          "eightThrough127": 4768,
+          "128Through249": 10872,
+          "250Through255": 387999
+        },
+        "edgeAlphaMaximum": 1,
+        "pixelsEdited": false,
+        "presentInBaselineByPath": false,
+        "presentInBaselineByBlob": false
+      },
+      {
+        "path": "public/assets/produced-bodies/elder-balanced-training-profile-left-lot10.png",
+        "sourceGitBlob": "7f985f0e94d46c8156549046533504aa86046de6",
+        "sha256": "b53e6078c02e197f88d7c01bf98386ec804a2affd8fd0dc157faaa13e7811685",
+        "bytes": 546576,
+        "width": 1122,
+        "height": 1402,
+        "mode": "RGBA",
+        "alphaBoundsAtLeast": {
+          "1": [
+            57,
+            21,
+            1102,
+            1372
+          ],
+          "8": [
+            408,
+            36,
+            712,
+            1370
+          ],
+          "128": [
+            410,
+            39,
+            711,
+            1370
+          ],
+          "250": [
+            413,
+            40,
+            707,
+            1369
+          ]
+        },
+        "alphaCounts": {
+          "zero": 1335802,
+          "oneThroughSeven": 8247,
+          "eightThrough127": 3651,
+          "128Through249": 8267,
+          "250Through255": 217077
+        },
+        "edgeAlphaMaximum": 0,
+        "pixelsEdited": false,
+        "presentInBaselineByPath": false,
+        "presentInBaselineByBlob": false
+      },
+      {
+        "path": "public/assets/produced-bodies/elder-balanced-training-profile-right-lot10.png",
+        "sourceGitBlob": "42161f1ac8767db988a3bd9acd240df4499e840f",
+        "sha256": "80b4b19b4fa2c667c5cc524eca7e0a8292da5328ea67577e7915c6277e71e29f",
+        "bytes": 517110,
+        "width": 1122,
+        "height": 1402,
+        "mode": "RGBA",
+        "alphaBoundsAtLeast": {
+          "1": [
+            33,
+            34,
+            1056,
+            1384
+          ],
+          "8": [
+            390,
+            37,
+            689,
+            1375
+          ],
+          "128": [
+            391,
+            39,
+            688,
+            1374
+          ],
+          "250": [
+            392,
+            41,
+            686,
+            1373
+          ]
+        },
+        "alphaCounts": {
+          "zero": 1343072,
+          "oneThroughSeven": 8187,
+          "eightThrough127": 3579,
+          "128Through249": 7948,
+          "250Through255": 210258
+        },
+        "edgeAlphaMaximum": 0,
+        "pixelsEdited": false,
+        "presentInBaselineByPath": false,
+        "presentInBaselineByBlob": false
+      },
+      {
+        "path": "public/assets/produced-bodies/elder-balanced-training-rear-lot10.png",
+        "sourceGitBlob": "063be856230156dda2644ec1012a37ec67697c27",
+        "sha256": "11fc62357aad40106bb8e413df989b2b60a24eb47767d7964c61542cf3807eb1",
+        "bytes": 866617,
+        "width": 1122,
+        "height": 1402,
+        "mode": "RGBA",
+        "alphaBoundsAtLeast": {
+          "1": [
+            33,
+            29,
+            1078,
+            1381
+          ],
+          "8": [
+            261,
+            34,
+            859,
+            1374
+          ],
+          "128": [
+            262,
+            34,
+            858,
+            1372
+          ],
+          "250": [
+            264,
+            35,
+            857,
+            1371
+          ]
+        },
+        "alphaCounts": {
+          "zero": 1165588,
+          "oneThroughSeven": 17944,
+          "eightThrough127": 6083,
+          "128Through249": 13907,
+          "250Through255": 369522
+        },
+        "edgeAlphaMaximum": 0,
+        "pixelsEdited": false,
+        "presentInBaselineByPath": false,
+        "presentInBaselineByBlob": false
+      },
+      {
+        "path": "public/assets/produced-bodies/huntress-balanced-training-profile-left-lot10.png",
+        "sourceGitBlob": "40e2e371ce0396694d854a7f5f02c55798646679",
+        "sha256": "e2fb89c274dddb64449477033c9bb724186be74457aad438d675d4216d9da8e4",
+        "bytes": 1217995,
+        "width": 1024,
+        "height": 1536,
+        "mode": "RGBA",
+        "alphaBoundsAtLeast": {
+          "1": [
+            0,
+            14,
+            1002,
+            1510
+          ],
+          "8": [
+            357,
+            16,
+            670,
+            1507
+          ],
+          "128": [
+            358,
+            17,
+            669,
+            1507
+          ],
+          "250": [
+            362,
+            25,
+            668,
+            1501
+          ]
+        },
+        "alphaCounts": {
+          "zero": 1335847,
+          "oneThroughSeven": 12062,
+          "eightThrough127": 3024,
+          "128Through249": 7563,
+          "250Through255": 214368
+        },
+        "edgeAlphaMaximum": 1,
+        "pixelsEdited": false,
+        "presentInBaselineByPath": false,
+        "presentInBaselineByBlob": false
+      },
+      {
+        "path": "public/assets/produced-bodies/huntress-balanced-training-profile-right-lot10.png",
+        "sourceGitBlob": "71cb2ac25dd000412e99ec4c333b7a55f6170ed8",
+        "sha256": "9f89f6559f2c5779a3d4bc2a4b39a4c98f351770ba403ce9a1b320787d199d71",
+        "bytes": 1216682,
+        "width": 1024,
+        "height": 1536,
+        "mode": "RGBA",
+        "alphaBoundsAtLeast": {
+          "1": [
+            25,
+            10,
+            1006,
+            1513
+          ],
+          "8": [
+            336,
+            12,
+            627,
+            1511
+          ],
+          "128": [
+            337,
+            13,
+            626,
+            1510
+          ],
+          "250": [
+            338,
+            15,
+            614,
+            1503
+          ]
+        },
+        "alphaCounts": {
+          "zero": 1321769,
+          "oneThroughSeven": 11583,
+          "eightThrough127": 3541,
+          "128Through249": 8972,
+          "250Through255": 226999
+        },
+        "edgeAlphaMaximum": 0,
+        "pixelsEdited": false,
+        "presentInBaselineByPath": false,
+        "presentInBaselineByBlob": false
+      },
+      {
+        "path": "public/assets/produced-bodies/young-lean-training-profile-left-lot10.png",
+        "sourceGitBlob": "b0ab8ed3fc410817d32befc1ae0b69e112f5e8c9",
+        "sha256": "e474bd8da01b50e217bb77bbc6177c3896102b0eebaff2dd755ab6a6d2dbebe6",
+        "bytes": 1271173,
+        "width": 1024,
+        "height": 1536,
+        "mode": "RGBA",
+        "alphaBoundsAtLeast": {
+          "1": [
+            89,
+            48,
+            970,
+            1488
+          ],
+          "8": [
+            383,
+            51,
+            672,
+            1485
+          ],
+          "128": [
+            384,
+            53,
+            671,
+            1485
+          ],
+          "250": [
+            386,
+            54,
+            670,
+            1480
+          ]
+        },
+        "alphaCounts": {
+          "zero": 1323977,
+          "oneThroughSeven": 10154,
+          "eightThrough127": 3728,
+          "128Through249": 8878,
+          "250Through255": 226127
+        },
+        "edgeAlphaMaximum": 0,
+        "pixelsEdited": false,
+        "presentInBaselineByPath": false,
+        "presentInBaselineByBlob": false
+      },
+      {
+        "path": "public/assets/produced-bodies/young-lean-training-profile-right-lot10.png",
+        "sourceGitBlob": "38826ed279de6680ff6e25d2ef32cce373e7d2e9",
+        "sha256": "397f568a00cbc6a45abd5ecfa4ee0f27120eef1893ddf069f3d343f6425d7b14",
+        "bytes": 1275421,
+        "width": 1024,
+        "height": 1536,
+        "mode": "RGBA",
+        "alphaBoundsAtLeast": {
+          "1": [
+            21,
+            7,
+            1008,
+            1536
+          ],
+          "8": [
+            340,
+            51,
+            636,
+            1478
+          ],
+          "128": [
+            340,
+            52,
+            635,
+            1477
+          ],
+          "250": [
+            341,
+            53,
+            634,
+            1476
+          ]
+        },
+        "alphaCounts": {
+          "zero": 1313950,
+          "oneThroughSeven": 11467,
+          "eightThrough127": 3494,
+          "128Through249": 8497,
+          "250Through255": 235456
+        },
+        "edgeAlphaMaximum": 1,
+        "pixelsEdited": false,
+        "presentInBaselineByPath": false,
+        "presentInBaselineByBlob": false
+      },
+      {
+        "path": "public/assets/produced-bodies/young-lean-training-rear-lot10.png",
+        "sourceGitBlob": "a3b5a538a7b08efb782d426f82aa19961855bd78",
+        "sha256": "34dce57c8cf243ffb3a2767f2931aaa68e16f2e1a5473cad1984b3e72dfcd820",
+        "bytes": 1603179,
+        "width": 1024,
+        "height": 1536,
+        "mode": "RGBA",
+        "alphaBoundsAtLeast": {
+          "1": [
+            29,
+            21,
+            1000,
+            1497
+          ],
+          "8": [
+            229,
+            49,
+            792,
+            1492
+          ],
+          "128": [
+            231,
+            50,
+            792,
+            1491
+          ],
+          "250": [
+            233,
+            51,
+            788,
+            1490
+          ]
+        },
+        "alphaCounts": {
+          "zero": 1134868,
+          "oneThroughSeven": 24357,
+          "eightThrough127": 6678,
+          "128Through249": 17077,
+          "250Through255": 389884
+        },
+        "edgeAlphaMaximum": 0,
+        "pixelsEdited": false,
+        "presentInBaselineByPath": false,
+        "presentInBaselineByBlob": false
+      }
+    ],
+    "bodyStudyToViews": {
+      "elder-balanced-training": [
+        "profile-left",
+        "profile-right",
+        "rear"
+      ],
+      "huntress-balanced-training": [
+        "profile-left",
+        "profile-right"
+      ],
+      "young-lean-training": [
+        "profile-left",
+        "profile-right",
+        "rear"
+      ]
+    },
+    "retainedFrontReferences": {
+      "elder-balanced-training": {
+        "path": "public/assets/produced-bodies/elder-balanced-training-front-lot09.png",
+        "bytes": 845698,
+        "sha256": "1ef7fdb2f18d9fac881628dfbc3ded7fedb10604dab296cc106de71d18e48da0",
+        "gitBlob": "aa545779343e950fcb193b45087dda160ef4e526",
+        "unchangedInBaselineAndSourceDelivery": true
+      },
+      "huntress-balanced-training": {
+        "path": "public/assets/produced-bodies/huntress-balanced-training-front-lot09.png",
+        "bytes": 1504823,
+        "sha256": "3d12283a8f4ae928187c2cd16c0951588df04e6842ba2bb3330741de78f0760e",
+        "gitBlob": "e1cb4607431941fcefb7e5bbc1d2ad1f2f10c613",
+        "unchangedInBaselineAndSourceDelivery": true
+      },
+      "young-lean-training": {
+        "path": "public/assets/produced-bodies/young-lean-training-front-lot09.png",
+        "bytes": 1564562,
+        "sha256": "a3905d09542304c698bf200d1da5b1ae542ee7a0a70ef6d729ea4a965eec04b1",
+        "gitBlob": "667c496147ef0809bff8ca7b8281b33db3e73c0b",
+        "unchangedInBaselineAndSourceDelivery": true
+      }
+    },
+    "bodyRecords": 8,
+    "bodyStudies": 3,
+    "equipmentRecords": 2,
+    "noHuntressRearImageInvented": true,
+    "sourceRuntimeExcludedOrUnchanged": [
+      {
+        "path": "app/game/ProducedBodyStudy.tsx",
+        "absentFromBaselineAndCurrentRoot": true
+      },
+      {
+        "path": "app/game/producedBodyStudies.ts",
+        "absentFromBaselineAndCurrentRoot": true
+      },
+      {
+        "path": "app/game/producedArsenal.ts",
+        "absentFromBaselineAndCurrentRoot": true
+      },
+      {
+        "path": "app/game/data/producedBodyStudies.json",
+        "absentFromBaselineAndCurrentRoot": true
+      },
+      {
+        "path": "app/game/data/producedArsenal.json",
+        "absentFromBaselineAndCurrentRoot": true
+      },
+      {
+        "path": "production/arsenal-lot07/inventory.json",
+        "absentFromBaselineAndCurrentRoot": true
+      },
+      {
+        "path": "production/arsenal-lot07/native-assets.json",
+        "absentFromBaselineAndCurrentRoot": true
+      },
+      {
+        "path": "tests/produced-body-studies.test.mjs",
+        "absentFromBaselineAndCurrentRoot": true
+      },
+      {
+        "path": "tests/produced-arsenal-save.test.mjs",
+        "absentFromBaselineAndCurrentRoot": true
+      }
+    ],
+    "producerExtractionOrGameplayExecuted": false,
+    "humanArtValidated": false,
+    "oneToOneCertified": false
+  },
+  "preservedRegistry": {
+    "baselineModuleSha256": "fc994085d427b0ecf4b664ec28d35f7df46471d25dd7fff35204e79b2d100836",
+    "baselineJsonObjectsVerifiedAgainstGitTree": 27,
+    "earlierCompleteObjects": 2794,
+    "allFieldsAndOrderUnchanged": true,
+    "completeObjectsJsonSha256": "914d3f53e927d6c2e62b2cbbb890f166220a6905b0fdaaf37a6081a908875b10",
+    "earlierPacks": 66,
+    "earlierCompletePacksAndOrderUnchanged": true,
+    "completePacksJsonSha256": "2b521d0e06e1cd71af83674960930d86035e506c186bbb61c72ba9103a900757",
+    "finalRecords": 2804,
+    "finalPacks": 67,
+    "method": "Transpile the exact c33 baseline registry after validating every imported JSON against its baseline Git object; compare all final earlier asset and pack objects, with their original order, using deep equality and SHA256(JSON.stringify). Only the exact new LOT10 pack is removed from the final comparison."
+  },
+  "galleryIntegration": {
+    "packId": "customisation-lot10-pr257-sources",
+    "newSourceRecords": 10,
+    "bodyViewRecords": 8,
+    "existingBodyStudies": 3,
+    "equipmentRecords": 2,
+    "fullAssetIds": [
+      "archive-20261204:ahab-wrist-blades-neca",
+      "archive-20261204:exiled-hook-war-club-phg",
+      "archive-20261204:elder-balanced-training-profile-left-lot10",
+      "archive-20261204:elder-balanced-training-profile-right-lot10",
+      "archive-20261204:elder-balanced-training-rear-lot10",
+      "archive-20261204:huntress-balanced-training-profile-left-lot10",
+      "archive-20261204:huntress-balanced-training-profile-right-lot10",
+      "archive-20261204:young-lean-training-profile-left-lot10",
+      "archive-20261204:young-lean-training-profile-right-lot10",
+      "archive-20261204:young-lean-training-rear-lot10"
+    ],
+    "selectedSourceIdsUnique": true,
+    "priorIdentitiesOrImagesReplaced": 0,
+    "runtimeNpcExclusionChecks": 30,
+    "exclusionQueries": [
+      "exact identity including historical",
+      "exact asset ID including historical",
+      "exact label including historical"
+    ],
+    "buttonLabel": "Customisation · LOT10 · 8 vues / 2 équipements",
+    "bodyFrontReferenceCount": 3,
+    "bodyViewToExistingFrontRelations": 8,
+    "ahabPairCountedAsOneModel": true,
+    "exiledHookKeptDistinctFromAlpha": true,
+    "producerGameplayImported": false,
+    "rigReady": false,
+    "animationReady": false,
+    "humanArtValidated": false,
+    "oneToOneCertified": false,
+    "changedExistingApplicationPaths": [
+      "app/game/RecentSpriteLibraryV85.tsx",
+      "app/game/systems/recentSpriteLibraryV85.ts"
+    ],
+    "newApplicationPaths": [
+      "app/game/data/archiveRecoveredCustomisationPr257Lot10.json"
+    ],
+    "priorApplicationGameplayAndSaveCodeUnchanged": true,
+    "existingPublicAssetsUnmodified": true
+  },
+  "finalBrowserEvidence": {
+    "report": {
+      "path": "production/customisation-lot10-recovery-20261204/qa/gallery/result.json",
+      "bytes": 21226,
+      "sha256": "27b75ac826affead9e580a2f01f6dbebc489081747a5562f81d2d686a22bbd75",
+      "gitBlob": "8d77ea3965d65e67e7b237afea66fc8d27a8a2f0"
+    },
+    "status": "PASS",
+    "checks": 73,
+    "scope": "Real V85 source-library component and V238 filter plus two new Badlands lighting studies and native reference photographs plus ten LOT10 native sources, their retained LOT09 fronts and official reference links. Native images, source comparisons, pagination and previous pack counters; no external gameplay, animation playback or canonical artistic certification.",
+    "inputCount": 33,
+    "inputHashMismatches": [],
+    "nativeImagesDecoded": 44,
+    "newLot10ImagesDecoded": 10,
+    "priorRtsAndLightingImagesDecoded": 34,
+    "pageErrors": [],
+    "httpErrors": [],
+    "verifiedInputs": [
+      {
+        "path": "app/game/RecentSpriteLibraryV85.module.css",
+        "bytes": 4559,
+        "sha256": "6c9eb32b7d6a2855b203d495b3ce7b32803b10a4497986a9dcb8b7d3aaeb8e55",
+        "verifiedAgainstFinalWorkingBytes": true
+      },
+      {
+        "path": "app/game/RecentSpriteLibraryV85.tsx",
+        "bytes": 15931,
+        "sha256": "c48695d79026f10996af3499a548c87072515309c4abb765b9d845fd183e664f",
+        "verifiedAgainstFinalWorkingBytes": true
+      },
+      {
+        "path": "app/game/data/archiveRecoveredCustomisationPr257.json",
+        "bytes": 16453,
+        "sha256": "e81eae4939c259ffbf5bdccf54cd51d7e6c931dc8aa6125bbe277db8e923dba5",
+        "verifiedAgainstFinalWorkingBytes": true
+      },
+      {
+        "path": "app/game/data/archiveRecoveredCustomisationPr257Lot09.json",
+        "bytes": 30954,
+        "sha256": "05b44f5da46aeb571ef260befaeb459d29d69626c345c7d718de5ee42b51154a",
+        "verifiedAgainstFinalWorkingBytes": true
+      },
+      {
+        "path": "app/game/data/archiveRecoveredCustomisationPr257Lot10.json",
+        "bytes": 46842,
+        "sha256": "9a38a967e7c4542e5d42dda212fb83fada40ee7e425ed0af3bd578c444619487",
+        "verifiedAgainstFinalWorkingBytes": true
+      },
+      {
+        "path": "app/game/data/archiveRecoveredPitReferences20261204.json",
+        "bytes": 30275,
+        "sha256": "e43577ca7d85d840d139e0380d2c4d02960f055f52c372582ac6d258945933f5",
+        "verifiedAgainstFinalWorkingBytes": true
+      },
+      {
+        "path": "app/game/data/archiveRecoveredSprites20261204.json",
+        "bytes": 512329,
+        "sha256": "31982770d32d6f9d549a87cf4a8e80376a7c0482f1eb0188f1c8610727f19e24",
+        "verifiedAgainstFinalWorkingBytes": true
+      },
+      {
+        "path": "app/game/data/archiveRecoveredTrophySources20261204.json",
+        "bytes": 294832,
+        "sha256": "22435d1458992edd9da25e1c3e86c53042a06fde0653634a429f7d7a3ebb5442",
+        "verifiedAgainstFinalWorkingBytes": true
+      },
+      {
+        "path": "app/game/data/badlandsLatestSpritesV85.json",
+        "bytes": 173136,
+        "sha256": "9042016ffca3d0eb2fbe5d1ba2337f0707626268e3fa074f01b946363a5b6fdd",
+        "verifiedAgainstFinalWorkingBytes": true
+      },
+      {
+        "path": "app/game/data/badlandsLightingStudies20261204.json",
+        "bytes": 8691,
+        "sha256": "6e1bcb06288418cfcbf4f4f6834cb2879725c920998ab927a63ae9a576babc53",
+        "verifiedAgainstFinalWorkingBytes": true
+      },
+      {
+        "path": "app/game/data/badlandsNativeV15Sources20261204.json",
+        "bytes": 9829,
+        "sha256": "fc87279148368ab2c6eeddc7dca2f40eba23206d15c78dd67bb896b2c56d67e9",
+        "verifiedAgainstFinalWorkingBytes": true
+      },
+      {
+        "path": "app/game/data/badlandsSourceRecovery20261204.json",
+        "bytes": 18975,
+        "sha256": "ce9af146d49a94dadf630e96cd4cff997483c682feec271259b298dbc9d455c4",
+        "verifiedAgainstFinalWorkingBytes": true
+      },
+      {
+        "path": "app/game/data/buriedCradleRecoveredStates20261204.json",
+        "bytes": 30717,
+        "sha256": "6e30ed5c83cfe022af23e6cd895734e4d0690317eb602c915eac83d2dd6e6237",
+        "verifiedAgainstFinalWorkingBytes": true
+      },
+      {
+        "path": "app/game/data/driveArchiveAuditSpritesV87.json",
+        "bytes": 716841,
+        "sha256": "be7fbfcc05d74e438be13a07b75293f1b14fe72c34ba8d0a0930df8eadfe065b",
+        "verifiedAgainstFinalWorkingBytes": true
+      },
+      {
+        "path": "app/game/data/driveCompletionSpritesV87.json",
+        "bytes": 369095,
+        "sha256": "7267498250b468ffcebaf4f7569be46ba7a65e67289d08747d51b8a634ef096f",
+        "verifiedAgainstFinalWorkingBytes": true
+      },
+      {
+        "path": "app/game/data/driveGarrisonsV86.json",
+        "bytes": 190614,
+        "sha256": "5aa39786925f13e9b1ae5534c024d4639b1468f98f927f83d46411ac211653d6",
+        "verifiedAgainstFinalWorkingBytes": true
+      },
+      {
+        "path": "app/game/data/driveLatestSpritesV85.json",
+        "bytes": 47664,
+        "sha256": "1d6a02cddccc0c670f0e97d5a54afc69f5c0e6887026049d54aabac318cf788a",
+        "verifiedAgainstFinalWorkingBytes": true
+      },
+      {
+        "path": "app/game/data/driveNewDepositsSpritesV87.json",
+        "bytes": 654894,
+        "sha256": "46fa01616c3e2d0c221665d2aa924f5bb8362cf55db3512c49ef9035c0ac7f05",
+        "verifiedAgainstFinalWorkingBytes": true
+      },
+      {
+        "path": "app/game/data/driveNewDepositsSpritesV88.json",
+        "bytes": 9276,
+        "sha256": "bfd18989a6b8ec0bf2f0d18127888033b0c1bbb7f45593db19b6ae0c26075258",
+        "verifiedAgainstFinalWorkingBytes": true
+      },
+      {
+        "path": "app/game/data/driveNewDepositsSpritesV89.json",
+        "bytes": 32698,
+        "sha256": "0d4db0124038354d2ded44bfc3eda6ac244d085de3527c39b4d9c54fd612cfb8",
+        "verifiedAgainstFinalWorkingBytes": true
+      },
+      {
+        "path": "app/game/data/enforcerAlternativesV107.json",
+        "bytes": 40589,
+        "sha256": "ce86ab0eac7dbfdad443319b2b7f5f818a3877c3952895de5dad274bc5057372",
+        "verifiedAgainstFinalWorkingBytes": true
+      },
+      {
+        "path": "app/game/data/enforcerProductionV611.json",
+        "bytes": 86145,
+        "sha256": "8498df70b2079b2abc9b1a27894a99cd7ef86b453eb1bcacbf08f2babc0fc00b",
+        "verifiedAgainstFinalWorkingBytes": true
+      },
+      {
+        "path": "app/game/data/enforcerProductionV612.json",
+        "bytes": 87629,
+        "sha256": "2b393e3a7d07f6b6a894af348ddc0e779846ee25e3377d35e8e74754afd259b2",
+        "verifiedAgainstFinalWorkingBytes": true
+      },
+      {
+        "path": "app/game/data/enforcerProductionV613.json",
+        "bytes": 81966,
+        "sha256": "9222cf9561dd47538d75c903f50829205513147a65ecfea50f398f5ab85e0e52",
+        "verifiedAgainstFinalWorkingBytes": true
+      },
+      {
+        "path": "app/game/data/enforcerProductionV614.json",
+        "bytes": 49256,
+        "sha256": "721bf64fce4b7c88e98b139b690123f70e05e402c853e50032cca8ff43ad412a",
+        "verifiedAgainstFinalWorkingBytes": true
+      },
+      {
+        "path": "app/game/data/npcProductionV615.json",
+        "bytes": 52512,
+        "sha256": "3d3c2a15d29f9877ad5ceb8ff7cf135c6dbca4bf9235f3f922179b7eb18e0733",
+        "verifiedAgainstFinalWorkingBytes": true
+      },
+      {
+        "path": "app/game/data/recentApprovedHuntersV85.json",
+        "bytes": 15058,
+        "sha256": "0f2b0a279210cde6b29be259313e761f71355f8eb6b824ac81589756dec1d4e3",
+        "verifiedAgainstFinalWorkingBytes": true
+      },
+      {
+        "path": "app/game/data/recentNpcSourceMetadataV85.json",
+        "bytes": 656669,
+        "sha256": "3af8c3bbf341ea87918dfedbce5f725e3af3177f42f294cb7bcc78601460710f",
+        "verifiedAgainstFinalWorkingBytes": true
+      },
+      {
+        "path": "app/game/data/recentSpriteLibraryV85.json",
+        "bytes": 2570627,
+        "sha256": "27815ceda24e8698f43c2f8d6b6a52d7a02ce6c632527bdeab612c2e78cf6b6e",
+        "verifiedAgainstFinalWorkingBytes": true
+      },
+      {
+        "path": "app/game/data/rtsV238SourceRecovery20261204.json",
+        "bytes": 124248,
+        "sha256": "984959533eccb1d1e8f0eefd8f10b0eae0875d5da20aa4e3829f7f8ad85af237",
+        "verifiedAgainstFinalWorkingBytes": true
+      },
+      {
+        "path": "app/game/systems/recentSpriteCodexV85.ts",
+        "bytes": 3868,
+        "sha256": "c4c903a36a949fa6af8913edc66f2ce4e3c8d84882ebaf1e40dc1dab8b46d0eb",
+        "verifiedAgainstFinalWorkingBytes": true
+      },
+      {
+        "path": "app/game/systems/recentSpriteLibraryV85.ts",
+        "bytes": 21120,
+        "sha256": "d5e089dde4264642f3f01fe5acc6ece385769a2ff5bb44747b193d5db5b78783",
+        "verifiedAgainstFinalWorkingBytes": true
+      },
+      {
+        "path": "scripts/qa-rts-v238-source-gallery-20261204.mjs",
+        "bytes": 21897,
+        "sha256": "992a5bf234bd777342e913d8ae2f0d217c332a0b384b5bf24a2f7f71026cd8de",
+        "verifiedAgainstFinalWorkingBytes": true
+      }
+    ],
+    "independentBrowserRerun": false,
+    "method": "Read the final browser report and verify every declared executed input against current file bytes; inspect the pinned final captures below. No separate browser run is claimed by this review."
+  },
+  "nativeVisualReview": {
+    "allTenNativeSourceImagesInspectedIndividually": true,
+    "pixelsChanged": false,
+    "humanApproval": false,
+    "oneToOneCertified": false,
+    "observations": [
+      "Six profile images face the direction in their file/view labels; Elder and Young rear views show the back. The producer refused Huntress rear without an image; no rear placeholder or substituted view is registered.",
+      "The anthracite training clothing, head differences and adult study identities remain distinguishable. Separate renders contain reconstructed side/back detail and do not establish continuous rotation, consistent limb registration or animation.",
+      "Ahab has two parallel silver blades with visible roots at the left and curved points at the right, within one native source image. There is no gauntlet or extra limb.",
+      "Exiled Hook is one dark asymmetrical technological head, brown grip and pommel. Its shape is distinct from Alpha; grip, reverse, fine surface and game-scale placement are not independently certified.",
+      "The solid alpha silhouettes remain inside the image boundaries; some vertical margins are short and native low-alpha edge pixels are retained. RGB colours in fully transparent pixels must not be interpreted as opaque background or halos."
+    ],
+    "finalCaptures": [
+      {
+        "path": "production/customisation-lot10-recovery-20261204/qa/gallery/customisation-lot10-alpha-three-backgrounds.png",
+        "bytes": 567807,
+        "sha256": "176ed6d406a7e5df501fcaf7f66f40be0e445a848e99d08bcd66a72059f151f2",
+        "reviewerType": "assistant",
+        "humanApproval": false,
+        "observation": "All ten sources appear on three contrast backgrounds; complete solid silhouettes, no broad opaque matte or halo at capture scale. Native low-alpha fringes are retained."
+      },
+      {
+        "path": "production/customisation-lot10-recovery-20261204/qa/gallery/customisation-lot10-gallery.png",
+        "bytes": 360793,
+        "sha256": "3a122f9efe7055dc3880a3c4df8c89a7872accfbbad6a34f947350940430917e",
+        "reviewerType": "assistant",
+        "humanApproval": false,
+        "observation": "Ten-record pack selected; explicit 8 views / 2 equipment shortcut, earlier pack counts retained, static source statuses and first native image visible."
+      },
+      {
+        "path": "production/customisation-lot10-recovery-20261204/qa/gallery/lot10-elder-balanced-training-rear-lot10-comparison.png",
+        "bytes": 225625,
+        "sha256": "afd85fcafaded3ddcbccbcc59a78530e86e5e0c203f99a8b4fb98a30fbcfcfec",
+        "reviewerType": "assistant",
+        "humanApproval": false,
+        "observation": "Entire Elder rear view and its correct retained LOT09 face shown together; source publication link and reconstructed rear/clothing limits visible."
+      },
+      {
+        "path": "production/customisation-lot10-recovery-20261204/qa/gallery/lot10-huntress-balanced-training-profile-right-lot10-comparison.png",
+        "bytes": 185281,
+        "sha256": "ca9bc0a4fc4debef6345b911ad83fc7a994c468633d33d46299629dc008cd4c5",
+        "reviewerType": "assistant",
+        "humanApproval": false,
+        "observation": "Entire Huntress right-facing profile and correct retained LOT09 face shown together; canonical/rig limits and source publication link visible."
+      },
+      {
+        "path": "production/customisation-lot10-recovery-20261204/qa/gallery/lot10-young-lean-training-profile-left-lot10-comparison.png",
+        "bytes": 189934,
+        "sha256": "eb044428690ef01f657bd432ac490264bcbbfadb5fd96cefb660b72e162788ac",
+        "reviewerType": "assistant",
+        "humanApproval": false,
+        "observation": "Entire adult Young Blood left-facing profile and correct retained LOT09 face shown together; novice-adult rank and reference limits visible."
+      },
+      {
+        "path": "production/customisation-lot10-recovery-20261204/qa/gallery/lot10-ahab-wrist-blades-neca-comparison.png",
+        "bytes": 155821,
+        "sha256": "216fac8dcbbfa95fe22d83168c092917695ea4f01a8ccbc6e88a7da4f80e1cd3",
+        "reviewerType": "assistant",
+        "humanApproval": false,
+        "observation": "One complete pair-of-blades source image on checkerboard; fixed-source status, no human/1:1 approval and two producer reference URLs visible."
+      },
+      {
+        "path": "production/customisation-lot10-recovery-20261204/qa/gallery/lot10-exiled-hook-war-club-phg-comparison.png",
+        "bytes": 197659,
+        "sha256": "3113c91af49a8de52c99659d4e7e077f46709e8b2f7c051c6aae688a5d422edf",
+        "reviewerType": "assistant",
+        "humanApproval": false,
+        "observation": "One complete Exiled Hook source on checkerboard; distinct Alpha identity, static-source scope and producer reference URLs visible."
+      }
+    ]
+  },
+  "targetedTestEvidence": {
+    "report": {
+      "path": "production/customisation-lot10-recovery-20261204/tests.json",
+      "bytes": 1279,
+      "sha256": "2b1f195e6119f78649adc40620af584a234abaac3c9ddcdbc6503ad1d73c514e",
+      "gitBlob": "9ee8e3f7414073841ed0d9b6181008c153ba623b"
+    },
+    "command": "node --experimental-strip-types --test --test-concurrency=1 tests/customisation-lot10-recovery-20261204.test.mjs tests/rts-v238-source-recovery-20261204.test.mjs tests/badlands-lighting-studies-20261204.test.mjs",
+    "passed": 14,
+    "failed": 0,
+    "skipped": 0,
+    "testSourcePins": [
+      {
+        "path": "tests/customisation-lot10-recovery-20261204.test.mjs",
+        "bytes": 8180,
+        "sha256": "b370522b77f345819ab63724a684f3c18dc6847aea34ce173f12cf6ca6ad6f7d",
+        "gitBlob": "3fe5b12a020d1ff90e0c5fd022b5228389b8b99d"
+      },
+      {
+        "path": "tests/rts-v238-source-recovery-20261204.test.mjs",
+        "bytes": 6331,
+        "sha256": "9335fb956a42d78a2c9f7809814156a9222edd358a2ccf4a10c5689f481b9742",
+        "gitBlob": "cd3aa3e6d3769f4cd47b1c638017d5a4bd6a0a59"
+      },
+      {
+        "path": "tests/badlands-lighting-studies-20261204.test.mjs",
+        "bytes": 5801,
+        "sha256": "3e812e0f45f7bd613e767d66ad5271c2754e151a82c5c6e39bc59c94420081f0",
+        "gitBlob": "daf8b5608d6636cd6c149df5f60ae84f76a640ee"
+      }
+    ],
+    "testSourceHashMismatches": [],
+    "independentDuplicateTestRun": false,
+    "method": "Read the frozen targeted test receipt, inspect the cases and verify all three executed test files against its pins. The independent source/registry assertions above are performed separately; no duplicate test suite or parent global gate is claimed."
+  },
+  "historicalEvidence": {
+    "publishedBaselineReceiptsModified": false,
+    "checkedDirectories": [
+      "production/recovery-continuation-20261204",
+      "production/rts-v238-source-recovery-20261204",
+      "production/lost-assets-recovery-20261204/campaign-films"
+    ],
+    "producerReportsDescribeSourceBranch": true,
+    "producerTestResultsReclassifiedAsCurrentRuntimeProof": false
+  },
+  "reviewedSourcePins": [
+    {
+      "path": "app/game/systems/recentSpriteLibraryV85.ts",
+      "bytes": 21120,
+      "sha256": "d5e089dde4264642f3f01fe5acc6ece385769a2ff5bb44747b193d5db5b78783",
+      "gitBlob": "1fbc3c8166daeeb0ed2ec40eb44a192a9e3b6cd6"
+    },
+    {
+      "path": "app/game/RecentSpriteLibraryV85.tsx",
+      "bytes": 15931,
+      "sha256": "c48695d79026f10996af3499a548c87072515309c4abb765b9d845fd183e664f",
+      "gitBlob": "9779c33a86f50fbda8df6ca610f042aa71063f8a"
+    },
+    {
+      "path": "app/game/data/archiveRecoveredCustomisationPr257Lot10.json",
+      "bytes": 46842,
+      "sha256": "9a38a967e7c4542e5d42dda212fb83fada40ee7e425ed0af3bd578c444619487",
+      "gitBlob": "c3fed7757addd0fdf73d2485631590beaddfa41f"
+    },
+    {
+      "path": "production/customisation-lot10-recovery-20261204/baseline.json",
+      "bytes": 411,
+      "sha256": "d1a788802060b3ca6ecf4c41f7ab54120e945b10ab57116497fa4dd299a7554c",
+      "gitBlob": "e5e15f1af84d9b54fd5be1d7aea9cbe1303a4038"
+    },
+    {
+      "path": "production/customisation-lot10-recovery-20261204/source-delivery.json",
+      "bytes": 11135,
+      "sha256": "82f246cae42aaa37d3a676305440be6c6b73fa7a1b840c76fba87c032f45ed14",
+      "gitBlob": "f38e663b9d64e397059157969292750ed5d67465"
+    },
+    {
+      "path": "production/customisation-lot10-recovery-20261204/source-files.json",
+      "bytes": 15216,
+      "sha256": "7318f98e2be8aef5516f3ae778fc602f92ab1bca70dd30cb92712c50e46c88b5",
+      "gitBlob": "16d3f45916fb11ad6b1ed88a8f52bc4cba41edd2"
+    },
+    {
+      "path": "production/customisation-lot10-recovery-20261204/known-tree.json",
+      "bytes": 7259,
+      "sha256": "060d8eaecc4b36c11e9052fc981113d2174bfbda7a30708d926a17315d695d8d",
+      "gitBlob": "16ce74f314852c1210cc7b16fa4751623570fd7e"
+    },
+    {
+      "path": "production/customisation-lot10-recovery-20261204/tree-comparison.json",
+      "bytes": 2984,
+      "sha256": "50dcad20f30a15c63ca38e57ce2472aa9209d28ebd61c5ae95ab18406e238171",
+      "gitBlob": "898e09282a5bd89de3a2391603fdedfa087e831f"
+    },
+    {
+      "path": "production/customisation-lot10-recovery-20261204/manifest.json",
+      "bytes": 37770,
+      "sha256": "52e18d9b9d8abd06827512867901665eab54794cd19ffdf4556e0178fc469352",
+      "gitBlob": "9072a73af504d64859368fc83ca430506921a62b"
+    },
+    {
+      "path": "production/customisation-lot10-recovery-20261204/import-source-snapshot.py",
+      "bytes": 15841,
+      "sha256": "5b6ca47829885e8603a6641f28d9eb1afd5c2f6907d7fdd7d68d3676486d56ab",
+      "gitBlob": "9af9ca3c8706f5990fba89dc05e193019d1d726a"
+    },
+    {
+      "path": "tests/customisation-lot10-recovery-20261204.test.mjs",
+      "bytes": 8180,
+      "sha256": "b370522b77f345819ab63724a684f3c18dc6847aea34ce173f12cf6ca6ad6f7d",
+      "gitBlob": "3fe5b12a020d1ff90e0c5fd022b5228389b8b99d"
+    },
+    {
+      "path": "tests/rts-v238-source-recovery-20261204.test.mjs",
+      "bytes": 6331,
+      "sha256": "9335fb956a42d78a2c9f7809814156a9222edd358a2ccf4a10c5689f481b9742",
+      "gitBlob": "cd3aa3e6d3769f4cd47b1c638017d5a4bd6a0a59"
+    },
+    {
+      "path": "tests/badlands-lighting-studies-20261204.test.mjs",
+      "bytes": 5801,
+      "sha256": "3e812e0f45f7bd613e767d66ad5271c2754e151a82c5c6e39bc59c94420081f0",
+      "gitBlob": "daf8b5608d6636cd6c149df5f60ae84f76a640ee"
+    },
+    {
+      "path": "scripts/qa-rts-v238-source-gallery-20261204.mjs",
+      "bytes": 21897,
+      "sha256": "992a5bf234bd777342e913d8ae2f0d217c332a0b384b5bf24a2f7f71026cd8de",
+      "gitBlob": "e12f4f67430f30d21dbe041bc4f311900f578ed5"
+    }
+  ],
+  "limits": [
+    "Exact source bytes, identities and gallery linkage are checked. Assistant review is not human art approval or canonical 1:1 certification.",
+    "Eight independently generated view images complete three existing static studies; no animation cycle, rig validation, anatomical completeness or new playable character is certified.",
+    "The producer branch contains gameplay/default-model/save behaviour changes. This recovery preserves documentary snapshots and leaves the target application implementation unchanged outside gallery registration.",
+    "Primary reference URLs are preserved as producer provenance. This independent recovery review does not claim a new public-source fidelity audit.",
+    "The refused Huntress rear and postponed equipment requests remain unproduced; this integration does not relabel them as delivered.",
+    "No global TypeScript/build, campaign playthrough or independent duplicate browser execution is claimed here; parent gates and the final reported gallery run are distinct evidence."
+  ],
+  "humanArtValidated": false,
+  "oneToOneCertified": false
+}

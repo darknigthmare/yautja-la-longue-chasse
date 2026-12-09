@@ -1,0 +1,20 @@
+{
+  "reference_id": "observations-bone-crown-ref",
+  "filename": "reference.webp",
+  "quality": "474 × 484 : dessin frontal entier ; contours lisibles, microdétails et revers non établis.",
+  "subject": {
+    "id": "observations-bone-crown",
+    "label": "Couronne osseuse — référence fournie",
+    "visible_details": [
+      "Couronne et masque osseux, dreadlocks noirs",
+      "Armure grise en côtes, peau sable, trois crânes dorés",
+      "Pagne gris, grèves noires et voyants rouges"
+    ],
+    "hidden_or_cropped": [
+      "visage sous le masque",
+      "peau sous l’équipement",
+      "surfaces arrière",
+      "détails fins sous la résolution du dessin"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+[
+  {
+    "key": "tracker-sniff-v4",
+    "file": "/workspace/scratch/57689f838839/yautja/public/assets/hunt-support-v1/tracker-hound-2010-idle-right.png",
+    "prompt": "Use case: identity-preserve. Asset type: one native transparent game sprite for Yautja The Long Hunt. Input image is the approved-in-project identity reference, not a background. Create a new single right-facing SCENT TRACKING pose of this exact alien quadruped: muzzle low just above ground as it sniffs, forelegs slightly bent, hindquarters higher, one forepaw gently advanced, eyes focused down. Keep precisely its anatomy, orange and dark green scaled hide, many long pale bony quills and tusks, thick stocky torso, four feet, palette and painterly realistic sprite finish from the reference. Retain the complete characteristic long quills with generous safe margins, do not crop. The body and head must remain a recognizable same individual, not a redesigned monster. Full body in clean side profile facing right, orthographic game camera, same body proportions and virtual size; centered on a wide 2:1 canvas around 1774x887. No floor, no shadow plane, no environment, no labels, no border, no UI, no extra objects, no blood. Truly transparent background. ONE pose, not a sheet.",
+    "tool": "built-in-imagegen",
+    "transparent_background": true
+  },
+  {
+    "key": "assassin-sniff-v4",
+    "file": "/workspace/scratch/57689f838839/yautja/public/assets/hunt-support-v1/assassin-hound-2018-idle-right.png",
+    "prompt": "Use case: identity-preserve. Asset type: one native transparent game sprite for Yautja The Long Hunt. Input image is the existing identity reference. Create a new single right-facing SCENT TRACKING pose of this exact alien quadruped: muzzle low just above ground sniffing, forelegs bent slightly, hindquarters higher, one forepaw gently advanced. Keep precisely its dark grey olive pebbled reptilian hide, shoulder and neck dreadlock tendrils, pale bony head crest, yellow-orange eye, broad toothed muzzle, stocky muscular body and four clawed feet. Preserve individual anatomy, tail, proportions, palette, realistic painterly sprite finish. Full body side profile facing right, orthographic game camera, complete tendrils, all feet and tail inside image with safe margin, centered on wide 2:1 canvas around1774x887, same virtual anatomical scale as reference. No new gear, no collar, no floor, no shadow plane, no environment, no labels, no UI, no border, no blood. Truly transparent background. ONE pose, not a sheet.",
+    "tool": "built-in-imagegen",
+    "transparent_background": true
+  },
+  {
+    "key": "tracker-alert-v4",
+    "file": "/workspace/scratch/57689f838839/yautja/public/assets/hunt-support-v1/tracker-hound-2010-idle-right.png",
+    "prompt": "Use case: identity-preserve. Asset type: one native transparent game sprite for Yautja The Long Hunt. Input image is the existing identity reference. Create one new right-facing ALERT pose of this exact alien quadruped, having paused and lifted its muzzle to search for a lost scent: four paws firmly planted, chest slightly raised, head tilted upward by about20degrees, mouth almost closed, focused eyes. Preserve individual anatomy, the orange and dark green scaled hide, many long pale bony quills and tusks, thick stocky torso, four feet, palette and painterly realistic sprite finish from the reference. Keep all characteristic long quills completely visible. Full body side profile facing right, orthographic game camera, same virtual anatomical scale and proportions; centered on wide2:1 canvas around1774x887 with generous safe margin for horns and feet. No extra horns, equipment, collar, floor, shadow plane, environment, text, border, UI, blood. Truly transparent background. ONE pose, not a sheet.",
+    "tool": "built-in-imagegen",
+    "transparent_background": true
+  },
+  {
+    "key": "assassin-alert-v4",
+    "file": "/workspace/scratch/57689f838839/yautja/public/assets/hunt-support-v1/assassin-hound-2018-idle-right.png",
+    "prompt": "Use case: identity-preserve. Asset type: one native transparent game sprite for Yautja The Long Hunt. Input image is the existing identity reference. Create one new right-facing ALERT pose of this exact alien quadruped, paused with four feet planted, chest raised, head and muzzle lifted by about20degrees as it searches for a lost scent, eyes focused, mouth almost closed. Preserve precisely dark grey olive pebbled reptilian hide, shoulder and neck dreadlock tendrils, pale bony head crest, yellow-orange eye, broad toothed muzzle, stocky muscular body and four clawed feet, tail, same individual proportions and realistic painterly sprite finish. Full body side profile facing right, orthographic game camera, same virtual anatomical scale, all tendrils, feet, tail and crest fully inside wide2:1 canvas around1774x887 with safe margins. No new gear, collar, floor, shadow plane, environment, labels, UI, border, blood. Truly transparent background. ONE pose, not a sheet.",
+    "tool": "built-in-imagegen",
+    "transparent_background": true
+  },
+  {
+    "key": "tracker-down-v4",
+    "file": "/workspace/scratch/57689f838839/yautja/public/assets/hunt-support-v1/tracker-hound-2010-idle-right.png",
+    "prompt": "Use case: identity-preserve. Asset type: one native transparent game sprite for Yautja The Long Hunt. Input image is the existing identity reference. Create one new right-facing DOWN/INCAPACITATED pose of this exact alien quadruped resting motionless on its side, belly and flank low to the ground, all four legs naturally folded or laid forward, head and muzzle resting low, eyes closed, no injury detail and no blood. Draw the posture anatomically, do not rotate a standing image. Preserve individual anatomy, orange and dark green scaled hide, many long pale bony quills and tusks, stocky torso, four feet, palette and painterly realistic sprite finish from the reference. Keep every characteristic long quill and tusk fully visible, safely inside frame. Full body side profile, head at right, orthographic game camera, same virtual anatomical scale and proportions. Wide2:1 canvas around1774x887, body placed low with clear transparent air above and margins around limbs and quills. No floor, shadow plane, environment, text, border, UI, extra objects, gore or wounds. Truly transparent background. ONE pose, not a sheet.",
+    "tool": "built-in-imagegen",
+    "transparent_background": true
+  },
+  {
+    "key": "assassin-down-v4",
+    "file": "/workspace/scratch/57689f838839/yautja/public/assets/hunt-support-v1/assassin-hound-2018-idle-right.png",
+    "prompt": "Use case: identity-preserve. Asset type: one native transparent game sprite for Yautja The Long Hunt. Input image is the existing identity reference. Create one new right-facing DOWN/INCAPACITATED pose of this exact alien quadruped resting motionless on its side, flank and belly low to the ground, four legs naturally folded or laid forward, muzzle resting low, eyes closed, no injury detail and no blood. Draw this anatomical recumbent posture; do not rotate a standing image. Preserve dark grey olive pebbled reptilian hide, shoulder and neck dreadlock tendrils, pale bony head crest, broad muzzle and teeth, stocky muscular body and four clawed feet, tail, same individual proportions and painterly realistic sprite finish. Full body side profile with head at right, orthographic game camera, same virtual anatomical size, all feet, tendrils, crest and tail visible. Wide2:1 canvas around1774x887, body placed low with transparent air above, generous margins. No collar, new gear, floor, shadow plane, environment, text, UI, border, gore or wounds. Truly transparent background. ONE pose, not a sheet.",
+    "tool": "built-in-imagegen",
+    "transparent_background": true
+  }
+]

@@ -10,6 +10,7 @@ import {
   nextSuccessorStep, successorTrialSites, successorTrialView, type SuccessorTrialOrder, type SuccessorTrialPlan,
   type SuccessorTrialRecord,
 } from './systems/successorTrialR2M054';
+import { CampaignSignalV208 } from "./CampaignSignalV208";
 import styles from './SuccessorTrialR2M054Panel.module.css';
 
 export default function SuccessorTrialR2M054Panel({ save, plan, record, disabled, onOrder }: {
@@ -106,7 +107,7 @@ export default function SuccessorTrialR2M054Panel({ save, plan, record, disabled
           return <span className={styles.tile} key={row * line.length + column} aria-hidden="true"
             data-terrain={terrain === '#' ? 'wall' : 'path'} data-marker={marked || undefined}
             data-danger={danger || undefined} data-player={playerHere || undefined}>
-            {marked && <span className={styles.marker}>{view.danger && samePassagePoint(tile, sites.rescue) ? '!' : '◇'}</span>}
+            {marked && <span className={styles.marker}>{view.danger && samePassagePoint(tile, sites.rescue) ? <CampaignSignalV208 id="intervenir" size={21} /> : '◇'}</span>}
             {danger && <span className={styles.danger}>!</span>}
           </span>;
         }))}

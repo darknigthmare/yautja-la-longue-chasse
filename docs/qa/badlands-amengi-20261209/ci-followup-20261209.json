@@ -1,0 +1,139 @@
+{
+  "schema": "yautja.badlands.ci-correction-checkpoint.v1",
+  "date": "2026-12-09",
+  "phase": "local-correction-validation-before-github-rerun",
+  "pullRequest": 296,
+  "previousPublishedHead": "f7932a8da371a77c207855f9181d87d12588d90b",
+  "initialCoreRun": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48277809143",
+  "corrections": [
+    {
+      "path": ".github/workflows/badlands-prime-20261209.yml",
+      "change": "Include the transitive V15 trophy manifest in non-cone sparse checkout and its trigger paths."
+    },
+    {
+      "path": "app/game/systems/badlandsNativeHuntV1.ts",
+      "change": "Copy readonly validation messages into the established mutable errors array contract."
+    },
+    {
+      "path": "tests/helpers/companion-care-session-v28.mjs",
+      "change": "Supply the new native Badlands state to extracted companion callbacks, inactive by default."
+    },
+    {
+      "path": "tests/hunter-equipment-colors.test.mjs",
+      "change": "Use a confirmed future-era fixture for exhaustive equipment colour assertions; keep chronological admission tests."
+    },
+    {
+      "path": "tests/pit-arena-extensions.test.mjs",
+      "change": "Require interactive training props only in the amber cave while retaining neutral behaviour elsewhere."
+    },
+    {
+      "path": "tests/reserve-hunt-routing-v1.test.mjs",
+      "change": "Supply the reserve screen and inactive Badlands state to the routing callback fixture."
+    }
+  ],
+  "checks": {
+    "coreWorkflowInExactSparseCheckout": {
+      "passed": 253,
+      "failed": 0,
+      "skipped": 0,
+      "beforeFailureReproduced": true
+    },
+    "pitContracts": {
+      "passed": 15,
+      "overlapWithCore": true
+    },
+    "companionDepartureAndRecovery": {
+      "passed": 64,
+      "failed": 0
+    },
+    "reserveRouting": {
+      "passed": 13,
+      "failed": 0
+    },
+    "equipmentColours": {
+      "passed": 4,
+      "failed": 0
+    },
+    "badlandsEraAdmission": {
+      "passed": 3,
+      "overlapWithCore": true
+    },
+    "typescript": {
+      "version": "5.9.3",
+      "scope": "app/game/systems/badlandsNativeHuntV1.ts",
+      "semanticAndSyntaxDiagnostics": 0,
+      "globalTypecheckClaimed": false
+    }
+  },
+  "sourceSha256": {
+    ".github/workflows/badlands-prime-20261209.yml": "e778086d1fe5e4e93df0b40b6a70b0765a97b069972b1c0f496a17e711da960a",
+    "app/game/systems/badlandsNativeHuntV1.ts": "4f388820f37ee8d3c34c03d852059ad5af9ee0dfcf9bb7453264b370f08c224c",
+    "tests/helpers/companion-care-session-v28.mjs": "2c39d060a79adb89285a3d36052dc1e47aa6fe7007383d9029388068bf3c495d",
+    "tests/hunter-equipment-colors.test.mjs": "8ff4677e6ac09b9acddee28fe61e326282146e77633caf89a74db3ee336e466d",
+    "tests/pit-arena-extensions.test.mjs": "13de5be89657764ebb0ba2c75efd7f47d3be444f8e4328fe8861a45b024564bf",
+    "tests/reserve-hunt-routing-v1.test.mjs": "12cc457218538b09f716e3f5d9b7bd6a30fc04df36ebe8da14260039abf0f3eb"
+  },
+  "artifactsUnchanged": {
+    "docs/campagne/amengi/BIBLE_AMENGI.pdf": "591afd539d8d2b4b2461f007b495dd62f749986ed1ea0aa5d526eb3f9392ceef",
+    "docs/campagne/amengi/AMENGI_20_SPRITES.zip": "49ad6730fcc967f48582710620961cea931d408ee5d38f7a3a5fd4f4902e7b40",
+    "public/game/amengi-v1/index.html": "8658531ddb40fbfb585ee8ff75a3db5ced5947f787703ca315d3957df70de34d"
+  },
+  "productionGuardsPreserved": true,
+  "animationsOrPlayableAmengiMissionsAdded": false,
+  "followupRounds": [
+    {
+      "previousPublishedHead": "7046d197f6b424bd77c13e0d038eaa3998eeae4f",
+      "previousRemoteState": {
+        "success": 18,
+        "knownFailures": 4,
+        "inProgress": 1
+      },
+      "changes": {
+        "app/game/GameClient.tsx": "Render the armory button disabled state from React state; retain the active-session ref guard inside the launch handler.",
+        "scripts/qa-alien-base-archive-v1.mjs": "Scope historical counters and filters to their region and verify the four coastal entries separately.",
+        "scripts/qa-pit-badlands-amber-v1.mjs": "Serve the actual stalactite PNG as well as the panorama; verify both source hashes and preserve the missing-panorama retry scenario."
+      },
+      "checks": {
+        "nativeIntegrationTests": {
+          "passed": 10,
+          "failed": 0
+        },
+        "alienBaseArchiveTests": {
+          "passed": 5,
+          "failed": 0
+        },
+        "alienBaseBrowser": {
+          "passed": true,
+          "scope": "DOM and navigation with placeholder images; no actual sprite fidelity claim",
+          "historicalProfiles": 30,
+          "historicalFilteredProfiles": 6,
+          "coastalProfiles": 4,
+          "archiveProfiles": 6
+        },
+        "pitBitmapBrowser": {
+          "passed": true,
+          "checks": 3,
+          "distinctSampledColours": 3319,
+          "opaqueSamples": 5345,
+          "realAssets": [
+            "amber-cave.png",
+            "amber-stalactite.png"
+          ],
+          "missingImageThenRetryVerified": true,
+          "timeoutsIncreased": false
+        },
+        "localFullGameClientLint": {
+          "passed": false,
+          "exitCode": 137,
+          "reason": "Process killed by local resource limit; full lint result must come from the subsequent GitHub run."
+        }
+      },
+      "sourceSha256": {
+        "app/game/GameClient.tsx": "333cb916c33e3071dee3aa0126cc003d1f7898ae0525993c4fd995995b58e78d",
+        "scripts/qa-alien-base-archive-v1.mjs": "1b43cbd69d1f7a58b94b8a38ba43e69434774a4199827dec85ad197deb0fb282",
+        "scripts/qa-pit-badlands-amber-v1.mjs": "26fd3b738db0a4a28266978a9990a328d51baa390d5269752e9be0f5e5327b5e"
+      },
+      "sourceArtOrOfflineDocumentsChanged": false
+    }
+  ]
+}

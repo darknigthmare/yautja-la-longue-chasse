@@ -1,0 +1,152 @@
+{
+  "schemaVersion": 1,
+  "verifiedOn": "2026-12-09",
+  "sourceCommit": "06ce89577d40f76aca8a8afa3aa1e5c37ef7e286",
+  "status": "PASS_OFFICIAL_MEDICAL_JOURNEY",
+  "runId": 48303455739,
+  "jobId": 148301558869,
+  "artifactId": 16285217496,
+  "artifactSha256": "c6a71ccc0ee5162881ec485367c48aea90113f9f56ed0ce4bcb2b4857977f12d",
+  "sourceInputsMatched": [
+    {
+      "path": "package-lock.json",
+      "sha256": "402954cd546ed76dfb48ef1e7c41685ff882ff943cb58db45cb09a74b1dc2a87",
+      "localMatch": true,
+      "readFrom": "working tree"
+    },
+    {
+      "path": "scripts/qa-player-prosthetics-v1.mjs",
+      "sha256": "0630c585c06d199f3bdc93265ba35c0dd59b4bbd6a7c77116a1235d58828c08d",
+      "localMatch": true,
+      "readFrom": "working tree"
+    },
+    {
+      "path": "scripts/helpers/player-prosthetics-browser-host-v1.mjs",
+      "sha256": "c10125ed44babed98dff569d94fbaa233508273127e0584ea891445cc0c25773",
+      "localMatch": true,
+      "readFrom": "working tree"
+    },
+    {
+      "path": "scripts/helpers/player-prosthetics-clan-browser-v1.mjs",
+      "sha256": "68f822c3129e7ac93f7af83edffd1d4410dd7792857195d4a3d38b671bf50e31",
+      "localMatch": true,
+      "readFrom": "working tree"
+    },
+    {
+      "path": "tests/player-prosthetics-v1.test.mjs",
+      "sha256": "bc36995b114c38b7ce9f45fda34b88a1369c9cdd8565e321a0dff18ede8d0d26",
+      "localMatch": true,
+      "readFrom": "working tree"
+    },
+    {
+      "path": "tests/player-prosthetics-browser-reload-v1.test.mjs",
+      "sha256": "c3796e23ad90a054738d54ed20755a6c23e631e7f28310282ff3eba7917da58e",
+      "localMatch": true,
+      "readFrom": "working tree"
+    },
+    {
+      "path": "tests/campaign-checkpoint-navigation-v1.test.mjs",
+      "sha256": "a451ef570c938b6d21abd9f3acca2c7afb27d75f6a9289aa271ea35a61876270",
+      "localMatch": true,
+      "readFrom": "working tree"
+    },
+    {
+      "path": "scripts/lib/read-public-asset-v252.mjs",
+      "sha256": "e0bee2837c1a8349ef22244cff759c8134ee874adf66bb518a032c1239286b05",
+      "localMatch": true,
+      "readFrom": "working tree"
+    },
+    {
+      "path": "desktop/LocalLink.tsx",
+      "sha256": "e9af5543d98204026dc8de440a36dc36eae92fed043c7256021dba898204472e",
+      "localMatch": true,
+      "readFrom": "Git object f807a4348670e75f2b506997c259d0d4af004f26"
+    },
+    {
+      "path": "app/game/GameClient.tsx",
+      "sha256": "9e51830f4e823228a7cf13a9cf92a8c9cb16ad15cc115ace9e3d9d7e41e77b7e",
+      "localMatch": true,
+      "readFrom": "working tree"
+    },
+    {
+      "path": "app/game/ShipInterior25D.tsx",
+      "sha256": "99b0171a2c64522c669e80c67455d5b9362d108e828c8149cbd0315340de5f57",
+      "localMatch": true,
+      "readFrom": "working tree"
+    },
+    {
+      "path": "app/game/systems/playerProstheticsV1.ts",
+      "sha256": "7e7d641aa410c495b6b0e4ab561192d3e04d95c08a887fd39e62ffbf7671f6ec",
+      "localMatch": true,
+      "readFrom": "working tree"
+    },
+    {
+      "path": "app/game/systems/playerProstheticsAccessV1.ts",
+      "sha256": "2c7f36680a8d813c49122eb701c80ddd21d6b0813e998e4a20bc7517c41d431d",
+      "localMatch": true,
+      "readFrom": "working tree"
+    },
+    {
+      "path": "app/globals.css",
+      "sha256": "28d7745b1cd821b34a76d293b1fa12bae71eeaf72d7c2c784729a9a34004d7eb",
+      "localMatch": true,
+      "readFrom": "working tree"
+    }
+  ],
+  "nodeTests": {
+    "total": 33,
+    "passed": 33,
+    "failed": 0
+  },
+  "browser": {
+    "checks": 19,
+    "passed": 19,
+    "errors": [],
+    "missingAssets": [],
+    "screenshots": false,
+    "runtime": "bundle",
+    "scope": "Original GameClient; requested medical scenario: all. Serious torso injuries are declared campaign fixtures. Native station approach, treatment and full reload are attempted. This is not a played hunt or art certification."
+  },
+  "ship": {
+    "station": {
+      "room": "medical-bay",
+      "x": 600,
+      "y": 395
+    },
+    "medicalResultExactAfterReload": true,
+    "marks": 80,
+    "honor": 0,
+    "receiptCount": 1,
+    "freeRestore": true,
+    "electiveClanOperationRefused": true
+  },
+  "clan": {
+    "declaredEntrance": {
+      "x": 269,
+      "y": 356
+    },
+    "reachedStation": {
+      "x": 139,
+      "y": 189
+    },
+    "departure": {
+      "x": 272,
+      "y": 393
+    },
+    "medicalResultExactAfterReload": true,
+    "marksBefore": 80,
+    "marksAfter": 40,
+    "honor": 0,
+    "receiptCount": 2,
+    "electiveModel": "clan-arm",
+    "traditionalistStanding": -4
+  },
+  "sourceBindingSha256": "576226f901c3752f6ac73224af105c8132b8ddee9df1d0f7e8199ed4154effcc",
+  "limits": [
+    "Two independently declared campaign fixtures; no entire hunt played.",
+    "Bundle mounts original GameClient; this is not a Next build/routing/hydration or Vercel qualification.",
+    "No screenshots or art1:1 certification.",
+    "Successful run has no failure-only passive trace; it qualifies physical arrival, medical outcomes and reloads.",
+    "Numeric price and standing rules are project gameplay choices, not a universal Yautja canon claim."
+  ]
+}

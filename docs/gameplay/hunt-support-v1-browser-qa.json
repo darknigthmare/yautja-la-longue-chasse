@@ -1,0 +1,824 @@
+{
+  "schemaVersion": 1,
+  "scope": "Isolated native Canvas art fixture, real manifest assets and game renderers; not a campaign or canonical-fidelity certification.",
+  "alphaDiagnosticScope": "Near-pure red/yellow pixel counts are diagnostics only. Transparent RGB and antialiasing can affect counts; inspect composited PNGs at game scale.",
+  "status": "PASS",
+  "browser": "158.0.8127.0",
+  "requiredAssets": [
+    "falconer-flight-right",
+    "falconer-flight-left",
+    "witch-scout-drone-phg",
+    "clan-wing-scout-flight-right",
+    "clan-wing-scout-flight-down-right",
+    "clan-wing-scout-perched-right",
+    "tracker-hound-2010-idle-right",
+    "tracker-hound-2010-stride-a-right",
+    "tracker-hound-2010-stride-b-right",
+    "tracker-hound-2010-bite-right",
+    "assassin-hound-2018-idle-right",
+    "assassin-hound-2018-stride-a-right",
+    "assassin-hound-2018-stride-b-right",
+    "assassin-hound-2018-bite-right",
+    "chain-link",
+    "chain-clasp",
+    "hound-collar",
+    "wolf-cleaner",
+    "wolf-trace-syringe"
+  ],
+  "checkedFiles": [
+    {
+      "id": "assassin-hound-2018-bite-right",
+      "sha256": "1f548404f349da29bd5d1753b1296c5d386e045e35300a1d9b29657f5d17a931",
+      "bytes": 2312537
+    },
+    {
+      "id": "assassin-hound-2018-idle-right",
+      "sha256": "5bd09eb9535b2cc1bdc5295adeba3b05d631e98a4995e3e33e94d9cb6be57162",
+      "bytes": 2420941
+    },
+    {
+      "id": "assassin-hound-2018-stride-a-right",
+      "sha256": "010be91ceddb7e10be3ac661b8a574b016c750547f4516ae72cc826c3a222414",
+      "bytes": 2151531
+    },
+    {
+      "id": "assassin-hound-2018-stride-b-right",
+      "sha256": "4d504ba75956493e205e869189ccf96d0bc41d90aecaa60eea2b0450fe1b8d1c",
+      "bytes": 2202904
+    },
+    {
+      "id": "chain-clasp",
+      "sha256": "9d8e4d58b29b8fc4a3cc75f1aa5a31ad29a77581f87bf5bb33d882109c3e95f1",
+      "bytes": 1723140
+    },
+    {
+      "id": "chain-link",
+      "sha256": "6cacf6fa9c27cc1909e2ad6fe40e871dda1dcbbe2302b73252e2c62f707d47f4",
+      "bytes": 1630303
+    },
+    {
+      "id": "clan-wing-scout-flight-down-right",
+      "sha256": "d52b1b2d3052f2be188046dd13aa2475051c333b5edb8f1c88ac90e54eb45daa",
+      "bytes": 1406482
+    },
+    {
+      "id": "clan-wing-scout-flight-right",
+      "sha256": "a4d36e0d4f1c897a2fdaa7f8c1967b201cb66fbea6b5ae9e581fcb7dc7afb57c",
+      "bytes": 1325879
+    },
+    {
+      "id": "clan-wing-scout-perched-right",
+      "sha256": "c69f1eb55a1618209c7f7a9efcd36188358ca742e8c29205108a4ac4ffb7ac99",
+      "bytes": 1065201
+    },
+    {
+      "id": "falconer-flight-left",
+      "sha256": "c09c1ae1646ecc223b43275ed68d2955c14c8e7597d17c5b4a213272ce53d107",
+      "bytes": 902183
+    },
+    {
+      "id": "falconer-flight-right",
+      "sha256": "0b17a8be5ce4b1b4f363696072fb189382c12864ade044920165b2086d97e1ad",
+      "bytes": 856075
+    },
+    {
+      "id": "hound-collar",
+      "sha256": "b2e04ff53c850e519ad62542f20b544d383df51a748ce4df55d9123760feaf1e",
+      "bytes": 1926739
+    },
+    {
+      "id": "tracker-hound-2010-bite-right",
+      "sha256": "191cdc9eeb7f673c9df189a84c45d23d56947abc43d2557415bedcbd48810ffe",
+      "bytes": 2314425
+    },
+    {
+      "id": "tracker-hound-2010-idle-right",
+      "sha256": "e25fda77c04758ccd41f1a8ba1331dd0ad05386874c673ec8cfe749043c2389d",
+      "bytes": 2260722
+    },
+    {
+      "id": "tracker-hound-2010-stride-a-right",
+      "sha256": "62e103105ed27f0d26c91e28a2b188c9427351820c07e7869666b3117e6ee936",
+      "bytes": 2081809
+    },
+    {
+      "id": "tracker-hound-2010-stride-b-right",
+      "sha256": "3eddd62b1c4e316b95b53c385cc41beeae55e513912905767ec639d58ee079f7",
+      "bytes": 2309549
+    },
+    {
+      "id": "witch-scout-drone-phg",
+      "sha256": "48ef97d55742870cb66dde981d0e572d6dbd28333b59753f09432a8e72c3dd94",
+      "bytes": 2327668
+    },
+    {
+      "id": "wolf-cleaner",
+      "sha256": "f7d6e25f12bc98a9050b5813270ea38f7cb179a09d92f4035e2d32bc4fb7e86e",
+      "bytes": 950320
+    },
+    {
+      "id": "wolf-trace-syringe",
+      "sha256": "b3925a1cb217f0841f3b980dad6a7f95af6978f1f4902982d76821d088262eb8",
+      "bytes": 896719
+    }
+  ],
+  "browserErrors": [],
+  "failedRequests": [],
+  "manifestSha256": "6e2e294183115b1409a338a931de43ad12bc5be44dde863e1c5f88ce6884199d",
+  "browserExecutable": "/tmp/chromium",
+  "rendered": {
+    "assets": [
+      {
+        "id": "assassin-hound-2018-bite-right",
+        "src": "/assets/hunt-support-v1/assassin-hound-2018-bite-right.png",
+        "width": 1774,
+        "height": 887,
+        "artStatus": "generated-unvalidated",
+        "alpha": {
+          "transparent": 700294,
+          "translucent": 872838,
+          "opaque": 406,
+          "red": {
+            "visiblePixels": 938,
+            "opaquePixels": 0,
+            "alphaWeightedPixels": 3.69
+          },
+          "yellow": {
+            "visiblePixels": 1024,
+            "opaquePixels": 0,
+            "alphaWeightedPixels": 4.02
+          }
+        }
+      },
+      {
+        "id": "assassin-hound-2018-idle-right",
+        "src": "/assets/hunt-support-v1/assassin-hound-2018-idle-right.png",
+        "width": 1774,
+        "height": 887,
+        "artStatus": "generated-unvalidated",
+        "alpha": {
+          "transparent": 716553,
+          "translucent": 855936,
+          "opaque": 1049,
+          "red": {
+            "visiblePixels": 461,
+            "opaquePixels": 0,
+            "alphaWeightedPixels": 1.82
+          },
+          "yellow": {
+            "visiblePixels": 813,
+            "opaquePixels": 0,
+            "alphaWeightedPixels": 3.19
+          }
+        }
+      },
+      {
+        "id": "assassin-hound-2018-stride-a-right",
+        "src": "/assets/hunt-support-v1/assassin-hound-2018-stride-a-right.png",
+        "width": 1774,
+        "height": 887,
+        "artStatus": "generated-unvalidated",
+        "alpha": {
+          "transparent": 793695,
+          "translucent": 779579,
+          "opaque": 264,
+          "red": {
+            "visiblePixels": 646,
+            "opaquePixels": 0,
+            "alphaWeightedPixels": 2.55
+          },
+          "yellow": {
+            "visiblePixels": 857,
+            "opaquePixels": 0,
+            "alphaWeightedPixels": 3.37
+          }
+        }
+      },
+      {
+        "id": "assassin-hound-2018-stride-b-right",
+        "src": "/assets/hunt-support-v1/assassin-hound-2018-stride-b-right.png",
+        "width": 1774,
+        "height": 887,
+        "artStatus": "generated-unvalidated",
+        "alpha": {
+          "transparent": 753119,
+          "translucent": 819757,
+          "opaque": 662,
+          "red": {
+            "visiblePixels": 922,
+            "opaquePixels": 0,
+            "alphaWeightedPixels": 3.62
+          },
+          "yellow": {
+            "visiblePixels": 796,
+            "opaquePixels": 0,
+            "alphaWeightedPixels": 3.13
+          }
+        }
+      },
+      {
+        "id": "chain-clasp",
+        "src": "/assets/hunt-support-v1/chain-clasp.png",
+        "width": 1942,
+        "height": 809,
+        "artStatus": "generated-unvalidated",
+        "alpha": {
+          "transparent": 884811,
+          "translucent": 685751,
+          "opaque": 516,
+          "red": {
+            "visiblePixels": 89,
+            "opaquePixels": 0,
+            "alphaWeightedPixels": 0.35
+          },
+          "yellow": {
+            "visiblePixels": 55,
+            "opaquePixels": 0,
+            "alphaWeightedPixels": 0.22
+          }
+        }
+      },
+      {
+        "id": "chain-link",
+        "src": "/assets/hunt-support-v1/chain-link.png",
+        "width": 1774,
+        "height": 887,
+        "artStatus": "generated-unvalidated",
+        "alpha": {
+          "transparent": 903341,
+          "translucent": 669632,
+          "opaque": 565,
+          "red": {
+            "visiblePixels": 26,
+            "opaquePixels": 0,
+            "alphaWeightedPixels": 0.1
+          },
+          "yellow": {
+            "visiblePixels": 4,
+            "opaquePixels": 0,
+            "alphaWeightedPixels": 0.02
+          }
+        }
+      },
+      {
+        "id": "clan-wing-scout-flight-down-right",
+        "src": "/assets/hunt-support-v1/clan-wing-scout-flight-down-right.png",
+        "width": 1774,
+        "height": 887,
+        "artStatus": "generated-unvalidated",
+        "alpha": {
+          "transparent": 1023083,
+          "translucent": 549712,
+          "opaque": 743,
+          "red": {
+            "visiblePixels": 203,
+            "opaquePixels": 0,
+            "alphaWeightedPixels": 0.8
+          },
+          "yellow": {
+            "visiblePixels": 326,
+            "opaquePixels": 0,
+            "alphaWeightedPixels": 1.29
+          }
+        }
+      },
+      {
+        "id": "clan-wing-scout-flight-right",
+        "src": "/assets/hunt-support-v1/clan-wing-scout-flight-right.png",
+        "width": 1774,
+        "height": 887,
+        "artStatus": "generated-unvalidated",
+        "alpha": {
+          "transparent": 1075841,
+          "translucent": 496401,
+          "opaque": 1296,
+          "red": {
+            "visiblePixels": 256,
+            "opaquePixels": 0,
+            "alphaWeightedPixels": 1.01
+          },
+          "yellow": {
+            "visiblePixels": 299,
+            "opaquePixels": 0,
+            "alphaWeightedPixels": 1.18
+          }
+        }
+      },
+      {
+        "id": "clan-wing-scout-perched-right",
+        "src": "/assets/hunt-support-v1/clan-wing-scout-perched-right.png",
+        "width": 2032,
+        "height": 774,
+        "artStatus": "generated-unvalidated",
+        "alpha": {
+          "transparent": 1149336,
+          "translucent": 423127,
+          "opaque": 305,
+          "red": {
+            "visiblePixels": 186,
+            "opaquePixels": 0,
+            "alphaWeightedPixels": 0.73
+          },
+          "yellow": {
+            "visiblePixels": 200,
+            "opaquePixels": 0,
+            "alphaWeightedPixels": 0.78
+          }
+        }
+      },
+      {
+        "id": "falconer-flight-left",
+        "src": "/game/sprites/v58/pit/falconer/drone-flight-left.png",
+        "width": 1774,
+        "height": 887,
+        "artStatus": "existing-unvalidated",
+        "alpha": {
+          "transparent": 1250349,
+          "translucent": 322535,
+          "opaque": 654,
+          "red": {
+            "visiblePixels": 70,
+            "opaquePixels": 0,
+            "alphaWeightedPixels": 0.27
+          },
+          "yellow": {
+            "visiblePixels": 25,
+            "opaquePixels": 0,
+            "alphaWeightedPixels": 0.1
+          }
+        }
+      },
+      {
+        "id": "falconer-flight-right",
+        "src": "/game/sprites/v58/pit/falconer/drone-flight-right.png",
+        "width": 1774,
+        "height": 887,
+        "artStatus": "existing-unvalidated",
+        "alpha": {
+          "transparent": 1275009,
+          "translucent": 297774,
+          "opaque": 755,
+          "red": {
+            "visiblePixels": 43,
+            "opaquePixels": 0,
+            "alphaWeightedPixels": 0.17
+          },
+          "yellow": {
+            "visiblePixels": 20,
+            "opaquePixels": 0,
+            "alphaWeightedPixels": 0.08
+          }
+        }
+      },
+      {
+        "id": "hound-collar",
+        "src": "/assets/hunt-support-v1/hound-collar.png",
+        "width": 2172,
+        "height": 724,
+        "artStatus": "generated-unvalidated",
+        "alpha": {
+          "transparent": 685045,
+          "translucent": 886013,
+          "opaque": 1470,
+          "red": {
+            "visiblePixels": 3988,
+            "opaquePixels": 0,
+            "alphaWeightedPixels": 15.74
+          },
+          "yellow": {
+            "visiblePixels": 103,
+            "opaquePixels": 0,
+            "alphaWeightedPixels": 0.4
+          }
+        }
+      },
+      {
+        "id": "tracker-hound-2010-bite-right",
+        "src": "/assets/hunt-support-v1/tracker-hound-2010-bite-right.png",
+        "width": 1774,
+        "height": 887,
+        "artStatus": "generated-unvalidated",
+        "alpha": {
+          "transparent": 755607,
+          "translucent": 817496,
+          "opaque": 435,
+          "red": {
+            "visiblePixels": 12930,
+            "opaquePixels": 0,
+            "alphaWeightedPixels": 50.88
+          },
+          "yellow": {
+            "visiblePixels": 3453,
+            "opaquePixels": 0,
+            "alphaWeightedPixels": 13.56
+          }
+        }
+      },
+      {
+        "id": "tracker-hound-2010-idle-right",
+        "src": "/assets/hunt-support-v1/tracker-hound-2010-idle-right.png",
+        "width": 1774,
+        "height": 887,
+        "artStatus": "generated-unvalidated",
+        "alpha": {
+          "transparent": 794266,
+          "translucent": 778577,
+          "opaque": 695,
+          "red": {
+            "visiblePixels": 8846,
+            "opaquePixels": 0,
+            "alphaWeightedPixels": 34.84
+          },
+          "yellow": {
+            "visiblePixels": 4952,
+            "opaquePixels": 0,
+            "alphaWeightedPixels": 19.48
+          }
+        }
+      },
+      {
+        "id": "tracker-hound-2010-stride-a-right",
+        "src": "/assets/hunt-support-v1/tracker-hound-2010-stride-a-right.png",
+        "width": 1774,
+        "height": 887,
+        "artStatus": "generated-unvalidated",
+        "alpha": {
+          "transparent": 826112,
+          "translucent": 746882,
+          "opaque": 544,
+          "red": {
+            "visiblePixels": 10178,
+            "opaquePixels": 0,
+            "alphaWeightedPixels": 40.18
+          },
+          "yellow": {
+            "visiblePixels": 4320,
+            "opaquePixels": 0,
+            "alphaWeightedPixels": 16.96
+          }
+        }
+      },
+      {
+        "id": "tracker-hound-2010-stride-b-right",
+        "src": "/assets/hunt-support-v1/tracker-hound-2010-stride-b-right.png",
+        "width": 1774,
+        "height": 887,
+        "artStatus": "generated-unvalidated",
+        "alpha": {
+          "transparent": 605600,
+          "translucent": 967752,
+          "opaque": 186,
+          "red": {
+            "visiblePixels": 51005,
+            "opaquePixels": 0,
+            "alphaWeightedPixels": 200.08
+          },
+          "yellow": {
+            "visiblePixels": 26991,
+            "opaquePixels": 0,
+            "alphaWeightedPixels": 105.87
+          }
+        }
+      },
+      {
+        "id": "witch-scout-drone-phg",
+        "src": "/assets/produced-arsenal/witch-scout-drone-phg.png",
+        "width": 1536,
+        "height": 1024,
+        "artStatus": "existing-unvalidated",
+        "alpha": {
+          "transparent": 992563,
+          "translucent": 580301,
+          "opaque": 0,
+          "red": {
+            "visiblePixels": 0,
+            "opaquePixels": 0,
+            "alphaWeightedPixels": 0
+          },
+          "yellow": {
+            "visiblePixels": 0,
+            "opaquePixels": 0,
+            "alphaWeightedPixels": 0
+          }
+        }
+      },
+      {
+        "id": "wolf-cleaner",
+        "src": "/assets/hunt-support-v1/wolf-cleaner.png",
+        "width": 887,
+        "height": 1774,
+        "artStatus": "generated-unvalidated",
+        "alpha": {
+          "transparent": 1149692,
+          "translucent": 422682,
+          "opaque": 1164,
+          "red": {
+            "visiblePixels": 55,
+            "opaquePixels": 0,
+            "alphaWeightedPixels": 0.22
+          },
+          "yellow": {
+            "visiblePixels": 25,
+            "opaquePixels": 0,
+            "alphaWeightedPixels": 0.1
+          }
+        }
+      },
+      {
+        "id": "wolf-trace-syringe",
+        "src": "/assets/hunt-support-v1/wolf-trace-syringe.png",
+        "width": 2172,
+        "height": 724,
+        "artStatus": "generated-unvalidated",
+        "alpha": {
+          "transparent": 1256017,
+          "translucent": 316256,
+          "opaque": 255,
+          "red": {
+            "visiblePixels": 119,
+            "opaquePixels": 0,
+            "alphaWeightedPixels": 0.47
+          },
+          "yellow": {
+            "visiblePixels": 217,
+            "opaquePixels": 0,
+            "alphaWeightedPixels": 0.85
+          }
+        }
+      }
+    ],
+    "draws": [
+      {
+        "surface": "light",
+        "actor": "Falconer · droite · 70 px",
+        "spriteId": "falconer-flight-right",
+        "drawn": true
+      },
+      {
+        "surface": "light",
+        "actor": "Falconer · gauche native",
+        "spriteId": "falconer-flight-left",
+        "drawn": true
+      },
+      {
+        "surface": "light",
+        "actor": "Sorcière · visible · 60 px",
+        "spriteId": "witch-scout-drone-phg",
+        "drawn": true
+      },
+      {
+        "surface": "light",
+        "actor": "Sorcière · camouflage 24 %",
+        "spriteId": "witch-scout-drone-phg",
+        "drawn": true
+      },
+      {
+        "surface": "light",
+        "actor": "Animal original · vol A · 108 px",
+        "spriteId": "clan-wing-scout-flight-right",
+        "drawn": true
+      },
+      {
+        "surface": "light",
+        "actor": "Animal original · vol B",
+        "spriteId": "clan-wing-scout-flight-down-right",
+        "drawn": true
+      },
+      {
+        "surface": "light",
+        "actor": "Posé · 59 px",
+        "spriteId": "clan-wing-scout-perched-right",
+        "drawn": true
+      },
+      {
+        "surface": "light",
+        "actor": "tracker-hound-2010/Repos + chaîne physique",
+        "spriteId": "tracker-hound-2010-idle-right",
+        "drawn": true
+      },
+      {
+        "surface": "light",
+        "actor": "tracker-hound-2010/Foulée A",
+        "spriteId": "tracker-hound-2010-stride-a-right",
+        "drawn": true
+      },
+      {
+        "surface": "light",
+        "actor": "tracker-hound-2010/Foulée B",
+        "spriteId": "tracker-hound-2010-stride-b-right",
+        "drawn": true
+      },
+      {
+        "surface": "light",
+        "actor": "tracker-hound-2010/Morsure",
+        "spriteId": "tracker-hound-2010-bite-right",
+        "drawn": true
+      },
+      {
+        "surface": "light",
+        "actor": "user-preddog-2018/Repos + chaîne physique",
+        "spriteId": "assassin-hound-2018-idle-right",
+        "drawn": true
+      },
+      {
+        "surface": "light",
+        "actor": "user-preddog-2018/Foulée A",
+        "spriteId": "assassin-hound-2018-stride-a-right",
+        "drawn": true
+      },
+      {
+        "surface": "light",
+        "actor": "user-preddog-2018/Foulée B",
+        "spriteId": "assassin-hound-2018-stride-b-right",
+        "drawn": true
+      },
+      {
+        "surface": "light",
+        "actor": "user-preddog-2018/Morsure",
+        "spriteId": "assassin-hound-2018-bite-right",
+        "drawn": true
+      },
+      {
+        "surface": "dark",
+        "actor": "Falconer · droite · 70 px",
+        "spriteId": "falconer-flight-right",
+        "drawn": true
+      },
+      {
+        "surface": "dark",
+        "actor": "Falconer · gauche native",
+        "spriteId": "falconer-flight-left",
+        "drawn": true
+      },
+      {
+        "surface": "dark",
+        "actor": "Sorcière · visible · 60 px",
+        "spriteId": "witch-scout-drone-phg",
+        "drawn": true
+      },
+      {
+        "surface": "dark",
+        "actor": "Sorcière · camouflage 24 %",
+        "spriteId": "witch-scout-drone-phg",
+        "drawn": true
+      },
+      {
+        "surface": "dark",
+        "actor": "Animal original · vol A · 108 px",
+        "spriteId": "clan-wing-scout-flight-right",
+        "drawn": true
+      },
+      {
+        "surface": "dark",
+        "actor": "Animal original · vol B",
+        "spriteId": "clan-wing-scout-flight-down-right",
+        "drawn": true
+      },
+      {
+        "surface": "dark",
+        "actor": "Posé · 59 px",
+        "spriteId": "clan-wing-scout-perched-right",
+        "drawn": true
+      },
+      {
+        "surface": "dark",
+        "actor": "tracker-hound-2010/Repos + chaîne physique",
+        "spriteId": "tracker-hound-2010-idle-right",
+        "drawn": true
+      },
+      {
+        "surface": "dark",
+        "actor": "tracker-hound-2010/Foulée A",
+        "spriteId": "tracker-hound-2010-stride-a-right",
+        "drawn": true
+      },
+      {
+        "surface": "dark",
+        "actor": "tracker-hound-2010/Foulée B",
+        "spriteId": "tracker-hound-2010-stride-b-right",
+        "drawn": true
+      },
+      {
+        "surface": "dark",
+        "actor": "tracker-hound-2010/Morsure",
+        "spriteId": "tracker-hound-2010-bite-right",
+        "drawn": true
+      },
+      {
+        "surface": "dark",
+        "actor": "user-preddog-2018/Repos + chaîne physique",
+        "spriteId": "assassin-hound-2018-idle-right",
+        "drawn": true
+      },
+      {
+        "surface": "dark",
+        "actor": "user-preddog-2018/Foulée A",
+        "spriteId": "assassin-hound-2018-stride-a-right",
+        "drawn": true
+      },
+      {
+        "surface": "dark",
+        "actor": "user-preddog-2018/Foulée B",
+        "spriteId": "assassin-hound-2018-stride-b-right",
+        "drawn": true
+      },
+      {
+        "surface": "dark",
+        "actor": "user-preddog-2018/Morsure",
+        "spriteId": "assassin-hound-2018-bite-right",
+        "drawn": true
+      }
+    ],
+    "chains": [
+      {
+        "surface": "light",
+        "catalogueId": "tracker-hound-2010",
+        "linksDrawn": 24,
+        "missingIds": [],
+        "nodeCount": 25,
+        "hand": {
+          "x": 40,
+          "y": 178
+        },
+        "collar": {
+          "x": 216,
+          "y": 214
+        }
+      },
+      {
+        "surface": "light",
+        "catalogueId": "user-preddog-2018",
+        "linksDrawn": 24,
+        "missingIds": [],
+        "nodeCount": 25,
+        "hand": {
+          "x": 680,
+          "y": 178
+        },
+        "collar": {
+          "x": 867,
+          "y": 213
+        }
+      },
+      {
+        "surface": "dark",
+        "catalogueId": "tracker-hound-2010",
+        "linksDrawn": 24,
+        "missingIds": [],
+        "nodeCount": 25,
+        "hand": {
+          "x": 40,
+          "y": 178
+        },
+        "collar": {
+          "x": 164,
+          "y": 214
+        }
+      },
+      {
+        "surface": "dark",
+        "catalogueId": "user-preddog-2018",
+        "linksDrawn": 24,
+        "missingIds": [],
+        "nodeCount": 25,
+        "hand": {
+          "x": 680,
+          "y": 178
+        },
+        "collar": {
+          "x": 813,
+          "y": 213
+        }
+      }
+    ],
+    "observationScopes": [
+      {
+        "surface": "light",
+        "scoutShadowBlur": 0,
+        "gadgetShadowBlur": 0
+      },
+      {
+        "surface": "dark",
+        "scoutShadowBlur": 0,
+        "gadgetShadowBlur": 0
+      }
+    ],
+    "gameScale": [
+      {
+        "surface": "light",
+        "canvasWidth": 1376,
+        "cssWidth": 1376,
+        "devicePixelRatio": 1
+      },
+      {
+        "surface": "dark",
+        "canvasWidth": 1376,
+        "cssWidth": 1376,
+        "devicePixelRatio": 1
+      }
+    ]
+  },
+  "preview": "docs/gameplay/hunt-support-v1-preview.png",
+  "gameScalePreview": "docs/gameplay/hunt-support-v1-game-scale.png",
+  "visualReview": "See docs/gameplay/hunt-support-v1-visual-review.md for the separately recorded image inspection; automated PASS covers loading, dimensions, hashes and draw calls only."
+}

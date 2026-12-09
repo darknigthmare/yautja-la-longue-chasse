@@ -1,0 +1,44 @@
+{
+  "status": "PASS",
+  "results": [
+    {
+      "referenceId": "v185-spiked-tail-kenner-tete-alternative-spiked-tail-crete-et-pointes-craniennes",
+      "explicitSourceBodyAction": true,
+      "realLayerRestoration": true,
+      "unrelatedEditsPreserved": true
+    },
+    {
+      "referenceId": "v185-spiked-tail-kenner-visage-spiked-tail-masque-respiratoire-inferieur",
+      "explicitSourceBodyAction": true,
+      "realLayerRestoration": true,
+      "unrelatedEditsPreserved": true
+    },
+    {
+      "referenceId": "v185-spiked-tail-kenner-armure-piece-spiked-tail-armure-de-jambe-a-pistons",
+      "explicitSourceBodyAction": true,
+      "realLayerRestoration": true,
+      "unrelatedEditsPreserved": true
+    },
+    {
+      "referenceId": "v185-hornhead-life-and-death-tete-alternative-hornhead-tete-demasquee-de-figurine",
+      "explicitSourceBodyAction": true,
+      "realLayerRestoration": true,
+      "unrelatedEditsPreserved": true
+    },
+    {
+      "referenceId": "v185-hornhead-life-and-death-masque-accessoire-hornhead-biomask-amovible",
+      "explicitSourceBodyAction": true,
+      "realLayerRestoration": true,
+      "unrelatedEditsPreserved": true
+    },
+    {
+      "referenceId": "v185-hornhead-life-and-death-dos-ornement-hornhead-fourreau-dorsal-de-l-epee",
+      "explicitSourceBodyAction": true,
+      "realLayerRestoration": true,
+      "unrelatedEditsPreserved": true
+    }
+  ],
+  "errors": [],
+  "missingLocalAssets": [],
+  "scope": "Production archive, explicit actions and actual rendered-part selections in a browser fixture; no full-game or 1:1 art certification."
+}

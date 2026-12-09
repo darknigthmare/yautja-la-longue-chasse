@@ -86,6 +86,39 @@ function escort(state) {
   return state;
 }
 
+test('professional progression derives six true crew roles from contracts and physical posts',()=>{
+  const mastery=qa.load('app/game/systems/clanCrewMasteryV1.ts');
+  const residence=qa.load('app/game/systems/companionResidence.ts');
+  let save=campaign();
+  let cards=mastery.clanCrewProfessionalProfilesV1(save);
+  assert.equal(cards.length,6);
+  assert.equal(new Set(cards.map(card=>card.id)).size,6);
+  assert.ok(cards.every(card=>card.serviceStage===0));
+  const state=interior(ready(),'ship-armory-audit');
+  save={...save,clanShipOperations:state};
+  const armorer=cards=>cards.find(card=>card.id==='iron-claw');
+  assert.equal(armorer(mastery.clanCrewProfessionalProfilesV1(save)).serviceStage,1,
+    'an actually completed contract is stage one, not a recruited member');
+  const recruited=act(state,'recruit',{npcId:'iron-claw'},'armurerie',save).state;
+  const progressed={...save,clanShipOperations:recruited};
+  const registered=residence.registerCompanionResidenceRecruitment(save,progressed,'iron-claw');
+  assert.equal(registered.accepted,true,registered.message);
+  assert.equal(registered.changed,true);
+  const owned={...progressed,companionResidence:registered.state};
+  const profile=armorer(mastery.clanCrewProfessionalProfilesV1(owned));
+  assert.equal(profile.serviceStage,2,
+    'a recruit in reserve cannot grant the armory service or an imaginary duty level');
+  assert.equal(profile.stationed,false);
+  assert.equal(profile.contractsCompleted,true);
+  assert.equal(profile.recruited,true);
+  assert.equal(profile.confirmedLoyaltyStage,null,
+    'ordinary crew are not given fake six-chapter combat loyalty');
+  assert.match(profile.nextStep,/poste actif/);
+  const unaltered=JSON.stringify(owned);
+  mastery.clanCrewProfessionalProfilesV1(owned);
+  assert.equal(JSON.stringify(owned),unaltered,'progression overview is a pure read-only projection');
+});
+
 test('catalogue keeps twelve original contracts, adds the collective escort and retains six stationed recruits', () => {
   assert.equal(ops.CLAN_SHIP_CONTRACTS.length, 13);
   assert.equal(new Set(ops.CLAN_SHIP_CONTRACTS.map(item => item.id)).size, 13);

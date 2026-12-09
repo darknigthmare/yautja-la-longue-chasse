@@ -1,0 +1,298 @@
+TAP version 13
+# Subtest: tests/game-client-ship-flow.test.mjs
+not ok 1 - tests/game-client-ship-flow.test.mjs
+  ---
+  duration_ms: 15411.713503
+  type: 'test'
+  location: '/workspace/library-files/yautja-runtime-20261208/repository/tests/game-client-ship-flow.test.mjs:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: ~
+  signal: 'SIGKILL'
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: all eight authored worlds have the same safe cinematic-to-hunt centers and distinct companion bodies
+ok 2 - all eight authored worlds have the same safe cinematic-to-hunt centers and distinct companion bodies
+  ---
+  duration_ms: 131.162247
+  type: 'test'
+  ...
+# Subtest: a landed ship hands off the exact final actor facing, and resuming keeps saved facing
+ok 3 - a landed ship hands off the exact final actor facing, and resuming keeps saved facing
+  ---
+  duration_ms: 24.614116
+  type: 'test'
+  ...
+# Subtest: ship patrols are deterministic, bounded, away from spawn, and applied exactly once
+ok 4 - ship patrols are deterministic, bounded, away from spawn, and applied exactly once
+  ---
+  duration_ms: 271.282669
+  type: 'test'
+  ...
+# Subtest: camouflaged approaches reduce real patrol bodies and awareness across the authored worlds without hiding the hunter
+ok 5 - camouflaged approaches reduce real patrol bodies and awareness across the authored worlds without hiding the hunter
+  ---
+  duration_ms: 55.099168
+  type: 'test'
+  ...
+# Subtest: on Acheron, the landing flash alerts nearby sentinels without carrying sound
+ok 6 - on Acheron, the landing flash alerts nearby sentinels without carrying sound
+  ---
+  duration_ms: 5.879022
+  type: 'test'
+  ...
+# Subtest: normal and camouflaged arrivals search the landing site and cannot reveal the moved hidden player
+ok 7 - normal and camouflaged arrivals search the landing site and cannot reveal the moved hidden player
+  ---
+  duration_ms: 18.111349
+  type: 'test'
+  ...
+# Subtest: save, retry, and resume preserve the cloaked choice, expired investigation, orders, wounds and live session runId
+ok 8 - save, retry, and resume preserve the cloaked choice, expired investigation, orders, wounds and live session runId
+  ---
+  duration_ms: 26.014016
+  type: 'test'
+  ...
+# Subtest: a valid hunt archive cannot add or remove camouflage from the frozen departure plan
+ok 9 - a valid hunt archive cannot add or remove camouflage from the frozen departure plan
+  ---
+  duration_ms: 19.782572
+  type: 'test'
+  ...
+# Subtest: a checkpoint cannot substitute the frozen departure plan or foreign companion identities
+ok 10 - a checkpoint cannot substitute the frozen departure plan or foreign companion identities
+  ---
+  duration_ms: 4.530186
+  type: 'test'
+  ...
+# Subtest: active archives reject invented boarding, prior evacuation and abandonment outside extraction
+ok 11 - active archives reject invented boarding, prior evacuation and abandonment outside extraction
+  ---
+  duration_ms: 31.078843
+  type: 'test'
+  ...
+# Subtest: legacy insertion decoding remains solo without inventing reinforcements or actors
+ok 12 - legacy insertion decoding remains solo without inventing reinforcements or actors
+  ---
+  duration_ms: 2.761287
+  type: 'test'
+  ...
+# Subtest: follow and hold are independent physical orders; pause freezes the escort
+ok 13 - follow and hold are independent physical orders; pause freezes the escort
+  ---
+  duration_ms: 6.430599
+  type: 'test'
+  ...
+# Subtest: a structural wall stops an escort and produces a blocked status instead of a teleport
+ok 14 - a structural wall stops an escort and produces a blocked status instead of a teleport
+  ---
+  duration_ms: 20.290114
+  type: 'test'
+  ...
+# Subtest: real jungle underpass and timed flora route retain living physical escorts without crossing the cave ceiling
+ok 15 - real jungle underpass and timed flora route retain living physical escorts without crossing the cave ceiling
+  ---
+  duration_ms: 417.930969
+  type: 'test'
+  ...
+# Subtest: a safe short hazard leap follows a continuous ballistic arc and lands without damage or snapping
+ok 16 - a safe short hazard leap follows a continuous ballistic arc and lands without damage or snapping
+  ---
+  duration_ms: 19.340438
+  type: 'test'
+  ...
+# Subtest: the actual ice rift is crossed via its authored starter and cave platforms
+ok 17 - the actual ice rift is crossed via its authored starter and cave platforms
+  ---
+  duration_ms: 259.592744
+  type: 'test'
+  ...
+# Subtest: an escort takes actual mild ash damage on the volcanic route instead of gaining hazard immunity
+ok 18 - an escort takes actual mild ash damage on the volcanic route instead of gaining hazard immunity
+  ---
+  duration_ms: 69.703386
+  type: 'test'
+  ...
+# Subtest: the final live volcano lava is crossed from its intermediate platform to the extraction beacon
+ok 19 - the final live volcano lava is crossed from its intermediate platform to the extraction beacon
+  ---
+  duration_ms: 128.225442
+  type: 'test'
+  ...
+# Subtest: a companion already exposed in lava can escape while taking real damage instead of freezing inside it
+ok 20 - a companion already exposed in lava can escape while taking real damage instead of freezing inside it
+  ---
+  duration_ms: 24.025683
+  type: 'test'
+  ...
+# Subtest: QA-C21 follow and hold remain quiet around unengaged enemies, even with an injured escort and cloaked leader
+ok 21 - QA-C21 follow and hold remain quiet around unengaged enemies, even with an injured escort and cloaked leader
+  ---
+  duration_ms: 25.494537
+  type: 'test'
+  ...
+# Subtest: QA-C21 a fleeting contact stops escort attacks until the enemy really reacquires the group
+ok 22 - QA-C21 a fleeting contact stops escort attacks until the enemy really reacquires the group
+  ---
+  duration_ms: 4.772815
+  type: 'test'
+  ...
+# Subtest: QA-C21 explicit hostile telegraphs defend a live group member without waking nearby uninvolved enemies
+ok 23 - QA-C21 explicit hostile telegraphs defend a live group member without waking nearby uninvolved enemies
+  ---
+  duration_ms: 2.189641
+  type: 'test'
+  ...
+# Subtest: QA-C21 support selects an engaged attacker instead of a nearer patrol and stops against a retreat
+ok 24 - QA-C21 support selects an engaged attacker instead of a nearer patrol and stops against a retreat
+  ---
+  duration_ms: 2.007211
+  type: 'test'
+  ...
+# Subtest: bounded escort combat supports a detected hostile, damages only reachable regular opponents, never an Apex at range
+ok 25 - bounded escort combat supports a detected hostile, damages only reachable regular opponents, never an Apex at range
+  ---
+  duration_ms: 11.133671
+  type: 'test'
+  ...
+# Subtest: V27.2 native companion damage and noise wait until the player clears the strike lane
+ok 26 - V27.2 native companion damage and noise wait until the player clears the strike lane
+  ---
+  duration_ms: 1.60111
+  type: 'test'
+  ...
+# Subtest: V27.3 native support reaches its screened target physically before spending a strike
+ok 27 - V27.3 native support reaches its screened target physically before spending a strike
+  ---
+  duration_ms: 81.73111
+  type: 'test'
+  ...
+# Subtest: pledged companion alone receives a bounded real +2 defensive strike, not a global outfit buff
+ok 28 - pledged companion alone receives a bounded real +2 defensive strike, not a global outfit buff
+  ---
+  duration_ms: 6.316891
+  type: 'test'
+  ...
+# Subtest: walls prevent escort strikes, hostile acquisition and hostile projectiles
+ok 29 - walls prevent escort strikes, hostile acquisition and hostile projectiles
+  ---
+  duration_ms: 3.154359
+  type: 'test'
+  ...
+# Subtest: opaque covers block escort strikes, hostile acquisition and aid; destruction and soft foliage are respected
+ok 30 - opaque covers block escort strikes, hostile acquisition and aid; destruction and soft foliage are respected
+  ---
+  duration_ms: 7.115853
+  type: 'test'
+  ...
+# Subtest: the first actual escort body intercepts a hostile projectile before the player
+ok 31 - the first actual escort body intercepts a hostile projectile before the player
+  ---
+  duration_ms: 1.930698
+  type: 'test'
+  ...
+# Subtest: nearby visible escorts can receive a real telegraphed hostile melee strike
+ok 32 - nearby visible escorts can receive a real telegraphed hostile melee strike
+  ---
+  duration_ms: 9.134662
+  type: 'test'
+  ...
+# Subtest: a hostile telegraph retains its companion target and cancels if that target is downed or occluded
+ok 33 - a hostile telegraph retains its companion target and cancels if that target is downed or occluded
+  ---
+  duration_ms: 14.532411
+  type: 'test'
+  ...
+# Subtest: a downed hunter cannot move or attack; aid requires proximity and spends exactly one real medicomp
+ok 34 - a downed hunter cannot move or attack; aid requires proximity and spends exactly one real medicomp
+  ---
+  duration_ms: 3.247988
+  type: 'test'
+  ...
+# Subtest: aid preserves the agreed position or follow order, including a downed partner and a real archive resume
+ok 35 - aid preserves the agreed position or follow order, including a downed partner and a real archive resume
+  ---
+  duration_ms: 71.25306
+  type: 'test'
+  ...
+# Subtest: extraction never marks a remote companion evacuated; explicit leaving has a distinct persistent consequence
+ok 36 - extraction never marks a remote companion evacuated; explicit leaving has a distinct persistent consequence
+  ---
+  duration_ms: 2.649431
+  type: 'test'
+  ...
+# Subtest: native extraction interaction refuses remote members, then starts their boarding only with the actual ship
+ok 37 - native extraction interaction refuses remote members, then starts their boarding only with the actual ship
+  ---
+  duration_ms: 233.774256
+  type: 'test'
+  ...
+# Subtest: V22 earned companion mastery is a bounded real strike and cadence modifier, never a global boost
+ok 38 - V22 earned companion mastery is a bounded real strike and cadence modifier, never a global boost
+  ---
+  duration_ms: 5.404079
+  type: 'test'
+  ...
+# Subtest: V23 training makes Saar-Kesh a modestly faster follower without creating extra crew
+ok 39 - V23 training makes Saar-Kesh a modestly faster follower without creating extra crew
+  ---
+  duration_ms: 3.702871
+  type: 'test'
+  ...
+# Subtest: V23 rear-guard doctrine extends Vrakh-Sen defensive selection without granting blind fire
+ok 40 - V23 rear-guard doctrine extends Vrakh-Sen defensive selection without granting blind fire
+  ---
+  duration_ms: 2.461824
+  type: 'test'
+  ...
+# Subtest: V25 five real tactical orders are distinct, bounded and do not invent early extraction
+ok 41 - V25 five real tactical orders are distinct, bounded and do not invent early extraction
+  ---
+  duration_ms: 0.262639
+  type: 'test'
+  ...
+# Subtest: V25 guard and regroup travel using the native physical sweep, holding teammate stays still
+ok 42 - V25 guard and regroup travel using the native physical sweep, holding teammate stays still
+  ---
+  duration_ms: 24.793089
+  type: 'test'
+  ...
+# Subtest: V25 extract command requires the actual extraction phase and still needs the true boarding checks
+ok 43 - V25 extract command requires the actual extraction phase and still needs the true boarding checks
+  ---
+  duration_ms: 23.36841
+  type: 'test'
+  ...
+# Subtest: V25 physical tactical order survives an active checkpoint, forged orders are invalid
+ok 44 - V25 physical tactical order survives an active checkpoint, forged orders are invalid
+  ---
+  duration_ms: 13.789992
+  type: 'test'
+  ...
+# Subtest: V25 regroup suppresses opportunistic strikes; guard responds only to visible local threats
+ok 45 - V25 regroup suppresses opportunistic strikes; guard responds only to visible local threats
+  ---
+  duration_ms: 1.929356
+  type: 'test'
+  ...
+# Subtest: V25.1 learned field and confirmed loyalty damage use one earned cap, pledge stays separate
+ok 46 - V25.1 learned field and confirmed loyalty damage use one earned cap, pledge stays separate
+  ---
+  duration_ms: 0.194398
+  type: 'test'
+  ...
+# Subtest: V25.1 an actual living escort strike never adds separate V22+V23 raw damage together
+ok 47 - V25.1 an actual living escort strike never adds separate V22+V23 raw damage together
+  ---
+  duration_ms: 1.554812
+  type: 'test'
+  ...
+1..47
+# tests 47
+# suites 0
+# pass 46
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 20465.798846

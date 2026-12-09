@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "gameId": "yautja-the-pit",
+  "contentVersion": "pit-dlc-v1",
+  "id": "pit-user-prince",
+  "fighterId": "user-prince",
+  "title": "Prince — LV-1201 — lisière des ruines",
+  "stageIds": [
+    "arena-dlc-user-prince-duel"
+  ],
+  "files": [
+    {
+      "path": "assets/duel.json",
+      "size": 1748,
+      "sha256": "1d543e02a67f64c8b3c03f8a9d85aebd33be162cc6b7bee900e2961abc0fd3ec"
+    },
+    {
+      "path": "assets/roster-icon.webp",
+      "size": 24400,
+      "sha256": "0bbfcb78fca60fac95ef5ec4d9a882604c799aba4e1fe0daa980ee77d6e18367"
+    }
+  ],
+  "content": {
+    "id": "pit-user-prince",
+    "fighterId": "user-prince",
+    "title": "Prince — LV-1201 — lisière des ruines",
+    "sourceWork": "Jeux — compléments",
+    "sourceUrls": [
+      "https://oldgamesdownload.com/wp-content/uploads/Aliens_versus_Predator_2_Prima_Guide.pdf",
+      "https://www.avpcentral.com/prince-predator-profile"
+    ],
+    "continuityNote": "La campagne Predator d’AVP2 commence dans les forêts et ruines de LV-1201. Prince est le surnom du roster, non confirmé dans le passage Prima consulté ; aucune fidélité du portrait ou du plan latéral n’est certifiée.",
+    "intro": "Prince entre en lice sur le terrain « LV-1201 — lisière des ruines ».",
+    "ending": "Le titre de cette exhibition peut être équipé après la victoire dans le duel du pack.",
+    "stageIds": [
+      "arena-dlc-user-prince-duel"
+    ],
+    "stages": [
+      {
+        "id": "arena-dlc-user-prince-duel",
+        "slug": "duel",
+        "name": "LV-1201 — lisière des ruines · Prince",
+        "setting": "Forêt et ruines de LV-1201, recomposition latérale du cadre du jeu.",
+        "sector": 0,
+        "visualTheme": "LV-1201 — lisière des ruines",
+        "landmarks": [],
+        "canonicalStatus": "La campagne Predator d’AVP2 commence dans les forêts et ruines de LV-1201. Prince est le surnom du roster, non confirmé dans le passage Prima consulté ; aucune fidélité du portrait ou du plan latéral n’est certifiée.",
+        "palette": {
+          "sky": "#132823",
+          "ground": "#343c2a",
+          "accent": "#8ca987"
+        }
+      }
+    ],
+    "runtimeArenaId": "arena-145-avp2-lv1201-forest",
+    "stageBindingKind": "existing-work-setting",
+    "role": "fighter",
+    "silhouetteKind": "yautja",
+    "artStatus": "not-generated",
+    "selectable": true,
+    "challenges": [
+      {
+        "id": "user-prince-exhibition-victory",
+        "title": "Victoire en exhibition",
+        "objective": "Remporter le duel contre le CPU avec Prince dans l’arène de son pack.",
+        "kind": "victory",
+        "target": 1,
+        "subject": "player",
+        "requireVictory": true,
+        "stageSlugs": [
+          "duel"
+        ],
+        "playerFighterId": "user-prince",
+        "role": "play-fighter",
+        "cosmeticReward": "user-prince-title-duel"
+      }
+    ],
+    "rewards": [
+      "user-prince-title-duel"
+    ],
+    "rewardDefinitions": [
+      {
+        "id": "user-prince-title-duel",
+        "type": "title",
+        "label": "Prince · Victoire en exhibition",
+        "description": "Titre de profil gagné sur LV-1201 — lisière des ruines.",
+        "exclusiveToPack": "user-prince"
+      }
+    ]
+  }
+}

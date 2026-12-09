@@ -8,7 +8,7 @@ import PieceZoneLayerV148 from "./PieceZoneLayerV148";
 
 /** Pigment and material rendering in the registered 256x384 rig frame. */
 export default function ChromaticSurfaceV113({
-  appearance, channel, maskPath, style, placement, piece, base, baseFilter, slot, zoneStyle = style,
+  appearance, channel, maskPath, style, placement, piece, base, baseFilter, slot, zoneStyle = style, materialInRigFrame = false,
 }: {
   appearance?: Pick<HunterAppearance, "chromaticsV113"> & Partial<Pick<HunterAppearance, "piecesV146">>;
   /** V146: per-piece colour for this layer (falls back to the channel colour). */
@@ -21,6 +21,8 @@ export default function ChromaticSurfaceV113({
   slot?: string;
   zoneStyle?: CSSProperties;
   placement?: { x: number; y: number; width: number; height: number };
+  /** A fitted crop retains the full-canvas material scale used by Canvas. */
+  materialInRigFrame?: boolean;
 }) {
   const mask = channel === "biomask" ? normalizeHunterChromaticsV113(appearance?.chromaticsV113) : null;
   const zoneColors = mask && appearance ? biomaskZoneColorsV148(appearance, mask.maskHex) : pieceZoneColorsV148(appearance, piece);
@@ -31,11 +33,22 @@ export default function ChromaticSurfaceV113({
     base={base} slot={slot} />;
   if (!mask && zoneColors) return <PieceZoneLayerV148 src={maskPath} colors={zoneColors} placement={placement}
     piece={piece ?? undefined} style={zoneStyle} base={base} baseFilter={baseFilter} slot={slot}
+    materialPalette={channel !== "dreads" ? { channel, chromatics: piece && appearance ? chromaticsForPieceV146(appearance, piece) : appearance?.chromaticsV113 } : undefined}
     dreadChromatics={piece === "dreads" ? appearance?.chromaticsV113 : undefined} />;
   const chromatics = mask ?? (piece && appearance ? chromaticsForPieceV146(appearance, piece) : appearance?.chromaticsV113);
   const chromatic = chromaticOverlayStyleV113(chromatics, channel, maskPath);
   if (!chromatic) return base;
   const layer = chromatic as CSSProperties;
+  if (placement && materialInRigFrame) return <>{base}<span aria-hidden="true" data-chromatic-channel={channel}
+    style={{ position: "absolute", inset: 0, width: "100%", height: "100%", ...style, pointerEvents: "none" }}>
+    <span data-chromatic-crop-mask style={{ ...layer, inset: "auto", backgroundColor: undefined, backgroundImage: undefined,
+      left: `${placement.x / 256 * 100}%`, top: `${placement.y / 384 * 100}%`,
+      width: `${placement.width / 256 * 100}%`, height: `${placement.height / 384 * 100}%`,
+    }}><span data-chromatic-rig-material style={{ ...layer, inset: "auto", maskImage: "none", WebkitMaskImage: "none", opacity: 1, mixBlendMode: "normal",
+      left: `${-placement.x / placement.width * 100}%`, top: `${-placement.y / placement.height * 100}%`,
+      width: `${256 / placement.width * 100}%`, height: `${384 / placement.height * 100}%`,
+    }} /></span>
+  </span></>;
   if (placement) return <>{base}<span aria-hidden="true" data-chromatic-channel={channel}
     style={{ position: "absolute", inset: 0, width: "100%", height: "100%", ...style, pointerEvents: "none" }}>
     <span style={{ ...layer, inset: "auto",

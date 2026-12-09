@@ -81,8 +81,8 @@ const expeditions: Readonly<Record<string, MountExpeditionV153>> = {
     portrait: '/game/mobility/mounts/39_stoneback__3q_left.png',
     stages: [
       {
-        id: 'record-illegal-hunt', position: 3, label: 'Guet · établir la chasse illégale',
-        source: 'La fiche d’acquisition demande de sauver un troupeau d’une chasse illégale.',
+        id: 'record-illegal-hunt', position: 3, label: 'Guet · établir la chasse proscrite',
+        source: 'La fiche d’acquisition demande de sauver un troupeau d’une chasse proscrite.',
         options: [
           { id: 'relay-hunt-traces', label: 'Relever les filets fermés et transmettre l’alerte aux gardiens', ok: true, feedback: 'Les gardiens confirment le braconnage et protègent le guet.' },
           { id: 'rush-herd', label: 'Foncer au milieu du troupeau pour le faire déguerpir', ok: false, feedback: 'Les adultes se dispersent près des filets. Retour au guet.' },

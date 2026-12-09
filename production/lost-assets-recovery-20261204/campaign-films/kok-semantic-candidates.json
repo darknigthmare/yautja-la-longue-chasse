@@ -1,0 +1,1442 @@
+{
+  "schema": "yautja.kok-art-semantic-review.v1",
+  "sourceCommit": "03046b6866dbb6ee0c80bc61e87d85ea529525c2",
+  "candidateFiles": 139,
+  "candidateSubjects": 98,
+  "normalizedAliasRule": "lowercase, remove whitespace, hyphens, underscores and other non-alphanumeric; explicit Back Biter alias. Actor-prefix equipment identities compared to inventoryLoadouts and V0.5 filenames.",
+  "shaSearch": "all 414 physical files in V0.5, including duplicate runtime and JS asset mapping",
+  "v05WeaponFileClaim": {
+    "claimed": 52,
+    "actualTacticalObjectives": 52,
+    "actualInventoryEntries": 24,
+    "inventoryImagePaths": 0,
+    "weaponAssetBucketPresent": false,
+    "note": "52 in actual V0.5 docs refers to tactical objectives, not delivered weapon sprites. Retrieval summary claim contradicted by package."
+  },
+  "decisionCounts": {
+    "exclude-conservative-composite-successor": 12,
+    "exclude-renamed-newer-art": 2,
+    "exclude-retired-ui-or-chapter-cards": 59,
+    "exclude-conservative-event-successor": 10,
+    "recover-last-source-to-reference-gallery": 56
+  },
+  "rows": [
+    {
+      "id": "achievements",
+      "members": [
+        "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/ui-v030/achievements.png"
+      ],
+      "fileCount": 1,
+      "decision": "exclude-retired-ui-or-chapter-cards",
+      "successors": [
+        "dlc/killer-of-killers/v0.5.0/src/game-v050.js",
+        "dlc/killer-of-killers/v0.5.0/data/content-v050.json"
+      ],
+      "reason": "Current DOM controls / chapter scenes / records replace this historical interface role. Do not revive earlier interface or title cards.",
+      "normalizedNameMatches": [],
+      "shaMatchesAnywhereInV05": []
+    },
+    {
+      "id": "alert",
+      "members": [
+        "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/ui-v040/alert.svg"
+      ],
+      "fileCount": 1,
+      "decision": "exclude-retired-ui-or-chapter-cards",
+      "successors": [
+        "dlc/killer-of-killers/v0.5.0/src/game-v050.js",
+        "dlc/killer-of-killers/v0.5.0/data/content-v050.json"
+      ],
+      "reason": "Current DOM controls / chapter scenes / records replace this historical interface role. Do not revive earlier interface or title cards.",
+      "normalizedNameMatches": [],
+      "shaMatchesAnywhereInV05": []
+    },
+    {
+      "id": "arena_crowd",
+      "members": [
+        "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/props-v020/arena_crowd.png",
+        "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/props-v020/arena_crowd.svg"
+      ],
+      "fileCount": 2,
+      "decision": "exclude-conservative-composite-successor",
+      "successors": [
+        "dlc/killer-of-killers/v0.5.0/assets/backgrounds/arena.svg"
+      ],
+      "reason": "Existing V0.5 environment covers the visual subject. Conservative selection: old isolated schematic excluded; not asserted byte-equivalent.",
+      "normalizedNameMatches": [],
+      "shaMatchesAnywhereInV05": []
+    },
+    {
+      "id": "arena_gate",
+      "members": [
+        "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/props-v020/arena_gate.png",
+        "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/props-v020/arena_gate.svg"
+      ],
+      "fileCount": 2,
+      "decision": "exclude-conservative-composite-successor",
+      "successors": [
+        "dlc/killer-of-killers/v0.5.0/assets/backgrounds/arena.svg"
+      ],
+      "reason": "Existing V0.5 environment covers the visual subject. Conservative selection: old isolated schematic excluded; not asserted byte-equivalent.",
+      "normalizedNameMatches": [],
+      "shaMatchesAnywhereInV05": []
+    },
+    {
+      "id": "arena_weaponrack",
+      "members": [
+        "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/sprites-v020/arena_weaponrack.png",
+        "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/sprites-v020/arena_weaponrack.svg"
+      ],
+      "fileCount": 2,
+      "decision": "recover-last-source-to-reference-gallery",
+      "successors": [],
+      "reason": "No same subject file identified by normalized aliases, SHA across all V0.5 files, ASSET_DATA, or inventory. Some current code can operate this object, or actor art includes it, but no standalone visual source replaces this study.",
+      "normalizedNameMatches": [],
+      "shaMatchesAnywhereInV05": []
+    },
+    {
+      "id": "audio",
+      "members": [
+        "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/ui-v020/audio.svg"
+      ],
+      "fileCount": 1,
+      "decision": "exclude-retired-ui-or-chapter-cards",
+      "successors": [
+        "dlc/killer-of-killers/v0.5.0/src/game-v050.js",
+        "dlc/killer-of-killers/v0.5.0/data/content-v050.json"
+      ],
+      "reason": "Current DOM controls / chapter scenes / records replace this historical interface role. Do not revive earlier interface or title cards.",
+      "normalizedNameMatches": [],
+      "shaMatchesAnywhereInV05": []
+    },
+    {
+      "id": "back_biter",
+      "members": [
+        "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/props-v020/back_biter.png",
+        "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/props-v020/back_biter.svg"
+      ],
+      "fileCount": 2,
+      "decision": "exclude-renamed-newer-art",
+      "successors": [
+        "dlc/killer-of-killers/v0.5.0/assets/support/backbiter.png"
+      ],
+      "reason": "Same named creature, with native 4-frame support sheets in V0.5.",
+      "normalizedNameMatches": [
+        "dlc/killer-of-killers/v0.5.0/assets/support/backbiter.png"
+      ],
+      "shaMatchesAnywhereInV05": []
+    },
+    {
+      "id": "boss",
+      "members": [
+        "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/ui-v030/boss.png"
+      ],
+      "fileCount": 1,
+      "decision": "exclude-retired-ui-or-chapter-cards",
+      "successors": [
+        "dlc/killer-of-killers/v0.5.0/src/game-v050.js",
+        "dlc/killer-of-killers/v0.5.0/data/content-v050.json"
+      ],
+      "reason": "Current DOM controls / chapter scenes / records replace this historical interface role. Do not revive earlier interface or title cards.",
+      "normalizedNameMatches": [],
+      "shaMatchesAnywhereInV05": []
+    },
+    {
+      "id": "canon",
+      "members": [
+        "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/ui-v020/canon.svg"
+      ],
+      "fileCount": 1,
+      "decision": "exclude-retired-ui-or-chapter-cards",
+      "successors": [
+        "dlc/killer-of-killers/v0.5.0/src/game-v050.js",
+        "dlc/killer-of-killers/v0.5.0/data/content-v050.json"
+      ],
+      "reason": "Current DOM controls / chapter scenes / records replace this historical interface role. Do not revive earlier interface or title cards.",
+      "normalizedNameMatches": [],
+      "shaMatchesAnywhereInV05": []
+    },
+    {
+      "id": "carrier_deck",
+      "members": [
+        "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/props-v020/carrier_deck.png",
+        "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/props-v020/carrier_deck.svg"
+      ],
+      "fileCount": 2,
+      "decision": "exclude-conservative-composite-successor",
+      "successors": [
+        "dlc/killer-of-killers/v0.5.0/assets/backgrounds/uss_ranger.svg"
+      ],
+      "reason": "Existing V0.5 environment covers the visual subject. Conservative selection: old isolated schematic excluded; not asserted byte-equivalent.",
+      "normalizedNameMatches": [],
+      "shaMatchesAnywhereInV05": []
+    },
+    {
+      "id": "challenge",
+      "members": [
+        "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/ui-v040/challenge.svg"
+      ],
+      "fileCount": 1,
+      "decision": "exclude-retired-ui-or-chapter-cards",
+      "successors": [
+        "dlc/killer-of-killers/v0.5.0/src/game-v050.js",
+        "dlc/killer-of-killers/v0.5.0/data/content-v050.json"
+      ],
+      "reason": "Current DOM controls / chapter scenes / records replace this historical interface role. Do not revive earlier interface or title cards.",
+      "normalizedNameMatches": [],
+      "shaMatchesAnywhereInV05": []
+    },
+    {
+      "id": "challenge_arena",
+      "members": [
+        "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/ui-v040/challenge_arena.svg"
+      ],
+      "fileCount": 1,
+      "decision": "exclude-retired-ui-or-chapter-cards",
+      "successors": [
+        "dlc/killer-of-killers/v0.5.0/src/game-v050.js",
+        "dlc/killer-of-killers/v0.5.0/data/content-v050.json"
+      ],
+      "reason": "Current DOM controls / chapter scenes / records replace this historical interface role. Do not revive earlier interface or title cards.",
+      "normalizedNameMatches": [],
+      "shaMatchesAnywhereInV05": []
+    },
+    {
+      "id": "challenge_bullet",
+      "members": [
+        "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/ui-v040/challenge_bullet.svg"
+      ],
+      "fileCount": 1,
+      "decision": "exclude-retired-ui-or-chapter-cards",
+      "successors": [
+        "dlc/killer-of-killers/v0.5.0/src/game-v050.js",
+        "dlc/killer-of-killers/v0.5.0/data/content-v050.json"
+      ],
+      "reason": "Current DOM controls / chapter scenes / records replace this historical interface role. Do not revive earlier interface or title cards.",
+      "normalizedNameMatches": [],
+      "shaMatchesAnywhereInV05": []
+    },
+    {
+      "id": "challenge_shield",
+      "members": [
+        "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/ui-v040/challenge_shield.svg"
+      ],
+      "fileCount": 1,
+      "decision": "exclude-retired-ui-or-chapter-cards",
+      "successors": [
+        "dlc/killer-of-killers/v0.5.0/src/game-v050.js",
+        "dlc/killer-of-killers/v0.5.0/data/content-v050.json"
+      ],
+      "reason": "Current DOM controls / chapter scenes / records replace this historical interface role. Do not revive earlier interface or title cards.",
+      "normalizedNameMatches": [],
+      "shaMatchesAnywhereInV05": []
+    },
+    {
+      "id": "challenge_sword",
+      "members": [
+        "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/ui-v040/challenge_sword.svg"
+      ],
+      "fileCount": 1,
+      "decision": "exclude-retired-ui-or-chapter-cards",
+      "successors": [
+        "dlc/killer-of-killers/v0.5.0/src/game-v050.js",
+        "dlc/killer-of-killers/v0.5.0/data/content-v050.json"
+      ],
+      "reason": "Current DOM controls / chapter scenes / records replace this historical interface role. Do not revive earlier interface or title cards.",
+      "normalizedNameMatches": [],
+      "shaMatchesAnywhereInV05": []
+    },
+    {
+      "id": "chapter_h01",
+      "members": [
+        "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/ui-v040/chapter_h01.svg"
+      ],
+      "fileCount": 1,
+      "decision": "exclude-retired-ui-or-chapter-cards",
+      "successors": [
+        "dlc/killer-of-killers/v0.5.0/src/game-v050.js",
+        "dlc/killer-of-killers/v0.5.0/data/content-v050.json"
+      ],
+      "reason": "Current DOM controls / chapter scenes / records replace this historical interface role. Do not revive earlier interface or title cards.",
+      "normalizedNameMatches": [],
+      "shaMatchesAnywhereInV05": []
+    },
+    {
+      "id": "chapter_h02",
+      "members": [
+        "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/ui-v040/chapter_h02.svg"
+      ],
+      "fileCount": 1,
+      "decision": "exclude-retired-ui-or-chapter-cards",
+      "successors": [
+        "dlc/killer-of-killers/v0.5.0/src/game-v050.js",
+        "dlc/killer-of-killers/v0.5.0/data/content-v050.json"
+      ],
+      "reason": "Current DOM controls / chapter scenes / records replace this historical interface role. Do not revive earlier interface or title cards.",
+      "normalizedNameMatches": [],
+      "shaMatchesAnywhereInV05": []
+    },
+    {
+      "id": "chapter_h03",
+      "members": [
+        "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/ui-v040/chapter_h03.svg"
+      ],
+      "fileCount": 1,
+      "decision": "exclude-retired-ui-or-chapter-cards",
+      "successors": [
+        "dlc/killer-of-killers/v0.5.0/src/game-v050.js",
+        "dlc/killer-of-killers/v0.5.0/data/content-v050.json"
+      ],
+      "reason": "Current DOM controls / chapter scenes / records replace this historical interface role. Do not revive earlier interface or title cards.",
+      "normalizedNameMatches": [],
+      "shaMatchesAnywhereInV05": []
+    },
+    {
+      "id": "chapter_h04",
+      "members": [
+        "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/ui-v040/chapter_h04.svg"
+      ],
+      "fileCount": 1,
+      "decision": "exclude-retired-ui-or-chapter-cards",
+      "successors": [
+        "dlc/killer-of-killers/v0.5.0/src/game-v050.js",
+        "dlc/killer-of-killers/v0.5.0/data/content-v050.json"
+      ],
+      "reason": "Current DOM controls / chapter scenes / records replace this historical interface role. Do not revive earlier interface or title cards.",
+      "normalizedNameMatches": [],
+      "shaMatchesAnywhereInV05": []
+    },
+    {
+      "id": "chapter_h05",
+      "members": [
+        "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/ui-v040/chapter_h05.svg"
+      ],
+      "fileCount": 1,
+      "decision": "exclude-retired-ui-or-chapter-cards",
+      "successors": [
+        "dlc/killer-of-killers/v0.5.0/src/game-v050.js",
+        "dlc/killer-of-killers/v0.5.0/data/content-v050.json"
+      ],
+      "reason": "Current DOM controls / chapter scenes / records replace this historical interface role. Do not revive earlier interface or title cards.",
+      "normalizedNameMatches": [],
+      "shaMatchesAnywhereInV05": []
+    },
+    {
+      "id": "chapter_h06",
+      "members": [
+        "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/ui-v040/chapter_h06.svg"
+      ],
+      "fileCount": 1,
+      "decision": "exclude-retired-ui-or-chapter-cards",
+      "successors": [
+        "dlc/killer-of-killers/v0.5.0/src/game-v050.js",
+        "dlc/killer-of-killers/v0.5.0/data/content-v050.json"
+      ],
+      "reason": "Current DOM controls / chapter scenes / records replace this historical interface role. Do not revive earlier interface or title cards.",
+      "normalizedNameMatches": [],
+      "shaMatchesAnywhereInV05": []
+    },
+    {
+      "id": "chapter_h07",
+      "members": [
+        "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/ui-v040/chapter_h07.svg"
+      ],
+      "fileCount": 1,
+      "decision": "exclude-retired-ui-or-chapter-cards",
+      "successors": [
+        "dlc/killer-of-killers/v0.5.0/src/game-v050.js",
+        "dlc/killer-of-killers/v0.5.0/data/content-v050.json"
+      ],
+      "reason": "Current DOM controls / chapter scenes / records replace this historical interface role. Do not revive earlier interface or title cards.",
+      "normalizedNameMatches": [],
+      "shaMatchesAnywhereInV05": []
+    },
+    {
+      "id": "chapter_h08",
+      "members": [
+        "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/ui-v040/chapter_h08.svg"
+      ],
+      "fileCount": 1,
+      "decision": "exclude-retired-ui-or-chapter-cards",
+      "successors": [
+        "dlc/killer-of-killers/v0.5.0/src/game-v050.js",
+        "dlc/killer-of-killers/v0.5.0/data/content-v050.json"
+      ],
+      "reason": "Current DOM controls / chapter scenes / records replace this historical interface role. Do not revive earlier interface or title cards.",
+      "normalizedNameMatches": [],
+      "shaMatchesAnywhereInV05": []
+    },
+    {
+      "id": "chapter_h09",
+      "members": [
+        "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/ui-v040/chapter_h09.svg"
+      ],
+      "fileCount": 1,
+      "decision": "exclude-retired-ui-or-chapter-cards",
+      "successors": [
+        "dlc/killer-of-killers/v0.5.0/src/game-v050.js",
+        "dlc/killer-of-killers/v0.5.0/data/content-v050.json"
+      ],
+      "reason": "Current DOM controls / chapter scenes / records replace this historical interface role. Do not revive earlier interface or title cards.",
+      "normalizedNameMatches": [],
+      "shaMatchesAnywhereInV05": []
+    },
+    {
+      "id": "chapter_h10",
+      "members": [
+        "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/ui-v040/chapter_h10.svg"
+      ],
+      "fileCount": 1,
+      "decision": "exclude-retired-ui-or-chapter-cards",
+      "successors": [
+        "dlc/killer-of-killers/v0.5.0/src/game-v050.js",
+        "dlc/killer-of-killers/v0.5.0/data/content-v050.json"
+      ],
+      "reason": "Current DOM controls / chapter scenes / records replace this historical interface role. Do not revive earlier interface or title cards.",
+      "normalizedNameMatches": [],
+      "shaMatchesAnywhereInV05": []
+    },
+    {
+      "id": "chapter_h11",
+      "members": [
+        "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/ui-v040/chapter_h11.svg"
+      ],
+      "fileCount": 1,
+      "decision": "exclude-retired-ui-or-chapter-cards",
+      "successors": [
+        "dlc/killer-of-killers/v0.5.0/src/game-v050.js",
+        "dlc/killer-of-killers/v0.5.0/data/content-v050.json"
+      ],
+      "reason": "Current DOM controls / chapter scenes / records replace this historical interface role. Do not revive earlier interface or title cards.",
+      "normalizedNameMatches": [],
+      "shaMatchesAnywhereInV05": []
+    },
+    {
+      "id": "chapter_h12",
+      "members": [
+        "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/ui-v040/chapter_h12.svg"
+      ],
+      "fileCount": 1,
+      "decision": "exclude-retired-ui-or-chapter-cards",
+      "successors": [
+        "dlc/killer-of-killers/v0.5.0/src/game-v050.js",
+        "dlc/killer-of-killers/v0.5.0/data/content-v050.json"
+      ],
+      "reason": "Current DOM controls / chapter scenes / records replace this historical interface role. Do not revive earlier interface or title cards.",
+      "normalizedNameMatches": [],
+      "shaMatchesAnywhereInV05": []
+    },
+    {
+      "id": "chapter_h13",
+      "members": [
+        "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/ui-v040/chapter_h13.svg"
+      ],
+      "fileCount": 1,
+      "decision": "exclude-retired-ui-or-chapter-cards",
+      "successors": [
+        "dlc/killer-of-killers/v0.5.0/src/game-v050.js",
+        "dlc/killer-of-killers/v0.5.0/data/content-v050.json"
+      ],
+      "reason": "Current DOM controls / chapter scenes / records replace this historical interface role. Do not revive earlier interface or title cards.",
+      "normalizedNameMatches": [],
+      "shaMatchesAnywhereInV05": []
+    },
+    {
+      "id": "chapter_h14",
+      "members": [
+        "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/ui-v040/chapter_h14.svg"
+      ],
+      "fileCount": 1,
+      "decision": "exclude-retired-ui-or-chapter-cards",
+      "successors": [
+        "dlc/killer-of-killers/v0.5.0/src/game-v050.js",
+        "dlc/killer-of-killers/v0.5.0/data/content-v050.json"
+      ],
+      "reason": "Current DOM controls / chapter scenes / records replace this historical interface role. Do not revive earlier interface or title cards.",
+      "normalizedNameMatches": [],
+      "shaMatchesAnywhereInV05": []
+    },
+    {
+      "id": "chapter_h15",
+      "members": [
+        "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/ui-v040/chapter_h15.svg"
+      ],
+      "fileCount": 1,
+      "decision": "exclude-retired-ui-or-chapter-cards",
+      "successors": [
+        "dlc/killer-of-killers/v0.5.0/src/game-v050.js",
+        "dlc/killer-of-killers/v0.5.0/data/content-v050.json"
+      ],
+      "reason": "Current DOM controls / chapter scenes / records replace this historical interface role. Do not revive earlier interface or title cards.",
+      "normalizedNameMatches": [],
+      "shaMatchesAnywhereInV05": []
+    },
+    {
+      "id": "chapter_h16",
+      "members": [
+        "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/ui-v040/chapter_h16.svg"
+      ],
+      "fileCount": 1,
+      "decision": "exclude-retired-ui-or-chapter-cards",
+      "successors": [
+        "dlc/killer-of-killers/v0.5.0/src/game-v050.js",
+        "dlc/killer-of-killers/v0.5.0/data/content-v050.json"
+      ],
+      "reason": "Current DOM controls / chapter scenes / records replace this historical interface role. Do not revive earlier interface or title cards.",
+      "normalizedNameMatches": [],
+      "shaMatchesAnywhereInV05": []
+    },
+    {
+      "id": "chapter_h17",
+      "members": [
+        "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/ui-v040/chapter_h17.svg"
+      ],
+      "fileCount": 1,
+      "decision": "exclude-retired-ui-or-chapter-cards",
+      "successors": [
+        "dlc/killer-of-killers/v0.5.0/src/game-v050.js",
+        "dlc/killer-of-killers/v0.5.0/data/content-v050.json"
+      ],
+      "reason": "Current DOM controls / chapter scenes / records replace this historical interface role. Do not revive earlier interface or title cards.",
+      "normalizedNameMatches": [],
+      "shaMatchesAnywhereInV05": []
+    },
+    {
+      "id": "chapter_h18",
+      "members": [
+        "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/ui-v040/chapter_h18.svg"
+      ],
+      "fileCount": 1,
+      "decision": "exclude-retired-ui-or-chapter-cards",
+      "successors": [
+        "dlc/killer-of-killers/v0.5.0/src/game-v050.js",
+        "dlc/killer-of-killers/v0.5.0/data/content-v050.json"
+      ],
+      "reason": "Current DOM controls / chapter scenes / records replace this historical interface role. Do not revive earlier interface or title cards.",
+      "normalizedNameMatches": [],
+      "shaMatchesAnywhereInV05": []
+    },
+    {
+      "id": "chapter_h19",
+      "members": [
+        "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/ui-v040/chapter_h19.svg"
+      ],
+      "fileCount": 1,
+      "decision": "exclude-retired-ui-or-chapter-cards",
+      "successors": [
+        "dlc/killer-of-killers/v0.5.0/src/game-v050.js",
+        "dlc/killer-of-killers/v0.5.0/data/content-v050.json"
+      ],
+      "reason": "Current DOM controls / chapter scenes / records replace this historical interface role. Do not revive earlier interface or title cards.",
+      "normalizedNameMatches": [],
+      "shaMatchesAnywhereInV05": []
+    },
+    {
+      "id": "chapter_h20",
+      "members": [
+        "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/ui-v040/chapter_h20.svg"
+      ],
+      "fileCount": 1,
+      "decision": "exclude-retired-ui-or-chapter-cards",
+      "successors": [
+        "dlc/killer-of-killers/v0.5.0/src/game-v050.js",
+        "dlc/killer-of-killers/v0.5.0/data/content-v050.json"
+      ],
+      "reason": "Current DOM controls / chapter scenes / records replace this historical interface role. Do not revive earlier interface or title cards.",
+      "normalizedNameMatches": [],
+      "shaMatchesAnywhereInV05": []
+    },
+    {
+      "id": "chapter_p01",
+      "members": [
+        "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/ui-v040/chapter_p01.svg"
+      ],
+      "fileCount": 1,
+      "decision": "exclude-retired-ui-or-chapter-cards",
+      "successors": [
+        "dlc/killer-of-killers/v0.5.0/src/game-v050.js",
+        "dlc/killer-of-killers/v0.5.0/data/content-v050.json"
+      ],
+      "reason": "Current DOM controls / chapter scenes / records replace this historical interface role. Do not revive earlier interface or title cards.",
+      "normalizedNameMatches": [],
+      "shaMatchesAnywhereInV05": []
+    },
+    {
+      "id": "chapter_p02",
+      "members": [
+        "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/ui-v040/chapter_p02.svg"
+      ],
+      "fileCount": 1,
+      "decision": "exclude-retired-ui-or-chapter-cards",
+      "successors": [
+        "dlc/killer-of-killers/v0.5.0/src/game-v050.js",
+        "dlc/killer-of-killers/v0.5.0/data/content-v050.json"
+      ],
+      "reason": "Current DOM controls / chapter scenes / records replace this historical interface role. Do not revive earlier interface or title cards.",
+      "normalizedNameMatches": [],
+      "shaMatchesAnywhereInV05": []
+    },
+    {
+      "id": "chapter_p03",
+      "members": [
+        "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/ui-v040/chapter_p03.svg"
+      ],
+      "fileCount": 1,
+      "decision": "exclude-retired-ui-or-chapter-cards",
+      "successors": [
+        "dlc/killer-of-killers/v0.5.0/src/game-v050.js",
+        "dlc/killer-of-killers/v0.5.0/data/content-v050.json"
+      ],
+      "reason": "Current DOM controls / chapter scenes / records replace this historical interface role. Do not revive earlier interface or title cards.",
+      "normalizedNameMatches": [],
+      "shaMatchesAnywhereInV05": []
+    },
+    {
+      "id": "chapter_p04",
+      "members": [
+        "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/ui-v040/chapter_p04.svg"
+      ],
+      "fileCount": 1,
+      "decision": "exclude-retired-ui-or-chapter-cards",
+      "successors": [
+        "dlc/killer-of-killers/v0.5.0/src/game-v050.js",
+        "dlc/killer-of-killers/v0.5.0/data/content-v050.json"
+      ],
+      "reason": "Current DOM controls / chapter scenes / records replace this historical interface role. Do not revive earlier interface or title cards.",
+      "normalizedNameMatches": [],
+      "shaMatchesAnywhereInV05": []
+    },
+    {
+      "id": "chapter_p05",
+      "members": [
+        "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/ui-v040/chapter_p05.svg"
+      ],
+      "fileCount": 1,
+      "decision": "exclude-retired-ui-or-chapter-cards",
+      "successors": [
+        "dlc/killer-of-killers/v0.5.0/src/game-v050.js",
+        "dlc/killer-of-killers/v0.5.0/data/content-v050.json"
+      ],
+      "reason": "Current DOM controls / chapter scenes / records replace this historical interface role. Do not revive earlier interface or title cards.",
+      "normalizedNameMatches": [],
+      "shaMatchesAnywhereInV05": []
+    },
+    {
+      "id": "chapter_p06",
+      "members": [
+        "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/ui-v040/chapter_p06.svg"
+      ],
+      "fileCount": 1,
+      "decision": "exclude-retired-ui-or-chapter-cards",
+      "successors": [
+        "dlc/killer-of-killers/v0.5.0/src/game-v050.js",
+        "dlc/killer-of-killers/v0.5.0/data/content-v050.json"
+      ],
+      "reason": "Current DOM controls / chapter scenes / records replace this historical interface role. Do not revive earlier interface or title cards.",
+      "normalizedNameMatches": [],
+      "shaMatchesAnywhereInV05": []
+    },
+    {
+      "id": "checkpoint",
+      "members": [
+        "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/ui-v030/checkpoint.png"
+      ],
+      "fileCount": 1,
+      "decision": "exclude-retired-ui-or-chapter-cards",
+      "successors": [
+        "dlc/killer-of-killers/v0.5.0/src/game-v050.js",
+        "dlc/killer-of-killers/v0.5.0/data/content-v050.json"
+      ],
+      "reason": "Current DOM controls / chapter scenes / records replace this historical interface role. Do not revive earlier interface or title cards.",
+      "normalizedNameMatches": [],
+      "shaMatchesAnywhereInV05": []
+    },
+    {
+      "id": "codex",
+      "members": [
+        "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/ui-v020/codex.svg"
+      ],
+      "fileCount": 1,
+      "decision": "exclude-retired-ui-or-chapter-cards",
+      "successors": [
+        "dlc/killer-of-killers/v0.5.0/src/game-v050.js",
+        "dlc/killer-of-killers/v0.5.0/data/content-v050.json"
+      ],
+      "reason": "Current DOM controls / chapter scenes / records replace this historical interface role. Do not revive earlier interface or title cards.",
+      "normalizedNameMatches": [],
+      "shaMatchesAnywhereInV05": []
+    },
+    {
+      "id": "command",
+      "members": [
+        "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/ui-v040/command.svg"
+      ],
+      "fileCount": 1,
+      "decision": "exclude-retired-ui-or-chapter-cards",
+      "successors": [
+        "dlc/killer-of-killers/v0.5.0/src/game-v050.js",
+        "dlc/killer-of-killers/v0.5.0/data/content-v050.json"
+      ],
+      "reason": "Current DOM controls / chapter scenes / records replace this historical interface role. Do not revive earlier interface or title cards.",
+      "normalizedNameMatches": [],
+      "shaMatchesAnywhereInV05": []
+    },
+    {
+      "id": "companion",
+      "members": [
+        "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/ui-v030/companion.png"
+      ],
+      "fileCount": 1,
+      "decision": "exclude-retired-ui-or-chapter-cards",
+      "successors": [
+        "dlc/killer-of-killers/v0.5.0/src/game-v050.js",
+        "dlc/killer-of-killers/v0.5.0/data/content-v050.json"
+      ],
+      "reason": "Current DOM controls / chapter scenes / records replace this historical interface role. Do not revive earlier interface or title cards.",
+      "normalizedNameMatches": [],
+      "shaMatchesAnywhereInV05": []
+    },
+    {
+      "id": "crop_circle",
+      "members": [
+        "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/props-v020/crop_circle.png",
+        "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/props-v020/crop_circle.svg"
+      ],
+      "fileCount": 2,
+      "decision": "recover-last-source-to-reference-gallery",
+      "successors": [],
+      "reason": "No same subject file identified by normalized aliases, SHA across all V0.5 files, ASSET_DATA, or inventory. Some current code can operate this object, or actor art includes it, but no standalone visual source replaces this study.",
+      "normalizedNameMatches": [],
+      "shaMatchesAnywhereInV05": []
+    },
+    {
+      "id": "cryo_pod",
+      "members": [
+        "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/props-v020/cryo_pod.png",
+        "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/props-v020/cryo_pod.svg"
+      ],
+      "fileCount": 2,
+      "decision": "exclude-conservative-composite-successor",
+      "successors": [
+        "dlc/killer-of-killers/v0.5.0/assets/backgrounds/cryo_vault.svg"
+      ],
+      "reason": "Existing V0.5 environment covers the visual subject. Conservative selection: old isolated schematic excluded; not asserted byte-equivalent.",
+      "normalizedNameMatches": [],
+      "shaMatchesAnywhereInV05": []
+    },
+    {
+      "id": "cyborg_harpoon",
+      "members": [
+        "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/sprites-v020/cyborg_harpoon.png",
+        "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/sprites-v020/cyborg_harpoon.svg"
+      ],
+      "fileCount": 2,
+      "decision": "exclude-conservative-event-successor",
+      "successors": [
+        "dlc/killer-of-killers/v0.5.0/assets/events/harpoon_attack.png"
+      ],
+      "reason": "Existing V0.5 named event has this visual subject. Conservative selection: old schematic excluded; event image is not advertised as a new independent weapon sprite.",
+      "normalizedNameMatches": [],
+      "shaMatchesAnywhereInV05": []
+    },
+    {
+      "id": "cyborg_lash",
+      "members": [
+        "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/sprites-v020/cyborg_lash.png",
+        "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/sprites-v020/cyborg_lash.svg"
+      ],
+      "fileCount": 2,
+      "decision": "recover-last-source-to-reference-gallery",
+      "successors": [],
+      "reason": "No same subject file identified by normalized aliases, SHA across all V0.5 files, ASSET_DATA, or inventory. Some current code can operate this object, or actor art includes it, but no standalone visual source replaces this study.",
+      "normalizedNameMatches": [],
+      "shaMatchesAnywhereInV05": []
+    },
+    {
+      "id": "cyborg_net",
+      "members": [
+        "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/sprites-v020/cyborg_net.png",
+        "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/sprites-v020/cyborg_net.svg"
+      ],
+      "fileCount": 2,
+      "decision": "exclude-conservative-event-successor",
+      "successors": [
+        "dlc/killer-of-killers/v0.5.0/assets/events/net_attack.png"
+      ],
+      "reason": "Existing V0.5 named event has this visual subject. Conservative selection: old schematic excluded; event image is not advertised as a new independent weapon sprite.",
+      "normalizedNameMatches": [],
+      "shaMatchesAnywhereInV05": []
+    },
+    {
+      "id": "explosive_collar",
+      "members": [
+        "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/sprites-v020/explosive_collar.png",
+        "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/sprites-v020/explosive_collar.svg"
+      ],
+      "fileCount": 2,
+      "decision": "exclude-conservative-event-successor",
+      "successors": [
+        "dlc/killer-of-killers/v0.5.0/assets/events/collar_disable.png"
+      ],
+      "reason": "Existing V0.5 named event has this visual subject. Conservative selection: old schematic excluded; event image is not advertised as a new independent weapon sprite.",
+      "normalizedNameMatches": [],
+      "shaMatchesAnywhereInV05": []
+    },
+    {
+      "id": "film",
+      "members": [
+        "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/ui-v020/film.svg"
+      ],
+      "fileCount": 1,
+      "decision": "exclude-retired-ui-or-chapter-cards",
+      "successors": [
+        "dlc/killer-of-killers/v0.5.0/src/game-v050.js",
+        "dlc/killer-of-killers/v0.5.0/data/content-v050.json"
+      ],
+      "reason": "Current DOM controls / chapter scenes / records replace this historical interface role. Do not revive earlier interface or title cards.",
+      "normalizedNameMatches": [],
+      "shaMatchesAnywhereInV05": []
+    },
+    {
+      "id": "flak_battery",
+      "members": [
+        "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/props-v020/flak_battery.png",
+        "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/props-v020/flak_battery.svg"
+      ],
+      "fileCount": 2,
+      "decision": "recover-last-source-to-reference-gallery",
+      "successors": [],
+      "reason": "No same subject file identified by normalized aliases, SHA across all V0.5 files, ASSET_DATA, or inventory. Some current code can operate this object, or actor art includes it, but no standalone visual source replaces this study.",
+      "normalizedNameMatches": [],
+      "shaMatchesAnywhereInV05": []
+    },
+    {
+      "id": "gallery",
+      "members": [
+        "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/ui-v030/gallery.png"
+      ],
+      "fileCount": 1,
+      "decision": "exclude-retired-ui-or-chapter-cards",
+      "successors": [
+        "dlc/killer-of-killers/v0.5.0/src/game-v050.js",
+        "dlc/killer-of-killers/v0.5.0/data/content-v050.json"
+      ],
+      "reason": "Current DOM controls / chapter scenes / records replace this historical interface role. Do not revive earlier interface or title cards.",
+      "normalizedNameMatches": [],
+      "shaMatchesAnywhereInV05": []
+    },
+    {
+      "id": "ghost",
+      "members": [
+        "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/ui-v040/ghost.svg"
+      ],
+      "fileCount": 1,
+      "decision": "exclude-retired-ui-or-chapter-cards",
+      "successors": [
+        "dlc/killer-of-killers/v0.5.0/src/game-v050.js",
+        "dlc/killer-of-killers/v0.5.0/data/content-v050.json"
+      ],
+      "reason": "Current DOM controls / chapter scenes / records replace this historical interface role. Do not revive earlier interface or title cards.",
+      "normalizedNameMatches": [],
+      "shaMatchesAnywhereInV05": []
+    },
+    {
+      "id": "grendel_shock",
+      "members": [
+        "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/sprites-v020/grendel_shock.png",
+        "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/sprites-v020/grendel_shock.svg"
+      ],
+      "fileCount": 2,
+      "decision": "recover-last-source-to-reference-gallery",
+      "successors": [],
+      "reason": "No same subject file identified by normalized aliases, SHA across all V0.5 files, ASSET_DATA, or inventory. Some current code can operate this object, or actor art includes it, but no standalone visual source replaces this study.",
+      "normalizedNameMatches": [],
+      "shaMatchesAnywhereInV05": []
+    },
+    {
+      "id": "honor",
+      "members": [
+        "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/ui-v040/honor.svg"
+      ],
+      "fileCount": 1,
+      "decision": "exclude-retired-ui-or-chapter-cards",
+      "successors": [
+        "dlc/killer-of-killers/v0.5.0/src/game-v050.js",
+        "dlc/killer-of-killers/v0.5.0/data/content-v050.json"
+      ],
+      "reason": "Current DOM controls / chapter scenes / records replace this historical interface role. Do not revive earlier interface or title cards.",
+      "normalizedNameMatches": [],
+      "shaMatchesAnywhereInV05": []
+    },
+    {
+      "id": "hoverbike",
+      "members": [
+        "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/sprites-v020/hoverbike.png",
+        "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/sprites-v020/hoverbike.svg"
+      ],
+      "fileCount": 2,
+      "decision": "recover-last-source-to-reference-gallery",
+      "successors": [],
+      "reason": "No same subject file identified by normalized aliases, SHA across all V0.5 files, ASSET_DATA, or inventory. Some current code can operate this object, or actor art includes it, but no standalone visual source replaces this study.",
+      "normalizedNameMatches": [],
+      "shaMatchesAnywhereInV05": []
+    },
+    {
+      "id": "hunter",
+      "members": [
+        "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/ui-v020/hunter.svg"
+      ],
+      "fileCount": 1,
+      "decision": "exclude-retired-ui-or-chapter-cards",
+      "successors": [
+        "dlc/killer-of-killers/v0.5.0/src/game-v050.js",
+        "dlc/killer-of-killers/v0.5.0/data/content-v050.json"
+      ],
+      "reason": "Current DOM controls / chapter scenes / records replace this historical interface role. Do not revive earlier interface or title cards.",
+      "normalizedNameMatches": [],
+      "shaMatchesAnywhereInV05": []
+    },
+    {
+      "id": "inventory",
+      "members": [
+        "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/ui-v030/inventory.png"
+      ],
+      "fileCount": 1,
+      "decision": "exclude-retired-ui-or-chapter-cards",
+      "successors": [
+        "dlc/killer-of-killers/v0.5.0/src/game-v050.js",
+        "dlc/killer-of-killers/v0.5.0/data/content-v050.json"
+      ],
+      "reason": "Current DOM controls / chapter scenes / records replace this historical interface role. Do not revive earlier interface or title cards.",
+      "normalizedNameMatches": [],
+      "shaMatchesAnywhereInV05": []
+    },
+    {
+      "id": "japan_bamboo",
+      "members": [
+        "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/props-v020/japan_bamboo.png",
+        "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/props-v020/japan_bamboo.svg"
+      ],
+      "fileCount": 2,
+      "decision": "recover-last-source-to-reference-gallery",
+      "successors": [],
+      "reason": "No same subject file identified by normalized aliases, SHA across all V0.5 files, ASSET_DATA, or inventory. Some current code can operate this object, or actor art includes it, but no standalone visual source replaces this study.",
+      "normalizedNameMatches": [],
+      "shaMatchesAnywhereInV05": []
+    },
+    {
+      "id": "japan_bridge",
+      "members": [
+        "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/props-v020/japan_bridge.png",
+        "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/props-v020/japan_bridge.svg"
+      ],
+      "fileCount": 2,
+      "decision": "exclude-conservative-composite-successor",
+      "successors": [
+        "dlc/killer-of-killers/v0.5.0/assets/backgrounds/kawakami_day.svg"
+      ],
+      "reason": "Existing V0.5 environment covers the visual subject. Conservative selection: old isolated schematic excluded; not asserted byte-equivalent.",
+      "normalizedNameMatches": [],
+      "shaMatchesAnywhereInV05": []
+    },
+    {
+      "id": "japan_torii",
+      "members": [
+        "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/props-v020/japan_torii.png",
+        "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/props-v020/japan_torii.svg"
+      ],
+      "fileCount": 2,
+      "decision": "recover-last-source-to-reference-gallery",
+      "successors": [],
+      "reason": "No same subject file identified by normalized aliases, SHA across all V0.5 files, ASSET_DATA, or inventory. Some current code can operate this object, or actor art includes it, but no standalone visual source replaces this study.",
+      "normalizedNameMatches": [],
+      "shaMatchesAnywhereInV05": []
+    },
+    {
+      "id": "kenji_katana",
+      "members": [
+        "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/sprites-v020/kenji_katana.png",
+        "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/sprites-v020/kenji_katana.svg"
+      ],
+      "fileCount": 2,
+      "decision": "recover-last-source-to-reference-gallery",
+      "successors": [],
+      "reason": "No same subject file identified by normalized aliases, SHA across all V0.5 files, ASSET_DATA, or inventory. Some current code can operate this object, or actor art includes it, but no standalone visual source replaces this study.",
+      "normalizedNameMatches": [],
+      "shaMatchesAnywhereInV05": []
+    },
+    {
+      "id": "map",
+      "members": [
+        "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/ui-v020/map.svg"
+      ],
+      "fileCount": 1,
+      "decision": "exclude-retired-ui-or-chapter-cards",
+      "successors": [
+        "dlc/killer-of-killers/v0.5.0/src/game-v050.js",
+        "dlc/killer-of-killers/v0.5.0/data/content-v050.json"
+      ],
+      "reason": "Current DOM controls / chapter scenes / records replace this historical interface role. Do not revive earlier interface or title cards.",
+      "normalizedNameMatches": [],
+      "shaMatchesAnywhereInV05": []
+    },
+    {
+      "id": "medal_bronze",
+      "members": [
+        "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/ui-v040/medal_bronze.svg"
+      ],
+      "fileCount": 1,
+      "decision": "exclude-retired-ui-or-chapter-cards",
+      "successors": [
+        "dlc/killer-of-killers/v0.5.0/src/game-v050.js",
+        "dlc/killer-of-killers/v0.5.0/data/content-v050.json"
+      ],
+      "reason": "Current DOM controls / chapter scenes / records replace this historical interface role. Do not revive earlier interface or title cards.",
+      "normalizedNameMatches": [],
+      "shaMatchesAnywhereInV05": []
+    },
+    {
+      "id": "medal_gold",
+      "members": [
+        "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/ui-v040/medal_gold.svg"
+      ],
+      "fileCount": 1,
+      "decision": "exclude-retired-ui-or-chapter-cards",
+      "successors": [
+        "dlc/killer-of-killers/v0.5.0/src/game-v050.js",
+        "dlc/killer-of-killers/v0.5.0/data/content-v050.json"
+      ],
+      "reason": "Current DOM controls / chapter scenes / records replace this historical interface role. Do not revive earlier interface or title cards.",
+      "normalizedNameMatches": [],
+      "shaMatchesAnywhereInV05": []
+    },
+    {
+      "id": "medal_silver",
+      "members": [
+        "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/ui-v040/medal_silver.svg"
+      ],
+      "fileCount": 1,
+      "decision": "exclude-retired-ui-or-chapter-cards",
+      "successors": [
+        "dlc/killer-of-killers/v0.5.0/src/game-v050.js",
+        "dlc/killer-of-killers/v0.5.0/data/content-v050.json"
+      ],
+      "reason": "Current DOM controls / chapter scenes / records replace this historical interface role. Do not revive earlier interface or title cards.",
+      "normalizedNameMatches": [],
+      "shaMatchesAnywhereInV05": []
+    },
+    {
+      "id": "mirror",
+      "members": [
+        "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/ui-v020/mirror.svg",
+        "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/ui-v030/mirror.png"
+      ],
+      "fileCount": 2,
+      "decision": "exclude-retired-ui-or-chapter-cards",
+      "successors": [
+        "dlc/killer-of-killers/v0.5.0/src/game-v050.js",
+        "dlc/killer-of-killers/v0.5.0/data/content-v050.json"
+      ],
+      "reason": "Current DOM controls / chapter scenes / records replace this historical interface role. Do not revive earlier interface or title cards.",
+      "normalizedNameMatches": [],
+      "shaMatchesAnywhereInV05": []
+    },
+    {
+      "id": "noise",
+      "members": [
+        "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/ui-v040/noise.svg"
+      ],
+      "fileCount": 1,
+      "decision": "exclude-retired-ui-or-chapter-cards",
+      "successors": [
+        "dlc/killer-of-killers/v0.5.0/src/game-v050.js",
+        "dlc/killer-of-killers/v0.5.0/data/content-v050.json"
+      ],
+      "reason": "Current DOM controls / chapter scenes / records replace this historical interface role. Do not revive earlier interface or title cards.",
+      "normalizedNameMatches": [],
+      "shaMatchesAnywhereInV05": []
+    },
+    {
+      "id": "oni_chainwhip",
+      "members": [
+        "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/sprites-v020/oni_chainwhip.png",
+        "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/sprites-v020/oni_chainwhip.svg"
+      ],
+      "fileCount": 2,
+      "decision": "exclude-conservative-event-successor",
+      "successors": [
+        "dlc/killer-of-killers/v0.5.0/assets/events/chain_whip.png"
+      ],
+      "reason": "Existing V0.5 named event has this visual subject. Conservative selection: old schematic excluded; event image is not advertised as a new independent weapon sprite.",
+      "normalizedNameMatches": [],
+      "shaMatchesAnywhereInV05": []
+    },
+    {
+      "id": "oni_combistick",
+      "members": [
+        "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/sprites-v020/oni_combistick.png",
+        "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/sprites-v020/oni_combistick.svg"
+      ],
+      "fileCount": 2,
+      "decision": "recover-last-source-to-reference-gallery",
+      "successors": [],
+      "reason": "No same subject file identified by normalized aliases, SHA across all V0.5 files, ASSET_DATA, or inventory. Some current code can operate this object, or actor art includes it, but no standalone visual source replaces this study.",
+      "normalizedNameMatches": [],
+      "shaMatchesAnywhereInV05": []
+    },
+    {
+      "id": "oni_mine",
+      "members": [
+        "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/sprites-v020/oni_mine.png",
+        "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/sprites-v020/oni_mine.svg"
+      ],
+      "fileCount": 2,
+      "decision": "recover-last-source-to-reference-gallery",
+      "successors": [],
+      "reason": "No same subject file identified by normalized aliases, SHA across all V0.5 files, ASSET_DATA, or inventory. Some current code can operate this object, or actor art includes it, but no standalone visual source replaces this study.",
+      "normalizedNameMatches": [],
+      "shaMatchesAnywhereInV05": []
+    },
+    {
+      "id": "patrol",
+      "members": [
+        "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/ui-v040/patrol.svg"
+      ],
+      "fileCount": 1,
+      "decision": "exclude-retired-ui-or-chapter-cards",
+      "successors": [
+        "dlc/killer-of-killers/v0.5.0/src/game-v050.js",
+        "dlc/killer-of-killers/v0.5.0/data/content-v050.json"
+      ],
+      "reason": "Current DOM controls / chapter scenes / records replace this historical interface role. Do not revive earlier interface or title cards.",
+      "normalizedNameMatches": [],
+      "shaMatchesAnywhereInV05": []
+    },
+    {
+      "id": "reconstruction",
+      "members": [
+        "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/ui-v020/reconstruction.svg"
+      ],
+      "fileCount": 1,
+      "decision": "exclude-retired-ui-or-chapter-cards",
+      "successors": [
+        "dlc/killer-of-killers/v0.5.0/src/game-v050.js",
+        "dlc/killer-of-killers/v0.5.0/data/content-v050.json"
+      ],
+      "reason": "Current DOM controls / chapter scenes / records replace this historical interface role. Do not revive earlier interface or title cards.",
+      "normalizedNameMatches": [],
+      "shaMatchesAnywhereInV05": []
+    },
+    {
+      "id": "samurai_armor",
+      "members": [
+        "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/props-v020/samurai_armor.png",
+        "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/props-v020/samurai_armor.svg"
+      ],
+      "fileCount": 2,
+      "decision": "recover-last-source-to-reference-gallery",
+      "successors": [],
+      "reason": "No same subject file identified by normalized aliases, SHA across all V0.5 files, ASSET_DATA, or inventory. Some current code can operate this object, or actor art includes it, but no standalone visual source replaces this study.",
+      "normalizedNameMatches": [],
+      "shaMatchesAnywhereInV05": []
+    },
+    {
+      "id": "save",
+      "members": [
+        "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/ui-v030/save.png"
+      ],
+      "fileCount": 1,
+      "decision": "exclude-retired-ui-or-chapter-cards",
+      "successors": [
+        "dlc/killer-of-killers/v0.5.0/src/game-v050.js",
+        "dlc/killer-of-killers/v0.5.0/data/content-v050.json"
+      ],
+      "reason": "Current DOM controls / chapter scenes / records replace this historical interface role. Do not revive earlier interface or title cards.",
+      "normalizedNameMatches": [],
+      "shaMatchesAnywhereInV05": []
+    },
+    {
+      "id": "scene",
+      "members": [
+        "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/ui-v030/scene.png"
+      ],
+      "fileCount": 1,
+      "decision": "exclude-retired-ui-or-chapter-cards",
+      "successors": [
+        "dlc/killer-of-killers/v0.5.0/src/game-v050.js",
+        "dlc/killer-of-killers/v0.5.0/data/content-v050.json"
+      ],
+      "reason": "Current DOM controls / chapter scenes / records replace this historical interface role. Do not revive earlier interface or title cards.",
+      "normalizedNameMatches": [],
+      "shaMatchesAnywhereInV05": []
+    },
+    {
+      "id": "scout_ship",
+      "members": [
+        "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/props-v020/scout_ship.png",
+        "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/props-v020/scout_ship.svg"
+      ],
+      "fileCount": 2,
+      "decision": "recover-last-source-to-reference-gallery",
+      "successors": [],
+      "reason": "No same subject file identified by normalized aliases, SHA across all V0.5 files, ASSET_DATA, or inventory. Some current code can operate this object, or actor art includes it, but no standalone visual source replaces this study.",
+      "normalizedNameMatches": [],
+      "shaMatchesAnywhereInV05": []
+    },
+    {
+      "id": "security_drone",
+      "members": [
+        "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/props-v020/security_drone.png",
+        "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/props-v020/security_drone.svg"
+      ],
+      "fileCount": 2,
+      "decision": "recover-last-source-to-reference-gallery",
+      "successors": [],
+      "reason": "No same subject file identified by normalized aliases, SHA across all V0.5 files, ASSET_DATA, or inventory. Some current code can operate this object, or actor art includes it, but no standalone visual source replaces this study.",
+      "normalizedNameMatches": [],
+      "shaMatchesAnywhereInV05": []
+    },
+    {
+      "id": "snow_palisade",
+      "members": [
+        "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/props-v020/snow_palisade.png",
+        "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/props-v020/snow_palisade.svg"
+      ],
+      "fileCount": 2,
+      "decision": "exclude-conservative-composite-successor",
+      "successors": [
+        "dlc/killer-of-killers/v0.5.0/assets/backgrounds/zoran_fortress.svg"
+      ],
+      "reason": "Existing V0.5 environment covers the visual subject. Conservative selection: old isolated schematic excluded; not asserted byte-equivalent.",
+      "normalizedNameMatches": [],
+      "shaMatchesAnywhereInV05": []
+    },
+    {
+      "id": "stats",
+      "members": [
+        "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/ui-v040/stats.svg"
+      ],
+      "fileCount": 1,
+      "decision": "exclude-retired-ui-or-chapter-cards",
+      "successors": [
+        "dlc/killer-of-killers/v0.5.0/src/game-v050.js",
+        "dlc/killer-of-killers/v0.5.0/data/content-v050.json"
+      ],
+      "reason": "Current DOM controls / chapter scenes / records replace this historical interface role. Do not revive earlier interface or title cards.",
+      "normalizedNameMatches": [],
+      "shaMatchesAnywhereInV05": []
+    },
+    {
+      "id": "stealth",
+      "members": [
+        "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/ui-v030/stealth.png"
+      ],
+      "fileCount": 1,
+      "decision": "exclude-retired-ui-or-chapter-cards",
+      "successors": [
+        "dlc/killer-of-killers/v0.5.0/src/game-v050.js",
+        "dlc/killer-of-killers/v0.5.0/data/content-v050.json"
+      ],
+      "reason": "Current DOM controls / chapter scenes / records replace this historical interface role. Do not revive earlier interface or title cards.",
+      "normalizedNameMatches": [],
+      "shaMatchesAnywhereInV05": []
+    },
+    {
+      "id": "tetrabrachial",
+      "members": [
+        "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/props-v020/tetrabrachial.png",
+        "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/props-v020/tetrabrachial.svg"
+      ],
+      "fileCount": 2,
+      "decision": "recover-last-source-to-reference-gallery",
+      "successors": [],
+      "reason": "No same subject file identified by normalized aliases, SHA across all V0.5 files, ASSET_DATA, or inventory. Some current code can operate this object, or actor art includes it, but no standalone visual source replaces this study.",
+      "normalizedNameMatches": [],
+      "shaMatchesAnywhereInV05": []
+    },
+    {
+      "id": "torres_flintlock",
+      "members": [
+        "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/sprites-v020/torres_flintlock.png",
+        "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/sprites-v020/torres_flintlock.svg"
+      ],
+      "fileCount": 2,
+      "decision": "recover-last-source-to-reference-gallery",
+      "successors": [],
+      "reason": "No same subject file identified by normalized aliases, SHA across all V0.5 files, ASSET_DATA, or inventory. Some current code can operate this object, or actor art includes it, but no standalone visual source replaces this study.",
+      "normalizedNameMatches": [],
+      "shaMatchesAnywhereInV05": []
+    },
+    {
+      "id": "trophy_totem",
+      "members": [
+        "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/props-v020/trophy_totem.png",
+        "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/props-v020/trophy_totem.svg"
+      ],
+      "fileCount": 2,
+      "decision": "recover-last-source-to-reference-gallery",
+      "successors": [],
+      "reason": "No same subject file identified by normalized aliases, SHA across all V0.5 files, ASSET_DATA, or inventory. Some current code can operate this object, or actor art includes it, but no standalone visual source replaces this study.",
+      "normalizedNameMatches": [],
+      "shaMatchesAnywhereInV05": []
+    },
+    {
+      "id": "ursa_axe",
+      "members": [
+        "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/sprites-v020/ursa_axe.png",
+        "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/sprites-v020/ursa_axe.svg"
+      ],
+      "fileCount": 2,
+      "decision": "recover-last-source-to-reference-gallery",
+      "successors": [],
+      "reason": "No same subject file identified by normalized aliases, SHA across all V0.5 files, ASSET_DATA, or inventory. Some current code can operate this object, or actor art includes it, but no standalone visual source replaces this study.",
+      "normalizedNameMatches": [],
+      "shaMatchesAnywhereInV05": []
+    },
+    {
+      "id": "ursa_shield",
+      "members": [
+        "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/sprites-v020/ursa_shield.png",
+        "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/sprites-v020/ursa_shield.svg"
+      ],
+      "fileCount": 2,
+      "decision": "recover-last-source-to-reference-gallery",
+      "successors": [],
+      "reason": "No same subject file identified by normalized aliases, SHA across all V0.5 files, ASSET_DATA, or inventory. Some current code can operate this object, or actor art includes it, but no standalone visual source replaces this study.",
+      "normalizedNameMatches": [],
+      "shaMatchesAnywhereInV05": []
+    },
+    {
+      "id": "viking_longship",
+      "members": [
+        "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/props-v020/viking_longship.png",
+        "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/props-v020/viking_longship.svg"
+      ],
+      "fileCount": 2,
+      "decision": "recover-last-source-to-reference-gallery",
+      "successors": [],
+      "reason": "No same subject file identified by normalized aliases, SHA across all V0.5 files, ASSET_DATA, or inventory. Some current code can operate this object, or actor art includes it, but no standalone visual source replaces this study.",
+      "normalizedNameMatches": [],
+      "shaMatchesAnywhereInV05": []
+    },
+    {
+      "id": "viking_shieldwall",
+      "members": [
+        "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/props-v020/viking_shieldwall.png",
+        "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/props-v020/viking_shieldwall.svg"
+      ],
+      "fileCount": 2,
+      "decision": "recover-last-source-to-reference-gallery",
+      "successors": [],
+      "reason": "No same subject file identified by normalized aliases, SHA across all V0.5 files, ASSET_DATA, or inventory. Some current code can operate this object, or actor art includes it, but no standalone visual source replaces this study.",
+      "normalizedNameMatches": [],
+      "shaMatchesAnywhereInV05": []
+    },
+    {
+      "id": "warlord_boneaxe",
+      "members": [
+        "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/sprites-v020/warlord_boneaxe.png",
+        "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/sprites-v020/warlord_boneaxe.svg"
+      ],
+      "fileCount": 2,
+      "decision": "recover-last-source-to-reference-gallery",
+      "successors": [],
+      "reason": "No same subject file identified by normalized aliases, SHA across all V0.5 files, ASSET_DATA, or inventory. Some current code can operate this object, or actor art includes it, but no standalone visual source replaces this study.",
+      "normalizedNameMatches": [],
+      "shaMatchesAnywhereInV05": []
+    },
+    {
+      "id": "warlord_spear",
+      "members": [
+        "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/sprites-v020/warlord_spear.png",
+        "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/sprites-v020/warlord_spear.svg"
+      ],
+      "fileCount": 2,
+      "decision": "recover-last-source-to-reference-gallery",
+      "successors": [],
+      "reason": "No same subject file identified by normalized aliases, SHA across all V0.5 files, ASSET_DATA, or inventory. Some current code can operate this object, or actor art includes it, but no standalone visual source replaces this study.",
+      "normalizedNameMatches": [],
+      "shaMatchesAnywhereInV05": []
+    },
+    {
+      "id": "wildcat",
+      "members": [
+        "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/props-v020/wildcat.png",
+        "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/props-v020/wildcat.svg"
+      ],
+      "fileCount": 2,
+      "decision": "recover-last-source-to-reference-gallery",
+      "successors": [],
+      "reason": "No same subject file identified by normalized aliases, SHA across all V0.5 files, ASSET_DATA, or inventory. Some current code can operate this object, or actor art includes it, but no standalone visual source replaces this study.",
+      "normalizedNameMatches": [],
+      "shaMatchesAnywhereInV05": []
+    },
+    {
+      "id": "wildcat_guns",
+      "members": [
+        "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/sprites-v020/wildcat_guns.png",
+        "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/sprites-v020/wildcat_guns.svg"
+      ],
+      "fileCount": 2,
+      "decision": "recover-last-source-to-reference-gallery",
+      "successors": [],
+      "reason": "No same subject file identified by normalized aliases, SHA across all V0.5 files, ASSET_DATA, or inventory. Some current code can operate this object, or actor art includes it, but no standalone visual source replaces this study.",
+      "normalizedNameMatches": [],
+      "shaMatchesAnywhereInV05": []
+    },
+    {
+      "id": "yautja_banner",
+      "members": [
+        "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/props-v020/yautja_banner.png",
+        "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/props-v020/yautja_banner.svg"
+      ],
+      "fileCount": 2,
+      "decision": "recover-last-source-to-reference-gallery",
+      "successors": [],
+      "reason": "No same subject file identified by normalized aliases, SHA across all V0.5 files, ASSET_DATA, or inventory. Some current code can operate this object, or actor art includes it, but no standalone visual source replaces this study.",
+      "normalizedNameMatches": [],
+      "shaMatchesAnywhereInV05": []
+    },
+    {
+      "id": "yautja_console",
+      "members": [
+        "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/props-v020/yautja_console.png",
+        "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/props-v020/yautja_console.svg"
+      ],
+      "fileCount": 2,
+      "decision": "recover-last-source-to-reference-gallery",
+      "successors": [],
+      "reason": "No same subject file identified by normalized aliases, SHA across all V0.5 files, ASSET_DATA, or inventory. Some current code can operate this object, or actor art includes it, but no standalone visual source replaces this study.",
+      "normalizedNameMatches": [],
+      "shaMatchesAnywhereInV05": []
+    },
+    {
+      "id": "yautja_harpoon",
+      "members": [
+        "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/sprites-v020/yautja_harpoon.png",
+        "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/sprites-v020/yautja_harpoon.svg"
+      ],
+      "fileCount": 2,
+      "decision": "exclude-conservative-event-successor",
+      "successors": [
+        "dlc/killer-of-killers/v0.5.0/assets/events/harpoon_destroy.png"
+      ],
+      "reason": "Existing V0.5 named event has this visual subject. Conservative selection: old schematic excluded; event image is not advertised as a new independent weapon sprite.",
+      "normalizedNameMatches": [],
+      "shaMatchesAnywhereInV05": []
+    },
+    {
+      "id": "yautja_sentinel",
+      "members": [
+        "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/props-v020/yautja_sentinel.png",
+        "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/props-v020/yautja_sentinel.svg"
+      ],
+      "fileCount": 2,
+      "decision": "recover-last-source-to-reference-gallery",
+      "successors": [],
+      "reason": "No same subject file identified by normalized aliases, SHA across all V0.5 files, ASSET_DATA, or inventory. Some current code can operate this object, or actor art includes it, but no standalone visual source replaces this study.",
+      "normalizedNameMatches": [],
+      "shaMatchesAnywhereInV05": []
+    }
+  ]
+}

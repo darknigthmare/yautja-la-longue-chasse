@@ -1,0 +1,73 @@
+{
+  "schema": "yautja.the-predator-2018.runtime-config-pin.v1",
+  "date": "2026-12-04",
+  "scope": "Only the current .vercelignore pin used by the LOT01 integrity workflow. No new art approval or whole-runtime qualification.",
+  "sourceCommit": "9d4d8059810d121a6e7ec365c10ac943c51d7262",
+  "path": ".vercelignore",
+  "reason": "The hosted deployment exclusions changed after the historical runtime inventory: later build preparation, local PREY and the latest local/desktop DLC integration must remain excluded or explicitly available as intended. Preserve the historical inventory and use this dated exact pin for the current file.",
+  "historicalInventory": {
+    "path": "docs/qa/current-integration-20261103/runtime-inputs.json",
+    "bytes": 565361,
+    "sha256": "7fc96f0951b4c9e8632283f44d63eb3d5c80c9315f329e1478e171ba1ef1c925",
+    "gitBlobSha1": "398edafcc7e9e059fd9d60ec981e7c33a619a3d8"
+  },
+  "historicalPin": {
+    "path": ".vercelignore",
+    "bytes": 1259,
+    "sha256": "060dba5a2edebc9f110346dc0a9df580cb40e2d9218a0324f0523febeeeaa214"
+  },
+  "currentPin": {
+    "path": ".vercelignore",
+    "bytes": 1809,
+    "sha256": "cbfa410310dad09916e38cbb6ffc8ff6f33d7403990b8c1665f1951bd15808ba",
+    "gitBlobSha1": "98a89fef44dd9399bd63e0e769c479102282480e"
+  },
+  "priorObservations": [
+    {
+      "role": "pull-request-base",
+      "commit": "15c78e760604a2af57b90310f29e41d69f6d9ea1",
+      "actualPin": {
+        "path": ".vercelignore",
+        "bytes": 1384,
+        "sha256": "22ba8264e0b8b985d7601d860b2839e072232805ff18f6d8b2d59cc798b87a6e",
+        "gitBlobSha1": "208041aa7559a264985320e26813bfbea4460fc1"
+      },
+      "matchesHistoricalPin": false
+    },
+    {
+      "role": "initial-dlc-integration",
+      "commit": "d63172b1ec20554cd1af6b7a5a7ec0857d396c9e",
+      "actualPin": {
+        "path": ".vercelignore",
+        "bytes": 1809,
+        "sha256": "cbfa410310dad09916e38cbb6ffc8ff6f33d7403990b8c1665f1951bd15808ba",
+        "gitBlobSha1": "98a89fef44dd9399bd63e0e769c479102282480e"
+      },
+      "matchesHistoricalPin": false
+    },
+    {
+      "role": "previous-pr-head",
+      "commit": "c40bdb3f29091e286aed4bd9f493af529ef93307",
+      "actualPin": {
+        "path": ".vercelignore",
+        "bytes": 1809,
+        "sha256": "cbfa410310dad09916e38cbb6ffc8ff6f33d7403990b8c1665f1951bd15808ba",
+        "gitBlobSha1": "98a89fef44dd9399bd63e0e769c479102282480e"
+      },
+      "matchesHistoricalPin": false
+    }
+  ],
+  "observedFailure": {
+    "runId": 47387374545,
+    "jobId": 145231222041,
+    "head": "9d4d8059810d121a6e7ec365c10ac943c51d7262",
+    "step": "Verify four actual PNGs, two individual sprites and honest approval status",
+    "error": "AssertionError: Runtime input pin mismatch: .vercelignore",
+    "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/47387374545/job/145231222041"
+  },
+  "unchangedContracts": [
+    "The LOT01 manifest and its four PNG hashes, original recovery checks, draft/nonapproved status and absent runtime integration remain unchanged.",
+    "tsconfig.json must still match its original exact entry in the historical inventory.",
+    "The historical runtime inventory is not rewritten or presented as a fresh qualification of its other 3081 entries."
+  ]
+}

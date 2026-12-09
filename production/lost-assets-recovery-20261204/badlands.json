@@ -1,0 +1,610 @@
+{
+  "schema": "yautja.badlands-source-recovery-report.20261204.v1",
+  "date": "2026-12-04",
+  "baselineCommit": "c40bdb3f29091e286aed4bd9f493af529ef93307",
+  "summary": {
+    "selectedPngs": 5,
+    "nativeBytes": 9435127,
+    "newReconstructedSources": 5,
+    "historicalOriginalsRecovered": 0,
+    "referencePhotographsPreserved": 5,
+    "existingPuffer108Reused": true,
+    "humanArtValidated": false,
+    "gameplayConnected": false
+  },
+  "scope": "Cinq nouvelles sources natives conservées pour consultation et comparaison dans la galerie ; aucun remplacement WY, aucun branchement combat, faune, inventaire ou animation.",
+  "historicalAnnouncements": [
+    {
+      "subject": "Afficheur noir à glyphes rouges et socle de la salle des trophées",
+      "timestamp": "2026-11-17T18:12:12Z",
+      "state": "announced-generated-no-verifiable-file-identity"
+    },
+    {
+      "subject": "Grande grille externe alvéolée",
+      "timestamp": "2026-11-18T07:01:56Z",
+      "state": "announced-generated-no-verifiable-file-identity"
+    },
+    {
+      "subject": "Puffer avec brume de particules et aiguilles",
+      "timestamp": "2026-11-17T17:14:58Z",
+      "state": "announced-generated-no-verifiable-file-identity"
+    },
+    {
+      "subject": "Jambières Njohrr, pièce intermédiaire sous les genoux encore à corriger",
+      "timestamp": "2026-11-17T17:14:58Z",
+      "state": "existing-candidate-announced-correction-pending"
+    }
+  ],
+  "selected": [
+    {
+      "id": "badlands-recovery-20261204:trophy-room-pedestal",
+      "label": "Socle de la salle des trophées",
+      "sourcePath": "public/game/assets/badlands/recovery-20261204/trophy-room-pedestal.png",
+      "nativeOutputFile": "exec-81c8521e-1c03-4e55-8735-8821dad7ab52.png",
+      "nativeCheck": {
+        "bytes": 2102097,
+        "sha256": "198abf712ae60c3b746b3bdb4555cf26e71a238444f827b88c2e126da1747003",
+        "gitBlob": "69f2ccc629837b2a71d08062d187a9323346ff23",
+        "width": 1312,
+        "height": 1199,
+        "mode": "RGBA",
+        "pixelEditsApplied": false,
+        "alphaRange": [
+          0,
+          255
+        ],
+        "transparentPixels": 725048,
+        "partialAlphaPixels": 847962,
+        "nearlyOpaquePixels": 815880,
+        "opaquePixels": 78,
+        "boundsAlphaAbove8": [
+          143,
+          65,
+          1169,
+          1144
+        ],
+        "visibleMarginsPx": {
+          "left": 143,
+          "top": 65,
+          "right": 143,
+          "bottom": 55
+        },
+        "alphaCorners": [
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      "generation": {
+        "tool": "image_gen.imagegen",
+        "date": "2026-12-04",
+        "transparentBackground": true,
+        "prompt": "Create one production-ready transparent-background game prop sprite by faithfully isolating the freestanding cylindrical pedestal at the exact center of this supplied Predator Badlands production-set photograph. This is a reference-faithful restoration of the visible prop, not a redesign. Output ONLY the complete pedestal, from its broad circular upper rim to its foot, on real transparent alpha. Preserve the photographed frontal, slightly top-down perspective, the width-to-height ratio, all three stepped band tiers below the shallow broad top, rectangular carved relief panels, the narrower ribbed lower cylindrical column with tall repeated pointed arch grooves, round foot with small projecting arch-shaped toes, dark weathered brown bronze/stone color, wear and exact visible silhouette. Keep the top surface empty as shown. Do not copy any skulls, wall ornaments, floor, floor circle, ceiling lamp, wall, lighting panel, text or watermark from the surrounding scene. Do not invent a taller stem, new handles, glowing runes or extra ornament. Use the actual visible details of the supplied central pedestal as the sole shape and material reference. Keep natural reference lighting baked into the object, without a ground shadow or halo outside it. One centered full object with 6 percent clear transparent padding on every side, faithful high-detail game sprite, no cast shadow, no added text. Preserve aspect ratio.",
+        "referenceIds": [
+          "ra-vincent-trophy-room"
+        ]
+      },
+      "referenceBasis": "Photographie du décor construit publiée par Ra Vincent ; socle central visible dans son ensemble.",
+      "visualReview": {
+        "reviewers": [
+          "assistant-root",
+          "assistant-upload-blobs"
+        ],
+        "status": "retained-for-source-gallery",
+        "observations": [
+          "Le socle conserve son plateau rond, ses bandes supérieures à reliefs et son fût à ogives. Aucun trophée, mur ou sol ajouté.",
+          "Le cadrage isolé et la vue rapprochée reconstruisent le dos et les détails trop petits pour être mesurés sur la photographie. La texture et les gravures ne sont pas une transcription exacte."
+        ],
+        "alphaCompositingBrowser": "passed",
+        "humanApproved": false,
+        "oneToOneCertified": false
+      },
+      "historicalOriginalRecovered": false,
+      "runtimeUse": "source-library-review"
+    },
+    {
+      "id": "badlands-recovery-20261204:external-honeycomb-grille",
+      "label": "Grande grille externe alvéolée du vaisseau",
+      "sourcePath": "public/game/assets/badlands/recovery-20261204/external-honeycomb-grille.png",
+      "nativeOutputFile": "exec-61ae6052-be6f-4980-a919-04690df6276e.png",
+      "nativeCheck": {
+        "bytes": 2035618,
+        "sha256": "88cf9827ca1f1dc04af48983924f3282fc139ca672c7ffaafa79b8aa7d7bb8a7",
+        "gitBlob": "bf7f0a07b6cb99b9ed6734eefdf9e07b243212b2",
+        "width": 2172,
+        "height": 724,
+        "mode": "RGBA",
+        "pixelEditsApplied": false,
+        "alphaRange": [
+          0,
+          255
+        ],
+        "transparentPixels": 360129,
+        "partialAlphaPixels": 1211269,
+        "nearlyOpaquePixels": 1167795,
+        "opaquePixels": 1130,
+        "boundsAlphaAbove8": [
+          44,
+          60,
+          2128,
+          671
+        ],
+        "visibleMarginsPx": {
+          "left": 44,
+          "top": 60,
+          "right": 44,
+          "bottom": 53
+        },
+        "alphaCorners": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "generation": {
+        "tool": "image_gen.imagegen",
+        "date": "2026-12-04",
+        "transparentBackground": true,
+        "prompt": "Create one transparent-background game prop sprite by isolating, with maximum fidelity to this exact production photograph, the broad glowing orange-red honeycomb grille and its complete dark outer housing at the BOTTOM FRONT of this spacecraft nose. Output ONLY that wide grille module: the visible dark charcoal trapezoidal housing with softly rounded lower corners, its top edge directly under the silver spacecraft nose, the dense regular horizontal array of small glowing hexagonal cells across the upper half, and the empty darker lower panel. Trace the visible housing silhouette, proportions, perspective, cell arrangement, warm orange centers, red edges and varied amber-yellow highlights from the supplied photo. Keep the extremely wide horizontal grille, approximately the same width-to-height ratio as the visible entire black housing, not a square panel. This is the EXTERIOR large honeycomb grille, not a seven-cell interior indicator. Do not include any spacecraft cockpit, silver nose above, floor, pedestal support, stage, people, cameras, signs, labels or surrounding object. Do not invent additional cells, rows, screws, vents, symbols or other devices. Preserve the source's subtle frontal perspective, dark weathered metal and authentic photographed shape. The luminous pixels belong only to the actual cells and immediate housing; no free-floating glow, black background, floor shadow or halo outside the object. Full centered module with 6 percent transparent padding on all sides. Real alpha transparent canvas; no text.",
+        "referenceIds": [
+          "ra-vincent-set-extra1"
+        ]
+      },
+      "referenceBasis": "Photographie de plateau de Ra Vincent montrant la grille au bas du nez du vaisseau.",
+      "visualReview": {
+        "reviewers": [
+          "assistant-root",
+          "assistant-upload-blobs"
+        ],
+        "status": "retained-for-source-gallery",
+        "observations": [
+          "La longue grille rouge-orange à alvéoles et son carter sombre sont isolés du nez du vaisseau.",
+          "La vue est redressée. Le nombre exact d’alvéoles, leur espacement et les proportions du carter restent à comparer ; aucune certification dimensionnelle.",
+          "Cet objet est distinct du petit luminaire intérieur à sept cellules et des luminaires WY déjà catalogués."
+        ],
+        "alphaCompositingBrowser": "passed",
+        "humanApproved": false,
+        "oneToOneCertified": false
+      },
+      "historicalOriginalRecovered": false,
+      "runtimeUse": "source-library-review"
+    },
+    {
+      "id": "badlands-recovery-20261204:black-red-glyph-display",
+      "label": "Afficheur noir à glyphes rouges",
+      "sourcePath": "public/game/assets/badlands/recovery-20261204/black-red-glyph-display.png",
+      "nativeOutputFile": "exec-6627f121-adfd-4b1d-9166-2060817df93c.png",
+      "nativeCheck": {
+        "bytes": 1327891,
+        "sha256": "34bc9d158b93d30dbe342270cab76b64c54535f3f2b6879315ab81b9f5d209cd",
+        "gitBlob": "edaa447d886d39561ac09476ba57d9aa02367139",
+        "width": 1120,
+        "height": 1405,
+        "mode": "RGBA",
+        "pixelEditsApplied": false,
+        "alphaRange": [
+          0,
+          255
+        ],
+        "transparentPixels": 785978,
+        "partialAlphaPixels": 787540,
+        "nearlyOpaquePixels": 768245,
+        "opaquePixels": 82,
+        "boundsAlphaAbove8": [
+          169,
+          97,
+          945,
+          1297
+        ],
+        "visibleMarginsPx": {
+          "left": 169,
+          "top": 97,
+          "right": 175,
+          "bottom": 108
+        },
+        "alphaCorners": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "generation": {
+        "tool": "image_gen.imagegen",
+        "date": "2026-12-04",
+        "transparentBackground": true,
+        "prompt": "Create one transparent-background game prop sprite by faithfully isolating the clearly visible BLACK DISPLAY WITH RED ALIEN GLYPHS on the LOWER RIGHT WALL of this exact Predator Badlands production-set photo, just to the right of the chair. This target is the small upright black glass display, NOT the upper seven-cell red indicator, and NOT an invented generic control screen. Preserve its exact outline: a tall shield/pointed arch-like top, curved sides and rounded lower edge, with the thin dark metallic silver border immediately around the glass. Include just the glass and its immediately adjacent narrow rim, no large wall panel. Keep its slight photographed perspective and exact visible proportions. Faithfully preserve the existing red line topology and the positions of every visible glyph cluster: the short upper horizontal arrangement, the vertical glyph block on the left, the lower-left small red pictogram group, and the large curved angular red outline on the right. Copy the reference red markings as close as visible detail allows; do not translate them, invent more markings, add English text, grids or extra buttons. Remove the distracting pale studio reflection near the top only if it can be done without changing the authentic glyphs; otherwise preserve the visible reflection. Output one complete centered full display module on true transparent alpha with 6 percent transparent padding. Preserve dark glossy glass, modest red illumination within the object and weathered rim, with no external glow, no wall, chair, floor, ceiling, labels or watermark. This is a faithful reference-based source sprite, not a new design.",
+        "referenceIds": [
+          "ra-vincent-set-extra3"
+        ]
+      },
+      "referenceBasis": "Photographie du décor de Ra Vincent ; afficheur de droite à cadre ogival, surface noire et glyphes rouges.",
+      "visualReview": {
+        "reviewers": [
+          "assistant-root",
+          "assistant-upload-blobs"
+        ],
+        "status": "retained-for-source-gallery",
+        "observations": [
+          "Cadre ogival, surface noire réfléchissante et groupes de glyphes rouges conservent la disposition générale de l’afficheur de droite.",
+          "Les signes, courbes lumineuses, reflets et petits reliefs sont reconstruits ; ils ne constituent pas une transcription linguistique ou une copie pixel pour pixel.",
+          "Ne remplace aucun pupitre, écran ou panneau WY, ni la plaque verticale Yautja retrouvée dans les sources d’octobre."
+        ],
+        "alphaCompositingBrowser": "passed",
+        "humanApproved": false,
+        "oneToOneCertified": false
+      },
+      "historicalOriginalRecovered": false,
+      "runtimeUse": "source-library-review"
+    },
+    {
+      "id": "badlands-recovery-20261204:puffer-discharge",
+      "label": "Puffer Plant · décharge d’aiguilles",
+      "sourcePath": "public/game/assets/badlands/recovery-20261204/puffer-discharge.png",
+      "nativeOutputFile": "exec-18482f54-7a85-49e5-a7e6-7731f1b20a58.png",
+      "nativeCheck": {
+        "bytes": 1889466,
+        "sha256": "0b363ab086439fee2f8789d510823331658ef1c2ff15aff38dd73f77afb9f9f6",
+        "gitBlob": "c33b2f06e48e08bac2a6d0cbc5de37731404e1c6",
+        "width": 1024,
+        "height": 1536,
+        "mode": "RGBA",
+        "pixelEditsApplied": false,
+        "alphaRange": [
+          0,
+          254
+        ],
+        "transparentPixels": 1078340,
+        "partialAlphaPixels": 494524,
+        "nearlyOpaquePixels": 393146,
+        "opaquePixels": 0,
+        "boundsAlphaAbove8": [
+          73,
+          25,
+          958,
+          1520
+        ],
+        "visibleMarginsPx": {
+          "left": 73,
+          "top": 25,
+          "right": 66,
+          "bottom": 16
+        },
+        "alphaCorners": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "generation": {
+        "tool": "image_gen.imagegen",
+        "date": "2026-12-04",
+        "transparentBackground": true,
+        "prompt": "Edit this supplied existing transparent game sprite to restore one missing explicitly planned state: the SAME inflated Puffer Plant releasing a brief puff of fine particles and a few of its needles. Preserve the plant itself as faithfully as possible: exact pear-shaped silhouette, same reddish-purple swollen segmented bulbs, dark glossy cross-ribs, pale ivory needles, thin lower stem, purple sepals, material and illumination; same viewpoint, canvas and framing. Do not redesign its species, inflate it further, turn it into a flower or sphere, invent a mouth or roots, add legs, or change the point at the top. Only add the discharge state: a small number of matching pale ivory needles just leaving their own surface sockets, moving radially outward into the immediately adjacent space, and a subtle, local, airy grey-purplish particle mist emerging at those points. Keep the whole plant and every departing needle fully inside the canvas, with transparent margin. The mist must be sparse and truly semitransparent, without an opaque background or a broad halo. No colored magic or beams, no fire, no cartoon streaks, no ground shadow, no white or black backdrop. The surrounding canvas remains alpha=0 except for these few deliberately added discharge particles/needles. The supplied plant image is the authoritative appearance reference. A single static state, not a sprite sheet; no text.",
+        "referenceIds": [
+          "badlands-108"
+        ]
+      },
+      "referenceBasis": "Édition de la source native actuelle badlands-108, conservée à son chemin et SHA256 existants.",
+      "visualReview": {
+        "reviewers": [
+          "assistant-root",
+          "assistant-upload-blobs"
+        ],
+        "status": "retained-for-source-gallery",
+        "observations": [
+          "La forme gonflée, les lobes arrondis, les matières, la tige et le cadrage de la source 108 sont conservés dans cette édition. Trois aiguilles détachées et une brume locale décrivent la décharge.",
+          "État indépendant à comparer à 108 ; le repos 141 reste inchangé. Aucun alignement intertrames, timing, cycle animé ou projectile jouable n’est ajouté.",
+          "Les détails de la brume et des trajectoires sont une reconstruction visuelle à partir de la demande historique."
+        ],
+        "alphaCompositingBrowser": "passed",
+        "humanApproved": false,
+        "oneToOneCertified": false
+      },
+      "historicalOriginalRecovered": false,
+      "runtimeUse": "source-library-review"
+    },
+    {
+      "id": "badlands-recovery-20261204:njohrr-greaves",
+      "label": "Njohrr · paire de jambières à trois sections",
+      "sourcePath": "public/game/assets/badlands/recovery-20261204/njohrr-greaves.png",
+      "nativeOutputFile": "exec-f1908157-2c17-4e5e-a561-8d50eec8d167.png",
+      "nativeCheck": {
+        "bytes": 2080055,
+        "sha256": "f9672941f4797c490ba685cbd363a103ff3efb2bdfdde1122829888e11f0c870",
+        "gitBlob": "c153f995896a739e7e25e60687dd0a1f7edf2197",
+        "width": 1536,
+        "height": 1024,
+        "mode": "RGBA",
+        "pixelEditsApplied": false,
+        "alphaRange": [
+          0,
+          254
+        ],
+        "transparentPixels": 1065724,
+        "partialAlphaPixels": 507140,
+        "nearlyOpaquePixels": 474500,
+        "opaquePixels": 0,
+        "boundsAlphaAbove8": [
+          303,
+          34,
+          1245,
+          995
+        ],
+        "visibleMarginsPx": {
+          "left": 303,
+          "top": 34,
+          "right": 291,
+          "bottom": 29
+        },
+        "alphaCorners": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "generation": {
+        "tool": "image_gen.imagegen",
+        "date": "2026-12-04",
+        "transparentBackground": true,
+        "prompt": "Create one reference-faithful transparent equipment sprite of the PAIR OF NJOHRR LOWER-LEG ARMOR GREAVES from these exact licensed Hot Toys Father Predator / Njohrr photos. Output ONLY the two complete empty armor assemblies, separated and standing beside one another with generous transparent gap, each knee-to-ankle assembly retaining all THREE distinct visible sections: (1) the upper rounded angular kneecap guard, (2) the short intermediate curved U-shaped articulation plate immediately BELOW THE KNEE, which MUST be present, and (3) the large long curved shin shell with flared concave ankle opening. Include the small side ankle armor if visible. Preserve the dark hammered gunmetal with worn silver edges, real reference outline and proportions, the upper plate's subtle uneven surface, and the precise shape and overlap of the intermediate section. Use the second photo for the visible front/three-quarter stance and the first for the near leg's articulation detail. Each armor shell is shown in its documented view; do not mirror the two into a single identical design or invent hidden back closures. Remove the wearer completely: no legs, skin, undersuit, feet, toes, bone shoes, hands, torso, cape, belt, weapons, stand, surrounding set, text or logos. Do not replace these with Dek or Kwei armor, generic medieval greaves, ornate spikes, skull engravings or glowing runes. Present one clearly readable pair of independent hollow armor shells as an inventory source sprite with realistic reference textures and baked neutral lighting. True transparent alpha everywhere outside the shells and in visible gaps, no cast shadow or halo. Full object top to bottom with 6 percent clear padding.",
+        "referenceIds": [
+          "hot-toys-njohrr-hot-toys-up2",
+          "hot-toys-njohrr-hot-toys-up5"
+        ]
+      },
+      "referenceBasis": "Deux photographies officielles du prototype Hot Toys MMS863 (up_2 et up_5), référence sous licence distincte d’une mesure du costume du film.",
+      "visualReview": {
+        "reviewers": [
+          "assistant-root",
+          "assistant-upload-blobs"
+        ],
+        "status": "retained-for-source-gallery",
+        "observations": [
+          "Deux jambières sous des angles distincts ; genouillère, pièce intermédiaire sous le genou et plaque longue de tibia sont visibles.",
+          "Le fini métallique, les proportions, attaches cachées et petits motifs sont reconstruits. Les photographies montrent un prototype de figurine ; elles ne certifient pas un costume de film 1:1.",
+          "Aucun corps, pied, cape ou autre équipement inclus. Cette paire ne remplace ni les jambières de Dek/Kwei ni la ceinture Njohrr 167."
+        ],
+        "alphaCompositingBrowser": "passed",
+        "humanApproved": false,
+        "oneToOneCertified": false
+      },
+      "historicalOriginalRecovered": false,
+      "runtimeUse": "source-library-review"
+    }
+  ],
+  "references": [
+    {
+      "id": "ra-vincent-trophy-room",
+      "label": "Ra Vincent · salle des trophées, socle central",
+      "src": "/game/assets/badlands/recovery-20261204/references/trophy-room.png",
+      "sourcePath": "art-source/predator-badlands/recovery-20261204/references/trophy-room.png",
+      "sha256": "d41f6140a78336a384c8984c8952010215eaabf73be61afe70d4c0cb0d021931",
+      "width": 2262,
+      "height": 1282,
+      "publicationUrl": "https://www.ravincentworkshop.com/predator-badlands/",
+      "publicationLabel": "Ra Vincent · Predator: Badlands",
+      "kind": "production-set-photo",
+      "originalImageUrl": "https://images.squarespace-cdn.com/content/v1/5bd830b9ebfc7f8841dba818/1767992409679-62SLOV1SCLY8N4ABX2AJ/Screenshot%2B2025-10-30%2Bat%2B3.15.57%E2%80%AFPM.png",
+      "servedPath": "public/game/assets/badlands/recovery-20261204/references/trophy-room.png",
+      "nativeCheck": {
+        "bytes": 4419787,
+        "sha256": "d41f6140a78336a384c8984c8952010215eaabf73be61afe70d4c0cb0d021931",
+        "gitBlob": "881b850c0ccb386018a21b3a058f12fc7454d4cb",
+        "width": 2262,
+        "height": 1282,
+        "mode": "RGBA",
+        "pixelEditsApplied": false
+      },
+      "processing": "byte-copy-only",
+      "credit": "Ra Vincent"
+    },
+    {
+      "id": "ra-vincent-set-extra1",
+      "label": "Ra Vincent · grille externe du nez du vaisseau",
+      "src": "/game/assets/badlands/recovery-20261204/references/set-extra1.jpg",
+      "sourcePath": "art-source/predator-badlands/recovery-20261204/references/set-extra1.jpg",
+      "sha256": "946a310d77bce13820d08016ef52919ee9ad172fcf62f733e3d02aedf49682f6",
+      "width": 1500,
+      "height": 1125,
+      "publicationUrl": "https://www.ravincentworkshop.com/predator-badlands/",
+      "publicationLabel": "Ra Vincent · Predator: Badlands",
+      "kind": "production-set-photo",
+      "originalImageUrl": "https://images.squarespace-cdn.com/content/v1/5bd830b9ebfc7f8841dba818/1776725863480-90DA8276L9X0BYTUUARY/1%2B%2823%29.jpeg?format=1500w",
+      "servedPath": "public/game/assets/badlands/recovery-20261204/references/set-extra1.jpg",
+      "nativeCheck": {
+        "bytes": 321392,
+        "sha256": "946a310d77bce13820d08016ef52919ee9ad172fcf62f733e3d02aedf49682f6",
+        "gitBlob": "6c0f3e31a2047b8ea84198ac660801e7f8e424fb",
+        "width": 1500,
+        "height": 1125,
+        "mode": "RGB",
+        "pixelEditsApplied": false
+      },
+      "processing": "byte-copy-only",
+      "credit": "Ra Vincent"
+    },
+    {
+      "id": "ra-vincent-set-extra3",
+      "label": "Ra Vincent · afficheur noir à glyphes rouges",
+      "src": "/game/assets/badlands/recovery-20261204/references/set-extra3.jpg",
+      "sourcePath": "art-source/predator-badlands/recovery-20261204/references/set-extra3.jpg",
+      "sha256": "36c902043a71cec3b500ab3523b54fbb5968006513e72504e727529970567eba",
+      "width": 1500,
+      "height": 1125,
+      "publicationUrl": "https://www.ravincentworkshop.com/predator-badlands/",
+      "publicationLabel": "Ra Vincent · Predator: Badlands",
+      "kind": "production-set-photo",
+      "originalImageUrl": "https://images.squarespace-cdn.com/content/v1/5bd830b9ebfc7f8841dba818/1776725916134-0KFZM5VN7GKU1813H703/3.jpeg?format=1500w",
+      "servedPath": "public/game/assets/badlands/recovery-20261204/references/set-extra3.jpg",
+      "nativeCheck": {
+        "bytes": 389151,
+        "sha256": "36c902043a71cec3b500ab3523b54fbb5968006513e72504e727529970567eba",
+        "gitBlob": "2fb1eadb558c9ea01645a00ce0ef5c0f6dd21528",
+        "width": 1500,
+        "height": 1125,
+        "mode": "RGB",
+        "pixelEditsApplied": false
+      },
+      "processing": "byte-copy-only",
+      "credit": "Ra Vincent"
+    },
+    {
+      "id": "badlands-108",
+      "label": "Puffer Plant gonflée · source native 108",
+      "src": "/game/imports/v85/library/03869cbd6d906cb7a4b2ac1d51f44801cc1f36f3582f4266f1436bd90a34ee25.png",
+      "sourcePath": "public/game/imports/v85/library/03869cbd6d906cb7a4b2ac1d51f44801cc1f36f3582f4266f1436bd90a34ee25.png",
+      "sha256": "03869cbd6d906cb7a4b2ac1d51f44801cc1f36f3582f4266f1436bd90a34ee25",
+      "width": 1024,
+      "height": 1536,
+      "kind": "existing-native-project-source",
+      "baselineCommit": "c40bdb3f29091e286aed4bd9f493af529ef93307",
+      "duplicateCopyCreated": false
+    },
+    {
+      "id": "hot-toys-njohrr-hot-toys-up2",
+      "label": "Hot Toys MMS863 · Njohrr, vue 2",
+      "src": "/game/assets/badlands/recovery-20261204/references/njohrr-hot-toys-up2.jpg",
+      "sourcePath": "art-source/predator-badlands/recovery-20261204/references/njohrr-hot-toys-up2.jpg",
+      "sha256": "9c07c3210d53ae582bf9555c8cb3b8f882cc6d9edb32fdfed6479f3b2d4658c8",
+      "width": 969,
+      "height": 1400,
+      "publicationUrl": "https://www.hottoys.jp/item/view/4570191994663.php",
+      "publicationLabel": "Hot Toys · MMS863",
+      "kind": "licensed-prototype-photo",
+      "originalImageUrl": "https://www.hottoys.jp/catalog/swfdata/ht5586/imgview_image/up_2.jpg",
+      "servedPath": "public/game/assets/badlands/recovery-20261204/references/njohrr-hot-toys-up2.jpg",
+      "nativeCheck": {
+        "bytes": 279879,
+        "sha256": "9c07c3210d53ae582bf9555c8cb3b8f882cc6d9edb32fdfed6479f3b2d4658c8",
+        "gitBlob": "e0371c019d778e76b352bc0e1042549b6e5bafb2",
+        "width": 969,
+        "height": 1400,
+        "mode": "RGB",
+        "pixelEditsApplied": false
+      },
+      "processing": "byte-copy-only",
+      "credit": "Hot Toys"
+    },
+    {
+      "id": "hot-toys-njohrr-hot-toys-up5",
+      "label": "Hot Toys MMS863 · Njohrr, vue 5",
+      "src": "/game/assets/badlands/recovery-20261204/references/njohrr-hot-toys-up5.jpg",
+      "sourcePath": "art-source/predator-badlands/recovery-20261204/references/njohrr-hot-toys-up5.jpg",
+      "sha256": "ad7bb4c2e4e0b7ee6b822ddf7d6428c4da76ef142ca4f0aa5e17e54669b2c921",
+      "width": 969,
+      "height": 1400,
+      "publicationUrl": "https://www.hottoys.jp/item/view/4570191994663.php",
+      "publicationLabel": "Hot Toys · MMS863",
+      "kind": "licensed-prototype-photo",
+      "originalImageUrl": "https://www.hottoys.jp/catalog/swfdata/ht5586/imgview_image/up_5.jpg",
+      "servedPath": "public/game/assets/badlands/recovery-20261204/references/njohrr-hot-toys-up5.jpg",
+      "nativeCheck": {
+        "bytes": 272982,
+        "sha256": "ad7bb4c2e4e0b7ee6b822ddf7d6428c4da76ef142ca4f0aa5e17e54669b2c921",
+        "gitBlob": "88cbde246fcdf311f27ab32236ca0ec68b00cbde",
+        "width": 969,
+        "height": 1400,
+        "mode": "RGB",
+        "pixelEditsApplied": false
+      },
+      "processing": "byte-copy-only",
+      "credit": "Hot Toys"
+    }
+  ],
+  "preservedManifests": [
+    {
+      "path": "app/game/data/archiveRecoveredSprites20261204.json",
+      "sha256": "31982770d32d6f9d549a87cf4a8e80376a7c0482f1eb0188f1c8610727f19e24",
+      "assets": 238
+    },
+    {
+      "path": "app/game/data/archiveRecoveredCustomisationPr257.json",
+      "sha256": "e81eae4939c259ffbf5bdccf54cd51d7e6c931dc8aa6125bbe277db8e923dba5",
+      "assets": 5
+    },
+    {
+      "path": "app/game/data/archiveRecoveredCustomisationPr257Lot09.json",
+      "sha256": "05b44f5da46aeb571ef260befaeb459d29d69626c345c7d718de5ee42b51154a",
+      "assets": 8
+    }
+  ],
+  "unchangedSourceContracts": {
+    "lot07": 88,
+    "lot08": 5,
+    "lot09": 8,
+    "xenoReconstructedStates": 8,
+    "badlandsPufferInflatedIdentity": "badlands-108",
+    "badlandsPufferRestIdentity": "badlands-141",
+    "numericV15IdsAssigned": false
+  },
+  "unresolved": [
+    {
+      "subject": "Panneau / pupitre WY annoncé",
+      "status": "exact-object-unidentified",
+      "reason": "Pas d’identifiant, de vue ou de fichier suffisamment précis pour distinguer cette annonce des pupitres 118/120/121 et de l’écran 145 déjà présents."
+    },
+    {
+      "subject": "Autre équipement Njohrr annoncé",
+      "status": "exact-object-unidentified",
+      "reason": "La seconde pièce n’est pas nommée. La ceinture 167 est déjà produite ; aucune nouvelle identité n’est inventée."
+    }
+  ],
+  "qa": {
+    "nativePixelMetadata": "passed",
+    "nativeBytesPreserved": true,
+    "browser": "passed",
+    "artCertification": "not-certified-1-to-1",
+    "browserChecks": 14,
+    "browserReport": "production/lost-assets-recovery-20261204/qa/badlands-gallery-final/result.json",
+    "xenoRegressionReport": "production/lost-assets-recovery-20261204/qa/xeno-after-badlands/result.json",
+    "targetedTests": {
+      "status": "passed",
+      "command": "node --test tests/badlands-source-recovery-20261204.test.mjs tests/customisation-lot09-source-recovery-20261204.test.mjs",
+      "passed": 10
+    },
+    "targetedLint": "passed",
+    "screenshots": [
+      {
+        "path": "production/lost-assets-recovery-20261204/qa/badlands-gallery-final/native-alpha-three-backgrounds.png",
+        "sha256": "cf1c176e571e30be4a1b7fc92706d3cbe3b8c16000795b02b9f9c538f91ab074",
+        "bytes": 523547
+      },
+      {
+        "path": "production/lost-assets-recovery-20261204/qa/badlands-gallery-final/puffer-discharge.png",
+        "sha256": "f324cf0c4ea5120bbf03711dd47af9d8f43428e0f98b7153297f98001ad046be",
+        "bytes": 342069
+      },
+      {
+        "path": "production/lost-assets-recovery-20261204/qa/badlands-gallery-final/njohrr-greaves.png",
+        "sha256": "bc26fafaddf9fdac211eefceaaa8fda814a6db1bd2f11f4eba95dc9b70a8fbc2",
+        "bytes": 454876
+      },
+      {
+        "path": "production/lost-assets-recovery-20261204/qa/badlands-gallery-final/legacy-wy120-references.png",
+        "sha256": "6a698e673157f3c0048e5d6c3cbe2fe814ff8f4aa42aed7b3d273fd2fc4a46f2",
+        "bytes": 384230
+      },
+      {
+        "path": "production/lost-assets-recovery-20261204/qa/badlands-gallery-final/v15-native-sources.png",
+        "sha256": "cbcfb9bc0ed9b84409c08cc0b735a16bf869e7f52522fb280eb94e6b5d635c98",
+        "bytes": 356176
+      }
+    ],
+    "nativeCompositingVisualReview": {
+      "reviewer": "assistant-upload-blobs",
+      "backgrounds": [
+        "light",
+        "dark",
+        "checker"
+      ],
+      "status": "passed",
+      "observations": "Les contours natifs et les marges restent lisibles sur les trois fonds ; aucun fond RGB parasite ne devient un aplat opaque. Les brumes locales de la Puffer restent translucides. Aucun pixel modifié."
+    }
+  },
+  "nativeV15ConnectionReport": "production/lost-assets-recovery-20261204/badlands-v15-native.json"
+}

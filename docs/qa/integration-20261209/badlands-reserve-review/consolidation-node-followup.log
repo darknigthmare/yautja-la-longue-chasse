@@ -1,0 +1,1936 @@
+TAP version 13
+# Subtest: elevated grapple reels into clearance then follows a constant-radius pendulum
+ok 1 - elevated grapple reels into clearance then follows a constant-radius pendulum
+  ---
+  duration_ms: 154.908999
+  type: 'test'
+  ...
+# Subtest: pumping changes the swing and release carries momentum into a gravity-driven landing
+ok 2 - pumping changes the swing and release carries momentum into a gravity-driven landing
+  ---
+  duration_ms: 78.089174
+  type: 'test'
+  ...
+# Subtest: immediate and airborne swing saves preserve attachment, phase, height and future motion
+ok 3 - immediate and airborne swing saves preserve attachment, phase, height and future motion
+  ---
+  duration_ms: 54.943159
+  type: 'test'
+  ...
+# Subtest: swing, release flight and material inertia freeze on pause and stay finite on invalid frames
+ok 4 - swing, release flight and material inertia freeze on pause and stay finite on invalid frames
+  ---
+  duration_ms: 21.364527
+  type: 'test'
+  ...
+# Subtest: swing rejects obstructed and indoor anchors and legacy traction keeps its route
+ok 5 - swing rejects obstructed and indoor anchors and legacy traction keeps its route
+  ---
+  duration_ms: 26.193838
+  type: 'test'
+  ...
+# Subtest: tonfa conversion is timed, blocks attacks in transition and gives shorter faster strikes
+ok 6 - tonfa conversion is timed, blocks attacks in transition and gives shorter faster strikes
+  ---
+  duration_ms: 28.119539
+  type: 'test'
+  ...
+# Subtest: Snare holds a living target without movement, attacks or damage, then releases it
+ok 7 - Snare holds a living target without movement, attacks or damage, then releases it
+  ---
+  duration_ms: 38.469489
+  type: 'test'
+  ...
+# Subtest: Snare disarm/recovery preserves two devices and forbids remote or active pickup
+ok 8 - Snare disarm/recovery preserves two devices and forbids remote or active pickup
+  ---
+  duration_ms: 30.226867
+  type: 'test'
+  ...
+# Subtest: restraint survives pause and restore; invalid saved targets cannot fabricate a captive
+ok 9 - restraint survives pause and restore; invalid saved targets cannot fabricate a captive
+  ---
+  duration_ms: 29.827166
+  type: 'test'
+  ...
+# Subtest: the optional greeting changes no health, ammunition or rank and can be interrupted
+ok 10 - the optional greeting changes no health, ammunition or rank and can be interrupted
+  ---
+  duration_ms: 15.153885
+  type: 'test'
+  ...
+# Subtest: dreads and cloth lag movement, settle without a perpetual idle wave and persist
+ok 11 - dreads and cloth lag movement, settle without a perpetual idle wave and persist
+  ---
+  duration_ms: 20.938827
+  type: 'test'
+  ...
+# Subtest: install preserves historical data and is idempotent
+ok 12 - install preserves historical data and is idempotent
+  ---
+  duration_ms: 42.022984
+  type: 'test'
+  ...
+# Subtest: folded sword does no damage; deploying, attacking and unequipping have real consequences
+ok 13 - folded sword does no damage; deploying, attacking and unequipping have real consequences
+  ---
+  duration_ms: 47.694083
+  type: 'test'
+  ...
+# Subtest: holding fire cannot bypass a folded sword through the legacy step closure
+ok 14 - holding fire cannot bypass a folded sword through the legacy step closure
+  ---
+  duration_ms: 25.828875
+  type: 'test'
+  ...
+# Subtest: sword attacks require front, same lane, range and clear line
+ok 15 - sword attacks require front, same lane, range and clear line
+  ---
+  duration_ms: 26.525028
+  type: 'test'
+  ...
+# Subtest: front shield intercepts the real incoming hit before a lethal health change
+ok 16 - front shield intercepts the real incoming hit before a lethal health change
+  ---
+  duration_ms: 42.588245
+  type: 'test'
+  ...
+# Subtest: shield exposes the back and cannot absorb an impact without energy
+ok 17 - shield exposes the back and cannot absorb an impact without energy
+  ---
+  duration_ms: 23.470551
+  type: 'test'
+  ...
+# Subtest: grapple spends energy, travels over ticks, releases and refuses a blocked route
+ok 18 - grapple spends energy, travels over ticks, releases and refuses a blocked route
+  ---
+  duration_ms: 24.233669
+  type: 'test'
+  ...
+# Subtest: successful grapple reaches the authored anchor and never teleports through a pillar
+ok 19 - successful grapple reaches the authored anchor and never teleports through a pillar
+  ---
+  duration_ms: 22.910221
+  type: 'test'
+  ...
+# Subtest: expedition interiors have no grapple route or scan anchors while outdoor and historical routes remain
+ok 20 - expedition interiors have no grapple route or scan anchors while outdoor and historical routes remain
+  ---
+  duration_ms: 19.59919
+  type: 'test'
+  ...
+# Subtest: changing lanes cannot place the player inside a solid cave column
+ok 21 - changing lanes cannot place the player inside a solid cave column
+  ---
+  duration_ms: 16.187837
+  type: 'test'
+  ...
+# Subtest: blade collision, detachment, retrieval and reload conserve six actual blades
+ok 22 - blade collision, detachment, retrieval and reload conserve six actual blades
+  ---
+  duration_ms: 19.926444
+  type: 'test'
+  ...
+# Subtest: a stuck blade can be withdrawn without consuming ammunition
+ok 23 - a stuck blade can be withdrawn without consuming ammunition
+  ---
+  duration_ms: 18.061228
+  type: 'test'
+  ...
+# Subtest: throwing uses finite loaded blades, honors cooldown and leaves recoverable impacts
+ok 24 - throwing uses finite loaded blades, honors cooldown and leaves recoverable impacts
+  ---
+  duration_ms: 16.820012
+  type: 'test'
+  ...
+# Subtest: Energy Snare arms visibly, restrains without automatic damage and consumes a recoverable charge
+ok 25 - Energy Snare arms visibly, restrains without automatic damage and consumes a recoverable charge
+  ---
+  duration_ms: 14.091023
+  type: 'test'
+  ...
+# Subtest: scan reports nearby same-plane objects and anchors, never entities behind a column
+ok 26 - scan reports nearby same-plane objects and anchors, never entities behind a column
+  ---
+  duration_ms: 16.670294
+  type: 'test'
+  ...
+# Subtest: stalactite requires two hits and a warning before a single symmetric impact
+ok 27 - stalactite requires two hits and a warning before a single symmetric impact
+  ---
+  duration_ms: 9.788562
+  type: 'test'
+  ...
+# Subtest: extended sword damage preserves the scripted Kalisk regeneration and objective event
+ok 28 - extended sword damage preserves the scripted Kalisk regeneration and objective event
+  ---
+  duration_ms: 67.617774
+  type: 'test'
+  ...
+# Subtest: ecological sequence advances through actual approaches and contact strikes once in simulation time
+ok 29 - ecological sequence advances through actual approaches and contact strikes once in simulation time
+  ---
+  duration_ms: 43.20361
+  type: 'test'
+  ...
+# Subtest: intro, outcomes, death, finish and explicit pause freeze every kit clock
+ok 30 - intro, outcomes, death, finish and explicit pause freeze every kit clock
+  ---
+  duration_ms: 5.247217
+  type: 'test'
+  ...
+# Subtest: resource counts persist across scene transitions; checkpoint retry resets deliberately
+ok 31 - resource counts persist across scene transitions; checkpoint retry resets deliberately
+  ---
+  duration_ms: 4.62441
+  type: 'test'
+  ...
+# Subtest: rearming requires the real supply position and does not work remotely
+ok 32 - rearming requires the real supply position and does not work remotely
+  ---
+  duration_ms: 6.272354
+  type: 'test'
+  ...
+# Subtest: synthetics and post-loss organic scenes do not acquire the advanced Yautja kit
+ok 33 - synthetics and post-loss organic scenes do not acquire the advanced Yautja kit
+  ---
+  duration_ms: 7.642935
+  type: 'test'
+  ...
+# Subtest: restore round trip conserves spent ammunition, trap arming and crystal warning
+ok 34 - restore round trip conserves spent ammunition, trap arming and crystal warning
+  ---
+  duration_ms: 9.63746
+  type: 'test'
+  ...
+# Subtest: legacy saves migrate; future kit schemas and duplicated ammunition are rejected or bounded
+ok 35 - legacy saves migrate; future kit schemas and duplicated ammunition are rejected or bounded
+  ---
+  duration_ms: 11.1512
+  type: 'test'
+  ...
+# Subtest: 30 and 60 Hz travel agree and long/infinite frames cannot tunnel
+ok 36 - 30 and 60 Hz travel agree and long/infinite frames cannot tunnel
+  ---
+  duration_ms: 24.006842
+  type: 'test'
+  ...
+# Subtest: practice toy rewards three correctly timed parries, never early/remote presses or injury
+ok 37 - practice toy rewards three correctly timed parries, never early/remote presses or injury
+  ---
+  duration_ms: 13.038422
+  type: 'test'
+  ...
+# Subtest: cave pillars obstruct hostile movement and incoming attacks as well as the player
+ok 38 - cave pillars obstruct hostile movement and incoming attacks as well as the player
+  ---
+  duration_ms: 15.270422
+  type: 'test'
+  ...
+# Subtest: Kalisk observation never kills the target, including direct attacks and restore
+ok 39 - Kalisk observation never kills the target, including direct attacks and restore
+  ---
+  duration_ms: 6.337085
+  type: 'test'
+  ...
+# Subtest: hologram selects the actual destination and carries supplies to every route
+ok 40 - hologram selects the actual destination and carries supplies to every route
+  ---
+  duration_ms: 6.320981
+  type: 'test'
+  ...
+# Subtest: cockpit arrival waits for simulation time, announces once and survives restoration
+ok 41 - cockpit arrival waits for simulation time, announces once and survives restoration
+  ---
+  duration_ms: 24.22311
+  type: 'test'
+  ...
+# Subtest: migrated cockpit saves cannot announce while paused or during a zero-length step
+ok 42 - migrated cockpit saves cannot announce while paused or during a zero-length step
+  ---
+  duration_ms: 10.045785
+  type: 'test'
+  ...
+# Subtest: tunic changes only in active expedition play, persists and rejects future expedition saves
+ok 43 - tunic changes only in active expedition play, persists and rejects future expedition saves
+  ---
+  duration_ms: 7.941117
+  type: 'test'
+  ...
+# Subtest: retry retains the selected prey and tunic while resetting encounter announcement and supplies
+ok 44 - retry retains the selected prey and tunic while resetting encounter announcement and supplies
+  ---
+  duration_ms: 9.479965
+  type: 'test'
+  ...
+# Subtest: historical objective + exit with extensions: wy_recovery
+ok 45 - historical objective + exit with extensions: wy_recovery
+  ---
+  duration_ms: 6.902071
+  type: 'test'
+  ...
+# Subtest: historical objective + exit with extensions: wy_power
+ok 46 - historical objective + exit with extensions: wy_power
+  ---
+  duration_ms: 4.524542
+  type: 'test'
+  ...
+# Subtest: historical objective + exit with extensions: wy_briefing
+ok 47 - historical objective + exit with extensions: wy_briefing
+  ---
+  duration_ms: 4.619213
+  type: 'test'
+  ...
+# Subtest: historical objective + exit with extensions: wy_checks
+ok 48 - historical objective + exit with extensions: wy_checks
+  ---
+  duration_ms: 3.421154
+  type: 'test'
+  ...
+# Subtest: historical objective + exit with extensions: wy_jungle_entry
+ok 49 - historical objective + exit with extensions: wy_jungle_entry
+  ---
+  duration_ms: 3.49283
+  type: 'test'
+  ...
+# Subtest: historical objective + exit with extensions: wy_relay
+ok 50 - historical objective + exit with extensions: wy_relay
+  ---
+  duration_ms: 31.589223
+  type: 'test'
+  ...
+# Subtest: historical objective + exit with extensions: wy_ship_wreck
+ok 51 - historical objective + exit with extensions: wy_ship_wreck
+  ---
+  duration_ms: 4.315479
+  type: 'test'
+  ...
+# Subtest: historical objective + exit with extensions: wy_airlock
+ok 52 - historical objective + exit with extensions: wy_airlock
+  ---
+  duration_ms: 5.961476
+  type: 'test'
+  ...
+# Subtest: historical objective + exit with extensions: wy_trophy_deck
+ok 53 - historical objective + exit with extensions: wy_trophy_deck
+  ---
+  duration_ms: 4.283851
+  type: 'test'
+  ...
+# Subtest: historical objective + exit with extensions: wy_cockpit
+ok 54 - historical objective + exit with extensions: wy_cockpit
+  ---
+  duration_ms: 4.097349
+  type: 'test'
+  ...
+# Subtest: historical objective + exit with extensions: wy_inventory
+ok 55 - historical objective + exit with extensions: wy_inventory
+  ---
+  duration_ms: 6.452566
+  type: 'test'
+  ...
+# Subtest: historical objective + exit with extensions: wy_track
+ok 56 - historical objective + exit with extensions: wy_track
+  ---
+  duration_ms: 37.706839
+  type: 'test'
+  ...
+# Subtest: historical objective + exit with extensions: wy_overlook
+ok 57 - historical objective + exit with extensions: wy_overlook
+  ---
+  duration_ms: 29.088915
+  type: 'test'
+  ...
+# Subtest: historical objective + exit with extensions: wy_den_edge
+ok 58 - historical objective + exit with extensions: wy_den_edge
+  ---
+  duration_ms: 13.08589
+  type: 'test'
+  ...
+# Subtest: historical objective + exit with extensions: wy_capture
+ok 59 - historical objective + exit with extensions: wy_capture
+  ---
+  duration_ms: 16.65853
+  type: 'test'
+  ...
+# Subtest: historical objective + exit with extensions: wy_transport
+ok 60 - historical objective + exit with extensions: wy_transport
+  ---
+  duration_ms: 29.53431
+  type: 'test'
+  ...
+# Subtest: historical objective + exit with extensions: wy_transfer
+ok 61 - historical objective + exit with extensions: wy_transfer
+  ---
+  duration_ms: 5.283928
+  type: 'test'
+  ...
+# Subtest: historical objective + exit with extensions: wy_experiment
+ok 62 - historical objective + exit with extensions: wy_experiment
+  ---
+  duration_ms: 3.390337
+  type: 'test'
+  ...
+# Subtest: historical objective + exit with extensions: wy_decommission
+ok 63 - historical objective + exit with extensions: wy_decommission
+  ---
+  duration_ms: 13.134148
+  type: 'test'
+  ...
+# Subtest: historical objective + exit with extensions: wy_alarm
+ok 64 - historical objective + exit with extensions: wy_alarm
+  ---
+  duration_ms: 3.909522
+  type: 'test'
+  ...
+# Subtest: historical objective + exit with extensions: wy_breach
+ok 65 - historical objective + exit with extensions: wy_breach
+  ---
+  duration_ms: 3.513963
+  type: 'test'
+  ...
+# Subtest: historical objective + exit with extensions: wy_legs
+ok 66 - historical objective + exit with extensions: wy_legs
+  ---
+  duration_ms: 6.469633
+  type: 'test'
+  ...
+# Subtest: historical objective + exit with extensions: wy_loader
+ok 67 - historical objective + exit with extensions: wy_loader
+  ---
+  duration_ms: 4.767996
+  type: 'test'
+  ...
+# Subtest: historical objective + exit with extensions: wy_loader_check
+ok 68 - historical objective + exit with extensions: wy_loader_check
+  ---
+  duration_ms: 6.435585
+  type: 'test'
+  ...
+# Subtest: historical objective + exit with extensions: wy_finale
+ok 69 - historical objective + exit with extensions: wy_finale
+  ---
+  duration_ms: 7.578873
+  type: 'test'
+  ...
+# Subtest: historical objective + exit with extensions: pred_crystal_cave
+ok 70 - historical objective + exit with extensions: pred_crystal_cave
+  ---
+  duration_ms: 10.662652
+  type: 'test'
+  ...
+# Subtest: historical objective + exit with extensions: pred_trial_exit
+ok 71 - historical objective + exit with extensions: pred_trial_exit
+  ---
+  duration_ms: 7.599329
+  type: 'test'
+  ...
+# Subtest: historical objective + exit with extensions: pred_hunt_atlas
+ok 72 - historical objective + exit with extensions: pred_hunt_atlas
+  ---
+  duration_ms: 8.220218
+  type: 'test'
+  ...
+# Subtest: historical objective + exit with extensions: pred_navigation
+ok 73 - historical objective + exit with extensions: pred_navigation
+  ---
+  duration_ms: 4.079909
+  type: 'test'
+  ...
+# Subtest: historical objective + exit with extensions: pred_trophy_room
+ok 74 - historical objective + exit with extensions: pred_trophy_room
+  ---
+  duration_ms: 6.794742
+  type: 'test'
+  ...
+# Subtest: historical objective + exit with extensions: pred_gear_check
+ok 75 - historical objective + exit with extensions: pred_gear_check
+  ---
+  duration_ms: 10.923034
+  type: 'test'
+  ...
+# Subtest: historical objective + exit with extensions: pred_father
+ok 76 - historical objective + exit with extensions: pred_father
+  ---
+  duration_ms: 14.525903
+  type: 'test'
+  ...
+# Subtest: historical objective + exit with extensions: pred_launch
+ok 77 - historical objective + exit with extensions: pred_launch
+  ---
+  duration_ms: 39.20401
+  type: 'test'
+  ...
+# Subtest: historical objective + exit with extensions: pred_orbit
+ok 78 - historical objective + exit with extensions: pred_orbit
+  ---
+  duration_ms: 18.001069
+  type: 'test'
+  ...
+# Subtest: historical objective + exit with extensions: pred_pod_release
+ok 79 - historical objective + exit with extensions: pred_pod_release
+  ---
+  duration_ms: 4.992668
+  type: 'test'
+  ...
+# Subtest: historical objective + exit with extensions: pred_pod
+ok 80 - historical objective + exit with extensions: pred_pod
+  ---
+  duration_ms: 38.609779
+  type: 'test'
+  ...
+# Subtest: historical objective + exit with extensions: pred_vines
+ok 81 - historical objective + exit with extensions: pred_vines
+  ---
+  duration_ms: 49.951253
+  type: 'test'
+  ...
+# Subtest: historical objective + exit with extensions: pred_after_vines
+ok 82 - historical objective + exit with extensions: pred_after_vines
+  ---
+  duration_ms: 9.218289
+  type: 'test'
+  ...
+# Subtest: historical objective + exit with extensions: pred_spike_field
+ok 83 - historical objective + exit with extensions: pred_spike_field
+  ---
+  duration_ms: 5.702607
+  type: 'test'
+  ...
+# Subtest: historical objective + exit with extensions: pred_thia
+ok 84 - historical objective + exit with extensions: pred_thia
+  ---
+  duration_ms: 14.875885
+  type: 'test'
+  ...
+# Subtest: historical objective + exit with extensions: pred_canopy
+ok 85 - historical objective + exit with extensions: pred_canopy
+  ---
+  duration_ms: 13.361282
+  type: 'test'
+  ...
+# Subtest: historical objective + exit with extensions: pred_imbre
+ok 86 - historical objective + exit with extensions: pred_imbre
+  ---
+  duration_ms: 3.327542
+  type: 'test'
+  ...
+# Subtest: historical objective + exit with extensions: pred_water
+ok 87 - historical objective + exit with extensions: pred_water
+  ---
+  duration_ms: 13.40985
+  type: 'test'
+  ...
+# Subtest: historical objective + exit with extensions: pred_razor
+ok 88 - historical objective + exit with extensions: pred_razor
+  ---
+  duration_ms: 17.702016
+  type: 'test'
+  ...
+# Subtest: historical objective + exit with extensions: pred_bison_track
+ok 89 - historical objective + exit with extensions: pred_bison_track
+  ---
+  duration_ms: 6.877148
+  type: 'test'
+  ...
+# Subtest: historical objective + exit with extensions: pred_bison
+ok 90 - historical objective + exit with extensions: pred_bison
+  ---
+  duration_ms: 6.604101
+  type: 'test'
+  ...
+# Subtest: historical objective + exit with extensions: pred_luna
+ok 91 - historical objective + exit with extensions: pred_luna
+  ---
+  duration_ms: 5.667319
+  type: 'test'
+  ...
+# Subtest: historical objective + exit with extensions: pred_camp
+ok 92 - historical objective + exit with extensions: pred_camp
+  ---
+  duration_ms: 3.765585
+  type: 'test'
+  ...
+# Subtest: historical objective + exit with extensions: pred_watch
+ok 93 - historical objective + exit with extensions: pred_watch
+  ---
+  duration_ms: 14.029978
+  type: 'test'
+  ...
+# Subtest: historical objective + exit with extensions: pred_wreckage
+ok 94 - historical objective + exit with extensions: pred_wreckage
+  ---
+  duration_ms: 4.151534
+  type: 'test'
+  ...
+# Subtest: historical objective + exit with extensions: pred_terminal_access
+ok 95 - historical objective + exit with extensions: pred_terminal_access
+  ---
+  duration_ms: 3.903006
+  type: 'test'
+  ...
+# Subtest: historical objective + exit with extensions: pred_mother
+ok 96 - historical objective + exit with extensions: pred_mother
+  ---
+  duration_ms: 3.776724
+  type: 'test'
+  ...
+# Subtest: historical objective + exit with extensions: pred_den
+ok 97 - historical objective + exit with extensions: pred_den
+  ---
+  duration_ms: 5.129705
+  type: 'test'
+  ...
+# Subtest: historical objective + exit with extensions: pred_capture
+ok 98 - historical objective + exit with extensions: pred_capture
+  ---
+  duration_ms: 16.117973
+  type: 'test'
+  ...
+# Subtest: historical objective + exit with extensions: pred_lab
+ok 99 - historical objective + exit with extensions: pred_lab
+  ---
+  duration_ms: 14.490125
+  type: 'test'
+  ...
+# Subtest: historical objective + exit with extensions: pred_escape
+ok 100 - historical objective + exit with extensions: pred_escape
+  ---
+  duration_ms: 3.580405
+  type: 'test'
+  ...
+# Subtest: historical objective + exit with extensions: pred_service_exit
+ok 101 - historical objective + exit with extensions: pred_service_exit
+  ---
+  duration_ms: 3.353662
+  type: 'test'
+  ...
+# Subtest: historical objective + exit with extensions: pred_kwei_wreck
+ok 102 - historical objective + exit with extensions: pred_kwei_wreck
+  ---
+  duration_ms: 3.12014
+  type: 'test'
+  ...
+# Subtest: historical objective + exit with extensions: pred_salvage
+ok 103 - historical objective + exit with extensions: pred_salvage
+  ---
+  duration_ms: 3.476483
+  type: 'test'
+  ...
+# Subtest: historical objective + exit with extensions: pred_organic
+ok 104 - historical objective + exit with extensions: pred_organic
+  ---
+  duration_ms: 3.62034
+  type: 'test'
+  ...
+# Subtest: historical objective + exit with extensions: pred_approach
+ok 105 - historical objective + exit with extensions: pred_approach
+  ---
+  duration_ms: 17.997669
+  type: 'test'
+  ...
+# Subtest: historical objective + exit with extensions: pred_infiltration
+ok 106 - historical objective + exit with extensions: pred_infiltration
+  ---
+  duration_ms: 3.989186
+  type: 'test'
+  ...
+# Subtest: historical objective + exit with extensions: pred_rescue
+ok 107 - historical objective + exit with extensions: pred_rescue
+  ---
+  duration_ms: 3.978468
+  type: 'test'
+  ...
+# Subtest: historical objective + exit with extensions: pred_reunited
+ok 108 - historical objective + exit with extensions: pred_reunited
+  ---
+  duration_ms: 15.457531
+  type: 'test'
+  ...
+# Subtest: historical objective + exit with extensions: pred_free_kalisk
+ok 109 - historical objective + exit with extensions: pred_free_kalisk
+  ---
+  duration_ms: 3.462361
+  type: 'test'
+  ...
+# Subtest: historical objective + exit with extensions: pred_tessa
+ok 110 - historical objective + exit with extensions: pred_tessa
+  ---
+  duration_ms: 4.176943
+  type: 'test'
+  ...
+# Subtest: historical objective + exit with extensions: pred_return
+ok 111 - historical objective + exit with extensions: pred_return
+  ---
+  duration_ms: 3.598764
+  type: 'test'
+  ...
+# Subtest: historical objective + exit with extensions: pred_njohrr
+ok 112 - historical objective + exit with extensions: pred_njohrr
+  ---
+  duration_ms: 6.570339
+  type: 'test'
+  ...
+# Subtest: historical objective + exit with extensions: pred_mother_ship
+ok 113 - historical objective + exit with extensions: pred_mother_ship
+  ---
+  duration_ms: 2.995359
+  type: 'test'
+  ...
+# Subtest: sword moves from hip to deployment over simulation time and cannot strike during the motion
+ok 114 - sword moves from hip to deployment over simulation time and cannot strike during the motion
+  ---
+  duration_ms: 24.734485
+  type: 'test'
+  ...
+# Subtest: reholstering and interrupting deployment never leave an invisible active sword
+ok 115 - reholstering and interrupting deployment never leave an invisible active sword
+  ---
+  duration_ms: 8.999938
+  type: 'test'
+  ...
+# Subtest: all three fauna actors exist while the opening is remote, then stalk and strike at contact
+ok 116 - all three fauna actors exist while the opening is remote, then stalk and strike at contact
+  ---
+  duration_ms: 21.883408
+  type: 'test'
+  ...
+# Subtest: fauna pause and restore preserve positions and windup; each kill fires exactly once
+ok 117 - fauna pause and restore preserve positions and windup; each kill fires exactly once
+  ---
+  duration_ms: 15.121194
+  type: 'test'
+  ...
+# Subtest: unseen predation grants no knowledge; close same-plane scans recover missed evidence and allow exit
+ok 118 - unseen predation grants no knowledge; close same-plane scans recover missed evidence and allow exit
+  ---
+  duration_ms: 19.042066
+  type: 'test'
+  ...
+# Subtest: legacy ecology stage migrates to remains without inventing a witnessed event or losing completed scenes
+ok 119 - legacy ecology stage migrates to remains without inventing a witnessed event or losing completed scenes
+  ---
+  duration_ms: 6.158573
+  type: 'test'
+  ...
+# Subtest: skiff requires a nearby ground approach and is scoped to the coastal excursion
+ok 120 - skiff requires a nearby ground approach and is scoped to the coastal excursion
+  ---
+  duration_ms: 7.721493
+  type: 'test'
+  ...
+# Subtest: skiff movement accelerates the rider and locks hand equipment and ground interactions
+ok 121 - skiff movement accelerates the rider and locks hand equipment and ground interactions
+  ---
+  duration_ms: 7.40599
+  type: 'test'
+  ...
+# Subtest: coastal slabs stop the skiff and lane steering cannot place its hull through rock
+ok 122 - coastal slabs stop the skiff and lane steering cannot place its hull through rock
+  ---
+  duration_ms: 15.577996
+  type: 'test'
+  ...
+# Subtest: dismount needs braking and chooses a free foot position; parked vehicles remain in place
+ok 123 - dismount needs braking and chooses a free foot position; parked vehicles remain in place
+  ---
+  duration_ms: 9.414518
+  type: 'test'
+  ...
+# Subtest: moving skiff pause and save/load conserve velocity, occupied lane and rider position
+ok 124 - moving skiff pause and save/load conserve velocity, occupied lane and rider position
+  ---
+  duration_ms: 5.812409
+  type: 'test'
+  ...
+# Subtest: vehicle exit is on foot; new scenes and deliberate retry do not inherit an occupied skiff
+ok 125 - vehicle exit is on foot; new scenes and deliberate retry do not inherit an occupied skiff
+  ---
+  duration_ms: 5.18353
+  type: 'test'
+  ...
+# Subtest: restoration bounds a malformed vehicle and rejects unsupported nested save versions
+ok 126 - restoration bounds a malformed vehicle and rejects unsupported nested save versions
+  ---
+  duration_ms: 4.989444
+  type: 'test'
+  ...
+# Subtest: invalid or very long frames cannot tunnel a mounted skiff through a coastal slab
+ok 127 - invalid or very long frames cannot tunnel a mounted skiff through a coastal slab
+  ---
+  duration_ms: 6.397646
+  type: 'test'
+  ...
+# Subtest: every encounter, loadout and rendered role resolves in all three campaigns
+ok 128 - every encounter, loadout and rendered role resolves in all three campaigns
+  ---
+  duration_ms: 11.532034
+  type: 'test'
+  ...
+# Subtest: distinct actors retain their identities at the spacecraft, nest, laboratory and clan
+ok 129 - distinct actors retain their identities at the spacecraft, nest, laboratory and clan
+  ---
+  duration_ms: 0.88507
+  type: 'test'
+  ...
+# Subtest: 69 scenes: 25 WY, 44 Dek; 46 inherited and 23 labelled bridges
+ok 130 - 69 scenes: 25 WY, 44 Dek; 46 inherited and 23 labelled bridges
+  ---
+  duration_ms: 3.362247
+  type: 'test'
+  ...
+# Subtest: Graphs, equipment and enemy references are valid
+ok 131 - Graphs, equipment and enemy references are valid
+  ---
+  duration_ms: 0.48051
+  type: 'test'
+  ...
+# Subtest: Intro and outcome freeze simulation
+ok 132 - Intro and outcome freeze simulation
+  ---
+  duration_ms: 1.116454
+  type: 'test'
+  ...
+# Subtest: Four depth planes cycle once and jump height is physical
+ok 133 - Four depth planes cycle once and jump height is physical
+  ---
+  duration_ms: 1.130699
+  type: 'test'
+  ...
+# Subtest: Cooldown prevents repeated damage in one frame
+ok 134 - Cooldown prevents repeated damage in one frame
+  ---
+  duration_ms: 0.629263
+  type: 'test'
+  ...
+# Subtest: Range and plane restrict attacks
+ok 135 - Range and plane restrict attacks
+  ---
+  duration_ms: 0.317972
+  type: 'test'
+  ...
+# Subtest: Ranged ammunition and reload are finite
+ok 136 - Ranged ammunition and reload are finite
+  ---
+  duration_ms: 3.20658
+  type: 'test'
+  ...
+# Subtest: Healing uses only two charges, and only a medical kit
+ok 137 - Healing uses only two charges, and only a medical kit
+  ---
+  duration_ms: 0.371079
+  type: 'test'
+  ...
+# Subtest: Puzzle order cannot be skipped
+ok 138 - Puzzle order cannot be skipped
+  ---
+  duration_ms: 0.801177
+  type: 'test'
+  ...
+# Subtest: Multi-target boss does not end on the first target
+ok 139 - Multi-target boss does not end on the first target
+  ---
+  duration_ms: 0.364758
+  type: 'test'
+  ...
+# Subtest: Kalisk regeneration is an event, not a kill
+ok 140 - Kalisk regeneration is an event, not a kill
+  ---
+  duration_ms: 0.366756
+  type: 'test'
+  ...
+# Subtest: No companions before their story appearance
+ok 141 - No companions before their story appearance
+  ---
+  duration_ms: 0.381745
+  type: 'test'
+  ...
+# Subtest: Boss telegraphs precede damage; phases accelerate cooldowns
+ok 142 - Boss telegraphs precede damage; phases accelerate cooldowns
+  ---
+  duration_ms: 1.068396
+  type: 'test'
+  ...
+# Subtest: Death and retry reset the whole encounter
+ok 143 - Death and retry reset the whole encounter
+  ---
+  duration_ms: 0.200201
+  type: 'test'
+  ...
+# Subtest: Progress, inventory and enemy damage survive serialization
+ok 144 - Progress, inventory and enemy damage survive serialization
+  ---
+  duration_ms: 1.008851
+  type: 'test'
+  ...
+# Subtest: Legacy migration preserves completions; rejects future/corrupt saves
+ok 145 - Legacy migration preserves completions; rejects future/corrupt saves
+  ---
+  duration_ms: 1.09928
+  type: 'test'
+  ...
+# Subtest: Malformed numeric values are clamped safely
+ok 146 - Malformed numeric values are clamped safely
+  ---
+  duration_ms: 0.463192
+  type: 'test'
+  ...
+# Subtest: 30/60 Hz movement agrees, and outlier frames are bounded
+ok 147 - 30/60 Hz movement agrees, and outlier frames are bounded
+  ---
+  duration_ms: 0.730063
+  type: 'test'
+  ...
+# Subtest: Objective + exit: wy_recovery
+ok 148 - Objective + exit: wy_recovery
+  ---
+  duration_ms: 0.440678
+  type: 'test'
+  ...
+# Subtest: Objective + exit: wy_power
+ok 149 - Objective + exit: wy_power
+  ---
+  duration_ms: 0.10032
+  type: 'test'
+  ...
+# Subtest: Objective + exit: wy_briefing
+ok 150 - Objective + exit: wy_briefing
+  ---
+  duration_ms: 0.315179
+  type: 'test'
+  ...
+# Subtest: Objective + exit: wy_checks
+ok 151 - Objective + exit: wy_checks
+  ---
+  duration_ms: 0.117586
+  type: 'test'
+  ...
+# Subtest: Objective + exit: wy_jungle_entry
+ok 152 - Objective + exit: wy_jungle_entry
+  ---
+  duration_ms: 0.276217
+  type: 'test'
+  ...
+# Subtest: Objective + exit: wy_relay
+ok 153 - Objective + exit: wy_relay
+  ---
+  duration_ms: 1.712806
+  type: 'test'
+  ...
+# Subtest: Objective + exit: wy_ship_wreck
+ok 154 - Objective + exit: wy_ship_wreck
+  ---
+  duration_ms: 0.126095
+  type: 'test'
+  ...
+# Subtest: Objective + exit: wy_airlock
+ok 155 - Objective + exit: wy_airlock
+  ---
+  duration_ms: 0.120807
+  type: 'test'
+  ...
+# Subtest: Objective + exit: wy_trophy_deck
+ok 156 - Objective + exit: wy_trophy_deck
+  ---
+  duration_ms: 0.076365
+  type: 'test'
+  ...
+# Subtest: Objective + exit: wy_cockpit
+ok 157 - Objective + exit: wy_cockpit
+  ---
+  duration_ms: 0.285408
+  type: 'test'
+  ...
+# Subtest: Objective + exit: wy_inventory
+ok 158 - Objective + exit: wy_inventory
+  ---
+  duration_ms: 0.088051
+  type: 'test'
+  ...
+# Subtest: Objective + exit: wy_track
+ok 159 - Objective + exit: wy_track
+  ---
+  duration_ms: 1.629546
+  type: 'test'
+  ...
+# Subtest: Objective + exit: wy_overlook
+ok 160 - Objective + exit: wy_overlook
+  ---
+  duration_ms: 1.718105
+  type: 'test'
+  ...
+# Subtest: Objective + exit: wy_den_edge
+ok 161 - Objective + exit: wy_den_edge
+  ---
+  duration_ms: 0.177092
+  type: 'test'
+  ...
+# Subtest: Objective + exit: wy_capture
+ok 162 - Objective + exit: wy_capture
+  ---
+  duration_ms: 0.511385
+  type: 'test'
+  ...
+# Subtest: Objective + exit: wy_transport
+ok 163 - Objective + exit: wy_transport
+  ---
+  duration_ms: 2.051655
+  type: 'test'
+  ...
+# Subtest: Objective + exit: wy_transfer
+ok 164 - Objective + exit: wy_transfer
+  ---
+  duration_ms: 0.153365
+  type: 'test'
+  ...
+# Subtest: Objective + exit: wy_experiment
+ok 165 - Objective + exit: wy_experiment
+  ---
+  duration_ms: 0.118021
+  type: 'test'
+  ...
+# Subtest: Objective + exit: wy_decommission
+ok 166 - Objective + exit: wy_decommission
+  ---
+  duration_ms: 0.254002
+  type: 'test'
+  ...
+# Subtest: Objective + exit: wy_alarm
+ok 167 - Objective + exit: wy_alarm
+  ---
+  duration_ms: 0.422832
+  type: 'test'
+  ...
+# Subtest: Objective + exit: wy_breach
+ok 168 - Objective + exit: wy_breach
+  ---
+  duration_ms: 0.150976
+  type: 'test'
+  ...
+# Subtest: Objective + exit: wy_legs
+ok 169 - Objective + exit: wy_legs
+  ---
+  duration_ms: 0.177682
+  type: 'test'
+  ...
+# Subtest: Objective + exit: wy_loader
+ok 170 - Objective + exit: wy_loader
+  ---
+  duration_ms: 0.118928
+  type: 'test'
+  ...
+# Subtest: Objective + exit: wy_loader_check
+ok 171 - Objective + exit: wy_loader_check
+  ---
+  duration_ms: 0.104357
+  type: 'test'
+  ...
+# Subtest: Objective + exit: wy_finale
+ok 172 - Objective + exit: wy_finale
+  ---
+  duration_ms: 0.219175
+  type: 'test'
+  ...
+# Subtest: Objective + exit: pred_crystal_cave
+ok 173 - Objective + exit: pred_crystal_cave
+  ---
+  duration_ms: 0.204994
+  type: 'test'
+  ...
+# Subtest: Objective + exit: pred_trial_exit
+ok 174 - Objective + exit: pred_trial_exit
+  ---
+  duration_ms: 0.133975
+  type: 'test'
+  ...
+# Subtest: Objective + exit: pred_hunt_atlas
+ok 175 - Objective + exit: pred_hunt_atlas
+  ---
+  duration_ms: 0.284878
+  type: 'test'
+  ...
+# Subtest: Objective + exit: pred_navigation
+ok 176 - Objective + exit: pred_navigation
+  ---
+  duration_ms: 0.089084
+  type: 'test'
+  ...
+# Subtest: Objective + exit: pred_trophy_room
+ok 177 - Objective + exit: pred_trophy_room
+  ---
+  duration_ms: 0.0758
+  type: 'test'
+  ...
+# Subtest: Objective + exit: pred_gear_check
+ok 178 - Objective + exit: pred_gear_check
+  ---
+  duration_ms: 0.082451
+  type: 'test'
+  ...
+# Subtest: Objective + exit: pred_father
+ok 179 - Objective + exit: pred_father
+  ---
+  duration_ms: 0.182757
+  type: 'test'
+  ...
+# Subtest: Objective + exit: pred_launch
+ok 180 - Objective + exit: pred_launch
+  ---
+  duration_ms: 0.558908
+  type: 'test'
+  ...
+# Subtest: Objective + exit: pred_orbit
+ok 181 - Objective + exit: pred_orbit
+  ---
+  duration_ms: 1.584937
+  type: 'test'
+  ...
+# Subtest: Objective + exit: pred_pod_release
+ok 182 - Objective + exit: pred_pod_release
+  ---
+  duration_ms: 0.135591
+  type: 'test'
+  ...
+# Subtest: Objective + exit: pred_pod
+ok 183 - Objective + exit: pred_pod
+  ---
+  duration_ms: 0.705575
+  type: 'test'
+  ...
+# Subtest: Objective + exit: pred_vines
+ok 184 - Objective + exit: pred_vines
+  ---
+  duration_ms: 0.736357
+  type: 'test'
+  ...
+# Subtest: Objective + exit: pred_after_vines
+ok 185 - Objective + exit: pred_after_vines
+  ---
+  duration_ms: 0.222742
+  type: 'test'
+  ...
+# Subtest: Objective + exit: pred_spike_field
+ok 186 - Objective + exit: pred_spike_field
+  ---
+  duration_ms: 0.300987
+  type: 'test'
+  ...
+# Subtest: Objective + exit: pred_thia
+ok 187 - Objective + exit: pred_thia
+  ---
+  duration_ms: 1.050567
+  type: 'test'
+  ...
+# Subtest: Objective + exit: pred_canopy
+ok 188 - Objective + exit: pred_canopy
+  ---
+  duration_ms: 0.750533
+  type: 'test'
+  ...
+# Subtest: Objective + exit: pred_imbre
+ok 189 - Objective + exit: pred_imbre
+  ---
+  duration_ms: 0.115535
+  type: 'test'
+  ...
+# Subtest: Objective + exit: pred_water
+ok 190 - Objective + exit: pred_water
+  ---
+  duration_ms: 0.9678
+  type: 'test'
+  ...
+# Subtest: Objective + exit: pred_razor
+ok 191 - Objective + exit: pred_razor
+  ---
+  duration_ms: 1.040595
+  type: 'test'
+  ...
+# Subtest: Objective + exit: pred_bison_track
+ok 192 - Objective + exit: pred_bison_track
+  ---
+  duration_ms: 0.103673
+  type: 'test'
+  ...
+# Subtest: Objective + exit: pred_bison
+ok 193 - Objective + exit: pred_bison
+  ---
+  duration_ms: 0.162119
+  type: 'test'
+  ...
+# Subtest: Objective + exit: pred_luna
+ok 194 - Objective + exit: pred_luna
+  ---
+  duration_ms: 0.13826
+  type: 'test'
+  ...
+# Subtest: Objective + exit: pred_camp
+ok 195 - Objective + exit: pred_camp
+  ---
+  duration_ms: 0.112887
+  type: 'test'
+  ...
+# Subtest: Objective + exit: pred_watch
+ok 196 - Objective + exit: pred_watch
+  ---
+  duration_ms: 1.04997
+  type: 'test'
+  ...
+# Subtest: Objective + exit: pred_wreckage
+ok 197 - Objective + exit: pred_wreckage
+  ---
+  duration_ms: 0.111189
+  type: 'test'
+  ...
+# Subtest: Objective + exit: pred_terminal_access
+ok 198 - Objective + exit: pred_terminal_access
+  ---
+  duration_ms: 0.155081
+  type: 'test'
+  ...
+# Subtest: Objective + exit: pred_mother
+ok 199 - Objective + exit: pred_mother
+  ---
+  duration_ms: 0.075374
+  type: 'test'
+  ...
+# Subtest: Objective + exit: pred_den
+ok 200 - Objective + exit: pred_den
+  ---
+  duration_ms: 0.092432
+  type: 'test'
+  ...
+# Subtest: Objective + exit: pred_capture
+ok 201 - Objective + exit: pred_capture
+  ---
+  duration_ms: 0.963529
+  type: 'test'
+  ...
+# Subtest: Objective + exit: pred_lab
+ok 202 - Objective + exit: pred_lab
+  ---
+  duration_ms: 1.58383
+  type: 'test'
+  ...
+# Subtest: Objective + exit: pred_escape
+ok 203 - Objective + exit: pred_escape
+  ---
+  duration_ms: 0.113291
+  type: 'test'
+  ...
+# Subtest: Objective + exit: pred_service_exit
+ok 204 - Objective + exit: pred_service_exit
+  ---
+  duration_ms: 0.069414
+  type: 'test'
+  ...
+# Subtest: Objective + exit: pred_kwei_wreck
+ok 205 - Objective + exit: pred_kwei_wreck
+  ---
+  duration_ms: 0.052449
+  type: 'test'
+  ...
+# Subtest: Objective + exit: pred_salvage
+ok 206 - Objective + exit: pred_salvage
+  ---
+  duration_ms: 0.0917
+  type: 'test'
+  ...
+# Subtest: Objective + exit: pred_organic
+ok 207 - Objective + exit: pred_organic
+  ---
+  duration_ms: 0.062939
+  type: 'test'
+  ...
+# Subtest: Objective + exit: pred_approach
+ok 208 - Objective + exit: pred_approach
+  ---
+  duration_ms: 0.989797
+  type: 'test'
+  ...
+# Subtest: Objective + exit: pred_infiltration
+ok 209 - Objective + exit: pred_infiltration
+  ---
+  duration_ms: 0.165757
+  type: 'test'
+  ...
+# Subtest: Objective + exit: pred_rescue
+ok 210 - Objective + exit: pred_rescue
+  ---
+  duration_ms: 0.112558
+  type: 'test'
+  ...
+# Subtest: Objective + exit: pred_reunited
+ok 211 - Objective + exit: pred_reunited
+  ---
+  duration_ms: 1.623172
+  type: 'test'
+  ...
+# Subtest: Objective + exit: pred_free_kalisk
+ok 212 - Objective + exit: pred_free_kalisk
+  ---
+  duration_ms: 0.200883
+  type: 'test'
+  ...
+# Subtest: Objective + exit: pred_tessa
+ok 213 - Objective + exit: pred_tessa
+  ---
+  duration_ms: 0.189035
+  type: 'test'
+  ...
+# Subtest: Objective + exit: pred_return
+ok 214 - Objective + exit: pred_return
+  ---
+  duration_ms: 0.075113
+  type: 'test'
+  ...
+# Subtest: Objective + exit: pred_njohrr
+ok 215 - Objective + exit: pred_njohrr
+  ---
+  duration_ms: 0.525315
+  type: 'test'
+  ...
+# Subtest: Objective + exit: pred_mother_ship
+ok 216 - Objective + exit: pred_mother_ship
+  ---
+  duration_ms: 0.066264
+  type: 'test'
+  ...
+# Subtest: Completion freezes the remaining combat tick
+ok 217 - Completion freezes the remaining combat tick
+  ---
+  duration_ms: 0.20578
+  type: 'test'
+  ...
+# Subtest: coastal trail uses the existing desert and a real owner-bound exterior threshold
+ok 218 - coastal trail uses the existing desert and a real owner-bound exterior threshold
+  ---
+  duration_ms: 4.523783
+  type: 'test'
+  ...
+# Subtest: future gear and coastal skiff depend on confirmed chronology, never wall-clock date
+ok 219 - future gear and coastal skiff depend on confirmed chronology, never wall-clock date
+  ---
+  duration_ms: 3.537092
+  type: 'test'
+  ...
+# Subtest: all seven Badlands choices bind to existing usable inventory, without granting a family
+ok 220 - all seven Badlands choices bind to existing usable inventory, without granting a family
+  ---
+  duration_ms: 2.306747
+  type: 'test'
+  ...
+# Subtest: the general armory writer shares the era gate and preserves old saved selections
+ok 221 - the general armory writer shares the era gate and preserves old saved selections
+  ---
+  duration_ms: 26.634683
+  type: 'test'
+  ...
+# Subtest: native authored hunt validates its coast, actual fauna roster and zero campaign reward
+ok 222 - native authored hunt validates its coast, actual fauna roster and zero campaign reward
+  ---
+  duration_ms: 5.349204
+  type: 'test'
+  ...
+# Subtest: terminal report merges known fauna into the bestiary once and survives export/import
+ok 223 - terminal report merges known fauna into the bestiary once and survives export/import
+  ---
+  duration_ms: 8.902531
+  type: 'test'
+  ...
+# Subtest: invalid terminal reports fail closed without throwing or registering victory
+ok 224 - invalid terminal reports fail closed without throwing or registering victory
+  ---
+  duration_ms: 0.660388
+  type: 'test'
+  ...
+# Subtest: briefing exposes the route, source contact and seven gated native selections
+ok 225 - briefing exposes the route, source contact and seven gated native selections
+  ---
+  duration_ms: 43.818894
+  type: 'test'
+  ...
+# Subtest: skiff departure requires future era, personal ownership, permit and a valid current receipt
+ok 226 - skiff departure requires future era, personal ownership, permit and a valid current receipt
+  ---
+  duration_ms: 4.731887
+  type: 'test'
+  ...
+# Subtest: full native skiff patrol drives, loads, cold-reloads and returns without granting another vehicle or reward
+ok 227 - full native skiff patrol drives, loads, cold-reloads and returns without granting another vehicle or reward
+  ---
+  duration_ms: 63.320532
+  type: 'test'
+  ...
+# Subtest: the current catalogue restores PREY, nested player images and declared overlays without historical archives
+ok 228 - the current catalogue restores PREY, nested player images and declared overlays without historical archives
+  ---
+  duration_ms: 140.569617
+  type: 'test'
+  ...
+# Subtest: the screen and expansion declarations restore exact PNG masters and previous poses from sparse Git
+ok 229 - the screen and expansion declarations restore exact PNG masters and previous poses from sparse Git
+  ---
+  duration_ms: 411.055824
+  type: 'test'
+  ...
+# Subtest: expansion declarations cannot restore unrelated or escaping masters or previous poses
+ok 230 - expansion declarations cannot restore unrelated or escaping masters or previous poses
+  ---
+  duration_ms: 272.105768
+  type: 'test'
+  ...
+# Subtest: a source declaration cannot import unrelated public files, traversal paths or linked PNG masters
+ok 231 - a source declaration cannot import unrelated public files, traversal paths or linked PNG masters
+  ---
+  duration_ms: 203.06957
+  type: 'test'
+  ...
+# Subtest: an actual sparse Git checkout restores exact blobs and refuses altered or truncated working bytes
+ok 232 - an actual sparse Git checkout restores exact blobs and refuses altered or truncated working bytes
+  ---
+  duration_ms: 183.936633
+  type: 'test'
+  ...
+# Subtest: a selected symlink or escaping source is rejected before sparse materialization
+ok 233 - a selected symlink or escaping source is rejected before sparse materialization
+  ---
+  duration_ms: 161.135775
+  type: 'test'
+  ...
+# Subtest: the exact native Badlands HTML and panorama restore from sparse Git and reject changed, truncated or linked delivery
+ok 234 - the exact native Badlands HTML and panorama restore from sparse Git and reject changed, truncated or linked delivery
+  ---
+  duration_ms: 300.496918
+  type: 'test'
+  ...
+# Subtest: first expedition restores exactly, respects seed and rejects future/contradictory checkpoints
+ok 235 - first expedition restores exactly, respects seed and rejects future/contradictory checkpoints
+  ---
+  duration_ms: 3.865546
+  type: 'test'
+  ...
+# Subtest: held inputs must be released before starting; pause is inert and never advances AI
+ok 236 - held inputs must be released before starting; pause is inert and never advances AI
+  ---
+  duration_ms: 4.926319
+  type: 'test'
+  ...
+# Subtest: JSON arrays and lookalike scalars never become status, projectile-owner or channel enums
+ok 237 - JSON arrays and lookalike scalars never become status, projectile-owner or channel enums
+  ---
+  duration_ms: 3.153107
+  type: 'test'
+  ...
+# Subtest: all three sectors connect by movement and branches support the hunter without teleportation
+ok 238 - all three sectors connect by movement and branches support the hunter without teleportation
+  ---
+  duration_ms: 93.485729
+  type: 'test'
+  ...
+# Subtest: cover interrupts sight/fire and AI has no knowledge of a hidden offscreen hunter
+ok 239 - cover interrupts sight/fire and AI has no knowledge of a hidden offscreen hunter
+  ---
+  duration_ms: 1.170076
+  type: 'test'
+  ...
+# Subtest: scan records only a physically visible role; weapons expose the hunter and have a cost/cadence
+ok 240 - scan records only a physically visible role; weapons expose the hunter and have a cost/cadence
+  ---
+  duration_ms: 9.415422
+  type: 'test'
+  ...
+# Subtest: a downed armed human requires a vulnerable channel; a shot interrupts it
+ok 241 - a downed armed human requires a vulnerable channel; a shot interrupts it
+  ---
+  duration_ms: 21.873019
+  type: 'test'
+  ...
+# Subtest: humans carry real components along the ground, finish without a technician and escape by actual boarding
+ok 242 - humans carry real components along the ground, finish without a technician and escape by actual boarding
+  ---
+  duration_ms: 433.541356
+  type: 'test'
+  ...
+# Subtest: sabotage delays but does not erase components or permanently disable an escape route
+ok 243 - sabotage delays but does not erase components or permanently disable an escape route
+  ---
+  duration_ms: 142.081825
+  type: 'test'
+  ...
+# Subtest: return and defeat freeze a durable outcome with no campaign grants; illegal regression is refused
+ok 244 - return and defeat freeze a durable outcome with no campaign grants; illegal regression is refused
+  ---
+  duration_ms: 4.389052
+  type: 'test'
+  ...
+# Subtest: native render assets exist and the screen refuses running through image/write failures
+ok 245 - native render assets exist and the screen refuses running through image/write failures
+  ---
+  duration_ms: 9.551385
+  type: 'test'
+  ...
+# Subtest: acceleration, braking and landing produce bounded secondary motion
+ok 246 - acceleration, braking and landing produce bounded secondary motion
+  ---
+  duration_ms: 9.273053
+  type: 'test'
+  ...
+# Subtest: pause is exact, stationary turns have no fictitious impulse, and teleports clear history
+ok 247 - pause is exact, stationary turns have no fictitious impulse, and teleports clear history
+  ---
+  duration_ms: 2.328828
+  type: 'test'
+  ...
+# Subtest: drive impulses remain identical at 30, 60 and 120 active ticks per second
+ok 248 - drive impulses remain identical at 30, 60 and 120 active ticks per second
+  ---
+  duration_ms: 6.314117
+  type: 'test'
+  ...
+# Subtest: invalid cosmetic history never detaches roots, penetrates the body or changes the input arrays
+ok 249 - invalid cosmetic history never detaches roots, penetrates the body or changes the input arrays
+  ---
+  duration_ms: 5.820468
+  type: 'test'
+  ...
+# Subtest: explicit reviewed duel IDs extend, but never replace, the eight historical arenas
+ok 250 - explicit reviewed duel IDs extend, but never replace, the eight historical arenas
+  ---
+  duration_ms: 4.068744
+  type: 'test'
+  ...
+# Subtest: each extension supports deterministic movement, both boundaries, rematch and serialized recovery
+ok 251 - each extension supports deterministic movement, both boundaries, rematch and serialized recovery
+  ---
+  duration_ms: 679.163793
+  type: 'test'
+  ...
+# Subtest: review status or a copied approval cannot manufacture a gameplay extension
+ok 252 - review status or a copied approval cannot manufacture a gameplay extension
+  ---
+  duration_ms: 94.053597
+  type: 'test'
+  ...
+# Subtest: a failed extension PNG never borrows another arena or reports a complete bank
+ok 253 - a failed extension PNG never borrows another arena or reports a complete bank
+  ---
+  duration_ms: 4.037219
+  type: 'test'
+  ...
+# Subtest: extension arena IDs survive replay encoding and deterministic playback
+ok 254 - extension arena IDs survive replay encoding and deterministic playback
+  ---
+  duration_ms: 730.921922
+  type: 'test'
+  ...
+# Subtest: the cave is selectable under Badlands and associated with the existing Dek and Kwei identities
+ok 255 - the cave is selectable under Badlands and associated with the existing Dek and Kwei identities
+  ---
+  duration_ms: 2.932674
+  type: 'test'
+  ...
+# Subtest: native duels, collision boundaries, rematch and checkpoint recovery use the cave
+ok 256 - native duels, collision boundaries, rematch and checkpoint recovery use the cave
+  ---
+  duration_ms: 21.193547
+  type: 'test'
+  ...
+# Subtest: selected cave loads its panorama and crystal, while match renders only backdrop and floor
+ok 257 - selected cave loads its panorama and crystal, while match renders only backdrop and floor
+  ---
+  duration_ms: 2.60584
+  type: 'test'
+  ...
+# Subtest: an absent panorama keeps launch blocked, with no substitution from a different stage
+ok 258 - an absent panorama keeps launch blocked, with no substitution from a different stage
+  ---
+  duration_ms: 0.720897
+  type: 'test'
+  ...
+# Subtest: real airborne hitboxes break one crystal, counting each attack once
+ok 259 - real airborne hitboxes break one crystal, counting each attack once
+  ---
+  duration_ms: 18.129381
+  type: 'test'
+  ...
+# Subtest: warning and falling are fixed-step, pause-safe, and restore deterministically
+ok 260 - warning and falling are fixed-step, pause-safe, and restore deterministically
+  ---
+  duration_ms: 16.428065
+  type: 'test'
+  ...
+# Subtest: falling crystal hits a real hurtbox only once and keeps training nonterminal
+ok 261 - falling crystal hits a real hurtbox only once and keeps training nonterminal
+  ---
+  duration_ms: 8.439851
+  type: 'test'
+  ...
+# Subtest: match, other stages and historical snapshots never gain destructible props
+ok 262 - match, other stages and historical snapshots never gain destructible props
+  ---
+  duration_ms: 1.246153
+  type: 'test'
+  ...
+# Subtest: invalid phase, position, duplicate contact, or foreign arena state is rejected on resume
+ok 263 - invalid phase, position, duplicate contact, or foreign arena state is rejected on resume
+  ---
+  duration_ms: 4.2979
+  type: 'test'
+  ...
+# Subtest: render uses the dedicated bitmap with gameplay camera and cannot mutate crystal state
+ok 264 - render uses the dedicated bitmap with gameplay camera and cannot mutate crystal state
+  ---
+  duration_ms: 4.443234
+  type: 'test'
+  ...
+# Subtest: vharuun-floodplain : accès, ramures, couvert et retour compatibles avec le vrai sol
+ok 265 - vharuun-floodplain : accès, ramures, couvert et retour compatibles avec le vrai sol
+  ---
+  duration_ms: 20.151741
+  type: 'test'
+  ...
+# Subtest: vharuun-ring : accès, ramures, couvert et retour compatibles avec le vrai sol
+ok 266 - vharuun-ring : accès, ramures, couvert et retour compatibles avec le vrai sol
+  ---
+  duration_ms: 13.968713
+  type: 'test'
+  ...
+# Subtest: avar-underwood : accès, ramures, couvert et retour compatibles avec le vrai sol
+ok 267 - avar-underwood : accès, ramures, couvert et retour compatibles avec le vrai sol
+  ---
+  duration_ms: 12.50259
+  type: 'test'
+  ...
+# Subtest: avar-court : accès, ramures, couvert et retour compatibles avec le vrai sol
+ok 268 - avar-court : accès, ramures, couvert et retour compatibles avec le vrai sol
+  ---
+  duration_ms: 5.90484
+  type: 'test'
+  ...
+# Subtest: khar-wash : accès, ramures, couvert et retour compatibles avec le vrai sol
+ok 269 - khar-wash : accès, ramures, couvert et retour compatibles avec le vrai sol
+  ---
+  duration_ms: 1.320164
+  type: 'test'
+  ...
+# Subtest: khar-quarry : accès, ramures, couvert et retour compatibles avec le vrai sol
+ok 270 - khar-quarry : accès, ramures, couvert et retour compatibles avec le vrai sol
+  ---
+  duration_ms: 2.040131
+  type: 'test'
+  ...
+# Subtest: iskhel-wreck : accès, ramures, couvert et retour compatibles avec le vrai sol
+ok 271 - iskhel-wreck : accès, ramures, couvert et retour compatibles avec le vrai sol
+  ---
+  duration_ms: 3.579201
+  type: 'test'
+  ...
+# Subtest: iskhel-drill : accès, ramures, couvert et retour compatibles avec le vrai sol
+ok 272 - iskhel-drill : accès, ramures, couvert et retour compatibles avec le vrai sol
+  ---
+  duration_ms: 4.002351
+  type: 'test'
+  ...
+# Subtest: habitats réservés aux huit arènes et ressources natives présentes
+ok 273 - habitats réservés aux huit arènes et ressources natives présentes
+  ---
+  duration_ms: 1.2918
+  type: 'test'
+  ...
+# Subtest: 28 secteurs versionnés, 20 ajouts explicites et catalogue historique strictement conservé
+ok 274 - 28 secteurs versionnés, 20 ajouts explicites et catalogue historique strictement conservé
+  ---
+  duration_ms: 2.449056
+  type: 'test'
+  ...
+# Subtest: vharuun-landing : appuis, arcs, couverts et ressources correspondent au terrain
+ok 275 - vharuun-landing : appuis, arcs, couverts et ressources correspondent au terrain
+  ---
+  duration_ms: 3.41298
+  type: 'test'
+  ...
+# Subtest: vharuun-roots : appuis, arcs, couverts et ressources correspondent au terrain
+ok 276 - vharuun-roots : appuis, arcs, couverts et ressources correspondent au terrain
+  ---
+  duration_ms: 1.561925
+  type: 'test'
+  ...
+# Subtest: vharuun-confluence : appuis, arcs, couverts et ressources correspondent au terrain
+ok 277 - vharuun-confluence : appuis, arcs, couverts et ressources correspondent au terrain
+  ---
+  duration_ms: 0.853826
+  type: 'test'
+  ...
+# Subtest: vharuun-canopy : appuis, arcs, couverts et ressources correspondent au terrain
+ok 278 - vharuun-canopy : appuis, arcs, couverts et ressources correspondent au terrain
+  ---
+  duration_ms: 0.594478
+  type: 'test'
+  ...
+# Subtest: vharuun-deep : appuis, arcs, couverts et ressources correspondent au terrain
+ok 279 - vharuun-deep : appuis, arcs, couverts et ressources correspondent au terrain
+  ---
+  duration_ms: 1.081692
+  type: 'test'
+  ...
+# Subtest: avar-landing : appuis, arcs, couverts et ressources correspondent au terrain
+ok 280 - avar-landing : appuis, arcs, couverts et ressources correspondent au terrain
+  ---
+  duration_ms: 0.93344
+  type: 'test'
+  ...
+# Subtest: avar-split-bough : appuis, arcs, couverts et ressources correspondent au terrain
+ok 281 - avar-split-bough : appuis, arcs, couverts et ressources correspondent au terrain
+  ---
+  duration_ms: 0.565079
+  type: 'test'
+  ...
+# Subtest: avar-crowns : appuis, arcs, couverts et ressources correspondent au terrain
+ok 282 - avar-crowns : appuis, arcs, couverts et ressources correspondent au terrain
+  ---
+  duration_ms: 1.252231
+  type: 'test'
+  ...
+# Subtest: avar-vines : appuis, arcs, couverts et ressources correspondent au terrain
+ok 283 - avar-vines : appuis, arcs, couverts et ressources correspondent au terrain
+  ---
+  duration_ms: 0.977176
+  type: 'test'
+  ...
+# Subtest: avar-nest : appuis, arcs, couverts et ressources correspondent au terrain
+ok 284 - avar-nest : appuis, arcs, couverts et ressources correspondent au terrain
+  ---
+  duration_ms: 1.086778
+  type: 'test'
+  ...
+# Subtest: khar-landing : appuis, arcs, couverts et ressources correspondent au terrain
+ok 285 - khar-landing : appuis, arcs, couverts et ressources correspondent au terrain
+  ---
+  duration_ms: 0.294652
+  type: 'test'
+  ...
+# Subtest: khar-scarp : appuis, arcs, couverts et ressources correspondent au terrain
+ok 286 - khar-scarp : appuis, arcs, couverts et ressources correspondent au terrain
+  ---
+  duration_ms: 0.186779
+  type: 'test'
+  ...
+# Subtest: khar-monolith : appuis, arcs, couverts et ressources correspondent au terrain
+ok 287 - khar-monolith : appuis, arcs, couverts et ressources correspondent au terrain
+  ---
+  duration_ms: 0.4286
+  type: 'test'
+  ...
+# Subtest: khar-mine : appuis, arcs, couverts et ressources correspondent au terrain
+ok 288 - khar-mine : appuis, arcs, couverts et ressources correspondent au terrain
+  ---
+  duration_ms: 0.327511
+  type: 'test'
+  ...
+# Subtest: khar-cirque : appuis, arcs, couverts et ressources correspondent au terrain
+ok 289 - khar-cirque : appuis, arcs, couverts et ressources correspondent au terrain
+  ---
+  duration_ms: 0.361448
+  type: 'test'
+  ...
+# Subtest: iskhel-landing : appuis, arcs, couverts et ressources correspondent au terrain
+ok 290 - iskhel-landing : appuis, arcs, couverts et ressources correspondent au terrain
+  ---
+  duration_ms: 0.314829
+  type: 'test'
+  ...
+# Subtest: iskhel-crevasse : appuis, arcs, couverts et ressources correspondent au terrain
+ok 291 - iskhel-crevasse : appuis, arcs, couverts et ressources correspondent au terrain
+  ---
+  duration_ms: 0.161402
+  type: 'test'
+  ...
+# Subtest: iskhel-lake : appuis, arcs, couverts et ressources correspondent au terrain
+ok 292 - iskhel-lake : appuis, arcs, couverts et ressources correspondent au terrain
+  ---
+  duration_ms: 0.358687
+  type: 'test'
+  ...
+# Subtest: iskhel-conduit : appuis, arcs, couverts et ressources correspondent au terrain
+ok 293 - iskhel-conduit : appuis, arcs, couverts et ressources correspondent au terrain
+  ---
+  duration_ms: 0.15037
+  type: 'test'
+  ...
+# Subtest: iskhel-pass : appuis, arcs, couverts et ressources correspondent au terrain
+ok 294 - iskhel-pass : appuis, arcs, couverts et ressources correspondent au terrain
+  ---
+  duration_ms: 0.361552
+  type: 'test'
+  ...
+# Subtest: un trou peut être libre de collision sans constituer un appui ou un objectif d’esquive
+ok 295 - un trou peut être libre de collision sans constituer un appui ou un objectif d’esquive
+  ---
+  duration_ms: 0.342762
+  type: 'test'
+  ...
+# Subtest: accès refusé sans quête commune ni module, et sans Adjutant pour commencer
+ok 296 - accès refusé sans quête commune ni module, et sans Adjutant pour commencer
+  ---
+  duration_ms: 4.280213
+  type: 'test'
+  ...
+# Subtest: voyage engagé vers W-02, retour réservé même après la perte d'Adjutant
+ok 297 - voyage engagé vers W-02, retour réservé même après la perte d'Adjutant
+  ---
+  duration_ms: 0.782411
+  type: 'test'
+  ...
+# Subtest: mission 1629 jouable via la chasse existante adaptée, sans honneur ni rang
+ok 298 - mission 1629 jouable via la chasse existante adaptée, sans honneur ni rang
+  ---
+  duration_ms: 5.524825
+  type: 'test'
+  ...
+# Subtest: la cloche de W-02 détourne un garde sans changer l'effectif de la chasse
+ok 299 - la cloche de W-02 détourne un garde sans changer l'effectif de la chasse
+  ---
+  duration_ms: 1037.82107
+  type: 'test'
+  ...
+# Subtest: échec, retrait et technologie laissée : pas de trophée, un écho vers W-03
+ok 300 - échec, retrait et technologie laissée : pas de trophée, un écho vers W-03
+  ---
+  duration_ms: 0.572965
+  type: 'test'
+  ...
+# Subtest: état de branche conservé à la revisite : morts et objets pris non réinitialisés
+ok 301 - état de branche conservé à la revisite : morts et objets pris non réinitialisés
+  ---
+  duration_ms: 0.657748
+  type: 'test'
+  ...
+# Subtest: héros canon intouchables : aucune issue ne les tue
+ok 302 - héros canon intouchables : aucune issue ne les tue
+  ---
+  duration_ms: 0.995964
+  type: 'test'
+  ...
+# Subtest: sauvegarde : aller-retour, ancienne forme intacte, version future refusée
+ok 303 - sauvegarde : aller-retour, ancienne forme intacte, version future refusée
+  ---
+  duration_ms: 11.601174
+  type: 'test'
+  ...
+# Subtest: contexte d'accès lu depuis la chronique existante
+ok 304 - contexte d'accès lu depuis la chronique existante
+  ---
+  duration_ms: 1.107775
+  type: 'test'
+  ...
+# Subtest: rendu SSR du panneau et intégration au client
+ok 305 - rendu SSR du panneau et intégration au client
+  ---
+  duration_ms: 41.045415
+  type: 'test'
+  ...
+# Subtest: R2-M048 garde l’aide bornée et l’observation dans W-02 après le retour
+ok 306 - R2-M048 garde l’aide bornée et l’observation dans W-02 après le retour
+  ---
+  duration_ms: 87.81138
+  type: 'test'
+  ...
+# Subtest: W-03 requires each harbor post, returns once and keeps the archived report
+ok 307 - W-03 requires each harbor post, returns once and keeps the archived report
+  ---
+  duration_ms: 60.929368
+  type: 'test'
+  ...
+# Subtest: W-02 echo redirects W-03 and an emergency retreat never grants the harbor report
+ok 308 - W-02 echo redirects W-03 and an emergency retreat never grants the harbor report
+  ---
+  duration_ms: 8.527668
+  type: 'test'
+  ...
+# Subtest: W-04 checks terrain and cover, resumes observations and archives once
+ok 309 - W-04 checks terrain and cover, resumes observations and archives once
+  ---
+  duration_ms: 2.830019
+  type: 'test'
+  ...
+# Subtest: W-05 archives the ground and air observations in order and removes an emergency checkpoint
+ok 310 - W-05 archives the ground and air observations in order and removes an emergency checkpoint
+  ---
+  duration_ms: 58.007589
+  type: 'test'
+  ...
+# Subtest: Greyback field report survives reload, visits and the neighboring airfield branch
+ok 311 - Greyback field report survives reload, visits and the neighboring airfield branch
+  ---
+  duration_ms: 14.587011
+  type: 'test'
+  ...
+# Subtest: W-05 requires a new trip, plays the encounter and archives exactly one branch trophy
+ok 312 - W-05 requires a new trip, plays the encounter and archives exactly one branch trophy
+  ---
+  duration_ms: 73.686919
+  type: 'test'
+  ...
+# Subtest: W-GB requires a new trip, plays the encounter and archives exactly one branch trophy
+ok 313 - W-GB requires a new trip, plays the encounter and archives exactly one branch trophy
+  ---
+  duration_ms: 72.413597
+  type: 'test'
+  ...
+# Subtest: W-04 requires a new trip, plays the encounter and archives exactly one branch trophy
+ok 314 - W-04 requires a new trip, plays the encounter and archives exactly one branch trophy
+  ---
+  duration_ms: 53.193409
+  type: 'test'
+  ...
+# Subtest: W-03 requires a new trip, plays the encounter and archives exactly one branch trophy
+ok 315 - W-03 requires a new trip, plays the encounter and archives exactly one branch trophy
+  ---
+  duration_ms: 58.190661
+  type: 'test'
+  ...
+# Subtest: taking damage on the 1942 approach forces a safe retreat and preserves the first report
+ok 316 - taking damage on the 1942 approach forces a safe retreat and preserves the first report
+  ---
+  duration_ms: 0.989659
+  type: 'test'
+  ...
+# Subtest: W-03 ouvre trois variantes et archive leurs traces à l’ancre après le duel
+ok 317 - W-03 ouvre trois variantes et archive leurs traces à l’ancre après le duel
+  ---
+  duration_ms: 211.583474
+  type: 'test'
+  ...
+# Subtest: W-04 ouvre trois variantes et archive leurs traces à l’ancre après le duel
+ok 318 - W-04 ouvre trois variantes et archive leurs traces à l’ancre après le duel
+  ---
+  duration_ms: 174.589461
+  type: 'test'
+  ...
+# Subtest: W-05 ouvre trois variantes et archive leurs traces à l’ancre après le duel
+ok 319 - W-05 ouvre trois variantes et archive leurs traces à l’ancre après le duel
+  ---
+  duration_ms: 152.070182
+  type: 'test'
+  ...
+# Subtest: W-GB ouvre trois variantes et archive leurs traces à l’ancre après le duel
+ok 320 - W-GB ouvre trois variantes et archive leurs traces à l’ancre après le duel
+  ---
+  duration_ms: 138.394963
+  type: 'test'
+  ...
+# Subtest: une patrouille compromet la mission, le journal garde le repli sans rapport
+ok 321 - une patrouille compromet la mission, le journal garde le repli sans rapport
+  ---
+  duration_ms: 0.607874
+  type: 'test'
+  ...
+1..321
+# tests 321
+# suites 0
+# pass 321
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 34601.495575

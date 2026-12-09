@@ -1,0 +1,15 @@
+{
+  "passed": false,
+  "recipeExitCode": 1,
+  "checksObserved": 2,
+  "missingRequiredChecks": [
+    "The live Guardian strike spends Second Wind and records the right arm",
+    "The native return atomically settles exactly one wound and one mission attempt",
+    "The real physician offers reconstruction for the same missing arm at zero marks",
+    "The exact played wound and free medical receipt survive a full document reload",
+    "The recovered hunter resumes actual movement after reload",
+    "No browser runtime exception during injury, return, treatment and reload"
+  ],
+  "sourceCommit": "1c68f2ed6fe646a538dc36ef585c05d65a186bef",
+  "scope": "One declared pre-impact encounter; no full campaign, art or Next qualification."
+}

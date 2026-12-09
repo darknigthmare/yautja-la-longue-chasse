@@ -1,0 +1,178 @@
+{
+  "schema": "yautja.delegated-global-typecheck.api-batch.v1",
+  "scopeSha256": "fa355995216838a7b11807cb14d664313e68d1b60bdcec5f8a9f8a574cee980d",
+  "completeFullProgramCreated": true,
+  "fullRootCount": 1559,
+  "fullSourceFileCount": 3087,
+  "fullSyntacticDiagnosticsCollected": true,
+  "configurationOptionsGlobalDiagnosticsCollected": true,
+  "noEmitResult": {
+    "emitSkipped": false,
+    "diagnosticCount": 0,
+    "emittedFiles": []
+  },
+  "noFileOrRuleExcluded": true,
+  "startIndex": 2968,
+  "nextIndex": 2994,
+  "completedFiles": [
+    {
+      "index": 2968,
+      "path": "app/page.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2969,
+      "path": "app/clan-war-qa-v92/client.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2970,
+      "path": "app/clan-war-qa-v92/page.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2971,
+      "path": "app/dev/appearance-exercise.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2972,
+      "path": "app/dev/campaign-exercise.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2973,
+      "path": "app/dev/native-paths.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2974,
+      "path": "app/dev/services.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2975,
+      "path": "app/game/WarpModuleBay.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2976,
+      "path": "app/dev/earth-field-exercise.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2977,
+      "path": "app/dev/strategic-exercise.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2978,
+      "path": "app/dev/reference-parts-exercise.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2979,
+      "path": "app/dev/exercise.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2980,
+      "path": "app/dev/session.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2981,
+      "path": "app/dev/isles-session.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2982,
+      "path": "app/dev/client.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2983,
+      "path": "app/dev/page.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2984,
+      "path": "app/dialogues/page.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2985,
+      "path": "app/game/ClanLogisticsV108.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2986,
+      "path": "app/game/EnemyBestiaryV7.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2987,
+      "path": "app/game/GauntletPoseInspectionV140.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2988,
+      "path": "app/game/GauntletRigInspectionV139.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2989,
+      "path": "app/game/HomeworldArchitectureV75.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2990,
+      "path": "app/game/HomeworldArchivePlaqueWorldV109.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2991,
+      "path": "app/game/HomeworldCityScene.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2992,
+      "path": "app/game/HomeworldEcotonesV90.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2993,
+      "path": "app/game/HomeworldElementCodex.tsx",
+      "diagnosticCount": 0
+    }
+  ],
+  "stopReason": "release-complete-program-checker-cache-at-rss-threshold",
+  "diagnostics": [],
+  "formattedDiagnostics": "",
+  "durationSeconds": 18.44031369,
+  "finalMemoryKiB": {
+    "rss": 1741476,
+    "heapTotal": 1613424,
+    "heapUsed": 1585941,
+    "external": 25072,
+    "arrayBuffers": 207
+  },
+  "processResourceUsage": {
+    "userCPUTime": 37740013,
+    "systemCPUTime": 2832346,
+    "maxRSS": 1741476,
+    "sharedMemorySize": 0,
+    "unsharedDataSize": 0,
+    "unsharedStackSize": 0,
+    "minorPageFault": 556329,
+    "majorPageFault": 0,
+    "swappedOut": 0,
+    "fsRead": 0,
+    "fsWrite": 24,
+    "ipcSent": 0,
+    "ipcReceived": 0,
+    "signalsCount": 0,
+    "voluntaryContextSwitches": 20027,
+    "involuntaryContextSwitches": 691
+  }
+}

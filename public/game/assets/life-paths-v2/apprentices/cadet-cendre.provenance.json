@@ -1,0 +1,225 @@
+{
+  "id": "cadet-cendre",
+  "name": "Vrakh-Sen",
+  "provenance": "existing-game-character-render",
+  "source": "HunterRigPreview(acolyteAppearanceV1(\"cadet-cendre\"), acolyteLoadoutV1(\"cadet-cendre\"))",
+  "camera": {
+    "width": 768,
+    "height": 1024,
+    "size": 1000,
+    "left": -240,
+    "top": 0,
+    "pose": "idle",
+    "phase": 0,
+    "facing": 1
+  },
+  "appearance": {
+    "presetId": "custom",
+    "bodyMorphId": "young",
+    "headStyleId": "legacy-clan",
+    "skinId": "ashen-mottle",
+    "biomaskId": "jungle",
+    "dreadStyleId": "braided",
+    "dreadTintId": "obsidian",
+    "armorStyleId": "classic",
+    "armorTintId": "gunmetal",
+    "trophyAdornmentId": "none",
+    "laserColorId": "amber"
+  },
+  "humanArtValidation": false,
+  "canonOneToOneCertified": false,
+  "missing": [],
+  "errors": [],
+  "outputSha256": "88f406c30dd42f98ed83a39cf66dcdc7c4256e4220e275aa00adfb01cbd0d5f7",
+  "assets": [
+    {
+      "src": "/game/assets/v3/actors/yautja/hunter/dreads/registered/braided.webp",
+      "sha256": "4f3d64b394416b061d36e176848b12d44744cbd70332884dad9b36bd38482182"
+    },
+    {
+      "src": "/game/assets/v3/actors/yautja/hunter/body/young/net/parts/thigh-back.webp",
+      "sha256": "1502e82dacc2c6724f6ba7b4400578217982dd1517eff3afa8fd420249c1a333"
+    },
+    {
+      "src": "/game/assets/v3/actors/yautja/hunter/body/young/parts/thigh-back.webp",
+      "sha256": "dc2ae8eb254985ac4ff31e5eea455356366bb55da541b3863765db0a71a6334e"
+    },
+    {
+      "src": "/game/assets/v3/actors/yautja/hunter/body/young/net/parts/shin-back.webp",
+      "sha256": "0de15eb1b827f7557bd13b1e250833c9879133a9ceaa8545dc9eff1b469f3a2a"
+    },
+    {
+      "src": "/game/assets/v3/actors/yautja/hunter/body/young/parts/foot-back.webp",
+      "sha256": "f6011083e86567bb3701095ce58ff88f2d959383584c505b26b0d75bcdff05a6"
+    },
+    {
+      "src": "/game/assets/v3/actors/yautja/hunter/body/young/parts/shin-back.webp",
+      "sha256": "121ff1f8eed41b43c448da0cfc7124b1363eee9fa420c833b09a74035342b450"
+    },
+    {
+      "src": "/game/assets/v3/actors/yautja/hunter/body/young/net/parts/hand-back.webp",
+      "sha256": "9cc2bffa6d9813d001e5302c88f33976a947fa63bfb585e06dd23697fa38be37"
+    },
+    {
+      "src": "/game/assets/v3/actors/yautja/hunter/body/young/parts/lower-arm-back.webp",
+      "sha256": "84a228261db557b501aa306dbae301d85a0f0e563429bf6e91e480ac79700e7e"
+    },
+    {
+      "src": "/game/assets/v3/actors/yautja/hunter/body/young/parts/shin-front.webp",
+      "sha256": "5ae5fc54bc824d5264b3328a30274f480b47405c9ee246d7f7941b658d6d0f10"
+    },
+    {
+      "src": "/game/assets/v3/actors/yautja/hunter/body/young/parts/thigh-front.webp",
+      "sha256": "cd5b4a79f5150c5e3ac6435a45943e17c48d85755a7e5f9028d70da5401b8f3f"
+    },
+    {
+      "src": "/game/assets/v3/actors/yautja/hunter/gear/registered/motion-sensor.webp",
+      "sha256": "2239548f08e3e5b32f0b04493fb4b5b732105b1c46f57dc813e86b2c52b30c3d"
+    },
+    {
+      "src": "/game/assets/v3/actors/yautja/hunter/body/young/net/parts/upper-arm-back.webp",
+      "sha256": "e92bc9f133f2d5ae894052824bfe55bc03f32798df42be11cbd0c14a025da9e3"
+    },
+    {
+      "src": "/game/assets/v3/actors/yautja/hunter/outfits-fitted/young/knee.png",
+      "sha256": "4387b1f8d4ab35c990e85a48f18b174da6cfd73e8c0ea2cf86b501ca95d93a08"
+    },
+    {
+      "src": "/game/assets/v3/actors/yautja/hunter/body/young/net/parts/torso.webp",
+      "sha256": "6568da2f3f4316c275df5e9b03650a06715ef06fd1aca8c76d98c0d55ac1882a"
+    },
+    {
+      "src": "/game/assets/v3/actors/yautja/hunter/body/young/net/parts/lower-arm-front.webp",
+      "sha256": "61ecb451c9864cfaeaf02dd179cc1d090558e9eb0a037b2c0ee64709fdcc5740"
+    },
+    {
+      "src": "/game/assets/v3/actors/yautja/hunter/weapons/registered/combistick.webp",
+      "sha256": "ec02e3ad7cf7f8360283582825e7cea26d5ff83399c918ff95d595cb4551e297"
+    },
+    {
+      "src": "/game/assets/v3/actors/yautja/hunter/body/young/parts/pelvis.webp",
+      "sha256": "397ac1a0dc6daed4bd9c7d39391108ff141de453689973c2378a3552b6cac307"
+    },
+    {
+      "src": "/game/assets/v3/actors/yautja/hunter/body/young/parts/upper-arm-front.webp",
+      "sha256": "615c250552f31496762fe86154ebc2fc767c5d5992ed65e9248d160c1b2c4200"
+    },
+    {
+      "src": "/game/assets/v3/actors/yautja/hunter/body/young/parts/upper-arm-back.webp",
+      "sha256": "c4343ce28a7cdc807ee47801a966bf177aadccc46d0cc2398ed0d45634345c62"
+    },
+    {
+      "src": "/game/assets/v3/actors/yautja/hunter/body/young/parts/hand-back.webp",
+      "sha256": "45eddd1ba476ba36216ab1f98a8c5a7c9d00456bf257c85584bdd153b3ed60bb"
+    },
+    {
+      "src": "/game/assets/v3/actors/yautja/hunter/body/young/net/parts/shin-front.webp",
+      "sha256": "9ec732894b8616bb33a3a5be3ce631a93b1c69038142b3634bda27489d234174"
+    },
+    {
+      "src": "/game/assets/v3/actors/yautja/hunter/body/young/parts/foot-front.webp",
+      "sha256": "57840a16ccee00250978f85c85871730a5a1d044c6fe92a39bc3ad542e370ed0"
+    },
+    {
+      "src": "/game/customisation/biomasks/rig-heads/young-legacy-clan.webp",
+      "sha256": "fec104f839f6162c20c8a184307135bee78198b1134a3731a666ac0a5d560fd5"
+    },
+    {
+      "src": "/game/assets/v3/actors/yautja/hunter/body/young/net/parts/thigh-front.webp",
+      "sha256": "3dbaf05a2150be48227031117caa1e41ad41998ac521927585f68c220c7ace50"
+    },
+    {
+      "src": "/game/assets/v3/actors/yautja/hunter/body/young/net/parts/upper-arm-front.webp",
+      "sha256": "919cf5f5b648c76a12e2b25652a31c316b088fc627dc8f010739038f5116557c"
+    },
+    {
+      "src": "/game/assets/v3/actors/yautja/hunter/body/young/net/parts/lower-arm-back.webp",
+      "sha256": "9d3703884e04f6209c1d7c830e74bcbe4eef195f5dd966da8e83c374f3335f7c"
+    },
+    {
+      "src": "/game/assets/v3/actors/yautja/hunter/gear/registered/snare.webp",
+      "sha256": "82e0f7aae6f5a0de5eed09899d2462196708def7e764f11a6680858cb788d452"
+    },
+    {
+      "src": "/game/assets/v3/actors/yautja/hunter/body/young/parts/torso.webp",
+      "sha256": "b966fa4d49dd182b2ea9603857ea022fd2397fa74bfb03a0cce08cbfd12e346b"
+    },
+    {
+      "src": "/game/assets/v3/actors/yautja/hunter/outfits-fitted/young/shoulder-classic.png",
+      "sha256": "7a0edb227a86e718bfbb5f79b8d28391d77f32f3596f8448b06628b588fce0c4"
+    },
+    {
+      "src": "/game/assets/v3/actors/yautja/hunter/outfits-fitted/young/belt.png",
+      "sha256": "9ee553036de67fd5784968d2ad6885e739363f4ce7ac547897ab2636d71f02dd"
+    },
+    {
+      "src": "/game/assets/v3/actors/yautja/hunter/outfits-fitted/young/thigh.png",
+      "sha256": "85cb365a52acaa8dd7bcf8dd0ccd5b5359f98f22e9707b89addf06b81862ec4a"
+    },
+    {
+      "src": "/game/assets/v3/actors/yautja/hunter/outfits-fitted/young/bracer.png",
+      "sha256": "96679324532ee19fc355600aef509ce3f863b30fe07d91e01b033d08e817bc01"
+    },
+    {
+      "src": "/game/assets/v3/actors/yautja/hunter/accessories-fitted/young/gauntlet-factory-lid.png",
+      "sha256": "f6f1c1102e38d4a2fba1286e78dc933e306174f75a488e4402e3d2cbe5b728eb"
+    },
+    {
+      "src": "/game/assets/v3/actors/yautja/hunter/accessories-fitted/young/blade-housing.png",
+      "sha256": "6a7084386b2675c756099398f7b1d5286a6fc46bb8e32370e785ff1ac513cf5c"
+    },
+    {
+      "src": "/game/assets/v3/actors/yautja/hunter/body/young/parts/hand-front.webp",
+      "sha256": "fa761ceffae3593e948a1096a32c15c0df2b596d2f0081b0bf68d4756564f614"
+    },
+    {
+      "src": "/game/assets/v3/actors/yautja/hunter/body/young/net/parts/hand-front.webp",
+      "sha256": "ca66d146cd59ba54e9ec1375a43be8d7facdb7026b45661423fc650542e3520f"
+    },
+    {
+      "src": "/game/assets/v3/actors/yautja/hunter/body/young/parts/lower-arm-front.webp",
+      "sha256": "88ac6bb26a83e8ffd517ff2409c2acdf2fa163c5443e45b7280ad8c3082fe43b"
+    },
+    {
+      "src": "/game/assets/v3/actors/yautja/hunter/body/young/net/parts/pelvis.webp",
+      "sha256": "d71a9de15c3df6372b072512cbdf017f90ea5d29fdc71e4eb29bf5e79dac936e"
+    },
+    {
+      "src": "/game/assets/v3/actors/yautja/hunter/outfits-fitted/young/chest-classic.png",
+      "sha256": "2728cc4f7157f49ed2c66f41281a3a8a4a0801fde07df514fabb9203d8faa227"
+    },
+    {
+      "src": "/game/assets/v3/actors/yautja/hunter/accessories-fitted/young/gauntlet-factory-base.png",
+      "sha256": "f9ea5602c155b6705b3524af6fe671189994272a1bb1e6005a54aac2cd07b168"
+    },
+    {
+      "src": "/game/assets/v3/actors/yautja/hunter/outfits-fitted/young/thigh-lower-front.png",
+      "sha256": "850fc06ebed7d158268b86f0eaf743ca194016afc31cc2dc36e31b52f733b17c"
+    },
+    {
+      "src": "/game/assets/v3/actors/yautja/hunter/outfits-fitted/young/thigh-lower-back.png",
+      "sha256": "0b1206273131b5aaaa97556818ad915993c4805ea5c57bd3eed02b91e7265d27"
+    },
+    {
+      "src": "/game/assets/v3/actors/yautja/hunter/outfits-fitted/young/shin-front.png",
+      "sha256": "a81f32e7e14c10b0aa3bd0c1ace389a9543ebe89319feb3c3845807fe7e0163a"
+    },
+    {
+      "src": "/game/sprites/v62/masks/jungle.png",
+      "sha256": "8200cc50718767c07ec461808688a1f3e7135e8e325a71dc16a172a2e29ae709"
+    },
+    {
+      "src": "/game/assets/v3/actors/yautja/hunter/outfits-fitted/young/shin-back.png",
+      "sha256": "d915cf2c685fda33a92be7d04f8ade5de6c87ba203c3c381380256abbff1d187"
+    },
+    {
+      "src": "/game/assets/v3/actors/yautja/hunter/accessories-fitted/young/blades.png",
+      "sha256": "5b4b5dafaa6bef4af66fa122570c4a48f91a9b865d921705ba0104203d095a3b"
+    }
+  ],
+  "sources": {
+    "app/game/HunterRigPreview.tsx": "05d17c64cfbf8bc4299e327e6c1eb061172663e520055d65b13c48b0a67be2e5",
+    "app/game/systems/acolyteProfilesV1.ts": "f0d1bcdbc4c3565264a8c41b5e9596db552cb3edeca6069c123c63696d19eeda",
+    "scripts/render-existing-cadet-cendre-portrait-v2.mjs": "175e1af06584381ae8bc7cafc0756446abdef48711c00e64d85eab20f1f330cf"
+  }
+}

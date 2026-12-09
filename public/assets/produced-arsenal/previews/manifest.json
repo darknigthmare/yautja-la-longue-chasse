@@ -1,0 +1,2302 @@
+{
+  "schemaVersion": 1,
+  "purpose": "Reduced catalogue cards only; use nativeSrc for animation, full inspection and downloads.",
+  "maxSidePx": 512,
+  "assets": [
+    {
+      "id": "ahab-engineer-gun",
+      "src": "/assets/produced-arsenal/previews/ahab-engineer-gun.webp",
+      "nativeSrc": "/assets/produced-arsenal/ahab-engineer-gun.png",
+      "width": 256,
+      "height": 512,
+      "nativeSha256": "520e92df60f37b95c99c3e83ca6de3b7caf76dcbb99b709c689f456c52fa12c7",
+      "sha256": "553ec5ffa577dad238c2c05a44db55922aa48efd9b94a8b6be9ef12bf89ac83b"
+    },
+    {
+      "id": "ahab-spear-r2",
+      "src": "/assets/produced-arsenal/previews/ahab-spear-r2.webp",
+      "nativeSrc": "/assets/produced-arsenal/ahab-spear-r2.png",
+      "width": 171,
+      "height": 512,
+      "nativeSha256": "aa83482548d2b197b297cc1ca6329489373a343522607187c3de379c8644187b",
+      "sha256": "d7489e6d5e0cefab4843fd1866b039d61c41c1e637832b369c6a5ba4b103376c"
+    },
+    {
+      "id": "ahab-wrist-blades-neca",
+      "src": "/assets/produced-arsenal/previews/ahab-wrist-blades-neca.webp",
+      "nativeSrc": "/assets/produced-arsenal/ahab-wrist-blades-neca.png",
+      "width": 512,
+      "height": 256,
+      "nativeSha256": "346ec6eb804bdba8040e458760b259dfebcece97308dd134835b61fceeb6e65f",
+      "sha256": "1f4686878a90c283d2741c582388a89a54827a7f3c826c925f8ead9f73725e07"
+    },
+    {
+      "id": "alpha-bone-shuriken",
+      "src": "/assets/produced-arsenal/previews/alpha-bone-shuriken.webp",
+      "nativeSrc": "/assets/produced-arsenal/alpha-bone-shuriken.png",
+      "width": 512,
+      "height": 468,
+      "nativeSha256": "076b47a8ce61e985aabaafe8470daad40d653a8db30adf285cb8226a6083ae41",
+      "sha256": "38e586894a89720eb12e95f5699b159527cd8b50d362b0cc6d9d2a9e63964268"
+    },
+    {
+      "id": "alpha-hook-r3",
+      "src": "/assets/produced-arsenal/previews/alpha-hook-r3.webp",
+      "nativeSrc": "/assets/produced-arsenal/alpha-hook-r3.png",
+      "width": 341,
+      "height": 512,
+      "nativeSha256": "83a159cf3ff14611bdbfb4461b5b380c9e0b9474d10965e0bd90f651f9935249",
+      "sha256": "1ce953d06f58fef65be5d5b414e972d2467dfb21eac648ada7510d22f284d12c"
+    },
+    {
+      "id": "alpha-hunting-staff",
+      "src": "/assets/produced-arsenal/previews/alpha-hunting-staff.webp",
+      "nativeSrc": "/assets/produced-arsenal/alpha-hunting-staff.png",
+      "width": 410,
+      "height": 512,
+      "nativeSha256": "bd47733d8b36585f5077aca3f437bac09af5036f8daabcb85cd2080dedae5309",
+      "sha256": "4add265f6525cf1270ed10ad226f4100ee4cbf37ddd911c97f79279e7cdffffd"
+    },
+    {
+      "id": "alpha-wrist-blade-long-r3",
+      "src": "/assets/produced-arsenal/previews/alpha-wrist-blade-long-r3.webp",
+      "nativeSrc": "/assets/produced-arsenal/alpha-wrist-blade-long-r3.png",
+      "width": 217,
+      "height": 512,
+      "nativeSha256": "d8858eaa9d076f32788c9b6ac7228f0d65a3260df908ed61d120409917bfba0a",
+      "sha256": "4a3694eb8a11fadf399269dfe3de73e2521bea850138e2a83b47625d50582a7c"
+    },
+    {
+      "id": "alpha-wrist-blade-short",
+      "src": "/assets/produced-arsenal/previews/alpha-wrist-blade-short.webp",
+      "nativeSrc": "/assets/produced-arsenal/alpha-wrist-blade-short.png",
+      "width": 341,
+      "height": 512,
+      "nativeSha256": "a99af576bd5a21d893fcfcc5410cce9878d138c883a037088f45e88151bc88e5",
+      "sha256": "e11309f00394044f6b69e5e258fcb4864978b2a6ea28adb2ad27e086a5a38fe4"
+    },
+    {
+      "id": "assassin-wrist-cannon-neca",
+      "src": "/assets/produced-arsenal/previews/assassin-wrist-cannon-neca.webp",
+      "nativeSrc": "/assets/produced-arsenal/assassin-wrist-cannon-neca.png",
+      "width": 512,
+      "height": 205,
+      "nativeSha256": "2531495bc9eaaa9d699d09638bdd54709188d373e9ca1dad3d1a463d293906e1",
+      "sha256": "78b41383613ed8d6544ce2b1dffc1e9a3786f22808c715c77b27cf76e755d7f2"
+    },
+    {
+      "id": "assassin-wristblade-neca",
+      "src": "/assets/produced-arsenal/previews/assassin-wristblade-neca.webp",
+      "nativeSrc": "/assets/produced-arsenal/assassin-wristblade-neca.png",
+      "width": 512,
+      "height": 256,
+      "nativeSha256": "fa2e2fc7fcded65b190e93ae330074ef47660fc54e7c6a37213a40f7965fb116",
+      "sha256": "e32f507635bb34a74357f51d107bfae24244a943bac3247798abc0e12614c82e"
+    },
+    {
+      "id": "bad-blood-deluxe-sword-neca",
+      "src": "/assets/produced-arsenal/previews/bad-blood-deluxe-sword-neca.webp",
+      "nativeSrc": "/assets/produced-arsenal/bad-blood-deluxe-sword-neca.png",
+      "width": 171,
+      "height": 512,
+      "nativeSha256": "edb0dcda7910b086415b8a6845e2b980a95d2fe6f9be978ccf5ea240b7c04c6f",
+      "sha256": "49f0072d3bb15e8c9c206bfc664d8e00221bc33d42725bad2fa534f165c0456c"
+    },
+    {
+      "id": "bad-blood-ultimate-spear-neca",
+      "src": "/assets/produced-arsenal/previews/bad-blood-ultimate-spear-neca.webp",
+      "nativeSrc": "/assets/produced-arsenal/bad-blood-ultimate-spear-neca.png",
+      "width": 171,
+      "height": 512,
+      "nativeSha256": "8b6f8b6710eb55f9a636e173fbc6e729a217443501a91623c99887bed44f3e05",
+      "sha256": "b7ece17bb0e55ef56f041178beb2aeeba45b83bbc616eb3963461fbf4e6634c7"
+    },
+    {
+      "id": "boar-removable-shoulder-cannon-neca",
+      "src": "/assets/produced-arsenal/previews/boar-removable-shoulder-cannon-neca.webp",
+      "nativeSrc": "/assets/produced-arsenal/boar-removable-shoulder-cannon-neca.png",
+      "width": 512,
+      "height": 341,
+      "nativeSha256": "8e9118c5e54ece06d75bd3fa6f11cc2d9f88e1018677781099e16ceaa08dc419",
+      "sha256": "af12aef50b7c7bca87e96d37bc4b63271743d8da186e3b9bd396abc9637a457a"
+    },
+    {
+      "id": "broken-tusk-double-bladed-spear-neca",
+      "src": "/assets/produced-arsenal/previews/broken-tusk-double-bladed-spear-neca.webp",
+      "nativeSrc": "/assets/produced-arsenal/broken-tusk-double-bladed-spear-neca.png",
+      "width": 512,
+      "height": 342,
+      "nativeSha256": "bb0721821320652771b76e29b962881bac4428f93111a1ccef36acf9aedf2ca7",
+      "sha256": "b109f4166f84655e6e68728790e77270ec040fc2bcc42b12d515968620a735dc"
+    },
+    {
+      "id": "broken-tusk-rifle-neca",
+      "src": "/assets/produced-arsenal/previews/broken-tusk-rifle-neca.webp",
+      "nativeSrc": "/assets/produced-arsenal/broken-tusk-rifle-neca.png",
+      "width": 512,
+      "height": 341,
+      "nativeSha256": "93fd143db8a7b368f81b0815aeb612cf35e6a43a3305f9085e36ff6279bcadab",
+      "sha256": "44cb3c9475b96f53b2ee305f6eafbbfdc3d29005e2a60b53d3c31013d3bd5fb6"
+    },
+    {
+      "id": "city-combistick-collapsed",
+      "src": "/assets/produced-arsenal/previews/city-combistick-collapsed.webp",
+      "nativeSrc": "/assets/produced-arsenal/city-combistick-collapsed.png",
+      "width": 512,
+      "height": 171,
+      "nativeSha256": "c9f35551832fcbf1ce96a7b276c3df748955a3a0b1e60c3f77e1f93097eac8ec",
+      "sha256": "5ed00af217df7e5b45610783266462f60401e7030fe115a8f090e92968cf220f"
+    },
+    {
+      "id": "city-combistick-extended",
+      "src": "/assets/produced-arsenal/previews/city-combistick-extended.webp",
+      "nativeSrc": "/assets/produced-arsenal/city-combistick-extended.png",
+      "width": 512,
+      "height": 171,
+      "nativeSha256": "b52aec3d88abcfeab16b6719f7d914d562302bcc1dfd1f65628bc2f9e798d437",
+      "sha256": "fc1c34b6ca5bc433354062f1181d2bf15465a86429f01c91a70f4efca0d2801d"
+    },
+    {
+      "id": "city-net-launcher-r2",
+      "src": "/assets/produced-arsenal/previews/city-net-launcher-r2.webp",
+      "nativeSrc": "/assets/produced-arsenal/city-net-launcher-r2.png",
+      "width": 512,
+      "height": 209,
+      "nativeSha256": "dceffdc7902fa8603afdf9b168dfd9cec89e81789b06ec6823016609cf0e13c8",
+      "sha256": "e28f50d27a89adec17210f6b121040673a816659e1bae7034dc3e882bb41a050"
+    },
+    {
+      "id": "city-plasmacaster-blast-effect",
+      "src": "/assets/produced-arsenal/previews/city-plasmacaster-blast-effect.webp",
+      "nativeSrc": "/assets/produced-arsenal/city-plasmacaster-blast-effect.png",
+      "width": 171,
+      "height": 512,
+      "nativeSha256": "6d883ed3aa2b532b8a9ef9126c85c0145aaad12f12eb6cbf826578e2f02df958",
+      "sha256": "b39fdf81d307f6e523e0da14fcae8966e4d6f6773122c099a7a63c8144a2cabf"
+    },
+    {
+      "id": "city-smart-disc-front",
+      "src": "/assets/produced-arsenal/previews/city-smart-disc-front.webp",
+      "nativeSrc": "/assets/produced-arsenal/city-smart-disc-front.png",
+      "width": 512,
+      "height": 341,
+      "nativeSha256": "7da340b74e3637de2dfbad2c7778cb6e3439a69cc458ec58a970d7f49a45da07",
+      "sha256": "7d8da6e40989151258a4e144e0f349f9a47f96238bad0f4fac5973a56a245cdb"
+    },
+    {
+      "id": "city-wrist-computer-open",
+      "src": "/assets/produced-arsenal/previews/city-wrist-computer-open.webp",
+      "nativeSrc": "/assets/produced-arsenal/city-wrist-computer-open.png",
+      "width": 468,
+      "height": 512,
+      "nativeSha256": "a2ef7dbda5f5214d8c2a5e6dece8e398e79fc77021418bbd0d5bd779e920a679",
+      "sha256": "73ed6df16de2fa924b19193f8847c35ca607879ca6e2c58f1eea966424460f05"
+    },
+    {
+      "id": "clan-leader-staff-neca-r2",
+      "src": "/assets/produced-arsenal/previews/clan-leader-staff-neca-r2.webp",
+      "nativeSrc": "/assets/produced-arsenal/clan-leader-staff-neca-r2.png",
+      "width": 171,
+      "height": 512,
+      "nativeSha256": "3479ca9b799477523afdc99211060100b7aa85ffc4bc10a585bf8104c32895b3",
+      "sha256": "35cd8e752f3ed8143f9403d37960e12b01d72a84bd55dce279e21009fa3c2300"
+    },
+    {
+      "id": "dek-razor-grass-whip-coiled-neca",
+      "src": "/assets/produced-arsenal/previews/dek-razor-grass-whip-coiled-neca.webp",
+      "nativeSrc": "/assets/produced-arsenal/dek-razor-grass-whip-coiled-neca.png",
+      "width": 512,
+      "height": 506,
+      "nativeSha256": "745e0672e653c8f9b002eb0220b9be3920f2acc460c856f1fa3ec5d8bb80c95f",
+      "sha256": "cad5f63a9d84f5e4665de484b7d0fac77dce2f8f0af3033a838b6bd2fc8a17ef"
+    },
+    {
+      "id": "dek-razor-grass-whip-extended-neca",
+      "src": "/assets/produced-arsenal/previews/dek-razor-grass-whip-extended-neca.webp",
+      "nativeSrc": "/assets/produced-arsenal/dek-razor-grass-whip-extended-neca.png",
+      "width": 512,
+      "height": 428,
+      "nativeSha256": "4b16664e6012e4d67b09d3bb45ebe3b3ecc5d87e650750c22119d3a1dd2ea8ba",
+      "sha256": "041d92016b3f40d6211a1b7e9927ae2bb43a5315bcb5cc70365a1c686236b263"
+    },
+    {
+      "id": "emissary1-rifle-packout-view-neca",
+      "src": "/assets/produced-arsenal/previews/emissary1-rifle-packout-view-neca.webp",
+      "nativeSrc": "/assets/produced-arsenal/emissary1-rifle-packout-view-neca.png",
+      "width": 256,
+      "height": 512,
+      "nativeSha256": "a83688e2e1db69a85bb162a14e98e165ac12a5c711a683e99cf0b636ef4fdaa9",
+      "sha256": "956d71832feb7c5f67e062e0875f7c5efa030de00746fd818e7fa83538b0f089"
+    },
+    {
+      "id": "emissary2-rifle-packout-view-neca",
+      "src": "/assets/produced-arsenal/previews/emissary2-rifle-packout-view-neca.webp",
+      "nativeSrc": "/assets/produced-arsenal/emissary2-rifle-packout-view-neca.png",
+      "width": 305,
+      "height": 512,
+      "nativeSha256": "6f1056c7e886f224cb81408a90e78ffdea4abac9e541f09fe95a6425748fe486",
+      "sha256": "900f63e60bbb004195f90f0f561f1cdcb1b9a18eb782039f5dabe3211ed9084d"
+    },
+    {
+      "id": "exiled-hook-war-club-phg",
+      "src": "/assets/produced-arsenal/previews/exiled-hook-war-club-phg.webp",
+      "nativeSrc": "/assets/produced-arsenal/exiled-hook-war-club-phg.png",
+      "width": 512,
+      "height": 256,
+      "nativeSha256": "13f1f3393fd7f87fadda0056e6115149da63ee2f7d5f4a7d45f472cda55f83e4",
+      "sha256": "68c014ea75bd2dacb8b9d219b37f1baa7fef87cb6159a3ead45e82cb3f8f55db"
+    },
+    {
+      "id": "feral-backpack-camo-r2",
+      "src": "/assets/produced-arsenal/previews/feral-backpack-camo-r2.webp",
+      "nativeSrc": "/assets/produced-arsenal/feral-backpack-camo-r2.png",
+      "width": 341,
+      "height": 512,
+      "nativeSha256": "d51a8e462186f275f84829fc8787f23b57539b5d5b1b4f26e622216cd586e6d7",
+      "sha256": "6d55b84b6056efc79550ce7949e0754d7bc9e2ec2905cdf90a286433ed9525e2"
+    },
+    {
+      "id": "feral-camo-medical-device",
+      "src": "/assets/produced-arsenal/previews/feral-camo-medical-device.webp",
+      "nativeSrc": "/assets/produced-arsenal/feral-camo-medical-device.png",
+      "width": 512,
+      "height": 461,
+      "nativeSha256": "b75942cef966d533ff78bf092fc8dfcc35f79646b09bb8a4ef6bf1f8529736dd",
+      "sha256": "10ce2ec5b957f774402f0bec939104c23d1f0b7bf2381d1129e971fba697ae56"
+    },
+    {
+      "id": "feral-combistick-blade-half-neca",
+      "src": "/assets/produced-arsenal/previews/feral-combistick-blade-half-neca.webp",
+      "nativeSrc": "/assets/produced-arsenal/feral-combistick-blade-half-neca.png",
+      "width": 171,
+      "height": 512,
+      "nativeSha256": "b581881cbe5c036462e6276096f67f8a54796a5242157ad562422bc43d26029b",
+      "sha256": "238552264881cad6575d2f30a5999be9814923e8b9e2c2a6c3c579ec49e2c949"
+    },
+    {
+      "id": "feral-combistick-collapsed",
+      "src": "/assets/produced-arsenal/previews/feral-combistick-collapsed.webp",
+      "nativeSrc": "/assets/produced-arsenal/feral-combistick-collapsed.png",
+      "width": 171,
+      "height": 512,
+      "nativeSha256": "ec3bdcca2ba2f3d269fa1ce38c01f8aa8515ef6c66de5eb28c287d5a97433e1f",
+      "sha256": "54e20cafbe8cedf698a6dd033e4e9fcd3b72617f86529b098f9ed9f77bbf8e0e"
+    },
+    {
+      "id": "feral-shield-cuff-folded",
+      "src": "/assets/produced-arsenal/previews/feral-shield-cuff-folded.webp",
+      "nativeSrc": "/assets/produced-arsenal/feral-shield-cuff-folded.png",
+      "width": 468,
+      "height": 512,
+      "nativeSha256": "57b2699b70977755197d90132662793af474d56238563d9d256ba667045e61b3",
+      "sha256": "51a904a45a07139af113eb9899a1582995d154c5413c4b9f1ca366acd9ebdd0c"
+    },
+    {
+      "id": "feral-shield-deployed",
+      "src": "/assets/produced-arsenal/previews/feral-shield-deployed.webp",
+      "nativeSrc": "/assets/produced-arsenal/feral-shield-deployed.png",
+      "width": 512,
+      "height": 512,
+      "nativeSha256": "bfe9ff5169b94405e2ed19a9c5bf68fe20cfda159028ca8183bc8defa0b81dd8",
+      "sha256": "09a938cd6a7e0371d78085a6db07691d43c072c14b936628b0a1df1348777fc7"
+    },
+    {
+      "id": "feral-spear-gun-neca-r2",
+      "src": "/assets/produced-arsenal/previews/feral-spear-gun-neca-r2.webp",
+      "nativeSrc": "/assets/produced-arsenal/feral-spear-gun-neca-r2.png",
+      "width": 410,
+      "height": 512,
+      "nativeSha256": "081dec49e38338812c7eb224304f4539f9c23b660b08c2eeba2b086d42012d00",
+      "sha256": "99c2ec9356eb6290bda4655b3abab785d9a5a1c5072a4423e3b8694fdf527b3b"
+    },
+    {
+      "id": "fugitive-lab-rifle-neca",
+      "src": "/assets/produced-arsenal/previews/fugitive-lab-rifle-neca.webp",
+      "nativeSrc": "/assets/produced-arsenal/fugitive-lab-rifle-neca.png",
+      "width": 512,
+      "height": 171,
+      "nativeSha256": "78d91fec7d6d06aeaa31daff530c8f21dedbac3375c7378bc2d9aa46d08b86d4",
+      "sha256": "d475a8ddf99dd60d128e8f49d2e8d9eeb1dee6a2a4d4c388d80bf0103e871e22"
+    },
+    {
+      "id": "fugitive-lab-shuriken-neca",
+      "src": "/assets/produced-arsenal/previews/fugitive-lab-shuriken-neca.webp",
+      "nativeSrc": "/assets/produced-arsenal/fugitive-lab-shuriken-neca.png",
+      "width": 512,
+      "height": 416,
+      "nativeSha256": "0be904029b7a27f374b6f706e7711fd03c4ad28fd7c203bd5b6ba7f6ccb24e98",
+      "sha256": "7b0903dc90e24cc64f7c70c64caeece12c5be174987b725405fd117cc6bb1db9"
+    },
+    {
+      "id": "golden-angel-back-scabbard",
+      "src": "/assets/produced-arsenal/previews/golden-angel-back-scabbard.webp",
+      "nativeSrc": "/assets/produced-arsenal/golden-angel-back-scabbard.png",
+      "width": 341,
+      "height": 512,
+      "nativeSha256": "95eef44dfcebcf1baadfa663369ce0c651c65d89fbb7623723a79f03d4d68b4f",
+      "sha256": "e7fbeb05d1b69b27a353d290c4da133d525d99159a0fbd4177774a8447259aec"
+    },
+    {
+      "id": "golden-angel-sword-r2",
+      "src": "/assets/produced-arsenal/previews/golden-angel-sword-r2.webp",
+      "nativeSrc": "/assets/produced-arsenal/golden-angel-sword-r2.png",
+      "width": 341,
+      "height": 512,
+      "nativeSha256": "35c3e806d1bd8b396fca5a08de547ca2e5f4f2aee2b8b7d22a99a8f5f6d81b27",
+      "sha256": "4a58968426efec2bab2827fe00e9b48c0b64f3fde7488f9393c87c7ff3f7fec3"
+    },
+    {
+      "id": "hornhead-back-sheath-neca",
+      "src": "/assets/produced-arsenal/previews/hornhead-back-sheath-neca.webp",
+      "nativeSrc": "/assets/produced-arsenal/hornhead-back-sheath-neca.png",
+      "width": 256,
+      "height": 512,
+      "nativeSha256": "ca1d040e2770904aea52802bcd9d4f48e8b3e81adad7b2521d8cad7c33a674a8",
+      "sha256": "3c896648177b6cb3f1286a3d67dbbe6393f90c65d2f438965763b06f63ba9214"
+    },
+    {
+      "id": "hornhead-champion-sword-neca",
+      "src": "/assets/produced-arsenal/previews/hornhead-champion-sword-neca.webp",
+      "nativeSrc": "/assets/produced-arsenal/hornhead-champion-sword-neca.png",
+      "width": 210,
+      "height": 512,
+      "nativeSha256": "2f17ceab06ac84b0b337efb8975e38e03aad39c9bf78fe49865fc049fc0e304b",
+      "sha256": "87a0bf78ec43d6a7846c48fcf87e941e6fa5c69b2501a57fd6b9eb84bea27cc1"
+    },
+    {
+      "id": "jungle-plasmacaster-barrel",
+      "src": "/assets/produced-arsenal/previews/jungle-plasmacaster-barrel.webp",
+      "nativeSrc": "/assets/produced-arsenal/jungle-plasmacaster-barrel.png",
+      "width": 512,
+      "height": 256,
+      "nativeSha256": "6880df69857f3b7c663c19160cf2cf464150a2e3c1246295c9dc8b36420577d3",
+      "sha256": "ffccaf9410ab0efb182f786951d4f1df84fddad2ac24004e2e9794036c1092bf"
+    },
+    {
+      "id": "jungle-plasmacaster-blast",
+      "src": "/assets/produced-arsenal/previews/jungle-plasmacaster-blast.webp",
+      "nativeSrc": "/assets/produced-arsenal/jungle-plasmacaster-blast.png",
+      "width": 171,
+      "height": 512,
+      "nativeSha256": "cc281895c278fcffba8abe79f1060c93a444d51d7bb5c4cd1bc3aa5e2895978e",
+      "sha256": "c90f2d76f6249a2c99f8ba14ef2078d0ea85d40ce4ad2a6de7d0c31e09113171"
+    },
+    {
+      "id": "jungle-plasmacaster-support",
+      "src": "/assets/produced-arsenal/previews/jungle-plasmacaster-support.webp",
+      "nativeSrc": "/assets/produced-arsenal/jungle-plasmacaster-support.png",
+      "width": 512,
+      "height": 468,
+      "nativeSha256": "396bc678ca9415a6eeeb67da088d92f6b1e37aa6189f362b36d6f46b281ab275",
+      "sha256": "d4a7a2750c77a1e0a50ec01c6624e6af51d501fcb176824e4d94f836a04ba52e"
+    },
+    {
+      "id": "jungle-wrist-computer-closed-r2",
+      "src": "/assets/produced-arsenal/previews/jungle-wrist-computer-closed-r2.webp",
+      "nativeSrc": "/assets/produced-arsenal/jungle-wrist-computer-closed-r2.png",
+      "width": 341,
+      "height": 512,
+      "nativeSha256": "3a0e9de4ff9627cef538b4a907225657f10fea0e36fe365900451704d8ad5804",
+      "sha256": "d682ef9feacef2c04a6fd11d63b2c20910a60ef963308711fe761ba8ef33f83f"
+    },
+    {
+      "id": "jungle-wrist-computer-open-r2",
+      "src": "/assets/produced-arsenal/previews/jungle-wrist-computer-open-r2.webp",
+      "nativeSrc": "/assets/produced-arsenal/jungle-wrist-computer-open-r2.png",
+      "width": 341,
+      "height": 512,
+      "nativeSha256": "0ba6d777d070b4c4a961395d1469370e700d0cbbd1f2a69728c05d1034a7238e",
+      "sha256": "921d0020bd9a4aa1baab9393868211e809b5fd668a9c1cc6dd0fdd5aefe0ad05"
+    },
+    {
+      "id": "kwei-yautja-sword-collapsed-neca",
+      "src": "/assets/produced-arsenal/previews/kwei-yautja-sword-collapsed-neca.webp",
+      "nativeSrc": "/assets/produced-arsenal/kwei-yautja-sword-collapsed-neca.png",
+      "width": 341,
+      "height": 512,
+      "nativeSha256": "fdd1c332a4cf371d2b5fcffca3caeb3fb8c08926106d11a4e95f1e9308845dfa",
+      "sha256": "0cd6e11173b623312b6cbd1c4d261dc646f8db2448ac36adc284315f3cf61e56"
+    },
+    {
+      "id": "kwei-yautja-sword-extended-neca",
+      "src": "/assets/produced-arsenal/previews/kwei-yautja-sword-extended-neca.webp",
+      "nativeSrc": "/assets/produced-arsenal/kwei-yautja-sword-extended-neca.png",
+      "width": 341,
+      "height": 512,
+      "nativeSha256": "e5b85bee945c375502118e4208e9fb79c4a6b5602e1e9f9bda23becca5fafe4d",
+      "sha256": "679d5159e6605914bdf78efa6099c1d8a7e081c6770dc5f5a26fe68d9df533b5"
+    },
+    {
+      "id": "lasershot-detachable-claw-neca",
+      "src": "/assets/produced-arsenal/previews/lasershot-detachable-claw-neca.webp",
+      "nativeSrc": "/assets/produced-arsenal/lasershot-detachable-claw-neca.png",
+      "width": 430,
+      "height": 512,
+      "nativeSha256": "f0bdc36a74b2187729537eaa34ebbd5d0eecdbfd485b6a72e2d4312b1329c5be",
+      "sha256": "f2e5738c754aebb33b7465c23251e648462f3bb4cf0c105e8dcc7f086bd62c31"
+    },
+    {
+      "id": "lasershot-grappling-hook-neca-r2",
+      "src": "/assets/produced-arsenal/previews/lasershot-grappling-hook-neca-r2.webp",
+      "nativeSrc": "/assets/produced-arsenal/lasershot-grappling-hook-neca-r2.png",
+      "width": 256,
+      "height": 512,
+      "nativeSha256": "1ee9a1824e4b91aca91b4a62c37b151532b02a4a24d176c5d82c9042f5e8829d",
+      "sha256": "9fe9abf2c5b1214ea560f7aa0c54fd056ac602420f3727b2339f6632ee98705a"
+    },
+    {
+      "id": "net-gun-phg",
+      "src": "/assets/produced-arsenal/previews/net-gun-phg.webp",
+      "nativeSrc": "/assets/produced-arsenal/net-gun-phg.png",
+      "width": 341,
+      "height": 512,
+      "nativeSha256": "811b1de87eec14b3e34dc4a4f88e94499983bc6924a23e56abd7a97feeacf5f4",
+      "sha256": "4d8986db1a3506cae3a0c2881214ebac10a7231dbc5ccdf6e15db047b1aedae3"
+    },
+    {
+      "id": "samurai-katana-neca",
+      "src": "/assets/produced-arsenal/previews/samurai-katana-neca.webp",
+      "nativeSrc": "/assets/produced-arsenal/samurai-katana-neca.png",
+      "width": 171,
+      "height": 512,
+      "nativeSha256": "481ffec430c229efe4add0c497f8dcfe0a2c45aa0e75b52ce87e2cbf516cf437",
+      "sha256": "f243c71a1a6b77c7d6e7bfbfd4b21f0cdd4dc41813fdf3ca5e66369c826691a8"
+    },
+    {
+      "id": "scarface-maul",
+      "src": "/assets/produced-arsenal/previews/scarface-maul.webp",
+      "nativeSrc": "/assets/produced-arsenal/scarface-maul.png",
+      "width": 256,
+      "height": 512,
+      "nativeSha256": "3e213b532a4759f0f6c0107c4a81137a729486a7d801ceb40acc8b853a43ac07",
+      "sha256": "0c3f13e0416ed517704dc6d25f3ac1c39d0ef8b0db608f59b3be17dbfd75d7ba"
+    },
+    {
+      "id": "scarface-spear-gun-r2",
+      "src": "/assets/produced-arsenal/previews/scarface-spear-gun-r2.webp",
+      "nativeSrc": "/assets/produced-arsenal/scarface-spear-gun-r2.png",
+      "width": 341,
+      "height": 512,
+      "nativeSha256": "aef25ca777ea609a05c44edfb39bccac94e3a089e798c4e4f3aa3d865ed0031b",
+      "sha256": "83920011943b339a416b72bd5c1d8902c111d08ac33cd86c4bdfee8f3fc55d47"
+    },
+    {
+      "id": "shaman-ritual-staff-neca-r2",
+      "src": "/assets/produced-arsenal/previews/shaman-ritual-staff-neca-r2.webp",
+      "nativeSrc": "/assets/produced-arsenal/shaman-ritual-staff-neca-r2.png",
+      "width": 171,
+      "height": 512,
+      "nativeSha256": "f7d16dbcc72afd326e47f17177c70550308325ec80770f74e02a93fc4f0c2d69",
+      "sha256": "9d5632177f87b8cd71893399aabfa9dcd2e0c254777af87e520431daa07feb76"
+    },
+    {
+      "id": "sinestro-corps-spear-neca",
+      "src": "/assets/produced-arsenal/previews/sinestro-corps-spear-neca.webp",
+      "nativeSrc": "/assets/produced-arsenal/sinestro-corps-spear-neca.png",
+      "width": 171,
+      "height": 512,
+      "nativeSha256": "d26ebe32dfb4a8c04b212160cccfb234febc6ae0765610c577820e4ab0a368a0",
+      "sha256": "4ec0c2bdd969fd2d40c3a708d06e3df270051727c64e18462027d57ca68f3bc8"
+    },
+    {
+      "id": "sinestro-corps-sword-neca",
+      "src": "/assets/produced-arsenal/previews/sinestro-corps-sword-neca.webp",
+      "nativeSrc": "/assets/produced-arsenal/sinestro-corps-sword-neca.png",
+      "width": 171,
+      "height": 512,
+      "nativeSha256": "52ae561489354aaf63626b0451a286f2abc9e8137ce2dcf918f7e376a95c14e7",
+      "sha256": "6da5a0e928359a41bc69381bde53e290ba47a3c4480d6d177d444630fd62d048"
+    },
+    {
+      "id": "snake-double-bladed-scythe-neca",
+      "src": "/assets/produced-arsenal/previews/snake-double-bladed-scythe-neca.webp",
+      "nativeSrc": "/assets/produced-arsenal/snake-double-bladed-scythe-neca.png",
+      "width": 512,
+      "height": 468,
+      "nativeSha256": "587a8fbfd8653e0070cff94a835b58660ad7418d5f94696f24560644eb3b255e",
+      "sha256": "d49c2f490ea4bb78d689355dc67a89943b5933520b8e1b7815b639263b5af73a"
+    },
+    {
+      "id": "stone-heart-extended-blade-a-neca",
+      "src": "/assets/produced-arsenal/previews/stone-heart-extended-blade-a-neca.webp",
+      "nativeSrc": "/assets/produced-arsenal/stone-heart-extended-blade-a-neca.png",
+      "width": 410,
+      "height": 512,
+      "nativeSha256": "beb97b79e5dc0e6505414d670d8f5f1d36909eea80d69309bae53f472805f4cb",
+      "sha256": "efe7b903f584be643ec8fb0dea0ff3290538a85077ee9404e3dc3f255ca00071"
+    },
+    {
+      "id": "valkyrie-norse-hammer-phg",
+      "src": "/assets/produced-arsenal/previews/valkyrie-norse-hammer-phg.webp",
+      "nativeSrc": "/assets/produced-arsenal/valkyrie-norse-hammer-phg.png",
+      "width": 341,
+      "height": 512,
+      "nativeSha256": "84aecfb905002b10fb653b8107f0b928b9d523e2b338973f3d1b7ef22ce64941",
+      "sha256": "f970dfda618baa294c4b6b9263ef6c80910372e20b5e25524d106aafd2d67a38"
+    },
+    {
+      "id": "viking-battle-axe-phg",
+      "src": "/assets/produced-arsenal/previews/viking-battle-axe-phg.webp",
+      "nativeSrc": "/assets/produced-arsenal/viking-battle-axe-phg.png",
+      "width": 342,
+      "height": 512,
+      "nativeSha256": "1fa144ae51363f4071764bfcbd76daa43bdb00e5f15974ab15a2c4835d275778",
+      "sha256": "6cbd634643dd6a75a69ed958aa02f440f2b5b0c4bbd36aa162a1d4b2e64e0e7b"
+    },
+    {
+      "id": "warrior-battle-axe-neca",
+      "src": "/assets/produced-arsenal/previews/warrior-battle-axe-neca.webp",
+      "nativeSrc": "/assets/produced-arsenal/warrior-battle-axe-neca.png",
+      "width": 341,
+      "height": 512,
+      "nativeSha256": "32e69589e7098899ebe93e9353c8d2130b8cc0bb53c46b05313c45294eb81bae",
+      "sha256": "756b0a65b5a20ecf95a26cf16f79c559063b4cc2a2c2c4c51d169bbc5e5d6b13"
+    },
+    {
+      "id": "warrior-flail-neca-r2",
+      "src": "/assets/produced-arsenal/previews/warrior-flail-neca-r2.webp",
+      "nativeSrc": "/assets/produced-arsenal/warrior-flail-neca-r2.png",
+      "width": 341,
+      "height": 512,
+      "nativeSha256": "846b8ddf9666095857c50bf7904d7ad64be01ee76745afb3546cb35aac6c840c",
+      "sha256": "db10f87ff73b8a2e356037cca3aa661654c08f72506981543c26203934b93b62"
+    },
+    {
+      "id": "user-ref02-heavy-twin-cannon-weapon-1",
+      "src": "/assets/produced-arsenal/previews/user-ref02-heavy-twin-cannon-weapon-1.webp",
+      "nativeSrc": "/assets/produced-arsenal/user-ref02-heavy-twin-cannon-weapon-1.png",
+      "width": 161,
+      "height": 102,
+      "nativeSha256": "d292fea8371d6f836573eb9c02a196098a248b829ad31e6c5994ed59e66aa26f",
+      "sha256": "98cc07dbad62c8d3b3e5a901caf3b8f40c656d9b04290c231221bd8f482b0590"
+    },
+    {
+      "id": "user-ref02-heavy-twin-cannon-weapon-2",
+      "src": "/assets/produced-arsenal/previews/user-ref02-heavy-twin-cannon-weapon-2.webp",
+      "nativeSrc": "/assets/produced-arsenal/user-ref02-heavy-twin-cannon-weapon-2.png",
+      "width": 211,
+      "height": 118,
+      "nativeSha256": "e3e1e7e2d19af3be04347eb90d383807946f3f846631ffe0b99866c13ea24d99",
+      "sha256": "e8815e48a653e835cc195af443df9964eed7d8b674624fcb3f41f6a6425bc1bb"
+    },
+    {
+      "id": "user-ref03-crimson-horned-mask-weapon-1",
+      "src": "/assets/produced-arsenal/previews/user-ref03-crimson-horned-mask-weapon-1.webp",
+      "nativeSrc": "/assets/produced-arsenal/user-ref03-crimson-horned-mask-weapon-1.png",
+      "width": 438,
+      "height": 131,
+      "nativeSha256": "cbb62bdda2772c3d65f941c645a737c42a435120b8d9d147654d9fce9a382428",
+      "sha256": "7adff079a450fd5c45bc1e1b5e4f4ba6c4bbbca0c2a748918e5473fc3c20668e"
+    },
+    {
+      "id": "user-ref03-crimson-horned-mask-weapon-2",
+      "src": "/assets/produced-arsenal/previews/user-ref03-crimson-horned-mask-weapon-2.webp",
+      "nativeSrc": "/assets/produced-arsenal/user-ref03-crimson-horned-mask-weapon-2.png",
+      "width": 220,
+      "height": 129,
+      "nativeSha256": "cd3731bbd69586e20cb620db1e46b1d028002c47d2015953cec26f30fe0d44a6",
+      "sha256": "fd5c756ab3d14c65358e3c334b1e545520aced5aa91ee182e3aa9ba8f3de5998"
+    },
+    {
+      "id": "user-ref04-grayscale-heavy-weapon-1",
+      "src": "/assets/produced-arsenal/previews/user-ref04-grayscale-heavy-weapon-1.webp",
+      "nativeSrc": "/assets/produced-arsenal/user-ref04-grayscale-heavy-weapon-1.png",
+      "width": 193,
+      "height": 277,
+      "nativeSha256": "a0261354657f0760a5e3862c86b6f09ea691056527feaa2bff54d50042ff319b",
+      "sha256": "531901be882bee4e16c42bb1c12c91b9705b9c24f7fb4738727aa8070677298e"
+    },
+    {
+      "id": "user-ref04-grayscale-heavy-weapon-2",
+      "src": "/assets/produced-arsenal/previews/user-ref04-grayscale-heavy-weapon-2.webp",
+      "nativeSrc": "/assets/produced-arsenal/user-ref04-grayscale-heavy-weapon-2.png",
+      "width": 486,
+      "height": 83,
+      "nativeSha256": "0b653da24be063c750c21d06077638a846d7123fa35a90380f5a6e1e3063f575",
+      "sha256": "f3c0f1b481153d2f7b551888a1b5d581ddbdc31f2862e8dc6f07e219cf4e1054"
+    },
+    {
+      "id": "user-ref04-grayscale-heavy-weapon-3",
+      "src": "/assets/produced-arsenal/previews/user-ref04-grayscale-heavy-weapon-3.webp",
+      "nativeSrc": "/assets/produced-arsenal/user-ref04-grayscale-heavy-weapon-3.png",
+      "width": 493,
+      "height": 84,
+      "nativeSha256": "ee1bd3092af485eb8b30226f7aff477ff5d84d4a3ac9d7632773297625b8517b",
+      "sha256": "69d2214c3f3bae67239e9a877182b82ed3fe6ca53f123f5e464b460342fed113"
+    },
+    {
+      "id": "user-ref05-gold-mask-jungle-weapon-1",
+      "src": "/assets/produced-arsenal/previews/user-ref05-gold-mask-jungle-weapon-1.webp",
+      "nativeSrc": "/assets/produced-arsenal/user-ref05-gold-mask-jungle-weapon-1.png",
+      "width": 512,
+      "height": 60,
+      "nativeSha256": "e6b5b2df2b96d3803286aaf4bca9325ea3c3f43e952689649f31c79599e26a98",
+      "sha256": "5503e3313fc2a92f37c23d76203113b1f433cfd32e956b21ea407acf8f2017a1"
+    },
+    {
+      "id": "user-ref05-gold-mask-jungle-weapon-2",
+      "src": "/assets/produced-arsenal/previews/user-ref05-gold-mask-jungle-weapon-2.webp",
+      "nativeSrc": "/assets/produced-arsenal/user-ref05-gold-mask-jungle-weapon-2.png",
+      "width": 299,
+      "height": 37,
+      "nativeSha256": "71e68c25880e797eb36f16cfe48e80232b384813c6966acf8a0b6357791d8860",
+      "sha256": "45379d0fab13dd4ce6ab06afb0d4cf1ccdda014409dbd253cf150c96b1906079"
+    },
+    {
+      "id": "user-ref05-gold-mask-jungle-weapon-3",
+      "src": "/assets/produced-arsenal/previews/user-ref05-gold-mask-jungle-weapon-3.webp",
+      "nativeSrc": "/assets/produced-arsenal/user-ref05-gold-mask-jungle-weapon-3.png",
+      "width": 299,
+      "height": 36,
+      "nativeSha256": "40e88c2fe41d28b41d14a7067c92b2dd4e27bbfe9ac4e5fcd68cd0733d649a0e",
+      "sha256": "e37f9a39f1aea5fb1147241394dcb4416483e83e31aa44c8e30b012ac0b9775f"
+    },
+    {
+      "id": "user-ref06-dual-red-discs-weapon-1",
+      "src": "/assets/produced-arsenal/previews/user-ref06-dual-red-discs-weapon-1.webp",
+      "nativeSrc": "/assets/produced-arsenal/user-ref06-dual-red-discs-weapon-1.png",
+      "width": 263,
+      "height": 189,
+      "nativeSha256": "6bf7f7ef7b4d33754c19b1de480333a12a9df264e509cc895b2c9654302762de",
+      "sha256": "3b28a4a6b04cdb8372f3a34f195128b974ce72fa381a5cdf36ed5b383561b2b0"
+    },
+    {
+      "id": "user-ref06-dual-red-discs-weapon-2",
+      "src": "/assets/produced-arsenal/previews/user-ref06-dual-red-discs-weapon-2.webp",
+      "nativeSrc": "/assets/produced-arsenal/user-ref06-dual-red-discs-weapon-2.png",
+      "width": 264,
+      "height": 192,
+      "nativeSha256": "f0110397e11a89b8a0ddf0e3819d816ae53df01c239d5a0cbde18595bf09dc95",
+      "sha256": "8b84655782f34dd14e9256068b5aa9e41689abc259d3c23e204cc0a875d64b0a"
+    },
+    {
+      "id": "user-ref06-polearm-partner-weapon-1",
+      "src": "/assets/produced-arsenal/previews/user-ref06-polearm-partner-weapon-1.webp",
+      "nativeSrc": "/assets/produced-arsenal/user-ref06-polearm-partner-weapon-1.png",
+      "width": 512,
+      "height": 72,
+      "nativeSha256": "a7ee12fec1af1586dce42822481c4d7debc9b8ee8a4bd109704988649bcb2cf3",
+      "sha256": "281b8c0ac88a00969d8116ee922d32b3b79ba0bed83833deab9016aea6d8c9f3"
+    },
+    {
+      "id": "user-ref06-polearm-partner-weapon-2",
+      "src": "/assets/produced-arsenal/previews/user-ref06-polearm-partner-weapon-2.webp",
+      "nativeSrc": "/assets/produced-arsenal/user-ref06-polearm-partner-weapon-2.png",
+      "width": 275,
+      "height": 142,
+      "nativeSha256": "37f79c0567b012fa9b649029c5afba5df73360bce2712ffbc2a7ccb6b6f45ada",
+      "sha256": "f5355fba7a20a86a71ff44dd2028531935f7e70bc36bb429d567627e626e1fdf"
+    },
+    {
+      "id": "user-ref07-blue-dreads-polearm-weapon-1",
+      "src": "/assets/produced-arsenal/previews/user-ref07-blue-dreads-polearm-weapon-1.webp",
+      "nativeSrc": "/assets/produced-arsenal/user-ref07-blue-dreads-polearm-weapon-1.png",
+      "width": 512,
+      "height": 56,
+      "nativeSha256": "f9f56a625fcd21f524559a149fda1bbfb9f2815e72b9417340e583d5f50f7d03",
+      "sha256": "f8ae053012cf762f21b04fea3117d5685d2d600cb402c9f9c66d05d2e6a8a63e"
+    },
+    {
+      "id": "user-ref08-silver-bone-trophies-weapon-1",
+      "src": "/assets/produced-arsenal/previews/user-ref08-silver-bone-trophies-weapon-1.webp",
+      "nativeSrc": "/assets/produced-arsenal/user-ref08-silver-bone-trophies-weapon-1.png",
+      "width": 512,
+      "height": 29,
+      "nativeSha256": "99de7abfb5d42af26d41454402995526802f28dfffd76574738876dce44300e4",
+      "sha256": "b702059de86b22f052adf637d19ed3b0ec85b362ba488022611d109f70797f74"
+    },
+    {
+      "id": "user-ref08-silver-bone-trophies-weapon-2",
+      "src": "/assets/produced-arsenal/previews/user-ref08-silver-bone-trophies-weapon-2.webp",
+      "nativeSrc": "/assets/produced-arsenal/user-ref08-silver-bone-trophies-weapon-2.png",
+      "width": 140,
+      "height": 168,
+      "nativeSha256": "94a6b263b7302e10b0ec232c6dafa2f53a183f810ea01465445dd58d438c12a1",
+      "sha256": "8b554349c7c6d116c75f04e7aaa6c84b8e28bda07fffcc241d778ab546e4fa2e"
+    },
+    {
+      "id": "user-ref09-black-harness-hunter-weapon-1",
+      "src": "/assets/produced-arsenal/previews/user-ref09-black-harness-hunter-weapon-1.webp",
+      "nativeSrc": "/assets/produced-arsenal/user-ref09-black-harness-hunter-weapon-1.png",
+      "width": 512,
+      "height": 45,
+      "nativeSha256": "991f17d3a34081fac86c63ada4ee9f20c38a3f28cd6e626a799c2ac76d396f29",
+      "sha256": "790c65782d4ffac7a9388b62201685cd29d9a62fa6ec9545b678d87471c7fe8c"
+    },
+    {
+      "id": "user-ref09-black-harness-hunter-weapon-2",
+      "src": "/assets/produced-arsenal/previews/user-ref09-black-harness-hunter-weapon-2.webp",
+      "nativeSrc": "/assets/produced-arsenal/user-ref09-black-harness-hunter-weapon-2.png",
+      "width": 126,
+      "height": 179,
+      "nativeSha256": "b8ae30f0a4b757b118cf68eca88b3596a79b0cf903182465a564e97114a1fa25",
+      "sha256": "5e9477ed9fc4123543f2443c6486be8a25bd1451095f89a0182ce71cc223b128"
+    },
+    {
+      "id": "user-ref09-black-harness-hunter-weapon-3",
+      "src": "/assets/produced-arsenal/previews/user-ref09-black-harness-hunter-weapon-3.webp",
+      "nativeSrc": "/assets/produced-arsenal/user-ref09-black-harness-hunter-weapon-3.png",
+      "width": 28,
+      "height": 171,
+      "nativeSha256": "f1d47b9b86b38e9396ca02f231e8113b67123cc3efcfd670d2c350ce6ee01f77",
+      "sha256": "70f9a41801298b366cdd2e819c8600f5c74ac894613d75df845400c9ef6af086"
+    },
+    {
+      "id": "user-ref09-black-harness-hunter-weapon-4",
+      "src": "/assets/produced-arsenal/previews/user-ref09-black-harness-hunter-weapon-4.webp",
+      "nativeSrc": "/assets/produced-arsenal/user-ref09-black-harness-hunter-weapon-4.png",
+      "width": 27,
+      "height": 171,
+      "nativeSha256": "b6fbd7eba53094951237e57fcce8465cc9633203fe2d567c8809448cc88e8001",
+      "sha256": "d6154775a24dcd51f83ce72c8f1f1780517530596728fa3752584fe06751d1a3"
+    },
+    {
+      "id": "user-ref10-heavy-cannon-statue-weapon-1",
+      "src": "/assets/produced-arsenal/previews/user-ref10-heavy-cannon-statue-weapon-1.webp",
+      "nativeSrc": "/assets/produced-arsenal/user-ref10-heavy-cannon-statue-weapon-1.png",
+      "width": 200,
+      "height": 272,
+      "nativeSha256": "2f1e089dd1174f882e11c5f8541ea5d394d9e8859ab6f4d12c6363a5ff559291",
+      "sha256": "f60bc2671a1712fd9387eea6d498962c4f51b0134f9765c485cc6be44ec0bb95"
+    },
+    {
+      "id": "user-ref11-silver-reference-sheet-weapon-1",
+      "src": "/assets/produced-arsenal/previews/user-ref11-silver-reference-sheet-weapon-1.webp",
+      "nativeSrc": "/assets/produced-arsenal/user-ref11-silver-reference-sheet-weapon-1.png",
+      "width": 209,
+      "height": 70,
+      "nativeSha256": "e60fdea27168bda0ea38dab8b42e19933f119f10b916b6ef6e1c26269d45b6e3",
+      "sha256": "7d37f99130cfc25dcc33a0aa2a057f922631aac08ac8df85f5ccbb5fe07f34fe"
+    },
+    {
+      "id": "user-ref11-silver-reference-sheet-weapon-2",
+      "src": "/assets/produced-arsenal/previews/user-ref11-silver-reference-sheet-weapon-2.webp",
+      "nativeSrc": "/assets/produced-arsenal/user-ref11-silver-reference-sheet-weapon-2.png",
+      "width": 183,
+      "height": 120,
+      "nativeSha256": "7b9616ac39d08d9cc83b068547389e2a7c5a28e6c86c075ddc4d27e07ba4e257",
+      "sha256": "7667801a8c5338f578674917725dbcba275cd4bff982db8cdb1c5980ee224146"
+    },
+    {
+      "id": "user-ref11-silver-reference-sheet-weapon-3",
+      "src": "/assets/produced-arsenal/previews/user-ref11-silver-reference-sheet-weapon-3.webp",
+      "nativeSrc": "/assets/produced-arsenal/user-ref11-silver-reference-sheet-weapon-3.png",
+      "width": 512,
+      "height": 28,
+      "nativeSha256": "ee35bd23f466b8d7d37c7c4d964cd50ac1112b142c5a075be42edeb7adf9a83c",
+      "sha256": "a8d944d242feb514098e0359f0df59c0eb9ad9735b11d48f6dc9ef172cc44305"
+    },
+    {
+      "id": "user-ref12-crowned-cyber-hunter-weapon-1",
+      "src": "/assets/produced-arsenal/previews/user-ref12-crowned-cyber-hunter-weapon-1.webp",
+      "nativeSrc": "/assets/produced-arsenal/user-ref12-crowned-cyber-hunter-weapon-1.png",
+      "width": 228,
+      "height": 119,
+      "nativeSha256": "aff2785c96eaa09969f7690cdca825cd54395903a5927af7057d5f0ee2022dff",
+      "sha256": "7e225de6b972d1a72e5e598489292b39c6c34da51a81efcc985cf93d5bf6e8e1"
+    },
+    {
+      "id": "user-ref12-crowned-cyber-hunter-weapon-2",
+      "src": "/assets/produced-arsenal/previews/user-ref12-crowned-cyber-hunter-weapon-2.webp",
+      "nativeSrc": "/assets/produced-arsenal/user-ref12-crowned-cyber-hunter-weapon-2.png",
+      "width": 217,
+      "height": 120,
+      "nativeSha256": "8148949b4c534b6c6c45464f4e6b161363dd731eb257a7aac759cbdf27559a8e",
+      "sha256": "d95e383aab701cc693affccab4ab7ba6f57ef3c1bccd0e3f992e45c949fec19c"
+    },
+    {
+      "id": "user-ref12-crowned-cyber-hunter-weapon-3",
+      "src": "/assets/produced-arsenal/previews/user-ref12-crowned-cyber-hunter-weapon-3.webp",
+      "nativeSrc": "/assets/produced-arsenal/user-ref12-crowned-cyber-hunter-weapon-3.png",
+      "width": 448,
+      "height": 120,
+      "nativeSha256": "4fb5ef52621ef0ec721352a73129c6782bd6123b08ca8d8ed30fbbc2b077898c",
+      "sha256": "7a93aa4e89c9b9a7f6f1048e4602ae24de99edc367ff9823e7bad8ad60c23aa9"
+    },
+    {
+      "id": "user-ref12-crowned-cyber-hunter-weapon-4",
+      "src": "/assets/produced-arsenal/previews/user-ref12-crowned-cyber-hunter-weapon-4.webp",
+      "nativeSrc": "/assets/produced-arsenal/user-ref12-crowned-cyber-hunter-weapon-4.png",
+      "width": 317,
+      "height": 139,
+      "nativeSha256": "2fdfc8a9018b588e7f9d1aaf0ce6207edf559504f038cc0510dc081493889f56",
+      "sha256": "cd551cf93538a2e4b4ab35c5b80b1c0e0c73306010eaa7ae3ae5677e5afe2a23"
+    },
+    {
+      "id": "user-ref13-silhouette-b-weapon-1",
+      "src": "/assets/produced-arsenal/previews/user-ref13-silhouette-b-weapon-1.webp",
+      "nativeSrc": "/assets/produced-arsenal/user-ref13-silhouette-b-weapon-1.png",
+      "width": 492,
+      "height": 92,
+      "nativeSha256": "0240f8d0c8533843b60bd848857d1f4ae41819f85d6331bf268d28e8e614266b",
+      "sha256": "21beaa00bbb9744217cdbfd8ca6df1ce52e3a013571c687e671029a9fa872da9"
+    },
+    {
+      "id": "user-ref13-silhouette-c-weapon-1",
+      "src": "/assets/produced-arsenal/previews/user-ref13-silhouette-c-weapon-1.webp",
+      "nativeSrc": "/assets/produced-arsenal/user-ref13-silhouette-c-weapon-1.png",
+      "width": 157,
+      "height": 116,
+      "nativeSha256": "0911d3e1c49d151a89eff9f6853c50f5c5497b5266fdf22602243389a99e5bf5",
+      "sha256": "c3c8a5d0bf38ebeb9e858191127257b61ae33964ba5b106033ec331fdbdb9c44"
+    },
+    {
+      "id": "user-ref13-silhouette-c-weapon-2",
+      "src": "/assets/produced-arsenal/previews/user-ref13-silhouette-c-weapon-2.webp",
+      "nativeSrc": "/assets/produced-arsenal/user-ref13-silhouette-c-weapon-2.png",
+      "width": 154,
+      "height": 118,
+      "nativeSha256": "c910cf9aa052554883550385c1269e996723af06d1303c04e6c8ae8b27262ad1",
+      "sha256": "714749d10d69fa5b2de99859530330eb3f5bc691bedb1ed4193923f34729a354"
+    },
+    {
+      "id": "user-ref13-silhouette-c-weapon-3",
+      "src": "/assets/produced-arsenal/previews/user-ref13-silhouette-c-weapon-3.webp",
+      "nativeSrc": "/assets/produced-arsenal/user-ref13-silhouette-c-weapon-3.png",
+      "width": 454,
+      "height": 109,
+      "nativeSha256": "c39728b063b30ca0e26c5ffeec6d702f86428a667965e2059a9b0ec5c1479f7e",
+      "sha256": "f4299c12c1fba34cbc33461ad4ccaf81b662ffd993e42b500e22373ce9206545"
+    },
+    {
+      "id": "user-ref13-silhouette-d-weapon-1",
+      "src": "/assets/produced-arsenal/previews/user-ref13-silhouette-d-weapon-1.webp",
+      "nativeSrc": "/assets/produced-arsenal/user-ref13-silhouette-d-weapon-1.png",
+      "width": 161,
+      "height": 150,
+      "nativeSha256": "f2ed66401717576ae189e69023bdd1f78242ae01cba31f0131831929c112a316",
+      "sha256": "93bad6d5992d8fc73e66d4f9aaf5aa2c1e40b38c677babf75b3f601917c45568"
+    },
+    {
+      "id": "user-ref13-silhouette-d-weapon-2",
+      "src": "/assets/produced-arsenal/previews/user-ref13-silhouette-d-weapon-2.webp",
+      "nativeSrc": "/assets/produced-arsenal/user-ref13-silhouette-d-weapon-2.png",
+      "width": 152,
+      "height": 38,
+      "nativeSha256": "0517cc1d0e6d9d733601158aac93059ee21430d9ce03043398860b1007519e66",
+      "sha256": "7a6c2db5b7d45b639cafaafdf733b3520aa081c74fd2d495500ee301dcf28ef3"
+    },
+    {
+      "id": "user-ref13-silhouette-f-weapon-1",
+      "src": "/assets/produced-arsenal/previews/user-ref13-silhouette-f-weapon-1.webp",
+      "nativeSrc": "/assets/produced-arsenal/user-ref13-silhouette-f-weapon-1.png",
+      "width": 195,
+      "height": 72,
+      "nativeSha256": "54b6f90940f5127534f9cb8148f210790de4bc656c10b81710bca0d3c394ebf7",
+      "sha256": "85d40e4d0018c7c050f0f21515806f9e03e30c6d68e1eb1c335199eed021e227"
+    },
+    {
+      "id": "user-ref15-dark-maroon-blade-weapon-1",
+      "src": "/assets/produced-arsenal/previews/user-ref15-dark-maroon-blade-weapon-1.webp",
+      "nativeSrc": "/assets/produced-arsenal/user-ref15-dark-maroon-blade-weapon-1.png",
+      "width": 512,
+      "height": 59,
+      "nativeSha256": "de26427dabb258ef02e892518d6781f8837bf45296558b68dacc9aacdfd3c1da",
+      "sha256": "748be7b115a9dd144102f5e6f92d81659c24f7daf00389e732d6931432cc85de"
+    },
+    {
+      "id": "user-ref16-phantom-weapon-1",
+      "src": "/assets/produced-arsenal/previews/user-ref16-phantom-weapon-1.webp",
+      "nativeSrc": "/assets/produced-arsenal/user-ref16-phantom-weapon-1.png",
+      "width": 65,
+      "height": 158,
+      "nativeSha256": "1ae525dc7a49cc6e7f60f039a85244a5c9ba86f88add5b515e032c1826fe3aa3",
+      "sha256": "b262e51d1802e33128079d26dd2e0315e9ce9fb6d44ac0dfe14974ac7f12d35e"
+    },
+    {
+      "id": "user-ref16-phantom-weapon-2",
+      "src": "/assets/produced-arsenal/previews/user-ref16-phantom-weapon-2.webp",
+      "nativeSrc": "/assets/produced-arsenal/user-ref16-phantom-weapon-2.png",
+      "width": 477,
+      "height": 63,
+      "nativeSha256": "d9b3dd689427d1d0eedc6d278f550bbcd69e60cbcee3077551cada093393a719",
+      "sha256": "dd15e93e0b61b197d215083aea45fcf53e1034e682a739d9ffe0d12f7d559a32"
+    },
+    {
+      "id": "user-ref17-axe-cannon-statue-weapon-1",
+      "src": "/assets/produced-arsenal/previews/user-ref17-axe-cannon-statue-weapon-1.webp",
+      "nativeSrc": "/assets/produced-arsenal/user-ref17-axe-cannon-statue-weapon-1.png",
+      "width": 260,
+      "height": 274,
+      "nativeSha256": "6b993cee733900e6e329503c7ac5ffc92215bbc0feecfb395f14029cb4647803",
+      "sha256": "940be5b9e822ecb59323e41b8c7aa193a15f5acc37dbd5bb4b666568006cf577"
+    },
+    {
+      "id": "user-ref17-axe-cannon-statue-weapon-2",
+      "src": "/assets/produced-arsenal/previews/user-ref17-axe-cannon-statue-weapon-2.webp",
+      "nativeSrc": "/assets/produced-arsenal/user-ref17-axe-cannon-statue-weapon-2.png",
+      "width": 512,
+      "height": 82,
+      "nativeSha256": "a7d3b77dc958b565fdbe2d7593872a59dfdd1e762cb577667ab3c7d953ccc35f",
+      "sha256": "53de94d085e259d82967427804ee00038d75399aeefa9d3551fda17d690b909a"
+    },
+    {
+      "id": "user-ref19-ancient-weapon-1",
+      "src": "/assets/produced-arsenal/previews/user-ref19-ancient-weapon-1.webp",
+      "nativeSrc": "/assets/produced-arsenal/user-ref19-ancient-weapon-1.png",
+      "width": 370,
+      "height": 61,
+      "nativeSha256": "4c758f30245ae62905ef629a7f9b6c1382c7ed429fa1750fd7637db0d73d39aa",
+      "sha256": "3e4edcaf4528d8e63dfd83ed4fbbf913dc16db7cc34e8b770f7e2142e32dbf12"
+    },
+    {
+      "id": "user-ref19-blooded-weapon-1",
+      "src": "/assets/produced-arsenal/previews/user-ref19-blooded-weapon-1.webp",
+      "nativeSrc": "/assets/produced-arsenal/user-ref19-blooded-weapon-1.png",
+      "width": 111,
+      "height": 152,
+      "nativeSha256": "128469fc8d50cb376352b0393ccd383e45814a14746be542f5c33b1e0532c944",
+      "sha256": "31732a33a139b893c0c1eea86f675552cd77446f8cf608918fe75d212f779df1"
+    },
+    {
+      "id": "user-ref19-blooded-weapon-2",
+      "src": "/assets/produced-arsenal/previews/user-ref19-blooded-weapon-2.webp",
+      "nativeSrc": "/assets/produced-arsenal/user-ref19-blooded-weapon-2.png",
+      "width": 89,
+      "height": 126,
+      "nativeSha256": "19ce7218831b41ece1f194b22ec212c869945dd2c0fbde8fb2a4629be7fbf28a",
+      "sha256": "5887374dbdd359ba57f61df7f87bab6ad2675861f694594d03b22dd38c5e9275"
+    },
+    {
+      "id": "user-ref19-clan-leader-weapon-1",
+      "src": "/assets/produced-arsenal/previews/user-ref19-clan-leader-weapon-1.webp",
+      "nativeSrc": "/assets/produced-arsenal/user-ref19-clan-leader-weapon-1.png",
+      "width": 56,
+      "height": 512,
+      "nativeSha256": "b85d9e259267825e9cef19bc80a874d7afec1892c6993cb24f6a2dc60079866b",
+      "sha256": "f98aa7a4a8536b10fe99d91175a0c1bfc34a5cab50636df0f70c31030b379649"
+    },
+    {
+      "id": "user-ref19-clan-leader-weapon-2",
+      "src": "/assets/produced-arsenal/previews/user-ref19-clan-leader-weapon-2.webp",
+      "nativeSrc": "/assets/produced-arsenal/user-ref19-clan-leader-weapon-2.png",
+      "width": 81,
+      "height": 512,
+      "nativeSha256": "4948fee963abedeac6355b72e5cc57da682064bc6a1a5850ed76b16b5094fa9d",
+      "sha256": "6b2547e1f585c2873cbc67abfce90ded6bb454b75ef1b7833293171ac54ac686"
+    },
+    {
+      "id": "user-ref19-elite-weapon-1",
+      "src": "/assets/produced-arsenal/previews/user-ref19-elite-weapon-1.webp",
+      "nativeSrc": "/assets/produced-arsenal/user-ref19-elite-weapon-1.png",
+      "width": 422,
+      "height": 44,
+      "nativeSha256": "aa241f4df56c64d3ea0c1850f56182c298fd4656c1412e072caa95441f23f0b0",
+      "sha256": "c2a1783a8e6732534772dc761b39c6f6e8c28604c260757fe586d6debd9ea23d"
+    },
+    {
+      "id": "user-ref19-unblooded-weapon-1",
+      "src": "/assets/produced-arsenal/previews/user-ref19-unblooded-weapon-1.webp",
+      "nativeSrc": "/assets/produced-arsenal/user-ref19-unblooded-weapon-1.png",
+      "width": 512,
+      "height": 48,
+      "nativeSha256": "f77a522a6f85753b157f8eee2ae211f36fae35ccab37961f2d72a8ea4c81e87e",
+      "sha256": "3363b7fafeaa4b8c02326fab394e1649e1f275e0e8b411897bff1a22d5a4edbf"
+    },
+    {
+      "id": "user-ref19-unblooded-weapon-2",
+      "src": "/assets/produced-arsenal/previews/user-ref19-unblooded-weapon-2.webp",
+      "nativeSrc": "/assets/produced-arsenal/user-ref19-unblooded-weapon-2.png",
+      "width": 33,
+      "height": 166,
+      "nativeSha256": "e8b4d4544ae73d21b373323e71b4c189deb7e63b6f9d23f8ed018fdd57aba6e8",
+      "sha256": "f3173a9d6863fd43f6db98fe8331e45afc7f88cab30eb714c822dfb93110b630"
+    },
+    {
+      "id": "handheld-plasma-caster-phg",
+      "src": "/assets/produced-arsenal/previews/handheld-plasma-caster-phg.webp",
+      "nativeSrc": "/assets/produced-arsenal/handheld-plasma-caster-phg.png",
+      "width": 341,
+      "height": 512,
+      "nativeSha256": "be28be68edff0e5699d7e2a3ecd7df916b895c3bd8d46b127530df8433ad5948",
+      "sha256": "68b180cc4811fb9af077db59e2729e2700563a8c2a17744e650a44eed8af9c03"
+    },
+    {
+      "id": "yautja-bow-phg",
+      "src": "/assets/produced-arsenal/previews/yautja-bow-phg.webp",
+      "nativeSrc": "/assets/produced-arsenal/yautja-bow-phg.png",
+      "width": 341,
+      "height": 512,
+      "nativeSha256": "0a32fda2e5bc702afa4410ea7c4706ce525fc9bb3bc37879cfd369f92983db52",
+      "sha256": "3331f0057a7d62a024c01bbed47dacb26719eb6162be2af8522adc7789757deb"
+    },
+    {
+      "id": "user-series02-bronze-archer-weapon-1",
+      "src": "/assets/produced-arsenal/previews/user-series02-bronze-archer-weapon-1.webp",
+      "nativeSrc": "/assets/produced-arsenal/user-series02-bronze-archer-weapon-1.png",
+      "width": 512,
+      "height": 166,
+      "nativeSha256": "9abae520c178cc3ddd69ef6a7574b1a856e7de3ed3ad1ca7903fb3f11d7aa070",
+      "sha256": "352f870e592832db6dd1a9dfb5e8fc7e3c159d51e14ede45daf26d52ceeacf45"
+    },
+    {
+      "id": "user-series02-engraved-spikes-weapon-1",
+      "src": "/assets/produced-arsenal/previews/user-series02-engraved-spikes-weapon-1.webp",
+      "nativeSrc": "/assets/produced-arsenal/user-series02-engraved-spikes-weapon-1.png",
+      "width": 108,
+      "height": 162,
+      "nativeSha256": "ce49bf9cc42c012e7e795d3ad056f26428044f23e6679639a10c683976840d9f",
+      "sha256": "3f3e4db81e8291bdaa3f30e0e66d5cded104d90026cb69818e7d4a82b20d7365"
+    },
+    {
+      "id": "user-series02-rhino-rider-weapon-1",
+      "src": "/assets/produced-arsenal/previews/user-series02-rhino-rider-weapon-1.webp",
+      "nativeSrc": "/assets/produced-arsenal/user-series02-rhino-rider-weapon-1.png",
+      "width": 37,
+      "height": 512,
+      "nativeSha256": "12ba2a06b1896a60a6bc95b571aedb8f1a507523faec94889a3a10e7433e8c09",
+      "sha256": "f724a1f7a9f0642abde31adbc9c0e13775a04885ac6096382cafa9181d9c469e"
+    },
+    {
+      "id": "user-series02-gold-skull-weapon-1",
+      "src": "/assets/produced-arsenal/previews/user-series02-gold-skull-weapon-1.webp",
+      "nativeSrc": "/assets/produced-arsenal/user-series02-gold-skull-weapon-1.png",
+      "width": 82,
+      "height": 415,
+      "nativeSha256": "776a627c5059bb4eb8b4afda2cbef62a012e554c6c237de0f0fd9f9deb202aa1",
+      "sha256": "23cb203c4c7df238c53d6abc088427a19c12eab6df6eec38029ad213ec4e34e7"
+    },
+    {
+      "id": "user-series02-savanna-boneblade-weapon-1",
+      "src": "/assets/produced-arsenal/previews/user-series02-savanna-boneblade-weapon-1.webp",
+      "nativeSrc": "/assets/produced-arsenal/user-series02-savanna-boneblade-weapon-1.png",
+      "width": 60,
+      "height": 512,
+      "nativeSha256": "95a32d365538c0dea7dd50e616eae40b690588f23d7f7335e1a385c92281cdf4",
+      "sha256": "b8bd2e0885ed78bda76bf612d274b01000324abfb2de7eee87c78df4f5fc5300"
+    },
+    {
+      "id": "user-series02-biomech-rider-weapon-1",
+      "src": "/assets/produced-arsenal/previews/user-series02-biomech-rider-weapon-1.webp",
+      "nativeSrc": "/assets/produced-arsenal/user-series02-biomech-rider-weapon-1.png",
+      "width": 66,
+      "height": 512,
+      "nativeSha256": "dc8b1fda5adfb8a3f8a3304109e6ce3339cf2c6f38f78e315cde85704f3eff13",
+      "sha256": "7c350eeac7983012b6f6bdee3eed85f2fd3dc30c7fbefcbfd91a030433aeaaf7"
+    },
+    {
+      "id": "user-series02-biomech-rider-weapon-2",
+      "src": "/assets/produced-arsenal/previews/user-series02-biomech-rider-weapon-2.webp",
+      "nativeSrc": "/assets/produced-arsenal/user-series02-biomech-rider-weapon-2.png",
+      "width": 71,
+      "height": 440,
+      "nativeSha256": "76d393b9f22615d36616429350c28e3d3204e06f76986db45422ba59fee9c4e4",
+      "sha256": "7f8a5cff1ce9e4068d81584e9a8e45404545b04ffb433b68bbc6bb0b6443e414"
+    },
+    {
+      "id": "user-series02-crescent-axe-weapon-1",
+      "src": "/assets/produced-arsenal/previews/user-series02-crescent-axe-weapon-1.webp",
+      "nativeSrc": "/assets/produced-arsenal/user-series02-crescent-axe-weapon-1.png",
+      "width": 512,
+      "height": 165,
+      "nativeSha256": "e23ebe2308e6e431edfb8ca524bde923345f29a10030030ed28b36f8b666e526",
+      "sha256": "983cbd36cf7c41eaff42fabd97ccf6e0fc465d1880bf603be75f21a23ed2dff0"
+    },
+    {
+      "id": "user-series02-dark-mantle-weapon-1",
+      "src": "/assets/produced-arsenal/previews/user-series02-dark-mantle-weapon-1.webp",
+      "nativeSrc": "/assets/produced-arsenal/user-series02-dark-mantle-weapon-1.png",
+      "width": 50,
+      "height": 169,
+      "nativeSha256": "12e390c343488d3e26fb3a3f1ca8295bf4284589f1750375656177228740234e",
+      "sha256": "5cd860bdf4f229a4c89b1fd58a67099ebf3c7a0e5fa98fdd0c2bb278ee65c215"
+    },
+    {
+      "id": "user-series02-black-red-blade-weapon-1",
+      "src": "/assets/produced-arsenal/previews/user-series02-black-red-blade-weapon-1.webp",
+      "nativeSrc": "/assets/produced-arsenal/user-series02-black-red-blade-weapon-1.png",
+      "width": 71,
+      "height": 512,
+      "nativeSha256": "f902ce3c51418b1700ae66d0907ae5d9848852edb0439ea44f41431fb5edb1c7",
+      "sha256": "ca1c80955edcb5eed1f19283f60cd19a924c7be17b5edfdfeaad45d6d004ccc9"
+    },
+    {
+      "id": "user-series02-black-red-blade-weapon-2",
+      "src": "/assets/produced-arsenal/previews/user-series02-black-red-blade-weapon-2.webp",
+      "nativeSrc": "/assets/produced-arsenal/user-series02-black-red-blade-weapon-2.png",
+      "width": 102,
+      "height": 499,
+      "nativeSha256": "6b8f58ff85498b1dad2b54751f0e2222c8a5692a575c51b411aed46058be665b",
+      "sha256": "8dcbcb8708817bd451e7b1397274f4594bc06b02bfa08160e9b81138700f6cc7"
+    },
+    {
+      "id": "user-series02-bone-blue-weapon-1",
+      "src": "/assets/produced-arsenal/previews/user-series02-bone-blue-weapon-1.webp",
+      "nativeSrc": "/assets/produced-arsenal/user-series02-bone-blue-weapon-1.png",
+      "width": 117,
+      "height": 165,
+      "nativeSha256": "9f941f164b09c0a76b205fd9b3f3714ffd674b8669f715c2c00d0d6e1e3de3a0",
+      "sha256": "8c8c3723f7ce9fa0116e5369768c0515f399d2fa2c52abf554bf1f1f3ca59789"
+    },
+    {
+      "id": "user-series02-bone-blue-weapon-2",
+      "src": "/assets/produced-arsenal/previews/user-series02-bone-blue-weapon-2.webp",
+      "nativeSrc": "/assets/produced-arsenal/user-series02-bone-blue-weapon-2.png",
+      "width": 94,
+      "height": 213,
+      "nativeSha256": "30b53ed3d3025084d8cce0d1f40f5eb751a499cb5c3cec7d5aa103f60bbd8b1a",
+      "sha256": "0524db0a349feb29dad3ad0b624239e892544cecb29fb2fd364026548f4a895b"
+    },
+    {
+      "id": "user-series02-prey-cloaked-weapon-1",
+      "src": "/assets/produced-arsenal/previews/user-series02-prey-cloaked-weapon-1.webp",
+      "nativeSrc": "/assets/produced-arsenal/user-series02-prey-cloaked-weapon-1.png",
+      "width": 213,
+      "height": 61,
+      "nativeSha256": "76b5867279020c4f32ca46affd71e0ab8412488580e6adf43c0251ab50cfb024",
+      "sha256": "f74f2a87b132e5bdc21706f28f410b738b1f31612d8f4e9901392e052ab176fe"
+    },
+    {
+      "id": "user-series02-prey-bladed-weapon-1",
+      "src": "/assets/produced-arsenal/previews/user-series02-prey-bladed-weapon-1.webp",
+      "nativeSrc": "/assets/produced-arsenal/user-series02-prey-bladed-weapon-1.png",
+      "width": 143,
+      "height": 474,
+      "nativeSha256": "9e03fa82952f27be4ab31c3023a5a451b8f52150ef17a4e0ceffdbe78741a507",
+      "sha256": "f486d1b84e32e70b4e008089acac5e84c06cb1715894facd75288cc332074267"
+    },
+    {
+      "id": "user-series02-prey-bladed-weapon-2",
+      "src": "/assets/produced-arsenal/previews/user-series02-prey-bladed-weapon-2.webp",
+      "nativeSrc": "/assets/produced-arsenal/user-series02-prey-bladed-weapon-2.png",
+      "width": 137,
+      "height": 289,
+      "nativeSha256": "94a5c6c4a1d24cb5d4606c58d463be7bd37c554c75f3880a432a87572ff65d2f",
+      "sha256": "b7aa78b40e17b934bdf0d8834f58abed0931204eef2d14ad9920108cc313e7e3"
+    },
+    {
+      "id": "user-series02-red-marked-blades-weapon-1",
+      "src": "/assets/produced-arsenal/previews/user-series02-red-marked-blades-weapon-1.webp",
+      "nativeSrc": "/assets/produced-arsenal/user-series02-red-marked-blades-weapon-1.png",
+      "width": 512,
+      "height": 158,
+      "nativeSha256": "abfc38c783bde1f1b8ae3155ac906cde4fb71d794f08c00f7cdbb9ce7430ab07",
+      "sha256": "9c8421f750455eed1234ee71429d3ac201ddbd194e6d190fa30b8c1b6470bd78"
+    },
+    {
+      "id": "user-series02-red-marked-blades-weapon-2",
+      "src": "/assets/produced-arsenal/previews/user-series02-red-marked-blades-weapon-2.webp",
+      "nativeSrc": "/assets/produced-arsenal/user-series02-red-marked-blades-weapon-2.png",
+      "width": 233,
+      "height": 159,
+      "nativeSha256": "6861481a91ca8814948e91f1872f0edbc0ce5b8e74f4c5d5477a50be02f8ce0b",
+      "sha256": "620a0d6a8012614f9ad988d48af17fae5c931e00915ed179477da811393ab21a"
+    },
+    {
+      "id": "user-series02-radiant-equipment-weapon-1",
+      "src": "/assets/produced-arsenal/previews/user-series02-radiant-equipment-weapon-1.webp",
+      "nativeSrc": "/assets/produced-arsenal/user-series02-radiant-equipment-weapon-1.png",
+      "width": 24,
+      "height": 512,
+      "nativeSha256": "ff7f4117c5756273740f68d2c551d2a179534a095575bba5f9d2a9345a3d0590",
+      "sha256": "044274aabd984850863d839c9ac96dda45851d5580e6726f8ee79d12cec29d8f"
+    },
+    {
+      "id": "user-series02-radiant-equipment-weapon-2",
+      "src": "/assets/produced-arsenal/previews/user-series02-radiant-equipment-weapon-2.webp",
+      "nativeSrc": "/assets/produced-arsenal/user-series02-radiant-equipment-weapon-2.png",
+      "width": 61,
+      "height": 140,
+      "nativeSha256": "24eb9cd075ad6d47e8b5f7d0f886c4897b9f864c6310a906be5ab951dd385b7b",
+      "sha256": "eed8bcc16347c89d61fb3fede8c89d35e8cfe2805284261cb2e3178a17365001"
+    },
+    {
+      "id": "user-series03-black-panther-horned-leader-weapon-1",
+      "src": "/assets/produced-arsenal/previews/user-series03-black-panther-horned-leader-weapon-1.webp",
+      "nativeSrc": "/assets/produced-arsenal/user-series03-black-panther-horned-leader-weapon-1.png",
+      "width": 101,
+      "height": 512,
+      "nativeSha256": "c3ec89b977b3106e3c3043adc6372a368d8011cb95b7c285ac9df6e7027e7250",
+      "sha256": "babf69f94c521a31eeb840b689fc96476c9f36ec15f39444b8c5895ca382d5e8"
+    },
+    {
+      "id": "user-series03-black-panther-horned-leader-weapon-2",
+      "src": "/assets/produced-arsenal/previews/user-series03-black-panther-horned-leader-weapon-2.webp",
+      "nativeSrc": "/assets/produced-arsenal/user-series03-black-panther-horned-leader-weapon-2.png",
+      "width": 125,
+      "height": 149,
+      "nativeSha256": "cf251158deb3225043b4a4ae096bbb7ce96d5474216c85adede993f6ed076bff",
+      "sha256": "f87357a98eaae8b95a564893a08204f2b4b7e1c97406dc4bdf80143682d7d629"
+    },
+    {
+      "id": "user-series03-ivory-mask-red-slits-weapon-1",
+      "src": "/assets/produced-arsenal/previews/user-series03-ivory-mask-red-slits-weapon-1.webp",
+      "nativeSrc": "/assets/produced-arsenal/user-series03-ivory-mask-red-slits-weapon-1.png",
+      "width": 54,
+      "height": 268,
+      "nativeSha256": "878e622420496b3575db4266973d3e7557cf7e6929b3063177010f1d8aebec72",
+      "sha256": "9fb7028c3e8930ab3e2741609e030aa99bde80054d12d360bb656f4780d5f938"
+    },
+    {
+      "id": "user-series03-cyber-jawmask-weapon-1",
+      "src": "/assets/produced-arsenal/previews/user-series03-cyber-jawmask-weapon-1.webp",
+      "nativeSrc": "/assets/produced-arsenal/user-series03-cyber-jawmask-weapon-1.png",
+      "width": 152,
+      "height": 185,
+      "nativeSha256": "b0f7debc612cb8737474a7bf51b22ba57a667bb0281a0cfcb955f9dfa4018364",
+      "sha256": "254c4596255c25283ea7ee5528739dc69aaa364ed1a35b14d8ce950b1b33a9c0"
+    },
+    {
+      "id": "user-series03-cyber-jawmask-weapon-2",
+      "src": "/assets/produced-arsenal/previews/user-series03-cyber-jawmask-weapon-2.webp",
+      "nativeSrc": "/assets/produced-arsenal/user-series03-cyber-jawmask-weapon-2.png",
+      "width": 53,
+      "height": 220,
+      "nativeSha256": "c69cab65c83d00f2477ba6971ffa1481b0a23e482292822bb667ab859366d092",
+      "sha256": "2460d4206cf4cfeec2fc68214d2c6e035318e31e3dd041bcfbb8fe2f595f051c"
+    },
+    {
+      "id": "user-series03-flame-armored-swordsman-weapon-1",
+      "src": "/assets/produced-arsenal/previews/user-series03-flame-armored-swordsman-weapon-1.webp",
+      "nativeSrc": "/assets/produced-arsenal/user-series03-flame-armored-swordsman-weapon-1.png",
+      "width": 84,
+      "height": 512,
+      "nativeSha256": "c1492cd7e95f518b52d909b0b0b5d751be4ff9dd46c5fd16b75c7fd8639487c3",
+      "sha256": "15fb91e8a47fb1db4d32f52b2e5e3ec61d69083687d5191d7d2750b1d33a243d"
+    },
+    {
+      "id": "user-series03-flame-armored-swordsman-weapon-2",
+      "src": "/assets/produced-arsenal/previews/user-series03-flame-armored-swordsman-weapon-2.webp",
+      "nativeSrc": "/assets/produced-arsenal/user-series03-flame-armored-swordsman-weapon-2.png",
+      "width": 172,
+      "height": 201,
+      "nativeSha256": "4d3a2a683d90f4bb614a29dda27ecb356af55fec9d66d42295c2dee2b121500e",
+      "sha256": "66ff0f2f9d5177af46ad6aa9e99a6dbb74f982d96bbbc2916fe3c63b3da4c493"
+    },
+    {
+      "id": "user-series03-sun-crown-dual-pistols-weapon-1",
+      "src": "/assets/produced-arsenal/previews/user-series03-sun-crown-dual-pistols-weapon-1.webp",
+      "nativeSrc": "/assets/produced-arsenal/user-series03-sun-crown-dual-pistols-weapon-1.png",
+      "width": 190,
+      "height": 110,
+      "nativeSha256": "6e58095b2b45f5724abe32fb98369a8232ca8bf06b02d6e25c71600b110924d3",
+      "sha256": "21bb391062b370cdabb231584605cc3d1cbe6d1a6596222c1c182f97a74c27a8"
+    },
+    {
+      "id": "user-series03-sun-crown-dual-pistols-weapon-2",
+      "src": "/assets/produced-arsenal/previews/user-series03-sun-crown-dual-pistols-weapon-2.webp",
+      "nativeSrc": "/assets/produced-arsenal/user-series03-sun-crown-dual-pistols-weapon-2.png",
+      "width": 186,
+      "height": 110,
+      "nativeSha256": "f66c39229329c60a92778115fcd781f7dc7ade24d5bfc9b929fb70ccdc1fa77e",
+      "sha256": "d825abd01c6cbd43980d50e2efb75e7b0ea5b708a7834832d25951505efbe89a"
+    },
+    {
+      "id": "user-series03-grey-red-chain-weapon-1",
+      "src": "/assets/produced-arsenal/previews/user-series03-grey-red-chain-weapon-1.webp",
+      "nativeSrc": "/assets/produced-arsenal/user-series03-grey-red-chain-weapon-1.png",
+      "width": 157,
+      "height": 162,
+      "nativeSha256": "ecda126ba496d15aae5903d004ee076ef5ffb55915fea95ca2b1f554e46ae5c7",
+      "sha256": "240f1aa2c020eacb3557689ba634e9835236bda843c77dc2f6efcd80a35a7b38"
+    },
+    {
+      "id": "user-series03-grey-red-chain-weapon-2",
+      "src": "/assets/produced-arsenal/previews/user-series03-grey-red-chain-weapon-2.webp",
+      "nativeSrc": "/assets/produced-arsenal/user-series03-grey-red-chain-weapon-2.png",
+      "width": 116,
+      "height": 290,
+      "nativeSha256": "842d9073759aeff965b97d3e022e533161f17853286dda7f9f567d6e58d32334",
+      "sha256": "2536096481f5e9c8d114aaf99215b04356b85b43aa88c90ee9035956bc0eccf7"
+    },
+    {
+      "id": "user-series03-narin-twin-cannon-weapon-1",
+      "src": "/assets/produced-arsenal/previews/user-series03-narin-twin-cannon-weapon-1.webp",
+      "nativeSrc": "/assets/produced-arsenal/user-series03-narin-twin-cannon-weapon-1.png",
+      "width": 145,
+      "height": 213,
+      "nativeSha256": "4a06d463c2c0f2a3576cd4c069652e96b808a332871d9bac4febb23c0d1fbaf6",
+      "sha256": "08b1febd4c9d374f896c92a8603c0b8bb912bb0c0adff988e1eb1308336adc2e"
+    },
+    {
+      "id": "user-series03-narin-twin-cannon-weapon-2",
+      "src": "/assets/produced-arsenal/previews/user-series03-narin-twin-cannon-weapon-2.webp",
+      "nativeSrc": "/assets/produced-arsenal/user-series03-narin-twin-cannon-weapon-2.png",
+      "width": 157,
+      "height": 206,
+      "nativeSha256": "fb8359ef6917d4a6242c7ee9f2e226342c0da5bec731e743c0e199ecd4af6d78",
+      "sha256": "68ff723b7e05d2d0468b07f369a2de8fab8c8e826acfebe6a3723f9bbce64972"
+    },
+    {
+      "id": "user-series03-narin-twin-cannon-weapon-3",
+      "src": "/assets/produced-arsenal/previews/user-series03-narin-twin-cannon-weapon-3.webp",
+      "nativeSrc": "/assets/produced-arsenal/user-series03-narin-twin-cannon-weapon-3.png",
+      "width": 91,
+      "height": 255,
+      "nativeSha256": "e7f1831467af97e4a225f1c8727319b104042938b1da4f7ce7fa78bef343498e",
+      "sha256": "6dd3b3ea6e4f2d741ddd85296527fc888ab568783ceec2d03b259933d2731d93"
+    },
+    {
+      "id": "user-series03-jade-skull-hunter-weapon-1",
+      "src": "/assets/produced-arsenal/previews/user-series03-jade-skull-hunter-weapon-1.webp",
+      "nativeSrc": "/assets/produced-arsenal/user-series03-jade-skull-hunter-weapon-1.png",
+      "width": 95,
+      "height": 220,
+      "nativeSha256": "6b35426181d131dee0b79363ba40f3e6c78238232728a6841a5734a5e6cf98f4",
+      "sha256": "87e224ca4cda1bcbbabfdc71a49e33038746507f937816d48101c41ec7d9e8df"
+    },
+    {
+      "id": "user-series03-dark-plated-red-eyes-weapon-1",
+      "src": "/assets/produced-arsenal/previews/user-series03-dark-plated-red-eyes-weapon-1.webp",
+      "nativeSrc": "/assets/produced-arsenal/user-series03-dark-plated-red-eyes-weapon-1.png",
+      "width": 78,
+      "height": 140,
+      "nativeSha256": "d4d2d60f673ee394628fc0ca15a59735f79884b4595502705bf33527fb17b95f",
+      "sha256": "d660d5e3909dc809ec81a9bbe5b0759d1007ae71b943c4525debf20a93fe2501"
+    },
+    {
+      "id": "user-series03-dark-plated-red-eyes-weapon-2",
+      "src": "/assets/produced-arsenal/previews/user-series03-dark-plated-red-eyes-weapon-2.webp",
+      "nativeSrc": "/assets/produced-arsenal/user-series03-dark-plated-red-eyes-weapon-2.png",
+      "width": 25,
+      "height": 512,
+      "nativeSha256": "046799f2d5a7a4c20531ecda2aa09558ce971ef482a66215c7d9aca405009491",
+      "sha256": "4543c5209d7fb7a148bd19818df952ce5ce51f012eecbe937be0a4876a7cf89a"
+    },
+    {
+      "id": "user-series03-throne-elder-red-rune-weapon-1",
+      "src": "/assets/produced-arsenal/previews/user-series03-throne-elder-red-rune-weapon-1.webp",
+      "nativeSrc": "/assets/produced-arsenal/user-series03-throne-elder-red-rune-weapon-1.png",
+      "width": 411,
+      "height": 56,
+      "nativeSha256": "03848adfdb35ae6887dde433972acb40c19981b47400488220da4d3706c8e657",
+      "sha256": "a33ae49e85cbf0f798a0334c97c1d65ff45d983d79a5c557c15a204fb53ad697"
+    },
+    {
+      "id": "user-series03-bone-crown-lineart-weapon-1",
+      "src": "/assets/produced-arsenal/previews/user-series03-bone-crown-lineart-weapon-1.webp",
+      "nativeSrc": "/assets/produced-arsenal/user-series03-bone-crown-lineart-weapon-1.png",
+      "width": 80,
+      "height": 477,
+      "nativeSha256": "a0dcbb87c60ad6dfdccbb0fed97dfaaa44f8d9e6f1c49cfc2ef858a14061294b",
+      "sha256": "e2ab7557e60ae6198f5fc3073a5b8530fe789bd5485cf5c8bc69a140f964b38a"
+    },
+    {
+      "id": "user-series03-bone-crown-lineart-weapon-2",
+      "src": "/assets/produced-arsenal/previews/user-series03-bone-crown-lineart-weapon-2.webp",
+      "nativeSrc": "/assets/produced-arsenal/user-series03-bone-crown-lineart-weapon-2.png",
+      "width": 65,
+      "height": 205,
+      "nativeSha256": "6410d462540db81c9f6ada6999886c710dd5999ea2f3e86cc9526d56f311eb85",
+      "sha256": "d95f3f606966688b32c925583faee724b415570c1fcbfb020875c0d268fca2f2"
+    },
+    {
+      "id": "user-series03-bone-crown-lineart-weapon-3",
+      "src": "/assets/produced-arsenal/previews/user-series03-bone-crown-lineart-weapon-3.webp",
+      "nativeSrc": "/assets/produced-arsenal/user-series03-bone-crown-lineart-weapon-3.png",
+      "width": 79,
+      "height": 102,
+      "nativeSha256": "032198844a650c0e86c1bbd1e73f1a174680b97b15159cdd8ac2cff8d4435540",
+      "sha256": "b20ad6a28d4be77159faee288e4b78efb2e9d82defd5be21079d6d42571e8af2"
+    },
+    {
+      "id": "user-series03-bone-crown-lineart-weapon-4",
+      "src": "/assets/produced-arsenal/previews/user-series03-bone-crown-lineart-weapon-4.webp",
+      "nativeSrc": "/assets/produced-arsenal/user-series03-bone-crown-lineart-weapon-4.png",
+      "width": 83,
+      "height": 102,
+      "nativeSha256": "13b0df3bc89eca41a62ddc1755e4bb0daf81042d7df8076759a5a6610359074d",
+      "sha256": "99d69cf8fae975fc97a6e38a2b75bf198891ce98052632bb95ddac4b32ba9d95"
+    },
+    {
+      "id": "user-series03-dino-tomic-green-weapon-1",
+      "src": "/assets/produced-arsenal/previews/user-series03-dino-tomic-green-weapon-1.webp",
+      "nativeSrc": "/assets/produced-arsenal/user-series03-dino-tomic-green-weapon-1.png",
+      "width": 148,
+      "height": 274,
+      "nativeSha256": "0d1c29783250b6053cf78e02159ce7eccf9b9bef5068182c4921207dd70f3ed7",
+      "sha256": "85f0508b987c2e50f0f13e38346e4699a37e7c9c2f058d2a626f0e9bb79f2f42"
+    },
+    {
+      "id": "user-series03-red-open-face-statue-weapon-1",
+      "src": "/assets/produced-arsenal/previews/user-series03-red-open-face-statue-weapon-1.webp",
+      "nativeSrc": "/assets/produced-arsenal/user-series03-red-open-face-statue-weapon-1.png",
+      "width": 135,
+      "height": 138,
+      "nativeSha256": "f8c2370f64fd6bdac004cdd4221525c4fba1fbba5f4ba7dbb905d1378a6c2980",
+      "sha256": "d5f5abbc8f55e879031237a143f43740113ef2a31e75b464b1bdee373f3bd604"
+    },
+    {
+      "id": "user-series03-red-open-face-statue-weapon-2",
+      "src": "/assets/produced-arsenal/previews/user-series03-red-open-face-statue-weapon-2.webp",
+      "nativeSrc": "/assets/produced-arsenal/user-series03-red-open-face-statue-weapon-2.png",
+      "width": 73,
+      "height": 180,
+      "nativeSha256": "c781e34e2a02c0fc095c230e3034bab110b5950b6c9d679dc24a5270f2141cc1",
+      "sha256": "3ae04d66aef892ef3f73bbde03b3ac0d10363e000e0bcf08ce4f6eb91141892d"
+    },
+    {
+      "id": "user-series03-spiked-skull-bust-weapon-1",
+      "src": "/assets/produced-arsenal/previews/user-series03-spiked-skull-bust-weapon-1.webp",
+      "nativeSrc": "/assets/produced-arsenal/user-series03-spiked-skull-bust-weapon-1.png",
+      "width": 90,
+      "height": 85,
+      "nativeSha256": "82b8a18f3ec634c3be5dd9462fb104cb0937115e77e76e8ab9425e1aa8f57df5",
+      "sha256": "c3233ab2bf6ef2a12f95cd4c583820bd77cdb3c303d723c07456bafdd8c7eb87"
+    },
+    {
+      "id": "user-series03-doomlabs-halfmask-weapon-1",
+      "src": "/assets/produced-arsenal/previews/user-series03-doomlabs-halfmask-weapon-1.webp",
+      "nativeSrc": "/assets/produced-arsenal/user-series03-doomlabs-halfmask-weapon-1.png",
+      "width": 66,
+      "height": 512,
+      "nativeSha256": "7f6b2e8840aefeaef2ab4adc996635d22a444807903f222eeeb3da20751171fa",
+      "sha256": "6d8993fa3dd17cd9a528cae0d84c967606bd112cd65f11dec5f07177c00a73f0"
+    },
+    {
+      "id": "user-series03-doomlabs-halfmask-weapon-2",
+      "src": "/assets/produced-arsenal/previews/user-series03-doomlabs-halfmask-weapon-2.webp",
+      "nativeSrc": "/assets/produced-arsenal/user-series03-doomlabs-halfmask-weapon-2.png",
+      "width": 61,
+      "height": 145,
+      "nativeSha256": "d63164f99cbbd6f391241d689eda963d3a12bb9f8c00d5ce290cf9c3f8377cf0",
+      "sha256": "d07a2dd83e4b9da42e351da6516b2991d72bbdae21ab563727038ba50134e41d"
+    },
+    {
+      "id": "user-series03-doomlabs-halfmask-weapon-3",
+      "src": "/assets/produced-arsenal/previews/user-series03-doomlabs-halfmask-weapon-3.webp",
+      "nativeSrc": "/assets/produced-arsenal/user-series03-doomlabs-halfmask-weapon-3.png",
+      "width": 37,
+      "height": 304,
+      "nativeSha256": "951778061591393bd4554cbe6e47e28dc1861c0a1da41bafa83196606b5458eb",
+      "sha256": "20a93dc7ff459733da90f5204e6bbca1f99ea9e84d5cc60ce295641479e2e1cb"
+    },
+    {
+      "id": "user-series03-knapp-heavy-armor-weapon-1",
+      "src": "/assets/produced-arsenal/previews/user-series03-knapp-heavy-armor-weapon-1.webp",
+      "nativeSrc": "/assets/produced-arsenal/user-series03-knapp-heavy-armor-weapon-1.png",
+      "width": 117,
+      "height": 122,
+      "nativeSha256": "ddd9274a3ca29c07a219cd80088a0680fbf12f053a8c88ce856ae445b190d011",
+      "sha256": "6bdd510de0f0ce4693327d7cfd5d6a98036f3135edffabdc0ac5968a8e208070"
+    },
+    {
+      "id": "user-series03-knapp-heavy-armor-weapon-2",
+      "src": "/assets/produced-arsenal/previews/user-series03-knapp-heavy-armor-weapon-2.webp",
+      "nativeSrc": "/assets/produced-arsenal/user-series03-knapp-heavy-armor-weapon-2.png",
+      "width": 117,
+      "height": 119,
+      "nativeSha256": "88c989493e24579d5feb4de15d83dd4369d9fe53e23ebac492176f9d2a8f287a",
+      "sha256": "4a326f99ba40a1060e2c8c3aec66f0c8ab16310d25835ac6ce886f0ed7c170ab"
+    },
+    {
+      "id": "user-series03-knapp-heavy-armor-weapon-3",
+      "src": "/assets/produced-arsenal/previews/user-series03-knapp-heavy-armor-weapon-3.webp",
+      "nativeSrc": "/assets/produced-arsenal/user-series03-knapp-heavy-armor-weapon-3.png",
+      "width": 80,
+      "height": 241,
+      "nativeSha256": "4c617d5c53a1bf793b9c5f9c897017d8557a1114f511d7c51587688759371dee",
+      "sha256": "2ae0890e547085c7c4bd425661c994aecfb5a705e5879f7f1fde56a580a22b73"
+    },
+    {
+      "id": "user-series03-bone-shield-spear-weapon-1",
+      "src": "/assets/produced-arsenal/previews/user-series03-bone-shield-spear-weapon-1.webp",
+      "nativeSrc": "/assets/produced-arsenal/user-series03-bone-shield-spear-weapon-1.png",
+      "width": 49,
+      "height": 512,
+      "nativeSha256": "b8aa0009b09a9609fcdec8a17faea72b643355950d3dbb0513750c8a27984dec",
+      "sha256": "1c4ecce967907f10305f804913cfe1e18f8184be841ec075fb8c62ba28116c83"
+    },
+    {
+      "id": "user-series03-feather-crown-warrior-weapon-1",
+      "src": "/assets/produced-arsenal/previews/user-series03-feather-crown-warrior-weapon-1.webp",
+      "nativeSrc": "/assets/produced-arsenal/user-series03-feather-crown-warrior-weapon-1.png",
+      "width": 26,
+      "height": 512,
+      "nativeSha256": "bb1ad612b07f6d2dd91ea316e6c83a83badc608f09074c19d5005c8e48641847",
+      "sha256": "618e9963a4e8f6047b6c7bdd33ad04d82846cb6aec933fcb2a137f38a1b6cf2d"
+    },
+    {
+      "id": "user-series03-feather-crown-warrior-weapon-2",
+      "src": "/assets/produced-arsenal/previews/user-series03-feather-crown-warrior-weapon-2.webp",
+      "nativeSrc": "/assets/produced-arsenal/user-series03-feather-crown-warrior-weapon-2.png",
+      "width": 103,
+      "height": 185,
+      "nativeSha256": "55e1aae176207ed6c607aae2476acccd9793adee5cd27543d66fbba532a88ed3",
+      "sha256": "4a97bdd35ef737d897ab38b54eb7e049b41d9c64af8241c1e3a3bda7015a7538"
+    },
+    {
+      "id": "user-series03-gold-trophy-red-cape-weapon-1",
+      "src": "/assets/produced-arsenal/previews/user-series03-gold-trophy-red-cape-weapon-1.webp",
+      "nativeSrc": "/assets/produced-arsenal/user-series03-gold-trophy-red-cape-weapon-1.png",
+      "width": 38,
+      "height": 512,
+      "nativeSha256": "3a5da441512d210e9212fcd080ed1c1159b2bcf3c7372d36fb729b5c933aad57",
+      "sha256": "c67d0a2b3f6764d945d805d8c3aca0bbee8373755c7b09d7c1b0ca56fe36321c"
+    },
+    {
+      "id": "user-series03-xeno-ribbed-hybrid-weapon-1",
+      "src": "/assets/produced-arsenal/previews/user-series03-xeno-ribbed-hybrid-weapon-1.webp",
+      "nativeSrc": "/assets/produced-arsenal/user-series03-xeno-ribbed-hybrid-weapon-1.png",
+      "width": 54,
+      "height": 155,
+      "nativeSha256": "5e755e47e3dcd84a34a09c6f6f7dec017568df383597ee455256f86ba8e99e8b",
+      "sha256": "53cc9094c9dbc69db336d70c94070cd4828205b465606976d0dea4c29ea28593"
+    },
+    {
+      "id": "user-series03-xeno-ribbed-hybrid-weapon-2",
+      "src": "/assets/produced-arsenal/previews/user-series03-xeno-ribbed-hybrid-weapon-2.webp",
+      "nativeSrc": "/assets/produced-arsenal/user-series03-xeno-ribbed-hybrid-weapon-2.png",
+      "width": 55,
+      "height": 156,
+      "nativeSha256": "5773fd76f20d2ebd109fe81644e4683bd203317e34bd73a75699b588afb1845d",
+      "sha256": "3d9f4041ef8b0c42bf388695d2fc1185086764dc5ab9d904daae71763004c7ab"
+    },
+    {
+      "id": "user-series03-crescent-crown-turquoise-weapon-1",
+      "src": "/assets/produced-arsenal/previews/user-series03-crescent-crown-turquoise-weapon-1.webp",
+      "nativeSrc": "/assets/produced-arsenal/user-series03-crescent-crown-turquoise-weapon-1.png",
+      "width": 55,
+      "height": 150,
+      "nativeSha256": "4be4c4634672cb09e8b29241f331536ec1231e52bef1324b94e62a85bf80a37c",
+      "sha256": "37cb97297ef2aeebf882bb3e237a1393b81a557707dcdf386a8453c54098ec6a"
+    },
+    {
+      "id": "user-series03-crescent-crown-turquoise-weapon-2",
+      "src": "/assets/produced-arsenal/previews/user-series03-crescent-crown-turquoise-weapon-2.webp",
+      "nativeSrc": "/assets/produced-arsenal/user-series03-crescent-crown-turquoise-weapon-2.png",
+      "width": 58,
+      "height": 144,
+      "nativeSha256": "496af6226d482d67a4d4bfcf957bf8908d372ad72d22dd17bca265354a1abccc",
+      "sha256": "3789577daa0134aeb415f2239970f764292f4716d5f4f58ffdaf7357e900fb3f"
+    },
+    {
+      "id": "user-series03-spotted-ivory-gold-statue-weapon-1",
+      "src": "/assets/produced-arsenal/previews/user-series03-spotted-ivory-gold-statue-weapon-1.webp",
+      "nativeSrc": "/assets/produced-arsenal/user-series03-spotted-ivory-gold-statue-weapon-1.png",
+      "width": 20,
+      "height": 512,
+      "nativeSha256": "2cda3b76ba7825ca56a85019f35b423c1fc663af8dd702f2b102972b77533358",
+      "sha256": "921ccb937bc0f76bfd7e85a6b430c234cac21fc7f6af0f84487ef1df04151b71"
+    },
+    {
+      "id": "user-series03-spotted-ivory-gold-statue-weapon-2",
+      "src": "/assets/produced-arsenal/previews/user-series03-spotted-ivory-gold-statue-weapon-2.webp",
+      "nativeSrc": "/assets/produced-arsenal/user-series03-spotted-ivory-gold-statue-weapon-2.png",
+      "width": 50,
+      "height": 157,
+      "nativeSha256": "5ef9f34707d9c10ff97ca8f67a050ace44f5f0dda027554fa995835dfbc43fcd",
+      "sha256": "f153b75c54b5ede2d0e2c84776fb894a8ddb8200a92535281539323490b3c9d0"
+    },
+    {
+      "id": "user-series03-spotted-ivory-gold-statue-weapon-3",
+      "src": "/assets/produced-arsenal/previews/user-series03-spotted-ivory-gold-statue-weapon-3.webp",
+      "nativeSrc": "/assets/produced-arsenal/user-series03-spotted-ivory-gold-statue-weapon-3.png",
+      "width": 40,
+      "height": 176,
+      "nativeSha256": "0c6b7fe1af0c81ecf78968e14dfe0c1d142b46311abf71f1c06c0cd3b0ef76d5",
+      "sha256": "e1843c69b670a64db1018a7a46c64611e4e7005c99143bd98f678887063d2135"
+    },
+    {
+      "id": "user-series03-bronze-engraved-equipment-weapon-1",
+      "src": "/assets/produced-arsenal/previews/user-series03-bronze-engraved-equipment-weapon-1.webp",
+      "nativeSrc": "/assets/produced-arsenal/user-series03-bronze-engraved-equipment-weapon-1.png",
+      "width": 348,
+      "height": 231,
+      "nativeSha256": "84a60d3098f5b9d0f01ad48c698224271738c70053b714ebe960951eb302cef9",
+      "sha256": "2dd5c7342cc42fe8e6dc9f18a043459705220fcc2f5315e445c27453a150b747"
+    },
+    {
+      "id": "user-series03-bronze-engraved-equipment-weapon-2",
+      "src": "/assets/produced-arsenal/previews/user-series03-bronze-engraved-equipment-weapon-2.webp",
+      "nativeSrc": "/assets/produced-arsenal/user-series03-bronze-engraved-equipment-weapon-2.png",
+      "width": 66,
+      "height": 209,
+      "nativeSha256": "cc24214e5f418cd1f7b3d48bc2752d306c1846186db42f18e57247428743f3d4",
+      "sha256": "7fa69bf78259325ec19eb77884a6d8f911651c947ea61ecf0eb61d4f8ffcfefc"
+    },
+    {
+      "id": "user-series03-bronze-engraved-equipment-weapon-3",
+      "src": "/assets/produced-arsenal/previews/user-series03-bronze-engraved-equipment-weapon-3.webp",
+      "nativeSrc": "/assets/produced-arsenal/user-series03-bronze-engraved-equipment-weapon-3.png",
+      "width": 226,
+      "height": 275,
+      "nativeSha256": "e97101e60248f742c64a0fa8d9a3ef93688284b5210348c09d10aac3225fd72a",
+      "sha256": "8699e902d2e33726cf0f5a55db0e938eb0fb40b3f9dd26f82aa6530d69c9ec2b"
+    },
+    {
+      "id": "user-series03-green-chitin-warrior-equipment-weapon-1",
+      "src": "/assets/produced-arsenal/previews/user-series03-green-chitin-warrior-equipment-weapon-1.webp",
+      "nativeSrc": "/assets/produced-arsenal/user-series03-green-chitin-warrior-equipment-weapon-1.png",
+      "width": 282,
+      "height": 188,
+      "nativeSha256": "a04a566e37ece40fa6f15506b3897157c48e3c4ec50c05644cd256f1692c9577",
+      "sha256": "e2a3e28c2b552f3cc061ca3ab242deb4c0da750c1e633afdd003f29f1dc487a8"
+    },
+    {
+      "id": "user-series03-green-chitin-warrior-equipment-weapon-2",
+      "src": "/assets/produced-arsenal/previews/user-series03-green-chitin-warrior-equipment-weapon-2.webp",
+      "nativeSrc": "/assets/produced-arsenal/user-series03-green-chitin-warrior-equipment-weapon-2.png",
+      "width": 242,
+      "height": 235,
+      "nativeSha256": "a4cf725617ce1e3818f7b112a0e147bbfc624dc3ca4c2f418d5f888d37089266",
+      "sha256": "eaca474498ce328db7b561c909b5773a00dedf429a94ec51598e2b30f5fd8753"
+    },
+    {
+      "id": "user-series03-green-chitin-warrior-equipment-weapon-3",
+      "src": "/assets/produced-arsenal/previews/user-series03-green-chitin-warrior-equipment-weapon-3.webp",
+      "nativeSrc": "/assets/produced-arsenal/user-series03-green-chitin-warrior-equipment-weapon-3.png",
+      "width": 275,
+      "height": 253,
+      "nativeSha256": "17f3181c9376e293950dfdcebc6953feb74aa02c2f8d0865ad767248b0325b0c",
+      "sha256": "fc036a7842ec505798e2514e40c48116fd5a73231ffb44da0122fd24ac7b94bd"
+    },
+    {
+      "id": "user-series03-phg-halfmask-jade-sash-weapon-1",
+      "src": "/assets/produced-arsenal/previews/user-series03-phg-halfmask-jade-sash-weapon-1.webp",
+      "nativeSrc": "/assets/produced-arsenal/user-series03-phg-halfmask-jade-sash-weapon-1.png",
+      "width": 77,
+      "height": 252,
+      "nativeSha256": "1c1c9afbf1de96ff74b73be42d1371a0c8d802167f8b002dc520d8ec2f0063f5",
+      "sha256": "b559fa2d22c50043c1785af67f4169515af1e5818230e9479bfa5279ac4ab4f5"
+    },
+    {
+      "id": "user-series03-phg-halfmask-jade-sash-weapon-2",
+      "src": "/assets/produced-arsenal/previews/user-series03-phg-halfmask-jade-sash-weapon-2.webp",
+      "nativeSrc": "/assets/produced-arsenal/user-series03-phg-halfmask-jade-sash-weapon-2.png",
+      "width": 179,
+      "height": 231,
+      "nativeSha256": "06fc1adf3d9ec4cbc1da345ded7fbfc8c9b85091019af27c6f496763475b94b5",
+      "sha256": "6d1fceb45e9e1b5b88479829cb4633190db5b80c08709f33528c52a0d2fd4a83"
+    },
+    {
+      "id": "user-series03-green-axe-warrior-weapon-1",
+      "src": "/assets/produced-arsenal/previews/user-series03-green-axe-warrior-weapon-1.webp",
+      "nativeSrc": "/assets/produced-arsenal/user-series03-green-axe-warrior-weapon-1.png",
+      "width": 182,
+      "height": 512,
+      "nativeSha256": "e2ebd7f7c0446c00f277b1aa0a2f144351f2dbaf31fbf77d5955c6b40b25f041",
+      "sha256": "899fef0375c43f897b201be07abadc9ab9d04771f8d578b3dd5dcdde7a3e9ffc"
+    },
+    {
+      "id": "jungle-articulated-arm",
+      "src": "/assets/produced-arsenal/previews/jungle-articulated-arm.webp",
+      "nativeSrc": "/assets/produced-arsenal/jungle-articulated-arm.png",
+      "width": 512,
+      "height": 468,
+      "nativeSha256": "396bc678ca9415a6eeeb67da088d92f6b1e37aa6189f362b36d6f46b281ab275",
+      "sha256": "d4a7a2750c77a1e0a50ec01c6624e6af51d501fcb176824e4d94f836a04ba52e"
+    },
+    {
+      "id": "jungle-wrist-gauntlet",
+      "src": "/assets/produced-arsenal/previews/jungle-wrist-gauntlet.webp",
+      "nativeSrc": "/assets/produced-arsenal/jungle-wrist-gauntlet.png",
+      "width": 341,
+      "height": 512,
+      "nativeSha256": "3a0e9de4ff9627cef538b4a907225657f10fea0e36fe365900451704d8ad5804",
+      "sha256": "d682ef9feacef2c04a6fd11d63b2c20910a60ef963308711fe761ba8ef33f83f"
+    },
+    {
+      "id": "jungle-wrist-gauntlet-open",
+      "src": "/assets/produced-arsenal/previews/jungle-wrist-gauntlet-open.webp",
+      "nativeSrc": "/assets/produced-arsenal/jungle-wrist-gauntlet-open.png",
+      "width": 341,
+      "height": 512,
+      "nativeSha256": "0ba6d777d070b4c4a961395d1469370e700d0cbbd1f2a69728c05d1034a7238e",
+      "sha256": "921d0020bd9a4aa1baab9393868211e809b5fd668a9c1cc6dd0fdd5aefe0ad05"
+    },
+    {
+      "id": "city-wrist-gauntlet",
+      "src": "/assets/produced-arsenal/previews/city-wrist-gauntlet.webp",
+      "nativeSrc": "/assets/produced-arsenal/city-wrist-gauntlet.png",
+      "width": 468,
+      "height": 512,
+      "nativeSha256": "a2ef7dbda5f5214d8c2a5e6dece8e398e79fc77021418bbd0d5bd779e920a679",
+      "sha256": "73ed6df16de2fa924b19193f8847c35ca607879ca6e2c58f1eea966424460f05"
+    },
+    {
+      "id": "feral-wrist-shield",
+      "src": "/assets/produced-arsenal/previews/feral-wrist-shield.webp",
+      "nativeSrc": "/assets/produced-arsenal/feral-wrist-shield.png",
+      "width": 512,
+      "height": 512,
+      "nativeSha256": "bfe9ff5169b94405e2ed19a9c5bf68fe20cfda159028ca8183bc8defa0b81dd8",
+      "sha256": "09a938cd6a7e0371d78085a6db07691d43c072c14b936628b0a1df1348777fc7"
+    },
+    {
+      "id": "feral-wrist-shield-folded",
+      "src": "/assets/produced-arsenal/previews/feral-wrist-shield-folded.webp",
+      "nativeSrc": "/assets/produced-arsenal/feral-wrist-shield-folded.png",
+      "width": 468,
+      "height": 512,
+      "nativeSha256": "57b2699b70977755197d90132662793af474d56238563d9d256ba667045e61b3",
+      "sha256": "51a904a45a07139af113eb9899a1582995d154c5413c4b9f1ca366acd9ebdd0c"
+    },
+    {
+      "id": "city-wrist-blades",
+      "src": "/assets/produced-arsenal/previews/city-wrist-blades.webp",
+      "nativeSrc": "/assets/produced-arsenal/city-wrist-blades.png",
+      "width": 512,
+      "height": 341,
+      "nativeSha256": "c3406756b1ea6b564d6c940574ad192e1d1b03dd7d47d2bc28b1489d323e4b43",
+      "sha256": "152c286b988574d8fa703788a42118af96aa5d95cd1dafc3dbe325429d115767"
+    },
+    {
+      "id": "lasershot-cyber-claw",
+      "src": "/assets/produced-arsenal/previews/lasershot-cyber-claw.webp",
+      "nativeSrc": "/assets/produced-arsenal/lasershot-cyber-claw.png",
+      "width": 430,
+      "height": 512,
+      "nativeSha256": "2aa60d39d32080205b86cf11f63689d95ac231ca32db28b1b5c2b3dc5f293a19",
+      "sha256": "d905aa924e05c54d008555aaa964393c38c046f63eefb10263c47c8c7ccd0d21"
+    },
+    {
+      "id": "anubis-eye-of-ra-phg",
+      "src": "/assets/produced-arsenal/previews/anubis-eye-of-ra-phg.webp",
+      "nativeSrc": "/assets/produced-arsenal/anubis-eye-of-ra-phg.png",
+      "width": 512,
+      "height": 256,
+      "nativeSha256": "c62501467cdd01ff1ebbdfd820acbdbd9c89584f517bdf3f0e0edbe5de1b1a94",
+      "sha256": "f46df49ae0de9c3a144143737111f5ef2b48e90463071068d1e46e78f31651e8"
+    },
+    {
+      "id": "exalted-dual-swords-phg",
+      "src": "/assets/produced-arsenal/previews/exalted-dual-swords-phg.webp",
+      "nativeSrc": "/assets/produced-arsenal/exalted-dual-swords-phg.png",
+      "width": 512,
+      "height": 256,
+      "nativeSha256": "59baef8f6573f2575a5b27095686e023a2276d07e37f6d115a4d6ff780f4b684",
+      "sha256": "d9de8909517ec95532993760dc0bc353a798d103c625e4bfd4e2e6d6a153c851"
+    },
+    {
+      "id": "father-yautja-sword-phg",
+      "src": "/assets/produced-arsenal/previews/father-yautja-sword-phg.webp",
+      "nativeSrc": "/assets/produced-arsenal/father-yautja-sword-phg.png",
+      "width": 512,
+      "height": 256,
+      "nativeSha256": "a111c46a1220b1140a205ae91f2f7a9c5208faae3b98ed2c389e0f13409e7281",
+      "sha256": "15b0b56718a6f8fa2e83049e0e1b665d28c9b01215a8265c291fa08bd1ec2b54"
+    },
+    {
+      "id": "gladiator-trident-phg",
+      "src": "/assets/produced-arsenal/previews/gladiator-trident-phg.webp",
+      "nativeSrc": "/assets/produced-arsenal/gladiator-trident-phg.png",
+      "width": 512,
+      "height": 171,
+      "nativeSha256": "21f922b1ec4c129386d2c5e8ee68017b63b910e1a44766efebc0fb9cc3953978",
+      "sha256": "914673d15c94b98d0da0c516a10d115a1a18b5e032e7127a1ba3e255bfad594b"
+    },
+    {
+      "id": "jotun-shock-gauntlet-phg",
+      "src": "/assets/produced-arsenal/previews/jotun-shock-gauntlet-phg.webp",
+      "nativeSrc": "/assets/produced-arsenal/jotun-shock-gauntlet-phg.png",
+      "width": 512,
+      "height": 256,
+      "nativeSha256": "cef77865300a5151c6701a7bf3de334f57ff1bdd098448214235965835bdd67b",
+      "sha256": "9f0feb56992b0270d5b775da0d61cb6b2b297d1db4beca624f3d3bdaf65ee7c2"
+    },
+    {
+      "id": "jungle-wrist-blades",
+      "src": "/assets/produced-arsenal/previews/jungle-wrist-blades.webp",
+      "nativeSrc": "/assets/produced-arsenal/jungle-wrist-blades.png",
+      "width": 512,
+      "height": 341,
+      "nativeSha256": "212203687475a6616c726188fd1c89efe298b1e9cc5c06e32d9ff372885a5303",
+      "sha256": "95e827cb5c75b31ab7b44d3a49b52b3e09e4e293fbdf8b4cc7925e80523fd1a4"
+    },
+    {
+      "id": "witch-scout-drone-phg",
+      "src": "/assets/produced-arsenal/previews/witch-scout-drone-phg.webp",
+      "nativeSrc": "/assets/produced-arsenal/witch-scout-drone-phg.png",
+      "width": 512,
+      "height": 341,
+      "nativeSha256": "48ef97d55742870cb66dde981d0e572d6dbd28333b59753f09432a8e72c3dd94",
+      "sha256": "dfd75d558e9ce6d92f2fbd66ad17b110abc0680aa61c353a62f1af1ff4df9bf3"
+    },
+    {
+      "id": "city-plasma-caster",
+      "src": "/assets/produced-arsenal/previews/city-plasma-caster.webp",
+      "nativeSrc": "/assets/produced-arsenal/city-plasma-caster.png",
+      "width": 512,
+      "height": 341,
+      "nativeSha256": "001d3efae407cb918fa20507e8386dc2707c4ddf43d85e67e6aa0c59ed98922c",
+      "sha256": "6642cf21461b047c22b3d845d6128f09a591cde9deb20d036bc5b79057341e50"
+    },
+    {
+      "id": "clan-leader-tentacle-neca",
+      "src": "/assets/produced-arsenal/previews/clan-leader-tentacle-neca.webp",
+      "nativeSrc": "/assets/produced-arsenal/clan-leader-tentacle-neca.png",
+      "width": 512,
+      "height": 256,
+      "nativeSha256": "f0439f8f5891f038dddb8f77846816858c795936dd75df7174415fe6526fb2ae",
+      "sha256": "de18d11b118f3a55b8815438ce6ca1221e4ecc96bebb2aa7a22ce6fcd4fb0923"
+    },
+    {
+      "id": "cleopatra-ancient-disc-phg",
+      "src": "/assets/produced-arsenal/previews/cleopatra-ancient-disc-phg.webp",
+      "nativeSrc": "/assets/produced-arsenal/cleopatra-ancient-disc-phg.png",
+      "width": 512,
+      "height": 341,
+      "nativeSha256": "03755b7a390e345da9c006074ac51cb976f8ec3148f241701e0a050d0cda5bb6",
+      "sha256": "6f384f51bc3a62e41006a320e3326c34534ae447fa3dd4694866a28cc3203332"
+    },
+    {
+      "id": "lasershot-assault-cannon-neca",
+      "src": "/assets/produced-arsenal/previews/lasershot-assault-cannon-neca.webp",
+      "nativeSrc": "/assets/produced-arsenal/lasershot-assault-cannon-neca.png",
+      "width": 512,
+      "height": 341,
+      "nativeSha256": "24e35e307a77e1ca560af95670503e7a4351ee75f04a2ee7635f948704bd3a6f",
+      "sha256": "9f657301d64ebf2e5aa7864698de4bbfa7665d2502f216b734a55c397bf7cdae"
+    },
+    {
+      "id": "war-club-phg",
+      "src": "/assets/produced-arsenal/previews/war-club-phg.webp",
+      "nativeSrc": "/assets/produced-arsenal/war-club-phg.png",
+      "width": 512,
+      "height": 171,
+      "nativeSha256": "635aec24fe2ca5727d5db2c1d3fedf1e5acd1af493cda8a6c5a81111d3bf92ac",
+      "sha256": "c405d2af769ffbb8be8b4e1c152fa2aa025d3ffbd9bd145e31ef4c0604218db7"
+    },
+    {
+      "id": "wolf-chain-whip-avpr",
+      "src": "/assets/produced-arsenal/previews/wolf-chain-whip-avpr.webp",
+      "nativeSrc": "/assets/produced-arsenal/wolf-chain-whip-avpr.png",
+      "width": 512,
+      "height": 256,
+      "nativeSha256": "c4097671a39704dcdd4320c2721976fe3892a72cef7f3fc0c9bcace410cf604e",
+      "sha256": "40e0e5e68ffa5aa505482564a7926f2d84f9c24cd6a0198e2098ee73f163789e"
+    },
+    {
+      "id": "wolf-plasma-caster-avpr",
+      "src": "/assets/produced-arsenal/previews/wolf-plasma-caster-avpr.webp",
+      "nativeSrc": "/assets/produced-arsenal/wolf-plasma-caster-avpr.png",
+      "width": 512,
+      "height": 341,
+      "nativeSha256": "030318e208986b646249b37b0d1de54f814951213d6c918b3b3459784fab8f7f",
+      "sha256": "bdb2b47c6b2a6521a0c2512fc14cf20adbd3ca20c0faec2b40fa97413076e46b"
+    },
+    {
+      "id": "wolf-wrist-blades-avpr",
+      "src": "/assets/produced-arsenal/previews/wolf-wrist-blades-avpr.webp",
+      "nativeSrc": "/assets/produced-arsenal/wolf-wrist-blades-avpr.png",
+      "width": 512,
+      "height": 171,
+      "nativeSha256": "512412580825387cf77c2557db19eafb8eafaebb54c91ac2929b83dda27fece6",
+      "sha256": "08c0a239286043145a87b726a7d9435dbf15b4c7ebf888c8ed587fbf59d5263e"
+    },
+    {
+      "id": "wolf-articulated-arm",
+      "src": "/assets/produced-arsenal/previews/wolf-articulated-arm.webp",
+      "nativeSrc": "/assets/produced-arsenal/wolf-articulated-arm.png",
+      "width": 512,
+      "height": 341,
+      "nativeSha256": "cb9d301ed4117fd8d04112b1062e59aa77da2b5b66e30173713763737608cb35",
+      "sha256": "cb99cb2367ce7b823d570591aef8db04149e478cb89d1cd5107ba9dd9133becf"
+    },
+    {
+      "id": "smart-disc-phg",
+      "src": "/assets/produced-arsenal/previews/smart-disc-phg.webp",
+      "nativeSrc": "/assets/produced-arsenal/smart-disc-phg.png",
+      "width": 512,
+      "height": 341,
+      "nativeSha256": "62dc7c2a47e40dcc7b8eba0dc07dae186b80031ec7282c228fb5c33da44dfade",
+      "sha256": "6e53b020b7bf0886c6c8df6804b88a608949832d0837d5ddf0a5630db9c2193b"
+    },
+    {
+      "id": "dek-bow-badlands",
+      "src": "/assets/produced-arsenal/previews/dek-bow-badlands.webp",
+      "nativeSrc": "/assets/produced-arsenal/dek-bow-badlands.png",
+      "width": 341,
+      "height": 512,
+      "nativeSha256": "97271df125505ce5e352cc6466570d1800140b2755dbbac6d7d147310a8e3375",
+      "sha256": "6068663112de15759667232a0ecebbd4e8c3f277272c204cf6017f1a985cef50"
+    },
+    {
+      "id": "dek-combistick-badlands",
+      "src": "/assets/produced-arsenal/previews/dek-combistick-badlands.webp",
+      "nativeSrc": "/assets/produced-arsenal/dek-combistick-badlands.png",
+      "width": 512,
+      "height": 171,
+      "nativeSha256": "b001aa12431a1da18c55da175f5a25b64118ba956bd2d199861b1eb75bbd7d22",
+      "sha256": "89e28638fa5184b5f1c862395992a4242489a5c2fb01f5a0d04cb6aedcc5295d"
+    },
+    {
+      "id": "dek-sword-badlands",
+      "src": "/assets/produced-arsenal/previews/dek-sword-badlands.webp",
+      "nativeSrc": "/assets/produced-arsenal/dek-sword-badlands.png",
+      "width": 512,
+      "height": 192,
+      "nativeSha256": "e2950089d5992ff43e56070835419f061c5bf5212bec42e773861741ffe5228c",
+      "sha256": "80d396c90f942858d555bead37b20031a56388331d84797f3ee701417ee7a042"
+    },
+    {
+      "id": "feral-wrist-blades",
+      "src": "/assets/produced-arsenal/previews/feral-wrist-blades.webp",
+      "nativeSrc": "/assets/produced-arsenal/feral-wrist-blades.png",
+      "width": 512,
+      "height": 171,
+      "nativeSha256": "0495fc4a4a819f75bc8cbbe19194e48f605276c3ac4653ceb85c309ffc94d3d4",
+      "sha256": "f33825d363770d18fadbcb804375b8be6679cd594e5c145f08a56725a5710742"
+    },
+    {
+      "id": "kwei-shield-badlands",
+      "src": "/assets/produced-arsenal/previews/kwei-shield-badlands.webp",
+      "nativeSrc": "/assets/produced-arsenal/kwei-shield-badlands.png",
+      "width": 512,
+      "height": 512,
+      "nativeSha256": "f1a8d8bcbd2a66325b7bcdca5b415f5630ebb4177a9091345f79efe6626f799d",
+      "sha256": "063f26f8b83b0d1f95f792f48bcbbe8dfd19f02066c2026796449c27ad0a535f"
+    },
+    {
+      "id": "samurai-katana-phg",
+      "src": "/assets/produced-arsenal/previews/samurai-katana-phg.webp",
+      "nativeSrc": "/assets/produced-arsenal/samurai-katana-phg.png",
+      "width": 512,
+      "height": 171,
+      "nativeSha256": "164382343102c70272dc19f30c2f796c0451eb7f662a9902a1b028e2c24ed629",
+      "sha256": "ba83cd1292c50d76f1722604a55efc30331389c643079d0b73940f35c629c865"
+    },
+    {
+      "id": "dek-training-wrist-blades",
+      "src": "/assets/produced-arsenal/previews/dek-training-wrist-blades.webp",
+      "nativeSrc": "/assets/produced-arsenal/dek-training-wrist-blades.png",
+      "width": 512,
+      "height": 171,
+      "nativeSha256": "d33c974df6db4164d937e125ec11483068a51f61d8909904c1daf202f2dd3606",
+      "sha256": "192a8899478c509b70cfe0e740c9905f1dd421f3a0f96acfaa248e493a98b852"
+    },
+    {
+      "id": "lasershot-wrist-shield-neca",
+      "src": "/assets/produced-arsenal/previews/lasershot-wrist-shield-neca.webp",
+      "nativeSrc": "/assets/produced-arsenal/lasershot-wrist-shield-neca.png",
+      "width": 512,
+      "height": 512,
+      "nativeSha256": "1c26a31eb6dcb0d25c18ba03412fc3e5f63d879e9aa45d6a27145cedb86f2c42",
+      "sha256": "8b3ca9a835f546ac14c099aacab1470474bf807e7caa6ab18fd6f0b37995f1b3"
+    },
+    {
+      "id": "wolf-plasma-pistol-avpr",
+      "src": "/assets/produced-arsenal/previews/wolf-plasma-pistol-avpr.webp",
+      "nativeSrc": "/assets/produced-arsenal/wolf-plasma-pistol-avpr.png",
+      "width": 512,
+      "height": 341,
+      "nativeSha256": "db044473d493e97a9ba8e85becd049ba6dcff5373d12220d5b4c4472daa76199",
+      "sha256": "fbc83d19a648ea626ad1e4f6d6c0268282d4d64481836924487ad4224ac0add1"
+    },
+    {
+      "id": "scar-plasma-caster-avp",
+      "src": "/assets/produced-arsenal/previews/scar-plasma-caster-avp.webp",
+      "nativeSrc": "/assets/produced-arsenal/scar-plasma-caster-avp.png",
+      "width": 512,
+      "height": 341,
+      "nativeSha256": "e854b04696d84326ae7743ed44d885329f166f15889ec9898e87aba406ecee6d",
+      "sha256": "6ffc5dc0354498174022163cf4f4fa4e63d95fed58abc6208080a82554dc2001"
+    },
+    {
+      "id": "celtic-plasma-caster-avp",
+      "src": "/assets/produced-arsenal/previews/celtic-plasma-caster-avp.webp",
+      "nativeSrc": "/assets/produced-arsenal/celtic-plasma-caster-avp.png",
+      "width": 512,
+      "height": 341,
+      "nativeSha256": "a378be08fbecb7fa8f69c177d1caeda0311ac626a4da316e07d49367bfea1c24",
+      "sha256": "fd1e98604b69931eb410993dd27b06a08ce5445de91862192e74a293c993b975"
+    },
+    {
+      "id": "chopper-plasma-caster-avp",
+      "src": "/assets/produced-arsenal/previews/chopper-plasma-caster-avp.webp",
+      "nativeSrc": "/assets/produced-arsenal/chopper-plasma-caster-avp.png",
+      "width": 512,
+      "height": 341,
+      "nativeSha256": "8502b9ca51f319d40a0094ca5656d9caed1c72c749d72d36bcbff6459d1ebfba",
+      "sha256": "426fa7381489c96584a781d71d649108ae0dd63168b7801efe4dad26a3ba6cac"
+    },
+    {
+      "id": "scar-wrist-blades-avp",
+      "src": "/assets/produced-arsenal/previews/scar-wrist-blades-avp.webp",
+      "nativeSrc": "/assets/produced-arsenal/scar-wrist-blades-avp.png",
+      "width": 512,
+      "height": 171,
+      "nativeSha256": "8036265e0d51c35c5d3636c938489bcbbf8633a8e8c07bae9d063399f56a4882",
+      "sha256": "e485531dd4d148ac90ca41dd8e2a8d44f73c0d81a316bf65f25b27198aa2901f"
+    },
+    {
+      "id": "celtic-wrist-blades-avp",
+      "src": "/assets/produced-arsenal/previews/celtic-wrist-blades-avp.webp",
+      "nativeSrc": "/assets/produced-arsenal/celtic-wrist-blades-avp.png",
+      "width": 512,
+      "height": 256,
+      "nativeSha256": "85905b71b80c1ed7adb035961f256fc8542dc0d3c767295bcc00a31355380a9e",
+      "sha256": "bc051c343fa2e24d97a01343f0aad72713ce694ea9e3237b9e2434ced41c9914"
+    },
+    {
+      "id": "chopper-right-gauntlet-avp",
+      "src": "/assets/produced-arsenal/previews/chopper-right-gauntlet-avp.webp",
+      "nativeSrc": "/assets/produced-arsenal/chopper-right-gauntlet-avp.png",
+      "width": 512,
+      "height": 256,
+      "nativeSha256": "c3882bbd4bff60aeb933806f436bdb0461953b1bef391881e0282e1320e85f17",
+      "sha256": "5b5af175f9696e188012b4f795b0b55c1bc9f36e8e66d3e5b2d87cf63467852a"
+    },
+    {
+      "id": "scar-articulated-arm-avp",
+      "src": "/assets/produced-arsenal/previews/scar-articulated-arm-avp.webp",
+      "nativeSrc": "/assets/produced-arsenal/scar-articulated-arm-avp.png",
+      "width": 512,
+      "height": 341,
+      "nativeSha256": "ec8328740451b262740dc2b1be7f9ef66d24b942b90a53123372ef48c60560c4",
+      "sha256": "b16949550e685b606ba12d4ac82bd1fe314631f7cd3ebb40cea422d3d563b547"
+    },
+    {
+      "id": "celtic-articulated-arm-avp",
+      "src": "/assets/produced-arsenal/previews/celtic-articulated-arm-avp.webp",
+      "nativeSrc": "/assets/produced-arsenal/celtic-articulated-arm-avp.png",
+      "width": 512,
+      "height": 341,
+      "nativeSha256": "04b2f7b8c8537fbac3c6b1305d184a3528fa0d13d9a9146a92d4eacb0ca7e1fb",
+      "sha256": "fd23316b021b7693cb859ae5cdfa0ea3ab0f5582591de0c8608795f1bb42a647"
+    },
+    {
+      "id": "chopper-articulated-arm-avp",
+      "src": "/assets/produced-arsenal/previews/chopper-articulated-arm-avp.webp",
+      "nativeSrc": "/assets/produced-arsenal/chopper-articulated-arm-avp.png",
+      "width": 512,
+      "height": 341,
+      "nativeSha256": "fe3b437fc5df352733adb3a0c6263254a419172ce6a58e336fb52c784164eb30",
+      "sha256": "881fd9c706d2787a02afa9c74ec19cfd5e13ee36f34fcf50055ff78e18a397a2"
+    },
+    {
+      "id": "viper-wrist-gauntlet-right-neca",
+      "src": "/assets/produced-arsenal/previews/viper-wrist-gauntlet-right-neca.webp",
+      "nativeSrc": "/assets/produced-arsenal/viper-wrist-gauntlet-right-neca.png",
+      "width": 512,
+      "height": 341,
+      "nativeSha256": "7b8937ed679ad58b471a634a1b7619d6ed15d4f3ce1b0026576e3bb075026792",
+      "sha256": "93c8ddd4cac62ef982153ee780dd00ede86b48496c9d3eacfb266da49bef988d"
+    },
+    {
+      "id": "viper-wrist-gauntlet-left-neca",
+      "src": "/assets/produced-arsenal/previews/viper-wrist-gauntlet-left-neca.webp",
+      "nativeSrc": "/assets/produced-arsenal/viper-wrist-gauntlet-left-neca.png",
+      "width": 512,
+      "height": 171,
+      "nativeSha256": "310d5bdfb20e3b54f203215b17347ba31800956288506eeb15f55c40283e8807",
+      "sha256": "d7412cbaee8ec81f09e7e101b139df2c88d05c301602e14c4a6bbf45bc6c6fcd"
+    },
+    {
+      "id": "ahab-wrist-blades-three-neca",
+      "src": "/assets/produced-arsenal/previews/ahab-wrist-blades-three-neca.webp",
+      "nativeSrc": "/assets/produced-arsenal/ahab-wrist-blades-three-neca.png",
+      "width": 512,
+      "height": 341,
+      "nativeSha256": "fd7cca6c5731d4f32f691c3fddacbc1c15fbf103bc20e4c56b88556683fd7cf8",
+      "sha256": "4c35a2518e2cd912801026a1b474f14a03276ea0b5babac77160e9ed6ef36fd2"
+    },
+    {
+      "id": "falconer-drone",
+      "src": "/assets/produced-arsenal/previews/falconer-drone.webp",
+      "nativeSrc": "/assets/produced-arsenal/falconer-drone.png",
+      "width": 512,
+      "height": 341,
+      "nativeSha256": "15a7b674d4517dfa3c8406ac50f222a8fd3d064f722872d289b19ec1f5927f93",
+      "sha256": "9f8a4579e40374471303392c2ab3e8d7631e0c78b6ce9a5b1de4acfedad5f762"
+    },
+    {
+      "id": "wolf-combistick-avpr",
+      "src": "/assets/produced-arsenal/previews/wolf-combistick-avpr.webp",
+      "nativeSrc": "/assets/produced-arsenal/wolf-combistick-avpr.png",
+      "width": 512,
+      "height": 171,
+      "nativeSha256": "ab2074896bfe9d24d3c73a070fbed78f9a09aa12d6e836765b1d3f0ac25c39cc",
+      "sha256": "233e4d480b30320e823c8e882dca5bc517e3ed8e85a5d8b8540687b132819bcb"
+    },
+    {
+      "id": "wolf-shuriken-avpr",
+      "src": "/assets/produced-arsenal/previews/wolf-shuriken-avpr.webp",
+      "nativeSrc": "/assets/produced-arsenal/wolf-shuriken-avpr.png",
+      "width": 512,
+      "height": 512,
+      "nativeSha256": "cf34306e2f34d24f2ef2a6c3d2e7a4c381d04c6f5d8ea5dd03f304f647410182",
+      "sha256": "9859fd3cb4858ea2da7170267c33a740e8f420048b5827b8f3c9b943483a920c"
+    },
+    {
+      "id": "armored-lost-sword-neca",
+      "src": "/assets/produced-arsenal/previews/armored-lost-sword-neca.webp",
+      "nativeSrc": "/assets/produced-arsenal/armored-lost-sword-neca.png",
+      "width": 512,
+      "height": 171,
+      "nativeSha256": "98055b5c3f3f52394c718308011e8cd58178dd1118f5ad4ebf8da2fa5eb14400",
+      "sha256": "59202cc2ec7e004790c678a692c84f295023859dc4ad0d8b98271f65ba3019f3"
+    },
+    {
+      "id": "scout-long-range-blaster-neca",
+      "src": "/assets/produced-arsenal/previews/scout-long-range-blaster-neca.webp",
+      "nativeSrc": "/assets/produced-arsenal/scout-long-range-blaster-neca.png",
+      "width": 512,
+      "height": 171,
+      "nativeSha256": "e9f07ab435dd9002e959eb456fb5699426bdf4b2c8e7629975658d0e72a039dd",
+      "sha256": "d3ec3b9a033fce09d4790a3fe8c74d4909ec12a1c546cd1508bec30e9779be47"
+    },
+    {
+      "id": "blade-fighter-wing-gun-a-neca",
+      "src": "/assets/produced-arsenal/previews/blade-fighter-wing-gun-a-neca.webp",
+      "nativeSrc": "/assets/produced-arsenal/blade-fighter-wing-gun-a-neca.png",
+      "width": 512,
+      "height": 171,
+      "nativeSha256": "83c48dc3644b01bc6c7a889ee988da23f61f6f37b2bb5babf48367cf2b6ff095",
+      "sha256": "dce26fcd9ba00c3e3836c7a40732deaef5d5462a360fbeb47b49c17727ccebbe"
+    },
+    {
+      "id": "renegade-battle-blade-neca",
+      "src": "/assets/produced-arsenal/previews/renegade-battle-blade-neca.webp",
+      "nativeSrc": "/assets/produced-arsenal/renegade-battle-blade-neca.png",
+      "width": 512,
+      "height": 171,
+      "nativeSha256": "db04fae85263513250b61698856c2d76269da9206571121084480cccb0d23836",
+      "sha256": "8fc5006976812b2f55ad6e9ed650ca9b0f1a1a5b06d250b797cf5b65ca83fa89"
+    },
+    {
+      "id": "renegade-rifle-neca",
+      "src": "/assets/produced-arsenal/previews/renegade-rifle-neca.webp",
+      "nativeSrc": "/assets/produced-arsenal/renegade-rifle-neca.png",
+      "width": 512,
+      "height": 256,
+      "nativeSha256": "5d413fc85ebbc1b768365b1d80c7bc5ffe705d0b2d20587e0e743afeb1c0f6eb",
+      "sha256": "94b51b4f43ea8d4de60ffff7874625af6da138962497c392d7fe4a6b68ce50ca"
+    },
+    {
+      "id": "golden-angel-smart-disc-neca",
+      "src": "/assets/produced-arsenal/previews/golden-angel-smart-disc-neca.webp",
+      "nativeSrc": "/assets/produced-arsenal/golden-angel-smart-disc-neca.png",
+      "width": 512,
+      "height": 341,
+      "nativeSha256": "3609e4b36967244208a5ba5f020df8761735885f3645bbe7610e73dea7b18ef2",
+      "sha256": "f2e59b5c41e7cbf1d28dfe8345ed4887c4039988ad44e48d5c32c98933bbd239"
+    },
+    {
+      "id": "clan-wing-scout-original",
+      "src": "/assets/produced-arsenal/previews/clan-wing-scout-original.webp",
+      "nativeSrc": "/assets/produced-arsenal/clan-wing-scout-original.png",
+      "width": 512,
+      "height": 256,
+      "nativeSha256": "a4d36e0d4f1c897a2fdaa7f8c1967b201cb66fbea6b5ae9e581fcb7dc7afb57c",
+      "sha256": "5a3240dc6f18d27e2d226e16472915d514370766ca3c4024735063663ee98f10"
+    },
+    {
+      "id": "wolf-trace-syringe",
+      "src": "/assets/produced-arsenal/previews/wolf-trace-syringe.webp",
+      "nativeSrc": "/assets/produced-arsenal/wolf-trace-syringe.png",
+      "width": 512,
+      "height": 171,
+      "nativeSha256": "b3925a1cb217f0841f3b980dad6a7f95af6978f1f4902982d76821d088262eb8",
+      "sha256": "8065a28e5677db8fcba7cfcd02417636e351060bf7b135f497bede727d455a50"
+    },
+    {
+      "id": "wolf-cleaner",
+      "src": "/assets/produced-arsenal/previews/wolf-cleaner.webp",
+      "nativeSrc": "/assets/produced-arsenal/wolf-cleaner.png",
+      "width": 256,
+      "height": 512,
+      "nativeSha256": "f7d6e25f12bc98a9050b5813270ea38f7cb179a09d92f4035e2d32bc4fb7e86e",
+      "sha256": "bb1617ca07a5aa9b9ab754411e1f5c944f8a881b9920f4dcb44195b26d6c2a83"
+    },
+    {
+      "id": "feral-gauntlet-neca",
+      "src": "/assets/produced-arsenal/previews/feral-gauntlet-neca.webp",
+      "nativeSrc": "/assets/produced-arsenal/feral-gauntlet-neca.png",
+      "width": 377,
+      "height": 512,
+      "nativeSha256": "11b5c00caf3a77445e37ae24f2a069e1fb095ca19a714e562fc9f2510b7017ef",
+      "sha256": "17d41ce914f53ef78c0cff2da6a91c851d1f74dfc0f63e7342c6ed14e749c27e"
+    },
+    {
+      "id": "user-observations-bone-crown-weapon-1",
+      "src": "/assets/produced-arsenal/previews/user-observations-bone-crown-weapon-1.webp",
+      "nativeSrc": "/assets/produced-arsenal/user-observations-bone-crown-weapon-1.png",
+      "width": 49,
+      "height": 512,
+      "nativeSha256": "f3c6d5929515b8bdf7033d60381b50e49d21056b1a295dc70338a5c3a63e026a",
+      "sha256": "179f598b3e36a686e38bbe124dda2c824359b7c1e1206b1bd3fb3de52c5ce8f2"
+    },
+    {
+      "id": "user-observations-bone-crown-weapon-2",
+      "src": "/assets/produced-arsenal/previews/user-observations-bone-crown-weapon-2.webp",
+      "nativeSrc": "/assets/produced-arsenal/user-observations-bone-crown-weapon-2.png",
+      "width": 46,
+      "height": 512,
+      "nativeSha256": "7b8c801f8f0cfe8f80b9bb3fc2ed3393e5ad8df31f365a6d01635c3bc5a005e7",
+      "sha256": "d67cebed26aad7ac6e9cf415e0fa2266fe49a82ea3c97eee0b91d8f96f73128f"
+    },
+    {
+      "id": "user-observations-bone-crown-weapon-3",
+      "src": "/assets/produced-arsenal/previews/user-observations-bone-crown-weapon-3.webp",
+      "nativeSrc": "/assets/produced-arsenal/user-observations-bone-crown-weapon-3.png",
+      "width": 152,
+      "height": 154,
+      "nativeSha256": "cb1e5e831c834fe487951dfec39468ed50d37dd2043bf265910c96a66cd3fe7a",
+      "sha256": "d46cee9e467c3789786ac60b38aacc5338df7a7306d1c05ba3d51a109dd9a097"
+    },
+    {
+      "id": "user-observations-bone-crown-weapon-4",
+      "src": "/assets/produced-arsenal/previews/user-observations-bone-crown-weapon-4.webp",
+      "nativeSrc": "/assets/produced-arsenal/user-observations-bone-crown-weapon-4.png",
+      "width": 165,
+      "height": 109,
+      "nativeSha256": "7929a88dc5d3f2fd1fd7a4777f5a03779900108113ecf27fcc9dc288a89162da",
+      "sha256": "f67f9619b66564bd37339a1f2cb00df4e1562b302fa3eda53e148dc583ee2ad7"
+    },
+    {
+      "id": "user-observations-bone-crown-weapon-5",
+      "src": "/assets/produced-arsenal/previews/user-observations-bone-crown-weapon-5.webp",
+      "nativeSrc": "/assets/produced-arsenal/user-observations-bone-crown-weapon-5.png",
+      "width": 60,
+      "height": 199,
+      "nativeSha256": "6c4642540a45e13fcee191e59bf35b74599813602fe59e545f844a93591c01ff",
+      "sha256": "cdece78fa83f840edf69d72cb88e3fa8b516e0b78ca6f738238cda98c4577db5"
+    },
+    {
+      "id": "user-observations-bone-crown-weapon-6",
+      "src": "/assets/produced-arsenal/previews/user-observations-bone-crown-weapon-6.webp",
+      "nativeSrc": "/assets/produced-arsenal/user-observations-bone-crown-weapon-6.png",
+      "width": 88,
+      "height": 119,
+      "nativeSha256": "1042703ce3110b0b61d9715746bc6b3ec953b5f0bd9282b5f2178f9140a262b5",
+      "sha256": "8cd54facf450c3b398c4e9cf318a88b8b7a6f98e42e56281f313a83d27945b9c"
+    },
+    {
+      "id": "alpha-sickle-phg",
+      "src": "/assets/produced-arsenal/previews/alpha-sickle-phg.webp",
+      "nativeSrc": "/assets/produced-arsenal/alpha-sickle-phg.png",
+      "width": 512,
+      "height": 213,
+      "nativeSha256": "4212f0844acf0fd3c3d36eb62503f03ed8c67df745ad8c3bf65aebd2d4f9168c",
+      "sha256": "97d761e86f3c2aa441f7e779c6e95c185c7dd427b5f5d666f039bc673cb0fc9b"
+    },
+    {
+      "id": "elder-sword-phg",
+      "src": "/assets/produced-arsenal/previews/elder-sword-phg.webp",
+      "nativeSrc": "/assets/produced-arsenal/elder-sword-phg.png",
+      "width": 512,
+      "height": 171,
+      "nativeSha256": "8dc643606a8bd8e80e9c587d3241f2dd1683419fc19aabf8441735bd222941df",
+      "sha256": "b9c17c662b4daf2d4875f61654e18bacf200c119447537b6ce409931ed84d2d0"
+    },
+    {
+      "id": "city-wrist-launcher-phg",
+      "src": "/assets/produced-arsenal/previews/city-wrist-launcher-phg.webp",
+      "nativeSrc": "/assets/produced-arsenal/city-wrist-launcher-phg.png",
+      "width": 512,
+      "height": 256,
+      "nativeSha256": "5d56fa4c9cc5bd23be4cddaaac1f7a8b343515edfbd041ac322d6444e05f6a55",
+      "sha256": "cc4054e2a14b79d83a70ac525adeb6cc239261e83fed82aa7fa64e489d5cd36f"
+    },
+    {
+      "id": "oni-chain-whip-phg",
+      "src": "/assets/produced-arsenal/previews/oni-chain-whip-phg.webp",
+      "nativeSrc": "/assets/produced-arsenal/oni-chain-whip-phg.png",
+      "width": 512,
+      "height": 171,
+      "nativeSha256": "ae9f7910084fe926cd04f937c1525526b81d308f6e709750245e07bbfdc5a323",
+      "sha256": "0525e574afbfe16549fb58cab18ad6013f1157401efbd5bceacffb4ae15ac116"
+    },
+    {
+      "id": "feral-crossbolt-gun-phg",
+      "src": "/assets/produced-arsenal/previews/feral-crossbolt-gun-phg.webp",
+      "nativeSrc": "/assets/produced-arsenal/feral-crossbolt-gun-phg.png",
+      "width": 512,
+      "height": 171,
+      "nativeSha256": "21cbe057d9c577abb1e4a713f8a8862eb5b7c50990b418463a3ddca09fdf28f0",
+      "sha256": "05c02a9c38ac9f227bb7247916b3407c7e4db19332d705254bb00813782f83ca"
+    }
+  ]
+}

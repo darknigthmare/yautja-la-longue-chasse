@@ -1,0 +1,104 @@
+{
+  "scope": "Historical remote diagnosis of PR #291 at b0c64bb; not a new deployment qualification",
+  "head": "b0c64bb598737da206af4458fe145f2de8c39362",
+  "github": {
+    "runsObserved": 73,
+    "success": 63,
+    "failure": 10,
+    "build": {
+      "run": 48204016992,
+      "job": 147963216754,
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48204016992/job/147963216754",
+      "excerpt": [
+        "2026-12-09T01:38:23.3241218Z [production] Configuration mémoire Next : {\"policy\":\"conditional-old-space-3072\",\"baseline\":{\"nodeVersion\":\"v22.23.5\",\"heapLimitMiB\":4144,\"totalMemoryMiB\":15701.5546875,\"constrainedMemoryMiB\":17592186044416,\"availableMemoryMiB\":14222.37109375},\"candidate\":{\"nodeVersion\":\"v22.23.5\",\"heapLimitMiB\":3120,\"totalMemoryMiB\":15701.5546875,\"constrainedMemoryMiB\":17592186044416,\"availableMemoryMiB\":14222.25390625}}",
+        "2026-12-09T01:39:31.6170617Z ✓ Compiled successfully in 66s",
+        "2026-12-09T01:39:31.6207987Z   Running TypeScript ...",
+        "2026-12-09T01:40:29.5892369Z FATAL ERROR: Ineffective mark-compacts near heap limit Allocation failed - JavaScript heap out of memory"
+      ]
+    },
+    "pigments": {
+      "run": 48204016835,
+      "job": 147963215430,
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48204016835/job/147963215430",
+      "excerpt": [
+        "2026-12-09T01:34:58.9843589Z ##[group]Run node scripts/qa-hunter-color-library.mjs --out outputs/qa-yautja-universal-colors/palette-ui",
+        "2026-12-09T01:34:58.9844160Z \u001b[36;1mnode scripts/qa-hunter-color-library.mjs --out outputs/qa-yautja-universal-colors/palette-ui\u001b[0m",
+        "2026-12-09T01:35:27.0018928Z   \"passed\": 1,",
+        "2026-12-09T01:35:27.0019380Z   \"missingAssets\": 0,",
+        "2026-12-09T01:35:27.0023316Z page.waitForFunction: Timeout 25000ms exceeded.",
+        "2026-12-09T01:35:27.0024026Z     at ready (/home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/scripts/qa-hunter-color-library.mjs:101:14)",
+        "2026-12-09T01:35:27.0024936Z     at /home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/scripts/qa-hunter-color-library.mjs:164:13",
+        "2026-12-09T01:35:27.0026331Z     at async scenario (/home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/scripts/qa-hunter-color-library.mjs:90:26)",
+        "2026-12-09T01:35:27.0027236Z     at async file:///home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/scripts/qa-hunter-color-library.mjs:156:3 {",
+        "2026-12-09T01:35:27.0027992Z   name: 'TimeoutError'"
+      ]
+    },
+    "gauntlet": {
+      "run": 48204016426,
+      "job": 147963213692,
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48204016426/job/147963213692",
+      "excerpt": [
+        "2026-12-09T01:24:10.8198097Z ##[group]Run node scripts/qa-gauntlet-pose-v140.mjs",
+        "2026-12-09T01:24:10.8198510Z \u001b[36;1mnode scripts/qa-gauntlet-pose-v140.mjs\u001b[0m",
+        "2026-12-09T01:24:12.8516361Z AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+        "2026-12-09T01:24:12.8517649Z + '/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/gauntlet-factory-base.png'",
+        "2026-12-09T01:24:12.8518282Z - '/game/assets/v139/rig-gauntlets/jungle-hunter/base.svg'",
+        "2026-12-09T01:24:12.8519060Z     at file:///home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/scripts/qa-gauntlet-pose-v140.mjs:71:10 {",
+        "2026-12-09T01:24:12.8520456Z   actual: '/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/gauntlet-factory-base.png',",
+        "2026-12-09T01:24:12.8521107Z   expected: '/game/assets/v139/rig-gauntlets/jungle-hunter/base.svg',"
+      ]
+    },
+    "v94Targeted": {
+      "run": 48204016968,
+      "job": 147963216608,
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48204016968/job/147963216608",
+      "excerpt": [
+        "2026-12-09T01:20:46.9829316Z     Cannot find module 'next/dist/lib/worker.js'",
+        "2026-12-09T01:20:46.9831449Z   code: 'MODULE_NOT_FOUND'",
+        "2026-12-09T01:20:46.9839672Z # Subtest: the real pipeline probes and Next worker agree after replacing external memory flags without losing preloads",
+        "2026-12-09T01:20:46.9840854Z not ok 108 - the real pipeline probes and Next worker agree after replacing external memory flags without losing preloads",
+        "2026-12-09T01:20:46.9844132Z     Cannot find module 'next/dist/lib/worker.js'",
+        "2026-12-09T01:20:46.9845764Z   code: 'MODULE_NOT_FOUND'"
+      ]
+    }
+  },
+  "vercel": {
+    "id": "dpl_DQ8zWCdzMgQMJDarzrGy9RkNKVd1",
+    "url": "yautja-la-longue-chasse-5rx9krg18-darknigthmares-projects.vercel.app",
+    "readyState": "ERROR",
+    "errorCode": "out_of_memory",
+    "errorMessage": "Command \"node scripts/build-production-v94.mjs\" exited with 1",
+    "createdAt": 1796779226135,
+    "ready": 1796781155966,
+    "selectedEvents": [
+      {
+        "created": 1796781155866,
+        "text": "  • This occurs when processes or applications running during the build completely fill up the available memory (RAM) in the build container. When this happens, the build container terminates one of the processes during the build with a SIGKILL signal."
+      },
+      {
+        "created": 1796781155866,
+        "text": "• At least one \"Out of Memory\" (\"OOM\") event was detected during the build."
+      },
+      {
+        "created": 1796781153056,
+        "text": "Error: [BUILD_UTILS_SPAWN_1] Command \"node scripts/build-production-v94.mjs\" exited with 1"
+      },
+      {
+        "created": 1796781152632,
+        "text": "Next.js build worker exited with code: null and signal: SIGKILL"
+      },
+      {
+        "created": 1796780921620,
+        "text": "[production] Configuration mémoire Next : {\"policy\":\"conditional-old-space-3072-replaced-explicit\",\"baseline\":{\"nodeVersion\":\"v24.22.3\",\"heapLimitMiB\":8384,\"totalMemoryMiB\":8404.03125,\"constrainedMemoryMiB\":8192,\"availableMemoryMiB\":6393.7734375},\"candidate\":{\"nodeVersion\":\"v24.22.3\",\"heapLimitMiB\":3264,\"totalMemoryMiB\":8404.03125,\"constrainedMemoryMiB\":8192,\"availableMemoryMiB\":6393.58203125}}"
+      },
+      {
+        "created": 1796780859544,
+        "text": "Cloning completed: 27:11.731 (m:ss.mmm)"
+      },
+      {
+        "created": 1796779227428,
+        "text": "Build machine configuration: 2 cores, 8 GB"
+      }
+    ]
+  }
+}

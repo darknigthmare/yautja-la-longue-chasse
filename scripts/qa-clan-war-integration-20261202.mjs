@@ -94,7 +94,7 @@ const fixture=[
  '<section data-native-gallery="units"><h2>30 unités, deux orientations dessinées</h2><div className="unit-grid">{Array.from(new Set(CLAN_WAR_UNIT_SPRITES.entries.map(item=>item.unitId))).map(id=><figure key={id}><div className="pair">{(["right","left"]).map(facing=><ClanWarUnitSprite key={facing} unitId={id} facing={facing} bodyHeight={96}/>)}</div><figcaption>{id} · {CLAN_WAR_UNIT_SPRITES.entries.find(item=>item.unitId===id)?.label}</figcaption></figure>)}</div></section></main>;}',
  'createRoot(document.getElementById("root")).render(gallery?<Gallery/>:<main data-testid="native-war-host"><h1>Composant de guerre et archive dédiée</h1><ClanWarOperationsV115 rules={DEFAULT_WAR_RULES_V6} active={!new URL(location.href).searchParams.has("inactive")} persist/></main>);',
 ].join("\n");
-const bundled=await build({stdin:{contents:fixture,resolveDir:root,loader:"tsx"},bundle:true,platform:"browser",format:"iife",jsx:"automatic",write:false,outfile:"integration.js",logLevel:"warning"});
+const bundled=await build({external:['/game/*'],stdin:{contents:fixture,resolveDir:root,loader:"tsx"},bundle:true,platform:"browser",format:"iife",jsx:"automatic",write:false,outfile:"integration.js",logLevel:"warning"});
 const js=bundled.outputFiles.find(item=>item.path.endsWith(".js"))?.contents;
 const css=bundled.outputFiles.find(item=>item.path.endsWith(".css"))?.contents;
 assert(js&&css);

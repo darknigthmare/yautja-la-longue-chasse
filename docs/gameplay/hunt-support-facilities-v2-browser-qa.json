@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 2,
+  "scope": "Real ClanShipHub/Interior/components and service engine; isolated localStorage fixture, not production campaign persistence or canon certification.",
+  "status": "FAIL",
+  "assertions": [
+    "nine-room navigation and native historical hangar",
+    "physical route from hangar to aviary and real service approach",
+    "real heal quote, single charge and progression with service panel focus"
+  ],
+  "browserErrors": [],
+  "failedRequests": [],
+  "loadedArt": [
+    "/assets/hunt-support-facilities-v2/aviary-room.png",
+    "/assets/hunt-support-facilities-v2/aviary-perch.png",
+    "/assets/hunt-support-facilities-v2/aviary-care-station.png"
+  ],
+  "screenshots": [
+    "docs/gameplay/hunt-support-facilities-v2-hangar.png",
+    "docs/gameplay/hunt-support-facilities-v2-aviary.png",
+    "docs/gameplay/hunt-support-facilities-v2-care-panel.png"
+  ],
+  "browser": "158.0.8127.0",
+  "error": "locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-qa-pause]')\u001b[22m\n\u001b[2m    - locator resolved to <button data-qa-pause=\"true\">Mettre en pause</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <span>Flèches / ZQSD / WASD · E : service · R : dossier…</span> from <section data-clan-ship-room=\"voliere\" data-clan-ship-status=\"aboard\" aria-label=\"Clan Ship — vaisseau-mère AVP\" class=\"ClanShipHub_hub ClanShipHub_hubAboard\">…</section> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <span>Flèches / ZQSD / WASD · E : service · R : dossier…</span> from <section data-clan-ship-room=\"voliere\" data-clan-ship-status=\"aboard\" aria-label=\"Clan Ship — vaisseau-mère AVP\" class=\"ClanShipHub_hub ClanShipHub_hubAboard\">…</section> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    18 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is visible, enabled and stable\u001b[22m\n\u001b[2m       - scrolling into view if needed\u001b[22m\n\u001b[2m       - done scrolling\u001b[22m\n\u001b[2m       - <span>Flèches / ZQSD / WASD · E : service · R : dossier…</span> from <section data-clan-ship-room=\"voliere\" data-clan-ship-status=\"aboard\" aria-label=\"Clan Ship — vaisseau-mère AVP\" class=\"ClanShipHub_hub ClanShipHub_hubAboard\">…</section> subtree intercepts pointer events\u001b[22m\n\u001b[2m     - retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n\u001b[2m    36 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is visible, enabled and stable\u001b[22m\n\u001b[2m       - scrolling into view if needed\u001b[22m\n\u001b[2m       - done scrolling\u001b[22m\n\u001b[2m       - <div tabindex=\"0\" data-screen-focus=\"true\" data-interior-world=\"true\" class=\"ClanShipInterior_world\" aria-label=\"Pont explorable. Flèches ou ZQSD/WASD pour marcher, E pour interagir.\">…</div> from <section data-clan-ship-room=\"voliere\" data-clan-ship-status=\"aboard\" aria-label=\"Clan Ship — vaisseau-mère AVP\" class=\"ClanShipHub_hub ClanShipHub_hubAboard\">…</section> subtree intercepts pointer events\u001b[22m\n\u001b[2m     - retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n\n    at /workspace/scratch/0697b22c2415/yautja/scripts/qa-hunt-support-facilities-v2.mjs:76:41",
+  "failureSnapshot": {
+    "state": {
+      "version": 2,
+      "ownerCreatedAt": "2026-12-08T12:00:00.000Z",
+      "revision": 668,
+      "legacyImported": false,
+      "machines": {
+        "falconer-drone": {
+          "kind": "falconer-drone",
+          "health": 20,
+          "resource": 0.2,
+          "charges": 0,
+          "condition": "available"
+        },
+        "witch-scout-drone-phg": {
+          "kind": "witch-scout-drone-phg",
+          "health": 20,
+          "resource": 1,
+          "charges": 1,
+          "condition": "available"
+        }
+      },
+      "animals": {
+        "clan-wing-scout-original": {
+          "kind": "clan-wing-scout-original",
+          "id": "2026-12-08T12:00:00.000Z:wing:1",
+          "generation": 1,
+          "name": "Aile de clan",
+          "health": 55,
+          "endurance": 0.6,
+          "condition": "alive"
+        }
+      },
+      "preparedKind": null,
+      "operation": null,
+      "activeSortie": null,
+      "nextAnimalSerial": 2,
+      "nextSortieSerial": 1,
+      "lastReturn": null
+    },
+    "clanMarks": 146,
+    "docking": {
+      "version": 1,
+      "ownerCreatedAt": "2026-12-08T12:00:00.000Z",
+      "clanShipId": "avp-clan-mothership",
+      "personalShipId": "classic-predator-spaceship",
+      "status": "aboard",
+      "roomId": "voliere"
+    },
+    "writes": 14,
+    "draft": {
+      "version": 2,
+      "ownerCreatedAt": "2026-12-08T12:00:00.000Z",
+      "revision": 668,
+      "legacyImported": false,
+      "machines": {
+        "falconer-drone": {
+          "kind": "falconer-drone",
+          "health": 20,
+          "resource": 0.2,
+          "charges": 0,
+          "condition": "available"
+        },
+        "witch-scout-drone-phg": {
+          "kind": "witch-scout-drone-phg",
+          "health": 20,
+          "resource": 1,
+          "charges": 1,
+          "condition": "available"
+        }
+      },
+      "animals": {
+        "clan-wing-scout-original": {
+          "kind": "clan-wing-scout-original",
+          "id": "2026-12-08T12:00:00.000Z:wing:1",
+          "generation": 1,
+          "name": "Aile de clan",
+          "health": 55,
+          "endurance": 0.6,
+          "condition": "alive"
+        }
+      },
+      "preparedKind": null,
+      "operation": null,
+      "activeSortie": null,
+      "nextAnimalSerial": 2,
+      "nextSortieSerial": 1,
+      "lastReturn": null
+    },
+    "paused": false,
+    "failing": false,
+    "hasFocus": true,
+    "blocked": false
+  }
+}

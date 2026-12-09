@@ -1,0 +1,295 @@
+TAP version 13
+# Subtest: the lifecycle browser harness binds its real callbacks and persists extraction before admitting workshop work
+not ok 1 - the lifecycle browser harness binds its real callbacks and persists extraction before admitting workshop work
+  ---
+  duration_ms: 853.16259
+  type: 'test'
+  location: '/workspace/library-files/yautja-runtime-20261208/repository/tests/conservation-persistence-ui-v112.test.mjs:25:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Every runtime identifier in the extracted callbacks must have a harness binding
+    + actual - expected
+    
+    + [
+    +   "'confirmedMainlineYearV1' is not defined.",
+    +   "'confirmedMainlineYearV1' is not defined.",
+    +   "'temporalHistoricalSaveIntegrityV1' is not defined.",
+    +   "'temporalDepartureWarningV1' is not defined.",
+    +   "'temporalConsentMatchesV1' is not defined.",
+    +   "'pendingTemporalProgressionRefV1' is not defined.",
+    +   "'structuredClone' is not defined.",
+    +   "'temporalWarningFingerprintV1' is not defined.",
+    +   "'pendingTemporalProgressionRefV1' is not defined.",
+    +   "'setPendingTemporalProgressionV1' is not defined.",
+    +   "'temporalDeparturePreflightBlockV1' is not defined.",
+    +   "'inspectSpaceRoutesV159' is not defined.",
+    +   "'historicalDepartureOnArrivalV1' is not defined.",
+    +   "'forgeReinforcedFieldToolV1' is not defined.",
+    +   "'settleCampaignHuntSupportV2' is not defined.",
+    +   "'settleCampaignFieldSupplyV3' is not defined.",
+    +   "'evaluateClanShipAccess' is not defined.",
+    +   "'settlePlayerProstheticsHuntV1' is not defined.",
+    +   "'pendingTerminalWriteAttemptRef' is not defined."
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: "'confirmedMainlineYearV1' is not defined."
+    1: "'confirmedMainlineYearV1' is not defined."
+    2: "'temporalHistoricalSaveIntegrityV1' is not defined."
+    3: "'temporalDepartureWarningV1' is not defined."
+    4: "'temporalConsentMatchesV1' is not defined."
+    5: "'pendingTemporalProgressionRefV1' is not defined."
+    6: "'structuredClone' is not defined."
+    7: "'temporalWarningFingerprintV1' is not defined."
+    8: "'pendingTemporalProgressionRefV1' is not defined."
+    9: "'setPendingTemporalProgressionV1' is not defined."
+    10: "'temporalDeparturePreflightBlockV1' is not defined."
+    11: "'inspectSpaceRoutesV159' is not defined."
+    12: "'historicalDepartureOnArrivalV1' is not defined."
+    13: "'forgeReinforcedFieldToolV1' is not defined."
+    14: "'settleCampaignHuntSupportV2' is not defined."
+    15: "'settleCampaignFieldSupplyV3' is not defined."
+    16: "'evaluateClanShipAccess' is not defined."
+    17: "'settlePlayerProstheticsHuntV1' is not defined."
+    18: "'pendingTerminalWriteAttemptRef' is not defined."
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///workspace/library-files/yautja-runtime-20261208/repository/tests/conservation-persistence-ui-v112.test.mjs:43:10)
+    async Test.run (node:internal/test_runner/test:1409:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+  ...
+# Subtest: the actual station callback reports no success and changes no campaign after refused storage acknowledgement
+ok 2 - the actual station callback reports no success and changes no campaign after refused storage acknowledgement
+  ---
+  duration_ms: 26.705608
+  type: 'test'
+  ...
+# Subtest: the same pre-render callback uses the updated authoritative ref and cannot pay twice
+ok 3 - the same pre-render callback uses the updated authoritative ref and cannot pay twice
+  ---
+  duration_ms: 16.663415
+  type: 'test'
+  ...
+# Subtest: hidden, suspended or busy stations refuse every action before persistence
+ok 4 - hidden, suspended or busy stations refuse every action before persistence
+  ---
+  duration_ms: 144.422219
+  type: 'test'
+  ...
+# Subtest: tool repair is acknowledged with the same inventory write and preserves its immutable usage watermark
+ok 5 - tool repair is acknowledged with the same inventory write and preserves its immutable usage watermark
+  ---
+  duration_ms: 11.898752
+  type: 'test'
+  ...
+# Subtest: terminal delivery preflight retains an incompatible result without retiring the active hunt or writing campaign rewards
+ok 6 - terminal delivery preflight retains an incompatible result without retiring the active hunt or writing campaign rewards
+  ---
+  duration_ms: 16.31568
+  type: 'test'
+  ...
+# Subtest: a failed conservation start reconciles its exact paid job on the same gesture and never writes or debits twice
+not ok 7 - a failed conservation start reconciles its exact paid job on the same gesture and never writes or debits twice
+  ---
+  duration_ms: 28.364034
+  type: 'test'
+  location: '/workspace/library-files/yautja-runtime-20261208/repository/tests/conservation-persistence-ui-v112.test.mjs:160:1'
+  failureType: 'testCodeFailure'
+  error: 'confirmedMainlineYearV1 is not defined'
+  code: 'ERR_TEST_FAILURE'
+  name: 'ReferenceError'
+  stack: |-
+    evalmachine.<anonymous>:53:22
+    Object.handler (evalmachine.<anonymous>:14:10)
+    TestContext.<anonymous> (file:///workspace/library-files/yautja-runtime-20261208/repository/tests/conservation-persistence-ui-v112.test.mjs:162:18)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    Test.postRun (node:internal/test_runner/test:1542:19)
+    Test.run (node:internal/test_runner/test:1467:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: recovery of one paid work order cannot overwrite it with a stale different order
+not ok 8 - recovery of one paid work order cannot overwrite it with a stale different order
+  ---
+  duration_ms: 26.524681
+  type: 'test'
+  location: '/workspace/library-files/yautja-runtime-20261208/repository/tests/conservation-persistence-ui-v112.test.mjs:169:1'
+  failureType: 'testCodeFailure'
+  error: 'confirmedMainlineYearV1 is not defined'
+  code: 'ERR_TEST_FAILURE'
+  name: 'ReferenceError'
+  stack: |-
+    evalmachine.<anonymous>:53:22
+    Object.handler (evalmachine.<anonymous>:14:10)
+    TestContext.<anonymous> (file:///workspace/library-files/yautja-runtime-20261208/repository/tests/conservation-persistence-ui-v112.test.mjs:171:18)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    Test.postRun (node:internal/test_runner/test:1542:19)
+    Test.run (node:internal/test_runner/test:1467:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: suspending and resuming the real station callback preserve paid marks, source, quality and every recorded gesture
+ok 9 - suspending and resuming the real station callback preserve paid marks, source, quality and every recorded gesture
+  ---
+  duration_ms: 14.229402
+  type: 'test'
+  ...
+# Subtest: suspended work frees one of sixteen slots; a full bench refuses resumption without losing progress or charging
+ok 10 - suspended work frees one of sixteen slots; a full bench refuses resumption without losing progress or charging
+  ---
+  duration_ms: 1.596393
+  type: 'test'
+  ...
+# Subtest: a suspended receipt survives save import and cannot masquerade as completed or duplicate active work
+ok 11 - a suspended receipt survives save import and cannot masquerade as completed or duplicate active work
+  ---
+  duration_ms: 28.11212
+  type: 'test'
+  ...
+# Subtest: failed suspension acknowledgement reconciles the same receipt once before allowing a different action
+not ok 12 - failed suspension acknowledgement reconciles the same receipt once before allowing a different action
+  ---
+  duration_ms: 29.438313
+  type: 'test'
+  location: '/workspace/library-files/yautja-runtime-20261208/repository/tests/conservation-persistence-ui-v112.test.mjs:237:1'
+  failureType: 'testCodeFailure'
+  error: 'confirmedMainlineYearV1 is not defined'
+  code: 'ERR_TEST_FAILURE'
+  name: 'ReferenceError'
+  stack: |-
+    evalmachine.<anonymous>:53:22
+    Object.handler (evalmachine.<anonymous>:14:10)
+    TestContext.<anonymous> (file:///workspace/library-files/yautja-runtime-20261208/repository/tests/conservation-persistence-ui-v112.test.mjs:239:18)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    Test.postRun (node:internal/test_runner/test:1542:19)
+    Test.run (node:internal/test_runner/test:1467:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: V15 campaign setup requires actual ship ownership, paid installed berths and ready recruits
+ok 13 - V15 campaign setup requires actual ship ownership, paid installed berths and ready recruits
+  ---
+  duration_ms: 3.289096
+  type: 'test'
+  ...
+# Subtest: V15 prepares one route, payment, journal, crew and archive update without mutating its campaign
+ok 14 - V15 prepares one route, payment, journal, crew and archive update without mutating its campaign
+  ---
+  duration_ms: 52.818191
+  type: 'test'
+  ...
+# Subtest: V15 a failed durable write preserves every old field; retry commits all fields once
+ok 15 - V15 a failed durable write preserves every old field; retry commits all fields once
+  ---
+  duration_ms: 16.828615
+  type: 'test'
+  ...
+# Subtest: V15 binds every launch identity field and refuses a foreign or unreadable active archive
+ok 16 - V15 binds every launch identity field and refuses a foreign or unreadable active archive
+  ---
+  duration_ms: 73.136838
+  type: 'test'
+  ...
+# Subtest: V15 refuses settled or foreign journals and inconsistent existing crew receipts before payment
+ok 17 - V15 refuses settled or foreign journals and inconsistent existing crew receipts before payment
+  ---
+  duration_ms: 8.322872
+  type: 'test'
+  ...
+# Subtest: V15 rechecks actual installation, assignment, availability and relation at settlement
+ok 18 - V15 rechecks actual installation, assignment, availability and relation at settlement
+  ---
+  duration_ms: 11.991009
+  type: 'test'
+  ...
+# Subtest: V15 actual native final death commits crew loss and captive fate, never a living checkpoint
+ok 19 - V15 actual native final death commits crew loss and captive fate, never a living checkpoint
+  ---
+  duration_ms: 44.962185
+  type: 'test'
+  ...
+# Subtest: V15 native participants cannot be omitted, swapped, duplicated or invented in the terminal report
+ok 20 - V15 native participants cannot be omitted, swapped, duplicated or invented in the terminal report
+  ---
+  duration_ms: 95.812569
+  type: 'test'
+  ...
+# Subtest: V15 malformed captive bodies and receipts are refused without throwing or producing a patch
+ok 21 - V15 malformed captive bodies and receipts are refused without throwing or producing a patch
+  ---
+  duration_ms: 3.19026
+  type: 'test'
+  ...
+# Subtest: V15 direct outbound victory, passing an engaged hull and premature decision results stay blocked
+ok 22 - V15 direct outbound victory, passing an engaged hull and premature decision results stay blocked
+  ---
+  duration_ms: 45.012789
+  type: 'test'
+  ...
+# Subtest: V15 a real native return lease accepts later injuries and safe receipts while binding its disposition
+ok 23 - V15 a real native return lease accepts later injuries and safe receipts while binding its disposition
+  ---
+  duration_ms: 265.883205
+  type: 'test'
+  ...
+# Subtest: V15 recorded captive death and abandoned crew remain irreversible terminal facts
+ok 24 - V15 recorded captive death and abandoned crew remain irreversible terminal facts
+  ---
+  duration_ms: 149.564776
+  type: 'test'
+  ...
+# Subtest: V15 terminal carried bodies keep native dodge speed without discarding identity or finite bounds
+ok 25 - V15 terminal carried bodies keep native dodge speed without discarding identity or finite bounds
+  ---
+  duration_ms: 20.430283
+  type: 'test'
+  ...
+# Subtest: V15 a terminal result cannot erase dishonour already committed during combat
+not ok 26 - V15 a terminal result cannot erase dishonour already committed during combat
+  ---
+  duration_ms: 31.3446
+  type: 'test'
+  location: '/workspace/library-files/yautja-runtime-20261208/repository/tests/ship-boarding-campaign-settlement-v15.test.mjs:379:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    true !== false
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: false
+  actual: true
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///workspace/library-files/yautja-runtime-20261208/repository/tests/ship-boarding-campaign-settlement-v15.test.mjs:388:10)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    Test.postRun (node:internal/test_runner/test:1542:19)
+    Test.run (node:internal/test_runner/test:1467:12)
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: V15 keeps legacy solo contacts and V2 return archives compatible without creating a roster
+ok 27 - V15 keeps legacy solo contacts and V2 return archives compatible without creating a roster
+  ---
+  duration_ms: 117.446693
+  type: 'test'
+  ...
+1..27
+# tests 27
+# suites 0
+# pass 22
+# fail 5
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 9198.330487

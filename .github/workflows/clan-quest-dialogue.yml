@@ -13,6 +13,9 @@ on:
       - 'tests/fixtures/companion-recruitment-mechanics-19317af4.json'
       - 'production/quetes-vivantes-20261109/**'
       - 'production/quetes-vivantes-suite-20261109/**'
+      - 'scripts/snapshot-runtime-v11*.mjs'
+      - 'scripts/runtime-v113-inputs.json'
+      - 'docs/qa/current-integration-20261208/**'
       - '.github/workflows/clan-quest-dialogue.yml'
       - 'package*.json'
       - 'tsconfig.json'
@@ -37,6 +40,12 @@ jobs:
             /*
             !/*/
             /app/
+            /dlc/predator-badlands/runtime/new-backdrops.json
+            /dlc/predator-badlands/runtime/tests/test_codex_player.py
+            /dlc/predator-badlands/runtime/tests/test_player.py
+            /docs/BADLANDS_PRODUCTION_20261209.json
+            /docs/BADLANDS_REFERENCES_20261209.md
+            /public/game/badlands-codex-20261209/amber-cave.png
             /scripts/
             /tests/
             /docs/
@@ -46,12 +55,13 @@ jobs:
             /production/quetes-vivantes-suite-20261109/
             /.openai/hosting.json
             /public/**/manifest.json
+            /content/the-pit/les-masques-brises/poses.v209.json
       - name: Restore original declared assets without modifying their contents
         run: |
           python3 - <<'PY'
           import json,pathlib,subprocess
           root=pathlib.Path.cwd()
-          files={x['path'] for x in json.loads((root/'docs/qa/current-integration-20261103/runtime-inputs.json').read_text())['entries']}
+          files={x['path'] for x in json.loads((root/'docs/qa/current-integration-20261208/runtime-inputs.json').read_text())['entries']}
           files.update(json.loads((root/'tests/fixtures/clan-ship-browser-assets.json').read_text())['paths'])
           files.update('public'+x['src'] for x in json.loads((root/'app/game/data/buriedCradleArt.json').read_text())['assets'].values())
           files.update(['public/game/prologue/v47/village.png','public/game/prologue/v47/arena.png','public/game/ships/v14/avp-predator-mothership.webp','public/game/ships/v12/classic-predator-spaceship.webp','public/game/ships/v13/classic-predator-spaceship-top.webp','public/game/backgrounds/ship-hub-v4.webp'])
@@ -66,7 +76,9 @@ jobs:
           cache: npm
       - run: npm ci --ignore-scripts --no-audit --no-fund
       - name: Check official current inventory without rewriting evidence
-        run: node scripts/snapshot-runtime-v113.mjs --check docs/qa/current-integration-20261103/runtime-inputs.json
+        run: |
+          node scripts/materialize-current-prop-catalogue-20261203.mjs
+          node scripts/snapshot-runtime-v113.mjs --check docs/qa/current-integration-20261208/runtime-inputs.json
       - name: Full TypeScript
         run: npm run typecheck
       - name: Strict lint

@@ -1,0 +1,29 @@
+✔ RTS17 preserves eight source hunters, seven rivals and the same hp8 tracked person; all 24 facades round-trip (1170.662648ms)
+✔ legacy RTS17 remains legacy, and only an explicit exact source escort owner permits a null generic escort (98.491469ms)
+✔ the same V235 return depot is at the southern refuge without changing identity, caches or stocks; only its mission owner can load that position (69.30146ms)
+✔ source-only native victory returns seven hunters and the patient/cargo while preserving one real casualty, with exact replay (2669.597151ms)
+✔ probe requires the U24 role, a real approach, work time and an announced priority; pause freezes everything (498.355962ms)
+✔ seeing an unsounded surface never reveals measured capacity, stress or load, including its dated last sighting (25.527897ms)
+✔ a completed old observation stays dated when wind changes real capacity outside allied line of sight (67.009019ms)
+✔ the same patient occupies one U17, slows it, takes the moraine and survives contact drop/recovery with no duplicate (132.896488ms)
+✔ the same sled requires two U19, translates its actual operators, stops on drop and resumes without reset (108.131732ms)
+✔ U19 and a patient carrier have heavier physical paths; reinforcement consumes exactly one finite support kit (72.289278ms)
+✔ the upper cornice has real elevation, a connected traversable path and one physical occupant at a time (131.664411ms)
+✔ wind actually reduces vision and cornice speed, and lowers the unbraced northern load limit (60.86561ms)
+✔ sustained real overload cracks and removes a plate, downs only its occupants and records locally heard events (51.916862ms)
+✔ unheard remote fractures do not become player sound events, surface observations or exact targets (47.469483ms)
+✔ a carrier casualty puts the same wounded person on its actual support, while an operator casualty releases the sled (136.860343ms)
+✔ an overloaded reinforced support can still fail, keeping the lost unique cargo at the actual break (189.184578ms)
+✔ wind can turn a previously tolerable three-person load into a sustained overload and physical rupture (101.584774ms)
+✔ the production combat and rival contact memory require real sight; hidden later positions are not copied (100.070751ms)
+✔ people-first victory physically returns the same patient while the main cargo remains located at the convoy (573.671896ms)
+✔ partial retreat keeps people, patient, used kit and cargo in their physical state without awarding the mandate (316.980815ms)
+✔ the save reader rejects replacement people, duplicated load, impossible time/position, hidden future knowledge and fabricated outcomes (720.62737ms)
+ℹ tests 21
+ℹ suites 0
+ℹ pass 21
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7869.864054

@@ -1,0 +1,14 @@
+{
+  "scope": "Targeted tests after reserve source 5377368b09d0cf823e13fc19ed83f2a6b37cd8f9; not a replay of all repository tests",
+  "passed": 46,
+  "failed": 0,
+  "skipped": 0,
+  "log": "preuves-derniers-lots/reserve-final-delta-tests.log",
+  "files": {
+    "tests/helpers/reserve-hunt-driver-v2.mjs": "6ada27e4dca07b5a9477e592e9494021c14adadc869c3c823e65efdb1a1657c8",
+    "tests/helpers/reserve-hunt-driver-v2.d.mts": "ec602070ddef405d5a2d88b46e9789762f031f37e890fcfc58681fff5a473317",
+    "tests/reserve-hunt-simulation-v2.test.mjs": "b1a5b46f80b25482bb0befcd7e35579677faa7f8596919dfa44aefc496ddda52",
+    "tests/reserve-hunt-tactics-v1.test.mjs": "2b1e5aad58c9716689439ffa1ca1da4463dad84156aab52276bb6e8be21550ff",
+    "app/game/systems/reserveHuntTacticsV1.ts": "6886ed16275ba413d22fa53548e5d5134756caa6b7f520d4750d7059714cf8e2"
+  }
+}

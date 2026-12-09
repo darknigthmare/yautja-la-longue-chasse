@@ -1,0 +1,35 @@
+{
+  "status": "pass",
+  "browser": "158.0.8127.0",
+  "checkedAt": "2026-12-07T11:41:59.392Z",
+  "scope": "Synthetic native crop and material, real production compositors and React colour layer; not an artistic review of game assets.",
+  "results": {
+    "width": 513,
+    "height": 96,
+    "alphaErrors": {
+      "pigments": 0,
+      "material": 0,
+      "combined": 0
+    },
+    "pigmentChanges": 101244,
+    "materialChanges": 98519,
+    "combinedChanges": 94240
+  },
+  "parity": {
+    "differentBytes": 0,
+    "width": 513,
+    "height": 96,
+    "leftBeyondFrame": true,
+    "rightBeyondFrame": true,
+    "originalVisible": false
+  },
+  "originalRestored": true,
+  "browserErrors": [],
+  "sources": {
+    "app/game/hunterNativeColorCanvas.ts": "f7912557f9fab047a5ad38ffa4e3dc2497b3ee16c402b48a4a5093adcdff3919",
+    "app/game/userHunterColors.ts": "ed6510cab35471139f83cf1018402414c009b0a3cb00febc73b6d8cf1c14d379",
+    "app/game/UserHunterColorLayer.tsx": "5d588fcd8f43beaebba305d6a500902a607ffddbc2632fec306b1ec18256bd10",
+    "app/game/hunterPieceZonesV148.ts": "cb58a9a6b7435db9444ccb5bbdbb7e8b32cc8fb27dd734097e33ef5b5ab4d09a",
+    "scripts/qa-user-hunter-colors.mjs": "fffe55c5633b57318bff48763041cf48e37c8f32697ca28a5a68094241918b39"
+  }
+}

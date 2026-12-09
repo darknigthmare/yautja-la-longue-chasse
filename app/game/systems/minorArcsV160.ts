@@ -62,7 +62,7 @@ export const MINOR_ARC_CHARACTERS_V160: readonly MinorArcCharacterV160[] = [
   { id: 'snake', name: 'Snake', faction: 'serpent-clan', status: 'canon', canon: 'assassin ; contrats discrets pour les Elders', role: 'passerelle entre la Lost Tribe et le Serpent Clan', roleStatus: 'proposé' },
   { id: 'viper', name: 'Viper', faction: 'serpent-clan', status: 'canon', canon: 'chef du Serpent Clan, mercenaires, aide les Enforcers contre immunité', role: 'recrute le joueur Enforcer ou le traque s’il devient Bad Blood', roleStatus: 'proposé' },
   { id: 'ssikthar', name: 'Ssik’thar', faction: 'serpent-clan', status: 'proposé', canon: null, role: 'second de Viper, négocie l’immunité ; peut trahir le joueur selon son honneur', roleStatus: 'proposé' },
-  { id: 'vharnesh', name: 'Vhar’nesh', faction: 'serpent-clan', status: 'proposé', canon: null, role: 'maître des poisons et des pièges du clan ; vend les améliorations discrétion', roleStatus: 'proposé' },
+  { id: 'vharnesh', name: 'Vhar’nesh', faction: 'serpent-clan', status: 'proposé', canon: null, role: 'maître des poisons et des pièges du clan ; échange les améliorations de discrétion', roleStatus: 'proposé' },
   { id: 'nhalvesh', name: 'Nhal’vesh', faction: 'matriarches', status: 'proposé', canon: null, role: 'arbitre des clans ; préside G-8 L’arbitrage des Matriarches', roleStatus: 'proposé' },
   { id: 'kyradhen', name: 'Kyr’adhen', faction: 'matriarches', status: 'proposé', canon: null, role: 'gardienne des lignées ; reconnaît la fondation d’un clan et le titre de Prince', roleStatus: 'proposé' },
   { id: 'theska', name: 'Thes’ka', faction: 'matriarches', status: 'proposé', canon: null, role: 'commandante de vaisseau ; contrats de flotte et reconnaissance du titre de King', roleStatus: 'proposé' },

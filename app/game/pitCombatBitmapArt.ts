@@ -1,3 +1,6 @@
+import { getPitCampaignRival } from './systems/pitCampaignRivals';
+import { pitCampaignRivalMotionFrame } from './pitCampaignRivalMotion';
+import { resolvePitDlcAssetUrl } from './systems/pitDlcRuntime';
 import { PIT_WORKBOOK_NORMAL_AND_LEGACY_REGISTRY_V104 } from './pitWorkbookNormalRegistryV104';
 import { PIT_WORKBOOK_AND_LEGACY_REGISTRY_V105 } from './pitWorkbookRegistryV105';
 import { PIT_WORKBOOK_AND_LEGACY_REGISTRY_V106 } from './pitWorkbookRegistryV106';
@@ -71,6 +74,9 @@ const DEFINITIONS: readonly PitCombatBitmapArtDefinition[] = MEASUREMENTS.map(([
 }));
 
 export function getPitCombatBitmapArtDefinition(id: PitFighterId, variantId?: string | null): PitCombatBitmapArtDefinition | null {
+  const rival = getPitCampaignRival(id);
+  if (rival) return variantId ? null : { fighterId: rival.id, src: rival.art.src, width: rival.art.width,
+    height: rival.art.height, pivot: rival.art.pivot, bodyTopY: rival.art.bodyTopY, nativeFacing: rival.art.nativeFacing, kind: 'static-bitmap' };
   if (isPitOriginalFighterIdV56(id)) {
     const art = originalArtV56.fighters.find(entry => entry.fighterId === id);
     // Exactly one reviewed drawing; a foreign costume must never select a different identity.
@@ -81,7 +87,10 @@ export function getPitCombatBitmapArtDefinition(id: PitFighterId, variantId?: st
   const selected = normalizePitUserVariant(id, variantId);
   const variant = getPitUserVariant(id, selected);
   if (variant) return { ...variant, fighterId: id, variantId: variant.id, kind: 'static-bitmap' };
-  return DEFINITIONS.find(definition => definition.fighterId === id) ?? null;
+  const art = DEFINITIONS.find(definition => definition.fighterId === id);
+  if (!art) return null;
+  const src = resolvePitDlcAssetUrl(id, art.src);
+  return src === art.src ? art : { ...art, src };
 }
 /** Full source rectangle after the same pivot, body scale and facing as draw.
  * Transparent padding is intentionally retained: framing must never cut a plate.
@@ -126,6 +135,7 @@ export interface PitCombatBitmapArtBank {
   readonly selectionKeys?: ReadonlySet<string>;
   readonly appearanceImages?: ReadonlyMap<string, HTMLImageElement>;
   readonly spriteSheets?: PitSpriteSheetAnimationBank;
+  readonly campaignMotion?: ReadonlyMap<PitFighterId, HTMLImageElement>;
   readonly images: ReadonlyMap<PitFighterId, HTMLImageElement>;
   readonly requestedIds: ReadonlySet<PitFighterId>;
   readonly readyIds: ReadonlySet<PitFighterId>;
@@ -159,6 +169,7 @@ export function getPitCombatBitmapFighterArtStatus(
     if (presentation) return presentation.status === "staged-held-pose" ? "sprite-sheet-hold" : "sprite-sheet-animation";
     return getPitCombatBitmapArtStatus(bank, fighter.definitionId, fighter.variantId);
   }
+  if (bank && !bank.cancelled && bank.campaignMotion?.has(fighter.definitionId) && !fighter.variantId) return "sprite-sheet-animation";
   if (!bank?.cancelled && resolvePitSpriteSheetAnimation(bank?.spriteSheets, fighter, options)) return "sprite-sheet-animation";
   if (!bank?.cancelled && resolvePitSpriteSheetHold(bank?.spriteSheets, fighter, options)) return "sprite-sheet-hold";
   return getPitCombatBitmapArtStatus(bank, fighter.definitionId, fighter.variantId);
@@ -219,6 +230,34 @@ function hasExpectedAlpha(image: HTMLImageElement, definition: PitCombatBitmapAr
   }
 }
 
+function loadCheckedImage(url: string, accept: (image: HTMLImageElement) => boolean, timeoutMs: number, signal?: AbortSignal) {
+  return new Promise<HTMLImageElement | null>(resolve => {
+    let candidate: HTMLImageElement;
+    try { candidate = new Image(); } catch { resolve(null); return; }
+    let settled = false;
+    const finish = (success: boolean) => {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timer);
+      signal?.removeEventListener("abort", abort);
+      candidate.onload = null; candidate.onerror = null;
+      if (!success) { try { candidate.src = ""; } catch { /* Best-effort request cancellation. */ } }
+      resolve(success && !signal?.aborted ? candidate : null);
+    };
+    const abort = () => finish(false);
+    const timer = setTimeout(() => finish(false), timeoutMs);
+    candidate.onload = () => {
+      if (settled) return;
+      try { finish(!signal?.aborted && accept(candidate)); }
+      catch { finish(false); }
+    };
+    candidate.onerror = () => finish(false);
+    signal?.addEventListener("abort", abort, { once: true });
+    if (signal?.aborted) { finish(false); return; }
+    try { candidate.src = url; } catch { finish(false); }
+  });
+}
+
 /** Load only the selected IDs; an abandoned selection cannot publish late images. */
 export async function loadPitCombatBitmapArt(
   ids: readonly PitFighterId[],
@@ -235,12 +274,13 @@ export async function loadPitCombatBitmapArt(
   const readyIds = new Set<PitFighterId>();
   const failedIds = new Set<PitFighterId>();
   const images = new Map<PitFighterId, HTMLImageElement>();
+  const campaignMotion = new Map<PitFighterId, HTMLImageElement>();
   let spriteSheets: PitSpriteSheetAnimationBank | undefined = undefined;
   const { signal } = options;
   const timeoutMs = Number.isFinite(options.timeoutMs)
     ? Math.max(1, Math.min(30_000, Math.floor(options.timeoutMs!))) : 12_000;
   const bank = (): PitCombatBitmapArtBank => ({ images, variants, selectionKeys, appearanceImages,
-    requestedIds, readyIds, failedIds, spriteSheets, cancelled: Boolean(signal?.aborted) });
+    requestedIds, readyIds, failedIds, spriteSheets, campaignMotion, cancelled: Boolean(signal?.aborted) });
   if (signal?.aborted || typeof Image === "undefined" || typeof document === "undefined") {
     requestedIds.forEach(id => failedIds.add(id));
     return bank();
@@ -251,31 +291,14 @@ export async function loadPitCombatBitmapArt(
   await Promise.all([...selections.entries()].map(async ([selection, { id, variantId }]) => {
     const definition = getPitCombatBitmapArtDefinition(id, variantId);
     if (!definition) { failedIds.add(id); return; }
-    const image = await new Promise<HTMLImageElement | null>(resolve => {
-      let candidate: HTMLImageElement;
-      try { candidate = new Image(); } catch { resolve(null); return; }
-      let settled = false;
-      const finish = (success: boolean) => {
-        if (settled) return;
-        settled = true;
-        clearTimeout(timer);
-        signal?.removeEventListener("abort", abort);
-        candidate.onload = null; candidate.onerror = null;
-        if (!success) { try { candidate.src = ""; } catch { /* Best-effort request cancellation. */ } }
-        resolve(success && !signal?.aborted ? candidate : null);
-      };
-      const abort = () => finish(false);
-      const timer = setTimeout(() => finish(false), timeoutMs);
-      candidate.onload = () => {
-        if (settled) return;
-        try { finish(!signal?.aborted && hasExpectedAlpha(candidate, definition)); }
-        catch { finish(false); }
-      };
-      candidate.onerror = () => finish(false);
-      signal?.addEventListener("abort", abort, { once: true });
-      if (signal?.aborted) { finish(false); return; }
-      try { candidate.src = definition.src; } catch { finish(false); }
-    });
+    const rival = getPitCampaignRival(id);
+    const [image, motion] = await Promise.all([
+      loadCheckedImage(definition.src, candidate => hasExpectedAlpha(candidate, definition), timeoutMs, signal),
+      rival && !variantId ? loadCheckedImage(rival.art.motion, candidate => candidate.complete &&
+        candidate.naturalWidth === definition.width * 6 && candidate.naturalHeight === definition.height * 4, timeoutMs, signal) : null,
+    ]);
+    if (rival && !motion) { failedIds.add(id); return; }
+    if (motion && !signal?.aborted) campaignMotion.set(id, motion);
     if (image && !signal?.aborted) {
       appearanceImages.set(selection, image);
       // Keep the first selected appearance deterministic even if decoding races.
@@ -286,7 +309,7 @@ export async function loadPitCombatBitmapArt(
   }));
   spriteSheets = await animationLoad;
   if (signal?.aborted) {
-    images.clear(); appearanceImages.clear(); readyIds.clear();
+    images.clear(); appearanceImages.clear(); campaignMotion.clear(); readyIds.clear();
     requestedIds.forEach(id => failedIds.add(id));
   }
   return bank();
@@ -361,6 +384,13 @@ export function drawPitCombatBitmapFighter(
     if (options.highContrast) {
       context.shadowColor = options.accent ?? "#eaffed";
       context.shadowBlur = 4 / scale;
+    }
+    const motion = !cue && !fighter.variantId && bank.campaignMotion?.get(fighter.definitionId);
+    if (motion) {
+      const frame = pitCampaignRivalMotionFrame(fighter, options.simulationFrame ?? options.combat?.frame ?? 0);
+      context.drawImage(motion, (frame % 6) * art.width, Math.floor(frame / 6) * art.height, art.width, art.height,
+        -art.pivot[0], -art.pivot[1], art.width, art.height);
+      return true;
     }
     const source = selectedBitmap(bank, fighter.definitionId, fighter.variantId)!;
     const contact = getSpriteContact(source, [0, 0, art.width, art.height], art.pivot[1]);

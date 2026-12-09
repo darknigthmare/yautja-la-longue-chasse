@@ -1,3 +1,4 @@
+import { findBiomaskEdition } from "./biomaskEditions.ts";
 /**
  * Stable public paths for the layered Yautja hunter artwork.
  *
@@ -18,7 +19,8 @@ import type {
 import { preservedBiomaskV62, referenceBiomaskV62, referenceBiomaskPathV62 } from "./biomaskCatalogueV62.ts";
 import { conceptBiomaskV133 } from "./conceptBiomasksV133.ts";
 import {conceptMaskRigPlacementV137} from "./conceptMaskFitV137.ts";
-import { hunterHeadArtV62, type HunterLayerPlacement } from "./hunterHeadArtV62.ts";
+import socketData from "./data/biomaskSocket.json" with { type: "json" };
+import { HUNTER_HEAD_FAMILY_V62, hunterHeadArtV62, type HunterLayerPlacement } from "./hunterHeadArtV62.ts";
 import type { HunterArmorPlateSlot, HunterArmorPlateStyles } from "./hunterArmorAppearance";
 
 export const HUNTER_ASSET_ROOT =
@@ -106,7 +108,12 @@ export function hunterBodyPartPath(
   morphId: HunterBodyMorphId,
   partId: HunterBodyPartId,
   headStyleId: "reference" | "legacy-clan" = "reference",
+  wornMask?: BiomaskId | null,
 ): string {
+  if (partId === "head" && wornMask && wornMask !== "feral" && !findBiomaskEdition(wornMask)?.openMandibles) {
+    const family = headStyleId === "reference" ? HUNTER_HEAD_FAMILY_V62[morphId] : morphId;
+    return `/game/customisation/biomasks/rig-heads/${family}-${headStyleId}.webp`;
+  }
   if (partId === "head" && headStyleId !== "legacy-clan") return hunterHeadArtV62(morphId).path;
   return `${HUNTER_ASSET_ROOT_V3}/body/${morphId}/parts/${partId}.webp`;
 }
@@ -123,6 +130,8 @@ export function hunterNetPartPath(
 }
 
 export function hunterMaskThumbnailPath(maskId: BiomaskId): string {
+  const edition = findBiomaskEdition(maskId);
+  if (edition?.face) return edition.face;
   const concept=conceptBiomaskV133(maskId);
   if(concept)return concept.assetPath;
   const referencePath = referenceBiomaskPathV62(maskId);
@@ -133,6 +142,8 @@ export function hunterMaskThumbnailPath(maskId: BiomaskId): string {
 }
 
 export function hunterMaskRigPath(maskId: BiomaskId): string {
+  const edition = findBiomaskEdition(maskId);
+  if (edition?.face) return edition.face;
   const concept=conceptBiomaskV133(maskId);
   if(concept)return concept.assetPath;
   const referencePath = referenceBiomaskPathV62(maskId);
@@ -142,11 +153,29 @@ export function hunterMaskRigPath(maskId: BiomaskId): string {
   return `${HUNTER_ASSET_ROOT_V3}/masks/registered/${maskId}.webp`;
 }
 
-/** Native V62 alpha cutouts keep their original pixels; layout aligns them to the V3 head socket. */
-export function hunterMaskRigPlacement(maskId: BiomaskId) {
-  return conceptMaskRigPlacementV137(maskId)
+const existingMaskPlacements: Partial<Record<BiomaskId, HunterLayerPlacement>> = socketData.existing;
+
+/** The one-argument form retains the original asset registration used by inventory readers. */
+export function hunterMaskRigPlacement(
+  maskId: BiomaskId,
+  morphId?: HunterBodyMorphId,
+  headStyleId: "reference" | "legacy-clan" = "reference",
+): HunterLayerPlacement {
+  const base = findBiomaskEdition(maskId)?.placement
+    ?? (morphId ? existingMaskPlacements[maskId] : undefined)
+    ?? conceptMaskRigPlacementV137(maskId)
     ?? referenceBiomaskV62(maskId)?.placement
-    ?? {x:0,y:0,width:256,height:384};
+    ?? { x: 0, y: 0, width: 256, height: 384 };
+  if (!morphId) return base;
+  const sockets = headStyleId === "legacy-clan" ? socketData.clan : socketData.reference;
+  const [targetX, targetY, scale] = sockets[morphId];
+  const [referenceX, referenceY] = socketData.reference.classic;
+  return {
+    x: targetX + (base.x - referenceX) * scale,
+    y: targetY + (base.y - referenceY) * scale,
+    width: base.width * scale,
+    height: base.height * scale,
+  };
 }
 
 export function hunterDreadPath(dreadId: DreadStyleId): string {
@@ -358,6 +387,8 @@ export const HUNTER_GEAR_V3 = {
   "motion-sensor": hunterGearPath("motion-sensor"),
   "audio-decoy": hunterGearPath("audio-decoy"),
   snare: hunterGearPath("snare"),
+  "wolf-trace-syringe": "/assets/hunt-support-v1/wolf-trace-syringe.png",
+  "wolf-cleaner": "/assets/hunt-support-v1/wolf-cleaner.png",
 } as const satisfies Readonly<Record<GearId, string>>;
 
 export const HUNTER_TROPHIES_V3 = {

@@ -3,6 +3,7 @@ import compositionDefinitions from "./pitArenaCompositionsV42.generated.json";
 import { PIT_SCREEN_ARENA_DEFINITIONS, getPitScreenArenaMetadata } from "./pitScreenArenas";
 import { PIT_ALL_LORE_STAGE_DEFINITIONS } from "./pitLoreStages";
 import productionData from "../pitArenaProductionData.generated.json";
+import { PIT_BADLANDS_AMBER_CAVE_V1 } from './pitBadlandsArenaV1';
 
 /** Explicitly authored neutral-duel extensions. Art review alone never adds an ID here.
  * The first-edition registry and its campaign/chronicle routes remain unchanged.
@@ -23,14 +24,17 @@ const HISTORICAL_EXTENSION_IDS = [
 ] as const;
 
 export type PitExtensionArenaId = (typeof HISTORICAL_EXTENSION_IDS)[number] | `arena-${string}`;
-// Only renderer-approved, explicitly enabled compositions join the playable registry.
-// The authored definitions alone never unlock an arena.
+// Independent six-plane compositions require their recorded renderer evidence.
+// The explicit panorama below has its own image loader and keeps its pending
+// artistic-review status; it is never promoted into this historical kit list.
 const approvedCompositions = [...compositionDefinitions, ...PIT_SCREEN_ARENA_DEFINITIONS, ...PIT_ALL_LORE_STAGE_DEFINITIONS].filter(definition => productionData.stages.some(stage =>
   stage.catalogueId === definition.id && stage.number === definition.catalogueNumber && stage.runtimeEnabled
   && "runtimeExtension" in stage && stage.runtimeExtension?.arenaId === definition.id
   && stage.runtimeExtension.gameplayProfile === "neutral-duel-v1" && stage.runtimeExtension.rendererEvidenceRecorded));
 export const PIT_EXTENSION_ARENA_IDS: readonly PitExtensionArenaId[] = [
   ...HISTORICAL_EXTENSION_IDS, ...approvedCompositions.map(definition => definition.id as PitExtensionArenaId),
+  // Authored panorama arena. It does not claim independent-kit approval.
+  PIT_BADLANDS_AMBER_CAVE_V1.id,
 ];
 export type PitRuntimeArenaId = PitFirstEditionArenaId | PitExtensionArenaId;
 export interface PitExtensionArenaDefinition extends Omit<PitFirstEditionArenaDefinition, "id"> {
@@ -38,7 +42,7 @@ export interface PitExtensionArenaDefinition extends Omit<PitFirstEditionArenaDe
   readonly catalogueNumber: number;
   readonly gameplayProfile: "neutral-duel-v1";
   readonly implementedSectors: 1;
-  readonly interactivePropsImplemented: false;
+  readonly interactivePropsImplemented: boolean;
   readonly transitionsImplemented: false;
   readonly sourceInterpretation: "original-project-proposal" | "screen-reference-2d-adaptation";
 }
@@ -59,6 +63,7 @@ const metadata = [
 ] as const;
 
 export const PIT_EXTENSION_ARENAS: Readonly<Record<PitExtensionArenaId, PitExtensionArenaDefinition>> = Object.fromEntries([
+  [PIT_BADLANDS_AMBER_CAVE_V1.id, PIT_BADLANDS_AMBER_CAVE_V1],
   ...HISTORICAL_EXTENSION_IDS.map((id, index) => {
     const [name, setting, sky, ground, accent] = metadata[index];
     return [id, {

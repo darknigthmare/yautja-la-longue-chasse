@@ -14,6 +14,9 @@ import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 import {gitBlobHashV112,restorePinnedSourceV112,restoreChangedFrozenSourceV112} from './check-excel-history-v112.mjs';
+import {historicalGitEnvironment} from './lib/historical-git.mjs';
+import {initializePrivateHistoricalGit20261203,primeHistoricalSourceFiles20261203,
+ verifyPrivateHistoricalGit20261203} from './lib/historical-document-context-20261203.mjs';
 
 const ROOT=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 export const HOMEWORLD_PUBLICATION_COMMIT_V112='a5ed39dfbed118669b2e76402c490b200136a74d';
@@ -33,7 +36,7 @@ const METADATA=Object.freeze([
 const WORKBOOK=Object.freeze({path:'docs/YAUTJA_V112_SUIVI.xlsx',bytes:9383908,
  sha256:'b29aa412000717cdfd81be1a60e2c2f9d8489c0b8b2ed5d29404668d04dd1d02'});
 const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
-const git=(root,args,timeout=30000)=>execFileSync('git',args,{cwd:root,timeout,maxBuffer:16*1024*1024,stdio:['ignore','pipe','pipe']});
+const git=(root,args,timeout=30000)=>execFileSync('git',args,{cwd:root,timeout,env:historicalGitEnvironment(),maxBuffer:16*1024*1024,stdio:['ignore','pipe','pipe']});
 const local=file=>typeof file==='string'&&file.length>0&&!path.isAbsolute(file)&&!file.includes('\\')&&!file.includes('\0')&&
  file.split('/').every(part=>part&&part!=='.'&&part!=='..');
 
@@ -87,27 +90,28 @@ async function verifyRows(root,rows){
  }
 }
 async function privateGit(repository,root){
- // A private HEAD identifies the publication, while an object alternate permits
- // read-only access to the already fetched object database. No shared ref moves.
- git(root,['-c','init.defaultBranch=historical-v112','init','--quiet']);
- const objects=await fs.realpath(path.resolve(repository,git(repository,['rev-parse','--git-path','objects']).toString().trim()));
- assert.ok((await fs.stat(objects)).isDirectory());
+ // Preserve shallow boundaries and fetch missing objects only into this
+ // private Git, before any original command can require a filtered preimage.
+ const sourceGit=await initializePrivateHistoricalGit20261203({root,repository,sourceCommit:HOMEWORLD_PUBLICATION_COMMIT_V112});
+ await ensureCommit(root);
  const alternate=path.join(root,'.git','objects','info','alternates');
- await fs.writeFile(alternate,objects+'\n',{mode:0o444});await fs.chmod(alternate,0o444);
- const head=path.join(root,'.git','HEAD');
- await fs.writeFile(head,HOMEWORLD_PUBLICATION_COMMIT_V112+'\n');await fs.chmod(head,0o444);
+ const objects=(await fs.readFile(alternate,'utf8')).trim();
+ assert.ok((await fs.stat(objects)).isDirectory());
  assert.equal(git(root,['rev-parse','HEAD']).toString().trim(),HOMEWORLD_PUBLICATION_COMMIT_V112);
  assert.equal(git(root,['rev-parse','HEAD^{tree}']).toString().trim(),HOMEWORLD_PUBLICATION_TREE_V112);
- return {alternate,objects};
+ return {alternate,objects,sourceGit};
 }
 export async function prepareHistoricalHomeworldPublicationV112(repository=ROOT){
- await ensureCommit(repository);
- const metadata=await publishedMetadata(repository,{pinned:true});
- const snapshot=metadata['docs/v112-homeworld-followup.json'],freeze=metadata['docs/v112-runtime-freeze.json'];
- const rows=inputUnion(snapshot,freeze);
- const currentDocuments=await Promise.all([...METADATA,{path:WORKBOOK.path}].map(async row=>({path:row.path,sha256:sha(await fs.readFile(path.join(repository,row.path)))})));
+ historicalGitEnvironment();
  const root=await fs.mkdtemp(path.join(os.tmpdir(),'yautja-homeworld-publication-v112-'));
  try{
+  const gitContext=await privateGit(repository,root);
+  await primeHistoricalSourceFiles20261203({sourceGit:gitContext.sourceGit,sourceCommit:HOMEWORLD_PUBLICATION_COMMIT_V112,
+   paths:METADATA.map(row=>row.path)});
+  const metadata=await publishedMetadata(root,{pinned:true});
+  const snapshot=metadata['docs/v112-homeworld-followup.json'],freeze=metadata['docs/v112-runtime-freeze.json'];
+  const rows=inputUnion(snapshot,freeze);
+  const currentDocuments=await Promise.all([...METADATA,{path:WORKBOOK.path}].map(async row=>({path:row.path,sha256:sha(await fs.readFile(path.join(repository,row.path)))})));
   for(const directory of ['app','scripts','tests','desktop','db','drizzle','build','worker']){
    const source=path.join(repository,directory);
    if(await fs.stat(source).catch(()=>null))await fs.cp(source,path.join(root,directory),{recursive:true});
@@ -126,11 +130,17 @@ export async function prepareHistoricalHomeworldPublicationV112(repository=ROOT)
   const historicalDocuments=new Set([...METADATA.map(row=>row.path),WORKBOOK.path,
    ...rows.filter(row=>row.path.startsWith('docs/')).map(row=>row.path),
    'docs/v112-homeworld-validation.json','docs/v112-pit-validation.json','docs/v111-homeworld-validation.json']);
+  // Read only local, already-present objects below. A single bounded private
+  // batch hydrates the exact historical sources/documents, never newer blobs
+  // or the complete native bank. This avoids one implicit fetch per git show.
+  await primeHistoricalSourceFiles20261203({sourceGit:gitContext.sourceGit,sourceCommit:HOMEWORLD_PUBLICATION_COMMIT_V112,
+   paths:[...historicalDocuments,HOMEWORLD_PUBLICATION_TEST_V112.path,...rows.filter(row=>
+    !row.path.includes('/')||['app','scripts','tests','desktop','db','drizzle','build','worker'].includes(row.path.split('/')[0])).map(row=>row.path)]});
   // A capsule only exposes documents in its original inventory. Every ancestor
   // and file is private; no historical write can follow a current docs link.
   for(const relative of historicalDocuments){
    const target=path.join(root,relative);await fs.mkdir(path.dirname(target),{recursive:true});
-   await fs.writeFile(target,git(repository,['show',HOMEWORLD_PUBLICATION_COMMIT_V112+':'+relative]),{mode:0o444});
+   await fs.writeFile(target,git(root,['show',HOMEWORLD_PUBLICATION_COMMIT_V112+':'+relative]),{mode:0o444});
   }
   // Only the historical public inventory is visible to the old native-bank
   // walker: newer V112 hunting signals must not enter its former art manifest.
@@ -152,15 +162,14 @@ export async function prepareHistoricalHomeworldPublicationV112(repository=ROOT)
   // from any recursive inventory used by the exact original command.
   for(const directory of ['app','scripts','tests'])await prune(directory);
   const restoredSources=await restoreChangedFrozenSourceV112(root,{entries:rows},file=>
-   Promise.resolve(git(repository,['show',HOMEWORLD_PUBLICATION_COMMIT_V112+':'+file])));
+   Promise.resolve(git(root,['show',HOMEWORLD_PUBLICATION_COMMIT_V112+':'+file])));
   // Restore and prove the complete original test file, not an edited copy or
   // selected assertions. The current glob's adapter is never run recursively.
   await restorePinnedSourceV112(root,HOMEWORLD_PUBLICATION_TEST_V112,file=>
-   Promise.resolve(git(repository,['show',HOMEWORLD_PUBLICATION_COMMIT_V112+':'+file])));
+   Promise.resolve(git(root,['show',HOMEWORLD_PUBLICATION_COMMIT_V112+':'+file])));
   const originalTest=await fs.readFile(path.join(root,HOMEWORLD_PUBLICATION_TEST_V112.path));
   assert.equal(originalTest.length,HOMEWORLD_PUBLICATION_TEST_V112.bytes);
   assert.equal(sha(originalTest),HOMEWORLD_PUBLICATION_TEST_V112.sha256);
-  const gitContext=await privateGit(repository,root);
   const context={root,repository,rows,freeze,restoredSources,gitContext,currentDocuments,
    dispose:()=>fs.rm(root,{recursive:true,force:true})};
   await verifyHistoricalHomeworldPublicationV112(context);
@@ -168,6 +177,7 @@ export async function prepareHistoricalHomeworldPublicationV112(repository=ROOT)
  }catch(error){await fs.rm(root,{recursive:true,force:true});throw error;}
 }
 export async function verifyHistoricalHomeworldPublicationV112(context){
+ await verifyPrivateHistoricalGit20261203(context.gitContext.sourceGit);
  assert.equal((await fs.lstat(path.join(context.root,'.git'))).isSymbolicLink(),false,'Historical Git identity must be private');
  const head=path.join(context.root,'.git','HEAD'),headStat=await fs.lstat(head);
  assert.ok(headStat.isFile()&&!headStat.isSymbolicLink());

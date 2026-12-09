@@ -1,6 +1,8 @@
 import { evaluateChronicleAccess, getChronicleRank, type ChronicleAccessContext } from './clanChronicle';
 import { normalizeShipProgression, SHIP_PROGRESSION_STORAGE_KEY, SHIP_PROGRESSION_VERSION } from './progression';
 import type { SaveGame } from '../types';
+import {activeSpaceRescuePresenceR1EF} from './spaceRescuePresenceR1EF';
+import {spaceRescuePlayerPresenceR1EE} from './spaceRescuePresenceR1EE';
 
 export type MainMenuGameModeV81 = 'the-pit' | 'game-reserve';
 export const MAIN_MENU_MODE_LABELS_V81 = { 'the-pit': 'The Pit', 'game-reserve': 'Game Reserve Planet' } as const;
@@ -10,6 +12,9 @@ export const MAIN_MENU_BONUS_OWNER_V81 = '2026-10-04T00:00:00.000Z';
 /** Narrative receipts, rather than an editable profile rank, open adult modes.
  * A null campaign is never confused with a fresh legacy adult save. */
 export function mainMenuModeAccessV81(save: SaveGame | null, context: ChronicleAccessContext = {}): Readonly<Record<MainMenuGameModeV81, boolean>> {
+  if (save && activeSpaceRescuePresenceR1EF(save)?.interventionActive) return { 'the-pit': false, 'game-reserve': false };
+  const rescuePlayer = save ? spaceRescuePlayerPresenceR1EE(save) : null;
+  if (rescuePlayer?.activeTransfer || rescuePlayer?.clanArrival) return { 'the-pit': false, 'game-reserve': false };
   if (save?.planetArrival || (save?.wolfCastle && save.wolfCastle.status !== 'departed')) return { 'the-pit': false, 'game-reserve': false };
   const rank = save?.prologue ? getChronicleRank(save.prologue.chronicle) : null;
   const adult = Boolean(save && (!save.prologue || ['blooded', 'adjutant', 'elite', 'elder', 'ancient'].includes(rank ?? '')));

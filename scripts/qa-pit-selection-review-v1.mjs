@@ -24,7 +24,7 @@ const report = {
   sourceHashes: Object.fromEntries(sourcePaths.map(file => [file, createHash("sha256").update(readFileSync(path.join(root, file))).digest("hex")])),
   browser: "", checks: [], screenshots: [], pageErrors: [], consoleErrors: [], httpFailures: [], failedRequests: [],
 };
-const bundle = await build({ absWorkingDir: root, entryPoints: ["tests/browser/pit-selection-review-v1.fixture.tsx"],
+const bundle = await build({external:['/game/*'], absWorkingDir: root, entryPoints: ["tests/browser/pit-selection-review-v1.fixture.tsx"],
   bundle: true, write: false, outdir: "out", jsx: "automatic", platform: "browser", target: "es2022", loader: { ".module.css": "local-css" },
   // Next normally substitutes client environment accesses during compilation.
   // Keep its real components; supply only the production environment defaults.

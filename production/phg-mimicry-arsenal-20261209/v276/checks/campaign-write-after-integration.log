@@ -1,0 +1,83 @@
+HEAD 153af032f260326c8f26f08c3817612a56fa99a6
+Command: node --test tests/mimicry-campaign-write-v276.test.mjs
+✖ tests/mimicry-campaign-write-v276.test.mjs (4461.578366ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4478.474108
+
+✖ failing tests:
+
+test at tests/mimicry-campaign-write-v276.test.mjs:1:1
+✖ tests/mimicry-campaign-write-v276.test.mjs (4461.578366ms)
+  'test failed'
+
+Diagnostic retry: node --test --test-reporter=tap tests/mimicry-campaign-write-v276.test.mjs
+TAP version 13
+# Subtest: program confirmation preserves unchanged hunt dependency identities
+ok 1 - program confirmation preserves unchanged hunt dependency identities
+  ---
+  duration_ms: 41.098083
+  type: 'test'
+  ...
+# Subtest: program readback reconciliation preserves unchanged hunt dependency identities
+ok 2 - program readback reconciliation preserves unchanged hunt dependency identities
+  ---
+  duration_ms: 9.840185
+  type: 'test'
+  ...
+# Subtest: refusal before setItem can be followed by a discovery and settings without stranding the program retry
+ok 3 - refusal before setItem can be followed by a discovery and settings without stranding the program retry
+  ---
+  duration_ms: 12.296796
+  type: 'test'
+  ...
+# Subtest: an accepted program with lost readback is reconciled before discovery and an older settings snapshot
+ok 4 - an accepted program with lost readback is reconciled before discovery and an older settings snapshot
+  ---
+  duration_ms: 9.370146
+  type: 'test'
+  ...
+# Subtest: a terminal callback directly reconciles the accepted program before settling native rewards
+ok 5 - a terminal callback directly reconciles the accepted program before settling native rewards
+  ---
+  duration_ms: 15.149964
+  type: 'test'
+  ...
+# Subtest: pending program read and terminal before-setItem failure recover through the real global retry
+ok 6 - pending program read and terminal before-setItem failure recover through the real global retry
+  ---
+  duration_ms: 10.522015
+  type: 'test'
+  ...
+# Subtest: pending program read and terminal after-setItem failure recover through the real global retry
+ok 7 - pending program read and terminal after-setItem failure recover through the real global retry
+  ---
+  duration_ms: 9.843681
+  type: 'test'
+  ...
+# Subtest: another tab after the before-setItem program attempt is never overwritten by discovery, terminal or global retry
+ok 8 - another tab after the before-setItem program attempt is never overwritten by discovery, terminal or global retry
+  ---
+  duration_ms: 6.173155
+  type: 'test'
+  ...
+# Subtest: another tab after the after-setItem program attempt is never overwritten by discovery, terminal or global retry
+ok 9 - another tab after the after-setItem program attempt is never overwritten by discovery, terminal or global retry
+  ---
+  duration_ms: 5.60965
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3318.741164

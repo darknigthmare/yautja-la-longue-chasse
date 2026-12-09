@@ -18,6 +18,16 @@ export const ACTIVE_HUNT_MAX_COLLECTION_LENGTH = 512;
 export const ACTIVE_HUNT_MAX_TOTAL_NODES = 25_000;
 export const ACTIVE_HUNT_MAX_STRING_LENGTH = 16_384;
 
+/** Shared integrity marker for the exact serialized native checkpoint. It
+ * detects an incomplete write; it is not an authentication signature. */
+export function activeHuntSnapshotChecksum(serialized: string): string {
+  let hash = 2_166_136_261;
+  for (let index = 0; index < serialized.length; index += 1) {
+    hash = Math.imul(hash ^ serialized.charCodeAt(index), 16_777_619);
+  }
+  return (hash >>> 0).toString(36);
+}
+
 const ACTIVE_HUNT_MAX_IDENTIFIER_LENGTH = 128;
 const ACTIVE_HUNT_MAX_OBJECT_KEY_LENGTH = 256;
 const ACTIVE_HUNT_MAX_COUNTER = 1_000_000_000;

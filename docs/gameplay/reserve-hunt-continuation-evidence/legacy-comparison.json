@@ -1,0 +1,166 @@
+{
+  "baseline": "b0c64bb598737da206af4458fe145f2de8c39362",
+  "current": "b0c64bb598737da206af4458fe145f2de8c39362",
+  "comparesWorkingTree": true,
+  "includeCanopy": true,
+  "startedAt": "2026-12-09T08:10:04.746Z",
+  "harnessSha256": "fa4028030b0a9449a93a195bf64327e9ab7d8ea3749f243de113ea51bb483e7d",
+  "scenarios": [
+    {
+      "name": "vharuun:v1",
+      "snapshots": 361,
+      "effectiveTicks": 360,
+      "endPhase": "hunt"
+    },
+    {
+      "name": "vharuun:v2",
+      "snapshots": 361,
+      "effectiveTicks": 360,
+      "endPhase": "hunt"
+    },
+    {
+      "name": "vharuun:tactics-v1",
+      "snapshots": 361,
+      "effectiveTicks": 360,
+      "endPhase": "hunt"
+    },
+    {
+      "name": "vharuun:habitat-v1",
+      "snapshots": 361,
+      "effectiveTicks": 360,
+      "endPhase": "hunt"
+    },
+    {
+      "name": "vharuun:habitat-v2",
+      "snapshots": 361,
+      "effectiveTicks": 360,
+      "endPhase": "hunt"
+    },
+    {
+      "name": "avar-kesh:v1",
+      "snapshots": 361,
+      "effectiveTicks": 360,
+      "endPhase": "hunt"
+    },
+    {
+      "name": "avar-kesh:v2",
+      "snapshots": 361,
+      "effectiveTicks": 360,
+      "endPhase": "hunt"
+    },
+    {
+      "name": "avar-kesh:tactics-v1",
+      "snapshots": 361,
+      "effectiveTicks": 360,
+      "endPhase": "hunt"
+    },
+    {
+      "name": "avar-kesh:habitat-v1",
+      "snapshots": 361,
+      "effectiveTicks": 360,
+      "endPhase": "hunt"
+    },
+    {
+      "name": "avar-kesh:habitat-v2",
+      "snapshots": 361,
+      "effectiveTicks": 360,
+      "endPhase": "hunt"
+    },
+    {
+      "name": "khar-duun:v1",
+      "snapshots": 361,
+      "effectiveTicks": 360,
+      "endPhase": "hunt"
+    },
+    {
+      "name": "khar-duun:v2",
+      "snapshots": 361,
+      "effectiveTicks": 360,
+      "endPhase": "hunt"
+    },
+    {
+      "name": "khar-duun:tactics-v1",
+      "snapshots": 361,
+      "effectiveTicks": 360,
+      "endPhase": "hunt"
+    },
+    {
+      "name": "khar-duun:habitat-v1",
+      "snapshots": 361,
+      "effectiveTicks": 360,
+      "endPhase": "hunt"
+    },
+    {
+      "name": "khar-duun:habitat-v2",
+      "snapshots": 361,
+      "effectiveTicks": 360,
+      "endPhase": "hunt"
+    },
+    {
+      "name": "iskhel:v1",
+      "snapshots": 361,
+      "effectiveTicks": 360,
+      "endPhase": "hunt"
+    },
+    {
+      "name": "iskhel:v2",
+      "snapshots": 361,
+      "effectiveTicks": 360,
+      "endPhase": "hunt"
+    },
+    {
+      "name": "iskhel:tactics-v1",
+      "snapshots": 361,
+      "effectiveTicks": 360,
+      "endPhase": "hunt"
+    },
+    {
+      "name": "iskhel:habitat-v1",
+      "snapshots": 361,
+      "effectiveTicks": 360,
+      "endPhase": "hunt"
+    },
+    {
+      "name": "iskhel:habitat-v2",
+      "snapshots": 361,
+      "effectiveTicks": 360,
+      "endPhase": "hunt"
+    },
+    {
+      "name": "vharuun:habitat-v1:branches",
+      "snapshots": 340,
+      "effectiveTicks": 337,
+      "endPhase": "hunt"
+    },
+    {
+      "name": "avar-kesh:habitat-v1:branches",
+      "snapshots": 340,
+      "effectiveTicks": 337,
+      "endPhase": "hunt"
+    },
+    {
+      "name": "vharuun:habitat-v1:corner-capture",
+      "snapshots": 258,
+      "effectiveTicks": 255,
+      "endPhase": "hunt"
+    },
+    {
+      "name": "vharuun:habitat-v1:hostile-canopy",
+      "snapshots": 506,
+      "effectiveTicks": 503,
+      "endPhase": "hunt"
+    }
+  ],
+  "comparedSnapshots": 8664,
+  "effectiveTicks": 8632,
+  "pass": true,
+  "completedAt": "2026-12-09T08:11:03.925Z",
+  "loadedModules": {
+    "baseline": 649,
+    "current": 650
+  },
+  "sourceDigests": {
+    "baseline": "3a6f38910d355f98a369a56f0bbf67e992c28412447eb07102d7775f3421e0a1",
+    "current": "6ff4a66845cdbdc0d32ddba59439f6794f8cb43d965d7925ff1c07eafec9da94"
+  }
+}

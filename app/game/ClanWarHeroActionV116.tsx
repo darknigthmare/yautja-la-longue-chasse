@@ -1,4 +1,5 @@
 "use client";
+import type { YautjaVocalFactory } from "./systems/yautjaVocalAudio";
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import ClanWarCommandOverlay from "./ClanWarCommandOverlay";
@@ -22,10 +23,11 @@ export interface WarHeroCommandReplyV116 { accepted:boolean;message:string }
 interface Props {
   run:WarHeroRunV116;targetName:string;enabled:boolean;
   onCommand:(command:WarHeroActionCommandV116)=>Promise<WarHeroCommandReplyV116>;
+  createYautjaVocalAudio?:YautjaVocalFactory;
   onSound?:(sound:GameSfxId)=>void;onMusicContext?:(context:GameMusicContext|null)=>void;
   onTerminalPendingChange?:(pending:boolean)=>void;
 }
-export default function ClanWarHeroActionV116({run,targetName,enabled,onCommand,onSound,onMusicContext,onTerminalPendingChange}:Props){
+export default function ClanWarHeroActionV116({run,targetName,enabled,onCommand,createYautjaVocalAudio,onSound,onMusicContext,onTerminalPendingChange}:Props){
   const [feedback,setFeedback]=useState("");
   const [busy,setBusy]=useState(false);
   const [dossier,setDossier]=useState<"mandat"|"equipement"|"commandes"|null>(null);
@@ -70,7 +72,7 @@ export default function ClanWarHeroActionV116({run,targetName,enabled,onCommand,
         <div><p className={styles.eyebrow}>LIAISON CONSERVÉE</p><h4>Raid suspendu</h4>
           <p>Dernier point confirmé : {Math.floor(run.elapsed)} s. Le combattant demeure affecté au même raid.</p></div>
         <button type="button" disabled={busy||!enabled} onClick={()=>void resumed()}>Reprendre le raid sauvegardé</button>
-      </div>:<RunningWarHeroV116 key={run.runId} initialRun={run} targetName={targetName} enabled={enabled&&dossier===null} onCommand={onCommand} onSound={onSound} onMusicContext={onMusicContext} onTerminalPendingChange={onTerminalPendingChange}/>}
+      </div>:<RunningWarHeroV116 createYautjaVocalAudio={createYautjaVocalAudio} key={run.runId} initialRun={run} targetName={targetName} enabled={enabled&&dossier===null} onCommand={onCommand} onSound={onSound} onMusicContext={onMusicContext} onTerminalPendingChange={onTerminalPendingChange}/>}
     {feedback&&<p className={styles.feedback} role="status">{feedback}</p>}
     <ClanWarCommandOverlay open={dossier!==null} onClose={()=>setDossier(null)} title="Mandat du relais de forge"
       eyebrow="CONSEIL DU CLAN · DOSSIER D’ACTION" kind="dialog">
@@ -132,8 +134,9 @@ export default function ClanWarHeroActionV116({run,targetName,enabled,onCommand,
     </ClanWarCommandOverlay>
   </section>;
 }
-function RunningWarHeroV116({initialRun,targetName,enabled,onCommand,onSound,onMusicContext,onTerminalPendingChange}:{
+function RunningWarHeroV116({initialRun,targetName,enabled,onCommand,createYautjaVocalAudio,onSound,onMusicContext,onTerminalPendingChange}:{
   initialRun:WarHeroRunV116;targetName:string;enabled:boolean;onCommand:Props["onCommand"];onSound:Props["onSound"];onMusicContext:Props["onMusicContext"];
+  createYautjaVocalAudio?:YautjaVocalFactory;
   onTerminalPendingChange:Props["onTerminalPendingChange"];
 }){
   // Persisted checkpoints may re-render the parent; they never restart a live canvas.
@@ -220,7 +223,7 @@ function RunningWarHeroV116({initialRun,targetName,enabled,onCommand,onSound,onM
         reducedGore={hunter.reducedGore} screenShake={hunter.screenShake} highContrastVision={hunter.highContrastVision}
         resumeSnapshot={native?.snapshot??null} resumeRetryCheckpoint={native?.retryCheckpoint??null}
         onPersistHunt={payload=>checkpoint(payload,false)} onSuspendHunt={payload=>checkpoint(payload,true)}
-        onInvalidateHunt={death} onFinish={finish} onAbort={finish} onSound={onSound} onMusicContext={onMusicContext}
+        createYautjaVocalAudio={createYautjaVocalAudio} onInvalidateHunt={death} onFinish={finish} onAbort={finish} onSound={onSound} onMusicContext={onMusicContext}
         onResumeFailure={()=>{terminal.current=true;setHalted(true);setFeedback("Le moteur refuse cette reprise. Le point reste conservé ; clos le raid par un repli depuis le commandement.");}}/>
     {feedback&&<p className={styles.feedback} role="status">{feedback}</p>}
   </div>;

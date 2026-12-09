@@ -1,0 +1,20 @@
+✔ the actual cloak block reuses automatic shadows only after hiding groups with no visible caster (3.026739ms)
+✔ a visible shadow-casting accessory retains automatic updates for both real render calls (0.817051ms)
+✔ an initially frozen shadow policy stays frozen while its explicit update request remains available (0.585489ms)
+✔ explicit update requests survive the optimization and the following image starts with the restored policy (0.657653ms)
+✔ a background render exception restores visibility, sampler, framebuffer and shadow policy (1.153477ms)
+✔ a final render exception restores visibility, sampler, framebuffer and shadow policy (0.463061ms)
+✔ without a visible refracting native actor, all observer visions retain the single final pass (0.997167ms)
+✔ production marker stays technological through repeated material traversal and returns its authored colour (56.351163ms)
+✔ production marker respects an explicit material override on its next frame (38.840165ms)
+✔ production vehicle updates stopped to moving to stopped on the same materials without losing its custom paint (35.47999ms)
+✔ production scene leaves terrain and vegetation cold while updating nearby technological markers (27.947761ms)
+✔ production native attachment receives each observer vision and keeps the spectral canvas outside the second material conversion (14.239531ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1504.884368

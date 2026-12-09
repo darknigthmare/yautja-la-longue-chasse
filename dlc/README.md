@@ -1,5 +1,42 @@
 # DLC conservés — sources et provenance
 
+## THE PIT
+
+Le jeu de base comprend trente rivaux de campagne. Le joueur peut les affronter avec son propre Yautja, depuis les slums jusqu’au titre de champion. Les 201 packs supplémentaires comprennent notamment Arid Ermit Yautja et Yautja Mutated. [Carrière du monde natal](../docs/the-pit/CARRIERE_DE_L_ARENE.md) · [Packs et installation](the-pit/README.md)
+
+## Dernières livraisons raccordées — 4 décembre 2026
+
+La [récupération du 4 décembre](INTEGRATION_20261204.md) sélectionne la dernière
+livraison disponible par famille, extrait les éléments manquants et réutilise
+ceux déjà présents. Elle ne réimporte pas les anciennes releases.
+
+| Contenu | Livraison retenue | Accès dans le jeu |
+| --- | --- | --- |
+| Predator 1987 | 0.3.0 | Mausolée, Premières galeries, édition locale/PC |
+| Predator 2 | 0.3.0 | Mausolée, Premières galeries, édition locale/PC |
+| Jim Hopper | 0.5.0 | Mausolée, Premières galeries, seconde alcôve, édition locale/PC |
+| AVP 2004 | 0.5.0 | Mausolée, Grandes Chasses, édition locale/PC |
+| AVPR / Wolf | 0.7.0-candidate.1 | Mausolée, Grandes Chasses, édition locale/PC |
+| The Predator 2018 | 0.5.0-candidate.1 | Mausolée, Grandes Chasses, édition locale/PC |
+| Killer of Killers | 0.5.0 | Mausolée, Grandes Chasses, seconde alcôve, édition locale/PC |
+| [THE PIT](the-pit/README.md) | Pack V1, 18 packs | Options & parcours → Packs THE PIT ; collection de stages |
+| Le Serment des Trois Cendres | Dernière archive livrée, révision 3 | Vaisseau/Warp et Archives & chroniques |
+| Customisation LOT07, Homeworld, trophées et références PIT | Quatre packs de sources courants, 378 fiches | Archives → Sprites : quatre raccourcis de consultation |
+
+`npm run dlc:prepare` prépare les lecteurs locaux et les descripteurs des packs
+THE PIT. Les hooks de développement, de build local et de build desktop
+l'appellent automatiquement. Le build hébergé conserve la politique existante
+des campagnes locales/PC et prépare THE PIT. Prey V0.6 et Badlands restent raccordés.
+
+Les sections suivantes décrivent les récupérations **historiques**. Leurs anciens
+statuts « sources uniquement » ne décrivent pas les nouveaux lecteurs préparés.
+
+## Chronique jouable du convoi de Sa’ren
+
+[Le Serment des Trois Cendres](../docs/campagne/LE_SERMENT_DES_TROIS_CENDRES.md) se lance depuis le module Warp du vaisseau ou depuis **Archives & chroniques** au menu principal. La [version autonome](../public/dlc/serment-des-trois-cendres/index.html) fonctionne aussi après téléchargement.
+
+## Archives historiques
+
 Les sous-dossiers conservent les prototypes et livraisons historiques retrouvés dans les discussions du projet. La présence d'un paquet dans Git ne l'active pas dans la campagne Yautja.
 
 | Dossier | Version conservée | État de cette récupération |

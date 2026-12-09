@@ -1,0 +1,12 @@
+[
+  {
+    "id": "series03-gold-trophy-red-cape",
+    "source": "production/user-variants-series03/generated/series03-gold-trophy-red-cape-body-before-mesh-removal.png",
+    "sha256": "24d31c8ca9e7210408e585e454587c56899086d2de7a7c652aefac85e387796b"
+  },
+  {
+    "id": "series03-xeno-ribbed-hybrid",
+    "source": "production/user-variants-series03/generated/series03-xeno-ribbed-hybrid-body-before-mesh-removal.png",
+    "sha256": "330a2604d8655cf1db6bca9a37a38437b67374e0d8d0e8f90679d6c7dc650b59"
+  }
+]

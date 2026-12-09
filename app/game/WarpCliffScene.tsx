@@ -3,6 +3,7 @@
 import { useState } from "react";
 import type { SaveGame } from "./types";
 import { WarpWalker } from "./WarpCommonSceneR2";
+import { WarpHazardsV207, useWarpRealtimeV207 } from "./WarpRealtimeV207";
 import { cliffView, W01_CLIFF, W01_CLIFF_ART, W01_RESPONSES, type CliffAction, type WarpCliffRecord } from "./systems/warpCliffW01";
 import styles from "./WarpFjordScene.module.css";
 
@@ -46,10 +47,12 @@ export default function WarpCliffScene({ identity, record, onAction }: {
   const pose = trial.threat ? championPoses[trial.threat] : "ready";
   const [at, setAt] = useState(trial.checkpoint);
   const [facing, setFacing] = useState<-1 | 1>(trial.phase === "return" || trial.phase === "retreat" ? -1 : 1);
+  const realtimeV207 = useWarpRealtimeV207("cliff", at, false, cell => setAt(cell));
   const limit = trial.phase === "tracks" ? W01_CLIFF.tracks : trial.phase === "shelter" ? W01_CLIFF.ridge
     : trial.phase === "clasp" || trial.phase === "return" ? W01_CLIFF.clasp : W01_CLIFF.duel;
   const goal = goals.find(entry => entry.kind === trial.phase);
   const move = (delta: -1 | 1) => {
+    if (!realtimeV207.gate(at, at + delta)) return;
     if (at + delta < 0 || at + delta > limit) return;
     setFacing(delta);
     setAt(previous => Math.min(limit, Math.max(0, previous + delta)));
@@ -70,7 +73,8 @@ export default function WarpCliffScene({ identity, record, onAction }: {
       <div className={styles.track} aria-hidden="true" style={{ left: left(0), right: "calc(100% - " + left(limit) + ")", bottom: "16%" }} />
       {posts.filter(post => post.at <= limit).map(post => <span key={post.at} className={styles.landmark} data-near={post.at === at}
         style={{ left: left(post.at), bottom: "6%" }}>{post.text}</span>)}
-      <WarpWalker identity={identity} position={at} facing={facing} limit={viewLimit} floor="16%" inset={10} />
+      <WarpHazardsV207 sceneKey="cliff" limit={viewLimit} inset={10} floor="16%" clock={realtimeV207.clock} alert={realtimeV207.alert} airborne={realtimeV207.airborne} notice={realtimeV207.notice} onJump={realtimeV207.jump} />
+      <WarpWalker airborne={realtimeV207.airborne} identity={identity} position={at} facing={facing} limit={viewLimit} floor="16%" inset={10} />
       <div className={styles.cliffChampion} aria-hidden="true" style={{ left: left(12.4) }}>
         <span key={trial.phase + ":" + trial.total + ":" + trial.errors} className={styles.cliffChampionPose}
           data-cliff-champion={pose} style={{ backgroundImage: "url(" + W01_CLIFF_ART[pose] + ")" }} />

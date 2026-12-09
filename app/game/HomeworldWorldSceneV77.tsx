@@ -92,10 +92,10 @@ export default memo(function HomeworldWorldSceneV77({actor,levelId,elevation=hom
  return <>
   <HomeworldPublicLifeV112 levelId={levelId} camera={camera} seconds={seconds} reducedMotion={reducedMotion} transit={transit}/>
   {archivePlaqueV109&&<HomeworldArchivePlaqueWorldV111 levelId={levelId} ledger={archivePlaqueV109} seconds={seconds} archivistActiveV111={archivistActiveV111} archivistPausedV111={archivistPausedV111} archivistSequenceV111={archivistSequenceV111} reducedMotionV111={reducedMotion}/>}
-  {cargoV108&&<HomeworldCargoWorldV108 levelId={levelId} ledger={cargoV108} seconds={seconds}/>}
+  {cargoV108&&<HomeworldCargoWorldV108 reducedMotion={reducedMotion} levelId={levelId} ledger={cargoV108} seconds={seconds}/>}
   {comparisonV107&&<HomeworldArchiveComparisonWorldV107 levelId={levelId} ledger={comparisonV107}/>}
-  {archiveV106&&<HomeworldArchiveWorldV106 levelId={levelId} seconds={seconds} ledger={archiveV106} active={archiveActiveV106}/>}
-  <HomeworldCartographerV104 levelId={levelId} seconds={seconds} active={activeCartographyV104}/>
+  {archiveV106&&<HomeworldArchiveWorldV106 reducedMotion={reducedMotion} levelId={levelId} seconds={seconds} ledger={archiveV106} active={archiveActiveV106}/>}
+  <HomeworldCartographerV104 reducedMotion={reducedMotion} levelId={levelId} seconds={seconds} active={activeCartographyV104}/>
   {cartographyHighPointV105&&levelId==='+1'&&(()=>{const p=homeworldProjectGroundV64(HOMEWORLD_CARTOGRAPHY_V105.highPoint,homeworldLevelV77('+1').elevation);return <span data-homeworld-high-point-v105 style={{position:'absolute',left:p.x-64,top:p.y-30,width:128,height:60,border:'2px dashed #dcc68d',borderRadius:'50%',background:'#dcc68d18',pointerEvents:'none',zIndex:depth('+1',HOMEWORLD_CARTOGRAPHY_V105.highPoint.y)}}><span style={{position:'absolute',left:-48,top:-48,width:220,textAlign:'center',color:'#f4e1b3',background:'#12211fe8',padding:8,borderRadius:5,fontSize:13}}>Point d’observation du viaduc</span></span>;})()}
   <HomeworldBackdropV81 camera={camera} levelId={levelId} elevation={elevation} paintedLevels={paintedLevels} seconds={seconds} reducedMotion={reducedMotion}/>
   <HomeworldLavaSceneV77 actor={actor} skiffActive={skiffActive} skiffPoint={actor} floor={levelId} camera={camera} seconds={seconds} reducedMotion={reducedMotion}/>
@@ -188,7 +188,7 @@ export default memo(function HomeworldWorldSceneV77({actor,levelId,elevation=hom
   {HOMEWORLD_POINTS_V77.filter(p=>painted(p.levelId)&&!HOMEWORLD_INTERIOR_POINT_IDS_V64.has(p.id)).map(point=>{
    const z=homeworldLevelV77(point.levelId).elevation,p=homeworldProjectGroundV64(point,z);
    if(!visible({left:p.x-100,top:p.y-160,width:200,height:190},camera))return null;
-   return <div key={point.id} data-world-point-v77={point.id} data-world-level-v77={point.levelId} style={{position:'absolute',inset:0,pointerEvents:'none',transform:`translateY(${-z}px)`,zIndex:depth(point.levelId,point.y)}}><HomeworldPointVisualV64 point={point} active={point.id===activePointId&&point.levelId===levelId} youthWelcome={youthWelcome}/></div>;
+   return <div key={point.id} data-world-point-v77={point.id} data-world-level-v77={point.levelId} style={{position:'absolute',inset:0,pointerEvents:'none',transform:`translateY(${-z}px)`,zIndex:depth(point.levelId,point.y)}}><HomeworldPointVisualV64 seconds={seconds} reducedMotion={reducedMotion} point={point} active={point.id===activePointId&&point.levelId===levelId} youthWelcome={youthWelcome}/></div>;
   })}
   {residentPoses.map(({resident,pose})=>{
    const p=homeworldProjectGroundV64(pose,homeworldLevelV77(resident.levelId).elevation);

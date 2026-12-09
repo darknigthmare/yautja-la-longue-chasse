@@ -6,12 +6,12 @@ import ts from "typescript";
 import { build } from "esbuild";
 import { stepHuntPlasmaLock } from "../app/game/systems/huntPlasmaTargeting.ts";
 import { huntStructuralBarrierV94 } from "../app/game/systems/huntStructuralBarrierV94.ts";
-import { sweptProjectileImpactTime } from "../app/game/systems/huntSystems.ts";
+import { hunterWeaponChargeRatio, hunterWeaponUsesHandAim, hunterWeaponUsesWristAim, sweptProjectileImpactTime } from "../app/game/systems/huntSystems.ts";
 
-const jumpBundle = await build({ stdin: { contents: 'export { freshJumpAssistState } from "./app/game/systems/jumpAssist"; export { OSERIS_VERTICAL_BOUNDS, PILOT_MISSION_ID } from "./app/game/systems/metroidvaniaPilot"; export { DEFAULT_HUNT_GAMEPAD_V112 } from "./app/game/systems/huntAccessibilityV112"; export { houndStickOrderV147 } from "./app/game/systems/huntingHoundsV147";', resolveDir: process.cwd(), loader: "ts" }, bundle: true, write: false, format: "cjs", platform: "node" });
+const jumpBundle = await build({ stdin: { contents: 'export * from "./app/game/producedArsenal"; export * from "./app/game/userHunterVariants"; export * from "./app/game/hunterRig"; export { interruptPredatorLeap } from "./app/game/systems/predatorLeapHunt"; export { freshJumpAssistState } from "./app/game/systems/jumpAssist"; export { OSERIS_VERTICAL_BOUNDS, PILOT_MISSION_ID } from "./app/game/systems/metroidvaniaPilot"; export { DEFAULT_HUNT_GAMEPAD_V112 } from "./app/game/systems/huntAccessibilityV112"; export { houndStickOrderV147 } from "./app/game/systems/huntingHoundsV147"; export { WEAPON_BY_ID } from "./app/game/data"; export { resolveWeaponModelAttack, resolveWeaponModelGameplay, weaponModelChargeRatio } from "./app/game/systems/weaponModelGameplay"; export { effectiveWeaponStats } from "./app/game/systems/arsenal";', resolveDir: process.cwd(), loader: "ts" }, bundle: true, write: false, format: "cjs", platform: "node" });
 const jumpModule = { exports: {} };
 runInNewContext(jumpBundle.outputFiles[0].text, { module: jumpModule, exports: jumpModule.exports });
-const { freshJumpAssistState, OSERIS_VERTICAL_BOUNDS, PILOT_MISSION_ID, DEFAULT_HUNT_GAMEPAD_V112, houndStickOrderV147 } = jumpModule.exports;
+const { freshJumpAssistState, OSERIS_VERTICAL_BOUNDS, PILOT_MISSION_ID, DEFAULT_HUNT_GAMEPAD_V112, houndStickOrderV147, WEAPON_BY_ID } = jumpModule.exports;
 
 const source = await readFile(new URL("../app/game/HuntCanvas.tsx", import.meta.url), "utf8");
 const ast = ts.createSourceFile("HuntCanvas.tsx", source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
@@ -33,8 +33,18 @@ function fixture() {
   // These input-only states have no insertion; use the actual pod guard when
   // stepGame checks a terminal phase instead of replacing it with a no-op.
   const updateHuntPodRecovery = runtimeFunction("updateHuntPodRecovery", {});
-  const step = runtimeFunction("stepGame", { freshJumpAssistState, updateHuntPodRecovery, pollGamepad: poll, consume: (hub, action) => hub.pressed.delete(action), announce: (_state, message) => messages.push(message) });
-  return { pad, primary, pads, document, navigator, input, poll: () => poll(input), messages, step: state => step(state, {}, {}, {}, {}, "hunter", input, 1 / 60, () => {}) };
+  const dependencies = { ...jumpModule.exports, freshJumpAssistState, updateHuntPodRecovery,
+    boardingNativeHuntLifecycleV14: new WeakMap(), pollGamepad: poll,
+    consume: (hub, action) => hub.pressed.delete(action), announce: (_state, message) => messages.push(message) };
+  for (const name of ["clearHuntScoutTargetV4", "interruptPlayerWeapons", "stepHuntSimulation"])
+    dependencies[name] = runtimeFunction(name, dependencies);
+  const step = runtimeFunction("stepGame", dependencies);
+  return { pad, primary, pads, document, navigator, input, poll: () => poll(input), messages, step: state => {
+    // Paused/terminal input fixtures retain the native weapon-interruption
+    // fields. They have no boarding lifecycle or active weapon mechanism.
+    state.player ??= { weaponChargeSeconds: 0 }; state.projectiles ??= [];
+    return step(state, {}, {}, {}, {}, "hunter", input, 1 / 60, () => {});
+  } };
 }
 
 test("a connected pad outside slot zero controls the hunt and keeps its slot", () => {
@@ -177,15 +187,30 @@ test("pause and death dialogs can move focus and activate a button entirely from
 
 
 test("controller aim ignores a stale mouse position while pointer aim remains precise", () => {
+  const bind = jumpModule.exports.solveHunterRig({ pose: "idle", phase: 0, facing: 1, aimAngle: 0 });
+  const nativeAim = { ...jumpModule.exports, hunterWeaponUsesWristAim, HUNTER_BIND_FRAME: bind };
+  const hunterWeaponProjectileOrigin = runtimeFunction("hunterWeaponProjectileOrigin", nativeAim);
+  const hunterModelUsesWristAimV275 = runtimeFunction("hunterModelUsesWristAimV275", nativeAim);
+  const wristCannonActionBlocked = runtimeFunction("wristCannonActionBlocked", {});
+  const wristCannonAimAngle = runtimeFunction("wristCannonAimAngle", { wristCannonActionBlocked });
   const updateAim = runtimeFunction("updateAimState", {
     isHeld: (input, action) => input.keyboardHeld.has(action) || input.gamepadHeld.has(action),
     equippedWeapon: () => ({ id: "plasma-caster" }), selectedHandWeapon: () => null,
-    solvePlayerRigFrame: () => ({ anchors: { muzzle: { x: 0, y: 50 } } }),
+    solvePlayerRigFrame: () => ({ ...bind, anchors: { ...bind.anchors, muzzle: { x: 0, y: 50 } } }),
     distance: (a, b) => Math.hypot(a.x - b.x, a.y - b.y),
     clamp: (n, min, max) => Math.max(min, Math.min(max, n)), VIEW_HEIGHT: 720,
     PILOT_MISSION_ID, OSERIS_VERTICAL_BOUNDS,
-    effectiveWeaponStats: () => ({ rangePx: 820 }),
+    // Keep this aim fixture's declared range, with real charge/energy stats.
+    effectiveWeaponStats: (weaponId, level) => ({ ...jumpModule.exports.effectiveWeaponStats(weaponId, level), rangePx: 820 }),
+    selectedProducedArsenal: jumpModule.exports.selectedProducedArsenal,
+    resolveWeaponModelAttack: jumpModule.exports.resolveWeaponModelAttack,
+    resolveWeaponModelGameplay: jumpModule.exports.resolveWeaponModelGameplay,
+    weaponModelChargeRatio: jumpModule.exports.weaponModelChargeRatio,
+    hunterModelUsesWristAimV275, wristCannonAimAngle,
+    WEAPON_BY_ID, hunterWeaponChargeRatio, hunterWeaponUsesHandAim, hunterWeaponUsesWristAim,
     stepHuntPlasmaLock, huntStructuralBarrierV94, sweptProjectileImpactTime,
+    hunterWeaponProjectileOrigin, producedArsenalVisualFor: jumpModule.exports.producedArsenalVisualFor,
+    hunterInitialMaskState: runtimeFunction("hunterInitialMaskState", nativeAim),
   });
   const input = { keyboardHeld: new Set(["aim"]), gamepadHeld: new Set(), pointerScreen: { x: 100, y: 100 } };
   const state = { player: { aiming: false, maskOn: true, activeWeaponSlot: 1, weaponCooldown: 0, weaponChargeSeconds: 0, aimPoint: { x: 0, y: 0 }, facing: 1 }, cameraX: 0, cameraY: 0, world: { width: 8400, floorY: 624, missionId: "ice-cryostalker", platforms: [], covers: [] }, boss: { active: false }, enemies: [{ id: "active-prey", x: 600, y: 30, width: 40, height: 40, alive: true, active: true }] };

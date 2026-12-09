@@ -17,7 +17,7 @@ export const HUNTER_PIECE_IDS_V146 = [
   "skin", "skin-pattern", "eyes", "mandibles", "scars", "warpaint",
   "dreads", "jewelry", "biomask",
   "chest", "shoulder", "belt", "thigh", "knee", "shin", "shin-far", "bracer", "fishnet",
-  "gauntlet", "wristblades", "caster", "cape", "trophies", "weapons",
+  "gauntlet", "wristblades", "caster", "cape", "trophies", "weapons", "gear",
 ] as const;
 export type HunterPieceIdV146 = (typeof HUNTER_PIECE_IDS_V146)[number];
 
@@ -63,6 +63,7 @@ export const HUNTER_PIECES_V146: readonly HunterPieceDefinitionV146[] = Object.f
   { id: "cape", label: "Cape", group: "equipement", channel: null, zones: z("Étoffe", "Doublure", "Franges ou chaîne"), light: null },
   { id: "trophies", label: "Trophées portés", group: "equipement", channel: null, zones: z("Patine de l'os", "Liens", null), light: null },
   { id: "weapons", label: "Armes", group: "equipement", channel: null, zones: z("Corps de l'arme", "Poignée", "Gravures"), light: "Plasma, énergie" },
+  { id: "gear", label: "Équipement de ceinture", group: "equipement", channel: "armor", zones: z("Boîtier", "Attaches", "Repères"), light: null },
 ] satisfies HunterPieceDefinitionV146[]);
 
 export function hunterPieceV146(id: HunterPieceIdV146): HunterPieceDefinitionV146 {

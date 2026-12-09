@@ -1,5 +1,7 @@
 # SYS-16 — Chronologie vivante — personnages, époques et héritage
 
+**Approfondissement R4 — 8 décembre 2026 :** [chapitre détaillé](SYS16-CHRONOLOGIE-DEPARTS-HERITIERS-R4-20261208.md) et [raccords carrière/rangs/époques](LOT-PARALLELE-SYS14-SYS15-SYS16-R4-20261208.md). Quatre parcours originaux en six phases, douze tâches et douze recettes de vérification complètent cette fiche. Les audits distinguent code inspecté, rapports de branches non fusionnées et conception à produire.
+
 **Avenant de la bible de campagne — 7 décembre 2026. Statut : CONCEPTION DÉTAILLÉE / non livré en jeu par cet avenant.**
 
 > **Périmètre et priorité.** Le temps de la campagne doit réellement influer sur les personnages, les événements, les vaisseaux et les opportunités, sans réécrire la destinée des œuvres ni mélanger réinterprétation et continuité principale.

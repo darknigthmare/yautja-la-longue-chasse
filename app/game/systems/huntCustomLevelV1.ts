@@ -1,5 +1,10 @@
 import { ecologyV8EnemyForId } from "../ecologyV8";
+import { trophyWallCreatureRigV6 } from "../trophyWallCreatureV6";
+import { shipElevatorSpecValidV8 } from "./shipElevatorCabinV8";
+import { validateShipInteriorPlanV5, type ShipInteriorPlanV5 } from "./shipInteriorPlanV5";
 import type { BiomeId, ExplorationProgress, MissionId } from "../types";
+import { validateHuntAuthoredSceneV1, validateHuntCustomRestrictionsV1,
+  type HuntAuthoredSceneV1, type HuntCustomRestrictionsV1 } from './huntAuthoredObjectivesV1';
 import { applyExplorationWorld } from "./explorationRegions";
 import {
   WORLD_BLUEPRINTS_BY_BIOME,
@@ -169,7 +174,7 @@ export interface HuntCustomTerrainV1 {
 
 /** Every terrain primitive kind (V1.2), in the order the Homeworld regions asked for them. */
 export const HUNT_TERRAIN_PRIMITIVE_KINDS_V1 = [
-  "lava-flow", "sinking-sand", "wind-gust-zone", "rising-tide", "steam-updraft", "sealed-door", "pressure-plate",
+  "lava-flow", "sinking-sand", "wind-gust-zone", "vacuum-leak", "ship-gravlift", "ship-cabin-lift", "rising-tide", "steam-updraft", "sealed-door", "pressure-plate",
   "rope-bridge", "low-ceiling", "dune-slope", "canopy-sway", "mud-depth-floor", "swim-channel", "tide-pool",
   "pillar-column", "enclosure-gate", "observation-glass",
 ] as const;
@@ -199,6 +204,14 @@ export type HuntTerrainPrimitiveV1 =
   | HuntTerrainSpanV1 & { kind: "mud-depth-floor"; depth: number }
   /** Gusts pushing at `force` px/s (−600…600, sign = direction) during the cycle's active window. */
   | HuntTerrainSpanV1 & { kind: "wind-gust-zone"; force: number; cycle: HuntTerrainCycleV1 }
+  /** Boarding: intermittent hull breach. Airflow pushes, integrity drains, then a real floor plate seals the leak. */
+  | HuntTerrainSpanV1 & { kind: "vacuum-leak"; height: number; force: number; damagePerSecond: number;
+      cycle: HuntTerrainCycleV1; sealPlateId: string }
+  /** Boarding: active vertical grav-lift, physically raising the hunter to a reachable upper gantry. */
+  | HuntTerrainSpanV1 & { kind: "ship-gravlift"; height: number; lift: number; cycle: HuntTerrainCycleV1 }
+  /** Physical ship elevator: a carried platform with a lower stop, upper stop, travel and dwells. */
+  | HuntTerrainSpanV1 & { kind: "ship-cabin-lift"; rise: number;
+      periodSeconds: number; travelSeconds: number; dwellSeconds: number; phase?: number }
   /** Water rising from `lowDepth` to `highDepth` px (0–200) and back over `periodSeconds`; may drown at high water. */
   | HuntTerrainSpanV1 & { kind: "rising-tide"; lowDepth: number; highDepth: number; periodSeconds: number; damagePerSecond?: number }
   /** Shallow rock pool, depth 12–60 px: slower walk. */
@@ -304,6 +317,10 @@ export interface HuntCustomLevelV1 {
   id: string;
   world: WorldBlueprint;
   backdrop?: HuntCustomBackdropV1;
+  /** V5 ship-specific fixtures and rooms; WorldBlueprint owns collisions. */
+  shipInterior?: ShipInteriorPlanV5;
+  /** An ORIGINAL full-body articulated analogue (not a canon film species). */
+  skullAnalogueV6?: { skullId: string };
   roster?: HuntCustomRosterV1;
   text?: HuntCustomTextV1;
   materials?: HuntCustomMaterialsV1;
@@ -312,6 +329,10 @@ export interface HuntCustomLevelV1 {
   bossMotion?: HuntCustomBossMotionV1;
   /** Mounted sections (V1.2): a rider and the zones it may be ridden in. */
   mounts?: HuntCustomMountsV1;
+  /** Exact placed actors and spatial objectives; no automatic ecology waves. */
+  authoredScene?: HuntAuthoredSceneV1;
+  /** Optional historical/mission capability limits, enforced at native inputs. */
+  restrictions?: HuntCustomRestrictionsV1;
 }
 
 /** The recruited mount that carries the hunter in a level's mount zones (see homeworldHuntMountV1.ts). */
@@ -475,6 +496,9 @@ const PRIMITIVE_FIELDS: Readonly<Record<HuntTerrainPrimitiveKindV1, Readonly<Rec
   "sinking-sand": { sinkPerSecond: [10, 120], maxSink: [16, 60] },
   "mud-depth-floor": { depth: [0.1, 1] },
   "wind-gust-zone": { force: [-600, 600] },
+  "vacuum-leak": { height: [120, 420], force: [-600, 600], damagePerSecond: [1, 40] },
+  "ship-gravlift": { height: [180, 600], lift: [200, 1000] },
+  "ship-cabin-lift": { rise: [100, 440], periodSeconds: [8, 36], travelSeconds: [1.5, 10], dwellSeconds: [1, 8] },
   "rising-tide": { lowDepth: [0, 200], highDepth: [20, 200], periodSeconds: [6, 90] },
   "tide-pool": { depth: [12, 60] },
   "swim-channel": { depth: [60, 260] },
@@ -495,6 +519,7 @@ const FLOOR_PRIMITIVES: readonly string[] = ["lava-flow", "sinking-sand", "mud-d
 /** Width bounds per kind (default 40 to the world width). */
 const PRIMITIVE_WIDTHS: Partial<Record<HuntTerrainPrimitiveKindV1, readonly [number, number]>> = {
   "sealed-door": [16, 80], "enclosure-gate": [16, 80], "pressure-plate": [30, 200],
+  "ship-cabin-lift": [60, 220],
   "observation-glass": [16, 160], "pillar-column": [30, 160],
 };
 
@@ -530,8 +555,12 @@ function terrainPrimitiveErrors(value: unknown, world: WorldBlueprint): string[]
       ? !finiteIn(primitive.y, kind === "rope-bridge" ? world.floorY - 260 : ceilingTop, kind === "rope-bridge" ? world.floorY : floorTop)
       : !finiteIn(primitive[key], min, max));
     if (bad) { errors.push(`${at}: ${bad[0]} is out of range`); continue; }
-    if (kind === "wind-gust-zone" && (primitive.force === 0 || !cycleOk(primitive.cycle))) errors.push(`${at}: needs a non-zero force and a cycle`);
-    if ((kind === "lava-flow" || kind === "steam-updraft") && primitive.cycle !== undefined && !cycleOk(primitive.cycle)) errors.push(`${at}: cycle is malformed`);
+    if (kind === "ship-cabin-lift" && (!shipElevatorSpecValidV8(primitive as unknown as {
+      rise:number;periodSeconds:number;travelSeconds:number;dwellSeconds:number;phase?:number;
+    }) || (primitive.rise as number) > world.floorY - (world.minY ?? 0) - 165))
+      errors.push(`${at}: invalid two-stop travel cycle or unreachable upper level`);
+    if ((kind === "wind-gust-zone" || kind === "vacuum-leak") && (primitive.force === 0 || !cycleOk(primitive.cycle))) errors.push(`${at}: needs a non-zero force and a cycle`);
+    if ((kind === "lava-flow" || kind === "steam-updraft" || kind === "ship-gravlift") && primitive.cycle !== undefined && !cycleOk(primitive.cycle)) errors.push(`${at}: cycle is malformed`);
     if (kind === "rising-tide" && !((primitive.highDepth as number) > (primitive.lowDepth as number))) errors.push(`${at}: highDepth must exceed lowDepth`);
     if ((kind === "sinking-sand" || kind === "rising-tide") && primitive.damagePerSecond !== undefined && !finiteIn(primitive.damagePerSecond, 0, 40)) {
       errors.push(`${at}: damagePerSecond is out of range`);
@@ -552,6 +581,16 @@ function terrainPrimitiveErrors(value: unknown, world: WorldBlueprint): string[]
         errors.push(`${at}: a ledge under it leaves no headroom`);
       }
     }
+  }
+  // Vacuum leaks require an actual repair pad after the breach; activating it
+  // stops damage/airflow for the rest of the encounter (recorded in terrain state).
+  for (const primitive of value) {
+    if (!isRecord(primitive) || primitive.kind !== "vacuum-leak") continue;
+    const pad = value.find((other) => isRecord(other) &&
+      other.kind === "pressure-plate" && other.id === primitive.sealPlateId);
+    if (!isRecord(pad) || !finiteIn(pad.x, 0, world.width) ||
+        (pad.x as number) < (primitive.x as number) + (primitive.width as number))
+      errors.push("vacuum-leak/" + String(primitive.id) + ": needs repair pad after leak");
   }
   // Plates: every door names a plate that lies wholly before it (the hunter comes from the spawn side).
   for (const primitive of value) {
@@ -694,7 +733,24 @@ export function validateHuntCustomLevelV1(
       }
     }
   }
-  errors.push(...rosterErrors(level.roster, host), ...textErrors(level.text), ...materialsErrors(level.materials));
+  errors.push(...rosterErrors(level.roster, host), ...textErrors(level.text), ...materialsErrors(level.materials),
+    ...validateHuntCustomRestrictionsV1(level.restrictions));
+  // This validator receives untrusted unknown JSON, so the declared TS
+  // blueprint type cannot be assumed before the basic array shape is checked.
+  const interior = level.shipInterior;
+  if (interior !== undefined) {
+    if (!isRecord(interior) || !Array.isArray(interior.rooms) ||
+        !Array.isArray(interior.fixtures) || !Array.isArray(interior.doorways) ||
+        !interior.rooms.every(isRecord) || !interior.fixtures.every(isRecord) ||
+        !interior.doorways.every(isRecord))
+      errors.push("shipInterior requires real room, fixture and doorway arrays");
+    else errors.push(...validateShipInteriorPlanV5(interior as unknown as ShipInteriorPlanV5));
+  }
+  if (level.skullAnalogueV6 && (!isRecord(level.skullAnalogueV6) ||
+      Object.keys(level.skullAnalogueV6).length !== 1 ||
+      typeof level.skullAnalogueV6.skullId !== "string" ||
+      !trophyWallCreatureRigV6(level.skullAnalogueV6.skullId)))
+    errors.push("skullAnalogueV6 must reference a valid original living analogue");
   const raw = level.world;
   if (!isRecord(raw) || !isRecord(raw.spawn) || !isRecord(raw.extraction) ||
     !isRecord(raw.bossArena) || !isRecord(raw.wind) ||
@@ -704,6 +760,8 @@ export function validateHuntCustomLevelV1(
     return errors;
   }
   const world = raw as unknown as WorldBlueprint;
+  if (isRecord(interior) && typeof interior.width === "number" && interior.width !== world.width)
+    errors.push("shipInterior width must match physical WorldBlueprint width");
   // HuntCanvas reads the track surface under the hunter every frame; an empty list crashes its first step.
   if (world.surfaces.length === 0) errors.push("world needs at least one track surface covering the deck");
   if (world.climbables.some((climbable) => !Array.isArray(climbable.dismounts)) ||
@@ -740,6 +798,18 @@ export function validateHuntCustomLevelV1(
   if (errors.length > 0) return errors;
   errors.push(...extensionErrors(level, world));
   errors.push(...mountsErrors(level.mounts, world));
+  const authoredErrors = validateHuntAuthoredSceneV1(level.authoredScene, world);
+  errors.push(...authoredErrors);
+  if (level.authoredScene !== undefined && authoredErrors.length === 0) {
+    const scene = level.authoredScene as unknown as HuntAuthoredSceneV1;
+    const terrain = level.terrain as HuntCustomTerrainV1 | undefined;
+    const gateIds = new Set((terrain?.primitives ?? []).filter(item => item.kind === 'sealed-door').map(item => item.id));
+    for (const objective of scene.objectives) for (const site of objective.sites)
+      if (site.opensGateIds?.some(id => !gateIds.has(id))) errors.push(`authored site ${site.id} names an absent gate`);
+    const escort = level.escort as HuntCustomEscortV1 | undefined;
+    if ((scene.escortStartsAfter || scene.objectives.some(objective => objective.action === 'escort')) && !escort?.convoy)
+      errors.push('authored escort objectives require a real convoy');
+  }
 
   const campaignIds = campaignGeometryIds();
   for (const feature of [...world.platforms, ...world.climbables, ...world.hazards,
@@ -907,7 +977,16 @@ export function huntCustomLevelFingerprintV1(level: HuntCustomLevelV1): string {
   // V1.1 gameplay extensions join the identity only when present, so older levels keep their fingerprint.
   const extensions = [level.terrain, level.escort, level.bossMotion].some((value) => value !== undefined)
     ? `\n${stableJson({ terrain: level.terrain, escort: level.escort, bossMotion: level.bossMotion })}` : "";
-  const text = `${level.id}\n${stableJson(geometry)}${extensions}`;
+  // V5 visuals/compartments join the identity ONLY when present: existing
+  // campaign/V1.1 fingerprints and suspended-hunt receipts stay stable.
+  const interiorExtension = level.shipInterior
+    ? `\n${stableJson({ shipInterior: level.shipInterior })}` : "";
+  const skullExtension = level.skullAnalogueV6
+    ? `\n${stableJson({ skullAnalogueV6: level.skullAnalogueV6 })}` : "";
+  // Absent extensions add no bytes: legacy saved level fingerprints stay exact.
+  const authoredExtension = level.authoredScene || level.restrictions
+    ? `\n${stableJson({ authoredScene: level.authoredScene, restrictions: level.restrictions })}` : '';
+  const text = `${level.id}\n${stableJson(geometry)}${extensions}${interiorExtension}${skullExtension}${authoredExtension}`;
   let a = 0x811c9dc5, b = 0x01000193;
   for (let index = 0; index < text.length; index += 1) {
     const code = text.charCodeAt(index);

@@ -7,6 +7,7 @@
  * Hunter/Scout/Berserker, DLC characters, cybernetics or NECA figures as species.
  */
 import type { HunterAppearance, HunterBodyMorphId } from "./types";
+import { hunterBuildAllowedV180 } from "./hunterCustomizationV180";
 
 const S = {
   base: "https://blog.playstation.com/2020/03/24/predator-hunting-grounds-trial-weekend-overview/",
@@ -101,8 +102,19 @@ export function applyPhgBodyReferenceV177(appearance: HunterAppearance, id: stri
     return { ...appearance, presetId: "custom", phgBodyReferenceIdV177: undefined };
   }
   const reference = phgBodyReferenceV177(id);
-  return reference ? { ...appearance, presetId: "custom",
-    bodyMorphId: reference.closestRuntimeMorph, phgBodyReferenceIdV177: reference.id } : appearance;
+  if (!reference) return appearance;
+  const next: HunterAppearance = { ...appearance, presetId: "custom",
+    bodyMorphId: reference.closestRuntimeMorph, phgBodyReferenceIdV177: reference.id };
+  // The chosen PHG identity replaces a previously selected film / figure profile.
+  delete next.morphologyProfileIdV185;
+  // An explicit valid native reference must actually replace the modular body
+  // that would otherwise hide its rig and invalidate the reference on reload.
+  delete next.userVariant;
+  // Keep the draft and persisted appearance on the same supported anatomy.
+  if (next.bodyBuildIdV180 && !hunterBuildAllowedV180(next.bodyMorphId, next.bodyBuildIdV180)) {
+    delete next.bodyBuildIdV180;
+  }
+  return next;
 }
 
 export type PhgCoverageV177 = "existing-partial" | "reference-only";

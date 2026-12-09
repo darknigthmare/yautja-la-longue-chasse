@@ -1,7 +1,9 @@
 import type { ClanShipRoomId } from './clanShipDocking';
 
-/** Authored AVP clan-deck adaptation. Geometry belongs to this module, never to
- * a painted backdrop. World units are independent of CSS scale and camera. */
+/** Authored clan-deck adaptation. The aviary and scout bay are original clan
+ * facilities, not a claim about the displayed film ship's canonical architecture.
+ * Geometry belongs to this module, never to a painted backdrop. World units
+ * are independent of CSS scale and camera. */
 export const CLAN_SHIP_INTERIOR_METRICS = Object.freeze({
   width: 1440,
   height: 800,
@@ -15,7 +17,8 @@ export const CLAN_SHIP_INTERIOR_METRICS = Object.freeze({
 export interface ClanShipInteriorPoint { x: number; y: number }
 export interface ClanShipInteriorRect extends ClanShipInteriorPoint { width: number; height: number }
 export interface ClanShipInteriorActor extends ClanShipInteriorPoint { facing: -1 | 1 }
-export type ClanShipInteriorArt = 'console' | 'rack' | 'bed' | 'terminal' | 'forge';
+export type ClanShipInteriorArt = 'console' | 'rack' | 'bed' | 'terminal' | 'forge' |
+  'aviary-perch' | 'aviary-care-station' | 'drone-workbench' | 'drone-charge-cradle';
 export interface ClanShipInteriorFixture {
   id: string;
   art: ClanShipInteriorArt;
@@ -41,14 +44,34 @@ export interface ClanShipInteriorRoom {
 }
 
 export const CLAN_SHIP_INTERIOR_ROOM_ORDER: readonly ClanShipRoomId[] = [
+  'hangar', 'reconnaissance', 'armurerie', 'entrainement', 'conseil', 'archives', 'trophees', 'soins', 'voliere',
+];
+const HISTORICAL_ROOM_ORDER: readonly ClanShipRoomId[] = [
   'hangar', 'armurerie', 'entrainement', 'conseil', 'archives', 'trophees', 'soins',
 ];
 function doorsFor(id: ClanShipRoomId): readonly ClanShipInteriorDoor[] {
-  const index = CLAN_SHIP_INTERIOR_ROOM_ORDER.indexOf(id);
-  return [
-    { targetRoomId: CLAN_SHIP_INTERIOR_ROOM_ORDER[(index + CLAN_SHIP_INTERIOR_ROOM_ORDER.length - 1) % CLAN_SHIP_INTERIOR_ROOM_ORDER.length], side: 'left', x: 128, y: 635 },
-    { targetRoomId: CLAN_SHIP_INTERIOR_ROOM_ORDER[(index + 1) % CLAN_SHIP_INTERIOR_ROOM_ORDER.length], side: 'right', x: 1312, y: 635 },
+  if (id === 'voliere') return [
+    { targetRoomId: 'soins', side: 'left', x: 128, y: 635 },
+    { targetRoomId: 'hangar', side: 'right', x: 1312, y: 635 },
   ];
+  if (id === 'reconnaissance') return [
+    { targetRoomId: 'hangar', side: 'left', x: 128, y: 635 },
+    { targetRoomId: 'armurerie', side: 'right', x: 1312, y: 635 },
+  ];
+  const index = HISTORICAL_ROOM_ORDER.indexOf(id);
+  const doors: ClanShipInteriorDoor[] = [
+    { targetRoomId: HISTORICAL_ROOM_ORDER[(index + HISTORICAL_ROOM_ORDER.length - 1) % HISTORICAL_ROOM_ORDER.length], side: 'left', x: 128, y: 635 },
+    { targetRoomId: HISTORICAL_ROOM_ORDER[(index + 1) % HISTORICAL_ROOM_ORDER.length], side: 'right', x: 1312, y: 635 },
+  ];
+  // Keep the historical thresholds and paired spawns, including the medical
+  // return escort at hangar x128. New rooms add passages without moving them.
+  if (id === 'hangar') doors.push(
+    { targetRoomId: 'voliere', side: 'left', x: 336, y: 635 },
+    { targetRoomId: 'reconnaissance', side: 'right', x: 1104, y: 635 },
+  );
+  if (id === 'soins') doors.push({ targetRoomId: 'voliere', side: 'right', x: 1104, y: 635 });
+  if (id === 'armurerie') doors.push({ targetRoomId: 'reconnaissance', side: 'left', x: 336, y: 635 });
+  return doors;
 }
 
 /** Collision footprints and art sockets are authored together. A 100+ unit
@@ -112,7 +135,47 @@ export const CLAN_SHIP_INTERIOR_ROOMS: Readonly<Record<ClanShipRoomId, ClanShipI
       { id: 'medical-terminal', art: 'terminal', x: 1030, y: 700, width: 105, height: 205, footprint: { x: 990, y: 670, width: 80, height: 30 } },
     ],
   },
+  voliere: {
+    id: 'voliere', label: 'Volière du clan', subtitle: 'Aménagement original du clan · repos, soins et préparation des éclaireurs ailés',
+    serviceLabel: 'Consulter le registre de la volière', accent: '#c6d9a1', servicePoint: { x: 740, y: 650 }, doors: doorsFor('voliere'),
+    fixtures: [
+      { id: 'aviary-perch-west', art: 'aviary-perch', x: 385, y: 565, width: 340, height: 330, footprint: { x: 285, y: 530, width: 200, height: 35 } },
+      { id: 'aviary-care-station', art: 'aviary-care-station', x: 740, y: 580, width: 340, height: 215, footprint: { x: 600, y: 540, width: 280, height: 40 } },
+      { id: 'aviary-perch-east', art: 'aviary-perch', x: 1090, y: 560, width: 280, height: 300, footprint: { x: 1010, y: 530, width: 160, height: 30 } },
+    ],
+  },
+  reconnaissance: {
+    id: 'reconnaissance', label: 'Baie de reconnaissance', subtitle: 'Aménagement original du clan · maintenance et préparation des drones',
+    serviceLabel: 'Consulter l’atelier de reconnaissance', accent: '#8acfdc', servicePoint: { x: 760, y: 650 }, doors: doorsFor('reconnaissance'),
+    fixtures: [
+      { id: 'recon-charge-cradle', art: 'drone-charge-cradle', x: 380, y: 575, width: 260, height: 285, footprint: { x: 285, y: 535, width: 190, height: 40 } },
+      { id: 'recon-workbench', art: 'drone-workbench', x: 760, y: 585, width: 400, height: 230, footprint: { x: 580, y: 540, width: 360, height: 45 } },
+      { id: 'recon-reserve-cradle', art: 'drone-charge-cradle', x: 1110, y: 570, width: 220, height: 245, footprint: { x: 1035, y: 535, width: 150, height: 35 } },
+    ],
+  },
 };
+
+export type ClanShipSupportFacilityKindV2 = 'aviary' | 'drone-bay';
+export interface ClanShipSupportFacilityObservationV2 {
+  ownerCreatedAt: string;
+  roomId: 'voliere' | 'reconnaissance';
+  kind: ClanShipSupportFacilityKindV2;
+  locationId: 'clan-ship:voliere' | 'clan-ship:reconnaissance';
+  ownerDistancePx: number;
+  active: boolean;
+  accessible: boolean;
+}
+/** Fresh physical observation only. The campaign service validates its saved
+ * owner, active-hunt lock and distance again before committing any action. */
+export function observeClanShipSupportFacilityV2(roomId: ClanShipRoomId, actor: ClanShipInteriorPoint,
+  ownerCreatedAt: string, active: boolean): ClanShipSupportFacilityObservationV2 | null {
+  if (roomId !== 'voliere' && roomId !== 'reconnaissance' || !finitePoint(actor)) return null;
+  const room = CLAN_SHIP_INTERIOR_ROOMS[roomId];
+  return { ownerCreatedAt, roomId, kind: roomId === 'voliere' ? 'aviary' : 'drone-bay',
+    locationId: roomId === 'voliere' ? 'clan-ship:voliere' : 'clan-ship:reconnaissance',
+    ownerDistancePx: distance(actor, room.servicePoint), active,
+    accessible: isClanShipInteriorWalkable(roomId, actor) && isClanShipInteriorSegmentWalkable(roomId, actor, room.servicePoint) };
+}
 
 /** The care attendant has a separate post to the right of the patient gallery.
  * Like the other stationary crew, this raised socket creates no floor obstacle. */

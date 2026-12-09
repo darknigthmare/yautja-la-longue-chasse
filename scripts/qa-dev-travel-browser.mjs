@@ -55,7 +55,7 @@ const seedBundle = await build({
       export { shipInsertionCharge } from './app/game/systems/shipInsertionEnergy';
       export { WOLF_CASTLE_ROOMS, WOLF_CASTLE_ART_ROOT } from './app/game/systems/wolfCastle';
       export { wolfCastleRuntimeAsset } from './app/game/systems/wolfCastleRuntimeArt';
-      export { planetArrivalAssets, planetArrivalDestination, PLANET_ARRIVAL_SHOTS } from './app/game/systems/planetArrival';`,
+      export { planetArrivalAssets, planetArrivalDestination, PLANET_ARRIVAL_SHOTS, PLANET_ARRIVAL_DURATION_MS } from './app/game/systems/planetArrival';`,
     resolveDir: root,
     loader: 'ts',
   },
@@ -486,7 +486,10 @@ async function assertArrivalHandoff(expected, completion, run, mountsBefore, tar
   assert.equal(handoff.status, 'complete');
   assert.equal(handoff.completedBy, completion);
   assert.equal(handoff.mission, expected.missionId);
-  if (completion === 'natural') assert.equal(handoff.elapsed, 62000, 'Natural handoff requires all 62 seconds of the real timeline.');
+  if (completion === 'natural') {
+    assert.ok(Number.isInteger(expected.durationMs) && expected.durationMs > 0, 'Expected duration comes from the authored arrival model.');
+    assert.equal(handoff.elapsed, expected.durationMs, 'Natural handoff requires the full authored timeline, including the final hold.');
+  }
   assert.equal(await target.evaluate(() => window.__devTravelQaObservations.huntCanvasMounts), mountsBefore + 1, 'One arrival must mount HuntCanvas exactly once.');
   await opening.getByRole('button', { name: 'Commencer la chasse', exact: true }).click();
   await opening.waitFor({ state: 'hidden' });
@@ -561,7 +564,7 @@ try {
         explicitInsertion: state.insertion !== undefined,
         insertion: state.insertion ?? { version: 1, method: 'pod', team: 'solo' },
         energy: api.shipInsertionCharge(fixture.shipInsertionEnergy, fixture.createdAt, state.personalShipId),
-        assets: api.planetArrivalAssets(state) };
+        assets: api.planetArrivalAssets(state), durationMs: api.PLANET_ARRIVAL_DURATION_MS };
     });
     return {
       ok: result.ok, failure: result.message, slot: result.slotId,
@@ -593,7 +596,12 @@ try {
 
   await check('Category and accent-insensitive search filter actual destination buttons', async () => {
     await page.locator('[data-dev-category="clan"]').click();
-    assert.equal(await page.locator('[data-dev-launch]').count(), 8);
+    const expectedClanIds = seeded.destinations.filter(destination => destination.category === 'clan')
+      .map(destination => destination.id).sort();
+    assert.equal(new Set(expectedClanIds).size, expectedClanIds.length, 'Clan destinations must each have one identity.');
+    const displayedClanIds = await page.locator('[data-dev-launch]').evaluateAll(buttons =>
+      buttons.map(button => button.getAttribute('data-dev-launch')).sort());
+    assert.deepEqual(displayedClanIds, expectedClanIds, 'The category must expose each current clan destination exactly once.');
     await page.locator('[data-dev-search]').fill('entrainement');
     assert.equal(await page.locator('[data-dev-launch]').count(), 1);
     assert.equal(await page.locator('[data-dev-launch]').getAttribute('data-dev-launch'), 'clan-entrainement');

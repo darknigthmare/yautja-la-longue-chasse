@@ -67,17 +67,17 @@ test('four distinct authored routes use actual combatants and existing arenas; n
   assert.equal(sequences.size, 4);
 });
 
-test('all runtime roster entries have authored original branches with honest biography provenance', () => {
-  assert.equal(C.PIT_CHARACTER_CHRONICLE_ARCHIVE_IDS_V79.length, roster.PIT_VERSUS_FIGHTER_IDS.length);
+test('all historical roster entries have authored original branches with honest biography provenance', () => {
+  assert.equal(C.PIT_CHARACTER_CHRONICLE_ARCHIVE_IDS_V79.length, roster.PIT_ARCHIVE_VERSUS_FIGHTER_IDS.length);
   let authored = 0;
-  for (const id of roster.PIT_VERSUS_FIGHTER_IDS) {
+  for (const id of roster.PIT_ARCHIVE_VERSUS_FIGHTER_IDS) {
     const archive = C.getPitCharacterChronicleStatusV79(id);
     assert.equal(archive.name, roster.getPitFighterProfile(id).name);
     assert.equal(archive.sourceWork, roster.getPitFighterProfile(id).sourceWork);
     if (archive.status === 'authored-reconstruction') authored++;
     else assert.fail('missing authored route: ' + id);
   }
-  assert.equal(authored, roster.PIT_VERSUS_FIGHTER_IDS.length);
+  assert.equal(authored, roster.PIT_ARCHIVE_VERSUS_FIGHTER_IDS.length);
   assert.equal(C.getPitCharacterChronicleStatusV79('not-a-hunter'), null);
   assert.equal(C.getPitCharacterChronicleRouteV79('jungle-hunter', 1), null);
 });

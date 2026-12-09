@@ -1,0 +1,26 @@
+{
+  "status": "PASS",
+  "targets": [
+    "app/game/GameClient.tsx",
+    "app/game/HuntCanvas.tsx",
+    "app/game/IslesModeV1.tsx",
+    "app/game/isles/islesSceneV1.ts",
+    "app/game/ReserveHuntFieldV1.tsx",
+    "app/game/HunterRigPreview.tsx",
+    "app/game/save.ts",
+    "app/game/types.ts"
+  ],
+  "sourceSha256": {
+    "app/game/GameClient.tsx": "07a44a0aba7c723711733a0ba4615bcda54a3933ca26c36abfbc679309ee0976",
+    "app/game/HuntCanvas.tsx": "551c846abc491fdaa1efe9f6bd4275b0ef1dda6fa30319d472c7d2704d2bb2ae",
+    "app/game/IslesModeV1.tsx": "d7c5b26371c5a91c3a916e14cbd4c3c252e210328b93da22361401108fb5b879",
+    "app/game/isles/islesSceneV1.ts": "a3b51c643e113ae3aa755b6b3510518f5bb199844bd069c60ae2ee90a74d715a",
+    "app/game/ReserveHuntFieldV1.tsx": "d4413e29a651d95176ef5692d53f4a261bf9c709704c6f9c577080b3c0fc8e98",
+    "app/game/HunterRigPreview.tsx": "0114e070fb8bcb70c7e471fa356309fc973bd30c5c16dce9678ceac99b1773e4",
+    "app/game/save.ts": "43a7c687e0a3b964992230ab7f6a56232c079f31db5796ec8e188c6ec32cd4f8",
+    "app/game/types.ts": "ac037460f217edf417a1833f0ab5b1c0f71a2c4d504ba0d39d9a16fa19480f0a"
+  },
+  "changedDuringCheck": [],
+  "sourceFiles": 2842,
+  "diagnostics": []
+}

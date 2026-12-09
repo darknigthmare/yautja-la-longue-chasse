@@ -1,0 +1,85 @@
+{
+  "schema": 1,
+  "reason": "The four fixture profiles reused one WebGL canvas/context after renderer.dispose. A fresh canvas for each profile is the only next-fixture change; no warnings are filtered.",
+  "baselineStatus": "FAIL",
+  "behavioralChecks": [
+    {
+      "name": "native local and remote profiles use committed assets and unchanged production render quality",
+      "status": "PASS"
+    },
+    {
+      "name": "Jungle and City emit registered optical pixels while Feral remains lensless",
+      "status": "PASS"
+    },
+    {
+      "name": "expiry, mask removal, pause and slow observer clocks consume old pulses and admit fresh events",
+      "status": "PASS"
+    },
+    {
+      "name": "death invalidates the old real vocal receipt and a new receipt accompanies a fresh optical event",
+      "status": "PASS"
+    },
+    {
+      "name": "spectral transitions disable separate optical emission and returning to normal refreshes it",
+      "status": "PASS"
+    },
+    {
+      "name": "actual optical uploads are distinguished from version requests while body uploads and render passes continue",
+      "status": "PASS"
+    },
+    {
+      "name": "native canvases, observed optical textures, audio contexts and tracked scene resources are released",
+      "status": "PASS"
+    },
+    {
+      "name": "before/after pixel evidence preserves every sampled state with no stale illuminated texels",
+      "status": "PASS"
+    }
+  ],
+  "sourceArchives": [
+    {
+      "source": "tests/browser/isles-optics-upload-v273.fixture.ts",
+      "file": "executed-fixture.ts.txt",
+      "sha256": "478faeb550e89cfe40e47688fb1d497ea17fe52a601750d62edb59cb4aab9dee"
+    },
+    {
+      "source": "scripts/qa-isles-optics-upload-v273.mjs",
+      "file": "executed-runner.mjs.txt",
+      "sha256": "1dce80e166628283cd3cd31d8be16d95dde0d738db9aa289315e7799addcf289"
+    }
+  ],
+  "warningOrder": [
+    {
+      "index": 1,
+      "text": "WebGL: INVALID_OPERATION: texImage3D: FLIP_Y or PREMULTIPLY_ALPHA isn't allowed for uploading 3D textures",
+      "profile": "Not recorded by this run; the flat warning list retains event order only."
+    },
+    {
+      "index": 2,
+      "text": "WebGL: INVALID_OPERATION: texImage3D: FLIP_Y or PREMULTIPLY_ALPHA isn't allowed for uploading 3D textures",
+      "profile": "Not recorded by this run; the flat warning list retains event order only."
+    },
+    {
+      "index": 3,
+      "text": "WebGL: INVALID_OPERATION: texImage3D: FLIP_Y or PREMULTIPLY_ALPHA isn't allowed for uploading 3D textures",
+      "profile": "Not recorded by this run; the flat warning list retains event order only."
+    },
+    {
+      "index": 4,
+      "text": "WebGL: INVALID_OPERATION: texImage3D: FLIP_Y or PREMULTIPLY_ALPHA isn't allowed for uploading 3D textures",
+      "profile": "Not recorded by this run; the flat warning list retains event order only."
+    },
+    {
+      "index": 5,
+      "text": "WebGL: INVALID_OPERATION: texImage3D: FLIP_Y or PREMULTIPLY_ALPHA isn't allowed for uploading 3D textures",
+      "profile": "Not recorded by this run; the flat warning list retains event order only."
+    },
+    {
+      "index": 6,
+      "text": "WebGL: INVALID_OPERATION: texImage3D: FLIP_Y or PREMULTIPLY_ALPHA isn't allowed for uploading 3D textures",
+      "profile": "Not recorded by this run; the flat warning list retains event order only."
+    }
+  ],
+  "qualification": "Six identical warnings are consistent with the three subsequent renderer initializations. Exact per-profile attribution was not captured; baseline-02 checks the fresh-context hypothesis without any warning exclusion.",
+  "archiveExtension": "Text suffix avoids adding historical TypeScript to the active tsconfig include glob; original bytes and SHA-256 are unchanged."
+}

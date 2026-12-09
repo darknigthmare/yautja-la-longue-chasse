@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "fighterId": "user-nightstorm",
+  "arenaId": "arena-dlc-user-nightstorm-duel",
+  "runtimeArenaId": "the-pit",
+  "association": "original-exhibition",
+  "sourceStatus": "original-selected",
+  "portrait": {
+    "path": "assets/roster-icon.webp",
+    "original": "/game/sprites/v45/roster-icons/cbfc02f4a2cba048f284fc3792d8e9af5607a95edc0f29e396a3b239cf7f4a9c.webp",
+    "width": 128,
+    "height": 192,
+    "originalStance": "/game/sprites/v44/user-hunters/cbfc02f4a2cba048f284fc3792d8e9af5607a95edc0f29e396a3b239cf7f4a9c.png",
+    "stanceSha256": "cbfc02f4a2cba048f284fc3792d8e9af5607a95edc0f29e396a3b239cf7f4a9c",
+    "defaultVariantId": "nightstorm-avec-casque-cbfc02f4a2"
+  },
+  "variants": [
+    {
+      "id": "nightstorm-avec-casque-cbfc02f4a2",
+      "name": "Casque porté",
+      "sprite": "/game/sprites/v44/user-hunters/cbfc02f4a2cba048f284fc3792d8e9af5607a95edc0f29e396a3b239cf7f4a9c.png",
+      "sha256": "cbfc02f4a2cba048f284fc3792d8e9af5607a95edc0f29e396a3b239cf7f4a9c"
+    },
+    {
+      "id": "nightstorm-sans-casque-6fd3b87d27",
+      "name": "Visage découvert",
+      "sprite": "/game/sprites/v44/user-hunters/6fd3b87d2723cd844f071e77b5d17b4c11cc3a5e4ac115b913ddb5a7941eebd2.png",
+      "sha256": "6fd3b87d2723cd844f071e77b5d17b4c11cc3a5e4ac115b913ddb5a7941eebd2"
+    }
+  ],
+  "moves": {
+    "light": "Frappe courte · adaptation",
+    "medium": "Frappe moyenne · adaptation",
+    "heavy": "Frappe lourde · adaptation",
+    "technique": "Riposte de duel · adaptation"
+  },
+  "techniqueId": "user-balanced-contact-counter",
+  "sourceUrls": [
+    "https://necaonline.com/2013/06/predators-7-action-figure-series-10-asst-case-14/",
+    "https://eadn-wc04-13179453.nxedge.io/wp-content/uploads/2013/06/DSC_3592.jpg"
+  ]
+}

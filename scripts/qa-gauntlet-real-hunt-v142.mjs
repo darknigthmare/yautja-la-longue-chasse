@@ -2,6 +2,7 @@
  * This mounts the actual 12k-line production hunt engine with a seeded QA
  * campaign, but not GameClient's whole narrative/menu navigation. */
 import assert from "node:assert/strict";
+import {createHash} from "node:crypto";
 import {createServer} from "node:http";
 import {readFile,mkdir,writeFile} from "node:fs/promises";
 import {resolve,sep,extname} from "node:path";
@@ -12,16 +13,19 @@ import {chromium} from "playwright-core";
 const root=fileURLToPath(new URL("../",import.meta.url));
 const publicRoot=resolve(root,"public");
 const output=resolve(root,process.env.HUNT_GAUNTLET_V142_OUTPUT??"outputs/gauntlet-real-hunt-v142");
+const nativeAccessories=JSON.parse(await readFile(resolve(root,"app/game/hunterNativeAccessoryData.json"),"utf8"));
 const app=await build({
   absWorkingDir:root,entryPoints:["tests/browser/gauntlet-real-hunt-v142.fixture.tsx"],
   bundle:true,platform:"browser",format:"iife",jsx:"automatic",
+  // Native public URLs remain HTTP requests served from committed artwork below.
+  external:["/game/*"],
   outfile:"real-hunt-v142.js",logLevel:"warning",write:false,
 });
 const js=app.outputFiles.find(x=>x.path.endsWith(".js"))?.contents;
 const css=app.outputFiles.find(x=>x.path.endsWith(".css"))?.contents;
 assert.ok(js&&css,"Actual HuntCanvas fixture bundles JS and real CSS modules");
 const html=`<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>V142 Native HuntCanvas + V1 Save</title><style>body{margin:0;color:#e8faf0;background:#0d1720;font-family:system-ui}*{box-sizing:border-box}button{padding:7px 12px;min-height:40px}</style><link rel="stylesheet" href="/real-hunt-v142.css"></head><body><div id="root"></div><script src="/real-hunt-v142.js"></script></body></html>`;
-const served=new Map(),bad=[];
+const served=new Map(),bad=[],missingInterfaceAssets=new Set();
 const server=createServer(async(req,res)=>{
   try{
     const url=new URL(req.url??"/","http://127.0.0.1");
@@ -30,7 +34,7 @@ const server=createServer(async(req,res)=>{
     if(p==="/real-hunt-v142.js"){res.writeHead(200,{"content-type":"text/javascript; charset=utf-8"});res.end(js);return;}
     if(p==="/real-hunt-v142.css"){res.writeHead(200,{"content-type":"text/css; charset=utf-8"});res.end(css);return;}
     if(p==="/favicon.ico"){res.writeHead(204);res.end();return;}
-    if(p.startsWith("/game/assets/")&&/\.(webp|svg|png|jpg|jpeg)$/.test(p)){
+    if((p.startsWith("/game/assets/")||p.startsWith("/game/interface/"))&&/\.(webp|svg|png|jpg|jpeg)$/.test(p)){
       const path=resolve(publicRoot,p.slice(1));
       if(!path.startsWith(publicRoot+sep)){res.writeHead(403);res.end();return;}
       try{
@@ -42,6 +46,7 @@ const server=createServer(async(req,res)=>{
       }catch{
         // Sparse checkout excludes most unrelated gigabyte world art;
         // do NOT fake a successful film/biome asset or a gameplay claim.
+        if(p.startsWith("/game/interface/"))missingInterfaceAssets.add(p);
         if(bad.length<250)bad.push(p);
         res.writeHead(404,{"content-type":"text/plain"});res.end("asset unavailable in sparse QA checkout");
       }
@@ -50,7 +55,7 @@ const server=createServer(async(req,res)=>{
     res.writeHead(404);res.end("Not found");
   }catch(e){res.writeHead(404);res.end(String(e));}
 });
-let browser,online=false;
+let browser,online=false,blocked=0;
 const errors=[],checks=[];
 function pass(name,detail){checks.push({name,status:"PASS",detail});}
 async function installDrawAudit(page){
@@ -60,7 +65,7 @@ async function installDrawAudit(page){
    CanvasRenderingContext2D.prototype.drawImage=function(...args){
      const element=args[0];
      const src=element?.currentSrc||element?.src;
-     if(typeof src==="string"&&(/\/rig-gauntlets\//.test(src)||/\/equipment\/registered\/gauntlet-/.test(src))){
+     if(typeof src==="string"&&(/\/rig-gauntlets\//.test(src)||/\/equipment\/registered\/gauntlet-/.test(src)||/\/accessories-fitted\/[^/]+\/gauntlet-/.test(src))){
        if(window.__drawnGauntletsV142.length<12000)window.__drawnGauntletsV142.push(src);
      }
      return original.apply(this,args);
@@ -133,38 +138,53 @@ try{
  });
  await ctx.close();
 
- // Fresh isolated browser session deliberately blocks Wolf's base SVG,
- // so the real production loader must request its old V3 backup image.
+ // Fresh isolated browser session deliberately blocks Wolf's base SVG.
+ // The production loader now resolves its V3 backup through the morphology's
+ // registered native cut, preserving the source mapping and fitted geometry.
+ const morph=sidecar.configuration.appearance?.bodyMorphId;
+ const nativeFallback=nativeAccessories[morph]?.["gauntlet-native-base"];
+ assert.ok(nativeFallback,"The actual saved morphology must have a registered native fallback");
+ assert.equal(nativeFallback.source,"/game/assets/v3/actors/yautja/hunter/equipment/registered/gauntlet-base.webp");
+ const fallbackBytes=await readFile(resolve(publicRoot,nativeFallback.src.slice(1)));
  const isolated=await browser.newContext({viewport:{width:1024,height:760},locale:"fr-FR"});
  const fallbackPage=await isolated.newPage();
  await installDrawAudit(fallbackPage);
- let blocked=0;
  await fallbackPage.route("**/rig-gauntlets/wolf/base.svg",route=>{
    blocked++;return route.fulfill({status:404,contentType:"text/plain",body:"controlled missing V139 base"});
  });
  await fallbackPage.goto(origin,{waitUntil:"domcontentloaded"});
  await fallbackPage.getByRole("button",{name:"Commencer la chasse"}).click({timeout:45000});
- await fallbackPage.waitForFunction(()=>window.__drawnGauntletsV142?.some(s=>s.includes("/equipment/registered/gauntlet-base.webp")),{timeout:20000});
+ await fallbackPage.waitForFunction(expectedPath=>window.__drawnGauntletsV142?.some(s=>new URL(s,location.href).pathname===expectedPath),
+   nativeFallback.src,{timeout:20000});
  await auditDraw("wolf","lid")(fallbackPage);
  assert.equal(blocked,1);
  await fallbackPage.screenshot({path:resolve(output,"03-missing-wolf-base-v3-fallback.png"),fullPage:false});
- pass("Controlled missing V139 SVG triggers real HuntCanvas V3 fallback",{
-  requested:"wolf/base.svg",fallback:"gauntlet-base.webp",lidStillWolf:true,
+ pass("Controlled missing V139 SVG triggers the real native cut of HuntCanvas V3 fallback",{
+  requested:"wolf/base.svg",fallback:nativeFallback.src,originalSource:nativeFallback.source,morph,
+  bytes:fallbackBytes.length,sha256:createHash("sha256").update(fallbackBytes).digest("hex"),lidStillWolf:true,
  });
  await isolated.close();
 
  const v139hits=Object.entries(Object.fromEntries(served)).filter(([path])=>path.includes("/rig-gauntlets/"));
  const nonArt=bad.filter(x=>!x.includes("/rig-gauntlets/"));
  const report={
-  version:142,scope:"Production HuntCanvas mounted in an isolated seeded jungle mission; actual V1 sidecar and two browser tabs; not the full GameClient campaign navigation",
+  version:142,passed:true,scope:"Production HuntCanvas mounted in an isolated seeded jungle mission; actual V1 sidecar and two browser tabs; not the full GameClient campaign navigation",
   cases:checks,results:checks.length,gauntletAssetHits:v139hits,excludedMissingWorldAssets:nonArt.slice(0,20),
-  mediaFailuresInSparseCheckout:nonArt.length,deliberatelyBlockedGauntletCount:1,
+  mediaFailuresInSparseCheckout:nonArt.length,deliberatelyBlockedGauntletCount:blocked,
   browserErrors:errors,oneToOneFilmApproved:0,allMissionsTested:false,
  };
- await writeFile(resolve(output,"v142-real-hunt-browser-evidence.json"),JSON.stringify(report,null,2)+"\n");
+ assert.deepEqual([...missingInterfaceAssets],[],"Requested native HUD artwork must exist in the public tree");
  assert.equal(errors.length,0,JSON.stringify(errors));
  assert.equal(checks.length,4);
+ await writeFile(resolve(output,"v142-real-hunt-browser-evidence.json"),JSON.stringify(report,null,2)+"\n");
  console.log(JSON.stringify(report,null,2));
+}catch(error){
+ await writeFile(resolve(output,"v142-real-hunt-browser-evidence.json"),JSON.stringify({
+  version:142,passed:false,cases:checks,results:checks.length,failure:error.stack??String(error),
+  servedAssets:Object.fromEntries(served),missingAssets:bad,missingInterfaceAssets:[...missingInterfaceAssets],
+  deliberatelyBlockedGauntletCount:blocked,browserErrors:errors,oneToOneFilmApproved:0,allMissionsTested:false,
+ },null,2)+"\n");
+ throw error;
 }finally{
  await browser?.close();
  if(online)await new Promise(ok=>server.close(ok));

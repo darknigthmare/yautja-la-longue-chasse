@@ -1,0 +1,87 @@
+name: Yautja V25 — Physical Triad Tactical Orders
+
+on:
+  push:
+    branches:
+      - "feature/companion-tactical-orders-v25-*"
+  pull_request:
+    paths:
+      - "app/game/systems/huntTacticalOrdersV25.ts"
+      - "app/game/systems/companionCombatBalanceV251.ts"
+      - "app/game/systems/huntInsertion.ts"
+      - "app/game/HuntCanvas.tsx"
+      - "tests/hunt-insertion.test.mjs"
+      - "docs/gameplay/triade-ordres-tactiques-physiques-v25.md"
+      - ".github/workflows/yautja-triad-tactics-v25.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: yautja-triad-tactics-v25
+  cancel-in-progress: false
+
+jobs:
+  field-tactics:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      CI: "1"
+      NEXT_TELEMETRY_DISABLED: "1"
+      ELECTRON_SKIP_BINARY_DOWNLOAD: "1"
+    steps:
+      - name: Sparse checkout of gameplay and fixtures without multi-GB artwork
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/*/
+            /app/
+            /tests/
+            /scripts/
+            /build/
+            /.openai/
+            /content/the-pit/les-masques-brises/
+            /package.json
+            /package-lock.json
+            /tsconfig.json
+            /next.config.*
+            /eslint.config.*
+            /public/game/ships/v13/classic-predator-spaceship-top.webp
+            /public/game/assets/v14/hunter-kit/manifest.json
+            /public/game/assets/v15/trophies/manifest.json
+            /public/game/assets/v16/franchise-trophies/manifest.json
+            /public/game/assets/v17/enemy-trophies/manifest.json
+            /public/game/assets/v18/enemy-trophy-gameplay/manifest.json
+            /public/game/assets/v28/sprite-review/manifest.json
+            /public/game/clan-ship/props/manifest.json
+            /public/game/companions/actors-v1/manifest.json
+            /public/game/amengi-v1/runtime/manifest.json
+            /public/game/amengi-v1/production-v2/manifest.json
+      - name: Node 22 + cache
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "22"
+          cache: npm
+      - name: Install checked-in dependencies
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Run real triad, patrol, cover, extraction and persistence tests
+        run: >-
+          node --experimental-strip-types --test --test-concurrency=1
+          tests/hunt-insertion.test.mjs
+          tests/companion-residence.test.mjs
+          tests/temporal-departure-warning-v1.test.mjs
+      - name: Generate project types
+        run: node node_modules/next/dist/bin/next typegen
+      - name: Typecheck all native game code
+        run: npm run typecheck
+      - name: Lint updated tactical AI and mission UI
+        run: >-
+          node node_modules/eslint/bin/eslint.js --max-warnings=0
+          app/game/systems/huntTacticalOrdersV25.ts
+          app/game/systems/companionCombatBalanceV251.ts
+          app/game/systems/huntInsertion.ts
+          app/game/HuntCanvas.tsx

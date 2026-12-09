@@ -1,0 +1,167 @@
+name: Yautja Forge Materials & Crafting QA
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'app/game/systems/fieldToolForgeV1.ts'
+      - 'app/game/ConservationPanelV112.tsx'
+      - 'app/game/systems/residenceForgeV1.ts'
+      - 'app/game/systems/houndHarnessForgeV18.ts'
+      - 'app/game/systems/mountSaddleForgeV19.ts'
+      - 'app/game/systems/mobility/mountsV153.ts'
+      - 'app/game/MobilityMountsV153.tsx'
+      - 'app/game/MobilityGarage.tsx'
+      - 'app/game/systems/huntingHoundsV147.ts'
+      - 'app/game/HoundKennelPanelV147.tsx'
+      - 'app/game/HomeworldHub.tsx'
+      - 'app/game/ResidencePanelV149.tsx'
+      - 'app/game/GameClient.tsx'
+      - 'tests/field-tool-forge-v1.test.mjs'
+      - 'tests/residence-forge-v1.test.mjs'
+      - 'tests/hound-harness-forge-v18.test.mjs'
+      - 'tests/mount-saddle-forge-v19.test.mjs'
+      - 'tests/harvest-inventory-v112.test.mjs'
+      - 'tests/trophy-usages-v147.test.mjs'
+      - '.github/workflows/forge-crafting-v1.yml'
+  push:
+    branches: [docs/ownership-customization-alignment-20261207]
+    paths:
+      - 'app/game/systems/fieldToolForgeV1.ts'
+      - 'app/game/ConservationPanelV112.tsx'
+      - 'app/game/systems/residenceForgeV1.ts'
+      - 'app/game/systems/houndHarnessForgeV18.ts'
+      - 'app/game/systems/mountSaddleForgeV19.ts'
+      - 'app/game/systems/mobility/mountsV153.ts'
+      - 'app/game/MobilityMountsV153.tsx'
+      - 'app/game/MobilityGarage.tsx'
+      - 'app/game/systems/huntingHoundsV147.ts'
+      - 'app/game/HoundKennelPanelV147.tsx'
+      - 'app/game/HomeworldHub.tsx'
+      - 'app/game/ResidencePanelV149.tsx'
+      - 'app/game/GameClient.tsx'
+      - 'tests/field-tool-forge-v1.test.mjs'
+      - 'tests/residence-forge-v1.test.mjs'
+      - 'tests/hound-harness-forge-v18.test.mjs'
+      - 'tests/mount-saddle-forge-v19.test.mjs'
+      - '.github/workflows/forge-crafting-v1.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: forge-crafting-v1-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  crafting:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+      NEXT_TELEMETRY_DISABLED: '1'
+      CI: '1'
+    steps:
+      - name: Checkout sources without unneeded 3 GB art packs
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/*/
+            /app/
+            /tests/
+            /package.json
+            /package-lock.json
+            /tsconfig.json
+            /next.config.*
+            /eslint.config.*
+            /public/game/assets/v15/trophies/manifest.json
+            /public/game/assets/v16/franchise-trophies/manifest.json
+            /public/game/assets/v17/enemy-trophies/manifest.json
+            /public/game/ships/v13/classic-predator-spaceship-top.webp
+      - name: Use Node 22 and package cache
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Install locked game packages
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Verify native trophy exchange, real material use and field tool wear
+        run: >-
+          node --experimental-strip-types --test --test-concurrency=1
+          tests/field-tool-forge-v1.test.mjs
+          tests/residence-forge-v1.test.mjs
+          tests/hound-harness-forge-v18.test.mjs
+          tests/mount-saddle-forge-v19.test.mjs
+          tests/trophy-usages-v147.test.mjs
+          tests/harvest-inventory-v112.test.mjs
+          tests/mobility-forge-cooling-v1.test.mjs
+      - name: Lint craft/reducer and tool widget
+        run: >-
+          node node_modules/eslint/bin/eslint.js --max-warnings=0
+          app/game/systems/fieldToolForgeV1.ts
+          app/game/systems/residenceForgeV1.ts
+          app/game/systems/houndHarnessForgeV18.ts
+          app/game/systems/mountSaddleForgeV19.ts
+          app/game/ConservationPanelV112.tsx
+          app/game/MobilityMountsV153.tsx
+          app/game/HoundKennelPanelV147.tsx
+          app/game/ResidencePanelV149.tsx
+
+  repository-typecheck:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+      NEXT_TELEMETRY_DISABLED: '1'
+      CI: '1'
+    steps:
+      - name: Checkout TypeScript sources and every referenced manifest
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/*/
+            /app/
+            /tests/
+            /scripts/
+            /build/
+            /.openai/
+            /content/the-pit/les-masques-brises/
+            /package.json
+            /package-lock.json
+            /tsconfig.json
+            /next.config.*
+            /eslint.config.*
+            /vite.config.*
+            /public/game/assets/v14/hunter-kit/manifest.json
+            /public/game/assets/v15/trophies/manifest.json
+            /public/game/assets/v16/franchise-trophies/manifest.json
+            /public/game/assets/v17/enemy-trophies/manifest.json
+            /public/game/assets/v18/enemy-trophy-gameplay/manifest.json
+            /public/game/assets/v28/sprite-review/manifest.json
+            /public/game/companions/actors-v1/manifest.json
+            /public/game/clan-ship/props/manifest.json
+            /public/game/ships/v13/classic-predator-spaceship-top.webp
+            /public/game/amengi-v1/runtime/manifest.json
+            /public/game/amengi-v1/production-v2/manifest.json
+      - name: Use Node 22 and package cache
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Install locked game packages
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Generate project types
+        run: node node_modules/next/dist/bin/next typegen
+      - name: Check project-wide TypeScript and preserve unrelated errors as separate QA signal
+        run: npm run typecheck

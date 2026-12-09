@@ -9,7 +9,13 @@ import { qa, escort, motion, docking, saves, clone, fixture, started, medicalApp
 // Real components in SSR and real GameClient callbacks/persistence below.
 // Hydration, movement inputs and pixels are covered by the separate browser recipe.
 const Scene = qa.load('app/game/ClanShipReturnEscortScene.tsx');
+const mimicryReferences = qa.load('app/game/systems/mimicrySaveReferencesV276.ts');
 const { tribunalAccessV147, tribunalClanShipDepartureV147 } = qa.load('app/game/systems/honorTribunalV147.ts');
+const { confirmedMainlineYearV1 } = qa.load('app/game/systems/galacticChronologyV1.ts');
+const { currentSpaceRescueRecoveryR1EH } = qa.load('app/game/systems/spaceRescueRecoveryPresenceR1EH.ts');
+const { activeSpaceRescuePresenceR1EF } = qa.load('app/game/systems/spaceRescuePresenceR1EF.ts');
+const { spaceRescuePlayerPresenceR1EE } = qa.load('app/game/systems/spaceRescuePresenceR1EE.ts');
+const { spaceRescueClanVisitRefusalR1E } = qa.load('app/game/systems/spaceRescueContinuityR1E.ts');
 const count = (html, attr, value) => html.split(`${attr}="${value}"`).length - 1;
 const button = (html, key) => [...html.matchAll(/<button\b[^>]*>/g)].map(x => x[0]).find(tag => tag.includes(`data-return-escort-command="${key}"`));
 function controls(save, position, extra = {}) {
@@ -81,9 +87,10 @@ const source = fs.readFileSync('app/game/GameClient.tsx', 'utf8');
 const ast = ts.createSourceFile('GameClient.tsx', source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
 function callback(name, environment) {
   let declaration;
-  const visit = node => { if (ts.isVariableDeclaration(node) && node.name.getText(ast) === name) declaration = node; else ts.forEachChild(node, visit); };
+  const visit = node => { if ((ts.isVariableDeclaration(node) || ts.isFunctionDeclaration(node)) && node.name?.getText(ast) === name) declaration = node; else ts.forEachChild(node, visit); };
   visit(ast); assert.ok(declaration, `actual ${name} callback exists`);
-  const code = ts.transpileModule(`const handler = ${declaration.initializer.arguments[0].getText(ast)}; return handler;`,
+  const expression = ts.isFunctionDeclaration(declaration) ? declaration.getText(ast) : declaration.initializer.arguments[0].getText(ast);
+  const code = ts.transpileModule(`const handler = ${expression}; return handler;`,
     { compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.None } }).outputText;
   // The ordinary application uses one realm. Keep the genuine plain-object
   // validators in that same realm instead of weakening them for a VM fixture.
@@ -98,20 +105,31 @@ function client(initial) {
     removeItem: key => values.delete(key),
   };
   const written = saves.writeSaveWithStatus(initial, disk); assert.equal(written.persisted, true, written.failure);
-  const state = { failure: null, published: [], toasts: [] };
+  const state = { failure: null, published: [], toasts: [], captureWritePending: false };
   const env = {
+    ...mimicryReferences, mimicryWriteAttemptRefV276: { current: null },
     sessionAliveRef: { current: true }, saveRef: { current: written.save }, entry: { ownerCreatedAt: initial.createdAt },
     screen: 'clan-ship', gameFocusedV89: true, settingsOpen: false, trophyWorkshop: null,
     archiveTransferBusy: false, archiveRecoveryIssue: null, campaignSaveBusy: false, resumableHunt: null,
     activeHuntSessionRef: { current: null }, pendingTrophyCommitRef: { current: null }, pendingTerminalRunRef: { current: null },
     pendingSocialWriteRef: { current: null }, actClanShipReturnEscort: escort.actClanShipReturnEscort,
+    reserveCapturePendingUpdateRefV1: { current: null },
+    setReserveCaptureWritePendingV1: value => { state.captureWritePending = value; },
+    reserveIntakeStateChangedV1: callback('reserveIntakeStateChangedV1', {}),
     tribunalAccessV147, tribunalClanShipDepartureV147,
+    confirmedMainlineYearV1, currentSpaceRescueRecoveryR1EH, activeSpaceRescuePresenceR1EF,
+    spaceRescuePlayerPresenceR1EE, spaceRescueClanVisitRefusalR1E,
+    clanShipInteriorRoomRoute: motion.clanShipInteriorRoomRoute,
+    rescueRecoveryOwnsSceneR1EH: callback('rescueRecoveryOwnsSceneR1EH', {}),
     isExplorationMission: () => assert.fail('no hunt is active'), explorationWriteFailure: () => assert.fail('no exploration write'),
     reconcileHuntWrite: () => assert.fail('no hunt write'),
     writeSaveWithStatus: save => saves.writeSaveWithStatus(save, disk),
     reconcileSaveWrite: (attempt, owner) => saves.reconcileSaveWrite(attempt, owner, disk),
     setSaveFailure: value => { state.failure = value; }, setSave: save => state.published.push(save), setToast: value => state.toasts.push(value),
   };
+  env.trackReserveCaptureWriteV1 = callback('trackReserveCaptureWriteV1', env);
+  env.reconcileMimicryAttemptV276 = callback('reconcileMimicryAttemptV276', env);
+  env.writeCampaignAfterMimicryV276 = callback('writeCampaignAfterMimicryV276', env);
   env.persistSocialProgress = callback('persistSocialProgress', env);
   return { env, state, disk, values, run: (command, observation) => callback('commitClanShipReturnEscort', env)(action(env.saveRef.current, command), observation),
     retry: () => callback('retryClanShipReturnEscort', env)() };

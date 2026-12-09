@@ -1,0 +1,5192 @@
+{
+  "schema": 1,
+  "applicationBaseline": "ab8843a277942df7fcc34bc1365ce30d2b8a0f23",
+  "auditCommit": "ca3b66e68dd5eee380ce3cba720f067ff01a405e",
+  "sourceAppTree": "391b6ca1c9ae403c25624805e3bdcfba53b44427",
+  "scope": "Current actual model; previous two modules are explicit PR238 comparison fixtures, not a historical app or pixel qualification.",
+  "baselineModuleCommit": "a33d891e63d66c5b61fa9f9d85beb7fd7d695235",
+  "sourcePins": {
+    "tests/helpers/cargo-v108-route.mjs": "b90aa8dabd472139acedd4d8e3b5788047d59cac",
+    "tests/helpers/homeworld-scene-ssr-v78.mjs": "feac4420a7a8e83ceb9c8abf53644b0203f600de",
+    "app/game/systems/homeworldWorldV77.ts": "fef22f0ceeb4e88d5aab1576556bb6ba2da8c589",
+    "app/game/systems/homeworldBackdropV81.ts": "bef37ba65b99435bdd67c1b8b3c0bdcd9b83ecc4",
+    "app/game/systems/homeworldLegacyPlacementsV81.ts": "f6b89c6eed9b8112146f00a6685489bd6962f555",
+    "app/game/systems/homeworldNavigationV109.ts": "7aef510e4b4723d9e99d4c333604517d27e4c9dd",
+    "app/game/systems/homeworldGroundJointsV112.ts": "75f13d87a8d2255624540d87fe8e9a0e58f4724e",
+    "app/game/systems/homeworldMarshGroundJointsV113.ts": "b65d429460b4a9f3dcda28d2ef5f09ecbede5b8d"
+  },
+  "faces": {
+    "withMausoleumJoints": {
+      "0": {
+        "beforeCount": 152,
+        "currentCount": 154,
+        "added": [
+          {
+            "id": "forecourt-v76:residence-terraces-1:2:6",
+            "levelId": "0",
+            "a": {
+              "x": 2451.6056842576777,
+              "y": 2385.629308585707
+            },
+            "b": {
+              "x": 2450.16725381393,
+              "y": 2386.227233828452
+            },
+            "length": 1.5577537473592338
+          },
+          {
+            "id": "resident-terrace:resident-v69-port-3:0:0:2:3",
+            "levelId": "0",
+            "a": {
+              "x": 7045.757552800411,
+              "y": 3634.4864025459797
+            },
+            "b": {
+              "x": 7047.188007849009,
+              "y": 3635.4400392450457
+            },
+            "length": 1.7191930083229818
+          }
+        ],
+        "removed": []
+      },
+      "+1": {
+        "beforeCount": 48,
+        "currentCount": 48,
+        "added": [],
+        "removed": []
+      },
+      "+2": {
+        "beforeCount": 12,
+        "currentCount": 12,
+        "added": [],
+        "removed": []
+      },
+      "-1A": {
+        "beforeCount": 1,
+        "currentCount": 1,
+        "added": [],
+        "removed": []
+      },
+      "-1B": {
+        "beforeCount": 2,
+        "currentCount": 2,
+        "added": [],
+        "removed": []
+      },
+      "-1C": {
+        "beforeCount": 4,
+        "currentCount": 4,
+        "added": [],
+        "removed": []
+      }
+    },
+    "withoutMausoleumJoints": {
+      "0": {
+        "beforeCount": 154,
+        "currentCount": 156,
+        "added": [
+          {
+            "id": "forecourt-v76:residence-terraces-1:2:6",
+            "levelId": "0",
+            "a": {
+              "x": 2451.6056842576777,
+              "y": 2385.629308585707
+            },
+            "b": {
+              "x": 2450.16725381393,
+              "y": 2386.227233828452
+            },
+            "length": 1.5577537473592338
+          },
+          {
+            "id": "resident-terrace:resident-v69-port-3:0:0:2:3",
+            "levelId": "0",
+            "a": {
+              "x": 7045.757552800411,
+              "y": 3634.4864025459797
+            },
+            "b": {
+              "x": 7047.188007849009,
+              "y": 3635.4400392450457
+            },
+            "length": 1.7191930083229818
+          }
+        ],
+        "removed": []
+      },
+      "+1": {
+        "beforeCount": 48,
+        "currentCount": 48,
+        "added": [],
+        "removed": []
+      },
+      "+2": {
+        "beforeCount": 12,
+        "currentCount": 12,
+        "added": [],
+        "removed": []
+      },
+      "-1A": {
+        "beforeCount": 1,
+        "currentCount": 1,
+        "added": [],
+        "removed": []
+      },
+      "-1B": {
+        "beforeCount": 2,
+        "currentCount": 2,
+        "added": [],
+        "removed": []
+      },
+      "-1C": {
+        "beforeCount": 4,
+        "currentCount": 4,
+        "added": [],
+        "removed": []
+      }
+    }
+  },
+  "placementChanges": [
+    {
+      "registry": "HOMEWORLD_LEGACY_PROP_PLACEMENTS_V81",
+      "id": "connection-furniture-v72:storm-chain:1",
+      "before": null,
+      "current": {
+        "x": 4185,
+        "y": 420,
+        "reason": "2026-12-02 : Jarres de la Chaîne des Orages déplacées sur la rive publique orientale du sanctuaire : la source était intégralement cachée par sa façade. Appui et dimensions natifs conservés, accès régional libre."
+      }
+    },
+    {
+      "registry": "HOMEWORLD_LEGACY_PROP_PLACEMENTS_V81",
+      "id": "beacon-v64-undercity-refuge",
+      "before": null,
+      "current": {
+        "x": 4705,
+        "y": 3318.5,
+        "reason": "2026-12-02 : Balise du refuge décalée de trente unités sur le même sol pour sortir de la silhouette qui la masquait à 78 %, sans modifier l’accès au refuge."
+      }
+    },
+    {
+      "registry": "HOMEWORLD_LEGACY_PROP_PLACEMENTS_V81",
+      "id": "beacon-v64-convoy-workshop",
+      "before": null,
+      "current": {
+        "x": 2066.8,
+        "y": 4296,
+        "reason": "2026-12-02 : Balise de l’atelier déplacée sur la rive de sa voie, hors de la silhouette domestique qui masquait 92 % du dessin ; source, échelle et contact inchangés."
+      }
+    },
+    {
+      "registry": "HOMEWORLD_LEGACY_PROP_PLACEMENTS_V81",
+      "id": "beacon-v64-rite-sanctum",
+      "before": null,
+      "current": {
+        "x": 4020.8,
+        "y": 1026.1,
+        "reason": "2026-12-02 : Balise du sanctuaire sur le revers oriental visible du parvis ; la maison voisine masquait entièrement la source. Même étage et contact natif, hors des accès."
+      }
+    },
+    {
+      "registry": "HOMEWORLD_LEGACY_PROP_PLACEMENTS_V81",
+      "id": "life-v69-brazier-temple",
+      "before": null,
+      "current": {
+        "x": 2860,
+        "y": 813.5,
+        "reason": "2026-12-02 : Brasier du sanctuaire placé sur la rive publique occidentale : la façade le masquait entièrement. Même source, échelle, étage et volume ; seuils et patrouilles dégagés."
+      }
+    },
+    {
+      "registry": "HOMEWORLD_LEGACY_EXTERIOR_PLACEMENTS_V82",
+      "id": "exterior-v76-040",
+      "before": {
+        "x": 2990,
+        "y": 519,
+        "reason": "Jarres rituelles dans la poche nord-ouest du sanctuaire sur son vrai étage, hors de la fondation oblique et des patrouilles ; source et collision natives inchangées."
+      },
+      "current": {
+        "x": 3055,
+        "y": 959,
+        "reason": "2026-12-02 : Jarres rituelles replacées sur le parvis pavé visible, séparées du foyer et des lanternes ; leur volume natif conserve le dégagement des accès."
+      }
+    },
+    {
+      "registry": "HOMEWORLD_LEGACY_EXTERIOR_PLACEMENTS_V82",
+      "id": "exterior-v76-039",
+      "before": null,
+      "current": {
+        "x": 2900,
+        "y": 959,
+        "reason": "2026-12-02 : Lanterne du parvis rituel replacée au bord occidental visible, séparée du brasier, des jarres et des patrouilles ; source, échelle, étage et contact conservés."
+      }
+    },
+    {
+      "registry": "HOMEWORLD_LEGACY_EXTERIOR_PLACEMENTS_V82",
+      "id": "exterior-v76-015",
+      "before": null,
+      "current": {
+        "x": 3857,
+        "y": 2692,
+        "reason": "2026-12-02 : Lanterne de la galerie replacée dans la poche pavée au nord de la façade : elle était masquée à 82 %. Étage, art, échelle et collision natifs conservés."
+      }
+    },
+    {
+      "registry": "HOMEWORLD_LEGACY_EXTERIOR_PLACEMENTS_V82",
+      "id": "exterior-v76-055",
+      "before": null,
+      "current": {
+        "x": 4175,
+        "y": 2893,
+        "reason": "2026-12-02 : Lanterne de la galerie déplacée dans la poche pavée orientale, visible au bord de la maison, avec les dégagements V76 et les trajectoires des habitants conservés."
+      }
+    },
+    {
+      "registry": "HOMEWORLD_LEGACY_EXTERIOR_PLACEMENTS_V82",
+      "id": "exterior-v76-047",
+      "before": null,
+      "current": {
+        "x": 5940,
+        "y": 2095,
+        "reason": "2026-12-02 : Assise des remparts dégagée de la silhouette de la maison voisine, sur le pavement existant et hors de ses seuils, du mobilier et des circuits piétons ; source et orientation conservées."
+      }
+    },
+    {
+      "registry": "HOMEWORLD_LEGACY_FRONTAGE_PLACEMENTS_V82",
+      "id": "v75-frontage:rite-sanctum:1",
+      "before": null,
+      "current": {
+        "x": 3558.1,
+        "y": 1005.3,
+        "reason": "2026-12-02 : Bannière du sanctuaire visible dans la poche latérale du parvis, à l’écart de la façade domestique qui la masquait entièrement ; taille et orientation natives inchangées."
+      }
+    }
+  ],
+  "current": {
+    "label": "current",
+    "revertedIds": [],
+    "start": {
+      "x": 6790,
+      "y": 5540
+    },
+    "target": {
+      "x": 4500,
+      "y": 2960
+    },
+    "points": [
+      {
+        "x": 6790,
+        "y": 5540
+      },
+      {
+        "x": 6144,
+        "y": 5376
+      },
+      {
+        "x": 5472,
+        "y": 5280
+      },
+      {
+        "x": 4704,
+        "y": 5280
+      },
+      {
+        "x": 3936,
+        "y": 5280
+      },
+      {
+        "x": 3264,
+        "y": 5184
+      },
+      {
+        "x": 3168,
+        "y": 5088
+      },
+      {
+        "x": 3168,
+        "y": 4320
+      },
+      {
+        "x": 3168,
+        "y": 3552
+      },
+      {
+        "x": 3168,
+        "y": 3360
+      },
+      {
+        "x": 3744,
+        "y": 3264
+      },
+      {
+        "x": 4032,
+        "y": 3168
+      },
+      {
+        "x": 4032,
+        "y": 2976
+      },
+      {
+        "x": 4320,
+        "y": 2784
+      },
+      {
+        "x": 4416,
+        "y": 2784
+      },
+      {
+        "x": 4500,
+        "y": 2960
+      }
+    ],
+    "routeDistance": 7140.576561020594,
+    "ticks": 1421,
+    "walked": 7140.3749410165365,
+    "segments": [
+      {
+        "from": {
+          "x": 6790,
+          "y": 5540
+        },
+        "waypoint": {
+          "x": 6144,
+          "y": 5376
+        },
+        "to": {
+          "x": 6144,
+          "y": 5376
+        },
+        "ticks": 124,
+        "walked": 666.492310533287
+      },
+      {
+        "from": {
+          "x": 6144,
+          "y": 5376
+        },
+        "waypoint": {
+          "x": 5472,
+          "y": 5280
+        },
+        "to": {
+          "x": 5472.941805634532,
+          "y": 5280.134543662076
+        },
+        "ticks": 124,
+        "walked": 677.871142580888
+      },
+      {
+        "from": {
+          "x": 5472.941805634532,
+          "y": 5280.134543662076
+        },
+        "waypoint": {
+          "x": 4704,
+          "y": 5280
+        },
+        "to": {
+          "x": 4704,
+          "y": 5280
+        },
+        "ticks": 140,
+        "walked": 768.9418174052669
+      },
+      {
+        "from": {
+          "x": 4704,
+          "y": 5280
+        },
+        "waypoint": {
+          "x": 3936,
+          "y": 5280
+        },
+        "to": {
+          "x": 3936,
+          "y": 5280
+        },
+        "ticks": 140,
+        "walked": 768
+      },
+      {
+        "from": {
+          "x": 3936,
+          "y": 5280
+        },
+        "waypoint": {
+          "x": 3264,
+          "y": 5184
+        },
+        "to": {
+          "x": 3264.941805634511,
+          "y": 5184.134543662073
+        },
+        "ticks": 124,
+        "walked": 677.8711425809088
+      },
+      {
+        "from": {
+          "x": 3264.941805634511,
+          "y": 5184.134543662073
+        },
+        "waypoint": {
+          "x": 3168,
+          "y": 5088
+        },
+        "to": {
+          "x": 3168,
+          "y": 5088
+        },
+        "ticks": 29,
+        "walked": 136.52678918364109
+      },
+      {
+        "from": {
+          "x": 3168,
+          "y": 5088
+        },
+        "waypoint": {
+          "x": 3168,
+          "y": 4320
+        },
+        "to": {
+          "x": 3168,
+          "y": 4320
+        },
+        "ticks": 178,
+        "walked": 767.9999999999995
+      },
+      {
+        "from": {
+          "x": 3168,
+          "y": 4320
+        },
+        "waypoint": {
+          "x": 3168,
+          "y": 3552
+        },
+        "to": {
+          "x": 3168,
+          "y": 3552.9999999999964
+        },
+        "ticks": 177,
+        "walked": 767.0000000000609
+      },
+      {
+        "from": {
+          "x": 3168,
+          "y": 3552.9999999999964
+        },
+        "waypoint": {
+          "x": 3168,
+          "y": 3360
+        },
+        "to": {
+          "x": 3168,
+          "y": 3360
+        },
+        "ticks": 45,
+        "walked": 193.00000000001637
+      },
+      {
+        "from": {
+          "x": 3168,
+          "y": 3360
+        },
+        "waypoint": {
+          "x": 3744,
+          "y": 3264
+        },
+        "to": {
+          "x": 3743.758800285487,
+          "y": 3264.040199952419
+        },
+        "ticks": 107,
+        "walked": 583.7006761443727
+      },
+      {
+        "from": {
+          "x": 3743.758800285487,
+          "y": 3264.040199952419
+        },
+        "waypoint": {
+          "x": 4032,
+          "y": 3168
+        },
+        "to": {
+          "x": 4032,
+          "y": 3168
+        },
+        "ticks": 57,
+        "walked": 303.8201922515318
+      },
+      {
+        "from": {
+          "x": 4032,
+          "y": 3168
+        },
+        "waypoint": {
+          "x": 4032,
+          "y": 2976
+        },
+        "to": {
+          "x": 4032,
+          "y": 2976
+        },
+        "ticks": 45,
+        "walked": 192.00000000002
+      },
+      {
+        "from": {
+          "x": 4032,
+          "y": 2976
+        },
+        "waypoint": {
+          "x": 4320,
+          "y": 2784
+        },
+        "to": {
+          "x": 4320,
+          "y": 2784
+        },
+        "ticks": 69,
+        "walked": 346.13292244455533
+      },
+      {
+        "from": {
+          "x": 4320,
+          "y": 2784
+        },
+        "waypoint": {
+          "x": 4416,
+          "y": 2784
+        },
+        "to": {
+          "x": 4416,
+          "y": 2784
+        },
+        "ticks": 18,
+        "walked": 96
+      },
+      {
+        "from": {
+          "x": 4416,
+          "y": 2784
+        },
+        "waypoint": {
+          "x": 4500,
+          "y": 2960
+        },
+        "to": {
+          "x": 4500,
+          "y": 2960
+        },
+        "ticks": 44,
+        "walked": 195.01794789198811
+      }
+    ],
+    "parked": {
+      "actor": {
+        "x": 4500,
+        "y": 2960,
+        "vx": 45.53097584244824,
+        "vy": 95.3982350984279,
+        "facing": 1,
+        "grounded": true
+      },
+      "receipt": {
+        "sceneId": "D6-W-PNJ-ROLE-19",
+        "operationId": "port-compatible-cargo-v108",
+        "sourceSha256": "87ad5d1a6eaf49f2908a4457ef3f97b8f34db481a24bbc121d2e924559b19183",
+        "sourceCorpusSha256": "e36efdc3d5ac8fddb74dd683458b72873203446204e768b02aa13e4db17eed30",
+        "phase": "interrupted",
+        "resumePhase": "working",
+        "option": "A",
+        "last": {
+          "x": 4500,
+          "y": 2960
+        },
+        "walked": 7455.692241525085,
+        "lots": [
+          {
+            "id": "wide",
+            "ownerId": "local-quay-return-team",
+            "x": 4500,
+            "y": 2900,
+            "place": "ground"
+          },
+          {
+            "id": "narrow",
+            "ownerId": "local-quay-maintenance-team",
+            "x": 6740,
+            "y": 5420,
+            "place": "source"
+          }
+        ],
+        "carrier": null,
+        "ownerConsents": true,
+        "depositConsent": false,
+        "firstRackPrepared": false,
+        "passageTested": false,
+        "pickupWalked": null,
+        "passageStartWalked": null,
+        "retryLineReady": false,
+        "refusals": 0,
+        "interruptedCount": 1
+      }
+    }
+  },
+  "beforePr238Placements": {
+    "label": "current model with only pre-PR238 placements",
+    "revertedIds": [
+      "connection-furniture-v72:storm-chain:1",
+      "beacon-v64-undercity-refuge",
+      "beacon-v64-convoy-workshop",
+      "beacon-v64-rite-sanctum",
+      "life-v69-brazier-temple",
+      "exterior-v76-040",
+      "exterior-v76-039",
+      "exterior-v76-015",
+      "exterior-v76-055",
+      "exterior-v76-047",
+      "v75-frontage:rite-sanctum:1"
+    ],
+    "start": {
+      "x": 6790,
+      "y": 5540
+    },
+    "target": {
+      "x": 4500,
+      "y": 2960
+    },
+    "points": [
+      {
+        "x": 6790,
+        "y": 5540
+      },
+      {
+        "x": 6144,
+        "y": 5376
+      },
+      {
+        "x": 5472,
+        "y": 5280
+      },
+      {
+        "x": 4704,
+        "y": 5280
+      },
+      {
+        "x": 3936,
+        "y": 5280
+      },
+      {
+        "x": 3264,
+        "y": 5184
+      },
+      {
+        "x": 3168,
+        "y": 5088
+      },
+      {
+        "x": 3168,
+        "y": 4320
+      },
+      {
+        "x": 3168,
+        "y": 3552
+      },
+      {
+        "x": 3168,
+        "y": 3360
+      },
+      {
+        "x": 3744,
+        "y": 3264
+      },
+      {
+        "x": 4032,
+        "y": 3168
+      },
+      {
+        "x": 4032,
+        "y": 2976
+      },
+      {
+        "x": 4128,
+        "y": 2880
+      },
+      {
+        "x": 4320,
+        "y": 2976
+      },
+      {
+        "x": 4416,
+        "y": 2976
+      },
+      {
+        "x": 4500,
+        "y": 2960
+      }
+    ],
+    "routeDistance": 7035.362951817594,
+    "ticks": 1394,
+    "walked": 7034.4925605987555,
+    "segments": [
+      {
+        "from": {
+          "x": 6790,
+          "y": 5540
+        },
+        "waypoint": {
+          "x": 6144,
+          "y": 5376
+        },
+        "to": {
+          "x": 6144,
+          "y": 5376
+        },
+        "ticks": 124,
+        "walked": 666.492310533287
+      },
+      {
+        "from": {
+          "x": 6144,
+          "y": 5376
+        },
+        "waypoint": {
+          "x": 5472,
+          "y": 5280
+        },
+        "to": {
+          "x": 5472.941805634532,
+          "y": 5280.134543662076
+        },
+        "ticks": 124,
+        "walked": 677.871142580888
+      },
+      {
+        "from": {
+          "x": 5472.941805634532,
+          "y": 5280.134543662076
+        },
+        "waypoint": {
+          "x": 4704,
+          "y": 5280
+        },
+        "to": {
+          "x": 4704,
+          "y": 5280
+        },
+        "ticks": 140,
+        "walked": 768.9418174052669
+      },
+      {
+        "from": {
+          "x": 4704,
+          "y": 5280
+        },
+        "waypoint": {
+          "x": 3936,
+          "y": 5280
+        },
+        "to": {
+          "x": 3936,
+          "y": 5280
+        },
+        "ticks": 140,
+        "walked": 768
+      },
+      {
+        "from": {
+          "x": 3936,
+          "y": 5280
+        },
+        "waypoint": {
+          "x": 3264,
+          "y": 5184
+        },
+        "to": {
+          "x": 3264.941805634511,
+          "y": 5184.134543662073
+        },
+        "ticks": 124,
+        "walked": 677.8711425809088
+      },
+      {
+        "from": {
+          "x": 3264.941805634511,
+          "y": 5184.134543662073
+        },
+        "waypoint": {
+          "x": 3168,
+          "y": 5088
+        },
+        "to": {
+          "x": 3168,
+          "y": 5088
+        },
+        "ticks": 29,
+        "walked": 136.52678918364109
+      },
+      {
+        "from": {
+          "x": 3168,
+          "y": 5088
+        },
+        "waypoint": {
+          "x": 3168,
+          "y": 4320
+        },
+        "to": {
+          "x": 3168,
+          "y": 4320
+        },
+        "ticks": 178,
+        "walked": 767.9999999999995
+      },
+      {
+        "from": {
+          "x": 3168,
+          "y": 4320
+        },
+        "waypoint": {
+          "x": 3168,
+          "y": 3552
+        },
+        "to": {
+          "x": 3168,
+          "y": 3552.9999999999964
+        },
+        "ticks": 177,
+        "walked": 767.0000000000609
+      },
+      {
+        "from": {
+          "x": 3168,
+          "y": 3552.9999999999964
+        },
+        "waypoint": {
+          "x": 3168,
+          "y": 3360
+        },
+        "to": {
+          "x": 3168,
+          "y": 3360
+        },
+        "ticks": 45,
+        "walked": 193.00000000001637
+      },
+      {
+        "from": {
+          "x": 3168,
+          "y": 3360
+        },
+        "waypoint": {
+          "x": 3744,
+          "y": 3264
+        },
+        "to": {
+          "x": 3743.758800285487,
+          "y": 3264.040199952419
+        },
+        "ticks": 107,
+        "walked": 583.7006761443727
+      },
+      {
+        "from": {
+          "x": 3743.758800285487,
+          "y": 3264.040199952419
+        },
+        "waypoint": {
+          "x": 4032,
+          "y": 3168
+        },
+        "to": {
+          "x": 4032,
+          "y": 3168
+        },
+        "ticks": 57,
+        "walked": 303.8201922515318
+      },
+      {
+        "from": {
+          "x": 4032,
+          "y": 3168
+        },
+        "waypoint": {
+          "x": 4032,
+          "y": 2976
+        },
+        "to": {
+          "x": 4032,
+          "y": 2976
+        },
+        "ticks": 45,
+        "walked": 192.00000000002
+      },
+      {
+        "from": {
+          "x": 4032,
+          "y": 2976
+        },
+        "waypoint": {
+          "x": 4128,
+          "y": 2880
+        },
+        "to": {
+          "x": 4127.30632289694,
+          "y": 2880.6936771030596
+        },
+        "ticks": 28,
+        "walked": 134.7834944207607
+      },
+      {
+        "from": {
+          "x": 4127.30632289694,
+          "y": 2880.6936771030596
+        },
+        "waypoint": {
+          "x": 4320,
+          "y": 2976
+        },
+        "to": {
+          "x": 4320,
+          "y": 2976
+        },
+        "ticks": 42,
+        "walked": 214.97476219227974
+      },
+      {
+        "from": {
+          "x": 4320,
+          "y": 2976
+        },
+        "waypoint": {
+          "x": 4416,
+          "y": 2976
+        },
+        "to": {
+          "x": 4416,
+          "y": 2976
+        },
+        "ticks": 18,
+        "walked": 96
+      },
+      {
+        "from": {
+          "x": 4416,
+          "y": 2976
+        },
+        "waypoint": {
+          "x": 4500,
+          "y": 2960
+        },
+        "to": {
+          "x": 4500,
+          "y": 2960
+        },
+        "ticks": 16,
+        "walked": 85.51023330572207
+      }
+    ],
+    "parked": {
+      "actor": {
+        "x": 4500,
+        "y": 2960,
+        "vx": 228.6092265202933,
+        "vy": -43.54461457529396,
+        "facing": 1,
+        "grounded": true
+      },
+      "receipt": {
+        "sceneId": "D6-W-PNJ-ROLE-19",
+        "operationId": "port-compatible-cargo-v108",
+        "sourceSha256": "87ad5d1a6eaf49f2908a4457ef3f97b8f34db481a24bbc121d2e924559b19183",
+        "sourceCorpusSha256": "e36efdc3d5ac8fddb74dd683458b72873203446204e768b02aa13e4db17eed30",
+        "phase": "interrupted",
+        "resumePhase": "working",
+        "option": "A",
+        "last": {
+          "x": 4500,
+          "y": 2960
+        },
+        "walked": 7349.809861107304,
+        "lots": [
+          {
+            "id": "wide",
+            "ownerId": "local-quay-return-team",
+            "x": 4500,
+            "y": 2900,
+            "place": "ground"
+          },
+          {
+            "id": "narrow",
+            "ownerId": "local-quay-maintenance-team",
+            "x": 6740,
+            "y": 5420,
+            "place": "source"
+          }
+        ],
+        "carrier": null,
+        "ownerConsents": true,
+        "depositConsent": false,
+        "firstRackPrepared": false,
+        "passageTested": false,
+        "pickupWalked": null,
+        "passageStartWalked": null,
+        "retryLineReady": false,
+        "refusals": 0,
+        "interruptedCount": 1
+      }
+    }
+  },
+  "perPlacement": [
+    {
+      "label": "single placement reversion connection-furniture-v72:storm-chain:1",
+      "revertedIds": [
+        "connection-furniture-v72:storm-chain:1"
+      ],
+      "start": {
+        "x": 6790,
+        "y": 5540
+      },
+      "target": {
+        "x": 4500,
+        "y": 2960
+      },
+      "points": [
+        {
+          "x": 6790,
+          "y": 5540
+        },
+        {
+          "x": 6144,
+          "y": 5376
+        },
+        {
+          "x": 5472,
+          "y": 5280
+        },
+        {
+          "x": 4704,
+          "y": 5280
+        },
+        {
+          "x": 3936,
+          "y": 5280
+        },
+        {
+          "x": 3264,
+          "y": 5184
+        },
+        {
+          "x": 3168,
+          "y": 5088
+        },
+        {
+          "x": 3168,
+          "y": 4320
+        },
+        {
+          "x": 3168,
+          "y": 3552
+        },
+        {
+          "x": 3168,
+          "y": 3360
+        },
+        {
+          "x": 3744,
+          "y": 3264
+        },
+        {
+          "x": 4032,
+          "y": 3168
+        },
+        {
+          "x": 4032,
+          "y": 2976
+        },
+        {
+          "x": 4320,
+          "y": 2784
+        },
+        {
+          "x": 4416,
+          "y": 2784
+        },
+        {
+          "x": 4500,
+          "y": 2960
+        }
+      ],
+      "routeDistance": 7140.576561020594,
+      "ticks": 1421,
+      "walked": 7140.3749410165365,
+      "segments": [
+        {
+          "from": {
+            "x": 6790,
+            "y": 5540
+          },
+          "waypoint": {
+            "x": 6144,
+            "y": 5376
+          },
+          "to": {
+            "x": 6144,
+            "y": 5376
+          },
+          "ticks": 124,
+          "walked": 666.492310533287
+        },
+        {
+          "from": {
+            "x": 6144,
+            "y": 5376
+          },
+          "waypoint": {
+            "x": 5472,
+            "y": 5280
+          },
+          "to": {
+            "x": 5472.941805634532,
+            "y": 5280.134543662076
+          },
+          "ticks": 124,
+          "walked": 677.871142580888
+        },
+        {
+          "from": {
+            "x": 5472.941805634532,
+            "y": 5280.134543662076
+          },
+          "waypoint": {
+            "x": 4704,
+            "y": 5280
+          },
+          "to": {
+            "x": 4704,
+            "y": 5280
+          },
+          "ticks": 140,
+          "walked": 768.9418174052669
+        },
+        {
+          "from": {
+            "x": 4704,
+            "y": 5280
+          },
+          "waypoint": {
+            "x": 3936,
+            "y": 5280
+          },
+          "to": {
+            "x": 3936,
+            "y": 5280
+          },
+          "ticks": 140,
+          "walked": 768
+        },
+        {
+          "from": {
+            "x": 3936,
+            "y": 5280
+          },
+          "waypoint": {
+            "x": 3264,
+            "y": 5184
+          },
+          "to": {
+            "x": 3264.941805634511,
+            "y": 5184.134543662073
+          },
+          "ticks": 124,
+          "walked": 677.8711425809088
+        },
+        {
+          "from": {
+            "x": 3264.941805634511,
+            "y": 5184.134543662073
+          },
+          "waypoint": {
+            "x": 3168,
+            "y": 5088
+          },
+          "to": {
+            "x": 3168,
+            "y": 5088
+          },
+          "ticks": 29,
+          "walked": 136.52678918364109
+        },
+        {
+          "from": {
+            "x": 3168,
+            "y": 5088
+          },
+          "waypoint": {
+            "x": 3168,
+            "y": 4320
+          },
+          "to": {
+            "x": 3168,
+            "y": 4320
+          },
+          "ticks": 178,
+          "walked": 767.9999999999995
+        },
+        {
+          "from": {
+            "x": 3168,
+            "y": 4320
+          },
+          "waypoint": {
+            "x": 3168,
+            "y": 3552
+          },
+          "to": {
+            "x": 3168,
+            "y": 3552.9999999999964
+          },
+          "ticks": 177,
+          "walked": 767.0000000000609
+        },
+        {
+          "from": {
+            "x": 3168,
+            "y": 3552.9999999999964
+          },
+          "waypoint": {
+            "x": 3168,
+            "y": 3360
+          },
+          "to": {
+            "x": 3168,
+            "y": 3360
+          },
+          "ticks": 45,
+          "walked": 193.00000000001637
+        },
+        {
+          "from": {
+            "x": 3168,
+            "y": 3360
+          },
+          "waypoint": {
+            "x": 3744,
+            "y": 3264
+          },
+          "to": {
+            "x": 3743.758800285487,
+            "y": 3264.040199952419
+          },
+          "ticks": 107,
+          "walked": 583.7006761443727
+        },
+        {
+          "from": {
+            "x": 3743.758800285487,
+            "y": 3264.040199952419
+          },
+          "waypoint": {
+            "x": 4032,
+            "y": 3168
+          },
+          "to": {
+            "x": 4032,
+            "y": 3168
+          },
+          "ticks": 57,
+          "walked": 303.8201922515318
+        },
+        {
+          "from": {
+            "x": 4032,
+            "y": 3168
+          },
+          "waypoint": {
+            "x": 4032,
+            "y": 2976
+          },
+          "to": {
+            "x": 4032,
+            "y": 2976
+          },
+          "ticks": 45,
+          "walked": 192.00000000002
+        },
+        {
+          "from": {
+            "x": 4032,
+            "y": 2976
+          },
+          "waypoint": {
+            "x": 4320,
+            "y": 2784
+          },
+          "to": {
+            "x": 4320,
+            "y": 2784
+          },
+          "ticks": 69,
+          "walked": 346.13292244455533
+        },
+        {
+          "from": {
+            "x": 4320,
+            "y": 2784
+          },
+          "waypoint": {
+            "x": 4416,
+            "y": 2784
+          },
+          "to": {
+            "x": 4416,
+            "y": 2784
+          },
+          "ticks": 18,
+          "walked": 96
+        },
+        {
+          "from": {
+            "x": 4416,
+            "y": 2784
+          },
+          "waypoint": {
+            "x": 4500,
+            "y": 2960
+          },
+          "to": {
+            "x": 4500,
+            "y": 2960
+          },
+          "ticks": 44,
+          "walked": 195.01794789198811
+        }
+      ],
+      "parked": {
+        "actor": {
+          "x": 4500,
+          "y": 2960,
+          "vx": 45.53097584244824,
+          "vy": 95.3982350984279,
+          "facing": 1,
+          "grounded": true
+        },
+        "receipt": {
+          "sceneId": "D6-W-PNJ-ROLE-19",
+          "operationId": "port-compatible-cargo-v108",
+          "sourceSha256": "87ad5d1a6eaf49f2908a4457ef3f97b8f34db481a24bbc121d2e924559b19183",
+          "sourceCorpusSha256": "e36efdc3d5ac8fddb74dd683458b72873203446204e768b02aa13e4db17eed30",
+          "phase": "interrupted",
+          "resumePhase": "working",
+          "option": "A",
+          "last": {
+            "x": 4500,
+            "y": 2960
+          },
+          "walked": 7455.692241525085,
+          "lots": [
+            {
+              "id": "wide",
+              "ownerId": "local-quay-return-team",
+              "x": 4500,
+              "y": 2900,
+              "place": "ground"
+            },
+            {
+              "id": "narrow",
+              "ownerId": "local-quay-maintenance-team",
+              "x": 6740,
+              "y": 5420,
+              "place": "source"
+            }
+          ],
+          "carrier": null,
+          "ownerConsents": true,
+          "depositConsent": false,
+          "firstRackPrepared": false,
+          "passageTested": false,
+          "pickupWalked": null,
+          "passageStartWalked": null,
+          "retryLineReady": false,
+          "refusals": 0,
+          "interruptedCount": 1
+        }
+      }
+    },
+    {
+      "label": "single placement reversion beacon-v64-undercity-refuge",
+      "revertedIds": [
+        "beacon-v64-undercity-refuge"
+      ],
+      "start": {
+        "x": 6790,
+        "y": 5540
+      },
+      "target": {
+        "x": 4500,
+        "y": 2960
+      },
+      "points": [
+        {
+          "x": 6790,
+          "y": 5540
+        },
+        {
+          "x": 6144,
+          "y": 5376
+        },
+        {
+          "x": 5472,
+          "y": 5280
+        },
+        {
+          "x": 4704,
+          "y": 5280
+        },
+        {
+          "x": 3936,
+          "y": 5280
+        },
+        {
+          "x": 3264,
+          "y": 5184
+        },
+        {
+          "x": 3168,
+          "y": 5088
+        },
+        {
+          "x": 3168,
+          "y": 4320
+        },
+        {
+          "x": 3168,
+          "y": 3552
+        },
+        {
+          "x": 3168,
+          "y": 3360
+        },
+        {
+          "x": 3744,
+          "y": 3264
+        },
+        {
+          "x": 4032,
+          "y": 3168
+        },
+        {
+          "x": 4032,
+          "y": 2976
+        },
+        {
+          "x": 4320,
+          "y": 2784
+        },
+        {
+          "x": 4416,
+          "y": 2784
+        },
+        {
+          "x": 4500,
+          "y": 2960
+        }
+      ],
+      "routeDistance": 7140.576561020594,
+      "ticks": 1421,
+      "walked": 7140.3749410165365,
+      "segments": [
+        {
+          "from": {
+            "x": 6790,
+            "y": 5540
+          },
+          "waypoint": {
+            "x": 6144,
+            "y": 5376
+          },
+          "to": {
+            "x": 6144,
+            "y": 5376
+          },
+          "ticks": 124,
+          "walked": 666.492310533287
+        },
+        {
+          "from": {
+            "x": 6144,
+            "y": 5376
+          },
+          "waypoint": {
+            "x": 5472,
+            "y": 5280
+          },
+          "to": {
+            "x": 5472.941805634532,
+            "y": 5280.134543662076
+          },
+          "ticks": 124,
+          "walked": 677.871142580888
+        },
+        {
+          "from": {
+            "x": 5472.941805634532,
+            "y": 5280.134543662076
+          },
+          "waypoint": {
+            "x": 4704,
+            "y": 5280
+          },
+          "to": {
+            "x": 4704,
+            "y": 5280
+          },
+          "ticks": 140,
+          "walked": 768.9418174052669
+        },
+        {
+          "from": {
+            "x": 4704,
+            "y": 5280
+          },
+          "waypoint": {
+            "x": 3936,
+            "y": 5280
+          },
+          "to": {
+            "x": 3936,
+            "y": 5280
+          },
+          "ticks": 140,
+          "walked": 768
+        },
+        {
+          "from": {
+            "x": 3936,
+            "y": 5280
+          },
+          "waypoint": {
+            "x": 3264,
+            "y": 5184
+          },
+          "to": {
+            "x": 3264.941805634511,
+            "y": 5184.134543662073
+          },
+          "ticks": 124,
+          "walked": 677.8711425809088
+        },
+        {
+          "from": {
+            "x": 3264.941805634511,
+            "y": 5184.134543662073
+          },
+          "waypoint": {
+            "x": 3168,
+            "y": 5088
+          },
+          "to": {
+            "x": 3168,
+            "y": 5088
+          },
+          "ticks": 29,
+          "walked": 136.52678918364109
+        },
+        {
+          "from": {
+            "x": 3168,
+            "y": 5088
+          },
+          "waypoint": {
+            "x": 3168,
+            "y": 4320
+          },
+          "to": {
+            "x": 3168,
+            "y": 4320
+          },
+          "ticks": 178,
+          "walked": 767.9999999999995
+        },
+        {
+          "from": {
+            "x": 3168,
+            "y": 4320
+          },
+          "waypoint": {
+            "x": 3168,
+            "y": 3552
+          },
+          "to": {
+            "x": 3168,
+            "y": 3552.9999999999964
+          },
+          "ticks": 177,
+          "walked": 767.0000000000609
+        },
+        {
+          "from": {
+            "x": 3168,
+            "y": 3552.9999999999964
+          },
+          "waypoint": {
+            "x": 3168,
+            "y": 3360
+          },
+          "to": {
+            "x": 3168,
+            "y": 3360
+          },
+          "ticks": 45,
+          "walked": 193.00000000001637
+        },
+        {
+          "from": {
+            "x": 3168,
+            "y": 3360
+          },
+          "waypoint": {
+            "x": 3744,
+            "y": 3264
+          },
+          "to": {
+            "x": 3743.758800285487,
+            "y": 3264.040199952419
+          },
+          "ticks": 107,
+          "walked": 583.7006761443727
+        },
+        {
+          "from": {
+            "x": 3743.758800285487,
+            "y": 3264.040199952419
+          },
+          "waypoint": {
+            "x": 4032,
+            "y": 3168
+          },
+          "to": {
+            "x": 4032,
+            "y": 3168
+          },
+          "ticks": 57,
+          "walked": 303.8201922515318
+        },
+        {
+          "from": {
+            "x": 4032,
+            "y": 3168
+          },
+          "waypoint": {
+            "x": 4032,
+            "y": 2976
+          },
+          "to": {
+            "x": 4032,
+            "y": 2976
+          },
+          "ticks": 45,
+          "walked": 192.00000000002
+        },
+        {
+          "from": {
+            "x": 4032,
+            "y": 2976
+          },
+          "waypoint": {
+            "x": 4320,
+            "y": 2784
+          },
+          "to": {
+            "x": 4320,
+            "y": 2784
+          },
+          "ticks": 69,
+          "walked": 346.13292244455533
+        },
+        {
+          "from": {
+            "x": 4320,
+            "y": 2784
+          },
+          "waypoint": {
+            "x": 4416,
+            "y": 2784
+          },
+          "to": {
+            "x": 4416,
+            "y": 2784
+          },
+          "ticks": 18,
+          "walked": 96
+        },
+        {
+          "from": {
+            "x": 4416,
+            "y": 2784
+          },
+          "waypoint": {
+            "x": 4500,
+            "y": 2960
+          },
+          "to": {
+            "x": 4500,
+            "y": 2960
+          },
+          "ticks": 44,
+          "walked": 195.01794789198811
+        }
+      ],
+      "parked": {
+        "actor": {
+          "x": 4500,
+          "y": 2960,
+          "vx": 45.53097584244824,
+          "vy": 95.3982350984279,
+          "facing": 1,
+          "grounded": true
+        },
+        "receipt": {
+          "sceneId": "D6-W-PNJ-ROLE-19",
+          "operationId": "port-compatible-cargo-v108",
+          "sourceSha256": "87ad5d1a6eaf49f2908a4457ef3f97b8f34db481a24bbc121d2e924559b19183",
+          "sourceCorpusSha256": "e36efdc3d5ac8fddb74dd683458b72873203446204e768b02aa13e4db17eed30",
+          "phase": "interrupted",
+          "resumePhase": "working",
+          "option": "A",
+          "last": {
+            "x": 4500,
+            "y": 2960
+          },
+          "walked": 7455.692241525085,
+          "lots": [
+            {
+              "id": "wide",
+              "ownerId": "local-quay-return-team",
+              "x": 4500,
+              "y": 2900,
+              "place": "ground"
+            },
+            {
+              "id": "narrow",
+              "ownerId": "local-quay-maintenance-team",
+              "x": 6740,
+              "y": 5420,
+              "place": "source"
+            }
+          ],
+          "carrier": null,
+          "ownerConsents": true,
+          "depositConsent": false,
+          "firstRackPrepared": false,
+          "passageTested": false,
+          "pickupWalked": null,
+          "passageStartWalked": null,
+          "retryLineReady": false,
+          "refusals": 0,
+          "interruptedCount": 1
+        }
+      }
+    },
+    {
+      "label": "single placement reversion beacon-v64-convoy-workshop",
+      "revertedIds": [
+        "beacon-v64-convoy-workshop"
+      ],
+      "start": {
+        "x": 6790,
+        "y": 5540
+      },
+      "target": {
+        "x": 4500,
+        "y": 2960
+      },
+      "points": [
+        {
+          "x": 6790,
+          "y": 5540
+        },
+        {
+          "x": 6144,
+          "y": 5376
+        },
+        {
+          "x": 5472,
+          "y": 5280
+        },
+        {
+          "x": 4704,
+          "y": 5280
+        },
+        {
+          "x": 3936,
+          "y": 5280
+        },
+        {
+          "x": 3264,
+          "y": 5184
+        },
+        {
+          "x": 3168,
+          "y": 5088
+        },
+        {
+          "x": 3168,
+          "y": 4320
+        },
+        {
+          "x": 3168,
+          "y": 3552
+        },
+        {
+          "x": 3168,
+          "y": 3360
+        },
+        {
+          "x": 3744,
+          "y": 3264
+        },
+        {
+          "x": 4032,
+          "y": 3168
+        },
+        {
+          "x": 4032,
+          "y": 2976
+        },
+        {
+          "x": 4320,
+          "y": 2784
+        },
+        {
+          "x": 4416,
+          "y": 2784
+        },
+        {
+          "x": 4500,
+          "y": 2960
+        }
+      ],
+      "routeDistance": 7140.576561020594,
+      "ticks": 1421,
+      "walked": 7140.3749410165365,
+      "segments": [
+        {
+          "from": {
+            "x": 6790,
+            "y": 5540
+          },
+          "waypoint": {
+            "x": 6144,
+            "y": 5376
+          },
+          "to": {
+            "x": 6144,
+            "y": 5376
+          },
+          "ticks": 124,
+          "walked": 666.492310533287
+        },
+        {
+          "from": {
+            "x": 6144,
+            "y": 5376
+          },
+          "waypoint": {
+            "x": 5472,
+            "y": 5280
+          },
+          "to": {
+            "x": 5472.941805634532,
+            "y": 5280.134543662076
+          },
+          "ticks": 124,
+          "walked": 677.871142580888
+        },
+        {
+          "from": {
+            "x": 5472.941805634532,
+            "y": 5280.134543662076
+          },
+          "waypoint": {
+            "x": 4704,
+            "y": 5280
+          },
+          "to": {
+            "x": 4704,
+            "y": 5280
+          },
+          "ticks": 140,
+          "walked": 768.9418174052669
+        },
+        {
+          "from": {
+            "x": 4704,
+            "y": 5280
+          },
+          "waypoint": {
+            "x": 3936,
+            "y": 5280
+          },
+          "to": {
+            "x": 3936,
+            "y": 5280
+          },
+          "ticks": 140,
+          "walked": 768
+        },
+        {
+          "from": {
+            "x": 3936,
+            "y": 5280
+          },
+          "waypoint": {
+            "x": 3264,
+            "y": 5184
+          },
+          "to": {
+            "x": 3264.941805634511,
+            "y": 5184.134543662073
+          },
+          "ticks": 124,
+          "walked": 677.8711425809088
+        },
+        {
+          "from": {
+            "x": 3264.941805634511,
+            "y": 5184.134543662073
+          },
+          "waypoint": {
+            "x": 3168,
+            "y": 5088
+          },
+          "to": {
+            "x": 3168,
+            "y": 5088
+          },
+          "ticks": 29,
+          "walked": 136.52678918364109
+        },
+        {
+          "from": {
+            "x": 3168,
+            "y": 5088
+          },
+          "waypoint": {
+            "x": 3168,
+            "y": 4320
+          },
+          "to": {
+            "x": 3168,
+            "y": 4320
+          },
+          "ticks": 178,
+          "walked": 767.9999999999995
+        },
+        {
+          "from": {
+            "x": 3168,
+            "y": 4320
+          },
+          "waypoint": {
+            "x": 3168,
+            "y": 3552
+          },
+          "to": {
+            "x": 3168,
+            "y": 3552.9999999999964
+          },
+          "ticks": 177,
+          "walked": 767.0000000000609
+        },
+        {
+          "from": {
+            "x": 3168,
+            "y": 3552.9999999999964
+          },
+          "waypoint": {
+            "x": 3168,
+            "y": 3360
+          },
+          "to": {
+            "x": 3168,
+            "y": 3360
+          },
+          "ticks": 45,
+          "walked": 193.00000000001637
+        },
+        {
+          "from": {
+            "x": 3168,
+            "y": 3360
+          },
+          "waypoint": {
+            "x": 3744,
+            "y": 3264
+          },
+          "to": {
+            "x": 3743.758800285487,
+            "y": 3264.040199952419
+          },
+          "ticks": 107,
+          "walked": 583.7006761443727
+        },
+        {
+          "from": {
+            "x": 3743.758800285487,
+            "y": 3264.040199952419
+          },
+          "waypoint": {
+            "x": 4032,
+            "y": 3168
+          },
+          "to": {
+            "x": 4032,
+            "y": 3168
+          },
+          "ticks": 57,
+          "walked": 303.8201922515318
+        },
+        {
+          "from": {
+            "x": 4032,
+            "y": 3168
+          },
+          "waypoint": {
+            "x": 4032,
+            "y": 2976
+          },
+          "to": {
+            "x": 4032,
+            "y": 2976
+          },
+          "ticks": 45,
+          "walked": 192.00000000002
+        },
+        {
+          "from": {
+            "x": 4032,
+            "y": 2976
+          },
+          "waypoint": {
+            "x": 4320,
+            "y": 2784
+          },
+          "to": {
+            "x": 4320,
+            "y": 2784
+          },
+          "ticks": 69,
+          "walked": 346.13292244455533
+        },
+        {
+          "from": {
+            "x": 4320,
+            "y": 2784
+          },
+          "waypoint": {
+            "x": 4416,
+            "y": 2784
+          },
+          "to": {
+            "x": 4416,
+            "y": 2784
+          },
+          "ticks": 18,
+          "walked": 96
+        },
+        {
+          "from": {
+            "x": 4416,
+            "y": 2784
+          },
+          "waypoint": {
+            "x": 4500,
+            "y": 2960
+          },
+          "to": {
+            "x": 4500,
+            "y": 2960
+          },
+          "ticks": 44,
+          "walked": 195.01794789198811
+        }
+      ],
+      "parked": {
+        "actor": {
+          "x": 4500,
+          "y": 2960,
+          "vx": 45.53097584244824,
+          "vy": 95.3982350984279,
+          "facing": 1,
+          "grounded": true
+        },
+        "receipt": {
+          "sceneId": "D6-W-PNJ-ROLE-19",
+          "operationId": "port-compatible-cargo-v108",
+          "sourceSha256": "87ad5d1a6eaf49f2908a4457ef3f97b8f34db481a24bbc121d2e924559b19183",
+          "sourceCorpusSha256": "e36efdc3d5ac8fddb74dd683458b72873203446204e768b02aa13e4db17eed30",
+          "phase": "interrupted",
+          "resumePhase": "working",
+          "option": "A",
+          "last": {
+            "x": 4500,
+            "y": 2960
+          },
+          "walked": 7455.692241525085,
+          "lots": [
+            {
+              "id": "wide",
+              "ownerId": "local-quay-return-team",
+              "x": 4500,
+              "y": 2900,
+              "place": "ground"
+            },
+            {
+              "id": "narrow",
+              "ownerId": "local-quay-maintenance-team",
+              "x": 6740,
+              "y": 5420,
+              "place": "source"
+            }
+          ],
+          "carrier": null,
+          "ownerConsents": true,
+          "depositConsent": false,
+          "firstRackPrepared": false,
+          "passageTested": false,
+          "pickupWalked": null,
+          "passageStartWalked": null,
+          "retryLineReady": false,
+          "refusals": 0,
+          "interruptedCount": 1
+        }
+      }
+    },
+    {
+      "label": "single placement reversion beacon-v64-rite-sanctum",
+      "revertedIds": [
+        "beacon-v64-rite-sanctum"
+      ],
+      "start": {
+        "x": 6790,
+        "y": 5540
+      },
+      "target": {
+        "x": 4500,
+        "y": 2960
+      },
+      "points": [
+        {
+          "x": 6790,
+          "y": 5540
+        },
+        {
+          "x": 6144,
+          "y": 5376
+        },
+        {
+          "x": 5472,
+          "y": 5280
+        },
+        {
+          "x": 4704,
+          "y": 5280
+        },
+        {
+          "x": 3936,
+          "y": 5280
+        },
+        {
+          "x": 3264,
+          "y": 5184
+        },
+        {
+          "x": 3168,
+          "y": 5088
+        },
+        {
+          "x": 3168,
+          "y": 4320
+        },
+        {
+          "x": 3168,
+          "y": 3552
+        },
+        {
+          "x": 3168,
+          "y": 3360
+        },
+        {
+          "x": 3744,
+          "y": 3264
+        },
+        {
+          "x": 4032,
+          "y": 3168
+        },
+        {
+          "x": 4032,
+          "y": 2976
+        },
+        {
+          "x": 4320,
+          "y": 2784
+        },
+        {
+          "x": 4416,
+          "y": 2784
+        },
+        {
+          "x": 4500,
+          "y": 2960
+        }
+      ],
+      "routeDistance": 7140.576561020594,
+      "ticks": 1421,
+      "walked": 7140.3749410165365,
+      "segments": [
+        {
+          "from": {
+            "x": 6790,
+            "y": 5540
+          },
+          "waypoint": {
+            "x": 6144,
+            "y": 5376
+          },
+          "to": {
+            "x": 6144,
+            "y": 5376
+          },
+          "ticks": 124,
+          "walked": 666.492310533287
+        },
+        {
+          "from": {
+            "x": 6144,
+            "y": 5376
+          },
+          "waypoint": {
+            "x": 5472,
+            "y": 5280
+          },
+          "to": {
+            "x": 5472.941805634532,
+            "y": 5280.134543662076
+          },
+          "ticks": 124,
+          "walked": 677.871142580888
+        },
+        {
+          "from": {
+            "x": 5472.941805634532,
+            "y": 5280.134543662076
+          },
+          "waypoint": {
+            "x": 4704,
+            "y": 5280
+          },
+          "to": {
+            "x": 4704,
+            "y": 5280
+          },
+          "ticks": 140,
+          "walked": 768.9418174052669
+        },
+        {
+          "from": {
+            "x": 4704,
+            "y": 5280
+          },
+          "waypoint": {
+            "x": 3936,
+            "y": 5280
+          },
+          "to": {
+            "x": 3936,
+            "y": 5280
+          },
+          "ticks": 140,
+          "walked": 768
+        },
+        {
+          "from": {
+            "x": 3936,
+            "y": 5280
+          },
+          "waypoint": {
+            "x": 3264,
+            "y": 5184
+          },
+          "to": {
+            "x": 3264.941805634511,
+            "y": 5184.134543662073
+          },
+          "ticks": 124,
+          "walked": 677.8711425809088
+        },
+        {
+          "from": {
+            "x": 3264.941805634511,
+            "y": 5184.134543662073
+          },
+          "waypoint": {
+            "x": 3168,
+            "y": 5088
+          },
+          "to": {
+            "x": 3168,
+            "y": 5088
+          },
+          "ticks": 29,
+          "walked": 136.52678918364109
+        },
+        {
+          "from": {
+            "x": 3168,
+            "y": 5088
+          },
+          "waypoint": {
+            "x": 3168,
+            "y": 4320
+          },
+          "to": {
+            "x": 3168,
+            "y": 4320
+          },
+          "ticks": 178,
+          "walked": 767.9999999999995
+        },
+        {
+          "from": {
+            "x": 3168,
+            "y": 4320
+          },
+          "waypoint": {
+            "x": 3168,
+            "y": 3552
+          },
+          "to": {
+            "x": 3168,
+            "y": 3552.9999999999964
+          },
+          "ticks": 177,
+          "walked": 767.0000000000609
+        },
+        {
+          "from": {
+            "x": 3168,
+            "y": 3552.9999999999964
+          },
+          "waypoint": {
+            "x": 3168,
+            "y": 3360
+          },
+          "to": {
+            "x": 3168,
+            "y": 3360
+          },
+          "ticks": 45,
+          "walked": 193.00000000001637
+        },
+        {
+          "from": {
+            "x": 3168,
+            "y": 3360
+          },
+          "waypoint": {
+            "x": 3744,
+            "y": 3264
+          },
+          "to": {
+            "x": 3743.758800285487,
+            "y": 3264.040199952419
+          },
+          "ticks": 107,
+          "walked": 583.7006761443727
+        },
+        {
+          "from": {
+            "x": 3743.758800285487,
+            "y": 3264.040199952419
+          },
+          "waypoint": {
+            "x": 4032,
+            "y": 3168
+          },
+          "to": {
+            "x": 4032,
+            "y": 3168
+          },
+          "ticks": 57,
+          "walked": 303.8201922515318
+        },
+        {
+          "from": {
+            "x": 4032,
+            "y": 3168
+          },
+          "waypoint": {
+            "x": 4032,
+            "y": 2976
+          },
+          "to": {
+            "x": 4032,
+            "y": 2976
+          },
+          "ticks": 45,
+          "walked": 192.00000000002
+        },
+        {
+          "from": {
+            "x": 4032,
+            "y": 2976
+          },
+          "waypoint": {
+            "x": 4320,
+            "y": 2784
+          },
+          "to": {
+            "x": 4320,
+            "y": 2784
+          },
+          "ticks": 69,
+          "walked": 346.13292244455533
+        },
+        {
+          "from": {
+            "x": 4320,
+            "y": 2784
+          },
+          "waypoint": {
+            "x": 4416,
+            "y": 2784
+          },
+          "to": {
+            "x": 4416,
+            "y": 2784
+          },
+          "ticks": 18,
+          "walked": 96
+        },
+        {
+          "from": {
+            "x": 4416,
+            "y": 2784
+          },
+          "waypoint": {
+            "x": 4500,
+            "y": 2960
+          },
+          "to": {
+            "x": 4500,
+            "y": 2960
+          },
+          "ticks": 44,
+          "walked": 195.01794789198811
+        }
+      ],
+      "parked": {
+        "actor": {
+          "x": 4500,
+          "y": 2960,
+          "vx": 45.53097584244824,
+          "vy": 95.3982350984279,
+          "facing": 1,
+          "grounded": true
+        },
+        "receipt": {
+          "sceneId": "D6-W-PNJ-ROLE-19",
+          "operationId": "port-compatible-cargo-v108",
+          "sourceSha256": "87ad5d1a6eaf49f2908a4457ef3f97b8f34db481a24bbc121d2e924559b19183",
+          "sourceCorpusSha256": "e36efdc3d5ac8fddb74dd683458b72873203446204e768b02aa13e4db17eed30",
+          "phase": "interrupted",
+          "resumePhase": "working",
+          "option": "A",
+          "last": {
+            "x": 4500,
+            "y": 2960
+          },
+          "walked": 7455.692241525085,
+          "lots": [
+            {
+              "id": "wide",
+              "ownerId": "local-quay-return-team",
+              "x": 4500,
+              "y": 2900,
+              "place": "ground"
+            },
+            {
+              "id": "narrow",
+              "ownerId": "local-quay-maintenance-team",
+              "x": 6740,
+              "y": 5420,
+              "place": "source"
+            }
+          ],
+          "carrier": null,
+          "ownerConsents": true,
+          "depositConsent": false,
+          "firstRackPrepared": false,
+          "passageTested": false,
+          "pickupWalked": null,
+          "passageStartWalked": null,
+          "retryLineReady": false,
+          "refusals": 0,
+          "interruptedCount": 1
+        }
+      }
+    },
+    {
+      "label": "single placement reversion life-v69-brazier-temple",
+      "revertedIds": [
+        "life-v69-brazier-temple"
+      ],
+      "start": {
+        "x": 6790,
+        "y": 5540
+      },
+      "target": {
+        "x": 4500,
+        "y": 2960
+      },
+      "points": [
+        {
+          "x": 6790,
+          "y": 5540
+        },
+        {
+          "x": 6144,
+          "y": 5376
+        },
+        {
+          "x": 5472,
+          "y": 5280
+        },
+        {
+          "x": 4704,
+          "y": 5280
+        },
+        {
+          "x": 3936,
+          "y": 5280
+        },
+        {
+          "x": 3264,
+          "y": 5184
+        },
+        {
+          "x": 3168,
+          "y": 5088
+        },
+        {
+          "x": 3168,
+          "y": 4320
+        },
+        {
+          "x": 3168,
+          "y": 3552
+        },
+        {
+          "x": 3168,
+          "y": 3360
+        },
+        {
+          "x": 3744,
+          "y": 3264
+        },
+        {
+          "x": 4032,
+          "y": 3168
+        },
+        {
+          "x": 4032,
+          "y": 2976
+        },
+        {
+          "x": 4320,
+          "y": 2784
+        },
+        {
+          "x": 4416,
+          "y": 2784
+        },
+        {
+          "x": 4500,
+          "y": 2960
+        }
+      ],
+      "routeDistance": 7140.576561020594,
+      "ticks": 1421,
+      "walked": 7140.3749410165365,
+      "segments": [
+        {
+          "from": {
+            "x": 6790,
+            "y": 5540
+          },
+          "waypoint": {
+            "x": 6144,
+            "y": 5376
+          },
+          "to": {
+            "x": 6144,
+            "y": 5376
+          },
+          "ticks": 124,
+          "walked": 666.492310533287
+        },
+        {
+          "from": {
+            "x": 6144,
+            "y": 5376
+          },
+          "waypoint": {
+            "x": 5472,
+            "y": 5280
+          },
+          "to": {
+            "x": 5472.941805634532,
+            "y": 5280.134543662076
+          },
+          "ticks": 124,
+          "walked": 677.871142580888
+        },
+        {
+          "from": {
+            "x": 5472.941805634532,
+            "y": 5280.134543662076
+          },
+          "waypoint": {
+            "x": 4704,
+            "y": 5280
+          },
+          "to": {
+            "x": 4704,
+            "y": 5280
+          },
+          "ticks": 140,
+          "walked": 768.9418174052669
+        },
+        {
+          "from": {
+            "x": 4704,
+            "y": 5280
+          },
+          "waypoint": {
+            "x": 3936,
+            "y": 5280
+          },
+          "to": {
+            "x": 3936,
+            "y": 5280
+          },
+          "ticks": 140,
+          "walked": 768
+        },
+        {
+          "from": {
+            "x": 3936,
+            "y": 5280
+          },
+          "waypoint": {
+            "x": 3264,
+            "y": 5184
+          },
+          "to": {
+            "x": 3264.941805634511,
+            "y": 5184.134543662073
+          },
+          "ticks": 124,
+          "walked": 677.8711425809088
+        },
+        {
+          "from": {
+            "x": 3264.941805634511,
+            "y": 5184.134543662073
+          },
+          "waypoint": {
+            "x": 3168,
+            "y": 5088
+          },
+          "to": {
+            "x": 3168,
+            "y": 5088
+          },
+          "ticks": 29,
+          "walked": 136.52678918364109
+        },
+        {
+          "from": {
+            "x": 3168,
+            "y": 5088
+          },
+          "waypoint": {
+            "x": 3168,
+            "y": 4320
+          },
+          "to": {
+            "x": 3168,
+            "y": 4320
+          },
+          "ticks": 178,
+          "walked": 767.9999999999995
+        },
+        {
+          "from": {
+            "x": 3168,
+            "y": 4320
+          },
+          "waypoint": {
+            "x": 3168,
+            "y": 3552
+          },
+          "to": {
+            "x": 3168,
+            "y": 3552.9999999999964
+          },
+          "ticks": 177,
+          "walked": 767.0000000000609
+        },
+        {
+          "from": {
+            "x": 3168,
+            "y": 3552.9999999999964
+          },
+          "waypoint": {
+            "x": 3168,
+            "y": 3360
+          },
+          "to": {
+            "x": 3168,
+            "y": 3360
+          },
+          "ticks": 45,
+          "walked": 193.00000000001637
+        },
+        {
+          "from": {
+            "x": 3168,
+            "y": 3360
+          },
+          "waypoint": {
+            "x": 3744,
+            "y": 3264
+          },
+          "to": {
+            "x": 3743.758800285487,
+            "y": 3264.040199952419
+          },
+          "ticks": 107,
+          "walked": 583.7006761443727
+        },
+        {
+          "from": {
+            "x": 3743.758800285487,
+            "y": 3264.040199952419
+          },
+          "waypoint": {
+            "x": 4032,
+            "y": 3168
+          },
+          "to": {
+            "x": 4032,
+            "y": 3168
+          },
+          "ticks": 57,
+          "walked": 303.8201922515318
+        },
+        {
+          "from": {
+            "x": 4032,
+            "y": 3168
+          },
+          "waypoint": {
+            "x": 4032,
+            "y": 2976
+          },
+          "to": {
+            "x": 4032,
+            "y": 2976
+          },
+          "ticks": 45,
+          "walked": 192.00000000002
+        },
+        {
+          "from": {
+            "x": 4032,
+            "y": 2976
+          },
+          "waypoint": {
+            "x": 4320,
+            "y": 2784
+          },
+          "to": {
+            "x": 4320,
+            "y": 2784
+          },
+          "ticks": 69,
+          "walked": 346.13292244455533
+        },
+        {
+          "from": {
+            "x": 4320,
+            "y": 2784
+          },
+          "waypoint": {
+            "x": 4416,
+            "y": 2784
+          },
+          "to": {
+            "x": 4416,
+            "y": 2784
+          },
+          "ticks": 18,
+          "walked": 96
+        },
+        {
+          "from": {
+            "x": 4416,
+            "y": 2784
+          },
+          "waypoint": {
+            "x": 4500,
+            "y": 2960
+          },
+          "to": {
+            "x": 4500,
+            "y": 2960
+          },
+          "ticks": 44,
+          "walked": 195.01794789198811
+        }
+      ],
+      "parked": {
+        "actor": {
+          "x": 4500,
+          "y": 2960,
+          "vx": 45.53097584244824,
+          "vy": 95.3982350984279,
+          "facing": 1,
+          "grounded": true
+        },
+        "receipt": {
+          "sceneId": "D6-W-PNJ-ROLE-19",
+          "operationId": "port-compatible-cargo-v108",
+          "sourceSha256": "87ad5d1a6eaf49f2908a4457ef3f97b8f34db481a24bbc121d2e924559b19183",
+          "sourceCorpusSha256": "e36efdc3d5ac8fddb74dd683458b72873203446204e768b02aa13e4db17eed30",
+          "phase": "interrupted",
+          "resumePhase": "working",
+          "option": "A",
+          "last": {
+            "x": 4500,
+            "y": 2960
+          },
+          "walked": 7455.692241525085,
+          "lots": [
+            {
+              "id": "wide",
+              "ownerId": "local-quay-return-team",
+              "x": 4500,
+              "y": 2900,
+              "place": "ground"
+            },
+            {
+              "id": "narrow",
+              "ownerId": "local-quay-maintenance-team",
+              "x": 6740,
+              "y": 5420,
+              "place": "source"
+            }
+          ],
+          "carrier": null,
+          "ownerConsents": true,
+          "depositConsent": false,
+          "firstRackPrepared": false,
+          "passageTested": false,
+          "pickupWalked": null,
+          "passageStartWalked": null,
+          "retryLineReady": false,
+          "refusals": 0,
+          "interruptedCount": 1
+        }
+      }
+    },
+    {
+      "label": "single placement reversion exterior-v76-040",
+      "revertedIds": [
+        "exterior-v76-040"
+      ],
+      "start": {
+        "x": 6790,
+        "y": 5540
+      },
+      "target": {
+        "x": 4500,
+        "y": 2960
+      },
+      "points": [
+        {
+          "x": 6790,
+          "y": 5540
+        },
+        {
+          "x": 6144,
+          "y": 5376
+        },
+        {
+          "x": 5472,
+          "y": 5280
+        },
+        {
+          "x": 4704,
+          "y": 5280
+        },
+        {
+          "x": 3936,
+          "y": 5280
+        },
+        {
+          "x": 3264,
+          "y": 5184
+        },
+        {
+          "x": 3168,
+          "y": 5088
+        },
+        {
+          "x": 3168,
+          "y": 4320
+        },
+        {
+          "x": 3168,
+          "y": 3552
+        },
+        {
+          "x": 3168,
+          "y": 3360
+        },
+        {
+          "x": 3744,
+          "y": 3264
+        },
+        {
+          "x": 4032,
+          "y": 3168
+        },
+        {
+          "x": 4032,
+          "y": 2976
+        },
+        {
+          "x": 4320,
+          "y": 2784
+        },
+        {
+          "x": 4416,
+          "y": 2784
+        },
+        {
+          "x": 4500,
+          "y": 2960
+        }
+      ],
+      "routeDistance": 7140.576561020594,
+      "ticks": 1421,
+      "walked": 7140.3749410165365,
+      "segments": [
+        {
+          "from": {
+            "x": 6790,
+            "y": 5540
+          },
+          "waypoint": {
+            "x": 6144,
+            "y": 5376
+          },
+          "to": {
+            "x": 6144,
+            "y": 5376
+          },
+          "ticks": 124,
+          "walked": 666.492310533287
+        },
+        {
+          "from": {
+            "x": 6144,
+            "y": 5376
+          },
+          "waypoint": {
+            "x": 5472,
+            "y": 5280
+          },
+          "to": {
+            "x": 5472.941805634532,
+            "y": 5280.134543662076
+          },
+          "ticks": 124,
+          "walked": 677.871142580888
+        },
+        {
+          "from": {
+            "x": 5472.941805634532,
+            "y": 5280.134543662076
+          },
+          "waypoint": {
+            "x": 4704,
+            "y": 5280
+          },
+          "to": {
+            "x": 4704,
+            "y": 5280
+          },
+          "ticks": 140,
+          "walked": 768.9418174052669
+        },
+        {
+          "from": {
+            "x": 4704,
+            "y": 5280
+          },
+          "waypoint": {
+            "x": 3936,
+            "y": 5280
+          },
+          "to": {
+            "x": 3936,
+            "y": 5280
+          },
+          "ticks": 140,
+          "walked": 768
+        },
+        {
+          "from": {
+            "x": 3936,
+            "y": 5280
+          },
+          "waypoint": {
+            "x": 3264,
+            "y": 5184
+          },
+          "to": {
+            "x": 3264.941805634511,
+            "y": 5184.134543662073
+          },
+          "ticks": 124,
+          "walked": 677.8711425809088
+        },
+        {
+          "from": {
+            "x": 3264.941805634511,
+            "y": 5184.134543662073
+          },
+          "waypoint": {
+            "x": 3168,
+            "y": 5088
+          },
+          "to": {
+            "x": 3168,
+            "y": 5088
+          },
+          "ticks": 29,
+          "walked": 136.52678918364109
+        },
+        {
+          "from": {
+            "x": 3168,
+            "y": 5088
+          },
+          "waypoint": {
+            "x": 3168,
+            "y": 4320
+          },
+          "to": {
+            "x": 3168,
+            "y": 4320
+          },
+          "ticks": 178,
+          "walked": 767.9999999999995
+        },
+        {
+          "from": {
+            "x": 3168,
+            "y": 4320
+          },
+          "waypoint": {
+            "x": 3168,
+            "y": 3552
+          },
+          "to": {
+            "x": 3168,
+            "y": 3552.9999999999964
+          },
+          "ticks": 177,
+          "walked": 767.0000000000609
+        },
+        {
+          "from": {
+            "x": 3168,
+            "y": 3552.9999999999964
+          },
+          "waypoint": {
+            "x": 3168,
+            "y": 3360
+          },
+          "to": {
+            "x": 3168,
+            "y": 3360
+          },
+          "ticks": 45,
+          "walked": 193.00000000001637
+        },
+        {
+          "from": {
+            "x": 3168,
+            "y": 3360
+          },
+          "waypoint": {
+            "x": 3744,
+            "y": 3264
+          },
+          "to": {
+            "x": 3743.758800285487,
+            "y": 3264.040199952419
+          },
+          "ticks": 107,
+          "walked": 583.7006761443727
+        },
+        {
+          "from": {
+            "x": 3743.758800285487,
+            "y": 3264.040199952419
+          },
+          "waypoint": {
+            "x": 4032,
+            "y": 3168
+          },
+          "to": {
+            "x": 4032,
+            "y": 3168
+          },
+          "ticks": 57,
+          "walked": 303.8201922515318
+        },
+        {
+          "from": {
+            "x": 4032,
+            "y": 3168
+          },
+          "waypoint": {
+            "x": 4032,
+            "y": 2976
+          },
+          "to": {
+            "x": 4032,
+            "y": 2976
+          },
+          "ticks": 45,
+          "walked": 192.00000000002
+        },
+        {
+          "from": {
+            "x": 4032,
+            "y": 2976
+          },
+          "waypoint": {
+            "x": 4320,
+            "y": 2784
+          },
+          "to": {
+            "x": 4320,
+            "y": 2784
+          },
+          "ticks": 69,
+          "walked": 346.13292244455533
+        },
+        {
+          "from": {
+            "x": 4320,
+            "y": 2784
+          },
+          "waypoint": {
+            "x": 4416,
+            "y": 2784
+          },
+          "to": {
+            "x": 4416,
+            "y": 2784
+          },
+          "ticks": 18,
+          "walked": 96
+        },
+        {
+          "from": {
+            "x": 4416,
+            "y": 2784
+          },
+          "waypoint": {
+            "x": 4500,
+            "y": 2960
+          },
+          "to": {
+            "x": 4500,
+            "y": 2960
+          },
+          "ticks": 44,
+          "walked": 195.01794789198811
+        }
+      ],
+      "parked": {
+        "actor": {
+          "x": 4500,
+          "y": 2960,
+          "vx": 45.53097584244824,
+          "vy": 95.3982350984279,
+          "facing": 1,
+          "grounded": true
+        },
+        "receipt": {
+          "sceneId": "D6-W-PNJ-ROLE-19",
+          "operationId": "port-compatible-cargo-v108",
+          "sourceSha256": "87ad5d1a6eaf49f2908a4457ef3f97b8f34db481a24bbc121d2e924559b19183",
+          "sourceCorpusSha256": "e36efdc3d5ac8fddb74dd683458b72873203446204e768b02aa13e4db17eed30",
+          "phase": "interrupted",
+          "resumePhase": "working",
+          "option": "A",
+          "last": {
+            "x": 4500,
+            "y": 2960
+          },
+          "walked": 7455.692241525085,
+          "lots": [
+            {
+              "id": "wide",
+              "ownerId": "local-quay-return-team",
+              "x": 4500,
+              "y": 2900,
+              "place": "ground"
+            },
+            {
+              "id": "narrow",
+              "ownerId": "local-quay-maintenance-team",
+              "x": 6740,
+              "y": 5420,
+              "place": "source"
+            }
+          ],
+          "carrier": null,
+          "ownerConsents": true,
+          "depositConsent": false,
+          "firstRackPrepared": false,
+          "passageTested": false,
+          "pickupWalked": null,
+          "passageStartWalked": null,
+          "retryLineReady": false,
+          "refusals": 0,
+          "interruptedCount": 1
+        }
+      }
+    },
+    {
+      "label": "single placement reversion exterior-v76-039",
+      "revertedIds": [
+        "exterior-v76-039"
+      ],
+      "start": {
+        "x": 6790,
+        "y": 5540
+      },
+      "target": {
+        "x": 4500,
+        "y": 2960
+      },
+      "points": [
+        {
+          "x": 6790,
+          "y": 5540
+        },
+        {
+          "x": 6144,
+          "y": 5376
+        },
+        {
+          "x": 5472,
+          "y": 5280
+        },
+        {
+          "x": 4704,
+          "y": 5280
+        },
+        {
+          "x": 3936,
+          "y": 5280
+        },
+        {
+          "x": 3264,
+          "y": 5184
+        },
+        {
+          "x": 3168,
+          "y": 5088
+        },
+        {
+          "x": 3168,
+          "y": 4320
+        },
+        {
+          "x": 3168,
+          "y": 3552
+        },
+        {
+          "x": 3168,
+          "y": 3360
+        },
+        {
+          "x": 3744,
+          "y": 3264
+        },
+        {
+          "x": 4032,
+          "y": 3168
+        },
+        {
+          "x": 4032,
+          "y": 2976
+        },
+        {
+          "x": 4320,
+          "y": 2784
+        },
+        {
+          "x": 4416,
+          "y": 2784
+        },
+        {
+          "x": 4500,
+          "y": 2960
+        }
+      ],
+      "routeDistance": 7140.576561020594,
+      "ticks": 1421,
+      "walked": 7140.3749410165365,
+      "segments": [
+        {
+          "from": {
+            "x": 6790,
+            "y": 5540
+          },
+          "waypoint": {
+            "x": 6144,
+            "y": 5376
+          },
+          "to": {
+            "x": 6144,
+            "y": 5376
+          },
+          "ticks": 124,
+          "walked": 666.492310533287
+        },
+        {
+          "from": {
+            "x": 6144,
+            "y": 5376
+          },
+          "waypoint": {
+            "x": 5472,
+            "y": 5280
+          },
+          "to": {
+            "x": 5472.941805634532,
+            "y": 5280.134543662076
+          },
+          "ticks": 124,
+          "walked": 677.871142580888
+        },
+        {
+          "from": {
+            "x": 5472.941805634532,
+            "y": 5280.134543662076
+          },
+          "waypoint": {
+            "x": 4704,
+            "y": 5280
+          },
+          "to": {
+            "x": 4704,
+            "y": 5280
+          },
+          "ticks": 140,
+          "walked": 768.9418174052669
+        },
+        {
+          "from": {
+            "x": 4704,
+            "y": 5280
+          },
+          "waypoint": {
+            "x": 3936,
+            "y": 5280
+          },
+          "to": {
+            "x": 3936,
+            "y": 5280
+          },
+          "ticks": 140,
+          "walked": 768
+        },
+        {
+          "from": {
+            "x": 3936,
+            "y": 5280
+          },
+          "waypoint": {
+            "x": 3264,
+            "y": 5184
+          },
+          "to": {
+            "x": 3264.941805634511,
+            "y": 5184.134543662073
+          },
+          "ticks": 124,
+          "walked": 677.8711425809088
+        },
+        {
+          "from": {
+            "x": 3264.941805634511,
+            "y": 5184.134543662073
+          },
+          "waypoint": {
+            "x": 3168,
+            "y": 5088
+          },
+          "to": {
+            "x": 3168,
+            "y": 5088
+          },
+          "ticks": 29,
+          "walked": 136.52678918364109
+        },
+        {
+          "from": {
+            "x": 3168,
+            "y": 5088
+          },
+          "waypoint": {
+            "x": 3168,
+            "y": 4320
+          },
+          "to": {
+            "x": 3168,
+            "y": 4320
+          },
+          "ticks": 178,
+          "walked": 767.9999999999995
+        },
+        {
+          "from": {
+            "x": 3168,
+            "y": 4320
+          },
+          "waypoint": {
+            "x": 3168,
+            "y": 3552
+          },
+          "to": {
+            "x": 3168,
+            "y": 3552.9999999999964
+          },
+          "ticks": 177,
+          "walked": 767.0000000000609
+        },
+        {
+          "from": {
+            "x": 3168,
+            "y": 3552.9999999999964
+          },
+          "waypoint": {
+            "x": 3168,
+            "y": 3360
+          },
+          "to": {
+            "x": 3168,
+            "y": 3360
+          },
+          "ticks": 45,
+          "walked": 193.00000000001637
+        },
+        {
+          "from": {
+            "x": 3168,
+            "y": 3360
+          },
+          "waypoint": {
+            "x": 3744,
+            "y": 3264
+          },
+          "to": {
+            "x": 3743.758800285487,
+            "y": 3264.040199952419
+          },
+          "ticks": 107,
+          "walked": 583.7006761443727
+        },
+        {
+          "from": {
+            "x": 3743.758800285487,
+            "y": 3264.040199952419
+          },
+          "waypoint": {
+            "x": 4032,
+            "y": 3168
+          },
+          "to": {
+            "x": 4032,
+            "y": 3168
+          },
+          "ticks": 57,
+          "walked": 303.8201922515318
+        },
+        {
+          "from": {
+            "x": 4032,
+            "y": 3168
+          },
+          "waypoint": {
+            "x": 4032,
+            "y": 2976
+          },
+          "to": {
+            "x": 4032,
+            "y": 2976
+          },
+          "ticks": 45,
+          "walked": 192.00000000002
+        },
+        {
+          "from": {
+            "x": 4032,
+            "y": 2976
+          },
+          "waypoint": {
+            "x": 4320,
+            "y": 2784
+          },
+          "to": {
+            "x": 4320,
+            "y": 2784
+          },
+          "ticks": 69,
+          "walked": 346.13292244455533
+        },
+        {
+          "from": {
+            "x": 4320,
+            "y": 2784
+          },
+          "waypoint": {
+            "x": 4416,
+            "y": 2784
+          },
+          "to": {
+            "x": 4416,
+            "y": 2784
+          },
+          "ticks": 18,
+          "walked": 96
+        },
+        {
+          "from": {
+            "x": 4416,
+            "y": 2784
+          },
+          "waypoint": {
+            "x": 4500,
+            "y": 2960
+          },
+          "to": {
+            "x": 4500,
+            "y": 2960
+          },
+          "ticks": 44,
+          "walked": 195.01794789198811
+        }
+      ],
+      "parked": {
+        "actor": {
+          "x": 4500,
+          "y": 2960,
+          "vx": 45.53097584244824,
+          "vy": 95.3982350984279,
+          "facing": 1,
+          "grounded": true
+        },
+        "receipt": {
+          "sceneId": "D6-W-PNJ-ROLE-19",
+          "operationId": "port-compatible-cargo-v108",
+          "sourceSha256": "87ad5d1a6eaf49f2908a4457ef3f97b8f34db481a24bbc121d2e924559b19183",
+          "sourceCorpusSha256": "e36efdc3d5ac8fddb74dd683458b72873203446204e768b02aa13e4db17eed30",
+          "phase": "interrupted",
+          "resumePhase": "working",
+          "option": "A",
+          "last": {
+            "x": 4500,
+            "y": 2960
+          },
+          "walked": 7455.692241525085,
+          "lots": [
+            {
+              "id": "wide",
+              "ownerId": "local-quay-return-team",
+              "x": 4500,
+              "y": 2900,
+              "place": "ground"
+            },
+            {
+              "id": "narrow",
+              "ownerId": "local-quay-maintenance-team",
+              "x": 6740,
+              "y": 5420,
+              "place": "source"
+            }
+          ],
+          "carrier": null,
+          "ownerConsents": true,
+          "depositConsent": false,
+          "firstRackPrepared": false,
+          "passageTested": false,
+          "pickupWalked": null,
+          "passageStartWalked": null,
+          "retryLineReady": false,
+          "refusals": 0,
+          "interruptedCount": 1
+        }
+      }
+    },
+    {
+      "label": "single placement reversion exterior-v76-015",
+      "revertedIds": [
+        "exterior-v76-015"
+      ],
+      "start": {
+        "x": 6790,
+        "y": 5540
+      },
+      "target": {
+        "x": 4500,
+        "y": 2960
+      },
+      "points": [
+        {
+          "x": 6790,
+          "y": 5540
+        },
+        {
+          "x": 6144,
+          "y": 5376
+        },
+        {
+          "x": 5472,
+          "y": 5280
+        },
+        {
+          "x": 4704,
+          "y": 5280
+        },
+        {
+          "x": 3936,
+          "y": 5280
+        },
+        {
+          "x": 3264,
+          "y": 5184
+        },
+        {
+          "x": 3168,
+          "y": 5088
+        },
+        {
+          "x": 3168,
+          "y": 4320
+        },
+        {
+          "x": 3168,
+          "y": 3552
+        },
+        {
+          "x": 3168,
+          "y": 3360
+        },
+        {
+          "x": 3744,
+          "y": 3264
+        },
+        {
+          "x": 4032,
+          "y": 3168
+        },
+        {
+          "x": 4032,
+          "y": 2976
+        },
+        {
+          "x": 4320,
+          "y": 2784
+        },
+        {
+          "x": 4416,
+          "y": 2784
+        },
+        {
+          "x": 4500,
+          "y": 2960
+        }
+      ],
+      "routeDistance": 7140.576561020594,
+      "ticks": 1421,
+      "walked": 7140.3749410165365,
+      "segments": [
+        {
+          "from": {
+            "x": 6790,
+            "y": 5540
+          },
+          "waypoint": {
+            "x": 6144,
+            "y": 5376
+          },
+          "to": {
+            "x": 6144,
+            "y": 5376
+          },
+          "ticks": 124,
+          "walked": 666.492310533287
+        },
+        {
+          "from": {
+            "x": 6144,
+            "y": 5376
+          },
+          "waypoint": {
+            "x": 5472,
+            "y": 5280
+          },
+          "to": {
+            "x": 5472.941805634532,
+            "y": 5280.134543662076
+          },
+          "ticks": 124,
+          "walked": 677.871142580888
+        },
+        {
+          "from": {
+            "x": 5472.941805634532,
+            "y": 5280.134543662076
+          },
+          "waypoint": {
+            "x": 4704,
+            "y": 5280
+          },
+          "to": {
+            "x": 4704,
+            "y": 5280
+          },
+          "ticks": 140,
+          "walked": 768.9418174052669
+        },
+        {
+          "from": {
+            "x": 4704,
+            "y": 5280
+          },
+          "waypoint": {
+            "x": 3936,
+            "y": 5280
+          },
+          "to": {
+            "x": 3936,
+            "y": 5280
+          },
+          "ticks": 140,
+          "walked": 768
+        },
+        {
+          "from": {
+            "x": 3936,
+            "y": 5280
+          },
+          "waypoint": {
+            "x": 3264,
+            "y": 5184
+          },
+          "to": {
+            "x": 3264.941805634511,
+            "y": 5184.134543662073
+          },
+          "ticks": 124,
+          "walked": 677.8711425809088
+        },
+        {
+          "from": {
+            "x": 3264.941805634511,
+            "y": 5184.134543662073
+          },
+          "waypoint": {
+            "x": 3168,
+            "y": 5088
+          },
+          "to": {
+            "x": 3168,
+            "y": 5088
+          },
+          "ticks": 29,
+          "walked": 136.52678918364109
+        },
+        {
+          "from": {
+            "x": 3168,
+            "y": 5088
+          },
+          "waypoint": {
+            "x": 3168,
+            "y": 4320
+          },
+          "to": {
+            "x": 3168,
+            "y": 4320
+          },
+          "ticks": 178,
+          "walked": 767.9999999999995
+        },
+        {
+          "from": {
+            "x": 3168,
+            "y": 4320
+          },
+          "waypoint": {
+            "x": 3168,
+            "y": 3552
+          },
+          "to": {
+            "x": 3168,
+            "y": 3552.9999999999964
+          },
+          "ticks": 177,
+          "walked": 767.0000000000609
+        },
+        {
+          "from": {
+            "x": 3168,
+            "y": 3552.9999999999964
+          },
+          "waypoint": {
+            "x": 3168,
+            "y": 3360
+          },
+          "to": {
+            "x": 3168,
+            "y": 3360
+          },
+          "ticks": 45,
+          "walked": 193.00000000001637
+        },
+        {
+          "from": {
+            "x": 3168,
+            "y": 3360
+          },
+          "waypoint": {
+            "x": 3744,
+            "y": 3264
+          },
+          "to": {
+            "x": 3743.758800285487,
+            "y": 3264.040199952419
+          },
+          "ticks": 107,
+          "walked": 583.7006761443727
+        },
+        {
+          "from": {
+            "x": 3743.758800285487,
+            "y": 3264.040199952419
+          },
+          "waypoint": {
+            "x": 4032,
+            "y": 3168
+          },
+          "to": {
+            "x": 4032,
+            "y": 3168
+          },
+          "ticks": 57,
+          "walked": 303.8201922515318
+        },
+        {
+          "from": {
+            "x": 4032,
+            "y": 3168
+          },
+          "waypoint": {
+            "x": 4032,
+            "y": 2976
+          },
+          "to": {
+            "x": 4032,
+            "y": 2976
+          },
+          "ticks": 45,
+          "walked": 192.00000000002
+        },
+        {
+          "from": {
+            "x": 4032,
+            "y": 2976
+          },
+          "waypoint": {
+            "x": 4320,
+            "y": 2784
+          },
+          "to": {
+            "x": 4320,
+            "y": 2784
+          },
+          "ticks": 69,
+          "walked": 346.13292244455533
+        },
+        {
+          "from": {
+            "x": 4320,
+            "y": 2784
+          },
+          "waypoint": {
+            "x": 4416,
+            "y": 2784
+          },
+          "to": {
+            "x": 4416,
+            "y": 2784
+          },
+          "ticks": 18,
+          "walked": 96
+        },
+        {
+          "from": {
+            "x": 4416,
+            "y": 2784
+          },
+          "waypoint": {
+            "x": 4500,
+            "y": 2960
+          },
+          "to": {
+            "x": 4500,
+            "y": 2960
+          },
+          "ticks": 44,
+          "walked": 195.01794789198811
+        }
+      ],
+      "parked": {
+        "actor": {
+          "x": 4500,
+          "y": 2960,
+          "vx": 45.53097584244824,
+          "vy": 95.3982350984279,
+          "facing": 1,
+          "grounded": true
+        },
+        "receipt": {
+          "sceneId": "D6-W-PNJ-ROLE-19",
+          "operationId": "port-compatible-cargo-v108",
+          "sourceSha256": "87ad5d1a6eaf49f2908a4457ef3f97b8f34db481a24bbc121d2e924559b19183",
+          "sourceCorpusSha256": "e36efdc3d5ac8fddb74dd683458b72873203446204e768b02aa13e4db17eed30",
+          "phase": "interrupted",
+          "resumePhase": "working",
+          "option": "A",
+          "last": {
+            "x": 4500,
+            "y": 2960
+          },
+          "walked": 7455.692241525085,
+          "lots": [
+            {
+              "id": "wide",
+              "ownerId": "local-quay-return-team",
+              "x": 4500,
+              "y": 2900,
+              "place": "ground"
+            },
+            {
+              "id": "narrow",
+              "ownerId": "local-quay-maintenance-team",
+              "x": 6740,
+              "y": 5420,
+              "place": "source"
+            }
+          ],
+          "carrier": null,
+          "ownerConsents": true,
+          "depositConsent": false,
+          "firstRackPrepared": false,
+          "passageTested": false,
+          "pickupWalked": null,
+          "passageStartWalked": null,
+          "retryLineReady": false,
+          "refusals": 0,
+          "interruptedCount": 1
+        }
+      }
+    },
+    {
+      "label": "single placement reversion exterior-v76-055",
+      "revertedIds": [
+        "exterior-v76-055"
+      ],
+      "start": {
+        "x": 6790,
+        "y": 5540
+      },
+      "target": {
+        "x": 4500,
+        "y": 2960
+      },
+      "points": [
+        {
+          "x": 6790,
+          "y": 5540
+        },
+        {
+          "x": 6144,
+          "y": 5376
+        },
+        {
+          "x": 5472,
+          "y": 5280
+        },
+        {
+          "x": 4704,
+          "y": 5280
+        },
+        {
+          "x": 3936,
+          "y": 5280
+        },
+        {
+          "x": 3264,
+          "y": 5184
+        },
+        {
+          "x": 3168,
+          "y": 5088
+        },
+        {
+          "x": 3168,
+          "y": 4320
+        },
+        {
+          "x": 3168,
+          "y": 3552
+        },
+        {
+          "x": 3168,
+          "y": 3360
+        },
+        {
+          "x": 3744,
+          "y": 3264
+        },
+        {
+          "x": 4032,
+          "y": 3168
+        },
+        {
+          "x": 4032,
+          "y": 2976
+        },
+        {
+          "x": 4320,
+          "y": 2784
+        },
+        {
+          "x": 4416,
+          "y": 2784
+        },
+        {
+          "x": 4500,
+          "y": 2960
+        }
+      ],
+      "routeDistance": 7140.576561020594,
+      "ticks": 1421,
+      "walked": 7140.3749410165365,
+      "segments": [
+        {
+          "from": {
+            "x": 6790,
+            "y": 5540
+          },
+          "waypoint": {
+            "x": 6144,
+            "y": 5376
+          },
+          "to": {
+            "x": 6144,
+            "y": 5376
+          },
+          "ticks": 124,
+          "walked": 666.492310533287
+        },
+        {
+          "from": {
+            "x": 6144,
+            "y": 5376
+          },
+          "waypoint": {
+            "x": 5472,
+            "y": 5280
+          },
+          "to": {
+            "x": 5472.941805634532,
+            "y": 5280.134543662076
+          },
+          "ticks": 124,
+          "walked": 677.871142580888
+        },
+        {
+          "from": {
+            "x": 5472.941805634532,
+            "y": 5280.134543662076
+          },
+          "waypoint": {
+            "x": 4704,
+            "y": 5280
+          },
+          "to": {
+            "x": 4704,
+            "y": 5280
+          },
+          "ticks": 140,
+          "walked": 768.9418174052669
+        },
+        {
+          "from": {
+            "x": 4704,
+            "y": 5280
+          },
+          "waypoint": {
+            "x": 3936,
+            "y": 5280
+          },
+          "to": {
+            "x": 3936,
+            "y": 5280
+          },
+          "ticks": 140,
+          "walked": 768
+        },
+        {
+          "from": {
+            "x": 3936,
+            "y": 5280
+          },
+          "waypoint": {
+            "x": 3264,
+            "y": 5184
+          },
+          "to": {
+            "x": 3264.941805634511,
+            "y": 5184.134543662073
+          },
+          "ticks": 124,
+          "walked": 677.8711425809088
+        },
+        {
+          "from": {
+            "x": 3264.941805634511,
+            "y": 5184.134543662073
+          },
+          "waypoint": {
+            "x": 3168,
+            "y": 5088
+          },
+          "to": {
+            "x": 3168,
+            "y": 5088
+          },
+          "ticks": 29,
+          "walked": 136.52678918364109
+        },
+        {
+          "from": {
+            "x": 3168,
+            "y": 5088
+          },
+          "waypoint": {
+            "x": 3168,
+            "y": 4320
+          },
+          "to": {
+            "x": 3168,
+            "y": 4320
+          },
+          "ticks": 178,
+          "walked": 767.9999999999995
+        },
+        {
+          "from": {
+            "x": 3168,
+            "y": 4320
+          },
+          "waypoint": {
+            "x": 3168,
+            "y": 3552
+          },
+          "to": {
+            "x": 3168,
+            "y": 3552.9999999999964
+          },
+          "ticks": 177,
+          "walked": 767.0000000000609
+        },
+        {
+          "from": {
+            "x": 3168,
+            "y": 3552.9999999999964
+          },
+          "waypoint": {
+            "x": 3168,
+            "y": 3360
+          },
+          "to": {
+            "x": 3168,
+            "y": 3360
+          },
+          "ticks": 45,
+          "walked": 193.00000000001637
+        },
+        {
+          "from": {
+            "x": 3168,
+            "y": 3360
+          },
+          "waypoint": {
+            "x": 3744,
+            "y": 3264
+          },
+          "to": {
+            "x": 3743.758800285487,
+            "y": 3264.040199952419
+          },
+          "ticks": 107,
+          "walked": 583.7006761443727
+        },
+        {
+          "from": {
+            "x": 3743.758800285487,
+            "y": 3264.040199952419
+          },
+          "waypoint": {
+            "x": 4032,
+            "y": 3168
+          },
+          "to": {
+            "x": 4032,
+            "y": 3168
+          },
+          "ticks": 57,
+          "walked": 303.8201922515318
+        },
+        {
+          "from": {
+            "x": 4032,
+            "y": 3168
+          },
+          "waypoint": {
+            "x": 4032,
+            "y": 2976
+          },
+          "to": {
+            "x": 4032,
+            "y": 2976
+          },
+          "ticks": 45,
+          "walked": 192.00000000002
+        },
+        {
+          "from": {
+            "x": 4032,
+            "y": 2976
+          },
+          "waypoint": {
+            "x": 4320,
+            "y": 2784
+          },
+          "to": {
+            "x": 4320,
+            "y": 2784
+          },
+          "ticks": 69,
+          "walked": 346.13292244455533
+        },
+        {
+          "from": {
+            "x": 4320,
+            "y": 2784
+          },
+          "waypoint": {
+            "x": 4416,
+            "y": 2784
+          },
+          "to": {
+            "x": 4416,
+            "y": 2784
+          },
+          "ticks": 18,
+          "walked": 96
+        },
+        {
+          "from": {
+            "x": 4416,
+            "y": 2784
+          },
+          "waypoint": {
+            "x": 4500,
+            "y": 2960
+          },
+          "to": {
+            "x": 4500,
+            "y": 2960
+          },
+          "ticks": 44,
+          "walked": 195.01794789198811
+        }
+      ],
+      "parked": {
+        "actor": {
+          "x": 4500,
+          "y": 2960,
+          "vx": 45.53097584244824,
+          "vy": 95.3982350984279,
+          "facing": 1,
+          "grounded": true
+        },
+        "receipt": {
+          "sceneId": "D6-W-PNJ-ROLE-19",
+          "operationId": "port-compatible-cargo-v108",
+          "sourceSha256": "87ad5d1a6eaf49f2908a4457ef3f97b8f34db481a24bbc121d2e924559b19183",
+          "sourceCorpusSha256": "e36efdc3d5ac8fddb74dd683458b72873203446204e768b02aa13e4db17eed30",
+          "phase": "interrupted",
+          "resumePhase": "working",
+          "option": "A",
+          "last": {
+            "x": 4500,
+            "y": 2960
+          },
+          "walked": 7455.692241525085,
+          "lots": [
+            {
+              "id": "wide",
+              "ownerId": "local-quay-return-team",
+              "x": 4500,
+              "y": 2900,
+              "place": "ground"
+            },
+            {
+              "id": "narrow",
+              "ownerId": "local-quay-maintenance-team",
+              "x": 6740,
+              "y": 5420,
+              "place": "source"
+            }
+          ],
+          "carrier": null,
+          "ownerConsents": true,
+          "depositConsent": false,
+          "firstRackPrepared": false,
+          "passageTested": false,
+          "pickupWalked": null,
+          "passageStartWalked": null,
+          "retryLineReady": false,
+          "refusals": 0,
+          "interruptedCount": 1
+        }
+      }
+    },
+    {
+      "label": "single placement reversion exterior-v76-047",
+      "revertedIds": [
+        "exterior-v76-047"
+      ],
+      "start": {
+        "x": 6790,
+        "y": 5540
+      },
+      "target": {
+        "x": 4500,
+        "y": 2960
+      },
+      "points": [
+        {
+          "x": 6790,
+          "y": 5540
+        },
+        {
+          "x": 6144,
+          "y": 5376
+        },
+        {
+          "x": 5472,
+          "y": 5280
+        },
+        {
+          "x": 4704,
+          "y": 5280
+        },
+        {
+          "x": 3936,
+          "y": 5280
+        },
+        {
+          "x": 3264,
+          "y": 5184
+        },
+        {
+          "x": 3168,
+          "y": 5088
+        },
+        {
+          "x": 3168,
+          "y": 4320
+        },
+        {
+          "x": 3168,
+          "y": 3552
+        },
+        {
+          "x": 3168,
+          "y": 3360
+        },
+        {
+          "x": 3744,
+          "y": 3264
+        },
+        {
+          "x": 4032,
+          "y": 3168
+        },
+        {
+          "x": 4032,
+          "y": 2976
+        },
+        {
+          "x": 4128,
+          "y": 2880
+        },
+        {
+          "x": 4320,
+          "y": 2976
+        },
+        {
+          "x": 4416,
+          "y": 2976
+        },
+        {
+          "x": 4500,
+          "y": 2960
+        }
+      ],
+      "routeDistance": 7035.362951817594,
+      "ticks": 1394,
+      "walked": 7034.4925605987555,
+      "segments": [
+        {
+          "from": {
+            "x": 6790,
+            "y": 5540
+          },
+          "waypoint": {
+            "x": 6144,
+            "y": 5376
+          },
+          "to": {
+            "x": 6144,
+            "y": 5376
+          },
+          "ticks": 124,
+          "walked": 666.492310533287
+        },
+        {
+          "from": {
+            "x": 6144,
+            "y": 5376
+          },
+          "waypoint": {
+            "x": 5472,
+            "y": 5280
+          },
+          "to": {
+            "x": 5472.941805634532,
+            "y": 5280.134543662076
+          },
+          "ticks": 124,
+          "walked": 677.871142580888
+        },
+        {
+          "from": {
+            "x": 5472.941805634532,
+            "y": 5280.134543662076
+          },
+          "waypoint": {
+            "x": 4704,
+            "y": 5280
+          },
+          "to": {
+            "x": 4704,
+            "y": 5280
+          },
+          "ticks": 140,
+          "walked": 768.9418174052669
+        },
+        {
+          "from": {
+            "x": 4704,
+            "y": 5280
+          },
+          "waypoint": {
+            "x": 3936,
+            "y": 5280
+          },
+          "to": {
+            "x": 3936,
+            "y": 5280
+          },
+          "ticks": 140,
+          "walked": 768
+        },
+        {
+          "from": {
+            "x": 3936,
+            "y": 5280
+          },
+          "waypoint": {
+            "x": 3264,
+            "y": 5184
+          },
+          "to": {
+            "x": 3264.941805634511,
+            "y": 5184.134543662073
+          },
+          "ticks": 124,
+          "walked": 677.8711425809088
+        },
+        {
+          "from": {
+            "x": 3264.941805634511,
+            "y": 5184.134543662073
+          },
+          "waypoint": {
+            "x": 3168,
+            "y": 5088
+          },
+          "to": {
+            "x": 3168,
+            "y": 5088
+          },
+          "ticks": 29,
+          "walked": 136.52678918364109
+        },
+        {
+          "from": {
+            "x": 3168,
+            "y": 5088
+          },
+          "waypoint": {
+            "x": 3168,
+            "y": 4320
+          },
+          "to": {
+            "x": 3168,
+            "y": 4320
+          },
+          "ticks": 178,
+          "walked": 767.9999999999995
+        },
+        {
+          "from": {
+            "x": 3168,
+            "y": 4320
+          },
+          "waypoint": {
+            "x": 3168,
+            "y": 3552
+          },
+          "to": {
+            "x": 3168,
+            "y": 3552.9999999999964
+          },
+          "ticks": 177,
+          "walked": 767.0000000000609
+        },
+        {
+          "from": {
+            "x": 3168,
+            "y": 3552.9999999999964
+          },
+          "waypoint": {
+            "x": 3168,
+            "y": 3360
+          },
+          "to": {
+            "x": 3168,
+            "y": 3360
+          },
+          "ticks": 45,
+          "walked": 193.00000000001637
+        },
+        {
+          "from": {
+            "x": 3168,
+            "y": 3360
+          },
+          "waypoint": {
+            "x": 3744,
+            "y": 3264
+          },
+          "to": {
+            "x": 3743.758800285487,
+            "y": 3264.040199952419
+          },
+          "ticks": 107,
+          "walked": 583.7006761443727
+        },
+        {
+          "from": {
+            "x": 3743.758800285487,
+            "y": 3264.040199952419
+          },
+          "waypoint": {
+            "x": 4032,
+            "y": 3168
+          },
+          "to": {
+            "x": 4032,
+            "y": 3168
+          },
+          "ticks": 57,
+          "walked": 303.8201922515318
+        },
+        {
+          "from": {
+            "x": 4032,
+            "y": 3168
+          },
+          "waypoint": {
+            "x": 4032,
+            "y": 2976
+          },
+          "to": {
+            "x": 4032,
+            "y": 2976
+          },
+          "ticks": 45,
+          "walked": 192.00000000002
+        },
+        {
+          "from": {
+            "x": 4032,
+            "y": 2976
+          },
+          "waypoint": {
+            "x": 4128,
+            "y": 2880
+          },
+          "to": {
+            "x": 4127.30632289694,
+            "y": 2880.6936771030596
+          },
+          "ticks": 28,
+          "walked": 134.7834944207607
+        },
+        {
+          "from": {
+            "x": 4127.30632289694,
+            "y": 2880.6936771030596
+          },
+          "waypoint": {
+            "x": 4320,
+            "y": 2976
+          },
+          "to": {
+            "x": 4320,
+            "y": 2976
+          },
+          "ticks": 42,
+          "walked": 214.97476219227974
+        },
+        {
+          "from": {
+            "x": 4320,
+            "y": 2976
+          },
+          "waypoint": {
+            "x": 4416,
+            "y": 2976
+          },
+          "to": {
+            "x": 4416,
+            "y": 2976
+          },
+          "ticks": 18,
+          "walked": 96
+        },
+        {
+          "from": {
+            "x": 4416,
+            "y": 2976
+          },
+          "waypoint": {
+            "x": 4500,
+            "y": 2960
+          },
+          "to": {
+            "x": 4500,
+            "y": 2960
+          },
+          "ticks": 16,
+          "walked": 85.51023330572207
+        }
+      ],
+      "parked": {
+        "actor": {
+          "x": 4500,
+          "y": 2960,
+          "vx": 228.6092265202933,
+          "vy": -43.54461457529396,
+          "facing": 1,
+          "grounded": true
+        },
+        "receipt": {
+          "sceneId": "D6-W-PNJ-ROLE-19",
+          "operationId": "port-compatible-cargo-v108",
+          "sourceSha256": "87ad5d1a6eaf49f2908a4457ef3f97b8f34db481a24bbc121d2e924559b19183",
+          "sourceCorpusSha256": "e36efdc3d5ac8fddb74dd683458b72873203446204e768b02aa13e4db17eed30",
+          "phase": "interrupted",
+          "resumePhase": "working",
+          "option": "A",
+          "last": {
+            "x": 4500,
+            "y": 2960
+          },
+          "walked": 7349.809861107304,
+          "lots": [
+            {
+              "id": "wide",
+              "ownerId": "local-quay-return-team",
+              "x": 4500,
+              "y": 2900,
+              "place": "ground"
+            },
+            {
+              "id": "narrow",
+              "ownerId": "local-quay-maintenance-team",
+              "x": 6740,
+              "y": 5420,
+              "place": "source"
+            }
+          ],
+          "carrier": null,
+          "ownerConsents": true,
+          "depositConsent": false,
+          "firstRackPrepared": false,
+          "passageTested": false,
+          "pickupWalked": null,
+          "passageStartWalked": null,
+          "retryLineReady": false,
+          "refusals": 0,
+          "interruptedCount": 1
+        }
+      }
+    },
+    {
+      "label": "single placement reversion v75-frontage:rite-sanctum:1",
+      "revertedIds": [
+        "v75-frontage:rite-sanctum:1"
+      ],
+      "start": {
+        "x": 6790,
+        "y": 5540
+      },
+      "target": {
+        "x": 4500,
+        "y": 2960
+      },
+      "points": [
+        {
+          "x": 6790,
+          "y": 5540
+        },
+        {
+          "x": 6144,
+          "y": 5376
+        },
+        {
+          "x": 5472,
+          "y": 5280
+        },
+        {
+          "x": 4704,
+          "y": 5280
+        },
+        {
+          "x": 3936,
+          "y": 5280
+        },
+        {
+          "x": 3264,
+          "y": 5184
+        },
+        {
+          "x": 3168,
+          "y": 5088
+        },
+        {
+          "x": 3168,
+          "y": 4320
+        },
+        {
+          "x": 3168,
+          "y": 3552
+        },
+        {
+          "x": 3168,
+          "y": 3360
+        },
+        {
+          "x": 3744,
+          "y": 3264
+        },
+        {
+          "x": 4032,
+          "y": 3168
+        },
+        {
+          "x": 4032,
+          "y": 2976
+        },
+        {
+          "x": 4320,
+          "y": 2784
+        },
+        {
+          "x": 4416,
+          "y": 2784
+        },
+        {
+          "x": 4500,
+          "y": 2960
+        }
+      ],
+      "routeDistance": 7140.576561020594,
+      "ticks": 1421,
+      "walked": 7140.3749410165365,
+      "segments": [
+        {
+          "from": {
+            "x": 6790,
+            "y": 5540
+          },
+          "waypoint": {
+            "x": 6144,
+            "y": 5376
+          },
+          "to": {
+            "x": 6144,
+            "y": 5376
+          },
+          "ticks": 124,
+          "walked": 666.492310533287
+        },
+        {
+          "from": {
+            "x": 6144,
+            "y": 5376
+          },
+          "waypoint": {
+            "x": 5472,
+            "y": 5280
+          },
+          "to": {
+            "x": 5472.941805634532,
+            "y": 5280.134543662076
+          },
+          "ticks": 124,
+          "walked": 677.871142580888
+        },
+        {
+          "from": {
+            "x": 5472.941805634532,
+            "y": 5280.134543662076
+          },
+          "waypoint": {
+            "x": 4704,
+            "y": 5280
+          },
+          "to": {
+            "x": 4704,
+            "y": 5280
+          },
+          "ticks": 140,
+          "walked": 768.9418174052669
+        },
+        {
+          "from": {
+            "x": 4704,
+            "y": 5280
+          },
+          "waypoint": {
+            "x": 3936,
+            "y": 5280
+          },
+          "to": {
+            "x": 3936,
+            "y": 5280
+          },
+          "ticks": 140,
+          "walked": 768
+        },
+        {
+          "from": {
+            "x": 3936,
+            "y": 5280
+          },
+          "waypoint": {
+            "x": 3264,
+            "y": 5184
+          },
+          "to": {
+            "x": 3264.941805634511,
+            "y": 5184.134543662073
+          },
+          "ticks": 124,
+          "walked": 677.8711425809088
+        },
+        {
+          "from": {
+            "x": 3264.941805634511,
+            "y": 5184.134543662073
+          },
+          "waypoint": {
+            "x": 3168,
+            "y": 5088
+          },
+          "to": {
+            "x": 3168,
+            "y": 5088
+          },
+          "ticks": 29,
+          "walked": 136.52678918364109
+        },
+        {
+          "from": {
+            "x": 3168,
+            "y": 5088
+          },
+          "waypoint": {
+            "x": 3168,
+            "y": 4320
+          },
+          "to": {
+            "x": 3168,
+            "y": 4320
+          },
+          "ticks": 178,
+          "walked": 767.9999999999995
+        },
+        {
+          "from": {
+            "x": 3168,
+            "y": 4320
+          },
+          "waypoint": {
+            "x": 3168,
+            "y": 3552
+          },
+          "to": {
+            "x": 3168,
+            "y": 3552.9999999999964
+          },
+          "ticks": 177,
+          "walked": 767.0000000000609
+        },
+        {
+          "from": {
+            "x": 3168,
+            "y": 3552.9999999999964
+          },
+          "waypoint": {
+            "x": 3168,
+            "y": 3360
+          },
+          "to": {
+            "x": 3168,
+            "y": 3360
+          },
+          "ticks": 45,
+          "walked": 193.00000000001637
+        },
+        {
+          "from": {
+            "x": 3168,
+            "y": 3360
+          },
+          "waypoint": {
+            "x": 3744,
+            "y": 3264
+          },
+          "to": {
+            "x": 3743.758800285487,
+            "y": 3264.040199952419
+          },
+          "ticks": 107,
+          "walked": 583.7006761443727
+        },
+        {
+          "from": {
+            "x": 3743.758800285487,
+            "y": 3264.040199952419
+          },
+          "waypoint": {
+            "x": 4032,
+            "y": 3168
+          },
+          "to": {
+            "x": 4032,
+            "y": 3168
+          },
+          "ticks": 57,
+          "walked": 303.8201922515318
+        },
+        {
+          "from": {
+            "x": 4032,
+            "y": 3168
+          },
+          "waypoint": {
+            "x": 4032,
+            "y": 2976
+          },
+          "to": {
+            "x": 4032,
+            "y": 2976
+          },
+          "ticks": 45,
+          "walked": 192.00000000002
+        },
+        {
+          "from": {
+            "x": 4032,
+            "y": 2976
+          },
+          "waypoint": {
+            "x": 4320,
+            "y": 2784
+          },
+          "to": {
+            "x": 4320,
+            "y": 2784
+          },
+          "ticks": 69,
+          "walked": 346.13292244455533
+        },
+        {
+          "from": {
+            "x": 4320,
+            "y": 2784
+          },
+          "waypoint": {
+            "x": 4416,
+            "y": 2784
+          },
+          "to": {
+            "x": 4416,
+            "y": 2784
+          },
+          "ticks": 18,
+          "walked": 96
+        },
+        {
+          "from": {
+            "x": 4416,
+            "y": 2784
+          },
+          "waypoint": {
+            "x": 4500,
+            "y": 2960
+          },
+          "to": {
+            "x": 4500,
+            "y": 2960
+          },
+          "ticks": 44,
+          "walked": 195.01794789198811
+        }
+      ],
+      "parked": {
+        "actor": {
+          "x": 4500,
+          "y": 2960,
+          "vx": 45.53097584244824,
+          "vy": 95.3982350984279,
+          "facing": 1,
+          "grounded": true
+        },
+        "receipt": {
+          "sceneId": "D6-W-PNJ-ROLE-19",
+          "operationId": "port-compatible-cargo-v108",
+          "sourceSha256": "87ad5d1a6eaf49f2908a4457ef3f97b8f34db481a24bbc121d2e924559b19183",
+          "sourceCorpusSha256": "e36efdc3d5ac8fddb74dd683458b72873203446204e768b02aa13e4db17eed30",
+          "phase": "interrupted",
+          "resumePhase": "working",
+          "option": "A",
+          "last": {
+            "x": 4500,
+            "y": 2960
+          },
+          "walked": 7455.692241525085,
+          "lots": [
+            {
+              "id": "wide",
+              "ownerId": "local-quay-return-team",
+              "x": 4500,
+              "y": 2900,
+              "place": "ground"
+            },
+            {
+              "id": "narrow",
+              "ownerId": "local-quay-maintenance-team",
+              "x": 6740,
+              "y": 5420,
+              "place": "source"
+            }
+          ],
+          "carrier": null,
+          "ownerConsents": true,
+          "depositConsent": false,
+          "firstRackPrepared": false,
+          "passageTested": false,
+          "pickupWalked": null,
+          "passageStartWalked": null,
+          "retryLineReady": false,
+          "refusals": 0,
+          "interruptedCount": 1
+        }
+      }
+    }
+  ],
+  "auditStatus": "OBSERVED"
+}

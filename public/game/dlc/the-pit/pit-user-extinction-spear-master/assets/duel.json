@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "fighterId": "user-extinction-spear-master",
+  "arenaId": "arena-dlc-user-extinction-spear-master-duel",
+  "runtimeArenaId": "arena-147-extinction-lv742",
+  "association": "existing-work-setting",
+  "sourceStatus": "resolved",
+  "portrait": {
+    "path": "assets/roster-icon.webp",
+    "original": "/game/sprites/v45/roster-icons/fa9e11cb64d7158515a458c1b9d7f2b01b8fc04268ea7483338482b409169967.webp",
+    "width": 128,
+    "height": 192,
+    "originalStance": "/game/sprites/v44/user-hunters/fa9e11cb64d7158515a458c1b9d7f2b01b8fc04268ea7483338482b409169967.png",
+    "stanceSha256": "fa9e11cb64d7158515a458c1b9d7f2b01b8fc04268ea7483338482b409169967",
+    "defaultVariantId": "extinction-spear-master-avec-casque-fa9e11cb64"
+  },
+  "variants": [
+    {
+      "id": "extinction-spear-master-avec-casque-fa9e11cb64",
+      "name": "Casque porté",
+      "sprite": "/game/sprites/v44/user-hunters/fa9e11cb64d7158515a458c1b9d7f2b01b8fc04268ea7483338482b409169967.png",
+      "sha256": "fa9e11cb64d7158515a458c1b9d7f2b01b8fc04268ea7483338482b409169967"
+    },
+    {
+      "id": "extinction-spear-master-sans-casque-e82e981833",
+      "name": "Visage découvert",
+      "sprite": "/game/sprites/v44/user-hunters/e82e981833ca1710310460e23828273e8abc8909f1d72012139aa3162b8a1032.png",
+      "sha256": "e82e981833ca1710310460e23828273e8abc8909f1d72012139aa3162b8a1032"
+    }
+  ],
+  "moves": {
+    "light": "Frappe courte · adaptation",
+    "medium": "Frappe moyenne · adaptation",
+    "heavy": "Frappe lourde · adaptation",
+    "technique": "Riposte de duel · adaptation"
+  },
+  "techniqueId": "user-balanced-contact-counter",
+  "sourceUrls": [
+    "https://gamingalexandria.com/ps2/Aliens%20Versus%20Predator%20Extinction/Aliens%20Versus%20Predator%20Extinction%20-%20Manual.pdf",
+    "https://www.avpgalaxy.net/games/avp-extinction/predators/",
+    "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/09/predator11.jpg"
+  ]
+}

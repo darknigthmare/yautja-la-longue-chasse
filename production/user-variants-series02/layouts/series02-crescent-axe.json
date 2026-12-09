@@ -1,0 +1,350 @@
+{
+  "id": "series02-crescent-axe",
+  "full": [
+    24,
+    20,
+    446,
+    943
+  ],
+  "body": [
+    477,
+    20,
+    443,
+    944
+  ],
+  "bodyHandSideBoundary": 0.18,
+  "gear": [
+    {
+      "slot": "dreads",
+      "name": "Dreadlocks longues à bagues",
+      "crop": [
+        1126,
+        11,
+        212,
+        234
+      ],
+      "target": [
+        0.209567,
+        0.021277,
+        0.487472,
+        0.380851
+      ],
+      "rotationDegrees": 0,
+      "keepDisconnected": true,
+      "polygon": [
+        [
+          1126,
+          11
+        ],
+        [
+          1210,
+          11
+        ],
+        [
+          1210,
+          55
+        ],
+        [
+          1205,
+          130
+        ],
+        [
+          1198,
+          245
+        ],
+        [
+          1295,
+          245
+        ],
+        [
+          1289,
+          130
+        ],
+        [
+          1298,
+          55
+        ],
+        [
+          1298,
+          11
+        ],
+        [
+          1338,
+          11
+        ],
+        [
+          1338,
+          245
+        ],
+        [
+          1126,
+          245
+        ]
+      ]
+    },
+    {
+      "slot": "backpack",
+      "name": "Bloc dorsal et sangle",
+      "crop": [
+        965,
+        49,
+        131,
+        132
+      ],
+      "target": [
+        0.113895,
+        0.073404,
+        0.28246,
+        0.118085
+      ],
+      "rotationDegrees": 0,
+      "z": 6
+    },
+    {
+      "slot": "shoulder-back",
+      "name": "Épaulière lamellaire arrière",
+      "crop": [
+        960,
+        184,
+        133,
+        122
+      ],
+      "target": [
+        0.148064,
+        0.176596,
+        0.198178,
+        0.119149
+      ],
+      "rotationDegrees": 0
+    },
+    {
+      "slot": "chest",
+      "name": "Harnais de torse ouvert",
+      "crop": [
+        1103,
+        242,
+        213,
+        174
+      ],
+      "target": [
+        0.309795,
+        0.189362,
+        0.371298,
+        0.204255
+      ],
+      "rotationDegrees": 0
+    },
+    {
+      "slot": "gauntlet-back",
+      "name": "Gantelet arrière",
+      "crop": [
+        964,
+        300,
+        111,
+        150
+      ],
+      "target": [
+        0.027335,
+        0.339362,
+        0.200456,
+        0.158511
+      ],
+      "rotationDegrees": -3
+    },
+    {
+      "slot": "gauntlet-front",
+      "name": "Gantelet avant",
+      "crop": [
+        1340,
+        296,
+        110,
+        149
+      ],
+      "target": [
+        0.794989,
+        0.339362,
+        0.209567,
+        0.158511
+      ],
+      "rotationDegrees": 1
+    },
+    {
+      "slot": "belt",
+      "name": "Ceinture de corde",
+      "crop": [
+        1104,
+        418,
+        198,
+        65
+      ],
+      "target": [
+        0.305239,
+        0.395745,
+        0.38041,
+        0.062766
+      ],
+      "rotationDegrees": 0
+    },
+    {
+      "slot": "loincloth",
+      "name": "Long pagne de tissu brut",
+      "crop": [
+        1136,
+        479,
+        133,
+        375
+      ],
+      "target": [
+        0.419134,
+        0.447872,
+        0.218679,
+        0.398936
+      ],
+      "rotationDegrees": 0
+    },
+    {
+      "slot": "thigh-armor-back",
+      "name": "Plaques de cuisse arrière",
+      "crop": [
+        981,
+        457,
+        94,
+        145
+      ],
+      "target": [
+        0.216401,
+        0.453191,
+        0.193622,
+        0.12766
+      ],
+      "rotationDegrees": 0
+    },
+    {
+      "slot": "thigh-armor-front",
+      "name": "Plaques de cuisse avant",
+      "crop": [
+        1331,
+        441,
+        95,
+        164
+      ],
+      "target": [
+        0.615034,
+        0.470213,
+        0.200456,
+        0.155319
+      ],
+      "rotationDegrees": 0
+    },
+    {
+      "slot": "trophies",
+      "name": "Crâne-trophée de hanche",
+      "crop": [
+        1363,
+        122,
+        122,
+        166
+      ],
+      "target": [
+        0.605923,
+        0.421277,
+        0.241458,
+        0.155319
+      ],
+      "rotationDegrees": 0,
+      "z": 56
+    },
+    {
+      "slot": "greave-back",
+      "name": "Grève angulaire arrière",
+      "crop": [
+        1021,
+        595,
+        107,
+        160
+      ],
+      "target": [
+        0.175399,
+        0.715957,
+        0.246014,
+        0.145745
+      ],
+      "rotationDegrees": 0
+    },
+    {
+      "slot": "greave-front",
+      "name": "Grève angulaire avant",
+      "crop": [
+        1273,
+        596,
+        107,
+        160
+      ],
+      "target": [
+        0.615034,
+        0.715957,
+        0.246014,
+        0.145745
+      ],
+      "rotationDegrees": 0
+    },
+    {
+      "slot": "foot-armor-back",
+      "name": "Bandes de pied arrière",
+      "crop": [
+        1027,
+        751,
+        84,
+        78
+      ],
+      "target": [
+        0.159453,
+        0.847872,
+        0.200456,
+        0.074468
+      ],
+      "rotationDegrees": 0
+    },
+    {
+      "slot": "foot-armor-front",
+      "name": "Bandes de pied avant",
+      "crop": [
+        1289,
+        752,
+        83,
+        78
+      ],
+      "target": [
+        0.676538,
+        0.847872,
+        0.200456,
+        0.074468
+      ],
+      "rotationDegrees": 0
+    }
+  ],
+  "weapons": [
+    {
+      "type": "heavy-melee",
+      "name": "Hache à grand croissant et pointe dentelée",
+      "crop": [
+        912,
+        808,
+        611,
+        200
+      ],
+      "pivot": [
+        0.43,
+        0.46
+      ],
+      "longSideRigPx": 260,
+      "rotationDegrees": 0,
+      "flipX": true
+    }
+  ],
+  "notes": [
+    "La silhouette à épaules épineuses, le harnais ouvert, le pagne long et le crâne de hanche sont conservés comme pièces distinctes. La palette n’est pas donnée par le dessin monochrome initial.",
+    "Le centre du module de dreadlocks est évidé par sélection polygonale afin de laisser le visage nu visible ; les mèches restent devant le torse. Le bloc dorsal n’est pas déclaré canon ; sa forme source ne permet pas de confirmer une fonction de tir.",
+    "Hache enregistrée séparément dans la famille lourde existante ; prise et orientation restent des placements de travail."
+  ]
+}

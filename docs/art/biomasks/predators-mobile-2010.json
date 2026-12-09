@@ -1,0 +1,54 @@
+{
+  "work": "Predators (Angry Mob Games et Chillingo, iOS, 2010)",
+  "sourceGameId": "game-2010-predators-mobile",
+  "platforms": [
+    "iPhone",
+    "iPod touch",
+    "iPad"
+  ],
+  "releaseEvidence": "Éditeur et développeur interrogés le 13 août 2010 au sujet de la version iOS en vente. La fiche multiplateforme actuelle indique 2011.",
+  "film": "Predators (Nimród Antal, 2010)",
+  "sourceInventory": "https://weyland.fandom.com/wiki/Predators_(game)#Equipment",
+  "sources": [
+    {
+      "url": "https://www.angrymobgames.com/predators/",
+      "kind": "Galerie publique du développeur, quatre vues de jeu, et présentation du titre sous licence."
+    },
+    {
+      "url": "https://www.avpgalaxy.net/website/interviews/carmen-pearson-bogdan-iliesiu/",
+      "kind": "Entretien daté de 2010 avec le développeur et l’éditeur, confirmation des masques spéciaux."
+    },
+    {
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2010/08/predators_iphone02.png",
+      "kind": "Capture originale de la vitrine d’équipement accompagnant cet entretien, 399 × 266 pixels."
+    },
+    {
+      "url": "https://weyland.fandom.com/wiki/Predators_(game)",
+      "kind": "Noms des objets listés dans la rubrique Equipment, bases et missions recoupées avec la version 1.1."
+    }
+  ],
+  "visualReview": "La vitrine d’équipement de 2010 montre trois petites coques en trois quarts, sans légende. La galerie du développeur montre le personnage en vue plongeante. Les quatre noms sont établis via l’inventaire. À cette résolution, attribuer à chaque masque un tracé ou une modification de géométrie propre au portage demanderait des vues rapprochées et légendées.",
+  "fidelity": "Apparitions en jeu consignées. Aucune géométrie mobile indépendante homologuée pour les quatre modèles.",
+  "aliases": [
+    {
+      "mobile": "Classic Mask",
+      "filmCharacter": "Classic Predator / Crucified Predator",
+      "note": "Référence au chasseur captif du film de 2010, dont le masque appartient à la famille visuelle du Jungle Hunter."
+    },
+    {
+      "mobile": "Mr. Black Predator Mask",
+      "filmCharacter": "Berserker / Mr. Black",
+      "note": "Dénomination Mr. Black dans le relevé d’équipement. Le boss final y est aussi nommé Berserker."
+    },
+    {
+      "mobile": "Falconer Mask",
+      "filmCharacter": "Falconer",
+      "note": "Falconer apparaît également dans les missions de la mise à jour 1.1."
+    },
+    {
+      "mobile": "Tracker Mask",
+      "filmCharacter": "Tracker",
+      "note": "Tracker apparaît également dans les missions de la mise à jour 1.1."
+    }
+  ]
+}

@@ -1,0 +1,418 @@
+{
+  "scope": "Isolated production ClanShipHub, ClanShipInterior, SpaceRescueRecoverySceneR1EH, ShipInterior25D and route panel, with actual reducers and writeSaveWithStatus. Explicit model fixtures earn E and H prerequisites; Chromium walks the measured reverse passages. This is not a complete GameClient run.",
+  "commit": "a094faba08196d32e43c84cd92fbf63af888926f",
+  "startedAt": "2026-12-08T12:58:25.682Z",
+  "node": "v24.22.3",
+  "browser": "158.0.8127.0",
+  "sourceSha256": {
+    "app/game/SpaceRescueRecoverySceneR1EH.tsx": "10c0293166e237d9872c9b6eab80ae9eaccffdfd6487074bc418b2fe28df771d",
+    "app/game/SpaceRescueRecoverySceneR1EH.module.css": "332ea22205bf7fe38d9521ccc6e3b00f2fb647362f02a541d7fd459d39989a3a",
+    "app/game/SpaceRescueTransferSceneR1EE.module.css": "fd5ee9a3318519d419cd7b1f36ed8f6a6f2c6ccbd258889e489ef268f6edcc60",
+    "app/game/systems/spaceRescueWalkR1EE.ts": "3d58c9f4a1fd1ee3657acf1fa5dcdd27f0545dedc3968251c8b8fd86dfd5945b",
+    "app/game/systems/spaceRescueRecoveryR1EH.ts": "4fec10a3de96c43487231849f28281e2b092fe43abb6d49662f31ac53e886165",
+    "app/game/systems/spaceRescueRecoveryPresenceR1EH.ts": "3088f77ab7886066583b8fb269551c31b367c898960eb2cc06cc3e873f5e7e22",
+    "app/game/ClanShipHub.tsx": "87cdc267a30035baddfbe8d1f93455d71a91e62bd4059ef05169e38641a01f1a",
+    "app/game/ClanShipHub.module.css": "dce81e3bc9b5eca6c1c74798099fd1bd26567de2974a2aad169c38ee5229d89c",
+    "app/game/ClanShipInterior.tsx": "b82b25dd668f970bded1cc9aa5a8da79034efee15180c373fd8405db4286ce3b",
+    "app/game/ClanShipInterior.module.css": "7fd90031c2f115a5025f0b7804e5f6f14c9f71df69ffd11d2b08d08bdafe5ad8",
+    "app/game/systems/clanShipInterior.ts": "d1f607fe2d5a1706fc54c6948d94858d5fd4b55800d09ce4f2d5b566d6ce8142",
+    "app/game/ShipInterior25D.tsx": "a5fa00803bb5c2104e70b85612310ef0bab48e685ca26379fdf2d00058710058",
+    "app/game/ShipInterior25D.module.css": "9adbae507c1fd4b72d0574eab0386ab6b90889d8932f37287736e253aec11346",
+    "app/game/systems/shipInterior25d.ts": "3b01f103a599ebd2152c47700be7f2f838c0403adfb2c7534d0b3cafc9f9a9c1",
+    "app/game/HunterRigPreview.tsx": "6298a41122cbe8fc642637ee91ee1074f89ed9495146adc69021819e47b30e54",
+    "app/game/hunterRig.ts": "653c03db8a3cc2ad6664725d501ac58866ff58097239aab50e880d019cd14904",
+    "app/game/systems/controlBindings.ts": "8a221fc52b64f101318d26d40d3d7fda52aad4b49d873a7d865bfb5b3cf2d6b5",
+    "app/game/systems/spaceRoutesV159.ts": "8390c52a936cb52610817509411250bbbbda041e90c8958037bc7fc7b78903fe",
+    "app/game/SpaceRoutesPanelV159.tsx": "6a59c4cb6cdd492b7a694832dd24637ee6d64886a3d5f53093a4f5583bcb8e9b",
+    "app/game/SpaceRescueSortiePanelR1EB.tsx": "da42553fc32b6619cb3493131ef6bcac8dbdcc84abeaa6d8ecd6c339046056eb",
+    "app/game/systems/spaceRescueSortieR1EB.ts": "ea05f41879d9e1936034a72bb28fbaef145fbf61341fa426116fc6841866bfe3",
+    "app/game/systems/spaceRescueHomingR1E.ts": "b51df26e527c7e93fc7e5d8a851f95a517eaabf46bd86eb3fb13d7bc63aa3f4d",
+    "app/game/systems/spaceRescuePilotR1EC.ts": "4fa8ce67ca9c49524250aeb2e33ebc61c5c91aacdb81981c603042b7d7993576",
+    "app/game/systems/spaceRescueDockingR1ED.ts": "662737ac83ac79d7f9b1eee087706f0c61ab0b05ccaea00167dec5705aa2a623",
+    "app/game/systems/spaceRescueSafeReturnR1E.ts": "155dad2d7bef4b4334f279e5be35efe9d2772a80ed7537bdf4519da73d43ad09",
+    "app/game/systems/spaceRescueTransportR1EG.ts": "0de9944f846cb3267b969263005b92e58ebcd0e8c39f250ff813c2b6f9bd8035",
+    "app/game/systems/spaceRescuePresenceR1EE.ts": "5ddb93d8a7fec857ec444070cc6b1d2205f35b3de570c3f7a75b4aca5d32cef0",
+    "app/game/systems/spaceRescuePresenceR1EF.ts": "04571aa3bbe479efb7c94df5d92b2e86bb3ef208eabb8a269116d3afdd43e4bd",
+    "app/game/systems/spaceRescueContinuityR1E.ts": "6d5d94313f0090c0674bd6ecc7a2b4bf653fe979f15d70969dccad52478b58ae",
+    "app/game/systems/spaceRescueCrewProofR1E.ts": "cab013e7a2327f3de358f1e9b07dc936fb7e6b3966524d2dfd77bdc9da606f3e",
+    "app/game/systems/spaceTravelBoardingV1.ts": "9cad61abf27208361e5aa543a6e17a51c38c74527527d4163d18aaef347c1e12",
+    "app/game/systems/companionResidence.ts": "0620f704533a1f2425dc96141697bbf622d4f011c657e95587c0d60bbf18d161",
+    "app/game/systems/clanShipDocking.ts": "95ddff1274ee4998eea19fed615224af82e46112c8477b7da6ea8d19c95e586e",
+    "app/game/systems/honorTribunalV147.ts": "eba90dcda4215af33f39278b9a4b4462040a264437139e7b419f18d14e815cea",
+    "app/game/save.ts": "4e065848b70f579cbaec62d3fed3c37f64278c0639911a9ab00eeff0bbf9f8e5",
+    "tests/helpers/space-rescue-campaign-r1e.mjs": "094267182910a926da82257a9fae9c4c55107997605d8e52e007b924c9149f0d",
+    "tests/helpers/space-rescue-player-campaign-r1ee.mjs": "a5fef3b9b179cb8d049de3097d720c8e809bc4b7c63b2b1b01b98825aedbbad6",
+    "tests/helpers/space-rescue-recovery-fixture-r1eh.mjs": "d039c661fdb60b102dccbfe9511a6b61a7a76bcc413bc933cf9e8690f9f80fee",
+    "tests/browser/space-rescue-recovery-r1eh/fixture.tsx": "b452224f13a25eed6898a992f1cc292e11fa376977783a10bab98baacc7596b0",
+    "scripts/qa-space-rescue-recovery-browser-r1eh.mjs": "2da8bdc94d1e36be0cfe947575bba8e882ab0b54c7347a3247f5c57a19b52441"
+  },
+  "checks": [
+    "Zero hull, insufficient marks and a legitimately unposted officer refuse preparation. The actual writer detects quota and silently dropped payment writes. Retry spends180 once; cancellation releases crew without refund, and a second paid serial spends180 again.",
+    "The hunter actually walks from the hangar service to the paired212,635 threshold. The guide button creates no observation, and pausing after walking away does not repeat a consumed guide request. A new guide remains usable. A refused entry leaves them in the clan; the measured native position starts the reverse passage after retry, with one hunter mounted.",
+    "Reverse reception has swept wall collisions, continuous held keys without repeat duplication, blur and pause stops. A silently dropped threshold write rolls back800,500, freezes movement and requires actual recrossing. Reload resumes only the confirmed480,500 threshold.",
+    "Only the observed cutter threshold exposes launch. Existing guided pilot and docking execute individual saved primitives to the same SOS, survive flight reload and open the real liaison. Extraction journal, target hull, acquisition, inventory and route remain unchanged.",
+    "The hunter walks6→3, reloads at700,500, can reverse before commitment, then crosses to0. Space on the confirmation button causes one source confirmation. The empty cutter returns before crew release and actual ShipInterior25D handoff at850,395; target integrity remains10 and all source receipts are preserved."
+  ],
+  "captures": [
+    "01-embarquement-clan.png",
+    "02-passerelle-reprise.png",
+    "03-sas-source-ouvert.png",
+    "04-retour-seuil-coque.png",
+    "05-coque-retrouvee.png"
+  ],
+  "pageErrors": [],
+  "consoleErrors": [],
+  "requestErrors": [],
+  "httpErrors": [],
+  "missingAssets": [],
+  "assets": [
+    {
+      "path": "/game/clan-ship/props/berth-console-v1.webp",
+      "bytes": 174630,
+      "sha256": "b60d71e8c511164faf71bb215ed1ed84047f7b1852b1bf44a51498b0265418f7"
+    },
+    {
+      "path": "/game/clan-ship/interiors/hangar-v1.webp",
+      "bytes": 244498,
+      "sha256": "1bf116bf19693f5828d5a63695ecea335c0c5208e2fc1e360df9a7282a861907"
+    },
+    {
+      "path": "/game/ship-interior/v22/archive-terminal.webp",
+      "bytes": 153362,
+      "sha256": "b05026ffcb7e52fa1b4792cfda820e8ae6e7ed072359ac3e02762bacd5a34ef6"
+    },
+    {
+      "path": "/game/ship-interior/v21/door-frame.webp",
+      "bytes": 72468,
+      "sha256": "7ad88ed29fb78b84cab555bc110793ed600e0024249410937903361a183934ab"
+    },
+    {
+      "path": "/game/ship-interior/v21/door-leaf.webp",
+      "bytes": 122512,
+      "sha256": "a8aadccce21c3109be1b306a02fa19a6fb2216313e51aa9521c662e22c80e0b1"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/dreads/registered/classic.webp",
+      "bytes": 6490,
+      "sha256": "af57e5c656a0df4297c6a73f5f460ecf9ea43068b952b7042221b80dfbb3fa3a"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/trophies/registered/trophy-spine.webp",
+      "bytes": 7344,
+      "sha256": "7874125aee86e72da4b8013c449b1c4ef0dc77256319a03a7a3dfa6dd8c39959"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/trophies/registered/trophy-skull.webp",
+      "bytes": 6632,
+      "sha256": "cd92f0deefe6c15deebc0429bc000ecd8985c2f87ef72e7b833f5152d4097aee"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/body/classic/parts/thigh-back.webp",
+      "bytes": 6402,
+      "sha256": "7d3a8803e0877655c455914f07dd01738c9d40ef4a7fb2051a660b5d89cdee0e"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/thigh-back.webp",
+      "bytes": 4900,
+      "sha256": "df94bf95aa47f8ecba7f6b7756cc576a3b56872041135ad6df0378ae6c8cf2e1"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/trophies/registered/trophy-bindings.webp",
+      "bytes": 10728,
+      "sha256": "6e3a5ea3ee41a3edc7c1e96e136ee0579eed09b12d7deab3dce1fc311e18fee7"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/body/classic/parts/shin-back.webp",
+      "bytes": 5694,
+      "sha256": "ac103c84c6adb451e4779ff4c28ca6965cd4484cc96213d90a68fe0a34d75064"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/armor/registered/thigh-lower.webp",
+      "bytes": 2890,
+      "sha256": "8789efc74dd361821269bc4d1b43275c72e540372a8d4b9461bec8f59694d1dc"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/armor/registered/shoulder-classic.webp",
+      "bytes": 6826,
+      "sha256": "14dc2b779680884d2fbd1f2d50e3e463f5d02d5207a3b22e2678b91a8084380d"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/armor/registered/thigh.webp",
+      "bytes": 3820,
+      "sha256": "9ebe51026a3a0120607b76b2b19ea9fecc77c278217376ab7180884ec2dbdda3"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/body/classic/parts/upper-arm-front.webp",
+      "bytes": 5454,
+      "sha256": "a6c83af29fdb0a346b49f5827088afa17708b434d011b8e3029588d5b400c8d7"
+    },
+    {
+      "path": "/game/homeworld/v84/npcs/guard/10.png",
+      "bytes": 2297091,
+      "sha256": "5be9a2dfc5f4ffb49119ccbff675b96884f5e84684638f2c3a7adbe968f69e8e"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/lower-arm-back.webp",
+      "bytes": 4568,
+      "sha256": "394635bb8c9644f78dfd37e14e13dd02fb4bdbd2029ea45563381fc4e6303b4a"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/armor/registered/chest-classic.webp",
+      "bytes": 15402,
+      "sha256": "35fe4485f3da7e259803119a331b06b830e7f18e865f235890550d4f3fb38c91"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/equipment/registered/caster-lower.webp",
+      "bytes": 1782,
+      "sha256": "a31c45e5b40910966d8da8cc965f782da85c3501a614b14af9e0ffbf1575aa5d"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/equipment/registered/cannon.webp",
+      "bytes": 2846,
+      "sha256": "bbd022057d1f716172b353acdc12b99dd8d1ebc465a1998cfc99e70214a62d6d"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/body/classic/parts/shin-front.webp",
+      "bytes": 6838,
+      "sha256": "15d09331c50d9dc59828c69dc44de5a6cebff322a6107911555cbcb1eb5492d1"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/upper-arm-front.webp",
+      "bytes": 6560,
+      "sha256": "aad6b53951e97f8cff9c2390a5f7836cd471f0b40491fa6772888e2bc06769cc"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/hand-back.webp",
+      "bytes": 560,
+      "sha256": "c3cf5fa1829e0068fc7ed7515d6bf697f9aa5959b126f58eb01865de30190a7d"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/body/classic/parts/hand-front.webp",
+      "bytes": 3834,
+      "sha256": "fda2af229ced15fe2dd1e00392c0c8a04d149e81ac6a80132e72b8873afb0c46"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/equipment/registered/muzzle.webp",
+      "bytes": 766,
+      "sha256": "1f62632d42d613cb6e5b22bc508422bd08382ebd1c2912cc29fd0463549ee567"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/pelvis.webp",
+      "bytes": 8984,
+      "sha256": "5729bb2d559caa2eb14ad100e28973e41e97245b253705a2b3b893dfecaca55b"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/body/classic/parts/thigh-front.webp",
+      "bytes": 6364,
+      "sha256": "4ebbab85960059eee93d4f64f246fab27c6ace6f041dfb20368fa1512777f92a"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/armor/registered/shin.webp",
+      "bytes": 3352,
+      "sha256": "c12b24910d71f9430cccc9ed8fa6883202c76144779c858cb3121424bfc1d599"
+    },
+    {
+      "path": "/game/sprites/v62/heads/classic-head.png",
+      "bytes": 1434487,
+      "sha256": "10c91cfc7807fec0a5c50e612eb3e394e182d432515cb0195bf8c4e7fac4f9bd"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/armor/registered/belt.webp",
+      "bytes": 8758,
+      "sha256": "cf092ccd099fc4f8ae45ba3d1db74a98c14047d392203a97ce7f826cba886b13"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/hand-front.webp",
+      "bytes": 2770,
+      "sha256": "91ab8f6afadcc6b2fc7577673b976153aa6b7085ee76ee72e57333d9a9d29040"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/body/classic/parts/hand-back.webp",
+      "bytes": 2906,
+      "sha256": "27545f03f48de88c5f64634f7372e36fd503c0077f6ad39413c4035a0d8b2435"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/body/classic/parts/foot-front.webp",
+      "bytes": 2462,
+      "sha256": "ea30cb687a1e6eb28762dec97495e39951dc655179d8a9270c1b95cffa8ad1b9"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/body/classic/parts/foot-back.webp",
+      "bytes": 2970,
+      "sha256": "412becddc6cd2b4bf78f61f848fe847afff6ad682850eb430672a498e54ec544"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/armor/registered/bracer.webp",
+      "bytes": 4306,
+      "sha256": "1e20249c97b455b17ceb7140771c7f2efa9b09c8fc95f24447274bbf77ccbc94"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/upper-arm-back.webp",
+      "bytes": 7340,
+      "sha256": "d3fdf2267dcd60047cc6d86a56e9fb0531f8540d4c0d9b355f320a4d7ff555cc"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/weapons/registered/combistick.webp",
+      "bytes": 5364,
+      "sha256": "ec02e3ad7cf7f8360283582825e7cea26d5ff83399c918ff95d595cb4551e297"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/body/classic/parts/lower-arm-back.webp",
+      "bytes": 6562,
+      "sha256": "c8e43e27fb057de7048346b3f3b176029860b32a3c8ce2fec365fe6ea77fe4e4"
+    },
+    {
+      "path": "/game/assets/v139/rig-gauntlets/jungle-hunter/lid.svg",
+      "bytes": 1212,
+      "sha256": "ca11ff160f69a58b4faaf8a106489520003f147277f0e50f2c11d515cb91575d"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/equipment/registered/barrel.webp",
+      "bytes": 1054,
+      "sha256": "b00cac1318d1981884126c968ffebd00b37075999255a4dfd236609b85c8398d"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/armor/registered/knee.webp",
+      "bytes": 3830,
+      "sha256": "b3ad37630606959d326b020eda039c4a25b196aafc19072246b72fa2068df097"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/torso.webp",
+      "bytes": 15080,
+      "sha256": "6f6d4ca67e52451c2f824c10dc36bbf5c774340b0d3346b408440dae02019503"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/gear/registered/motion-sensor.webp",
+      "bytes": 2598,
+      "sha256": "2239548f08e3e5b32f0b04493fb4b5b732105b1c46f57dc813e86b2c52b30c3d"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/lower-arm-front.webp",
+      "bytes": 6088,
+      "sha256": "30b643e0a6893edfb749262407bff0355ab0dadb782b5d9dc9917ec99764edde"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/shin-back.webp",
+      "bytes": 3212,
+      "sha256": "b29809aeb1f77aa3a4686eaaaca350535d84dba89f1aab18c478c7edf8f26fc3"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/thigh-front.webp",
+      "bytes": 4094,
+      "sha256": "b0386958f84f0cd05b76529a3dfbfb8b6989fbc4885a54ff1a76ab93de6706cb"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/gear/registered/audio-decoy.webp",
+      "bytes": 3916,
+      "sha256": "b72fc4cd8ebe57b369f72d326eb030080ba130b02acf30424334698fa2d56b9d"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/body/classic/parts/pelvis.webp",
+      "bytes": 9576,
+      "sha256": "0d34e7d21f68366fbc0159395e66798452cea56a731b591b62c4f001a79af681"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/equipment/registered/mount.webp",
+      "bytes": 3678,
+      "sha256": "efa88bea3c3c4137405092c2502122b5019462e02c61d04cc46ffbcce3670ca5"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/equipment/registered/caster-upper.webp",
+      "bytes": 2262,
+      "sha256": "7c17b9e9d00a6debee2dcafa8dd8abea6625c7ccf0f61db3d406ef45c57c814a"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/equipment/registered/yoke.webp",
+      "bytes": 2000,
+      "sha256": "ac4016fbd50e6c09fd222cbef2f8d8b40fd2deb8a6be5c3609f50943507eafe4"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/body/classic/parts/torso.webp",
+      "bytes": 14142,
+      "sha256": "a7e6741ff184bde8af00b25867c675b1c10835935004f32308dc049c5f50297e"
+    },
+    {
+      "path": "/game/assets/v139/rig-gauntlets/jungle-hunter/base.svg",
+      "bytes": 3025,
+      "sha256": "b3355956706d4896c45f2cc03c69051e8fd904bd4042ff066304b244342494e5"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/body/classic/parts/lower-arm-front.webp",
+      "bytes": 5770,
+      "sha256": "ebdb67e2130b46c3892552d3b77103c2e9c387cbf6616313b1e10c70fbc148de"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/body/classic/parts/upper-arm-back.webp",
+      "bytes": 9632,
+      "sha256": "a530fcb2b93dadd0753e7a2ce325cd2d77aca2a3f997e9786d65b501671411ac"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/shin-front.webp",
+      "bytes": 3254,
+      "sha256": "ed15b7d86f64e7894536ad7b553513dc7a17b7aef57dbc81f8c492186c97b7bf"
+    },
+    {
+      "path": "/game/sprites/v62/masks/jungle.png",
+      "bytes": 2624929,
+      "sha256": "8200cc50718767c07ec461808688a1f3e7135e8e325a71dc16a172a2e29ae709"
+    },
+    {
+      "path": "/game/ship-interior/v22/floor-edge.webp",
+      "bytes": 61170,
+      "sha256": "cfa859e51539f631ef6abbf15f3b0b7adadc42d526841e50151750553e9f1550"
+    },
+    {
+      "path": "/game/ship-interior/v21/wall-machinery.webp",
+      "bytes": 326832,
+      "sha256": "3cd834ad4097567f202f8610253531e8162669447691e30c459b61a8a9d4727f"
+    },
+    {
+      "path": "/game/ship-interior/v23/navigation-console.webp",
+      "bytes": 1326022,
+      "sha256": "863ffedfa629e0e9e90538469a858d46fe20249a01a5bce51da7b6ea910ad1af"
+    },
+    {
+      "path": "/game/ship-interior/v23/floor-panel.png",
+      "bytes": 2849410,
+      "sha256": "414e75e8c33ffda7b31a382163bceeef1cf680324ef27d5a8d75f68ac9e088b4"
+    },
+    {
+      "path": "/game/ship-interior/v23/training-emitter.webp",
+      "bytes": 671344,
+      "sha256": "6fad177f693d9e38c1788b201610b2a0feca51f438a32fda4225febafbb80648"
+    },
+    {
+      "path": "/game/ship-interior/v23/armory-rack.webp",
+      "bytes": 1472372,
+      "sha256": "85f09935c6b1264dc3697029e50c7a05f35987aa5b37e54bb6ac0558d8971b1c"
+    },
+    {
+      "path": "/game/ship-interior/v23/medbay-bed.webp",
+      "bytes": 956502,
+      "sha256": "36d2acae1f8d0d4eefa91bf334430d6a84ef928a65b74f7e03b22b1cda42ad95"
+    },
+    {
+      "path": "/game/ship-interior/v23/trophy-plinth.webp",
+      "bytes": 766328,
+      "sha256": "a92dc32d62fcea1c0494e3d870cceb35888d676d2966c3790f4790fc77f9f7f4"
+    },
+    {
+      "path": "/game/ship-interior/v21/wall-sanctum.webp",
+      "bytes": 304676,
+      "sha256": "46e0b0fbcb4f04b4c0db7592d96c232ddbc2f93f4beb81c3d15b3a828bf73e25"
+    }
+  ],
+  "passed": false,
+  "limits": [
+    "The complete GameClient navigation and deployment are outside this harness.",
+    "Only confirmed passage thresholds and clan room checkpoints survive reload; local in-between coordinates do not.",
+    "Touch is emulated; no physical-device, screen-reader or gamepad certification.",
+    "The cutter and passage are original working geometry; this does not certify canonical or final art.",
+    "No towing or repair occurs; a zero-integrity hull cannot start this recovery."
+  ],
+  "outboundSteps": 17,
+  "emptyReturnSteps": 13,
+  "failure": "page.waitForFunction: Target crashed \n    at /workspace/scratch/aa39d8a4009a/yautja/scripts/qa-space-rescue-recovery-browser-r1eh.mjs:355:16",
+  "finishedAt": "2026-12-08T12:59:19.081Z",
+  "durationMs": 53399
+}

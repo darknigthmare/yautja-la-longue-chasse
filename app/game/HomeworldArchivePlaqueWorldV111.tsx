@@ -18,7 +18,7 @@ export default function HomeworldArchivePlaqueWorldV111({levelId,ledger,seconds,
   return <>
     {placement&&<span className={styles.host} data-plaque-host-v109 style={{left:host.x,top:host.y,zIndex:homeworldSceneDepthV78(b.host.y,0)}}>
       <HomeworldArchivistMotionV111 active={archivistActiveV111} paused={archivistPausedV111} reducedMotion={reducedMotionV111} sequenceKey={archivistSequenceV111}>
-        <HomeworldModularHunter morphId="classic" dreadStyleId="classic" appearance={{skinId:'ashen-mottle',dreadTintId:'obsidian',headStyleId:'reference'}} motionPhase={seconds} style={{...placement,position:'absolute'}}/>
+        <HomeworldModularHunter animated worldMorphology reducedMotion={reducedMotionV111} motionActorId={b.npcId} morphId="classic" dreadStyleId="classic" appearance={{skinId:'ashen-mottle',dreadTintId:'obsidian',headStyleId:'reference'}} motionPhase={seconds} style={{...placement,position:'absolute'}}/>
       </HomeworldArchivistMotionV111><span className={styles.label} style={{left:-75,top:-125}}>{b.npcName}</span>
     </span>}
     {b.supports.map(s=>{const p=homeworldProjectGroundV64(s);return <span key={s.id} data-plaque-support-v109={s.id} style={{position:'absolute',left:p.x-30,top:p.y-13,width:60,height:26,border:'2px dashed #b1bf8d',borderRadius:5,background:'#b8bd6522',zIndex:homeworldSceneDepthV78(s.y,0)-1,pointerEvents:'none'}}><span className={styles.label} style={{left:-20,top:29}}>{s.id==='plaque'?'Plaque':s.id==='trace'?'Empreinte':'Fragment'}</span></span>;})}

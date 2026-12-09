@@ -1,0 +1,1665 @@
+{
+  "version": "2-design",
+  "status": "non-runtime-design",
+  "source": "Yautja — La Longue Chasse / PR269",
+  "count": 12,
+  "questCount": 72,
+  "arcs": [
+    {
+      "arcId": "LOY-ASH-SCAR-01",
+      "title": "Ceux qui reviennent",
+      "companion": {
+        "existingOrProposedId": "ash-scar",
+        "displayName": "Ash-Scar",
+        "kind": "existing-clan-recruit",
+        "identityPolicy": "must-reference-existing-owner-register",
+        "newRecruitmentGrantedByThisFile": false
+      },
+      "routePreference": "hunter",
+      "availability": "design-only",
+      "startGate": {
+        "mustBeRecruited": true,
+        "validContractReceiptRequired": true,
+        "stationAndDeploymentAvailabilityRequired": true,
+        "justicePolicy": "check-real-justice-and-mandate"
+      },
+      "quests": [
+        {
+          "questId": "LOY-ASH-SCAR-01-S1",
+          "chapter": 1,
+          "phase": "trace",
+          "title": "Le nom absent",
+          "proposedLocation": "Salle d'entraînement du Clan Ship",
+          "gameplay": "Inspecter un registre de trois novices, contrôler les cibles et interroger le vétéran.",
+          "moralOrRelationshipConflict": "Un élève est porté disparu mais aucune preuve de lâcheté n'existe.",
+          "acceptedProofs": [
+            "accepted-personal-quest",
+            "unique-field-or-rite-receipt",
+            "physical-return-and-debrief"
+          ],
+          "state": "not-implemented",
+          "locationStatus": "requires-physical-anchor-review"
+        },
+        {
+          "questId": "LOY-ASH-SCAR-01-S2",
+          "chapter": 2,
+          "phase": "rite",
+          "title": "Le canyon des retardataires",
+          "proposedLocation": "Canyon volcanique à créer",
+          "gameplay": "Mener une patrouille réelle, franchir éboulis et éliminer des bêtes territoriales.",
+          "moralOrRelationshipConflict": "Un novice épuisé ralentit la chasse prestigieuse.",
+          "acceptedProofs": [
+            "accepted-personal-quest",
+            "unique-field-or-rite-receipt",
+            "physical-return-and-debrief"
+          ],
+          "state": "not-implemented",
+          "locationStatus": "requires-physical-anchor-review"
+        },
+        {
+          "questId": "LOY-ASH-SCAR-01-S3",
+          "chapter": 3,
+          "phase": "clan",
+          "title": "Deux ordres contraires",
+          "proposedLocation": "Aire d'exercice du clan",
+          "gameplay": "Réaliser exercice de couverture avec deux apprentis et des lignes de tir bloquées.",
+          "moralOrRelationshipConflict": "Faire preuve de pédagogie plutôt que choisir la puissance.",
+          "acceptedProofs": [
+            "accepted-personal-quest",
+            "unique-field-or-rite-receipt",
+            "physical-return-and-debrief"
+          ],
+          "state": "not-implemented",
+          "locationStatus": "requires-physical-anchor-review"
+        },
+        {
+          "questId": "LOY-ASH-SCAR-01-S4",
+          "chapter": 4,
+          "phase": "trial",
+          "title": "Le signal qui se tait",
+          "proposedLocation": "Défilé de roches instancié",
+          "gameplay": "Réagir à l'attaque d'un Bad Blood, maintenir des points de repli, sauver un novice.",
+          "moralOrRelationshipConflict": "Un ancien ordre d'Ash-Scar a laissé l'équipe sans extraction.",
+          "acceptedProofs": [
+            "accepted-personal-quest",
+            "unique-field-or-rite-receipt",
+            "physical-return-and-debrief"
+          ],
+          "state": "not-implemented",
+          "locationStatus": "requires-physical-anchor-review"
+        },
+        {
+          "questId": "LOY-ASH-SCAR-01-S5",
+          "chapter": 5,
+          "phase": "crisis",
+          "title": "Le vétéran et la cicatrice",
+          "proposedLocation": "Arena d'entraînement",
+          "gameplay": "Dueller Ash-Scar à règles non létales, puis réorganiser la formation en temps réel.",
+          "moralOrRelationshipConflict": "Il exige que le joueur reconnaisse aussi sa propre erreur.",
+          "acceptedProofs": [
+            "accepted-personal-quest",
+            "unique-field-or-rite-receipt",
+            "physical-return-and-debrief"
+          ],
+          "state": "not-implemented",
+          "locationStatus": "requires-physical-anchor-review"
+        },
+        {
+          "questId": "LOY-ASH-SCAR-01-S6",
+          "chapter": 6,
+          "phase": "resolution",
+          "title": "Les noms de l'escouade",
+          "proposedLocation": "Clanship, salle de formation",
+          "gameplay": "Ramener les survivants, prouver le sauvetage et signer une nouvelle doctrine de formation.",
+          "moralOrRelationshipConflict": "Entraîner à protéger ou rechercher seulement le trophée.",
+          "acceptedProofs": [
+            "accepted-personal-quest",
+            "unique-field-or-rite-receipt",
+            "physical-return-and-debrief"
+          ],
+          "state": "not-implemented",
+          "locationStatus": "requires-physical-anchor-review"
+        }
+      ],
+      "endings": [
+        {
+          "endingId": "LOY-ASH-SCAR-01-E1",
+          "description": "mentor-pledged: entraînement coordonné disponible si effectivement affecté",
+          "requires": "stage-6-proof-and-branch-decision",
+          "state": "design-only"
+        },
+        {
+          "endingId": "LOY-ASH-SCAR-01-E2",
+          "description": "elder-mentor-independent: reste chef de formation mais refuse déploiement",
+          "requires": "stage-6-proof-and-branch-decision",
+          "state": "design-only"
+        },
+        {
+          "endingId": "LOY-ASH-SCAR-01-E3",
+          "description": "fracture: suspend les missions de groupe jusqu'à réparation",
+          "requires": "stage-6-proof-and-branch-decision",
+          "state": "design-only"
+        }
+      ],
+      "notes": "Conserver les identifiants, contrats et rôles existants. Un scénario de groupe doit porter les reçus sur chaque individu réellement engagé, jamais sur une pseudo-recrue unique."
+    },
+    {
+      "arcId": "LOY-STAR-WATCH-02",
+      "title": "La Route qui ment",
+      "companion": {
+        "existingOrProposedId": "star-watch",
+        "displayName": "Star-Watch",
+        "kind": "existing-clan-recruit",
+        "identityPolicy": "must-reference-existing-owner-register",
+        "newRecruitmentGrantedByThisFile": false
+      },
+      "routePreference": "hunter",
+      "availability": "design-only",
+      "startGate": {
+        "mustBeRecruited": true,
+        "validContractReceiptRequired": true,
+        "stationAndDeploymentAvailabilityRequired": true,
+        "justicePolicy": "check-real-justice-and-mandate"
+      },
+      "quests": [
+        {
+          "questId": "LOY-STAR-WATCH-02-S1",
+          "chapter": 1,
+          "phase": "trace",
+          "title": "Le convoi sans étoile",
+          "proposedLocation": "Conseil du Clan Ship",
+          "gameplay": "Confronter un routage de balises à un rapport d'arrivée ; calibrer un scanner holographique.",
+          "moralOrRelationshipConflict": "Une route dangereuse est présentée comme une simple erreur.",
+          "acceptedProofs": [
+            "accepted-personal-quest",
+            "unique-field-or-rite-receipt",
+            "physical-return-and-debrief"
+          ],
+          "state": "not-implemented",
+          "locationStatus": "requires-physical-anchor-review"
+        },
+        {
+          "questId": "LOY-STAR-WATCH-02-S2",
+          "chapter": 2,
+          "phase": "rite",
+          "title": "Les balises prises",
+          "proposedLocation": "Route glacée de Nivalis-K",
+          "gameplay": "Escorter un cargo au sol, réparer relais et repousser des créatures du froid.",
+          "moralOrRelationshipConflict": "Poursuivre la proie ou attendre le cargo.",
+          "acceptedProofs": [
+            "accepted-personal-quest",
+            "unique-field-or-rite-receipt",
+            "physical-return-and-debrief"
+          ],
+          "state": "not-implemented",
+          "locationStatus": "requires-physical-anchor-review"
+        },
+        {
+          "questId": "LOY-STAR-WATCH-02-S3",
+          "chapter": 3,
+          "phase": "clan",
+          "title": "La cabine vide",
+          "proposedLocation": "Épave de navette à créer",
+          "gameplay": "Traverser une coque instable, récupérer navigation et porter le blessé au sas.",
+          "moralOrRelationshipConflict": "Star-Watch cache une décision passée prise sous pression.",
+          "acceptedProofs": [
+            "accepted-personal-quest",
+            "unique-field-or-rite-receipt",
+            "physical-return-and-debrief"
+          ],
+          "state": "not-implemented",
+          "locationStatus": "requires-physical-anchor-review"
+        },
+        {
+          "questId": "LOY-STAR-WATCH-02-S4",
+          "chapter": 4,
+          "phase": "trial",
+          "title": "Contre la marée",
+          "proposedLocation": "Pelagos-M et quai de transit",
+          "gameplay": "Diriger convoi et reconnaissance, tenir un passage avec vents et eau.",
+          "moralOrRelationshipConflict": "Une route plus rapide exige d'abandonner du fret médical.",
+          "acceptedProofs": [
+            "accepted-personal-quest",
+            "unique-field-or-rite-receipt",
+            "physical-return-and-debrief"
+          ],
+          "state": "not-implemented",
+          "locationStatus": "requires-physical-anchor-review"
+        },
+        {
+          "questId": "LOY-STAR-WATCH-02-S5",
+          "chapter": 5,
+          "phase": "crisis",
+          "title": "Un capitaine sans poste",
+          "proposedLocation": "Salle du commandement",
+          "gameplay": "Affronter une autorité de clan en défi de stratégie et présenter les reçus de convoi.",
+          "moralOrRelationshipConflict": "Dénoncer l'erreur ou préserver la réputation d'un chef fautif.",
+          "acceptedProofs": [
+            "accepted-personal-quest",
+            "unique-field-or-rite-receipt",
+            "physical-return-and-debrief"
+          ],
+          "state": "not-implemented",
+          "locationStatus": "requires-physical-anchor-review"
+        },
+        {
+          "questId": "LOY-STAR-WATCH-02-S6",
+          "chapter": 6,
+          "phase": "resolution",
+          "title": "Les étoiles reçues",
+          "proposedLocation": "Pont / table holographique",
+          "gameplay": "Tester une nouvelle route, récupérer le dernier navire et inscrire le plan validé.",
+          "moralOrRelationshipConflict": "Serment de guider les vivants, pas de réécrire les cartes sans preuve.",
+          "acceptedProofs": [
+            "accepted-personal-quest",
+            "unique-field-or-rite-receipt",
+            "physical-return-and-debrief"
+          ],
+          "state": "not-implemented",
+          "locationStatus": "requires-physical-anchor-review"
+        }
+      ],
+      "endings": [
+        {
+          "endingId": "LOY-STAR-WATCH-02-E1",
+          "description": "navigator-pledged: nouveau protocole de route selon poste occupé",
+          "requires": "stage-6-proof-and-branch-decision",
+          "state": "design-only"
+        },
+        {
+          "endingId": "LOY-STAR-WATCH-02-E2",
+          "description": "independent-explorer: conseiller de route sans bonus permanent",
+          "requires": "stage-6-proof-and-branch-decision",
+          "state": "design-only"
+        },
+        {
+          "endingId": "LOY-STAR-WATCH-02-E3",
+          "description": "blocked-route: coopération suspendue, révision nécessaire",
+          "requires": "stage-6-proof-and-branch-decision",
+          "state": "design-only"
+        }
+      ],
+      "notes": "Conserver les identifiants, contrats et rôles existants. Un scénario de groupe doit porter les reçus sur chaque individu réellement engagé, jamais sur une pseudo-recrue unique."
+    },
+    {
+      "arcId": "LOY-IRON-CLAW-03",
+      "title": "La Signature Falsifiée",
+      "companion": {
+        "existingOrProposedId": "iron-claw",
+        "displayName": "Iron-Claw",
+        "kind": "existing-clan-recruit",
+        "identityPolicy": "must-reference-existing-owner-register",
+        "newRecruitmentGrantedByThisFile": false
+      },
+      "routePreference": "hunter",
+      "availability": "design-only",
+      "startGate": {
+        "mustBeRecruited": true,
+        "validContractReceiptRequired": true,
+        "stationAndDeploymentAvailabilityRequired": true,
+        "justicePolicy": "check-real-justice-and-mandate"
+      },
+      "quests": [
+        {
+          "questId": "LOY-IRON-CLAW-03-S1",
+          "chapter": 1,
+          "phase": "trace",
+          "title": "La lame hors atelier",
+          "proposedLocation": "Armurerie du Clan Ship",
+          "gameplay": "Comparer des points de pivot, marques et dispositifs de sécurité d'un gauntlet retrouvé.",
+          "moralOrRelationshipConflict": "Un équipement portant sa griffe n'a pas nécessairement été livré par lui.",
+          "acceptedProofs": [
+            "accepted-personal-quest",
+            "unique-field-or-rite-receipt",
+            "physical-return-and-debrief"
+          ],
+          "state": "not-implemented",
+          "locationStatus": "requires-physical-anchor-review"
+        },
+        {
+          "questId": "LOY-IRON-CLAW-03-S2",
+          "chapter": 2,
+          "phase": "rite",
+          "title": "Les ouvriers de l'ombre",
+          "proposedLocation": "Dépôt de Serekh-9 à créer",
+          "gameplay": "Explorer les puits, esquiver presses et récupérer pièces détachées authentifiées.",
+          "moralOrRelationshipConflict": "Le joueur veut forcer un mécanicien à avouer.",
+          "acceptedProofs": [
+            "accepted-personal-quest",
+            "unique-field-or-rite-receipt",
+            "physical-return-and-debrief"
+          ],
+          "state": "not-implemented",
+          "locationStatus": "requires-physical-anchor-review"
+        },
+        {
+          "questId": "LOY-IRON-CLAW-03-S3",
+          "chapter": 3,
+          "phase": "clan",
+          "title": "Le bras qui se replie",
+          "proposedLocation": "Atelier de forge",
+          "gameplay": "Tester l'ouverture d'un canon et le verrou de wristblade en simulation réelle.",
+          "moralOrRelationshipConflict": "Une pièce non certifiée peut blesser l'apprenti.",
+          "acceptedProofs": [
+            "accepted-personal-quest",
+            "unique-field-or-rite-receipt",
+            "physical-return-and-debrief"
+          ],
+          "state": "not-implemented",
+          "locationStatus": "requires-physical-anchor-review"
+        },
+        {
+          "questId": "LOY-IRON-CLAW-03-S4",
+          "chapter": 4,
+          "phase": "trial",
+          "title": "Chasse aux rivets",
+          "proposedLocation": "Port orbital",
+          "gameplay": "Poursuivre le vendeur, combattre ses gardes, stopper fuite de drones.",
+          "moralOrRelationshipConflict": "Le but est d'obtenir la preuve, pas un meurtre sans duel.",
+          "acceptedProofs": [
+            "accepted-personal-quest",
+            "unique-field-or-rite-receipt",
+            "physical-return-and-debrief"
+          ],
+          "state": "not-implemented",
+          "locationStatus": "requires-physical-anchor-review"
+        },
+        {
+          "questId": "LOY-IRON-CLAW-03-S5",
+          "chapter": 5,
+          "phase": "crisis",
+          "title": "L'épreuve du métal",
+          "proposedLocation": "Aire de test d'armes",
+          "gameplay": "Neutraliser un armement modifié en combat et reconstruire la chaîne de provenance.",
+          "moralOrRelationshipConflict": "Le responsable de la fraude est lié à un autre clan.",
+          "acceptedProofs": [
+            "accepted-personal-quest",
+            "unique-field-or-rite-receipt",
+            "physical-return-and-debrief"
+          ],
+          "state": "not-implemented",
+          "locationStatus": "requires-physical-anchor-review"
+        },
+        {
+          "questId": "LOY-IRON-CLAW-03-S6",
+          "chapter": 6,
+          "phase": "resolution",
+          "title": "Le sceau de la forge",
+          "proposedLocation": "Forge + conseil",
+          "gameplay": "Transmettre les preuves, réparer un ensemble d'armes et obtenir un accord de maintenance.",
+          "moralOrRelationshipConflict": "L'armurier soutient le joueur s'il n'a pas condamné à tort.",
+          "acceptedProofs": [
+            "accepted-personal-quest",
+            "unique-field-or-rite-receipt",
+            "physical-return-and-debrief"
+          ],
+          "state": "not-implemented",
+          "locationStatus": "requires-physical-anchor-review"
+        }
+      ],
+      "endings": [
+        {
+          "endingId": "LOY-IRON-CLAW-03-E1",
+          "description": "armorer-pledged: refit sûr et expertise disponible au poste",
+          "requires": "stage-6-proof-and-branch-decision",
+          "state": "design-only"
+        },
+        {
+          "endingId": "LOY-IRON-CLAW-03-E2",
+          "description": "forgemaster-independent: retour à la forge mais allié de projet",
+          "requires": "stage-6-proof-and-branch-decision",
+          "state": "design-only"
+        },
+        {
+          "endingId": "LOY-IRON-CLAW-03-E3",
+          "description": "refusal: refuse de livrer des armes au joueur",
+          "requires": "stage-6-proof-and-branch-decision",
+          "state": "design-only"
+        }
+      ],
+      "notes": "Conserver les identifiants, contrats et rôles existants. Un scénario de groupe doit porter les reçus sur chaque individu réellement engagé, jamais sur une pseudo-recrue unique."
+    },
+    {
+      "arcId": "LOY-COLD-TRACE-04",
+      "title": "Un Masque, Deux Dernières Minutes",
+      "companion": {
+        "existingOrProposedId": "cold-trace",
+        "displayName": "Cold-Trace",
+        "kind": "existing-clan-recruit",
+        "identityPolicy": "must-reference-existing-owner-register",
+        "newRecruitmentGrantedByThisFile": false
+      },
+      "routePreference": "hunter",
+      "availability": "design-only",
+      "startGate": {
+        "mustBeRecruited": true,
+        "validContractReceiptRequired": true,
+        "stationAndDeploymentAvailabilityRequired": true,
+        "justicePolicy": "check-real-justice-and-mandate"
+      },
+      "quests": [
+        {
+          "questId": "LOY-COLD-TRACE-04-S1",
+          "chapter": 1,
+          "phase": "trace",
+          "title": "Le signal coupé",
+          "proposedLocation": "Maison de la Mémoire",
+          "gameplay": "Écouter deux enregistrements incomplets et repérer un écart de temps.",
+          "moralOrRelationshipConflict": "Un masque peut omettre l'instant décisif.",
+          "acceptedProofs": [
+            "accepted-personal-quest",
+            "unique-field-or-rite-receipt",
+            "physical-return-and-debrief"
+          ],
+          "state": "not-implemented",
+          "locationStatus": "requires-physical-anchor-review"
+        },
+        {
+          "questId": "LOY-COLD-TRACE-04-S2",
+          "chapter": 2,
+          "phase": "rite",
+          "title": "La première empreinte",
+          "proposedLocation": "Oseris-IV, forêt pluvieuse",
+          "gameplay": "Suivre deux pistes concurrentes, contourner des proies et sauver un témoin.",
+          "moralOrRelationshipConflict": "Le compagnon privilégie une trace qui confirme son idée initiale.",
+          "acceptedProofs": [
+            "accepted-personal-quest",
+            "unique-field-or-rite-receipt",
+            "physical-return-and-debrief"
+          ],
+          "state": "not-implemented",
+          "locationStatus": "requires-physical-anchor-review"
+        },
+        {
+          "questId": "LOY-COLD-TRACE-04-S3",
+          "chapter": 3,
+          "phase": "clan",
+          "title": "Le faux revenant",
+          "proposedLocation": "Archives du Clan Ship",
+          "gameplay": "Comparer les insignes et l'anatomie, éprouver un double numérique sans inventer résurrection.",
+          "moralOrRelationshipConflict": "La silhouette copiée n'est pas le chasseur disparu.",
+          "acceptedProofs": [
+            "accepted-personal-quest",
+            "unique-field-or-rite-receipt",
+            "physical-return-and-debrief"
+          ],
+          "state": "not-implemented",
+          "locationStatus": "requires-physical-anchor-review"
+        },
+        {
+          "questId": "LOY-COLD-TRACE-04-S4",
+          "chapter": 4,
+          "phase": "trial",
+          "title": "Le témoin masqué",
+          "proposedLocation": "Cinder-12, mines",
+          "gameplay": "Affronter des chasseurs camouflés et désactiver des relais de données.",
+          "moralOrRelationshipConflict": "Le témoin a été menacé et ses paroles sont ambiguës.",
+          "acceptedProofs": [
+            "accepted-personal-quest",
+            "unique-field-or-rite-receipt",
+            "physical-return-and-debrief"
+          ],
+          "state": "not-implemented",
+          "locationStatus": "requires-physical-anchor-review"
+        },
+        {
+          "questId": "LOY-COLD-TRACE-04-S5",
+          "chapter": 5,
+          "phase": "crisis",
+          "title": "Les minutes volées",
+          "proposedLocation": "Abri de transmission",
+          "gameplay": "Récupérer la dernière séquence sous attaque, protéger la preuve contre une surcharge.",
+          "moralOrRelationshipConflict": "Un Elder voudrait simplifier le dossier pour condamner vite.",
+          "acceptedProofs": [
+            "accepted-personal-quest",
+            "unique-field-or-rite-receipt",
+            "physical-return-and-debrief"
+          ],
+          "state": "not-implemented",
+          "locationStatus": "requires-physical-anchor-review"
+        },
+        {
+          "questId": "LOY-COLD-TRACE-04-S6",
+          "chapter": 6,
+          "phase": "resolution",
+          "title": "La piste réparée",
+          "proposedLocation": "Tribunal/Archives",
+          "gameplay": "Réconcilier les fragments, nommer les seules responsabilités prouvées et remettre une copie sécurisée.",
+          "moralOrRelationshipConflict": "Traquer un coupable ou blanchir un accusé selon preuves.",
+          "acceptedProofs": [
+            "accepted-personal-quest",
+            "unique-field-or-rite-receipt",
+            "physical-return-and-debrief"
+          ],
+          "state": "not-implemented",
+          "locationStatus": "requires-physical-anchor-review"
+        }
+      ],
+      "endings": [
+        {
+          "endingId": "LOY-COLD-TRACE-04-E1",
+          "description": "archive-pledged: lecture fiable des traces sous condition d'équipement",
+          "requires": "stage-6-proof-and-branch-decision",
+          "state": "design-only"
+        },
+        {
+          "endingId": "LOY-COLD-TRACE-04-E2",
+          "description": "independent-witness: retrouve le métier d'archiviste",
+          "requires": "stage-6-proof-and-branch-decision",
+          "state": "design-only"
+        },
+        {
+          "endingId": "LOY-COLD-TRACE-04-E3",
+          "description": "false-verdict: refuse collaboration et demande audience",
+          "requires": "stage-6-proof-and-branch-decision",
+          "state": "design-only"
+        }
+      ],
+      "notes": "Conserver les identifiants, contrats et rôles existants. Un scénario de groupe doit porter les reçus sur chaque individu réellement engagé, jamais sur une pseudo-recrue unique."
+    },
+    {
+      "arcId": "LOY-BLACK-SUTURE-05",
+      "title": "Le Dernier Vivant",
+      "companion": {
+        "existingOrProposedId": "black-suture",
+        "displayName": "Black-Suture",
+        "kind": "existing-clan-recruit",
+        "identityPolicy": "must-reference-existing-owner-register",
+        "newRecruitmentGrantedByThisFile": false
+      },
+      "routePreference": "hunter",
+      "availability": "design-only",
+      "startGate": {
+        "mustBeRecruited": true,
+        "validContractReceiptRequired": true,
+        "stationAndDeploymentAvailabilityRequired": true,
+        "justicePolicy": "check-real-justice-and-mandate"
+      },
+      "quests": [
+        {
+          "questId": "LOY-BLACK-SUTURE-05-S1",
+          "chapter": 1,
+          "phase": "trace",
+          "title": "Ceux qui reviennent blessés",
+          "proposedLocation": "Infirmerie de bord",
+          "gameplay": "Examiner patients réels et stock de medkits, choisir un plan d'évacuation.",
+          "moralOrRelationshipConflict": "Le chef veut renvoyer en chasse un blessé non prêt.",
+          "acceptedProofs": [
+            "accepted-personal-quest",
+            "unique-field-or-rite-receipt",
+            "physical-return-and-debrief"
+          ],
+          "state": "not-implemented",
+          "locationStatus": "requires-physical-anchor-review"
+        },
+        {
+          "questId": "LOY-BLACK-SUTURE-05-S2",
+          "chapter": 2,
+          "phase": "rite",
+          "title": "Le col de sang",
+          "proposedLocation": "Nivalis-K, crête escarpée",
+          "gameplay": "Escorter un brancard, repousser un prédateur et dégager un passage en pente.",
+          "moralOrRelationshipConflict": "Ralentir pour un blessé est vu comme une faiblesse.",
+          "acceptedProofs": [
+            "accepted-personal-quest",
+            "unique-field-or-rite-receipt",
+            "physical-return-and-debrief"
+          ],
+          "state": "not-implemented",
+          "locationStatus": "requires-physical-anchor-review"
+        },
+        {
+          "questId": "LOY-BLACK-SUTURE-05-S3",
+          "chapter": 3,
+          "phase": "clan",
+          "title": "L'outil à la bonne main",
+          "proposedLocation": "Atelier Medicomp",
+          "gameplay": "Tester soins avec main droite/gauche et bons pivots sans équipement fantôme.",
+          "moralOrRelationshipConflict": "Un module improvisé accélère les soins mais menace le patient.",
+          "acceptedProofs": [
+            "accepted-personal-quest",
+            "unique-field-or-rite-receipt",
+            "physical-return-and-debrief"
+          ],
+          "state": "not-implemented",
+          "locationStatus": "requires-physical-anchor-review"
+        },
+        {
+          "questId": "LOY-BLACK-SUTURE-05-S4",
+          "chapter": 4,
+          "phase": "trial",
+          "title": "Les ombres du triage",
+          "proposedLocation": "Campement hostile de Mycora-V",
+          "gameplay": "Sauver deux survivants séparés, neutraliser des spores et protéger l'équipe.",
+          "moralOrRelationshipConflict": "Le joueur ne peut sauver les deux sans préparatifs.",
+          "acceptedProofs": [
+            "accepted-personal-quest",
+            "unique-field-or-rite-receipt",
+            "physical-return-and-debrief"
+          ],
+          "state": "not-implemented",
+          "locationStatus": "requires-physical-anchor-review"
+        },
+        {
+          "questId": "LOY-BLACK-SUTURE-05-S5",
+          "chapter": 5,
+          "phase": "crisis",
+          "title": "Le serment des soigneurs",
+          "proposedLocation": "Salle de jugement",
+          "gameplay": "Défendre le plan de soin avec preuves et résister au défi d'un combattant impatient.",
+          "moralOrRelationshipConflict": "Un trophée prestigieux peut attendre, un blessé peut mourir.",
+          "acceptedProofs": [
+            "accepted-personal-quest",
+            "unique-field-or-rite-receipt",
+            "physical-return-and-debrief"
+          ],
+          "state": "not-implemented",
+          "locationStatus": "requires-physical-anchor-review"
+        },
+        {
+          "questId": "LOY-BLACK-SUTURE-05-S6",
+          "chapter": 6,
+          "phase": "resolution",
+          "title": "Le retour des vivants",
+          "proposedLocation": "Infirmerie + salle des trophées",
+          "gameplay": "Extraire physiquement les blessés, inscrire les soins et écouter la réponse de clan.",
+          "moralOrRelationshipConflict": "Le prestige du chasseur ne doit pas annuler le devoir d'assistance.",
+          "acceptedProofs": [
+            "accepted-personal-quest",
+            "unique-field-or-rite-receipt",
+            "physical-return-and-debrief"
+          ],
+          "state": "not-implemented",
+          "locationStatus": "requires-physical-anchor-review"
+        }
+      ],
+      "endings": [
+        {
+          "endingId": "LOY-BLACK-SUTURE-05-E1",
+          "description": "medic-pledged: meilleure préparation sanitaire si en poste",
+          "requires": "stage-6-proof-and-branch-decision",
+          "state": "design-only"
+        },
+        {
+          "endingId": "LOY-BLACK-SUTURE-05-E2",
+          "description": "field-healer: accompagnement ponctuel plutôt que poste",
+          "requires": "stage-6-proof-and-branch-decision",
+          "state": "design-only"
+        },
+        {
+          "endingId": "LOY-BLACK-SUTURE-05-E3",
+          "description": "withdrawn: refuse d'être utilisée pour sacrifier des malades",
+          "requires": "stage-6-proof-and-branch-decision",
+          "state": "design-only"
+        }
+      ],
+      "notes": "Conserver les identifiants, contrats et rôles existants. Un scénario de groupe doit porter les reçus sur chaque individu réellement engagé, jamais sur une pseudo-recrue unique."
+    },
+    {
+      "arcId": "LOY-THRESHOLD-06",
+      "title": "Le Sas des Ombres",
+      "companion": {
+        "existingOrProposedId": "threshold-guard",
+        "displayName": "Threshold-Guard",
+        "kind": "existing-clan-recruit",
+        "identityPolicy": "must-reference-existing-owner-register",
+        "newRecruitmentGrantedByThisFile": false
+      },
+      "routePreference": "enforcer",
+      "availability": "design-only",
+      "startGate": {
+        "mustBeRecruited": true,
+        "validContractReceiptRequired": true,
+        "stationAndDeploymentAvailabilityRequired": true,
+        "justicePolicy": "check-real-justice-and-mandate"
+      },
+      "quests": [
+        {
+          "questId": "LOY-THRESHOLD-06-S1",
+          "chapter": 1,
+          "phase": "trace",
+          "title": "Le verrou mal fermé",
+          "proposedLocation": "Hangar clanique",
+          "gameplay": "Inspecter l'alignement d'une porte et comparer les registres de décontamination.",
+          "moralOrRelationshipConflict": "Un garde inférieur est soupçonné sans preuve.",
+          "acceptedProofs": [
+            "accepted-personal-quest",
+            "unique-field-or-rite-receipt",
+            "physical-return-and-debrief"
+          ],
+          "state": "not-implemented",
+          "locationStatus": "requires-physical-anchor-review"
+        },
+        {
+          "questId": "LOY-THRESHOLD-06-S2",
+          "chapter": 2,
+          "phase": "rite",
+          "title": "La route du conteneur",
+          "proposedLocation": "Quai et convoi à créer",
+          "gameplay": "Escorter un confinement blindé, éviter embuscades et maintenir une énergie de sas.",
+          "moralOrRelationshipConflict": "Poursuivre des voleurs ou garder la cargaison.",
+          "acceptedProofs": [
+            "accepted-personal-quest",
+            "unique-field-or-rite-receipt",
+            "physical-return-and-debrief"
+          ],
+          "state": "not-implemented",
+          "locationStatus": "requires-physical-anchor-review"
+        },
+        {
+          "questId": "LOY-THRESHOLD-06-S3",
+          "chapter": 3,
+          "phase": "clan",
+          "title": "La bête derrière l'acier",
+          "proposedLocation": "Zone confinée",
+          "gameplay": "Neutraliser une créature échappée, surveiller niveaux de gaz et secourir technicien.",
+          "moralOrRelationshipConflict": "Une ouverture brutale peut contaminer le vaisseau.",
+          "acceptedProofs": [
+            "accepted-personal-quest",
+            "unique-field-or-rite-receipt",
+            "physical-return-and-debrief"
+          ],
+          "state": "not-implemented",
+          "locationStatus": "requires-physical-anchor-review"
+        },
+        {
+          "questId": "LOY-THRESHOLD-06-S4",
+          "chapter": 4,
+          "phase": "trial",
+          "title": "Le mandat expiré",
+          "proposedLocation": "Bastion Enforcer",
+          "gameplay": "Interroger des témoins, confronter le mandat et refuser un ordre illégal.",
+          "moralOrRelationshipConflict": "Un officier souhaite poursuivre malgré absence de mandat.",
+          "acceptedProofs": [
+            "accepted-personal-quest",
+            "unique-field-or-rite-receipt",
+            "physical-return-and-debrief"
+          ],
+          "state": "not-implemented",
+          "locationStatus": "requires-physical-anchor-review"
+        },
+        {
+          "questId": "LOY-THRESHOLD-06-S5",
+          "chapter": 5,
+          "phase": "crisis",
+          "title": "La porte qu'on ferme",
+          "proposedLocation": "Hangar sous assaut",
+          "gameplay": "Tenir deux accès, replier le personnel et empêcher extraction clandestine.",
+          "moralOrRelationshipConflict": "Vaut-il mieux sacrifier une cargaison ou risquer des vies ?",
+          "acceptedProofs": [
+            "accepted-personal-quest",
+            "unique-field-or-rite-receipt",
+            "physical-return-and-debrief"
+          ],
+          "state": "not-implemented",
+          "locationStatus": "requires-physical-anchor-review"
+        },
+        {
+          "questId": "LOY-THRESHOLD-06-S6",
+          "chapter": 6,
+          "phase": "resolution",
+          "title": "Le seuil retrouvé",
+          "proposedLocation": "Bord du Clan Ship",
+          "gameplay": "Vérifier sas réparé, audience et nouvelle doctrine de vigilance.",
+          "moralOrRelationshipConflict": "Poste de gardien lié à présence réelle et droits.",
+          "acceptedProofs": [
+            "accepted-personal-quest",
+            "unique-field-or-rite-receipt",
+            "physical-return-and-debrief"
+          ],
+          "state": "not-implemented",
+          "locationStatus": "requires-physical-anchor-review"
+        }
+      ],
+      "endings": [
+        {
+          "endingId": "LOY-THRESHOLD-06-E1",
+          "description": "warden-pledged: protocoles d'accès et répartition de bord sûrs",
+          "requires": "stage-6-proof-and-branch-decision",
+          "state": "design-only"
+        },
+        {
+          "endingId": "LOY-THRESHOLD-06-E2",
+          "description": "independent-inspector: contrôles à la demande",
+          "requires": "stage-6-proof-and-branch-decision",
+          "state": "design-only"
+        },
+        {
+          "endingId": "LOY-THRESHOLD-06-E3",
+          "description": "suspended-mandate: poste suspendu, accès à défendre au Tribunal",
+          "requires": "stage-6-proof-and-branch-decision",
+          "state": "design-only"
+        }
+      ],
+      "notes": "Conserver les identifiants, contrats et rôles existants. Un scénario de groupe doit porter les reçus sur chaque individu réellement engagé, jamais sur une pseudo-recrue unique."
+    },
+    {
+      "arcId": "LOY-LANCE-FENDUE-07",
+      "title": "La Lame et l'Ancien Élève",
+      "companion": {
+        "existingOrProposedId": "lance-fendue",
+        "displayName": "Lance-Fendue",
+        "kind": "existing-pilot-recruit",
+        "identityPolicy": "must-reference-existing-owner-register",
+        "newRecruitmentGrantedByThisFile": false
+      },
+      "routePreference": "hunter",
+      "availability": "design-only",
+      "startGate": {
+        "mustBeRecruited": true,
+        "validContractReceiptRequired": true,
+        "stationAndDeploymentAvailabilityRequired": true,
+        "justicePolicy": "check-real-justice-and-mandate"
+      },
+      "quests": [
+        {
+          "questId": "LOY-LANCE-FENDUE-07-S1",
+          "chapter": 1,
+          "phase": "trace",
+          "title": "Le défi rendu",
+          "proposedLocation": "Quartiers du vétéran",
+          "gameplay": "Recevoir la provocation d'un ancien élève et vérifier la nature de la blessure.",
+          "moralOrRelationshipConflict": "Lance-Fendue refuse de détailler un duel passé.",
+          "acceptedProofs": [
+            "accepted-personal-quest",
+            "unique-field-or-rite-receipt",
+            "physical-return-and-debrief"
+          ],
+          "state": "not-implemented",
+          "locationStatus": "requires-physical-anchor-review"
+        },
+        {
+          "questId": "LOY-LANCE-FENDUE-07-S2",
+          "chapter": 2,
+          "phase": "rite",
+          "title": "Les coups dans le sable",
+          "proposedLocation": "Arène du désert",
+          "gameplay": "Survivre à un exercice à armes émoussées, esquiver et interrompre les attaques.",
+          "moralOrRelationshipConflict": "Le vétéran surestime l'endurance du joueur.",
+          "acceptedProofs": [
+            "accepted-personal-quest",
+            "unique-field-or-rite-receipt",
+            "physical-return-and-debrief"
+          ],
+          "state": "not-implemented",
+          "locationStatus": "requires-physical-anchor-review"
+        },
+        {
+          "questId": "LOY-LANCE-FENDUE-07-S3",
+          "chapter": 3,
+          "phase": "clan",
+          "title": "Le disciple absent",
+          "proposedLocation": "Village désertique à créer",
+          "gameplay": "Retrouver l'élève disparu, traquer bêtes et traverser ravins.",
+          "moralOrRelationshipConflict": "Il est blessé mais refuse le secours de son ancien maître.",
+          "acceptedProofs": [
+            "accepted-personal-quest",
+            "unique-field-or-rite-receipt",
+            "physical-return-and-debrief"
+          ],
+          "state": "not-implemented",
+          "locationStatus": "requires-physical-anchor-review"
+        },
+        {
+          "questId": "LOY-LANCE-FENDUE-07-S4",
+          "chapter": 4,
+          "phase": "trial",
+          "title": "Une erreur de garde",
+          "proposedLocation": "Arène multi-hauteurs",
+          "gameplay": "Reproduire le défaut du mouvement avec rig validé, défendre une position sous tir.",
+          "moralOrRelationshipConflict": "Reconnaître qu'une technique prestigieuse était dangereuse.",
+          "acceptedProofs": [
+            "accepted-personal-quest",
+            "unique-field-or-rite-receipt",
+            "physical-return-and-debrief"
+          ],
+          "state": "not-implemented",
+          "locationStatus": "requires-physical-anchor-review"
+        },
+        {
+          "questId": "LOY-LANCE-FENDUE-07-S5",
+          "chapter": 5,
+          "phase": "crisis",
+          "title": "Le duel des deux serments",
+          "proposedLocation": "Cercle du clan",
+          "gameplay": "Dueller l'élève selon règles et gérer une interruption d'un Bad Blood opportuniste.",
+          "moralOrRelationshipConflict": "Tuer le disciple par orgueil est interdit par le rite.",
+          "acceptedProofs": [
+            "accepted-personal-quest",
+            "unique-field-or-rite-receipt",
+            "physical-return-and-debrief"
+          ],
+          "state": "not-implemented",
+          "locationStatus": "requires-physical-anchor-review"
+        },
+        {
+          "questId": "LOY-LANCE-FENDUE-07-S6",
+          "chapter": 6,
+          "phase": "resolution",
+          "title": "La lance réparée",
+          "proposedLocation": "Forge et salle d'entraînement",
+          "gameplay": "Rendre l'arme, transmettre la technique corrigée, choisir le tutorat à venir.",
+          "moralOrRelationshipConflict": "Apprendre du plus jeune renforce le vétéran.",
+          "acceptedProofs": [
+            "accepted-personal-quest",
+            "unique-field-or-rite-receipt",
+            "physical-return-and-debrief"
+          ],
+          "state": "not-implemented",
+          "locationStatus": "requires-physical-anchor-review"
+        }
+      ],
+      "endings": [
+        {
+          "endingId": "LOY-LANCE-FENDUE-07-E1",
+          "description": "veteran-pledged: forme de garde en duo à débloquer par entraînement réel",
+          "requires": "stage-6-proof-and-branch-decision",
+          "state": "design-only"
+        },
+        {
+          "endingId": "LOY-LANCE-FENDUE-07-E2",
+          "description": "honored-teacher: revient à l'instruction sans poste combattant",
+          "requires": "stage-6-proof-and-branch-decision",
+          "state": "design-only"
+        },
+        {
+          "endingId": "LOY-LANCE-FENDUE-07-E3",
+          "description": "pride-wound: quitte le groupe jusqu'à un rite de réparation",
+          "requires": "stage-6-proof-and-branch-decision",
+          "state": "design-only"
+        }
+      ],
+      "notes": "Conserver les identifiants, contrats et rôles existants. Un scénario de groupe doit porter les reçus sur chaque individu réellement engagé, jamais sur une pseudo-recrue unique."
+    },
+    {
+      "arcId": "LOY-TRIAD-08",
+      "title": "Trois Masques, Un Serment",
+      "companion": {
+        "existingOrProposedId": "TRIO_MEMBERS",
+        "displayName": "La Triade",
+        "kind": "existing-group-arc",
+        "identityPolicy": "group-arc-requires-member-level-receipts",
+        "newRecruitmentGrantedByThisFile": false
+      },
+      "routePreference": "hunter",
+      "availability": "design-only",
+      "startGate": {
+        "mustBeRecruited": false,
+        "validContractReceiptRequired": true,
+        "stationAndDeploymentAvailabilityRequired": true,
+        "justicePolicy": "check-real-justice-and-mandate"
+      },
+      "quests": [
+        {
+          "questId": "LOY-TRIAD-08-S1",
+          "chapter": 1,
+          "phase": "trace",
+          "title": "La marque inégale",
+          "proposedLocation": "Salle du rite Quatza-Rij",
+          "gameplay": "Réentendre les versions individuelles de la triade, confronter les preuves de formation.",
+          "moralOrRelationshipConflict": "Le joueur ne peut pas traiter la triade comme une seule unité anonyme.",
+          "acceptedProofs": [
+            "accepted-personal-quest",
+            "unique-field-or-rite-receipt",
+            "physical-return-and-debrief"
+          ],
+          "state": "not-implemented",
+          "locationStatus": "requires-physical-anchor-review"
+        },
+        {
+          "questId": "LOY-TRIAD-08-S2",
+          "chapter": 2,
+          "phase": "rite",
+          "title": "Deux chemins et un survivant",
+          "proposedLocation": "Temple changeant",
+          "gameplay": "Séparer le groupe sur deux passages et couvrir une extraction sans téléportation.",
+          "moralOrRelationshipConflict": "Une recrue exige qu'on sacrifie la troisième voie.",
+          "acceptedProofs": [
+            "accepted-personal-quest",
+            "unique-field-or-rite-receipt",
+            "physical-return-and-debrief"
+          ],
+          "state": "not-implemented",
+          "locationStatus": "requires-physical-anchor-review"
+        },
+        {
+          "questId": "LOY-TRIAD-08-S3",
+          "chapter": 3,
+          "phase": "clan",
+          "title": "La chasse des cendres",
+          "proposedLocation": "Cinder-12, reliefs volcaniques",
+          "gameplay": "Traquer une proie en trois rôles et protéger le plus fragile face au souffle.",
+          "moralOrRelationshipConflict": "Les trois ne sont pas d'accord sur le partage du trophée.",
+          "acceptedProofs": [
+            "accepted-personal-quest",
+            "unique-field-or-rite-receipt",
+            "physical-return-and-debrief"
+          ],
+          "state": "not-implemented",
+          "locationStatus": "requires-physical-anchor-review"
+        },
+        {
+          "questId": "LOY-TRIAD-08-S4",
+          "chapter": 4,
+          "phase": "trial",
+          "title": "Les marques du silence",
+          "proposedLocation": "Archives du Clan Ship",
+          "gameplay": "Rendre chaque preuve à son vrai propriétaire et entendre deux témoins.",
+          "moralOrRelationshipConflict": "Un des trois demande d'effacer son erreur.",
+          "acceptedProofs": [
+            "accepted-personal-quest",
+            "unique-field-or-rite-receipt",
+            "physical-return-and-debrief"
+          ],
+          "state": "not-implemented",
+          "locationStatus": "requires-physical-anchor-review"
+        },
+        {
+          "questId": "LOY-TRIAD-08-S5",
+          "chapter": 5,
+          "phase": "crisis",
+          "title": "Le passage sous l'eau",
+          "proposedLocation": "Pelagos-M, route instanciée",
+          "gameplay": "Combiner infiltration aquatique, filet et évacuation à trois.",
+          "moralOrRelationshipConflict": "Une solution exige que deux membres fassent confiance au troisième.",
+          "acceptedProofs": [
+            "accepted-personal-quest",
+            "unique-field-or-rite-receipt",
+            "physical-return-and-debrief"
+          ],
+          "state": "not-implemented",
+          "locationStatus": "requires-physical-anchor-review"
+        },
+        {
+          "questId": "LOY-TRIAD-08-S6",
+          "chapter": 6,
+          "phase": "resolution",
+          "title": "Les trois réponses",
+          "proposedLocation": "Temple et conseil du clan",
+          "gameplay": "Trois serments individuels, un débrief de chasse et possibilité d'accord partiel.",
+          "moralOrRelationshipConflict": "Le trio peut rester trois personnes alliées sans partager une décision morale.",
+          "acceptedProofs": [
+            "accepted-personal-quest",
+            "unique-field-or-rite-receipt",
+            "physical-return-and-debrief"
+          ],
+          "state": "not-implemented",
+          "locationStatus": "requires-physical-anchor-review"
+        }
+      ],
+      "endings": [
+        {
+          "endingId": "LOY-TRIAD-08-E1",
+          "description": "triad-pledged: coordination de groupe après trois preuves individuelles",
+          "requires": "stage-6-proof-and-branch-decision",
+          "state": "design-only"
+        },
+        {
+          "endingId": "LOY-TRIAD-08-E2",
+          "description": "triad-split: deux alliés et un indépendant, sans duplication",
+          "requires": "stage-6-proof-and-branch-decision",
+          "state": "design-only"
+        },
+        {
+          "endingId": "LOY-TRIAD-08-E3",
+          "description": "triad-fracture: défi de réconciliation pour les membres concernés",
+          "requires": "stage-6-proof-and-branch-decision",
+          "state": "design-only"
+        }
+      ],
+      "notes": "Conserver les identifiants, contrats et rôles existants. Un scénario de groupe doit porter les reçus sur chaque individu réellement engagé, jamais sur une pseudo-recrue unique."
+    },
+    {
+      "arcId": "LOY-ORIGINAL-TRACKER-09",
+      "title": "Un Chasseur n'Invente pas une Piste",
+      "companion": {
+        "existingOrProposedId": "orig-acolyte-pistes-01",
+        "displayName": "Acolyte des Pistes",
+        "kind": "original-acolyte-candidate",
+        "identityPolicy": "must-create-unique-new-actor-through-authorized-recruitment",
+        "newRecruitmentGrantedByThisFile": false
+      },
+      "routePreference": "hunter",
+      "availability": "design-only",
+      "startGate": {
+        "mustBeRecruited": true,
+        "validContractReceiptRequired": true,
+        "stationAndDeploymentAvailabilityRequired": true,
+        "justicePolicy": "check-real-justice-and-mandate"
+      },
+      "quests": [
+        {
+          "questId": "LOY-ORIGINAL-TRACKER-09-S1",
+          "chapter": 1,
+          "phase": "trace",
+          "title": "L'empreinte sans nom",
+          "proposedLocation": "Marché du monde natal",
+          "gameplay": "Rencontrer un novice volontaire et refuser une fausse piste facile.",
+          "moralOrRelationshipConflict": "Le candidat veut ressembler trop vite à son mentor.",
+          "acceptedProofs": [
+            "accepted-personal-quest",
+            "unique-field-or-rite-receipt",
+            "physical-return-and-debrief"
+          ],
+          "state": "not-implemented",
+          "locationStatus": "requires-physical-anchor-review"
+        },
+        {
+          "questId": "LOY-ORIGINAL-TRACKER-09-S2",
+          "chapter": 2,
+          "phase": "rite",
+          "title": "Le piège des ronces",
+          "proposedLocation": "Forêt du monde natal",
+          "gameplay": "Suivre traces, contourner des bêtes, remonter vers une grotte réelle.",
+          "moralOrRelationshipConflict": "L'Acolyte abat une proie avant d'avoir vérifié les signes.",
+          "acceptedProofs": [
+            "accepted-personal-quest",
+            "unique-field-or-rite-receipt",
+            "physical-return-and-debrief"
+          ],
+          "state": "not-implemented",
+          "locationStatus": "requires-physical-anchor-review"
+        },
+        {
+          "questId": "LOY-ORIGINAL-TRACKER-09-S3",
+          "chapter": 3,
+          "phase": "clan",
+          "title": "Les yeux derrière le masque",
+          "proposedLocation": "Atelier des biomasks",
+          "gameplay": "Régler vision, masque et camouflage avec VFX appropriés ; épreuve sans arme létale.",
+          "moralOrRelationshipConflict": "Apprendre à observer plutôt qu'à éliminer.",
+          "acceptedProofs": [
+            "accepted-personal-quest",
+            "unique-field-or-rite-receipt",
+            "physical-return-and-debrief"
+          ],
+          "state": "not-implemented",
+          "locationStatus": "requires-physical-anchor-review"
+        },
+        {
+          "questId": "LOY-ORIGINAL-TRACKER-09-S4",
+          "chapter": 4,
+          "phase": "trial",
+          "title": "L'ancienne empreinte",
+          "proposedLocation": "Canyon ancestral",
+          "gameplay": "Retrouver un chasseur disparu sous attaque, demander extraction.",
+          "moralOrRelationshipConflict": "Choix de sauver la personne ou d'achever la chasse.",
+          "acceptedProofs": [
+            "accepted-personal-quest",
+            "unique-field-or-rite-receipt",
+            "physical-return-and-debrief"
+          ],
+          "state": "not-implemented",
+          "locationStatus": "requires-physical-anchor-review"
+        },
+        {
+          "questId": "LOY-ORIGINAL-TRACKER-09-S5",
+          "chapter": 5,
+          "phase": "crisis",
+          "title": "Le rite du silence",
+          "proposedLocation": "Temple d'entraînement",
+          "gameplay": "Chasse en duo furtive, piège, poursuite et duel non létal.",
+          "moralOrRelationshipConflict": "Le novice avoue avoir maquillé un relevé.",
+          "acceptedProofs": [
+            "accepted-personal-quest",
+            "unique-field-or-rite-receipt",
+            "physical-return-and-debrief"
+          ],
+          "state": "not-implemented",
+          "locationStatus": "requires-physical-anchor-review"
+        },
+        {
+          "questId": "LOY-ORIGINAL-TRACKER-09-S6",
+          "chapter": 6,
+          "phase": "resolution",
+          "title": "Les marques méritées",
+          "proposedLocation": "Rite de clan",
+          "gameplay": "Présenter preuves, reconnaître erreurs, demander de prendre rang légitime.",
+          "moralOrRelationshipConflict": "Le titre est gagné par rite, pas simplement par loyauté du joueur.",
+          "acceptedProofs": [
+            "accepted-personal-quest",
+            "unique-field-or-rite-receipt",
+            "physical-return-and-debrief"
+          ],
+          "state": "not-implemented",
+          "locationStatus": "requires-physical-anchor-review"
+        }
+      ],
+      "endings": [
+        {
+          "endingId": "LOY-ORIGINAL-TRACKER-09-E1",
+          "description": "acolyte-pledged: apprentissage loyal et nouvel ordre de reconnaissance",
+          "requires": "stage-6-proof-and-branch-decision",
+          "state": "design-only"
+        },
+        {
+          "endingId": "LOY-ORIGINAL-TRACKER-09-E2",
+          "description": "acolyte-independent: demande un autre mentor sans hostilité",
+          "requires": "stage-6-proof-and-branch-decision",
+          "state": "design-only"
+        },
+        {
+          "endingId": "LOY-ORIGINAL-TRACKER-09-E3",
+          "description": "acolyte-sanctioned: réparation de l'aveu avant promotion",
+          "requires": "stage-6-proof-and-branch-decision",
+          "state": "design-only"
+        }
+      ],
+      "notes": "Conserver les identifiants, contrats et rôles existants. Un scénario de groupe doit porter les reçus sur chaque individu réellement engagé, jamais sur une pseudo-recrue unique."
+    },
+    {
+      "arcId": "LOY-ORIGINAL-GUARD-10",
+      "title": "Porter le Poids des Autres",
+      "companion": {
+        "existingOrProposedId": "orig-acolyte-rempart-02",
+        "displayName": "Acolyte du Rempart",
+        "kind": "original-acolyte-candidate",
+        "identityPolicy": "must-create-unique-new-actor-through-authorized-recruitment",
+        "newRecruitmentGrantedByThisFile": false
+      },
+      "routePreference": "hunter",
+      "availability": "design-only",
+      "startGate": {
+        "mustBeRecruited": true,
+        "validContractReceiptRequired": true,
+        "stationAndDeploymentAvailabilityRequired": true,
+        "justicePolicy": "check-real-justice-and-mandate"
+      },
+      "quests": [
+        {
+          "questId": "LOY-ORIGINAL-GUARD-10-S1",
+          "chapter": 1,
+          "phase": "trace",
+          "title": "Le bouclier trop grand",
+          "proposedLocation": "Cour de formation",
+          "gameplay": "Admettre un jeune à la discipline de garde et adapter l'armure aux six morphs.",
+          "moralOrRelationshipConflict": "La force ne suffit pas à tenir la position.",
+          "acceptedProofs": [
+            "accepted-personal-quest",
+            "unique-field-or-rite-receipt",
+            "physical-return-and-debrief"
+          ],
+          "state": "not-implemented",
+          "locationStatus": "requires-physical-anchor-review"
+        },
+        {
+          "questId": "LOY-ORIGINAL-GUARD-10-S2",
+          "chapter": 2,
+          "phase": "rite",
+          "title": "Un col trop étroit",
+          "proposedLocation": "Route montagneuse",
+          "gameplay": "Escorter deux chasseurs, traverser porte étroite et replier les montures.",
+          "moralOrRelationshipConflict": "Une monture doit rester derrière si le sas ne passe pas.",
+          "acceptedProofs": [
+            "accepted-personal-quest",
+            "unique-field-or-rite-receipt",
+            "physical-return-and-debrief"
+          ],
+          "state": "not-implemented",
+          "locationStatus": "requires-physical-anchor-review"
+        },
+        {
+          "questId": "LOY-ORIGINAL-GUARD-10-S3",
+          "chapter": 3,
+          "phase": "clan",
+          "title": "Le premier cri",
+          "proposedLocation": "Vallée bioluminescente",
+          "gameplay": "Défendre des compagnons sous camouflage ennemis, prévoir la retraite.",
+          "moralOrRelationshipConflict": "Le novice perd ses moyens quand un allié est blessé.",
+          "acceptedProofs": [
+            "accepted-personal-quest",
+            "unique-field-or-rite-receipt",
+            "physical-return-and-debrief"
+          ],
+          "state": "not-implemented",
+          "locationStatus": "requires-physical-anchor-review"
+        },
+        {
+          "questId": "LOY-ORIGINAL-GUARD-10-S4",
+          "chapter": 4,
+          "phase": "trial",
+          "title": "La dette du rempart",
+          "proposedLocation": "Maison clanique",
+          "gameplay": "Restaurer un monument et débattre d'un choix d'extraction passé.",
+          "moralOrRelationshipConflict": "Un vétéran veut transformer l'entraînement en punition.",
+          "acceptedProofs": [
+            "accepted-personal-quest",
+            "unique-field-or-rite-receipt",
+            "physical-return-and-debrief"
+          ],
+          "state": "not-implemented",
+          "locationStatus": "requires-physical-anchor-review"
+        },
+        {
+          "questId": "LOY-ORIGINAL-GUARD-10-S5",
+          "chapter": 5,
+          "phase": "crisis",
+          "title": "La porte sous le feu",
+          "proposedLocation": "Arène de défense",
+          "gameplay": "Tenir le portail, basculer deux protections, sauver l'équipe contre un chef renégat.",
+          "moralOrRelationshipConflict": "La mission n'est pas de tuer tous les ennemis, mais de tenir le seuil.",
+          "acceptedProofs": [
+            "accepted-personal-quest",
+            "unique-field-or-rite-receipt",
+            "physical-return-and-debrief"
+          ],
+          "state": "not-implemented",
+          "locationStatus": "requires-physical-anchor-review"
+        },
+        {
+          "questId": "LOY-ORIGINAL-GUARD-10-S6",
+          "chapter": 6,
+          "phase": "resolution",
+          "title": "Le serment du bouclier",
+          "proposedLocation": "Hall de recrutement",
+          "gameplay": "Reconnaître son mérite avec preuves et proposer une affectation réelle.",
+          "moralOrRelationshipConflict": "Compétence de garde active uniquement si poste et équipement valides.",
+          "acceptedProofs": [
+            "accepted-personal-quest",
+            "unique-field-or-rite-receipt",
+            "physical-return-and-debrief"
+          ],
+          "state": "not-implemented",
+          "locationStatus": "requires-physical-anchor-review"
+        }
+      ],
+      "endings": [
+        {
+          "endingId": "LOY-ORIGINAL-GUARD-10-E1",
+          "description": "shield-pledged: spécialiste du repli d'équipe",
+          "requires": "stage-6-proof-and-branch-decision",
+          "state": "design-only"
+        },
+        {
+          "endingId": "LOY-ORIGINAL-GUARD-10-E2",
+          "description": "independent-warden: affecté au village sans suivi de chasse",
+          "requires": "stage-6-proof-and-branch-decision",
+          "state": "design-only"
+        },
+        {
+          "endingId": "LOY-ORIGINAL-GUARD-10-E3",
+          "description": "discharged: refuse un mentor violent",
+          "requires": "stage-6-proof-and-branch-decision",
+          "state": "design-only"
+        }
+      ],
+      "notes": "Conserver les identifiants, contrats et rôles existants. Un scénario de groupe doit porter les reçus sur chaque individu réellement engagé, jamais sur une pseudo-recrue unique."
+    },
+    {
+      "arcId": "LOY-ENFORCER-11",
+      "title": "La Preuve Avant la Lame",
+      "companion": {
+        "existingOrProposedId": "orig-enforcer-apprenti-01",
+        "displayName": "Aspirant Enforcer",
+        "kind": "original-faction-candidate",
+        "identityPolicy": "must-create-unique-new-actor-through-authorized-recruitment",
+        "newRecruitmentGrantedByThisFile": false
+      },
+      "routePreference": "enforcer",
+      "availability": "design-only",
+      "startGate": {
+        "mustBeRecruited": true,
+        "validContractReceiptRequired": true,
+        "stationAndDeploymentAvailabilityRequired": true,
+        "justicePolicy": "check-real-justice-and-mandate"
+      },
+      "quests": [
+        {
+          "questId": "LOY-ENFORCER-11-S1",
+          "chapter": 1,
+          "phase": "trace",
+          "title": "Le mandat en lecture",
+          "proposedLocation": "Bastion Enforcer",
+          "gameplay": "Obtenir un contrat de formation sous autorité valide et lire accusations et défense.",
+          "moralOrRelationshipConflict": "Le suspect peut être innocent, l'ordre n'autorise pas de le tuer.",
+          "acceptedProofs": [
+            "accepted-personal-quest",
+            "unique-field-or-rite-receipt",
+            "physical-return-and-debrief"
+          ],
+          "state": "not-implemented",
+          "locationStatus": "requires-physical-anchor-review"
+        },
+        {
+          "questId": "LOY-ENFORCER-11-S2",
+          "chapter": 2,
+          "phase": "rite",
+          "title": "L'insigne retrouvé",
+          "proposedLocation": "Zone urbaine du monde natal",
+          "gameplay": "Pister un faux Enforcer, maîtriser des gardes sans tuer des neutres.",
+          "moralOrRelationshipConflict": "Le coupable porte le bon masque, pas le bon mandat.",
+          "acceptedProofs": [
+            "accepted-personal-quest",
+            "unique-field-or-rite-receipt",
+            "physical-return-and-debrief"
+          ],
+          "state": "not-implemented",
+          "locationStatus": "requires-physical-anchor-review"
+        },
+        {
+          "questId": "LOY-ENFORCER-11-S3",
+          "chapter": 3,
+          "phase": "clan",
+          "title": "L'homme en fuite",
+          "proposedLocation": "Marches de cendre",
+          "gameplay": "Course et capture d'un témoin au milieu d'une chasse, sécuriser la preuve.",
+          "moralOrRelationshipConflict": "L'apprenti propose une exécution pour gagner du temps.",
+          "acceptedProofs": [
+            "accepted-personal-quest",
+            "unique-field-or-rite-receipt",
+            "physical-return-and-debrief"
+          ],
+          "state": "not-implemented",
+          "locationStatus": "requires-physical-anchor-review"
+        },
+        {
+          "questId": "LOY-ENFORCER-11-S4",
+          "chapter": 4,
+          "phase": "trial",
+          "title": "Le témoignage brisé",
+          "proposedLocation": "Archives du Tribunal",
+          "gameplay": "Confronter une preuve biomask partielle à une défense et écarter un faux positif.",
+          "moralOrRelationshipConflict": "Un mandat n'est pas une garantie de culpabilité.",
+          "acceptedProofs": [
+            "accepted-personal-quest",
+            "unique-field-or-rite-receipt",
+            "physical-return-and-debrief"
+          ],
+          "state": "not-implemented",
+          "locationStatus": "requires-physical-anchor-review"
+        },
+        {
+          "questId": "LOY-ENFORCER-11-S5",
+          "chapter": 5,
+          "phase": "crisis",
+          "title": "La chasse à l'usurpateur",
+          "proposedLocation": "Bastion frontalier",
+          "gameplay": "Intercepter le véritable Bad Blood, le réduire par tactique non létale si mission l'exige.",
+          "moralOrRelationshipConflict": "Contrôler l'énergie, les filets, les droits et les civils.",
+          "acceptedProofs": [
+            "accepted-personal-quest",
+            "unique-field-or-rite-receipt",
+            "physical-return-and-debrief"
+          ],
+          "state": "not-implemented",
+          "locationStatus": "requires-physical-anchor-review"
+        },
+        {
+          "questId": "LOY-ENFORCER-11-S6",
+          "chapter": 6,
+          "phase": "resolution",
+          "title": "Le serment sous contrôle",
+          "proposedLocation": "Tribunal",
+          "gameplay": "Déposer rapport et demander investiture/révocation avec décision valide.",
+          "moralOrRelationshipConflict": "Devenir Enforcer exige un mandat distinct du choix de couleur d'armure.",
+          "acceptedProofs": [
+            "accepted-personal-quest",
+            "unique-field-or-rite-receipt",
+            "physical-return-and-debrief"
+          ],
+          "state": "not-implemented",
+          "locationStatus": "requires-physical-anchor-review"
+        }
+      ],
+      "endings": [
+        {
+          "endingId": "LOY-ENFORCER-11-E1",
+          "description": "mandate-pledged: agent sous juridiction avec poste valide",
+          "requires": "stage-6-proof-and-branch-decision",
+          "state": "design-only"
+        },
+        {
+          "endingId": "LOY-ENFORCER-11-E2",
+          "description": "independent-enforcer: mandaté sur sa propre piste",
+          "requires": "stage-6-proof-and-branch-decision",
+          "state": "design-only"
+        },
+        {
+          "endingId": "LOY-ENFORCER-11-E3",
+          "description": "misconduct: mandat refusé et dossier de réparation",
+          "requires": "stage-6-proof-and-branch-decision",
+          "state": "design-only"
+        }
+      ],
+      "notes": "Conserver les identifiants, contrats et rôles existants. Un scénario de groupe doit porter les reçus sur chaque individu réellement engagé, jamais sur une pseudo-recrue unique."
+    },
+    {
+      "arcId": "LOY-BADBLOOD-12",
+      "title": "Le Prix de la Fuite",
+      "companion": {
+        "existingOrProposedId": "orig-badblood-eclaireur-01",
+        "displayName": "Éclaireur Paria",
+        "kind": "original-faction-candidate",
+        "identityPolicy": "must-create-unique-new-actor-through-authorized-recruitment",
+        "newRecruitmentGrantedByThisFile": false
+      },
+      "routePreference": "bad-blood",
+      "availability": "design-only",
+      "startGate": {
+        "mustBeRecruited": true,
+        "validContractReceiptRequired": true,
+        "stationAndDeploymentAvailabilityRequired": true,
+        "justicePolicy": "check-real-justice-and-mandate"
+      },
+      "quests": [
+        {
+          "questId": "LOY-BADBLOOD-12-S1",
+          "chapter": 1,
+          "phase": "trace",
+          "title": "Le signal de la brèche",
+          "proposedLocation": "Réseau paria clandestin",
+          "gameplay": "Contacter un éclaireur renégat uniquement si justice et réseau l'autorisent.",
+          "moralOrRelationshipConflict": "Être exilé ne suffit pas à ouvrir cette mission.",
+          "acceptedProofs": [
+            "accepted-personal-quest",
+            "unique-field-or-rite-receipt",
+            "physical-return-and-debrief"
+          ],
+          "state": "not-implemented",
+          "locationStatus": "requires-physical-anchor-review"
+        },
+        {
+          "questId": "LOY-BADBLOOD-12-S2",
+          "chapter": 2,
+          "phase": "rite",
+          "title": "Le contrat sans maître",
+          "proposedLocation": "Désert de Cinder-12",
+          "gameplay": "Intercepter un convoi sans reproduire une attaque contre des neutres si la branche le refuse.",
+          "moralOrRelationshipConflict": "Le Paria demande des ressources et refuse d'être acheté.",
+          "acceptedProofs": [
+            "accepted-personal-quest",
+            "unique-field-or-rite-receipt",
+            "physical-return-and-debrief"
+          ],
+          "state": "not-implemented",
+          "locationStatus": "requires-physical-anchor-review"
+        },
+        {
+          "questId": "LOY-BADBLOOD-12-S3",
+          "chapter": 3,
+          "phase": "clan",
+          "title": "La trahison ancienne",
+          "proposedLocation": "Abri du Paria",
+          "gameplay": "Défier un membre du réseau et découvrir qui a abandonné la meute.",
+          "moralOrRelationshipConflict": "Le joueur peut accepter une vérité qui met en cause l'éclaireur.",
+          "acceptedProofs": [
+            "accepted-personal-quest",
+            "unique-field-or-rite-receipt",
+            "physical-return-and-debrief"
+          ],
+          "state": "not-implemented",
+          "locationStatus": "requires-physical-anchor-review"
+        },
+        {
+          "questId": "LOY-BADBLOOD-12-S4",
+          "chapter": 4,
+          "phase": "trial",
+          "title": "La chasse à rebours",
+          "proposedLocation": "Gorges de lave",
+          "gameplay": "Déjouer un piège Bad Blood, masquer son signal et protéger une issue.",
+          "moralOrRelationshipConflict": "Le pacte n'offre aucune immunité morale.",
+          "acceptedProofs": [
+            "accepted-personal-quest",
+            "unique-field-or-rite-receipt",
+            "physical-return-and-debrief"
+          ],
+          "state": "not-implemented",
+          "locationStatus": "requires-physical-anchor-review"
+        },
+        {
+          "questId": "LOY-BADBLOOD-12-S5",
+          "chapter": 5,
+          "phase": "crisis",
+          "title": "Le prix du serment",
+          "proposedLocation": "Base ennemie instanciée",
+          "gameplay": "Dueller un leader renégat et couvrir le retrait des compagnons blessés.",
+          "moralOrRelationshipConflict": "Éliminer rival ou rompre le cycle de la vendetta.",
+          "acceptedProofs": [
+            "accepted-personal-quest",
+            "unique-field-or-rite-receipt",
+            "physical-return-and-debrief"
+          ],
+          "state": "not-implemented",
+          "locationStatus": "requires-physical-anchor-review"
+        },
+        {
+          "questId": "LOY-BADBLOOD-12-S6",
+          "chapter": 6,
+          "phase": "resolution",
+          "title": "Le pacte des cendres",
+          "proposedLocation": "Refuge paria",
+          "gameplay": "Signer un accord limité ou se séparer, inscrire conséquences à la justice.",
+          "moralOrRelationshipConflict": "Une alliance renégate n'est pas un recrutement loyaliste automatique.",
+          "acceptedProofs": [
+            "accepted-personal-quest",
+            "unique-field-or-rite-receipt",
+            "physical-return-and-debrief"
+          ],
+          "state": "not-implemented",
+          "locationStatus": "requires-physical-anchor-review"
+        }
+      ],
+      "endings": [
+        {
+          "endingId": "LOY-BADBLOOD-12-E1",
+          "description": "renegade-pact: appui tactique ponctuel et risqué",
+          "requires": "stage-6-proof-and-branch-decision",
+          "state": "design-only"
+        },
+        {
+          "endingId": "LOY-BADBLOOD-12-E2",
+          "description": "freedom: allié indépendant qui part",
+          "requires": "stage-6-proof-and-branch-decision",
+          "state": "design-only"
+        },
+        {
+          "endingId": "LOY-BADBLOOD-12-E3",
+          "description": "betrayal: adversaire si pacte trahi, à jouer et à prouver",
+          "requires": "stage-6-proof-and-branch-decision",
+          "state": "design-only"
+        }
+      ],
+      "notes": "Conserver les identifiants, contrats et rôles existants. Un scénario de groupe doit porter les reçus sur chaque individu réellement engagé, jamais sur une pseudo-recrue unique."
+    }
+  ]
+}

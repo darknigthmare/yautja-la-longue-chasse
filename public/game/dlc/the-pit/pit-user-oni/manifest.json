@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "gameId": "yautja-the-pit",
+  "contentVersion": "pit-dlc-v1",
+  "id": "pit-user-oni",
+  "fighterId": "user-oni",
+  "title": "Oni / Ninja — The Sword — Toits du Japon féodal",
+  "stageIds": [
+    "arena-dlc-user-oni-duel"
+  ],
+  "files": [
+    {
+      "path": "assets/duel.json",
+      "size": 2259,
+      "sha256": "5f205f3036c6eef4f0f6150dc9c822529f9f612a674b490d4d441586874410dc"
+    },
+    {
+      "path": "assets/roster-icon.webp",
+      "size": 20926,
+      "sha256": "68fde085186fbbd608f264e49af700ab82dcae29195eaaa89284231b33c04048"
+    }
+  ],
+  "content": {
+    "id": "pit-user-oni",
+    "fighterId": "user-oni",
+    "title": "Oni / Ninja — The Sword — Toits du Japon féodal",
+    "sourceWork": "Films — compléments",
+    "sourceUrls": [
+      "https://www.20thcenturystudios.com/movies/predator-killer-of-killers",
+      "https://www.youtube.com/watch?v=fbddYji1F8s",
+      "https://www.youtube.com/watch?v=mOr6ryoyHcg",
+      "https://forum.predator.illfonic.com/t/oni-predator-is-here/36985",
+      "https://www.avpcentral.com/samurai-killer-predator-profile"
+    ],
+    "continuityNote": "Cadre du récit The Sword, déjà adapté.",
+    "intro": "Oni / Ninja — The Sword entre en lice sur le terrain « Toits du Japon féodal ».",
+    "ending": "Le titre de cette exhibition peut être équipé après la victoire dans le duel du pack.",
+    "stageIds": [
+      "arena-dlc-user-oni-duel"
+    ],
+    "stages": [
+      {
+        "id": "arena-dlc-user-oni-duel",
+        "slug": "duel",
+        "name": "Toits du Japon féodal · Oni / Ninja — The Sword",
+        "setting": "Poursuite sur les toits",
+        "sector": 0,
+        "visualTheme": "Toits du Japon féodal",
+        "landmarks": [],
+        "canonicalStatus": "Cadre du récit The Sword, déjà adapté.",
+        "palette": {
+          "sky": "#0d1716",
+          "ground": "#2b2921",
+          "accent": "#a2ad83"
+        }
+      }
+    ],
+    "runtimeArenaId": "arena-117-killer-of-killers-2025-japan-rooftops",
+    "stageBindingKind": "existing-work-setting",
+    "role": "fighter",
+    "silhouetteKind": "yautja",
+    "artStatus": "not-generated",
+    "selectable": true,
+    "challenges": [
+      {
+        "id": "user-oni-exhibition-victory",
+        "title": "Victoire en exhibition",
+        "objective": "Remporter le duel contre le CPU avec Oni / Ninja — The Sword dans l’arène de son pack.",
+        "kind": "victory",
+        "target": 1,
+        "subject": "player",
+        "requireVictory": true,
+        "stageSlugs": [
+          "duel"
+        ],
+        "playerFighterId": "user-oni",
+        "role": "play-fighter",
+        "cosmeticReward": "user-oni-title-duel"
+      }
+    ],
+    "rewards": [
+      "user-oni-title-duel"
+    ],
+    "rewardDefinitions": [
+      {
+        "id": "user-oni-title-duel",
+        "type": "title",
+        "label": "Oni / Ninja — The Sword · Victoire en exhibition",
+        "description": "Titre de profil gagné sur Toits du Japon féodal.",
+        "exclusiveToPack": "user-oni"
+      }
+    ]
+  }
+}

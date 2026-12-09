@@ -1,0 +1,74 @@
+{
+  "foot-back.png": {
+    "sha256": "e0795750e7c8ce8aa291a781fcb70680a7cde769d5fef644370f8e39c7f17fdd",
+    "bytes": 39923
+  },
+  "pelvis.png": {
+    "sha256": "5e3a2e4860bf1454d09cb04a1b182e5017249ac340379545a7f3020f3d6b83e6",
+    "bytes": 121369
+  },
+  "full.png": {
+    "sha256": "b50f8c4ab7bac5913b5485245b43c33e2e88856515bae842eb0af0baaf4f3df4",
+    "bytes": 1424163
+  },
+  "thigh-back.png": {
+    "sha256": "f6aa485331b6786c7ab3204945606e3408ca36ebd6a52071eeaa68406b73f88a",
+    "bytes": 103196
+  },
+  "upper-arm-back.png": {
+    "sha256": "22099c9ead4070bbe1af757df8be7703e63f630fadef0c7118fc0988e55d8c62",
+    "bytes": 72290
+  },
+  "torso.png": {
+    "sha256": "e82d03d22629eac9ebc2f00bdd10c1572cb7bd2528167b483205dcc40ffa0161",
+    "bytes": 338414
+  },
+  "hand-front.png": {
+    "sha256": "72310ba3be4b55c9679ef2b44e99a6e723326efa8ea720477e32815f03bf18de",
+    "bytes": 36488
+  },
+  "forearm-front.png": {
+    "sha256": "97470c0be88fe961629e562238e41ad1127fd4e62faafd1e1861694d9b3c0231",
+    "bytes": 62901
+  },
+  "upper-arm-front.png": {
+    "sha256": "336681ac5213d618f61f94a1288895953b3b9b6a500db04aafe7dc59bd8cb976",
+    "bytes": 69386
+  },
+  "hand-back.png": {
+    "sha256": "e7bc7490015d666081c5ace16d22d82611405688c31a7776d0e585cc5ba6a063",
+    "bytes": 38911
+  },
+  "head.png": {
+    "sha256": "75e7f428f392a699bfe6b31f653eae9ab422d9f5f3a7e8ed62542598f1f079f0",
+    "bytes": 134779
+  },
+  "shin-back.png": {
+    "sha256": "99026c3b18662a0dd2c186866b39c9ddd523f92622427db1b65a1ef2cb275e4a",
+    "bytes": 106679
+  },
+  "forearm-back.png": {
+    "sha256": "af969bb58c38312573d1dfcd12ee669e7314c6bac54be8e25d023e947804298f",
+    "bytes": 62395
+  },
+  "foot-front.png": {
+    "sha256": "87d1c87422ff8f4aac73a83b393175180bc32c26969f9b40d90f8b36cbf77d09",
+    "bytes": 39681
+  },
+  "equipped-source.png": {
+    "sha256": "3c8c37bccf36bf60ca485c047327595b80cfac5a2f5451fe8f50fcf8a21fa429",
+    "bytes": 1550087
+  },
+  "thigh-front.png": {
+    "sha256": "3f92bbb6c8e627d75fc82e97addc506af4f35c59bf47c4fc3473b7794e35fc32",
+    "bytes": 100695
+  },
+  "body-source.png": {
+    "sha256": "cbc6045a5005fcec5d7a578cb0049b19933b34c045fe632e0e9cc1a82567a49f",
+    "bytes": 1173390
+  },
+  "shin-front.png": {
+    "sha256": "e2cb856559c0dc2e6b2942a55de8792431c68968626c2b39184308bc22d23543",
+    "bytes": 106174
+  }
+}

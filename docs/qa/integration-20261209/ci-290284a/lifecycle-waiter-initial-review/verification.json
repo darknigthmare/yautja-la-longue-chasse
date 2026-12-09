@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-12-09",
+  "baseLocalHead": "8c9bf88a13c3f400b7507b31e500b074d9651453",
+  "scope": "The actual browser recipe waiter executed against controlled observations. No mounted-browser rerun, game performance measurement, full hunt or artistic qualification. Game durations and physical fixture are unchanged.",
+  "trigger": {
+    "runtimeSource": "290284a2580baf1058cb027208977b5da9cd9639",
+    "runId": 48295187422,
+    "jobId": 148272611856,
+    "diagnosis": "/tmp/hunt-lifecycle-290284a-diagnosis.json",
+    "observedFailure": "Harvest-hide reached 87.93 percent normalized work at the 12-second wall timeout after actual analysis and flay completed. A late stall was not excluded by that single terminal sample."
+  },
+  "sourceFiles": [
+    {
+      "path": "/workspace/scratch/54049391b320/yautja/scripts/qa-hunt-lifecycle-browser-v112.mjs",
+      "bytes": 38603,
+      "sha256": "33c419c64ab911f62dda2e43b5a97f8f8939376b68c1e1d9ed334c93c45331f3"
+    },
+    {
+      "path": "/workspace/scratch/54049391b320/yautja/tests/hunt-lifecycle-rite-wait-v112.test.mjs",
+      "bytes": 10520,
+      "sha256": "c3ae5961a65215f90f9dafed90564a8d42f96eb863ef72e8aabc1a53d7179d7b"
+    }
+  ],
+  "verification": [
+    {
+      "command": "node --max-old-space-size=640 --test --test-concurrency=1 --test-reporter=spec tests/hunt-lifecycle-rite-wait-v112.test.mjs",
+      "exitCode": 0,
+      "tests": 16,
+      "passed": 16,
+      "failed": 0,
+      "log": {
+        "path": "/tmp/hunt-lifecycle-rite-wait-v112-tests-20261209.log",
+        "bytes": 1727,
+        "sha256": "7de7e70abacfc258b675950a71b584598100c89f2770f201ef8158aa7f518589"
+      }
+    },
+    {
+      "command": "node --max-old-space-size=768 node_modules/eslint/bin/eslint.js scripts/qa-hunt-lifecycle-browser-v112.mjs tests/hunt-lifecycle-rite-wait-v112.test.mjs",
+      "exitCode": 0,
+      "log": {
+        "path": "/tmp/hunt-lifecycle-rite-wait-v112-eslint-20261209.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "command": "git diff --check -- scripts/qa-hunt-lifecycle-browser-v112.mjs tests/hunt-lifecycle-rite-wait-v112.test.mjs",
+      "exitCode": 0
+    }
+  ],
+  "behavior": {
+    "wallBudgetMs": 45000,
+    "stagnationMs": 5000,
+    "startupGraceMs": 2000,
+    "pollMs": 250,
+    "maximumSeriesSamples": 64,
+    "separateEndpoints": [
+      "initial",
+      "firstOperation",
+      "final",
+      "finishedWallMs"
+    ],
+    "readOnlyNativeTiming": "The native HuntCanvas instrumentation calls the existing riteOperationSecondsV77 and riteRuntimeOptionsV112. No simulation tick or rule is replaced.",
+    "success": "Exactly one requested completion receipt, corresponding physical result and cleared operation. Harvest additionally requires its exact encounter/corpse/source species/part identity and one new raw specimen.",
+    "failureGuards": [
+      "cancelled or replaced operation",
+      "lost source or encounter ownership",
+      "pause, ended or invalid hunt phase",
+      "health loss or lost physical support",
+      "held keyboard/touch/gamepad input",
+      "regressing clocks",
+      "five seconds without simulation, rites or work progression",
+      "malformed or duplicate completion",
+      "45-second wall deadline"
+    ],
+    "startupLimit": "An operation seen and then absent fails immediately. An operation never sampled is reported as an unobserved start or possible cancellation, fails after two seconds, and is never retried.",
+    "scopeLimit": "The next official browser run must still establish completion and downstream workshop persistence; these unit tests only exercise observer safeguards."
+  }
+}

@@ -1,0 +1,106 @@
+name: Homeworld V243 — fieldwork, combat and saved returns
+
+on:
+  pull_request:
+    paths:
+      - 'app/game/**'
+      - 'app/dev/**'
+      - 'tests/homeworld-*.test.mjs'
+      - 'tests/helpers/**'
+      - 'tests/browser/homeworld-hunts-v243.fixture.tsx'
+      - 'tests/browser/homeworld-region-return*.fixture.tsx'
+      - 'scripts/qa-homeworld-hunts-v243.mjs'
+      - 'scripts/qa-homeworld-region-return-v1.mjs'
+      - 'public/game/homeworld/**'
+      - 'package*.json'
+      - '.github/workflows/homeworld-hunts-v243.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: homeworld-v243-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+      NEXT_TELEMETRY_DISABLED: '1'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/*/
+            /app/
+            /lib/
+            /scripts/
+            /tests/
+            /types/
+            /public/**/*.json
+            /public/game/homeworld/instances-v241/memory-stele.webp
+            /public/game/homeworld/instances-v241/brazier.webp
+            /public/game/homeworld/traversal-v231/ash-lava-fissure.webp
+            /public/game/homeworld/traversal-v231/ceremonial-waystone.webp
+            /public/game/homeworld/traversal-v231/glass-spire-cluster.webp
+            /public/game/homeworld/traversal-v231/jungle-pillar-tree.webp
+            /public/game/homeworld/traversal-v231/marsh-root-island.webp
+            /public/game/homeworld/traversal-v231/storm-basalt-ridge.webp
+            /public/game/homeworld/traversal-v231/coast-tidal-rock.webp
+            /public/game/homeworld/traversal-v231/thermal-vent.webp
+            /public/game/homeworld/traversal-v231/ice-crevasse.webp
+            /public/game/homeworld/traversal-v231/ancient-hunt-obelisk.webp
+            /public/game/homeworld/traversal-v231/reserve-stone-arch.webp
+            /public/game/homeworld/traversal-v232/ash-marches-waystation.webp
+            /public/game/homeworld/traversal-v232/pillar-jungle-waystation.webp
+            /public/game/homeworld/traversal-v232/luminous-marshes-waystation.webp
+            /public/game/homeworld/traversal-v232/leviathan-coast-waystation.webp
+            /public/game/homeworld/traversal-v232/thermal-caves-waystation.webp
+            /public/game/homeworld/traversal-v232/first-city-ruins-waystation.webp
+            /public/game/homeworld/traversal-v232/forbidden-reserve-waystation.webp
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Verify native V243 fieldwork, combat, presentation, navigation and campaign returns
+        shell: bash
+        run: |
+          mkdir -p outputs/homeworld-v243
+          git rev-parse HEAD > outputs/homeworld-v243/source-commit.txt
+          node --experimental-strip-types --test --test-reporter=tap --test-concurrency=1 \
+            tests/homeworld-regional-combat-v243.test.mjs \
+            tests/homeworld-hunt-discovery-v243.test.mjs \
+            tests/homeworld-hunt-presentation-v243.test.mjs \
+            tests/homeworld-hunt-content-campaign-v243.test.mjs \
+            tests/homeworld-instance-aware-navigation-v243.test.mjs \
+            tests/homeworld-checkpoint-v236.test.mjs \
+            tests/homeworld-instances-v241.test.mjs \
+            tests/homeworld-hunts-v242.test.mjs \
+            tests/homeworld-hunt-campaign-v242.test.mjs \
+            tests/homeworld-instance-aware-navigation-v242.test.mjs \
+            tests/homeworld-region-return-game-client-v1.test.mjs \
+            | tee outputs/homeworld-v243/tests.tap
+      - name: Bundle the real Garage and traversal fixture
+        run: node scripts/qa-homeworld-hunts-v243.mjs /tmp/homeworld-qa-v243
+      - name: Verify the regional debrief refuses to close before acknowledgement
+        env:
+          CHROMIUM_EXECUTABLE: /usr/bin/google-chrome
+          YAUTJA_REGION_RETURN_QA_OUTPUT: outputs/homeworld-v243/region-return
+        run: node scripts/qa-homeworld-region-return-v1.mjs
+      - name: Verify tests preserved the committed sources
+        run: git diff --exit-code
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: homeworld-v243-verification
+          path: outputs/homeworld-v243/
+          retention-days: 14
+          if-no-files-found: warn

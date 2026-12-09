@@ -1,0 +1,213 @@
+{
+  "schema": "yautja.delegated-global-typecheck.api-batch.v1",
+  "scopeSha256": "fa355995216838a7b11807cb14d664313e68d1b60bdcec5f8a9f8a574cee980d",
+  "completeFullProgramCreated": true,
+  "fullRootCount": 1559,
+  "fullSourceFileCount": 3087,
+  "fullSyntacticDiagnosticsCollected": true,
+  "configurationOptionsGlobalDiagnosticsCollected": true,
+  "noEmitResult": {
+    "emitSkipped": false,
+    "diagnosticCount": 0,
+    "emittedFiles": []
+  },
+  "noFileOrRuleExcluded": true,
+  "startIndex": 2887,
+  "nextIndex": 2920,
+  "completedFiles": [
+    {
+      "index": 2887,
+      "path": "app/game/NurseryPrologueScreen.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2888,
+      "path": "app/game/OriginFirstShockO6.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2889,
+      "path": "app/game/OriginCohortRaceO6.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2890,
+      "path": "app/game/OriginRivalRaceO6.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2891,
+      "path": "app/game/OriginLittleTrailO6.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2892,
+      "path": "app/game/YouthTrainingScreen.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2893,
+      "path": "app/game/FirstTracksSoloV66.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2894,
+      "path": "app/game/FirstHuntSoloV67.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2895,
+      "path": "app/game/FirstHuntSoloV68.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2896,
+      "path": "app/game/FirstHuntSoloV69.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2897,
+      "path": "app/game/FirstHuntSoloV70.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2898,
+      "path": "app/game/FirstHuntSoloV90.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2899,
+      "path": "app/game/HomeworldFaunaDisplayV77.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2900,
+      "path": "app/game/HomeworldRegionalWatchV86.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2901,
+      "path": "app/game/HomeworldBibleCultureHostV86.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2902,
+      "path": "app/game/BibleSceneCulturalV86.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2903,
+      "path": "app/game/HomeworldClanNpcSpriteV115.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2904,
+      "path": "app/game/HomeworldVillagePortraitV85.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2905,
+      "path": "app/game/HomeworldVillageLifeV69.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2906,
+      "path": "app/game/HomeworldVillageAtlasV70.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2907,
+      "path": "app/game/HomeworldRegionV68.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2908,
+      "path": "app/game/LegacyFinaleSceneR2.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2909,
+      "path": "app/game/HomeworldRegionalLoopM014.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2910,
+      "path": "app/game/HomeworldPassageV67.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2911,
+      "path": "app/game/ReserveSurveyPanel.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2912,
+      "path": "app/game/QueenDescentScene.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2913,
+      "path": "app/game/ClanLeaderPanelV212.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2914,
+      "path": "app/game/EndgamePanelV213.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2915,
+      "path": "app/game/data/shipRecoveredAssetsV85.json",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2916,
+      "path": "app/game/ShipRecoveredGalleryV85.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2917,
+      "path": "app/game/ShipHullImage.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2918,
+      "path": "app/game/ShipAppearancePanel.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2919,
+      "path": "app/game/ShipManifestExerciseV85.tsx",
+      "diagnosticCount": 0
+    }
+  ],
+  "stopReason": "release-complete-program-checker-cache-at-rss-threshold",
+  "diagnostics": [],
+  "formattedDiagnostics": "",
+  "durationSeconds": 19.345264003,
+  "finalMemoryKiB": {
+    "rss": 1743276,
+    "heapTotal": 1617900,
+    "heapUsed": 1592289,
+    "external": 25072,
+    "arrayBuffers": 207
+  },
+  "processResourceUsage": {
+    "userCPUTime": 39096987,
+    "systemCPUTime": 2726960,
+    "maxRSS": 1743276,
+    "sharedMemorySize": 0,
+    "unsharedDataSize": 0,
+    "unsharedStackSize": 0,
+    "minorPageFault": 545528,
+    "majorPageFault": 0,
+    "swappedOut": 0,
+    "fsRead": 0,
+    "fsWrite": 32,
+    "ipcSent": 0,
+    "ipcReceived": 0,
+    "signalsCount": 0,
+    "voluntaryContextSwitches": 20386,
+    "involuntaryContextSwitches": 694
+  }
+}

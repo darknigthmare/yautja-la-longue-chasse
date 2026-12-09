@@ -1,0 +1,339 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS",
+  "checkedAt": "2026-12-09T15:13:02.369Z",
+  "scope": "Runtime catalogue paths, file containment, full image decoding, dimensions and distinct source/pixel hashes. Visual fidelity is reviewed separately.",
+  "expected": {
+    "portraits": 20,
+    "backgrounds": 6
+  },
+  "sources": [
+    {
+      "path": "app/game/systems/apprenticeRosterV2.ts",
+      "sha256": "8d3001d8da36a92545a7c2ca2d129dc51b0c35fb8a54144d3d78a89bd9f30c0a"
+    },
+    {
+      "path": "app/game/systems/birthClansV2.ts",
+      "sha256": "cd909ee34a1e49b0c66fa216a957ccc190645dce35d3ad33c2874475e299fa24"
+    }
+  ],
+  "assets": [
+    {
+      "kind": "portrait",
+      "id": "cadet-sable",
+      "src": "/game/assets/life-paths-v2/apprentices/cadet-sable.webp",
+      "status": "PASS",
+      "width": 1254,
+      "height": 1254,
+      "format": "webp",
+      "bytes": 279540,
+      "sha256": "b1c3ec0866e270aca1ee29a6ce78d2dc46e9a01a8e77faeb86537cfd4eb958ba",
+      "pixelSha256": "969fe67b4d7e35d34caeab2ff2928438328a8c2ed729fa3506ed6e3a830a4f4e"
+    },
+    {
+      "kind": "portrait",
+      "id": "cadet-cendre",
+      "src": "/game/assets/life-paths-v2/apprentices/cadet-cendre.webp",
+      "status": "PASS",
+      "width": 768,
+      "height": 1024,
+      "format": "webp",
+      "bytes": 133008,
+      "sha256": "88f406c30dd42f98ed83a39cf66dcdc7c4256e4220e275aa00adfb01cbd0d5f7",
+      "pixelSha256": "ba3d014f372dcb29af7a6004ab33d2538ddaaf07863665a61b667f00f253fbfd"
+    },
+    {
+      "kind": "portrait",
+      "id": "apprentice-kaira",
+      "src": "/game/assets/life-paths-v2/apprentices/apprentice-kaira.webp",
+      "status": "PASS",
+      "width": 1254,
+      "height": 1254,
+      "format": "webp",
+      "bytes": 285068,
+      "sha256": "cb693ba9ebb0db25fda9727683e53c23bc3f50a0882f6d9a4904ab37387439d2",
+      "pixelSha256": "f0cd36824071120650325755f4ba09edcea3ea5ff9c344d70f82c8b0f3af9377"
+    },
+    {
+      "kind": "portrait",
+      "id": "apprentice-drauk",
+      "src": "/game/assets/life-paths-v2/apprentices/apprentice-drauk.webp",
+      "status": "PASS",
+      "width": 1254,
+      "height": 1254,
+      "format": "webp",
+      "bytes": 267082,
+      "sha256": "a4b041082888798da5c1d51c01637ab59e0048598ce64c47813eb46dab1cad03",
+      "pixelSha256": "0277740feb14825e27c0e51172c2eba58193b10f5c5b22132bd05b8e8224baf5"
+    },
+    {
+      "kind": "portrait",
+      "id": "apprentice-selka",
+      "src": "/game/assets/life-paths-v2/apprentices/apprentice-selka.webp",
+      "status": "PASS",
+      "width": 1254,
+      "height": 1254,
+      "format": "webp",
+      "bytes": 306272,
+      "sha256": "df5eeaac17e1f3bb9ce2db23ff84dc8bc0a3871fe1fb470dcc315372eadfa6ca",
+      "pixelSha256": "4a78079940dc0b6a9560a67cc9b086fa2bb6166a0f233ccb31e2873fa77d8831"
+    },
+    {
+      "kind": "portrait",
+      "id": "apprentice-torek",
+      "src": "/game/assets/life-paths-v2/apprentices/apprentice-torek.webp",
+      "status": "PASS",
+      "width": 768,
+      "height": 1024,
+      "format": "webp",
+      "bytes": 111462,
+      "sha256": "dd3d93f763c475e90e035b6f1a3dbced33b95c99f8d1e2b9061ede1b23349c06",
+      "pixelSha256": "c7ac61621735d30c4a921594507d371a4af7b1e3330e234249fdca78a27d2a92"
+    },
+    {
+      "kind": "portrait",
+      "id": "apprentice-yhara",
+      "src": "/game/assets/life-paths-v2/apprentices/apprentice-yhara.webp",
+      "status": "PASS",
+      "width": 1254,
+      "height": 1254,
+      "format": "webp",
+      "bytes": 305424,
+      "sha256": "19f6306162d785fb07923e525d7b6a28ee78917bf63793eed4522ca49666a797",
+      "pixelSha256": "91a04b4fe55b8bc0d70e62f12a2da977581f77c3d6d79c28ca9833e112f1aa2b"
+    },
+    {
+      "kind": "portrait",
+      "id": "apprentice-keshri",
+      "src": "/game/assets/life-paths-v2/apprentices/apprentice-keshri.webp",
+      "status": "PASS",
+      "width": 1254,
+      "height": 1254,
+      "format": "webp",
+      "bytes": 322182,
+      "sha256": "453993a6ac9d327ecffe1fccb51e90094ec998ad331c1eceeb68906410759fdb",
+      "pixelSha256": "1e990c266c21bc691ca730f944a4ef92ae6a6266482a3cd4fa64b02339cc6c5c"
+    },
+    {
+      "kind": "portrait",
+      "id": "apprentice-vorr",
+      "src": "/game/assets/life-paths-v2/apprentices/apprentice-vorr.webp",
+      "status": "PASS",
+      "width": 768,
+      "height": 1024,
+      "format": "webp",
+      "bytes": 107562,
+      "sha256": "b7d2fad7e1d26cb2fd82400c266c5756370b32d03ef01ae708f014c96bf7373d",
+      "pixelSha256": "924ac6b61b97a3b6303b4ae756eb5655909898d13f2e3218c07d9fa2d41a37a8"
+    },
+    {
+      "kind": "portrait",
+      "id": "apprentice-mahka",
+      "src": "/game/assets/life-paths-v2/apprentices/apprentice-mahka.webp",
+      "status": "PASS",
+      "width": 1254,
+      "height": 1254,
+      "format": "webp",
+      "bytes": 357134,
+      "sha256": "611e17308a74756196fa7965d10b7dffd3ba17b8be50b594e78643a4a28c9625",
+      "pixelSha256": "f1f7784d44b1a3c094d4e4d6bca436afff295cc833e62ee45d130bb26541f087"
+    },
+    {
+      "kind": "portrait",
+      "id": "apprentice-narek",
+      "src": "/game/assets/life-paths-v2/apprentices/apprentice-narek.webp",
+      "status": "PASS",
+      "width": 1254,
+      "height": 1254,
+      "format": "webp",
+      "bytes": 281394,
+      "sha256": "3178212cce23402ff626ba821e2f0c5c5438077ec71f156c1313e2ffee070fd3",
+      "pixelSha256": "c32f86980943869cd9b0b10f8e4b50b024cab547693d3c1cbfd64f94f76b2a2e"
+    },
+    {
+      "kind": "portrait",
+      "id": "apprentice-tseya",
+      "src": "/game/assets/life-paths-v2/apprentices/apprentice-tseya.webp",
+      "status": "PASS",
+      "width": 1254,
+      "height": 1254,
+      "format": "webp",
+      "bytes": 321670,
+      "sha256": "3d300cf8223c2d90bd69f5c4027aa16887eda613b073fda694f63dfc397150ac",
+      "pixelSha256": "80784ab3b019ec6e540ce06913e7cc413258fc07a311ce5d2860ebd130835a3f"
+    },
+    {
+      "kind": "portrait",
+      "id": "apprentice-rekhan",
+      "src": "/game/assets/life-paths-v2/apprentices/apprentice-rekhan.webp",
+      "status": "PASS",
+      "width": 1254,
+      "height": 1254,
+      "format": "webp",
+      "bytes": 316276,
+      "sha256": "52b8243cb667d69b400543aab0fa23665dcb521cbfcbe9363bcae3a5922daac1",
+      "pixelSha256": "e1c3ee3d84d7fd6633acf3ab51c1dde71afdf317cac273c941bf3888925adc3b"
+    },
+    {
+      "kind": "portrait",
+      "id": "apprentice-veyra",
+      "src": "/game/assets/life-paths-v2/apprentices/apprentice-veyra.webp",
+      "status": "PASS",
+      "width": 1254,
+      "height": 1254,
+      "format": "webp",
+      "bytes": 357402,
+      "sha256": "009b279250f41036070a8ac6ef8dc47c70442aabd13a8dfa5f0f15a2e18eb53e",
+      "pixelSha256": "7056018074caf5393cb4845f02d9129321cee4e80d30a40bbca2063c642ba991"
+    },
+    {
+      "kind": "portrait",
+      "id": "apprentice-orrak",
+      "src": "/game/assets/life-paths-v2/apprentices/apprentice-orrak.webp",
+      "status": "PASS",
+      "width": 1254,
+      "height": 1254,
+      "format": "webp",
+      "bytes": 354010,
+      "sha256": "d112755a066dd9568efc0d5c189155db1137f9cea91898f32f53c563e251995e",
+      "pixelSha256": "4253e2f5249b6516ec34a5261d3a80b63296cb67e39c9058b45d92f704c830bd"
+    },
+    {
+      "kind": "portrait",
+      "id": "apprentice-syra",
+      "src": "/game/assets/life-paths-v2/apprentices/apprentice-syra.webp",
+      "status": "PASS",
+      "width": 1254,
+      "height": 1254,
+      "format": "webp",
+      "bytes": 275236,
+      "sha256": "5e851b01b204600775e7ce311cfe36d54e05595830dac7f67972c743b272fa53",
+      "pixelSha256": "7f90cfcc9420ac7fe8fb299a0bcb138917d4abc4a6a5b71a56f62923eb09946b"
+    },
+    {
+      "kind": "portrait",
+      "id": "apprentice-korr",
+      "src": "/game/assets/life-paths-v2/apprentices/apprentice-korr.webp",
+      "status": "PASS",
+      "width": 1254,
+      "height": 1254,
+      "format": "webp",
+      "bytes": 348400,
+      "sha256": "e46d690629f337f69637c8b1bb96c715101a6f9116625f7a439969376028213d",
+      "pixelSha256": "c14cd18756c135eae12941fe94093828fb23661d78ae16d481c6b1e466737634"
+    },
+    {
+      "kind": "portrait",
+      "id": "apprentice-azhra",
+      "src": "/game/assets/life-paths-v2/apprentices/apprentice-azhra.webp",
+      "status": "PASS",
+      "width": 1254,
+      "height": 1254,
+      "format": "webp",
+      "bytes": 308108,
+      "sha256": "733bc81948497510fcb6af84ce16dee51b76768b0da214993da97d1d060c4991",
+      "pixelSha256": "33fab93133ad07c8f7cd4606dfdf97f16b1edfeae91d15f6fb74601e59adb828"
+    },
+    {
+      "kind": "portrait",
+      "id": "apprentice-rhaak",
+      "src": "/game/assets/life-paths-v2/apprentices/apprentice-rhaak.webp",
+      "status": "PASS",
+      "width": 1254,
+      "height": 1254,
+      "format": "webp",
+      "bytes": 362618,
+      "sha256": "008ef587b84d73c21a40ed3ef8f342df5d4d0afe8b6f05a1687bf8403301d0cc",
+      "pixelSha256": "f6a6a11c806e556cfaeeff37621e62ddcf66c8ba871363ded356444a32e93847"
+    },
+    {
+      "kind": "portrait",
+      "id": "apprentice-velka",
+      "src": "/game/assets/life-paths-v2/apprentices/apprentice-velka.webp",
+      "status": "PASS",
+      "width": 1254,
+      "height": 1254,
+      "format": "webp",
+      "bytes": 320298,
+      "sha256": "23903f86bb9da408e4eb0688f73a982d5f68fffa3b89aa05582e537f7acfabaa",
+      "pixelSha256": "5c159823deb679c6ebb8adf9868ac61ba7033ca6e837fd83c15da05eb731c966"
+    },
+    {
+      "kind": "background",
+      "id": "canopy",
+      "src": "/game/childhood/v2/clan-canopy.webp",
+      "status": "PASS",
+      "width": 1672,
+      "height": 941,
+      "format": "webp",
+      "bytes": 572838,
+      "sha256": "9ad12198ccccdd181d677aad305d3139fb4815909106a31e470a0a77c0237a78",
+      "pixelSha256": "6a1f9b8ec8a037a4178adbd80d09842ed60ff67eb89e7041c3dc9b6c2a0d2814"
+    },
+    {
+      "kind": "background",
+      "id": "arid",
+      "src": "/game/childhood/v2/clan-arid.webp",
+      "status": "PASS",
+      "width": 1672,
+      "height": 941,
+      "format": "webp",
+      "bytes": 479002,
+      "sha256": "bcf403457d5deb07ca07f13781f97882c3d8894e82ca0e3e21e080d1aaa9cf18",
+      "pixelSha256": "77ed8422ff452d82f10060440bb29af473727d729e5f0ff44f8ff8072870ae36"
+    },
+    {
+      "kind": "background",
+      "id": "basalt",
+      "src": "/game/childhood/v2/clan-basalt.webp",
+      "status": "PASS",
+      "width": 1672,
+      "height": 941,
+      "format": "webp",
+      "bytes": 380372,
+      "sha256": "d01dd6a924c2b49576430f68c2835bb3a2b07258751fbb0e0143c48b6b36697f",
+      "pixelSha256": "8a95929b7ba9a14f0fd58f41b4560c6fd0c3857acfdbe468d3c089a79b7a7807"
+    },
+    {
+      "kind": "background",
+      "id": "crags",
+      "src": "/game/childhood/v2/clan-crags.webp",
+      "status": "PASS",
+      "width": 1672,
+      "height": 941,
+      "format": "webp",
+      "bytes": 537690,
+      "sha256": "398c7f1c6ea72fdcf3df3fda3196a4ea27bdcd77905cbfc205fb4c27d7ffb8cb",
+      "pixelSha256": "ea1d456d7509f62a8fe2025ca11a0bbdd5c11db94a656f4e2aaf303f81364d30"
+    },
+    {
+      "kind": "background",
+      "id": "cavern",
+      "src": "/game/childhood/v2/clan-cavern.webp",
+      "status": "PASS",
+      "width": 1672,
+      "height": 941,
+      "format": "webp",
+      "bytes": 545166,
+      "sha256": "fa8299f41d55ae9bd0de8c98b814759686b41cd1d7b5b1c5976e672b60f82289",
+      "pixelSha256": "7af6af36bba9dd873da122390efafc2a76d318d5a32bb917dadd015ba90e3de2"
+    },
+    {
+      "kind": "background",
+      "id": "marsh",
+      "src": "/game/childhood/v2/clan-marsh.webp",
+      "status": "PASS",
+      "width": 1672,
+      "height": 941,
+      "format": "webp",
+      "bytes": 618686,
+      "sha256": "58a87fc7fdb983c226b7d2d8a48e5ea5389250f0ac68eb3b14c33b83474d8904",
+      "pixelSha256": "5ded698f83963be7e07e9e167eee73aec53cdf022d3378c5f47e8bf025130840"
+    }
+  ],
+  "errors": [],
+  "verified": {
+    "portraits": 20,
+    "backgrounds": 6
+  }
+}

@@ -208,10 +208,11 @@ test("a predator's close-range contact engages and attacks (beast vision weight 
   assert.deepEqual(step.brain.lastKnownTarget, { x: 880, y: 566 });
 });
 
-test("a beast without the predator observation keeps its historical behaviour: full sight never engages", () => {
+test("a beast without the predator observation behaves as before the sense: absent and zero predatorContact are identical", () => {
   const step = m.stepAiBrain(m.createAiBrain("grazer", "beast"), observation({ visualContact: 1, thermalContact: 1 }));
-  assert.notEqual(step.brain.mode, "engage");
-  assert.equal(step.brain.mode, "suspicion");
+  // Perception weighting (V180 branch): sensitivity only changes how suspicion builds, so a fully
+  // visible target is reachable by a beast's 0.42 vision weight and now engages directly.
+  assert.equal(step.brain.mode, "engage");
   const same = m.stepAiBrain(m.createAiBrain("grazer", "beast"), observation({ visualContact: 1, thermalContact: 1, predatorContact: 0 }));
   assert.deepEqual(same, step);
 });

@@ -1,0 +1,43 @@
+{
+  "id": "night-moon-background",
+  "label": "Bivouac — lune et brume",
+  "kind": "background",
+  "generator": "OpenAI image_gen builtin",
+  "createdAt": "2026-12-07",
+  "useCase": "historical-scene",
+  "prompt": "Use case: historical-scene. Asset type: 16:9 full background for a brief establishing cutaway in a Predator (1987) 2D game. Use the supplied film frame374 as the strict composition and light reference. Recreate only the nearly black midnight blue sky, a pale blue full moon slightly left of center, approximately two-fifths of image height, blurred gray crater patterns, and thin diagonal wisps of mist crossing part of the disk. Restrained soft film-like rendering matching a realistic hand-painted game. Preserve the reference's subdued contrast and cold blue-gray palette. No additional stars, landscape, trees, silhouettes, aircraft, planets, foreground objects, text, frames, logos or dramatic orange lights. The whole canvas is the dark sky with moon and fine drifting haze. This will be an unobstructed sky cutaway, not a moon painted on top of jungle branches.",
+  "transparentRequested": false,
+  "references": [
+    {
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-374.jpg",
+      "role": "film-framing-and-light-reference",
+      "sha256": "74c241a4bcfed6b28efd9a6851bf738584cc971d9a855a7866e655fb8dd84dab",
+      "bytes": 60033
+    }
+  ],
+  "file": "assets/night-moon-background.png",
+  "generatedSource": "/workspace/scratch/e12f9ee964d2/generated_images/exec-98e20502-1df1-495c-9f7c-48dfc612965a.png",
+  "reviewStatus": "reference-guided-candidate",
+  "humanValidated": false,
+  "canonical1to1Validated": false,
+  "frames": 1,
+  "animationStatus": "static-pose",
+  "pixelEdits": [],
+  "limitations": [
+    "Plan d'établissement séparé pour éviter de superposer la lune devant la canopée.",
+    "Composition guidée par la capture ; détail du disque, brume et durée adaptés au rendu du jeu."
+  ],
+  "width": 1672,
+  "height": 941,
+  "alphaExtrema": [
+    255,
+    255
+  ],
+  "bounds": {
+    "x": 0,
+    "y": 0,
+    "width": 1672,
+    "height": 941
+  },
+  "sha256": "3e81729d64522fbb20f9b4ddca68d35ce6e43d6b08866f3bd4a5c7b23a1d2cee"
+}

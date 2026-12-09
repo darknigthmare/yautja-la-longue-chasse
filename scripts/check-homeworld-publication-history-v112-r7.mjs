@@ -5,9 +5,10 @@ import {constants,createReadStream} from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
 import {createHash} from 'node:crypto';
-import {execFileSync} from 'node:child_process';
+import {execFileSync,spawnSync} from 'node:child_process';
 import {gunzipSync} from 'node:zlib';
 import {fileURLToPath,pathToFileURL} from 'node:url';
+import {prepareHistoricalLockedDependencies20261203, verifyHistoricalLockedDependencies20261203, recordHistoricalLockedDependencyCommand20261203} from './lib/historical-locked-dependencies-20261203.mjs';
 import {attachHistoricalGitObjects,fetchHistoricalGitBlobs,historicalGitFailure,assertNoExternalGitPathOverrides,historicalGitEnvironment as gitEnvironment} from './lib/historical-git.mjs';
 
 import {prepareHistoricalNodeModules,verifyHistoricalNodeModules} from './lib/historical-node-dependencies.mjs';
@@ -153,10 +154,11 @@ export async function prepareR7PublicationV113({repository=ROOT,objectRepository
    await fs.chmod(target,0o444);await verifyRow(root,row);
   }
   const lock=state.manifest.entries.find(row=>row.path==='package-lock.json');
-  assert.ok(lock,'R7 frozen dependency lockfile is missing');
-  state.dependencies=await prepareHistoricalNodeModules({root,repository,deadline:state.deadline,
-   reuseCurrent:matches(state.observedCurrent.find(row=>row.path===lock.path).current,lock)});
-  // verifyR7Publication also rechecks every original frozen input after npm ci.
+  state.dependencies=await prepareHistoricalLockedDependencies20261203({sourceRoot:root,sourceCommit:R7_RUNTIME_COMMIT_V113});
+  const installed=await verifyHistoricalLockedDependencies20261203(state.dependencies);
+  assert.ok(matches(await fingerprint(installed.root,lock.path),lock),'R7 dependencies require the exact installed package lockfile');
+  state.nodeModules=installed.nodeModules;
+  await fs.symlink(state.nodeModules,path.join(root,'node_modules'),'dir');
   const context={root,repository,sourceCommit:R7_PUBLICATION_COMMIT_V113,runtimeCommit:R7_RUNTIME_COMMIT_V113,
    dispose:()=>fs.rm(root,{recursive:true,force:true})};
   contexts.set(context,state);await verifyR7PublicationV113(context);return context;
@@ -204,13 +206,15 @@ export async function verifyR7PublicationV113(context){
  for(const row of freeze.entries)assert.deepEqual(runtime.get(row.path),{mode:'100644',type:'blob',blob:expected.get(row.path).gitBlobSha},'R7 runtime Git input differs: '+row.path);
  await verifyInventory(state);
  for(const row of state.manifest.entries)await verifyRow(root,row);
- await verifyHistoricalNodeModules(root,state.dependencies);
+ const installed=await verifyHistoricalLockedDependencies20261203(state.dependencies);
+ assert.equal(installed.nodeModules,state.nodeModules,'R7 installed dependencies changed');
+ assert.equal(await fs.realpath(path.join(root,'node_modules')),state.nodeModules,'R7 dependencies changed');
  return{sourceCommit:R7_PUBLICATION_COMMIT_V113,sourceTree:R7_PUBLICATION_TREE_V113,runtimeCommit:R7_RUNTIME_COMMIT_V113,
   buildId:R7_BUILD_ID_V113,publicationInputs:1891,frozenInputs:1649,publicationRegularFiles:1894,
   originalTestFixtureFiles:1,privateRegularFiles:1895,
   copiedMatchingCurrentFiles:state.copiedCurrent,restoredPinnedGitFiles:state.restoredGit,
   prefetchedPinnedGitBlobs:state.prefetchedPinnedGitBlobs,blobFetchBatches:state.blobFetchBatches,
-  fetchedCanonicalCommits:[...state.fetchedCommits],dependencyMode:state.dependencies.mode,currentRuntimeCovered:false};
+  fetchedCanonicalCommits:[...state.fetchedCommits],historicalDependencyInstallation:{key:installed.key,packageBlob:installed.receipt.packageBlob,lockBlob:installed.receipt.lockBlob,evidence:installed.evidence,currentModulesReused:false},currentRuntimeCovered:false};
 }
 export async function verifyR7CurrentInputsUnchangedV113(context){
  const state=contextState(context);
@@ -220,21 +224,28 @@ export async function verifyR7CurrentInputsUnchangedV113(context){
  }
  return{currentInputsUnchanged:state.observedCurrent.length};
 }
-function originalCommand(state,args){
+async function originalCommand(state,args){
  assertNoExternalGitPathOverrides();
  const env={...process.env};delete env.NODE_TEST_CONTEXT;
  const timeout=Math.min(300000,state.deadline-Date.now());assert.ok(timeout>0,'R7 execution time bound exceeded');
- try{return execFileSync(process.execPath,args,{cwd:state.root,env,encoding:'utf8',timeout,maxBuffer:8*1024*1024,stdio:['ignore','pipe','pipe']});}
- catch(error){const failure=Error('Original R7 command failed: '+args.join(' '));failure.stdout=error.stdout;failure.stderr=error.stderr;throw failure;}
+ const run=spawnSync(process.execPath,args,{cwd:state.root,env,encoding:'utf8',timeout,maxBuffer:8*1024*1024,stdio:['ignore','pipe','pipe']});
+ const stdout=run.stdout??'',stderr=run.stderr??'';
+ const captured=await recordHistoricalLockedDependencyCommand20261203(state.dependencies,{args,stdout,stderr,exitCode:run.status,signal:run.signal??null});
+ if(run.error||run.signal||run.status!==0){
+  const failure=Error('Original R7 command failed: '+args.join(' ')+'; complete logs: '+captured);
+  failure.stdout=stdout;failure.stderr=stderr;failure.cause=run.error;failure.status=run.status;failure.signal=run.signal;throw failure;
+ }
+ return stdout;
 }
 export async function runR7PublicationV113(context){
  assertNoExternalGitPathOverrides();
  const state=contextState(context);await verifyR7PublicationV113(context);
- const output=originalCommand(state,['--experimental-strip-types','--test','--test-reporter=tap','--test-concurrency=1',ORIGINAL_TEST]);
+ const output=await originalCommand(state,['--experimental-strip-types','--test','--test-reporter=tap','--test-concurrency=1',ORIGINAL_TEST]);
  for(const [name,count]of [['tests',9],['pass',9],['fail',0],['skipped',0],['cancelled',0]])assert.match(output,new RegExp('^# '+name+' '+count+'(?:\\r?$)','m'));
- const cli=COMMANDS.map(args=>{
-  const stdout=originalCommand(state,args),result=JSON.parse(stdout.trim().split(/\r?\n/).at(-1));return{args:[...args],result,stdout};
- });
+ const cli=[];
+ for(const args of COMMANDS){
+  const stdout=await originalCommand(state,args),result=JSON.parse(stdout.trim().split(/\r?\n/).at(-1));cli.push({args:[...args],result,stdout});
+ }
  assert.equal(cli[0].result.status,'PASS');assert.equal(cli[1].result.status,'PASS');assert.equal(cli[1].result.bytes,14024);
  assert.equal(cli[2].result.result,'PASS_STRUCTURE');assert.equal(cli[2].result.bytes,9433700);
  assert.equal(cli[2].result.sha256,'723cc894b643d55dcd076cab8b615866c6879ecc481c55616adcdd0508d2eccc');

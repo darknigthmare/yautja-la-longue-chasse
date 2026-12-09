@@ -1,0 +1,597 @@
+{
+  ".github/workflows/sys02-route-return.yml": {
+    "sha256": "efd5ad1a5dd9dc66a236aef7e2fdb979cb4b20cf48d2a485b0a6cc80f26b606a",
+    "gitBlobSha": "9f0a12527b4de75e1997f5ac3f1dd99249f95a7f",
+    "bytes": 22046
+  },
+  "app/game/CampaignMainMenu.tsx": {
+    "sha256": "390edd6e16190e2167cd532a09b89a220bb8927d1b97cbc4cd65f954c56b9b21",
+    "gitBlobSha": "9fb987803deea911fb77fdfeab50c818fbce42bc",
+    "bytes": 48536
+  },
+  "app/game/ClanShipHub.module.css": {
+    "sha256": "dce81e3bc9b5eca6c1c74798099fd1bd26567de2974a2aad169c38ee5229d89c",
+    "gitBlobSha": "a2824bd024ba1c960827c29b083850e6c785f8b2",
+    "bytes": 10357
+  },
+  "app/game/ClanShipHub.tsx": {
+    "sha256": "87cdc267a30035baddfbe8d1f93455d71a91e62bd4059ef05169e38641a01f1a",
+    "gitBlobSha": "6bd089e7aefbb7ebadc3b68ccc7afc4ec2860649",
+    "bytes": 26754
+  },
+  "app/game/ClanShipInterior.module.css": {
+    "sha256": "7fd90031c2f115a5025f0b7804e5f6f14c9f71df69ffd11d2b08d08bdafe5ad8",
+    "gitBlobSha": "09f0e887f20fb5f09536484ef60a0bdf35683735",
+    "bytes": 12697
+  },
+  "app/game/ClanShipInterior.tsx": {
+    "sha256": "b82b25dd668f970bded1cc9aa5a8da79034efee15180c373fd8405db4286ce3b",
+    "gitBlobSha": "b8b388ff0f10869f6efa8a94606506477a4c9081",
+    "bytes": 55611
+  },
+  "app/game/ClanShipSpaceBattleV1.tsx": {
+    "sha256": "4cac77a5f5995f19958285c57b2ae6693fb896745795f2bd5a92ac07a4d39378",
+    "gitBlobSha": "a4490897d13cab785204e7026790c62456cc0218",
+    "bytes": 37507
+  },
+  "app/game/ClanWarPanelV85.tsx": {
+    "sha256": "cdd1b3a0541df5992b15a7eb13c85bbad1fa2c9d293fa8f265266e0d54a5bf65",
+    "gitBlobSha": "8dda068edbe403f921f9c8555b34131ffb615f33",
+    "bytes": 95601
+  },
+  "app/game/GameClient.tsx": {
+    "sha256": "ccda5b92cf3c45b8d07de20b438073a08b63b12ee787a3fc74c6803ad0f3f5fd",
+    "gitBlobSha": "3571c3fad1f217ece3fed3af726ef1d9a3e8131d",
+    "bytes": 548557
+  },
+  "app/game/HunterRigPreview.tsx": {
+    "sha256": "6298a41122cbe8fc642637ee91ee1074f89ed9495146adc69021819e47b30e54",
+    "gitBlobSha": "11485dadb01c4fdc96634f1aaeb1bfc924a53731",
+    "bytes": 35512
+  },
+  "app/game/ShipHullMaintenancePanelR1D.tsx": {
+    "sha256": "8488b5231011cb073143ed24e7d3e9dbbf69599cbbcc006c772d28f4b6dd3d60",
+    "gitBlobSha": "609ed715033a91813391a218b6dba37b311d63cd",
+    "bytes": 4513
+  },
+  "app/game/ShipInterior25D.module.css": {
+    "sha256": "9adbae507c1fd4b72d0574eab0386ab6b90889d8932f37287736e253aec11346",
+    "gitBlobSha": "3875a3ce3ac639ed320bb2c65a3a5f621df6e685",
+    "bytes": 14479
+  },
+  "app/game/ShipInterior25D.tsx": {
+    "sha256": "a5fa00803bb5c2104e70b85612310ef0bab48e685ca26379fdf2d00058710058",
+    "gitBlobSha": "0d7c889a5c7c500e6fee5fa40484d86325339060",
+    "bytes": 45231
+  },
+  "app/game/SpaceRescueDockingPanelR1ED.module.css": {
+    "sha256": "4b8a86429566647efbe1974607ffa8e2620c469c9fe9b93442bf8a4ddfa51d2f",
+    "gitBlobSha": "d07dacb3f5476ef744c8aaedc3ae811bfcf66467",
+    "bytes": 1204
+  },
+  "app/game/SpaceRescueDockingPanelR1ED.tsx": {
+    "sha256": "ce5b3ba98f5f937c00786e83542be4ddc6a17b72c22ed73f786cfcaf5948420c",
+    "gitBlobSha": "b14ee4dd619553d9d9ac5da606c85db4da5a780d",
+    "bytes": 9838
+  },
+  "app/game/SpaceRescueHomingPanelR1E.module.css": {
+    "sha256": "a69fb95fbb0ed4da271dc5b4e88229fbc553d2311569b9306340bc6d21781233",
+    "gitBlobSha": "217c196d2a21bc67817163ef7f7f4cc2236d401d",
+    "bytes": 2320
+  },
+  "app/game/SpaceRescueHomingPanelR1E.tsx": {
+    "sha256": "b14da903398730323e2f82b0d50188219c0f9bc891676adfbfda47189ae82595",
+    "gitBlobSha": "8f0e9bf93589298be8cea9a65abe68a5afde8d97",
+    "bytes": 7714
+  },
+  "app/game/SpaceRescueInterventionPanelR1EF.module.css": {
+    "sha256": "afc80473723c62ab1ef3a9dd63e92ecd354c60e747b17b23a8461e5fe9ac1eec",
+    "gitBlobSha": "49e5ff26547794a64719074605f24a0ed29bba16",
+    "bytes": 1409
+  },
+  "app/game/SpaceRescueInterventionPanelR1EF.tsx": {
+    "sha256": "5cdc1df3f8baa0e4c5c9dc18543faf20716000723aff6a3af1c76ee72d1ec7e5",
+    "gitBlobSha": "69281f35f62bbd10b2de67df50411c15eaa8913e",
+    "bytes": 12336
+  },
+  "app/game/SpaceRescuePilotPanelR1EC.module.css": {
+    "sha256": "04192a36ff7c61752ce67348b5e3b6b9c3f8807fdecfd1631bc001f4a68bcac9",
+    "gitBlobSha": "ddaee20efb1e2cfee88e9e44017ac756aac1811f",
+    "bytes": 1167
+  },
+  "app/game/SpaceRescuePilotPanelR1EC.tsx": {
+    "sha256": "7d57b4a59bcb72b34f341444e1235f9d343a7592577c3fee2af512dc2967e733",
+    "gitBlobSha": "491103d2f0aa438c0a1c7880e5174d8670fa463c",
+    "bytes": 8937
+  },
+  "app/game/SpaceRescueRecoverySceneR1EH.module.css": {
+    "sha256": "332ea22205bf7fe38d9521ccc6e3b00f2fb647362f02a541d7fd459d39989a3a",
+    "gitBlobSha": "f32210a9e52dd8f25b94ffa610af7534fd5b01a4",
+    "bytes": 2151
+  },
+  "app/game/SpaceRescueRecoverySceneR1EH.tsx": {
+    "sha256": "10c0293166e237d9872c9b6eab80ae9eaccffdfd6487074bc418b2fe28df771d",
+    "gitBlobSha": "1ea7aae35cf9b5f38b7beb6b0c25257b28bbb5b4",
+    "bytes": 28975
+  },
+  "app/game/SpaceRescueSafeReturnPanelR1E.tsx": {
+    "sha256": "fea88a8f8071e5b00bfb56ba7ef118e490590ab5f7f334777ccbbf07d2973fab",
+    "gitBlobSha": "d7ea424f8dd521ac0447e28896b2431225e08c80",
+    "bytes": 2806
+  },
+  "app/game/SpaceRescueSortiePanelR1EB.module.css": {
+    "sha256": "b920ad1c4a4e4afd94c7c60f99a6129284fd485d162d25cad21ac0fa3744c916",
+    "gitBlobSha": "50729394d214454075d33eef5f618839716b8ef9",
+    "bytes": 2076
+  },
+  "app/game/SpaceRescueSortiePanelR1EB.tsx": {
+    "sha256": "da42553fc32b6619cb3493131ef6bcac8dbdcc84abeaa6d8ecd6c339046056eb",
+    "gitBlobSha": "87a7c53a07d8bc298b4b1ba1f6956ff0cb97ab29",
+    "bytes": 10618
+  },
+  "app/game/SpaceRescueTransferSceneR1EE.module.css": {
+    "sha256": "fd5ee9a3318519d419cd7b1f36ed8f6a6f2c6ccbd258889e489ef268f6edcc60",
+    "gitBlobSha": "c2cf3cff3a7b70f2d2e14db59c07eb59e4a10701",
+    "bytes": 3802
+  },
+  "app/game/SpaceRescueTransferSceneR1EE.tsx": {
+    "sha256": "62bbfb4943ba684042b070d549317d841db2f072130ebe9cd1d6b029100a2b00",
+    "gitBlobSha": "f603dd48d5b2fe74f4c4888d1ed48426c47f4dd6",
+    "bytes": 22009
+  },
+  "app/game/SpaceRescueTransportPanelR1EG.module.css": {
+    "sha256": "369661be1beb2cbef3066dabec25e7792efc2e408aec50d5e43d81598cd52d8a",
+    "gitBlobSha": "4cc470ef85bcd6daa6a9f5540344329f7d0c4df2",
+    "bytes": 3258
+  },
+  "app/game/SpaceRescueTransportPanelR1EG.tsx": {
+    "sha256": "78892af99b76f3637ea8fb4a4b29a201174063cb0992ce531d628123ba5060c5",
+    "gitBlobSha": "888dccc0f1589266eabadbf5d4ba4026284aea7f",
+    "bytes": 15929
+  },
+  "app/game/SpaceRouteIncidentBattleHandoffV1.tsx": {
+    "sha256": "8ef68aedb6973a54b33ac9344cd9c57e185edb1154b7858ebd2941e0ac119b95",
+    "gitBlobSha": "79d2acafe37333779adacf5005ab37b586ee58d3",
+    "bytes": 4289
+  },
+  "app/game/SpaceRoutesPanelV159.tsx": {
+    "sha256": "6a59c4cb6cdd492b7a694832dd24637ee6d64886a3d5f53093a4f5583bcb8e9b",
+    "gitBlobSha": "9b5972018d58dec70ed1796b1f4ef8aa2481b147",
+    "bytes": 26465
+  },
+  "app/game/hunterRig.ts": {
+    "sha256": "653c03db8a3cc2ad6664725d501ac58866ff58097239aab50e880d019cd14904",
+    "gitBlobSha": "22d79661c181232fd4b1bb8f1e7c7c6dab073077",
+    "bytes": 19182
+  },
+  "app/game/save.ts": {
+    "sha256": "4e065848b70f579cbaec62d3fed3c37f64278c0639911a9ab00eeff0bbf9f8e5",
+    "gitBlobSha": "3bdf279f8eca20af92d26d95cfb0e1cafae81d7a",
+    "bytes": 156146
+  },
+  "app/game/systems/campaignSlots.ts": {
+    "sha256": "f7a80284d9ba48b9207176e4538c7771ebb1e214e71f5b85c8709d4297b0807f",
+    "gitBlobSha": "084afdd1440940351f7b66551645c559a8706038",
+    "bytes": 68153
+  },
+  "app/game/systems/clanShipDocking.ts": {
+    "sha256": "95ddff1274ee4998eea19fed615224af82e46112c8477b7da6ea8d19c95e586e",
+    "gitBlobSha": "75c82349d043798fefaaca53707351360b493e29",
+    "bytes": 12999
+  },
+  "app/game/systems/clanShipInterior.ts": {
+    "sha256": "d1f607fe2d5a1706fc54c6948d94858d5fd4b55800d09ce4f2d5b566d6ce8142",
+    "gitBlobSha": "3e957a5aeebcb7cb61716457899613e307454e12",
+    "bytes": 22670
+  },
+  "app/game/systems/clanShipSpaceBattleV1.ts": {
+    "sha256": "b0c59f30d8e5785a64ef002386dffbbae6bd3ef76d07aca4baed6f8f94013e4e",
+    "gitBlobSha": "0d64d28285f3eca9b907d06f8b061e726d89401d",
+    "bytes": 43578
+  },
+  "app/game/systems/companionResidence.ts": {
+    "sha256": "0620f704533a1f2425dc96141697bbf622d4f011c657e95587c0d60bbf18d161",
+    "gitBlobSha": "9c2d4fd387d0090ec9d6786afe8963ca47e297a3",
+    "bytes": 74158
+  },
+  "app/game/systems/completeArchive.ts": {
+    "sha256": "8303e6cb9f59c78da71011f27583539ac605946906f7c67eaafff4305e7cdb35",
+    "gitBlobSha": "20cf3064d980251a337a68e62a9f1cb9af38ff80",
+    "bytes": 15669
+  },
+  "app/game/systems/controlBindings.ts": {
+    "sha256": "8a221fc52b64f101318d26d40d3d7fda52aad4b49d873a7d865bfb5b3cf2d6b5",
+    "gitBlobSha": "7e04661ffc297da4e3ab93bbb587c2072b69d0b7",
+    "bytes": 34874
+  },
+  "app/game/systems/honorTribunalV147.ts": {
+    "sha256": "eba90dcda4215af33f39278b9a4b4462040a264437139e7b419f18d14e815cea",
+    "gitBlobSha": "1265b94fd6bc46adc0ca2944ba9b894cfbd3ff1b",
+    "bytes": 36670
+  },
+  "app/game/systems/mainMenuModesV81.ts": {
+    "sha256": "cbcf5160f205d4e66cd2445d5f2b393b0b8d280f89167b301ed7549b7735ec63",
+    "gitBlobSha": "d522555a43f665ac6ab7e3ff50406c439edfa614",
+    "bytes": 3960
+  },
+  "app/game/systems/shipInterior25d.ts": {
+    "sha256": "3b01f103a599ebd2152c47700be7f2f838c0403adfb2c7534d0b3cafc9f9a9c1",
+    "gitBlobSha": "493756371c98c90824fd33285840b044790d62fb",
+    "bytes": 22737
+  },
+  "app/game/systems/spaceHullDockServiceR1D.ts": {
+    "sha256": "df8fdd7fcb24866f97b1c4433fa98125c5164d6b72642d8f341ddadbf2598264",
+    "gitBlobSha": "6899abf06d0d1cf7a4990bff1c0d4442e06c1896",
+    "bytes": 4785
+  },
+  "app/game/systems/spaceHullSupplyR1D.ts": {
+    "sha256": "e0ec626c22d5c1e704d5fbedc3e8c412223d4d23fe62dd9c34446b11f04e9269",
+    "gitBlobSha": "780f6b13fb5ba350e67bebceb9d1d245ca739f45",
+    "bytes": 7624
+  },
+  "app/game/systems/spaceRescueContinuityR1E.ts": {
+    "sha256": "6d5d94313f0090c0674bd6ecc7a2b4bf653fe979f15d70969dccad52478b58ae",
+    "gitBlobSha": "1faad9f0a683a07998f055214e324dc6dce81171",
+    "bytes": 6750
+  },
+  "app/game/systems/spaceRescueCrewProofR1E.ts": {
+    "sha256": "cab013e7a2327f3de358f1e9b07dc936fb7e6b3966524d2dfd77bdc9da606f3e",
+    "gitBlobSha": "f1e1993cec1ef7d9aaa9bd4d0b487dbc59272432",
+    "bytes": 1222
+  },
+  "app/game/systems/spaceRescueDockingR1ED.ts": {
+    "sha256": "662737ac83ac79d7f9b1eee087706f0c61ab0b05ccaea00167dec5705aa2a623",
+    "gitBlobSha": "ab0226b087dceea88d55a6e3094fb899d471513c",
+    "bytes": 5377
+  },
+  "app/game/systems/spaceRescueHomingR1E.ts": {
+    "sha256": "b51df26e527c7e93fc7e5d8a851f95a517eaabf46bd86eb3fb13d7bc63aa3f4d",
+    "gitBlobSha": "073f477d0c86fa2d13912b23c609db1f939041c6",
+    "bytes": 7854
+  },
+  "app/game/systems/spaceRescueInterventionR1EF.ts": {
+    "sha256": "9fbc6f44c42d3009ea9883faff8fc5ba109a2a77d3a0959e1668de019c6eeb4d",
+    "gitBlobSha": "2ed182d2da74964bc93b4c5923e9cb4643c7375d",
+    "bytes": 17349
+  },
+  "app/game/systems/spaceRescuePilotR1EC.ts": {
+    "sha256": "4fa8ce67ca9c49524250aeb2e33ebc61c5c91aacdb81981c603042b7d7993576",
+    "gitBlobSha": "73e007910b05dea2d9e1803a0925d1116ec7c352",
+    "bytes": 5590
+  },
+  "app/game/systems/spaceRescuePresenceR1EE.ts": {
+    "sha256": "5ddb93d8a7fec857ec444070cc6b1d2205f35b3de570c3f7a75b4aca5d32cef0",
+    "gitBlobSha": "56e84ea0a8b7845a0f62c695eea954455ddde716",
+    "bytes": 14860
+  },
+  "app/game/systems/spaceRescuePresenceR1EF.ts": {
+    "sha256": "04571aa3bbe479efb7c94df5d92b2e86bb3ef208eabb8a269116d3afdd43e4bd",
+    "gitBlobSha": "2ed7b9e81f0c9b8d70bcd869dac14441bed22cd0",
+    "bytes": 8714
+  },
+  "app/game/systems/spaceRescueRecoveryPresenceR1EH.ts": {
+    "sha256": "3088f77ab7886066583b8fb269551c31b367c898960eb2cc06cc3e873f5e7e22",
+    "gitBlobSha": "7b6240cffa4ae6f6f179656c19d2c09fbf1d84ac",
+    "bytes": 12640
+  },
+  "app/game/systems/spaceRescueRecoveryR1EH.ts": {
+    "sha256": "4fec10a3de96c43487231849f28281e2b092fe43abb6d49662f31ac53e886165",
+    "gitBlobSha": "155721ceb60e150ba0590f4d0eb0d1f934a9a90f",
+    "bytes": 17119
+  },
+  "app/game/systems/spaceRescueSafeReturnR1E.ts": {
+    "sha256": "155dad2d7bef4b4334f279e5be35efe9d2772a80ed7537bdf4519da73d43ad09",
+    "gitBlobSha": "da4513fe61b418ec053a79dc1590baae2ccda32d",
+    "bytes": 7201
+  },
+  "app/game/systems/spaceRescueSortieR1EB.ts": {
+    "sha256": "ea05f41879d9e1936034a72bb28fbaef145fbf61341fa426116fc6841866bfe3",
+    "gitBlobSha": "550d4626cc8a93ef3a696befb19ad0fd2d05c0b8",
+    "bytes": 28177
+  },
+  "app/game/systems/spaceRescueTransferR1EE.ts": {
+    "sha256": "2ec486a4fd6aedcd494a2424ccb6951148f1743103bbe870903e39f3a3aaecd8",
+    "gitBlobSha": "dee002349a06605727598b01e47474209b60b3e3",
+    "bytes": 7215
+  },
+  "app/game/systems/spaceRescueTransportContinuityR1EG.ts": {
+    "sha256": "0aad1bdb6e627226241dd42cf5095971b41c6a03596fd868e8341bcffff40337",
+    "gitBlobSha": "4d93b2c164a98f828482ab0deb31b51cceae8379",
+    "bytes": 3688
+  },
+  "app/game/systems/spaceRescueTransportR1EG.ts": {
+    "sha256": "0de9944f846cb3267b969263005b92e58ebcd0e8c39f250ff813c2b6f9bd8035",
+    "gitBlobSha": "cf45ea3a5b0aa4a830dc15947038422ca5aa0434",
+    "bytes": 10147
+  },
+  "app/game/systems/spaceRescueWalkR1EE.ts": {
+    "sha256": "3d58c9f4a1fd1ee3657acf1fa5dcdd27f0545dedc3968251c8b8fd86dfd5945b",
+    "gitBlobSha": "1f7944c23f4b36f13274180fa4402af9979290df",
+    "bytes": 8872
+  },
+  "app/game/systems/spaceRouteHullR1C.ts": {
+    "sha256": "aca294b3de22a08eb0d768201c6f11fae5288bd8e70990605d48c47abe693462",
+    "gitBlobSha": "73ba2b967864ae1723b6e02527851ea6a8f9f0dd",
+    "bytes": 7542
+  },
+  "app/game/systems/spaceRouteIncidentBattleV1.ts": {
+    "sha256": "bee9277a474772d97bc1d69b05c1f51ebb38b70bd8e12e5f39d2485c26ec5ec0",
+    "gitBlobSha": "31a3c7387dbfe6aaa5ff06029c68b5662abcf55c",
+    "bytes": 19816
+  },
+  "app/game/systems/spaceRoutesV159.ts": {
+    "sha256": "8390c52a936cb52610817509411250bbbbda041e90c8958037bc7fc7b78903fe",
+    "gitBlobSha": "66ddbdbe0e3fed3e48b897d050e3eee909c50a00",
+    "bytes": 85797
+  },
+  "app/game/systems/spaceTravelBoardingV1.ts": {
+    "sha256": "9cad61abf27208361e5aa543a6e17a51c38c74527527d4163d18aaef347c1e12",
+    "gitBlobSha": "98200cb6a17559e6ca53707ec573c16ebb31d276",
+    "bytes": 22924
+  },
+  "package-lock.json": {
+    "sha256": "46cee2f3e51c7258b618a6668228cf907d9a2df9c5febe82227f61cdc7bd46d9",
+    "gitBlobSha": "8f8c0d8c4c6baf7004593dec0536d85f03da6f3e",
+    "bytes": 392821
+  },
+  "package.json": {
+    "sha256": "fde7dba19b5a164c7be43c669705679a29edfc1702ddb841c2a5f5b1cb1a4598",
+    "gitBlobSha": "e1b137cbfcd8a809dc8835ee2796514fca46e12f",
+    "bytes": 8775
+  },
+  "scripts/qa-space-rescue-browser-r1e.mjs": {
+    "sha256": "16fbb03a856d6350d8b196c1a8b4ff20434c6b67e26289e871385a4d5f7f7829",
+    "gitBlobSha": "4f3d50d96e07cd0bfd4134310902830d088417cc",
+    "bytes": 19716
+  },
+  "scripts/qa-space-rescue-browser-r1ee.mjs": {
+    "sha256": "a77fc7e86d573396482660a10bf0e2b64d6fc6f26ed849d17f934f1d1d369661",
+    "gitBlobSha": "146749683644766e15ac3bca2f962400f6c681ee",
+    "bytes": 25503
+  },
+  "scripts/qa-space-rescue-intervention-browser-r1ef.mjs": {
+    "sha256": "ecaea4ccdfe4a152949af3edf9c3520ef7bfe886f9fd38cccdf80b11fe7d5dba",
+    "gitBlobSha": "47d519c6fbb1cb16e630897d427d35ccd03e911e",
+    "bytes": 18593
+  },
+  "scripts/qa-space-rescue-recovery-browser-r1eh.mjs": {
+    "sha256": "7e9b8403a28256eb53302ea687514dfa958c00f44e9ca5998b0f61971d5beee5",
+    "gitBlobSha": "f91ba54a67bcc1ab03d4469f9780abcf7674e3ef",
+    "bytes": 37500
+  },
+  "scripts/qa-space-rescue-transport-browser-r1eg.mjs": {
+    "sha256": "5af5b14c493cc8000d98c458aafe9becd948458a4593684bf2785a62578f8730",
+    "gitBlobSha": "adc89be3fc856f008149ca25484a1be3ca4e1d99",
+    "bytes": 25526
+  },
+  "tests/browser/space-rescue-intervention-r1ef/fixture.tsx": {
+    "sha256": "4a857e4d5ff9727da51c81651f95def67d1019677a724434274fc1edc9d2d864",
+    "gitBlobSha": "487db847972b0570ecf61d7335e42f4d31bfff3d",
+    "bytes": 6372
+  },
+  "tests/browser/space-rescue-r1e/fixture.tsx": {
+    "sha256": "b2533ae6c5bdc809f1c8eb964f7404383066a57b1f489a3dd71c825647da3149",
+    "gitBlobSha": "ffbad862d9346f4ca85ad7e438cce9601532dd01",
+    "bytes": 5529
+  },
+  "tests/browser/space-rescue-r1ee/fixture.tsx": {
+    "sha256": "9dd314bf3550d26d12e44dffc8306725d8d701d1294efef60ada7f41edf5ed9d",
+    "gitBlobSha": "de2412655881dcffaaa5305d98400eaab3c7f25d",
+    "bytes": 8260
+  },
+  "tests/browser/space-rescue-recovery-r1eh/fixture.tsx": {
+    "sha256": "b452224f13a25eed6898a992f1cc292e11fa376977783a10bab98baacc7596b0",
+    "gitBlobSha": "86a3f642f8f07a21a62e95c0ec4c0f3094c8e3b9",
+    "bytes": 10331
+  },
+  "tests/browser/space-rescue-transport-r1eg/fixture.tsx": {
+    "sha256": "4b337a6813d30fad0d0ffcdf6f1f355d5f81f73d3df09eabf001f72a2e52ec0b",
+    "gitBlobSha": "97f7cafc643068cabdb84f327099d8bd71bdabaf",
+    "bytes": 6696
+  },
+  "tests/campaign-slots.test.mjs": {
+    "sha256": "6550153ec0bd631f577f2b74c6c2275afe92e3d6e23fad5712da3a0324479417",
+    "gitBlobSha": "86adea2005b7a1c3efd9af26a1f1a670e3022b25",
+    "bytes": 37160
+  },
+  "tests/clan-ship-docking.test.mjs": {
+    "sha256": "235387c98942aa946b1d6c68b0a8e967a2162f477a1d2b52b332201061c78416",
+    "gitBlobSha": "16d7d01b768e070ec597e1109b3fff5fc735fc61",
+    "bytes": 12711
+  },
+  "tests/clan-ship-interior.test.mjs": {
+    "sha256": "50e10c1295aea452cde0b4c95d34a3de02c1f72390f5e4da65e28f553fbd002e",
+    "gitBlobSha": "e09a1d2df78ba2866255a9fe9084bcf3596e6943",
+    "bytes": 19763
+  },
+  "tests/clan-ship-operations-save.test.mjs": {
+    "sha256": "c0328178a90868216062636c73ebe6b5696749838b8db79999e7e5bcd0c0463d",
+    "gitBlobSha": "a0b633f99cb3da0c735878c59d31e264d32228f2",
+    "bytes": 22370
+  },
+  "tests/clan-ship-save.test.mjs": {
+    "sha256": "5ced48e55a2476d872cf6dc9f46661ea4ff850aa2d80fe7f21c569cfbfab6393",
+    "gitBlobSha": "b65a45b888271a64b75cdd17d386d1536221bf47",
+    "bytes": 30069
+  },
+  "tests/clan-ship-space-battle-v1.test.mjs": {
+    "sha256": "723dda24dcfd4b55bd080a7175459990a5fcfdecb7e6c47190326569ec3f80b7",
+    "gitBlobSha": "e3ddea67b74f89a79a88a631fc493cc8cfcccc1e",
+    "bytes": 21780
+  },
+  "tests/companion-residence.test.mjs": {
+    "sha256": "24257bf45f5551386f3435d6e3e3b75be96326cd237f12da1a0210b33f182134",
+    "gitBlobSha": "1f8efd095187c0a6c4ece66f4d7c8253412d65b6",
+    "bytes": 60745
+  },
+  "tests/complete-archive-adversarial.test.mjs": {
+    "sha256": "c07d8f6db35e13fc9814d5187cd04f40f706b17cbfb75499ef2c517b5d01c30a",
+    "gitBlobSha": "1def463bb07f85b5c5ab7549696bf67e762c21ed",
+    "bytes": 8417
+  },
+  "tests/complete-archive.test.mjs": {
+    "sha256": "e5af6c321a08d241a4cb377ad30d8f99c069a4846ad5cd9d41d5a59ffa438d84",
+    "gitBlobSha": "d9691bbfd04b06a22c323194bb1935f0c633168c",
+    "bytes": 18364
+  },
+  "tests/helpers/space-rescue-campaign-r1e.mjs": {
+    "sha256": "094267182910a926da82257a9fae9c4c55107997605d8e52e007b924c9149f0d",
+    "gitBlobSha": "2b8dd623a6309614f2654537f545ddc119ea9a35",
+    "bytes": 5535
+  },
+  "tests/helpers/space-rescue-intervention-fixture-r1ef.mjs": {
+    "sha256": "2fd475825ecad11eb3a53e197bc5031e74359d9821effcf36a4f680de627fa27",
+    "gitBlobSha": "12e617b5b7602a027590b8da542faba1b60d851d",
+    "bytes": 11763
+  },
+  "tests/helpers/space-rescue-player-campaign-r1ee.mjs": {
+    "sha256": "a5fef3b9b179cb8d049de3097d720c8e809bc4b7c63b2b1b01b98825aedbbad6",
+    "gitBlobSha": "b227c286a563f2c99c5d3343ed182c47998eecaa",
+    "bytes": 10690
+  },
+  "tests/helpers/space-rescue-recovery-fixture-r1eh.mjs": {
+    "sha256": "d039c661fdb60b102dccbfe9511a6b61a7a76bcc413bc933cf9e8690f9f80fee",
+    "gitBlobSha": "6e279c767af6f2a9fb4087050b12aa92859aade2",
+    "bytes": 5179
+  },
+  "tests/helpers/space-rescue-transport-fixture-r1eg.mjs": {
+    "sha256": "14230128801d63e9373b9122b2700e4f77fd66f339a3a3d980b30f1120221721",
+    "gitBlobSha": "0c42065930ebdca4c62097d147a104f134ef14c8",
+    "bytes": 9555
+  },
+  "tests/main-menu-modes-v81.test.mjs": {
+    "sha256": "b21de79f029af4d1fe5875f2795232897ad2198f07f6910368b35d3302e59616",
+    "gitBlobSha": "ae490e32fc3cf13a17a7ae660c8e35c6823f63fd",
+    "bytes": 11706
+  },
+  "tests/save-storage-status.test.mjs": {
+    "sha256": "b90304fa4e0c6dfb35d24187c401f9eeb6fc29fa80aee2964a96e3415c2b610d",
+    "gitBlobSha": "78157f9a0d8c848cf17d4ca9c8b3194788a00cf3",
+    "bytes": 5830
+  },
+  "tests/ship-interior-25d.test.mjs": {
+    "sha256": "1065c7c7671712209cd7b516bdc730bc5034d4450dea9ed371e2410821ac5a44",
+    "gitBlobSha": "62e1fe523978441e0f5a2b2d0253ae6f204102e3",
+    "bytes": 11810
+  },
+  "tests/space-hull-supply-r1d.test.mjs": {
+    "sha256": "598f54580a8e93d789226a3cfbd136ab2aabeccd80719ebcb1e05f9424cb2775",
+    "gitBlobSha": "cb5da06e61280aea9f04e8b276dddee28fdfaf2f",
+    "bytes": 15957
+  },
+  "tests/space-rescue-clan-roster-r1e.test.mjs": {
+    "sha256": "3a7a7a7ebcbd46ad06326245fabebf02756fcb37db110a20a6944e317972a15f",
+    "gitBlobSha": "0e61c2a2f1e7f589bd4e4357b95979c3be91324a",
+    "bytes": 8251
+  },
+  "tests/space-rescue-command-only-r1ee.test.mjs": {
+    "sha256": "8ddfa454d4aff4847241584871daef3cb0faaa7e9631f431a7c51377d34c27d2",
+    "gitBlobSha": "c092d1ee2b1e4986258b614c96b571f2ffb12dbd",
+    "bytes": 6263
+  },
+  "tests/space-rescue-contact-lock-r1e.test.mjs": {
+    "sha256": "f5f7a49e1edc7c0b7a02ea207bfbac254a395972f89696940efcab86d3cef7c7",
+    "gitBlobSha": "f0d879d0eddd7071001b24732ae9061742fe85bc",
+    "bytes": 11763
+  },
+  "tests/space-rescue-continuity-r1e.test.mjs": {
+    "sha256": "8fde1536a8e7249ea2f138453d6d478eff0b2569fedd36a804183c460b10cc34",
+    "gitBlobSha": "dfdcb4588f404414608e3f5d08e77a43c3d70e3d",
+    "bytes": 11015
+  },
+  "tests/space-rescue-docking-r1ed.test.mjs": {
+    "sha256": "bb0ad81be676f7cc3cc99bbfd24121b263dcd49d71a6281e2cdf565e5d2cfb27",
+    "gitBlobSha": "6db1cd0452f017a8db8760c486b7465d1153ac9a",
+    "bytes": 10166
+  },
+  "tests/space-rescue-homing-r1e.test.mjs": {
+    "sha256": "5b49dcc8bb4f7c26e6cab6b9dc241880c281a952c329bbf498e3ef7b58b61472",
+    "gitBlobSha": "1174c7ed7ba5a7cdc9c168a4507cbad402e9f116",
+    "bytes": 10760
+  },
+  "tests/space-rescue-intervention-r1ef.test.mjs": {
+    "sha256": "b3ed5e92300d94e2b4e48e4b409330970ccfd71f88850f908d253608419780d3",
+    "gitBlobSha": "3d2445cba87d0c13e475ce0ca24d51491051bd39",
+    "bytes": 28707
+  },
+  "tests/space-rescue-pilot-r1ec.test.mjs": {
+    "sha256": "87a152256e3f4e6e3ceb757a4d5dac8e428749bcba58a63c3e2df4d5e77b1554",
+    "gitBlobSha": "e15b39116e0047c7beb58bbf92b0a027b3dae403",
+    "bytes": 10999
+  },
+  "tests/space-rescue-presence-r1ef.test.mjs": {
+    "sha256": "44309c99707d4c7b5f1fc6b9ed0724d15755182c6bf3ff896a45850223e1c18c",
+    "gitBlobSha": "fb84a5843456db1f01903597664ada4e0120b2ec",
+    "bytes": 16421
+  },
+  "tests/space-rescue-presence-save-r1ee.test.mjs": {
+    "sha256": "e146534c595658c1c45a79a9eda4be810cee76799d53f3f9f31664751bc48dc0",
+    "gitBlobSha": "2203729466a3436d2d156246807a3944239a741f",
+    "bytes": 35098
+  },
+  "tests/space-rescue-recovery-r1eh.test.mjs": {
+    "sha256": "b588a11be75e81eb7af773cfd04789a75e50d03c30d5cca6f04d194142fa2dba",
+    "gitBlobSha": "761602ba7ac8cce6bf9569c5668ab03a4cd9ff41",
+    "bytes": 14691
+  },
+  "tests/space-rescue-recovery-save-r1eh.test.mjs": {
+    "sha256": "314ffdfdf75ee516ce3435ace637b03796aaf272c867083eac6072e58c4bb277",
+    "gitBlobSha": "eca8757e5dc318f400b87fb38c9909f351259bea",
+    "bytes": 25949
+  },
+  "tests/space-rescue-return-budget-r1e.test.mjs": {
+    "sha256": "d633054883d0277d5f612a83ff15cea7dedf034b6f8f89101cfae493aa380d9e",
+    "gitBlobSha": "55d403ce4e466ad933d2d403b1cc649bfb0fb036",
+    "bytes": 7901
+  },
+  "tests/space-rescue-safe-return-r1e.test.mjs": {
+    "sha256": "7047a6ed14a2faa38852901d06c09abb7474ddf516de996393e2e1132f397c93",
+    "gitBlobSha": "09c33ef05ecb615bcd8b24f4b77dd47935996e4b",
+    "bytes": 22740
+  },
+  "tests/space-rescue-sortie-r1eb.test.mjs": {
+    "sha256": "62114c59046baf045c13a184531ccf692b40a0321ad8c990cd43f4eba1b915d9",
+    "gitBlobSha": "c8a0a3ca1f1e781f70eadd72f61b6b30da133271",
+    "bytes": 14008
+  },
+  "tests/space-rescue-transfer-r1ee.test.mjs": {
+    "sha256": "846ef7e41da06671775d0191baac675cc794453d934d9e7cbe078016d5c289f0",
+    "gitBlobSha": "926aac86294d3e5c0778829fcc6cd485059db045",
+    "bytes": 22643
+  },
+  "tests/space-rescue-transport-r1eg.test.mjs": {
+    "sha256": "7218588e6cc1d6194e6bbc0bc1f4b15a3474f2cc3924f521a71309a044e0ed17",
+    "gitBlobSha": "81902b827de9a34b73f225e22db4bc2a599d7861",
+    "bytes": 35001
+  },
+  "tests/space-route-hull-sys02.test.mjs": {
+    "sha256": "41874c8c8ddff125a67030a4ae6983ce5505e5232d3285392a32a846ef04187a",
+    "gitBlobSha": "71ba33cb04e66ec0255bcbc6ba5dd068765c5011",
+    "bytes": 14033
+  },
+  "tests/space-route-incident-battle-v1.test.mjs": {
+    "sha256": "d8c1ce477d389f2ef379819b062b81faefa23e621a41c0ddda62164d4ecbea71",
+    "gitBlobSha": "cf0c14d7c01bb4fb10a37581d822ef6c3d85f995",
+    "bytes": 17307
+  },
+  "tests/space-route-return-sys02.test.mjs": {
+    "sha256": "42b94e62dde747cb9cdd6df8374f7fef207cc4d2247cbe603e836b49b18c8888",
+    "gitBlobSha": "38ef8502acb16aac7215e7dbfc10e73fdd58cfc3",
+    "bytes": 15314
+  },
+  "tests/space-routes-v159.test.mjs": {
+    "sha256": "1568f560f22a150e95b786fb4fa47cfbd1a331e17267aafa8cfea0bbc31cb370",
+    "gitBlobSha": "ba773cbe8e24312d45909b0e03bb804ebf4ebb0a",
+    "bytes": 17261
+  },
+  "tests/space-travel-boarding-v1.test.mjs": {
+    "sha256": "feefe14fdeeb987f1ebac1dfd996d66e74dc302f7e1de2b92837b782dd4bcaf5",
+    "gitBlobSha": "46126f1da514a7ff63825d9186d9c6731592f2b7",
+    "bytes": 16914
+  },
+  "tsconfig.json": {
+    "sha256": "56fd758ba07adb3c97503d314d1e60d72290a3eed4c306b379df24729c256e1d",
+    "gitBlobSha": "e8c25b526e11e01be89fee23c66ad41c6988db5e",
+    "bytes": 887
+  }
+}

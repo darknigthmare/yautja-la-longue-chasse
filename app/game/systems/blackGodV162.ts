@@ -1,9 +1,9 @@
 /**
  * V162 · Black God (Level 10) : épreuve finale, statut quasi divin et sacrifice au choix.
  *
- * HORS CANON. Le canon ne prévoit pas qu'un Yautja devienne le Black Warrior (Cetanu) ; la bible du
- * projet le dit elle-même et demande d'annoncer le statut « hors canon ». Rien ici n'est présenté comme
- * canon.
+ * Le rang, l’épreuve finale et le sacrifice sont des choix propres à La Longue Chasse.
+ * La portée des sources sur le Guerrier noir est documentée dans
+ * docs/campagne/culture-yautja/RITES_ET_MEMOIRE.md.
  *
  * Source : docs/campagne/BIBLE_DE_CAMPAGNE.md
  * - « Échelle des rangs », Level 10 : « épreuve finale jouable : une chasse mythique digne du Black
@@ -22,14 +22,13 @@
  * Classeur V6, STATE5-02 et STATE5-08 : enregistrer l'événement avant d'annoncer sa conséquence ; un
  * événement déjà consommé ne s'applique pas à nouveau.
  *
- * Le jeu n'a ni les rangs Clan Leader → Philosopher (L7 → L9) ni la Reine Mère : l'accès retient le seul
- * seuil d'honneur de la bible, plus le rang Elder du jeu (proposé). Tout le reste non fixé est « proposé ».
+ * V214 : l'accès exige le seuil d'honneur de la bible et le titre Philosopher (L9, endgameV213).
+ * Tout le reste non fixé est « proposé ».
  */
 import type { BiomaskId, SaveGame, WeaponId } from "../types";
-import { getChronicleRank } from "./clanChronicle";
-import { hardcoreDeathRecordedV155, isFutureHardcoreV155 } from "./hardcoreV155";
+import { BLACK_GOD_TRIAL_DEATH_V218, hardcoreDeathRecordedV155, isFutureHardcoreV155, recordHardcoreDeathV155, type HardcoreStateV155 } from "./hardcoreV155";
 import { BLACK_GOD_HONOR_THRESHOLD_V166 } from "./honorProgressionV166";
-import { rankTrialsBlockedV147 } from "./honorTribunalV147";
+import { rankTrialsBlockedV147, tribunalExileDeclarationV147 } from "./honorTribunalV147";
 import {
   isFutureHeritageV152, normalizeHeritageV152, sealBlackGodSacrificeTestamentV152, type HeritageStateV152,
 } from "./heritageV152";
@@ -44,7 +43,7 @@ export const BLACK_GOD_SOURCE_V162 = {
   document: "docs/campagne/BIBLE_DE_CAMPAGNE.md · Échelle des rangs, Seuils d’honneur, Combat du Black God",
   rank: "Level 10 · Black God : épreuve finale jouable, une chasse mythique digne du Black Warrior ; la victoire donne un statut quasi divin (hors canon, annoncé comme tel) ; ensuite, quand le joueur le décide, le sacrifice ultime : il est « réclamé » par le Black Warrior.",
   threshold: "Seuil d’honneur cumulé (proposé dans la bible) : 40 000 ; atteindre le seuil débloque l’épreuve, seule l’épreuve réussie fait monter.",
-  canon: "Black Warrior (Cetanu) : dieu de la chasse, de la mort et de l’honneur, qui « réclame » les morts honorables ; le canon ne prévoit pas qu’un Yautja le devienne.",
+  canon: "Dans la tradition du clan jouable, le Black Warrior réclame le chasseur qui choisit le sacrifice. Le nom Cetanu apparaît dans une présentation espagnole de Partida de Caza. Le rang Black God et son épilogue sont propres à La Longue Chasse.",
   prey: "La proie mythique : une Ancienne déchue qui a modifié son propre ADN ; elle tient deux reines en laisse. Une ruche devenue planète vivante et télépathe est une invention du projet.",
   heritage: "Héritage vers la partie suivante : les quatre, après le sacrifice ou une mort en hardcore.",
   epilogue: "R2-M060 · La longue chasse demeure : traverser son lieu actuel ; un dernier geste. Choix : partir, accueillir ou transmettre.",
@@ -68,7 +67,7 @@ export interface BlackGodStateV162 {
 }
 export type BlackGodStatusV162 = "none" | "victory" | "sacrificed" | "future" | "invalid";
 export type BlackGodChangeV162 =
-  | { ok: true; state: BlackGodStateV162; heritage: HeritageStateV152 | null; message: string }
+  | { ok: true; state: BlackGodStateV162; heritage: HeritageStateV152 | null; message: string; hardcore?: HardcoreStateV155 }
   | { ok: false; reason: string };
 
 const record = (v: unknown): v is Record<string, unknown> => !!v && typeof v === "object" && !Array.isArray(v);
@@ -106,10 +105,10 @@ export const blackGodSacrificedV162 = (campaign: unknown): boolean => blackGodSt
 
 type JusticeSourceV162 = Partial<Pick<SaveGame, "justice" | "tribunalV147">>;
 type AccessSource = Pick<SaveGame, "createdAt" | "profile" | "prologue"> & JusticeSourceV162 &
-  { blackGodV162?: unknown; hardcoreV155?: unknown };
+  { blackGodV162?: unknown; hardcoreV155?: unknown; endgameV213?: { philosopher?: boolean } | null };
 
 function blackGodBadBloodV162(save: JusticeSourceV162): boolean {
-  return save.justice?.declaration === "bad-blood" || Boolean(save.tribunalV147?.exile);
+  return save.justice?.declaration === "bad-blood" || tribunalExileDeclarationV147(save.tribunalV147) === "bad-blood";
 }
 /** Accès à l'épreuve finale. La victoire déjà acquise n'a plus besoin du seuil (« le rang acquis reste »). */
 export function blackGodTrialAccessV162(save: AccessSource): { allowed: boolean; reasons: string[] } {
@@ -121,13 +120,15 @@ export function blackGodTrialAccessV162(save: AccessSource): { allowed: boolean;
   if (state.victoryAt) return { allowed: false, reasons: ["L’épreuve finale est déjà remportée."] };
   if (hardcoreDeathRecordedV155(save)) reasons.push("Chronique Hardcore : la mort est définitive.");
   if (blackGodBadBloodV162(save)) reasons.push("La voie Bad Blood ne donne pas accès à l’épreuve du Black God.");
+  else if (save.tribunalV147?.exile)
+    reasons.push("L’exil prononcé suspend les épreuves du clan. Il ne te déclare pas à lui seul Bad Blood.");
   else if (rankTrialsBlockedV147(save.tribunalV147))
     reasons.push("Le rang est gelé : termine la réparation avant l’épreuve du Black God.");
   if (save.profile.honor < BLACK_GOD_HONOR_THRESHOLD_V162)
     reasons.push(`Honneur cumulé : ${save.profile.honor} / ${BLACK_GOD_HONOR_THRESHOLD_V162} (seuil de la bible, valeur proposée).`);
-  const chronicle = save.prologue ? getChronicleRank(save.prologue.chronicle) : null;
-  if (save.profile.rankId !== "elder" && chronicle !== "elder" && chronicle !== "ancient")
-    reasons.push("Rang Elder requis (proposé : les rangs Clan Leader → Philosopher n’existent pas encore dans le jeu).");
+  // V214 : bible, Level 10 après Level 9 Philosopher (titre tenu par endgameV213).
+  if (!save.endgameV213?.philosopher)
+    reasons.push("Titre Philosopher requis (Level 9) : recevoir la vision après l’Adjudicator.");
   return { allowed: reasons.length === 0, reasons };
 }
 function readState(save: Pick<SaveGame, "createdAt"> & { blackGodV162?: unknown }): BlackGodStateV162 | null {
@@ -264,7 +265,16 @@ export function recordBlackGodTrialV162(save: WriteSource & Pick<SaveGame, "trop
   if (!iso(now)) return { ok: false, reason: "Horodatage invalide." };
   const state = readState(save)!;
   if (run.attempt !== state.failedAttempts + 1) return { ok: false, reason: "Cette tentative a déjà été inscrite." };
-  if (run.phase === "defaite") return { ok: true, state: { ...state, failedAttempts: state.failedAttempts + 1 }, heritage: null, message: "Retraite inscrite. L’épreuve reste ouverte." };
+  if (run.phase === "defaite") {
+    // V220 : en Hardcore, la défaite est une mort définitive (inscrite dans le même enregistrement).
+    if (save.hardcoreV155) {
+      const death = recordHardcoreDeathV155(save, BLACK_GOD_TRIAL_DEATH_V218, now);
+      if (!death.ok) return { ok: false, reason: death.reason };
+      return { ok: true, state: { ...state, failedAttempts: state.failedAttempts + 1 }, heritage: null, hardcore: death.hardcore,
+        message: "Mort définitive (Hardcore). Dans la tradition du clan, le Black Warrior te réclame. La chronique attend sa clôture." };
+    }
+    return { ok: true, state: { ...state, failedAttempts: state.failedAttempts + 1 }, heritage: null, message: "Retraite inscrite. L’épreuve reste ouverte." };
+  }
   return { ok: true, state: { ...state, victoryAt: now }, heritage: null,
     message: "Victoire inscrite. Statut quasi divin de Black God (hors canon). Le sacrifice reste à ton choix, quand tu le décides." };
 }
@@ -296,6 +306,6 @@ export function sacrificeBlackGodV162(save: SacrificeSource, choice: { weaponId:
     heritage = sealed.state;
   }
   return { ok: true, state: { ...state, sacrifice: { sacrificedAt: now, gesture: choice.gesture } }, heritage,
-    message: heritage ? "Le Black Warrior a réclamé ce chasseur. Chronique close ; son masque et sa légende attendent la partie suivante au mausolée."
-      : "Le Black Warrior a réclamé ce chasseur. Chronique close ; le legs déjà scellé reste le seul legs de ce chasseur." };
+    message: heritage ? "Selon le récit du clan, le Black Warrior a réclamé ce chasseur. Chronique close ; son masque et sa légende attendent la partie suivante au mausolée."
+      : "Selon le récit du clan, le Black Warrior a réclamé ce chasseur. Chronique close ; le legs déjà scellé reste le seul legs de ce chasseur." };
 }

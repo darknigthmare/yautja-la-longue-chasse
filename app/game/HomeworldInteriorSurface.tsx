@@ -22,11 +22,11 @@ import { HOMEWORLD_RETURN_CONTACTS_M039, type HomeworldReturnM039 } from './syst
 import { COORDINATION_WORKSHOP_M028, type HomeworldCoordinationM028 } from './systems/homeworldCoordinationM028';
 
 /** Room coordinates are local unprojected ground coordinates, never district coordinates. */
-export default function HomeworldInteriorSurface({ room, activePointId, trophies = [], actorPosition, returnM039, coordinationM028 }: {
+export default function HomeworldInteriorSurface({ room, activePointId, trophies = [], actorPosition, returnM039, coordinationM028, seconds = 0, reducedMotion = false }: {
   room: HomeworldInteriorV64; actorPosition: HomeworldGroundPointV64;
   activePointId: string | null; trophies?: readonly TrophyRecord[];
   returnM039?: HomeworldReturnM039;
-  coordinationM028?: HomeworldCoordinationM028;
+  coordinationM028?: HomeworldCoordinationM028; seconds?: number; reducedMotion?: boolean;
 }) {
   const displayed = room.buildingId === 'trophy-mausoleum' ? homeworldTrophyDisplays(trophies).slice(-8) : [];
   const exit = homeworldProjectGroundV64(room.exit);
@@ -69,11 +69,11 @@ export default function HomeworldInteriorSurface({ room, activePointId, trophies
         x={panel.localPaintPivot.x} y={panel.localPaintPivot.y} depth={0} />)}
     </div>)}
     <HomeworldInteriorPartitionsV72 room={room}/>
-    <HomeworldCntlipHostsV77 room={room}/>
+    <HomeworldCntlipHostsV77 room={room} seconds={seconds} reducedMotion={reducedMotion}/>
     {(room.monumentInhabitantsV81??[]).map(npc => <div key={npc.id} data-homeworld-monument-inhabitant-v81={npc.id}
       data-native-role={npc.role} data-interactive="false" data-native-animation-status={npc.motion} title={npc.label}
       style={{position:'absolute',left:npc.x,top:npc.y*HOMEWORLD_GEOMETRY_V64.depthScale,zIndex:Math.round(npc.y)+2,pointerEvents:'none'}}>
-      <HomeworldCivilianV72 npcId={npc.id} role={npc.role} facing={npc.facing} height={100}/>
+      <HomeworldCivilianV72 seconds={seconds} reducedMotion={reducedMotion} npcId={npc.id} role={npc.role} facing={npc.facing} height={100}/>
     </div>)}
     {(room.furniture??[]).map(item=><HomeworldFurnitureV72 key={item.id} {...item} actor={actorPosition}/>)}
     {(room.orientedDecorV76??[]).map(item=><HomeworldInteriorDecorV76 key={item.id} item={item} actor={actorPosition}/>)}
@@ -133,7 +133,7 @@ export default function HomeworldInteriorSurface({ room, activePointId, trophies
     })}
     {room.points.map(placement => {
       const point = HOMEWORLD_POINTS.find(point => point.id === placement.pointId);
-      return point ? <HomeworldPointVisualV64 key={point.id} point={{ ...point, x: placement.x, y: placement.y }} active={point.id === activePointId} /> : null;
+      return point ? <HomeworldPointVisualV64 seconds={seconds} reducedMotion={reducedMotion} key={point.id} point={{ ...point, x: placement.x, y: placement.y }} active={point.id === activePointId} /> : null;
     })}
     {workshopGate && (
       <span className={coordinationStyles.gate} data-homeworld-coordination-gate-m028={gateOpen ? 'open' : 'jammed'}

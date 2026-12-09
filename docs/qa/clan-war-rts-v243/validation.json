@@ -1,0 +1,91 @@
+{
+  "version": 243,
+  "scenario": "W3-RTS17",
+  "sourceBaseline": "009c81d9b7de0b621eb12cb4933600f6e1c44703",
+  "date": "2026-12-05",
+  "sourceFiles": {
+    "app/game/clanWarBibleV6Source.json": "ce27085c44196fefa600407f0bc46cbb74934eb5437126b29d03d35a1e7a751d",
+    "app/game/systems/clanWarRtsIceMissionsV243.ts": "c079cc743fc94f24cf05db831139781cfb2939c583324edcb135d7a4e2633482",
+    "app/game/systems/clanWarRts25dV234.ts": "2a76d9c9341a2c7d397542fac6222b8a013a19c4a89a5f098dc2122c5f9f1502",
+    "app/game/systems/clanWarRtsLogisticsV235.ts": "83e11840e452224d366b137b3ed2ddc742570477f2d5659affcc954e7d0dc2bc",
+    "app/game/systems/clanWarRtsTacticsV236.ts": "587152ffe0e0f04358ec6c90bcfa515540997f2d60717b1df1c9ff02d02aba73",
+    "scripts/qa-clan-war-rts17-v243.mjs": "b8f57a2e8b627e123288832e44b74d4d9c06cd53356697195257995621ec038d",
+    "tests/clan-war-rts-ice-missions-v243.test.mjs": "ef167dd631bfc36ed92fb1815797d22c795285825c2342ad24597be475381e5d",
+    "docs/clan-war-rts-bible-audit-v243.md": "216a0c6c93873a3913e8ef56e9145147d1ebe2534aafbabf4347d8790fe9008c"
+  },
+  "commands": {
+    "tests": "node --test --test-concurrency=1 tests/clan-war-rts-ice-missions-v243.test.mjs",
+    "native": "node scripts/qa-clan-war-rts17-v243.mjs",
+    "lint": "node_modules/.bin/eslint app/game/systems/clanWarRtsIceMissionsV243.ts app/game/systems/clanWarRts25dV234.ts app/game/systems/clanWarRtsLogisticsV235.ts app/game/systems/clanWarRtsTacticsV236.ts scripts/qa-clan-war-rts17-v243.mjs tests/clan-war-rts-ice-missions-v243.test.mjs",
+    "typecheck": "node_modules/.bin/tsc --noEmit --target es2022 --lib dom,esnext --module esnext --moduleResolution bundler --strict --skipLibCheck --esModuleInterop --resolveJsonModule app/game/systems/clanWarRtsIceMissionsV243.ts"
+  },
+  "behavioralTests": {
+    "passed": 21,
+    "failed": 0,
+    "skipped": 0,
+    "durationMs": 7869.864054,
+    "fixtures": "Only explicitly declared boundary tests alter positions, clocks or remaining health. Native victory has no fixture mutations."
+  },
+  "native": {
+    "result": "victory",
+    "seconds": 108.5999999999964,
+    "returned": 7,
+    "lost": 1,
+    "lostUnitIds": [
+      "W234-W3-RTS17-ALLY-2-M3"
+    ],
+    "sourcePatient": {
+      "id": "W3-RTS17-TRACKED-01",
+      "initialHp": 8
+    },
+    "patientPhase": "safe",
+    "patientHp": 8,
+    "sledPhase": "returned",
+    "sledDistance": 950,
+    "allyShots": 0,
+    "enemyShots": 8,
+    "sourceEnemiesSurviving": 7,
+    "checkpoints": 8,
+    "sameCommandReplay": "identical serialized V243 state",
+    "fixtureMutations": []
+  },
+  "lint": {
+    "exitCode": 0,
+    "errors": 0,
+    "warnings": 0
+  },
+  "typescript": {
+    "scope": "V243 engine and imported engine dependencies, strict TypeScript",
+    "exitCode": 0,
+    "errors": 0,
+    "integrationGate": "Owned by the root integration suite, separately reported."
+  },
+  "checkpointHashScope": "Receipt checkpoint sha256 is the exact serialized payload without trailing newline; artifact hashes below include file bytes.",
+  "artifacts": {
+    "docs/qa/clan-war-rts-v243/both-supports-probed.save.json": "3199a92fbc16780f6ff8fef838d003bdf6a267a461d91bb13b38408fb4847519",
+    "docs/qa/clan-war-rts-v243/finite-support-installed.save.json": "faa9f9465519211c3309440eafa59ea6b99e84df2901ede19aa3b61cb231b7e9",
+    "docs/qa/clan-war-rts-v243/physical-return.save.json": "cf37191aa8eb002261331517d9e5c326372aac0f8a603f0c25337c85db069cfd",
+    "docs/qa/clan-war-rts-v243/same-cargo-returned.save.json": "26ba02bee8456bfcfaf3aad877dffd94619a742333681b73673b41f1383315f4",
+    "docs/qa/clan-war-rts-v243/same-patient-returned.save.json": "26ba02bee8456bfcfaf3aad877dffd94619a742333681b73673b41f1383315f4",
+    "docs/qa/clan-war-rts-v243/same-sled-in-traction.save.json": "cc7098ce027bf04f75800f37384ffb45e48af2b355885bc03b04559c3b507fad",
+    "docs/qa/clan-war-rts-v243/source-patient-carried.save.json": "86272e327601093d75b7679149230641702562e313c6fb7ce20dd7f794f9ac5a",
+    "docs/qa/clan-war-rts-v243/source-start.save.json": "3f38f70b6208421b3faee8d54d1ae5b2c0c07dffa65ebee82cbc12926528795e",
+    "docs/qa/clan-war-rts-v243/native-rts17.json": "05e02960156bc4df8404df2cb6c9fe11cfc427fb75b92759fc5d3d11401d13fa"
+  },
+  "browserVerified": false,
+  "humanArtValidated": false,
+  "canonCertified": false,
+  "campaignApplied": false,
+  "presentationLabels": {
+    "language": "français",
+    "internalEnumsUnchanged": true,
+    "nativeArtifactsUnchanged": true,
+    "checkedSnapshot": "source-patient-carried.save.json",
+    "examples": [
+      "État actuel : porté",
+      "Vue actuelle · surface fissurée",
+      "Vue actuelle · surface intacte",
+      "immobilisée"
+    ]
+  }
+}

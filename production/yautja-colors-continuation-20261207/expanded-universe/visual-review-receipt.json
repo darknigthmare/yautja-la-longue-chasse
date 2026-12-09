@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-12-07",
+  "reviewer": "coding-agent-visual-inspection",
+  "humanArtApproval": false,
+  "palettes": 74,
+  "samples": 209,
+  "extraPigmentEntries": 650,
+  "uniqueHexInThisContinuation": 1250,
+  "references": 27,
+  "bodyExpandedReferences": 21,
+  "originalsVerified": 30,
+  "localMaskImages": 62,
+  "storedPatchImages": 147,
+  "storedPatchBytes": 274997,
+  "validation": {
+    "nodeTests": {
+      "passed": 9,
+      "failed": 0,
+      "command": "node --test tests/yautja-expanded-universe-colors.test.mjs"
+    },
+    "pythonTests": {
+      "passed": 3,
+      "failed": 0,
+      "command": "python tests/test_yautja_expanded_universe_colors.py"
+    },
+    "generation": {
+      "status": "PASS",
+      "originalsVerified": 30,
+      "changedDuringRun": []
+    }
+  },
+  "sha256": {
+    "app/game/data/yautjaExpandedUniverseColorContinuation.json": "f268017bee1788f3d922b02c15eeb2d171f666d111edcd044b9adfa45c934234",
+    "production/yautja-colors-continuation-20261207/expanded-universe/source-manifest.json": "48b25535dce1780e902af81eed1e960ab64b1098ad8d5a7b31844a69b243ebce",
+    "production/yautja-colors-continuation-20261207/expanded-universe/sampling-receipt.json": "4c23b48ddfc3a71fcc7ce60dd0ff6f23aea31ccd608609dc985eb83e1296184c"
+  }
+}

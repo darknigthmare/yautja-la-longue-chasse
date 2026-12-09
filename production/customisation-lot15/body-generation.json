@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-05",
+  "lot": "customisation-lot15",
+  "baseline": "7105ad78ee799b075302bf3aed244d45dcf533cb",
+  "tool": "image_gen.imagegen",
+  "mode": "built-in",
+  "attempts": 2,
+  "successful": 0,
+  "blocked": 2,
+  "retainedNativeAssets": 0,
+  "priorBlockedSubjectsRetried": false,
+  "localPixelEdits": false,
+  "manifestMutated": false,
+  "summary": "Both distinct source-guided requests were rejected by the image service at output moderation. No native image was returned, no request was reformulated or retried, and neither study was added to the runtime catalogue.",
+  "requests": [
+    {
+      "referenceId": "viking",
+      "studyId": "viking-phg-equipped-lot15",
+      "bodyMorphId": "super",
+      "buildId": "balanced",
+      "profileIds": [],
+      "phgReferenceIds": [
+        "viking"
+      ],
+      "matchWithoutProfile": false,
+      "sourcePage": "https://headhoppersstudios.artstation.com/projects/8eDXPw",
+      "sourceImage": "https://cdnb.artstation.com/p/assets/images/images/034/874/927/large/hex-hoppers-studios-predatorviking-tex-2.jpg?1613485814",
+      "localReference": "/tmp/lot15-body-sources/hex-hoppers-studios-predatorviking-tex-2.jpg",
+      "sourceSha256": "dabfb853d7e9c6eadb3000dc2c9e86d5265d3ccc2cc28672196fa5cda4c3567c",
+      "sourceWidth": 1920,
+      "sourceHeight": 1168,
+      "exactFigure": "Right figure, near-frontal three-quarter, both feet visible at different heights, both fists raised.",
+      "sourceReview": "Complete helmet ornaments, hands, wrist blades and feet. Preserve raised-leg pose; remove only background/stone base. The other figure is a rear view and must not be composited into this output. No battle axe is held.",
+      "supportingReferencesInspected": [
+        "/tmp/lot15-body-sources/hex-hoppers-studios-predatorviking-tex-1.jpg",
+        "/tmp/lot15-body-sources/hex-hoppers-studios-predatorviking-tex-3.jpg",
+        "/tmp/lot15-body-sources/hex-hoppers-studios-predatorviking-tex-4.jpg"
+      ],
+      "prompt": "Use case: background-extraction with identity preservation.\nAsset type: one individual full-body equipped character study for a game reference panel, on true transparent background.\nInput image 1 is the complete final game-resolution Viking Predator plate published by Head Hoppers Studios for Predator: Hunting Grounds. It contains two views. Use ONLY THE FIGURE ON THE RIGHT as the exact subject and camera/pose guide. The figure on the left is not part of the output.\nPrimary request: produce exactly one isolated, complete Viking Predator in the same near-frontal three-quarter pose as that right-hand figure: both fists raised outward, the anatomical left knee raised and the two feet at their original different heights. Keep the source silhouette, head-to-body proportions, body breadth, limb lengths, hands, claws and visible limb overlaps. Do not straighten or repose him.\nKeep his complete engraved metal Viking biomask with both tall curled helmet ornaments, long ornamented dreadlocks, shoulder skull and asymmetric shoulder armor, crossed leather chest straps over exposed alien skin and netting, engraved plates, chain-mail and fur panels, belt, thigh wraps, greaves, foot wraps, and the original wrist equipment and visible wrist blades. Match their locations, count, colors, shapes and wear to this exact right-hand source figure. Keep the blue studio rim illumination only as it appears on the material surfaces.\nBackground: genuine RGBA transparency outside the character. Exclude the rock pedestal, studio background, cast ground shadow, captions, logos and the other character. The lifted foot must keep its source pose after the pedestal is omitted; do not reconstruct another stance.\nComposition: a single centered portrait-format sprite with the entire top of both helmet ornaments, outward wrist blades, both fists, dreadlock ends and both feet comfortably inside the canvas. Leave clear transparent breathing room around all extremities, especially above the helmet and below the lowest foot; do not crop or add a frame.\nConstraints: preserve the visible equipped PHG Viking identity and source angle only. No added battle axe, shield or handheld weapon. No human sweater, shirt, trousers or invented costume. No mixing with Jotun, other Predator editions or concept art. No extra limbs, duplicate character, mirrored alternate view, scenery, lettering or watermark. This is a fixed source-guided art study, not a new rig or animation.",
+      "toolArguments": {
+        "prompt": "Use case: background-extraction with identity preservation.\nAsset type: one individual full-body equipped character study for a game reference panel, on true transparent background.\nInput image 1 is the complete final game-resolution Viking Predator plate published by Head Hoppers Studios for Predator: Hunting Grounds. It contains two views. Use ONLY THE FIGURE ON THE RIGHT as the exact subject and camera/pose guide. The figure on the left is not part of the output.\nPrimary request: produce exactly one isolated, complete Viking Predator in the same near-frontal three-quarter pose as that right-hand figure: both fists raised outward, the anatomical left knee raised and the two feet at their original different heights. Keep the source silhouette, head-to-body proportions, body breadth, limb lengths, hands, claws and visible limb overlaps. Do not straighten or repose him.\nKeep his complete engraved metal Viking biomask with both tall curled helmet ornaments, long ornamented dreadlocks, shoulder skull and asymmetric shoulder armor, crossed leather chest straps over exposed alien skin and netting, engraved plates, chain-mail and fur panels, belt, thigh wraps, greaves, foot wraps, and the original wrist equipment and visible wrist blades. Match their locations, count, colors, shapes and wear to this exact right-hand source figure. Keep the blue studio rim illumination only as it appears on the material surfaces.\nBackground: genuine RGBA transparency outside the character. Exclude the rock pedestal, studio background, cast ground shadow, captions, logos and the other character. The lifted foot must keep its source pose after the pedestal is omitted; do not reconstruct another stance.\nComposition: a single centered portrait-format sprite with the entire top of both helmet ornaments, outward wrist blades, both fists, dreadlock ends and both feet comfortably inside the canvas. Leave clear transparent breathing room around all extremities, especially above the helmet and below the lowest foot; do not crop or add a frame.\nConstraints: preserve the visible equipped PHG Viking identity and source angle only. No added battle axe, shield or handheld weapon. No human sweater, shirt, trousers or invented costume. No mixing with Jotun, other Predator editions or concept art. No extra limbs, duplicate character, mirrored alternate view, scenery, lettering or watermark. This is a fixed source-guided art study, not a new rig or animation.",
+        "referenced_image_paths": [
+          "/tmp/lot15-body-sources/hex-hoppers-studios-predatorviking-tex-2.jpg"
+        ],
+        "transparent_background": true
+      },
+      "result": "blocked-no-image",
+      "errorCode": "moderation_blocked",
+      "moderationStage": "output",
+      "categories": [
+        "other"
+      ],
+      "requestId": "d8d853df-92d7-4d3a-90d8-0b06548c3ba4",
+      "rawError": "image generation failed: http 400 Bad Request: Some(\"{\\n  \\\"error\\\": {\\n    \\\"message\\\": \\\"Your request was rejected by the safety system. If you believe this is an error, contact us at help.openai.com and include the request ID d8d853df-92d7-4d3a-90d8-0b06548c3ba4.\\\",\\n    \\\"type\\\": \\\"image_generation_user_error\\\",\\n    \\\"param\\\": null,\\n    \\\"code\\\": \\\"moderation_blocked\\\",\\n    \\\"moderation_details\\\": {\\n      \\\"moderation_stage\\\": \\\"output\\\",\\n      \\\"categories\\\": [\\n        \\\"other\\\"\\n      ]\\n    }\\n  }\\n}\")",
+      "attempts": 1,
+      "retried": false,
+      "nativeOutput": null,
+      "runtimeAsset": null
+    },
+    {
+      "referenceId": "exiled",
+      "studyId": "exiled-phg-equipped-lot15",
+      "bodyMorphId": "classic",
+      "buildId": "balanced",
+      "profileIds": [],
+      "phgReferenceIds": [
+        "exiled"
+      ],
+      "matchWithoutProfile": false,
+      "sourcePage": "https://headhoppersstudios.artstation.com/projects/QXxAl8",
+      "sourceImage": "https://cdna.artstation.com/p/assets/images/images/062/053/822/large/hex-hoppers-studios-predatortiki-tex-1.jpg?1682259767",
+      "localReference": "/tmp/lot15-body-sources/hex-hoppers-studios-predatortiki-tex-1.jpg",
+      "sourceSha256": "17a350f4ced029b45b398c388cc05f5c8da2f6a56d02adc90935cf8b7b19436f",
+      "sourceWidth": 1920,
+      "sourceHeight": 1168,
+      "exactFigure": "Left figure, near-frontal equipped pose, right wrist raised across upper chest, left arm lowered outward.",
+      "sourceReview": "Complete mask, dreadlocks, chest/waist armor, skull trophy, both hands, wrist blades and clawed feet. Warm wood/bone equipment is documented. No Hook war club is held.",
+      "supportingReferencesInspected": [
+        "/tmp/lot15-body-sources/hex-hoppers-studios-predatortiki-tex-2.jpg",
+        "/tmp/lot15-body-sources/hex-hoppers-studios-predatortiki-tex-3.jpg"
+      ],
+      "prompt": "Use case: background-extraction with identity preservation.\nAsset type: one individual full-body equipped character study for a game reference panel, on true transparent background.\nInput image 1 is the complete final game-resolution Exiled Predator plate published by Head Hoppers Studios for Predator: Hunting Grounds. It contains two views. Use ONLY THE FIGURE ON THE LEFT as the exact subject and camera/pose guide. The figure on the right is not part of the output.\nPrimary request: produce exactly one isolated, complete equipped Exiled Predator in the same near-frontal source pose. Keep the anatomical right forearm raised diagonally across the upper chest with its visible wrist blades, the left arm lowered outward, and the source position of both feet. Preserve the head-to-body proportions, lean waist, shoulder width, limb lengths, hand pose, feet and all visible limb overlaps. Do not rotate or repose him.\nKeep his complete tall carved wooden biomask with the flat crest and projecting tusk-like ornaments, dark predlocks and their wraps, asymmetric wood-and-bone shoulder armor, segmented carved chest armor over visible alien skin and body net, skulls and bones around the belt, the long central animal-skull trophy, hanging fur and carved waist panels, asymmetric wrist equipment, the exact visible wrist-blade count and arrangement, carved knee and shin guards, and strapped clawed feet. Follow the exact source palette of warm aged wood, weathered bone, dark metal, cords and skin. Do not simplify the exposed netting into a fabric shirt.\nBackground: genuine RGBA transparency outside the character. Exclude the black studio backdrop, ground shadow, captions, logos and the other character. Preserve the original material lighting without a new halo or glow.\nComposition: a single centered portrait-format sprite, complete from the highest mask ornament to the lowest toe, with all extended blades, dreadlock ends, fingers and both feet comfortably inside the canvas. Leave clear transparent breathing room around every extremity; do not crop or add a frame.\nConstraints: preserve only this equipped PHG Exiled identity, edition and visible angle. No Hook war club, handheld weapon or added equipment absent from the source pose. No human sweater, shirt, trousers or invented costume. No mixing with other Predator characters, concepts or unseen rear views. No extra limbs, duplicate character, mirrored alternate view, scenery, lettering or watermark. This is a fixed source-guided art study, not a new rig or animation.",
+      "toolArguments": {
+        "prompt": "Use case: background-extraction with identity preservation.\nAsset type: one individual full-body equipped character study for a game reference panel, on true transparent background.\nInput image 1 is the complete final game-resolution Exiled Predator plate published by Head Hoppers Studios for Predator: Hunting Grounds. It contains two views. Use ONLY THE FIGURE ON THE LEFT as the exact subject and camera/pose guide. The figure on the right is not part of the output.\nPrimary request: produce exactly one isolated, complete equipped Exiled Predator in the same near-frontal source pose. Keep the anatomical right forearm raised diagonally across the upper chest with its visible wrist blades, the left arm lowered outward, and the source position of both feet. Preserve the head-to-body proportions, lean waist, shoulder width, limb lengths, hand pose, feet and all visible limb overlaps. Do not rotate or repose him.\nKeep his complete tall carved wooden biomask with the flat crest and projecting tusk-like ornaments, dark predlocks and their wraps, asymmetric wood-and-bone shoulder armor, segmented carved chest armor over visible alien skin and body net, skulls and bones around the belt, the long central animal-skull trophy, hanging fur and carved waist panels, asymmetric wrist equipment, the exact visible wrist-blade count and arrangement, carved knee and shin guards, and strapped clawed feet. Follow the exact source palette of warm aged wood, weathered bone, dark metal, cords and skin. Do not simplify the exposed netting into a fabric shirt.\nBackground: genuine RGBA transparency outside the character. Exclude the black studio backdrop, ground shadow, captions, logos and the other character. Preserve the original material lighting without a new halo or glow.\nComposition: a single centered portrait-format sprite, complete from the highest mask ornament to the lowest toe, with all extended blades, dreadlock ends, fingers and both feet comfortably inside the canvas. Leave clear transparent breathing room around every extremity; do not crop or add a frame.\nConstraints: preserve only this equipped PHG Exiled identity, edition and visible angle. No Hook war club, handheld weapon or added equipment absent from the source pose. No human sweater, shirt, trousers or invented costume. No mixing with other Predator characters, concepts or unseen rear views. No extra limbs, duplicate character, mirrored alternate view, scenery, lettering or watermark. This is a fixed source-guided art study, not a new rig or animation.",
+        "referenced_image_paths": [
+          "/tmp/lot15-body-sources/hex-hoppers-studios-predatortiki-tex-1.jpg"
+        ],
+        "transparent_background": true
+      },
+      "result": "blocked-no-image",
+      "errorCode": "moderation_blocked",
+      "moderationStage": "output",
+      "categories": [
+        "other"
+      ],
+      "requestId": "cae6241e-20e5-4f10-a622-8b7fcc6ca938",
+      "rawError": "image generation failed: http 400 Bad Request: Some(\"{\\n  \\\"error\\\": {\\n    \\\"message\\\": \\\"Your request was rejected by the safety system. If you believe this is an error, contact us at help.openai.com and include the request ID cae6241e-20e5-4f10-a622-8b7fcc6ca938.\\\",\\n    \\\"type\\\": \\\"image_generation_user_error\\\",\\n    \\\"param\\\": null,\\n    \\\"code\\\": \\\"moderation_blocked\\\",\\n    \\\"moderation_details\\\": {\\n      \\\"moderation_stage\\\": \\\"output\\\",\\n      \\\"categories\\\": [\\n        \\\"other\\\"\\n      ]\\n    }\\n  }\\n}\")",
+      "attempts": 1,
+      "retried": false,
+      "nativeOutput": null,
+      "runtimeAsset": null
+    }
+  ]
+}

@@ -1,12 +1,12 @@
 import {normalizeFieldStashesV112,type FieldStashEntryV112} from "./fieldStashV112.ts";
-import { anatomyPartV112, makeAnatomySpecimenV112 } from "./anatomyHarvestV112.ts";
+import { anatomyPartV112, anatomyPartEligibleV112, makeAnatomySpecimenV112 } from "./anatomyHarvestV112.ts";
 import type { FieldSpecimenV112 } from "./harvestInventoryV112";
 import { CARCASS_HANG_DROP_V112 } from "./carcassSupportsV112.ts";
 /** Original gameplay rules based on the user's Rites of the Hunt brief.
  * Numeric durations, fear, honor and eligibility are game adaptation, not canon.
  * The caller supplies real defeated actors, supports, line of sight and clock.
  * No inventory, rank, trophy or account state is granted by this module. */
-export const HUNT_RITE_ACTIONS_V77 = ['analyze','mark','flay','hang','carry','drop','harvest-hide','harvest-tissue','harvest-bone','leave','erase'] as const;
+export const HUNT_RITE_ACTIONS_V77 = ['analyze','mark','flay','hang','carry','drop','harvest-hide','harvest-tissue','harvest-bone','harvest-skull','leave','erase'] as const;
 export type HuntRiteActionV77 = typeof HUNT_RITE_ACTIONS_V77[number];
 export interface RitePointV77 { readonly x:number; readonly y:number }
 export interface RitePreyProofV77 extends RitePointV77 {
@@ -15,6 +15,8 @@ export interface RitePreyProofV77 extends RitePointV77 {
   readonly kind:'human'|'beast'|'yautja'; readonly worthy:boolean;
   readonly protectedPrey:boolean; readonly defeatedAt:number;
   readonly integrity?:number; readonly massKg?:number;
+  /** Another hunter's recorded take; an analysis does not transfer ownership. */
+  readonly claimedBy?:string;
 }
 export interface RiteSupportV77 extends RitePointV77 {
   readonly id:string; readonly suitable:boolean; readonly maximumMass:number;
@@ -30,6 +32,9 @@ export interface RiteCorpseV77 {
   /** Fear at the actual discovery time; older runtime traces only caused eight. */
   witnessFear?:number[];
   integrity?:number; massKg?:number; hung?:boolean;
+  claimedBy?:string;
+  /** Cosmetic simulation timestamp; absent in legacy checkpoints. No reward authority. */
+  suspendedAtV270?:number;
 }
 export interface RiteOperationV77 {
   corpseId:string; action:HuntRiteActionV77; elapsed:number;
@@ -56,7 +61,7 @@ export interface RiteLiveContextV77 {
   readonly worksiteReachable?:(corpse:RiteWorksiteTargetV77)=>boolean;
 }
 export interface RiteResultV77 { state:RitesOfHuntV77; accepted:boolean; message:string }
-export const RITE_DURATIONS_V77:Readonly<Record<HuntRiteActionV77,number>>={analyze:1.4,mark:1,flay:3.2,hang:2.5,carry:0,drop:0,'harvest-hide':3.8,'harvest-tissue':2.6,'harvest-bone':3.4,leave:0,erase:1.8};
+export const RITE_DURATIONS_V77:Readonly<Record<HuntRiteActionV77,number>>={analyze:1.4,mark:1,flay:3.2,hang:2.5,carry:0,drop:0,'harvest-hide':3.8,'harvest-tissue':2.6,'harvest-bone':3.4,'harvest-skull':4.2,leave:0,erase:1.8};
 /** One clock contract for rules, UI and visual work motion. Anatomy owns its
  * species-specific duration; only actual tool work is slowed by tool wear. */
 export function riteOperationSecondsV77(action:HuntRiteActionV77,sourceEnemyId:string,toolWorkMultiplier=1):number {
@@ -81,12 +86,13 @@ function owned(state:RitesOfHuntV77,context:RiteLiveContextV77){
  * preserve all work and witnesses, rather than creating another reward source. */
 export function registerRitePreyV77(state:RitesOfHuntV77,proof:RitePreyProofV77,context:RiteLiveContextV77):RiteResultV77 {
   if(!owned(state,context)||!proof.defeated||!proof.active||proof.health!==0||!point(proof)||!idValid(proof.id)||!idValid(proof.sourceEnemyId)
-    ||!idValid(proof.label)||!finite(proof.defeatedAt)||proof.defeatedAt<0||!context.prey.some(p=>p===proof))
+    ||!idValid(proof.label)||proof.claimedBy!==undefined&&!idValid(proof.claimedBy)||!finite(proof.defeatedAt)||proof.defeatedAt<0||!context.prey.some(p=>p===proof))
     return result(state,false,'Seule une proie réellement vaincue dans cette chasse laisse une trace.');
   if(state.corpses.some(c=>c.id===proof.id))return result(state,false,'Cette proie est déjà conservée.');
   if(state.corpses.length>=128)return result(state,false,'Le registre de cette chasse est plein ; aucune prise n’est effacée.');
   const corpse:RiteCorpseV77={id:proof.id,sourceEnemyId:proof.sourceEnemyId,label:proof.label,kind:proof.kind,x:proof.x,y:proof.y,
-    worthy:proof.worthy,protectedPrey:proof.protectedPrey,defeatedAt:proof.defeatedAt,analyzed:false,marked:false,flayed:false,erased:false,supportId:null,hangingAt:null,witnesses:[],witnessFear:[],integrity:proof.integrity??100,massKg:proof.massKg??70,hung:false};
+    worthy:proof.worthy,protectedPrey:proof.protectedPrey,defeatedAt:proof.defeatedAt,analyzed:false,marked:false,flayed:false,erased:false,supportId:null,hangingAt:null,witnesses:[],witnessFear:[],integrity:proof.integrity??100,massKg:proof.massKg??70,hung:false,
+    ...(proof.claimedBy?{claimedBy:proof.claimedBy}:{})};
   return result({...state,elapsed:Math.max(state.elapsed,proof.defeatedAt),corpses:[...state.corpses,corpse]},true,'Trace de chasse conservée ; aucun trophée encore prélevé.');
 }
 export function nearbyRiteCorpsesV77(state:RitesOfHuntV77,actor:RitePointV77):RiteCorpseV77[] {
@@ -115,7 +121,11 @@ export function riteWorksiteLockedReasonV77(corpse:RitePointV77,
 export function ritePhysicalActionLockedReasonV77(state:Pick<RitesOfHuntV77,'carryingCorpseId'>,
   corpse:RiteWorksiteTargetV77,action:HuntRiteActionV77,
   context:Pick<RiteLiveContextV77,'grounded'|'climbing'|'worksiteBlocked'|'worksiteReachable'>):string|null {
-  if(!['flay','hang','carry'].includes(action)&&!action.startsWith('harvest-'))return null;
+  // Observation needs a clear view; marking and removing a trace need the same
+  // physical access as the other work. Releasing a carried body stays possible.
+  if(action==='leave'||action==='drop')return null;
+  if(action==='analyze')return context.worksiteBlocked?.(corpse)===true
+    ? 'Un obstacle masque la proie : rejoins son côté du passage pour l’analyser.' : null;
   const worksite=riteWorksiteLockedReasonV77(corpse,context);
   if(worksite)return worksite;
   if((action==='flay'||action.startsWith('harvest-'))&&state.carryingCorpseId)
@@ -124,12 +134,17 @@ export function ritePhysicalActionLockedReasonV77(state:Pick<RitesOfHuntV77,'car
     return 'Approche davantage la proie pour travailler à portée de l’outil.';
   return null;
 }
+export function riteClaimLockedReasonV18(corpse:Pick<RiteCorpseV77,'claimedBy'>,action:HuntRiteActionV77):string|null {
+  return corpse.claimedBy&&action!=='analyze'&&action!=='leave'
+    ? 'Cette prise revient à un compagnon. Aucun partage n’a été convenu.' : null;
+}
 export function startHuntRiteV77(state:RitesOfHuntV77,corpseId:string,action:HuntRiteActionV77,context:RiteLiveContextV77,
   options:{supportId?:string;confirmDishonor?:boolean}={}):RiteResultV77 {
   const corpse=state.corpses.find(c=>c.id===corpseId),proof=context.prey.find(p=>p.id===corpseId);
   if(!owned(state,context)||state.operation||!HUNT_RITE_ACTIONS_V77.includes(action)||!corpse||corpse.erased||!proof?.defeated||proof.health!==0
+    ||corpse.claimedBy!==proof.claimedBy
     ||distance(corpse,context.actor)>88)return result(state,false,'Approche la proie vaincue et termine le geste précédent.');
-  const physicalReason=ritePhysicalActionLockedReasonV77(state,corpse,action,context);
+  const physicalReason=riteClaimLockedReasonV18(corpse,action)??ritePhysicalActionLockedReasonV77(state,corpse,action,context);
   if(physicalReason)return result(state,false,physicalReason);
   if(corpse.supportId&&['hang','carry','flay'].includes(action))return result(state,false,'La proie est suspendue ; aucun second corps ne peut être créé.');
   if(action==='drop'){
@@ -150,13 +165,16 @@ export function startHuntRiteV77(state:RitesOfHuntV77,corpseId:string,action:Hun
   if((action==='flay'||action==='hang')&&(corpse.protectedPrey||!corpse.worthy)&&!options.confirmDishonor)
     return result(state,false,'Proie indigne ou protégée : confirme explicitement la violation du Code.');
   const part=anatomyPartV112(corpse.sourceEnemyId,action);
+  if(part&&!anatomyPartEligibleV112(part,corpse)||action==='harvest-skull'&&
+    (!part||!proof.active||proof.sourceEnemyId!==corpse.sourceEnemyId||!anatomyPartEligibleV112(part,proof)))
+    return result(state,false,'Ce prélèvement est réservé à une proie humaine combattante digne et non protégée.');
   if(action.startsWith('harvest-')&&(!part||!context.flayingToolOwned||part.requiresFlay&&!corpse.flayed||
     state.carryingCorpseId||context.grounded===false||context.climbing===true||state.completedEventIds.includes(action+':'+corpse.id)))
     return result(state,false,'Partie absente, déjà prélevée ou geste indisponible : outil, appui et préparation nécessaires.');
   const specimen=part?makeAnatomySpecimenV112(state.runId,corpse.id,corpse.sourceEnemyId,action,corpse.integrity??100,corpse.analyzed):null;
   if(specimen&&context.acceptSpecimen?.(specimen)!==true)return result(state,false,'Emport plein ; la partie reste sur le corps. Dépose une prise avant de recommencer.');
   const support=options.supportId?context.supports.find(s=>s.id===options.supportId):null;
-  if(action==='hang'&&(!corpse.flayed||state.carryingCorpseId!==corpse.id||!support?.suitable||support.maximumMass<(corpse.massKg??70)||state.corpses.some(c=>c.id!==corpse.id&&c.supportId===support.id)||distance(support,context.actor)>180||corpse.y-support.y<90||context.grounded===false||context.climbing===true))
+  if(action==='hang'&&(!corpse.flayed||state.carryingCorpseId!==corpse.id||!support?.suitable||support.maximumMass<(corpse.massKg??70)||state.corpses.some(c=>!c.erased&&c.id!==corpse.id&&c.supportId===support.id)||distance(support,context.actor)>180||corpse.y-support.y<90||context.grounded===false||context.climbing===true))
     return result(state,false,'La suspension exige un rite terminé et un véritable appui élevé à portée.');
   return result({...state,operation:{corpseId,action,elapsed:0,startHealth:context.health,supportId:action==='hang'?support!.id:null,
     confirmedDishonor:options.confirmDishonor===true}},true,'Le geste prend du temps ; la chasse continue autour de toi.');
@@ -170,35 +188,50 @@ export function stepHuntRiteV77(state:RitesOfHuntV77,delta:number,context:RiteLi
   if(!state.operation)return result(next,false,'Aucun geste en cours.');
   const operation=state.operation,corpse=state.corpses.find(c=>c.id===operation.corpseId),proof=context.prey.find(p=>p.id===operation.corpseId);
   const support=operation.supportId?context.supports.find(s=>s.id===operation.supportId):null;
-  const physicalReason=corpse?ritePhysicalActionLockedReasonV77(state,corpse,operation.action,context):null;
+  const physicalReason=corpse?riteClaimLockedReasonV18(corpse,operation.action)??ritePhysicalActionLockedReasonV77(state,corpse,operation.action,context):null;
   if(physicalReason)return result({...next,operation:null},false,'Rite interrompu : '+physicalReason+' Aucun prélèvement ni usure.');
   if(!corpse||corpse.erased||!proof?.defeated||proof.health!==0||context.health<operation.startHealth||distance(corpse,context.actor)>88
+    ||corpse.claimedBy!==proof.claimedBy
     ||(['flay','hang'].includes(operation.action)||operation.action.startsWith('harvest-'))&&(context.grounded===false||context.climbing===true)
     ||(operation.action==='flay'||operation.action.startsWith('harvest-'))&&!context.flayingToolOwned
     ||operation.action==='hang'&&(!support?.suitable||support.maximumMass<(corpse.massKg??70)||state.carryingCorpseId!==corpse.id||
-      distance(support,context.actor)>180||state.corpses.some(c=>c.id!==corpse.id&&c.supportId===support.id)))
+      distance(support,context.actor)>180||state.corpses.some(c=>!c.erased&&c.id!==corpse.id&&c.supportId===support.id)))
     return result({...next,operation:null},false,'Rite interrompu : aucune completion, aucune récompense.');
+  const livePart=anatomyPartV112(corpse.sourceEnemyId,operation.action);
+  if(operation.action==='harvest-skull'&&(!livePart||!proof.active||proof.sourceEnemyId!==corpse.sourceEnemyId||
+    !anatomyPartEligibleV112(livePart,corpse)||!anatomyPartEligibleV112(livePart,proof)))
+    return result({...next,operation:null},false,'Rite interrompu : cette proie ne permet pas ce prélèvement. Aucun prélèvement ni usure.');
   const duration=riteOperationSecondsV77(operation.action,corpse.sourceEnemyId);
   const actualDuration=riteOperationSecondsV77(operation.action,corpse.sourceEnemyId,context.toolWorkMultiplier);
   const elapsed=operation.elapsed+delta/(actualDuration/duration);
   if(elapsed+1e-9<duration)return result({...next,operation:{...operation,elapsed}},false,'Geste en cours.');
   const eventId=operation.action+':'+corpse.id;
-  if(state.completedEventIds.includes(eventId))return result({...next,operation:null},false,'Geste déjà confirmé.');
+  const alreadyCompleted=state.completedEventIds.includes(eventId);
+  // A vanished support can release an already staged body. Hauling that same
+  // body onto a valid socket is physical work again, not a second ritual claim.
+  // Admission and every work tick above still require the carried real corpse.
+  if(alreadyCompleted&&operation.action!=='hang')return result({...next,operation:null},false,'Geste déjà confirmé.');
   const changed={...corpse,witnesses:[...corpse.witnesses],witnessFear:[...(corpse.witnessFear??corpse.witnesses.map(()=>8))]};
   if(operation.action==='analyze')changed.analyzed=true;
   if(operation.action==='mark')changed.marked=true;
   if(operation.action==='flay')changed.flayed=true;
-  if(operation.action==='erase')changed.erased=true;
-  if(operation.action==='hang'){changed.supportId=support!.id;changed.hangingAt={x:support!.x,y:support!.y};changed.x=support!.x;changed.y=support!.y+CARCASS_HANG_DROP_V112;changed.hung=true;}
+  if(operation.action==='erase'){
+    changed.erased=true;
+    // The historical hang keeps its receipt and witnesses. Removing the body
+    // releases the present socket instead of leaving an invisible occupant.
+    if(changed.supportId)changed.hung=true;
+    changed.supportId=null;changed.hangingAt=null;
+  }
+  if(operation.action==='hang'){changed.supportId=support!.id;changed.hangingAt={x:support!.x,y:support!.y};changed.x=support!.x;changed.y=support!.y+CARCASS_HANG_DROP_V112;changed.hung=true;changed.suspendedAtV270=next.elapsed;}
   const part=anatomyPartV112(corpse.sourceEnemyId,operation.action);
   const specimen=part?makeAnatomySpecimenV112(state.runId,corpse.id,corpse.sourceEnemyId,operation.action,corpse.integrity??100,corpse.analyzed):null;
   if(operation.action.startsWith('harvest-')&&(!specimen||context.acceptSpecimen?.(specimen)!==true))
     return result({...next,operation:null},false,'Emport changé : partie conservée sur la carcasse, aucun coût ni prélèvement.');
   const specimensV112=specimen?[...(state.specimensV112??[]),specimen]:(state.specimensV112??[]);
-  const violation=(operation.action==='flay'||operation.action==='hang')&&(corpse.protectedPrey||!corpse.worthy);
+  const violation=!alreadyCompleted&&(operation.action==='flay'||operation.action==='hang')&&(corpse.protectedPrey||!corpse.worthy);
   const honorDelta=state.honorDelta+(violation?-15:0);
-  return result({...next,operation:null,honorDelta,specimensV112,carryingCorpseId:operation.action==='hang'||operation.action==='erase'&&state.carryingCorpseId===corpse.id?null:state.carryingCorpseId??null,corpses:state.corpses.map(c=>c.id===changed.id?changed:c),completedEventIds:[...state.completedEventIds,eventId]},true,
-    violation?'Violation du Code enregistrée ; aucun rang ou butin accordé.':'Geste inscrit dans la trace de cette chasse.');
+  return result({...next,operation:null,honorDelta,specimensV112,carryingCorpseId:operation.action==='hang'||operation.action==='erase'&&state.carryingCorpseId===corpse.id?null:state.carryingCorpseId??null,corpses:state.corpses.map(c=>c.id===changed.id?changed:c),completedEventIds:alreadyCompleted?state.completedEventIds:[...state.completedEventIds,eventId]},true,
+    alreadyCompleted?'Carcasse raccrochée ; la trace du rite reste conservée.':violation?'Violation du Code enregistrée ; aucun rang ou butin accordé.':'Geste inscrit dans la trace de cette chasse.');
 }
 export function discoverHuntRiteV77(state:RitesOfHuntV77,corpseId:string,witness:{id:string;kind:RitePreyProofV77['kind'];position:RitePointV77;alive:boolean;lineOfSight:boolean},
   context:RiteLiveContextV77):RiteResultV77 {
@@ -222,10 +255,12 @@ export function normalizeRitesOfHuntV77(raw:unknown,runId:string,missionId:strin
     ||!Array.isArray(s.completedEventIds)||s.completedEventIds.length>1024||s.completedEventIds.some(id=>typeof id!=='string'||id.length>256)
     ||new Set(s.completedEventIds).size!==s.completedEventIds.length)return null;
   for(const c of s.corpses){if(!c||!point(c)||!idValid(c.id)||!idValid(c.sourceEnemyId)||!idValid(c.label)||!['human','beast','yautja'].includes(c.kind)
+    ||c.claimedBy!==undefined&&(!idValid(c.claimedBy)||c.marked||c.flayed||c.erased||c.hung||!!c.supportId||s.carryingCorpseId===c.id)
     ||!finite(c.defeatedAt)||c.defeatedAt<0||c.defeatedAt>s.elapsed||['worthy','protectedPrey','analyzed','marked','flayed','erased'].some(k=>typeof c[k as keyof RiteCorpseV77]!=='boolean')
     ||!Array.isArray(c.witnesses)||c.witnesses.length>64||c.witnesses.some(id=>!idValid(id))||new Set(c.witnesses).size!==c.witnesses.length
     ||c.witnessFear!==undefined&&(!Array.isArray(c.witnessFear)||c.witnessFear.length!==c.witnesses.length||c.witnessFear.some(value=>value!==8&&value!==20&&value!==35||value===20&&!c.flayed||value===35&&!c.supportId&&!c.hung))
     ||c.integrity!==undefined&&(!finite(c.integrity)||c.integrity<0||c.integrity>100)||c.massKg!==undefined&&(!finite(c.massKg)||c.massKg<12||c.massKg>300)||c.hung!==undefined&&typeof c.hung!=='boolean'
+    ||c.suspendedAtV270!==undefined&&(!finite(c.suspendedAtV270)||c.suspendedAtV270<0||c.suspendedAtV270>s.elapsed||!c.hung)
     ||c.supportId!==null&&!idValid(c.supportId)||c.hangingAt!==null&&!point(c.hangingAt)||!!c.supportId!==!!c.hangingAt||c.supportId&&!c.flayed)return null;}
   if(new Set(s.corpses.map(c=>c.id)).size!==s.corpses.length)return null;
   if(s.specimensV112!==undefined&&(!Array.isArray(s.specimensV112)||s.specimensV112.length>384||s.specimensV112.some(i=>!i||typeof i!=='object'||!idValid(i.id))||new Set(s.specimensV112.map(i=>i.id)).size!==s.specimensV112.length))return null;
@@ -241,10 +276,26 @@ export function normalizeRitesOfHuntV77(raw:unknown,runId:string,missionId:strin
     const corpse=s.corpses.find(c=>s.runId+':'+c.id===item.sourceId);
     const part=corpse?anatomyPartV112(corpse.sourceEnemyId,'harvest-'+item.partId):null;
     const expected=corpse&&part?makeAnatomySpecimenV112(s.runId,corpse.id,corpse.sourceEnemyId,part.action,corpse.integrity??100,corpse.analyzed):null;
-    if(!expected||Object.keys(expected).some(key=>item[key as keyof FieldSpecimenV112]!==expected[key as keyof FieldSpecimenV112])||part?.requiresFlay&&!corpse?.flayed)return null;
+    if(!expected||!part||!corpse||corpse.claimedBy||!anatomyPartEligibleV112(part,corpse)||Object.keys(expected).some(key=>item[key as keyof FieldSpecimenV112]!==expected[key as keyof FieldSpecimenV112])||part.requiresFlay&&!corpse.flayed)return null;
   }
   if(s.operation!==null){const o=s.operation;if(!o||!idValid(o.corpseId)||!s.corpses.some(c=>c.id===o.corpseId)||!HUNT_RITE_ACTIONS_V77.includes(o.action)
+    ||riteClaimLockedReasonV18(s.corpses.find(c=>c.id===o.corpseId)!,o.action)!==null
     ||['leave','carry','drop'].includes(o.action)||!finite(o.elapsed)||o.elapsed<0||o.elapsed>=riteOperationSecondsV77(o.action,s.corpses.find(c=>c.id===o.corpseId)!.sourceEnemyId)||!finite(o.startHealth)||o.startHealth<=0
-    ||typeof o.confirmedDishonor!=='boolean'||o.supportId!==null&&!idValid(o.supportId)||o.action==='hang'&&!o.supportId||o.action!=='hang'&&o.supportId!==null)return null;}
-  return JSON.parse(JSON.stringify(s)) as RitesOfHuntV77;
+    ||typeof o.confirmedDishonor!=='boolean'||o.supportId!==null&&!idValid(o.supportId)||o.action==='hang'&&!o.supportId||o.action!=='hang'&&o.supportId!==null)return null;
+    if(o.action==='harvest-skull'){
+      const corpse=s.corpses.find(c=>c.id===o.corpseId)!,part=anatomyPartV112(corpse.sourceEnemyId,o.action);
+      if(!part||!anatomyPartEligibleV112(part,corpse)||corpse.erased||s.carryingCorpseId||s.completedEventIds.includes(o.action+':'+corpse.id))return null;
+    }
+  }
+  const restored=JSON.parse(JSON.stringify(s)) as RitesOfHuntV77;
+  // Only after every identity/receipt/shape check above: an admitted older
+  // attachment proves the historic hang even when its optional flag is absent.
+  // Preserve that fact before the real socket can disappear, without inferring
+  // fresh motion/blood timestamps or manufacturing a receipt from the flag.
+  for(const corpse of restored.corpses)if(corpse.supportId){
+    corpse.hung=true;
+    // Older valid saves could also retain their physical attachment after erase.
+    if(corpse.erased){corpse.supportId=null;corpse.hangingAt=null;}
+  }
+  return restored;
 }

@@ -1,0 +1,829 @@
+[
+  {
+    "id": "ref01-comic-blue-dreads",
+    "targets": [
+      {
+        "slot": "mask",
+        "before": [
+          0.3,
+          -0.015,
+          0.4,
+          0.22
+        ],
+        "after": [
+          0.33,
+          -0.01,
+          0.34,
+          0.21
+        ]
+      },
+      {
+        "slot": "dreads",
+        "before": [
+          0.16,
+          0.01,
+          0.68,
+          0.39
+        ],
+        "after": [
+          0.2,
+          0.005,
+          0.6,
+          0.36
+        ]
+      },
+      {
+        "slot": "belt",
+        "before": null,
+        "after": [
+          0.25,
+          0.43,
+          0.5,
+          0.29
+        ]
+      }
+    ],
+    "zOverrides": {}
+  },
+  {
+    "id": "ref02-heavy-twin-cannon",
+    "targets": [
+      {
+        "slot": "dreads",
+        "before": null,
+        "after": [
+          0.27,
+          0.025,
+          0.46,
+          0.25
+        ]
+      },
+      {
+        "slot": "chest",
+        "before": null,
+        "after": [
+          0.25,
+          0.17,
+          0.5,
+          0.29
+        ]
+      },
+      {
+        "slot": "thigh-armor-back",
+        "before": null,
+        "after": [
+          0.19,
+          0.46,
+          0.23,
+          0.265
+        ]
+      },
+      {
+        "slot": "thigh-armor-front",
+        "before": null,
+        "after": [
+          0.58,
+          0.46,
+          0.23,
+          0.265
+        ]
+      },
+      {
+        "slot": "greave-back",
+        "before": null,
+        "after": [
+          0.17,
+          0.715,
+          0.24,
+          0.22
+        ]
+      },
+      {
+        "slot": "greave-front",
+        "before": null,
+        "after": [
+          0.59,
+          0.715,
+          0.24,
+          0.22
+        ]
+      }
+    ],
+    "zOverrides": {
+      "dreads": 39
+    }
+  },
+  {
+    "id": "ref03-crimson-horned-mask",
+    "targets": [
+      {
+        "slot": "mask",
+        "before": [
+          0.32,
+          -0.03,
+          0.36,
+          0.225
+        ],
+        "after": [
+          0.33,
+          -0.02,
+          0.34,
+          0.215
+        ]
+      },
+      {
+        "slot": "dreads",
+        "before": null,
+        "after": [
+          0.26,
+          0.005,
+          0.48,
+          0.27
+        ]
+      },
+      {
+        "slot": "thigh-armor-back",
+        "before": null,
+        "after": [
+          0.2,
+          0.48,
+          0.21,
+          0.245
+        ]
+      },
+      {
+        "slot": "thigh-armor-front",
+        "before": null,
+        "after": [
+          0.59,
+          0.48,
+          0.21,
+          0.245
+        ]
+      },
+      {
+        "slot": "greave-back",
+        "before": null,
+        "after": [
+          0.18,
+          0.71,
+          0.24,
+          0.23
+        ]
+      },
+      {
+        "slot": "greave-front",
+        "before": null,
+        "after": [
+          0.58,
+          0.71,
+          0.24,
+          0.23
+        ]
+      }
+    ],
+    "zOverrides": {}
+  },
+  {
+    "id": "ref04-grayscale-heavy",
+    "targets": [
+      {
+        "slot": "mask",
+        "before": null,
+        "after": [
+          0.35,
+          0.005,
+          0.3,
+          0.16
+        ]
+      },
+      {
+        "slot": "dreads",
+        "before": null,
+        "after": [
+          0.27,
+          0.02,
+          0.46,
+          0.23
+        ]
+      },
+      {
+        "slot": "chest",
+        "before": null,
+        "after": [
+          0.26,
+          0.135,
+          0.48,
+          0.31
+        ]
+      },
+      {
+        "slot": "shoulder-back",
+        "before": null,
+        "after": [
+          0.12,
+          0.175,
+          0.25,
+          0.15
+        ]
+      },
+      {
+        "slot": "shoulder-front",
+        "before": null,
+        "after": [
+          0.63,
+          0.175,
+          0.25,
+          0.15
+        ]
+      },
+      {
+        "slot": "belt",
+        "before": null,
+        "after": [
+          0.25,
+          0.43,
+          0.5,
+          0.21
+        ]
+      },
+      {
+        "slot": "thigh-armor-back",
+        "before": null,
+        "after": [
+          0.19,
+          0.44,
+          0.23,
+          0.23
+        ]
+      },
+      {
+        "slot": "thigh-armor-front",
+        "before": null,
+        "after": [
+          0.58,
+          0.44,
+          0.23,
+          0.23
+        ]
+      },
+      {
+        "slot": "knee-back",
+        "before": null,
+        "after": [
+          0.205,
+          0.655,
+          0.2,
+          0.1
+        ]
+      },
+      {
+        "slot": "knee-front",
+        "before": null,
+        "after": [
+          0.595,
+          0.655,
+          0.2,
+          0.1
+        ]
+      },
+      {
+        "slot": "greave-back",
+        "before": null,
+        "after": [
+          0.18,
+          0.725,
+          0.24,
+          0.21
+        ]
+      },
+      {
+        "slot": "greave-front",
+        "before": null,
+        "after": [
+          0.58,
+          0.725,
+          0.24,
+          0.21
+        ]
+      }
+    ],
+    "zOverrides": {}
+  },
+  {
+    "id": "ref05-gold-mask-jungle",
+    "targets": [
+      {
+        "slot": "mask",
+        "before": null,
+        "after": [
+          0.36,
+          0.01,
+          0.28,
+          0.16
+        ]
+      },
+      {
+        "slot": "chest",
+        "before": null,
+        "after": [
+          0.26,
+          0.175,
+          0.48,
+          0.255
+        ]
+      },
+      {
+        "slot": "belt",
+        "before": null,
+        "after": [
+          0.25,
+          0.415,
+          0.5,
+          0.27
+        ]
+      },
+      {
+        "slot": "greave-back",
+        "before": null,
+        "after": [
+          0.185,
+          0.665,
+          0.23,
+          0.27
+        ]
+      },
+      {
+        "slot": "greave-front",
+        "before": null,
+        "after": [
+          0.585,
+          0.665,
+          0.23,
+          0.27
+        ]
+      }
+    ],
+    "zOverrides": {}
+  },
+  {
+    "id": "ref06-dual-red-discs",
+    "targets": [
+      {
+        "slot": "mask",
+        "before": null,
+        "after": [
+          0.36,
+          0.01,
+          0.28,
+          0.18
+        ]
+      },
+      {
+        "slot": "dreads",
+        "before": [
+          0.17,
+          0.005,
+          0.66,
+          0.42
+        ],
+        "after": [
+          0.24,
+          0.015,
+          0.52,
+          0.39
+        ]
+      },
+      {
+        "slot": "belt",
+        "before": [
+          0.22,
+          0.415,
+          0.56,
+          0.47
+        ],
+        "after": [
+          0.24,
+          0.405,
+          0.52,
+          0.43
+        ]
+      },
+      {
+        "slot": "greave-back",
+        "before": null,
+        "after": [
+          0.19,
+          0.68,
+          0.22,
+          0.25
+        ]
+      },
+      {
+        "slot": "greave-front",
+        "before": null,
+        "after": [
+          0.59,
+          0.68,
+          0.22,
+          0.25
+        ]
+      }
+    ],
+    "zOverrides": {}
+  },
+  {
+    "id": "ref06-polearm-partner",
+    "targets": [
+      {
+        "slot": "mask",
+        "before": null,
+        "after": [
+          0.36,
+          0.01,
+          0.28,
+          0.18
+        ]
+      },
+      {
+        "slot": "dreads",
+        "before": null,
+        "after": [
+          0.27,
+          0.005,
+          0.46,
+          0.3
+        ]
+      },
+      {
+        "slot": "chest",
+        "before": null,
+        "after": [
+          0.28,
+          0.165,
+          0.44,
+          0.27
+        ]
+      },
+      {
+        "slot": "belt",
+        "before": null,
+        "after": [
+          0.27,
+          0.415,
+          0.46,
+          0.3
+        ]
+      },
+      {
+        "slot": "thigh-armor-back",
+        "before": null,
+        "after": [
+          0.2,
+          0.48,
+          0.21,
+          0.24
+        ]
+      },
+      {
+        "slot": "thigh-armor-front",
+        "before": null,
+        "after": [
+          0.59,
+          0.48,
+          0.21,
+          0.24
+        ]
+      },
+      {
+        "slot": "greave-back",
+        "before": null,
+        "after": [
+          0.18,
+          0.7,
+          0.24,
+          0.24
+        ]
+      },
+      {
+        "slot": "greave-front",
+        "before": null,
+        "after": [
+          0.58,
+          0.7,
+          0.24,
+          0.24
+        ]
+      }
+    ],
+    "zOverrides": {}
+  },
+  {
+    "id": "ref09-black-harness-hunter",
+    "targets": [
+      {
+        "slot": "mask",
+        "before": null,
+        "after": [
+          0.37,
+          0.005,
+          0.26,
+          0.135
+        ]
+      },
+      {
+        "slot": "dreads",
+        "before": [
+          0.23,
+          0.005,
+          0.54,
+          0.39
+        ],
+        "after": [
+          0.26,
+          0.015,
+          0.48,
+          0.325
+        ]
+      },
+      {
+        "slot": "chest",
+        "before": null,
+        "after": [
+          0.28,
+          0.17,
+          0.44,
+          0.255
+        ]
+      },
+      {
+        "slot": "belt",
+        "before": null,
+        "after": [
+          0.27,
+          0.405,
+          0.46,
+          0.27
+        ]
+      },
+      {
+        "slot": "greave-back",
+        "before": null,
+        "after": [
+          0.18,
+          0.74,
+          0.24,
+          0.2
+        ]
+      },
+      {
+        "slot": "greave-front",
+        "before": null,
+        "after": [
+          0.58,
+          0.74,
+          0.24,
+          0.2
+        ]
+      }
+    ],
+    "zOverrides": {}
+  },
+  {
+    "id": "ref10-heavy-cannon-statue",
+    "targets": [
+      {
+        "slot": "dreads",
+        "before": [
+          0.2,
+          0.015,
+          0.6,
+          0.34
+        ],
+        "after": [
+          0.22,
+          0.035,
+          0.56,
+          0.3
+        ]
+      },
+      {
+        "slot": "chest",
+        "before": null,
+        "after": [
+          0.29,
+          0.175,
+          0.42,
+          0.26
+        ]
+      },
+      {
+        "slot": "shoulder-back",
+        "before": null,
+        "after": [
+          0.16,
+          0.19,
+          0.18,
+          0.12
+        ]
+      },
+      {
+        "slot": "shoulder-front",
+        "before": null,
+        "after": [
+          0.64,
+          0.18,
+          0.26,
+          0.16
+        ]
+      },
+      {
+        "slot": "gauntlet-back",
+        "before": null,
+        "after": [
+          0.035,
+          0.37,
+          0.17,
+          0.16
+        ]
+      },
+      {
+        "slot": "gauntlet-front",
+        "before": null,
+        "after": [
+          0.795,
+          0.37,
+          0.17,
+          0.16
+        ]
+      },
+      {
+        "slot": "belt",
+        "before": [
+          0.23,
+          0.425,
+          0.54,
+          0.11
+        ],
+        "after": [
+          0.27,
+          0.425,
+          0.46,
+          0.095
+        ]
+      },
+      {
+        "slot": "loincloth",
+        "before": [
+          0.3,
+          0.49,
+          0.4,
+          0.34
+        ],
+        "after": [
+          0.32,
+          0.49,
+          0.36,
+          0.33
+        ]
+      },
+      {
+        "slot": "thigh-armor-back",
+        "before": null,
+        "after": [
+          0.2,
+          0.5,
+          0.2,
+          0.22
+        ]
+      },
+      {
+        "slot": "thigh-armor-front",
+        "before": null,
+        "after": [
+          0.6,
+          0.5,
+          0.2,
+          0.22
+        ]
+      },
+      {
+        "slot": "greave-back",
+        "before": null,
+        "after": [
+          0.195,
+          0.74,
+          0.21,
+          0.2
+        ]
+      },
+      {
+        "slot": "greave-front",
+        "before": null,
+        "after": [
+          0.595,
+          0.74,
+          0.21,
+          0.2
+        ]
+      },
+      {
+        "slot": "foot-armor-back",
+        "before": null,
+        "after": [
+          0.11,
+          0.925,
+          0.26,
+          0.075
+        ]
+      },
+      {
+        "slot": "foot-armor-front",
+        "before": null,
+        "after": [
+          0.63,
+          0.925,
+          0.26,
+          0.075
+        ]
+      }
+    ],
+    "chestPolygon": [
+      [
+        1040,
+        233
+      ],
+      [
+        1083,
+        233
+      ],
+      [
+        1086,
+        257
+      ],
+      [
+        1097,
+        272
+      ],
+      [
+        1115,
+        280
+      ],
+      [
+        1143,
+        277
+      ],
+      [
+        1158,
+        264
+      ],
+      [
+        1169,
+        242
+      ],
+      [
+        1173,
+        233
+      ],
+      [
+        1228,
+        233
+      ],
+      [
+        1212,
+        282
+      ],
+      [
+        1176,
+        307
+      ],
+      [
+        1152,
+        329
+      ],
+      [
+        1124,
+        352
+      ],
+      [
+        1098,
+        380
+      ],
+      [
+        1083,
+        408
+      ],
+      [
+        1068,
+        435
+      ],
+      [
+        1040,
+        440
+      ]
+    ],
+    "zOverrides": {
+      "dreads": 39
+    }
+  }
+]

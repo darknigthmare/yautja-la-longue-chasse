@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "id": "wolf-shuriken-avpr",
+  "revision": 2,
+  "sourceImage": "exec-6e9a385c-0995-462b-9a2f-98e263a6904e.png",
+  "master": "generated/wolf-shuriken-avpr.png",
+  "previousMaster": "qa/continuation/rejected/wolf-shuriken-v1-filled-arms.png",
+  "status": "generated-unvalidated",
+  "prompt": "Edit the first image, the complete orthographic 2D game sprite of Wolf Predator's six-bladed shuriken from Aliens vs Predator: Requiem. The second image is the authoritative close photograph of the Hot Toys MMS443 prop geometry. Keep the first image's complete silhouette, front orthographic projection, orientation, six curved blade positions, central hub, three bronze inset areas, offset loop handle, exact canvas framing and relative scale as closely as possible. Correct only the structural geometry and materials that differ from the photograph: each of the six narrow radial arms / blade roots has a true open triangular framework with small metal struts and a clearly visible circular hinge pin, not a solid embossed dark panel. Faithfully copy the openwork seen around all six hinges in the photograph, translating it into the same flat orthographic view. Every opening through the metal must be fully transparent alpha; do not paint the fabric, a black fill, dark glass, grey triangles or fake shadow into the openings. Keep the outer arm edges, all six hinge centers and blade roots in the same locations as the first image so existing animation partitions can be retained. Preserve the two open areas inside the offset handle. Use the photographed cool silver metal and bronze insets with restrained fine surface wear, without invented dense filigree. Crisp native edges, readable thin struts, no cast shadow, no glow, no floating particles or red/green chromatic speckles. Entire weapon visible with generous transparent padding at every blade tip. Deliver one complete assembled sprite only, no labels, no layout sheet and no separate duplicate parts. Transparent background, with genuine transparent openings through each radial support.",
+  "reason": "La V1 remplaçait les ajours des six bras par des panneaux métalliques pleins. La V2 rétablit douze cavités transparentes (deux par bras), en plus des deux de la poignée, d'après la photo MMS443.",
+  "reference": "research/continuation-references/wolf-wix-detail-1.jpg",
+  "sha256": "cf34306e2f34d24f2ef2a6c3d2e7a4c381d04c6f5d8ea5dd03f304f647410182",
+  "note": "La génération a modifié légèrement les pivots et contours. Les découpes doivent être recalibrées sur cette V2 ; aucune identité pixel à pixel avec la V1 n'est revendiquée."
+}

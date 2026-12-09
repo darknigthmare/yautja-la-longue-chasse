@@ -1,0 +1,124 @@
+{
+  "schema": "predator-1987-environment-raster-qa/1",
+  "createdOn": "2026-12-07",
+  "checks": [
+    {
+      "id": "recon-photographs",
+      "command": [
+        "python",
+        "/workspace/scratch/f267b197b658/guides/create-game-assets/scripts/asset_report.py",
+        "dlc/predator-1987/v0.4.0/assets/recon-photographs.png",
+        "--expect-size",
+        "1536x1024",
+        "--require-alpha",
+        "--json"
+      ],
+      "exitCode": 0,
+      "result": {
+        "ok": true,
+        "assets": [
+          {
+            "path": "dlc/predator-1987/v0.4.0/assets/recon-photographs.png",
+            "format": "PNG",
+            "mode": "RGBA",
+            "width": 1536,
+            "height": 1024,
+            "bytes": 2163013,
+            "color_count": ">65535",
+            "has_alpha": true,
+            "alpha_min": 0,
+            "alpha_max": 254,
+            "transparent_pixels": 862049,
+            "content_bounds": [
+              0,
+              33,
+              1494,
+              1024
+            ],
+            "problems": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "briefing-hanging-cable",
+      "command": [
+        "python",
+        "/workspace/scratch/f267b197b658/guides/create-game-assets/scripts/asset_report.py",
+        "dlc/predator-1987/v0.4.0/assets/briefing-hanging-cable.png",
+        "--expect-size",
+        "1024x1536",
+        "--require-alpha",
+        "--json"
+      ],
+      "exitCode": 0,
+      "result": {
+        "ok": true,
+        "assets": [
+          {
+            "path": "dlc/predator-1987/v0.4.0/assets/briefing-hanging-cable.png",
+            "format": "PNG",
+            "mode": "RGBA",
+            "width": 1024,
+            "height": 1536,
+            "bytes": 717651,
+            "color_count": 10971,
+            "has_alpha": true,
+            "alpha_min": 0,
+            "alpha_max": 254,
+            "transparent_pixels": 1546945,
+            "content_bounds": [
+              81,
+              45,
+              908,
+              1444
+            ],
+            "problems": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "camp-storage-crates-stack",
+      "command": [
+        "python",
+        "/workspace/scratch/f267b197b658/guides/create-game-assets/scripts/asset_report.py",
+        "dlc/predator-1987/v0.4.0/assets/camp-storage-crates-stack.png",
+        "--expect-size",
+        "1774x887",
+        "--require-alpha",
+        "--json"
+      ],
+      "exitCode": 0,
+      "result": {
+        "ok": true,
+        "assets": [
+          {
+            "path": "dlc/predator-1987/v0.4.0/assets/camp-storage-crates-stack.png",
+            "format": "PNG",
+            "mode": "RGBA",
+            "width": 1774,
+            "height": 887,
+            "bytes": 1638683,
+            "color_count": 43993,
+            "has_alpha": true,
+            "alpha_min": 0,
+            "alpha_max": 255,
+            "transparent_pixels": 646288,
+            "content_bounds": [
+              0,
+              0,
+              1738,
+              887
+            ],
+            "problems": []
+          }
+        ]
+      }
+    }
+  ],
+  "ok": true,
+  "humanValidated": false,
+  "canonical1to1Validated": false,
+  "scope": "Technical PNG dimensions and real transparency only. No human approval or in-game behavior claim."
+}

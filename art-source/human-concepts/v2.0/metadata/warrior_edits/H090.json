@@ -1,0 +1,18 @@
+{
+  "id": "H090",
+  "generated_source": "/workspace/scratch/6ac184d37189/generated_images/exec-75beb33d-c145-4682-b24a-3450423b6374.png",
+  "prompt": "Use case: precise-object-edit with identity preservation. Edit target is image 1, the full-body studio photograph of fictional adult Thabo Mokoena, Durban, 2013; image 2 is his matching portrait and exact facial identity reference. Change only his empty lowered hand at image right: place one credible ordinary 2013 black service semiautomatic pistol in that hand, arm relaxed alongside his thigh, muzzle directed down, index finger straight outside the trigger guard. This is a neutral armed character roster photograph, not an action scene. Absolutely preserve his exact face, short hair, beard, age, build, burgundy T-shirt, necklace, blue rope over shoulder held by his other hand, elbow and knee pads, climbing harness, trousers, boots, plain olive-grey studio background, photographic light and full head-to-toes framing. Keep both feet completely inside frame with original margin. No additional straps on chest, no armor, no extra weapon, no text or collage. Only adapt the lowered hand to naturally hold the pistol; the portrait identity and all upper-body clothes must remain unchanged.",
+  "references": [
+    "recovered_warriors/extracted_v1/full_body/H090_full_body.png",
+    "recovered_warriors/extracted_v1/portraits/H090_portrait.png"
+  ],
+  "visual_check": "Vue générée inspectée : pistolet clairement visible tenu bas, visage et coiffure identiques, corde et tenue conservées, cadrage complet tête-pieds.",
+  "dimensions": [
+    1024,
+    1536
+  ],
+  "final_path": "/workspace/scratch/6ac184d37189/output/human_warriors/full_body/H090_full_body.png",
+  "sha256": "0d40ded23e3959ce787f4f053064539d9e9b14f4ace3f59f2614399d9ed44514",
+  "mode": "built-in image_gen; precise-object-edit with identity reference",
+  "portrait_preserved": true
+}

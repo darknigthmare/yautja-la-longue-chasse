@@ -1,0 +1,6 @@
+locator.fill: Timeout 15000ms exceeded.
+Call log:
+[2m  - waiting for locator('[data-isles-room-name]')[22m
+
+    at /tmp/yautja-phg-v275-worktree/scripts/qa-isles-three-cost-v274.mjs:172:85
+{"status":"DIAGNOSTIC_INCOMPLETE","caseName":"v276-before-visible","three":{"samples":0,"passes":{"refraction":{"count":0,"stagesMs":{},"shadowCalls":{"count":0,"min":null,"median":null,"p95":null,"max":null,"mean":null,"total":0},"shadowTriangles":{"count":0,"min":null,"median":null,"p95":null,"max":null,"mean":null,"total":0},"totalCalls":{"count":0,"min":null,"median":null,"p95":null,"max":null,"mean":null,"total":0},"totalTriangles":{"count":0,"min":null,"median":null,"p95":null,"max":null,"mean":null,"total":0},"glByPhaseAndMethod":[]},"main":{"count":0,"stagesMs":{},"shadowCalls":{"count":0,"min":null,"median":null,"p95":null,"max":null,"mean":null,"total":0},"shadowTriangles":{"count":0,"min":null,"median":null,"p95":null,"max":null,"mean":null,"total":0},"totalCalls":{"count":0,"min":null,"median":null,"p95":null,"max":null,"mean":null,"total":0},"totalTriangles":{"count":0,"min":null,"median":null,"p95":null,"max":null,"mean":null,"total":0},"glByPhaseAndMethod":[]}},"intraFrameShadowPairs":[]},"errors":0,"warnings":0,"output":"/tmp/yautja-phg-v275-worktree/production/phg-mimicry-arsenal-20261209/v276/isles/three-before-visible"}

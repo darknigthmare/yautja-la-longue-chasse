@@ -1,0 +1,71 @@
+{
+  "reports": {
+    "cockpit": {
+      "report": "/workspace/scratch/aa39d8a4009a/qa-rescue-recovery-validation/browser-cockpit/report.json",
+      "passed": true,
+      "checks": 8,
+      "captures": 4,
+      "sources": 27,
+      "mismatches": []
+    },
+    "passage": {
+      "report": "/workspace/scratch/aa39d8a4009a/qa-rescue-recovery-validation/browser-passage/report.json",
+      "passed": true,
+      "checks": 8,
+      "captures": 7,
+      "sources": 32,
+      "mismatches": []
+    },
+    "intervention": {
+      "report": "/workspace/scratch/aa39d8a4009a/qa-rescue-recovery-validation/browser-intervention/report.json",
+      "passed": true,
+      "checks": 4,
+      "captures": 5,
+      "sources": 19,
+      "mismatches": []
+    },
+    "transport": {
+      "report": "/workspace/scratch/aa39d8a4009a/qa-rescue-recovery-validation/browser-transport/report.json",
+      "passed": true,
+      "checks": 5,
+      "captures": 6,
+      "sources": 24,
+      "mismatches": []
+    },
+    "recovery": {
+      "report": "/workspace/scratch/aa39d8a4009a/qa-rescue-recovery-browser/report.json",
+      "passed": true,
+      "checks": 9,
+      "captures": 9,
+      "sources": 40,
+      "mismatches": []
+    }
+  },
+  "groups": 34,
+  "captures": 31,
+  "individualSourceHashes": 142,
+  "distinctSourceFiles": 66,
+  "recoveryDurationMs": 84013,
+  "resourceSamples": 12,
+  "rendererHeapMiB": {
+    "min": 21.27,
+    "max": 71.54
+  },
+  "nodeRSSMiB": {
+    "min": 610.49,
+    "max": 641.72
+  },
+  "hostAvailableMiB": {
+    "min": 3011.76,
+    "max": 4782.82
+  },
+  "recoveryErrors": {
+    "pageErrors": 0,
+    "consoleErrors": 0,
+    "requestErrors": 0,
+    "httpErrors": 0,
+    "missingAssets": 0,
+    "rendererCrashes": 0
+  },
+  "recoveryScriptSha256": "7e9b8403a28256eb53302ea687514dfa958c00f44e9ca5998b0f61971d5beee5"
+}

@@ -1,0 +1,123 @@
+name: V180-V186 Yautja official parts, anatomy and build preview
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "app/game/hunterOfficialVariantsV181.ts"
+      - "app/game/hunterOfficialAdditionsV182.ts"
+      - "app/game/hunterOfficialAdditionsV183.ts"
+      - "app/game/hunterOfficialAdditionsV184.ts"
+      - "app/game/hunterOfficialAdditionsV185.ts"
+      - "app/game/hunterOfficialAdditionsV186.ts"
+      - "app/game/hunterMorphologyProfilesV186.ts"
+      - "app/game/hunterRigBodyBuildV186.ts"
+      - "app/game/HunterRigPreview.tsx"
+      - "app/game/hunterMorphologyProfilesV185.ts"
+      - "app/game/HunterLookBasics.module.css"
+      - "app/game/hunterOfficialAssembliesV184.ts"
+      - "app/game/hunterOfficialAssembliesV183.ts"
+      - "app/game/HunterOfficialAssemblyPickerV183.tsx"
+      - "app/game/HunterOfficialVariantArchiveV181.tsx"
+      - "app/game/HunterOfficialVariantArchiveV181.module.css"
+      - "app/game/GameClient.tsx"
+      - "app/game/save.ts"
+      - "app/game/types.ts"
+      - "app/game/hunterCustomizationV180.ts"
+      - "app/game/HunterLookBasics.tsx"
+      - "app/game/hunterLookAppearance.ts"
+      - "app/game/HunterRearInspectionV180.tsx"
+      - "tests/hunter-customization-v180.test.mjs"
+      - "tests/hunter-official-variants-v181.test.mjs"
+      - "tests/hunter-official-additions-v182.test.mjs"
+      - "tests/hunter-official-additions-v183.test.mjs"
+      - "tests/hunter-official-additions-v184.test.mjs"
+      - "tests/hunter-morphology-v185.test.mjs"
+      - "tests/hunter-morphology-v186.test.mjs"
+      - "docs/customisation-yautja-v186-*"
+      - "docs/customisation-yautja-v185-*"
+      - "docs/customisation-yautja-v184-*"
+      - "tests/hunter-official-assemblies-v183.test.mjs"
+      - "docs/customisation-yautja-v183-*"
+      - "docs/customisation-yautja-v182-*"
+      - "docs/customisation-yautja-v181-*"
+      - ".github/workflows/hunter-official-customization-v181.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  source-save-and-customizer:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - name: Checkout V180-V186 subsystem (without heavy art corpus)
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /app/game/
+            /public/game/assets/v15/trophies/manifest.json
+            /public/game/customisation/biomasks/archives/neca-viper-series-12/b-rig.png
+            /tests/hunter-official-variants-v181.test.mjs
+            /tests/hunter-official-additions-v182.test.mjs
+            /tests/hunter-official-additions-v183.test.mjs
+            /tests/hunter-official-additions-v184.test.mjs
+            /tests/hunter-morphology-v185.test.mjs
+            /tests/hunter-morphology-v186.test.mjs
+            /tests/hunter-official-assemblies-v183.test.mjs
+            /tests/hunter-customization-v180.test.mjs
+            /tests/hunter-look-basics.test.mjs
+            /docs/customisation-yautja-v181-references.md
+            /docs/customisation-yautja-v181-source-inventory.csv
+            /docs/customisation-yautja-v184-official-gaps.md
+            /docs/customisation-yautja-v184-confirmed-gaps.csv
+            /docs/customisation-yautja-v185-neca-morphologie.md
+            /docs/customisation-yautja-v186-new-parts.csv
+            /docs/customisation-yautja-v185-morphology-profiles.csv
+            /docs/customisation-yautja-v185-art-angle-backlog.csv
+            /package.json
+            /package-lock.json
+            /eslint.config.mjs
+            /tsconfig.json
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22.13.0"
+          cache: npm
+      - name: Install exact locked dependencies
+        run: npm ci --no-audit --no-fund
+      - name: V180-V186 targeted save and reference tests
+        run: |
+          node --experimental-strip-types --test --test-concurrency=1 \
+            tests/hunter-look-basics.test.mjs \
+            tests/hunter-customization-v180.test.mjs \
+            tests/hunter-official-variants-v181.test.mjs \
+            tests/hunter-official-additions-v182.test.mjs \
+            tests/hunter-official-additions-v183.test.mjs \
+            tests/hunter-official-assemblies-v183.test.mjs \
+            tests/hunter-official-additions-v184.test.mjs \
+            tests/hunter-morphology-v185.test.mjs \
+            tests/hunter-morphology-v186.test.mjs
+      - name: Lint modified V180-V186 modules
+        run: |
+          npx eslint \
+            app/game/hunterCustomizationV180.ts \
+            app/game/hunterOfficialVariantsV181.ts \
+            app/game/hunterOfficialAdditionsV182.ts \
+            app/game/hunterOfficialAdditionsV183.ts \
+            app/game/hunterOfficialAssembliesV183.ts \
+            app/game/hunterOfficialAdditionsV184.ts \
+            app/game/hunterOfficialAdditionsV185.ts \
+            app/game/hunterMorphologyProfilesV185.ts \
+            app/game/hunterMorphologyProfilesV186.ts \
+            app/game/hunterOfficialAdditionsV186.ts \
+            app/game/hunterRigBodyBuildV186.ts \
+            app/game/hunterOfficialAssembliesV184.ts \
+            app/game/HunterOfficialAssemblyPickerV183.tsx \
+            app/game/HunterLookBasics.tsx \
+            app/game/HunterOfficialVariantArchiveV181.tsx \
+            app/game/HunterRearInspectionV180.tsx \
+            app/game/hunterLookAppearance.ts

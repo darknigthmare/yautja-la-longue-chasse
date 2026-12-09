@@ -1,0 +1,12 @@
+{
+  "result": "victory",
+  "time": 65.26666666666553,
+  "returned": 5,
+  "lost": 0,
+  "checkpoints": 7,
+  "shots": [
+    0,
+    0
+  ],
+  "out": "/workspace/scratch/53960599b34b/yautja/docs/qa/clan-war-rts-v242/native-rts11.json"
+}

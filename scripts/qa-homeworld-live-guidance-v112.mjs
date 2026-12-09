@@ -32,7 +32,7 @@ import './app/game/systems/homeworldPublicPlacesMountV112';import Map from './ap
 const f=window.__liveGuidanceFixtureV112;
 function Harness(){const[s,setSave]=useState(f.save),[o,setOrigin]=useState(f.origin),[open,setOpen]=useState(true),[paused,setPaused]=useState(false);
 return <main><button onClick={()=>setOrigin(f.nextOrigin)}>Publier le pas suivant · fixture</button><button onClick={()=>setPaused(true)}>Suspendre le parent · fixture</button><button onClick={()=>setSave(f.foreign)}>Changer de propriétaire · fixture</button><output data-fixture-body-v112={o.actor.x+':'+o.actor.y}/><section style={{position:'relative',height:'calc(100dvh - 90px)'}}><Map save={s} {...o} open={open} routeSuspended={paused} targetId={f.targetId} onOpenChange={setOpen}/></section></main>;}createRoot(document.getElementById('root')).render(<Harness/>);`;
-const bundle=await build({stdin:{contents,resolveDir:root,loader:'tsx'},bundle:true,write:false,outdir:'/tmp/v112-live-guidance-build',format:'esm',platform:'browser',jsx:'automatic',define:{'process.env.NODE_ENV':'"production"'},logLevel:'silent'});
+const bundle=await build({external:['/game/*'],stdin:{contents,resolveDir:root,loader:'tsx'},bundle:true,write:false,outdir:'/tmp/v112-live-guidance-build',format:'esm',platform:'browser',jsx:'automatic',define:{'process.env.NODE_ENV':'"production"'},logLevel:'silent'});
 const worker=await build({entryPoints:[path.join(root,'app/game/homeworldRouteWorkerV112.ts')],bundle:true,write:false,format:'esm',platform:'browser',logLevel:'silent'});
 const js=bundle.outputFiles.find(row=>row.path.endsWith('.js')).contents,css=bundle.outputFiles.find(row=>row.path.endsWith('.css'))?.contents??'';
 const server=http.createServer((request,response)=>{

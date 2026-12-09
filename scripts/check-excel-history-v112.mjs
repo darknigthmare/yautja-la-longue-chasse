@@ -11,6 +11,8 @@ import os from 'node:os';
 import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 import {fileURLToPath, pathToFileURL} from 'node:url';
+import {initializePrivateHistoricalGit20261203,materializeHistoricalDocuments20261203,verifyHistoricalDocuments20261203,installHistoricalContextDependencies20261203,primeHistoricalSourceFiles20261203,executeHistoricalNodeCommand20261203} from './lib/historical-document-context-20261203.mjs';
+import {assertNoExternalGitPathOverrides,historicalGitEnvironment} from './lib/historical-git.mjs';
 
 export const SOURCE_COMMIT_V112 = 'dff1f6734284891b5a24238f890070616a8325cc';
 export const FROZEN_V110_BLOB_V112 = '1b3c83e56e43601b63dc07aa1af1d2ff2abc286c';
@@ -94,7 +96,7 @@ const REPOSITORY = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '.
 export const gitBlobHashV112 = bytes => createHash('sha1').update('blob ' + bytes.length + '\0').update(bytes).digest('hex');
 const sha256 = bytes => createHash('sha256').update(bytes).digest('hex');
 const local = file => typeof file === 'string' && file.length > 0 && !path.isAbsolute(file) && !file.includes('\\') && !file.includes('\0') && file.split('/').every(part => part && part !== '.' && part !== '..');
-const git = (root, args, timeout = 30000) => execFileSync('git', args, {cwd: root, timeout, maxBuffer: 4 * 1024 * 1024, stdio: ['ignore', 'pipe', 'pipe']});
+const git = (root, args, timeout = 30000) => execFileSync('git', args, {cwd: root, timeout, env: historicalGitEnvironment(), maxBuffer: 4 * 1024 * 1024, stdio: ['ignore', 'pipe', 'pipe']});
 
 export async function verifyFrozenInputsV112(root, freeze) {
   assert.ok(Array.isArray(freeze.entries) && freeze.files === freeze.entries.length);
@@ -123,17 +125,6 @@ export async function restorePinnedSourceV112(root, row, readSource) {
   if (stat) await fs.chmod(target, 0o644);
   await fs.writeFile(target, bytes, {mode: 0o444});
   await fs.chmod(target, 0o444);
-}
-
-async function ensureSourceCommit(root) {
-  try {git(root, ['cat-file', '-e', SOURCE_COMMIT_V112 + '^{commit}']); return;}
-  catch { /* A shallow CI checkout may omit its base commit. */ }
-  const remote = git(root, ['remote', 'get-url', 'origin']).toString('utf8').trim();
-  assert.ok(/^(?:https:\/\/github\.com\/|git@github\.com:|ssh:\/\/git@github\.com\/)darknigthmare\/yautja-la-longue-chasse(?:\.git)?$/.test(remote),
-    'Historical fetch requires the original repository origin');
-  // Read-only, single-commit fetch. Never fetch the full multi-gigabyte history.
-  git(root, ['-c', 'protocol.file.allow=never', 'fetch', '--filter=blob:none', '--no-tags', '--depth=1', 'origin', SOURCE_COMMIT_V112], 45000);
-  git(root, ['cat-file', '-e', SOURCE_COMMIT_V112 + '^{commit}']);
 }
 
 async function pruneNewAppFiles(root, allowed) {
@@ -180,7 +171,7 @@ export async function restoreChangedFrozenSourceV112(root, freeze, readSource) {
 
 /** Build a source-only copy; old XLSX files and reports are never rewritten. */
 export async function prepareHistoricalV110V112(repository = REPOSITORY) {
-  await ensureSourceCommit(repository);
+  assertNoExternalGitPathOverrides();
   const freezeBytes = await fs.readFile(path.join(repository, 'docs/v110-runtime-freeze.json'));
   assert.equal(gitBlobHashV112(freezeBytes), FROZEN_V110_BLOB_V112, 'Published V110 freeze changed');
   const freeze = JSON.parse(freezeBytes);
@@ -193,28 +184,33 @@ export async function prepareHistoricalV110V112(repository = REPOSITORY) {
       if (await fs.stat(source).catch(() => null)) await fs.cp(source, path.join(root, directory), {recursive: true});
     }
     for (const entry of await fs.readdir(repository, {withFileTypes: true})) {
-      if (entry.isFile()) await fs.copyFile(path.join(repository, entry.name), path.join(root, entry.name));
+      if (entry.isFile() && entry.name !== '.git') await fs.copyFile(path.join(repository, entry.name), path.join(root, entry.name));
     }
-    for (const directory of ['public', 'art-source', 'docs', '.openai', 'node_modules']) {
+    for (const directory of ['public', 'art-source', '.openai']) {
       await fs.symlink(path.join(repository, directory), path.join(root, directory), 'dir');
     }
+    const sourceGit=await initializePrivateHistoricalGit20261203({root,repository,sourceCommit:SOURCE_COMMIT_V112});
+    const historicalDocuments=await materializeHistoricalDocuments20261203({root,repository,sourceCommit:SOURCE_COMMIT_V112,sourceGit});
+    await primeHistoricalSourceFiles20261203({sourceGit,sourceCommit:SOURCE_COMMIT_V112,paths:[...freeze.entries.filter(row=>!row.path.includes('/')||['app','scripts','tests','desktop','db','drizzle','build','worker'].includes(row.path.split('/')[0])).map(row=>row.path),...V110_PREIMAGES_V112.map(row=>row.path),...V110_ORIGINAL_TESTS_V112.map(row=>row.path)]});
     // V110 inventories all application files, so new V112 modules do not enter it.
     await pruneNewAppFiles(root, new Set(freeze.entries.filter(row => row.path.startsWith('app/')).map(row => row.path)));
     for (const row of V110_PREIMAGES_V112) await restorePinnedSourceV112(root, row,
-      file => Promise.resolve(git(repository, ['show', SOURCE_COMMIT_V112 + ':' + file])));
+      file => Promise.resolve(git(root, ['show', SOURCE_COMMIT_V112 + ':' + file])));
     const restoredAdditionalSources = await restoreChangedFrozenSourceV112(root, freeze,
-      file => Promise.resolve(git(repository, ['show', SOURCE_COMMIT_V112 + ':' + file])));
+      file => Promise.resolve(git(root, ['show', SOURCE_COMMIT_V112 + ':' + file])));
     // The parallel V111 Homeworld work also adapted some assertion imports.
     // Restore every original assertion explicitly, including files not named
     // in the runtime input freeze, before proving and executing its Git identity.
     for (const row of V110_ORIGINAL_TESTS_V112) await restorePinnedSourceV112(root, row,
-      file => Promise.resolve(git(repository, ['show', SOURCE_COMMIT_V112 + ':' + file])));
+      file => Promise.resolve(git(root, ['show', SOURCE_COMMIT_V112 + ':' + file])));
     for (const row of V110_ORIGINAL_TESTS_V112) {
       assert.equal(gitBlobHashV112(await fs.readFile(path.join(root, row.path))), row.gitBlobSha,
         'Original V110 assertion changed: ' + row.path);
     }
+    const dependencies=await installHistoricalContextDependencies20261203({root,sourceCommit:SOURCE_COMMIT_V112});
+    await fs.symlink(dependencies.nodeModules,path.join(root,'node_modules'),'dir');
     await verifyFrozenInputsV112(root, freeze);
-    return {root, freeze, restoredAdditionalSources, sourceCommit: SOURCE_COMMIT_V112, dispose: () => fs.rm(root, {recursive: true, force: true})};
+    return {root, freeze, restoredAdditionalSources, dependencies, historicalDocuments, verifyDocuments:()=>verifyHistoricalDocuments20261203(historicalDocuments), sourceCommit: SOURCE_COMMIT_V112, dispose: () => fs.rm(root, {recursive: true, force: true})};
   } catch (error) {
     await fs.rm(root, {recursive: true, force: true});
     throw error;
@@ -226,11 +222,11 @@ export async function checkExcelHistoryV112({tests = false, repository = REPOSIT
   try {
     let output = '';
     if (tests) {
-      const environment = {...process.env}; delete environment.NODE_TEST_CONTEXT;
-      output = execFileSync(process.execPath, ['--experimental-strip-types', '--test', '--test-reporter=tap', '--test-concurrency=1',
-        ...V110_ORIGINAL_TESTS_V112.map(row => row.path)], {
-        cwd: context.root, env: environment, encoding: 'utf8', timeout: 300000, maxBuffer: 8 * 1024 * 1024,
-      });
+      const environment = historicalGitEnvironment(); delete environment.NODE_TEST_CONTEXT;
+      const captured=await executeHistoricalNodeCommand20261203({root:context.root,
+        args:['--experimental-strip-types','--test','--test-reporter=tap','--test-concurrency=1',...V110_ORIGINAL_TESTS_V112.map(row=>row.path)],
+        dependencies:context.dependencies,env:environment,timeout:300000,maxBuffer:8*1024*1024,label:'Original V110 assertions'});
+      output=captured.stdout;process.stderr.write(captured.stderr);
       assert.match(output, /# fail 0(?:\r?\n|$)/); assert.match(output, /# skipped 0(?:\r?\n|$)/);
       process.stdout.write(output);
     }
@@ -238,6 +234,7 @@ export async function checkExcelHistoryV112({tests = false, repository = REPOSIT
     assert.equal(historical.ROOT, context.root);
     const result = await historical.generateFollowupV110({check: true});
     const verified = await verifyFrozenInputsV112(context.root, context.freeze);
+    await context.verifyDocuments();await context.dependencies.verify();
     return {result: 'PASS_HISTORICAL_REGENERATION', release: 'V110', sourceCommit: SOURCE_COMMIT_V112,
       frozenInputsVerified: verified, additionalHistoricalSourcesRestored: context.restoredAdditionalSources, originalTestFiles: V110_ORIGINAL_TESTS_V112.length, originalTestsExecuted: tests,
       sha256: result.workbookSha256, bytes: result.bytes, currentRuntimeCovered: false};

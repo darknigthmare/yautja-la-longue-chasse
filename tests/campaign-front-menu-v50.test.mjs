@@ -3,6 +3,11 @@ import fs from 'node:fs';
 import vm from 'node:vm';
 import test from 'node:test';
 import ts from 'typescript';
+import { build } from 'esbuild';
+
+const birthBundle = await build({ entryPoints: ['app/game/systems/birthOriginsV1.ts'],
+  bundle: true, write: false, format: 'esm', platform: 'node' });
+const birthOrigins = await import('data:text/javascript;base64,' + Buffer.from(birthBundle.outputFiles[0].text).toString('base64'));
 
 const source = fs.readFileSync('app/game/CampaignMainMenu.tsx', 'utf8');
 const origins = {
@@ -30,6 +35,7 @@ function harness(catalog) {
     if (name.includes('useMenuGamepad')) return { useMenuGamepad() {} };
     // The origins of V151 are real data: the creation form lists them (the module itself pulls the whole origin chain).
     if (name.includes('originsV151')) return origins;
+    if (name.endsWith('/birthOriginsV1')) return birthOrigins;
     return { default: {} };
   } });
   const props = { catalog, busy: false, message: null, onRefresh() {}, onCreate: (...args) => calls.push(['create', ...args]), onContinue: (...args) => calls.push(['continue', ...args]), onLoad: (...args) => calls.push(['load', ...args]), onRecover: (...args) => calls.push(['recover', ...args]), onReplace: (...args) => calls.push(['replace', ...args]), onWorkspaceRecover: (...args) => calls.push(['recover-workspace', ...args]) };

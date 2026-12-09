@@ -25,8 +25,8 @@ test("Homeworld custom hero forwards the same owned appearance and loadout",()=>
   assert.match(hub,/showArmor armorId=\{save\.loadout\.armorId\}/);
   assert.match(hub,/hasWristblades=\{save\.loadout\.weaponIds\.includes\("wristblades"\)\}/);
   assert.match(mod,/hunterArmorPlate\(appearance, "chest"\)/);
-  // V145: the per-morph shoulder scale now lives in the shared shoulder registration.
-  assert.match(mod,/hunterShoulderPlateMatrixV145\(morphId\)/);
+  // Fitting/clipping now lives in each body's extracted PNG and placement.
+  assert.match(mod,/hunterNativeArmorAsset\(morphId, plate.id, plate.greave\)/);
   // V146: each plate also carries its customisable piece id.
   assert.match(mod,/channel="armor" piece=\{far \? hunterFarGreaveColorPieceV178\(appearance\) : pieceForArmorSlotV146\(plate\.id\)\} maskPath=\{path\}/);
   assert.match(mod,/armorId !== "scout"/);
@@ -85,13 +85,13 @@ test("the preview and Homeworld draw the selected plates in the same registered 
     appearance, morphId: appearance.bodyMorphId, dreadStyleId: appearance.dreadStyleId, showArmor: true, armorId: "hunter",
   });
   for (const rendered of [html, homeworld]) {
-    assert.match(rendered, /armor\/registered\/chest-city\.webp/);
-    assert.match(rendered, /armor\/registered\/shoulder-feral\.webp/);
-    assert.match(rendered, /armor\/registered\/thigh\.webp/);
-    assert.doesNotMatch(rendered, /armor\/registered\/chest-classic\.webp/);
+    assert.match(rendered, /outfits-fitted\/classic\/chest-city\.png/);
+    assert.match(rendered, /outfits-fitted\/classic\/shoulder-feral\.png/);
+    assert.match(rendered, /outfits-fitted\/classic\/thigh\.png/);
+    assert.doesNotMatch(rendered, /outfits-fitted\/classic\/chest-classic\.png/);
   }
   assert.match(html, /data-piece-wear="chest"/);
   const scout = qa.render("app/game/HunterRigPreview.tsx", { appearance, armorId: "scout", weaponIds: [] });
-  assert.match(scout, /armor\/registered\/chest-city\.webp/);
-  assert.doesNotMatch(scout, /armor\/registered\/thigh\.webp/);
+  assert.match(scout, /outfits-fitted\/classic\/chest-city\.png/);
+  assert.doesNotMatch(scout, /outfits-fitted\/classic\/thigh\.png/);
 });

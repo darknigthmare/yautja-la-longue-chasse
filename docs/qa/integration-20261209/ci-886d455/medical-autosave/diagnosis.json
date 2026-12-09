@@ -1,0 +1,192 @@
+{
+  "sourceCommit": "886d455016dc14517590e6bd6018c2a8325c5ef6",
+  "runId": 48301230769,
+  "jobId": 148293752482,
+  "artifactId": 16284880571,
+  "artifactSha256": "d61067898bebac1062feeee342ccede91b2e6d7fa36de03dad2bfb9f9ca84619",
+  "observedChecks": 2,
+  "errors": [],
+  "missingAssets": [],
+  "observedEvents": 98,
+  "droppedEvents": 0,
+  "observedStop": {
+    "sequence": 86,
+    "atMs": 31660.400000000023,
+    "kind": "dom-transition",
+    "detail": [
+      {
+        "attribute": "data-suspended",
+        "oldValue": "false",
+        "value": "true"
+      },
+      {
+        "attribute": "data-actor-moving",
+        "oldValue": "true",
+        "value": "false"
+      },
+      {
+        "attribute": "data-ship-navigation",
+        "oldValue": "true",
+        "value": "false"
+      }
+    ],
+    "before": {
+      "room": "medical-bay",
+      "x": 242.93,
+      "y": 581.84,
+      "navigation": "true",
+      "moving": "true",
+      "suspended": "false",
+      "nearby": "none",
+      "documentFocused": true,
+      "viewportFocused": true,
+      "visibility": "visible",
+      "activeElement": {
+        "tag": "SECTION",
+        "role": "region",
+        "label": "Intérieur du vaisseau Yautja en 2,5D, huit salles reliées sur deux ponts",
+        "markers": {
+          "data-ship-interior": "2.5d"
+        }
+      },
+      "status": "Passage franchi · Baie médicale"
+    },
+    "after": {
+      "room": "medical-bay",
+      "x": 246.76,
+      "y": 579.84,
+      "navigation": "false",
+      "moving": "false",
+      "suspended": "true",
+      "nearby": "none",
+      "documentFocused": true,
+      "viewportFocused": true,
+      "visibility": "visible",
+      "activeElement": {
+        "tag": "SECTION",
+        "role": "region",
+        "label": "Intérieur du vaisseau Yautja en 2,5D, huit salles reliées sur deux ponts",
+        "markers": {
+          "data-ship-interior": "2.5d"
+        }
+      },
+      "status": "Passage franchi · Baie médicale"
+    }
+  },
+  "observedRelease": {
+    "sequence": 91,
+    "atMs": 31687.5,
+    "kind": "dom-transition",
+    "detail": [
+      {
+        "attribute": "data-suspended",
+        "oldValue": "true",
+        "value": "false"
+      }
+    ],
+    "before": {
+      "room": "medical-bay",
+      "x": 246.76,
+      "y": 579.84,
+      "navigation": "false",
+      "moving": "false",
+      "suspended": "false",
+      "nearby": "none",
+      "documentFocused": true,
+      "viewportFocused": true,
+      "visibility": "visible",
+      "activeElement": {
+        "tag": "SECTION",
+        "role": "region",
+        "label": "Intérieur du vaisseau Yautja en 2,5D, huit salles reliées sur deux ponts",
+        "markers": {
+          "data-ship-interior": "2.5d"
+        }
+      },
+      "status": "Passage franchi · Baie médicale"
+    },
+    "after": {
+      "room": "medical-bay",
+      "x": 246.76,
+      "y": 579.84,
+      "navigation": "false",
+      "moving": "false",
+      "suspended": "false",
+      "nearby": "none",
+      "documentFocused": true,
+      "viewportFocused": true,
+      "visibility": "visible",
+      "activeElement": {
+        "tag": "SECTION",
+        "role": "region",
+        "label": "Intérieur du vaisseau Yautja en 2,5D, huit salles reliées sur deux ponts",
+        "markers": {
+          "data-ship-interior": "2.5d"
+        }
+      },
+      "status": "Passage franchi · Baie médicale"
+    }
+  },
+  "nextSuspension": {
+    "sequence": 92,
+    "atMs": 61699.80000000002,
+    "kind": "dom-transition",
+    "detail": [
+      {
+        "attribute": "data-suspended",
+        "oldValue": "false",
+        "value": "true"
+      }
+    ],
+    "before": {
+      "room": "medical-bay",
+      "x": 246.76,
+      "y": 579.84,
+      "navigation": "false",
+      "moving": "false",
+      "suspended": "false",
+      "nearby": "none",
+      "documentFocused": true,
+      "viewportFocused": true,
+      "visibility": "visible",
+      "activeElement": {
+        "tag": "SECTION",
+        "role": "region",
+        "label": "Intérieur du vaisseau Yautja en 2,5D, huit salles reliées sur deux ponts",
+        "markers": {
+          "data-ship-interior": "2.5d"
+        }
+      },
+      "status": "Passage franchi · Baie médicale"
+    },
+    "after": {
+      "room": "medical-bay",
+      "x": 246.76,
+      "y": 579.84,
+      "navigation": "false",
+      "moving": "false",
+      "suspended": "true",
+      "nearby": "none",
+      "documentFocused": true,
+      "viewportFocused": true,
+      "visibility": "visible",
+      "activeElement": {
+        "tag": "SECTION",
+        "role": "region",
+        "label": "Intérieur du vaisseau Yautja en 2,5D, huit salles reliées sur deux ponts",
+        "markers": {
+          "data-ship-interior": "2.5d"
+        }
+      },
+      "status": "Passage franchi · Baie médicale"
+    }
+  },
+  "suspensionRepeatMs": 30039.399999999994,
+  "conclusion": "The true suspension clears path before any focus loss. The later blur is an effect of inert, not the initiating event. The repeated ~30s suspension matches the actual autosave interval, whose campaignSaveBusy was passed to physical suspended.",
+  "sourceAttribution": {
+    "GameClient.tsx": "saveManagedCheckpoint sets busy around async write; autosave interval30000; physical ShipInterior25D suspended previously included any campaignSaveBusy",
+    "ShipInterior25D.tsx": "suspended layout effect calls stop, which clears path; ending suspension restores focus but not path"
+  },
+  "fixedBy": "checkpoint kind state preserves all busy transaction guards, excludes only auto from physical deck suspension",
+  "status": "fix unit-qualified; remote mounted journey pending"
+}

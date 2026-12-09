@@ -24,6 +24,7 @@ const bundle = await build({
     "export {MISSION_BY_ID} from './app/game/data.ts';",
     "export * from './app/game/systems/clanShipDocking.ts';",
     "export * from './app/game/systems/clanShipOperations.ts';",
+    "export {createSpaceBoardingV216,actSpaceBoardingV216,SPACE_BOARDING_ACTIONS_V216} from './app/game/systems/spaceBoardingV216.ts';",
     "export {isClanShipInteriorWalkable} from './app/game/systems/clanShipInterior.ts';",
     "export {inspectCompanionResidence,companionResidenceDefinition,companionResidencePresence,availableClanResidenceCrew} from './app/game/systems/companionResidence.ts';",
   ].join('\n'), resolveDir: root },
@@ -40,6 +41,33 @@ const spacePaths = {
   'space-interception': ['scan', 'manoeuvre', 'fire', 'brace', 'brace', 'fire', 'brace', 'fire'],
   'space-recovery': ['scan', 'scan', 'manoeuvre', 'brace', 'disrupt', 'brace', 'disrupt', 'brace', 'manoeuvre', 'brace', 'board', 'brace', 'extract'],
 };
+
+// Plan against the immutable production rules in Node only. The plan is never
+// installed as browser state: every action below must pass through the real UI.
+function nativeBoardingPath(kind) {
+  const identity = value => [value.x, value.deck, value.turn % 4, value.cloaked, value.alarms, value.taken,
+    value.guards.map(guard => guard.down).join()].join('|');
+  let frontier = [[domain.createSpaceBoardingV216(kind), []]];
+  const seen = new Set();
+  while (frontier.length) {
+    const next = [];
+    for (const [view, route] of frontier) for (const action of domain.SPACE_BOARDING_ACTIONS_V216) {
+      // The visible objective and the initial airlock are on the central deck.
+      // Do not exploit the model's permissive cross-deck pickup/exit conditions.
+      if (action === 'take' && view.deck !== 1) continue;
+      if (action === 'back' && view.taken && view.x === 1 && view.deck !== 1) continue;
+      const after = domain.actSpaceBoardingV216(view, action);
+      if (after.phase === 'success') return [...route, action];
+      if (after.phase !== 'inside' || after === view) continue;
+      const key = identity(after);
+      if (seen.has(key)) continue;
+      seen.add(key); next.push([after, [...route, action]]);
+    }
+    frontier = next;
+  }
+  throw new Error('No admissible native boarding route for ' + kind);
+}
+
 const definition = id => {
   const found = CLAN_SHIP_CONTRACTS.find(contract => contract.id === id);
   assert.ok(found, `Missing expected contract: ${id}`);
@@ -144,7 +172,7 @@ if (process.argv.includes('--fixtures-only')) {
 
 const report = { startedAt: new Date().toISOString(), sourceCommit: process.env.CLAN_OPERATIONS_SOURCE_COMMIT || checkoutCommit,
   checkoutCommit, workingTreeDirty, runtime: 'actual desktop GameClient via Vite', headed, assetGateRequired: true,
-  fixtures: fixtureDisclosures, checks: [], errors: [], missingAssets: [], requestedAssets: [], screenshots: [], commands: [], residenceActions: [],
+  fixtures: fixtureDisclosures, checks: [], errors: [], missingAssets: [], requestedAssets: [], screenshots: [], commands: [], boardingJourneys: [], residenceActions: [],
   walking: { samples: 0, rooms: [], transitions: [] }, contexts: [] };
 const missing = new Set(), requested = new Set();
 let server, browser, page, currentLabel = '';
@@ -296,13 +324,13 @@ try {
   const residencePanel = () => page.locator('[data-companion-residence-panel][data-companion-site="clan"]');
   const closeResidence = async () => {
     if (await residencePanel().evaluate(element => element.open)) {
-      await residencePanel().locator('summary').click();
+      await residencePanel().locator(':scope > summary').click();
       await residencePanel().locator('[data-companion-member]').first().waitFor({ state: 'hidden' });
     }
   };
   const openResidence = async () => {
     await closePanel();
-    if (!await residencePanel().evaluate(element => element.open)) await residencePanel().locator('summary').click();
+    if (!await residencePanel().evaluate(element => element.open)) await residencePanel().locator(':scope > summary').click();
     await residencePanel().getByRole('heading', { name: 'Accords de recrutement', exact: true }).waitFor();
   };
   const waitRoom = async roomId => {
@@ -355,10 +383,84 @@ try {
     assert.equal((await operations()).activeContract?.contractId, id);
     await page.locator(`[data-clan-active-contract="${id}"]`).waitFor();
   };
+  const playSpaceBoarding = async (before, touch) => {
+    const beforeSave = await stored();
+    assert.deepEqual(beforeSave.clanShipOperations, before);
+    const kind = before.spaceEncounter.kind;
+    const board = page.locator('[data-clan-space-order="board"]');
+    assert.equal(await board.isEnabled(), true, 'Boarding must be available at the real tactical turn');
+    if (touch) await board.tap(); else await board.click();
+    const field = page.locator(`[data-space-boarding="${kind}"]`);
+    await field.and(page.locator('[data-space-boarding-phase="inside"][data-space-boarding-paused="false"]')).waitFor();
+    assert.equal(await field.getAttribute('data-space-boarding-turn'), '0');
+    assert.equal(await field.getAttribute('data-space-boarding-x'), '0');
+    assert.equal(await field.getAttribute('data-space-boarding-deck'), '1');
+    assert.deepEqual((await stored()).clanShipOperations, before,
+      'Opening the boarding mission must not persist a tactical order or completion proof');
+
+    const route = nativeBoardingPath(kind);
+    const keys = { forward: 'ArrowRight', back: 'ArrowLeft', up: 'ArrowUp', down: 'ArrowDown',
+      cloak: 'c', strike: 'e', take: 'f', wait: 'Space' };
+    let expected = domain.createSpaceBoardingV216(kind);
+    const steps = [];
+    for (const action of route) {
+      if (action === 'take') {
+        assert.equal(await field.getAttribute('data-space-boarding-x'), '7');
+        assert.equal(await field.getAttribute('data-space-boarding-deck'), '1',
+          'The capsule must be taken on the deck where its visible marker is rendered');
+      }
+      if (touch) await field.locator(`[data-space-boarding-action="${action}"]`).tap();
+      else { await field.focus(); await page.keyboard.press(keys[action]); }
+      expected = domain.actSpaceBoardingV216(expected, action);
+      await page.waitForFunction(({ kind, turn, x, deck, phase }) => {
+        const node = document.querySelector('[data-space-boarding="' + kind + '"]');
+        return node?.getAttribute('data-space-boarding-turn') === String(turn) &&
+          node.getAttribute('data-space-boarding-x') === String(x) &&
+          node.getAttribute('data-space-boarding-deck') === String(deck) &&
+          node.getAttribute('data-space-boarding-phase') === phase;
+      }, { kind, turn: expected.turn, x: expected.x, deck: expected.deck, phase: expected.phase });
+      const observed = {
+        action, input: touch ? 'touch' : 'keyboard',
+        turn: Number(await field.getAttribute('data-space-boarding-turn')),
+        x: Number(await field.getAttribute('data-space-boarding-x')),
+        deck: Number(await field.getAttribute('data-space-boarding-deck')),
+        phase: await field.getAttribute('data-space-boarding-phase'),
+      };
+      assert.equal(observed.turn, expected.turn); assert.equal(observed.x, expected.x);
+      assert.equal(observed.deck, expected.deck); assert.equal(observed.phase, expected.phase);
+      const during = await stored();
+      assert.deepEqual(during.clanShipOperations, before,
+        'Native boarding actions cannot award or persist the tactical board order before the return callback');
+      assert.equal(during.profile.clanMarks, beforeSave.profile.clanMarks,
+        'Crossing the boarded ship must not grant an extraction reward');
+      steps.push(observed);
+    }
+    assert.equal(expected.phase, 'success'); assert.equal(expected.taken, true);
+    assert.equal(expected.x, 0); assert.equal(expected.deck, 1, 'Return through the native initial airlock deck');
+    await field.and(page.locator('[data-space-boarding-phase="success"]')).waitFor();
+    assert.match(await field.innerText(), /objectif en main/u);
+    await field.getByText("Sas refermé. L'équipe rentre avec l'objectif.", { exact: true }).waitFor();
+    await screenshot(`boarding-${currentLabel}-${kind}-${before.revision}-success.png`);
+    const returnControl = field.getByRole('button', { name: 'Retour à la passerelle', exact: true });
+    assert.equal(await returnControl.isEnabled(), true);
+    if (touch) await returnControl.tap(); else await returnControl.click();
+    await waitRevision(before.revision + 1); await field.waitFor({ state: 'detached' }); await frames();
+    const after = await stored();
+    assert.equal(after.clanShipOperations.revision, before.revision + 1);
+    assert.equal(after.profile.clanMarks, beforeSave.profile.clanMarks,
+      'Only the later tactical extraction may award this operation');
+    report.boardingJourneys.push({ context: currentLabel, kind, route, steps, touch,
+      planning: 'Production rules in Node choose a route only; all browser changes use real keyboard/touch controls.',
+      beforeRevision: before.revision, afterRevision: after.clanShipOperations.revision,
+      beforeTurn: before.spaceEncounter.turn, afterTurn: after.clanShipOperations.spaceEncounter.turn,
+      objectiveReturnedThroughNativeCallback: true });
+    return after;
+  };
   const spaceOrder = async (order, touch = false) => {
     const before = await operations();
     assert.equal(before.spaceEncounter.status, 'active');
-    const after = await durableClick(`[data-clan-space-order="${order}"]`, touch);
+    const after = order === 'board' ? await playSpaceBoarding(before, touch)
+      : await durableClick(`[data-clan-space-order="${order}"]`, touch);
     assert.equal(after.clanShipOperations.spaceEncounter.turn, before.spaceEncounter.turn + 1);
     report.commands.push({ context: currentLabel, contractId: before.activeContract.contractId, type: order, touch,
       beforeTurn: before.spaceEncounter.turn, afterTurn: after.clanShipOperations.spaceEncounter.turn,

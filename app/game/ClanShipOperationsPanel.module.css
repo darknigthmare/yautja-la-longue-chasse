@@ -14,8 +14,8 @@
 .header p span { padding: 0 8px; color: #607d6c; }
 .close { flex: 0 0 auto; display: flex; align-items: center; gap: 14px; padding: 10px 15px; color: #e3efdf; background: #17261d; border: 1px solid #56745e; border-radius: 5px; font-size: 12px !important; }
 .close span { font-size: 24px; }
-.tabs { display: flex; gap: 5px; padding: 9px 24px 0; border-bottom: 1px solid #324c3f; background: #091611; }
-.tabs button { padding: 12px 19px; border: 0; border-bottom: 2px solid transparent; color: #a6bcae; background: transparent; font-size: 13px; }
+.tabs { display: flex; flex-wrap: wrap; gap: 5px; padding: 9px 24px 0; border-bottom: 1px solid #324c3f; background: #091611; }
+.tabs button { min-width: 0; max-width: 100%; padding: 12px 19px; border: 0; border-bottom: 2px solid transparent; color: #a6bcae; background: transparent; font-size: 13px; white-space: normal; overflow-wrap: anywhere; }
 .tabs button[aria-pressed='true'] { color: #d9f4be; border-color: #b0d18b; background: linear-gradient(0deg, #334d243b, transparent); }
 .content { overflow-y: auto; min-height: 0; padding: 26px 28px 32px; overscroll-behavior: contain; scrollbar-color: #66816a #0b1711; }
 .postLayout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 38px; }
@@ -97,8 +97,8 @@
   .eyebrow { font-size: 8px; letter-spacing: .1em; }
   .close { padding: 8px; font-size: 10px !important; flex-basis: 70px; flex-wrap: wrap; justify-content: center; gap: 0; }
   .close span { display: none; }
-  .tabs { padding: 5px 7px 0; gap: 0; }
-  .tabs button { flex: 1; padding: 10px 5px; font-size: 10px; }
+  .tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 5px 7px 0; gap: 0; }
+  .tabs button { padding: 10px 5px; font-size: 10px; }
   .content { padding: 20px 15px; }
   .catalogue { grid-template-columns: 1fr; }
   .contractCard { padding: 16px; }
@@ -122,3 +122,10 @@
 .conversationTopics button:focus-visible { outline: 3px solid #ffe2a3; outline-offset: 3px; }
 .conversationTopics button:disabled { cursor: default; opacity: .55; }
 @media (max-width: 420px) { .conversation { padding: .6rem; } .conversationTopics button { flex: 1 1 100%; } }
+/* V202 — conversation de bord diégétique : transmission aux coins taillés, sujets en lames. */
+.conversation { padding: .9rem 1rem; border-inline-start: 0; border-top: 2px solid #b69251; background: linear-gradient(180deg, #0b1519f0, #050b0ef5); clip-path: polygon(0 14px, 14px 0, 100% 0, 100% 100%, 0 100%); }
+.conversationTopics button { border-radius: 0; clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%); padding-inline: 1rem; background: #11191c; border-color: #6d5a3a; }
+.conversationTopics button[aria-pressed="true"] { background: #3b1a12; border-color: #e4472f; box-shadow: 0 0 12px #e4472f44; }
+
+.occupancy { display: flex; flex-wrap: wrap; gap: 3px; align-items: center; }
+.primary[data-launch-lights="ready"]::before { content: ""; display: inline-block; width: 1.3em; height: .35em; margin-inline-end: .5em; background: repeating-linear-gradient(90deg, #c9e4a4 0 22%, transparent 22% 33%); }

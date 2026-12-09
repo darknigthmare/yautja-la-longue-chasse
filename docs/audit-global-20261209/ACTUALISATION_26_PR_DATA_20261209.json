@@ -1,0 +1,518 @@
+{
+  "schema": "yautja-audit-actualisation-26-pr/v1",
+  "as_of": "2026-12-09",
+  "review_method": "Documentary and Git ancestry review only. Existing lot reports read; no browser, game test suite, build, deployment or artistic review executed by this update.",
+  "snapshot": {
+    "commit": "94bd52a57dbb571f6382a68923d9041c64fff967",
+    "tree": "f84add1fdf4b8b0118d24533be87af6395fb7322",
+    "content_equivalent_commit": "b499a033303d1faabfbd30b6c97cc9604fc5a2c2",
+    "source_pr_count": 26,
+    "source_prs": [
+      {
+        "number": 231,
+        "title_at_previous_audit": "V180–V186 — Yautja 19 morphotypes, 406 variantes sourcées et corps comparés",
+        "selected_commit": "332343cb2fac64a05a6748e1fa418efc5a5f0008",
+        "included_in_snapshot": true,
+        "selection": "previous-source-head",
+        "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/231"
+      },
+      {
+        "number": 252,
+        "title_at_previous_audit": "Raccorder la personnalisation, les campagnes et 800 décors aux essais natifs",
+        "selected_commit": "e509330c016fe38ff6dff4f32bc380632f25e6c1",
+        "included_in_snapshot": true,
+        "selection": "previous-source-head",
+        "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/252"
+      },
+      {
+        "number": 264,
+        "title_at_previous_audit": "Masques : corriger 46 faux manquants et tracer 3 reprises artistiques",
+        "selected_commit": "e9adfef579b2b290d6e709976b3ee1d231e473d5",
+        "included_in_snapshot": true,
+        "selection": "previous-source-head",
+        "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/264"
+      },
+      {
+        "number": 265,
+        "title_at_previous_audit": "Reprise Yautja : 34 personnages modulaires et filets détachables",
+        "selected_commit": "35fe86b1b28f458b3d086fe79f97b704bade1ddc",
+        "included_in_snapshot": true,
+        "selection": "previous-source-head",
+        "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/265"
+      },
+      {
+        "number": 266,
+        "title_at_previous_audit": "Couleurs Yautja : 844 palettes, nuances fines et apparence du Pit",
+        "selected_commit": "c082a3b50d151f07856d4307a94f8ec6cbf89892",
+        "included_in_snapshot": true,
+        "selection": "previous-source-head",
+        "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/266"
+      },
+      {
+        "number": 267,
+        "title_at_previous_audit": "[WIP] Yautja V271 : visions, visages, optiques et continuité réseau",
+        "selected_commit": "140c0a8873b95b6241c02d0fb33c09c3d48b7599",
+        "included_in_snapshot": true,
+        "selection": "complete-prepared-candidate",
+        "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/267",
+        "published_head_observed": "df102694e1115ea9f83a9ede9d80c85b98ae21d1",
+        "published_head_included": true,
+        "publication_continues": true
+      },
+      {
+        "number": 268,
+        "title_at_previous_audit": "Arsenal : 63 kits natifs et coups articulés synchronisés",
+        "selected_commit": "582cfbdae292e6f0556a55760891b437371b55db",
+        "included_in_snapshot": true,
+        "selection": "previous-source-head",
+        "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/268"
+      },
+      {
+        "number": 269,
+        "title_at_previous_audit": "[WIP V25] Yautja — mentorat, exercices mobiles et écosystème",
+        "selected_commit": "9aa0c4a1bdce9655d46c5b06d5b3ecfa899d9bf4",
+        "included_in_snapshot": true,
+        "selection": "previous-source-head",
+        "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/269"
+      },
+      {
+        "number": 270,
+        "title_at_previous_audit": "Abordage spatial V17 : avaries lisibles et captif à couvert",
+        "selected_commit": "c0194a9020bf558e621d0930eb703f64c6e66b88",
+        "included_in_snapshot": true,
+        "selection": "previous-source-head",
+        "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/270"
+      },
+      {
+        "number": 278,
+        "title_at_previous_audit": "feat(SYS-02): secours, accueil au clan et retour à la coque — WIP",
+        "selected_commit": "2401e5deb66362e79923b4b6aa7dbf9cf13c3cbc",
+        "included_in_snapshot": true,
+        "selection": "previous-source-head",
+        "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/278"
+      },
+      {
+        "number": 279,
+        "title_at_previous_audit": "[WIP V25] Yautja — équipement d'Acolyte, durabilité authentifiée et réparation de clan",
+        "selected_commit": "88ca2a3e0a5b97cfd90353a9450bde44624602d1",
+        "included_in_snapshot": true,
+        "selection": "previous-source-head",
+        "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/279"
+      },
+      {
+        "number": 280,
+        "title_at_previous_audit": "[WIP V22] Inventaire de production 1:1 — huit domaines, sprites modulaires et export CSV",
+        "selected_commit": "1d0f21456add215cf3b14cbb1df7a263b02a633a",
+        "included_in_snapshot": true,
+        "selection": "previous-source-head",
+        "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/280"
+      },
+      {
+        "number": 281,
+        "title_at_previous_audit": "[WIP V23] Compagnons — maîtrise de combat gagnée par vraie loyauté et intégrée en chasse",
+        "selected_commit": "d24c1e4dfabac3243a5ab9a28b30413cb7b5180d",
+        "included_in_snapshot": true,
+        "selection": "previous-source-head",
+        "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/281"
+      },
+      {
+        "number": 282,
+        "title_at_previous_audit": "[WIP V24.1] Biomasks — fichiers réels et PHG (formes, teintes, warpaints)",
+        "selected_commit": "ed96b2ab1039013e0119c39b58b4b91dc519e3d2",
+        "included_in_snapshot": true,
+        "selection": "previous-source-head",
+        "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/282"
+      },
+      {
+        "number": 283,
+        "title_at_previous_audit": "[WIP V25.1] Triade tactique + plafond commun de maîtrise/loyauté",
+        "selected_commit": "33220c2076147dc45b5c0e594bf39873a42279b7",
+        "included_in_snapshot": true,
+        "selection": "previous-source-head",
+        "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/283"
+      },
+      {
+        "number": 284,
+        "title_at_previous_audit": "[WIP V26.1] Compagnons — préflight commun maîtrise terrain + loyauté, combat plafonné",
+        "selected_commit": "83f9fdc2942f3b44ffd5a0e81fd0e04698851519",
+        "included_in_snapshot": true,
+        "selection": "previous-source-head",
+        "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/284"
+      },
+      {
+        "number": 285,
+        "title_at_previous_audit": "[WIP V29] Compagnons — préparer l’embarquement après les soins · 242 tests",
+        "selected_commit": "d9ec4fa3a23149bab47498bc272b4db9bdbc8b55",
+        "included_in_snapshot": true,
+        "selection": "previous-source-head",
+        "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/285"
+      },
+      {
+        "number": 287,
+        "title_at_previous_audit": "Compléter les soutiens de chasse : volière, drones, mallette Wolf et chaîne",
+        "selected_commit": "cf14bccebc86dd692415ffb444cefc86a84ef201",
+        "included_in_snapshot": true,
+        "selection": "previous-source-head",
+        "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/287"
+      },
+      {
+        "number": 288,
+        "title_at_previous_audit": "docs(bible): 19 systèmes et trois opérations transversales — R4–R7",
+        "selected_commit": "05fb8d1dd35936e743440a5ddb0a2c20b7d601f9",
+        "included_in_snapshot": true,
+        "selection": "previous-source-head",
+        "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/288"
+      },
+      {
+        "number": 289,
+        "title_at_previous_audit": "feat(réserves): préparation, traque, canopée et couverts",
+        "selected_commit": "99489b58ce7e626a1ca0e66cb51f15cf798bd23d",
+        "included_in_snapshot": true,
+        "selection": "previous-source-head",
+        "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/289"
+      },
+      {
+        "number": 290,
+        "title_at_previous_audit": "[WIP] V270–V276 : dépeçage, trophées articulés, sang, mimicry et médicomp",
+        "selected_commit": "8d82b8977787bfda693502f35849f412cec5a3fe",
+        "included_in_snapshot": true,
+        "selection": "new-source-lot",
+        "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/290"
+      },
+      {
+        "number": 292,
+        "title_at_previous_audit": "fix: présence modulaire, identité des corps et accessoires Yautja V250–V253",
+        "selected_commit": "f42716b0187e5d555828020953809e407c070e6e",
+        "included_in_snapshot": true,
+        "selection": "previous-source-head",
+        "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/292"
+      },
+      {
+        "number": 293,
+        "title_at_previous_audit": "feat(badlands): Héritages de Prime, codex sourcé et arsenal",
+        "selected_commit": "a95e472a36dfe45818dd47ca11e0d85c6587f4b0",
+        "included_in_snapshot": true,
+        "selection": "previous-source-head",
+        "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/293"
+      },
+      {
+        "number": 294,
+        "title_at_previous_audit": "Badlands : captures finales, skiff pilotable et chaîne de prédation",
+        "selected_commit": "f305d2e1b3f15c892ab2811c6a151bb1d87cdf94",
+        "included_in_snapshot": true,
+        "selection": "previous-source-head",
+        "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/294"
+      },
+      {
+        "number": 295,
+        "title_at_previous_audit": "Réserves : secours physique, couverts et commandes persistantes",
+        "selected_commit": "ba3d4340d1787fd05c2f9fad08062765f8f1ac46",
+        "included_in_snapshot": true,
+        "selection": "new-source-lot",
+        "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/295"
+      },
+      {
+        "number": 296,
+        "title_at_previous_audit": null,
+        "title": "Badlands et Amengi : raccord natif et vingt missions spécifiées",
+        "selected_commit": "040f73cfe36bdf6be2bf7eb52fdd63cbe4d50a86",
+        "included_in_snapshot": true,
+        "selection": "new-source-pr",
+        "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/296"
+      }
+    ],
+    "all_selected_commits_are_ancestors": true,
+    "published_267_head_observed": "df102694e1115ea9f83a9ede9d80c85b98ae21d1",
+    "published_267_head_is_ancestor": true,
+    "source_267_publication_continues": true
+  },
+  "previous_revision": {
+    "commit": "4be0fc43143527d56f9b1b6400baa9640f840259",
+    "local_equivalent_commit": "a5aec668a06b50ed066118d407dd15e8b5d38e3a",
+    "same_tree_verified": true,
+    "tree": "5b142f0c6db76ef75bd6cf500ad639f64e0b0a5a",
+    "path": "docs/audit-global-20261209/AUDIT_PRIORITES_YAUTJA_20261209.xlsx",
+    "sha256": "31ae71be0b43bbc52295a82f9d4842d89e499e1a7a85b5c2b1acdca301c4e82c",
+    "git_blob": "cd908c666be6e7e85bcf1d2ad2821fc60020dd61",
+    "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/4be0fc43143527d56f9b1b6400baa9640f840259/docs/audit-global-20261209/AUDIT_PRIORITES_YAUTJA_20261209.xlsx",
+    "historical_integration_commit": "8ede58f567779ba1f728babbff3266a0b33d5d14",
+    "historical_source_pr_count": 25
+  },
+  "historical_campaign": {
+    "missions": 68,
+    "connected": 67,
+    "partial": 1,
+    "partial_id": "R2-M017",
+    "row_values_preserved": true,
+    "statuses_preserved": true,
+    "source_date": "2026-12-03"
+  },
+  "new_amengi_campaigns": {
+    "campaigns": 2,
+    "missions_specified": 20,
+    "missions_playable": 0,
+    "static_characters": 20,
+    "animated_characters": 0,
+    "human_art_validated": false,
+    "included_in_historical_68": false
+  },
+  "lots": [
+    {
+      "pr": 296,
+      "name": "Badlands / Amengi",
+      "commit": "040f73cfe36bdf6be2bf7eb52fdd63cbe4d50a86",
+      "code": "Côte reliée au Désert de Verre, mobilité/skiff, sauvegarde et arsenal. Deux campagnes Amengi de 10 missions chacune sont spécifiées.",
+      "evidence": "23 workflows GitHub terminés en success sur 040f73cf. Reçus d’origine : 4 scénarios natifs, 96 contrôles DLC, 40 galerie ; suite cœur 253/253. Périmètres ciblés et recoupements, pas total général.",
+      "limits": "0 mission Amengi jouable ; 20 PNG statiques, 0 animation. Victoire côtière complète et trajet GameClient non qualifiés. Reconstructions originales ; validation artistique humaine absente.",
+      "priorities": [
+        "AUD-01",
+        "AUD-04",
+        "AUD-06",
+        "AUD-08",
+        "AUD-10"
+      ],
+      "sources": [
+        "R37",
+        "R38",
+        "R47"
+      ],
+      "qualification": "source-lot-only; 23 remote workflows success on exact PR head; no integrated replay by this audit"
+    },
+    {
+      "pr": 295,
+      "name": "Réserves / habitat v4",
+      "commit": "ba3d4340d1787fd05c2f9fad08062765f8f1ac46",
+      "code": "28 secteurs existants équipés, dont 20 complétés (12 isométriques, 8 latéraux). Départ habitat-v4 et habitat sauvegardé v3 ; anciens contrats préservés.",
+      "evidence": "311 tests Node ; 33 comparaisons historiques, 12 027 états. Recettes finales : 88, 31 et 97 contrôles. La recette habitat parcourt 8 secteurs sur 28.",
+      "limits": "Secours navigateur rejoué depuis un ancien habitat v2. Ni trajet GameClient complet, ni admission automatique des captifs entre modes, ni manette physique, ni revue artistique globale.",
+      "priorities": [
+        "AUD-02",
+        "AUD-03",
+        "AUD-04",
+        "AUD-06",
+        "AUD-07"
+      ],
+      "sources": [
+        "R39"
+      ],
+      "qualification": "source-lot-only; no integrated replay by this audit"
+    },
+    {
+      "pr": 290,
+      "name": "Rites / retour visuel V277",
+      "commit": "8d82b8977787bfda693502f35849f412cec5a3fe",
+      "code": "Continuité du portage, lisibilité du corps suspendu, correction du sang et conservation de la mémoire vocale lors du choix de sortie.",
+      "evidence": "149/149 tests ciblés. Recettes : 9 contrôles composant monté, 13 visibilité, 8 mémoire vocale et 3 régressions. Rapports et sources rapprochés dans le lot.",
+      "limits": "Rencontre préparée, cadres de rendu contrôlés. Aucun parcours complet, build global, benchmark, déploiement ou approbation artistique humaine. Le lifecycle historique b0 reste en échec.",
+      "priorities": [
+        "AUD-02",
+        "AUD-03",
+        "AUD-09"
+      ],
+      "sources": [
+        "R40",
+        "R44"
+      ],
+      "qualification": "source-lot-only; no integrated replay by this audit"
+    },
+    {
+      "pr": 267,
+      "name": "Optiques / voix V272–V273",
+      "commit": "140c0a8873b95b6241c02d0fb33c09c3d48b7599",
+      "code": "Candidat complet importé, puis ascendance raccordée à la tête publiée df102694. Horloges, optiques, voix et rendu natif ; la publication de la branche continue.",
+      "evidence": "V273 : 67 tests ciblés, TypeScript ciblé, 136 états optiques et 408 comparaisons RGBA égales. Intégrité des preuves PASS ; couverture PARTIAL.",
+      "limits": "Récepteur : 1 réussi, 1 échec, 11 non atteints. Deux scènes : 3 réussis, 1 interrompu, 17 non atteints. Aucun gain de fluidité démontré ni multijoueur externe qualifié.",
+      "priorities": [
+        "AUD-01",
+        "AUD-02",
+        "AUD-07"
+      ],
+      "sources": [
+        "R41",
+        "R42",
+        "R43"
+      ],
+      "qualification": "PARTIAL; no integrated replay by this audit"
+    }
+  ],
+  "priorities_preserved": 10,
+  "priority_impacts": [
+    {
+      "id": "AUD-01",
+      "delta": "Les Amengi ajoutent 20 poses sources ; les optiques ont des contrôles de pixels.",
+      "next_step": "Conserver la comparaison humaine de trois masques. Distinguer les reconstructions Amengi de leur référence canonique."
+    },
+    {
+      "id": "AUD-02",
+      "delta": "V277 vérifie les gestes/contacts ciblés ; habitat apporte huit parcours de secteurs.",
+      "next_step": "Jouer les cinq mouvements de référence à vitesse normale puis ralentie, avec les occultations et les appuis visibles."
+    },
+    {
+      "id": "AUD-03",
+      "delta": "Le secours Réserve est rejoué sur une sauvegarde habitat v2 ; le Medicomp reste ciblé.",
+      "next_step": "Fermer le trajet blessure puis reconstruction avec une campagne actuelle, un joueur sans fonds et un choix électif explicite."
+    },
+    {
+      "id": "AUD-04",
+      "delta": "Les 28 secteurs et le raccord côtier enrichissent les trajets existants.",
+      "next_step": "Produire INT-01 et vérifier son retour avec objet et blessure persistants ; les 20 missions Amengi restent à implémenter."
+    },
+    {
+      "id": "AUD-05",
+      "delta": "Aucun nouveau trajet complet d’abordage/réception n’est établi par ces quatre lots.",
+      "next_step": "Garder le jalon captif identifié, conteneur embarqué, sabotage puis accueil physique au clan."
+    },
+    {
+      "id": "AUD-06",
+      "delta": "Amengi distingue deux époques ; les anciens contrats Réserve restent compatibles.",
+      "next_step": "Jouer la chaîne soin, embarquement, combat et saut d’époque des mêmes deux compagnons."
+    },
+    {
+      "id": "AUD-07",
+      "delta": "Habitats et transmission optique progressent ; deux recettes Isles restent incomplètes.",
+      "next_step": "Conserver le scénario à deux postes, alerte persistante et rechargement. Reprendre séparément les deux blocages Isles."
+    },
+    {
+      "id": "AUD-08",
+      "delta": "Sept modèles d’armes côtières et contrôle chronologique raccordés à l’armurerie.",
+      "next_step": "Suivre une même arme possédée jusqu’à sa perte, récupération, réparation et restitution sans double débit."
+    },
+    {
+      "id": "AUD-09",
+      "delta": "V277 apporte une preuve ciblée du portage et de la suspension d’une vraie dépouille.",
+      "next_step": "Fermer le Temple des Trois Ombres puis l’audience ; un rite isolé ne valide pas toute la mission."
+    },
+    {
+      "id": "AUD-10",
+      "delta": "Les recettes PIT ont été adaptées aux cristaux et aux images réellement requises.",
+      "next_step": "Garder un rang complet avec défaite non létale, victoire, reprise et retour au clan avant extension."
+    }
+  ],
+  "global_qualification": {
+    "status": "PENDING_EXACT_INTEGRATED_SOURCE_QUALIFICATION",
+    "production_build_verified_by_this_update": false,
+    "deployed_by_this_update": false,
+    "merged_to_main_by_this_update": false,
+    "note": "Local ancestry and historical lot successes are not proof that the combined source passes CI or the complete game route. No new artistic certification."
+  },
+  "pr296_remote_ci": {
+    "queried_commit": "040f73cfe36bdf6be2bf7eb52fdd63cbe4d50a86",
+    "event": "pull_request",
+    "workflows": 23,
+    "completed_success": 23,
+    "receipt": "CI_PR296_040f73cf_20261209.json",
+    "scope": "Exact source head only; not the integrated tree."
+  },
+  "sources": [
+    {
+      "id": "R37",
+      "label": "Badlands / Amengi : livraison et limites",
+      "revision": "040f73cfe36bdf6be2bf7eb52fdd63cbe4d50a86",
+      "path": "docs/qa/badlands-amengi-20261209/delivery.json",
+      "detail": "Rapports et comptes propres au lot ; aucun total global de tests.",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/040f73cfe36bdf6be2bf7eb52fdd63cbe4d50a86/docs/qa/badlands-amengi-20261209/delivery.json",
+      "git_blob": "2ee52ff5c291d12d9fcc74aae196430fc9791452",
+      "sha256": "fcdbd6cc2bb3dd84739ed61039985188b021b022adcae93813f268bcb081f432"
+    },
+    {
+      "id": "R38",
+      "label": "Amengi : spécification des vingt missions",
+      "revision": "040f73cfe36bdf6be2bf7eb52fdd63cbe4d50a86",
+      "path": "docs/campagne/amengi/campaigns.json",
+      "detail": "playable=false ; vingt missions et vingt personnages, art statique.",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/040f73cfe36bdf6be2bf7eb52fdd63cbe4d50a86/docs/campagne/amengi/campaigns.json",
+      "git_blob": "63e83b2eafc10c3d629acfa0c1b8f195a2ded7f3",
+      "sha256": "b4ec656c507f5ae9dac950adb0590733a77c82931cec1f065eb041d9d8c9b6aa"
+    },
+    {
+      "id": "R39",
+      "label": "Réserves : habitat v4 et limites",
+      "revision": "ba3d4340d1787fd05c2f9fad08062765f8f1ac46",
+      "path": "docs/gameplay/reserve-hunt-habitat-v4-evidence/verification.json",
+      "detail": "28 secteurs au catalogue ; 8 parcourus dans la recette habitat.",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/ba3d4340d1787fd05c2f9fad08062765f8f1ac46/docs/gameplay/reserve-hunt-habitat-v4-evidence/verification.json",
+      "git_blob": "4127edf889908ae804f61de55b308cd6187dfe3a",
+      "sha256": "f6cf8d9ee7268c018b0c7d3ff0d563dab3f002d48d693bc23ec1df004d33786d"
+    },
+    {
+      "id": "R40",
+      "label": "V277 : rapprochement des preuves",
+      "revision": "8d82b8977787bfda693502f35849f412cec5a3fe",
+      "path": "production/hunt-feedback-v277/verification.json",
+      "detail": "149 tests et recettes ciblées ; sources du lot, pas qualification de l’intégration.",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/8d82b8977787bfda693502f35849f412cec5a3fe/production/hunt-feedback-v277/verification.json",
+      "git_blob": "e62165ba2542544ade0bd9eb10379cfa03b27e56",
+      "sha256": "727a7296ef17cc89216d9e3b23adb850726ce1fe3c0de798b7ab6c49a8896fd3"
+    },
+    {
+      "id": "R41",
+      "label": "V273 : couverture partielle",
+      "revision": "140c0a8873b95b6241c02d0fb33c09c3d48b7599",
+      "path": "production/continuity-20261209-v273/evidence-consistency.json",
+      "detail": "Deux recettes en échec ; aucun gain de fluidité démontré.",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/267",
+      "git_blob": "4aff3a7f8a44b6a3ac000ee59c7c7d2d7b805fbb",
+      "sha256": "acfeb1c5b16e7e3cf971891958023077507631511c07400cea0da4a32d701f6f",
+      "url_kind": "publication-tracking; source path and local candidate commit recorded separately"
+    },
+    {
+      "id": "R42",
+      "label": "V273 : tests et TypeScript ciblés",
+      "revision": "140c0a8873b95b6241c02d0fb33c09c3d48b7599",
+      "path": "production/continuity-20261209-v273/checks/verification.json",
+      "detail": "67 tests dans 9 fichiers ; deux cibles TypeScript, pas tsc global.",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/267",
+      "git_blob": "289990fc335c2b44dbbb2889a0ce0568c80c967c",
+      "sha256": "fa03ed526913cdace9b9afcfd5c8ac13dbe09edeaf90118f4fe10e93c1bfe33b",
+      "url_kind": "publication-tracking; source path and local candidate commit recorded separately"
+    },
+    {
+      "id": "R43",
+      "label": "V272 : historique de contrôle",
+      "revision": "140c0a8873b95b6241c02d0fb33c09c3d48b7599",
+      "path": "production/continuity-20261208-v272/evidence-consistency.json",
+      "detail": "Résultats V272 conservés, non additionnés aux résultats V273.",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/267",
+      "git_blob": "5d764fde789583adbbd17a42ed5c495cf4973958",
+      "sha256": "da5ed80f529e9e7d3b3c4d565f4d3c9ceb79faaeaf21bb6d873c0d9cbe671bdb",
+      "url_kind": "publication-tracking; source path and local candidate commit recorded separately"
+    },
+    {
+      "id": "R44",
+      "label": "Lifecycle b0 : journal CI historique",
+      "revision": "b0c64bb598737da206af4458fe145f2de8c39362",
+      "path": null,
+      "detail": "6 scénarios réussis puis timeout flayed ; aucun état d’opération au point d’échec.",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48204016558/job/147963215242"
+    },
+    {
+      "id": "R45",
+      "label": "Intégration : instantané des 26 sources",
+      "revision": "94bd52a57dbb571f6382a68923d9041c64fff967",
+      "path": null,
+      "detail": "Arbre identique à b499a033 ; inclut les 26 sélections et la tête publiée df102694.",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/291",
+      "url_kind": "integration-tracking; local unpublished snapshot is not a public commit URL"
+    },
+    {
+      "id": "R46",
+      "label": "Classeur précédent : version immuable",
+      "revision": "4be0fc43143527d56f9b1b6400baa9640f840259",
+      "path": "docs/audit-global-20261209/AUDIT_PRIORITES_YAUTJA_20261209.xlsx",
+      "detail": "68 lignes, quatre feuilles et dix priorités conservées dans la nouvelle version.",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/4be0fc43143527d56f9b1b6400baa9640f840259/docs/audit-global-20261209/AUDIT_PRIORITES_YAUTJA_20261209.xlsx",
+      "git_blob": "cd908c666be6e7e85bcf1d2ad2821fc60020dd61",
+      "sha256": "31ae71be0b43bbc52295a82f9d4842d89e499e1a7a85b5c2b1acdca301c4e82c"
+    },
+    {
+      "id": "R47",
+      "label": "PR #296 : 23 workflows GitHub réussis",
+      "revision": "040f73cfe36bdf6be2bf7eb52fdd63cbe4d50a86",
+      "path": null,
+      "detail": "Lecture API sur cette tête exacte et l’événement pull_request. Ne qualifie pas l’arbre consolidé.",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/296/checks",
+      "local_receipt": "CI_PR296_040f73cf_20261209.json",
+      "sha256": "78f0ffa555d00830496fed07fb1627960892d72a35c73c72a1487379869e06a9"
+    }
+  ]
+}

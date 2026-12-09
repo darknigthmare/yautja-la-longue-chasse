@@ -15,12 +15,16 @@ const target=rules.territories.find(t=>t.id!==seeded.baseId&&
 if(!team||!target)throw new Error("Missing valid native V115 operation");
 const gameAudio=new GameAudio();
 const createSceneAudio=()=>gameAudio.createSceneAudio();
+// V152 explicitly exercises the retained V115 RTS archive through the native
+// initialMode prop. The general RTS card now opens the separate modern engine.
+// This selects only the starting UI mode; no mission or archive is prefilled.
+const initialMode=new URLSearchParams(window.location.search).get("initialMode")==="rts"?"rts":undefined;
 function Fixture(){
   return <main data-testid="v147-actual-four-mode-lab"
       data-legal-team={team} data-legal-target={target}
       data-initial-rav={seeded.rav}>
     <h1>V151 : Quatre modes V115 et verrou réel des archives</h1>
-    <ClanWarOperationsV115 rules={rules} active persist createSceneAudio={createSceneAudio}/>
+    <ClanWarOperationsV115 rules={rules} active persist initialMode={initialMode} createSceneAudio={createSceneAudio}/>
   </main>;
 }
 const mount=document.getElementById("root");

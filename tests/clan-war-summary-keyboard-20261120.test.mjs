@@ -47,7 +47,8 @@ function fixture(){
  Object.defineProperty(globalThis,'Element',{configurable:true,writable:true,value:Target});
  const draft=api.createWarRtsSquadsV133('W3-RTS01',api.DEFAULT_WAR_RULES_V6);
  const launched=api.launchWarRtsSquadsV133(draft);assert.equal(launched.accepted,true,launched.message);
- const env={...api,state:launched.state,selected:launched.state.squads[0],
+ // The RTS component's `active` prop (V133 gamepad ownership) is read by the key handler.
+ const env={...api,active:true,state:launched.state,selected:launched.state.squads[0],
   setFeedback(){},setState(next){env.state=next;}};
  const handle=runInNewContext(code,env);
  return{env,handle,restore(){if(previousElement)Object.defineProperty(globalThis,'Element',previousElement);else delete globalThis.Element;}};

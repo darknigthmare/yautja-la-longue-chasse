@@ -1,0 +1,34 @@
+{
+  "id": "civilian-adult",
+  "generator": "OpenAI image_gen builtin",
+  "createdAt": "2026-12-05",
+  "prompt": "Create ONE single full-body transparent 2D game character sprite based on the unarmed adult man standing under the palapa in the center of the provided Predator (1987) film reference: broad light straw hat, simple open dusty brown long-sleeve shirt over bare upper chest, loose light beige working trousers, dark worn plain shoes. Medium build adult with tan/brown complexion; neutral everyday posture, hands relaxed, no weapon or equipment. Preserve only observed ordinary clothing, no military gear, no stereotyped ornaments, no invented name or uniform. 3/4 side view facing right, head and feet entirely visible, generous transparent margins; standing still as peaceful background NPC. Detailed hand-painted semi-realistic 2D game art, crisp outline and natural human proportions, muted authentic 1980s local civilian palette, neutral upper-left lighting. No scene, no fire, no palapa, no floor, no shadow or halo, no labels or extra characters. True transparent alpha.",
+  "transparentRequested": true,
+  "references": [
+    {
+      "role": "film-screencap",
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-016.jpg",
+      "filename": "predator1-bluray-016.jpg",
+      "sha256": "2ae230e1695a32addec02526cefeaab7a6a54c97a7fee312b93e66f0c83e32d7"
+    }
+  ],
+  "file": "assets/civilian-adult.png",
+  "generatedSourceBasename": "exec-e1fd8025-c5f6-4e02-99b0-9bb152ced7e0.png",
+  "sha256": "0edef743b5fc6e4557f4f83daee54c477604b46cede37d40d7301c6e2cad497c",
+  "width": 1024,
+  "height": 1536,
+  "alphaExtrema": [
+    0,
+    254
+  ],
+  "bounds": {
+    "x": 314,
+    "y": 51,
+    "width": 380,
+    "height": 1440
+  },
+  "reviewStatus": "reference-guided-candidate",
+  "humanValidated": false,
+  "frames": 1,
+  "pixelEdits": []
+}

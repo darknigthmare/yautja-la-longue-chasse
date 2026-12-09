@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import {createHash} from "node:crypto";
 import {readFile} from "node:fs/promises";
 import path from "node:path";
 import test from "node:test";
@@ -7,15 +8,23 @@ import vm from "node:vm";
 import ts from "typescript";
 import {build} from "esbuild";
 import {Linter} from "eslint";
-const compiled=await build({stdin:{contents:`export * from "./app/game/save";export * from "./app/game/systems/harvestInventoryV112";`,resolveDir:process.cwd(),loader:"ts"},bundle:true,write:false,platform:"node",format:"esm",logLevel:"silent"});
+const compiled=await build({stdin:{contents:`export * from "./app/game/save";export * from "./app/game/systems/harvestInventoryV112";export {huntCargoWasExtractedV1} from "./app/game/systems/huntRetreatV1";
+export * from "./app/game/systems/mimicrySaveReferencesV276";
+export {confirmedMainlineYearV1} from "./app/game/systems/galacticChronologyV1";
+export {historicalDepartureOnArrivalV1} from "./app/game/systems/historicalDepartureV1";
+export {temporalDepartureWarningV1,temporalDeparturePreflightBlockV1,temporalHistoricalSaveIntegrityV1,temporalConsentMatchesV1,temporalWarningFingerprintV1} from "./app/game/systems/temporalDepartureWarningV1";
+export {inspectSpaceRoutesV159} from "./app/game/systems/spaceRoutesV159";`,resolveDir:process.cwd(),loader:"ts"},bundle:true,write:false,platform:"node",format:"esm",logLevel:"silent"});
 const api=await import("data:text/javascript;base64,"+Buffer.from(compiled.outputFiles[0].text).toString("base64"));
 const source=await readFile(new URL("../app/game/GameClient.tsx",import.meta.url),"utf8");
 const ast=ts.createSourceFile("GameClient.tsx",source,ts.ScriptTarget.Latest,true,ts.ScriptKind.TSX);
 function callback(name,bindings) {
   let declaration;
-  function visit(node){if(ts.isVariableDeclaration(node)&&ts.isIdentifier(node.name)&&node.name.text===name)declaration=node;ts.forEachChild(node,visit);}
-  visit(ast);assert.ok(declaration&&ts.isCallExpression(declaration.initializer),name);
-  const expression=declaration.initializer.arguments[0];assert.ok(ts.isArrowFunction(expression)||ts.isFunctionExpression(expression));
+  function visit(node){if((ts.isVariableDeclaration(node)&&ts.isIdentifier(node.name)&&node.name.text===name)||
+    (ts.isFunctionDeclaration(node)&&node.name?.text===name))declaration=node;ts.forEachChild(node,visit);}
+  visit(ast);assert.ok(declaration,name);
+  const expression=ts.isFunctionDeclaration(declaration)?declaration:
+    (assert.ok(ts.isCallExpression(declaration.initializer),name),declaration.initializer.arguments[0]);
+  assert.ok(ts.isArrowFunction(expression)||ts.isFunctionExpression(expression)||ts.isFunctionDeclaration(expression));
   const compiled=ts.transpileModule("("+expression.getText(ast)+")",{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.ESNext}});
   return vm.runInNewContext(compiled.outputText,bindings);
 }
@@ -35,11 +44,14 @@ test("the lifecycle browser harness binds its real callbacks and persists extrac
   }
   visit(harnessAst);assert.ok(extractor);assert.equal(loaders.length,1);
   const root=fileURLToPath(new URL("../",import.meta.url));
+  const runtimeSourceSha256={};
   const load=vm.runInNewContext(`(()=>{${extractor.getText(harnessAst)};return ${loaders[0].getText(harnessAst)};})()`,
-    {assert,ts,path,root,fs:{readFile}});
+    {assert,ts,path,root,fs:{readFile},createHash,runtimeSourceSha256});
   const generated=await load({path:"hunt-lifecycle-callbacks-v112"});
+  assert.equal(runtimeSourceSha256["app/game/GameClient.tsx"],createHash("sha256").update(source).digest("hex"),
+    "The harness diagnostic fingerprints the actual GameClient source it extracts");
   const javascript=ts.transpileModule(generated.contents,{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.ESNext}}).outputText;
-  const diagnostics=new Linter().verify(javascript,{languageOptions:{ecmaVersion:2022,sourceType:"module",globals:{window:"readonly"}},rules:{"no-undef":"error"}});
+  const diagnostics=new Linter().verify(javascript,{languageOptions:{ecmaVersion:2022,sourceType:"module",globals:{window:"readonly",structuredClone:"readonly"}},rules:{"no-undef":"error"}});
   assert.deepEqual(diagnostics.map(item=>item.message),[],"Every runtime identifier in the extracted callbacks must have a harness binding");
   const compiled=await build({stdin:{...generated,contents:generated.contents+
     '\nexport {defaultSave,replaceSaveWithStatus,loadSaveWithStatus,SAVE_STORAGE_KEY} from "./save";\n'+
@@ -52,15 +64,18 @@ test("the lifecycle browser harness binds its real callbacks and persists extrac
   const initial=runtime.defaultSave("2026-11-08T00:00:00.000Z");
   initial.profile.clanMarks=100;initial.inventory.fieldToolIds=["flaying-tool"];
   const written=runtime.replaceSaveWithStatus(initial);assert.equal(written.persisted,true);
-  const saveRef={current:written.save},observed={clears:0,toasts:[]};
+  const saveRef={current:written.save},observed={clears:0,toasts:[],captureWritePending:false};
+  const reserveCapturePendingUpdateRefV1={current:null};
   const mission=runtime.MISSION_BY_ID["jungle-vey"];
   const encounterRun=saveRef.current.missionProgress[mission.id].attempts;
   const activeHuntSessionRef={current:{
     runId:"v112-conservation-run",missionId:mission.id,encounterRun,ownerSaveCreatedAt:saveRef.current.createdAt,configuration:{},
   }};
   const callbacks=runtime.makeGameClientCallbacksV112({saveRef,sessionAliveRef:{current:true},activeHuntSessionRef,
+    reserveCapturePendingUpdateRefV1,setReserveCaptureWritePendingV1:value=>{observed.captureWritePending=value;},
     setSave:value=>{saveRef.current=value;},setScreen:value=>{observed.screen=value;},setToast:value=>observed.toasts.push(value),
     setSaveFailure:value=>{observed.failure=value;},setLastResult:value=>{observed.result=value;},
+    setLastMedicalReturnRunIdV1:value=>{observed.lastMedicalReturnRunIdV1=value;},
     clearHuntSession:()=>{observed.clears++;activeHuntSessionRef.current=null;}});
   const result={missionId:mission.id,difficultyId:"hunter",outcome:"success",score:80,kills:1,scans:1,elapsedSeconds:60,
     completedObjectiveIds:mission.objectives.map(objective=>objective.id),honorEvents:[],trophyQuality:"worthy",secondWindUsed:false,
@@ -80,6 +95,7 @@ test("the lifecycle browser harness binds its real callbacks and persists extrac
   const committed=storage.getItem(runtime.SAVE_STORAGE_KEY),marks=saveRef.current.profile.clanMarks;
   callbacks.completeMission(result);assert.equal(observed.clears,1);assert.equal(storage.getItem(runtime.SAVE_STORAGE_KEY),committed);
   assert.equal(callbacks.performConservationActionV112("start",specimen.id).ok,true);
+  assert.equal(reserveCapturePendingUpdateRefV1.current,null);assert.equal(observed.captureWritePending,false);
   assert.equal(saveRef.current.profile.clanMarks,marks-2);assert.equal(saveRef.current.inventory.harvestV112.jobs.length,1);
   assert.equal(callbacks.performConservationActionV112("start",specimen.id).ok,false);
   const reloaded=runtime.loadSaveWithStatus();assert.equal(reloaded.loaded,true);
@@ -128,10 +144,13 @@ test("tool repair is acknowledged with the same inventory write and preserves it
 test("terminal delivery preflight retains an incompatible result without retiring the active hunt or writing campaign rewards",()=>{
   const s=api.defaultSave(),saveRef={current:s},pending=[],toasts=[];
   let writes=0,clears=0;
-  const bindings={saveRef,pendingTrophyCommitRef:{current:null},sessionAliveRef:{current:true},missionSettlementRef:{current:false},
+  const bindings={...api,saveRef,entry:{ownerCreatedAt:s.createdAt},mimicryWriteAttemptRefV276:{current:null},pendingTrophyCommitRef:{current:null},sessionAliveRef:{current:true},missionSettlementRef:{current:false},
     checkHuntSessionForSettlement:()=>true,activeHuntSessionRef:{current:{runId:"live"}},
-    deliverHarvestV112:api.deliverHarvestV112,setPendingHuntResult:x=>pending.push(x),setToast:x=>toasts.push(x),
-    writeSaveWithStatus:()=>{writes++;throw Error("must not write");},clearHuntSession:()=>{clears++;}};
+    deliverHarvestV112:api.deliverHarvestV112,huntCargoWasExtractedV1:api.huntCargoWasExtractedV1,setPendingHuntResult:x=>pending.push(x),setToast:x=>toasts.push(x),
+    writeSaveWithStatus:()=>{writes++;throw Error("must not write");},clearHuntSession:()=>{clears++;},
+    setSave:next=>{saveRef.current=next;},setSaveFailure:failure=>assert.equal(failure,null)};
+  bindings.reconcileMimicryAttemptV276=callback("reconcileMimicryAttemptV276",bindings);
+  bindings.writeCampaignAfterMimicryV276=callback("writeCampaignAfterMimicryV276",bindings);
   const finish=callback("completeMission",bindings);
   const result={missionId:"jungle-vey",outcome:"success",harvestEncounterRunV112:0,specimensV112:[specimen],toolUseIdsV112:["jungle-vey:0:flay:prey"]};
   finish(result,false);
@@ -145,7 +164,11 @@ function recoveryHarness(){
   base.inventory.harvestV112.specimens=[{...specimen},{...specimen,id:"jungle-vey:0:other:hide",sourceId:"jungle-vey:0:other"}];
   const saveRef={current:base},pendingSocialWriteRef={current:null},writes=[],toasts=[],reactSaves=[];
   let confirm=false,reconciles=0;
-  const bindings={...api,saveRef,pendingSocialWriteRef,sessionAliveRef:{current:true},pendingTrophyCommitRef:{current:null},
+  const pendingTemporalProgressionRefV1={current:null};
+  const bindings={...api,saveRef,pendingSocialWriteRef,entry:{ownerCreatedAt:base.createdAt},mimicryWriteAttemptRefV276:{current:null},sessionAliveRef:{current:true},pendingTrophyCommitRef:{current:null},structuredClone,
+    reserveCapturePendingUpdateRefV1:{current:null},reserveCaptureWritePendingV1:false,
+    reserveIntakeStateChangedV1:callback("reserveIntakeStateChangedV1",{}),
+    pendingTemporalProgressionRefV1,setPendingTemporalProgressionV1:value=>{pendingTemporalProgressionRefV1.current=value;},
     pendingTerminalRunRef:{current:null},activeHuntSessionRef:{current:null},
     screen:"trophies",settingsOpen:false,archiveTransferBusy:false,archiveRecoveryIssue:null,campaignSaveBusy:false,
     setToast:x=>toasts.push(x),setSaveFailure:()=>{},setSave:x=>reactSaves.push(x),
@@ -153,6 +176,10 @@ function recoveryHarness(){
     writeSaveWithStatus(next){writes.push(next);return {save:next,persisted:confirm,failure:confirm?null:"write-failed"};},
     isExplorationMission:()=>false,reconcileHuntWrite:()=>null,explorationWriteFailure:()=>assert.fail("no active hunt"),
   };
+  bindings.setReserveCaptureWritePendingV1=value=>{bindings.reserveCaptureWritePendingV1=value;};
+  bindings.trackReserveCaptureWriteV1=callback("trackReserveCaptureWriteV1",bindings);
+  bindings.reconcileMimicryAttemptV276=callback("reconcileMimicryAttemptV276",bindings);
+  bindings.writeCampaignAfterMimicryV276=callback("writeCampaignAfterMimicryV276",bindings);
   bindings.persistSocialProgress=callback("persistSocialProgress",bindings);
   const handler=callback("performConservationActionV112",bindings);
   return {handler,saveRef,pendingSocialWriteRef,writes,toasts,reactSaves,setConfirm:x=>{confirm=x;},reconciles:()=>reconciles};

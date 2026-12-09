@@ -10,7 +10,7 @@ import styles from './HomeworldArchiveV106.module.css';
 
 /** Existing native pixels and measured feet, shared with the V106 solid hulls.
  * The case follows the carrier as a load marker; no new hand-grip pose is claimed. */
-export default function HomeworldArchiveWorldV106({levelId,seconds,ledger,active}:{levelId:string;seconds:number;ledger:HomeworldArchiveLedgerV106;active:boolean}){
+export default function HomeworldArchiveWorldV106({levelId,seconds,ledger,active,reducedMotion=false}:{levelId:string;seconds:number;ledger:HomeworldArchiveLedgerV106;active:boolean;reducedMotion?:boolean}){
   if(levelId!=='0')return null;
   const p=homeworldProjectGroundV64(b.host),placement=homeworldModularPlacementV64('classic','reference',100);
   const cases=ledger.receipt?.cases??b.cases.map(c=>({id:c.id,...c.origin,place:'ground' as const}));
@@ -20,7 +20,7 @@ export default function HomeworldArchiveWorldV106({levelId,seconds,ledger,active
   };
   return <>
     {placement&&<span className={styles.host} data-homeworld-archivist-v106={b.npcId} data-staging="neutral-existing-body-local-study-post" style={{left:p.x,top:p.y,zIndex:homeworldSceneDepthV78(b.host.y,0)}}>
-      <HomeworldModularHunter morphId="classic" dreadStyleId="classic" appearance={{skinId:'ochre-mottle',dreadTintId:'obsidian',headStyleId:'reference'}} motionPhase={seconds} style={{...placement,position:'absolute'}}/>
+      <HomeworldModularHunter animated worldMorphology reducedMotion={reducedMotion} motionActorId={b.npcId} morphId="classic" dreadStyleId="classic" appearance={{skinId:'ochre-mottle',dreadTintId:'obsidian',headStyleId:'reference'}} motionPhase={seconds} style={{...placement,position:'absolute'}}/>
       {active&&<span className={styles.worldLabel}>Archiviste · dossiers séparés</span>}
     </span>}
     {b.supports.map(s=><span key={s.id} data-archive-support-v106={s.id}>{prop(s.id,s.artId,s,76)}{(()=>{const p=homeworldProjectGroundV64(s);return <span className={styles.worldLabel} style={{position:'absolute',left:p.x-48,top:p.y-89,zIndex:homeworldSceneDepthV78(s.y,0)+2}}>{s.label}</span>;})()}</span>)}

@@ -13,14 +13,15 @@ const localPath = (src) => fileURLToPath(new URL("../public" + src, import.meta.
 
 test("PIT rig layers refer to existing registered alpha cutouts, never opaque selection images", async () => {
   const { PIT_MODULAR_FIGHTER_IDS, getPitFighterArtLayers } = await registry;
-  const paths = new Set();
+  const paths = new Set(), placedSources = new Set();
   for (const id of PIT_MODULAR_FIGHTER_IDS) {
     const layers = getPitFighterArtLayers(id);
     assert.equal(layers.filter((layer) => layer.id.startsWith("body-")).length, 15);
     assert.equal(new Set(layers.map((layer) => layer.id)).size, layers.length);
     for (const layer of layers) {
       paths.add(layer.src);
-      if(layer.src.includes('/v62/')) {
+      if(layer.placement) {
+        placedSources.add(layer.src);
         assert(layer.placement, 'native head/mask needs an explicit rig destination');
         assert(layer.placement.width < 130 && layer.placement.height < 140);
         const meta=await sharp(localPath(layer.src)).metadata();
@@ -30,7 +31,7 @@ test("PIT rig layers refer to existing registered alpha cutouts, never opaque se
   }
   for (const src of paths) {
     const meta = await sharp(localPath(src)).metadata();
-    if(!src.includes('/v62/')) {
+    if(!placedSources.has(src)) {
       assert.equal(meta.width, 256, src);
       assert.equal(meta.height, 384, src);
     }

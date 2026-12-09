@@ -1,0 +1,44 @@
+{
+  "date": "2026-12-08",
+  "jobs": [
+    {
+      "id": "feral-gauntlet-neca",
+      "prompt": "Create one complete isolated 2D game equipment master of this exact Feral Predator detachable forearm gauntlet from the NECA Camo Reveal 2024 reference. Faithfully retain the reference's observed three-quarter projection: open concave dark ribbed inner cuff at left and center, elongated asymmetrical engraved metal outer side plate at right, bone-tan inset panels, small dark oval ports and curved vent grooves. The top and bottom ends, all edges and every visible part must be entirely included. Use the same proportions and silhouette as this reference, enlarged cleanly for a high resolution game asset. The object is opaque dark metal and tan inserts, not camouflage transparency. Preserve the observed visible geometry; do not invent a display, wrist blades, launcher, hand, arm, cords, or any hidden mechanism. One assembled object only; no extra parts, no panel labels, no numbers, no annotations, no text, no ground, no shadows outside its silhouette. Neutral even studio shading appropriate to the existing detailed realistic 2D arsenal. Centered upright with generous clear margin and true transparent background. This is a fictional game sprite and the visible surfaces will be separated at their actual seams afterward.",
+      "referencedImagePaths": [
+        "/workspace/scratch/f1260f7d1a8f/yautja/production/modular-weapons-20261207/research/continuation-20261208-references/feral-gauntlet-2024-native.png"
+      ],
+      "transparentBackground": true,
+      "tool": "image_gen.imagegen",
+      "status": "generated-integrated-native-kit",
+      "originalPath": "/workspace/scratch/f1260f7d1a8f/generated_images/exec-d1791282-c593-45ea-836f-8e5cb505e5a7.png",
+      "sourcePath": "production/modular-weapons-20261207/continuation-20261208/generated/feral-gauntlet-neca.png",
+      "sourceSha256": "11b5c00caf3a77445e37ae24f2a069e1fb095ca19a714e562fc9f2510b7017ef",
+      "nativeDimensions": [
+        1076,
+        1462
+      ],
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "partCount": 3,
+      "reviewPath": "production/modular-weapons-20261207/continuation-20261208/legacy-kit-review.md"
+    },
+    {
+      "id": "wolf-combistick-avpr-compact",
+      "prompt": "Create the complete COMPACT state of the Wolf Predator combistick as one isolated 2D game master. Image 1 is our existing extended horizontal master and defines rendering style, straight horizontal axis, front-facing side projection, engraved bronze grip and silver steel finish. Image 2 documents the actual fully compact accessory, and controls its compact silhouette and nesting: the two engraved bronze grip halves meet at the central silver dark band; the two finned bronze collars sit directly near the grip ends with the long plain steel telescopic tubes hidden; the two hollow slotted metal spear points sit directly near those collars, leaving no long exposed thin shaft. Both tips must be fully visible. Reuse the observed details and shapes of the same assembly, no extra fins, no extra holes, no mechanical inventions. Match the grip scale and its center to image 1 as closely as possible: wide horizontal transparent canvas, grip centered, total compact assembly substantially shorter than the extended master. Whole object in one image, all visible edges included. Keep the compact assembly perfectly straight horizontal, even neutral lighting, no ground, no cast shadow, no hand, no scenery, no annotations, no text, no exploded parts. Preserve true transparency. This is an alternate visual state of the same fictional game equipment, not a new weapon model.",
+      "referencedImagePaths": [
+        "/workspace/scratch/f1260f7d1a8f/yautja/production/modular-weapons-20261207/generated/wolf-combistick-avpr.png",
+        "/workspace/scratch/f1260f7d1a8f/reference-research-54/wolf-combi-2.jpg"
+      ],
+      "transparentBackground": true,
+      "tool": "image_gen.imagegen",
+      "status": "moderation-blocked",
+      "noRetry": true,
+      "error": {
+        "requestId": "8f6a9013-743f-4430-b752-655ec9892af6",
+        "stage": "input",
+        "category": "violence",
+        "message": "image generation failed: http 400 Bad Request: Some(\"{\\n  \\\"error\\\": {\\n    \\\"message\\\": \\\"Your request was rejected by the safety system. If you believe this is an error, contact us at help.openai.com and include the request ID 8f6a9013-743f-4430-b752-655ec9892af6. safety_violations=[violence].\\\",\\n    \\\"type\\\": \\\"image_generation_user_error\\\",\\n    \\\"param\\\": null,\\n    \\\"code\\\": \\\"moderation_blocked\\\",\\n    \\\"moderation_details\\\": {\\n      \\\"moderation_stage\\\": \\\"input\\\",\\n      \\\"categories\\\": [\\n        \\\"violence\\\"\\n      ]\\n    }\\n  }\\n}\")"
+      }
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "id": "H058",
+  "mode": "built-in image_gen",
+  "full_body": "Use case: historical-scene. ONE vertical 2:3 full-body individual casting photograph of Harjit Kaur, original 36-year-old Sikh woman fighter and escort from Punjab circa1719. Tall powerful build, medium-deep brown skin, oval strong face, large expressive dark eyes, slight under-eye lines, black hair fully secured in a simple indigo cloth turban, calm determined expression. Historically grounded practical early eighteenth-century Punjabi attire: indigo long cotton chola with full modest coverage, cream fitted trousers, broad woven waist sash, leather jutti footwear, worn leather wrist bracelet. Sheathed curved talwar saber at waist, plain spear held upright with tip fully inside frame, travel water flask at hip. No modern insignia or fantasy armor. Single standing adult three-quarter view, entire body from top of turban and spear to both feet completely visible with generous margin. Natural cinematic photographic realism, realistic hands/anatomy and fabric texture. Simple dark olive-gray studio background, soft readable side light, subtle grounded shadow. No celebrity likeness, no text/logo/watermark/collage/border, no other people, no gore.",
+  "portrait": "Use case: identity-preserve. ONE individual square 1:1 head-and-shoulders portrait of the exact Harjit Kaur in the reference, 36-year-old Sikh woman escort circa1719. Preserve her exact mature oval face, dark expressive eyes, medium-deep brown skin, features, indigo wrapped turban, indigo cotton chola and leather shoulder strap. Slight three-quarter pose at eye level, calm determined direct gaze, natural pores and authentic fabric fibers. Full turban and head inside frame with margin; upper chest crop and both shoulders. Same simple dark olive-gray studio backdrop and soft readable lateral lighting, cinematic photorealistic game casting photograph. No weapons across face, no alternate person, no age change, no beauty filter, no text/logo/border/collage, no modern insignia or costume.",
+  "revision_v2": {
+    "armed_at_selection": true,
+    "primary_weapon": "Lance",
+    "edits": [],
+    "full_body_current": "full_body/H058_full_body.png",
+    "portrait_current": "portraits/H058_portrait.png"
+  }
+}

@@ -1,0 +1,488 @@
+{
+  "status": "PASS",
+  "browser": "158.0.8127.0",
+  "results": [
+    {
+      "id": "jungle-articulated-arm",
+      "status": "PASS",
+      "parts": 3,
+      "gameplayProfile": true,
+      "pivots": true,
+      "nativePartDownload": true,
+      "catalogueLazyInspector": true
+    },
+    {
+      "id": "jungle-wrist-gauntlet",
+      "status": "PASS",
+      "parts": 2,
+      "gameplayProfile": true,
+      "pivots": true,
+      "nativePartDownload": true,
+      "catalogueLazyInspector": true
+    },
+    {
+      "id": "city-wrist-gauntlet",
+      "status": "PASS",
+      "parts": 2,
+      "gameplayProfile": true,
+      "pivots": true,
+      "nativePartDownload": true,
+      "catalogueLazyInspector": true
+    },
+    {
+      "id": "feral-wrist-shield",
+      "status": "PASS",
+      "parts": 2,
+      "gameplayProfile": true,
+      "pivots": true,
+      "nativePartDownload": true,
+      "catalogueLazyInspector": true
+    },
+    {
+      "id": "city-wrist-blades",
+      "status": "PASS",
+      "parts": 3,
+      "gameplayProfile": true,
+      "pivots": true,
+      "nativePartDownload": true,
+      "catalogueLazyInspector": true
+    },
+    {
+      "id": "lasershot-cyber-claw",
+      "status": "PASS",
+      "parts": 9,
+      "gameplayProfile": true,
+      "pivots": true,
+      "nativePartDownload": true,
+      "catalogueLazyInspector": true
+    },
+    {
+      "id": "anubis-eye-of-ra-phg",
+      "status": "PASS",
+      "parts": 3,
+      "gameplayProfile": true,
+      "pivots": true,
+      "nativePartDownload": true,
+      "catalogueLazyInspector": true
+    },
+    {
+      "id": "exalted-dual-swords-phg",
+      "status": "PASS",
+      "parts": 3,
+      "gameplayProfile": true,
+      "pivots": true,
+      "nativePartDownload": true,
+      "catalogueLazyInspector": true
+    },
+    {
+      "id": "father-yautja-sword-phg",
+      "status": "PASS",
+      "parts": 2,
+      "gameplayProfile": true,
+      "pivots": true,
+      "nativePartDownload": true,
+      "catalogueLazyInspector": true
+    },
+    {
+      "id": "gladiator-trident-phg",
+      "status": "PASS",
+      "parts": 5,
+      "gameplayProfile": true,
+      "pivots": true,
+      "nativePartDownload": true,
+      "catalogueLazyInspector": true
+    },
+    {
+      "id": "jotun-shock-gauntlet-phg",
+      "status": "PASS",
+      "parts": 4,
+      "gameplayProfile": true,
+      "pivots": true,
+      "nativePartDownload": true,
+      "catalogueLazyInspector": true
+    },
+    {
+      "id": "jungle-wrist-blades",
+      "status": "PASS",
+      "parts": 3,
+      "gameplayProfile": true,
+      "pivots": true,
+      "nativePartDownload": true,
+      "catalogueLazyInspector": true
+    },
+    {
+      "id": "witch-scout-drone-phg",
+      "status": "PASS",
+      "parts": 7,
+      "gameplayProfile": true,
+      "pivots": true,
+      "nativePartDownload": true,
+      "catalogueLazyInspector": true
+    },
+    {
+      "id": "city-plasma-caster",
+      "status": "PASS",
+      "parts": 2,
+      "gameplayProfile": true,
+      "pivots": true,
+      "nativePartDownload": true,
+      "catalogueLazyInspector": true
+    },
+    {
+      "id": "clan-leader-tentacle-neca",
+      "status": "PASS",
+      "parts": 7,
+      "gameplayProfile": true,
+      "pivots": true,
+      "nativePartDownload": true,
+      "catalogueLazyInspector": true
+    },
+    {
+      "id": "cleopatra-ancient-disc-phg",
+      "status": "PASS",
+      "parts": 2,
+      "gameplayProfile": true,
+      "pivots": true,
+      "nativePartDownload": true,
+      "catalogueLazyInspector": true
+    },
+    {
+      "id": "lasershot-assault-cannon-neca",
+      "status": "PASS",
+      "parts": 3,
+      "gameplayProfile": true,
+      "pivots": true,
+      "nativePartDownload": true,
+      "catalogueLazyInspector": true
+    },
+    {
+      "id": "war-club-phg",
+      "status": "PASS",
+      "parts": 3,
+      "gameplayProfile": true,
+      "pivots": true,
+      "nativePartDownload": true,
+      "catalogueLazyInspector": true
+    },
+    {
+      "id": "wolf-chain-whip-avpr",
+      "status": "PASS",
+      "parts": 6,
+      "gameplayProfile": true,
+      "pivots": true,
+      "nativePartDownload": true,
+      "catalogueLazyInspector": true
+    },
+    {
+      "id": "wolf-plasma-caster-avpr",
+      "status": "PASS",
+      "parts": 3,
+      "gameplayProfile": true,
+      "pivots": true,
+      "nativePartDownload": true,
+      "catalogueLazyInspector": true
+    },
+    {
+      "id": "wolf-wrist-blades-avpr",
+      "status": "PASS",
+      "parts": 3,
+      "gameplayProfile": true,
+      "pivots": true,
+      "nativePartDownload": true,
+      "catalogueLazyInspector": true
+    },
+    {
+      "id": "wolf-articulated-arm",
+      "status": "PASS",
+      "parts": 2,
+      "gameplayProfile": true,
+      "pivots": true,
+      "nativePartDownload": true,
+      "catalogueLazyInspector": true
+    },
+    {
+      "id": "smart-disc-phg",
+      "status": "PASS",
+      "parts": 4,
+      "gameplayProfile": true,
+      "pivots": true,
+      "nativePartDownload": true,
+      "catalogueLazyInspector": true
+    },
+    {
+      "id": "dek-bow-badlands",
+      "status": "PASS",
+      "parts": 6,
+      "gameplayProfile": true,
+      "pivots": true,
+      "nativePartDownload": true,
+      "catalogueLazyInspector": true
+    },
+    {
+      "id": "dek-combistick-badlands",
+      "status": "PASS",
+      "parts": 5,
+      "gameplayProfile": true,
+      "pivots": true,
+      "nativePartDownload": true,
+      "catalogueLazyInspector": true
+    },
+    {
+      "id": "dek-sword-badlands",
+      "status": "PASS",
+      "parts": 2,
+      "gameplayProfile": true,
+      "pivots": true,
+      "nativePartDownload": true,
+      "catalogueLazyInspector": true
+    },
+    {
+      "id": "feral-wrist-blades",
+      "status": "PASS",
+      "parts": 3,
+      "gameplayProfile": true,
+      "pivots": true,
+      "nativePartDownload": true,
+      "catalogueLazyInspector": true
+    },
+    {
+      "id": "kwei-shield-badlands",
+      "status": "PASS",
+      "parts": 3,
+      "gameplayProfile": true,
+      "pivots": true,
+      "nativePartDownload": true,
+      "catalogueLazyInspector": true
+    },
+    {
+      "id": "samurai-katana-phg",
+      "status": "PASS",
+      "parts": 3,
+      "gameplayProfile": true,
+      "pivots": true,
+      "nativePartDownload": true,
+      "catalogueLazyInspector": true
+    },
+    {
+      "id": "dek-training-wrist-blades",
+      "status": "PASS",
+      "parts": 3,
+      "gameplayProfile": true,
+      "pivots": true,
+      "nativePartDownload": true,
+      "catalogueLazyInspector": true
+    },
+    {
+      "id": "lasershot-wrist-shield-neca",
+      "status": "PASS",
+      "parts": 2,
+      "gameplayProfile": true,
+      "pivots": true,
+      "nativePartDownload": true,
+      "catalogueLazyInspector": true
+    },
+    {
+      "id": "wolf-plasma-pistol-avpr",
+      "status": "PASS",
+      "parts": 2,
+      "gameplayProfile": true,
+      "pivots": true,
+      "nativePartDownload": true,
+      "catalogueLazyInspector": true
+    },
+    {
+      "id": "scar-plasma-caster-avp",
+      "status": "PASS",
+      "parts": 3,
+      "gameplayProfile": true,
+      "pivots": true,
+      "nativePartDownload": true,
+      "catalogueLazyInspector": true
+    },
+    {
+      "id": "celtic-plasma-caster-avp",
+      "status": "PASS",
+      "parts": 3,
+      "gameplayProfile": true,
+      "pivots": true,
+      "nativePartDownload": true,
+      "catalogueLazyInspector": true
+    },
+    {
+      "id": "chopper-plasma-caster-avp",
+      "status": "PASS",
+      "parts": 3,
+      "gameplayProfile": true,
+      "pivots": true,
+      "nativePartDownload": true,
+      "catalogueLazyInspector": true
+    },
+    {
+      "id": "scar-wrist-blades-avp",
+      "status": "PASS",
+      "parts": 3,
+      "gameplayProfile": true,
+      "pivots": true,
+      "nativePartDownload": true,
+      "catalogueLazyInspector": true
+    },
+    {
+      "id": "celtic-wrist-blades-avp",
+      "status": "PASS",
+      "parts": 3,
+      "gameplayProfile": true,
+      "pivots": true,
+      "nativePartDownload": true,
+      "catalogueLazyInspector": true
+    },
+    {
+      "id": "chopper-right-gauntlet-avp",
+      "status": "PASS",
+      "parts": 4,
+      "gameplayProfile": true,
+      "pivots": true,
+      "nativePartDownload": true,
+      "catalogueLazyInspector": true
+    },
+    {
+      "id": "scar-articulated-arm-avp",
+      "status": "PASS",
+      "parts": 2,
+      "gameplayProfile": true,
+      "pivots": true,
+      "nativePartDownload": true,
+      "catalogueLazyInspector": true
+    },
+    {
+      "id": "celtic-articulated-arm-avp",
+      "status": "PASS",
+      "parts": 2,
+      "gameplayProfile": true,
+      "pivots": true,
+      "nativePartDownload": true,
+      "catalogueLazyInspector": true
+    },
+    {
+      "id": "chopper-articulated-arm-avp",
+      "status": "PASS",
+      "parts": 2,
+      "gameplayProfile": true,
+      "pivots": true,
+      "nativePartDownload": true,
+      "catalogueLazyInspector": true
+    },
+    {
+      "id": "viper-wrist-gauntlet-right-neca",
+      "status": "PASS",
+      "parts": 3,
+      "gameplayProfile": true,
+      "pivots": true,
+      "nativePartDownload": true,
+      "catalogueLazyInspector": true
+    },
+    {
+      "id": "viper-wrist-gauntlet-left-neca",
+      "status": "PASS",
+      "parts": 3,
+      "gameplayProfile": true,
+      "pivots": true,
+      "nativePartDownload": true,
+      "catalogueLazyInspector": true
+    },
+    {
+      "id": "ahab-wrist-blades-three-neca",
+      "status": "PASS",
+      "parts": 4,
+      "gameplayProfile": true,
+      "pivots": true,
+      "nativePartDownload": true,
+      "catalogueLazyInspector": true
+    },
+    {
+      "id": "falconer-drone",
+      "status": "PASS",
+      "parts": 3,
+      "gameplayProfile": true,
+      "pivots": true,
+      "nativePartDownload": true,
+      "catalogueLazyInspector": true
+    },
+    {
+      "id": "wolf-combistick-avpr",
+      "status": "PASS",
+      "parts": 9,
+      "gameplayProfile": true,
+      "pivots": true,
+      "nativePartDownload": true,
+      "catalogueLazyInspector": true
+    },
+    {
+      "id": "wolf-shuriken-avpr",
+      "status": "PASS",
+      "parts": 13,
+      "gameplayProfile": true,
+      "pivots": true,
+      "nativePartDownload": true,
+      "catalogueLazyInspector": true
+    },
+    {
+      "id": "armored-lost-sword-neca",
+      "status": "PASS",
+      "parts": 3,
+      "gameplayProfile": true,
+      "pivots": true,
+      "nativePartDownload": true,
+      "catalogueLazyInspector": true
+    },
+    {
+      "id": "scout-long-range-blaster-neca",
+      "status": "PASS",
+      "parts": 5,
+      "gameplayProfile": true,
+      "pivots": true,
+      "nativePartDownload": true,
+      "catalogueLazyInspector": true
+    },
+    {
+      "id": "blade-fighter-wing-gun-a-neca",
+      "status": "PASS",
+      "parts": 4,
+      "gameplayProfile": true,
+      "pivots": true,
+      "nativePartDownload": true,
+      "catalogueLazyInspector": true
+    },
+    {
+      "id": "renegade-battle-blade-neca",
+      "status": "PASS",
+      "parts": 5,
+      "gameplayProfile": true,
+      "pivots": true,
+      "nativePartDownload": true,
+      "catalogueLazyInspector": true
+    },
+    {
+      "id": "renegade-rifle-neca",
+      "status": "PASS",
+      "parts": 4,
+      "gameplayProfile": true,
+      "pivots": true,
+      "nativePartDownload": true,
+      "catalogueLazyInspector": true
+    },
+    {
+      "id": "golden-angel-smart-disc-neca",
+      "status": "PASS",
+      "parts": 3,
+      "gameplayProfile": true,
+      "pivots": true,
+      "nativePartDownload": true,
+      "catalogueLazyInspector": true
+    }
+  ],
+  "errors": [],
+  "missing": [],
+  "served": 363,
+  "materializedBaseAssets": [],
+  "notes": "Production components and durable reducer/serializer in an isolated unlocked fixture; not a complete campaign playthrough."
+}

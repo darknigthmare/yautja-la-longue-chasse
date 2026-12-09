@@ -21,7 +21,8 @@ runInNewContext(compiled.outputFiles[0].text,{module:loaded,exports:loaded.expor
 const api=loaded.exports;
 const plain=value=>JSON.parse(JSON.stringify(value));
 function scene(condition=100,species='hell-hound-stalker'){
-  const proof={id:'body',sourceEnemyId:species,label:'Proie de contrôle',kind:'beast',x:130,y:600,
+  const proof={id:'body',sourceEnemyId:species,label:'Proie de contrôle',
+    kind:api.HUMAN_SKULL_PREY_IDS_V270.includes(species)?'human':'beast',x:130,y:600,
     defeated:true,active:true,health:0,worthy:true,protectedPrey:false,defeatedAt:1,integrity:84,massKg:70};
   const facts={grounded:true,climbing:false,blocked:false,reachable:true,toolOwned:true};
   const supports=[{id:'hook',x:140,y:450,suitable:true,maximumMass:170}];

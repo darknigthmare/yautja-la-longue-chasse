@@ -1,0 +1,18 @@
+{
+  "status": "PASS",
+  "contactReportSha256": "b2ea826644aa5ca7702b4d87d9f8a4d6ad2449fa5df373a4b7f92333b68aa94a",
+  "sourceHashes": {
+    "scripts/qa-mounted-hunter-contacts.mjs": "1ce2acece79aa6ec0fe589e8f4ca811a0998ab89cbf3061778e945c22184d71e",
+    "app/game/hunterMountedPose.ts": "99572d47b0b3717b4f90d76911695a73e3e8b4f01939d115f72c2c93e8335607",
+    "app/game/mountedBodyProfiles.ts": "c8101e17db93ba3bce181e6541d65b2f9572862c5c0e7e34a168504bdad718ae",
+    "app/game/data/mountedHunterBodyProfiles.json": "ec0a576de92df41301c0683bd415a73ee835fcb900f1ce0cf52ff2ed89cb4270",
+    "app/game/mountedGripHands.ts": "ea718379f34f2be8f15b43c3ac3bf3b4eaa61a341ea5b3199850a7dd400ff3dc",
+    "app/game/data/mountedHunterContactOffsets.json": "bf1d655594230f2d10452d6c8931e0b6c7abe59fc5e6c2e2f1780400177622c1",
+    "app/game/userHunterMountAnimations.ts": "20de2f2f9fe15d5a37817b34176d4d1afc70c51293e36c8ace619c56a2ac9c89",
+    "app/game/data/userHunterMountAnimations.json": "b00ff87ec82089f76c2f7401dcbe828fd6091d124e439b7b3b5629ce8e25eef6",
+    "app/game/userHunterVariants.ts": "89f221984677f01fcb7bb5f19bcab8ad232ff0f4dd1b3e56e9371c62a0375750",
+    "app/game/hunterRig.ts": "9bede1fc6d1773ca5e473a3b70f2197168e8300f5ba2d6e7be6f888a8b8b8e74"
+  },
+  "checkedAgainst": "production/mounted-perspective-20261206/qa/test-sources-after.json",
+  "scope": "Hashes recorded after the 18,720 contact sweep and compared to the frozen inputs of the combined unit suite. Later DOM opacity composition does not modify these geometry sources."
+}

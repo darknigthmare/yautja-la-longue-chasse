@@ -6,6 +6,7 @@ import ts from 'typescript';
 import { build } from 'esbuild';
 
 const bundle = await build({ stdin: { contents: `
+export { confirmedMainlineYearV1 } from './app/game/systems/galacticChronologyV1';
 export * from './app/game/systems/homeworld';
 export * from './app/game/systems/homeworldInput';
 export * from './app/game/systems/homeworldContractsV68';
@@ -16,6 +17,7 @@ export { emptyResidenceV149, houseV149, isFutureResidenceV149, normalizeResidenc
 export { emptyResidenceLifeV150, guestsInSceneV150, isFutureResidenceLifeV150, normalizeResidenceLifeV150, settleResidenceLifeV150 } from './app/game/systems/residenceLifeV150';
 export * from './app/game/systems/homeworldRegionsV68';
 export * from './app/game/save';
+export * from './app/game/systems/mimicrySaveReferencesV276';
 `, resolveDir: process.cwd() }, bundle: true, write: false, format: 'esm', platform: 'node', logLevel: 'silent' });
 const api = await import('data:text/javascript;base64,' + Buffer.from(bundle.outputFiles[0].text).toString('base64'));
 const trees = new Map(await Promise.all(['GameClient.tsx', 'HomeworldRegionV68.tsx'].map(async file => {
@@ -29,6 +31,7 @@ const trees = new Map(await Promise.all(['GameClient.tsx', 'HomeworldRegionV68.t
 function callback(file, name, environment) {
   const tree = trees.get(file); let implementation;
   function visit(node) {
+    if (ts.isFunctionDeclaration(node) && node.name?.getText(tree) === name) implementation = node;
     if (ts.isVariableDeclaration(node) && node.name.getText(tree) === name) {
       implementation = ts.isCallExpression(node.initializer) ? node.initializer.arguments[0] : node.initializer;
     }
@@ -59,6 +62,9 @@ function fixture() {
     ...api, structuredClone, crypto: { randomUUID: () => 'region-return-run' }, save: initial, saveRef: { current: initial },
     entry: { ownerCreatedAt: initial.createdAt }, sessionAliveRef: { current: true }, pendingTrophyCommitRef: { current: null }, pendingTerminalRunRef: { current: null },
     pendingSocialWriteRef: { current: null }, nurseryWriteAttemptRef: { current: null }, activeHuntSessionRef: { current: null },
+    mimicryWriteAttemptRefV276: { current: null },
+    reserveCapturePendingUpdateRefV1: { current: null }, reserveCaptureWritePendingV1: false,
+    setReserveCaptureWritePendingV1(value) { root.reserveCaptureWritePendingV1 = value; },
     setToast(message) { notices.push(message); }, setSaveFailure() {}, setNurseryPersistenceError() {},
     setSave(save) { root.save = save; transitions.push(['save', save.homeworldRegionV68 === null]); },
     setHomeworldArrivalV67(arrival) { arrivals.push(arrival); transitions.push(['arrival', arrival.pointId]); },
@@ -75,7 +81,7 @@ function fixture() {
     writeSaveWithStatus(save) { const result = api.writeSaveWithStatus(save, storage, key); writes.push(result); return result; },
     reconcileSaveWrite(attempt, owner) { return api.reconcileSaveWrite(attempt, owner, storage, key); },
   };
-  for (const name of ['persist', 'persistSocialProgress', 'openHomeworldRegionV68', 'settleResidenceLifeForRegionV150', 'checkpointHomeworldRegionV68', 'fieldHomeworldRegionV68', 'reachCityHomeworldRegionV68']) root[name] = callback('GameClient.tsx', name, root);
+  for (const name of ['reconcileMimicryAttemptV276', 'writeCampaignAfterMimicryV276', 'reserveIntakeStateChangedV1', 'trackReserveCaptureWriteV1', 'persist', 'persistSocialProgress', 'commitHomeworldRegionV68', 'openHomeworldRegionV68', 'settleResidenceLifeForRegionV150', 'checkpointHomeworldRegionV68', 'fieldHomeworldRegionV68', 'reachCityHomeworldRegionV68']) root[name] = callback('GameClient.tsx', name, root);
   assert.equal(root.openHomeworldRegionV68('ash-marches'), true);
   const walking = structuredClone(root.saveRef.current.homeworldRegionV68);
   // An actual city interaction creates this arrival; no terminal flag is forged.

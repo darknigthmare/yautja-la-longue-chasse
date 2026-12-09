@@ -1,0 +1,32 @@
+{
+  "id": "H037",
+  "full_body_prompt": "Use case: historical-scene. Asset type: standalone individual full-body photographic character reference for a science-fiction hunting game. Create ONE photorealistic original adult human, entire figure visible from top of head to soles of feet, including hands and period equipment. Vertical 2:3 composition with generous empty margins above head and below feet, no cropping of body or equipment. Dark muted olive-gray seamless studio background, subtle grounding shadow, soft readable cinematic side lighting, natural colors, exceptionally real skin and textile detail, no beauty retouching. Outfit and carried equipment plausible to the date and region in the dossier. This person has been abducted in ordinary period clothes: no futuristic devices, no alien armor. Distinctive believable facial anatomy, practical hairstyle, natural imperfections, expressive alert gaze. No celebrities, text, writing, watermark, logos, frame, grid, collage, gore, additional people. Dossier: {\"age\":37,\"alliance\":\"Elle suit ceux qui reconnaissent leurs erreurs et cesse d’aider les personnes dissimulant un danger.\",\"behavior\":\"Elle ouvre des passages entre pièces voisines, mais le bruit de ses travaux révèle son activité.\",\"era\":\"Vers 1120\",\"escape\":\"Elle construit des appuis temporaires pour dégager une ouverture et déplacer les charges.\",\"gear\":\"Herminettes, coins de bois, corde\",\"id\":\"H037\",\"name\":\"Sokha des Étais\",\"origin\":\"Région d’Angkor, empire khmer\",\"role\":\"Charpentière de chantier\",\"story\":\"Elle avait signalé une galerie instable contre l’avis de son responsable. Elle veut rentrer pour empêcher sa réouverture.\",\"trophy\":\"Petite pièce de bois portant ses premières mesures\"}. Specific appearance: 37-year-old Khmer woman, short strong working body with muscular forearms, medium warm brown skin, square face, wide dark eyes, thick black hair tied in a high practical bun. Earth-red cotton wrapped lower garment with modest cream woven upper layer and shoulder cloth, plain sandals, woodworking adze held low, wooden wedges and rope at belt, small measuring wood token. No royal gold crown.",
+  "portrait_prompt": "Use case: identity-preserve. Input image is the identity and outfit reference. Create ONE separate square photorealistic head-and-shoulders portrait of this exact adult character. Preserve exactly face shape, age, skin tone, eyes, hair, facial hair, scars, costume neck and upper shoulders from the reference. Dark muted olive-gray seamless studio background, same soft readable cinematic side lighting and natural colors, highly detailed natural skin, realistic photographic proportions. Head fully visible with margin above hair, both shoulders visible, direct attentive gaze. Frame as square close portrait, head occupying about 55 percent image height. No text, labels, logos, collage, border, additional people, or invented costume. Character: Sokha des Étais, age 37.",
+  "revision_v2": {
+    "armed_at_selection": true,
+    "primary_weapon": "Lance courte de fer",
+    "edits": [
+      {
+        "id": "H037",
+        "edit_type": "weapon_added_full_body",
+        "mode": "builtin_image_gen",
+        "prompt": "Use case: identity-preserve, precise-object-edit. Image 1 is the full-body edit target of Sokha des Étais H037; Image 2 is her exact portrait identity reference. Create ONE revised full-body studio photograph. Add a short practical spear in her currently empty lowered hand at image right: wooden shaft, small leaf-shaped dark iron point, total length around shoulder-height, butt resting on the ground. The spear must be a clearly recognizable weapon of a Khmer guard circa 1120 and fully visible beside her, with natural grip. Keep the tool in the opposite hand and every belt tool and rope. Preserve her exact face, skin, adult age, black hair bun, build, cream shoulder cloth with muted red border, red wrap skirt, footwear, neckline, shoulders, gaze and stance. No new chest strap, armour, jewellery or other equipment. Preserve soft studio side light, muted olive background and natural worn cloth texture. Keep original vertical full-body framing with entire head, both feet and full spear in frame with margin. No action violence, blood, text, logo, frame, collage or duplicate person.\n",
+        "reference_images": [
+          "/workspace/scratch/6ac184d37189/recovered_warriors/extracted_v1/full_body/H037_full_body.png",
+          "/workspace/scratch/6ac184d37189/recovered_warriors/extracted_v1/portraits/H037_portrait.png"
+        ],
+        "generated_source": "/workspace/scratch/6ac184d37189/generated_images/exec-3463e7c9-ccb1-4d29-8e6e-36fc8fcc8abb.png",
+        "output_file": "/workspace/scratch/6ac184d37189/output/human_warriors/full_body/H037_full_body.png",
+        "width": 1024,
+        "height": 1536,
+        "bytes": 1927368,
+        "sha256": "74ac5539d57e4aeaa9ef01ee4ab4f7aa97ad5d59c2b55ec87308f1befc5075af",
+        "portrait_preserved": true,
+        "portrait_sha256": "e47e5f0c2223a144e21b8d10b0c5e64757e35e3c3fc9362f205652b31900cf9f",
+        "visual_check": "passed: practical iron spear visible from butt to point with margin, natural grip; full figure; face, hair, cream shoulder cloth, neckline, red skirt and carpentry tools preserved; original portrait consistent."
+      }
+    ],
+    "full_body_current": "full_body/H037_full_body.png",
+    "portrait_current": "portraits/H037_portrait.png"
+  }
+}

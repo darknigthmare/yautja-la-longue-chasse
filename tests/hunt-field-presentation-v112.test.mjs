@@ -45,13 +45,13 @@ test('no work pose is invented for another action, an airborne/climbing actor, o
   assert.equal(field.describeHuntFieldWorkV112({ ...source, player: { ...source.player, climbing: true } }), null);
 });
 
-test('all four real work actions are distinct and optional art bounds cannot poison a valid clock', () => {
+test('all five real work actions are distinct and optional art bounds cannot poison a valid clock', () => {
   const labels = new Set();
-  for (const action of ['flay', 'harvest-hide', 'harvest-tissue', 'harvest-bone']) {
+  for (const action of ['flay', 'harvest-hide', 'harvest-tissue', 'harvest-bone', 'harvest-skull']) {
     const work = field.describeHuntFieldWorkV112(input({ action, corpse: { x: 370, y: 624, width: NaN, height: Infinity } }));
     labels.add(work.label); assert.ok(Number.isFinite(work.workPoint.x)); assert.ok(Number.isFinite(work.workPoint.y));
   }
-  assert.equal(labels.size, 4);
+  assert.equal(labels.size, 5);
 });
 
 test('both original feet remain planted through the working pose at real scales and both facings', () => {

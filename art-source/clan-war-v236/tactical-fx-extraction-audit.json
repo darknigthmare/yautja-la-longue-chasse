@@ -1,0 +1,278 @@
+{
+  "sourceFile": "art-source/clan-war-v236/tactical-fx-original.png",
+  "sourceSha256": "c8f3e159e8e357077ca7883fe7c76fca708229e3c69c761a5a0ab52525b7e48f",
+  "files": [
+    {
+      "src": "/game/clan-war/v236/effects/construction-dust/1.png",
+      "sourceRect": [
+        0,
+        0,
+        362,
+        271
+      ],
+      "width": 362,
+      "height": 271,
+      "visiblePixels": 6135,
+      "meaningfulEdgePixels": 0,
+      "alphaUnchanged": true,
+      "originalPixelsPreserved": true,
+      "fileSha256": "1f021fd398c2e360c4da29d3b7bec4bc1bf534f943c33ff86425e7d33ce309d1",
+      "pixelSha256": "c4cc3c9a53480cde1877da9bb198ade1e1ea54d1bfc6c1d5ef98d7dd65948f2c"
+    },
+    {
+      "src": "/game/clan-war/v236/effects/construction-dust/2.png",
+      "sourceRect": [
+        362,
+        0,
+        362,
+        271
+      ],
+      "width": 362,
+      "height": 271,
+      "visiblePixels": 19676,
+      "meaningfulEdgePixels": 0,
+      "alphaUnchanged": true,
+      "originalPixelsPreserved": true,
+      "fileSha256": "54f58297552eeece5ae12a7a5eb7b2fe2b2e72206e0f26ce53ef299eec267ee2",
+      "pixelSha256": "08de0aae9455caa5e253768aac6e6613ec6b329622c241e66915fb6971805f3d"
+    },
+    {
+      "src": "/game/clan-war/v236/effects/construction-dust/3.png",
+      "sourceRect": [
+        724,
+        0,
+        362,
+        271
+      ],
+      "width": 362,
+      "height": 271,
+      "visiblePixels": 38813,
+      "meaningfulEdgePixels": 0,
+      "alphaUnchanged": true,
+      "originalPixelsPreserved": true,
+      "fileSha256": "95e834238372b26b5fdbeeb01ffb9827fdf5eb7023e468f287cf774715c422ff",
+      "pixelSha256": "406570911b7e209092da971062c04bb859283ff7bdc4b0e2efb2e09dc6474155"
+    },
+    {
+      "src": "/game/clan-war/v236/effects/construction-dust/4.png",
+      "sourceRect": [
+        1086,
+        0,
+        362,
+        271
+      ],
+      "width": 362,
+      "height": 271,
+      "visiblePixels": 30328,
+      "meaningfulEdgePixels": 0,
+      "alphaUnchanged": true,
+      "originalPixelsPreserved": true,
+      "fileSha256": "3ac1288e00f0232de81cc2b2573f2fc87434c5c260e6d7d4677d63c7b313f226",
+      "pixelSha256": "5890c9985beefc0ad940d0fb7ded252ea510fc8a7be5a8f810b4d168252f9901"
+    },
+    {
+      "src": "/game/clan-war/v236/effects/cover-break/1.png",
+      "sourceRect": [
+        0,
+        271,
+        362,
+        272
+      ],
+      "width": 362,
+      "height": 272,
+      "visiblePixels": 4492,
+      "meaningfulEdgePixels": 0,
+      "alphaUnchanged": true,
+      "originalPixelsPreserved": true,
+      "fileSha256": "7a154df5e2035e40756eaa834c8ccf35afa1dbf700d0d9489c678897e2279ecf",
+      "pixelSha256": "e0ccc19360d6677e77671eef265e621eebbd0df01c1d5cd82cff5f87a8feef36"
+    },
+    {
+      "src": "/game/clan-war/v236/effects/cover-break/2.png",
+      "sourceRect": [
+        362,
+        271,
+        362,
+        272
+      ],
+      "width": 362,
+      "height": 272,
+      "visiblePixels": 11531,
+      "meaningfulEdgePixels": 0,
+      "alphaUnchanged": true,
+      "originalPixelsPreserved": true,
+      "fileSha256": "d99cc7062ae4cfde4abc10fd5f03088a14839f05434d9dd4b53bbd08ed554a1a",
+      "pixelSha256": "e451fc38729855b5c31b899431904b093f74a015279ad9c359e9ae1cdefcd017"
+    },
+    {
+      "src": "/game/clan-war/v236/effects/cover-break/3.png",
+      "sourceRect": [
+        724,
+        271,
+        362,
+        272
+      ],
+      "width": 362,
+      "height": 272,
+      "visiblePixels": 14094,
+      "meaningfulEdgePixels": 0,
+      "alphaUnchanged": true,
+      "originalPixelsPreserved": true,
+      "fileSha256": "53db2b79363f4e660cea8a8d76e904f515e7cd52ce799b0553d361666830ae2a",
+      "pixelSha256": "01e5802fbe7a124362aa4ae27f05007912da701c00213f9143366176d1ad6103"
+    },
+    {
+      "src": "/game/clan-war/v236/effects/cover-break/4.png",
+      "sourceRect": [
+        1086,
+        271,
+        362,
+        272
+      ],
+      "width": 362,
+      "height": 272,
+      "visiblePixels": 9673,
+      "meaningfulEdgePixels": 0,
+      "alphaUnchanged": true,
+      "originalPixelsPreserved": true,
+      "fileSha256": "cbfe39ff9169b5e1998a8c99b1d55507404e766f9a58b348815b1b9f8daf1c5b",
+      "pixelSha256": "92bd699ebd66fe8e79cc322b31e954d9b134234cd3d07214abd66ed521f4d3ae"
+    },
+    {
+      "src": "/game/clan-war/v236/effects/brace-impact/1.png",
+      "sourceRect": [
+        0,
+        543,
+        362,
+        271
+      ],
+      "width": 362,
+      "height": 271,
+      "visiblePixels": 7090,
+      "meaningfulEdgePixels": 0,
+      "alphaUnchanged": true,
+      "originalPixelsPreserved": true,
+      "fileSha256": "5f6cdec0344dae317ca883f505993b7549ab1981f0c8628654d346e049c50413",
+      "pixelSha256": "b7aa141b8e827e787d71d37412f1cf4de00dfffd957c07f9d0291f630e965b2a"
+    },
+    {
+      "src": "/game/clan-war/v236/effects/brace-impact/2.png",
+      "sourceRect": [
+        362,
+        543,
+        362,
+        271
+      ],
+      "width": 362,
+      "height": 271,
+      "visiblePixels": 16108,
+      "meaningfulEdgePixels": 0,
+      "alphaUnchanged": true,
+      "originalPixelsPreserved": true,
+      "fileSha256": "b77b616627da2b8cd99422fa51be5df49a259a925f9f763d69886369e8aab942",
+      "pixelSha256": "cb87859d69f840efaabf3493dbaed1a96f08c123681225035356ae32feae0c10"
+    },
+    {
+      "src": "/game/clan-war/v236/effects/brace-impact/3.png",
+      "sourceRect": [
+        724,
+        543,
+        362,
+        271
+      ],
+      "width": 362,
+      "height": 271,
+      "visiblePixels": 17678,
+      "meaningfulEdgePixels": 0,
+      "alphaUnchanged": true,
+      "originalPixelsPreserved": true,
+      "fileSha256": "8218da88d419dc3822318742becc92ee0707d164f88aba91476dfcd657e6cdf2",
+      "pixelSha256": "92cfd0923361f808909c996c75404aafb738e53f47e8c75259663cb2d5c4f343"
+    },
+    {
+      "src": "/game/clan-war/v236/effects/brace-impact/4.png",
+      "sourceRect": [
+        1086,
+        543,
+        362,
+        271
+      ],
+      "width": 362,
+      "height": 271,
+      "visiblePixels": 8740,
+      "meaningfulEdgePixels": 0,
+      "alphaUnchanged": true,
+      "originalPixelsPreserved": true,
+      "fileSha256": "d004a7cd73a1bea3b9c18fe0dfe2861012b8005d4fc8de1e0ae2d26ef9102462",
+      "pixelSha256": "dc7ffd6bba985ff0be5cac69a179ba9c1e18d04b7ddf8ab01f6b12589c878ac4"
+    },
+    {
+      "src": "/game/clan-war/v236/effects/net-snare/1.png",
+      "sourceRect": [
+        0,
+        814,
+        362,
+        272
+      ],
+      "width": 362,
+      "height": 272,
+      "visiblePixels": 7988,
+      "meaningfulEdgePixels": 0,
+      "alphaUnchanged": true,
+      "originalPixelsPreserved": true,
+      "fileSha256": "1740b76bc282b4a9beeae172488d555d088ea0063d00673250ff50d9cd2e3545",
+      "pixelSha256": "81a5c8a46977d45c215b89772654efc59cad2f183984112645c70b240210258f"
+    },
+    {
+      "src": "/game/clan-war/v236/effects/net-snare/2.png",
+      "sourceRect": [
+        362,
+        814,
+        362,
+        272
+      ],
+      "width": 362,
+      "height": 272,
+      "visiblePixels": 12162,
+      "meaningfulEdgePixels": 0,
+      "alphaUnchanged": true,
+      "originalPixelsPreserved": true,
+      "fileSha256": "a1166e00fb72487d3f92bcd7548ac8aa8ea24252a8868cbb96bb0e5119eafee9",
+      "pixelSha256": "9c16a749d3f65bf063cd6bad905ad8cb8b4bb3af75bfa2881e9fb19bb6d7e928"
+    },
+    {
+      "src": "/game/clan-war/v236/effects/net-snare/3.png",
+      "sourceRect": [
+        724,
+        814,
+        362,
+        272
+      ],
+      "width": 362,
+      "height": 272,
+      "visiblePixels": 9388,
+      "meaningfulEdgePixels": 0,
+      "alphaUnchanged": true,
+      "originalPixelsPreserved": true,
+      "fileSha256": "e272e0d11e10b2cb366601cda763246ff25bde58d9bd2a016f43f2ddff9a08f1",
+      "pixelSha256": "9999f99dc1dc2b49a70616b9a3c43626b92fbe8ec3f4cbf2ace59f316e257d0a"
+    },
+    {
+      "src": "/game/clan-war/v236/effects/net-snare/4.png",
+      "sourceRect": [
+        1086,
+        814,
+        362,
+        272
+      ],
+      "width": 362,
+      "height": 272,
+      "visiblePixels": 8093,
+      "meaningfulEdgePixels": 0,
+      "alphaUnchanged": true,
+      "originalPixelsPreserved": true,
+      "fileSha256": "057bcf13f6aa7e2d8ac5f02184f10af33dc6193d4b62638111a1101c8abb6427",
+      "pixelSha256": "bbbbec28fb2846723baf063ff19dab32c46b04b15adce3942ee7dd013b883825"
+    }
+  ]
+}

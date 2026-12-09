@@ -17,7 +17,7 @@ const output=resolve(root,"outputs/clan-war-v152-rts-lock");
 const key="yautja.clan-war.v115.operations.fenced.v2";
 const hunterKey="v152-unrelated-hunter-save";
 const lockName="yautja.clan-war.v115.operations.fenced.v2.write";
-const bundle=await build({absWorkingDir:root,
+const bundle=await build({external:['/game/*'],absWorkingDir:root,
   entryPoints:["tests/browser/clan-war-v151-four-modes.fixture.tsx"],
   bundle:true,platform:"browser",format:"iife",jsx:"automatic",write:false,
   outfile:"v152.js",logLevel:"warning"});
@@ -91,7 +91,9 @@ try{
     {executablePath:process.env.AUDIT_CHROME_EXECUTABLE,headless:true}:
     {channel:process.env.AUDIT_CHROME_CHANNEL||"chrome",headless:true});
   const ctx=await browser.newContext({locale:"fr-FR",viewport:{width:1320,height:900}});
-  const url=`http://127.0.0.1:${addr.port}/`;
+  // Declared fixture input to the native V115 initialMode prop. Both archives
+  // must still be empty below; only the real mandate launch creates combat.
+  const url=`http://127.0.0.1:${addr.port}/?initialMode=rts`;
   const a=await ctx.newPage(),b=await ctx.newPage();
   for(const [name,page] of [["A",a],["B",b]]){
     page.setDefaultTimeout(25000);
@@ -109,15 +111,16 @@ try{
   const target=await lab.getAttribute("data-legal-target");
   const team=await lab.getAttribute("data-legal-team");
   assert.ok(target&&team);
-  await op(a).getByRole("button",{name:/^Bataille totale/}).click();
+  await op(a).locator('[data-war-command="briefing"]').click();
   const briefing=a.getByRole("dialog",{name:"Préparer un mandat",exact:true});await briefing.waitFor();
+  await briefing.evaluate(element=>Promise.all(element.getAnimations({subtree:true}).map(animation=>animation.finished.catch(()=>{}))));
   await briefing.locator('[data-war-briefing-step-button="target"]').click();
   await briefing.getByRole("combobox",{name:"Territoire de la Bible V6"}).selectOption(target);
   await briefing.locator('[data-war-briefing-step-button="teams"]').click();
   const choices=briefing.locator('[data-war-briefing-panel="teams"] input[type="checkbox"]');
   for(let i=await choices.count()-1;i>=1;i--)if(await choices.nth(i).isChecked())await choices.nth(i).uncheck();
   if(!await choices.first().isChecked())await choices.first().check();
-  const launch=briefing.getByRole("button",{name:/^Lancer :/});
+  const launch=briefing.getByRole("button",{name:"Lancer : Bataille totale · commandement RTS",exact:true});
   assert.equal(await launch.isEnabled(),true,"Actual W3/V6 route is required");
   await launch.click();await briefing.waitFor({state:"hidden"});
   await a.waitForFunction(k=>{
@@ -202,7 +205,8 @@ try{
   assert.equal(await a.evaluate(k=>localStorage.getItem(k),hunterKey),"hunter-profile-unchanged");
   assert.deepEqual(pageErrors,[]);
   assert.deepEqual(nativeHttpErrors,[],"All requested native public resources must be served from committed source bytes");
-  const report={schema:152,runKind:"actual V115 RTS in two cooperating Chromium tabs",
+  const report={schema:152,passed:true,runKind:"actual V115 RTS in two cooperating Chromium tabs",
+    fixture:{initialMode:"rts",initialArchiveInjected:false,combatStateInjected:false},
     artOneToOneApproved:0,otherDevicesTested:false,cloudTested:false,fullGameClientTested:false,
     nativeAssets:[...nativeAssetReceipts.values()],nativeHttpErrors,checks,sourceSha:initial.sourceSha,mode:"rts",target,team,
     campaingSaveUnchanged:true,errors:pageErrors};
@@ -210,6 +214,14 @@ try{
   console.log(JSON.stringify({checks:checks.length,errors:pageErrors.length,
     reportedMission:initial.active.id,artCertifiedOneToOne:0},null,2));
   await ctx.close();
+}catch(error){
+  await writeFile(resolve(output,"v152-real-rts-web-lock-evidence.json"),JSON.stringify({
+    schema:152,passed:false,runKind:"actual V115 RTS in two cooperating Chromium tabs",
+    fixture:{initialMode:"rts",initialArchiveInjected:false,combatStateInjected:false},
+    checks,errors:pageErrors,nativeAssets:[...nativeAssetReceipts.values()],nativeHttpErrors,
+    failure:error.stack??String(error),artOneToOneApproved:0,fullGameClientTested:false,
+  },null,2)+"\n");
+  throw error;
 }finally{
   if(held&&browser) {
     // Context cleanup also releases pending Web Locks.

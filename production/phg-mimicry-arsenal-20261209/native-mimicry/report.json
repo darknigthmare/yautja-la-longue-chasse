@@ -1,0 +1,1585 @@
+{
+  "scope": "Mounted production HuntCanvas, native pause and controls, real GameAudio factories and existing assets. Clear-ground encounter admission only; no full campaign or film-fidelity certification.",
+  "styles": "Native CSS; build-only Tailwind import omitted in this esbuild fixture.",
+  "output": "/tmp/yautja-mimicry-native-v275-WxaCfv",
+  "checks": [
+    "native pause edits independent programs and locks uncaptured voices",
+    "native pause freezes simulation and fits the mobile viewport",
+    "native gear input plays the recorded capture through an independently spatialized GameAudio channel",
+    "real thrown snare arms and triggers its selected native vocal channel on a living prey",
+    "pause releases active audio and changing the next device leaves its deployed recording unchanged",
+    "native corpse attachment uses the real defeated body ledger and the selected program"
+  ],
+  "errors": [],
+  "passed": true,
+  "state": {
+    "elapsed": 3.899999999999991,
+    "paused": false,
+    "ready": true,
+    "program": {
+      "version": 1,
+      "audio-decoy": {
+        "clipId": "congo-releve",
+        "trigger": "armed",
+        "placement": "corpse"
+      },
+      "snare": {
+        "clipId": "yautja-roar",
+        "trigger": "proximity",
+        "placement": "throw"
+      }
+    },
+    "traps": [
+      {
+        "id": "audio-decoy:0",
+        "ownerId": "hunter",
+        "kind": "audio-decoy",
+        "facing": 1,
+        "x": 1166,
+        "y": 619,
+        "armed": true,
+        "triggered": true,
+        "remainingSeconds": 116.91666666666684,
+        "radius": 132,
+        "concealment": 0.4,
+        "targetId": null,
+        "mimicryV275": {
+          "version": 1,
+          "phase": "triggered",
+          "placement": "ground",
+          "configuration": {
+            "clipId": "congo-releve",
+            "trigger": "repeat"
+          },
+          "origin": {
+            "x": 1136,
+            "y": 563.68
+          },
+          "destination": {
+            "x": 1166,
+            "y": 619
+          },
+          "flightElapsedSeconds": 0,
+          "flightDurationSeconds": 0,
+          "arcHeightPx": 0,
+          "armingRemainingSeconds": 0,
+          "playbackRemainingSeconds": 4.933333333333344,
+          "nextPulseInSeconds": 6.433333333333406,
+          "pulseSerial": 1,
+          "lastSteppedAtSeconds": 3.899999999999991,
+          "anchor": null
+        }
+      },
+      {
+        "id": "snare:1",
+        "ownerId": "hunter",
+        "kind": "snare",
+        "facing": 1,
+        "x": 1496,
+        "y": 619,
+        "armed": false,
+        "triggered": true,
+        "remainingSeconds": 118.10229257870526,
+        "radius": 76,
+        "concealment": 0.82,
+        "targetId": "qa-mimicry-prey-1",
+        "mimicryV275": {
+          "version": 1,
+          "phase": "triggered",
+          "placement": "throw",
+          "configuration": {
+            "clipId": "yautja-roar",
+            "trigger": "proximity"
+          },
+          "origin": {
+            "x": 1136,
+            "y": 563.68
+          },
+          "destination": {
+            "x": 1496,
+            "y": 619
+          },
+          "flightElapsedSeconds": 0.535625912038485,
+          "flightDurationSeconds": 0.535625912038485,
+          "arcHeightPx": 80.12963644095736,
+          "armingRemainingSeconds": 0,
+          "playbackRemainingSeconds": 0.26666666666667327,
+          "nextPulseInSeconds": 2.666666666666673,
+          "pulseSerial": 1,
+          "lastSteppedAtSeconds": 3.899999999999991,
+          "anchor": null
+        }
+      },
+      {
+        "id": "audio-decoy:2",
+        "ownerId": "hunter",
+        "kind": "audio-decoy",
+        "facing": 1,
+        "x": 1176,
+        "y": 612,
+        "armed": true,
+        "triggered": true,
+        "remainingSeconds": 119.96666666666667,
+        "radius": 132,
+        "concealment": 0.4,
+        "targetId": null,
+        "mimicryV275": {
+          "version": 1,
+          "phase": "triggered",
+          "placement": "corpse",
+          "configuration": {
+            "clipId": "congo-releve",
+            "trigger": "armed"
+          },
+          "origin": {
+            "x": 1136,
+            "y": 563.68
+          },
+          "destination": {
+            "x": 1176,
+            "y": 612
+          },
+          "flightElapsedSeconds": 0,
+          "flightDurationSeconds": 0,
+          "arcHeightPx": 0,
+          "armingRemainingSeconds": 0,
+          "playbackRemainingSeconds": 7.983333333333333,
+          "nextPulseInSeconds": 9.483333333333334,
+          "pulseSerial": 1,
+          "lastSteppedAtSeconds": 3.899999999999991,
+          "anchor": {
+            "corpseId": "qa-mimicry-prey-2",
+            "offsetX": 0,
+            "offsetY": -12
+          }
+        }
+      }
+    ],
+    "charges": [
+      1,
+      1
+    ],
+    "player": {
+      "x": 1100,
+      "y": 508
+    },
+    "corpses": [
+      {
+        "id": "qa-mimicry-prey-2",
+        "sourceEnemyId": "colonial-marine",
+        "label": "Marine colonial",
+        "kind": "human",
+        "x": 1176,
+        "y": 624,
+        "worthy": true,
+        "protectedPrey": false,
+        "defeatedAt": 2.6999999999999953,
+        "analyzed": false,
+        "marked": false,
+        "flayed": false,
+        "erased": false,
+        "supportId": null,
+        "hangingAt": null,
+        "witnesses": [],
+        "witnessFear": [],
+        "integrity": 91,
+        "massKg": 40,
+        "hung": false
+      }
+    ],
+    "sounds": [
+      "weapon-switch",
+      "weapon-switch",
+      "weapon-switch"
+    ],
+    "voices": [
+      {
+        "id": 2,
+        "name": "roar",
+        "accepted": true,
+        "source": "synth",
+        "duration": 2.1,
+        "options": {
+          "maskClosed": false,
+          "variant": 0,
+          "gain": 0.04149771364311966,
+          "pan": 0.9883983444547093
+        }
+      }
+    ],
+    "recordings": [
+      {
+        "id": 1,
+        "name": "mimicry-congo-releve",
+        "accepted": true,
+        "options": {
+          "gain": 1,
+          "pan": 0,
+          "lowpassHz": 12000,
+          "preserveEnvelope": true
+        }
+      },
+      {
+        "id": 3,
+        "name": "mimicry-congo-releve",
+        "accepted": true,
+        "options": {
+          "gain": 1,
+          "pan": 0,
+          "lowpassHz": 12000,
+          "preserveEnvelope": true
+        }
+      }
+    ],
+    "spatial": [
+      {
+        "id": 1,
+        "type": "recording",
+        "gain": 0.7132759522733993,
+        "pan": 0.3125
+      },
+      {
+        "id": 1,
+        "type": "recording",
+        "gain": 0.7132759522733993,
+        "pan": 0.3125
+      },
+      {
+        "id": 1,
+        "type": "recording",
+        "gain": 0.7132759522733993,
+        "pan": 0.3125
+      },
+      {
+        "id": 1,
+        "type": "recording",
+        "gain": 0.7132759522733993,
+        "pan": 0.3125
+      },
+      {
+        "id": 1,
+        "type": "recording",
+        "gain": 0.7132759522733993,
+        "pan": 0.3125
+      },
+      {
+        "id": 1,
+        "type": "recording",
+        "gain": 0.7132759522733993,
+        "pan": 0.3125
+      },
+      {
+        "id": 1,
+        "type": "recording",
+        "gain": 0.7132759522733993,
+        "pan": 0.3125
+      },
+      {
+        "id": 1,
+        "type": "recording",
+        "gain": 0.7132759522733993,
+        "pan": 0.3125
+      },
+      {
+        "id": 1,
+        "type": "recording",
+        "gain": 0.7132759522733993,
+        "pan": 0.3125
+      },
+      {
+        "id": 1,
+        "type": "recording",
+        "gain": 0.7132759522733993,
+        "pan": 0.3125
+      },
+      {
+        "id": 1,
+        "type": "recording",
+        "gain": 0.7132759522733993,
+        "pan": 0.3125
+      },
+      {
+        "id": 1,
+        "type": "recording",
+        "gain": 0.7132759522733993,
+        "pan": 0.3125
+      },
+      {
+        "id": 1,
+        "type": "recording",
+        "gain": 0.7132759522733993,
+        "pan": 0.3125
+      },
+      {
+        "id": 1,
+        "type": "recording",
+        "gain": 0.7132759522733993,
+        "pan": 0.3125
+      },
+      {
+        "id": 1,
+        "type": "recording",
+        "gain": 0.7132759522733993,
+        "pan": 0.3125
+      },
+      {
+        "id": 1,
+        "type": "recording",
+        "gain": 0.7132759522733993,
+        "pan": 0.3125
+      },
+      {
+        "id": 1,
+        "type": "recording",
+        "gain": 0.7132759522733993,
+        "pan": 0.3125
+      },
+      {
+        "id": 1,
+        "type": "recording",
+        "gain": 0.7132759522733993,
+        "pan": 0.3125
+      },
+      {
+        "id": 1,
+        "type": "recording",
+        "gain": 0.7132759522733993,
+        "pan": 0.3125
+      },
+      {
+        "id": 1,
+        "type": "recording",
+        "gain": 0.7132759522733993,
+        "pan": 0.3125
+      },
+      {
+        "id": 1,
+        "type": "recording",
+        "gain": 0.7132759522733993,
+        "pan": 0.3125
+      },
+      {
+        "id": 1,
+        "type": "recording",
+        "gain": 0.7132759522733993,
+        "pan": 0.3125
+      },
+      {
+        "id": 1,
+        "type": "recording",
+        "gain": 0.7132759522733993,
+        "pan": 0.3125
+      },
+      {
+        "id": 1,
+        "type": "recording",
+        "gain": 0.7132759522733993,
+        "pan": 0.3125
+      },
+      {
+        "id": 1,
+        "type": "recording",
+        "gain": 0.7132759522733993,
+        "pan": 0.3125
+      },
+      {
+        "id": 1,
+        "type": "recording",
+        "gain": 0.7132759522733993,
+        "pan": 0.3125
+      },
+      {
+        "id": 1,
+        "type": "recording",
+        "gain": 0.7132759522733993,
+        "pan": 0.3125
+      },
+      {
+        "id": 1,
+        "type": "recording",
+        "gain": 0.7132759522733993,
+        "pan": 0.3125
+      },
+      {
+        "id": 1,
+        "type": "recording",
+        "gain": 0.7132759522733993,
+        "pan": 0.3125
+      },
+      {
+        "id": 1,
+        "type": "recording",
+        "gain": 0.7132759522733993,
+        "pan": 0.3125
+      },
+      {
+        "id": 1,
+        "type": "recording",
+        "gain": 0.7132759522733993,
+        "pan": 0.3125
+      },
+      {
+        "id": 1,
+        "type": "recording",
+        "gain": 0.7132759522733993,
+        "pan": 0.3125
+      },
+      {
+        "id": 1,
+        "type": "recording",
+        "gain": 0.7132759522733993,
+        "pan": 0.3125
+      },
+      {
+        "id": 1,
+        "type": "recording",
+        "gain": 0.7132759522733993,
+        "pan": 0.3125
+      },
+      {
+        "id": 1,
+        "type": "recording",
+        "gain": 0.7132759522733993,
+        "pan": 0.3125
+      },
+      {
+        "id": 1,
+        "type": "recording",
+        "gain": 0.7132759522733993,
+        "pan": 0.3125
+      },
+      {
+        "id": 1,
+        "type": "recording",
+        "gain": 0.7132759522733993,
+        "pan": 0.3125
+      },
+      {
+        "id": 1,
+        "type": "recording",
+        "gain": 0.7132759522733993,
+        "pan": 0.3125
+      },
+      {
+        "id": 1,
+        "type": "recording",
+        "gain": 0.7132759522733993,
+        "pan": 0.3125
+      },
+      {
+        "id": 1,
+        "type": "recording",
+        "gain": 0.7132759522733993,
+        "pan": 0.3125
+      },
+      {
+        "id": 1,
+        "type": "recording",
+        "gain": 0.7132759522733993,
+        "pan": 0.3125
+      },
+      {
+        "id": 1,
+        "type": "recording",
+        "gain": 0.7132759522733993,
+        "pan": 0.3125
+      },
+      {
+        "id": 1,
+        "type": "recording",
+        "gain": 0.7132759522733993,
+        "pan": 0.3125
+      },
+      {
+        "id": 1,
+        "type": "recording",
+        "gain": 0.7132759522733993,
+        "pan": 0.3125
+      },
+      {
+        "id": 1,
+        "type": "recording",
+        "gain": 0.7132759522733993,
+        "pan": 0.3125
+      },
+      {
+        "id": 1,
+        "type": "recording",
+        "gain": 0.7132759522733993,
+        "pan": 0.3125
+      },
+      {
+        "id": 1,
+        "type": "recording",
+        "gain": 0.7132759522733993,
+        "pan": 0.3125
+      },
+      {
+        "id": 1,
+        "type": "recording",
+        "gain": 0.7132759522733993,
+        "pan": 0.3125
+      },
+      {
+        "id": 1,
+        "type": "recording",
+        "gain": 0.7132759522733993,
+        "pan": 0.3125
+      },
+      {
+        "id": 1,
+        "type": "recording",
+        "gain": 0.7132759522733993,
+        "pan": 0.3125
+      },
+      {
+        "id": 1,
+        "type": "recording",
+        "gain": 0.7132759522733993,
+        "pan": 0.3125
+      },
+      {
+        "id": 1,
+        "type": "recording",
+        "gain": 0.7132759522733993,
+        "pan": 0.3125
+      },
+      {
+        "id": 1,
+        "type": "recording",
+        "gain": 0.7132759522733993,
+        "pan": 0.3125
+      },
+      {
+        "id": 1,
+        "type": "recording",
+        "gain": 0.7132759522733993,
+        "pan": 0.3125
+      },
+      {
+        "id": 1,
+        "type": "recording",
+        "gain": 0.7132759522733993,
+        "pan": 0.3125
+      },
+      {
+        "id": 1,
+        "type": "recording",
+        "gain": 0.7132759522733993,
+        "pan": 0.3125
+      },
+      {
+        "id": 1,
+        "type": "recording",
+        "gain": 0.7132759522733993,
+        "pan": 0.3125
+      },
+      {
+        "id": 1,
+        "type": "recording",
+        "gain": 0.7132759522733993,
+        "pan": 0.3125
+      },
+      {
+        "id": 1,
+        "type": "recording",
+        "gain": 0.7132759522733993,
+        "pan": 0.3125
+      },
+      {
+        "id": 1,
+        "type": "recording",
+        "gain": 0.7132759522733993,
+        "pan": 0.3125
+      },
+      {
+        "id": 1,
+        "type": "recording",
+        "gain": 0.7132759522733993,
+        "pan": 0.3125
+      },
+      {
+        "id": 1,
+        "type": "recording",
+        "gain": 0.7132759522733993,
+        "pan": 0.3125
+      },
+      {
+        "id": 1,
+        "type": "recording",
+        "gain": 0.7132759522733993,
+        "pan": 0.3125
+      },
+      {
+        "id": 1,
+        "type": "recording",
+        "gain": 0.7132759522733993,
+        "pan": 0.3125
+      },
+      {
+        "id": 1,
+        "type": "recording",
+        "gain": 0.7132759522733993,
+        "pan": 0.3125
+      },
+      {
+        "id": 1,
+        "type": "recording",
+        "gain": 0.7132759522733993,
+        "pan": 0.3125
+      },
+      {
+        "id": 1,
+        "type": "recording",
+        "gain": 0.7132759522733993,
+        "pan": 0.3125
+      },
+      {
+        "id": 1,
+        "type": "recording",
+        "gain": 0.7132759522733993,
+        "pan": 0.3125
+      },
+      {
+        "id": 1,
+        "type": "recording",
+        "gain": 0.7132759522733993,
+        "pan": 0.3125
+      },
+      {
+        "id": 1,
+        "type": "recording",
+        "gain": 0.7132759522733993,
+        "pan": 0.3125
+      },
+      {
+        "id": 1,
+        "type": "recording",
+        "gain": 0.7132759522733993,
+        "pan": 0.3125
+      },
+      {
+        "id": 1,
+        "type": "recording",
+        "gain": 0.7132759522733993,
+        "pan": 0.3125
+      },
+      {
+        "id": 1,
+        "type": "recording",
+        "gain": 0.7132759522733993,
+        "pan": 0.3125
+      },
+      {
+        "id": 1,
+        "type": "recording",
+        "gain": 0.7132759522733993,
+        "pan": 0.3125
+      },
+      {
+        "id": 1,
+        "type": "recording",
+        "gain": 0.7132759522733993,
+        "pan": 0.3125
+      },
+      {
+        "id": 1,
+        "type": "recording",
+        "gain": 0.7132759522733993,
+        "pan": 0.3125
+      },
+      {
+        "id": 1,
+        "type": "recording",
+        "gain": 0.7132759522733993,
+        "pan": 0.3125
+      },
+      {
+        "id": 1,
+        "type": "recording",
+        "gain": 0.7132759522733993,
+        "pan": 0.3125
+      },
+      {
+        "id": 1,
+        "type": "recording",
+        "gain": 0.7132759522733993,
+        "pan": 0.3125
+      },
+      {
+        "id": 1,
+        "type": "recording",
+        "gain": 0.7132759522733993,
+        "pan": 0.3125
+      },
+      {
+        "id": 1,
+        "type": "recording",
+        "gain": 0.7132759522733993,
+        "pan": 0.3125
+      },
+      {
+        "id": 1,
+        "type": "recording",
+        "gain": 0.7132759522733993,
+        "pan": 0.3125
+      },
+      {
+        "id": 1,
+        "type": "recording",
+        "gain": 0.7132759522733993,
+        "pan": 0.3125
+      },
+      {
+        "id": 1,
+        "type": "recording",
+        "gain": 0.7132759522733993,
+        "pan": 0.3125
+      },
+      {
+        "id": 1,
+        "type": "recording",
+        "gain": 0.7132759522733993,
+        "pan": 0.3125
+      },
+      {
+        "id": 1,
+        "type": "recording",
+        "gain": 0.7132759522733993,
+        "pan": 0.3125
+      },
+      {
+        "id": 1,
+        "type": "recording",
+        "gain": 0.7132759522733993,
+        "pan": 0.3125
+      },
+      {
+        "id": 1,
+        "type": "recording",
+        "gain": 0.7132759522733993,
+        "pan": 0.3125
+      },
+      {
+        "id": 1,
+        "type": "recording",
+        "gain": 0.7132759522733993,
+        "pan": 0.3125
+      },
+      {
+        "id": 1,
+        "type": "recording",
+        "gain": 0.7132759522733993,
+        "pan": 0.3125
+      },
+      {
+        "id": 1,
+        "type": "recording",
+        "gain": 0.7132759522733993,
+        "pan": 0.3125
+      },
+      {
+        "id": 1,
+        "type": "recording",
+        "gain": 0.7132759522733993,
+        "pan": 0.3125
+      },
+      {
+        "id": 1,
+        "type": "recording",
+        "gain": 0.7132759522733993,
+        "pan": 0.3125
+      },
+      {
+        "id": 1,
+        "type": "recording",
+        "gain": 0.7132759522733993,
+        "pan": 0.3125
+      },
+      {
+        "id": 1,
+        "type": "recording",
+        "gain": 0.7132759522733993,
+        "pan": 0.3125
+      },
+      {
+        "id": 1,
+        "type": "recording",
+        "gain": 0.7132759522733993,
+        "pan": 0.3125
+      },
+      {
+        "id": 1,
+        "type": "recording",
+        "gain": 0.7132759522733993,
+        "pan": 0.3125
+      },
+      {
+        "id": 1,
+        "type": "recording",
+        "gain": 0.7132759522733993,
+        "pan": 0.3125
+      },
+      {
+        "id": 1,
+        "type": "recording",
+        "gain": 0.7132759522733993,
+        "pan": 0.3125
+      },
+      {
+        "id": 1,
+        "type": "recording",
+        "gain": 0.7132759522733993,
+        "pan": 0.3125
+      },
+      {
+        "id": 1,
+        "type": "recording",
+        "gain": 0.7132759522733993,
+        "pan": 0.3125
+      },
+      {
+        "id": 2,
+        "type": "vocal",
+        "gain": 0.04149771364311966,
+        "pan": 0.9883983444547093
+      },
+      {
+        "id": 1,
+        "type": "recording",
+        "gain": 0.7132759522733993,
+        "pan": 0.3125
+      },
+      {
+        "id": 2,
+        "type": "vocal",
+        "gain": 0.04149771364311966,
+        "pan": 0.9883983444547093
+      },
+      {
+        "id": 1,
+        "type": "recording",
+        "gain": 0.7132759522733993,
+        "pan": 0.3125
+      },
+      {
+        "id": 2,
+        "type": "vocal",
+        "gain": 0.04149771364311966,
+        "pan": 0.9883983444547093
+      },
+      {
+        "id": 1,
+        "type": "recording",
+        "gain": 0.7132759522733993,
+        "pan": 0.3125
+      },
+      {
+        "id": 2,
+        "type": "vocal",
+        "gain": 0.04149771364311966,
+        "pan": 0.9883983444547093
+      },
+      {
+        "id": 1,
+        "type": "recording",
+        "gain": 0.7132759522733993,
+        "pan": 0.3125
+      },
+      {
+        "id": 2,
+        "type": "vocal",
+        "gain": 0.04149771364311966,
+        "pan": 0.9883983444547093
+      },
+      {
+        "id": 1,
+        "type": "recording",
+        "gain": 0.7132759522733993,
+        "pan": 0.3125
+      },
+      {
+        "id": 2,
+        "type": "vocal",
+        "gain": 0.04149771364311966,
+        "pan": 0.9883983444547093
+      },
+      {
+        "id": 1,
+        "type": "recording",
+        "gain": 0.7132759522733993,
+        "pan": 0.3125
+      },
+      {
+        "id": 2,
+        "type": "vocal",
+        "gain": 0.04149771364311966,
+        "pan": 0.9883983444547093
+      },
+      {
+        "id": 1,
+        "type": "recording",
+        "gain": 0.7132759522733993,
+        "pan": 0.3125
+      },
+      {
+        "id": 2,
+        "type": "vocal",
+        "gain": 0.04149771364311966,
+        "pan": 0.9883983444547093
+      },
+      {
+        "id": 1,
+        "type": "recording",
+        "gain": 0.7132759522733993,
+        "pan": 0.3125
+      },
+      {
+        "id": 2,
+        "type": "vocal",
+        "gain": 0.04149771364311966,
+        "pan": 0.9883983444547093
+      },
+      {
+        "id": 1,
+        "type": "recording",
+        "gain": 0.7132759522733993,
+        "pan": 0.3125
+      },
+      {
+        "id": 2,
+        "type": "vocal",
+        "gain": 0.04149771364311966,
+        "pan": 0.9883983444547093
+      },
+      {
+        "id": 1,
+        "type": "recording",
+        "gain": 0.7132759522733993,
+        "pan": 0.3125
+      },
+      {
+        "id": 2,
+        "type": "vocal",
+        "gain": 0.04149771364311966,
+        "pan": 0.9883983444547093
+      },
+      {
+        "id": 1,
+        "type": "recording",
+        "gain": 0.7132759522733993,
+        "pan": 0.3125
+      },
+      {
+        "id": 2,
+        "type": "vocal",
+        "gain": 0.04149771364311966,
+        "pan": 0.9883983444547093
+      },
+      {
+        "id": 1,
+        "type": "recording",
+        "gain": 0.7132759522733993,
+        "pan": 0.3125
+      },
+      {
+        "id": 2,
+        "type": "vocal",
+        "gain": 0.04149771364311966,
+        "pan": 0.9883983444547093
+      },
+      {
+        "id": 1,
+        "type": "recording",
+        "gain": 0.7132759522733993,
+        "pan": 0.3125
+      },
+      {
+        "id": 2,
+        "type": "vocal",
+        "gain": 0.04149771364311966,
+        "pan": 0.9883983444547093
+      },
+      {
+        "id": 1,
+        "type": "recording",
+        "gain": 0.7132759522733993,
+        "pan": 0.3125
+      },
+      {
+        "id": 2,
+        "type": "vocal",
+        "gain": 0.04149771364311966,
+        "pan": 0.9883983444547093
+      },
+      {
+        "id": 1,
+        "type": "recording",
+        "gain": 0.7132759522733993,
+        "pan": 0.3125
+      },
+      {
+        "id": 2,
+        "type": "vocal",
+        "gain": 0.04149771364311966,
+        "pan": 0.9883983444547093
+      },
+      {
+        "id": 1,
+        "type": "recording",
+        "gain": 0.7132759522733993,
+        "pan": 0.3125
+      },
+      {
+        "id": 2,
+        "type": "vocal",
+        "gain": 0.04149771364311966,
+        "pan": 0.9883983444547093
+      },
+      {
+        "id": 1,
+        "type": "recording",
+        "gain": 0.7132759522733993,
+        "pan": 0.3125
+      },
+      {
+        "id": 2,
+        "type": "vocal",
+        "gain": 0.04149771364311966,
+        "pan": 0.9883983444547093
+      },
+      {
+        "id": 1,
+        "type": "recording",
+        "gain": 0.7132759522733993,
+        "pan": 0.3125
+      },
+      {
+        "id": 2,
+        "type": "vocal",
+        "gain": 0.04149771364311966,
+        "pan": 0.9883983444547093
+      },
+      {
+        "id": 1,
+        "type": "recording",
+        "gain": 0.7132759522733993,
+        "pan": 0.3125
+      },
+      {
+        "id": 2,
+        "type": "vocal",
+        "gain": 0.04149771364311966,
+        "pan": 0.9883983444547093
+      },
+      {
+        "id": 1,
+        "type": "recording",
+        "gain": 0.7132759522733993,
+        "pan": 0.3125
+      },
+      {
+        "id": 2,
+        "type": "vocal",
+        "gain": 0.04149771364311966,
+        "pan": 0.9883983444547093
+      },
+      {
+        "id": 1,
+        "type": "recording",
+        "gain": 0.7132759522733993,
+        "pan": 0.3125
+      },
+      {
+        "id": 2,
+        "type": "vocal",
+        "gain": 0.04149771364311966,
+        "pan": 0.9883983444547093
+      },
+      {
+        "id": 1,
+        "type": "recording",
+        "gain": 0.7132759522733993,
+        "pan": 0.3125
+      },
+      {
+        "id": 2,
+        "type": "vocal",
+        "gain": 0.04149771364311966,
+        "pan": 0.9883983444547093
+      },
+      {
+        "id": 1,
+        "type": "recording",
+        "gain": 0.7132759522733993,
+        "pan": 0.3125
+      },
+      {
+        "id": 2,
+        "type": "vocal",
+        "gain": 0.04149771364311966,
+        "pan": 0.9883983444547093
+      },
+      {
+        "id": 1,
+        "type": "recording",
+        "gain": 0.7132759522733993,
+        "pan": 0.3125
+      },
+      {
+        "id": 2,
+        "type": "vocal",
+        "gain": 0.04149771364311966,
+        "pan": 0.9883983444547093
+      },
+      {
+        "id": 1,
+        "type": "recording",
+        "gain": 0.7132759522733993,
+        "pan": 0.3125
+      },
+      {
+        "id": 2,
+        "type": "vocal",
+        "gain": 0.04149771364311966,
+        "pan": 0.9883983444547093
+      },
+      {
+        "id": 1,
+        "type": "recording",
+        "gain": 0.7132759522733993,
+        "pan": 0.3125
+      },
+      {
+        "id": 2,
+        "type": "vocal",
+        "gain": 0.04149771364311966,
+        "pan": 0.9883983444547093
+      },
+      {
+        "id": 1,
+        "type": "recording",
+        "gain": 0.7132759522733993,
+        "pan": 0.3125
+      },
+      {
+        "id": 2,
+        "type": "vocal",
+        "gain": 0.04149771364311966,
+        "pan": 0.9883983444547093
+      },
+      {
+        "id": 1,
+        "type": "recording",
+        "gain": 0.7132759522733993,
+        "pan": 0.3125
+      },
+      {
+        "id": 2,
+        "type": "vocal",
+        "gain": 0.04149771364311966,
+        "pan": 0.9883983444547093
+      },
+      {
+        "id": 1,
+        "type": "recording",
+        "gain": 0.7132759522733993,
+        "pan": 0.3125
+      },
+      {
+        "id": 2,
+        "type": "vocal",
+        "gain": 0.04149771364311966,
+        "pan": 0.9883983444547093
+      },
+      {
+        "id": 1,
+        "type": "recording",
+        "gain": 0.7132759522733993,
+        "pan": 0.3125
+      },
+      {
+        "id": 2,
+        "type": "vocal",
+        "gain": 0.04149771364311966,
+        "pan": 0.9883983444547093
+      },
+      {
+        "id": 1,
+        "type": "recording",
+        "gain": 0.7132759522733993,
+        "pan": 0.3125
+      },
+      {
+        "id": 2,
+        "type": "vocal",
+        "gain": 0.04149771364311966,
+        "pan": 0.9883983444547093
+      },
+      {
+        "id": 1,
+        "type": "recording",
+        "gain": 0.7132759522733993,
+        "pan": 0.3125
+      },
+      {
+        "id": 2,
+        "type": "vocal",
+        "gain": 0.04149771364311966,
+        "pan": 0.9883983444547093
+      },
+      {
+        "id": 1,
+        "type": "recording",
+        "gain": 0.7132759522733993,
+        "pan": 0.3125
+      },
+      {
+        "id": 2,
+        "type": "vocal",
+        "gain": 0.04149771364311966,
+        "pan": 0.9883983444547093
+      },
+      {
+        "id": 1,
+        "type": "recording",
+        "gain": 0.7132759522733993,
+        "pan": 0.3125
+      },
+      {
+        "id": 2,
+        "type": "vocal",
+        "gain": 0.04149771364311966,
+        "pan": 0.9883983444547093
+      },
+      {
+        "id": 1,
+        "type": "recording",
+        "gain": 0.7132759522733993,
+        "pan": 0.3125
+      },
+      {
+        "id": 2,
+        "type": "vocal",
+        "gain": 0.04149771364311966,
+        "pan": 0.9883983444547093
+      },
+      {
+        "id": 1,
+        "type": "recording",
+        "gain": 0.7132759522733993,
+        "pan": 0.3125
+      },
+      {
+        "id": 1,
+        "type": "recording",
+        "gain": 0.7132759522733993,
+        "pan": 0.3125
+      },
+      {
+        "id": 1,
+        "type": "recording",
+        "gain": 0.7132759522733993,
+        "pan": 0.3125
+      },
+      {
+        "id": 1,
+        "type": "recording",
+        "gain": 0.7132759522733993,
+        "pan": 0.3125
+      },
+      {
+        "id": 3,
+        "type": "recording",
+        "gain": 0.7140046340204588,
+        "pan": 0.4166666666666667
+      },
+      {
+        "id": 3,
+        "type": "recording",
+        "gain": 0.7140046340204588,
+        "pan": 0.4166666666666667
+      },
+      {
+        "id": 3,
+        "type": "recording",
+        "gain": 0.7140046340204588,
+        "pan": 0.4166666666666667
+      }
+    ],
+    "stops": [
+      {
+        "id": 2,
+        "type": "vocal",
+        "action": "stop"
+      },
+      {
+        "id": 2,
+        "type": "vocal",
+        "action": "dispose"
+      },
+      {
+        "id": 2,
+        "type": "vocal",
+        "action": "stop"
+      },
+      {
+        "id": 1,
+        "type": "recording",
+        "action": "stop"
+      },
+      {
+        "id": 1,
+        "type": "recording",
+        "action": "dispose"
+      },
+      {
+        "id": 1,
+        "type": "recording",
+        "action": "stop"
+      }
+    ],
+    "diagnostics": [
+      {
+        "id": "mimicry-congo-releve",
+        "category": "sfx",
+        "folder": "sfx/mimicry-congo-releve",
+        "sources": [
+          {
+            "url": "/audio/sfx/mimicry-congo-releve/releve-voix.mp3?v=1d3b871f7b555d61",
+            "mime": "audio/mpeg",
+            "bytes": 34676,
+            "sha256": "1d3b871f7b555d61742db125f571f806a2e2ff02069248bf112fef724c71c6a1"
+          }
+        ],
+        "fallback": "procedural",
+        "state": "ready",
+        "selectedSource": "/audio/sfx/mimicry-congo-releve/releve-voix.mp3?v=1d3b871f7b555d61",
+        "fallbackUsed": false
+      },
+      {
+        "id": "mimicry-congo-pirogue",
+        "category": "sfx",
+        "folder": "sfx/mimicry-congo-pirogue",
+        "sources": [
+          {
+            "url": "/audio/sfx/mimicry-congo-pirogue/pirogue-voix.mp3?v=1937856c730cc5c9",
+            "mime": "audio/mpeg",
+            "bytes": 28940,
+            "sha256": "1937856c730cc5c9593d201cd06fa0b5bfa1b837a94e2c6cc9bad2557ba83845"
+          }
+        ],
+        "fallback": "procedural",
+        "state": "ready",
+        "selectedSource": "/audio/sfx/mimicry-congo-pirogue/pirogue-voix.mp3?v=1937856c730cc5c9",
+        "fallbackUsed": false
+      },
+      {
+        "id": "mimicry-congo-guetteur",
+        "category": "sfx",
+        "folder": "sfx/mimicry-congo-guetteur",
+        "sources": [
+          {
+            "url": "/audio/sfx/mimicry-congo-guetteur/guetteur-voix.mp3?v=878882b44f855beb",
+            "mime": "audio/mpeg",
+            "bytes": 29396,
+            "sha256": "878882b44f855beb19314b5fbf128dccac0b6adfbf21eb59725e93cc775d1bb9"
+          }
+        ],
+        "fallback": "procedural",
+        "state": "ready",
+        "selectedSource": "/audio/sfx/mimicry-congo-guetteur/guetteur-voix.mp3?v=878882b44f855beb",
+        "fallbackUsed": false
+      }
+    ]
+  },
+  "assets": {
+    "served": [
+      "/game/interface/v213/biomasks/jungle.webp",
+      "/game/hud/field/endurance.webp",
+      "/game/hud/field/integrity.webp",
+      "/game/hud/field/energy.webp",
+      "/game/hud/field/chronometer.webp",
+      "/game/hud/field/cloak-off.webp",
+      "/game/hud/v202/objective-scanner.webp",
+      "/game/assets/v2/environments/jungle/layers/far-lake.webp",
+      "/game/assets/v3/actors/yautja/hunter/body/classic/full.webp",
+      "/game/customisation/biomasks/rig-heads/classic-reference.webp",
+      "/game/assets/v3/actors/yautja/hunter/body/classic/parts/torso.webp",
+      "/game/sprites/v62/heads/classic-head.png",
+      "/game/backgrounds/jungle-multiscreen-v6.png",
+      "/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/torso.webp",
+      "/game/assets/v3/actors/yautja/hunter/body/classic/parts/pelvis.webp",
+      "/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/pelvis.webp",
+      "/game/assets/v3/actors/yautja/hunter/body/classic/parts/upper-arm-front.webp",
+      "/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/upper-arm-front.webp",
+      "/game/assets/v3/actors/yautja/hunter/body/classic/parts/lower-arm-front.webp",
+      "/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/lower-arm-front.webp",
+      "/game/assets/v3/actors/yautja/hunter/body/classic/parts/hand-front.webp",
+      "/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/hand-front.webp",
+      "/game/assets/v3/actors/yautja/hunter/body/classic/parts/upper-arm-back.webp",
+      "/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/upper-arm-back.webp",
+      "/game/assets/v3/actors/yautja/hunter/body/classic/parts/lower-arm-back.webp",
+      "/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/lower-arm-back.webp",
+      "/game/assets/v3/actors/yautja/hunter/body/classic/parts/hand-back.webp",
+      "/game/assets/v3/actors/yautja/hunter/body/classic/parts/thigh-front.webp",
+      "/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/hand-back.webp",
+      "/game/assets/v3/actors/yautja/hunter/body/classic/parts/shin-front.webp",
+      "/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/shin-front.webp",
+      "/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/thigh-front.webp",
+      "/game/assets/v3/actors/yautja/hunter/body/classic/parts/foot-front.webp",
+      "/game/assets/v3/actors/yautja/hunter/body/classic/parts/thigh-back.webp",
+      "/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/thigh-back.webp",
+      "/game/assets/v3/actors/yautja/hunter/body/classic/parts/shin-back.webp",
+      "/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/shin-back.webp",
+      "/game/assets/v3/actors/yautja/hunter/body/classic/parts/foot-back.webp",
+      "/game/assets/v3/actors/yautja/hunter/dreads/registered/classic.webp",
+      "/game/sprites/v62/masks/jungle.png",
+      "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/shoulder-classic.png",
+      "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/chest-classic.png",
+      "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/bracer.png",
+      "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/belt.png",
+      "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/thigh.png",
+      "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/knee.png",
+      "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/thigh-lower-front.png",
+      "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/shin-front.png",
+      "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/thigh-lower-back.png",
+      "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-mount.png",
+      "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/shin-back.png",
+      "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-upperArm.png",
+      "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-lowerArm.png",
+      "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-yoke.png",
+      "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-barrel.png",
+      "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-cannon.png",
+      "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-muzzle.png",
+      "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/gauntlet-factory-lid.png",
+      "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/gauntlet-factory-base.png",
+      "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/blade-housing.png",
+      "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/blades.png",
+      "/game/assets/v3/actors/yautja/hunter/weapons/registered/combistick.webp",
+      "/game/assets/v3/actors/yautja/hunter/weapons/registered/combistick-folded.webp",
+      "/audio/manifest.json",
+      "/audio/sfx/mimicry-congo-releve/releve-voix.mp3",
+      "/audio/sfx/mimicry-congo-pirogue/pirogue-voix.mp3",
+      "/audio/sfx/mimicry-congo-guetteur/guetteur-voix.mp3"
+    ],
+    "missing": [
+      "/game/vfx/v209/oseris-iv/ambiance.webp",
+      "/game/vfx/v209/oseris-iv/annonce-attaque.webp",
+      "/game/vfx/v209/oseris-iv/mort-boss.webp",
+      "/game/vfx/v209/oseris-iv/impact.webp",
+      "/game/vfx/v209/oseris-iv/extraction.webp",
+      "/game/assets/v19/biome-decor/jungle/plt/plt-mossy-ruin-slab-04-broken.webp",
+      "/game/assets/v19/biome-decor/jungle/clm/clm-buttress-trunk-03-forked.webp",
+      "/game/assets/v19/biome-decor/jungle/srf/srf-rain-puddle-01-patch.webp",
+      "/game/assets/v19/biome-decor/jungle/plt/plt-root-bridge-05-tiered.webp",
+      "/game/assets/v19/biome-decor/jungle/plt/plt-mossy-ruin-slab-01-low-wide.webp",
+      "/game/assets/v19/biome-decor/jungle/plt/plt-canopy-crown-05-tiered.webp",
+      "/game/assets/v19/biome-decor/jungle/clm/clm-buttress-trunk-04-interrupted.webp",
+      "/game/assets/v19/biome-decor/jungle/clm/clm-buttress-trunk-05-paired.webp",
+      "/game/assets/v19/biome-decor/jungle/clm/clm-hanging-vine-01-straight.webp",
+      "/game/assets/v19/biome-decor/jungle/srf/srf-footprint-mud-05-transition.webp",
+      "/game/assets/v19/biome-decor/jungle/orn/orn-vine-curtain-05-evidence.webp",
+      "/game/assets/v19/biome-decor/jungle/orn/orn-vine-curtain-03-cluster.webp",
+      "/game/assets/v19/biome-decor/jungle/orn/orn-storm-flower-04-fallen.webp",
+      "/game/assets/v19/biome-decor/jungle/orn/orn-storm-flower-02-pair.webp",
+      "/game/assets/v19/biome-decor/jungle/plt/plt-root-bridge-02-high-narrow.webp",
+      "/game/assets/v19/biome-decor/jungle/clm/clm-hanging-vine-03-forked.webp",
+      "/game/assets/v19/biome-decor/jungle/cov/cov-supply-palisade-01-narrow.webp",
+      "/game/assets/v19/biome-decor/jungle/plt/plt-mossy-ruin-slab-05-tiered.webp",
+      "/game/assets/v19/biome-decor/jungle/plt/plt-root-bridge-01-low-wide.webp",
+      "/game/assets/v19/biome-decor/jungle/plt/plt-mossy-ruin-slab-02-high-narrow.webp",
+      "/game/assets/v19/biome-decor/jungle/plt/plt-canopy-crown-04-broken.webp",
+      "/game/assets/v19/biome-decor/jungle/plt/plt-mossy-ruin-slab-03-forked.webp",
+      "/game/assets/v19/biome-decor/jungle/plt/plt-expedition-deck-04-broken.webp",
+      "/game/assets/v19/biome-decor/jungle/clm/clm-hanging-vine-05-paired.webp",
+      "/game/assets/v19/biome-decor/jungle/clm/clm-hanging-vine-04-interrupted.webp",
+      "/game/assets/v19/biome-decor/jungle/clm/clm-hanging-vine-02-hooked.webp",
+      "/game/assets/v19/biome-decor/jungle/cov/cov-strangler-root-wall-02-broad.webp",
+      "/game/assets/v19/biome-decor/jungle/haz/haz-spectral-flare-tripwire-04-cyclic.webp",
+      "/game/assets/v19/biome-decor/jungle/srf/srf-footprint-mud-03-ridge.webp",
+      "/game/assets/v19/biome-decor/jungle/orn/orn-transponder-debris-03-cluster.webp",
+      "/game/assets/v19/biome-decor/jungle/orn/orn-vine-curtain-04-fallen.webp",
+      "/game/assets/v19/biome-decor/jungle/orn/orn-vine-curtain-02-pair.webp",
+      "/game/assets/v19/biome-decor/jungle/orn/orn-storm-flower-03-cluster.webp",
+      "/game/assets/v15/trophies/trophy-vey.webp",
+      "/game/planet-arrival/v1/pod-ground.webp",
+      "/game/planet-arrival/v2/pod-hatch-interior.webp",
+      "/game/planet-arrival/v3/pod-destruction-core.webp",
+      "/game/planet-arrival/v3/pod-destruction-pressure-ring.webp",
+      "/game/planet-arrival/v3/pod-destruction-scorch.webp",
+      "/game/planet-arrival/v3/pod-destruction-metal-shard.webp",
+      "/game/planet-arrival/v3/pod-destruction-smoke.webp",
+      "/game/assets/v3/actors/yautja/hunter/gear/motion-sensor.webp",
+      "/game/assets/v3/actors/yautja/hunter/gear/registered/audio-decoy.webp",
+      "/game/assets/v3/actors/yautja/hunter/gear/registered/snare.webp",
+      "/game/assets/v3/actors/yautja/hunter/trophies/registered/trophy-spine.webp",
+      "/game/assets/v3/actors/yautja/hunter/trophies/registered/trophy-skull.webp",
+      "/game/assets/v3/actors/yautja/hunter/trophies/registered/trophy-bindings.webp",
+      "/game/props/v4/tree-trunk.png",
+      "/game/assets/v2/environments/jungle/climbables/vine-ladder.webp",
+      "/game/props/v4/root-platform.png",
+      "/game/props/v4/ruin-platform.png",
+      "/game/props/v4/crown-platform.png",
+      "/game/props/v4/expedition-platform.png",
+      "/game/props/v4/foreground-ferns.png",
+      "/game/sprites/mercenary.webp",
+      "/game/sprites/cryostalker.webp",
+      "/game/sprites/bad-blood.webp",
+      "/game/sprites/v6/ships-atlas.png",
+      "/game/sprites/v6/prey-atlas.png",
+      "/game/sprites/v6/masks-trophies-atlas.png",
+      "/game/sprites/v6/ranks-lasers-atlas.png",
+      "/game/sprites/v4/scout.png",
+      "/game/sprites/v4/rifle-soldier.png",
+      "/game/sprites/v4/heavy.png",
+      "/game/sprites/v4/cryostalker-runner.png",
+      "/game/sprites/v4/cryostalker-brute.png",
+      "/game/sprites/v4/bad-blood-initiate.png",
+      "/game/sprites/v4/commandante-vey.png",
+      "/game/sprites/v8/ecology/oseris-iv/spore-bloom-sheet.png",
+      "/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-sac-pollinique-intact.webp",
+      "/game/sprites/v8/ecology/oseris-iv/corporate-juggernaut-sheet.png",
+      "/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-noyau-de-servomoteur.webp",
+      "/game/sprites/v8/ecology/oseris-iv/mist-pouncer-sheet.png",
+      "/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-crocs-a-canal-thermique.webp",
+      "/game/sprites/v8/ecology/common/wandering-xeno-drone-sheet.png",
+      "/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-dome-cranien-intact.webp",
+      "/game/sprites/v8/ecology/oseris-iv/jungle-xeno-scout-sheet.png",
+      "/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-dome-cranien-mouchete.webp",
+      "/game/sprites/v8/ecology/oseris-iv/vey-jungle-marine-sheet.png",
+      "/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-plaque-d-unite.webp",
+      "/game/sprites/v8/ecology/oseris-iv/jungle-smuggler-drone-sheet.png",
+      "/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-matrice-de-ciblage.webp",
+      "/game/sprites/v8/ecology/common/interplanetary-scavenger-sheet.png",
+      "/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-crane-a-quatre-narines.webp",
+      "/game/sprites/v8/ecology/oseris-iv/drumcrest-herdling-sheet.png",
+      "/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-crete-de-resonance.webp",
+      "/audio/sfx/ui/v54.wav",
+      "/audio/sfx/select/v54.wav",
+      "/audio/sfx/jump/v54.wav",
+      "/audio/sfx/footstep/v54.wav",
+      "/audio/sfx/slash/v54.wav",
+      "/audio/sfx/plasma/v54.wav",
+      "/audio/sfx/scan/v54.wav",
+      "/audio/sfx/cloak-on/v54.wav",
+      "/audio/sfx/cloak-off/v54.wav",
+      "/audio/sfx/mask-on/v54.wav",
+      "/audio/sfx/mask-off/v54.wav",
+      "/audio/sfx/weapon-switch/v54.wav",
+      "/audio/sfx/medicomp/v54.wav",
+      "/audio/sfx/armor-repair/berceau.wav",
+      "/audio/sfx/netgun/v54.wav",
+      "/audio/sfx/snare/v54.wav",
+      "/audio/sfx/enemy-alert/v54.wav",
+      "/audio/sfx/objective/v54.wav",
+      "/audio/sfx/ceremony-rack/threshold-metal.wav",
+      "/audio/sfx/ceremony-cohort-response/cohort-response.wav",
+      "/audio/sfx/hit/v54.wav",
+      "/audio/sfx/trophy/v54.wav",
+      "/audio/sfx/victory/v54.wav",
+      "/audio/sfx/defeat/v54.wav"
+    ],
+    "visualFidelityVerified": false
+  }
+}

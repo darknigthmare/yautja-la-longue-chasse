@@ -1,0 +1,73 @@
+{
+  "command": "node --experimental-strip-types --test --test-concurrency=1 tests/user-hunter-colors.test.mjs tests/hunter-vision-v269.test.mjs tests/hunter-caster-colors-lot14.test.mjs tests/hunter-equipment-colors.test.mjs tests/produced-bow-nocking-lot16.test.mjs tests/yautja-mask-runtime-v270.test.mjs tests/yautja-effects-lifecycle-v270.test.mjs tests/yautja-spatial-vocal-v270.test.mjs tests/isles-vocal-protocol-v270.test.mjs tests/isles-remote-audio-v270.test.mjs tests/isles-remote-hunter-v269.test.mjs",
+  "tests": 94,
+  "pass": 94,
+  "fail": 0,
+  "skipped": 0,
+  "cancelled": 0,
+  "durationMs": 18858.397853,
+  "log": "/tmp/yautja-review-new267-20261208.log",
+  "declaredTestCounts": {
+    "user-hunter-colors.test.mjs": 12,
+    "hunter-vision-v269.test.mjs": 6,
+    "hunter-caster-colors-lot14.test.mjs": 7,
+    "hunter-equipment-colors.test.mjs": 4,
+    "produced-bow-nocking-lot16.test.mjs": 5,
+    "yautja-mask-runtime-v270.test.mjs": 5,
+    "yautja-effects-lifecycle-v270.test.mjs": 12,
+    "yautja-spatial-vocal-v270.test.mjs": 7,
+    "isles-vocal-protocol-v270.test.mjs": 11,
+    "isles-remote-audio-v270.test.mjs": 16,
+    "isles-remote-hunter-v269.test.mjs": 9
+  },
+  "sha256": {
+    "app/game/HuntCanvas.tsx": "28a674f360afb882a3fb12067f6d997c7e2f50e75bb71d7e195f96cb8e3f6203",
+    "app/game/HunterRigPreview.tsx": "0c8190353e48214f5bb329a4c85eb910c1a46ca7c6f53ae035a1e5b6c986fcbe",
+    "app/game/biomaskOpticsV270.ts": "62d06d1d90d7d3ba7711d20ab19d66461b0bb5492f06716410afa81a98ec4044",
+    "app/game/biomaskStealthEffectsV267.ts": "7fedf1dd41fd327e72d2aa43e54a29ea077d8518369ba59159a7f0a933f2e456",
+    "app/game/huntFacePerformance.ts": "9b61765da05baa6efefece291f2673b1aebaf200e52e9f4c46c2987de7796a2a",
+    "app/game/hunterCloakCanvas.ts": "f82f89c2add44dd2bb87c1c9c2aaa3e99ed70f0aa3d675b27145b2e19316aa93",
+    "app/game/hunterVisionV269.ts": "3686b9bf29cbca97d01a9794588497b5edbefc7591e3f31990322aad74469dde",
+    "app/game/isles/islesSceneV1.ts": "73617c83e92ccbd5fc3141d1bb5dec63b2bf024a218448f6dca8a23f3fa8d613",
+    "app/game/systems/sceneAudio.ts": "b4dced5c9b340a8a79cddd5deff3982e94bf5f1f85b991891c95c0a5929e02f4",
+    "app/game/systems/yautjaVocalAudio.ts": "8ce3f2d64d3fef76bab196c3d5231ab249e7562a5c5c2e0695485243dab07f08",
+    "app/game/visionCanvas.ts": "01cf807c3af3478bc6c0936662651b19d3fc66327363b57aa5cae1b8f8a04b7e",
+    "app/game/visionMaterials.ts": "443a1406e21df541e5af6111f68e7900afde84e5a92d6efcd3c154ca3dde1bc6",
+    "scripts/serve-isles-room-v1.mjs": "c337b0ec65002eae61fef9292f98a3daa53e9b90872287651c3a63f4a21626cb",
+    "tests/hunter-caster-colors-lot14.test.mjs": "288b47c22c43b03b50e5c36503079955a462204d2317bc0d0387a3bfc3249cc9",
+    "tests/hunter-equipment-colors.test.mjs": "e8a301547f23f819abaa3d569fae7d20e567f7cd98259dd8c0b8102f3a6415cf",
+    "tests/hunter-vision-v269.test.mjs": "a4f74113fd9444ae4621f8799cb41fa5326d569fce904af429ec8c7ed5cbb2f9",
+    "tests/isles-remote-audio-v270.test.mjs": "f30d364fb093f7abbead777f393fe867f0505e5f16784cdaf785a29ad3a16565",
+    "tests/isles-remote-hunter-v269.test.mjs": "22713ec8d08ab7eaa2fd12a385b0f36b1151b61dbcd0916a8bd7e6d821245221",
+    "tests/isles-vocal-protocol-v270.test.mjs": "71ce4b156ffd9541f74b429933b26ad8f601cb1a94f9e14d06aebfa337a3cebe",
+    "tests/produced-bow-nocking-lot16.test.mjs": "bc09973581d39130b1765b139aa24a3360cd2f1fe1d9a080f442dda0951a67f1",
+    "tests/user-hunter-colors.test.mjs": "b770000de65b9de97b407695b6b70a8fd86a358849c27fd5a68657c43a06c965",
+    "tests/yautja-effects-lifecycle-v270.test.mjs": "6aafa6b76dc06c7b253511fa0cb65ccea1a7c4cbe99834e697ada6a9564b619e",
+    "tests/yautja-mask-runtime-v270.test.mjs": "c1e49554a4c065f2dfa07d9b6071a293419bd6c50cf14cba2e5519f875460e1c",
+    "tests/yautja-spatial-vocal-v270.test.mjs": "4cc741161b5b891076d90ea7572cc0ae47a5c1a7f3827cd5e8a30ce76eab03a2"
+  },
+  "scope": "94 distinct scenarios; the 36 Isles scenarios were subsequently rerun after a concurrent scene change.",
+  "initialSceneSha256": "c60c360c75b2a2a2e5ca15d6ee95a36ae8b595bc6d290c4226c0846ba0414578",
+  "islesStableFollowup": {
+    "command": [
+      "node",
+      "--experimental-strip-types",
+      "--test",
+      "--test-concurrency=1",
+      "tests/isles-vocal-protocol-v270.test.mjs",
+      "tests/isles-remote-audio-v270.test.mjs",
+      "tests/isles-remote-hunter-v269.test.mjs"
+    ],
+    "exitCode": 0,
+    "before": {
+      "app/game/isles/islesSceneV1.ts": "73617c83e92ccbd5fc3141d1bb5dec63b2bf024a218448f6dca8a23f3fa8d613",
+      "scripts/serve-isles-room-v1.mjs": "c337b0ec65002eae61fef9292f98a3daa53e9b90872287651c3a63f4a21626cb"
+    },
+    "after": {
+      "app/game/isles/islesSceneV1.ts": "73617c83e92ccbd5fc3141d1bb5dec63b2bf024a218448f6dca8a23f3fa8d613",
+      "scripts/serve-isles-room-v1.mjs": "c337b0ec65002eae61fef9292f98a3daa53e9b90872287651c3a63f4a21626cb"
+    },
+    "stableSources": true,
+    "log": "/tmp/yautja-review-new267-isles-stable-20261208.log"
+  }
+}

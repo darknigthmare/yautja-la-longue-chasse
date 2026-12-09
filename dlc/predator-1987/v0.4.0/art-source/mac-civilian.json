@@ -1,0 +1,48 @@
+{
+  "schema": "predator-1987-sprite-source/1",
+  "asset_id": "mac-civilian",
+  "created_on": "2026-12-05",
+  "generator": "image_gen.imagegen",
+  "transparent_background_requested": true,
+  "prompt": "Use case: stylized-concept. Asset type: single transparent full-body 2D game character sprite for Yautja The Long Hunt, Predator (1987) DLC. Create Mac Eliot (Bill Duke, 1987 appearance), CIVILIAN ARRIVAL outfit exactly informed by the mac-in-suit reference shown. Tall solid athletic Black man with dark brown skin and completely bald shaved scalp, no hat; pale/gold-rimmed angular aviator sunglasses with dark lenses. Muted grey olive single-breasted civilian suit jacket with notched lapels and matching trousers, white dress shirt, dark diagonal-striped necktie, dark plain leather shoes. Preserve the broad stern face and substantial shoulders. Do not turn his suit into military uniform. One whole figure only standing relaxed neutral 3/4 side pose oriented to screen RIGHT, head through both shoes with ample transparent margin, arms slightly away from torso. Match the provided game-art-style through refined hand-painted realistic 2D illustrated sprite finish, thin crisp dark edges and textured shaded materials, restrained highlights, natural adult film proportions. The style reference is not anatomy or outfit. Neutral diffuse light, no cast floor shadow. Actual alpha transparent background. No helicopter, scenery, floor, text, labels, frame, multiple views, grid, armor, weapon, hat or second person.",
+  "reference_images": [
+    "mac-in-suit.webp",
+    "game-art-style.png"
+  ],
+  "reference_role": "Inspected film captures identify character/outfit; game-art-style.png is rendering style only.",
+  "generated_source": "/workspace/scratch/0d37993f2377/generated_images/exec-6aafc90b-edf1-4323-a256-7f752ed97a18.png",
+  "output": "assets/mac-civilian.png",
+  "copy_policy": "Byte-identical original PNG; no crop, recolor, alpha editing or resampling.",
+  "status": "generated-candidate",
+  "human_artistic_validation": false,
+  "canonical_1_to_1_validated": false,
+  "pose": "single neutral full body, 3/4 facing screen right",
+  "inferences": [
+    "Neutral standing pose reconstructed for game use.",
+    "Shoes and portions of lower legs not confirmed by the close/medium film references."
+  ],
+  "technical_observation": {
+    "width": 1024,
+    "height": 1536,
+    "mode": "RGBA",
+    "alpha_min": 0,
+    "alpha_max": 254,
+    "transparent_pixels": 1065792,
+    "bounds_alpha_gt_16": [
+      221,
+      6,
+      744,
+      1532
+    ],
+    "bounds_alpha_gt_128": [
+      222,
+      7,
+      743,
+      1531
+    ],
+    "sha256": "349acdacc17fe4841af317374acd48c670053c261c7637fd3d507a65b0b00dec"
+  },
+  "source_urls": [
+    "https://www.avpcentral.com/images/mac/mac-in-suit.webp"
+  ]
+}

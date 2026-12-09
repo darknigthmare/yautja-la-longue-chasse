@@ -8,6 +8,8 @@ on:
       - 'tests/clan-field-pack-20261103.test.mjs'
       - 'tests/browser/clan-field-20261103.fixture.tsx'
       - 'scripts/qa-clan-field-20261103.mjs'
+      - 'scripts/qa-clan-war-v115-multitab-v151.mjs'
+      - 'scripts/qa-native-public-server-v94-20261203.mjs'
       - 'public/game/assets/clan-field-20261103/**'
       - 'tsconfig.clan-field-20261103.json'
       - 'package*.json'
@@ -18,6 +20,8 @@ on:
       - 'tests/clan-field-pack-20261103.test.mjs'
       - 'tests/browser/clan-field-20261103.fixture.tsx'
       - 'scripts/qa-clan-field-20261103.mjs'
+      - 'scripts/qa-clan-war-v115-multitab-v151.mjs'
+      - 'scripts/qa-native-public-server-v94-20261203.mjs'
       - 'public/game/assets/clan-field-20261103/**'
       - 'tsconfig.clan-field-20261103.json'
       - 'package*.json'
@@ -31,6 +35,7 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
           persist-credentials: false
           filter: blob:none
           sparse-checkout-cone-mode: false
@@ -47,12 +52,41 @@ jobs:
             /scripts/apply-clan-field-ui.mjs
             /scripts/qa-clan-war-v115-multitab-v151.mjs
             /scripts/qa-clan-field-20261103.mjs
+            /scripts/qa-native-public-server-v94-20261203.mjs
+            # Real GameAudio unlock preloads the manifest's authored short effects.
+            /public/audio/manifest.json
+            /public/audio/sfx/armor-repair/berceau.wav
+            /public/audio/sfx/ceremony-cohort-response/cohort-response.wav
+            /public/audio/sfx/ceremony-rack/threshold-metal.wav
+            /public/audio/sfx/cloak-off/v54.wav
+            /public/audio/sfx/cloak-on/v54.wav
+            /public/audio/sfx/defeat/v54.wav
+            /public/audio/sfx/enemy-alert/v54.wav
+            /public/audio/sfx/footstep/v54.wav
+            /public/audio/sfx/hit/v54.wav
+            /public/audio/sfx/jump/v54.wav
+            /public/audio/sfx/mask-off/v54.wav
+            /public/audio/sfx/mask-on/v54.wav
+            /public/audio/sfx/medicomp/v54.wav
+            /public/audio/sfx/netgun/v54.wav
+            /public/audio/sfx/objective/v54.wav
+            /public/audio/sfx/plasma/v54.wav
+            /public/audio/sfx/scan/v54.wav
+            /public/audio/sfx/select/v54.wav
+            /public/audio/sfx/slash/v54.wav
+            /public/audio/sfx/snare/v54.wav
+            /public/audio/sfx/trophy/v54.wav
+            /public/audio/sfx/ui/v54.wav
+            /public/audio/sfx/victory/v54.wav
+            /public/audio/sfx/weapon-switch/v54.wav
             /public/game/assets/v15/trophies/manifest.json
             /public/game/assets/v18/enemy-trophy-gameplay/manifest.json
             /public/game/companions/actors-v1/manifest.json
             /public/game/assets/clan-field-20261103/
             /public/audio/manifest.json
             /public/audio/sfx/
+            /public/game/interface/v209/climat/givre-peripherique.webp
+            /public/game/interface/v209/hydre/remplissage.webp
             /public/game/clan-ship/props/archive-terminal-v1.webp
             /public/game/clan-ship/props/armory-rack-v1.webp
             /public/game/clan-ship/props/council-table-v1.webp
@@ -78,7 +112,7 @@ jobs:
       - name: Check committed interfaces
         run: npx --no-install tsc --noEmit -p tsconfig.clan-field-20261103.json
       - name: Lint changed source and generation scripts
-        run: npx --no-install eslint app/game/ClanWarOperationsV115.tsx app/game/ClanWarRtsSquadsV133.tsx app/game/ClanWarFieldSprite.tsx app/game/systems/clanWarFieldControls.ts scripts/build-clan-field-pack.mjs scripts/apply-clan-field-ui.mjs scripts/qa-clan-field-20261103.mjs tests/browser/clan-field-20261103.fixture.tsx tests/clan-field-pack-20261103.test.mjs
+        run: npx --no-install eslint app/game/ClanWarOperationsV115.tsx app/game/ClanWarRtsSquadsV133.tsx app/game/ClanWarFieldSprite.tsx app/game/systems/clanWarFieldControls.ts scripts/build-clan-field-pack.mjs scripts/apply-clan-field-ui.mjs scripts/qa-clan-field-20261103.mjs scripts/qa-clan-war-v115-multitab-v151.mjs scripts/qa-native-public-server-v94-20261203.mjs tests/browser/clan-field-20261103.fixture.tsx tests/clan-field-pack-20261103.test.mjs
       - name: Install Chromium
         run: npx --no-install playwright-core install --with-deps chromium
       - name: Exercise keyboard, actual zoom and two-tab save locks

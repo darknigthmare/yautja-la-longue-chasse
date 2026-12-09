@@ -1,0 +1,47 @@
+{
+  "scope": "Isolated production SpaceRoutesPanelV159, rescue components and reducers; real campaign import/export. Storage-failure injection is in the harness, not a full GameClient run.",
+  "node": "v24.22.3",
+  "browser": "158.0.8127.0",
+  "commit": "bf575d2c71e384aaaef41c14741806598b3279e2",
+  "worktree": "M app/game/systems/spaceRescueInterventionR1EF.ts\n M app/game/systems/spaceRoutesV159.ts\n M docs/campagne/approfondissement-systemique-20261207/FEUILLE_DE_ROUTE.md\n M docs/campagne/approfondissement-systemique-20261207/README.md\n M docs/campagne/approfondissement-systemique-20261207/SYS02-MATRICE-QA-R1-20261208.csv\n M docs/campagne/approfondissement-systemique-20261207/SYS02-SECOURS-REMORQUAGE-EPAVES-R1E-20261208.md\n M tests/space-rescue-intervention-r1ef.test.mjs\n?? docs/campagne/approfondissement-systemique-20261207/SYS02-INTERVENTION-EMBARQUEMENT-REVERSIBLE-R1E-F1-20261208.md\n?? scripts/qa-space-rescue-intervention-browser-r1ef.mjs\n?? tests/browser/space-rescue-intervention-r1ef/",
+  "sourceSha256": {
+    "app/game/SpaceRoutesPanelV159.tsx": "bc55f5835b5088b491c860d3f82329a14926f4a70a43fcd8ea198884f8731c61",
+    "app/game/SpaceRescuePilotPanelR1EC.tsx": "7d57b4a59bcb72b34f341444e1235f9d343a7592577c3fee2af512dc2967e733",
+    "app/game/SpaceRescueDockingPanelR1ED.tsx": "1e57b51d38452ef81d5b8f769a07f0f17240ce549ea973f4c1cce44c9abc3816",
+    "app/game/SpaceRescueSortiePanelR1EB.tsx": "2c40bd9a0ec9cc63ed6a3bc773f17b951e4dc6dc8c36f8d7d823116145988bc6",
+    "app/game/SpaceRescueSafeReturnPanelR1E.tsx": "bd00bad116695667201b70e3134ad9fd32eb755ce8efe62eb317f21dda394162",
+    "app/game/systems/spaceRescueSafeReturnR1E.ts": "d9388b602b2dce63bb08d85f48b9c88ce840b3b0cef486fc830ea59f05e458ba",
+    "app/game/systems/spaceTravelBoardingV1.ts": "694f2f903d381c3d7a3230f4a3ffb6eee45a3639ff0979cd79e11d45e199e350",
+    "app/game/SpaceRescueHomingPanelR1E.tsx": "b14da903398730323e2f82b0d50188219c0f9bc891676adfbfda47189ae82595",
+    "app/game/SpaceRescueHomingPanelR1E.module.css": "a69fb95fbb0ed4da271dc5b4e88229fbc553d2311569b9306340bc6d21781233",
+    "app/game/systems/spaceRescueHomingR1E.ts": "b51df26e527c7e93fc7e5d8a851f95a517eaabf46bd86eb3fb13d7bc63aa3f4d",
+    "app/game/SpaceRescuePilotPanelR1EC.module.css": "04192a36ff7c61752ce67348b5e3b6b9c3f8807fdecfd1631bc001f4a68bcac9",
+    "app/game/SpaceRescueDockingPanelR1ED.module.css": "4b8a86429566647efbe1974607ffa8e2620c469c9fe9b93442bf8a4ddfa51d2f",
+    "app/game/SpaceRescueSortiePanelR1EB.module.css": "45f99b9a92ce5285aba2792f05eab8d48e2227a08580d0a36afda6c6a25f46f2",
+    "tests/browser/space-rescue-r1e/fixture.tsx": "3cd84e1b33b5a57124e3ffd0b7046869643aed575254aa7889a3e21be969e1f3",
+    "tests/helpers/space-rescue-campaign-r1e.mjs": "094267182910a926da82257a9fae9c4c55107997605d8e52e007b924c9149f0d",
+    "scripts/qa-space-rescue-browser-r1e.mjs": "a536290cb5c30437eb5d46198aa12f2d034eb38633baffbbd3311d17320d3359",
+    "app/game/systems/spaceRoutesV159.ts": "bf6c3b3a4373357b286b01a18c386f619edcfd0b4b580af8a77ee8b3dd06cfdb",
+    "app/game/systems/spaceRescueSortieR1EB.ts": "45a6dee26d5cd180c30c483770ba788605d81c1aeec8ac6e8b3d2602edb45ff8",
+    "app/game/systems/spaceRescuePilotR1EC.ts": "4fa8ce67ca9c49524250aeb2e33ebc61c5c91aacdb81981c603042b7d7993576",
+    "app/game/systems/spaceRescueDockingR1ED.ts": "662737ac83ac79d7f9b1eee087706f0c61ab0b05ccaea00167dec5705aa2a623"
+  },
+  "checks": [
+    "Reservation storage refusal: no fee, no record, saved campaign unchanged.",
+    "Paid reservation/import, Tab focus and keyboard manual flight, repeat suppression, bounds, exactly one dispatched command for child-button Space, hazard avoided.",
+    "Dock scan conceals target; visual separation 240.8→120.4→0.0px; two clamps, pressure/open, full campaign reload, safe closure and piloted return without extraction or hull repair.",
+    "Docking step budget recovered through 12 explicit safe commands, including reload mid-separation; only the safe command enabled.",
+    "Pilot budget reached at 80 commands: physical origin cancellation remains possible without resetting history.",
+    "Production hostile/report guard rejects reservation and new operations, but allows 7 explicit safe-return commands for an already active cutter; simulated unsettled-report context stays pending.",
+    "320px viewport: full route panel has no horizontal page overflow; rendered rescue buttons are at least 66.8px high under production CSS.",
+    "Two simultaneous pilot consoles plus radio use unique SVG gradient IDs."
+  ],
+  "errors": [],
+  "screenshots": [
+    "01-sas-avant-scan.png",
+    "02-sas-ouvert.png",
+    "03-retour-sans-extraction.png",
+    "04-mobile-320px.png"
+  ],
+  "passed": true
+}

@@ -1,0 +1,61 @@
+{
+  "schema": "yautja-audit-actualisation-workbook-checks/v1",
+  "date": "2026-12-09",
+  "workbook_sha256": "4863549c13704fba76cf63c9f3e904159bcdf0ae3c666c0fe1264deb13c10ff3",
+  "style": {
+    "workbook": "docs/audit-global-20261209/AUDIT_PRIORITES_YAUTJA_20261209.xlsx",
+    "expected": "Helvetica Neue",
+    "pass": true,
+    "checked": {
+      "titleRanges": 1,
+      "theme": 2,
+      "normal": 1,
+      "worksheets": 5,
+      "cells": 1109
+    },
+    "titleRanges": {
+      "Actualisation!B2:F2": {
+        "expectedColumns": 5,
+        "missing": [],
+        "extendsTo": []
+      }
+    },
+    "gutters": {
+      "Actualisation": {
+        "A": {
+          "storedWidth": "2.83203125",
+          "excelWidth": 2.0,
+          "hidden": false
+        }
+      }
+    },
+    "resultBodies": {},
+    "periodHeaders": {},
+    "supportingLabels": {},
+    "neutralHeaders": [
+      "Actualisation!B10:F10",
+      "Actualisation!B17:F17"
+    ],
+    "centerValues": {},
+    "authoredProse": {
+      "Actualisation!B6:F30": 110
+    },
+    "stackedText": {},
+    "decisionFontSizes": {
+      "Actualisation": {
+        "bodySizePt": 10,
+        "checkedCells": 28
+      }
+    },
+    "violations": {},
+    "examples": {},
+    "coverGeometry": {},
+    "scope": "Saved Latin typography on worksheet cells and standard charts. Title spans are caller-specified; immediate neighbors are checked. Rendering, installed fonts, external templates and non-Latin fallback are outside this check.",
+    "printLayout": {
+      "pass": true,
+      "mismatchedParts": []
+    }
+  },
+  "formula_check": "Formula checks passed (0 declared Active Selection ranges).",
+  "scope": "Workbook checks only; no game, browser or native Excel execution."
+}

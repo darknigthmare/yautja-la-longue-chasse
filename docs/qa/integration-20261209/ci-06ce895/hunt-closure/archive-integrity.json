@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "archivedOn": "2026-12-09",
+  "sourceCommit": "06ce89577d40f76aca8a8afa3aa1e5c37ef7e286",
+  "workflowRunId": 48303455645,
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 5873,
+      "sha256": "471469721f2b011ebaeeb60d8e143fbb6df1923d6d82d6fe7cc79f3a5e2948b7"
+    },
+    {
+      "path": "github-artifact-16284902785.zip",
+      "bytes": 3310902,
+      "sha256": "005dd9d98fe1c52d6b2286970869b4c69983d217de4abb76a3ceff0bdf734efe"
+    },
+    {
+      "path": "job-148301558362.log.gz",
+      "bytes": 608651,
+      "sha256": "b90d6e58236abcbfccd37533c46dc8fad8c3297c0cacf5f3d6a41cbd1cccdb78"
+    },
+    {
+      "path": "job-148301558902.log.gz",
+      "bytes": 11135,
+      "sha256": "857c9b0c6d35133a0382f37bbfbe4024be48b2943710f27c148494730444ef2e"
+    },
+    {
+      "path": "lifecycle-independent-verification.json",
+      "bytes": 9484,
+      "sha256": "6c1387ab26fe8d107978539e349b528442e134eacb072b3954d09b9e79489877"
+    },
+    {
+      "path": "lifecycle-report.json",
+      "bytes": 182605,
+      "sha256": "d6f70629ecac23c0b9f125b8f3357c47eec351e9944f209fc07ec7400f977fa0"
+    },
+    {
+      "path": "mounted-job-api-metadata.json",
+      "bytes": 5752,
+      "sha256": "a3c1d91f42732cbae488438b7b268fd72463cb1795a8295f46de8be7aac6fb8e"
+    },
+    {
+      "path": "native-gameclient-api-metadata.json",
+      "bytes": 5225,
+      "sha256": "76680041e0ff76302824cf6c8bc144d4cd61a1247e57016142442fc5bd59ae28"
+    },
+    {
+      "path": "native-gameclient-capture-manifest.json",
+      "bytes": 4186,
+      "sha256": "dd0ce053907395c3c739d5ee602b628c83ee73fe06dc372773bcf9865d84d01c"
+    },
+    {
+      "path": "native-gameclient-independent-verification.json",
+      "bytes": 14697,
+      "sha256": "acba5339d27ddbe2eb02d428999d15f23f3bc14c4738eaac8222af5d253c63b0"
+    },
+    {
+      "path": "native-gameclient-report.json",
+      "bytes": 1108007,
+      "sha256": "f2edd05a2849c39e2409b0f97777403678e57a89b1936ebd6979b6687d657af8"
+    },
+    {
+      "path": "native-gameclient-source-binding.json",
+      "bytes": 4809,
+      "sha256": "ce3954d3a3e59b2c60859dd133dadecfd3e5c7dbc42b4d26a142fdb904785da5"
+    },
+    {
+      "path": "workflow-jobs-observed.json",
+      "bytes": 16466,
+      "sha256": "6169ac6f10b98760b166b6f6c8b1e128bab45979aa6fa4364ef87e407ae3658d"
+    }
+  ],
+  "nativeGameClientZipArchivedInGit": false,
+  "lifecycleZipArchivedExact": true,
+  "capturesDuplicatedOutsideZip": false,
+  "verification": "Every listed file re-read and SHA-256 checked after writing. Gzip logs reproduce the original bytes. Manifest excludes its own hash."
+}

@@ -1,0 +1,21 @@
+✔ secours et habitat-v3 sont explicites, compatibles et engagés une seule fois (14552.281745ms)
+✔ lancements non compatibles et état de secours importé corrompu sont refusés (38.477118ms)
+✔ blessure réelle, interruption, reprise, refus atomique, stabilisation et retour du même acolyte (1803.099459ms)
+✔ secours choisi au départ seulement; les anciennes sorties refusent même un nouveau champ false (18.412888ms)
+✔ portée, hauteur, appui, obstacle et mauvaise scène refusent un secours à distance (140.146411ms)
+✔ 60 ticks continus stabilisent partiellement sans honneur, coût, téléportation ni capture (45.828784ms)
+✔ relâchement, déplacement, saut, attaque et nouvelle action interrompent la progression (39.113845ms)
+✔ dégât reçu au dernier tick annule le secours avant de rendre un seul PV (51.277446ms)
+✔ le secours prend priorité sur une ascension proche et sur le départ de la navette (94.976525ms)
+✔ reprise en cours de secours et après succès conserve exactement le futur et la garde de relâchement (84.64826ms)
+✔ acolyte, chien et monture évacuent physiquement sans répondre à Tenir (207.375978ms)
+✔ acolyte et chien stabilisés ne frappent pas une menace active pourtant à leur portée (85.57862ms)
+✔ les imports de secours incohérents sont refusés sans exception (30.163262ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 35157.79304

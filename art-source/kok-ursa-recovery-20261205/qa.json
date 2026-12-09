@@ -1,0 +1,182 @@
+{
+  "schema": "yautja.kok-ursa-portrait-art-qa.20261205.v1",
+  "date": "2026-12-05",
+  "reviewer": "pending_art independent agent",
+  "reviewMethod": "Native candidate and both official film stills viewed directly; read-only dimensions, SHA-256 and alpha inspection.",
+  "candidate": {
+    "sourcePath": "art-source/kok-ursa-recovery-20261205/ursa-portrait-three-quarter-candidate.png",
+    "installedSourcePath": "public/game/dlc-recovery/kok-ursa-20261205/ursa-portrait-three-quarter-candidate.png",
+    "bytes": 1956815,
+    "sha256": "dcab6b6d8cd3062fc78b3e94612265cdc545f70db0aa620df22d5c0dc55258bb",
+    "width": 1402,
+    "height": 1122,
+    "mode": "RGBA",
+    "format": "PNG",
+    "alpha": {
+      "min": 0,
+      "max": 255,
+      "transparentPixels": 727073,
+      "fullyOpaquePixels": 178,
+      "partiallyTransparentPixels": 845793,
+      "dominantNonzeroAlpha": [
+        {
+          "alpha": 253,
+          "pixels": 440992
+        },
+        {
+          "alpha": 252,
+          "pixels": 337287
+        },
+        {
+          "alpha": 251,
+          "pixels": 15781
+        },
+        {
+          "alpha": 1,
+          "pixels": 12140
+        },
+        {
+          "alpha": 250,
+          "pixels": 5473
+        },
+        {
+          "alpha": 2,
+          "pixels": 3435
+        }
+      ],
+      "boundsByThreshold": {
+        "1": [
+          0,
+          0,
+          1370,
+          1122
+        ],
+        "3": [
+          35,
+          9,
+          1367,
+          1122
+        ],
+        "5": [
+          37,
+          11,
+          1367,
+          1122
+        ],
+        "8": [
+          37,
+          11,
+          1366,
+          1115
+        ],
+        "16": [
+          37,
+          11,
+          1366,
+          1115
+        ],
+        "128": [
+          38,
+          12,
+          1364,
+          1114
+        ],
+        "250": [
+          47,
+          20,
+          1359,
+          1113
+        ],
+        "255": [
+          50,
+          41,
+          1358,
+          1108
+        ]
+      },
+      "edgeMaximumAlpha": {
+        "top": 1,
+        "bottom": 5,
+        "left": 1,
+        "right": 0
+      },
+      "pixelPolicy": "Read-only inspection; no alpha normalization, crop, resampling, background editing or other pixel transform."
+    }
+  },
+  "references": [
+    {
+      "id": "20cs-kok-still-11",
+      "sourcePath": "art-source/kok-ursa-recovery-20261205/references/20cs-kok-ursa-still-11.jpeg",
+      "imageUrl": "https://lumiere-a.akamaihd.net/v1/images/g_20cs_predator_killerofkillers_still_11_9351213e.jpeg?region=0%2C0%2C1300%2C730",
+      "publicationUrl": "https://www.20thcenturystudios.com/movies/predator-killer-of-killers",
+      "sha256": "c6826e067b71796d1610a06ed14e409a2d7dc79882096bf8d8110cfb66cedec2"
+    },
+    {
+      "id": "20cs-kok-still-7",
+      "sourcePath": "art-source/kok-ursa-recovery-20261205/references/20cs-kok-ursa-still-7.jpeg",
+      "imageUrl": "https://lumiere-a.akamaihd.net/v1/images/g_20cs_predator_killerofkillers_still_7_ea799dff.jpeg?region=0%2C0%2C1300%2C730",
+      "publicationUrl": "https://www.20thcenturystudios.com/movies/predator-killer-of-killers",
+      "sha256": "f086310383a1d20848c9cd86ad4acf023e3f2323febf9b9fc7c9be9f853779c9"
+    }
+  ],
+  "sourceToCandidateComparison": [
+    {
+      "feature": "Identité, âge apparent, visage",
+      "finding": "Visage adulte mûr et anguleux, sourcils bas, nez saillant et regard bleu-gris clair conservés. Aucun âge chiffré déduit.",
+      "status": "recognizable-with-stylistic-interpretation"
+    },
+    {
+      "feature": "Cheveux et attache",
+      "finding": "Chevelure argent tirée en arrière, côtés courts et queue claire attachée conservés ; mèches plus volumineuses et plus détaillées.",
+      "status": "recognizable-with-stylistic-interpretation"
+    },
+    {
+      "feature": "Latéralité des marques rouges",
+      "finding": "Marques du côté gauche anatomique, sans miroir ni motif symétrique. Surface exacte et intensité interprétées.",
+      "status": "side-correct-not-pixel-exact"
+    },
+    {
+      "feature": "Manteau et broche",
+      "finding": "Fourrure gris-blanc, textile sombre et broche ronde sur pectoral gauche conservés. Gravure et patine non certifiées.",
+      "status": "recognizable-with-stylistic-interpretation"
+    },
+    {
+      "feature": "Cadrage",
+      "finding": "Tête et épaules lisibles ; buste volontairement coupé à mi-poitrine. Aucun autre personnage, texte, cadre ni arme ajouté.",
+      "status": "usable-portrait-only"
+    },
+    {
+      "feature": "Silhouette et alpha",
+      "finding": "Contours utiles complets au seuil alpha 8, marges haut 11 / gauche 37 / droite 36 / bas 7. Bruit faible natif inchangé.",
+      "status": "usable-with-native-alpha-limits"
+    }
+  ],
+  "decision": {
+    "selectedForSourceConsultation": true,
+    "visualStatus": "generated-portrait-candidate-unvalidated",
+    "fullBody": false,
+    "bodyComposition": "reference-image",
+    "humanArtValidated": false,
+    "visualMatchApproved": false,
+    "canonCertified": false,
+    "animationReady": false,
+    "rigReady": false,
+    "gameplayIntegrated": false,
+    "replacesExistingBody": false
+  },
+  "sourceLimits": [
+    "Portrait tête et épaules uniquement ; le bas du torse est volontairement cadré au milieu de la poitrine. Aucun corps entier, rig ou équipement hors champ n’est établi.",
+    "Rendu plus réaliste et éclairci que les photogrammes stylisés du film ; finesse des mèches, volume de la coiffure et traitement de la peau interprétés.",
+    "Disque de broche, gravures de surface et teinte bronze reconstitués ; aucun emblème précis ni matière de tournage certifiés.",
+    "Marques rouges du côté gauche cohérentes avec les deux références ; distribution exacte, intensité et texture adaptées à la lumière neutre.",
+    "Alpha natif réel, principalement 252–253/255 dans le personnage ; faibles pixels résiduels aux bords (maximum 5/255 au bas) conservés sans retouche.",
+    "Marges utiles de 11 pixels en haut et 7 pixels en bas au seuil alpha 8 ; marge supérieure limitée pour d’autres recadrages.",
+    "Contrôle indépendant par agent effectué ; validation artistique humaine et fidélité canonique 1:1 restent ouvertes.",
+    "Pose statique consultable en galerie ; aucun remplacement du corps d’Ursa, aucune animation et aucune intégration combat."
+  ],
+  "copyIntegrity": {
+    "generatedBytesEqualSource": true,
+    "generatedBytesEqualPublic": true,
+    "referenceSourcePublicPairsIdentical": true
+  }
+}

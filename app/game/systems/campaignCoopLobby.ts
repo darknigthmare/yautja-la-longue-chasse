@@ -23,6 +23,8 @@ interface Seat extends CampaignCoopIdentity {
 
 interface GuestSeat extends Seat {
   ticket: string;
+  /** Provenance enregistrée par l'hôte après une demande distante acceptée. */
+  remoteV223?: { hunterName: string };
 }
 
 export interface CampaignCoopLobby {
@@ -75,7 +77,17 @@ function isSeat(value: unknown): value is Seat {
 function isGuestSeat(value: unknown): value is GuestSeat {
   if (!isSeat(value)) return false;
   const ticket: unknown = Reflect.get(value, "ticket");
-  return typeof ticket === "string" && PROOF.test(ticket);
+  const remote: unknown = Reflect.get(value, "remoteV223");
+  return typeof ticket === "string" && PROOF.test(ticket) &&
+    (remote === undefined || (record(remote) && typeof remote.hunterName === "string" &&
+      remote.hunterName.trim().length > 0 && remote.hunterName.length <= 60));
+}
+
+/** Les campagnes distantes ne deviennent jamais des emplacements d'archive locaux. */
+export function campaignCoopRemoteCandidatesV223(room: CampaignCoopLobby | null) {
+  return room && !room.closed ? [...room.pending, ...room.guests].flatMap(seat => seat.remoteV223
+    ? [{ slotId: seat.slotId, ownerCreatedAt: seat.ownerCreatedAt, hunterName: seat.remoteV223.hunterName }]
+    : []) : [];
 }
 
 export function parseCampaignCoopLobby(raw: string): CampaignCoopLobby | null {

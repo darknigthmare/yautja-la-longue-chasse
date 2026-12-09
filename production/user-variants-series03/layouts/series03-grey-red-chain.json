@@ -1,0 +1,326 @@
+{
+  "id": "series03-grey-red-chain",
+  "full": [
+    3,
+    10,
+    493,
+    860
+  ],
+  "body": [
+    516,
+    13,
+    426,
+    855
+  ],
+  "alphaCutoff": 16,
+  "bodyHandSideBoundary": 0.19,
+  "gear": [
+    {
+      "slot": "mask",
+      "name": "Biomasque argent lisse aux yeux rouges",
+      "crop": [
+        1013,
+        9,
+        163,
+        191
+      ],
+      "target": [
+        0.35,
+        -0.005,
+        0.3,
+        0.17762133
+      ],
+      "rotationDegrees": 0
+    },
+    {
+      "slot": "dreads",
+      "name": "Dreadlocks aux bagues rouges et or",
+      "crop": [
+        1220,
+        3,
+        188,
+        219
+      ],
+      "target": [
+        0.28,
+        0.005,
+        0.44,
+        0.25820195
+      ],
+      "rotationDegrees": 0
+    },
+    {
+      "slot": "chest",
+      "name": "Plastron gris à insert rouge",
+      "crop": [
+        1168,
+        199,
+        233,
+        194
+      ],
+      "target": [
+        0.29,
+        0.18,
+        0.42,
+        0.17222543
+      ],
+      "rotationDegrees": 0
+    },
+    {
+      "slot": "shoulder-back",
+      "name": "Petite épaulière gauche argent",
+      "crop": [
+        1028,
+        208,
+        129,
+        118
+      ],
+      "target": [
+        0.09,
+        0.17,
+        0.25,
+        0.11323764
+      ],
+      "rotationDegrees": 0
+    },
+    {
+      "slot": "shoulder-front",
+      "name": "Grande épaulière droite argent",
+      "crop": [
+        1417,
+        152,
+        226,
+        171
+      ],
+      "target": [
+        0.64,
+        0.17,
+        0.31,
+        0.11619636
+      ],
+      "rotationDegrees": 0
+    },
+    {
+      "slot": "gauntlet-back",
+      "name": "Gantelet gauche à panneau rouge",
+      "crop": [
+        1011,
+        337,
+        102,
+        183
+      ],
+      "target": [
+        0.025,
+        0.35,
+        0.2,
+        0.18445689
+      ],
+      "rotationDegrees": 0
+    },
+    {
+      "slot": "gauntlet-front",
+      "name": "Gantelet droit à panneau rouge",
+      "crop": [
+        1447,
+        337,
+        101,
+        183
+      ],
+      "target": [
+        0.775,
+        0.35,
+        0.2,
+        0.18751179
+      ],
+      "rotationDegrees": 0
+    },
+    {
+      "slot": "belt",
+      "name": "Ceinture articulée grise",
+      "crop": [
+        1157,
+        403,
+        244,
+        80
+      ],
+      "target": [
+        0.265,
+        0.39,
+        0.47,
+        0.07144335
+      ],
+      "rotationDegrees": 0
+    },
+    {
+      "slot": "loincloth",
+      "name": "Panneau ventral articulé et drapé rouge",
+      "crop": [
+        1203,
+        492,
+        151,
+        353
+      ],
+      "target": [
+        0.375,
+        0.43,
+        0.25,
+        0.30225739
+      ],
+      "rotationDegrees": 0
+    },
+    {
+      "slot": "thigh-armor-back",
+      "name": "Cuissard gauche feuilleté",
+      "crop": [
+        1087,
+        470,
+        100,
+        146
+      ],
+      "target": [
+        0.21,
+        0.445,
+        0.21,
+        0.15525976
+      ],
+      "rotationDegrees": 0
+    },
+    {
+      "slot": "thigh-armor-front",
+      "name": "Cuissard droit feuilleté",
+      "crop": [
+        1371,
+        470,
+        97,
+        147
+      ],
+      "target": [
+        0.58,
+        0.445,
+        0.21,
+        0.16341336
+      ],
+      "rotationDegrees": 0
+    },
+    {
+      "slot": "greave-back",
+      "name": "Jambière gauche à articulation ronde",
+      "crop": [
+        984,
+        609,
+        102,
+        242
+      ],
+      "target": [
+        0.19,
+        0.65,
+        0.21,
+        0.26046585
+      ],
+      "rotationDegrees": 0
+    },
+    {
+      "slot": "greave-front",
+      "name": "Jambière droite à articulation ronde",
+      "crop": [
+        1361,
+        610,
+        107,
+        241
+      ],
+      "target": [
+        0.6,
+        0.65,
+        0.21,
+        0.24625412
+      ],
+      "rotationDegrees": 0
+    },
+    {
+      "slot": "backpack",
+      "name": "Canon d'épaule gris et rouge",
+      "crop": [
+        1504,
+        7,
+        165,
+        170
+      ],
+      "target": [
+        0.7916,
+        0.065,
+        0.28,
+        0.14395173
+      ],
+      "rotationDegrees": 0,
+      "carriedWeaponEntryId": "user-series03-grey-red-chain-weapon-1",
+      "flipX": true
+    },
+    {
+      "slot": "cables",
+      "name": "Chaîne rouge détachable",
+      "crop": [
+        1495,
+        641,
+        267,
+        212
+      ],
+      "target": [
+        0.1,
+        0.27,
+        0.8,
+        0.31241347
+      ],
+      "rotationDegrees": 0,
+      "z": 7
+    }
+  ],
+  "weapons": [
+    {
+      "type": "plasma-caster",
+      "name": "Canon d'épaule gris à témoin rouge",
+      "crop": [
+        1504,
+        7,
+        165,
+        170
+      ],
+      "pivot": [
+        0.61,
+        0.85
+      ],
+      "muzzle": [
+        0.11,
+        0.2
+      ],
+      "longSideRigPx": 65,
+      "rotationDegrees": 0,
+      "flipX": true
+    },
+    {
+      "type": "wristblades",
+      "name": "Paire de lames de poignet à poignées rouges",
+      "crop": [
+        1594,
+        336,
+        123,
+        297
+      ],
+      "pivot": [
+        0.5,
+        0.25
+      ],
+      "longSideRigPx": 107,
+      "rotationDegrees": 0,
+      "keepDisconnected": true
+    }
+  ],
+  "notes": [
+    "Kit natif adapté au modèle gris et rouge, grande épaule asymétrique, chaîne, tablier articulé et deux armes distinctes.",
+    "La base porte un short opaque permanent plus couvrant que les parties visibles de la référence; cette adaptation de tenue et le visage sous le casque restent à valider artistiquement.",
+    "La chaîne est conservée comme accessoire indépendant derrière le corps; son arrangement en boucle est un calage de travail. La troisième jambière du kit, doublon supplémentaire généré, n'est pas ajoutée.",
+    "Le fusil supposé dans le bord gauche tronqué n'est pas inventé: seules les lames visibles et le canon d'épaule ont des modèles d'arme. Fidélité 1:1 non certifiée, détails et portions cachées reconstruits.",
+    "Le canon natif regarde à gauche; sa registration porte flipX=true pour viser vers +X sans retourner ni rééchantillonner ses pixels.",
+    "Chaque canon porté possède un lien explicite carriedWeaponEntryId vers son modèle actif. Le rendu conserve le canon cosmétique lorsque ce modèle est absent de l’équipement actif; lorsque le même modèle est rendu, il remplace uniquement sa propre représentation portée. Les autres supports et le second canon Narin restent indépendants.",
+    "La représentation portée du canon est réfléchie horizontalement par une transformation technique déclarée, dans le même sens +X que son modèle actif. Le point de base de sa potence est conservé par translation; ratio, hauteur et dessin source sont conservés."
+  ]
+}

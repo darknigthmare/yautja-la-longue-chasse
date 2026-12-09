@@ -3,6 +3,9 @@
 /* eslint-disable @next/next/no-img-element -- original catalogue sprite bytes, same source as the companion register */
 
 import { useId, useState } from "react";
+import type { SaveGame } from "./types";
+import { HOUND_HARNESS_FORGE_V18, houndHarnessForgeQuoteV18 } from "./systems/houndHarnessForgeV18";
+import { TROPHY_EXCHANGE_CLANS_V147 } from "./systems/trophyUsagesV147";
 import {
   HOUND_BOND_MAX_V147, HOUND_KENNEL_LOCATION_V147, HOUND_KENNEL_NAME_V147, HOUNDS_MAX_V147,
   nextBondThresholdV147, houndAptitudeV147, houndOrdersV147, HOUND_APTITUDES_V147, isResidentHoundIdV147,
@@ -24,6 +27,8 @@ interface Props {
   brecheAdmitted?: boolean;
   residentAdmissions?: KennelAdmissionsV147;
   disabled?: boolean;
+  forgeSave?: SaveGame;
+  onForgeHarness?(houndId:string,clanId:string):boolean;
   /** Returns true only once the save confirmed the write. */
   onAction(action: HoundKennelActionV147): boolean;
 }
@@ -38,7 +43,7 @@ const CONDITION_LABEL: Record<HoundV147["condition"], string> = {
 
 /** V147: playable Chenil des Pisteurs (recruit, choose for the next hunt, heal). */
 export default function HoundKennelPanelV147({ hounds, clanMarks, brecheAdmitted = false, residentAdmissions,
-  disabled = false, onAction }: Props) {
+  disabled = false, forgeSave, onForgeHarness, onAction }: Props) {
   const titleId = useId(), nameId = useId();
   const admissions = residentAdmissions ?? brecheAdmitted;
   const candidates = kennelCandidatesV147(hounds, admissions);
@@ -77,6 +82,32 @@ export default function HoundKennelPanelV147({ hounds, clanMarks, brecheAdmitted
             {aptitude && <p className={styles.bond}>{HOUND_APTITUDES_V147[aptitude].label}</p>}
             {blocked && <p className={styles.notice}>{hound.name} attend un habitat sur le vaisseau engagé.</p>}
             <p className={styles.bond}>Lien {hound.bond} / {HOUND_BOND_MAX_V147}{next !== null ? ` · prochain seuil ${next}` : ""} · Ordres : {orders}</p>
+            {forgeSave && onForgeHarness && <details data-hound-forge-harness-v18={hound.id}>
+              <summary>Forger un harnais de chasse · {hound.forgeHarnessV18?"installé":"à débloquer"}</summary>
+              <p className={styles.notice}>Tier {HOUND_HARNESS_FORGE_V18.tier} · niveau conseillé {HOUND_HARNESS_FORGE_V18.recommendedLevel}
+                (équilibrage original). BOND {HOUND_HARNESS_FORGE_V18.requiredBond}/100 requis.
+                Deux unités d’un même clan, +{HOUND_HARNESS_FORGE_V18.healthBonus} PV en chasse.
+                La couleur du harnais reste une personnalisation cosmétique indépendante.</p>
+              {hound.forgeHarnessV18 && <p className={styles.notice}>
+                Reçu installé : {hound.forgeHarnessV18.clanId} · {hound.forgeHarnessV18.materialUnits} unités.
+                Le renfort est lié à {hound.name} et ne peut pas être transféré à un autre animal.
+              </p>}
+              {TROPHY_EXCHANGE_CLANS_V147.filter(clan=>
+                (HOUND_HARNESS_FORGE_V18.allowedClanIds as readonly string[]).includes(clan.id)
+              ).map(clan=>{
+                const offer=houndHarnessForgeQuoteV18(forgeSave,hound.id,clan.id,{
+                  atKennel:true,residentAdmitted:!blocked,
+                });
+                return <div key={clan.id} data-hound-forge-clan={clan.id}>
+                  <p className={styles.bond}>{clan.name} · réserve {offer.availableUnits}/{offer.requiredUnits}</p>
+                  <p className={styles.notice}>{offer.reason}</p>
+                  <button type="button" disabled={disabled||blocked||!offer.ok}
+                    onClick={()=>onForgeHarness(hound.id,clan.id)}>
+                    {hound.forgeHarnessV18?"Harnais déjà monté":"Forger avec "+clan.name}
+                  </button>
+                </div>;
+              })}
+            </details>}
             <div className={styles.actions}>
               {hound.condition === "ready" && (chosen
                 ? <button type="button" disabled={disabled} data-hound-kennel-action="unchoose"

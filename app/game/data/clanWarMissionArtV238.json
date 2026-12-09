@@ -1,0 +1,127 @@
+{
+  "schema": "yautja.clan-war-mission-art.v238",
+  "sourceCommit": "47f2f37b5788bf85224c5b490851732c7072664a",
+  "classification": "original-project-mission-props",
+  "humanArtValidated": false,
+  "canonCertified": false,
+  "pixelProcessing": "geometric-crops-only",
+  "terrain": [
+    {
+      "id": "mission-relay-box-intact",
+      "label": "Boîtier de relais intact",
+      "src": "/game/clan-war/v238/terrain/mission-relay-box-intact.png",
+      "width": 449,
+      "height": 403,
+      "pivot": [
+        224.5,
+        393
+      ],
+      "scaleFamily": "relay-box",
+      "referenceHeight": 403
+    },
+    {
+      "id": "mission-relay-panel-intact",
+      "label": "Panneau de relais intact",
+      "src": "/game/clan-war/v238/terrain/mission-relay-panel-intact.png",
+      "width": 422,
+      "height": 476,
+      "pivot": [
+        211,
+        467
+      ],
+      "scaleFamily": "relay-panel",
+      "referenceHeight": 476
+    },
+    {
+      "id": "mission-lock-active",
+      "label": "Verrou fermé",
+      "src": "/game/clan-war/v238/terrain/mission-lock-active.png",
+      "width": 452,
+      "height": 384,
+      "pivot": [
+        226,
+        374
+      ],
+      "scaleFamily": "mechanical-lock",
+      "referenceHeight": 384
+    },
+    {
+      "id": "mission-relay-box-broken",
+      "label": "Boîtier de relais cassé",
+      "src": "/game/clan-war/v238/terrain/mission-relay-box-broken.png",
+      "width": 455,
+      "height": 440,
+      "pivot": [
+        227.5,
+        430
+      ],
+      "scaleFamily": "relay-box",
+      "referenceHeight": 403
+    },
+    {
+      "id": "mission-relay-panel-broken",
+      "label": "Panneau de relais effondré",
+      "src": "/game/clan-war/v238/terrain/mission-relay-panel-broken.png",
+      "width": 452,
+      "height": 354,
+      "pivot": [
+        226,
+        344
+      ],
+      "scaleFamily": "relay-panel",
+      "referenceHeight": 476
+    },
+    {
+      "id": "mission-lock-inactive",
+      "label": "Verrou rétracté",
+      "src": "/game/clan-war/v238/terrain/mission-lock-inactive.png",
+      "width": 452,
+      "height": 383,
+      "pivot": [
+        226,
+        373
+      ],
+      "scaleFamily": "mechanical-lock",
+      "referenceHeight": 384
+    },
+    {
+      "id": "mission-root-bridge",
+      "label": "Pont de racines étroit",
+      "src": "/game/clan-war/v238/terrain/mission-root-bridge.png",
+      "width": 1410,
+      "height": 815,
+      "pivot": [
+        705,
+        805
+      ],
+      "scaleFamily": "root-bridge",
+      "referenceHeight": 815
+    },
+    {
+      "id": "mission-collapse-rubble",
+      "label": "Décombres effondrés",
+      "src": "/game/clan-war/v238/terrain/mission-collapse-rubble.png",
+      "width": 1051,
+      "height": 714,
+      "pivot": [
+        525.5,
+        704
+      ],
+      "scaleFamily": "collapse-rubble",
+      "referenceHeight": 714
+    },
+    {
+      "id": "mission-coastal-transport",
+      "label": "Transport côtier",
+      "src": "/game/clan-war/v238/terrain/mission-coastal-transport.png",
+      "width": 1238,
+      "height": 825,
+      "pivot": [
+        619,
+        816
+      ],
+      "scaleFamily": "coastal-transport",
+      "referenceHeight": 825
+    }
+  ]
+}

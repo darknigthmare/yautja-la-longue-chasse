@@ -22,9 +22,49 @@ export const V111_FREEZE_INPUT_V112 = Object.freeze({
   sha256: '8eee8a5f5a043f2a67477bc6bcff97fffb1ee1666864bd7aed60c7a6c21ca138',
 });
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
+/** Keep the exact byte comparison without constructing a quadratic textual
+ * diff of every Buffer element when an intentionally different receipt fails. */
+export function assertSnapshotBytesV112(expected, current, message) {
+  if (!expected.equals(current)) {
+    assert.fail(`${message}; expected ${expected.length} bytes sha256=${sha(expected)}; current ${current.length} bytes sha256=${sha(current)}`);
+  }
+}
+export const RUNTIME_FINGERPRINT_CONCURRENCY_V112 = 4;
+export const RUNTIME_FINGERPRINT_CHUNK_BYTES_V112 = 256 * 1024;
+let activeFingerprints = 0;
+const fingerprintWaiters = [];
+
+async function acquireFingerprintSlot() {
+  if (activeFingerprints < RUNTIME_FINGERPRINT_CONCURRENCY_V112) activeFingerprints += 1;
+  else await new Promise(resolve => fingerprintWaiters.push(resolve));
+  return () => {
+    const next = fingerprintWaiters.shift();
+    if (next) next();
+    else activeFingerprints -= 1;
+  };
+}
+
 export async function fingerprintV112(root, file) {
-  assert.ok(local(file)); const bytes = await fs.readFile(path.join(root, file));
-  return {path: file, bytes: bytes.length, sha256: sha(bytes)};
+  assert.ok(local(file));
+  const release = await acquireFingerprintSlot();
+  let handle;
+  try {
+    handle = await fs.open(path.join(root, file), 'r');
+    const chunk = Buffer.allocUnsafe(RUNTIME_FINGERPRINT_CHUNK_BYTES_V112);
+    const digest = createHash('sha256');
+    let bytes = 0;
+    for (;;) {
+      const {bytesRead} = await handle.read(chunk, 0, chunk.length, null);
+      if (bytesRead === 0) break;
+      digest.update(chunk.subarray(0, bytesRead));
+      bytes += bytesRead;
+    }
+    return {path: file, bytes, sha256: digest.digest('hex')};
+  } finally {
+    // Closing and releasing are independent: even an I/O failure must let the
+    // queued inputs complete or report their own error instead of hanging.
+    try { await handle?.close(); } finally { release(); }
+  }
 }
 async function walk(root, directory) {
   const entries = await fs.readdir(path.join(root, directory), {withFileTypes: true});
@@ -116,6 +156,8 @@ export async function snapshotRuntimeV112({root = V112_ROOT} = {}) {
     'scripts/publish-validation-v112.mjs', 'tests/production-evidence-v112.test.mjs',
     ...(inventory.runtimeAssets ?? []),
   ])].sort();
+  // Preserve the historical ordering and schema while the shared reader keeps
+  // at most four handles and 1 MiB of hashing buffers alive across all calls.
   const entries = await Promise.all(files.map(file => fingerprintV112(root, file)));
   return {scope: 'All current app sources; preserved V111 configuration and original native inputs; complete V112 native bank and original provenance; declared existing runtime sprites; both complete V112 browser recipes, their transitive fixture loaders and publication tools. Generated V112 reports, captures, freeze and workbooks are excluded.',
     baseline, files: entries.length, bytes: entries.reduce((n, row) => n + row.bytes, 0), entries};
@@ -125,7 +167,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.ar
   const [mode, file, ...extra] = process.argv.slice(2);
   assert.ok(['--write', '--check'].includes(mode) && file && !extra.length);
   const bytes = Buffer.from(JSON.stringify(await snapshotRuntimeV112(), null, 2) + '\n');
-  if (mode === '--check') assert.deepEqual(await fs.readFile(file), bytes, 'Runtime changed since V112 freeze');
+  if (mode === '--check') assertSnapshotBytesV112(await fs.readFile(file), bytes, 'Runtime changed since V112 freeze');
   else await fs.writeFile(file, bytes);
   console.log(JSON.stringify({status: mode === '--check' ? 'PASS' : 'SNAPSHOT_WRITTEN', path: file, bytes: bytes.length, sha256: sha(bytes)}));
 }

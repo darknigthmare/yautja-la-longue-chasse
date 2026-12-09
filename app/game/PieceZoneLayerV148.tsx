@@ -2,8 +2,8 @@
 
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import type { PieceColorsV146 } from "./hunterPiecesV146";
-import type { HunterChromaticsV113 } from "./hunterChromaticsV113";
-import { chromaticCanvasSourceV113, prepareBiomaskTextureV113, prepareDreadMaterialV113 } from "./hunterChromaticCanvasV113";
+import type { HunterChromaticsV113, ChromaticChannelV113 } from "./hunterChromaticsV113";
+import { chromaticCanvasDescriptorV113, chromaticCanvasSourceV113, prepareBiomaskTextureV113, prepareDreadMaterialV113, prepareChromaticMaterialV113 } from "./hunterChromaticCanvasV113";
 import { hasZoneColorsV148, pieceCanvasSourceV148 } from "./hunterPieceZonesV148";
 import { HUNTER_RIG_CANVAS } from "./hunterRig";
 
@@ -14,6 +14,8 @@ type Props = {
   colors: PieceColorsV146 | null;
   biomaskPalette?: Pick<HunterChromaticsV113, "maskHex" | "maskMaterialId">;
   dreadChromatics?: HunterChromaticsV113;
+  /** Other material channels share the same texture-before-zone composition. */
+  materialPalette?: { channel: ChromaticChannelV113; chromatics: unknown };
   placement?: Placement;
   style?: CSSProperties;
   piece?: string;
@@ -23,17 +25,19 @@ type Props = {
 };
 
 export default function PieceZoneLayerV148(props: Props) {
-  const { src, colors, placement, base, baseFilter, biomaskPalette, dreadChromatics } = props;
-  if (!biomaskPalette?.maskMaterialId && !hasZoneColorsV148(colors)) return base;
+  const { src, colors, placement, base, baseFilter, biomaskPalette, dreadChromatics, materialPalette } = props;
+  const material = materialPalette ? chromaticCanvasDescriptorV113(materialPalette.chromatics, materialPalette.channel) : null;
+  if (!biomaskPalette?.maskMaterialId && !hasZoneColorsV148(colors) && !material?.color && !material?.texturePath) return base;
   const key = JSON.stringify([src, colors?.primary, colors?.secondary, colors?.accent, colors?.finish,
     biomaskPalette?.maskHex, biomaskPalette?.maskMaterialId, dreadChromatics?.dreadHex, dreadChromatics?.dreadMaterialId,
+    materialPalette,
     placement?.x, placement?.y, placement?.width, placement?.height, baseFilter]);
   return <ColoredPlate key={key} {...props} />;
 }
 
 const { width, height } = HUNTER_RIG_CANVAS;
 
-function ColoredPlate({ src, colors, biomaskPalette, dreadChromatics, placement, style, piece, base, baseFilter, slot }: Props) {
+function ColoredPlate({ src, colors, biomaskPalette, dreadChromatics, materialPalette, placement, style, piece, base, baseFilter, slot }: Props) {
   const ref = useRef<HTMLCanvasElement>(null);
   const [ready, setReady] = useState(false);
   const primary = colors?.primary ?? null;
@@ -45,6 +49,8 @@ function ColoredPlate({ src, colors, biomaskPalette, dreadChromatics, placement,
   const maskMaterialId = biomaskPalette?.maskMaterialId ?? null;
   const dreadHex = dreadChromatics?.dreadHex ?? null;
   const dreadMaterialId = dreadChromatics?.dreadMaterialId ?? null;
+  // A scalar dependency avoids reloading sprites on each animated rig render.
+  const materialKey = materialPalette ? JSON.stringify(materialPalette) : null;
   const { x, y, width: plateWidth, height: plateHeight } = placement ?? {};
   useEffect(() => {
     const canvas = ref.current;
@@ -54,8 +60,10 @@ function ColoredPlate({ src, colors, biomaskPalette, dreadChromatics, placement,
     let alive = true;
     const mask = { maskHex, maskMaterialId };
     const dreads = { dreadHex, dreadMaterialId };
+    const material = materialKey ? JSON.parse(materialKey) as NonNullable<Props["materialPalette"]> : null;
     const textureReady = biomask ? prepareBiomaskTextureV113(mask)
-      : dreadMaterialId ? prepareDreadMaterialV113(dreads) : null;
+      : dreadMaterialId ? prepareDreadMaterialV113(dreads)
+      : material ? prepareChromaticMaterialV113(material.chromatics, material.channel) : null;
     const image = new Image();
     image.decoding = "async";
     image.onload = async () => {
@@ -71,6 +79,7 @@ function ColoredPlate({ src, colors, biomaskPalette, dreadChromatics, placement,
           : null;
         const plate = biomask
           ? chromaticCanvasSourceV113(image, mask, "biomask", position, baseFilter, zones)
+          : material ? chromaticCanvasSourceV113(image, material.chromatics, material.channel, position, baseFilter, zones)
           : pieceCanvasSourceV148(image, zones, position, baseFilter, { dreadBase });
         if (!plate) return;
         context.clearRect(0, 0, width, height);
@@ -85,7 +94,7 @@ function ColoredPlate({ src, colors, biomaskPalette, dreadChromatics, placement,
       alive = false;
       image.onload = null;
     };
-  }, [src, primary, secondary, accent, finish, x, y, plateWidth, plateHeight, baseFilter, biomask, maskHex, maskMaterialId, dreadHex, dreadMaterialId]);
+  }, [src, primary, secondary, accent, finish, x, y, plateWidth, plateHeight, baseFilter, biomask, maskHex, maskMaterialId, dreadHex, dreadMaterialId, materialKey]);
 
   // Both plates contain the source alpha. Showing them together alters the silhouette.
   return <>

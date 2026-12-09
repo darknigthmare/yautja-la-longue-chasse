@@ -3,9 +3,66 @@ import { horizonSiteO6 } from "../game/systems/originHorizonsO6";
 
 const terrace = horizonSiteO6("saar");
 
-export type DevExercise = "mobility" | "warp" | "recognition" | "forge" | "rites" | "coop" | "temple" | "appearance" | "queen-descent" | "earth-field";
+export type DevExercise = "mobility" | "warp" | "recognition" | "forge" | "rites" | "coop" | "temple" | "appearance" | "queen-descent" | "earth-field" | "clan-war" | "orbital-signals" | "space-boarding" | "origin-companions" | "open-world" | "reference-parts";
 
 export const DEV_EXERCISES: readonly DevDestination[] = [
+  {
+    id: "dev-reference-parts", category: "exercises", kind: "exercise", exercise: "reference-parts",
+    label: "Équipement Ahab · Études visuelles des pièces",
+    description: "Compare cinq études de pièces Ahab aux photographies de référence et examine chaque assemblage en grand.",
+    walkthrough: ["Ouvre une étude, compare les formes et les matières avec sa référence, puis ferme l’agrandissement avec Échap ou le bouton.",
+      "Relis les notes sur les fixations masquées. Les études et les pièces équipables conservent leurs états de production distincts."],
+  },
+  {
+    id: "dev-war-operations", category: "exercises", kind: "exercise", exercise: "clan-war",
+    label: "Guerre des clans · Quatre modes et services",
+    description: "Le poste natif réunit assaut, RTS, Outer Ops et raid classique dans un exercice en mémoire.",
+    walkthrough: ["Choisis un mode, un théâtre et tes détachements. Ouvre les fenêtres de recrutement, de soins et d’archives, puis reviens au terrain.",
+      "En RTS, choisis le rassemblement et la doctrine. En assaut, observe les contacts. Consulte le dossier radio Outer Ops et, dans le raid classique, Objectifs, Équipement et Commandes."],
+  },
+  {
+    id: "dev-orbital-signals", category: "exercises", kind: "exercise", exercise: "orbital-signals",
+    label: "Carte stellaire · Signaux des douze systèmes",
+    description: "La vraie carte de vol et son carnet orbital, avec une coque temporaire et un point de départ au choix.",
+    walkthrough: ["Choisis un système, repère un signal et pilote jusqu’à sa première balise. Effectue les trois gestes à portée pour inscrire le rapport.",
+      "Change de système puis reviens relire ton journal. Ouvre un service pour suspendre le vol ; recommencer crée un carnet vierge sans toucher à ta campagne."],
+  },
+  {
+    id: "dev-space-boarding", category: "exercises", kind: "exercise", exercise: "space-boarding",
+    label: "Abordage · Objectif et retour au sas",
+    description: "La vraie coursive du vaisseau abordé, avec gardes, camouflage et ordres limités. La rencontre est préparée pour cet essai.",
+    walkthrough: ["Choisis la capsule ou les relevés de passerelle. Utilise les autres ponts pour contourner les gardes, puis rejoins la coursive centrale pour prendre l’objectif.",
+      "Reviens au sas de la coursive centrale pour obtenir l’issue jouée. Ouvre un service pour suspendre les commandes ; recommencer crée un nouvel abordage sans récompense de campagne."],
+  },
+  {
+    id: "dev-origin-companions", category: "exercises", kind: "exercise", exercise: "origin-companions",
+    label: "O6 · Les compagnons à leurs places",
+    description: "Yena et Tov dans la scène native de leur atelier. La voie O6 et le rang Elite sont préparés ; les accords restent à jouer.",
+    walkthrough: ["Accompagne Yena et Tov, puis propose une contribution ponctuelle ou une place volontaire dans un projet futur.",
+      "Lis le choix, l’issue et le déverrouillage des préparatifs de Saar. Recommence pour comparer une issue partielle, sans imposer de compagnon à ta campagne."],
+  },
+  {
+    id: "dev-homeworld-open", category: "exercises", kind: "exercise", exercise: "open-world",
+    label: "Monde natal · Traversée libre, souterrains et terres élites",
+    description: "V245 : deux cents aventures régionales reprises autour de la chasse et du combat, avec au moins seize chasses sur vingt par région. Les interlocuteurs sont présents dans les halls et leurs échanges avancent réplique par réplique ; le chasseur réagit aux étapes marquantes. Les rencontres peuvent réunir plusieurs proies et conserver les prises partielles. Les récits historiques restent reconnus sans inventer de nouvelles décisions.",
+    walkthrough: ["Choisis Parcours libre pour partir des Forges ou d’un secteur régional et jouer les trajets avec les commandes natives. Les scènes Seuil de grotte et Passage élite placent uniquement le départ devant l’accès : il reste à franchir avec E. Les autres scènes préparent une entrée et une position de combat, sans les compter comme un parcours joué.",
+      "Dans Début d’une histoire régionale, examine la piste avec E maintenu. Ouvre J pour relire les faits et guider vers la prochaine étape. Les décisions se prennent au repère de l’acte avec les boutons ou 1 et 2 ; elles changent l’action suivante. Les chapitres suivants attendent le retour physique du précédent. En campagne, rentre vivant au clan pour consigner aussi les actes partiels ; une sortie ancienne conserve sa version jusqu’au départ suivant.",
+      "Ouvre la carte avec M ou le carnet avec J, choisis un site et suis les passages autorisés à ton mode. Compare le même trajet à pied, en véhicule et en monture ; les raccourcis exclusifs et les alternatives communes changent le parcours.",
+      "Dans le désert, observe les traversées sans trace : les pointillés figurent sur l’atlas, le sol naturel reste visible dans la scène. Les sentiers étroits refusent les transports ; les passages de monture refusent la traversée à pied.",
+      "Depuis un véhicule ou une monture, choisis un sentier piéton dans les passages de la région. Suis le tracé doré jusqu’à la dépose bleue, arrête-toi et descends avec F. Les pointillés bleus annoncent la suite à pied ; le guidage la recalcule depuis ta vraie position.",
+      "À l’arrêt sur un sol accessible, utilise F pour descendre. Éloigne-toi à pied, sélectionne Retrouver mon transport, puis reviens au point d’approche et remonte avec F. Le kilométrage du véhicule exclut la marche.",
+      "Examine une vigie avec E, puis ouvre M : les six secteurs de sa région deviennent cartographiés. Choisis l’une de leurs approches pour t’y guider. Dans J, les autres sites restent à explorer ; le panorama ne remplace pas leur visite.",
+      "Repère une grotte ou une maison de clan, entre à pied avec E et attends le chargement du lieu. M affiche le niveau courant ; sélectionne un escalier, descends puis remonte. La sortie retrouve le point d’entrée et le transport. Le hall propose séparément l’accès au village ou au monde natal.",
+      "Dans chaque grotte, chasse les prédateurs de la galerie haute, examine son relevé avec E et rejoins le dominant de la chambre profonde. X frappe avec les lames, C tire au plasma et V esquive selon l’orientation du chasseur. Les attaques annoncées au sol correspondent à leur zone de dégâts ; attaque pendant la récupération et observe les changements de phase du boss. Le carnet affiche les étapes des deux contrats et les récompenses à rapporter.",
+      "Au Passage élite, compare les quatre réglages de prérequis : Blooded, Élite seul, Élite avec rapport régional, puis Élite avec rapport et contrat souterrain remis. L’accès s’ouvre seulement au dernier réglage pour la région choisie. En campagne, ces conditions doivent être obtenues et rapportées au clan ; le sélecteur n’appartient qu’au registre d’essai.",
+      "Une fois dans un territoire élite, utilise M ou le carnet pour choisir un secteur, une halte, un relevé ou une rencontre et suivre les voies locales. Les véhicules et montures autorisés peuvent entrer ; F permet de les stationner sur place et de poursuivre à pied pour combattre. Retrouve ton transport avant de franchir le passage de retour.",
+      "Le dominant et le géant doivent tomber au cours de la même sortie pour éveiller le boss mondial. Les scènes isolées Dominant élite et Géant conservent les adversaires à pleine santé. La scène Boss mondial éveillé retire uniquement ces deux préalables sans inscrire de victoire ni compléter leurs objectifs ; elle sert à examiner directement le combat mondial.",
+      "Dans la scène Première piste régionale, maintiens E ou le bouton d’examen pendant 1,5 seconde à pied et immobile. Relâcher, bouger, attaquer ou subir une menace interrompt le relevé. Le carnet donne les indices dans l’ordre et la cible précise de chasse ; une victoire trop précoce doit être rejouée lors d’une autre sortie. Les fragments sont relisibles après leur consignation.",
+      "Compare les tactiques régionales : garde frontale des ruines et de la réserve, longue charge du givre ou du verre, braises et nappes persistantes, seconde onde du ressac. Chaque effet est annoncé et reste visible pendant sa durée réelle ; la récupération ouvre une occasion d’attaque. Les lames et le plasma ne frappent plus simultanément sur un même pas V243.",
+      "Compare une halte, une cache, une mémoire et une vigie : chacune confirme son interaction dans la scène. Les haltes affichent si leur repos a déjà été utilisé pendant la sortie. Les découvertes rapportées restent consultables lors des départs suivants.",
+      "En campagne, rejoins physiquement un hall de clan ou la capitale pour consigner les contrats et prises de chasse. Un retour de sécurité ou une défaite abandonne ces récompenses ; une prise nommée déjà remise n’accorde pas une seconde récompense. L’essai /dev conserve seulement son relevé temporaire et n’attribue rien à une campagne.",
+      "Recommencer remet le registre d’essai à son départ préparé. Pour vérifier une vraie reprise, utilise le Garage de campagne : choisis une destination carte ouverte, recharge puis reprends. Position, progression de chasse et destination reviennent à partir des ordres enregistrés, même sans déplacement après le choix."],
+  },
   {
     id: "dev-isles-world", category: "exercises", kind: "isles",
     label: "The Isles · Carte, transports et trophées",
@@ -14,9 +71,9 @@ export const DEV_EXERCISES: readonly DevDestination[] = [
   },
   {
     id: "dev-vehicles", category: "exercises", kind: "exercise", exercise: "mobility",
-    label: "Véhicules · formation et achat",
-    description: "Le vrai garage des convois. Une réserve de 500 marques et un permis de test permettent de prendre le prêt ou d’acheter la moto du clan.",
-    walkthrough: ["Essaie un prêt et rends le véhicule au sas.", "Achète la moto, prends une sortie et vérifie le compteur de distance ainsi que l’état au retour."],
+    label: "Véhicules · apprentissage et échange",
+    description: "Le vrai hangar des convois. Une réserve de 500 marques et une marque de pilote de test permettent de recevoir l’engin d’apprentissage ou d’obtenir le glisseur du clan.",
+    walkthrough: ["Essaie l’engin d’apprentissage confié par le clan et rends-le au sas.", "Obtiens le glisseur du clan, prends une sortie et vérifie le compteur de distance ainsi que l’état au retour."],
   },
   {
     id: "dev-mounts", category: "exercises", kind: "exercise", exercise: "mobility",
@@ -47,8 +104,8 @@ export const DEV_EXERCISES: readonly DevDestination[] = [
   {
     id: "dev-trophy-hall", category: "exercises", kind: "ship",
     label: "Porteur personnel · Salle des trophées",
-    description: "Un trophée préparé est exposé à bord et le permis des Forges est disponible pour tester l’agrandissement.",
-    walkthrough: ["Ouvre le plan du vaisseau, suis la galerie des trophées et utilise l’ascenseur. Approche le poste et confirme l’agrandissement.", "Vérifie les six places en quittant le panneau, puis ouvre le garage de l’essai et pilote le porteur personnel avec son coffre de 75 kg."],
+    description: "Un trophée préparé est exposé à bord et la marque de pilote des Forges est disponible pour tester l’agrandissement.",
+    walkthrough: ["Ouvre le plan du vaisseau, suis la galerie des trophées et utilise l’ascenseur. Approche le poste et confirme l’agrandissement.", "Vérifie les six places en quittant le panneau, puis ouvre le hangar de l’essai et pilote le porteur personnel avec son coffre de 75 kg."],
   },
   {
     id: "dev-warp", category: "exercises", kind: "exercise", exercise: "warp",
@@ -80,16 +137,18 @@ export const DEV_EXERCISES: readonly DevDestination[] = [
   {
     id: "dev-warp-w05", category: "exercises", kind: "exercise", exercise: "warp",
     label: "Warp · Le carnet des trois feux, 1942",
-    description: "Repérage du hangar et vol de reconnaissance, puis duel aérien dans la trouée.",
+    description: "Repérage du hangar, reconnaissance et duel aérien, puis trois contrats de terrain rejouables après le retour.",
     walkthrough: ["Lis les signaux, alimente la table et règle le carnet.", "Traverse la piste à couvert pendant un battement sombre, relève les trois couloirs en vol et rapporte le carnet à l’ancre.",
-      "Engage un second voyage, pilote le module entre les trois altitudes et rapporte l’insigne après le duel."],
+      "Engage un second voyage, pilote le module entre les trois altitudes et rapporte l’insigne après le duel.",
+      "Après les deux preuves, repars pour les contrats du hangar et de la piste. Termine les gestes à couvert et rapporte chaque relevé à l’ancre."],
   },
   {
     id: "dev-warp-wgb", category: "exercises", kind: "exercise", exercise: "warp",
     label: "Warp · La crique de Greyback",
-    description: "Signal de deux lanternes, sortie d’Inés et duel au ponton de la crique.",
+    description: "Signal de deux lanternes, sortie d’Inés et duel au ponton, puis trois contrats de la crique rejouables.",
     walkthrough: ["Observe la crique. Reste à couvert et reproduis les deux éclats.", "Ouvre l’issue d’Inés, relève le signe et rends le rapport à l’ancre.",
-      "Engage un second voyage. Lis les attaques du champion, riposte dans sa voie ouverte et ramène le trophée à l’ancre."],
+      "Engage un second voyage. Lis les attaques du champion, riposte dans sa voie ouverte et ramène le trophée à l’ancre.",
+      "Une fois revenu avec les deux preuves, engage les contrats de la crique. Rejoins les repères sans te faire voir et termine le retour réservé."],
   },
   {
     id: "dev-warp-tantalus", category: "exercises", kind: "exercise", exercise: "warp",
@@ -133,9 +192,10 @@ export const DEV_EXERCISES: readonly DevDestination[] = [
   {
     id: "dev-hunter-appearance", category: "exercises", kind: "exercise", exercise: "appearance",
     label: "Personnalisation · Peau, dreads, biomasque et armure",
-    description: "L’atelier natif réunit les silhouettes, les pigments, les décalques et les matières PHG disponibles.",
+    description: "L’atelier natif réunit silhouettes, dreads, bagues, laser, pigments et pièces composées. Les archives et ensembles documentés sont consultables, avec les portraits des tenues d’apprentissage.",
     walkthrough: ["Choisis la peau, les dreads, le biomasque et l’armure. Compare les teintes et les matières dans l’aperçu. Dans Lumières, règle le laser puis active la visée.",
-      "Essaie les zones du masque et de l’armure, puis applique la parure. Lance une chasse avec la tenue confirmée."],
+      "Inspecte le visage et le dos, les zones du masque, les assemblages, les archives et les ensembles de références. Les pièces non dessinées restent signalées.",
+      "Compare les portraits des tenues d’apprentissage, puis lance une chasse avec la tenue adulte confirmée. Pour jouer la formation, utilise une nouvelle campagne."],
   },
   {
     id: "dev-forge", category: "exercises", kind: "exercise", exercise: "forge",

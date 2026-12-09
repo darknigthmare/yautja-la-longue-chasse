@@ -41,6 +41,7 @@ jobs:
             /tests/clan-war-operation-cross-mode-v115.test.mjs
             /tests/clan-war-tactical-runtime-v115.test.mjs
             /docs/Yautja_ClanWar_V147_Quatre_Modes.xlsx
+            /content/the-pit/les-masques-brises/poses.v209.json
       - name: Use Node 22
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:

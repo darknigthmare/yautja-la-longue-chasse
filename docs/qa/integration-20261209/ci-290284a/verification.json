@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "failedCiSource": "290284a2580baf1058cb027208977b5da9cd9639",
+  "localCorrectionCommit": "7974d9e61e6b57ebc9e843d9b3437f88833990b5",
+  "status": "TARGETED_CORRECTIONS_CHECKED_FULL_PR_QUALIFICATION_PENDING",
+  "sources": [
+    {
+      "path": "app/game/GameClient.tsx",
+      "bytes": 666448,
+      "sha256": "ed631864dc407b1e7e57d07ff5cca7f24c710ddc1fc3b054a9000f6ff3ca48d8"
+    },
+    {
+      "path": "tests/conservation-persistence-ui-v112.test.mjs",
+      "bytes": 20645,
+      "sha256": "84bd9c29b60f6c33dbc9ed95388c370c4d2ae4af5a7c4112c80bccb613cfd96e"
+    },
+    {
+      "path": "tests/hunt-carried-corpse-menu-v112.test.mjs",
+      "bytes": 17238,
+      "sha256": "0e77809b648089df4d4ca0baf7a7df78d0f2068eb1aa65c77bc7e457dea53e2a"
+    },
+    {
+      "path": "tests/trophy-workshop-commit-v94.test.mjs",
+      "bytes": 21149,
+      "sha256": "0c35cc2c7ffb444ff18b5278386834a7d7dc00ea6ab34872d5ac7e596c81fbf4"
+    },
+    {
+      "path": "tsconfig.json",
+      "bytes": 985,
+      "sha256": "a33c546f79bdc795e3cea583365b0a857ea88c71f9d90f87b97abb4ab8b161ba"
+    }
+  ],
+  "checks": {
+    "regionalReturn": {
+      "tests": 11,
+      "pass": 11,
+      "fail": 0
+    },
+    "conservation": {
+      "tests": 12,
+      "pass": 12,
+      "fail": 0
+    },
+    "carriedCorpseMenu": {
+      "tests": 22,
+      "pass": 22,
+      "fail": 0
+    },
+    "trophyWorkshop": {
+      "tests": 55,
+      "pass": 55,
+      "fail": 0
+    },
+    "targetedFixtureLint": {
+      "exitCode": 0
+    },
+    "fullLocalGameClientLint": {
+      "exitCode": 134,
+      "result": "OUT_OF_MEMORY_AT_2304_MIB_NOT_A_PASS"
+    },
+    "typescriptArchiveSelection": {
+      "removedExactlyOneArchivedCopy": true,
+      "activeFixtureRetained": true,
+      "applicationFilesRetained": 2014,
+      "notAFullTypecheck": true
+    }
+  },
+  "limitations": [
+    "These four targeted suite totals are distinct; they are not added to larger overlapping CI suites.",
+    "The medical trace is passive diagnosis, not a medical journey PASS.",
+    "The corrected native-duration waiter and its independent review are archived separately; the real Chromium result remains a separate qualification.",
+    "The Vercel Next build failed with OOM at the 290284a source; successful sparse GitHub builds do not qualify the Vercel memory limit."
+  ],
+  "diagnosticSource": "886d455016dc14517590e6bd6018c2a8325c5ef6",
+  "diagnosticTree": "fff4afcc7186077eb1c03d06286e24127f6511f0"
+}

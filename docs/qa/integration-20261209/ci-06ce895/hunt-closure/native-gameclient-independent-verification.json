@@ -1,0 +1,419 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-12-09",
+  "sourceCommit": "06ce89577d40f76aca8a8afa3aa1e5c37ef7e286",
+  "workflowRunId": 48303455645,
+  "jobId": 148301558902,
+  "jobConclusion": "success",
+  "artifactId": 16284759361,
+  "zip": {
+    "artifactId": 16284759361,
+    "bytes": 12715581,
+    "sha256": "707bcaafc124f3a1390761b1bec5849b7a297139ab613170b57ce449a690579f",
+    "apiDigest": "sha256:707bcaafc124f3a1390761b1bec5849b7a297139ab613170b57ce449a690579f",
+    "expiresAtUtc": "2027-01-08T12:42:41Z",
+    "retainedLocalPath": "/tmp/hunt-native-gameclient-06ce895.zip",
+    "archivedInGit": false,
+    "downloadedArchiveBytesAndCrcVerified": true,
+    "captureFilesArchivedInGit": false,
+    "note": "Original official ZIP retained in /tmp. Repository keeps source/report/API/log and checked capture manifest, without duplicating native screenshots."
+  },
+  "rawReport": {
+    "path": "native-gameclient-report.json",
+    "bytes": 1108007,
+    "sha256": "f2edd05a2849c39e2409b0f97777403678e57a89b1936ebd6979b6687d657af8"
+  },
+  "metadata": {
+    "path": "native-gameclient-api-metadata.json",
+    "bytes": 5225,
+    "sha256": "76680041e0ff76302824cf6c8bc144d4cd61a1247e57016142442fc5bd59ae28"
+  },
+  "jobLog": {
+    "compressed": {
+      "path": "job-148301558902.log.gz",
+      "bytes": 11135,
+      "sha256": "857c9b0c6d35133a0382f37bbfbe4024be48b2943710f27c148494730444ef2e"
+    },
+    "originalBytes": 41070,
+    "originalSha256": "776973637d093afa893e6d569d1ef034d101ed979bef2b952c2c9273ac9abff4",
+    "mtime": 0,
+    "filenameHeader": false,
+    "compressionLevel": 9,
+    "repeatedCompressionByteIdentical": true,
+    "exactDecompressionVerified": true
+  },
+  "classification": "BOUNDED_NATIVE_DURABLE_PASS",
+  "workingTreeDirty": false,
+  "workingTreeOverlay": [],
+  "sourceHashesVerifiedAgainstGit": [
+    {
+      "path": "app/game/GameClient.tsx",
+      "bytes": 666919,
+      "sha256": "9e51830f4e823228a7cf13a9cf92a8c9cb16ad15cc115ace9e3d9d7e41e77b7e"
+    },
+    {
+      "path": "app/game/HuntAccessibilityPanelV112.tsx",
+      "bytes": 4553,
+      "sha256": "4f487b80678f8c8d3e78f995395075fa69fecce74936dfd911e6b82fcdd75fdf"
+    },
+    {
+      "path": "app/game/HuntAccessibilityV112.module.css",
+      "bytes": 2540,
+      "sha256": "9f4814b8e448fca0db6e9a34efa7eedd98f2f866a22982f5f17699cf0d3cadaf"
+    },
+    {
+      "path": "app/game/HuntCanopyHudV112.module.css",
+      "bytes": 991,
+      "sha256": "861f4bb5782d43bcb3967d96fb6dd72c2dee411b25da95a0309ba8072402ccfe"
+    },
+    {
+      "path": "app/game/HuntCanopyHudV112.tsx",
+      "bytes": 4934,
+      "sha256": "0cbd222a496ffd1e796f15841e091fa4556c033013f8b9882fc5aec1b0ffde6c"
+    },
+    {
+      "path": "app/game/HuntCanvas.module.css",
+      "bytes": 6417,
+      "sha256": "aef29e0a485e2c7b981827a7f3c25f1d28dfdf9b85d65a7ac65a0dc32e429c62"
+    },
+    {
+      "path": "app/game/HuntCanvas.tsx",
+      "bytes": 897717,
+      "sha256": "1fbffb2b5123b6b1ee352d34deec7782bdede2008787190df32727c7a6111e1d"
+    },
+    {
+      "path": "app/game/HuntFieldGuideV112.tsx",
+      "bytes": 11088,
+      "sha256": "9b79157daf69ae1094b6497189474b12c116c852bc0e1f6859a8523c3526f356"
+    },
+    {
+      "path": "app/game/HuntRitesMenuV77.module.css",
+      "bytes": 2622,
+      "sha256": "4ae4aafacd2903aec731c96f2dc9463b18c1fcc91c3335dbce16d3eb563fa22d"
+    },
+    {
+      "path": "app/game/HuntRitesMenuV77.tsx",
+      "bytes": 13501,
+      "sha256": "5b140dfb9083575ea42769aa42f91fc872db19557f10d072e835f526ab7c3c44"
+    },
+    {
+      "path": "app/game/ReserveHuntCanopyOverlayV1.module.css",
+      "bytes": 915,
+      "sha256": "84c747e6a60d5541a13acffa4449e401bc65015e8320ee854711c977cce862d0"
+    },
+    {
+      "path": "app/game/ReserveHuntCanopyOverlayV1.tsx",
+      "bytes": 5037,
+      "sha256": "78e39fc2bc9ddf32e9791c19207a8e5a19652e551b90cd5b4eb546cf830939e5"
+    },
+    {
+      "path": "app/game/fieldStashRenderingV112.ts",
+      "bytes": 1238,
+      "sha256": "dfae5689dc7a08c433176232190c0f64f2fd5decff2e8f15cd6fa56fba729b8f"
+    },
+    {
+      "path": "app/game/huntFieldGadgetBridgeV1.ts",
+      "bytes": 15083,
+      "sha256": "6c4e49044392197763ac285a69db480642e2becd529361f0e73c3a3be233fcfc"
+    },
+    {
+      "path": "app/game/hunterRig.ts",
+      "bytes": 21007,
+      "sha256": "91663484cf9d6c683d8604aee97cf11bdef00db750856236897d19e6ce5f1b64"
+    },
+    {
+      "path": "app/game/hunterRigBodyBuildV186.ts",
+      "bytes": 1416,
+      "sha256": "4e201e1dfb39ddd014baef00b4f76f2ff72ae666324ef178e2c05bbc917e2491"
+    },
+    {
+      "path": "app/game/hunterRigPreviewFraming.ts",
+      "bytes": 2462,
+      "sha256": "c5de5d1b2043c33df0b51543277c1e459269b7304fa2184bad4711f6f6af8ffe"
+    },
+    {
+      "path": "app/game/save.ts",
+      "bytes": 174574,
+      "sha256": "32272f1fc1fb10fafb0aa171bb89226cd6c2b826ef090433a7132351040a4bac"
+    },
+    {
+      "path": "app/game/sound.ts",
+      "bytes": 55564,
+      "sha256": "cfa1088ca3cd4810a5adb2fe8eaef164afac153b416502ec0739c5269696d72e"
+    },
+    {
+      "path": "app/game/systems/activeHuntSave.ts",
+      "bytes": 23593,
+      "sha256": "168ee2087792bc5c0c7f5938f9f904aec83ae0d8aa0eadd255413849eba80c60"
+    },
+    {
+      "path": "app/game/systems/canopyGripPresentationV112.ts",
+      "bytes": 2862,
+      "sha256": "b4970ee573f97020df36173b3047040e8a2382c950070e68d97ae8fe57bfe061"
+    },
+    {
+      "path": "app/game/systems/canopyNavigationV112.ts",
+      "bytes": 10325,
+      "sha256": "71f0a71f7a05f3647f05cf48fedfa01b0fc489c85cafc2793f7d6fc128b92a87"
+    },
+    {
+      "path": "app/game/systems/canopySupportRendererV112.ts",
+      "bytes": 8445,
+      "sha256": "5e4190994e7493975842481b8423d7c5beebcc557a347ed23705c09f0800cd51"
+    },
+    {
+      "path": "app/game/systems/canopyTraversalV112.ts",
+      "bytes": 13284,
+      "sha256": "36bb5a753d6b2a5ecf04d793acfe5ac4a036808196f266c6aa4e2289f5c6ed01"
+    },
+    {
+      "path": "app/game/systems/fieldStashV112.ts",
+      "bytes": 7360,
+      "sha256": "e9e4a5cc0d70fc408da6754048e3fc9e0ebaab995c31d228d0f1d06ddd404694"
+    },
+    {
+      "path": "app/game/systems/harvestInventoryV112.ts",
+      "bytes": 21159,
+      "sha256": "7458c6a4ebf8ed68e9e318c0d316e8fd2ffcb3570613b41528ded7bec9dbcefd"
+    },
+    {
+      "path": "app/game/systems/huntFieldFeedbackV112.ts",
+      "bytes": 2121,
+      "sha256": "713d6451e500b9b9113790686238501c3782401cb443c560407731070efd5457"
+    },
+    {
+      "path": "app/game/systems/huntFieldPresentationV112.ts",
+      "bytes": 20588,
+      "sha256": "4327b9d0f30dcadd91e96dc226941f8658a5839ce634114f383c2ede274975e6"
+    },
+    {
+      "path": "app/game/systems/huntFieldworkPresentationV272.ts",
+      "bytes": 8457,
+      "sha256": "e8e74ab08b4046cc4af4dd3593a41c5430fa0a26e5571fc4cc13b2f36064db94"
+    },
+    {
+      "path": "app/game/systems/huntRitesRuntimeV77.ts",
+      "bytes": 19360,
+      "sha256": "5f86b105c4363d03a311480d615d1bb5ede2b88c584a126eaac6ccfc0067f7df"
+    },
+    {
+      "path": "app/game/systems/reserveHuntCanopyV1.ts",
+      "bytes": 24312,
+      "sha256": "993f83ff6d5376d985511b336082aca256072ca4798e9e48292b0f3f4048eba3"
+    },
+    {
+      "path": "app/game/systems/ritesOfHuntV77.ts",
+      "bytes": 26664,
+      "sha256": "e8f5c222c3ed3b60784243279f116fd4a7054c5ec822456ce9fe981afe8700e3"
+    }
+  ],
+  "checks": [
+    {
+      "name": "field fixture retains the canonical insertion, authored enemies, geometry and hazards",
+      "status": "PASS"
+    },
+    {
+      "name": "native menu presents real worn-tool duration and finite stock before field work",
+      "status": "PASS"
+    },
+    {
+      "name": "interrupting a native started flay leaves its unique stock and tool-use ledger unchanged",
+      "status": "PASS"
+    },
+    {
+      "name": "a real in-progress flay is written, claimed and restored by GameClient in a new document",
+      "status": "PASS"
+    },
+    {
+      "name": "resumed native flay completes exactly once and the next physical part is harvested once",
+      "status": "PASS"
+    },
+    {
+      "name": "a field deposit survives durable reload without a tool debit or premature honor",
+      "status": "PASS"
+    },
+    {
+      "name": "native field details stay inside 390px and 320px viewports",
+      "status": "PASS"
+    },
+    {
+      "name": "native boarding settles the exact field piece, tool wear and three honor points",
+      "status": "PASS"
+    },
+    {
+      "name": "the real station completes conservation while preserving the same delivered identity and quality",
+      "status": "PASS"
+    },
+    {
+      "name": "a fresh campaign document preserves the mounted part and does not pay harvest honor again",
+      "status": "PASS"
+    },
+    {
+      "name": "canopy starts at canonical insertion with original enemies and hazards without a seeded grasp",
+      "status": "PASS"
+    },
+    {
+      "name": "near the real entry tree the compact HUD exposes its mapped controls and authored landmarks",
+      "status": "PASS"
+    },
+    {
+      "name": "native entry-tree release lands on the first authored rest before exhaustion",
+      "status": "PASS"
+    },
+    {
+      "name": "actual pendulum snapshot survives sidecar claim and a new document without an extra impulse",
+      "status": "PASS"
+    },
+    {
+      "name": "alternating native direction pumps the restored pendulum with bounded energy and readable controls",
+      "status": "PASS"
+    },
+    {
+      "name": "released free flight preserves its positive reattach grace across a new document",
+      "status": "PASS"
+    },
+    {
+      "name": "resumed tangent flight catches the next authored vine through real controls without a boost",
+      "status": "PASS"
+    }
+  ],
+  "capturesVerified": [
+    {
+      "file": "01-field-before-work.png",
+      "bytes": 1064423,
+      "sha256": "910380d560332a1df5e1ac949c6a50d84658ca0df1a892306a19588c34d2768e",
+      "width": 1280,
+      "height": 1496
+    },
+    {
+      "file": "01b-native-active-flay-stroke.png",
+      "bytes": 1057127,
+      "sha256": "0a34457893734bb5cb81e0657d6df011d43abe8121cbb132778d654fea0a78fe",
+      "width": 1280,
+      "height": 1496
+    },
+    {
+      "file": "02-restored-flay-paused.png",
+      "bytes": 720327,
+      "sha256": "1c7819733a85ea695fee213b5c9b6473b8c7146e975cbb59fa068c03e806663c",
+      "width": 1280,
+      "height": 1406
+    },
+    {
+      "file": "03a-native-active-hide-work.png",
+      "bytes": 205538,
+      "sha256": "ee2f8f8ed2bb53c9458b87a5e668c501b8824db3feafaa4eed273cad64140ce8",
+      "width": 320,
+      "height": 1257
+    },
+    {
+      "file": "03-native-harvest-complete.png",
+      "bytes": 183086,
+      "sha256": "5c9da6e9443f433fa83e1759e3e20ea20eea5a4310e705ed0789928d9d14832d",
+      "width": 320,
+      "height": 1257
+    },
+    {
+      "file": "04-recovered-native-field-pack.png",
+      "bytes": 119125,
+      "sha256": "a4a152d3253f70fced0f5cd75f82fffb879b8936048a9cfa578666ce8e994b3c",
+      "width": 320,
+      "height": 1079
+    },
+    {
+      "file": "05-field-menu-390.png",
+      "bytes": 204926,
+      "sha256": "da221bdcd5ecbaf85e9259cbad3c5d081368aaddb2d1df83999e6d0ca5b2ac7c",
+      "width": 390,
+      "height": 1241
+    },
+    {
+      "file": "05-field-menu-320.png",
+      "bytes": 167677,
+      "sha256": "da9a8d886553dd8700accc29028f4d332f0f7e44b48ae40a2738417f0250d79a",
+      "width": 320,
+      "height": 1257
+    },
+    {
+      "file": "06-native-field-settlement.png",
+      "bytes": 609814,
+      "sha256": "5c95a7f0866d8b8331e79501a45125341f387bba87b6b0f100eb2cb30b01fa60",
+      "width": 1280,
+      "height": 917
+    },
+    {
+      "file": "07-native-conserved-part.png",
+      "bytes": 725576,
+      "sha256": "60511c1cc078531e2ecdd73cfd84ca5025d492853d90cf0f335c5123ecb4fc7a",
+      "width": 1280,
+      "height": 1718
+    },
+    {
+      "file": "08-canopy-canonical-insertion.png",
+      "bytes": 1090461,
+      "sha256": "a2665c612b077bca2ecf19205ce3ee1c5a63157b29129698db4d00335b718c87",
+      "width": 1280,
+      "height": 1450
+    },
+    {
+      "file": "08b-native-entry-canopy-hud.png",
+      "bytes": 1151685,
+      "sha256": "729f7ae02c31e6ab5ff785692cd9cbcb39e430bb7fc7ab2f265ed22696f04b26",
+      "width": 1280,
+      "height": 1554
+    },
+    {
+      "file": "09-first-native-rest.png",
+      "bytes": 1182820,
+      "sha256": "3a130aaec0d3591a705dfa47ee8516723e05946b8a7c9a655d7a407787580d3f",
+      "width": 1280,
+      "height": 1554
+    },
+    {
+      "file": "10-pendulum-restored-paused.png",
+      "bytes": 763029,
+      "sha256": "06309cba661d4e664f650e7689f6687ef3afe0945912e0e2afa544427bcf64ec",
+      "width": 1280,
+      "height": 1389
+    },
+    {
+      "file": "11-native-pumped-pendulum.png",
+      "bytes": 1199893,
+      "sha256": "2618c4232b39cb5e870691c3f8100342b64ff1ffac6ba15eebb072af90b94b4e",
+      "width": 1280,
+      "height": 1554
+    },
+    {
+      "file": "12-release-grace-restored.png",
+      "bytes": 787067,
+      "sha256": "33446dc89d8208d959b00c0ad7ed058f30ee6a01919405521d841c9c08324654",
+      "width": 1280,
+      "height": 1389
+    },
+    {
+      "file": "13-native-next-vine-caught.png",
+      "bytes": 1293140,
+      "sha256": "0b1a869c97d7a84e4ae5992a06428c1a49f43545614d75275a26829144c9f44d",
+      "width": 1280,
+      "height": 1554
+    }
+  ],
+  "errors": [],
+  "assetFailures": [],
+  "instrumentationBinding": {
+    "mountFunction": "HuntCanvas",
+    "mountBoundary": "initialization useEffect / fixedStep",
+    "resultFunction": "updatePlayer",
+    "resultBranch": "shipStep.completed",
+    "nativeResultExpression": "resultFor(state, mission, difficulty, state.retreatRequestedV1 ? \"abandoned\" : \"success\")",
+    "nativeSourceSha256": "1fbffb2b5123b6b1ee352d34deec7782bdede2008787190df32727c7a6111e1d",
+    "instrumentedSourceSha256": "b24cb4dd413b69d08a789629e6a5e5c45716eb78eb408a32d87244588b3ad9c3"
+  },
+  "scope": "Complete production GameClient, its actual campaign front end, admission/claim, active-hunt serializer and localStorage writer. Mounted HuntCanvas uses the native rAF, DOM controls and keyboard listeners. One initial physical prey is created through native damage for field work. A separate declared terminal segment prepares Apex prerequisites and initial position; outcome and settlement are native. Canopy starts at the canonical insertion with original geometry, enemies and hazards.",
+  "limits": [
+    "Automated desktop Chromium, not physical phone/controller or novice comprehension",
+    "No artistic or audio-listening qualification; audio is muted",
+    "No complete campaign or eight-mission ground fallback claim",
+    "The terminal extraction segment has a declared position/prerequisite fixture and does not prove intervening main-route traversal"
+  ]
+}

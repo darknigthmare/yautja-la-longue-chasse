@@ -5,7 +5,7 @@ import path from 'node:path';
 import {createHash} from 'node:crypto';
 import {fileURLToPath, pathToFileURL} from 'node:url';
 import ts from 'typescript';
-import {snapshotRuntimeV112, fingerprintV112, V112_JOURNEYS} from './snapshot-runtime-v112.mjs';
+import {snapshotRuntimeV112, fingerprintV112, assertSnapshotBytesV112, V112_JOURNEYS} from './snapshot-runtime-v112.mjs';
 import {local, proofShape} from './lib/excel-followup-evidence.mjs';
 
 export const V113_RECIPES = Object.freeze({
@@ -111,6 +111,8 @@ export async function snapshotRuntimeV113({root = V113_ROOT} = {}) {
     ...await collectRecipeInputsV113(root, [...Object.values(V113_RECIPES), ...declaration.sourceInputs]),
     ...rows.map(row => row.path), ...native.runtimeAssets,
   ])].sort();
+  // regular retains every path/provenance guard; fingerprintV112 bounds the
+  // actual open handles and hashing buffers shared with the inherited scan.
   const entries = await Promise.all(files.map(file => regular(root, file)));
   return {
     scope: 'All current application sources and unchanged original native inputs; complete inherited Homeworld/Pit recipes plus declared V113 qualification sources and their real relative imports; explicit native assets and original provenance. Historical V112/R7 publications remain distinct. Generated V113 reports, captures, freeze and workbooks are excluded.',
@@ -125,7 +127,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.ar
   const [mode, file, ...extra] = process.argv.slice(2);
   assert.ok(['--write', '--check'].includes(mode) && file && !extra.length);
   const bytes = Buffer.from(JSON.stringify(await snapshotRuntimeV113(), null, 2) + '\n');
-  if (mode === '--check') assert.deepEqual(await fs.readFile(file), bytes, 'Runtime changed since V113 freeze');
+  if (mode === '--check') assertSnapshotBytesV112(await fs.readFile(file), bytes, 'Runtime changed since V113 freeze');
   else await fs.writeFile(file, bytes);
   console.log(JSON.stringify({status: mode === '--check' ? 'PASS' : 'SNAPSHOT_WRITTEN', path: file, bytes: bytes.length, sha256: sha(bytes)}));
 }

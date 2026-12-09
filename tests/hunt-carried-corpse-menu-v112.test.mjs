@@ -46,6 +46,21 @@ function fixture(){
  r.nativeRiteCallbackUnit(game,mission,"open",observed);r.nativeRiteCallbackUnit(game,mission,"carry",observed);
  assert.equal(game.huntRites.carryingCorpseId,"unit-carried-body");
  const actor={x:game.player.x+game.player.width/2,y:game.player.y+game.player.height};
+ const stationaryPlayer=plain(game.player);
+ const distanceTo=id=>{
+  const corpse=game.huntRites.corpses.find(entry=>entry.id===id);
+  assert.ok(corpse,"the native corpse identity must remain present");
+  return Math.hypot(corpse.x-actor.x,corpse.y-actor.y);
+ };
+ // V277 advances the carried body only during simulation, not in the callback.
+ // Let the real transport separate the initially coincident corpses.
+ for(let ticks=0;ticks<12&&distanceTo("unit-nearer-body")>=distanceTo("unit-carried-body");ticks++){
+  game.elapsed+=.05;r.updateHuntRitesV77(game,.05);
+ }
+ assert.ok(distanceTo("unit-nearer-body")<distanceTo("unit-carried-body"),
+  "the uncarried neighbour must be nearer after bounded native carry ticks");
+ assert.equal(game.huntRites.carryingCorpseId,"unit-carried-body");
+ assert.deepEqual(plain(game.player),stationaryPlayer,"the hunter stays still while native transport moves the body");
  return {game,mission,actor,observed};
 }
 function checkpointWithoutCarrying(game){

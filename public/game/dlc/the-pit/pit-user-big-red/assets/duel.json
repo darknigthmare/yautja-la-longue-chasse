@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "fighterId": "user-big-red",
+  "arenaId": "arena-dlc-user-big-red-duel",
+  "runtimeArenaId": "arena-142-dead-end-alley",
+  "association": "existing-work-setting",
+  "sourceStatus": "resolved",
+  "portrait": {
+    "path": "assets/roster-icon.webp",
+    "original": "/game/sprites/v45/roster-icons/45c8f7f300410673df1400a2dea61d9c808493656c1ae6739b3d53bb49ca7861.webp",
+    "width": 128,
+    "height": 192,
+    "originalStance": "/game/sprites/v44/user-hunters/45c8f7f300410673df1400a2dea61d9c808493656c1ae6739b3d53bb49ca7861.png",
+    "stanceSha256": "45c8f7f300410673df1400a2dea61d9c808493656c1ae6739b3d53bb49ca7861",
+    "defaultVariantId": "big-red-avec-casque-45c8f7f300"
+  },
+  "variants": [
+    {
+      "id": "big-red-avec-casque-45c8f7f300",
+      "name": "Casque porté",
+      "sprite": "/game/sprites/v44/user-hunters/45c8f7f300410673df1400a2dea61d9c808493656c1ae6739b3d53bb49ca7861.png",
+      "sha256": "45c8f7f300410673df1400a2dea61d9c808493656c1ae6739b3d53bb49ca7861"
+    },
+    {
+      "id": "big-red-sans-casque-22793df4e1",
+      "name": "Visage découvert",
+      "sprite": "/game/sprites/v44/user-hunters/22793df4e1ac09cb73549ad4afead3ce3e33327b49686c4f0d92145730141d13.png",
+      "sha256": "22793df4e1ac09cb73549ad4afead3ce3e33327b49686c4f0d92145730141d13"
+    }
+  ],
+  "moves": {
+    "light": "Frappe courte · adaptation",
+    "medium": "Frappe moyenne · adaptation",
+    "heavy": "Frappe lourde · adaptation",
+    "technique": "Riposte de duel · adaptation"
+  },
+  "techniqueId": "user-balanced-contact-counter",
+  "sourceUrls": [
+    "https://store.necaonline.com/blogs/news/closer-look-predators-series-7-big-red-predator-action-figure",
+    "https://store.necaonline.com/blogs/san-diego-comic-con/sdcc-2013-exclusive-meet-the-albino-predator-action-figure",
+    "https://store.necaonline.com/blogs/news/174239303-shipping-predators-series-11-a-new-pacific-rim-action-figure-2-pack-and-tf2-blu-soldier-and-heavy",
+    "https://mediamikes.com/2011/02/interview-with-sandy-collora/",
+    "https://necaonline.com/2012/11/closer-look-predators-series-7-big-red-predator-action-figure/"
+  ]
+}

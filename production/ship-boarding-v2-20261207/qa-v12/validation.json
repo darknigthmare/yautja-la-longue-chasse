@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "baseCommit": "2d324134e4903ad92d9a553eda9cd7355b76c569",
+  "nodeVersion": "v24.22.3",
+  "sourceSha256": {
+    ".github/workflows/ship-boarding-v2.yml": "e06686cb0852e5deeedb9b6def5d45d1db2aa6e0e85b862f3e14acc3731605a6",
+    "app/game/GameClient.tsx": "f80067766a0bfccb334d32c9b67ef8b6674c8b3f87a766aca73df8324ad96a2b",
+    "app/game/HuntCanvas.tsx": "e55e05853508ecb28cf730fbd3ae077edc89eaa71e04ea6d54009781738da393",
+    "app/game/ShipBoardingEscapeV2.tsx": "4f44b8bbcfb23443699594e647d3834be56d3a2690bc5ee2d38acbeb85faf348",
+    "app/game/systems/shipBoardingCaptiveNavigationV11.ts": "1fde54aeee32a0a143e48791031704782a1716d15c048aaf1c07d37503b94e77",
+    "app/game/systems/shipBoardingCaptivesV10.ts": "3da46c0cea9672ca8dccd313dbf35aa51283fd863d59409786f53c097745ac52",
+    "app/game/systems/shipBoardingCrewPhysicsV8.ts": "10317aca050738c0288dedcd89451dae5190639abf07899337b858bc8a6a5ff7",
+    "app/game/systems/shipBoardingCrewV6.ts": "9e23740b27b8ec16632ebdcaed0dd8a88de0d06e41d770ef756321ead60d5097",
+    "app/game/systems/shipBoardingFollowerNavigationV12.ts": "4532999b4091c1439e195dfee4de3eb961cd33f79c9fb2a199537599b12a27c2",
+    "app/game/systems/shipBoardingResolutionV2.ts": "f64f12ff0f5946054c73f2274737689cddce0bda1874ae84bc56d9c92e537cf4",
+    "app/game/systems/shipBoardingResumeV4.ts": "5facd25377157dc490c303f074d906d331dd514ccd8b8e05c5901dbe9a5265df",
+    "app/game/systems/shipBoardingReturnPhysicsV7.ts": "f15db4a591f7f2c002be39760b252ac6b174525413ac39c4d0f008e48d90a4bc",
+    "scripts/fixtures/ship-boarding-v12.tsx": "26cf66f58c52fd91a5508d6aba097b9137a5f21d3f695904f67553389d0e28f1",
+    "scripts/qa-ship-boarding-v12.mjs": "94af338994832a2717e2bbc7d5e02c35d018cbc52da72c5269fc6109bbbce6cd",
+    "tests/fixtures/ship-boarding-v10-mixed-carry.json": "4226f62b0ffd303ad627bc904c5320b1e266ad3e746600f40185249f92aafddd",
+    "tests/hunt-physical-retreat-v1.test.mjs": "5b2e6b49ed49fedfcb14aee261f8599444aa0d8444f9e8e871e2d7f79720c779",
+    "tests/ship-boarding-captive-combat-v12.test.mjs": "b3acb9e154959af5b4668b7bcbaf61fd468e97cb985c1c852ad8f7f3fe8736f7",
+    "tests/ship-boarding-captives-v11.test.mjs": "5c85e6dec41e85a39daef90db7ea4ed5d6c6f757e3c3931018fbe90536c84e11",
+    "tests/ship-boarding-crew-physics-v8.test.mjs": "e09d5f4d8de43f89b2ab2b390a95b459546d74bbedfe1984b09649fd62717fde",
+    "tests/ship-boarding-rescue-physics-v12.test.mjs": "6e4706f79b331b18f39d75234fd4226e49303bbe1dea451cfd91bf203fba1ea0",
+    "tests/ship-boarding-resolution-v2.test.mjs": "72ef6d14448630e32c2b913e11eaa68b29209b191e2e69595216c58c753d18b2",
+    "tests/ship-boarding-resume-v4.test.mjs": "7b46c4158931080fe9d9bb1905debd50a59ffeb3d9656d4c63a8f1b0fec92c81",
+    "tests/ship-boarding-return-physics-v7.test.mjs": "5d8a7e7a285a1da7172bc4d9cc73dba5bdd89523c3f1508b59f9f82f073be3f7"
+  },
+  "checks": [
+    {
+      "kind": "node-tests",
+      "suiteCount": 13,
+      "passed": 177,
+      "failed": 0,
+      "exitCode": 0,
+      "durationMs": 12783.272927,
+      "log": "node-tests.log",
+      "commandReference": "../../../docs/ship-boarding-v12-validation-20261208.md"
+    },
+    {
+      "kind": "typescript",
+      "command": "node --max-old-space-size=3072 node_modules/typescript/bin/tsc --noEmit",
+      "exitCode": 0,
+      "diagnostics": []
+    },
+    {
+      "kind": "eslint-targeted",
+      "exitCode": 0,
+      "modules": [
+        "shipBoardingCaptiveNavigationV11.ts",
+        "shipBoardingFollowerNavigationV12.ts",
+        "shipBoardingCaptivesV10.ts",
+        "shipBoardingCrewV6.ts",
+        "shipBoardingCrewPhysicsV8.ts",
+        "shipBoardingResolutionV2.ts",
+        "shipBoardingResumeV4.ts",
+        "shipBoardingReturnPhysicsV7.ts"
+      ]
+    },
+    {
+      "kind": "browser-component",
+      "report": "result.json",
+      "scenariosPassed": 4,
+      "scenariosFailed": 0
+    },
+    {
+      "kind": "diff-check",
+      "command": "git diff --check",
+      "exitCode": 0
+    }
+  ],
+  "limitations": [
+    "Local validation, not a production build or deployment.",
+    "Browser component fixture, not a full GameClient campaign.",
+    "No gamepad, touch, final art/audio or multi-tab validation.",
+    "Return still uses a separate simulation; native AI/projectile continuity remains pending.",
+    "Hazard integration uses a linear endpoint sweep, not the solver collision-slide segments."
+  ]
+}

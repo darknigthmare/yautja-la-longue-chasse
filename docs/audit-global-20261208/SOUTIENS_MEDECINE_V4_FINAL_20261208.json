@@ -1,0 +1,79 @@
+{
+  "kind": "post-merge-287-targeted-native-and-medical-qualification",
+  "timestampUtc": "2026-12-08T17:25:38.737387+00:00",
+  "headAtReport": "a674af8b177ad2d43526cd02de63d9410c419fc4",
+  "incomingPrHead": "cf14bccebc86dd692415ffb444cefc86a84ef201",
+  "previousPrHead": "069056e2215eb1cc529bd4b9c7820bfde98aa6d5",
+  "productionResolution": [
+    "HuntCanvas: union of V4 tracking/scout target with medical injury, lost-limb settlement, per-owner facial effects, boarding, melee followthrough and pigments.",
+    "HuntHoundTrackingBridgeV4: preserve the actual ground motion resolver for tracking and other orders; body collision remains native.",
+    "The existing injury-aware hound restore receives explicit resume mode; retry keeps real injuries.",
+    "All production hashes remained unchanged between first native run and final targeted/medical runs."
+  ],
+  "harnessChanges": [
+    "Native V4 harness extracts the actual stopVocals closure; React/host state supplies loaded assets, no active audio, opening gate and actual encounter identity.",
+    "Resume extraction accepts the current presentation-gate comment; all existing resume/ownership logic runs unchanged.",
+    "Foreign hound assertion now expects the earlier strong identity rejection and also asserts pause and absence of transplanted evidence.",
+    "One concrete native test covers both tracking and recall stopping the whole 60x54 hound body against a solid overhead beam and proceeding under a one-way ledge.",
+    "The older arsenal harness keeps its real helpers and V4 clear/refresh dependencies from the merge."
+  ],
+  "v4AndArsenal": {
+    "uniquePassed": 98,
+    "unresolvedFailures": 0,
+    "moduleFiles": [
+      "tests/hound-tracking-v4.test.mjs",
+      "tests/hunt-hound-motion-v4.test.mjs",
+      "tests/hunt-scout-orders-v4.test.mjs",
+      "tests/hunt-scout-target-v4.test.mjs"
+    ],
+    "modulePass": 56,
+    "moduleDurationMs": 969.78424,
+    "nativeV4Pass": 15,
+    "arsenalRuntimePass": 27,
+    "deduplication": "13 native V4 and 27 arsenal passed together; two remaining native V4 harness cases were corrected and rerun alone. No claim that all 15 native V4 tests were rerun in one final process.",
+    "nativeCombinedLog": "preuves-derniers-lots/merge287-v4-native-second.log",
+    "nativeCombinedDurationMs": 4481.528315,
+    "nativeFinalTargetedLog": "preuves-derniers-lots/merge287-v4-native-targeted-final.log",
+    "nativeFinalTargetedPass": 2,
+    "nativeFinalTargetedDurationMs": 3096.626805
+  },
+  "medicalPostV4": {
+    "passed": 28,
+    "failed": 0,
+    "skipped": 0,
+    "durationMs": 5604.061364,
+    "command": "node --test --test-concurrency=1 tests/player-prosthetics-v1.test.mjs tests/player-prosthetics-campaign-v1.test.mjs tests/player-prosthetics-native-combat-v1.test.mjs",
+    "log": "preuves-derniers-lots/merge287-medical-final.log",
+    "coverage": "Actual targeted Guardian hit, true Second Wind, parry/shield/protected-host exclusions, exact opt-in limb loss, standard retention, archive/retry, success/failure/withdrawal, real treatment-point geometry, free care, transaction/reload, voluntary choice and local consequence."
+  },
+  "initialHarnessFindings": [
+    "First native attempt loaded zero scenarios: comment boundary changed from A to The; arsenal test required a sparse tracked production spec restored exactly from HEAD.",
+    "Second run: assetsReady host binding missing in pointer extraction; foreign hound is refused by an earlier owner gate with a different precise message. Both fixed and individually passed."
+  ],
+  "limitations": [
+    "Targeted source/native callback tests only; no new full browser campaign walkthrough or visual 1:1 certification.",
+    "No global build, TypeScript run, full PR287 suite, catalogue or workflow qualification by this agent.",
+    "Existing medical component browser evidence remains distinct from this source regression.",
+    "Standard and opt-in injury modes are covered; authored anatomical trauma remains the specific Guardian strike."
+  ],
+  "sha256": {
+    "app/game/HuntCanvas.tsx": "734e2a9ce23fe8d3009827081a5459d60fc19482b9b9334fc53a8e87ca2b3523",
+    "app/game/huntHoundTrackingBridgeV4.ts": "468ac919c7e6d4f288979e696d3a66b60ababc3b6ee450600da29c422ace4705",
+    "tests/hound-tracking-v4.test.mjs": "665fe99af883d609aa48a5ed3e3b901f9fcafba5c569ee3b6f4b3d5fd41a69ec",
+    "tests/hunt-hound-motion-v4.test.mjs": "4a9a3a2043fc5a7e75930007ebfdc536c4067020d68a9871016850cabfeb4217",
+    "tests/hunt-scout-orders-v4.test.mjs": "c71dbb8c5dac17dbbd9c9ddcf6cc749fb91937303a76e10a7056fdfed01a71f6",
+    "tests/hunt-scout-target-v4.test.mjs": "0f198f768814d7a3e26109e12daf2b6972855ce5e8ae86b251c2e639fc6db7b0",
+    "tests/hunt-support-native-v4.test.mjs": "a7292afc7caa8496280606fb48f29080bf3b9d82b0aa3ad779ef34c7c70b6c62",
+    "tests/produced-arsenal-hunt-runtime.test.mjs": "a027919e201877f1fca0585c336f6d41dcb3d77554cea28ddfc98370507a9ab1",
+    "tests/player-prosthetics-v1.test.mjs": "9f2397f11fbd4488fbd8279234931a3227e47d603ca58c7f6a1055456dfe11ae",
+    "tests/player-prosthetics-campaign-v1.test.mjs": "a0c484b7bb70efac5e848fc7e29fa29a68f808478acbe0b162c6e8a1faaa323f",
+    "tests/player-prosthetics-native-combat-v1.test.mjs": "9a4f5671ebf12153d9b8aa1ce1082a3d9cd773bf463ea7eaf1d17bf7b842e9c8"
+  },
+  "logs": {
+    "preuves-derniers-lots/merge287-v4-modules.log": "26e2b2600653bd564c953984ee0da882ad20c52a25795c669caebe09ef27ca55",
+    "preuves-derniers-lots/merge287-v4-native-first.log": "5c9545558bc4de3a013d06b34ab784c15995dcece0129746b563735f3034a15a",
+    "preuves-derniers-lots/merge287-v4-native-second.log": "81a706de310d949a7ce42c63f17545e6e65024ebec73802357d0e9f012bc4f9e",
+    "preuves-derniers-lots/merge287-v4-native-targeted-final.log": "5279095a7f5fa7a3a7e73f972cce617b9e25fa43cf9487ac06a9241ca3c10998",
+    "preuves-derniers-lots/merge287-medical-final.log": "bb38649173a86288dae526a3330857137f2c35daad2d6c7afc05c552f73c0cba"
+  }
+}

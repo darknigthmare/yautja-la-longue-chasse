@@ -1,0 +1,3463 @@
+[
+  {
+    "id": "glass-desert-q01",
+    "regionId": "glass-desert",
+    "number": 1,
+    "title": "Trois ombres pour ta chasse",
+    "tier": "surface",
+    "arc": {
+      "id": "glass-desert-arc-a",
+      "title": "Les trois silhouettes",
+      "chapter": 1,
+      "total": 3
+    },
+    "prerequisites": [],
+    "discovery": {
+      "kind": "trail",
+      "text": "Une trace profonde traverse trois bandes de reflet au bord du verre."
+    },
+    "premise": "Nha’rahn a quitté une approche quand les reflets ont multiplié les silhouettes. Il t’offre de reprendre les deux replis qu’il avait choisis, à condition de nommer tes prises d’après les corps affrontés plutôt que les images vues dans la chaleur.",
+    "giver": {
+      "name": "Nha’rahn",
+      "role": "Chasseur de retour",
+      "motive": "Remettre une chasse en jeu sans te vendre sa retraite comme une victoire.",
+      "limitedKnowledge": "Il a vu plusieurs contours ; il ignore combien d’adultes tiennent les replis."
+    },
+    "estimatedMinutes": [
+      40,
+      60
+    ],
+    "stages": [
+      {
+        "location": "surface",
+        "activity": "inspect",
+        "title": "La trace sous les images",
+        "objective": "Examiner le sillon qui continue sous les bandes brillantes.",
+        "revelation": "La trace matérielle conduit au premier repli malgré les reflets.",
+        "commentary": "Les images peuvent se multiplier. Une mâchoire me suffira pour commencer.",
+        "id": "s1"
+      },
+      {
+        "location": "upper",
+        "activity": "hunt",
+        "title": "Le premier corps",
+        "objective": "Affronter le Fouisseur des éclats dans le repli abrité.",
+        "revelation": "Un adulte réel défend la première approche de Nha’rahn.",
+        "commentary": "Celui-là n’a pas disparu quand je l’ai frappé.",
+        "encounter": {
+          "role": "guard",
+          "count": 1
+        },
+        "id": "s2"
+      },
+      {
+        "location": "upper",
+        "activity": "recover",
+        "title": "L’écaille prise",
+        "objective": "Récupérer une écaille abandonnée dans le repli parcouru.",
+        "revelation": "La surface de l’écaille renvoie un contour trompeur près du verre poli.",
+        "commentary": "Même tombée, elle me renvoie une autre bête.",
+        "id": "s3"
+      },
+      {
+        "location": "deep",
+        "activity": "choose",
+        "title": "Ton regard, ton risque",
+        "objective": "Choisir ce que tu privilégies avant le second repli.",
+        "revelation": "Les reflets gênent la lecture sans remplacer les proies présentes.",
+        "commentary": "Je ne vais pas livrer mon angle à une image.",
+        "choices": [
+          {
+            "label": "Regarder depuis l’ombre",
+            "nextActivity": "observe",
+            "nextObjective": "Observer le repli profond depuis le renfoncement abrité.",
+            "consequence": "Tu choisis une lecture située du terrain.",
+            "nextCommentary": "Depuis ici, le sol cesse de me montrer plusieurs corps.",
+            "id": "a",
+            "flag": "glass-desert-q01:a"
+          },
+          {
+            "label": "Examiner la surface polie",
+            "nextActivity": "inspect",
+            "nextObjective": "Examiner la plaque de verre qui prolonge les silhouettes.",
+            "consequence": "Tu veux comprendre l’outil involontaire des reflets.",
+            "nextCommentary": "La plaque renvoie mon mouvement aussi.",
+            "id": "b",
+            "flag": "glass-desert-q01:b"
+          }
+        ],
+        "id": "s4"
+      },
+      {
+        "location": "deep",
+        "activity": "observe",
+        "title": "Les deux retraits",
+        "objective": "Atteindre le repli profond depuis l’angle choisi.",
+        "revelation": "Deux adultes utilisent des retraits distincts au-delà de la plaque.",
+        "commentary": "Cette fois, deux positions. Je ne les confondrai pas avec deux reflets.",
+        "id": "s5"
+      },
+      {
+        "location": "deep",
+        "activity": "hunt",
+        "title": "Les corps derrière le verre",
+        "objective": "Vaincre les deux Fouisseurs des éclats du repli profond.",
+        "revelation": "Trois prises ont été affrontées sur les deux replis.",
+        "commentary": "Je peux donner leur nombre sans dessiner une ombre.",
+        "encounter": {
+          "role": "guard",
+          "count": 2
+        },
+        "id": "s6"
+      },
+      {
+        "location": "upper",
+        "activity": "inspect",
+        "title": "L’image qui reste",
+        "objective": "Examiner le reflet qui demeure à côté de la plaque abîmée.",
+        "revelation": "Un ancien dispositif sous le sable ajoute encore un contour décalé.",
+        "commentary": "Il reste une image sans proie. Ket’ek voudra voir ce qui la porte.",
+        "id": "s7"
+      },
+      {
+        "location": "hall",
+        "activity": "return",
+        "title": "Compter les prises",
+        "objective": "Présenter ta chasse à Nha’rahn.",
+        "revelation": "Il reconnaît tes trois prises et demande que Ket’ek lise le reflet restant.",
+        "commentary": "Il regarde les corps nommés avant de reprendre ses trois ombres.",
+        "dialogue": [
+          {
+            "speaker": "contact",
+            "text": "Trois, alors ?"
+          },
+          {
+            "speaker": "hunter",
+            "text": "Trois affrontés. Tes images n’en garantissaient aucun."
+          },
+          {
+            "speaker": "contact",
+            "text": "Et celle qui suivait en retard ?"
+          },
+          {
+            "speaker": "hunter",
+            "text": "Elle vient d’un autre angle. Ket’ek pourra lire sa surface."
+          }
+        ],
+        "id": "s8"
+      }
+    ],
+    "delayedConsequence": "Nha’rahn reconnaît tes prises et demande à Ket’ek de lire l’image qui demeure au bord du verre.",
+    "failureRecovery": "Après mort ou secours, reprendre à la dernière consignation lors d’un retour sûr ; refaire les actes non consignés de cette sortie.",
+    "reward": {
+      "marks": 47,
+      "recognition": "Nha’rahn reconnaît ton engagement dans « Trois ombres pour ta chasse »."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Usage original du Peuple des Citernes : Nha’rahn accepte que le nombre des prises soit séparé du nombre des silhouettes perçues.",
+      "sourceIds": [
+        "lore-project",
+        "rpg-far-harbor",
+        "rpg-new-vegas"
+      ]
+    },
+    "presentation": {
+      "gesture": "Nha’rahn rapproche deux doigts puis laisse le troisième à distance.",
+      "line": "Les images peuvent se multiplier. Une mâchoire me suffira pour commencer.",
+      "environmentalCue": "Une trace profonde traverse trois bandes de reflet au bord du verre."
+    },
+    "actionProfile": "hunt",
+    "contact": {
+      "name": "Nha’rahn",
+      "role": "Chasseur de retour",
+      "visualRole": "hunter"
+    }
+  },
+  {
+    "id": "glass-desert-q02",
+    "regionId": "glass-desert",
+    "number": 2,
+    "title": "La silhouette en retard",
+    "tier": "surface",
+    "arc": {
+      "id": "glass-desert-arc-a",
+      "title": "Les trois silhouettes",
+      "chapter": 2,
+      "total": 3
+    },
+    "prerequisites": [
+      "glass-desert-q01"
+    ],
+    "discovery": {
+      "kind": "witness",
+      "text": "Ket’ek présente au hall un calibre correspondant à la plaque trouvée."
+    },
+    "premise": "Ket’ek reconnaît la forme d’un ancien réflecteur enfoui sous le verre. D’autres adultes chassent les approches que son éclat rend trompeuses. Elle te demande de reprendre sa pièce de réglage, et te laisse les prises que cette récupération exigera.",
+    "giver": {
+      "name": "Ket’ek",
+      "role": "Artisane des balises",
+      "motive": "Reprendre une pièce de son atelier sans prétendre que le réflecteur commande la faune.",
+      "limitedKnowledge": "Elle sait comment l’image est produite, pas où les adultes actuels attendent."
+    },
+    "estimatedMinutes": [
+      45,
+      65
+    ],
+    "stages": [
+      {
+        "location": "hall",
+        "activity": "talk",
+        "title": "Une image fabriquée",
+        "objective": "Écouter Ket’ek sur le réflecteur sous le sable.",
+        "revelation": "Le dispositif prolonge un angle de vue sans identifier ce qui s’y trouve.",
+        "commentary": "Un outil voit un angle. Il ne me dit pas qui y attend.",
+        "dialogue": [
+          {
+            "speaker": "contact",
+            "text": "On m’attribue trois bêtes avec une plaque de verre."
+          },
+          {
+            "speaker": "hunter",
+            "text": "Elle en a fait voir davantage."
+          },
+          {
+            "speaker": "contact",
+            "text": "Elle renvoie ce qu’on lui donne. Reprends son calibre et regarde le reste toi-même."
+          },
+          {
+            "speaker": "hunter",
+            "text": "Je garderai mes yeux derrière ta technique."
+          }
+        ],
+        "id": "s1"
+      },
+      {
+        "location": "upper",
+        "activity": "hunt",
+        "title": "Les chasseurs de l’éclat",
+        "objective": "Vaincre les deux Fouisseurs des éclats qui occupent l’approche du réflecteur.",
+        "revelation": "Les adultes utilisent le passage où les regards se tournent vers la plaque.",
+        "commentary": "Leur avantage était dans mon regard, pas dans leur nombre.",
+        "encounter": {
+          "role": "guard",
+          "count": 2
+        },
+        "id": "s2"
+      },
+      {
+        "location": "deep",
+        "activity": "recover",
+        "title": "Le calibre enfoui",
+        "objective": "Récupérer le calibre accessible sous l’ancien réflecteur.",
+        "revelation": "Le réglage vise un ancien poste désormais abandonné.",
+        "commentary": "L’outil regarde encore une place vide.",
+        "id": "s3"
+      },
+      {
+        "location": "deep",
+        "activity": "choose",
+        "title": "Quitter l’ancien regard",
+        "objective": "Choisir comment suivre le passage derrière le poste.",
+        "revelation": "Le troisième adulte de cette sortie occupe la voie masquée par l’ancien réglage.",
+        "commentary": "Je ne lui donnerai pas le dos que la plaque réclame.",
+        "choices": [
+          {
+            "label": "Lire le passage latéral",
+            "nextActivity": "observe",
+            "nextObjective": "Observer le passage derrière l’ancien poste.",
+            "consequence": "Tu privilégies les mouvements que la plaque ne montre pas.",
+            "nextCommentary": "Ce qui vient de côté n’a pas besoin de paraître plus grand.",
+            "id": "a",
+            "flag": "glass-desert-q02:a"
+          },
+          {
+            "label": "Lire le réglage oublié",
+            "nextActivity": "inspect",
+            "nextObjective": "Examiner le point de visée encore marqué sur le support.",
+            "consequence": "Tu rapporteras à Ket’ek la limite précise de son ancien réglage.",
+            "nextCommentary": "Elle pourra corriger le regard sans prétendre corriger la bête.",
+            "id": "b",
+            "flag": "glass-desert-q02:b"
+          }
+        ],
+        "id": "s4"
+      },
+      {
+        "location": "deep",
+        "activity": "observe",
+        "title": "L’angle laissé libre",
+        "objective": "Atteindre la voie latérale de l’ancien poste.",
+        "revelation": "Un adulte solitaire garde le retrait que le réflecteur ne couvrait pas.",
+        "commentary": "Il avait toute la place que l’image oubliait.",
+        "id": "s5"
+      },
+      {
+        "location": "deep",
+        "activity": "hunt",
+        "title": "La présence hors champ",
+        "objective": "Affronter le Fouisseur des éclats du retrait latéral.",
+        "revelation": "Les prises actuelles appartiennent aux passages du dispositif, sans pouvoir lui être attribuées.",
+        "commentary": "La plaque n’a porté aucun de mes coups.",
+        "encounter": {
+          "role": "guard",
+          "count": 1
+        },
+        "id": "s6"
+      },
+      {
+        "location": "hall",
+        "activity": "return",
+        "title": "Rendre la limite de l’outil",
+        "objective": "Remettre le calibre à Ket’ek.",
+        "revelation": "Ket’ek situe le détour derrière le poste pour la prochaine chasse.",
+        "commentary": "Elle reprend sa pièce en gardant ma limite avec elle.",
+        "dialogue": [
+          {
+            "speaker": "contact",
+            "text": "Le calibre est entier ?"
+          },
+          {
+            "speaker": "hunter",
+            "text": "Oui. Ton ancien regard laissait le retour hors champ."
+          },
+          {
+            "speaker": "contact",
+            "text": "Vek’shan connaît ce détour. Il t’y fera regarder sans ma plaque."
+          },
+          {
+            "speaker": "hunter",
+            "text": "Il faudra encore y chasser."
+          }
+        ],
+        "id": "s7"
+      }
+    ],
+    "delayedConsequence": "Ket’ek garde le calibre rendu et confie à Vek’shan la lecture du détour laissé hors champ.",
+    "failureRecovery": "Après mort ou secours, reprendre à la dernière consignation lors d’un retour sûr ; refaire les actes non consignés de cette sortie.",
+    "reward": {
+      "marks": 49,
+      "recognition": "Ket’ek reconnaît ton engagement dans « La silhouette en retard »."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Usage original du Peuple des Citernes : Ket’ek distingue l’usage d’un outil des victoires qu’on voudrait lui attribuer.",
+      "sourceIds": [
+        "lore-project",
+        "rpg-far-harbor",
+        "rpg-new-vegas"
+      ]
+    },
+    "presentation": {
+      "gesture": "Ket’ek incline l’écaille sans la tendre comme une prise.",
+      "line": "On m’attribue trois bêtes avec une plaque de verre.",
+      "environmentalCue": "Ket’ek présente au hall un calibre correspondant à la plaque trouvée."
+    },
+    "actionProfile": "hunt",
+    "contact": {
+      "name": "Ket’ek",
+      "role": "Artisane des balises",
+      "visualRole": "artisan"
+    }
+  },
+  {
+    "id": "glass-desert-q03",
+    "regionId": "glass-desert",
+    "number": 3,
+    "title": "L’adversaire qui tournait",
+    "tier": "surface",
+    "arc": {
+      "id": "glass-desert-arc-a",
+      "title": "Les trois silhouettes",
+      "chapter": 3,
+      "total": 3
+    },
+    "prerequisites": [
+      "glass-desert-q02"
+    ],
+    "discovery": {
+      "kind": "trail",
+      "text": "Un sillon rejoint l’arrière du poste plutôt que son entrée visible."
+    },
+    "premise": "Vek’shan propose de reprendre la chasse derrière les postes qui attiraient les regards. Trois adultes occupent la boucle extérieure. Le chasseur doit d’abord affronter ceux qui lui coupent le retour, puis décider ce qu’il dévoilera de sa propre approche.",
+    "giver": {
+      "name": "Vek’shan",
+      "role": "Pisteur du clan",
+      "motive": "Faire reconnaître une chasse menée contre des proies qui gardent leurs options.",
+      "limitedKnowledge": "Il connaît la boucle, pas l’ordre dans lequel les adultes y répondront."
+    },
+    "estimatedMinutes": [
+      50,
+      70
+    ],
+    "stages": [
+      {
+        "location": "surface",
+        "activity": "observe",
+        "title": "Le dos du poste",
+        "objective": "Observer l’approche depuis le côté que le réflecteur ne montrait pas.",
+        "revelation": "La boucle extérieure rejoint les deux retours du poste.",
+        "commentary": "Je regardais devant. Eux avaient le tour entier.",
+        "id": "s1"
+      },
+      {
+        "location": "upper",
+        "activity": "hunt",
+        "title": "Le retour disputé",
+        "objective": "Vaincre les deux Fouisseurs des éclats qui tiennent la première boucle.",
+        "revelation": "Les premiers adultes occupaient des positions utiles à un retour de chasse.",
+        "commentary": "Je reprends de quoi rentrer avant de prendre le dernier corps.",
+        "encounter": {
+          "role": "guard",
+          "count": 2
+        },
+        "id": "s2"
+      },
+      {
+        "location": "deep",
+        "activity": "inspect",
+        "title": "L’anneau ouvert",
+        "objective": "Examiner le départ du passage profond après les premières prises.",
+        "revelation": "Le troisième adulte conserve une sortie vers un autre retrait.",
+        "commentary": "Il lui reste une issue. Il n’attend pas dans un piège fermé.",
+        "id": "s3"
+      },
+      {
+        "location": "deep",
+        "activity": "hunt",
+        "title": "Celui qui tournait encore",
+        "objective": "Affronter le Fouisseur des éclats du retrait profond.",
+        "revelation": "La troisième prise termine la boucle que le poste laissait hors de son regard.",
+        "commentary": "Il m’a forcé à tourner avec lui. Cela suffit à ma chasse.",
+        "encounter": {
+          "role": "guard",
+          "count": 1
+        },
+        "id": "s4"
+      },
+      {
+        "location": "upper",
+        "activity": "choose",
+        "title": "Ce que tu partages",
+        "objective": "Choisir ce que Vek’shan recevra de ta lecture du détour.",
+        "revelation": "Le parcours peut être décrit sans livrer tous les détails de ton approche.",
+        "commentary": "Mes prises sont publiques. Ma méthode ne l’est pas toute.",
+        "choices": [
+          {
+            "label": "Montrer ton angle",
+            "nextActivity": "observe",
+            "nextObjective": "Observer l’angle depuis lequel tu veux décrire ton approche.",
+            "consequence": "Tu transmets volontairement une partie de ta méthode.",
+            "nextCommentary": "Je peux lui donner cette place sans lui donner mes mains.",
+            "id": "a",
+            "flag": "glass-desert-q03:a"
+          },
+          {
+            "label": "Montrer seulement le danger",
+            "nextActivity": "inspect",
+            "nextObjective": "Examiner le retour que le poste masquait aux chasseurs.",
+            "consequence": "Tu gardes ton approche en transmettant le risque du poste.",
+            "nextCommentary": "Il saura où son regard manque. Le reste reste mien.",
+            "id": "b",
+            "flag": "glass-desert-q03:b"
+          }
+        ],
+        "id": "s5"
+      },
+      {
+        "location": "upper",
+        "activity": "observe",
+        "title": "Le choix racontable",
+        "objective": "Revoir la boucle depuis le poste abandonné.",
+        "revelation": "Le poste obligeait le chasseur à choisir ce qu’il cessait de voir.",
+        "commentary": "Je ne surveillerai jamais tout à la fois. Je peux choisir ce que j’abandonne.",
+        "id": "s6"
+      },
+      {
+        "location": "upper",
+        "activity": "recover",
+        "title": "Le signe repris",
+        "objective": "Récupérer le repère laissé au départ de la boucle.",
+        "revelation": "Le repère peut être rendu avec un récit distinct des anciennes images.",
+        "commentary": "Les trois ombres n’ont plus à porter mes prises.",
+        "id": "s7"
+      },
+      {
+        "location": "hall",
+        "activity": "return",
+        "title": "Trois corps, une méthode",
+        "objective": "Présenter à Vek’shan ta chasse et ce que tu acceptes de transmettre.",
+        "revelation": "Il reconnaît les prises et la limite volontaire de ton récit.",
+        "commentary": "Il ne me demande pas de lui céder mon regard entier.",
+        "dialogue": [
+          {
+            "speaker": "contact",
+            "text": "Qu’as-tu fait du détour ?"
+          },
+          {
+            "speaker": "hunter",
+            "text": "J’en ai repris le retour avant d’engager le dernier adulte."
+          },
+          {
+            "speaker": "contact",
+            "text": "Tu me montreras ton approche ?"
+          },
+          {
+            "speaker": "hunter",
+            "text": "Je t’ai choisi une part à entendre. Elle est exacte."
+          }
+        ],
+        "id": "s8"
+      }
+    ],
+    "delayedConsequence": "Vek’shan conserve la part de méthode que tu as acceptée de lui transmettre après ta chasse.",
+    "failureRecovery": "Après mort ou secours, reprendre à la dernière consignation lors d’un retour sûr ; refaire les actes non consignés de cette sortie.",
+    "reward": {
+      "marks": 51,
+      "recognition": "Vek’shan reconnaît ton engagement dans « L’adversaire qui tournait »."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Usage original du Peuple des Citernes : partager une alerte n’oblige pas le chasseur à céder toute sa méthode à un autre.",
+      "sourceIds": [
+        "lore-project",
+        "rpg-far-harbor",
+        "rpg-new-vegas"
+      ]
+    },
+    "presentation": {
+      "gesture": "Vek’shan déplace sa main derrière l’épaule de Nha’rahn.",
+      "line": "Je regardais devant. Eux avaient le tour entier.",
+      "environmentalCue": "Un sillon rejoint l’arrière du poste plutôt que son entrée visible."
+    },
+    "actionProfile": "hunt",
+    "contact": {
+      "name": "Vek’shan",
+      "role": "Pisteur du clan",
+      "visualRole": "guide"
+    }
+  },
+  {
+    "id": "glass-desert-q04",
+    "regionId": "glass-desert",
+    "number": 4,
+    "title": "La lentille rendue trop nette",
+    "tier": "surface",
+    "arc": {
+      "id": "glass-desert-arc-c",
+      "title": "Le verre emprunté",
+      "chapter": 1,
+      "total": 3
+    },
+    "prerequisites": [],
+    "discovery": {
+      "kind": "witness",
+      "text": "Ket’ek pose une lentille brillante à côté d’un calibre mat."
+    },
+    "premise": "Ket’ek a reçu une lentille polie par une chasseuse qui voulait bien rendre ce qu’elle avait emprunté. Le geste a modifié un réglage utile. Tu dois choisir comment rendre cet échec technique dicible sans transformer l’emprunt en faute morale.",
+    "giver": {
+      "name": "Ket’ek",
+      "role": "Artisane des balises",
+      "motive": "Récupérer la fonction de son réglage et parler à la chasseuse sans la déposséder de son geste.",
+      "limitedKnowledge": "Elle n’a pas vu le polissage et ignore l’abrasif employé."
+    },
+    "estimatedMinutes": [
+      25,
+      45
+    ],
+    "stages": [
+      {
+        "location": "hall",
+        "activity": "talk",
+        "title": "Le cadeau qui déforme",
+        "objective": "Entendre Ket’ek au sujet de la lentille revenue.",
+        "revelation": "Le polissage a changé une zone que Ket’ek utilisait comme repère.",
+        "commentary": "Elle a voulu rendre mieux et rendu autrement.",
+        "dialogue": [
+          {
+            "speaker": "contact",
+            "text": "Elle me l’a rendue plus belle. Elle me voit ingrate."
+          },
+          {
+            "speaker": "hunter",
+            "text": "Qu’est-ce que tu as perdu ?"
+          },
+          {
+            "speaker": "contact",
+            "text": "Un défaut que je savais lire."
+          },
+          {
+            "speaker": "hunter",
+            "text": "Alors montre-moi son usage avant de lui rendre ton reproche."
+          }
+        ],
+        "id": "s1"
+      },
+      {
+        "location": "surface",
+        "activity": "observe",
+        "title": "Le bord trop net",
+        "objective": "Observer l’effet du bord poli depuis le point de réglage.",
+        "revelation": "La transition utile à la lecture n’est plus visible au même angle.",
+        "commentary": "Le verre ne sait pas que quelqu’un voulait bien faire.",
+        "id": "s2"
+      },
+      {
+        "location": "upper",
+        "activity": "recover",
+        "title": "Le dépôt d’abrasif",
+        "objective": "Récupérer le dépôt resté dans la niche du polissage.",
+        "revelation": "Le grain peut être comparé à la bande repolie.",
+        "commentary": "Voilà ce que sa main a ajouté.",
+        "id": "s3"
+      },
+      {
+        "location": "deep",
+        "activity": "choose",
+        "title": "La réponse de l’atelier",
+        "objective": "Choisir la manière de préparer le retour de la lentille.",
+        "revelation": "Une correction technique peut reconnaître l’intention sans nier son effet.",
+        "commentary": "Je peux tenir les deux sans polir mes mots.",
+        "choices": [
+          {
+            "label": "Montrer la fonction perdue",
+            "nextActivity": "inspect",
+            "nextObjective": "Comparer le dépôt abrasif à la bande qui servait de repère.",
+            "consequence": "Tu privilégies une explication technique à transmettre.",
+            "nextCommentary": "Elle verra exactement où son geste a changé la lecture.",
+            "id": "a",
+            "flag": "glass-desert-q04:a"
+          },
+          {
+            "label": "Montrer le nouvel usage",
+            "nextActivity": "observe",
+            "nextObjective": "Observer les angles où la lentille reste encore lisible.",
+            "consequence": "Tu privilégies ce qui peut être conservé de l’objet rendu.",
+            "nextCommentary": "Tout n’a pas disparu avec le défaut.",
+            "id": "b",
+            "flag": "glass-desert-q04:b"
+          }
+        ],
+        "id": "s4"
+      },
+      {
+        "location": "upper",
+        "activity": "inspect",
+        "title": "La limite commune",
+        "objective": "Comparer le calibre au résultat obtenu sur le verre.",
+        "revelation": "Le réglage devra être repensé, mais la lentille n’est pas sans usage.",
+        "commentary": "Elle n’a pas rendu une ruine. Elle a changé la question.",
+        "id": "s5"
+      },
+      {
+        "location": "hall",
+        "activity": "return",
+        "title": "Rendre une explication",
+        "objective": "Présenter à Ket’ek le choix que tu défends.",
+        "revelation": "Ket’ek garde l’intention de la chasseuse dans sa réponse technique.",
+        "commentary": "Elle reprend son verre avec moins de mots tranchants.",
+        "dialogue": [
+          {
+            "speaker": "contact",
+            "text": "Tu veux que je la remercie ?"
+          },
+          {
+            "speaker": "hunter",
+            "text": "De l’avoir rendu, oui. Du réglage changé, tu peux lui parler."
+          },
+          {
+            "speaker": "contact",
+            "text": "Elle devra revenir à mon banc."
+          },
+          {
+            "speaker": "hunter",
+            "text": "Alors vous aurez enfin la même lentille devant les yeux."
+          }
+        ],
+        "id": "s6"
+      }
+    ],
+    "delayedConsequence": "Ket’ek reparlera du polissage à la chasseuse en gardant la fonction ou l’usage restant que tu as défendu.",
+    "failureRecovery": "Après mort ou secours, reprendre à la dernière consignation lors d’un retour sûr ; refaire les actes non consignés de cette sortie.",
+    "reward": {
+      "marks": 30,
+      "recognition": "Ket’ek reconnaît ton engagement dans « La lentille rendue trop nette »."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Usage original du Peuple des Citernes : Ket’ek distingue une intention de restitution de la fonction réelle d’un objet travaillé.",
+      "sourceIds": [
+        "lore-project",
+        "rpg-far-harbor",
+        "rpg-new-vegas"
+      ]
+    },
+    "presentation": {
+      "gesture": "Ket’ek retourne la lentille au lieu de la porter.",
+      "line": "Elle me l’a rendue plus belle. Elle me voit ingrate.",
+      "environmentalCue": "Ket’ek pose une lentille brillante à côté d’un calibre mat."
+    },
+    "actionProfile": "respite",
+    "contact": {
+      "name": "Ket’ek",
+      "role": "Artisane des balises",
+      "visualRole": "artisan"
+    }
+  },
+  {
+    "id": "glass-desert-q05",
+    "regionId": "glass-desert",
+    "number": 5,
+    "title": "Les haltes effacées",
+    "tier": "surface",
+    "arc": {
+      "id": "glass-desert-arc-d",
+      "title": "Les haltes effacées",
+      "chapter": 1,
+      "total": 3
+    },
+    "prerequisites": [],
+    "discovery": {
+      "kind": "trail",
+      "text": "Une encoche effacée subsiste sous la poignée d’un étui disparu."
+    },
+    "premise": "Tesh’ar avait prêté du matériel à un rival qui a masqué ses haltes de retour. Elle soupçonne qu’il cache une prise faite avec ce prêt. Elle te demande de reprendre un étui resté sur cette route ; les adultes qui y chassent feront de la récupération ton propre engagement.",
+    "giver": {
+      "name": "Tesh’ar",
+      "role": "Convoyeuse",
+      "motive": "Reprendre son matériel sans se faire payer avec la prise du rival.",
+      "limitedKnowledge": "Elle connaît l’étui et ses haltes anciennes, pas l’itinéraire du dernier retour."
+    },
+    "estimatedMinutes": [
+      40,
+      60
+    ],
+    "stages": [
+      {
+        "location": "surface",
+        "activity": "inspect",
+        "title": "La halte grattée",
+        "objective": "Examiner la marque effacée sous le premier abri.",
+        "revelation": "Les signes utiles au portage ont été retirés, pas les traces des proies.",
+        "commentary": "Il cachait son retour à quelqu’un qui savait porter.",
+        "id": "s1"
+      },
+      {
+        "location": "upper",
+        "activity": "hunt",
+        "title": "Le premier abri",
+        "objective": "Affronter le Fouisseur des éclats au pied de la halte effacée.",
+        "revelation": "L’adulte utilise la même ombre que les porteurs.",
+        "commentary": "Cette ombre se mérite encore aujourd’hui.",
+        "encounter": {
+          "role": "guard",
+          "count": 1
+        },
+        "id": "s2"
+      },
+      {
+        "location": "upper",
+        "activity": "choose",
+        "title": "Ce que tu poursuis",
+        "objective": "Choisir ce qui te conduit vers l’étui.",
+        "revelation": "Une attache perdue et les appuis du porteur rejoignent le passage profond.",
+        "commentary": "Je peux suivre sa dette sans lui voler sa chasse.",
+        "choices": [
+          {
+            "label": "Suivre l’étui",
+            "nextActivity": "recover",
+            "nextObjective": "Récupérer l’attache détachée de l’étui prêté.",
+            "consequence": "Tu privilégies la restitution demandée par Tesh’ar.",
+            "nextCommentary": "Son matériel a laissé un chemin plus franc que ses marques.",
+            "id": "a",
+            "flag": "glass-desert-q05:a"
+          },
+          {
+            "label": "Suivre le retour chargé",
+            "nextActivity": "inspect",
+            "nextObjective": "Examiner les appuis du porteur sous les marques effacées.",
+            "consequence": "Tu prends aussi la responsabilité de son effort de retour.",
+            "nextCommentary": "Il avait un poids à cacher, pas forcément une prise.",
+            "id": "b",
+            "flag": "glass-desert-q05:b"
+          }
+        ],
+        "id": "s3"
+      },
+      {
+        "location": "deep",
+        "activity": "recover",
+        "title": "Le retrait du prêt",
+        "objective": "Atteindre le retrait où l’étui a été déposé.",
+        "revelation": "Le matériel se trouve derrière deux adultes établis sur les appuis du retour.",
+        "commentary": "Ils ont pris la place où il voulait souffler.",
+        "id": "s4"
+      },
+      {
+        "location": "deep",
+        "activity": "hunt",
+        "title": "Les deux de la halte basse",
+        "objective": "Vaincre les deux Fouisseurs des éclats qui occupent la halte basse.",
+        "revelation": "Les trois prises appartiennent à cette récupération actuelle.",
+        "commentary": "Tesh’ar récupérera son prêt. Ces prises resteront hors de leur dette.",
+        "encounter": {
+          "role": "guard",
+          "count": 2
+        },
+        "id": "s5"
+      },
+      {
+        "location": "upper",
+        "activity": "recover",
+        "title": "L’étui conservé",
+        "objective": "Récupérer l’étui fermé sur son appui de reprise.",
+        "revelation": "L’étui protégeait un équipement rendu démonté, sans trophée caché.",
+        "commentary": "Il ramenait plus délicat qu’une mâchoire.",
+        "id": "s6"
+      },
+      {
+        "location": "hall",
+        "activity": "return",
+        "title": "Le prêt revient sans prise",
+        "objective": "Rendre l’étui à Tesh’ar.",
+        "revelation": "Elle reconnaît son matériel et renvoie la route effacée au problème de restitution.",
+        "commentary": "Sa colère change d’objet quand elle reconnaît l’étui.",
+        "dialogue": [
+          {
+            "speaker": "contact",
+            "text": "Qu’a-t-il voulu me cacher ?"
+          },
+          {
+            "speaker": "hunter",
+            "text": "Le retour de ton matériel démonté. Pas un trophée dedans."
+          },
+          {
+            "speaker": "contact",
+            "text": "Vek’shan connaît les haltes où l’on reprend ces charges."
+          },
+          {
+            "speaker": "hunter",
+            "text": "Je lui demanderai ce qu’il a essayé de préserver."
+          }
+        ],
+        "id": "s7"
+      }
+    ],
+    "delayedConsequence": "Tesh’ar reprend son étui et demande à Vek’shan de situer la dernière pièce du matériel démonté.",
+    "failureRecovery": "Après mort ou secours, reprendre à la dernière consignation lors d’un retour sûr ; refaire les actes non consignés de cette sortie.",
+    "reward": {
+      "marks": 55,
+      "recognition": "Tesh’ar reconnaît ton engagement dans « Les haltes effacées »."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Usage original du Peuple des Citernes : Tesh’ar peut réclamer un prêt sans réclamer les prises faites au cours de sa restitution.",
+      "sourceIds": [
+        "lore-project",
+        "rpg-far-harbor",
+        "rpg-new-vegas"
+      ]
+    },
+    "presentation": {
+      "gesture": "Tesh’ar touche la marque haute, puis montre le sol.",
+      "line": "Il cachait son retour à quelqu’un qui savait porter.",
+      "environmentalCue": "Une encoche effacée subsiste sous la poignée d’un étui disparu."
+    },
+    "actionProfile": "hunt",
+    "contact": {
+      "name": "Tesh’ar",
+      "role": "Convoyeuse",
+      "visualRole": "porter"
+    }
+  },
+  {
+    "id": "glass-desert-q06",
+    "regionId": "glass-desert",
+    "number": 6,
+    "title": "La gourde ne chassera pas pour toi",
+    "tier": "surface",
+    "arc": null,
+    "prerequisites": [],
+    "discovery": {
+      "kind": "trail",
+      "text": "Une gourde cabossée repose intacte au milieu d’un sillon de fouisseur."
+    },
+    "premise": "Zek’en a vu un fouisseur contourner une gourde chaude et s’est vantée trop vite de son avantage. Elle veut maintenant une chasse conduite sans compter sur cette réaction. Le chasseur doit affronter les adultes des deux replis où elle avait préparé son approche.",
+    "giver": {
+      "name": "Zek’en",
+      "role": "Chasseuse",
+      "motive": "Reprendre l’initiative après avoir parlé d’une facilité qu’elle n’avait pas éprouvée.",
+      "limitedKnowledge": "Elle n’a vu qu’un contournement de la gourde par un adulte."
+    },
+    "estimatedMinutes": [
+      45,
+      65
+    ],
+    "stages": [
+      {
+        "location": "surface",
+        "activity": "inspect",
+        "title": "L’objet intact",
+        "objective": "Examiner la gourde au milieu du passage.",
+        "revelation": "La piste la contourne sans révéler ce qui a motivé l’animal.",
+        "commentary": "Un détour ne me doit aucune faiblesse.",
+        "id": "s1"
+      },
+      {
+        "location": "upper",
+        "activity": "hunt",
+        "title": "Sans recette",
+        "objective": "Vaincre le Fouisseur des éclats du premier repli.",
+        "revelation": "L’adulte répond à l’engagement du chasseur sans qu’un objet lui impose son comportement.",
+        "commentary": "Il n’a pas lu la belle histoire de Zek’en.",
+        "encounter": {
+          "role": "guard",
+          "count": 1
+        },
+        "id": "s2"
+      },
+      {
+        "location": "deep",
+        "activity": "recover",
+        "title": "La gourde reprise",
+        "objective": "Récupérer la gourde déplacée au point de préparation profond.",
+        "revelation": "La préparation de Zek’en utilisait aussi un abri latéral utile.",
+        "commentary": "Elle avait une bonne place et l’a attribuée à sa gourde.",
+        "id": "s3"
+      },
+      {
+        "location": "deep",
+        "activity": "choose",
+        "title": "La part de la préparation",
+        "objective": "Choisir ce que tu éprouves avant la seconde rencontre.",
+        "revelation": "L’abri et le passage ouvert offrent deux lectures des mêmes adultes.",
+        "commentary": "Je peux garder un bon geste sans garder sa vantardise.",
+        "choices": [
+          {
+            "label": "Lire l’abri",
+            "nextActivity": "inspect",
+            "nextObjective": "Examiner le retrait choisi pour protéger l’approche.",
+            "consequence": "Tu reconnais la part utile de sa préparation.",
+            "nextCommentary": "Ce retrait avait plus de valeur que son récit.",
+            "id": "a",
+            "flag": "glass-desert-q06:a"
+          },
+          {
+            "label": "Lire la route des proies",
+            "nextActivity": "observe",
+            "nextObjective": "Observer les deux passages des adultes au-delà de l’abri.",
+            "consequence": "Tu privilégies les possibilités des proies.",
+            "nextCommentary": "Je les regarde là où elles choisissent encore.",
+            "id": "b",
+            "flag": "glass-desert-q06:b"
+          }
+        ],
+        "id": "s4"
+      },
+      {
+        "location": "deep",
+        "activity": "observe",
+        "title": "Deux réponses possibles",
+        "objective": "Rejoindre le territoire situé derrière l’abri.",
+        "revelation": "Deux adultes peuvent engager depuis des replis différents.",
+        "commentary": "Aucune gourde ne couvrira ces deux angles.",
+        "id": "s5"
+      },
+      {
+        "location": "deep",
+        "activity": "hunt",
+        "title": "Les deux du fond",
+        "objective": "Vaincre les deux Fouisseurs des éclats du territoire profond.",
+        "revelation": "Les trois adultes ont défendu leurs retraits malgré la préparation vantée par Zek’en.",
+        "commentary": "Trois prises. Toujours aucune recette.",
+        "encounter": {
+          "role": "guard",
+          "count": 2
+        },
+        "id": "s6"
+      },
+      {
+        "location": "hall",
+        "activity": "return",
+        "title": "Rendre la gourde",
+        "objective": "Rapporter à Zek’en l’objet et les prises réellement affrontées.",
+        "revelation": "Zek’en reconnaît que sa bonne place avait précédé sa bonne histoire.",
+        "commentary": "Elle boit avant de me répondre. C’est déjà moins solennel.",
+        "dialogue": [
+          {
+            "speaker": "contact",
+            "text": "Alors, elle leur fait peur ?"
+          },
+          {
+            "speaker": "hunter",
+            "text": "Elle porte encore de l’eau. Moi, j’ai porté les coups."
+          },
+          {
+            "speaker": "contact",
+            "text": "Tu pouvais le dire avec moins de plaisir."
+          },
+          {
+            "speaker": "hunter",
+            "text": "Tu pouvais te vanter après la chasse."
+          }
+        ],
+        "id": "s7"
+      }
+    ],
+    "delayedConsequence": "Zek’en reconnaît ses bons appuis en même temps que la limite du récit qu’elle avait fait de la gourde.",
+    "failureRecovery": "Après mort ou secours, reprendre à la dernière consignation lors d’un retour sûr ; refaire les actes non consignés de cette sortie.",
+    "reward": {
+      "marks": 57,
+      "recognition": "Zek’en reconnaît ton engagement dans « La gourde ne chassera pas pour toi »."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Usage original du Peuple des Citernes : Zek’en peut être contredite par un autre chasseur sans être déclarée indigne pour une vantardise.",
+      "sourceIds": [
+        "lore-project",
+        "rpg-far-harbor",
+        "rpg-new-vegas"
+      ]
+    },
+    "presentation": {
+      "gesture": "Zek’en repousse doucement la gourde du bout du gantelet.",
+      "line": "Un détour ne me doit aucune faiblesse.",
+      "environmentalCue": "Une gourde cabossée repose intacte au milieu d’un sillon de fouisseur."
+    },
+    "actionProfile": "hunt",
+    "contact": {
+      "name": "Zek’en",
+      "role": "Chasseuse",
+      "visualRole": "hunter"
+    }
+  },
+  {
+    "id": "glass-desert-q07",
+    "regionId": "glass-desert",
+    "number": 7,
+    "title": "Le nom sous le sable intact",
+    "tier": "surface",
+    "arc": null,
+    "prerequisites": [],
+    "discovery": {
+      "kind": "witness",
+      "text": "Une plaque retournée protège quelques signes du vent."
+    },
+    "premise": "Isha’ren a reçu une plaque dont un côté porte un nom public et l’autre un message de retour. Elle veut savoir à qui rendre l’objet avant que les deux destinataires ne l’accrochent à leur propre récit.",
+    "giver": {
+      "name": "Isha’ren",
+      "role": "Gardienne des récits",
+      "motive": "Restituer un message sans rendre publique toute la relation qu’il porte.",
+      "limitedKnowledge": "Elle connaît le nom gravé, pas l’accord privé inscrit au revers."
+    },
+    "estimatedMinutes": [
+      25,
+      45
+    ],
+    "stages": [
+      {
+        "location": "hall",
+        "activity": "talk",
+        "title": "Le revers gardé",
+        "objective": "Écouter Isha’ren sur les deux faces de la plaque.",
+        "revelation": "Le revers n’était visible qu’à celui qui reprenait l’objet.",
+        "commentary": "Une face pour les autres. Une pour le retour.",
+        "dialogue": [
+          {
+            "speaker": "contact",
+            "text": "Ils veulent tous deux que je l’expose."
+          },
+          {
+            "speaker": "hunter",
+            "text": "Ont-ils lu la même face ?"
+          },
+          {
+            "speaker": "contact",
+            "text": "Non. L’un refuse de retourner la plaque devant l’autre."
+          },
+          {
+            "speaker": "hunter",
+            "text": "Alors je vais chercher la place où elle devait être reprise."
+          }
+        ],
+        "id": "s1"
+      },
+      {
+        "location": "surface",
+        "activity": "inspect",
+        "title": "La face au vent",
+        "objective": "Examiner l’orientation de l’ancien dépôt.",
+        "revelation": "Le nom public était tourné vers la route, le message vers l’appui.",
+        "commentary": "Le dépôt avait déjà choisi deux regards.",
+        "id": "s2"
+      },
+      {
+        "location": "upper",
+        "activity": "recover",
+        "title": "L’attache personnelle",
+        "objective": "Récupérer l’attache protégée derrière le socle du dépôt.",
+        "revelation": "Elle correspond à un portage individuel plutôt qu’à une exposition au passage.",
+        "commentary": "Quelqu’un devait l’emporter, pas s’arrêter l’admirer.",
+        "id": "s3"
+      },
+      {
+        "location": "upper",
+        "activity": "choose",
+        "title": "Ce que tu rends visible",
+        "objective": "Choisir ce que tu défends pour la restitution.",
+        "revelation": "Le message peut revenir à son destinataire sans imposer une publication.",
+        "commentary": "Je ne suis pas venu gagner leur secret.",
+        "choices": [
+          {
+            "label": "Défendre le retour privé",
+            "nextActivity": "inspect",
+            "nextObjective": "Examiner l’emplacement de reprise caché derrière le socle.",
+            "consequence": "Tu privilégies la destination personnelle du message.",
+            "nextCommentary": "Celui qui revenait savait où mettre la main.",
+            "id": "a",
+            "flag": "glass-desert-q07:a"
+          },
+          {
+            "label": "Séparer les deux faces",
+            "nextActivity": "observe",
+            "nextObjective": "Observer l’orientation qui distingue la face publique du message.",
+            "consequence": "Tu défends une mémoire publique limitée à ce qui lui était destiné.",
+            "nextCommentary": "Il suffit de ne pas faire parler les deux faces à la même foule.",
+            "id": "b",
+            "flag": "glass-desert-q07:b"
+          }
+        ],
+        "id": "s4"
+      },
+      {
+        "location": "surface",
+        "activity": "recover",
+        "title": "La plaque entière",
+        "objective": "Reprendre la plaque sans séparer ses deux faces.",
+        "revelation": "La restitution peut conserver l’objet entier et distinguer ses usages.",
+        "commentary": "Je la rends entière. Leur conversation ne m’appartient pas.",
+        "id": "s5"
+      },
+      {
+        "location": "hall",
+        "activity": "return",
+        "title": "Une face pour chacun",
+        "objective": "Présenter ton choix à Isha’ren.",
+        "revelation": "Elle conserve la distinction entre nom public et message personnel.",
+        "commentary": "Elle retourne la plaque seulement pour la reprendre.",
+        "dialogue": [
+          {
+            "speaker": "contact",
+            "text": "Tu veux cacher un nom ?"
+          },
+          {
+            "speaker": "hunter",
+            "text": "Je veux rendre un message à celui qui devait le lire."
+          },
+          {
+            "speaker": "contact",
+            "text": "Je leur montrerai ce que le dépôt distinguait déjà."
+          },
+          {
+            "speaker": "hunter",
+            "text": "Et je leur laisserai le reste."
+          }
+        ],
+        "id": "s6"
+      }
+    ],
+    "delayedConsequence": "Isha’ren rendra la plaque en gardant la distinction que tu as défendue entre nom public et message personnel.",
+    "failureRecovery": "Après mort ou secours, reprendre à la dernière consignation lors d’un retour sûr ; refaire les actes non consignés de cette sortie.",
+    "reward": {
+      "marks": 45,
+      "recognition": "Isha’ren reconnaît ton engagement dans « Le nom sous le sable intact »."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Usage original du Peuple des Citernes : Isha’ren distingue la mémoire publique d’un message privé sans leur attribuer une règle universelle.",
+      "sourceIds": [
+        "lore-project",
+        "rpg-far-harbor",
+        "rpg-new-vegas"
+      ]
+    },
+    "presentation": {
+      "gesture": "Isha’ren retourne la plaque vers le sol puis attend.",
+      "line": "Ils veulent tous deux que je l’expose.",
+      "environmentalCue": "Une plaque retournée protège quelques signes du vent."
+    },
+    "actionProfile": "respite",
+    "contact": {
+      "name": "Isha’ren",
+      "role": "Gardienne des récits",
+      "visualRole": "archivist"
+    }
+  },
+  {
+    "id": "glass-desert-q08",
+    "regionId": "glass-desert",
+    "number": 8,
+    "title": "Le détour que l’adulte doit prendre",
+    "tier": "surface",
+    "arc": null,
+    "prerequisites": [],
+    "discovery": {
+      "kind": "witness",
+      "text": "Vek’shan garde deux cailloux séparés sur la table du hall."
+    },
+    "premise": "Vek’shan a félicité Sei’va d’avoir interrompu un exercice accompagné. Il veut maintenant éprouver lui-même l’intuition qu’il a encouragée, en confiant au chasseur adulte une chasse sur les deux passages qu’elle avait refusé de réunir.",
+    "giver": {
+      "name": "Vek’shan",
+      "role": "Pisteur du clan",
+      "motive": "Assumer la leçon qu’il a donnée au lieu de demander à l’apprentie de la justifier par une chasse.",
+      "limitedKnowledge": "Il connaît son récit d’exercice, pas les adultes installés au-delà."
+    },
+    "estimatedMinutes": [
+      35,
+      55
+    ],
+    "stages": [
+      {
+        "location": "hall",
+        "activity": "talk",
+        "title": "La leçon engage le maître",
+        "objective": "Entendre Vek’shan sur le détour de Sei’va.",
+        "revelation": "L’apprentie reste au village ; les territoires de chasse concernent le chasseur adulte.",
+        "commentary": "Il a compris qu’une félicitation l’engage aussi.",
+        "dialogue": [
+          {
+            "speaker": "contact",
+            "text": "Je lui ai dit qu’elle avait bien choisi."
+          },
+          {
+            "speaker": "hunter",
+            "text": "Alors pourquoi m’envoyer ?"
+          },
+          {
+            "speaker": "contact",
+            "text": "Parce que je dois savoir ce que ma leçon laisse de côté. Elle n’ira pas là-bas pour me donner raison."
+          },
+          {
+            "speaker": "hunter",
+            "text": "Je ramènerai ma chasse, pas sa note."
+          }
+        ],
+        "id": "s1"
+      },
+      {
+        "location": "upper",
+        "activity": "hunt",
+        "title": "Le passage direct",
+        "objective": "Affronter le Fouisseur des éclats sur l’approche directe.",
+        "revelation": "La voie apparemment courte aboutit au retrait d’un adulte.",
+        "commentary": "Elle n’avait pas à venir chercher cette réponse avec ses mains.",
+        "encounter": {
+          "role": "guard",
+          "count": 1
+        },
+        "id": "s2"
+      },
+      {
+        "location": "deep",
+        "activity": "observe",
+        "title": "Le détour adulte",
+        "objective": "Observer la voie basse qui contourne le premier retrait.",
+        "revelation": "Le détour évite cet adulte mais rejoint le territoire de deux autres.",
+        "commentary": "Un détour change les adversaires. Il ne les efface pas.",
+        "id": "s3"
+      },
+      {
+        "location": "deep",
+        "activity": "choose",
+        "title": "Ce que tu engages",
+        "objective": "Choisir la préparation de la seconde rencontre.",
+        "revelation": "Les deux adultes utilisent un passage partagé entre plusieurs appuis.",
+        "commentary": "Je choisirai ma place sans appeler cela une route sûre.",
+        "choices": [
+          {
+            "label": "Lire le passage partagé",
+            "nextActivity": "inspect",
+            "nextObjective": "Examiner les appuis qui relient les deux retraits.",
+            "consequence": "Tu privilégies la lecture des voies communes.",
+            "nextCommentary": "Ils peuvent se rejoindre plus vite que je ne le croyais.",
+            "id": "a",
+            "flag": "glass-desert-q08:a"
+          },
+          {
+            "label": "Lire les replis séparés",
+            "nextActivity": "observe",
+            "nextObjective": "Observer les deux retraits depuis la voie basse.",
+            "consequence": "Tu privilégies la distinction entre les deux adultes.",
+            "nextCommentary": "Deux places, deux distances à garder en tête.",
+            "id": "b",
+            "flag": "glass-desert-q08:b"
+          }
+        ],
+        "id": "s4"
+      },
+      {
+        "location": "deep",
+        "activity": "inspect",
+        "title": "Le prix du détour",
+        "objective": "Atteindre le territoire des deux adultes par la voie basse.",
+        "revelation": "Le détour offre une autre approche sans offrir de victoire.",
+        "commentary": "Il m’a donné un choix. Pas une promesse.",
+        "id": "s5"
+      },
+      {
+        "location": "deep",
+        "activity": "hunt",
+        "title": "Les deux de la voie basse",
+        "objective": "Vaincre les deux Fouisseurs des éclats de la voie basse.",
+        "revelation": "Le chasseur termine l’épreuve adulte qui manquait à la leçon du guide.",
+        "commentary": "Cette partie de la leçon restera dans mes prises.",
+        "encounter": {
+          "role": "guard",
+          "count": 2
+        },
+        "id": "s6"
+      },
+      {
+        "location": "hall",
+        "activity": "return",
+        "title": "Ne pas lui prêter tes coups",
+        "objective": "Rapporter à Vek’shan ce que le détour change réellement.",
+        "revelation": "Le guide distingue la prudence accompagnée de Sei’va de la chasse accomplie par le chasseur.",
+        "commentary": "Il pourra lui parler sans lui donner ma victoire.",
+        "dialogue": [
+          {
+            "speaker": "contact",
+            "text": "Son détour était-il le bon ?"
+          },
+          {
+            "speaker": "hunter",
+            "text": "Pour arrêter son exercice, oui. Pour chasser, il ouvrait un autre risque."
+          },
+          {
+            "speaker": "contact",
+            "text": "Je lui parlerai de ce choix, pas de tes prises."
+          },
+          {
+            "speaker": "hunter",
+            "text": "Alors nous aurons chacun gardé notre part."
+          }
+        ],
+        "id": "s7"
+      }
+    ],
+    "delayedConsequence": "Vek’shan expliquera à Sei’va ce que son détour changeait dans l’exercice, en gardant tes prises dans ta propre chasse.",
+    "failureRecovery": "Après mort ou secours, reprendre à la dernière consignation lors d’un retour sûr ; refaire les actes non consignés de cette sortie.",
+    "reward": {
+      "marks": 61,
+      "recognition": "Vek’shan reconnaît ton engagement dans « Le détour que l’adulte doit prendre »."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Usage original du Peuple des Citernes : Vek’shan assume une épreuve d’adulte sans transformer l’exercice accompagné de Sei’va en chasse initiatique.",
+      "sourceIds": [
+        "lore-project",
+        "rpg-far-harbor",
+        "rpg-new-vegas"
+      ]
+    },
+    "presentation": {
+      "gesture": "Vek’shan écarte les deux cailloux qui représentent les voies de l’exercice.",
+      "line": "Je lui ai dit qu’elle avait bien choisi.",
+      "environmentalCue": "Vek’shan garde deux cailloux séparés sur la table du hall."
+    },
+    "actionProfile": "hunt",
+    "contact": {
+      "name": "Vek’shan",
+      "role": "Pisteur du clan",
+      "visualRole": "guide"
+    }
+  },
+  {
+    "id": "glass-desert-q09",
+    "regionId": "glass-desert",
+    "number": 9,
+    "title": "Le battement au fond des citernes",
+    "tier": "depths",
+    "arc": {
+      "id": "glass-desert-arc-b",
+      "title": "Le battement des citernes",
+      "chapter": 1,
+      "total": 3
+    },
+    "prerequisites": [],
+    "discovery": {
+      "kind": "trail",
+      "text": "Des coups sourds traversent la paroi sous la place des citernes."
+    },
+    "premise": "Ket’len a répondu au battement des profondeurs comme à un défi. Il a trouvé un territoire occupé et en est revenu sans sa plaque de veille. Il te demande de reprendre l’objet, mais tient surtout à savoir si tu accepteras la chasse qu’il a quittée.",
+    "giver": {
+      "name": "Ket’len",
+      "role": "Veilleur",
+      "motive": "Retrouver sa plaque et faire répondre un autre chasseur au territoire qu’il a rencontré.",
+      "limitedKnowledge": "Il n’a vu que le premier adulte avant de remonter."
+    },
+    "estimatedMinutes": [
+      40,
+      60
+    ],
+    "stages": [
+      {
+        "location": "upper",
+        "activity": "observe",
+        "title": "Le battement continu",
+        "objective": "Observer la paroi qui transmet les coups depuis le niveau inférieur.",
+        "revelation": "Plusieurs mouvements peuvent alimenter la vibration sans rythmer une volonté unique.",
+        "commentary": "Je n’ai pas reçu de défi de la pierre. Je peux quand même accepter la chasse.",
+        "id": "s1"
+      },
+      {
+        "location": "deep",
+        "activity": "hunt",
+        "title": "Le premier répondant",
+        "objective": "Affronter le Fouisseur des éclats de l’entrée profonde.",
+        "revelation": "Le premier adulte tient la place que Ket’len a quittée.",
+        "commentary": "La plaque était derrière une vraie mâchoire.",
+        "encounter": {
+          "role": "guard",
+          "count": 1
+        },
+        "id": "s2"
+      },
+      {
+        "location": "deep",
+        "activity": "recover",
+        "title": "La plaque de veille",
+        "objective": "Récupérer la plaque laissée près de l’ancien conduit.",
+        "revelation": "Une partie du battement vient du support de réglage frappé par les mouvements.",
+        "commentary": "Le métal répétait les coups qu’on lui donnait.",
+        "id": "s3"
+      },
+      {
+        "location": "deep",
+        "activity": "choose",
+        "title": "Finir le territoire",
+        "objective": "Choisir ce qui te guide vers les deux adultes restants.",
+        "revelation": "Le support ancien et les traces basses convergent vers le même seuil.",
+        "commentary": "La plaque est reprise. Ma chasse n’est pas finie.",
+        "choices": [
+          {
+            "label": "Suivre les passages bas",
+            "nextActivity": "observe",
+            "nextObjective": "Observer les passages qui alimentent le seuil profond.",
+            "consequence": "Tu poursuis les proies depuis leurs mouvements.",
+            "nextCommentary": "Je préfère les voir que les entendre compter.",
+            "id": "a",
+            "flag": "glass-desert-q09:a"
+          },
+          {
+            "label": "Lire le support du battement",
+            "nextActivity": "inspect",
+            "nextObjective": "Examiner le support ancien au départ du seuil.",
+            "consequence": "Tu rapporteras aussi le dispositif à Ket’ek.",
+            "nextCommentary": "L’atelier saura pourquoi ce métal rend si bien les coups.",
+            "id": "b",
+            "flag": "glass-desert-q09:b"
+          }
+        ],
+        "id": "s4"
+      },
+      {
+        "location": "deep",
+        "activity": "observe",
+        "title": "Les deux du seuil",
+        "objective": "Atteindre le seuil qui relie les autres retraits.",
+        "revelation": "Deux adultes défendent les passages autour du réglage ancien.",
+        "commentary": "Ils ont trouvé leur place autour d’un vieil ouvrage.",
+        "id": "s5"
+      },
+      {
+        "location": "upper",
+        "activity": "hunt",
+        "title": "Le seuil occupé",
+        "objective": "Vaincre les deux Fouisseurs des éclats des passages du seuil.",
+        "revelation": "Le chasseur complète la chasse sans attribuer le battement à un appel intentionnel.",
+        "commentary": "Trois prises. La pierre pourra continuer de battre sans moi.",
+        "encounter": {
+          "role": "guard",
+          "count": 2
+        },
+        "id": "s6"
+      },
+      {
+        "location": "hall",
+        "activity": "return",
+        "title": "Rendre le métal, garder les prises",
+        "objective": "Remettre la plaque à Ket’len.",
+        "revelation": "Il reconnaît sa plaque et le droit du chasseur à ses prises présentes.",
+        "commentary": "Il me laisse les coups que son métal répétait.",
+        "dialogue": [
+          {
+            "speaker": "contact",
+            "text": "Le fond t’a répondu ?"
+          },
+          {
+            "speaker": "hunter",
+            "text": "Avec trois adultes. Le reste venait de ton métal et du support."
+          },
+          {
+            "speaker": "contact",
+            "text": "Ket’ek voudra connaître ce réglage."
+          },
+          {
+            "speaker": "hunter",
+            "text": "Je lui porterai la question. Tes battements n’ont plus besoin d’un défi."
+          }
+        ],
+        "id": "s7"
+      }
+    ],
+    "delayedConsequence": "Ket’len reprend sa plaque et laisse Ket’ek répondre du réglage qui renvoyait les battements.",
+    "failureRecovery": "Après mort ou secours, reprendre à la dernière consignation lors d’un retour sûr ; refaire les actes non consignés de cette sortie.",
+    "reward": {
+      "marks": 63,
+      "recognition": "Ket’len reconnaît ton engagement dans « Le battement au fond des citernes »."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Usage original du Peuple des Citernes : Ket’len peut céder une chasse interrompue sans lui prêter un appel rituel de la faune.",
+      "sourceIds": [
+        "lore-project",
+        "rpg-far-harbor",
+        "rpg-new-vegas"
+      ]
+    },
+    "presentation": {
+      "gesture": "Ket’len retire sa lame de la paroi avant d’écouter.",
+      "line": "Je n’ai pas reçu de défi de la pierre. Je peux quand même accepter la chasse.",
+      "environmentalCue": "Des coups sourds traversent la paroi sous la place des citernes."
+    },
+    "actionProfile": "hunt",
+    "contact": {
+      "name": "Ket’len",
+      "role": "Veilleur",
+      "visualRole": "guard"
+    }
+  },
+  {
+    "id": "glass-desert-q10",
+    "regionId": "glass-desert",
+    "number": 10,
+    "title": "Le seuil de la citerne",
+    "tier": "depths",
+    "arc": {
+      "id": "glass-desert-arc-b",
+      "title": "Le battement des citernes",
+      "chapter": 2,
+      "total": 3
+    },
+    "prerequisites": [
+      "glass-desert-q09"
+    ],
+    "discovery": {
+      "kind": "witness",
+      "text": "Ket’ek présente au hall le logement vide de la pièce du seuil."
+    },
+    "premise": "Ket’ek avait prêté un ancien réglage à une chasseuse qui voulait garder une possibilité de retour. Des adultes se sont établis sur ses deux côtés. Tu dois reprendre la pièce démontable et mener ta chasse sur les abords du seuil.",
+    "giver": {
+      "name": "Ket’ek",
+      "role": "Artisane des balises",
+      "motive": "Reprendre une pièce d’atelier dont le récit est devenu celui d’un piège parfait.",
+      "limitedKnowledge": "Elle connaît le réglage prévu, pas l’usage qu’en a fait Zek’en."
+    },
+    "estimatedMinutes": [
+      45,
+      65
+    ],
+    "stages": [
+      {
+        "location": "hall",
+        "activity": "talk",
+        "title": "Un passage, pas une cage",
+        "objective": "Écouter Ket’ek sur le réglage ancien.",
+        "revelation": "Le dispositif gardait un appui sec ; il n’enfermait pas les proies.",
+        "commentary": "On avait fait d’un bon retour une victoire mécanique.",
+        "dialogue": [
+          {
+            "speaker": "contact",
+            "text": "Ils racontent que j’avais enfermé les bêtes."
+          },
+          {
+            "speaker": "hunter",
+            "text": "Tu avais fait quoi ?"
+          },
+          {
+            "speaker": "contact",
+            "text": "Gardé un appui pour rentrer. Zek’en devait encore chasser."
+          },
+          {
+            "speaker": "hunter",
+            "text": "Je reprendrai la pièce sans te demander qu’elle tue pour moi."
+          }
+        ],
+        "id": "s1"
+      },
+      {
+        "location": "upper",
+        "activity": "hunt",
+        "title": "Le côté du retour",
+        "objective": "Vaincre le Fouisseur des éclats sur le premier côté du seuil.",
+        "revelation": "L’appui de retour peut lui-même devenir le territoire d’une proie.",
+        "commentary": "Le bon appui n’appartient pas au chasseur qui l’a nommé.",
+        "encounter": {
+          "role": "guard",
+          "count": 1
+        },
+        "id": "s2"
+      },
+      {
+        "location": "deep",
+        "activity": "inspect",
+        "title": "La portée du réglage",
+        "objective": "Examiner le logement accessible de la pièce.",
+        "revelation": "La pièce déposée hors du débit reste accessible dans son logement latéral.",
+        "commentary": "Je reprends du métal. Je ne commande pas l’eau.",
+        "id": "s3"
+      },
+      {
+        "location": "deep",
+        "activity": "recover",
+        "title": "La pièce démontable",
+        "objective": "Récupérer la pièce laissée hors de la conduite active.",
+        "revelation": "Zek’en l’avait déposée après son dernier retour.",
+        "commentary": "Elle l’a retirée après avoir fini, pas avant de fuir.",
+        "id": "s4"
+      },
+      {
+        "location": "deep",
+        "activity": "choose",
+        "title": "L’autre côté",
+        "objective": "Choisir la lecture de l’engagement au-delà du seuil.",
+        "revelation": "Deux adultes se tiennent sur le versant que le réglage ne couvrait pas.",
+        "commentary": "Je vais voir la moitié que leur histoire oubliait.",
+        "choices": [
+          {
+            "label": "Lire la sortie des proies",
+            "nextActivity": "observe",
+            "nextObjective": "Observer les retraits restés accessibles aux adultes.",
+            "consequence": "Tu privilégies les options laissées aux proies.",
+            "nextCommentary": "Ils n’étaient pas pris. Ils avaient de quoi répondre.",
+            "id": "a",
+            "flag": "glass-desert-q10:a"
+          },
+          {
+            "label": "Lire le retour de Zek’en",
+            "nextActivity": "inspect",
+            "nextObjective": "Examiner les appuis du retour derrière le logement démonté.",
+            "consequence": "Tu privilégies la responsabilité de la chasseuse après ses coups.",
+            "nextCommentary": "Elle avait préparé le chemin de ses propres jambes.",
+            "id": "b",
+            "flag": "glass-desert-q10:b"
+          }
+        ],
+        "id": "s5"
+      },
+      {
+        "location": "deep",
+        "activity": "observe",
+        "title": "La moitié ouverte",
+        "objective": "Atteindre les retraits de l’autre versant.",
+        "revelation": "Les deux adultes disposent de plusieurs angles d’engagement.",
+        "commentary": "Ce n’est pas une cage. Je le vois assez bien maintenant.",
+        "id": "s6"
+      },
+      {
+        "location": "deep",
+        "activity": "hunt",
+        "title": "Les deux au-delà du seuil",
+        "objective": "Vaincre les deux Fouisseurs des éclats sur l’autre versant.",
+        "revelation": "La chasse exige des coups actuels malgré l’existence du vieux dispositif.",
+        "commentary": "La pièce ne pèsera rien à côté de ces deux réponses.",
+        "encounter": {
+          "role": "guard",
+          "count": 2
+        },
+        "id": "s7"
+      },
+      {
+        "location": "hall",
+        "activity": "return",
+        "title": "La pièce rendue à sa fonction",
+        "objective": "Rendre la pièce à Ket’ek.",
+        "revelation": "Elle propose que Zek’en réponde elle-même de sa chasse passée.",
+        "commentary": "Elle ne réclame toujours aucun de mes trophées.",
+        "dialogue": [
+          {
+            "speaker": "contact",
+            "text": "Tu as vu ma cage ?"
+          },
+          {
+            "speaker": "hunter",
+            "text": "J’ai vu un appui. Les adultes avaient leurs sorties."
+          },
+          {
+            "speaker": "contact",
+            "text": "Va le dire à Zek’en. Elle finira peut-être sa propre histoire."
+          },
+          {
+            "speaker": "hunter",
+            "text": "Je l’écouterai avant de lui donner la mienne."
+          }
+        ],
+        "id": "s8"
+      }
+    ],
+    "delayedConsequence": "Ket’ek garde la pièce rendue et demande à Zek’en de raconter elle-même sa chasse au seuil.",
+    "failureRecovery": "Après mort ou secours, reprendre à la dernière consignation lors d’un retour sûr ; refaire les actes non consignés de cette sortie.",
+    "reward": {
+      "marks": 65,
+      "recognition": "Ket’ek reconnaît ton engagement dans « Le seuil de la citerne »."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Usage original du Peuple des Citernes : Ket’ek refuse qu’un outil de retour s’attribue les victoires d’une chasseuse.",
+      "sourceIds": [
+        "lore-project",
+        "rpg-far-harbor",
+        "rpg-new-vegas"
+      ]
+    },
+    "presentation": {
+      "gesture": "Ket’ek aligne la cale avec son gantelet chargé.",
+      "line": "Ils racontent que j’avais enfermé les bêtes.",
+      "environmentalCue": "Ket’ek présente au hall le logement vide de la pièce du seuil."
+    },
+    "actionProfile": "hunt",
+    "contact": {
+      "name": "Ket’ek",
+      "role": "Artisane des balises",
+      "visualRole": "artisan"
+    }
+  },
+  {
+    "id": "glass-desert-q11",
+    "regionId": "glass-desert",
+    "number": 11,
+    "title": "Ce qui franchit le seuil",
+    "tier": "depths",
+    "arc": {
+      "id": "glass-desert-arc-b",
+      "title": "Le battement des citernes",
+      "chapter": 3,
+      "total": 3
+    },
+    "prerequisites": [
+      "glass-desert-q10"
+    ],
+    "discovery": {
+      "kind": "witness",
+      "text": "Zek’en tient au hall la pièce démontée sans la présenter comme une arme."
+    },
+    "premise": "Zek’en admet avoir laissé le récit d’un piège parfait grandir autour de sa chasse. Elle veut que le chasseur termine une nouvelle sortie sur les abords du seuil, puis lui dise quelle part de préparation mérite d’être racontée.",
+    "giver": {
+      "name": "Zek’en",
+      "role": "Chasseuse",
+      "motive": "Reprendre la parole sur sa chasse sans nier ce qu’un outil avait rendu possible.",
+      "limitedKnowledge": "Elle connaît ses anciens appuis, pas les adultes présents dans les retraits voisins."
+    },
+    "estimatedMinutes": [
+      50,
+      70
+    ],
+    "stages": [
+      {
+        "location": "hall",
+        "activity": "talk",
+        "title": "La chasse que tu n’as pas racontée",
+        "objective": "Écouter Zek’en sur le seuil.",
+        "revelation": "Elle avait chassé des adultes capables de franchir la limite du réglage.",
+        "commentary": "Elle n’avait pas besoin de les enfermer dans son récit.",
+        "dialogue": [
+          {
+            "speaker": "contact",
+            "text": "On aime mieux une cage parfaite qu’une sortie préparée."
+          },
+          {
+            "speaker": "hunter",
+            "text": "Tu les as laissés aimer."
+          },
+          {
+            "speaker": "contact",
+            "text": "Oui. Maintenant, je préfère savoir ce que tu y affronteras."
+          },
+          {
+            "speaker": "hunter",
+            "text": "Tu auras mon récit après mes coups."
+          }
+        ],
+        "id": "s1"
+      },
+      {
+        "location": "upper",
+        "activity": "hunt",
+        "title": "Les deux du bord",
+        "objective": "Vaincre les deux Fouisseurs des éclats sur les abords du seuil.",
+        "revelation": "Les premiers adultes occupent des positions ouvertes sur le retour.",
+        "commentary": "Le bord ne leur a pas retiré leurs mâchoires.",
+        "encounter": {
+          "role": "guard",
+          "count": 2
+        },
+        "id": "s2"
+      },
+      {
+        "location": "deep",
+        "activity": "observe",
+        "title": "L’issue gardée",
+        "objective": "Observer la voie de retrait que Zek’en avait conservée.",
+        "revelation": "La préparation offrait un retour au chasseur et laissait aussi une issue aux proies.",
+        "commentary": "Un bon retour n’exige pas de leur enlever toutes les sorties.",
+        "id": "s3"
+      },
+      {
+        "location": "deep",
+        "activity": "choose",
+        "title": "Ce que tu retiens de sa préparation",
+        "objective": "Choisir la part de son ancien geste que tu veux rapporter.",
+        "revelation": "La sortie et le repère personnel témoignent de décisions différentes.",
+        "commentary": "Je peux reconnaître son travail sans lui prêter mes coups.",
+        "choices": [
+          {
+            "label": "Garder la sortie dans le récit",
+            "nextActivity": "inspect",
+            "nextObjective": "Examiner l’appui qui permettait de quitter le seuil.",
+            "consequence": "Tu reconnais une préparation concrète du retour.",
+            "nextCommentary": "Cette place mérite son nom dans l’histoire.",
+            "id": "a",
+            "flag": "glass-desert-q11:a"
+          },
+          {
+            "label": "Reprendre le signe de chasse",
+            "nextActivity": "recover",
+            "nextObjective": "Récupérer le signe laissé sur la voie du dernier adulte.",
+            "consequence": "Tu reconnais son engagement personnel sans reprendre sa vantardise.",
+            "nextCommentary": "Elle avait laissé de quoi dire : j’y suis allée.",
+            "id": "b",
+            "flag": "glass-desert-q11:b"
+          }
+        ],
+        "id": "s4"
+      },
+      {
+        "location": "deep",
+        "activity": "inspect",
+        "title": "Au-delà de l’ancienne limite",
+        "objective": "Atteindre le retrait que le réglage n’atteignait pas.",
+        "revelation": "Un adulte solitaire tient une place hors de l’ancien dispositif.",
+        "commentary": "Le dernier n’a jamais eu besoin de franchir leur cage imaginaire.",
+        "id": "s5"
+      },
+      {
+        "location": "deep",
+        "activity": "hunt",
+        "title": "La prise hors du récit",
+        "objective": "Affronter le Fouisseur des éclats du retrait extérieur.",
+        "revelation": "Le chasseur termine une chasse actuelle sur les deux côtés du seuil.",
+        "commentary": "Ce troisième corps ferme ma sortie, pas sa vieille histoire.",
+        "encounter": {
+          "role": "guard",
+          "count": 1
+        },
+        "id": "s6"
+      },
+      {
+        "location": "hall",
+        "activity": "return",
+        "title": "La part préparée",
+        "objective": "Présenter à Zek’en ce que tu as choisi de reconnaître.",
+        "revelation": "Elle reconnaît tes prises et accepte de raconter son appui sans cage inventée.",
+        "commentary": "Elle reprend enfin ses propres mots.",
+        "dialogue": [
+          {
+            "speaker": "contact",
+            "text": "Tu enlèverais quoi à mon récit ?"
+          },
+          {
+            "speaker": "hunter",
+            "text": "Ce qui retirait aux bêtes la possibilité de te vaincre."
+          },
+          {
+            "speaker": "contact",
+            "text": "Et tu laisserais mon retour préparé ?"
+          },
+          {
+            "speaker": "hunter",
+            "text": "Il fallait encore savoir rentrer. Garde cette part."
+          }
+        ],
+        "id": "s7"
+      }
+    ],
+    "delayedConsequence": "Zek’en reparlera de son appui de retour en laissant aux adultes affrontés leurs possibilités de réponse.",
+    "failureRecovery": "Après mort ou secours, reprendre à la dernière consignation lors d’un retour sûr ; refaire les actes non consignés de cette sortie.",
+    "reward": {
+      "marks": 67,
+      "recognition": "Zek’en reconnaît ton engagement dans « Ce qui franchit le seuil »."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Usage original du Peuple des Citernes : Zek’en peut corriger une vantardise sans perdre le mérite de sa préparation réelle.",
+      "sourceIds": [
+        "lore-project",
+        "rpg-far-harbor",
+        "rpg-new-vegas"
+      ]
+    },
+    "presentation": {
+      "gesture": "Zek’en ouvre la main de l’autre côté du seuil imaginé.",
+      "line": "On aime mieux une cage parfaite qu’une sortie préparée.",
+      "environmentalCue": "Zek’en tient au hall la pièce démontée sans la présenter comme une arme."
+    },
+    "actionProfile": "hunt",
+    "contact": {
+      "name": "Zek’en",
+      "role": "Chasseuse",
+      "visualRole": "hunter"
+    }
+  },
+  {
+    "id": "glass-desert-q12",
+    "regionId": "glass-desert",
+    "number": 12,
+    "title": "Le verre qui voit faux",
+    "tier": "depths",
+    "arc": {
+      "id": "glass-desert-arc-c",
+      "title": "Le verre emprunté",
+      "chapter": 2,
+      "total": 3
+    },
+    "prerequisites": [
+      "glass-desert-q04"
+    ],
+    "discovery": {
+      "kind": "trail",
+      "text": "La lentille déposée double un rebord à l’entrée du passage."
+    },
+    "premise": "La lentille reprise à Ket’ek demeure utilisable dans certains angles et dangereusement trompeuse dans d’autres. Zek’en veut en éprouver les limites au cours d’une vraie chasse : tu confronteras ses images aux distances que les adultes t’obligeront à tenir.",
+    "giver": {
+      "name": "Zek’en",
+      "role": "Chasseuse",
+      "motive": "Remplacer sa confiance vague dans l’outil par une expérience de chasse située.",
+      "limitedKnowledge": "Elle connaît le défaut observé, pas tous les effets du terrain profond."
+    },
+    "estimatedMinutes": [
+      35,
+      55
+    ],
+    "stages": [
+      {
+        "location": "upper",
+        "activity": "observe",
+        "title": "Le bord doublé",
+        "objective": "Observer le rebord à travers l’installation déposée.",
+        "revelation": "Le double contour déplace l’impression de distance.",
+        "commentary": "Ce verre me propose un pas que le sol ne me doit pas.",
+        "id": "s1"
+      },
+      {
+        "location": "upper",
+        "activity": "hunt",
+        "title": "Sans emprunter sa distance",
+        "objective": "Affronter le Fouisseur des éclats du premier passage.",
+        "revelation": "La première rencontre donne une distance réellement engagée par le chasseur.",
+        "commentary": "La distance a cessé d’être une image quand il a chargé.",
+        "encounter": {
+          "role": "guard",
+          "count": 1
+        },
+        "id": "s2"
+      },
+      {
+        "location": "deep",
+        "activity": "inspect",
+        "title": "La marque du terrain",
+        "objective": "Examiner le rebord depuis le point où la première distance devient lisible.",
+        "revelation": "Le repère physique ne correspond pas au double contour du verre.",
+        "commentary": "Je garderai cette pierre dans mon regard.",
+        "id": "s3"
+      },
+      {
+        "location": "deep",
+        "activity": "choose",
+        "title": "L’appui de confiance",
+        "objective": "Choisir ce que tu privilégies avant les deux autres adultes.",
+        "revelation": "Un repère de terrain et un angle direct donnent deux préparations possibles.",
+        "commentary": "Je n’ai pas besoin de jeter tout le verre pour garder mes yeux.",
+        "choices": [
+          {
+            "label": "Garder le repère matériel",
+            "nextActivity": "recover",
+            "nextObjective": "Récupérer le repère laissé hors du double contour.",
+            "consequence": "Tu privilégies un point de comparaison tangible.",
+            "nextCommentary": "Cette pièce ne changera pas de place avec mon angle.",
+            "id": "a",
+            "flag": "glass-desert-q12:a"
+          },
+          {
+            "label": "Garder la vue directe",
+            "nextActivity": "observe",
+            "nextObjective": "Observer les retraits depuis un point non couvert par le verre.",
+            "consequence": "Tu privilégies une lecture directe des approches.",
+            "nextCommentary": "Je préfère une vue courte qui ne me ment pas sur sa portée.",
+            "id": "b",
+            "flag": "glass-desert-q12:b"
+          }
+        ],
+        "id": "s4"
+      },
+      {
+        "location": "deep",
+        "activity": "observe",
+        "title": "La distance choisie",
+        "objective": "Atteindre l’approche des deux adultes du fond.",
+        "revelation": "Le terrain offre des angles différents, sans rendre les proies prévisibles.",
+        "commentary": "J’ai choisi ma mesure. Il reste à tenir mes coups.",
+        "id": "s5"
+      },
+      {
+        "location": "deep",
+        "activity": "hunt",
+        "title": "Deux corps à leur distance",
+        "objective": "Vaincre les deux Fouisseurs des éclats du fond.",
+        "revelation": "Les deux dernières prises donnent une distance vécue à comparer au double contour du verre.",
+        "commentary": "Trois prises n’ont pas réparé le verre. Elles m’ont appris où le quitter.",
+        "encounter": {
+          "role": "guard",
+          "count": 2
+        },
+        "id": "s6"
+      },
+      {
+        "location": "upper",
+        "activity": "recover",
+        "title": "La lentille reprise",
+        "objective": "Reprendre la lentille déposée pour la rendre à l’atelier.",
+        "revelation": "Ses limites peuvent être décrites sans la déclarer entièrement inutile.",
+        "commentary": "Je peux lui rendre une limite au lieu d’un reproche.",
+        "id": "s7"
+      },
+      {
+        "location": "hall",
+        "activity": "return",
+        "title": "Savoir quand quitter l’image",
+        "objective": "Rapporter à Zek’en les distances réellement éprouvées.",
+        "revelation": "Elle propose une dernière mise à l’épreuve dans le territoire Élite du miroir.",
+        "commentary": "Elle n’appelle plus le verre un second regard infaillible.",
+        "dialogue": [
+          {
+            "speaker": "contact",
+            "text": "Tu lui ferais encore confiance ?"
+          },
+          {
+            "speaker": "hunter",
+            "text": "À certains angles. Jamais à la place du terrain."
+          },
+          {
+            "speaker": "contact",
+            "text": "Le miroir de la crête te donnera moins de repères."
+          },
+          {
+            "speaker": "hunter",
+            "text": "Alors j’y choisirai ce que je cesse de regarder."
+          }
+        ],
+        "id": "s8"
+      }
+    ],
+    "delayedConsequence": "Zek’en te propose d’éprouver cette limite sur la crête où le vieux miroir garde moins de repères.",
+    "failureRecovery": "Après mort ou secours, reprendre à la dernière consignation lors d’un retour sûr ; refaire les actes non consignés de cette sortie.",
+    "reward": {
+      "marks": 69,
+      "recognition": "Zek’en reconnaît ton engagement dans « Le verre qui voit faux »."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Usage original du Peuple des Citernes : l’usage d’un biomasque ou d’un verre ne remplace pas la décision du chasseur devant sa proie.",
+      "sourceIds": [
+        "lore-project",
+        "rpg-far-harbor",
+        "rpg-new-vegas"
+      ]
+    },
+    "presentation": {
+      "gesture": "Zek’en incline la visière puis regarde l’arête de côté.",
+      "line": "Ce verre me propose un pas que le sol ne me doit pas.",
+      "environmentalCue": "La lentille déposée double un rebord à l’entrée du passage."
+    },
+    "actionProfile": "hunt",
+    "contact": {
+      "name": "Zek’en",
+      "role": "Chasseuse",
+      "visualRole": "hunter"
+    }
+  },
+  {
+    "id": "glass-desert-q13",
+    "regionId": "glass-desert",
+    "number": 13,
+    "title": "La halte retournée",
+    "tier": "depths",
+    "arc": {
+      "id": "glass-desert-arc-d",
+      "title": "Les haltes effacées",
+      "chapter": 2,
+      "total": 3
+    },
+    "prerequisites": [
+      "glass-desert-q05"
+    ],
+    "discovery": {
+      "kind": "trail",
+      "text": "Une marque de retour est tournée vers la voie quittant les profondeurs."
+    },
+    "premise": "L’étui rendu à Tesh’ar contenait du matériel démonté. Vek’shan connaît le second dépôt où son emprunteur voulait finir la restitution. Trois adultes ont repris les abris ; la dernière pièce du prêt doit revenir sans être confondue avec les prises du chasseur.",
+    "giver": {
+      "name": "Vek’shan",
+      "role": "Pisteur du clan",
+      "motive": "Faire aboutir une restitution qui s’est interrompue sans exposer l’emprunteur à une accusation facile.",
+      "limitedKnowledge": "Il sait où le dépôt était prévu, pas si toute la charge y est parvenue."
+    },
+    "estimatedMinutes": [
+      40,
+      60
+    ],
+    "stages": [
+      {
+        "location": "upper",
+        "activity": "inspect",
+        "title": "Le signe vers la sortie",
+        "objective": "Examiner l’orientation de la halte retournée.",
+        "revelation": "Le signe guidait une remontée chargée plutôt qu’une poursuite.",
+        "commentary": "Il avait préparé son retour avant de cacher sa route.",
+        "id": "s1"
+      },
+      {
+        "location": "deep",
+        "activity": "hunt",
+        "title": "Les deux de l’abri démonté",
+        "objective": "Vaincre les deux Fouisseurs des éclats dans l’abri du second dépôt.",
+        "revelation": "Les adultes occupent les retraits qui permettaient de poser une charge fragile.",
+        "commentary": "Le prêt n’a gardé aucune place libre pour moi.",
+        "encounter": {
+          "role": "guard",
+          "count": 2
+        },
+        "id": "s2"
+      },
+      {
+        "location": "deep",
+        "activity": "recover",
+        "title": "La pièce séparée",
+        "objective": "Récupérer la dernière pièce d’équipement laissée à l’écart de l’étui.",
+        "revelation": "La pièce avait été protégée pour éviter qu’elle raye le reste du prêt.",
+        "commentary": "Il l’avait séparée pour la garder entière.",
+        "id": "s3"
+      },
+      {
+        "location": "deep",
+        "activity": "choose",
+        "title": "Rendre sans s’approprier",
+        "objective": "Choisir ce que tu fais du trajet du rival.",
+        "revelation": "La halte peut être décrite sans exposer toute sa route de chasse.",
+        "commentary": "Tesh’ar a droit à sa pièce. Pas forcément à toutes ses approches.",
+        "choices": [
+          {
+            "label": "Décrire la restitution",
+            "nextActivity": "inspect",
+            "nextObjective": "Examiner les appuis liés au seul dépôt de la pièce.",
+            "consequence": "Tu limites ton récit à la restitution du prêt.",
+            "nextCommentary": "Le poids posé ici suffit à leur conversation.",
+            "id": "a",
+            "flag": "glass-desert-q13:a"
+          },
+          {
+            "label": "Décrire le retour entier",
+            "nextActivity": "observe",
+            "nextObjective": "Observer les voies qui relient les deux haltes de portage.",
+            "consequence": "Tu assumes de révéler le trajet de retour utilisé.",
+            "nextCommentary": "Il devra répondre de cette route comme de son emprunt.",
+            "id": "b",
+            "flag": "glass-desert-q13:b"
+          }
+        ],
+        "id": "s4"
+      },
+      {
+        "location": "upper",
+        "activity": "inspect",
+        "title": "Le dernier abri",
+        "objective": "Atteindre le dernier abri de remontée de la charge.",
+        "revelation": "Un solitaire utilise l’ombre au-dessus du dépôt.",
+        "commentary": "La pièce tient dans une main. Ma sortie demande encore les deux.",
+        "id": "s5"
+      },
+      {
+        "location": "upper",
+        "activity": "hunt",
+        "title": "Le détenteur de l’ombre",
+        "objective": "Affronter le Fouisseur des éclats de l’abri supérieur.",
+        "revelation": "La troisième prise termine la reprise du matériel.",
+        "commentary": "Sa dette est dans ma sangle. Ma prise est devant moi.",
+        "encounter": {
+          "role": "guard",
+          "count": 1
+        },
+        "id": "s6"
+      },
+      {
+        "location": "hall",
+        "activity": "return",
+        "title": "La pièce revient entière",
+        "objective": "Remettre à Vek’shan la pièce destinée à Tesh’ar.",
+        "revelation": "Il annonce que le dernier dépôt de restitution convenu se trouve sur la route Élite.",
+        "commentary": "Il me donne le terme du prêt, pas le droit de le garder.",
+        "dialogue": [
+          {
+            "speaker": "contact",
+            "text": "Elle est rayée ?"
+          },
+          {
+            "speaker": "hunter",
+            "text": "Moins que ceux qui l’ont portée."
+          },
+          {
+            "speaker": "contact",
+            "text": "Tesh’ar avait promis de la reprendre au dernier dépôt."
+          },
+          {
+            "speaker": "hunter",
+            "text": "Alors elle devra aussi entendre le prix de ce détour."
+          }
+        ],
+        "id": "s7"
+      }
+    ],
+    "delayedConsequence": "Tesh’ar recevra sa dernière pièce avec la limite de récit que tu as choisie pour la route du rival.",
+    "failureRecovery": "Après mort ou secours, reprendre à la dernière consignation lors d’un retour sûr ; refaire les actes non consignés de cette sortie.",
+    "reward": {
+      "marks": 71,
+      "recognition": "Vek’shan reconnaît ton engagement dans « La halte retournée »."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Usage original du Peuple des Citernes : un prêt peut exiger une restitution sans livrer toute la méthode de son emprunteur.",
+      "sourceIds": [
+        "lore-project",
+        "rpg-far-harbor",
+        "rpg-new-vegas"
+      ]
+    },
+    "presentation": {
+      "gesture": "Vek’shan tourne son poignet vers son épaule.",
+      "line": "Il avait préparé son retour avant de cacher sa route.",
+      "environmentalCue": "Une marque de retour est tournée vers la voie quittant les profondeurs."
+    },
+    "actionProfile": "hunt",
+    "contact": {
+      "name": "Vek’shan",
+      "role": "Pisteur du clan",
+      "visualRole": "guide"
+    }
+  },
+  {
+    "id": "glass-desert-q14",
+    "regionId": "glass-desert",
+    "number": 14,
+    "title": "Le fouisseur sans sillon",
+    "tier": "depths",
+    "arc": null,
+    "prerequisites": [],
+    "discovery": {
+      "kind": "trail",
+      "text": "Un sillon s’arrête net à une bande de verre plus compacte."
+    },
+    "premise": "Vek’en s’est vantée d’avoir repéré une espèce nouvelle parce qu’un adulte ne laissait plus de sillon. Elle te confie les deux terrains qu’il traversait. La chasse devra montrer ce que le substrat change, sans te faire offrir une créature nouvelle à sa réputation.",
+    "giver": {
+      "name": "Vek’en",
+      "role": "Veilleuse",
+      "motive": "Retrouver une lecture utile après avoir nommé trop vite ce qu’elle ne voyait plus.",
+      "limitedKnowledge": "Elle n’a suivi le premier adulte que jusqu’au sol dur."
+    },
+    "estimatedMinutes": [
+      45,
+      65
+    ],
+    "stages": [
+      {
+        "location": "upper",
+        "activity": "inspect",
+        "title": "La trace interrompue",
+        "objective": "Examiner le point où le sillon quitte le sable.",
+        "revelation": "La surface dure ne retient pas la même profondeur de passage.",
+        "commentary": "Il n’a pas cessé de peser parce que je cesse de lire.",
+        "id": "s1"
+      },
+      {
+        "location": "upper",
+        "activity": "hunt",
+        "title": "Le corps sur le verre",
+        "objective": "Affronter le Fouisseur des éclats sur la bande compacte.",
+        "revelation": "L’adulte présent appartient à la faune déjà connue du territoire.",
+        "commentary": "La nouveauté était sous ses plaques, pas dans son nom.",
+        "encounter": {
+          "role": "guard",
+          "count": 1
+        },
+        "id": "s2"
+      },
+      {
+        "location": "deep",
+        "activity": "choose",
+        "title": "Suivre sans sillon",
+        "objective": "Choisir l’indice de terrain qui guidera la seconde chasse.",
+        "revelation": "Les rayures et les dépôts de sable convergent vers le même retrait.",
+        "commentary": "Je dois changer ma lecture, pas fabriquer une nouvelle bête.",
+        "choices": [
+          {
+            "label": "Lire les rayures",
+            "nextActivity": "inspect",
+            "nextObjective": "Examiner les marques courtes laissées sur le verre dur.",
+            "consequence": "Tu privilégies le contact de l’animal avec le support.",
+            "nextCommentary": "Il laisse moins. Pas rien.",
+            "id": "a",
+            "flag": "glass-desert-q14:a"
+          },
+          {
+            "label": "Lire le sable transporté",
+            "nextActivity": "recover",
+            "nextObjective": "Récupérer le dépôt de sable pris au départ du retrait.",
+            "consequence": "Tu privilégies ce que les adultes transportent entre les terrains.",
+            "nextCommentary": "Le sable a continué le chemin que mon regard avait perdu.",
+            "id": "b",
+            "flag": "glass-desert-q14:b"
+          }
+        ],
+        "id": "s3"
+      },
+      {
+        "location": "deep",
+        "activity": "inspect",
+        "title": "Le terrain mêlé",
+        "objective": "Atteindre la zone où sable et verre dur se recoupent.",
+        "revelation": "Deux adultes utilisent des appuis qui retiennent des traces différentes.",
+        "commentary": "Deux façons de passer sur le même sol cassé.",
+        "id": "s4"
+      },
+      {
+        "location": "deep",
+        "activity": "hunt",
+        "title": "Les deux du terrain mêlé",
+        "objective": "Vaincre les deux Fouisseurs des éclats du retrait profond.",
+        "revelation": "Les prises donnent trois rencontres réelles à comparer entre supports.",
+        "commentary": "Je n’ai pas eu besoin d’une espèce nouvelle pour avoir du mal.",
+        "encounter": {
+          "role": "guard",
+          "count": 2
+        },
+        "id": "s5"
+      },
+      {
+        "location": "upper",
+        "activity": "observe",
+        "title": "Le regard repris",
+        "objective": "Observer la bande dure depuis le retour de chasse.",
+        "revelation": "Le passage devient lisible quand ses dépôts sont cherchés au bon endroit.",
+        "commentary": "Je la vois maintenant sans lui demander un sillon.",
+        "id": "s6"
+      },
+      {
+        "location": "hall",
+        "activity": "return",
+        "title": "Un nom en moins, une lecture en plus",
+        "objective": "Rapporter la chasse à Vek’en.",
+        "revelation": "Elle retire le nom d’espèce improvisé et garde la méthode choisie.",
+        "commentary": "Elle préfère une bonne lecture à son beau nom.",
+        "dialogue": [
+          {
+            "speaker": "contact",
+            "text": "Alors, tu l’as trouvée ?"
+          },
+          {
+            "speaker": "hunter",
+            "text": "J’ai trouvé trois adultes connus sur deux sols différents."
+          },
+          {
+            "speaker": "contact",
+            "text": "J’avais déjà choisi un nom."
+          },
+          {
+            "speaker": "hunter",
+            "text": "Garde-le pour quelque chose qui existe."
+          }
+        ],
+        "id": "s7"
+      }
+    ],
+    "delayedConsequence": "Vek’en reprend sa veille avec les rayures ou les dépôts que tu as choisi de lui montrer.",
+    "failureRecovery": "Après mort ou secours, reprendre à la dernière consignation lors d’un retour sûr ; refaire les actes non consignés de cette sortie.",
+    "reward": {
+      "marks": 73,
+      "recognition": "Vek’en reconnaît ton engagement dans « Le fouisseur sans sillon »."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Usage original du Peuple des Citernes : Vek’en peut corriger un nom improvisé sans perdre son rôle de veilleuse.",
+      "sourceIds": [
+        "lore-project",
+        "rpg-far-harbor",
+        "rpg-new-vegas"
+      ]
+    },
+    "presentation": {
+      "gesture": "Vek’en garde sa paume au-dessus du sable immobile.",
+      "line": "Il n’a pas cessé de peser parce que je cesse de lire.",
+      "environmentalCue": "Un sillon s’arrête net à une bande de verre plus compacte."
+    },
+    "actionProfile": "hunt",
+    "contact": {
+      "name": "Vek’en",
+      "role": "Veilleuse",
+      "visualRole": "guard"
+    }
+  },
+  {
+    "id": "glass-desert-q15",
+    "regionId": "glass-desert",
+    "number": 15,
+    "title": "La chaleur gardée dans le filet",
+    "tier": "depths",
+    "arc": null,
+    "prerequisites": [],
+    "discovery": {
+      "kind": "trail",
+      "text": "Un filet replié conserve des dépôts différents entre ses couches."
+    },
+    "premise": "Nha’rahn veut reprendre une préparation dont un ancien rival s’attribue le génie. Le filet conservait de la chaleur, mais n’avait pas capturé la proie annoncée. Tu dois décider quelle part du geste mérite encore d’être transmise.",
+    "giver": {
+      "name": "Nha’rahn",
+      "role": "Chasseur de retour",
+      "motive": "Reconnaître une préparation utile sans continuer la vantardise de son rival.",
+      "limitedKnowledge": "Il n’a jamais assisté à la chasse dont le filet provient."
+    },
+    "estimatedMinutes": [
+      20,
+      40
+    ],
+    "stages": [
+      {
+        "location": "upper",
+        "activity": "recover",
+        "title": "Le filet replié",
+        "objective": "Récupérer le filet laissé dans son ancien abri.",
+        "revelation": "Les couches internes gardent les traces d’un objet chaud posé dedans.",
+        "commentary": "Il a porté une préparation avant de porter une histoire.",
+        "id": "s1"
+      },
+      {
+        "location": "deep",
+        "activity": "inspect",
+        "title": "La forme conservée",
+        "objective": "Examiner l’empreinte laissée au centre du filet.",
+        "revelation": "L’empreinte ne correspond pas à une proie prise dans les mailles.",
+        "commentary": "Ce n’est pas une victoire roulée dans du tissu.",
+        "id": "s2"
+      },
+      {
+        "location": "deep",
+        "activity": "choose",
+        "title": "Ce qui vaut d’être repris",
+        "objective": "Choisir ce que tu défends de cette préparation.",
+        "revelation": "Le filet protégeait un objet utile, sans assurer la chasse.",
+        "commentary": "Le rival a menti trop loin. Son premier geste pouvait tenir.",
+        "choices": [
+          {
+            "label": "Défendre le portage chaud",
+            "nextActivity": "inspect",
+            "nextObjective": "Examiner les couches qui protégeaient l’objet transporté.",
+            "consequence": "Tu reconnais une préparation technique limitée.",
+            "nextCommentary": "Porter sans perdre la chaleur demandait une attention réelle.",
+            "id": "a",
+            "flag": "glass-desert-q15:a"
+          },
+          {
+            "label": "Défendre l’abri choisi",
+            "nextActivity": "observe",
+            "nextObjective": "Observer la place où le filet attendait hors du passage.",
+            "consequence": "Tu reconnais le choix du dépôt plutôt qu’une capture annoncée.",
+            "nextCommentary": "Il avait au moins choisi où ne pas laisser son matériel.",
+            "id": "b",
+            "flag": "glass-desert-q15:b"
+          }
+        ],
+        "id": "s3"
+      },
+      {
+        "location": "deep",
+        "activity": "inspect",
+        "title": "La limite du filet",
+        "objective": "Comparer le dépôt du filet aux marques du passage voisin.",
+        "revelation": "La préparation et les traces de proie restent matériellement distinctes.",
+        "commentary": "Le tissu ne traversera pas l’écart à leur place.",
+        "id": "s4"
+      },
+      {
+        "location": "upper",
+        "activity": "recover",
+        "title": "Les attaches séparées",
+        "objective": "Reprendre les attaches conservées à l’écart du passage.",
+        "revelation": "Le matériel peut être rendu sans être exposé comme une capture.",
+        "commentary": "Je lui rends son filet sans y enfermer une bête imaginaire.",
+        "id": "s5"
+      },
+      {
+        "location": "hall",
+        "activity": "return",
+        "title": "Le rival peut garder un geste",
+        "objective": "Présenter le filet à Nha’rahn.",
+        "revelation": "Il accepte de transmettre une préparation utile sans valider la capture proclamée.",
+        "commentary": "Il devra lui reconnaître moins qu’il voulait, et plus qu’il espérait.",
+        "dialogue": [
+          {
+            "speaker": "contact",
+            "text": "Il a donc tout inventé ?"
+          },
+          {
+            "speaker": "hunter",
+            "text": "Sa capture, je ne peux pas te la donner. Son geste de préparation, je peux te le montrer."
+          },
+          {
+            "speaker": "contact",
+            "text": "Il détestera cette moitié."
+          },
+          {
+            "speaker": "hunter",
+            "text": "Alors il saura ce que tu as dû supporter avec l’autre."
+          }
+        ],
+        "id": "s6"
+      }
+    ],
+    "delayedConsequence": "Nha’rahn devra reconnaître à son rival le portage chaud ou l’abri que tu as défendu.",
+    "failureRecovery": "Après mort ou secours, reprendre à la dernière consignation lors d’un retour sûr ; refaire les actes non consignés de cette sortie.",
+    "reward": {
+      "marks": 45,
+      "recognition": "Nha’rahn reconnaît ton engagement dans « La chaleur gardée dans le filet »."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Usage original du Peuple des Citernes : Nha’rahn peut reconnaître un geste utile chez un rival sans reprendre toute sa revendication.",
+      "sourceIds": [
+        "lore-project",
+        "rpg-far-harbor",
+        "rpg-new-vegas"
+      ]
+    },
+    "presentation": {
+      "gesture": "Nha’rahn tend une maille puis montre la déchirure.",
+      "line": "Il a porté une préparation avant de porter une histoire.",
+      "environmentalCue": "Un filet replié conserve des dépôts différents entre ses couches."
+    },
+    "actionProfile": "respite",
+    "contact": {
+      "name": "Nha’rahn",
+      "role": "Chasseur de retour",
+      "visualRole": "hunter"
+    }
+  },
+  {
+    "id": "glass-desert-q16",
+    "regionId": "glass-desert",
+    "number": 16,
+    "title": "Le dépôt sans victoire",
+    "tier": "depths",
+    "arc": null,
+    "prerequisites": [],
+    "discovery": {
+      "kind": "witness",
+      "text": "Une boîte vide porte une marque de retour plutôt qu’une marque de prise."
+    },
+    "premise": "Isha’ren garde une boîte préparée pour un retour qui n’a jamais donné lieu à la remise promise. Deux proches veulent lui donner des fonctions incompatibles. Tu dois choisir ce que tu soutiens sans fabriquer la chasse qui lui manque.",
+    "giver": {
+      "name": "Isha’ren",
+      "role": "Gardienne des récits",
+      "motive": "Permettre un geste présent sans inventer une victoire passée.",
+      "limitedKnowledge": "Elle connaît la préparation de la boîte, pas les derniers jours de son destinataire."
+    },
+    "estimatedMinutes": [
+      25,
+      45
+    ],
+    "stages": [
+      {
+        "location": "hall",
+        "activity": "talk",
+        "title": "Une boîte qui attend",
+        "objective": "Entendre Isha’ren sur les deux usages proposés.",
+        "revelation": "L’un veut conserver l’attente ; l’autre veut rendre la boîte à un usage vivant.",
+        "commentary": "Ils disputent ce qu’ils peuvent encore faire, pas ce qu’ils savent.",
+        "dialogue": [
+          {
+            "speaker": "contact",
+            "text": "Ils veulent tous deux respecter son nom."
+          },
+          {
+            "speaker": "hunter",
+            "text": "Et aucun ne veut le même objet."
+          },
+          {
+            "speaker": "contact",
+            "text": "L’un garde la boîte vide. L’autre veut la reprendre en voyage."
+          },
+          {
+            "speaker": "hunter",
+            "text": "Je regarderai ce qui avait été promis avant de défendre un geste."
+          }
+        ],
+        "id": "s1"
+      },
+      {
+        "location": "upper",
+        "activity": "inspect",
+        "title": "Le dépôt préparé",
+        "objective": "Examiner l’ancien appui destiné à la boîte.",
+        "revelation": "L’appui attendait un équipement personnel plutôt qu’un trophée.",
+        "commentary": "Elle devait ramener un outil à quelqu’un.",
+        "id": "s2"
+      },
+      {
+        "location": "deep",
+        "activity": "recover",
+        "title": "La fermeture jamais usée",
+        "objective": "Récupérer la fermeture conservée dans son paquet d’origine.",
+        "revelation": "La remise finale n’a pas eu lieu avec cette fermeture.",
+        "commentary": "Ce métal a attendu plus longtemps qu’il n’a servi.",
+        "id": "s3"
+      },
+      {
+        "location": "deep",
+        "activity": "choose",
+        "title": "Un geste pour les vivants",
+        "objective": "Choisir ce que tu défends pour la boîte.",
+        "revelation": "Les deux usages peuvent respecter l’engagement sans prétendre l’avoir accompli.",
+        "commentary": "Je ne peux pas finir son voyage. Je peux choisir ce que les vivants en portent.",
+        "choices": [
+          {
+            "label": "Garder l’attente nommée",
+            "nextActivity": "inspect",
+            "nextObjective": "Examiner le point où la boîte devait être remise fermée.",
+            "consequence": "Tu défends le maintien visible d’un engagement inachevé.",
+            "nextCommentary": "Qu’ils gardent au moins le mot : inachevé.",
+            "id": "a",
+            "flag": "glass-desert-q16:a"
+          },
+          {
+            "label": "Rendre la boîte au voyage",
+            "nextActivity": "observe",
+            "nextObjective": "Observer le départ de la route pour laquelle la boîte fut préparée.",
+            "consequence": "Tu défends un usage vivant qui reconnaît l’ancien engagement.",
+            "nextCommentary": "Elle peut repartir sans prétendre qu’il est revenu.",
+            "id": "b",
+            "flag": "glass-desert-q16:b"
+          }
+        ],
+        "id": "s4"
+      },
+      {
+        "location": "upper",
+        "activity": "recover",
+        "title": "La boîte entière",
+        "objective": "Reprendre la boîte avec sa fermeture non utilisée.",
+        "revelation": "Le matériel revient entier avec une décision encore attribuée aux vivants.",
+        "commentary": "Elle pèse peu. Leur choix, davantage.",
+        "id": "s5"
+      },
+      {
+        "location": "hall",
+        "activity": "return",
+        "title": "Ce qu’on peut encore porter",
+        "objective": "Présenter à Isha’ren l’usage que tu défends.",
+        "revelation": "Elle conserve le choix sans ajouter une victoire ou une mort non attestée.",
+        "commentary": "Elle laisse de la place à celui qui reprendra la boîte.",
+        "dialogue": [
+          {
+            "speaker": "contact",
+            "text": "Tu as décidé ce qu’il aurait voulu ?"
+          },
+          {
+            "speaker": "hunter",
+            "text": "Non. J’ai décidé ce que je peux défendre devant ceux qui restent."
+          },
+          {
+            "speaker": "contact",
+            "text": "Alors je leur présenterai ton geste comme le tien."
+          },
+          {
+            "speaker": "hunter",
+            "text": "C’est le seul nom que je peux y mettre."
+          }
+        ],
+        "id": "s6"
+      }
+    ],
+    "delayedConsequence": "Isha’ren présentera aux vivants l’usage de la boîte que tu as accepté de défendre en ton nom.",
+    "failureRecovery": "Après mort ou secours, reprendre à la dernière consignation lors d’un retour sûr ; refaire les actes non consignés de cette sortie.",
+    "reward": {
+      "marks": 30,
+      "recognition": "Isha’ren reconnaît ton engagement dans « Le dépôt sans victoire »."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Usage original du Peuple des Citernes : Isha’ren peut accueillir un usage vivant sans faire parler un destinataire absent.",
+      "sourceIds": [
+        "lore-project",
+        "rpg-far-harbor",
+        "rpg-new-vegas"
+      ]
+    },
+    "presentation": {
+      "gesture": "Isha’ren laisse le lien ouvert sur sa paume.",
+      "line": "Ils veulent tous deux respecter son nom.",
+      "environmentalCue": "Une boîte vide porte une marque de retour plutôt qu’une marque de prise."
+    },
+    "actionProfile": "respite",
+    "contact": {
+      "name": "Isha’ren",
+      "role": "Gardienne des récits",
+      "visualRole": "archivist"
+    }
+  },
+  {
+    "id": "glass-desert-q17",
+    "regionId": "glass-desert",
+    "number": 17,
+    "title": "Le miroir sans proie",
+    "tier": "elite",
+    "arc": {
+      "id": "glass-desert-arc-c",
+      "title": "Le verre emprunté",
+      "chapter": 3,
+      "total": 3
+    },
+    "prerequisites": [
+      "glass-desert-q12"
+    ],
+    "discovery": {
+      "kind": "trail",
+      "text": "Un miroir ancien renvoie un retrait vide depuis la première approche de la crête."
+    },
+    "premise": "Ket’ek veut reprendre le verre déposé sur la crête avant que des chasseurs ne lui attribuent une vision parfaite. Le chasseur affronte les adultes des deux côtés du miroir, puis choisit quelle limite il accepte de montrer aux suivants.",
+    "giver": {
+      "name": "Ket’ek",
+      "role": "Artisane des balises",
+      "motive": "Retirer à son outil une réputation qui rend les chasseurs imprudents.",
+      "limitedKnowledge": "Elle connaît le verre, pas les adultes qui occupent les retraits Élite."
+    },
+    "estimatedMinutes": [
+      40,
+      60
+    ],
+    "stages": [
+      {
+        "location": "elite",
+        "activity": "observe",
+        "title": "Le retrait renvoyé",
+        "objective": "Observer le retrait visible dans le miroir avant d’y engager la chasse.",
+        "revelation": "L’image vient d’un angle qui laisse une autre approche hors champ.",
+        "commentary": "Il me montre un vide en échange d’un dos exposé.",
+        "id": "s1"
+      },
+      {
+        "location": "elite",
+        "activity": "hunt",
+        "title": "Hors du reflet",
+        "objective": "Affronter le Fouisseur des éclats sur l’approche que le miroir ne renvoie pas.",
+        "revelation": "Le premier adulte occupe une place absente de l’image offerte.",
+        "commentary": "Le miroir était calme. L’autre côté ne l’était pas.",
+        "encounter": {
+          "role": "guard",
+          "count": 1
+        },
+        "id": "s2"
+      },
+      {
+        "location": "elite",
+        "activity": "recover",
+        "title": "Le verre déposé",
+        "objective": "Reprendre la partie accessible du verre ancien.",
+        "revelation": "L’angle peut être retrouvé sans prétendre corriger tous les reflets du territoire.",
+        "commentary": "Je peux rendre ce verre. Je ne peux pas reprendre toutes les images.",
+        "id": "s3"
+      },
+      {
+        "location": "elite",
+        "activity": "choose",
+        "title": "La limite que tu montres",
+        "objective": "Choisir la lecture que tu transmettras de cette crête.",
+        "revelation": "Le terrain permet de désigner l’angle manquant ou la portée utile de l’ancien miroir.",
+        "commentary": "Je ne veux pas donner aux suivants une confiance que je n’ai plus.",
+        "choices": [
+          {
+            "label": "Montrer l’angle manquant",
+            "nextActivity": "inspect",
+            "nextObjective": "Examiner l’approche laissée hors du champ du miroir.",
+            "consequence": "Tu privilégies une limite clairement visible.",
+            "nextCommentary": "Qu’ils sachent d’abord où leur regard s’arrête.",
+            "id": "a",
+            "flag": "glass-desert-q17:a"
+          },
+          {
+            "label": "Montrer l’usage restant",
+            "nextActivity": "observe",
+            "nextObjective": "Observer la portion de terrain que le miroir décrivait correctement.",
+            "consequence": "Tu conserves un usage limité de l’ancien dispositif.",
+            "nextCommentary": "Une petite vue exacte vaut encore quelque chose.",
+            "id": "b",
+            "flag": "glass-desert-q17:b"
+          }
+        ],
+        "id": "s4"
+      },
+      {
+        "location": "elite",
+        "activity": "observe",
+        "title": "Les deux côtés du haut",
+        "objective": "Atteindre les retraits opposés de la partie haute.",
+        "revelation": "Deux adultes occupent des positions qui ne se réunissent pas dans la même image.",
+        "commentary": "Il me faudra deux regards et mes propres pas.",
+        "id": "s5"
+      },
+      {
+        "location": "elite",
+        "activity": "hunt",
+        "title": "Les deux hors cadre",
+        "objective": "Vaincre les deux Fouisseurs des éclats des retraits supérieurs.",
+        "revelation": "Le chasseur termine sa chasse sans prétendre voir l’ensemble du territoire.",
+        "commentary": "Trois prises n’ont pas rempli tous mes angles morts.",
+        "encounter": {
+          "role": "guard",
+          "count": 2
+        },
+        "id": "s6"
+      },
+      {
+        "location": "elite",
+        "activity": "inspect",
+        "title": "Le support nu",
+        "objective": "Examiner le support de la partie de verre reprise.",
+        "revelation": "Le support suffit à expliquer l’ancien champ sans rendre le poste sûr pour tous.",
+        "commentary": "Le prochain devra encore décider où se tenir.",
+        "id": "s7"
+      },
+      {
+        "location": "hall",
+        "activity": "return",
+        "title": "Rendre un regard incomplet",
+        "objective": "Remettre le verre à Ket’ek.",
+        "revelation": "Elle reconnaît la limite choisie et la chasse menée autour de son outil.",
+        "commentary": "Elle accepte enfin de ne pas finir le regard des autres.",
+        "dialogue": [
+          {
+            "speaker": "contact",
+            "text": "Tu veux que je renonce au verre ?"
+          },
+          {
+            "speaker": "hunter",
+            "text": "Je veux que tu lui donnes une limite quand tu le prêtes."
+          },
+          {
+            "speaker": "contact",
+            "text": "Et les chasseurs qui la dépasseront ?"
+          },
+          {
+            "speaker": "hunter",
+            "text": "Qu’ils sachent au moins où commence leur propre pari."
+          }
+        ],
+        "id": "s8"
+      }
+    ],
+    "delayedConsequence": "Ket’ek rendra son verre avec la portée ou l’angle manquant que tu as choisi de montrer.",
+    "failureRecovery": "Après mort ou secours, reprendre à la dernière consignation lors d’un retour sûr ; refaire les actes non consignés de cette sortie.",
+    "reward": {
+      "marks": 79,
+      "recognition": "Ket’ek reconnaît ton engagement dans « Le miroir sans proie »."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Usage original du Peuple des Citernes : Ket’ek transmet une portée d’usage sans promettre une perception universelle.",
+      "sourceIds": [
+        "lore-project",
+        "rpg-far-harbor",
+        "rpg-new-vegas"
+      ]
+    },
+    "presentation": {
+      "gesture": "Ket’ek place l’éclat mat à côté de la lentille brillante.",
+      "line": "Il me montre un vide en échange d’un dos exposé.",
+      "environmentalCue": "Un miroir ancien renvoie un retrait vide depuis la première approche de la crête."
+    },
+    "actionProfile": "hunt",
+    "contact": {
+      "name": "Ket’ek",
+      "role": "Artisane des balises",
+      "visualRole": "artisan"
+    }
+  },
+  {
+    "id": "glass-desert-q18",
+    "regionId": "glass-desert",
+    "number": 18,
+    "title": "Le chemin qu’on ne vend pas",
+    "tier": "elite",
+    "arc": {
+      "id": "glass-desert-arc-d",
+      "title": "Les haltes effacées",
+      "chapter": 3,
+      "total": 3
+    },
+    "prerequisites": [
+      "glass-desert-q13"
+    ],
+    "discovery": {
+      "kind": "witness",
+      "text": "Tesh’ar présente au hall les pièces revenues des deux haltes."
+    },
+    "premise": "Tesh’ar veut finir la restitution de son matériel au dépôt Élite convenu avec son rival. Elle ne te demande pas d’acheter sa route avec une faveur : tu peux garder les détails de son approche tout en menant ta propre chasse sur les abris occupés.",
+    "giver": {
+      "name": "Tesh’ar",
+      "role": "Convoyeuse",
+      "motive": "Faire aboutir l’emprunt sans transformer le trajet de son rival en propriété du clan.",
+      "limitedKnowledge": "Elle connaît le dépôt convenu, pas l’état présent des abris qui l’entourent."
+    },
+    "estimatedMinutes": [
+      45,
+      65
+    ],
+    "stages": [
+      {
+        "location": "hall",
+        "activity": "talk",
+        "title": "La dernière remise",
+        "objective": "Entendre Tesh’ar sur le dépôt Élite convenu.",
+        "revelation": "Le rival avait séparé les pièces pour les rendre intactes.",
+        "commentary": "Elle a attendu une trahison et reçu un détour soigneux.",
+        "dialogue": [
+          {
+            "speaker": "contact",
+            "text": "Il aurait pu tout jeter dans l’étui."
+          },
+          {
+            "speaker": "hunter",
+            "text": "Il aurait pu te le rendre cassé."
+          },
+          {
+            "speaker": "contact",
+            "text": "Je vais lui rendre la même attention. Porte la dernière pièce au dépôt."
+          },
+          {
+            "speaker": "hunter",
+            "text": "Je porterai la pièce sans vendre sa route."
+          }
+        ],
+        "id": "s1"
+      },
+      {
+        "location": "elite",
+        "activity": "hunt",
+        "title": "L’abri de remise",
+        "objective": "Vaincre les deux Fouisseurs des éclats qui occupent l’abri Élite.",
+        "revelation": "Les adultes défendent l’ombre du dépôt indépendamment du prêt.",
+        "commentary": "Leur territoire ne connaît pas la dette que je porte.",
+        "encounter": {
+          "role": "guard",
+          "count": 2
+        },
+        "id": "s2"
+      },
+      {
+        "location": "elite",
+        "activity": "inspect",
+        "title": "L’appui convenu",
+        "objective": "Examiner le logement destiné à la dernière pièce.",
+        "revelation": "Le logement permet la restitution sans mêler les prises du chasseur au prêt.",
+        "commentary": "La pièce a sa place. Mes trophées n’y entreront pas.",
+        "id": "s3"
+      },
+      {
+        "location": "elite",
+        "activity": "choose",
+        "title": "Ce que tu gardes du chemin",
+        "objective": "Choisir ce que tu rapporteras du trajet du rival.",
+        "revelation": "Le dépôt est localisable sans raconter toutes ses approches de chasse.",
+        "commentary": "Il me reste à choisir le prix de mes mots.",
+        "choices": [
+          {
+            "label": "Ne nommer que le dépôt",
+            "nextActivity": "inspect",
+            "nextObjective": "Examiner l’appui de remise sans prolonger la lecture vers les autres postes.",
+            "consequence": "Tu limites ton récit à la restitution accomplie.",
+            "nextCommentary": "Tesh’ar pourra rendre son engagement sans prendre le reste.",
+            "id": "a",
+            "flag": "glass-desert-q18:a"
+          },
+          {
+            "label": "Reconnaître le détour soigneux",
+            "nextActivity": "observe",
+            "nextObjective": "Observer le détour qui protégeait les pièces séparées.",
+            "consequence": "Tu reconnais explicitement l’effort du rival dans le retour.",
+            "nextCommentary": "Son soin mérite au moins un mot exact.",
+            "id": "b",
+            "flag": "glass-desert-q18:b"
+          }
+        ],
+        "id": "s4"
+      },
+      {
+        "location": "elite",
+        "activity": "inspect",
+        "title": "Le dernier retrait",
+        "objective": "Rejoindre l’appui de retour derrière le dépôt.",
+        "revelation": "Un adulte solitaire garde le retrait supérieur.",
+        "commentary": "La dernière pièce est légère. Le dernier adulte ne l’est pas.",
+        "id": "s5"
+      },
+      {
+        "location": "elite",
+        "activity": "hunt",
+        "title": "Le gardien de l’ombre haute",
+        "objective": "Affronter le Fouisseur des éclats du retrait supérieur.",
+        "revelation": "Le chasseur termine sa chasse autour du dépôt.",
+        "commentary": "Je peux finir leur remise sans leur céder ce coup.",
+        "encounter": {
+          "role": "guard",
+          "count": 1
+        },
+        "id": "s6"
+      },
+      {
+        "location": "elite",
+        "activity": "recover",
+        "title": "La fermeture de restitution",
+        "objective": "Reprendre la fermeture laissée pour confirmer la remise au logement.",
+        "revelation": "La dernière pièce rejoint l’ensemble préparé au dépôt.",
+        "commentary": "Le matériel n’a plus à voyager en morceaux.",
+        "id": "s7"
+      },
+      {
+        "location": "hall",
+        "activity": "return",
+        "title": "Une dette sans route vendue",
+        "objective": "Rapporter à Tesh’ar la fin de la restitution.",
+        "revelation": "Elle reconnaît la remise et la limite choisie pour le récit du chemin.",
+        "commentary": "Elle reprend sa dette sans réclamer sa route.",
+        "dialogue": [
+          {
+            "speaker": "contact",
+            "text": "Tu as vu comment il chasse depuis là-haut ?"
+          },
+          {
+            "speaker": "hunter",
+            "text": "J’ai choisi ce que je rapportais. Tu sais où reprendre ton matériel."
+          },
+          {
+            "speaker": "contact",
+            "text": "Cela suffira pour lui parler."
+          },
+          {
+            "speaker": "hunter",
+            "text": "Alors laisse le reste à celui qui l’a préparé."
+          }
+        ],
+        "id": "s8"
+      }
+    ],
+    "delayedConsequence": "Tesh’ar peut clore son emprunt sans exiger davantage de la route que tu as accepté de raconter.",
+    "failureRecovery": "Après mort ou secours, reprendre à la dernière consignation lors d’un retour sûr ; refaire les actes non consignés de cette sortie.",
+    "reward": {
+      "marks": 81,
+      "recognition": "Tesh’ar reconnaît ton engagement dans « Le chemin qu’on ne vend pas »."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Usage original du Peuple des Citernes : restituer un prêt n’achète pas toute la méthode de son emprunteur.",
+      "sourceIds": [
+        "lore-project",
+        "rpg-far-harbor",
+        "rpg-new-vegas"
+      ]
+    },
+    "presentation": {
+      "gesture": "Tesh’ar montre les deux marques sans les superposer.",
+      "line": "Il aurait pu tout jeter dans l’étui.",
+      "environmentalCue": "Tesh’ar présente au hall les pièces revenues des deux haltes."
+    },
+    "actionProfile": "hunt",
+    "contact": {
+      "name": "Tesh’ar",
+      "role": "Convoyeuse",
+      "visualRole": "porter"
+    }
+  },
+  {
+    "id": "glass-desert-q19",
+    "regionId": "glass-desert",
+    "number": 19,
+    "title": "Les anneaux du grand fouisseur",
+    "tier": "elite",
+    "arc": null,
+    "prerequisites": [],
+    "discovery": {
+      "kind": "trail",
+      "text": "Plusieurs anneaux se recoupent dans le verre meuble de la crête."
+    },
+    "premise": "Nha’rahn voudrait croire que les anneaux de la crête appartiennent à une seule proie immense. Il t’offre ce territoire pour que tu y trouves ta chasse, même si le nombre des adultes détruit la taille du récit qu’il préparait.",
+    "giver": {
+      "name": "Nha’rahn",
+      "role": "Chasseur de retour",
+      "motive": "Obtenir un récit de chasse qu’il puisse entendre sans l’agrandir avant le départ.",
+      "limitedKnowledge": "Il ne connaît que les anneaux visibles depuis le poste."
+    },
+    "estimatedMinutes": [
+      50,
+      70
+    ],
+    "stages": [
+      {
+        "location": "elite",
+        "activity": "inspect",
+        "title": "Le plus grand anneau",
+        "objective": "Examiner la jonction des sillons sur la crête.",
+        "revelation": "Des passages différents se recouvrent dans le même anneau.",
+        "commentary": "Le sol a additionné leurs poids avant que le récit les réunisse.",
+        "id": "s1"
+      },
+      {
+        "location": "elite",
+        "activity": "hunt",
+        "title": "Les deux premiers corps",
+        "objective": "Vaincre les deux Fouisseurs des éclats du premier anneau.",
+        "revelation": "Deux adultes actuels suffisent déjà à contredire l’idée d’un seul passage.",
+        "commentary": "Deux n’ont pas rendu le combat plus petit.",
+        "encounter": {
+          "role": "guard",
+          "count": 2
+        },
+        "id": "s2"
+      },
+      {
+        "location": "elite",
+        "activity": "recover",
+        "title": "Les plaques mêlées",
+        "objective": "Récupérer les plaques détachées qui restent dans les sillons de la crête.",
+        "revelation": "Les plaques se sont détachées lors de passages distincts de la même faune.",
+        "commentary": "Les sillons ont gardé plusieurs passages. Mes combats leur ont donné des corps présents.",
+        "id": "s3"
+      },
+      {
+        "location": "elite",
+        "activity": "choose",
+        "title": "Choisir la dernière prise",
+        "objective": "Choisir l’étendue de l’engagement sur le dernier anneau.",
+        "revelation": "Un solitaire et un retrait partagé offrent deux fins de chasse.",
+        "commentary": "Je ne dois pas inventer un géant pour vouloir continuer.",
+        "choices": [
+          {
+            "label": "Prendre le solitaire",
+            "nextActivity": "hunt",
+            "nextObjective": "Affronter le Fouisseur des éclats du dernier anneau.",
+            "consequence": "Tu termines la chasse avec l’adulte isolé.",
+            "nextCommentary": "Un dernier corps réel me suffit.",
+            "nextEncounter": {
+              "role": "guard",
+              "count": 1
+            },
+            "id": "a",
+            "flag": "glass-desert-q19:a"
+          },
+          {
+            "label": "Prendre le retrait partagé",
+            "nextActivity": "hunt",
+            "nextObjective": "Vaincre les deux Fouisseurs des éclats du retrait partagé.",
+            "consequence": "Tu assumes une dernière rencontre plus nombreuse.",
+            "nextCommentary": "J’en prends deux de plus, pas un géant imaginaire.",
+            "nextEncounter": {
+              "role": "guard",
+              "count": 2
+            },
+            "id": "b",
+            "flag": "glass-desert-q19:b"
+          }
+        ],
+        "id": "s4"
+      },
+      {
+        "location": "elite",
+        "activity": "hunt",
+        "title": "Le dernier anneau",
+        "objective": "Mener le dernier affrontement choisi sur la crête.",
+        "revelation": "Le chasseur termine avec des prises distinctes plutôt qu’une taille inventée.",
+        "commentary": "Je sais maintenant qui a donné du poids à chaque anneau.",
+        "encounter": {
+          "role": "guard",
+          "count": 1
+        },
+        "id": "s5"
+      },
+      {
+        "location": "elite",
+        "activity": "observe",
+        "title": "Le sol après la chasse",
+        "objective": "Observer les recoupements depuis le poste d’origine.",
+        "revelation": "L’angle lointain réunissait des passages que le terrain permet de distinguer.",
+        "commentary": "De loin, même mes pas pourraient agrandir son histoire.",
+        "id": "s6"
+      },
+      {
+        "location": "hall",
+        "activity": "return",
+        "title": "La taille de ton récit",
+        "objective": "Présenter à Nha’rahn le nombre réel de tes prises.",
+        "revelation": "Il renonce à la proie unique sans contester l’effort du chasseur.",
+        "commentary": "Il doit trouver d’autres mots pour dire que ce n’était pas facile.",
+        "dialogue": [
+          {
+            "speaker": "contact",
+            "text": "Il n’y avait donc pas de grand fouisseur ?"
+          },
+          {
+            "speaker": "hunter",
+            "text": "Il y avait plusieurs adultes. Aucun ne m’a offert sa gorge."
+          },
+          {
+            "speaker": "contact",
+            "text": "Je devrai refaire mon récit."
+          },
+          {
+            "speaker": "hunter",
+            "text": "Attends mes derniers mots avant de choisir leur taille."
+          }
+        ],
+        "id": "s7"
+      }
+    ],
+    "delayedConsequence": "Nha’rahn devra garder le nombre réel de tes dernières prises au lieu de les réunir en un seul corps.",
+    "failureRecovery": "Après mort ou secours, reprendre à la dernière consignation lors d’un retour sûr ; refaire les actes non consignés de cette sortie.",
+    "reward": {
+      "marks": 83,
+      "recognition": "Nha’rahn reconnaît ton engagement dans « Les anneaux du grand fouisseur »."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Usage original du Peuple des Citernes : plusieurs prises réelles ne doivent pas être fondues en un ancien géant pour satisfaire le récit d’un autre.",
+      "sourceIds": [
+        "lore-project",
+        "rpg-far-harbor",
+        "rpg-new-vegas"
+      ]
+    },
+    "presentation": {
+      "gesture": "Nha’rahn écarte un anneau plus ancien du cercle.",
+      "line": "Le sol a additionné leurs poids avant que le récit les réunisse.",
+      "environmentalCue": "Plusieurs anneaux se recoupent dans le verre meuble de la crête."
+    },
+    "actionProfile": "hunt",
+    "contact": {
+      "name": "Nha’rahn",
+      "role": "Chasseur de retour",
+      "visualRole": "hunter"
+    }
+  },
+  {
+    "id": "glass-desert-q20",
+    "regionId": "glass-desert",
+    "number": 20,
+    "title": "Le prix d’une heure d’avance",
+    "tier": "elite",
+    "arc": null,
+    "prerequisites": [],
+    "discovery": {
+      "kind": "witness",
+      "text": "Deux marques de départ convergent vers le même territoire Élite."
+    },
+    "premise": "Vek’shan oppose deux récits de chasse où chacun se vante d’être arrivé le premier. Il te propose deux engagements successifs sur la crête, avec un choix de préparation entre eux. Il attend ton retour entier avant de parler de leur avance.",
+    "giver": {
+      "name": "Vek’shan",
+      "role": "Pisteur du clan",
+      "motive": "Faire parler le chasseur de ce qu’il conserve pour le second combat.",
+      "limitedKnowledge": "Il connaît les routes vantées, pas l’état des adultes qui les occupent."
+    },
+    "estimatedMinutes": [
+      35,
+      55
+    ],
+    "stages": [
+      {
+        "location": "hall",
+        "activity": "talk",
+        "title": "Arriver n’est pas finir",
+        "objective": "Entendre Vek’shan sur le défi de vitesse.",
+        "revelation": "Les deux rivaux avaient comparé le départ sans raconter leur second engagement.",
+        "commentary": "Ils ont arrêté le récit avant la partie qui coûtait encore.",
+        "dialogue": [
+          {
+            "speaker": "contact",
+            "text": "L’un était devant. L’autre est revenu chargé."
+          },
+          {
+            "speaker": "hunter",
+            "text": "Et tu veux savoir lequel avait raison ?"
+          },
+          {
+            "speaker": "contact",
+            "text": "Je veux entendre ce que tu gardes après ton premier combat."
+          },
+          {
+            "speaker": "hunter",
+            "text": "Alors ne commence pas à compter avant mon retour."
+          }
+        ],
+        "id": "s1"
+      },
+      {
+        "location": "elite",
+        "activity": "hunt",
+        "title": "La première avance",
+        "objective": "Affronter le Fouisseur des éclats de l’approche courte.",
+        "revelation": "Le premier combat ne termine pas le territoire.",
+        "commentary": "Je suis arrivé. Je n’ai pas fini.",
+        "encounter": {
+          "role": "guard",
+          "count": 1
+        },
+        "id": "s2"
+      },
+      {
+        "location": "elite",
+        "activity": "inspect",
+        "title": "Ce qui manque devant",
+        "objective": "Examiner les appuis avant la seconde zone de chasse.",
+        "revelation": "La voie courte laisse les deux retraits profonds mal visibles.",
+        "commentary": "L’avance a un prix quand elle m’enlève un regard.",
+        "id": "s3"
+      },
+      {
+        "location": "elite",
+        "activity": "choose",
+        "title": "Préparer le second effort",
+        "objective": "Choisir ce que tu privilégies avant les deux adultes suivants.",
+        "revelation": "Le terrain propose un regard plus large ou un appui de retour mieux décrit.",
+        "commentary": "Je préfère choisir mon manque que le découvrir entre deux mâchoires.",
+        "choices": [
+          {
+            "label": "Prendre le regard large",
+            "nextActivity": "observe",
+            "nextObjective": "Observer les deux retraits depuis le point latéral.",
+            "consequence": "Tu consacres ton attention à la seconde rencontre.",
+            "nextCommentary": "Je veux garder les deux retraits dans mon regard avant d’engager.",
+            "id": "a",
+            "flag": "glass-desert-q20:a"
+          },
+          {
+            "label": "Lire le retour",
+            "nextActivity": "inspect",
+            "nextObjective": "Examiner les appuis qui restent utilisables au retour du second territoire.",
+            "consequence": "Tu gardes une part de préparation pour la fin de sortie.",
+            "nextCommentary": "Je veux encore une route quand ils seront tombés.",
+            "id": "b",
+            "flag": "glass-desert-q20:b"
+          }
+        ],
+        "id": "s4"
+      },
+      {
+        "location": "elite",
+        "activity": "observe",
+        "title": "Le second territoire",
+        "objective": "Atteindre les deux retraits au-delà de la voie courte.",
+        "revelation": "Les deux adultes exigent un engagement distinct de la première prise.",
+        "commentary": "Le premier ne m’a pas gagné ceux-là.",
+        "id": "s5"
+      },
+      {
+        "location": "elite",
+        "activity": "hunt",
+        "title": "L’effort qui reste",
+        "objective": "Vaincre les deux Fouisseurs des éclats du second territoire.",
+        "revelation": "Le chasseur achève les trois prises avec la préparation qu’il a choisie.",
+        "commentary": "Trois prises à porter dans le même retour.",
+        "encounter": {
+          "role": "guard",
+          "count": 2
+        },
+        "id": "s6"
+      },
+      {
+        "location": "upper",
+        "activity": "recover",
+        "title": "Le repère du départ",
+        "objective": "Reprendre le repère laissé avant la montée.",
+        "revelation": "Le départ peut être raconté après la chasse entière.",
+        "commentary": "Cette petite marque a attendu la bonne fin.",
+        "id": "s7"
+      },
+      {
+        "location": "hall",
+        "activity": "return",
+        "title": "Raconter jusqu’au retour",
+        "objective": "Présenter à Vek’shan l’ensemble de la sortie.",
+        "revelation": "Il reconnaît la préparation choisie sans attribuer une victoire à la seule vitesse.",
+        "commentary": "Il me laisse finir avant de parler d’avance.",
+        "dialogue": [
+          {
+            "speaker": "contact",
+            "text": "Qui serait arrivé le premier ?"
+          },
+          {
+            "speaker": "hunter",
+            "text": "Je ne l’ai pas mesuré. J’ai affronté les trois."
+          },
+          {
+            "speaker": "contact",
+            "text": "Qu’as-tu gardé pour les deux derniers ?"
+          },
+          {
+            "speaker": "hunter",
+            "text": "Un choix que j’ai fait avant eux. C’est cette part que je te raconte."
+          }
+        ],
+        "id": "s8"
+      }
+    ],
+    "delayedConsequence": "Vek’shan garde dans ton récit la préparation choisie après le premier affrontement.",
+    "failureRecovery": "Après mort ou secours, reprendre à la dernière consignation lors d’un retour sûr ; refaire les actes non consignés de cette sortie.",
+    "reward": {
+      "marks": 85,
+      "recognition": "Vek’shan reconnaît ton engagement dans « Le prix d’une heure d’avance »."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Usage original du Peuple des Citernes : Vek’shan peut contester un récit de vitesse sans imposer un idéal unique de lenteur.",
+      "sourceIds": [
+        "lore-project",
+        "rpg-far-harbor",
+        "rpg-new-vegas"
+      ]
+    },
+    "presentation": {
+      "gesture": "Vek’shan pose deux repères à la même distance.",
+      "line": "L’un était devant. L’autre est revenu chargé.",
+      "environmentalCue": "Deux marques de départ convergent vers le même territoire Élite."
+    },
+    "actionProfile": "hunt",
+    "contact": {
+      "name": "Vek’shan",
+      "role": "Pisteur du clan",
+      "visualRole": "guide"
+    }
+  }
+]

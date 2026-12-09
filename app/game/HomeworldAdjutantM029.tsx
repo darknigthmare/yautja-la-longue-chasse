@@ -1,6 +1,7 @@
 "use client";
 
 import { MISSION_BY_ID } from "./data";
+import { CampaignSignalV208 } from "./CampaignSignalV208";
 import styles from "./HomeworldCity.module.css";
 import type { HomeworldAdjutantActionM029, HomeworldAdjutantM029 } from "./systems/homeworldAdjutantM029";
 
@@ -13,7 +14,7 @@ export default function HomeworldAdjutantM029({ station, record, disabled, mayAp
 }) {
   return (
     <section className={styles.notice} aria-label="Service du quai" data-adjutant-m029-station={station}>
-      <h4>Service du quai</h4>
+      <h4><CampaignSignalV208 id={station === "sas" ? "balise-convoi" : "dossier-convoi"} /> Service du quai</h4>
       {station === "dock" && !record && <>
         <p>L’officier te confie le dossier du convoi. Un relais attend son support à l’Atelier des convois.</p>
         <button type="button" disabled={disabled} onClick={() => onAction("study")}>Étudier le dossier du convoi</button>

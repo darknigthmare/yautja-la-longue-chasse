@@ -1,0 +1,32 @@
+{
+  "sourceLocalHead": "8c9bf88a13c3f400b7507b31e500b074d9651453",
+  "sourceTree": "c90a0b8a0883a4011f7b48f04353bc25e0d83883",
+  "remoteHead": "290284a2580baf1058cb027208977b5da9cd9639",
+  "mirror": "/tmp/yautja-tailwind-path-mirror-5vhc0x6l",
+  "regularEmptyFiles": 60980,
+  "exactIgnoreFiles": [
+    {
+      "path": ".ai-tools/.gitignore",
+      "bytes": 23,
+      "gitBlob": "43ae0e2a6c6d8fca34872506ca0f2e64194fec7c"
+    },
+    {
+      "path": ".gitignore",
+      "bytes": 2047,
+      "gitBlob": "652b439eb7cbf32fe621a42a34f71efaeaa96e0d"
+    },
+    {
+      "path": "dlc/prey-2022/.gitignore",
+      "bytes": 32,
+      "gitBlob": "da148c7ae8cb2c17a2fe504d6334344388b929d5"
+    },
+    {
+      "path": "production/p0p1-20261109/qa/phg-endurance/attempt-1/.gitignore",
+      "bytes": 19,
+      "gitBlob": "d7d487a5593d8d29d6bfdd026cc7fe55a70e3b68"
+    }
+  ],
+  "gitlinksModeledAsUninitializedDirectories": 4,
+  "seconds": 9.869,
+  "scope": "Git path and ignore-rule reconstruction only; other file bytes intentionally empty; no runtime content scan"
+}

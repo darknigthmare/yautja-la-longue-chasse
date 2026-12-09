@@ -2,6 +2,8 @@ import type { NextConfig } from "next";
 import { gameBuildIdentity } from "./scripts/game-build-identity";
 import { nativeAssetDestinationV1, readNativeAssetOriginV1 } from "./scripts/native-asset-origin-v1.mjs";
 const nextConfig: NextConfig = {
+  // Reduce Webpack string/buffer retention on the bounded production builder.
+  experimental: { webpackMemoryOptimizations: true },
   env: { NEXT_PUBLIC_YAUTJA_BUILD_ID: gameBuildIdentity() },
   // Independent local QA servers keep the compiled production build untouched.
   distDir: process.env.YAUTJA_NEXT_DIST_DIR || '.next',

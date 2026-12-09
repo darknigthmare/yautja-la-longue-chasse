@@ -93,6 +93,19 @@
       "name": "Suture"
     },
     {
+      "kind": "fighters",
+      "id": "lmb-vigie",
+      "source": "art-source/the-pit/les-masques-brises-v1/fighters/lmb-vigie-stance-right.png",
+      "publicPath": "/game/review/the-pit/les-masques-brises-v1/fighters/lmb-vigie-stance-right.png",
+      "gitBlob": "3430bb6bf8684e9c921944af83ef2cc1f48e33d3",
+      "name": "Vigie",
+      "portrait": {
+        "source": "art-source/the-pit/les-masques-brises-v1/fighters/lmb-vigie-portrait.png",
+        "publicPath": "/game/review/the-pit/les-masques-brises-v1/fighters/lmb-vigie-portrait.png",
+        "gitBlob": "c69af4532dd740625956354cca4360a687995ce6"
+      }
+    },
+    {
       "kind": "stages",
       "id": "lmb-stage-01",
       "source": "art-source/the-pit/les-masques-brises-v1/stages/lmb-stage-01-cour-des-masques.png",

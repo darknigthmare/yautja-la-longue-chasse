@@ -51,7 +51,7 @@ function carryWalk(point) {
     assert(ticks < 12000, 'bounded native walking');
   }
   f.restore({actor, ledger});
-  return {ticks, walked, distance: route.distance, routePointCount: route.points.length};
+  return {ticks, walked, distance: route.distance, routePointCount: route.points.length, routePoints: route.points};
 }
 
 let played;
@@ -157,6 +157,10 @@ test('current V113 connector obstruction comes from an actual native carry and p
   assert(fixture.ticks <= Math.ceil(fixture.distance / slowestPace * 60) + fixture.routePointCount * 2,
     'played carry stays within native walking speed and waypoint settling budget');
   t.diagnostic(JSON.stringify({ticks: fixture.ticks, walked: fixture.walked, distance: fixture.distance, routePointCount: fixture.routePointCount}));
+  assert.equal(fixture.ticks, 1421); assert(fixture.walked > 7100);
+  assert.deepEqual(fixture.routePoints.slice(-4),[
+    {x:4032,y:2976},{x:4320,y:2784},{x:4416,y:2784},{x:4500,y:2960},
+  ],'the actual carrying motor follows the measured current approach before parking');
   assert.equal(fixture.parked.ledger.receipt.carrier, null);
   assert.equal(fixture.parked.ledger.receipt.phase, 'interrupted');
   assert.equal(f.api.cargoCaseCollisionV108(fixture.parked.ledger, council.from.point), 'cargo-lot-wide-v108');

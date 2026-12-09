@@ -34,6 +34,8 @@ function Fixture(){
  const menuRoot=useRef(null);
  const saveRef=useRef(save),[screen,setScreen]=useState(()=>save.inventory.harvestV112.specimens.length?'workshop':'hunt'),[generation,setGeneration]=useState(0),[status,setStatus]=useState(''),lastResult=useRef(null),sessionAliveRef=useRef(true);
  const callbacks=useRef(null),activeHuntSessionRef=useRef(null),kindRef=useRef('rites'),resumeRef=useRef(null);
+ const reserveCapturePendingUpdateRefV1=useRef(null);
+ const [reserveCaptureWritePendingV1,setReserveCaptureWritePendingV1]=useState(false);
  const closeWorkshop=()=>{audit.menuBacks=(audit.menuBacks??0)+1;setScreen('menu');};
  useMenuGamepad(menuRoot,screen==='workshop','lifecycle:'+screen,closeWorkshop,{confirmButton:save.settings.huntAccessibility.gamepadButtons.jump,backButton:save.settings.huntAccessibility.gamepadButtons.interact});
  const recordSave=useCallback(value=>{saveRef.current=value;setSave(value);},[]);
@@ -41,6 +43,8 @@ function Fixture(){
  if(callbacks.current===null)callbacks.current=makeGameClientCallbacksV112({
   saveRef,sessionAliveRef,activeHuntSessionRef,setSave:recordSave,setScreen:value=>setScreen(value==='debrief'?'workshop':value),setToast:value=>{audit.toasts.push(value);setStatus(value);},
   setSaveFailure:value=>{audit.failure=value;},setLastResult:value=>{lastResult.current=value;},clearHuntSession:()=>{audit.clears++;activeHuntSessionRef.current=null;},
+  setLastMedicalReturnRunIdV1:value=>{audit.lastMedicalReturnRunIdV1=value;},
+  reserveCapturePendingUpdateRefV1,setReserveCaptureWritePendingV1,
  });
  window.__onHuntLifecycleMountV112=handle=>{
   audit.mounts++;audit.runtime=handle;
@@ -63,6 +67,9 @@ function Fixture(){
  };
  return()=>{delete window.__onHuntLifecycleMountV112;};
  },[recordSave]);
+ useEffect(()=>{
+  audit.captureWrite=()=>({updateSerialized:reserveCapturePendingUpdateRefV1.current,pending:reserveCaptureWritePendingV1});
+ },[reserveCaptureWritePendingV1]);
  useEffect(()=>{
   Object.assign(audit,{
    save:()=>JSON.parse(JSON.stringify(saveRef.current)),disk:()=>JSON.parse(localStorage.getItem(SAVE_STORAGE_KEY)),result:()=>lastResult.current,

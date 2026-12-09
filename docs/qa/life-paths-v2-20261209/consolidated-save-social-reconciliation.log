@@ -1,0 +1,136 @@
+TAP version 13
+# Subtest: an unconfirmed exact primary is acknowledged without another write and its observation advances
+ok 1 - an unconfirmed exact primary is acknowledged without another write and its observation advances
+  ---
+  duration_ms: 39.872126
+  type: 'test'
+  ...
+# Subtest: quota failure and a silently dropped write permit retry only while the original bytes remain
+ok 2 - quota failure and a silently dropped write permit retry only while the original bytes remain
+  ---
+  duration_ms: 10.311098
+  type: 'test'
+  ...
+# Subtest: a temporary reconciliation read denial retains the receipt for a later retry
+ok 3 - a temporary reconciliation read denial retains the receipt for a later retry
+  ---
+  duration_ms: 3.927033
+  type: 'test'
+  ...
+# Subtest: a different primary from the same owner remains a conflict and does not refresh observation
+ok 4 - a different primary from the same owner remains a conflict and does not refresh observation
+  ---
+  duration_ms: 3.501928
+  type: 'test'
+  ...
+# Subtest: equivalent parsed data with different bytes cannot be mistaken for the attempted write
+ok 5 - equivalent parsed data with different bytes cannot be mistaken for the attempted write
+  ---
+  duration_ms: 5.669429
+  type: 'test'
+  ...
+# Subtest: a foreign owner, storage key or storage instance cannot use an old receipt
+ok 6 - a foreign owner, storage key or storage instance cannot use an old receipt
+  ---
+  duration_ms: 4.50886
+  type: 'test'
+  ...
+# Subtest: a replaced campaign cannot be adopted or overwritten by the previous owner's receipt
+ok 7 - a replaced campaign cannot be adopted or overwritten by the previous owner's receipt
+  ---
+  duration_ms: 6.958301
+  type: 'test'
+  ...
+# Subtest: a newer local observation cannot be rewound even if the old attempted bytes reappear
+ok 8 - a newer local observation cannot be rewound even if the old attempted bytes reappear
+  ---
+  duration_ms: 7.587757
+  type: 'test'
+  ...
+# Subtest: caller mutation or a fabricated result cannot change the private attempted bytes
+ok 9 - caller mutation or a fabricated result cannot change the private attempted bytes
+  ---
+  duration_ms: 5.045763
+  type: 'test'
+  ...
+# Subtest: GameClient retries the identical city choice without duplicating it or changing inventory
+ok 10 - GameClient retries the identical city choice without duplicating it or changing inventory
+  ---
+  duration_ms: 11.445155
+  type: 'test'
+  ...
+# Subtest: GameClient refreshes then rejects a different stale action before it can erase the confirmed one
+ok 11 - GameClient refreshes then rejects a different stale action before it can erase the confirmed one
+  ---
+  duration_ms: 6.764663
+  type: 'test'
+  ...
+# Subtest: GameClient also requires a fresh action when a different social subsystem triggered recovery
+ok 12 - GameClient also requires a fresh action when a different social subsystem triggered recovery
+  ---
+  duration_ms: 5.656098
+  type: 'test'
+  ...
+# Subtest: GameClient retries quota failures and continues to refuse a genuinely concurrent writer
+ok 13 - GameClient retries quota failures and continues to refuse a genuinely concurrent writer
+  ---
+  duration_ms: 6.273408
+  type: 'test'
+  ...
+# Subtest: GameClient drops an old owner's pending receipt without rolling a replacement back
+ok 14 - GameClient drops an old owner's pending receipt without rolling a replacement back
+  ---
+  duration_ms: 4.665696
+  type: 'test'
+  ...
+# Subtest: a detached campaign cannot commit a queued social decision
+ok 15 - a detached campaign cannot commit a queued social decision
+  ---
+  duration_ms: 1.191943
+  type: 'test'
+  ...
+# Subtest: GameClient refuses social writes while preserving a pending trophy receipt, then resumes
+ok 16 - GameClient refuses social writes while preserving a pending trophy receipt, then resumes
+  ---
+  duration_ms: 3.477109
+  type: 'test'
+  ...
+# Subtest: pre-career campaigns keep the field absent across normalize, import and unrelated durable social changes
+ok 17 - pre-career campaigns keep the field absent across normalize, import and unrelated durable social changes
+  ---
+  duration_ms: 4.868442
+  type: 'test'
+  ...
+# Subtest: GameClient durably starts, resumes and settles a real career outing while distinguishing uncertain field gestures
+ok 18 - GameClient durably starts, resumes and settles a real career outing while distinguishing uncertain field gestures
+  ---
+  duration_ms: 97.520383
+  type: 'test'
+  ...
+# Subtest: GameClient confirms an uncertain retirement once and reload cannot reopen its sealed chronicle
+ok 19 - GameClient confirms an uncertain retirement once and reload cannot reopen its sealed chronicle
+  ---
+  duration_ms: 22.043915
+  type: 'test'
+  ...
+# Subtest: GameClient preserves the played capture and admission lock through quota failure and exact retry
+ok 20 - GameClient preserves the played capture and admission lock through quota failure and exact retry
+  ---
+  duration_ms: 782.750868
+  type: 'test'
+  ...
+# Subtest: GameClient preserves the played capture and admission lock through readback failure and exact retry
+ok 21 - GameClient preserves the played capture and admission lock through readback failure and exact retry
+  ---
+  duration_ms: 452.398422
+  type: 'test'
+  ...
+1..21
+# tests 21
+# suites 0
+# pass 21
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 6481.865005

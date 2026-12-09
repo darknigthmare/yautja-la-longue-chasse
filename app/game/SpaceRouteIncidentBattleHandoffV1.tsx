@@ -34,9 +34,12 @@ export type SpaceRouteIncidentHunterV1 = Pick<ShipBoardingV1Props, "loadout" | "
  * const SpaceRouteIncidentBattleHandoffV1 = lazy(() => import("./SpaceRouteIncidentBattleHandoffV1"));
  * <SpaceRouteIncidentBattleHandoffV1 pilot={pilot} hunter={hunter} onComplete={settle} onExit={close} />
  */
-export default function SpaceRouteIncidentBattleHandoffV1({ pilot, hunter, suspended = false, pilotAssist, onComplete, onExit }: {
+export default function SpaceRouteIncidentBattleHandoffV1({ pilot, hunter, suspended = false, pilotAssist,
+  initialHullPercent, onComplete, onExit }: {
   pilot: SpaceRouteIncidentPilotV1;
   hunter: SpaceRouteIncidentHunterV1;
+  /** V161 physical instance, read from the campaign's durable hull journal. */
+  initialHullPercent?: number;
   /** Freezes the battle while the owning screen is suspended (settings, modal). */
   suspended?: boolean;
   /** Scripted helm for QA captures; see `ClanShipSpaceBattleV1`. */
@@ -46,7 +49,9 @@ export default function SpaceRouteIncidentBattleHandoffV1({ pilot, hunter, suspe
 }) {
   const [boarding, setBoarding] = useState<SpaceBattleBoardingResultV1 | null>(null);
   const conclude = (battle: SpaceBattleResultV1, fought: ShipBoardingResultV1 | null) => {
-    const report = spaceRouteIncidentBattleReportV1(battle, fought);
+    // Only the actual on-screen battle supplies this opt-in hull observation.
+    // The full report is written atomically with the sourced incident choice.
+    const report = spaceRouteIncidentBattleReportV1(battle, fought, { observeHull: true });
     // An unreadable result cannot name a choice: the incident stays pending with its two buttons.
     if (report) onComplete(report); else onExit();
   };
@@ -59,6 +64,7 @@ export default function SpaceRouteIncidentBattleHandoffV1({ pilot, hunter, suspe
           onExit={() => conclude(boarding, null)} />
       </Suspense>
       : <ClanShipSpaceBattleV1 seed={pilot.seed} encounterId={pilot.encounterId} enemyName={pilot.enemyName}
+        initialHullPercent={initialHullPercent}
         suspended={suspended} pilotAssist={pilotAssist}
         onComplete={(result) => conclude(result, null)} onExit={onExit} onBoarding={setBoarding} />}
   </div>;

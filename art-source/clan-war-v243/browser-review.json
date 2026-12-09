@@ -1,0 +1,173 @@
+{
+  "schema": "clan-war-browser-review.v243",
+  "reviewedOn": "2026-12-05",
+  "timezone": "Europe/Paris",
+  "surface": "Native React components bundled for local QA at http://127.0.0.1:4173/; not a production deployment.",
+  "previewOutputs": [
+    {
+      "file": "app.js",
+      "bytes": 13224636,
+      "sha256": "ac591ad1da62e4e47b9b8ac972584a81df77890492fa55e1bf5b6dc4dc4efa88"
+    },
+    {
+      "file": "app.css",
+      "bytes": 226707,
+      "sha256": "563ee15b26f98fa17fb352fefebafc4c3758a61cccb32f6f683bc7fa7637a285"
+    }
+  ],
+  "inputHashMismatches": [],
+  "checkpointFiles": [
+    {
+      "file": "docs/qa/clan-war-rts-v243/both-supports-probed.save.json",
+      "sha256": "3199a92fbc16780f6ff8fef838d003bdf6a267a461d91bb13b38408fb4847519"
+    },
+    {
+      "file": "docs/qa/clan-war-rts-v243/finite-support-installed.save.json",
+      "sha256": "faa9f9465519211c3309440eafa59ea6b99e84df2901ede19aa3b61cb231b7e9"
+    },
+    {
+      "file": "docs/qa/clan-war-rts-v243/physical-return.save.json",
+      "sha256": "cf37191aa8eb002261331517d9e5c326372aac0f8a603f0c25337c85db069cfd"
+    },
+    {
+      "file": "docs/qa/clan-war-rts-v243/same-cargo-returned.save.json",
+      "sha256": "26ba02bee8456bfcfaf3aad877dffd94619a742333681b73673b41f1383315f4"
+    },
+    {
+      "file": "docs/qa/clan-war-rts-v243/same-patient-returned.save.json",
+      "sha256": "26ba02bee8456bfcfaf3aad877dffd94619a742333681b73673b41f1383315f4"
+    },
+    {
+      "file": "docs/qa/clan-war-rts-v243/same-sled-in-traction.save.json",
+      "sha256": "cc7098ce027bf04f75800f37384ffb45e48af2b355885bc03b04559c3b507fad"
+    },
+    {
+      "file": "docs/qa/clan-war-rts-v243/source-patient-carried.save.json",
+      "sha256": "86272e327601093d75b7679149230641702562e313c6fb7ce20dd7f794f9ac5a"
+    },
+    {
+      "file": "docs/qa/clan-war-rts-v243/source-start.save.json",
+      "sha256": "3f38f70b6208421b3faee8d54d1ae5b2c0c07dffa65ebee82cbc12926528795e"
+    }
+  ],
+  "interactionMethod": "Public controls and file-import chooser. No browser state injection. Existing local position and archives preserved.",
+  "rts17": {
+    "patient": {
+      "checkpoint": "source-patient-carried.save.json",
+      "observed": [
+        "Imported paused, one U17 carrying the source U19 body.",
+        "Selected the carrier and used the public deposit control. Patient shown on the ground, 8 HP.",
+        "Used the public recovery command, resumed the simulation, and paused after the patient was carried again, at displayed 00:24.",
+        "The final desktop pause banner leaves the focused body unobscured."
+      ],
+      "fullRoutePlayedByHand": false
+    },
+    "sled": {
+      "checkpoint": "same-sled-in-traction.save.json",
+      "observed": [
+        "Two operators selected through the mission panel. A single loaded sled and both towing bodies rendered.",
+        "Public release command changed the visible phase to traction interrompue.",
+        "Public haul command and resumed simulation restored two operators and traction."
+      ],
+      "progressBeforeRelease": 15.400000000000318,
+      "progressAfterRelease": 15.400000000000318,
+      "progressAfterResumption": 27.866666666667243
+    },
+    "report": {
+      "checkpoint": "physical-return.save.json",
+      "method": "Imported completed native-engine checkpoint, not a full manual victory.",
+      "visibleHeading": "MANDAT ACCOMPLI",
+      "returned": 7,
+      "lost": 1,
+      "leftBehind": 0,
+      "objectsReturned": 1,
+      "completedObjectives": 5,
+      "displayedClock": "01:48"
+    }
+  },
+  "assaultOr024": {
+    "observed": [
+      "Departure refused without a real U20 formation.",
+      "Recruited W3-U20 for 13 RAV: the displayed exercise reserve decreased from 120 to 107.",
+      "The 45-second recruitment delay completed; W115-TEAM-REC-1 appeared, with 0 XP and two fit members.",
+      "Selected the existing U01 and U07 plus the recruited U20; the launch became available.",
+      "Launched OR024, deployed U01 for 16 AP and advanced the first exchange.",
+      "Issued the inspection-post approach. Further step clicks were attempted; their final completed count could not be read after the renderer stopped."
+    ],
+    "lastConfirmedExchange": 1,
+    "missionCompletedInBrowser": false,
+    "screenshotObtained": false
+  },
+  "earlierIntegrationChecks": {
+    "scope": "Earlier integration build before the final presentation-only adjustments; not counted as a complete final-build playthrough.",
+    "observed": [
+      "Both local-priority choices made available before northern objects are seen.",
+      "Selected cargo priority and sent U24 to the southern plate.",
+      "Approach then 3 seconds of real probing; numeric capacity absent before completion and shown afterwards."
+    ]
+  },
+  "interruptions": [
+    {
+      "order": 1,
+      "surface": "RTS17, after portage/deposit/recovery and importing traction.",
+      "toolReport": "The tab's renderer crashed. Reload the tab before reading the page.",
+      "precededBy": "Input.dispatchMouseEvent timeout",
+      "recovery": "Reload succeeded. Subsequent public traction/release/resumption and final-report checks completed."
+    },
+    {
+      "order": 2,
+      "surface": "OR024, during approach with paused 1-exchange controls.",
+      "toolReport": "The tab's renderer crashed. Reload the tab before reading the page.",
+      "precededBy": "Input.dispatchMouseEvent timeout",
+      "recovery": "Reload returned the initial council skeleton."
+    },
+    {
+      "order": 3,
+      "surface": "Council after the second reload, before further game actions.",
+      "toolReport": "The tab's renderer crashed. Reload the tab before reading the page.",
+      "recovery": "Further browser validation stopped."
+    }
+  ],
+  "diagnosticScope": {
+    "causeEstablished": false,
+    "browserMemoryMeasured": false,
+    "gpuMeasured": false,
+    "sourceAndNativeReview": [
+      "Image URLs are reused by the RTS; it does not preload the whole 693-image inventory.",
+      "Native identity checks found no new baseTerrain/terrain/originalTerrain per tick across source, carrying, recovery and hauling sequences.",
+      "The assault preloader is keyed by the unique roles present; a paused 1-exchange click does not run its visual RAF or remount the stage.",
+      "No speculative source or image change was made from these interruptions."
+    ],
+    "consoleCollection": "Incomplete after the renderer interruptions; no claim of an error-free browser console.",
+    "issueReportAttempt": "The browsing-issue reporter could not retain a report because it required the affected page to remain open after the renderer crash."
+  },
+  "screenshots": [
+    {
+      "file": "art-source/clan-war-v243/qa/rts17-carried.jpg",
+      "bytes": 128489,
+      "sha256": "cd96bae4b86d6617b08d1de1be1f603d19df2adbe0a58ee3dfecf02c53e6cc90"
+    },
+    {
+      "file": "art-source/clan-war-v243/qa/rts17-ground.jpg",
+      "bytes": 135099,
+      "sha256": "e0147948dd6cc12c92f7c042f61dee3dc47f9756e8df9757e109dba3a7094c2a"
+    },
+    {
+      "file": "art-source/clan-war-v243/qa/rts17-return.jpg",
+      "bytes": 49809,
+      "sha256": "8e7bc48c3c29dce5b1b93adc240f3626d4747ea36ce2aa0b4d86654a1d4c161c"
+    },
+    {
+      "file": "art-source/clan-war-v243/qa/rts17-traction.jpg",
+      "bytes": 133765,
+      "sha256": "51450ca232e76ce2d5fe0172b1dc823b83b4551f02d14b73741342185c53bfe3"
+    }
+  ],
+  "browserStabilityValidated": false,
+  "fpsMeasured": false,
+  "audioListeningMeasured": false,
+  "fullVictoriesPlayedByHand": false,
+  "productionBuild": false,
+  "humanArtValidated": false,
+  "canonCertified": false
+}

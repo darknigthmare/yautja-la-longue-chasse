@@ -1,0 +1,357 @@
+{
+  "schemaVersion": 1,
+  "systemId": "SYS-15",
+  "status": "design-only-not-executed",
+  "sourceDocument": "SYS15-RANGS-RITES-RESPONSABILITES-R4-20261208.md",
+  "scenarios": [
+    {
+      "id": "SYS15-QA-R4-001",
+      "title": "Deux pistes de rang et deux ordres historiques restent lisibles",
+      "preconditions": [
+        "Préparer une campagne actuelle, une chronique portant l’ancien rite de la Piste sans guide et une sauvegarde V35 avec accès reconnus.",
+        "Le profil peut atteindre un seuil V166 tandis que la chronique ne possède pas encore le certificat correspondant."
+      ],
+      "steps": [
+        "Ouvrir les dossiers de profil, chronique et droits avec les trois variantes.",
+        "Atteindre un seuil de carrière sans accomplir la cérémonie narrative ; relire les accès.",
+        "Présenter la variante actuelle à Elite sans Adjutant, puis présenter la variante legacy autorisée par son ordre.",
+        "Tenter de créer le rite legacy dans une nouvelle partie et recharger les dossiers déjà acquis."
+      ],
+      "expected": [
+        "La promotion automatique historique de la piste de profil reste reconnue comme comportement existant ; elle n’est pas présentée comme cérémonie jouée.",
+        "L’ordre actuel suit les gardes de chronique et l’ancien ordre ne vaut que pour la sauvegarde admissible.",
+        "La migration conserve les accès V35 sans fabriquer les preuves ou témoins d’un chapitre.",
+        "Les niveaux tardifs et titres de la bible ne sont pas déclarés intégrés à partir des quatre IDs de profil.",
+        "Aucun certificat antérieur valide n’est effacé lors de la lecture ou du refus."
+      ],
+      "invariants": [
+        "Rang de profil distinct du certificat",
+        "Compatibilité sans histoire inventée",
+        "Ordre L-01 à L-10 conservé"
+      ],
+      "priority": "P0",
+      "executionStatus": "not-executed"
+    },
+    {
+      "id": "SYS15-QA-R4-002",
+      "title": "Une preuve garde son origine et ne donne pas plusieurs actes",
+      "preconditions": [
+        "Une chasse réelle a un reçu d’origine et deux copies de consultation.",
+        "Un original requis est exposé ou stocké ailleurs ; un autre exemplaire peut avoir été acquis légalement sans participation à sa chasse."
+      ],
+      "steps": [
+        "Présenter les trois copies comme trois actes indépendants.",
+        "Présenter une crête acquise auprès d’un tiers comme preuve d’une chasse personnelle.",
+        "Ouvrir l’archive alors que l’original exigé par le rite n’est pas encore reçu au poste.",
+        "Faire arriver le vrai original puis faire partir le témoin après réception de sa déposition."
+      ],
+      "expected": [
+        "Les copies sont rapprochées vers une origine unique, sans multiplier mérite ni voix.",
+        "Possession légale et participation à la chasse restent distinctes.",
+        "L’archive ne crée pas l’original sur le socle ; le rite attend les conditions physiques qu’il exige.",
+        "La déposition déjà reçue reste consultable après départ, avec son origine.",
+        "Un manque de preuve est indiqué comme incomplet, sans qualification automatique de fraude."
+      ],
+      "invariants": [
+        "Origine unique",
+        "Objet distinct de l’acte",
+        "Dépôt réel",
+        "Absence non assimilée à culpabilité"
+      ],
+      "priority": "P0",
+      "executionStatus": "not-executed"
+    },
+    {
+      "id": "SYS15-QA-R4-003",
+      "title": "Le service d’un Adjutant conserve les absents et le rang acquis",
+      "preconditions": [
+        "Nomination M029 réellement inscrite ; nouveau mandat de retour avec participants identifiés.",
+        "Une route peut devenir indisponible et un participant peut nécessiter un porteur ou des soins."
+      ],
+      "steps": [
+        "Préparer le mandat en incluant un participant encore engagé dans des soins.",
+        "Résoudre sa disponibilité ou l’écarter réellement du groupe avant départ.",
+        "Jouer une issue avec retour partiel, déposer ou transférer réellement le patient puis présenter le rapport.",
+        "Provoquer un refus du writer du rapport partiel, puis une écriture réussie dont seule la relecture échoue ; rapprocher avant nouvel essai.",
+        "Recharger et présenter le même reçu de service à nouveau."
+      ],
+      "expected": [
+        "Une affectation seule ne déploie pas le patient ; la réservation médicale est respectée.",
+        "Les arrivants, absents et blessés restent identifiés et localisés.",
+        "Le porteur ne récupère sa capacité qu’après dépôt ou transfert de garde confirmé.",
+        "Le Leader peut constater un service partiel, avec obligations et secours ouverts chez leur propriétaire.",
+        "L’issue partielle et le propriétaire de chaque obligation ouverte doivent être durablement confirmés avant clôture. Un refus ou résultat incertain reste en attente et ne libère pas les engagements ; le rapprochement ne répète pas le règlement.",
+        "Ni nouvelle nomination Adjutant ni suppression du rang acquis ni répétition des récompenses du mandat."
+      ],
+      "invariants": [
+        "Retour réellement reçu",
+        "Absents conservés",
+        "Un seul portage",
+        "Nomination non rejouée"
+      ],
+      "priority": "P1",
+      "executionStatus": "not-executed"
+    },
+    {
+      "id": "SYS15-QA-R4-004",
+      "title": "La préparation Elite délègue aux preuves natives",
+      "preconditions": [
+        "Sauvegarde actuelle après Adjutant, puis variante legacy admissible.",
+        "Les retours des huit chasses, la crête, le Quatza-Rij solitaire, la maîtrise et les trois traces L-06 peuvent être présents ou manquants."
+      ],
+      "steps": [
+        "Retirer successivement chaque preuve de la projection de test sans changer le contenu historique réel.",
+        "Tenter de remplacer une trace d’exercice par un score de Pit ou une déclaration du panneau.",
+        "Présenter une crête encore en transit, puis la réceptionner réellement.",
+        "Accomplir les postes, témoins et dernière commande native avec une révision valide."
+      ],
+      "expected": [
+        "Chaque manque garde son motif propre ; le panneau n’écrit pas de preuve de substitution.",
+        "Honneur utile, ordre de chronique, huit chasses et exigences natives sont relus.",
+        "Les traces d’exercice restent vérifiées par leur moteur et le Pit n’est pas un remplacement.",
+        "La reconnaissance est écrite par le propriétaire Elite existant, sans second drapeau parallèle.",
+        "L’accès à une voie de clan ne livre pas gratuitement coque, équipage ou autorité illimitée."
+      ],
+      "invariants": [
+        "Autorité native conservée",
+        "Conditions réellement remplies",
+        "Pas de preuve synthétique"
+      ],
+      "priority": "P1",
+      "executionStatus": "not-executed"
+    },
+    {
+      "id": "SYS15-QA-R4-005",
+      "title": "Une cérémonie interrompue ne réarme pas le certificat",
+      "preconditions": [
+        "Toutes les exigences du rite sont recevables et le joueur est au bon poste.",
+        "La présentation audiovisuelle peut être interrompue avant ou après inscription durable."
+      ],
+      "steps": [
+        "Interrompre avant le geste obligatoire puis demander le certificat.",
+        "Terminer le geste, provoquer un refus du writer et reprendre le même règlement.",
+        "Confirmer durablement, fermer pendant la présentation puis recharger.",
+        "Revenir au poste et demander de regarder une seconde fois la présentation."
+      ],
+      "expected": [
+        "Un saut audiovisuel ne remplace pas un acte jouable encore requis.",
+        "Un refus d’écriture ne publie pas de rang ou droit nouveau.",
+        "Après confirmation, la reprise conserve le certificat et ne rejoue ni coût ni gratification.",
+        "Rouvrir le poste ou regarder la cérémonie relit le résultat sans réarmer la commande.",
+        "La sortie et le retour physique requis restent distincts de l’écran de victoire."
+      ],
+      "invariants": [
+        "Acte obligatoire conservé",
+        "Effet durable avant annonce",
+        "Certificat unique"
+      ],
+      "priority": "P1",
+      "executionStatus": "not-executed"
+    },
+    {
+      "id": "SYS15-QA-R4-006",
+      "title": "Une charge ne dédouble ni spécialiste ni moyen confié",
+      "preconditions": [
+        "Un titulaire possède une fonction et un mandat dont les droits sont précis.",
+        "Un mentor ou médecin est réservé ailleurs ; un remplaçant consentant et apte peut être présent ou absent."
+      ],
+      "steps": [
+        "Demander la présence simultanée du spécialiste au service initial et à la cérémonie.",
+        "Proposer une délégation sans accord ni transfert des moyens.",
+        "Jouer une relève compatible, transmettre les biens et confirmer leur réception.",
+        "Tester une commande hors périmètre du mandat nouvellement reçu."
+      ],
+      "expected": [
+        "L’engagement concurrent est refusé et le premier service conserve son personnel jusqu’à libération autorisée.",
+        "Ni une nomination ni un ordre à distance ne crée une personne, un navire ou un équipement.",
+        "La délégation n’est effective que sur les droits et moyens réellement reçus.",
+        "Le titulaire garde l’histoire et les obligations non transférées.",
+        "Les commandes hors mandat restent indisponibles avec motif précis."
+      ],
+      "invariants": [
+        "Personne unique",
+        "Mandat borné",
+        "Consentement du remplaçant",
+        "Moyens effectivement transmis"
+      ],
+      "priority": "P1",
+      "executionStatus": "not-executed"
+    },
+    {
+      "id": "SYS15-QA-R4-007",
+      "title": "Le Pit ne devient pas une monnaie de rang",
+      "preconditions": [
+        "Une session Pit V5 est rattachée à son propriétaire et demeure séparée de la campagne.",
+        "Préparer résultat actuel, replay, entraînement et résultat ancien absent de la fenêtre bornée des IDs appliqués."
+      ],
+      "steps": [
+        "Présenter chaque résultat au dossier de candidature comme promotion directe.",
+        "Tenter d’importer son honneur, ses marques ou son trophée dans la campagne.",
+        "Pour une future qualification explicitement autorisée, vérifier mode, acteur, origine et version avant toute admission.",
+        "Répéter la demande après éviction de l’ID dans la fenêtre locale du Pit."
+      ],
+      "expected": [
+        "Aucune promotion rituelle ni ressource de campagne ne provient automatiquement d’un résultat Pit.",
+        "Replay et entraînement ne fabriquent ni chasse, ni retour, ni cérémonie.",
+        "Un éventuel indice accepté reste soumis à l’autorité de campagne et à son contrat encore à produire.",
+        "L’absence dans la liste des 1 024 résultats n’est pas une preuve de nouveauté.",
+        "Si l’historique requis n’est plus vérifiable, la demande reste refusée ou à rapprocher ; elle ne gagne pas un second règlement."
+      ],
+      "invariants": [
+        "Sessions séparées",
+        "Fenêtre bornée non éternelle",
+        "Preuve vérifiable avant admission",
+        "Aucun gain gratuit"
+      ],
+      "priority": "P0",
+      "executionStatus": "not-executed"
+    },
+    {
+      "id": "SYS15-QA-R4-008",
+      "title": "Un consentement couvre le passage exact avant engagement",
+      "preconditions": [
+        "Préavis de la branche voisine disponible pour un vrai passage ; aucun avertissement de perte pour une simple hausse de rang sans saut.",
+        "Un raccord versionné entre l’ellipse native concernée et la chronologie cible est requis avant la nouvelle commande globale."
+      ],
+      "steps": [
+        "Consulter la progression et attendre dans le menu, puis refuser le départ.",
+        "Accepter un plan précis puis changer groupe, durée, source de continuité ou engagement d’une personne affectée.",
+        "Provoquer missing, recovering, déploiement, service réservé ou travaux financés avant départ dans des variantes.",
+        "Résoudre le blocage, reconfirmer puis faire apparaître une conséquence nouvelle avant le règlement.",
+        "Tester un ancien reçu d’ellipse sans correspondance civile et un jalon déjà appliqué."
+      ],
+      "expected": [
+        "Lecture, attente et refus n’avancent pas le monde et ne retirent pas les acquis.",
+        "Le consentement périmé est invalidé ; il ne vaut pas accord pour un autre passage ou un autre groupe.",
+        "Les blocages sont résolus par leur propriétaire, sans soin ou disparition imposé par la confirmation.",
+        "La mutation temporelle est suspendue avant règlement si une conséquence nouvelle sort du plan accepté ; les résultats locaux acquis sont conservés.",
+        "Les 80/325 ans narratifs ne s’ajoutent pas implicitement aux arrivées ; l’ancien reçu reste valide sans date inventée et un jalon confirmé ne se répète pas."
+      ],
+      "invariants": [
+        "Préavis avant irréversibilité",
+        "Revalidation départ et règlement",
+        "Pas de double horloge",
+        "Ancien acte conservé"
+      ],
+      "priority": "P0",
+      "executionStatus": "not-executed"
+    },
+    {
+      "id": "SYS15-QA-R4-009",
+      "title": "Une restriction peut être levée sans dette fictive ni perte de rang",
+      "preconditions": [
+        "Rang acquis conservé et restriction de fonction identifiée.",
+        "Préparer une accusation fondée et une accusation écartée, chacune soumise à une autorité compétente."
+      ],
+      "steps": [
+        "Examiner les faits, avec deux copies d’un témoignage de même origine.",
+        "Dans la variante écartée, demander le règlement sans imposer de service réparateur.",
+        "Dans la variante fondée, accomplir puis remettre un service complet ou partiel.",
+        "Appliquer la décision, recharger et revisiter le lieu."
+      ],
+      "expected": [
+        "Une origine n’obtient pas deux voix indépendantes.",
+        "L’accusation écartée permet la décision appropriée sans dette de réparation inventée.",
+        "Le service fournit des faits à l’autorité ; il ne lève pas seul sa propre restriction.",
+        "Seuls les droits désignés sont rétablis ou maintenus ; rang acquis et historique restent conservés.",
+        "La visite ne rejoue ni restitution, ni prime, ni réhabilitation."
+      ],
+      "invariants": [
+        "Autorité compétente",
+        "Acquittement sans dette",
+        "Droits ciblés",
+        "Historique conservé"
+      ],
+      "priority": "P1",
+      "executionStatus": "not-executed"
+    },
+    {
+      "id": "SYS15-QA-R4-010",
+      "title": "Writer refusé, révision périmée et import étranger restent sans effets fictifs",
+      "preconditions": [
+        "Dossier, rite et campagne possèdent leur propriétaire et leurs versions connus.",
+        "Le dernier règlement modifie des éléments détenus par le même writer de campagne ; une preuve extérieure conserve son stockage."
+      ],
+      "steps": [
+        "Soumettre une révision ancienne, puis une commande correcte avec writer refusé.",
+        "Simuler écriture durable suivie de confirmation perdue ; reprendre par rapprochement.",
+        "Importer une sauvegarde étrangère ou une version future inconnue.",
+        "Recharger une sauvegarde antérieure au nouveau champ, puis tester une vieille copie avec acte déjà consommé par l’autorité active."
+      ],
+      "expected": [
+        "La révision périmée refuse la mutation et un refus d’écriture ne publie pas de droit.",
+        "La confirmation perdue est rapprochée avant nouvel essai ; aucun double certificat, coût ou saut.",
+        "Propriétaire étranger et version future ne remplacent pas la campagne active.",
+        "Le champ absent n’invente ni rite, ni témoin, ni sanction et conserve les acquis historiques.",
+        "Les preuves extérieures suivent un contrat de réception explicite ; aucun succès local ne prouve une transaction globale."
+      ],
+      "invariants": [
+        "Propriétaire unique",
+        "Version protégée",
+        "Rapprochement avant répétition",
+        "Acquis sans fabrication"
+      ],
+      "priority": "P0",
+      "executionStatus": "not-executed"
+    },
+    {
+      "id": "SYS15-QA-R4-011",
+      "title": "Parcours et présentation restent physiques et accessibles",
+      "preconditions": [
+        "Une scène de cérémonie et un retour de service disposent de leurs vrais passages et postes.",
+        "Une voix peut être présente ou seulement archivée ; les entrées clavier, manette et tactile sont prévues pour la future intégration."
+      ],
+      "steps": [
+        "Jouer approche, présentation, décision, interruption et sortie sur chaque entrée prise en charge.",
+        "Lire un refus ou un préavis sans déclencher de commande du monde derrière le panneau.",
+        "Comparer témoin présent, absence et consultation d’archive.",
+        "Inspecter gestes, pièces modulaires, sons optionnels et indicateurs sans leur attribuer un effet de jeu."
+      ],
+      "expected": [
+        "Les passages et postes sont réellement atteints ; aucun débrief ne téléporte le groupe.",
+        "Le motif et l’action suivante sont lisibles sur chaque entrée ; le monde ne reçoit pas une commande parasite.",
+        "La voix archivée n’est pas présentée comme un corps revenu.",
+        "Les contrôles artistiques sont séparés des comportements et un asset manquant garde son statut.",
+        "La seule lecture du panneau n’accorde aucune progression."
+      ],
+      "invariants": [
+        "Présence réelle",
+        "Archive distincte du corps",
+        "Commandes sans propagation",
+        "Preuves artistiques séparées"
+      ],
+      "priority": "P2",
+      "executionStatus": "not-executed"
+    },
+    {
+      "id": "SYS15-QA-R4-012",
+      "title": "Les quatre raccords conservent leurs acquis après reprise complète",
+      "preconditions": [
+        "Les quatre parcours R4 sont implémentés sur une révision identifiée et leurs propriétaires natifs sont disponibles.",
+        "Préparer issue complète, partielle, refus initial et reprise après interruption pour chacun."
+      ],
+      "steps": [
+        "Jouer chaque parcours de préparation à conséquence sur la même identité de campagne.",
+        "Reprendre après fermeture puis après export/import compatible.",
+        "Revenir sur les sources, lieux et décisions déjà réglés.",
+        "Comparer journal de rite, droits, personnes, stock, époque et obligations ouvertes.",
+        "Consigner séparément comportement, navigation, art et éventuelles mesures de performance."
+      ],
+      "expected": [
+        "Les quatre parcours ont des issues atteignables avec leurs gardes réelles.",
+        "Une fermeture ne rend pas disparu un acteur ni disponible un matériel encore engagé.",
+        "Les certificats, consommations et passages temporels confirmés ne se répètent pas.",
+        "Les obligations partielles restent attribuées et visibles ; aucune hausse de rang universelle n’est déduite d’un service.",
+        "La recette ne devient exécutée qu’après preuve rattachée au SHA, au mode et à l’environnement réellement parcourus."
+      ],
+      "invariants": [
+        "Boucle complète",
+        "Acquis conservés",
+        "Obligation avec propriétaire",
+        "Statut de preuve exact"
+      ],
+      "priority": "P2",
+      "executionStatus": "not-executed"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "id": "H026",
+  "full_body_prompt": "Use case: historical-scene. Asset type: standalone individual full-body photographic character reference for a science-fiction hunting game. Create ONE photorealistic original adult human, entire figure visible from top of head to soles of feet, including hands and period equipment. Vertical 2:3 composition with generous empty margins above head and below feet, no cropping of body or equipment. Dark muted olive-gray seamless studio background, subtle grounding shadow, soft readable cinematic side lighting, natural colors, exceptionally real skin and textile detail, no beauty retouching. Outfit and carried equipment plausible to the date and region in the dossier. This person has been abducted in ordinary period clothes: no futuristic devices, no alien armor. Distinctive believable facial anatomy, practical hairstyle, natural imperfections, expressive alert gaze. No celebrities, text, writing, watermark, logos, frame, grid, collage, gore, additional people. Dossier: {\"age\":39,\"alliance\":\"Elle respecte ceux qui reviennent chercher les retardataires et quitte les meneurs qui mentent sur les départs.\",\"behavior\":\"Elle surveille les deux extrémités des passerelles, mais retourne dangereusement près des blessés abandonnés.\",\"era\":\"Vers 560\",\"escape\":\"Elle sécurise les franchissements et organise l’embarquement après ouverture de l’appareil.\",\"gear\":\"Hachette, corde goudronnée, couteau, manteau de laine\",\"id\":\"H026\",\"name\":\"Mara la Passeuse\",\"origin\":\"Littoral dalmate, près de Salone\",\"role\":\"Réparatrice de bacs\",\"story\":\"Elle a maintenu une traversée ouverte pendant une évacuation. Elle cherche désormais des compagnons qui l’attendront réellement.\",\"trophy\":\"Petit flotteur sculpté par son fils\"}. Specific appearance: 39-year-old Dalmatian woman, sturdy compact body, olive fair skin, square expressive face, strong nose, gray-hazel eyes, chestnut hair braided and tied at nape, weathered hands. Brown wool cloak over russet linen tunic, ankle length practical dark skirt, simple leather ankle shoes, thick tarred rope coil at shoulder and hatchet at waist, small carved wooden float.",
+  "portrait_prompt": "Use case: identity-preserve. Input image is the identity and outfit reference. Create ONE separate square photorealistic head-and-shoulders portrait of this exact adult character. Preserve exactly face shape, age, skin tone, eyes, hair, facial hair, scars, costume neck and upper shoulders from the reference. Dark muted olive-gray seamless studio background, same soft readable cinematic side lighting and natural colors, highly detailed natural skin, realistic photographic proportions. Head fully visible with margin above hair, both shoulders visible, direct attentive gaze. Frame as square close portrait, head occupying about 55 percent image height. No text, labels, logos, collage, border, additional people, or invented costume. ",
+  "revision_v2": {
+    "armed_at_selection": true,
+    "primary_weapon": "Épée courte de fer",
+    "edits": [
+      {
+        "id": "H026",
+        "edit_type": "weapon_added_full_body",
+        "mode": "builtin_image_gen",
+        "prompt": "Use case: identity-preserve, precise-object-edit. Edit target Image 1 is the full-body photograph of Mara la Passeuse H026; Image 2 is her close portrait and is the exact face identity reference. Make ONE revised full-body photo. Change only her presently empty left hand at image right to hold a practical short iron sword, straight double-edged blade with simple small guard and worn wooden grip, plausible circa 560 Dalmatia. Hold the sword low beside her thigh with blade pointed toward the ground, fully visible and separate from her body. Preserve exactly her face, age, expression, brown braided hair, body build, rust-red tunic, brown wool cloak and brooch, skirt, footwear, existing tools and rope, pose of the other arm, original muted olive studio background and soft photographic lighting. No extra strap across chest, no armour addition, no change to collar or shoulders. Keep complete head-to-feet framing with margin and same vertical aspect ratio. Natural hand anatomy, plausible single weapon grip; no blood, text, logos, borders, duplicate person or collage. This is the same original fictional adult human, now visibly armed.\n",
+        "reference_images": [
+          "/workspace/scratch/6ac184d37189/recovered_warriors/extracted_v1/full_body/H026_full_body.png",
+          "/workspace/scratch/6ac184d37189/recovered_warriors/extracted_v1/portraits/H026_portrait.png"
+        ],
+        "generated_source": "/workspace/scratch/6ac184d37189/generated_images/exec-b576fd1e-7dde-4b6e-917e-6eeaf2673e2f.png",
+        "output_file": "/workspace/scratch/6ac184d37189/output/human_warriors/full_body/H026_full_body.png",
+        "width": 1024,
+        "height": 1536,
+        "bytes": 1958169,
+        "sha256": "0336ef33403f5e2186104aac2037d3aa6e90af3114c61a7ddbf5187a7c91a6ce",
+        "portrait_preserved": true,
+        "portrait_sha256": "2953fcd32ae5e4f3ed7dd863b59bd2f661dfed24c37448abeacaec8e09ccbb3a",
+        "visual_check": "passed: short iron sword visible in lowered hand; head and feet complete; face, hair, clothing, rope, lighting and background match original portrait; no added chest strap."
+      }
+    ],
+    "full_body_current": "full_body/H026_full_body.png",
+    "portrait_current": "portraits/H026_portrait.png"
+  }
+}

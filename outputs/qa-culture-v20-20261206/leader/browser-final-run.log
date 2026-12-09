@@ -1,0 +1,63 @@
+{
+  "passed": true,
+  "checks": 14,
+  "sourceFiles": 454,
+  "screenshots": [
+    {
+      "file": "1100-duel-suspended.png",
+      "width": 1100,
+      "sha256": "287cba0edb0b316e0a647a34036f78fe0d4213bdddb659e99d4b587d8c3a294e"
+    },
+    {
+      "file": "390-foundation-suspended.png",
+      "width": 390,
+      "sha256": "db2e124352206854e7f24e88e5deff78545d9d9cd72036ec5de5b54f110a5ec2"
+    }
+  ],
+  "errors": [],
+  "missingAssets": [],
+  "layout": [
+    {
+      "width": 1100,
+      "scenario": "suspended foundation",
+      "viewport": 1100,
+      "document": 1100,
+      "overflow": false
+    },
+    {
+      "width": 1100,
+      "scenario": "acquired title at zero honor",
+      "viewport": 1100,
+      "document": 1100,
+      "overflow": false
+    },
+    {
+      "width": 1100,
+      "scenario": "suspended duel opening",
+      "viewport": 1100,
+      "document": 1100,
+      "overflow": false
+    },
+    {
+      "width": 1100,
+      "scenario": "completed challenge",
+      "viewport": 1100,
+      "document": 1100,
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "scenario": "suspended foundation",
+      "viewport": 390,
+      "document": 390,
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "scenario": "acquired title at zero honor",
+      "viewport": 390,
+      "document": 390,
+      "overflow": false
+    }
+  ]
+}

@@ -6,15 +6,20 @@ import vm from 'node:vm';
 import {build} from 'esbuild';
 const render=ts.createSourceFile('PitCanvas.tsx',await fs.readFile('app/game/PitCanvas.tsx','utf8'),ts.ScriptTarget.Latest,true,ts.ScriptKind.TSX);
 let predicate;
-const findRender=node=>{if(ts.isConditionalExpression(node)&&node.whenTrue.getText(render).includes('Exporter le replay JSON')&&node.condition.getText(render).includes('availableReplay.engineVersion'))predicate=node.condition.getText(render);ts.forEachChild(node,findRender);};findRender(render);assert(predicate);
+const findRender=node=>{if(ts.isConditionalExpression(node)&&node.whenTrue.getText(render).includes('Exporter le replay JSON')&&node.condition.getText(render).includes('availableReplay.fighters.some'))predicate=node.condition.getText(render);ts.forEachChild(node,findRender);};findRender(render);assert(predicate);
 const bundle=await build({stdin:{contents:"export * from './app/game/systems/pitRosterExpansion';export * from './app/game/systems/pitOriginalFightersV56';",resolveDir:process.cwd()},bundle:true,write:false,format:'esm',platform:'node'});
 const p=await import('data:text/javascript;base64,'+Buffer.from(bundle.outputFiles[0].text).toString('base64'));
 const allowed=new Function('availableReplay','isPitExpansionFighterId','isPitOriginalFighterIdV56','return '+predicate);
+// V16/V17 native replays and the earlier expansion/original V56 formats all
+// retain their export path; unrelated legacy versions still need that roster.
 const hasButton=(engineVersion,fighters=['feral-hunter','scar'])=>allowed({engineVersion,fighters},p.isPitExpansionFighterId,p.isPitOriginalFighterIdV56);
-test('actual victory JSX offers export for the real unvaried Feral/ScarV17 recording and retainsV16',()=>{
+test('actual victory JSX offers V16/V17 export and preserves expansion export across engine versions',()=>{
+ const expansion=p.PIT_EXPANSION_FIGHTER_IDS[0];
+ for(const fighters of [[expansion,'feral-hunter'],['feral-hunter',expansion]]){
+  for(const version of [15,16,17,18])assert.equal(hasButton(version,fighters),true);
+ }
  for(const fighters of [['feral-hunter','scar'],['scar','feral-hunter']]){
-  assert.equal(hasButton(17,fighters),true);assert.equal(hasButton(16,fighters),true);
-  assert.equal(hasButton(15,fighters),false);assert.equal(hasButton(18,fighters),false);
+  for(const version of [11,15,16,17,18])assert.equal(hasButton(version,fighters),version===16||version===17);
  }
 });
 test('the actual export predicate keeps previously admitted expansion and originalV56 branches intact',()=>{

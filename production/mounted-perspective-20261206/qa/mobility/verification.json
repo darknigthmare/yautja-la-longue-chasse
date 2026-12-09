@@ -1,0 +1,50 @@
+{
+  "status": "PASS",
+  "baselineCommit": "6233a9b826bc65370723bf92f56c7c5144b37f87",
+  "browser": "Chromium158.0.8127.0",
+  "launchAdaptation": "Local module path and browser executable provider only",
+  "scriptChange": "Compare sustained heading against two fresh DOM paints after pointerup, not a stale pre-release snapshot. Bound tightened from0.2 to0.00002 radians. Actual trusted pointerup and continued acceleration remain required.",
+  "scenarios": [
+    {
+      "id": "baseline",
+      "expectedPassed": true,
+      "observedPassed": true,
+      "matchesExpectation": true,
+      "checks": 12,
+      "postReleaseHeadingDelta": 0,
+      "preReleaseHeadingDelta": 0.1349999999999999,
+      "scriptSha256": "dc264346c8afa0d783e86d6257527ce86c2d662a8c0ad3e2209cdf9f77536c0b"
+    },
+    {
+      "id": "delayed-release",
+      "expectedPassed": true,
+      "observedPassed": true,
+      "matchesExpectation": true,
+      "checks": 12,
+      "postReleaseHeadingDelta": 0,
+      "preReleaseHeadingDelta": 0.5399999999999999,
+      "scriptSha256": "9a3af8005b4e3fa40925c07ebd57ea3bdcbb12afa7fdb3a3d047fc38ed0f4867"
+    },
+    {
+      "id": "negative-held-steering",
+      "expectedPassed": false,
+      "observedPassed": false,
+      "matchesExpectation": true,
+      "checks": 1,
+      "postReleaseHeadingDelta": 1.0799999999999998,
+      "preReleaseHeadingDelta": 1.2599999999999998,
+      "scriptSha256": "c66dd1eb38bce9828ed67aa2a7acf4bfec8099c957b4ce8258571ad6f3f90e5e"
+    }
+  ],
+  "sourceHashes": {
+    "scripts/qa-mobility-controls-native.mjs": "076754622cab9f7f5d44feae1070c2809a420357c14de3404f1decd7a612a0b2",
+    "scripts/build-mobility-browser-fixture.mjs": "0c23e94bedf2e91fb81d7c11b3846ffe79ae38ee0b7d2f403a51f64134ae50ac",
+    "tests/mobility/browser-entry.tsx": "41220055b0bbbedcc968b3668d721afec05564e449ce1655aa093e2f7bd325ae",
+    "app/game/MobilityDrivingYard.tsx": "7d7f89933b3a9fcbc054910a00bc2fa25dc015a78659e0ba00ca7435a6f9c8ed",
+    "app/game/MobilityGarage.tsx": "3f57d1d57578adff51f4f05986972a871227409fc417c9e8299a739604e1330b",
+    "app/game/systems/mobility/controls.ts": "949eee61c903b18130ed5c19d6a6b9bd321337a9874ec4e38a54cf207bc6350c",
+    "app/game/systems/mobility/course.ts": "818af5a76918c08c73a5aeecbff16c5c47a1905fd6d57953d94c7f7b37a8b7ff",
+    "app/game/systems/mobility/controller.ts": "3f47eca85e7b80836ae0117318db0a1d99543deb577e6667810c5b3b1839bf17"
+  },
+  "scope": "Actual mobility component; gamepad API fixture is declared, no physical hardware claim; no gameplay code modified for this QA fix."
+}

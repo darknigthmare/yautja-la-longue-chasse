@@ -1,0 +1,76 @@
+{
+  "headDuringRequestedTests": "1956d91e047fccfab0329fc62ce2defd0c40aa09",
+  "headAtCompletion": "1956d91e047fccfab0329fc62ce2defd0c40aa09",
+  "runner": "node --experimental-strip-types --test --test-concurrency=1 --test-reporter=tap",
+  "requestedCoverage": {
+    "files": 20,
+    "passingTests": 258,
+    "skippedTests": 0,
+    "unresolvedFailures": 0,
+    "note": "Initial 217 passing assertions; one process failure was solely ENOENT for docs/hunt-mechanics-v112.json. Restored exact HEAD blob, then all 41 catalogue assertions passed. The other 19 files were not rerun."
+  },
+  "neighbourCoverage": {
+    "files": 3,
+    "passingTests": 29,
+    "unresolvedFailures": 0
+  },
+  "logs": [
+    {
+      "path": "/tmp/merge290-followthrough-tests.log",
+      "role": "20 requested files; one catalogue module blocked by absent sparse document",
+      "sha256": "379084e4f15c176738a86fd3294d52a84c1b749e3146d5fcd3916c41fded258b",
+      "counts": {
+        "tests": 218,
+        "pass": 217,
+        "fail": 1,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 41072.91076
+      }
+    },
+    {
+      "path": "/tmp/merge290-followthrough-catalogue-rerun.log",
+      "role": "blocked catalogue module rerun after exact HEAD document restoration",
+      "sha256": "5b20c6bfa5f1c6f88a103fe237d120cf525ac93b4e788215db3e800725c2c8fe",
+      "counts": {
+        "tests": 41,
+        "pass": 41,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 2127.36627
+      }
+    },
+    {
+      "path": "/tmp/merge290-followthrough-neighbours.log",
+      "role": "3 neighbouring gadget/forge files for concrete merge paths",
+      "sha256": "94a47f1502082c81c62431cc8b2f8bb9f30a76b7b469fb8092c387e7397bfd80",
+      "counts": {
+        "tests": 29,
+        "pass": 29,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 5754.054882
+      }
+    }
+  ],
+  "trackedDocumentRestoredExactly": true,
+  "sourceHashes": {
+    "app/game/ConservationPanelV112.tsx": "ce317b9779faa050d8bd870f11933c75b83237c55ac7da5a4230fc702bb6fe5b",
+    "app/game/HuntCanvas.tsx": "4c0e0fcf4c13ecf810d94ac13e1e9af2a3f48208103d11327f1d1d36167a772e",
+    "app/game/systems/huntRitesRuntimeV77.ts": "accbcc85b5cae0bde246eb37e5e33e5148fe88021c0fad2e47624ae25cb61768",
+    "app/game/GameClient.tsx": "419af71598355790f89a0bce14ed188c3f3e2c3b529d83541086ed3dbad19045",
+    "app/game/systems/playerProstheticsCombatV1.ts": "dfc7cb56cb19607befa505faa4a4c762c5b4f937678b757b1bc7e5f805d6c5f0",
+    "app/game/systems/playerProstheticsV1.ts": "d0c5badb4d339eaf26f8b612d78d3c6d88a10d92bfaf43a5ff25b5838320416a"
+  },
+  "changedSourcesDuringTests": [],
+  "limitations": [
+    "Source tests; no new native browser campaign traversal.",
+    "No new art 1:1 certification.",
+    "Global strict typecheck remains parent-owned."
+  ]
+}

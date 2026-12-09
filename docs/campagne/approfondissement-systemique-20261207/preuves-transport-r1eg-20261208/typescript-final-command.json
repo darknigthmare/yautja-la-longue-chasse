@@ -1,0 +1,11 @@
+{
+  "command": [
+    "node",
+    "--max-old-space-size=3072",
+    "node_modules/typescript/bin/tsc",
+    "--noEmit"
+  ],
+  "exitCode": 0,
+  "durationSeconds": 14.677,
+  "reason": "Final GameClient scene container ref added after full gates; no reducer change"
+}

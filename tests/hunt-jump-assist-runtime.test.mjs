@@ -15,7 +15,10 @@ const ast = ts.createSourceFile("HuntCanvas.tsx", source, ts.ScriptTarget.Latest
 const bundled = await build({
   stdin: {
     contents: `${source.replace("export default function HuntCanvas", "function HuntCanvas")}
-export { makeGameState, applyPlayerJump, updatePlayerJump, updatePlayer, stepGame, pollGamepad, isHeldKeyboardAction, HUNT_CONTROL_ACTIONS, captureCheckpoint, restoreCheckpoint, snapshot, discoverWorldScreen, freshJumpAssistState, matchingControlActions, firstHuntObservation, createFirstHuntLearning, firstHuntHint, serializeActiveHuntCheckpoint, deserializeActiveHuntCheckpoint }; export { defaultSave } from "./save"; export { MISSION_BY_ID } from "./data"; export { DEFAULT_CONTROL_BINDINGS } from "./systems/controlBindings"; export {stepHoldTogglesV112,freshRitualAssistV112} from "./systems/huntAccessibilityV112";`,
+export { clearHuntScoutTargetV4, hunterAppearanceHasMask, makeGameState, applyPlayerJump, updatePlayerJump, updatePlayer, stepGame, pollGamepad, isHeldKeyboardAction, HUNT_CONTROL_ACTIONS, captureCheckpoint, restoreCheckpoint, snapshot, discoverWorldScreen, freshJumpAssistState, matchingControlActions, firstHuntObservation, createFirstHuntLearning, firstHuntHint, serializeActiveHuntCheckpoint, deserializeActiveHuntCheckpoint }; export { boardingNativeHuntLifecycleV14, attachBoardingNativeHuntLifecycleV14, boardingNativePersistenceV13, checkpointBoardingNativeHuntV14, persistencePayloadFor, ritePersistenceKeyV77, huntPodRecoveryPersistenceKey, medicompPersistenceKey, heritageFieldMarkerV152, heritageFieldHuntsV152 }; export { defaultSave } from "./save"; export { MISSION_BY_ID } from "./data"; export { DEFAULT_CONTROL_BINDINGS } from "./systems/controlBindings"; export {stepHoldTogglesV112,freshRitualAssistV112} from "./systems/huntAccessibilityV112"; export {interruptPredatorLeap} from "./systems/predatorLeapHunt";
+export { createMimicryAudioV275 } from "./systems/mimicryAudioV275";
+export { resolveMimicryProgramV276, normalizeMimicryProfileV276 } from "./systems/mimicryProfileV276";
+export { normalizeMimicryProgramV275 } from "./systems/mimicryProgramV275";`,
     resolveDir: fileURLToPath(new URL("../app/game/", import.meta.url)),
     sourcefile: fileURLToPath(canvasUrl), loader: "tsx",
   },
@@ -36,13 +39,15 @@ const plain = value => JSON.parse(JSON.stringify(value));
 const close = (actual, expected, tolerance = 1e-6) => assert.ok(Math.abs(actual - expected) < tolerance, `${actual} expected ${expected}`);
 
 function lifecycle(name, environment) {
-  let declaration;
+  const declarations=[];
   const visit = (node) => {
-    if (ts.isVariableDeclaration(node) && node.name.getText(ast) === name) declaration = node;
+    if (ts.isVariableDeclaration(node) && node.name.getText(ast) === name) declarations.push(node);
     else ts.forEachChild(node, visit);
   };
   visit(ast);
-  assert.ok(declaration, `production ${name} handler exists`);
+  assert.equal(declarations.length,1,`One production ${name} handler exists.`);
+  const [declaration]=declarations;
+  assert.ok(declaration.initializer&&ts.isArrowFunction(declaration.initializer));
   const code = ts.transpileModule(`const handler = ${declaration.initializer.getText(ast)};`, {
     compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.None },
   }).outputText;
@@ -63,20 +68,42 @@ function fixture({ boost = false, missionId = "jungle-vey" } = {}) {
   const input = { keyboardHeld: new Set(), touchHeld: new Set(), gamepadHeld: new Set(), pressed: new Set(), previousGamepadButtons: [], activeGamepadIndex: null, gamepadNeedsNeutral: true, gamepadDialogActions: [], pointerScreen: null };
   const environment = {
     ...runtime, input, game: state, mission, loadout: save.loadout, inventory: save.inventory,
-    appearance: save.appearance, difficulty: "hunter", reducedGore: false, screenShake: false,
+    appearance: save.appearance, runtimeAppearance: save.appearance, difficulty: "hunter", reducedGore: false, screenShake: false,
+    // This movement-only VM has no AudioContext. Observe the lifecycle boundary;
+    // the dedicated vocal suite verifies the actual channel stop/dispose.
+    stoppedVoices: 0, stopVocals() { environment.stoppedVoices += 1; },
+    // The production factory owns a real controller, with no audio output in
+    // this movement VM. Restart must dispose it and construct a fresh one.
+    sceneAudioFactoryRefV275: { current: undefined }, vocalFactoryRef: { current: undefined },
+    frozenMimicryClipIdsV275: [...state.mimicryAvailableClipIdsV275],
+    frozenMimicryProfileV276: runtime.normalizeMimicryProfileV276(save.mimicryProfileV276,
+      { owner: save.mimicryProfileV276?.owner ?? "", availableClipIds: state.mimicryAvailableClipIdsV275 }),
     hardcoreHunt: false,
+    // This fixture is a ground hunt after its briefing, without a heritage route.
+    openingActive:false,openingInterruptedV14:false,
+    frozenPreyContinuityV1:null,frozenBoardingCaptivesV10:[],frozenNativeBoardingV13:false,
+    frozenNativeHuntV14:false,invalidResume:false,nativeDecisionNotifiedV13:false,
+    heritageFieldRecorded:false,heritageFieldRef:{current:{route:null}},
     ecologyRunSeed: "jump-retry", activeBindings: runtime.DEFAULT_CONTROL_BINDINGS,
     Element: class Element {}, lastObservedPaused: false, lastTime: 0, accumulator: 0,
     lastObservedPhase: state.phase, lastPersistedElapsed: 0, lastPersistedCheckpointIndex: 0,
     performance: { now: () => 1234 }, setUi() {}, emitPersistence() {}, persistHuntRef: { current: undefined },
     guideEnabled: mission.id === "jungle-vey",
     guideLearning: runtime.createFirstHuntLearning(runtime.firstHuntObservation(state)),
-    openingHint: null,
+    openingHint: null, openingActive: false, openingInterruptedV14: false,
+    frozenPreyContinuityV1: null, frozenBoardingCaptivesV10: [], frozenPlayerRecoverySpeedV1: 1,
+    frozenSupportSortieV2: undefined, frozenFieldSupplyFlightV3: undefined,
+    frozenPlayerInjuryModeV1: "standard", frozenPlayerTraumaEnabledV1: false,
+    frozenNativeBoardingV13: false, nativeDecisionNotifiedV13: false,
     setOpeningHint(hint) { environment.openingHint = hint; },
-    // VM lifecycle extraction excludes the optional heritage marker closure.
-    // Its full behavior is covered separately; jump/retry tests need this binding only.
-    attachHeritageField() {},
+    // The optional hound is absent from this movement fixture.
+    frozenHound: null,
   };
+  environment.makeMimicryAudioV275 = lifecycle("makeMimicryAudioV275", environment);
+  environment.mimicryAudioV275 = environment.makeMimicryAudioV275();
+  environment.heritageFieldActive=lifecycle("heritageFieldActive",environment);
+  environment.attachHeritageField=lifecycle("attachHeritageField",environment);
+  environment.attachNativeBoardingPersistenceV13=lifecycle("attachNativeBoardingPersistenceV13",environment);
   environment.isInteractiveControl = lifecycle("isInteractiveControl", environment);
   const keyDown = lifecycle("onKeyDown", environment);
   const keyUp = lifecycle("onKeyUp", environment);
@@ -226,6 +253,7 @@ test("focus loss clears all input devices and ignores held A until neutral on re
   f.poll(); f.down(); f.input.touchHeld.add("jump");
   controller.buttons[0].pressed = true; f.poll();
   f.blur();
+  assert.equal(f.environment.stoppedVoices, 1);
   assert.equal(f.state.paused, true);
   assert.equal(f.state.jumpAssist.requiresRelease, true);
   for (const field of ["keyboardHeld", "touchHeld", "gamepadHeld", "pressed"]) assert.equal(f.input[field].size, 0);
@@ -242,8 +270,12 @@ test("real retry handler clears buffered and held inputs while preserving acquir
   f.state.lastCheckpoint = runtime.captureCheckpoint(f.state);
   f.down(); f.state.jumpAssist.bufferSeconds = 0.1;
   f.input.touchHeld.add("jump"); f.input.gamepadHeld.add("jump");
+  const previousMimicryAudio = f.environment.mimicryAudioV275;
   f.restart();
   const restarted = f.environment.game;
+  assert.equal(previousMimicryAudio.stats().disposed, true, "checkpoint retry closes the old native device controller");
+  assert.notEqual(f.environment.mimicryAudioV275, previousMimicryAudio);
+  assert.equal(f.environment.mimicryAudioV275.stats().disposed, false);
   assert.equal(restarted.jumpAssist.requiresRelease, true);
   assert.equal(restarted.jumpAssist.bufferSeconds, 0);
   assert.equal(restarted.jumpAssist.coyoteSeconds, 0);
@@ -267,8 +299,12 @@ test("real retry without checkpoint resets the guide from the new hunt and keeps
     const f = fixture({ missionId });
     f.environment.guideLearning = { ...f.environment.guideLearning, distance: 500, jumped: true, resumed: true };
     f.environment.openingHint = { id: "stale-hint" };
+    const previousMimicryAudio = f.environment.mimicryAudioV275;
     f.restart();
     const restarted = f.environment.game;
+    assert.equal(previousMimicryAudio.stats().disposed, true, "a fresh hunt also closes the old native device controller");
+    assert.notEqual(f.environment.mimicryAudioV275, previousMimicryAudio);
+    assert.equal(f.environment.mimicryAudioV275.stats().disposed, false);
     assert.equal(f.environment.guideLearning.resumed, false);
     assert.equal(f.environment.guideLearning.distance, 0);
     assert.equal(f.environment.guideLearning.jumped, false);

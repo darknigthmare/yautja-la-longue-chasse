@@ -1,0 +1,26 @@
+{
+  "status": "passed",
+  "chromium": "153.0.8010.0",
+  "viewport": {
+    "desktop": [
+      1440,
+      1000
+    ],
+    "mobile": [
+      390,
+      844
+    ]
+  },
+  "checks": [
+    "Field discovery is unknown, held E can be interrupted, and the first act reveals only its own fact",
+    "A physical choice changes the next objective and is remembered in the journal",
+    "The keyboard choice reaches the same native branch and the next staircase is guidable",
+    "A physical hall return leaves a pending campaign handover and no extra field objective",
+    "The narrow viewport keeps both choices and the journal inside the screen",
+    "A new native Garage outing opts into V244 and resumes its actual recorded commands after reload"
+  ],
+  "failure": null,
+  "errors": [],
+  "failedRequests": [],
+  "scope": "Real components and inputs. Field positions and previous acts are prepared by the fixture; one new native Garage recording is reloaded. This is not a full human playthrough of all quests."
+}

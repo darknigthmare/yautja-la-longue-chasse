@@ -90,7 +90,7 @@ test("L'import refuse les signaux inventés, les gestes hors portée et les reç
   }
 });
 
-test("Le graphe de vol dessert douze repères distincts, sur écran large et étroit", () => {
+test("Le graphe de vol dessert quarante-deux repères distincts, sur écran large et étroit", () => {
   const flight = qa.load("app/game/galaxyFlight.ts");
   const seen = new Set();
   for (const signal of signals.ORBITAL_SIGNALS_V175) {
@@ -114,5 +114,15 @@ test("Le graphe de vol dessert douze repères distincts, sur écran large et ét
       }
     }
   }
-  assert.equal(seen.size, 12);
+  // Four original V175 signals are immutable. SPACE-03 adds one original
+  // telemetric, three-gesture patrol per other authored system.
+  assert.equal(signals.orbitalSignalsInV175("system-oseris").length, 2);
+  assert.equal(signals.orbitalSignalsInV175("system-nivalis").length, 2);
+  const registry = qa.load("app/game/galaxyRegistry.ts").GALAXY_SYSTEM_REGISTRY;
+  for (const system of registry) {
+    assert(signals.orbitalSignalsInV175(system.id).length > 0, system.id);
+  }
+  assert.equal(signals.ORBITAL_SIGNALS_V175.length, 14);
+  assert.equal(seen.size, signals.ORBITAL_SIGNALS_V175.reduce((total, signal) =>
+    total + signal.steps.length, 0));
 });

@@ -1,0 +1,27 @@
+[
+  {
+    "name": "navigation-v16",
+    "command": "node --experimental-strip-types --test --test-concurrency=1 tests/ship-boarding-deck-navigation-v16.test.mjs",
+    "exitCode": 0,
+    "log": "node-tests-v16.log"
+  },
+  {
+    "name": "navigation-neighbors",
+    "command": "node --experimental-strip-types --test --test-concurrency=1 tests/ship-boarding-crew-physics-v8.test.mjs tests/ship-boarding-captives-v10.test.mjs tests/ship-boarding-captives-v11.test.mjs tests/ship-boarding-captive-combat-v12.test.mjs tests/hunt-insertion.test.mjs",
+    "exitCode": 0,
+    "log": "node-tests-neighbors.log"
+  },
+  {
+    "name": "eslint-navigation",
+    "command": "./node_modules/.bin/eslint app/game/systems/shipBoardingDeckNavigationV16.ts app/game/systems/shipBoardingFollowerNavigationV12.ts app/game/systems/huntInsertion.ts app/game/systems/shipBoardingCaptivesV10.ts tests/ship-boarding-deck-navigation-v16.test.mjs --max-warnings=0",
+    "exitCode": 0,
+    "log": "eslint.log"
+  },
+  {
+    "name": "diff-check-navigation",
+    "command": "git diff --check -- app/game/systems/shipBoardingDeckNavigationV16.ts app/game/systems/shipBoardingFollowerNavigationV12.ts app/game/systems/huntInsertion.ts app/game/systems/shipBoardingCaptivesV10.ts tests/ship-boarding-deck-navigation-v16.test.mjs",
+    "exitCode": 0,
+    "stdout": "",
+    "note": "Path-scoped source diff check; new files also passed the strict ESLint invocation."
+  }
+]

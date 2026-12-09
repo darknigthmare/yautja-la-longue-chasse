@@ -31,7 +31,7 @@ for (const source of logistics.CLAN_LOGISTICS_AUDIO_V108) {
   assert.equal(createHash('sha256').update(bytes).digest('hex'), source.sha256);
   assets.set(source.src, bytes);
 }
-const bundle = await build({
+const bundle = await build({external:['/game/*'],
   stdin: {loader: 'tsx', sourcefile: 'w3-s15.fixture.tsx', resolveDir: process.cwd(), contents: `
     import {createRoot} from 'react-dom/client';
     import ClanSupplyRouteV109 from './app/game/ClanSupplyRouteV109';

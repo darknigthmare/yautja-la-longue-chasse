@@ -9,7 +9,7 @@ import {formationCampaignRoute, formationEnvironment, formationModel} from './he
 import {p} from './helpers/solo-v67-campaign-route.mjs';
 import {homeworldQaModelV64} from '../scripts/homeworld-qa-model-v64.mjs';
 
-const tribunal=homeworldQaModelV64(process.cwd(),['honorTribunalV147.ts']);
+const tribunal=homeworldQaModelV64(process.cwd(),['honorTribunalV147.ts','spaceRescuePresenceR1EF.ts','spaceRescueRecoveryPresenceR1EH.ts','spaceRescuePresenceR1EE.ts','mimicrySaveReferencesV276.ts','lifeActivitiesV2.ts']);
 
 const source=await readFile(new URL('../app/game/GameClient.tsx',import.meta.url),'utf8'),tree=ts.createSourceFile('GameClient.tsx',source,ts.ScriptTarget.Latest,true,ts.ScriptKind.TSX);
 function find(name){let found;function visit(n){if(ts.isVariableDeclaration(n)&&n.name.getText(tree)===name)found=n;ts.forEachChild(n,visit);}visit(tree);assert(found,'actual GameClient declaration '+name);return found;}
@@ -20,7 +20,8 @@ function fixture(save){const key='solo-runtime-v70-'+n++,values=new Map([[key,JS
  const initial=p.loadSaveWithStatus(store,key).save,env={...p,...thresholdsTemple,...tribunal,entry:{ownerCreatedAt:initial.createdAt},sessionAliveRef:{current:true},pendingTrophyCommitRef:{current:null},save:initial,saveRef:{current:initial},nurseryWriteAttemptRef:{current:null},nurseryPersistenceHealthyRef:{current:true},pendingSocialWriteRef:{current:null},pendingTerminalRunRef:{current:null},activeHuntSessionRef:{current:null},SAVE_STORAGE_KEY:key,window:{localStorage:store},
   setSave(s){env.save=s;},setSaveFailure(v){env.failure=v;},setNurseryPersistenceError(v){notices.push(v);},setHubLocation(){},setScreen(s){screens.push(s);},
   writeSaveWithStatus(s){return p.writeSaveWithStatus(s,store,key);},reconcileSaveWrite(a,o){return p.reconcileSaveWrite(a,o,store,key);}};
- for(const name of ['reconcileNurseryAttempt','persistNursery','enterSoloV70','checkpointSoloV70','progressSoloV70','returnFromSoloV70'])env[name]=implementation(name,env);
+ env.mimicryWriteAttemptRefV276={current:null};
+ for(const name of ['reconcileMimicryAttemptV276','writeCampaignAfterMimicryV276','reconcileNurseryAttempt','persistNursery','enterSoloV70','checkpointSoloV70','progressSoloV70','returnFromSoloV70'])env[name]=implementation(name,env);
  return{env,values,key,screens,notices,quota(v){quota=v;},uncertain(){afterWrite=true;},store};
 }
 

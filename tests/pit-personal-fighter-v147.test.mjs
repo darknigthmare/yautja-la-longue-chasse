@@ -113,7 +113,7 @@ test("V147 the name is shown on the live J1 slot only, never in a replay", async
 
 test("V147 replays record the base fighter: no new id, validation unchanged", async () => {
   const m = await bundle;
-  assert.equal(Object.keys(m.PIT_FIGHTERS).some(id => /personal|campaign|v147/i.test(id)), false);
+  assert.equal(Object.keys(m.PIT_FIGHTERS).some(id => /personal|avatar|v147/i.test(id)), false);
   const recorder = m.createPitReplayRecorder({ fighters: [m.PIT_PERSONAL_FIGHTER_BASE_V147, "berserker"], seed: 7 });
   for (let tick = 0; tick < 120; tick++) recorder.append([tick % 20 < 10 ? { right: true } : { attack: "light" }, {}]);
   const replay = recorder.finish();
@@ -132,8 +132,10 @@ test("V147 every tinted rig layer maps to its customisable piece", async () => {
   for (const piece of ["skin", "fishnet", "dreads", "biomask", "chest", "belt", "shoulder", "shin"]) assert.ok(pieces.has(piece), piece);
   assert.deepEqual(m.pitPersonalLayerTintV147("armor-shin-back"), { channel: "armor", piece: "shin" });
   assert.deepEqual(m.pitPersonalLayerTintV147("armor-chest-classic"), { channel: "armor", piece: "chest" });
-  // Equipment without a tintable plate keeps its authored colours.
-  for (const id of ["gauntlet-base", "blades", "blade-housing", "caster-cannon"]) assert.equal(m.pitPersonalLayerTintV147(id), null);
+  for (const [id, piece] of [["gauntlet-base", "gauntlet"], ["blades", "wristblades"], ["blade-housing", "wristblades"], ["caster-cannon", "caster"], ["gear-medkit", "gear"]]) {
+    assert.deepEqual(m.pitPersonalLayerTintV147(id), { channel: "armor", piece });
+  }
+  assert.equal(m.pitPersonalLayerTintV147("unknown-layer"), null);
   const appearance = { chromaticsV113: { armorHex: "#222222" }, piecesV146: { shoulder: { primary: "#ff0000" } } };
   assert.equal(m.pitPersonalLayerChromaticsV147(appearance, { channel: "armor", piece: "shoulder" }).armorHex, "#ff0000");
   assert.equal(m.pitPersonalLayerChromaticsV147(appearance, { channel: "armor", piece: "chest" }).armorHex, "#222222");
@@ -163,22 +165,22 @@ test("V147 the personal slot draws each piece with its own colour", async () => 
     },
   };
   try {
-    const layers = m.getPitFighterArtLayers("jungle-hunter");
-    const images = new Map(layers.map(layer => [layer.src, { complete: true, naturalWidth: 4, naturalHeight: 4, src: layer.src }]));
-    const bank = { images, readyIds: new Set(["jungle-hunter"]), failedIds: new Set() };
     const fighter = m.createPitCombatState("jungle-hunter", "berserker").fighters[0];
     const appearance = { chromaticsV113: {}, piecesV146: { chest: { primary: "#aa1111" }, shoulder: { primary: "#11aa11" }, skin: { primary: "#1111aa" } } };
+    const plan = m.getPitPersonalFighterArtPlan(appearance);
+    const images = new Map(plan.requiredSources.map(src => [src, { complete: true, naturalWidth: 4, naturalHeight: 4, src }]));
+    const bank = { images, plan, ready: true, missingSources: [], supports: new Map() };
     const screen = recordingContext(log, "screen");
     assert.equal(m.drawPitPersonalFighterV147(screen, bank, fighter, 0, 500, appearance), true);
     const fills = new Set(log.filter(entry => entry.call === "fillRect" && entry.label !== "screen").map(entry => entry.fillStyle));
     for (const hex of ["#aa1111", "#11aa11", "#1111aa"]) assert.ok(fills.has(hex), "missing tint " + hex);
     const drawn = log.filter(entry => entry.label === "screen" && entry.call === "drawImage");
     assert.ok(drawn.some(entry => entry.args[0].kind === "recoloured"), "recoloured plates reach the screen");
-    assert.ok(drawn.some(entry => entry.args[0].src?.includes("gauntlet")), "untinted equipment keeps its bitmap");
+    assert.ok(log.some(entry => entry.call === "drawImage" && entry.args[0]?.src?.includes("gauntlet")), "untinted equipment keeps its authored source");
     // Another fighter or an incomplete rig never draws: the published art stays.
     const berserker = m.createPitCombatState("jungle-hunter", "berserker").fighters[1];
     assert.equal(m.drawPitPersonalFighterV147(screen, bank, berserker, 0, 500, appearance), false);
-    assert.equal(m.drawPitPersonalFighterV147(screen, { ...bank, readyIds: new Set() }, fighter, 0, 500, appearance), false);
+    assert.equal(m.drawPitPersonalFighterV147(screen, { ...bank, ready: false }, fighter, 0, 500, appearance), false);
     assert.equal(m.drawPitPersonalFighterV147(screen, null, fighter, 0, 500, appearance), false);
   } finally {
     if (previousDocument === undefined) delete globalThis.document; else globalThis.document = previousDocument;

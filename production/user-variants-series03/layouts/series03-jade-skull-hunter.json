@@ -1,0 +1,299 @@
+{
+  "id": "series03-jade-skull-hunter",
+  "full": [
+    43,
+    9,
+    422,
+    872
+  ],
+  "body": [
+    535,
+    24,
+    422,
+    856
+  ],
+  "alphaCutoff": 16,
+  "bodyHandSideBoundary": 0.19,
+  "gear": [
+    {
+      "slot": "mask",
+      "name": "Biomasque bronze allongé",
+      "crop": [
+        1122,
+        5,
+        152,
+        199
+      ],
+      "target": [
+        0.355,
+        -0.016,
+        0.29,
+        0.18963022
+      ],
+      "rotationDegrees": 0
+    },
+    {
+      "slot": "dreads",
+      "name": "Dreadlocks noires aux bagues dorées",
+      "crop": [
+        1347,
+        8,
+        217,
+        229
+      ],
+      "target": [
+        0.275,
+        0.01,
+        0.45,
+        0.23564482
+      ],
+      "rotationDegrees": 0
+    },
+    {
+      "slot": "chest",
+      "name": "Petites plaques pectorales argentées",
+      "crop": [
+        1257,
+        222,
+        204,
+        117
+      ],
+      "target": [
+        0.33,
+        0.225,
+        0.34,
+        0.09369351
+      ],
+      "rotationDegrees": 0
+    },
+    {
+      "slot": "shoulder-back",
+      "name": "Épaulière gauche olive à pointes",
+      "crop": [
+        1022,
+        189,
+        173,
+        144
+      ],
+      "target": [
+        0.095,
+        0.17,
+        0.25,
+        0.10158595
+      ],
+      "rotationDegrees": 0
+    },
+    {
+      "slot": "shoulder-front",
+      "name": "Épaulière droite olive à pointes",
+      "crop": [
+        1535,
+        189,
+        167,
+        142
+      ],
+      "target": [
+        0.655,
+        0.17,
+        0.25,
+        0.1038691
+      ],
+      "rotationDegrees": 0
+    },
+    {
+      "slot": "gauntlet-back",
+      "name": "Brassard gauche gris et olive",
+      "crop": [
+        1041,
+        333,
+        117,
+        173
+      ],
+      "target": [
+        0.025,
+        0.36,
+        0.2,
+        0.14925405
+      ],
+      "rotationDegrees": 0
+    },
+    {
+      "slot": "gauntlet-front",
+      "name": "Brassard droit gris et olive",
+      "crop": [
+        1561,
+        333,
+        129,
+        168
+      ],
+      "target": [
+        0.775,
+        0.36,
+        0.2,
+        0.13037769
+      ],
+      "rotationDegrees": 0
+    },
+    {
+      "slot": "belt",
+      "name": "Ceinture bronze à boucle",
+      "crop": [
+        1235,
+        366,
+        240,
+        69
+      ],
+      "target": [
+        0.275,
+        0.39,
+        0.45,
+        0.05833014
+      ],
+      "rotationDegrees": 0
+    },
+    {
+      "slot": "loincloth",
+      "name": "Tablier bronze à étages",
+      "crop": [
+        1283,
+        449,
+        145,
+        310
+      ],
+      "target": [
+        0.375,
+        0.435,
+        0.25,
+        0.27168463
+      ],
+      "rotationDegrees": 0
+    },
+    {
+      "slot": "thigh-armor-back",
+      "name": "Plaques de hanche gauche",
+      "crop": [
+        1130,
+        465,
+        115,
+        124
+      ],
+      "target": [
+        0.21,
+        0.445,
+        0.22,
+        0.11868983
+      ],
+      "rotationDegrees": 0
+    },
+    {
+      "slot": "knee-back",
+      "name": "Genouillère gauche ovale",
+      "crop": [
+        1028,
+        620,
+        103,
+        87
+      ],
+      "target": [
+        0.2,
+        0.665,
+        0.19,
+        0.08359637
+      ],
+      "rotationDegrees": 0
+    },
+    {
+      "slot": "knee-front",
+      "name": "Genouillère droite ovale",
+      "crop": [
+        1170,
+        620,
+        105,
+        87
+      ],
+      "target": [
+        0.61,
+        0.665,
+        0.19,
+        0.08270705
+      ],
+      "rotationDegrees": 0
+    },
+    {
+      "slot": "greave-back",
+      "name": "Jambière gauche argentée",
+      "crop": [
+        1028,
+        707,
+        103,
+        153
+      ],
+      "target": [
+        0.2,
+        0.75,
+        0.19,
+        0.1517018
+      ],
+      "rotationDegrees": 0
+    },
+    {
+      "slot": "greave-front",
+      "name": "Jambière droite argentée",
+      "crop": [
+        1170,
+        707,
+        105,
+        153
+      ],
+      "target": [
+        0.61,
+        0.75,
+        0.19,
+        0.14906341
+      ],
+      "rotationDegrees": 0
+    },
+    {
+      "slot": "glove-front",
+      "name": "Trophée crâne tenu à la main",
+      "crop": [
+        1572,
+        684,
+        106,
+        108
+      ],
+      "target": [
+        0.82,
+        0.46,
+        0.18,
+        0.08963466
+      ],
+      "rotationDegrees": 0
+    }
+  ],
+  "weapons": [
+    {
+      "type": "wristblades",
+      "name": "Deux longues lames ivoire",
+      "crop": [
+        1425,
+        651,
+        104,
+        227
+      ],
+      "pivot": [
+        0.66,
+        0.14
+      ],
+      "longSideRigPx": 96,
+      "rotationDegrees": 0,
+      "keepDisconnected": true
+    }
+  ],
+  "notes": [
+    "Modèle jade adapté à la palette, masque bronze, épaulettes olive et armure argent de l'illustration. Base en sous-tenue opaque verte à motifs d'écailles et short opaque permanent, sans dreads ni masque.",
+    "La grande plaque de cuisse droite proposée par le kit n'est pas montée: la référence laisse cette cuisse surtout libre avec une sangle. Le crâne sec est une pièce de main indépendante utilisant le slot glove-front pour suivre la main.",
+    "Pieds et côté droit inférieur partiellement cachés, dos et visage sous le casque reconstruits. La posture neutre remplace l'appui sur le socle de crânes; le socle n'est pas un équipement.",
+    "Fidélité 1:1 non certifiée. Proportions, matériel de poitrine et motifs de la sous-tenue nécessitent validation artistique; ratios des équipements conservés."
+  ]
+}

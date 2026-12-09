@@ -15,7 +15,7 @@ const root=fileURLToPath(new URL("../",import.meta.url));
 const out=resolve(root,"outputs/clan-war-four-modes-v147");
 const key="yautja.clan-war.v115.operations.fenced.v2";
 const sentinel="yautja.v147.unrelated-campaign-safe";
-const bundle=await build({
+const bundle=await build({external:['/game/*'],
   absWorkingDir:root,entryPoints:["tests/browser/clan-war-v147-four-modes.fixture.tsx"],
   bundle:true,platform:"browser",format:"iife",jsx:"automatic",write:false,
   outfile:"four-v147.js",logLevel:"warning",

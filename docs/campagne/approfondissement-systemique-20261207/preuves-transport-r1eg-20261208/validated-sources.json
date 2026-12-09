@@ -1,0 +1,230 @@
+{
+  "base": "729b3694e3098daefc8399a064b801e4eedfd5ff",
+  "tree": "197cd6e746e5dea7b8db8e93c428ad0dbc912c50",
+  "files": [
+    {
+      "path": ".github/workflows/sys02-route-return.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b44bbeb9d2c8851b0e3f7e439b085e67777bd2f6",
+      "bytes": 20462,
+      "sha256": "f9d9c872125317ff6541c2e40b55ef6adde216cf895c0599bb38cb95114fc5bc"
+    },
+    {
+      "path": "app/game/CampaignMainMenu.tsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9fb987803deea911fb77fdfeab50c818fbce42bc",
+      "bytes": 48536,
+      "sha256": "390edd6e16190e2167cd532a09b89a220bb8927d1b97cbc4cd65f954c56b9b21"
+    },
+    {
+      "path": "app/game/ClanShipInterior.tsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5d612e02b6cab18683b57b4ef1fcde8be12393df",
+      "bytes": 52421,
+      "sha256": "b2da84ef9ad672f820d890df26998f10a710c1b94d5d5c7fdf550710fe23c6d0"
+    },
+    {
+      "path": "app/game/GameClient.tsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b666005ef9e0b72de3ea275c0cfa73698746c85f",
+      "bytes": 541776,
+      "sha256": "27a3495658ec3bb60acb455b68ce2637096d75e2fe3792a6f0ff979d3364bedf"
+    },
+    {
+      "path": "app/game/SpaceRescueInterventionPanelR1EF.tsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "69281f35f62bbd10b2de67df50411c15eaa8913e",
+      "bytes": 12336,
+      "sha256": "5cdc1df3f8baa0e4c5c9dc18543faf20716000723aff6a3af1c76ee72d1ec7e5"
+    },
+    {
+      "path": "app/game/SpaceRescueSafeReturnPanelR1E.tsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d7ea424f8dd521ac0447e28896b2431225e08c80",
+      "bytes": 2806,
+      "sha256": "fea88a8f8071e5b00bfb56ba7ef118e490590ab5f7f334777ccbbf07d2973fab"
+    },
+    {
+      "path": "app/game/SpaceRescueSortiePanelR1EB.module.css",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "50729394d214454075d33eef5f618839716b8ef9",
+      "bytes": 2076,
+      "sha256": "b920ad1c4a4e4afd94c7c60f99a6129284fd485d162d25cad21ac0fa3744c916"
+    },
+    {
+      "path": "app/game/SpaceRescueSortiePanelR1EB.tsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "197b188f266663c99f0a7596b37aea26b3d048d8",
+      "bytes": 10095,
+      "sha256": "bea6235888a376f1c3556f5ef415040b19648359f3597fa7e3f79abc26577442"
+    },
+    {
+      "path": "app/game/SpaceRescueTransportPanelR1EG.module.css",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4cc470ef85bcd6daa6a9f5540344329f7d0c4df2",
+      "bytes": 3258,
+      "sha256": "369661be1beb2cbef3066dabec25e7792efc2e408aec50d5e43d81598cd52d8a"
+    },
+    {
+      "path": "app/game/SpaceRescueTransportPanelR1EG.tsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "888dccc0f1589266eabadbf5d4ba4026284aea7f",
+      "bytes": 15929,
+      "sha256": "78892af99b76f3637ea8fb4a4b29a201174063cb0992ce531d628123ba5060c5"
+    },
+    {
+      "path": "app/game/SpaceRoutesPanelV159.tsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "01858c291809328ca3f7ab7cf404f1ecd5cdbb96",
+      "bytes": 25933,
+      "sha256": "59feed8626dcc02fa179994d36cd5760e9498e283747b76ce3ba5acef67b3882"
+    },
+    {
+      "path": "app/game/save.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "65e61822398ea8c077a68a34642fc25178421144",
+      "bytes": 155509,
+      "sha256": "4a1117605625b6e67f4320949213a9fd71de988e8f3c5f1984096f46b392c987"
+    },
+    {
+      "path": "app/game/systems/campaignSlots.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "393b4d7206fe345465cbfd895c6300f35841a9a4",
+      "bytes": 67952,
+      "sha256": "eaae959ea90dd3b991e29023969ee213dc04d5e3e16606edac2eda9a989b2cb9"
+    },
+    {
+      "path": "app/game/systems/completeArchive.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "175aef172738d066d4cae25d2b3022be46528acb",
+      "bytes": 15473,
+      "sha256": "f2eb92150023a32c20641062a9c4041807600286c72b64ba4d5451bce4216080"
+    },
+    {
+      "path": "app/game/systems/spaceRescueInterventionR1EF.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2ed182d2da74964bc93b4c5923e9cb4643c7375d",
+      "bytes": 17349,
+      "sha256": "9fbc6f44c42d3009ea9883faff8fc5ba109a2a77d3a0959e1668de019c6eeb4d"
+    },
+    {
+      "path": "app/game/systems/spaceRescuePresenceR1EE.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "192dccd927d66a93d955e1a664b95770386db463",
+      "bytes": 13653,
+      "sha256": "2ef60db9ea283b08a5de615624bb4cf55f5e173342a1d7d126b57ca47890a064"
+    },
+    {
+      "path": "app/game/systems/spaceRescuePresenceR1EF.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d053b178d694ec270888748c088aac26a439faa6",
+      "bytes": 7897,
+      "sha256": "1ebe18ddbb58e112cc2a91bf445a6da11e7a6e622a0d6202edd00a21e2ba7216"
+    },
+    {
+      "path": "app/game/systems/spaceRescueSafeReturnR1E.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "da4513fe61b418ec053a79dc1590baae2ccda32d",
+      "bytes": 7201,
+      "sha256": "155dad2d7bef4b4334f279e5be35efe9d2772a80ed7537bdf4519da73d43ad09"
+    },
+    {
+      "path": "app/game/systems/spaceRescueSortieR1EB.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "53b89925449b9cfeb66e940c740f7c4a8e06d821",
+      "bytes": 27525,
+      "sha256": "0ed28638477025c60d658ae05cb9f9d83bcf8287d7d196a95160c19a91437a0a"
+    },
+    {
+      "path": "app/game/systems/spaceRescueTransportContinuityR1EG.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4d93b2c164a98f828482ab0deb31b51cceae8379",
+      "bytes": 3688,
+      "sha256": "0aad1bdb6e627226241dd42cf5095971b41c6a03596fd868e8341bcffff40337"
+    },
+    {
+      "path": "app/game/systems/spaceRescueTransportR1EG.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cdad056710df403e5cb91857688547fcec8296de",
+      "bytes": 9698,
+      "sha256": "a28d9f43d884e4ad04862f0498b1a1aa4752d1f34b353d657d4613892ecc067b"
+    },
+    {
+      "path": "app/game/systems/spaceRoutesV159.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4fd05050b43889fbe5487ca0c72fb5fdd78dc91d",
+      "bytes": 77727,
+      "sha256": "1590abc9743de184c9d4115256044265ba81bc86024c4c950abc05b973fb276d"
+    },
+    {
+      "path": "app/game/systems/spaceTravelBoardingV1.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5f1afde9d1082281fe8e6373e30fcff0c9c6c1a1",
+      "bytes": 22115,
+      "sha256": "87e344775a701acd40632203b2f51a76da91902d677545aec471944193808baa"
+    },
+    {
+      "path": "scripts/qa-space-rescue-transport-browser-r1eg.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "adc89be3fc856f008149ca25484a1be3ca4e1d99",
+      "bytes": 25526,
+      "sha256": "5af5b14c493cc8000d98c458aafe9becd948458a4593684bf2785a62578f8730"
+    },
+    {
+      "path": "tests/browser/space-rescue-transport-r1eg/fixture.tsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "97f7cafc643068cabdb84f327099d8bd71bdabaf",
+      "bytes": 6696,
+      "sha256": "4b337a6813d30fad0d0ffcdf6f1f355d5f81f73d3df09eabf001f72a2e52ec0b"
+    },
+    {
+      "path": "tests/helpers/space-rescue-intervention-fixture-r1ef.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "12e617b5b7602a027590b8da542faba1b60d851d",
+      "bytes": 11763,
+      "sha256": "2fd475825ecad11eb3a53e197bc5031e74359d9821effcf36a4f680de627fa27"
+    },
+    {
+      "path": "tests/helpers/space-rescue-transport-fixture-r1eg.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0c42065930ebdca4c62097d147a104f134ef14c8",
+      "bytes": 9555,
+      "sha256": "14230128801d63e9373b9122b2700e4f77fd66f339a3a3d980b30f1120221721"
+    },
+    {
+      "path": "tests/space-rescue-transport-r1eg.test.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "81902b827de9a34b73f225e22db4bc2a599d7861",
+      "bytes": 35001,
+      "sha256": "7218588e6cc1d6194e6bbc0bc1f4b15a3474f2cc3924f521a71309a044e0ed17"
+    }
+  ]
+}

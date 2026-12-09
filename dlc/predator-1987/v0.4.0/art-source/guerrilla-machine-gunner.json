@@ -1,0 +1,56 @@
+{
+  "assetId": "guerrilla-machine-gunner",
+  "generator": "OpenAI image_gen builtin",
+  "generatedAt": "2026-12-07",
+  "prompt": "Use case: stylized-concept. Asset type: one transparent 2D game enemy sprite for Predator (1987). Input image1 is the actual movie reference: use only the camp fighter in the FOREGROUND RIGHT, the man wearing a short flat-topped olive military cap. Input image2 is only a rendering style reference. Create the whole-body foreground gunner, preserving the plain olive military cap with short visor, short dark hair, medium tan skin, plain olive drab long-sleeved shirt, no camouflage on shirt, cloth shoulder strap and muted olive trousers. Dark simple worn boots. His torso leans forward and sideways in a low crouch, intent gaze turned toward the left, both arms reaching toward and holding the long black automatic gun seen across the lower left of reference1. Preserve the reference weapon's plain black metal, long barrel and dark curved magazine silhouette; no optics or futuristic attachment. The figure should remain a distinctive plain-green capped uniform character, not the black-shirt curly-haired man in style reference2. Full figure isolated in a readable three-quarter side view, complete cap, arms, gun, trouser legs and boots within the canvas. Conservative reconstruction of lower legs hidden behind the sandbags. Restrained realistically hand-painted 2D game art, fine cloth texture, muted green and warm skin tones, clean recognizable silhouette at small display size. True transparent RGBA background, generous clear margin. No second fighter, mounted bunker, sandbags, scenery, smoke, fire, muzzle flash, ground shadow, halo, glow, frame, text or watermark. One intact adult character carrying one film-style firearm.",
+  "references": [
+    {
+      "type": "film-frame",
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-151.jpg",
+      "localPath": "/workspace/scratch/c4a5c7de4410/film-completion/refs-fauna-enemies/predator1-bluray-151.jpg",
+      "sha256": "e9e2b38c685b77e3c6eebc2c93bbaebc02d1e9e9112fc839d4e8b18d046e6efa"
+    },
+    {
+      "type": "game-style-only",
+      "localPath": "/workspace/scratch/f267b197b658/yautja-predator/dlc/predator-1987/v0.4.0/assets/guerrilla-rifle.png",
+      "sha256": "84c61c905edf36c5fd81d2c9f953a77e357c724e5c638df8fcaea11bb5eab62c"
+    }
+  ],
+  "generatedSourcePath": "/workspace/scratch/c4a5c7de4410/generated_images/exec-8eb4b875-b5e7-40cc-aa9b-ece42163a544.png",
+  "reviewStatus": "reference-guided-candidate",
+  "humanValidated": false,
+  "frames": 1,
+  "limitations": [
+    "Figure basée sur le servant au premier plan droit de151.",
+    "Bas des jambes occulté par emplacement : reconstruction sobre.",
+    "Arme et pose de service reconstruites depuis une seule vue latérale sombre ; modèle exact non revendiqué.",
+    "Candidat guidé par référence ; fidélité1:1 à valider."
+  ],
+  "generatedSourceBasename": "exec-8eb4b875-b5e7-40cc-aa9b-ece42163a544.png",
+  "output": {
+    "path": "/workspace/scratch/c4a5c7de4410/film-completion/generated-fauna-enemies/guerrilla-machine-gunner.png",
+    "fileName": "guerrilla-machine-gunner.png",
+    "width": 1145,
+    "height": 1374,
+    "mode": "RGBA",
+    "sha256": "be0624f7980e7e8e6c5fea599bdda02854b91f329ae97f406c49ce9d66cf61db",
+    "sizeBytes": 1138807,
+    "alphaMin": 0,
+    "alphaMax": 255,
+    "transparentPixels": 1036669,
+    "alphaBBox": [
+      0,
+      9,
+      1135,
+      1374
+    ]
+  },
+  "unchangedNativePng": true,
+  "id": "guerrilla-machine-gunner",
+  "file": "assets/guerrilla-machine-gunner.png",
+  "sha256": "be0624f7980e7e8e6c5fea599bdda02854b91f329ae97f406c49ce9d66cf61db",
+  "canonical1to1Validated": false,
+  "label": "Garde à casquette du camp",
+  "runtimeUsage": "scene",
+  "runtimeIntegrated": true
+}

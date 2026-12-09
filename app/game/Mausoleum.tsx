@@ -27,10 +27,39 @@ import {
   type MausoleumChronicle, type MausoleumProgress, type MausoleumRitualPhase,
 } from "./systems/mausoleum";
 import { PREY_ROOT, hasPreyCampaigns, preyAdapter, preyCompleted, preySaveKey } from "./systems/preyMausoleum";
+import {
+  ARCHIVE_DLC_PACKS, ARCHIVE_DLC_ERROR_MESSAGE, ARCHIVE_DLC_RETURN_MESSAGE,
+  archiveDlcAdapter, archiveDlcForChronicle, inspectArchiveDlcInstallation, isArchiveDlcMessage,
+} from "./systems/archiveDlcMausoleum";
 import styles from "./Mausoleum.module.css";
 import { createHeldDirectionV94 } from "./systems/heldDirectionV94";
 import { createPhaseClockV94 } from "./systems/phaseClockV94";
 import { pageActivitySnapshotV94, serverPageActivityV94, subscribePageActivityV94 } from "./systems/pageActivityV94";
+
+// Parent and child own separate keyboard event streams. Keep Tab inside this
+// same-origin player without handling the embedded game's other controls.
+function localPlayerDocument(frame: HTMLIFrameElement | null): Document | null {
+  if (!frame) return null;
+  try {
+    const source = new URL(frame.src, window.location.href);
+    if (source.origin !== window.location.origin || source.protocol !== window.location.protocol ||
+        source.host !== window.location.host) return null;
+    return frame.contentDocument;
+  } catch { return null; }
+}
+
+function playerTabStops(doc: Document): HTMLElement[] {
+  return Array.from(doc.querySelectorAll<HTMLElement>(
+    'a[href], area[href], button, input, select, textarea, iframe, [tabindex], [contenteditable="true"]',
+  )).filter(element => element.tabIndex >= 0 && !element.matches(":disabled") &&
+    !element.closest("[hidden], [inert]") && element.getClientRects().length > 0 &&
+    doc.defaultView?.getComputedStyle(element).visibility !== "hidden")
+    .sort((left, right) => {
+      const first = left.tabIndex > 0 ? left.tabIndex : Number.MAX_SAFE_INTEGER;
+      const second = right.tabIndex > 0 ? right.tabIndex : Number.MAX_SAFE_INTEGER;
+      return first - second;
+    });
+}
 
 function CabinetTranscript({ chronicle, paused }: { chronicle: MausoleumChronicle; paused: boolean }) {
   const utterance = useRef<SpeechSynthesisUtterance | null>(null);
@@ -98,8 +127,43 @@ export default function Mausoleum({ save, suspended = false, source = "homeworld
   const [cinemaMaskHeld, setCinemaMaskHeld] = useState(false), [cinemaOpen, setCinemaOpen] = useState(false);
   const [playerUrl, setPlayerUrl] = useState<string | null>(null);
   const [preyInstalled, setPreyInstalled] = useState(false), [preyFinished, setPreyFinished] = useState(false);
+  const [archiveInstalled, setArchiveInstalled] = useState<readonly string[]>([]);
   const [playerError, setPlayerError] = useState(false);
-  const playerDialog = useRef<HTMLDialogElement>(null), playerFrame = useRef<HTMLIFrameElement>(null);
+  const playerFrame = useRef<HTMLIFrameElement>(null), playerDialog = useRef<HTMLDialogElement>(null);
+  const playerReturn = useRef<HTMLButtonElement>(null);
+  const playerFocusCleanup = useRef<(() => void) | null>(null);
+  const releasePlayerFocus = useCallback(() => {
+    playerFocusCleanup.current?.();
+    playerFocusCleanup.current = null;
+  }, []);
+  useEffect(() => releasePlayerFocus, [releasePlayerFocus]);
+  const focusPlayerBoundary = useCallback((last: boolean) => {
+    const frame = playerFrame.current, doc = localPlayerDocument(frame);
+    const stops = doc ? playerTabStops(doc) : [];
+    const target = last ? stops.at(-1) : stops[0];
+    if (target) target.focus();
+    else frame?.focus();
+  }, []);
+  const installPlayerFocus = useCallback(() => {
+    releasePlayerFocus();
+    const frame = playerFrame.current, doc = localPlayerDocument(frame);
+    if (!doc) return;
+    const onTab = (event: globalThis.KeyboardEvent) => {
+      if (event.key !== "Tab" || event.defaultPrevented || event.ctrlKey || event.altKey || event.metaKey ||
+          !playerDialog.current?.open || playerDialog.current.inert || playerFrame.current !== frame ||
+          localPlayerDocument(frame) !== doc) return;
+      const stops = playerTabStops(doc), active = doc.activeElement;
+      if (stops.length === 0 || active === doc.body || active === doc.documentElement ||
+          (event.shiftKey ? active === stops[0] : active === stops.at(-1))) {
+        event.preventDefault();
+        event.stopPropagation();
+        playerReturn.current?.focus();
+      }
+    };
+    doc.addEventListener("keydown", onTab);
+    playerFocusCleanup.current = () => doc.removeEventListener("keydown", onTab);
+  }, [releasePlayerFocus]);
+  const launchPending = useRef(false);
   const owner = save?.createdAt;
   useEffect(() => {
     // Published web builds omit this local content. Avoid probing the remote sprite fallback.
@@ -119,9 +183,21 @@ export default function Mausoleum({ save, suspended = false, source = "homeworld
     });
     return () => cancelAnimationFrame(frame);
   }, [owner, playerUrl]);
-  const adapters = useMemo(() => preyInstalled
-    ? [...MAUSOLEUM_INSTALLED_CAMPAIGNS, preyAdapter(preyFinished)]
-    : MAUSOLEUM_INSTALLED_CAMPAIGNS, [preyFinished, preyInstalled]);
+  useEffect(() => {
+    // The local/PC packages use the same distribution boundary as PREY.
+    if (window.location.protocol !== "yautja:" && !["localhost", "127.0.0.1", "[::1]"].includes(window.location.hostname) &&
+        process.env.NODE_ENV !== "development") return;
+    const abort = new AbortController();
+    void Promise.all(ARCHIVE_DLC_PACKS.map(async pack =>
+      await inspectArchiveDlcInstallation(pack, abort.signal) ? pack.id : null,
+    )).then(ids => { if (!abort.signal.aborted) setArchiveInstalled(ids.filter((id): id is string => id !== null)); });
+    return () => abort.abort();
+  }, []);
+  const adapters = useMemo(() => [
+    ...MAUSOLEUM_INSTALLED_CAMPAIGNS,
+    ...ARCHIVE_DLC_PACKS.filter(pack => archiveInstalled.includes(pack.id) && !MAUSOLEUM_INSTALLED_CAMPAIGNS.some(adapter => adapter.chronicleId === pack.chronicleId)).map(pack => archiveDlcAdapter(pack)),
+    ...(preyInstalled ? [preyAdapter(preyFinished)] : []),
+  ], [archiveInstalled, preyFinished, preyInstalled]);
   const [wallOpen, setWallOpen] = useState(false);
   const [lineageOpen, setLineageOpen] = useState(false);
   const activeDialog = !!selected || cabinetOpen || cinemaOpen || wallOpen || lineageOpen;
@@ -173,44 +249,58 @@ export default function Mausoleum({ save, suspended = false, source = "homeworld
     setSelected(null); setPhase(null); setCabinetOpen(false); setCabinetId(null); setCinemaOpen(false); setWallOpen(false); setLineageOpen(false); setNotice("");
     requestAnimationFrame(() => (trigger.current?.isConnected ? trigger.current : scene.current)?.focus());
   }, [resetPosition, setPhase]);
-  // One player for every installed chronicle: each adapter declares its frame, pause and return protocol.
   const playerProtocol = selected ? adapters.find(item => item.chronicleId === selected.id)?.player : undefined;
   const playChronicle = async () => {
-    if (!owner || !selected || phase || paused || playerUrl) return;
+    if (!selected || !owner || paused || phase || playerUrl || launchPending.current) return;
+    launchPending.current = true;
     setPlayerError(false);
-    const result = await launchMausoleumChronicle({
-      ownerCreatedAt: owner, chronicleId: selected.id, galleryId: gallery, actorX: returnX.current, source,
-    }, access, ticket => persistVisit({ ...progressRef.current, lastCampaignReturn: ticket }), adapters);
+    try {
+    const result = await launchMausoleumChronicle(
+      { ownerCreatedAt: owner, chronicleId: selected.id, galleryId: gallery, actorX: returnX.current, source }, access,
+      ticket => persistVisit({ ...progressRef.current, lastCampaignReturn: ticket }), adapters,
+    );
     if (result.started && result.playerUrl) setPlayerUrl(result.playerUrl);
-    else setNotice(result.reason ?? "Le lecteur de la chronique est indisponible.");
+    else if (!result.started) setNotice(result.reason ?? "Impossible de lancer la chronique.");
+    } catch { setNotice("Le démarrage est indisponible. Le retour au piédestal reste conservé."); }
+    finally { launchPending.current = false; }
   };
   const leavePlayer = useCallback(() => {
+    releasePlayerFocus();
     setPlayerUrl(null);
     close();
-  }, [close]);
+  }, [close, releasePlayerFocus]);
   useEffect(() => {
-    const returnMessage = playerProtocol?.returnMessage;
-    if (!playerUrl || !returnMessage) return;
+    if (!playerUrl) return;
     const leave = (event: MessageEvent) => {
-      if (event.origin === window.location.origin && event.source === playerFrame.current?.contentWindow &&
-          event.data === returnMessage) leavePlayer();
+      if (event.origin !== window.location.origin || event.source !== playerFrame.current?.contentWindow) return;
+      if (playerProtocol?.returnMessage && event.data === playerProtocol.returnMessage) leavePlayer();
+      const pack = selected && !playerProtocol && archiveDlcForChronicle(selected.id);
+      if (!pack || event.source !== playerFrame.current?.contentWindow) return;
+      if (isArchiveDlcMessage(event.data, ARCHIVE_DLC_RETURN_MESSAGE, pack, owner)) leavePlayer();
+      if (isArchiveDlcMessage(event.data, ARCHIVE_DLC_ERROR_MESSAGE, pack, owner)) setPlayerError(true);
     };
     window.addEventListener("message", leave);
     return () => window.removeEventListener("message", leave);
-  }, [playerUrl, leavePlayer, playerProtocol?.returnMessage]);
+  }, [playerUrl, leavePlayer, selected, owner, playerProtocol]);
   const syncPlayerPause = useCallback(() => {
     const child = playerFrame.current?.contentWindow;
     if (!child || !selected) return;
-    const signal = mausoleumPlayerSignal(selected.id, paused, playerProtocol);
-    if (signal?.kind === "event") child.dispatchEvent(new CustomEvent(signal.type, { detail: signal.paused }));
-    else if (signal) child.postMessage(signal.data, window.location.origin);
+    if (playerProtocol) {
+      const signal = mausoleumPlayerSignal(selected.id, paused, playerProtocol);
+      if (signal?.kind === "event") child.dispatchEvent(new CustomEvent(signal.type, { detail: signal.paused }));
+      else if (signal) child.postMessage(signal.data, window.location.origin);
+    } else if (archiveDlcForChronicle(selected.id)) {
+      const bridge = (child as (Window & { YautjaArchiveHost?: { setPaused(value: boolean): void } }) | null)?.YautjaArchiveHost;
+      bridge?.setPaused(paused);
+    } else if (paused && selected) {
+      child?.postMessage(`yautja:${selected.id}:suspend`, window.location.origin);
+    }
   }, [paused, selected, playerProtocol]);
   useEffect(syncPlayerPause, [syncPlayerPause]);
   useEffect(() => {
-    if (!playerUrl) return;
+    if (!playerUrl || suspended) return;
     const player = playerDialog.current;
-    // The host pause overlay must stay reachable: the modal player closes while the session is suspended.
-    if (!suspended) player?.showModal();
+    if (player && !player.open) player.showModal();
     return () => player?.close();
   }, [playerUrl, suspended]);
   const remove = useCallback(() => { if (paused || phase === "remove" || phase === "replace") return; if (phase) { ritualClock.current.pause(performance.now()); setPhase("remove"); } else close(); }, [phase, close, paused, setPhase]);
@@ -537,17 +627,23 @@ export default function Mausoleum({ save, suspended = false, source = "homeworld
       {displayedMask && <p className={styles.lore}>Visualisation animée du masque en 2D. La cinématique corporelle de saisie et de port, ainsi que l’examen 3D, restent à produire.</p>}
       {!phase && displayedMask && !canConsultMausoleum(access, selected.id) && <p>Étude rituelle : rang Young Blood et galerie autorisée requis. La visite ne change jamais le rang.</p>}
     </div></div>}
-    {selected && playerUrl && <dialog ref={playerDialog} className={styles.campaignPlayer} aria-label={playerProtocol?.label ?? selected.title}
+    {selected && playerUrl && <dialog ref={playerDialog} className={styles.campaignPlayer} inert={suspended} aria-label={playerProtocol?.label ?? selected.title}
       data-chronicle-player={selected.id}
       onCancel={event => { event.preventDefault(); leavePlayer(); }}
-      onKeyDown={event => event.stopPropagation()}>
+      onKeyDown={event => {
+        event.stopPropagation();
+        if (event.key === "Tab" && !event.defaultPrevented && !event.ctrlKey && !event.altKey && !event.metaKey && event.target === playerReturn.current) {
+          event.preventDefault(); focusPlayerBoundary(event.shiftKey);
+        }
+      }}>
       <div className={styles.playerToolbar}><strong>{playerProtocol?.label ?? selected.title} · {selected.era}</strong>
         {playerProtocol?.hint && <small>{playerProtocol.hint}</small>}
-        <button type="button" onClick={leavePlayer}>Retour au piédestal</button>
+        <button ref={playerReturn} type="button" onClick={leavePlayer}>Retour au piédestal</button>
       </div>
       {playerError && <p className={styles.playerError} role="alert">La chronique {selected.title} n’a pas pu démarrer. Tu peux revenir au piédestal.</p>}
       <iframe ref={playerFrame} src={playerUrl} title={playerProtocol?.frameTitle ?? selected.title}
-        onError={() => setPlayerError(true)} onLoad={() => {
+        onError={() => { releasePlayerFocus(); setPlayerError(true); }} onLoad={() => {
+          releasePlayerFocus();
           const frame = playerFrame.current;
           if (!frame) return;
           const { readySelector, readyGlobal } = playerProtocol ?? {};
@@ -555,6 +651,14 @@ export default function Mausoleum({ save, suspended = false, source = "homeworld
               (readyGlobal && !(frame.contentWindow as unknown as Record<string, unknown> | null)?.[readyGlobal])) {
             setPlayerError(true); return;
           }
+          const archive = !playerProtocol && archiveDlcForChronicle(selected.id);
+          if (archive) {
+            const doc = localPlayerDocument(frame);
+            const bridge = (doc?.defaultView as (Window & { YautjaArchiveHost?: { id: string; version: string; owner: string; ready: boolean } }) | null)?.YautjaArchiveHost;
+            if (!bridge?.ready || bridge.id !== archive.id || bridge.version !== archive.version || bridge.owner !== owner ||
+                doc?.documentElement.dataset.archiveState !== "ready") { setPlayerError(true); return; }
+          }
+          installPlayerFocus();
           syncPlayerPause();
           frame.focus();
         }} />

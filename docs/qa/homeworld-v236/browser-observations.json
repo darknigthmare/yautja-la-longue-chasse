@@ -1,0 +1,121 @@
+{
+  "version": 236,
+  "date": "2026-12-04",
+  "surface": "Native Garage and HomeworldOpenWorldV225 components compiled by explicit esbuild QA fixture",
+  "viewport": {
+    "width": 1363,
+    "height": 936
+  },
+  "campaignIsolation": "qa-homeworld-v236 namespaced campaign and traversal checkpoint keys",
+  "stoppedFootReload": {
+    "before": {
+      "tick": 1978,
+      "x": 47650,
+      "y": 31797.29166666665,
+      "distance": 127.29166666664969,
+      "speed": 0
+    },
+    "after": {
+      "tick": 1978,
+      "x": 47650,
+      "y": 31797.29166666665,
+      "distance": 127.29166666664969,
+      "speed": 0
+    },
+    "exactPositionAndDistance": true
+  },
+  "routes": [
+    {
+      "origin": "Capital after foot outing",
+      "target": "field-ash-marches-district-4",
+      "displayedDistance": 44758,
+      "points": 16,
+      "selectionMovedPlayer": false
+    },
+    {
+      "origin": "field-luminous-marshes-district-3",
+      "target": "field-ash-marches-district-4",
+      "displayedDistance": 76633,
+      "points": 17,
+      "atlasSites": 60,
+      "atlasExploredSites": 1
+    }
+  ],
+  "storageFailure": {
+    "forcedQuotaFailure": true,
+    "pauseThenImmediateEscapeKeepsRecoveryDialog": true,
+    "mapAndJournalKeysKeepRecoveryDialog": true,
+    "retryAfterStorageRestored": "saved",
+    "liveStateRetained": true
+  },
+  "returnFailure": {
+    "forcedRefusalKeepsScene": true,
+    "escapeKeepsRecoveryDialog": true,
+    "retryAccepted": true
+  },
+  "vehicleReturnAfterFixtureCorrection": {
+    "model": "clan_hoverbike",
+    "ticks": 116,
+    "distance": 23.15416666667079,
+    "settledRunsBeforeReload": 1,
+    "settledRunsAfterReload": 1,
+    "activeCheckpointAfterReload": null,
+    "garageDisplayed": {
+      "energyPercent": 99.9,
+      "conditionPercent": 100,
+      "distanceUnits": 23
+    }
+  },
+  "siteInteractions": [
+    {
+      "site": "field-cold-crown-district-2",
+      "action": "E",
+      "discoveredBefore": 0,
+      "discoveredAfter": 1,
+      "fieldNoteVisible": true
+    },
+    {
+      "site": "field-luminous-marshes-district-3",
+      "action": "E",
+      "discoveredBefore": 0,
+      "discoveredAfter": 1,
+      "journalStatus": "Consigné"
+    }
+  ],
+  "artChecks": {
+    "file": "native-art-checks.json",
+    "distinctNewSiteArt": 30,
+    "regions": 10,
+    "allVisibleSiteSpritesLoaded": true,
+    "missing": 0,
+    "loading": 0
+  },
+  "screenshots": [
+    {
+      "file": "ash-archive.jpg",
+      "sha256": "0822b518f9991dd8d05126bf38d22ba5d9f5001a50441b6eabccd02b0fba6d1d"
+    },
+    {
+      "file": "atlas-route.jpg",
+      "sha256": "a30d2a8cdad6dfc5a6fcb61507f0d2d9d0e2d1ca0539821672e58facba5a03af"
+    },
+    {
+      "file": "cold-vista.jpg",
+      "sha256": "65d27b085d6a700488c9dcc5400b51770436286caa59e4572bfe16560dc86e32"
+    },
+    {
+      "file": "marsh-cache.jpg",
+      "sha256": "0ebf77a4e429066be7e8aaf8da6429fddcb63b30ea02e0d997edd5a100bf5947"
+    }
+  ],
+  "fixesDuringRecipe": [
+    "Recovery dialog visibility is derived from failure state to prevent Escape race.",
+    "Fixture loader uses parseSaveImport.save rather than nonexistent .ok; production loader already correct."
+  ],
+  "limitations": [
+    "QA fixture is not a successful full Next production build.",
+    "Regional gate intentionally refuses in fixture; native GameClient transaction has strict typing and source/behavioral regression coverage.",
+    "No mobile viewport, physical device, exhaustive live movement along every route, or simultaneous-tab browser certification.",
+    "Artwork human approval and canonical 1:1 validation pending."
+  ]
+}

@@ -1,0 +1,295 @@
+{
+  "full": [
+    35,
+    17,
+    404,
+    971
+  ],
+  "body": [
+    462,
+    24,
+    407,
+    964
+  ],
+  "weapons": [
+    {
+      "type": "combistick",
+      "name": "Lance à hampe rouge et ferrures or",
+      "crop": [
+        1430,
+        22,
+        42,
+        890
+      ],
+      "pivot": [
+        0.5,
+        0.55
+      ],
+      "rotationDegrees": -90,
+      "longSideRigPx": 210
+    },
+    {
+      "type": "wristblades",
+      "name": "Deux lames fines argentées",
+      "crop": [
+        1095,
+        627,
+        58,
+        164
+      ],
+      "pivot": [
+        0.5,
+        0.1
+      ],
+      "rotationDegrees": -90,
+      "longSideRigPx": 90,
+      "keepDisconnected": true
+    },
+    {
+      "type": "sword",
+      "name": "Dague de hanche argentée",
+      "crop": [
+        1097,
+        806,
+        48,
+        184
+      ],
+      "pivot": [
+        0.5,
+        0.2
+      ],
+      "rotationDegrees": -90,
+      "longSideRigPx": 70
+    }
+  ],
+  "notes": [
+    "Deux photos de la même sculpture utilisées ensemble : face n°39 et dos/profil n°38.",
+    "Base féminine en bustier ivoire et short brun opaques permanents ; visage entièrement alien reconstruit.",
+    "Peau ivoire/orange à taches sombres, masque argent cerclé d’or et grèves à volutes préservés.",
+    "Lance, lames et dague sont indépendantes ; les fourreaux demeurent sur leur sangle de cuisse.",
+    "Le vêtement permanent opaque constitue une adaptation de couverture de la sculpture.",
+    "Pièces placées avec une échelle uniforme calculée depuis leurs limites alpha ; proportions natives conservées avant rotation.",
+    "Manteau de dreadlocks placé derrière l’anatomie pour laisser le visage visible sans couture au cou ; mèches avant/arrière non séparées en deux calques."
+  ],
+  "id": "series03-spotted-ivory-gold-statue",
+  "bodyHandSideBoundary": 0.2,
+  "gear": [
+    {
+      "slot": "mask",
+      "name": "Biomasque argent à contour doré",
+      "crop": [
+        928,
+        21,
+        173,
+        215
+      ],
+      "rotationDegrees": 0,
+      "keepDisconnected": false,
+      "target": [
+        0.3100583,
+        -0.01,
+        0.3798834,
+        0.2
+      ]
+    },
+    {
+      "slot": "dreads",
+      "name": "Dreadlocks noires à bagues cuivre et or",
+      "crop": [
+        1143,
+        6,
+        223,
+        260
+      ],
+      "rotationDegrees": 0,
+      "keepDisconnected": false,
+      "z": 17,
+      "target": [
+        0.2,
+        0.0009539,
+        0.6,
+        0.2980923
+      ]
+    },
+    {
+      "slot": "shoulder-back",
+      "name": "Épaulière argent stratifiée arrière",
+      "crop": [
+        895,
+        239,
+        118,
+        150
+      ],
+      "rotationDegrees": 0,
+      "keepDisconnected": false,
+      "target": [
+        0.1,
+        0.1924969,
+        0.3,
+        0.1650063
+      ]
+    },
+    {
+      "slot": "shoulder-front",
+      "name": "Épaulière dorée avant",
+      "crop": [
+        1244,
+        253,
+        107,
+        135
+      ],
+      "rotationDegrees": 0,
+      "keepDisconnected": false,
+      "target": [
+        0.6,
+        0.1964667,
+        0.29,
+        0.1570666
+      ]
+    },
+    {
+      "slot": "chest",
+      "name": "Harnais ajouré or et argent",
+      "crop": [
+        1030,
+        232,
+        198,
+        237
+      ],
+      "rotationDegrees": 0,
+      "keepDisconnected": false,
+      "target": [
+        0.25,
+        0.2033402,
+        0.5,
+        0.2533195
+      ]
+    },
+    {
+      "slot": "belt",
+      "name": "Plaque pelvienne argent et or",
+      "crop": [
+        1039,
+        466,
+        180,
+        146
+      ],
+      "rotationDegrees": 0,
+      "keepDisconnected": false,
+      "target": [
+        0.25,
+        0.4203147,
+        0.5,
+        0.1693706
+      ]
+    },
+    {
+      "slot": "gauntlet-back",
+      "name": "Brassard doré arrière à anneau",
+      "crop": [
+        916,
+        385,
+        111,
+        158
+      ],
+      "rotationDegrees": -15,
+      "keepDisconnected": false,
+      "target": [
+        0.015,
+        0.3667031,
+        0.22,
+        0.1365938
+      ]
+    },
+    {
+      "slot": "gauntlet-front",
+      "name": "Brassard doré segmenté avant",
+      "crop": [
+        1237,
+        378,
+        76,
+        151
+      ],
+      "rotationDegrees": 15,
+      "keepDisconnected": false,
+      "target": [
+        0.77859,
+        0.35,
+        0.19282,
+        0.17
+      ]
+    },
+    {
+      "slot": "thigh-armor-back",
+      "name": "Sangle de cuisse et fourreau",
+      "crop": [
+        945,
+        521,
+        126,
+        164
+      ],
+      "rotationDegrees": 0,
+      "keepDisconnected": false,
+      "target": [
+        0.15,
+        0.5223583,
+        0.28,
+        0.1552834
+      ]
+    },
+    {
+      "slot": "thigh-armor-front",
+      "name": "Sangle de cuisse avant",
+      "crop": [
+        1183,
+        562,
+        117,
+        81
+      ],
+      "rotationDegrees": 0,
+      "keepDisconnected": false,
+      "target": [
+        0.59,
+        0.5279012,
+        0.26,
+        0.0741976
+      ]
+    },
+    {
+      "slot": "greave-back",
+      "name": "Grève dorée à volutes arrière",
+      "crop": [
+        917,
+        680,
+        123,
+        272
+      ],
+      "rotationDegrees": -4,
+      "keepDisconnected": false,
+      "target": [
+        0.1724027,
+        0.69,
+        0.2151947,
+        0.26
+      ]
+    },
+    {
+      "slot": "greave-front",
+      "name": "Grève dorée à volutes avant",
+      "crop": [
+        1209,
+        678,
+        122,
+        274
+      ],
+      "rotationDegrees": 4,
+      "keepDisconnected": false,
+      "target": [
+        0.6177416,
+        0.69,
+        0.2045169,
+        0.26
+      ]
+    }
+  ]
+}

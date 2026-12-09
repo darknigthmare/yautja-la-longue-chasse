@@ -1,0 +1,214 @@
+{
+  "schemaVersion": 1,
+  "status": "documentary-checks-passed",
+  "date": "2026-12-08",
+  "baseCommit": "8b8362a0464cfb83f1721b5906069a2a9aab630c",
+  "sourceCodeCommit": "e8ef3b1fafe230ccb0c249ba14b1bea229cba762",
+  "scope": "Documentation and declarative design catalogs only; no gameplay execution.",
+  "checks": {
+    "changedFilesIncludingReports": 29,
+    "changedFilesPresent": 29,
+    "newFilesIncludingReports": 19,
+    "existingFilesModified": 10,
+    "expectedReportsPending": [],
+    "qaR6": {
+      "SYS01-SCENARIOS-R6-20261208.json": 12,
+      "SYS04-SCENARIOS-R6-20261208.json": 12,
+      "SYS08-SCENARIOS-R6-20261208.json": 12,
+      "SYS19-SCENARIOS-R6-20261208.json": 12,
+      "SCENARIOS-INTERSYSTEMES-R6-20261208.json": 8
+    },
+    "qaR6Total": 56,
+    "qaCumulativeTotal": 266,
+    "qaPriorR1R2R3R4R5Total": 210,
+    "hunts": {
+      "count": 4,
+      "states": 56,
+      "transitions": 169,
+      "terminalStates": 13
+    },
+    "relationships": {
+      "count": 4,
+      "states": 61,
+      "transitions": 98,
+      "terminalStates": 16
+    },
+    "assemblies": {
+      "count": 4,
+      "states": 54,
+      "transitions": 79,
+      "terminalStates": 13
+    },
+    "operations": {
+      "count": 4,
+      "states": 65,
+      "transitions": 198,
+      "terminalStates": 16
+    },
+    "catalogsR6Total": 4,
+    "catalogEntriesR6Total": 16,
+    "catalogSourceBindings": 77,
+    "uniqueCatalogSourceBindings": 66,
+    "catalogSourceFiles": 33,
+    "tracking": {
+      "tasksR6": 48,
+      "tasksCumulative": 228,
+      "taskDependencyEdges": 510,
+      "systemCoverage": 19
+    },
+    "bibleHistoricalTextPreserved": true,
+    "priorR1R2R3R4R5DeliverablesPreserved": 75,
+    "newLocalLinks": {
+      "occurrences": 155,
+      "uniqueTargets": 77,
+      "pendingReports": []
+    },
+    "diffWhitespaceClean": true,
+    "hashedFiles": 27
+  },
+  "failures": [],
+  "files": [
+    {
+      "path": "docs/campagne/AVENANT_CYCLES_SYSTEMIQUES_20261207.md",
+      "bytes": 5376,
+      "sha256": "01b2ee9a85931a945b287a61fbc56983deff1b1557b33abb6f45e2ed0965fb7e"
+    },
+    {
+      "path": "docs/campagne/BIBLE_DE_CAMPAGNE.md",
+      "bytes": 405429,
+      "sha256": "b16d24606133c7711d01295a2831cfabc4a28bdaed9ba12663bc46502ea8afe9"
+    },
+    {
+      "path": "docs/campagne/README.md",
+      "bytes": 24387,
+      "sha256": "d0fa73b4923ed8986e2f249df387048982000a1ae3afc454ea47d4ef61a4dc58"
+    },
+    {
+      "path": "docs/campagne/approfondissement-systemique-20261207/01-chasse-de-la-traque-au-trophee.md",
+      "bytes": 10452,
+      "sha256": "6f885617f82bf6add0d48ccf0d46a2d265f6e3d0790eef668306b199f06622a6"
+    },
+    {
+      "path": "docs/campagne/approfondissement-systemique-20261207/04-compagnons-loyaute-et-lignees.md",
+      "bytes": 8487,
+      "sha256": "2f08cb88a068a6ed27cd77366d2bcd11549339eed266a3d04502c12eaaf96d07"
+    },
+    {
+      "path": "docs/campagne/approfondissement-systemique-20261207/08-armes-armures-stats-modularite.md",
+      "bytes": 9394,
+      "sha256": "613348aa19c3b401708bed0684caedee07907282be4cf01a747b14b435c86f6a"
+    },
+    {
+      "path": "docs/campagne/approfondissement-systemique-20261207/19-abordage-infiltration-sabotage-extraction.md",
+      "bytes": 10649,
+      "sha256": "161c071d8a38d963c6b34a200fa4a1146422fd88be2a1e39a1f07713dccc294d"
+    },
+    {
+      "path": "docs/campagne/approfondissement-systemique-20261207/COUVERTURE-19-SYSTEMES-R6-20261208.csv",
+      "bytes": 10973,
+      "sha256": "d3ce3fdf8f062027f150448f40f1cad9dfec4e26c2bec72a525a08b4914e537c"
+    },
+    {
+      "path": "docs/campagne/approfondissement-systemique-20261207/FEUILLE_DE_ROUTE.md",
+      "bytes": 12572,
+      "sha256": "9cef0d0cc70c759b10beee2c5330f6d8bff6a40f09458884d6698845f03ad4dd"
+    },
+    {
+      "path": "docs/campagne/approfondissement-systemique-20261207/LOT-PARALLELE-SYS01-SYS04-SYS08-SYS19-R6-20261208.md",
+      "bytes": 18275,
+      "sha256": "2ae7283845904ca4bd879d028abb29568685f95cf66e1d56c8ce88b04f1c240e"
+    },
+    {
+      "path": "docs/campagne/approfondissement-systemique-20261207/MATRICE_SCENARIOS_QA.md",
+      "bytes": 10850,
+      "sha256": "1e384bf6b747668aabd8a262c56bdb39d72325b6aa680478f3cdfe1931d2abd5"
+    },
+    {
+      "path": "docs/campagne/approfondissement-systemique-20261207/README.md",
+      "bytes": 13286,
+      "sha256": "f71b1836259a82b9d0109bd174af151ddf88e45e9063c75fe294432445fa853f"
+    },
+    {
+      "path": "docs/campagne/approfondissement-systemique-20261207/SCENARIOS-INTERSYSTEMES-R6-20261208.json",
+      "bytes": 17221,
+      "sha256": "3b1801af986e45225a2815bdcfe4d4c629cac775ad1731a00dabfa58aa035737"
+    },
+    {
+      "path": "docs/campagne/approfondissement-systemique-20261207/SUIVI-PRODUCTION-PARALLELE-CUMUL-R6-20261208.csv",
+      "bytes": 61334,
+      "sha256": "8f95eff9d215e46a9438db692694b9498b63f45ee07c7faf0b450b09559d2dd7"
+    },
+    {
+      "path": "docs/campagne/approfondissement-systemique-20261207/SUIVI-PRODUCTION-PARALLELE-R6-20261208.csv",
+      "bytes": 13413,
+      "sha256": "2b423bf8dc687d79bab2f52b13c529e2ba2068f665a6a93f74d5110d378186d3"
+    },
+    {
+      "path": "docs/campagne/approfondissement-systemique-20261207/SYS01-CHASSE-PISTES-PRELEVEMENT-RETOUR-R6-20261208.md",
+      "bytes": 29985,
+      "sha256": "e0628bca4a671ebcd4a6376809dfdce85b429a780f01a4ba1bac1ba3053cfd58"
+    },
+    {
+      "path": "docs/campagne/approfondissement-systemique-20261207/SYS01-CHASSES-R6-20261208.json",
+      "bytes": 85680,
+      "sha256": "73e49536458a13108e7e89b4da6bd84e4bfe307689887af2e1186b8061c7653a"
+    },
+    {
+      "path": "docs/campagne/approfondissement-systemique-20261207/SYS01-SCENARIOS-R6-20261208.json",
+      "bytes": 21387,
+      "sha256": "5233fb94d6b79e13f4a81ba2e5a1226abcb9381c945dc5557c99ea3cfa07f202"
+    },
+    {
+      "path": "docs/campagne/approfondissement-systemique-20261207/SYS04-COMPAGNONS-LOYAUTE-CAPTIVITE-RELEVE-R6-20261208.md",
+      "bytes": 28944,
+      "sha256": "7c48d2ece3540ca1e31271a332ba476c9f34f9fcc804ff99b046b0d47d110e8e"
+    },
+    {
+      "path": "docs/campagne/approfondissement-systemique-20261207/SYS04-RELATIONS-R6-20261208.json",
+      "bytes": 57373,
+      "sha256": "191050ebec125faff051f2fb0db75582850cd0c0233e5c2ab6583e26bdf561ba"
+    },
+    {
+      "path": "docs/campagne/approfondissement-systemique-20261207/SYS04-SCENARIOS-R6-20261208.json",
+      "bytes": 20325,
+      "sha256": "316fa988920666d84b147905b0599a4a4d27956859c6cc48c140c86c4a2f48e9"
+    },
+    {
+      "path": "docs/campagne/approfondissement-systemique-20261207/SYS08-ARMES-MODULES-USURE-RECUPERATION-R6-20261208.md",
+      "bytes": 29439,
+      "sha256": "f4b489bb6f64e17cfad67332c291ae18e15e72e9be6ad976b9b3d40c61c09be8"
+    },
+    {
+      "path": "docs/campagne/approfondissement-systemique-20261207/SYS08-ASSEMBLAGES-R6-20261208.json",
+      "bytes": 55131,
+      "sha256": "d2fb15e6c300f0240000f6d16644e4496532cd3d1ec0c0faa244a9ea3dc61f50"
+    },
+    {
+      "path": "docs/campagne/approfondissement-systemique-20261207/SYS08-SCENARIOS-R6-20261208.json",
+      "bytes": 24444,
+      "sha256": "2a1e670b736b03470b6e55b801916a5dc60e09609fddce36820a9ba15cf022e3"
+    },
+    {
+      "path": "docs/campagne/approfondissement-systemique-20261207/SYS19-ABORDAGE-SABOTAGE-PRISE-EXTRACTION-R6-20261208.md",
+      "bytes": 30982,
+      "sha256": "7b8718bfb010fc786d9733440b4d2dab1b652a66ad639c61bb68e7a07cba29a0"
+    },
+    {
+      "path": "docs/campagne/approfondissement-systemique-20261207/SYS19-OPERATIONS-R6-20261208.json",
+      "bytes": 118692,
+      "sha256": "5e4fcf7a5c0daaf0fc4b3a39c881b667a5490c24002f378cf0b8dce031de786b"
+    },
+    {
+      "path": "docs/campagne/approfondissement-systemique-20261207/SYS19-SCENARIOS-R6-20261208.json",
+      "bytes": 27081,
+      "sha256": "995dd32fda8feb569dd3bdc12269d01371b65a7c45adff11b7013057f63c5f3f"
+    }
+  ],
+  "excludedFromOwnHash": [
+    "VERIFICATION-PARALLELE-R6-20261208.json",
+    "VERIFICATION-PARALLELE-R6-20261208.md"
+  ],
+  "runtimeTestsExecuted": 0,
+  "browserScenariosExecuted": 0,
+  "newArtAssets": 0
+}

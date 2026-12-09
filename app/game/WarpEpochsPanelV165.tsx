@@ -1,7 +1,11 @@
 "use client";
 
 /* eslint-disable @next/next/no-img-element -- keep the original transparent source image */
-import React, { Suspense, useMemo, useState } from "react";
+import { LastLooksPanel } from "./LastLooksPanel";
+import React, { Suspense, useMemo, useRef, useState } from "react";
+import { useWarpPlayableV206 } from "./useWarpPlayableV206";
+import type { YautjaVocalFactory } from "./systems/yautjaVocalAudio";
+import type { GameSfxId } from "./sound";
 import type { MissionResult, SaveGame } from "./types";
 import type { ChronicleAccessContext } from "./systems/clanChronicle";
 import { MISSIONS } from "./data";
@@ -37,12 +41,15 @@ import { readWarpFieldRecord, W05_AIRFIELD_JOURNAL, WGB_GREYBACK_JOURNAL } from 
 import { W04_PLAINS_BRANCH } from "./systems/warpPlainsW04";
 import { cliffView } from "./systems/warpCliffW01";
 import { W01_FJORD_BRANCH, W01_FJORD_ROUTES } from "./systems/warpFjordW01";
+import TroisCendresExpedition from "./TroisCendresExpedition";
 import styles from "./WarpEpochsPanelV165.module.css";
 
 const HuntCanvas = React.lazy(() => import("./HuntCanvas"));
 
 export interface WarpEpochsPanelV165Props {
   save: SaveGame;
+  createYautjaVocalAudio?: YautjaVocalFactory;
+  onSound?: (sound: GameSfxId) => void;
   /** Disponibilité réelle du vaisseau, lue par le client (jamais devinée ici). */
   shipContext?: ChronicleAccessContext;
   /** Écrit l'état dans la sauvegarde ; false si l'écriture est refusée.
@@ -76,11 +83,13 @@ function WarpVillage({ record, inBranch, eligible, onOrder }: {
   </article>;
 }
 
-export default function WarpEpochsPanelV165({ save, shipContext = { personalShipAvailable: false }, onPersist, onClose }: WarpEpochsPanelV165Props) {
+export default function WarpEpochsPanelV165({ save, createYautjaVocalAudio, onSound, shipContext = { personalShipAvailable: false }, onPersist, onClose }: WarpEpochsPanelV165Props) {
   // V167 : un ancien dossier `tantalusV164` est relu dans l'état Warp commun.
   const merged = useMemo(() => mergeLegacyTantalusV167(save.warpEpochsV165, save.tantalusV164, save.createdAt), [save]);
   const state = useMemo(() => merged.state ?? normalizeWarpEpochsV165(save.warpEpochsV165, save.createdAt) ?? createWarpEpochsV165(save.createdAt), [merged, save]);
   const ctx = useMemo(() => warpAccessContextFromSaveV165(save, shipContext), [save, shipContext]);
+  const playRootV206 = useRef<HTMLElement>(null);
+  useWarpPlayableV206(playRootV206, !!state.activeWarpTripId);
   const [message, setMessage] = useState("");
   const [hunting, setHunting] = useState(false);
   const base = MISSIONS.find(mission => mission.id === W02_HUNT_BASE_MISSION_ID_V165);
@@ -105,7 +114,7 @@ export default function WarpEpochsPanelV165({ save, shipContext = { personalShip
   if (hunting && huntMission) {
     return <div className={styles.hunt} data-warp-hunt-v165="W-02">
       <Suspense fallback={<p className={styles.notice} role="status">Ouverture du seuil…</p>}>
-        <HuntCanvas mission={huntMission} encounterRun={branchVisitV165(state, "W-02").huntRuns}
+        <HuntCanvas createYautjaVocalAudio={createYautjaVocalAudio} onSound={onSound} mission={huntMission} encounterRun={branchVisitV165(state, "W-02").huntRuns}
           loadout={save.loadout} inventory={save.inventory} explorationProgress={save.exploration}
           appearance={save.appearance} difficulty={save.settings.difficultyId} controlBindings={save.settings.controlBindings}
           huntAccessibility={save.settings.huntAccessibility} reducedGore={save.settings.reducedGore}
@@ -175,14 +184,15 @@ export default function WarpEpochsPanelV165({ save, shipContext = { personalShip
     </article>;
   };
   const conditionRows = [
-    ["blooded", "Rang Blooded"], ["ship", "Vaisseau personnel possédé"], ["adjutant", "Rang Adjutant"],
+    ["blooded", "Rang Blooded"], ["ship", "Vaisseau personnel possédé"], ["adjutant", "Fonction Adjutant"],
     ["quest", "Quête commune réussie"], ["module", "Module installé"],
   ] as const;
 
-  return <section className={styles.panel} aria-labelledby="warp-v165-title" data-warp-epochs-v165
+  return <section ref={playRootV206} className={styles.panel} aria-labelledby="warp-v165-title" data-warp-epochs-v165
     data-warp-quest={state.warpQuestOutcome} data-warp-module={String(state.warpModuleInstalled)}
     data-warp-branch={state.warpBranchId ?? "none"} data-warp-trip={state.activeWarpTripId ?? "none"}
     data-warp-return={state.warpReturnReservation}>
+    {state.activeWarpTripId && <p className={styles.controlsHintV206} aria-hidden="true"><kbd>A</kbd><kbd>D</kbd> marcher · <kbd>E</kbd> agir · <kbd>C</kbd> s’accroupir</p>}
     <header className={styles.header}>
       <div><p className={styles.eyebrow}>WARP · ÉPOQUES · V165</p><h2 id="warp-v165-title">Le Warp</h2></div>
       <button type="button" onClick={onClose} disabled={!!state.activeWarpTripId} title={state.activeWarpTripId ? "Reviens d'abord par le retour réservé" : undefined}>Retour</button>
@@ -202,11 +212,19 @@ export default function WarpEpochsPanelV165({ save, shipContext = { personalShip
       </ul>
     </div>
 
+    <TroisCendresExpedition key={save.createdAt} owner={save.createdAt}
+      available={conditions.length === 0 && !state.activeWarpTripId} chapter={state.cinderChapter ?? 0} verdict={state.cinderVerdict}
+      onProgress={(chapter, verdict) => {
+        if (state.cinderVerdict) return state.cinderVerdict === verdict;
+        if (conditions.length || state.activeWarpTripId) return false;
+        return onPersist({ ...state, cinderChapter: chapter, ...(verdict ? { cinderVerdict: verdict } : {}) }, merged.importedLegacy);
+      }} />
+
     <div className={styles.section} data-warp-common-quest>
       <h3>Quête commune (R2-M030 → R2-M032)</h3>
       {spatialRoute && <>
         {!canWork && commonView.section !== "ready" && <p className={styles.missing}>
-          L’accès à l’observatoire exige Blooded, le rang Adjutant et la coque remise au chantier naval.
+          L’accès à l’observatoire exige Blooded, le dossier Adjutant et la coque remise au chantier naval.
         </p>}
         <WarpCommonSceneR2 key={commonView.section} view={commonView} identity={save} disabled={!canWork}
           onCommand={command => apply(advanceWarpCommonRouteV165(state, ctx, hull?.instanceId, command))} />
@@ -249,6 +267,7 @@ export default function WarpEpochsPanelV165({ save, shipContext = { personalShip
         onAction={action => apply(advanceWarpSurveyR2(state, action))} /></WarpBranchActionChooserV1>}
     </div>
 
+    {state.activeWarpTripId && state.activeTripBranchId && <LastLooksPanel sector="warp" site={state.activeTripBranchId} />}
     {(inW01 || fjord?.returned) && <div className={styles.section} data-warp-w01>
       <h3>W-01 · Scandinavie, 841</h3>
       {fjord?.returned ? <article data-warp-fjord-register data-route={fjord.route}>
@@ -270,6 +289,7 @@ export default function WarpEpochsPanelV165({ save, shipContext = { personalShip
       </article> : fortress?.stage === "returned" && (inW01 && fjord ? <WarpBranchActionChooserV1 key={state.activeWarpTripId ?? "none"} sceneId="cliff" state={state} identity={save} onApply={apply}><WarpCliffScene key={state.activeWarpTripId}
         record={cliff} identity={save} onAction={action => apply(advanceWarpCliffW01(state, action))} /></WarpBranchActionChooserV1>
         : <p>Le relevé de la halle indique une troisième visite au guet de la falaise.</p>)}
+      {renderContracts("W-01")}
     </div>}
 
     {(inW03 || harbor?.stage === "returned") && <div className={styles.section} data-warp-w03>
@@ -302,6 +322,7 @@ export default function WarpEpochsPanelV165({ save, shipContext = { personalShip
       </article> : <WarpBranchActionChooserV1 key={state.activeWarpTripId ?? "none"} sceneId="airfield" state={state} identity={save} onApply={apply}><WarpAirfieldScene key={state.activeWarpTripId} record={airfield}
         identity={save} onAction={action => apply(advanceWarpAirfieldW05(state, action))} /></WarpBranchActionChooserV1>}
       {renderEncounter(W05_AIRFIELD_JOURNAL.branch, airfield?.stage === "returned")}
+      {renderContracts(W05_AIRFIELD_JOURNAL.branch)}
     </div>}
 
     {(inGreyback || greyback?.stage === "returned") && <div className={styles.section} data-warp-wgb>
@@ -312,6 +333,7 @@ export default function WarpEpochsPanelV165({ save, shipContext = { personalShip
       </article> : <WarpGreybackScene key={state.activeWarpTripId} record={greyback}
         identity={save} onAction={action => apply(advanceWarpGreybackWGB(state, action))} />}
       {renderEncounter(WGB_GREYBACK_JOURNAL.branch, greyback?.stage === "returned")}
+      {renderContracts(WGB_GREYBACK_JOURNAL.branch)}
     </div>}
 
     <div className={styles.section} data-warp-w02 data-visits={w02.visits}>
@@ -333,6 +355,7 @@ export default function WarpEpochsPanelV165({ save, shipContext = { personalShip
       })}
       <h4>Chasse complète (mission existante adaptée)</h4>
       <p>Le panorama du col des cèdres situe le duel en 1629. Le terrain et les sprites viennent de « Sang dans la canopée ». Les trophées restent rattachés à la branche W-02.</p>
+      {renderContracts("W-02")}
       {terraceAlerted && <p>La cloche a détourné un garde de la terrasse vers le camp. Attends-toi à le retrouver près de la lame.</p>}
       <button type="button" disabled={!huntLaunch.allowed || !huntMission} onClick={() => { setMessage(""); setHunting(true); }}>Lancer la chasse</button>
       {!huntLaunch.allowed && <p className={styles.missing}>{huntLaunch.reason}</p>}

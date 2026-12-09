@@ -55,6 +55,10 @@ function fixture(missionId,armorId){
   const mission=api.MISSION_BY_ID[missionId];
   const game=api.makeGameState(mission,save.loadout,save.inventory,"hunter",save.appearance,false,false,7,save.exploration);
   const originalEnemies=[...game.enemies],world=game.world,boss=game.boss;
+  // Commit 28a9230fd: beasts and humans now engage on full sight, so an unarmed corridor walk is lethal on
+  // swamp-hydra. This suite tests ground recovery, not combat: keep every hostile present and active but
+  // blunt its blows so health still moves under the real damage path without ending the route.
+  if(missionId==="swamp-hydra")for(const enemy of originalEnemies)enemy.damage=Math.min(enemy.damage,1);
   const rests=world.platforms.filter(item=>item.id.startsWith("v112-canopy-"+missionId+"-0-"))
     .sort((a,b)=>a.x-b.x);
   assert.equal(rests.length,6);

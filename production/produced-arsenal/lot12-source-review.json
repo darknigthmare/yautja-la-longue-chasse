@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-04",
+  "baseCommit": "51e5bed1471a7146a91556999534c06c7056f65e",
+  "decision": "No new weapon generated. Complete non-occluded official reference still unavailable; finish a demonstrated integration defect on retained models.",
+  "generationRequests": 0,
+  "generatedImages": 0,
+  "referenceDownloads": [
+    {
+      "sourceUrl": "https://img2.storyblok.com/fit-in/995x1101/f/115795/995x1101/79094b2402/viking-predator.png",
+      "path": "/workspace/scratch/4dc85fec7c5a/references/lot12-arsenal/viking-illfonic.png",
+      "bytes": 357919,
+      "sha256": "82facff1a00df89b895583f68048186a81081a140d1107ec4f509a7beb72d205"
+    },
+    {
+      "sourceUrl": "https://img2.storyblok.com/fit-in/995x1101/f/115795/995x1101/1f72b30901/valkyrie-predator.png",
+      "path": "/workspace/scratch/4dc85fec7c5a/references/lot12-arsenal/valkyrie-illfonic.png",
+      "bytes": 264082,
+      "sha256": "e394276825314caf023a2af0e47a3800db3b2b32c77eb07417618a5ba3fa433b"
+    }
+  ],
+  "candidates": [
+    {
+      "id": "viking-battle-axe-phg",
+      "status": "deferred-not-generated",
+      "officialPages": [
+        "https://predator.illfonic.com/",
+        "https://blog.playstation.com/2020/10/27/october-free-update-and-new-paid-dlc-arrive-in-predator-hunting-grounds/"
+      ],
+      "inspectedReference": "viking-illfonic.png",
+      "findingFr": "La nouvelle image officielle montre le pommeau et une partie du tranchant ; la tête de la hache et le manche passent derrière la tête et l’épaule. Cette vue ne résout pas la géométrie masquée signalée LOT10.",
+      "additionalArtistPages": [
+        "https://headhoppersstudios.artstation.com/projects/8eDXPw?album_id=10223234",
+        "https://headhoppersstudios.artstation.com/projects/XnEPb3?album_id=10223234"
+      ],
+      "limitationFr": "Pages d’artistes de production consultées ; médias détaillés non récupérés. Les liens Flickr intégrés au blog officiel restent inaccessibles via les outils consultés."
+    },
+    {
+      "id": "valkyrie-norse-hammer-phg",
+      "status": "deferred-not-generated",
+      "officialPages": [
+        "https://predator.illfonic.com/",
+        "https://blog.playstation.com/2021/02/16/new-year-new-mode-new-content-for-predator-hunting-grounds/"
+      ],
+      "inspectedReference": "valkyrie-illfonic.png",
+      "findingFr": "La promotion officielle montre les deux extrémités du marteau, mais la main et une aile du masque occultent le manche. L’ancienne photographie valkyrie-phg-4.jpg montre un autre angle, coupé au bas de l’image.",
+      "additionalArtistPages": [
+        "https://bardofsky.artstation.com/projects/ykm0Z8",
+        "https://headhoppersstudios.artstation.com/projects/L3Wxev?album_id=10223234",
+        "https://headhoppersstudios.artstation.com/projects/ELQb82?album_id=10223234"
+      ],
+      "limitationFr": "La page du concepteur mentionne une étude 3D Norse Hammer ; aucune image détaillée exploitable récupérée, et une étude conceptuelle ne prouve pas seule la géométrie finale."
+    }
+  ],
+  "otherDeferredCandidates": [
+    {
+      "id": "oni-chain-whip-phg",
+      "reason": "LOT10 documented only folded wrist mechanism; no deployed form supplied."
+    },
+    {
+      "id": "cracked-tusk-spear-neca",
+      "reason": "LOT10 did not establish geometry distinct from existing City combistick."
+    },
+    {
+      "id": "golden-angel-flintlock-neca",
+      "reason": "LOT11 output refusal preserved; no retry or alternate generation request in LOT12."
+    }
+  ],
+  "sourceReviewMethod": "Official pages retrieved through web search; local original images inspected with view_image. No image crop, mirror, recolor or regenerated reference.",
+  "artStatus": "generated-unvalidated",
+  "canonicalFidelity": "not-certified-1-to-1",
+  "humanArtValidated": false
+}

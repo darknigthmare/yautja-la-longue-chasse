@@ -1,0 +1,249 @@
+{
+  "schema": 1,
+  "createdAt": "2026-12-09T10:07:45.923588+00:00",
+  "scope": "Targeted local repairs on the working tree; not final commit, production build, Vercel, campaign or artistic 1:1 certification",
+  "assetSourceCommit": "8ede58f567779ba1f728babbff3266a0b33d5d14",
+  "sourceHashesCaptured": "After the successful local runs; modified repair files remained uncommitted at capture",
+  "repairSources": [
+    {
+      "path": ".github/workflows/audit-v94.yml",
+      "bytes": 123076,
+      "sha256": "62be13ed2b8a59339a4e7a9c3a91f79035c43d0107b6e0712ffa76c65530ff1b"
+    },
+    {
+      "path": "scripts/build-production-v94.mjs",
+      "bytes": 10712,
+      "sha256": "f6d122c9fa5a94df3d380e8ea4553ee5d05b68d1c8161f62f7471f6951691246"
+    },
+    {
+      "path": "tests/production-pipeline-v94.test.mjs",
+      "bytes": 23706,
+      "sha256": "550c78232fdde435ff2d86ad0d4643cfaa7cd5d7cd9a1ef1b1eb8197531eb59e"
+    },
+    {
+      "path": "scripts/qa-hunter-color-library.mjs",
+      "bytes": 34149,
+      "sha256": "704463d2ee5e17f1ef321b2f3fe501761884dd331e050b64f2a94d71f64cb438"
+    },
+    {
+      "path": "tests/browser/hunter-color-library.fixture.tsx",
+      "bytes": 5637,
+      "sha256": "03d9a3ec222b1bbbc2bee315f835e9324f18695a2da9b3f4b54cd641d0de8c21"
+    },
+    {
+      "path": "scripts/qa-gauntlet-pose-v140.mjs",
+      "bytes": 16977,
+      "sha256": "40abec9f17b75504c7ba93090f904fe3a172f77454bb773aa19264fd0b121a77"
+    },
+    {
+      "path": "tests/produced-arsenal-wrist-side.test.mjs",
+      "bytes": 21958,
+      "sha256": "5f3f02cc666b87c03882c0310648a8c8a6b6c79fe066f59edecbd132bdc6b3a0"
+    },
+    {
+      "path": "tests/golden-angel-scabbard-render-v252.test.mjs",
+      "bytes": 21710,
+      "sha256": "54aa7179103da5539d3078fbb2fcb8158ed0ce5f6658ba2ffb04bc3196142af8"
+    }
+  ],
+  "rendererAndFixtureContext": [
+    {
+      "path": "package-lock.json",
+      "bytes": 392816,
+      "sha256": "402954cd546ed76dfb48ef1e7c41685ff882ff943cb58db45cb09a74b1dc2a87"
+    },
+    {
+      "path": "app/game/HunterRigPreview.tsx",
+      "bytes": 64784,
+      "sha256": "05d17c64cfbf8bc4299e327e6c1eb061172663e520055d65b13c48b0a67be2e5"
+    },
+    {
+      "path": "app/game/UserHunterPaintedSurfaceV251.tsx",
+      "bytes": 3986,
+      "sha256": "6aa5a7ece6b3e6eebf48d840aa9058f30932b9f9bca26937e503aec0671664c6"
+    },
+    {
+      "path": "app/game/userHunterPartCanvasV251.ts",
+      "bytes": 6974,
+      "sha256": "718e7e50c345427941aefc6e933e17c7f373b47acf5a87c97f7c2d1d18120c9d"
+    },
+    {
+      "path": "app/game/userHunterVariants.ts",
+      "bytes": 31711,
+      "sha256": "97c792bcaa5f47b357a36f41c854a1a0f6d9f52c75d7e6c1213e70a0462b6793"
+    },
+    {
+      "path": "app/game/mountedBodyProfiles.ts",
+      "bytes": 9502,
+      "sha256": "c8101e17db93ba3bce181e6541d65b2f9572862c5c0e7e34a168504bdad718ae"
+    },
+    {
+      "path": "app/game/hunterNativeAccessories.ts",
+      "bytes": 4930,
+      "sha256": "0f46157197fd6e98f5e11e1e5b08d4f45accf0e718af730f5a881e51dda5ae1a"
+    },
+    {
+      "path": "app/game/hunterNativeAccessoryData.json",
+      "bytes": 44551,
+      "sha256": "7e37f97364fea85e0e5bd1f61b1ea9bd7e8b6f9e2c55c37d3bc426880e1aac7e"
+    },
+    {
+      "path": "app/game/hunterRig.ts",
+      "bytes": 21007,
+      "sha256": "91663484cf9d6c683d8604aee97cf11bdef00db750856236897d19e6ce5f1b64"
+    },
+    {
+      "path": "app/game/systems/gauntletRigSpritesV139.ts",
+      "bytes": 5156,
+      "sha256": "c3efc9436b5593f22278a5981a7a3992470bd0969a7ae99b40e67cd38216904b"
+    },
+    {
+      "path": "app/game/GauntletPoseInspectionV140.tsx",
+      "bytes": 5215,
+      "sha256": "8c56ace508eee0fd9347a315c2cd542efb675eedd7204bb2704adc0ace8ab9f6"
+    },
+    {
+      "path": "tests/browser/gauntlet-pose-v140.fixture.tsx",
+      "bytes": 977,
+      "sha256": "9986329bd3415a1a7bc25fa11390178169acc70f6cc212bb7e1169d311b1cba3"
+    },
+    {
+      "path": "app/game/HuntCanvas.tsx",
+      "bytes": 895453,
+      "sha256": "e64371dba9662e8056faff5d964bbcf649064b0c3a936032169b3f8c681efdaf"
+    }
+  ],
+  "results": {
+    "pipeline": {
+      "passed": 30,
+      "failed": 0,
+      "skipped": 0
+    },
+    "pigments": {
+      "passed": 17,
+      "failed": 0,
+      "assets": 60,
+      "missingAssets": 0,
+      "changedDuringRun": []
+    },
+    "gauntlet": {
+      "passedGroups": 6,
+      "catalogModels": 54,
+      "sourceSprites": 118,
+      "renderCases": 24,
+      "nativeAssets": 397,
+      "missingAssets": 0,
+      "browserErrors": 0
+    },
+    "eslint": {
+      "exitCode": 0,
+      "errors": 0,
+      "preexistingWarnings": 3
+    },
+    "diffCheck": {
+      "exitCode": 0
+    },
+    "typecheckDiagnostic": {
+      "exitCode": 2,
+      "reason": "Sparse checkout missing dependencies and cascading types",
+      "oom": false,
+      "maxRSSKiB": 4080180,
+      "heapUsedBytes": 3814438056
+    },
+    "productionBuild": "pending",
+    "vercelDeployment": "pending",
+    "equipmentHarnesses": {
+      "wristSide": {
+        "passed": 5,
+        "failed": 0,
+        "viperCases": 64,
+        "casterCases": 128,
+        "casterPartMatrices": 384,
+        "evidence": "Five successful tests within render-harness-initial-diagnostic.log; that intermediate combined run also contains three subsequently repaired Golden failures"
+      },
+      "goldenAngel": {
+        "passed": 6,
+        "failed": 0,
+        "evidence": "golden-harness-6-tests.log"
+      },
+      "nodeOldSpaceMiB": 768,
+      "testConcurrency": 1,
+      "eslint": {
+        "exitCode": 0,
+        "errors": 0,
+        "warnings": 0
+      }
+    }
+  },
+  "visualReview": {
+    "date": "2026-12-09",
+    "captures": [
+      "pigments-hydra-armour.png",
+      "gauntlet-native-open.png"
+    ],
+    "review": "Opened and visually inspected. Palette character and controls visible; gauntlet shell/open lid visible. No cinematic fidelity certification."
+  },
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 10317,
+      "sha256": "e6102b0ccb48904cb203d4669f0e57ff387284a2208d97d22756bf97dbf388ee"
+    },
+    {
+      "path": "eslint.log",
+      "bytes": 581,
+      "sha256": "a0acf751a0d9c2b39ff1f0421f8b42743d0e610f8f2db2b234d3e4d71087a48a"
+    },
+    {
+      "path": "gauntlet-browser-report.json",
+      "bytes": 135410,
+      "sha256": "6f5bf00bdb53443c285fe8b8ca575b888daaeca4478bc3d3cd573df8f030a4a8"
+    },
+    {
+      "path": "gauntlet-native-open.png",
+      "bytes": 419507,
+      "sha256": "6e97c381d5bbfecaf7090f7bd6a35072e547a2a6353df9b5b1817702cd60f156"
+    },
+    {
+      "path": "golden-harness-6-tests.log",
+      "bytes": 1066,
+      "sha256": "a0ce744bd891f69784c8336c0df2df3055bd7557f255e42ed3a54fdb2dafece3"
+    },
+    {
+      "path": "pigments-browser-report.json",
+      "bytes": 106615,
+      "sha256": "6e7e2684a21e22c7fa7a5de1d9fa47ab315f3c42482f37f001867dfea156605d"
+    },
+    {
+      "path": "pigments-hydra-armour.png",
+      "bytes": 527552,
+      "sha256": "38f1e58715dbd876ea9fc9c6ac7320f829ab4130ac0a72a4fdf9440cbe7e9a0d"
+    },
+    {
+      "path": "pipeline-30-tests.log",
+      "bytes": 3422,
+      "sha256": "41688098b8b6310ec66cf01291d16fa4ca15ee31779852fe4d8c3f46f0dd10c2"
+    },
+    {
+      "path": "remote-diagnostics-b0c64bb.json",
+      "bytes": 6572,
+      "sha256": "859a3bffeb2960cce043b1550d38c04625258364e531f70ac50da5899acc0ab6"
+    },
+    {
+      "path": "render-harness-eslint.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "render-harness-initial-diagnostic.log",
+      "bytes": 5097,
+      "sha256": "a6b5c340a1d02d93ae2996fd6e1046e880669387dd20326734069fadd5f3eeb0"
+    },
+    {
+      "path": "typecheck-memory-diagnostic.log",
+      "bytes": 3623,
+      "sha256": "ffce92fea4af3f0d50baf8fa23396ee26eb87467c8a718615abc7c85a9a0e728"
+    }
+  ],
+  "updatedAt": "2026-12-09T10:15:19.894643+00:00"
+}

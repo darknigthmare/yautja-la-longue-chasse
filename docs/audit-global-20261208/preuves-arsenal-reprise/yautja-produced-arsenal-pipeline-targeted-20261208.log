@@ -1,0 +1,10 @@
+✔ the repository sources regenerate the exact runtime catalogue and verify every native PNG (50005.349629ms)
+✔ support bounds use alpha greater than eight without changing historical alpha128 or positive-pixel counts (33.093846ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 50150.478677

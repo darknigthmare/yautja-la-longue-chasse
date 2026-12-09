@@ -4,6 +4,7 @@ import test from "node:test";
 import { runInNewContext } from "node:vm";
 import { build } from "esbuild";
 import ts from "typescript";
+import { attachGameClientCaptureWriteV1 } from "./helpers/game-client-capture-write-v1.mjs";
 
 const source = await readFile(new URL("../app/game/GameClient.tsx", import.meta.url), "utf8");
 const ast = ts.createSourceFile("GameClient.tsx", source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
@@ -22,7 +23,7 @@ function productionFunction(name, environment) {
 }
 const bundled = await build({
   stdin: {
-    contents: 'export * from "./app/game/save"; export * from "./app/game/systems/activeHuntSave"; export * from "./app/game/systems/explorationProgress"; export * from "./app/game/systems/harvestInventoryV112"; export { normalizePlanetInsertionPlan, settleExpeditionOutcome } from "./app/game/systems/planetInsertion"; export { settleCompanionResidenceMission } from "./app/game/systems/companionResidence"; export { isShipId } from "./app/game/shipCatalogue";',
+    contents: 'export { huntCargoWasExtractedV1 } from "./app/game/systems/huntRetreatV1"; export { settlePlayerProstheticsHuntV1 } from "./app/game/systems/playerProstheticsV1"; export { evaluateClanShipAccess } from "./app/game/systems/clanShipOperations"; export { settleCampaignHuntSupportV2 } from "./app/game/huntSupportCampaignV2"; export { settleCampaignFieldSupplyV3 } from "./app/game/fieldSupplyCampaignV3"; export * from "./app/game/save"; export * from "./app/game/systems/mimicrySaveReferencesV276"; export { settleTribunalReparationHuntV147 } from "./app/game/systems/tribunalReparationHuntV147"; export * from "./app/game/systems/activeHuntSave"; export * from "./app/game/systems/explorationProgress"; export * from "./app/game/systems/harvestInventoryV112"; export { normalizePlanetInsertionPlan, settleExpeditionOutcome } from "./app/game/systems/planetInsertion"; export { settleCompanionResidenceMission } from "./app/game/systems/companionResidence"; export { isShipId } from "./app/game/shipCatalogue";',
     resolveDir: process.cwd(), loader: "ts",
   },
   bundle: true, write: false, format: "esm", platform: "node", logLevel: "silent",
@@ -65,7 +66,9 @@ function fixture({ missionId = "jungle-vey", inheritedProgress } = {}) {
     encounterRun: 0, runId: "pilot-run", sequence: 0, startedAt: "2026-08-31T09:01:00.000Z",
     configuration: {}, lastPersisted: null, lastAttempted: null,
   };
-  const environment = {
+  const environment = attachGameClientCaptureWriteV1({
+    ...real,
+    entry: { ownerCreatedAt: first.createdAt }, mimicryWriteAttemptRefV276: { current: null },
     sessionAliveRef: { current: true },
     pendingTrophyCommitRef: { current: null },
     // Adult campaign fixture has no uncertain nursery transaction.
@@ -73,11 +76,12 @@ function fixture({ missionId = "jungle-vey", inheritedProgress } = {}) {
     pendingSocialWriteRef: { current: null },
     setNurseryPersistenceError() {},
     save: first, saveRef: { current: first }, activeHuntSessionRef: { current: session },
-    activeHuntWriteFailureRef: { current: null }, missionSettlementRef: { current: false }, pendingTerminalRunRef: { current: null },
+    activeHuntWriteFailureRef: { current: null }, missionSettlementRef: { current: false }, pendingTerminalRunRef: { current: null }, pendingTerminalWriteAttemptRef: { current: null },
     mergeExplorationProgress: real.mergeExplorationProgress,
     explorationForMission: real.explorationForMission,
     isExplorationMission: real.isExplorationMission,
     writeSaveWithStatus: (save) => real.writeSaveWithStatus(save, storage),
+    reconcileSaveWrite: (attempt, owner) => real.reconcileSaveWrite(attempt, owner, storage),
     loadActiveHuntSave: () => real.loadActiveHuntSave({ storage }),
     writeActiveHuntSave: (save) => real.writeActiveHuntSave(plain(save), { storage }),
     clearActiveHuntSave: (options) => real.clearActiveHuntSave({ ...options, storage }),
@@ -86,6 +90,7 @@ function fixture({ missionId = "jungle-vey", inheritedProgress } = {}) {
     normalizePlanetInsertionPlan: real.normalizePlanetInsertionPlan,
     settleExpeditionOutcome: real.settleExpeditionOutcome,
     settleCompanionResidenceMission: real.settleCompanionResidenceMission,
+    settleTribunalReparationHuntV147: real.settleTribunalReparationHuntV147,
     isShipId: real.isShipId,
     ACTIVE_HUNT_SAVE_VERSION: real.ACTIVE_HUNT_SAVE_VERSION,
     ACTIVE_HUNT_RUNTIME_REVISION: real.ACTIVE_HUNT_RUNTIME_REVISION,
@@ -95,8 +100,9 @@ function fixture({ missionId = "jungle-vey", inheritedProgress } = {}) {
     setHuntRuntimeSave: (save) => observed.runtimeUpdates.push(save),
     setPendingHuntResult() {}, setHuntResumePayload() {}, setResumableHunt() {},
     setSelectedMission() {}, setScreen() {}, setLastResult() {}, setLastRewardSummary() {}, setToast() {}, playSound() {},
-  };
-  for (const name of ["explorationWriteFailure", "reconcileHuntWrite", "clearHuntSession", "checkHuntSessionForSettlement", "persistActiveHunt", "persistExplorationProgress", "persist", "completeMission"]) {
+    setLastMedicalReturnRunIdV1(value) { observed.lastMedicalReturnRunIdV1 = value; },
+  });
+  for (const name of ["reconcileMimicryAttemptV276", "writeCampaignAfterMimicryV276", "explorationWriteFailure", "reconcileHuntWrite", "clearHuntSession", "checkHuntSessionForSettlement", "persistActiveHunt", "persistExplorationProgress", "persist", "completeMission"]) {
     environment[name] = productionFunction(name, environment);
   }
   const checkpoint = () => environment.persistActiveHunt({ elapsed: 2, snapshot: { health: 100 }, retryCheckpoint: null });

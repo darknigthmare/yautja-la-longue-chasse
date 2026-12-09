@@ -13,6 +13,7 @@ on:
       - 'public/game/prologue/v47/village.png'
       - 'public/game/prologue/v47/arena.png'
       - 'docs/qa/current-integration-20261103/**'
+      - 'docs/qa/current-integration-20261208/**'
       - 'public/game/assets/v113/phg/**'
       - 'public/game/imports/v85/drive-latest/*.png'
       - 'public/game/assets/v125/phg-studies/atlas.webp'
@@ -421,7 +422,9 @@ jobs:
   audit:
     name: Targeted V94 regressions (not full game QA)
     runs-on: ubuntu-24.04
-    timeout-minutes: 8
+    timeout-minutes: 12
+    env:
+      ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
     steps:
       - name: Checkout only source required by these tests
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -430,6 +433,7 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /package.json
+            /package-lock.json
             /vercel.json
             /.vercelignore
             /app/game/Mausoleum.tsx
@@ -448,7 +452,9 @@ jobs:
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22'
-      - name: Run targeted regression tests (no dependency install)
+      - name: Install locked dependencies required by the native Next worker checks
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Run targeted regressions including the installed Next worker
         run: npm run test:audit:v94
 
   application:
@@ -471,6 +477,7 @@ jobs:
       - name: Checkout application source and real manifests without multi-gigabyte artwork
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
           persist-credentials: false
           fetch-depth: 3
           sparse-checkout-cone-mode: false
@@ -478,6 +485,12 @@ jobs:
             /*
             !/*/
             /app/
+            /dlc/predator-badlands/runtime/new-backdrops.json
+            /dlc/predator-badlands/runtime/tests/test_codex_player.py
+            /dlc/predator-badlands/runtime/tests/test_player.py
+            /docs/BADLANDS_PRODUCTION_20261209.json
+            /docs/BADLANDS_REFERENCES_20261209.md
+            /public/game/badlands-codex-20261209/amber-cave.png
             /desktop/
             /scripts/
             /tests/
@@ -626,6 +639,7 @@ jobs:
             /docs/*v112*
             /docs/qa/v112*/
             /docs/qa/current-integration-20261103/
+            /docs/qa/current-integration-20261208/
             /docs/suivi-production/v112*/
             /docs/v113-*
             /docs/qa/v113-*/
@@ -1111,6 +1125,7 @@ jobs:
             /public/game/sprites/v93/pit/scar/003-scar-masked-dizzy-r2-v93.png
             /public/game/sprites/v93/pit/scar/004-scar-masked-taunt-r2-v93.png
             /public/game/sprites/v93/pit/scar/006-scar-masked-idle-r2-v93.png
+            /public/game/the-pit/campaign-rivals/
       - name: Node 22
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
@@ -1134,7 +1149,7 @@ jobs:
         if: ${{ matrix.audit_group == 'application' && (!cancelled() && steps.dependencies.outcome == 'success') }}
         run: >-
           node --experimental-strip-types --test --test-reporter=spec --test-concurrency=1
-          tests/vercel-native-origin-v89.test.mjs tests/production-pipeline-v94.test.mjs
+          tests/vercel-native-origin-v89.test.mjs tests/production-pipeline-v94.test.mjs tests/tailwind-source-boundary-v94.test.mjs
       - name: Exercise every current V112 model except its separately preserved historical publication
         if: ${{ matrix.audit_group == 'models' && (!cancelled() && steps.dependencies.outcome == 'success') }}
         run: |
@@ -1203,7 +1218,8 @@ jobs:
           app/game/CampaignMainMenu.tsx app/game/CampaignFrontEnd.tsx app/game/GameVersionBadge.tsx
           scripts/game-build-identity.ts scripts/qa-campaign-menu-navigation.mjs
           scripts/native-asset-origin-v1.mjs scripts/vercel-native-origin-v89.mjs
-          tests/vercel-native-origin-v89.test.mjs tests/production-pipeline-v94.test.mjs
+          tests/vercel-native-origin-v89.test.mjs tests/production-pipeline-v94.test.mjs tests/tailwind-source-boundary-v94.test.mjs
+          scripts/lib/fixture-global-css-v94.mjs
           scripts/lib/historical-git.mjs scripts/lib/historical-shared-inputs.mjs
           scripts/historical-shared-inputs-homeworld-v113.mjs
           tests/historical-git.test.mjs tests/historical-shared-inputs.test.mjs
@@ -1598,7 +1614,7 @@ jobs:
           import assert from 'node:assert/strict';
           import { existsSync, readFileSync } from 'node:fs';
           import { execFileSync } from 'node:child_process';
-          const { entries, files } = JSON.parse(readFileSync('docs/qa/current-integration-20261103/runtime-inputs.json', 'utf8'));
+          const { entries, files } = JSON.parse(readFileSync('docs/qa/current-integration-20261208/runtime-inputs.json', 'utf8'));
           const paths = entries.map(entry => entry.path);
           assert.equal(paths.length, files, 'The canonical runtime count must match its entries');
           for (const file of paths) {
@@ -1611,7 +1627,8 @@ jobs:
       - name: Verify the consolidated runtime inventory and every current V113 model
         if: ${{ matrix.audit_group == 'models' && (!cancelled() && steps.dependencies.outcome == 'success') }}
         run: |
-          node scripts/snapshot-runtime-v113.mjs --check docs/qa/current-integration-20261103/runtime-inputs.json
+          node scripts/materialize-current-prop-catalogue-20261203.mjs
+          node scripts/snapshot-runtime-v113.mjs --check docs/qa/current-integration-20261208/runtime-inputs.json
           node --input-type=module <<'NODE'
           import fs from 'node:fs';
           import {spawnSync} from 'node:child_process';
@@ -1655,6 +1672,7 @@ jobs:
         if: ${{ matrix.audit_group == 'application' && (!cancelled() && steps.dependencies.outcome == 'success') }}
         env:
           AUDIT_CHROME_HEADED: '1'
+          CLAN_WAR_BROWSER_SOURCE_COMMIT: ${{ github.event.pull_request.head.sha || github.sha }}
         run: xvfb-run -a node scripts/qa-clan-war-browser-v94.mjs
       - name: Exercise trophy workshop lifecycle and historical ritual rules
         if: ${{ matrix.audit_group == 'models' && (!cancelled() && steps.dependencies.outcome == 'success') }}
@@ -1677,6 +1695,7 @@ jobs:
         if: ${{ success() }}
         env:
           AUDIT_GROUP: ${{ matrix.audit_group }}
+          AUDIT_SOURCE_COMMIT: ${{ github.event.pull_request.head.sha || github.sha }}
         run: |
           node --input-type=module <<'NODE'
           import assert from 'node:assert/strict';
@@ -1685,15 +1704,16 @@ jobs:
           import {join} from 'node:path';
           const group = process.env.AUDIT_GROUP;
           assert.ok(['application', 'models', 'history'].includes(group));
-          const {GITHUB_RUN_ID: runId, GITHUB_RUN_ATTEMPT: runAttempt, GITHUB_SHA: commit, RUNNER_TEMP: temp} = process.env;
+          const {GITHUB_RUN_ID: runId, GITHUB_RUN_ATTEMPT: runAttempt, GITHUB_SHA: workflowCommit, AUDIT_SOURCE_COMMIT: commit, RUNNER_TEMP: temp} = process.env;
           assert.match(runId ?? '', /^[1-9]\d*$/);
           assert.match(runAttempt ?? '', /^[1-9]\d*$/);
           assert.match(commit ?? '', /^[a-f0-9]{40}$/);
+          assert.match(workflowCommit ?? '', /^[a-f0-9]{40}$/);
           assert.equal(execFileSync('git', ['rev-parse', 'HEAD'], {encoding: 'utf8'}).trim(), commit);
           const directory = join(temp, 'application-audit-proof');
           mkdirSync(directory, {recursive: true});
           writeFileSync(join(directory, 'proof.json'), JSON.stringify({
-            schemaVersion: 1, result: 'success', group, runId, runAttempt, commit,
+            schemaVersion: 2, result: 'success', group, runId, runAttempt, commit, workflowCommit,
           }) + '\n', {flag: 'wx'});
           NODE
       - name: Upload this successful application audit group proof
@@ -1737,6 +1757,8 @@ jobs:
           name: application-audit-success-${{ github.run_id }}-${{ github.run_attempt }}-${{ github.sha }}-history
           path: ${{ runner.temp }}/application-audit-proofs/history
       - name: Require exactly three current successful group proofs
+        env:
+          AUDIT_SOURCE_COMMIT: ${{ github.event.pull_request.head.sha || github.sha }}
         run: |
           node --input-type=module <<'NODE'
           import assert from 'node:assert/strict';
@@ -1750,11 +1772,12 @@ jobs:
             assert.deepEqual(readdirSync(directory), ['proof.json'], 'Each group must produce exactly one proof');
             const proof = JSON.parse(readFileSync(join(directory, 'proof.json'), 'utf8'));
             assert.deepEqual(proof, {
-              schemaVersion: 1, result: 'success', group,
+              schemaVersion: 2, result: 'success', group,
               runId: process.env.GITHUB_RUN_ID,
               runAttempt: process.env.GITHUB_RUN_ATTEMPT,
-              commit: process.env.GITHUB_SHA,
+              commit: process.env.AUDIT_SOURCE_COMMIT,
+              workflowCommit: process.env.GITHUB_SHA,
             }, 'Invalid, stale or duplicate completion proof for ' + group);
           }
-          console.log('All three application audit groups succeeded for this run, attempt and commit.');
+          console.log('All three application audit groups succeeded for this run, attempt, checked-out source and workflow commit.');
           NODE

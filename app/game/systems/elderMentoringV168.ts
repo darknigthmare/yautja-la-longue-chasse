@@ -127,7 +127,13 @@ export function mentoringLookout(state: ElderMentoringV168): PassagePoint {
   return { column: column === 2 ? 1 : 7, row: 3 };
 }
 
-export type MentoringFrame = { novice: PassagePoint; prey: PassagePoint; cue?: string };
+export type MentoringFrame = {
+  novice: PassagePoint;
+  prey: PassagePoint;
+  noviceFacing: "left" | "right";
+  noviceMoving: boolean;
+  cue: string;
+};
 
 export function mentoringFrames(state: ElderMentoringV168, stage: 0 | 1): MentoringFrame[] {
   const side = mentoringNoviceSide(state);
@@ -140,6 +146,17 @@ export function mentoringFrames(state: ElderMentoringV168, stage: 0 | 1): Mentor
     ? [...(state.attempt?.choice === "alone" ? [MENTORING_NOVICE, MENTORING_NOVICE] : [MENTORING_NOVICE]),
        { column: nearerColumn, row: 3 }, { column, row: 3 }]
     : [{ column, row: 2 }, { column, row: 1 }, { column, row: 0 }, { column: nearerColumn, row: 0 }];
+  const towardSupport = side === "west" ? "left" : "right";
+  const towardPrey = side === "west" ? "right" : "left";
+  const openingCues = state.attempt?.choice === "alone"
+    ? ["Le novice s’arrête entre les deux rives.", "Il se tourne vers les traces anciennes, toujours au même endroit."]
+    : ["À ton signal, le novice regarde du côté du bruit."];
+  const approachCues = [
+    "Depuis le belvédère, tu le vois avancer. Le brouteur est sur l’autre rive.",
+    "Le novice longe sa rive. En face, le brouteur est encore immobile.",
+    "Le brouteur se remet en marche.",
+    "Le novice se tourne vers le milieu du passage. Le brouteur est en vue.",
+  ];
   return path.map((novice, index) => {
     let prey = preyBank;
     if (stage === 0 && index < 2) prey = preyTrail;
@@ -148,18 +165,24 @@ export function mentoringFrames(state: ElderMentoringV168, stage: 0 | 1): Mentor
       const towardCenter = Math.sign(EXERCISE_PREY.column - preyColumn);
       prey = { column: preyColumn + towardCenter * distance, row: 0 };
     }
-    if (index !== 0 || stage === 1) return { novice, prey };
-    const cue = state.attempt?.choice === "hint"
-      ? "Le novice vérifie le bruit signalé et choisit le couvert."
-      : "Le novice compare les empreintes seul avant de choisir le couvert.";
-    return { novice, prey, cue };
+    const previous = index > 0 ? path[index - 1] : stage === 0 ? MENTORING_NOVICE : MENTORING_SUPPORTS[side];
+    const noviceMoving = !samePassagePoint(previous, novice);
+    const facingAcross = stage === 0 ? index === 0 : index === path.length - 1;
+    const noviceFacing = facingAcross ? towardPrey : towardSupport;
+    const cue = stage === 1 ? approachCues[index] : openingCues[index] ??
+      (index === path.length - 1 ? "Le novice atteint l’appui " + MENTORING_SIDE_LABEL[side] + "."
+        : "Il s’engage de l’autre côté du brouteur.");
+    return { novice, prey, noviceFacing, noviceMoving, cue };
   });
 }
 
 export function currentMentoringFrame(state: ElderMentoringV168): MentoringFrame {
   const observed = state.attempt?.observed ?? 0;
   if (observed === 0) {
-    return { novice: MENTORING_NOVICE, prey: { column: MENTORING_SUPPORTS[mentoringPreySide(state)].column, row: 1 } };
+    return {
+      novice: MENTORING_NOVICE, prey: { column: MENTORING_SUPPORTS[mentoringPreySide(state)].column, row: 1 },
+      noviceFacing: "left", noviceMoving: false, cue: "",
+    };
   }
   const frames = mentoringFrames(state, observed === 1 ? 0 : 1);
   return frames[frames.length - 1];

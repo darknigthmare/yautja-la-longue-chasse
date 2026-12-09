@@ -1,0 +1,421 @@
+{
+  "scope": "Isolated real reserve UI, simulation, writer, localStorage and parser; keyboard/pointer, software rendering, no physical gamepad or full production route.",
+  "viewports": [
+    [
+      1440,
+      900
+    ],
+    [
+      1440,
+      1400
+    ],
+    [
+      390,
+      844
+    ],
+    [
+      360,
+      800
+    ]
+  ],
+  "sourceHashes": {
+    "app/game/GameClient.tsx": "81e56a408114b6646a7ffaeeb51d9c3a02b63085b45c833ec153ceec40598f0f",
+    "app/game/ReserveHuntCommandV1.module.css": "d8337a0131b044213c793aa7939cdbce5b6bc62a761b5f4a34d3f1e19d899b2b",
+    "app/game/ReserveHuntCommandV1.tsx": "73cf5038ea9f3e3e99aa466f70939a386206f06acb1a0aef1c3c8112bf340382",
+    "app/game/ReserveHuntFieldV1.module.css": "1dde1f3a2c281f91fe28874f2989596ced9fe7ba8ea14fe60ecaf589cffa9b0c",
+    "app/game/ReserveHuntFieldV1.tsx": "5bd37d4cda8984f0b6bc0c73a1e265a9a5bc7d1cd54af0b150a6abbe459e8ae0",
+    "app/game/ReserveHuntFieldV2.module.css": "5bbf43f86bf0f2a7d22910c096ea3753b544ebeb4232dec9d8d94500d64f8570",
+    "app/game/ReserveHuntFieldV2.tsx": "898748701a14773343c4eb2c0d89f10a220796b237236fbac05dc51edefb0779",
+    "app/game/ReserveHuntHabitatLayerV1.module.css": "a351c7d63e47df3ac5a06d8fa41bb1489876f963c9fa605aae76b7a357932e90",
+    "app/game/ReserveHuntHabitatLayerV1.tsx": "635eecfb2c31b9edb3e0ebe4d351867294c02c29a52043140fb6d7e0da18c7a7",
+    "app/game/ReserveHuntTacticalMapV2.module.css": "7a8faa81c1dea51096f939a9bb1a243f51271d016431bc10d8c1288db9b748ed",
+    "app/game/ReserveHuntTacticalMapV2.tsx": "e34c0ce49154dd376fe66c01879c45cd953f57102acf36ca7a3da5b478031b7e",
+    "app/game/ReserveHuntTerrainMapV2.module.css": "4293b4948b6d084430e7685453541d26537951e45ed2d1d91782a9b461b5caf9",
+    "app/game/ReserveHuntTerrainMapV2.tsx": "c173975f7cb6c101aba589232da4495c9f68c0b433935d64158c0f27bb226fcd",
+    "app/game/systems/reserveHuntCatalogueV1.ts": "dbb4795345dc4de651e5df503318c22b66860ec7cd3c56ee4a7fedcc11a568b2",
+    "app/game/systems/reserveHuntHabitatV1.ts": "fffaa7acae82a31c166864fdff6d118e330452c466ceb8e81eae04ed53aca678",
+    "app/game/systems/reserveHuntHabitatWorldsV1.ts": "052e43d8648d116ad6737cf350e42d9e3816bc8f8648b2a949c04fb5bf1baed6",
+    "app/game/systems/reserveHuntSimulationV1.ts": "00b328981bf7804cf2c7ca72b9f4de8da7a72f60618ee355dad79259448e1305",
+    "app/game/systems/reserveHuntSimulationV2.ts": "0740b6c067f08044a97fb906de9ab95155e3231d5d3541d6404c0e5341adc62a",
+    "app/game/systems/reserveHuntTacticsV1.ts": "cd4f4f6be6c82af21cbad0c21210456230533cf5fefa51f13b43ce2fc080ad62",
+    "app/game/systems/reserveHuntV1.ts": "6d88638df9d445ea307834e23522a27afc56884b06665ff2ace1bd2d0d8fb3cb",
+    "app/game/systems/reserveHuntWorldsV2.ts": "eb94a6cd07e83bc16128d488be33c9958b8183bcf8cba1344bd687ae7ec72a78",
+    "scripts/qa-reserve-hybrid-browser.mjs": "73cc43617e4fe4c985e94d7445be1ec2386ca1c9748b87652ed29aec8c6440ca",
+    "tests/browser/reserve-hunt-v2.fixture.tsx": "74fc2c2451c7900ef07eb1e76f7587c48c419660f69eb3a13db41e24c37ea9f1",
+    "tests/helpers/reserve-hunt-driver-v2.mjs": "6ada27e4dca07b5a9477e592e9494021c14adadc869c3c823e65efdb1a1657c8"
+  },
+  "terrainMetrics": [
+    {
+      "width": 1440,
+      "height": 900,
+      "terrainHeight": 739.5,
+      "ratio": 0.8216666666666667
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "terrainHeight": 532.3125,
+      "ratio": 0.6307020142180095
+    },
+    {
+      "width": 360,
+      "height": 800,
+      "terrainHeight": 490.5,
+      "ratio": 0.613125
+    }
+  ],
+  "resourceSamples": [
+    {
+      "at": 1796753455033,
+      "processes": [
+        {
+          "type": "browser",
+          "rssKiB": 109124
+        },
+        {
+          "type": "renderer",
+          "rssKiB": 421280
+        },
+        {
+          "type": "GPU",
+          "rssKiB": 98268
+        },
+        {
+          "type": "network.mojom.NetworkService",
+          "rssKiB": 87216
+        }
+      ]
+    },
+    {
+      "at": 1796753465031,
+      "processes": [
+        {
+          "type": "browser",
+          "rssKiB": 109624
+        },
+        {
+          "type": "renderer",
+          "rssKiB": 433624
+        },
+        {
+          "type": "GPU",
+          "rssKiB": 106368
+        },
+        {
+          "type": "network.mojom.NetworkService",
+          "rssKiB": 87008
+        }
+      ]
+    },
+    {
+      "at": 1796753475032,
+      "processes": [
+        {
+          "type": "browser",
+          "rssKiB": 109952
+        },
+        {
+          "type": "renderer",
+          "rssKiB": 537304
+        },
+        {
+          "type": "GPU",
+          "rssKiB": 105936
+        },
+        {
+          "type": "network.mojom.NetworkService",
+          "rssKiB": 87308
+        }
+      ]
+    },
+    {
+      "at": 1796753485032,
+      "processes": [
+        {
+          "type": "browser",
+          "rssKiB": 109628
+        },
+        {
+          "type": "renderer",
+          "rssKiB": 555248
+        },
+        {
+          "type": "GPU",
+          "rssKiB": 130320
+        },
+        {
+          "type": "network.mojom.NetworkService",
+          "rssKiB": 87244
+        }
+      ]
+    },
+    {
+      "at": 1796753495031,
+      "processes": [
+        {
+          "type": "browser",
+          "rssKiB": 109612
+        },
+        {
+          "type": "renderer",
+          "rssKiB": 568932
+        },
+        {
+          "type": "GPU",
+          "rssKiB": 108052
+        },
+        {
+          "type": "network.mojom.NetworkService",
+          "rssKiB": 87192
+        }
+      ]
+    },
+    {
+      "at": 1796753505031,
+      "processes": [
+        {
+          "type": "browser",
+          "rssKiB": 109012
+        },
+        {
+          "type": "renderer",
+          "rssKiB": 585500
+        },
+        {
+          "type": "GPU",
+          "rssKiB": 111952
+        },
+        {
+          "type": "network.mojom.NetworkService",
+          "rssKiB": 86604
+        }
+      ]
+    },
+    {
+      "at": 1796753515031,
+      "processes": [
+        {
+          "type": "browser",
+          "rssKiB": 108924
+        },
+        {
+          "type": "renderer",
+          "rssKiB": 542208
+        },
+        {
+          "type": "GPU",
+          "rssKiB": 117184
+        },
+        {
+          "type": "network.mojom.NetworkService",
+          "rssKiB": 86532
+        }
+      ]
+    },
+    {
+      "at": 1796753525032,
+      "processes": [
+        {
+          "type": "browser",
+          "rssKiB": 108980
+        },
+        {
+          "type": "renderer",
+          "rssKiB": 551620
+        },
+        {
+          "type": "GPU",
+          "rssKiB": 107756
+        },
+        {
+          "type": "network.mojom.NetworkService",
+          "rssKiB": 86528
+        }
+      ]
+    },
+    {
+      "at": 1796753535034,
+      "processes": [
+        {
+          "type": "browser",
+          "rssKiB": 110348
+        },
+        {
+          "type": "renderer",
+          "rssKiB": 398072
+        },
+        {
+          "type": "GPU",
+          "rssKiB": 107088
+        },
+        {
+          "type": "network.mojom.NetworkService",
+          "rssKiB": 88672
+        }
+      ]
+    },
+    {
+      "at": 1796753545033,
+      "processes": [
+        {
+          "type": "browser",
+          "rssKiB": 110924
+        },
+        {
+          "type": "renderer",
+          "rssKiB": 335220
+        },
+        {
+          "type": "GPU",
+          "rssKiB": 115916
+        },
+        {
+          "type": "network.mojom.NetworkService",
+          "rssKiB": 90992
+        }
+      ]
+    },
+    {
+      "at": 1796753555032,
+      "processes": [
+        {
+          "type": "browser",
+          "rssKiB": 111056
+        },
+        {
+          "type": "renderer",
+          "rssKiB": 436908
+        },
+        {
+          "type": "GPU",
+          "rssKiB": 106244
+        },
+        {
+          "type": "network.mojom.NetworkService",
+          "rssKiB": 88840
+        }
+      ]
+    },
+    {
+      "at": 1796753565041,
+      "processes": [
+        {
+          "type": "browser",
+          "rssKiB": 111460
+        },
+        {
+          "type": "renderer",
+          "rssKiB": 523096
+        },
+        {
+          "type": "GPU",
+          "rssKiB": 113268
+        },
+        {
+          "type": "network.mojom.NetworkService",
+          "rssKiB": 88900
+        }
+      ]
+    },
+    {
+      "at": 1796753575035,
+      "processes": [
+        {
+          "type": "browser",
+          "rssKiB": 111144
+        },
+        {
+          "type": "renderer",
+          "rssKiB": 504352
+        },
+        {
+          "type": "GPU",
+          "rssKiB": 88552
+        },
+        {
+          "type": "network.mojom.NetworkService",
+          "rssKiB": 88632
+        }
+      ]
+    }
+  ],
+  "checks": [
+    "Planning describes all three physical play modes",
+    "Market and deployment still use the real campaign writer",
+    "Owned acolyte and hound join the manifest",
+    "Connected map has seven authored sectors",
+    "New sortie freezes the V2 layout and charges only once",
+    "New sortie freezes tactical rules with the same manifest",
+    "New sortie freezes habitat rules in the same launch receipt",
+    "Active terrain replaces the preparation masthead",
+    "Scene starts paused until native resources are ready",
+    "Tactical map names seven real sectors",
+    "Choosing a cap leaves positions ticks and durable bytes unchanged",
+    "The selected cap describes a physical route",
+    "Desktop tactical pause keeps its footer actions in the viewport",
+    "Pause tabs respond to the keyboard",
+    "Pause focus remains inside the modal when wrapping backwards",
+    "Terrain occupies at least 65 percent at 1440x900",
+    "Native acolyte and hound descend into the same hunt",
+    "Isometric screen movement changes both ground coordinates",
+    "Scan consumes energy and creates a timed trail overlay",
+    "Squad order changes to hold",
+    "Squad order changes to track",
+    "Squad order returns to follow",
+    "Two brief order presses between physics frames are both consumed",
+    "Settings suspension freezes physics",
+    "Closing settings requires a deliberate resume",
+    "Window blur freezes the field",
+    "A fresh key press works after release outside the window",
+    "Physical entrance changes from isometric to side view",
+    "Rejected field write freezes the input stream",
+    "Rejected field write preserves previous bytes",
+    "Retry replays exactly the rejected command",
+    "Reload restores exact scene actors and elevation",
+    "Mobile tactical pause keeps its footer actions in the viewport",
+    "Terrain occupies at least 55 percent at 390x844",
+    "No horizontal document overflow at390",
+    "All touch controls fit390x844",
+    "Touch controls retain44px targets",
+    "Terrain occupies at least 55 percent at 360x800",
+    "All controls fit360x800 without horizontal overflow",
+    "The lateral passage requires and executes a real jump",
+    "The next entrance opens combat with depth",
+    "Depth input changes lane without lateral teleport",
+    "Dodge spends energy and starts its cooldown",
+    "A quieter isometric hub follows the combat clearing",
+    "Keyboard stun and context interaction capture the original prey",
+    "Contact HUD shows real target resistance and caisson progress",
+    "Resolving the manifest replaces the stale cap with the ship return",
+    "Physical return settles the same captive once",
+    "Surviving companions physically return before settlement",
+    "Archive releases the sortie for the next preparation",
+    "Next sortie can leave the returned group aboard",
+    "Unarmed hybrid hunt strips armor biomask gauntlet and weapons",
+    "Header return flushes remaining hybrid inputs before exiting",
+    "Independent encounter keeps the human original armament",
+    "An armed human announces a real attack on the terrain",
+    "Enemy intent targeting and impact render through the same encounter",
+    "Encounter memory and attack feedback survive an exact reload",
+    "Belt habitat renders six climbable trees and cover at three depths",
+    "Standing in the far reed island gives real optical shelter",
+    "Tree access has a contextual climb command",
+    "The climb gains height over time while keeping its ground plane",
+    "Reload preserves the exact in-progress tree climb",
+    "Canopy foliage gives shelter at the actual branch height",
+    "The branch displays its physically linked leap target",
+    "A linked leap interpolates position instead of teleporting",
+    "The second branch retains independent depth and elevation",
+    "The near-plane tree is reached through the actual ground depth",
+    "Canopy mobile controls remain44px and inside the viewport",
+    "The touch descent returns to the matching tree foot",
+    "A brief pointer tap climbs the same tree without holding interact",
+    "A brief pointer leap reaches the linked front-plane branch",
+    "Keyboard activation of the focused descent button returns to ground",
+    "Button activation without a pointer sequence climbs and descends once",
+    "No browser exceptions",
+    "Every requested native asset is available"
+  ],
+  "errors": [],
+  "missing": []
+}

@@ -1,0 +1,19 @@
+{
+  "id": "H037",
+  "edit_type": "weapon_added_full_body",
+  "mode": "builtin_image_gen",
+  "prompt": "Use case: identity-preserve, precise-object-edit. Image 1 is the full-body edit target of Sokha des Étais H037; Image 2 is her exact portrait identity reference. Create ONE revised full-body studio photograph. Add a short practical spear in her currently empty lowered hand at image right: wooden shaft, small leaf-shaped dark iron point, total length around shoulder-height, butt resting on the ground. The spear must be a clearly recognizable weapon of a Khmer guard circa 1120 and fully visible beside her, with natural grip. Keep the tool in the opposite hand and every belt tool and rope. Preserve her exact face, skin, adult age, black hair bun, build, cream shoulder cloth with muted red border, red wrap skirt, footwear, neckline, shoulders, gaze and stance. No new chest strap, armour, jewellery or other equipment. Preserve soft studio side light, muted olive background and natural worn cloth texture. Keep original vertical full-body framing with entire head, both feet and full spear in frame with margin. No action violence, blood, text, logo, frame, collage or duplicate person.\n",
+  "reference_images": [
+    "/workspace/scratch/6ac184d37189/recovered_warriors/extracted_v1/full_body/H037_full_body.png",
+    "/workspace/scratch/6ac184d37189/recovered_warriors/extracted_v1/portraits/H037_portrait.png"
+  ],
+  "generated_source": "/workspace/scratch/6ac184d37189/generated_images/exec-3463e7c9-ccb1-4d29-8e6e-36fc8fcc8abb.png",
+  "output_file": "/workspace/scratch/6ac184d37189/output/human_warriors/full_body/H037_full_body.png",
+  "width": 1024,
+  "height": 1536,
+  "bytes": 1927368,
+  "sha256": "74ac5539d57e4aeaa9ef01ee4ab4f7aa97ad5d59c2b55ec87308f1befc5075af",
+  "portrait_preserved": true,
+  "portrait_sha256": "e47e5f0c2223a144e21b8d10b0c5e64757e35e3c3fc9362f205652b31900cf9f",
+  "visual_check": "passed: practical iron spear visible from butt to point with margin, natural grip; full figure; face, hair, cream shoulder cloth, neckline, red skirt and carpentry tools preserved; original portrait consistent."
+}

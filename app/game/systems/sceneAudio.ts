@@ -27,8 +27,13 @@ export interface SceneAudioSound {
   noises?: readonly SceneAudioNoise[];
 }
 
+export interface SceneAudioPlayback {
+  /** Skip elapsed one-shot audio; never schedule a delayed replay after unlock. */
+  offsetSeconds?: number;
+}
+
 export interface SceneAudioPort {
-  play(sound: SceneAudioSound): boolean;
+  play(sound: SceneAudioSound, playback?: SceneAudioPlayback): boolean;
   loop(key: string, sound: SceneAudioSound): void;
   unlock(): void;
   stop(): void;
@@ -39,6 +44,9 @@ export interface SceneAudioSample {
   gain: number;
   pan: number;
   lowpassHz: number;
+  /** Keep an authored recording intact; apply only click-free attack/release edges. */
+  preserveEnvelope?: boolean;
+  offsetSeconds?: number;
 }
 
 export interface RecordedSceneAudioPort extends Pick<SceneAudioPort, "unlock" | "stop" | "dispose"> {
@@ -66,6 +74,14 @@ const SILENCE = .0001;
 const finite = (value: number | undefined, fallback: number, minimum: number, maximum: number) =>
   Number.isFinite(value) ? Math.max(minimum, Math.min(maximum, value!)) : fallback;
 
+const progressedFrequency = (from: number, to: number, progress: number) => from * Math.pow(to / from, progress);
+function progressedGain(gain: number, duration: number, elapsed: number): number {
+  if (elapsed <= 0) return gain;
+  const attack = Math.min(.018, duration * .15);
+  if (elapsed < attack) return Math.max(SILENCE, SILENCE + (gain - SILENCE) * elapsed / attack);
+  return Math.max(SILENCE, gain * Math.pow(SILENCE / Math.max(gain, SILENCE), (elapsed - attack) / (duration - attack)));
+}
+
 export class GameSceneAudio implements SceneAudioPort, RecordedSceneAudioPort {
   private readonly owner: SceneAudioOwner;
   private readonly voices = new Set<Voice>();
@@ -74,6 +90,8 @@ export class GameSceneAudio implements SceneAudioPort, RecordedSceneAudioPort {
   private generation = 0;
   private unlockAttempt = -1;
   private disposed = false;
+  private spatial: {gain: number; pan: number} | null = null;
+  private spatialOutput: {context: AudioContext; destination: AudioNode; gain: GainNode; pan: StereoPannerNode | null} | null = null;
 
   constructor(owner: SceneAudioOwner) { this.owner = owner; }
 
@@ -87,21 +105,40 @@ export class GameSceneAudio implements SceneAudioPort, RecordedSceneAudioPort {
     }).catch(() => undefined);
   }
 
-  play(sound: SceneAudioSound): boolean {
+  play(sound: SceneAudioSound, playback: SceneAudioPlayback = {}): boolean {
     if (this.disposed) return false;
-    const graph = this.owner.graph();
+    if (playback.offsetSeconds !== undefined && (!Number.isFinite(playback.offsetSeconds) || playback.offsetSeconds < 0)) return false;
+    const graph = this.soundGraph();
     if (!graph) return false;
-    this.addSound(graph, sound, false);
-    return true;
+    return this.addSound(graph, sound, false, playback.offsetSeconds ?? 0);
+  }
+
+  /** One owned spatial bus for all layers, without touching another actor or the master mix. */
+  setSpatial(gain: number, pan: number): void {
+    if (this.disposed) return;
+    const next = {gain: finite(gain, 0, 0, 1), pan: finite(pan, 0, -1, 1)};
+    if (this.spatial && Math.abs(next.gain - this.spatial.gain) < .0001 && Math.abs(next.pan - this.spatial.pan) < .0001) return;
+    this.spatial = next;
+    const output = this.spatialOutput;
+    if (!output) return;
+    const now = output.context.currentTime;
+    for (const [parameter, value] of [[output.gain.gain, next.gain], ...(output.pan ? [[output.pan.pan, next.pan]] : [])] as [AudioParam, number][]) {
+      parameter.cancelScheduledValues(now);
+      parameter.setValueAtTime(parameter.value, now);
+      parameter.linearRampToValueAtTime(value, now + .03);
+    }
   }
 
   playRecorded(id: string, sample: SceneAudioSample): boolean {
     if (this.disposed) return false;
-    const graph = this.owner.graph();
     const gain = finite(sample.gain, 0, 0, 1);
-    if (!graph || gain <= 0) return false;
+    if (gain <= 0 || !this.owner.graph()) return false;
     const buffer = this.owner.sample?.(id);
-    if (!buffer || buffer.duration <= 0) return false;
+    if (!buffer || !Number.isFinite(buffer.duration) || buffer.duration <= 0) return false;
+    const offset = sample.offsetSeconds ?? 0;
+    if (!Number.isFinite(offset) || offset < 0 || offset >= buffer.duration) return false;
+    const graph = this.soundGraph();
+    if (!graph) return false;
 
     const { context, effects } = graph;
     const nodes: AudioNode[] = [];
@@ -129,11 +166,12 @@ export class GameSceneAudio implements SceneAudioPort, RecordedSceneAudioPort {
         envelope.connect(effects);
       }
       voice = { source, envelope, nodes, loop: false, context };
-      this.beginVoice(voice, context.currentTime, buffer.duration, gain);
+      this.beginVoice(voice, context.currentTime, buffer.duration - offset, gain, sample.preserveEnvelope, offset);
       return true;
     } catch {
       if (voice && this.voices.has(voice)) this.stopVoice(voice, 0);
       else for (const node of nodes) node.disconnect();
+      if (this.voices.size === 0) this.releaseSpatialOutput();
       return false;
     }
   }
@@ -156,6 +194,7 @@ export class GameSceneAudio implements SceneAudioPort, RecordedSceneAudioPort {
     this.desiredLoop = null;
     this.activeLoop = null;
     for (const voice of [...this.voices]) this.stopVoice(voice, 0);
+    this.releaseSpatialOutput();
   }
 
   dispose(): void {
@@ -167,45 +206,78 @@ export class GameSceneAudio implements SceneAudioPort, RecordedSceneAudioPort {
 
   private startRequestedLoop(): void {
     if (this.disposed || !this.desiredLoop || this.activeLoop === this.desiredLoop.key) return;
-    const graph = this.owner.graph();
+    const graph = this.soundGraph();
     if (!graph) return;
-    this.addSound(graph, this.desiredLoop.sound, true);
-    this.activeLoop = this.desiredLoop.key;
+    if (this.addSound(graph, this.desiredLoop.sound, true)) this.activeLoop = this.desiredLoop.key;
   }
 
-  private addSound(graph: SceneAudioGraph, sound: SceneAudioSound, loop: boolean): void {
+  private soundGraph(): SceneAudioGraph | null {
+    const graph = this.owner.graph();
+    if (!graph || !this.spatial) return graph;
+    if (this.spatialOutput && (this.spatialOutput.context !== graph.context || this.spatialOutput.destination !== graph.effects)) {
+      for (const voice of [...this.voices]) this.stopVoice(voice, 0);
+      this.releaseSpatialOutput();
+    }
+    if (!this.spatialOutput) {
+      const gain = graph.context.createGain();
+      const pan = typeof graph.context.createStereoPanner === "function" ? graph.context.createStereoPanner() : null;
+      gain.gain.value = this.spatial.gain;
+      if (pan) { pan.pan.value = this.spatial.pan; gain.connect(pan); pan.connect(graph.effects); }
+      else gain.connect(graph.effects);
+      this.spatialOutput = {context: graph.context, destination: graph.effects, gain, pan};
+    }
+    return {context: graph.context, effects: this.spatialOutput.gain};
+  }
+
+  private releaseSpatialOutput(): void {
+    this.spatialOutput?.gain.disconnect();
+    this.spatialOutput?.pan?.disconnect();
+    this.spatialOutput = null;
+  }
+
+  private addSound(graph: SceneAudioGraph, sound: SceneAudioSound, loop: boolean, offset = 0): boolean {
+    const before = this.voices.size;
     // Authored presets stay small; malformed callers cannot allocate unbounded layers.
-    for (const tone of (sound.tones ?? []).slice(0, 6)) this.addTone(graph, tone, loop);
-    for (const noise of (sound.noises ?? []).slice(0, 4)) this.addNoise(graph, noise, loop);
+    for (const tone of (sound.tones ?? []).slice(0, 6)) this.addTone(graph, tone, loop, offset);
+    for (const noise of (sound.noises ?? []).slice(0, 4)) this.addNoise(graph, noise, loop, offset);
+    if (this.voices.size === 0) this.releaseSpatialOutput();
+    return this.voices.size > before;
   }
 
-  private addTone({ context, effects }: SceneAudioGraph, tone: SceneAudioTone, loop: boolean): void {
+  private addTone({ context, effects }: SceneAudioGraph, tone: SceneAudioTone, loop: boolean, offset: number): void {
     const gain = finite(tone.gain, .08, 0, .5);
     if (gain === 0) return;
+    const delay = loop ? 0 : finite(tone.delay, 0, 0, 2);
+    const duration = finite(tone.duration, .18, .025, 4);
+    if (!loop && offset >= delay + duration) return;
+    const elapsed = loop ? 0 : Math.max(0, offset - delay);
     const source = context.createOscillator();
     const filter = context.createBiquadFilter();
     const envelope = context.createGain();
-    const start = context.currentTime + (loop ? 0 : finite(tone.delay, 0, 0, 2));
-    const duration = finite(tone.duration, .18, .025, 4);
+    const start = context.currentTime + Math.max(0, delay - offset);
     const frequency = finite(tone.frequency, 120, 20, 12_000);
+    const endFrequency = finite(tone.endFrequency, frequency, 20, 12_000);
     source.type = tone.type ?? 'sine';
-    source.frequency.setValueAtTime(frequency, start);
-    if (!loop) source.frequency.exponentialRampToValueAtTime(finite(tone.endFrequency, frequency, 20, 12_000), start + duration);
+    source.frequency.setValueAtTime(progressedFrequency(frequency, endFrequency, elapsed / duration), start);
+    if (!loop) source.frequency.exponentialRampToValueAtTime(endFrequency, start + duration - elapsed);
     filter.type = 'lowpass';
     filter.frequency.value = finite(tone.filterFrequency, 2_800, 40, 14_000);
     filter.Q.value = .55;
     source.connect(filter); filter.connect(envelope); envelope.connect(effects);
-    this.beginVoice({ source, envelope, nodes: [source, filter, envelope], loop, context }, start, duration, gain);
+    this.beginVoice({ source, envelope, nodes: [source, filter, envelope], loop, context }, start, duration - elapsed, progressedGain(gain, duration, elapsed));
   }
 
-  private addNoise({ context, effects }: SceneAudioGraph, noise: SceneAudioNoise, loop: boolean): void {
+  private addNoise({ context, effects }: SceneAudioGraph, noise: SceneAudioNoise, loop: boolean, offset: number): void {
     const gain = finite(noise.gain, .08, 0, .5);
     if (gain === 0) return;
+    const delay = loop ? 0 : finite(noise.delay, 0, 0, 2);
+    const duration = finite(noise.duration, .25, .035, 4);
+    if (!loop && offset >= delay + duration) return;
+    const elapsed = loop ? 0 : Math.max(0, offset - delay);
     const source = context.createBufferSource();
     const filter = context.createBiquadFilter();
     const envelope = context.createGain();
-    const start = context.currentTime + (loop ? 0 : finite(noise.delay, 0, 0, 2));
-    const duration = finite(noise.duration, .25, .035, 4);
+    const start = context.currentTime + Math.max(0, delay - offset);
     const frames = Math.max(1, Math.ceil(context.sampleRate * (loop ? 2.1 : duration + .03)));
     const buffer = context.createBuffer(1, frames, context.sampleRate);
     const samples = buffer.getChannelData(0);
@@ -216,21 +288,26 @@ export class GameSceneAudio implements SceneAudioPort, RecordedSceneAudioPort {
     source.loop = loop;
     filter.type = noise.filterType ?? 'bandpass';
     const frequency = finite(noise.filterFrequency, 650, 20, 14_000);
-    filter.frequency.setValueAtTime(frequency, start);
-    if (!loop) filter.frequency.exponentialRampToValueAtTime(finite(noise.endFilterFrequency, frequency, 20, 14_000), start + duration);
+    const endFrequency = finite(noise.endFilterFrequency, frequency, 20, 14_000);
+    filter.frequency.setValueAtTime(progressedFrequency(frequency, endFrequency, elapsed / duration), start);
+    if (!loop) filter.frequency.exponentialRampToValueAtTime(endFrequency, start + duration - elapsed);
     filter.Q.value = .65;
     source.connect(filter); filter.connect(envelope); envelope.connect(effects);
-    this.beginVoice({ source, envelope, nodes: [source, filter, envelope], loop, context }, start, duration, gain);
+    this.beginVoice({ source, envelope, nodes: [source, filter, envelope], loop, context }, start, duration - elapsed, progressedGain(gain, duration, elapsed), false, elapsed);
   }
 
-  private beginVoice(voice: Voice, start: number, duration: number, gain: number): void {
+  private beginVoice(voice: Voice, start: number, duration: number, gain: number, preserveEnvelope = false, bufferOffset = 0): void {
     const parameter = voice.envelope.gain;
     parameter.setValueAtTime(SILENCE, start);
     parameter.linearRampToValueAtTime(gain, start + (voice.loop ? .35 : Math.min(.018, duration * .15)));
-    if (!voice.loop) parameter.exponentialRampToValueAtTime(SILENCE, start + duration);
+    if (!voice.loop) {
+      if (preserveEnvelope) parameter.setValueAtTime(gain, start + Math.max(Math.min(.018, duration * .15), duration - .015));
+      parameter.exponentialRampToValueAtTime(SILENCE, start + duration);
+    }
     this.voices.add(voice);
     voice.source.onended = () => this.releaseVoice(voice);
-    voice.source.start(start);
+    if (bufferOffset > 0) (voice.source as AudioBufferSourceNode).start(start, bufferOffset);
+    else voice.source.start(start);
     if (!voice.loop) voice.source.stop(start + duration + .025);
   }
 
@@ -250,5 +327,6 @@ export class GameSceneAudio implements SceneAudioPort, RecordedSceneAudioPort {
     if (!this.voices.delete(voice)) return;
     voice.source.onended = null;
     for (const node of voice.nodes) node.disconnect();
+    if (this.voices.size === 0) this.releaseSpatialOutput();
   }
 }

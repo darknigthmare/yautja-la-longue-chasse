@@ -1,0 +1,7 @@
+Checked app/game/HuntCanvas.tsx
+{
+  "status": "PASS",
+  "checkedFiles": 1,
+  "diagnostics": [],
+  "changedDuringCheck": []
+}

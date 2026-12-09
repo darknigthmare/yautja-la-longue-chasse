@@ -1,3 +1,4 @@
+import { getPitCampaignRival } from './pitCampaignRivals';
 import { PIT_FIGHTERS, type PitAttackKind } from './pitCombat';
 import { PIT_FIRST_EDITION_FIGHTER_IDS, PIT_CHRONICLE_BOSS_IDS } from './pitFirstEdition';
 import { PIT_ORIGINAL_FIGHTER_IDS_V56 } from './pitOriginalFightersV56';
@@ -195,7 +196,11 @@ export function getPitFidelityV91(fighterId: unknown): PitFidelityEntryV91 | nul
   const profile = getPitFighterProfile(fighterId);
   const runtime = PIT_FIGHTERS[fighterId];
   const shared = SHARED_FIGHTER_IDS.has(fighterId);
-  const dossier = SOURCE_DOSSIERS[fighterId];
+  const rival = getPitCampaignRival(fighterId);
+  const dossier = SOURCE_DOSSIERS[fighterId] ?? (rival && {
+    species: 'yautja' as const, identity: 'project-original' as const, sources: [],
+    note: 'Rival de la campagne. Les 24 poses du duel sont articulées depuis un dessin du projet. L’école « ' + rival.style + ' » utilise des timings de combat adaptés.',
+  });
   const species = dossier?.species ?? 'unverified';
   const identity = dossier?.identity ?? 'supplied-unverified';
   const sourceIds = dossier?.sources ?? [];

@@ -1,4 +1,5 @@
 /** Honor earned outside the eight campaign hunts is credited with its saved receipt. */
+import { EARTH_GIFT_HONOR, EARTH_WARRIOR_GIFTS, type EarthWarriorGiftId } from "./earthWarriorGifts";
 import { MISSIONS } from "../data";
 import type { SaveGame } from "../types";
 import { inspectBuriedCradleCampaign } from "./buriedCradleCampaign";
@@ -47,6 +48,7 @@ const CHRONICLE_HONOR_V169: Readonly<Record<ChronicleEvidenceId, number>> = {
   "training-completed": 50,
   "unguided-hunt": 50,
   "quatza-rij-triad-hunt": 50,
+  "mask-ceremony-l03": 0,
   "temple-three-shadows-triad": 50,
   "temple-three-shadows-changing-layout": 50,
   "temple-three-shadows-no-energy": 50,
@@ -115,8 +117,20 @@ export function honorSourcesStatusV169(raw: unknown): "absent" | "future-version
   return readHonorSources(raw) ? "ok" : "invalid";
 }
 
+const earthGiftReceipt = (id: EarthWarriorGiftId) => "contract:earth-" + id;
+export function hasEarthGiftHonorReceipt(raw: unknown, gift: EarthWarriorGiftId) {
+  return readHonorSources(raw)?.entries.some(entry => entry.id === earthGiftReceipt(gift) && entry.delta === EARTH_GIFT_HONOR) === true;
+}
+
+export const hasDrayGiftHonorReceipt = (raw: unknown) => hasEarthGiftHonorReceipt(raw, "dray-plates");
+
 function collectHonorSourceEventsV169(save: SaveGame): HonorSourceEventV169[] {
   const events: HonorSourceEventV169[] = [];
+  // Save validation has replayed the Earth journal before settling outside-campaign honor.
+  const gift = save.earthV171?.orders.find(order => order.kind === "field-gift");
+  if (gift?.kind === "field-gift") {
+    events.push({ id: earthGiftReceipt(gift.gift), source: "contract", label: "Don à Mira · " + EARTH_WARRIOR_GIFTS[gift.gift].name, delta: EARTH_GIFT_HONOR });
+  }
   if (save.prologue) {
     const chronicle = normalizeClanChronicle(save.prologue.chronicle);
     for (const definition of CHRONICLE_EVIDENCE) {

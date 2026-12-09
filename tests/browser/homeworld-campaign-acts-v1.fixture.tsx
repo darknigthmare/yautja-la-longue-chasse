@@ -62,7 +62,7 @@ function HuntHost() {
   return <Suspense fallback={<p>Chargement…</p>}>
     <RegionHunt regionId={step?.regionId ?? "ash-marches"} seed={Number(query.get("seed") ?? 7)} campaignStepId={stepId}
       {...homeworldRegionHunterFromSaveV1(save)} screenShake={false}
-      onComplete={(result) => { log.completions.push(result); }} onExit={() => undefined} />
+      onComplete={(result) => { log.completions.push(result); return true; }} onExit={() => undefined} />
   </Suspense>;
 }
 createRoot(document.getElementById("root")!).render(view === "hunt" ? <HuntHost /> : <PanelHost />);

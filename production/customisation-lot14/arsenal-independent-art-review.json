@@ -1,0 +1,134 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-05",
+  "reviewer": "body_sources_lot14",
+  "independentFromGenerationAgent": true,
+  "scope": "Read-only comparison of both complete primary reference images and native weapon PNGs. No runtime, combat or human-art certification is inferred.",
+  "pixelEdits": 0,
+  "regenerationRequests": 0,
+  "artStatus": "generated-unvalidated",
+  "canonicalFidelity": "not-certified-1-to-1",
+  "humanArtValidated": false,
+  "assets": [
+    {
+      "id": "bad-blood-deluxe-sword-neca",
+      "source": {
+        "path": "/tmp/lot14-arsenal/1300-Bad_Blood_01.jpg",
+        "bytes": 364277,
+        "width": 1040,
+        "height": 1300,
+        "sha256": "c81956dce5153d3b0c61273c96670739c26b9d63eae2e970e2bd5b4e268669fd",
+        "mode": "RGB",
+        "visuallyInspected": true,
+        "sourceUrl": "https://store.necaonline.com/blogs/behind-the-scenes/closer-look-predator-bad-blood-deluxe-7-scale-action-figure",
+        "imageUrl": "https://necaonline.com/wp-content/uploads/2014/04/1300-Bad_Blood_01.jpg",
+        "selectedSubject": "Detached sword at the right of the 2014 Deluxe Bad Blood figure, pommel up and blade tip down."
+      },
+      "native": {
+        "path": "/workspace/scratch/4dc85fec7c5a/yautja/public/assets/produced-arsenal/bad-blood-deluxe-sword-neca.png",
+        "bytes": 693703,
+        "width": 724,
+        "height": 2172,
+        "sha256": "edb0dcda7910b086415b8a6845e2b980a95d2fe6f9be978ccf5ea240b7c04c6f",
+        "mode": "RGBA",
+        "visuallyInspected": true,
+        "alphaRange": [
+          0,
+          255
+        ],
+        "alphaZeroPixels": 1328466,
+        "alphaCorePixels": 226613,
+        "boundsAtAlpha8": [
+          287,
+          35,
+          446,
+          2147
+        ],
+        "boundsAtAlpha128": [
+          288,
+          37,
+          444,
+          2147
+        ],
+        "borderAlphaMax": 1,
+        "nativePixelsModified": false
+      },
+      "observedPreservation": [
+        "One complete sword, pommel and tip both inside the frame",
+        "Bone-like pommel, brown wrapped handle and long silver rectangular blade base preserved",
+        "Asymmetric recurved tip, large inner cutout and smaller lower hook remain on the same side as the reference",
+        "Red paint/blood-like surface patches are already part of the selected primary reference",
+        "No added crossguard, second blade, mechanical gun or detached component observed"
+      ],
+      "observedDeviations": [
+        "Fine metal grain, pits in the bone-like pommel and leather wear are sharpened and recomposed",
+        "Red markings are redistributed and more continuous along the lower edge",
+        "Inner cutout radius and small hooked points are regularized, so exact contour equality is not established",
+        "Requested generous framing margins are not achieved vertically, but both extremities remain complete"
+      ],
+      "perspectiveAssessment": "The isolated near-flat broadside view follows the reference orientation without an apparent new perspective or horizontal flip; source resolution is insufficient for exact surface-detail certification.",
+      "alphaAssessment": "Genuine transparent pixels surround the weapon. Main silhouette alpha≥8 occupies x287..445 and y35..2146 of 724×2172. Border alpha max1 is retained; no software cleanup performed. Browser compositing belongs to parent QA.",
+      "recommendation": "retain-with-documented-deviations"
+    },
+    {
+      "id": "bad-blood-ultimate-spear-neca",
+      "source": {
+        "path": "/tmp/lot14-arsenal/Bad-Blood-Enforcer-2-pack.jpg",
+        "bytes": 524862,
+        "width": 1300,
+        "height": 1041,
+        "sha256": "de738cfd4333a56718fb443a045c92784f8e5bfa78a01ebef30ecca921575c1f",
+        "mode": "RGB",
+        "visuallyInspected": true,
+        "sourceUrl": "https://necaonline.com/2018/02/predator-7-scale-action-figures-ultimate-bad-blood-vs-enforcer-2-pack/",
+        "imageUrl": "https://eadn-wc04-13179453.nxedge.io/wp-content/uploads/2018/02/Bad-Blood-Enforcer-2-pack.jpg",
+        "selectedSubject": "The single broad triangular-headed brown spear at the far left of the 2018 two-pack sheet; not the double-ended metallic combistick beside Enforcer on the right."
+      },
+      "native": {
+        "path": "/workspace/scratch/4dc85fec7c5a/yautja/public/assets/produced-arsenal/bad-blood-ultimate-spear-neca.png",
+        "bytes": 426874,
+        "width": 724,
+        "height": 2172,
+        "sha256": "8b6f8b6710eb55f9a636e173fbc6e729a217443501a91623c99887bed44f3e05",
+        "mode": "RGBA",
+        "visuallyInspected": true,
+        "alphaRange": [
+          0,
+          255
+        ],
+        "alphaZeroPixels": 1416131,
+        "alphaCorePixels": 138921,
+        "boundsAtAlpha8": [
+          275,
+          25,
+          449,
+          2147
+        ],
+        "boundsAtAlpha128": [
+          276,
+          26,
+          449,
+          2146
+        ],
+        "borderAlphaMax": 0,
+        "nativePixelsModified": false
+      },
+      "observedPreservation": [
+        "One complete spear from triangular tip to rounded butt",
+        "Broad grooved triangular metal head and the smaller side spur below its socket remain distinct",
+        "Brown segmented shaft, central swelling and wrapped lower grip follow the selected leftmost source",
+        "No second spearhead, Enforcer combistick segments, extra firearm or detached accessory introduced"
+      ],
+      "observedDeviations": [
+        "Spearhead grooves and pitting are amplified and recomposed",
+        "Shaft collars, central swelling and surface wear are more pronounced than the small source can establish",
+        "Head-to-shaft ratio remains broadly consistent, but contour and shaft-width equality are not certified",
+        "Top and bottom clear margins are short, with no meaningful-alpha clipping"
+      ],
+      "perspectiveAssessment": "Shaft remains a near-vertical broadside reference view. The single-ended leftmost Bad Blood spear identity is preserved independently of the Enforcer combistick.",
+      "alphaAssessment": "True alpha0 background; main silhouette alpha≥8 occupies x275..448 and y25..2146 of 724×2172. Border alpha max0. Browser compositing and rig scale are checked separately by parent.",
+      "recommendation": "retain-with-documented-deviations"
+    }
+  ],
+  "conclusion": "Both requested identities and complete silhouettes are usable as generated-unvalidated source-guided candidates. Neither result establishes 1:1 contour/surface identity, a human artistic validation, or correct in-game mounting by itself."
+}

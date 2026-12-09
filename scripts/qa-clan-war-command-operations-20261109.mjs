@@ -135,7 +135,7 @@ async function captureBrowserAssaultReplay(page,operations,screenshot) {
   reportSha256:assaultReplayChecksumV115(nativeReport),
  });
 }
-const bundle=await build({absWorkingDir:root,entryPoints:['tests/browser/clan-war-v151-four-modes.fixture.tsx'],bundle:true,platform:'browser',format:'iife',jsx:'automatic',write:false,outfile:'command.js',logLevel:'warning'});
+const bundle=await build({external:['/game/*'],absWorkingDir:root,entryPoints:['tests/browser/clan-war-v151-four-modes.fixture.tsx'],bundle:true,platform:'browser',format:'iife',jsx:'automatic',write:false,outfile:'command.js',logLevel:'warning'});
 const js=bundle.outputFiles.find(f=>f.path.endsWith('.js')).contents,css=bundle.outputFiles.find(f=>f.path.endsWith('.css')).contents;
 report.bundle={jsSha256:sha(js),cssSha256:sha(css)};
 const html='<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Commandement des mandats</title><link rel="stylesheet" href="/command.css"><style>body{margin:0;background:#080f10;color:#e4eadf;font:14px system-ui}main{max-width:1440px;margin:auto}h1{margin:0;padding:12px;font:11px ui-monospace,monospace;color:#8b9e8c}*{box-sizing:border-box}</style></head><body><div id="root"></div><script src="/command.js"></script></body></html>';

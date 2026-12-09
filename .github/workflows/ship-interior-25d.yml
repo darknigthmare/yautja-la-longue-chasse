@@ -4,6 +4,9 @@ on:
   pull_request:
     branches: [main, fix/cinematic-spatial-audit-20261105]
     paths:
+      - 'scripts/materialize-dlc-build-inputs.mjs'
+      - 'tests/dlc-build-inputs.test.mjs'
+      - 'app/game/data/archiveDlcCatalogue.json'
       - 'app/dev/**'
       - 'app/game/ShipInterior25D*'
       - 'app/game/shipInterior*'
@@ -14,6 +17,7 @@ on:
       - 'scripts/qa-ship-interior-25d.mjs'
       - 'scripts/snapshot-runtime-v113.mjs'
       - 'docs/qa/current-integration-20261103/runtime-inputs.json'
+      - 'docs/qa/current-integration-20261208/**'
       - 'tests/ship-interior-25d.test.mjs'
       - 'tests/game-client-code-splitting.test.mjs'
       - 'tests/fixtures/clan-ship-browser-assets.json'
@@ -21,6 +25,9 @@ on:
   push:
     branches: [feat/ship-interior-25d-20261105]
     paths:
+      - 'scripts/materialize-dlc-build-inputs.mjs'
+      - 'tests/dlc-build-inputs.test.mjs'
+      - 'app/game/data/archiveDlcCatalogue.json'
       - 'app/dev/**'
       - 'app/game/ShipInterior25D*'
       - 'app/game/shipInterior*'
@@ -31,6 +38,7 @@ on:
       - 'scripts/qa-ship-interior-25d.mjs'
       - 'scripts/snapshot-runtime-v113.mjs'
       - 'docs/qa/current-integration-20261103/runtime-inputs.json'
+      - 'docs/qa/current-integration-20261208/**'
       - 'tests/ship-interior-25d.test.mjs'
       - 'tests/game-client-code-splitting.test.mjs'
       - 'tests/fixtures/clan-ship-browser-assets.json'
@@ -65,6 +73,12 @@ jobs:
             /*
             !/*/
             /app/
+            /dlc/predator-badlands/runtime/new-backdrops.json
+            /dlc/predator-badlands/runtime/tests/test_codex_player.py
+            /dlc/predator-badlands/runtime/tests/test_player.py
+            /docs/BADLANDS_PRODUCTION_20261209.json
+            /docs/BADLANDS_REFERENCES_20261209.md
+            /public/game/badlands-codex-20261209/amber-cave.png
             /scripts/
             /tests/
             /desktop/
@@ -72,15 +86,23 @@ jobs:
             /.github/workflows/ship-interior-25d.yml
             /.openai/hosting.json
             /docs/qa/current-integration-20261103/runtime-inputs.json
+            /docs/qa/current-integration-20261208/runtime-inputs.json
             /public/**/manifest.json
             /public/audio/
             /public/game/ship-interior/
+            /public/game/the-pit/campaign-rivals/
             /public/game/backgrounds/ship-hub-v4.webp
             /public/game/sprites/hunter.webp
             /public/game/assets/v3/actors/yautja/hunter/equipment/registered/blade-housing.webp
             /public/game/assets/v3/actors/yautja/hunter/equipment/registered/blades.webp
             /public/game/ships/v12/classic-predator-spaceship.webp
             /public/game/ships/v13/classic-predator-spaceship-top.webp
+            /content/the-pit/les-masques-brises/poses.v209.json
+            /public/game/ships/
+            /public/game/hud/
+            /public/game/vfx/
+            /public/game/interface/
+            /public/game/customisation/biomasks/rig-heads/
       - name: Materialize real service assets and every canonical runtime input
         run: |
           node --input-type=module <<'NODE'
@@ -93,7 +115,7 @@ jobs:
             assert.match(file, /^public\/game\/[A-Za-z0-9._/-]+$/);
             assert.ok(file.split('/').every(part => part && part !== '.' && part !== '..'));
           }
-          const { entries, files: canonicalCount } = JSON.parse(readFileSync('docs/qa/current-integration-20261103/runtime-inputs.json', 'utf8'));
+          const { entries, files: canonicalCount } = JSON.parse(readFileSync('docs/qa/current-integration-20261208/runtime-inputs.json', 'utf8'));
           assert.ok(Array.isArray(entries), 'The canonical snapshot must expose its exact runtime inputs');
           const canonicalPaths = entries.map(entry => entry.path);
           assert.equal(canonicalPaths.length, canonicalCount, 'The canonical runtime count must match its native entries');
@@ -116,8 +138,9 @@ jobs:
       - name: Generate and verify the canonical runtime inventory with the official script
         run: |
           mkdir -p outputs/qa-ship-interior-25d
+          node scripts/materialize-current-prop-catalogue-20261203.mjs
           node scripts/snapshot-runtime-v113.mjs --write outputs/qa-ship-interior-25d/runtime-inputs.json
-          node scripts/snapshot-runtime-v113.mjs --check docs/qa/current-integration-20261103/runtime-inputs.json
+          node scripts/snapshot-runtime-v113.mjs --check docs/qa/current-integration-20261208/runtime-inputs.json
       - name: Strictly lint the new scene, geometry, browser recipe and loading contract
         run: >-
           node node_modules/eslint/bin/eslint.js --max-warnings=0
@@ -128,6 +151,10 @@ jobs:
         run: >-
           node --experimental-strip-types --test --test-concurrency=1
           tests/ship-interior-25d.test.mjs tests/game-client-code-splitting.test.mjs
+      - name: Materialize the current local DLC producer inputs
+        run: |
+          node --test tests/dlc-build-inputs.test.mjs
+          node scripts/materialize-dlc-build-inputs.mjs
       - name: Build the actual production application including its TypeScript check
         shell: bash
         run: |

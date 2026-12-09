@@ -1,0 +1,85 @@
+{
+  "revision": 243,
+  "baseCommit": "a0e77c02ed21a599507cff53513590557b055197",
+  "sourceSha256": {
+    ".github/workflows/homeworld-hunts-v243.yml": "2a607517cc394b5aacded823cae35c9861f850e603cec21f3ed265be51e39cb8",
+    "app/dev/campaign-exercise.tsx": "755162a47905c496a8b3fa31190384c2d35ebd2c13c88ca2ddf90b95234f4d66",
+    "app/dev/updates.ts": "23d436a34726dea510df8601653866dfee77af251ba732541760495c73d7cae4",
+    "app/game/GameClient.tsx": "dbc760bd38cf037495958d5c0a57b93dea44c811374987ca94a375eb9c22242d",
+    "app/game/HomeworldHuntDiscoveryPanelV243.module.css": "9e1a691d5c1b4955f3d93b1b60844186f595fbb94a088209c7ef117a8d7a0c68",
+    "app/game/HomeworldHuntDiscoveryPanelV243.tsx": "1d0ca8c6a084d057b781a3811b4d7a22f7589e7bc9719016051c68e266b4db92",
+    "app/game/HomeworldHuntPanelV242.module.css": "f200574b13663c32a0be02100b7d722f3663bc34c3baa4f57708b81a3355f27c",
+    "app/game/HomeworldHuntPanelV242.tsx": "93b21d132cb38c6c6793c2b2ef5c78b7b23643c04f0733424181bc434b019314",
+    "app/game/HomeworldOpenWorldV225.tsx": "edb603718ca695c8942d2911e6b3cd524a7f4b17eb24b6b3c46f242d3e98ae28",
+    "app/game/MobilityGarage.tsx": "7a64801fd36143f4f149a0bb84e9f753d6e44521045ea888f262bbb0a334851a",
+    "app/game/homeworldEliteRendererV242.ts": "d65c49658823e46e919517129bbba69f5c423db97635a62e2e47e0563cbc303d",
+    "app/game/homeworldHuntDiscoveryRendererV243.ts": "f9b3cd941a4a9b32cc5c71ea2caf467082d5a26b0894e75f798b3e728cd3a877",
+    "app/game/homeworldHuntRendererV242.ts": "948ca79f319c19ee00f66283bd611a273bca192f4aaa91d30375ced767cd8b5b",
+    "app/game/homeworldInstanceRendererV241.ts": "1b69715c44ebb8f70c3eb98bfceb5c3610bad3d2b2ffea314fbb72b6afd0955d",
+    "app/game/homeworldTraversalRendererV231.ts": "db2524c7a1f1df0c1dc005463f5b9d0a3147d904db6158aa95425f34de19c617",
+    "app/game/save.ts": "28b3ba25c7f2d5e240c32d6e58c1a408ab1048306e00aff19275fae10dde02a8",
+    "app/game/systems/homeworldHuntContentCampaignV243.ts": "ecb904ba48c4c4c28c7a6e066f373915373e94ca9bb62f5e7c682a371a642770",
+    "app/game/systems/homeworldHuntContentIntegrationV243.ts": "a38966438ba9bf5e11a0cb726f43d83bf0c5e10b0c7b5f7f88823f1e141546f7",
+    "app/game/systems/homeworldHuntDiscoveryV243.ts": "32ad63500cc7d00c4edf2b9d4726084ce6f2b74b95b0ee6ac3b99b6f9f14f648",
+    "app/game/systems/homeworldHuntIntegrationV242.ts": "a0cc2030864dca660ee2ff2392db4e6f1933f92c5a2267a3e3aa7582399377f2",
+    "app/game/systems/homeworldHuntsV242.ts": "e524e74eb4fc668158ca6c915391f5f48f54b2a6aa3ae1eae701484561704b38",
+    "app/game/systems/homeworldInstanceAwareNavigationV242.ts": "766741a7be3b9afbd48537c2b050ebfe9311ee8d78010faa0a9e51b7ea217635",
+    "app/game/systems/homeworldInstancesV241.ts": "1ab2e55f2bed995e6859ad119df079c0b27257a4677d8dd2677b7e9798c22549",
+    "app/game/systems/homeworldOpenWorldV225.ts": "e397028f180627646fa8c92edf149e364b43ad983d1bc768b875e2ea9f6198f1",
+    "app/game/systems/homeworldRegionalCombatV243.ts": "7ac7fa80d3c5d03ed7fa4e7827ff3711cfaf3ca5b5f31293ba69df8cf5720b18",
+    "app/game/systems/homeworldTraversalCheckpointV236.ts": "3b5157ce55aab6e8e9d5d952a0094edb797582f88a2fbd1a2024949f89332998",
+    "app/game/types.ts": "b4e59254a4f9cbb51151a7c15347dc6c939e8bbc756016fec3be90657b461fbe",
+    "scripts/qa-homeworld-hunts-v243.mjs": "e71b26376703af4d2ee796944273955e3fc707587405a8aa6a10da437ff665ac",
+    "tests/browser/homeworld-hunts-v243.fixture.tsx": "08cac413c0c21549eac485743d6da4d7f7f9cb070be392a73d9326a1b46d5aff",
+    "tests/homeworld-hunt-content-campaign-v243.test.mjs": "78e30e26d932c201791c5b57796d3c72a3732be83885b8b8e4ebdf034e16bdb0",
+    "tests/homeworld-hunt-discovery-v243.test.mjs": "9d93e0183f422f37a398f0ff46520d0fc5c9a60b50757302a0aabacd4092a1f1",
+    "tests/homeworld-hunt-presentation-v243.test.mjs": "8a4bf23affbff43eeadabda128a4869690dee73e38024ebd531fa75884132bbc",
+    "tests/homeworld-instance-aware-navigation-v243.test.mjs": "75d28532a560625c0702e32f9b43d591e765eb9216b7a28b18b15742e8cf29e7",
+    "tests/homeworld-regional-combat-v243.test.mjs": "5893cf08421636727b9be58dacb5ce4c489c3c3fb568583b99c4b4ce00c6872b"
+  },
+  "automatedTests": {
+    "testFiles": 39,
+    "tests": 368,
+    "passed": 368,
+    "failed": 0,
+    "skipped": 0,
+    "regressionTests": 355,
+    "integrationAndNavigationTests": 13,
+    "note": "The two recorded test file lists are disjoint. Final changes after regression are the two journal CSS files, separately compiled and checked in the native browser."
+  },
+  "typecheck": {
+    "targets": 25,
+    "diagnostics": 0,
+    "scope": "union of 21 byte-identical targets from initial strict pass and 4 freshly checked changed/new targets with real dependencies; not a full tsc"
+  },
+  "lint": {
+    "files": 30,
+    "errors": 16,
+    "newErrorsAgainstBase": 0,
+    "warnings": 0,
+    "scope": "changed files excluding very large GameClient; exact historical diagnostic span comparison"
+  },
+  "reports": {
+    "regression-result.json": "8c209bd4325fee9b97d06ad1be1c0b2f98883ce0bfb0974dbbfcfda4921f2f42",
+    "integration-result.json": "6bbf03055989987d601815b80c39084784371222728d5c64e6ee5bb5ad6902ee",
+    "lint-result.json": "a262e61501c9cabfab459bb4fea653da667784ac3323c6f64e7a5fd24792a20d",
+    "typecheck-result.json": "cd43d9346c446b227707a1f86d3573993d735a6766c425595746a0303c761a13",
+    "journal-css-result.json": "4e9b9380a4f4b6658dba867f5a9c607bb7ad9b360b5cefd46568c30757bee93b",
+    "browser-result.json": "f406cc6532519baa8ace38ed894db08408582d16d5d208c618483dc1113c030d",
+    "legacy-combat-probe.json": "5f3c5b2d65144d1b2bf8bd2ad8ae951e29bee5ce3a80eb990de0d6fccd69cd4d",
+    "balance-probe.json": "2e13df5515155553eb34ba11be8ced47ab6cbd0542bfa144db666c9125f222dc"
+  },
+  "publication": {
+    "branch": "feat/homeworld-traversee-v236",
+    "pullRequest": 255,
+    "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/255",
+    "note": "This file records local evidence before publication. Remote CI and deployment results are reported on the exact commit and in the PR."
+  },
+  "limitations": [
+    "No full repository build or full repository lint/typecheck success claimed.",
+    "No online multiplayer or server world-boss synchronization added.",
+    "Prepared browser scenes are distinct from the physically played automated campaign route.",
+    "Isolated feasibility probes and one complete automated expedition do not establish human balance of every full regional contract.",
+    "No new graphic source was generated; existing pieces and creature sheets are reused."
+  ]
+}

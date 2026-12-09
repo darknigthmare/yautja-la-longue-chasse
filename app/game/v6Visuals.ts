@@ -370,20 +370,22 @@ export const V6_SHIP_VISUAL_BY_ROLE = {
   extraction: "ship-extraction-dropship",
 } as const satisfies Readonly<Record<string, V6VisualId>>;
 
-export const V6_WEAPON_VISUAL_BY_ID = {
+/** Historical atlas covers only its original weapons; generated models own their PNGs. */
+export const V6_WEAPON_VISUAL_BY_ID: Readonly<Partial<Record<WeaponId, V6VisualId>>> = {
   wristblades: "weapon-wristblades",
   combistick: "weapon-combistick",
   "plasma-caster": "equipment-plasma-caster",
   "smart-disc": "weapon-smart-disc",
   "yautja-bow": "weapon-yautja-bow",
-} as const satisfies Readonly<Record<WeaponId, V6VisualId>>;
+};
 
-export const V6_GEAR_VISUAL_BY_ID = {
+/** New standalone gear sprites have no cell in the immutable V6 atlas. */
+export const V6_GEAR_VISUAL_BY_ID: Readonly<Partial<Record<GearId, V6VisualId>>> = {
   netgun: "gear-netgun",
   "motion-sensor": "equipment-wrist-computer",
   "audio-decoy": "equipment-audio-decoy",
   snare: "gear-proximity-mine",
-} as const satisfies Readonly<Record<GearId, V6VisualId>>;
+};
 
 /** The cannon and its movable support remain two independently renderable cells. */
 export const V6_PLASMA_CASTER_ASSEMBLY = {
@@ -406,7 +408,7 @@ export const V6_ARMORY_RACK_ORDER = [
   "gear-proximity-mine",
 ] as const satisfies readonly V6VisualId[];
 
-export const V6_MASK_VISUAL_BY_ID = {
+export const V6_MASK_VISUAL_BY_ID: Readonly<Partial<Record<BiomaskId, V6VisualId>>> = {
   jungle: "mask-hunter-bronze",
   city: "mask-city-gunmetal",
   elder: "mask-elder-runes",
@@ -442,7 +444,7 @@ export const V6_MASK_VISUAL_BY_ID = {
   "concept-v133-tyrant": "mask-elite-crown",
   "concept-v133-warlord": "mask-city-gunmetal",
   "concept-v133-paroxysm": "mask-scarred-bone",
-} as const satisfies Readonly<Record<BiomaskId, V6VisualId>>;
+} as const satisfies Readonly<Record<Exclude<BiomaskId, import("./biomaskEditions").EquippedBiomaskEditionId>, V6VisualId>>;
 
 export const V6_TROPHY_VISUAL_BY_PART_ID = {
   skull: "trophy-horned-skull",

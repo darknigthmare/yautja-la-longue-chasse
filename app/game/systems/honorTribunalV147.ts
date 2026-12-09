@@ -2,13 +2,14 @@
  * V147 — Tribunal et sanctions (bible de campagne : « Honneur, Bad Blood et
  * Enforcer » et « Tribunal et sanctions »).
  *
- * - Les infractions du code canon sont enregistrées avec leurs témoins et leurs
+ * - Les infractions du code du clan jouable sont enregistrées avec leurs témoins et leurs
  *   traces (JUST-19 : le statut dépend d'actes établis et d'un jugement, pas
  *   d'une jauge cachée). Ce module ne crée jamais d'infraction à partir de
  *   l'honneur, des échecs de chasse ou de THE PIT : un système de jeu doit
  *   appeler `recordInfractionV147` avec l'acte réellement commis.
  * - Le procès est joué : accusation, preuves de la défense, témoins, verdict.
- * - Peines : blâme, épreuve de réparation, gel du rang, exil (voie Bad Blood).
+ * - Peines : blâme, épreuve de réparation, gel du rang, exil. La déclaration
+ *   Bad Blood est une conséquence distincte des fautes graves désignées par ce clan.
  *   Le gel bloque la montée de rang jusqu'à l'épreuve de réparation ; le rang
  *   acquis reste, même si l'honneur repasse sous le seuil.
  * - Rédemption : se rendre (JUST-09), subir l'épreuve imposée et revenir ; une
@@ -27,14 +28,15 @@
  * isolés ici pour être revus.
  */
 import type { JusticeDeclaration } from "./justice";
-import type { RankId } from "../types";
+import type { RankId, SaveGame } from "../types";
 import type { ClanShipDockingStatus } from "./clanShipDocking";
 import { CHRONICLE_RANK_IDS, type ChronicleRankId } from "./clanChronicle";
+import { parseTribunalReparationHuntV147, reparationReturnReadyV147, type TribunalReparationHuntV147 } from "./tribunalReparationHuntV147";
 
-export const HONOR_TRIBUNAL_VERSION_V147 = 1 as const;
+export const HONOR_TRIBUNAL_VERSION_V147 = 2 as const;
 
 // ---------------------------------------------------------------------------
-// Infractions (code canon) — tableau de la bible
+// Infractions du clan jouable — tableau de la bible, sans loi universelle
 // ---------------------------------------------------------------------------
 
 /** blâme < jugement < exil immédiat. */
@@ -56,21 +58,24 @@ export type InfractionKindV147 = (typeof INFRACTION_KINDS_V147)[number];
 export interface InfractionDefinitionV147 {
   readonly id: InfractionKindV147;
   readonly label: string;
+  /** Historical field name; records a precedent or a campaign choice, not a universal canon law. */
   readonly canonSource: string;
   /** Gravité proposée par la bible. `repeatGravity` : « blâme, puis jugement si répété ». */
   readonly gravity: TribunalGravityV147;
   readonly repeatGravity?: TribunalGravityV147;
+  /** Campaign clan rule, not a universal Yautja law; only an established exile verdict applies it. */
+  readonly declaresBadBlood?: true;
 }
 
 export const INFRACTIONS_V147: readonly InfractionDefinitionV147[] = Object.freeze([
-  { id: "kill-pregnant-or-child", label: "Tuer une femme enceinte ou un enfant", canonSource: "code d'honneur", gravity: "exile" },
-  { id: "kill-yautja-outside-duel", label: "Tuer un Yautja hors duel sanctionné ou hors traque d'un Bad Blood", canonSource: "code d'honneur", gravity: "exile" },
-  { id: "forbidden-hybrid-or-tech", label: "Hybridation ou technologie interdite", canonSource: "code d'honneur ; Rogue Space Tribe (NECA)", gravity: "exile" },
-  { id: "unblooded-hunts-humans", label: "Unblooded qui chasse des humains", canonSource: "Aliens vs. Predator: Prey (roman, 1994, Steve Perry & Stephani Perry) : la viande molle est interdite aux unBlooded", gravity: "judgment" },
-  { id: "kill-defenseless-or-unworthy", label: "Tuer une proie sans défense ou indigne", canonSource: "code d'honneur", gravity: "judgment" },
-  { id: "leave-tech-or-fallen", label: "Laisser sa technologie ou un frère tombé à l'ennemi", canonSource: "code d'honneur", gravity: "blame", repeatGravity: "judgment" },
-  { id: "self-destruct-inhabited", label: "Autodestruction dans une zone habitée", canonSource: "règle du projet ; l'exil de Scarface (Predator: Concrete Jungle, 2005) tient à sa technologie tombée aux mains des humains, sans durée ni autodestruction attestées", gravity: "judgment" },
-  { id: "steal-merit-or-trophy", label: "Voler un mérite ou un trophée", canonSource: "Two-Stripes devient Bad Blood pour une prise qui n'était pas la sienne", gravity: "judgment" },
+  { id: "kill-pregnant-or-child", label: "Tuer une femme enceinte ou un enfant", canonSource: "Interdit et peine du clan jouable ; Leona et l'enfant au jouet dans Predator 2", gravity: "exile", declaresBadBlood: true },
+  { id: "kill-yautja-outside-duel", label: "Tuer un Yautja hors duel sanctionné ou hors traque d'un Bad Blood", canonSource: "Interdit du clan jouable ; d'autres autorités règlent les conflits de Predators et Badlands", gravity: "exile", declaresBadBlood: true },
+  { id: "forbidden-hybrid-or-tech", label: "Hybridation ou technologie interdite", canonSource: "Interdit du clan jouable ; augmentation dans The Predator, matériel volé des bios Rogue Space Tribe (NECA). Une prothèse réparatrice ne constitue pas cette infraction.", gravity: "exile", declaresBadBlood: true },
+  { id: "unblooded-hunts-humans", label: "Unblooded qui chasse des humains", canonSource: "Interdit des novices dans le roman Aliens vs. Predator: Prey (1994, Steve Perry & Stephani Perry), repris par le clan jouable", gravity: "judgment" },
+  { id: "kill-defenseless-or-unworthy", label: "Tuer une proie sans défense ou indigne", canonSource: "Code du clan jouable ; interprétation de Dutch pour Anna (Predator), Naru captive laissée par Feral (Prey)", gravity: "judgment" },
+  { id: "leave-tech-or-fallen", label: "Laisser sa technologie ou un frère tombé à l'ennemi", canonSource: "Devoir du clan jouable ; technologie perdue dans Concrete Jungle, corps de Scar emporté dans AVP", gravity: "blame", repeatGravity: "judgment" },
+  { id: "self-destruct-inhabited", label: "Autodestruction dans une zone habitée", canonSource: "Règle du clan jouable ; l'exil de Scarface (Predator: Concrete Jungle, 2005) tient à sa technologie tombée aux mains des humains, sans durée ni autodestruction attestées", gravity: "judgment" },
+  { id: "steal-merit-or-trophy", label: "Voler un mérite ou un trophée", canonSource: "Interdit du clan jouable ; précédent de Two-Stripes conservé par la bible de campagne", gravity: "judgment" },
 ]);
 const INFRACTION_BY_ID = Object.fromEntries(INFRACTIONS_V147.map(d => [d.id, d])) as Record<InfractionKindV147, InfractionDefinitionV147>;
 
@@ -152,12 +157,14 @@ export interface TribunalReparationV147 {
   verdictId: string;
   /** "reparation" : peine d'un jugement ; "imposed" : épreuve imposée après reddition d'un exilé. */
   kind: "reparation" | "imposed";
-  /** Compteur de chasses terminées au moment de la peine. */
+  /** Historical count, retained for archive compatibility; never proves the trial. */
   missionsCompletedAtSentence: number;
+  orderedAt: string;
+  hunt: TribunalReparationHuntV147 | null;
 }
 
 export interface HonorTribunalV147 {
-  version: 1;
+  version: typeof HONOR_TRIBUNAL_VERSION_V147;
   nextId: number;
   infractions: InfractionRecordV147[];
   trial: TribunalTrialV147 | null;
@@ -169,6 +176,8 @@ export interface HonorTribunalV147 {
   reparation: TribunalReparationV147 | null;
   exile: {
     verdictId: string; definitive: boolean; surrendered: boolean;
+    /** Absent in historical V147 archives, where every exile explicitly declared Bad Blood. */
+    sanctionDeclaration?: "exiled" | "bad-blood";
     /** Déclaration de justice d'avant l'exil, rendue au retour. */
     previousDeclaration: JusticeDeclaration;
   } | null;
@@ -189,7 +198,7 @@ const oneOf = <T extends string>(v: unknown, values: readonly T[]): v is T => va
 const DECLARATIONS: readonly JusticeDeclaration[] = ["recognized", "exiled", "accused", "bad-blood", "conditional"];
 
 export function emptyHonorTribunalV147(): HonorTribunalV147 {
-  return { version: 1, nextId: 1, infractions: [], trial: null, verdicts: [], rankFloor: null,
+  return { version: HONOR_TRIBUNAL_VERSION_V147, nextId: 1, infractions: [], trial: null, verdicts: [], rankFloor: null,
     freeze: null, reparation: null, exile: null, secondChanceUsed: false };
 }
 
@@ -211,7 +220,12 @@ function uniqueById<T extends { id: string }>(items: (T | null)[], max: number):
 
 /** Lecture tolérante : les éléments invalides sont écartés, une version inconnue donne null. */
 export function normalizeHonorTribunalV147(value: unknown): HonorTribunalV147 | null {
-  if (!record(value) || value.version !== HONOR_TRIBUNAL_VERSION_V147) return null;
+  if (!record(value) || (value.version !== 1 && value.version !== HONOR_TRIBUNAL_VERSION_V147)) return null;
+  // v1 stores only a count. Keep old verdicts, including completed repairs, but
+  // never infer an unrecorded hunt's conduct for a still-pending sentence.
+  if (value.version === 2 && value.reparation != null && (!record(value.reparation) ||
+      !isoOk(value.reparation.orderedAt) || (value.reparation.hunt !== null &&
+        !parseTribunalReparationHuntV147(value.reparation.hunt)))) return null;
   const t = emptyHonorTribunalV147();
   const rawVerdicts = Array.isArray(value.verdicts) ? value.verdicts.slice(0, MAX_VERDICTS) : [];
   if (Array.isArray(value.infractions)) for (const raw of value.infractions.slice(0, MAX_INFRACTIONS)) {
@@ -245,11 +259,17 @@ export function normalizeHonorTribunalV147(value: unknown): HonorTribunalV147 | 
     t.freeze = { verdictId: value.freeze.verdictId as string, rankId: value.freeze.rankId };
   if (record(value.exile)) {
     const v = verdictOf(value.exile.verdictId);
+    if (value.exile.sanctionDeclaration !== undefined &&
+        !oneOf(value.exile.sanctionDeclaration, ["exiled", "bad-blood"] as const)) return null;
+    const cause = t.infractions.find(i => i.id === v?.infractionId);
+    // A corrupted field cannot turn a specifically declared grave offence into a civil exile.
+    if (value.exile.sanctionDeclaration === "exiled" && cause && INFRACTION_BY_ID[cause.kind].declaresBadBlood) return null;
     if (v?.outcome === "exile") t.exile = {
       verdictId: v.id, definitive: v.definitive || value.exile.definitive === true,
       surrendered: value.exile.surrendered === true && !v.definitive,
-      previousDeclaration: oneOf(value.exile.previousDeclaration, DECLARATIONS) && value.exile.previousDeclaration !== "bad-blood"
+      previousDeclaration: oneOf(value.exile.previousDeclaration, DECLARATIONS)
         ? value.exile.previousDeclaration : "recognized",
+      ...(value.exile.sanctionDeclaration === undefined ? {} : { sanctionDeclaration: value.exile.sanctionDeclaration }),
     };
   }
   if (record(value.reparation) && oneOf(value.reparation.kind, ["reparation", "imposed"] as const) &&
@@ -259,8 +279,22 @@ export function normalizeHonorTribunalV147(value: unknown): HonorTribunalV147 | 
     const consistent = value.reparation.kind === "imposed"
       ? t.exile?.verdictId === v?.id && t.exile?.surrendered === true
       : v?.outcome === "judgment";
-    if (v && consistent) t.reparation = { verdictId: v.id, kind: value.reparation.kind, missionsCompletedAtSentence: value.reparation.missionsCompletedAtSentence };
+    if (v && consistent) {
+      const hunt = value.version === 1 ? null : parseTribunalReparationHuntV147(value.reparation.hunt);
+      const orderedAt = value.version === 1 ? v.deliveredAt : value.reparation.orderedAt as string;
+      if (Date.parse(orderedAt) < Date.parse(v.deliveredAt) ||
+          (hunt && Date.parse(hunt.startedAt) < Date.parse(orderedAt))) return null;
+      t.reparation = { verdictId: v.id, kind: value.reparation.kind,
+        missionsCompletedAtSentence: value.reparation.missionsCompletedAtSentence, orderedAt, hunt };
+    }
   }
+  // v2 carries a bound trial. Never drop a damaged sentence and then clear its
+  // freeze as if it had been performed. v1 retains its historical tolerance.
+  if (value.version === 2 && ((value.reparation != null && !t.reparation) ||
+      (value.freeze != null && !t.freeze) || (value.exile != null && !t.exile) ||
+      (t.reparation && (!t.freeze || t.freeze.verdictId !== t.reparation.verdictId)) ||
+      (t.freeze && !t.exile && t.reparation?.verdictId !== t.freeze.verdictId) ||
+      (t.exile?.surrendered && t.reparation?.kind !== "imposed"))) return null;
   // A surrendered exile always carries its imposed trial.
   if (t.exile?.surrendered && t.reparation?.kind !== "imposed") t.exile.surrendered = false;
   // A freeze without its pending reparation or exile could never be lifted.
@@ -284,7 +318,7 @@ export function tribunalVersionStatusV147(value: unknown): "absent" | "ok" | "fu
   if (value === undefined || value === null) return "absent";
   if (!record(value)) return "invalid";
   if (typeof value.version === "number" && value.version > HONOR_TRIBUNAL_VERSION_V147) return "future-version";
-  return value.version === HONOR_TRIBUNAL_VERSION_V147 ? "ok" : "invalid";
+  return normalizeHonorTribunalV147(value) ? "ok" : "invalid";
 }
 
 // ---------------------------------------------------------------------------
@@ -295,22 +329,26 @@ export function tribunalVersionStatusV147(value: unknown): "absent" | "ok" | "fu
 export function accusationCaseV147(i: InfractionRecordV147) {
   return {
     traces: i.traces.filter(t => t.shows === "act"),
-    witnesses: i.witnesses.filter(w => w.role === "accuser"),
+    witnesses: i.witnesses.filter(w => w.role === "accuser" && w.account === "confirms-accusation"),
   };
 }
 /** Pièces que le joueur peut présenter : toutes celles que l'accusation n'utilise pas. */
 export function defenseTraces(i: InfractionRecordV147): TribunalTraceV147[] {
   return i.traces.filter(t => t.shows !== "act");
 }
-/** Témoins appelables : compagnons et membres du pack. */
+/** Companions, pack members, and an initial accuser who now supports the player. */
 export function callableWitnesses(i: InfractionRecordV147): TribunalWitnessV147[] {
-  return i.witnesses.filter(w => w.role === "companion" || w.role === "pack");
+  return i.witnesses.filter(w => w.role === "companion" || w.role === "pack" || w.account === "confirms-player");
 }
 
 function priorEstablishedCount(t: HonorTribunalV147, i: InfractionRecordV147): number {
   const index = t.infractions.findIndex(x => x.id === i.id);
-  return t.infractions.slice(0, index).filter(x => x.kind === i.kind &&
-    t.verdicts.find(v => v.id === x.verdictId)?.outcome !== "acquitted").length;
+  if (index < 0) return 0;
+  return t.infractions.slice(0, index).filter(x => {
+    if (x.kind !== i.kind || !x.verdictId) return false;
+    const verdict = t.verdicts.find(v => v.id === x.verdictId && v.infractionId === x.id);
+    return !!verdict && verdict.outcome !== "acquitted";
+  }).length;
 }
 
 /** Gravité du barème pour ce dossier, répétition comprise. */
@@ -340,9 +378,11 @@ export function deliberateV147(t: HonorTribunalV147, trial: TribunalTrialV147): 
   // confirme) » demande ici les deux éléments réunis.
   const wellConducted = constraintShown && witnessConfirms;
   const accusation = accusationCaseV147(i);
-  const accusationItems = accusation.traces.length + accusation.witnesses.length;
+  // A companion's adverse account counts only after that witness actually spoke.
+  const accusationItems = accusation.traces.length + accusation.witnesses.length +
+    called.filter(w => w.role !== "accuser" && w.account === "confirms-accusation").length;
   let outcome: TribunalOutcomeV147; let reduced = false;
-  if (contraryShown) {
+  if (contraryShown || accusationItems === 0) {
     // « exil, sauf preuve contraire présentée au procès ». Interprétation : la
     // preuve contraire établit que l'acte n'a pas eu lieu (JUST-19 : pas d'acte
     // établi, pas de statut), pour toutes les gravités.
@@ -400,6 +440,11 @@ export function tribunalAccessV147(t: HonorTribunalV147 | null | undefined): { c
   return { city: !exiled, clanShip: !exiled };
 }
 
+/** Preserve historical declarations without interpreting every new exile as Bad Blood. */
+export function tribunalExileDeclarationV147(t: HonorTribunalV147 | null | undefined): "exiled" | "bad-blood" | null {
+  return t?.exile ? t.exile.sanctionDeclaration ?? "bad-blood" : null;
+}
+
 export interface TribunalStatusV147 {
   pendingCount: number; trialOpen: boolean; frozen: boolean; exiled: boolean; definitiveExile: boolean;
   reparationPending: boolean; canSurrender: boolean; label: string;
@@ -409,7 +454,8 @@ export function tribunalStatusV147(t: HonorTribunalV147 | null | undefined): Tri
   const pendingCount = s.infractions.filter(i => !i.verdictId).length;
   const exiled = !!s.exile, definitiveExile = !!s.exile?.definitive;
   const canSurrender = exiled && !definitiveExile && !s.exile!.surrendered && !s.secondChanceUsed;
-  const label = definitiveExile ? "Exil définitif" : exiled ? (s.exile!.surrendered ? "Exilé · épreuve imposée en cours" : "Exilé · voie Bad Blood")
+  const exileLabel = tribunalExileDeclarationV147(s) === "bad-blood" ? "Exilé · déclaré Bad Blood" : "Exilé du clan";
+  const label = definitiveExile ? `${exileLabel} · définitif` : exiled ? (s.exile!.surrendered ? `${exileLabel} · épreuve imposée en cours` : exileLabel)
     : s.freeze ? "Rang gelé · épreuve de réparation due" : s.trial ? "Procès en cours" : pendingCount ? "Affaire en attente de procès" : "Aucune affaire";
   return { pendingCount, trialOpen: !!s.trial, frozen: !!s.freeze, exiled, definitiveExile,
     reparationPending: !!s.reparation, canSurrender, label };
@@ -424,6 +470,22 @@ export interface RecordInfractionInputV147 {
   witnesses: readonly TribunalWitnessV147[]; traces: readonly TribunalTraceV147[];
   recordedAt: string;
 }
+
+/** Ordinary campaign writes cannot erase or rewrite already recorded acts or verdicts. */
+export function keepsTribunalDossierV147(
+  previous: HonorTribunalV147 | null | undefined, requested: HonorTribunalV147 | null | undefined,
+): boolean {
+  if (!previous) return true;
+  return previous.infractions.every(before => {
+    const after = requested?.infractions.find(item => item.id === before.id);
+    return !!after && (before.verdictId === null || after.verdictId === before.verdictId) &&
+      JSON.stringify({ ...before, verdictId: null }) === JSON.stringify({ ...after, verdictId: null });
+  }) && previous.verdicts.every(before => {
+    const after = requested?.verdicts.find(item => item.id === before.id);
+    return !!after && JSON.stringify(before) === JSON.stringify(after);
+  });
+}
+
 /** Enregistre un acte réellement commis. Retourne null si l'entrée est invalide ou le registre plein. */
 export function recordInfractionV147(value: HonorTribunalV147 | null | undefined, input: RecordInfractionInputV147):
     { tribunal: HonorTribunalV147; infractionId: string } | null {
@@ -458,6 +520,8 @@ export type TribunalActionV147 =
 
 /** Ce que l'action lit et écrit de la campagne, sans dépendre de save.ts. */
 export interface TribunalContextV147 {
+  ownerCreatedAt: string;
+  missionProgress: SaveGame["missionProgress"];
   honor: number;
   /** Rang affiché au moment de l'action (déjà effectif). */
   rankId: RankId;
@@ -552,8 +616,16 @@ export function applyTribunalActionV147(value: HonorTribunalV147 | null | undefi
       verdict = { id: "ver-" + t.nextId++, infractionId: infraction.id, judge: trial.judge, baseGravity: d.baseGravity,
         outcome: d.outcome, reduced: d.reduced, definitive: d.definitive, honorLost: lost, deliveredAt: context.now };
       t.verdicts.push(verdict); infraction.verdictId = verdict.id; t.trial = null;
-      if (d.outcome === "acquitted") return reply(true, "Preuve contraire présentée : l'acte n'est pas établi. Aucune peine.");
+      if (d.outcome === "acquitted") return reply(true, d.contraryShown
+        ? "Preuve contraire présentée : l'acte n'est pas établi. Aucune peine."
+        : "Aucune pièce ni aucun témoignage entendu ne soutient l'accusation. L'acte n'est pas établi : aucune peine.");
       honor -= lost;
+      // A new conviction renews the pending trial. An accusation or acquittal
+      // never erases a return or becomes another fault by itself.
+      if (t.reparation) {
+        t.reparation.orderedAt = context.now;
+        t.reparation.hunt = null;
+      }
       // « le rang acquis reste » : le rang du moment devient un plancher.
       t.rankFloor = t.rankFloor ? maxRank(t.rankFloor, context.rankId) : context.rankId;
       if (d.outcome === "blame") return reply(true, `Blâme : ${lost} points d'honneur perdus. Aucune autre peine.`);
@@ -562,24 +634,28 @@ export function applyTribunalActionV147(value: HonorTribunalV147 | null | undefi
         // ne remplace ni le gel ni l'épreuve imposée de l'exil, déjà plus sévères.
         if (t.exile) return reply(true, `Jugement${d.reduced ? " (peine descendue d'un cran)" : ""} : ${lost} points d'honneur perdus. L'exil en cours tient déjà le rang gelé.`);
         t.freeze = { verdictId: verdict.id, rankId: context.rankId };
-        t.reparation = { verdictId: verdict.id, kind: "reparation", missionsCompletedAtSentence: Math.max(0, Math.trunc(context.missionsCompleted)) };
+        t.reparation = { verdictId: verdict.id, kind: "reparation", missionsCompletedAtSentence: Math.max(0, Math.trunc(context.missionsCompleted)),
+          orderedAt: context.now, hunt: null };
         return reply(true, `Jugement${d.reduced ? " (peine descendue d'un cran)" : ""} : ${lost} points d'honneur perdus, rang gelé jusqu'à l'épreuve de réparation. Le rang acquis reste.`);
       }
-      // Exil : voie Bad Blood.
-      const previous = t.exile?.previousDeclaration ?? (declaration === "bad-blood" ? "recognized" : declaration);
-      t.exile = { verdictId: verdict.id, definitive: d.definitive, surrendered: false, previousDeclaration: previous };
+      // Exile and Bad Blood are separate consequences. Repeated theft, for example,
+      // can end membership without inventing murder. A prior declaration stays in force.
+      const previous = t.exile?.previousDeclaration ?? declaration;
+      const sanctionDeclaration = tribunalExileDeclarationV147(t) === "bad-blood" || INFRACTION_BY_ID[infraction.kind].declaresBadBlood
+        ? "bad-blood" : "exiled";
+      t.exile = { verdictId: verdict.id, definitive: d.definitive, surrendered: false, previousDeclaration: previous, sanctionDeclaration };
       t.freeze = { verdictId: verdict.id, rankId: context.rankId };
       t.reparation = null;
-      declaration = "bad-blood";
+      declaration = previous === "bad-blood" ? "bad-blood" : sanctionDeclaration;
       return reply(true, d.definitive
-        ? `Seconde faute après la seconde chance : exil définitif. ${lost} points d'honneur perdus. Tes rangs restent écrits.`
-        : `Exil : ${lost} points d'honneur perdus (l'honneur du rang en cours). Tu perds l'accès à la cité et au navire de clan ; tes rangs restent écrits mais tu ne peux plus en gagner dans le clan.`);
+        ? `Seconde faute après la seconde chance : exil définitif. ${lost} points d'honneur perdus. Tes rangs restent écrits.${sanctionDeclaration === "bad-blood" ? " Le clan maintient la déclaration Bad Blood pour les faits établis." : " Cet exil ne déclare pas à lui seul un Bad Blood."}`
+        : `Exil : ${lost} points d'honneur perdus (l'honneur du rang en cours). Tu perds l'accès à la cité et au navire de clan ; tes rangs restent écrits mais tu ne peux plus en gagner dans le clan.${sanctionDeclaration === "bad-blood" ? " Le clan te déclare Bad Blood pour cette faute grave établie au procès." : " Cet exil ne déclare pas à lui seul un Bad Blood."}`);
     }
     case "complete-reparation": {
       const r = t.reparation;
       if (!r) return reply(false, "Aucune épreuve n'est due.");
-      if (Math.trunc(context.missionsCompleted) <= r.missionsCompletedAtSentence)
-        return reply(false, "L'épreuve n'est pas accomplie : termine une chasse après le verdict, puis reviens devant le tribunal.");
+      if (!reparationReturnReadyV147(t, context.ownerCreatedAt, context.missionProgress, context.now))
+        return reply(false, "Aucun retour recevable pour cette épreuve : pars en chasse après la peine, accomplis ses objectifs et ses consignes, puis reviens devant le tribunal.");
       t.reparation = null; t.freeze = null;
       if (r.kind === "imposed" && t.exile) {
         declaration = t.exile.previousDeclaration;
@@ -594,7 +670,8 @@ export function applyTribunalActionV147(value: HonorTribunalV147 | null | undefi
       if (t.secondChanceUsed) return reply(false, "La seule seconde chance a déjà été donnée.");
       if (t.exile.surrendered) return reply(false, "Ta reddition est déjà reçue ; l'épreuve imposée attend.");
       t.exile.surrendered = true;
-      t.reparation = { verdictId: t.exile.verdictId, kind: "imposed", missionsCompletedAtSentence: Math.max(0, Math.trunc(context.missionsCompleted)) };
+      t.reparation = { verdictId: t.exile.verdictId, kind: "imposed", missionsCompletedAtSentence: Math.max(0, Math.trunc(context.missionsCompleted)),
+        orderedAt: context.now, hunt: null };
       return reply(true, "Reddition reçue (JUST-09). Subis l'épreuve imposée pour revenir au clan.");
     }
     default: return reply(false, "Action inconnue du tribunal.");
@@ -603,7 +680,8 @@ export function applyTribunalActionV147(value: HonorTribunalV147 | null | undefi
 
 /**
  * Contenu de l'épreuve de réparation et de l'épreuve imposée : la bible ne le
- * fixe pas. Provisoire : une chasse de la campagne terminée après le verdict.
+ * fixe pas. Choix local du jeu : la prochaine chasse engagée après la peine,
+ * accomplie avec ses consignes et son extraction, puis présentée au tribunal.
  */
-export const REPARATION_TRIAL_PLACEHOLDER_V147 =
-  "Épreuve provisoire : terminer une chasse après le verdict (contenu non fixé par la bible).";
+export const REPARATION_TRIAL_RULE_V147 =
+  "Engage une chasse après la peine. Accomplis ses objectifs, respecte les consignes annoncées au briefing et reviens présenter ton retour. Un échec ou un repli laisse l'épreuve ouverte.";

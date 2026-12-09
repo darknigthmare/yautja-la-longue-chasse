@@ -1,0 +1,12 @@
+{"scenario":"Installed presets are admitted and reviewed native PNGs load correctly","status":"PASS"}
+{"scenario":"Six poses and both directions render matching DOM and Canvas component counts","status":"PASS"}
+{"scenario":"The real Homeworld actor renders selected native parts, a grounded scale and the saved equipment","status":"PASS"}
+{"scenario":"A complete preset survives the real save writer and a browser reload","status":"PASS"}
+{"scenario":"Removing the independent mask preserves the head and persists on reload","status":"PASS"}
+{"scenario":"A piece from another real reference replaces only its own slot","status":"PASS"}
+{"scenario":"Independent equipment uses the real editor, both scene renderers and durable saves without adding bodies","status":"PASS"}
+{"scenario":"Mount studies open separately and leave the playable character and saved selection intact","status":"PASS"}
+{"scenario":"The two silver-reference foot plates can be removed separately and survive campaign reload","status":"PASS"}
+{"scenario":"The associated native weapon equips through the real arsenal and survives reload","status":"PASS"}
+{"scenario":"The original reference and the actual assembled full PNG can be inspected","status":"PASS"}
+{"scenario":"A failed native component preserves the save and recovers in every preview without reloading","status":"PASS"}

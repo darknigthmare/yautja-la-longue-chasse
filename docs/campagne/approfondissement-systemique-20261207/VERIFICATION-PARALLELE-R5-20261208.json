@@ -1,0 +1,182 @@
+{
+  "schemaVersion": 1,
+  "status": "documentary-checks-passed",
+  "date": "2026-12-08",
+  "baseCommit": "a4abe6f8e983165910d9eb31dac3daa72a7742df",
+  "sourceCodeCommit": "e8ef3b1fafe230ccb0c249ba14b1bea229cba762",
+  "scope": "Documentation and declarative design catalogs only; no gameplay execution.",
+  "checks": {
+    "changedFilesIncludingReports": 25,
+    "qaR5": {
+      "SYS02-SCENARIOS-R5-20261208.json": 12,
+      "SYS10-SCENARIOS-R5-20261208.json": 12,
+      "SYS18-SCENARIOS-R5-20261208.json": 12,
+      "SCENARIOS-INTERSYSTEMES-R5-20261208.json": 6
+    },
+    "qaR5Total": 42,
+    "qaCumulativeTotal": 210,
+    "trips": {
+      "count": 4,
+      "states": 51,
+      "transitions": 129,
+      "terminalStates": 10
+    },
+    "profiles": {
+      "count": 4,
+      "states": 50,
+      "transitions": 82,
+      "terminalStates": 13
+    },
+    "protocols": {
+      "count": 4,
+      "states": 38,
+      "transitions": 59,
+      "terminalStates": 12
+    },
+    "operatingEnvelopeMetrics": {
+      "proposed-untested": 15,
+      "to-measure": 13
+    },
+    "uniqueCatalogSourceBindings": 50,
+    "tracking": {
+      "tasksR5": 36,
+      "tasksCumulative": 180,
+      "taskDependencyEdges": 414,
+      "systemCoverage": 19
+    },
+    "bibleHistoricalTextPreserved": true,
+    "priorR1R2R3R4DeliverablesPreserved": 59,
+    "newLocalLinks": {
+      "occurrences": 142,
+      "uniqueTargets": 71,
+      "pendingReports": []
+    },
+    "diffWhitespaceClean": true,
+    "hashedFiles": 23
+  },
+  "failures": [],
+  "files": [
+    {
+      "path": "docs/campagne/AVENANT_CYCLES_SYSTEMIQUES_20261207.md",
+      "bytes": 4738,
+      "sha256": "f4c447f36593aa90116f7cee9ad4aeb266284973c9835ec45d704220660a4262"
+    },
+    {
+      "path": "docs/campagne/BIBLE_DE_CAMPAGNE.md",
+      "bytes": 404537,
+      "sha256": "c11b3f50d8915bcf8ecc11ac6529bf19f0ba2577e509dc7ff33243ecf58f3f4f"
+    },
+    {
+      "path": "docs/campagne/README.md",
+      "bytes": 23569,
+      "sha256": "e7f8885219917d7bdef3deb9d9ef1d0fff6836c7268d7c4cd526e84d568d56f2"
+    },
+    {
+      "path": "docs/campagne/approfondissement-systemique-20261207/02-voyage-spatial-depart-retour-secours.md",
+      "bytes": 8344,
+      "sha256": "5fe3a47fd821a010837fe651a6182f2d76023077e0630b425f8d455357a7c3ce"
+    },
+    {
+      "path": "docs/campagne/approfondissement-systemique-20261207/10-montures-vehicules-cycle-de-vie.md",
+      "bytes": 8773,
+      "sha256": "7345da75b25389b092762fba97ec2f427155caf7a492f008b6e32772e36df8c2"
+    },
+    {
+      "path": "docs/campagne/approfondissement-systemique-20261207/18-transitions-cinematiques-et-continuite.md",
+      "bytes": 8601,
+      "sha256": "5748ec9f1bdd7ab6cb7939d7ab184fffb60f4080d0db179658899abe87868920"
+    },
+    {
+      "path": "docs/campagne/approfondissement-systemique-20261207/COUVERTURE-19-SYSTEMES-R5-20261208.csv",
+      "bytes": 9085,
+      "sha256": "4cdb9e042a2047c181d9d7c564c5fad38d3d59aa03feb0e2a29417e8cced0e8e"
+    },
+    {
+      "path": "docs/campagne/approfondissement-systemique-20261207/FEUILLE_DE_ROUTE.md",
+      "bytes": 11720,
+      "sha256": "77ad393b730b096499a5ead07934232705aae310e4d8381301ee8fe4729e47f5"
+    },
+    {
+      "path": "docs/campagne/approfondissement-systemique-20261207/LOT-PARALLELE-SYS02-SYS10-SYS18-R5-20261208.md",
+      "bytes": 20070,
+      "sha256": "f5c2aeb8c67443b780e112b4ac2ed188e55f408d98c49920946d98fdda7f54cd"
+    },
+    {
+      "path": "docs/campagne/approfondissement-systemique-20261207/MATRICE_SCENARIOS_QA.md",
+      "bytes": 9930,
+      "sha256": "af29456fcbc09e453f09bcf2d71d7e0cb1081677578eb93a35267f158ba17cea"
+    },
+    {
+      "path": "docs/campagne/approfondissement-systemique-20261207/README.md",
+      "bytes": 11816,
+      "sha256": "80f6d6543e87265cce74691cb1850f2160e315ad8ddafa2bbfcdea6b28aeadc2"
+    },
+    {
+      "path": "docs/campagne/approfondissement-systemique-20261207/SCENARIOS-INTERSYSTEMES-R5-20261208.json",
+      "bytes": 17350,
+      "sha256": "4e92613f34d5404af95540b80613132eef18f1f2f9a5b2f0b4c6289456f29f76"
+    },
+    {
+      "path": "docs/campagne/approfondissement-systemique-20261207/SUIVI-PRODUCTION-PARALLELE-CUMUL-R5-20261208.csv",
+      "bytes": 48018,
+      "sha256": "c681b49df8455a42ad9af81acb61591b96b4a0ed6e753b4b5763feabc38d7fa4"
+    },
+    {
+      "path": "docs/campagne/approfondissement-systemique-20261207/SUIVI-PRODUCTION-PARALLELE-R5-20261208.csv",
+      "bytes": 9961,
+      "sha256": "046209857696ae85712a3228b3f86f451f8cb836c1ed3f1a47fb09257d180703"
+    },
+    {
+      "path": "docs/campagne/approfondissement-systemique-20261207/SYS02-SCENARIOS-R5-20261208.json",
+      "bytes": 22997,
+      "sha256": "a76371c1ad4bddebaf87364e384186bac86fe1e0f69e790b42315d2a87d570b2"
+    },
+    {
+      "path": "docs/campagne/approfondissement-systemique-20261207/SYS02-VOYAGES-MANIFESTES-SECOURS-R5-20261208.md",
+      "bytes": 29938,
+      "sha256": "6372bddc1908178625e0fcc880ddab9316fb0d4ecaa4ac6f02c6b90b74ae1521"
+    },
+    {
+      "path": "docs/campagne/approfondissement-systemique-20261207/SYS02-VOYAGES-R5-20261208.json",
+      "bytes": 67591,
+      "sha256": "d72ae84d64db9605f796b18140cf5bba44f325fd7b0b101d03047b58f3570473"
+    },
+    {
+      "path": "docs/campagne/approfondissement-systemique-20261207/SYS10-MONTURES-VEHICULES-RECUPERATION-R5-20261208.md",
+      "bytes": 29773,
+      "sha256": "9ebf2b48cca919626e245be4a580c828a912b865427844f0614f716319caac62"
+    },
+    {
+      "path": "docs/campagne/approfondissement-systemique-20261207/SYS10-PROFILS-R5-20261208.json",
+      "bytes": 51014,
+      "sha256": "6700146ba6c5f70cb272dd7dab9b8c71bf8a4eca4ab7aa5251657173dcfd6587"
+    },
+    {
+      "path": "docs/campagne/approfondissement-systemique-20261207/SYS10-SCENARIOS-R5-20261208.json",
+      "bytes": 20364,
+      "sha256": "5612c585cff4d988f694e67dd01572dad6e6711ab8ff0c4dea72b952cc496ff4"
+    },
+    {
+      "path": "docs/campagne/approfondissement-systemique-20261207/SYS18-PROTOCOLES-R5-20261208.json",
+      "bytes": 42739,
+      "sha256": "67afb8aaa65f77299065c625dd9754ba1ccc46c88d6e9e82dd9067f5ee90024d"
+    },
+    {
+      "path": "docs/campagne/approfondissement-systemique-20261207/SYS18-SCENARIOS-R5-20261208.json",
+      "bytes": 20603,
+      "sha256": "5a5fffb8f4caaeac23358f861b8195d9bb7ab043491b9ee148a067e3861bd4cc"
+    },
+    {
+      "path": "docs/campagne/approfondissement-systemique-20261207/SYS18-TRANSITIONS-CINEMATIQUES-CONTINUITE-R5-20261208.md",
+      "bytes": 29535,
+      "sha256": "8ac275eba90dc3801acf057d99a575de0a1db512bc1f937682e52f3536ea5d7d"
+    }
+  ],
+  "excludedFromOwnHash": [
+    "VERIFICATION-PARALLELE-R5-20261208.json",
+    "VERIFICATION-PARALLELE-R5-20261208.md"
+  ],
+  "runtimeTestsExecuted": 0,
+  "browserScenariosExecuted": 0,
+  "newArtAssets": 0
+}

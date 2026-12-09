@@ -1,0 +1,15 @@
+{
+  "status": "PASS_EXACT_ARCHIVED_FIXTURE_EXCLUSION",
+  "typescriptVersion": "5.9.3",
+  "filesBefore": 2179,
+  "filesAfter": 2178,
+  "removed": [
+    "production/continuity-20261208-v272/optics-clock/attempt01/isles-optics-clock-v272.fixture.tsx"
+  ],
+  "added": [],
+  "activeFixtureIncluded": true,
+  "applicationFilesRetained": 2014,
+  "archivedBlobUnchanged": "2420386ecfb3e89a79424f37ae5ac5bea057f961",
+  "archivedSha256": "464b17e2bd08fe16eeaabdcfffb92ebd470c8b78be8c74b8dd223e0e8818f97c",
+  "scope": "TypeScript source selection only; not a full typecheck or runtime test. Historical archived bytes untouched."
+}

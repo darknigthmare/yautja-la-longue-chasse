@@ -1,3 +1,6 @@
+import { PIT_CAMPAIGN_RIVAL_FIGHTERS, type PitCampaignRivalId } from './pitCampaignRivals';
+import { BADLANDS_CRYSTAL_ARENA_V1, createPitBadlandsDestructionV1, clonePitBadlandsDestructionV1, stepPitBadlandsDestructionV1, validPitBadlandsDestructionV1, type PitBadlandsDestructionV1 } from './pitBadlandsDestructionV1';
+import { PIT_DLC_ARENAS, PIT_DLC_STAGE_IDS, type PitDlcStageId } from "./pitDlcCatalogue";
 import {PIT_WORKBOOK_COMBAT_RECIPE_V112, PIT_WORKBOOK_COMBAT_STATE_VERSION_V112, PIT_WORKBOOK_BACKWARD_THROW_V112, PIT_WORKBOOK_BACKWARD_THROW_LANDING_AGE_V112, isPitWorkbookRecipeV112 as isPitWorkbookRecipe, usesPitWorkbookMechanicsV112 as usesPitWorkbookMechanicsV106, usesPitWorkbookDevicesV112 as usesPitWorkbookDevicesV109, usesPitWorkbookForwardThrowV112, getPitWorkbookCombatMoveV112, getPitWorkbookBackwardThrowPositionV112, getPitWorkbookBackwardThrowActionFrameV112, type PitWorkbookRecipeV112 as PitWorkbookRecipe, type PitWorkbookCombatMoveKeyV112, type PitWorkbookBackwardThrowStateV112} from './pitWorkbookCombatV112';
 import {getPitWorkbookMinePlacementV107, getPitWorkbookShurikenLaunchV107, projectPitWorkbookDeviceAnchorV107} from './pitWorkbookDeviceSourceV107';
 import {PIT_WORKBOOK_COMBAT_RECIPE_V107, PIT_WORKBOOK_COMBAT_STATE_VERSION_V107, getPitWorkbookCombatMoveV107, isPitWorkbookCombatMoveV107, isPitWorkbookActionInputV107, isPitWorkbookDeviceMoveV107, PIT_WORKBOOK_DEVICES_V107, getPitWorkbookDevicePhaseV107, type PitWorkbookActionInputV107, type PitWorkbookDeviceStateV107, type PitWorkbookDeviceInventoryV107} from './pitWorkbookCombatV107';
@@ -10,7 +13,7 @@ import { PIT_WORKBOOK_COMBAT_RECIPE_V105, PIT_WORKBOOK_COMBAT_STATE_VERSION_V105
 import { PIT_WORKBOOK_NORMALS_RECIPE_V104, PIT_WORKBOOK_NORMALS_STATE_VERSION_V104, ownsPitWorkbookNormalsV104, isPitWorkbookNormalKeyV104, pitWorkbookNormalKeyV104, getPitWorkbookNormalV104, applyPitWorkbookNormalV104, type PitWorkbookNormalKeyV104 } from './pitWorkbookNormalsV104';
 import { PIT_USER_FIGHTERS, getPitUserVariant, normalizePitUserVariant, type PitUserFighterId } from './pitUserRoster';
 import { applyPitAuthoredMovesetV92, getPitAuthoredMovesetV92, PIT_AUTHORED_MOVESETS_V92, type PitAuthoredMovesetIdV92 } from './pitAuthoredMovesetsV92';
-import { PIT_TRACKER_HOUND, PIT_TRACKER_LEGACY_COUNTER, isPitHoundVariantId, type PitHoundVariantId } from './pitCompanion';
+import { PIT_TRACKER_HOUND, PIT_TRACKER_LEGACY_COUNTER, PIT_TRACKER_GAUNTLET_ATTACK, isPitTrackerTechniqueRecipe, isPitHoundVariantId, type PitHoundVariantId, type PitTrackerTechniqueRecipe } from './pitCompanion';
 import { PIT_FALCONER_LEGACY_DRONE, PIT_FALCONER_RECON_DRONE } from './pitFalconerDrone';
 import { PIT_FERAL_GUIDED_BOLTS, PIT_FERAL_LEGACY_TRAP, pitFeralHasTargetingMask, type PitFeralBoltFlight } from './pitFeralBoltsV58';
 import { getPitFeralNativeMuzzle, pitFeralLaunchSweepTouches, pitFeralUsesNativeLauncher } from './pitFeralMuzzleV59';
@@ -59,11 +62,11 @@ export const PIT_PRESSURE_GAIN_INTERVAL = 12;
 export const PIT_PRESSURE_MIN_DISTANCE = 140;
 export const PIT_PRESSURE_MAX_DISTANCE = 360;
 
-export type PitFighterId = PitFirstEditionCombatantId | PitExpansionFighterId | PitUserFighterId | PitOriginalFighterIdV56;
+export type PitFighterId = PitFirstEditionCombatantId | PitExpansionFighterId | PitUserFighterId | PitOriginalFighterIdV56 | PitCampaignRivalId;
 export type PitPlayableFighterId = PitFirstEditionFighterId;
-export type PitArenaId = PitRuntimeArenaId;
+export type PitArenaId = PitRuntimeArenaId | PitDlcStageId;
 export const PIT_PLAYABLE_FIGHTER_IDS = PIT_FIRST_EDITION_FIGHTER_IDS;
-export const PIT_ARENA_IDS = [...PIT_FIRST_EDITION_ARENA_IDS, ...PIT_EXTENSION_ARENA_IDS] as const;
+export const PIT_ARENA_IDS = [...PIT_FIRST_EDITION_ARENA_IDS, ...PIT_EXTENSION_ARENA_IDS, ...PIT_DLC_STAGE_IDS] as const;
 export type PitAttackKind = "light" | "medium" | "heavy" | "technique";
 export type PitHitLevel = "high" | "mid" | "low";
 export type PitGuard = "high" | "low" | null;
@@ -80,6 +83,8 @@ export type PitMatchPhase = "round" | "round-over" | "match-over";
 export type PitCombatMode = "match" | "training";
 
 export interface PitCombatRules {
+  /** Opt-in archive technique; omitting it preserves Tracker's current hound. */
+  trackerTechnique?: PitTrackerTechniqueRecipe;
   /** Optional, versioned source recipe. Historical duels omit this field. */
   normalMoves?: PitWorkbookRecipe;
   stageJourney?: PitStageJourneyId;
@@ -87,6 +92,7 @@ export interface PitCombatRules {
 }
 
 export interface PitCombatOptions {
+  trackerTechnique?: PitTrackerTechniqueRecipe;
   normalMoves?: PitWorkbookRecipe;
   /** Historical archives must opt out of newer equipment recipes. */
   movesets?: 'current' | 'legacy';
@@ -226,6 +232,8 @@ export interface PitTechniqueEffectState {
 }
 
 export interface PitFighterState {
+  /** Owned by Tracker alone and fixed for the entire duel. */
+  trackerTechnique?: PitTrackerTechniqueRecipe;
   normalMovesRecipe?: PitWorkbookRecipe;
   workbookMotion?: PitWorkbookMotionStateV106;
   /** A single real device per round, present only on the explicit V15 recipe. */
@@ -308,6 +316,8 @@ export interface PitCombatState {
   arenaId: PitArenaDefinition["id"];
   rules: PitCombatRules;
   stageJourney?: PitStageJourneyState;
+  /** Optional training props; absent historical snapshots keep their neutral cave. */
+  badlandsDestructionV1?: PitBadlandsDestructionV1;
   houndVariantId?: PitHoundVariantId;
   fighters: [PitFighterState, PitFighterState];
   techniqueEffects: PitTechniqueEffectState[];
@@ -343,6 +353,7 @@ const CONTENT_FIGHTERS = {
   ...PIT_EXPANSION_FIGHTERS,
   ...PIT_ORIGINAL_FIGHTERS_V56,
   ...PIT_USER_FIGHTERS,
+  ...PIT_CAMPAIGN_RIVAL_FIGHTERS,
 };
 
 export const PIT_FIGHTERS: Record<PitFighterId, PitFighterDefinition> =
@@ -377,8 +388,15 @@ export const PIT_FIGHTERS: Record<PitFighterId, PitFighterDefinition> =
 const AUTHORED_FIGHTERS_V92 = Object.fromEntries(Object.values(PIT_AUTHORED_MOVESETS_V92).map(profile =>
   [profile.id, applyPitAuthoredMovesetV92(PIT_FIGHTERS[profile.fighterId], profile.id)])) as Record<PitAuthoredMovesetIdV92, PitFighterDefinition>;
 
+const TRACKER_GAUNTLET_FIGHTER: PitFighterDefinition = {
+  ...PIT_FIGHTERS.tracker,
+  attacks: { ...PIT_FIGHTERS.tracker.attacks, technique: PIT_TRACKER_GAUNTLET_ATTACK },
+  technique: PIT_TRACKER_LEGACY_COUNTER,
+};
+
 /** Resolve the recipe owned by this snapshot, never a costume or old replay by name alone. */
-export function getPitCombatFighterDefinition(fighter: Pick<PitFighterState, 'definitionId' | 'variantId' | 'movesetId'>): PitFighterDefinition {
+export function getPitCombatFighterDefinition(fighter: Pick<PitFighterState, 'definitionId' | 'variantId' | 'movesetId' | 'trackerTechnique'>): PitFighterDefinition {
+  if (fighter.definitionId === 'tracker' && isPitTrackerTechniqueRecipe(fighter.trackerTechnique)) return TRACKER_GAUNTLET_FIGHTER;
   const profile = fighter.movesetId ? PIT_AUTHORED_MOVESETS_V92[fighter.movesetId] : null;
   return profile && profile.fighterId === fighter.definitionId && typeof fighter.variantId === 'string' &&
     profile.variantIds.includes(fighter.variantId) ? AUTHORED_FIGHTERS_V92[profile.id] : PIT_FIGHTERS[fighter.definitionId];
@@ -390,7 +408,7 @@ function getPitWorkbookSourceMove(fighter: Pick<PitFighterState, 'definitionId' 
 
 /** The latched source normal owns its timing, guard height and base damage. */
 export function getPitCombatAttackDefinition(
-  fighter: Pick<PitFighterState, 'definitionId' | 'variantId' | 'movesetId' | 'normalMovesRecipe' | 'action'>,
+  fighter: Pick<PitFighterState, 'definitionId' | 'variantId' | 'movesetId' | 'trackerTechnique' | 'normalMovesRecipe' | 'action'>,
   attack: PitAttackKind,
   action: PitActionState | null = fighter.action,
 ): PitAttackDefinition {
@@ -431,15 +449,15 @@ export function getPitCombatActionTimingV105(fighter: PitFighterState, action = 
 export const getPitCombatActionTimingV106 = getPitCombatActionTimingV105;
 
 /** Selection uses the recipe a newly created duel would receive. */
-export function getPitCurrentFighterDefinition(fighterId: PitFighterId, variantId?: string | null): PitFighterDefinition {
+export function getPitCurrentFighterDefinition(fighterId: PitFighterId, variantId?: string | null, trackerTechnique?: PitTrackerTechniqueRecipe): PitFighterDefinition {
   const variant = normalizePitUserVariant(fighterId, variantId);
   const profile = getPitAuthoredMovesetV92(fighterId, variant);
-  return getPitCombatFighterDefinition({ definitionId: fighterId, variantId: variant, movesetId: profile?.id });
+  return getPitCombatFighterDefinition({ definitionId: fighterId, variantId: variant, movesetId: profile?.id, trackerTechnique });
 }
 
 export const PIT_ARENAS: Record<PitArenaId, PitArenaDefinition> =
   Object.fromEntries(
-    Object.entries({ ...PIT_FIRST_EDITION_ARENAS, ...PIT_EXTENSION_ARENAS }).map(([id, arena]) => [
+    Object.entries({ ...PIT_FIRST_EDITION_ARENAS, ...PIT_EXTENSION_ARENAS, ...PIT_DLC_ARENAS }).map(([id, arena]) => [
       id,
       {
         ...arena,
@@ -480,6 +498,7 @@ function freshFighter(
   variantId?: string | null,
   movesetId?: PitAuthoredMovesetIdV92,
   normalMovesRecipe?: PitWorkbookRecipe,
+  trackerTechnique?: PitTrackerTechniqueRecipe,
 ): PitFighterState {
   const definition = PIT_FIGHTERS[id];
   const ownedRecipe = ownsPitWorkbookNormalsV104(id, normalizePitUserVariant(id, variantId)) ? normalMovesRecipe : undefined;
@@ -488,6 +507,7 @@ function freshFighter(
     ...(usesPitWorkbookDevicesV109(ownedRecipe) ? {workbookDeviceV107: {item:id === 'scar' ? 'shuriken' as const : 'mine' as const,status:'ready' as const,effectId:null}} : {}),
     ...(usesPitWorkbookMechanicsV106(ownedRecipe) ? {workbookMotion: freshPitWorkbookMotionV106(slot === 0 ? 1 : -1)} : {}),
     definitionId: id,
+    ...(id === 'tracker' && trackerTechnique ? { trackerTechnique } : {}),
     ...(movesetId ? { movesetId } : {}),
     ...(normalMovesRecipe && ownsPitWorkbookNormalsV104(id, normalizePitUserVariant(id, variantId)) ? {normalMovesRecipe} : {}),
     ...(normalizePitUserVariant(id, variantId) ? { variantId: normalizePitUserVariant(id, variantId) } : {}),
@@ -547,6 +567,10 @@ export function createPitCombatState(
   if (options.movesets !== undefined && options.movesets !== 'current' && options.movesets !== 'legacy') {
     throw new Error('THE PIT requires a valid moveset version.');
   }
+  if (options.trackerTechnique !== undefined && (!isPitTrackerTechniqueRecipe(options.trackerTechnique) ||
+    (leftId !== 'tracker' && rightId !== 'tracker'))) {
+    throw new Error('THE PIT requires Tracker and an explicit current-engine gauntlet recipe.');
+  }
   const arenaId = options.arenaId ?? PIT_ARENA.id;
   if (!Object.hasOwn(PIT_ARENAS, arenaId)) {
     throw new Error("THE PIT requires a registered arena.");
@@ -566,12 +590,13 @@ export function createPitCombatState(
     roundFramesRemaining: PIT_ROUND_FRAMES,
     transitionFramesRemaining: 0,
     arenaId,
-    rules: { mode: options.mode ?? "match", ...(options.stageJourney ? { stageJourney: options.stageJourney } : {}), ...(options.normalMoves ? {normalMoves: options.normalMoves} : {}) },
+    rules: { mode: options.mode ?? "match", ...(options.stageJourney ? { stageJourney: options.stageJourney } : {}), ...(options.normalMoves ? {normalMoves: options.normalMoves} : {}), ...(options.trackerTechnique ? { trackerTechnique: options.trackerTechnique } : {}) },
+    ...(arenaId === BADLANDS_CRYSTAL_ARENA_V1 && options.mode === 'training' ? { badlandsDestructionV1: createPitBadlandsDestructionV1() } : {}),
     ...(options.stageJourney ? { stageJourney: createPitStageJourney(options.stageJourney) } : {}),
     ...(options.houndVariantId ? { houndVariantId: options.houndVariantId } : {}),
     fighters: ([leftId, rightId] as const).map((id, slot) => freshFighter(slot as 0 | 1, id, 0,
       latchFromInput(), 0, options.variants?.[slot], options.movesets === 'legacy' ? undefined :
-        getPitAuthoredMovesetV92(id, normalizePitUserVariant(id, options.variants?.[slot]))?.id, options.normalMoves)) as [PitFighterState, PitFighterState],
+        getPitAuthoredMovesetV92(id, normalizePitUserVariant(id, options.variants?.[slot]))?.id, options.normalMoves, options.trackerTechnique)) as [PitFighterState, PitFighterState],
     techniqueEffects: [],
     ...(usesPitWorkbookDevicesV109(options.normalMoves) ? {workbookDevicesV107: []} : {}),
     ...(usesPitWorkbookForwardThrowV112(options.normalMoves) ? {sourceThrowV109: null} : {}),
@@ -600,6 +625,7 @@ function cloneState(state: PitCombatState): PitCombatState {
     ...state,
     rules: { ...state.rules },
     ...(state.stageJourney ? { stageJourney: { ...state.stageJourney } } : {}),
+    ...(state.badlandsDestructionV1 ? { badlandsDestructionV1: clonePitBadlandsDestructionV1(state.badlandsDestructionV1) } : {}),
     fighters: [cloneFighter(state.fighters[0]), cloneFighter(state.fighters[1])],
     techniqueEffects: state.techniqueEffects.map((effect) => ({ ...effect })),
     ...(state.workbookDevicesV107 ? {workbookDevicesV107: state.workbookDevicesV107.map(device => ({...device}))} : {}),
@@ -816,7 +842,7 @@ function updateFighter(
       if (state.rules.mode === "training" && fighter.health === 0) {
         Object.assign(
           fighter,
-          freshFighter(fighter.slot, fighter.definitionId, 0, latchFromInput(input, fighter.normalMovesRecipe), 0, fighter.variantId, fighter.movesetId, fighter.normalMovesRecipe),
+          freshFighter(fighter.slot, fighter.definitionId, 0, latchFromInput(input, fighter.normalMovesRecipe), 0, fighter.variantId, fighter.movesetId, fighter.normalMovesRecipe, fighter.trackerTechnique),
         );
       } else {
         fighter.phase = "idle";
@@ -2277,6 +2303,7 @@ function beginNextRound(state: PitCombatState, inputs: readonly [PitInput, PitIn
       left.variantId,
       left.movesetId,
       left.normalMovesRecipe,
+      left.trackerTechnique,
     ),
     freshFighter(
       1,
@@ -2287,6 +2314,7 @@ function beginNextRound(state: PitCombatState, inputs: readonly [PitInput, PitIn
       right.variantId,
       right.movesetId,
       right.normalMovesRecipe,
+      right.trackerTechnique,
     ),
   ];
   state.events.push({ type: "round-start", frame: state.frame, round: state.round });
@@ -2479,7 +2507,22 @@ export function stepPitCombat(
   current: PitCombatState,
   inputs: readonly [PitInput, PitInput] = [{}, {}],
 ): PitCombatState {
-  return stepPitCombatInternal(current, inputs, false, true, true, true, true, true, true, true);
+  const state = stepPitCombatInternal(current, inputs, false, true, true, true, true, true, true, true);
+  if (state.badlandsDestructionV1 && state.frame > current.frame) {
+    const boxes = state.fighters.map(getPitFighterBoxes);
+    const contacts: { token: string; box: PitBox }[] = [];
+    state.fighters.forEach((fighter, slot) => {
+      const box = boxes[slot].hitbox;
+      if (box && fighter.action?.kind === 'attack') contacts.push({ token: `m:${slot}:${state.frame - fighter.action.frame}`, box });
+    });
+    for (const effect of state.techniqueEffects) {
+      const technique = getPitTechniqueDefinitionForEffect(state, effect);
+      if (effect.phase === 'active' && technique.damageScale > 0 && technique.device !== 'hound' && technique.device !== 'drone')
+        contacts.push({ token: `p:${effect.ownerSlot}:${effect.id}`, box: getPitTechniqueCollisionBoxV106(state, effect) });
+    }
+    stepPitBadlandsDestructionV1(state, contacts, boxes.map(box => box.hurtbox));
+  }
+  return state;
 }
 
 /** Published V59–V91 engine V10: native Feral muzzle, shared imported hunters. */
@@ -2642,6 +2685,7 @@ function isTechniqueStatusState(value: unknown): value is PitTechniqueStatusStat
 function isFighterState(value: unknown, slot: 0 | 1, stateFrame: number): value is PitFighterState {
   if (!isRecord(value) || value.slot !== slot || !isFighterId(value.definitionId)) return false;
   const fighterId = value.definitionId;
+  if (value.trackerTechnique !== undefined && (fighterId !== 'tracker' || !isPitTrackerTechniqueRecipe(value.trackerTechnique))) return false;
   if (value.variantId !== undefined && (typeof value.variantId !== 'string' || !getPitUserVariant(fighterId, value.variantId))) return false;
   if (value.movesetId !== undefined && (typeof value.movesetId !== 'string' ||
     getPitAuthoredMovesetV92(fighterId, typeof value.variantId === 'string' ? value.variantId : undefined)?.id !== value.movesetId)) return false;
@@ -2901,6 +2945,9 @@ function isCombatEvent(value: unknown, stateFrame: number, stateRound: number, f
 
 function migratePitCombatState(candidate: unknown): unknown {
   if (isRecord(candidate) && typeof candidate.version === 'number' && candidate.version < 11 &&
+    ((isRecord(candidate.rules) && candidate.rules.trackerTechnique !== undefined) ||
+      (Array.isArray(candidate.fighters) && candidate.fighters.some(fighter => isRecord(fighter) && fighter.trackerTechnique !== undefined)))) return candidate;
+  if (isRecord(candidate) && typeof candidate.version === 'number' && candidate.version < 11 &&
     ((isRecord(candidate.rules) && candidate.rules.normalMoves !== undefined) ||
       (Array.isArray(candidate.fighters) && candidate.fighters.some(fighter => isRecord(fighter) &&
         (fighter.normalMovesRecipe !== undefined || (isRecord(fighter.action) && fighter.action.normalMove !== undefined)))))) return candidate;
@@ -2992,6 +3039,7 @@ export function deserializePitCombat(serialized: string): PitCombatState {
     !isArenaId(candidate.arenaId) ||
     !isRecord(candidate.rules) ||
     !PIT_COMBAT_MODES.includes(candidate.rules.mode as PitCombatMode) ||
+    !validPitBadlandsDestructionV1(candidate.badlandsDestructionV1, candidate.arenaId, candidate.rules.mode) ||
     (candidate.rules.normalMoves !== undefined && !isPitWorkbookRecipe(candidate.rules.normalMoves)) ||
     ((candidate.version === PIT_WORKBOOK_NORMALS_STATE_VERSION_V104) !== (candidate.rules.normalMoves === PIT_WORKBOOK_NORMALS_RECIPE_V104)) ||
     ((candidate.version === PIT_WORKBOOK_COMBAT_STATE_VERSION_V105) !== (candidate.rules.normalMoves === PIT_WORKBOOK_COMBAT_RECIPE_V105)) ||
@@ -3027,6 +3075,11 @@ export function deserializePitCombat(serialized: string): PitCombatState {
   }
   if (fighters.some(fighter => fighter.action?.workbookVolleyV106 && fighter.action.workbookVolleyV106.volleyId + 2 >= (candidate.nextTechniqueEffectId as number))) throw new Error('Invalid THE PIT reserved salve IDs.');
   const fighterIds = [fighters[0].definitionId, fighters[1].definitionId] as const;
+  const trackerTechnique = candidate.rules.trackerTechnique;
+  if ((trackerTechnique !== undefined && (!isPitTrackerTechniqueRecipe(trackerTechnique) || !fighterIds.includes('tracker'))) ||
+    fighters.some(fighter => fighter.trackerTechnique !== (fighter.definitionId === 'tracker' ? trackerTechnique : undefined))) {
+    throw new Error('Invalid or incompatible THE PIT Tracker technique recipe.');
+  }
   if (candidate.houndVariantId !== undefined && (!isPitHoundVariantId(candidate.houndVariantId) || !fighterIds.includes('tracker'))) {
     throw new Error('Invalid or incompatible THE PIT combat state.');
   }

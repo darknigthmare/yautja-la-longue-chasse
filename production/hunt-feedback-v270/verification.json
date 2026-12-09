@@ -1,0 +1,68 @@
+{
+  "status": "pass",
+  "base": "0c41709e384a198e4083f3bf564b17630d9d6bcc",
+  "branch": "feat/hunt-rituals-mimicry-medicomp-20261208",
+  "tests": {
+    "command": "node --experimental-strip-types --test --test-concurrency=1 tests/hunt-ritual-blood-v270.test.mjs tests/medicomp-presentation-v270.test.mjs tests/hunt-rituals-feedback-v270.test.mjs tests/hunt-rituals-runtime-v270.test.mjs tests/biomask-audio-capture-v270.test.mjs tests/hunt-medicomp-runtime.test.mjs tests/hunt-rites-v77.test.mjs tests/carcass-anatomy-v112.test.mjs tests/hunt-catalogue-contract-v112.test.mjs tests/hunt-field-presentation-v112.test.mjs tests/isles-fieldcraft-v268.test.mjs tests/earth-congo-voice.test.mjs",
+    "total": 145,
+    "passed": 145,
+    "failed": 0,
+    "skipped": 0,
+    "sourceSha256": {
+      "tests/hunt-ritual-blood-v270.test.mjs": "f9cde46804b87579bc485c53b8f1890ed4ba23b26eacf656f8225b8f1160c2eb",
+      "tests/medicomp-presentation-v270.test.mjs": "90dfbd71323e0a3c5ecabbbedaeaf17c6bf0c088d5d071f0c4468608eb07bd12",
+      "tests/hunt-rituals-feedback-v270.test.mjs": "4e1826a598a0cf898ee746b5abc15d57fe0faa4b3644826938dd5edabcd6553a",
+      "tests/hunt-rituals-runtime-v270.test.mjs": "2eab5ce30d88105867489d187712df1d2bfe155e1159595552bf4acda7517383",
+      "tests/biomask-audio-capture-v270.test.mjs": "742805c838a06cc35ccd5d5d86fef72021151561128e721c1827c73e3f226f02",
+      "tests/hunt-medicomp-runtime.test.mjs": "b41a1ad4043a26f1fe9e5f81c3bd145f8d437e2063165eb4bc33ad2ea8b83b79",
+      "tests/hunt-rites-v77.test.mjs": "ccaf694fc7c54391d4f47ee4d4968d2c9b959f1f6d90c051d3d2a1a42aa22c05",
+      "tests/carcass-anatomy-v112.test.mjs": "5647da30b6cd5a8fcac0748bc015ded1c594379bdaa5fa61b04e57187169e034",
+      "tests/hunt-catalogue-contract-v112.test.mjs": "0b07ef2a98f4d7ee702ac0e8e7ca5f892b0653208177da60d0807a35d6cc260e",
+      "tests/hunt-field-presentation-v112.test.mjs": "5055641fcb8ce95b7b9233e2adf1bf5db0eb0ea5002dc57ab2b507cf1f02a7ae",
+      "tests/isles-fieldcraft-v268.test.mjs": "439138657aaad183b3e8258cb69f8ff27fe7f430ab597bfd5b82c633ac21f7bc",
+      "tests/earth-congo-voice.test.mjs": "3aa452b69de702bf76975f3310b4e10c0d83e7d16b74a4e63deb3c1804b751d3"
+    },
+    "output": "checks/targeted-tests.txt"
+  },
+  "typescript": {
+    "command": "node --max-old-space-size=3072 scripts/check-hunt-feedback-v270.mjs",
+    "files": 18,
+    "diagnostics": 0,
+    "scope": "Strict syntactic and semantic diagnostics of every changed app/browser-fixture TypeScript file, resolving real dependencies. Not a full repository tsc or production build.",
+    "report": "checks/typescript-details.json"
+  },
+  "eslint": {
+    "errors": 0,
+    "warnings": 1,
+    "warning": "Existing next/no-img-element on voice bank thumbnails",
+    "report": "checks/eslint.txt"
+  },
+  "browser": {
+    "hunt": {
+      "command": "CHROMIUM_PATH=/tmp/chromium node scripts/qa-hunt-feedback-v270.mjs",
+      "checks": 11,
+      "assets": 54,
+      "errors": [],
+      "missing": [],
+      "report": "qa/verification.json"
+    },
+    "biomask": {
+      "command": "CHROMIUM_EXECUTABLE=/tmp/chromium node scripts/qa-biomask-audio-v270.mjs",
+      "checks": 8,
+      "passed": true,
+      "errors": [],
+      "missing": [],
+      "report": "biomask/report.json"
+    }
+  },
+  "proofConsistency": {
+    "sourceHashesRechecked": 623,
+    "mismatches": []
+  },
+  "limits": [
+    "No full repository typecheck or production build is claimed. Earlier broad tsc process was terminated by environment (137); targeted strict check completed successfully.",
+    "Browser scenes exercise real production simulation, components and rendering in controlled fixtures; no complete campaign playthrough.",
+    "Movie-screencaps reference pages were inaccessible. Artwork and timing are an adaptation, not certified film reproduction.",
+    "Healing voice event and facial response tested; no comparative listening to film audio."
+  ]
+}

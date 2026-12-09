@@ -1,0 +1,10 @@
+{"scenario":"series03-white-mask-red-streaks: complete preset, original reference and saved selection","status":"PASS"}
+{"scenario":"series03-white-mask-red-streaks: every removable part and the combined underbody survive the real save writer","status":"PASS"}
+{"scenario":"series03-white-mask-red-streaks: a foreign mask replaces only the mask and persists","status":"PASS"}
+{"scenario":"series03-white-mask-red-streaks: six poses and two facings use the production DOM and Canvas parts","status":"PASS"}
+{"scenario":"series03-bronze-engraved-equipment: the complete accessory collection equips and saves on an existing fifteen-part body","status":"PASS"}
+{"scenario":"series03-bronze-engraved-equipment: every accessory detaches and reloads independently while all anatomical parts remain","status":"PASS"}
+{"scenario":"series03-bronze-engraved-equipment: six poses in both directions render the selected accessories in DOM and Canvas","status":"PASS"}
+{"scenario":"series03-green-chitin-warrior-equipment: the complete accessory collection equips and saves on an existing fifteen-part body","status":"PASS"}
+{"scenario":"series03-green-chitin-warrior-equipment: every accessory detaches and reloads independently while all anatomical parts remain","status":"PASS"}
+{"scenario":"series03-green-chitin-warrior-equipment: six poses in both directions render the selected accessories in DOM and Canvas","status":"PASS"}

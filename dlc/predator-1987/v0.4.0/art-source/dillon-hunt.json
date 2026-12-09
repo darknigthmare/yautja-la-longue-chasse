@@ -1,0 +1,57 @@
+{
+  "schema": "predator-1987-sprite-source/1",
+  "asset_id": "dillon-hunt",
+  "created_on": "2026-12-05",
+  "generator": "image_gen.imagegen",
+  "transparent_background_requested": true,
+  "prompt": "Use case: stylized-concept. Asset type: transparent independent sprite for Predator (1987). GEORGE DILLON (Carl Weathers 1987), late hunt state, matching inspected IMFDBHK94chopped12 exactly: muscular athletic Black man with short curly black hair, neat moustache, plain OLIVE PATROL CAP. GREY-OLIVE SLEEVELESS UTILITY VEST worn OPEN directly over BARE CHEST, visible abdominal skin, no shirt beneath, bare muscular arms. Multiple horizontal zipped pockets, plain olive fatigue trousers, wide dark web belt, black fingerless gloves, wristwatch on LEFT wrist, black/olive jungle boots. He carries EXACTLY TWO black HK94 converted-to-MP5 type submachine guns, ONE IN EACH HAND as the film shot. Both have narrow curved magazines, hood front sights, short smooth barrels and extended sliding metal stocks; black slings hang naturally. Stand alert with one gun low pointing right and the second raised diagonally right, muzzles and stocks fully visible without overlap hiding the fact there are TWO separate weapons. Do not copy the tree or combat action. Both arms fully intact, no injuries, no firing. No sunglasses, no modern rails, no camouflage shirt, no M16. STYLE AND DELIVERY: one refined semi-realistic hand-painted high-definition 2D game character sprite, fine precise dark contours, realistic anatomy, earthy film colors, neutral daylight on the person. Entire character in a neutral alert standing three-quarter view facing screenRIGHT. Full figure, boots, weapon and any backpack COMPLETELY in frame with ample EMPTY transparent margin: do not let hat, feet or muzzle touch the edges. Actual transparent alpha outside silhouette. No ground, floor shadow, glow, halo, mist, scene, jungle, text, label, caption, grid or extra pose. Static state only, no firing or motion.",
+  "reference_images": [
+    "predator1-bluray-450.jpg",
+    "imfdb-PredatorHK94chopped-12.jpg"
+  ],
+  "source_urls": [
+    "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-450.jpg",
+    "https://www.imfdb.org/images/2/28/PredatorHK94chopped-12.jpg"
+  ],
+  "reference_role": "Inspected primary film captures: identity, clothing and weapon; new standing pose reconstructed.",
+  "film_state": "Dillon pursuing the Predator after leaving Dutch, vest directly on bare torso and two HK94 weapons, before arm injury.",
+  "suggested_chapters": [
+    "H10"
+  ],
+  "chapter_boundary_status": "Suggested from observed costume states, not exact frame-timed transitions.",
+  "generated_source": "/workspace/scratch/0d37993f2377/generated_images/exec-c488d25f-9b7d-439a-a643-1607e93207e7.png",
+  "output": "assets/dillon-hunt.png",
+  "copy_policy": "Byte-identical native image_gen output; no programmatic pixel processing, crop, resizing or background extraction.",
+  "status": "generated-candidate",
+  "human_artistic_validation": false,
+  "canonical_1_to_1_validated": false,
+  "pose": "Full-body static neutral alert three-quarter facing screen right; no animation claimed.",
+  "inferences": [
+    "Full neutral standing pose reconstructed from waist-up film shot.",
+    "Lower plain olive fatigues and boots preserved from mission wardrobe."
+  ],
+  "remaining_fidelity_review": [
+    "Exact weapon silhouette, gear arrangement and costume transition need human art review."
+  ],
+  "technical_observation": {
+    "width": 1024,
+    "height": 1536,
+    "mode": "RGBA",
+    "alpha_min": 0,
+    "alpha_max": 254,
+    "transparent_pixels": 1010795,
+    "bounds_alpha_gt_16": [
+      66,
+      12,
+      987,
+      1522
+    ],
+    "bounds_alpha_gt_128": [
+      67,
+      13,
+      986,
+      1522
+    ],
+    "sha256": "203d8c0ba70cb140ce970498431706f6a2931193521b3d6ab35478569db288e3"
+  }
+}

@@ -1,0 +1,286 @@
+{
+ "prompts": [
+  {
+   "group": "menaces",
+   "id": "verre-fouisseur-1",
+   "output": "art-source/v228-zones-vivantes/menaces/verre-fouisseur-1.png",
+   "prompt": "Design entièrement original propre au projet « Yautja : La Longue Chasse » (aucune reprise d’un film, d’une BD, d’un jouet ou d’un jeu existant) ; pixel-art vue de dessus inclinée (3/4 haut, 60°) cohérente avec le monde ouvert V225, lumière du haut-gauche, ombre douce, fond transparent, aucun texte. Menace « Grand fouisseur du verre » de la région « Désert de Verre » du monde natal yautja (solitaire, taille de 96 à 192 px selon l’espèce). Signe annonciateur à rendre visible : « Le sable vibre sous toi : quelque chose remonte. ». 8 directions ; états : sous le sable (bosse qui se déplace), tremblement (sol fissuré, 4 images), jaillissement (6 images), attaque, blessé qui replonge."
+  },
+  {
+   "group": "menaces",
+   "id": "verre-fouisseur-2",
+   "output": "art-source/v228-zones-vivantes/menaces/verre-fouisseur-2.png",
+   "prompt": "Design entièrement original propre au projet « Yautja : La Longue Chasse » (aucune reprise d’un film, d’une BD, d’un jouet ou d’un jeu existant) ; pixel-art vue de dessus inclinée (3/4 haut, 60°) cohérente avec le monde ouvert V225, lumière du haut-gauche, ombre douce, fond transparent, aucun texte. Menace « Grand fouisseur du verre » de la région « Désert de Verre » du monde natal yautja (solitaire, taille de 96 à 192 px selon l’espèce). Signe annonciateur à rendre visible : « Le sable vibre sous toi : quelque chose remonte. ». 8 directions ; états : sous le sable (bosse qui se déplace), tremblement (sol fissuré, 4 images), jaillissement (6 images), attaque, blessé qui replonge."
+  },
+  {
+   "group": "menaces",
+   "id": "verre-fouisseur-3",
+   "output": "art-source/v228-zones-vivantes/menaces/verre-fouisseur-3.png",
+   "prompt": "Design entièrement original propre au projet « Yautja : La Longue Chasse » (aucune reprise d’un film, d’une BD, d’un jouet ou d’un jeu existant) ; pixel-art vue de dessus inclinée (3/4 haut, 60°) cohérente avec le monde ouvert V225, lumière du haut-gauche, ombre douce, fond transparent, aucun texte. Menace « Matrone fouisseuse » de la région « Désert de Verre » du monde natal yautja (solitaire, taille de 96 à 192 px selon l’espèce). Signe annonciateur à rendre visible : « Une dune entière se soulève. ». 8 directions ; états : sous le sable (bosse qui se déplace), tremblement (sol fissuré, 4 images), jaillissement (6 images), attaque, blessé qui replonge."
+  },
+  {
+   "group": "menaces",
+   "id": "cendre-charognards",
+   "output": "art-source/v228-zones-vivantes/menaces/cendre-charognards.png",
+   "prompt": "Design entièrement original propre au projet « Yautja : La Longue Chasse » (aucune reprise d’un film, d’une BD, d’un jouet ou d’un jeu existant) ; pixel-art vue de dessus inclinée (3/4 haut, 60°) cohérente avec le monde ouvert V225, lumière du haut-gauche, ombre douce, fond transparent, aucun texte. Menace « Charognards des cendres » de la région « Marches de Cendre » du monde natal yautja (groupe de 3, taille de 96 à 192 px selon l’espèce). Signe annonciateur à rendre visible : « Des cris rauques au-dessus des coulées. ». 8 directions ; états : course en groupe, encerclement, morsure, fuite ; prévoir 3 variantes de taille pour la meute."
+  },
+  {
+   "group": "menaces",
+   "id": "cendre-brouteur",
+   "output": "art-source/v228-zones-vivantes/menaces/cendre-brouteur.png",
+   "prompt": "Design entièrement original propre au projet « Yautja : La Longue Chasse » (aucune reprise d’un film, d’une BD, d’un jouet ou d’un jeu existant) ; pixel-art vue de dessus inclinée (3/4 haut, 60°) cohérente avec le monde ouvert V225, lumière du haut-gauche, ombre douce, fond transparent, aucun texte. Menace « Brouteur cuirassé dominant » de la région « Marches de Cendre » du monde natal yautja (solitaire, taille de 96 à 192 px selon l’espèce). Signe annonciateur à rendre visible : « Le mâle dominant gratte le sol et baisse les cornes. ». 8 directions ; états : broute, menace (gratte le sol), charge, combat, retour à la harde."
+  },
+  {
+   "group": "menaces",
+   "id": "piliers-traqueur-1",
+   "output": "art-source/v228-zones-vivantes/menaces/piliers-traqueur-1.png",
+   "prompt": "Design entièrement original propre au projet « Yautja : La Longue Chasse » (aucune reprise d’un film, d’une BD, d’un jouet ou d’un jeu existant) ; pixel-art vue de dessus inclinée (3/4 haut, 60°) cohérente avec le monde ouvert V225, lumière du haut-gauche, ombre douce, fond transparent, aucun texte. Menace « Traqueur des piliers » de la région « Jungle des Piliers » du monde natal yautja (solitaire, taille de 96 à 192 px selon l’espèce). Signe annonciateur à rendre visible : « Une branche craque juste au-dessus. ». 8 directions ; états : caché dans le décor (silhouette à peine visible), bond d’embuscade (6 images), attaque, fuite blessée."
+  },
+  {
+   "group": "menaces",
+   "id": "piliers-traqueur-2",
+   "output": "art-source/v228-zones-vivantes/menaces/piliers-traqueur-2.png",
+   "prompt": "Design entièrement original propre au projet « Yautja : La Longue Chasse » (aucune reprise d’un film, d’une BD, d’un jouet ou d’un jeu existant) ; pixel-art vue de dessus inclinée (3/4 haut, 60°) cohérente avec le monde ouvert V225, lumière du haut-gauche, ombre douce, fond transparent, aucun texte. Menace « Traqueur des piliers » de la région « Jungle des Piliers » du monde natal yautja (solitaire, taille de 96 à 192 px selon l’espèce). Signe annonciateur à rendre visible : « Une branche craque juste au-dessus. ». 8 directions ; états : caché dans le décor (silhouette à peine visible), bond d’embuscade (6 images), attaque, fuite blessée."
+  },
+  {
+   "group": "menaces",
+   "id": "marais-carapace",
+   "output": "art-source/v228-zones-vivantes/menaces/marais-carapace.png",
+   "prompt": "Design entièrement original propre au projet « Yautja : La Longue Chasse » (aucune reprise d’un film, d’une BD, d’un jouet ou d’un jeu existant) ; pixel-art vue de dessus inclinée (3/4 haut, 60°) cohérente avec le monde ouvert V225, lumière du haut-gauche, ombre douce, fond transparent, aucun texte. Menace « Grande carapace des marais » de la région « Marais Luminescents » du monde natal yautja (solitaire, taille de 96 à 192 px selon l’espèce). Signe annonciateur à rendre visible : « Les lueurs de l’eau s’éteignent d’un coup. ». 8 directions ; états : sous l’eau (lueurs qui s’éteignent), émergence, attaque, retour sous l’eau."
+  },
+  {
+   "group": "menaces",
+   "id": "marais-sangsues",
+   "output": "art-source/v228-zones-vivantes/menaces/marais-sangsues.png",
+   "prompt": "Design entièrement original propre au projet « Yautja : La Longue Chasse » (aucune reprise d’un film, d’une BD, d’un jouet ou d’un jeu existant) ; pixel-art vue de dessus inclinée (3/4 haut, 60°) cohérente avec le monde ouvert V225, lumière du haut-gauche, ombre douce, fond transparent, aucun texte. Menace « Nuée de sangsues lumineuses » de la région « Marais Luminescents » du monde natal yautja (groupe de 4, taille de 96 à 192 px selon l’espèce). Signe annonciateur à rendre visible : « L’eau se met à briller autour de toi. ». 8 directions ; états : course en groupe, encerclement, morsure, fuite ; prévoir 3 variantes de taille pour la meute."
+  },
+  {
+   "group": "menaces",
+   "id": "orages-planeur",
+   "output": "art-source/v228-zones-vivantes/menaces/orages-planeur.png",
+   "prompt": "Design entièrement original propre au projet « Yautja : La Longue Chasse » (aucune reprise d’un film, d’une BD, d’un jouet ou d’un jeu existant) ; pixel-art vue de dessus inclinée (3/4 haut, 60°) cohérente avec le monde ouvert V225, lumière du haut-gauche, ombre douce, fond transparent, aucun texte. Menace « Planeur des crêtes » de la région « Chaîne des Orages » du monde natal yautja (groupe de 2, taille de 96 à 192 px selon l’espèce). Signe annonciateur à rendre visible : « Une ombre passe entre deux éclairs. ». 8 directions ; états : planement haut (ombre au sol seule), piqué (6 images), frappe, remontée."
+  },
+  {
+   "group": "menaces",
+   "id": "rivage-carapace",
+   "output": "art-source/v228-zones-vivantes/menaces/rivage-carapace.png",
+   "prompt": "Design entièrement original propre au projet « Yautja : La Longue Chasse » (aucune reprise d’un film, d’une BD, d’un jouet ou d’un jeu existant) ; pixel-art vue de dessus inclinée (3/4 haut, 60°) cohérente avec le monde ouvert V225, lumière du haut-gauche, ombre douce, fond transparent, aucun texte. Menace « Carapace du rivage » de la région « Côte des Léviathans » du monde natal yautja (solitaire, taille de 96 à 192 px selon l’espèce). Signe annonciateur à rendre visible : « La carapace se dresse et claque des pinces. ». 8 directions ; états : broute, menace (gratte le sol), charge, combat, retour à la harde."
+  },
+  {
+   "group": "menaces",
+   "id": "rivage-houle",
+   "output": "art-source/v228-zones-vivantes/menaces/rivage-houle.png",
+   "prompt": "Design entièrement original propre au projet « Yautja : La Longue Chasse » (aucune reprise d’un film, d’une BD, d’un jouet ou d’un jeu existant) ; pixel-art vue de dessus inclinée (3/4 haut, 60°) cohérente avec le monde ouvert V225, lumière du haut-gauche, ombre douce, fond transparent, aucun texte. Menace « Houle du léviathan » de la région « Côte des Léviathans » du monde natal yautja (solitaire, taille de 96 à 192 px selon l’espèce). Signe annonciateur à rendre visible : « La mer se retire d’un coup. ». 8 directions ; effet : la mer se retire (8 images) puis déferle (8 images), écume, zone de danger lisible."
+  },
+  {
+   "group": "menaces",
+   "id": "givre-meute",
+   "output": "art-source/v228-zones-vivantes/menaces/givre-meute.png",
+   "prompt": "Design entièrement original propre au projet « Yautja : La Longue Chasse » (aucune reprise d’un film, d’une BD, d’un jouet ou d’un jeu existant) ; pixel-art vue de dessus inclinée (3/4 haut, 60°) cohérente avec le monde ouvert V225, lumière du haut-gauche, ombre douce, fond transparent, aucun texte. Menace « Meute de pisteurs des neiges » de la région « Couronne Froide » du monde natal yautja (groupe de 3, taille de 96 à 192 px selon l’espèce). Signe annonciateur à rendre visible : « Des hurlements dans le blizzard. ». 8 directions ; états : course en groupe, encerclement, morsure, fuite ; prévoir 3 variantes de taille pour la meute."
+  },
+  {
+   "group": "menaces",
+   "id": "thermes-ver",
+   "output": "art-source/v228-zones-vivantes/menaces/thermes-ver.png",
+   "prompt": "Design entièrement original propre au projet « Yautja : La Longue Chasse » (aucune reprise d’un film, d’une BD, d’un jouet ou d’un jeu existant) ; pixel-art vue de dessus inclinée (3/4 haut, 60°) cohérente avec le monde ouvert V225, lumière du haut-gauche, ombre douce, fond transparent, aucun texte. Menace « Ver thermique » de la région « Grottes Thermiques » du monde natal yautja (solitaire, taille de 96 à 192 px selon l’espèce). Signe annonciateur à rendre visible : « Un geyser fuse hors de son rythme. ». 8 directions ; états : sous le sable (bosse qui se déplace), tremblement (sol fissuré, 4 images), jaillissement (6 images), attaque, blessé qui replonge."
+  },
+  {
+   "group": "menaces",
+   "id": "ruines-badbloods",
+   "output": "art-source/v228-zones-vivantes/menaces/ruines-badbloods.png",
+   "prompt": "Design entièrement original propre au projet « Yautja : La Longue Chasse » (aucune reprise d’un film, d’une BD, d’un jouet ou d’un jeu existant) ; pixel-art vue de dessus inclinée (3/4 haut, 60°) cohérente avec le monde ouvert V225, lumière du haut-gauche, ombre douce, fond transparent, aucun texte. Menace « Camp de Bad Bloods » de la région « Ruines de la Première Cité » du monde natal yautja (groupe de 2, taille de 96 à 192 px selon l’espèce). Signe annonciateur à rendre visible : « Des trophées volés pendent aux colonnes : un camp de renégats. ». 8 directions ; états : au camp (assis, garde), alerte, charge, combat, fuite."
+  },
+  {
+   "group": "menaces",
+   "id": "reserve-echappe",
+   "output": "art-source/v228-zones-vivantes/menaces/reserve-echappe.png",
+   "prompt": "Design entièrement original propre au projet « Yautja : La Longue Chasse » (aucune reprise d’un film, d’une BD, d’un jouet ou d’un jeu existant) ; pixel-art vue de dessus inclinée (3/4 haut, 60°) cohérente avec le monde ouvert V225, lumière du haut-gauche, ombre douce, fond transparent, aucun texte. Menace « Spécimen échappé du confinement » de la région « Réserve Interdite » du monde natal yautja (solitaire, taille de 96 à 192 px selon l’espèce). Signe annonciateur à rendre visible : « Les balises du confinement clignotent en rouge. ». 8 directions ; états : caché dans le décor (silhouette à peine visible), bond d’embuscade (6 images), attaque, fuite blessée."
+  },
+  {
+   "group": "lieux",
+   "id": "cendre-cour",
+   "output": "art-source/v228-zones-vivantes/lieux/cendre-cour.png",
+   "prompt": "Design entièrement original propre au projet « Yautja : La Longue Chasse » (aucune reprise d’un film, d’une BD, d’un jouet ou d’un jeu existant) ; pixel-art vue de dessus inclinée (3/4 haut, 60°) cohérente avec le monde ouvert V225, lumière du haut-gauche, ombre douce, fond transparent, aucun texte. Lieu « Cour des Fourneaux (Maisons des Braises) » (village) dans la région « Marches de Cendre », 384×384, architecture yautja du clan régional (pierre, os, métal patiné, bannières), lisible de loin ; feu ou abri où l’on se repose, 2 à 4 habitants en sprites séparés (repos, travail, salut). Ambiance : « Les forgerons des Braises t’offrent un abri contre la chaleur. »"
+  },
+  {
+   "group": "lieux",
+   "id": "cendre-autel",
+   "output": "art-source/v228-zones-vivantes/lieux/cendre-autel.png",
+   "prompt": "Design entièrement original propre au projet « Yautja : La Longue Chasse » (aucune reprise d’un film, d’une BD, d’un jouet ou d’un jeu existant) ; pixel-art vue de dessus inclinée (3/4 haut, 60°) cohérente avec le monde ouvert V225, lumière du haut-gauche, ombre douce, fond transparent, aucun texte. Lieu « Autel des crânes calcinés » (sanctuaire) dans la région « Marches de Cendre », 384×384, architecture yautja du clan régional (pierre, os, métal patiné, bannières), lisible de loin ; autel ou monument, lueur rituelle. Ambiance : « Des crânes noircis, chacun avec sa marque de clan. »"
+  },
+  {
+   "group": "lieux",
+   "id": "verre-citernes",
+   "output": "art-source/v228-zones-vivantes/lieux/verre-citernes.png",
+   "prompt": "Design entièrement original propre au projet « Yautja : La Longue Chasse » (aucune reprise d’un film, d’une BD, d’un jouet ou d’un jeu existant) ; pixel-art vue de dessus inclinée (3/4 haut, 60°) cohérente avec le monde ouvert V225, lumière du haut-gauche, ombre douce, fond transparent, aucun texte. Lieu « Citernes Hautes (Peuple des Citernes) » (village) dans la région « Désert de Verre », 384×384, architecture yautja du clan régional (pierre, os, métal patiné, bannières), lisible de loin ; feu ou abri où l’on se repose, 2 à 4 habitants en sprites séparés (repos, travail, salut). Ambiance : « On partage l’eau ici, jamais la route. »"
+  },
+  {
+   "group": "lieux",
+   "id": "verre-epave",
+   "output": "art-source/v228-zones-vivantes/lieux/verre-epave.png",
+   "prompt": "Design entièrement original propre au projet « Yautja : La Longue Chasse » (aucune reprise d’un film, d’une BD, d’un jouet ou d’un jeu existant) ; pixel-art vue de dessus inclinée (3/4 haut, 60°) cohérente avec le monde ouvert V225, lumière du haut-gauche, ombre douce, fond transparent, aucun texte. Lieu « Épave vitrifiée » (cache) dans la région « Désert de Verre », 384×384, architecture yautja du clan régional (pierre, os, métal patiné, bannières), lisible de loin ; objet ou épave à fouiller, version fouillée. Ambiance : « Une coque à demi fondue dans le verre : du métal récupérable. »"
+  },
+  {
+   "group": "lieux",
+   "id": "piliers-vigie",
+   "output": "art-source/v228-zones-vivantes/lieux/piliers-vigie.png",
+   "prompt": "Design entièrement original propre au projet « Yautja : La Longue Chasse » (aucune reprise d’un film, d’une BD, d’un jouet ou d’un jeu existant) ; pixel-art vue de dessus inclinée (3/4 haut, 60°) cohérente avec le monde ouvert V225, lumière du haut-gauche, ombre douce, fond transparent, aucun texte. Lieu « Couronne des Vigies » (vigie) dans la région « Jungle des Piliers », 384×384, architecture yautja du clan régional (pierre, os, métal patiné, bannières), lisible de loin ; tour ou point haut, version de nuit. Ambiance : « D’ici, on voit les piliers jusqu’aux marais. »"
+  },
+  {
+   "group": "lieux",
+   "id": "piliers-branches",
+   "output": "art-source/v228-zones-vivantes/lieux/piliers-branches.png",
+   "prompt": "Design entièrement original propre au projet « Yautja : La Longue Chasse » (aucune reprise d’un film, d’une BD, d’un jouet ou d’un jeu existant) ; pixel-art vue de dessus inclinée (3/4 haut, 60°) cohérente avec le monde ouvert V225, lumière du haut-gauche, ombre douce, fond transparent, aucun texte. Lieu « Branches Entrelacées (Gardiens des Hautes Branches) » (village) dans la région « Jungle des Piliers », 384×384, architecture yautja du clan régional (pierre, os, métal patiné, bannières), lisible de loin ; feu ou abri où l’on se repose, 2 à 4 habitants en sprites séparés (repos, travail, salut). Ambiance : « Les gardiens te laissent passer sous les ponts de lianes. »"
+  },
+  {
+   "group": "lieux",
+   "id": "marais-pilotis",
+   "output": "art-source/v228-zones-vivantes/lieux/marais-pilotis.png",
+   "prompt": "Design entièrement original propre au projet « Yautja : La Longue Chasse » (aucune reprise d’un film, d’une BD, d’un jouet ou d’un jeu existant) ; pixel-art vue de dessus inclinée (3/4 haut, 60°) cohérente avec le monde ouvert V225, lumière du haut-gauche, ombre douce, fond transparent, aucun texte. Lieu « Pilotis Calmes (Veilleurs des Eaux Calmes) » (village) dans la région « Marais Luminescents », 384×384, architecture yautja du clan régional (pierre, os, métal patiné, bannières), lisible de loin ; feu ou abri où l’on se repose, 2 à 4 habitants en sprites séparés (repos, travail, salut). Ambiance : « Les veilleurs signalent les eaux qui s’éteignent. »"
+  },
+  {
+   "group": "lieux",
+   "id": "marais-lanternes",
+   "output": "art-source/v228-zones-vivantes/lieux/marais-lanternes.png",
+   "prompt": "Design entièrement original propre au projet « Yautja : La Longue Chasse » (aucune reprise d’un film, d’une BD, d’un jouet ou d’un jeu existant) ; pixel-art vue de dessus inclinée (3/4 haut, 60°) cohérente avec le monde ouvert V225, lumière du haut-gauche, ombre douce, fond transparent, aucun texte. Lieu « Confluence des Lanternes » (sanctuaire) dans la région « Marais Luminescents », 384×384, architecture yautja du clan régional (pierre, os, métal patiné, bannières), lisible de loin ; autel ou monument, lueur rituelle. Ambiance : « Des lanternes flottent pour chaque chasseur disparu. »"
+  },
+  {
+   "group": "lieux",
+   "id": "orages-col",
+   "output": "art-source/v228-zones-vivantes/lieux/orages-col.png",
+   "prompt": "Design entièrement original propre au projet « Yautja : La Longue Chasse » (aucune reprise d’un film, d’une BD, d’un jouet ou d’un jeu existant) ; pixel-art vue de dessus inclinée (3/4 haut, 60°) cohérente avec le monde ouvert V225, lumière du haut-gauche, ombre douce, fond transparent, aucun texte. Lieu « Col des Échos (Veilleurs des Crêtes) » (village) dans la région « Chaîne des Orages », 384×384, architecture yautja du clan régional (pierre, os, métal patiné, bannières), lisible de loin ; feu ou abri où l’on se repose, 2 à 4 habitants en sprites séparés (repos, travail, salut). Ambiance : « Ici, on compte les secondes entre l’éclair et le tonnerre. »"
+  },
+  {
+   "group": "lieux",
+   "id": "orages-tour",
+   "output": "art-source/v228-zones-vivantes/lieux/orages-tour.png",
+   "prompt": "Design entièrement original propre au projet « Yautja : La Longue Chasse » (aucune reprise d’un film, d’une BD, d’un jouet ou d’un jeu existant) ; pixel-art vue de dessus inclinée (3/4 haut, 60°) cohérente avec le monde ouvert V225, lumière du haut-gauche, ombre douce, fond transparent, aucun texte. Lieu « Tours du Vent » (vigie) dans la région « Chaîne des Orages », 384×384, architecture yautja du clan régional (pierre, os, métal patiné, bannières), lisible de loin ; tour ou point haut, version de nuit. Ambiance : « Les tours captent la foudre pour les forges. »"
+  },
+  {
+   "group": "lieux",
+   "id": "rivage-jetee",
+   "output": "art-source/v228-zones-vivantes/lieux/rivage-jetee.png",
+   "prompt": "Design entièrement original propre au projet « Yautja : La Longue Chasse » (aucune reprise d’un film, d’une BD, d’un jouet ou d’un jeu existant) ; pixel-art vue de dessus inclinée (3/4 haut, 60°) cohérente avec le monde ouvert V225, lumière du haut-gauche, ombre douce, fond transparent, aucun texte. Lieu « Jetée des Ossements (Maisons du Rivage) » (village) dans la région « Côte des Léviathans », 384×384, architecture yautja du clan régional (pierre, os, métal patiné, bannières), lisible de loin ; feu ou abri où l’on se repose, 2 à 4 habitants en sprites séparés (repos, travail, salut). Ambiance : « Les os d’un léviathan servent de quai. »"
+  },
+  {
+   "group": "lieux",
+   "id": "rivage-arches",
+   "output": "art-source/v228-zones-vivantes/lieux/rivage-arches.png",
+   "prompt": "Design entièrement original propre au projet « Yautja : La Longue Chasse » (aucune reprise d’un film, d’une BD, d’un jouet ou d’un jeu existant) ; pixel-art vue de dessus inclinée (3/4 haut, 60°) cohérente avec le monde ouvert V225, lumière du haut-gauche, ombre douce, fond transparent, aucun texte. Lieu « Arches de l’Écume » (cache) dans la région « Côte des Léviathans », 384×384, architecture yautja du clan régional (pierre, os, métal patiné, bannières), lisible de loin ; objet ou épave à fouiller, version fouillée. Ambiance : « La marée a laissé une caisse arrimée. »"
+  },
+  {
+   "group": "lieux",
+   "id": "thermes-palier",
+   "output": "art-source/v228-zones-vivantes/lieux/thermes-palier.png",
+   "prompt": "Design entièrement original propre au projet « Yautja : La Longue Chasse » (aucune reprise d’un film, d’une BD, d’un jouet ou d’un jeu existant) ; pixel-art vue de dessus inclinée (3/4 haut, 60°) cohérente avec le monde ouvert V225, lumière du haut-gauche, ombre douce, fond transparent, aucun texte. Lieu « Palier des Sources (Artisans de la Roche Chaude) » (village) dans la région « Grottes Thermiques », 384×384, architecture yautja du clan régional (pierre, os, métal patiné, bannières), lisible de loin ; feu ou abri où l’on se repose, 2 à 4 habitants en sprites séparés (repos, travail, salut). Ambiance : « L’eau chaude soigne les muscles et les coques. »"
+  },
+  {
+   "group": "lieux",
+   "id": "thermes-forges",
+   "output": "art-source/v228-zones-vivantes/lieux/thermes-forges.png",
+   "prompt": "Design entièrement original propre au projet « Yautja : La Longue Chasse » (aucune reprise d’un film, d’une BD, d’un jouet ou d’un jeu existant) ; pixel-art vue de dessus inclinée (3/4 haut, 60°) cohérente avec le monde ouvert V225, lumière du haut-gauche, ombre douce, fond transparent, aucun texte. Lieu « Forges Souterraines abandonnées » (cache) dans la région « Grottes Thermiques », 384×384, architecture yautja du clan régional (pierre, os, métal patiné, bannières), lisible de loin ; objet ou épave à fouiller, version fouillée. Ambiance : « Un établi oublié, des lingots encore tièdes. »"
+  },
+  {
+   "group": "lieux",
+   "id": "givre-feux",
+   "output": "art-source/v228-zones-vivantes/lieux/givre-feux.png",
+   "prompt": "Design entièrement original propre au projet « Yautja : La Longue Chasse » (aucune reprise d’un film, d’une BD, d’un jouet ou d’un jeu existant) ; pixel-art vue de dessus inclinée (3/4 haut, 60°) cohérente avec le monde ouvert V225, lumière du haut-gauche, ombre douce, fond transparent, aucun texte. Lieu « Cercle des Feux Bas (Maisons du Givre) » (village) dans la région « Couronne Froide », 384×384, architecture yautja du clan régional (pierre, os, métal patiné, bannières), lisible de loin ; feu ou abri où l’on se repose, 2 à 4 habitants en sprites séparés (repos, travail, salut). Ambiance : « Les feux bas ne s’éteignent jamais pendant le blizzard. »"
+  },
+  {
+   "group": "lieux",
+   "id": "givre-terrasse",
+   "output": "art-source/v228-zones-vivantes/lieux/givre-terrasse.png",
+   "prompt": "Design entièrement original propre au projet « Yautja : La Longue Chasse » (aucune reprise d’un film, d’une BD, d’un jouet ou d’un jeu existant) ; pixel-art vue de dessus inclinée (3/4 haut, 60°) cohérente avec le monde ouvert V225, lumière du haut-gauche, ombre douce, fond transparent, aucun texte. Lieu « Terrasse de Glace » (sanctuaire) dans la région « Couronne Froide », 384×384, architecture yautja du clan régional (pierre, os, métal patiné, bannières), lisible de loin ; autel ou monument, lueur rituelle. Ambiance : « Les masques des anciens sont pris dans la glace. »"
+  },
+  {
+   "group": "lieux",
+   "id": "ruines-pierres",
+   "output": "art-source/v228-zones-vivantes/lieux/ruines-pierres.png",
+   "prompt": "Design entièrement original propre au projet « Yautja : La Longue Chasse » (aucune reprise d’un film, d’une BD, d’un jouet ou d’un jeu existant) ; pixel-art vue de dessus inclinée (3/4 haut, 60°) cohérente avec le monde ouvert V225, lumière du haut-gauche, ombre douce, fond transparent, aucun texte. Lieu « Pierres Levées » (sanctuaire) dans la région « Ruines de la Première Cité », 384×384, architecture yautja du clan régional (pierre, os, métal patiné, bannières), lisible de loin ; autel ou monument, lueur rituelle. Ambiance : « Les Conservateurs relèvent chaque pierre tombée. »"
+  },
+  {
+   "group": "lieux",
+   "id": "ruines-cartographes",
+   "output": "art-source/v228-zones-vivantes/lieux/ruines-cartographes.png",
+   "prompt": "Design entièrement original propre au projet « Yautja : La Longue Chasse » (aucune reprise d’un film, d’une BD, d’un jouet ou d’un jeu existant) ; pixel-art vue de dessus inclinée (3/4 haut, 60°) cohérente avec le monde ouvert V225, lumière du haut-gauche, ombre douce, fond transparent, aucun texte. Lieu « Cour des Cartographes » (village) dans la région « Ruines de la Première Cité », 384×384, architecture yautja du clan régional (pierre, os, métal patiné, bannières), lisible de loin ; feu ou abri où l’on se repose, 2 à 4 habitants en sprites séparés (repos, travail, salut). Ambiance : « On y recopie les cartes de la Première Cité. »"
+  },
+  {
+   "group": "lieux",
+   "id": "reserve-seuil",
+   "output": "art-source/v228-zones-vivantes/lieux/reserve-seuil.png",
+   "prompt": "Design entièrement original propre au projet « Yautja : La Longue Chasse » (aucune reprise d’un film, d’une BD, d’un jouet ou d’un jeu existant) ; pixel-art vue de dessus inclinée (3/4 haut, 60°) cohérente avec le monde ouvert V225, lumière du haut-gauche, ombre douce, fond transparent, aucun texte. Lieu « Seuil du Confinement » (vigie) dans la région « Réserve Interdite », 384×384, architecture yautja du clan régional (pierre, os, métal patiné, bannières), lisible de loin ; tour ou point haut, version de nuit. Ambiance : « Les Gardiens du Confinement contrôlent chaque passage. »"
+  },
+  {
+   "group": "lieux",
+   "id": "reserve-lisiere",
+   "output": "art-source/v228-zones-vivantes/lieux/reserve-lisiere.png",
+   "prompt": "Design entièrement original propre au projet « Yautja : La Longue Chasse » (aucune reprise d’un film, d’une BD, d’un jouet ou d’un jeu existant) ; pixel-art vue de dessus inclinée (3/4 haut, 60°) cohérente avec le monde ouvert V225, lumière du haut-gauche, ombre douce, fond transparent, aucun texte. Lieu « Veilles de la Lisière » (camp) dans la région « Réserve Interdite », 384×384, architecture yautja du clan régional (pierre, os, métal patiné, bannières), lisible de loin ; feu ou abri où l’on se repose, 2 à 4 habitants en sprites séparés (repos, travail, salut). Ambiance : « Un camp de gardiens, feux couverts. »"
+  },
+  {
+   "group": "voyageurs",
+   "id": "voy-convoi-braises",
+   "output": "art-source/v228-zones-vivantes/voyageurs/voy-convoi-braises.png",
+   "prompt": "Design entièrement original propre au projet « Yautja : La Longue Chasse » (aucune reprise d’un film, d’une BD, d’un jouet ou d’un jeu existant) ; pixel-art vue de dessus inclinée (3/4 haut, 60°) cohérente avec le monde ouvert V225, lumière du haut-gauche, ombre douce, fond transparent, aucun texte. Voyageurs de route « Convoi des Braises » (clan de la région « Marches de Cendre ») : 2 à 3 Yautja originaux avec leur charge ou monture de bât, 8 directions, marche, arrêt pour parler (geste), 96×96."
+  },
+  {
+   "group": "voyageurs",
+   "id": "voy-citerniers",
+   "output": "art-source/v228-zones-vivantes/voyageurs/voy-citerniers.png",
+   "prompt": "Design entièrement original propre au projet « Yautja : La Longue Chasse » (aucune reprise d’un film, d’une BD, d’un jouet ou d’un jeu existant) ; pixel-art vue de dessus inclinée (3/4 haut, 60°) cohérente avec le monde ouvert V225, lumière du haut-gauche, ombre douce, fond transparent, aucun texte. Voyageurs de route « Porteurs d’eau des Citernes » (clan de la région « Désert de Verre ») : 2 à 3 Yautja originaux avec leur charge ou monture de bât, 8 directions, marche, arrêt pour parler (geste), 96×96."
+  },
+  {
+   "group": "voyageurs",
+   "id": "voy-chasseurs-piliers",
+   "output": "art-source/v228-zones-vivantes/voyageurs/voy-chasseurs-piliers.png",
+   "prompt": "Design entièrement original propre au projet « Yautja : La Longue Chasse » (aucune reprise d’un film, d’une BD, d’un jouet ou d’un jeu existant) ; pixel-art vue de dessus inclinée (3/4 haut, 60°) cohérente avec le monde ouvert V225, lumière du haut-gauche, ombre douce, fond transparent, aucun texte. Voyageurs de route « Chasseurs des Hautes Branches » (clan de la région « Jungle des Piliers ») : 2 à 3 Yautja originaux avec leur charge ou monture de bât, 8 directions, marche, arrêt pour parler (geste), 96×96."
+  },
+  {
+   "group": "voyageurs",
+   "id": "voy-veilleurs",
+   "output": "art-source/v228-zones-vivantes/voyageurs/voy-veilleurs.png",
+   "prompt": "Design entièrement original propre au projet « Yautja : La Longue Chasse » (aucune reprise d’un film, d’une BD, d’un jouet ou d’un jeu existant) ; pixel-art vue de dessus inclinée (3/4 haut, 60°) cohérente avec le monde ouvert V225, lumière du haut-gauche, ombre douce, fond transparent, aucun texte. Voyageurs de route « Patrouille des Eaux Calmes » (clan de la région « Marais Luminescents ») : 2 à 3 Yautja originaux avec leur charge ou monture de bât, 8 directions, marche, arrêt pour parler (geste), 96×96."
+  },
+  {
+   "group": "voyageurs",
+   "id": "voy-cretes",
+   "output": "art-source/v228-zones-vivantes/voyageurs/voy-cretes.png",
+   "prompt": "Design entièrement original propre au projet « Yautja : La Longue Chasse » (aucune reprise d’un film, d’une BD, d’un jouet ou d’un jeu existant) ; pixel-art vue de dessus inclinée (3/4 haut, 60°) cohérente avec le monde ouvert V225, lumière du haut-gauche, ombre douce, fond transparent, aucun texte. Voyageurs de route « Messager des Crêtes » (clan de la région « Chaîne des Orages ») : 2 à 3 Yautja originaux avec leur charge ou monture de bât, 8 directions, marche, arrêt pour parler (geste), 96×96."
+  },
+  {
+   "group": "voyageurs",
+   "id": "voy-rivage",
+   "output": "art-source/v228-zones-vivantes/voyageurs/voy-rivage.png",
+   "prompt": "Design entièrement original propre au projet « Yautja : La Longue Chasse » (aucune reprise d’un film, d’une BD, d’un jouet ou d’un jeu existant) ; pixel-art vue de dessus inclinée (3/4 haut, 60°) cohérente avec le monde ouvert V225, lumière du haut-gauche, ombre douce, fond transparent, aucun texte. Voyageurs de route « Pêcheurs du Rivage » (clan de la région « Côte des Léviathans ») : 2 à 3 Yautja originaux avec leur charge ou monture de bât, 8 directions, marche, arrêt pour parler (geste), 96×96."
+  },
+  {
+   "group": "voyageurs",
+   "id": "voy-givre",
+   "output": "art-source/v228-zones-vivantes/voyageurs/voy-givre.png",
+   "prompt": "Design entièrement original propre au projet « Yautja : La Longue Chasse » (aucune reprise d’un film, d’une BD, d’un jouet ou d’un jeu existant) ; pixel-art vue de dessus inclinée (3/4 haut, 60°) cohérente avec le monde ouvert V225, lumière du haut-gauche, ombre douce, fond transparent, aucun texte. Voyageurs de route « Traîneau des Maisons du Givre » (clan de la région « Couronne Froide ») : 2 à 3 Yautja originaux avec leur charge ou monture de bât, 8 directions, marche, arrêt pour parler (geste), 96×96."
+  },
+  {
+   "group": "voyageurs",
+   "id": "voy-artisans",
+   "output": "art-source/v228-zones-vivantes/voyageurs/voy-artisans.png",
+   "prompt": "Design entièrement original propre au projet « Yautja : La Longue Chasse » (aucune reprise d’un film, d’une BD, d’un jouet ou d’un jeu existant) ; pixel-art vue de dessus inclinée (3/4 haut, 60°) cohérente avec le monde ouvert V225, lumière du haut-gauche, ombre douce, fond transparent, aucun texte. Voyageurs de route « Artisans de la Roche Chaude » (clan de la région « Grottes Thermiques ») : 2 à 3 Yautja originaux avec leur charge ou monture de bât, 8 directions, marche, arrêt pour parler (geste), 96×96."
+  },
+  {
+   "group": "voyageurs",
+   "id": "voy-conservateurs",
+   "output": "art-source/v228-zones-vivantes/voyageurs/voy-conservateurs.png",
+   "prompt": "Design entièrement original propre au projet « Yautja : La Longue Chasse » (aucune reprise d’un film, d’une BD, d’un jouet ou d’un jeu existant) ; pixel-art vue de dessus inclinée (3/4 haut, 60°) cohérente avec le monde ouvert V225, lumière du haut-gauche, ombre douce, fond transparent, aucun texte. Voyageurs de route « Conservateurs en tournée » (clan de la région « Ruines de la Première Cité ») : 2 à 3 Yautja originaux avec leur charge ou monture de bât, 8 directions, marche, arrêt pour parler (geste), 96×96."
+  },
+  {
+   "group": "voyageurs",
+   "id": "voy-gardiens",
+   "output": "art-source/v228-zones-vivantes/voyageurs/voy-gardiens.png",
+   "prompt": "Design entièrement original propre au projet « Yautja : La Longue Chasse » (aucune reprise d’un film, d’une BD, d’un jouet ou d’un jeu existant) ; pixel-art vue de dessus inclinée (3/4 haut, 60°) cohérente avec le monde ouvert V225, lumière du haut-gauche, ombre douce, fond transparent, aucun texte. Voyageurs de route « Relève des Gardiens du Confinement » (clan de la région « Réserve Interdite ») : 2 à 3 Yautja originaux avec leur charge ou monture de bât, 8 directions, marche, arrêt pour parler (geste), 96×96."
+  },
+  {
+   "group": "voyageurs",
+   "id": "pillards-bad-blood",
+   "output": "art-source/v228-zones-vivantes/voyageurs/pillards.png",
+   "prompt": "Design entièrement original propre au projet « Yautja : La Longue Chasse » (aucune reprise d’un film, d’une BD, d’un jouet ou d’un jeu existant) ; pixel-art vue de dessus inclinée (3/4 haut, 60°) cohérente avec le monde ouvert V225, lumière du haut-gauche, ombre douce, fond transparent, aucun texte. Pillards Bad Blood du monde natal : deux renégats yautja originaux, armures dépareillées et trophées volés, sur engins légers bricolés ; 8 directions, poursuite, abordage du convoi, chute. 128×128."
+  }
+ ]
+}

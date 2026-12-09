@@ -1,5 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
 import { qa, saves } from "./helpers/earth-okavango-fixture-v171.mjs";
 import { admittedEarthArgosFixture, earth, earthArgosCampaign, field, move, norilskOrders, prepare } from "./helpers/earth-argos-fixture.mjs";
 
@@ -35,23 +37,59 @@ function breakGuard(campaign) {
   assert.equal(visit(campaign).active.view.hunt.phase, "decision");
 }
 
-test("The staged Norilsk duel only grants Mira's genuine trophy at extraction", () => {
+test("Killing the disarmed Mira keeps an explicitly contested item, only after extraction", () => {
   const campaign = openDuel({ admitted: true });
   denied(campaign, duel("harvest"));
   denied(campaign, duel("spare"));
   denied(campaign, field({ kind: "interact", choice: "conclure" }));
   denied(campaign, extract);
   breakGuard(campaign);
+  const hunt = register.earthFieldContract(id, true).hunt;
+  const decision = visit(campaign).active.view.hunt;
+  const panel = qa.render("app/game/EarthFieldHuntPanel.tsx", { hunt, state: decision, hasBiomask: true, blocked: false });
+  assert.match(panel, /Tuer après désarmement/);
+  assert.match(panel, /Mira tombe à genoux, lâche son couteau et ouvre les mains/);
+  assert.match(panel, /data-earth-duel-surrendered="T-CT-19A"/);
+  assert.match(panel, /data-earth-hunt-recording="biomask"/);
+  assert.doesNotMatch(panel, /T-CT-19A\/idle\.webp|Conclure le duel loyal/);
+  for (const biomaskId of [campaign.save.appearance.biomaskId ?? "jungle", null]) {
+    const scene = qa.render("app/game/EarthFieldPanel.tsx", {
+      contract: register.earthFieldContract(id, true), view: visit(campaign).active.view,
+      appearance: { ...campaign.save.appearance, biomaskId }, loadout: campaign.save.loadout, blocked: false,
+    });
+    if (biomaskId) {
+      assert.match(scene, /data-earth-hunt-recording="biomask"/);
+      assert.match(scene, /data-earth-duel-biomask="true"/);
+      assert.match(scene, /Ton biomasque enregistre la scène/);
+    } else {
+      assert.match(scene, /data-earth-hunt-recording="none"/);
+      assert.match(scene, /aucun enregistrement de la scène n’est produit/);
+      assert.doesNotMatch(scene, /Ton biomasque enregistre|masque conserve|masque consigne|data-earth-duel-biomask/);
+    }
+  }
   assert.deepEqual(trophies(campaign), []);
-  campaign.apply(duel("finish"), duel("identify"), duel("harvest"));
+  campaign.apply(duel("finish"));
+  assert.match(visit(campaign).active.view.hunt.lastEvent, /après son désarmement/);
+  assert.doesNotMatch(visit(campaign).active.view.hunt.lastEvent, /combat loyal|masque|enregistr/);
+  campaign.apply(duel("identify"), duel("harvest"));
   assert.deepEqual(trophies(campaign), []);
   denied(campaign, prepare("T-CT-20A"));
   campaign.apply(move("right"), extract);
   const archived = visit(campaign).archives[id];
   assert.equal(archived.choices["issue-duel"], "conclure");
   assert.deepEqual(trophies(campaign), [{
-    id, sourceId: id, region: "Norilsk", target: "Mira Varga-Echeverría", title: "Insigne de Mira Varga-Echeverría",
+    id, sourceId: id, region: "Norilsk", target: "Mira Varga-Echeverría", title: "Insigne de Mira Varga-Echeverría", contested: true,
   }]);
+  const { EarthFieldArchive } = qa.load("app/game/EarthFieldPanel.tsx");
+  const { EarthFieldTrophyCollection } = qa.load("app/game/EarthFieldHuntPanel.tsx");
+  for (const html of [
+    renderToStaticMarkup(createElement(EarthFieldArchive, { contract: register.earthFieldContract(id, true), view: archived })),
+    renderToStaticMarkup(createElement(EarthFieldTrophyCollection, { journal: visit(campaign) })),
+  ]) {
+    assert.match(html, /data-earth-field-contested-trophy="T-CT-19A"/);
+    assert.match(html, /Mise à mort après désarmement/);
+    assert.doesNotMatch(html, /combat loyal|prise à présenter|après désarmement consignée|confisqu/);
+  }
   denied(campaign, prepare(id));
   denied(campaign, prepare("T-CT-20A"));
   assert.equal(earth.inspectEarthOkavangoV171({ ...campaign.state, version: 8 }, campaign.owner).status, "invalid");

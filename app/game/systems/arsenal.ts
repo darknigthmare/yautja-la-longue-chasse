@@ -15,6 +15,10 @@ import type {
   UpgradeLevel,
   WeaponId,
 } from "../types";
+import { isFieldGadgetV1, stepFieldGadgetsV1,
+  type FieldGadgetContextV1, type FieldGadgetsStateV1, type FieldGadgetEventV1 } from "./fieldGadgetsV1";
+import { isHuntDeviceRecoveryLedgerV276, cloneHuntDeviceRecoveryLedgerV276,
+  type HuntDeviceRecoveryReceiptV276 } from "./huntDeviceRecoveryV276";
 
 /**
  * Runtime autonome de l'arsenal.
@@ -39,6 +43,8 @@ const GEAR_COOLDOWN_SECONDS: Readonly<Record<GearId, number>> = {
   "audio-decoy": 3,
   netgun: 2.5,
   snare: 2,
+  "wolf-trace-syringe": 2.5,
+  "wolf-cleaner": 3,
 };
 
 const GEAR_EFFECT_KIND: Readonly<Record<GearId, GearEffectKind>> = {
@@ -46,6 +52,8 @@ const GEAR_EFFECT_KIND: Readonly<Record<GearId, GearEffectKind>> = {
   "audio-decoy": "lure",
   netgun: "restrain",
   snare: "trap",
+  "wolf-trace-syringe": "trace-sample",
+  "wolf-cleaner": "cleanup",
 };
 
 function clamp(value: number, minimum: number, maximum: number): number {
@@ -185,6 +193,7 @@ export function effectiveWeaponStats(
     ammo:
       definition.ammo === null
         ? null
+        : weaponId === "laser-mine" ? 5
         : definition.ammo + (resolvedLevel === 2 ? 2 : resolvedLevel),
   };
 }
@@ -258,10 +267,10 @@ export function effectiveGearStats(
       ),
     ),
     durationSeconds: stableNumber(
-      definition.durationSeconds * (1 + resolvedLevel * 0.15),
+      definition.durationSeconds * (isFieldGadgetV1(gearId) ? 1 : 1 + resolvedLevel * 0.15),
     ),
     rangePx: stableNumber(
-      definition.rangePx *
+      isFieldGadgetV1(gearId) ? definition.rangePx : definition.rangePx *
         (1 + resolvedLevel * 0.1) *
         difficulty.gearAssistMultiplier,
     ),
@@ -474,7 +483,7 @@ export interface ArsenalPoint {
   y: number;
 }
 
-export type GearEffectKind = "reveal" | "lure" | "restrain" | "trap";
+export type GearEffectKind = "reveal" | "lure" | "restrain" | "trap" | "trace-sample" | "cleanup";
 
 export interface GearRuntimeSlot {
   slotIndex: 0 | 1;
@@ -509,6 +518,8 @@ export interface ArsenalRuntimeState {
   sequence: number;
   slots: [GearRuntimeSlot, GearRuntimeSlot];
   activeEffects: GearEffectEvent[];
+  /** Paid, unused devices physically recovered during this hunt. */
+  recoveredDevicesV276?: HuntDeviceRecoveryReceiptV276[];
 }
 
 export interface ArsenalRuntimeConfiguration {
@@ -722,6 +733,29 @@ export function useGearSlot(
   };
 }
 
+/** Commits the contact action and its existing arsenal charge together.
+ * Begin the action with commandFieldGadgetV1 before calling useGearSlot: field
+ * tools are not projectiles or traps. A cancelled operation costs no charge. */
+const commitFieldGearSlotV1 = useGearSlot; // Pure inventory action; not a React hook.
+export function stepArsenalFieldGadgetsV1(
+  arsenal: ArsenalRuntimeState,
+  fieldGadgets: FieldGadgetsStateV1,
+  context: Omit<FieldGadgetContextV1, "slots">,
+): { arsenal: ArsenalRuntimeState; fieldGadgets: FieldGadgetsStateV1; events: FieldGadgetEventV1[]; message: string } {
+  const step = stepFieldGadgetsV1(fieldGadgets, { ...context, slots: arsenal.slots });
+  if (!step.consumption) return { arsenal, fieldGadgets: step.state, events: step.events, message: step.message };
+  const { slotIndex, gadgetId, targetId, target } = step.consumption;
+  if (arsenal.slots[slotIndex]?.gearId !== gadgetId) return { arsenal,
+    fieldGadgets: { ...fieldGadgets, operation: null }, events: [], message: "Le gadget a changé ; manipulation annulée." };
+  const used = commitFieldGearSlotV1(arsenal, slotIndex, { origin: context.actor, aim: target, targetId });
+  if (!used.ok) return { arsenal, fieldGadgets: { ...fieldGadgets, operation: null }, events: [],
+    message: "Le gadget n’est plus disponible ; manipulation annulée." };
+  // Contact actions have their own operation/profile state. No generic active
+  // effect may revive a reveal or a trap when the checkpoint is reloaded.
+  return { arsenal: { ...used.state, activeEffects: used.state.activeEffects.filter(effect => effect.id !== used.event.id) },
+    fieldGadgets: step.state, events: step.events, message: step.message };
+}
+
 export function tickArsenalRuntime(
   state: ArsenalRuntimeState,
   deltaSeconds: number,
@@ -880,6 +914,9 @@ export function normalizeArsenalRuntime(
     ...fallback,
     elapsedSeconds,
     sequence: nonNegativeInteger(value.sequence),
+    ...(value.recoveredDevicesV276 !== undefined && isHuntDeviceRecoveryLedgerV276(
+      value.recoveredDevicesV276, nonNegativeInteger(value.sequence), Number.MAX_SAFE_INTEGER)
+      ? { recoveredDevicesV276: cloneHuntDeviceRecoveryLedgerV276(value.recoveredDevicesV276) } : {}),
     slots: [
       normalizeSlot(sourceSlots[0], fallback.slots[0], fallback.difficultyId),
       normalizeSlot(sourceSlots[1], fallback.slots[1], fallback.difficultyId),

@@ -1,0 +1,20 @@
+{
+  "name": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0",
+  "version": "0.5.0",
+  "fileCount": 412,
+  "bytes": 17303546,
+  "content": {
+    "campaigns": 2,
+    "chapters": 26,
+    "zones": 181,
+    "codex": 100,
+    "achievements": 44,
+    "gallery": 66,
+    "challenges": 78,
+    "tacticalObjectives": 52,
+    "trials": 10,
+    "assets": 183,
+    "screenshots": 11,
+    "browserQa": "107/107"
+  }
+}

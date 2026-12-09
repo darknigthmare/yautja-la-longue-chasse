@@ -1,7 +1,9 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
-import { YOUTH_ART_MANIFEST } from "./youthArtManifest";
+import { medicompPhase } from "./campaignInstrumentsV210";
+import { trainingYouthArtV214 } from "./trainingActorArtV214";
+import type { TrainingArchetypeKeyV214 } from "./trainingArchetypesV214";
 import { drawYouthScene, drawYouthDemonstration, getYouthDemonstration, loadYouthArt, youthActorPose, youthActorSupport, type YouthArtBank } from "./youthTrainingRendering";
 import { youthActionUnavailableReason, youthGamepadHelp } from "./youthTrainingHelp";
 import { controlActionShortcut } from "./controlBindingLabels";
@@ -17,6 +19,7 @@ import { isYouthPatrolPhase, YOUTH_PATROL_HOLD_TICKS, youthPatrolAssessment } fr
 import YautjaTranslationV67 from "./YautjaTranslationV67";
 
 export interface YouthTrainingScreenProps {
+  trainingKey?: TrainingArchetypeKeyV214;
   checkpoint?: unknown; bindings: ControlBindings; reducedMotion?: boolean; soundEnabled?: boolean;
   masterVolume?: number; effectsVolume?: number; persistenceError?: string | null; externallyPaused?: boolean;
   onCheckpoint(state: YouthState): boolean;
@@ -93,10 +96,10 @@ export default function YouthTrainingScreen(props: YouthTrainingScreenProps) {
   useEffect(() => { audioRef.current?.setMix({ master: props.masterVolume ?? 1, effects: props.effectsVolume ?? 1, music: 0, muted: props.soundEnabled === false || effectivePaused }); }, [props.masterVolume, props.effectsVolume, props.soundEnabled, effectivePaused]);
   useEffect(() => {
     let active = true;
-    loadYouthArt(YOUTH_ART_MANIFEST).then(result => { if (active) { setBank(result); setArtError(""); requestAnimationFrame(() => { if (mountedRef.current && !pausedRef.current && !latestRef.current.externallyPaused) canvasRef.current?.focus(); }); } })
+    loadYouthArt(trainingYouthArtV214(props.trainingKey)).then(result => { if (active) { setBank(result); setArtError(""); requestAnimationFrame(() => { if (mountedRef.current && !pausedRef.current && !latestRef.current.externallyPaused) canvasRef.current?.focus(); }); } })
       .catch(error => { if (active) { setBank(null); setArtError(error instanceof Error ? error.message : "Les images de la formation sont indisponibles."); } });
     return () => { active = false; };
-  }, [loadAttempt]);
+  }, [loadAttempt, props.trainingKey]);
   useEffect(() => { if (effectivePaused) { clearInput(); if (!props.externallyPaused) panelRef.current?.querySelector<HTMLButtonElement>("button:not(:disabled)")?.focus(); } }, [effectivePaused, props.externallyPaused, clearInput]);
   useEffect(() => { if (!props.externallyPaused) return; const frame = requestAnimationFrame(() => { clearInput(); if (!pendingRef.current) checkpoint(); }); return () => cancelAnimationFrame(frame); }, [props.externallyPaused, clearInput, checkpoint]);
   useEffect(() => {
@@ -231,6 +234,10 @@ export default function YouthTrainingScreen(props: YouthTrainingScreenProps) {
         </>}
       </aside> : null}
       {state.phase === "barracks" && !workshopActive && state.medicompV172 && !effectivePaused && <aside className={styles.fieldNotes} aria-label="Medicomp d’exercice" data-youth-medicomp-status>
+        <div className={styles.medicompPhase} data-medicomp-phase={state.medicompV172.stage}>
+          <img src={medicompPhase[state.medicompV172.stage][1]} width="30" height="30" alt="" />
+          <span>{medicompPhase[state.medicompV172.stage][0]}</span>
+        </div>
         <strong>Charges restantes · {youthMedicompCharges(state.medicompV172)} / 3</strong>
         <progress max={YOUTH_MEDICOMP.duration} value={state.medicompV172.treatedTicks} aria-label="Soin de la plaie d’exercice" />
         {state.medicompV172.route !== "unchecked" && <p>{state.medicompV172.route === "prepared" ? "Sortie préparée avant le soin." : "Sortie vérifiée pendant l’alerte."}</p>}

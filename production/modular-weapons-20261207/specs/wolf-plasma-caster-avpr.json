@@ -1,0 +1,100 @@
+{
+  "id": "wolf-plasma-caster-avpr",
+  "label": "Wolf — plasmacaster articulé",
+  "family": "plasma-caster",
+  "character": "Wolf",
+  "binding": "plasma-caster",
+  "source": "production/modular-weapons-20261207/generated/wolf-plasma-caster-avpr.png",
+  "sourceUrls": [
+    "https://www.sideshow.com/collectibles/aliens-vs-predator-requiem-wolf-predator-heavy-weaponry-hot-toys-903149/",
+    "https://toyhaven.blogspot.com/2017/09/hot-toys-aliens-vs-predator-requiem.html"
+  ],
+  "pivot": {
+    "x": 530,
+    "y": 950
+  },
+  "registration": {
+    "anchor": "shoulder-cannon",
+    "rigPivot": {
+      "x": 151,
+      "y": 32
+    },
+    "longSideRigPx": 100,
+    "rotationDegrees": 0,
+    "status": "working-placement"
+  },
+  "note": "Pièces visibles extraites sans redimensionnement du même master. Reprojection orthographique dérivée des références photographiques ; dimensions absolues et faces cachées non certifiées.",
+  "includesMount": true,
+  "muzzle": {
+    "x": 1225,
+    "y": 237
+  },
+  "parts": [
+    {
+      "id": "mount-base",
+      "label": "Fixation d’épaule",
+      "pivot": {
+        "x": 530,
+        "y": 950
+      },
+      "region": {
+        "type": "remainder"
+      },
+      "joint": {
+        "type": "fixed"
+      },
+      "role": "mount",
+      "z": 0
+    },
+    {
+      "id": "support-arm",
+      "label": "Bras articulé et liaison visible",
+      "parentId": "mount-base",
+      "pivot": {
+        "x": 465,
+        "y": 845
+      },
+      "region": {
+        "type": "rect",
+        "x": 0,
+        "y": 379,
+        "width": 1536,
+        "height": 514
+      },
+      "joint": {
+        "type": "hinge",
+        "closedDegrees": -14,
+        "openDegrees": 0,
+        "minimum": -14,
+        "maximum": 0
+      },
+      "role": "mount",
+      "z": 1
+    },
+    {
+      "id": "cannon",
+      "label": "Canon et chape supérieure",
+      "parentId": "support-arm",
+      "pivot": {
+        "x": 607,
+        "y": 448
+      },
+      "region": {
+        "type": "rect",
+        "x": 0,
+        "y": 0,
+        "width": 1536,
+        "height": 379
+      },
+      "joint": {
+        "type": "hinge",
+        "closedDegrees": -12,
+        "openDegrees": 0,
+        "minimum": -12,
+        "maximum": 10
+      },
+      "role": "barrel",
+      "z": 2
+    }
+  ]
+}

@@ -25,18 +25,28 @@ const ast = ts.createSourceFile("HuntCanvas.tsx", source, ts.ScriptTarget.Latest
  * Their source and validation are bundled unchanged; no eligibility stub is used. */
 const nativeBundle = await build({ stdin: {
   contents: `${source.replace("export default function HuntCanvas", "function HuntCanvas")}
-export {huntFieldLoadV112,discoveryActorsV112,riteSourceLabelV77,riteRuntimeOptionsV112,routeCorpseRiteGamepadV112,makeGameState};
+export {huntFieldLoadV112,discoveryActorsV112,riteSourceLabelV77,riteRuntimeOptionsV112,routeCorpseRiteGamepadV112,makeGameState,stepGame};
+export {huntRetreatCheckpointValidV1} from "./systems/huntRetreatV1";
 export {restoredHoundFieldV147,updateHoundV147};
 export {restoreHoundMarkV147} from "./systems/huntingHoundsV147";
 export {cloneHuntInsertion,restoreHuntInsertion,samePlanetInsertion,insertionCheckpointConsistent,updateHuntInsertionCompanions,updateHuntPodRecovery};
+export {fieldSupplyCheckpointMatchesV3,huntSupportCheckpointMatchesV2};
+export {isValidSerializedWeaponBleed,updateWeaponBleeding};
+export {isValidSerializedWeaponAmmoV275,isValidSerializedWeaponBurnV275,isValidSerializedNetCaptureV275};
+export {isValidSerializedLaserMineNetwork,updateLaserMines,recoverPlayerLaserMine};
+export {cloneLaserMineNetwork} from "./systems/laserMineNetwork";
 export {defaultSave} from "./save";
-export {MISSION_BY_ID} from "./data";
+export {MISSION_BY_ID,DIFFICULTY_BY_ID,GEAR_BY_ID} from "./data";
+export {createArsenalRuntime,effectiveGearStats} from "./systems/arsenal";
 export {ACHERON_VACUUM_MISSION} from "./systems/acheronVacuum";
 export * from "./systems/canopyTraversalV112";
 export * from "./systems/fieldStashV112";
 export * from "./systems/corpseDiscoveryV112";
 export * from "./systems/huntRitesRuntimeV77";
 export * from "./systems/carcassSupportsV112";
+export * from "./systems/mimicryProgramV275";
+export * from "./systems/mimicryTrapsV275";
+export * from "./systems/motionDetectorV275";
 `,
   resolveDir:fileURLToPath(new URL("../app/game/",import.meta.url)),loader:"tsx",
 },bundle:true,write:false,format:"cjs",platform:"node",jsx:"automatic",
@@ -66,10 +76,16 @@ const plain = value => JSON.parse(JSON.stringify(value));
 const missionId = "jungle-vey";
 const rooms = world.worldScreensFor(missionId).screens;
 function fixture() {
+  const campaign = nativeHelpers.defaultSave("2026-10-28T00:00:00.000Z");
   const player = Object.fromEntries(["previousY", "velocityX", "velocityY", "medicomps", "activeWeaponSlot", "aimAngle", "gauntletOpen", "bladeExtension", "attackFlash", "invulnerability", "meleeCooldown", "weaponCooldown", "weaponChargeSeconds", "scanCooldown", "healCooldown"].map(key => [key, 0]));
   Object.assign(player, { x: rooms[2].startX + 100, y: 400, width: 72, height: 116, health: 80, maxHealth: 100, stamina: 80, maxStamina: 100, energy: 50, maxEnergy: 100, facing: 1, grounded: true, cloaked: false, maskOn: true, aiming: false, climbing: false, aimPoint: { x: 100, y: 100 }, weaponAmmo: [6, -1], dreadAngles: [], dreadVelocities: [] });
   const state = Object.fromEntries(["ecologySpawnIndex", "honor", "kills", "scans", "supportKills", "damageTaken", "trophyExtraction", "nextProjectileId", "nextSignalId"].map(key => [key, 0]));
-  Object.assign(state, { phase: "tracking", elapsed: 120, cameraX: 0, cameraY: 0, player, visitedScreenIds: [rooms[0].id, rooms[2].id], world: { width: 8400, missionId }, nextCheckpointIndex: 1, bossVulnerabilityMultiplier: 1, bossThermalVisibility: 1, boss: { x: 7400, y: 400, width: 120, height: 150, health: 300, maxHealth: 300, alive: true, active: false }, bossMechanics: { missionId }, aiBrains: {}, mud: {}, arsenal: { slots: [{}, {}], activeEffects: [] }, trophyRitual: null, trophyClaim: null, trophyVictory: null, dropShip: null });
+  Object.assign(state, { phase: "tracking", elapsed: 120, cameraX: 0, cameraY: 0, player, visitedScreenIds: [rooms[0].id, rooms[2].id], world: { width: 8400, missionId }, nextCheckpointIndex: 1, bossVulnerabilityMultiplier: 1, bossThermalVisibility: 1, boss: { x: 7400, y: 400, width: 120, height: 150, health: 300, maxHealth: 300, alive: true, active: false }, bossMechanics: { missionId }, aiBrains: {}, mud: {},
+    arsenal: nativeHelpers.createArsenalRuntime({ loadout: campaign.loadout, inventory: campaign.inventory, difficultyId: "hunter" }),
+    mimicryProgramV275: nativeHelpers.cloneMimicryProgramV275(nativeHelpers.DEFAULT_MIMICRY_PROGRAM_V275),
+    mimicryAvailableClipIdsV275: nativeHelpers.availableMimicryClipsV275([]).map(clip => clip.id),
+    motionSensorsV275: [], motionRevealsV275: {}, mimicryAudioEventsV275: [], mimicryCaptionV275: null,
+    trophyRitual: null, trophyClaim: null, trophyVictory: null, dropShip: null });
   for (const key of ["enemies", "projectiles", "scentNodes", "noiseEvents", "tracks", "scanNodes", "recoveryNodes", "purgeConsoleNodes", "regularTrophyDrops", "honorEvents", "traps"]) state[key] = [];
   for (const key of ["spawnedWaves", "completedObjectives", "brokenPillarIds"]) state[key] = new Set();
   for (const key of ["secondWindUsed", "energyWeaponsLocked", "bossHitPillar", "playerUsedRangedWeapon", "playerUsedEnergyWeapon", "trophyExtracting", "trophyCarried", "rangedBossViolation"]) state[key] = false;
@@ -130,21 +146,25 @@ test("retry preserves knowledge found after the checkpoint without revealing ski
 });
 
 test("a newly entered sector is discovered before the checkpoint on the same simulation frame", () => {
-  // The new controller route uses the real rites/world contracts; seed this
-  // ordering probe from the actual actor factory rather than a legacy payload.
+  // Place the native hunter just before a sector/checkpoint boundary. The real
+  // input, movement, discovery and checkpoint code must cross it in one frame.
   const save=nativeHelpers.defaultSave("2026-10-28T00:00:00.000Z"),mission=nativeHelpers.MISSION_BY_ID[missionId];
   const state=nativeHelpers.makeGameState(mission,save.loadout,save.inventory,"hunter",save.appearance,false,false,"sector-order",save.exploration);
-  state.enemies=[];state.elapsed = 1; state.player.x = 100; state.visitedScreenIds = [rooms[0].id]; state.worldScreenId = rooms[0].id;
-  Object.assign(state, { paused: false, messageTimer: 0, scanPulse: 0, screenShake: 0, cameraX: 0, cameraY: 0 });
-  const captures = [];
-  const noOp = () => {};
-  const { stepGame } = runtime(["stepGame"], { ...environment, pollGamepad: () => null, consume: () => false, tickArsenalRuntime: value => value,
-    updateRevealEffects: noOp, updatePlayer: game => { game.player.x = rooms[1].startX + 20; }, updateHuntTraps: noOp, updateHuntSignals: noOp, updateRegularEnemy: noOp, updateBoss: noOp, updateProjectiles: noOp, updateGoreParticles: noOp, updateHuntRitesV77: noOp, updateObjectiveFlow: noOp, announce: noOp,
-    updateMissionCheckpoint: game => captures.push(api.captureCheckpoint(game)),
-  });
-  const input={keyboardHeld:new Set(),touchHeld:new Set(),gamepadHeld:new Set(),pressed:new Set(),gamepadDialogActions:[]};
-  stepGame(state, { id: missionId }, {}, {}, {}, "hunter", input, 1 / 60, noOp);
-  assert.deepEqual(plain(captures[0].visitedScreenIds), [rooms[0].id, rooms[1].id]);
+  const boundary=rooms[1].startX;
+  state.enemies=[];
+  state.visitedScreenIds=[rooms[0].id];state.worldScreenId=rooms[0].id;
+  state.checkpointPositions=[boundary];state.nextCheckpointIndex=0;state.lastCheckpoint=null;
+  Object.assign(state.player,{x:boundary-state.player.width/2-1,y:state.world.floorY-state.player.height,
+    previousY:state.world.floorY-state.player.height,velocityX:0,velocityY:0,grounded:true});
+  const input={keyboardHeld:new Set(["right"]),touchHeld:new Set(),gamepadHeld:new Set(),pressed:new Set(),
+    previousGamepadButtons:[],activeGamepadIndex:null,gamepadNeedsNeutral:true,gamepadDialogActions:[]};
+  nativeHelpers.stepGame(state,mission,save.loadout,save.inventory,save.appearance,"hunter",input,1/60,
+    ()=>assert.fail("Crossing a sector cannot finish the hunt."));
+  assert.ok(state.player.x+state.player.width/2>=boundary,"Native movement crosses the room boundary.");
+  assert.equal(state.elapsed,1/60);
+  assert.equal(state.nextCheckpointIndex,1,"The same native frame records its checkpoint.");
+  assert.ok(state.lastCheckpoint);
+  assert.deepEqual(plain(state.lastCheckpoint.visitedScreenIds),[rooms[0].id,rooms[1].id]);
 });
 
 test("checksum-valid but malformed combat snapshots are rejected before restoration", () => {
@@ -158,6 +178,7 @@ test("checksum-valid but malformed combat snapshots are rejected before restorat
     value => { value.projectiles = [{ x: 0, y: 0, velocityX: 1, velocityY: 0, radius: -2, damage: 1, life: 1, coverGraceSeconds: 0, hostile: true }]; },
     value => { value.tracks = [null]; },
     value => { value.visitedScreenIds = [123]; },
+    value => { value.retreatRequestedV1 = "true"; },
   ];
   for (const change of changes) {
     const checkpoint = api.captureCheckpoint(fixture(), "resume"); change(checkpoint);

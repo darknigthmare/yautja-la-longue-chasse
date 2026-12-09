@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-12-09",
+  "status": "TARGETED_RENDER_ORCHESTRATION_PASS",
+  "productionSourceCommit": "1db12c046776c653ea6c431b53e362de84555e46",
+  "productionSourceTree": "591f197b2b9ce6c9a75ae5cb7e59371bc6e3e118",
+  "productionSourceIdenticalTo": "45568dbefd633b69b86dc290e1411f4ad8187819",
+  "localAddition": "tests/isles-shadow-reuse-v274.test.mjs",
+  "scope": "Execute the actual final render block extracted by TypeScript AST, with real Three Group/Mesh visible traversal and an observing GPU-renderer fixture. Also rerun the existing full scene material/vision fixture. No mirrored shadow-pass algorithm, production modification, browser, WebGL pixel comparison or performance claim.",
+  "sourceFingerprints": [
+    {
+      "path": "app/game/isles/islesSceneV1.ts",
+      "bytes": 87400,
+      "sha256": "dbe74df8c4b1aec222c7c5498ff47ad139ef1e0dcaaf033979989626dff865d6",
+      "gitBlob": "5f41774bbf83f3d97da4b9f12e0a3026a4e0f354"
+    },
+    {
+      "path": "tests/isles-shadow-reuse-v274.test.mjs",
+      "bytes": 8518,
+      "sha256": "8cd71a21e671056a2f6e29677e095318e9c1ab85c3cc647113c3dac6d7f5304e",
+      "gitBlob": "90387e5fa81b028a8769cb45ff05efd20931bca2"
+    },
+    {
+      "path": "tests/isles-vision-render-v272.test.mjs",
+      "bytes": 8561,
+      "sha256": "3d369c5f083c64f814257da2c31f5caef14a145b41309ac5f7e25093ce864cab",
+      "gitBlob": "0ec9e14615224db538db5ad354d67882f969f5fd"
+    }
+  ],
+  "runtime": {
+    "node": "v24.22.3",
+    "typescript": "5.9.3",
+    "esbuild": "0.28.1",
+    "three": "0.186.1"
+  },
+  "verification": {
+    "command": [
+      "node",
+      "--max-old-space-size=384",
+      "--test",
+      "--test-isolation=none",
+      "--test-concurrency=1",
+      "tests/isles-shadow-reuse-v274.test.mjs",
+      "tests/isles-vision-render-v272.test.mjs"
+    ],
+    "exitCode": 0,
+    "tests": 12,
+    "passed": 12,
+    "failed": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "newTests": 7,
+    "existingTestsRerun": 5,
+    "durationMs": 1504.884368,
+    "log": {
+      "path": "tests.log",
+      "bytes": 1498,
+      "sha256": "741b0711fc0be977f5d7119129fa049fe2f0b78ccfa7d3303e90845c1e770fbd",
+      "copiedWithoutRewrite": true
+    }
+  },
+  "lint": {
+    "command": [
+      "node",
+      "--max-old-space-size=384",
+      "node_modules/eslint/bin/eslint.js",
+      "tests/isles-shadow-reuse-v274.test.mjs"
+    ],
+    "exitCode": 0,
+    "log": {
+      "path": "eslint.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "cases": [
+    "No visible caster: background call uses prior automatic-shadow policy; final call suppresses its redundant automatic update. Hidden caster descendants do not invalidate this condition.",
+    "A visible shadow-casting Mesh preserves ordinary automatic updates in both render calls.",
+    "An initially false autoUpdate policy stays false, including when needsUpdate is true.",
+    "The block never assigns needsUpdate; an explicit request remains visible to the renderer. The next image starts with the restored original automatic-shadow policy.",
+    "A background-pass exception propagates, with default framebuffer, all native visibility, background sampler and initial autoUpdate restored.",
+    "A final-pass exception propagates with the same restoration, for initial autoUpdate true and false.",
+    "No cloak, hidden actor, absent native plane and all three spectral modes retain the single final pass.",
+    "Existing scene regressions preserve marker/vehicle spectra, authored colors, terrain/vegetation signatures and the native compositor boundary."
+  ],
+  "priorEvidence": {
+    "path": "../v273-v277-review/verification.json",
+    "sourceCommit": "94bd52a57dbb571f6382a68923d9041c64fff967",
+    "tests": 69,
+    "note": "The 69 earlier results remain attached to V273/V277. This new pass contains seven new tests and five existing tests rerun against V274; do not sum overlapping executions as distinct coverage."
+  },
+  "limits": [
+    "The renderer fixture records actual call order and flags but does not calculate GPU shadows or establish a frame-time improvement.",
+    "The extracted block begins at real refracting-group selection; the rest of the full scene is exercised only by the existing five controlled-renderer tests.",
+    "No full HuntCanvas/browser/campaign/build or human artistic qualification is inferred.",
+    "The new test was a local addition at execution; its exact bytes and blob identity are recorded for the later integration commit.",
+    "No historical runtime receipt was changed and no inventory was admitted by these tests."
+  ]
+}

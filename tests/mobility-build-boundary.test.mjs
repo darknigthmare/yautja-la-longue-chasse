@@ -33,6 +33,6 @@ test('dev mobility presents a campaign-only notice, no shop and no writes',()=>{
  const failWrite=()=>{writes++;throw Error('No writes allowed in read-only mobility notice');};
  const html=qa.render('app/dev/services.tsx',{service:'mobility',save,progression:{},host:'Forges /dev',onSave:failWrite,onProgressionChange:failWrite,onNotify:()=>{},onClose:()=>{},onService:()=>{},onTravel:()=>{}});
  assert.match(html,/data-dev-mobility-readonly/);assert.match(html,/ne crée aucun véhicule/);
- assert.doesNotMatch(html,/data-mobility-garage|data-mobility-yard|Confirmer l’achat|Prendre le Grav-Sled/);
+ assert.doesNotMatch(html,/data-mobility-garage|data-mobility-yard|Confirmer l’achat|Confirmer l’échange|Prendre le Grav-Sled/);
  assert.equal(writes,0);assert.equal(JSON.stringify(save),before);
 });

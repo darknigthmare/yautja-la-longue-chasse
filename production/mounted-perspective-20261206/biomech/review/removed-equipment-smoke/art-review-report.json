@@ -1,0 +1,75 @@
+{
+  "status": "PASS",
+  "scope": "Art review only: one idle frame, same-camera original/profile A/B and removal of chest, belt and both shoulders. No complete animation or fallback suite is claimed.",
+  "sourceFixture": "tests/browser/mounted-body-profiles.fixture.tsx",
+  "driver": "Transient initial/removal slice of scripts/qa-mounted-body-profiles.mjs, without editing that script or runtime files",
+  "captures": [
+    "biomech-idle-right-cannon-before-after.png",
+    "biomech-removed-equipment-before-after.png"
+  ],
+  "checks": [
+    {
+      "name": "Art-review only: complete profile and four removed equipment slots captured",
+      "status": "PASS"
+    }
+  ],
+  "consoleErrors": [],
+  "missingAssets": [],
+  "sourceHashes": {
+    "app/game/MountedHunterPreview.tsx": "4260ab99841c626fcf62ff88d1b37070951683e8f703264b3b6d5659292700c3",
+    "app/game/MountedHunterPreview.module.css": "43cfd07acbb2fe8e4fa5ea9e5cabdefb41ba5a455ce19f26a80fad1bb6688c5d",
+    "app/game/HunterRigPreview.tsx": "9a6557b5fc8976d49fc1e111f7f14aa56f75922504912f6005ff14ae51eec10d",
+    "app/game/hunterMountedPose.ts": "99572d47b0b3717b4f90d76911695a73e3e8b4f01939d115f72c2c93e8335607",
+    "app/game/hunterMountedCarry.ts": "bd766d2a2c48d0a72d7efa0dba2f60790f16f41191a02178c16a3753cbf12319",
+    "app/game/mountedGripHands.ts": "ea718379f34f2be8f15b43c3ac3bf3b4eaa61a341ea5b3199850a7dd400ff3dc",
+    "app/game/mountedBodyProfiles.ts": "c8101e17db93ba3bce181e6541d65b2f9572862c5c0e7e34a168504bdad718ae",
+    "app/game/data/mountedHunterBodyProfiles.json": "ec0a576de92df41301c0683bd415a73ee835fcb900f1ce0cf52ff2ed89cb4270",
+    "app/game/userHunterMountAnimations.ts": "20de2f2f9fe15d5a37817b34176d4d1afc70c51293e36c8ace619c56a2ac9c89",
+    "app/game/userHunterVariants.ts": "89f221984677f01fcb7bb5f19bcab8ad232ff0f4dd1b3e56e9371c62a0375750",
+    "app/game/hunterNativeAccessories.ts": "0f46157197fd6e98f5e11e1e5b08d4f45accf0e718af730f5a881e51dda5ae1a",
+    "app/game/hunterNativeAccessoryData.json": "7e37f97364fea85e0e5bd1f61b1ea9bd7e8b6f9e2c55c37d3bc426880e1aac7e",
+    "tests/browser/mounted-body-profiles.fixture.tsx": "d745222ae235d41e47097153f8e35b87e88f72cf4f3ab664cedacfc0edcce845",
+    "scripts/qa-mounted-body-profiles.mjs": "1534f83d513b8a9c4b6f7219d7fb625356995df1ad360dbdc7d63d95f626d4ed",
+    "public/assets/mounted-body-profiles/series02-biomech-rider/head.png": "5974a75b0efb558bad42fe8e93bc04b9c801d8e7c74203ca56a23ec6cfe9849d",
+    "public/assets/mounted-body-profiles/series02-biomech-rider/torso.png": "4e0089f6e34c89fcbc242e2f50d5cac50a13f5ffcd0fb0704df0e6667aaa245f",
+    "public/assets/mounted-body-profiles/series02-biomech-rider/pelvis.png": "b84b608ce28b5cac94d3504c8527ecce291a3d499849bda77def4c34b4070a37",
+    "public/assets/mounted-body-profiles/series02-biomech-rider/shoulder-back.png": "9c0399c56b423cc5705f7173922120b7427297a9ba7a75bb2b7786db5aed5cae",
+    "public/assets/mounted-body-profiles/series02-biomech-rider/shoulder-front.png": "79c9ae87f538e2dfb728e7951a449cea84e4c9496324d6b893bdf71b3b712534",
+    "public/assets/mounted-body-profiles/series02-biomech-rider/dreads.png": "84a635cacdd737b7222058c244ca0de6f81785ebf2a82ff4d9052e9e4350affe",
+    "public/assets/mounted-body-profiles/series02-biomech-rider/chest.png": "202722d275bb4b5f1e74111964494a3ef4b81debe00b859a7b5004aa84a6db45",
+    "public/assets/mounted-body-profiles/series02-biomech-rider/belt.png": "be74867879f613567406925702d8891c4e73264ea53dc107fffc9e65a23e33da"
+  },
+  "finalSourceHashes": {
+    "app/game/MountedHunterPreview.tsx": "4260ab99841c626fcf62ff88d1b37070951683e8f703264b3b6d5659292700c3",
+    "app/game/MountedHunterPreview.module.css": "43cfd07acbb2fe8e4fa5ea9e5cabdefb41ba5a455ce19f26a80fad1bb6688c5d",
+    "app/game/HunterRigPreview.tsx": "9a6557b5fc8976d49fc1e111f7f14aa56f75922504912f6005ff14ae51eec10d",
+    "app/game/hunterMountedPose.ts": "99572d47b0b3717b4f90d76911695a73e3e8b4f01939d115f72c2c93e8335607",
+    "app/game/hunterMountedCarry.ts": "bd766d2a2c48d0a72d7efa0dba2f60790f16f41191a02178c16a3753cbf12319",
+    "app/game/mountedGripHands.ts": "ea718379f34f2be8f15b43c3ac3bf3b4eaa61a341ea5b3199850a7dd400ff3dc",
+    "app/game/mountedBodyProfiles.ts": "c8101e17db93ba3bce181e6541d65b2f9572862c5c0e7e34a168504bdad718ae",
+    "app/game/data/mountedHunterBodyProfiles.json": "ec0a576de92df41301c0683bd415a73ee835fcb900f1ce0cf52ff2ed89cb4270",
+    "app/game/userHunterMountAnimations.ts": "20de2f2f9fe15d5a37817b34176d4d1afc70c51293e36c8ace619c56a2ac9c89",
+    "app/game/userHunterVariants.ts": "89f221984677f01fcb7bb5f19bcab8ad232ff0f4dd1b3e56e9371c62a0375750",
+    "app/game/hunterNativeAccessories.ts": "0f46157197fd6e98f5e11e1e5b08d4f45accf0e718af730f5a881e51dda5ae1a",
+    "app/game/hunterNativeAccessoryData.json": "7e37f97364fea85e0e5bd1f61b1ea9bd7e8b6f9e2c55c37d3bc426880e1aac7e",
+    "tests/browser/mounted-body-profiles.fixture.tsx": "d745222ae235d41e47097153f8e35b87e88f72cf4f3ab664cedacfc0edcce845",
+    "scripts/qa-mounted-body-profiles.mjs": "1534f83d513b8a9c4b6f7219d7fb625356995df1ad360dbdc7d63d95f626d4ed",
+    "public/assets/mounted-body-profiles/series02-biomech-rider/head.png": "5974a75b0efb558bad42fe8e93bc04b9c801d8e7c74203ca56a23ec6cfe9849d",
+    "public/assets/mounted-body-profiles/series02-biomech-rider/torso.png": "4e0089f6e34c89fcbc242e2f50d5cac50a13f5ffcd0fb0704df0e6667aaa245f",
+    "public/assets/mounted-body-profiles/series02-biomech-rider/pelvis.png": "b84b608ce28b5cac94d3504c8527ecce291a3d499849bda77def4c34b4070a37",
+    "public/assets/mounted-body-profiles/series02-biomech-rider/shoulder-back.png": "9c0399c56b423cc5705f7173922120b7427297a9ba7a75bb2b7786db5aed5cae",
+    "public/assets/mounted-body-profiles/series02-biomech-rider/shoulder-front.png": "79c9ae87f538e2dfb728e7951a449cea84e4c9496324d6b893bdf71b3b712534",
+    "public/assets/mounted-body-profiles/series02-biomech-rider/dreads.png": "84a635cacdd737b7222058c244ca0de6f81785ebf2a82ff4d9052e9e4350affe",
+    "public/assets/mounted-body-profiles/series02-biomech-rider/chest.png": "202722d275bb4b5f1e74111964494a3ef4b81debe00b859a7b5004aa84a6db45",
+    "public/assets/mounted-body-profiles/series02-biomech-rider/belt.png": "be74867879f613567406925702d8891c4e73264ea53dc107fffc9e65a23e33da"
+  },
+  "sourceFilesStableDuringReview": true,
+  "artStatus": "generated-unvalidated",
+  "visualObservations": [
+    "Head and torso retain coherent right-facing three-quarter direction",
+    "Removing chest, belt and shoulder armor leaves no transparent gap at the near shoulder",
+    "Existing arm sprites cover the torso cut boundary without adding rigid limb pixels to the trunk",
+    "Pelvis retains the central loincloth and ends at hip attachments",
+    "Alternate far-elbow branch is visually preferable; this is a runtime pose observation, not an art-source modification"
+  ]
+}

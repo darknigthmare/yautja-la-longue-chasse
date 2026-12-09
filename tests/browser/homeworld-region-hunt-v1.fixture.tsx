@@ -23,7 +23,7 @@ function Host() {
   if (done) return <p data-homeworld-region-hunt-qa-done={done}>Retour au sentier : {done}</p>;
   return <Suspense fallback={<p>Chargement…</p>}>
     <RegionHunt regionId={regionId} seed={seed} {...homeworldRegionHunterFromSaveV1(save)} screenShake={false}
-      onComplete={(result) => { log.completions.push(result); setDone(result.outcome); }}
+      onComplete={(result) => { log.completions.push(result); setDone(result.outcome); return true; }}
       onExit={() => { log.exits += 1; setDone("exit"); }} />
   </Suspense>;
 }

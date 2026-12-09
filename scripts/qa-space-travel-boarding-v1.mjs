@@ -9,6 +9,7 @@
  * Usage: node scripts/qa-space-travel-boarding-v1.mjs
  */
 import assert from "node:assert/strict";
+import {fixtureGlobalCssV94} from './lib/fixture-global-css-v94.mjs';
 import { createServer } from "node:http";
 import { existsSync } from "node:fs";
 import { readFile, mkdir, writeFile } from "node:fs/promises";
@@ -58,7 +59,7 @@ const bundle = await build({ absWorkingDir: root, entryPoints: ["tests/browser/s
 const js = bundle.outputFiles.find((file) => file.path.endsWith(".js"))?.contents;
 const moduleCss = bundle.outputFiles.find((file) => file.path.endsWith(".css"))?.text;
 assert.ok(js && moduleCss);
-const globals = (await readFile(resolve(root, "app/globals.css"), "utf8")).replace('@import "tailwindcss";', "");
+const globals = fixtureGlobalCssV94(await readFile(resolve(root, "app/globals.css"), "utf8"));
 const html = `<!doctype html><html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Contacts de route V1</title><link rel="stylesheet" href="/fixture.css"></head><body><div id="root"></div><script src="/fixture.js"></script></body></html>`;
 const types = { ".svg": "image/svg+xml", ".webp": "image/webp", ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".json": "application/json", ".mp3": "audio/mpeg", ".ogg": "audio/ogg", ".wav": "audio/wav" };
 const server = createServer(async (req, res) => {
