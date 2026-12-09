@@ -236,7 +236,7 @@ export function mausoleumReturnPosition(progress: MausoleumProgress, owner: stri
 /** Campaigns shipped with every build. Packs detected at runtime (PREY 1719) are appended by the Mausoleum. */
 export const MAUSOLEUM_INSTALLED_CAMPAIGNS: readonly MausoleumDlcAdapter[] = [{
   chronicleId: "badlands", installed: true, owned: true, campaignVersion: "0.2.0", status: "ready",
-  player: { label: "Predator Badlands", frameTitle: "Campagnes Weyland-Yutani et Dek", suspendMessage: "yautja:badlands:suspend" },
+  player: { label: "Predator Badlands", frameTitle: "Badlands : Dek, Weyland-Yutani et Héritages de Prime", suspendMessage: "yautja:badlands:suspend" },
   async start(ticket) {
     const owner = encodeURIComponent(ticket.ownerCreatedAt);
     return { started: true, playerUrl: `/game/dlc/predator-badlands/index.html?owner=${owner}` };

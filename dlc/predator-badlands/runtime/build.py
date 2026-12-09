@@ -17,13 +17,16 @@ def inline_script(source):
 def build():
     html = (RUNTIME / "index.template.html").read_text()
     v2 = DLC / "v0.2.0"
-    css = (v2 / "styles/badlands.css").read_text() + "\n" + (RUNTIME / "sprites.css").read_text()
+    css = (v2 / "styles/badlands.css").read_text() + "\n" + (RUNTIME / "sprites.css").read_text() + "\n" + (RUNTIME / "codex.css").read_text()
     html = html.replace('<link rel="stylesheet" href="styles/badlands.css">', "<style>" + css + "</style>")
     for script in ["../v0.1.0/src/badlands-data.js", "src/data.js", "src/core.js"]:
         marker = f'<script src="{script}"></script>'
         if html.count(marker) != 1:
             raise ValueError(f"Missing or duplicated input {script}")
-        html = html.replace(marker, inline_script((v2 / script).read_text()))
+        source = (v2 / script).read_text()
+        if script == "src/data.js":
+            source += "\n" + (RUNTIME / "expedition-data.js").read_text()
+        html = html.replace(marker, inline_script(source))
     sheets = []
     keys = set()
     for name in ["sprites", "supplement"]:
@@ -38,14 +41,30 @@ def build():
         data = base64.b64encode(image.read_bytes()).decode("ascii")
         sheets.append({"frames": {k: {field: f[field] for field in ("rect", "label", "notes") if field in f} for k, f in frames.items()},
                        "image": "data:image/webp;base64," + data})
+    extra_index = RUNTIME / "new-sprites.json"
+    if extra_index.exists():
+        extra = json.loads(extra_index.read_text())
+        for item in (extra if isinstance(extra, list) else extra["sprites"]):
+            if item["id"] in keys:
+                raise ValueError(f"Duplicate sprite key {item['id']}")
+            keys.add(item["id"])
+            export = item.get("runtime")
+            path = RUNTIME / export["path"] if export else DLC.parents[1] / "public" / item["path"].lstrip("/")
+            image = base64.b64encode(path.read_bytes()).decode("ascii")
+            dimensions = export or item
+            sheets.append({"frames": {item["id"]: {"rect": dimensions.get("frameRect", [0, 0, dimensions["width"], dimensions["height"]]),
+                "label": item["label"], "notes": item.get("provenance", "generated-review-pending")}},
+                "image": ("data:image/webp;base64," if export else "data:image/png;base64,") + image})
     code = "globalThis.BADLANDS_PICTURES = " + json.dumps(sheets, ensure_ascii=False) + ";\n"
     backdrops = {}
-    for name in ["genna", "lab", "clan"]:
+    for name in ["genna", "lab", "clan", "prime-coast", "amber-cave", "kwei-trophy-room", "kwei-cockpit"]:
         image = RUNTIME / "backdrops" / f"{name}.webp"
         if image.exists():
             data = base64.b64encode(image.read_bytes()).decode("ascii")
             backdrops[name] = "data:image/webp;base64," + data
     code += "globalThis.BADLANDS_BACKDROPS = " + json.dumps(backdrops) + ";\n"
+    for name in ["hunt-kit.js", "expedition.js", "codex-data.js", "field-renderer.js"]:
+        code += (RUNTIME / name).read_text() + "\n"
     code += (RUNTIME / "roles.js").read_text() + "\n"
     code += (RUNTIME / "browser.js").read_text()
     marker = '<script src="src/browser.js"></script>'

@@ -1398,7 +1398,10 @@ export default function HomeworldHub({ save, gauntletVariantId, selectedShipId, 
         };
         // Same bounded springs as the hunt renderer, advanced only by this
         // active simulation clock: braking settles, pause freezes every strand.
-        dreadMotionRef.current = stepHunterDreadsV63(dreadMotionRef.current, dt, next.vx * next.facing, next.vy);
+        // Homeworld Y is depth on the floor, not falling velocity. Doorway
+        // relocations reset the cosmetic history instead of whipping the hair.
+        dreadMotionRef.current = stepHunterDreadsV63(dreadMotionRef.current, dt, nativeVelocity.x * next.facing, 0,
+          { facing: next.facing, x: next.x, y: next.y, reset: !boundedTravel });
         clock += dt;
         cityClockV68.current = clock;
         const entered = room || transitRefV77.current || skiffRefV77.current ? null : districtAtHomeworldActorV77(levelRefV77.current, next);

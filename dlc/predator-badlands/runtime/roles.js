@@ -26,9 +26,12 @@
     if (spec.id === 'pred_pod') return 'escape_pod';
     if (spec.environment === 'SPACE') return 'kwei_ship';
     if (carrying) return 'dek_carries_thia';
+    if (state.campaign === 'expedition') return 'dek_unarmed';
     if (spec.chapter >= chapters.pred_return) return 'dek_final';
     if (spec.chapter >= chapters.pred_organic) return 'dek_organic';
-    return 'dek';
+    // The historic image contains an open sword. The runtime base leaves the
+    // hand empty so the equipment layer alone determines what is held.
+    return 'dek_unarmed';
   }
   function drawnCompanion(companion, spec, moving) {
     if (companion.id === 'Bud') {

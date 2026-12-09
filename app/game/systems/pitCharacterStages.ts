@@ -1,6 +1,7 @@
 import { PIT_VERSUS_FIGHTER_IDS, getPitFighterProfile } from "./pitRosterExpansion";
 import { PIT_LORE_STAGE_DEFINITIONS, PIT_EXPLICIT_STAGE_ASSOCIATIONS, type PitExplicitStageAssociation, type PitStageSourceClassification, type PitStageSourceStatus } from "./pitLoreStages";
 import { PIT_ORIGINAL_STAGE_ASSOCIATIONS_V56 } from './pitOriginalStagesV56';
+import { PIT_BADLANDS_AMBER_CAVE_REFERENCE_V1 } from './pitBadlandsArenaV1';
 
 export type PitCharacterStageCoverage = "dedicated-lateral-adaptation" | "existing-work-setting" | "reference-needed" | "identity-unverified" | "cosmetic-no-exclusive-location" | "original-exhibition";
 export interface PitCharacterStageAssociation {
@@ -17,6 +18,12 @@ export interface PitCharacterStageAssociation {
 
 // Explicit identity associations only. Never infer a biography from the shape of an imported bitmap.
 const referencedAssociationsV79: readonly PitExplicitStageAssociation[] = [
+  ...PIT_BADLANDS_AMBER_CAVE_REFERENCE_V1.dedicatedFighters.map(fighterId => ({
+    fighterId, stageId: PIT_BADLANDS_AMBER_CAVE_REFERENCE_V1.id,
+    classification: 'work-setting' as const, sourceStatus: 'primary-limited' as const,
+    reason: PIT_BADLANDS_AMBER_CAVE_REFERENCE_V1.sourceClaim,
+    sourceUrls: PIT_BADLANDS_AMBER_CAVE_REFERENCE_V1.sourceUrls,
+  })),
   { fighterId: 'user-last-hunt-super', stageId: 'arena-179-last-hunt-preserve', classification: 'work-setting', sourceStatus: 'primary-limited',
     reason: 'Réserve déjà adaptée depuis The Last Hunt. Le chasseur est référencé par les planches du numéro 3 ; ce décor reste une composition de jeu, pas sa salle personnelle ni la géométrie exacte d’une case.',
     sourceUrls: ['https://www.marvel.com/comics/collection/110461/', 'https://aiptcomics.com/2024/04/19/marvel-preview-predator-the-last-hunt-3/'] },
@@ -44,7 +51,8 @@ export function getPitCharacterStageAssociation(fighterId: string): PitCharacter
   if (!(PIT_VERSUS_FIGHTER_IDS as readonly string[]).includes(fighterId)) return null;
   const fighter = getPitFighterProfile(fighterId as typeof PIT_VERSUS_FIGHTER_IDS[number]);
   const base = { fighterId, fighterName: fighter.name, exactGeometryCertified: false as const, classification: "unresolved" as const, sourceStatus: "unresolved" as const, sourceUrls: [] as readonly string[] };
-  const explicit = PIT_ORIGINAL_STAGE_ASSOCIATIONS_V56.find(entry => entry.fighterId === fighterId)
+  const explicit = referencedAssociationsV79.find(entry => entry.fighterId === fighterId && entry.stageId === PIT_BADLANDS_AMBER_CAVE_REFERENCE_V1.id)
+    ?? PIT_ORIGINAL_STAGE_ASSOCIATIONS_V56.find(entry => entry.fighterId === fighterId)
     ?? PIT_EXPLICIT_STAGE_ASSOCIATIONS.find(entry => entry.fighterId === fighterId)
     ?? referencedAssociationsV79.find(entry => entry.fighterId === fighterId);
   if (explicit) return { ...base, ...explicit, coverage: explicit.classification === "character-setting" ? "dedicated-lateral-adaptation" : explicit.classification === "work-setting" ? "existing-work-setting" : "original-exhibition" };

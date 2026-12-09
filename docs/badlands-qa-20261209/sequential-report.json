@@ -1,0 +1,42 @@
+{
+  "startedAt": "2026-12-08T23:56:54.690639+00:00",
+  "playerSha256": "acf20b5a06c5d3cef10f12bfb77034e9a73ca3e36ac161e532fb9f3837f70c6b",
+  "playerBytes": 5656771,
+  "chromiumExecutable": "/tmp/chromium",
+  "chromiumAdditionalArgs": [],
+  "sequential": true,
+  "runs": [
+    {
+      "name": "codex",
+      "startedAt": "2026-12-08T23:56:54.690782+00:00",
+      "sha256Before": "acf20b5a06c5d3cef10f12bfb77034e9a73ca3e36ac161e532fb9f3837f70c6b",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "/tmp/yautja-badlands-20261209/dlc/predator-badlands/runtime/tests/test_codex_player.py"
+      ],
+      "exitCode": 0,
+      "stdout": "/tmp/badlands-browser-qa/release/codex-stdout.txt",
+      "stderr": "/tmp/badlands-browser-qa/release/codex-stderr.txt",
+      "finishedAt": "2026-12-08T23:57:38.781281+00:00",
+      "sha256After": "acf20b5a06c5d3cef10f12bfb77034e9a73ca3e36ac161e532fb9f3837f70c6b",
+      "passed": true
+    },
+    {
+      "name": "legacy",
+      "startedAt": "2026-12-08T23:57:38.786377+00:00",
+      "sha256Before": "acf20b5a06c5d3cef10f12bfb77034e9a73ca3e36ac161e532fb9f3837f70c6b",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "/tmp/yautja-badlands-20261209/dlc/predator-badlands/runtime/tests/test_player.py"
+      ],
+      "exitCode": 0,
+      "stdout": "/tmp/badlands-browser-qa/release/legacy-stdout.txt",
+      "stderr": "/tmp/badlands-browser-qa/release/legacy-stderr.txt",
+      "finishedAt": "2026-12-08T23:57:58.055614+00:00",
+      "sha256After": "acf20b5a06c5d3cef10f12bfb77034e9a73ca3e36ac161e532fb9f3837f70c6b",
+      "passed": true
+    }
+  ],
+  "finishedAt": "2026-12-08T23:57:58.067791+00:00",
+  "passed": true
+}

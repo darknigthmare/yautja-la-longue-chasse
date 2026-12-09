@@ -24,14 +24,54 @@ export function hunterDreadSocketV63(morph: HunterBodyMorphId, head: HunterHeadS
   return morph === 'feral' ? { x: 112, y: 42 } : morph === 'super' ? { x: 110, y: 41 } : { x: 108, y: 42 };
 }
 
-export interface DreadMotion { angles: number[]; velocities: number[] }
+/** Transient cosmetic drive history. It is not part of a campaign checkpoint. */
+export interface HunterDreadDriveV1 {
+  speed: number;
+  verticalSpeed: number;
+  facing: -1 | 1;
+  x: number;
+  y: number;
+}
+export interface DreadMotion { angles: number[]; velocities: number[]; drive?: HunterDreadDriveV1 }
+export interface HunterDreadContextV1 {
+  facing: -1 | 1;
+  x: number;
+  y: number;
+  /** Scene changes and authored relocations must not become acceleration. */
+  reset?: boolean;
+}
 /** Bounded damped springs. Substeps make braking/landing stable after slow frames.
+ * Optional root history supplies a finite inertial impulse on acceleration,
+ * braking and landing. Collision projection remains owned by the posed rig.
  * Call only on active simulation ticks: dt=0 preserves pause exactly. */
-export function stepHunterDreadsV63(motion: DreadMotion, dt: number, speed: number, verticalSpeed: number): DreadMotion {
+export function stepHunterDreadsV63(motion: DreadMotion, dt: number, speed: number, verticalSpeed: number,
+  context?: HunterDreadContextV1): DreadMotion {
   if (!(dt > 0)) return motion;
+  const drive = context ? { speed: clamp(finite(speed), -2400, 2400),
+    verticalSpeed: clamp(finite(verticalSpeed), -2400, 2400),
+    facing: context.facing === -1 ? -1 as const : 1 as const,
+    x: finite(context.x), y: finite(context.y) } : undefined;
+  const previous = motion.drive;
+  const previousIsValid = previous && [previous.speed, previous.verticalSpeed, previous.x, previous.y].every(Number.isFinite)
+    && (previous.facing === -1 || previous.facing === 1);
+  const travelled = drive && previousIsValid ? Math.hypot(drive.x - previous.x, drive.y - previous.y) : 0;
+  const teleportLimit = Math.max(160, (Math.abs(finite(speed)) + Math.abs(finite(verticalSpeed))) * Math.min(finite(dt), .1) * 4 + 32);
+  if (context?.reset || dt > .25 || travelled > teleportLimit) {
+    return { angles: HUNTER_DREAD_STRANDS_V63.map(() => 0), velocities: HUNTER_DREAD_STRANDS_V63.map(() => 0), ...(drive ? { drive } : {}) };
+  }
   const elapsed = Math.min(finite(dt), .1), steps = Math.max(1, Math.ceil(elapsed * 120)), h = elapsed / steps;
   const angles = HUNTER_DREAD_STRANDS_V63.map((_, i) => clamp(finite(motion.angles[i] ?? 0), -.25, .55));
   const velocities = HUNTER_DREAD_STRANDS_V63.map((_, i) => clamp(finite(motion.velocities[i] ?? 0), -3, 3));
+  if (drive && previousIsValid) {
+    // Reproject old velocity into the new facing before differentiating it.
+    // A stationary turn therefore creates no fictitious running impulse.
+    const previousSpeed = previous.speed * previous.facing * drive.facing;
+    const impulse = clamp((drive.speed - previousSpeed) * .0012
+      + (drive.verticalSpeed - previous.verticalSpeed) * .00035, -1.35, 1.35);
+    for (let i = 0; i < velocities.length; i++) {
+      velocities[i] = clamp(velocities[i] + impulse * (.72 + HUNTER_DREAD_STRANDS_V63[i].scale * .28), -3, 3);
+    }
+  }
   for (let tick = 0; tick < steps; tick++) for (let i = 0; i < angles.length; i++) {
     // Positive angle trails toward the back in the canonical right-facing rig.
     const target = clamp(finite(speed) / 1100 + finite(verticalSpeed) / 8000, -.13, .34) * (.70 + i * .045);
@@ -39,7 +79,7 @@ export function stepHunterDreadsV63(motion: DreadMotion, dt: number, speed: numb
     angles[i] = clamp(angles[i] + velocities[i] * h, -.25, .55);
     if ((angles[i] === -.25 && velocities[i] < 0) || (angles[i] === .55 && velocities[i] > 0)) velocities[i] = 0;
   }
-  return { angles, velocities };
+  return { angles, velocities, ...(drive ? { drive } : {}) };
 }
 
 interface Collider { id: string; inverse: AffineMatrix; x: number; y: number; rx: number; ry: number }

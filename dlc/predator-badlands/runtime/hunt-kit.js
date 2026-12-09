@@ -1,0 +1,507 @@
+/* Badlands runtime extension, 2026-12-09.
+ * Load after v0.2.0/src/core.js and before runtime/browser.js. The historical
+ * engine and its data stay unchanged. All new balance values are game design,
+ * not facts asserted about the film. Artwork remains subject to artistic review.
+ *
+ * The extension wraps G.create/action/attack/step/restore. State is plain JSON
+ * under state.huntKit (schema 1); normal G.serialize includes it automatically.
+ * G.step accepts input.paused and input.shield (optional held guard). Discrete
+ * commands: sword-toggle, grapple, blade-strike, blade-throw, blade-detach,
+ * blade-reload, blade-recover, shield-toggle, triangle-trap, scan,
+ * crystal-strike, toy-start, toy-parry, rearm. Existing commands still work.
+ * BADLANDS_HUNT_KIT.layout(state), capabilities(state), targets(state),
+ * summary(state) are read-only presentation helpers. Coordinates are world x,
+ * depth 0..3, and height z above the lane. Seconds are simulation seconds.
+ */
+(() => {
+  'use strict';
+  const G = globalThis.BADLANDS_V2;
+  if (!G || globalThis.BADLANDS_HUNT_KIT) return;
+  const base = {create: G.create, action: G.action, step: G.step, attack: G.attack, restore: G.restore};
+  const cap = (v, min, max, fallback = min) => Number.isFinite(v) ? Math.max(min, Math.min(max, v)) : fallback;
+  const integer = (v, min, max, fallback = min) => Math.floor(cap(v, min, max, fallback));
+  const playing = s => s && ['play', 'exit'].includes(s.phase);
+  const fighting = s => s && s.phase === 'play';
+  const copy = v => JSON.parse(JSON.stringify(v));
+  const caveIds = new Set(['pred_crystal_cave', 'pred_trial_exit', 'bl_cave']);
+  const toyIds = new Set(['bl_trial']);
+  const chapters = Object.fromEntries(G.data.campaigns.flatMap(c => c.scenes.map(s => [s.id, s.chapter])));
+  function capabilities(s) {
+    if (!s) return {};
+    const spec = G.scene(s), yautja = ['predator', 'expedition'].includes(s.campaign);
+    const tech = yautja && spec.environment !== 'SPACE' &&
+      (s.campaign === 'expedition' || spec.chapter <= chapters.pred_vines || spec.chapter >= chapters.pred_return);
+    return {yautja, tech, sword: yautja && s.gear.includes('plasma_sword'),
+      scan: tech || s.gear.some(id => ['scanner_yautja', 'scanner'].includes(id)),
+      cave: caveIds.has(s.scene), toy: toyIds.has(s.scene),
+      rearm: yautja && ['bl_ship', 'pred_gear_check', 'pred_trophy_room'].includes(s.scene)};
+  }
+  function layout(s) {
+    const spec = G.scene(s), c = capabilities(s), width = spec.width;
+    const anchors = c.tech ? [
+      {id: 'anchor-1', x: Math.min(width - 150, 500), depth: 1, z: 0},
+      {id: 'anchor-2', x: Math.min(width - 150, 1050), depth: 1, z: 0},
+      {id: 'anchor-3', x: Math.min(width - 150, 1550), depth: 2, z: 0},
+      {id: 'anchor-4', x: Math.min(width - 150, 2080), depth: 2, z: 0}
+    ] : [];
+    return {anchors, obstacles: c.cave ? [
+      {id: 'pillar-1', x: 900, width: 75, height: 125, depth: 0},
+      {id: 'pillar-2', x: 1710, width: 80, height: 145, depth: 1}
+    ] : [], stalactites: c.cave ? [
+      {id: 'crystal-1', x: 760, depth: 1, z: 220},
+      {id: 'crystal-2', x: 1260, depth: 2, z: 250},
+      {id: 'crystal-3', x: 1980, depth: 0, z: 230}
+    ] : [], ecology: c.yautja && (s.scene === 'bl_fauna' || s.scene === 'bl_coast' ||
+      (spec.environment === 'YAUTJA' && !c.cave && !c.toy)) ? {x: 840, depth: 2} : null,
+    toy: c.toy ? {x: 660, depth: 1} : null,
+    supply: c.rearm ? {x: 420, depth: 1} : null};
+  }
+  function initial(s) {
+    return {schema: 1, energy: 100, sword: 'folded', shield: false,
+      blades: {loaded: 2, reserve: 4, reload: 0, stuck: null, dropped: []},
+      trapCells: 2, traps: [], grapple: null, scan: {ttl: 0, targets: []},
+      crystals: layout(s).stalactites.map(v => ({id: v.id, hp: 2, phase: 'hanging', timer: 0, z: v.z})),
+      ecology: {stage: 0, timer: 0}, toy: {phase: 'idle', timer: 0, attempts: 0, successes: 0},
+      nextId: 1, events: []};
+  }
+  function ensure(s) {return s.huntKit || (s.huntKit = initial(s));}
+  function event(s, kind, message, x = s.player.x, depth = s.player.depth) {
+    const h = ensure(s);
+    h.events.push({kind, x, depth, time: s.elapsed});
+    if (h.events.length > 12) h.events.shift();
+    if (message) s.message = message;
+  }
+  function firstWall(s, x, end, depth, z = 0) {
+    const dir = end >= x ? 1 : -1;
+    return layout(s).obstacles.filter(o => o.depth === depth && z < o.height &&
+      Math.max(x, end) + 16 > o.x && Math.min(x, end) - 16 < o.x + o.width)
+      .sort((a, b) => dir * (a.x - b.x))[0] || null;
+  }
+  function clearLine(s, x, end, depth, z = 0) {return !firstWall(s, x, end, depth, z);}
+  function forwardEnemy(s, range) {
+    const p = s.player;
+    return s.enemies.filter(e => e.hp > 0 && e.depth === p.depth &&
+      (e.x - p.x) * p.facing >= -8 && Math.abs(e.x - p.x) <= range &&
+      clearLine(s, p.x, e.x, p.depth, p.z))
+      .sort((a, b) => Math.abs(a.x - p.x) - Math.abs(b.x - p.x))[0];
+  }
+  function finishDamage(s, target, amount) {
+    if (!target || target.hp <= 0 || !fighting(s)) return;
+    // The optional Kalisk exercise is observation and withdrawal. Apply its
+    // regeneration at the damage boundary, including direct attacks and traps,
+    // so it never spends a frame as a dead, invisible target.
+    const hpFloor = s.campaign === 'expedition' && s.scene === 'bl_kalisk' && target.id === 'kalisk_boss' ? target.maxHp * .45 : 0;
+    target.hp = Math.max(hpFloor, target.hp - amount);
+    target.phase = target.hp <= target.maxHp / 3 ? 3 : target.hp <= target.maxHp * 2 / 3 ? 2 : 1;
+    s.hits.push({x: target.x, depth: target.depth, ttl: .3});
+    let outcome = null;
+    if (s.scene === 'pred_den' && target.hp <= target.maxHp * .42) {
+      target.hp = target.maxHp; outcome = 'kalisk-regenerated';
+    } else if (['combat', 'boss'].includes(G.scene(s).objectiveType) && s.enemies.every(e => e.hp <= 0)) {
+      outcome = s.scene === 'wy_capture' ? 'cryo-capture' : s.scene === 'pred_father' ? 'kwei-intervenes' :
+        s.scene === 'pred_crystal_cave' ? 'training-ended' : 'encounter-ended';
+    }
+    if (outcome) {
+      s.phase = 'outcome'; s.event = outcome;
+      if (!s.done.includes(s.scene)) s.done.push(s.scene);
+      s.message = G.scene(s).canonOutcome;
+    }
+  }
+  function attack(s) {
+    if (!capabilities(s).yautja) return base.attack(s);
+    const h = ensure(s), p = s.player, id = s.gear[p.selected], w = G.weapon(s);
+    if (!fighting(s) || p.cooldown > 0 || p.reload > 0 || h.grapple || h.blades.stuck || h.shield ||
+        !['melee', 'ranged'].includes(w.kind)) return false;
+    if (id === 'plasma_sword' && (h.sword !== 'deployed' || h.energy < 2)) {
+      s.message = h.energy < 2 ? 'Énergie insuffisante pour la lame à plasma.' : 'Déplier et activer l’épée avant de frapper.';
+      return false;
+    }
+    if (w.kind === 'ranged') {
+      const a = s.ammo[id];
+      if (!a || a.loaded <= 0) {s.message = 'Chargeur vide : recharger ou changer d’arme.'; return false;}
+      a.loaded--;
+    }
+    if (id === 'plasma_sword') h.energy -= 2;
+    p.cooldown = w.cooldown;
+    const target = forwardEnemy(s, w.range), wall = firstWall(s, p.x, p.x + p.facing * w.range, p.depth, p.z);
+    const end = target ? target.x : wall ? (p.facing > 0 ? wall.x - 12 : wall.x + wall.width + 12) : p.x + p.facing * w.range;
+    s.shots.push({x: p.x, end, depth: p.depth, ttl: .12, kind: id === 'plasma_sword' ? 'plasma' : 'weapon'});
+    finishDamage(s, target, w.damage || 14);
+    return true;
+  }
+  function dropBlade(s, x, depth) {
+    const h = ensure(s);
+    h.blades.dropped.push({id: `blade-${h.nextId++}`, x: cap(x, 30, G.scene(s).width - 30), depth});
+  }
+  function bladeStrike(s) {
+    const h = ensure(s), p = s.player;
+    if (!fighting(s) || !capabilities(s).tech || p.cooldown > 0 || h.blades.reload || h.blades.stuck || h.shield || h.grapple || h.blades.loaded < 1) return;
+    p.cooldown = .55;
+    const target = forwardEnemy(s, 112);
+    if (target) {finishDamage(s, target, 26); event(s, 'blade-strike', null); return;}
+    const wall = firstWall(s, p.x, p.x + p.facing * 112, p.depth, p.z);
+    if (wall) {
+      h.blades.stuck = {obstacleId: wall.id, x: p.facing > 0 ? wall.x : wall.x + wall.width, depth: p.depth};
+      h.grapple = null;
+      event(s, 'blade-stuck', 'Lame coincée : retirer la lame ou la détacher pour repartir.', h.blades.stuck.x);
+    } else event(s, 'blade-strike', 'Les lames du gantelet frappent dans le vide.');
+  }
+  function throwBlade(s) {
+    const h = ensure(s), p = s.player;
+    if (!fighting(s) || !capabilities(s).tech || p.cooldown > 0 || h.blades.reload || h.blades.stuck || h.shield || h.grapple) return;
+    if (h.blades.loaded <= 0) {s.message = 'Aucune lame chargée : recharger ou récupérer une lame.'; return;}
+    h.blades.loaded--; p.cooldown = .65;
+    const target = forwardEnemy(s, 480), wall = firstWall(s, p.x, p.x + p.facing * 480, p.depth, p.z);
+    const end = target ? target.x : wall ? (p.facing > 0 ? wall.x - 16 : wall.x + wall.width + 16) : p.x + p.facing * 480;
+    dropBlade(s, end, p.depth);
+    s.shots.push({x: p.x, end, depth: p.depth, ttl: .2, kind: 'wristblade'});
+    finishDamage(s, target, 32);
+    event(s, 'blade-throw', s.phase === 'play' ? 'Lame lancée. Elle peut être récupérée au point d’impact.' : null, end);
+  }
+  function grapple(s) {
+    const h = ensure(s), p = s.player;
+    if (h.grapple) {h.grapple = null; event(s, 'grapple-release', 'Grappin relâché.'); return;}
+    if (!capabilities(s).tech || h.blades.stuck || h.shield || h.energy < 12) return;
+    const target = layout(s).anchors.filter(a => a.depth === p.depth && (a.x - p.x) * p.facing > 32 &&
+      Math.abs(a.x - p.x) <= 620 && clearLine(s, p.x, a.x, p.depth, 0))
+      .sort((a, b) => Math.abs(a.x - p.x) - Math.abs(b.x - p.x))[0];
+    if (!target) {s.message = 'Aucun ancrage dégagé à portée sur ce plan.'; return;}
+    h.energy -= 12; h.grapple = {anchorId: target.id, x: target.x, depth: target.depth};
+    h.sword = 'folded'; p.z = 0; p.vz = 0;
+    event(s, 'grapple-start', 'Traction vers l’ancrage ; activer de nouveau pour lâcher.', target.x);
+  }
+  function targets(s) {
+    const p = s.player, h = s.huntKit || initial(s), l = layout(s);
+    const entries = [
+      ...s.nodes.filter(n => !n.taken).map((n, i) => ({...n, id: `object-${i}`, kind: 'object', z: 40})),
+      ...s.enemies.filter(e => e.hp > 0).map((e, i) => ({id: `prey-${i}`, kind: 'prey', x: e.x, depth: e.depth, z: 65})),
+      ...l.anchors.map(a => ({...a, kind: 'anchor', z: 72})),
+      ...l.stalactites.filter(a => h.crystals.find(c => c.id === a.id)?.phase === 'hanging').map(a => ({...a, kind: 'crystal'})),
+      ...h.blades.dropped.map(a => ({...a, kind: 'blade', z: 10}))
+    ];
+    if (l.ecology) entries.push({...l.ecology, id: 'food-chain', kind: 'fauna', z: 28});
+    return entries.filter(a => a.depth === p.depth && Math.abs(a.x - p.x) <= 700 && clearLine(s, p.x, a.x, p.depth, p.z))
+      .map(({id, kind, x, depth, z}) => ({id, kind, x, depth, z}));
+  }
+  function command(s, name) {
+    if (!playing(s)) return s;
+    const h = ensure(s), p = s.player, c = capabilities(s), l = layout(s);
+    if (name === 'sword-toggle' && c.sword) {
+      if (h.sword === 'deployed') {h.sword = 'folded'; event(s, 'sword-fold', 'Épée repliée à la ceinture.');}
+      else if (h.energy >= 4 && !h.grapple && !h.blades.stuck && !h.shield) {
+        p.selected = s.gear.indexOf('plasma_sword'); p.reload = 0;
+        h.sword = 'deployed'; event(s, 'sword-deploy', 'Lame à plasma déployée.');
+      }
+    }
+    if (name === 'grapple' && c.tech) grapple(s);
+    if (name === 'blade-strike') bladeStrike(s);
+    if (name === 'blade-throw') throwBlade(s);
+    if (name === 'blade-detach' && c.tech && h.blades.stuck) {
+      const stuck = h.blades.stuck;
+      h.blades.loaded = Math.max(0, h.blades.loaded - 1); dropBlade(s, stuck.x, stuck.depth);
+      h.blades.stuck = null;
+      event(s, 'blade-detach', 'Gantelet libéré ; une lame reste dans la roche.', stuck.x, stuck.depth);
+    }
+    if (name === 'blade-reload' && c.tech && !h.blades.stuck && !h.shield && h.blades.loaded < 2 && h.blades.reserve > 0 && !h.blades.reload) {
+      h.blades.reload = 1.1; event(s, 'blade-reload', 'Rechargement du gantelet.');
+    }
+    if (name === 'blade-recover' && c.tech && !h.blades.reload) {
+      if (h.blades.stuck && p.depth === h.blades.stuck.depth && Math.abs(p.x - h.blades.stuck.x) <= 130) {
+        h.blades.stuck = null; p.cooldown = Math.max(p.cooldown, .35);
+        event(s, 'blade-withdraw', 'Lame retirée sans perte.');
+      } else {
+        const index = h.blades.dropped.findIndex(b => b.depth === p.depth && Math.abs(b.x - p.x) <= 90);
+        if (index >= 0 && (h.blades.loaded < 2 || h.blades.reserve < 4)) {
+          h.blades.dropped.splice(index, 1);
+          if (h.blades.loaded < 2) h.blades.loaded++; else h.blades.reserve++;
+          event(s, 'blade-recover', 'Lame récupérée.');
+        }
+      }
+    }
+    if (name === 'shield-toggle' && c.tech) {
+      h.shield = !h.shield && h.energy >= 8 && !h.grapple && !h.blades.stuck;
+      if (h.shield) h.sword = 'folded';
+      event(s, 'shield', h.shield ? 'Bouclier frontal actif ; le dos reste exposé.' : 'Bouclier abaissé.');
+    }
+    if (name === 'triangle-trap' && c.tech && fighting(s) && h.trapCells > 0 && h.traps.length < 2 && p.cooldown <= 0 && !h.grapple && !h.blades.stuck) {
+      const x = cap(p.x + p.facing * 125, 30, G.scene(s).width - 30);
+      if (clearLine(s, p.x, x, p.depth, 0)) {
+        h.trapCells--; h.traps.push({id: `trap-${h.nextId++}`, x, depth: p.depth, arm: .8, ttl: 15});
+        p.cooldown = .5; event(s, 'trap-arm', 'Piège en armement ; une charge consommée.', x);
+      }
+    }
+    if (name === 'scan' && c.scan && h.energy >= 4) {
+      h.energy -= 4; h.scan = {ttl: 4, targets: targets(s)};
+      event(s, 'scan', `${h.scan.targets.length} signature(s) identifiée(s) sur ce plan.`);
+    }
+    if (name === 'crystal-strike' && c.cave && fighting(s) && p.cooldown <= 0 && !h.grapple && !h.blades.stuck) {
+      const target = l.stalactites.filter(a => a.depth === p.depth && Math.abs(a.x - p.x) <= 500 &&
+        (a.x - p.x) * p.facing >= 0 && clearLine(s, p.x, a.x, p.depth, p.z))
+        .sort((a, b) => Math.abs(a.x - p.x) - Math.abs(b.x - p.x))
+        .find(a => h.crystals.find(v => v.id === a.id)?.phase === 'hanging');
+      if (target && h.energy >= 8) {
+        h.energy -= 8; p.cooldown = .55;
+        const crystal = h.crystals.find(v => v.id === target.id);
+        crystal.hp--; s.shots.push({x: p.x, end: target.x, depth: p.depth, ttl: .2, kind: 'crystal'});
+        if (crystal.hp <= 0) {crystal.phase = 'warning'; crystal.timer = 1.15; event(s, 'crystal-warning', 'Cristal fragilisé : quitter la zone au sol.', target.x);}
+        else event(s, 'crystal-crack', 'Le cristal se fissure.', target.x);
+      }
+    }
+    if (name === 'toy-start' && c.toy && fighting(s) && h.toy.phase === 'idle' && p.depth === l.toy.depth && Math.abs(p.x - l.toy.x) <= 180) {
+      h.toy.phase = 'windup'; h.toy.timer = .85; h.toy.attempts++;
+      event(s, 'toy-start', 'Épreuve : observer le signal, puis parer pendant l’ouverture.');
+    }
+    if (name === 'toy-parry' && c.toy && fighting(s) && ['windup', 'window'].includes(h.toy.phase)) {
+      const success = h.toy.phase === 'window' && p.depth === l.toy.depth && Math.abs(p.x - l.toy.x) <= 180;
+      if (success) h.toy.successes++;
+      h.toy.phase = 'recovery'; h.toy.timer = 1;
+      event(s, success ? 'toy-success' : 'toy-miss', success ? 'Parade réussie. Le mécanisme se referme.' : 'Trop tôt. Recommencer sans blessure ni perte de rang.');
+      if (success && h.toy.successes >= 3 && G.scene(s).objectiveType === 'reflex') {
+        s.phase = 'outcome'; s.event = 'reflex-trial-complete';
+        if (!s.done.includes(s.scene)) s.done.push(s.scene);
+        s.message = G.scene(s).canonOutcome;
+      }
+    }
+    if (name === 'rearm' && c.rearm && l.supply.depth === p.depth && Math.abs(p.x - l.supply.x) <= 120 &&
+      !s.enemies.some(e => e.hp > 0 && e.depth === p.depth && Math.abs(e.x - p.x) < 400)) {
+      h.blades = {loaded: 2, reserve: 4, reload: 0, stuck: null, dropped: []}; h.trapCells = 2;
+      h.energy = 100; h.shield = false; h.sword = 'folded'; h.grapple = null; h.traps = [];
+      event(s, 'rearm', 'Arsenal réapprovisionné au râtelier.');
+    }
+    return s;
+  }
+  const commands = new Set(['sword-toggle', 'grapple', 'blade-strike', 'blade-throw', 'blade-detach',
+    'blade-reload', 'blade-recover', 'shield-toggle', 'triangle-trap', 'scan', 'crystal-strike', 'toy-start', 'toy-parry', 'rearm']);
+  function movePlayer(s, dt, input) {
+    const p = s.player, h = ensure(s), move = (input.right ? 1 : 0) - (input.left ? 1 : 0);
+    if (move) p.facing = move;
+    if (h.blades.stuck) return;
+    let end = p.x + move * 245 * dt;
+    if (h.grapple) {
+      if (h.grapple.depth !== p.depth || !clearLine(s, p.x, h.grapple.x, p.depth, 0)) {h.grapple = null; return;}
+      const dx = h.grapple.x - p.x;
+      end = p.x + Math.sign(dx) * Math.min(Math.abs(dx), 700 * dt);
+      p.facing = dx >= 0 ? 1 : -1;
+      if (Math.abs(end - h.grapple.x) < .001) {h.grapple = null; event(s, 'grapple-arrive', 'Ancrage rejoint.');}
+    }
+    const wall = firstWall(s, p.x, end, p.depth, p.z);
+    if (wall) {
+      // Permit walking away from the contact face; never tunnel through a pillar.
+      if (end > p.x && p.x <= wall.x) end = Math.min(end, wall.x - 16);
+      else if (end < p.x && p.x >= wall.x + wall.width) end = Math.max(end, wall.x + wall.width + 16);
+      else if (p.x > wall.x && p.x < wall.x + wall.width) end = p.x < wall.x + wall.width / 2 ? wall.x - 16 : wall.x + wall.width + 16;
+    }
+    p.x = cap(end, 30, G.scene(s).width - 30, p.x);
+  }
+  function interceptShield(s, dt) {
+    const h = ensure(s), p = s.player;
+    if (!h.shield || !capabilities(s).tech) return;
+    for (const e of s.enemies) {
+      if (e.hp <= 0 || !(e.windup > 0 && e.windup <= dt + 1e-10) || e.depth !== p.depth ||
+        Math.abs(e.x - p.x) >= 105 || p.z >= 38 || (e.x - p.x) * p.facing < 0) continue;
+      const cost = Math.max(8, (G.data.enemies[e.id]?.damage || 0) * (.65 + e.phase * .15));
+      if (h.energy < cost) {h.shield = false; event(s, 'shield-break', 'Bouclier épuisé.'); break;}
+      h.energy -= cost;
+      // Resolve this telegraphed hit before the legacy engine reaches it. No HP
+      // refund and no speculative damage is used; rear/air/other-lane hits pass.
+      e.windup = 0; e.cooldown = Math.max(.65, 1.6 - e.phase * .2) + dt;
+      event(s, 'shield-block', 'Impact frontal arrêté.', e.x, e.depth);
+    }
+  }
+  function blockEnemyGeometry(s) {
+    const p = s.player;
+    for (const e of s.enemies) {
+      if (e.hp > 0 && e.depth === p.depth && !clearLine(s, e.x, p.x, p.depth, p.z)) {
+        e.windup = 0; e.cooldown = Math.max(e.cooldown, .2);
+      }
+    }
+  }
+  function constrainEnemies(s, previous) {
+    for (let i = 0; i < s.enemies.length; ++i) {
+      const e = s.enemies[i], start = previous[i];
+      if (!Number.isFinite(start) || e.hp <= 0) continue;
+      const wall = firstWall(s, start, e.x, e.depth, 0);
+      if (!wall) continue;
+      if (e.x > start && start <= wall.x) e.x = Math.min(e.x, wall.x - 16);
+      else if (e.x < start && start >= wall.x + wall.width) e.x = Math.max(e.x, wall.x + wall.width + 16);
+      else if (start > wall.x && start < wall.x + wall.width) e.x = start < wall.x + wall.width / 2 ? wall.x - 16 : wall.x + wall.width + 16;
+    }
+  }
+  function stepWorld(s, dt) {
+    const h = ensure(s), l = layout(s);
+    for (const trap of h.traps) {
+      trap.ttl -= dt; trap.arm = Math.max(0, trap.arm - dt);
+      if (trap.ttl <= 0 || trap.arm > 0 || !fighting(s)) continue;
+      const target = s.enemies.find(e => e.hp > 0 && e.depth === trap.depth && Math.abs(e.x - trap.x) <= 68);
+      if (target) {trap.ttl = 0; event(s, 'trap-trigger', null, trap.x, trap.depth); finishDamage(s, target, 48);}
+    }
+    h.traps = h.traps.filter(t => t.ttl > 0);
+    for (const crystal of h.crystals) {
+      if (!fighting(s)) break;
+      const position = l.stalactites.find(v => v.id === crystal.id);
+      if (!position) continue;
+      if (crystal.phase === 'warning') {
+        crystal.timer = Math.max(0, crystal.timer - dt);
+        if (crystal.timer === 0) crystal.phase = 'falling';
+      } else if (crystal.phase === 'falling') {
+        crystal.z = Math.max(0, crystal.z - 620 * dt);
+        if (crystal.z === 0) {
+          crystal.phase = 'spent'; event(s, 'crystal-impact', null, position.x, position.depth);
+          // Both sides receive the same hazard; the long warning is the escape opportunity.
+          if (s.player.depth === position.depth && Math.abs(s.player.x - position.x) <= 72 && s.player.z < 45) {
+            s.player.hp = Math.max(0, s.player.hp - 24);
+            if (s.player.hp === 0) {s.phase = 'dead'; s.message = 'Échec : recommencer ce point de contrôle.'; break;}
+          }
+          for (const e of s.enemies.filter(e => e.depth === position.depth && Math.abs(e.x - position.x) <= 72)) finishDamage(s, e, 56);
+        }
+      }
+    }
+    if (l.ecology && h.ecology.stage < 2 && fighting(s)) {
+      h.ecology.timer += dt;
+      const next = h.ecology.timer >= 8 ? 2 : h.ecology.timer >= 4 ? 1 : 0;
+      if (next !== h.ecology.stage) {
+        h.ecology.stage = next;
+        event(s, next === 1 ? 'scorpion-hunts-beetle' : 'lizard-hunts-scorpion', null, l.ecology.x, l.ecology.depth);
+      }
+    }
+    if (h.toy.phase !== 'idle' && fighting(s)) {
+      h.toy.timer = Math.max(0, h.toy.timer - dt);
+      if (h.toy.timer === 0) {
+        if (h.toy.phase === 'windup') {h.toy.phase = 'window'; h.toy.timer = .5; event(s, 'toy-window', 'Parer maintenant.');}
+        else if (h.toy.phase === 'window') {h.toy.phase = 'recovery'; h.toy.timer = 1; event(s, 'toy-miss', 'Ouverture manquée. Recommencer sans blessure ni perte de rang.');}
+        else h.toy.phase = 'idle';
+      }
+    }
+  }
+  function step(s, elapsed, input = {}) {
+    if (!playing(s) || input.paused) return s;
+    const dt = cap(elapsed, 0, .05), h = ensure(s), c = capabilities(s);
+    if (dt === 0) return s;
+    if (!c.tech) {h.shield = false; h.grapple = null;}
+    if (!c.sword || s.gear[s.player.selected] !== 'plasma_sword') h.sword = 'folded';
+    if (typeof input.shield === 'boolean' && c.tech) {
+      h.shield = input.shield && h.energy >= 8 && !h.grapple && !h.blades.stuck;
+      if (h.shield) h.sword = 'folded';
+    }
+    h.energy = cap(h.energy + (h.shield ? -14 : h.sword === 'deployed' ? -2.5 : 6) * dt, 0, 100);
+    if (h.energy <= 0) {h.shield = false; h.sword = 'folded';}
+    if (h.blades.reload > 0) {
+      h.blades.reload = Math.max(0, h.blades.reload - dt);
+      if (!h.blades.reload) {const n = Math.min(2 - h.blades.loaded, h.blades.reserve); h.blades.loaded += n; h.blades.reserve -= n;}
+    }
+    h.scan.ttl = Math.max(0, h.scan.ttl - dt);
+    if (!h.scan.ttl) h.scan.targets = [];
+    movePlayer(s, dt, input);
+    if (input.fire) attack(s);
+    if (!playing(s)) return s;
+    if (fighting(s)) {blockEnemyGeometry(s); interceptShield(s, dt);}
+    const enemyPositions = s.enemies.map(e => e.x);
+    base.step(s, dt, {...input, left: false, right: false, fire: false});
+    if (fighting(s)) {constrainEnemies(s, enemyPositions); blockEnemyGeometry(s); stepWorld(s, dt);}
+    return s;
+  }
+  function normalized(s, raw) {
+    const h = initial(s);
+    if (!raw || typeof raw !== 'object') return h;
+    if (raw.schema != null && raw.schema !== 1) throw new Error('Version de l’arsenal Badlands non prise en charge.');
+    const c = capabilities(s), width = G.scene(s).width;
+    h.energy = cap(raw.energy, 0, 100, 100);
+    h.sword = c.sword && s.gear[s.player.selected] === 'plasma_sword' && raw.sword === 'deployed' && h.energy > 0 ? 'deployed' : 'folded';
+    h.shield = c.tech && raw.shield === true && h.energy >= 8;
+    h.blades.loaded = integer(raw.blades?.loaded, 0, 2, 2); h.blades.reserve = integer(raw.blades?.reserve, 0, 4, 4);
+    h.blades.reload = cap(raw.blades?.reload, 0, 1.1);
+    const ids = new Set();
+    if (Array.isArray(raw.blades?.dropped)) for (const v of raw.blades.dropped.slice(0, 6)) {
+      if (!v || typeof v.id !== 'string' || !/^blade-[1-9]\d{0,8}$/.test(v.id) || ids.has(v.id) ||
+        h.blades.dropped.length >= 6 - h.blades.loaded - h.blades.reserve || !Number.isFinite(v.x) || !Number.isInteger(v.depth) || v.depth < 0 || v.depth > 3) continue;
+      ids.add(v.id); h.blades.dropped.push({id: v.id, x: cap(v.x, 30, width - 30), depth: v.depth});
+    }
+    const stuck = raw.blades?.stuck, obstacle = layout(s).obstacles.find(o => o.id === stuck?.obstacleId);
+    if (c.tech && h.blades.loaded > 0 && obstacle && obstacle.depth === s.player.depth && Math.abs(s.player.x - cap(stuck.x, obstacle.x, obstacle.x + obstacle.width, obstacle.x)) <= 130) {
+      h.blades.stuck = {obstacleId: obstacle.id, x: stuck.x <= obstacle.x + obstacle.width / 2 ? obstacle.x : obstacle.x + obstacle.width, depth: obstacle.depth};
+    }
+    h.trapCells = integer(raw.trapCells, 0, 2, 2);
+    if (c.tech && Array.isArray(raw.traps)) for (const t of raw.traps.slice(0, 2)) {
+      if (!t || !/^trap-[1-9]\d{0,8}$/.test(t.id) || ids.has(t.id) || !Number.isFinite(t.x) ||
+        !Number.isInteger(t.depth) || t.depth < 0 || t.depth > 3 || !(t.ttl > 0) || h.traps.length >= 2 - h.trapCells) continue;
+      ids.add(t.id); h.traps.push({id: t.id, x: cap(t.x, 30, width - 30), depth: t.depth, arm: cap(t.arm, 0, .8), ttl: cap(t.ttl, 0, 15)});
+    }
+    const anchor = layout(s).anchors.find(a => a.id === raw.grapple?.anchorId);
+    if (c.tech && anchor && !h.blades.stuck && anchor.depth === s.player.depth &&
+      Math.abs(anchor.x - s.player.x) <= 620 && clearLine(s, s.player.x, anchor.x, anchor.depth, 0)) {
+      h.grapple = {anchorId: anchor.id, x: anchor.x, depth: anchor.depth};
+    }
+    for (const crystal of h.crystals) {
+      const v = Array.isArray(raw.crystals) ? raw.crystals.find(v => v?.id === crystal.id) : null;
+      if (!v) continue;
+      crystal.hp = integer(v.hp, 0, 2, 2);
+      if (['warning', 'falling', 'spent'].includes(v.phase) && crystal.hp === 0) {
+        crystal.phase = v.phase; crystal.timer = cap(v.timer, 0, 1.15);
+        crystal.z = v.phase === 'spent' ? 0 : cap(v.z, 0, crystal.z, crystal.z);
+      } else crystal.hp = Math.max(1, crystal.hp);
+    }
+    h.ecology.timer = cap(raw.ecology?.timer, 0, 8);
+    h.ecology.stage = h.ecology.timer >= 8 ? 2 : h.ecology.timer >= 4 ? 1 : 0;
+    h.toy.attempts = integer(raw.toy?.attempts, 0, 100000);
+    h.toy.successes = integer(raw.toy?.successes, 0, h.toy.attempts);
+    if (c.toy && ['windup', 'window', 'recovery'].includes(raw.toy?.phase)) {
+      h.toy.phase = raw.toy.phase; h.toy.timer = cap(raw.toy.timer, 0, raw.toy.phase === 'window' ? .5 : 1);
+    }
+    const maxId = [...ids].reduce((n, id) => Math.max(n, Number(id.split('-')[1]) || 0), 0);
+    h.nextId = Math.max(maxId + 1, integer(raw.nextId, 1, 999999999, 1));
+    if (h.shield || h.grapple || h.blades.stuck) h.sword = 'folded';
+    // Rebuild scan markers after restoring world state: imported saves cannot
+    // inject phantom enemies or resurrect an already fallen crystal in the HUD.
+    h.scan.ttl = c.scan ? cap(raw.scan?.ttl, 0, 4) : 0;
+    s.huntKit = h;
+    if (h.scan.ttl > 0) h.scan.targets = targets(s);
+    return h;
+  }
+  G.create = (...args) => {const s = base.create(...args); ensure(s); return s;};
+  G.attack = attack;
+  G.step = step;
+  G.action = (s, name) => {
+    const h = ensure(s);
+    if (commands.has(name)) return command(s, name);
+    if (name === 'fire') {attack(s); return s;}
+    if (h.blades.stuck && ['depth', 'jump', 'cycle'].includes(name)) {s.message = 'Détacher ou retirer la lame avant de repartir.'; return s;}
+    if (name === 'depth' && playing(s)) {
+      const depth = (s.player.depth + 1) % 4;
+      if (firstWall(s, s.player.x, s.player.x, depth, 0)) {s.message = 'Passage occupé par une colonne ; se décaler avant de changer de plan.'; return s;}
+      h.grapple = null;
+    }
+    const next = base.action(s, name);
+    if (next !== s) {
+      const fresh = initial(next);
+      // A retry is the existing checkpoint reset. Normal exits carry the actual
+      // remaining ammunition and energy, rather than refill at every doorway.
+      if (name !== 'retry' && next.campaign === s.campaign) {
+        fresh.energy = h.energy; fresh.blades.loaded = h.blades.loaded;
+        fresh.blades.reserve = h.blades.reserve; fresh.trapCells = h.trapCells;
+        fresh.toy.attempts = h.toy.attempts; fresh.toy.successes = h.toy.successes;
+        fresh.nextId = h.nextId;
+      }
+      next.huntKit = fresh;
+    } else if (s.gear[s.player.selected] !== 'plasma_sword') h.sword = 'folded';
+    return next;
+  };
+  G.restore = raw => {
+    const v = typeof raw === 'string' ? JSON.parse(raw) : copy(raw);
+    const s = base.restore(v); s.huntKit = normalized(s, v.huntKit);
+    if (s.campaign === 'expedition' && s.scene === 'bl_kalisk') {
+      for (const e of s.enemies) if (e.id === 'kalisk_boss') {
+        e.hp = Math.max(e.hp, e.maxHp * .45);
+        e.phase = e.hp <= e.maxHp / 3 ? 3 : e.hp <= e.maxHp * 2 / 3 ? 2 : 1;
+      }
+    }
+    return s;
+  };
+  function summary(s) {
+    const h = s.huntKit || initial(s), c = capabilities(s);
+    if (!c.yautja && !c.scan) return '';
+    return `Énergie ${Math.ceil(h.energy)}%${c.sword ? ` · Épée ${h.sword === 'deployed' ? 'active' : 'repliée'}` : ''}` +
+      (c.tech ? ` · Lames ${h.blades.loaded}/2 + ${h.blades.reserve}${h.blades.reload ? ' (recharge)' : ''}${h.blades.stuck ? ' (coincée)' : ''} · Pièges ${h.trapCells}` : '') +
+      (h.shield ? ' · Bouclier frontal' : '');
+  }
+  globalThis.BADLANDS_HUNT_KIT = Object.freeze({version: 1, layout, capabilities, targets, summary});
+})();
