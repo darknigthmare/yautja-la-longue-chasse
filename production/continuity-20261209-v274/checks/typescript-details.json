@@ -1,0 +1,18 @@
+{
+  "status": "PASS",
+  "strict": true,
+  "typescript": "5.9.3",
+  "base": "140c0a8873b95b6241c02d0fb33c09c3d48b7599",
+  "targets": [
+    "app/game/isles/islesSceneV1.ts",
+    "tests/browser/isles-shadow-reuse-v274.fixture.ts"
+  ],
+  "sourceSha256": {
+    "app/game/isles/islesSceneV1.ts": "97086f9af7e445b9a1f083239b2e0fc5eacf6bc50dd542cba10b070d0f909a77",
+    "tests/browser/isles-shadow-reuse-v274.fixture.ts": "a038c1c10120c8a481fe04792d2876a0a634cafda3a1ea3e5db36f22f1f3f9a0"
+  },
+  "changedDuringCheck": [],
+  "sourceFiles": 1403,
+  "diagnostics": [],
+  "scope": "Strict syntactic and semantic diagnostics of every app/browser-fixture TypeScript file changed since the recorded base, including untracked files and resolving real dependencies. Not a full repository tsc or production build."
+}

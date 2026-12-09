@@ -1,0 +1,697 @@
+{
+  "schema": 1,
+  "scope": "production/continuity-20261209-v274",
+  "exclusions": [
+    "evidence-consistency.json",
+    "evidence-inventory.json",
+    "publication/ and root publication-prefixed files; independently verified after publication freeze"
+  ],
+  "files": [
+    {
+      "path": "checks/node-tests.txt",
+      "bytes": 17350,
+      "sha256": "ca19a1180d9103761c53d3aadd998191a11ecffaee1de56f01a6f981b0cbc06d"
+    },
+    {
+      "path": "checks/typescript-details.json",
+      "bytes": 799,
+      "sha256": "3fe55816f1755fb6adc796d811af8888929cc41a003dd6d54179cb587a142196"
+    },
+    {
+      "path": "checks/typescript.txt",
+      "bytes": 504,
+      "sha256": "41123d660cb00331dbc090c56604c291d4e96476118015089966003e6f14962c"
+    },
+    {
+      "path": "checks/verification.json",
+      "bytes": 86760,
+      "sha256": "0d18323a155ea83cb9044c6f2e60bb88ba084207e3e0ad70398cbed67fbef2c7"
+    },
+    {
+      "path": "continuity-gates-review-01/summary.json",
+      "bytes": 1704,
+      "sha256": "6b422342207e6d5d0f5afd0e26349e0db18ae90843adee7075d70690608eee32"
+    },
+    {
+      "path": "isles-multiclient21-after-01/01-realtime-classic-observes-feral.png",
+      "bytes": 185886,
+      "sha256": "d36642e19d2a7ae12eb3826feedd79a415949b67ecd5ae5fa659d27557fd17d3"
+    },
+    {
+      "path": "isles-multiclient21-after-01/02-realtime-feral-observes-classic.png",
+      "bytes": 191030,
+      "sha256": "885f7f525af2fdeb9669ec06d74f342baf23c1cefe6f22bd24bedf744ea13954"
+    },
+    {
+      "path": "isles-multiclient21-after-01/03-native-feral.png",
+      "bytes": 137714,
+      "sha256": "7db8c20ef9b969fe5b5258d1f39873e31f440002260d99709635d36101a8fa85"
+    },
+    {
+      "path": "isles-multiclient21-after-01/04-native-classic.png",
+      "bytes": 139861,
+      "sha256": "fa19161e78daab0839f5590a9c090c146f1172e9fd0123fcae16275bbb254c68"
+    },
+    {
+      "path": "isles-multiclient21-after-01/05-remote-running.png",
+      "bytes": 140053,
+      "sha256": "7bfdf1fe2a8996e5ac546396fec51b334b43cb94568c3183ac3dc2a27a05b8a4"
+    },
+    {
+      "path": "isles-multiclient21-after-01/06-remote-aim-and-lens.png",
+      "bytes": 137496,
+      "sha256": "2b4d0b2a91458ce0dfdc78a259dc530512e87181c45adb0a3ae10a4d47c3241c"
+    },
+    {
+      "path": "isles-multiclient21-after-01/07-remote-optical-cloak.png",
+      "bytes": 188338,
+      "sha256": "8954529d7174974c958db662ed60932cc3aa519a62d20f817bd47f90df51436b"
+    },
+    {
+      "path": "isles-multiclient21-after-01/console.log",
+      "bytes": 373,
+      "sha256": "e2da9d348af4df40c7c5a4fe9eba5a5cad7109c5a2213bca082b760a6be73fb7"
+    },
+    {
+      "path": "isles-multiclient21-after-01/failure-0.png",
+      "bytes": 178654,
+      "sha256": "7ea731d26403f87d61f1f416427fbf7e8afdf18f77e33d6284f0fb2658d94312"
+    },
+    {
+      "path": "isles-multiclient21-after-01/failure-1.png",
+      "bytes": 190762,
+      "sha256": "e0bb7b098c0eae02b43b6a8067ee961df66cdd758e24e315c73f5312f751b711"
+    },
+    {
+      "path": "isles-multiclient21-after-01/flash-timing-analysis.json",
+      "bytes": 52731,
+      "sha256": "ce46464163d44351c152ac64bbb1cb4d12f45f9c22917cff5fde51b794ceb0ae"
+    },
+    {
+      "path": "isles-multiclient21-after-01/flash-timing-analysis.md",
+      "bytes": 4165,
+      "sha256": "f50749965232b9dd6936b385ed8bc4c8261b6fb3d7fb62a20a225be5129ec65f"
+    },
+    {
+      "path": "isles-multiclient21-after-01/verification.json",
+      "bytes": 1925118,
+      "sha256": "312d43816ff1bb57cc87a65cb291b88859bc3bb19d58ef906bcc1e0c62b4b3a1"
+    },
+    {
+      "path": "isles-receiver13-after-01/01-native-feral-rest.png",
+      "bytes": 137422,
+      "sha256": "7a24a28b17792bd52463754cf16aed51b565b66449de9037065cbe071925b6ae"
+    },
+    {
+      "path": "isles-receiver13-after-01/console.log",
+      "bytes": 629,
+      "sha256": "b66b5af0b2289c15d69c2fa64e2422171be15602fc6c523f0daa10a05181990c"
+    },
+    {
+      "path": "isles-receiver13-after-01/failure.png",
+      "bytes": 177164,
+      "sha256": "c8486ec59bb3ebffc766c25bf73abe5017c14f7e7400c67c91ee0f51751c3ad1"
+    },
+    {
+      "path": "isles-receiver13-after-01/timing-analysis.json",
+      "bytes": 14126,
+      "sha256": "6b8d7744e350d5b431b4da20f4f5fd14fdff878e1d6c7647a72b306a1b83cb2c"
+    },
+    {
+      "path": "isles-receiver13-after-01/timing-analysis.md",
+      "bytes": 3118,
+      "sha256": "17ff6c964361a67f44c30feafc37afdcf66a122abc369de15fec3fa2de1017b5"
+    },
+    {
+      "path": "isles-receiver13-after-01/verification.json",
+      "bytes": 1133733,
+      "sha256": "d454f7c27d6f030352308bb4aa845a2575c27e10eb48ecb38ced12254ef581f3"
+    },
+    {
+      "path": "shadow-reuse/after-01/console.json",
+      "bytes": 3,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "path": "shadow-reuse/after-01/console.log",
+      "bytes": 920,
+      "sha256": "82f09a1852cbbc1a677562fa3ff53e72a9f65fa831327b344f7a0f3e04cb0935"
+    },
+    {
+      "path": "shadow-reuse/after-01/observer.js",
+      "bytes": 3741,
+      "sha256": "f9aab82a03b5f373c438cba37fd6af13c79c56bf9a99106fb3cfe89918e1d19c"
+    },
+    {
+      "path": "shadow-reuse/after-01/surface-all-hunters-departed-scene.png",
+      "bytes": 16313,
+      "sha256": "80a611fb5ef56b126d4e3ce047b91c6d8e99b3d54d1632adf7fa72fcdbd0e1cf"
+    },
+    {
+      "path": "shadow-reuse/after-01/surface-animated-caster-a-scene.png",
+      "bytes": 33580,
+      "sha256": "ec7f25eafe353eb92cb2c234a12cc0ecffb18112db6e662553816baca3f585d0"
+    },
+    {
+      "path": "shadow-reuse/after-01/surface-animated-caster-b-scene.png",
+      "bytes": 33232,
+      "sha256": "3454bc4a23b5575d1df26db80cb8a7802965fbb32922f63dce8f8ea5831c4aeb"
+    },
+    {
+      "path": "shadow-reuse/after-01/surface-camera-move-run-scene.png",
+      "bytes": 78674,
+      "sha256": "23cdf201b292711c00e04d093e9207734930c5b4b0d86e3b7ef86e607888c28e"
+    },
+    {
+      "path": "shadow-reuse/after-01/surface-entering-cloak-scene.png",
+      "bytes": 45714,
+      "sha256": "1eeff97f2935620d332ef7e5f41b3dbaa96d17db7e5b347362c948eeb9d5af9c"
+    },
+    {
+      "path": "shadow-reuse/after-01/surface-explicit-shadow-invalidation-scene.png",
+      "bytes": 33902,
+      "sha256": "0c095762b610c833227bd61a697d5eeb5790ff21a333dc9cb7bea69e98e21900"
+    },
+    {
+      "path": "shadow-reuse/after-01/surface-first-allocation-remote-fallback-scene.png",
+      "bytes": 25160,
+      "sha256": "9262973835e0ff388ccb3a5d8e8f1f86d47c629981eddd8e4ad206ca0f76afc1"
+    },
+    {
+      "path": "shadow-reuse/after-01/surface-last-refractor-disappears-scene.png",
+      "bytes": 32009,
+      "sha256": "989499445d2dd665af7ab656a8a3afd75d8e6284bc9773c183b4725718792b23"
+    },
+    {
+      "path": "shadow-reuse/after-01/surface-leap-flight-local-body.png",
+      "bytes": 150361,
+      "sha256": "3123ac34f69a5436337b4f5408432ea360a59b2cac51016c2050d20b7180c128"
+    },
+    {
+      "path": "shadow-reuse/after-01/surface-leap-flight-local-optics.png",
+      "bytes": 6832,
+      "sha256": "45dc106d8e777abe82d9eb6929bce9c06d52c824bc220e1e70426daedceb34c7"
+    },
+    {
+      "path": "shadow-reuse/after-01/surface-leap-flight-remote-body.png",
+      "bytes": 144287,
+      "sha256": "7377dcb22dff7aeca703e34f33a6d38fcaf41ac5337c5df23402a6e0dad3b321"
+    },
+    {
+      "path": "shadow-reuse/after-01/surface-leap-flight-remote-optics.png",
+      "bytes": 6882,
+      "sha256": "5747aba7780f5f5b394505b78965b3d156646b02eabb76720a83695e2f9f3d55"
+    },
+    {
+      "path": "shadow-reuse/after-01/surface-leap-flight-scene.png",
+      "bytes": 84075,
+      "sha256": "7d1b7d15ab1c1c7fac1e3dc64192c2b0626a0b40ea52990e65cf724d363ba503"
+    },
+    {
+      "path": "shadow-reuse/after-01/surface-leap-land-scene.png",
+      "bytes": 33813,
+      "sha256": "8642cbcf6eb5b42822d43a94c599b4e61cb4dd7379e1f6de541cc8133f2470ff"
+    },
+    {
+      "path": "shadow-reuse/after-01/surface-leaving-cloak-scene.png",
+      "bytes": 40642,
+      "sha256": "bce70acd873b8500d53accc2ae117e9dcd642733dde66486f5456c7d823e7618"
+    },
+    {
+      "path": "shadow-reuse/after-01/surface-native-accessory-hidden-scene.png",
+      "bytes": 34199,
+      "sha256": "1530b8e91068a549316252602be8226bc85c526bada1d0f459541aec616a6a8f"
+    },
+    {
+      "path": "shadow-reuse/after-01/surface-native-accessory-visible-scene.png",
+      "bytes": 35196,
+      "sha256": "e38a5d7f5be9044be1ac8129cb0b8ea87c990647d083ab84543bbe3785616e2c"
+    },
+    {
+      "path": "shadow-reuse/after-01/surface-night-scene.png",
+      "bytes": 33875,
+      "sha256": "6781f7dd4564ba0717858e3e796ae5fe2e955bc0f4c15eb25e968a54b11a51f4"
+    },
+    {
+      "path": "shadow-reuse/after-01/surface-return-surface-scene.png",
+      "bytes": 34027,
+      "sha256": "ea0856701b97c570b05070e50a87166ed23765bd89d654b89e5e1eb1333b8a7d"
+    },
+    {
+      "path": "shadow-reuse/after-01/surface-thermal-local-body.png",
+      "bytes": 123894,
+      "sha256": "510b6619d7631230932505b4b5c73dc9fc4f54c28e865114f3af7565201431bd"
+    },
+    {
+      "path": "shadow-reuse/after-01/surface-thermal-local-optics.png",
+      "bytes": 5862,
+      "sha256": "f60e7e6f2407c5a8281b6231d04dd5e1673cc804052831dcfe3720327c771419"
+    },
+    {
+      "path": "shadow-reuse/after-01/surface-thermal-remote-body.png",
+      "bytes": 124788,
+      "sha256": "23117d87ed8d47281100e553db17fcf5c2a831101b3d5f06dec6adaa0a44d59f"
+    },
+    {
+      "path": "shadow-reuse/after-01/surface-thermal-remote-optics.png",
+      "bytes": 5862,
+      "sha256": "f60e7e6f2407c5a8281b6231d04dd5e1673cc804052831dcfe3720327c771419"
+    },
+    {
+      "path": "shadow-reuse/after-01/surface-thermal-return-normal-scene.png",
+      "bytes": 34227,
+      "sha256": "394a62c4a9e84495f27fc263b3837984096aacd15da612161ae611dd25fe1717"
+    },
+    {
+      "path": "shadow-reuse/after-01/surface-thermal-scene.png",
+      "bytes": 39416,
+      "sha256": "c2d08a3f3a9cb803235d99bf71faea50d9873e272b17d296c24991127dac114d"
+    },
+    {
+      "path": "shadow-reuse/after-01/surface-two-native-cloaked-idle-scene.png",
+      "bytes": 33972,
+      "sha256": "963351d3e94f059df711d4428950891197d3d2bcb4efddabcf3a295e74e3c81a"
+    },
+    {
+      "path": "shadow-reuse/after-01/surface-two-native-pulse-local-body.png",
+      "bytes": 142806,
+      "sha256": "50b72ed81ef0b7927eaf93fa2f5e7ee22130785d84c04e20020eb44916e33b10"
+    },
+    {
+      "path": "shadow-reuse/after-01/surface-two-native-pulse-local-optics.png",
+      "bytes": 6876,
+      "sha256": "162795c0cf6d72805717cae54369944d89abd481eb1c4079eba53622a280874f"
+    },
+    {
+      "path": "shadow-reuse/after-01/surface-two-native-pulse-remote-body.png",
+      "bytes": 144287,
+      "sha256": "7377dcb22dff7aeca703e34f33a6d38fcaf41ac5337c5df23402a6e0dad3b321"
+    },
+    {
+      "path": "shadow-reuse/after-01/surface-two-native-pulse-remote-optics.png",
+      "bytes": 6882,
+      "sha256": "5747aba7780f5f5b394505b78965b3d156646b02eabb76720a83695e2f9f3d55"
+    },
+    {
+      "path": "shadow-reuse/after-01/surface-two-native-pulse-scene.png",
+      "bytes": 33229,
+      "sha256": "27ae10f5f6708b18adb7c6da9b7dec70a483cf9cac8274cc25e9adad0ba26e9b"
+    },
+    {
+      "path": "shadow-reuse/after-01/surface-underground-entry-scene.png",
+      "bytes": 231940,
+      "sha256": "931a5926d3de3e5d8cf1392c1789cd9a6b62933de0c286ee0490906f0101a068"
+    },
+    {
+      "path": "shadow-reuse/after-01/surface-visible-next-frame-scene.png",
+      "bytes": 32895,
+      "sha256": "87749f24f5e2cf10cc2f6f9fc5111e41afe23eba50df3d7c3b1b5132df9d1336"
+    },
+    {
+      "path": "shadow-reuse/after-01/underground-first-first-allocation-underground-scene.png",
+      "bytes": 229438,
+      "sha256": "4770259c544585eefd86aeac2336345780a5227ed81f60147818e48d2e95e3d4"
+    },
+    {
+      "path": "shadow-reuse/after-01/underground-first-first-return-surface-scene.png",
+      "bytes": 21928,
+      "sha256": "18c03f71b09b408d525e903d6324b9c4e3f01c78fbf9e5aaea7e88f3a3f5800f"
+    },
+    {
+      "path": "shadow-reuse/after-01/underground-first-underground-initialized-scene.png",
+      "bytes": 229686,
+      "sha256": "18a434df7554c22be5fe388ebd3b56d118e04988f279bae8b3211f7c56b14438"
+    },
+    {
+      "path": "shadow-reuse/after-01/verification.json",
+      "bytes": 227972,
+      "sha256": "cf4ab4184f4a2879c26f8748401802c94d1e8110717562f805e8bd38988941f3"
+    },
+    {
+      "path": "shadow-reuse/after-01/verification.partial.json",
+      "bytes": 189010,
+      "sha256": "a4ee40f59f2bc787caf6b8d78e11dbd768a4234792478a1b26854642d7592907"
+    },
+    {
+      "path": "shadow-reuse/baseline-01/build-only.json",
+      "bytes": 381,
+      "sha256": "937aa547cbf27f1c732a5b9b2631ddf1893aefd726c491854e17338e37110a28"
+    },
+    {
+      "path": "shadow-reuse/baseline-01/console.json",
+      "bytes": 3,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "path": "shadow-reuse/baseline-01/console.log",
+      "bytes": 926,
+      "sha256": "f79c67d73746bb926f12da94dad76d89effd17042fd585c1fc254efafd1f9e3f"
+    },
+    {
+      "path": "shadow-reuse/baseline-01/observer.js",
+      "bytes": 3741,
+      "sha256": "f9aab82a03b5f373c438cba37fd6af13c79c56bf9a99106fb3cfe89918e1d19c"
+    },
+    {
+      "path": "shadow-reuse/baseline-01/surface-all-hunters-departed-scene.png",
+      "bytes": 16313,
+      "sha256": "80a611fb5ef56b126d4e3ce047b91c6d8e99b3d54d1632adf7fa72fcdbd0e1cf"
+    },
+    {
+      "path": "shadow-reuse/baseline-01/surface-animated-caster-a-scene.png",
+      "bytes": 33580,
+      "sha256": "ec7f25eafe353eb92cb2c234a12cc0ecffb18112db6e662553816baca3f585d0"
+    },
+    {
+      "path": "shadow-reuse/baseline-01/surface-animated-caster-b-scene.png",
+      "bytes": 33232,
+      "sha256": "3454bc4a23b5575d1df26db80cb8a7802965fbb32922f63dce8f8ea5831c4aeb"
+    },
+    {
+      "path": "shadow-reuse/baseline-01/surface-camera-move-run-scene.png",
+      "bytes": 78674,
+      "sha256": "23cdf201b292711c00e04d093e9207734930c5b4b0d86e3b7ef86e607888c28e"
+    },
+    {
+      "path": "shadow-reuse/baseline-01/surface-entering-cloak-scene.png",
+      "bytes": 45714,
+      "sha256": "1eeff97f2935620d332ef7e5f41b3dbaa96d17db7e5b347362c948eeb9d5af9c"
+    },
+    {
+      "path": "shadow-reuse/baseline-01/surface-explicit-shadow-invalidation-scene.png",
+      "bytes": 33902,
+      "sha256": "0c095762b610c833227bd61a697d5eeb5790ff21a333dc9cb7bea69e98e21900"
+    },
+    {
+      "path": "shadow-reuse/baseline-01/surface-first-allocation-remote-fallback-scene.png",
+      "bytes": 25160,
+      "sha256": "9262973835e0ff388ccb3a5d8e8f1f86d47c629981eddd8e4ad206ca0f76afc1"
+    },
+    {
+      "path": "shadow-reuse/baseline-01/surface-last-refractor-disappears-scene.png",
+      "bytes": 32009,
+      "sha256": "989499445d2dd665af7ab656a8a3afd75d8e6284bc9773c183b4725718792b23"
+    },
+    {
+      "path": "shadow-reuse/baseline-01/surface-leap-flight-local-body.png",
+      "bytes": 150361,
+      "sha256": "3123ac34f69a5436337b4f5408432ea360a59b2cac51016c2050d20b7180c128"
+    },
+    {
+      "path": "shadow-reuse/baseline-01/surface-leap-flight-local-optics.png",
+      "bytes": 6832,
+      "sha256": "45dc106d8e777abe82d9eb6929bce9c06d52c824bc220e1e70426daedceb34c7"
+    },
+    {
+      "path": "shadow-reuse/baseline-01/surface-leap-flight-remote-body.png",
+      "bytes": 144287,
+      "sha256": "7377dcb22dff7aeca703e34f33a6d38fcaf41ac5337c5df23402a6e0dad3b321"
+    },
+    {
+      "path": "shadow-reuse/baseline-01/surface-leap-flight-remote-optics.png",
+      "bytes": 6882,
+      "sha256": "5747aba7780f5f5b394505b78965b3d156646b02eabb76720a83695e2f9f3d55"
+    },
+    {
+      "path": "shadow-reuse/baseline-01/surface-leap-flight-scene.png",
+      "bytes": 84075,
+      "sha256": "7d1b7d15ab1c1c7fac1e3dc64192c2b0626a0b40ea52990e65cf724d363ba503"
+    },
+    {
+      "path": "shadow-reuse/baseline-01/surface-leap-land-scene.png",
+      "bytes": 33813,
+      "sha256": "8642cbcf6eb5b42822d43a94c599b4e61cb4dd7379e1f6de541cc8133f2470ff"
+    },
+    {
+      "path": "shadow-reuse/baseline-01/surface-leaving-cloak-scene.png",
+      "bytes": 40642,
+      "sha256": "bce70acd873b8500d53accc2ae117e9dcd642733dde66486f5456c7d823e7618"
+    },
+    {
+      "path": "shadow-reuse/baseline-01/surface-native-accessory-hidden-scene.png",
+      "bytes": 34199,
+      "sha256": "1530b8e91068a549316252602be8226bc85c526bada1d0f459541aec616a6a8f"
+    },
+    {
+      "path": "shadow-reuse/baseline-01/surface-native-accessory-visible-scene.png",
+      "bytes": 35196,
+      "sha256": "e38a5d7f5be9044be1ac8129cb0b8ea87c990647d083ab84543bbe3785616e2c"
+    },
+    {
+      "path": "shadow-reuse/baseline-01/surface-night-scene.png",
+      "bytes": 33875,
+      "sha256": "6781f7dd4564ba0717858e3e796ae5fe2e955bc0f4c15eb25e968a54b11a51f4"
+    },
+    {
+      "path": "shadow-reuse/baseline-01/surface-return-surface-scene.png",
+      "bytes": 34027,
+      "sha256": "ea0856701b97c570b05070e50a87166ed23765bd89d654b89e5e1eb1333b8a7d"
+    },
+    {
+      "path": "shadow-reuse/baseline-01/surface-thermal-local-body.png",
+      "bytes": 123894,
+      "sha256": "510b6619d7631230932505b4b5c73dc9fc4f54c28e865114f3af7565201431bd"
+    },
+    {
+      "path": "shadow-reuse/baseline-01/surface-thermal-local-optics.png",
+      "bytes": 5862,
+      "sha256": "f60e7e6f2407c5a8281b6231d04dd5e1673cc804052831dcfe3720327c771419"
+    },
+    {
+      "path": "shadow-reuse/baseline-01/surface-thermal-remote-body.png",
+      "bytes": 124788,
+      "sha256": "23117d87ed8d47281100e553db17fcf5c2a831101b3d5f06dec6adaa0a44d59f"
+    },
+    {
+      "path": "shadow-reuse/baseline-01/surface-thermal-remote-optics.png",
+      "bytes": 5862,
+      "sha256": "f60e7e6f2407c5a8281b6231d04dd5e1673cc804052831dcfe3720327c771419"
+    },
+    {
+      "path": "shadow-reuse/baseline-01/surface-thermal-return-normal-scene.png",
+      "bytes": 34227,
+      "sha256": "394a62c4a9e84495f27fc263b3837984096aacd15da612161ae611dd25fe1717"
+    },
+    {
+      "path": "shadow-reuse/baseline-01/surface-thermal-scene.png",
+      "bytes": 39416,
+      "sha256": "c2d08a3f3a9cb803235d99bf71faea50d9873e272b17d296c24991127dac114d"
+    },
+    {
+      "path": "shadow-reuse/baseline-01/surface-two-native-cloaked-idle-scene.png",
+      "bytes": 33972,
+      "sha256": "963351d3e94f059df711d4428950891197d3d2bcb4efddabcf3a295e74e3c81a"
+    },
+    {
+      "path": "shadow-reuse/baseline-01/surface-two-native-pulse-local-body.png",
+      "bytes": 142806,
+      "sha256": "50b72ed81ef0b7927eaf93fa2f5e7ee22130785d84c04e20020eb44916e33b10"
+    },
+    {
+      "path": "shadow-reuse/baseline-01/surface-two-native-pulse-local-optics.png",
+      "bytes": 6876,
+      "sha256": "162795c0cf6d72805717cae54369944d89abd481eb1c4079eba53622a280874f"
+    },
+    {
+      "path": "shadow-reuse/baseline-01/surface-two-native-pulse-remote-body.png",
+      "bytes": 144287,
+      "sha256": "7377dcb22dff7aeca703e34f33a6d38fcaf41ac5337c5df23402a6e0dad3b321"
+    },
+    {
+      "path": "shadow-reuse/baseline-01/surface-two-native-pulse-remote-optics.png",
+      "bytes": 6882,
+      "sha256": "5747aba7780f5f5b394505b78965b3d156646b02eabb76720a83695e2f9f3d55"
+    },
+    {
+      "path": "shadow-reuse/baseline-01/surface-two-native-pulse-scene.png",
+      "bytes": 33229,
+      "sha256": "27ae10f5f6708b18adb7c6da9b7dec70a483cf9cac8274cc25e9adad0ba26e9b"
+    },
+    {
+      "path": "shadow-reuse/baseline-01/surface-underground-entry-scene.png",
+      "bytes": 231940,
+      "sha256": "931a5926d3de3e5d8cf1392c1789cd9a6b62933de0c286ee0490906f0101a068"
+    },
+    {
+      "path": "shadow-reuse/baseline-01/surface-visible-next-frame-scene.png",
+      "bytes": 32895,
+      "sha256": "87749f24f5e2cf10cc2f6f9fc5111e41afe23eba50df3d7c3b1b5132df9d1336"
+    },
+    {
+      "path": "shadow-reuse/baseline-01/underground-first-first-allocation-underground-scene.png",
+      "bytes": 229438,
+      "sha256": "4770259c544585eefd86aeac2336345780a5227ed81f60147818e48d2e95e3d4"
+    },
+    {
+      "path": "shadow-reuse/baseline-01/underground-first-first-return-surface-scene.png",
+      "bytes": 21928,
+      "sha256": "18c03f71b09b408d525e903d6324b9c4e3f01c78fbf9e5aaea7e88f3a3f5800f"
+    },
+    {
+      "path": "shadow-reuse/baseline-01/underground-first-underground-initialized-scene.png",
+      "bytes": 229686,
+      "sha256": "18a434df7554c22be5fe388ebd3b56d118e04988f279bae8b3211f7c56b14438"
+    },
+    {
+      "path": "shadow-reuse/baseline-01/verification.json",
+      "bytes": 224033,
+      "sha256": "2ccfb53b49b373a51da5a1345c05266b7b32f522f87e8c82ef56a34eb491c7e3"
+    },
+    {
+      "path": "shadow-reuse/baseline-01/verification.partial.json",
+      "bytes": 190538,
+      "sha256": "7ee147e0a0edfaa1b37e6a5e8c70292a2864a9b1691ab3f3fddd655e968b49ac"
+    },
+    {
+      "path": "shadow-reuse/review-01/comparison.json",
+      "bytes": 26590,
+      "sha256": "6a6d6a55597a56698a4b676acedc75fce96de6e4677d5a4c84eec69387a82285"
+    },
+    {
+      "path": "shadow-reuse/review-01/comparison.md",
+      "bytes": 7714,
+      "sha256": "a0f217c3d1ee1ac4fb0fe9627d9474a92d399d352a8bbf506b5501432acd5147"
+    },
+    {
+      "path": "three-cost-after-v274-cloaked/condition-before.png",
+      "bytes": 177920,
+      "sha256": "4726ebee543255ae8c878d6d539e330d0ef26be7d3d3df1b4ce7829e887afd0f"
+    },
+    {
+      "path": "three-cost-after-v274-cloaked/instrumentation.json",
+      "bytes": 100104,
+      "sha256": "4b799be18a7e1ce05da7b116edd1d776df839a46ee72a869f1e25a3a2c3b3e12"
+    },
+    {
+      "path": "three-cost-after-v274-cloaked/run.log",
+      "bytes": 14632,
+      "sha256": "c4e1ceb58cc988b3bbeb943502cf642908f3d5b70ab6a4a310ca8f4a2ecc0fe8"
+    },
+    {
+      "path": "three-cost-after-v274-cloaked/verification.json",
+      "bytes": 281539,
+      "sha256": "dec3e50576c94aaa4e536c79adbdb2439c32546237602700c9553c2372453c82"
+    },
+    {
+      "path": "three-cost-after-v274-visible/condition-before.png",
+      "bytes": 176859,
+      "sha256": "49a287262205b56af48e069fe8a2938d2a1154f411189f1032272c04af2d758e"
+    },
+    {
+      "path": "three-cost-after-v274-visible/instrumentation.json",
+      "bytes": 100104,
+      "sha256": "067b19db50f8a1fa5cb8fe47a50df0aac8a5e855416466ea043cee6cadf893a8"
+    },
+    {
+      "path": "three-cost-after-v274-visible/run.log",
+      "bytes": 10155,
+      "sha256": "f2bdb4f5a047222e6b98b5ab5ac0c474762c3b7a8adf99c7a273a05e25559e92"
+    },
+    {
+      "path": "three-cost-after-v274-visible/verification.json",
+      "bytes": 238757,
+      "sha256": "4d1a368ffb468e8a97f5f13b0585bb8882d284f9a934576d3ff579d341cfc039"
+    },
+    {
+      "path": "three-cost-baseline-findings-v274.md",
+      "bytes": 8067,
+      "sha256": "3aa333b09857804717e9f9ab79557014876d967026139e81c8319074d605ba54"
+    },
+    {
+      "path": "three-cost-baseline-summary-v274.json",
+      "bytes": 49937,
+      "sha256": "459770fc59e87a003f404fdabd7cbecf9fff39aa6031bc843317807e6e523604"
+    },
+    {
+      "path": "three-cost-baseline-v273-cloaked/condition-before.png",
+      "bytes": 177217,
+      "sha256": "6d31fcc576a0cf49d7b97a9086d8c00060719aad2f06ec3eaca499a326cad312"
+    },
+    {
+      "path": "three-cost-baseline-v273-cloaked/instrumentation.json",
+      "bytes": 100107,
+      "sha256": "f88aa7243e7ac812537e045309310c232e49bcd52c811bebd291220ac6d45100"
+    },
+    {
+      "path": "three-cost-baseline-v273-cloaked/run.log",
+      "bytes": 15644,
+      "sha256": "2d8e3f90bd38184d102b8f80b66bb545071e59223a33d71ac753ed09f99b5a66"
+    },
+    {
+      "path": "three-cost-baseline-v273-cloaked/verification.json",
+      "bytes": 292994,
+      "sha256": "39d40a7fbbca690382e1a4c6f786e92dc224d0b4a005666e94e4a26f736c3c0b"
+    },
+    {
+      "path": "three-cost-baseline-v273-visible-r2/condition-before.png",
+      "bytes": 176842,
+      "sha256": "f3a62699312541ecd89d501c0b6a4558cfb534448f3c4c1cc7f7f1ac08f0961e"
+    },
+    {
+      "path": "three-cost-baseline-v273-visible-r2/instrumentation.json",
+      "bytes": 100110,
+      "sha256": "a087874a881676f454dde1b64547450ea5ba3d71144b0f2a622ffd06f907d7db"
+    },
+    {
+      "path": "three-cost-baseline-v273-visible-r2/run.log",
+      "bytes": 9972,
+      "sha256": "1eb5ecdbd320fda0c9c8d9bf2986496e7baf5d61dd216deb962ec1bc84315bfe"
+    },
+    {
+      "path": "three-cost-baseline-v273-visible-r2/verification.json",
+      "bytes": 238835,
+      "sha256": "95c3893e60f6194b933aa90d35b556bb337e51e2318932ddacd258887031b040"
+    },
+    {
+      "path": "three-cost-baseline-v273-visible/condition-before.png",
+      "bytes": 176840,
+      "sha256": "f7c9998c1f74617ee98fa345cad8526a513261277a79a1fe6e6a9b0ec58e4f62"
+    },
+    {
+      "path": "three-cost-baseline-v273-visible/diagnostic-source/qa-isles-three-cost-v274-instrument.mjs",
+      "bytes": 3915,
+      "sha256": "c91d9abc96009d742d138dd360fef44bba44754eac148a7a57f637e1a4607ac7"
+    },
+    {
+      "path": "three-cost-baseline-v273-visible/diagnostic-source/qa-isles-three-cost-v274-runtime.mjs",
+      "bytes": 5889,
+      "sha256": "adfe249443bcf468ed147f3a925b56797db6698dc4e139000066264ae8a23346"
+    },
+    {
+      "path": "three-cost-baseline-v273-visible/diagnostic-source/qa-isles-three-cost-v274.mjs",
+      "bytes": 24987,
+      "sha256": "940a03b46ea75b02611213a03756baa79d7161491816b13c9164b12da0436cd1"
+    },
+    {
+      "path": "three-cost-baseline-v273-visible/diagnostic-source/qa-isles-three-cost-v274.test.mjs",
+      "bytes": 4414,
+      "sha256": "8b2dec4bba9d5dcc59c0a6f5f6366cd9e8dd41b608e07dcb3ca2ef8b1856e317"
+    },
+    {
+      "path": "three-cost-baseline-v273-visible/instrumentation.json",
+      "bytes": 99500,
+      "sha256": "af82717768941359424cf65361031a84a0cbaf62500762259c37cef251e56b40"
+    },
+    {
+      "path": "three-cost-baseline-v273-visible/run.log",
+      "bytes": 10387,
+      "sha256": "b284faafe9be41f08c95f418f044dd9c5d1fc12186a89ac64a6265ebd67d8b22"
+    },
+    {
+      "path": "three-cost-baseline-v273-visible/verification.json",
+      "bytes": 239136,
+      "sha256": "73fa2ed54a49e75ec2b9612543ee1576e57a883221abb635134e87e3ae063fdb"
+    },
+    {
+      "path": "three-cost-comparison-v274.json",
+      "bytes": 107067,
+      "sha256": "509f4d422cb9bf4b0060e4ab8fcea555196e47782a743a8be6df1c845f861d2a"
+    },
+    {
+      "path": "three-cost-findings-v274.md",
+      "bytes": 7370,
+      "sha256": "f61e03a186f440edd5208d19ff61aee79202731799c08898774674d6a45af963"
+    }
+  ],
+  "contentSha256": "e0528d1c71e9b0ab5500a67af48e108eaec984282eb5c841772c7e9a3b4c8dd1"
+}

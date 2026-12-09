@@ -1,0 +1,667 @@
+{
+  "schema": 1,
+  "version": "V274",
+  "createdAt": "2026-12-09T10:39:59.520Z",
+  "integrity": "PASS",
+  "coverage": "PARTIAL",
+  "status": "PARTIAL",
+  "declaredGates": 11,
+  "passedGates": 9,
+  "openGates": 2,
+  "exitCode": 2,
+  "integrityScope": "Hashes, declared source snapshots, captured artifacts, paired comparisons, logs and recorded cleanup. Functional failures are not relabeled as evidence corruption.",
+  "sourceProvenance": {
+    "baseCommit": "140c0a8873b95b6241c02d0fb33c09c3d48b7599",
+    "applicationPath": "app/game/isles/islesSceneV1.ts",
+    "beforeSha256": "a61bf36b9f0d24bdcb8b7a18b770e67e1f6b2eac0383fdf983d103dcc5853113",
+    "afterSha256": "97086f9af7e445b9a1f083239b2e0fc5eacf6bc50dd542cba10b070d0f909a77",
+    "policy": "Historical application source is verified against the immutable base Git object, never against the modified application. Shared source hashes and archived first-attempt recorder files are checked against their recorded snapshots."
+  },
+  "gates": [
+    {
+      "name": "node69AndStrict2",
+      "kind": "targeted code checks",
+      "path": "production/continuity-20261209-v274/checks/verification.json",
+      "passed": true,
+      "recordedStatus": "PASS",
+      "sha256": "0d18323a155ea83cb9044c6f2e60bb88ba084207e3e0ad70398cbed67fbef2c7",
+      "telemetry": {
+        "errors": {
+          "reported": false,
+          "count": null
+        },
+        "warnings": {
+          "reported": false,
+          "count": null
+        },
+        "crashes": {
+          "reported": false,
+          "count": null
+        },
+        "contextEvents": {
+          "reported": false,
+          "count": null
+        },
+        "changedDuringRun": {
+          "reported": false,
+          "count": null
+        },
+        "changedDuringCheck": {
+          "reported": true,
+          "count": 0
+        },
+        "cleanups": {
+          "reported": false,
+          "count": null
+        }
+      },
+      "node": {
+        "tests": 69,
+        "suites": 0,
+        "pass": 69,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "strict": {
+        "status": "PASS",
+        "targets": [
+          "app/game/isles/islesSceneV1.ts",
+          "tests/browser/isles-shadow-reuse-v274.fixture.ts"
+        ],
+        "resolvedSources": 1403
+      },
+      "resourceCleanup": "NOT_APPLICABLE",
+      "integrity": "PASS",
+      "status": "PASS"
+    },
+    {
+      "name": "shadowbefore",
+      "kind": "targeted pixel and shadow fixture",
+      "path": "production/continuity-20261209-v274/shadow-reuse/baseline-01/verification.json",
+      "passed": true,
+      "recordedStatus": "PASS",
+      "sha256": "2ccfb53b49b373a51da5a1345c05266b7b32f522f87e8c82ef56a34eb491c7e3",
+      "telemetry": {
+        "errors": {
+          "reported": true,
+          "count": 0
+        },
+        "warnings": {
+          "reported": true,
+          "count": 0
+        },
+        "crashes": {
+          "reported": false,
+          "count": null
+        },
+        "contextEvents": {
+          "reported": false,
+          "count": null
+        },
+        "changedDuringRun": {
+          "reported": true,
+          "count": 0
+        },
+        "changedDuringCheck": {
+          "reported": false,
+          "count": null
+        },
+        "cleanups": {
+          "reported": false,
+          "count": null
+        }
+      },
+      "checks": 7,
+      "states": 24,
+      "captures": 36,
+      "resourceCleanup": "VERIFIED_FOR_BOTH_SCENARIOS",
+      "integrity": "PASS",
+      "status": "PASS"
+    },
+    {
+      "name": "shadowafter",
+      "kind": "targeted pixel and shadow fixture",
+      "path": "production/continuity-20261209-v274/shadow-reuse/after-01/verification.json",
+      "passed": true,
+      "recordedStatus": "PASS",
+      "sha256": "cf4ab4184f4a2879c26f8748401802c94d1e8110717562f805e8bd38988941f3",
+      "telemetry": {
+        "errors": {
+          "reported": true,
+          "count": 0
+        },
+        "warnings": {
+          "reported": true,
+          "count": 0
+        },
+        "crashes": {
+          "reported": false,
+          "count": null
+        },
+        "contextEvents": {
+          "reported": false,
+          "count": null
+        },
+        "changedDuringRun": {
+          "reported": true,
+          "count": 0
+        },
+        "changedDuringCheck": {
+          "reported": false,
+          "count": null
+        },
+        "cleanups": {
+          "reported": false,
+          "count": null
+        }
+      },
+      "checks": 7,
+      "states": 24,
+      "captures": 36,
+      "resourceCleanup": "VERIFIED_FOR_BOTH_SCENARIOS",
+      "integrity": "PASS",
+      "status": "PASS"
+    },
+    {
+      "name": "shadowPixelComparison",
+      "kind": "paired exact pixels",
+      "path": "production/continuity-20261209-v274/shadow-reuse/review-01/comparison.json",
+      "passed": true,
+      "recordedStatus": "PASS_TARGETED_PIXEL_AND_SHADOW_CHECKS",
+      "sha256": "6a6d6a55597a56698a4b676acedc75fce96de6e4677d5a4c84eec69387a82285",
+      "telemetry": {
+        "errors": {
+          "reported": false,
+          "count": null
+        },
+        "warnings": {
+          "reported": false,
+          "count": null
+        },
+        "crashes": {
+          "reported": false,
+          "count": null
+        },
+        "contextEvents": {
+          "reported": false,
+          "count": null
+        },
+        "changedDuringRun": {
+          "reported": false,
+          "count": null
+        },
+        "changedDuringCheck": {
+          "reported": false,
+          "count": null
+        },
+        "cleanups": {
+          "reported": false,
+          "count": null
+        }
+      },
+      "states": 24,
+      "rgbaHashPairs": 106,
+      "shadowUpdates": [
+        40,
+        24
+      ],
+      "shadowDraws": [
+        183,
+        108
+      ],
+      "globalGameplayAcceptance": false,
+      "integrity": "PASS",
+      "status": "PASS"
+    },
+    {
+      "name": "profile-visible-before",
+      "kind": "full scene profile",
+      "path": "production/continuity-20261209-v274/three-cost-baseline-v273-visible-r2/verification.json",
+      "passed": true,
+      "recordedStatus": "DIAGNOSTIC_COMPLETE",
+      "sha256": "95c3893e60f6194b933aa90d35b556bb337e51e2318932ddacd258887031b040",
+      "telemetry": {
+        "errors": {
+          "reported": true,
+          "count": 0
+        },
+        "warnings": {
+          "reported": true,
+          "count": 0
+        },
+        "crashes": {
+          "reported": true,
+          "count": 0
+        },
+        "contextEvents": {
+          "reported": false,
+          "count": null
+        },
+        "changedDuringRun": {
+          "reported": true,
+          "count": 0
+        },
+        "changedDuringCheck": {
+          "reported": false,
+          "count": null
+        },
+        "cleanups": {
+          "reported": false,
+          "count": null
+        }
+      },
+      "completedRenders": 24,
+      "detailedSamples": 6,
+      "sourceCount": 718,
+      "resourceCleanup": "VERIFIED",
+      "integrity": "PASS",
+      "status": "PASS"
+    },
+    {
+      "name": "profile-visible-after",
+      "kind": "full scene profile",
+      "path": "production/continuity-20261209-v274/three-cost-after-v274-visible/verification.json",
+      "passed": true,
+      "recordedStatus": "DIAGNOSTIC_COMPLETE",
+      "sha256": "4d1a368ffb468e8a97f5f13b0585bb8882d284f9a934576d3ff579d341cfc039",
+      "telemetry": {
+        "errors": {
+          "reported": true,
+          "count": 0
+        },
+        "warnings": {
+          "reported": true,
+          "count": 0
+        },
+        "crashes": {
+          "reported": true,
+          "count": 0
+        },
+        "contextEvents": {
+          "reported": false,
+          "count": null
+        },
+        "changedDuringRun": {
+          "reported": true,
+          "count": 0
+        },
+        "changedDuringCheck": {
+          "reported": false,
+          "count": null
+        },
+        "cleanups": {
+          "reported": false,
+          "count": null
+        }
+      },
+      "completedRenders": 24,
+      "detailedSamples": 6,
+      "sourceCount": 718,
+      "resourceCleanup": "VERIFIED",
+      "integrity": "PASS",
+      "status": "PASS"
+    },
+    {
+      "name": "profile-cloaked-before",
+      "kind": "full scene profile",
+      "path": "production/continuity-20261209-v274/three-cost-baseline-v273-cloaked/verification.json",
+      "passed": true,
+      "recordedStatus": "DIAGNOSTIC_COMPLETE",
+      "sha256": "39d40a7fbbca690382e1a4c6f786e92dc224d0b4a005666e94e4a26f736c3c0b",
+      "telemetry": {
+        "errors": {
+          "reported": true,
+          "count": 0
+        },
+        "warnings": {
+          "reported": true,
+          "count": 0
+        },
+        "crashes": {
+          "reported": true,
+          "count": 0
+        },
+        "contextEvents": {
+          "reported": false,
+          "count": null
+        },
+        "changedDuringRun": {
+          "reported": true,
+          "count": 0
+        },
+        "changedDuringCheck": {
+          "reported": false,
+          "count": null
+        },
+        "cleanups": {
+          "reported": false,
+          "count": null
+        }
+      },
+      "completedRenders": 24,
+      "detailedSamples": 6,
+      "sourceCount": 718,
+      "resourceCleanup": "VERIFIED",
+      "integrity": "PASS",
+      "status": "PASS"
+    },
+    {
+      "name": "profile-cloaked-after",
+      "kind": "full scene profile",
+      "path": "production/continuity-20261209-v274/three-cost-after-v274-cloaked/verification.json",
+      "passed": true,
+      "recordedStatus": "DIAGNOSTIC_COMPLETE",
+      "sha256": "dec3e50576c94aaa4e536c79adbdb2439c32546237602700c9553c2372453c82",
+      "telemetry": {
+        "errors": {
+          "reported": true,
+          "count": 0
+        },
+        "warnings": {
+          "reported": true,
+          "count": 0
+        },
+        "crashes": {
+          "reported": true,
+          "count": 0
+        },
+        "contextEvents": {
+          "reported": false,
+          "count": null
+        },
+        "changedDuringRun": {
+          "reported": true,
+          "count": 0
+        },
+        "changedDuringCheck": {
+          "reported": false,
+          "count": null
+        },
+        "cleanups": {
+          "reported": false,
+          "count": null
+        }
+      },
+      "completedRenders": 24,
+      "detailedSamples": 6,
+      "sourceCount": 718,
+      "resourceCleanup": "VERIFIED",
+      "integrity": "PASS",
+      "status": "PASS"
+    },
+    {
+      "name": "workComparison",
+      "kind": "paired submitted work",
+      "path": "production/continuity-20261209-v274/three-cost-comparison-v274.json",
+      "passed": true,
+      "recordedStatus": "WORK_REDUCTION_VERIFIED",
+      "sha256": "509f4d422cb9bf4b0060e4ab8fcea555196e47782a743a8be6df1c845f861d2a",
+      "telemetry": {
+        "errors": {
+          "reported": false,
+          "count": null
+        },
+        "warnings": {
+          "reported": false,
+          "count": null
+        },
+        "crashes": {
+          "reported": false,
+          "count": null
+        },
+        "contextEvents": {
+          "reported": false,
+          "count": null
+        },
+        "changedDuringRun": {
+          "reported": false,
+          "count": null
+        },
+        "changedDuringCheck": {
+          "reported": false,
+          "count": null
+        },
+        "cleanups": {
+          "reported": false,
+          "count": null
+        }
+      },
+      "reduction": {
+        "visible": {
+          "draws": 0,
+          "triangles": 0,
+          "drawPercent": 0,
+          "trianglePercent": 0
+        },
+        "cloaked": {
+          "draws": 21,
+          "triangles": 87616,
+          "drawPercent": 21.875,
+          "trianglePercent": 24.328046559154114
+        }
+      },
+      "hardwareFPSImprovement": false,
+      "isolatedGPUAttribution": false,
+      "integrity": "PASS",
+      "status": "PASS"
+    },
+    {
+      "name": "receiver13",
+      "kind": "full scene acceptance gate",
+      "path": "production/continuity-20261209-v274/isles-receiver13-after-01/verification.json",
+      "passed": false,
+      "recordedStatus": "FAIL",
+      "sha256": "d454f7c27d6f030352308bb4aa845a2575c27e10eb48ecb38ced12254ef581f3",
+      "telemetry": {
+        "errors": {
+          "reported": true,
+          "count": 0
+        },
+        "warnings": {
+          "reported": true,
+          "count": 0
+        },
+        "crashes": {
+          "reported": false,
+          "count": null
+        },
+        "contextEvents": {
+          "reported": false,
+          "count": null
+        },
+        "changedDuringRun": {
+          "reported": false,
+          "count": null
+        },
+        "changedDuringCheck": {
+          "reported": false,
+          "count": null
+        },
+        "cleanups": {
+          "reported": false,
+          "count": null
+        }
+      },
+      "progress": {
+        "expected": 13,
+        "recorded": 2,
+        "passed": 1,
+        "recordedFailed": 1,
+        "interrupted": 0,
+        "failedOrInterrupted": 1,
+        "notReached": 11,
+        "interruptedCheck": null,
+        "qualification": "An inferred interrupted check is separate from original report rows; later checks are not treated as passed."
+      },
+      "resourceCleanup": {
+        "status": "NOT_ESTABLISHED",
+        "recordedCleanups": null,
+        "qualification": "Absence of errors or cleanup rows does not establish that the scene-exit/resource-ownership stage was reached."
+      },
+      "failure": "page.waitForFunction: Timeout 15000ms exceeded.\n    at active (/workspace/scratch/da24e726fdf1/yautja-v273/scripts/qa-isles-vocal-v272.mjs:41:35)\n    at start (/workspace/scratch/da24e726fdf1/yautja-v273/scripts/qa-isles-vocal-v272.mjs:43:287)\n    at async file:///workspace/scratch/da24e726fdf1/yautja-v273/scripts/qa-isles-vocal-v272.mjs:59:106\n    at async check (/workspace/scratch/da24e726fdf1/yautja-v273/scripts/qa-isles-vocal-v272.mjs:39:50)\n    at async file:///workspace/scratch/da24e726fdf1/yautja-v273/scripts/qa-isles-vocal-v272.mjs:59:3",
+      "captures": 1,
+      "recordedRowsPreserved": true,
+      "integrity": "PASS",
+      "status": "FAIL"
+    },
+    {
+      "name": "multiclient21",
+      "kind": "full scene acceptance gate",
+      "path": "production/continuity-20261209-v274/isles-multiclient21-after-01/verification.json",
+      "passed": false,
+      "recordedStatus": "FAIL",
+      "sha256": "312d43816ff1bb57cc87a65cb291b88859bc3bb19d58ef906bcc1e0c62b4b3a1",
+      "telemetry": {
+        "errors": {
+          "reported": true,
+          "count": 0
+        },
+        "warnings": {
+          "reported": true,
+          "count": 0
+        },
+        "crashes": {
+          "reported": true,
+          "count": 0
+        },
+        "contextEvents": {
+          "reported": true,
+          "count": 0
+        },
+        "changedDuringRun": {
+          "reported": false,
+          "count": null
+        },
+        "changedDuringCheck": {
+          "reported": false,
+          "count": null
+        },
+        "cleanups": {
+          "reported": true,
+          "count": 0
+        }
+      },
+      "progress": {
+        "expected": 21,
+        "recorded": 3,
+        "passed": 3,
+        "recordedFailed": 0,
+        "interrupted": 1,
+        "failedOrInterrupted": 1,
+        "notReached": 17,
+        "interruptedCheck": {
+          "name": "manual network flash reaches the optical layer while the native peer remains camouflaged",
+          "status": "FAIL",
+          "recordedAsCheck": false,
+          "runner": "scripts/qa-isles-multiclient-v272.mjs",
+          "line": 142,
+          "basis": "Inference from the failure stack and the exact fingerprinted runner; the wait throws before the fourth check row can be appended."
+        },
+        "qualification": "An inferred interrupted check is separate from original report rows; later checks are not treated as passed."
+      },
+      "resourceCleanup": {
+        "status": "NOT_ESTABLISHED",
+        "recordedCleanups": 0,
+        "qualification": "Absence of errors or cleanup rows does not establish that the scene-exit/resource-ownership stage was reached."
+      },
+      "failure": "page.waitForFunction: Timeout 45000ms exceeded.\n    at /workspace/scratch/da24e726fdf1/yautja-v273/scripts/qa-isles-multiclient-v272.mjs:142:11",
+      "captures": 7,
+      "recordedRowsPreserved": true,
+      "integrity": "PASS",
+      "status": "FAIL"
+    }
+  ],
+  "historical": [
+    {
+      "name": "initialProfileAttempt",
+      "path": "production/continuity-20261209-v274/three-cost-baseline-v273-visible/verification.json",
+      "declaredGate": false,
+      "integrity": "PASS",
+      "recordedStatus": "DIAGNOSTIC_INCOMPLETE",
+      "sha256": "73fa2ed54a49e75ec2b9612543ee1576e57a883221abb635134e87e3ae063fdb",
+      "completedRenders": 24,
+      "disposition": "HISTORICAL_INCOMPLETE_PRESERVED",
+      "reason": "Initial QA probe read an absent local hunterFrame property. The archived recorder and raw failed report are preserved. Corrected visible-r2 is a separate declared gate."
+    }
+  ],
+  "analyses": [
+    {
+      "path": "production/continuity-20261209-v274/isles-receiver13-after-01/timing-analysis.json",
+      "sha256": "6b8d7744e350d5b431b4da20f4f5fd14fdff878e1d6c7647a72b306a1b83cb2c",
+      "integrity": "PASS",
+      "sourceReport": "production/continuity-20261209-v274/isles-receiver13-after-01/verification.json",
+      "sourceReportSha256": "d454f7c27d6f030352308bb4aa845a2575c27e10eb48ecb38ced12254ef581f3",
+      "status": "FAIL",
+      "declaredGate": false,
+      "gateMatrixMatchesOriginalReportAndExplicitInterruption": true,
+      "metrics": {
+        "requestToSourceSendMs": 2.10009765625,
+        "sourceSendToObserverCallbackMs": 541.2998046875,
+        "mappedVocalAgeMs": 517.2000000011176,
+        "poseAgeAtAdmissionMs": 611.5,
+        "poseFreshAtAdmission": true,
+        "callbackToAudioRefreshMs": 0.599999999627471,
+        "callbackToNextCompletedFrameMs": 269.19999999925494,
+        "previousCompletedFrameToCallbackMs": 1.800000000745058,
+        "startedAfterCallback": 0,
+        "activeAfterCallback": 0,
+        "channelsAfterCallback": 0,
+        "creatingAfterCallback": 0
+      },
+      "qualification": "Read-only timing analysis of the original failed run; it does not turn the gate or its unexecuted stages into PASS."
+    },
+    {
+      "path": "production/continuity-20261209-v274/isles-multiclient21-after-01/flash-timing-analysis.json",
+      "sha256": "ce46464163d44351c152ac64bbb1cb4d12f45f9c22917cff5fde51b794ceb0ae",
+      "integrity": "PASS",
+      "sourceReport": "production/continuity-20261209-v274/isles-multiclient21-after-01/verification.json",
+      "sourceReportSha256": "312d43816ff1bb57cc87a65cb291b88859bc3bb19d58ef906bcc1e0c62b4b3a1",
+      "status": "FAIL",
+      "declaredGate": false,
+      "gateMatrixMatchesOriginalReportAndExplicitInterruption": true,
+      "metrics": {
+        "inputToFirstSendMs": 2.700000001117587,
+        "firstSendToObserverCallbackMs": 612.300048828125,
+        "observerMappedAgeAfterCallbackMs": 611.5,
+        "poseFreshAfterCallback": true,
+        "opticalLifetimeAlreadyExceededAtCallback": true,
+        "callbackToAudioRefreshMs": 0.09999999962747097,
+        "callbackToNextCompletedFrameMs": 264.09999999962747,
+        "localPositiveFrames": 2,
+        "remotePositiveFramesWithinTwoSeconds": 0
+      },
+      "qualification": "Read-only timing analysis of the original failed run; it does not turn the gate or its unexecuted stages into PASS."
+    },
+    {
+      "path": "production/continuity-20261209-v274/continuity-gates-review-01/summary.json",
+      "sha256": "6b422342207e6d5d0f5afd0e26349e0db18ae90843adee7075d70690608eee32",
+      "integrity": "PASS",
+      "declaredGate": false,
+      "status": "BOTH_CONTINUITY_GATES_REMAIN_FAIL",
+      "attemptsEach": 1
+    }
+  ],
+  "problems": [],
+  "inventory": {
+    "path": "production/continuity-20261209-v274/evidence-inventory.json",
+    "files": 137,
+    "contentSha256": "e0528d1c71e9b0ab5500a67af48e108eaec984282eb5c841772c7e9a3b4c8dd1",
+    "sha256": "b8f52044757d48b996e0ef7a346400db3084e486f75fd93bfa1e95e764a21b56"
+  },
+  "publication": {
+    "status": "EXCLUDED_PENDING_SEPARATE_ROOT_VERIFICATION",
+    "scope": "No conclusion about remote publication is derived from these rendering or gameplay proofs."
+  },
+  "limitations": [
+    "A targeted pixel comparison and rendering profile do not satisfy the 13-check receiver or 21-check dual-client gates.",
+    "No global gameplay acceptance, hardware FPS gain or artistic 1:1 claim follows from integrity PASS.",
+    "Missing cleanup records on interrupted gates remain NOT_ESTABLISHED."
+  ],
+  "verifier": {
+    "path": "scripts/verify-continuity-evidence-v274.mjs",
+    "sha256": "2eb16a369319308d3a226e36ea199efb6a6992acafc7fb9d200e65504f3fe05f"
+  },
+  "mode": "WRITE_AGGREGATE_AND_INVENTORY"
+}

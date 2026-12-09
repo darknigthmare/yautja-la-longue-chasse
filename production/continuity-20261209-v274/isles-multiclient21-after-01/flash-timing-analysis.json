@@ -1,0 +1,1912 @@
+{
+  "schema": 1,
+  "kind": "READ_ONLY_ANALYSIS_OF_ONE_UNCHANGED_MULTICLIENT21_ATTEMPT",
+  "status": "FAIL",
+  "sourceReport": "production/continuity-20261209-v274/isles-multiclient21-after-01/verification.json",
+  "sourceReportSha256": "312d43816ff1bb57cc87a65cb291b88859bc3bb19d58ef906bcc1e0c62b4b3a1",
+  "createdAt": "2026-12-09T10:29:20.413Z",
+  "finishedAt": "2026-12-09T10:31:14.491Z",
+  "gateMatrix": [
+    {
+      "index": 1,
+      "name": "two independent realtime clients receive the exact native equipped profiles",
+      "status": "PASS"
+    },
+    {
+      "index": 2,
+      "name": "remote movement uses the native run pose and observer-relative facing",
+      "status": "PASS"
+    },
+    {
+      "index": 3,
+      "name": "public aim and manual mask flash reach the remote native compositor",
+      "status": "PASS"
+    },
+    {
+      "index": 4,
+      "name": "manual network flash reaches the optical layer while the native peer remains camouflaged",
+      "status": "INTERRUPTED_BEFORE_CHECK"
+    },
+    {
+      "index": 5,
+      "name": "optical cloak and per-piece spectral response belong to each observer",
+      "status": "NOT_REACHED"
+    },
+    {
+      "index": 6,
+      "name": "a public roar from a complete client plays remotely and drives its native face",
+      "status": "NOT_REACHED"
+    },
+    {
+      "index": 7,
+      "name": "simultaneous two-client voices preserve independent local and remote playback",
+      "status": "NOT_REACHED"
+    },
+    {
+      "index": 8,
+      "name": "charged leap uses the shared native rig through realtime presentation",
+      "status": "NOT_REACHED"
+    },
+    {
+      "index": 9,
+      "name": "stale peer animation settles without lens or cue replay",
+      "status": "NOT_REACHED"
+    },
+    {
+      "index": 10,
+      "name": "a voice sent by the other complete client during pause is consumed without replay",
+      "status": "NOT_REACHED"
+    },
+    {
+      "index": 11,
+      "name": "backwards eldest clock corrects world time while fieldcraft and cue clocks remain monotone",
+      "status": "NOT_REACHED"
+    },
+    {
+      "index": 12,
+      "name": "leave removes native painter, texture owner and per-peer cue anchors",
+      "status": "NOT_REACHED"
+    },
+    {
+      "index": 13,
+      "name": "rejoin receives current appearance without replaying prior voice or lens cues",
+      "status": "NOT_REACHED"
+    },
+    {
+      "index": 14,
+      "name": "room switch isolates membership and native render resources",
+      "status": "NOT_REACHED"
+    },
+    {
+      "index": 15,
+      "name": "real local WS service renders both native owned profiles through the same mode",
+      "status": "NOT_REACHED"
+    },
+    {
+      "index": 16,
+      "name": "local WS carries admitted motion, mask and transient lens state",
+      "status": "NOT_REACHED"
+    },
+    {
+      "index": 17,
+      "name": "real local WS voice playback drives the native observer face",
+      "status": "NOT_REACHED"
+    },
+    {
+      "index": 18,
+      "name": "local WS cloak retains per-observer material vision",
+      "status": "NOT_REACHED"
+    },
+    {
+      "index": 19,
+      "name": "a real legacy local peer remains visible through the existing fallback",
+      "status": "NOT_REACHED"
+    },
+    {
+      "index": 20,
+      "name": "all scene exits release tracked native and audio ownership and preserve both campaigns",
+      "status": "NOT_REACHED"
+    },
+    {
+      "index": 21,
+      "name": "bounded native appearance packets exclude campaign and inventory",
+      "status": "NOT_REACHED"
+    }
+  ],
+  "pass": 3,
+  "originalFailRows": 0,
+  "interruptedBeforeCheck": 1,
+  "subsequentNotReached": 17,
+  "failure": "page.waitForFunction: Timeout 45000ms exceeded.\n    at /workspace/scratch/da24e726fdf1/yautja-v273/scripts/qa-isles-multiclient-v272.mjs:142:11",
+  "thresholdsUnchanged": {
+    "voiceStartAgeMs": 250,
+    "poseFreshMs": 750,
+    "maskFlashDurationMs": 560
+  },
+  "clockBasis": "Cross-page differences use performance.timeOrigin + performance.now. Raw nowMs values from the two pages are never subtracted.",
+  "timeOrigins": {
+    "source": 1796812161228.8,
+    "observer": 1796812162652.8
+  },
+  "metrics": {
+    "inputToFirstSendMs": 2.700000001117587,
+    "firstSendToObserverCallbackMs": 612.300048828125,
+    "observerMappedAgeAfterCallbackMs": 611.5,
+    "poseFreshAfterCallback": true,
+    "opticalLifetimeAlreadyExceededAtCallback": true,
+    "callbackToAudioRefreshMs": 0.09999999962747097,
+    "callbackToNextCompletedFrameMs": 264.09999999962747,
+    "localPositiveFrames": 2,
+    "remotePositiveFramesWithinTwoSeconds": 0
+  },
+  "sourceInput": {
+    "index": 311,
+    "nowMs": 50380.699999999255,
+    "epochMs": 1796812211609.5,
+    "wallMs": 1796812211609,
+    "phase": "loading",
+    "event": "keydown",
+    "code": "KeyL",
+    "key": "l",
+    "repeat": false,
+    "isTrusted": true,
+    "defaultPrevented": false,
+    "target": {
+      "tag": "CANVAS",
+      "id": "",
+      "isCanvas": true,
+      "inButton": false,
+      "inInput": false
+    },
+    "state": {
+      "nowMs": 50380.79999999888,
+      "epochMs": 1796812211609.6,
+      "wallMs": 1796812211609,
+      "phase": "loading",
+      "renderToken": 26063.90000000596,
+      "renderGeneration": 1,
+      "renderIndex": 117,
+      "simulationSeconds": 24.366666666666564,
+      "world": {
+        "simulationSeconds": 24.366666666666564,
+        "worldSeconds": 24.366666666666564
+      },
+      "paused": false,
+      "hidden": false,
+      "hasFocus": true,
+      "focus": {
+        "tag": "CANVAS",
+        "id": "",
+        "isCanvas": true,
+        "inButton": false,
+        "inInput": false
+      },
+      "vision": "normal",
+      "mask": true,
+      "actor": {
+        "cloaked": true,
+        "cloakEnergy": 86.25000000000078,
+        "health": 160
+      },
+      "face": {
+        "maskFlashAt": -100,
+        "cloakChangedAt": 21.61666666666672,
+        "cloakProfile": "classic-1987",
+        "cue": null,
+        "audioAge": null
+      },
+      "views": [
+        {
+          "id": "0a0be993-a6c6-47f5-9e0b-1848698d6cd4",
+          "view": {
+            "session": "0765da2e-f95b-4575-9f7d-6011afedd3de",
+            "revision": 1,
+            "receivedAt": 49854.10000000149,
+            "ageMs": 526.6999999973923,
+            "fresh": true,
+            "maskFlashAt": null,
+            "frame": {
+              "pose": "idle",
+              "maskWorn": true,
+              "maskFlash": null,
+              "cloakAmount": 0,
+              "cloakProfile": "feral-2022",
+              "aiming": false
+            }
+          }
+        }
+      ],
+      "native": [
+        {
+          "id": "me",
+          "native": true,
+          "key": null,
+          "maskWorn": true,
+          "maskFlashAt": -100,
+          "cloaked": 1,
+          "optics": 0,
+          "opticsTexture": true,
+          "vocalCue": null,
+          "vocalAge": null
+        },
+        {
+          "id": "remote:0a0be993-a6c6-47f5-9e0b-1848698d6cd4",
+          "native": true,
+          "key": "0a0be993-a6c6-47f5-9e0b-1848698d6cd4:0765da2e-f95b-4575-9f7d-6011afedd3de:1",
+          "maskWorn": true,
+          "maskFlashAt": -100,
+          "cloaked": 0,
+          "optics": 0,
+          "opticsTexture": true,
+          "vocalCue": null,
+          "vocalAge": null
+        }
+      ],
+      "audio": {
+        "lastUpdateMs": 50128.09999999963,
+        "started": 0,
+        "active": 0,
+        "channels": 0,
+        "creating": 0,
+        "suppressed": 0,
+        "expired": 0,
+        "failures": 0,
+        "closed": false,
+        "peers": [
+          {
+            "id": "0a0be993-a6c6-47f5-9e0b-1848698d6cd4",
+            "session": "0765da2e-f95b-4575-9f7d-6011afedd3de",
+            "sequence": 0,
+            "ready": true,
+            "cue": null,
+            "age": null,
+            "gain": 0,
+            "pan": 0,
+            "pending": false
+          }
+        ]
+      }
+    }
+  },
+  "sourceSends": [
+    {
+      "index": 312,
+      "direction": "sent",
+      "socket": 1,
+      "phase": "loading",
+      "nowMs": 50383.40000000037,
+      "epochMs": 1796812211612.2,
+      "wallMs": 1796812211612,
+      "event": "presentation",
+      "from": "a1cdff6c-5ea0-4ca1-bd53-8a54e353ac36",
+      "packet": {
+        "v": 1,
+        "session": "78a11603-2c5a-4618-8417-805380b815f4",
+        "revision": 1,
+        "seq": 114,
+        "t": 50.38329999999888,
+        "baseline": false,
+        "ageMs": null,
+        "frame": {
+          "maskFlash": {
+            "seq": 2
+          },
+          "maskWorn": true,
+          "cloakAmount": 1,
+          "cloakProfile": "classic-1987",
+          "pose": "idle",
+          "aiming": false
+        }
+      },
+      "local": {
+        "nowMs": 50383.5,
+        "epochMs": 1796812211612.3,
+        "wallMs": 1796812211612,
+        "simulationSeconds": 24.38333333333323,
+        "paused": false,
+        "maskFlashAt": 24.366666666666564,
+        "views": [
+          {
+            "id": "0a0be993-a6c6-47f5-9e0b-1848698d6cd4",
+            "view": {
+              "session": "0765da2e-f95b-4575-9f7d-6011afedd3de",
+              "revision": 1,
+              "receivedAt": 49854.10000000149,
+              "ageMs": 529.3999999985099,
+              "fresh": true,
+              "maskFlashAt": null,
+              "frame": {
+                "pose": "idle",
+                "maskWorn": true,
+                "maskFlash": null,
+                "cloakAmount": 0,
+                "cloakProfile": "feral-2022",
+                "aiming": false
+              }
+            }
+          }
+        ],
+        "audio": {
+          "slots": 1,
+          "channels": 0,
+          "creating": 0,
+          "active": 0,
+          "maximumPeers": 7,
+          "maximumVoices": 4,
+          "started": 0,
+          "suppressed": 0,
+          "expired": 0,
+          "released": 0,
+          "failures": 0,
+          "closed": false,
+          "lastUpdateMs": 50128.09999999963,
+          "peers": [
+            {
+              "id": "0a0be993-a6c6-47f5-9e0b-1848698d6cd4",
+              "session": "0765da2e-f95b-4575-9f7d-6011afedd3de",
+              "sequence": 0,
+              "ready": true,
+              "cue": null,
+              "age": null,
+              "gain": 0,
+              "pan": 0,
+              "pending": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "index": 315,
+      "direction": "sent",
+      "socket": 1,
+      "phase": "loading",
+      "nowMs": 50627.09999999963,
+      "epochMs": 1796812211855.9001,
+      "wallMs": 1796812211855,
+      "event": "presentation",
+      "from": "a1cdff6c-5ea0-4ca1-bd53-8a54e353ac36",
+      "packet": {
+        "v": 1,
+        "session": "78a11603-2c5a-4618-8417-805380b815f4",
+        "revision": 1,
+        "seq": 115,
+        "t": 50.627,
+        "baseline": false,
+        "ageMs": null,
+        "frame": {
+          "maskFlash": {
+            "seq": 2
+          },
+          "maskWorn": true,
+          "cloakAmount": 1,
+          "cloakProfile": "classic-1987",
+          "pose": "idle",
+          "aiming": false
+        }
+      },
+      "local": {
+        "nowMs": 50627.09999999963,
+        "epochMs": 1796812211855.9001,
+        "wallMs": 1796812211855,
+        "simulationSeconds": 24.633333333333216,
+        "paused": false,
+        "maskFlashAt": 24.366666666666564,
+        "views": [
+          {
+            "id": "0a0be993-a6c6-47f5-9e0b-1848698d6cd4",
+            "view": {
+              "session": "0765da2e-f95b-4575-9f7d-6011afedd3de",
+              "revision": 1,
+              "receivedAt": 49854.10000000149,
+              "ageMs": 772.9999999981374,
+              "fresh": false,
+              "maskFlashAt": null,
+              "frame": {
+                "pose": "idle",
+                "maskWorn": true,
+                "maskFlash": null,
+                "cloakAmount": 0,
+                "cloakProfile": "feral-2022",
+                "aiming": false
+              }
+            }
+          }
+        ],
+        "audio": {
+          "slots": 1,
+          "channels": 0,
+          "creating": 0,
+          "active": 0,
+          "maximumPeers": 7,
+          "maximumVoices": 4,
+          "started": 0,
+          "suppressed": 0,
+          "expired": 0,
+          "released": 0,
+          "failures": 0,
+          "closed": false,
+          "lastUpdateMs": 50389.79999999888,
+          "peers": [
+            {
+              "id": "0a0be993-a6c6-47f5-9e0b-1848698d6cd4",
+              "session": "0765da2e-f95b-4575-9f7d-6011afedd3de",
+              "sequence": 0,
+              "ready": true,
+              "cue": null,
+              "age": null,
+              "gain": 0,
+              "pan": 0,
+              "pending": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "index": 317,
+      "direction": "sent",
+      "socket": 1,
+      "phase": "loading",
+      "nowMs": 50845.79999999888,
+      "epochMs": 1796812212074.6,
+      "wallMs": 1796812212074,
+      "event": "presentation",
+      "from": "a1cdff6c-5ea0-4ca1-bd53-8a54e353ac36",
+      "packet": {
+        "v": 1,
+        "session": "78a11603-2c5a-4618-8417-805380b815f4",
+        "revision": 1,
+        "seq": 116,
+        "t": 50.845699999999255,
+        "baseline": false,
+        "ageMs": null,
+        "frame": {
+          "maskFlash": {
+            "seq": 2
+          },
+          "maskWorn": true,
+          "cloakAmount": 1,
+          "cloakProfile": "classic-1987",
+          "pose": "idle",
+          "aiming": false
+        }
+      },
+      "local": {
+        "nowMs": 50845.79999999888,
+        "epochMs": 1796812212074.6,
+        "wallMs": 1796812212074,
+        "simulationSeconds": 24.866666666666536,
+        "paused": false,
+        "maskFlashAt": 24.366666666666564,
+        "views": [
+          {
+            "id": "0a0be993-a6c6-47f5-9e0b-1848698d6cd4",
+            "view": {
+              "session": "0765da2e-f95b-4575-9f7d-6011afedd3de",
+              "revision": 1,
+              "receivedAt": 49854.10000000149,
+              "ageMs": 991.6999999973923,
+              "fresh": false,
+              "maskFlashAt": null,
+              "frame": {
+                "pose": "idle",
+                "maskWorn": true,
+                "maskFlash": null,
+                "cloakAmount": 0,
+                "cloakProfile": "feral-2022",
+                "aiming": false
+              }
+            }
+          }
+        ],
+        "audio": {
+          "slots": 1,
+          "channels": 0,
+          "creating": 0,
+          "active": 0,
+          "maximumPeers": 7,
+          "maximumVoices": 4,
+          "started": 0,
+          "suppressed": 0,
+          "expired": 0,
+          "released": 0,
+          "failures": 0,
+          "closed": false,
+          "lastUpdateMs": 50842.699999999255,
+          "peers": [
+            {
+              "id": "0a0be993-a6c6-47f5-9e0b-1848698d6cd4",
+              "session": "0765da2e-f95b-4575-9f7d-6011afedd3de",
+              "sequence": 0,
+              "ready": false,
+              "cue": null,
+              "age": null,
+              "gain": 0,
+              "pan": 0,
+              "pending": false
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "observerReceives": [
+    {
+      "index": 179,
+      "direction": "received",
+      "socket": 1,
+      "phase": "loading",
+      "nowMs": 49571.699999999255,
+      "epochMs": 1796812212224.5,
+      "wallMs": 1796812212224,
+      "event": "presentation",
+      "from": "a1cdff6c-5ea0-4ca1-bd53-8a54e353ac36",
+      "packet": {
+        "v": 1,
+        "session": "78a11603-2c5a-4618-8417-805380b815f4",
+        "revision": 1,
+        "seq": 114,
+        "t": 50.38329999999888,
+        "baseline": false,
+        "ageMs": null,
+        "frame": {
+          "maskFlash": {
+            "seq": 2
+          },
+          "maskWorn": true,
+          "cloakAmount": 1,
+          "cloakProfile": "classic-1987",
+          "pose": "idle",
+          "aiming": false
+        }
+      },
+      "before": {
+        "nowMs": 49571.699999999255,
+        "epochMs": 1796812212224.5,
+        "wallMs": 1796812212224,
+        "simulationSeconds": 12.733333333333546,
+        "paused": false,
+        "maskFlashAt": -100,
+        "views": [
+          {
+            "id": "a1cdff6c-5ea0-4ca1-bd53-8a54e353ac36",
+            "view": {
+              "session": "78a11603-2c5a-4618-8417-805380b815f4",
+              "revision": 1,
+              "receivedAt": 48699.59999999963,
+              "ageMs": 872.0999999996275,
+              "fresh": false,
+              "maskFlashAt": null,
+              "frame": {
+                "pose": "idle",
+                "maskWorn": true,
+                "maskFlash": null,
+                "cloakAmount": 1,
+                "cloakProfile": "classic-1987",
+                "aiming": false
+              }
+            }
+          }
+        ],
+        "audio": {
+          "slots": 1,
+          "channels": 0,
+          "creating": 0,
+          "active": 0,
+          "maximumPeers": 7,
+          "maximumVoices": 4,
+          "started": 0,
+          "suppressed": 0,
+          "expired": 0,
+          "released": 0,
+          "failures": 0,
+          "closed": false,
+          "lastUpdateMs": 49247.09999999963,
+          "peers": [
+            {
+              "id": "a1cdff6c-5ea0-4ca1-bd53-8a54e353ac36",
+              "session": "78a11603-2c5a-4618-8417-805380b815f4",
+              "sequence": 0,
+              "ready": true,
+              "cue": null,
+              "age": null,
+              "gain": 0,
+              "pan": 0,
+              "pending": false
+            }
+          ]
+        }
+      },
+      "after": {
+        "nowMs": 49571.89999999851,
+        "epochMs": 1796812212224.7,
+        "wallMs": 1796812212224,
+        "simulationSeconds": 12.733333333333546,
+        "paused": false,
+        "maskFlashAt": -100,
+        "views": [
+          {
+            "id": "a1cdff6c-5ea0-4ca1-bd53-8a54e353ac36",
+            "view": {
+              "session": "78a11603-2c5a-4618-8417-805380b815f4",
+              "revision": 1,
+              "receivedAt": 48960.39999999851,
+              "ageMs": 611.5,
+              "fresh": true,
+              "maskFlashAt": 48.96039999999851,
+              "frame": {
+                "pose": "idle",
+                "maskWorn": true,
+                "maskFlash": {
+                  "seq": 2
+                },
+                "cloakAmount": 1,
+                "cloakProfile": "classic-1987",
+                "aiming": false
+              }
+            }
+          }
+        ],
+        "audio": {
+          "slots": 1,
+          "channels": 0,
+          "creating": 0,
+          "active": 0,
+          "maximumPeers": 7,
+          "maximumVoices": 4,
+          "started": 0,
+          "suppressed": 0,
+          "expired": 0,
+          "released": 0,
+          "failures": 0,
+          "closed": false,
+          "lastUpdateMs": 49571.79999999888,
+          "peers": [
+            {
+              "id": "a1cdff6c-5ea0-4ca1-bd53-8a54e353ac36",
+              "session": "78a11603-2c5a-4618-8417-805380b815f4",
+              "sequence": 0,
+              "ready": true,
+              "cue": null,
+              "age": null,
+              "gain": 0,
+              "pan": 0,
+              "pending": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "index": 180,
+      "direction": "received",
+      "socket": 1,
+      "phase": "loading",
+      "nowMs": 49572,
+      "epochMs": 1796812212224.8,
+      "wallMs": 1796812212224,
+      "event": "presentation",
+      "from": "a1cdff6c-5ea0-4ca1-bd53-8a54e353ac36",
+      "packet": {
+        "v": 1,
+        "session": "78a11603-2c5a-4618-8417-805380b815f4",
+        "revision": 1,
+        "seq": 115,
+        "t": 50.627,
+        "baseline": false,
+        "ageMs": null,
+        "frame": {
+          "maskFlash": {
+            "seq": 2
+          },
+          "maskWorn": true,
+          "cloakAmount": 1,
+          "cloakProfile": "classic-1987",
+          "pose": "idle",
+          "aiming": false
+        }
+      },
+      "before": {
+        "nowMs": 49572,
+        "epochMs": 1796812212224.8,
+        "wallMs": 1796812212224,
+        "simulationSeconds": 12.733333333333546,
+        "paused": false,
+        "maskFlashAt": -100,
+        "views": [
+          {
+            "id": "a1cdff6c-5ea0-4ca1-bd53-8a54e353ac36",
+            "view": {
+              "session": "78a11603-2c5a-4618-8417-805380b815f4",
+              "revision": 1,
+              "receivedAt": 48960.39999999851,
+              "ageMs": 611.6000000014901,
+              "fresh": true,
+              "maskFlashAt": 48.96039999999851,
+              "frame": {
+                "pose": "idle",
+                "maskWorn": true,
+                "maskFlash": {
+                  "seq": 2
+                },
+                "cloakAmount": 1,
+                "cloakProfile": "classic-1987",
+                "aiming": false
+              }
+            }
+          }
+        ],
+        "audio": {
+          "slots": 1,
+          "channels": 0,
+          "creating": 0,
+          "active": 0,
+          "maximumPeers": 7,
+          "maximumVoices": 4,
+          "started": 0,
+          "suppressed": 0,
+          "expired": 0,
+          "released": 0,
+          "failures": 0,
+          "closed": false,
+          "lastUpdateMs": 49572,
+          "peers": [
+            {
+              "id": "a1cdff6c-5ea0-4ca1-bd53-8a54e353ac36",
+              "session": "78a11603-2c5a-4618-8417-805380b815f4",
+              "sequence": 0,
+              "ready": true,
+              "cue": null,
+              "age": null,
+              "gain": 0,
+              "pan": 0,
+              "pending": false
+            }
+          ]
+        }
+      },
+      "after": {
+        "nowMs": 49572.199999999255,
+        "epochMs": 1796812212225,
+        "wallMs": 1796812212224,
+        "simulationSeconds": 12.733333333333546,
+        "paused": false,
+        "maskFlashAt": -100,
+        "views": [
+          {
+            "id": "a1cdff6c-5ea0-4ca1-bd53-8a54e353ac36",
+            "view": {
+              "session": "78a11603-2c5a-4618-8417-805380b815f4",
+              "revision": 1,
+              "receivedAt": 49204.09999999963,
+              "ageMs": 368.09999999962747,
+              "fresh": true,
+              "maskFlashAt": 48.96039999999851,
+              "frame": {
+                "pose": "idle",
+                "maskWorn": true,
+                "maskFlash": {
+                  "seq": 2
+                },
+                "cloakAmount": 1,
+                "cloakProfile": "classic-1987",
+                "aiming": false
+              }
+            }
+          }
+        ],
+        "audio": {
+          "slots": 1,
+          "channels": 0,
+          "creating": 0,
+          "active": 0,
+          "maximumPeers": 7,
+          "maximumVoices": 4,
+          "started": 0,
+          "suppressed": 0,
+          "expired": 0,
+          "released": 0,
+          "failures": 0,
+          "closed": false,
+          "lastUpdateMs": 49572.09999999963,
+          "peers": [
+            {
+              "id": "a1cdff6c-5ea0-4ca1-bd53-8a54e353ac36",
+              "session": "78a11603-2c5a-4618-8417-805380b815f4",
+              "sequence": 0,
+              "ready": true,
+              "cue": null,
+              "age": null,
+              "gain": 0,
+              "pan": 0,
+              "pending": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "index": 183,
+      "direction": "received",
+      "socket": 1,
+      "phase": "loading",
+      "nowMs": 49837.29999999888,
+      "epochMs": 1796812212490.1,
+      "wallMs": 1796812212490,
+      "event": "presentation",
+      "from": "a1cdff6c-5ea0-4ca1-bd53-8a54e353ac36",
+      "packet": {
+        "v": 1,
+        "session": "78a11603-2c5a-4618-8417-805380b815f4",
+        "revision": 1,
+        "seq": 116,
+        "t": 50.845699999999255,
+        "baseline": false,
+        "ageMs": null,
+        "frame": {
+          "maskFlash": {
+            "seq": 2
+          },
+          "maskWorn": true,
+          "cloakAmount": 1,
+          "cloakProfile": "classic-1987",
+          "pose": "idle",
+          "aiming": false
+        }
+      },
+      "before": {
+        "nowMs": 49837.29999999888,
+        "epochMs": 1796812212490.1,
+        "wallMs": 1796812212490,
+        "simulationSeconds": 12.983333333333558,
+        "paused": false,
+        "maskFlashAt": -100,
+        "views": [
+          {
+            "id": "a1cdff6c-5ea0-4ca1-bd53-8a54e353ac36",
+            "view": {
+              "session": "78a11603-2c5a-4618-8417-805380b815f4",
+              "revision": 1,
+              "receivedAt": 49204.09999999963,
+              "ageMs": 633.1999999992549,
+              "fresh": true,
+              "maskFlashAt": 48.96039999999851,
+              "frame": {
+                "pose": "idle",
+                "maskWorn": true,
+                "maskFlash": {
+                  "seq": 2
+                },
+                "cloakAmount": 1,
+                "cloakProfile": "classic-1987",
+                "aiming": false
+              }
+            }
+          }
+        ],
+        "audio": {
+          "slots": 1,
+          "channels": 0,
+          "creating": 0,
+          "active": 0,
+          "maximumPeers": 7,
+          "maximumVoices": 4,
+          "started": 0,
+          "suppressed": 0,
+          "expired": 0,
+          "released": 0,
+          "failures": 0,
+          "closed": false,
+          "lastUpdateMs": 49593,
+          "peers": [
+            {
+              "id": "a1cdff6c-5ea0-4ca1-bd53-8a54e353ac36",
+              "session": "78a11603-2c5a-4618-8417-805380b815f4",
+              "sequence": 0,
+              "ready": true,
+              "cue": null,
+              "age": null,
+              "gain": 0,
+              "pan": 0,
+              "pending": false
+            }
+          ]
+        }
+      },
+      "after": {
+        "nowMs": 49837.5,
+        "epochMs": 1796812212490.3,
+        "wallMs": 1796812212490,
+        "simulationSeconds": 12.983333333333558,
+        "paused": false,
+        "maskFlashAt": -100,
+        "views": [
+          {
+            "id": "a1cdff6c-5ea0-4ca1-bd53-8a54e353ac36",
+            "view": {
+              "session": "78a11603-2c5a-4618-8417-805380b815f4",
+              "revision": 1,
+              "receivedAt": 49422.79999999888,
+              "ageMs": 414.7000000011176,
+              "fresh": true,
+              "maskFlashAt": 48.96039999999851,
+              "frame": {
+                "pose": "idle",
+                "maskWorn": true,
+                "maskFlash": {
+                  "seq": 2
+                },
+                "cloakAmount": 1,
+                "cloakProfile": "classic-1987",
+                "aiming": false
+              }
+            }
+          }
+        ],
+        "audio": {
+          "slots": 1,
+          "channels": 0,
+          "creating": 0,
+          "active": 0,
+          "maximumPeers": 7,
+          "maximumVoices": 4,
+          "started": 0,
+          "suppressed": 0,
+          "expired": 0,
+          "released": 0,
+          "failures": 0,
+          "closed": false,
+          "lastUpdateMs": 49837.5,
+          "peers": [
+            {
+              "id": "a1cdff6c-5ea0-4ca1-bd53-8a54e353ac36",
+              "session": "78a11603-2c5a-4618-8417-805380b815f4",
+              "sequence": 0,
+              "ready": true,
+              "cue": null,
+              "age": null,
+              "gain": 0,
+              "pan": 0,
+              "pending": false
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "firstCompletedObserverFrameAfterReceive": {
+    "index": 182,
+    "nowMs": 49835.79999999888,
+    "epochMs": 1796812212488.6,
+    "wallMs": 1796812212488,
+    "phase": "loading",
+    "renderToken": 25558.000000003725,
+    "renderGeneration": 1,
+    "renderIndex": 53,
+    "simulationSeconds": 12.983333333333558,
+    "world": {
+      "simulationSeconds": 12.983333333333558,
+      "worldSeconds": 24.33333333333368
+    },
+    "paused": false,
+    "hidden": false,
+    "hasFocus": true,
+    "focus": {
+      "tag": "CANVAS",
+      "id": "",
+      "isCanvas": true,
+      "inButton": false,
+      "inInput": false
+    },
+    "vision": "normal",
+    "mask": true,
+    "actor": {
+      "cloaked": false,
+      "cloakEnergy": 100,
+      "health": 160
+    },
+    "face": {
+      "maskFlashAt": -100,
+      "cloakChangedAt": -100,
+      "cloakProfile": "feral-2022",
+      "cue": null,
+      "audioAge": null
+    },
+    "views": [
+      {
+        "id": "a1cdff6c-5ea0-4ca1-bd53-8a54e353ac36",
+        "view": {
+          "session": "78a11603-2c5a-4618-8417-805380b815f4",
+          "revision": 1,
+          "receivedAt": 49204.09999999963,
+          "ageMs": 631.6999999992549,
+          "fresh": true,
+          "maskFlashAt": 48.96039999999851,
+          "frame": {
+            "pose": "idle",
+            "maskWorn": true,
+            "maskFlash": {
+              "seq": 2
+            },
+            "cloakAmount": 1,
+            "cloakProfile": "classic-1987",
+            "aiming": false
+          }
+        }
+      }
+    ],
+    "native": [
+      {
+        "id": "me",
+        "native": true,
+        "key": null,
+        "maskWorn": true,
+        "maskFlashAt": -100,
+        "cloaked": 0,
+        "optics": 0,
+        "opticsTexture": true,
+        "vocalCue": null,
+        "vocalAge": null
+      },
+      {
+        "id": "remote:a1cdff6c-5ea0-4ca1-bd53-8a54e353ac36",
+        "native": true,
+        "key": "a1cdff6c-5ea0-4ca1-bd53-8a54e353ac36:78a11603-2c5a-4618-8417-805380b815f4:1",
+        "maskWorn": true,
+        "maskFlashAt": -100,
+        "cloaked": 1,
+        "optics": 0,
+        "opticsTexture": true,
+        "vocalCue": null,
+        "vocalAge": null
+      }
+    ],
+    "audio": {
+      "lastUpdateMs": 49593,
+      "started": 0,
+      "active": 0,
+      "channels": 0,
+      "creating": 0,
+      "suppressed": 0,
+      "expired": 0,
+      "failures": 0,
+      "closed": false,
+      "peers": [
+        {
+          "id": "a1cdff6c-5ea0-4ca1-bd53-8a54e353ac36",
+          "session": "78a11603-2c5a-4618-8417-805380b815f4",
+          "sequence": 0,
+          "ready": true,
+          "cue": null,
+          "age": null,
+          "gain": 0,
+          "pan": 0,
+          "pending": false
+        }
+      ]
+    },
+    "rafTimeMs": 49554.4,
+    "callbackFinishedAt": 49835.79999999888
+  },
+  "localPositiveFrames": [
+    {
+      "index": 313,
+      "nowMs": 50624.5,
+      "epochMs": 1796812211853.3,
+      "wallMs": 1796812211853,
+      "phase": "loading",
+      "renderToken": 26298.200000006706,
+      "renderGeneration": 1,
+      "renderIndex": 118,
+      "simulationSeconds": 24.61666666666655,
+      "world": {
+        "simulationSeconds": 24.61666666666655,
+        "worldSeconds": 24.61666666666655
+      },
+      "paused": false,
+      "hidden": false,
+      "hasFocus": true,
+      "focus": {
+        "tag": "CANVAS",
+        "id": "",
+        "isCanvas": true,
+        "inButton": false,
+        "inInput": false
+      },
+      "vision": "normal",
+      "mask": true,
+      "actor": {
+        "cloaked": true,
+        "cloakEnergy": 85.00000000000085,
+        "health": 160
+      },
+      "face": {
+        "maskFlashAt": 24.366666666666564,
+        "cloakChangedAt": 21.61666666666672,
+        "cloakProfile": "classic-1987",
+        "cue": null,
+        "audioAge": null
+      },
+      "views": [
+        {
+          "id": "0a0be993-a6c6-47f5-9e0b-1848698d6cd4",
+          "view": {
+            "session": "0765da2e-f95b-4575-9f7d-6011afedd3de",
+            "revision": 1,
+            "receivedAt": 49854.10000000149,
+            "ageMs": 770.3999999985099,
+            "fresh": false,
+            "maskFlashAt": null,
+            "frame": {
+              "pose": "idle",
+              "maskWorn": true,
+              "maskFlash": null,
+              "cloakAmount": 0,
+              "cloakProfile": "feral-2022",
+              "aiming": false
+            }
+          }
+        }
+      ],
+      "native": [
+        {
+          "id": "me",
+          "native": true,
+          "key": null,
+          "maskWorn": true,
+          "maskFlashAt": 24.366666666666564,
+          "cloaked": 1,
+          "optics": 0.7687601679136499,
+          "opticsTexture": true,
+          "vocalCue": null,
+          "vocalAge": null
+        },
+        {
+          "id": "remote:0a0be993-a6c6-47f5-9e0b-1848698d6cd4",
+          "native": true,
+          "key": "0a0be993-a6c6-47f5-9e0b-1848698d6cd4:0765da2e-f95b-4575-9f7d-6011afedd3de:1",
+          "maskWorn": true,
+          "maskFlashAt": -100,
+          "cloaked": 0,
+          "optics": 0,
+          "opticsTexture": true,
+          "vocalCue": null,
+          "vocalAge": null
+        }
+      ],
+      "audio": {
+        "lastUpdateMs": 50389.79999999888,
+        "started": 0,
+        "active": 0,
+        "channels": 0,
+        "creating": 0,
+        "suppressed": 0,
+        "expired": 0,
+        "failures": 0,
+        "closed": false,
+        "peers": [
+          {
+            "id": "0a0be993-a6c6-47f5-9e0b-1848698d6cd4",
+            "session": "0765da2e-f95b-4575-9f7d-6011afedd3de",
+            "sequence": 0,
+            "ready": true,
+            "cue": null,
+            "age": null,
+            "gain": 0,
+            "pan": 0,
+            "pending": false
+          }
+        ]
+      },
+      "rafTimeMs": 50378.4,
+      "callbackFinishedAt": 50624.59999999963
+    },
+    {
+      "index": 316,
+      "nowMs": 50841.199999999255,
+      "epochMs": 1796812212070,
+      "wallMs": 1796812212069,
+      "phase": "loading",
+      "renderToken": 26506.600000007078,
+      "renderGeneration": 1,
+      "renderIndex": 119,
+      "simulationSeconds": 24.84999999999987,
+      "world": {
+        "simulationSeconds": 24.84999999999987,
+        "worldSeconds": 24.84999999999987
+      },
+      "paused": false,
+      "hidden": false,
+      "hasFocus": true,
+      "focus": {
+        "tag": "CANVAS",
+        "id": "",
+        "isCanvas": true,
+        "inButton": false,
+        "inInput": false
+      },
+      "vision": "normal",
+      "mask": true,
+      "actor": {
+        "cloaked": true,
+        "cloakEnergy": 83.83333333333425,
+        "health": 160
+      },
+      "face": {
+        "maskFlashAt": 24.366666666666564,
+        "cloakChangedAt": 21.61666666666672,
+        "cloakProfile": "classic-1987",
+        "cue": null,
+        "audioAge": null
+      },
+      "views": [
+        {
+          "id": "0a0be993-a6c6-47f5-9e0b-1848698d6cd4",
+          "view": {
+            "session": "0765da2e-f95b-4575-9f7d-6011afedd3de",
+            "revision": 1,
+            "receivedAt": 49854.10000000149,
+            "ageMs": 987.0999999977648,
+            "fresh": false,
+            "maskFlashAt": null,
+            "frame": {
+              "pose": "idle",
+              "maskWorn": true,
+              "maskFlash": null,
+              "cloakAmount": 0,
+              "cloakProfile": "feral-2022",
+              "aiming": false
+            }
+          }
+        }
+      ],
+      "native": [
+        {
+          "id": "me",
+          "native": true,
+          "key": null,
+          "maskWorn": true,
+          "maskFlashAt": 24.366666666666564,
+          "cloaked": 1,
+          "optics": 0.27372912191785265,
+          "opticsTexture": true,
+          "vocalCue": null,
+          "vocalAge": null
+        },
+        {
+          "id": "remote:0a0be993-a6c6-47f5-9e0b-1848698d6cd4",
+          "native": true,
+          "key": "0a0be993-a6c6-47f5-9e0b-1848698d6cd4:0765da2e-f95b-4575-9f7d-6011afedd3de:1",
+          "maskWorn": true,
+          "maskFlashAt": -100,
+          "cloaked": 0,
+          "optics": 0,
+          "opticsTexture": true,
+          "vocalCue": null,
+          "vocalAge": null
+        }
+      ],
+      "audio": {
+        "lastUpdateMs": 50632.09999999963,
+        "started": 0,
+        "active": 0,
+        "channels": 0,
+        "creating": 0,
+        "suppressed": 0,
+        "expired": 0,
+        "failures": 0,
+        "closed": false,
+        "peers": [
+          {
+            "id": "0a0be993-a6c6-47f5-9e0b-1848698d6cd4",
+            "session": "0765da2e-f95b-4575-9f7d-6011afedd3de",
+            "sequence": 0,
+            "ready": false,
+            "cue": null,
+            "age": null,
+            "gain": 0,
+            "pan": 0,
+            "pending": false
+          }
+        ]
+      },
+      "rafTimeMs": 50611.8,
+      "callbackFinishedAt": 50841.199999999255
+    }
+  ],
+  "observerFramesWithinTwoSeconds": [
+    {
+      "index": 182,
+      "nowMs": 49835.79999999888,
+      "epochMs": 1796812212488.6,
+      "wallMs": 1796812212488,
+      "phase": "loading",
+      "renderToken": 25558.000000003725,
+      "renderGeneration": 1,
+      "renderIndex": 53,
+      "simulationSeconds": 12.983333333333558,
+      "world": {
+        "simulationSeconds": 12.983333333333558,
+        "worldSeconds": 24.33333333333368
+      },
+      "paused": false,
+      "hidden": false,
+      "hasFocus": true,
+      "focus": {
+        "tag": "CANVAS",
+        "id": "",
+        "isCanvas": true,
+        "inButton": false,
+        "inInput": false
+      },
+      "vision": "normal",
+      "mask": true,
+      "actor": {
+        "cloaked": false,
+        "cloakEnergy": 100,
+        "health": 160
+      },
+      "face": {
+        "maskFlashAt": -100,
+        "cloakChangedAt": -100,
+        "cloakProfile": "feral-2022",
+        "cue": null,
+        "audioAge": null
+      },
+      "views": [
+        {
+          "id": "a1cdff6c-5ea0-4ca1-bd53-8a54e353ac36",
+          "view": {
+            "session": "78a11603-2c5a-4618-8417-805380b815f4",
+            "revision": 1,
+            "receivedAt": 49204.09999999963,
+            "ageMs": 631.6999999992549,
+            "fresh": true,
+            "maskFlashAt": 48.96039999999851,
+            "frame": {
+              "pose": "idle",
+              "maskWorn": true,
+              "maskFlash": {
+                "seq": 2
+              },
+              "cloakAmount": 1,
+              "cloakProfile": "classic-1987",
+              "aiming": false
+            }
+          }
+        }
+      ],
+      "native": [
+        {
+          "id": "me",
+          "native": true,
+          "key": null,
+          "maskWorn": true,
+          "maskFlashAt": -100,
+          "cloaked": 0,
+          "optics": 0,
+          "opticsTexture": true,
+          "vocalCue": null,
+          "vocalAge": null
+        },
+        {
+          "id": "remote:a1cdff6c-5ea0-4ca1-bd53-8a54e353ac36",
+          "native": true,
+          "key": "a1cdff6c-5ea0-4ca1-bd53-8a54e353ac36:78a11603-2c5a-4618-8417-805380b815f4:1",
+          "maskWorn": true,
+          "maskFlashAt": -100,
+          "cloaked": 1,
+          "optics": 0,
+          "opticsTexture": true,
+          "vocalCue": null,
+          "vocalAge": null
+        }
+      ],
+      "audio": {
+        "lastUpdateMs": 49593,
+        "started": 0,
+        "active": 0,
+        "channels": 0,
+        "creating": 0,
+        "suppressed": 0,
+        "expired": 0,
+        "failures": 0,
+        "closed": false,
+        "peers": [
+          {
+            "id": "a1cdff6c-5ea0-4ca1-bd53-8a54e353ac36",
+            "session": "78a11603-2c5a-4618-8417-805380b815f4",
+            "sequence": 0,
+            "ready": true,
+            "cue": null,
+            "age": null,
+            "gain": 0,
+            "pan": 0,
+            "pending": false
+          }
+        ]
+      },
+      "rafTimeMs": 49554.4,
+      "callbackFinishedAt": 49835.79999999888
+    },
+    {
+      "index": 185,
+      "nowMs": 50112.5,
+      "epochMs": 1796812212765.3,
+      "wallMs": 1796812212765,
+      "phase": "loading",
+      "renderToken": 25822.30000000447,
+      "renderGeneration": 1,
+      "renderIndex": 54,
+      "simulationSeconds": 13.23333333333357,
+      "world": {
+        "simulationSeconds": 13.23333333333357,
+        "worldSeconds": 24.58333333333369
+      },
+      "paused": false,
+      "hidden": false,
+      "hasFocus": true,
+      "focus": {
+        "tag": "CANVAS",
+        "id": "",
+        "isCanvas": true,
+        "inButton": false,
+        "inInput": false
+      },
+      "vision": "normal",
+      "mask": true,
+      "actor": {
+        "cloaked": false,
+        "cloakEnergy": 100,
+        "health": 160
+      },
+      "face": {
+        "maskFlashAt": -100,
+        "cloakChangedAt": -100,
+        "cloakProfile": "feral-2022",
+        "cue": null,
+        "audioAge": null
+      },
+      "views": [
+        {
+          "id": "a1cdff6c-5ea0-4ca1-bd53-8a54e353ac36",
+          "view": {
+            "session": "78a11603-2c5a-4618-8417-805380b815f4",
+            "revision": 1,
+            "receivedAt": 49422.79999999888,
+            "ageMs": 689.7000000011176,
+            "fresh": true,
+            "maskFlashAt": 48.96039999999851,
+            "frame": {
+              "pose": "idle",
+              "maskWorn": true,
+              "maskFlash": {
+                "seq": 2
+              },
+              "cloakAmount": 1,
+              "cloakProfile": "classic-1987",
+              "aiming": false
+            }
+          }
+        }
+      ],
+      "native": [
+        {
+          "id": "me",
+          "native": true,
+          "key": null,
+          "maskWorn": true,
+          "maskFlashAt": -100,
+          "cloaked": 0,
+          "optics": 0,
+          "opticsTexture": true,
+          "vocalCue": null,
+          "vocalAge": null
+        },
+        {
+          "id": "remote:a1cdff6c-5ea0-4ca1-bd53-8a54e353ac36",
+          "native": true,
+          "key": "a1cdff6c-5ea0-4ca1-bd53-8a54e353ac36:78a11603-2c5a-4618-8417-805380b815f4:1",
+          "maskWorn": true,
+          "maskFlashAt": -100,
+          "cloaked": 1,
+          "optics": 0,
+          "opticsTexture": true,
+          "vocalCue": null,
+          "vocalAge": null
+        }
+      ],
+      "audio": {
+        "lastUpdateMs": 49847.79999999888,
+        "started": 0,
+        "active": 0,
+        "channels": 0,
+        "creating": 0,
+        "suppressed": 0,
+        "expired": 0,
+        "failures": 0,
+        "closed": false,
+        "peers": [
+          {
+            "id": "a1cdff6c-5ea0-4ca1-bd53-8a54e353ac36",
+            "session": "78a11603-2c5a-4618-8417-805380b815f4",
+            "sequence": 0,
+            "ready": true,
+            "cue": null,
+            "age": null,
+            "gain": 0,
+            "pan": 0,
+            "pending": false
+          }
+        ]
+      },
+      "rafTimeMs": 49821.2,
+      "callbackFinishedAt": 50112.59999999963
+    },
+    {
+      "index": 189,
+      "nowMs": 50331,
+      "epochMs": 1796812212983.8,
+      "wallMs": 1796812212983,
+      "phase": "loading",
+      "renderToken": 26025.200000004843,
+      "renderGeneration": 1,
+      "renderIndex": 55,
+      "simulationSeconds": 13.483333333333583,
+      "world": {
+        "simulationSeconds": 13.483333333333583,
+        "worldSeconds": 24.833333333333705
+      },
+      "paused": false,
+      "hidden": false,
+      "hasFocus": true,
+      "focus": {
+        "tag": "CANVAS",
+        "id": "",
+        "isCanvas": true,
+        "inButton": false,
+        "inInput": false
+      },
+      "vision": "normal",
+      "mask": true,
+      "actor": {
+        "cloaked": false,
+        "cloakEnergy": 100,
+        "health": 160
+      },
+      "face": {
+        "maskFlashAt": -100,
+        "cloakChangedAt": -100,
+        "cloakProfile": "feral-2022",
+        "cue": null,
+        "audioAge": null
+      },
+      "views": [
+        {
+          "id": "a1cdff6c-5ea0-4ca1-bd53-8a54e353ac36",
+          "view": {
+            "session": "78a11603-2c5a-4618-8417-805380b815f4",
+            "revision": 1,
+            "receivedAt": 49925.59999999963,
+            "ageMs": 405.5,
+            "fresh": true,
+            "maskFlashAt": 48.96039999999851,
+            "frame": {
+              "pose": "idle",
+              "maskWorn": true,
+              "maskFlash": null,
+              "cloakAmount": 1,
+              "cloakProfile": "classic-1987",
+              "aiming": false
+            }
+          }
+        }
+      ],
+      "native": [
+        {
+          "id": "me",
+          "native": true,
+          "key": null,
+          "maskWorn": true,
+          "maskFlashAt": -100,
+          "cloaked": 0,
+          "optics": 0,
+          "opticsTexture": true,
+          "vocalCue": null,
+          "vocalAge": null
+        },
+        {
+          "id": "remote:a1cdff6c-5ea0-4ca1-bd53-8a54e353ac36",
+          "native": true,
+          "key": "a1cdff6c-5ea0-4ca1-bd53-8a54e353ac36:78a11603-2c5a-4618-8417-805380b815f4:1",
+          "maskWorn": true,
+          "maskFlashAt": -100,
+          "cloaked": 1,
+          "optics": 0,
+          "opticsTexture": true,
+          "vocalCue": null,
+          "vocalAge": null
+        }
+      ],
+      "audio": {
+        "lastUpdateMs": 50127.699999999255,
+        "started": 0,
+        "active": 0,
+        "channels": 0,
+        "creating": 0,
+        "suppressed": 0,
+        "expired": 0,
+        "failures": 0,
+        "closed": false,
+        "peers": [
+          {
+            "id": "a1cdff6c-5ea0-4ca1-bd53-8a54e353ac36",
+            "session": "78a11603-2c5a-4618-8417-805380b815f4",
+            "sequence": 0,
+            "ready": true,
+            "cue": null,
+            "age": null,
+            "gain": 0,
+            "pan": 0,
+            "pending": false
+          }
+        ]
+      },
+      "rafTimeMs": 50104.5,
+      "callbackFinishedAt": 50331.199999999255
+    },
+    {
+      "index": 192,
+      "nowMs": 51014.39999999851,
+      "epochMs": 1796812213667.2,
+      "wallMs": 1796812213667,
+      "phase": "loading",
+      "renderToken": 26415.500000003725,
+      "renderGeneration": 1,
+      "renderIndex": 56,
+      "simulationSeconds": 13.733333333333595,
+      "world": {
+        "simulationSeconds": 13.733333333333595,
+        "worldSeconds": 25.08333333333372
+      },
+      "paused": false,
+      "hidden": false,
+      "hasFocus": true,
+      "focus": {
+        "tag": "CANVAS",
+        "id": "",
+        "isCanvas": true,
+        "inButton": false,
+        "inInput": false
+      },
+      "vision": "normal",
+      "mask": true,
+      "actor": {
+        "cloaked": false,
+        "cloakEnergy": 100,
+        "health": 160
+      },
+      "face": {
+        "maskFlashAt": -100,
+        "cloakChangedAt": -100,
+        "cloakProfile": "feral-2022",
+        "cue": null,
+        "audioAge": null
+      },
+      "views": [
+        {
+          "id": "a1cdff6c-5ea0-4ca1-bd53-8a54e353ac36",
+          "view": {
+            "session": "78a11603-2c5a-4618-8417-805380b815f4",
+            "revision": 1,
+            "receivedAt": 50265,
+            "ageMs": 749.3999999985099,
+            "fresh": true,
+            "maskFlashAt": null,
+            "frame": {
+              "pose": "idle",
+              "maskWorn": true,
+              "maskFlash": null,
+              "cloakAmount": 1,
+              "cloakProfile": "classic-1987",
+              "aiming": false
+            }
+          }
+        }
+      ],
+      "native": [
+        {
+          "id": "me",
+          "native": true,
+          "key": null,
+          "maskWorn": true,
+          "maskFlashAt": -100,
+          "cloaked": 0,
+          "optics": 0,
+          "opticsTexture": true,
+          "vocalCue": null,
+          "vocalAge": null
+        },
+        {
+          "id": "remote:a1cdff6c-5ea0-4ca1-bd53-8a54e353ac36",
+          "native": true,
+          "key": "a1cdff6c-5ea0-4ca1-bd53-8a54e353ac36:78a11603-2c5a-4618-8417-805380b815f4:1",
+          "maskWorn": true,
+          "maskFlashAt": -100,
+          "cloaked": 1,
+          "optics": 0,
+          "opticsTexture": true,
+          "vocalCue": null,
+          "vocalAge": null
+        }
+      ],
+      "audio": {
+        "lastUpdateMs": 50623.699999999255,
+        "started": 0,
+        "active": 0,
+        "channels": 0,
+        "creating": 0,
+        "suppressed": 0,
+        "expired": 0,
+        "failures": 0,
+        "closed": false,
+        "peers": [
+          {
+            "id": "a1cdff6c-5ea0-4ca1-bd53-8a54e353ac36",
+            "session": "78a11603-2c5a-4618-8417-805380b815f4",
+            "sequence": 0,
+            "ready": true,
+            "cue": null,
+            "age": null,
+            "gain": 0,
+            "pan": 0,
+            "pending": false
+          }
+        ]
+      },
+      "rafTimeMs": 50604.4,
+      "callbackFinishedAt": 51014.5
+    },
+    {
+      "index": 195,
+      "nowMs": 51361.89999999851,
+      "epochMs": 1796812214014.7,
+      "wallMs": 1796812214014,
+      "phase": "loading",
+      "renderToken": 26744.600000003353,
+      "renderGeneration": 1,
+      "renderIndex": 57,
+      "simulationSeconds": 13.983333333333608,
+      "world": {
+        "simulationSeconds": 13.983333333333608,
+        "worldSeconds": 25.33333333333373
+      },
+      "paused": false,
+      "hidden": false,
+      "hasFocus": true,
+      "focus": {
+        "tag": "CANVAS",
+        "id": "",
+        "isCanvas": true,
+        "inButton": false,
+        "inInput": false
+      },
+      "vision": "normal",
+      "mask": true,
+      "actor": {
+        "cloaked": false,
+        "cloakEnergy": 100,
+        "health": 160
+      },
+      "face": {
+        "maskFlashAt": -100,
+        "cloakChangedAt": -100,
+        "cloakProfile": "feral-2022",
+        "cue": null,
+        "audioAge": null
+      },
+      "views": [
+        {
+          "id": "a1cdff6c-5ea0-4ca1-bd53-8a54e353ac36",
+          "view": {
+            "session": "78a11603-2c5a-4618-8417-805380b815f4",
+            "revision": 1,
+            "receivedAt": 50792.59999999963,
+            "ageMs": 569.2999999988824,
+            "fresh": true,
+            "maskFlashAt": null,
+            "frame": {
+              "pose": "idle",
+              "maskWorn": true,
+              "maskFlash": null,
+              "cloakAmount": 1,
+              "cloakProfile": "classic-1987",
+              "aiming": false
+            }
+          }
+        }
+      ],
+      "native": [
+        {
+          "id": "me",
+          "native": true,
+          "key": null,
+          "maskWorn": true,
+          "maskFlashAt": -100,
+          "cloaked": 0,
+          "optics": 0,
+          "opticsTexture": true,
+          "vocalCue": null,
+          "vocalAge": null
+        },
+        {
+          "id": "remote:a1cdff6c-5ea0-4ca1-bd53-8a54e353ac36",
+          "native": true,
+          "key": "a1cdff6c-5ea0-4ca1-bd53-8a54e353ac36:78a11603-2c5a-4618-8417-805380b815f4:1",
+          "maskWorn": true,
+          "maskFlashAt": -100,
+          "cloaked": 1,
+          "optics": 0,
+          "opticsTexture": true,
+          "vocalCue": null,
+          "vocalAge": null
+        }
+      ],
+      "audio": {
+        "lastUpdateMs": 51032.39999999851,
+        "started": 0,
+        "active": 0,
+        "channels": 0,
+        "creating": 0,
+        "suppressed": 0,
+        "expired": 0,
+        "failures": 0,
+        "closed": false,
+        "peers": [
+          {
+            "id": "a1cdff6c-5ea0-4ca1-bd53-8a54e353ac36",
+            "session": "78a11603-2c5a-4618-8417-805380b815f4",
+            "sequence": 0,
+            "ready": true,
+            "cue": null,
+            "age": null,
+            "gain": 0,
+            "pan": 0,
+            "pending": false
+          }
+        ]
+      },
+      "rafTimeMs": 51004.4,
+      "callbackFinishedAt": 51362
+    }
+  ],
+  "observedOpticalLatch": [],
+  "traceDrops": {
+    "source": {},
+    "observer": {}
+  },
+  "traceErrors": {
+    "source": [],
+    "observer": []
+  },
+  "browserErrors": [],
+  "browserWarnings": [],
+  "crashes": [],
+  "contextEvents": [],
+  "applicationCleanups": [],
+  "sourceSceneSha256": "97086f9af7e445b9a1f083239b2e0fc5eacf6bc50dd542cba10b070d0f909a77",
+  "findings": [
+    "Trusted non-repeated KeyL reached a focused canvas with a living masked, cloaked source in normal vision.",
+    "The source submitted presentation 114 carrying flash sequence 2 after 2.7ms and rendered positive native optics in two actual frames.",
+    "The observer received the first event with a still-fresh 611.5ms pose, but its source optical anchor was already older than the 560ms pulse lifetime.",
+    "Following presentations 115 and 116 repeat flash sequence 2 and preserve the original source anchor; they do not restart that expired pulse.",
+    "The next completed observer frame retains the cloaked native peer with maskFlashAt=-100 and zero optical emission.",
+    "The application cleanup gates were not reached. Browser teardown is not a PASS of those gates."
+  ],
+  "limitations": [
+    "One attempt; no statistical latency or unique causal attribution.",
+    "The existing trace does not partition the delay into server, socket transfer, browser message queue and rendering execution.",
+    "No product delay was enlarged, no packet or clock was rewritten, and no retry was performed."
+  ]
+}

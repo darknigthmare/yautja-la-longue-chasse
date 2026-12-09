@@ -1,0 +1,510 @@
+{
+  "schema": 1,
+  "kind": "READ_ONLY_ANALYSIS_OF_ONE_UNCHANGED_RECEIVER13_ATTEMPT",
+  "status": "FAIL",
+  "sourceReport": "production/continuity-20261209-v274/isles-receiver13-after-01/verification.json",
+  "sourceReportSha256": "d454f7c27d6f030352308bb4aa845a2575c27e10eb48ecb38ced12254ef581f3",
+  "createdAt": "2026-12-09T10:27:59.714Z",
+  "finishedAt": "2026-12-09T10:28:37.626Z",
+  "gateMatrix": [
+    {
+      "index": 1,
+      "name": "complete Isles observer renders the exact native remote equipped profile",
+      "status": "PASS"
+    },
+    {
+      "index": 2,
+      "name": "real received voice drives the native composite and a separate spatial channel",
+      "status": "FAIL"
+    },
+    {
+      "index": 3,
+      "name": "position updates pan a playing voice without restarting its audio age",
+      "status": "NOT_REACHED"
+    },
+    {
+      "index": 4,
+      "name": "local vocal input publishes a fresh event and does not preempt the remote channel",
+      "status": "NOT_REACHED"
+    },
+    {
+      "index": 5,
+      "name": "explicit stop cancels audio and the native receipt despite an old visual cue",
+      "status": "NOT_REACHED"
+    },
+    {
+      "index": 6,
+      "name": "out-of-range events are consumed and do not replay when the source returns",
+      "status": "NOT_REACHED"
+    },
+    {
+      "index": 7,
+      "name": "pause stops actual remote audio and resume consumes events received while paused",
+      "status": "NOT_REACHED"
+    },
+    {
+      "index": 8,
+      "name": "a stale presentation stops voice and fresh poses do not replay it",
+      "status": "NOT_REACHED"
+    },
+    {
+      "index": 9,
+      "name": "observed death releases its voice and revival does not replay the old event",
+      "status": "NOT_REACHED"
+    },
+    {
+      "index": 10,
+      "name": "leaving and rejoining releases native and audio ownership with no vocal replay",
+      "status": "NOT_REACHED"
+    },
+    {
+      "index": 11,
+      "name": "observer vision changes actual terrain and native pieces while keeping custom colours saved",
+      "status": "NOT_REACHED"
+    },
+    {
+      "index": 12,
+      "name": "public charged leap still composes anticipation, flight and landing in the complete scene",
+      "status": "NOT_REACHED"
+    },
+    {
+      "index": 13,
+      "name": "scene exit releases every tracked resource and voice while preserving campaign bytes",
+      "status": "NOT_REACHED"
+    }
+  ],
+  "pass": 1,
+  "fail": 1,
+  "notReached": 11,
+  "thresholdsUnchanged": {
+    "voiceStartAgeMs": 250,
+    "poseFreshMs": 750,
+    "maskFlashDurationMs": 560
+  },
+  "clockBasis": "Cross-page differences use performance.timeOrigin + performance.now. No raw nowMs values are subtracted across pages.",
+  "requestKind": "QA-only coordinator BroadcastChannel request after a completed actual observer render. Not a trusted keyboard input.",
+  "timeOrigins": {
+    "observer": 1796812081420.5,
+    "sender": 1796812080116
+  },
+  "metrics": {
+    "requestToSourceSendMs": 2.10009765625,
+    "sourceSendToObserverCallbackMs": 541.2998046875,
+    "mappedVocalAgeMs": 517.2000000011176,
+    "poseAgeAtAdmissionMs": 611.5,
+    "poseFreshAtAdmission": true,
+    "callbackToAudioRefreshMs": 0.599999999627471,
+    "callbackToNextCompletedFrameMs": 269.19999999925494,
+    "previousCompletedFrameToCallbackMs": 1.800000000745058,
+    "startedAfterCallback": 0,
+    "activeAfterCallback": 0,
+    "channelsAfterCallback": 0,
+    "creatingAfterCallback": 0
+  },
+  "sourceRequest": {
+    "id": 1,
+    "cue": "roar",
+    "barrierAt": 14672.099999999627,
+    "barrierRender": {
+      "token": 9244.000000001863,
+      "generation": 1,
+      "index": 42
+    },
+    "requestedAt": 14983,
+    "updateAgeMs": 2.100000001490116,
+    "state": {
+      "now": 14982.800000000745,
+      "paused": false,
+      "hidden": false,
+      "renderToken": 9541.700000001118,
+      "completedRenderToken": 9541.700000001118,
+      "completedRenderGeneration": 1,
+      "completedRenderIndex": 43,
+      "lastUpdateMs": 14681.599999999627,
+      "completedAt": 14980.699999999255,
+      "completedUpdateMs": 14681.599999999627,
+      "audio": {
+        "started": 0,
+        "active": 0,
+        "channels": 0,
+        "suppressed": 0,
+        "expired": 0,
+        "peers": [
+          {
+            "id": "v270-audio-peer",
+            "session": "2d364bb8-e809-45f1-833d-754e8bab21eb",
+            "sequence": 0,
+            "ready": true,
+            "cue": null,
+            "age": null,
+            "gain": 0,
+            "pan": 0,
+            "pending": false
+          }
+        ]
+      },
+      "pose": {
+        "session": "2d364bb8-e809-45f1-833d-754e8bab21eb",
+        "revision": 1,
+        "receivedAt": 14675.099999999627,
+        "ageMs": 307.7000000011176,
+        "fresh": true,
+        "frame": true
+      }
+    }
+  },
+  "sourceSend": {
+    "index": 172,
+    "direction": "sent",
+    "socket": 1,
+    "phase": "loading",
+    "nowMs": 16289.599999999627,
+    "epochMs": 1796812096405.6,
+    "wallMs": 1796812096405,
+    "event": "vocal",
+    "from": "v270-audio-peer",
+    "packet": {
+      "v": 1,
+      "session": "2d364bb8-e809-45f1-833d-754e8bab21eb",
+      "revision": 1,
+      "seq": 1,
+      "t": 16.289099999999628,
+      "action": "start",
+      "cue": "roar",
+      "variant": 1,
+      "duration": 2.1,
+      "maskClosed": false
+    },
+    "local": null
+  },
+  "observerReceive": {
+    "index": 184,
+    "direction": "received",
+    "socket": 1,
+    "phase": "loading",
+    "nowMs": 15526.400000000373,
+    "epochMs": 1796812096946.9,
+    "wallMs": 1796812096946,
+    "event": "vocal",
+    "from": "v270-audio-peer",
+    "packet": {
+      "v": 1,
+      "session": "2d364bb8-e809-45f1-833d-754e8bab21eb",
+      "revision": 1,
+      "seq": 1,
+      "t": 16.289099999999628,
+      "action": "start",
+      "cue": "roar",
+      "variant": 1,
+      "duration": 2.1,
+      "maskClosed": false
+    },
+    "before": {
+      "nowMs": 15526.400000000373,
+      "epochMs": 1796812096946.9,
+      "wallMs": 1796812096946,
+      "simulationSeconds": 9.383333333333379,
+      "paused": false,
+      "maskFlashAt": -100,
+      "views": [
+        {
+          "id": "v270-audio-peer",
+          "view": {
+            "session": "2d364bb8-e809-45f1-833d-754e8bab21eb",
+            "revision": 1,
+            "receivedAt": 14915.5,
+            "ageMs": 610.9000000003725,
+            "fresh": true,
+            "maskFlashAt": null,
+            "frame": {
+              "pose": "idle",
+              "maskWorn": false,
+              "maskFlash": null,
+              "cloakAmount": 0,
+              "cloakProfile": "feral-2022",
+              "aiming": false
+            }
+          }
+        }
+      ],
+      "audio": {
+        "slots": 1,
+        "channels": 0,
+        "creating": 0,
+        "active": 0,
+        "maximumPeers": 7,
+        "maximumVoices": 4,
+        "started": 0,
+        "suppressed": 0,
+        "expired": 0,
+        "released": 0,
+        "failures": 0,
+        "closed": false,
+        "lastUpdateMs": 15270.099999999627,
+        "peers": [
+          {
+            "id": "v270-audio-peer",
+            "session": "2d364bb8-e809-45f1-833d-754e8bab21eb",
+            "sequence": 0,
+            "ready": true,
+            "cue": null,
+            "age": null,
+            "gain": 0,
+            "pan": 0,
+            "pending": false
+          }
+        ]
+      }
+    },
+    "after": {
+      "nowMs": 15527.099999999627,
+      "epochMs": 1796812096947.6,
+      "wallMs": 1796812096947,
+      "simulationSeconds": 9.383333333333379,
+      "paused": false,
+      "maskFlashAt": -100,
+      "views": [
+        {
+          "id": "v270-audio-peer",
+          "view": {
+            "session": "2d364bb8-e809-45f1-833d-754e8bab21eb",
+            "revision": 1,
+            "receivedAt": 14915.5,
+            "ageMs": 611.5999999996275,
+            "fresh": true,
+            "maskFlashAt": null,
+            "frame": {
+              "pose": "idle",
+              "maskWorn": false,
+              "maskFlash": null,
+              "cloakAmount": 0,
+              "cloakProfile": "feral-2022",
+              "aiming": false
+            }
+          }
+        }
+      ],
+      "audio": {
+        "slots": 1,
+        "channels": 0,
+        "creating": 0,
+        "active": 0,
+        "maximumPeers": 7,
+        "maximumVoices": 4,
+        "started": 0,
+        "suppressed": 0,
+        "expired": 0,
+        "released": 0,
+        "failures": 0,
+        "closed": false,
+        "lastUpdateMs": 15527,
+        "peers": [
+          {
+            "id": "v270-audio-peer",
+            "session": "2d364bb8-e809-45f1-833d-754e8bab21eb",
+            "sequence": 1,
+            "ready": true,
+            "cue": null,
+            "age": null,
+            "gain": 0,
+            "pan": 0,
+            "pending": false
+          }
+        ]
+      }
+    }
+  },
+  "admission": {
+    "at": 15526.400000000373,
+    "from": "v270-audio-peer",
+    "packet": {
+      "v": 1,
+      "session": "2d364bb8-e809-45f1-833d-754e8bab21eb",
+      "revision": 1,
+      "seq": 1,
+      "t": 16.289099999999628,
+      "action": "start",
+      "cue": "roar",
+      "variant": 1,
+      "duration": 2.1,
+      "maskClosed": false
+    },
+    "offsetMs": -1279.9000000003725,
+    "mappedAgeMs": 517.2000000011176,
+    "state": {
+      "now": 15527,
+      "paused": false,
+      "hidden": false,
+      "renderToken": 10037.10000000149,
+      "completedRenderToken": 10037.10000000149,
+      "completedRenderGeneration": 1,
+      "completedRenderIndex": 45,
+      "lastUpdateMs": 15527,
+      "completedAt": 15524.599999999627,
+      "completedUpdateMs": 15270.099999999627,
+      "audio": {
+        "started": 0,
+        "active": 0,
+        "channels": 0,
+        "suppressed": 0,
+        "expired": 0,
+        "peers": [
+          {
+            "id": "v270-audio-peer",
+            "session": "2d364bb8-e809-45f1-833d-754e8bab21eb",
+            "sequence": 1,
+            "ready": true,
+            "cue": null,
+            "age": null,
+            "gain": 0,
+            "pan": 0,
+            "pending": false
+          }
+        ]
+      },
+      "pose": {
+        "session": "2d364bb8-e809-45f1-833d-754e8bab21eb",
+        "revision": 1,
+        "receivedAt": 14915.5,
+        "ageMs": 611.5,
+        "fresh": true,
+        "frame": true
+      }
+    }
+  },
+  "firstCompletedObserverFrameAfterReceive": {
+    "index": 189,
+    "nowMs": 15795,
+    "epochMs": 1796812097215.5,
+    "wallMs": 1796812097215,
+    "phase": "loading",
+    "renderToken": 10289.300000000745,
+    "renderGeneration": 1,
+    "renderIndex": 46,
+    "simulationSeconds": 9.633333333333391,
+    "world": {
+      "simulationSeconds": 9.633333333333391,
+      "worldSeconds": 9.633333333333391
+    },
+    "paused": false,
+    "hidden": false,
+    "hasFocus": true,
+    "focus": {
+      "tag": "CANVAS",
+      "id": "",
+      "isCanvas": true,
+      "inButton": false,
+      "inInput": false
+    },
+    "vision": "normal",
+    "mask": true,
+    "actor": {
+      "cloaked": false,
+      "cloakEnergy": 100,
+      "health": 160
+    },
+    "face": {
+      "maskFlashAt": -100,
+      "cloakChangedAt": -100,
+      "cloakProfile": "classic-1987",
+      "cue": null,
+      "audioAge": null
+    },
+    "views": [
+      {
+        "id": "v270-audio-peer",
+        "view": {
+          "session": "2d364bb8-e809-45f1-833d-754e8bab21eb",
+          "revision": 1,
+          "receivedAt": 15275.099999999627,
+          "ageMs": 519.9000000003725,
+          "fresh": true,
+          "maskFlashAt": null,
+          "frame": {
+            "pose": "idle",
+            "maskWorn": false,
+            "maskFlash": null,
+            "cloakAmount": 0,
+            "cloakProfile": "feral-2022",
+            "aiming": false
+          }
+        }
+      }
+    ],
+    "native": [
+      {
+        "id": "me",
+        "native": true,
+        "key": null,
+        "maskWorn": true,
+        "maskFlashAt": -100,
+        "cloaked": 0,
+        "optics": 0,
+        "opticsTexture": true,
+        "vocalCue": null,
+        "vocalAge": null
+      },
+      {
+        "id": "remote:v270-audio-peer",
+        "native": true,
+        "key": "v270-audio-peer:2d364bb8-e809-45f1-833d-754e8bab21eb:1",
+        "maskWorn": false,
+        "maskFlashAt": -100,
+        "cloaked": 0,
+        "optics": 0,
+        "opticsTexture": true,
+        "vocalCue": null,
+        "vocalAge": null
+      }
+    ],
+    "audio": {
+      "lastUpdateMs": 15542.300000000745,
+      "started": 0,
+      "active": 0,
+      "channels": 0,
+      "creating": 0,
+      "suppressed": 0,
+      "expired": 0,
+      "failures": 0,
+      "closed": false,
+      "peers": [
+        {
+          "id": "v270-audio-peer",
+          "session": "2d364bb8-e809-45f1-833d-754e8bab21eb",
+          "sequence": 1,
+          "ready": true,
+          "cue": null,
+          "age": null,
+          "gain": 0,
+          "pan": 0,
+          "pending": false
+        }
+      ]
+    },
+    "rafTimeMs": 15524.7,
+    "callbackFinishedAt": 15795.599999999627
+  },
+  "traceDrops": {
+    "observer": {},
+    "sender": {}
+  },
+  "traceErrors": {
+    "observer": [],
+    "sender": []
+  },
+  "browserErrors": [],
+  "browserWarnings": [],
+  "sourceSceneSha256": "97086f9af7e445b9a1f083239b2e0fc5eacf6bc50dd542cba10b070d0f909a77",
+  "findings": [
+    "The only vocal start reached the observer already older than the unchanged 250ms admission window.",
+    "The presentation remained fresh under 750ms.",
+    "The remote audio update ran synchronously within the receipt callback; no source or channel was created for the rejected event.",
+    "The voice sequence was consumed and no later replay was observed.",
+    "The application-exit cleanup gate was not reached. Browser teardown is not a PASS of that gate."
+  ],
+  "limitations": [
+    "One attempt and one vocal event, not a latency distribution or full game completion.",
+    "The existing runtime trace does not partition the interval into server, socket transfer, browser message queue and rendering execution.",
+    "No product delay was enlarged, no packet or clock was rewritten, and no retry was performed."
+  ]
+}
