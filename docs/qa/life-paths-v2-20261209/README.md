@@ -4,6 +4,8 @@
 
 Les premières recettes précèdent le report sur la consolidation `f671886e681279a35026c0d62173c032f999ae96`. La précédente PR 299 a été fusionnée entre-temps. Les gardes de navigation ont été réunies pour préserver simultanément la capture de Réserve non accusée et les trois activités de vie ; les suites ciblées sont relancées sur ce raccord. Les nouveaux journaux de consolidation gardent leur provenance distincte.
 
+La [première qualification distante](remote-qualification-20261209.md) conserve les 148 tests et 26 images validés sur la tête initiale, ainsi que les deux erreurs TypeScript découvertes ensuite et leurs corrections. Les résultats d’une nouvelle tête sont rapportés séparément dans la PR 301.
+
 ## Preuves par périmètre
 
 | Périmètre | Preuves et portée |

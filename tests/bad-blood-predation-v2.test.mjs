@@ -70,6 +70,30 @@ function leave(save) {
   return order(save, { type: "settle" });
 }
 
+test("disabled predation panel exposes suspended controls without altering its dossier, field or debrief", () => {
+  const initial = adult(), entered = order(initial, { type: "start", targetId: "BP-01", acknowledge: true });
+  let returned = defeat(approach(initial, "BP-01"));
+  for (let n = 0; n < 50 && (active(returned).run.x !== 0 || active(returned).run.y !== 5); n++)
+    returned = field(returned, stepToward(active(returned), p => p.x === 0 && p.y === 5));
+  returned = field(returned, "extract");
+  for (const save of [initial, entered, returned]) {
+    const before = JSON.stringify(save);
+    const onCommand = () => { throw Error("A read-only render cannot send a command"); };
+    const disabled = qa.render("app/game/BadBloodPredationPanelV2.tsx", { save, onCommand, disabled: true });
+    const buttons = [...disabled.matchAll(/<button\b[^>]*>/g)].map(match => match[0]);
+    assert.ok(buttons.length > 0);
+    assert.ok(buttons.every(button => /\sdisabled=/.test(button)), "every rendered command is natively disabled");
+    assert.match(disabled, /Commandes temporairement suspendues/);
+    if (save.badBloodPredationV2?.active) {
+      assert.match(disabled, /<svg\b[^>]*aria-disabled="true"/);
+      assert.match(disabled, /<svg\b[^>]*tabindex="-1"/i);
+    }
+    const available = qa.render("app/game/BadBloodPredationPanelV2.tsx", { save, onCommand });
+    assert.ok([...available.matchAll(/<button\b[^>]*>/g)].some(match => !/\sdisabled=/.test(match[0])), "omitting disabled preserves ordinary available commands");
+    assert.equal(JSON.stringify(save), before);
+  }
+});
+
 test("four adult Yautja encounters require a spatial approach and an identified deliberate first blow", () => {
   assert.equal(api.PREDATION_TARGETS_V2.length, 4);
   for (const target of api.PREDATION_TARGETS_V2) {

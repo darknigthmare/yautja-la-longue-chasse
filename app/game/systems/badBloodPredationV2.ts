@@ -50,7 +50,8 @@ export interface PredationEncounterV2 {
 export type BadBloodPredationCommandV2 =
   | { type: "start"; targetId: string; acknowledge: true; expectedRevision: number }
   | { type: "field"; action: PredationActionV2; expectedRevision: number }
-  | { type: "settle" | "withdraw"; expectedRevision: number };
+  | { type: "settle"; expectedRevision: number }
+  | { type: "withdraw"; expectedRevision: number };
 export interface BadBloodPredationStateV2 {
   version: 2; ownerCreatedAt: string; revision: number; encounters: PredationEncounterV2[];
   active: PredationEncounterV2 | null; peacefulWithdrawals: number; lastCommand: BadBloodPredationCommandV2;

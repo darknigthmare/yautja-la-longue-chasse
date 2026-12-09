@@ -7,13 +7,15 @@ import { existsSync } from "node:fs";
 import { resolve } from "node:path";
 import { build } from "esbuild";
 import { chromium } from "playwright-core";
-import { homeworldSceneSsrV78 } from "../tests/helpers/homeworld-scene-ssr-v78.mjs";
 const root = process.cwd(), out = resolve(process.env.PREDATION_QA_OUTPUT || "work/life-paths-v2/badblood");
 await mkdir(out, { recursive: true });
-const qa = homeworldSceneSsrV78(), saveApi = qa.load("app/game/save.ts"), api = qa.load("app/game/systems/badBloodPredationV2.ts");
-const seed = saveApi.defaultSave("2026-12-01T10:00:00.000Z");
+const runtime = await build({ stdin: { contents: `export { defaultSave } from './app/game/save';
+  export * from './app/game/systems/badBloodPredationV2';`, resolveDir: root, loader: "ts" },
+  bundle: true, write: false, format: "esm", platform: "node", minify: true, logLevel: "silent" });
+const api = await import(`data:text/javascript;base64,${Buffer.from(runtime.outputFiles[0].contents).toString("base64")}`);
+const seed = api.defaultSave("2026-12-01T10:00:00.000Z");
 seed.profile = { ...seed.profile, rankId: "blooded", acquiredRankIdV166: "blooded", honor: 5000 };
-const compiled = await build({ stdin: { contents: `import React,{useState,useRef} from 'react'; import {createRoot} from 'react-dom/client'; import Panel from './app/game/BadBloodPredationPanelV2'; import {actBadBloodPredationV2} from './app/game/systems/badBloodPredationV2'; const seed=${JSON.stringify(seed)}; function App(){ const [save,setSave]=useState(()=>JSON.parse(localStorage.getItem('predation-v2')||'null')||seed); const current=useRef(save); window.__qaSave=save; const onCommand=command=>{const outcome=actBadBloodPredationV2(current.current,command);if(!outcome.ok)return outcome;if(window.__qaFailSave)return {ok:false,message:'Écriture refusée par la recette de stockage.'};localStorage.setItem('predation-v2',JSON.stringify(outcome.save));current.current=outcome.save;setSave(outcome.save);return {ok:true,message:outcome.message};};return <Panel save={save} onCommand={onCommand}/>;} createRoot(document.getElementById('root')).render(<App/>);`, resolveDir: root, loader: "tsx" }, bundle: true, jsx: "automatic", minify: true, define: { "process.env.NODE_ENV": '"production"' }, write: false, format: "esm", platform: "browser", loader: { ".css": "local-css" }, outdir: "/tmp/predation-ui-memory", logLevel: "silent" });
+const compiled = await build({ stdin: { contents: `import React,{useState,useRef} from 'react'; import {createRoot} from 'react-dom/client'; import Panel from './app/game/BadBloodPredationPanelV2'; import {actBadBloodPredationV2} from './app/game/systems/badBloodPredationV2'; const seed=${JSON.stringify(seed)}; function App(){ const [save,setSave]=useState(()=>JSON.parse(localStorage.getItem('predation-v2')||'null')||seed); const [disabled,setDisabled]=useState(false); const current=useRef(save); window.__qaSave=save; window.__qaSetDisabled=setDisabled; const onCommand=command=>{window.__qaCommandCount=(window.__qaCommandCount??0)+1;const outcome=actBadBloodPredationV2(current.current,command);if(!outcome.ok)return outcome;if(window.__qaFailSave)return {ok:false,message:'Écriture refusée par la recette de stockage.'};localStorage.setItem('predation-v2',JSON.stringify(outcome.save));current.current=outcome.save;setSave(outcome.save);return {ok:true,message:outcome.message};};return <Panel save={save} onCommand={onCommand} disabled={disabled}/>;} createRoot(document.getElementById('root')).render(<App/>);`, resolveDir: root, loader: "tsx" }, bundle: true, jsx: "automatic", minify: true, define: { "process.env.NODE_ENV": '"production"' }, write: false, format: "esm", platform: "browser", loader: { ".css": "local-css" }, outdir: "/tmp/predation-ui-memory", logLevel: "silent" });
 const js = compiled.outputFiles.find(file => file.path.endsWith(".js")).contents, css = compiled.outputFiles.find(file => file.path.endsWith(".css")).contents;
 const server = createServer((request, response) => {
   const path = new URL(request.url, "http://localhost").pathname;
@@ -24,19 +26,46 @@ const server = createServer((request, response) => {
 });
 await new Promise(resolve => server.listen(0, "127.0.0.1", resolve));
 const browser = await chromium.launch({ executablePath: process.env.PREDATION_QA_BROWSER || (existsSync("/tmp/chromium") ? "/tmp/chromium" : undefined), headless: true, args: ["--no-sandbox", "--disable-dev-shm-usage"] });
-const errors = [], actions = [];
+const errors = [], actions = [], disabledChecks = [];
 try {
   const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
   page.on("pageerror", error => errors.push(error.message));
   await page.goto(`http://127.0.0.1:${server.address().port}/`);
   await page.getByRole("heading", { name: "Chasser les siens", exact: true }).waitFor();
+  const field = page.locator("[data-predation-field]");
+  const frozenSnapshot = () => page.evaluate(() => ({ calls: window.__qaCommandCount ?? 0,
+    save: JSON.stringify(window.__qaSave), stored: localStorage.getItem("predation-v2") }));
+  const verifyDisabled = async (phase, button) => {
+    const hasField = await field.count() > 0;
+    if (hasField) await field.focus();
+    const before = await frozenSnapshot();
+    await page.evaluate(() => window.__qaSetDisabled(true));
+    await page.waitForFunction(() => document.querySelector("[data-predation-panel]")?.getAttribute("data-predation-disabled") === "true");
+    assert.equal(await page.locator("[data-predation-panel] button").evaluateAll(buttons => buttons.length > 0 && buttons.every(button => button.disabled)), true);
+    assert.match(await page.getByRole("status").innerText(), /Commandes temporairement suspendues/);
+    if (hasField) {
+      assert.equal(await field.getAttribute("aria-disabled"), "true");
+      assert.equal(await field.getAttribute("tabindex"), "-1");
+      await page.keyboard.press("ArrowUp"); await page.keyboard.press("g");
+      await field.dispatchEvent("keydown", { key: "ArrowRight", bubbles: true });
+    }
+    await button.click({ force: true });
+    await button.dispatchEvent("click");
+    assert.deepEqual(await frozenSnapshot(), before, "disabled suppresses callbacks as well as writes during " + phase);
+    if (phase === "field") await page.screenshot({ path: resolve(out, "disabled-controls-desktop.png"), fullPage: true });
+    await page.evaluate(() => window.__qaSetDisabled(false));
+    await page.waitForFunction(() => document.querySelector("[data-predation-panel]")?.getAttribute("data-predation-disabled") === "false");
+    assert.equal(await button.isEnabled(), true, "the same pending action is available after resuming");
+    disabledChecks.push({ phase, callbacksBlocked: true, pointerBlocked: true, keyboardBlocked: hasField, stateAndStorageUnchanged: true, resumeAvailable: true });
+  };
   assert.equal(await page.getByRole("button", { name: "Examiner cette approche" }).count(), 4);
   await page.screenshot({ path: resolve(out, "dossier-desktop.png"), fullPage: true });
   await page.getByRole("button", { name: "Examiner cette approche" }).first().click();
+  await verifyDisabled("approach-confirmation", page.getByRole("button", { name: "Entrer dans le secteur" }));
   await page.getByRole("button", { name: "Entrer dans le secteur" }).click();
   const state = () => page.evaluate(() => window.__qaSave);
   const view = async () => api.getBadBloodPredationViewV2(await state()).active;
-  const field = page.locator("[data-predation-field]");
+  await verifyDisabled("field", page.getByRole("button", { name: "Avancer", exact: true }));
   await field.focus(); await page.keyboard.press("ArrowLeft");
   assert.equal((await view()).run.turn, 0, "invalid boundary movement is not saved");
   const moveKeys = { up: "ArrowUp", down: "ArrowDown", left: "ArrowLeft", right: "ArrowRight", observe: "e", strike: "f", guard: "g", extract: "x" };
@@ -67,6 +96,7 @@ try {
   const before = await state();
   assert.equal(before.justice.declaration, "recognized");
   await page.getByRole("button", { name: "Choisir d’attaquer ce Yautja" }).click();
+  await verifyDisabled("attack-confirmation", page.getByRole("button", { name: "Attaquer délibérément", exact: true }));
   await page.evaluate(() => { window.__qaFailSave = true; });
   await page.getByRole("button", { name: "Attaquer délibérément", exact: true }).click();
   assert.equal((await state()).badBloodPredationV2.revision, before.badBloodPredationV2.revision);
@@ -87,6 +117,7 @@ try {
   for (let n = 0; n < 50; n++) { const active = await view(); if (active.run.x === 0 && active.run.y === 5) break; await send(path(active, p => p.x === 0 && p.y === 5)); }
   await send("extract");
   assert.equal(api.getBadBloodPredationViewV2(await state()).cells, 0, "extraction is separate from durable debrief");
+  await verifyDisabled("debrief", page.getByRole("button", { name: "Enregistrer le retour · 2 circuits" }));
   await page.getByRole("button", { name: "Enregistrer le retour · 2 circuits" }).click();
   await page.waitForFunction(() => window.__qaSave.badBloodPredationV2.active === null);
   assert.equal(api.getBadBloodPredationViewV2(await state()).cells, 2);
@@ -98,12 +129,13 @@ try {
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
   await page.screenshot({ path: resolve(out, "encounter-mobile.png"), fullPage: true });
   await page.getByRole("button", { name: "Quitter l’approche sans butin" }).click();
+  await verifyDisabled("withdrawal-confirmation", page.getByRole("button", { name: "Confirmer le repli" }));
   await page.getByRole("button", { name: "Confirmer le repli" }).click();
   await page.waitForFunction(() => window.__qaSave.badBloodPredationV2.active === null);
   assert.equal(api.getBadBloodPredationViewV2(await state()).kills, 1);
   assert.equal(api.getBadBloodPredationViewV2(await state()).attacks, 1, "the peaceful second approach creates no second offence");
   assert.deepEqual(errors, []);
   const report = { scope: "Actual BadBloodPredationPanelV2 + production reducer, localStorage acknowledgement fixture; no full GameClient or native HuntCanvas claim", desktop: "1280x900", mobile: "390x844", keyboardGestures: actions.length,
-    originalTargetsShown: 4, explicitFirstAttack: true, deniedWriteKeepsCrimeAndPositionAbsent: true, reloadAfterAssault: true, defenceAndMurderPlayed: true, extractionSeparateFromDebrief: true, circuits: 2, peacefulTouchWithdrawal: true, noMobileOverflow: true, pageErrors: errors };
+    originalTargetsShown: 4, explicitFirstAttack: true, deniedWriteKeepsCrimeAndPositionAbsent: true, reloadAfterAssault: true, defenceAndMurderPlayed: true, extractionSeparateFromDebrief: true, circuits: 2, peacefulTouchWithdrawal: true, noMobileOverflow: true, disabledChecks, pageErrors: errors };
   await writeFile(resolve(out, "report.json"), JSON.stringify(report, null, 2)); console.log("QA SUCCESS", JSON.stringify(report));
 } finally { await browser.close(); await new Promise(resolve => server.close(resolve)); }

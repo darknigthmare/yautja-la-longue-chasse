@@ -59,3 +59,11 @@ Les deux suites concernées ont été exécutées **en séquentiel sur cette nou
 | Réconciliation sociale et captures | **21/21** | `consolidated-save-social-reconciliation.log` |
 
 Cette requalification couvre ces **28 tests**. Les autres preuves de ce dossier conservent leur périmètre et leur base de qualification d’origine ; aucune nouvelle validation globale de GameClient, du navigateur ou de TypeScript n’est déduite de ce passage ciblé.
+
+## Correctif du panneau suspendu
+
+Après le retour de la CI TypeScript, `BadBloodPredationPanelV2` accepte la prop optionnelle `disabled`, avec la valeur `false` par défaut. Quand elle vaut `true`, les gardes d’envoi et de clavier refusent les commandes, les boutons sont nativement désactivés et le terrain annonce `aria-disabled` avec un `tabIndex` de `-1`. Le contenu reste lisible et la position enregistrée est conservée. Le layout ne change pas.
+
+Le nouveau contrôle SSR ciblé passe **1/1** (`badblood-disabled-ssr.log`) pour le dossier, le terrain et le compte rendu. Il vérifie les contrôles désactivés, les attributs accessibles, l’absence de mutation et le fonctionnement par défaut lorsque la prop est omise. ESLint passe sur le panneau, le test et la recette modifiés.
+
+La recette navigateur conserve ses anciennes assertions et ajoute cinq contrôles de pause/reprise, avec compteur d’appels au callback et comparaison de l’état et du stockage : entrée, terrain, confirmation d’agression, compte rendu et confirmation du repli. Son premier processus a été interrompu avec le code 137. Une unique relance, utilisant esbuild pour éviter de conserver le chargeur TypeScript complet, a ensuite rencontré `Target crashed` pendant le retour après le combat. **Cette nouvelle recette complète reste non qualifiée** ; aucune réussite globale n’est déduite de son exécution partielle. Le log `badblood-disabled-browser-incomplete.log` et la capture d’état suspendu `badblood-disabled-controls.png` sont conservés séparément de la recette précédente réussie. Aucun troisième passage ni test global local n’a été lancé ; le nouveau TypeScript global reste à observer en CI.
