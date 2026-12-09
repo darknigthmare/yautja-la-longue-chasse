@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "version": "V274",
-  "createdAt": "2026-12-09T10:39:59.520Z",
+  "createdAt": "2026-12-09T11:39:42.519Z",
   "integrity": "PASS",
   "coverage": "PARTIAL",
   "status": "PARTIAL",
@@ -15,7 +15,21 @@
     "applicationPath": "app/game/isles/islesSceneV1.ts",
     "beforeSha256": "a61bf36b9f0d24bdcb8b7a18b770e67e1f6b2eac0383fdf983d103dcc5853113",
     "afterSha256": "97086f9af7e445b9a1f083239b2e0fc5eacf6bc50dd542cba10b070d0f909a77",
-    "policy": "Historical application source is verified against the immutable base Git object, never against the modified application. Shared source hashes and archived first-attempt recorder files are checked against their recorded snapshots."
+    "baselineArchive": {
+      "path": "production/continuity-20261209-v274/source-baseline/islesSceneV1.v273.ts.txt",
+      "bytes": 69908,
+      "sha256": "a61bf36b9f0d24bdcb8b7a18b770e67e1f6b2eac0383fdf983d103dcc5853113",
+      "archiveVerified": true,
+      "localGit": {
+        "baseCommit": "140c0a8873b95b6241c02d0fb33c09c3d48b7599",
+        "available": true,
+        "verified": true,
+        "status": "MATCHED_ARCHIVE",
+        "fetchAllowed": false
+      },
+      "policy": "The exact archived source and pinned SHA-256 suffice without historical Git ancestry. A locally available historical Git object must also match; verification never fetches it."
+    },
+    "policy": "Historical application source is verified against its exact archived bytes and pinned SHA-256, never against the modified application. The local base Git object is additionally checked if available; missing ancestry never causes a fetch. Shared source hashes and archived first-attempt recorder files match their recorded snapshots."
   },
   "gates": [
     {
@@ -646,9 +660,20 @@
   "problems": [],
   "inventory": {
     "path": "production/continuity-20261209-v274/evidence-inventory.json",
-    "files": 137,
-    "contentSha256": "e0528d1c71e9b0ab5500a67af48e108eaec984282eb5c841772c7e9a3b4c8dd1",
-    "sha256": "b8f52044757d48b996e0ef7a346400db3084e486f75fd93bfa1e95e764a21b56"
+    "files": 138,
+    "contentSha256": "beed14b23477beae92a41d7393e051ee758436afd3dd5943d167e96baf273ed3",
+    "sha256": "85a409454a5556af83bdbc28c2a4adde34f257fd5c7862b3f24f34d1773ae372"
+  },
+  "inventoryMigration": {
+    "kind": "ADD_EXACT_BASELINE_ARCHIVE_ONLY",
+    "addedFile": {
+      "path": "source-baseline/islesSceneV1.v273.ts.txt",
+      "bytes": 69908,
+      "sha256": "a61bf36b9f0d24bdcb8b7a18b770e67e1f6b2eac0383fdf983d103dcc5853113"
+    },
+    "previousFiles": 137,
+    "previousContentSha256": "e0528d1c71e9b0ab5500a67af48e108eaec984282eb5c841772c7e9a3b4c8dd1",
+    "previousInventorySha256": "b8f52044757d48b996e0ef7a346400db3084e486f75fd93bfa1e95e764a21b56"
   },
   "publication": {
     "status": "EXCLUDED_PENDING_SEPARATE_ROOT_VERIFICATION",
@@ -661,7 +686,7 @@
   ],
   "verifier": {
     "path": "scripts/verify-continuity-evidence-v274.mjs",
-    "sha256": "2eb16a369319308d3a226e36ea199efb6a6992acafc7fb9d200e65504f3fe05f"
+    "sha256": "0326d02dc01166ac10abc52f6518cddd97ecb76d7eda9d41cda0b3f574001e5b"
   },
   "mode": "WRITE_AGGREGATE_AND_INVENTORY"
 }

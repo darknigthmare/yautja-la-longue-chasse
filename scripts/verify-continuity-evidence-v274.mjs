@@ -1,6 +1,8 @@
 #!/usr/bin/env node
 /** V274 evidence integrity is distinct from full-scene functional coverage.
  * --check-only reads everything without creating or changing any file.
+ * --add-baseline-archive permits exactly the historical source archive to be
+ * added to an existing inventory; every previously sealed file must be intact.
  * Exit 0: every declared gate passed; 2: valid available evidence, partial
  * coverage; 1: corrupt, inconsistent or unverifiable provided evidence. */
 import assert from 'node:assert/strict';
@@ -17,6 +19,8 @@ const afterScene='97086f9af7e445b9a1f083239b2e0fc5eacf6bc50dd542cba10b070d0f909a
 const hashPattern=/^[0-9a-f]{64}$/,sha=bytes=>createHash('sha256').update(bytes).digest('hex');
 const evidenceRelative='production/continuity-20261209-v274';
 const aggregateName='evidence-consistency.json',inventoryName='evidence-inventory.json';
+const baselineArchiveName='source-baseline/islesSceneV1.v273.ts.txt';
+const baselineArchiveRelative=evidenceRelative+'/'+baselineArchiveName;
 const tests=['scripts/qa-isles-three-cost-v274.test.mjs','scripts/qa-isles-v273-render-profile.test.mjs',
   'tests/isles-optics-clock-v272.test.mjs','tests/isles-render-resources-v270.test.mjs','tests/isles-vision-render-v272.test.mjs',
   'tests/isles-native-pool-v269.test.ts','tests/yautja-mask-runtime-v270.test.mjs','tests/yautja-cloak-runtime-v271.test.mjs',
@@ -51,8 +55,29 @@ export function executionProgress(report,expected,interrupted=null){
     interruptedCheck:interrupted,qualification:'An inferred interrupted check is separate from original report rows; later checks are not treated as passed.'};
 }
 
-export async function inspectEvidenceV274({root=defaultRoot,checkOnly=true}={}){
+export async function verifyArchivedBaselineV274({root=defaultRoot}={}){
+  const archived=await readFile(safeEvidencePath(root,baselineArchiveRelative));
+  assert.equal(sha(archived),beforeScene,'Archived V273 scene differs from the baseline SHA-256');
+  // Corroboration uses local Git objects only. In particular a partial clone
+  // must not fetch a missing historical object while running --check-only.
+  const gitOptions={cwd:root,env:{...process.env,GIT_NO_LAZY_FETCH:'1',GIT_OPTIONAL_LOCKS:'0',GIT_TERMINAL_PROMPT:'0'},stdio:['ignore','pipe','pipe']};
+  const gitArgs=['-c','protocol.allow=never'];let available=false;
+  try{execFileSync('git',[...gitArgs,'cat-file','-e',baseCommit+'^{commit}'],gitOptions);available=true;}
+  catch(error){if(![1,128].includes(error.status)&&error.code!=='ENOENT')throw error;}
+  if(available){
+    const historical=execFileSync('git',[...gitArgs,'show',baseCommit+':'+scene],gitOptions);
+    assert.equal(sha(historical),beforeScene,'Locally available base Git object differs from the historical SHA-256');
+    assert.ok(archived.equals(historical),'Archived source is not byte-identical to the locally available base Git object');
+  }
+  return{path:baselineArchiveRelative,bytes:archived.length,sha256:beforeScene,archiveVerified:true,
+    localGit:{baseCommit,available,verified:available,status:available?'MATCHED_ARCHIVE':'BASE_COMMIT_UNAVAILABLE_ARCHIVE_VERIFIED',fetchAllowed:false},
+    policy:'The exact archived source and pinned SHA-256 suffice without historical Git ancestry. A locally available historical Git object must also match; verification never fetches it.'};
+}
+
+export async function inspectEvidenceV274({root=defaultRoot,checkOnly=true,addBaselineArchive=false}={}){
+  assert.ok(!(checkOnly&&addBaselineArchive),'--check-only cannot migrate or write an inventory');
   const out=resolve(root,evidenceRelative),problems=[],gates=[],historical=[],bytesCache=new Map(),reports=new Map(),observedFiles=new Map();
+  let baselineArchive=null;
   const local=file=>relative(root,file).replaceAll('\\','/');
   const read=async file=>{if(!bytesCache.has(file)){const bytes=await readFile(file);bytesCache.set(file,bytes);observedFiles.set(file,sha(bytes));}return bytesCache.get(file);};
   const json=async file=>JSON.parse(await read(file));
@@ -103,7 +128,8 @@ export async function inspectEvidenceV274({root=defaultRoot,checkOnly=true}={}){
   };
 
   try{
-    assert.equal(sha(execFileSync('git',['show',baseCommit+':'+scene],{cwd:root})),beforeScene,'Immutable base commit does not match historical scene');
+    await exact(root,baselineArchiveRelative,beforeScene);
+    baselineArchive=await verifyArchivedBaselineV274({root});
     assert.equal(await hash(safeEvidencePath(root,scene)),afterScene,'Current application differs from the measured V274 snapshot');
   }catch(error){problems.push('application provenance: '+String(error));}
 
@@ -282,15 +308,27 @@ export async function inspectEvidenceV274({root=defaultRoot,checkOnly=true}={}){
       inventoryFiles.push({path:name,bytes:bytes.length,sha256:digest});
     }
   }};
-  let inventory;
+  let inventory,inventoryMigration=null;
   try{await walk(out);inventoryFiles.sort((a,b)=>a.path.localeCompare(b.path));
     inventory={schema:1,scope:evidenceRelative,exclusions:[aggregateName,inventoryName,'publication/ and root publication-prefixed files; independently verified after publication freeze'],
       files:inventoryFiles,contentSha256:sha(JSON.stringify(inventoryFiles))};
-    const frozenPath=resolve(out,inventoryName);
-    try{const frozen=JSON.parse(await readFile(frozenPath));assert.deepEqual(frozen.files,inventory.files,'Frozen evidence inventory differs');assert.equal(frozen.contentSha256,inventory.contentSha256);}
+    const frozenPath=resolve(out,inventoryName);let frozenInventory=null;
+    try{
+      const frozenBytes=await readFile(frozenPath),frozen=JSON.parse(frozenBytes);frozenInventory=frozen;
+      assert.equal(frozen.contentSha256,sha(JSON.stringify(frozen.files)),'Frozen inventory digest is inconsistent');
+      if(addBaselineArchive&&!frozen.files.some(file=>file.path===baselineArchiveName)){
+        const added=inventory.files.filter(file=>file.path===baselineArchiveName);
+        assert.equal(added.length,1);assert.equal(added[0].sha256,beforeScene);
+        assert.deepEqual(inventory.files.filter(file=>file.path!==baselineArchiveName),frozen.files,'Archive migration must preserve every previously sealed file');
+        inventoryMigration={kind:'ADD_EXACT_BASELINE_ARCHIVE_ONLY',addedFile:added[0],previousFiles:frozen.files.length,
+          previousContentSha256:frozen.contentSha256,previousInventorySha256:sha(frozenBytes)};
+      }else{
+        assert.deepEqual(frozen.files,inventory.files,'Frozen evidence inventory differs');assert.equal(frozen.contentSha256,inventory.contentSha256);
+      }
+    }
     catch(error){if(error.code!=='ENOENT')throw error;}
     try{const frozenAggregate=JSON.parse(await readFile(resolve(out,aggregateName)));
-      assert.equal(frozenAggregate.inventory.contentSha256,inventory.contentSha256,'Frozen aggregate inventory identity differs');
+      assert.equal(frozenAggregate.inventory.contentSha256,frozenInventory?.contentSha256??inventory.contentSha256,'Frozen aggregate inventory identity differs');
       assert.equal(frozenAggregate.inventory.sha256,sha(await readFile(frozenPath)),'Frozen inventory file differs from aggregate');}
     catch(error){if(error.code!=='ENOENT')throw error;}
   }catch(error){problems.push('inventory: '+String(error));}
@@ -298,9 +336,9 @@ export async function inspectEvidenceV274({root=defaultRoot,checkOnly=true}={}){
   const outcome=coverageOutcome(gates,problems);
   const result={schema:1,version:'V274',createdAt:new Date().toISOString(),...outcome,
     integrityScope:'Hashes, declared source snapshots, captured artifacts, paired comparisons, logs and recorded cleanup. Functional failures are not relabeled as evidence corruption.',
-    sourceProvenance:{baseCommit,applicationPath:scene,beforeSha256:beforeScene,afterSha256:afterScene,
-      policy:'Historical application source is verified against the immutable base Git object, never against the modified application. Shared source hashes and archived first-attempt recorder files are checked against their recorded snapshots.'},
-    gates,historical,analyses,problems,inventory:inventory?{path:evidenceRelative+'/'+inventoryName,files:inventory.files.length,contentSha256:inventory.contentSha256}:null,
+    sourceProvenance:{baseCommit,applicationPath:scene,beforeSha256:beforeScene,afterSha256:afterScene,baselineArchive,
+      policy:'Historical application source is verified against its exact archived bytes and pinned SHA-256, never against the modified application. The local base Git object is additionally checked if available; missing ancestry never causes a fetch. Shared source hashes and archived first-attempt recorder files match their recorded snapshots.'},
+    gates,historical,analyses,problems,inventory:inventory?{path:evidenceRelative+'/'+inventoryName,files:inventory.files.length,contentSha256:inventory.contentSha256}:null,inventoryMigration,
     publication:{status:'EXCLUDED_PENDING_SEPARATE_ROOT_VERIFICATION',scope:'No conclusion about remote publication is derived from these rendering or gameplay proofs.'},
     limitations:['A targeted pixel comparison and rendering profile do not satisfy the 13-check receiver or 21-check dual-client gates.',
       'No global gameplay acceptance, hardware FPS gain or artistic 1:1 claim follows from integrity PASS.',
@@ -315,9 +353,9 @@ export async function inspectEvidenceV274({root=defaultRoot,checkOnly=true}={}){
 }
 
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
-  const unknown=process.argv.slice(2).filter(arg=>arg!=='--check-only');
+  const unknown=process.argv.slice(2).filter(arg=>!['--check-only','--add-baseline-archive'].includes(arg));
   if(unknown.length){console.error('Unknown arguments: '+unknown.join(' '));process.exitCode=1;}
-  else try{const report=await inspectEvidenceV274({checkOnly:process.argv.includes('--check-only')});
+  else try{const report=await inspectEvidenceV274({checkOnly:process.argv.includes('--check-only'),addBaselineArchive:process.argv.includes('--add-baseline-archive')});
     console.log(JSON.stringify({status:report.status,integrity:report.integrity,coverage:report.coverage,passedGates:report.passedGates,declaredGates:report.declaredGates,
       exitCode:report.exitCode,mode:report.mode,gates:report.gates.map(gate=>({name:gate.name,status:gate.status,integrity:gate.integrity,progress:gate.progress,reason:gate.reason})),
       historical:report.historical,inventory:report.inventory,problems:report.problems},null,2));process.exitCode=report.exitCode;
