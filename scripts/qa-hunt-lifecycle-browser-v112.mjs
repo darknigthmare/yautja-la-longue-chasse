@@ -31,8 +31,11 @@ function extractCallback(ast,name){
 async function waitForMountedRiteV112({action,corpseId,read,start,
  now=()=>performance.now(),delay=ms=>new Promise(resolve=>setTimeout(resolve,ms))}){
  const budgetMs=45000,stalledMs=5000,startupMs=2000,pollMs=250,maximumSamples=64,epsilon=1e-8;
+ // One microsecond only absorbs fixed-step floating-point accumulation and
+ // subtraction of native clock readings; it cannot grant even one 1/60s tick.
+ const durationToleranceSeconds=1e-6;
  const startedAt=now(),receipt=action+':'+corpseId;
- const diagnostic={action,corpseId,receipt,status:'RUNNING',budgetMs,stalledMs,startupMs,pollMs,
+ const diagnostic={action,corpseId,receipt,status:'RUNNING',budgetMs,stalledMs,startupMs,pollMs,durationToleranceSeconds,
   sampleCount:0,trimmedSamples:0,initial:null,firstOperation:null,final:null,samples:[]};
  const fail=reason=>{const error=new Error('Mounted rite '+action+': '+reason);error.riteWaitReason=reason;throw error;};
  const bounded=async(fn,label,limitMs)=>{
@@ -73,7 +76,8 @@ async function waitForMountedRiteV112({action,corpseId,read,start,
   const resultPresent=observed=>action==='analyze'?observed.corpse.analyzed===true:
    action==='flay'?observed.corpse.flayed===true:observed.harvested.some(item=>item.id===specimenId);
   if(resultPresent(initial))fail('result-already-present');
-  if(!initial.runId||!initial.timing||!(initial.timing.baseSeconds>0)||!(initial.timing.simulationSeconds>0))fail('missing-native-duration');
+  if(!initial.runId||!initial.timing||!['baseSeconds','simulationSeconds'].every(key=>
+   Number.isFinite(initial.timing[key])&&initial.timing[key]>0))fail('missing-native-duration');
   await bounded(start,'click',12000);
   const clickedAt=now();
   let previous=initial,seen=false,lastSimulationProgress=clickedAt,lastRiteProgress=clickedAt,lastWorkProgress=clickedAt;
@@ -100,6 +104,19 @@ async function waitForMountedRiteV112({action,corpseId,read,start,
       added[0].sourceId!==sourceId||added[0].speciesId!==initial.corpse.sourceEnemyId||added[0].partId!==partId||added[0].stage!=='raw')
       fail('physical-specimen-mismatch');
     }else if(JSON.stringify(observed.harvested)!==JSON.stringify(initial.harvested))fail('unexpected-specimen');
+    const simulationSeconds=initial.timing.simulationSeconds;
+    const remainingSimulationSeconds=seen?
+     (initial.timing.baseSeconds-previousWork)*simulationSeconds/initial.timing.baseSeconds:simulationSeconds;
+    diagnostic.completionTiming={simulationSeconds,remainingSimulationSeconds,
+     elapsedSinceInitial:observed.elapsed-initial.elapsed,ritesSinceInitial:observed.riteElapsed-initial.riteElapsed,
+     elapsedSincePrevious:observed.elapsed-previous.elapsed,ritesSincePrevious:observed.riteElapsed-previous.riteElapsed};
+    if(['elapsed','riteElapsed'].some(clock=>observed[clock]-initial[clock]+durationToleranceSeconds<simulationSeconds))
+     fail('native-duration-not-covered');
+    // Idle time before the click/start cannot fund missing work after the last
+    // observation. With no operation sample, the whole native duration must
+    // fit between the last unfinished observation and this completion.
+    if(['elapsed','riteElapsed'].some(clock=>observed[clock]-previous[clock]+durationToleranceSeconds<remainingSimulationSeconds))
+     fail('remaining-work-duration-not-covered');
     diagnostic.status='PASS';diagnostic.completedWithoutOperationSample=!seen;return diagnostic;
    }
    if(observed.events.length!==initial.events.length||JSON.stringify(observed.harvested)!==JSON.stringify(initial.harvested))fail('unexpected-reward-before-completion');

@@ -26,11 +26,11 @@ function observation(action,{time=0,work=null,complete=false,...overrides}={}){
   harvested:complete&&partId?[{id:sourceId+':'+partId,sourceId,speciesId:species,partId,stage:'raw'}]:[],
   inputs:{keyboard:[],touch:[],gamepad:[]},...overrides};
 }
-function drive(action,observe,{initial=observation(action),onClick=()=>{}}={}){
+function drive(action,observe,{initial=observation(action),onClick=()=>{},clickDelayMs=0}={}){
  let time=0,reads=0,clicks=0;
  const execution=waitForRite({action,corpseId,
   read:async()=>structuredClone(reads++===0?initial:observe(time)),
-  start:async()=>{clicks++;onClick();},now:()=>time,delay:async milliseconds=>{time+=milliseconds;}});
+  start:async()=>{clicks++;time+=clickDelayMs;onClick();},now:()=>time,delay:async milliseconds=>{time+=milliseconds;}});
  return {execution,clicks:()=>clicks,time:()=>time};
 }
 async function refuses(action,observe,reason,options){
@@ -43,19 +43,22 @@ async function refuses(action,observe,reason,options){
 }
 
 for(const action of ['analyze','flay','harvest-hide'])test(action+' follows real clocks beyond the old 12-second wall budget and requires its exact receipt',async()=>{
- const duration=observation(action).timing.baseSeconds;
- const driven=drive(action,time=>observation(action,{time,work:time<20000?time/20000*duration:null,complete:time>=20000}));
+ const {baseSeconds:duration,simulationSeconds}=observation(action).timing;
+ const driven=drive(action,time=>observation(action,{time,elapsed:time/20000*simulationSeconds,riteElapsed:time/20000*simulationSeconds,
+  work:time<20000?time/20000*duration:null,complete:time>=20000}));
  const diagnostic=await driven.execution;
  assert.equal(diagnostic.status,'PASS');assert.equal(driven.clicks(),1);
  assert.ok(diagnostic.final.wallMs>12000);assert.ok(diagnostic.final.wallMs<45000);
  assert.ok(diagnostic.firstOperation);assert.ok(diagnostic.firstOperation.operation.elapsed<diagnostic.initial.timing.baseSeconds);
  assert.equal(diagnostic.final.operation,null);
  assert.equal(diagnostic.final.events.filter(event=>event===action+':'+corpseId).length,1);
+ assert.equal(diagnostic.completionTiming.elapsedSinceInitial,simulationSeconds);
+ assert.equal(diagnostic.completionTiming.ritesSinceInitial,simulationSeconds);
  assert.equal(diagnostic.initial.wallMs,0);assert.ok(diagnostic.samples.length<=64);
 });
 
 test('a short asynchronous start is observed once and never retried',async()=>{
- const driven=drive('analyze',time=>observation('analyze',{time,work:time<750||time>=2500?null:(time-750)/2000,complete:time>=2500}));
+ const driven=drive('analyze',time=>observation('analyze',{time,work:time<750||time>=6350?null:(time-750)/4000,complete:time>=6350}));
  const diagnostic=await driven.execution;
  assert.equal(diagnostic.status,'PASS');assert.equal(driven.clicks(),1);
  assert.equal(diagnostic.firstOperation.wallMs,750);
@@ -153,8 +156,43 @@ test('pre-existing completion is rejected before any click',async()=>{
  assert.equal(driven.clicks(),0);
 });
 
-test('exact completion between reads is accepted without inventing an operation observation',async()=>{
- const diagnostic=await drive('analyze',time=>observation('analyze',{time,complete:true})).execution;
+test('exact completion between reads requires a real native-duration jump without inventing an operation observation',async()=>{
+ const diagnostic=await drive('analyze',time=>observation('analyze',{time,complete:true}),{clickDelayMs:5600}).execution;
  assert.equal(diagnostic.status,'PASS');assert.equal(diagnostic.completedWithoutOperationSample,true);
  assert.equal(diagnostic.firstOperation,null);assert.equal(diagnostic.final.events[0],'analyze:'+corpseId);
+ assert.equal(diagnostic.completionTiming.elapsedSinceInitial,1.4);
+ assert.equal(diagnostic.completionTiming.ritesSinceInitial,1.4);
+ assert.equal(diagnostic.final.wallMs,5600);
+});
+
+test('unchanged or insufficient native clocks cannot certify a receipt and result',async()=>{
+ for(const [elapsed,riteElapsed] of [[0,0],[1.4,0],[0,1.4],[1.399,1.4],[1.4,1.399]]){
+  const {diagnostic}=await refuses('analyze',time=>observation('analyze',{time,complete:true,elapsed,riteElapsed}),
+   'native-duration-not-covered');
+  assert.equal(diagnostic.completionTiming.elapsedSinceInitial,elapsed);
+  assert.equal(diagnostic.completionTiming.ritesSinceInitial,riteElapsed);
+ }
+});
+
+test('completion must cover the tool-adjusted native duration rather than its shorter base duration',async()=>{
+ const {diagnostic}=await refuses('harvest-hide',time=>observation('harvest-hide',{time,complete:true,elapsed:3.8,riteElapsed:3.8}),
+  'native-duration-not-covered');
+ assert.equal(diagnostic.completionTiming.simulationSeconds,3.8*1.0325);
+});
+
+test('idle time cannot pay for the remaining work after an operation was observed',async()=>{
+ const {diagnostic}=await refuses('flay',time=>observation('flay',{time,work:time<13000?.5:null,complete:time>=13000}),
+  'remaining-work-duration-not-covered',{clickDelayMs:12000});
+ assert.ok(diagnostic.completionTiming.elapsedSinceInitial>=3.2);
+ assert.ok(diagnostic.completionTiming.ritesSinceInitial>=3.2);
+ assert.equal(diagnostic.completionTiming.remainingSimulationSeconds,2.7);
+ assert.equal(diagnostic.completionTiming.elapsedSincePrevious,.0625);
+});
+
+test('the completion tolerance only absorbs sub-microsecond floating-point differences',async()=>{
+ const diagnostic=await drive('analyze',time=>observation('analyze',{time,complete:true,
+  elapsed:1.4-1e-8,riteElapsed:1.4-1e-8}),{clickDelayMs:5600}).execution;
+ assert.equal(diagnostic.status,'PASS');assert.equal(diagnostic.durationToleranceSeconds,1e-6);
+ await refuses('analyze',time=>observation('analyze',{time,complete:true,elapsed:1.4-2e-6,riteElapsed:1.4}),
+  'native-duration-not-covered',{clickDelayMs:5600});
 });
