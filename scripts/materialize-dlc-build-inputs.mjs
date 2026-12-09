@@ -8,6 +8,10 @@ import { fileURLToPath } from "node:url";
 
 const projectRoot = fileURLToPath(new URL("../", import.meta.url));
 const cataloguePath = "app/game/data/archiveDlcCatalogue.json";
+export const PIT_BUILD_INPUTS_20261209 = Object.freeze([
+  "app/game/systems/pitDlcCatalogue.generated.json", "app/game/data/pitCampaignRivals.json",
+  "public/game/dlc/the-pit/catalogue.json", "public/game/dlc/the-pit/status.json",
+]);
 const preyInputs = [
   "dlc/prey-2022/tools/prepare-runtime.mjs", "dlc/prey-2022/tools/attach-sprites.mjs",
   "dlc/prey-2022/tools/attach-props.mjs", "dlc/prey-2022/tools/attach-scenery.mjs",
@@ -76,6 +80,47 @@ export function planDlcBuildInputs(root = projectRoot) {
     assert.ok(matches.length > 0, "Missing current DLC input: " + target);
     for (const file of matches) addTrackedFile(file);
   }
+  // The hosted and local producers both scan native optional packs. A sparse
+  // manifest without its assets is a partial installation and would rewrite
+  // installed packs as invalid. Restore only active, committed declarations.
+  for (const file of PIT_BUILD_INPUTS_20261209) addTrackedFile(file);
+  const pit = JSON.parse(git(root, ["show", sourceCommit + ":" + PIT_BUILD_INPUTS_20261209[0]]));
+  const rivals = JSON.parse(git(root, ["show", sourceCommit + ":" + PIT_BUILD_INPUTS_20261209[1]]));
+  assert.ok(pit.schemaVersion === 1 && pit.gameId === "yautja-the-pit" && pit.contentVersion === "pit-dlc-v1" &&
+    Array.isArray(pit.packs) && pit.packs.length > 0 && pit.packs.length <= 256, "The active PIT catalogue is required");
+  const pitIds = new Set();
+  let pitInstalledInputPacks = 0;
+  for (const pack of pit.packs) {
+    assert.ok(typeof pack.fighterId === "string" && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(pack.fighterId) &&
+      pack.id === "pit-" + pack.fighterId && !pitIds.has(pack.id), "Invalid or repeated PIT pack identity");
+    pitIds.add(pack.id);
+    const prefix = "public/game/dlc/the-pit/" + pack.id + "/", manifestPath = prefix + "manifest.json";
+    // Optional packs not present in the source commit remain absent.
+    if (!tree.has(manifestPath)) continue;
+    addTrackedFile(manifestPath);
+    const bytes = git(root, ["show", sourceCommit + ":" + manifestPath]);
+    assert.equal(hash("sha256", bytes), pack.manifestSha256, "PIT manifest differs from the active catalogue: " + pack.id);
+    const manifest = JSON.parse(bytes);
+    assert.ok(manifest.schemaVersion === 1 && manifest.gameId === pit.gameId && manifest.contentVersion === pit.contentVersion &&
+      manifest.id === pack.id && manifest.fighterId === pack.fighterId && Array.isArray(manifest.files) &&
+      manifest.files.length > 0 && manifest.files.length <= 4096, "Invalid PIT native manifest: " + pack.id);
+    for (const entry of manifest.files) {
+      const relative = local(entry.path);
+      assert.ok(relative.startsWith("assets/"), "PIT native input must stay inside its pack assets: " + relative);
+      addTrackedFile(prefix + relative);
+    }
+    pitInstalledInputPacks++;
+  }
+  assert.ok(Array.isArray(rivals) && rivals.length > 0, "The native PIT campaign rivals are required");
+  for (const rival of rivals) {
+    assert.ok(typeof rival.id === "string" && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(rival.id), "Invalid PIT campaign rival identity");
+    const prefix = "/game/the-pit/campaign-rivals/" + rival.id + "/";
+    for (const file of [rival.art?.src, rival.art?.portrait, rival.art?.motion]) {
+      assert.ok(typeof file === "string" && file.startsWith(prefix) && /^[a-z0-9_-]+\.(png|webp)$/.test(file.slice(prefix.length)),
+        "PIT campaign input must stay inside its native rival folder");
+      addTrackedFile("public" + file);
+    }
+  }
   for (const input of preyInputs) add(input);
   for (const input of BADLANDS_BUILD_INPUTS_20261209) add(input);
   // The catalogue still cannot select arbitrary public paths. These native
@@ -130,7 +175,7 @@ export function planDlcBuildInputs(root = projectRoot) {
       add(rootPath + "/runtime-assets");
     }
   }
-  return { sourceCommit, catalogueGitBlob: gitBlob(catalogueBytes),
+  return { sourceCommit, catalogueGitBlob: gitBlob(catalogueBytes), pitCataloguePacks: pit.packs.length, pitInstalledInputPacks,
     entries: [...files].sort().map(file => ({ path: file, gitBlob: tree.get(file).blob })) };
 }
 
@@ -159,12 +204,14 @@ export async function materializeDlcBuildInputs(root = projectRoot) {
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   if (process.argv.includes("--plan")) {
     const plan = planDlcBuildInputs();
-    console.log(JSON.stringify({ sourceCommit: plan.sourceCommit, files: plan.entries.length, catalogueGitBlob: plan.catalogueGitBlob }));
+    console.log(JSON.stringify({ sourceCommit: plan.sourceCommit, files: plan.entries.length, catalogueGitBlob: plan.catalogueGitBlob,
+      pitCataloguePacks: plan.pitCataloguePacks, pitInstalledInputPacks: plan.pitInstalledInputPacks }));
   } else {
     const receipt = await materializeDlcBuildInputs();
     const output = path.join(projectRoot, "outputs/qa-production-dlc-inputs/receipt.json");
     await fs.mkdir(path.dirname(output), { recursive: true });
     await fs.writeFile(output, JSON.stringify(receipt, null, 2) + "\n");
-    console.log(JSON.stringify({ sourceCommit: receipt.sourceCommit, files: receipt.files, bytes: receipt.bytes }));
+    console.log(JSON.stringify({ sourceCommit: receipt.sourceCommit, files: receipt.files, bytes: receipt.bytes,
+      pitCataloguePacks: receipt.pitCataloguePacks, pitInstalledInputPacks: receipt.pitInstalledInputPacks }));
   }
 }

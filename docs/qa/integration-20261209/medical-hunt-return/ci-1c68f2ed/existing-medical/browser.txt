@@ -1,0 +1,26 @@
+Preparing declared native campaign fixtures
+Loading compiled fixture builders
+Preparing bundle GameClient host
+Launching browser against http://127.0.0.1:33277
+PASS The real GameClient opens the declared ship campaign
+Native medical itinerary {"room":"galaxy-map","x":589.99,"y":645.84,"nearby":"none","navigation":"true","suspended":"false","actorMoving":"true","documentFocused":true,"viewportFocused":true,"visibility":"visible","focusedTag":"SECTION","status":"Route vers Baie médicale. Confirme chaque passage à la porte."}
+Native medical itinerary {"room":"trophy-hall","x":190,"y":162,"nearby":"none","navigation":"true","suspended":"false","actorMoving":"false","documentFocused":true,"viewportFocused":true,"visibility":"visible","focusedTag":"SECTION","status":"Liaison entre les ponts · Galerie des trophées"}
+PASS Native walking and confirmed doors reach the medical room
+PASS The physical medical station opens the real reconstruction panel
+PASS The overlay preserves the ship observation while suspending movement
+PASS The existing injury has a free usable medical treatment
+PASS Treatment and receipt persist without charging marks or honor
+PASS Ship medical care cannot perform a consented elective clan operation
+PASS The medical result survives a complete browser reload
+PASS Clan: actual GameClient restores the declared interior entrance
+PASS Clan: original animation loading completes before avatar movement
+PASS Clan: the physician has not been reached by fixture injection
+PASS Clan: keyboard walking reaches the actual medical point
+PASS Clan: native dialogue opens the reconstruction station
+PASS Clan: restorative treatment is free and written at the observed station
+PASS Clan: a healthy limb can receive the actual elective operation
+PASS Clan: elective operation and payment share one saved result
+PASS Clan: leaving the station removes the medical UI
+PASS Clan: treatment and elective receipt survive full reload
+PASS No browser runtime exception
+{"passed":true,"checks":19,"errors":[],"missingAssets":0,"report":"/home/runner/work/_temp/player-prosthetics-v1/report.json"}

@@ -10,6 +10,9 @@ PREVIOUS_CONFIG_COMMIT = '9d4d8059810d121a6e7ec365c10ac943c51d7262'
 INVENTORY_PATH = 'docs/qa/current-integration-20261103/runtime-inputs.json'
 PREVIOUS_PATH = 'dlc/the-predator-2018/production/integration-20261204/runtime-config-pin.json'
 CURRENT_PATH = 'dlc/the-predator-2018/production/integration-20261208/runtime-config-pin.json'
+TYPESCRIPT_SOURCE_COMMIT = '421688b0a9f614d7d25589a84ac86c98ffd0bbea'
+TYPESCRIPT_PATH = 'dlc/the-predator-2018/production/integration-20261209/typescript-config-pin.json'
+ARCHIVED_FIXTURE_EXCLUSION = 'production/continuity-20261208-v272/optics-clock/attempt01/isles-optics-clock-v272.fixture.tsx'
 
 
 def git_bytes(root, *arguments):
@@ -40,6 +43,42 @@ def verify_pin(raw, pin, label):
     if 'gitBlobSha1' in pin:
         blob = hashlib.sha1(b'blob ' + str(len(raw)).encode() + b'\0' + raw).hexdigest()
         assert blob == pin['gitBlobSha1'], 'Runtime input Git blob mismatch: ' + label
+
+
+def verify_current_typescript(root, git_root, historical_pin):
+    """Preserve the historical config while binding its reviewed archive exclusion."""
+    admission = json.loads(regular_bytes(root, TYPESCRIPT_PATH))
+    assert admission['schema'] == 'yautja.the-predator-2018.typescript-config-pin.v1'
+    assert admission['sourceCommit'] == TYPESCRIPT_SOURCE_COMMIT, 'Unexpected TypeScript config source'
+    assert admission['historicalInventorySourceCommit'] == HISTORICAL_COMMIT
+    assert admission['historicalPin'] == historical_pin, 'Historical TypeScript pin changed'
+    ensure_commit(git_root, TYPESCRIPT_SOURCE_COMMIT)
+
+    historical_raw = git_bytes(git_root, 'show', HISTORICAL_COMMIT + ':tsconfig.json')
+    verify_pin(historical_raw, historical_pin, 'historical tsconfig.json')
+    previous_pin = admission['previousDeploymentAdmission']
+    assert previous_pin['path'] == CURRENT_PATH
+    assert previous_pin['gitBlobSha1'] == git_bytes(
+        git_root, 'rev-parse', TYPESCRIPT_SOURCE_COMMIT + ':' + CURRENT_PATH).decode().strip()
+    verify_pin(regular_bytes(root, CURRENT_PATH), previous_pin, 'preserved deployment admission')
+
+    current_pin = admission['currentPin']
+    assert current_pin['path'] == 'tsconfig.json'
+    assert current_pin['gitBlobSha1'] == git_bytes(
+        git_root, 'rev-parse', TYPESCRIPT_SOURCE_COMMIT + ':tsconfig.json').decode().strip(), \
+        'The TypeScript admission must bind the exact published source blob'
+    current_raw = git_bytes(git_root, 'show', TYPESCRIPT_SOURCE_COMMIT + ':tsconfig.json')
+    verify_pin(current_raw, current_pin, 'current TypeScript source')
+    verify_pin(regular_bytes(root, 'tsconfig.json'), current_pin, 'tsconfig.json')
+
+    historical, current = json.loads(historical_raw), json.loads(current_raw)
+    assert current['exclude'] == historical['exclude'] + [ARCHIVED_FIXTURE_EXCLUSION]
+    assert {key: value for key, value in current.items() if key != 'exclude'} == \
+        {key: value for key, value in historical.items() if key != 'exclude'}, \
+        'The archive-only admission must preserve every other TypeScript option'
+    return {'sourceCommit': TYPESCRIPT_SOURCE_COMMIT,
+            'gitBlobSha1': current_pin['gitBlobSha1'],
+            'historicalPinPreserved': True, 'archiveOnlyExclusion': ARCHIVED_FIXTURE_EXCLUSION}
 
 
 def verify_runtime_config(root, *, git_root=None):
@@ -86,12 +125,13 @@ def verify_runtime_config(root, *, git_root=None):
                current_pin, 'current config source')
     verify_pin(regular_bytes(root, '.vercelignore'), current_pin, '.vercelignore')
     assert 'tsconfig.json' in by_path, 'Runtime input absent from inventory: tsconfig.json'
-    verify_pin(regular_bytes(root, 'tsconfig.json'), by_path['tsconfig.json'], 'tsconfig.json')
+    typescript = verify_current_typescript(root, git_root, by_path['tsconfig.json'])
     return {'historicalInventoryGitBlob': inventory_pin['gitBlobSha1'],
             'previousAdmissionGitBlob': previous_pin['gitBlobSha1'],
             'previousConfigGitBlob': previous['currentPin']['gitBlobSha1'],
             'currentConfigGitBlob': current_pin['gitBlobSha1'],
-            'sourceCommit': SOURCE_COMMIT, 'currentConfigPinsVerified': 2}
+            'sourceCommit': SOURCE_COMMIT, 'currentConfigPinsVerified': 2,
+            'typescript': typescript}
 
 
 if __name__ == '__main__':

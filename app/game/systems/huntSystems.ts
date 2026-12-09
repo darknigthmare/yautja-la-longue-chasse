@@ -112,6 +112,8 @@ export interface HuntTrap extends WorldPoint {
   radius: number;
   concealment: number;
   targetId: string | null;
+  /** Optional, versioned physical device state; absent on legacy/net traps. */
+  mimicryV275?: import("./mimicryTrapsV275").MimicryTrapStateV275;
 }
 
 export interface TrapTarget extends WorldPoint {

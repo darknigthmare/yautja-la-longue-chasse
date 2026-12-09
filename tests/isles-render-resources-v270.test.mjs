@@ -349,3 +349,37 @@ test("native optical emission owns separate actor textures and releases them acr
   scene.dispose();scene.dispose();assert.equal(localCount(),1);assert.equal(remoteCount(),1);assert.equal(scene.stats().resources.resources,0);
   assert.ok(painters.every(p=>p.disposed===1));
 });
+
+test("native optics upload only when sampled and refresh on every return to refraction", async () => {
+  const painters=[];
+  const painter=()=>{const p={canvas:{width:384,height:512},maskOpticsCanvas:{width:384,height:512},maskOpticsIntensity:.4,
+    footAnchor:{x:.5,y:.94},missingAssets:[],renders:0,render(){this.renders++;},dispose(){}};painters.push(p);return p;};
+  const {scene,renderer}=fixture({loadHunterRenderer:async()=>painter()});
+  const actors=(cloaked,seconds=1)=>[entity('me','yautja',{cloaked,hunterFrame:{seconds,pose:'idle'}}),
+    entity('remote:optical','yautja',{cloaked,hunterKit:{},hunterKitKey:'one',hunterFrame:{seconds,pose:'idle'}})];
+  scene.render(state(actors(true)));await flush();scene.render(state(actors(true)));
+  const planes=[];renderer.scene.traverse(node=>{if(node.name==='native-modular-hunter')planes.push(node);});
+  assert.equal(planes.length,2);
+  const shaders=planes.map(plane=>{const shader={uniforms:{},vertexShader:'#include <project_vertex>',fragmentShader:'#include <tonemapping_fragment>'};plane.material.onBeforeCompile(shader,renderer);return shader;});
+  const optical=shaders.map(shader=>shader.uniforms.uIslesOptics.value),bodies=planes.map(plane=>plane.material.map);
+  const initialOptical=optical.map(texture=>texture.version),initialBodies=bodies.map(texture=>texture.version);
+  for(const [seconds,vision,cloaked] of [[2,'normal',false],[3,'thermal',true],[4,'predtech',true],[5,'electro',true]]) {
+    scene.render({...state(actors(cloaked,seconds)),seconds,vision});
+    assert.ok(shaders.every(shader=>shader.uniforms.uIslesOptics.value===null&&shader.uniforms.uIslesOpticsEnabled.value===0));
+    assert.deepEqual(optical.map(texture=>texture.version),initialOptical,'unread optical canvases are not dirtied');
+  }
+  assert.deepEqual(bodies.map(texture=>texture.version),initialBodies.map(value=>value+4),'body animation still uploads on every frame');
+  scene.render({...state(actors(true,6)),seconds:6,vision:'normal'});
+  assert.deepEqual(shaders.map(shader=>shader.uniforms.uIslesOptics.value),optical);
+  assert.deepEqual(optical.map(texture=>texture.version),initialOptical.map(value=>value+1),'first sampled frame refreshes both actors');
+  scene.render({...state(actors(true,7)),seconds:7,vision:'normal'});
+  assert.deepEqual(optical.map(texture=>texture.version),initialOptical.map(value=>value+2),'moving lenses remain live every sampled frame');
+  painters.forEach(p=>p.maskOpticsIntensity=0);
+  scene.render({...state(actors(true,8)),seconds:8,vision:'normal'});
+  assert.ok(shaders.every(shader=>shader.uniforms.uIslesOptics.value===null&&shader.uniforms.uIslesOpticsEnabled.value===0));
+  assert.deepEqual(optical.map(texture=>texture.version),initialOptical.map(value=>value+2));
+  painters.forEach(p=>p.maskOpticsIntensity=.7);
+  scene.render({...state(actors(true,9)),seconds:9,vision:'normal'});
+  assert.deepEqual(optical.map(texture=>texture.version),initialOptical.map(value=>value+3));
+  scene.dispose();assert.equal(scene.stats().resources.resources,0);
+});

@@ -27,7 +27,7 @@ async function writeChanged(file, text) {
 }
 export async function expectedAudioSlots(sourceFile = path.join(projectRoot, "app/game/sound.ts")) {
   const source = await fs.readFile(sourceFile, "utf8");
-  const names = [["sfx", "GameSfxId"], ["sfx", "YautjaVocalRecordingId"], ["ambience", "GameAudioBiome"], ["music", "GameMusicContext"]];
+  const names = [["sfx", "GameSfxId"], ["sfx", "YautjaVocalRecordingId"], ["sfx", "MimicryRecordingIdV275"], ["ambience", "GameAudioBiome"], ["music", "GameMusicContext"]];
   return names.flatMap(([category, name]) => {
     const union = source.match(new RegExp(`export type ${name}\\s*=([\\s\\S]*?);`));
     if (!union) throw new Error(`Audio contract missing: ${name}`);

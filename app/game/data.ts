@@ -472,7 +472,7 @@ export const GEAR: readonly GearDefinition[] = [
     id: "motion-sensor",
     name: "Capteur de mouvement",
     description:
-      "Révèle brièvement les déplacements dans une large zone, même derrière les plateformes.",
+      "Capteur lançable : après son armement, repère les proies en mouvement dans son champ dégagé. Chaque position observée reste visible deux secondes dans le biomask.",
     role: "Reconnaissance",
     weight: 1,
     charges: 3,
@@ -486,7 +486,7 @@ export const GEAR: readonly GearDefinition[] = [
     id: "audio-decoy",
     name: "Leurre audio",
     description:
-      "Reproduit des vocalises et des signatures d'armes pour détourner une patrouille.",
+      "Programme une vocalise ou une voix déjà capturée depuis la pause. Lance le leurre, pose-le ou fixe-le à un corps accessible ; son appel part du dispositif selon le déclenchement choisi.",
     role: "Distraction",
     weight: 1,
     charges: 3,
@@ -500,7 +500,7 @@ export const GEAR: readonly GearDefinition[] = [
     id: "netgun",
     name: "Netgun",
     description:
-      "Immobilise une proie et crée une ouverture pour une mise à mort rapprochée.",
+      "Projette un filet physique arrêté par les obstacles. La première proie touchée est entravée et doit se libérer avant d’attaquer ; une cible Apex résiste davantage.",
     role: "Contrôle d'une cible",
     weight: 1,
     charges: 4,
@@ -514,12 +514,12 @@ export const GEAR: readonly GearDefinition[] = [
     id: "snare",
     name: "Piège de chasse",
     description:
-      "Piège compact qui retient une proie ou ralentit fortement un adversaire Apex.",
+      "Piège lançable ou posé, armé après son déploiement. Retient une proie et diffuse le mimicry choisi dans la pause ; les cibles Apex résistent davantage à l’entrave.",
     role: "Embuscade",
     weight: 1,
     charges: 2,
     durationSeconds: 5,
-    rangePx: 86,
+    rangePx: 460,
     color: "#f09d4f",
     unlock: { minimumHonor: 500, requiredMissionId: "ice-cryostalker" },
     upgradeCosts: [150, 350],

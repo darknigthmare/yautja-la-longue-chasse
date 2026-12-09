@@ -318,6 +318,7 @@ jobs:
           except (OSError, ValueError): code = None
           required = [
               'The initial campaign and native checkpoint contain no anatomical trauma',
+              'The declared pre-impact bodies produce real vacuum contact with no structural barrier',
               'The live Guardian strike spends Second Wind and records the right arm',
               'The native return atomically settles exactly one wound and one mission attempt',
               'The real physician offers reconstruction for the same missing arm at zero marks',

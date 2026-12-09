@@ -1,4 +1,6 @@
 "use client";
+import { mimicryCapturedGoalsV275 } from "./systems/mimicryCapturedGoalsV275";
+import { HuntFieldAudioProviderV275 } from "./HuntFieldAudioContextV275";
 import { inspectPlayerProstheticsV1, playerProstheticsEffectsV1, playerProstheticsSavePatchV1, settlePlayerProstheticsHuntV1, transactPlayerProstheticsV1, type PlayerProstheticsCommandV1, type PlayerWorkshopPresenceV1 } from "./systems/playerProstheticsV1";
 import { playerHomeworldWorkshopPresenceV1, playerShipWorkshopPresenceV1, type PlayerMedicalStationObserverV1 } from "./systems/playerProstheticsAccessV1";
 import PlayerMedicalReturnNoticeV1 from "./PlayerMedicalReturnNoticeV1";
@@ -7413,6 +7415,8 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
   if (rescueInterventionActiveR1EF && screen !== 'map') return <DeferredGameScreen />;
 
   return (
+    <HuntFieldAudioProviderV275 createSceneAudio={createSceneAudio} createYautjaVocalAudio={createYautjaVocalAudio}
+      mimicryCompletedV275={mimicryCapturedGoalsV275(earthViewV171.field)}>
     <LastLooksContext.Provider value={{ ledger: save.lastLooks, commit: commitLastLook, playSound: playGameplaySound,
       effectsLevel: save.settings.masterVolume * save.settings.effectsVolume }}>
     <main
@@ -10011,6 +10015,8 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
         <Suspense fallback={<DeferredGameScreen />}>
           <HuntCanvas
             createYautjaVocalAudio={createYautjaVocalAudio}
+            createSceneAudio={createSceneAudio}
+            mimicryCompletedV275={mimicryCapturedGoalsV275(earthViewV171.field)}
             mission={selectedMission}
             externallyPaused={!!unreadableHuntRecoveryV2}
             houndV147={activeKennelHoundV147(save, huntResumePayload?.insertionShipId ?? selectedShipId)}
@@ -10404,6 +10410,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
       )}
     </main>
     </LastLooksContext.Provider>
+    </HuntFieldAudioProviderV275>
   );
 }
 

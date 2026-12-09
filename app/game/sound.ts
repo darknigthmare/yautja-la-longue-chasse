@@ -108,6 +108,12 @@ export type YautjaVocalRecordingId =
   | "yautja-breath-02"
   | "yautja-breath-03";
 
+/** Captured project voices played by a remote trap speaker, never local vocal dispatch. */
+export type MimicryRecordingIdV275 =
+  "mimicry-congo-releve"
+  | "mimicry-congo-pirogue"
+  | "mimicry-congo-guetteur";
+
 export interface GameAudioOptions { manifestUrl?: string }
 
 export interface GameAudioMix {
@@ -471,7 +477,9 @@ export class GameAudio {
     this.fileAudio.stopLoop("music", fadeSeconds);
   }
 
-  preloadSfx(ids?: readonly GameSfxId[]): Promise<void> { return this.fileAudio.preloadSfx(ids); }
+  preloadSfx(ids?: readonly (GameSfxId | YautjaVocalRecordingId | MimicryRecordingIdV275)[]): Promise<void> {
+    return this.fileAudio.preloadSfx(ids);
+  }
 
   getAudioDiagnostics() {
     return this.fileAudio.diagnostics(this.paused || this.muted || this.masterVolume === 0).map(entry => ({ ...entry, state: (entry.category === "sfx" ? this.effectsVolume : this.musicVolume) === 0 ? "disabled" as const : entry.state }));

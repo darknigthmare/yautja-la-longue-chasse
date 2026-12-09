@@ -776,11 +776,97 @@ def include_hunt_support_arsenal(result, root=ROOT):
     return retain_installed_arsenal_order(combined, root)
 
 
+def include_phg_arsenal_v275(result, root=ROOT):
+    """Merge the five inspected V275 PNGs without altering prior model identities.
+
+    The additive production source owns its rows. The installed catalogue is used
+    only for stable ordering and to fail closed when a sparse checkout loses it.
+    """
+    directory = root / "production/phg-mimicry-arsenal-20261209/art"
+    path = directory / "compiled-arsenal.json"
+    expected = {
+        "alpha-sickle-phg": ("sword", "hand-grip"),
+        "elder-sword-phg": ("sword", "hand-grip"),
+        "city-wrist-launcher-phg": ("wrist-cannon", "wrist-cannon"),
+        "oni-chain-whip-phg": ("whip", "wrist-gauntlet"),
+        "feral-crossbolt-gun-phg": ("spear-gun", "hand-grip"),
+    }
+    if not path.is_file():
+        installed_path = root / "app/game/data/producedArsenal.json"
+        installed = json.loads(installed_path.read_text()) if installed_path.is_file() else {}
+        if any(row.get("id") in expected for field in ("assets", "entries") for row in installed.get(field, [])):
+            raise ValueError("Missing PHG V275 art production source")
+        return result
+    if path.is_symlink():
+        raise ValueError("PHG V275 art source must be a regular file")
+    payload = json.loads(path.read_text())
+    if (not isinstance(payload, dict) or payload.get("schemaVersion") != 1
+            or payload.get("lot") != "phg-arsenal-v275"
+            or not isinstance(payload.get("assets"), list) or not isinstance(payload.get("entries"), list)):
+        raise ValueError("Invalid PHG V275 art source")
+    images = unique_by(payload["assets"], "id", "PHG V275 image")
+    entries = unique_by(payload["entries"], "id", "PHG V275 model")
+    if set(images) != set(expected) or set(entries) != set(expected):
+        raise ValueError("PHG V275 source must retain its five exact identities")
+    review = json.loads((directory / "generation-review.json").read_text())
+    if (review.get("schemaVersion") != 1 or review.get("pixelEditsApplied") is not False
+            or not isinstance(review.get("images"), list)):
+        raise ValueError("Invalid PHG V275 generation receipt")
+    receipts = unique_by(review["images"], "id", "PHG V275 generation receipt")
+    if set(receipts) != set(expected):
+        raise ValueError("Missing PHG V275 generation receipt")
+    for ident, (family, anchor) in expected.items():
+        asset, entry, receipt = images[ident], entries[ident], receipts[ident]
+        if (asset.get("src") != f"/assets/produced-arsenal/{ident}.png"
+                or asset.get("artStatus") != "generated-unvalidated"
+                or asset.get("canonicalFidelity") != "not-certified-1-to-1"
+                or entry.get("artStatus") != "generated-unvalidated"
+                or entry.get("canonicalFidelity") != "not-certified-1-to-1"
+                or entry.get("balanceSource") != "la-longue-chasse-game-design"
+                or entry.get("binding") != {"kind": "weapon", "id": family}
+                or entry.get("defaultAssetId") != ident
+                or entry.get("visuals") != [{"assetId": ident, "role": "main", "state": "coiled" if family == "whip" else "default"}]):
+            raise ValueError(f"Invalid PHG V275 identity or fidelity contract: {ident}")
+        pivot, registration = asset.get("pivot"), asset.get("registration")
+        rig_pivot = registration.get("rigPivot") if isinstance(registration, dict) else None
+        if (not isinstance(pivot, dict) or not isinstance(registration, dict)
+                or not isinstance(rig_pivot, dict) or any(not finite_number(rig_pivot.get(axis)) for axis in ("x", "y"))
+                or registration.get("anchor") != anchor or registration.get("status") != "working-placement"
+                or not finite_number(registration.get("longSideRigPx")) or registration["longSideRigPx"] <= 0
+                or not finite_number(registration.get("rotationDegrees"))):
+            raise ValueError(f"Invalid PHG V275 native attachment: {ident}")
+        for point_name in ("pivot", "muzzle") if family in ("whip", "wrist-cannon", "spear-gun") else ("pivot",):
+            point = asset.get(point_name)
+            if (not isinstance(point, dict) or any(not finite_number(point.get(axis)) for axis in ("x", "y"))
+                    or not 0 <= point["x"] < asset["width"] or not 0 <= point["y"] < asset["height"]):
+                raise ValueError(f"Invalid PHG V275 {point_name}: {ident}")
+        if (receipt.get("assetPath") != "public" + asset["src"]
+                or receipt.get("dimensions") != [asset["width"], asset["height"]]
+                or receipt.get("bytes") != asset.get("bytes") or receipt.get("sha256") != asset.get("sha256")
+                or receipt.get("boundsAlphaMinimum") != 128 or receipt.get("alphaBounds") != asset.get("bounds")
+                or receipt.get("byteIdenticalToGeneratedSource") is not True):
+            raise ValueError(f"Stale PHG V275 generation receipt: {ident}")
+    # This lot shares its directory with historical models. Verify its exact
+    # bytes and alpha now; the final catalogue check owns complete coverage.
+    verify_native_png_records(payload["assets"], root)
+    combined = {**result}
+    for field in ("assets", "entries"):
+        previous = unique_by(result[field], "id", "historical PHG " + field)
+        combined[field] = list(result[field])
+        for record in payload[field]:
+            if record["id"] in previous:
+                if previous[record["id"]] != record:
+                    raise ValueError(f"Divergent historical PHG {field}: {record['id']}")
+            else:
+                combined[field].append(record)
+    return retain_installed_arsenal_order(combined, root)
+
+
 def build_runtime_catalogue(inventory, assets, root=ROOT):
     variants = include_user_variant_arsenal(build(inventory, assets), root)
     models = include_explicit_view_models_v251(variants, root)
-    return include_hunt_support_arsenal(
-        include_modular_weapon_arsenal(models, root), root)
+    return include_phg_arsenal_v275(include_hunt_support_arsenal(
+        include_modular_weapon_arsenal(models, root), root), root)
 
 
 def hunt_support_receipt(result):
@@ -896,8 +982,13 @@ def verify_native_files(result, root=ROOT):
     if present != declared:
         missing, extra = sorted(declared - present), sorted(present - declared)
         raise ValueError(f"PNG coverage mismatch; missing={missing}; unregistered={extra}")
+    return verify_native_png_records(result["assets"], root)
+
+
+def verify_native_png_records(assets, root=ROOT):
+    """Verify native bytes and geometry of declared rows before or after merging."""
     total_bytes = 0
-    for asset in result["assets"]:
+    for asset in assets:
         path = root / "public" / asset["src"].lstrip("/")
         if path.is_symlink():
             raise ValueError(f"Native PNG must be a regular file, not a symlink: {asset['id']}")
@@ -909,7 +1000,7 @@ def verify_native_files(result, root=ROOT):
             if summary[key] != asset[key]:
                 raise ValueError(f"Native {key} mismatch for {asset['id']}")
         total_bytes += len(data)
-    return {"verifiedPngFiles": len(result["assets"]), "nativeBytes": total_bytes}
+    return {"verifiedPngFiles": len(assets), "nativeBytes": total_bytes}
 
 
 def verify_generation_handoffs(result, root=ROOT):

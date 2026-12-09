@@ -17,6 +17,7 @@ const bundle = await build({
     export { default as WeaponModelGameplayDetails } from "./app/game/WeaponModelGameplayDetails.tsx";
     export { defaultSave } from "./app/game/save.ts";
     export * from "./app/game/producedArsenal.ts";
+    export * from "./app/game/systems/weaponModelGameplay.ts";
     export * from "./app/game/modularWeapons.ts";
     export * from "./app/game/hunterRig.ts";
     export * from "./app/game/hunterVisuals.ts";
@@ -51,7 +52,7 @@ const ast = ts.createSourceFile("HuntCanvas.tsx", source, ts.ScriptTarget.Latest
 const names = ["HUNTER_BIND_FRAME", "HUNTER_BACK_PARTS", "HUNTER_CORE_PARTS", "HUNTER_FRONT_PARTS", "clamp",
   "externalHunterFrames", "hunterDeathVisionAtV269", "hunterFaceIntentForPlayer", "currentHuntFieldWorkV112", "currentHuntSuspensionV271",
   "applyAffine", "drawRegisteredLayer", "drawRegisteredHunterLayer", "drawProducedArsenalLayer", "drawProducedHunterArsenal",
-  "drawUserHunterInHunt", "drawHunterLayered", "drawHunterLayeredParts", "hunterWeaponProjectileOrigin"];
+  "drawUserHunterInHunt", "drawHunterLayered", "drawHunterLayeredParts", "hunterModelUsesWristAimV275", "hunterWeaponProjectileOrigin"];
 const code = names.map(name => {
   const node = ast.statements.find(statement => ts.isFunctionDeclaration(statement) && statement.name?.text === name ||
     ts.isVariableStatement(statement) && statement.declarationList.declarations.some(declaration => declaration.name.getText(ast) === name));

@@ -1,18 +1,27 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
+import { createHash } from "node:crypto";
 import fs from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
-import { BADLANDS_BUILD_INPUTS_20261209, BADLANDS_PUBLIC_INPUTS_20261209, BADLANDS_SCREEN_PRODUCER_INPUTS_20261209, BADLANDS_EXPANSION_PRODUCER_INPUTS_20261209, BADLANDS_CONTINUATION_PRODUCER_INPUTS_20261209, materializeDlcBuildInputs, planDlcBuildInputs, verifyDlcBuildInputs } from "../scripts/materialize-dlc-build-inputs.mjs";
+import { fileURLToPath, pathToFileURL } from "node:url";
+import { PIT_BUILD_INPUTS_20261209, BADLANDS_BUILD_INPUTS_20261209, BADLANDS_PUBLIC_INPUTS_20261209, BADLANDS_SCREEN_PRODUCER_INPUTS_20261209, BADLANDS_EXPANSION_PRODUCER_INPUTS_20261209, BADLANDS_CONTINUATION_PRODUCER_INPUTS_20261209, materializeDlcBuildInputs, planDlcBuildInputs, verifyDlcBuildInputs } from "../scripts/materialize-dlc-build-inputs.mjs";
 
+const projectRoot = fileURLToPath(new URL("../", import.meta.url));
+const sha256 = bytes => createHash("sha256").update(bytes).digest("hex");
+const jsonBytes = value => Buffer.from(JSON.stringify(value, null, 2) + "\n");
+const pitPackId = "pit-test-hunter";
+const pitPackRoot = "public/game/dlc/the-pit/" + pitPackId + "/";
+const pitRivalRoot = "public/game/the-pit/campaign-rivals/training-rival/";
+const onePixelPng = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jRZkAAAAASUVORK5CYII=", "base64");
 const screenMasters = ["/game/badlands-screen-20261209/prime-scorpion.png", "/game/badlands-screen-20261209/kwei-cockpit-screen.png"];
 const expansionMasters = ["/game/badlands-expansion-20261209/amber-stalactite.png", "/game/badlands-expansion-20261209/prime-coast-layered.png"];
 const previousPose = "public/game/badlands-codex-20261209/prime-coast.png";
 const continuationMaster = "public/game/badlands-continuation-20261209/wristblade-dart.png";
 const expansionSource = () => ({assets: expansionMasters.map(path => ({path, referenceInputs: [{sourcePath: previousPose}]}))});
 
-async function fixture(t) {
+async function fixture(t, { withPitProducer = false } = {}) {
   const root = await fs.mkdtemp(path.join(os.tmpdir(), "yautja-dlc-inputs-"));
   t.after(() => fs.rm(root, { recursive: true, force: true }));
   const git = (...args) => execFileSync("git", args, { cwd: root, stdio: "pipe" });
@@ -51,8 +60,34 @@ async function fixture(t) {
   const catalogue = [{ id: "example", version: "1", sourceRoot: "dlc/example/current", entry: "index.html", include: ["src"],
     assetOverlays: [{ sourceRoot: "dlc/example/overlay", include: ["assets"] }] }];
   await write("app/game/data/archiveDlcCatalogue.json", JSON.stringify(catalogue));
+  const pitFiles = [
+    { path: "assets/fighter.json", bytes: jsonBytes({ id: "test-hunter" }) },
+    { path: "assets/sprite.png", bytes: onePixelPng },
+  ];
+  const pitManifest = { schemaVersion: 1, gameId: "yautja-the-pit", contentVersion: "pit-dlc-v1",
+    id: pitPackId, fighterId: "test-hunter", stageIds: ["arena-dlc-test-hunter-1"],
+    files: pitFiles.map(({ path, bytes }) => ({ path, size: bytes.length, sha256: sha256(bytes) })) };
+  const pitCatalogue = { schemaVersion: 1, gameId: "yautja-the-pit", contentVersion: "pit-dlc-v1",
+    packs: [{ id: pitPackId, fighterId: "test-hunter", stageIds: pitManifest.stageIds, manifestSha256: sha256(jsonBytes(pitManifest)) }] };
+  for (const file of pitFiles) await write(pitPackRoot + file.path, file.bytes);
+  await write(pitPackRoot + "manifest.json", jsonBytes(pitManifest));
+  await write(pitPackRoot + "unreferenced.png", onePixelPng);
+  await write(PIT_BUILD_INPUTS_20261209[0], jsonBytes(pitCatalogue));
+  await write(PIT_BUILD_INPUTS_20261209[2], jsonBytes(pitCatalogue));
+  await write(PIT_BUILD_INPUTS_20261209[3], jsonBytes({ schemaVersion: 1, packs: [{ id: pitPackId, status: "installed" }] }));
+  const rival = { id: "training-rival", art: {} };
+  for (const [field, hashField, file] of [["src", "sha256", "sprite.png"], ["portrait", "portraitSha256", "portrait.png"], ["motion", "motionSha256", "motion.png"]]) {
+    await write(pitRivalRoot + file, onePixelPng);
+    rival.art[field] = (pitRivalRoot + file).slice("public".length);
+    rival.art[hashField] = sha256(onePixelPng);
+  }
+  await write(PIT_BUILD_INPUTS_20261209[1], jsonBytes([rival]));
+  if (withPitProducer) for (const file of ["scripts/prepare-pit-dlc-web.mjs", "scripts/native-asset-origin-v1.mjs", "desktop/pit-dlc.mjs", "desktop/protocol.mjs"]) {
+    // Execute the current production scanner and producer, never a test substitute.
+    await write(file, execFileSync("git", ["show", "HEAD:" + file], { cwd: projectRoot }));
+  }
   git("add", "."); git("commit", "-qm", "current producer fixture");
-  return { root, git, write, catalogue };
+  return { root, git, write, catalogue, pitCatalogue, pitManifest };
 }
 
 test("the current catalogue restores PREY, nested player images and declared overlays without historical archives", async t => {
@@ -75,7 +110,43 @@ test("the current catalogue restores PREY, nested player images and declared ove
   assert.ok(!paths.includes("public/game/unrelated/image.png"));
   assert.ok(!paths.includes("public/game/badlands-screen-20261209/unreferenced.png"));
   assert.ok(!paths.includes("public/game/badlands-expansion-20261209/unreferenced.png"));
+  assert.ok(!paths.includes(pitPackRoot + "unreferenced.png"));
+  for (const file of [...PIT_BUILD_INPUTS_20261209, pitPackRoot + "manifest.json", pitPackRoot + "assets/fighter.json",
+    pitPackRoot + "assets/sprite.png", pitRivalRoot + "sprite.png", pitRivalRoot + "portrait.png", pitRivalRoot + "motion.png"]) assert.ok(paths.includes(file), file);
   assert.equal(new Set(paths).size, paths.length);
+});
+
+test("native PIT inputs restore a partial pack before the real producer, preserving installed status and clean Git", async t => {
+  const { root, git, pitCatalogue } = await fixture(t, { withPitProducer: true });
+  git("sparse-checkout", "init", "--no-cone");
+  git("sparse-checkout", "set", "--no-cone", "/app/", "/scripts/", "/desktop/", "/public/**/manifest.json",
+    "/public/game/the-pit/campaign-rivals/", "/public/game/dlc/the-pit/catalogue.json", "/public/game/dlc/the-pit/status.json");
+  const { createPitDlcService } = await import(pathToFileURL(path.join(root, "desktop/pit-dlc.mjs")).href);
+  const { preparePitDlcWeb } = await import(pathToFileURL(path.join(root, "scripts/prepare-pit-dlc-web.mjs")).href);
+  const incomplete = await createPitDlcService({ dlcRoot: path.join(root, "public/game/dlc/the-pit"), catalogue: pitCatalogue }).scan();
+  assert.equal(incomplete.packs[0].status, "invalid", "the manifest-only checkout must reproduce the incomplete installation");
+  const receipt = await materializeDlcBuildInputs(root);
+  assert.equal(receipt.pitCataloguePacks, 1);
+  assert.equal(receipt.pitInstalledInputPacks, 1);
+  assert.deepEqual(await preparePitDlcWeb(root), [{ id: pitPackId, status: "installed" }]);
+  await verifyDlcBuildInputs(receipt, root);
+  assert.equal(git("diff", "--name-only").toString(), "", "the unmodified production generator must retain exact tracked catalogue and status bytes");
+  await assert.rejects(fs.stat(path.join(root, pitPackRoot + "unreferenced.png")), { code: "ENOENT" });
+});
+
+test("native PIT declarations reject escaping paths and linked files before materialization", async t => {
+  const { root, git, write, pitCatalogue, pitManifest } = await fixture(t);
+  const sprite = path.join(root, pitPackRoot + "assets/sprite.png");
+  await fs.unlink(sprite); await fs.symlink("../../../other-pack/assets/sprite.png", sprite);
+  git("add", "."); git("commit", "-qm", "linked native PIT input");
+  assert.throws(() => planDlcBuildInputs(root), /regular tracked file/);
+  await fs.unlink(sprite); await write(pitPackRoot + "assets/sprite.png", onePixelPng);
+  pitManifest.files[0].path = "assets/../../../unrelated/image.png";
+  pitCatalogue.packs[0].manifestSha256 = sha256(jsonBytes(pitManifest));
+  await write(pitPackRoot + "manifest.json", jsonBytes(pitManifest));
+  await write(PIT_BUILD_INPUTS_20261209[0], jsonBytes(pitCatalogue));
+  git("add", "."); git("commit", "-qm", "escaping native PIT declaration");
+  assert.throws(() => planDlcBuildInputs(root), /Invalid DLC input/);
 });
 
 test("the screen and expansion declarations restore exact PNG masters and previous poses from sparse Git", async t => {

@@ -116,14 +116,16 @@ test('intermediate audio admission cannot bless a rewritten historical receipt o
 
 const generatedAudioInput = {
   historicalPin: audioInput.historicalPin, historicalBytes: historicalAudioBytes,
-  previousBytes: currentAudioBytes, currentBytes: await fs.readFile(path.join(root, audioGeneration.path)),
-  headGitBlob: git(['rev-parse', 'HEAD:' + audioGeneration.path]),
+  // PR298 adds a separately verified 81-slot admission. This historical producer
+  // must still reproduce its own immutable 78-slot object, never relabel HEAD.
+  previousBytes: currentAudioBytes, currentBytes: gitBytes(['cat-file', 'blob', audioGeneration.current.gitBlob]),
+  headGitBlob: audioGeneration.current.gitBlob,
   scriptBytes: gitBytes(['show', audioGeneration.sourceCommit + ':' + audioGeneration.script.path]),
   soundBytes: gitBytes(['show', audioGeneration.sourceCommit + ':' + audioGeneration.sound.path]),
   audioRoot: path.join(root, 'public/audio'),
 };
 
-test('78-slot current audio is reproduced from exact published sources while both earlier receipts remain intact', async () => {
+test('historical 78-slot audio is reproduced from exact published sources while both earlier receipts remain intact', async () => {
   assert.equal(git(['rev-parse', audioGeneration.sourceCommit + ':' + audioGeneration.path]), audioAdmission.current.gitBlob);
   assert.notEqual(audioGeneration.current.gitBlob, audioAdmission.current.gitBlob,
     'The producer commit contains the prior manifest and must not be cited as containing the newly generated blob');

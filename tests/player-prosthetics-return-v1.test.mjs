@@ -4,11 +4,27 @@ import { readFileSync } from "node:fs";
 import ts from "typescript";
 import { emptyPlayerProstheticsV1, recordPlayerSevereInjuryV1, settlePlayerProstheticsHuntV1, transactPlayerProstheticsV1 } from "../app/game/systems/playerProstheticsV1.ts";
 import { observePlayerAnatomicalTraumaV1 } from "../app/game/systems/playerProstheticsCombatV1.ts";
+import { acheronReceivedSignal } from "../app/game/systems/acheronVacuum.ts";
 import { playerMedicalReturnViewV1 } from "../app/game/systems/playerProstheticsReturnV1.ts";
+import { playerMedicalContactXFixtureV1 } from "../scripts/helpers/player-prosthetics-hunt-fixture-v1.mjs";
 
 const owner = "2026-12-09T10:00:00.000Z", at = "2026-12-09T11:00:00.000Z";
 const presence = { kind: "ship", roomId: "medbay", atTreatmentStation: true };
 const identity = { sessionId: "actual-return", missionId: "ruins-ancient-guardian", completedAt: at };
+
+test("the declared contact fixture respects native vacuum perception without a forged signal", () => {
+  // Body geometry observed in the failed 1c68f2ed CI checkpoint. The original
+  // 3px gap correctly cancelled the silent hunter's pending Guardian attack.
+  const receiver = { x: 6910.8, y: 474, width: 156, height: 150 };
+  const hunter = { x: 6835.8, y: 508, width: 72, height: 116 };
+  const before = structuredClone(hunter);
+  const input = { receiver, hunter, grounded: true, speed: 0, recentImpact: 0,
+    energyEmission: 0, energyObstructed: true, floorY: 624, platforms: [] };
+  assert.equal(acheronReceivedSignal(input), null);
+  const contact = { ...hunter, x: playerMedicalContactXFixtureV1(hunter, receiver) };
+  assert.deepEqual(acheronReceivedSignal({ ...input, hunter: contact }), { kind: "contact", strength: 1 });
+  assert.deepEqual(hunter, before, "the declaration must not mutate a live body or a sensing rule");
+});
 function injured(mode = "severe", initial = null) {
   const context = { ownerCreatedAt: owner, now: at, clanMarks: 0, isBadBlood: false, presence };
   const state = initial ?? (mode === "standard" ? emptyPlayerProstheticsV1(owner) :

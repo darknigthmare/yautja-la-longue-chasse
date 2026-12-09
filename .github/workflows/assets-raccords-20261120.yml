@@ -8,6 +8,10 @@ on:
     paths:
       - 'scripts/materialize-dlc-build-inputs.mjs'
       - 'tests/dlc-build-inputs.test.mjs'
+      - 'public/game/dlc/the-pit/**'
+      - 'public/game/the-pit/campaign-rivals/**'
+      - 'scripts/prepare-pit-dlc-web.mjs'
+      - 'desktop/pit-dlc.mjs'
       - 'dlc/predator-badlands/runtime/new-backdrops.json'
       - 'dlc/predator-badlands/runtime/tests/test_codex_player.py'
       - 'dlc/predator-badlands/runtime/tests/test_player.py'
@@ -24,6 +28,7 @@ on:
       - 'scripts/materialize-bible-runtime-20261203.mjs'
       - 'scripts/lib/runtime-audio-admission-20261208.mjs'
       - 'scripts/lib/runtime-audio-generation-20261208.mjs'
+      - 'scripts/lib/runtime-audio-mimicry-20261209.mjs'
       - 'public/audio/manifest.json'
       - 'scripts/lib/runtime-audio-admission-20261208.mjs'
       - 'scripts/materialize-current-prop-catalogue-20261203.mjs'
@@ -36,6 +41,7 @@ on:
       - 'tests/current-prop-catalogue-20261203.test.mjs'
       - 'production/RUNTIME_REPLACEMENTS_20261203.json'
       - 'tests/runtime-replacements-20261203.test.mjs'
+      - 'tests/runtime-audio-mimicry-20261209.test.mjs'
       - 'scripts/qa-asset-raccords-browser-20261120.mjs'
       - 'scripts/qa-environment-prop-raccords-20261120.mjs'
       - 'tests/*raccords*20261120*'
@@ -125,6 +131,7 @@ jobs:
           set -o pipefail
           mkdir -p outputs/qa-asset-raccords-20261120
           node --experimental-strip-types --test --test-reporter=spec --test-concurrency=1 \
+            tests/runtime-audio-mimicry-20261209.test.mjs \
             tests/isles-optics-clock-v272.test.mjs \
             tests/isles-vocal-onset-v272.test.mjs \
             tests/isles-remote-audio-dispatch-v272.test.mjs \
@@ -266,6 +273,7 @@ jobs:
           set -o pipefail
           node --experimental-strip-types --test --test-reporter=spec --test-concurrency=1 \
             tests/runtime-replacements-20261203.test.mjs \
+            tests/runtime-audio-mimicry-20261209.test.mjs \
             tests/homeworld-player-equipment-raccords-20261120.test.mjs \
             tests/environment-prop-raccords-20261120.test.mjs \
             tests/environment-prop-registry-v19.test.mjs \
@@ -278,7 +286,7 @@ jobs:
             tests/hunter-rig-origin.test.mjs \
             tests/clan-war-gauntlets-v133.test.mjs \
             2>&1 | tee outputs/qa-asset-raccords-20261120/native-regressions.log
-      - name: Materialize the current local DLC producer inputs
+      - name: Materialize exact DLC inputs and every declared native PIT pack
         run: |
           node --test tests/dlc-build-inputs.test.mjs
           node scripts/materialize-dlc-build-inputs.mjs

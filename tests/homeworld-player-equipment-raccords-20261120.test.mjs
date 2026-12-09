@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { mkdtemp, rm } from "node:fs/promises";
+import { mkdtemp, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { createRequire } from "node:module";
@@ -9,6 +9,7 @@ import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { build } from "esbuild";
 import {nativeRigAttachment20261208, assertNativeRigAttachment20261208} from "../scripts/lib/native-rig-equipment-observation-20261208.mjs";
+import {nativeEquipmentPreloads20261209} from "../scripts/lib/native-equipment-preloads-20261209.mjs";
 
 // These are presentation fixtures, not played campaign or artistic proofs.
 // Bundle the real parents. Only CSS class lookup is neutralized; React keeps
@@ -36,6 +37,8 @@ try {
         'export { hunterNativeAccessoryForSource } from "./app/game/hunterNativeAccessories.ts";',
         'export { HUNTER_EQUIPMENT_V3 } from "./app/game/hunterVisuals.ts";',
         'export { gauntletFrontArmMatrixV145 } from "./app/game/systems/gauntletRigSpritesV139.ts";',
+        'export { gauntletRigSpriteV139 } from "./app/game/systems/gauntletRigSpritesV139.ts";',
+        'export { DEFAULT_GAUNTLET_ID_V132 } from "./app/game/systems/clanWarGauntletCatalogV132.ts";',
         'export { HunterRigPreview } from "./app/game/HunterRigPreview.tsx";',
       ].join("\n"),
       resolveDir: root,
@@ -90,6 +93,29 @@ function adultSave() {
 function ownedGauntlet(save) {
   return api.readHunterGauntletV133(null, save.createdAt, save.profile.rankId, new Map(), save.gauntletV134);
 }
+
+test("native preparation includes real initial factory cuts and keeps the selected City Hunter originals", async () => {
+  const save = adultSave();
+  const expected = {gauntlet: Object.fromEntries(["base", "lid"].map(part => [part, api.gauntletRigSpriteV139("city-hunter", part)]))};
+  const rows = nativeEquipmentPreloads20261209(api, [{save, expected}]);
+  const prepared = new Set(rows.flatMap(row => [row.source, row.fitted]).filter(Boolean));
+  const declarations = JSON.parse(await readFile(join(root, "scripts/runtime-v113-inputs.json"), "utf8")).sourceInputs;
+  for (const {fitted} of rows) if (fitted)
+    assert.ok(declarations.includes("public" + fitted), "The official snapshot must include each newly prepared native cut: " + fitted);
+  const initialRig = renderToStaticMarkup(React.createElement(api.HunterRigPreview, {
+    appearance: save.appearance, armorId: "scout", weaponIds: ["wristblades"], gearIds: [],
+    gauntletVariantId: api.DEFAULT_GAUNTLET_ID_V132, pose: "idle", phase: 0,
+  }));
+  const fitted = [...initialRig.matchAll(/src="([^"]*\/accessories-fitted\/[^"]+)"/g)].map(match => match[1]);
+  assert.ok(fitted.length >= 3, "The unchanged initial rig actually requests fitted accessory cuts.");
+  for (const source of fitted) assert.ok(prepared.has(source), "Every cut rendered by the native initial rig must be prepared: " + source);
+  for (const part of ["gauntlet-factory-base", "gauntlet-factory-lid", "blades"])
+    assert.ok(prepared.has(`/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/${part}.png`));
+  for (const source of Object.values(expected.gauntlet)) {
+    assert.ok(prepared.has(source));
+    assert.equal(rows.find(row => row.source === source).fitted, null, "The selected City Hunter SVG is not substituted by a factory cut.");
+  }
+});
 
 // Limit assertions to the actual player subtree: React 19 may emit preload
 // links above the parent and these scenes also render unrelated native NPCs.

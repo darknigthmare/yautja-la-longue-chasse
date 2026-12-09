@@ -106,3 +106,12 @@ Les **19 contrôles médicaux natifs avec deux reloads**, déjà réussis sur
 `06ce89577d40f76aca8a8afa3aa1e5c37ef7e286`, demeurent un résultat historique valide
 dans [la qualification précédente](../qa/integration-20261209/QUALIFICATION_CORRECTIONS_20261209.md).
 Ils ne sont ni remplacés ni présentés comme une preuve du nouvel impact joué.
+
+### Premier résultat CI de la nouvelle recette
+
+Sur `1c68f2ed6fe646a538dc36ef585c05d65a186bef`, les 19 contrôles historiques passent
+de nouveau. La nouvelle recette échoue avant l'impact : le chasseur initial,
+immobile à trois pixels hors contact, n'est pas perçu par le Gardien dans le vide
+d'Achéron. Le [diagnostic et les bruts vérifiés](../qa/integration-20261209/medical-hunt-return/ci-1c68f2ed/DIAGNOSTIC.md)
+séparent ce résultat de la correction du placement déclaré. La simulation reste
+inchangée ; 16 tests ciblés passent et le parcours corrigé attend sa requalification.

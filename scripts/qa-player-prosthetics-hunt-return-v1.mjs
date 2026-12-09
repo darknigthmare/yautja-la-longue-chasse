@@ -34,6 +34,8 @@ try {
   check("The initial campaign and native checkpoint contain no anatomical trauma",
     fixture.save.prostheticsV1.traumas.length === 0 && !fixture.sidecar.snapshot.checkpoint.playerAnatomicalTraumaV1 &&
     !fixture.sidecar.snapshot.checkpoint.secondWindUsed, fixture.setup);
+  check("The declared pre-impact bodies produce real vacuum contact with no structural barrier",
+    fixture.setup.guardianSignal?.kind === "contact" && fixture.setup.structuralBarrier === false, fixture.setup);
   console.log("Building the original GameClient host");
   server = await playerProstheticsBrowserHostV1(root, output);
   const runtimeModule = process.env.YAUTJA_QA_CHROMIUM_PACKAGE ? createRequire(import.meta.url)(process.env.YAUTJA_QA_CHROMIUM_PACKAGE) : null;

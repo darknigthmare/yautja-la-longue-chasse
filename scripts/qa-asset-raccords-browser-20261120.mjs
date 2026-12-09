@@ -19,6 +19,7 @@ import postcss from 'postcss';
 import tailwind from '@tailwindcss/postcss';
 import {CURRENT_RUNTIME_INVENTORY_20261208} from './lib/runtime-candidate-receipt-20261208.mjs';
 import {nativeRigAttachment20261208, assertNativeRigAttachment20261208} from './lib/native-rig-equipment-observation-20261208.mjs';
+import {nativeEquipmentPreloads20261209} from './lib/native-equipment-preloads-20261209.mjs';
 
 const root=fileURLToPath(new URL('../',import.meta.url));
 const out=path.resolve(root,process.env.ASSET_RACCORDS_QA_OUTPUT??'outputs/qa-asset-raccords-20261120');
@@ -30,7 +31,7 @@ const revision=git('rev-parse','HEAD');
 const report={
   schemaVersion:1,startedAt:new Date().toISOString(),sourceCommit:revision,
   browserExecuted:false,passed:false,classification:'IN_PROGRESS',checks:[],captures:[],errors:[],consoleErrors:[],
-  sourceHashes:{},admissions:[],journeys:[],paintReadiness:[],assets:[],preparation:null,
+  sourceHashes:{},admissions:[],journeys:[],paintReadiness:[],resumes:[],assets:[],preparation:null,
   runtime:'Original production React GameClient bundled by the existing esbuild/PostCSS test host; Next production delivery is checked separately.',
   instrumentation:'The initial campaign is supplied once through native browser-context storageState. No seeding init script exists at reload. No injected scene hook, replacement callback, fake image, alternate writer or gameplay clock. The fixture exposes only a document ID and a read of the native campaign key.',
   scope:'Two separate real outings: city to Passage V67 (ash-marches) and back; city to Region V68 (luminous-marshes) and back. Each starts at a declared native safe city portal approach.',
@@ -213,19 +214,40 @@ async function enterCity(){
 }
 async function resumeOuting(kind){
   const scene=sceneFor(kind);
+  await scene.waitFor({state:'visible'});
+  // The native resume handler refuses an unfocused/hidden document. Observe
+  // those actual prerequisites before a single user click, without overriding
+  // the native pause state, checkpoint guards or the gameplay clock.
+  const receipt={kind,startedAt:new Date().toISOString(),before:null,after:null};
+  report.resumes.push(receipt);
+  const observe=()=>page.evaluate(kind=>{
+    const node=document.querySelector(kind==='passage'?'section[data-homeworld-passage-v67]':'section[data-homeworld-region-v68]');
+    return{visible:!document.hidden,focused:document.hasFocus(),sceneVisible:!!node?.getClientRects().length,
+      paused:node?.getAttribute('data-passage-paused')??null,assets:node?.getAttribute('data-passage-assets')??null,
+      viewportInert:node?.querySelector('[tabindex="0"][aria-label^="Explorer "]')?.inert??null,
+      alerts:[...(node?.querySelectorAll('[role="alert"]')??[])].map(alert=>alert.textContent)};
+  },kind);
+  receipt.before=await observe();
+  await page.bringToFront();
+  await page.waitForFunction(()=>!document.hidden&&document.hasFocus(),null,{polling:'raf',timeout:60000});
   if(kind==='passage'){
-    if(await scene.getAttribute('data-passage-paused')==='true')await scene.getByRole('button',{name:/^(Commencer|Reprendre) la marche$/}).click();
-    await page.waitForFunction(()=>document.querySelector('[data-homeworld-passage-v67]')?.getAttribute('data-passage-paused')==='false');
+    await page.waitForFunction(()=>document.querySelector('section[data-homeworld-passage-v67]')?.getAttribute('data-passage-assets')==='true');
+    if(await scene.getAttribute('data-passage-paused')==='true'){
+      const resume=scene.getByRole('button',{name:/^(Commencer|Reprendre) la marche$/});
+      await resume.focus();await frame();await resume.click();
+    }
+    await page.waitForFunction(()=>document.querySelector('section[data-homeworld-passage-v67]')?.getAttribute('data-passage-paused')==='false');
     await scene.getByRole('group',{name:/^Parcours 2.5D/}).focus();
   }else{
     const viewport=scene.locator('[tabindex="0"][aria-label^="Explorer "]');
     if(await viewport.getAttribute('inert')!==null){
       const resume=scene.locator('[data-region-resume]');
       await resume.waitFor({state:'visible'});await resume.click();
-      await page.waitForFunction(()=>{const view=document.querySelector('[data-homeworld-region-v68] [tabindex="0"][aria-label^="Explorer "]');return view&&!view.inert;});
+      await page.waitForFunction(()=>{const view=document.querySelector('section[data-homeworld-region-v68] [tabindex="0"][aria-label^="Explorer "]');return view&&!view.inert;});
     }
     await viewport.focus();
   }
+  receipt.after=await observe();
 }
 async function moveAwayAndBack(kind){
   const scene=sceneFor(kind),actor=actorFor(kind);
@@ -259,6 +281,7 @@ try{
       export {HOMEWORLD_POINTS_V77,nearestHomeworldPointV77} from './app/game/systems/homeworldWorldV77';
       export {createHomeworldCheckpointV77} from './app/game/systems/homeworldLocationV77';
       export {gauntletRigSpriteV139} from './app/game/systems/gauntletRigSpritesV139';
+      export {DEFAULT_GAUNTLET_ID_V132} from './app/game/systems/clanWarGauntletCatalogV132';
       export {homeworldArmorSlotsV114} from './app/game/HomeworldModularHunter';
       export {homeworldMotionSourcesV74} from './app/game/useHomeworldMotionAssetsV74';
       export {SHIP_INTERIOR_25D_ART,SHIP_INTERIOR_25D_FLOOR} from './app/game/shipInterior25dArt';
@@ -328,6 +351,7 @@ try{
     adultHomeworldMotionV74:api.homeworldMotionSourcesV74(false),
     initialDeck:[api.SHIP_INTERIOR_25D_ART,api.SHIP_INTERIOR_25D_FLOOR,api.SHIP_LEVEL_ART,api.SHIP_LEVEL_ART_V22],
     hunterEquipment:api.HUNTER_EQUIPMENT_V3,
+    fittedNativeEquipment:nativeEquipmentPreloads20261209(api,admissions),
     passageV67:[api.HOMEWORLD_PASSAGES_V67['ash-marches'],api.HOMEWORLD_PASSAGE_BRIDGE_V67],
     regionV68:[api.HOMEWORLD_REGIONS_V68['luminous-marshes'],api.REGION_FAUNA_ART_V68['luminous-marshes'],api.homeworldFaunaSourceUrlsV77('luminous-marshes')],
     regionalNativeArtV64:[api.HOMEWORLD_BUILDING_ART_V64,api.HOMEWORLD_PROP_ART_V64,api.HOMEWORLD_GROUND_ART_V64,api.HOMEWORLD_INTERIOR_ART_V64],
@@ -373,7 +397,7 @@ try{
     const js=bundle.outputFiles.find(file=>file.path.endsWith('.js')),css=bundle.outputFiles.find(file=>file.path.endsWith('.css'));assert.ok(js&&css);
     assert.ok(Object.keys(bundle.metafile.inputs).includes('app/game/GameClient.tsx'),'The host must contain the original GameClient.');
     for(const file of Object.keys(bundle.metafile.inputs).filter(file=>/^app\/game\//.test(file)&&/GameClient|HomeworldHub|HomeworldPassageV67|HomeworldRegionV68|HomeworldModularHunter|useHunterGauntlet|gauntletCampaign|gauntletRigSprites|homeworldWorldV77|homeworldLocationV77|homeworldTransitionsV110|save\.ts/.test(file)).sort())report.sourceHashes[file]=hash(await readFile(path.join(root,file)));
-    for(const file of ['scripts/qa-asset-raccords-browser-20261120.mjs','tests/browser/asset-raccords-20261120.fixture.jsx','.github/workflows/assets-raccords-20261120.yml'])report.sourceHashes[file]=hash(await readFile(path.join(root,file)));
+    for(const file of ['scripts/qa-asset-raccords-browser-20261120.mjs','scripts/lib/native-equipment-preloads-20261209.mjs','tests/browser/asset-raccords-20261120.fixture.jsx','.github/workflows/assets-raccords-20261120.yml'])report.sourceHashes[file]=hash(await readFile(path.join(root,file)));
     report.bundleSha256=hash(js.contents);report.cssBundleSha256=hash(css.contents);
     const html='<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Yautja — raccords natifs</title><link rel="stylesheet" href="/fixture.css"><body><div id="root"></div><script src="/fixture.js"></script></body></html>';
     server=createServer(async(req,res)=>{try{

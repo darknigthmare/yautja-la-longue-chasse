@@ -11,7 +11,8 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { RUNTIME_AUDIO_ADMISSION_20261208 as audioAdmission } from "./lib/runtime-audio-admission-20261208.mjs";
-import { RUNTIME_AUDIO_GENERATION_20261208 as audioGeneration, runtimeAudioRecordingPins20261208, verifyRuntimeAudioGeneration20261208 } from "./lib/runtime-audio-generation-20261208.mjs";
+import { RUNTIME_AUDIO_GENERATION_20261208 as audioGeneration } from "./lib/runtime-audio-generation-20261208.mjs";
+import { RUNTIME_AUDIO_MIMICRY_20261209 as audioMimicry, runtimeAudioRecordingPins20261209, verifyRuntimeAudioMimicry20261209 } from "./lib/runtime-audio-mimicry-20261209.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const inventoryPath = "docs/qa/current-integration-20261103/runtime-inputs.json";
@@ -48,6 +49,8 @@ ensureCommit(manifestSource);
 ensureCommit(audioAdmission.sourceCommit);
 ensureCommit(audioAdmission.sourceParent);
 ensureCommit(audioGeneration.sourceCommit);
+ensureCommit(audioMimicry.sourceCommit);
+ensureCommit(audioMimicry.sourceParent);
 const inventoryBytes = execFileSync("git", ["show", historicalMain + ":" + inventoryPath], { cwd: root, maxBuffer: 16 * 1024 * 1024 });
 const [registerBytes, manifestBytes] = await Promise.all([
   fs.readFile(path.join(root, registerPath)), fs.readFile(path.join(root, manifestPath)),
@@ -91,13 +94,27 @@ for (const [commit, file, expectedBlob] of [
   [audioGeneration.sourceCommit, audioAdmission.path, audioAdmission.current.gitBlob],
   [audioGeneration.sourceCommit, audioGeneration.script.path, audioGeneration.script.gitBlob],
   [audioGeneration.sourceCommit, audioGeneration.sound.path, audioGeneration.sound.gitBlob],
+  [audioMimicry.sourceParent, audioMimicry.path, audioGeneration.current.gitBlob],
+  [audioMimicry.sourceCommit, audioMimicry.path, audioMimicry.current.gitBlob],
+  [audioMimicry.sourceCommit, audioMimicry.script.path, audioMimicry.script.gitBlob],
+  [audioMimicry.sourceCommit, audioMimicry.sound.path, audioMimicry.sound.gitBlob],
 ]) assert.equal(git(["rev-parse", commit + ":" + file]), expectedBlob, "Audio admission must bind the exact historical/source object: " + file);
 assert.deepEqual(git(["cat-file", "-p", audioAdmission.sourceCommit]).split("\n").filter(line => line.startsWith("parent ")),
   ["parent " + audioAdmission.sourceParent], "The audio producer revision must retain its exact parent");
+assert.deepEqual(git(["cat-file", "-p", audioMimicry.sourceCommit]).split("\n").filter(line => line.startsWith("parent ")),
+  ["parent " + audioMimicry.sourceParent], "The mimicry audio publication must retain its exact parent");
+for (const recording of audioMimicry.recordings) {
+  assert.equal(git(["rev-parse", audioMimicry.sourceParent + ":" + recording.originPath]), recording.gitBlob,
+    "The existing Congo recording must retain its original source: " + recording.originPath);
+  assert.equal(git(["rev-parse", audioMimicry.sourceCommit + ":" + recording.path]), recording.gitBlob,
+    "The mimicry recording must be the exact original Congo blob: " + recording.path);
+}
 const historicalAudioBytes = execFileSync("git", ["cat-file", "blob", audioAdmission.previous.gitBlob], { cwd: root, maxBuffer: 1024 * 1024 });
 const previousAudioBytes = execFileSync("git", ["cat-file", "blob", audioAdmission.current.gitBlob], { cwd: root, maxBuffer: 1024 * 1024 });
 const audioScriptBytes = execFileSync("git", ["cat-file", "blob", audioGeneration.script.gitBlob], { cwd: root, maxBuffer: 1024 * 1024 });
 const audioSoundBytes = execFileSync("git", ["cat-file", "blob", audioGeneration.sound.gitBlob], { cwd: root, maxBuffer: 1024 * 1024 });
+const mimicryScriptBytes = execFileSync("git", ["cat-file", "blob", audioMimicry.script.gitBlob], { cwd: root, maxBuffer: 1024 * 1024 });
+const mimicrySoundBytes = execFileSync("git", ["cat-file", "blob", audioMimicry.sound.gitBlob], { cwd: root, maxBuffer: 1024 * 1024 });
 const replacements = new Map();
 for (const replacement of register.replacements) {
   const file = replacement.path;
@@ -133,18 +150,23 @@ const tree = new Map(git(["ls-tree", "-r", "-z", "--full-tree", sourceCommit]).s
 }));
 const files = inventory.entries.map(row => row.path).sort();
 const pinnedAudioBytes = execFileSync("git", ["cat-file", "blob", audioGeneration.current.gitBlob], { cwd: root, maxBuffer: 1024 * 1024 });
-const audioRecordingPins = runtimeAudioRecordingPins20261208(pinnedAudioBytes);
+const pinnedMimicryBytes = execFileSync("git", ["cat-file", "blob", audioMimicry.current.gitBlob], { cwd: root, maxBuffer: 1024 * 1024 });
+const audioRecordingPins = runtimeAudioRecordingPins20261209(pinnedMimicryBytes, pinnedAudioBytes);
+const mimicryOrigins = new Map(audioMimicry.recordings.map(row => [row.path, row]));
 for (const pin of audioRecordingPins) {
   const entry = tree.get(pin.path);
   assert.ok(entry?.type === "blob" && ["100644", "100755"].includes(entry.mode), "Missing regular audio recording: " + pin.path);
-  assert.equal(entry.id, git(["rev-parse", audioGeneration.sourceCommit + ":" + pin.path]), "Recording must preserve the published producer source: " + pin.path);
+  const recordingCommit = mimicryOrigins.has(pin.path) ? audioMimicry.sourceCommit : audioGeneration.sourceCommit;
+  assert.equal(entry.id, git(["rev-parse", recordingCommit + ":" + pin.path]), "Recording must preserve the published producer source: " + pin.path);
 }
 for (const file of files) {
   const entry = tree.get(file);
   assert.ok(entry?.type === "blob" && ["100644", "100755"].includes(entry.mode), "Missing regular HEAD blob: " + file);
   if (replacements.has(file)) assert.equal(entry.id, replacements.get(file).current.gitBlob, "Final source must preserve the declared replacement: " + file);
-  if (file === audioAdmission.path) assert.equal(entry.id, audioGeneration.current.gitBlob, "Final source must preserve the generated audio declaration");
+  if (file === audioAdmission.path) assert.equal(entry.id, audioMimicry.current.gitBlob, "Final source must preserve the generated mimicry audio declaration");
 }
+for (const producer of [audioMimicry.script, audioMimicry.sound])
+  assert.equal(tree.get(producer.path)?.id, producer.gitBlob, "Final source must preserve the admitted mimicry producer: " + producer.path);
 execFileSync("git", ["sparse-checkout", "add", "--stdin"], {
   cwd: root, input: [...new Set([...files, ...audioRecordingPins.map(pin => pin.path)])].sort().map(file => "/" + file).join("\n") + "\n", stdio: ["pipe", "inherit", "inherit"],
 });
@@ -157,7 +179,10 @@ for (const pin of audioRecordingPins) {
   assert.equal(bytes.length, pin.bytes, "Pinned audio recording size changed: " + pin.path);
   assert.equal(hash("sha256", bytes), pin.sha256, "Pinned audio recording bytes changed: " + pin.path);
   assert.equal(blob(bytes), tree.get(pin.path).id, "Audio recording differs from HEAD: " + pin.path);
-  currentAudioSourceReceipts.push({ ...pin, gitBlob: tree.get(pin.path).id, sourceCommit: audioGeneration.sourceCommit,
+  const origin = mimicryOrigins.get(pin.path);
+  currentAudioSourceReceipts.push({ ...pin, gitBlob: tree.get(pin.path).id,
+    sourceCommit: origin ? audioMimicry.sourceCommit : audioGeneration.sourceCommit,
+    ...(origin ? { originPath: origin.originPath, originCommit: audioMimicry.sourceParent, copiedWithoutChanges: true } : {}),
     supplementalToHistoricalInventory: !pins.has(pin.path) });
 }
 const entries = [], replacementReceipts = [], currentAudioReceipts = [];
@@ -180,9 +205,10 @@ for (const file of files) {
       scope: "Explicit technical source replacement; historical pin verified on the original blob and preserved unchanged. No visual or canonical approval.",
     });
   } else if (file === audioAdmission.path) {
-    currentAudioReceipts.push({ ...await verifyRuntimeAudioGeneration20261208({
-      historicalPin: pins.get(file), historicalBytes: historicalAudioBytes, previousBytes: previousAudioBytes,
-      currentBytes: bytes, headGitBlob: tree.get(file).id, scriptBytes: audioScriptBytes, soundBytes: audioSoundBytes,
+    currentAudioReceipts.push({ ...await verifyRuntimeAudioMimicry20261209({
+      previousInput: { historicalPin: pins.get(file), historicalBytes: historicalAudioBytes, previousBytes: previousAudioBytes,
+        currentBytes: pinnedAudioBytes, headGitBlob: audioGeneration.current.gitBlob, scriptBytes: audioScriptBytes, soundBytes: audioSoundBytes },
+      currentBytes: bytes, headGitBlob: tree.get(file).id, scriptBytes: mimicryScriptBytes, soundBytes: mimicrySoundBytes,
       audioRoot: path.join(root, "public/audio"),
     }), currentSourceCommit: sourceCommit });
   } else if (pins.has(file)) {
@@ -198,7 +224,7 @@ assert.equal(unchangedPublicPinsVerified, 832);
 assert.equal(unchangedPublicPinsVerified + replacementReceipts.length + currentAudioReceipts.length, pins.size);
 const report = {
   schema: "yautja.bible-runtime-materialization.v1", status: "PASS", sourceCommit, sourceAppTree: git(["rev-parse", "HEAD:app"]),
-  scope: "Exact paths from the historical official runtime inventory read directly from its immutable original Git commit. The current inventory file may evolve independently. Public pins retain 832 unchanged resources, four explicit youngling replacements from the immutable integration manifest, and one independently pinned current audio declaration. The audio producer also receives its 38 unchanged original recordings, including twelve outside the historical inventory, recorded separately. Every changed input is verified against both historical and source Git blobs; original receipts remain unchanged. No asset substitutions or human/canonical approval.",
+  scope: "Exact paths from the historical official runtime inventory read directly from its immutable original Git commit. The current inventory file may evolve independently. Public pins retain 832 unchanged resources, four explicit youngling replacements from the immutable integration manifest, and one independently pinned current audio declaration. Audio retains the 56/57/78-slot receipts and verifies the additive 81-slot producer, its 38 unchanged recordings and three byte-identical copies of existing Congo captures. Twelve old and three new recordings outside the historical inventory are recorded separately. Every changed input is verified against both historical and source Git blobs; original receipts remain unchanged. No asset substitutions or human/canonical approval.",
   historicalInventory: { path: inventoryPath, sourceCommit: historicalMain, gitBlob: blob(inventoryBytes), sha256: hash("sha256", inventoryBytes) },
   replacementRegister: { path: registerPath, gitBlob: blob(registerBytes), sha256: hash("sha256", registerBytes) },
   replacementManifest: { path: manifestPath, gitBlob: manifestBlob, sourceCommit: manifestSource },

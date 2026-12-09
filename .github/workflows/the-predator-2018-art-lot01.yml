@@ -78,4 +78,4 @@ jobs:
               assert (root/'production'/asset['file']).is_file()
           for name in ('verify_recovery.py','run_recovery_qa.py'):
               ast.parse((root/'tools'/name).read_text(),filename=name)
-          print('PASS: 4 decoded PNGs, 2 individual candidate sprites, 2 exact current config pins, historical inventory preserved. No 1:1 or runtime integration certification.')
+          print('PASS: 4 decoded PNGs, 2 individual candidate sprites, 2 exact current config pins, historical inventory and prior admissions preserved. No 1:1 or runtime integration certification.')

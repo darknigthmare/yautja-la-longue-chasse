@@ -1,0 +1,24 @@
+✔ only a load on a shared solid support carries vibration in the vacuum (3.438046ms)
+✔ air gaps and elevated routes do not conduct from one support to another (0.613992ms)
+✔ a short energy emission can be detected airborne but obeys shielding and range (0.567524ms)
+✔ actual body contact or a confirmed blade hit remains local (2.124816ms)
+✔ the registered hunt uses the vacuum sensing rule, checkpoint sanitation and suit mix (42.031586ms)
+✔ the Guardian preserves its attack cadence across signal loss and immediate reacquisition (1.699294ms)
+✔ the two disintegrating rows keep their ordered warning window and a permanent floor route (0.551556ms)
+✔ the declared contact fixture respects native vacuum perception without a forged signal (4.114466ms)
+✔ the exact confirmed sortie reports reconstruction; an unrelated identity cannot claim its wound (5.184588ms)
+✔ an unconfirmed writer result exposes no saved clinical diagnosis (1.162788ms)
+✔ legacy, foreign, invalid and future medical records produce no return claim (0.421945ms)
+✔ standard and assisted medical returns offer care while preserving the natural arm (0.447036ms)
+✔ stabilization and actual free treatment update the same return without deleting the loss or history (0.899311ms)
+✔ the actual GameClient callback keeps an ordinary abandonment on its direct deck route (149.044468ms)
+✔ the actual GameClient callback gives a newly recorded wound its native debrief (58.877865ms)
+✔ an unconfirmed native return retains its lease and blocks medical changes until retry confirms it (52.697833ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2063.031927

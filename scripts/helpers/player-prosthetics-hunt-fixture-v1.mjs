@@ -6,6 +6,13 @@ import path from "node:path";
 import { runInNewContext } from "node:vm";
 import { build, stop } from "esbuild";
 
+/** A declared initial body contact, derived from native body dimensions.
+ * A silent stationary hunter three pixels outside contact is correctly
+ * undetectable in Acheron's vacuum, so that is not an armed encounter. */
+export function playerMedicalContactXFixtureV1(hunter, receiver) {
+  return receiver.x - hunter.width + Math.min(12, hunter.width / 4);
+}
+
 /** Prepare one declared encounter checkpoint BEFORE the anatomical impact.
  * This helper never runs in the browser. The resumed browser keeps the original
  * world, enemies, collision, clocks, input, damage and campaign settlement. */
@@ -52,7 +59,7 @@ export async function playerProstheticsHuntFixtureV1(root) {
         game.boss.attackCooldown = 1.5;
         game.boss.pendingAttackId = 'guardian-blade';
         game.boss.telegraph = 0.9;
-        game.player.x = game.boss.x - 75;
+        game.player.x = (${playerMedicalContactXFixtureV1.toString()})(game.player, game.boss);
         game.player.y = game.world.floorY - game.player.height;
         game.player.previousY = game.player.y;
         game.player.grounded = true;
@@ -61,6 +68,14 @@ export async function playerProstheticsHuntFixtureV1(root) {
         game.player.medicomps = 1;
         game.player.invulnerability = 0;
         game.player.cloaked = false;
+        const guardianSignal = acheronReceivedSignal({receiver:game.boss,hunter:game.player,
+          grounded:game.player.grounded,speed:0,recentImpact:0,energyEmission:0,energyObstructed:true,
+          floorY:game.world.floorY,platforms:game.world.platforms});
+        const structuralBarrier = huntStructuralBarrierV94(
+          {x:game.boss.x+game.boss.width/2,y:game.boss.y+game.boss.height/2},
+          {x:game.player.x+game.player.width/2,y:game.player.y+game.player.height/2},game.world.platforms);
+        if (guardianSignal?.kind !== 'contact' || structuralBarrier)
+          throw new Error('The declared pre-impact encounter requires actual body contact and an unobstructed native strike');
         const snapshot = serializeActiveHuntCheckpoint(captureCheckpoint(game,'resume'),0);
         if (!deserializeActiveHuntCheckpoint(snapshot)) throw new Error('Invalid native encounter checkpoint');
         const configuration = {
@@ -75,7 +90,8 @@ export async function playerProstheticsHuntFixtureV1(root) {
         return JSON.stringify({save,sidecar,setup:{missionId:mission.id,mode:'severe',health:8,
           medicomps:1,marks:0,elapsedSeconds:12,player:{x:game.player.x,y:game.player.y},
           boss:{x:game.boss.x,y:game.boss.y,attackId:game.boss.pendingAttackId,telegraphSeconds:game.boss.telegraph},
-          originalWorld:true,originalEnemies:true,traumasBefore:save.prostheticsV1.traumas.length,
+          originalWorld:true,originalEnemies:true,guardianSignal,structuralBarrier,
+          traumasBefore:save.prostheticsV1.traumas.length,
           checkpointAnatomicalTrauma:snapshot.checkpoint.playerAnatomicalTraumaV1??null}});
       }
     `, resolveDir: path.join(root, "app/game"), loader: "tsx" }, bundle: true, write: false,
@@ -91,7 +107,7 @@ export async function playerProstheticsHuntFixtureV1(root) {
   assert.equal(fixture.setup.traumasBefore, 0);
   assert.equal(fixture.setup.checkpointAnatomicalTrauma, null);
   return { ...fixture, source: { path: file, sha256: createHash("sha256").update(source).digest("hex") },
-    limits: ["Late mission availability, low health, risk mode, initial position and a pending telegraph are declared encounter fixtures.",
+    limits: ["Late mission availability, low health, risk mode, initial body contact and a pending telegraph are declared encounter fixtures.",
       "The anatomical injury is absent from both campaign and checkpoint before browser play.",
       "This encounter does not establish a complete hunt, a full campaign, production hydration or artistic fidelity."] };
 }

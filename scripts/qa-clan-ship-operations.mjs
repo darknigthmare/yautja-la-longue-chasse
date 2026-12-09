@@ -324,13 +324,13 @@ try {
   const residencePanel = () => page.locator('[data-companion-residence-panel][data-companion-site="clan"]');
   const closeResidence = async () => {
     if (await residencePanel().evaluate(element => element.open)) {
-      await residencePanel().locator('summary').click();
+      await residencePanel().locator(':scope > summary').click();
       await residencePanel().locator('[data-companion-member]').first().waitFor({ state: 'hidden' });
     }
   };
   const openResidence = async () => {
     await closePanel();
-    if (!await residencePanel().evaluate(element => element.open)) await residencePanel().locator('summary').click();
+    if (!await residencePanel().evaluate(element => element.open)) await residencePanel().locator(':scope > summary').click();
     await residencePanel().getByRole('heading', { name: 'Accords de recrutement', exact: true }).waitFor();
   };
   const waitRoom = async roomId => {
