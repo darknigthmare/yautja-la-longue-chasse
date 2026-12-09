@@ -14,6 +14,47 @@ import styles from "./ClanLeaderPanelV212.module.css";
 /** V213 — fin de jeu : réserve, Warlord, Adjudicator, Philosopher. */
 type PendingWriteV1 = { kind: "source"; command: EndgameCommandV213 } | { kind: "intake"; command: ReserveCommand };
 
+function EndgameDuelV213({ hunt, view: encounterView, type, captive, trackedCapture = false, blocked, hasBiomask, onCommand }: {
+  hunt: EarthFieldHunt;
+  view: EarthFieldHuntView;
+  type: "capture" | "defend" | "arena" | "qm-front";
+  captive?: CaptiveIdV213;
+  trackedCapture?: boolean;
+  blocked: boolean;
+  hasBiomask: boolean;
+  onCommand: (command: EndgameCommandV213) => void;
+}) {
+  const view = (type === "capture" || type === "arena") && captive
+    ? endgameEncounterViewV213(captive, encounterView) : encounterView;
+  const actions = earthHuntActions(view, hunt);
+  const unarmed = (type === "capture" && !!captive && !RESERVE_CAPTIVES_V213[captive].worthy) || hunt.duel?.unarmedAtDecision;
+  return <div data-endgame-encounter={type}>
+    <p><strong>{hunt.target}</strong> · {hunt.rule}</p>
+    <p role="status">{view.phase === "duel" ? earthHuntCue(hunt, view) : view.lastEvent}</p>
+    <EarthDuelSceneV208 sourceId={hunt.sourceId} phase={view.phase} target={hunt.target} opening={view.opening}
+      actions={actions} blocked={blocked} captureMethod={hunt.captureMethod}
+      targetArt={type === "capture" && captive === "cryostalker" && trackedCapture
+        ? { src: "/game/sprites/cryostalker.webp", width: 232, height: 128, groundY: 115.5 } : undefined}
+      hasBiomask={hasBiomask}
+      unarmedAtDecision={!!unarmed} defenselessAtDecision={hunt.duel?.defenselessAtDecision}
+      spareLabel={earthHuntActionLabel(hunt, "spare")} finishLabel={earthHuntActionLabel(hunt, "finish")}
+      cue={view.phase === "duel" && !view.opening ? earthHuntCueKindV208(hunt, view) : null}
+      onAction={action => onCommand({ type, action: action as EarthHuntAction } as EndgameCommandV213)} />
+    {type === "arena" && unarmed && view.phase === "decision" && <p data-reserve-conduct-v19>
+      {hasBiomask
+        ? "Ton masque conserve la scène. Si tu portes le coup mortel, le relevé rejoindra les actes à présenter au tribunal du clan."
+        : "Tu ne portes pas de biomasque : aucun enregistrement du masque ne sera ajouté. Le code du clan reste le même."}
+    </p>}
+    <div className={styles.paths}>{actions.map(action => <button key={action} type="button" disabled={blocked}
+      onClick={() => onCommand({ type, action } as EndgameCommandV213)}>{earthHuntActionLabel(hunt, action)}</button>)}
+      {type === "capture" && view.phase === "decision" && <button type="button" disabled={blocked}
+        onClick={() => onCommand({ type: "capture-release" })}>Laisser repartir vivant</button>}
+      {type === "capture" && view.phase === "duel" && trackedCapture && <button type="button" disabled={blocked}
+        onClick={() => onCommand({ type: "capture-release" })}>Abandonner la traque</button>}
+    </div>
+  </div>;
+}
+
 export default function EndgamePanelV213({ state, ctx, disabled: externalDisabled, onCommand, intake, intakeRevision = 0, onIntakeCommand }: {
   state: EndgameV213 | null | undefined; ctx: EndgameContextV213 & { hasBiomask?: boolean }; disabled: boolean;
   onCommand: (c: EndgameCommandV213) => ReserveHuntCommandResponseV1;
@@ -50,38 +91,6 @@ export default function EndgamePanelV213({ state, ctx, disabled: externalDisable
     ownerCreatedAt: ctx.owner, expectedRevision: intakeRevision,
     commandId: `reserve-intake-ui:${ctx.owner}:${sourceRevision}:${++sequence.current}`,
   } });
-  const duel = (hunt: EarthFieldHunt, view: EarthFieldHuntView, type: "capture" | "defend" | "arena" | "qm-front") => {
-    if (type === "capture" && state?.capture) view = endgameEncounterViewV213(state.capture.captive, view);
-    if (type === "arena" && state?.arena) view = endgameEncounterViewV213(state.arena.captive, view);
-    const actions = earthHuntActions(view, hunt);
-    const blocked = type === "qm-front" ? adjudicatorBlocked : disabled;
-    const unarmed = (type === "capture" && !!state?.capture && !RESERVE_CAPTIVES_V213[state.capture.captive].worthy) || hunt.duel?.unarmedAtDecision;
-    return <div data-endgame-encounter={type}>
-      <p><strong>{hunt.target}</strong> · {hunt.rule}</p>
-      <p role="status">{view.phase === "duel" ? earthHuntCue(hunt, view) : view.lastEvent}</p>
-      <EarthDuelSceneV208 sourceId={hunt.sourceId} phase={view.phase} target={hunt.target} opening={view.opening}
-        actions={actions} blocked={blocked} captureMethod={hunt.captureMethod}
-        targetArt={type === "capture" && state?.capture?.captive === "cryostalker" && state.captureIntakeV1?.active
-          ? { src: "/game/sprites/cryostalker.webp", width: 232, height: 128, groundY: 115.5 } : undefined}
-        hasBiomask={ctx.hasBiomask === true}
-        unarmedAtDecision={!!unarmed} defenselessAtDecision={hunt.duel?.defenselessAtDecision}
-        spareLabel={earthHuntActionLabel(hunt, "spare")} finishLabel={earthHuntActionLabel(hunt, "finish")}
-        cue={view.phase === "duel" && !view.opening ? earthHuntCueKindV208(hunt, view) : null}
-        onAction={a => send({ type, action: a as EarthHuntAction } as EndgameCommandV213)} />
-      {type === "arena" && unarmed && view.phase === "decision" && <p data-reserve-conduct-v19>
-        {ctx.hasBiomask === true
-          ? "Ton masque conserve la scène. Si tu portes le coup mortel, le relevé rejoindra les actes à présenter au tribunal du clan."
-          : "Tu ne portes pas de biomasque : aucun enregistrement du masque ne sera ajouté. Le code du clan reste le même."}
-      </p>}
-      <div className={styles.paths}>{actions.map(action => <button key={action} type="button" disabled={blocked}
-        onClick={() => send({ type, action } as EndgameCommandV213)}>{earthHuntActionLabel(hunt, action)}</button>)}
-        {type === "capture" && view.phase === "decision" && <button type="button" disabled={disabled}
-          onClick={() => send({ type: "capture-release" })}>Laisser repartir vivant</button>}
-        {type === "capture" && view.phase === "duel" && state?.captureIntakeV1?.active && <button type="button" disabled={disabled}
-          onClick={() => send({ type: "capture-release" })}>Abandonner la traque</button>}
-      </div>
-    </div>;
-  };
   const s = state;
   const titles = endgameTitlesV213(s);
   const nextHive = ADJUDICATOR_HIVES_V213.find(h => !s?.hives[h.id]?.crest);
@@ -118,7 +127,8 @@ export default function EndgamePanelV213({ state, ctx, disabled: externalDisable
             </button>}
           </div>)}
       </div>}
-      {s?.capture && duel(RESERVE_CAPTIVES_V213[s.capture.captive].hunt, s.capture.view, "capture")}
+      {s?.capture && <EndgameDuelV213 hunt={RESERVE_CAPTIVES_V213[s.capture.captive].hunt} view={s.capture.view} type="capture"
+        captive={s.capture.captive} trackedCapture={Boolean(s.captureIntakeV1?.active)} blocked={disabled} hasBiomask={ctx.hasBiomask === true} onCommand={send} />}
       {!!s?.hold.length && <div className={styles.foundation}>{s.hold.map((id, i) => <button key={id + i} type="button" disabled={disabled}
         onClick={() => send({ type: "release", captive: id })}>Lâcher {RESERVE_CAPTIVES_V213[id].hunt.target} dans la réserve</button>)}</div>}
       {!!s && s.reserve.length + (s.wildReserve?.length ?? 0) > 0 && !s.capture && !s.intrusion && !s.arena && <div className={styles.foundation}>
@@ -126,12 +136,14 @@ export default function EndgamePanelV213({ state, ctx, disabled: externalDisable
         {RESERVE_TERRITORIES_V213.map(t => <button key={t.id} type="button" disabled={disabled} onClick={() => send({ type: "defend-start", territory: t.id })}>
           Défendre {t.name} · {Math.min(s.held[t.id] ?? 0, TERRITORY_HOLD_V213)}/{TERRITORY_HOLD_V213}</button>)}
       </div>}
-      {s?.intrusion && duel(INTRUDERS_V213[s.intrusion.index], s.intrusion.view, "defend")}
+      {s?.intrusion && <EndgameDuelV213 hunt={INTRUDERS_V213[s.intrusion.index]} view={s.intrusion.view} type="defend"
+        blocked={disabled} hasBiomask={ctx.hasBiomask === true} onCommand={send} />}
     </>}
     {s?.warlord && <>
       {!s.arena && !!s.reserve.length && <div className={styles.foundation}><p>Arène du clan · {s.arenaHunts} chasse(s) reconnue(s). Une cible sans défense n’en rapporte aucune.</p>
         {s.reserve.map((id, i) => <button key={id + i} type="button" disabled={disabled} onClick={() => send({ type: "arena-start", captive: id })}>Lâcher {RESERVE_CAPTIVES_V213[id].hunt.target} dans l’arène</button>)}</div>}
-      {s.arena && duel(arenaHuntV213(s.arena.captive), s.arena.view, "arena")}
+      {s.arena && <EndgameDuelV213 hunt={arenaHuntV213(s.arena.captive)} view={s.arena.view} type="arena"
+        captive={s.arena.captive} blocked={disabled} hasBiomask={ctx.hasBiomask === true} onCommand={send} />}
       <div data-endgame-trial="adjudicator">
       {!s.adjudicator && !trials.adjudicator && <p className={styles.locked} role="status" data-endgame-trial-locked="adjudicator">
         Épreuve Adjudicator suspendue. {trials.adjudicatorReasons.join(" ")} Les crêtes et les gestes déjà consignés sont conservés.</p>}
@@ -142,7 +154,8 @@ export default function EndgamePanelV213({ state, ctx, disabled: externalDisable
         {["Tête de pont", "Front des drones", "Front des praetoriens"].map((label, i) => <label key={label}>{label}
           <input type="number" min={1} max={4} value={alloc[i]} disabled={adjudicatorBlocked} onChange={e => setAlloc(a => a.map((x, j) => j === i ? Number(e.target.value) : x))} /></label>)}
         <button type="button" disabled={adjudicatorBlocked} onClick={() => send({ type: "qm-landing", allocation: alloc })}>Poser les vaisseaux sur le monde-ruche</button></div>}
-      {s.queenMother.phase === "fronts" && s.queenMother.view && duel(QUEEN_MOTHER_FRONTS_V213[s.queenMother.front], s.queenMother.view, "qm-front")}
+      {s.queenMother.phase === "fronts" && s.queenMother.view && <EndgameDuelV213 hunt={QUEEN_MOTHER_FRONTS_V213[s.queenMother.front]} view={s.queenMother.view} type="qm-front"
+        blocked={adjudicatorBlocked} hasBiomask={ctx.hasBiomask === true} onCommand={send} />}
       {s.queenMother.phase === "descent" && <QueenDescentScene state={s.queenMother.descent ?? undefined} locked={adjudicatorBlocked} busy={false}
         onAction={(action, revision) => send({ type: "qm-descent", action, revision })} />}
       </div>
