@@ -1,0 +1,17 @@
+{
+  "scope": "Adjacent optical source stability; these are not claimed as executed by the controlled native-canvas fixture.",
+  "before": {
+    "app/game/HuntCanvas.tsx": "7055fbbd1e16c513346e5597aae8e5db9060452604953638e20c84d76adf827b",
+    "app/game/huntFacePerformance.ts": "c41f1cb249080b61b8c0381c30a33a3238cd17997331d95b59ad9549a0ba89e7",
+    "app/game/isles/islesHunterPresentationV269.ts": "cd872ff9985917bf2983656b744b7ec35ea7166675053520c93f9e0a5f33482b",
+    "app/game/isles/islesRemoteHunterV269.ts": "acba1b5aa9c0b0ba6a89062d7c4ff1ed86f938e99d50b4be8a4d7603a6b9a411"
+  },
+  "after": {
+    "app/game/HuntCanvas.tsx": "7055fbbd1e16c513346e5597aae8e5db9060452604953638e20c84d76adf827b",
+    "app/game/huntFacePerformance.ts": "c41f1cb249080b61b8c0381c30a33a3238cd17997331d95b59ad9549a0ba89e7",
+    "app/game/isles/islesHunterPresentationV269.ts": "cd872ff9985917bf2983656b744b7ec35ea7166675053520c93f9e0a5f33482b",
+    "app/game/isles/islesRemoteHunterV269.ts": "acba1b5aa9c0b0ba6a89062d7c4ff1ed86f938e99d50b4be8a4d7603a6b9a411"
+  },
+  "changed": [],
+  "commandExitCode": 0
+}
