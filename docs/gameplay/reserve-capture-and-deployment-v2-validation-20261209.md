@@ -281,3 +281,20 @@ Les résultats locaux **91 tests / 39 contrôles navigateur / 33 parcours histor
 Ce premier passage distant confirme **481 tests Réserve et 287 tests partagés**, le lint incluant GameClient/HuntCanvas, la recette habitat et les **39 contrôles de capture/déploiement V2**. Trois recettes plus anciennes s’arrêtent en attendant « Reprendre la chasse » après un nouveau départ : le largage démarre désormais lorsque ses ressources sont prêtes, et sa reprise en pause utilise « Continuer le déploiement ». Leurs pilotes sont raccordés aux vraies commandes de pause, reprise et saut déterministe, avec contrôle du même run et du manifeste confirmé. Les assertions de terrain, de rechargement, de réessai et de recapture restent présentes ; les observations du démarrage sont des copies sans mutation du jeu.
 
 Le correctif des callbacks passe ensuite **73 tests locaux** (raccord de chasse et flux vaisseau), dont un nouveau cas quota puis reprise, et son lint ciblé. Une tentative locale de la recette continuation s’interrompt après son premier contrôle par `Page crashed`, avec une caisse absente de ce checkout local ; cette image figure déjà dans le checkout CI. Ce passage ne fournit aucun verdict fonctionnel sur le raccord, et la cause du crash n’est pas établie. Le rejeu complet est confié à la CI du prochain head.
+
+## 12. CI Réserve complète sur le second head
+
+Le [run Réserve 48382160783](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48382160783) est entièrement réussi sur `ce52ceb70b89c2f97ca4cde29efc7a7146452a22` : graphe TypeScript global, lint complet du périmètre, **481/481 tests Réserve** et **288/288 tests partagés**. Le [job navigateur et régressions](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48382160783/job/148582803048) confirme les cinq recettes suivantes :
+
+| Recette navigateur | Contrôles réussis |
+| --- | ---: |
+| Préparation, terrain, rencontres tactiques et canopée | 93 |
+| Commandes remappées, interruptions et secours | 32 |
+| Habitats et atterrissages des secteurs | 97 |
+| Capture Endgame, stase, réessai et recapture | 25 |
+| Capture multi-sources et déploiement cinématique | 39 |
+| **Total** | **286** |
+
+Toutes les recettes passent leurs contrôles d’absence d’erreur de page et de ressource manquante. Ces résultats distants remplacent l’absence de verdict du rejeu local de continuation, sans effacer son échec historique.
+
+Un [job d’équipement distinct](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48382160821/job/148582803332) atteint alors une autre fermeture manquante dans son harnais `nativeResumeGateV4` : le vrai bloc natif extrait lit `frozenReserveCaptureV2`, que le harnais ne fournit pas encore. Le raccord dérive cette valeur de `game.reserveCaptureV2?.config`, sans modifier le bloc moteur ni ses assertions. Le cas précédemment en échec est rejoué localement avec succès (**1/1**). Cette dernière correction concerne le test ; les verdicts du head final publié restent à consulter dans la PR 303.
