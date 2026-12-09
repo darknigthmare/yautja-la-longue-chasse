@@ -498,7 +498,7 @@ export function reserveCaptureCampaignProjectionV2(save: SaveGame): Record<strin
     'shipAcquisitionV89', 'shipPreparationV88', 'shipInsertionEnergy', 'clanShipDocking', 'clanShipOperations',
     'planetArrival', 'planetArrivalRun', 'wolfCastle', 'spaceRoutesV159', 'spaceBoardingResumeV4', 'buriedCradle', 'mobilityV1',
     'firstInterstellarV173', 'fieldSupplyV3', 'huntSupportV2', 'lifePathsV1', 'apprenticeMentorshipV2',
-    'badBloodPredationV2', 'amengiCampaignV1'] as const;
+    'badBloodPredationV2', 'badBloodNativeV3', 'amengiCampaignV1'] as const;
   const raw = save as unknown as Record<string, unknown>;
   return { ...Object.fromEntries(keys.map(key => [key, raw[key] ?? null])), difficultyId: save.settings.difficultyId,
     shipReceipt: shipReceiptV161(save).receipt ?? null };

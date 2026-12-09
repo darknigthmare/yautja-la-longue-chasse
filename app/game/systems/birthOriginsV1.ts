@@ -4,6 +4,8 @@ import type { NurseryState } from "./nurseryPrologue";
 import type { HunterAppearance } from '../types';
 import { birthClanIdentityV2, birthClanV2, normalizeBirthClanIdentityV2, sameBirthClanIdentityV2,
   type BirthClanIdentityV2, type BirthClanV2 } from './birthClansV2';
+import { createChildhoodChaptersV3, keepsChildhoodChaptersV3, normalizeChildhoodChaptersV3, replayChildhoodChaptersV3,
+  type ChildhoodChaptersV3 } from './childhoodChaptersV3';
 
 /** Original childhood scenes of the playable clan. A body preset is not a
  * canonical subspecies, age at birth, morality or biological life expectancy.
@@ -13,7 +15,7 @@ export const BIRTH_ORIGIN_IDS_V1 = ["O1", "O2", "O3", "O4", "O5", "O6"] as const
 export const BIRTH_COMMANDS_V1 = ["choose-a", "choose-b", "left", "right", "act", "continue", "prepare", "wait"] as const;
 export type BirthCommandV1 = typeof BIRTH_COMMANDS_V1[number];
 export type BirthPreludeV1 = { version: 1; journal: BirthCommandV1[] } |
-  { version: 2; identity: BirthClanIdentityV2; journal: BirthCommandV1[] };
+  { version: 2; identity: BirthClanIdentityV2; journal: BirthCommandV1[]; chaptersV3?: ChildhoodChaptersV3 };
 type Body = "classic" | "elder" | "feral" | "huntress" | "super" | "young";
 type BirthApproach = { label: string; stations: readonly [number, number, number]; gestures: readonly [string, string, string]; reply: string };
 type OriginBirth = { title: string; birth: string; childhood: string; guide: string; approaches: readonly [BirthApproach, BirthApproach] };
@@ -89,11 +91,12 @@ export function birthOriginProfileV1(origin: unknown, trainingKey?: TrainingArch
 export const createBirthPreludeV1 = (): BirthPreludeV1 => ({ version: 1, journal: [] });
 /** Only a new loading checkpoint enters this scene. Mid-prologue and legacy
  * adult saves are never rewound to manufacture a childhood. */
-export function enableBirthPreludeV1(state: NurseryState, origin: unknown, appearance?: Partial<HunterAppearance>): NurseryState {
+export function enableBirthPreludeV1(state: NurseryState, origin: unknown, appearance?: Partial<HunterAppearance>, extendedChildhood = false): NurseryState {
   if (!birthOriginProfileV1(origin) || !state.opening || state.opening.birthPreludeV1 ||
       state.phase !== "loading" || state.tick !== 0 || state.attempt !== 1) return state;
   return { ...state, opening: { ...state.opening, birthPreludeV1: appearance ? {
     version: 2, identity: birthClanIdentityV2(origin as OriginIdV151, appearance), journal: [],
+    ...(extendedChildhood ? { chaptersV3: createChildhoodChaptersV3() } : {}),
   } : createBirthPreludeV1() } };
 }
 export function normalizeBirthPreludeV1(raw: unknown): BirthPreludeV1 | null {
@@ -102,9 +105,12 @@ export function normalizeBirthPreludeV1(raw: unknown): BirthPreludeV1 | null {
   if ((value.version !== 1 && value.version !== 2) || !Array.isArray(value.journal) || value.journal.length > 256 ||
       !value.journal.every(action => (BIRTH_COMMANDS_V1 as readonly unknown[]).includes(action)) ||
       value.version === 1 && value.journal.some(action => action === 'prepare' || action === 'wait')) return null;
-  if (value.version === 1) return { version: 1, journal: [...value.journal] as BirthCommandV1[] };
+  if (value.version === 1) return value.chaptersV3 === undefined ? { version: 1, journal: [...value.journal] as BirthCommandV1[] } : null;
   const identity = normalizeBirthClanIdentityV2(value.identity);
-  return identity ? { version: 2, identity, journal: [...value.journal] as BirthCommandV1[] } : null;
+  const chaptersV3 = value.chaptersV3 === undefined ? undefined : normalizeChildhoodChaptersV3(value.chaptersV3);
+  if (!identity || chaptersV3 === null || chaptersV3 && !replayChildhoodChaptersV3(identity, chaptersV3) ||
+    chaptersV3?.journal.length && !value.journal.includes('continue')) return null;
+  return { version: 2, identity, journal: [...value.journal] as BirthCommandV1[], ...(chaptersV3 ? { chaptersV3 } : {}) };
 }
 
 /** V1 replays its historical courtyard. V2 replays the locked birthplace even
@@ -206,6 +212,7 @@ export function keepsBirthPreludeV1(previous: BirthPreludeV1 | undefined, next: 
   if (!previous) return true;
   if (!next || next.version !== previous.version || previous.version === 2 &&
     (next.version !== 2 || !sameBirthClanIdentityV2(previous.identity, next.identity))) return false;
+  if (previous.version === 2 && next.version === 2 && !keepsChildhoodChaptersV3(previous.chaptersV3, next.chaptersV3)) return false;
   // The chosen approach and every completed spatial gesture are immutable.
   // A return step may compact the pending segment before the next gesture.
   const milestone = Math.max(previous.journal.lastIndexOf("act"), previous.journal.lastIndexOf("continue"),

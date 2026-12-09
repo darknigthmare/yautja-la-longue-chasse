@@ -1,0 +1,198 @@
+name: Life paths V3 — native apprentices, clan chapters and predation
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'app/game/HuntCanvas.tsx'
+      - 'app/game/BadBloodNativeHuntV3*'
+      - 'app/game/childhoodChapterRenderingV3.ts'
+      - 'app/game/systems/badBloodNativeV3.ts'
+      - 'app/game/systems/childhoodChaptersV3.ts'
+      - 'app/game/systems/hardcoreV155.ts'
+      - 'app/game/systems/companion*'
+      - 'app/game/systems/planetInsertion.ts'
+      - 'app/game/GameClient.tsx'
+      - 'app/game/save.ts'
+      - 'app/game/types.ts'
+      - 'app/game/*Life*V1*'
+      - 'app/game/LifeMemoryV2.tsx'
+      - 'app/game/HardcoreChroniclePanelV155.tsx'
+      - 'app/game/BlackGodPanelV162.tsx'
+      - 'app/game/ApprenticeMentorshipPanelV2*'
+      - 'app/game/BadBloodPredationPanelV2*'
+      - 'app/game/JusticePanel*'
+      - 'app/game/NurseryPrologueScreen*'
+      - 'app/game/birthClanRenderingV2.ts'
+      - 'app/game/systems/life*'
+      - 'app/game/systems/birth*'
+      - 'app/game/systems/nursery*'
+      - 'app/game/systems/campaignSlots.ts'
+      - 'app/game/systems/apprentice*'
+      - 'app/game/systems/badBloodPredationV2.ts'
+      - 'app/game/systems/justice.ts'
+      - 'app/game/systems/hunterSocialStandingV1.ts'
+      - 'public/game/assets/life-paths-v3/**'
+      - 'public/game/childhood/v2/**'
+      - 'public/game/childhood/v3/**'
+      - 'tests/*life*'
+      - 'tests/*native*v3*'
+      - 'tests/childhood-chapters-v3.test.mjs'
+      - 'tests/birth-clans-v2.test.mjs'
+      - 'tests/apprentice-mentorship-v2.test.mjs'
+      - 'tests/bad-blood-predation-v2.test.mjs'
+      - 'tests/nursery-*.test.mjs'
+      - 'tests/save-social-reconciliation.test.mjs'
+      - 'tests/campaign-slots.test.mjs'
+      - 'tests/justice.test.mjs'
+      - 'tests/hunter-social-standing-v1.test.mjs'
+      - 'tests/helpers/**'
+      - 'scripts/verify-life-paths-v3-assets.mjs'
+      - 'package.json'
+      - 'package-lock.json'
+      - '.github/workflows/life-paths-v3.yml'
+  pull_request:
+    paths:
+      - 'app/game/HuntCanvas.tsx'
+      - 'app/game/BadBloodNativeHuntV3*'
+      - 'app/game/childhoodChapterRenderingV3.ts'
+      - 'app/game/systems/badBloodNativeV3.ts'
+      - 'app/game/systems/childhoodChaptersV3.ts'
+      - 'app/game/systems/hardcoreV155.ts'
+      - 'app/game/systems/companion*'
+      - 'app/game/systems/planetInsertion.ts'
+      - 'app/game/GameClient.tsx'
+      - 'app/game/save.ts'
+      - 'app/game/types.ts'
+      - 'app/game/*Life*V1*'
+      - 'app/game/LifeMemoryV2.tsx'
+      - 'app/game/HardcoreChroniclePanelV155.tsx'
+      - 'app/game/BlackGodPanelV162.tsx'
+      - 'app/game/ApprenticeMentorshipPanelV2*'
+      - 'app/game/BadBloodPredationPanelV2*'
+      - 'app/game/JusticePanel*'
+      - 'app/game/NurseryPrologueScreen*'
+      - 'app/game/birthClanRenderingV2.ts'
+      - 'app/game/systems/life*'
+      - 'app/game/systems/birth*'
+      - 'app/game/systems/nursery*'
+      - 'app/game/systems/campaignSlots.ts'
+      - 'app/game/systems/apprentice*'
+      - 'app/game/systems/badBloodPredationV2.ts'
+      - 'app/game/systems/justice.ts'
+      - 'app/game/systems/hunterSocialStandingV1.ts'
+      - 'public/game/assets/life-paths-v3/**'
+      - 'public/game/childhood/v2/**'
+      - 'public/game/childhood/v3/**'
+      - 'tests/*life*'
+      - 'tests/*native*v3*'
+      - 'tests/childhood-chapters-v3.test.mjs'
+      - 'tests/birth-clans-v2.test.mjs'
+      - 'tests/apprentice-mentorship-v2.test.mjs'
+      - 'tests/bad-blood-predation-v2.test.mjs'
+      - 'tests/nursery-*.test.mjs'
+      - 'tests/save-social-reconciliation.test.mjs'
+      - 'tests/campaign-slots.test.mjs'
+      - 'tests/justice.test.mjs'
+      - 'tests/hunter-social-standing-v1.test.mjs'
+      - 'tests/helpers/**'
+      - 'scripts/verify-life-paths-v3-assets.mjs'
+      - 'package.json'
+      - 'package-lock.json'
+      - '.github/workflows/life-paths-v3.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+defaults:
+  run:
+    shell: bash
+concurrency:
+  group: life-paths-v3-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  qualification:
+    name: Native bodies, save transactions and chapter assets
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - name: Checkout the source graph and only the required runtime assets
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          # Source graph matches reserve-hunt-tactics. Large unrelated image,
+          # audio and video collections are not materialized for these tests.
+          sparse-checkout: |
+            /package.json
+            /package-lock.json
+            /app/
+            /content/the-pit/les-masques-brises/
+            /scripts/
+            /tests/
+            /types/
+            /desktop/
+            /db/
+            /drizzle/
+            /worker/
+            /drizzle.config.ts
+            /next-env.d.ts
+            /next.config.ts
+            /tsconfig.json
+            /proxy.ts
+            /vite.config.ts
+            /postcss.config.mjs
+            /eslint.config.mjs
+            /.openai/hosting.json
+            /build/sites-vite-plugin.ts
+            /dlc/prey-2022/tools/
+            /dlc/prey-2022/runtime/
+            /dlc/prey-2022/v0.6.0/src/
+            /dlc/prey-2022/v0.6.0/assets/icons/
+            /dlc/prey-2022/v0.6.0/JOUER_PREY_DLC_V0_6.html
+            /public/**/*.json
+            /public/game/assets/life-paths-v2/apprentices/
+            /public/game/childhood/v2/
+            /public/game/childhood/v3/
+      - name: Use Node 24 as declared by package.json
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+      - name: Install the locked dependency tree without package scripts
+        id: dependencies
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Check the complete TypeScript source graph
+        timeout-minutes: 6
+        env:
+          NODE_OPTIONS: --max-old-space-size=3072
+        run: npx tsc --noEmit --incremental false
+      - name: Run V3 native bodies, journals and chapter regressions
+        timeout-minutes: 12
+        env:
+          NODE_OPTIONS: --max-old-space-size=1536
+        run: |
+          mkdir -p outputs/life-paths-v3
+          for suite in childhood-chapters-v3 apprentice-native-v3 apprentice-native-hunt-v3 bad-blood-native-v3 bad-blood-native-canvas-v3; do
+            node --test --test-reporter=tap --test-concurrency=1 "tests/${suite}.test.mjs" 2>&1 | tee "outputs/life-paths-v3/${suite}.log"
+          done
+      - name: Run save ownership, controls and older companion paths
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
+        timeout-minutes: 12
+        run: |
+          node --experimental-strip-types --test --test-reporter=tap --test-concurrency=1 \
+            tests/hunt-opening-v78.test.mjs tests/game-client-active-hunt.test.mjs \
+            tests/life-activities-v2.test.mjs tests/companion-residence.test.mjs \
+            tests/planet-insertion.test.mjs \
+            2>&1 | tee outputs/life-paths-v3/regressions.log
+      - name: Verify and fully decode the six original clan grounds
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
+        env:
+          LIFE_PATHS_V3_ASSET_REPORT: outputs/life-paths-v3/assets.json
+        run: node scripts/verify-life-paths-v3-assets.mjs
+      - name: Preserve qualification results
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: life-paths-v3-qualification
+          path: outputs/life-paths-v3/
+          retention-days: 14
+          if-no-files-found: warn

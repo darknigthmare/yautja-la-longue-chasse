@@ -8,6 +8,9 @@ import { ACOLYTE_FORGED_BRACER_V24, ACOLYTE_BRACER_MAINTENANCE_V25,
   type AcolyteBracerClanV24, type AcolyteBracerV24 } from './companionBracerV24';
 import { isResidentHoundIdV147 } from './huntingHoundsV147';
 import { isAcolyteCandidateV1 } from './acolyteProfilesV1';
+import { NATIVE_APPRENTICES_V3, NATIVE_APPRENTICE_IDS_V3, isNativeApprenticeV3 } from './apprenticeNativeV3';
+import { apprenticeProfileV2 } from './apprenticeRosterV2';
+import { apprenticeDepartureGateV3 } from './apprenticeDepartureV3';
 import { isOriginalYautjaWardrobeEligibleV21, normalizeCompanionWardrobeStyleV21,
   companionWardrobeEqualV21, companionWardrobeForV21, type CompanionWardrobeRecordV21,
   type CompanionWardrobeStyleV21 } from './companionWardrobeV21';
@@ -46,6 +49,7 @@ import { spaceRescuePlayerPresenceR1EE } from './spaceRescuePresenceR1EE';
  * of the person. New contacts require a fresh, bound campaign hunt. */
 export const COMPANION_RESIDENCE_VERSION = 1 as const;
 export const COMPANION_PILOT_IDS = ['breche', 'eclisse', 'lance-fendue', 'opale', 'silex', 'rhazor', 'cadet-sable', 'cadet-cendre', 'serpent-vanguard', 'cinder-warden',
+  ...NATIVE_APPRENTICE_IDS_V3,
   'avp-scar-memory', 'avp-celtic-memory', 'avp-chopper-memory', 'phg-exalted-guest', 'avp-dark-guest',
   'avp-scar-pre2004', 'avp-celtic-pre2004', 'avp-chopper-pre2004',
   'pred-jungle-pre1987', 'pred2-city-pre1997', 'pred-jungle-memory', 'pred2-city-memory',
@@ -85,6 +89,9 @@ export const COMPANION_RESIDENCE_DEFINITIONS: readonly CompanionResidenceDefinit
     module: 'hunterAlcove', moduleLabel: 'Alcôve d’apprentissage', installationCost: 20, fieldReady: true },
   { id: 'cadet-cendre', name: 'Vrakh-Sen · Cadet des cendres', role: 'Acolyte Yautja original · garde novice', source: 'pilot',
     module: 'hunterAlcove', moduleLabel: 'Alcôve d’apprentissage', installationCost: 20, fieldReady: true },
+  ...NATIVE_APPRENTICES_V3.map(profile => ({ id: profile.id, name: profile.name, role: profile.role,
+    source: 'pilot' as const, module: 'hunterAlcove' as const, moduleLabel: 'Alcôve d’apprentissage supervisé',
+    installationCost: 20, fieldReady: true })),
   ...RARE_HUNT_COMPANIONS_V1.map(profile => ({
     id: profile.id, name: profile.name, role: profile.role, source: 'pilot' as const,
     module: 'hunterAlcove' as const, moduleLabel: 'Alcôve de champion rare',
@@ -120,6 +127,36 @@ export interface CompanionRecruitmentDefinition {
 /** Authored secondary agreements, distinct from the eight main hunt objectives
  * and from canonical movie events. Finishing a hunt alone recruits nobody. */
 export const COMPANION_RECRUITMENT: readonly CompanionRecruitmentDefinition[] = [
+  ...NATIVE_APPRENTICES_V3.map(({ id, name }): CompanionRecruitmentDefinition => {
+    const profile = apprenticeProfileV2(id)!;
+    return { id, rumour: `${name} prépare sa première sortie supervisée`, missionId: profile.missionId,
+      world: profile.origin + ' · ' + profile.clan, minimumScans: 1, minimumScore: 40,
+      briefing: `Les trois enseignements de ${name} sont consignés. Avant de l’embarquer, reconnais de nouveau sa route de chasse. Il reste au camp pendant cette reconnaissance ; vous préparerez ensuite son rôle, son équipement et votre retour.`,
+      consent: `${name} accepte une sortie sous ton encadrement tant que votre accord de mentorat reste actif. Son propre rite Blooded n’a pas encore été gagné. Prépare une alcôve sur la coque choisie ; aucune place n’est créée par cet accord.`,
+      steps: [
+        { id: 'field-role', title: profile.chapters[0], description: `${name} connaît l’exercice du camp. Pour la vraie chasse, quel rôle lui proposes-tu ?`,
+          personalRoom: 'training-arena', clanRoom: 'entrainement', choices: [
+            { id: 'supervised-role', label: `Travailler sa spécialité : ${profile.specialty.toLowerCase()}, sous tes signaux`, accepted: true,
+              response: `Le rôle est convenu avec ${name}. Il faudra encore lui transmettre les signaux sur place et observer ce qu’il accomplit.` },
+            { id: 'claim-rite', label: 'Lui attribuer Blooded avant même de partir', accepted: false,
+              response: `${name} n’a pas encore accompli son épreuve personnelle. Un ordre au camp ne peut pas lui attribuer cette prise.` },
+          ] },
+        { id: 'field-kit', title: profile.chapters[1], description: `Prépare avec ${name} les lames de poignet, le combistick et les outils déjà prévus pour sa sortie.`,
+          personalRoom: 'wall-armory', clanRoom: 'armurerie', choices: [
+            { id: 'recorded-kit', label: 'Garder son équipement personnel et convenir de sa portée', accepted: true,
+              response: `L’équipement de ${name} reste le sien. Vous retenez les passages où il pourra s’en servir sans frapper à travers un partenaire.` },
+            { id: 'borrowed-glory', label: 'Lui promettre les armes et trophées d’un héros', accepted: false,
+              response: 'Aucune arme absente ni prise étrangère ne fait partie de cet accord.' },
+          ] },
+        { id: 'field-return', title: profile.chapters[2], description: `Avant l’embarquement, ${name} attend que vous fixiez un signal de retour et la conduite à tenir en cas de blessure.`,
+          personalRoom: 'medical-bay', clanRoom: 'soins', choices: [
+            { id: 'return-together', label: 'Préparer le rappel, l’extraction et les soins nécessaires', accepted: true,
+              response: 'Le plan de retour est convenu. La chasse devra encore établir qui est revenu, dans quel état et ce qui a réellement été accompli.' },
+            { id: 'ignore-wound', label: 'Exiger de continuer quelle que soit sa blessure', accepted: false,
+              response: 'Cet engagement supervisé exige un chemin de retour. La convalescence et un éventuel rapatriement resteront à accomplir.' },
+          ] },
+      ] };
+  }),
   { id: 'breche', rumour: 'Un appel près d’un ancien chenil', missionId: 'jungle-vey', world: 'Oseris-IV', minimumScans: 1, minimumScore: 40,
     briefing: 'Le gardien du chenil veut revoir la piste avant de confier Brèche à un autre chasseur. Retourne dans la canopée et rapporte tes observations. Au port, il te demandera comment tu comptes approcher le chien et le rappeler.',
     consent: 'Le gardien accepte de te confier Brèche. Le chien reste au refuge avec lui tant que son habitat n’est pas prêt.',
@@ -617,7 +654,7 @@ export function inspectCompanionResidence(raw: unknown, ownerCreatedAt: string):
 
 export type CompanionCampaign = Pick<SaveGame, 'createdAt' | 'prologue' | 'missionProgress' | 'profile' | 'justice' | 'expeditionRoster' |
   'clanShipOperations' | 'clanShipDocking' | 'planetArrival' | 'companionResidence' | 'houndsV147' | 'warpEpochsV165' | 'spaceRoutesV159'> &
-  Partial<Pick<SaveGame,'inventory'>>;
+  Partial<Pick<SaveGame,'inventory' | 'apprenticeMentorshipV2' | 'tribunalV147' | 'lifePathsV1' | 'hardcoreV155' | 'blackGodV162'>>;
 
 function companionReservedForRescue(save: CompanionCampaign, id: string): boolean {
   return activeSpaceRescuePresenceR1EF(save)?.crewIds.some(crewId => crewId === id) ?? false;
@@ -641,7 +678,7 @@ export function expeditionCrewMatchesCabins(save: CompanionCampaign): boolean {
   return !!residence && fieldCrew.every(entry => {
     const id = entry.id;
     if (!isExpeditionCrewId(id)) return false;
-    const agreed = id === 'lance-fendue' || isAcolyteCandidateV1(id) || isRareHuntCompanionV1(id) || isKnownYoungBloodV1(id) || isHistoricalYoungBloodV1(id)
+    const agreed = id === 'lance-fendue' || isAcolyteCandidateV1(id) || isNativeApprenticeV3(id) || isRareHuntCompanionV1(id) || isKnownYoungBloodV1(id) || isHistoricalYoungBloodV1(id)
       ? residence.contacts.some(contact => contact.id === id && contact.stage === 'recruited')
       : clan?.recruitedNpcIds.includes(id);
     const member = residence.members.find(member => member.id === id);
@@ -660,9 +697,10 @@ export function registerInstalledExpeditionCrew(save: CompanionCampaign, id: Com
   if (isRareHuntCompanionV1(id) && rareHuntCompanionGateV1(save, id)) return null;
   if (isKnownYoungBloodV1(id) && knownYoungBloodGateV1(save, id)) return null;
   if (isHistoricalYoungBloodV1(id) && historicalYoungBloodGateV1(save, id)) return null;
+  if (isNativeApprenticeV3(id) && apprenticeDepartureGateV3(save, id)) return null;
   const owner = save.createdAt;
   const old = inspectExpeditionRoster(save.expeditionRoster, owner);
-  const agreed = id === 'lance-fendue' || isAcolyteCandidateV1(id) || isRareHuntCompanionV1(id) || isKnownYoungBloodV1(id) || isHistoricalYoungBloodV1(id)
+  const agreed = id === 'lance-fendue' || isAcolyteCandidateV1(id) || isNativeApprenticeV3(id) || isRareHuntCompanionV1(id) || isKnownYoungBloodV1(id) || isHistoricalYoungBloodV1(id)
     ? !!residence && evaluateCompanionResidenceCampaign(residence, save).allowed && companionHasRecruitment(save, id)
     : clan?.recruitedNpcIds.includes(id);
   if (!agreed || !member?.installation || member.assignment?.kind !== 'personal' ||
@@ -674,6 +712,9 @@ export function registerInstalledExpeditionCrew(save: CompanionCampaign, id: Com
 /** A departure and its briefing offer the same availability for each place. */
 export function expeditionBoardingIssue(save: CompanionCampaign, id: ExpeditionMemberId, shipId: ShipId,
   binding?: Pick<CompanionMissionBinding, 'missionId' | 'encounterRun'>): string | null {
+  if (isNativeApprenticeV3(id)) {
+    const gate = apprenticeDepartureGateV3(save, id); if (gate) return gate;
+  }
   if (companionReservedForRescue(save, id)) return 'Cet allié est réservé à la sortie de secours. Attends le retour du cotre.';
   const partner = inspectExpeditionRoster(save.expeditionRoster, save.createdAt).state?.members.find(entry => entry.id === id);
   if (!partner || partner.assignedShipId !== shipId) return 'Affectation à cette coque requise.';
@@ -1314,6 +1355,7 @@ export function actCompanionResidence(action: CompanionResidenceAction, context:
     for (const definition of COMPANION_RECRUITMENT) {
       const progress = save.missionProgress[definition.missionId];
       if (progress?.status !== 'completed' || state.contacts.some(contact => contact.id === definition.id) ||
+        (isNativeApprenticeV3(definition.id) && apprenticeDepartureGateV3(save, definition.id)) ||
         (isRareHuntCompanionV1(definition.id) && rareHuntCompanionGateV1(save, definition.id)) ||
         (isKnownYoungBloodV1(definition.id) && knownYoungBloodGateV1(save, definition.id)) ||
         (isHistoricalYoungBloodV1(definition.id) && historicalYoungBloodGateV1(save, definition.id))) continue;
@@ -1325,6 +1367,9 @@ export function actCompanionResidence(action: CompanionResidenceAction, context:
   if (action.type === 'accept-contact' || action.type === 'cancel-contact' || action.type === 'prepare-contact' || action.type === 'recruit') {
     const contact = next.contacts.find(entry => entry.id === action.id), definition = companionRecruitmentDefinition(action.id)!;
     if (!contact) return refuse('Ce contact n’a pas été découvert dans la campagne.');
+    if (action.type !== 'cancel-contact' && isNativeApprenticeV3(definition.id)) {
+      const locked = apprenticeDepartureGateV3(save, definition.id); if (locked) return refuse(locked);
+    }
     if ((action.type === 'accept-contact' || action.type === 'recruit') && isRareHuntCompanionV1(definition.id)) {
       const locked = rareHuntCompanionGateV1(save, definition.id);
       if (locked) return refuse(locked);

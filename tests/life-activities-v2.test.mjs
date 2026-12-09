@@ -12,6 +12,8 @@ const life = qa.load("app/game/systems/lifePathsV1.ts");
 const mentor = qa.load("app/game/systems/apprenticeMentorshipV2.ts");
 const roster = qa.load("app/game/systems/apprenticeRosterV2.ts");
 const predation = qa.load("app/game/systems/badBloodPredationV2.ts");
+const nativePredation = qa.load("app/game/systems/badBloodNativeV3.ts");
+const nativeChecksum = qa.load("app/game/systems/activeHuntSave.ts").activeHuntSnapshotChecksum;
 const social = qa.load("app/game/systems/hunterSocialStandingV1.ts");
 const data = qa.load("app/game/data.ts");
 const leader = qa.load("app/game/systems/clanLeaderV212.ts");
@@ -236,7 +238,7 @@ assert.ok(captureChange, "The actual capture-ledger change detector is present")
 const callbackHarness = await transform(`
 ${captureChange.getText(clientTree)}
 export function mount(initial, api, storage, key) {
-  const { activeLifeActivityV2, actBadBloodPredationV2, actLifePathV1, actApprenticeMentorshipV2, confirmedMainlineYearV1, retainUnchangedSaveReferencesV276 } = api;
+  const { activeLifeActivityV2, actBadBloodNativeV3, actBadBloodPredationV2, actLifePathV1, actApprenticeMentorshipV2, confirmedMainlineYearV1, retainUnchangedSaveReferencesV276 } = api;
   const saveRef = { current: initial }, sessionAliveRef = { current: true };
   const pendingTrophyCommitRef = { current: null }, pendingTerminalRunRef = { current: null };
   const activeHuntSessionRef = { current: null }, pendingTemporalRouteRefV1 = { current: null }, pendingTemporalProgressionRefV1 = { current: null };
@@ -264,14 +266,15 @@ export function mount(initial, api, storage, key) {
   const onLifePathActionV1 = ${clientInitializer("onLifePathActionV1", true)};
   const onApprenticeActionV2 = ${clientInitializer("onApprenticeActionV2", true)};
   const onBadBloodPredationCommandV2 = ${clientInitializer("onBadBloodPredationCommandV2", true)};
-  return { act: onBadBloodPredationCommandV2, career: onLifePathActionV1, teaching: onApprenticeActionV2,
+  const onBadBloodNativeCommandV3 = ${clientInitializer("onBadBloodNativeCommandV3", true)};
+  return { native: onBadBloodNativeCommandV3, act: onBadBloodPredationCommandV2, career: onLifePathActionV1, teaching: onApprenticeActionV2,
     social: persistSocialProgress, setSettings(value) { settingsOpen = value; },
     get captureWritePending() { return renderedCapturePending; }, get capturePendingUpdate() { return reserveCapturePendingUpdateRefV1.current; },
     get pendingSocialWrite() { return pendingSocialWriteRef.current; },
     get save() { return saveRef.current; }, get rendered() { return rendered; }, get failure() { return failure; }, get toast() { return toast; } };
 }`, { loader: "ts", format: "esm", target: "es2022" });
 const { mount: mountPredation } = await import(`data:text/javascript;base64,${Buffer.from(callbackHarness.code).toString("base64")}`);
-const callbackApi = { ...saves, ...activities, ...predation, ...life, ...mentor,
+const callbackApi = { ...saves, ...activities, ...predation, ...nativePredation, ...life, ...mentor,
   ...qa.load("app/game/systems/galacticChronologyV1.ts"), ...qa.load("app/game/systems/mimicrySaveReferencesV276.ts") };
 
 test("the actual GameClient predation callback acknowledges an uncertain crime once and rejects a different stale field gesture", () => {
@@ -367,4 +370,41 @@ test("an unconfirmed played capture refuses all three life activities without co
     assert.equal(component.act({ type: "withdraw", expectedRevision: component.save.badBloodPredationV2.revision }).ok, true);
     assert.deepEqual(c.restored(), component.save);
   }
+});
+
+
+test("the actual GameClient native callback reconciles the same uncertain first hit exactly once", () => {
+  const key = "native-predation-client-v3", values = new Map(), faults = { readback: false, nextRead: false };
+  let writes = 0;
+  const storage = {
+    getItem(name) { if (name === key && faults.nextRead) { faults.nextRead = false; throw Error("uncertain native acknowledgement"); } return values.get(name) ?? null; },
+    setItem(name, value) { values.set(name, value); if (name === key) { writes++; if (faults.readback) { faults.readback = false; faults.nextRead = true; } } },
+    removeItem(name) { values.delete(name); },
+  };
+  const initial = saves.writeSaveWithStatus(adult(), storage, key); assert.equal(initial.persisted, true);
+  const client = mountPredation(initial.save, callbackApi, storage, key);
+  const start = { type: "start", targetId: "NBP-01", expectedRevision: 0 };
+  client.setSettings(true); assert.equal(client.native(start), false); client.setSettings(false);
+  assert.equal(client.native(start), true);
+  const before = client.save, run = before.badBloodNativeV3.active;
+  // Callback-boundary persistence fixture. Full native body/terrain snapshots
+  // are separately exercised by bad-blood-native-canvas-v3.test.mjs.
+  const checkpoint = { customLevelV1: run.levelBinding, elapsed: 1, phase: "target",
+    badBloodNativeV3: { runId: run.runId, targetId: run.targetId, consent: true, assault: true, killed: false },
+    boss: { id: "mission-boss", health: run.maxHealth - 25, maxHealth: run.maxHealth, alive: true },
+    player: { health: 100, maxHealth: 100, x: 160, y: 508, width: 72, height: 116 } };
+  const attack = { type: "strike", expectedRevision: before.badBloodNativeV3.revision, runId: run.runId,
+    strike: { targetId: run.targetId, enemyId: "mission-boss", attacker: "player", healthBefore: run.maxHealth,
+      healthAfter: run.maxHealth - 25, maxHealth: run.maxHealth, elapsed: 1, consent: true },
+    persistence: { snapshot: { version: 1, nextCheckpointIndex: 0, checksum: nativeChecksum(JSON.stringify(checkpoint)), checkpoint }, retryCheckpoint: null, elapsed: 1 } };
+  faults.readback = true; assert.equal(client.native(attack), false);
+  assert.equal(client.save, before); assert.equal(client.rendered, before);
+  assert.equal(client.failure, "write-failed");
+  const committedBytes = values.get(key), committedWrites = writes;
+  assert.equal(JSON.parse(committedBytes).justice.declaration, "bad-blood");
+  assert.equal(client.native(attack), true);
+  assert.equal(values.get(key), committedBytes); assert.equal(writes, committedWrites);
+  assert.equal(client.save.profile.honor, before.profile.honor - nativePredation.NATIVE_PREDATION_ASSAULT_LOSS_V3);
+  assert.equal(client.save.justice.incidents.filter(item => item.id === "predation-native01").length, 1);
+  assert.equal(client.native(attack), false, "a stale acknowledged strike cannot be charged twice");
 });

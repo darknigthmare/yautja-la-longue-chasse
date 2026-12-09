@@ -56,7 +56,7 @@ export interface BadBloodPredationStateV2 {
   version: 2; ownerCreatedAt: string; revision: number; encounters: PredationEncounterV2[];
   active: PredationEncounterV2 | null; peacefulWithdrawals: number; lastCommand: BadBloodPredationCommandV2;
 }
-type PredationSourceV2 = SaveGame & { badBloodPredationV2?: BadBloodPredationStateV2 | null; apprenticeMentorshipV2?: { active?: unknown } | null };
+type PredationSourceV2 = SaveGame & { badBloodPredationV2?: BadBloodPredationStateV2 | null; apprenticeMentorshipV2?: { active?: unknown } | null; badBloodNativeV3?: { active?: unknown } | null };
 export type BadBloodPredationResultV2 = { ok: true; save: SaveGame; message: string } | { ok: false; message: string };
 const pointEquals = (a: Point, b: Point) => a.x === b.x && a.y === b.y;
 const distance = (a: Point, b: Point) => Math.abs(a.x - b.x) + Math.abs(a.y - b.y);
@@ -205,7 +205,7 @@ function startReason(save: PredationSourceV2, state: BadBloodPredationStateV2 | 
   if (normalizeJusticeProgress(save.justice).detention) return "Résous d’abord la détention en cours.";
   const rank = save.prologue ? getChronicleRank(save.prologue.chronicle) : save.profile.acquiredRankIdV166 ?? save.profile.rankId;
   if (!chronicleRankAtLeast(rank, "blooded")) return "Le rite Blooded doit être reconnu avant une sortie autonome.";
-  if (save.lifePathsV1?.active || save.apprenticeMentorshipV2?.active || save.spaceRoutesV159?.trip || save.planetArrivalRun || save.reserveHuntV1?.active || save.companionResidence?.members.some(member => member.deployment)) return "Termine la sortie, l’accompagnement ou le voyage engagé avant cette approche solitaire.";
+  if (save.lifePathsV1?.active || save.apprenticeMentorshipV2?.active || save.badBloodNativeV3?.active || save.spaceRoutesV159?.trip || save.planetArrivalRun || save.reserveHuntV1?.active || save.companionResidence?.members.some(member => member.deployment)) return "Termine la sortie, l’accompagnement ou le voyage engagé avant cette approche solitaire.";
   return null;
 }
 export function getBadBloodPredationViewV2(rawSave: SaveGame) {

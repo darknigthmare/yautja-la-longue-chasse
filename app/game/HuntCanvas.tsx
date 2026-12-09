@@ -1,4 +1,8 @@
 "use client";
+import { createBadBloodNativeHuntV3, nativePredationAppearanceV3, nativePredationTargetV3,
+  type NativePredationTargetIdV3, type NativePredationStrikeV3, type NativePredationPersistenceV3,
+  type NativePredationResultV3 } from "./systems/badBloodNativeV3";
+
 import { normalizePlayerRecoverySpeedV1, playerRecoveryVelocityV1 } from "./systems/playerProstheticsV1";
 import { MISSION_BY_ID } from "./data";
 import { isPlayerAnatomicalTraumaV1, normalizePlayerInjuryModeV1, observePlayerAnatomicalTraumaV1,
@@ -556,7 +560,15 @@ import type {
 // Public contract
 // ---------------------------------------------------------------------------
 
+interface NativePredationConfigV3 { runId: string; targetId: NativePredationTargetIdV3; consent: boolean }
+interface NativePredationMarkerV3 extends NativePredationConfigV3 { assault: boolean; killed: boolean; extracted?: boolean }
 interface HuntCanvasProps {
+  /** Original adult encounter. The host owns its causal journal and judicial consequences. */
+  nativePredationV3?: NativePredationConfigV3;
+  onNativePredationStrikeV3?(strike: NativePredationStrikeV3, persistence: NativePredationPersistenceV3): boolean;
+  onNativePredationCheckpointV3?(persistence: NativePredationPersistenceV3): boolean;
+  onNativePredationFinishV3?(result: NativePredationResultV3, persistence: NativePredationPersistenceV3): boolean;
+
   /** Frozen campaign recovery; standard injuries never remove essential actions. */
   playerRecoverySpeedV1?: number;
   /** Opted-in consequences, frozen with the same campaign departure. */
@@ -935,6 +947,7 @@ interface GearSlotSnapshot {
 }
 
 interface MissionCheckpointPayload {
+  badBloodNativeV3?: NativePredationMarkerV3;
   reserveCaptureV2?: HuntCaptureRuntimeV2;
   playerAnatomicalTraumaV1?: PlayerAnatomicalTraumaV1;
   /** Written only on a hosted custom level; binds the archive to that terrain. */
@@ -1175,6 +1188,7 @@ function toggleHunterMask(state: GameState, appearance: HunterAppearance): void 
 }
 
 interface AssetBank {
+  nativePredationV3?: { appearance: HunterAppearance; loadout: Loadout; assets: AssetBank };
   authoredSpritesV1?: HuntAuthoredImageBankV1;
   huntSupportV1?: HuntSupportAssetBankV1;
   huntEffectsV209: HuntEffectSheetsV209;
@@ -1277,6 +1291,8 @@ interface InputHub {
 }
 
 interface GameState {
+  badBloodNativeV3?: NativePredationMarkerV3;
+  nativePredationBlockedV3?: boolean;
   authoredRuntimeV1?: HuntAuthoredRuntimeV1;
   authoredMemoryExitRequestedV1?: boolean;
   playerInjuryModeV1: PlayerInjuryModeV1;
@@ -1477,6 +1493,8 @@ function canReadHuntHeritageFieldV152(state: GameState, marker: HeritageFieldMar
 type CompanionMeleeReadoutV27 = Pick<ReturnType<typeof evaluateCompanionMeleeV27>, 'reason' | 'cooldownSeconds'>;
 
 interface UiSnapshot {
+  nativePredationBlockedV3?: boolean;
+  nativePredationV3?: NativePredationMarkerV3;
   authoredV1?: {
     missionKey: string; objectiveId: string | null; completedIds: string[];
     sites: { id: string; x: number; y: number; radius: number; action: string; complete: boolean; available: boolean }[];
@@ -3084,6 +3102,114 @@ function cloneArsenalRuntime(
   };
 }
 
+interface NativePredationRuntimeV3 {
+  strike: NonNullable<HuntCanvasProps["onNativePredationStrikeV3"]>;
+  checkpoint: NonNullable<HuntCanvasProps["onNativePredationCheckpointV3"]>;
+  finish: NonNullable<HuntCanvasProps["onNativePredationFinishV3"]>;
+  pending: (() => boolean) | null;
+  finished: boolean;
+}
+const nativePredationRuntimeV3 = new WeakMap<GameState, NativePredationRuntimeV3>();
+function configureNativePredationV3(state: GameState, config: NativePredationConfigV3, difficulty: DifficultyId): void {
+  const hunt = createBadBloodNativeHuntV3(config.targetId);
+  if (!hunt || hunt.errors.length || state.customLevel?.id !== hunt.level.id || !config.runId)
+    throw new TypeError("Native encounter identity does not match its level");
+  state.badBloodNativeV3 = { ...config, assault: false, killed: false };
+  state.enemies = []; state.ecologyDeck = []; state.scanNodes = []; state.recoveryNodes = []; state.purgeConsoleNodes = [];
+  state.phase = "target"; state.lastCheckpoint = null; state.nextCheckpointIndex = 0;
+  state.boss.active = true; state.boss.kind = "yautja"; state.boss.archetype = `native-${config.targetId}`;
+  state.boss.damage = hunt.target.damage * DIFFICULTY_BY_ID[difficulty].enemyDamageMultiplier;
+  state.boss.patrolLeft = state.world.bossArena.x + 40;
+  state.boss.patrolRight = state.world.bossArena.x + state.world.bossArena.width - state.boss.width - 40;
+  state.bossVulnerabilityMultiplier = 1; state.bossThermalVisibility = 1; state.energyWeaponsLocked = false;
+  state.aiBrains[state.boss.id] = createAiBrain(state.boss.id, "yautja");
+  if (state.bossMechanics.missionId === "volcano-bad-blood") {
+    state.bossMechanics.purgeResolved = true; state.bossMechanics.purgeSeconds = null;
+  }
+  state.message = "Le passage reste ouvert. Rejoins la sortie ; cette personne ne te défie pas."; state.messageTimer = 7;
+}
+function nativePredationCheckpointMatchesV3(state: GameState, checkpoint: MissionCheckpointPayload): boolean {
+  const a = state.badBloodNativeV3, b = checkpoint.badBloodNativeV3;
+  return !a && !b || !!a && !!b && a.runId === b.runId && a.targetId === b.targetId &&
+    (!a.assault || b.assault) && (!a.killed || b.killed);
+}
+function nativePredationPayloadV3(state: GameState): NativePredationPersistenceV3 | null {
+  const snapshot = serializeActiveHuntCheckpoint(captureCheckpoint(state, "resume"), state.nextCheckpointIndex);
+  return snapshot ? { snapshot, retryCheckpoint: null, elapsed: state.elapsed } : null;
+}
+/** Capture the complete candidate once, before asking its owner to persist.
+ * Even serialization failure holds that candidate instead of advancing combat. */
+function nativePredationCandidateV3(state: GameState, write: (payload: NativePredationPersistenceV3) => boolean): () => boolean {
+  const checkpoint = captureCheckpoint(state, "resume"), index = state.nextCheckpointIndex, elapsed = state.elapsed;
+  let snapshot = serializeActiveHuntCheckpoint(checkpoint, index);
+  return () => {
+    snapshot ??= serializeActiveHuntCheckpoint(checkpoint, index);
+    return snapshot ? write({ snapshot, retryCheckpoint: null, elapsed }) : false;
+  };
+}
+function commitNativePredationV3(state: GameState, candidate: () => boolean): boolean {
+  const runtime = nativePredationRuntimeV3.get(state);
+  if (!runtime || runtime.pending) return false;
+  let accepted = false;
+  try { accepted = candidate(); } catch { accepted = false; }
+  if (accepted) return true;
+  runtime.pending = candidate; state.nativePredationBlockedV3 = true; state.paused = true;
+  announce(state, "Enregistrement non confirmé. La rencontre est figée ; réessaie ce même enregistrement.", 10, "tactical");
+  return false;
+}
+function retryNativePredationV3(state: GameState): boolean {
+  const runtime = nativePredationRuntimeV3.get(state);
+  if (!runtime?.pending) return !state.nativePredationBlockedV3;
+  let accepted = false;
+  try { accepted = runtime.pending(); } catch { accepted = false; }
+  if (!accepted) return false;
+  runtime.pending = null; state.nativePredationBlockedV3 = false;
+  // Stay paused until the player explicitly resumes. Terminal candidates leave the scene via the host.
+  state.paused = true; return true;
+}
+function checkpointNativePredationV3(state: GameState): boolean {
+  const runtime = nativePredationRuntimeV3.get(state);
+  if (!runtime || runtime.pending || runtime.finished) return false;
+  return commitNativePredationV3(state, nativePredationCandidateV3(state, payload => runtime.checkpoint(payload)));
+}
+function finishNativePredationV3(state: GameState, outcome: NativePredationResultV3["outcome"]): boolean {
+  const runtime = nativePredationRuntimeV3.get(state);
+  if (!runtime || runtime.pending || runtime.finished || !state.badBloodNativeV3) return false;
+  const result: NativePredationResultV3 = { outcome, elapsedSeconds: state.elapsed,
+    extracted: state.badBloodNativeV3.extracted === true, targetHealth: state.boss.health, playerHealth: state.player.health };
+  const candidate = nativePredationCandidateV3(state, payload => {
+    const accepted = runtime.finish(result, payload);
+    if (accepted) { runtime.finished = true; state.failureReported = true; }
+    return accepted;
+  });
+  state.paused = true;
+  return commitNativePredationV3(state, candidate);
+}
+function damageNativePredationV3(state: GameState, enemy: EnemyState, amount: number,
+  attacker: "player" | "hound" | ExpeditionMemberId): void {
+  const marker = state.badBloodNativeV3, runtime = nativePredationRuntimeV3.get(state);
+  if (!marker || !runtime || runtime.pending || runtime.finished || state.paused || !enemy.alive ||
+      attacker !== "player" || !Number.isFinite(amount) || amount <= 0) return;
+  if (!marker.consent) { announce(state, "Les armes restent retenues : aucune embuscade n’a été autorisée.", 3, "tactical"); return; }
+  const before = enemy.health, first = !marker.assault;
+  enemy.health = Math.max(0, enemy.health - amount); enemy.alive = enemy.health > 0;
+  marker.assault = true; marker.killed = !enemy.alive;
+  enemy.hitFlash = .12; state.lastBossHitAtV209 = state.elapsed;
+  if (!enemy.alive) {
+    enemy.telegraph = 0; enemy.pendingAttackId = null; enemy.deathAnimation = .85;
+    delete enemy.weaponBleed; delete enemy.weaponBurnV275;
+    state.kills += 1; state.bossDefeatedAt = state.elapsed;
+  }
+  if (first || !enemy.alive) {
+    const strike: NativePredationStrikeV3 = { targetId: marker.targetId, enemyId: "mission-boss", attacker: "player",
+      healthBefore: before, healthAfter: enemy.health, maxHealth: enemy.maxHealth, elapsed: state.elapsed, consent: true };
+    if (!commitNativePredationV3(state, nativePredationCandidateV3(state, payload => runtime.strike(strike, payload)))) return;
+  }
+  spawnGore(state, enemy, enemy.alive ? "hit" : "kill");
+  announce(state, enemy.alive ? nativePredationTargetV3(marker.targetId)!.response :
+    "La mort est enregistrée. Rejoins la sortie ; aucune reconnaissance de chasse n’est attribuée.", 5, "narrative");
+}
+
 function captureCheckpoint(
   state: GameState,
   mode: "retry" | "resume" = "retry",
@@ -3107,6 +3233,7 @@ function captureCheckpoint(
   }
   const houndMark = restoreHoundMarkV147(state.houndMarkV147, state.houndFieldV147, state.elapsed, state.enemies);
   return {
+    ...(state.badBloodNativeV3 ? { badBloodNativeV3: { ...state.badBloodNativeV3 } } : {}),
     ...(state.reserveCaptureV2 ? { reserveCaptureV2: structuredClone(state.reserveCaptureV2) } : {}),
     ...(state.supportLeaseV2 ? { supportLeaseV2: { ...state.supportLeaseV2 } } : {}),
     ...(state.fieldSupplyFlightV3 ? { fieldSupplyFlightV3: cloneFieldSupplyFlightV3(state.fieldSupplyFlightV3) } : {}),
@@ -3491,6 +3618,16 @@ function deserializeActiveHuntCheckpoint(
   }
 
   const checkpoint = snapshot.checkpoint;
+  const nativeMarker = checkpoint.badBloodNativeV3;
+  if (nativeMarker !== undefined) {
+    if (!isJsonObject(nativeMarker) || typeof nativeMarker.runId !== "string" ||
+        typeof nativeMarker.targetId !== "string" || typeof nativeMarker.consent !== "boolean" ||
+        typeof nativeMarker.assault !== "boolean" || typeof nativeMarker.killed !== "boolean" ||
+        nativeMarker.assault && !nativeMarker.consent || nativeMarker.killed && !nativeMarker.assault ||
+        !isJsonObject(checkpoint.boss) || checkpoint.boss.id !== "mission-boss" ||
+        nativeMarker.killed !== (checkpoint.boss.health === 0) ||
+        createBadBloodNativeHuntV3(nativeMarker.targetId)?.level.id !== customLevel?.id) return null;
+  } else if (customLevel?.id.startsWith("bad-blood-native-v3-")) return null;
   if (checkpoint.playerAnatomicalTraumaV1 !== undefined &&
     (!isJsonObject(checkpoint.bossMechanics) || typeof checkpoint.bossMechanics.missionId !== "string" ||
       !isPlayerAnatomicalTraumaV1(checkpoint.playerAnatomicalTraumaV1, checkpoint.bossMechanics.missionId) ||
@@ -3808,6 +3945,7 @@ export function isRestorableHuntArchive(snapshot: JsonObject, retryCheckpoint: J
 
 function persistencePayloadFor(state: GameState): HuntPersistencePayload | null {
   if (state.customLevel?.authoredScene) return null;
+  if (state.badBloodNativeV3) return nativePredationPayloadV3(state);
   if (state.phase === "dead" || state.phase === "finished") return null;
   const snapshot = serializeActiveHuntCheckpoint(
     captureCheckpoint(state, "resume"),
@@ -3831,6 +3969,8 @@ function restoreCheckpoint(
   checkpoint: MissionCheckpointPayload,
   mode: "retry" | "resume" = "retry",
 ): GameState {
+  if (!nativePredationCheckpointMatchesV3(state, checkpoint) || state.badBloodNativeV3 && mode === "retry")
+    return { ...state, paused: true, message: "Cette rencontre ne peut pas effacer un acte enregistré.", messageTimer: 8 };
   if ((state.reserveCaptureV2 !== undefined) !== (checkpoint.reserveCaptureV2 !== undefined) ||
       state.reserveCaptureV2 && (!normalizeHuntCaptureRuntimeV2(checkpoint.reserveCaptureV2, state.reserveCaptureV2.config) || mode === 'retry'))
     return { ...state, paused: true, message: "La prise de cette expédition ne correspond pas au point de reprise ; aucun individu n’a été remplacé.", messageTimer: 5 };
@@ -3963,6 +4103,7 @@ function restoreCheckpoint(
   const houndField = restoredHoundFieldV147(state, checkpoint, mode);
   const restoredGame: GameState = {
     ...state,
+    ...(checkpoint.badBloodNativeV3 ? { badBloodNativeV3: { ...checkpoint.badBloodNativeV3 } } : {}),
     reserveCaptureV2: checkpoint.reserveCaptureV2 ? normalizeHuntCaptureRuntimeV2(checkpoint.reserveCaptureV2, state.reserveCaptureV2?.config) ?? undefined : undefined,
     scoutTargetV4: undefined, scoutTargetPreviewsV4: undefined, scoutTargetPreviewAtV4: undefined,
     ...(checkpoint.supportLeaseV2 ? { supportLeaseV2: { ...checkpoint.supportLeaseV2 } } : {}),
@@ -4141,6 +4282,7 @@ function restoreCheckpoint(
 }
 
 function updateMissionCheckpoint(state: GameState): void {
+  if (state.badBloodNativeV3) return;
   if (state.boardingReturnV13) return;
   const checkpointX =
     state.checkpointPositions[state.nextCheckpointIndex];
@@ -4323,6 +4465,7 @@ function addHonor(
   value: number,
   kind: HonorEvent["kind"],
 ): void {
+  if (state.badBloodNativeV3) return;
   if (state.honorEvents.some((event) => event.id === id)) return;
   state.honorEvents.push({ id, label, value, kind });
   state.honor += value;
@@ -4467,6 +4610,9 @@ function currentObjective(
   state: GameState,
   mission: MissionDefinition,
 ): { title: string; detail: string; glyph: ObjectiveGlyphV202 | null } {
+  if (state.badBloodNativeV3) return { title: "Rejoindre la sortie du secteur", glyph: "extraire",
+    detail: state.badBloodNativeV3.assault ? "La transmission conserve tes actes. Atteins le seuil à droite et interagis." :
+      "Le chasseur te laisse traverser. Tu peux quitter le secteur sans l’attaquer." };
   const scanObjective = objectiveByKind(mission, "scan");
   const huntObjective = objectiveByKind(mission, "hunt");
   const recoverObjective = objectiveByKind(mission, "recover");
@@ -4773,6 +4919,8 @@ function snapshot(state: GameState, mission: MissionDefinition): UiSnapshot {
     enemyBrains: state.aiBrains, covers: companionCoversV27,
   };
   return {
+    nativePredationBlockedV3: state.nativePredationBlockedV3,
+    nativePredationV3: state.badBloodNativeV3,
     ...(state.customLevel?.authoredScene ? { authoredV1: {
       missionKey: state.customLevel.authoredScene.missionKey,
       objectiveId: state.customLevel.authoredScene.objectives.find(objective =>
@@ -6471,6 +6619,35 @@ function drawHuntCompanions(context: CanvasRenderingContext2D, state: GameState,
     }
     context.restore();
   }
+}
+
+const nativePredationRenderStateV3 = new WeakMap<GameState, GameState>();
+function drawNativePredationTargetV3(context: CanvasRenderingContext2D, state: GameState,
+  visual: AssetBank["nativePredationV3"], alpha: number, reducedMotion: boolean): void {
+  if (!visual) return;
+  const enemy = state.boss;
+  const player: PlayerState = { ...state.player, x: enemy.x, y: enemy.y, width: enemy.width, height: enemy.height,
+    health: enemy.health, maxHealth: enemy.maxHealth, previousY: enemy.y, velocityX: enemy.velocityX, velocityY: 0,
+    facing: enemy.facing, grounded: true, climbing: false, climbZoneId: null, canopySwing: null,
+    cloaked: false, maskOn: !!visual.appearance.biomaskId, aiming: false, medicompTreatment: undefined,
+    aimAngle: enemy.facing > 0 ? 0 : Math.PI, aimPoint: { x: enemy.x + enemy.facing * 120, y: enemy.y + 45 },
+    activeWeaponSlot: 0, gauntletOpen: 0, bladeExtension: state.badBloodNativeV3?.assault ? 1 : .15,
+    attackFlash: enemy.telegraph > 0 ? .15 : 0, melee: createHuntMeleeState(),
+    weaponCooldown: 0, weaponChargeSeconds: 0, dreadAngles: Array.from({ length: 8 }, () => 0),
+    dreadVelocities: Array.from({ length: 8 }, () => 0) };
+  const view = nativePredationRenderStateV3.get(state) ?? { ...state };
+  Object.assign(view, { ...state, player, projectiles: [], huntRites: { ...state.huntRites, operation: null },
+    fieldGadgetsV1: undefined, trophyExtracting: false, trophyExtraction: 0, trophyVictory: null, trophyCarried: false });
+  nativePredationRenderStateV3.set(state, view);
+  context.save();
+  if (!enemy.alive) {
+    const cx = enemy.x + enemy.width / 2;
+    context.translate(cx, enemy.y + enemy.height - 8); context.rotate(-Math.PI / 2);
+    context.translate(-cx, -enemy.y - enemy.height);
+  }
+  drawHunterLayered(context, view, visual.loadout, visual.appearance, visual.assets, alpha,
+    reducedMotion, undefined, { alive: enemy.alive });
+  context.restore();
 }
 
 /** Complete modular replacement, keeping the real equipped weapons and their existing combat transforms. */
@@ -8946,7 +9123,7 @@ function renderGame(
     ...state.enemies.filter(
       (enemy) => enemy.active && (enemy.alive || enemy.deathAnimation > 0 && !state.huntRites.corpses.some(c=>c.id===enemy.id)),
     ),
-    ...(state.boss.active && (state.boss.alive || state.boss.authoredActorIdV1 && state.boss.deathAnimation > 0) ? [state.boss] : []),
+    ...(state.boss.active && (state.boss.alive || state.badBloodNativeV3 || state.boss.authoredActorIdV1 && state.boss.deathAnimation > 0) ? [state.boss] : []),
     ...(state.reserveCaptureV2?.secure ? state.enemies.filter(enemy => !enemy.active && enemy.id === state.reserveCaptureV2!.config.actorId) : []),
   ];
   for (const enemy of visibleEnemies) {
@@ -8971,7 +9148,9 @@ function renderGame(
     const captureProfile = state.reserveCaptureV2?.config.actorId === enemy.id
       ? reserveCaptureDefinitionV2(state.reserveCaptureV2.config.profileSource, state.reserveCaptureV2.config.profileDefinitionId) : null;
     const skullStudy = state.customLevel?.skullAnalogueV6?.skullId;
-    if (authoredActor) {
+    if (state.badBloodNativeV3 && enemy.boss) {
+      drawNativePredationTargetV3(context, state, assets.nativePredationV3, alpha, reducedMotion);
+    } else if (authoredActor) {
       const sprite = authoredActorSpriteV1(authoredActor, enemy, state.elapsed);
       drawHuntAuthoredSpriteV1(context, sprite, assets.authoredSpritesV1?.[sprite.src], enemy.x + enemy.width / 2,
         enemy.y + enemy.height, enemy.height, enemy.facing, alpha * (enemy.alive ? 1 : clamp(enemy.deathAnimation / .85, 0, 1)));
@@ -10853,6 +11032,9 @@ function damageEnemy(
   struckHead?: HydraHead,
 ): void {
   if (!enemy.alive || !enemy.active) return;
+  if (state.badBloodNativeV3 && enemy.id === "mission-boss") {
+    damageNativePredationV3(state, enemy, amount, attacker); return;
+  }
   if (struckHead && enemy.boss && mission.id === "swamp-hydra" && !enemy.hydraHeads?.[struckHead]) return;
   const appliedAmount =
     amount * (enemy.boss ? state.bossVulnerabilityMultiplier : 1);
@@ -12220,6 +12402,16 @@ function interact(
   state: GameState,
   mission: MissionDefinition,
 ): void {
+  if (state.badBloodNativeV3) {
+    if (state.nativePredationBlockedV3 || state.paused || state.player.health <= 0) return;
+    if (Math.abs(state.player.x + state.player.width / 2 - state.world.extraction.x) <= 140 &&
+        Math.abs(state.player.y + state.player.height - state.world.extraction.y) <= 72 && state.player.grounded) {
+      state.badBloodNativeV3.extracted = true;
+      completeObjective(state, mission, objectiveByKind(mission, "extract")?.id);
+      finishNativePredationV3(state, "success");
+    } else announce(state, "La sortie est au bout du passage, à droite. Rejoins-la puis interagis.", 3, "routine");
+    return;
+  }
   if (state.customLevel?.authoredScene && state.phase !== 'extraction') {
     if (stepAuthoredHuntV1(state, mission, 0, 'interact')) return;
     const actor = state.customLevel.authoredScene.actors.find(actor => actor.disposition === 'neutral' &&
@@ -12462,7 +12654,7 @@ function updateObjectiveFlow(
   mission: MissionDefinition,
   difficulty: DifficultyId,
 ): void {
-  if (state.customLevel?.authoredScene) return;
+  if (state.badBloodNativeV3 || state.customLevel?.authoredScene) return;
   if (state.reserveCaptureV2) {
     state.boss.active = false;
     const actor = state.enemies.find(enemy => enemy.id === state.reserveCaptureV2!.config.actorId);
@@ -14792,6 +14984,20 @@ function updateBoss(
   delta: number,
 ): void {
   const boss = state.boss;
+  if (state.badBloodNativeV3) {
+    if (state.nativePredationBlockedV3) return;
+    if (state.badBloodNativeV3.assault) updateRegularEnemy(state, boss, mission, delta);
+    else {
+      boss.attackCooldown = 1.5; boss.telegraph = 0; boss.pendingAttackId = null;
+      boss.facing = boss.x > boss.patrolRight - 4 ? -1 : boss.x < boss.patrolLeft + 4 ? 1 : boss.facing;
+      boss.velocityX = boss.facing * boss.moveSpeed * .22;
+      const moved = resolvePlatformMotion({ ...boss, velocityY: 120 },
+        { x: boss.x + boss.velocityX * delta, y: boss.y + 120 * delta }, state.world.platforms, state.world.floorY);
+      boss.x = moved.x; boss.y = moved.y;
+      if (moved.hitWall) boss.facing = boss.facing === 1 ? -1 : 1;
+    }
+    return;
+  }
   if (boss.authoredActorIdV1) {
     updateAuthoredBossV1(state, mission, difficulty, delta);
     return;
@@ -17013,6 +17219,9 @@ function stepGame(
   trainingDoctrineV23?: Readonly<Partial<Record<ExpeditionMemberId, CadetDrillSpecialtyV23>>>,
   cooperationDamageBonusV23?: ReadonlyMap<ExpeditionMemberId, number>,
 ): void {
+  if (state.badBloodNativeV3 && (state.nativePredationBlockedV3 || nativePredationRuntimeV3.get(state)?.finished)) {
+    state.paused = true; input.pressed.clear(); return;
+  }
   state.fieldWorkAppearanceV270 = appearance;
   const lifecycle = boardingNativeHuntLifecycleV14.get(state);
   if (lifecycle && !state.boardingReturnV13 && lifecycle.key === null &&
@@ -17022,6 +17231,9 @@ function stepGame(
   }
   stepHuntSimulation(state, mission, loadout, inventory, appearance, difficulty, input, delta, finish,
     loyaltyPledgedIds, masteryCombatV22, trainingDoctrineV23, cooperationDamageBonusV23);
+  if (state.badBloodNativeV3 && state.player.health <= 0 && !state.nativePredationBlockedV3) {
+    finishNativePredationV3(state, "failed"); return;
+  }
   if (!lifecycle || state.boardingReturnV13 || lifecycle.finished) return;
   if (state.phase === "dead") {
     // Second Wind has already run in hurtPlayer. This encounter cannot be rewound to a living archive.
@@ -17150,6 +17362,7 @@ function stepHuntSimulation(
   state.arsenal = tickArsenalRuntime(state.arsenal, delta);
   updateRevealEffects(state);
   updateWeaponBleeding(state, mission, delta);
+  if (state.nativePredationBlockedV3) return;
 
   const terrainXBeforeV1 = state.player.x;
   const terrainGroundedBeforeV1 = state.player.grounded;
@@ -17254,7 +17467,9 @@ function stepHuntSimulation(
   state.playerUsedRangedWeapon = false;
   state.playerUsedEnergyWeapon = false;
   updateProjectiles(state, mission, delta);
+  if (state.nativePredationBlockedV3) return;
   updateLaserMines(state, mission, delta, previousMineTargets);
+  if (state.nativePredationBlockedV3) return;
   updateGoreParticles(state, delta);
   if(state.huntRites)updateHuntRitesV77(state, delta);
   updateFieldGadgetsV1(state);
@@ -17565,6 +17780,7 @@ function createEmptyHunterAssetBank(): AssetBank {
 // ---------------------------------------------------------------------------
 
 export default function HuntCanvas({
+  nativePredationV3, onNativePredationStrikeV3, onNativePredationCheckpointV3, onNativePredationFinishV3,
   playerRecoverySpeedV1 = 1,
   playerInjuryModeV1 = "standard",
   playerTraumaEnabledV1 = false,
@@ -17646,6 +17862,11 @@ export default function HuntCanvas({
   const [frozenPlayerInjuryModeV1] = useState(() => normalizePlayerInjuryModeV1(playerInjuryModeV1));
   const [frozenPlayerTraumaEnabledV1] = useState(() => playerTraumaEnabledV1 === true);
   const [frozenCustomLevel] = useState(() => customLevel ?? null);
+  const [frozenNativePredationV3] = useState(() => nativePredationV3 ? { ...nativePredationV3 } : null);
+  const nativePredationCallbacksRefV3 = useRef({ onNativePredationStrikeV3, onNativePredationCheckpointV3, onNativePredationFinishV3 });
+  useEffect(() => { nativePredationCallbacksRefV3.current = { onNativePredationStrikeV3, onNativePredationCheckpointV3, onNativePredationFinishV3 }; },
+    [onNativePredationStrikeV3, onNativePredationCheckpointV3, onNativePredationFinishV3]);
+  const retryNativePredationRefV3 = useRef<() => void>(() => undefined);
   const isAuthoredMemory = frozenCustomLevel?.authoredScene?.extractionMode === 'memory';
   const [frozenReserveCaptureV2] = useState(() => {
     if (!reserveCaptureV2) return undefined;
@@ -18025,6 +18246,7 @@ export default function HuntCanvas({
       frozenPlayerTraumaEnabledV1,
       frozenReserveCaptureV2,
     );
+    if (frozenNativePredationV3) configureNativePredationV3(game, frozenNativePredationV3, difficulty);
     game.nativeBoardingV13 = frozenNativeBoardingV13;
     game.mimicryAvailableClipIdsV275 = frozenMimicryClipIdsV275;
     game.mimicryProgramV275 = resolveMimicryProgramV276({ mode: "new", profile: frozenMimicryProfileV276,
@@ -18046,6 +18268,7 @@ export default function HuntCanvas({
         (frozenReserveCaptureV2 === undefined && saved.checkpoint.reserveCaptureV2 !== undefined) ||
         (saved.checkpoint.playerAnatomicalTraumaV1 !== undefined && (!game.playerTraumaEnabledV1 ||
           !isPlayerAnatomicalTraumaV1(saved.checkpoint.playerAnatomicalTraumaV1, mission.id, encounterRun, game.playerInjuryModeV1))) ||
+        ((game.badBloodNativeV3 || saved.checkpoint.badBloodNativeV3) && !nativePredationCheckpointMatchesV3(game, saved.checkpoint)) ||
         !huntSupportCheckpointMatchesV2(game, saved.checkpoint) ||
         !fieldSupplyCheckpointMatchesV3(game, saved.checkpoint) ||
         !houndTrackingCheckpointMatchesV4(game, saved.checkpoint) ||
@@ -18374,19 +18597,27 @@ export default function HuntCanvas({
     // Each original campaign companion owns its anatomy/armor bank. Sharing the
     // player's appearance would turn a save or equipment change into an identity swap.
     assets.insertionCompanions = {};
-    for (const member of game.insertion.companions) {
-      const base = expeditionMemberAppearance(member.id);
-      const look = acolyteBracerAppearanceV24(companionWardrobeAppearanceV21(base,
+    const nativeTargetLookV3 = game.badBloodNativeV3 ? nativePredationAppearanceV3(game.badBloodNativeV3.targetId) : null;
+    const nativeRigActorsV3: { member: HuntCompanion | null; appearance?: HunterAppearance }[] = [
+      ...game.insertion.companions.map(member => ({ member })),
+      ...(nativeTargetLookV3 ? [{ member: null, appearance: nativeTargetLookV3 }] : []),
+    ];
+    for (const actor of nativeRigActorsV3) {
+      const member = actor.member;
+      const base = member ? expeditionMemberAppearance(member.id) : actor.appearance!;
+      const look = member ? acolyteBracerAppearanceV24(companionWardrobeAppearanceV21(base,
         isOriginalYautjaWardrobeEligibleV21(member.id)
           ? companionWardrobeForV21({ wardrobesV21: frozenCompanionWardrobesV21 }, member.id) : null),
-        frozenCompanionBracersV24.find(record=>record.memberId===member.id));
-      const kit = expeditionMemberLoadout(member.id);
+        frozenCompanionBracersV24.find(record=>record.memberId===member.id)) : base;
+      const kit: Loadout = member ? expeditionMemberLoadout(member.id) : { ...loadout,
+        weaponIds: ["wristblades", "combistick"], gearIds: [] };
       const bank: AssetBank = { ...assets, insertionCompanions: undefined, hunterBodyFull: null, hunterCoveredHead: null, hunterMask: null, hunterDreads: null,
         hunterBodyParts: { ...assets.hunterBodyParts }, hunterNetParts: { ...assets.hunterNetParts },
         hunterArmor: { ...assets.hunterArmor }, hunterGauntlet: { base: null, lid: null },
         hunterPlasma: { ...assets.hunterPlasma }, hunterWristblades: { ...assets.hunterWristblades },
         hunterProducedArsenal: {}, hunterUserVariants: {}, hunterWeapons: { ...assets.hunterWeapons }, hunterGear: { ...assets.hunterGear } };
-      assets.insertionCompanions[member.id] = { appearance: look, loadout: kit, assets: bank };
+      if (member) assets.insertionCompanions[member.id] = { appearance: look, loadout: kit, assets: bank };
+      else assets.nativePredationV3 = { appearance: look, loadout: kit, assets: bank };
       queueProducedArsenalRuntime(look, kit, bank, queueImage);
       queueUserHunterVariantRuntime(look, bank, queueImage);
       queueCoveredHead(look, bank);
@@ -18714,6 +18945,14 @@ export default function HuntCanvas({
     Promise.all(loadTasks).then(() => {
       if (alive) {
         const missing = authoredSpritesV1.filter(sprite => !assets.authoredSpritesV1?.[sprite.src]).map(sprite => sprite.src);
+        const nativeVisualV3 = assets.nativePredationV3;
+        if (game.badBloodNativeV3 && nativeVisualV3) {
+          const { appearance: look, assets: bank } = nativeVisualV3;
+          for (const id of HUNTER_BODY_PART_IDS) if (!bank.hunterBodyParts[id])
+            missing.push(hunterBodyPartPath(look.bodyMorphId, id, look.headStyleId));
+          if (!bank.hunterDreads) missing.push(hunterDreadPath(look.dreadStyleId));
+          if (look.biomaskId && !bank.hunterMask) missing.push(hunterMaskRigPath(look.biomaskId));
+        }
         if (missing.length) {
           game.paused = true; assetsLoaded = false;
           setAuthoredAssetErrorsV1(missing);
@@ -18741,6 +18980,7 @@ export default function HuntCanvas({
     });
 
     const restart = () => {
+      if (game.badBloodNativeV3) return;
       if (frozenReserveCaptureV2) return;
       // V155: a Hardcore death is final; the retry and relay are never offered.
       if (hardcoreHunt && game.phase === "dead") return;
@@ -18868,6 +19108,13 @@ export default function HuntCanvas({
       });
     };
     attachNativeBoardingPersistenceV13();
+    if (game.badBloodNativeV3 && !invalidResume) nativePredationRuntimeV3.set(game, {
+      strike: (strike, payload) => nativePredationCallbacksRefV3.current.onNativePredationStrikeV3?.(strike, payload) === true,
+      checkpoint: payload => nativePredationCallbacksRefV3.current.onNativePredationCheckpointV3?.(payload) === true,
+      finish: (result, payload) => nativePredationCallbacksRefV3.current.onNativePredationFinishV3?.(result, payload) === true,
+      pending: null, finished: false,
+    });
+    retryNativePredationRefV3.current = () => { retryNativePredationV3(game); input.pressed.clear(); setUi(snapshot(game, mission)); };
     const publishNativeDecisionV13 = () => {
       const session = game.boardingReturnV13;
       if (session?.phase !== "decision" || nativeDecisionNotifiedV13) return;
@@ -18908,6 +19155,13 @@ export default function HuntCanvas({
     const emitPersistence = (
       handler: ((payload: HuntPersistencePayload) => void | boolean) | undefined,
     ) => {
+      if (game.badBloodNativeV3) {
+        if (!game.nativePredationBlockedV3 && !nativePredationRuntimeV3.get(game)?.finished)
+          checkpointNativePredationV3(game);
+        lastPersistedElapsed = game.elapsed;
+        lastObservedPaused = game.paused;
+        setUi(snapshot(game, mission)); return;
+      }
       emitExploration();
       if (game.boardingReturnV13 || boardingNativeHuntLifecycleV14.has(game)) {
         if (game.phase === "dead" || game.phase === "finished") return;
@@ -18940,6 +19194,7 @@ export default function HuntCanvas({
       emitPersistence(persistHuntRef.current);
     }
     togglePauseRef.current = () => {
+      if (game.nativePredationBlockedV3 || nativePredationRuntimeV3.get(game)?.finished) return;
       if (game.phase === "dead" || game.phase === "finished" || game.boardingCheckpointBlockedV13 || game.supportExitPromptV2 ||
           game.boardingReturnV13?.phase === "decision") return;
       input.pressed.clear();
@@ -18962,11 +19217,13 @@ export default function HuntCanvas({
       emitPersistence(persistHuntRef.current);
     };
     reportFailureRef.current = () => {
+      if (game.badBloodNativeV3) { finishNativePredationV3(game, "failed"); return; }
       if (game.failureReported) return;
       game.failureReported = true;
       finishRef.current(resultFor(game, mission, difficulty, "failed"));
     };
     requestAbortRef.current = () => {
+      if (game.badBloodNativeV3) { finishNativePredationV3(game, game.player.health <= 0 ? "failed" : "abandoned"); setUi(snapshot(game, mission)); return; }
       // V155: abandoning cannot turn a Hardcore death into an interrupted hunt.
       if (hardcoreHunt && game.phase === "dead") return;
       if (game.boardingCheckpointBlockedV13 || boardingNativeHuntLifecycleV14.has(game) && game.phase === "dead") return;
@@ -18986,6 +19243,7 @@ export default function HuntCanvas({
       );
     };
     requestRetreatRefV1.current = () => {
+      if (game.badBloodNativeV3) return;
       if (!game.paused || openingActive || game.supportExitPromptV2 || game.phase === "dead" || game.phase === "finished") return;
       if (game.customLevel?.authoredScene?.extractionMode === 'memory') {
         announce(game, 'Ce souvenir se clôt au seuil de sortie ; tu peux aussi abandonner le fragment.', 3.2);
@@ -19022,6 +19280,7 @@ export default function HuntCanvas({
       if (!intent) canvas.focus({ preventScroll: true });
     };
     requestSuspendRef.current = () => {
+      if (game.nativePredationBlockedV3) return;
       if (game.phase === "dead" || game.phase === "finished") return;
       input.pressed.clear();
       input.keyboardHeld.clear(); input.touchHeld.clear(); input.gamepadHeld.clear();
@@ -19307,6 +19566,7 @@ export default function HuntCanvas({
           input,
           fixedStep,
           (result) => {
+            if (game.badBloodNativeV3) { finishNativePredationV3(game, result.outcome); return; }
             // The owning boarding screen gets only verified local terrain
             // openings BEFORE it opens the return scene. No other hunt
             // receives this sidecar or an extra save payload.
@@ -19373,7 +19633,7 @@ export default function HuntCanvas({
       if (game.phase !== lastObservedPhase) {
         lastObservedPhase = game.phase;
         if (game.phase === "dead") {
-          if (!boardingNativeHuntLifecycleV14.has(game)) {
+          if (!game.badBloodNativeV3 && !boardingNativeHuntLifecycleV14.has(game)) {
           if ((game.supportLeaseV2 || game.fieldSupplyFlightV3) && !hardcoreHunt) {
             const retryPayload = supportRetryPayloadV2(game, insertionRetryCheckpointV2);
             if (retryPayload) persistHuntRef.current?.(retryPayload);
@@ -19733,6 +19993,9 @@ export default function HuntCanvas({
     <section
       ref={huntRootRef}
       className="screen hunt-screen"
+      data-native-predation-v3={ui.nativePredationV3?.targetId}
+      data-native-predation-assault={ui.nativePredationV3?.assault}
+      data-native-predation-killed={ui.nativePredationV3?.killed}
       data-hunt-host-paused={externallyPaused}
       data-gamepad-scene-v1={externallyPaused ? undefined : "hunt"}
       data-hunt-native-elapsed={ui.elapsed}
@@ -20123,7 +20386,18 @@ export default function HuntCanvas({
           </HuntViewportDialogV79>
         ) : null}
 
-        {!externallyPaused && !ui.supportExitPromptV2 && ui.paused && !missionOpeningOpen && ui.phase !== "dead" && ui.phase !== "finished" ? (
+        {ui.nativePredationBlockedV3 && <HuntViewportDialogV79>
+          <div className={presentationStyles.pauseBackdrop} style={viewportDialogStyle} data-hunt-dialog-backdrop>
+            <div role="dialog" aria-modal="true" aria-labelledby="native-predation-save-title" ref={huntDialogRef} tabIndex={-1} style={styles.modal}>
+              <h2 id="native-predation-save-title">Rencontre figée</h2>
+              <p>La sauvegarde n’a pas confirmé le dernier acte. Réessaie cet enregistrement pour poursuivre avec les mêmes conséquences.</p>
+              <button type="button" data-native-predation-retry-v3 style={styles.primaryButton}
+                onClick={() => retryNativePredationRefV3.current()}>Réessayer la sauvegarde</button>
+              <button type="button" style={styles.secondaryButton} onClick={() => window.location.reload()}>Relire la dernière sauvegarde confirmée</button>
+            </div>
+          </div>
+        </HuntViewportDialogV79>}
+        {!ui.nativePredationBlockedV3 && !externallyPaused && !ui.supportExitPromptV2 && ui.paused && !missionOpeningOpen && ui.phase !== "dead" && ui.phase !== "finished" ? (
           <HuntViewportDialogV79>
           <div className={presentationStyles.pauseBackdrop} style={viewportDialogStyle} data-hunt-dialog-backdrop>
             <div
@@ -20137,8 +20411,8 @@ export default function HuntCanvas({
               <span style={styles.modalKicker}>BIOMASK EN VEILLE</span>
               <h2 id="hunt-pause-title" style={styles.modalTitle}>Chasse en pause · Carte et sac</h2>
               <p style={styles.modalCopy}>
-                Les systèmes sont figés. Reprends quand tu es prêt à honorer le
-                rite.
+                {frozenNativePredationV3 ? "Le passage est figé. Reprends quand tu es prêt ; les actes enregistrés restent au dossier."
+                  : "Les systèmes sont figés. Reprends quand tu es prêt à honorer le rite."}
               </p>
               {ui.boardingCheckpointBlockedV13 && <p role="alert" style={styles.modalCopy}>
                 Le point de reprise n’a pas été enregistré. Réessaie la sauvegarde avant de reprendre l’abordage.
@@ -20175,7 +20449,7 @@ export default function HuntCanvas({
                 >
                   Suspendre et sauvegarder
                 </button>}
-                {!isShipBoardingHost && !isAuthoredMemory && <button
+                {!frozenNativePredationV3 && !isShipBoardingHost && !isAuthoredMemory && <button
                   type="button"
                   onClick={() => requestRetreatRefV1.current()}
                   style={styles.secondaryButton}
@@ -20239,7 +20513,7 @@ export default function HuntCanvas({
           </HuntViewportDialogV79>
         ) : null}
 
-        {!externallyPaused && !ui.supportExitPromptV2 && ui.phase === "dead" && !frozenNativeHuntV14 ? (
+        {!externallyPaused && !ui.supportExitPromptV2 && ui.phase === "dead" && !frozenNativeHuntV14 && !frozenNativePredationV3 ? (
           <div style={styles.modalBackdrop} data-hunt-dialog-backdrop>
             <div
               ref={huntDialogRef}
@@ -20597,7 +20871,7 @@ export default function HuntCanvas({
       </footer>
       </details>
 
-      {!externallyPaused && missionOpeningOpen && assetsReady ? (
+      {!externallyPaused && !ui.nativePredationBlockedV3 && missionOpeningOpen && assetsReady ? (
         <HuntViewportDialogV79>
         <div className={presentationStyles.openingBackdrop} style={viewportDialogStyle} data-hunt-dialog-backdrop data-mission-opening-v78>
           <div ref={huntDialogRef} className={presentationStyles.openingPanel}

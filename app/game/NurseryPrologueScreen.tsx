@@ -15,6 +15,9 @@ import { advanceNurseryFrame, createNurseryFrameAdapter, createNurseryPrologue, 
 import { nurseryOpeningCue } from "./systems/nurseryOpening";
 import { actBirthPreludeV1, birthProfileForPreludeV1, birthMovementBlockV2, enableBirthPreludeV1, replayBirthPreludeV1, type BirthCommandV1 } from "./systems/birthOriginsV1";
 import { drawBirthClanV2 } from "./birthClanRenderingV2";
+import { drawChildhoodChapterV3 } from './childhoodChapterRenderingV3';
+import { actChildhoodChaptersV3, childhoodActionBlockV3, childhoodBackdropSrcV3, childhoodCanReportV3, childhoodCommandAllowedV3, childhoodMoveBlockV3, childhoodSceneV3,
+  replayChildhoodChaptersV3, type ChildhoodCommandV3 } from './systems/childhoodChaptersV3';
 import type { HunterAppearance } from "./types";
 import type { OriginIdV151 } from "./systems/originsV151";
 import { NURSERY_COHORT_CHOICES, NURSERY_COHORT_STOPS, nurseryCohortInteraction } from "./systems/nurseryCohortV172";
@@ -66,7 +69,7 @@ const TOUCH_ACTIONS = [
 export default function NurseryPrologueScreen(props: NurseryPrologueScreenProps) {
   const [initial] = useState(() => enableBirthPreludeV1(enableNurseryOpening(enableNurseryCohort(enableNurseryContinuityV72(
     normalizeNurseryCheckpoint(props.checkpoint) ?? createNurseryPrologue({ readyMode: props.readyMode }),
-  ))), props.originId, props.appearance));
+  ))), props.originId, props.appearance, true));
   const adapterRef = useRef(createNurseryFrameAdapter(initial));
   const latestRef = useRef(props);
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -89,8 +92,11 @@ export default function NurseryPrologueScreen(props: NurseryPrologueScreenProps)
   const [birthProgress, setBirthProgress] = useState(initial.opening?.birthPreludeV1);
   const birthProfile = useMemo(() => birthProfileForPreludeV1(props.originId, props.trainingKey, birthProgress), [props.originId, props.trainingKey, birthProgress]);
   const [clanBackdrop, setClanBackdrop] = useState<HTMLImageElement | null>(null);
-  const birthVisualRef = useRef({ clan: '', x: 0, stamp: 0 });
+  const [chapterBackdrop, setChapterBackdrop] = useState<HTMLImageElement | null>(null);
+  const birthVisualRef = useRef({ clan: '', x: 0, stamp: 0, tick: 0 });
+  const childhoodVisualRef = useRef({ scene: '', x: 0, allyX: null as number | null, stamp: 0, tick: 0 });
   const clanImageSrc = birthProfile?.clan?.imageSrc;
+  const chapterImageSrc = birthProgress?.version === 2 && birthProgress.chaptersV3 ? childhoodBackdropSrcV3(birthProgress.identity.clanId) : undefined;
   const birthTrainingKey = birthProfile?.identity
     ? `${birthProfile.identity.body}-${birthProfile.identity.build}` as TrainingArchetypeKeyV214 : props.trainingKey;
   useEffect(() => {
@@ -102,8 +108,21 @@ export default function NurseryPrologueScreen(props: NurseryPrologueScreenProps)
     image.src = clanImageSrc;
     return () => { active = false; };
   }, [clanImageSrc]);
+  useEffect(() => {
+    if (!chapterImageSrc) return;
+    let active = true;
+    const image = new Image();
+    image.onload = () => { if (active && image.naturalWidth > 0) setChapterBackdrop(image); };
+    image.onerror = () => { if (active) setChapterBackdrop(null); };
+    image.src = chapterImageSrc;
+    return () => { active = false; };
+  }, [chapterImageSrc]);
   const birthView = birthProfile && birthProgress ? replayBirthPreludeV1(birthProfile, birthProgress) : null;
   const birthPending = !!birthProgress && !birthView?.continued && (phase === "loading" || phase === "prompt");
+  const childhoodProgress = birthProgress?.version === 2 ? birthProgress.chaptersV3 : undefined;
+  const childhoodView = birthProgress?.version === 2 && childhoodProgress ? replayChildhoodChaptersV3(birthProgress.identity, childhoodProgress) : null;
+  const childhoodPending = Boolean(birthView?.continued && childhoodView && childhoodView.phase !== 'complete' && phase === 'prompt');
+  const childhoodScene = birthProgress?.version === 2 && childhoodView ? childhoodSceneV3(birthProgress.identity, childhoodView) : null;
   const [cohortCheckpoint, setCohortCheckpoint] = useState(initial.cohortV172);
   const cohort = phase === "cohort" ? cohortCheckpoint : undefined;
   const [openingCue, setOpeningCue] = useState(() => initial.opening && nurseryOpeningCue(initial.opening));
@@ -147,6 +166,21 @@ export default function NurseryPrologueScreen(props: NurseryPrologueScreenProps)
     if (!saved) { setSaveError("Le geste n’a pas pu être enregistré. Ton dernier appui est conservé."); return; }
     adapterRef.current = createNurseryFrameAdapter(next); setBirthProgress(progress); setSaveError("");
     if (command === "continue") clearInput();
+    canvasRef.current?.focus();
+  }, [clearInput]);
+  const childhoodAct = useCallback((command: ChildhoodCommandV3) => {
+    if (pausedRef.current || latestRef.current.externallyPaused) return;
+    const state = adapterRef.current.state, birth = state.opening?.birthPreludeV1;
+    if (state.phase !== 'prompt' || birth?.version !== 2 || !birth.chaptersV3 || !state.opening) return;
+    const profile = birthProfileForPreludeV1(latestRef.current.originId, latestRef.current.trainingKey, birth);
+    if (!profile || !replayBirthPreludeV1(profile, birth)?.continued) return;
+    const chaptersV3 = actChildhoodChaptersV3(birth.identity, birth.chaptersV3, command); if (!chaptersV3) return;
+    const progress = { ...birth, chaptersV3 }, next = { ...state, opening: { ...state.opening, birthPreludeV1: progress } };
+    let saved = false;
+    try { saved = latestRef.current.onCheckpoint(next); } catch { /* The confirmed position and carried object remain authoritative. */ }
+    if (!saved) { setSaveError('Le geste n’a pas pu être enregistré. Ta position, la charge et ton partenaire restent au dernier point confirmé.'); return; }
+    adapterRef.current = createNurseryFrameAdapter(next); setBirthProgress(progress); setSaveError('');
+    if (command === 'continue' || command === 'begin') clearInput();
     canvasRef.current?.focus();
   }, [clearInput]);
   const pause = useCallback(() => {
@@ -236,7 +270,7 @@ export default function NurseryPrologueScreen(props: NurseryPrologueScreenProps)
     const canvas = canvasRef.current; const ctx = canvas?.getContext("2d");
     if (!canvas || !ctx) return;
     let frameId = 0, lastUi = 0, lastCheckpointTick = adapterRef.current.state.tick, previousPadPause = false, hadPad = false, padWasActive = false;
-    let birthMove = 0, birthConfirm = false, birthAlternate = false, birthWait = false;
+    let birthMove = 0, birthConfirm = false, birthAlternate = false, birthWait = false, chapterSignal = false;
     const render = (timestamp: number) => {
       let pad: Gamepad | null = null;
       try { pad = Array.from(navigator.getGamepads?.() ?? []).find(candidate => candidate?.connected && candidate.mapping === "standard") ?? null; } catch { /* Keyboard and touch remain available. */ }
@@ -246,8 +280,11 @@ export default function NurseryPrologueScreen(props: NurseryPrologueScreenProps)
       const currentBirthProfile = birthProfileForPreludeV1(latestRef.current.originId, latestRef.current.trainingKey, currentBirth);
       const currentBirthView = currentBirthProfile && currentBirth ? replayBirthPreludeV1(currentBirthProfile, currentBirth) : null;
       const birthBlocks = !!currentBirth && !currentBirthView?.continued && adapterRef.current.state.phase === "prompt";
+      const currentChildhoodView = currentBirth?.version === 2 && currentBirth.chaptersV3
+        ? replayChildhoodChaptersV3(currentBirth.identity, currentBirth.chaptersV3) : null;
+      const childhoodBlocks = Boolean(currentBirthView?.continued && currentChildhoodView && currentChildhoodView.phase !== 'complete' && adapterRef.current.state.phase === 'prompt');
       const sample = sampleNurseryControls(codesRef.current, touchRef.current, latestRef.current.bindings, pad,
-        adapterRef.current.state.phase === "prompt" && !birthBlocks && codesRef.current.size > 0);
+        adapterRef.current.state.phase === "prompt" && !birthBlocks && !childhoodBlocks && codesRef.current.size > 0);
       if (pad && !sample.neutral && !padWasActive) { void audioRef.current?.unlock(); void crowdRef.current?.unlock(); }
       padWasActive = Boolean(pad) && !sample.neutral;
       if (sample.pause && !previousPadPause) { if (pausedRef.current) resume(); else pause(); }
@@ -255,7 +292,20 @@ export default function NurseryPrologueScreen(props: NurseryPrologueScreenProps)
       const blocked = pausedRef.current || latestRef.current.externallyPaused === true;
       if (blocked) armedRef.current = false;
       else if (sample.neutral && releaseCodesRef.current.size === 0) armedRef.current = true;
-      if (birthBlocks && !blocked && armedRef.current && currentBirthView) {
+      if (childhoodBlocks && !blocked && armedRef.current && currentChildhoodView) {
+        const move = sample.actions.move ?? 0, confirm = !!sample.actions.confirm, alternate = !!sample.actions.blade,
+          wait = !!sample.actions.dodge, signal = !!sample.actions.pickup;
+        if (currentChildhoodView.phase === 'briefing') { if (confirm && !birthConfirm) childhoodAct('begin'); }
+        else if (currentChildhoodView.phase === 'debrief') { if (confirm && !birthConfirm) childhoodAct('continue'); }
+        else {
+          if (move && move !== birthMove) childhoodAct(move < 0 ? 'left' : 'right');
+          if (confirm && !birthConfirm) childhoodAct(currentChildhoodView.phase === 'return' ? 'report' : 'act');
+          if (alternate && !birthAlternate) childhoodAct('observe');
+          if (wait && !birthWait) childhoodAct('wait');
+          if (signal && !chapterSignal) childhoodAct('signal');
+        }
+        birthMove = move; birthConfirm = confirm; birthAlternate = alternate; birthWait = wait; chapterSignal = signal;
+      } else if (birthBlocks && !blocked && armedRef.current && currentBirthView) {
         const move = sample.actions.move ?? 0, confirm = !!sample.actions.confirm, alternate = !!sample.actions.blade, wait = !!sample.actions.dodge;
         if (currentBirthView.choice === null) {
           if (alternate && !birthAlternate) birthAct("choose-b");
@@ -269,23 +319,37 @@ export default function NurseryPrologueScreen(props: NurseryPrologueScreenProps)
           if (wait && !birthWait && currentBirthProfile?.clan) birthAct("wait");
         }
         birthMove = move; birthConfirm = confirm; birthAlternate = alternate; birthWait = wait;
-      } else { birthMove = 0; birthConfirm = false; birthAlternate = false; birthWait = false; }
-      const result = advanceNurseryFrame(adapterRef.current, armedRef.current && !birthBlocks ? sample.actions : {}, {
-        assetsReady: bank !== null, pageVisible: !document.hidden, paused: blocked || !armedRef.current || birthBlocks,
+      } else { birthMove = 0; birthConfirm = false; birthAlternate = false; birthWait = false; chapterSignal = false; }
+      const result = advanceNurseryFrame(adapterRef.current, armedRef.current && !birthBlocks && !childhoodBlocks ? sample.actions : {}, {
+        assetsReady: bank !== null, pageVisible: !document.hidden, paused: blocked || !armedRef.current || birthBlocks || childhoodBlocks,
         nextChapterReady: latestRef.current.nextChapterReady,
       }, timestamp);
       adapterRef.current = result.adapter;
       const presentation = getNurseryPresentation(result.state);
       const drawBirthView = currentBirthProfile && result.state.opening?.birthPreludeV1
         ? replayBirthPreludeV1(currentBirthProfile, result.state.opening.birthPreludeV1) : null;
-      if (birthBlocks && drawBirthView && currentBirthProfile) {
+      const drawBirth = result.state.opening?.birthPreludeV1;
+      const drawChildhoodView = drawBirth?.version === 2 && drawBirth.chaptersV3 ? replayChildhoodChaptersV3(drawBirth.identity, drawBirth.chaptersV3) : null;
+      if (childhoodBlocks && drawChildhoodView && drawBirth?.version === 2) {
+        const visual = childhoodVisualRef.current, scene = childhoodSceneV3(drawBirth.identity, drawChildhoodView);
+        if (visual.scene !== scene.id) { visual.scene = scene.id; visual.x = drawChildhoodView.x; visual.allyX = drawChildhoodView.allyX; visual.tick = 0; }
+        const delta = Math.min(50, Math.max(0, timestamp - visual.stamp)); visual.stamp = timestamp;
+        const walking = Math.abs(drawChildhoodView.x - visual.x) > .015;
+        const allyWalking = visual.allyX !== null && drawChildhoodView.allyX !== null && Math.abs(drawChildhoodView.allyX - visual.allyX) > .015;
+        if (!blocked) {
+          visual.tick += delta / 16.67;
+          visual.x = reducedMotion ? drawChildhoodView.x : visual.x + Math.sign(drawChildhoodView.x - visual.x) * Math.min(Math.abs(drawChildhoodView.x - visual.x), delta / 150);
+          if (drawChildhoodView.allyX !== null && visual.allyX !== null) visual.allyX = reducedMotion ? drawChildhoodView.allyX : visual.allyX + Math.sign(drawChildhoodView.allyX - visual.allyX) * Math.min(Math.abs(drawChildhoodView.allyX - visual.allyX), delta / 150);
+        }
+        drawChildhoodChapterV3(ctx, drawBirth.identity, drawChildhoodView, bank, chapterBackdrop, visual.x, visual.allyX, walking, allyWalking, visual.tick, reducedMotion);
+      } else if (birthBlocks && drawBirthView && currentBirthProfile) {
         if (currentBirthProfile.clan) {
           const visual = birthVisualRef.current;
-          if (visual.clan !== currentBirthProfile.clan.id) { visual.clan = currentBirthProfile.clan.id; visual.x = drawBirthView.x; }
+          if (visual.clan !== currentBirthProfile.clan.id) { visual.clan = currentBirthProfile.clan.id; visual.x = drawBirthView.x; visual.tick = 0; }
           const delta = Math.min(50, Math.max(0, timestamp - visual.stamp)); visual.stamp = timestamp;
           const walking = Math.abs(drawBirthView.x - visual.x) > .015;
-          visual.x = reducedMotion ? drawBirthView.x : visual.x + Math.sign(drawBirthView.x - visual.x) * Math.min(Math.abs(drawBirthView.x - visual.x), delta / 150);
-          drawBirthClanV2(ctx, currentBirthProfile, drawBirthView, bank, clanBackdrop, visual.x, walking, timestamp / 16.67, reducedMotion);
+          if (!blocked) { visual.tick += delta / 16.67; visual.x = reducedMotion ? drawBirthView.x : visual.x + Math.sign(drawBirthView.x - visual.x) * Math.min(Math.abs(drawBirthView.x - visual.x), delta / 150); }
+          drawBirthClanV2(ctx, currentBirthProfile, drawBirthView, bank, clanBackdrop, visual.x, walking, visual.tick, reducedMotion);
         } else {
         drawNurseryScene(ctx, { ...presentation, camera: { shot: "arena", progress: 1, blur: 0 },
           groundBlade: { ...presentation.groundBlade, visible: false }, opening: undefined, cohort: undefined,
@@ -309,6 +373,16 @@ export default function NurseryPrologueScreen(props: NurseryPrologueScreenProps)
       canvas.dataset.birthOrigin = birthBlocks ? currentBirthProfile?.originId ?? "invalid" : "none";
       canvas.dataset.birthPosition = birthBlocks ? String(drawBirthView?.x ?? "") : "";
       canvas.dataset.birthStep = birthBlocks ? String(drawBirthView?.step ?? "") : "";
+      canvas.dataset.childhoodScene = childhoodBlocks && drawChildhoodView && drawBirth?.version === 2 ? childhoodSceneV3(drawBirth.identity, drawChildhoodView).id : 'none';
+      canvas.dataset.childhoodPhase = childhoodBlocks ? drawChildhoodView?.phase ?? '' : '';
+      canvas.dataset.childhoodPosition = childhoodBlocks ? String(drawChildhoodView?.x ?? '') : '';
+      canvas.dataset.childhoodTask = childhoodBlocks ? String(drawChildhoodView?.task ?? '') : '';
+      canvas.dataset.childhoodAlly = childhoodBlocks ? String(drawChildhoodView?.allyX ?? '') : '';
+      canvas.dataset.childhoodCargo = childhoodBlocks ? String(drawChildhoodView?.carrying ?? false) : '';
+      canvas.dataset.childhoodWeather = childhoodBlocks ? String(drawChildhoodView?.weather ?? '') : '';
+      canvas.dataset.childhoodArt = childhoodBlocks ? chapterBackdrop?.complete && chapterBackdrop.naturalWidth > 0 ? 'plate' : 'geometry' : '';
+      canvas.dataset.childhoodVisualX = childhoodBlocks ? childhoodVisualRef.current.x.toFixed(3) : '';
+      canvas.dataset.childhoodVisualTick = childhoodBlocks ? String(Math.floor(childhoodVisualRef.current.tick)) : '';
       canvas.dataset.nurseryPhase = result.state.phase;
       canvas.dataset.nurseryTick = String(result.state.tick);
       canvas.dataset.nurseryPaused = String(blocked || !armedRef.current);
@@ -366,7 +440,7 @@ export default function NurseryPrologueScreen(props: NurseryPrologueScreenProps)
     };
     frameId = requestAnimationFrame(render);
     return () => cancelAnimationFrame(frameId);
-  }, [bank, clanBackdrop, birthAct, checkpoint, pause, reducedMotion, resume, submitCompletion]);
+  }, [bank, clanBackdrop, chapterBackdrop, birthAct, childhoodAct, checkpoint, pause, reducedMotion, resume, submitCompletion]);
 
   const setTouch = (action: NurseryTouchAction, down: boolean, event?: ReactPointerEvent<HTMLButtonElement>) => {
     if (down) {
@@ -413,7 +487,7 @@ export default function NurseryPrologueScreen(props: NurseryPrologueScreenProps)
       <button type="button" aria-pressed={showTouch} onClick={() => setShowTouch(value => !value)}>Commandes tactiles</button>
     </div></header>
     <div className={styles.stage}>
-      <canvas ref={canvasRef} width={960} height={540} tabIndex={0} aria-label={birthPending ? "Premiers gestes : déplace-toi jusqu’au repère éclairé puis agis avec Entrée ou A." : opening ? "L’incident dans la cour. Déplace-toi et appuie sur Entrée pour agir." : cohort ? "La cour de la cohorte. Déplacez-vous jusqu’aux repères et interagissez avec Entrée." : "Duel d’enfance de la nurserie, sans barre de vie. Commandes disponibles dans Pause et commandes."}
+      <canvas ref={canvasRef} width={960} height={540} tabIndex={0} aria-label={childhoodPending ? 'Sorties du foyer : marche entre les appuis, observe, transmets les signaux et reviens au guide.' : birthPending ? "Premiers gestes : déplace-toi jusqu’au repère éclairé puis agis avec Entrée ou A." : opening ? "L’incident dans la cour. Déplace-toi et appuie sur Entrée pour agir." : cohort ? "La cour de la cohorte. Déplacez-vous jusqu’aux repères et interagissez avec Entrée." : "Duel d’enfance de la nurserie, sans barre de vie. Commandes disponibles dans Pause et commandes."}
         onPointerDown={() => canvasRef.current?.focus()}
         onBlur={event => {
           const target = event.relatedTarget;
@@ -425,7 +499,7 @@ export default function NurseryPrologueScreen(props: NurseryPrologueScreenProps)
         <p className={styles.storyChapter}>Naissance · {birthProfile.clan?.name ?? "mémoire du foyer"}</p><h2>{birthProfile.title}</h2>
         <p>{birthProfile.birth}</p><p className={styles.birthUpbringing}>{birthProfile.upbringing}</p>
       </div>}
-      {storyCard && bank && !birthPending && <div className={styles.story} hidden={effectivePaused} data-nursery-story-card={storyCard.id}>
+      {storyCard && bank && !birthPending && !childhoodPending && <div className={styles.story} hidden={effectivePaused} data-nursery-story-card={storyCard.id}>
         <p className={styles.storyChapter}>{storyCard.chapter}</p><h2>{storyCard.title}</h2>
         <p className={styles.storySpeaker}>{storyCard.speaker}</p>
         <p className={styles.storyText}><YautjaTranslationV67 text={storyCard.text} paused={effectivePaused} /></p>
@@ -436,7 +510,7 @@ export default function NurseryPrologueScreen(props: NurseryPrologueScreenProps)
         <span className={styles.storyShortcut}>Entrée / Manette A · Lecture à votre rythme</span>
         {awaitingChapter && <p role="status">La cité se prépare. Votre point de reprise est conservé.</p>}
       </div>}
-      {!effectivePaused && promptPhase && !storyCard && !birthPending && <div className={styles.prompt}>
+      {!effectivePaused && promptPhase && !storyCard && !birthPending && !childhoodPending && <div className={styles.prompt}>
         {phase === "prompt" && <><p className={styles.start}>La longue chasse commence ici.</p><p>Appuyez sur une touche · Manette A</p><button type="button" data-nursery-confirm onClick={() => pulseTouch("confirm")}>Entrer dans la nurserie</button></>}
         {phase === "ready" && <><p>Levez le bras pour entrer dans le duel.</p><p className={styles.readyContext}>Exercice surveillé · Tu es le jeune à gauche. Mets le rival à terre, puis l’exercice s’arrête.</p><p>{pressReady ? "Appuyez sur Entrée / A." : "Maintenez Entrée / A pendant 2 secondes."}</p>
           <div className={styles.readyMeter} aria-hidden="true"><span style={{ width: `${Math.round(readyProgress * 100)}%` }} /></div>
@@ -458,15 +532,21 @@ export default function NurseryPrologueScreen(props: NurseryPrologueScreenProps)
           if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last?.focus(); }
           else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first?.focus(); }
         }}>
-        <h2>Prologue en pause</h2><p>Le duel et la caméra sont arrêtés. Relâchez vos commandes avant de reprendre.</p>
-        <div className={styles.commandList}>
+        <h2>Prologue en pause</h2><p>{childhoodPending ? 'Le parcours et les gestes sont arrêtés. Relâche tes commandes avant de reprendre.' : 'Le duel et la caméra sont arrêtés. Relâchez vos commandes avant de reprendre.'}</p>
+        {childhoodPending ? <div className={styles.commandList}>
+          <p><kbd>{controlActionShortcut(NURSERY_CONTROL_ACTIONS.left, props.bindings)} / {controlActionShortcut(NURSERY_CONTROL_ACTIONS.right, props.bindings)}</kbd><span>Appui voisin · stick ou croix</span></p>
+          <p><kbd>Entrée</kbd><span>Agir, partir ou rendre compte · A</span></p>
+          <p><kbd>{controlActionShortcut(NURSERY_CONTROL_ACTIONS.blade, props.bindings)}</kbd><span>Observer l’indice proche · Y</span></p>
+          <p><kbd>{controlActionShortcut(NURSERY_CONTROL_ACTIONS.pickup, props.bindings)}</kbd><span>Transmettre un signal à portée · LB</span></p>
+          <p><kbd>{controlActionShortcut(NURSERY_CONTROL_ACTIONS.dodge, props.bindings)}</kbd><span>Faire halte et attendre · B</span></p>
+        </div> : <div className={styles.commandList}>
           <p><kbd>{controlActionShortcut(NURSERY_CONTROL_ACTIONS.left, props.bindings)} / {controlActionShortcut(NURSERY_CONTROL_ACTIONS.right, props.bindings)}</kbd><span>Déplacement · stick ou croix</span></p>
           <p><kbd>{controlActionShortcut(NURSERY_CONTROL_ACTIONS.light, props.bindings)}</kbd><span>Poing · X</span></p>
           <p><kbd>{controlActionShortcut(NURSERY_CONTROL_ACTIONS.blade, props.bindings)}</kbd><span>Lame ramassée · Y</span></p>
           <p><kbd>{controlActionShortcut(NURSERY_CONTROL_ACTIONS.dodge, props.bindings)}</kbd><span>Esquive · B</span></p>
           <p><kbd>{controlActionShortcut(NURSERY_CONTROL_ACTIONS.throw, props.bindings)}</kbd><span>Projection au contact · RB</span></p>
           <p><kbd>{controlActionShortcut(NURSERY_CONTROL_ACTIONS.pickup, props.bindings)}</kbd><span>Ramasser la lame proche · LB</span></p>
-        </div>
+        </div>}
         <label className={styles.option}><input type="checkbox" checked={pressReady} onChange={changeReadyMode} />Prêt par une pression, sans maintien</label>
         <button type="button" onClick={resume} disabled={props.externallyPaused}>Reprendre le prologue</button>
         <button type="button" onClick={() => void exit()}>Enregistrer et revenir au menu</button>
@@ -474,7 +554,7 @@ export default function NurseryPrologueScreen(props: NurseryPrologueScreenProps)
     </div>
     {birthPending && bank && !effectivePaused && <div className={styles.cohort} data-birth-prelude-v1>
       <div><h2>Quelques saisons plus tard · {birthProfile?.guide}</h2>
-        <p role="status">{birthView?.message ?? "Ce parcours ne correspond pas à l’origine de la chronique. Le point de reprise reste conservé."}</p>
+        <p role="status">{birthView?.complete && childhoodProgress ? `${birthProfile?.guide} reconnaît les gestes de ce premier passage. Deux sorties du foyer restent à parcourir et à rapporter avant de rejoindre la cohorte interclans.` : birthView?.message ?? "Ce parcours ne correspond pas à l’origine de la chronique. Le point de reprise reste conservé."}</p>
         {birthView?.choice !== null && birthView?.choice !== undefined && !birthView.complete && birthProfile &&
           <p className={styles.cohortReply}>Repère {birthView.step + 1} : {birthProfile.approaches[birthView.choice].gestures[birthView.step]}.</p>}
       </div>
@@ -491,7 +571,7 @@ export default function NurseryPrologueScreen(props: NurseryPrologueScreenProps)
             <button type="button" data-birth-wait onClick={() => birthAct("wait")}>Observer et attendre</button>
           </>}
         </>}
-        {birthView?.complete && <button type="button" data-birth-continue onClick={() => birthAct("continue")}>Rejoindre la nurserie</button>}
+        {birthView?.complete && <button type="button" data-birth-continue onClick={() => birthAct("continue")}>{childhoodProgress ? 'Poursuivre les sorties du foyer' : 'Rejoindre la nurserie'}</button>}
       </div>
       {birthProfile?.clan && birthView && !birthView.complete && <p className={styles.birthTerrain} role="status" data-birth-terrain>
         {birthMovementBlockV2(birthProfile, birthView, "right") ?? birthMovementBlockV2(birthProfile, birthView, "left") ??
@@ -499,6 +579,32 @@ export default function NurseryPrologueScreen(props: NurseryPrologueScreenProps)
         {birthProfile.clan.timed && ` ${birthProfile.clan.cycle[birthView.weatherPhase ?? 0]}.`}
       </p>}
       <p className={styles.cohortKeys}>Une pression par appui · {controlActionShortcut(NURSERY_CONTROL_ACTIONS.left, props.bindings)} / {controlActionShortcut(NURSERY_CONTROL_ACTIONS.right, props.bindings)} ou stick · Entrée / A : premier choix et geste · touche Lame / Y : second choix{birthProfile?.clan && " puis préparer le passage · Esquive / B : observer et attendre"}.</p>
+    </div>}
+    {childhoodPending && bank && !effectivePaused && childhoodView && childhoodScene && birthProgress?.version === 2 && <div className={styles.cohort} data-childhood-chapters-v3={childhoodScene.id}>
+      <div>
+        <p className={styles.storyChapter}>Sortie {childhoodView.chapter + 1} sur 2 · {birthProfile?.clan?.name}</p>
+        <h2>{childhoodScene.title}</h2><p role="status" data-childhood-message>{childhoodView.message}</p>
+        {childhoodView.phase === 'field' && <p className={styles.cohortReply}>Repère {childhoodView.task + 1} : {childhoodScene.tasks[childhoodView.task]?.label}.</p>}
+        {childhoodView.phase === 'return' && <p className={styles.cohortReply}>Retour à l’appui du guide{childhoodScene.ally ? ` avec ${childhoodScene.ally}` : ''}. Le compte rendu reste à accomplir.</p>}
+      </div>
+      <div className={styles.cohortControls}>
+        {childhoodView.phase === 'briefing' && <button type="button" data-childhood-command="begin" onClick={() => childhoodAct('begin')}>Partir depuis la halte</button>}
+        {['field', 'return'].includes(childhoodView.phase) && <>
+          <button type="button" data-childhood-command="left" aria-label="Appui de gauche" disabled={!!childhoodMoveBlockV3(birthProgress.identity, childhoodView, 'left')} onClick={() => childhoodAct('left')}>←</button>
+          <button type="button" data-childhood-command="right" aria-label="Appui de droite" disabled={!!childhoodMoveBlockV3(birthProgress.identity, childhoodView, 'right')} onClick={() => childhoodAct('right')}>→</button>
+          {childhoodView.phase === 'field' && <button type="button" data-childhood-command="act" disabled={!!childhoodActionBlockV3(birthProgress.identity, childhoodView)} onClick={() => childhoodAct('act')}>{childhoodScene.tasks[childhoodView.task]?.label}</button>}
+          {childhoodView.phase === 'field' && childhoodScene.tasks[childhoodView.task]?.kind === 'inspect' && <button type="button" data-childhood-command="observe" disabled={!childhoodCommandAllowedV3(birthProgress.identity, childhoodView, 'observe')} onClick={() => childhoodAct('observe')}>Observer l’indice proche</button>}
+          {(childhoodScene.mode === 'relay' || childhoodScene.mode === 'escort') && <button type="button" data-childhood-command="signal" disabled={!childhoodCommandAllowedV3(birthProgress.identity, childhoodView, 'signal')} onClick={() => childhoodAct('signal')}>Transmettre le signal</button>}
+          <button type="button" data-childhood-command="wait" onClick={() => childhoodAct('wait')}>{childhoodView.carrying ? 'Faire halte et reprendre souffle' : 'Observer et attendre'}</button>
+          {childhoodView.phase === 'return' && <button type="button" data-childhood-command="report" disabled={!childhoodCanReportV3(childhoodView)} onClick={() => childhoodAct('report')}>Rendre compte au guide</button>}
+        </>}
+        {childhoodView.phase === 'debrief' && <button type="button" data-childhood-command="continue" onClick={() => childhoodAct('continue')}>{childhoodView.chapter === 0 ? 'Découvrir la seconde sortie' : 'Rejoindre la cohorte interclans'}</button>}
+      </div>
+      {['field', 'return'].includes(childhoodView.phase) && <p className={styles.birthTerrain} data-childhood-terrain>
+        {childhoodView.phase === 'field' ? childhoodActionBlockV3(birthProgress.identity, childhoodView) ?? 'Le geste est possible depuis cet appui.' : childhoodCanReportV3(childhoodView) ? 'Le guide peut maintenant recevoir le retour.' : 'Le retour doit être parcouru avant son compte rendu.'}
+        {' '}{childhoodScene.weather[childhoodView.weather]}{childhoodView.carrying && ` · Charge portée : souffle ${childhoodView.stamina}/5.`}
+      </p>}
+      <p className={styles.cohortKeys}>Une pression par appui · Entrée / A : agir, partir ou rendre compte · {controlActionShortcut(NURSERY_CONTROL_ACTIONS.blade, props.bindings)} / Y : observer · {controlActionShortcut(NURSERY_CONTROL_ACTIONS.pickup, props.bindings)} / LB : signal · {controlActionShortcut(NURSERY_CONTROL_ACTIONS.dodge, props.bindings)} / B : halte.</p>
     </div>}
     {opening && bank && !effectivePaused && <div className={styles.cohort} data-nursery-opening-panel>
       <div>
@@ -521,6 +627,7 @@ export default function NurseryPrologueScreen(props: NurseryPrologueScreenProps)
         <h2>Le filet et les visages</h2>
         <p role="status">{cohortStop?.prompt}{cohort.steps === 6 && !cohort.choice && " · Avant de sortir, tu peux revenir auprès de Harek ou de Yena."}</p>
         {cohortReply && <div className={styles.cohortDialogue} aria-live="polite">
+          {/* eslint-disable-next-line @next/next/no-img-element -- Native authored game portrait keeps its exact resource and dimensions. */}
           {namedInterlocutor && <img className={styles.cohortPortrait} src={`/game/portraits/cohorte/${interlocutor.toLowerCase()}.webp`}
             width={64} height={78} alt="" data-cohort-speaker={interlocutor} />}
           <p className={styles.cohortReply}>{cohortReply}</p>
@@ -536,7 +643,7 @@ export default function NurseryPrologueScreen(props: NurseryPrologueScreenProps)
         {controlActionShortcut(NURSERY_CONTROL_ACTIONS.left, props.bindings)} / {controlActionShortcut(NURSERY_CONTROL_ACTIONS.right, props.bindings)} ou stick · Entrée / A pour interagir
       </p>
     </div>}
-    <p className={styles.srOnly} aria-live="polite">{birthPending ? `${birthProfile?.title ?? "Premiers gestes"}. ${birthProfile?.birth ?? ""}` : storyCard ? `${storyCard.speaker}. ${storyCard.title}. ${storyCard.text} ${storyCard.objective}` : PHASE_LABELS[phase]}</p>
+    <p className={styles.srOnly} aria-live="polite">{childhoodPending ? `${childhoodScene?.title}. ${childhoodView?.message}` : birthPending ? `${birthProfile?.title ?? "Premiers gestes"}. ${birthProfile?.birth ?? ""}` : storyCard ? `${storyCard.speaker}. ${storyCard.title}. ${storyCard.text} ${storyCard.objective}` : PHASE_LABELS[phase]}</p>
     {releaseRequired && <p className={styles.release} role="status">Relâchez les commandes pour commencer ou reprendre l’exercice.</p>}
     {(saveError || props.persistenceError) && <div role="alert" className={styles.saveError}><p>{props.persistenceError || saveError}</p>{phase === "complete" && <button type="button" disabled={saving} onClick={() => void submitCompletion()}>Réessayer l’enregistrement</button>}</div>}
     {showTouch && phase === "duel" && !effectivePaused && <div className={styles.touch} aria-label="Commandes tactiles du duel">{TOUCH_ACTIONS.map(([action, label, title]) => touchButton(action, label, title))}</div>}

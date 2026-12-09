@@ -1,6 +1,7 @@
 import type { MissionId } from "../types";
 import { expeditionMember, TRIO_MEMBERS, type ExpeditionMemberId } from "./planetInsertion";
 import { isAcolyteCandidateV1 } from "./acolyteProfilesV1";
+import { isNativeApprenticeV3 } from "./apprenticeNativeV3";
 import { isRareHuntCompanionV1 } from "./rareHuntCompanionsV1";
 import { knownYoungBloodProfileV1 } from "./knownYoungBloodCompanionsV1";
 
@@ -75,7 +76,7 @@ export const isCompanionMasteryEligibleV22 = (id: unknown): id is ExpeditionMemb
   !!expeditionMember(id) && (
     TRIO_MEMBERS.some(member => member.id === id) ||
     id === "ash-scar" || id === "cold-trace" || id === "lance-fendue" ||
-    isAcolyteCandidateV1(id) || isRareHuntCompanionV1(id) ||
+    isAcolyteCandidateV1(id) || isNativeApprenticeV3(id) || isRareHuntCompanionV1(id) ||
     !!knownYoungBloodProfileV1(id)?.sourceStatus.startsWith("original")
   );
 

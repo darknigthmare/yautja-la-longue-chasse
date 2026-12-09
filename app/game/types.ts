@@ -872,6 +872,8 @@ export interface SaveGame {
   apprenticeMentorshipV2?: import("./systems/apprenticeMentorshipV2").ApprenticeMentorshipStateV2 | null;
   /** Deliberate predation and its causal judicial record. */
   badBloodPredationV2?: import("./systems/badBloodPredationV2").BadBloodPredationStateV2 | null;
+  /** Native hosted predation: its own sortie identity, causal justice and exact field resume. */
+  badBloodNativeV3?: import("./systems/badBloodNativeV3").BadBloodNativeStateV3 | null;
   pitCareer?: import("./systems/pitCampaignCareerSave").PitCareerProgress;
   /** Medical reconstruction and voluntary implants, bound to this campaign owner. */
   prostheticsV1?: import("./systems/playerProstheticsV1").PlayerProstheticsStateV1 | null;

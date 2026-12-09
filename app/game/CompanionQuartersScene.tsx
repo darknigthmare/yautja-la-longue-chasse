@@ -14,6 +14,7 @@ import residentHoundArt from './data/residentHoundArtV147.json';
 import { isResidentHoundIdV147 } from './systems/huntingHoundsV147';
 import { expeditionMemberAppearance, expeditionMemberLoadout, type ExpeditionMemberId } from './systems/planetInsertion';
 import { acolyteAppearanceV1, acolyteLoadoutV1, isAcolyteCandidateV1 } from './systems/acolyteProfilesV1';
+import { isNativeApprenticeV3 } from './systems/apprenticeNativeV3';
 import { isCadetSparringMentorV25 } from './systems/cadetMentorsV25';
 import { acolyteBracerAppearanceV24, acolyteBracerForV24 } from './systems/companionBracerV24';
 import { isRareHuntCompanionV1 } from './systems/rareHuntCompanionsV1';
@@ -191,27 +192,28 @@ function ResidentActor({ entry, site, save }: {
   const definition = entry.definition;
   const art = definition.source === 'pilot' ? pilotArt[definition.id as CompanionPilotId] : null;
   const isAcolyte = isAcolyteCandidateV1(definition.id);
+  const isApprentice = isNativeApprenticeV3(definition.id);
   const isRare = isRareHuntCompanionV1(definition.id);
   const isKnownYoungBlood = isKnownYoungBloodV1(definition.id);
   const isHistorical = isHistoricalYoungBloodV1(definition.id);
-  const hunterLook = isAcolyte || isRare || isKnownYoungBlood || isHistorical || definition.source === 'triad'
+  const hunterLook = isAcolyte || isApprentice || isRare || isKnownYoungBlood || isHistorical || definition.source === 'triad'
     ? acolyteBracerAppearanceV24(companionWardrobeAppearanceV21(expeditionMemberAppearance(definition.id as ExpeditionMemberId),
         isOriginalYautjaWardrobeEligibleV21(definition.id)
           ? companionWardrobeForV21(save.companionResidence, definition.id) : null),
         acolyteBracerForV24(save.companionResidence, definition.id))
     : null;
-  if (definition.source === 'pilot' && !art && !isAcolyte && !isRare && !isKnownYoungBlood && !isHistorical) return null;
+  if (definition.source === 'pilot' && !art && !isAcolyte && !isApprentice && !isRare && !isKnownYoungBlood && !isHistorical) return null;
   const width = site === 'personal' ? 108 : 120;
   const height = site === 'personal' ? 147 : 168;
   return <div className={styles.resident} data-companion-avatar={entry.id} data-companion-actor-location={entry.location}
-    data-companion-motion={definition.source === 'triad' || isAcolyte || isRare || isKnownYoungBlood || isHistorical ? 'existing-rig-idle' : 'static'} role="img" aria-label={`${definition.name} · ${locationLabel[entry.location]}`}>
+    data-companion-motion={definition.source === 'triad' || isAcolyte || isApprentice || isRare || isKnownYoungBlood || isHistorical ? 'existing-rig-idle' : 'static'} role="img" aria-label={`${definition.name} · ${locationLabel[entry.location]}`}>
     <span className={styles.actorShadow} aria-hidden="true" />
     {isAcolyte && <HunterRigPreview appearance={hunterLook ?? acolyteAppearanceV1(definition.id as 'cadet-sable' | 'cadet-cendre')}
       {...acolyteLoadoutV1(definition.id as 'cadet-sable' | 'cadet-cendre')}
       size={width} pose="idle" phase={0} speed={0} facing={1}
       label={definition.name} style={{ position: 'absolute', left: -width / 2,
         top: -width * HUNTER_RIG_CANVAS.groundY / HUNTER_RIG_CANVAS.width }} />}
-    {(isRare || isKnownYoungBlood || isHistorical) && <HunterRigPreview appearance={hunterLook ?? expeditionMemberAppearance(definition.id as ExpeditionMemberId)}
+    {(isApprentice || isRare || isKnownYoungBlood || isHistorical) && <HunterRigPreview appearance={hunterLook ?? expeditionMemberAppearance(definition.id as ExpeditionMemberId)}
       {...expeditionMemberLoadout(definition.id as ExpeditionMemberId)}
       size={width} pose="idle" phase={0} speed={0} facing={1}
       label={definition.name} style={{ position: 'absolute', left: -width / 2,

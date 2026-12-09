@@ -1,5 +1,5 @@
 "use client";
-import { useState, type KeyboardEvent } from "react";
+import { useState, type KeyboardEvent, type ReactNode } from "react";
 import type { SaveGame } from "./types";
 import { getBadBloodPredationViewV2, predationFieldStepV2, type BadBloodPredationCommandV2, type PredationActionV2 } from "./systems/badBloodPredationV2";
 import styles from "./BadBloodPredationPanelV2.module.css";
@@ -8,10 +8,12 @@ export interface BadBloodPredationPanelV2Props {
   save: SaveGame;
   onCommand: (command: BadBloodPredationCommandV2) => { ok: boolean; message: string };
   disabled?: boolean;
+  /** Native hunts are hosted by the campaign owner and keep their own durable return. */
+  nativePanel?: ReactNode;
 }
 const actionLabels: Record<PredationActionV2, string> = { up: "Avancer", down: "Reculer", left: "Gauche", right: "Droite", observe: "Identifier le chasseur", attack: "Déclencher l’agression", strike: "Frapper", guard: "Parer", jam: "Déployer un leurre", wait: "Observer le rythme", extract: "Rejoindre la sortie", withdraw: "Rompre le contact" };
 const keys: Record<string, PredationActionV2> = { ArrowUp: "up", z: "up", w: "up", ArrowDown: "down", s: "down", ArrowLeft: "left", q: "left", a: "left", ArrowRight: "right", d: "right", e: "observe", f: "strike", g: "guard", " ": "wait", x: "extract" };
-export default function BadBloodPredationPanelV2({ save, onCommand, disabled = false }: BadBloodPredationPanelV2Props) {
+export default function BadBloodPredationPanelV2({ save, onCommand, disabled = false, nativePanel }: BadBloodPredationPanelV2Props) {
   const view = getBadBloodPredationViewV2(save), active = view.active;
   const [message, setMessage] = useState("");
   const [pendingTarget, setPendingTarget] = useState<string | null>(null);
@@ -74,6 +76,7 @@ export default function BadBloodPredationPanelV2({ save, onCommand, disabled = f
       {confirmAttack && <section className={styles.confirm} role="group" aria-labelledby="predation-attack-confirm"><h3 id="predation-attack-confirm">Attaquer hors code</h3><p>{active.target.name} ne t’a pas défié. Le premier coup coûte jusqu’à 120 d’honneur, crée une preuve transmise et te fait déclarer Bad Blood par le clan. Sa mort coûtera jusqu’à 380 supplémentaires. Ton mandat, ton mentorat officiel et tes charges de clan seront suspendus. Une retraite n’effacera pas l’acte.</p><div className={styles.actions}><button className={styles.danger} type="button" disabled={disabled || !possible("attack")} onClick={() => field("attack")}>Attaquer délibérément</button><button type="button" disabled={disabled} onClick={() => setConfirmAttack(false)}>Replier les lames</button></div></section>}
       {confirmWithdraw && <section className={styles.confirm} role="group" aria-labelledby="predation-withdraw-confirm"><h3 id="predation-withdraw-confirm">Rompre le contact</h3><p>Aucun butin ne sera récupéré. {active.run.attacked ? "Le dossier reste transmis. Une cible encore vivante part sous protection et ne redevient pas disponible." : "Tu n’as pas attaqué ce chasseur : aucun crime ne sera créé."}</p><div className={styles.actions}><button type="button" disabled={disabled} onClick={() => send({ type: "withdraw", expectedRevision: view.revision })}>Confirmer le repli</button><button type="button" disabled={disabled} onClick={() => setConfirmWithdraw(false)}>Rester dans l’approche</button></div></section>}
     </section>}
+    {nativePanel}
     <details className={styles.rules}><summary>Droits, conséquences et ressources clandestines</summary><ul>{view.consequences.map(line => <li key={line}>{line}</li>)}</ul><p>Ces rencontres et leurs barèmes appartiennent à La Longue Chasse. L’appellation Bad Blood ne désigne pas une race et n’impose pas à tous les renégats le même comportement.</p></details>
   </section>;
 }
