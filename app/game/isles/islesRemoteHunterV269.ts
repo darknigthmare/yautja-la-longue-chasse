@@ -3,6 +3,7 @@ import {solvePredatorLeapRig} from "../hunterLeapPose";
 import type {IslesHunterPresentationViewV269} from "./islesHunterPresentationV269";
 import type {IslesViewEntityV1} from "./islesSceneV1";
 import type {YautjaVocalReceipt} from "../systems/yautjaVocalAudio";
+import {YAUTJA_MASK_FLASH_DURATION_V267} from "../biomaskStealthEffectsV267";
 
 /** Observer-local presentation. Network cosmetics never grant damage, gear, vision,
  * movement or inventory; the existing transport remains owner of world position. */
@@ -32,7 +33,8 @@ function renderRemote(input:IslesRemoteHunterInputV269,times:EventTimes|null):Is
     maskWorn:frame?.maskWorn??!!view.profile.appearance.biomaskId,weaponSlot:frame?.weaponSlot??0,
     weaponChargeSeconds:fresh?frame?.weaponChargeSeconds??0:0,weaponHeat:frame?.weaponHeat??0,plasmaHeat:frame?.plasmaHeat??0,
     aiming:fresh?frame!.aiming:false,aimAngle:frame?.aimAngle??0,bladeExtension:fresh?frame!.bladeExtension:0,
-    maskFlashAt:active&&fresh&&view.maskFlashAt!==null?times?.flashAt??-100:-100,
+    maskFlashAt:active&&fresh?times?.flashAt??-100:-100,
+    maskFlashNow:input.nowMs/1000,
     faceCue:active&&fresh&&!input.vocalManaged&&view.faceCue&&times?{cue:view.faceCue.cue==="breath"?"idle":view.faceCue.cue,at:times.faceAt}:undefined,
     vocalReceipt:active&&fresh?input.vocalReceipt:undefined,
     faceIntent:{gaze:fresh&&frame?.aiming?{x:Math.cos(frame.aimAngle)*.7,y:Math.sin(frame.aimAngle)*.7,weight:1}:null,
@@ -50,8 +52,8 @@ function renderRemote(input:IslesRemoteHunterInputV269,times:EventTimes|null):Is
   return entity;
 }
 
-/** Fixed per-cue simulation anchors avoid restarting facial clips on every render
- * when fixed-step seconds and the socket's monotonic clock differ by a few ms. */
+/** Facial fallback clips keep a stable simulation anchor. Optics use the source
+ * event mapped to the observer's monotonic clock, independently of capped steps. */
 export function createIslesRemoteHuntersV269() {
   const events=new Map<string,EventTimes>();
   return {
@@ -63,7 +65,14 @@ export function createIslesRemoteHuntersV269() {
           if(!state&&events.size>=7)return renderRemote({...input,presentation:null},null);
           state={session:view.session,revision:view.revision,flashToken:null,flashAt:-100,faceSeq:0,faceAt:-100,deadAtMs:null};events.set(id,state);
         }
-        if(view.maskFlashAt!==null&&view.maskFlashAt!==state.flashToken){state.flashToken=view.maskFlashAt;state.flashAt=seconds-Math.max(0,nowMs/1000-view.maskFlashAt);}
+        const opticsActive=!input.paused&&(input.state.health??1)>0&&view.fresh&&!!view.frame?.maskWorn;
+        if(view.maskFlashAt!==null&&view.maskFlashAt!==state.flashToken){
+          state.flashToken=view.maskFlashAt;state.flashAt=opticsActive?view.maskFlashAt:-100;
+        }
+        const flashAge=nowMs/1000-state.flashAt;
+        // Consume inactive or expired events permanently, including while paused
+        // or unmasked; a later fresh frame cannot restart the same source pulse.
+        if(!opticsActive||!Number.isFinite(flashAge)||flashAge<0||flashAge>=YAUTJA_MASK_FLASH_DURATION_V267)state.flashAt=-100;
         if(view.faceCue&&view.faceCue.seq!==state.faceSeq){state.faceSeq=view.faceCue.seq;state.faceAt=seconds-Math.max(0,nowMs/1000-view.faceCue.at);}
       }
       if(state)state.deadAtMs=(input.state.health??1)>0?null:state.deadAtMs??nowMs;
