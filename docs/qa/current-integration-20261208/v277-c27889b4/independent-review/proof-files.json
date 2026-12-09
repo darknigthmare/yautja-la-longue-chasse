@@ -1,0 +1,67 @@
+{
+  "status": "INDEPENDENT_REVIEW_EVIDENCE_ONLY_NOT_ADMITTED",
+  "sourceCommit": "c27889b431a0376da9ab78cd122c22ac49ad5066",
+  "baselineAdmissionCommit": "0165053d205959a1992e29d0fce58ea30dd5cf54",
+  "zipPath": "/tmp/phg-v277-runtime-c27889b4/secondary-official.zip",
+  "zipSha256": "1845adf862d8f03481c319d124df4a9b5d097e432c60a18e988f1f33ac05317d",
+  "extractedArtifactPath": "/tmp/phg-v277-runtime-c27889b4/secondary-contents",
+  "files": [
+    {
+      "file": "additional-source-git-byte-checks.json",
+      "bytes": 2476,
+      "sha256": "c4ddde322635a636fa86b0106541ae525ef34d97b1e50d10ae876ed22f0211e1"
+    },
+    {
+      "file": "current-source-check.log",
+      "bytes": 300,
+      "sha256": "ab930d5f3c8eb362a965c46ff291d173d12f8ffa0a7511e828f919e335d7b8fd"
+    },
+    {
+      "file": "delta-git-byte-checks.json",
+      "bytes": 3742,
+      "sha256": "36d2713797ffee3566d58553a8d1b74681c0d8bbf4d8efc923d0fd28df084106"
+    },
+    {
+      "file": "independent-source-inputs.json.gz",
+      "bytes": 342010,
+      "sha256": "a75d79fc812d6e62f9b30b57cedf9f352b76a03eeabccd80c93b0151b1909ab8"
+    },
+    {
+      "file": "manual-source-review.json",
+      "bytes": 3520,
+      "sha256": "8dd722011965759d65cf03d41fd35720af5b10694e12be86779d174eeeefde54"
+    },
+    {
+      "file": "raw-generator-receipt.json",
+      "bytes": 1437,
+      "sha256": "2dac60dfca25d92c13247504afaa770b274d0e3293aa46aebb69425289bca64d"
+    },
+    {
+      "file": "remote-evidence.json",
+      "bytes": 9290,
+      "sha256": "f0fa8b49c37ac78db29817a569d069d185ba3492229f2fb69baa7c16b1bac7ea"
+    },
+    {
+      "file": "review-specification.py",
+      "bytes": 29442,
+      "sha256": "1c39c999e742e28ca578667a87f386e11fe70c85e065253f61dadf02df14bcd8"
+    },
+    {
+      "file": "review.json",
+      "bytes": 10978,
+      "sha256": "13ac40a2ae280e92505aa74ce54b986423a089794525b81c0f02dbd2baa2f89f"
+    },
+    {
+      "file": "typescript-dependency-proof.json",
+      "bytes": 452,
+      "sha256": "8ef01b3a12614cd5f08fb86cc0b374474997359fb850e24664de130d1dc65484"
+    }
+  ],
+  "priorFailedAttemptPreserved": "/tmp/phg-v277-independent-review/review-c27889b4/review.json",
+  "notes": [
+    "No repository, index or ref mutation by this review.",
+    "The first attempt failed because the shared TypeScript path was unavailable. The successful attempt verifies the exact locked 5.9.3 tarball and parser bytes independently.",
+    "The manual source review file retains its original pre-artifact status; review.json supplies the separate final artifact review status.",
+    "The generator receipt remains CANDIDATE_GENERATED_NOT_ADMITTED."
+  ]
+}

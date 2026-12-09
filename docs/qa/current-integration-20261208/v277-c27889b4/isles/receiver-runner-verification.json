@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "status": "PASS",
+  "createdAt": "2026-12-09T23:26:50.318Z",
+  "selected": "receiver",
+  "sourceCommit": "c27889b431a0376da9ab78cd122c22ac49ad5066",
+  "runnerSha256": "fe0d29e346d82efc3297994601a3f578bef57fa990b827485d472cc994e00f35",
+  "thresholdsUnchanged": {
+    "voiceStartAgeMs": 250,
+    "poseFreshMs": 750,
+    "maskFlashDurationMs": 560
+  },
+  "scope": "Native V272 receiver13 and multiclient21 recipes with V277 observed vision-input sequencing and bounded completed-render voice witnesses, complete native scenes, real transport and audio; one attempt per selected suite.",
+  "limits": [
+    "Software Chromium does not establish target-device FPS.",
+    "Gameplay and timing proofs do not certify artistic or franchise sound fidelity."
+  ],
+  "cases": [
+    {
+      "id": "receiver",
+      "script": "scripts/qa-isles-vocal-v272.mjs",
+      "variable": "ISLES_VOCAL_REPORT_DIR",
+      "expected": 13,
+      "startedAt": "2026-12-09T23:26:50.322Z",
+      "finishedAt": "2026-12-09T23:27:19.717Z",
+      "exitCode": 0,
+      "signal": null,
+      "launchError": null,
+      "status": "PASS",
+      "passed": 13,
+      "observedChecks": 13,
+      "expectedChecks": 13,
+      "notReached": 0,
+      "nativeStatus": "PASS",
+      "errors": 0,
+      "nativeAssets": 124,
+      "readError": null,
+      "failure": null,
+      "report": "receiver/verification.json"
+    }
+  ],
+  "finishedAt": "2026-12-09T23:27:19.718Z"
+}

@@ -5,8 +5,8 @@
     "bytes": 264999,
     "sha256": "8eee8a5f5a043f2a67477bc6bcff97fffb1ee1666864bd7aed60c7a6c21ca138"
   },
-  "files": 6576,
-  "bytes": 2756493416,
+  "files": 6578,
+  "bytes": 2756531131,
   "entries": [
     {
       "path": ".github/workflows/acolyte-wardrobe-v21.yml",
@@ -170,8 +170,8 @@
     },
     {
       "path": ".github/workflows/modular-weapons-gameplay.yml",
-      "bytes": 13714,
-      "sha256": "1ed6bc19354ec7bd305c0794243bc458e7541c1e498f4fcb7247466d780db2ea"
+      "bytes": 17964,
+      "sha256": "fe77675bcf33ccd88b3b620e886778e34af85b52674db855477dd3f85939ac28"
     },
     {
       "path": ".github/workflows/outer-inspection-reconciliation.yml",
@@ -310,8 +310,8 @@
     },
     {
       "path": ".github/workflows/yautja-triad-tactics-v25.yml",
-      "bytes": 3188,
-      "sha256": "45cb8934600ed86647cb7299ee8537130d3a45b930c56769fa8c0aa885062dbf"
+      "bytes": 3242,
+      "sha256": "2aca7d5fe23a583741c4aa3527df55f59728258ea014078f97e3f16ed0414e3e"
     },
     {
       "path": ".github/workflows/yautja-vehicle-livery-v20.yml",
@@ -2835,8 +2835,8 @@
     },
     {
       "path": "app/game/HuntCanvas.tsx",
-      "bytes": 991910,
-      "sha256": "2ea102e0b15cb86c65400c2a4745daa3917c3f9599a6378e5ec78569c9b988c0"
+      "bytes": 996071,
+      "sha256": "c3935694ccabf60ceaf63d0cdb3c60aa664b6171b9c04a5690424d0d108428e9"
     },
     {
       "path": "app/game/HuntFieldAudioContextV275.tsx",
@@ -3125,8 +3125,8 @@
     },
     {
       "path": "app/game/IslesModeV1.tsx",
-      "bytes": 202952,
-      "sha256": "cb3bdccfcdd6e4f5de4dfd45594ec56cf1d149cbecc08492de46f241b82a3191"
+      "bytes": 203168,
+      "sha256": "773daa12d3e00f6700301d97d75231e90d45849fd7364faa7f33171d223691d2"
     },
     {
       "path": "app/game/IslesProfileAtlas.tsx",
@@ -4975,13 +4975,13 @@
     },
     {
       "path": "app/game/components/HuntMimicryControlsV275.module.css",
-      "bytes": 5730,
-      "sha256": "da8065262070499be4680c857791ad5f3f926b4f00b5fb546437a679aa26daab"
+      "bytes": 6348,
+      "sha256": "fc151739fbf4a08f9723a8b45e9418acef24d445d3328c5049511d6e77af26b0"
     },
     {
       "path": "app/game/components/HuntMimicryControlsV275.tsx",
-      "bytes": 9996,
-      "sha256": "f9377f14d2d5cf03651b6aa08ff93bad19413c8c18c0583ac5db29873b0fd65d"
+      "bytes": 13516,
+      "sha256": "819a563f76650d35d704bbb51c30bfc99ee1a48c2a3125abeb7bea0d72b709d3"
     },
     {
       "path": "app/game/conceptBiomasksV133.ts",
@@ -7552,6 +7552,11 @@
       "path": "app/game/isles/islesFieldcraftV268.ts",
       "bytes": 29954,
       "sha256": "5e6d592ef9a359829613444d9d116b08f0c7f81311fb152001310838d61540f8"
+    },
+    {
+      "path": "app/game/isles/islesFrameSchedulerV277.ts",
+      "bytes": 1823,
+      "sha256": "74697d55754fcb3cd68391a0adc1b247aaa3371017eae26e6ddeef25d68ec905"
     },
     {
       "path": "app/game/isles/islesFreeHuntV1.ts",
@@ -11872,6 +11877,11 @@
       "path": "app/game/systems/mimicryPlacementV275.ts",
       "bytes": 3082,
       "sha256": "74a64e1688af469f8b803ed03ea21001414ebd2889a710d8d797daae5cf89c79"
+    },
+    {
+      "path": "app/game/systems/mimicryPreviewV277.ts",
+      "bytes": 2906,
+      "sha256": "409422b4054924d685bb44299b1f920cd47f67f75e68872f68e7d41279cb0271"
     },
     {
       "path": "app/game/systems/mimicryProfileV276.ts",
@@ -30595,8 +30605,8 @@
     },
     {
       "path": "scripts/qa-hunt-mimicry-management-v276.mjs",
-      "bytes": 19448,
-      "sha256": "2262d0a97aefd01f08cc7a139d90574f34948539d1cad1bbe55ea38e16c140fc"
+      "bytes": 27216,
+      "sha256": "a3fc45ef7e082378716d4eefe8c6e11839c43054af40404706f9e58254cd5664"
     },
     {
       "path": "scripts/qa-hunt-mimicry-native-v275.mjs",
@@ -30650,8 +30660,8 @@
     },
     {
       "path": "scripts/qa-isles-v273-render-profile-instrument.mjs",
-      "bytes": 4679,
-      "sha256": "ba4942c012324937f8f6f6f59a806220217f74f5680bda6decd2d171ebe5fecf"
+      "bytes": 4914,
+      "sha256": "9ee03956db018ee6f7f993463ffff042cfeaff0775ab5c1cb267d1079e239855"
     },
     {
       "path": "scripts/qa-isles-v273-render-profile-runtime.mjs",
@@ -31025,8 +31035,8 @@
     },
     {
       "path": "scripts/test-phg-continuation-v276.mjs",
-      "bytes": 1149,
-      "sha256": "05a94414bfa0c8c1f59b9af17b0b2b08bd140f53ef71b35ca6652e26a4f3a5f5"
+      "bytes": 1240,
+      "sha256": "59d68e69d37ecfbcdbad113b4416681dbb2b508754a8deab6d2b1c69cea68940"
     },
     {
       "path": "scripts/test-phg-mimicry-v275.mjs",
@@ -31160,8 +31170,8 @@
     },
     {
       "path": "tests/browser/hunt-mimicry-management-v276.fixture.jsx",
-      "bytes": 9103,
-      "sha256": "9d6568113253ab91d074c362676b856b8ab27db4e4af58376be14c5830e3ab5e"
+      "bytes": 13011,
+      "sha256": "8dd757d531d92d73a1cadaafe4c5c2306a066ce9557f60576f3c8c511d5f2d9d"
     },
     {
       "path": "tests/browser/hunt-mimicry-native-v275.fixture.jsx",
@@ -31505,8 +31515,8 @@
     },
     {
       "path": "tests/fixtures/phg-native-assets-v276.json",
-      "bytes": 12303,
-      "sha256": "8eb994f464acd0c4d1ae60ae7e4987f99b8d8c00355821c2f61a92a7090d054a"
+      "bytes": 17209,
+      "sha256": "820f21afff4d88bd53abc2ea09f04f911605c818b374de18567e7761a89fca51"
     },
     {
       "path": "tests/fixtures/preserve-v6-history-20261102/legacy-baseline-03cf.json",
@@ -32265,8 +32275,8 @@
     },
     {
       "path": "tests/hunt-jump-assist-runtime.test.mjs",
-      "bytes": 23775,
-      "sha256": "449212e9d4c3c488f33bb1d97d62134eb53700ee00eac66d90fcc8f6cb2673ae"
+      "bytes": 25694,
+      "sha256": "61f23ea6b8083b5a6fee5d5fe62757ed951fe3f1cde5c671ecc0c404cbec813c"
     },
     {
       "path": "tests/hunt-lifecycle-rite-wait-v112.test.mjs",
@@ -32315,8 +32325,8 @@
     },
     {
       "path": "tests/hunt-support-native-v4.test.mjs",
-      "bytes": 29679,
-      "sha256": "d2291a506f54349f11e966dc04516bd07520647e451b8abf0f5069f9fc60b20e"
+      "bytes": 31019,
+      "sha256": "8555e62f3499f8b3aeb44b6c2763bf75f1f8fa11903b03bede59bb397ebea6c9"
     },
     {
       "path": "tests/hunt-support-recovery-v2.test.mjs",

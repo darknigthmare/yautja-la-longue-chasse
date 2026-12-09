@@ -1,0 +1,165 @@
+{
+  "schemaVersion": 1,
+  "status": "H2_NATIVE_RECIPES_PARTIAL_MULTICLIENT_WS_FAILED",
+  "observedAtUtc": "2026-12-09T23:42:29.963638+00:00",
+  "sourceCommit": "c27889b431a0376da9ab78cd122c22ac49ad5066",
+  "requiredChecksPass": false,
+  "modularRunId": 48422038957,
+  "currentModularJobs": [
+    {
+      "id": 148725614008,
+      "name": "weapon-runtime",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 148725614488,
+      "name": "The Isles V277 native receiver",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 148725614538,
+      "name": "PHG device programming and recovery in native HuntCanvas",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 148725614700,
+      "name": "The Isles V277 native multiclient",
+      "status": "completed",
+      "conclusion": "failure"
+    }
+  ],
+  "officialInventory": {
+    "generator": "PASS",
+    "reproduction": "PASS",
+    "rootReview": "PASS",
+    "independentReview": "PASS",
+    "existingAdmissionGate": "EXPECTED_MISMATCH_OLD_INVENTORY",
+    "artifactId": 16345058982
+  },
+  "equipment": {
+    "sourceCommit": "c27889b431a0376da9ab78cd122c22ac49ad5066",
+    "runId": 48422038724,
+    "jobId": 148725789227,
+    "status": "PASS",
+    "productionBuild": true,
+    "nativeGameClientChecks": 12,
+    "environmentCanvasChecks": 8,
+    "evidence": "equipment/qualification.json"
+  },
+  "campaigns": {
+    "runId": 48422038705,
+    "jobId": 148725609249,
+    "status": "PASS",
+    "suites": [
+      {
+        "label": "V112",
+        "passed": 285,
+        "failed": 0
+      },
+      {
+        "label": "Youth routes and native helpers",
+        "passed": 171,
+        "failed": 0,
+        "skipped": 1
+      },
+      {
+        "label": "V111 tools",
+        "passed": 55,
+        "failed": 0
+      },
+      {
+        "label": "Cloud",
+        "passed": 64,
+        "failed": 0
+      }
+    ]
+  },
+  "priorNativeUi": {
+    "sourceCommit": "23eac60471f9ecd7cf9cbea5b546ed083bd89162",
+    "runId": 48417844893,
+    "jobId": 148710697709,
+    "artifactId": 16343565721,
+    "status": "PASS",
+    "nativeChecks": 16,
+    "weaponPixelChecks": 36,
+    "assets": 241,
+    "missingAssets": 0,
+    "sourceIdentityProof": "native-ui-source-identity.json",
+    "scope": "The 19 observed UI sources and full app tree are identical on H2. This does not turn the queued H2 rerun into an executed run."
+  },
+  "limits": [
+    "No merge or deployment is performed by this evidence commit.",
+    "No human artistic 1:1 approval or hardware FPS comparison is inferred.",
+    "Historical failed and incomplete reports remain unchanged."
+  ],
+  "weaponSuites": [
+    {
+      "label": "Models/combat/checkpoints",
+      "passed": 231,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "label": "Scout/hounds/devices/support",
+      "passed": 199,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "label": "PHG/mimicry/campaign writes",
+      "passed": 189,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "label": "Isles scheduler",
+      "passed": 7,
+      "failed": 0,
+      "skipped": 0
+    }
+  ],
+  "nativeUi": {
+    "passed": 16,
+    "expected": 16,
+    "weaponPixelsPassed": 36,
+    "nativeAssetsServed": 241,
+    "missingAssets": 0,
+    "errors": 0,
+    "evidence": "native-ui-and-weapons/qualification.json"
+  },
+  "isles": {
+    "receiver": {
+      "passed": 13,
+      "expected": 13,
+      "probesPassed": 16,
+      "status": "PASS"
+    },
+    "multiclient": {
+      "passed": 16,
+      "expected": 21,
+      "probesPassed": 16,
+      "status": "FAIL",
+      "failedControl": "real local WS voice playback drives the native observer face",
+      "fourChannelOverlapObservedMs": 219.199951,
+      "remainingUnqualifiedControls": 5
+    },
+    "evidence": "isles/qualification.json",
+    "diagnosis": "The new local WS receiver scene had no public audio activation after its entry click. A subsequent QA-only correction must be executed on its own source head."
+  },
+  "boarding": {
+    "runId": 48422038931,
+    "jobId": 148725608399,
+    "status": "PASS",
+    "suites": [
+      335,
+      6,
+      30
+    ],
+    "lint": "PASS",
+    "types": "PASS",
+    "evidence": "native-ui-and-weapons/qualification.json"
+  }
+}

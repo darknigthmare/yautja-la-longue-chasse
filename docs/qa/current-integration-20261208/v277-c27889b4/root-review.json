@@ -1,0 +1,150 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "/root",
+  "reviewedAtUtc": "2026-12-09T23:10:10.644600+00:00",
+  "status": "PASS_INDEPENDENT_BYTE_REVIEW_NOT_GAMEPLAY_CERTIFICATION",
+  "sourceCommit": "c27889b431a0376da9ab78cd122c22ac49ad5066",
+  "sourceTree": "21c6d31adef6f4f9e8fb84331d0aac8a1ea0b151",
+  "previousIntegrationCommit": "0165053d205959a1992e29d0fce58ea30dd5cf54",
+  "previousInventorySha256": "ca2064141bfa8e42a9324c4e8580d41e1d8bfd6f835c817ac72696abe6ca26f8",
+  "baseAncestryFromRawCommitParents": [
+    "c27889b431a0376da9ab78cd122c22ac49ad5066",
+    "23eac60471f9ecd7cf9cbea5b546ed083bd89162",
+    "8e2397522bcd9f96aafe65e4844813888b71323c",
+    "0165053d205959a1992e29d0fce58ea30dd5cf54"
+  ],
+  "officialArchiveSha256": "1845adf862d8f03481c319d124df4a9b5d097e432c60a18e988f1f33ac05317d",
+  "candidateSha256": "9258d17ffd436bfcfd72eea9f7f3f4ece5bc2ffd2ade14a524b60df27e672b7e",
+  "candidateGitBlob": "4fec00acd88729049ee64f154f10fdabd840aa81",
+  "files": 6578,
+  "bytes": 2756531131,
+  "reusedRowsAndIdenticalGitObjects": 6563,
+  "rehashedChangedInputs": [
+    {
+      "path": ".github/workflows/modular-weapons-gameplay.yml",
+      "bytes": 17964,
+      "sha256": "fe77675bcf33ccd88b3b620e886778e34af85b52674db855477dd3f85939ac28",
+      "gitBlob": "9a86650367d4d2462593255dbbcd254f7a85c02e"
+    },
+    {
+      "path": ".github/workflows/yautja-triad-tactics-v25.yml",
+      "bytes": 3242,
+      "sha256": "2aca7d5fe23a583741c4aa3527df55f59728258ea014078f97e3f16ed0414e3e",
+      "gitBlob": "70151c5792bac12b06276f71c1919314ed3e312a"
+    },
+    {
+      "path": "app/game/HuntCanvas.tsx",
+      "bytes": 996071,
+      "sha256": "c3935694ccabf60ceaf63d0cdb3c60aa664b6171b9c04a5690424d0d108428e9",
+      "gitBlob": "a46b6c144b98e937249082b83e1518ced98805d5"
+    },
+    {
+      "path": "app/game/IslesModeV1.tsx",
+      "bytes": 203168,
+      "sha256": "773daa12d3e00f6700301d97d75231e90d45849fd7364faa7f33171d223691d2",
+      "gitBlob": "482ad6f2000b3de463a73bc9385968e23b849010"
+    },
+    {
+      "path": "app/game/components/HuntMimicryControlsV275.module.css",
+      "bytes": 6348,
+      "sha256": "fc151739fbf4a08f9723a8b45e9418acef24d445d3328c5049511d6e77af26b0",
+      "gitBlob": "009dbba3b43c0c0c5de7f6b5d06ea6a46a3cc3cd"
+    },
+    {
+      "path": "app/game/components/HuntMimicryControlsV275.tsx",
+      "bytes": 13516,
+      "sha256": "819a563f76650d35d704bbb51c30bfc99ee1a48c2a3125abeb7bea0d72b709d3",
+      "gitBlob": "4da4a643974056d630cc48126005eabc3b7af9e9"
+    },
+    {
+      "path": "scripts/qa-hunt-mimicry-management-v276.mjs",
+      "bytes": 27216,
+      "sha256": "a3fc45ef7e082378716d4eefe8c6e11839c43054af40404706f9e58254cd5664",
+      "gitBlob": "ceea73d15768457f02c07a593ea542602d2cbda7"
+    },
+    {
+      "path": "scripts/qa-isles-v273-render-profile-instrument.mjs",
+      "bytes": 4914,
+      "sha256": "9ee03956db018ee6f7f993463ffff042cfeaff0775ab5c1cb267d1079e239855",
+      "gitBlob": "baf023a7d2da9b73fc4f4ca236954e7b50b62b76"
+    },
+    {
+      "path": "scripts/test-phg-continuation-v276.mjs",
+      "bytes": 1240,
+      "sha256": "59d68e69d37ecfbcdbad113b4416681dbb2b508754a8deab6d2b1c69cea68940",
+      "gitBlob": "5e09acffeaedc204f36f5e13b9ee3ccc4e4d86da"
+    },
+    {
+      "path": "tests/browser/hunt-mimicry-management-v276.fixture.jsx",
+      "bytes": 13011,
+      "sha256": "8dd757d531d92d73a1cadaafe4c5c2306a066ce9557f60576f3c8c511d5f2d9d",
+      "gitBlob": "2dfd5f6237297b62a4af35b24b92441614564d5d"
+    },
+    {
+      "path": "tests/fixtures/phg-native-assets-v276.json",
+      "bytes": 17209,
+      "sha256": "820f21afff4d88bd53abc2ea09f04f911605c818b374de18567e7761a89fca51",
+      "gitBlob": "84df951c3fb0ac1fd9432101ae2c2986a5c967d5"
+    },
+    {
+      "path": "tests/hunt-jump-assist-runtime.test.mjs",
+      "bytes": 25694,
+      "sha256": "61f23ea6b8083b5a6fee5d5fe62757ed951fe3f1cde5c671ecc0c404cbec813c",
+      "gitBlob": "6b0b86beff28d90a73cb46b262991e2fa70619f0"
+    },
+    {
+      "path": "tests/hunt-support-native-v4.test.mjs",
+      "bytes": 31019,
+      "sha256": "8555e62f3499f8b3aeb44b6c2763bf75f1f8fa11903b03bede59bb397ebea6c9",
+      "gitBlob": "7d3d34533bfaadd8adaac3b558c7dc86b18186c7"
+    }
+  ],
+  "rehashedAddedInputs": [
+    {
+      "path": "app/game/isles/islesFrameSchedulerV277.ts",
+      "bytes": 1823,
+      "sha256": "74697d55754fcb3cd68391a0adc1b247aaa3371017eae26e6ddeef25d68ec905",
+      "gitBlob": "2bdce35efe6ba910539b9bbd4e14ef1b6c1d6471"
+    },
+    {
+      "path": "app/game/systems/mimicryPreviewV277.ts",
+      "bytes": 2906,
+      "sha256": "409422b4054924d685bb44299b1f920cd47f67f75e68872f68e7d41279cb0271",
+      "gitBlob": "6344d76d5f75148145c2d0f703859e5c0581cfed"
+    }
+  ],
+  "removedInputs": [],
+  "allApplicationFilesCovered": true,
+  "explicitSourceInputsCovered": true,
+  "originalNativePinsPreserved": true,
+  "publicChanges": [],
+  "protectedInventories": [
+    {
+      "path": "docs/qa/current-integration-20261103/runtime-inputs.json",
+      "bytes": 630955,
+      "sha256": "82f1b95b3e074bb33006b52dc70ab615c3f8b9d536b586810bf04a2666cf6372"
+    },
+    {
+      "path": "docs/qa/current-integration-20261208/runtime-inputs.json",
+      "bytes": 1276845,
+      "sha256": "ca2064141bfa8e42a9324c4e8580d41e1d8bfd6f835c817ac72696abe6ca26f8"
+    }
+  ],
+  "currentSourceCheck": {
+    "result": "PASS_CURRENT_SOURCE_INPUTS",
+    "sourceRef": "c27889b431a0376da9ab78cd122c22ac49ad5066",
+    "files": 6266,
+    "bytes": 201638848,
+    "inventorySha256": "5603251f585db018564e5e8d6cfe7520bc0d8ed6b0cfe077badf7e38d0874b80",
+    "currentSourceCovered": true,
+    "runtimeExecuted": false,
+    "historicalInventoryRewritten": false
+  },
+  "recomputedCurrentSourceSha256": "5603251f585db018564e5e8d6cfe7520bc0d8ed6b0cfe077badf7e38d0874b80",
+  "rawReceiptKeptUnmodified": true,
+  "limits": [
+    "Official recipe import closure is checked by the unchanged generator on the runner; this review checks its output and explicitly declared inputs.",
+    "Unchanged runtime rows are reused only when both the previous admitted row and the complete Git entry are identical.",
+    "No gameplay, hardware audio, artistic fidelity or deployment is certified by this byte review."
+  ]
+}
