@@ -63,6 +63,14 @@ const assets = [];
 for (const c of calibration.assets) {
   const receiptPath = path.join(here, 'receipts', c.id+'.json');
   const receipt = JSON.parse(await fs.readFile(receiptPath, 'utf8'));
+  // Receipts retain the author's absolute paths; read repo files in this checkout.
+  const authoredRoot = path.resolve(path.dirname(receipt.promptPath), '../../../../..');
+  const localPath = (source) => {
+    const relative = path.relative(authoredRoot, source);
+    if (path.isAbsolute(relative) || relative === '..' || relative.startsWith('..'+path.sep)) throw new Error('Receipt path outside authoring repo: '+source);
+    return path.join(root, relative);
+  };
+  const promptPath = localPath(receipt.promptPath);
   const pngPath = path.join(publicDir, c.id+'.png'), webpPath = path.join(publicDir,c.id+'.webp');
   const png = await facts(pngPath);
   if (png.alpha.zeroPixels === 0 || png.alpha.borderVisiblePixels16 > 0) throw new Error('Transparency/border defect: '+c.id);
@@ -81,14 +89,17 @@ for (const c of calibration.assets) {
   } else await fs.writeFile(webpPath, webpBuffer);
   const webp = await facts(webpPath, webpBuffer);
   if (webp.width !== png.width || webp.height !== png.height || webp.alpha.sha256 !== png.alpha.sha256) throw new Error('WebP changed dimensions or alpha: '+c.id);
-  const promptBuffer = await fs.readFile(receipt.promptPath), promptText = promptBuffer.toString('utf8').trimEnd();
+  const promptBuffer = await fs.readFile(promptPath), promptText = promptBuffer.toString('utf8').trimEnd();
   const references = [];
-  for (const p of receipt.referencePaths) references.push({ path: rel(p), sha256: hash(await fs.readFile(p)) });
+  for (const p of receipt.referencePaths) {
+    const file = localPath(p);
+    references.push({ path: rel(file), sha256: hash(await fs.readFile(file)) });
+  }
   const priorAttempts = receipt.attempt === 2 ? [{ prompt:rel(path.join(here,'attempts',c.id+'.attempt1.prompt.txt')), receipt:rel(path.join(here,'attempts',c.id+'.attempt1.receipt.json')), accepted:false, reason:receipt.correctionReason }] : [];
   assets.push({ id:c.id, kind:receipt.kind, sourceCharacterId:receipt.sourceCharacterId, phase:receipt.phase, interaction:receipt.interaction,
     family:families[receipt.family] ?? receipt.family, png, runtime:webp, sha256:png.sha256, bytes:png.bytes,
     sprite:{src:webp.src,width:webp.width,height:webp.height,bounds:webp.bounds,facing:'right',pivot:c.pivot,...(c.referenceBodyHeight?{referenceBodyHeight:c.referenceBodyHeight}:{})},
-    calibration:c, recommendedSceneWidth:c.recommendedSceneWidth, prompt:rel(receipt.promptPath),promptFileSha256:hash(promptBuffer),submittedPromptSha256:hash(Buffer.from(promptText)),promptText,
+    calibration:c, recommendedSceneWidth:c.recommendedSceneWidth, prompt:rel(promptPath),promptFileSha256:hash(promptBuffer),submittedPromptSha256:hash(Buffer.from(promptText)),promptText,
     generation:{tool:receipt.tool,output:receipt.generationOutput,sourceFile:receipt.generatedSource,sourceSha256:generatedSha256,byteIdenticalSourceCopy:true,transparentBackgroundRequested:true},
     references,receipt:rel(receiptPath),priorAttempts,reviewNotes:c.reviewNotes,status:'generated-and-agent-inspected',humanArtValidated:false,canonicalFidelity:'original-project-adaptation-not-certified-1-to-1',animationStatus:receipt.kind==='character-pose'?'single-key-pose-not-animation-cycle':'single-static-prop',sourcePixelEditsPerformed:false });
 }

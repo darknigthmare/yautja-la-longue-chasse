@@ -1,8 +1,8 @@
 {
   "schema": "yautja.amengi-production-v2.package.v1",
   "archive": "public/game/amengi-v1/production-v2/amengi-production-v2-20261209.zip",
-  "bytes": 39070259,
-  "sha256": "d74eb900e4114771d626c97e1f1141b6141d57accd5bf9ef8c5b1b427505c848",
+  "bytes": 39070447,
+  "sha256": "0fcfa75aede64ffac3e9d875483ac300befdd86b3d6e80f0038dd850d2f847ea",
   "entrypoint": "public/game/amengi-v1/production-v2/index.html",
   "entries": [
     {
@@ -42,8 +42,8 @@
     },
     {
       "path": "art-source/amengi/20261209/production-v2/export-runtime.mjs",
-      "bytes": 9475,
-      "sha256": "23b72dd71b053b0636a7bf0db2cdf02cc6cf102d7e76103f705f48dc5504e65f"
+      "bytes": 10025,
+      "sha256": "f2e5c078dba0bf5c467b2dc7660564ae3d2df5b3f7d3c4447a172d70b4c78ac1"
     },
     {
       "path": "art-source/amengi/20261209/production-v2/manifest.json",
