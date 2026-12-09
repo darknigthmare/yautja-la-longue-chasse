@@ -1,0 +1,10 @@
+Capturing surface: real pixels and actual shadow work
+Capturing underground-first: real pixels and actual shadow work
+PASS real native assets, production quality, first allocation and fallback replacement
+PASS actual shadow matrix updates and depth draw calls match the scoped two-pass policy
+PASS animated caster, visible accessory guard and explicit invalidation execute real shadow draws
+PASS native cloak transitions, optical emissions, leap rigs and thermal rendering remain active
+PASS background and main exceptions are recorded before recovery and restore policy after the production fix
+PASS all sampled scene, body and optical RGBA pixels remain exactly equal before and after
+PASS owned render resources and native canvases are released
+{"status":"PASS","mode":"after","checks":7,"snapshots":24,"output":"/workspace/scratch/da24e726fdf1/yautja-v273/production/continuity-20261209-v274/shadow-reuse/after-01"}
