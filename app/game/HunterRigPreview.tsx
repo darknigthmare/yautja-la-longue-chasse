@@ -6,6 +6,8 @@ import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react"
 import { hunterAppearanceHasMask, normalizeUserHunterVariant, retargetUserHunterRigFrame, userHunterVariantById, userHunterVariantLayers } from "./userHunterVariants";
 import GoldenAngelScabbardLayersV252 from "./GoldenAngelScabbardLayersV252";
 import { goldenAngelScabbardV252 } from "./hunterGoldenAngelScabbardV252";
+import FeralBackpackLayerV253 from "./FeralBackpackLayerV253";
+import { feralBackpackSelectedV253, feralBackpackV253 } from "./hunterFeralBackpackV253";
 import { containHunterPreview, HUNTER_PREVIEW_CANVAS_BOUNDS, transformHunterPreviewBounds,
   unionHunterPreviewBounds, type HunterPreviewBounds, type HunterPreviewViewport } from "./hunterRigPreviewFraming";
 import { producedArsenalAimRegistration, producedArsenalNockedArrowRegistration, producedArsenalRigPlacement, producedArsenalVisualFor, producedArsenalVisualsFor,
@@ -505,9 +507,11 @@ export function HunterRigPreview({
     relativeBoneMatrix(frame, BIND_FRAME, boneId);
   const [failedUserAssets, setFailedUserAssets] = useState<Readonly<Record<string, true>>>({});
   const selectedUserVariant = userHunterVariantById(normalizeUserHunterVariant(appearance.userVariant)?.variantId);
+  const replacesBackpack = feralBackpackSelectedV253(appearance);
   const gripHands = mountedGripHands ? mountedGripHandSelections(appearance) : [];
   const bodyProfile = mountedBodyProfileAmount > 0 && rigFrame ? mountedBodyProfileFor(appearance) : null;
   const userLayers = mountedBodyProfileLayers(userHunterVariantLayers(appearance, frame, maskWorn), frame, bodyProfile, mountedBodyProfileAmount)
+    .filter(layer => !replacesBackpack || layer.part.slot !== "backpack")
     .filter(layer => !gripHands.some(hand => hand.hidesAnatomy && hand.bone === layer.part.bone && layer.part.slot.startsWith("hand-")))
     .map(layer => {
       const grip = gripHands.find(hand => hand.asset.sourcePartId === layer.part.id)?.asset;
@@ -524,11 +528,13 @@ export function HunterRigPreview({
     else userLayerGroups.set(layer.part.id, [layer]);
   }
   if (userVariantActive) frame = retargetUserHunterRigFrame(appearance, frame);
+  const backpack = feralBackpackV253(appearance, frame);
   const scabbard = goldenAngelScabbardV252(appearance, weaponIds, frame,
     { activeWeaponId: carriedWeaponId, handsOccupied: mountedCarry });
   const stowedWeapons = mountedCarry ? mountedHunterCarryLayers(appearance,
     scabbard ? weaponIds.filter(id => id !== "sword") : weaponIds, frame) : [];
   if (hunterMountedBoneVisible("torso", layerVisibility)) {
+    if (backpack) includeFrameLayer(backpack.matrix, backpack.sourceVisibleBounds);
     for (const layer of scabbard?.layers ?? []) includeFrameLayer(layer.matrix, layer.sourceVisibleBounds);
   }
 
@@ -704,6 +710,7 @@ export function HunterRigPreview({
 
   const contents = (
     <>
+      {hunterMountedBoneVisible("torso", layerVisibility) && <FeralBackpackLayerV253 layer={backpack} />}
       {hunterMountedBoneVisible("torso", layerVisibility) && <GoldenAngelScabbardLayersV252 assembly={scabbard} />}
       <style>
         {`

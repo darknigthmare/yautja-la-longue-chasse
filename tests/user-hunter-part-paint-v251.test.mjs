@@ -66,6 +66,7 @@ import{defaultSave}from'./app/game/save';
 import{selectUserHunterVariant,userHunterVariantParts,userHunterVariantLayers,retargetUserHunterRigFrame}from'./app/game/userHunterVariants';
 import{drawPaintedUserHunterLayerV251,paintedUserHunterPartV251}from'./app/game/userHunterPartCanvasV251';
 import{goldenAngelScabbardV252,drawGoldenAngelScabbardLayerV252}from'./app/game/hunterGoldenAngelScabbardV252';
+import{feralBackpackV253,feralBackpackSelectedV253,drawFeralBackpackLayerV253}from'./app/game/hunterFeralBackpackV253';
 import{drawTraversalAvatarV246}from'./app/game/homeworldTraversalAvatarV246';
 import{solveHunterRig}from'./app/game/hunterRig';
 import{hunterWeaponIsCarried}from'./app/game/systems/huntSystems';

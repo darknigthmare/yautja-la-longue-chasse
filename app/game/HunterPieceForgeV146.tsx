@@ -53,6 +53,7 @@ import UserHunterVariantEditor from "./UserHunterVariantEditor";
 import ProducedBodyStudy from "./ProducedBodyStudy";
 import HunterOfficialVariantArchiveV181, { OFFICIAL_SLOT_LABELS_V181 } from "./HunterOfficialVariantArchiveV181";
 import { applyHunterOfficialVariantV181 } from "./hunterOfficialVariantsV181";
+import { clearFeralBackpackV253, feralBackpackReferenceV253 } from "./hunterFeralBackpackV253";
 import { hunterCustomizationCoverageV249 } from "./hunterCustomizationCoverageV249";
 import styles from "./HunterPieceForgeV146.module.css";
 
@@ -428,20 +429,22 @@ export default function HunterPieceForgeV146({
     {tab === "catalogue" && <div className={styles.panel} data-workshop-catalogue-v249>
       <details className={styles.group}>
         <summary>Couverture de toutes les catégories</summary>
-        <p className={styles.note}>Les pièces modulaires et les modèles d’arsenal sont comptés séparément des modules natifs et des études fixes restantes. Plusieurs pièces ou modèles liés à une même référence comptent une seule fois ; leur adaptation reste à valider.</p>
+        <p className={styles.note}>Les pièces modulaires, les modèles d’arsenal et les accessoires raccordés sont comptés séparément des modules natifs et des études fixes restantes. Plusieurs pièces ou modèles liés à une même référence comptent une seule fois ; leur adaptation reste à valider.</p>
         <div className={styles.coverageScroll}><table className={styles.coverageTable}>
           <caption>Références de la bible et disponibilité actuelle</caption>
-          <thead><tr><th>Catégorie</th><th>Modules natifs</th><th>Références modulaires</th><th>Modèles d’arsenal</th><th>Teintes / matières</th><th>Études fixes restantes</th><th>À illustrer / relier</th></tr></thead>
+          <thead><tr><th>Catégorie</th><th>Modules natifs</th><th>Références modulaires</th><th>Modèles d’arsenal</th><th>Accessoires raccordés</th><th>Teintes / matières</th><th>Études fixes restantes</th><th>À illustrer / relier</th></tr></thead>
           <tbody>{coverage.map(row => <tr key={row.slot} data-workshop-coverage-slot={row.slot}>
             <th scope="row">{OFFICIAL_SLOT_LABELS_V181[row.slot]}</th><td>{row.runtimeModuleCount}</td>
             <td data-workshop-modular-coverage-v250={row.slot}>{row.modularReferenceCount}</td>
             <td data-workshop-arsenal-coverage-v251={row.slot}>{row.arsenalReferenceCount}</td>
+            <td data-workshop-accessory-coverage-v253={row.slot}>{row.accessoryReferenceCount}</td>
             <td>{row.tintStudyCount + row.materialStudyCount}</td><td>{row.producedStudyCount}</td><td>{row.missingArtCount}</td>
           </tr>)}</tbody>
         </table></div>
       </details>
       <HunterOfficialVariantArchiveV181 appearance={draft} disabled={disabled}
-        onApply={(id, modelId) => { if (!disabled) setDraft(current => applyHunterOfficialVariantV181(current, id, modelId)); }} />
+        onApply={(id, modelId) => { if (!disabled) setDraft(current => applyHunterOfficialVariantV181(current, id, modelId)); }}
+        onRemove={id => { if (!disabled && feralBackpackReferenceV253(id)) setDraft(current => clearFeralBackpackV253(current)); }} />
     </div>}
 
     {tab === "pieces" && <div className={styles.panel}>

@@ -15,6 +15,7 @@ import { hunterOfficialModularPartV250, hunterOfficialModularPartAppliedV250 } f
 import { hunterOfficialArsenalLinksV251 } from "./hunterOfficialArsenalLinksV251";
 import HunterOfficialArsenalChoicesV251 from "./HunterOfficialArsenalChoicesV251";
 import { hunterOfficialNativeBodyTargetV251, hunterOfficialNativePartAppliedV251 } from "./hunterOfficialNativeSelectionV251";
+import { feralBackpackReferenceV253, feralBackpackSourceV253 } from "./hunterFeralBackpackV253";
 
 export const OFFICIAL_SLOT_LABELS_V181: Readonly<Record<HunterOfficialSlotV181, string>> = {
   biomask: "Biomasks",
@@ -100,6 +101,7 @@ const CONTINUITY_LABELS_V184: Readonly<Record<HunterOfficialContinuityV184, stri
 export interface HunterOfficialVariantArchivePropsV181 {
   appearance: HunterAppearance;
   onApply: (id: string, arsenalModelId?: string) => void;
+  onRemove?: (referenceId: string) => void;
   disabled?: boolean;
 }
 
@@ -111,11 +113,11 @@ const PAGE_SIZE_V252 = 12;
  * saves the selection through the caller's existing atomic save mechanism.
  */
 export default function HunterOfficialVariantArchiveV181({
-  appearance, onApply, disabled = false,
+  appearance, onApply, onRemove, disabled = false,
 }: HunterOfficialVariantArchivePropsV181) {
   const [slot, setSlot] = useState<"all" | HunterOfficialSlotV181>("all");
   const [medium, setMedium] = useState<"all" | HunterOfficialMediaV181>("all");
-  const [readiness, setReadiness] = useState<"all" | HunterOfficialIntegrationV181 | "modular-part-v250" | "arsenal-model-v251">("all");
+  const [readiness, setReadiness] = useState<"all" | HunterOfficialIntegrationV181 | "modular-part-v250" | "arsenal-model-v251" | "accessory-v253">("all");
   const [lot, setLot] = useState<"all" | "v186" | "v185" | "v184" | "v183" | "v182" | "v181">("all");
   const [continuity, setContinuity] = useState<"all" | HunterOfficialContinuityV184>("all");
   const [search, setSearch] = useState("");
@@ -145,7 +147,9 @@ export default function HunterOfficialVariantArchiveV181({
       (readiness === "all" || (readiness === "modular-part-v250"
         ? !!hunterOfficialModularPartV250(item.id)
         : readiness === "arsenal-model-v251" ? !!hunterOfficialArsenalLinksV251(item.id).length
-        : item.integration === readiness && !hunterOfficialModularPartV250(item.id) && !hunterOfficialArsenalLinksV251(item.id).length)) &&
+        : readiness === "accessory-v253" ? feralBackpackReferenceV253(item.id)
+        : item.integration === readiness && !hunterOfficialModularPartV250(item.id) && !hunterOfficialArsenalLinksV251(item.id).length
+          && !feralBackpackReferenceV253(item.id))) &&
       (lot === "all" ||
         (lot === "v186" ? item.id.startsWith("v186-") :
         lot === "v185" ? item.id.startsWith("v185-") :
@@ -161,10 +165,11 @@ export default function HunterOfficialVariantArchiveV181({
 
   const count = (kind: HunterOfficialIntegrationV181) =>
     HUNTER_OFFICIAL_VARIANTS_V181.filter(entry => entry.integration === kind && !hunterOfficialModularPartV250(entry.id)
-      && !hunterOfficialArsenalLinksV251(entry.id).length).length;
+      && !hunterOfficialArsenalLinksV251(entry.id).length && !feralBackpackReferenceV253(entry.id)).length;
   const modularCount = HUNTER_OFFICIAL_VARIANTS_V181.filter(entry => hunterOfficialModularPartV250(entry.id)).length;
   const arsenalCount = HUNTER_OFFICIAL_VARIANTS_V181.filter(entry => !hunterOfficialModularPartV250(entry.id)
     && hunterOfficialArsenalLinksV251(entry.id).length).length;
+  const accessoryCount = HUNTER_OFFICIAL_VARIANTS_V181.filter(entry => feralBackpackReferenceV253(entry.id)).length;
   const resetPage = () => setPage(0);
   const pages = Math.ceil(filtered.length / PAGE_SIZE_V252);
   const currentPage = Math.min(page, Math.max(0, pages - 1));
@@ -189,7 +194,7 @@ export default function HunterOfficialVariantArchiveV181({
       Films, jeux et figurines : les références documentées sont regroupées par partie du corps.
       Les formes non dessinées sont enregistrables comme choix de référence, mais ne changent
       pas artificiellement le sprite actuellement visible. Les pièces modulaires raccordées,
-      les modèles d’arsenal, les modules locaux et les études de teintes et de matières déjà présentes sont applicables.
+      les modèles d’arsenal, les accessoires raccordés au corps, les modules locaux et les études de teintes et de matières déjà présentes sont applicables.
       Chaque pièce modulaire indique son corps source et conserve une adaptation à valider.
     </p>
     <p className={styles.counts} role="status">
@@ -197,6 +202,7 @@ export default function HunterOfficialVariantArchiveV181({
       {" "}{count("reuse-module")} modules réutilisables ·
       {" "}{modularCount} références avec pièces modulaires ·
       {" "}{arsenalCount} références avec modèles d’arsenal ·
+      {" "}{accessoryCount} accessoire dorsal raccordé ·
       {" "}{count("teinte-interpretee")} palettes simulées ·
       {" "}{count("etude-materiau-local")} études de matières déjà intégrées ·
       {" "}{count("reference-a-illustrer")} références à illustrer ou à relier
@@ -258,6 +264,7 @@ export default function HunterOfficialVariantArchiveV181({
           <option value="reuse-module">Module local disponible</option>
           <option value="modular-part-v250">Pièce modulaire disponible, adaptation à valider</option>
           <option value="arsenal-model-v251">Modèle d’arsenal disponible</option>
+          <option value="accessory-v253">Accessoire dorsal disponible</option>
           <option value="teinte-interpretee">Étude de teinte applicable</option>
           <option value="etude-materiau-local">Matière locale existante</option>
           <option value="reference-a-illustrer">Sprite spécifique manquant</option>
@@ -282,6 +289,7 @@ export default function HunterOfficialVariantArchiveV181({
         const selected = appearance.officialSelectionsV181?.[item.slot] === item.id;
         const modular = hunterOfficialModularPartV250(item.id);
         const arsenal = hunterOfficialArsenalLinksV251(item.id);
+        const accessory = feralBackpackReferenceV253(item.id) ? feralBackpackSourceV253() : null;
         const sameModularBody = !!modular && appearance.userVariant?.variantId === modular.variantId;
         const modularApplied = !!modular && hunterOfficialModularPartAppliedV250(appearance, item.id);
         const nativeTarget = hunterOfficialNativeBodyTargetV251(appearance, item);
@@ -290,7 +298,8 @@ export default function HunterOfficialVariantArchiveV181({
         return <article key={item.id} className={styles.item} data-official-part-slot={item.slot}
           data-official-reference-v251={item.id}
           data-visual-integration={item.integration} data-modular-part-v250={modular?.referenceId}
-          data-official-arsenal-reference-v251={arsenal.length ? item.id : undefined}>
+          data-official-arsenal-reference-v251={arsenal.length ? item.id : undefined}
+          data-official-accessory-v253={accessory ? item.id : undefined}>
           <div className={styles.itemHead}>
             <strong>{item.label}</strong>
             <span className={styles.slotLabel}>{OFFICIAL_SLOT_LABELS_V181[item.slot]}</span>
@@ -303,6 +312,7 @@ export default function HunterOfficialVariantArchiveV181({
           <p className={styles.integration}>{modular
             ? "Pièce modulaire disponible, adaptation à valider"
             : arsenal.length ? "Modèle d’arsenal disponible, adaptation à valider"
+            : accessory ? "Accessoire dorsal disponible, adaptation à valider"
             : item.integration === "reference-a-illustrer" && hunterOfficialPartArtStudyV215(item.id)
             ? "Étude visuelle disponible · sprite équipable à terminer" : INTEGRATION_LABELS[item.integration]}{canUseMaterial ? "" : " · Cette matière de biomask est incompatible avec la classe actuelle ; référence seule"}</p>
           <p>{item.note}</p>
@@ -317,11 +327,26 @@ export default function HunterOfficialVariantArchiveV181({
             par ce gabarit et y applique {item.native?.field === "biomaskId" ? "le masque" : "la pièce"}.
             Les couleurs, les modèles d’arsenal et l’emport sont conservés.
           </p>}
-          {!arsenal.length && <HunterOfficialPartArtPreviewV215 referenceId={item.id} />}
+          {!arsenal.length && !accessory && <HunterOfficialPartArtPreviewV215 referenceId={item.id} />}
+          {accessory && <div className={styles.arsenalChoices}>
+            <div className={styles.arsenalArt}>
+              <img src={accessory.src} width={accessory.width} height={accessory.height} loading="lazy" decoding="async"
+                alt="Backpack magnétique Feral, source conservée" data-official-accessory-image-v253={accessory.id} />
+            </div>
+            <p>Porté derrière le torse, avec les mouvements du corps et son camouflage.
+              Le choix remplace visuellement la pièce backpack modulaire, qui revient au retrait.
+              Il ne change ni les armes ni les capacités. Fidélité 1:1 non certifiée.</p>
+            <div className={styles.actions}>
+              <button type="button" disabled={disabled || selected} onClick={() => onApply(item.id)}
+                aria-pressed={selected}>{selected ? "Backpack Feral déjà porté" : "Porter le backpack Feral"}</button>
+              {selected && onRemove && <button type="button" disabled={disabled}
+                onClick={() => onRemove(item.id)}>Retirer le backpack Feral</button>}
+            </div>
+          </div>}
           <HunterOfficialArsenalChoicesV251 appearance={appearance} referenceId={item.id}
             disabled={disabled} onApply={onApply} />
           <div className={styles.actions}>
-            {!arsenal.length && <button type="button" disabled={disabled || (modular ? modularApplied : item.native ? nativeApplied : selected)} onClick={() => onApply(item.id)}>
+            {!arsenal.length && !accessory && <button type="button" disabled={disabled || (modular ? modularApplied : item.native ? nativeApplied : selected)} onClick={() => onApply(item.id)}>
               {modular ? modularApplied ? "Pièce modulaire déjà en place"
                 : sameModularBody ? modular.parts.length > 1 ? "Restaurer les pièces correspondantes" : "Restaurer cette pièce"
                   : "Charger le corps " + modular.variant.name + " avec " + (modular.parts.length > 1 ? "ces pièces" : "cette pièce")

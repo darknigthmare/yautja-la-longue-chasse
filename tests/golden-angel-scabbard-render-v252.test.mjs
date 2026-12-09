@@ -17,6 +17,7 @@ const bundle = await build({
     export { defaultSave, normalizeSave } from "./app/game/save.ts";
     export * from "./app/game/producedArsenal.ts";
     export * from "./app/game/hunterGoldenAngelScabbardV252.ts";
+    export * from "./app/game/hunterFeralBackpackV253.ts";
     export * from "./app/game/hunterRig.ts";
     export * from "./app/game/userHunterVariants.ts";
     export * from "./app/game/hunterNativeAccessories.ts";
@@ -37,7 +38,7 @@ const ast = ts.createSourceFile("HuntCanvas.tsx", source, ts.ScriptTarget.Latest
 const names = ["HUNTER_HAND_WEAPON_PIVOT", "HUNTER_BIND_FRAME", "HUNTER_BACK_PARTS", "HUNTER_CORE_PARTS", "HUNTER_FRONT_PARTS",
   "clamp", "selectedHandWeapon", "equippedWeapon", "applyAffine", "drawRegisteredLayer", "drawProducedArsenalLayer",
   "drawHunterHandWeapon", "drawHunterWristCannon", "drawUserHunterInHunt", "drawHunterLayered",
-  "solvePlayerRigFrame", "producedArsenalRuntimeVisuals"];
+  "solvePlayerRigFrame", "producedArsenalRuntimeVisuals", "queueUserHunterVariantRuntime", "hunterAppearanceForLoadedVariant"];
 const declarations = names.map(name => {
   const node = ast.statements.find(statement => ts.isFunctionDeclaration(statement) && statement.name?.text === name ||
     ts.isVariableStatement(statement) && statement.declarationList.declarations.some(declaration => declaration.name.getText(ast) === name));
@@ -145,6 +146,50 @@ test("the actual native and modular Hunt renderers keep the other active firearm
       cases++;
     }
   t.diagnostic(`${cases} actual renderer cases; other-weapon matrices match the same actor without the sword`);
+});
+
+test("Feral, Golden and an active rifle coexist in the actual renderers without loading or painting the replaced modular backpack", t => {
+  const backpackSource = m.feralBackpackSourceV253();
+  let cases = 0;
+  for (const body of ["native", "observations-spiked-tail", "observations-hornhead"])
+    for (const facing of [-1, 1]) for (const pose of ["idle", "run", "climb", "extract"]) {
+      const base = fixture(body, facing, 0, pose), previous = render(base);
+      const appearance = m.selectFeralBackpackV253(base.appearance, m.FERAL_BACKPACK_V253.referenceId);
+      const f = { ...base, appearance, assets: { ...base.assets,
+        // The real loader also prepares a selected mask while it is not worn.
+        // Remove only the replaced backpack below, not unrelated hidden assets.
+        hunterUserVariants: Object.fromEntries(m.userHunterVariantParts(appearance).map(part => [part.id, fakeImage(part)])),
+        hunterProducedArsenal: { ...base.assets.hunterProducedArsenal, [backpackSource.id]: fakeImage(backpackSource) } } };
+      const replaced = m.userHunterVariantParts(appearance).filter(part => part.slot === "backpack");
+      for (const part of replaced) delete f.assets.hunterUserVariants[part.id];
+      assert.strictEqual(runtime.hunterAppearanceForLoadedVariant(appearance, f.assets), appearance,
+        "a missing hidden backpack must not replace the chosen anatomy by its native fallback");
+      const requested = [];
+      runtime.queueUserHunterVariantRuntime(appearance, f.assets, src => requested.push(src));
+      for (const part of replaced) assert.ok(!requested.includes(part.src), "a replaced source is not queued");
+      const canvas = render(f), draws = matching(canvas.draws, backpackSource.id);
+      assert.equal(draws.length, 1, `${body}/${facing}/${pose}`);
+      assert.equal(draws[0].alpha, .73);
+      assert.equal(draws[0].clips.length, 1);
+      assert.ok(canvas.events.findIndex(event => event.id === backpackSource.id)
+        < canvas.events.findIndex(event => event.kind === "body"));
+      for (const part of replaced) assert.ok(!canvas.events.some(event => event.id === part.id));
+      const rifle = m.producedArsenalVisualFor(appearance, "rifle");
+      matrixClose(matching(canvas.draws, rifle.id)[0].matrix, matching(previous.draws, rifle.id)[0].matrix);
+      assert.equal(matching(canvas.draws, rifle.id)[0].clips.length, 0, "dorsal clipping does not leak into the rifle");
+      assert.equal(matching(canvas.draws, sources.sheath.id).length, 1);
+      assert.equal(matching(canvas.draws, sources.sword.id).length, 1);
+      const input = runtime.solvePlayerRigFrame(f.state);
+      const traversal = m.traversalAvatarLayersV246({ appearance, armorId: "scout", weaponIds: ["rifle", "sword"] }, input, true);
+      assert.equal(traversal.filter(layer => layer.backpack).length, 1);
+      for (const part of replaced) assert.ok(!traversal.some(layer => layer.id === part.id));
+      const markup = renderToStaticMarkup(createElement(m.HunterRigPreview, { appearance, weaponIds: ["rifle", "sword"],
+        armorId: "scout", rigFrame: input, mountedCarry: true, facing, layerVisibility: "near" }));
+      assert.equal([...markup.matchAll(/data-feral-backpack-v253=/g)].length, 1);
+      for (const part of replaced) assert.ok(!markup.includes(`src="${part.src}"`));
+      cases++;
+    }
+  t.diagnostic(`${cases} actual Hunt/DOM/traversal combinations, source-accurate image dimensions and actor alpha`);
 });
 
 test("switching the real active slot draws the sword, while climbing, extraction and field work stow only its hand copy", () => {

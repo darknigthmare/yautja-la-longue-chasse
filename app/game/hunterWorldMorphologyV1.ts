@@ -1,5 +1,7 @@
 import type { HunterAppearance, HunterBodyMorphId } from "./types";
 import { hunterBuildAllowedV180 } from "./hunterCustomizationV180.ts";
+import { userHunterVariantById } from "./userHunterVariants";
+import { hunterMorphologyMatchesModularBodyV253 } from "./hunterBodyIdentityV253";
 
 /** Art-direction ratios in world space, not canonical heights in metres.
  * The six native bodies keep their authored outlines and anatomical cutouts.
@@ -22,14 +24,21 @@ export function hunterWorldMorphologyV1(appearance: Partial<HunterAppearance> = 
     && hunterBuildAllowedV180(morph, requested)
     ? requested : "balanced";
   const build = BUILDS[buildId];
-  const augmented = appearance.morphologyProfileIdV185 === "assassin-upgrade-screen" && morph === "super";
+  // An old save can retain Assassin while a different installed body is visible.
+  // Validate the body ID so an invalid preset falling back to native Super still
+  // receives its legitimate Assassin proxy proportions.
+  const modularBody = userHunterVariantById(appearance.userVariant?.variantId);
+  const profileId = !modularBody || hunterMorphologyMatchesModularBodyV253(appearance.morphologyProfileIdV185, modularBody.id)
+    ? appearance.morphologyProfileIdV185 : undefined;
+  const augmented = !modularBody && profileId === "assassin-upgrade-screen" && morph === "super";
   const stature = augmented ? 1.46 : HUNTER_WORLD_STATURE_V1[morph];
   return {
-    bodyMorphId: morph, buildId, profileId: appearance.morphologyProfileIdV185 ?? morph,
+    bodyMorphId: morph, buildId, profileId: profileId ?? morph,
     heightScale: stature * build.height,
     widthScale: stature * build.width * (augmented ? 1.08 : 1),
     artStatus: augmented ? "anatomical-proxy-awaiting-dedicated-digitigrade-body" as const
-      : "native-body-with-authored-world-scale" as const,
+      : modularBody ? "modular-body-with-authored-world-scale" as const
+        : "native-body-with-authored-world-scale" as const,
   };
 }
 

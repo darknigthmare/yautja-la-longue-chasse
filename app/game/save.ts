@@ -150,6 +150,7 @@ import { normalizeHunterMorphologyProfileV185 } from "./hunterMorphologyProfiles
 import { normalizeOfficialSelectionsV181 } from "./hunterOfficialVariantsV181";
 import { normalizeProducedArsenalSelections } from "./producedArsenal";
 import { normalizeUserHunterVariant } from "./userHunterVariants";
+import { reconcileHunterBodyIdentityV253 } from "./hunterBodyIdentityV253";
 import { HUNTER_PIECE_IDS_V146, hasCustomPiecesV146, normalizeLightsV146,
   normalizePieceColorsV146, type HunterPieceIdV146 } from "./hunterPiecesV146";
 import { SKIN_PATTERN_IDS_V146, applyHeavyWearV146, earnedCosmeticsV146,
@@ -850,7 +851,11 @@ function normalizeAppearance(source: unknown): HunterAppearance {
       (Object.keys(extrasV180).length > 0 || officialSelectionsV181 !== undefined || morphologyProfileV185 !== undefined || assembliesV188 !== undefined)) appearance.presetId = "custom";
   }
 
-  return appearance;
+  // Reconcile only an admitted body. Missing/invalid presets keep the native
+  // reference fallback, including the existing Assassin proxy.
+  return appearance.userVariant
+    ? reconcileHunterBodyIdentityV253(appearance, appearance.userVariant.variantId)
+    : appearance;
 }
 
 function normalizeMissionProgress(

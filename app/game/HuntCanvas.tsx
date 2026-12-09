@@ -4,9 +4,11 @@ import { drawHuntEffectV209, queueHuntEffectsV209, type HuntEffectSheetsV209 } f
 import { producedArsenalAimRegistration, producedArsenalNockedArrowRegistration, producedArsenalRigPlacement, producedArsenalVisualFor, producedArsenalVisualsFor,
   producedArsenalCasterDrawsBehindBody, producedArsenalCasterIncludesMount, producedArsenalCasterRegistration,
   producedArsenalWristCannonRegistration, producedArsenalMuzzlePoint,
-  selectedProducedArsenal, type ProducedArsenalVisual } from "./producedArsenal";
+  selectedProducedArsenal, type ProducedArsenalAsset, type ProducedArsenalVisual } from "./producedArsenal";
 import { goldenAngelScabbardAssetsV252, goldenAngelScabbardV252,
   drawGoldenAngelScabbardLayerV252 } from "./hunterGoldenAngelScabbardV252";
+import { feralBackpackAssetsV253, feralBackpackSelectedV253, feralBackpackV253,
+  drawFeralBackpackLayerV253 } from "./hunterFeralBackpackV253";
 import { hunterAppearanceHasMask, normalizeUserHunterVariant, retargetUserHunterRigFrame, userHunterVariantLayers,
   userHunterVariantParts } from "./userHunterVariants";
 import { drawPaintedUserHunterLayerV251 } from "./userHunterPartCanvasV251";
@@ -794,8 +796,8 @@ function selectedHandWeapon(
 function producedArsenalRuntimeVisuals(
   appearance: HunterAppearance,
   loadout: Loadout,
-): readonly ProducedArsenalVisual[] {
-  const visuals = new Map<string, ProducedArsenalVisual>();
+): readonly ProducedArsenalAsset[] {
+  const visuals = new Map<string, ProducedArsenalAsset>();
   for (const equipmentId of [...loadout.weaponIds, ...loadout.gearIds]) {
     const entry = selectedProducedArsenal(appearance, equipmentId);
     for (const visual of entry?.visuals ?? []) {
@@ -807,6 +809,7 @@ function producedArsenalRuntimeVisuals(
     }
   }
   for (const visual of goldenAngelScabbardAssetsV252(appearance, loadout.weaponIds)) visuals.set(visual.id, visual);
+  for (const visual of feralBackpackAssetsV253(appearance)) visuals.set(visual.id, visual);
   return [...visuals.values()];
 }
 
@@ -830,7 +833,9 @@ function queueUserHunterVariantRuntime(
   bank: AssetBank,
   queueImage: (path: string, assign: (image: HTMLImageElement | null) => void) => void,
 ): void {
+  const replacesBackpack = feralBackpackSelectedV253(appearance);
   for (const part of userHunterVariantParts(appearance)) {
+    if (replacesBackpack && part.slot === "backpack") continue;
     queueImage(part.src, image => {
       bank.hunterUserVariants[part.id] = image && image.naturalWidth > 0 && image.naturalHeight > 0 ? image : null;
     });
@@ -839,7 +844,8 @@ function queueUserHunterVariantRuntime(
 
 /** Use one appearance for rendering and shot anchors when a source fails to load. The saved choice stays untouched. */
 function hunterAppearanceForLoadedVariant(appearance: HunterAppearance, bank: AssetBank): HunterAppearance {
-  const parts = userHunterVariantParts(appearance);
+  const replacesBackpack = feralBackpackSelectedV253(appearance);
+  const parts = userHunterVariantParts(appearance).filter(part => !replacesBackpack || part.slot !== "backpack");
   if (!parts.length || parts.every(part => bank.hunterUserVariants[part.id])) return appearance;
   const fallback = { ...appearance };
   delete fallback.userVariant;
@@ -4783,12 +4789,17 @@ function drawUserHunterInHunt(
   alpha: number,
   reducedMotion: boolean,
 ): boolean {
-  const layers = userHunterVariantLayers(appearance, frame, state.player.maskOn);
+  const replacesBackpack = feralBackpackSelectedV253(appearance);
+  const layers = userHunterVariantLayers(appearance, frame, state.player.maskOn)
+    .filter(layer => !replacesBackpack || layer.part.slot !== "backpack");
   if (!layers.length || layers.some(layer => !assets.hunterUserVariants[layer.part.id])) return false;
   frame = retargetUserHunterRigFrame(appearance, frame);
   const events: { z: number; draw: () => void }[] = layers.map(layer => ({ z: layer.part.z,
     draw: () => { drawPaintedUserHunterLayerV251(context, assets.hunterUserVariants[layer.part.id], layer, appearance); } }));
   const add = (z: number, draw: () => void) => events.push({ z, draw });
+  const backpack = feralBackpackV253(appearance, frame);
+  if (backpack) add(backpack.z,
+    () => { drawFeralBackpackLayerV253(context, backpack, assets.hunterProducedArsenal[backpack.visual.id]); });
   const player = state.player;
   const fieldWork = currentHuntFieldWorkV112(state, player);
   const scabbard = goldenAngelScabbardV252(appearance, loadout.weaponIds, frame,
@@ -4871,6 +4882,7 @@ function drawHunterLayered(
     hunterWeaponUsesWristAim(loadout.weaponIds[player.activeWeaponSlot]) ? wristCannonAimAngle(state) : undefined,
   );
   if (drawUserHunterInHunt(context, state, loadout, appearance, assets, frame, alpha, reducedMotion)) return;
+  const backpack = feralBackpackV253(appearance, frame);
   const fieldWork = currentHuntFieldWorkV112(state, player);
   const scabbard = goldenAngelScabbardV252(appearance, loadout.weaponIds, frame,
     { activeWeaponId: loadout.weaponIds[player.activeWeaponSlot], handsOccupied: !!fieldWork });
@@ -4891,6 +4903,7 @@ function drawHunterLayered(
   context.save();
   context.globalAlpha = alpha;
 
+  if (backpack) drawFeralBackpackLayerV253(context, backpack, assets.hunterProducedArsenal[backpack.visual.id]);
   for (const layer of scabbard?.layers ?? [])
     drawGoldenAngelScabbardLayerV252(context, layer, assets.hunterProducedArsenal[layer.visual.id]);
 
@@ -13319,7 +13332,8 @@ export default function HuntCanvas({
         lastTime = performance.now();
         accumulator = 0;
         setAssetsReady(true);
-        const selectedUserParts = userHunterVariantParts(appearance);
+        const replacesBackpack = feralBackpackSelectedV253(appearance);
+        const selectedUserParts = userHunterVariantParts(appearance).filter(part => !replacesBackpack || part.slot !== "backpack");
         setUserVariantStatus(selectedUserParts.length ? selectedUserParts.every(part => assets.hunterUserVariants[part.id])
           ? "modular" : "asset-error-legacy-fallback" : "legacy");
         setSurfaceShipReady(Boolean(assets.insertionShip));
