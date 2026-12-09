@@ -952,16 +952,33 @@ if(uIslesCloak>0.001 && uIslesVision<0.5){
     for (const [id, slot] of pool) if (!seen.has(id)) { removeSlot(slot); pool.delete(id); }
     lastSeconds = state.seconds;
     const refracting=vision==="normal"?[...pool.values()].filter(slot=>slot.object.visible&&slot.modular&&(slot.cloak?.uIslesCloak.value??0)>.001):[];
-    if(refracting.length){
-      for(const slot of refracting)slot.object.visible=false;
-      // Even a disabled sampler cannot remain bound to the active framebuffer.
-      // The visible, non-cloaked native hunters still share this shader program.
-      for(const slot of pool.values())if(slot.cloak)slot.cloak.uIslesBackground.value=null;
-      renderer.setRenderTarget(cloakScene);renderer.render(scene,view);renderer.setRenderTarget(null);
-      for(const slot of pool.values())if(slot.cloak)slot.cloak.uIslesBackground.value=cloakScene.texture;
-      for(const slot of refracting)slot.object.visible=true;
+    const shadowAutoUpdate=renderer.shadowMap.autoUpdate;
+    try{
+      if(refracting.length){
+        // Native planes do not cast shadows. Reuse this image's background
+        // shadows only while hiding these groups leaves every caster unchanged.
+        // A future visible accessory that casts a shadow keeps both updates.
+        let canReuseShadows=true;
+        for(const slot of refracting)slot.object.traverseVisible(node=>{if(node.castShadow)canReuseShadows=false;});
+        for(const slot of refracting)slot.object.visible=false;
+        // Even a disabled sampler cannot remain bound to the active framebuffer.
+        // The visible, non-cloaked native hunters still share this shader program.
+        for(const slot of pool.values())if(slot.cloak)slot.cloak.uIslesBackground.value=null;
+        try{
+          renderer.setRenderTarget(cloakScene);renderer.render(scene,view);
+        }finally{
+          renderer.setRenderTarget(null);
+          for(const slot of pool.values())if(slot.cloak)slot.cloak.uIslesBackground.value=cloakScene.texture;
+          for(const slot of refracting)slot.object.visible=true;
+        }
+        // Keep explicit needsUpdate requests intact; only the automatic second
+        // update is redundant. Never carry this decision into the next image.
+        if(canReuseShadows)renderer.shadowMap.autoUpdate=false;
+      }
+      renderer.render(scene, view);
+    }finally{
+      renderer.shadowMap.autoUpdate=shadowAutoUpdate;
     }
-    renderer.render(scene, view);
   }
 
   return {
