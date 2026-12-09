@@ -5006,7 +5006,8 @@ function drawHunterLayered(
   visionSignals?: HunterVisionSignalsV269,
 ): void {
   const activeWeaponId = loadout.weaponIds[state.player.activeWeaponSlot];
-  bindHunterMask(state, {maskId: appearance.biomaskId, worn: state.player.maskOn && state.phase !== "dead" && state.phase !== "finished", now: state.elapsed});
+  bindHunterMask(state, {maskId: appearance.biomaskId, worn: state.player.maskOn && state.phase !== "dead" && state.phase !== "finished",
+    now: state.elapsed, opticsNow: getHuntFacePerformance(state).maskOpticsNow});
   if (state.paused || state.phase === "dead" || state.phase === "finished") clearHunterMask(state);
   if (!externalHunterFrames.has(state)) setHuntFaceIntent(state, hunterFaceIntentForPlayer(state.player));
   withHunterVisionSignalsV269(context, {
@@ -12768,6 +12769,8 @@ export interface ModularHunterCanvasFrame {
   faceIntent?: YautjaFaceIntentV269;
   vocalReceipt?: YautjaVocalReceipt | null;
   maskFlashAt?: number;
+  /** Remote optics' observer monotonic seconds; omitted for scene-time local flashes. */
+  maskFlashNow?: number;
   /** Shared rig solvers can supply their leap frame without a second sprite pipeline. */
   rigFrame?: HunterRigFrame;
 }
@@ -12860,7 +12863,7 @@ export async function createModularHunterCanvasRenderer(options: {
       if (frame.alive !== undefined) game.phase = frame.alive ? "tracking" : "dead";
       player.velocityX = frame.speed ?? 0; player.velocityY = frame.verticalVelocity ?? 0;
       player.facing = frame.facing ?? 1; player.maskOn = (frame.maskWorn ?? true) && hunterAppearanceHasMask(visualAppearance);
-      bindHunterMask(game, {maskId: visualAppearance.biomaskId, worn: player.maskOn, now: seconds});
+      bindHunterMask(game, {maskId: visualAppearance.biomaskId, worn: player.maskOn, now: seconds, opticsNow: frame.maskFlashNow});
       player.aiming = frame.aiming ?? false; player.aimAngle = frame.aimAngle ?? (player.facing > 0 ? 0 : Math.PI);
       player.bladeExtension = frame.bladeExtension ?? 0; player.activeWeaponSlot = frame.weaponSlot ?? 0;
       player.weaponChargeSeconds = Number.isFinite(frame.weaponChargeSeconds) ? Math.max(0, frame.weaponChargeSeconds!) : 0;
