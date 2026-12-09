@@ -71,6 +71,7 @@ const bundle = await build({ stdin: { contents: source.replace("export default f
     const restoredHunt = deserializeActiveHuntCheckpoint(resumeSnapshot);
     const restoredRetry = deserializeActiveHuntCheckpoint(resumeRetryCheckpoint);
     const encounterRun = Number(game.huntRites.runId.slice(mission.id.length + 1));
+    const frozenReserveCaptureV2 = game.reserveCaptureV2?.config;
     let failureCalls = 0;
     const resumeFailureRef = {current: () => { failureCalls++; }};
     // The full resume slice now installs both management callbacks. Bind their
