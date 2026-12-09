@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "project": "Yautja — La Longue Chasse",
   "subsystem": "space-boarding",
-  "updatedOn": "2026-12-08",
+  "updatedOn": "2026-12-09",
   "branch": "feature/ship-boarding-sabotage-escape-v2-20261207",
   "pr": 270,
   "statuses": {
@@ -87,13 +87,13 @@
       "category": "art",
       "id": "v10-original-captive-animated-1to1",
       "status": "partial",
-      "detail": "V16 produit et relie dix poses PNG de la même identité originale : attente, entraves, quatre marches, deux grimpes, blessure et portage. Alpha/pivots inspectés, mêmes états physiques ; transitions de libération, panique et mort dédiée encore ouvertes. Aucune certification canonique 1:1 ni statut validated."
+      "detail": "V16 produit et relie dix poses PNG de la même identité originale : attente, entraves, quatre marches, deux grimpes, blessure et portage. Alpha/pivots inspectés, mêmes états physiques ; transitions de libération, panique et mort dédiée encore ouvertes. Aucune certification canonique 1:1 ni statut validated. V17 ajoute deux poses de protection du même captif de référence, pilotées par une menace actuelle et sans modification de sa boîte physique. La transition de libération, la panique complète et la mort dédiée restent à produire."
     },
     {
       "category": "art",
       "id": "vacuum-sparks",
-      "status": "missing",
-      "detail": "Des effets de pod existent dans un autre contexte. Jets atmosphériques directionnels, gel, particules sous pression, feu/fumée et débris propres aux coques restent à produire et intégrer."
+      "status": "partial",
+      "detail": "V17 produit et relie trois PNG originaux : dépressurisation avec particules, feu et fumée, brume cryogénique. Le Canvas les affiche dans les compartiments réellement dangereux, jusqu’à isolation des vannes, sur toute leur hauteur. Alpha, bornes et échelle documentés ; approbation artistique humaine en attente. Fracture de coque et séquences de débris propres aux vaisseaux restent ouvertes."
     },
     {
       "category": "audio",
@@ -886,6 +886,30 @@
       "id": "v16-final-integrated-checks",
       "status": "tested-local",
       "detail": "376/376 tests sur 28 fichiers, lint strict de 14 fichiers et deux issues natives d’instrumentation réussis. 83 empreintes inchangées avant/après ; commands.json et validation.json. La CI conserve aussi le lint complet HuntCanvas/GameClient et TypeScript intégral du commit publié."
+    },
+    {
+      "category": "runtime",
+      "id": "v17-native-atmosphere-readability",
+      "status": "wired",
+      "detail": "V17 projette les intervalles réels de pression sur le Canvas natif ; l’HUD distingue réacteur désarmé, fuite active, exposition, vanne proche, récupération respiratoire et sas fermé. Les effets suivent le temps de simulation et le réglage de mouvements réduits. Aucun deuxième calcul de dégâts."
+    },
+    {
+      "category": "runtime",
+      "id": "v17-captive-physical-cover",
+      "status": "wired",
+      "detail": "Le captif libéré choisit un couvert à partir des tirs hostiles et ennemis observés, marche avec le solveur natif sur le même pont, refuse obstacles détruits, chemins interrompus et dangers actifs. Les champs d’archive, la santé et le collider 48x94 restent inchangés. L’abri est relatif à la trajectoire observée ; une tête exposée reste touchable."
+    },
+    {
+      "category": "qa",
+      "id": "v17-hazard-resume-and-render",
+      "status": "tested-local",
+      "detail": "354 tests intégrés réussis localement le 9 décembre, dont 22 nouveaux V17 : pression/affichage, alpha des cinq PNG, décisions et déplacements de protection avec cloison opaque, archives V14 version 3 avec poursuite identique pour vide/feu/cryo. Lint strict des 11 fichiers modifiés et typage global réussis ; deux issues natives d’instrumentation passent. Voir docs/ship-boarding-v17-validation-20261209.md ; CI du commit publié distincte."
+    },
+    {
+      "category": "qa",
+      "id": "v17-native-browser-hazards-and-cover",
+      "status": "tested-local",
+      "detail": "4/4 groupes et 12 captures sous Chromium 158 en rendu logiciel, cinq PNG V17 réellement dessinés, 24 empreintes inchangées, aucune erreur page/requête/ressource manquante. Trois avaries après désarmement, pause/reprise historique V2 et vannes ; caisse au torse 60 → 60 PV, tête 60 → 43 PV, approche de 17,25 unités en 0,15 s puis 43 → 26 PV et archive exacte acceptée. Départ solo, positions préparées ; triade et V3 qualifiées par Node. Revue artistique humaine et performance GPU distinctes."
     }
   ]
 }

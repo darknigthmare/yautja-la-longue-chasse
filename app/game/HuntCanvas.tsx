@@ -8,7 +8,10 @@ import { createCorpseDiscoveryV112, stepCorpseDiscoveryV112, restoreCorpseDiscov
   corpseDiscoveryReactionV112, corpseZoneFearV112, animalCorpseResponseV112,
   type CorpseDiscoveryStateV112, type DiscoveryActorV112 } from "./systems/corpseDiscoveryV112";
 import { drawDiscoverySignalV112 } from "./discoverySignalsV112";
-import { boardingArtRuntimeUrlsV16, drawBoardingCaptivesV16, drawBoardingMechanismsV16 } from "./shipBoardingArtV16";
+import { boardingArtRuntimeUrlsV16, drawBoardingMechanismsV16 } from "./shipBoardingArtV16";
+import { boardingArtRuntimeUrlsV17, drawBoardingAtmosphereV17, drawBoardingCaptivesV17 } from "./shipBoardingArtV17";
+import { boardingBreachRegionsV17 } from "./systems/shipBoardingAtmosphereV17";
+import { planBoardingCaptiveProtectionV17, type BoardingProtectionContextV17 } from "./systems/shipBoardingProtectionV17";
 import type { ShipBoardingDeckV1 } from "./systems/shipBoardingV1";
 
 import {
@@ -6294,6 +6297,7 @@ function renderGame(
   }
 
   if (state.nativeBoardingV13) {
+    drawBoardingAtmosphereV17(context, state, assets.environmentProps, reducedMotion);
     drawBoardingMechanismsV16(context, state, boardingDecksV16, assets.environmentProps, reducedMotion);
   }
   if (!state.customLevel && mission.id === PILOT_MISSION_ID) {
@@ -7153,7 +7157,9 @@ function renderGame(
   if (state.phase !== "dead" && state.phase !== "finished") {
     drawCanopyNavigationMarkersV112(context, currentCanopyNavigationV112(state).markers);
   }
-  drawBoardingCaptivesV16(context, state, assets.environmentProps, "ground", reducedMotion);
+  const protectionV17 = boardingProtectionContextV17(state);
+  drawBoardingCaptivesV17(context, state, assets.environmentProps, "ground", reducedMotion,
+    protectionV17 ? actor => planBoardingCaptiveProtectionV17(actor, state.world, state.player, state.elapsed, protectionV17) : undefined);
   drawHuntCompanions(context, state, assets);
   drawHoundV147(context, state, assets.houndPortraitV147, assets.houndPortraitEntryV147);
   const hunterAlpha = state.player.cloaked
@@ -7201,7 +7207,7 @@ function renderGame(
     );
     if (riderPoseV1) context.restore();
     drawAimAssist(context, state, loadout, appearance);
-    drawBoardingCaptivesV16(context, state, assets.environmentProps, "carried", reducedMotion);
+    drawBoardingCaptivesV17(context, state, assets.environmentProps, "carried", reducedMotion);
   }
   const meleePhaseLabel = huntMeleePhaseLabel(state.player.melee);
   if (!hunterInsideShip && meleePhaseLabel) {
@@ -12920,6 +12926,15 @@ function boardingNativeCommitKeyV13(escape: BoardingEscapeStateV2): string {
     `${escape.captivesV10?.map(actor => `${actor.id}:${actor.status}`).join(",")}`;
 }
 
+/** Threat decisions and their display read the same native bodies, intact
+ * cover and active atmosphere. No tactical state is added to an archive. */
+function boardingProtectionContextV17(state: GameState): BoardingProtectionContextV17 | undefined {
+  return state.nativeBoardingV13 ? {
+    enemies: state.enemies, projectiles: state.projectiles, brokenCoverIds: state.brokenPillarIds,
+    unsafeAreas: boardingBreachRegionsV17(state.boardingReturnV13?.escape, state.world),
+  } : undefined;
+}
+
 function stepBoardingNativeReturnV13(
   state: GameState, mission: MissionDefinition, difficulty: DifficultyId,
   input: BoardingNativeInputV13, delta: number, finish: (result: MissionResult) => void,
@@ -13182,7 +13197,7 @@ function stepHuntSimulation(
   if (state.boardingCaptivesV10?.length)
     stepBoardingCaptivesV10(state.boardingCaptivesV10.filter(actor =>
       boardingNativePassengerOnDeckV13(state.boardingReturnV13, "captive", actor.id)),
-    state.world,state.player,state.elapsed,delta);
+    state.world,state.player,state.elapsed,delta,boardingProtectionContextV17(state));
   if (consume(playerInput, 'podSelfDestruct')) commandHuntPod(state);
   updateHuntPodRecovery(state, delta);
   updateHuntTraps(state, delta);
@@ -13839,7 +13854,7 @@ export default function HuntCanvas({
     if (frozenNativeBoardingV13) {
       const hasAuthoredCaptive = frozenBoardingCaptivesV10.some(actor =>
         actor.id === "barge-ecorcheuse-captive-01" && actor.origin === "project-original");
-      for (const url of boardingArtRuntimeUrlsV16(hasAuthoredCaptive)) {
+      for (const url of [...boardingArtRuntimeUrlsV16(hasAuthoredCaptive), ...boardingArtRuntimeUrlsV17(hasAuthoredCaptive)]) {
         queueImage(url, image => { assets.environmentProps[url] = image; });
       }
     }
