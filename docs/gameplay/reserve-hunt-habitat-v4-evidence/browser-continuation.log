@@ -1,0 +1,32 @@
+PASS Preparation confirmation follows the remapped X / Square button
+PASS The actual console freezes all-sector habitat v3, canopy and rescue rules together
+PASS The remapped gamepad button produces a real jump
+PASS The jump prompt displays the configured gamepad button
+PASS The last input modality becomes gamepad
+PASS Replacing the active gamepad suspends the hunt
+PASS A held attack on the replacement pad does not become an action
+PASS The configured Start button opens the pause
+PASS The configured Start button resumes without a leaked attack
+PASS Focus loss flushes pending movement through the real writer
+PASS Repeated suspension events do not duplicate a saved command
+PASS A refused blur write preserves the last durable campaign
+PASS Pagehide does not silently retry a refused write
+PASS The explicit retry replays exactly the refused command
+PASS Reload retains the exact final field checkpoint
+PASS The tactical map gives the downed ally a real sector destination
+PASS Choosing the rescue cap keeps the casualty and player in their physical positions
+PASS The mobile rescue panel stays inside the terrain and uses a 44px control
+PASS The rescue panel leaves the group readout unobstructed
+PASS Releasing the rescue control interrupts rather than completing treatment
+PASS Partial rescue is written with the injured ally before reload
+PASS Reload restores the exact rescue attempt and patient
+PASS Completed stabilisation starts evacuation while the hunt continues
+PASS Stabilisation restores only one fifth of health and preserves the same individual
+PASS The ally begins a real route rather than being teleported aboard
+PASS The map distinguishes evacuation from combat and holding position
+PASS The rescued ally physically reaches the shuttle while the hunt continues
+PASS The player returns and settles the same rescued companion
+PASS The report still records the injury for subsequent care
+PASS No browser exceptions in the continuation recipe
+PASS Every requested native image is present
+{"passed":31,"errors":[],"missing":[]}

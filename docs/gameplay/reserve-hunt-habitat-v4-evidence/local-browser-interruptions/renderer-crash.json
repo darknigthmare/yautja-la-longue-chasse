@@ -1,0 +1,53 @@
+{
+  "error": "page.waitForFunction: Target crashed ",
+  "checks": [
+    "Planning describes all three physical play modes",
+    "Market and deployment still use the real campaign writer",
+    "Owned acolyte and hound join the manifest",
+    "Connected map has seven authored sectors",
+    "New sortie freezes the V2 layout and charges only once",
+    "New sortie freezes tactical rules with the same manifest",
+    "New sortie freezes habitat, canopy and rescue rules in the same launch receipt",
+    "Active terrain replaces the preparation masthead",
+    "Scene starts paused until native resources are ready",
+    "Tactical map names seven real sectors",
+    "Choosing a cap leaves positions ticks and durable bytes unchanged",
+    "The selected cap describes a physical route",
+    "Desktop tactical pause keeps its footer actions in the viewport",
+    "Pause tabs respond to the keyboard",
+    "Pause focus remains inside the modal when wrapping backwards"
+  ],
+  "errors": [],
+  "missing": [],
+  "resourceSamples": [
+    {
+      "at": 1796810498603,
+      "processes": [
+        {
+          "type": "browser",
+          "rssKiB": 93920
+        },
+        {
+          "type": "renderer",
+          "rssKiB": 361968
+        },
+        {
+          "type": "GPU",
+          "rssKiB": 127328
+        },
+        {
+          "type": "network.mojom.NetworkService",
+          "rssKiB": 69228
+        }
+      ],
+      "jsHeap": {
+        "usedBytes": 27129604,
+        "totalBytes": 45875200,
+        "limitBytes": 662000000
+      }
+    }
+  ],
+  "aerialMetrics": [],
+  "state": null,
+  "checkpointActors": null
+}
