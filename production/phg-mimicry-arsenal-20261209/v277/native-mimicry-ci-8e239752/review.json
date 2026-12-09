@@ -1,0 +1,66 @@
+{
+  "status": "partial-ci-pass-fixture-corrected-awaiting-new-ci",
+  "commit": "8e2397522bcd9f96aafe65e4844813888b71323c",
+  "pullRequest": 307,
+  "runId": 48414312957,
+  "jobId": 148698085013,
+  "jobUrl": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48414312957/job/148698085013",
+  "artifact": {
+    "id": 16340211998,
+    "name": "phg-native-ui-v277",
+    "bytes": 689322,
+    "sha256": "1d5b8fd12c04a489745da0374b46c81e6d5ae7b39639eb99b3cf2010987ce66a",
+    "downloadHashVerified": true
+  },
+  "ci": {
+    "passed": false,
+    "completedChecks": 13,
+    "expectedChecks": 16,
+    "servedAssets": 213,
+    "missingAssets": [],
+    "errors": []
+  },
+  "diagnosis": {
+    "scenario": 14,
+    "failedOperation": "audit.admitCorpse",
+    "statePausedAtFailure": true,
+    "cause": "The fixture invoked native damageEnemy before the touchscreen Resume action. riteContextV77 therefore supplies suspended=true; registerRitePreyV77 intentionally rejects the proof through owned(state, context).",
+    "productionChanged": false
+  },
+  "correction": {
+    "files": [
+      "scripts/qa-hunt-mimicry-management-v276.mjs",
+      "tests/browser/hunt-mimicry-management-v276.fixture.jsx"
+    ],
+    "description": "Resume the live native hunt using the existing touchscreen control before native lethal contact. Add an explicit fixture guard rejecting paused/non-combat admission. Preserve the actual mission prey, damageEnemy, rite registry, corpse assertions, charge checks and audio/neutralization checks. No clock advancement or corpse insertion.",
+    "sourceHashes": {
+      "scripts/qa-hunt-mimicry-management-v276.mjs": "a3fc45ef7e082378716d4eefe8c6e11839c43054af40404706f9e58254cd5664",
+      "tests/browser/hunt-mimicry-management-v276.fixture.jsx": "8dd757d531d92d73a1cadaafe4c5c2306a066ce9557f60576f3c8c511d5f2d9d"
+    }
+  },
+  "validation": {
+    "qaScriptSyntax": "passed: node --check",
+    "fixtureJsxTransform": "passed: esbuild transform only",
+    "existingRiteTests": {
+      "command": "node --test --test-reporter=spec tests/hunt-rites-v77.test.mjs",
+      "passed": 7,
+      "failed": 0
+    },
+    "correctedBrowserExecuted": false
+  },
+  "visualReview": {
+    "examined": [
+      "management-desktop.png",
+      "management-mobile.png",
+      "failure.png"
+    ],
+    "preserved": "management-mobile.png",
+    "observation": "Native dark management panel remains readable at 390px. Recovery and neutralization controls, one-charge wording and pause actions are visible. The failure capture stops at the programmed corpse option; it does not show a deployed corpse lure.",
+    "visualFidelityVerified": false
+  },
+  "remaining": [
+    "Scenario 14: native touchscreen corpse-lure deployment, body-origin playback and neutralization",
+    "Scenario 15: native sensor-only loadout management and neutralization",
+    "Scenario 16: final complete-path missing-resource assertion"
+  ]
+}

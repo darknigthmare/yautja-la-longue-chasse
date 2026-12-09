@@ -1,0 +1,637 @@
+{
+  "createdAt": "2026-12-09T09:33:45.766913+00:00",
+  "fileCount": 126,
+  "totalBytes": 50552562,
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 4637,
+      "sha256": "369deee23d3f2656528f0d195fc87e2010dbbb02604b1a410a158a169ce25a9a"
+    },
+    {
+      "path": "biomask/README.md",
+      "bytes": 6908,
+      "sha256": "80e1ca35c9893bd8596778aefa6a261c550f3f9a9493374ee6e1f741ff59637b"
+    },
+    {
+      "path": "biomask/attempt01/01-capture-complete.png",
+      "bytes": 95007,
+      "sha256": "b0f713c357edb7301e94f8357cc449215c25418999da325c02f982d9cda2e787"
+    },
+    {
+      "path": "biomask/attempt01/02-capture-output-choice.png",
+      "bytes": 95007,
+      "sha256": "b0f713c357edb7301e94f8357cc449215c25418999da325c02f982d9cda2e787"
+    },
+    {
+      "path": "biomask/attempt01/03-playback-output-choice.png",
+      "bytes": 94960,
+      "sha256": "65b8ca0853313248cdab86bf659d73dd1c99fc14a6e219fceea86824c62b2270"
+    },
+    {
+      "path": "biomask/attempt01/04-reduced-muted-output-choice.png",
+      "bytes": 29567,
+      "sha256": "f2d655fc3f468b390692dc1cebbf763c81bfa1dbd71943ba7959c9db938334ca"
+    },
+    {
+      "path": "biomask/attempt01/report.json",
+      "bytes": 34351,
+      "sha256": "359a178922515cd48a1f67899fd2ad4f9c947ac0b77961f2ab346c5b81d7f815"
+    },
+    {
+      "path": "biomask/baseline/01-capture-complete.png",
+      "bytes": 95007,
+      "sha256": "b0f713c357edb7301e94f8357cc449215c25418999da325c02f982d9cda2e787"
+    },
+    {
+      "path": "biomask/baseline/02-capture-output-choice.png",
+      "bytes": 91898,
+      "sha256": "e03700e8d83ec2f3cd069f0ea87688354d69efadff86916d1b08e453177a01c6"
+    },
+    {
+      "path": "biomask/baseline/03-playback-output-choice.png",
+      "bytes": 92030,
+      "sha256": "bcc5a1af551aaebf103ca253890251b52a0380b3b6942b08e2ff02c1a4e85754"
+    },
+    {
+      "path": "biomask/baseline/04-reduced-muted-output-choice.png",
+      "bytes": 29875,
+      "sha256": "983ad94c5579333bbc11a63faa31436a45ec9c20fb63e85cd28baa381b57d42f"
+    },
+    {
+      "path": "biomask/baseline/qa-biomask-continuity-v277.mjs.txt",
+      "bytes": 12855,
+      "sha256": "290f79fba45bb76e9b713ea34e1ac0dc413c9057a2aaae9062e40df9430f804e"
+    },
+    {
+      "path": "biomask/baseline/report.json",
+      "bytes": 49480,
+      "sha256": "bab97901f86b7541c436a7b9104c3666c8dfe7f9379a2d24f6bd0033da5887de"
+    },
+    {
+      "path": "biomask/lifecycle-v274/01-retry-real-playback.png",
+      "bytes": 84536,
+      "sha256": "b35cf70a18137bb464cfa8c0a763eabab26c9baef57f0df6eae767fa3240e9ac"
+    },
+    {
+      "path": "biomask/lifecycle-v274/02-final-queue-recovery.png",
+      "bytes": 85735,
+      "sha256": "7240bc9d603429189472dbbb6b97219cb68fe3422733ba5a09f4224bacc7f2f8"
+    },
+    {
+      "path": "biomask/lifecycle-v274/03-source-switch-paused.png",
+      "bytes": 86931,
+      "sha256": "9a47b8c5dd391f8982d12276fbb3cd7b9fa095055902bb2cc86146fd01e0d27c"
+    },
+    {
+      "path": "biomask/lifecycle-v274/report.json",
+      "bytes": 5093,
+      "sha256": "895ab6ed8e2e2d8f8431fc843544f4ac9d340637f494364df53b101ae23ac895"
+    },
+    {
+      "path": "biomask/qa/01-capture-complete.png",
+      "bytes": 95007,
+      "sha256": "b0f713c357edb7301e94f8357cc449215c25418999da325c02f982d9cda2e787"
+    },
+    {
+      "path": "biomask/qa/02-capture-output-choice.png",
+      "bytes": 95007,
+      "sha256": "b0f713c357edb7301e94f8357cc449215c25418999da325c02f982d9cda2e787"
+    },
+    {
+      "path": "biomask/qa/03-playback-output-choice.png",
+      "bytes": 94960,
+      "sha256": "65b8ca0853313248cdab86bf659d73dd1c99fc14a6e219fceea86824c62b2270"
+    },
+    {
+      "path": "biomask/qa/04-reduced-muted-output-choice.png",
+      "bytes": 29567,
+      "sha256": "f2d655fc3f468b390692dc1cebbf763c81bfa1dbd71943ba7959c9db938334ca"
+    },
+    {
+      "path": "biomask/qa/report.json",
+      "bytes": 46312,
+      "sha256": "0d221941f9a31c9a495510d525c54857188f45aaffc0122cd54132acf2ed6876"
+    },
+    {
+      "path": "checks/blood-motion-baseline.log.gz",
+      "bytes": 3567,
+      "sha256": "a71c60b447cf4f0f0c9f35ad82bcee6d38b22477e89f6da180b0e89b0908e587"
+    },
+    {
+      "path": "checks/blood-motion-validation.log",
+      "bytes": 3484,
+      "sha256": "4a58b57ed143509406ffc21c7d5e0e7b44ec513deccb465093cd199812048907"
+    },
+    {
+      "path": "checks/carcass-transport-notes.md",
+      "bytes": 3811,
+      "sha256": "733445636ab10aee458cb1217abcc6bd74699694bb8a0500f128224f3ab8ba27"
+    },
+    {
+      "path": "checks/eslint-attempt01-raw.json",
+      "bytes": 28880,
+      "sha256": "2171577737e4676d2d0cbd4e44e61e5a06985b0ab5eb8d73137adbd3ab0a74ae"
+    },
+    {
+      "path": "checks/eslint-attempt01.json",
+      "bytes": 3592,
+      "sha256": "4901e9fa3c536d499b5fcf3795cb9ca6a17d2f84991703783d52757e24d401ed"
+    },
+    {
+      "path": "checks/eslint-raw.json",
+      "bytes": 16336,
+      "sha256": "62b55b1b823e22bb46f0e07f2d10a01a08ab139e37eee6ef7281de5c13aa2ae1"
+    },
+    {
+      "path": "checks/eslint.json",
+      "bytes": 3160,
+      "sha256": "74743a0ddaaa64ae34e9effad2c2a62d738029bad71b573e4e726e330a2e8256"
+    },
+    {
+      "path": "checks/mounted-attempt01.log",
+      "bytes": 2577,
+      "sha256": "a252c385cad5f6b449cfb8d5e22adc7043fd5906b4e14a7dc6be25491457e053"
+    },
+    {
+      "path": "checks/mounted-attempt02.log",
+      "bytes": 2577,
+      "sha256": "433ed6c9c2b92d3d03d03f487fa7802133ad672b510bb5f65a5b3b59d6dd2875"
+    },
+    {
+      "path": "checks/raw-failure-archives.json",
+      "bytes": 703,
+      "sha256": "7c61c3763c18723f33b7558982c1b0211b4625b0c6cba10eeb2b9262efc2a3d6"
+    },
+    {
+      "path": "checks/review-notes.md",
+      "bytes": 2515,
+      "sha256": "c6429b8ae4c0e0f36d51d282e8e263c5f61636f95a711f738233bf98c709bca8"
+    },
+    {
+      "path": "checks/tests-attempt01.json",
+      "bytes": 5048,
+      "sha256": "cd19f3b4653fab08bb161d2b634f745d77f62f3fa3fea176eb8376a2d1b52b2e"
+    },
+    {
+      "path": "checks/tests-attempt01.log.gz",
+      "bytes": 7353,
+      "sha256": "53a1850e8f75ec254d24299baffe15dcc1edcaf2e103735cf4cd6dbb9c205b76"
+    },
+    {
+      "path": "checks/tests.json",
+      "bytes": 5047,
+      "sha256": "8d73bfee736a9203ea365ca707cad5a769510835ca567e0ffeedde0308768dff"
+    },
+    {
+      "path": "checks/tests.log",
+      "bytes": 16918,
+      "sha256": "5dd297b9ffa272f2acd46ce374dd12be249abc24fd1eb7b8d8981f16096e4ad3"
+    },
+    {
+      "path": "checks/typescript-details.json",
+      "bytes": 3810,
+      "sha256": "bebe506d10400474f1ca54f27097308583ea4329019998dc20f867ae51571128"
+    },
+    {
+      "path": "checks/typescript-targets.json",
+      "bytes": 1296,
+      "sha256": "727efec5d0c6816b542295add8a128d6df2ac37fdfc6b934a5779f905354386f"
+    },
+    {
+      "path": "checks/typescript-worker-remaining.json",
+      "bytes": 49849,
+      "sha256": "9697b5e0b2313afd09383ffa2e264f6b040401e384a90656246d16e442029e0f"
+    },
+    {
+      "path": "checks/typescript.log",
+      "bytes": 1188,
+      "sha256": "80d7c80c7ca9d208d15ed295cf42a49475d63f62318d5b3ea122591485bc1e42"
+    },
+    {
+      "path": "mounted/README.md",
+      "bytes": 4711,
+      "sha256": "1a7b2fc467a08ac12701cb5ab2ac54ba607742d576e1057e6577567628af006c"
+    },
+    {
+      "path": "mounted/attempt01/01-medicomp-paused-canvas.png",
+      "bytes": 1412038,
+      "sha256": "0d074d23a1f9978fe446dfe969b2ace6da8848d8816612f7a937cfb01796be24"
+    },
+    {
+      "path": "mounted/attempt01/01-medicomp-paused.png",
+      "bytes": 455561,
+      "sha256": "e89846521c33497404aeab9002df684311d2a85aa78ea5bec777d9d5efb4e7c0"
+    },
+    {
+      "path": "mounted/attempt01/02-medicomp-application-canvas.png",
+      "bytes": 1414518,
+      "sha256": "668a41e43e1e378a10797b12a773068d07b1c1e057c71875ab63ef7a25006fa2"
+    },
+    {
+      "path": "mounted/attempt01/02-medicomp-application.png",
+      "bytes": 1040597,
+      "sha256": "ef17fa63a2776a1dcff3ec1dbf85176fc9f2ba36a3ebeeb0fddb76f8b1445967"
+    },
+    {
+      "path": "mounted/attempt01/03-medicomp-interrupted-canvas.png",
+      "bytes": 1408559,
+      "sha256": "501c8305207fb52c90bf7174bf143c9bd6fa677de44db129f3cb74ecb750c1c4"
+    },
+    {
+      "path": "mounted/attempt01/03-medicomp-interrupted.png",
+      "bytes": 1040131,
+      "sha256": "b2a9893452912322af3de984e72e16a3a18e1eb0db8ff4f49902bdbeca7466d3"
+    },
+    {
+      "path": "mounted/attempt01/04-rites-completed-canvas.png",
+      "bytes": 1443844,
+      "sha256": "6d5483af97337201fe396d2723d0ad9d1272956c4967d7fc9954bbc7b7fb34d1"
+    },
+    {
+      "path": "mounted/attempt01/04-rites-completed.png",
+      "bytes": 1065089,
+      "sha256": "26b5bd82c289544302b6cfa5ed8c47d0c3a46df1a2ab8f2fb9477a565203b463"
+    },
+    {
+      "path": "mounted/attempt01/05-continuous-carry-turn-canvas.png",
+      "bytes": 1440440,
+      "sha256": "277d3450403dfd7f2d0583f0f4596ec309ddee6ad4eb530b2f33f16486ef2aaa"
+    },
+    {
+      "path": "mounted/attempt01/05-continuous-carry-turn.png",
+      "bytes": 1069051,
+      "sha256": "ada544230129de26783d3b76efea97fe2b792cee01ef6c3a22de35c4027a7c43"
+    },
+    {
+      "path": "mounted/attempt01/06-corpse-suspended-canvas.png",
+      "bytes": 1442824,
+      "sha256": "2d84360487c449c4a7bfd0c4a8f1e6db644d9572af82176d63d1bbc8cda8a4aa"
+    },
+    {
+      "path": "mounted/attempt01/06-corpse-suspended.png",
+      "bytes": 1062867,
+      "sha256": "e7fa1bac95cc418fa520b848fe354d30e9650c7f50e934998166cacb35956a32"
+    },
+    {
+      "path": "mounted/attempt01/07-corpse-reattached-canvas.png",
+      "bytes": 1444117,
+      "sha256": "4ffb0ec7b18f34fe4d59f3aec7a5a93b3b882731a25df041157fef8870e2016a"
+    },
+    {
+      "path": "mounted/attempt01/07-corpse-reattached.png",
+      "bytes": 1065527,
+      "sha256": "723abc4582721ab492a008ae7da6e2ec750b44ce65775e5fe0964b3cea2a517c"
+    },
+    {
+      "path": "mounted/attempt01/08-corpse-clear-view-canvas.png",
+      "bytes": 1382823,
+      "sha256": "e6a870b02233c821f5141b6ff45df2ca5d451234c69dec9821b89fd59dbc88f7"
+    },
+    {
+      "path": "mounted/attempt01/08-corpse-clear-view.png",
+      "bytes": 1067445,
+      "sha256": "03e296565432f5a4e1e68504f1819271bd236767518bec1c21050988ff8fa204"
+    },
+    {
+      "path": "mounted/attempt01/HuntCanvas.tsx.txt",
+      "bytes": 645709,
+      "sha256": "a61cbde11d4c90ce195ff84c56b510a350423645fe4ab6202e3f4e673dd8ef48"
+    },
+    {
+      "path": "mounted/attempt01/events.jsonl",
+      "bytes": 6485,
+      "sha256": "bea806ba0265f72a244f8eff34e9733de7228056f54163748e939414e03d3a7e"
+    },
+    {
+      "path": "mounted/attempt01/processes.jsonl.gz",
+      "bytes": 15985,
+      "sha256": "0c3f3b177037e95c3379c03b46653349e7686e6100a2a2cb9e59ac8186266079"
+    },
+    {
+      "path": "mounted/attempt01/qa-hunt-feedback-mounted-v277.mjs.txt",
+      "bytes": 26140,
+      "sha256": "bcce465a3edd08f792f05a9c530ff3def0cf43913e240c307f076cb22c4300fb"
+    },
+    {
+      "path": "mounted/attempt01/report.json",
+      "bytes": 456653,
+      "sha256": "b6f4702abdc8ba0ce8a4c16b3de1941e9cf45b09fe70aeb30ea64a9d7adf79e4"
+    },
+    {
+      "path": "mounted/attempt02/01-medicomp-paused-canvas.png",
+      "bytes": 1412038,
+      "sha256": "0d074d23a1f9978fe446dfe969b2ace6da8848d8816612f7a937cfb01796be24"
+    },
+    {
+      "path": "mounted/attempt02/01-medicomp-paused.png",
+      "bytes": 455561,
+      "sha256": "e89846521c33497404aeab9002df684311d2a85aa78ea5bec777d9d5efb4e7c0"
+    },
+    {
+      "path": "mounted/attempt02/02-medicomp-application-canvas.png",
+      "bytes": 1414440,
+      "sha256": "db8a74d9ee32c3c61ea01d495870d8f333d4c0c1dbf0c86332d488e9aa14ac90"
+    },
+    {
+      "path": "mounted/attempt02/02-medicomp-application.png",
+      "bytes": 1042602,
+      "sha256": "6e237fab06c3c1b5390a037b7e0f01747f888b90e05972b41967ac7505ec5081"
+    },
+    {
+      "path": "mounted/attempt02/03-medicomp-interrupted-canvas.png",
+      "bytes": 1413965,
+      "sha256": "4f7897be7b247561974a5d65698549a66d604523f1fcea32e2675bccccf4c327"
+    },
+    {
+      "path": "mounted/attempt02/03-medicomp-interrupted.png",
+      "bytes": 1044043,
+      "sha256": "b76e258a8e8a5b6fd61c02bcb2af9b0d9c3af6f9637c5f638d5567faa7b92134"
+    },
+    {
+      "path": "mounted/attempt02/04-rites-completed-canvas.png",
+      "bytes": 1452018,
+      "sha256": "5da6a6cfd4bcf70f10fe5ae75211c463a90f12bce2202034d24f5c9af5cb008c"
+    },
+    {
+      "path": "mounted/attempt02/04-rites-completed.png",
+      "bytes": 1071274,
+      "sha256": "43f9e4a25fbbb8768d97f4507a3ec668d320caeca0da160f4dc5edf5351da243"
+    },
+    {
+      "path": "mounted/attempt02/05-continuous-carry-turn-canvas.png",
+      "bytes": 1450328,
+      "sha256": "f7b90369d703a3ad6854a11b2dc8c9d65803d46ad4b61f28efbdbf5f9c7deb36"
+    },
+    {
+      "path": "mounted/attempt02/05-continuous-carry-turn.png",
+      "bytes": 1072692,
+      "sha256": "66d4334fa4366af4d122c8df27e29dce8576d627e69e44250c614a4c9a06b2eb"
+    },
+    {
+      "path": "mounted/attempt02/06-corpse-suspended-canvas.png",
+      "bytes": 1451152,
+      "sha256": "41bcbc2bf37df95db58d48b7146836b78685fe67ba82ac9489d88548c917e860"
+    },
+    {
+      "path": "mounted/attempt02/06-corpse-suspended.png",
+      "bytes": 1066113,
+      "sha256": "72b0d986f9e16d7c40985fe56b5f899e6fbd59f210d9fdb8647825443fd84ebc"
+    },
+    {
+      "path": "mounted/attempt02/07-corpse-reattached-canvas.png",
+      "bytes": 1451004,
+      "sha256": "8ba385cea6eb8dcc350deca4d2b521c66162eb63ff8bf38c96e9be444b1b1f2a"
+    },
+    {
+      "path": "mounted/attempt02/07-corpse-reattached.png",
+      "bytes": 1068420,
+      "sha256": "e2462a6be857f32209fafd9d064fbb9f332273d7f02ac142dd78c654fdfa44d8"
+    },
+    {
+      "path": "mounted/attempt02/08-corpse-clear-view-canvas.png",
+      "bytes": 1374762,
+      "sha256": "56f8d230527f46945c14aff3c8484670fe1643f5d8284bd8dc28eb243da84e5f"
+    },
+    {
+      "path": "mounted/attempt02/08-corpse-clear-view.png",
+      "bytes": 1061733,
+      "sha256": "93294c9dc343c03509ade779841bd2d6cb8e9c6cfe48094615094ff4c91d8278"
+    },
+    {
+      "path": "mounted/attempt02/events.jsonl",
+      "bytes": 6503,
+      "sha256": "86600cddff01a0443f6c2a412d76aa618d519c51fd9231d080d910eec127a9c2"
+    },
+    {
+      "path": "mounted/attempt02/processes.jsonl.gz",
+      "bytes": 18301,
+      "sha256": "ac180b736bd88918af4a646fdea997e909388f4a23581ed9575be3d7558af4e2"
+    },
+    {
+      "path": "mounted/attempt02/report.json",
+      "bytes": 452124,
+      "sha256": "304ce9c329d445ca24260944994ca6c5a4a917e370597d0e7816078fd9e25913"
+    },
+    {
+      "path": "verification.json",
+      "bytes": 422563,
+      "sha256": "727a7296ef17cc89216d9e3b23adb850726ce1fe3c0de798b7ab6c49a8896fd3"
+    },
+    {
+      "path": "visibility/README.md",
+      "bytes": 5583,
+      "sha256": "bbcf23feeb2fd3d29344a1fbbe7b7ac8b23ca18346bb89c56b6b870fc10eeb13"
+    },
+    {
+      "path": "visibility/attempt01/driver.mjs.txt",
+      "bytes": 12120,
+      "sha256": "6f44a923e81429147bb7102284bb6af11d6a7f9f25cb02d31baf65198dd58eaa"
+    },
+    {
+      "path": "visibility/attempt01/fixture.jsx.txt",
+      "bytes": 10008,
+      "sha256": "fd9f7f0212b94460fcee777925066e8ee305b9f4fc6a9bd6b97b1981b5f7ff79"
+    },
+    {
+      "path": "visibility/attempt01/report.json",
+      "bytes": 165005,
+      "sha256": "9dd82536a1a374c05fbf7f78e32499662bd70114be965546e4481a8cfe168964"
+    },
+    {
+      "path": "visibility/attempt01/source-snapshot.json",
+      "bytes": 346,
+      "sha256": "3d7f0679bc572b38089f7d19361acdfc6ed3aacdee8c0fdecbac4efa6898ea4d"
+    },
+    {
+      "path": "visibility/attempt02/01-right.png",
+      "bytes": 315015,
+      "sha256": "beac91ba56a9a168b24007981e9de54f3b07da3d7be6d06c7de85f8ca033a569"
+    },
+    {
+      "path": "visibility/attempt02/02-left.png",
+      "bytes": 315921,
+      "sha256": "d6c2f4c26d08792896a42e641a9f0a70341c1b61ba8b66d60c943c93c214af6b"
+    },
+    {
+      "path": "visibility/attempt02/03-reduced-motion.png",
+      "bytes": 313861,
+      "sha256": "193fc71da0074941a1bdd1e7f434b5d22cd8cda7d365b39c43230316c65087c7"
+    },
+    {
+      "path": "visibility/attempt02/04-reduced-gore.png",
+      "bytes": 314211,
+      "sha256": "82d226b83de67b24c496e37e1c582362ff00939bb7f48d59522791f610b529ba"
+    },
+    {
+      "path": "visibility/attempt02/05-headless.png",
+      "bytes": 315210,
+      "sha256": "236eae5ce51d8b0c487d37c56f58dedcd3d7fba86b03746bc78ac5459904438e"
+    },
+    {
+      "path": "visibility/attempt02/06-separated.png",
+      "bytes": 313492,
+      "sha256": "ea08470f40977547eef4b55c2ec602b9dcb154509fd89863305743d01c732287"
+    },
+    {
+      "path": "visibility/attempt02/driver.mjs.txt",
+      "bytes": 12142,
+      "sha256": "6b5dcab1789498f8b1e8b6ead74b31f2bb494a1fd485dcf946f70351f44fbc34"
+    },
+    {
+      "path": "visibility/attempt02/fixture.jsx.txt",
+      "bytes": 10084,
+      "sha256": "48cfa92d989a14d8a30e5b59bed62a8b51c210fc12e60f7eeff5201ea1f048e7"
+    },
+    {
+      "path": "visibility/attempt02/report.json",
+      "bytes": 176735,
+      "sha256": "09a5391e0b353c6333f43828a8d44158a4679e192a03159d3df82be7fa5515f1"
+    },
+    {
+      "path": "visibility/attempt02/source-snapshot.json",
+      "bytes": 346,
+      "sha256": "6a37fcd4386cf3ef4c27b0b0bfe73ce1aa413b29496ddb04327a1f9be18f3a21"
+    },
+    {
+      "path": "visibility/attempt03/01-right.png",
+      "bytes": 315015,
+      "sha256": "beac91ba56a9a168b24007981e9de54f3b07da3d7be6d06c7de85f8ca033a569"
+    },
+    {
+      "path": "visibility/attempt03/02-left.png",
+      "bytes": 315921,
+      "sha256": "d6c2f4c26d08792896a42e641a9f0a70341c1b61ba8b66d60c943c93c214af6b"
+    },
+    {
+      "path": "visibility/attempt03/03-reduced-motion.png",
+      "bytes": 313861,
+      "sha256": "193fc71da0074941a1bdd1e7f434b5d22cd8cda7d365b39c43230316c65087c7"
+    },
+    {
+      "path": "visibility/attempt03/04-reduced-gore.png",
+      "bytes": 314211,
+      "sha256": "82d226b83de67b24c496e37e1c582362ff00939bb7f48d59522791f610b529ba"
+    },
+    {
+      "path": "visibility/attempt03/05-headless.png",
+      "bytes": 315210,
+      "sha256": "236eae5ce51d8b0c487d37c56f58dedcd3d7fba86b03746bc78ac5459904438e"
+    },
+    {
+      "path": "visibility/attempt03/06-separated.png",
+      "bytes": 313492,
+      "sha256": "ea08470f40977547eef4b55c2ec602b9dcb154509fd89863305743d01c732287"
+    },
+    {
+      "path": "visibility/attempt03/07-extraction-right.png",
+      "bytes": 312977,
+      "sha256": "bd01eef2defcfe94bb651517f64da1a4977572bfb114c87ce89b2eb11e8cc53e"
+    },
+    {
+      "path": "visibility/attempt03/08-extraction-left.png",
+      "bytes": 313840,
+      "sha256": "79e93aba934c559c7c3d5cbcab198910c4c05b71477670cc50bb8093e627a3f0"
+    },
+    {
+      "path": "visibility/attempt03/09-flaying.png",
+      "bytes": 312422,
+      "sha256": "217b51cf2d9aa260c858d795590bab1cfe92d6837242ac1dbf603f6f4ba2a2dc"
+    },
+    {
+      "path": "visibility/attempt03/10-solid-obstacle-union.png",
+      "bytes": 22295,
+      "sha256": "c3847e28098755f1d2efc3212a9b331fd677dca9e2d64e794e90161effdcf9ad"
+    },
+    {
+      "path": "visibility/attempt03/driver.mjs.txt",
+      "bytes": 12894,
+      "sha256": "e9d726c786b9b5f7be224a2b91719ccd9643c3357d48bb2068029aefeeaeaeea"
+    },
+    {
+      "path": "visibility/attempt03/fixture.jsx.txt",
+      "bytes": 10084,
+      "sha256": "48cfa92d989a14d8a30e5b59bed62a8b51c210fc12e60f7eeff5201ea1f048e7"
+    },
+    {
+      "path": "visibility/attempt03/report.json",
+      "bytes": 190974,
+      "sha256": "51684ab163b4f83040ff9cac5fd5f9a786ef164a1a3edd2958f2cf40a907a7db"
+    },
+    {
+      "path": "visibility/attempt04/01-right.png",
+      "bytes": 315015,
+      "sha256": "beac91ba56a9a168b24007981e9de54f3b07da3d7be6d06c7de85f8ca033a569"
+    },
+    {
+      "path": "visibility/attempt04/02-left.png",
+      "bytes": 315921,
+      "sha256": "d6c2f4c26d08792896a42e641a9f0a70341c1b61ba8b66d60c943c93c214af6b"
+    },
+    {
+      "path": "visibility/attempt04/03-reduced-motion.png",
+      "bytes": 313861,
+      "sha256": "193fc71da0074941a1bdd1e7f434b5d22cd8cda7d365b39c43230316c65087c7"
+    },
+    {
+      "path": "visibility/attempt04/04-reduced-gore.png",
+      "bytes": 314211,
+      "sha256": "82d226b83de67b24c496e37e1c582362ff00939bb7f48d59522791f610b529ba"
+    },
+    {
+      "path": "visibility/attempt04/05-headless.png",
+      "bytes": 315210,
+      "sha256": "236eae5ce51d8b0c487d37c56f58dedcd3d7fba86b03746bc78ac5459904438e"
+    },
+    {
+      "path": "visibility/attempt04/06-separated.png",
+      "bytes": 313492,
+      "sha256": "ea08470f40977547eef4b55c2ec602b9dcb154509fd89863305743d01c732287"
+    },
+    {
+      "path": "visibility/attempt04/07-extraction-right.png",
+      "bytes": 312977,
+      "sha256": "bd01eef2defcfe94bb651517f64da1a4977572bfb114c87ce89b2eb11e8cc53e"
+    },
+    {
+      "path": "visibility/attempt04/08-extraction-left.png",
+      "bytes": 314311,
+      "sha256": "51f8a200862c94d23289165be99086fe6960c3cb424ee1616ce7533d06db19ec"
+    },
+    {
+      "path": "visibility/attempt04/09-flaying.png",
+      "bytes": 312422,
+      "sha256": "217b51cf2d9aa260c858d795590bab1cfe92d6837242ac1dbf603f6f4ba2a2dc"
+    },
+    {
+      "path": "visibility/attempt04/10-solid-obstacle-union.png",
+      "bytes": 22295,
+      "sha256": "c3847e28098755f1d2efc3212a9b331fd677dca9e2d64e794e90161effdcf9ad"
+    },
+    {
+      "path": "visibility/attempt04/driver.mjs.txt",
+      "bytes": 13067,
+      "sha256": "35ebf33c3b09f5a79f24d5310c23bcd75c75446bdb8750d9e45980c57da494be"
+    },
+    {
+      "path": "visibility/attempt04/fixture.jsx.txt",
+      "bytes": 10461,
+      "sha256": "04d30ca47a9e15afbd4d2ea1cc4f4a49536c6478c9e390e0bdfadf66ad405f42"
+    },
+    {
+      "path": "visibility/attempt04/report.json",
+      "bytes": 192154,
+      "sha256": "af3ddc073e6fd790d42e090c0c725d7e1c1b66d28028ddea77abd7105304ddc6"
+    },
+    {
+      "path": "visibility/evidence-manifest.json",
+      "bytes": 6873,
+      "sha256": "de7a9b83707c3b3825801de9a801577a1dfae50bc1f45034cca5b6b0177bee2e"
+    },
+    {
+      "path": "visibility/summary.json",
+      "bytes": 7826,
+      "sha256": "7f350fbf8954f4a2d0c2efae3cf640c4140f98934a5c614c5d175e67bec50bdc"
+    }
+  ]
+}

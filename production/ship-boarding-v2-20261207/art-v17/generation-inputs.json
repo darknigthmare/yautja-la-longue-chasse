@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "baseCommit": "1fb989279a93e86fadc93b76b4f3b93299e5996b",
+  "generatedOn": "2026-12-09",
+  "assets": [
+    {
+      "id": "captive-brace-01",
+      "sourcePath": "/workspace/scratch/b62eb70d6e0b/generated_images/exec-38bc8057-a3c1-41f9-8521-3b329e2554c7.png",
+      "tool": "image_gen.imagegen",
+      "transparentBackground": true,
+      "reference": "public/game/ships/boarding-v16/captive-idle.png",
+      "promptFile": "prompts/captive-brace-01.txt",
+      "referencedImagePaths": [
+        "/workspace/scratch/b62eb70d6e0b/boarding-v16-captive-idle.png"
+      ],
+      "status": "retained-pending-human-review"
+    },
+    {
+      "id": "captive-brace-02",
+      "sourcePath": "/workspace/scratch/b62eb70d6e0b/generated_images/exec-f0773837-2bdc-4254-bac9-26b3c593a4c0.png",
+      "tool": "image_gen.imagegen",
+      "transparentBackground": true,
+      "reference": "public/game/ships/boarding-v16/captive-idle.png",
+      "promptFile": "prompts/captive-brace-02.txt",
+      "referencedImagePaths": [
+        "/workspace/scratch/b62eb70d6e0b/boarding-v16-captive-idle.png"
+      ],
+      "status": "retained-pending-human-review"
+    },
+    {
+      "id": "breach-vacuum",
+      "sourcePath": "/workspace/scratch/b62eb70d6e0b/generated_images/exec-316d83b0-0470-4e0d-80b2-44ec9beae0c9.png",
+      "tool": "image_gen.imagegen",
+      "transparentBackground": true,
+      "reference": null,
+      "promptFile": "prompts/breach-vacuum.txt",
+      "referencedImagePaths": [],
+      "status": "retained-pending-human-review"
+    },
+    {
+      "id": "breach-fire",
+      "sourcePath": "/workspace/scratch/b62eb70d6e0b/generated_images/exec-7322b858-398c-41ad-bd48-764df0b1c379.png",
+      "tool": "image_gen.imagegen",
+      "transparentBackground": true,
+      "reference": null,
+      "promptFile": "prompts/breach-fire.txt",
+      "referencedImagePaths": [],
+      "status": "retained-pending-human-review"
+    },
+    {
+      "id": "breach-cryo",
+      "sourcePath": "/workspace/scratch/b62eb70d6e0b/generated_images/exec-24a45579-f6ec-432c-b5b0-930576d9d9a9.png",
+      "tool": "image_gen.imagegen",
+      "transparentBackground": true,
+      "reference": null,
+      "promptFile": "prompts/breach-cryo.txt",
+      "referencedImagePaths": [],
+      "status": "retained-pending-human-review"
+    }
+  ]
+}

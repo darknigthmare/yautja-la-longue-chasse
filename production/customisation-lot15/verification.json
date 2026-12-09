@@ -1,0 +1,503 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-05",
+  "completedAtUtc": "2026-12-05T07:48:37.501168+00:00",
+  "lot": "LOT15",
+  "baseCommit": "7105ad78ee799b075302bf3aed244d45dcf533cb",
+  "status": "PASS",
+  "scope": "Final local qualification of the retained Net Gun asset and opt-in equipment-preview framing. Generated-art fidelity and unreturned images are reported separately from functional pass status.",
+  "publication": {
+    "targetPullRequest": 257,
+    "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/257",
+    "branch": "feat/customisation-arsenal-lot08",
+    "draft": true,
+    "stateAtReport": "ready-for-publication",
+    "remoteCommitAndCIRecordedSeparately": true,
+    "merged": false,
+    "productionDeploymentClaimed": false
+  },
+  "delivery": {
+    "newNativeArsenalAssets": 1,
+    "newBodyAssets": 0,
+    "retainedEquipmentIds": [
+      "net-gun-phg"
+    ],
+    "binding": {
+      "kind": "gear",
+      "id": "netgun"
+    },
+    "nativeBytes": 2481756,
+    "nativePath": "public/assets/produced-arsenal/net-gun-phg.png",
+    "nativeSha256": "811b1de87eec14b3e34dc4a4f88e94499983bc6924a23e56abd7a97feeacf5f4",
+    "nativeGitBlobSha": "3a7b8c86481f3a195988d4d1f6076678d04b1ede",
+    "nativePixelsModified": false,
+    "gameplayStatsChanged": false,
+    "unlockRulesChanged": false,
+    "newPreviewMode": "contain",
+    "defaultActorMode": "none",
+    "realGameClientOptInCallsites": 2
+  },
+  "artReview": {
+    "status": "generated-unvalidated",
+    "canonicalFidelity": "not-certified-1-to-1",
+    "humanArtValidated": false,
+    "primarySource": "https://ophionstudios.artstation.com/projects/ob43oB",
+    "independentReview": "production/customisation-lot15/arsenal-independent-art-review.json",
+    "knownDeviations": [
+      "Lower shell slightly narrower and taller.",
+      "Copper warmer and brighter.",
+      "View slightly more frontal; details regularized and wear redistributed."
+    ],
+    "workingRigCalibrationIsNotCanonicalMeasurement": true
+  },
+  "generation": {
+    "requests": 4,
+    "nativeImagesReturned": 1,
+    "nativeImagesRetained": 1,
+    "moderationBlocked": 3,
+    "retries": 0,
+    "blockedTargets": [
+      {
+        "target": "war-club-phg",
+        "requestId": "24ec8def-ab0b-420f-bfc0-ae13d3c99ecf",
+        "errorCode": "moderation_blocked",
+        "nativeReturned": false,
+        "runtimeEntryCreated": false,
+        "retried": false
+      },
+      {
+        "target": "viking-phg-body",
+        "requestId": "d8d853df-92d7-4d3a-90d8-0b06548c3ba4",
+        "errorCode": "moderation_blocked",
+        "nativeReturned": false,
+        "runtimeEntryCreated": false,
+        "retried": false
+      },
+      {
+        "target": "exiled-phg-body",
+        "requestId": "cae6241e-20e5-4f10-a622-8b7fcc6ca938",
+        "errorCode": "moderation_blocked",
+        "nativeReturned": false,
+        "runtimeEntryCreated": false,
+        "retried": false
+      }
+    ]
+  },
+  "totals": {
+    "arsenal": {
+      "equipment": 43,
+      "weaponModels": 41,
+      "gearModels": 2,
+      "netLaunchers": 2,
+      "nativePng": 62,
+      "boundVisuals": 53,
+      "auxiliaryAssets": 9,
+      "nativeBytes": 66718995
+    },
+    "bodyStudies": {
+      "assets": 28,
+      "studies": 14,
+      "declaredArchetypes": 17,
+      "activeAssets": 7,
+      "activeStudies": 7,
+      "archivedAssets": 21,
+      "archivedStudies": 7,
+      "archetypesWithAnyStudy": 8,
+      "archetypesWithActiveStudy": 5,
+      "archetypesWithGenericReference": 3,
+      "archetypesWithWorkingTemplate": 6,
+      "archetypesWithActiveWorkingTemplate": 0,
+      "completeWorkingTemplateStudies": 3,
+      "completeActiveStudies": 0,
+      "archiveBreakdown": [
+        {
+          "disposition": "archived-noncanonical-clothing",
+          "assets": 20,
+          "studies": 6
+        },
+        {
+          "disposition": "archived-reference-mismatch",
+          "assets": 1,
+          "studies": 1
+        }
+      ],
+      "namedMorphologyReferencesWithStudy": 4,
+      "phgReferencesWithStudy": 1,
+      "missingArchetypes": [
+        "classic-lean",
+        "classic-powerful",
+        "elder-lean",
+        "super-powerful",
+        "super-colossal",
+        "feral-lean",
+        "feral-powerful",
+        "huntress-powerful",
+        "young-balanced"
+      ],
+      "archetypesWithoutActiveStudy": [
+        "classic-lean",
+        "classic-powerful",
+        "elder-lean",
+        "elder-powerful",
+        "super-powerful",
+        "super-colossal",
+        "feral-lean",
+        "feral-powerful",
+        "huntress-lean",
+        "huntress-powerful",
+        "young-lean",
+        "young-balanced"
+      ]
+    },
+    "totalNativeBodyAndArsenalPng": 90
+  },
+  "verification": {
+    "sharedTests": {
+      "status": "PASS",
+      "files": 26,
+      "counts": {
+        "tests": 188,
+        "pass": 188,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "durationMs": 55195.842,
+      "monitoredInputs": 34,
+      "inputsStable": true,
+      "overlappingSpecializedRunsAdded": false
+    },
+    "browser": {
+      "status": "PASS",
+      "version": "153.0.8010.0",
+      "scenarios": 19,
+      "responsiveFramingMeasurements": 36,
+      "comparisonChecks": 1,
+      "casterColourChannelChecks": 3,
+      "javascriptErrors": 0,
+      "missingAssets": 0,
+      "monitoredInputs": 26,
+      "inputsStable": true,
+      "durationMs": 97574.889,
+      "finalScreenshots": 14,
+      "archivedIntermediateComparisonScreenshots": 1,
+      "previousComparisonSize": "min(88%, 440px)",
+      "scope": "Production React components, native image compositing, real campaign writer and reload; not a full campaign, production build or FPS measurement"
+    },
+    "typescript": {
+      "status": "PASS",
+      "counts": {
+        "roots": 4,
+        "declarationRoots": 3,
+        "resolvedProjectFiles": 1565,
+        "sourcesAndDeclarations": 2655,
+        "diagnostics": 0
+      },
+      "elapsedMilliseconds": 15282,
+      "semanticScope": {
+        "rootFiles": [
+          "app/game/GameClient.tsx",
+          "app/game/HunterRigPreview.tsx",
+          "app/game/hunterRigPreviewFraming.ts",
+          "tests/browser/customisation-arsenal-lot15.fixture.tsx"
+        ],
+        "transitiveSemanticBodiesEvaluated": false,
+        "optionsAndGlobalDiagnostics": true,
+        "syntaxScope": "all resolved sources"
+      },
+      "inputsStable": true,
+      "realDependenciesUsed": true,
+      "wholeProjectBuild": false,
+      "broaderAttempts": "Two broader attempts exceeded environment memory limits; their reports are retained and are not counted as passes."
+    },
+    "moduleResolution": {
+      "status": "PASS",
+      "literalImports": 6711,
+      "resolved": 6368,
+      "officialAmbientDeclarationMatches": 343,
+      "unresolved": 0,
+      "restoredHistoricalManifestFiles": 4,
+      "restorationBytes": 578310,
+      "restoredFilesByteIdenticalToBase": true
+    },
+    "eslint": {
+      "exitCode": 0,
+      "errors": 0,
+      "warnings": 0,
+      "files": [
+        "app/game/HunterRigPreview.tsx",
+        "app/game/hunterRigPreviewFraming.ts",
+        "tests/hunter-preview-framing-lot15.test.mjs"
+      ],
+      "log": "production/customisation-lot15/preview-eslint.txt"
+    },
+    "catalogueBuilder": {
+      "status": "PASS",
+      "command": "python3 scripts/build-produced-arsenal-manifest.py --check",
+      "nativePng": 62
+    },
+    "historicalPreservation": {
+      "status": "PASS",
+      "nativePngExpected": 89,
+      "nativePngByteIdentical": 89,
+      "bodyRowsPreserved": 28,
+      "bodyPoliciesPreserved": 7,
+      "arsenalVisualRowsPreserved": 61,
+      "equipmentRowsPreserved": 42,
+      "inventoryRowsPreserved": 61,
+      "nativeInputRowsPreserved": 61
+    },
+    "prepublicationInputConsistency": {
+      "status": "PASS",
+      "checkedCounts": {
+        "sharedTestInputs": 34,
+        "browserInputs": 26,
+        "typescriptResolvedProjectFiles": 1565,
+        "typescriptRootsDeclarationsConfiguration": 10,
+        "previewSources": 4
+      },
+      "changedInputs": []
+    },
+    "whitespace": {
+      "status": "PASS",
+      "trackedChanges": "git diff --check",
+      "untrackedText": "git diff --no-index --check against /dev/null",
+      "excludedRawLogs": []
+    }
+  },
+  "limitations": [
+    "The Net Gun is generated and unvalidated artistically, with visible deviations documented; no 1:1 certification.",
+    "War Club, Viking and Exiled returned no native image and remain missing; no retry or invented runtime entry.",
+    "Full transparent source rectangles can make the hunter small and leave upper empty space. Framing completeness does not establish optimal visual fill or fine detail readability.",
+    "The uniform preview camera preserves existing optional body-build deformation. No new grip animation or zoom controls.",
+    "Decorative CSS shadows outside measured image rectangles may still be clipped.",
+    "Browser results exercise production components, real save/reload and real image bounds in a fixture, not full GameClient campaign navigation or global responsive/FPS certification.",
+    "TypeScript semantic diagnostics cover the four specified roots with real imports, not every imported subsystem body or a whole-project production build.",
+    "Existing scene actors, collision anchors and HuntCanvas combat rendering retain their prior behavior."
+  ],
+  "evidence": [
+    {
+      "path": "docs/customisation-lot15-delivery.md",
+      "sha256": "2d510f14cf7ed85aa0d85323e61d87fc4967be0d0388729db66b06859df358a4",
+      "bytes": 13905
+    },
+    {
+      "path": "production/customisation-lot15/lot14-publication.json",
+      "sha256": "bae7d928cb79bfc1b7f8e3d066532dd57e08c95576ded76d91abc9acb659fe9c",
+      "bytes": 2387
+    },
+    {
+      "path": "production/customisation-lot15/verification-tests.json",
+      "sha256": "882b827c26ef787cc9f0eb0acdd918814cdd2d82663e0981ca0ba0867d12b140",
+      "bytes": 5935
+    },
+    {
+      "path": "production/customisation-lot15/verification-tests.log",
+      "sha256": "3504d1d2771a82d59464470f68e4da6775b9ac6d439dd9008457e3df17604681",
+      "bytes": 44691
+    },
+    {
+      "path": "production/customisation-lot15/preview-verification.json",
+      "sha256": "2d5cafa28bc1e2497c47e6f620f3b280a3a60cf3f689b4184b6af6fd3a2c58c6",
+      "bytes": 13437
+    },
+    {
+      "path": "production/customisation-lot15/preview-typescript.json",
+      "sha256": "4b947b02bb25c69c78061e476563ce1a4f837f24411c6f207e170529856ed409",
+      "bytes": 573984
+    },
+    {
+      "path": "production/customisation-lot15/preview-module-resolution.json",
+      "sha256": "a62b432f512369ec6a2f25b24b67856495557d7403f3bdde5a5888dcf5db10a3",
+      "bytes": 84525
+    },
+    {
+      "path": "production/customisation-lot15/preview-checkout-restoration.json",
+      "sha256": "8f386ec0dd06e89843aa311a28069191e3b7fbaca45a4ed26d15c49c668781c2",
+      "bytes": 1724
+    },
+    {
+      "path": "production/customisation-lot15/preview-eslint.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "production/customisation-lot15/browser/verification.json",
+      "sha256": "cd4243f2c12c646ae69e5e53f476e9199b636fdae0c2ec3eaa557984cf54b30f",
+      "bytes": 60502
+    },
+    {
+      "path": "production/customisation-lot15/browser/tested-inputs.json",
+      "sha256": "eaaa1ff7603e4f757315075bb4dff7f1f028f186c710255e79389d1ba1029489",
+      "bytes": 3603
+    },
+    {
+      "path": "production/customisation-lot15/browser/browser-binary.json",
+      "sha256": "3c9dd7b62a7292ac5f5359ab6bd7eedc4ef1d2ffce64553d4a84271f17bc3ca6",
+      "bytes": 631
+    },
+    {
+      "path": "production/customisation-lot15/browser/native-alpha-compositing.json",
+      "sha256": "8009437dc287dfc7660858f9d99c987b0d611034192800f5703272d108d6b5bd",
+      "bytes": 1327
+    },
+    {
+      "path": "production/customisation-lot15/browser-blob-receipts.json",
+      "sha256": "e1f0f3d7bf4e7707d01c5142b941158f9b40e002746268152b8001aacb4cd0c3",
+      "bytes": 8381
+    },
+    {
+      "path": "production/customisation-lot15/arsenal-independent-art-review.json",
+      "sha256": "590d43b58eb0c0028ea558a4158ea7501c0d4e1510addceafb092a3da0fa87a2",
+      "bytes": 9508
+    },
+    {
+      "path": "production/customisation-lot15/body-generation.json",
+      "sha256": "0adf5f0ae41a12fdb0c03dac8b01238f9dc8ac2dd3b8318564f310187c647258",
+      "bytes": 15641
+    },
+    {
+      "path": "production/customisation-lot15/body-source-review.json",
+      "sha256": "a62aea4410d795b3613b00ccce27bb1bd8926e7be9b534af69ca71c4774ded62",
+      "bytes": 4200
+    },
+    {
+      "path": "production/customisation-lot15/preservation-audit.json",
+      "sha256": "f57cff8e666ad1ded1eeb63c7ddd226fa5a9bdfb6d5c45492fcb918ad9b43257",
+      "bytes": 126409
+    },
+    {
+      "path": "production/customisation-lot15/body-runtime-coverage.json",
+      "sha256": "b3895a372d3349898518351a551b52f6fe96e3a0f26a397bfe8494eb253a85a6",
+      "bytes": 54368
+    },
+    {
+      "path": "production/produced-arsenal/lot15-generated-review.json",
+      "sha256": "1c50507e2a02d2373ff6d198f229abbd1dfcbd1eb0b56e20ba79acc415d888da",
+      "bytes": 8080
+    },
+    {
+      "path": "production/produced-arsenal/lot15-integration-audit.json",
+      "sha256": "6958d9b5112d8f5feba0117af2623572b128e53616fe1266771366b18b424e2d",
+      "bytes": 30176
+    },
+    {
+      "path": "production/produced-arsenal/lot15-pipeline-verification.json",
+      "sha256": "9d2ea80bde8c72ec281e546b4b8949aa24043912b88930003b9ce3e66759e47a",
+      "bytes": 614
+    },
+    {
+      "path": "production/produced-arsenal/lot15-native-blob-receipts.json",
+      "sha256": "9c2895b0c5f325e86f17c2af127da5f2212bd6513b7e60e631853ec28842a1a6",
+      "bytes": 1090
+    }
+  ],
+  "screenshots": [
+    {
+      "classification": "final-browser-proof",
+      "path": "production/customisation-lot15/browser/backpack-preserved-settings.png",
+      "sha256": "2cc9ddcebe79bb8e9345646aa4360546f04b867b8ab73df8d54b7382b4d0fecc",
+      "bytes": 549399,
+      "verifiedGitBlobSha": "d3b1eae7e46169fa251f8a33282f1080b4430636"
+    },
+    {
+      "classification": "final-browser-proof",
+      "path": "production/customisation-lot15/browser/bad-blood-deluxe-sword-neca-left.png",
+      "sha256": "373f14a2bde650955345d1335b624592c14aa1092acef03f790225f2310fd8dc",
+      "bytes": 464476,
+      "verifiedGitBlobSha": "0912ae286044d0b3381ad75fc476e1f7c5e44235"
+    },
+    {
+      "classification": "final-browser-proof",
+      "path": "production/customisation-lot15/browser/bad-blood-deluxe-sword-neca-right.png",
+      "sha256": "42d607793494fcd8ecf17e1672d2a85ac5f8b0cb9b408253fcc94ff200f07208",
+      "bytes": 464224,
+      "verifiedGitBlobSha": "1bf931abb23c49f6766702c2c716d853d55ed718"
+    },
+    {
+      "classification": "final-browser-proof",
+      "path": "production/customisation-lot15/browser/bad-blood-ultimate-spear-neca-left.png",
+      "sha256": "15a7227955338c67f0a940496fa124438b95a619292b51f7d82bebe731d27e3d",
+      "bytes": 461248,
+      "verifiedGitBlobSha": "a4d08ee1f18b0acd5c0f716a4578ec94faa5a146"
+    },
+    {
+      "classification": "final-browser-proof",
+      "path": "production/customisation-lot15/browser/bad-blood-ultimate-spear-neca-right.png",
+      "sha256": "0d115df601a8978bdcaf4f030e2b927a5f5e8488fbd2e70eab93988330829904",
+      "bytes": 462225,
+      "verifiedGitBlobSha": "9d77eee5cea05ce047fdabbfedcc3c2460057f44"
+    },
+    {
+      "classification": "final-browser-proof",
+      "path": "production/customisation-lot15/browser/caster-native-colours.png",
+      "sha256": "9fea16ca4fdda9e68eced0b2871a7f8a0a404e6b45eed0395eb9459c02b5c8d0",
+      "bytes": 849097,
+      "verifiedGitBlobSha": "290b412937c466f530de1dc613d0d7977813fcdf"
+    },
+    {
+      "classification": "final-browser-proof",
+      "path": "production/customisation-lot15/browser/feral-equipped-study.png",
+      "sha256": "faaade36362fa60b48075dea0677f5e201a490139ce4c8648cefb989b87227ae",
+      "bytes": 540235,
+      "verifiedGitBlobSha": "79d1d7a0a599b6b4f29b4af47d82890e0fcbabee"
+    },
+    {
+      "classification": "final-browser-proof",
+      "path": "production/customisation-lot15/browser/framing-netgun-mobile.png",
+      "sha256": "2d7ee16801cd2cf489ffa2d73e1df5cdc0fdbd090f4793efa3e031dd61f42ee2",
+      "bytes": 65278,
+      "verifiedGitBlobSha": "161e45adbccb75b812b00a51ce9848d7968ceed2"
+    },
+    {
+      "classification": "final-browser-proof",
+      "path": "production/customisation-lot15/browser/framing-spear-220-left.png",
+      "sha256": "c223d81fe378921f3e04d3eece2ce095abbb1a0a8d8f55bb5e2b207d377ff5a2",
+      "bytes": 35831,
+      "verifiedGitBlobSha": "61cea039a465169c1495c9bc2ae5d20d35cbc257"
+    },
+    {
+      "classification": "intermediate-archived-comparison",
+      "path": "production/customisation-lot15/browser/intermediate-comparison/preview-framing-comparison.png",
+      "sha256": "b24e04de694dec7bb245b3348a4bc5df71bd5861924d81547318b11f79fe2713",
+      "bytes": 228781,
+      "verifiedGitBlobSha": "55edacc29164a3626adad0f7e4f0ed4ab7df8b02"
+    },
+    {
+      "classification": "final-browser-proof",
+      "path": "production/customisation-lot15/browser/native-alpha-compositing.png",
+      "sha256": "f855e3128ea5162fcbd9e74bfdbce576a87052523a3ebaa0820346d2840cb7a4",
+      "bytes": 1075297,
+      "verifiedGitBlobSha": "2376a5054d218fc7d015eca8c9c547445b8d06cb"
+    },
+    {
+      "classification": "final-browser-proof",
+      "path": "production/customisation-lot15/browser/net-gun-phg-left.png",
+      "sha256": "1f532a1516b68fee27c7a702d4cff725d0561d9ee19837d191faf2d41812f453",
+      "bytes": 476823,
+      "verifiedGitBlobSha": "c0b9815234c6c2c0ca6ddcfb9e86a0acfa955084"
+    },
+    {
+      "classification": "final-browser-proof",
+      "path": "production/customisation-lot15/browser/net-gun-phg-right.png",
+      "sha256": "36a9b7509939c827f3f4f1ab2f12b5c3b0916f0de0542721c426c4431a0a404e",
+      "bytes": 477526,
+      "verifiedGitBlobSha": "252390d5f9bff40f98c2f6d55cb9d01eb3183069"
+    },
+    {
+      "classification": "final-browser-proof",
+      "path": "production/customisation-lot15/browser/preview-framing-comparison.png",
+      "sha256": "348f1d35d54cf5e6e5636c2243f10ee140cd4d441a8778bea866a5e6b39a8b90",
+      "bytes": 161673,
+      "verifiedGitBlobSha": "9c59d5e35537727aae5289e91f6fcbb8bbf9ed93"
+    },
+    {
+      "classification": "final-browser-proof",
+      "path": "production/customisation-lot15/browser/valkyrie-equipped-study.png",
+      "sha256": "403399e371a63fda01e83f16498939aaeeffc0c53ef6122aa8be51494b25d411",
+      "bytes": 549811,
+      "verifiedGitBlobSha": "380d599955e5b62a59ce10a4c04835d30262a7e2"
+    }
+  ]
+}

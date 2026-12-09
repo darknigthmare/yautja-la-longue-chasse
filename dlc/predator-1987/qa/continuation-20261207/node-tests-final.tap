@@ -1,0 +1,682 @@
+TAP version 13
+# Subtest: only unique local art paths are loadable
+ok 1 - only unique local art paths are loadable
+  ---
+  duration_ms: 2.794109
+  type: 'test'
+  ...
+# Subtest: a failed image remains unavailable while other sprites finish loading
+ok 2 - a failed image remains unavailable while other sprites finish loading
+  ---
+  duration_ms: 0.746936
+  type: 'test'
+  ...
+# Subtest: content bounds preserve proportions and invalid crops fall back to the full image
+ok 3 - content bounds preserve proportions and invalid crops fall back to the full image
+  ---
+  duration_ms: 0.349799
+  type: 'test'
+  ...
+# Subtest: civilian costumes cannot substitute for combat or the mud-covered finale
+ok 4 - civilian costumes cannot substitute for combat or the mud-covered finale
+  ---
+  duration_ms: 0.635337
+  type: 'test'
+  ...
+# Subtest: waterfall and mud-bank art follow the actual two parts of H13
+ok 5 - waterfall and mud-bank art follow the actual two parts of H13
+  ---
+  duration_ms: 1.218986
+  type: 'test'
+  ...
+# Subtest: the collective net is made and triggered in daylight after the night rest
+ok 6 - the collective net is made and triggered in daylight after the night rest
+  ---
+  duration_ms: 0.298626
+  type: 'test'
+  ...
+# Subtest: the vertical counterweight uses height and only changes orientation after release
+ok 7 - the vertical counterweight uses height and only changes orientation after release
+  ---
+  duration_ms: 0.391063
+  type: 'test'
+  ...
+# Subtest: Twin Huey and JetRanger are attached to their own scenes, not substituted
+ok 8 - Twin Huey and JetRanger are attached to their own scenes, not substituted
+  ---
+  duration_ms: 0.665036
+  type: 'test'
+  ...
+# Subtest: the insertion flight passes from the supported cockpit to the separate troop cabin after boarding
+ok 9 - the insertion flight passes from the supported cockpit to the separate troop cabin after boarding
+  ---
+  duration_ms: 1.690429
+  type: 'test'
+  ...
+# Subtest: civilian scenery requires an on-screen reference and is never placed in combat themes
+ok 10 - civilian scenery requires an on-screen reference and is never placed in combat themes
+  ---
+  duration_ms: 0.45455
+  type: 'test'
+  ...
+# Subtest: a missing cockpit component preserves the existing cabin view, without an unsupported pilot
+ok 11 - a missing cockpit component preserves the existing cabin view, without an unsupported pilot
+  ---
+  duration_ms: 0.402836
+  type: 'test'
+  ...
+# Subtest: the low watchpost replaces redundant camp structures and preserves the earlier scenery if unavailable
+ok 12 - the low watchpost replaces redundant camp structures and preserves the earlier scenery if unavailable
+  ---
+  duration_ms: 0.513773
+  type: 'test'
+  ...
+# Subtest: the escaped net replaces the intact net after the escape in both viewpoints
+ok 13 - the escaped net replaces the intact net after the escape in both viewpoints
+  ---
+  duration_ms: 0.464179
+  type: 'test'
+  ...
+# Subtest: the medical kit follows the retreat after suppression, and is also inspectable in L19
+ok 14 - the medical kit follows the retreat after suppression, and is also inspectable in L19
+  ---
+  duration_ms: 0.280043
+  type: 'test'
+  ...
+# Subtest: camp cover and Dutch’s assembled spikes stay in their corresponding scenes
+ok 15 - camp cover and Dutch’s assembled spikes stay in their corresponding scenes
+  ---
+  duration_ms: 0.493704
+  type: 'test'
+  ...
+# Subtest: the camp switches to burned structures after the assault and retains the dry pump
+ok 16 - the camp switches to burned structures after the assault and retains the dry pump
+  ---
+  duration_ms: 0.461678
+  type: 'test'
+  ...
+# Subtest: binoculars are a contextual inspection detail, not an item placed on the ground
+ok 17 - binoculars are a contextual inspection detail, not an item placed on the ground
+  ---
+  duration_ms: 0.634764
+  type: 'test'
+  ...
+# Subtest: the boar belongs to the night watch and disappears when daytime construction starts
+ok 18 - the boar belongs to the night watch and disappears when daytime construction starts
+  ---
+  duration_ms: 0.172313
+  type: 'test'
+  ...
+# Subtest: collected skulls leave the local scene without inventing new trophy rewards
+ok 19 - collected skulls leave the local scene without inventing new trophy rewards
+  ---
+  duration_ms: 0.410317
+  type: 'test'
+  ...
+# Subtest: the torch, arrow and spear are preparation props, with no nonexistent bow selected
+ok 20 - the torch, arrow and spear are preparation props, with no nonexistent bow selected
+  ---
+  duration_ms: 0.380409
+  type: 'test'
+  ...
+# Subtest: Hopper’s identification plaque is a nearby inspection detail in the discovery step
+ok 21 - Hopper’s identification plaque is a nearby inspection detail in the discovery step
+  ---
+  duration_ms: 0.241202
+  type: 'test'
+  ...
+# Subtest: the recovered mask is placed at the removal location only after the final unmasking
+ok 22 - the recovered mask is placed at the removal location only after the final unmasking
+  ---
+  duration_ms: 0.273991
+  type: 'test'
+  ...
+# Subtest: the open wrist device is a close-up at the final beat, never a ground prop
+ok 23 - the open wrist device is a close-up at the final beat, never a ground prop
+  ---
+  duration_ms: 0.304785
+  type: 'test'
+  ...
+# Subtest: boarding switches to a cabin composition with the seated pilot, away from the outdoor scene
+ok 24 - boarding switches to a cabin composition with the seated pilot, away from the outdoor scene
+  ---
+  duration_ms: 0.222077
+  type: 'test'
+  ...
+# Subtest: arrival and camp props appear at the documented kind of scene and disappear when their scene changes
+ok 25 - arrival and camp props appear at the documented kind of scene and disappear when their scene changes
+  ---
+  duration_ms: 0.486469
+  type: 'test'
+  ...
+# Subtest: the green blood clue and Mac’s razor are close details at their own moments
+ok 26 - the green blood clue and Mac’s razor are close details at their own moments
+  ---
+  duration_ms: 0.673447
+  type: 'test'
+  ...
+# Subtest: understory plants keep their supports and do not enter the coast, cabin, camp or blast
+ok 27 - understory plants keep their supports and do not enter the coast, cabin, camp or blast
+  ---
+  duration_ms: 0.485954
+  type: 'test'
+  ...
+# Subtest: cinematic plans replace the walking scene instead of mixing its props into the wide shot
+ok 28 - cinematic plans replace the walking scene instead of mixing its props into the wide shot
+  ---
+  duration_ms: 0.504352
+  type: 'test'
+  ...
+# Subtest: the net becomes occupied at capture, then torn after escape in both viewpoints
+ok 29 - the net becomes occupied at capture, then torn after escape in both viewpoints
+  ---
+  duration_ms: 0.341606
+  type: 'test'
+  ...
+# Subtest: briefing evidence stays on its support and its readable detail requires the orders location
+ok 30 - briefing evidence stays on its support and its readable detail requires the orders location
+  ---
+  duration_ms: 4.714607
+  type: 'test'
+  ...
+# Subtest: storage crates keep their floor contact at the camp before and after the assault
+ok 31 - storage crates keep their floor contact at the camp before and after the assault
+  ---
+  duration_ms: 0.445681
+  type: 'test'
+  ...
+# Subtest: barrage damage persists after its own scene beat without entering the intact jungle or unrelated chapters
+ok 32 - barrage damage persists after its own scene beat without entering the intact jungle or unrelated chapters
+  ---
+  duration_ms: 0.671323
+  type: 'test'
+  ...
+# Subtest: H08 smoke requires an actual funded shot during the barrage and follows the rifle in either facing
+ok 33 - H08 smoke requires an actual funded shot during the barrage and follows the rifle in either facing
+  ---
+  duration_ms: 5.132584
+  type: 'test'
+  ...
+# Subtest: barrage muzzle and smoke use the actor projection on the ground, rear plane and canopy
+ok 34 - barrage muzzle and smoke use the actor projection on the ground, rear plane and canopy
+  ---
+  duration_ms: 2.205639
+  type: 'test'
+  ...
+# Subtest: P05 salves cross the simulation clock once, remain anchored to armed observers and stop in pause
+ok 35 - P05 salves cross the simulation clock once, remain anchored to armed observers and stop in pause
+  ---
+  duration_ms: 3.41003
+  type: 'test'
+  ...
+# Subtest: barrage timing is independent of render frequency and does not replay expired events after a long frame
+ok 36 - barrage timing is independent of render frequency and does not replay expired events after a long frame
+  ---
+  duration_ms: 16.645365
+  type: 'test'
+  ...
+# Subtest: smoke drawing uses only existing events, fades without mutating them and has a quiet missing-file fallback
+ok 37 - smoke drawing uses only existing events, fades without mutating them and has a quiet missing-file fallback
+  ---
+  duration_ms: 3.955707
+  type: 'test'
+  ...
+# Subtest: Dutch follows water, mud, washing, duel and movement states without sending the Predator target to the refuge
+ok 38 - Dutch follows water, mud, washing, duel and movement states without sending the Predator target to the refuge
+  ---
+  duration_ms: 0.605192
+  type: 'test'
+  ...
+# Subtest: the crawl transition brings Dutch to the ground and prevents depth input from lifting him above the refuge
+ok 39 - the crawl transition brings Dutch to the ground and prevents depth input from lifting him above the refuge
+  ---
+  duration_ms: 1.849629
+  type: 'test'
+  ...
+# Subtest: the actual HTML module export list supports the final crawl simulation
+ok 40 - the actual HTML module export list supports the final crawl simulation
+  ---
+  duration_ms: 6.138911
+  type: 'test'
+  ...
+# Subtest: the refuge covers the low crawl only in its actual zone and character rendering preserves costume fallbacks
+ok 41 - the refuge covers the low crawl only in its actual zone and character rendering preserves costume fallbacks
+  ---
+  duration_ms: 2.723345
+  type: 'test'
+  ...
+# Subtest: the orbital prologue returns to the original A01 without advancing its objective or writing progress
+ok 42 - the orbital prologue returns to the original A01 without advancing its objective or writing progress
+  ---
+  duration_ms: 3.500084
+  type: 'test'
+  ...
+# Subtest: the chapter is saved before its closing panorama and the same panel resumes afterwards
+ok 43 - the chapter is saved before its closing panorama and the same panel resumes afterwards
+  ---
+  duration_ms: 5.847588
+  type: 'test'
+  ...
+# Subtest: leaving a closing panorama keeps its saved completion and cancels its pending overlay
+ok 44 - leaving a closing panorama keeps its saved completion and cancels its pending overlay
+  ---
+  duration_ms: 1.124646
+  type: 'test'
+  ...
+# Subtest: the office insert resumes H06 after the real confrontation, at the same place and next objective
+ok 45 - the office insert resumes H06 after the real confrontation, at the same place and next objective
+  ---
+  duration_ms: 1.849987
+  type: 'test'
+  ...
+# Subtest: the secured camp insert pauses the completed assault and resumes its orders objective without saving completion
+ok 46 - the secured camp insert pauses the completed assault and resumes its orders objective without saving completion
+  ---
+  duration_ms: 2.898708
+  type: 'test'
+  ...
+# Subtest: optional treatment shows both loaded states once and resumes the same retreat position and objective
+ok 47 - optional treatment shows both loaded states once and resumes the same retreat position and objective
+  ---
+  duration_ms: 4.878408
+  type: 'test'
+  ...
+# Subtest: cinematic drawing bypasses world props, walking actors, markers and residual combat effects
+ok 48 - cinematic drawing bypasses world props, walking actors, markers and residual combat effects
+  ---
+  duration_ms: 2.902862
+  type: 'test'
+  ...
+# Subtest: cinematic input and simulation stay paused, then normal movement resumes
+ok 49 - cinematic input and simulation stay paused, then normal movement resumes
+  ---
+  duration_ms: 2.925088
+  type: 'test'
+  ...
+# Subtest: capture requires the loaded occupied net and actual proximity, then E releases movement
+ok 50 - capture requires the loaded occupied net and actual proximity, then E releases movement
+  ---
+  duration_ms: 3.039953
+  type: 'test'
+  ...
+# Subtest: the occupied net replaces the standing hunter while the human witnesses remain visible
+ok 51 - the occupied net replaces the standing hunter while the human witnesses remain visible
+  ---
+  duration_ms: 2.832661
+  type: 'test'
+  ...
+# Subtest: the net escape cannot bypass capture from an upper plane, and a missing image keeps the old escape usable
+ok 52 - the net escape cannot bypass capture from an upper plane, and a missing image keeps the old escape usable
+  ---
+  duration_ms: 1.924601
+  type: 'test'
+  ...
+# Subtest: canopy supports follow visible actors instead of covering ground scenes or empty review views
+ok 53 - canopy supports follow visible actors instead of covering ground scenes or empty review views
+  ---
+  duration_ms: 5.205506
+  type: 'test'
+  ...
+# Subtest: the last insertion shot uses only the available cropped door portrait and preserves a complete cabin fallback
+ok 54 - the last insertion shot uses only the available cropped door portrait and preserves a complete cabin fallback
+  ---
+  duration_ms: 4.060086
+  type: 'test'
+  ...
+# Subtest: the wet cloak fault follows the existing Hunter in both directions and never creates another body
+ok 55 - the wet cloak fault follows the existing Hunter in both directions and never creates another body
+  ---
+  duration_ms: 12.029774
+  type: 'test'
+  ...
+# Subtest: night impact art requires a real combat event, follows its position and preserves the procedural fallback
+ok 56 - night impact art requires a real combat event, follows its position and preserves the procedural fallback
+  ---
+  duration_ms: 8.994339
+  type: 'test'
+  ...
+# Subtest: the canonical P12 plasma reply emits its hit without killing Dutch or bypassing the later weapon removal
+ok 57 - the canonical P12 plasma reply emits its hit without killing Dutch or bypassing the later weapon removal
+  ---
+  duration_ms: 2.340765
+  type: 'test'
+  ...
+# Subtest: the landing spray starts at water contact and the final blast frame has no invented shockwave ring
+ok 58 - the landing spray starts at water contact and the final blast frame has no invented shockwave ring
+  ---
+  duration_ms: 0.450448
+  type: 'test'
+  ...
+# Subtest: camp fire and debris only follow the completed assault and never replace the preparation scene
+ok 59 - camp fire and debris only follow the completed assault and never replace the preparation scene
+  ---
+  duration_ms: 0.793025
+  type: 'test'
+  ...
+# Subtest: reconnaissance shows the same two structures at a smaller rear scale without importing the camp battle props
+ok 60 - reconnaissance shows the same two structures at a smaller rear scale without importing the camp battle props
+  ---
+  duration_ms: 0.416755
+  type: 'test'
+  ...
+# Subtest: coastal ground crew and the palapa group stay in their respective arrival segments
+ok 61 - coastal ground crew and the palapa group stay in their respective arrival segments
+  ---
+  duration_ms: 0.577941
+  type: 'test'
+  ...
+# Subtest: measured native frames advance by actual travel and wrap without manufacturing images
+ok 62 - measured native frames advance by actual travel and wrap without manufacturing images
+  ---
+  duration_ms: 3.516271
+  type: 'test'
+  ...
+# Subtest: missing sheets, malformed cells and mismatched costumes never replace a working still
+ok 63 - missing sheets, malformed cells and mismatched costumes never replace a working still
+  ---
+  duration_ms: 1.018018
+  type: 'test'
+  ...
+# Subtest: a water pose rests afloat only in its declared river segment
+ok 64 - a water pose rests afloat only in its declared river segment
+  ---
+  duration_ms: 0.531757
+  type: 'test'
+  ...
+# Subtest: native cell drawing keeps a fixed contact point and scale in either facing direction
+ok 65 - native cell drawing keeps a fixed contact point and scale in either facing direction
+  ---
+  duration_ms: 4.229276
+  type: 'test'
+  ...
+# Subtest: the real movement loop advances gait by displacement and stops at bounds, release and opposing keys
+ok 66 - the real movement loop advances gait by displacement and stops at bounds, release and opposing keys
+  ---
+  duration_ms: 2.369926
+  type: 'test'
+  ...
+# Subtest: cinematics, menus, cabins and captured actors do not accumulate locomotion
+ok 67 - cinematics, menus, cabins and captured actors do not accumulate locomotion
+  ---
+  duration_ms: 6.555423
+  type: 'test'
+  ...
+# Subtest: the insertion montage uses every seated identity in grounded small groups after boarding
+ok 68 - the insertion montage uses every seated identity in grounded small groups after boarding
+  ---
+  duration_ms: 2.690436
+  type: 'test'
+  ...
+# Subtest: the early retreat uses the linked trio only while Dutch, Poncho and Anna are together
+ok 69 - the early retreat uses the linked trio only while Dutch, Poncho and Anna are together
+  ---
+  duration_ms: 7.034773
+  type: 'test'
+  ...
+# Subtest: after the early retreat Dutch supports Poncho alone and Anna remains ahead in both directions
+ok 70 - after the early retreat Dutch supports Poncho alone and Anna remains ahead in both directions
+  ---
+  duration_ms: 14.202032
+  type: 'test'
+  ...
+# Subtest: the carried Poncho aligns to his actual target while Anna keeps her independent observer position
+ok 71 - the carried Poncho aligns to his actual target while Anna keeps her independent observer position
+  ---
+  duration_ms: 1.474917
+  type: 'test'
+  ...
+# Subtest: fall and treatment inserts select their dedicated states without ground actors or kit scattering
+ok 72 - fall and treatment inserts select their dedicated states without ground actors or kit scattering
+  ---
+  duration_ms: 0.443775
+  type: 'test'
+  ...
+# Subtest: V0.3 chapter indices and completed IDs survive the arrival addition
+ok 73 - V0.3 chapter indices and completed IDs survive the arrival addition
+  ---
+  duration_ms: 2.114454
+  type: 'test'
+  ...
+# Subtest: a broken v04 save still recovers an intact v03 without writing to it
+ok 74 - a broken v04 save still recovers an intact v03 without writing to it
+  ---
+  duration_ms: 0.347953
+  type: 'test'
+  ...
+# Subtest: new progress normalizes malformed fields without producing shared state
+ok 75 - new progress normalizes malformed fields without producing shared state
+  ---
+  duration_ms: 0.295384
+  type: 'test'
+  ...
+# Subtest: arrival stages are separate, peaceful and keep civilians out of combat targets
+ok 76 - arrival stages are separate, peaceful and keep civilians out of combat targets
+  ---
+  duration_ms: 0.6224
+  type: 'test'
+  ...
+# Subtest: the Mac/Dillon chapter requires the film-specific plasma and melee sequence
+ok 77 - the Mac/Dillon chapter requires the film-specific plasma and melee sequence
+  ---
+  duration_ms: 0.245567
+  type: 'test'
+  ...
+# Subtest: the observed camp battle and Anna remain outside the hunter combat target list
+ok 78 - the observed camp battle and Anna remain outside the hunter combat target list
+  ---
+  duration_ms: 0.255981
+  type: 'test'
+  ...
+# Subtest: H16 retains its ID and boarding interaction, followed by a six-second extraction scene
+ok 79 - H16 retains its ID and boarding interaction, followed by a six-second extraction scene
+  ---
+  duration_ms: 0.218954
+  type: 'test'
+  ...
+# Subtest: the insertion flight extends H01 without moving existing chapters or saved completion
+ok 80 - the insertion flight extends H01 without moving existing chapters or saved completion
+  ---
+  duration_ms: 0.265454
+  type: 'test'
+  ...
+# Subtest: human observation validates the binocular objective without granting thermal vision
+ok 81 - human observation validates the binocular objective without granting thermal vision
+  ---
+  duration_ms: 7.183801
+  type: 'test'
+  ...
+# Subtest: Predator thermal scan remains available until the mask has been removed
+ok 82 - Predator thermal scan remains available until the mask has been removed
+  ---
+  duration_ms: 1.415471
+  type: 'test'
+  ...
+# Subtest: peaceful briefing does not activate observation or combat vision
+ok 83 - peaceful briefing does not activate observation or combat vision
+  ---
+  duration_ms: 0.86813
+  type: 'test'
+  ...
+# Subtest: the extraction cabin does not accept combat or scan input
+ok 84 - the extraction cabin does not accept combat or scan input
+  ---
+  duration_ms: 1.091569
+  type: 'test'
+  ...
+# Subtest: the insertion flight uses the same protected controls without changing the briefing input
+ok 85 - the insertion flight uses the same protected controls without changing the briefing input
+  ---
+  duration_ms: 2.073715
+  type: 'test'
+  ...
+# Subtest: the visible retreat kit can heal once without changing the existing objective
+ok 86 - the visible retreat kit can heal once without changing the existing objective
+  ---
+  duration_ms: 3.646684
+  type: 'test'
+  ...
+# Subtest: kit use requires its loaded sprite, the retreat phase, the ground and actual proximity
+ok 87 - kit use requires its loaded sprite, the retreat phase, the ground and actual proximity
+  ---
+  duration_ms: 4.529516
+  type: 'test'
+  ...
+# Subtest: boarding and the nearby dossier both resolve on the same input without losing the optional file
+ok 88 - boarding and the nearby dossier both resolve on the same input without losing the optional file
+  ---
+  duration_ms: 2.174497
+  type: 'test'
+  ...
+# Subtest: the pump drive belt joins the rear wheel and the pulley in both camp viewpoints
+ok 89 - the pump drive belt joins the rear wheel and the pulley in both camp viewpoints
+  ---
+  duration_ms: 19.586982
+  type: 'test'
+  ...
+# Subtest: all insertion pelvis anchors sit on the bench painted into the cabin, with no duplicate bench prop
+ok 90 - all insertion pelvis anchors sit on the bench painted into the cabin, with no duplicate bench prop
+  ---
+  duration_ms: 13.56532
+  type: 'test'
+  ...
+# Subtest: the insertion pilot fills the photographed right seat with its cropped bust rather than floating over the window
+ok 91 - the insertion pilot fills the photographed right seat with its cropped bust rather than floating over the window
+  ---
+  duration_ms: 4.455693
+  type: 'test'
+  ...
+# Subtest: the reused Huey is clipped to the actual windshield while the supported pilot remains outside that clip
+ok 92 - the reused Huey is clipped to the actual windshield while the supported pilot remains outside that clip
+  ---
+  duration_ms: 5.169234
+  type: 'test'
+  ...
+# Subtest: the door portrait is cropped by the lower and left viewport edges without inventing a hand support
+ok 93 - the door portrait is cropped by the lower and left viewport edges without inventing a hand support
+  ---
+  duration_ms: 2.940181
+  type: 'test'
+  ...
+# Subtest: the communal-room jug stands on the empty table and vanishes if its supporting background is unavailable
+ok 94 - the communal-room jug stands on the empty table and vanishes if its supporting background is unavailable
+  ---
+  duration_ms: 4.190597
+  type: 'test'
+  ...
+# Subtest: the coastal wood keeps the native measured contact on the same ground as the palapa
+ok 95 - the coastal wood keeps the native measured contact on the same ground as the palapa
+  ---
+  duration_ms: 4.005492
+  type: 'test'
+  ...
+# Subtest: the military ground crew keeps both boots clear of the duffel bag and the arriving player
+ok 96 - the military ground crew keeps both boots clear of the duffel bag and the arriving player
+  ---
+  duration_ms: 4.020383
+  type: 'test'
+  ...
+# Subtest: belt endpoints follow camera and sprite scale instead of using stale absolute coordinates
+ok 97 - belt endpoints follow camera and sprite scale instead of using stale absolute coordinates
+  ---
+  duration_ms: 2.941411
+  type: 'test'
+  ...
+# Subtest: a failed or disabled endpoint never leaves a floating belt
+ok 98 - a failed or disabled endpoint never leaves a floating belt
+  ---
+  duration_ms: 5.812572
+  type: 'test'
+  ...
+# Subtest: the satchel is supported by the pickup bed and leaves the scene after the assault
+ok 99 - the satchel is supported by the pickup bed and leaves the scene after the assault
+  ---
+  duration_ms: 3.503698
+  type: 'test'
+  ...
+# Subtest: the released counterweight rests on its ground line after rotation
+ok 100 - the released counterweight rests on its ground line after rotation
+  ---
+  duration_ms: 2.612124
+  type: 'test'
+  ...
+# Subtest: the counterweight is suspended after arming and its rope disappears on release
+ok 101 - the counterweight is suspended after arming and its rope disappears on release
+  ---
+  duration_ms: 3.411586
+  type: 'test'
+  ...
+# Subtest: the explosion aftermath is used after the blast while the final cabin remains separate
+ok 102 - the explosion aftermath is used after the blast while the final cabin remains separate
+  ---
+  duration_ms: 0.14401
+  type: 'test'
+  ...
+# Subtest: the seated survivors rest on their bench, remain in the cabin frame, and follow the support
+ok 103 - the seated survivors rest on their bench, remain in the cabin frame, and follow the support
+  ---
+  duration_ms: 4.583715
+  type: 'test'
+  ...
+# Subtest: the spike trap is held by the rocky shelter only after construction
+ok 104 - the spike trap is held by the rocky shelter only after construction
+  ---
+  duration_ms: 7.78784
+  type: 'test'
+  ...
+# Subtest: the boat hull is clipped by the scene waterline before it is drawn
+ok 105 - the boat hull is clipped by the scene waterline before it is drawn
+  ---
+  duration_ms: 3.148541
+  type: 'test'
+  ...
+# Subtest: the rappel rope stays between the aircraft and the actual hand while the body descends
+ok 106 - the rappel rope stays between the aircraft and the actual hand while the body descends
+  ---
+  duration_ms: 6.261268
+  type: 'test'
+  ...
+# Subtest: the two ears of the occupied net remain suspended from the offscreen canopy without a crossbar
+ok 107 - the two ears of the occupied net remain suspended from the offscreen canopy without a crossbar
+  ---
+  duration_ms: 5.959491
+  type: 'test'
+  ...
+# Subtest: the folder build retains native PNGs and declares exact local WebP bytes without base64 payloads
+ok 108 - the folder build retains native PNGs and declares exact local WebP bytes without base64 payloads
+  ---
+  duration_ms: 33.537837
+  type: 'test'
+  ...
+# Subtest: Mausoleum preparation copies only receipted local images and records sizes and hashes
+ok 109 - Mausoleum preparation copies only receipted local images and records sizes and hashes
+  ---
+  duration_ms: 25.223229
+  type: 'test'
+  ...
+# Subtest: changed runtime image bytes cannot replace a working installed reader
+ok 110 - changed runtime image bytes cannot replace a working installed reader
+  ---
+  duration_ms: 25.454802
+  type: 'test'
+  ...
+# Subtest: stale player receipts and escaping dependency paths fail before packaging
+ok 111 - stale player receipts and escaping dependency paths fail before packaging
+  ---
+  duration_ms: 54.109995
+  type: 'test'
+  ...
+# Subtest: both the offline folder and the installed reader decode local images through file URLs
+ok 112 - both the offline folder and the installed reader decode local images through file URLs
+  ---
+  duration_ms: 2829.156854
+  type: 'test'
+  ...
+1..112
+# tests 112
+# suites 0
+# pass 112
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4526.971528

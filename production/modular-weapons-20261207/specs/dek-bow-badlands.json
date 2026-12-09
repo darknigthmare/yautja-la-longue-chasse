@@ -1,0 +1,159 @@
+{
+  "id": "dek-bow-badlands",
+  "label": "Dek — arc à énergie (Badlands)",
+  "family": "bow",
+  "character": "Dek",
+  "binding": "yautja-bow",
+  "source": "production/modular-weapons-20261207/generated/dek-bow-badlands.png",
+  "sourceUrls": [
+    "https://store.necaonline.com/products/predator-badlands-ultimate-dek-training-armor-7-inch-scale-action-figure",
+    "https://store.necaonline.com/cdn/shop/files/legal_and_logo_51752_UNP_1_jpg.png",
+    "https://store.necaonline.com/cdn/shop/files/Legal_and_logo_51752_UNP_14_jpg.png"
+  ],
+  "pivot": {
+    "x": 625,
+    "y": 736
+  },
+  "muzzle": {
+    "x": 850,
+    "y": 737
+  },
+  "registration": {
+    "anchor": "hand-grip",
+    "rigPivot": {
+      "x": 218,
+      "y": 229
+    },
+    "longSideRigPx": 185,
+    "rotationDegrees": 0,
+    "status": "working-placement"
+  },
+  "note": "Arc de profil avec deux branches, corde et deux portions visibles du même trait. Découpe native, aucune portion cachée du projectile ajoutée. Articulation proposée pour le jeu ; dimensions physiques et déformation exacte de la corde non documentées. Le halo RGB est sous alpha nul hors silhouette.",
+  "parts": [
+    {
+      "id": "grip",
+      "label": "Poignée et noyau central",
+      "pivot": {
+        "x": 625,
+        "y": 736
+      },
+      "region": {
+        "type": "remainder"
+      },
+      "joint": {
+        "type": "fixed"
+      },
+      "z": 4,
+      "role": "grip"
+    },
+    {
+      "id": "string",
+      "label": "Corde énergétique visible",
+      "parentId": "grip",
+      "pivot": {
+        "x": 235,
+        "y": 736
+      },
+      "region": {
+        "type": "rect",
+        "x": 219,
+        "y": 126,
+        "width": 30,
+        "height": 1279
+      },
+      "joint": {
+        "type": "fixed"
+      },
+      "z": 0,
+      "role": "string"
+    },
+    {
+      "id": "bolt-rear",
+      "label": "Trait — portion derrière la poignée",
+      "parentId": "grip",
+      "pivot": {
+        "x": 248,
+        "y": 736
+      },
+      "region": {
+        "type": "rect",
+        "x": 249,
+        "y": 720,
+        "width": 315,
+        "height": 32
+      },
+      "joint": {
+        "type": "fixed"
+      },
+      "z": 1,
+      "role": "projectile"
+    },
+    {
+      "id": "bolt-front",
+      "label": "Trait — portion avant et pointe",
+      "parentId": "bolt-rear",
+      "pivot": {
+        "x": 690,
+        "y": 737
+      },
+      "region": {
+        "type": "rect",
+        "x": 689,
+        "y": 709,
+        "width": 179,
+        "height": 59
+      },
+      "joint": {
+        "type": "fixed"
+      },
+      "z": 1,
+      "role": "projectile"
+    },
+    {
+      "id": "upper-limb",
+      "label": "Branche supérieure et came",
+      "parentId": "grip",
+      "pivot": {
+        "x": 640,
+        "y": 522
+      },
+      "region": {
+        "type": "rect",
+        "x": 0,
+        "y": 0,
+        "width": 1024,
+        "height": 572
+      },
+      "joint": {
+        "type": "hinge",
+        "closedDegrees": 8,
+        "openDegrees": 0
+      },
+      "z": 2,
+      "role": "limb"
+    },
+    {
+      "id": "lower-limb",
+      "label": "Branche inférieure et came",
+      "parentId": "grip",
+      "pivot": {
+        "x": 632,
+        "y": 964
+      },
+      "region": {
+        "type": "rect",
+        "x": 0,
+        "y": 934,
+        "width": 1024,
+        "height": 602
+      },
+      "joint": {
+        "type": "hinge",
+        "closedDegrees": -8,
+        "openDegrees": 0
+      },
+      "z": 3,
+      "role": "limb"
+    }
+  ]
+}

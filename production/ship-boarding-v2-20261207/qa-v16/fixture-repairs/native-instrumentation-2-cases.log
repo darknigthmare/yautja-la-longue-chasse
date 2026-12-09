@@ -1,0 +1,29 @@
+{
+  "classification": "NATIVE_INSTRUMENTATION_PASS",
+  "browserExecuted": false,
+  "instrumentationBinding": {
+    "mountFunction": "HuntCanvas",
+    "mountBoundary": "initialization useEffect / fixedStep",
+    "resultFunction": "updatePlayer",
+    "resultBranch": "shipStep.completed",
+    "nativeResultExpression": "resultFor(state, mission, difficulty, state.retreatRequestedV1 ? \"abandoned\" : \"success\")",
+    "nativeSourceSha256": "418a2f2e7430c8cc8b73d16a871cfc4cfbdcab8cdbcd10219830fad73f17808a",
+    "instrumentedSourceSha256": "6e457d8f8a933066c3eed77bf9e9a367ea1e7924a2fffa26a2cc802f1f9514e4"
+  },
+  "cases": [
+    {
+      "outcome": "success",
+      "frames": 471,
+      "observedBeforeFinish": true,
+      "identicalNativeResult": true,
+      "physicalExtractionV1": false
+    },
+    {
+      "outcome": "abandoned",
+      "frames": 471,
+      "observedBeforeFinish": true,
+      "identicalNativeResult": true,
+      "physicalExtractionV1": true
+    }
+  ]
+}

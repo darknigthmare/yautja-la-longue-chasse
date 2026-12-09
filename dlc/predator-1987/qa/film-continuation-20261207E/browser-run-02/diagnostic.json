@@ -1,0 +1,26 @@
+{
+  "status": "historical-test-synchronization-failure",
+  "acceptedAsFinalEvidence": false,
+  "generatedAt": "2026-12-07T11:54:24.684470+00:00",
+  "reportSha256": "b8e3fb26997f3338829538502cce65884f067f8ce085b2f6f94c2bce18ba506e",
+  "htmlSha256": "6287e3f63b157c304155f993f04b4fe125c867bd7ecaea1bc9e10036a39a8556",
+  "sourceStable": true,
+  "errors": [],
+  "httpFailures": [],
+  "cause": "The H03 reload check read drawnAssets immediately after loadChapter had synchronously reset gameplay state but before the next natural draw. openChapter waited only for chapterId, which does not establish a rendered frame, especially when reloading the same chapter.",
+  "evidence": {
+    "resetClockAssertionPassedBeforeTheFailure": true,
+    "immediateDrawnAssetsPerchedAssertionFailed": true,
+    "subsequentFailureSnapshot": {
+      "mode": "play",
+      "chapterId": "H03",
+      "x": 150,
+      "stepIndex": 0,
+      "vultureFlightElapsed": null,
+      "hasVulturePerched": true
+    },
+    "engineObservation": "loadChapter resets vultureFlightElapsed and state without drawing; the normal frame loop performs update, then draw, then requests its next animation frame."
+  },
+  "qaOnlyFix": "Wait for the read-only snapshot to show play mode, H03 step zero, a null flight clock and a naturally rendered perched asset before retaining both original reset assertions. No source state, clock, render loop or engine mutation.",
+  "nextRun": "browser-run-03"
+}

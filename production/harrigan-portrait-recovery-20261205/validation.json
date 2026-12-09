@@ -1,0 +1,122 @@
+{
+  "schema": "yautja.harrigan-gallery-validation.20261205.v1",
+  "recordedAtUtc": "2026-12-05T06:41:41.095230+00:00",
+  "baselineCommit": "c452d231de2a7b9f6fc230d3723c43e55bad164e",
+  "status": "PASS",
+  "reviewer": "producer_delta",
+  "scope": "Native image and reference preservation, source-gallery registry, exact old-catalogue conservation, SSR reachability and targeted lint",
+  "tests": {
+    "command": "node --experimental-strip-types --test --test-concurrency=1 tests/harrigan-portrait-recovery-20261205.test.mjs",
+    "passed": 4,
+    "failed": 0,
+    "exitCode": 0
+  },
+  "lint": {
+    "command": "node_modules/.bin/eslint app/game/systems/recentSpriteLibraryV85.ts app/game/RecentSpriteLibraryV85.tsx tests/harrigan-portrait-recovery-20261205.test.mjs --max-warnings 0",
+    "exitCode": 0
+  },
+  "diffCheck": {
+    "exitCode": 0
+  },
+  "after": {
+    "assets": 3159,
+    "preferred": 2785,
+    "packs": 79,
+    "codex": 3159
+  },
+  "preservedEntireOrderedBaseline": true,
+  "nativeImagesAdded": 1,
+  "nativeReferenceImagesAdded": 1,
+  "nativePixelTransforms": [],
+  "browserVerification": "Separate receipt in browser/ by pending_art; not attributed to this test run",
+  "visualReview": "Independent candidate-only review in art-source/predator2-harrigan-recovery-20261205/qa.json",
+  "humanArtValidated": false,
+  "canonCertified": false,
+  "fullBodySpritesAdded": 0,
+  "shotgunSpritesAdded": 0,
+  "gameplayIntegrated": false,
+  "gitStageCommitOrRefChanges": false,
+  "executedInputs": [
+    {
+      "path": "app/game/data/predator2HarriganPortraitRecovery20261205.json",
+      "bytes": 6479,
+      "sha256": "105c36071441c2a52ce2e6d382ec322e84127b4bce5818b136454ffc66835560",
+      "gitBlob": "181ff2e92b13b5a853339a374ea57bc623aba345"
+    },
+    {
+      "path": "app/game/systems/recentSpriteLibraryV85.ts",
+      "bytes": 25412,
+      "sha256": "03cfb4c122eff000a7b1b9b717e9b020b947e1f1c6be1b3ac132b352bd0f8317",
+      "gitBlob": "ad7210dd644c1763f53429f7fecf6cd20276521e"
+    },
+    {
+      "path": "app/game/RecentSpriteLibraryV85.tsx",
+      "bytes": 22901,
+      "sha256": "30407aa41df483decbb8b75f8666f19ad77ba625b223cd3508019e7251343036",
+      "gitBlob": "03c9eed97b446400a43b4e3cfdf36edbbc2bba47"
+    },
+    {
+      "path": "tests/harrigan-portrait-recovery-20261205.test.mjs",
+      "bytes": 7660,
+      "sha256": "6c66e4cd102dc985f1b82de2f3fff33d51dfe3447bd75096bfc1bdda15f95c1e",
+      "gitBlob": "c11486c3ad63d00e81634a5266024d40c01d2e36"
+    },
+    {
+      "path": "art-source/predator2-harrigan-recovery-20261205/generation-prompt.txt",
+      "bytes": 2341,
+      "sha256": "e06c2965e7ef55141c3b6cf157e0b034b5c428a7e6fc0ab5316eed2cbe0f9630",
+      "gitBlob": "54c078c69f3a9206f91c09bb8541f78516f3eddd"
+    },
+    {
+      "path": "art-source/predator2-harrigan-recovery-20261205/generation.json",
+      "bytes": 1767,
+      "sha256": "16315437ad1bc5cc90b09dd0e49d4b32a9a966a702fc120f77892c20e2c9553a",
+      "gitBlob": "1eb762a5f77934a43077bc8b8b419135182e0965"
+    },
+    {
+      "path": "art-source/predator2-harrigan-recovery-20261205/harrigan-portrait-three-quarter-candidate.png",
+      "bytes": 1874161,
+      "sha256": "909fa0ed67247acecc66bb8498ca86761c3b69542f78f143fa4c9059f640a3c6",
+      "gitBlob": "becbef50997d776ed3a5853b1fa2941c223bb345"
+    },
+    {
+      "path": "art-source/predator2-harrigan-recovery-20261205/image-integrity.json",
+      "bytes": 1708,
+      "sha256": "9e338a0c31a52d75fcf60bfd4b583ce93559796a012370e19ec1c501797f1ab7",
+      "gitBlob": "5fcd77b7be4bb21b6502803ab00ef48cb9ab38b8"
+    },
+    {
+      "path": "art-source/predator2-harrigan-recovery-20261205/qa.json",
+      "bytes": 3420,
+      "sha256": "a21a742b8c7b6fbe8c26ebacc6f2b779127d3848fe88558e8d7fe09ce0c89539",
+      "gitBlob": "c322434c30a2247b140c5e0b05c2dc8c1ebe244c"
+    },
+    {
+      "path": "art-source/predator2-harrigan-recovery-20261205/references/film-harrigan-shotgun.jpeg",
+      "bytes": 422210,
+      "sha256": "4252f8b4ea97acf4e389a32952c20b777128c8c7be00cecb9aaa84b05d241c80",
+      "gitBlob": "06a2d268a08bd1450df819d73d9b860d18356399"
+    },
+    {
+      "path": "public/game/dlc-recovery/predator2-harrigan-20261205/harrigan-portrait-three-quarter-candidate.png",
+      "bytes": 1874161,
+      "sha256": "909fa0ed67247acecc66bb8498ca86761c3b69542f78f143fa4c9059f640a3c6",
+      "gitBlob": "becbef50997d776ed3a5853b1fa2941c223bb345"
+    },
+    {
+      "path": "public/game/dlc-recovery/predator2-harrigan-20261205/references/film-harrigan-shotgun.jpeg",
+      "bytes": 422210,
+      "sha256": "4252f8b4ea97acf4e389a32952c20b777128c8c7be00cecb9aaa84b05d241c80",
+      "gitBlob": "06a2d268a08bd1450df819d73d9b860d18356399"
+    }
+  ],
+  "publicationVerification": {
+    "by": "root",
+    "recordedAtUtc": "2026-12-05T06:50:07.991106+00:00",
+    "reason": "Removed surplus EOF blank lines revealed by the staged diff check; no semantic edits. Re-ran the four tests and targeted lint on final bytes.",
+    "testsPassed": 4,
+    "testsFailed": 0,
+    "eslintExitCode": 0,
+    "log": "production/harrigan-portrait-recovery-20261205/publication-check.txt"
+  }
+}

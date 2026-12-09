@@ -1,0 +1,19 @@
+✔ a cue-free pose cannot spend the following source-paced flash slot in a received batch (12.231682ms)
+✔ a new facial fallback cue can follow a cue-free pose, while optics and face share the actual cue budget (1.471367ms)
+✔ new-cue flood remains bounded to 25ms and duplicate or cue-free poses do not move that budget (4.316823ms)
+✔ baseline and stale event IDs stay consumed without spending the next genuine live cue slot (3.202341ms)
+✔ a newer fresh flash survives slow simulation and removal/re-equip without being ordered by its old simulation anchor (0.766324ms)
+✔ a 700ms source-aged flash is dark even when simulation advanced only 250ms and the current pose is fresh (0.625194ms)
+✔ stale presentation cancels native optics and return of fresh pose cannot revive the consumed source flash (2.45686ms)
+✔ a negative sentinel clears a still-young native pulse without reopening its event watermark (0.706953ms)
+✔ the actual layered-body render guard preserves the factory optical clock across its second mask binding (1254.377585ms)
+✔ pause, death and mask removal consume both active and newly received flashes without replay on recovery (1.861029ms)
+✔ invalid optical times fail closed and consume the rejected event, while local frames use scene time by default (0.350419ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3834.979087

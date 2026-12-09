@@ -1,0 +1,1121 @@
+{
+  "variant": {
+    "id": "ref18-gold-blue-skull-belt",
+    "name": "Masque bleu facetté et ceinture à trois crânes",
+    "referenceId": "ref-18",
+    "description": "Masque bleu acier facetté, yeux orange; Dreadlocks noires et mèches jaunes; Peau jaune/or.",
+    "fullBodySrc": "/assets/user-variants/ref18-gold-blue-skull-belt/full.png",
+    "referenceSrc": "/assets/user-variants/ref-18.webp",
+    "bindPoints": {
+      "root": {
+        "x": 128,
+        "y": 366
+      },
+      "pelvis": {
+        "x": 128.0,
+        "y": 177.9
+      },
+      "torso": {
+        "x": 128.0,
+        "y": 177.9
+      },
+      "head": {
+        "x": 128.0,
+        "y": 88.98
+      },
+      "armBackUpper": {
+        "x": 92.24932,
+        "y": 102.66
+      },
+      "armBackLower": {
+        "x": 74.37398,
+        "y": 148.83
+      },
+      "handBack": {
+        "x": 59.7487,
+        "y": 195.0
+      },
+      "armFrontUpper": {
+        "x": 163.75068,
+        "y": 102.66
+      },
+      "armFrontLower": {
+        "x": 181.62602,
+        "y": 148.83
+      },
+      "handFront": {
+        "x": 196.2513,
+        "y": 195.0
+      },
+      "legBackUpper": {
+        "x": 108.49963,
+        "y": 195.0
+      },
+      "legBackLower": {
+        "x": 95.49938,
+        "y": 263.4
+      },
+      "footBack": {
+        "x": 88.99925,
+        "y": 342.06
+      },
+      "legFrontUpper": {
+        "x": 147.50037,
+        "y": 195.0
+      },
+      "legFrontLower": {
+        "x": 160.50062,
+        "y": 263.4
+      },
+      "footFront": {
+        "x": 167.00075,
+        "y": 342.06
+      }
+    },
+    "artStatus": "generated-unvalidated",
+    "fidelityNote": "Référence utilisateur conservée. 622 × 1000 : buste et cuisses très lisibles, anatomie simplifiée, jambes inférieures absentes. Parties cachées/reconstituées : Tibias et pieds hors champ, Dos, anatomie sous armure et attaches des trophées. Trois crânes de ceinture et crâne pectoral préservés, mais groupés à leurs supports.; Jambes basses et pieds hors cadrage source reconstruits.; Pieds et jambières isolés d'un objet continu par coupe à la cheville; pieds contiennent les orteils dorés sous l'armure.; Aucune arme inventée.; Deux gants noirs ajoutés en slots indépendants par détourage des mains gantées visibles; génération source inchangée.",
+    "defaultPartIds": [
+      "ref18-gold-blue-skull-belt-head",
+      "ref18-gold-blue-skull-belt-torso",
+      "ref18-gold-blue-skull-belt-pelvis",
+      "ref18-gold-blue-skull-belt-upper-arm-back",
+      "ref18-gold-blue-skull-belt-upper-arm-front",
+      "ref18-gold-blue-skull-belt-forearm-back",
+      "ref18-gold-blue-skull-belt-forearm-front",
+      "ref18-gold-blue-skull-belt-hand-back",
+      "ref18-gold-blue-skull-belt-hand-front",
+      "ref18-gold-blue-skull-belt-thigh-back",
+      "ref18-gold-blue-skull-belt-thigh-front",
+      "ref18-gold-blue-skull-belt-shin-back",
+      "ref18-gold-blue-skull-belt-shin-front",
+      "ref18-gold-blue-skull-belt-foot-back",
+      "ref18-gold-blue-skull-belt-foot-front",
+      "ref18-gold-blue-skull-belt-mask",
+      "ref18-gold-blue-skull-belt-dreads",
+      "ref18-gold-blue-skull-belt-shoulder-back",
+      "ref18-gold-blue-skull-belt-shoulder-front",
+      "ref18-gold-blue-skull-belt-chest",
+      "ref18-gold-blue-skull-belt-gauntlet-back",
+      "ref18-gold-blue-skull-belt-gauntlet-front",
+      "ref18-gold-blue-skull-belt-belt",
+      "ref18-gold-blue-skull-belt-thigh-armor-back",
+      "ref18-gold-blue-skull-belt-thigh-armor-front",
+      "ref18-gold-blue-skull-belt-greave-back",
+      "ref18-gold-blue-skull-belt-greave-front",
+      "ref18-gold-blue-skull-belt-foot-armor-back",
+      "ref18-gold-blue-skull-belt-foot-armor-front",
+      "ref18-gold-blue-skull-belt-glove-back",
+      "ref18-gold-blue-skull-belt-glove-front"
+    ],
+    "weaponEntryIds": []
+  },
+  "parts": [
+    {
+      "id": "ref18-gold-blue-skull-belt-head",
+      "variantId": "ref18-gold-blue-skull-belt",
+      "slot": "head",
+      "name": "Tête",
+      "src": "/assets/user-variants/ref18-gold-blue-skull-belt/head.png",
+      "bone": "head",
+      "z": 40,
+      "placement": {
+        "x": 86.04658,
+        "y": 28.24845,
+        "width": 83.5528,
+        "height": 72.93168
+      },
+      "removable": false
+    },
+    {
+      "id": "ref18-gold-blue-skull-belt-torso",
+      "variantId": "ref18-gold-blue-skull-belt",
+      "slot": "torso",
+      "name": "Torse",
+      "src": "/assets/user-variants/ref18-gold-blue-skull-belt/torso.png",
+      "bone": "torso",
+      "z": 25,
+      "placement": {
+        "x": 80.38199,
+        "y": 77.10559,
+        "width": 95.59006,
+        "height": 117.54037
+      },
+      "removable": false
+    },
+    {
+      "id": "ref18-gold-blue-skull-belt-pelvis",
+      "variantId": "ref18-gold-blue-skull-belt",
+      "slot": "pelvis",
+      "name": "Bassin",
+      "src": "/assets/user-variants/ref18-gold-blue-skull-belt/pelvis.png",
+      "bone": "pelvis",
+      "z": 27,
+      "placement": {
+        "x": 90.29503,
+        "y": 157.11801,
+        "width": 77.53416,
+        "height": 88.15528
+      },
+      "removable": false
+    },
+    {
+      "id": "ref18-gold-blue-skull-belt-upper-arm-back",
+      "variantId": "ref18-gold-blue-skull-belt",
+      "slot": "upper-arm-back",
+      "name": "Bras arrière",
+      "src": "/assets/user-variants/ref18-gold-blue-skull-belt/upper-arm-back.png",
+      "bone": "armBackUpper",
+      "z": 18,
+      "placement": {
+        "x": 61.26398,
+        "y": 89.14286,
+        "width": 43.19255,
+        "height": 70.45342
+      },
+      "removable": false
+    },
+    {
+      "id": "ref18-gold-blue-skull-belt-upper-arm-front",
+      "variantId": "ref18-gold-blue-skull-belt",
+      "slot": "upper-arm-front",
+      "name": "Bras avant",
+      "src": "/assets/user-variants/ref18-gold-blue-skull-belt/upper-arm-front.png",
+      "bone": "armFrontUpper",
+      "z": 35,
+      "placement": {
+        "x": 151.89752,
+        "y": 89.14286,
+        "width": 43.19255,
+        "height": 70.45342
+      },
+      "removable": false
+    },
+    {
+      "id": "ref18-gold-blue-skull-belt-forearm-back",
+      "variantId": "ref18-gold-blue-skull-belt",
+      "slot": "forearm-back",
+      "name": "Avant-bras arrière",
+      "src": "/assets/user-variants/ref18-gold-blue-skull-belt/forearm-back.png",
+      "bone": "armBackLower",
+      "z": 20,
+      "placement": {
+        "x": 52.41304,
+        "y": 138.35404,
+        "width": 32.92547,
+        "height": 64.08075
+      },
+      "removable": false
+    },
+    {
+      "id": "ref18-gold-blue-skull-belt-forearm-front",
+      "variantId": "ref18-gold-blue-skull-belt",
+      "slot": "forearm-front",
+      "name": "Avant-bras avant",
+      "src": "/assets/user-variants/ref18-gold-blue-skull-belt/forearm-front.png",
+      "bone": "armFrontLower",
+      "z": 37,
+      "placement": {
+        "x": 170.66149,
+        "y": 138.35404,
+        "width": 35.04969,
+        "height": 64.08075
+      },
+      "removable": false
+    },
+    {
+      "id": "ref18-gold-blue-skull-belt-hand-back",
+      "variantId": "ref18-gold-blue-skull-belt",
+      "slot": "hand-back",
+      "name": "Main arrière",
+      "src": "/assets/user-variants/ref18-gold-blue-skull-belt/hand-back.png",
+      "bone": "handBack",
+      "z": 51,
+      "placement": {
+        "x": 50.28882,
+        "y": 187.91925,
+        "width": 24.78261,
+        "height": 36.81988
+      },
+      "removable": false
+    },
+    {
+      "id": "ref18-gold-blue-skull-belt-hand-front",
+      "variantId": "ref18-gold-blue-skull-belt",
+      "slot": "hand-front",
+      "name": "Main avant",
+      "src": "/assets/user-variants/ref18-gold-blue-skull-belt/hand-front.png",
+      "bone": "handFront",
+      "z": 52,
+      "placement": {
+        "x": 170.66149,
+        "y": 187.91925,
+        "width": 37.17391,
+        "height": 38.9441
+      },
+      "removable": false
+    },
+    {
+      "id": "ref18-gold-blue-skull-belt-thigh-back",
+      "variantId": "ref18-gold-blue-skull-belt",
+      "slot": "thigh-back",
+      "name": "Cuisse arrière",
+      "src": "/assets/user-variants/ref18-gold-blue-skull-belt/thigh-back.png",
+      "bone": "legBackUpper",
+      "z": 12,
+      "placement": {
+        "x": 81.79814,
+        "y": 179.7764,
+        "width": 33.2795,
+        "height": 96.65217
+      },
+      "removable": false
+    },
+    {
+      "id": "ref18-gold-blue-skull-belt-thigh-front",
+      "variantId": "ref18-gold-blue-skull-belt",
+      "slot": "thigh-front",
+      "name": "Cuisse avant",
+      "src": "/assets/user-variants/ref18-gold-blue-skull-belt/thigh-front.png",
+      "bone": "legFrontUpper",
+      "z": 28,
+      "placement": {
+        "x": 140.92236,
+        "y": 179.7764,
+        "width": 35.04969,
+        "height": 96.65217
+      },
+      "removable": false
+    },
+    {
+      "id": "ref18-gold-blue-skull-belt-shin-back",
+      "variantId": "ref18-gold-blue-skull-belt",
+      "slot": "shin-back",
+      "name": "Jambe arrière",
+      "src": "/assets/user-variants/ref18-gold-blue-skull-belt/shin-back.png",
+      "bone": "legBackLower",
+      "z": 14,
+      "placement": {
+        "x": 71.17702,
+        "y": 250.58385,
+        "width": 36.81988,
+        "height": 100.54658
+      },
+      "removable": false
+    },
+    {
+      "id": "ref18-gold-blue-skull-belt-shin-front",
+      "variantId": "ref18-gold-blue-skull-belt",
+      "slot": "shin-front",
+      "name": "Jambe avant",
+      "src": "/assets/user-variants/ref18-gold-blue-skull-belt/shin-front.png",
+      "bone": "legFrontLower",
+      "z": 30,
+      "placement": {
+        "x": 148.71118,
+        "y": 250.58385,
+        "width": 37.88199,
+        "height": 100.54658
+      },
+      "removable": false
+    },
+    {
+      "id": "ref18-gold-blue-skull-belt-foot-back",
+      "variantId": "ref18-gold-blue-skull-belt",
+      "slot": "foot-back",
+      "name": "Pied arrière",
+      "src": "/assets/user-variants/ref18-gold-blue-skull-belt/foot-back.png",
+      "bone": "footBack",
+      "z": 16,
+      "placement": {
+        "x": 57.01553,
+        "y": 333.42857,
+        "width": 40.00621,
+        "height": 29.03106
+      },
+      "removable": false
+    },
+    {
+      "id": "ref18-gold-blue-skull-belt-foot-front",
+      "variantId": "ref18-gold-blue-skull-belt",
+      "slot": "foot-front",
+      "name": "Pied avant",
+      "src": "/assets/user-variants/ref18-gold-blue-skull-belt/foot-front.png",
+      "bone": "footFront",
+      "z": 32,
+      "placement": {
+        "x": 160.04037,
+        "y": 333.42857,
+        "width": 41.06832,
+        "height": 28.67702
+      },
+      "removable": false
+    },
+    {
+      "id": "ref18-gold-blue-skull-belt-mask",
+      "variantId": "ref18-gold-blue-skull-belt",
+      "slot": "mask",
+      "name": "Biomask bleu or aux yeux orange",
+      "src": "/assets/user-variants/ref18-gold-blue-skull-belt/mask.png",
+      "bone": "head",
+      "z": 70,
+      "placement": {
+        "x": 103.16806,
+        "y": 18.20344,
+        "width": 50.02902,
+        "height": 67.38563
+      },
+      "removable": true
+    },
+    {
+      "id": "ref18-gold-blue-skull-belt-dreads",
+      "variantId": "ref18-gold-blue-skull-belt",
+      "slot": "dreads",
+      "name": "Dreadlocks noirs et deux tresses or",
+      "src": "/assets/user-variants/ref18-gold-blue-skull-belt/dreads.png",
+      "bone": "head",
+      "z": 62,
+      "placement": {
+        "x": 81.62275,
+        "y": 20.37719,
+        "width": 93.1198,
+        "height": 84.7753
+      },
+      "removable": true
+    },
+    {
+      "id": "ref18-gold-blue-skull-belt-shoulder-back",
+      "variantId": "ref18-gold-blue-skull-belt",
+      "slot": "shoulder-back",
+      "name": "Épaulière bleue gauche image",
+      "src": "/assets/user-variants/ref18-gold-blue-skull-belt/shoulder-back.png",
+      "bone": "armBackUpper",
+      "z": 45,
+      "placement": {
+        "x": 63.3639,
+        "y": 83.0528,
+        "width": 37.61313,
+        "height": 41.30095
+      },
+      "removable": true
+    },
+    {
+      "id": "ref18-gold-blue-skull-belt-shoulder-front",
+      "variantId": "ref18-gold-blue-skull-belt",
+      "slot": "shoulder-front",
+      "name": "Épaulière bleue droite image",
+      "src": "/assets/user-variants/ref18-gold-blue-skull-belt/shoulder-front.png",
+      "bone": "armFrontUpper",
+      "z": 46,
+      "placement": {
+        "x": 157.94445,
+        "y": 82.32844,
+        "width": 38.34342,
+        "height": 42.0253
+      },
+      "removable": true
+    },
+    {
+      "id": "ref18-gold-blue-skull-belt-chest",
+      "variantId": "ref18-gold-blue-skull-belt",
+      "slot": "chest",
+      "name": "Harnais quadrillé au pendentif crâne",
+      "src": "/assets/user-variants/ref18-gold-blue-skull-belt/chest.png",
+      "bone": "torso",
+      "z": 44,
+      "placement": {
+        "x": 91.48246,
+        "y": 82.32844,
+        "width": 70.4789,
+        "height": 56.51687
+      },
+      "removable": true
+    },
+    {
+      "id": "ref18-gold-blue-skull-belt-gauntlet-back",
+      "variantId": "ref18-gold-blue-skull-belt",
+      "slot": "gauntlet-back",
+      "name": "Gantelet bleu brun gauche image",
+      "src": "/assets/user-variants/ref18-gold-blue-skull-belt/gauntlet-back.png",
+      "bone": "armBackLower",
+      "z": 47,
+      "placement": {
+        "x": 46.61881,
+        "y": 138.45968,
+        "width": 35.31623,
+        "height": 55.4769
+      },
+      "removable": true
+    },
+    {
+      "id": "ref18-gold-blue-skull-belt-gauntlet-front",
+      "variantId": "ref18-gold-blue-skull-belt",
+      "slot": "gauntlet-front",
+      "name": "Gantelet bleu brun droit image",
+      "src": "/assets/user-variants/ref18-gold-blue-skull-belt/gauntlet-front.png",
+      "bone": "armFrontLower",
+      "z": 48,
+      "placement": {
+        "x": 174.43011,
+        "y": 138.45917,
+        "width": 35.68153,
+        "height": 55.47758
+      },
+      "removable": true
+    },
+    {
+      "id": "ref18-gold-blue-skull-belt-belt",
+      "variantId": "ref18-gold-blue-skull-belt",
+      "slot": "belt",
+      "name": "Ceinture à trois crânes et pagne quadrillé",
+      "src": "/assets/user-variants/ref18-gold-blue-skull-belt/belt.png",
+      "bone": "pelvis",
+      "z": 53,
+      "placement": {
+        "x": 84.17893,
+        "y": 160.58249,
+        "width": 91.29392,
+        "height": 95.28188
+      },
+      "removable": true
+    },
+    {
+      "id": "ref18-gold-blue-skull-belt-thigh-armor-back",
+      "variantId": "ref18-gold-blue-skull-belt",
+      "slot": "thigh-armor-back",
+      "name": "Panneau cuisse quadrillé gauche image",
+      "src": "/assets/user-variants/ref18-gold-blue-skull-belt/thigh-armor-back.png",
+      "bone": "legBackUpper",
+      "z": 36,
+      "placement": {
+        "x": 82.71818,
+        "y": 184.13124,
+        "width": 28.48371,
+        "height": 56.15469
+      },
+      "removable": true
+    },
+    {
+      "id": "ref18-gold-blue-skull-belt-thigh-armor-front",
+      "variantId": "ref18-gold-blue-skull-belt",
+      "slot": "thigh-armor-front",
+      "name": "Panneau cuisse quadrillé droit image",
+      "src": "/assets/user-variants/ref18-gold-blue-skull-belt/thigh-armor-front.png",
+      "bone": "legFrontUpper",
+      "z": 38,
+      "placement": {
+        "x": 146.62399,
+        "y": 184.49376,
+        "width": 29.94445,
+        "height": 55.79251
+      },
+      "removable": true
+    },
+    {
+      "id": "ref18-gold-blue-skull-belt-greave-back",
+      "variantId": "ref18-gold-blue-skull-belt",
+      "slot": "greave-back",
+      "name": "Jambière bleue gauche image",
+      "src": "/assets/user-variants/ref18-gold-blue-skull-belt/greave-back.png",
+      "bone": "legBackLower",
+      "z": 39,
+      "placement": {
+        "x": 72.15375,
+        "y": 277.94879,
+        "width": 37.56183,
+        "height": 56.18492
+      },
+      "removable": true
+    },
+    {
+      "id": "ref18-gold-blue-skull-belt-greave-front",
+      "variantId": "ref18-gold-blue-skull-belt",
+      "slot": "greave-front",
+      "name": "Jambière bleue droite image",
+      "src": "/assets/user-variants/ref18-gold-blue-skull-belt/greave-front.png",
+      "bone": "legFrontLower",
+      "z": 41,
+      "placement": {
+        "x": 146.64977,
+        "y": 277.5863,
+        "width": 38.29186,
+        "height": 56.5477
+      },
+      "removable": true
+    },
+    {
+      "id": "ref18-gold-blue-skull-belt-foot-armor-back",
+      "variantId": "ref18-gold-blue-skull-belt",
+      "slot": "foot-armor-back",
+      "name": "Pied blindé bleu gauche image",
+      "src": "/assets/user-variants/ref18-gold-blue-skull-belt/foot-armor-back.png",
+      "bone": "footBack",
+      "z": 44,
+      "placement": {
+        "x": 58.25155,
+        "y": 331.22031,
+        "width": 44.18622,
+        "height": 39.48937
+      },
+      "removable": true
+    },
+    {
+      "id": "ref18-gold-blue-skull-belt-foot-armor-front",
+      "variantId": "ref18-gold-blue-skull-belt",
+      "slot": "foot-armor-front",
+      "name": "Pied blindé bleu droit image",
+      "src": "/assets/user-variants/ref18-gold-blue-skull-belt/foot-armor-front.png",
+      "bone": "footFront",
+      "z": 45,
+      "placement": {
+        "x": 154.29268,
+        "y": 330.85813,
+        "width": 43.82107,
+        "height": 39.85155
+      },
+      "removable": true
+    },
+    {
+      "id": "ref18-gold-blue-skull-belt-glove-back",
+      "variantId": "ref18-gold-blue-skull-belt",
+      "slot": "glove-back",
+      "name": "Gant noir gauche image",
+      "src": "/assets/user-variants/ref18-gold-blue-skull-belt/glove-back.png",
+      "bone": "handBack",
+      "z": 55,
+      "placement": {
+        "x": 45.47036,
+        "y": 187.02969,
+        "width": 28.48371,
+        "height": 40.57625
+      },
+      "removable": true
+    },
+    {
+      "id": "ref18-gold-blue-skull-belt-glove-front",
+      "variantId": "ref18-gold-blue-skull-belt",
+      "slot": "glove-front",
+      "name": "Gant noir droit image",
+      "src": "/assets/user-variants/ref18-gold-blue-skull-belt/glove-front.png",
+      "bone": "handFront",
+      "z": 56,
+      "placement": {
+        "x": 181.31564,
+        "y": 187.02969,
+        "width": 30.30959,
+        "height": 40.93843
+      },
+      "removable": true
+    }
+  ],
+  "weapons": [],
+  "weaponAssets": [],
+  "verification": {
+    "id": "ref18-gold-blue-skull-belt",
+    "sourceKitSha256": "8903f6959cdfbf3ae27a09bc902ab51216ebaa861ea6157c12b3e222f1e5fbdd",
+    "equipmentSources": {},
+    "fullCrop": [
+      22,
+      0,
+      479,
+      988
+    ],
+    "bodyCrop": [
+      508,
+      24,
+      459,
+      966
+    ],
+    "sourceBodySize": [
+      459,
+      966
+    ],
+    "bodyPartCount": 15,
+    "bodyReconstructionMaxRGBAError": 0,
+    "gearCount": 16,
+    "weaponCount": 0,
+    "assets": [
+      {
+        "path": "public/assets/user-variants/ref18-gold-blue-skull-belt/head.png",
+        "width": 236,
+        "height": 206,
+        "sha256": "7a096d89bfc702bf5172333b495623aac53b3cdcf7ea97db898eaeb851b89c6e",
+        "bytes": 60553,
+        "visiblePixels": 20182,
+        "transparentPixels": 28434,
+        "bounds": [
+          0,
+          0,
+          236,
+          206
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref18-gold-blue-skull-belt/torso.png",
+        "width": 270,
+        "height": 332,
+        "sha256": "e48e88c0f34f0da7588e4e2506886fd5d079a3f6c946ae519ef7e7515030b6f3",
+        "bytes": 136216,
+        "visiblePixels": 53113,
+        "transparentPixels": 36527,
+        "bounds": [
+          0,
+          0,
+          270,
+          332
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref18-gold-blue-skull-belt/pelvis.png",
+        "width": 219,
+        "height": 249,
+        "sha256": "5f1c613d444389e01c0e07e22a871ccc8cb58f377c764007e9e6572a175f745d",
+        "bytes": 66000,
+        "visiblePixels": 27299,
+        "transparentPixels": 27232,
+        "bounds": [
+          0,
+          0,
+          219,
+          249
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref18-gold-blue-skull-belt/upper-arm-back.png",
+        "width": 122,
+        "height": 199,
+        "sha256": "9ab247f9bca61c902fc7218b036486607893942e964b7a1e1f3176204b9563ec",
+        "bytes": 32335,
+        "visiblePixels": 11755,
+        "transparentPixels": 12523,
+        "bounds": [
+          0,
+          0,
+          122,
+          199
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref18-gold-blue-skull-belt/upper-arm-front.png",
+        "width": 122,
+        "height": 199,
+        "sha256": "a625300ee2ccc2e4e478b61c78f80421fdaa239bc9635404b288fd9dbf11ce48",
+        "bytes": 32042,
+        "visiblePixels": 11574,
+        "transparentPixels": 12704,
+        "bounds": [
+          0,
+          0,
+          122,
+          199
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref18-gold-blue-skull-belt/forearm-back.png",
+        "width": 93,
+        "height": 181,
+        "sha256": "eef1fd21485005cdf8b35facdc5bffc48cf064306c62274ddbfbf638f268bc1e",
+        "bytes": 25564,
+        "visiblePixels": 8890,
+        "transparentPixels": 7943,
+        "bounds": [
+          0,
+          0,
+          93,
+          181
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref18-gold-blue-skull-belt/forearm-front.png",
+        "width": 99,
+        "height": 181,
+        "sha256": "7a6775883a22df93e16e36d12ceb671695d6fb1f5be364b6dd609fad676825b7",
+        "bytes": 25135,
+        "visiblePixels": 8873,
+        "transparentPixels": 9046,
+        "bounds": [
+          0,
+          0,
+          99,
+          181
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref18-gold-blue-skull-belt/hand-back.png",
+        "width": 70,
+        "height": 104,
+        "sha256": "1928794ccd38ad57df4b517094976e029705b8f84d4af040f0293b8470b4249a",
+        "bytes": 12538,
+        "visiblePixels": 3908,
+        "transparentPixels": 3372,
+        "bounds": [
+          0,
+          0,
+          70,
+          104
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref18-gold-blue-skull-belt/hand-front.png",
+        "width": 105,
+        "height": 110,
+        "sha256": "11ee9b257ae09f5c4d19ca9a28b48606ee9223858f5e7cb4e8f0ca4cf3e5ca6a",
+        "bytes": 13044,
+        "visiblePixels": 3981,
+        "transparentPixels": 7569,
+        "bounds": [
+          0,
+          0,
+          105,
+          110
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref18-gold-blue-skull-belt/thigh-back.png",
+        "width": 94,
+        "height": 273,
+        "sha256": "36ca9cea395edcf993c71b81f81eff8e2675d8ebb6d50f2dce50af73c172b590",
+        "bytes": 45714,
+        "visiblePixels": 19175,
+        "transparentPixels": 6487,
+        "bounds": [
+          0,
+          0,
+          94,
+          273
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref18-gold-blue-skull-belt/thigh-front.png",
+        "width": 99,
+        "height": 273,
+        "sha256": "d72a112e3068696f8529e8e4e1181795647cf721c74c77ecfdbb6a13d48fbfe9",
+        "bytes": 47227,
+        "visiblePixels": 19849,
+        "transparentPixels": 7178,
+        "bounds": [
+          0,
+          0,
+          99,
+          273
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref18-gold-blue-skull-belt/shin-back.png",
+        "width": 104,
+        "height": 284,
+        "sha256": "3fc0b5587320a72a898eddc22ad479be45bc32a61c94640d5edb045b3af28e00",
+        "bytes": 44457,
+        "visiblePixels": 17628,
+        "transparentPixels": 11908,
+        "bounds": [
+          0,
+          0,
+          104,
+          284
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref18-gold-blue-skull-belt/shin-front.png",
+        "width": 107,
+        "height": 284,
+        "sha256": "f28feea1e35c4f56fcef3108b01c1344fe4e1d3ef41b2e366c097ec51a9e3bef",
+        "bytes": 44870,
+        "visiblePixels": 17848,
+        "transparentPixels": 12540,
+        "bounds": [
+          0,
+          0,
+          107,
+          284
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref18-gold-blue-skull-belt/foot-back.png",
+        "width": 113,
+        "height": 82,
+        "sha256": "2372f1de51b41785756e74cd63ac96f8b0241af9a0ce3d29a7d643240fdd644a",
+        "bytes": 16309,
+        "visiblePixels": 5420,
+        "transparentPixels": 3846,
+        "bounds": [
+          0,
+          0,
+          113,
+          82
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref18-gold-blue-skull-belt/foot-front.png",
+        "width": 116,
+        "height": 81,
+        "sha256": "5309d53e8680068550ac55b683592a856848966fdfce3b354c9cba689a732819",
+        "bytes": 16749,
+        "visiblePixels": 5480,
+        "transparentPixels": 3916,
+        "bounds": [
+          0,
+          0,
+          116,
+          81
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref18-gold-blue-skull-belt/mask.png",
+        "width": 141,
+        "height": 195,
+        "sha256": "f1ea71981c3f6bbf03315b0a9faa6034f10c03ead7f71a884820921ff54fbc93",
+        "bytes": 59693,
+        "visiblePixels": 21237,
+        "transparentPixels": 6258,
+        "bounds": [
+          0,
+          0,
+          141,
+          195
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref18-gold-blue-skull-belt/dreads.png",
+        "width": 234,
+        "height": 215,
+        "sha256": "a8790108acb043ad995da9eacb465208a4d71e7964b7b3aa82fbd19dd5642e6d",
+        "bytes": 76280,
+        "visiblePixels": 28861,
+        "transparentPixels": 21449,
+        "bounds": [
+          0,
+          0,
+          234,
+          215
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref18-gold-blue-skull-belt/shoulder-back.png",
+        "width": 117,
+        "height": 127,
+        "sha256": "9de2bb78048d585f14dcaa320b50f246f9f8e0c769c6d22d5b1ceaa3f4e31924",
+        "bytes": 25905,
+        "visiblePixels": 8628,
+        "transparentPixels": 6231,
+        "bounds": [
+          0,
+          0,
+          117,
+          127
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref18-gold-blue-skull-belt/shoulder-front.png",
+        "width": 117,
+        "height": 127,
+        "sha256": "aaf77d63abaa2eca3ad74b4898edb9087a2a12ec7c3e0b45e7dc2cc8013c9b35",
+        "bytes": 25935,
+        "visiblePixels": 8528,
+        "transparentPixels": 6331,
+        "bounds": [
+          0,
+          0,
+          117,
+          127
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref18-gold-blue-skull-belt/chest.png",
+        "width": 218,
+        "height": 188,
+        "sha256": "54d154a02b25fc5450c9748381058e4df9f64944ffad846f7aaaf625e5772eea",
+        "bytes": 73925,
+        "visiblePixels": 25543,
+        "transparentPixels": 15441,
+        "bounds": [
+          0,
+          0,
+          218,
+          188
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref18-gold-blue-skull-belt/gauntlet-back.png",
+        "width": 133,
+        "height": 185,
+        "sha256": "2953c914d4f093fe4ccf9f092ec667c5ed34f5741075e60b90de0633646d0511",
+        "bytes": 33195,
+        "visiblePixels": 11526,
+        "transparentPixels": 13079,
+        "bounds": [
+          16,
+          8,
+          127,
+          173
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref18-gold-blue-skull-belt/gauntlet-front.png",
+        "width": 130,
+        "height": 184,
+        "sha256": "19e0bf075ed126452e3af904145fcf91393665db57d5ab18d19e94c9117cb033",
+        "bytes": 32604,
+        "visiblePixels": 11334,
+        "transparentPixels": 12586,
+        "bounds": [
+          6,
+          7,
+          116,
+          174
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref18-gold-blue-skull-belt/belt.png",
+        "width": 242,
+        "height": 259,
+        "sha256": "0f98abf750a3978a64c94cc9dfe068b4d00f68d978ecab22735949c1bee5c7fa",
+        "bytes": 100623,
+        "visiblePixels": 40165,
+        "transparentPixels": 22513,
+        "bounds": [
+          0,
+          0,
+          242,
+          259
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref18-gold-blue-skull-belt/thigh-armor-back.png",
+        "width": 80,
+        "height": 160,
+        "sha256": "071566eaeb9273cd071ac074d56ae2f5ad36954a20edac92a0c209a889a989e5",
+        "bytes": 21521,
+        "visiblePixels": 7451,
+        "transparentPixels": 5349,
+        "bounds": [
+          0,
+          0,
+          80,
+          160
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref18-gold-blue-skull-belt/thigh-armor-front.png",
+        "width": 80,
+        "height": 160,
+        "sha256": "51ed0452665a17e8aa8b45fa98ca94f57d3cc2a7c8c1a4d323e7f88e1a1bdd82",
+        "bytes": 22024,
+        "visiblePixels": 7605,
+        "transparentPixels": 5195,
+        "bounds": [
+          0,
+          0,
+          80,
+          160
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref18-gold-blue-skull-belt/greave-back.png",
+        "width": 119,
+        "height": 181,
+        "sha256": "2d5e2246b54a957ee86ab0b5f2745ba4bffe8c6a05ff2eb729532511d480f852",
+        "bytes": 34235,
+        "visiblePixels": 12974,
+        "transparentPixels": 8565,
+        "bounds": [
+          16,
+          3,
+          116,
+          178
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref18-gold-blue-skull-belt/greave-front.png",
+        "width": 120,
+        "height": 181,
+        "sha256": "4b877308e6a6957af755654ad6535c74e5ed632814eb9938733d6df9c83b9258",
+        "bytes": 34054,
+        "visiblePixels": 12881,
+        "transparentPixels": 8839,
+        "bounds": [
+          4,
+          3,
+          104,
+          178
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref18-gold-blue-skull-belt/foot-armor-back.png",
+        "width": 117,
+        "height": 93,
+        "sha256": "4ccd45361098b32e235b9b142f081251ed0f9f17452ee3522cfa6aa7c5268f85",
+        "bytes": 21641,
+        "visiblePixels": 7344,
+        "transparentPixels": 3537,
+        "bounds": [
+          0,
+          0,
+          117,
+          93
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref18-gold-blue-skull-belt/foot-armor-front.png",
+        "width": 117,
+        "height": 96,
+        "sha256": "816e44078a0302c66d04b018d837468fd334fd8345dddead1eb7879f5b5ba821",
+        "bytes": 22333,
+        "visiblePixels": 7469,
+        "transparentPixels": 3763,
+        "bounds": [
+          0,
+          0,
+          117,
+          96
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref18-gold-blue-skull-belt/glove-back.png",
+        "width": 72,
+        "height": 111,
+        "sha256": "7215ecebdb5bb51d2e0ccd7e3e10fd1593b9996d0570b04522f0f27bb58b28ac",
+        "bytes": 12653,
+        "visiblePixels": 4739,
+        "transparentPixels": 3253,
+        "bounds": [
+          0,
+          0,
+          72,
+          111
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref18-gold-blue-skull-belt/glove-front.png",
+        "width": 70,
+        "height": 112,
+        "sha256": "1da13ba6d9f7cd5c99299ff81a3ce5f0ed91f86738b2c716ac4f53539792ca1a",
+        "bytes": 12397,
+        "visiblePixels": 4655,
+        "transparentPixels": 3185,
+        "bounds": [
+          0,
+          0,
+          70,
+          112
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref18-gold-blue-skull-belt/full.png",
+        "width": 1024,
+        "height": 1536,
+        "sha256": "291b93593e61713d22d082062c0d5929f4779ae977657f502ca57b1786e166e3",
+        "bytes": 1230716,
+        "visiblePixels": 502842,
+        "transparentPixels": 1070022,
+        "bounds": [
+          182,
+          73,
+          846,
+          1483
+        ]
+      }
+    ],
+    "artStatus": "generated-unvalidated",
+    "canonicalFidelity": "not-certified-1-to-1"
+  }
+}

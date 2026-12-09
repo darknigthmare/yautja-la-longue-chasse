@@ -1,0 +1,267 @@
+{
+  "id": "series03-twin-breather",
+  "full": [
+    18,
+    7,
+    412,
+    905
+  ],
+  "body": [
+    456,
+    10,
+    416,
+    901
+  ],
+  "alphaCutoff": 16,
+  "bodyHandSideBoundary": 0.19,
+  "gear": [
+    {
+      "slot": "mask",
+      "name": "Biomasque taupe à grille angulaire",
+      "crop": [
+        928,
+        20,
+        193,
+        242
+      ],
+      "target": [
+        0.339360223,
+        0.0,
+        0.321613352,
+        0.192111185
+      ],
+      "rotationDegrees": 0
+    },
+    {
+      "slot": "dreads",
+      "name": "Dreadlocks noires à bagues ivoire",
+      "crop": [
+        1143,
+        8,
+        260,
+        331
+      ],
+      "target": [
+        0.228094576,
+        0.006618134,
+        0.54403338,
+        0.331237591
+      ],
+      "rotationDegrees": 0
+    },
+    {
+      "slot": "cables",
+      "name": "Deux tuyaux respiratoires ivoire et collier",
+      "crop": [
+        1425,
+        53,
+        255,
+        195
+      ],
+      "target": [
+        0.299026426,
+        0.136995367,
+        0.398261474,
+        0.143845136
+      ],
+      "rotationDegrees": 0,
+      "z": 71
+    },
+    {
+      "slot": "chest",
+      "name": "Collier pectoral taupe",
+      "crop": [
+        971,
+        287,
+        195,
+        101
+      ],
+      "target": [
+        0.346314325,
+        0.217074785,
+        0.307552156,
+        0.073560556
+      ],
+      "rotationDegrees": 0
+    },
+    {
+      "slot": "shoulder-back",
+      "name": "Épaulière gauche taupe arrondie",
+      "crop": [
+        897,
+        376,
+        145,
+        138
+      ],
+      "target": [
+        0.157162726,
+        0.18861681,
+        0.202990264,
+        0.092422237
+      ],
+      "rotationDegrees": 0
+    },
+    {
+      "slot": "shoulder-front",
+      "name": "Épaulière droite taupe",
+      "crop": [
+        1117,
+        356,
+        161,
+        160
+      ],
+      "target": [
+        0.678720445,
+        0.18266049,
+        0.22635605,
+        0.107015222
+      ],
+      "rotationDegrees": 0
+    },
+    {
+      "slot": "gauntlet-back",
+      "name": "Brassard gauche à marque géométrique",
+      "crop": [
+        1347,
+        336,
+        117,
+        162
+      ],
+      "target": [
+        0.055632823,
+        0.361350099,
+        0.192976356,
+        0.129053607
+      ],
+      "rotationDegrees": -12
+    },
+    {
+      "slot": "gauntlet-front",
+      "name": "Vambrace droite à reliefs gravés",
+      "crop": [
+        1518,
+        333,
+        101,
+        170
+      ],
+      "target": [
+        0.769123783,
+        0.357379219,
+        0.174408901,
+        0.143269358
+      ],
+      "rotationDegrees": 12
+    },
+    {
+      "slot": "belt",
+      "name": "Ceinture taupe à boucle carrée",
+      "crop": [
+        951,
+        526,
+        254,
+        56
+      ],
+      "target": [
+        0.283727399,
+        0.411647915,
+        0.424255911,
+        0.040701522
+      ],
+      "rotationDegrees": 0
+    },
+    {
+      "slot": "loincloth",
+      "name": "Tablier frontal taupe avec rabats de hanche",
+      "crop": [
+        975,
+        586,
+        205,
+        294
+      ],
+      "target": [
+        0.331015299,
+        0.448047651,
+        0.340431154,
+        0.233626737
+      ],
+      "rotationDegrees": 0
+    },
+    {
+      "slot": "knee-back",
+      "name": "Genouillère gauche taupe",
+      "crop": [
+        1299,
+        514,
+        108,
+        102
+      ],
+      "target": [
+        0.272600834,
+        0.668431502,
+        0.167399166,
+        0.074970218
+      ],
+      "rotationDegrees": 0
+    },
+    {
+      "slot": "knee-front",
+      "name": "Genouillère droite taupe",
+      "crop": [
+        1460,
+        514,
+        111,
+        103
+      ],
+      "target": [
+        0.589707928,
+        0.668431502,
+        0.169401947,
+        0.07446724
+      ],
+      "rotationDegrees": 0
+    },
+    {
+      "slot": "greave-back",
+      "name": "Jambière gauche taupe",
+      "crop": [
+        1291,
+        635,
+        115,
+        235
+      ],
+      "target": [
+        0.194714882,
+        0.718067505,
+        0.222308762,
+        0.217286565
+      ],
+      "rotationDegrees": -8
+    },
+    {
+      "slot": "greave-front",
+      "name": "Jambière droite taupe",
+      "crop": [
+        1460,
+        635,
+        116,
+        234
+      ],
+      "target": [
+        0.639777469,
+        0.718067505,
+        0.218776078,
+        0.215777631
+      ],
+      "rotationDegrees": 8
+    }
+  ],
+  "weapons": [],
+  "notes": [
+    "Corps organique corrigé fourni séparément : aucune grille respiratoire fixe sur le visage. Quinze segments anatomiques et short de cuir opaque permanent.",
+    "Masque, dreadlocks, tuyaux respiratoires, collier, épaulières, brassards, ceinture, tablier, genouillères et jambières indépendants. Aucune arme ajoutée, car la référence n’en montre pas.",
+    "La référence montre une pose accroupie et un bas de corps caché. Pose debout, visage découvert, short, ceinture, tablier et protection des jambes sont reconstruits; les microgravures et le motif des taches sont adaptés.",
+    "La bande rouge du haut du bras visible dans la référence n’a pas de pièce isolée fiable dans ce kit. Les tuyaux sont une pièce commune liée au torse; aucune simulation de flexion propre entre les joues et le collier n’est revendiquée.",
+    "Placement uniforme selon le rapport natif de chaque pièce, sans déformation des équipements. Art generated-unvalidated; fidélité 1:1 non certifiée."
+  ],
+  "bodyFile": "generated/series03-twin-breather-body.png"
+}

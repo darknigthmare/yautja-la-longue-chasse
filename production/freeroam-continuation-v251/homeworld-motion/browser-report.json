@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "viewport": {
+    "width": 1300,
+    "height": 560
+  },
+  "scope": "Real isolated sprite components; no complete scene playthrough or canonical art certification.",
+  "results": [
+    "A real native youth step changes both the selected authored frame and the browser pixels.",
+    "Chief and guard idle pixels change on the supplied clock; the chief ground pivot remains fixed within 0.05 CSS pixel.",
+    "Pausing the scene clock freezes all four component renders.",
+    "Reduced motion freezes both native walking and portrait breathing while scene inputs advance."
+  ],
+  "errors": [],
+  "missing": [],
+  "groundPivotDelta": 0.000047591953091341566
+}

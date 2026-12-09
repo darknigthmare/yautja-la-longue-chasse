@@ -1,0 +1,72 @@
+{
+  "scenario": "gamepad",
+  "startedAt": "2026-12-05T23:03:46.761Z",
+  "difficulty": "young-blood",
+  "checks": [
+    {
+      "label": "mocked pad: RT thrusts the ship",
+      "result": "passed",
+      "detail": "moved 1077 u in 5 s"
+    },
+    {
+      "label": "mocked pad: Y runs the scan",
+      "result": "passed",
+      "detail": "scan level 0 → 1"
+    },
+    {
+      "label": "mocked pad: left stick turns the ship",
+      "result": "passed",
+      "detail": "heading 1.43 → 3.51 rad"
+    },
+    {
+      "label": "mocked pad: LB engages the cloak",
+      "result": "passed",
+      "detail": "cloaked=true"
+    },
+    {
+      "label": "mocked pad: Start pauses the battle",
+      "result": "passed",
+      "detail": "data-paused=true, clock 6.50 → 6.50"
+    },
+    {
+      "label": "mocked pad: Start resumes the battle",
+      "result": "passed",
+      "detail": ""
+    },
+    {
+      "label": "mocked pad: Back held jumps away (retreat)",
+      "result": "passed",
+      "detail": "outcome=retreat"
+    },
+    {
+      "label": "retreat is recorded on the order table as a withdrawal",
+      "result": "passed",
+      "detail": "encounter status=withdrawn"
+    },
+    {
+      "label": "mocked pad in the on-foot level (HuntCanvas)",
+      "result": "not attempted",
+      "detail": "only the piloted battle was driven through the mocked pad"
+    }
+  ],
+  "shots": [
+    {
+      "file": "gamepad-01-thrust-scan.png",
+      "what": "Manette simulée : RT (poussée) + Y (analyse)"
+    },
+    {
+      "file": "gamepad-02-pause.png",
+      "what": "Manette simulée : Start met en pause"
+    },
+    {
+      "file": "gamepad-03-retreat-debrief.png",
+      "what": "Manette simulée : Back tenu, saut de repli"
+    }
+  ],
+  "pageErrors": [],
+  "notFound": [],
+  "observed": {
+    "note": "MOCKED pad: navigator.getGamepads is replaced in the page; no physical or virtual device is involved."
+  },
+  "finishedAt": "2026-12-05T23:03:59.905Z"
+}

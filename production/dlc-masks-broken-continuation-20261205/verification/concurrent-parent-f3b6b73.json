@@ -1,0 +1,820 @@
+{
+  "schema": "yautja.masks-broken.concurrent-parent-compatibility.v1",
+  "recordedAtUtc": "2026-12-05T07:51:30.930Z",
+  "status": "PASS",
+  "reviewer": "producer_delta",
+  "originalValidationParent": "2a93898daf2e49abcd4a7c38d040a684fa0d3979",
+  "concurrentParent": "f3b6b73ba2401e52292886b47b7d22753f33598e",
+  "currentHead": "f3b6b73ba2401e52292886b47b7d22753f33598e",
+  "directChildOfOriginalParent": true,
+  "scope": "Separate compatibility evidence after fast-forwarding over the concurrent film-reader commit. Historical browser, unit-test and TypeScript results retain their original 2a93898d scope and are not rewritten.",
+  "concurrentDelta": {
+    "paths": 51,
+    "added": 50,
+    "modified": 1,
+    "removed": 0,
+    "onlyModifiedExistingPath": "scripts/lib/archive-film-visuals-20261204.mjs",
+    "applicationChanges": [],
+    "typeScriptSourceChanges": [],
+    "applicationConfigurationChanges": [],
+    "addedFilmTest": [
+      "tests/archive-film-source-access-20261205.test.mjs"
+    ],
+    "addedCiWorkflow": ".github/workflows/film-source-access-20261205.yml",
+    "allPaths": [
+      {
+        "path": ".github/workflows/film-source-access-20261205.yml",
+        "status": "A",
+        "parentBlob": "a268995b2cabc78647d868b81d5193bace8a058d",
+        "indexBlob": "a268995b2cabc78647d868b81d5193bace8a058d",
+        "mode": "100644",
+        "preservedInIndex": true,
+        "worktree": "tracked-sparse-not-materialized"
+      },
+      {
+        "path": "dlc/CONTINUATION_FILM_SOURCE_ACCESS_20261205.md",
+        "status": "A",
+        "parentBlob": "90da754ed786de89537d27c68f91e1fd85581320",
+        "indexBlob": "90da754ed786de89537d27c68f91e1fd85581320",
+        "mode": "100644",
+        "preservedInIndex": true,
+        "worktree": "materialized-and-identical",
+        "worktreeBlob": "90da754ed786de89537d27c68f91e1fd85581320"
+      },
+      {
+        "path": "production/dlc-film-source-access-20261205/badlands-followup.json",
+        "status": "A",
+        "parentBlob": "8d856d92483763169dc81de505fde4ed6dd7b525",
+        "indexBlob": "8d856d92483763169dc81de505fde4ed6dd7b525",
+        "mode": "100644",
+        "preservedInIndex": true,
+        "worktree": "tracked-sparse-not-materialized"
+      },
+      {
+        "path": "production/dlc-film-source-access-20261205/baseline.json",
+        "status": "A",
+        "parentBlob": "d8625a1754aec9b29267efaccfb5011c59192812",
+        "indexBlob": "d8625a1754aec9b29267efaccfb5011c59192812",
+        "mode": "100644",
+        "preservedInIndex": true,
+        "worktree": "tracked-sparse-not-materialized"
+      },
+      {
+        "path": "production/dlc-film-source-access-20261205/browser/killer-of-killers-candidate-desktop.png",
+        "status": "A",
+        "parentBlob": "43c6cb7023eff081f588c1e105f19a2455a8bee8",
+        "indexBlob": "43c6cb7023eff081f588c1e105f19a2455a8bee8",
+        "mode": "100644",
+        "preservedInIndex": true,
+        "worktree": "tracked-sparse-not-materialized"
+      },
+      {
+        "path": "production/dlc-film-source-access-20261205/browser/killer-of-killers-candidate-mobile-390.png",
+        "status": "A",
+        "parentBlob": "9afd54dd466b18f0d2204b4f35b4d3098f474895",
+        "indexBlob": "9afd54dd466b18f0d2204b4f35b4d3098f474895",
+        "mode": "100644",
+        "preservedInIndex": true,
+        "worktree": "tracked-sparse-not-materialized"
+      },
+      {
+        "path": "production/dlc-film-source-access-20261205/browser/report.json",
+        "status": "A",
+        "parentBlob": "c2bbaaff4fffd0223f0098f9f4786eec7d053f8c",
+        "indexBlob": "c2bbaaff4fffd0223f0098f9f4786eec7d053f8c",
+        "mode": "100644",
+        "preservedInIndex": true,
+        "worktree": "tracked-sparse-not-materialized"
+      },
+      {
+        "path": "production/dlc-film-source-access-20261205/browser/the-predator-2018-candidate-desktop.png",
+        "status": "A",
+        "parentBlob": "7f41830597444db37b9c724350d5daf1f5c5ccf5",
+        "indexBlob": "7f41830597444db37b9c724350d5daf1f5c5ccf5",
+        "mode": "100644",
+        "preservedInIndex": true,
+        "worktree": "tracked-sparse-not-materialized"
+      },
+      {
+        "path": "production/dlc-film-source-access-20261205/browser/the-predator-2018-candidate-mobile-320.png",
+        "status": "A",
+        "parentBlob": "5752e373bea6385df5c23fa773de3554a7503e60",
+        "indexBlob": "5752e373bea6385df5c23fa773de3554a7503e60",
+        "mode": "100644",
+        "preservedInIndex": true,
+        "worktree": "tracked-sparse-not-materialized"
+      },
+      {
+        "path": "production/dlc-film-source-access-20261205/browser/visual-inspection.json",
+        "status": "A",
+        "parentBlob": "4013ad6eb5fb3465d6439e5fe4b2236f7714f4ac",
+        "indexBlob": "4013ad6eb5fb3465d6439e5fe4b2236f7714f4ac",
+        "mode": "100644",
+        "preservedInIndex": true,
+        "worktree": "tracked-sparse-not-materialized"
+      },
+      {
+        "path": "production/dlc-film-source-access-20261205/candidate-source-materialization.json",
+        "status": "A",
+        "parentBlob": "8f08325dcaee8b408ff058ce9bdae4465e5763f7",
+        "indexBlob": "8f08325dcaee8b408ff058ce9bdae4465e5763f7",
+        "mode": "100644",
+        "preservedInIndex": true,
+        "worktree": "tracked-sparse-not-materialized"
+      },
+      {
+        "path": "production/dlc-film-source-access-20261205/ci-fixture-check.json",
+        "status": "A",
+        "parentBlob": "41da859fa0be4d591563c0304c184da2063a106c",
+        "indexBlob": "41da859fa0be4d591563c0304c184da2063a106c",
+        "mode": "100644",
+        "preservedInIndex": true,
+        "worktree": "tracked-sparse-not-materialized"
+      },
+      {
+        "path": "production/dlc-film-source-access-20261205/ci-fixture-tests.log",
+        "status": "A",
+        "parentBlob": "37ecabc2293eb48e59dbc39ba719ff517302980d",
+        "indexBlob": "37ecabc2293eb48e59dbc39ba719ff517302980d",
+        "mode": "100644",
+        "preservedInIndex": true,
+        "worktree": "tracked-sparse-not-materialized"
+      },
+      {
+        "path": "production/dlc-film-source-access-20261205/concurrent-input-materialization.json",
+        "status": "A",
+        "parentBlob": "3e8ab4334816adb1094799d2445ba3130b5fab68",
+        "indexBlob": "3e8ab4334816adb1094799d2445ba3130b5fab68",
+        "mode": "100644",
+        "preservedInIndex": true,
+        "worktree": "tracked-sparse-not-materialized"
+      },
+      {
+        "path": "production/dlc-film-source-access-20261205/harrigan-reference-followup.json",
+        "status": "A",
+        "parentBlob": "45cb154632d2a1dbc7377854a835bc954478ef7d",
+        "indexBlob": "45cb154632d2a1dbc7377854a835bc954478ef7d",
+        "mode": "100644",
+        "preservedInIndex": true,
+        "worktree": "tracked-sparse-not-materialized"
+      },
+      {
+        "path": "production/dlc-film-source-access-20261205/independent-review.json",
+        "status": "A",
+        "parentBlob": "79cdffb1b0e3336e21a3ef3c862ef62edcc3d1ec",
+        "indexBlob": "79cdffb1b0e3336e21a3ef3c862ef62edcc3d1ec",
+        "mode": "100644",
+        "preservedInIndex": true,
+        "worktree": "tracked-sparse-not-materialized"
+      },
+      {
+        "path": "production/dlc-film-source-access-20261205/lint.json",
+        "status": "A",
+        "parentBlob": "d3b2f0b405cbf727d9886b2934b0dfbd1414eba9",
+        "indexBlob": "d3b2f0b405cbf727d9886b2934b0dfbd1414eba9",
+        "mode": "100644",
+        "preservedInIndex": true,
+        "worktree": "tracked-sparse-not-materialized"
+      },
+      {
+        "path": "production/dlc-film-source-access-20261205/lint.log",
+        "status": "A",
+        "parentBlob": "bce647069ca3807c8d70ebc59d7482ff1d20678f",
+        "indexBlob": "bce647069ca3807c8d70ebc59d7482ff1d20678f",
+        "mode": "100644",
+        "preservedInIndex": true,
+        "worktree": "tracked-sparse-not-materialized"
+      },
+      {
+        "path": "production/dlc-film-source-access-20261205/local-reference-links.json",
+        "status": "A",
+        "parentBlob": "32d6bff1b9b785ce0b95e769904223235e034a0f",
+        "indexBlob": "32d6bff1b9b785ce0b95e769904223235e034a0f",
+        "mode": "100644",
+        "preservedInIndex": true,
+        "worktree": "tracked-sparse-not-materialized"
+      },
+      {
+        "path": "production/dlc-film-source-access-20261205/pre-concurrent-94ad/README.md",
+        "status": "A",
+        "parentBlob": "fd5e2a9a5cbeecab88ae5e270a7c5046df342ab5",
+        "indexBlob": "fd5e2a9a5cbeecab88ae5e270a7c5046df342ab5",
+        "mode": "100644",
+        "preservedInIndex": true,
+        "worktree": "tracked-sparse-not-materialized"
+      },
+      {
+        "path": "production/dlc-film-source-access-20261205/pre-concurrent-94ad/baseline.json",
+        "status": "A",
+        "parentBlob": "a14e9e424098e503d284e3996d53d5951752a037",
+        "indexBlob": "a14e9e424098e503d284e3996d53d5951752a037",
+        "mode": "100644",
+        "preservedInIndex": true,
+        "worktree": "tracked-sparse-not-materialized"
+      },
+      {
+        "path": "production/dlc-film-source-access-20261205/pre-concurrent-94ad/browser/initial-tab-issue/failure.png",
+        "status": "A",
+        "parentBlob": "89cc9aea7f76fa2298c14e08eb67b0f1881e63a6",
+        "indexBlob": "89cc9aea7f76fa2298c14e08eb67b0f1881e63a6",
+        "mode": "100644",
+        "preservedInIndex": true,
+        "worktree": "tracked-sparse-not-materialized"
+      },
+      {
+        "path": "production/dlc-film-source-access-20261205/pre-concurrent-94ad/browser/initial-tab-issue/report.json",
+        "status": "A",
+        "parentBlob": "4132ba704dabedbf082ff2b87e9e223b542d9c7f",
+        "indexBlob": "4132ba704dabedbf082ff2b87e9e223b542d9c7f",
+        "mode": "100644",
+        "preservedInIndex": true,
+        "worktree": "tracked-sparse-not-materialized"
+      },
+      {
+        "path": "production/dlc-film-source-access-20261205/pre-concurrent-94ad/browser/killer-of-killers-candidate-desktop.png",
+        "status": "A",
+        "parentBlob": "452a3f0546ba2d37a3f8595377b4fb3f872124fa",
+        "indexBlob": "452a3f0546ba2d37a3f8595377b4fb3f872124fa",
+        "mode": "100644",
+        "preservedInIndex": true,
+        "worktree": "tracked-sparse-not-materialized"
+      },
+      {
+        "path": "production/dlc-film-source-access-20261205/pre-concurrent-94ad/browser/killer-of-killers-candidate-mobile-390.png",
+        "status": "A",
+        "parentBlob": "c0b29e4a0e7cf3b2a9ad991e3c0dd3d0b84231c0",
+        "indexBlob": "c0b29e4a0e7cf3b2a9ad991e3c0dd3d0b84231c0",
+        "mode": "100644",
+        "preservedInIndex": true,
+        "worktree": "tracked-sparse-not-materialized"
+      },
+      {
+        "path": "production/dlc-film-source-access-20261205/pre-concurrent-94ad/browser/report.json",
+        "status": "A",
+        "parentBlob": "13d741574d8831318ae280298c43c831fd791768",
+        "indexBlob": "13d741574d8831318ae280298c43c831fd791768",
+        "mode": "100644",
+        "preservedInIndex": true,
+        "worktree": "tracked-sparse-not-materialized"
+      },
+      {
+        "path": "production/dlc-film-source-access-20261205/pre-concurrent-94ad/browser/the-predator-2018-candidate-desktop.png",
+        "status": "A",
+        "parentBlob": "7f41830597444db37b9c724350d5daf1f5c5ccf5",
+        "indexBlob": "7f41830597444db37b9c724350d5daf1f5c5ccf5",
+        "mode": "100644",
+        "preservedInIndex": true,
+        "worktree": "tracked-sparse-not-materialized"
+      },
+      {
+        "path": "production/dlc-film-source-access-20261205/pre-concurrent-94ad/browser/the-predator-2018-candidate-mobile-320.png",
+        "status": "A",
+        "parentBlob": "5752e373bea6385df5c23fa773de3554a7503e60",
+        "indexBlob": "5752e373bea6385df5c23fa773de3554a7503e60",
+        "mode": "100644",
+        "preservedInIndex": true,
+        "worktree": "tracked-sparse-not-materialized"
+      },
+      {
+        "path": "production/dlc-film-source-access-20261205/pre-concurrent-94ad/browser/visual-inspection.json",
+        "status": "A",
+        "parentBlob": "8ed7e92fa5753efd1e8305c618ddb0b14a6528d0",
+        "indexBlob": "8ed7e92fa5753efd1e8305c618ddb0b14a6528d0",
+        "mode": "100644",
+        "preservedInIndex": true,
+        "worktree": "tracked-sparse-not-materialized"
+      },
+      {
+        "path": "production/dlc-film-source-access-20261205/pre-concurrent-94ad/ci-fixture-check.json",
+        "status": "A",
+        "parentBlob": "47115a1d0da27ce6a6b4fad2635aa1cbe337ccd5",
+        "indexBlob": "47115a1d0da27ce6a6b4fad2635aa1cbe337ccd5",
+        "mode": "100644",
+        "preservedInIndex": true,
+        "worktree": "tracked-sparse-not-materialized"
+      },
+      {
+        "path": "production/dlc-film-source-access-20261205/pre-concurrent-94ad/ci-fixture-tests.log",
+        "status": "A",
+        "parentBlob": "a44dd3b97b2a18d846f1a9442bb2421f0e0caa27",
+        "indexBlob": "a44dd3b97b2a18d846f1a9442bb2421f0e0caa27",
+        "mode": "100644",
+        "preservedInIndex": true,
+        "worktree": "tracked-sparse-not-materialized"
+      },
+      {
+        "path": "production/dlc-film-source-access-20261205/pre-concurrent-94ad/implementation/archive-film-source-access-20261205.test.mjs.txt",
+        "status": "A",
+        "parentBlob": "d36bee30b4907d90eb45ae6cef2d62a4edf3197f",
+        "indexBlob": "d36bee30b4907d90eb45ae6cef2d62a4edf3197f",
+        "mode": "100644",
+        "preservedInIndex": true,
+        "worktree": "tracked-sparse-not-materialized"
+      },
+      {
+        "path": "production/dlc-film-source-access-20261205/pre-concurrent-94ad/implementation/archive-film-visuals-20261204.mjs.txt",
+        "status": "A",
+        "parentBlob": "609751e3968829347308ba27cd955cc07b517a20",
+        "indexBlob": "609751e3968829347308ba27cd955cc07b517a20",
+        "mode": "100644",
+        "preservedInIndex": true,
+        "worktree": "tracked-sparse-not-materialized"
+      },
+      {
+        "path": "production/dlc-film-source-access-20261205/pre-concurrent-94ad/implementation/film-source-access-20261205.yml.txt",
+        "status": "A",
+        "parentBlob": "a595afdd217e7d386318639a43875f8da882b3db",
+        "indexBlob": "a595afdd217e7d386318639a43875f8da882b3db",
+        "mode": "100644",
+        "preservedInIndex": true,
+        "worktree": "tracked-sparse-not-materialized"
+      },
+      {
+        "path": "production/dlc-film-source-access-20261205/pre-concurrent-94ad/implementation/qa-film-source-access-20261205.mjs.txt",
+        "status": "A",
+        "parentBlob": "f483f6bd8b1d933979201d9c36b9395a03d67573",
+        "indexBlob": "f483f6bd8b1d933979201d9c36b9395a03d67573",
+        "mode": "100644",
+        "preservedInIndex": true,
+        "worktree": "tracked-sparse-not-materialized"
+      },
+      {
+        "path": "production/dlc-film-source-access-20261205/pre-concurrent-94ad/independent-review.json",
+        "status": "A",
+        "parentBlob": "dbcd5f2d1bb5b5cb4cde376bacf21560914fab49",
+        "indexBlob": "dbcd5f2d1bb5b5cb4cde376bacf21560914fab49",
+        "mode": "100644",
+        "preservedInIndex": true,
+        "worktree": "tracked-sparse-not-materialized"
+      },
+      {
+        "path": "production/dlc-film-source-access-20261205/pre-concurrent-94ad/lint.json",
+        "status": "A",
+        "parentBlob": "3570ec4fc1d2d32e309a387295733f41ef3c442e",
+        "indexBlob": "3570ec4fc1d2d32e309a387295733f41ef3c442e",
+        "mode": "100644",
+        "preservedInIndex": true,
+        "worktree": "tracked-sparse-not-materialized"
+      },
+      {
+        "path": "production/dlc-film-source-access-20261205/pre-concurrent-94ad/lint.log",
+        "status": "A",
+        "parentBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "indexBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "mode": "100644",
+        "preservedInIndex": true,
+        "worktree": "tracked-sparse-not-materialized"
+      },
+      {
+        "path": "production/dlc-film-source-access-20261205/predator2-regression/harrigan-codex-320.png",
+        "status": "A",
+        "parentBlob": "867dae302e8ca605b4bbfa13e20ad60c0598f0e4",
+        "indexBlob": "867dae302e8ca605b4bbfa13e20ad60c0598f0e4",
+        "mode": "100644",
+        "preservedInIndex": true,
+        "worktree": "tracked-sparse-not-materialized"
+      },
+      {
+        "path": "production/dlc-film-source-access-20261205/predator2-regression/harrigan-codex-390.png",
+        "status": "A",
+        "parentBlob": "7dfdf5a7b0a0abbe064d78bc435c2b1feab4a41f",
+        "indexBlob": "7dfdf5a7b0a0abbe064d78bc435c2b1feab4a41f",
+        "mode": "100644",
+        "preservedInIndex": true,
+        "worktree": "tracked-sparse-not-materialized"
+      },
+      {
+        "path": "production/dlc-film-source-access-20261205/predator2-regression/harrigan-codex-desktop.png",
+        "status": "A",
+        "parentBlob": "8c1890c353c05e806dc288581889bd6b53271c46",
+        "indexBlob": "8c1890c353c05e806dc288581889bd6b53271c46",
+        "mode": "100644",
+        "preservedInIndex": true,
+        "worktree": "tracked-sparse-not-materialized"
+      },
+      {
+        "path": "production/dlc-film-source-access-20261205/predator2-regression/harrigan-codex-sources-320.png",
+        "status": "A",
+        "parentBlob": "62daeea182645209f86a439c4244cd4d7d8cf8f2",
+        "indexBlob": "62daeea182645209f86a439c4244cd4d7d8cf8f2",
+        "mode": "100644",
+        "preservedInIndex": true,
+        "worktree": "tracked-sparse-not-materialized"
+      },
+      {
+        "path": "production/dlc-film-source-access-20261205/predator2-regression/harrigan-codex-sources-390.png",
+        "status": "A",
+        "parentBlob": "a907a022428d220d199062ea15c0c1604701a679",
+        "indexBlob": "a907a022428d220d199062ea15c0c1604701a679",
+        "mode": "100644",
+        "preservedInIndex": true,
+        "worktree": "tracked-sparse-not-materialized"
+      },
+      {
+        "path": "production/dlc-film-source-access-20261205/predator2-regression/predator2-native-weapon-card.png",
+        "status": "A",
+        "parentBlob": "0d92ff3968257570726e36f61672fe0fa2256fff",
+        "indexBlob": "0d92ff3968257570726e36f61672fe0fa2256fff",
+        "mode": "100644",
+        "preservedInIndex": true,
+        "worktree": "tracked-sparse-not-materialized"
+      },
+      {
+        "path": "production/dlc-film-source-access-20261205/predator2-regression/report.json",
+        "status": "A",
+        "parentBlob": "a1c91d87a0bbc3acd9d2b622e5a168a06fdb76c9",
+        "indexBlob": "a1c91d87a0bbc3acd9d2b622e5a168a06fdb76c9",
+        "mode": "100644",
+        "preservedInIndex": true,
+        "worktree": "tracked-sparse-not-materialized"
+      },
+      {
+        "path": "production/dlc-film-source-access-20261205/producer-delta.json",
+        "status": "A",
+        "parentBlob": "56b0cf8fac359bc0295f32f10b425a9dcc6237f4",
+        "indexBlob": "56b0cf8fac359bc0295f32f10b425a9dcc6237f4",
+        "mode": "100644",
+        "preservedInIndex": true,
+        "worktree": "tracked-sparse-not-materialized"
+      },
+      {
+        "path": "production/dlc-film-source-access-20261205/root-verification.json",
+        "status": "A",
+        "parentBlob": "d2f3159bf1dfab25ff12c526fd384be5596b3136",
+        "indexBlob": "d2f3159bf1dfab25ff12c526fd384be5596b3136",
+        "mode": "100644",
+        "preservedInIndex": true,
+        "worktree": "tracked-sparse-not-materialized"
+      },
+      {
+        "path": "production/dlc-film-source-access-20261205/source-materialization.json",
+        "status": "A",
+        "parentBlob": "6ae331d3ea55b3e270522a47b59e0531b5f76a43",
+        "indexBlob": "6ae331d3ea55b3e270522a47b59e0531b5f76a43",
+        "mode": "100644",
+        "preservedInIndex": true,
+        "worktree": "tracked-sparse-not-materialized"
+      },
+      {
+        "path": "scripts/lib/archive-film-visuals-20261204.mjs",
+        "status": "M",
+        "parentBlob": "b8f963ad0a9e9a8c4013858e7e9a42af3b7e6444",
+        "indexBlob": "b8f963ad0a9e9a8c4013858e7e9a42af3b7e6444",
+        "mode": "100644",
+        "preservedInIndex": true,
+        "worktree": "materialized-and-identical",
+        "worktreeBlob": "b8f963ad0a9e9a8c4013858e7e9a42af3b7e6444"
+      },
+      {
+        "path": "scripts/qa-film-source-access-20261205.mjs",
+        "status": "A",
+        "parentBlob": "f0cf4dde8e9abc0a0c8a35a1d680b2237d12b61e",
+        "indexBlob": "f0cf4dde8e9abc0a0c8a35a1d680b2237d12b61e",
+        "mode": "100644",
+        "preservedInIndex": true,
+        "worktree": "materialized-and-identical",
+        "worktreeBlob": "f0cf4dde8e9abc0a0c8a35a1d680b2237d12b61e"
+      },
+      {
+        "path": "tests/archive-film-source-access-20261205.test.mjs",
+        "status": "A",
+        "parentBlob": "39245acd3d5775826ba074be2ad69022041f1612",
+        "indexBlob": "39245acd3d5775826ba074be2ad69022041f1612",
+        "mode": "100644",
+        "preservedInIndex": true,
+        "worktree": "materialized-and-identical",
+        "worktreeBlob": "39245acd3d5775826ba074be2ad69022041f1612"
+      }
+    ]
+  },
+  "preservation": {
+    "concurrentPathsPreservedInIndex": 51,
+    "materializedConcurrentPathsChecked": 4,
+    "localDeltaPaths": [
+      "app/game/PitMasksBrokenLesson.module.css",
+      "app/game/PitMasksBrokenLesson.tsx",
+      "app/game/PitMasksBrokenPrologue.module.css",
+      "app/game/PitMasksBrokenPrologue.tsx",
+      "app/game/systems/pitMasksBrokenLesson.ts",
+      "dlc/CONTINUATION_MASKS_BROKEN_20261205.md",
+      "production/dlc-masks-broken-continuation-20261205/art-audit/README.md",
+      "production/dlc-masks-broken-continuation-20261205/art-audit/runtime-visual-review.json",
+      "production/dlc-masks-broken-continuation-20261205/art-audit/source-visual-audit.json",
+      "production/dlc-masks-broken-continuation-20261205/browser/README.md",
+      "production/dlc-masks-broken-continuation-20261205/browser/bundle-inputs.json",
+      "production/dlc-masks-broken-continuation-20261205/browser/desktop-authentic-guard-receipt.png",
+      "production/dlc-masks-broken-continuation-20261205/browser/desktop-complete-lesson.png",
+      "production/dlc-masks-broken-continuation-20261205/browser/desktop-frame-0-idle_00.png",
+      "production/dlc-masks-broken-continuation-20261205/browser/desktop-frame-1-idle_01.png",
+      "production/dlc-masks-broken-continuation-20261205/browser/desktop-frame-2-walk_00.png",
+      "production/dlc-masks-broken-continuation-20261205/browser/desktop-frame-3-walk_01.png",
+      "production/dlc-masks-broken-continuation-20261205/browser/desktop-frame-4-guard_00.png",
+      "production/dlc-masks-broken-continuation-20261205/browser/desktop-frame-5-guard_01.png",
+      "production/dlc-masks-broken-continuation-20261205/browser/desktop-frame-6-special_1_00.png",
+      "production/dlc-masks-broken-continuation-20261205/browser/desktop-frame-7-special_1_01.png",
+      "production/dlc-masks-broken-continuation-20261205/browser/desktop-frame-8-special_1_02.png",
+      "production/dlc-masks-broken-continuation-20261205/browser/desktop-image-error.png",
+      "production/dlc-masks-broken-continuation-20261205/browser/desktop-image-retry-control.png",
+      "production/dlc-masks-broken-continuation-20261205/browser/desktop-native-practice-selection.png",
+      "production/dlc-masks-broken-continuation-20261205/browser/desktop-native-trial-briefing.png",
+      "production/dlc-masks-broken-continuation-20261205/browser/desktop-native-trial-success.png",
+      "production/dlc-masks-broken-continuation-20261205/browser/desktop-prologue-overview.png",
+      "production/dlc-masks-broken-continuation-20261205/browser/desktop-rack-persisted.png",
+      "production/dlc-masks-broken-continuation-20261205/browser/desktop-source-status.png",
+      "production/dlc-masks-broken-continuation-20261205/browser/missing-before-restoration-native-paths.txt",
+      "production/dlc-masks-broken-continuation-20261205/browser/mobile-320-controls.png",
+      "production/dlc-masks-broken-continuation-20261205/browser/mobile-320-frame-0-idle_00.png",
+      "production/dlc-masks-broken-continuation-20261205/browser/mobile-320-frame-6-special_1_00.png",
+      "production/dlc-masks-broken-continuation-20261205/browser/mobile-320-frame-7-special_1_01.png",
+      "production/dlc-masks-broken-continuation-20261205/browser/mobile-320-source-status.png",
+      "production/dlc-masks-broken-continuation-20261205/browser/mobile-390-controls.png",
+      "production/dlc-masks-broken-continuation-20261205/browser/mobile-390-frame-0-idle_00.png",
+      "production/dlc-masks-broken-continuation-20261205/browser/mobile-390-frame-6-special_1_00.png",
+      "production/dlc-masks-broken-continuation-20261205/browser/mobile-390-frame-7-special_1_01.png",
+      "production/dlc-masks-broken-continuation-20261205/browser/mobile-390-source-status.png",
+      "production/dlc-masks-broken-continuation-20261205/browser/report.json",
+      "production/dlc-masks-broken-continuation-20261205/browser/required-native-paths.txt",
+      "production/dlc-masks-broken-continuation-20261205/catalogue-preservation.json",
+      "production/dlc-masks-broken-continuation-20261205/native-restoration/additional-runtime-assets.json",
+      "production/dlc-masks-broken-continuation-20261205/native-restoration/masks-native-files.json",
+      "production/dlc-masks-broken-continuation-20261205/native-restoration/pit-runtime-files.json",
+      "production/dlc-masks-broken-continuation-20261205/producer-audit/README.md",
+      "production/dlc-masks-broken-continuation-20261205/producer-audit/audit.json",
+      "production/dlc-masks-broken-continuation-20261205/root-verification.json",
+      "production/dlc-masks-broken-continuation-20261205/verification/after-concurrent-materialization.json",
+      "production/dlc-masks-broken-continuation-20261205/verification/bonus-result.json",
+      "production/dlc-masks-broken-continuation-20261205/verification/bonus-tests.txt",
+      "production/dlc-masks-broken-continuation-20261205/verification/browser-independent-review.json",
+      "production/dlc-masks-broken-continuation-20261205/verification/browser-script-eslint-result.json",
+      "production/dlc-masks-broken-continuation-20261205/verification/browser-script-eslint.txt",
+      "production/dlc-masks-broken-continuation-20261205/verification/lesson-eslint.txt",
+      "production/dlc-masks-broken-continuation-20261205/verification/lesson-result.json",
+      "production/dlc-masks-broken-continuation-20261205/verification/lesson-tests.txt",
+      "production/dlc-masks-broken-continuation-20261205/verification/pit-runtime-generation.json",
+      "production/dlc-masks-broken-continuation-20261205/verification/typescript-input-compatibility.json",
+      "production/dlc-masks-broken-continuation-20261205/verification/typescript-result.json",
+      "production/dlc-masks-broken-continuation-20261205/verification/typescript.txt",
+      "scripts/qa-masks-broken-lesson-20261205.mjs",
+      "tests/pit-masks-broken-lesson.test.mjs"
+    ],
+    "intersectionWithLocalDelta": [],
+    "method": "Compare every parent delta path, blob SHA and mode with stage 0 of the current Git index; also hash any materialized worktree copy. Sparse paths remain tracked in the parent and index. No parent content is replaced."
+  },
+  "browserCompatibility": {
+    "originalReceipt": {
+      "path": "production/dlc-masks-broken-continuation-20261205/browser/report.json",
+      "bytes": 57671,
+      "sha256": "8d6418bfd285ee1f417062802d96fe7b5a4ebfef9f6f71af2417f3bce6d77d0d"
+    },
+    "inputManifest": {
+      "path": "production/dlc-masks-broken-continuation-20261205/browser/bundle-inputs.json",
+      "bytes": 50069,
+      "sha256": "ba0cfce90149e146257e38e8e641eeb5e0705f2b43754241e3abc9a7528db7cb"
+    },
+    "originalPassedScenarios": 10,
+    "inputResults": {
+      "count": 310,
+      "matched": 310,
+      "mismatches": []
+    },
+    "intersectionWithConcurrentDelta": [],
+    "servedNativeResources": {
+      "count": 101,
+      "matched": 101,
+      "mismatches": []
+    },
+    "browserRerun": false,
+    "reason": "All 310 executed source inputs and all 101 resources served in the passing run retain their exact bytes; the concurrent change touches none of them."
+  },
+  "testCompatibility": {
+    "originalReceipt": {
+      "path": "production/dlc-masks-broken-continuation-20261205/verification/lesson-result.json",
+      "bytes": 48988,
+      "sha256": "e354d4b30d81fa431723dfe31e5bff112a283799b56ef16b0aa53f50a61dc779"
+    },
+    "sourceInputs": {
+      "count": 16,
+      "matched": 16,
+      "mismatches": []
+    },
+    "nativeInputs": {
+      "count": 133,
+      "matched": 133,
+      "mismatches": []
+    },
+    "intersectionWithConcurrentDelta": [],
+    "nativeBonusTestFilePreserved": true,
+    "testsRerun": false
+  },
+  "typeScriptCompatibility": {
+    "receipt": {
+      "path": "production/dlc-masks-broken-continuation-20261205/verification/typescript-input-compatibility.json",
+      "bytes": 821,
+      "sha256": "54653995a0c4f6264c13408ae07dc6241c51573006c439da3e6f7a97c6e60acf"
+    },
+    "evidence": {
+      "schema": "yautja.masks.typescript-program-compatibility.v1",
+      "status": "PASS",
+      "baselineCommit": "2a93898daf2e49abcd4a7c38d040a684fa0d3979",
+      "parentCommit": "f3b6b73ba2401e52292886b47b7d22753f33598e",
+      "command": "node --max-old-space-size=6144 node_modules/typescript/bin/tsc --listFilesOnly --pretty false --incremental false",
+      "exitCode": 0,
+      "seconds": 6.985,
+      "listedFiles": 3099,
+      "changedParentPaths": 51,
+      "intersection": [],
+      "rawListSha256": "a9bc9e117a4215eee58f37fdfaa4bccdfa728606afbbc357336b002b8edf23f1",
+      "scope": "Enumerate the current actual TypeScript program without re-running type checking. None of the concurrent parent changes occurs in this program; tsconfig and dependencies are unchanged. The earlier complete TypeScript pass remains applicable to the unchanged program."
+    },
+    "globalTypecheckRerun": false,
+    "configurationAndCoreFiles": [
+      {
+        "path": "tsconfig.json",
+        "baseBlob": "e8c25b526e11e01be89fee23c66ad41c6988db5e",
+        "parentBlob": "e8c25b526e11e01be89fee23c66ad41c6988db5e",
+        "identical": true
+      },
+      {
+        "path": "package.json",
+        "baseBlob": "db3f502ee96b3a0a46a154d5c049f1a432a73ab7",
+        "parentBlob": "db3f502ee96b3a0a46a154d5c049f1a432a73ab7",
+        "identical": true
+      },
+      {
+        "path": "package-lock.json",
+        "baseBlob": "8f8c0d8c4c6baf7004593dec0536d85f03da6f3e",
+        "parentBlob": "8f8c0d8c4c6baf7004593dec0536d85f03da6f3e",
+        "identical": true
+      },
+      {
+        "path": "eslint.config.mjs",
+        "baseBlob": "3673e524f355a53b40589cbce82eed1e35d044d9",
+        "parentBlob": "3673e524f355a53b40589cbce82eed1e35d044d9",
+        "identical": true
+      },
+      {
+        "path": "next.config.ts",
+        "baseBlob": "70cc16c9f95bddd1b5cddaa2de7d661a4c624712",
+        "parentBlob": "70cc16c9f95bddd1b5cddaa2de7d661a4c624712",
+        "identical": true
+      },
+      {
+        "path": "app/game/save.ts",
+        "baseBlob": "c1c24e596cafa93dd5a1024c5f99925dce6c46e5",
+        "parentBlob": "c1c24e596cafa93dd5a1024c5f99925dce6c46e5",
+        "identical": true
+      },
+      {
+        "path": "app/game/types.ts",
+        "baseBlob": "e3295d40ae482cdb6f5263471f8d720ea6f8d7c9",
+        "parentBlob": "e3295d40ae482cdb6f5263471f8d720ea6f8d7c9",
+        "identical": true
+      },
+      {
+        "path": "app/game/systems/pitMasksBrokenPrologue.ts",
+        "baseBlob": "c22510b142d0241f238a9774905246f25eb22798",
+        "parentBlob": "c22510b142d0241f238a9774905246f25eb22798",
+        "identical": true
+      },
+      {
+        "path": "app/game/PitCanvas.tsx",
+        "baseBlob": "2eddaac1f48b4f0d66a4a14813a38621cd2cf240",
+        "parentBlob": "2eddaac1f48b4f0d66a4a14813a38621cd2cf240",
+        "identical": true
+      },
+      {
+        "path": "app/game/PitExperienceV79.tsx",
+        "baseBlob": "402442cd00dc99320857d6cac80e98c832264bbe",
+        "parentBlob": "402442cd00dc99320857d6cac80e98c832264bbe",
+        "identical": true
+      },
+      {
+        "path": "tests/pit-masks-broken-prologue.test.mjs",
+        "baseBlob": "ae0933ccf29700ccddcae89729f45ded49557eae",
+        "parentBlob": "ae0933ccf29700ccddcae89729f45ded49557eae",
+        "identical": true
+      },
+      {
+        "path": "tests/pit-bonus-trial-v1.test.mjs",
+        "baseBlob": "5f6885824024465e951368f36b0df5be029ed5f8",
+        "parentBlob": "5f6885824024465e951368f36b0df5be029ed5f8",
+        "identical": true
+      }
+    ],
+    "unchangedCommitTrees": [
+      {
+        "path": "app",
+        "baseTree": "068d01c282cbc2df35ec578116a23966bd61a0a7",
+        "parentTree": "068d01c282cbc2df35ec578116a23966bd61a0a7",
+        "identical": true
+      },
+      {
+        "path": "content",
+        "baseTree": "93bfb49bd95a085842f101477fef866b241f549e",
+        "parentTree": "93bfb49bd95a085842f101477fef866b241f549e",
+        "identical": true
+      },
+      {
+        "path": "public",
+        "baseTree": "c1bf4c25ea25a9a713d7fdad73b4367a0dc21fca",
+        "parentTree": "c1bf4c25ea25a9a713d7fdad73b4367a0dc21fca",
+        "identical": true
+      },
+      {
+        "path": "art-source",
+        "baseTree": "eb56774995675abcc029fb8ab7505e4c280b3eb3",
+        "parentTree": "eb56774995675abcc029fb8ab7505e4c280b3eb3",
+        "identical": true
+      }
+    ],
+    "interpretation": "The concurrent helper and new film QA/test .mjs files are outside the TypeScript program. The new GitHub workflow is explicitly retained; it is not an application compiler configuration change."
+  },
+  "completeCatalogue": {
+    "method": "Load the actual current registry and codex through the existing SSR helper; compare complete ordered arrays with the published catalogue receipt read from the exact 2a93898d Git object. The full app tree is identical in 2a93898d and f3b6b73, and no gallery input is modified by this lesson delta.",
+    "referenceCommit": "2a93898daf2e49abcd4a7c38d040a684fa0d3979",
+    "referencePath": "production/dlc-reader-continuation-20261205/catalogue/union-verification.json",
+    "arrays": {
+      "assets": {
+        "count": 3169,
+        "sha256": "40c5e9c6617a059cdddaa9a846ab29509c8ae033d71523f608cf29aba1412adf",
+        "entireOrderedArrayPreserved": true
+      },
+      "preferred": {
+        "count": 2785,
+        "sha256": "6682741830c529ba82c76c466eb2ab00a2277fa5b4e3b93e08b4fc8356d35e84",
+        "entireOrderedArrayPreserved": true
+      },
+      "packs": {
+        "count": 80,
+        "sha256": "0d330953c5597288a85d984f27099af75b4ff0b007570d9e4787ee0b21807b5c",
+        "entireOrderedArrayPreserved": true
+      },
+      "codex": {
+        "count": 3169,
+        "sha256": "a6a2dfb7dfabe60e4454cb9430dccd4ac6040304b08d079eb4ef2d96ee75c429",
+        "entireOrderedArrayPreserved": true
+      }
+    },
+    "noSortingOrIdProjection": true
+  },
+  "historicalReceiptsPreserved": [
+    {
+      "path": "production/dlc-masks-broken-continuation-20261205/browser/report.json",
+      "bytes": 57671,
+      "sha256": "8d6418bfd285ee1f417062802d96fe7b5a4ebfef9f6f71af2417f3bce6d77d0d"
+    },
+    {
+      "path": "production/dlc-masks-broken-continuation-20261205/browser/bundle-inputs.json",
+      "bytes": 50069,
+      "sha256": "ba0cfce90149e146257e38e8e641eeb5e0705f2b43754241e3abc9a7528db7cb"
+    },
+    {
+      "path": "production/dlc-masks-broken-continuation-20261205/verification/lesson-result.json",
+      "bytes": 48988,
+      "sha256": "e354d4b30d81fa431723dfe31e5bff112a283799b56ef16b0aa53f50a61dc779"
+    },
+    {
+      "path": "production/dlc-masks-broken-continuation-20261205/verification/bonus-result.json",
+      "bytes": 172,
+      "sha256": "ba3831c57d3603ad9e30fda253e2dd7aad16ea6aa681b29314e7973c0e95bdae"
+    },
+    {
+      "path": "production/dlc-masks-broken-continuation-20261205/verification/typescript-result.json",
+      "bytes": 170,
+      "sha256": "8e3ba42a45139010743af6b7d5523175ac03e09946b479b0e1eff1260c667e26"
+    },
+    {
+      "path": "production/dlc-masks-broken-continuation-20261205/verification/browser-independent-review.json",
+      "bytes": 6886,
+      "sha256": "6ebf77abae5d32de2e9d77e4b5e4bd3f4c89c6c5d17cde8f8eaefa36c80331a8"
+    },
+    {
+      "path": "production/dlc-masks-broken-continuation-20261205/art-audit/runtime-visual-review.json",
+      "bytes": 33267,
+      "sha256": "cd8e521cad0cccfbaf8c1994b633a7289ddf2ed98be6b196366d2827b1af190a"
+    }
+  ],
+  "materializationReceipt": {
+    "path": "production/dlc-masks-broken-continuation-20261205/verification/after-concurrent-materialization.json",
+    "bytes": 79457,
+    "sha256": "a1f249fb6e7eacce9ec627cdda542442adbf60b4812b3a7215f2d5ba1a84ed4f"
+  },
+  "additionalRestoration": {
+    "path": "public/game/sprites/v5/film-plates/kok-warlord.png",
+    "bytes": 1443068,
+    "sha256": "5c9c973184e52fe425c5548ab1e93a0d83a685ba19440449bb3da2b519d92e8d",
+    "sourceCommit": "f3b6b73ba2401e52292886b47b7d22753f33598e",
+    "gitBlob": "281af593842394a5c51761e83d998847406b45aa",
+    "method": "Read exact cached Git blob with GIT_NO_LAZY_FETCH=1; restore original worktree bytes only, without modifying the index.",
+    "matchedPreviouslyServedBytes": true
+  },
+  "scopeLimits": [
+    "This compatibility receipt does not revalidate the concurrent film reader feature or claim a new browser execution on f3b6b73.",
+    "The already passing Silex browser run retains its documented headless visibility boundary and native keyboard success evidence."
+  ],
+  "modificationsByThisAudit": [
+    "production/dlc-masks-broken-continuation-20261205/verification/concurrent-parent-f3b6b73.json"
+  ],
+  "restoredOriginalResourceOnly": "public/game/sprites/v5/film-plates/kok-warlord.png",
+  "gitStageCommitOrRefChangesByThisAgent": false
+}

@@ -1,0 +1,884 @@
+[
+  {
+    "id": "jungle-articulated-arm",
+    "heap": {
+      "usedSize": 32447600,
+      "totalSize": 61100032,
+      "embedderHeapUsedSize": 22087776,
+      "backingStorageSize": 11752189
+    },
+    "dom": {
+      "documents": 1,
+      "nodes": 20012,
+      "jsEventListeners": 3096
+    }
+  },
+  {
+    "id": "jungle-wrist-gauntlet",
+    "heap": {
+      "usedSize": 47306952,
+      "totalSize": 66867200,
+      "embedderHeapUsedSize": 25440760,
+      "backingStorageSize": 11823701
+    },
+    "dom": {
+      "documents": 1,
+      "nodes": 20257,
+      "jsEventListeners": 4672
+    }
+  },
+  {
+    "id": "city-wrist-gauntlet",
+    "heap": {
+      "usedSize": 47543224,
+      "totalSize": 74993664,
+      "embedderHeapUsedSize": 29523800,
+      "backingStorageSize": 11894929
+    },
+    "dom": {
+      "documents": 1,
+      "nodes": 20509,
+      "jsEventListeners": 6250
+    }
+  },
+  {
+    "id": "feral-wrist-shield",
+    "heap": {
+      "usedSize": 66287536,
+      "totalSize": 82595840,
+      "embedderHeapUsedSize": 33199816,
+      "backingStorageSize": 11966537
+    },
+    "dom": {
+      "documents": 1,
+      "nodes": 20743,
+      "jsEventListeners": 8332
+    }
+  },
+  {
+    "id": "city-wrist-blades",
+    "heap": {
+      "usedSize": 65786720,
+      "totalSize": 101208064,
+      "embedderHeapUsedSize": 36970072,
+      "backingStorageSize": 12038091
+    },
+    "dom": {
+      "documents": 1,
+      "nodes": 21035,
+      "jsEventListeners": 9916
+    }
+  },
+  {
+    "id": "lasershot-cyber-claw",
+    "heap": {
+      "usedSize": 68132404,
+      "totalSize": 120868864,
+      "embedderHeapUsedSize": 40817688,
+      "backingStorageSize": 12110706
+    },
+    "dom": {
+      "documents": 1,
+      "nodes": 21449,
+      "jsEventListeners": 11536
+    }
+  },
+  {
+    "id": "anubis-eye-of-ra-phg",
+    "heap": {
+      "usedSize": 91578376,
+      "totalSize": 125063168,
+      "embedderHeapUsedSize": 44299208,
+      "backingStorageSize": 12182967
+    },
+    "dom": {
+      "documents": 1,
+      "nodes": 21742,
+      "jsEventListeners": 13114
+    }
+  },
+  {
+    "id": "exalted-dual-swords-phg",
+    "heap": {
+      "usedSize": 91312460,
+      "totalSize": 131878912,
+      "embedderHeapUsedSize": 48416928,
+      "backingStorageSize": 12255362
+    },
+    "dom": {
+      "documents": 1,
+      "nodes": 22017,
+      "jsEventListeners": 14688
+    }
+  },
+  {
+    "id": "father-yautja-sword-phg",
+    "heap": {
+      "usedSize": 48521648,
+      "totalSize": 121655296,
+      "embedderHeapUsedSize": 19898872,
+      "backingStorageSize": 11740071
+    },
+    "dom": {
+      "documents": 1,
+      "nodes": 20082,
+      "jsEventListeners": 2831
+    }
+  },
+  {
+    "id": "gladiator-trident-phg",
+    "heap": {
+      "usedSize": 47552820,
+      "totalSize": 121655296,
+      "embedderHeapUsedSize": 23610160,
+      "backingStorageSize": 11813448
+    },
+    "dom": {
+      "documents": 1,
+      "nodes": 20395,
+      "jsEventListeners": 4417
+    }
+  },
+  {
+    "id": "jotun-shock-gauntlet-phg",
+    "heap": {
+      "usedSize": 48392524,
+      "totalSize": 122179584,
+      "embedderHeapUsedSize": 27295920,
+      "backingStorageSize": 11886590
+    },
+    "dom": {
+      "documents": 1,
+      "nodes": 20726,
+      "jsEventListeners": 6007
+    }
+  },
+  {
+    "id": "jungle-wrist-blades",
+    "heap": {
+      "usedSize": 71369456,
+      "totalSize": 122179584,
+      "embedderHeapUsedSize": 30761960,
+      "backingStorageSize": 11959868
+    },
+    "dom": {
+      "documents": 1,
+      "nodes": 21018,
+      "jsEventListeners": 7591
+    }
+  },
+  {
+    "id": "witch-scout-drone-phg",
+    "heap": {
+      "usedSize": 71809532,
+      "totalSize": 122179584,
+      "embedderHeapUsedSize": 34626856,
+      "backingStorageSize": 12035331
+    },
+    "dom": {
+      "documents": 1,
+      "nodes": 21370,
+      "jsEventListeners": 9203
+    }
+  },
+  {
+    "id": "city-plasma-caster",
+    "heap": {
+      "usedSize": 70915916,
+      "totalSize": 122966016,
+      "embedderHeapUsedSize": 38353296,
+      "backingStorageSize": 12108874
+    },
+    "dom": {
+      "documents": 1,
+      "nodes": 21648,
+      "jsEventListeners": 10779
+    }
+  },
+  {
+    "id": "clan-leader-tentacle-neca",
+    "heap": {
+      "usedSize": 93904404,
+      "totalSize": 125849600,
+      "embedderHeapUsedSize": 42258832,
+      "backingStorageSize": 12183914
+    },
+    "dom": {
+      "documents": 1,
+      "nodes": 22033,
+      "jsEventListeners": 12392
+    }
+  },
+  {
+    "id": "cleopatra-ancient-disc-phg",
+    "heap": {
+      "usedSize": 94198300,
+      "totalSize": 133189632,
+      "embedderHeapUsedSize": 45716288,
+      "backingStorageSize": 12258025
+    },
+    "dom": {
+      "documents": 1,
+      "nodes": 22289,
+      "jsEventListeners": 13960
+    }
+  },
+  {
+    "id": "lasershot-assault-cannon-neca",
+    "heap": {
+      "usedSize": 94708812,
+      "totalSize": 139743232,
+      "embedderHeapUsedSize": 49470808,
+      "backingStorageSize": 12333327
+    },
+    "dom": {
+      "documents": 1,
+      "nodes": 22602,
+      "jsEventListeners": 15548
+    }
+  },
+  {
+    "id": "war-club-phg",
+    "heap": {
+      "usedSize": 94100608,
+      "totalSize": 146296832,
+      "embedderHeapUsedSize": 53384168,
+      "backingStorageSize": 12408165
+    },
+    "dom": {
+      "documents": 1,
+      "nodes": 22877,
+      "jsEventListeners": 17122
+    }
+  },
+  {
+    "id": "wolf-chain-whip-avpr",
+    "heap": {
+      "usedSize": 117246816,
+      "totalSize": 151015424,
+      "embedderHeapUsedSize": 57083672,
+      "backingStorageSize": 12483651
+    },
+    "dom": {
+      "documents": 1,
+      "nodes": 23235,
+      "jsEventListeners": 18729
+    }
+  },
+  {
+    "id": "wolf-plasma-caster-avpr",
+    "heap": {
+      "usedSize": 117425808,
+      "totalSize": 157831168,
+      "embedderHeapUsedSize": 61295312,
+      "backingStorageSize": 12559125
+    },
+    "dom": {
+      "documents": 1,
+      "nodes": 23539,
+      "jsEventListeners": 20313
+    }
+  },
+  {
+    "id": "wolf-wrist-blades-avpr",
+    "heap": {
+      "usedSize": 41508924,
+      "totalSize": 146821120,
+      "embedderHeapUsedSize": 18393664,
+      "backingStorageSize": 12389597
+    },
+    "dom": {
+      "documents": 1,
+      "nodes": 19924,
+      "jsEventListeners": 2540
+    }
+  },
+  {
+    "id": "wolf-articulated-arm",
+    "heap": {
+      "usedSize": 39452168,
+      "totalSize": 146821120,
+      "embedderHeapUsedSize": 21971488,
+      "backingStorageSize": 11787414
+    },
+    "dom": {
+      "documents": 1,
+      "nodes": 20171,
+      "jsEventListeners": 4122
+    }
+  },
+  {
+    "id": "smart-disc-phg",
+    "heap": {
+      "usedSize": 62402332,
+      "totalSize": 146821120,
+      "embedderHeapUsedSize": 25589080,
+      "backingStorageSize": 11862051
+    },
+    "dom": {
+      "documents": 1,
+      "nodes": 20472,
+      "jsEventListeners": 5708
+    }
+  },
+  {
+    "id": "dek-bow-badlands",
+    "heap": {
+      "usedSize": 63445860,
+      "totalSize": 146821120,
+      "embedderHeapUsedSize": 29385680,
+      "backingStorageSize": 11937214
+    },
+    "dom": {
+      "documents": 1,
+      "nodes": 20821,
+      "jsEventListeners": 7310
+    }
+  },
+  {
+    "id": "dek-combistick-badlands",
+    "heap": {
+      "usedSize": 64034104,
+      "totalSize": 146821120,
+      "embedderHeapUsedSize": 33068960,
+      "backingStorageSize": 12012743
+    },
+    "dom": {
+      "documents": 1,
+      "nodes": 21169,
+      "jsEventListeners": 8906
+    }
+  },
+  {
+    "id": "dek-sword-badlands",
+    "heap": {
+      "usedSize": 64480108,
+      "totalSize": 146821120,
+      "embedderHeapUsedSize": 36524680,
+      "backingStorageSize": 12087580
+    },
+    "dom": {
+      "documents": 1,
+      "nodes": 21417,
+      "jsEventListeners": 10474
+    }
+  },
+  {
+    "id": "feral-wrist-blades",
+    "heap": {
+      "usedSize": 87868716,
+      "totalSize": 146821120,
+      "embedderHeapUsedSize": 40288288,
+      "backingStorageSize": 12162563
+    },
+    "dom": {
+      "documents": 1,
+      "nodes": 21709,
+      "jsEventListeners": 12058
+    }
+  },
+  {
+    "id": "kwei-shield-badlands",
+    "heap": {
+      "usedSize": 88238296,
+      "totalSize": 147083264,
+      "embedderHeapUsedSize": 44010832,
+      "backingStorageSize": 12237564
+    },
+    "dom": {
+      "documents": 1,
+      "nodes": 21971,
+      "jsEventListeners": 13642
+    }
+  },
+  {
+    "id": "samurai-katana-phg",
+    "heap": {
+      "usedSize": 88983952,
+      "totalSize": 147083264,
+      "embedderHeapUsedSize": 47690888,
+      "backingStorageSize": 12312762
+    },
+    "dom": {
+      "documents": 1,
+      "nodes": 22299,
+      "jsEventListeners": 15230
+    }
+  },
+  {
+    "id": "dek-training-wrist-blades",
+    "heap": {
+      "usedSize": 89567036,
+      "totalSize": 147345408,
+      "embedderHeapUsedSize": 51287808,
+      "backingStorageSize": 12387498
+    },
+    "dom": {
+      "documents": 1,
+      "nodes": 22591,
+      "jsEventListeners": 16814
+    }
+  },
+  {
+    "id": "lasershot-wrist-shield-neca",
+    "heap": {
+      "usedSize": 112367784,
+      "totalSize": 150753280,
+      "embedderHeapUsedSize": 54769664,
+      "backingStorageSize": 12462283
+    },
+    "dom": {
+      "documents": 1,
+      "nodes": 22819,
+      "jsEventListeners": 18382
+    }
+  },
+  {
+    "id": "wolf-plasma-pistol-avpr",
+    "heap": {
+      "usedSize": 112441420,
+      "totalSize": 157831168,
+      "embedderHeapUsedSize": 58228984,
+      "backingStorageSize": 12537476
+    },
+    "dom": {
+      "documents": 1,
+      "nodes": 23093,
+      "jsEventListeners": 19954
+    }
+  },
+  {
+    "id": "scar-plasma-caster-avp",
+    "heap": {
+      "usedSize": 112015436,
+      "totalSize": 164384768,
+      "embedderHeapUsedSize": 62052112,
+      "backingStorageSize": 12612802
+    },
+    "dom": {
+      "documents": 1,
+      "nodes": 23397,
+      "jsEventListeners": 21538
+    }
+  },
+  {
+    "id": "celtic-plasma-caster-avp",
+    "heap": {
+      "usedSize": 46096416,
+      "totalSize": 157306880,
+      "embedderHeapUsedSize": 19710656,
+      "backingStorageSize": 12437303
+    },
+    "dom": {
+      "documents": 1,
+      "nodes": 20166,
+      "jsEventListeners": 2568
+    }
+  },
+  {
+    "id": "chopper-plasma-caster-avp",
+    "heap": {
+      "usedSize": 44847060,
+      "totalSize": 157306880,
+      "embedderHeapUsedSize": 23193576,
+      "backingStorageSize": 11796693
+    },
+    "dom": {
+      "documents": 1,
+      "nodes": 20463,
+      "jsEventListeners": 4146
+    }
+  },
+  {
+    "id": "scar-wrist-blades-avp",
+    "heap": {
+      "usedSize": 68717600,
+      "totalSize": 157306880,
+      "embedderHeapUsedSize": 26833056,
+      "backingStorageSize": 11871959
+    },
+    "dom": {
+      "documents": 1,
+      "nodes": 20755,
+      "jsEventListeners": 5730
+    }
+  },
+  {
+    "id": "celtic-wrist-blades-avp",
+    "heap": {
+      "usedSize": 70698700,
+      "totalSize": 157306880,
+      "embedderHeapUsedSize": 30309032,
+      "backingStorageSize": 11947253
+    },
+    "dom": {
+      "documents": 1,
+      "nodes": 21047,
+      "jsEventListeners": 7314
+    }
+  },
+  {
+    "id": "chopper-right-gauntlet-avp",
+    "heap": {
+      "usedSize": 71162648,
+      "totalSize": 157306880,
+      "embedderHeapUsedSize": 34153416,
+      "backingStorageSize": 12022866
+    },
+    "dom": {
+      "documents": 1,
+      "nodes": 21366,
+      "jsEventListeners": 8904
+    }
+  },
+  {
+    "id": "scar-articulated-arm-avp",
+    "heap": {
+      "usedSize": 71603136,
+      "totalSize": 157306880,
+      "embedderHeapUsedSize": 37726200,
+      "backingStorageSize": 12098191
+    },
+    "dom": {
+      "documents": 1,
+      "nodes": 21613,
+      "jsEventListeners": 10486
+    }
+  },
+  {
+    "id": "celtic-articulated-arm-avp",
+    "heap": {
+      "usedSize": 72139172,
+      "totalSize": 157306880,
+      "embedderHeapUsedSize": 41207576,
+      "backingStorageSize": 12173370
+    },
+    "dom": {
+      "documents": 1,
+      "nodes": 21851,
+      "jsEventListeners": 12060
+    }
+  },
+  {
+    "id": "chopper-articulated-arm-avp",
+    "heap": {
+      "usedSize": 95372552,
+      "totalSize": 157306880,
+      "embedderHeapUsedSize": 44615688,
+      "backingStorageSize": 12248581
+    },
+    "dom": {
+      "documents": 1,
+      "nodes": 22089,
+      "jsEventListeners": 13634
+    }
+  },
+  {
+    "id": "viper-wrist-gauntlet-right-neca",
+    "heap": {
+      "usedSize": 95927664,
+      "totalSize": 157306880,
+      "embedderHeapUsedSize": 48484680,
+      "backingStorageSize": 12324125
+    },
+    "dom": {
+      "documents": 1,
+      "nodes": 22389,
+      "jsEventListeners": 15218
+    }
+  },
+  {
+    "id": "viper-wrist-gauntlet-left-neca",
+    "heap": {
+      "usedSize": 96532752,
+      "totalSize": 157831168,
+      "embedderHeapUsedSize": 52069496,
+      "backingStorageSize": 12399544
+    },
+    "dom": {
+      "documents": 1,
+      "nodes": 22689,
+      "jsEventListeners": 16802
+    }
+  },
+  {
+    "id": "ahab-wrist-blades-three-neca",
+    "heap": {
+      "usedSize": 97170736,
+      "totalSize": 157831168,
+      "embedderHeapUsedSize": 55754712,
+      "backingStorageSize": 12475055
+    },
+    "dom": {
+      "documents": 1,
+      "nodes": 23012,
+      "jsEventListeners": 18396
+    }
+  },
+  {
+    "id": "falconer-drone",
+    "heap": {
+      "usedSize": 120234136,
+      "totalSize": 158617600,
+      "embedderHeapUsedSize": 59284424,
+      "backingStorageSize": 12550284
+    },
+    "dom": {
+      "documents": 1,
+      "nodes": 23277,
+      "jsEventListeners": 19970
+    }
+  },
+  {
+    "id": "wolf-combistick-avpr",
+    "heap": {
+      "usedSize": 121283108,
+      "totalSize": 165433344,
+      "embedderHeapUsedSize": 63474648,
+      "backingStorageSize": 12627970
+    },
+    "dom": {
+      "documents": 1,
+      "nodes": 23701,
+      "jsEventListeners": 21590
+    }
+  },
+  {
+    "id": "wolf-shuriken-avpr",
+    "heap": {
+      "usedSize": 122066184,
+      "totalSize": 172249088,
+      "embedderHeapUsedSize": 68004648,
+      "backingStorageSize": 12707242
+    },
+    "dom": {
+      "documents": 1,
+      "nodes": 24181,
+      "jsEventListeners": 23234
+    }
+  },
+  {
+    "id": "armored-lost-sword-neca",
+    "heap": {
+      "usedSize": 49879872,
+      "totalSize": 167530496,
+      "embedderHeapUsedSize": 20309560,
+      "backingStorageSize": 12523336
+    },
+    "dom": {
+      "documents": 1,
+      "nodes": 20238,
+      "jsEventListeners": 2814
+    }
+  },
+  {
+    "id": "scout-long-range-blaster-neca",
+    "heap": {
+      "usedSize": 47462644,
+      "totalSize": 167792640,
+      "embedderHeapUsedSize": 23819640,
+      "backingStorageSize": 11853929
+    },
+    "dom": {
+      "documents": 1,
+      "nodes": 20571,
+      "jsEventListeners": 4400
+    }
+  },
+  {
+    "id": "blade-fighter-wing-gun-a-neca",
+    "heap": {
+      "usedSize": 70920760,
+      "totalSize": 167792640,
+      "embedderHeapUsedSize": 27348936,
+      "backingStorageSize": 11930325
+    },
+    "dom": {
+      "documents": 1,
+      "nodes": 20882,
+      "jsEventListeners": 5978
+    }
+  },
+  {
+    "id": "renegade-battle-blade-neca",
+    "heap": {
+      "usedSize": 70720816,
+      "totalSize": 167792640,
+      "embedderHeapUsedSize": 30940488,
+      "backingStorageSize": 12006675
+    },
+    "dom": {
+      "documents": 1,
+      "nodes": 21195,
+      "jsEventListeners": 7564
+    }
+  },
+  {
+    "id": "renegade-rifle-neca",
+    "heap": {
+      "usedSize": 71273680,
+      "totalSize": 167792640,
+      "embedderHeapUsedSize": 34615232,
+      "backingStorageSize": 12082755
+    },
+    "dom": {
+      "documents": 1,
+      "nodes": 21509,
+      "jsEventListeners": 9144
+    }
+  },
+  {
+    "id": "golden-angel-smart-disc-neca",
+    "heap": {
+      "usedSize": 71877132,
+      "totalSize": 167792640,
+      "embedderHeapUsedSize": 38307304,
+      "backingStorageSize": 12159067
+    },
+    "dom": {
+      "documents": 1,
+      "nodes": 21792,
+      "jsEventListeners": 10718
+    }
+  },
+  {
+    "id": "feral-combistick-collapsed",
+    "heap": {
+      "usedSize": 95387048,
+      "totalSize": 167792640,
+      "embedderHeapUsedSize": 42867584,
+      "backingStorageSize": 12235393
+    },
+    "dom": {
+      "documents": 1,
+      "nodes": 22090,
+      "jsEventListeners": 12296
+    }
+  },
+  {
+    "id": "golden-angel-sword-r2",
+    "heap": {
+      "usedSize": 95433712,
+      "totalSize": 167792640,
+      "embedderHeapUsedSize": 46862392,
+      "backingStorageSize": 12311387
+    },
+    "dom": {
+      "documents": 1,
+      "nodes": 22360,
+      "jsEventListeners": 13874
+    }
+  },
+  {
+    "id": "feral-spear-gun-neca-r2",
+    "heap": {
+      "usedSize": 95982368,
+      "totalSize": 167792640,
+      "embedderHeapUsedSize": 50711120,
+      "backingStorageSize": 12388307
+    },
+    "dom": {
+      "documents": 1,
+      "nodes": 22693,
+      "jsEventListeners": 15460
+    }
+  },
+  {
+    "id": "jungle-plasmacaster-barrel",
+    "heap": {
+      "usedSize": 96816328,
+      "totalSize": 167792640,
+      "embedderHeapUsedSize": 54634368,
+      "backingStorageSize": 12464666
+    },
+    "dom": {
+      "documents": 1,
+      "nodes": 22974,
+      "jsEventListeners": 17042
+    }
+  },
+  {
+    "id": "city-combistick-extended",
+    "heap": {
+      "usedSize": 120756132,
+      "totalSize": 167792640,
+      "embedderHeapUsedSize": 58827672,
+      "backingStorageSize": 12541624
+    },
+    "dom": {
+      "documents": 1,
+      "nodes": 23311,
+      "jsEventListeners": 18632
+    }
+  },
+  {
+    "id": "city-combistick-collapsed",
+    "heap": {
+      "usedSize": 120360444,
+      "totalSize": 167792640,
+      "embedderHeapUsedSize": 62635640,
+      "backingStorageSize": 12617606
+    },
+    "dom": {
+      "documents": 1,
+      "nodes": 23629,
+      "jsEventListeners": 20215
+    }
+  },
+  {
+    "id": "city-smart-disc-front",
+    "heap": {
+      "usedSize": 120502800,
+      "totalSize": 167792640,
+      "embedderHeapUsedSize": 66298016,
+      "backingStorageSize": 12693839
+    },
+    "dom": {
+      "documents": 1,
+      "nodes": 23885,
+      "jsEventListeners": 21783
+    }
+  },
+  {
+    "id": "feral-gauntlet-neca",
+    "heap": {
+      "usedSize": 31592648,
+      "totalSize": 170414080,
+      "embedderHeapUsedSize": 17706192,
+      "backingStorageSize": 12486331
+    },
+    "dom": {
+      "documents": 1,
+      "nodes": 20192,
+      "jsEventListeners": 1505
+    }
+  },
+  {
+    "id": "assassin-wrist-cannon-neca",
+    "heap": {
+      "usedSize": 55498032,
+      "totalSize": 170414080,
+      "embedderHeapUsedSize": 21316456,
+      "backingStorageSize": 11816624
+    },
+    "dom": {
+      "documents": 1,
+      "nodes": 20483,
+      "jsEventListeners": 3083
+    }
+  },
+  {
+    "id": "warrior-flail-neca-r2",
+    "heap": {
+      "usedSize": 54753560,
+      "totalSize": 170414080,
+      "embedderHeapUsedSize": 25571848,
+      "backingStorageSize": 11893804
+    },
+    "dom": {
+      "documents": 1,
+      "nodes": 20815,
+      "jsEventListeners": 4675
+    }
+  }
+]

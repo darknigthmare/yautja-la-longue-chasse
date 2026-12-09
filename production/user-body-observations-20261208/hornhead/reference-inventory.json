@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "references": [
+    {
+      "reference_id": "observations-hornhead/reference",
+      "filename": "hornhead-neca-reference.webp",
+      "quality": "Photographies de la figurine NECA et images antérieures du jeu comparées. Adaptation dessinée, pas scan 1:1.",
+      "sourceUrls": [
+        "https://avp.fandom.com/wiki/Hornhead",
+        "https://store.necaonline.com/blogs/news/shipping-this-week-predator-series-18-aliens-ultimate-warriors-chucky-body-knocker-and-ultimate-chucky-restock-1",
+        "https://www.toyark.com/wp-content/uploads/2017/06/NECA-Series-18-Predator-Figures-015.jpg",
+        "https://i5.walmartimages.com/asr/36c4dc31-9eff-4836-86c8-75ce80c9c012_3.2fb33ab2a23a15308294e8dd6d4b5cb2.jpeg"
+      ],
+      "subjects": [
+        {
+          "id": "observations-hornhead",
+          "label": "Hornhead · Life & Death / NECA Series 18",
+          "visible_details": [
+            "crâne allongé à couronne de nodules et deux bases frontales de cornes observés sur la figurine NECA",
+            "peau ocre brune mouchetée et mandibules ivoire propres à cette adaptation",
+            "masque amovible, dreads annelées et armure argent à creux bleutés"
+          ],
+          "hidden_or_cropped": [
+            "peau sous les pièces d’armure et sous le filet",
+            "arrière du crâne, racines des dreads, dos et attaches non visibles",
+            "surfaces articulaires et orientation neutre des membres"
+          ]
+        }
+      ]
+    }
+  ]
+}

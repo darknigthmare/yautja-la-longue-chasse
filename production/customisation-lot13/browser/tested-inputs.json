@@ -1,0 +1,40 @@
+{
+  "date": "2026-12-05",
+  "command": [
+    "node",
+    "scripts/qa-customisation-arsenal-lot13.mjs"
+  ],
+  "environment": {
+    "LOT13_BROWSER_PROVIDER": "/tmp/yautja-lot13-browser-tools/node_modules/@sparticuz/chromium"
+  },
+  "externalBrowserPackage": "@sparticuz/chromium@141.0.0",
+  "projectDependencyChanges": false,
+  "exitCode": 0,
+  "durationMs": 70745.285,
+  "inputsStable": true,
+  "changedInputs": [],
+  "inputSha256": {
+    "tests/browser/customisation-arsenal-lot13.fixture.tsx": "a7e1bc49af6038487c0db81a7b86f723d7d2ad4322ec4d319e0d0b6d2c5bbcb0",
+    "scripts/qa-customisation-arsenal-lot13.mjs": "9d4cfad7d1ac11bcfea546318220d83fa756f0144a52dd41106d5204ff03aefe",
+    "package-lock.json": "46cee2f3e51c7258b618a6668228cf907d9a2df9c5febe82227f61cdc7bd46d9",
+    "app/game/HunterLookBasics.tsx": "9f7607e689db12ea86cd358d260d4d8b5b8b199f377a831e9a94549df0a01510",
+    "app/game/HunterPieceForgeV146.tsx": "0a31f0f052a75dc629592f2d18a1cf4ba4641cf02540901d950864e0a51b5e0c",
+    "app/game/HunterAssembliesForgeV188.tsx": "6d74a4e60e3ec8bcbd9398bb2dbcf89fbafe76987d01d7232fb46242d55fbbcf",
+    "app/game/ProducedArsenalSection.tsx": "7c4144cd25f60f14c6473e03dd87a18dd73d41112c06f39a302a66255a69dd53",
+    "app/game/ProducedBodyStudy.tsx": "2e3902dab07c4c9b32964f84ba03de829e41524e7f974d1b25412f0c426c8612",
+    "app/game/HunterRigPreview.tsx": "c2dfd2d659e3c3b401a94624e43f139f5b7a4697103b81b459e064310357fe6b",
+    "app/game/hunterAppearanceControlsV178.ts": "66e09194beaf709bd7bbaec43e022df31b51d4c234b2d9f8e2fa66b9b56d7268",
+    "app/game/hunterLookAppearance.ts": "2c33b89697d63772591ca2e797cbbb275f61b2f90dd88275a4ffad9ffcf96277",
+    "app/game/hunterAssembliesV188.ts": "73dd47824c63a770e63034851f6ea4791171b2a813c2b813ca118ac90ca24e62",
+    "app/game/producedArsenal.ts": "3948fcd3a4e9a4329f8b67066c2518546681a93dd2e5802eb5ad9f27fb95ebc2",
+    "app/game/producedBodyStudies.ts": "d16d2024f21e67ee394551e11d028f52d3488321df2418508aa1b563a51e4b96",
+    "app/game/save.ts": "f0c9c62da005cbebd442bc5e2ab66afd1df6ded6ee34ad1e865e203c6c731bf7",
+    "app/game/data/producedArsenal.json": "41163db541b945afd9ef40755899b57c7f59d75b0ceaa8f4807caead6d06f738",
+    "app/game/data/producedBodyStudies.json": "98583eba34f0ebb345e4d4b6cc448273e268eb4f07931076640dff6b0fe7344a",
+    "public/assets/produced-bodies/classic-balanced-alpha-equipped-front-lot13.png": "e620d169ecc70f2ef4c51294d2fd2b6b669c08f3391bc1b035d138063487fb3a",
+    "public/assets/produced-arsenal/viking-battle-axe-phg.png": "1fa144ae51363f4071764bfcbd76daa43bdb00e5f15974ab15a2c4835d275778",
+    "public/assets/produced-arsenal/valkyrie-norse-hammer-phg.png": "84aecfb905002b10fb653b8107f0b928b9d523e2b338973f3d1b7ef22ce64941"
+  },
+  "log": "production/customisation-lot13/browser/run.log",
+  "logSha256": "1eef7b1326d8f1e5d1fb810d71d43cf3ec5529c2d10382c7e343a0f155b22294"
+}

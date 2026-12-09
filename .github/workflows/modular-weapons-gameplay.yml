@@ -1,0 +1,391 @@
+name: Modular weapons gameplay and persistence
+
+on:
+  pull_request:
+    paths:
+      - 'app/game/HuntCanvas.tsx'
+      - 'app/game/GameClient.tsx'
+      - 'app/game/IslesModeV1.tsx'
+      - 'app/game/isles/islesFrameSchedulerV277.ts'
+      - 'scripts/qa-isles-continuation-v277.mjs'
+      - 'scripts/qa-isles-multiclient-v272.mjs'
+      - 'scripts/qa-isles-vocal-v272.mjs'
+      - 'scripts/qa-isles-runtime-observer-v272.mjs'
+      - 'scripts/qa-isles-runtime-observer-v277.test.mjs'
+      - 'scripts/qa-isles-v273-render-profile-instrument.mjs'
+      - 'tests/fixtures/isles-native-assets-v277.json'
+      - 'app/game/HuntFieldAudioContextV275.tsx'
+      - 'app/game/components/HuntMimicryControlsV275*'
+      - 'app/game/systems/mimicry*'
+      - 'app/game/systems/motionDetectorV275.ts'
+      - 'app/game/systems/huntDeviceRecoveryV276.ts'
+      - 'app/game/systems/huntWeaponEffectsV276.ts'
+      - 'app/game/systems/phgWeaponBurnV275.ts'
+      - 'app/game/systems/adultHydraSprite.ts'
+      - 'tests/*v275.test.mjs'
+      - 'tests/*v276.test.mjs'
+      - 'tests/*v277.test.mjs'
+      - 'tests/helpers/mimicry-native-writer-v276.mjs'
+      - 'tests/game-client-ship-flow.test.mjs'
+      - 'scripts/test-phg-continuation-v276.mjs'
+      - 'scripts/qa-hunt-mimicry-management-v276.mjs'
+      - 'scripts/qa-hunt-weapon-effects-v276.mjs'
+      - 'tests/browser/hunt-mimicry-management-v276.fixture.jsx'
+      - 'tests/fixtures/phg-native-assets-v276.json'
+      - 'app/game/*Scout*'
+      - 'app/game/*Support*'
+      - 'app/game/*Hound*'
+      - 'app/game/*hound*'
+      - 'app/game/*Gadget*'
+      - 'app/game/systems/*Scout*'
+      - 'app/game/systems/*Support*'
+      - 'app/game/systems/*Hound*'
+      - 'app/game/systems/*hound*'
+      - 'app/game/systems/*Gadget*'
+      - 'app/game/systems/activeHuntSave.ts'
+      - 'app/game/data/huntSupport*.json'
+      - 'app/game/data/residentHound*.json'
+      - 'app/game/data/companionCatalogue*.json'
+      - 'public/assets/hunt-support-v1/**'
+      - 'public/game/sprites/v58/pit/falconer/**'
+      - 'tests/hunt-scout-*.test.mjs'
+      - 'tests/hunt-support-native-*.test.mjs'
+      - 'tests/hunt-hound-*.test.mjs'
+      - 'tests/hound-*.test.mjs'
+      - 'tests/hunting-hounds-*.test.mjs'
+      - 'tests/hunt-field-gadget*.test.mjs'
+      - 'tests/field-gadgets-*.test.mjs'
+      - 'app/game/HunterRigPreview.tsx'
+      - 'app/game/ModularWeaponInspector.tsx'
+      - 'app/game/ProducedArsenalSection.tsx'
+      - 'app/game/WeaponModelGameplayDetails.tsx'
+      - 'app/game/modularWeapons.ts'
+      - 'app/game/modularWeaponInspection.ts'
+      - 'app/game/systems/modularWeaponMeleePose.ts'
+      - 'app/game/systems/modularWeaponActionPreview.ts'
+      - 'app/game/producedArsenal.ts'
+      - 'app/game/data.ts'
+      - 'app/game/types.ts'
+      - 'app/game/save.ts'
+      - 'app/game/hunterRig.ts'
+      - 'app/game/systems/weaponModelGameplay.ts'
+      - 'app/game/systems/platformCollision.ts'
+      - 'app/game/systems/laserMineNetwork.ts'
+      - 'app/game/laserMineRendering.ts'
+      - 'app/game/systems/huntSystems.ts'
+      - 'app/game/systems/huntMeleeCombat.ts'
+      - 'app/game/systems/huntPlasmaTargeting.ts'
+      - 'app/game/systems/arsenal.ts'
+      - 'app/game/data/producedArsenal.json'
+      - 'app/game/data/modularWeaponKits.json'
+      - 'public/assets/produced-arsenal/**'
+      - 'app/game/ProducedArsenalSection.module.css'
+      - 'scripts/build-produced-arsenal-previews.mjs'
+      - 'scripts/export-modular-weapons.mjs'
+      - 'scripts/qa-modular-weapons.mjs'
+      - 'public/assets/modular-weapons/**'
+      - 'production/modular-weapons-20261207/**'
+      - 'tests/weapon-model-*.test.mjs'
+      - 'tests/produced-arsenal-aim.test.mjs'
+      - 'tests/produced-arsenal.test.mjs'
+      - 'tests/produced-arsenal-render.test.mjs'
+      - 'tests/produced-arsenal-hunt-runtime.test.mjs'
+      - 'tests/produced-arsenal-save.test.mjs'
+      - 'tests/produced-arsenal-wrist-side.test.mjs'
+      - 'tests/hunt-melee-combat.test.mjs'
+      - 'tests/platform-collision.test.mjs'
+      - 'tests/modular-weapons.test.mjs'
+      - 'tests/modular-weapon-inspection.test.mjs'
+      - 'tests/modular-weapon-catalogue-reuse.test.mjs'
+      - 'tests/modular-weapon-melee-pose.test.mjs'
+      - 'tests/modular-weapon-melee-render.test.mjs'
+      - 'tests/modular-weapon-action-preview.test.mjs'
+      - 'package.json'
+      - 'package-lock.json'
+      - '.github/workflows/modular-weapons-gameplay.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  weapon-runtime:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+      NODE_OPTIONS: '--max-old-space-size=4096'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/*/
+            /app/
+            /tests/
+            /scripts/build-produced-arsenal-previews.mjs
+            /scripts/build-modular-weapons.mjs
+            /scripts/build-produced-arsenal-manifest.py
+            /scripts/export-modular-weapons.mjs
+            /scripts/qa-modular-weapons.mjs
+            /scripts/test-phg-continuation-v276.mjs
+            /scripts/qa-hunt-weapon-effects-v276.mjs
+            /scripts/build-audio-manifest.mjs
+            /types/
+            /docs/**/*.md
+            /docs/**/*.json
+            /content/**/*.json
+            /public/**/*.json
+            /public/assets/hunt-support-v1/
+            /public/game/sprites/v58/pit/falconer/
+            /public/assets/produced-arsenal/
+            /public/assets/modular-weapons/
+            /public/audio/sfx/mimicry-congo-releve/
+            /public/audio/sfx/mimicry-congo-pirogue/
+            /public/audio/sfx/mimicry-congo-guetteur/
+            /production/modular-weapons-20261207/
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Install repository locked dependencies
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Verify native catalogue previews
+        run: node scripts/build-produced-arsenal-previews.mjs --check
+      - name: Lint the PHG continuation and campaign integration
+        run: >-
+          node node_modules/eslint/bin/eslint.js
+          app/game/HuntCanvas.tsx app/game/GameClient.tsx
+          app/game/HuntFieldAudioContextV275.tsx
+          app/game/systems/huntWeaponEffectsV276.ts
+          app/game/systems/mimicrySaveReferencesV276.ts
+          app/game/systems/adultHydraSprite.ts app/game/save.ts app/game/types.ts
+          scripts/qa-hunt-weapon-effects-v276.mjs scripts/test-phg-continuation-v276.mjs
+          tests/hunt-weapon-effects-native-v276.test.mjs tests/hunt-weapon-effects-v276.test.mjs
+          app/game/systems/mimicryPreviewV277.ts app/game/components/HuntMimicryControlsV275.tsx
+          app/game/isles/islesFrameSchedulerV277.ts app/game/IslesModeV1.tsx
+          tests/mimicry-preview-v277.test.mjs tests/phg-disc-recovery-native-v277.test.mjs
+          --max-warnings=0
+      - name: Check the combat and arsenal UI dependency graphs in separate processes
+        run: |
+          for target in hunt ui; do
+          YAUTJA_TYPECHECK_TARGET="$target" node --input-type=module <<'NODE'
+          import ts from 'typescript';
+          const config = ts.readConfigFile('tsconfig.json', ts.sys.readFile);
+          if (config.error) throw new Error(ts.flattenDiagnosticMessageText(config.error.messageText, '\n'));
+          const parsed = ts.parseJsonConfigFileContent(config.config, ts.sys, process.cwd());
+          const roots = ['node_modules/next/types/global.d.ts', ...(process.env.YAUTJA_TYPECHECK_TARGET === 'hunt'
+            ? ['app/game/HuntCanvas.tsx']
+            : ['app/game/HunterRigPreview.tsx', 'app/game/ModularWeaponInspector.tsx', 'app/game/ProducedArsenalSection.tsx'])];
+          const program = ts.createProgram(roots, {...parsed.options, noEmit: true, incremental: false});
+          const diagnostics = ts.getPreEmitDiagnostics(program);
+          console.log(ts.formatDiagnosticsWithColorAndContext(diagnostics, {
+            getCanonicalFileName: value => value, getCurrentDirectory: () => process.cwd(), getNewLine: () => '\n',
+          }));
+          if (diagnostics.length) process.exitCode = 1;
+          NODE
+          done
+      - name: Exercise model mechanics, native combat, checkpoints, rendering and ownership
+        run: >-
+          node --test --test-reporter=spec --test-concurrency=1
+          tests/weapon-model-gameplay.test.mjs
+          tests/weapon-model-checkpoint.test.mjs
+          tests/weapon-model-laser-mine.test.mjs
+          tests/weapon-model-world-collision.test.mjs
+          tests/weapon-model-recovery-physics.test.mjs
+          tests/weapon-model-reaction-physics.test.mjs
+          tests/produced-arsenal-hunt-runtime.test.mjs
+          tests/produced-arsenal-aim.test.mjs
+          tests/produced-arsenal.test.mjs
+          tests/produced-arsenal-render.test.mjs
+          tests/produced-arsenal-save.test.mjs
+          tests/produced-arsenal-wrist-side.test.mjs
+          tests/hunt-melee-combat.test.mjs
+          tests/platform-collision.test.mjs
+          tests/modular-weapons.test.mjs
+          tests/modular-weapon-inspection.test.mjs
+          tests/modular-weapon-catalogue-reuse.test.mjs
+          tests/modular-weapon-melee-pose.test.mjs
+          tests/modular-weapon-melee-render.test.mjs
+          tests/modular-weapon-action-preview.test.mjs
+      - name: Exercise scout orders, hound tracking and motion, field gadgets and native support saves
+        run: >-
+          node --test --test-reporter=spec --test-concurrency=1
+          tests/hunt-hound-motion-v4.test.mjs
+          tests/hunt-hound-art-v1.test.mjs
+          tests/hound-tracking-v4.test.mjs
+          tests/hunting-hounds-v147.test.mjs
+          tests/hound-leash-v1.test.mjs
+          tests/hunt-scout-target-v4.test.mjs
+          tests/hunt-scout-orders-v4.test.mjs
+          tests/hunt-scout-v1.test.mjs
+          tests/hunt-scout-view-v1.test.mjs
+          tests/hunt-support-native-v4.test.mjs
+          tests/hunt-support-native-v1.test.mjs
+          tests/hunt-field-gadgets-native-v1.test.mjs
+          tests/hunt-field-gadget-bridge-v1.test.mjs
+          tests/field-gadgets-v1.test.mjs
+      - name: Exercise PHG mimicry devices, durable programmes, thermal payloads and campaign writes
+        run: node scripts/test-phg-continuation-v276.mjs
+      - name: Exercise long-frame scheduling and cancellation without changing network budgets
+        run: node --test --test-reporter=spec tests/isles-frame-scheduler-v277.test.mjs
+      - name: Verify the generated gameplay register matches production code
+        run: |
+          node production/modular-weapons-20261207/gameplay/export-profiles.mjs
+          git diff --exit-code -- production/modular-weapons-20261207/gameplay/profiles.json production/modular-weapons-20261207/gameplay/model-register.md
+      - name: Build the portable native arsenal package
+        run: node scripts/export-modular-weapons.mjs "$RUNNER_TEMP/yautja-arsenal-native-kits"
+      - name: Attach the portable package to this validated run
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: yautja-arsenal-native-kits
+          path: ${{ runner.temp }}/yautja-arsenal-native-kits
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 30
+
+
+  phg-native-ui:
+    name: PHG device programming and recovery in native HuntCanvas
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+      NODE_OPTIONS: '--max-old-space-size=4096'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/*/
+            /app/
+            /tests/
+            /types/
+            /scripts/qa-hunt-mimicry-management-v276.mjs
+            /scripts/qa-hunt-weapon-effects-v276.mjs
+            /scripts/game-build-identity.ts
+            /desktop/
+            /content/
+            /docs/**/*.md
+            /docs/**/*.json
+            /public/**/*.json
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Materialize only the observed native fixture assets
+        run: |
+          node --input-type=module <<'NODE'
+          import {readFileSync} from 'node:fs';
+          import {execFileSync} from 'node:child_process';
+          const {assets} = JSON.parse(readFileSync('tests/fixtures/phg-native-assets-v276.json','utf8'));
+          if (!Array.isArray(assets) || !assets.every(path => /^\/(game|assets|audio|sprites)\//.test(path) && !path.includes('..') && !path.includes('\\')))
+            throw new Error('Invalid bounded native asset list');
+          execFileSync('git',['sparse-checkout','add','--stdin'],{input:assets.map(path=>'/public'+path).join('\n')+'\n',stdio:['pipe','inherit','inherit']});
+          NODE
+      - name: Install locked dependencies and browser
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          node node_modules/playwright-core/cli.js install --with-deps chromium
+          node --input-type=module <<'NODE'
+          import {appendFileSync} from 'node:fs';
+          import {chromium} from 'playwright-core';
+          appendFileSync(process.env.GITHUB_ENV,'CHROMIUM_PATH='+chromium.executablePath()+'\n');
+          NODE
+      - name: Exercise campaign programming and local device management
+        env:
+          QA_MIMICRY_V276_OUT: ${{ runner.temp }}/phg-native-ui-v277
+        run: node scripts/qa-hunt-mimicry-management-v276.mjs
+      - name: Check real Canvas pixels in every vision
+        run: node scripts/qa-hunt-weapon-effects-v276.mjs
+      - name: Preserve native browser reports and screenshots
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: phg-native-ui-v277
+          path: |
+            ${{ runner.temp }}/phg-native-ui-v277/
+            production/phg-mimicry-arsenal-20261209/v276/weapon-effects/
+          if-no-files-found: warn
+          retention-days: 30
+
+  isles-network-v277:
+    name: The Isles V277 native ${{ matrix.scenario }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        scenario: [receiver, multiclient]
+    env:
+      ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+      NODE_OPTIONS: '--max-old-space-size=4096'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/*/
+            /app/
+            /tests/
+            /scripts/
+            /types/
+            /docs/**/*.md
+            /docs/**/*.json
+            /content/**/*.json
+            /public/**/*.json
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Materialize the exact native Isles assets
+        run: |
+          node --input-type=module <<'NODE'
+          import {readFileSync} from 'node:fs';
+          import {execFileSync} from 'node:child_process';
+          const {assets} = JSON.parse(readFileSync('tests/fixtures/isles-native-assets-v277.json', 'utf8'));
+          if (!Array.isArray(assets) || !assets.every(path => /^\/(game|assets|audio|sprites)\//.test(path) && !path.includes('..') && !path.includes('\\')))
+            throw new Error('Invalid bounded Isles asset list');
+          execFileSync('git', ['sparse-checkout', 'add', '--stdin'], {input: assets.map(path => '/public' + path).join('\n') + '\n', stdio: ['pipe', 'inherit', 'inherit']});
+          NODE
+      - name: Install locked dependencies and browser
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          node node_modules/playwright-core/cli.js install --with-deps chromium
+          node --input-type=module <<'NODE'
+          import {appendFileSync} from 'node:fs';
+          import {chromium} from 'playwright-core';
+          const executable = chromium.executablePath();
+          appendFileSync(process.env.GITHUB_ENV, 'CHROMIUM_PATH=' + executable + '\nCHROMIUM_EXECUTABLE_PATH=' + executable + '\n');
+          NODE
+      - name: Verify the native probes remain additive
+        run: >-
+          node --test scripts/qa-isles-v273-render-profile.test.mjs
+          scripts/qa-isles-three-cost-v274.test.mjs
+          scripts/qa-isles-runtime-observer-v277.test.mjs
+      - name: Exercise the unchanged voice, pose and biomask freshness gates
+        env:
+          ISLES_CONTINUATION_REPORT_DIR: ${{ runner.temp }}/isles-v277-${{ matrix.scenario }}
+        run: node scripts/qa-isles-continuation-v277.mjs --case=${{ matrix.scenario }}
+      - name: Preserve native reports, screenshots and failure evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: isles-v277-${{ matrix.scenario }}
+          path: ${{ runner.temp }}/isles-v277-${{ matrix.scenario }}/
+          if-no-files-found: warn
+          retention-days: 30

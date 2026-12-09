@@ -1,0 +1,41 @@
+✔ PHG, City and Ancient discs deposit a harmless physical weapon when a wall blocks their return (271.541106ms)
+✔ the final return segment must clear solid walls and protective covers before a disc can be caught (21.517276ms)
+✖ return grace only lets a disc leave its last cover face, never turn back through that cover (34.565321ms)
+✔ a return whose lifetime expires deposits at its last reachable point instead of completing a coarse catch (4.781383ms)
+✔ the final return segment can strike an actual mimicry device without remotely refunding the disc (6.013264ms)
+✔ a downward outbound disc meets the world floor and can still return on an unobstructed route (13.152402ms)
+✔ a dropped disc cannot be collected through a thin wall even when pickup and actor rectangles overlap (5.179883ms)
+✔ deposited Smart Discs survive native checkpoint resume, pause and retry with exactly one owned copy (33.852425ms)
+✔ the separate cabled grappling hook retains its historical blocked-return safety recovery (10.24073ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 8
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5422.494675
+
+✖ failing tests:
+
+test at tests/phg-disc-recovery-native-v277.test.mjs:108:1
+✖ return grace only lets a disc leave its last cover face, never turn back through that cover (34.565321ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  0 !== 1
+  
+      at TestContext.<anonymous> (file:///tmp/yautja-phg-v277-20261209/tests/phg-disc-recovery-native-v277.test.mjs:120:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

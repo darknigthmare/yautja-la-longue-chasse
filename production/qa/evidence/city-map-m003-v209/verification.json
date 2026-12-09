@@ -1,0 +1,278 @@
+{
+  "scenarios": [
+    {
+      "width": 136,
+      "step": 0,
+      "level": "surface",
+      "description": "Plan de la cité : 1 quartier visité sur 14. Position : Cité haute.",
+      "height": 68,
+      "markers": [],
+      "viewportWidth": 390,
+      "viewportHeight": 844
+    },
+    {
+      "width": 136,
+      "step": 1,
+      "level": "surface",
+      "description": "Plan de la cité : 1 quartier visité sur 14. Position : Cité haute. Repères à cet étage : Archives · Repéré.",
+      "height": 68,
+      "markers": [
+        {
+          "id": "memory-service",
+          "src": "/game/hud/v208/field-signs/civic-archive.webp",
+          "naturalWidth": 128,
+          "x": 16.15625,
+          "y": 12.765625,
+          "inside": true
+        }
+      ],
+      "viewportWidth": 390,
+      "viewportHeight": 844
+    },
+    {
+      "width": 136,
+      "step": 3,
+      "level": "surface",
+      "description": "Plan de la cité : 1 quartier visité sur 14. Position : Cité haute. Repères à cet étage : Chenil · Repéré, Archives · Repéré.",
+      "height": 68,
+      "markers": [
+        {
+          "id": "kennel",
+          "src": "/game/hud/v208/field-signs/civic-kennel.webp",
+          "naturalWidth": 128,
+          "x": 97.109375,
+          "y": 59.4375,
+          "inside": true
+        },
+        {
+          "id": "memory-service",
+          "src": "/game/hud/v208/field-signs/civic-archive.webp",
+          "naturalWidth": 128,
+          "x": 16.15625,
+          "y": 12.765625,
+          "inside": true
+        }
+      ],
+      "viewportWidth": 390,
+      "viewportHeight": 844
+    },
+    {
+      "width": 136,
+      "step": 4,
+      "level": "surface",
+      "description": "Plan de la cité : 1 quartier visité sur 14. Position : Cité haute. Repères à cet étage : Chenil · Repéré, Archives · Repéré, Foyer · Indiqué par l’instructeur.",
+      "height": 68,
+      "markers": [
+        {
+          "id": "kennel",
+          "src": "/game/hud/v208/field-signs/civic-kennel.webp",
+          "naturalWidth": 128,
+          "x": 97.109375,
+          "y": 59.4375,
+          "inside": true
+        },
+        {
+          "id": "memory-service",
+          "src": "/game/hud/v208/field-signs/civic-archive.webp",
+          "naturalWidth": 128,
+          "x": 16.15625,
+          "y": 12.765625,
+          "inside": true
+        },
+        {
+          "id": "training-service",
+          "src": "/game/hud/v208/field-signs/civic-hearth.webp",
+          "naturalWidth": 128,
+          "x": 31.296875,
+          "y": 24.625,
+          "inside": true
+        }
+      ],
+      "viewportWidth": 390,
+      "viewportHeight": 844
+    },
+    {
+      "width": 136,
+      "step": 5,
+      "level": "surface",
+      "description": "Plan de la cité : 1 quartier visité sur 14. Position : Cité haute. Repères à cet étage : Chenil · Repéré, Archives · Repéré, Foyer · Visité.",
+      "height": 68,
+      "markers": [
+        {
+          "id": "kennel",
+          "src": "/game/hud/v208/field-signs/civic-kennel.webp",
+          "naturalWidth": 128,
+          "x": 97.109375,
+          "y": 59.4375,
+          "inside": true
+        },
+        {
+          "id": "memory-service",
+          "src": "/game/hud/v208/field-signs/civic-archive.webp",
+          "naturalWidth": 128,
+          "x": 16.15625,
+          "y": 12.765625,
+          "inside": true
+        },
+        {
+          "id": "training-service",
+          "src": "/game/hud/v208/field-signs/civic-hearth.webp",
+          "naturalWidth": 128,
+          "x": 31.296875,
+          "y": 24.625,
+          "inside": true
+        }
+      ],
+      "viewportWidth": 390,
+      "viewportHeight": 844
+    },
+    {
+      "width": 136,
+      "step": 5,
+      "level": "upper",
+      "description": "Plan de la cité : 1 quartier visité sur 14. Position : Cité haute.",
+      "height": 68,
+      "markers": [],
+      "viewportWidth": 390,
+      "viewportHeight": 844
+    },
+    {
+      "width": 203,
+      "step": 0,
+      "level": "surface",
+      "description": "Plan de la cité : 1 quartier visité sur 14. Position : Cité haute.",
+      "height": 100,
+      "markers": [],
+      "viewportWidth": 1440,
+      "viewportHeight": 900
+    },
+    {
+      "width": 203,
+      "step": 1,
+      "level": "surface",
+      "description": "Plan de la cité : 1 quartier visité sur 14. Position : Cité haute. Repères à cet étage : Archives · Repéré.",
+      "height": 100,
+      "markers": [
+        {
+          "id": "memory-service",
+          "src": "/game/hud/v208/field-signs/civic-archive.webp",
+          "naturalWidth": 128,
+          "x": 23.640625,
+          "y": 18.3125,
+          "inside": true
+        }
+      ],
+      "viewportWidth": 1440,
+      "viewportHeight": 900
+    },
+    {
+      "width": 203,
+      "step": 3,
+      "level": "surface",
+      "description": "Plan de la cité : 1 quartier visité sur 14. Position : Cité haute. Repères à cet étage : Chenil · Repéré, Archives · Repéré.",
+      "height": 100,
+      "markers": [
+        {
+          "id": "kennel",
+          "src": "/game/hud/v208/field-signs/civic-kennel.webp",
+          "naturalWidth": 128,
+          "x": 144.453125,
+          "y": 86.9375,
+          "inside": true
+        },
+        {
+          "id": "memory-service",
+          "src": "/game/hud/v208/field-signs/civic-archive.webp",
+          "naturalWidth": 128,
+          "x": 23.640625,
+          "y": 18.3125,
+          "inside": true
+        }
+      ],
+      "viewportWidth": 1440,
+      "viewportHeight": 900
+    },
+    {
+      "width": 203,
+      "step": 4,
+      "level": "surface",
+      "description": "Plan de la cité : 1 quartier visité sur 14. Position : Cité haute. Repères à cet étage : Chenil · Repéré, Archives · Repéré, Foyer · Indiqué par l’instructeur.",
+      "height": 100,
+      "markers": [
+        {
+          "id": "kennel",
+          "src": "/game/hud/v208/field-signs/civic-kennel.webp",
+          "naturalWidth": 128,
+          "x": 144.453125,
+          "y": 86.9375,
+          "inside": true
+        },
+        {
+          "id": "memory-service",
+          "src": "/game/hud/v208/field-signs/civic-archive.webp",
+          "naturalWidth": 128,
+          "x": 23.640625,
+          "y": 18.3125,
+          "inside": true
+        },
+        {
+          "id": "training-service",
+          "src": "/game/hud/v208/field-signs/civic-hearth.webp",
+          "naturalWidth": 128,
+          "x": 46.21875,
+          "y": 35.75,
+          "inside": true
+        }
+      ],
+      "viewportWidth": 1440,
+      "viewportHeight": 900
+    },
+    {
+      "width": 203,
+      "step": 5,
+      "level": "surface",
+      "description": "Plan de la cité : 1 quartier visité sur 14. Position : Cité haute. Repères à cet étage : Chenil · Repéré, Archives · Repéré, Foyer · Visité.",
+      "height": 100,
+      "markers": [
+        {
+          "id": "kennel",
+          "src": "/game/hud/v208/field-signs/civic-kennel.webp",
+          "naturalWidth": 128,
+          "x": 144.453125,
+          "y": 86.9375,
+          "inside": true
+        },
+        {
+          "id": "memory-service",
+          "src": "/game/hud/v208/field-signs/civic-archive.webp",
+          "naturalWidth": 128,
+          "x": 23.640625,
+          "y": 18.3125,
+          "inside": true
+        },
+        {
+          "id": "training-service",
+          "src": "/game/hud/v208/field-signs/civic-hearth.webp",
+          "naturalWidth": 128,
+          "x": 46.21875,
+          "y": 35.75,
+          "inside": true
+        }
+      ],
+      "viewportWidth": 1440,
+      "viewportHeight": 900
+    },
+    {
+      "width": 203,
+      "step": 5,
+      "level": "upper",
+      "description": "Plan de la cité : 1 quartier visité sur 14. Position : Cité haute.",
+      "height": 100,
+      "markers": [],
+      "viewportWidth": 1440,
+      "viewportHeight": 900
+    }
+  ],
+  "missing": [],
+  "pageErrors": []
+}

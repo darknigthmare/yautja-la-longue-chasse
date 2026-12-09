@@ -1,0 +1,186 @@
+{
+  "schema": "yautja.dlc-continuation.root-verification.v1",
+  "checkedAtUtc": "2026-12-05T06:04:22.044223+00:00",
+  "status": "PASS",
+  "baselineCommit": "d26f5cfdf66f7c7846e42fbeb671b3dfc3990d37",
+  "scope": "Final 72-image continuation: 71 pinned producer images plus one generated Ursa portrait candidate; real archive UI and complete TypeScript project. No full campaign playthrough or production build is inferred.",
+  "finalTotals": {
+    "assets": 3158,
+    "preferred": 2784,
+    "packs": 78,
+    "newAssets": 72,
+    "newPacks": 3,
+    "newUniqueHashes": 72,
+    "newImageBytes": 54213428
+  },
+  "checks": [
+    {
+      "name": "targeted-node-tests",
+      "status": "PASS",
+      "exitCode": 0,
+      "tests": 6,
+      "command": "node --test --test-concurrency=1 tests/dlc-delta-recovery-20261205.test.mjs",
+      "log": "verification/tests-final.txt"
+    },
+    {
+      "name": "eslint",
+      "status": "PASS",
+      "exitCode": 0,
+      "command": "node_modules/.bin/eslint app/game/systems/recentSpriteLibraryV85.ts app/game/RecentSpriteLibraryV85.tsx scripts/qa-dlc-delta-20261205.mjs tests/dlc-delta-recovery-20261205.test.mjs",
+      "log": "verification/eslint-final.txt"
+    },
+    {
+      "name": "complete-typescript-project",
+      "status": "PASS",
+      "exitCode": 0,
+      "command": "node --max-old-space-size=6144 node_modules/typescript/bin/tsc --noEmit --incremental false",
+      "compilerVersion": "5.9.3",
+      "config": "tsconfig.json",
+      "configUnchanged": true,
+      "rootFileCount": 1562,
+      "trackedTypeScriptFilesMaterialized": 1575,
+      "diagnostics": 0,
+      "log": "verification/typecheck-final.txt",
+      "coverage": "verification/typecheck-coverage.json"
+    },
+    {
+      "name": "real-react-browser",
+      "status": "PASS",
+      "exitCode": 0,
+      "report": "browser/report.json",
+      "checks": 102,
+      "decodedNativeImages": 72,
+      "sourceComparisons": 54,
+      "screenshots": 13,
+      "browserVersion": "153.0.8010.0",
+      "pageErrors": [],
+      "httpErrors": [],
+      "mobileWidths": [
+        390,
+        320
+      ]
+    },
+    {
+      "name": "independent-source-and-registry-review",
+      "status": "PASS",
+      "report": "independent-review.json",
+      "findings": []
+    },
+    {
+      "name": "reviewed-and-executed-input-integrity",
+      "status": "PASS",
+      "independentReviewInputs": 9,
+      "browserInputs": 43,
+      "allCurrentBytesMatchReceipts": true
+    },
+    {
+      "name": "locked-dependencies-and-project-config",
+      "status": "PASS",
+      "unchangedPaths": [
+        "package.json",
+        "package-lock.json",
+        "tsconfig.json"
+      ]
+    },
+    {
+      "name": "independent-browser-capture-review",
+      "status": "PASS",
+      "report": "browser/visual-review.json",
+      "screenshots": 13,
+      "scope": "Visible sources, captions and controls in the captured states; the two vertically incomplete first-pass captures are documented and replaced."
+    }
+  ],
+  "browserRuntime": {
+    "package": "@sparticuz/chromium",
+    "version": "153.0.0",
+    "installedOutsideRepository": true,
+    "projectDependencyChanges": false,
+    "runner": "playwright-core from the project lockfile",
+    "reproduction": "Set CHROMIUM_EXECUTABLE to await chromium.executablePath() and CHROMIUM_ARGS_JSON to JSON.stringify(chromium.args) in the same Node process before importing scripts/qa-dlc-delta-20261205.mjs. The package is a QA runtime only."
+  },
+  "earlierAttempts": [
+    {
+      "check": "typescript-default-heap",
+      "result": "FAILED_ENVIRONMENT_RESOURCE",
+      "exitCode": 134,
+      "cause": "Node default heap approximately 2 GB exhausted; rerun with 6144 MB completed with unchanged project config."
+    },
+    {
+      "check": "typescript-before-sparse-dependency-restore",
+      "result": "FAILED_INCOMPLETE_LOCAL_CHECKOUT",
+      "exitCode": 2,
+      "diagnostics": 31,
+      "missingTrackedDependencies": 13,
+      "resolution": "Restored all 13 tracked JSON/MJS imports from the baseline commit, then completed the full project check without diagnostics."
+    },
+    {
+      "check": "system-chromium-wrapper",
+      "result": "UNAVAILABLE",
+      "cause": "System wrapper pointed to a missing executable; no browser test passed in this attempt."
+    },
+    {
+      "check": "playwright-managed-chromium-download",
+      "result": "UNAVAILABLE",
+      "cause": "Playwright CDN could not be reached. A pinned npm-packaged Chromium QA runtime was subsequently installed outside the project."
+    },
+    {
+      "check": "first-mobile-screenshot-capture",
+      "result": "PARTIAL_CAPTURE_COVERAGE",
+      "cause": "Two tall LOT13 cards exceeded the scroll viewport in element screenshots; the browser assertions passed, but these two images were not complete visual evidence.",
+      "resolution": "Recaptured both widths as two actual viewport views, asserted full image and original-link bounding boxes visible, and reran the browser and ESLint successfully. No application CSS or assets changed."
+    }
+  ],
+  "receiptFiles": [
+    {
+      "path": "production/dlc-delta-recovery-20261205/independent-review.json",
+      "bytes": 76257,
+      "sha256": "00648c556a5ec583e293d99d37319ecbcf145ff398e6d98031f5c6d16d9d5408"
+    },
+    {
+      "path": "production/dlc-delta-recovery-20261205/browser/report.json",
+      "bytes": 83265,
+      "sha256": "3a9f5d5724f8ea775bbd30736a5a75bd4afa3d42e30dba0c1c346c7076e34e43"
+    },
+    {
+      "path": "production/dlc-delta-recovery-20261205/archive-reconciliation.json",
+      "bytes": 76668,
+      "sha256": "d0ebc5156a1cad5c6df795068e793bc7401eab23cc9836a7cb623cd2d2dabd41"
+    },
+    {
+      "path": "production/dlc-delta-recovery-20261205/verification/tests-final.txt",
+      "bytes": 742,
+      "sha256": "d58a1c310d93c52c80b57bf3e8fba990f7adbe6e0dd8454e1c6d1b8115202fb2"
+    },
+    {
+      "path": "production/dlc-delta-recovery-20261205/verification/eslint-final.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "production/dlc-delta-recovery-20261205/verification/typecheck-final.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "production/dlc-delta-recovery-20261205/verification/typecheck-coverage.json",
+      "bytes": 261,
+      "sha256": "01cb9bce61c8b7d1bdb4221f73362533b2b36834e81eb465407357dede863f9d"
+    },
+    {
+      "path": "production/dlc-delta-recovery-20261205/verification/browser-final.txt",
+      "bytes": 238,
+      "sha256": "2f8bff2a145fb945703a5f1ba6059fcf78b3d78f4c4e7bb2196814b03b94caec"
+    },
+    {
+      "path": "production/dlc-delta-recovery-20261205/browser/visual-review.json",
+      "bytes": 14099,
+      "sha256": "8614677eaf897a70c6dc451fe4d7fd8cd9963b760b9156d215f7b0d57ef42c38"
+    }
+  ],
+  "limits": [
+    "The archive UI was exercised in an isolated harness with the actual React component, stylesheet and native public files.",
+    "No complete Next production build, full campaign playthrough, merge to main or deployment is claimed.",
+    "Producer gameplay changes were not merged. The source selection does not certify canonical 1:1 art, animation, rigs or combat readiness.",
+    "validation.json is an earlier producer-only 71-image receipt; root-verification.json covers the final 72-image continuation."
+  ]
+}

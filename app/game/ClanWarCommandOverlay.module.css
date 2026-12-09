@@ -1,0 +1,19 @@
+.overlay{--command-amber:#e6b572;--command-ink:#0d0c0a;box-sizing:border-box;color:#e8d9b9;background:linear-gradient(145deg,#261c14,#110e0b 78%);border:1px solid #9c724d;box-shadow:inset 0 0 0 3px #0a0806,0 30px 100px #000c,0 0 60px #ba67321a;padding:0;width:min(590px,calc(100vw - 28px));max-width:none;max-height:calc(100dvh - 28px);overflow:hidden;overscroll-behavior:contain}
+.overlay[data-command-overlay=drawer]{margin:14px 14px 14px auto;height:calc(100dvh - 28px)}
+.overlay[data-command-overlay=dialog]{margin:auto;width:min(800px,calc(100vw - 28px))}
+.overlay[open]{display:flex;flex-direction:column;animation:reveal .18s ease-out}
+.overlay::backdrop{background:#080604cf;backdrop-filter:blur(4px)}
+.header{position:relative;display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:22px 24px;border-bottom:1px solid #96633d70;flex:none;background:linear-gradient(100deg,#5a382075,#24170f25)}
+.header::after{content:"";position:absolute;inset:auto 24px -1px;height:2px;background:linear-gradient(90deg,#d87547 0 45px,#ba855044 45px 120px,transparent 120px)}
+.header p{font:10px/1.5 ui-monospace,monospace;letter-spacing:.14em;color:var(--command-amber);margin:0 0 7px}
+.header h3{font-size:clamp(1.2rem,2.5vw,1.6rem);font-weight:500;line-height:1.2;margin:0;color:#f1dfbc}
+.header .close{display:flex;flex-direction:column;align-items:center;justify-content:center;flex:none;min-width:44px;min-height:44px;padding:2px 6px;background:#130e0acc;border:1px solid #b77b4a80;color:#e9be87;cursor:pointer;border-radius:0;touch-action:manipulation}
+.header .close:hover{background:#5c352180;border-color:#e0a16b}
+.close span{font:28px/1 system-ui,sans-serif}.close small{font:8px/1.7 ui-monospace,monospace;letter-spacing:.08em}
+.content{padding:22px 24px;overflow:auto;overscroll-behavior:contain;min-height:0;scrollbar-color:#a16e45 #170f0a}
+.overlay button:focus-visible,.overlay input:focus-visible,.overlay select:focus-visible,.overlay summary:focus-visible,.overlay a:focus-visible{outline:2px solid #f4c38a;outline-offset:3px}
+@keyframes reveal{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:translateX(0)}}
+/* Full-width touch panels have no outer margin for the desktop slide. */
+@keyframes revealNarrow{from{opacity:0}to{opacity:1}}
+@media(max-width:600px){.overlay[open]{animation-name:revealNarrow}.overlay[data-command-overlay=drawer],.overlay[data-command-overlay=dialog]{width:100%;height:100dvh;max-height:100dvh;margin:0;border-width:1px 0;padding-top:env(safe-area-inset-top)}.header{padding:18px 16px;gap:10px}.header::after{inset-inline:16px}.content{padding:18px 16px calc(18px + env(safe-area-inset-bottom))}.header h3{overflow-wrap:anywhere}.header p{font-size:9px}}
+@media(prefers-reduced-motion:reduce){.overlay[open]{animation:none}.overlay::backdrop{backdrop-filter:none}}

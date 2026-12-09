@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "fighterId": "user-hive-wars",
+  "arenaId": "arena-dlc-user-hive-wars-duel",
+  "runtimeArenaId": "the-pit",
+  "association": "original-exhibition",
+  "sourceStatus": "original-selected",
+  "portrait": {
+    "path": "assets/roster-icon.webp",
+    "original": "/game/sprites/v45/roster-icons/85a003e5731845c6aaa6ac27d7ec927448ae2ea17e28a2fc432f8b8584c2adfd.webp",
+    "width": 128,
+    "height": 192,
+    "originalStance": "/game/sprites/v44/user-hunters/85a003e5731845c6aaa6ac27d7ec927448ae2ea17e28a2fc432f8b8584c2adfd.png",
+    "stanceSha256": "85a003e5731845c6aaa6ac27d7ec927448ae2ea17e28a2fc432f8b8584c2adfd",
+    "defaultVariantId": "hive-wars-avec-casque-85a003e573"
+  },
+  "variants": [
+    {
+      "id": "hive-wars-avec-casque-85a003e573",
+      "name": "Casque porté",
+      "sprite": "/game/sprites/v44/user-hunters/85a003e5731845c6aaa6ac27d7ec927448ae2ea17e28a2fc432f8b8584c2adfd.png",
+      "sha256": "85a003e5731845c6aaa6ac27d7ec927448ae2ea17e28a2fc432f8b8584c2adfd"
+    },
+    {
+      "id": "hive-wars-sans-casque-25428415ce",
+      "name": "Visage découvert",
+      "sprite": "/game/sprites/v44/user-hunters/25428415cef7d3652cbe46ab65839178414b82ec21d5c3479d47bc8d87255891.png",
+      "sha256": "25428415cef7d3652cbe46ab65839178414b82ec21d5c3479d47bc8d87255891"
+    }
+  ],
+  "moves": {
+    "light": "Frappe courte · adaptation",
+    "medium": "Frappe moyenne · adaptation",
+    "heavy": "Frappe lourde · adaptation",
+    "technique": "Riposte de duel · adaptation"
+  },
+  "techniqueId": "user-balanced-contact-counter",
+  "sourceUrls": [
+    "https://necaonline.com/2013/06/predators-7-action-figure-series-10-asst-case-14/",
+    "https://eadn-wc04-13179453.nxedge.io/wp-content/uploads/2013/06/51487-Predator-Series10Asst.jpg"
+  ]
+}

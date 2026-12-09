@@ -1,0 +1,488 @@
+[
+  {
+    "fighterId": "city-hunter",
+    "bodyHeightPx": 448,
+    "pageBodyHeightPx": {
+      "city-hunter-idle": 448,
+      "city-hunter-light": 430
+    },
+    "atlas": {
+      "schemaVersion": 1,
+      "id": "city-hunter-pit-v32",
+      "characterId": "city-hunter",
+      "variantId": "the-pit-v32",
+      "sourceKind": "authored-frames",
+      "status": "validated",
+      "pages": [
+        {
+          "id": "city-hunter-idle",
+          "src": "/game/sprites/v32/pit/city-hunter-idle.png",
+          "width": 1536,
+          "height": 1024,
+          "status": "validated",
+          "transparency": {
+            "mode": "color-key",
+            "rgb": [
+              255,
+              0,
+              255
+            ],
+            "tolerance": 48,
+            "fringe": {
+              "mode": "connected-magenta",
+              "radius": 2,
+              "minExcess": 16,
+              "strength": 1
+            }
+          }
+        },
+        {
+          "id": "city-hunter-light",
+          "src": "/game/sprites/v32/pit/city-hunter-light.png",
+          "width": 1536,
+          "height": 1024,
+          "status": "validated",
+          "transparency": {
+            "mode": "color-key",
+            "rgb": [
+              255,
+              0,
+              255
+            ],
+            "tolerance": 48,
+            "fringe": {
+              "mode": "connected-magenta",
+              "radius": 2,
+              "minExcess": 16,
+              "strength": 1
+            }
+          }
+        }
+      ],
+      "clips": [
+        {
+          "id": "idle",
+          "facing": "right",
+          "status": "validated",
+          "loop": true,
+          "ticksPerSecond": 60,
+          "frames": [
+            {
+              "pageId": "city-hunter-idle",
+              "rect": [
+                73,
+                21,
+                239,
+                457
+              ],
+              "pivot": [
+                118.5,
+                452
+              ],
+              "durationTicks": 10
+            },
+            {
+              "pageId": "city-hunter-idle",
+              "rect": [
+                458,
+                21,
+                238,
+                457
+              ],
+              "pivot": [
+                117.5,
+                452
+              ],
+              "durationTicks": 10
+            },
+            {
+              "pageId": "city-hunter-idle",
+              "rect": [
+                839,
+                19,
+                241,
+                459
+              ],
+              "pivot": [
+                120.5,
+                454
+              ],
+              "durationTicks": 10
+            },
+            {
+              "pageId": "city-hunter-idle",
+              "rect": [
+                1228,
+                21,
+                236,
+                457
+              ],
+              "pivot": [
+                115.5,
+                452
+              ],
+              "durationTicks": 10
+            }
+          ]
+        },
+        {
+          "id": "idle",
+          "facing": "left",
+          "status": "validated",
+          "loop": true,
+          "ticksPerSecond": 60,
+          "frames": [
+            {
+              "pageId": "city-hunter-idle",
+              "rect": [
+                66,
+                530,
+                245,
+                459
+              ],
+              "pivot": [
+                122,
+                454
+              ],
+              "durationTicks": 10
+            },
+            {
+              "pageId": "city-hunter-idle",
+              "rect": [
+                449,
+                530,
+                245,
+                459
+              ],
+              "pivot": [
+                123,
+                454
+              ],
+              "durationTicks": 10
+            },
+            {
+              "pageId": "city-hunter-idle",
+              "rect": [
+                834,
+                527,
+                245,
+                462
+              ],
+              "pivot": [
+                122,
+                457
+              ],
+              "durationTicks": 10
+            },
+            {
+              "pageId": "city-hunter-idle",
+              "rect": [
+                1217,
+                530,
+                245,
+                459
+              ],
+              "pivot": [
+                123,
+                454
+              ],
+              "durationTicks": 10
+            }
+          ]
+        },
+        {
+          "id": "pit.stand.light.startup",
+          "facing": "right",
+          "status": "validated",
+          "loop": false,
+          "ticksPerSecond": 60,
+          "frames": [
+            {
+              "pageId": "city-hunter-light",
+              "rect": [
+                55,
+                38,
+                274,
+                438
+              ],
+              "pivot": [
+                135.5,
+                433
+              ],
+              "durationTicks": 10
+            }
+          ]
+        },
+        {
+          "id": "pit.stand.light.active",
+          "facing": "right",
+          "status": "validated",
+          "loop": false,
+          "ticksPerSecond": 60,
+          "frames": [
+            {
+              "pageId": "city-hunter-light",
+              "rect": [
+                407,
+                38,
+                385,
+                438
+              ],
+              "pivot": [
+                138,
+                433
+              ],
+              "durationTicks": 10
+            }
+          ]
+        },
+        {
+          "id": "pit.stand.light.recovery",
+          "facing": "right",
+          "status": "validated",
+          "loop": false,
+          "ticksPerSecond": 60,
+          "frames": [
+            {
+              "pageId": "city-hunter-light",
+              "rect": [
+                823,
+                37,
+                278,
+                439
+              ],
+              "pivot": [
+                138,
+                434
+              ],
+              "durationTicks": 10
+            },
+            {
+              "pageId": "city-hunter-light",
+              "rect": [
+                1229,
+                36,
+                246,
+                442
+              ],
+              "pivot": [
+                119,
+                437
+              ],
+              "durationTicks": 10
+            }
+          ]
+        },
+        {
+          "id": "pit.stand.light.startup",
+          "facing": "left",
+          "status": "validated",
+          "loop": false,
+          "ticksPerSecond": 60,
+          "frames": [
+            {
+              "pageId": "city-hunter-light",
+              "rect": [
+                53,
+                536,
+                277,
+                439
+              ],
+              "pivot": [
+                144.5,
+                434
+              ],
+              "durationTicks": 10
+            }
+          ]
+        },
+        {
+          "id": "pit.stand.light.active",
+          "facing": "left",
+          "status": "validated",
+          "loop": false,
+          "ticksPerSecond": 60,
+          "frames": [
+            {
+              "pageId": "city-hunter-light",
+              "rect": [
+                351,
+                534,
+                387,
+                441
+              ],
+              "pivot": [
+                247,
+                436
+              ],
+              "durationTicks": 10
+            }
+          ]
+        },
+        {
+          "id": "pit.stand.light.recovery",
+          "facing": "left",
+          "status": "validated",
+          "loop": false,
+          "ticksPerSecond": 60,
+          "frames": [
+            {
+              "pageId": "city-hunter-light",
+              "rect": [
+                812,
+                533,
+                284,
+                441
+              ],
+              "pivot": [
+                147.5,
+                436
+              ],
+              "durationTicks": 10
+            },
+            {
+              "pageId": "city-hunter-light",
+              "rect": [
+                1211,
+                533,
+                257,
+                442
+              ],
+              "pivot": [
+                134.5,
+                437
+              ],
+              "durationTicks": 10
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "fighterId": "city-hunter",
+    "bodyHeightPx": 504,
+    "atlas": {
+      "schemaVersion": 1,
+      "id": "city-hunter-high-guard-right-v37",
+      "characterId": "city-hunter",
+      "variantId": "the-pit-v37",
+      "sourceKind": "authored-frames",
+      "status": "validated",
+      "pages": [
+        {
+          "id": "city-hunter-high-guard-right-v37-v32-continuity",
+          "src": "/game/sprites/v37/pit/city-hunter/high-guard-right.png",
+          "width": 1536,
+          "height": 1024,
+          "status": "validated",
+          "transparency": {
+            "mode": "alpha"
+          }
+        }
+      ],
+      "clips": [
+        {
+          "id": "high-guard",
+          "facing": "right",
+          "status": "validated",
+          "loop": true,
+          "ticksPerSecond": 60,
+          "frames": [
+            {
+              "pageId": "city-hunter-high-guard-right-v37-v32-continuity",
+              "rect": [
+                925,
+                29,
+                344,
+                490
+              ],
+              "pivot": [
+                170.5,
+                483
+              ],
+              "durationTicks": 60
+            },
+            {
+              "pageId": "city-hunter-high-guard-right-v37-v32-continuity",
+              "rect": [
+                925,
+                537,
+                344,
+                479
+              ],
+              "pivot": [
+                170.5,
+                473
+              ],
+              "durationTicks": 60
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "fighterId": "city-hunter",
+    "bodyHeightPx": 900,
+    "atlas": {
+      "schemaVersion": 1,
+      "id": "city-hunter-high-guard-left-v38",
+      "characterId": "city-hunter",
+      "variantId": "the-pit-v38",
+      "sourceKind": "authored-frames",
+      "status": "validated",
+      "pages": [
+        {
+          "id": "city-hunter-high-guard-left-v38",
+          "src": "/game/sprites/v38/pit/city-hunter/high-guard-left.png",
+          "width": 1536,
+          "height": 1024,
+          "status": "validated",
+          "transparency": {
+            "mode": "alpha"
+          }
+        }
+      ],
+      "clips": [
+        {
+          "id": "high-guard",
+          "facing": "left",
+          "status": "validated",
+          "loop": true,
+          "ticksPerSecond": 60,
+          "frames": [
+            {
+              "pageId": "city-hunter-high-guard-left-v38",
+              "rect": [
+                140,
+                45,
+                551,
+                911
+              ],
+              "pivot": [
+                272,
+                895
+              ],
+              "durationTicks": 60
+            },
+            {
+              "pageId": "city-hunter-high-guard-left-v38",
+              "rect": [
+                880,
+                60,
+                541,
+                897
+              ],
+              "pivot": [
+                268,
+                881
+              ],
+              "durationTicks": 60
+            }
+          ]
+        }
+      ]
+    }
+  }
+]

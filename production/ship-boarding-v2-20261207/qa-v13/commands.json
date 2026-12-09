@@ -1,0 +1,14 @@
+[
+  {
+    "name": "tests",
+    "command": "node --experimental-strip-types --test --test-concurrency=1 tests/ship-boarding-v1.test.mjs tests/ship-boarding-resolution-v2.test.mjs tests/ship-boarding-journal-v2.test.mjs tests/ship-boarding-resume-v4.test.mjs tests/ship-boarding-crew-v6.test.mjs tests/ship-boarding-crew-physics-v8.test.mjs tests/ship-boarding-captives-v10.test.mjs tests/ship-boarding-captives-v11.test.mjs tests/ship-boarding-captive-combat-v12.test.mjs tests/ship-boarding-rescue-physics-v12.test.mjs tests/ship-boarding-return-physics-v7.test.mjs tests/ship-boarding-native-systems-v13.test.mjs tests/ship-boarding-native-session-v13.test.mjs tests/ship-boarding-native-resume-v13.test.mjs tests/platform-collision.test.mjs tests/space-travel-boarding-v1.test.mjs tests/hunt-physical-retreat-v1.test.mjs"
+  },
+  {
+    "name": "typecheck",
+    "command": "node --max-old-space-size=3072 node_modules/typescript/bin/tsc --noEmit"
+  },
+  {
+    "name": "eslint",
+    "command": "npx eslint app/game/GameClient.tsx app/game/HuntCanvas.tsx app/game/ShipBoardingNativeHudV13.tsx app/game/ShipBoardingV1.tsx app/game/SpaceTravelBoardingHandoffV1.tsx app/game/systems/platformCollision.ts app/game/systems/platformMotionTraceV13.ts app/game/systems/shipBoardingCaptiveNavigationV11.ts app/game/systems/shipBoardingCaptivesV10.ts app/game/systems/shipBoardingCrewPhysicsV8.ts app/game/systems/shipBoardingFollowerNavigationV12.ts app/game/systems/shipBoardingNativeResumeV13.ts app/game/systems/shipBoardingNativeSessionV13.ts app/game/systems/shipBoardingNativeSystemsV13.ts app/game/systems/shipBoardingResolutionV2.ts app/game/systems/shipBoardingResumeV4.ts app/game/systems/shipBoardingResumeShapeV13.ts app/game/systems/shipBoardingReturnPhysicsV7.ts app/game/types.ts scripts/fixtures/ship-boarding-v13.tsx scripts/qa-ship-boarding-v13.mjs tests/ship-boarding-resume-v4.test.mjs tests/ship-boarding-return-physics-v7.test.mjs tests/ship-boarding-native-resume-v13.test.mjs tests/ship-boarding-native-session-v13.test.mjs tests/ship-boarding-native-systems-v13.test.mjs"
+  }
+]

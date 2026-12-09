@@ -1,0 +1,27 @@
+{
+  "checks": {
+    "inactiveClear": true,
+    "telegraphClear": true,
+    "outsideClear": true,
+    "activeFrost": true,
+    "preDuelClear": true,
+    "trigger": true,
+    "onePulse": true,
+    "kinetic": true,
+    "energy": true,
+    "noJamOtherMissions": true,
+    "lockCleared": true,
+    "expiry": true,
+    "reducedStatic": true,
+    "expansion": true,
+    "twoDimmed": true,
+    "kineticBright": true,
+    "accessibleLockedButtons": true,
+    "slotsStillSelectable": true,
+    "centreClear": true,
+    "noIceAnimationReduced": true,
+    "highContrastLightensFrost": true
+  },
+  "errors": [],
+  "missing": []
+}

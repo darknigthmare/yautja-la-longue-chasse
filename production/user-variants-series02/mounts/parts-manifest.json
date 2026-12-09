@@ -1,0 +1,1094 @@
+{
+  "schemaVersion": 1,
+  "artStatus": "generated-unvalidated",
+  "playableMountedRig": false,
+  "registrationStatus": "source-space-only-not-mounted-rig",
+  "layoutSha256": "cea8da9d9199c10318d52179dc2f8ef64bd380b93d5d428a799ebf5069757227",
+  "pipeline": "scripts/build-user-variants-20261205.py: clean + crop; no painting or resampling",
+  "alphaProcessing": {
+    "cutoffBelow": 16,
+    "opaqueAbove": 240,
+    "connectedComponentThreshold": 100,
+    "edgeDilationPixels": 2,
+    "rgbRetainedUnchanged": true
+  },
+  "counts": {
+    "totalPng": 15,
+    "complete-study": 2,
+    "body": 2,
+    "equipment": 11
+  },
+  "notes": [
+    "Les silhouettes et pièces sont extraites de planches déjà générées, sans peinture ni reconstruction supplémentaire.",
+    "Les pivots sont des repères dans les PNG exportés. Les études ont des poses et des échelles différentes : ces repères ne constituent pas un rig de monture jouable.",
+    "Les deux figures montées restent des vues complètes ; elles ne sont pas comptées comme de nouvelles pièces d’équipement.",
+    "Le nettoyage alpha et l’isolation utilisent le même extracteur que les autres variantes. Les pixels RGB retenus conservent les valeurs de la planche."
+  ],
+  "parts": [
+    {
+      "id": "series02-rhino-rider-mounted-study",
+      "variantId": "series02-rhino-rider",
+      "role": "mounted-study",
+      "kind": "complete-study",
+      "name": "Cavalier sur rhinocéros — vue complète",
+      "src": "/assets/user-variants/series02-rhino-rider/mount-parts/mounted-study.png",
+      "width": 555,
+      "height": 882,
+      "pivot": {
+        "x": 280,
+        "y": 880
+      },
+      "pivotKind": "ground-contact",
+      "artStatus": "generated-unvalidated",
+      "fidelityNote": "Corps massif gris, longue corne et bardage blanc repris de la référence. Le côté opposé et les volumes cachés sont reconstruits ; la validation artistique 1:1 reste ouverte.",
+      "sourcePath": "production/user-variants-series02/mounts/series02-rhino-rider-mount-kit.png",
+      "sourceSha256": "04e496454f7ef29fd9b09b87e7dde25187815cd7d498765e54c032b402ccc36a",
+      "referencePath": "production/user-variants-series02/source/123b10ea60fe83ad955102ff72bdc8fa.webp",
+      "referenceSha256": "f219949626399a8fd74168b5c20c58da24d1f0a5b7fb1c1e1cc8a0670047dc33",
+      "referenceId": "series02-rhino-rider-ref",
+      "cropRect": [
+        4,
+        18,
+        577,
+        945
+      ],
+      "polygon": null,
+      "excludePolygons": [],
+      "trimBoundsWithinCrop": [
+        12,
+        42,
+        567,
+        924
+      ],
+      "sourceOrigin": [
+        16,
+        60
+      ],
+      "pivotSource": [
+        296,
+        940
+      ],
+      "keepDisconnected": true,
+      "sha256": "8ae99d40f0c79afd3e922288888648d43b55b6c7a9236d02cf0524c8458a017a",
+      "bytes": 804772,
+      "visiblePixelsAlphaAbove64": 300366,
+      "fullyTransparentPixels": 187300,
+      "retainedRgbPixelsEqualSource": true
+    },
+    {
+      "id": "series02-rhino-rider-mount-without-rider",
+      "variantId": "series02-rhino-rider",
+      "role": "mount-without-rider",
+      "kind": "body",
+      "name": "Rhinocéros sans cavalier ni bardage",
+      "src": "/assets/user-variants/series02-rhino-rider/mount-parts/mount-without-rider.png",
+      "width": 502,
+      "height": 621,
+      "pivot": {
+        "x": 247,
+        "y": 619
+      },
+      "pivotKind": "ground-contact",
+      "artStatus": "generated-unvalidated",
+      "fidelityNote": "Corps massif gris, longue corne et bardage blanc repris de la référence. Le côté opposé et les volumes cachés sont reconstruits ; la validation artistique 1:1 reste ouverte.",
+      "sourcePath": "production/user-variants-series02/mounts/series02-rhino-rider-mount-kit.png",
+      "sourceSha256": "04e496454f7ef29fd9b09b87e7dde25187815cd7d498765e54c032b402ccc36a",
+      "referencePath": "production/user-variants-series02/source/123b10ea60fe83ad955102ff72bdc8fa.webp",
+      "referenceSha256": "f219949626399a8fd74168b5c20c58da24d1f0a5b7fb1c1e1cc8a0670047dc33",
+      "referenceId": "series02-rhino-rider-ref",
+      "cropRect": [
+        580,
+        310,
+        520,
+        655
+      ],
+      "polygon": null,
+      "excludePolygons": [],
+      "trimBoundsWithinCrop": [
+        6,
+        11,
+        508,
+        632
+      ],
+      "sourceOrigin": [
+        586,
+        321
+      ],
+      "pivotSource": [
+        833,
+        940
+      ],
+      "keepDisconnected": true,
+      "sha256": "b19391b6749744fc96c7c77e7392669cadec56cbf5a85754f63f091c3272ec31",
+      "bytes": 527449,
+      "visiblePixelsAlphaAbove64": 213217,
+      "fullyTransparentPixels": 97485,
+      "retainedRgbPixelsEqualSource": true
+    },
+    {
+      "id": "series02-rhino-rider-forehead-barding",
+      "variantId": "series02-rhino-rider",
+      "role": "forehead-barding",
+      "kind": "equipment",
+      "name": "Bardage de tête blanc",
+      "src": "/assets/user-variants/series02-rhino-rider/mount-parts/forehead-barding.png",
+      "width": 233,
+      "height": 223,
+      "pivot": {
+        "x": 180,
+        "y": 156
+      },
+      "pivotKind": "attachment-study",
+      "artStatus": "generated-unvalidated",
+      "fidelityNote": "Les oreilles, le museau et la peau visible dans l’ouverture de la corne ont été retirés par détourage. Leurs zones occultées restent transparentes ; aucune armure cachée n’a été inventée. La validation artistique 1:1 reste ouverte.",
+      "sourcePath": "production/user-variants-series02/mounts/series02-rhino-rider-mount-kit.png",
+      "sourceSha256": "04e496454f7ef29fd9b09b87e7dde25187815cd7d498765e54c032b402ccc36a",
+      "referencePath": "production/user-variants-series02/source/123b10ea60fe83ad955102ff72bdc8fa.webp",
+      "referenceSha256": "f219949626399a8fd74168b5c20c58da24d1f0a5b7fb1c1e1cc8a0670047dc33",
+      "referenceId": "series02-rhino-rider-ref",
+      "cropRect": [
+        1198,
+        24,
+        269,
+        270
+      ],
+      "polygon": null,
+      "excludePolygons": [
+        [
+          [
+            1287,
+            128
+          ],
+          [
+            1289,
+            118
+          ],
+          [
+            1296,
+            111
+          ],
+          [
+            1305,
+            107
+          ],
+          [
+            1316,
+            110
+          ],
+          [
+            1325,
+            118
+          ],
+          [
+            1334,
+            131
+          ],
+          [
+            1341,
+            141
+          ],
+          [
+            1347,
+            149
+          ],
+          [
+            1349,
+            161
+          ],
+          [
+            1344,
+            174
+          ],
+          [
+            1338,
+            183
+          ],
+          [
+            1329,
+            191
+          ],
+          [
+            1323,
+            195
+          ],
+          [
+            1320,
+            185
+          ],
+          [
+            1313,
+            179
+          ],
+          [
+            1311,
+            164
+          ],
+          [
+            1299,
+            157
+          ],
+          [
+            1291,
+            148
+          ],
+          [
+            1287,
+            138
+          ]
+        ],
+        [
+          [
+            1415,
+            136
+          ],
+          [
+            1421,
+            121
+          ],
+          [
+            1433,
+            108
+          ],
+          [
+            1446,
+            107
+          ],
+          [
+            1446,
+            174
+          ],
+          [
+            1425,
+            172
+          ],
+          [
+            1420,
+            162
+          ],
+          [
+            1417,
+            151
+          ]
+        ],
+        [
+          [
+            1367,
+            163
+          ],
+          [
+            1372,
+            155
+          ],
+          [
+            1380,
+            151
+          ],
+          [
+            1388,
+            152
+          ],
+          [
+            1397,
+            159
+          ],
+          [
+            1403,
+            171
+          ],
+          [
+            1405,
+            183
+          ],
+          [
+            1403,
+            194
+          ],
+          [
+            1398,
+            198
+          ],
+          [
+            1390,
+            200
+          ],
+          [
+            1381,
+            197
+          ],
+          [
+            1374,
+            191
+          ],
+          [
+            1370,
+            182
+          ]
+        ],
+        [
+          [
+            1327,
+            210
+          ],
+          [
+            1334,
+            213
+          ],
+          [
+            1338,
+            219
+          ],
+          [
+            1343,
+            231
+          ],
+          [
+            1349,
+            236
+          ],
+          [
+            1354,
+            239
+          ],
+          [
+            1363,
+            245
+          ],
+          [
+            1371,
+            249
+          ],
+          [
+            1378,
+            242
+          ],
+          [
+            1382,
+            233
+          ],
+          [
+            1389,
+            228
+          ],
+          [
+            1412,
+            229
+          ],
+          [
+            1419,
+            232
+          ],
+          [
+            1423,
+            244
+          ],
+          [
+            1423,
+            252
+          ],
+          [
+            1431,
+            247
+          ],
+          [
+            1434,
+            242
+          ],
+          [
+            1437,
+            235
+          ],
+          [
+            1440,
+            229
+          ],
+          [
+            1445,
+            229
+          ],
+          [
+            1445,
+            290
+          ],
+          [
+            1324,
+            290
+          ],
+          [
+            1324,
+            210
+          ]
+        ]
+      ],
+      "trimBoundsWithinCrop": [
+        6,
+        5,
+        239,
+        228
+      ],
+      "sourceOrigin": [
+        1204,
+        29
+      ],
+      "pivotSource": [
+        1384,
+        185
+      ],
+      "keepDisconnected": false,
+      "sha256": "1609e9ba66d2ea9168a36386448c38d9976273716609b5a9631f0060d022c09f",
+      "bytes": 83667,
+      "visiblePixelsAlphaAbove64": 28325,
+      "fullyTransparentPixels": 23384,
+      "retainedRgbPixelsEqualSource": true
+    },
+    {
+      "id": "series02-rhino-rider-flank-barding-back",
+      "variantId": "series02-rhino-rider",
+      "role": "flank-barding-back",
+      "kind": "equipment",
+      "name": "Bardage de flanc arrière blanc",
+      "src": "/assets/user-variants/series02-rhino-rider/mount-parts/flank-barding-back.png",
+      "width": 178,
+      "height": 215,
+      "pivot": {
+        "x": 90,
+        "y": 28
+      },
+      "pivotKind": "attachment-study",
+      "artStatus": "generated-unvalidated",
+      "fidelityNote": "Corps massif gris, longue corne et bardage blanc repris de la référence. Le côté opposé et les volumes cachés sont reconstruits ; la validation artistique 1:1 reste ouverte.",
+      "sourcePath": "production/user-variants-series02/mounts/series02-rhino-rider-mount-kit.png",
+      "sourceSha256": "04e496454f7ef29fd9b09b87e7dde25187815cd7d498765e54c032b402ccc36a",
+      "referencePath": "production/user-variants-series02/source/123b10ea60fe83ad955102ff72bdc8fa.webp",
+      "referenceSha256": "f219949626399a8fd74168b5c20c58da24d1f0a5b7fb1c1e1cc8a0670047dc33",
+      "referenceId": "series02-rhino-rider-ref",
+      "cropRect": [
+        1132,
+        286,
+        210,
+        223
+      ],
+      "polygon": null,
+      "excludePolygons": [],
+      "trimBoundsWithinCrop": [
+        24,
+        5,
+        202,
+        220
+      ],
+      "sourceOrigin": [
+        1156,
+        291
+      ],
+      "pivotSource": [
+        1246,
+        319
+      ],
+      "keepDisconnected": false,
+      "sha256": "4f57c1348707a6d45642e823035e75ea3081abf590e29ad403640274f21a6a1e",
+      "bytes": 68456,
+      "visiblePixelsAlphaAbove64": 24418,
+      "fullyTransparentPixels": 13585,
+      "retainedRgbPixelsEqualSource": true
+    },
+    {
+      "id": "series02-rhino-rider-flank-barding-front",
+      "variantId": "series02-rhino-rider",
+      "role": "flank-barding-front",
+      "kind": "equipment",
+      "name": "Bardage de flanc avant blanc",
+      "src": "/assets/user-variants/series02-rhino-rider/mount-parts/flank-barding-front.png",
+      "width": 146,
+      "height": 202,
+      "pivot": {
+        "x": 53,
+        "y": 20
+      },
+      "pivotKind": "attachment-study",
+      "artStatus": "generated-unvalidated",
+      "fidelityNote": "Corps massif gris, longue corne et bardage blanc repris de la référence. Le côté opposé et les volumes cachés sont reconstruits ; la validation artistique 1:1 reste ouverte.",
+      "sourcePath": "production/user-variants-series02/mounts/series02-rhino-rider-mount-kit.png",
+      "sourceSha256": "04e496454f7ef29fd9b09b87e7dde25187815cd7d498765e54c032b402ccc36a",
+      "referencePath": "production/user-variants-series02/source/123b10ea60fe83ad955102ff72bdc8fa.webp",
+      "referenceSha256": "f219949626399a8fd74168b5c20c58da24d1f0a5b7fb1c1e1cc8a0670047dc33",
+      "referenceId": "series02-rhino-rider-ref",
+      "cropRect": [
+        1337,
+        288,
+        195,
+        223
+      ],
+      "polygon": null,
+      "excludePolygons": [],
+      "trimBoundsWithinCrop": [
+        36,
+        9,
+        182,
+        211
+      ],
+      "sourceOrigin": [
+        1373,
+        297
+      ],
+      "pivotSource": [
+        1426,
+        317
+      ],
+      "keepDisconnected": false,
+      "sha256": "eaea314344a76c20f6dbb5d4ac4746a2485fefd9be1301fa362cef1343d19dc3",
+      "bytes": 52411,
+      "visiblePixelsAlphaAbove64": 17953,
+      "fullyTransparentPixels": 11304,
+      "retainedRgbPixelsEqualSource": true
+    },
+    {
+      "id": "series02-rhino-rider-saddle",
+      "variantId": "series02-rhino-rider",
+      "role": "saddle",
+      "kind": "equipment",
+      "name": "Selle du rhinocéros",
+      "src": "/assets/user-variants/series02-rhino-rider/mount-parts/saddle.png",
+      "width": 312,
+      "height": 249,
+      "pivot": {
+        "x": 164,
+        "y": 55
+      },
+      "pivotKind": "attachment-study",
+      "artStatus": "generated-unvalidated",
+      "fidelityNote": "Corps massif gris, longue corne et bardage blanc repris de la référence. Le côté opposé et les volumes cachés sont reconstruits ; la validation artistique 1:1 reste ouverte.",
+      "sourcePath": "production/user-variants-series02/mounts/series02-rhino-rider-mount-kit.png",
+      "sourceSha256": "04e496454f7ef29fd9b09b87e7dde25187815cd7d498765e54c032b402ccc36a",
+      "referencePath": "production/user-variants-series02/source/123b10ea60fe83ad955102ff72bdc8fa.webp",
+      "referenceSha256": "f219949626399a8fd74168b5c20c58da24d1f0a5b7fb1c1e1cc8a0670047dc33",
+      "referenceId": "series02-rhino-rider-ref",
+      "cropRect": [
+        1145,
+        499,
+        361,
+        257
+      ],
+      "polygon": null,
+      "excludePolygons": [],
+      "trimBoundsWithinCrop": [
+        14,
+        4,
+        326,
+        253
+      ],
+      "sourceOrigin": [
+        1159,
+        503
+      ],
+      "pivotSource": [
+        1323,
+        558
+      ],
+      "keepDisconnected": false,
+      "sha256": "f3aa6477e47490b61355a813e76baa9e2a939ae4c59a33a60204a91481e2f438",
+      "bytes": 104106,
+      "visiblePixelsAlphaAbove64": 37418,
+      "fullyTransparentPixels": 39704,
+      "retainedRgbPixelsEqualSource": true
+    },
+    {
+      "id": "series02-rhino-rider-harness",
+      "variantId": "series02-rhino-rider",
+      "role": "harness",
+      "kind": "equipment",
+      "name": "Harnais et rênes du rhinocéros",
+      "src": "/assets/user-variants/series02-rhino-rider/mount-parts/harness.png",
+      "width": 340,
+      "height": 256,
+      "pivot": {
+        "x": 216,
+        "y": 157
+      },
+      "pivotKind": "attachment-study",
+      "artStatus": "generated-unvalidated",
+      "fidelityNote": "Corps massif gris, longue corne et bardage blanc repris de la référence. Le côté opposé et les volumes cachés sont reconstruits ; la validation artistique 1:1 reste ouverte.",
+      "sourcePath": "production/user-variants-series02/mounts/series02-rhino-rider-mount-kit.png",
+      "sourceSha256": "04e496454f7ef29fd9b09b87e7dde25187815cd7d498765e54c032b402ccc36a",
+      "referencePath": "production/user-variants-series02/source/123b10ea60fe83ad955102ff72bdc8fa.webp",
+      "referenceSha256": "f219949626399a8fd74168b5c20c58da24d1f0a5b7fb1c1e1cc8a0670047dc33",
+      "referenceId": "series02-rhino-rider-ref",
+      "cropRect": [
+        1148,
+        720,
+        380,
+        282
+      ],
+      "polygon": null,
+      "excludePolygons": [],
+      "trimBoundsWithinCrop": [
+        15,
+        6,
+        355,
+        262
+      ],
+      "sourceOrigin": [
+        1163,
+        726
+      ],
+      "pivotSource": [
+        1379,
+        883
+      ],
+      "keepDisconnected": false,
+      "sha256": "2fcabb6165910259a8c28c1c7326a0163b54b3de6d2716e36b3e89dcb9bb77bf",
+      "bytes": 79441,
+      "visiblePixelsAlphaAbove64": 24028,
+      "fullyTransparentPixels": 62071,
+      "retainedRgbPixelsEqualSource": true
+    },
+    {
+      "id": "series02-biomech-rider-mounted-study",
+      "variantId": "series02-biomech-rider",
+      "role": "mounted-study",
+      "kind": "complete-study",
+      "name": "Cavalier sur monture biomécanique — vue complète",
+      "src": "/assets/user-variants/series02-biomech-rider/mount-parts/mounted-study.png",
+      "width": 584,
+      "height": 991,
+      "pivot": {
+        "x": 291,
+        "y": 987
+      },
+      "pivotKind": "ground-contact",
+      "artStatus": "generated-unvalidated",
+      "fidelityNote": "Tête allongée, long cou, peau biomécanique et bardage bronze repris de la sculpture. Les revers et la sellerie cachée sont interprétés ; les silhouettes de la planche ne fournissent aucune animation.",
+      "sourcePath": "production/user-variants-series02/mounts/series02-biomech-rider-mount-kit.png",
+      "sourceSha256": "d4ef583b03a1c3156a61dadac62a1c975116814c0be16617cd96840ba4a4f603",
+      "referencePath": "production/user-variants-series02/source/97326b26b90e0ace3653e8ff3de516f7.webp",
+      "referenceSha256": "ee7e6259c401f0cc224f7bff4a7c80a209b6e185ee50cc98e9ffd6b02b5db21b",
+      "referenceId": "series02-biomech-rider-ref",
+      "cropRect": [
+        4,
+        2,
+        614,
+        1014
+      ],
+      "polygon": [
+        [
+          4,
+          2
+        ],
+        [
+          618,
+          2
+        ],
+        [
+          618,
+          460
+        ],
+        [
+          563,
+          522
+        ],
+        [
+          563,
+          1016
+        ],
+        [
+          4,
+          1016
+        ]
+      ],
+      "excludePolygons": [],
+      "trimBoundsWithinCrop": [
+        14,
+        10,
+        598,
+        1001
+      ],
+      "sourceOrigin": [
+        18,
+        12
+      ],
+      "pivotSource": [
+        309,
+        999
+      ],
+      "keepDisconnected": true,
+      "sha256": "27482385b3e35b24884beefcf4a63bae95b741fc9285a878c833b8fe84a76686",
+      "bytes": 732476,
+      "visiblePixelsAlphaAbove64": 260335,
+      "fullyTransparentPixels": 314617,
+      "retainedRgbPixelsEqualSource": true
+    },
+    {
+      "id": "series02-biomech-rider-mount-without-rider",
+      "variantId": "series02-biomech-rider",
+      "role": "mount-without-rider",
+      "kind": "body",
+      "name": "Monture biomécanique sans cavalier ni bardage",
+      "src": "/assets/user-variants/series02-biomech-rider/mount-parts/mount-without-rider.png",
+      "width": 496,
+      "height": 850,
+      "pivot": {
+        "x": 255,
+        "y": 848
+      },
+      "pivotKind": "ground-contact",
+      "artStatus": "generated-unvalidated",
+      "fidelityNote": "Tête allongée, long cou, peau biomécanique et bardage bronze repris de la sculpture. Les revers et la sellerie cachée sont interprétés ; les silhouettes de la planche ne fournissent aucune animation.",
+      "sourcePath": "production/user-variants-series02/mounts/series02-biomech-rider-mount-kit.png",
+      "sourceSha256": "d4ef583b03a1c3156a61dadac62a1c975116814c0be16617cd96840ba4a4f603",
+      "referencePath": "production/user-variants-series02/source/97326b26b90e0ace3653e8ff3de516f7.webp",
+      "referenceSha256": "ee7e6259c401f0cc224f7bff4a7c80a209b6e185ee50cc98e9ffd6b02b5db21b",
+      "referenceId": "series02-biomech-rider-ref",
+      "cropRect": [
+        567,
+        135,
+        515,
+        875
+      ],
+      "polygon": [
+        [
+          618,
+          135
+        ],
+        [
+          1082,
+          135
+        ],
+        [
+          1082,
+          1010
+        ],
+        [
+          567,
+          1010
+        ],
+        [
+          567,
+          522
+        ],
+        [
+          618,
+          460
+        ]
+      ],
+      "excludePolygons": [],
+      "trimBoundsWithinCrop": [
+        8,
+        10,
+        504,
+        860
+      ],
+      "sourceOrigin": [
+        575,
+        145
+      ],
+      "pivotSource": [
+        830,
+        993
+      ],
+      "keepDisconnected": true,
+      "sha256": "9f7a9608b585af4b367b55c93a07d6ea33e11b1668d3f7d4c2c953bccfadaa87",
+      "bytes": 430724,
+      "visiblePixelsAlphaAbove64": 165894,
+      "fullyTransparentPixels": 253497,
+      "retainedRgbPixelsEqualSource": true
+    },
+    {
+      "id": "series02-biomech-rider-muzzle-barding",
+      "variantId": "series02-biomech-rider",
+      "role": "muzzle-barding",
+      "kind": "equipment",
+      "name": "Bardage de museau bronze",
+      "src": "/assets/user-variants/series02-biomech-rider/mount-parts/muzzle-barding.png",
+      "width": 195,
+      "height": 81,
+      "pivot": {
+        "x": 95,
+        "y": 19
+      },
+      "pivotKind": "attachment-study",
+      "artStatus": "generated-unvalidated",
+      "fidelityNote": "Tête allongée, long cou, peau biomécanique et bardage bronze repris de la sculpture. Les revers et la sellerie cachée sont interprétés ; les silhouettes de la planche ne fournissent aucune animation.",
+      "sourcePath": "production/user-variants-series02/mounts/series02-biomech-rider-mount-kit.png",
+      "sourceSha256": "d4ef583b03a1c3156a61dadac62a1c975116814c0be16617cd96840ba4a4f603",
+      "referencePath": "production/user-variants-series02/source/97326b26b90e0ace3653e8ff3de516f7.webp",
+      "referenceSha256": "ee7e6259c401f0cc224f7bff4a7c80a209b6e185ee50cc98e9ffd6b02b5db21b",
+      "referenceId": "series02-biomech-rider-ref",
+      "cropRect": [
+        1230,
+        79,
+        207,
+        104
+      ],
+      "polygon": null,
+      "excludePolygons": [],
+      "trimBoundsWithinCrop": [
+        5,
+        13,
+        200,
+        94
+      ],
+      "sourceOrigin": [
+        1235,
+        92
+      ],
+      "pivotSource": [
+        1330,
+        111
+      ],
+      "keepDisconnected": false,
+      "sha256": "3666a347dfa6a9a2e4cd3e013b67dd43ae71d6361833d2275398eadaeaf76d06",
+      "bytes": 28701,
+      "visiblePixelsAlphaAbove64": 9565,
+      "fullyTransparentPixels": 5989,
+      "retainedRgbPixelsEqualSource": true
+    },
+    {
+      "id": "series02-biomech-rider-chest-barding-back",
+      "variantId": "series02-biomech-rider",
+      "role": "chest-barding-back",
+      "kind": "equipment",
+      "name": "Bardage pectoral arrière bronze",
+      "src": "/assets/user-variants/series02-biomech-rider/mount-parts/chest-barding-back.png",
+      "width": 175,
+      "height": 213,
+      "pivot": {
+        "x": 43,
+        "y": 35
+      },
+      "pivotKind": "attachment-study",
+      "artStatus": "generated-unvalidated",
+      "fidelityNote": "Tête allongée, long cou, peau biomécanique et bardage bronze repris de la sculpture. Les revers et la sellerie cachée sont interprétés ; les silhouettes de la planche ne fournissent aucune animation.",
+      "sourcePath": "production/user-variants-series02/mounts/series02-biomech-rider-mount-kit.png",
+      "sourceSha256": "d4ef583b03a1c3156a61dadac62a1c975116814c0be16617cd96840ba4a4f603",
+      "referencePath": "production/user-variants-series02/source/97326b26b90e0ace3653e8ff3de516f7.webp",
+      "referenceSha256": "ee7e6259c401f0cc224f7bff4a7c80a209b6e185ee50cc98e9ffd6b02b5db21b",
+      "referenceId": "series02-biomech-rider-ref",
+      "cropRect": [
+        1130,
+        197,
+        194,
+        224
+      ],
+      "polygon": null,
+      "excludePolygons": [],
+      "trimBoundsWithinCrop": [
+        8,
+        5,
+        183,
+        218
+      ],
+      "sourceOrigin": [
+        1138,
+        202
+      ],
+      "pivotSource": [
+        1181,
+        237
+      ],
+      "keepDisconnected": false,
+      "sha256": "1ace274f6ad24751c9597ceb4a2a188472676f9363bd7ba677ce1c5985e9b59b",
+      "bytes": 64549,
+      "visiblePixelsAlphaAbove64": 22225,
+      "fullyTransparentPixels": 14749,
+      "retainedRgbPixelsEqualSource": true
+    },
+    {
+      "id": "series02-biomech-rider-chest-barding-front",
+      "variantId": "series02-biomech-rider",
+      "role": "chest-barding-front",
+      "kind": "equipment",
+      "name": "Bardage pectoral avant bronze",
+      "src": "/assets/user-variants/series02-biomech-rider/mount-parts/chest-barding-front.png",
+      "width": 172,
+      "height": 207,
+      "pivot": {
+        "x": 129,
+        "y": 36
+      },
+      "pivotKind": "attachment-study",
+      "artStatus": "generated-unvalidated",
+      "fidelityNote": "Tête allongée, long cou, peau biomécanique et bardage bronze repris de la sculpture. Les revers et la sellerie cachée sont interprétés ; les silhouettes de la planche ne fournissent aucune animation.",
+      "sourcePath": "production/user-variants-series02/mounts/series02-biomech-rider-mount-kit.png",
+      "sourceSha256": "d4ef583b03a1c3156a61dadac62a1c975116814c0be16617cd96840ba4a4f603",
+      "referencePath": "production/user-variants-series02/source/97326b26b90e0ace3653e8ff3de516f7.webp",
+      "referenceSha256": "ee7e6259c401f0cc224f7bff4a7c80a209b6e185ee50cc98e9ffd6b02b5db21b",
+      "referenceId": "series02-biomech-rider-ref",
+      "cropRect": [
+        1337,
+        196,
+        192,
+        220
+      ],
+      "polygon": null,
+      "excludePolygons": [],
+      "trimBoundsWithinCrop": [
+        8,
+        6,
+        180,
+        213
+      ],
+      "sourceOrigin": [
+        1345,
+        202
+      ],
+      "pivotSource": [
+        1474,
+        238
+      ],
+      "keepDisconnected": false,
+      "sha256": "9ea026531fba40014544d03f97187b330bcbb7f7db93ae062ac1620dccf259f9",
+      "bytes": 62503,
+      "visiblePixelsAlphaAbove64": 21270,
+      "fullyTransparentPixels": 14033,
+      "retainedRgbPixelsEqualSource": true
+    },
+    {
+      "id": "series02-biomech-rider-flank-barding",
+      "variantId": "series02-biomech-rider",
+      "role": "flank-barding",
+      "kind": "equipment",
+      "name": "Bardage de flanc bronze clouté",
+      "src": "/assets/user-variants/series02-biomech-rider/mount-parts/flank-barding.png",
+      "width": 168,
+      "height": 269,
+      "pivot": {
+        "x": 110,
+        "y": 22
+      },
+      "pivotKind": "attachment-study",
+      "artStatus": "generated-unvalidated",
+      "fidelityNote": "Tête allongée, long cou, peau biomécanique et bardage bronze repris de la sculpture. Les revers et la sellerie cachée sont interprétés ; les silhouettes de la planche ne fournissent aucune animation.",
+      "sourcePath": "production/user-variants-series02/mounts/series02-biomech-rider-mount-kit.png",
+      "sourceSha256": "d4ef583b03a1c3156a61dadac62a1c975116814c0be16617cd96840ba4a4f603",
+      "referencePath": "production/user-variants-series02/source/97326b26b90e0ace3653e8ff3de516f7.webp",
+      "referenceSha256": "ee7e6259c401f0cc224f7bff4a7c80a209b6e185ee50cc98e9ffd6b02b5db21b",
+      "referenceId": "series02-biomech-rider-ref",
+      "cropRect": [
+        1084,
+        433,
+        192,
+        282
+      ],
+      "polygon": null,
+      "excludePolygons": [],
+      "trimBoundsWithinCrop": [
+        11,
+        6,
+        179,
+        275
+      ],
+      "sourceOrigin": [
+        1095,
+        439
+      ],
+      "pivotSource": [
+        1205,
+        461
+      ],
+      "keepDisconnected": false,
+      "sha256": "e9c4b553ed065023f44fb7d4bade1f74968fbc69bc56240a27821654b53a0336",
+      "bytes": 60296,
+      "visiblePixelsAlphaAbove64": 21358,
+      "fullyTransparentPixels": 23516,
+      "retainedRgbPixelsEqualSource": true
+    },
+    {
+      "id": "series02-biomech-rider-saddle",
+      "variantId": "series02-biomech-rider",
+      "role": "saddle",
+      "kind": "equipment",
+      "name": "Selle de la monture biomécanique",
+      "src": "/assets/user-variants/series02-biomech-rider/mount-parts/saddle.png",
+      "width": 274,
+      "height": 281,
+      "pivot": {
+        "x": 141,
+        "y": 65
+      },
+      "pivotKind": "attachment-study",
+      "artStatus": "generated-unvalidated",
+      "fidelityNote": "Tête allongée, long cou, peau biomécanique et bardage bronze repris de la sculpture. Les revers et la sellerie cachée sont interprétés ; les silhouettes de la planche ne fournissent aucune animation.",
+      "sourcePath": "production/user-variants-series02/mounts/series02-biomech-rider-mount-kit.png",
+      "sourceSha256": "d4ef583b03a1c3156a61dadac62a1c975116814c0be16617cd96840ba4a4f603",
+      "referencePath": "production/user-variants-series02/source/97326b26b90e0ace3653e8ff3de516f7.webp",
+      "referenceSha256": "ee7e6259c401f0cc224f7bff4a7c80a209b6e185ee50cc98e9ffd6b02b5db21b",
+      "referenceId": "series02-biomech-rider-ref",
+      "cropRect": [
+        1245,
+        415,
+        286,
+        295
+      ],
+      "polygon": null,
+      "excludePolygons": [],
+      "trimBoundsWithinCrop": [
+        4,
+        6,
+        278,
+        287
+      ],
+      "sourceOrigin": [
+        1249,
+        421
+      ],
+      "pivotSource": [
+        1390,
+        486
+      ],
+      "keepDisconnected": false,
+      "sha256": "67a9b8c5a3740c1fd963d8cf94897e0da1945d350e864ddeafc0a96c4b3a791b",
+      "bytes": 107186,
+      "visiblePixelsAlphaAbove64": 36904,
+      "fullyTransparentPixels": 39070,
+      "retainedRgbPixelsEqualSource": true
+    },
+    {
+      "id": "series02-biomech-rider-harness",
+      "variantId": "series02-biomech-rider",
+      "role": "harness",
+      "kind": "equipment",
+      "name": "Harnais et rênes biomécaniques",
+      "src": "/assets/user-variants/series02-biomech-rider/mount-parts/harness.png",
+      "width": 398,
+      "height": 267,
+      "pivot": {
+        "x": 170,
+        "y": 127
+      },
+      "pivotKind": "attachment-study",
+      "artStatus": "generated-unvalidated",
+      "fidelityNote": "Tête allongée, long cou, peau biomécanique et bardage bronze repris de la sculpture. Les revers et la sellerie cachée sont interprétés ; les silhouettes de la planche ne fournissent aucune animation.",
+      "sourcePath": "production/user-variants-series02/mounts/series02-biomech-rider-mount-kit.png",
+      "sourceSha256": "d4ef583b03a1c3156a61dadac62a1c975116814c0be16617cd96840ba4a4f603",
+      "referencePath": "production/user-variants-series02/source/97326b26b90e0ace3653e8ff3de516f7.webp",
+      "referenceSha256": "ee7e6259c401f0cc224f7bff4a7c80a209b6e185ee50cc98e9ffd6b02b5db21b",
+      "referenceId": "series02-biomech-rider-ref",
+      "cropRect": [
+        1085,
+        710,
+        424,
+        287
+      ],
+      "polygon": null,
+      "excludePolygons": [],
+      "trimBoundsWithinCrop": [
+        8,
+        7,
+        406,
+        274
+      ],
+      "sourceOrigin": [
+        1093,
+        717
+      ],
+      "pivotSource": [
+        1263,
+        844
+      ],
+      "keepDisconnected": false,
+      "sha256": "e4cd3d96adbebf5b34857719604c8b9f3574261071f38e2d2c1554fe1947e504",
+      "bytes": 117661,
+      "visiblePixelsAlphaAbove64": 35384,
+      "fullyTransparentPixels": 68750,
+      "retainedRgbPixelsEqualSource": true
+    }
+  ]
+}

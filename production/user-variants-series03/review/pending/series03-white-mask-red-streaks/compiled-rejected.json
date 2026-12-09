@@ -1,0 +1,998 @@
+{
+  "variant": {
+    "id": "series03-white-mask-red-streaks",
+    "name": "Masque blanc à deux ouvertures, yeux rouges",
+    "referenceId": "series03-white-mask-red-streaks-ref",
+    "description": "Masque blanc à deux ouvertures, yeux rouges.",
+    "fullBodySrc": "/assets/user-variants/series03-white-mask-red-streaks/full.png",
+    "referenceSrc": "/assets/user-variants/series03-white-mask-red-streaks-ref.webp",
+    "bindPoints": {
+      "root": {
+        "x": 128,
+        "y": 366
+      },
+      "pelvis": {
+        "x": 128.0,
+        "y": 177.9
+      },
+      "torso": {
+        "x": 128.0,
+        "y": 177.9
+      },
+      "head": {
+        "x": 128.0,
+        "y": 88.98
+      },
+      "armBackUpper": {
+        "x": 97.4911,
+        "y": 102.66
+      },
+      "armBackLower": {
+        "x": 82.23665,
+        "y": 148.83
+      },
+      "handBack": {
+        "x": 69.75573,
+        "y": 195.0
+      },
+      "armFrontUpper": {
+        "x": 158.5089,
+        "y": 102.66
+      },
+      "armFrontLower": {
+        "x": 173.76335,
+        "y": 148.83
+      },
+      "handFront": {
+        "x": 186.24427,
+        "y": 195.0
+      },
+      "legBackUpper": {
+        "x": 111.35878,
+        "y": 195.0
+      },
+      "legBackLower": {
+        "x": 100.26463,
+        "y": 263.4
+      },
+      "footBack": {
+        "x": 94.71756,
+        "y": 342.06
+      },
+      "legFrontUpper": {
+        "x": 144.64122,
+        "y": 195.0
+      },
+      "legFrontLower": {
+        "x": 155.73537,
+        "y": 263.4
+      },
+      "footFront": {
+        "x": 161.28244,
+        "y": 342.06
+      }
+    },
+    "artStatus": "generated-unvalidated",
+    "fidelityNote": "Référence utilisateur conservée. 1178 × 1232 — vue partielle ou pose dynamique. Parties cachées/reconstituées : visage sous le masque lorsqu’il est caché, surfaces sous équipement, angles absents de la source, bas des jambes et pieds hors champ ou masqués, pose frontale neutre reconstruite. Génération native depuis le portrait utilisateur; l'édition ciblée retire les dreadlocks de la base pour permettre leur remplacement.; Sous-combinaison noire opaque et bottes simples permanentes. Le visage sous le masque, les jambes et les pieds hors cadre sont reconstruits; proportions inférieures proposées pour un corps utilisable.; Aucune arme indépendante ajoutée: aucune arme tenue n'est visible dans la référence.; Fidélité 1:1 non certifiée; détails de casque, matériaux et proportions nécessitent validation artistique. Ratios des silhouettes d'équipement conservés à l'export.",
+    "defaultPartIds": [
+      "series03-white-mask-red-streaks-head",
+      "series03-white-mask-red-streaks-torso",
+      "series03-white-mask-red-streaks-pelvis",
+      "series03-white-mask-red-streaks-upper-arm-back",
+      "series03-white-mask-red-streaks-upper-arm-front",
+      "series03-white-mask-red-streaks-forearm-back",
+      "series03-white-mask-red-streaks-forearm-front",
+      "series03-white-mask-red-streaks-hand-back",
+      "series03-white-mask-red-streaks-hand-front",
+      "series03-white-mask-red-streaks-thigh-back",
+      "series03-white-mask-red-streaks-thigh-front",
+      "series03-white-mask-red-streaks-shin-back",
+      "series03-white-mask-red-streaks-shin-front",
+      "series03-white-mask-red-streaks-foot-back",
+      "series03-white-mask-red-streaks-foot-front",
+      "series03-white-mask-red-streaks-mask",
+      "series03-white-mask-red-streaks-dreads",
+      "series03-white-mask-red-streaks-chest",
+      "series03-white-mask-red-streaks-shoulder-back",
+      "series03-white-mask-red-streaks-shoulder-front",
+      "series03-white-mask-red-streaks-gauntlet-back",
+      "series03-white-mask-red-streaks-gauntlet-front",
+      "series03-white-mask-red-streaks-belt",
+      "series03-white-mask-red-streaks-thigh-armor-back",
+      "series03-white-mask-red-streaks-thigh-armor-front",
+      "series03-white-mask-red-streaks-greave-back",
+      "series03-white-mask-red-streaks-greave-front"
+    ],
+    "weaponEntryIds": []
+  },
+  "parts": [
+    {
+      "id": "series03-white-mask-red-streaks-head",
+      "variantId": "series03-white-mask-red-streaks",
+      "slot": "head",
+      "name": "Tête",
+      "src": "/assets/user-variants/series03-white-mask-red-streaks/head.png",
+      "bone": "head",
+      "z": 40,
+      "placement": {
+        "x": 58.66159,
+        "y": 24.0,
+        "width": 131.72561,
+        "height": 75.42073
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-white-mask-red-streaks-torso",
+      "variantId": "series03-white-mask-red-streaks",
+      "slot": "torso",
+      "name": "Torse",
+      "src": "/assets/user-variants/series03-white-mask-red-streaks/torso.png",
+      "bone": "torso",
+      "z": 25,
+      "placement": {
+        "x": 87.16159,
+        "y": 78.91463,
+        "width": 82.02439,
+        "height": 113.65244
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-white-mask-red-streaks-pelvis",
+      "variantId": "series03-white-mask-red-streaks",
+      "slot": "pelvis",
+      "name": "Bassin",
+      "src": "/assets/user-variants/series03-white-mask-red-streaks/pelvis.png",
+      "bone": "pelvis",
+      "z": 27,
+      "placement": {
+        "x": 92.02744,
+        "y": 159.89634,
+        "width": 71.94512,
+        "height": 92.45122
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-white-mask-red-streaks-upper-arm-back",
+      "variantId": "series03-white-mask-red-streaks",
+      "slot": "upper-arm-back",
+      "name": "Bras arrière",
+      "src": "/assets/user-variants/series03-white-mask-red-streaks/upper-arm-back.png",
+      "bone": "armBackUpper",
+      "z": 18,
+      "placement": {
+        "x": 58.66159,
+        "y": 88.9939,
+        "width": 49.35366,
+        "height": 69.16463
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-white-mask-red-streaks-upper-arm-front",
+      "variantId": "series03-white-mask-red-streaks",
+      "slot": "upper-arm-front",
+      "name": "Bras avant",
+      "src": "/assets/user-variants/series03-white-mask-red-streaks/upper-arm-front.png",
+      "bone": "armFrontUpper",
+      "z": 35,
+      "placement": {
+        "x": 148.33232,
+        "y": 88.9939,
+        "width": 49.0061,
+        "height": 69.16463
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-white-mask-red-streaks-forearm-back",
+      "variantId": "series03-white-mask-red-streaks",
+      "slot": "forearm-back",
+      "name": "Avant-bras arrière",
+      "src": "/assets/user-variants/series03-white-mask-red-streaks/forearm-back.png",
+      "bone": "armBackLower",
+      "z": 20,
+      "placement": {
+        "x": 58.66159,
+        "y": 140.08537,
+        "width": 34.7561,
+        "height": 61.17073
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-white-mask-red-streaks-forearm-front",
+      "variantId": "series03-white-mask-red-streaks",
+      "slot": "forearm-front",
+      "name": "Avant-bras avant",
+      "src": "/assets/user-variants/series03-white-mask-red-streaks/forearm-front.png",
+      "bone": "armFrontLower",
+      "z": 37,
+      "placement": {
+        "x": 162.58232,
+        "y": 140.08537,
+        "width": 34.7561,
+        "height": 61.17073
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-white-mask-red-streaks-hand-back",
+      "variantId": "series03-white-mask-red-streaks",
+      "slot": "hand-back",
+      "name": "Main arrière",
+      "src": "/assets/user-variants/series03-white-mask-red-streaks/hand-back.png",
+      "bone": "handBack",
+      "z": 51,
+      "placement": {
+        "x": 58.66159,
+        "y": 189.09146,
+        "width": 26.41463,
+        "height": 42.40244
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-white-mask-red-streaks-hand-front",
+      "variantId": "series03-white-mask-red-streaks",
+      "slot": "hand-front",
+      "name": "Main avant",
+      "src": "/assets/user-variants/series03-white-mask-red-streaks/hand-front.png",
+      "bone": "handFront",
+      "z": 52,
+      "placement": {
+        "x": 170.92378,
+        "y": 189.09146,
+        "width": 26.41463,
+        "height": 42.75
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-white-mask-red-streaks-thigh-back",
+      "variantId": "series03-white-mask-red-streaks",
+      "slot": "thigh-back",
+      "name": "Cuisse arrière",
+      "src": "/assets/user-variants/series03-white-mask-red-streaks/thigh-back.png",
+      "bone": "legBackUpper",
+      "z": 12,
+      "placement": {
+        "x": 85.07622,
+        "y": 182.14024,
+        "width": 31.97561,
+        "height": 92.45122
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-white-mask-red-streaks-thigh-front",
+      "variantId": "series03-white-mask-red-streaks",
+      "slot": "thigh-front",
+      "name": "Cuisse avant",
+      "src": "/assets/user-variants/series03-white-mask-red-streaks/thigh-front.png",
+      "bone": "legFrontUpper",
+      "z": 28,
+      "placement": {
+        "x": 138.94817,
+        "y": 182.14024,
+        "width": 36.84146,
+        "height": 92.45122
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-white-mask-red-streaks-shin-back",
+      "variantId": "series03-white-mask-red-streaks",
+      "slot": "shin-back",
+      "name": "Jambe arrière",
+      "src": "/assets/user-variants/series03-white-mask-red-streaks/shin-back.png",
+      "bone": "legBackLower",
+      "z": 14,
+      "placement": {
+        "x": 67.00305,
+        "y": 252.34756,
+        "width": 49.35366,
+        "height": 97.66463
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-white-mask-red-streaks-shin-front",
+      "variantId": "series03-white-mask-red-streaks",
+      "slot": "shin-front",
+      "name": "Jambe avant",
+      "src": "/assets/user-variants/series03-white-mask-red-streaks/shin-front.png",
+      "bone": "legFrontLower",
+      "z": 30,
+      "placement": {
+        "x": 143.1189,
+        "y": 252.34756,
+        "width": 47.26829,
+        "height": 97.66463
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-white-mask-red-streaks-foot-back",
+      "variantId": "series03-white-mask-red-streaks",
+      "slot": "foot-back",
+      "name": "Pied arrière",
+      "src": "/assets/user-variants/series03-white-mask-red-streaks/foot-back.png",
+      "bone": "footBack",
+      "z": 16,
+      "placement": {
+        "x": 69.78354,
+        "y": 334.71951,
+        "width": 35.79878,
+        "height": 31.28049
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-white-mask-red-streaks-foot-front",
+      "variantId": "series03-white-mask-red-streaks",
+      "slot": "foot-front",
+      "name": "Pied avant",
+      "src": "/assets/user-variants/series03-white-mask-red-streaks/foot-front.png",
+      "bone": "footFront",
+      "z": 32,
+      "placement": {
+        "x": 154.24085,
+        "y": 334.71951,
+        "width": 35.79878,
+        "height": 31.28049
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-white-mask-red-streaks-mask",
+      "variantId": "series03-white-mask-red-streaks",
+      "slot": "mask",
+      "name": "Masque blanc à deux ouvertures et stries rouges",
+      "src": "/assets/user-variants/series03-white-mask-red-streaks/mask.png",
+      "bone": "head",
+      "z": 70,
+      "placement": {
+        "x": 103.03817,
+        "y": 21.606,
+        "width": 49.92366,
+        "height": 55.26309
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-white-mask-red-streaks-dreads",
+      "variantId": "series03-white-mask-red-streaks",
+      "slot": "dreads",
+      "name": "Dreadlocks sombres segmentées",
+      "src": "/assets/user-variants/series03-white-mask-red-streaks/dreads.png",
+      "bone": "head",
+      "z": 62,
+      "placement": {
+        "x": 90.55726,
+        "y": 37.68,
+        "width": 74.88549,
+        "height": 91.56453
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-white-mask-red-streaks-chest",
+      "variantId": "series03-white-mask-red-streaks",
+      "slot": "chest",
+      "name": "Plastron sombre aux témoins rouges",
+      "src": "/assets/user-variants/series03-white-mask-red-streaks/chest.png",
+      "bone": "torso",
+      "z": 44,
+      "placement": {
+        "x": 96.10433,
+        "y": 92.4,
+        "width": 63.79134,
+        "height": 84.86269
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-white-mask-red-streaks-shoulder-back",
+      "variantId": "series03-white-mask-red-streaks",
+      "slot": "shoulder-back",
+      "name": "Épaulière gauche à étages pointus",
+      "src": "/assets/user-variants/series03-white-mask-red-streaks/shoulder-back.png",
+      "bone": "armBackUpper",
+      "z": 45,
+      "placement": {
+        "x": 71.83588,
+        "y": 85.56,
+        "width": 36.05598,
+        "height": 39.55231
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-white-mask-red-streaks-shoulder-front",
+      "variantId": "series03-white-mask-red-streaks",
+      "slot": "shoulder-front",
+      "name": "Épaulière droite à étages pointus",
+      "src": "/assets/user-variants/series03-white-mask-red-streaks/shoulder-front.png",
+      "bone": "armFrontUpper",
+      "z": 46,
+      "placement": {
+        "x": 148.10814,
+        "y": 85.56,
+        "width": 36.05598,
+        "height": 42.37748
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-white-mask-red-streaks-gauntlet-back",
+      "variantId": "series03-white-mask-red-streaks",
+      "slot": "gauntlet-back",
+      "name": "Gantelet gauche à barre rouge",
+      "src": "/assets/user-variants/series03-white-mask-red-streaks/gauntlet-back.png",
+      "bone": "armBackLower",
+      "z": 47,
+      "placement": {
+        "x": 61.43512,
+        "y": 147.12,
+        "width": 27.73537,
+        "height": 53.68135
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-white-mask-red-streaks-gauntlet-front",
+      "variantId": "series03-white-mask-red-streaks",
+      "slot": "gauntlet-front",
+      "name": "Gantelet droit à barre rouge",
+      "src": "/assets/user-variants/series03-white-mask-red-streaks/gauntlet-front.png",
+      "bone": "armFrontLower",
+      "z": 48,
+      "placement": {
+        "x": 166.82951,
+        "y": 147.12,
+        "width": 27.73537,
+        "height": 49.70397
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-white-mask-red-streaks-belt",
+      "variantId": "series03-white-mask-red-streaks",
+      "slot": "belt",
+      "name": "Ceinture à boîtiers",
+      "src": "/assets/user-variants/series03-white-mask-red-streaks/belt.png",
+      "bone": "pelvis",
+      "z": 53,
+      "placement": {
+        "x": 94.71756,
+        "y": 167.64,
+        "width": 66.56488,
+        "height": 23.02036
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-white-mask-red-streaks-thigh-armor-back",
+      "variantId": "series03-white-mask-red-streaks",
+      "slot": "thigh-armor-back",
+      "name": "Cuissard gauche à strie rouge",
+      "src": "/assets/user-variants/series03-white-mask-red-streaks/thigh-armor-back.png",
+      "bone": "legBackUpper",
+      "z": 36,
+      "placement": {
+        "x": 85.01018,
+        "y": 184.74,
+        "width": 34.66921,
+        "height": 52.77083
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-white-mask-red-streaks-thigh-armor-front",
+      "variantId": "series03-white-mask-red-streaks",
+      "slot": "thigh-armor-front",
+      "name": "Cuissard droit à strie rouge",
+      "src": "/assets/user-variants/series03-white-mask-red-streaks/thigh-armor-front.png",
+      "bone": "legFrontUpper",
+      "z": 38,
+      "placement": {
+        "x": 136.32061,
+        "y": 184.74,
+        "width": 34.66921,
+        "height": 53.89486
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-white-mask-red-streaks-greave-back",
+      "variantId": "series03-white-mask-red-streaks",
+      "slot": "greave-back",
+      "name": "Jambière gauche noire et rouge",
+      "src": "/assets/user-variants/series03-white-mask-red-streaks/greave-back.png",
+      "bone": "legBackLower",
+      "z": 39,
+      "placement": {
+        "x": 83.62341,
+        "y": 273.66,
+        "width": 31.89567,
+        "height": 74.54269
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-white-mask-red-streaks-greave-front",
+      "variantId": "series03-white-mask-red-streaks",
+      "slot": "greave-front",
+      "name": "Jambière droite noire et rouge",
+      "src": "/assets/user-variants/series03-white-mask-red-streaks/greave-front.png",
+      "bone": "legFrontLower",
+      "z": 41,
+      "placement": {
+        "x": 140.48091,
+        "y": 273.66,
+        "width": 31.89567,
+        "height": 73.60539
+      },
+      "removable": true
+    }
+  ],
+  "weapons": [],
+  "weaponAssets": [],
+  "verification": {
+    "id": "series03-white-mask-red-streaks",
+    "sourceKitSha256": "ae6a630e1f7137a16ab6b1234e80298dde174ac4678f585bc348b0ef492d8d09",
+    "equipmentSources": {},
+    "fullCrop": [
+      34,
+      12,
+      413,
+      987
+    ],
+    "bodyCrop": [
+      459,
+      13,
+      399,
+      984
+    ],
+    "sourceBodySize": [
+      399,
+      984
+    ],
+    "bodyPartCount": 15,
+    "bodyReconstructionMaxRGBAError": 0,
+    "gearCount": 12,
+    "weaponCount": 0,
+    "assets": [
+      {
+        "path": "public/assets/user-variants/series03-white-mask-red-streaks/head.png",
+        "width": 379,
+        "height": 217,
+        "sha256": "3f27e59bcb291c5a24642cf734486c15a9d18ac1cc13e9da42d8a72b46fba5cd",
+        "bytes": 96122,
+        "visiblePixels": 62875,
+        "transparentPixels": 19368,
+        "bounds": [
+          0,
+          0,
+          379,
+          217
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-white-mask-red-streaks/torso.png",
+        "width": 236,
+        "height": 327,
+        "sha256": "7e15d09ff36162e758c5d001b9bcb9bfee8b16ae041afeb12c13adf45faa6a46",
+        "bytes": 97068,
+        "visiblePixels": 53866,
+        "transparentPixels": 23306,
+        "bounds": [
+          0,
+          0,
+          236,
+          327
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-white-mask-red-streaks/pelvis.png",
+        "width": 207,
+        "height": 266,
+        "sha256": "e5b7d64f0c62a2e2b607830fd2e4d3c2a21f5a2201c29541aaad9604e6a05909",
+        "bytes": 43086,
+        "visiblePixels": 24656,
+        "transparentPixels": 30406,
+        "bounds": [
+          0,
+          0,
+          207,
+          266
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-white-mask-red-streaks/upper-arm-back.png",
+        "width": 142,
+        "height": 199,
+        "sha256": "c3046b0082beeeb783724fe854a099a2293e4cf7e734b9818ea54a53868c8734",
+        "bytes": 27719,
+        "visiblePixels": 15508,
+        "transparentPixels": 12750,
+        "bounds": [
+          0,
+          0,
+          142,
+          199
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-white-mask-red-streaks/upper-arm-front.png",
+        "width": 141,
+        "height": 199,
+        "sha256": "e671dc9352d955dffb04ed635006541f1bf57637d993a476bf6886eabfcf06cf",
+        "bytes": 28069,
+        "visiblePixels": 15913,
+        "transparentPixels": 12146,
+        "bounds": [
+          0,
+          0,
+          141,
+          199
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-white-mask-red-streaks/forearm-back.png",
+        "width": 100,
+        "height": 176,
+        "sha256": "29abb9ff28b2111777e10e57a4b3e70c4047bfbac42d955dead965a02f9aa86d",
+        "bytes": 22922,
+        "visiblePixels": 13316,
+        "transparentPixels": 4284,
+        "bounds": [
+          0,
+          0,
+          100,
+          176
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-white-mask-red-streaks/forearm-front.png",
+        "width": 100,
+        "height": 176,
+        "sha256": "58fc1eaa15e0538f9942baa39c8b6152400ad52a81113602573d6b82b2c9ec50",
+        "bytes": 23870,
+        "visiblePixels": 14116,
+        "transparentPixels": 3484,
+        "bounds": [
+          0,
+          0,
+          100,
+          176
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-white-mask-red-streaks/hand-back.png",
+        "width": 76,
+        "height": 122,
+        "sha256": "1b82a141cff28d22317e1f77f3b7e85c21d905fe598ac420a6a1e761f35ad068",
+        "bytes": 13755,
+        "visiblePixels": 7912,
+        "transparentPixels": 1360,
+        "bounds": [
+          0,
+          0,
+          76,
+          122
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-white-mask-red-streaks/hand-front.png",
+        "width": 76,
+        "height": 123,
+        "sha256": "85e77b9edc896cfe907f9e8d8cd8e0b133840944aefc53e4ca5dff6bd363ca0e",
+        "bytes": 13847,
+        "visiblePixels": 8044,
+        "transparentPixels": 1304,
+        "bounds": [
+          0,
+          0,
+          76,
+          123
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-white-mask-red-streaks/thigh-back.png",
+        "width": 92,
+        "height": 266,
+        "sha256": "7c3fde054f2342c8bf6d1ee2147d2bcf0817cf136d096eae206335e91316f792",
+        "bytes": 34410,
+        "visiblePixels": 20439,
+        "transparentPixels": 4033,
+        "bounds": [
+          0,
+          0,
+          92,
+          266
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-white-mask-red-streaks/thigh-front.png",
+        "width": 106,
+        "height": 266,
+        "sha256": "274b85751d08d1ace2efa54c73e185020ab17c41075c66bf0c7e27e0dfc9c197",
+        "bytes": 35333,
+        "visiblePixels": 20748,
+        "transparentPixels": 7448,
+        "bounds": [
+          0,
+          0,
+          106,
+          266
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-white-mask-red-streaks/shin-back.png",
+        "width": 142,
+        "height": 281,
+        "sha256": "e5b436781ee5c980549829d6c55f91caf4c91fdc6516ed3d8146570a4049bc97",
+        "bytes": 36838,
+        "visiblePixels": 21411,
+        "transparentPixels": 18491,
+        "bounds": [
+          0,
+          0,
+          142,
+          281
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-white-mask-red-streaks/shin-front.png",
+        "width": 136,
+        "height": 281,
+        "sha256": "6fa6c520cd93f8c239f669a1ab9a5a3d35902fb99cb716faba3df958fca4e07c",
+        "bytes": 39203,
+        "visiblePixels": 23608,
+        "transparentPixels": 14608,
+        "bounds": [
+          0,
+          0,
+          136,
+          281
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-white-mask-red-streaks/foot-back.png",
+        "width": 103,
+        "height": 90,
+        "sha256": "e523a6a69f5a4155021f78ebd12ced792776b9dca229b31e575823e8edf21e1a",
+        "bytes": 13249,
+        "visiblePixels": 7183,
+        "transparentPixels": 2087,
+        "bounds": [
+          0,
+          0,
+          103,
+          90
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-white-mask-red-streaks/foot-front.png",
+        "width": 103,
+        "height": 90,
+        "sha256": "0260e4ca814bd54dea0ab9420c434c7e5668d9d5e3fc9a3c889342a0b093d7ec",
+        "bytes": 13469,
+        "visiblePixels": 7077,
+        "transparentPixels": 2193,
+        "bounds": [
+          0,
+          0,
+          103,
+          90
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-white-mask-red-streaks/mask.png",
+        "width": 187,
+        "height": 207,
+        "sha256": "ad2fbb12f5bc329be211e3768707c450095ec077ef4a6f06f05523f1c0c444c5",
+        "bytes": 75353,
+        "visiblePixels": 37601,
+        "transparentPixels": 1108,
+        "bounds": [
+          0,
+          0,
+          187,
+          207
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-white-mask-red-streaks/dreads.png",
+        "width": 220,
+        "height": 269,
+        "sha256": "058409b090d2beb2dde7496dafe1ed1dd2e28a3843f0008ac867db02cd5cb418",
+        "bytes": 96247,
+        "visiblePixels": 56632,
+        "transparentPixels": 2548,
+        "bounds": [
+          0,
+          0,
+          220,
+          269
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-white-mask-red-streaks/chest.png",
+        "width": 221,
+        "height": 294,
+        "sha256": "effbc6af16905e96d52a79c625808a65167662fba4720fd3d3b685da46fd1bd6",
+        "bytes": 116963,
+        "visiblePixels": 59604,
+        "transparentPixels": 5370,
+        "bounds": [
+          0,
+          0,
+          221,
+          294
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-white-mask-red-streaks/shoulder-back.png",
+        "width": 165,
+        "height": 181,
+        "sha256": "0335572ae27366721fdb8f4accc22d0ded73591011f945e2bcc6880eb4c90c59",
+        "bytes": 50350,
+        "visiblePixels": 27320,
+        "transparentPixels": 2545,
+        "bounds": [
+          0,
+          0,
+          165,
+          181
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-white-mask-red-streaks/shoulder-front.png",
+        "width": 154,
+        "height": 181,
+        "sha256": "cdad0f9274b5558dad0ec712abc2b813fb42f63d117d6d45695e46ae55ab319f",
+        "bytes": 47767,
+        "visiblePixels": 24958,
+        "transparentPixels": 2916,
+        "bounds": [
+          0,
+          0,
+          154,
+          181
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-white-mask-red-streaks/gauntlet-back.png",
+        "width": 93,
+        "height": 180,
+        "sha256": "4a7d1ed79b523bb2e743651dce28fc3a116890d25af04bc6556ed871350bb984",
+        "bytes": 31681,
+        "visiblePixels": 16158,
+        "transparentPixels": 582,
+        "bounds": [
+          0,
+          0,
+          93,
+          180
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-white-mask-red-streaks/gauntlet-front.png",
+        "width": 101,
+        "height": 181,
+        "sha256": "29f868092c56e67e0a11f47b4e5d63c54fd4a2e278c2e76e8de7067bfc83a88e",
+        "bytes": 33018,
+        "visiblePixels": 17018,
+        "transparentPixels": 1263,
+        "bounds": [
+          0,
+          0,
+          101,
+          181
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-white-mask-red-streaks/belt.png",
+        "width": 240,
+        "height": 83,
+        "sha256": "8c09066dd26d229b1d8ff27a6f34c46760613e8abdf68d7e529115d5f1c02994",
+        "bytes": 35626,
+        "visiblePixels": 19920,
+        "transparentPixels": 0,
+        "bounds": [
+          0,
+          0,
+          240,
+          83
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-white-mask-red-streaks/thigh-armor-back.png",
+        "width": 113,
+        "height": 172,
+        "sha256": "44c3d059440603b128392cf9e191fb23b31b7af89eb3854f3627901d7dfa0047",
+        "bytes": 32278,
+        "visiblePixels": 17216,
+        "transparentPixels": 2220,
+        "bounds": [
+          0,
+          0,
+          113,
+          172
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-white-mask-red-streaks/thigh-armor-front.png",
+        "width": 110,
+        "height": 171,
+        "sha256": "38c01c5a953bea835458978cf5ce64fb862d6a8e1e33b7551e803c8d5be8990d",
+        "bytes": 32771,
+        "visiblePixels": 17769,
+        "transparentPixels": 1041,
+        "bounds": [
+          0,
+          0,
+          110,
+          171
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-white-mask-red-streaks/greave-back.png",
+        "width": 89,
+        "height": 208,
+        "sha256": "57558af0e1ad163070f69c33ae417d6e7d2710e5c61f468d6e87e80be2a6544b",
+        "bytes": 32106,
+        "visiblePixels": 17036,
+        "transparentPixels": 1476,
+        "bounds": [
+          0,
+          0,
+          89,
+          208
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-white-mask-red-streaks/greave-front.png",
+        "width": 91,
+        "height": 210,
+        "sha256": "fb185a0ba0dc6e8a0ff9dc0acb24539321df0e623cccdbf2bb9aa62941f1fa22",
+        "bytes": 31599,
+        "visiblePixels": 16748,
+        "transparentPixels": 2362,
+        "bounds": [
+          0,
+          0,
+          91,
+          210
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-white-mask-red-streaks/full.png",
+        "width": 1024,
+        "height": 1536,
+        "sha256": "bfd17e06f91440bd234c1d3eef59b3a030c0e6680cac6584a27196b8bba9a4a2",
+        "bytes": 992644,
+        "visiblePixels": 570029,
+        "transparentPixels": 1002835,
+        "bounds": [
+          235,
+          86,
+          790,
+          1464
+        ]
+      }
+    ],
+    "artStatus": "generated-unvalidated",
+    "canonicalFidelity": "not-certified-1-to-1",
+    "bodyHandSideBoundary": 0.19,
+    "series": "series03",
+    "sourceReferenceSha256": "dc42e52a43d2401924562bb19225f0e4950922a1fefb459d550dff9eb6326e37",
+    "layoutSha256": "59487a1d65c9035e139141a023cd1a7cbf1168652316ed6767381341eaf61818",
+    "inventorySubjectSha256": "3093e6d5d2ce6963af98f6f5c7ac7f962dd17628d295ad5d5a465dcc56ed533f"
+  }
+}

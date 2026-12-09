@@ -1,0 +1,54 @@
+{
+  "id": "military-ground-crew-alpha-study-20261206B",
+  "file": "art-source/archived-studies/military-ground-crew-alpha-study-20261206B.png",
+  "generatedSourceBasename": "exec-426902cc-d672-4306-8eab-c100a746eab9.png",
+  "sha256": "eaf23f49ad289b589a9b0dfb2007e4c274706482927ebb536e74a05986825625",
+  "width": 1024,
+  "height": 1536,
+  "mode": "RGBA",
+  "alphaExtrema": [
+    0,
+    254
+  ],
+  "alphaMeasurementThreshold": 16,
+  "bounds": {
+    "x": 202,
+    "y": 32,
+    "width": 577,
+    "height": 1485
+  },
+  "alphaNonzeroBounds": {
+    "x": 39,
+    "y": 30,
+    "width": 881,
+    "height": 1489
+  },
+  "transparentPixelRatio": 0.7140941619873047,
+  "generator": "OpenAI image_gen builtin",
+  "createdAt": "2026-12-06",
+  "transparentRequested": true,
+  "humanValidated": false,
+  "canonical1to1Validated": false,
+  "frames": 1,
+  "pixelEdits": [],
+  "copyPolicy": "byte-identical native image_gen PNG; no crop, rescale, recoloring or alpha repair",
+  "reviewStatus": "archived-not-runtime",
+  "runtimeIntegrated": false,
+  "archived": true,
+  "selectedRuntimeAssetId": "military-ground-crew",
+  "label": "Étude alpha plus claire du personnel au sol",
+  "prompt": "Use case: background-extraction\nAsset type: transparent game character sprite.\nInput image: the generated full-body ground crew soldier sprite is the edit target.\nChange only the background separation: remove all diffuse gray and brown cloudy backdrop, glow and floor haze around the man and between his legs and arms, replacing it with genuine fully transparent alpha. Preserve the man's existing painted figure, face, cap, clothing, pose, anatomy, dimensions and boots exactly as closely as possible. Make the solid clothing, skin and boots fully opaque; keep only the tiny natural antialiased edge partially transparent. Entire cap and boot soles remain visible. There must be no oval halo, vignette, mist, ground patch, shadow backdrop or checkerboard painted into the pixels. Only the single man on true transparency. Do not add a scene or objects.",
+  "references": [
+    {
+      "role": "generated-edit-target",
+      "url": "../../assets/military-ground-crew.png",
+      "sha256": "8fcc0666f80464184afb919c869a317b94c855e1cc621151553d109b10a7bf42"
+    }
+  ],
+  "reasonNotSelected": "La tentative de suppression du halo RGB a surtout éclairci le sujet. Les pixels extérieurs de la version initiale avaient déjà alpha0; version initiale plus sobre conservée.",
+  "initialGenerationProvenance": "../military-ground-crew.json",
+  "limitations": [
+    "Étude native conservée pour traçabilité, exclue du manifeste et du rendu.",
+    "Aucune validation humaine ou canonique1:1."
+  ]
+}

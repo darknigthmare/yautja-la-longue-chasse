@@ -1,0 +1,698 @@
+{
+  "status": "PASS",
+  "checkedAt": "2026-12-05T06:34:35.487Z",
+  "baselineCommit": "c452d231de2a7b9f6fc230d3723c43e55bad164e",
+  "scope": "Real React archive component, CSS and native sources in an isolated browser harness; no full game, campaign, animation, artistic certification or production build is inferred.",
+  "browserVersion": "153.0.8010.0",
+  "preferredCount": 2784,
+  "archiveRecords": 10,
+  "distinctPngContents": 9,
+  "checks": [
+    {
+      "name": "archive-only-records-and-unchanged-preferred-count",
+      "records": 10,
+      "distinctPngContents": 9,
+      "preferred": 2784,
+      "total": 3168,
+      "packs": 79
+    },
+    {
+      "name": "opens-current-library-with-history-off-and-close-focused"
+    },
+    {
+      "name": "historical-shortcut-and-honest-pack-summary"
+    },
+    {
+      "name": "history-off-hides-all-ten-drafts-and-explains-how-to-open-them"
+    },
+    {
+      "name": "history-on-restores-ten-drafts"
+    },
+    {
+      "name": "family-filter",
+      "kind": "reference"
+    },
+    {
+      "name": "family-filter",
+      "kind": "decor"
+    },
+    {
+      "name": "family-filter",
+      "kind": "equipment"
+    },
+    {
+      "name": "family-filter",
+      "kind": "npc"
+    },
+    {
+      "name": "group-filter",
+      "group": "phg-v182-historical-shock-gauntlet"
+    },
+    {
+      "name": "shortcut-clears-all-filters-and-restores-historical-scope"
+    },
+    {
+      "name": "native-archive-source-decoded-with-provenance-and-draft-status",
+      "id": "phg-v182-archive-20261205:original-3q"
+    },
+    {
+      "name": "native-archive-source-decoded-with-provenance-and-draft-status",
+      "id": "phg-v182-archive-20261205:preview-384x256"
+    },
+    {
+      "name": "native-archive-source-decoded-with-provenance-and-draft-status",
+      "id": "phg-v182-archive-20261205:red-emissive-mask"
+    },
+    {
+      "name": "native-archive-source-decoded-with-provenance-and-draft-status",
+      "id": "phg-v182-archive-20261205:light-pulse-01"
+    },
+    {
+      "name": "native-archive-source-decoded-with-provenance-and-draft-status",
+      "id": "phg-v182-archive-20261205:light-pulse-02"
+    },
+    {
+      "name": "native-archive-source-decoded-with-provenance-and-draft-status",
+      "id": "phg-v182-archive-20261205:light-pulse-03"
+    },
+    {
+      "name": "native-archive-source-decoded-with-provenance-and-draft-status",
+      "id": "phg-v182-archive-20261205:light-pulse-04"
+    },
+    {
+      "name": "native-archive-source-decoded-with-provenance-and-draft-status",
+      "id": "phg-v182-archive-20261205:emitter-crop-only"
+    },
+    {
+      "name": "native-archive-source-decoded-with-provenance-and-draft-status",
+      "id": "phg-v182-archive-20261205:lower-crank-crop-only"
+    },
+    {
+      "name": "native-archive-source-decoded-with-provenance-and-draft-status",
+      "id": "phg-v182-archive-20261205:upper-crank-crop-only"
+    },
+    {
+      "name": "mask-and-phase04-remain-distinct-records-for-identical-pixels"
+    },
+    {
+      "name": "existing-current-shortcut-resets-history-off"
+    },
+    {
+      "name": "manual-pack-selection-respects-current-history-setting"
+    },
+    {
+      "name": "mobile-image-controls-and-no-horizontal-overflow",
+      "width": 390,
+      "height": 844,
+      "overflow": {
+        "client": 372,
+        "scroll": 372
+      }
+    },
+    {
+      "name": "mobile-image-controls-and-no-horizontal-overflow",
+      "width": 320,
+      "height": 844,
+      "overflow": {
+        "client": 302,
+        "scroll": 302
+      }
+    },
+    {
+      "name": "escape-closes-and-restores-invoker-focus"
+    },
+    {
+      "name": "reopening-restores-current-default-selection"
+    },
+    {
+      "name": "executed-inputs-unchanged-and-no-browser-or-http-errors"
+    }
+  ],
+  "decoded": [
+    {
+      "id": "phg-v182-archive-20261205:original-3q",
+      "width": 1510,
+      "height": 1010,
+      "src": "/game/dlc-recovery/phg-v182-20261205/sprites/jotun-shock-gauntlet-original-3q-alpha-DRAFT.png",
+      "sha256": "cc6a9f27b7a0dc0e2741892fee1c7e741e7265630b86b02a8276a0bd1e2c21eb"
+    },
+    {
+      "id": "phg-v182-archive-20261205:preview-384x256",
+      "width": 384,
+      "height": 256,
+      "src": "/game/dlc-recovery/phg-v182-20261205/sprites/shock-gauntlet-3q-draft-preview-384x256.png",
+      "sha256": "f09b24dcdb3b76dbc0122afc6088b37e3f2118778fe793c1f237ecdb967df1b7"
+    },
+    {
+      "id": "phg-v182-archive-20261205:red-emissive-mask",
+      "width": 1510,
+      "height": 1010,
+      "src": "/game/dlc-recovery/phg-v182-20261205/vfx/shock-gauntlet-emissive-red-mask-study.png",
+      "sha256": "04f9b2d9af3eaef50ef35f3902a114eba7aed97dcb9d46bb104f89c944115838"
+    },
+    {
+      "id": "phg-v182-archive-20261205:light-pulse-01",
+      "width": 1510,
+      "height": 1010,
+      "src": "/game/dlc-recovery/phg-v182-20261205/vfx/shock-gauntlet-light-pulse-phase-01.png",
+      "sha256": "04c72deb86ca6ef2749bc4d472e91e9a299a9670dbc841a0c56cb5c93fc4cc78"
+    },
+    {
+      "id": "phg-v182-archive-20261205:light-pulse-02",
+      "width": 1510,
+      "height": 1010,
+      "src": "/game/dlc-recovery/phg-v182-20261205/vfx/shock-gauntlet-light-pulse-phase-02.png",
+      "sha256": "6b0a6d56d83fa5ed9d55d5e570058e425ea43d263f2a1e26a755a0027fb6d2de"
+    },
+    {
+      "id": "phg-v182-archive-20261205:light-pulse-03",
+      "width": 1510,
+      "height": 1010,
+      "src": "/game/dlc-recovery/phg-v182-20261205/vfx/shock-gauntlet-light-pulse-phase-03.png",
+      "sha256": "82cf5e439296afdc484bceb09e168834195204759d43169cc0ac1fe33baa98e5"
+    },
+    {
+      "id": "phg-v182-archive-20261205:light-pulse-04",
+      "width": 1510,
+      "height": 1010,
+      "src": "/game/dlc-recovery/phg-v182-20261205/vfx/shock-gauntlet-light-pulse-phase-04.png",
+      "sha256": "04f9b2d9af3eaef50ef35f3902a114eba7aed97dcb9d46bb104f89c944115838"
+    },
+    {
+      "id": "phg-v182-archive-20261205:emitter-crop-only",
+      "width": 337,
+      "height": 524,
+      "src": "/game/dlc-recovery/phg-v182-20261205/studies/emitter-front-CROP-ONLY.png",
+      "sha256": "2d0de84850e5397332828ccc5d429ab0508b404e132271bffc972a74ad44f27b"
+    },
+    {
+      "id": "phg-v182-archive-20261205:lower-crank-crop-only",
+      "width": 326,
+      "height": 295,
+      "src": "/game/dlc-recovery/phg-v182-20261205/studies/visible-lower-crank-CROP-ONLY.png",
+      "sha256": "81c2ccb9a3787c8bdda3b01ce8fe5458eca4801156be0a945446c604f8ebad4a"
+    },
+    {
+      "id": "phg-v182-archive-20261205:upper-crank-crop-only",
+      "width": 330,
+      "height": 244,
+      "src": "/game/dlc-recovery/phg-v182-20261205/studies/visible-upper-crank-CROP-ONLY.png",
+      "sha256": "b56c3f940a77c45bb943b1988f2628efb3a58051f6c53d7ef457218e8c000421"
+    }
+  ],
+  "comparisons": [
+    {
+      "asset": "phg-v182-archive-20261205:preview-384x256",
+      "src": "/game/dlc-recovery/phg-v182-20261205/sprites/jotun-shock-gauntlet-original-3q-alpha-DRAFT.png",
+      "sha256": "cc6a9f27b7a0dc0e2741892fee1c7e741e7265630b86b02a8276a0bd1e2c21eb",
+      "width": 1510,
+      "height": 1010
+    },
+    {
+      "asset": "phg-v182-archive-20261205:red-emissive-mask",
+      "src": "/game/dlc-recovery/phg-v182-20261205/sprites/jotun-shock-gauntlet-original-3q-alpha-DRAFT.png",
+      "sha256": "cc6a9f27b7a0dc0e2741892fee1c7e741e7265630b86b02a8276a0bd1e2c21eb",
+      "width": 1510,
+      "height": 1010
+    },
+    {
+      "asset": "phg-v182-archive-20261205:light-pulse-01",
+      "src": "/game/dlc-recovery/phg-v182-20261205/sprites/jotun-shock-gauntlet-original-3q-alpha-DRAFT.png",
+      "sha256": "cc6a9f27b7a0dc0e2741892fee1c7e741e7265630b86b02a8276a0bd1e2c21eb",
+      "width": 1510,
+      "height": 1010
+    },
+    {
+      "asset": "phg-v182-archive-20261205:light-pulse-02",
+      "src": "/game/dlc-recovery/phg-v182-20261205/sprites/jotun-shock-gauntlet-original-3q-alpha-DRAFT.png",
+      "sha256": "cc6a9f27b7a0dc0e2741892fee1c7e741e7265630b86b02a8276a0bd1e2c21eb",
+      "width": 1510,
+      "height": 1010
+    },
+    {
+      "asset": "phg-v182-archive-20261205:light-pulse-03",
+      "src": "/game/dlc-recovery/phg-v182-20261205/sprites/jotun-shock-gauntlet-original-3q-alpha-DRAFT.png",
+      "sha256": "cc6a9f27b7a0dc0e2741892fee1c7e741e7265630b86b02a8276a0bd1e2c21eb",
+      "width": 1510,
+      "height": 1010
+    },
+    {
+      "asset": "phg-v182-archive-20261205:light-pulse-04",
+      "src": "/game/dlc-recovery/phg-v182-20261205/sprites/jotun-shock-gauntlet-original-3q-alpha-DRAFT.png",
+      "sha256": "cc6a9f27b7a0dc0e2741892fee1c7e741e7265630b86b02a8276a0bd1e2c21eb",
+      "width": 1510,
+      "height": 1010
+    },
+    {
+      "asset": "phg-v182-archive-20261205:emitter-crop-only",
+      "src": "/game/dlc-recovery/phg-v182-20261205/sprites/jotun-shock-gauntlet-original-3q-alpha-DRAFT.png",
+      "sha256": "cc6a9f27b7a0dc0e2741892fee1c7e741e7265630b86b02a8276a0bd1e2c21eb",
+      "width": 1510,
+      "height": 1010
+    },
+    {
+      "asset": "phg-v182-archive-20261205:lower-crank-crop-only",
+      "src": "/game/dlc-recovery/phg-v182-20261205/sprites/jotun-shock-gauntlet-original-3q-alpha-DRAFT.png",
+      "sha256": "cc6a9f27b7a0dc0e2741892fee1c7e741e7265630b86b02a8276a0bd1e2c21eb",
+      "width": 1510,
+      "height": 1010
+    },
+    {
+      "asset": "phg-v182-archive-20261205:upper-crank-crop-only",
+      "src": "/game/dlc-recovery/phg-v182-20261205/sprites/jotun-shock-gauntlet-original-3q-alpha-DRAFT.png",
+      "sha256": "cc6a9f27b7a0dc0e2741892fee1c7e741e7265630b86b02a8276a0bd1e2c21eb",
+      "width": 1510,
+      "height": 1010
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "desktop-original-concept.png",
+      "bytes": 419230,
+      "sha256": "dfaacce7ba9616aeed1a195fce1cf31e28acd3e1b745cbf9adb68553f65aca30",
+      "viewport": {
+        "width": 1440,
+        "height": 1400
+      }
+    },
+    {
+      "file": "desktop-red-mask-study.png",
+      "bytes": 99965,
+      "sha256": "5c4c505fa41becca3e1d5ff54735a8e97b7007620ca9cdb90afd703d2288b340",
+      "viewport": {
+        "width": 1440,
+        "height": 1400
+      }
+    },
+    {
+      "file": "desktop-crop-original-comparison.png",
+      "bytes": 524722,
+      "sha256": "d503a73f8c308bbc85bea7b3f45b83ac3a9a01478cbade29fa8023a0f25c313e",
+      "viewport": {
+        "width": 1440,
+        "height": 1400
+      }
+    },
+    {
+      "file": "mobile-390-original-image.png",
+      "bytes": 146388,
+      "sha256": "1c877e10d98652fae3f771fdb4b0353b1ea3a2ecbf0358376bb4534fe0c422f7",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "file": "mobile-320-source-details.png",
+      "bytes": 57926,
+      "sha256": "812d12ee578c98bb5e6923d5fad1a994f933bfb0c743e5c9b6a6ecd062f0e6f3",
+      "viewport": {
+        "width": 320,
+        "height": 844
+      }
+    }
+  ],
+  "pageErrors": [],
+  "consoleErrors": [],
+  "httpErrors": [],
+  "failedRequests": [],
+  "executedInputs": [
+    {
+      "path": "app/game/RecentSpriteLibraryV85.module.css",
+      "bytes": 4559,
+      "sha256": "6c9eb32b7d6a2855b203d495b3ce7b32803b10a4497986a9dcb8b7d3aaeb8e55"
+    },
+    {
+      "path": "app/game/RecentSpriteLibraryV85.tsx",
+      "bytes": 23429,
+      "sha256": "4c34e2f6a9091f4ebbc4f80dc3956af5d70876a53ada3d615ba83389f5d78836"
+    },
+    {
+      "path": "app/game/data/archiveRecoveredCustomisationPr257.json",
+      "bytes": 16453,
+      "sha256": "e81eae4939c259ffbf5bdccf54cd51d7e6c931dc8aa6125bbe277db8e923dba5"
+    },
+    {
+      "path": "app/game/data/archiveRecoveredCustomisationPr257Lot09.json",
+      "bytes": 30954,
+      "sha256": "05b44f5da46aeb571ef260befaeb459d29d69626c345c7d718de5ee42b51154a"
+    },
+    {
+      "path": "app/game/data/archiveRecoveredCustomisationPr257Lot10.json",
+      "bytes": 46842,
+      "sha256": "9a38a967e7c4542e5d42dda212fb83fada40ee7e425ed0af3bd578c444619487"
+    },
+    {
+      "path": "app/game/data/archiveRecoveredCustomisationPr257Lot12.json",
+      "bytes": 23428,
+      "sha256": "e5a98f637463dd8591c89fc1cdb52a6fc82a7c869f62391ecb5b3df827b3340c"
+    },
+    {
+      "path": "app/game/data/archiveRecoveredCustomisationPr257Lot13.json",
+      "bytes": 16007,
+      "sha256": "811eaa8a771d7db9b9189d6fb9a485031910b2632bee7fd4ea58b0970f74b25b"
+    },
+    {
+      "path": "app/game/data/archiveRecoveredPitReferences20261204.json",
+      "bytes": 30275,
+      "sha256": "e43577ca7d85d840d139e0380d2c4d02960f055f52c372582ac6d258945933f5"
+    },
+    {
+      "path": "app/game/data/archiveRecoveredSprites20261204.json",
+      "bytes": 512329,
+      "sha256": "31982770d32d6f9d549a87cf4a8e80376a7c0482f1eb0188f1c8610727f19e24"
+    },
+    {
+      "path": "app/game/data/archiveRecoveredTrophySources20261204.json",
+      "bytes": 294832,
+      "sha256": "22435d1458992edd9da25e1c3e86c53042a06fde0653634a429f7d7a3ebb5442"
+    },
+    {
+      "path": "app/game/data/badlandsLatestSpritesV85.json",
+      "bytes": 173136,
+      "sha256": "9042016ffca3d0eb2fbe5d1ba2337f0707626268e3fa074f01b946363a5b6fdd"
+    },
+    {
+      "path": "app/game/data/badlandsLightingStudies20261204.json",
+      "bytes": 8691,
+      "sha256": "6e1bcb06288418cfcbf4f4f6834cb2879725c920998ab927a63ae9a576babc53"
+    },
+    {
+      "path": "app/game/data/badlandsNativeV15Sources20261204.json",
+      "bytes": 9829,
+      "sha256": "fc87279148368ab2c6eeddc7dca2f40eba23206d15c78dd67bb896b2c56d67e9"
+    },
+    {
+      "path": "app/game/data/badlandsSourceRecovery20261204.json",
+      "bytes": 18975,
+      "sha256": "ce9af146d49a94dadf630e96cd4cff997483c682feec271259b298dbc9d455c4"
+    },
+    {
+      "path": "app/game/data/buriedCradleRecoveredStates20261204.json",
+      "bytes": 30717,
+      "sha256": "6e30ed5c83cfe022af23e6cd895734e4d0690317eb602c915eac83d2dd6e6237"
+    },
+    {
+      "path": "app/game/data/driveArchiveAuditSpritesV87.json",
+      "bytes": 716841,
+      "sha256": "be7fbfcc05d74e438be13a07b75293f1b14fe72c34ba8d0a0930df8eadfe065b"
+    },
+    {
+      "path": "app/game/data/driveCompletionSpritesV87.json",
+      "bytes": 369095,
+      "sha256": "7267498250b468ffcebaf4f7569be46ba7a65e67289d08747d51b8a634ef096f"
+    },
+    {
+      "path": "app/game/data/driveGarrisonsV86.json",
+      "bytes": 190614,
+      "sha256": "5aa39786925f13e9b1ae5534c024d4639b1468f98f927f83d46411ac211653d6"
+    },
+    {
+      "path": "app/game/data/driveLatestSpritesV85.json",
+      "bytes": 47664,
+      "sha256": "1d6a02cddccc0c670f0e97d5a54afc69f5c0e6887026049d54aabac318cf788a"
+    },
+    {
+      "path": "app/game/data/driveNewDepositsSpritesV87.json",
+      "bytes": 654894,
+      "sha256": "46fa01616c3e2d0c221665d2aa924f5bb8362cf55db3512c49ef9035c0ac7f05"
+    },
+    {
+      "path": "app/game/data/driveNewDepositsSpritesV88.json",
+      "bytes": 9276,
+      "sha256": "bfd18989a6b8ec0bf2f0d18127888033b0c1bbb7f45593db19b6ae0c26075258"
+    },
+    {
+      "path": "app/game/data/driveNewDepositsSpritesV89.json",
+      "bytes": 32698,
+      "sha256": "0d4db0124038354d2ded44bfc3eda6ac244d085de3527c39b4d9c54fd612cfb8"
+    },
+    {
+      "path": "app/game/data/enforcerAlternativesV107.json",
+      "bytes": 40589,
+      "sha256": "ce86ab0eac7dbfdad443319b2b7f5f818a3877c3952895de5dad274bc5057372"
+    },
+    {
+      "path": "app/game/data/enforcerProductionV611.json",
+      "bytes": 86145,
+      "sha256": "8498df70b2079b2abc9b1a27894a99cd7ef86b453eb1bcacbf08f2babc0fc00b"
+    },
+    {
+      "path": "app/game/data/enforcerProductionV612.json",
+      "bytes": 87629,
+      "sha256": "2b393e3a7d07f6b6a894af348ddc0e779846ee25e3377d35e8e74754afd259b2"
+    },
+    {
+      "path": "app/game/data/enforcerProductionV613.json",
+      "bytes": 81966,
+      "sha256": "9222cf9561dd47538d75c903f50829205513147a65ecfea50f398f5ab85e0e52"
+    },
+    {
+      "path": "app/game/data/enforcerProductionV614.json",
+      "bytes": 49256,
+      "sha256": "721bf64fce4b7c88e98b139b690123f70e05e402c853e50032cca8ff43ad412a"
+    },
+    {
+      "path": "app/game/data/homeworldMmkSourceAccessRecovery20261204.json",
+      "bytes": 689326,
+      "sha256": "d1d0cc3576c9978c9b9a099413d7a0a70376c8295705ca727032b4ab43c225bf"
+    },
+    {
+      "path": "app/game/data/homeworldV236SourceRecovery20261204.json",
+      "bytes": 410421,
+      "sha256": "2f6052a20c0598d0471a72afd5295d09942ef6faf02dba08ccdf622c46d8a13e"
+    },
+    {
+      "path": "app/game/data/homeworldV241SourceRecovery20261204.json",
+      "bytes": 168112,
+      "sha256": "4b42a686850a515cf5f9d8c31c5ecfaddb71c8948bb1cb4fe17a40b06f139f60"
+    },
+    {
+      "path": "app/game/data/kokUrsaPortraitRecovery20261205.json",
+      "bytes": 6800,
+      "sha256": "0d6460fe5688fa3e07cd74a20835b053449381f8dbc8524ad1720472be962188"
+    },
+    {
+      "path": "app/game/data/npcProductionV615.json",
+      "bytes": 52512,
+      "sha256": "3d3c2a15d29f9877ad5ceb8ff7cf135c6dbca4bf9235f3f922179b7eb18e0733"
+    },
+    {
+      "path": "app/game/data/phgV182ArchiveRecovery20261205.json",
+      "bytes": 58313,
+      "sha256": "ddb5de9998d04bed67d0e6a5b12ccf272482bb685fde8d2f3487fdb9bc82f5df"
+    },
+    {
+      "path": "app/game/data/predator2018SourceRecovery20261205.json",
+      "bytes": 5445,
+      "sha256": "9e14e7925055b5aafcff3621c496be79ccd0f5a72a912d1f41b63af9ae44ced5"
+    },
+    {
+      "path": "app/game/data/recentApprovedHuntersV85.json",
+      "bytes": 15058,
+      "sha256": "0f2b0a279210cde6b29be259313e761f71355f8eb6b824ac81589756dec1d4e3"
+    },
+    {
+      "path": "app/game/data/recentNpcSourceMetadataV85.json",
+      "bytes": 656669,
+      "sha256": "3af8c3bbf341ea87918dfedbce5f725e3af3177f42f294cb7bcc78601460710f"
+    },
+    {
+      "path": "app/game/data/recentSpriteLibraryV85.json",
+      "bytes": 2570627,
+      "sha256": "27815ceda24e8698f43c2f8d6b6a52d7a02ce6c632527bdeab612c2e78cf6b6e"
+    },
+    {
+      "path": "app/game/data/rtsV238SourceRecovery20261204.json",
+      "bytes": 124248,
+      "sha256": "984959533eccb1d1e8f0eefd8f10b0eae0875d5da20aa4e3829f7f8ad85af237"
+    },
+    {
+      "path": "app/game/data/rtsV239V241SourceRecovery20261205.json",
+      "bytes": 397399,
+      "sha256": "944ab45d5febc09a217854ccf3e9188d08f24f7a0aea2a7643f9af9d89979d11"
+    },
+    {
+      "path": "app/game/data/rtsV242SourceRecovery20261205.json",
+      "bytes": 253749,
+      "sha256": "53d566ed2a933d94c9ef9a82606d6aeea5b63d950d6f46ead21291ddf86fa769"
+    },
+    {
+      "path": "app/game/systems/recentSpriteCodexV85.ts",
+      "bytes": 4860,
+      "sha256": "1d195517321f59e076b434a43c75f1678fa95461375d9236b003384d7edbbe1f"
+    },
+    {
+      "path": "app/game/systems/recentSpriteLibraryV85.ts",
+      "bytes": 25520,
+      "sha256": "52ee3131dc4026841350fadc9b39c59e7425866036c3f04ddebd57752e874712"
+    },
+    {
+      "path": "app/globals.css",
+      "bytes": 143806,
+      "sha256": "2388e0e93465105ad0172152ddc661d96ff5006b7c75575cd00614915287f87d"
+    },
+    {
+      "path": "scripts/qa-phg-v182-gallery-20261205.mjs",
+      "bytes": 18984,
+      "sha256": "5f7cb1ee5c55b4dea93bffb9b033aecd5f5d733b4769bd5ac8bca050f85c0ef8"
+    }
+  ],
+  "servedAssets": [
+    {
+      "src": "/game/imports/archive-recovery-20261204/customisation-lot05/jungle-shoulder-right.png",
+      "bytes": 1756879,
+      "sha256": "d5aa01a1bb90216e4bfd262ad58357267553b0b83f2038c1dc47d025bc42eac0"
+    },
+    {
+      "src": "/game/imports/archive-recovery-20261204/customisation-lot05/feral-shield-cuff-folded.png",
+      "bytes": 1324352,
+      "sha256": "57b2699b70977755197d90132662793af474d56238563d9d256ba667045e61b3"
+    },
+    {
+      "src": "/game/imports/archive-recovery-20261204/customisation-lot05/feral-shield-deployed.png",
+      "bytes": 2548757,
+      "sha256": "bfe9ff5169b94405e2ed19a9c5bf68fe20cfda159028ca8183bc8defa0b81dd8"
+    },
+    {
+      "src": "/game/imports/archive-recovery-20261204/customisation-lot05/feral-waist-front-plates.png",
+      "bytes": 1608087,
+      "sha256": "3f4e8d53a95b0f79696cab372c48bad0b0d97e3682402437c50d37a1d73c2378"
+    },
+    {
+      "src": "/game/imports/archive-recovery-20261204/customisation-lot05/jungle-wrist-computer-closed-r2.png",
+      "bytes": 2421596,
+      "sha256": "3a0e9de4ff9627cef538b4a907225657f10fea0e36fe365900451704d8ad5804"
+    },
+    {
+      "src": "/game/imports/archive-recovery-20261204/customisation-lot05/jungle-thigh-plate-right-r2.png",
+      "bytes": 2517707,
+      "sha256": "bb679855144cea5521ef9befa7cbc8649acb4d7293ce0ec62795a96b0f16ab14"
+    },
+    {
+      "src": "/game/imports/archive-recovery-20261204/customisation-lot05/jungle-shin-guard-right-r2.png",
+      "bytes": 2085837,
+      "sha256": "306c64e6e02d9d41377792817fd3ad1ef97d3d44e5e4fb5e3f603710b5190428"
+    },
+    {
+      "src": "/game/imports/archive-recovery-20261204/customisation-lot05/jungle-shoulder-left-r2.png",
+      "bytes": 2512317,
+      "sha256": "5ee47eb9598bf4c6d0899722fc6b86afa2c16f111b5d9b5a12878f80b1b28c9e"
+    },
+    {
+      "src": "/game/imports/archive-recovery-20261204/customisation-lot05/city-combistick-extended.png",
+      "bytes": 322563,
+      "sha256": "b52aec3d88abcfeab16b6719f7d914d562302bcc1dfd1f65628bc2f9e798d437"
+    },
+    {
+      "src": "/game/imports/archive-recovery-20261204/customisation-lot05/jungle-knee-guard-right.png",
+      "bytes": 1693284,
+      "sha256": "545bc54300416b211cda128a5c216f512652e9fbb235ac17db37c4bbd6e5fff1"
+    },
+    {
+      "src": "/game/imports/archive-recovery-20261204/customisation-lot05/city-smart-disc-front.png",
+      "bytes": 2375238,
+      "sha256": "7da340b74e3637de2dfbad2c7778cb6e3439a69cc458ec58a970d7f49a45da07"
+    },
+    {
+      "src": "/game/imports/archive-recovery-20261204/customisation-lot05/jungle-shin-guard-left.png",
+      "bytes": 2350061,
+      "sha256": "50ad76bf68ef91918eb4d458d90e5633ff0823b3db2a17681ea882b8f1fd7729"
+    },
+    {
+      "src": "/game/imports/archive-recovery-20261204/customisation-lot05/city-combistick-collapsed.png",
+      "bytes": 1105548,
+      "sha256": "c9f35551832fcbf1ce96a7b276c3df748955a3a0b1e60c3f77e1f93097eac8ec"
+    },
+    {
+      "src": "/game/imports/archive-recovery-20261204/customisation-lot05/classic-balanced-city-reference-body.png",
+      "bytes": 2100673,
+      "sha256": "313b2dcb7351ac37c991a37f57f9e8abb10a75280bc4d033838b9bf3f5177c20"
+    },
+    {
+      "src": "/game/imports/archive-recovery-20261204/customisation-lot05/city-wrist-computer-open.png",
+      "bytes": 2140063,
+      "sha256": "a2ef7dbda5f5214d8c2a5e6dece8e398e79fc77021418bbd0d5bd779e920a679"
+    },
+    {
+      "src": "/game/imports/archive-recovery-20261204/customisation-lot05/jungle-plasmacaster-barrel.png",
+      "bytes": 1650515,
+      "sha256": "6880df69857f3b7c663c19160cf2cf464150a2e3c1246295c9dc8b36420577d3"
+    },
+    {
+      "src": "/game/imports/archive-recovery-20261204/customisation-lot05/super-balanced-berserker-reference-body.png",
+      "bytes": 2097604,
+      "sha256": "ccf70a94e59f8cd4198b0f24caad153fd146e8116cc81031ea303f8f7760667a"
+    },
+    {
+      "src": "/game/imports/archive-recovery-20261204/customisation-lot05/golden-angel-back-scabbard.png",
+      "bytes": 1958578,
+      "sha256": "95eef44dfcebcf1baadfa663369ce0c651c65d89fbb7623723a79f03d4d68b4f"
+    },
+    {
+      "src": "/game/dlc-recovery/phg-v182-20261205/sprites/jotun-shock-gauntlet-original-3q-alpha-DRAFT.png",
+      "bytes": 2149670,
+      "sha256": "cc6a9f27b7a0dc0e2741892fee1c7e741e7265630b86b02a8276a0bd1e2c21eb"
+    },
+    {
+      "src": "/game/dlc-recovery/phg-v182-20261205/sprites/shock-gauntlet-3q-draft-preview-384x256.png",
+      "bytes": 157413,
+      "sha256": "f09b24dcdb3b76dbc0122afc6088b37e3f2118778fe793c1f237ecdb967df1b7"
+    },
+    {
+      "src": "/game/dlc-recovery/phg-v182-20261205/vfx/shock-gauntlet-light-pulse-phase-01.png",
+      "bytes": 66363,
+      "sha256": "04c72deb86ca6ef2749bc4d472e91e9a299a9670dbc841a0c56cb5c93fc4cc78"
+    },
+    {
+      "src": "/game/dlc-recovery/phg-v182-20261205/vfx/shock-gauntlet-light-pulse-phase-02.png",
+      "bytes": 91575,
+      "sha256": "6b0a6d56d83fa5ed9d55d5e570058e425ea43d263f2a1e26a755a0027fb6d2de"
+    },
+    {
+      "src": "/game/dlc-recovery/phg-v182-20261205/vfx/shock-gauntlet-emissive-red-mask-study.png",
+      "bytes": 134345,
+      "sha256": "04f9b2d9af3eaef50ef35f3902a114eba7aed97dcb9d46bb104f89c944115838"
+    },
+    {
+      "src": "/game/dlc-recovery/phg-v182-20261205/vfx/shock-gauntlet-light-pulse-phase-03.png",
+      "bytes": 111252,
+      "sha256": "82cf5e439296afdc484bceb09e168834195204759d43169cc0ac1fe33baa98e5"
+    },
+    {
+      "src": "/game/dlc-recovery/phg-v182-20261205/vfx/shock-gauntlet-light-pulse-phase-04.png",
+      "bytes": 134345,
+      "sha256": "04f9b2d9af3eaef50ef35f3902a114eba7aed97dcb9d46bb104f89c944115838"
+    },
+    {
+      "src": "/game/dlc-recovery/phg-v182-20261205/studies/emitter-front-CROP-ONLY.png",
+      "bytes": 299151,
+      "sha256": "2d0de84850e5397332828ccc5d429ab0508b404e132271bffc972a74ad44f27b"
+    },
+    {
+      "src": "/game/dlc-recovery/phg-v182-20261205/studies/visible-lower-crank-CROP-ONLY.png",
+      "bytes": 80272,
+      "sha256": "81c2ccb9a3787c8bdda3b01ce8fe5458eca4801156be0a945446c604f8ebad4a"
+    },
+    {
+      "src": "/game/dlc-recovery/phg-v182-20261205/studies/visible-upper-crank-CROP-ONLY.png",
+      "bytes": 73064,
+      "sha256": "b56c3f940a77c45bb943b1988f2628efb3a58051f6c53d7ef457218e8c000421"
+    },
+    {
+      "src": "/assets/produced-bodies/classic-balanced-alpha-equipped-front-lot13.png",
+      "bytes": 2371695,
+      "sha256": "e620d169ecc70f2ef4c51294d2fd2b6b669c08f3391bc1b035d138063487fb3a"
+    },
+    {
+      "src": "/assets/produced-arsenal/viking-battle-axe-phg.png",
+      "bytes": 684910,
+      "sha256": "1fa144ae51363f4071764bfcbd76daa43bdb00e5f15974ab15a2c4835d275778"
+    },
+    {
+      "src": "/assets/produced-arsenal/valkyrie-norse-hammer-phg.png",
+      "bytes": 1496020,
+      "sha256": "84aecfb905002b10fb653b8107f0b928b9d523e2b338973f3d1b7ef22ce64941"
+    }
+  ]
+}

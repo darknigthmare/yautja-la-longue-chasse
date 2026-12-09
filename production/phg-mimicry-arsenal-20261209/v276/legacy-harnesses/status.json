@@ -1,0 +1,211 @@
+{
+  "baseline": "6e5fe8425475c31ea013ddad942d317aacb4e7b5",
+  "files": [
+    {
+      "path": "scripts/qa-culture-endgame-v20-20261206.mjs",
+      "sha256": "2c9798983673b36b54e5a064692cb370504312c0b4378562a5235f3fbc72f18a",
+      "syntaxExitCode": 0
+    },
+    {
+      "path": "scripts/qa-culture-leader-v20-20261206.mjs",
+      "sha256": "62075b3f63b1729ca65b38b6d02eb2dcc9ec47c6046886d7bbafa84d61d48f54",
+      "syntaxExitCode": 0
+    },
+    {
+      "path": "scripts/qa-hunt-lifecycle-browser-v112.mjs",
+      "sha256": "774b9702c74dab9935aeaf3f20b2cbe3e2d8d093ea871432a6d85505f0909652",
+      "syntaxExitCode": 0
+    },
+    {
+      "path": "scripts/qa-workshop-save-browser-v94.mjs",
+      "sha256": "8025413fd1a8d01c198f01d804dba6535007493cf0b831f484ac50e19134ebb1",
+      "syntaxExitCode": 0
+    },
+    {
+      "path": "tests/clan-ship-return-escort-ui.test.mjs",
+      "sha256": "d26dc525e5574d8501c2587ea197e74527d9bcca3717662f85c23474dd8608b9",
+      "syntaxExitCode": 0
+    },
+    {
+      "path": "tests/conservation-persistence-ui-v112.test.mjs",
+      "sha256": "7c3aa8ef093678bb3fd2bfe7e5e709dd8a6e29b36476ec67f701dd4021c44333",
+      "syntaxExitCode": 0
+    },
+    {
+      "path": "tests/field-tool-purchase-ui-v111.test.mjs",
+      "sha256": "e296a7a7cac38582b741b83a345779478fb6658be58f6f4621977e8205c88d27",
+      "syntaxExitCode": 0
+    },
+    {
+      "path": "tests/game-client-exploration-persistence.test.mjs",
+      "sha256": "44e674b9c3b6dc632bf993780d5888aa8e57247f982a700d6aec91ad58744109",
+      "syntaxExitCode": 0
+    },
+    {
+      "path": "tests/game-client-solo-v70-integration.test.mjs",
+      "sha256": "cac5374f1ec7567bfe2b8f6e5724a1a4cf90a356a6f8c2f73102ff6f365efcff",
+      "syntaxExitCode": 0
+    },
+    {
+      "path": "tests/game-client-solo-v90-integration.test.mjs",
+      "sha256": "7daba6880ff785cc9c625a9545008667e735b5c556e6f058ad5316f7327549fb",
+      "syntaxExitCode": 0
+    },
+    {
+      "path": "tests/helpers/companion-care-session-v28.mjs",
+      "sha256": "7ae24724e24d5ce3c9a127fe471394a75ef117c997ad3b315261cec3b84d746e",
+      "syntaxExitCode": 0
+    },
+    {
+      "path": "tests/homeworld-build5-origin-residence-integration.test.mjs",
+      "sha256": "f625d048069caed2468e1a047c79a4245113c9f1fb4135cfc46aefe851e9602f",
+      "syntaxExitCode": 0
+    },
+    {
+      "path": "tests/homeworld-contracts-v68-integration.test.mjs",
+      "sha256": "6849c313c285f8fb621e629eb603df333f61b84794a247cd9572ad6a0ff5323f",
+      "syntaxExitCode": 0
+    },
+    {
+      "path": "tests/homeworld-region-return-game-client-v1.test.mjs",
+      "sha256": "b17cb51e3276b8ac85dfd7975ec3866723d6369f5b8cbf0e860b5778fb3e60e5",
+      "syntaxExitCode": 0
+    },
+    {
+      "path": "tests/homeworld-region-return-v68.test.mjs",
+      "sha256": "7609b882bb0f8f2ffe843d5d636453e13ff285b09fa78b1dc78ea50bb033910b",
+      "syntaxExitCode": 0
+    },
+    {
+      "path": "tests/hunt-support-game-client-v2.test.mjs",
+      "sha256": "b3affbdb87a26704b707165182aa9f290666261eb20571ae69cf723506fbd904",
+      "syntaxExitCode": 0
+    },
+    {
+      "path": "tests/hunt-support-recovery-v2.test.mjs",
+      "sha256": "b0e548b57dd1408b4e6fa0213a7d3a892f67847f5ea5c4c5c31b8ba828f0f797",
+      "syntaxExitCode": 0
+    },
+    {
+      "path": "tests/open-travel-settlement-v229.test.mjs",
+      "sha256": "d3f3500a062cc0964117aa27787e0697fbdadb4cd8a9b5065e3ee931625880d2",
+      "syntaxExitCode": 0
+    },
+    {
+      "path": "tests/player-prosthetics-return-v1.test.mjs",
+      "sha256": "39110f38e3d6a53fa8cef8c7a74f4a62db6dc5aaa3ae548d8e79ae7dc61938e8",
+      "syntaxExitCode": 0
+    },
+    {
+      "path": "tests/save-social-reconciliation.test.mjs",
+      "sha256": "11a411fbd6f2aeee014a86a4de668cba490f53593da963e62321fd87716e9ec4",
+      "syntaxExitCode": 0
+    },
+    {
+      "path": "tests/ship-boarding-campaign-owner-v15.test.mjs",
+      "sha256": "b3b1c8831ce8f3e0bccf689230b814ba6d558cee4d8e86064b2d5afe37428962",
+      "syntaxExitCode": 0
+    },
+    {
+      "path": "tests/trophy-workshop-commit-v94.test.mjs",
+      "sha256": "a862e75ace55fdb7b2b4c42e4c7dfe7408777ae54d235d603885ddf418e5b365",
+      "syntaxExitCode": 0
+    }
+  ],
+  "scope": "Legacy test and browser harness dependency bindings only; no production edits.",
+  "syntaxPassed": true,
+  "suite": {
+    "command": [
+      "node",
+      "--max-old-space-size=900",
+      "--test",
+      "--test-reporter=tap",
+      "--test-concurrency=1",
+      "tests/clan-ship-return-escort-ui.test.mjs",
+      "tests/companion-departure-session-v29.test.mjs",
+      "tests/companion-recovery-session-v28.test.mjs",
+      "tests/conservation-persistence-ui-v112.test.mjs",
+      "tests/field-tool-purchase-ui-v111.test.mjs",
+      "tests/game-client-exploration-persistence.test.mjs",
+      "tests/game-client-solo-v70-integration.test.mjs",
+      "tests/game-client-solo-v90-integration.test.mjs",
+      "tests/homeworld-build5-origin-residence-integration.test.mjs",
+      "tests/homeworld-contracts-v68-integration.test.mjs",
+      "tests/homeworld-region-return-game-client-v1.test.mjs",
+      "tests/homeworld-region-return-v68.test.mjs",
+      "tests/hunt-support-game-client-v2.test.mjs",
+      "tests/hunt-support-recovery-v2.test.mjs",
+      "tests/open-travel-settlement-v229.test.mjs",
+      "tests/player-prosthetics-return-v1.test.mjs",
+      "tests/save-social-reconciliation.test.mjs",
+      "tests/ship-boarding-campaign-owner-v15.test.mjs",
+      "tests/trophy-workshop-commit-v94.test.mjs"
+    ],
+    "status": "incomplete-stopped",
+    "testFiles": 19,
+    "exitCode": 130,
+    "reason": "Stopped by parent instruction after repeated SIGKILL workers; no complete suite summary.",
+    "observedPassedCases": 40,
+    "observedFailedCases": 5,
+    "observedKilledWorkers": 3,
+    "sourceSha256": {
+      "scripts/qa-culture-endgame-v20-20261206.mjs": "2c9798983673b36b54e5a064692cb370504312c0b4378562a5235f3fbc72f18a",
+      "scripts/qa-culture-leader-v20-20261206.mjs": "62075b3f63b1729ca65b38b6d02eb2dcc9ec47c6046886d7bbafa84d61d48f54",
+      "scripts/qa-hunt-lifecycle-browser-v112.mjs": "774b9702c74dab9935aeaf3f20b2cbe3e2d8d093ea871432a6d85505f0909652",
+      "scripts/qa-workshop-save-browser-v94.mjs": "8025413fd1a8d01c198f01d804dba6535007493cf0b831f484ac50e19134ebb1",
+      "tests/clan-ship-return-escort-ui.test.mjs": "d26dc525e5574d8501c2587ea197e74527d9bcca3717662f85c23474dd8608b9",
+      "tests/conservation-persistence-ui-v112.test.mjs": "7c3aa8ef093678bb3fd2bfe7e5e709dd8a6e29b36476ec67f701dd4021c44333",
+      "tests/field-tool-purchase-ui-v111.test.mjs": "e296a7a7cac38582b741b83a345779478fb6658be58f6f4621977e8205c88d27",
+      "tests/game-client-exploration-persistence.test.mjs": "70626c34d62fa5213c639d7ae2da60e5ed8ad0dd49da6d7e9c5d43e4ce6b7e3f",
+      "tests/game-client-solo-v70-integration.test.mjs": "cac5374f1ec7567bfe2b8f6e5724a1a4cf90a356a6f8c2f73102ff6f365efcff",
+      "tests/game-client-solo-v90-integration.test.mjs": "7daba6880ff785cc9c625a9545008667e735b5c556e6f058ad5316f7327549fb",
+      "tests/helpers/companion-care-session-v28.mjs": "7ae24724e24d5ce3c9a127fe471394a75ef117c997ad3b315261cec3b84d746e",
+      "tests/homeworld-build5-origin-residence-integration.test.mjs": "f625d048069caed2468e1a047c79a4245113c9f1fb4135cfc46aefe851e9602f",
+      "tests/homeworld-contracts-v68-integration.test.mjs": "6849c313c285f8fb621e629eb603df333f61b84794a247cd9572ad6a0ff5323f",
+      "tests/homeworld-region-return-game-client-v1.test.mjs": "b17cb51e3276b8ac85dfd7975ec3866723d6369f5b8cbf0e860b5778fb3e60e5",
+      "tests/homeworld-region-return-v68.test.mjs": "7609b882bb0f8f2ffe843d5d636453e13ff285b09fa78b1dc78ea50bb033910b",
+      "tests/hunt-support-game-client-v2.test.mjs": "b3affbdb87a26704b707165182aa9f290666261eb20571ae69cf723506fbd904",
+      "tests/hunt-support-recovery-v2.test.mjs": "b0e548b57dd1408b4e6fa0213a7d3a892f67847f5ea5c4c5c31b8ba828f0f797",
+      "tests/open-travel-settlement-v229.test.mjs": "d3f3500a062cc0964117aa27787e0697fbdadb4cd8a9b5065e3ee931625880d2",
+      "tests/player-prosthetics-return-v1.test.mjs": "39110f38e3d6a53fa8cef8c7a74f4a62db6dc5aaa3ae548d8e79ae7dc61938e8",
+      "tests/save-social-reconciliation.test.mjs": "11a411fbd6f2aeee014a86a4de668cba490f53593da963e62321fd87716e9ec4",
+      "tests/ship-boarding-campaign-owner-v15.test.mjs": "b3b1c8831ce8f3e0bccf689230b814ba6d558cee4d8e86064b2d5afe37428962",
+      "tests/trophy-workshop-commit-v94.test.mjs": "a862e75ace55fdb7b2b4c42e4c7dfe7408777ae54d235d603885ddf418e5b365"
+    }
+  },
+  "explorationFollowup": {
+    "command": [
+      "node",
+      "--max-old-space-size=900",
+      "--test",
+      "--test-reporter=tap",
+      "--test-concurrency=1",
+      "tests/game-client-exploration-persistence.test.mjs"
+    ],
+    "status": "incomplete-worker-killed",
+    "sourceSha256": "44e674b9c3b6dc632bf993780d5888aa8e57247f982a700d6aec91ad58744109",
+    "reason": "Explicit parent authorization: bind initial reserve capture ref after 5 demonstrated ReferenceErrors; rerun only this file.",
+    "exitCode": 1,
+    "durationSeconds": 3.851,
+    "observedPassedCases": 0,
+    "observedFailedEntries": 1,
+    "signal": "SIGKILL",
+    "testCasesReported": 0
+  },
+  "frozen": true,
+  "assertionReview": "All original assertions and test definitions retained; no removed assertion lines in scoped diff.",
+  "reserveRefAudit": {
+    "scope": "Harnesses executing extracted GameClient persist",
+    "complete": true,
+    "paths": [
+      "tests/mimicry-campaign-write-v276.test.mjs",
+      "tests/game-client-ship-flow.test.mjs",
+      "tests/trophy-workshop-commit-v94.test.mjs",
+      "tests/player-prosthetics-return-v1.test.mjs",
+      "tests/homeworld-region-return-v68.test.mjs",
+      "tests/game-client-exploration-persistence.test.mjs"
+    ],
+    "result": "All six bind reserveCapturePendingUpdateRefV1; only exploration required the final one-line addition."
+  },
+  "finalSourceHashesVerified": true
+}

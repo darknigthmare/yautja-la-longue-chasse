@@ -1,0 +1,3334 @@
+[
+  {
+    "id": "first-city-ruins-q01",
+    "regionId": "first-city-ruins",
+    "number": 1,
+    "title": "Les crocs entre les socles",
+    "tier": "surface",
+    "arc": {
+      "id": "first-city-ruins-arc-a",
+      "title": "Chasser à l’ombre des anciens",
+      "chapter": 1,
+      "total": 3
+    },
+    "prerequisites": [],
+    "discovery": {
+      "kind": "trail",
+      "text": "Osh’ren propose les jardins occupés sous les premiers socles."
+    },
+    "premise": "Osh’ren te propose de chasser dans les jardins de pierre avant de te raconter leurs anciennes victoires. Deux occupations de Traqueurs donnent aux lieux une vie que les reliefs ne peuvent pas porter à ta place.",
+    "giver": {
+      "name": "Osh’ren",
+      "role": "Pisteur du clan",
+      "motive": "Il veut recevoir un récit présent dans un camp tourné vers les anciens.",
+      "limitedKnowledge": "Il connaît les socles, pas les déplacements actuels des proies."
+    },
+    "estimatedMinutes": [
+      30,
+      60
+    ],
+    "stages": [
+      {
+        "id": "s1",
+        "location": "hall",
+        "activity": "talk",
+        "title": "Avant les anciens noms",
+        "objective": "Parler avec Osh’ren au hall du camp.",
+        "revelation": "Osh’ren propose les jardins occupés sous les premiers socles.",
+        "commentary": "Il sait très bien donner envie de quitter les récits.",
+        "dialogue": [
+          {
+            "speaker": "contact",
+            "text": "Les pierres ont déjà leurs victoires."
+          },
+          {
+            "speaker": "hunter",
+            "text": "Tu veux que je les admire ?"
+          },
+          {
+            "speaker": "contact",
+            "text": "Je veux entendre ce que tu rencontreras entre elles."
+          },
+          {
+            "speaker": "hunter",
+            "text": "Montre-moi les passages encore vivants."
+          }
+        ]
+      },
+      {
+        "id": "s2",
+        "location": "upper",
+        "activity": "observe",
+        "title": "Les jardins encore vivants",
+        "objective": "Observer les traces entre les socles de galerie.",
+        "revelation": "Des passages frais traversent les figures anciennes.",
+        "commentary": "Je regardais les sculptures. Eux regardaient le passage."
+      },
+      {
+        "id": "s3",
+        "location": "upper",
+        "activity": "hunt",
+        "title": "Sous le premier socle",
+        "objective": "Abattre le Traqueur des jardins de pierre près du premier socle supérieur.",
+        "revelation": "Le premier Traqueur a été abattu.",
+        "commentary": "La pierre n’a rien fait à ma place.",
+        "encounter": {
+          "role": "guard",
+          "count": 1
+        }
+      },
+      {
+        "id": "s4",
+        "location": "deep",
+        "activity": "choose",
+        "title": "La suite entre les figures",
+        "objective": "Choisir la préparation du groupe profond.",
+        "revelation": "Les traces rejoignent les socles plus bas.",
+        "commentary": "Je vais garder les yeux à hauteur des proies.",
+        "choices": [
+          {
+            "id": "a",
+            "label": "Examiner les passages",
+            "nextActivity": "inspect",
+            "nextObjective": "Examiner l’espace entre les socles profonds.",
+            "consequence": "Tu privilégies ta marge de mouvement.",
+            "nextCommentary": "Je ne vais pas me coincer entre deux anciens.",
+            "flag": "first-city-ruins-q01:a"
+          },
+          {
+            "id": "b",
+            "label": "Observer les traces",
+            "nextActivity": "observe",
+            "nextObjective": "Observer les traces de passage depuis l’appui latéral du jardin.",
+            "consequence": "Tu privilégies la lecture des corps présents.",
+            "nextCommentary": "Eux n’attendent pas d’être admirés.",
+            "flag": "first-city-ruins-q01:b"
+          }
+        ]
+      },
+      {
+        "id": "s5",
+        "location": "deep",
+        "activity": "inspect",
+        "title": "La place pour bouger",
+        "objective": "Examiner l’espace entre les socles profonds.",
+        "revelation": "Le groupe reste à affronter dans cette portion.",
+        "commentary": "Assez pour moi, si je ne cherche pas la plus belle pose."
+      },
+      {
+        "id": "s6",
+        "location": "deep",
+        "activity": "hunt",
+        "title": "Les bêtes du jardin bas",
+        "objective": "Abattre les deux Traqueurs des jardins de pierre dans le jardin de pierre profond.",
+        "revelation": "Les proies du jardin bas sont vaincues.",
+        "commentary": "J’ai enfin quelque chose à raconter à ces pierres.",
+        "encounter": {
+          "role": "guard",
+          "count": 2
+        }
+      },
+      {
+        "id": "s7",
+        "location": "hall",
+        "activity": "return",
+        "title": "La voix au retour",
+        "objective": "Rejoindre Osh’ren au hall et achever la conversation.",
+        "revelation": "Osh’ren t’indique ensuite les cours que les Traqueurs traversent encore.",
+        "commentary": "J’ai enfin quelque chose à raconter à ces pierres.",
+        "dialogue": [
+          {
+            "speaker": "contact",
+            "text": "Que t’ont appris les grands chasseurs sculptés ?"
+          },
+          {
+            "speaker": "hunter",
+            "text": "À ne pas les regarder pendant que les proies approchent."
+          },
+          {
+            "speaker": "contact",
+            "text": "C’est une leçon qu’ils auraient pu apprécier."
+          },
+          {
+            "speaker": "hunter",
+            "text": "Tu peux me raconter leurs noms maintenant."
+          }
+        ]
+      }
+    ],
+    "delayedConsequence": "Osh’ren t’indique ensuite les cours que les Traqueurs traversent encore.",
+    "failureRecovery": "Après mort ou secours, reprise à la dernière consignation lors d’un retour sûr ; les actes non consignés de la sortie sont perdus. Les rencontres non consignées devront être rejouées.",
+    "reward": {
+      "marks": 35,
+      "recognition": "Osh’ren t’indique ensuite les cours que les Traqueurs traversent encore."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Conservateurs des Anciennes Pierres : les récits anciens laissent une place aux prises du présent.",
+      "sourceIds": [
+        "lore-project",
+        "lore-phg",
+        "rpg-swtor-chapters",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Au hall, Osh’ren se tourne vers le chasseur avant de répondre.",
+      "line": "Que t’ont appris les grands chasseurs sculptés ?",
+      "environmentalCue": "Osh’ren propose les jardins occupés sous les premiers socles."
+    },
+    "actionProfile": "hunt",
+    "contact": {
+      "name": "Osh’ren",
+      "role": "Pisteur du clan",
+      "visualRole": "guide"
+    }
+  },
+  {
+    "id": "first-city-ruins-q02",
+    "regionId": "first-city-ruins",
+    "number": 2,
+    "title": "La cour qu’elle n’a jamais vue vide",
+    "tier": "surface",
+    "arc": {
+      "id": "first-city-ruins-arc-a",
+      "title": "Chasser à l’ombre des anciens",
+      "chapter": 2,
+      "total": 3
+    },
+    "prerequisites": [
+      "first-city-ruins-q01"
+    ],
+    "discovery": {
+      "kind": "trail",
+      "text": "Deux pistes rejoignent les jardins inférieurs."
+    },
+    "premise": "Taal’kar connaît une cour où les Traqueurs reviennent toujours dans ses souvenirs. Tu en chasses les deux portions présentes pour lui raconter ce que ce lieu t’a fait ressentir de près.",
+    "giver": {
+      "name": "Taal’kar",
+      "role": "Chasseuse",
+      "motive": "Elle veut partager un terrain qu’elle aime sans en faire sa propriété.",
+      "limitedKnowledge": "Elle connaît la cour, pas les proies de cette chasse."
+    },
+    "estimatedMinutes": [
+      30,
+      60
+    ],
+    "stages": [
+      {
+        "id": "s1",
+        "location": "surface",
+        "activity": "inspect",
+        "title": "Les pas sur les anciens joints",
+        "objective": "Examiner les marques qui descendent depuis la cour extérieure.",
+        "revelation": "Deux pistes rejoignent les jardins inférieurs.",
+        "commentary": "Elle n’exagérait pas en parlant de ces vieux joints."
+      },
+      {
+        "id": "s2",
+        "location": "upper",
+        "activity": "hunt",
+        "title": "La première cour",
+        "objective": "Abattre les deux Traqueurs des jardins de pierre dans la cour supérieure.",
+        "revelation": "Les Traqueurs engagés sont vaincus.",
+        "commentary": "Je comprends pourquoi ce lieu lui revient en rêve.",
+        "encounter": {
+          "role": "guard",
+          "count": 2
+        }
+      },
+      {
+        "id": "s3",
+        "location": "upper",
+        "activity": "observe",
+        "title": "Le passage entre les cours",
+        "objective": "Observer la séparation des jardins depuis l’appui.",
+        "revelation": "La piste continue au-delà des premiers socles.",
+        "commentary": "On pourrait oublier le camp en regardant cela."
+      },
+      {
+        "id": "s4",
+        "location": "deep",
+        "activity": "choose",
+        "title": "La cour suivante",
+        "objective": "Choisir la préparation de la dernière proie.",
+        "revelation": "Le dernier passage reste occupé.",
+        "commentary": "Je ne suis pas venu seulement regarder.",
+        "choices": [
+          {
+            "id": "a",
+            "label": "Observer le retrait",
+            "nextActivity": "observe",
+            "nextObjective": "Observer le dernier emplacement depuis le retrait accessible.",
+            "consequence": "Tu privilégies la vue de la proie.",
+            "nextCommentary": "La piste se lit mieux depuis ce côté.",
+            "flag": "first-city-ruins-q02:a"
+          },
+          {
+            "id": "b",
+            "label": "Examiner les joints",
+            "nextActivity": "inspect",
+            "nextObjective": "Examiner les joints qui conduisent au dernier emplacement.",
+            "consequence": "Tu privilégies la continuité de la piste.",
+            "nextCommentary": "Ils ont laissé une route entre les pierres.",
+            "flag": "first-city-ruins-q02:b"
+          }
+        ]
+      },
+      {
+        "id": "s5",
+        "location": "deep",
+        "activity": "observe",
+        "title": "La place du dernier corps",
+        "objective": "Observer le dernier emplacement depuis le retrait accessible.",
+        "revelation": "Les traces rejoignent le dernier retrait accessible.",
+        "commentary": "Je prends le temps de lire chaque passage."
+      },
+      {
+        "id": "s6",
+        "location": "deep",
+        "activity": "hunt",
+        "title": "La cour retrouvée",
+        "objective": "Abattre le Traqueur des jardins de pierre dans la cour profonde.",
+        "revelation": "Le trajet de chasse atteint son terme.",
+        "commentary": "Je reviendrai volontiers ici, même sans elle pour le décrire.",
+        "encounter": {
+          "role": "guard",
+          "count": 1
+        }
+      },
+      {
+        "id": "s7",
+        "location": "hall",
+        "activity": "return",
+        "title": "La voix au retour",
+        "objective": "Rejoindre Taal’kar au hall et achever la conversation.",
+        "revelation": "Taal’kar te parle du chemin qui relie les cours au camp.",
+        "commentary": "Je reviendrai volontiers ici, même sans elle pour le décrire.",
+        "dialogue": [
+          {
+            "speaker": "contact",
+            "text": "Elle t’a plu, ma cour ?"
+          },
+          {
+            "speaker": "hunter",
+            "text": "Assez pour ne plus l’appeler seulement la tienne."
+          },
+          {
+            "speaker": "contact",
+            "text": "C’est une réponse que j’espérais."
+          },
+          {
+            "speaker": "hunter",
+            "text": "Tu me parleras de ta meilleure chasse là-bas."
+          }
+        ]
+      }
+    ],
+    "delayedConsequence": "Taal’kar te parle du chemin qui relie les cours au camp.",
+    "failureRecovery": "Après mort ou secours, reprise à la dernière consignation lors d’un retour sûr ; les actes non consignés de la sortie sont perdus. Les rencontres non consignées devront être rejouées.",
+    "reward": {
+      "marks": 45,
+      "recognition": "Taal’kar te parle du chemin qui relie les cours au camp."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Conservateurs des Anciennes Pierres : aimer un terrain de chasse ne donne pas possession de tout ce qui y revient.",
+      "sourceIds": [
+        "lore-project",
+        "lore-phg",
+        "rpg-swtor-chapters",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Au hall, Taal’kar se tourne vers le chasseur avant de répondre.",
+      "line": "Elle t’a plu, ma cour ?",
+      "environmentalCue": "Deux pistes rejoignent les jardins inférieurs."
+    },
+    "actionProfile": "hunt",
+    "contact": {
+      "name": "Taal’kar",
+      "role": "Chasseuse",
+      "visualRole": "hunter"
+    }
+  },
+  {
+    "id": "first-city-ruins-q03",
+    "regionId": "first-city-ruins",
+    "number": 3,
+    "title": "Le camp sous leurs regards",
+    "tier": "surface",
+    "arc": {
+      "id": "first-city-ruins-arc-a",
+      "title": "Chasser à l’ombre des anciens",
+      "chapter": 3,
+      "total": 3
+    },
+    "prerequisites": [
+      "first-city-ruins-q02"
+    ],
+    "discovery": {
+      "kind": "trail",
+      "text": "Trois pistes gagnent les jardins du retour."
+    },
+    "premise": "Tu termines la traversée des jardins par les trois occupations qui bordent le chemin du camp. Osh’ren attend un récit où tes décisions trouveront leur place auprès des anciennes figures.",
+    "giver": {
+      "name": "Osh’ren",
+      "role": "Pisteur du clan",
+      "motive": "Il veut que le camp garde aussi la mémoire des chasseurs qui rentrent aujourd’hui.",
+      "limitedKnowledge": "Il connaît le chemin, pas les mouvements de cette chasse."
+    },
+    "estimatedMinutes": [
+      30,
+      60
+    ],
+    "stages": [
+      {
+        "id": "s1",
+        "location": "surface",
+        "activity": "observe",
+        "title": "Les visages du retour",
+        "objective": "Observer les traces sous les figures qui regardent le camp.",
+        "revelation": "Trois pistes gagnent les jardins du retour.",
+        "commentary": "Ils ont tous l’air de savoir où poser les pieds."
+      },
+      {
+        "id": "s2",
+        "location": "upper",
+        "activity": "hunt",
+        "title": "Le jardin proche",
+        "objective": "Abattre le Traqueur des jardins de pierre dans le jardin supérieur proche du camp.",
+        "revelation": "La première proie est abattue.",
+        "commentary": "Je préfère apprendre avec mes propres appuis.",
+        "encounter": {
+          "role": "guard",
+          "count": 1
+        }
+      },
+      {
+        "id": "s3",
+        "location": "deep",
+        "activity": "hunt",
+        "title": "La cour des deux",
+        "objective": "Abattre les deux Traqueurs des jardins de pierre dans la cour profonde du trajet.",
+        "revelation": "Les proies de la cour sont vaincues.",
+        "commentary": "Je pourrai passer ici sans seulement lever le masque.",
+        "encounter": {
+          "role": "guard",
+          "count": 2
+        }
+      },
+      {
+        "id": "s4",
+        "location": "deep",
+        "activity": "choose",
+        "title": "Le dernier jardin",
+        "objective": "Choisir le dernier engagement du chemin.",
+        "revelation": "La dernière piste se partage au bord des socles.",
+        "commentary": "Je veux choisir la fin de mon récit.",
+        "choices": [
+          {
+            "id": "a",
+            "label": "La proie du jardin",
+            "nextActivity": "hunt",
+            "nextObjective": "Abattre le Traqueur des jardins de pierre au dernier jardin profond.",
+            "consequence": "Tu choisis d’affronter cette proie pour poursuivre ta chasse.",
+            "nextCommentary": "Cette prise termine mon trajet.",
+            "flag": "first-city-ruins-q03:a",
+            "nextEncounter": {
+              "role": "guard",
+              "count": 1
+            }
+          },
+          {
+            "id": "b",
+            "label": "La paire des socles",
+            "nextActivity": "hunt",
+            "nextObjective": "Abattre les deux Traqueurs des jardins de pierre entre les socles du dernier jardin.",
+            "consequence": "Tu choisis d’affronter cette paire pour poursuivre ta chasse.",
+            "nextCommentary": "Je prends cette dernière paire dans ma chasse.",
+            "flag": "first-city-ruins-q03:b",
+            "nextEncounter": {
+              "role": "guard",
+              "count": 2
+            }
+          }
+        ]
+      },
+      {
+        "id": "s5",
+        "location": "deep",
+        "activity": "hunt",
+        "title": "La fin sous les figures",
+        "objective": "Abattre le Traqueur des jardins de pierre au dernier jardin profond.",
+        "revelation": "Les adversaires choisis sont vaincus.",
+        "commentary": "Les anciens n’ont pas bougé. J’ai beaucoup à dire.",
+        "encounter": {
+          "role": "guard",
+          "count": 1
+        }
+      },
+      {
+        "id": "s6",
+        "location": "upper",
+        "activity": "recover",
+        "title": "L’éclat de la traversée",
+        "objective": "Recueillir l’éclat de crête libre sur l’appui du retour.",
+        "revelation": "L’éclat accompagne les prises de cette chasse.",
+        "commentary": "Il tiendra bien à côté du récit, sans le remplacer."
+      },
+      {
+        "id": "s7",
+        "location": "hall",
+        "activity": "return",
+        "title": "La voix au retour",
+        "objective": "Rejoindre Osh’ren au hall et achever la conversation.",
+        "revelation": "Osh’ren reconnaît la traversée des jardins comme une chasse présente.",
+        "commentary": "Il tiendra bien à côté du récit, sans le remplacer.",
+        "dialogue": [
+          {
+            "speaker": "contact",
+            "text": "Tu regardes encore les figures en entrant ?"
+          },
+          {
+            "speaker": "hunter",
+            "text": "Oui. Elles ne me font plus oublier ce qui vit dessous."
+          },
+          {
+            "speaker": "contact",
+            "text": "Alors le camp aura deux sortes de récits ce soir."
+          },
+          {
+            "speaker": "hunter",
+            "text": "Commence par celui qui est revenu à pied."
+          }
+        ]
+      }
+    ],
+    "delayedConsequence": "Osh’ren reconnaît la traversée des jardins comme une chasse présente.",
+    "failureRecovery": "Après mort ou secours, reprise à la dernière consignation lors d’un retour sûr ; les actes non consignés de la sortie sont perdus. Les rencontres non consignées devront être rejouées.",
+    "reward": {
+      "marks": 65,
+      "recognition": "Osh’ren reconnaît la traversée des jardins comme une chasse présente."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Conservateurs des Anciennes Pierres : les vivants n’ont pas à emprunter la voix des monuments.",
+      "sourceIds": [
+        "lore-project",
+        "lore-phg",
+        "rpg-swtor-chapters",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Au hall, Osh’ren se tourne vers le chasseur avant de répondre.",
+      "line": "Tu regardes encore les figures en entrant ?",
+      "environmentalCue": "Trois pistes gagnent les jardins du retour."
+    },
+    "actionProfile": "hunt",
+    "contact": {
+      "name": "Osh’ren",
+      "role": "Pisteur du clan",
+      "visualRole": "guide"
+    }
+  },
+  {
+    "id": "first-city-ruins-q04",
+    "regionId": "first-city-ruins",
+    "number": 4,
+    "title": "La pose du vainqueur",
+    "tier": "surface",
+    "arc": {
+      "id": "first-city-ruins-arc-c",
+      "title": "Le mérite du présent",
+      "chapter": 1,
+      "total": 3
+    },
+    "prerequisites": [],
+    "discovery": {
+      "kind": "trail",
+      "text": "Vhal’kesh te propose les passages qui entourent l’ancienne figure."
+    },
+    "premise": "Vhal’kesh s’amuse de ta manière de regarder un ancien vainqueur sculpté. Il te propose deux passages occupés pour découvrir combien un vrai combat laisse peu de temps aux belles poses.",
+    "giver": {
+      "name": "Vhal’kesh",
+      "role": "Chasseur de retour",
+      "motive": "Il veut connaître le chasseur derrière son allure.",
+      "limitedKnowledge": "Il connaît les passages, pas ta façon de réagir."
+    },
+    "estimatedMinutes": [
+      30,
+      60
+    ],
+    "stages": [
+      {
+        "id": "s1",
+        "location": "hall",
+        "activity": "talk",
+        "title": "Devant le dessin du vainqueur",
+        "objective": "Parler avec Vhal’kesh de la figure qu’il montre.",
+        "revelation": "Vhal’kesh te propose les passages qui entourent l’ancienne figure.",
+        "commentary": "Il a vu exactement ce que je regardais.",
+        "dialogue": [
+          {
+            "speaker": "contact",
+            "text": "Tu regardais ses épaules ou sa prise ?"
+          },
+          {
+            "speaker": "hunter",
+            "text": "Les deux. Pourquoi choisir ?"
+          },
+          {
+            "speaker": "contact",
+            "text": "La pierre peut garder les deux immobiles. Toi, tu devras bouger."
+          },
+          {
+            "speaker": "hunter",
+            "text": "Montre-moi où éprouver cela."
+          }
+        ]
+      },
+      {
+        "id": "s2",
+        "location": "upper",
+        "activity": "hunt",
+        "title": "Les deux sans statue",
+        "objective": "Abattre les deux Traqueurs des jardins de pierre dans le passage supérieur.",
+        "revelation": "Les premières proies ont été abattues.",
+        "commentary": "Je n’ai trouvé aucune pose à garder longtemps.",
+        "encounter": {
+          "role": "guard",
+          "count": 2
+        }
+      },
+      {
+        "id": "s3",
+        "location": "upper",
+        "activity": "choose",
+        "title": "Mon prochain geste",
+        "objective": "Choisir une préparation pour le passage profond.",
+        "revelation": "Les traces descendent entre des appuis plus proches.",
+        "commentary": "Il va falloir penser à autre chose qu’à mon allure.",
+        "choices": [
+          {
+            "id": "a",
+            "label": "Examiner l’espace",
+            "nextActivity": "inspect",
+            "nextObjective": "Examiner l’espace autour de l’approche profonde.",
+            "consequence": "Tu privilégies la place de ton mouvement.",
+            "nextCommentary": "Je veux pouvoir reprendre ma position.",
+            "flag": "first-city-ruins-q04:a"
+          },
+          {
+            "id": "b",
+            "label": "Observer la piste",
+            "nextActivity": "observe",
+            "nextObjective": "Observer le passage profond depuis le point latéral.",
+            "consequence": "Tu privilégies la lecture de l’adversaire.",
+            "nextCommentary": "Elle ne me laissera pas admirer ma posture.",
+            "flag": "first-city-ruins-q04:b"
+          }
+        ]
+      },
+      {
+        "id": "s4",
+        "location": "upper",
+        "activity": "inspect",
+        "title": "La place des épaules",
+        "objective": "Examiner l’espace autour de l’approche profonde.",
+        "revelation": "La dernière proie reste à affronter.",
+        "commentary": "Je garderai mes épaules loin de cette pierre."
+      },
+      {
+        "id": "s5",
+        "location": "deep",
+        "activity": "hunt",
+        "title": "Le corps en mouvement",
+        "objective": "Abattre le Traqueur des jardins de pierre au passage profond.",
+        "revelation": "La dernière proie est vaincue.",
+        "commentary": "Voilà un geste dont je me souviendrai.",
+        "encounter": {
+          "role": "guard",
+          "count": 1
+        }
+      },
+      {
+        "id": "s6",
+        "location": "hall",
+        "activity": "return",
+        "title": "La voix au retour",
+        "objective": "Rejoindre Vhal’kesh au hall et achever la conversation.",
+        "revelation": "Vhal’kesh propose ensuite les passages où les colonnes serrent davantage.",
+        "commentary": "Voilà un geste dont je me souviendrai.",
+        "dialogue": [
+          {
+            "speaker": "contact",
+            "text": "Alors, la pose ?"
+          },
+          {
+            "speaker": "hunter",
+            "text": "Je l’ai abandonnée dès qu’il a fallu bouger."
+          },
+          {
+            "speaker": "contact",
+            "text": "C’est souvent là que la chasse devient intéressante."
+          },
+          {
+            "speaker": "hunter",
+            "text": "Je veux te montrer le passage qui m’a fait comprendre."
+          }
+        ]
+      }
+    ],
+    "delayedConsequence": "Vhal’kesh propose ensuite les passages où les colonnes serrent davantage.",
+    "failureRecovery": "Après mort ou secours, reprise à la dernière consignation lors d’un retour sûr ; les actes non consignés de la sortie sont perdus. Les rencontres non consignées devront être rejouées.",
+    "reward": {
+      "marks": 35,
+      "recognition": "Vhal’kesh propose ensuite les passages où les colonnes serrent davantage."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Conservateurs des Anciennes Pierres : la fierté se construit par des gestes vécus plutôt que par une image empruntée.",
+      "sourceIds": [
+        "lore-project",
+        "lore-phg",
+        "rpg-swtor-chapters",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Au hall, Vhal’kesh se tourne vers le chasseur avant de répondre.",
+      "line": "Alors, la pose ?",
+      "environmentalCue": "Vhal’kesh te propose les passages qui entourent l’ancienne figure."
+    },
+    "actionProfile": "hunt",
+    "contact": {
+      "name": "Vhal’kesh",
+      "role": "Chasseur de retour",
+      "visualRole": "hunter"
+    }
+  },
+  {
+    "id": "first-city-ruins-q05",
+    "regionId": "first-city-ruins",
+    "number": 5,
+    "title": "Les jardins sans maître",
+    "tier": "surface",
+    "arc": {
+      "id": "first-city-ruins-arc-d",
+      "title": "Les jardins sans maître",
+      "chapter": 1,
+      "total": 3
+    },
+    "prerequisites": [],
+    "discovery": {
+      "kind": "trail",
+      "text": "Des passages de Traqueurs traversent l’accès des ateliers."
+    },
+    "premise": "Or’va connaît les anciens ateliers derrière les jardins. Tu commences la chasse des passages occupés qui y conduisent, sans déclarer ces lieux reconquis pour le camp.",
+    "giver": {
+      "name": "Or’va",
+      "role": "Artisane",
+      "motive": "Elle veut entendre ce qui vit autour des lieux qu’elle étudie.",
+      "limitedKnowledge": "Elle connaît les ouvrages visibles, pas les habitudes actuelles des proies."
+    },
+    "estimatedMinutes": [
+      30,
+      60
+    ],
+    "stages": [
+      {
+        "id": "s1",
+        "location": "surface",
+        "activity": "inspect",
+        "title": "Les racines sur l’ancien seuil",
+        "objective": "Examiner les traces entre les racines et les anciens appuis.",
+        "revelation": "Des passages de Traqueurs traversent l’accès des ateliers.",
+        "commentary": "Ils n’ont pas attendu que quelqu’un nomme ce lieu."
+      },
+      {
+        "id": "s2",
+        "location": "upper",
+        "activity": "hunt",
+        "title": "Le seuil vivant",
+        "objective": "Abattre le Traqueur des jardins de pierre près du seuil supérieur des ateliers.",
+        "revelation": "Le premier Traqueur est abattu.",
+        "commentary": "Ce seuil n’était pas seulement une forme sur son plan.",
+        "encounter": {
+          "role": "guard",
+          "count": 1
+        }
+      },
+      {
+        "id": "s3",
+        "location": "upper",
+        "activity": "observe",
+        "title": "Derrière les premiers ouvrages",
+        "objective": "Observer le trajet vers les jardins profonds.",
+        "revelation": "D’autres pistes rejoignent la portion basse.",
+        "commentary": "Or’va voudra entendre comment on y passe réellement."
+      },
+      {
+        "id": "s4",
+        "location": "deep",
+        "activity": "choose",
+        "title": "La chasse avant le plan",
+        "objective": "Choisir la préparation du groupe profond.",
+        "revelation": "Deux appuis permettent de lire l’approche.",
+        "commentary": "Je peux regarder les ouvrages après les corps.",
+        "choices": [
+          {
+            "id": "a",
+            "label": "Observer les traces",
+            "nextActivity": "observe",
+            "nextObjective": "Observer les traces de passage depuis le retrait accessible.",
+            "consequence": "Tu privilégies les corps présents.",
+            "nextCommentary": "Je lis mieux ces traces en oubliant le plan.",
+            "flag": "first-city-ruins-q05:a"
+          },
+          {
+            "id": "b",
+            "label": "Examiner les appuis",
+            "nextActivity": "inspect",
+            "nextObjective": "Examiner les appuis entre les anciens ouvrages.",
+            "consequence": "Tu privilégies le terrain de l’engagement.",
+            "nextCommentary": "Les pierres gardent de bonnes places pour bouger.",
+            "flag": "first-city-ruins-q05:b"
+          }
+        ]
+      },
+      {
+        "id": "s5",
+        "location": "deep",
+        "activity": "observe",
+        "title": "Les proies dans l’ouvrage",
+        "objective": "Observer les traces de passage depuis le retrait accessible.",
+        "revelation": "Le groupe occupe le trajet praticable.",
+        "commentary": "Il faut d’abord répondre à leur présence."
+      },
+      {
+        "id": "s6",
+        "location": "deep",
+        "activity": "hunt",
+        "title": "Le jardin de l’atelier",
+        "objective": "Abattre les deux Traqueurs des jardins de pierre dans le jardin profond des ateliers.",
+        "revelation": "Les proies engagées sont vaincues.",
+        "commentary": "Je n’ai pas repris une ville. J’ai mené ma chasse.",
+        "encounter": {
+          "role": "guard",
+          "count": 2
+        }
+      },
+      {
+        "id": "s7",
+        "location": "hall",
+        "activity": "return",
+        "title": "La voix au retour",
+        "objective": "Rejoindre Or’va au hall et achever la conversation.",
+        "revelation": "Or’va t’indique ensuite le passage de l’atelier profond.",
+        "commentary": "Je n’ai pas repris une ville. J’ai mené ma chasse.",
+        "dialogue": [
+          {
+            "speaker": "contact",
+            "text": "Le passage ressemble à mon dessin ?"
+          },
+          {
+            "speaker": "hunter",
+            "text": "Il a surtout des occupants que tu n’y avais pas mis."
+          },
+          {
+            "speaker": "contact",
+            "text": "Je voulais justement entendre parler d’eux."
+          },
+          {
+            "speaker": "hunter",
+            "text": "Alors laisse le dessin ouvert pendant mon récit."
+          }
+        ]
+      }
+    ],
+    "delayedConsequence": "Or’va t’indique ensuite le passage de l’atelier profond.",
+    "failureRecovery": "Après mort ou secours, reprise à la dernière consignation lors d’un retour sûr ; les actes non consignés de la sortie sont perdus. Les rencontres non consignées devront être rejouées.",
+    "reward": {
+      "marks": 35,
+      "recognition": "Or’va t’indique ensuite le passage de l’atelier profond."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Conservateurs des Anciennes Pierres : un atelier ancien reste un lieu à rencontrer avant de devenir un projet.",
+      "sourceIds": [
+        "lore-project",
+        "lore-phg",
+        "rpg-swtor-chapters",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Au hall, Or’va se tourne vers le chasseur avant de répondre.",
+      "line": "Le passage ressemble à mon dessin ?",
+      "environmentalCue": "Des passages de Traqueurs traversent l’accès des ateliers."
+    },
+    "actionProfile": "hunt",
+    "contact": {
+      "name": "Or’va",
+      "role": "Artisane",
+      "visualRole": "artisan"
+    }
+  },
+  {
+    "id": "first-city-ruins-q06",
+    "regionId": "first-city-ruins",
+    "number": 6,
+    "title": "Le détour des sépultures",
+    "tier": "surface",
+    "arc": null,
+    "prerequisites": [],
+    "discovery": {
+      "kind": "trail",
+      "text": "Le chemin contourne des marques basses sans bâtiment."
+    },
+    "premise": "Nhal’ra veut comprendre le détour que les Conservateurs prennent autour d’un terrain sans bâtiment. Tu parcours ses limites et reviens discuter avec elle de la place laissée aux morts dans les trajets des vivants.",
+    "giver": {
+      "name": "Nhal’ra",
+      "role": "Convoyeuse",
+      "motive": "Elle veut porter ses charges sans effacer ce qui compte au camp.",
+      "limitedKnowledge": "Elle connaît les charges, pas l’histoire de chaque limite."
+    },
+    "estimatedMinutes": [
+      20,
+      35
+    ],
+    "stages": [
+      {
+        "id": "s1",
+        "location": "surface",
+        "activity": "observe",
+        "title": "Le terrain sans murs",
+        "objective": "Observer les limites du terrain depuis le passage du camp.",
+        "revelation": "Le chemin contourne des marques basses sans bâtiment.",
+        "commentary": "Je comprends pourquoi elle croyait voir une place vide."
+      },
+      {
+        "id": "s2",
+        "location": "upper",
+        "activity": "inspect",
+        "title": "Les pierres à hauteur de main",
+        "objective": "Examiner les marques visibles depuis l’appui accessible.",
+        "revelation": "Les marques bordent un lieu de mémoire local.",
+        "commentary": "Il suffit de se baisser pour voir la limite."
+      },
+      {
+        "id": "s3",
+        "location": "upper",
+        "activity": "choose",
+        "title": "Ce que je lui montrerai",
+        "objective": "Choisir le détail qui expliquera le détour.",
+        "revelation": "Le passage reste visible depuis les deux appuis.",
+        "commentary": "Je n’ai pas envie de lui réciter une interdiction.",
+        "choices": [
+          {
+            "id": "a",
+            "label": "Observer le détour",
+            "nextActivity": "observe",
+            "nextObjective": "Observer le détour depuis l’appui latéral.",
+            "consequence": "Tu retiens la place laissée libre.",
+            "nextCommentary": "On peut continuer sans traverser ce lieu.",
+            "flag": "first-city-ruins-q06:a"
+          },
+          {
+            "id": "b",
+            "label": "Lire les marques",
+            "nextActivity": "inspect",
+            "nextObjective": "Examiner les marques basses depuis le passage autorisé.",
+            "consequence": "Tu retiens les signes qui donnent son sens au détour.",
+            "nextCommentary": "Elles n’avaient pas besoin de devenir un mur.",
+            "flag": "first-city-ruins-q06:b"
+          }
+        ]
+      },
+      {
+        "id": "s4",
+        "location": "upper",
+        "activity": "observe",
+        "title": "La place laissée libre",
+        "objective": "Observer le détour depuis l’appui latéral.",
+        "revelation": "Le trajet laisse un espace entre les charges et les marques.",
+        "commentary": "Le détour fait aussi partie du camp."
+      },
+      {
+        "id": "s5",
+        "location": "surface",
+        "activity": "recover",
+        "title": "La marque déjà déplacée",
+        "objective": "Recueillir la petite marque de trajet libre hors de la limite.",
+        "revelation": "La marque accompagne l’explication sans toucher aux sépultures.",
+        "commentary": "Elle saura où faire passer son récit."
+      },
+      {
+        "id": "s6",
+        "location": "hall",
+        "activity": "return",
+        "title": "La voix au retour",
+        "objective": "Rejoindre Nhal’ra au hall et achever la conversation.",
+        "revelation": "Nhal’ra comprend le détour comme une attention locale, pas comme un obstacle absurde.",
+        "commentary": "Elle saura où faire passer son récit.",
+        "dialogue": [
+          {
+            "speaker": "contact",
+            "text": "Je voyais surtout un raccourci."
+          },
+          {
+            "speaker": "hunter",
+            "text": "J’ai commencé comme toi. Puis j’ai regardé plus bas."
+          },
+          {
+            "speaker": "contact",
+            "text": "Montre-moi les marques avant mon prochain départ."
+          },
+          {
+            "speaker": "hunter",
+            "text": "Je te montrerai aussi la place qui reste pour tes charges."
+          }
+        ]
+      }
+    ],
+    "delayedConsequence": "Nhal’ra comprend le détour comme une attention locale, pas comme un obstacle absurde.",
+    "failureRecovery": "Après mort ou secours, reprise à la dernière consignation lors d’un retour sûr ; les actes non consignés de la sortie sont perdus. Les rencontres non consignées devront être rejouées.",
+    "reward": {
+      "marks": 30,
+      "recognition": "Nhal’ra comprend le détour comme une attention locale, pas comme un obstacle absurde."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Conservateurs des Anciennes Pierres : les Conservateurs gardent une distance autour de leurs sépultures.",
+      "sourceIds": [
+        "lore-project",
+        "lore-phg",
+        "rpg-swtor-chapters",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Au hall, Nhal’ra se tourne vers le chasseur avant de répondre.",
+      "line": "Je voyais surtout un raccourci.",
+      "environmentalCue": "Le chemin contourne des marques basses sans bâtiment."
+    },
+    "actionProfile": "respite",
+    "contact": {
+      "name": "Nhal’ra",
+      "role": "Convoyeuse",
+      "visualRole": "porter"
+    }
+  },
+  {
+    "id": "first-city-ruins-q07",
+    "regionId": "first-city-ruins",
+    "number": 7,
+    "title": "Le poste qui attendait un chasseur",
+    "tier": "surface",
+    "arc": null,
+    "prerequisites": [],
+    "discovery": {
+      "kind": "trail",
+      "text": "Deux pistes descendent sous le poste visible depuis le camp."
+    },
+    "premise": "Khe’kesh observe depuis le camp un ancien poste entouré de Traqueurs. Tu prends les deux occupations qui le bordent, puis reviens lui raconter ce que sa veille lointaine ne montrait pas.",
+    "giver": {
+      "name": "Khe’kesh",
+      "role": "Veilleur",
+      "motive": "Il veut recevoir une expérience de terrain plutôt qu’entretenir un récit de gardien invincible.",
+      "limitedKnowledge": "Il connaît les silhouettes aperçues, pas les rencontres de près."
+    },
+    "estimatedMinutes": [
+      30,
+      60
+    ],
+    "stages": [
+      {
+        "id": "s1",
+        "location": "surface",
+        "activity": "inspect",
+        "title": "Sous le vieux poste",
+        "objective": "Examiner les traces qui rejoignent l’ancien poste.",
+        "revelation": "Deux pistes descendent sous le poste visible depuis le camp.",
+        "commentary": "De loin, le lieu semblait abandonné."
+      },
+      {
+        "id": "s2",
+        "location": "upper",
+        "activity": "hunt",
+        "title": "Les bêtes sous le regard",
+        "objective": "Abattre les deux Traqueurs des jardins de pierre sous le poste supérieur.",
+        "revelation": "Les premières proies ont été abattues.",
+        "commentary": "Le poste ne les a pas affrontées à ma place.",
+        "encounter": {
+          "role": "guard",
+          "count": 2
+        }
+      },
+      {
+        "id": "s3",
+        "location": "upper",
+        "activity": "choose",
+        "title": "Le fond que la veille ne voit pas",
+        "objective": "Choisir une préparation avant la dernière proie.",
+        "revelation": "Le poste profond reste hors de la vue du camp.",
+        "commentary": "Khe’kesh aurait aimé voir cet angle.",
+        "choices": [
+          {
+            "id": "a",
+            "label": "Observer l’approche",
+            "nextActivity": "observe",
+            "nextObjective": "Observer l’approche profonde depuis le retrait.",
+            "consequence": "Tu privilégies le contact visuel.",
+            "nextCommentary": "Les marques se séparent enfin sur la pierre.",
+            "flag": "first-city-ruins-q07:a"
+          },
+          {
+            "id": "b",
+            "label": "Examiner les appuis",
+            "nextActivity": "inspect",
+            "nextObjective": "Examiner les appuis de l’approche profonde.",
+            "consequence": "Tu privilégies ta place d’engagement.",
+            "nextCommentary": "Je peux reprendre pied avant la paroi.",
+            "flag": "first-city-ruins-q07:b"
+          }
+        ]
+      },
+      {
+        "id": "s4",
+        "location": "upper",
+        "activity": "observe",
+        "title": "Le regard rapproché",
+        "objective": "Observer l’approche profonde depuis le retrait.",
+        "revelation": "La dernière proie reste à atteindre.",
+        "commentary": "Je vais regarder assez près pour pouvoir lui raconter."
+      },
+      {
+        "id": "s5",
+        "location": "deep",
+        "activity": "hunt",
+        "title": "La place hors champ",
+        "objective": "Abattre le Traqueur des jardins de pierre près du poste profond.",
+        "revelation": "La dernière proie est vaincue.",
+        "commentary": "Il y avait tout un combat derrière sa petite silhouette.",
+        "encounter": {
+          "role": "guard",
+          "count": 1
+        }
+      },
+      {
+        "id": "s6",
+        "location": "hall",
+        "activity": "return",
+        "title": "La voix au retour",
+        "objective": "Rejoindre Khe’kesh au hall et achever la conversation.",
+        "revelation": "Khe’kesh relie son poste de veille au récit de ta chasse.",
+        "commentary": "Il y avait tout un combat derrière sa petite silhouette.",
+        "dialogue": [
+          {
+            "speaker": "contact",
+            "text": "Depuis mon poste, tu avais disparu derrière le vieux seuil."
+          },
+          {
+            "speaker": "hunter",
+            "text": "Il restait encore la proie du fond."
+          },
+          {
+            "speaker": "contact",
+            "text": "Je préfère te l’entendre dire ici."
+          },
+          {
+            "speaker": "hunter",
+            "text": "Je vais te montrer ce que ton angle cachait."
+          }
+        ]
+      }
+    ],
+    "delayedConsequence": "Khe’kesh relie son poste de veille au récit de ta chasse.",
+    "failureRecovery": "Après mort ou secours, reprise à la dernière consignation lors d’un retour sûr ; les actes non consignés de la sortie sont perdus. Les rencontres non consignées devront être rejouées.",
+    "reward": {
+      "marks": 35,
+      "recognition": "Khe’kesh relie son poste de veille au récit de ta chasse."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Conservateurs des Anciennes Pierres : veiller n’exige pas de prétendre voir ce qui reste caché.",
+      "sourceIds": [
+        "lore-project",
+        "lore-phg",
+        "rpg-swtor-chapters",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Au hall, Khe’kesh se tourne vers le chasseur avant de répondre.",
+      "line": "Depuis mon poste, tu avais disparu derrière le vieux seuil.",
+      "environmentalCue": "Deux pistes descendent sous le poste visible depuis le camp."
+    },
+    "actionProfile": "hunt",
+    "contact": {
+      "name": "Khe’kesh",
+      "role": "Veilleur",
+      "visualRole": "guard"
+    }
+  },
+  {
+    "id": "first-city-ruins-q08",
+    "regionId": "first-city-ruins",
+    "number": 8,
+    "title": "La main que le novice ajoutait",
+    "tier": "surface",
+    "arc": null,
+    "prerequisites": [],
+    "discovery": {
+      "kind": "trail",
+      "text": "La copie ferme un trait que la pierre ne donne plus."
+    },
+    "premise": "Sha’rak a reçu la copie d’Osh’tan, qui complétait une main abîmée sur un relief. Tu regardes la figure depuis plusieurs appuis pour lui rendre une copie où le manque peut rester visible.",
+    "giver": {
+      "name": "Sha’rak",
+      "role": "Gardienne des récits",
+      "motive": "Elle veut laisser au novice sa découverte sans lui faire inventer les anciens.",
+      "limitedKnowledge": "Elle connaît sa copie, pas tous les angles de la figure."
+    },
+    "estimatedMinutes": [
+      20,
+      35
+    ],
+    "stages": [
+      {
+        "id": "s1",
+        "location": "surface",
+        "activity": "inspect",
+        "title": "La main trop complète",
+        "objective": "Examiner le relevé de la main sur le relief.",
+        "revelation": "La copie ferme un trait que la pierre ne donne plus.",
+        "commentary": "J’aurais probablement fini le geste dans ma tête."
+      },
+      {
+        "id": "s2",
+        "location": "upper",
+        "activity": "observe",
+        "title": "Le geste depuis le côté",
+        "objective": "Observer la figure depuis l’appui latéral.",
+        "revelation": "La cassure change l’ombre autour de la main.",
+        "commentary": "Le corps de pierre n’a pas le même geste d’ici."
+      },
+      {
+        "id": "s3",
+        "location": "upper",
+        "activity": "choose",
+        "title": "Ce que l’on garde ouvert",
+        "objective": "Choisir le détail à transmettre au novice.",
+        "revelation": "La figure reste incomplète depuis les appuis accessibles.",
+        "commentary": "Je peux lui rendre une question au lieu d’une faute.",
+        "choices": [
+          {
+            "id": "a",
+            "label": "Examiner la cassure",
+            "nextActivity": "inspect",
+            "nextObjective": "Examiner la cassure au bord de la main.",
+            "consequence": "Tu retiens la forme du manque.",
+            "nextCommentary": "Il pourra dessiner exactement ce qui s’arrête.",
+            "flag": "first-city-ruins-q08:a"
+          },
+          {
+            "id": "b",
+            "label": "Observer l’ombre",
+            "nextActivity": "observe",
+            "nextObjective": "Observer l’ombre de la main depuis le second appui.",
+            "consequence": "Tu retiens la variation du geste apparent.",
+            "nextCommentary": "Un autre regard suffit à changer ma première idée.",
+            "flag": "first-city-ruins-q08:b"
+          }
+        ]
+      },
+      {
+        "id": "s4",
+        "location": "upper",
+        "activity": "inspect",
+        "title": "Le bord manquant",
+        "objective": "Examiner la cassure au bord de la main.",
+        "revelation": "Le manque demeure une partie visible du relief.",
+        "commentary": "Cela ne rend pas sa découverte moins belle."
+      },
+      {
+        "id": "s5",
+        "location": "surface",
+        "activity": "recover",
+        "title": "Le support de la copie",
+        "objective": "Recueillir le support libre laissé au poste d’étude.",
+        "revelation": "La copie peut revenir au hall avec ses limites.",
+        "commentary": "Il pourra reprendre le dessin lui-même."
+      },
+      {
+        "id": "s6",
+        "location": "hall",
+        "activity": "return",
+        "title": "La voix au retour",
+        "objective": "Rejoindre Sha’rak au hall et achever la conversation.",
+        "revelation": "Sha’rak prépare une réponse qui garde le travail d’Osh’tan et sa lacune.",
+        "commentary": "Il pourra reprendre le dessin lui-même.",
+        "dialogue": [
+          {
+            "speaker": "contact",
+            "text": "Il avait dessiné une prise très assurée."
+          },
+          {
+            "speaker": "hunter",
+            "text": "Je crois qu’il dessinait aussi celle qu’il aimerait faire."
+          },
+          {
+            "speaker": "contact",
+            "text": "Je ne veux pas lui enlever cette envie."
+          },
+          {
+            "speaker": "hunter",
+            "text": "Laisse-lui une place ailleurs sur le support."
+          }
+        ]
+      }
+    ],
+    "delayedConsequence": "Sha’rak prépare une réponse qui garde le travail d’Osh’tan et sa lacune.",
+    "failureRecovery": "Après mort ou secours, reprise à la dernière consignation lors d’un retour sûr ; les actes non consignés de la sortie sont perdus. Les rencontres non consignées devront être rejouées.",
+    "reward": {
+      "marks": 25,
+      "recognition": "Sha’rak prépare une réponse qui garde le travail d’Osh’tan et sa lacune."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Conservateurs des Anciennes Pierres : les Conservateurs laissent un manque visible quand la pierre ne donne plus la forme.",
+      "sourceIds": [
+        "lore-project",
+        "lore-phg",
+        "rpg-swtor-chapters",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Au hall, Sha’rak se tourne vers le chasseur avant de répondre.",
+      "line": "Il avait dessiné une prise très assurée.",
+      "environmentalCue": "La copie ferme un trait que la pierre ne donne plus."
+    },
+    "actionProfile": "respite",
+    "contact": {
+      "name": "Sha’rak",
+      "role": "Gardienne des récits",
+      "visualRole": "archivist"
+    }
+  },
+  {
+    "id": "first-city-ruins-q09",
+    "regionId": "first-city-ruins",
+    "number": 9,
+    "title": "Les dents sous les dalles",
+    "tier": "depths",
+    "arc": {
+      "id": "first-city-ruins-arc-b",
+      "title": "Les dents sous la pierre",
+      "chapter": 1,
+      "total": 3
+    },
+    "prerequisites": [],
+    "discovery": {
+      "kind": "trail",
+      "text": "Les Traqueurs ont traversé sous le champ visible du poste."
+    },
+    "premise": "Or’kar a vu des Traqueurs traverser les passages sous les anciens dispositifs de veille. Tu chasses les groupes accessibles, sans attendre qu’une lumière ancienne distingue tes proies à ta place.",
+    "giver": {
+      "name": "Or’kar",
+      "role": "Veilleur",
+      "motive": "Il veut connaître la vie qui passe sous les ouvrages qu’il surveille.",
+      "limitedKnowledge": "Il connaît les champs visibles, pas les déplacements derrière les blocs."
+    },
+    "estimatedMinutes": [
+      30,
+      60
+    ],
+    "stages": [
+      {
+        "id": "s1",
+        "location": "upper",
+        "activity": "inspect",
+        "title": "Les traces sous le balayage",
+        "objective": "Examiner les marques près du premier poste souterrain.",
+        "revelation": "Les Traqueurs ont traversé sous le champ visible du poste.",
+        "commentary": "La lumière a passé. Les bêtes aussi."
+      },
+      {
+        "id": "s2",
+        "location": "upper",
+        "activity": "hunt",
+        "title": "La proie du premier poste",
+        "objective": "Abattre le Traqueur des jardins de pierre près du poste supérieur.",
+        "revelation": "Le premier Traqueur est abattu.",
+        "commentary": "Je n’ai pas attendu que la pierre me le désigne.",
+        "encounter": {
+          "role": "guard",
+          "count": 1
+        }
+      },
+      {
+        "id": "s3",
+        "location": "deep",
+        "activity": "choose",
+        "title": "Mon propre regard",
+        "objective": "Choisir une préparation pour le groupe profond.",
+        "revelation": "Le groupe occupe une autre portion accessible.",
+        "commentary": "Je peux regarder depuis ma place.",
+        "choices": [
+          {
+            "id": "a",
+            "label": "Observer les traces",
+            "nextActivity": "observe",
+            "nextObjective": "Observer les traces de passage depuis le poste latéral profond.",
+            "consequence": "Tu privilégies la présence des proies.",
+            "nextCommentary": "Les deux pistes restent séparées.",
+            "flag": "first-city-ruins-q09:a"
+          },
+          {
+            "id": "b",
+            "label": "Examiner les passages",
+            "nextActivity": "inspect",
+            "nextObjective": "Examiner les passages praticables autour du poste profond.",
+            "consequence": "Tu privilégies le terrain de l’affrontement.",
+            "nextCommentary": "Ces appuis n’ont pas besoin de s’éclairer pour servir.",
+            "flag": "first-city-ruins-q09:b"
+          }
+        ]
+      },
+      {
+        "id": "s4",
+        "location": "deep",
+        "activity": "observe",
+        "title": "La présence sous les blocs",
+        "objective": "Observer les traces de passage depuis le poste latéral profond.",
+        "revelation": "Des marques fraîches se poursuivent au-delà des anciens appuis.",
+        "commentary": "Les traces ont traversé toute cette géométrie."
+      },
+      {
+        "id": "s5",
+        "location": "deep",
+        "activity": "hunt",
+        "title": "Les bêtes du poste bas",
+        "objective": "Abattre les deux Traqueurs des jardins de pierre près du poste profond.",
+        "revelation": "Les proies du poste bas sont vaincues.",
+        "commentary": "Or’kar aura davantage qu’une lumière à raconter.",
+        "encounter": {
+          "role": "guard",
+          "count": 2
+        }
+      },
+      {
+        "id": "s6",
+        "location": "deep",
+        "activity": "recover",
+        "title": "La marque du trajet",
+        "objective": "Recueillir l’éclat libre près du poste de remontée.",
+        "revelation": "L’éclat accompagne les prises de la sortie.",
+        "commentary": "Il lui rappellera où j’ai choisi de regarder."
+      },
+      {
+        "id": "s7",
+        "location": "hall",
+        "activity": "return",
+        "title": "La voix au retour",
+        "objective": "Rejoindre Or’kar au hall et achever la conversation.",
+        "revelation": "Or’kar te parle ensuite des passages qui échappent à son angle.",
+        "commentary": "Il lui rappellera où j’ai choisi de regarder.",
+        "dialogue": [
+          {
+            "speaker": "contact",
+            "text": "Le poste a réagi à leur passage ?"
+          },
+          {
+            "speaker": "hunter",
+            "text": "J’ai surtout regardé ce que les bêtes faisaient devant moi."
+          },
+          {
+            "speaker": "contact",
+            "text": "Tu as eu raison de ne pas l’attendre."
+          },
+          {
+            "speaker": "hunter",
+            "text": "Tu peux me montrer maintenant ce que tu voyais d’ici."
+          }
+        ]
+      }
+    ],
+    "delayedConsequence": "Or’kar te parle ensuite des passages qui échappent à son angle.",
+    "failureRecovery": "Après mort ou secours, reprise à la dernière consignation lors d’un retour sûr ; les actes non consignés de la sortie sont perdus. Les rencontres non consignées devront être rejouées.",
+    "reward": {
+      "marks": 45,
+      "recognition": "Or’kar te parle ensuite des passages qui échappent à son angle."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Conservateurs des Anciennes Pierres : la veille ancienne ne remplace pas l’attention d’un chasseur présent.",
+      "sourceIds": [
+        "lore-project",
+        "lore-phg",
+        "rpg-swtor-chapters",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Au hall, Or’kar se tourne vers le chasseur avant de répondre.",
+      "line": "Le poste a réagi à leur passage ?",
+      "environmentalCue": "Les Traqueurs ont traversé sous le champ visible du poste."
+    },
+    "actionProfile": "hunt",
+    "contact": {
+      "name": "Or’kar",
+      "role": "Veilleur",
+      "visualRole": "guard"
+    }
+  },
+  {
+    "id": "first-city-ruins-q10",
+    "regionId": "first-city-ruins",
+    "number": 10,
+    "title": "Ce qui passe sous leur regard",
+    "tier": "depths",
+    "arc": {
+      "id": "first-city-ruins-arc-b",
+      "title": "Les dents sous la pierre",
+      "chapter": 2,
+      "total": 3
+    },
+    "prerequisites": [
+      "first-city-ruins-q09"
+    ],
+    "discovery": {
+      "kind": "trail",
+      "text": "Les traces disparaissent derrière des colonnes distinctes."
+    },
+    "premise": "Taal’kar reprend la piste des passages que les vieux postes ne montrent pas ensemble. Tu affrontes les deux groupes derrière les colonnes, en apprenant où reprendre contact quand le décor coupe ta vue.",
+    "giver": {
+      "name": "Taal’kar",
+      "role": "Chasseuse",
+      "motive": "Elle veut partager un terrain où elle avait dû renoncer à suivre droit.",
+      "limitedKnowledge": "Elle connaît les passages, pas la place exacte des proies aujourd’hui."
+    },
+    "estimatedMinutes": [
+      30,
+      60
+    ],
+    "stages": [
+      {
+        "id": "s1",
+        "location": "upper",
+        "activity": "observe",
+        "title": "La colonne entre les corps",
+        "objective": "Observer les pistes depuis le premier poste de galerie.",
+        "revelation": "Les traces disparaissent derrière des colonnes distinctes.",
+        "commentary": "Je ne vais pas regarder à travers la pierre."
+      },
+      {
+        "id": "s2",
+        "location": "deep",
+        "activity": "hunt",
+        "title": "Les bêtes des premières colonnes",
+        "objective": "Abattre les deux Traqueurs des jardins de pierre entre les premières colonnes profondes.",
+        "revelation": "Les premières proies ont été vaincues.",
+        "commentary": "Il fallait reprendre le regard après chaque bloc.",
+        "encounter": {
+          "role": "guard",
+          "count": 2
+        }
+      },
+      {
+        "id": "s3",
+        "location": "deep",
+        "activity": "inspect",
+        "title": "Le dernier point visible",
+        "objective": "Examiner les traces au bord du passage masqué.",
+        "revelation": "Le trajet donne un dernier signe avant le retrait.",
+        "commentary": "Je sais au moins où arrêter ma supposition."
+      },
+      {
+        "id": "s4",
+        "location": "deep",
+        "activity": "choose",
+        "title": "Reprendre contact",
+        "objective": "Choisir la préparation du dernier retrait.",
+        "revelation": "Un appui latéral permet d’approcher la suite.",
+        "commentary": "Je peux changer de place avant de me raconter la suite.",
+        "choices": [
+          {
+            "id": "a",
+            "label": "Reprendre un angle",
+            "nextActivity": "observe",
+            "nextObjective": "Observer le dernier retrait depuis l’appui latéral.",
+            "consequence": "Tu privilégies une vue retrouvée.",
+            "nextCommentary": "La pierre n’a pas bougé. Moi, oui.",
+            "flag": "first-city-ruins-q10:a"
+          },
+          {
+            "id": "b",
+            "label": "Lire la trace au sol",
+            "nextActivity": "inspect",
+            "nextObjective": "Examiner la continuité des traces autour du passage masqué.",
+            "consequence": "Tu privilégies la continuité au sol.",
+            "nextCommentary": "Je garde ce que je peux vraiment suivre.",
+            "flag": "first-city-ruins-q10:b"
+          }
+        ]
+      },
+      {
+        "id": "s5",
+        "location": "deep",
+        "activity": "observe",
+        "title": "L’angle retrouvé",
+        "objective": "Observer le dernier retrait depuis l’appui latéral.",
+        "revelation": "Les marques rejoignent le dernier retrait accessible.",
+        "commentary": "La piste revient dans mon regard."
+      },
+      {
+        "id": "s6",
+        "location": "deep",
+        "activity": "hunt",
+        "title": "La proie derrière les colonnes",
+        "objective": "Abattre le Traqueur des jardins de pierre dans le dernier retrait profond.",
+        "revelation": "La dernière proie est abattue.",
+        "commentary": "Je me souviendrai davantage de l’angle que du nombre de colonnes.",
+        "encounter": {
+          "role": "guard",
+          "count": 1
+        }
+      },
+      {
+        "id": "s7",
+        "location": "hall",
+        "activity": "return",
+        "title": "La voix au retour",
+        "objective": "Rejoindre Taal’kar au hall et achever la conversation.",
+        "revelation": "Taal’kar propose le dernier prolongement sous les figures anciennes.",
+        "commentary": "Je me souviendrai davantage de l’angle que du nombre de colonnes.",
+        "dialogue": [
+          {
+            "speaker": "contact",
+            "text": "As-tu essayé de continuer tout droit ?"
+          },
+          {
+            "speaker": "hunter",
+            "text": "Dans ma tête. La colonne m’a rappelé ma place."
+          },
+          {
+            "speaker": "contact",
+            "text": "Elle me l’a rappelée plusieurs fois."
+          },
+          {
+            "speaker": "hunter",
+            "text": "Je veux entendre celle où tu as enfin changé d’idée."
+          }
+        ]
+      }
+    ],
+    "delayedConsequence": "Taal’kar propose le dernier prolongement sous les figures anciennes.",
+    "failureRecovery": "Après mort ou secours, reprise à la dernière consignation lors d’un retour sûr ; les actes non consignés de la sortie sont perdus. Les rencontres non consignées devront être rejouées.",
+    "reward": {
+      "marks": 55,
+      "recognition": "Taal’kar propose le dernier prolongement sous les figures anciennes."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Conservateurs des Anciennes Pierres : perdre le contact demande de regarder de nouveau, pas de tout deviner.",
+      "sourceIds": [
+        "lore-project",
+        "lore-phg",
+        "rpg-swtor-chapters",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Au hall, Taal’kar se tourne vers le chasseur avant de répondre.",
+      "line": "As-tu essayé de continuer tout droit ?",
+      "environmentalCue": "Les traces disparaissent derrière des colonnes distinctes."
+    },
+    "actionProfile": "hunt",
+    "contact": {
+      "name": "Taal’kar",
+      "role": "Chasseuse",
+      "visualRole": "hunter"
+    }
+  },
+  {
+    "id": "first-city-ruins-q11",
+    "regionId": "first-city-ruins",
+    "number": 11,
+    "title": "Notre chasse sous leurs yeux",
+    "tier": "depths",
+    "arc": {
+      "id": "first-city-ruins-arc-b",
+      "title": "Les dents sous la pierre",
+      "chapter": 3,
+      "total": 3
+    },
+    "prerequisites": [
+      "first-city-ruins-q10"
+    ],
+    "discovery": {
+      "kind": "trail",
+      "text": "Les traces rejoignent les jardins profonds sous les figures."
+    },
+    "premise": "Tu termines la poursuite des anciens postes par les jardins profonds sous les figures. Trois engagements te donnent un récit vivant à remettre à Or’kar, sans demander aux ouvrages anciens de juger tes prises.",
+    "giver": {
+      "name": "Or’kar",
+      "role": "Veilleur",
+      "motive": "Il veut que les lieux de veille gardent les récits de ceux qui les parcourent encore.",
+      "limitedKnowledge": "Il connaît les postes visibles, pas tes décisions derrière les blocs."
+    },
+    "estimatedMinutes": [
+      30,
+      60
+    ],
+    "stages": [
+      {
+        "id": "s1",
+        "location": "upper",
+        "activity": "inspect",
+        "title": "Le dernier poste visible",
+        "objective": "Examiner les pistes qui quittent le poste supérieur.",
+        "revelation": "Les traces rejoignent les jardins profonds sous les figures.",
+        "commentary": "Je n’attendrai pas qu’elles tournent la tête."
+      },
+      {
+        "id": "s2",
+        "location": "upper",
+        "activity": "hunt",
+        "title": "La proie du seuil",
+        "objective": "Abattre le Traqueur des jardins de pierre au seuil du jardin supérieur.",
+        "revelation": "Le premier Traqueur est abattu.",
+        "commentary": "Celle-là n’avait pas besoin d’une statue pour me regarder.",
+        "encounter": {
+          "role": "guard",
+          "count": 1
+        }
+      },
+      {
+        "id": "s3",
+        "location": "deep",
+        "activity": "hunt",
+        "title": "Le jardin des figures",
+        "objective": "Abattre les deux Traqueurs des jardins de pierre dans le jardin profond des figures.",
+        "revelation": "Les proies du jardin sont vaincues.",
+        "commentary": "Je pourrai lever le masque après avoir regardé le sol.",
+        "encounter": {
+          "role": "guard",
+          "count": 2
+        }
+      },
+      {
+        "id": "s4",
+        "location": "deep",
+        "activity": "choose",
+        "title": "Le dernier engagement sous pierre",
+        "objective": "Choisir les proies du retrait final.",
+        "revelation": "Les pistes se séparent au bord du dernier retrait.",
+        "commentary": "Je veux terminer avec un choix que je pourrai raconter.",
+        "choices": [
+          {
+            "id": "a",
+            "label": "La proie du retrait",
+            "nextActivity": "hunt",
+            "nextObjective": "Abattre le Traqueur des jardins de pierre dans le dernier retrait profond.",
+            "consequence": "Tu choisis d’affronter cette proie pour poursuivre ta chasse.",
+            "nextCommentary": "Je termine à cette place.",
+            "flag": "first-city-ruins-q11:a",
+            "nextEncounter": {
+              "role": "guard",
+              "count": 1
+            }
+          },
+          {
+            "id": "b",
+            "label": "La paire du fond",
+            "nextActivity": "hunt",
+            "nextObjective": "Abattre les deux Traqueurs des jardins de pierre au fond du dernier retrait.",
+            "consequence": "Tu choisis d’affronter cette paire pour poursuivre ta chasse.",
+            "nextCommentary": "Cette paire fait partie de mon dernier choix.",
+            "flag": "first-city-ruins-q11:b",
+            "nextEncounter": {
+              "role": "guard",
+              "count": 2
+            }
+          }
+        ]
+      },
+      {
+        "id": "s5",
+        "location": "deep",
+        "activity": "hunt",
+        "title": "La fin dans le retrait",
+        "objective": "Abattre le Traqueur des jardins de pierre dans le dernier retrait profond.",
+        "revelation": "Les proies choisies sont abattues.",
+        "commentary": "Le calme de ces figures me paraît moins vide.",
+        "encounter": {
+          "role": "guard",
+          "count": 1
+        }
+      },
+      {
+        "id": "s6",
+        "location": "upper",
+        "activity": "recover",
+        "title": "L’éclat d’aujourd’hui",
+        "objective": "Recueillir l’éclat de crête libre au poste de remontée.",
+        "revelation": "L’éclat accompagne les prises d’aujourd’hui.",
+        "commentary": "Il est petit à côté d’elles. Il est à ma mesure."
+      },
+      {
+        "id": "s7",
+        "location": "hall",
+        "activity": "return",
+        "title": "La voix au retour",
+        "objective": "Rejoindre Or’kar au hall et achever la conversation.",
+        "revelation": "Or’kar reconnaît la poursuite sous les figures comme une chasse présente.",
+        "commentary": "Il est petit à côté d’elles. Il est à ma mesure.",
+        "dialogue": [
+          {
+            "speaker": "contact",
+            "text": "Les figures ont-elles changé pendant ta sortie ?"
+          },
+          {
+            "speaker": "hunter",
+            "text": "Non. Ma façon de les regarder, oui."
+          },
+          {
+            "speaker": "contact",
+            "text": "Qu’est-ce qui a changé ?"
+          },
+          {
+            "speaker": "hunter",
+            "text": "Je n’y cherche plus quelqu’un pour approuver ma chasse."
+          }
+        ]
+      }
+    ],
+    "delayedConsequence": "Or’kar reconnaît la poursuite sous les figures comme une chasse présente.",
+    "failureRecovery": "Après mort ou secours, reprise à la dernière consignation lors d’un retour sûr ; les actes non consignés de la sortie sont perdus. Les rencontres non consignées devront être rejouées.",
+    "reward": {
+      "marks": 60,
+      "recognition": "Or’kar reconnaît la poursuite sous les figures comme une chasse présente."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Conservateurs des Anciennes Pierres : les anciens ouvrages ne dispensent pas les chasseurs de répondre de leurs gestes.",
+      "sourceIds": [
+        "lore-project",
+        "lore-phg",
+        "rpg-swtor-chapters",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Au hall, Or’kar se tourne vers le chasseur avant de répondre.",
+      "line": "Les figures ont-elles changé pendant ta sortie ?",
+      "environmentalCue": "Les traces rejoignent les jardins profonds sous les figures."
+    },
+    "actionProfile": "hunt",
+    "contact": {
+      "name": "Or’kar",
+      "role": "Veilleur",
+      "visualRole": "guard"
+    }
+  },
+  {
+    "id": "first-city-ruins-q12",
+    "regionId": "first-city-ruins",
+    "number": 12,
+    "title": "Le corps que la pierre ne remplace pas",
+    "tier": "depths",
+    "arc": {
+      "id": "first-city-ruins-arc-c",
+      "title": "Le mérite du présent",
+      "chapter": 2,
+      "total": 3
+    },
+    "prerequisites": [
+      "first-city-ruins-q04"
+    ],
+    "discovery": {
+      "kind": "trail",
+      "text": "Les blocs serrent la voie vers les jardins profonds."
+    },
+    "premise": "Vhal’kesh te propose les passages profonds pour quitter la pose du vieux vainqueur. Tu y affrontes une proie puis une paire avant de revenir parler de ce qui change quand plusieurs corps demandent ton attention.",
+    "giver": {
+      "name": "Vhal’kesh",
+      "role": "Chasseur de retour",
+      "motive": "Il veut partager une fierté qui accepte l’adaptation.",
+      "limitedKnowledge": "Il connaît les passages, pas les gestes que tu feras."
+    },
+    "estimatedMinutes": [
+      30,
+      60
+    ],
+    "stages": [
+      {
+        "id": "s1",
+        "location": "upper",
+        "activity": "observe",
+        "title": "Le dessin ne répond pas",
+        "objective": "Observer les traces qui rejoignent la première portion profonde.",
+        "revelation": "Les marques se poursuivent vers les jardins profonds.",
+        "commentary": "La figure de pierre ne me dit pas tout ce qui m’attend."
+      },
+      {
+        "id": "s2",
+        "location": "deep",
+        "activity": "hunt",
+        "title": "Le premier corps vivant",
+        "objective": "Abattre le Traqueur des jardins de pierre dans la première portion profonde.",
+        "revelation": "La première proie est vaincue.",
+        "commentary": "J’avais davantage à regarder qu’une belle pose.",
+        "encounter": {
+          "role": "guard",
+          "count": 1
+        }
+      },
+      {
+        "id": "s3",
+        "location": "deep",
+        "activity": "inspect",
+        "title": "L’appui où reprendre",
+        "objective": "Examiner le retrait après le passage serré.",
+        "revelation": "Les traces rejoignent une autre portion du trajet.",
+        "commentary": "Je peux reconnaître ce que j’ai oublié de regarder."
+      },
+      {
+        "id": "s4",
+        "location": "deep",
+        "activity": "choose",
+        "title": "Changer sans céder",
+        "objective": "Choisir la préparation du groupe suivant.",
+        "revelation": "La voie offre une autre place autour des socles.",
+        "commentary": "Je vais changer avant que la pierre me l’impose.",
+        "choices": [
+          {
+            "id": "a",
+            "label": "Observer les traces de passage",
+            "nextActivity": "observe",
+            "nextObjective": "Observer les traces de passage depuis l’appui latéral.",
+            "consequence": "Tu privilégies les proies avant le geste.",
+            "nextCommentary": "Je les laisse entrer dans mon regard.",
+            "flag": "first-city-ruins-q12:a"
+          },
+          {
+            "id": "b",
+            "label": "Examiner le retrait",
+            "nextActivity": "inspect",
+            "nextObjective": "Examiner le retrait autour des socles profonds.",
+            "consequence": "Tu privilégies une place pour reprendre ton mouvement.",
+            "nextCommentary": "Je sais où mon corps peut revenir.",
+            "flag": "first-city-ruins-q12:b"
+          }
+        ]
+      },
+      {
+        "id": "s5",
+        "location": "deep",
+        "activity": "observe",
+        "title": "Le regard avant le geste",
+        "objective": "Observer les traces de passage depuis l’appui latéral.",
+        "revelation": "Le groupe reste à affronter dans cette portion.",
+        "commentary": "Je n’ai pas besoin de paraître prêt avant de l’être."
+      },
+      {
+        "id": "s6",
+        "location": "deep",
+        "activity": "hunt",
+        "title": "Le geste adapté",
+        "objective": "Abattre les deux Traqueurs des jardins de pierre entre les socles profonds.",
+        "revelation": "Les proies engagées sont vaincues.",
+        "commentary": "Je me souviendrai du mouvement, pas de l’image.",
+        "encounter": {
+          "role": "guard",
+          "count": 2
+        }
+      },
+      {
+        "id": "s7",
+        "location": "upper",
+        "activity": "recover",
+        "title": "La pièce au retour",
+        "objective": "Recueillir l’éclat libre sur l’appui de remontée.",
+        "revelation": "L’éclat accompagne l’expérience de cette chasse.",
+        "commentary": "Il ne montrera pas comment j’ai changé d’appui."
+      },
+      {
+        "id": "s8",
+        "location": "hall",
+        "activity": "return",
+        "title": "La voix au retour",
+        "objective": "Rejoindre Vhal’kesh au hall et achever la conversation.",
+        "revelation": "Vhal’kesh reconnaît une manière personnelle avant les chasses Élite.",
+        "commentary": "Il ne montrera pas comment j’ai changé d’appui.",
+        "dialogue": [
+          {
+            "speaker": "contact",
+            "text": "As-tu gardé les épaules du vieux vainqueur ?"
+          },
+          {
+            "speaker": "hunter",
+            "text": "J’ai surtout appris à regarder deux corps au lieu d’une belle image."
+          },
+          {
+            "speaker": "contact",
+            "text": "Il les aurait peut-être changées lui aussi."
+          },
+          {
+            "speaker": "hunter",
+            "text": "Je lui laisse ses épaules. Je commence à connaître les miennes."
+          }
+        ]
+      }
+    ],
+    "delayedConsequence": "Vhal’kesh reconnaît une manière personnelle avant les chasses Élite.",
+    "failureRecovery": "Après mort ou secours, reprise à la dernière consignation lors d’un retour sûr ; les actes non consignés de la sortie sont perdus. Les rencontres non consignées devront être rejouées.",
+    "reward": {
+      "marks": 55,
+      "recognition": "Vhal’kesh reconnaît une manière personnelle avant les chasses Élite."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Conservateurs des Anciennes Pierres : un exemple ancien peut inspirer sans devenir une pose obligatoire.",
+      "sourceIds": [
+        "lore-project",
+        "lore-phg",
+        "rpg-swtor-chapters",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Au hall, Vhal’kesh se tourne vers le chasseur avant de répondre.",
+      "line": "As-tu gardé les épaules du vieux vainqueur ?",
+      "environmentalCue": "Les blocs serrent la voie vers les jardins profonds."
+    },
+    "actionProfile": "hunt",
+    "contact": {
+      "name": "Vhal’kesh",
+      "role": "Chasseur de retour",
+      "visualRole": "hunter"
+    }
+  },
+  {
+    "id": "first-city-ruins-q13",
+    "regionId": "first-city-ruins",
+    "number": 13,
+    "title": "L’atelier devenu tanière",
+    "tier": "depths",
+    "arc": {
+      "id": "first-city-ruins-arc-d",
+      "title": "Les jardins sans maître",
+      "chapter": 2,
+      "total": 3
+    },
+    "prerequisites": [
+      "first-city-ruins-q05"
+    ],
+    "discovery": {
+      "kind": "trail",
+      "text": "Des traces de Traqueurs croisent les vieux appuis de travail."
+    },
+    "premise": "Or’va te montre le prolongement des ateliers vers une galerie occupée. Tu y chasses les deux groupes actuels et reprends une pièce libre, afin de lui raconter un lieu traversé plutôt qu’un ouvrage seulement regardé.",
+    "giver": {
+      "name": "Or’va",
+      "role": "Artisane",
+      "motive": "Elle veut retrouver l’usage des lieux dans une expérience présente.",
+      "limitedKnowledge": "Elle connaît la maçonnerie, pas ce que les proies y font maintenant."
+    },
+    "estimatedMinutes": [
+      30,
+      60
+    ],
+    "stages": [
+      {
+        "id": "s1",
+        "location": "upper",
+        "activity": "inspect",
+        "title": "Les outils et les griffes",
+        "objective": "Examiner les marques sur l’accès de l’atelier profond.",
+        "revelation": "Des traces de Traqueurs croisent les vieux appuis de travail.",
+        "commentary": "Les mains ont quitté cet endroit avant les dents."
+      },
+      {
+        "id": "s2",
+        "location": "deep",
+        "activity": "hunt",
+        "title": "Les bêtes de l’atelier",
+        "objective": "Abattre les deux Traqueurs des jardins de pierre dans la première chambre de l’atelier.",
+        "revelation": "Les proies de la chambre sont vaincues.",
+        "commentary": "L’atelier a pris toute une autre vie.",
+        "encounter": {
+          "role": "guard",
+          "count": 2
+        }
+      },
+      {
+        "id": "s3",
+        "location": "deep",
+        "activity": "choose",
+        "title": "La pièce ou le passage",
+        "objective": "Choisir une préparation pour l’autre chambre.",
+        "revelation": "Une pièce libre repose près des marques vers le fond.",
+        "commentary": "Je peux lui rapporter quelque chose sans oublier pourquoi je suis ici.",
+        "choices": [
+          {
+            "id": "a",
+            "label": "Reprendre la pièce libre",
+            "nextActivity": "recover",
+            "nextObjective": "Recueillir la pièce déjà libre près du poste profond.",
+            "consequence": "La pièce accompagne ton récit du lieu.",
+            "nextCommentary": "Elle reconnaîtra mieux ce travail que moi.",
+            "flag": "first-city-ruins-q13:a"
+          },
+          {
+            "id": "b",
+            "label": "Lire le passage",
+            "nextActivity": "inspect",
+            "nextObjective": "Examiner l’espace qui rejoint la chambre du fond.",
+            "consequence": "Tu privilégies la préparation de la dernière rencontre.",
+            "nextCommentary": "La pièce peut attendre que je termine.",
+            "flag": "first-city-ruins-q13:b"
+          }
+        ]
+      },
+      {
+        "id": "s4",
+        "location": "deep",
+        "activity": "recover",
+        "title": "Ce qui tient dans la main",
+        "objective": "Recueillir la pièce déjà libre près du poste profond.",
+        "revelation": "Le dernier passage reste à affronter.",
+        "commentary": "Je raconterai d’abord les corps autour de ces pierres."
+      },
+      {
+        "id": "s5",
+        "location": "deep",
+        "activity": "hunt",
+        "title": "La chambre du fond",
+        "objective": "Abattre le Traqueur des jardins de pierre dans la chambre profonde du fond.",
+        "revelation": "Le dernier Traqueur est abattu.",
+        "commentary": "Je connais mieux la longueur de son ouvrage.",
+        "encounter": {
+          "role": "guard",
+          "count": 1
+        }
+      },
+      {
+        "id": "s6",
+        "location": "deep",
+        "activity": "observe",
+        "title": "L’atelier depuis le retour",
+        "objective": "Observer les deux portions depuis le poste de remontée.",
+        "revelation": "Les appuis de travail et les pistes partagent le même lieu.",
+        "commentary": "Or’va verra peut-être ce que j’ai manqué."
+      },
+      {
+        "id": "s7",
+        "location": "hall",
+        "activity": "return",
+        "title": "La voix au retour",
+        "objective": "Rejoindre Or’va au hall et achever la conversation.",
+        "revelation": "Or’va indique ensuite les ouvrages visibles du territoire Élite.",
+        "commentary": "Or’va verra peut-être ce que j’ai manqué.",
+        "dialogue": [
+          {
+            "speaker": "contact",
+            "text": "Cela ressemblait encore à un atelier ?"
+          },
+          {
+            "speaker": "hunter",
+            "text": "Par endroits. Les proies lui donnaient une autre mesure."
+          },
+          {
+            "speaker": "contact",
+            "text": "Je veux entendre cette mesure-là."
+          },
+          {
+            "speaker": "hunter",
+            "text": "Ouvre ton dessin ; je te montrerai où j’ai dû m’arrêter."
+          }
+        ]
+      }
+    ],
+    "delayedConsequence": "Or’va indique ensuite les ouvrages visibles du territoire Élite.",
+    "failureRecovery": "Après mort ou secours, reprise à la dernière consignation lors d’un retour sûr ; les actes non consignés de la sortie sont perdus. Les rencontres non consignées devront être rejouées.",
+    "reward": {
+      "marks": 50,
+      "recognition": "Or’va indique ensuite les ouvrages visibles du territoire Élite."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Conservateurs des Anciennes Pierres : le savoir sur un lieu peut écouter ce qu’une chasse y rencontre.",
+      "sourceIds": [
+        "lore-project",
+        "lore-phg",
+        "rpg-swtor-chapters",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Au hall, Or’va se tourne vers le chasseur avant de répondre.",
+      "line": "Cela ressemblait encore à un atelier ?",
+      "environmentalCue": "Des traces de Traqueurs croisent les vieux appuis de travail."
+    },
+    "actionProfile": "hunt",
+    "contact": {
+      "name": "Or’va",
+      "role": "Artisane",
+      "visualRole": "artisan"
+    }
+  },
+  {
+    "id": "first-city-ruins-q14",
+    "regionId": "first-city-ruins",
+    "number": 14,
+    "title": "Le pas de côté du porteur",
+    "tier": "depths",
+    "arc": null,
+    "prerequisites": [],
+    "discovery": {
+      "kind": "trail",
+      "text": "Les frottements montrent un passage plus étroit qu’il ne paraît."
+    },
+    "premise": "Nhal’ra t’a vu regarder un passage comme si toute la largeur t’appartenait. Elle te propose une chasse autour de deux seuils où elle sait combien une charge oblige à lire la place des autres corps.",
+    "giver": {
+      "name": "Nhal’ra",
+      "role": "Convoyeuse",
+      "motive": "Elle veut faire reconnaître son sens du terrain sans le déguiser en prouesse de combat.",
+      "limitedKnowledge": "Elle connaît les seuils avec une charge, pas les prises actuelles."
+    },
+    "estimatedMinutes": [
+      30,
+      60
+    ],
+    "stages": [
+      {
+        "id": "s1",
+        "location": "surface",
+        "activity": "inspect",
+        "title": "La largeur que je croyais avoir",
+        "objective": "Examiner les marques de charge près du premier seuil.",
+        "revelation": "Les frottements montrent un passage plus étroit qu’il ne paraît.",
+        "commentary": "Elle avait raison de rire de mon grand geste."
+      },
+      {
+        "id": "s2",
+        "location": "upper",
+        "activity": "hunt",
+        "title": "Le seuil proche",
+        "objective": "Abattre le Traqueur des jardins de pierre près du seuil supérieur.",
+        "revelation": "Le premier Traqueur est abattu.",
+        "commentary": "J’ai eu besoin de toute la place que j’avais ignorée.",
+        "encounter": {
+          "role": "guard",
+          "count": 1
+        }
+      },
+      {
+        "id": "s3",
+        "location": "upper",
+        "activity": "observe",
+        "title": "Le passage suivant",
+        "objective": "Observer la voie vers le seuil profond.",
+        "revelation": "Deux places occupées bordent le passage du fond.",
+        "commentary": "Je vais suivre les marques avant de chercher une belle ligne droite."
+      },
+      {
+        "id": "s4",
+        "location": "deep",
+        "activity": "choose",
+        "title": "La place que je garde",
+        "objective": "Choisir la préparation du seuil profond.",
+        "revelation": "Un retrait permet d’approcher le groupe.",
+        "commentary": "Je peux accepter son conseil sans porter sa charge.",
+        "choices": [
+          {
+            "id": "a",
+            "label": "Examiner le retrait",
+            "nextActivity": "inspect",
+            "nextObjective": "Examiner le retrait autour du seuil profond.",
+            "consequence": "Tu privilégies la place suggérée par la porteuse.",
+            "nextCommentary": "Un petit pas compte beaucoup ici.",
+            "flag": "first-city-ruins-q14:a"
+          },
+          {
+            "id": "b",
+            "label": "Observer les traces de passage",
+            "nextActivity": "observe",
+            "nextObjective": "Observer les traces de passage depuis l’appui latéral du seuil.",
+            "consequence": "Tu privilégies les positions des proies.",
+            "nextCommentary": "Je comprends mieux ce qu’elle voyait avec sa charge.",
+            "flag": "first-city-ruins-q14:b"
+          }
+        ]
+      },
+      {
+        "id": "s5",
+        "location": "deep",
+        "activity": "inspect",
+        "title": "Le pas de côté",
+        "objective": "Examiner le retrait autour du seuil profond.",
+        "revelation": "Le groupe reste à affronter dans la portion accessible.",
+        "commentary": "C’est ici que j’aurais voulu être tout à l’heure."
+      },
+      {
+        "id": "s6",
+        "location": "deep",
+        "activity": "hunt",
+        "title": "Les corps du second seuil",
+        "objective": "Abattre les deux Traqueurs des jardins de pierre près du seuil profond.",
+        "revelation": "Les proies du groupe sont vaincues.",
+        "commentary": "Je lui devrai au moins un récit attentif.",
+        "encounter": {
+          "role": "guard",
+          "count": 2
+        }
+      },
+      {
+        "id": "s7",
+        "location": "hall",
+        "activity": "return",
+        "title": "La voix au retour",
+        "objective": "Rejoindre Nhal’ra au hall et achever la conversation.",
+        "revelation": "Nhal’ra reconnaît une écoute de son expérience du passage.",
+        "commentary": "Je lui devrai au moins un récit attentif.",
+        "dialogue": [
+          {
+            "speaker": "contact",
+            "text": "Tu as trouvé de la place pour tes épaules ?"
+          },
+          {
+            "speaker": "hunter",
+            "text": "En regardant aussi où les poser après mon mouvement."
+          },
+          {
+            "speaker": "contact",
+            "text": "Tu vois, je ne parle pas seulement de caisses."
+          },
+          {
+            "speaker": "hunter",
+            "text": "Je ne te répondrai plus comme si c’était le cas."
+          }
+        ]
+      }
+    ],
+    "delayedConsequence": "Nhal’ra reconnaît une écoute de son expérience du passage.",
+    "failureRecovery": "Après mort ou secours, reprise à la dernière consignation lors d’un retour sûr ; les actes non consignés de la sortie sont perdus. Les rencontres non consignées devront être rejouées.",
+    "reward": {
+      "marks": 45,
+      "recognition": "Nhal’ra reconnaît une écoute de son expérience du passage."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Conservateurs des Anciennes Pierres : le savoir d’un porteur peut préparer la chasse d’un autre.",
+      "sourceIds": [
+        "lore-project",
+        "lore-phg",
+        "rpg-swtor-chapters",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Au hall, Nhal’ra se tourne vers le chasseur avant de répondre.",
+      "line": "Tu as trouvé de la place pour tes épaules ?",
+      "environmentalCue": "Les frottements montrent un passage plus étroit qu’il ne paraît."
+    },
+    "actionProfile": "hunt",
+    "contact": {
+      "name": "Nhal’ra",
+      "role": "Convoyeuse",
+      "visualRole": "porter"
+    }
+  },
+  {
+    "id": "first-city-ruins-q15",
+    "regionId": "first-city-ruins",
+    "number": 15,
+    "title": "La bête entre les statues",
+    "tier": "depths",
+    "arc": null,
+    "prerequisites": [],
+    "discovery": {
+      "kind": "trail",
+      "text": "Une ombre de statue recouvre des traces fraîches."
+    },
+    "premise": "Taal’kar propose un jardin où les figures rendent les distances trompeuses. Tu chasses les proies présentes dans deux portions, en séparant ce que la statue te fait imaginer du corps qui te répond.",
+    "giver": {
+      "name": "Taal’kar",
+      "role": "Chasseuse",
+      "motive": "Elle veut partager le plaisir d’une chasse dans un décor qui surprend.",
+      "limitedKnowledge": "Elle connaît les angles du jardin, pas l’emplacement précis de chaque proie."
+    },
+    "estimatedMinutes": [
+      30,
+      60
+    ],
+    "stages": [
+      {
+        "id": "s1",
+        "location": "upper",
+        "activity": "observe",
+        "title": "La taille empruntée aux statues",
+        "objective": "Observer les passages entre les socles depuis le premier appui.",
+        "revelation": "Une ombre de statue recouvre des traces fraîches.",
+        "commentary": "Je lui avais déjà donné une taille immense."
+      },
+      {
+        "id": "s2",
+        "location": "upper",
+        "activity": "hunt",
+        "title": "Les corps sous l’ombre",
+        "objective": "Abattre les deux Traqueurs des jardins de pierre entre les socles supérieurs.",
+        "revelation": "Les premières proies ont été abattues.",
+        "commentary": "La statue était plus grande. Les corps suffisaient largement.",
+        "encounter": {
+          "role": "guard",
+          "count": 2
+        }
+      },
+      {
+        "id": "s3",
+        "location": "deep",
+        "activity": "choose",
+        "title": "La vraie distance",
+        "objective": "Choisir la préparation de la dernière proie.",
+        "revelation": "Le dernier emplacement se lit depuis deux appuis.",
+        "commentary": "Je vais me méfier de mon envie d’un grand récit.",
+        "choices": [
+          {
+            "id": "a",
+            "label": "Changer d’angle",
+            "nextActivity": "observe",
+            "nextObjective": "Observer le dernier emplacement depuis l’appui latéral.",
+            "consequence": "Tu privilégies une autre vue du corps.",
+            "nextCommentary": "La piste retrouve sa taille au pied de la statue.",
+            "flag": "first-city-ruins-q15:a"
+          },
+          {
+            "id": "b",
+            "label": "Lire les appuis",
+            "nextActivity": "inspect",
+            "nextObjective": "Examiner les traces au pied des socles profonds.",
+            "consequence": "Tu privilégies ce que les pieds ont laissé.",
+            "nextCommentary": "La piste ne grossit pas avec l’ombre.",
+            "flag": "first-city-ruins-q15:b"
+          }
+        ]
+      },
+      {
+        "id": "s4",
+        "location": "deep",
+        "activity": "observe",
+        "title": "Un autre angle",
+        "objective": "Observer le dernier emplacement depuis l’appui latéral.",
+        "revelation": "La piste se poursuit autour des socles.",
+        "commentary": "Je peux lire les marques depuis cet autre angle."
+      },
+      {
+        "id": "s5",
+        "location": "deep",
+        "activity": "hunt",
+        "title": "La proie sans son ombre de pierre",
+        "objective": "Abattre le Traqueur des jardins de pierre entre les socles profonds.",
+        "revelation": "Le dernier Traqueur est abattu.",
+        "commentary": "Je n’ai pas besoin de l’agrandir pour être fier.",
+        "encounter": {
+          "role": "guard",
+          "count": 1
+        }
+      },
+      {
+        "id": "s6",
+        "location": "deep",
+        "activity": "recover",
+        "title": "L’éclat de sa vraie taille",
+        "objective": "Recueillir l’éclat de crête libre au point du retour.",
+        "revelation": "L’éclat accompagne la chasse accomplie.",
+        "commentary": "Il est très bien tel qu’il est."
+      },
+      {
+        "id": "s7",
+        "location": "hall",
+        "activity": "return",
+        "title": "La voix au retour",
+        "objective": "Rejoindre Taal’kar au hall et achever la conversation.",
+        "revelation": "Taal’kar reconnaît le récit d’une chasse attentive entre les figures.",
+        "commentary": "Il est très bien tel qu’il est.",
+        "dialogue": [
+          {
+            "speaker": "contact",
+            "text": "Quelle taille lui donneras-tu dans ton récit ?"
+          },
+          {
+            "speaker": "hunter",
+            "text": "La sienne. Elle m’a bien suffi."
+          },
+          {
+            "speaker": "contact",
+            "text": "Tu me déçois, j’attendais un géant."
+          },
+          {
+            "speaker": "hunter",
+            "text": "Je préfère te raconter le moment où j’y ai cru."
+          }
+        ]
+      }
+    ],
+    "delayedConsequence": "Taal’kar reconnaît le récit d’une chasse attentive entre les figures.",
+    "failureRecovery": "Après mort ou secours, reprise à la dernière consignation lors d’un retour sûr ; les actes non consignés de la sortie sont perdus. Les rencontres non consignées devront être rejouées.",
+    "reward": {
+      "marks": 50,
+      "recognition": "Taal’kar reconnaît le récit d’une chasse attentive entre les figures."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Conservateurs des Anciennes Pierres : l’intérêt d’un terrain vient aussi de ce qu’il oblige à regarder de nouveau.",
+      "sourceIds": [
+        "lore-project",
+        "lore-phg",
+        "rpg-swtor-chapters",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Au hall, Taal’kar se tourne vers le chasseur avant de répondre.",
+      "line": "Quelle taille lui donneras-tu dans ton récit ?",
+      "environmentalCue": "Une ombre de statue recouvre des traces fraîches."
+    },
+    "actionProfile": "hunt",
+    "contact": {
+      "name": "Taal’kar",
+      "role": "Chasseuse",
+      "visualRole": "hunter"
+    }
+  },
+  {
+    "id": "first-city-ruins-q16",
+    "regionId": "first-city-ruins",
+    "number": 16,
+    "title": "Le coffret qu’on rapporte fermé",
+    "tier": "depths",
+    "arc": null,
+    "prerequisites": [],
+    "discovery": {
+      "kind": "trail",
+      "text": "Un coffret libre porte la marque décrite par Sha’rak."
+    },
+    "premise": "Sha’rak veut revoir un coffret confié à un ancien poste. Tu récupères l’objet libre sans en ouvrir le contenu, puis reviens lui demander ce qu’elle souhaite en raconter.",
+    "giver": {
+      "name": "Sha’rak",
+      "role": "Gardienne des récits",
+      "motive": "Elle tient à la garde d’un objet personnel plutôt qu’à la curiosité du camp.",
+      "limitedKnowledge": "Elle connaît le coffret, pas tous ses déplacements après le dépôt."
+    },
+    "estimatedMinutes": [
+      20,
+      35
+    ],
+    "stages": [
+      {
+        "id": "s1",
+        "location": "upper",
+        "activity": "inspect",
+        "title": "La marque de garde",
+        "objective": "Examiner la marque extérieure du coffret au poste supérieur.",
+        "revelation": "Un coffret libre porte la marque décrite par Sha’rak.",
+        "commentary": "Je connais sa demande. Pas ce qu’il y a dedans."
+      },
+      {
+        "id": "s2",
+        "location": "deep",
+        "activity": "observe",
+        "title": "La place où l’on attendait",
+        "objective": "Observer le poste profond associé au dépôt.",
+        "revelation": "Le dépôt appartenait à un trajet de retour.",
+        "commentary": "Quelqu’un pensait venir le reprendre."
+      },
+      {
+        "id": "s3",
+        "location": "deep",
+        "activity": "choose",
+        "title": "Ce que je regarde avant de porter",
+        "objective": "Choisir le dernier examen extérieur du dépôt.",
+        "revelation": "Le contenu reste fermé dans les deux démarches.",
+        "commentary": "Je peux prendre soin sans demander à tout savoir.",
+        "choices": [
+          {
+            "id": "a",
+            "label": "Examiner le lien",
+            "nextActivity": "inspect",
+            "nextObjective": "Examiner la fixation extérieure au poste profond.",
+            "consequence": "Tu retiens l’état de la garde extérieure.",
+            "nextCommentary": "Le lien me suffit pour la conversation.",
+            "flag": "first-city-ruins-q16:a"
+          },
+          {
+            "id": "b",
+            "label": "Observer le poste",
+            "nextActivity": "observe",
+            "nextObjective": "Observer la place du dépôt depuis l’appui profond.",
+            "consequence": "Tu retiens le lieu où l’objet a attendu.",
+            "nextCommentary": "L’attente a laissé sa marque autour.",
+            "flag": "first-city-ruins-q16:b"
+          }
+        ]
+      },
+      {
+        "id": "s4",
+        "location": "deep",
+        "activity": "inspect",
+        "title": "Le lien extérieur",
+        "objective": "Examiner la fixation extérieure au poste profond.",
+        "revelation": "Le lien donne une façon de décrire la garde de l’objet.",
+        "commentary": "Je lui parlerai de ce qui a tenu."
+      },
+      {
+        "id": "s5",
+        "location": "upper",
+        "activity": "recover",
+        "title": "Le coffret repris",
+        "objective": "Recueillir le coffret libre au poste supérieur.",
+        "revelation": "Le coffret revient fermé au hall.",
+        "commentary": "Je suis content de pouvoir le lui rendre ainsi."
+      },
+      {
+        "id": "s6",
+        "location": "hall",
+        "activity": "return",
+        "title": "La voix au retour",
+        "objective": "Rejoindre Sha’rak au hall et achever la conversation.",
+        "revelation": "Sha’rak reçoit le coffret et garde la décision de raconter son contenu.",
+        "commentary": "Je suis content de pouvoir le lui rendre ainsi.",
+        "dialogue": [
+          {
+            "speaker": "contact",
+            "text": "Tu ne m’as pas demandé ce qu’il contient."
+          },
+          {
+            "speaker": "hunter",
+            "text": "Tu m’avais demandé de le rapporter fermé."
+          },
+          {
+            "speaker": "contact",
+            "text": "Je te raconterai peut-être un jour pourquoi il comptait."
+          },
+          {
+            "speaker": "hunter",
+            "text": "Ce jour-là, je serai content de t’écouter."
+          }
+        ]
+      }
+    ],
+    "delayedConsequence": "Sha’rak reçoit le coffret et garde la décision de raconter son contenu.",
+    "failureRecovery": "Après mort ou secours, reprise à la dernière consignation lors d’un retour sûr ; les actes non consignés de la sortie sont perdus. Les rencontres non consignées devront être rejouées.",
+    "reward": {
+      "marks": 40,
+      "recognition": "Sha’rak reçoit le coffret et garde la décision de raconter son contenu."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Conservateurs des Anciennes Pierres : garder un objet confié peut compter davantage que savoir ce qu’il contient.",
+      "sourceIds": [
+        "lore-project",
+        "lore-phg",
+        "rpg-swtor-chapters",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Au hall, Sha’rak se tourne vers le chasseur avant de répondre.",
+      "line": "Tu ne m’as pas demandé ce qu’il contient.",
+      "environmentalCue": "Un coffret libre porte la marque décrite par Sha’rak."
+    },
+    "actionProfile": "respite",
+    "contact": {
+      "name": "Sha’rak",
+      "role": "Gardienne des récits",
+      "visualRole": "archivist"
+    }
+  },
+  {
+    "id": "first-city-ruins-q17",
+    "regionId": "first-city-ruins",
+    "number": 17,
+    "title": "La victoire qui me ressemble",
+    "tier": "elite",
+    "arc": {
+      "id": "first-city-ruins-arc-c",
+      "title": "Le mérite du présent",
+      "chapter": 3,
+      "total": 3
+    },
+    "prerequisites": [
+      "first-city-ruins-q12"
+    ],
+    "discovery": {
+      "kind": "trail",
+      "text": "Des corps vivants passent au pied des grands ouvrages."
+    },
+    "premise": "Vhal’kesh attend ton récit des jardins Élite. Tu y prends trois engagements où il faudra changer d’appui et de regard, puis revenir avec une victoire qui ne copie plus la pose ancienne.",
+    "giver": {
+      "name": "Vhal’kesh",
+      "role": "Chasseur de retour",
+      "motive": "Il veut reconnaître une allure née de tes gestes plutôt qu’empruntée au relief.",
+      "limitedKnowledge": "Il connaît les vieilles figures, pas les décisions de ta chasse."
+    },
+    "estimatedMinutes": [
+      40,
+      70
+    ],
+    "stages": [
+      {
+        "id": "s1",
+        "location": "elite",
+        "activity": "observe",
+        "title": "Les figures lointaines",
+        "objective": "Observer les pistes depuis l’accès des jardins Élite.",
+        "revelation": "Des traces fraîches passent au pied des grands ouvrages.",
+        "commentary": "Les statues sont encore là. Je n’ai plus envie de leur ressembler."
+      },
+      {
+        "id": "s2",
+        "location": "elite",
+        "activity": "hunt",
+        "title": "Le premier jardin Élite",
+        "objective": "Abattre les deux Traqueurs des jardins de pierre dans le premier jardin Élite.",
+        "revelation": "Les premières proies ont été abattues.",
+        "commentary": "Je me suis déplacé avant de penser à mon allure.",
+        "encounter": {
+          "role": "guard",
+          "count": 2
+        }
+      },
+      {
+        "id": "s3",
+        "location": "elite",
+        "activity": "inspect",
+        "title": "L’appui changé",
+        "objective": "Examiner la jonction vers le jardin suivant.",
+        "revelation": "Les appuis changent entre les deux portions.",
+        "commentary": "Je ne vais pas garder le même geste partout."
+      },
+      {
+        "id": "s4",
+        "location": "elite",
+        "activity": "choose",
+        "title": "La mesure de ma victoire",
+        "objective": "Choisir le groupe du jardin suivant.",
+        "revelation": "Les pistes se séparent devant les socles.",
+        "commentary": "Je regarde ce que j’accepte.",
+        "choices": [
+          {
+            "id": "a",
+            "label": "La paire du jardin",
+            "nextActivity": "hunt",
+            "nextObjective": "Abattre les deux Traqueurs des jardins de pierre dans le second jardin Élite.",
+            "consequence": "Tu choisis d’affronter cette paire pour poursuivre ta chasse.",
+            "nextCommentary": "Je veux tenir mon geste devant ces deux-là.",
+            "flag": "first-city-ruins-q17:a",
+            "nextEncounter": {
+              "role": "guard",
+              "count": 2
+            }
+          },
+          {
+            "id": "b",
+            "label": "Les trois des socles",
+            "nextActivity": "hunt",
+            "nextObjective": "Abattre les trois Traqueurs des jardins de pierre entre les socles du second jardin Élite.",
+            "consequence": "Tu choisis d’affronter ce groupe de trois pour poursuivre ta chasse.",
+            "nextCommentary": "Je prends ce groupe avec ses trois corps, pas son image.",
+            "flag": "first-city-ruins-q17:b",
+            "nextEncounter": {
+              "role": "guard",
+              "count": 3
+            }
+          }
+        ]
+      },
+      {
+        "id": "s5",
+        "location": "elite",
+        "activity": "hunt",
+        "title": "Le jardin choisi",
+        "objective": "Abattre les deux Traqueurs des jardins de pierre dans le second jardin Élite.",
+        "revelation": "Le groupe choisi est vaincu.",
+        "commentary": "Ce mouvement-là venait bien de moi.",
+        "encounter": {
+          "role": "guard",
+          "count": 2
+        }
+      },
+      {
+        "id": "s6",
+        "location": "elite",
+        "activity": "hunt",
+        "title": "Le dernier corps sous pierre",
+        "objective": "Abattre le Traqueur des jardins de pierre au dernier appui Élite du trajet.",
+        "revelation": "Le dernier Traqueur est abattu.",
+        "commentary": "Je n’ai plus besoin de finir dans une belle pose.",
+        "encounter": {
+          "role": "guard",
+          "count": 1
+        }
+      },
+      {
+        "id": "s7",
+        "location": "elite",
+        "activity": "recover",
+        "title": "La petite trace de ma victoire",
+        "objective": "Recueillir l’éclat libre au dernier appui.",
+        "revelation": "L’éclat accompagne cette chasse présente.",
+        "commentary": "Il ne montrera pas tout ce qui m’a fait changer."
+      },
+      {
+        "id": "s8",
+        "location": "hall",
+        "activity": "return",
+        "title": "La voix au retour",
+        "objective": "Rejoindre Vhal’kesh au hall et achever la conversation.",
+        "revelation": "Vhal’kesh reconnaît une manière personnelle et clôt la série du vainqueur sculpté.",
+        "commentary": "Il ne montrera pas tout ce qui m’a fait changer.",
+        "dialogue": [
+          {
+            "speaker": "contact",
+            "text": "Tu as une autre façon d’entrer dans le hall."
+          },
+          {
+            "speaker": "hunter",
+            "text": "Je ne sais pas si elle est plus belle."
+          },
+          {
+            "speaker": "contact",
+            "text": "Elle te ressemble davantage."
+          },
+          {
+            "speaker": "hunter",
+            "text": "Cela me suffit pour commencer mon récit."
+          }
+        ]
+      }
+    ],
+    "delayedConsequence": "Vhal’kesh reconnaît une manière personnelle et clôt la série du vainqueur sculpté.",
+    "failureRecovery": "Après mort ou secours, reprise à la dernière consignation lors d’un retour sûr ; les actes non consignés de la sortie sont perdus. Les rencontres non consignées devront être rejouées.",
+    "reward": {
+      "marks": 85,
+      "recognition": "Vhal’kesh reconnaît une manière personnelle et clôt la série du vainqueur sculpté."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Conservateurs des Anciennes Pierres : la reconnaissance suit le geste vécu, pas l’imitation d’une image.",
+      "sourceIds": [
+        "lore-project",
+        "lore-phg",
+        "rpg-swtor-chapters",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Au hall, Vhal’kesh se tourne vers le chasseur avant de répondre.",
+      "line": "Tu as une autre façon d’entrer dans le hall.",
+      "environmentalCue": "Des corps vivants passent au pied des grands ouvrages."
+    },
+    "actionProfile": "hunt",
+    "contact": {
+      "name": "Vhal’kesh",
+      "role": "Chasseur de retour",
+      "visualRole": "hunter"
+    }
+  },
+  {
+    "id": "first-city-ruins-q18",
+    "regionId": "first-city-ruins",
+    "number": 18,
+    "title": "Ce qui vit entre les tours",
+    "tier": "elite",
+    "arc": {
+      "id": "first-city-ruins-arc-d",
+      "title": "Les jardins sans maître",
+      "chapter": 3,
+      "total": 3
+    },
+    "prerequisites": [
+      "first-city-ruins-q13"
+    ],
+    "discovery": {
+      "kind": "trail",
+      "text": "Les pistes passent entre la pierre ancienne et les racines."
+    },
+    "premise": "La piste d’Or’va atteint les ouvrages Élite où les jardins continuent entre les tours. Tu y mènes une grande chasse en trois temps et reviens lui décrire un lieu habité, sans le transformer en atelier disponible.",
+    "giver": {
+      "name": "Or’va",
+      "role": "Artisane",
+      "motive": "Elle veut apprendre à laisser une place au vivant dans sa curiosité des ouvrages.",
+      "limitedKnowledge": "Elle connaît les formes lointaines, pas leurs occupants actuels."
+    },
+    "estimatedMinutes": [
+      40,
+      70
+    ],
+    "stages": [
+      {
+        "id": "s1",
+        "location": "elite",
+        "activity": "inspect",
+        "title": "Les racines entre les tours",
+        "objective": "Examiner les traces autour des premiers ouvrages Élite.",
+        "revelation": "Les pistes passent entre la pierre ancienne et les racines.",
+        "commentary": "Son dessin avait laissé beaucoup de vide ici."
+      },
+      {
+        "id": "s2",
+        "location": "elite",
+        "activity": "hunt",
+        "title": "Le premier jardin des tours",
+        "objective": "Abattre le Traqueur des jardins de pierre dans le premier jardin Élite des tours.",
+        "revelation": "La première proie est abattue.",
+        "commentary": "Le vide de son dessin avait des dents.",
+        "encounter": {
+          "role": "guard",
+          "count": 1
+        }
+      },
+      {
+        "id": "s3",
+        "location": "elite",
+        "activity": "hunt",
+        "title": "Les bêtes de l’ouvrage ouvert",
+        "objective": "Abattre les deux Traqueurs des jardins de pierre près de l’ouvrage Élite ouvert.",
+        "revelation": "Le groupe de l’ouvrage est vaincu.",
+        "commentary": "Je peux regarder la construction sans oublier ce qui y vivait.",
+        "encounter": {
+          "role": "guard",
+          "count": 2
+        }
+      },
+      {
+        "id": "s4",
+        "location": "elite",
+        "activity": "choose",
+        "title": "Le dernier passage vivant",
+        "objective": "Choisir le dernier engagement entre les tours.",
+        "revelation": "Une dernière piste se partage au bord du retrait.",
+        "commentary": "Je termine ma chasse. Je ne reprends pas les tours.",
+        "choices": [
+          {
+            "id": "a",
+            "label": "La proie du retrait",
+            "nextActivity": "hunt",
+            "nextObjective": "Abattre le Traqueur des jardins de pierre au dernier retrait Élite des tours.",
+            "consequence": "Tu choisis d’affronter cette proie pour poursuivre ta chasse.",
+            "nextCommentary": "Je m’en tiens à cet engagement.",
+            "flag": "first-city-ruins-q18:a",
+            "nextEncounter": {
+              "role": "guard",
+              "count": 1
+            }
+          },
+          {
+            "id": "b",
+            "label": "La paire des racines",
+            "nextActivity": "hunt",
+            "nextObjective": "Abattre les deux Traqueurs des jardins de pierre entre les racines du dernier retrait Élite.",
+            "consequence": "Tu choisis d’affronter cette paire pour poursuivre ta chasse.",
+            "nextCommentary": "Cette paire fait encore partie de ma poursuite.",
+            "flag": "first-city-ruins-q18:b",
+            "nextEncounter": {
+              "role": "guard",
+              "count": 2
+            }
+          }
+        ]
+      },
+      {
+        "id": "s5",
+        "location": "elite",
+        "activity": "hunt",
+        "title": "La fin entre les racines",
+        "objective": "Abattre le Traqueur des jardins de pierre au dernier retrait Élite des tours.",
+        "revelation": "Les proies choisies sont abattues.",
+        "commentary": "Il restera encore beaucoup à regarder en revenant.",
+        "encounter": {
+          "role": "guard",
+          "count": 1
+        }
+      },
+      {
+        "id": "s6",
+        "location": "elite",
+        "activity": "recover",
+        "title": "Une pièce déjà libre",
+        "objective": "Recueillir la petite pièce libre près du poste de retour.",
+        "revelation": "La pièce accompagne le récit des lieux parcourus.",
+        "commentary": "Elle aura sa place sur l’établi, pas tout le jardin."
+      },
+      {
+        "id": "s7",
+        "location": "hall",
+        "activity": "return",
+        "title": "La voix au retour",
+        "objective": "Rejoindre Or’va au hall et achever la conversation.",
+        "revelation": "Or’va reconnaît une rencontre avec les jardins, pas une reconquête de la cité.",
+        "commentary": "Elle aura sa place sur l’établi, pas tout le jardin.",
+        "dialogue": [
+          {
+            "speaker": "contact",
+            "text": "Que changerais-tu à mon dessin ?"
+          },
+          {
+            "speaker": "hunter",
+            "text": "Je commencerais par lui laisser des occupants."
+          },
+          {
+            "speaker": "contact",
+            "text": "Même après ta chasse ?"
+          },
+          {
+            "speaker": "hunter",
+            "text": "Surtout après avoir vu combien le lieu est vaste."
+          }
+        ]
+      }
+    ],
+    "delayedConsequence": "Or’va reconnaît une rencontre avec les jardins, pas une reconquête de la cité.",
+    "failureRecovery": "Après mort ou secours, reprise à la dernière consignation lors d’un retour sûr ; les actes non consignés de la sortie sont perdus. Les rencontres non consignées devront être rejouées.",
+    "reward": {
+      "marks": 80,
+      "recognition": "Or’va reconnaît une rencontre avec les jardins, pas une reconquête de la cité."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Conservateurs des Anciennes Pierres : un lieu ancien peut rester un territoire de chasse sans être reconstruit.",
+      "sourceIds": [
+        "lore-project",
+        "lore-phg",
+        "rpg-swtor-chapters",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Au hall, Or’va se tourne vers le chasseur avant de répondre.",
+      "line": "Que changerais-tu à mon dessin ?",
+      "environmentalCue": "Les pistes passent entre la pierre ancienne et les racines."
+    },
+    "actionProfile": "hunt",
+    "contact": {
+      "name": "Or’va",
+      "role": "Artisane",
+      "visualRole": "artisan"
+    }
+  },
+  {
+    "id": "first-city-ruins-q19",
+    "regionId": "first-city-ruins",
+    "number": 19,
+    "title": "Le champion derrière les colonnes",
+    "tier": "elite",
+    "arc": null,
+    "prerequisites": [],
+    "discovery": {
+      "kind": "trail",
+      "text": "Des traces fraîches quittent l’angle décrit par Taal’kar."
+    },
+    "premise": "Taal’kar appelle champion une proie qu’elle n’a jamais pu garder longtemps en vue. Tu prends une chasse Élite parmi les colonnes, avec deux groupes présents, sans prétendre retrouver à coup sûr l’animal de son souvenir.",
+    "giver": {
+      "name": "Taal’kar",
+      "role": "Chasseuse",
+      "motive": "Elle veut partager une poursuite qu’elle aime encore raconter.",
+      "limitedKnowledge": "Elle connaît ses anciennes pertes de contact, pas l’identité des bêtes actuelles."
+    },
+    "estimatedMinutes": [
+      40,
+      70
+    ],
+    "stages": [
+      {
+        "id": "s1",
+        "location": "elite",
+        "activity": "observe",
+        "title": "Le nom derrière la pierre",
+        "objective": "Observer les pistes depuis l’appui Élite des colonnes.",
+        "revelation": "Des traces fraîches quittent l’angle décrit par Taal’kar.",
+        "commentary": "Champion ou pas, il faut d’abord voir un corps."
+      },
+      {
+        "id": "s2",
+        "location": "elite",
+        "activity": "hunt",
+        "title": "Les premiers corps retrouvés",
+        "objective": "Abattre les deux Traqueurs des jardins de pierre entre les premières colonnes Élite.",
+        "revelation": "Les premières proies ont été abattues.",
+        "commentary": "Je n’ai pas demandé leur nom avant de répondre.",
+        "encounter": {
+          "role": "guard",
+          "count": 2
+        }
+      },
+      {
+        "id": "s3",
+        "location": "elite",
+        "activity": "choose",
+        "title": "Reprendre le regard",
+        "objective": "Choisir la préparation de la dernière proie.",
+        "revelation": "La dernière piste disparaît derrière un autre appui.",
+        "commentary": "Je ne veux pas courir derrière son souvenir.",
+        "choices": [
+          {
+            "id": "a",
+            "label": "Observer depuis le retrait",
+            "nextActivity": "observe",
+            "nextObjective": "Observer le dernier emplacement depuis le retrait latéral.",
+            "consequence": "Tu privilégies une vue retrouvée.",
+            "nextCommentary": "La piste revient sous mes yeux depuis cet autre appui.",
+            "flag": "first-city-ruins-q19:a"
+          },
+          {
+            "id": "b",
+            "label": "Examiner les appuis",
+            "nextActivity": "inspect",
+            "nextObjective": "Examiner les appuis autour de la dernière colonne.",
+            "consequence": "Tu privilégies ton mouvement autour de l’obstacle.",
+            "nextCommentary": "Je sais où reprendre ma position.",
+            "flag": "first-city-ruins-q19:b"
+          }
+        ]
+      },
+      {
+        "id": "s4",
+        "location": "elite",
+        "activity": "observe",
+        "title": "La vue qui revient",
+        "objective": "Observer le dernier emplacement depuis le retrait latéral.",
+        "revelation": "La dernière proie reste à affronter.",
+        "commentary": "Celle-là est présente. C’est assez pour ma chasse."
+      },
+      {
+        "id": "s5",
+        "location": "elite",
+        "activity": "hunt",
+        "title": "La dernière colonne",
+        "objective": "Abattre le Traqueur des jardins de pierre près de la dernière colonne Élite.",
+        "revelation": "Le dernier Traqueur est abattu.",
+        "commentary": "Je reviendrai avec mon propre champion si je veux lui donner un nom.",
+        "encounter": {
+          "role": "guard",
+          "count": 1
+        }
+      },
+      {
+        "id": "s6",
+        "location": "elite",
+        "activity": "inspect",
+        "title": "L’appui pour rentrer",
+        "objective": "Examiner l’appui qui rejoint le trajet du retour.",
+        "revelation": "Le retour peut être préparé depuis le point accessible.",
+        "commentary": "La chasse ne m’a pas rendu léger comme une ombre."
+      },
+      {
+        "id": "s7",
+        "location": "hall",
+        "activity": "return",
+        "title": "La voix au retour",
+        "objective": "Rejoindre Taal’kar au hall et achever la conversation.",
+        "revelation": "Taal’kar accueille une nouvelle chasse entre les colonnes sans la confondre avec la sienne.",
+        "commentary": "La chasse ne m’a pas rendu léger comme une ombre.",
+        "dialogue": [
+          {
+            "speaker": "contact",
+            "text": "As-tu trouvé mon champion ?"
+          },
+          {
+            "speaker": "hunter",
+            "text": "J’ai trouvé des proies qui ont bien tenu mon attention."
+          },
+          {
+            "speaker": "contact",
+            "text": "Tu ne veux donc pas mon nom pour elles ?"
+          },
+          {
+            "speaker": "hunter",
+            "text": "Je veux d’abord te raconter leurs gestes."
+          }
+        ]
+      }
+    ],
+    "delayedConsequence": "Taal’kar accueille une nouvelle chasse entre les colonnes sans la confondre avec la sienne.",
+    "failureRecovery": "Après mort ou secours, reprise à la dernière consignation lors d’un retour sûr ; les actes non consignés de la sortie sont perdus. Les rencontres non consignées devront être rejouées.",
+    "reward": {
+      "marks": 75,
+      "recognition": "Taal’kar accueille une nouvelle chasse entre les colonnes sans la confondre avec la sienne."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Conservateurs des Anciennes Pierres : un nom de récit ne garantit pas l’identité d’une proie rencontrée plus tard.",
+      "sourceIds": [
+        "lore-project",
+        "lore-phg",
+        "rpg-swtor-chapters",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Au hall, Taal’kar se tourne vers le chasseur avant de répondre.",
+      "line": "As-tu trouvé mon champion ?",
+      "environmentalCue": "Des traces fraîches quittent l’angle décrit par Taal’kar."
+    },
+    "actionProfile": "hunt",
+    "contact": {
+      "name": "Taal’kar",
+      "role": "Chasseuse",
+      "visualRole": "hunter"
+    }
+  },
+  {
+    "id": "first-city-ruins-q20",
+    "regionId": "first-city-ruins",
+    "number": 20,
+    "title": "La pierre que l’on n’emporte pas",
+    "tier": "elite",
+    "arc": null,
+    "prerequisites": [],
+    "discovery": {
+      "kind": "trail",
+      "text": "Une figure se poursuit sur plusieurs pierres du mur."
+    },
+    "premise": "Isha’ra a repéré une figure Élite qui se poursuit sur plusieurs blocs. Sha’rak te demande de comprendre sa place et d’en rapporter un récit qui garde la découverte du novice entière, sans arracher ce qui la relie au mur.",
+    "giver": {
+      "name": "Sha’rak",
+      "role": "Gardienne des récits",
+      "motive": "Elle veut préserver l’envie de découvrir sans la réduire au désir de posséder.",
+      "limitedKnowledge": "Elle connaît le relevé d’Isha’ra, pas tous les raccords du mur."
+    },
+    "estimatedMinutes": [
+      20,
+      35
+    ],
+    "stages": [
+      {
+        "id": "s1",
+        "location": "elite",
+        "activity": "inspect",
+        "title": "La figure continue",
+        "objective": "Examiner les raccords entre les blocs gravés.",
+        "revelation": "Une figure se poursuit sur plusieurs pierres du mur.",
+        "commentary": "Je n’avais vu qu’un beau morceau au début."
+      },
+      {
+        "id": "s2",
+        "location": "elite",
+        "activity": "observe",
+        "title": "Le mur comme un corps",
+        "objective": "Observer l’ensemble depuis le second appui.",
+        "revelation": "Les raccords donnent un autre sens au fragment central.",
+        "commentary": "Isha’ra avait découvert plus grand que ce qu’on peut porter."
+      },
+      {
+        "id": "s3",
+        "location": "elite",
+        "activity": "choose",
+        "title": "Ce que je ramène",
+        "objective": "Choisir le témoin de la visite au mur.",
+        "revelation": "Un petit fragment libre repose sous l’ouvrage.",
+        "commentary": "Je peux rapporter quelque chose sans réduire tout le lieu.",
+        "choices": [
+          {
+            "id": "a",
+            "label": "Lire les raccords",
+            "nextActivity": "inspect",
+            "nextObjective": "Examiner les raccords autour du fragment central.",
+            "consequence": "Tu privilégies la relation entre les blocs.",
+            "nextCommentary": "Un morceau seul aurait raconté moins.",
+            "flag": "first-city-ruins-q20:a"
+          },
+          {
+            "id": "b",
+            "label": "Reprendre le fragment libre",
+            "nextActivity": "recover",
+            "nextObjective": "Recueillir le petit fragment déjà détaché sous le mur.",
+            "consequence": "Le fragment accompagne le récit sans déplacer la figure.",
+            "nextCommentary": "Je raconterai aussi tout ce qui reste autour.",
+            "flag": "first-city-ruins-q20:b"
+          }
+        ]
+      },
+      {
+        "id": "s4",
+        "location": "elite",
+        "activity": "inspect",
+        "title": "Les liens de la figure",
+        "objective": "Examiner les raccords autour du fragment central.",
+        "revelation": "La relation des blocs demeure visible.",
+        "commentary": "C’est cela que je veux lui raconter."
+      },
+      {
+        "id": "s5",
+        "location": "elite",
+        "activity": "observe",
+        "title": "Un dernier regard entier",
+        "objective": "Observer la figure depuis l’appui qui montre ses raccords.",
+        "revelation": "La découverte reste liée à son mur.",
+        "commentary": "Je suis content de pouvoir repartir en la laissant là."
+      },
+      {
+        "id": "s6",
+        "location": "hall",
+        "activity": "return",
+        "title": "La voix au retour",
+        "objective": "Rejoindre Sha’rak au hall et achever la conversation.",
+        "revelation": "Sha’rak reconnaît la découverte d’Isha’ra avec sa place dans l’ouvrage.",
+        "commentary": "Je suis content de pouvoir repartir en la laissant là.",
+        "dialogue": [
+          {
+            "speaker": "contact",
+            "text": "Que diras-tu à Isha’ra de sa découverte ?"
+          },
+          {
+            "speaker": "hunter",
+            "text": "Qu’elle a trouvé quelque chose de plus grand que le fragment qu’elle voulait montrer."
+          },
+          {
+            "speaker": "contact",
+            "text": "Elle sera peut-être déçue de ne pas l’avoir dans les mains."
+          },
+          {
+            "speaker": "hunter",
+            "text": "Je peux lui raconter pourquoi j’étais heureux de le laisser là."
+          }
+        ]
+      }
+    ],
+    "delayedConsequence": "Sha’rak reconnaît la découverte d’Isha’ra avec sa place dans l’ouvrage.",
+    "failureRecovery": "Après mort ou secours, reprise à la dernière consignation lors d’un retour sûr ; les actes non consignés de la sortie sont perdus. Les rencontres non consignées devront être rejouées.",
+    "reward": {
+      "marks": 70,
+      "recognition": "Sha’rak reconnaît la découverte d’Isha’ra avec sa place dans l’ouvrage."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Conservateurs des Anciennes Pierres : les Conservateurs distinguent rencontrer une mémoire et la déplacer.",
+      "sourceIds": [
+        "lore-project",
+        "lore-phg",
+        "rpg-swtor-chapters",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Au hall, Sha’rak se tourne vers le chasseur avant de répondre.",
+      "line": "Que diras-tu à Isha’ra de sa découverte ?",
+      "environmentalCue": "Une figure se poursuit sur plusieurs pierres du mur."
+    },
+    "actionProfile": "respite",
+    "contact": {
+      "name": "Sha’rak",
+      "role": "Gardienne des récits",
+      "visualRole": "archivist"
+    }
+  }
+]

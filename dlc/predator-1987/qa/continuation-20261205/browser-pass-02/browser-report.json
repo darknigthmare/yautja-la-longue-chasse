@@ -1,0 +1,750 @@
+{
+  "version": "0.4.0-candidate.4",
+  "buildVersion": "0.4.0-candidate.4",
+  "browser": "153.0.8010.0",
+  "environment": {
+    "node": "v24.22.3",
+    "sharp": "0.35.5",
+    "playwrightCore": "1.62.1"
+  },
+  "sourceHashes": {
+    "JOUER_PREDATOR_1987.html": "6af57961f237771cc16abd87534d918da6fa59162f3566fd32d8bed458fbf9ca",
+    "ASSET_BUILD.json": "7e493f2115a81a2d8a4e61e733ee8b849a6cec402d67bab139c50035cce5c093",
+    "src/art-manifest.json": "46e84168e6f38b43928125ac9f33e06db7cdae45bade30977747177c4bf7c396",
+    "src/art-runtime.mjs": "8ee4dbc27d350d813f89a16fbb3ee4388cd016e9b30557088a7662369d399002",
+    "src/browser-engine.js": "826bebab82dd04148f3c124ec037d1df77aff31e2a0708e20c0cc5c0a3dbcf1b",
+    "src/game-data.json": "fbb66b22b143c030df669cc1326f96e5f88b2e2783dabc9fadc2b5f5e256c81f",
+    "src/progress.mjs": "715e7c751fe6550d5d5e69cbedd0456d8981d93a430843b45b955d33063e5e24",
+    "src/styles.css": "4382f13d0bd557d7cafb5b3309110201430d80c702f331f98fd0b29645b16b99",
+    "src/template.html": "91a4259e322774db2507dbbfac69e145e3279c6848b0514e3f3e41665315ea17",
+    "scripts/build.mjs": "3f4ea78deb700d4edcf1cc830426512859885e261739a74f804ab2d8859e980e"
+  },
+  "verificationScriptSha256": "930ab09f917e7ded36a12618b6672730d568f7fc79e5bec4674607ccc6710dbc",
+  "preparationSha256": "a8c6e48bba68c2fac68af8654ea6568c3dd132305adcdc5699c08ed5853f7476",
+  "htmlSha256": "6af57961f237771cc16abd87534d918da6fa59162f3566fd32d8bed458fbf9ca",
+  "assetBuild": {
+    "total": 101,
+    "active": 99,
+    "generated": 97,
+    "reused": 2,
+    "archived": 2
+  },
+  "status": "failed",
+  "checks": [
+    "Offline folder loads every declared image via file URLs with no fetch",
+    "Published folder decodes the final image count through HTTP"
+  ],
+  "captures": [
+    "00-orbital-prologue.png"
+  ],
+  "states": [
+    {
+      "capture": "00-orbital-prologue.png",
+      "mode": "play",
+      "prologue": true,
+      "campaignId": "human",
+      "chapterId": "A01",
+      "locationId": "A01",
+      "x": 150,
+      "facing": 1,
+      "lane": 0,
+      "camera": 0,
+      "stepIndex": 0,
+      "cinematic": {
+        "id": "orbital-prologue",
+        "elapsed": 0.49999999999999994,
+        "seconds": 5
+      },
+      "netCaptured": false,
+      "hp": 100,
+      "energy": 100,
+      "medicalTreated": false,
+      "ammo": 0,
+      "cloak": false,
+      "thermal": false,
+      "kills": 0,
+      "targets": [],
+      "trophies": [],
+      "intel": [],
+      "completedArrival": [],
+      "drawnAssets": [
+        "orbital-earth-background",
+        "orbital-hunter-ship"
+      ],
+      "drawnSprites": [
+        {
+          "id": "orbital-hunter-ship",
+          "x": 903,
+          "y": 548.5,
+          "width": 430,
+          "height": 161.52767527675277,
+          "flip": false,
+          "layer": "cinematic"
+        }
+      ],
+      "drawnLinks": [],
+      "art": [
+        {
+          "id": "anna-captured",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "anna-extraction-seated",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "anna",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "beach-coast",
+          "status": "ready",
+          "width": 1672,
+          "height": 941
+        },
+        {
+          "id": "bell206-jetranger",
+          "status": "ready",
+          "width": 2172,
+          "height": 724
+        },
+        {
+          "id": "billy-challenge",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "billy-civilian",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "billy-combat",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "billy-hunt",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "blain-civilian",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "blain-combat",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "blain-hunt",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "blast-aftermath-background",
+          "status": "ready",
+          "width": 1672,
+          "height": 941
+        },
+        {
+          "id": "blast-mushroom-background",
+          "status": "ready",
+          "width": 1672,
+          "height": 941
+        },
+        {
+          "id": "boar",
+          "status": "ready",
+          "width": 1774,
+          "height": 887
+        },
+        {
+          "id": "briefing-interior-background",
+          "status": "ready",
+          "width": 1672,
+          "height": 941
+        },
+        {
+          "id": "camp-metal-drum",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "camp-office-background",
+          "status": "ready",
+          "width": 1672,
+          "height": 941
+        },
+        {
+          "id": "camp-palm-screen",
+          "status": "ready",
+          "width": 1536,
+          "height": 1024
+        },
+        {
+          "id": "camp-satchel",
+          "status": "ready",
+          "width": 1706,
+          "height": 922
+        },
+        {
+          "id": "camp-water-pump",
+          "status": "ready",
+          "width": 1536,
+          "height": 1024
+        },
+        {
+          "id": "camp-wood-crate",
+          "status": "ready",
+          "width": 1923,
+          "height": 818
+        },
+        {
+          "id": "canvas-truck",
+          "status": "ready",
+          "width": 1774,
+          "height": 887
+        },
+        {
+          "id": "civilian-adult",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "civilian-young",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "coastal-rowboat",
+          "status": "ready",
+          "width": 2172,
+          "height": 724
+        },
+        {
+          "id": "command-chair",
+          "status": "ready",
+          "width": 1199,
+          "height": 1312
+        },
+        {
+          "id": "command-desk",
+          "status": "ready",
+          "width": 1536,
+          "height": 1024
+        },
+        {
+          "id": "commando-rappel",
+          "status": "ready",
+          "width": 1060,
+          "height": 1484
+        },
+        {
+          "id": "counterweight-log",
+          "status": "ready",
+          "width": 724,
+          "height": 2172
+        },
+        {
+          "id": "crashed-helicopter",
+          "status": "ready",
+          "width": 1660,
+          "height": 948
+        },
+        {
+          "id": "dillon-civilian",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "dillon-combat",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "dillon-hunt",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "dillon-wounded-r2",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "dillon-wounded",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "dog-tags-hopper",
+          "status": "ready",
+          "width": 1774,
+          "height": 887
+        },
+        {
+          "id": "duffel-bag",
+          "status": "ready",
+          "width": 1145,
+          "height": 1374
+        },
+        {
+          "id": "dutch-binoculars",
+          "status": "ready",
+          "width": 1536,
+          "height": 1024
+        },
+        {
+          "id": "dutch-civilian",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "dutch-combat",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "dutch-explosive-arrow",
+          "status": "ready",
+          "width": 2172,
+          "height": 724
+        },
+        {
+          "id": "dutch-extraction-seated",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "dutch-extraction",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "dutch-hunt-late",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "dutch-hunt",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "dutch-improvised-spear",
+          "status": "ready",
+          "width": 1774,
+          "height": 887
+        },
+        {
+          "id": "dutch-mud-vest",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "dutch-mud",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "dutch-river",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "dutch-torch",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "extraction-pilot",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "fern-cluster",
+          "status": "ready",
+          "width": 1774,
+          "height": 887
+        },
+        {
+          "id": "final-rock-shelter",
+          "status": "ready",
+          "width": 2172,
+          "height": 724
+        },
+        {
+          "id": "green-blood-leaf",
+          "status": "ready",
+          "width": 1774,
+          "height": 887
+        },
+        {
+          "id": "guerrilla-hut-burned",
+          "status": "ready",
+          "width": 1774,
+          "height": 887
+        },
+        {
+          "id": "guerrilla-hut",
+          "status": "ready",
+          "width": 1774,
+          "height": 887
+        },
+        {
+          "id": "guerrilla-pickup",
+          "status": "ready",
+          "width": 1774,
+          "height": 887
+        },
+        {
+          "id": "guerrilla-rifle",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "hanging-vines",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "hawkins-civilian",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "hawkins-combat",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "helicopter-bench-seat",
+          "status": "ready",
+          "width": 2172,
+          "height": 724
+        },
+        {
+          "id": "helicopter-cabin-background",
+          "status": "ready",
+          "width": 1672,
+          "height": 941
+        },
+        {
+          "id": "helicopter-insertion-background",
+          "status": "ready",
+          "width": 1672,
+          "height": 941
+        },
+        {
+          "id": "heliport-ground",
+          "status": "ready",
+          "width": 2172,
+          "height": 724
+        },
+        {
+          "id": "huey-bell212",
+          "status": "ready",
+          "width": 1774,
+          "height": 887
+        },
+        {
+          "id": "hunter-biomask-existing-v62",
+          "status": "ready",
+          "width": 1254,
+          "height": 1254
+        },
+        {
+          "id": "hunter-trophy-skulls",
+          "status": "ready",
+          "width": 1754,
+          "height": 897
+        },
+        {
+          "id": "hunter-wristbomb-open-r2",
+          "status": "ready",
+          "width": 1402,
+          "height": 1122
+        },
+        {
+          "id": "hunter-wristbomb-open",
+          "status": "ready",
+          "width": 1402,
+          "height": 1122
+        },
+        {
+          "id": "insertion-canopy-background",
+          "status": "ready",
+          "width": 1672,
+          "height": 941
+        },
+        {
+          "id": "jungle-background",
+          "status": "ready",
+          "width": 1672,
+          "height": 941
+        },
+        {
+          "id": "jungle-hunter-unmasked",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "jungle-hunter",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "log-bridge",
+          "status": "ready",
+          "width": 2172,
+          "height": 724
+        },
+        {
+          "id": "mac-civilian",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "mac-combat",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "mac-hunt",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "mac-minigun",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "mac-razor",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "medical-kit-open",
+          "status": "ready",
+          "width": 1713,
+          "height": 918
+        },
+        {
+          "id": "military-jeep",
+          "status": "ready",
+          "width": 1536,
+          "height": 1024
+        },
+        {
+          "id": "mud-bank",
+          "status": "ready",
+          "width": 2072,
+          "height": 759
+        },
+        {
+          "id": "night-jungle-background",
+          "status": "ready",
+          "width": 1672,
+          "height": 941
+        },
+        {
+          "id": "orbital-earth-background",
+          "status": "ready",
+          "width": 1672,
+          "height": 941
+        },
+        {
+          "id": "orbital-hunter-ship",
+          "status": "ready",
+          "width": 1713,
+          "height": 918
+        },
+        {
+          "id": "palapa-command-post",
+          "status": "ready",
+          "width": 1774,
+          "height": 887
+        },
+        {
+          "id": "palm-tree",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "phillips",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "poncho-civilian",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "poncho-combat",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "poncho-hunt",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "poncho-wounded",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "river-background",
+          "status": "ready",
+          "width": 1672,
+          "height": 941
+        },
+        {
+          "id": "sandbag-barricade",
+          "status": "ready",
+          "width": 2172,
+          "height": 724
+        },
+        {
+          "id": "spike-trap",
+          "status": "ready",
+          "width": 2172,
+          "height": 724
+        },
+        {
+          "id": "trap-net-occupied",
+          "status": "ready",
+          "width": 1312,
+          "height": 1199
+        },
+        {
+          "id": "trap-net-torn",
+          "status": "ready",
+          "width": 1839,
+          "height": 855
+        },
+        {
+          "id": "trap-net",
+          "status": "ready",
+          "width": 1839,
+          "height": 855
+        },
+        {
+          "id": "waterfall-background",
+          "status": "ready",
+          "width": 1672,
+          "height": 941
+        }
+      ]
+    }
+  ],
+  "cinematicSaves": [
+    {
+      "cinematicId": "orbital-prologue",
+      "chapterId": "A01"
+    }
+  ],
+  "layouts": [
+    {
+      "label": "desktop-menu",
+      "viewport": {
+        "width": 1280,
+        "height": 850
+      },
+      "documentWidth": 1280,
+      "stage": {
+        "x": 10,
+        "y": 72.125,
+        "width": 1260,
+        "height": 708.75,
+        "right": 1270,
+        "bottom": 780.875
+      },
+      "canvas": {
+        "x": 11,
+        "y": 73.125,
+        "width": 1258,
+        "height": 706.75,
+        "right": 1269,
+        "bottom": 779.875
+      },
+      "overlays": [
+        {
+          "x": 150,
+          "y": 177.5625,
+          "width": 980,
+          "height": 497.875,
+          "right": 1130,
+          "bottom": 675.4375
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "httpFailures": [],
+  "failure": {
+    "message": "Error: page.waitForFunction: Target crashed ",
+    "stack": "page.waitForFunction: Target crashed \n    at watchCinematic (/workspace/scratch/10018636996b/yautja/dlc/predator-1987/qa/continuation-20261205/verify-browser.mjs:107:16)\n    at async file:///workspace/scratch/10018636996b/yautja/dlc/predator-1987/qa/continuation-20261205/verify-browser.mjs:185:20\n    at async check (/workspace/scratch/10018636996b/yautja/dlc/predator-1987/qa/continuation-20261205/verify-browser.mjs:60:3)\n    at async file:///workspace/scratch/10018636996b/yautja/dlc/predator-1987/qa/continuation-20261205/verify-browser.mjs:183:3"
+  },
+  "limitations": [
+    "Real interaction checks cover the listed routes, not every campaign chapter.",
+    "Mobile checks use the existing keyboard controls; touch controls are not asserted.",
+    "Static sprites and successful rendering do not certify frame-by-frame animation or artistic 1:1 fidelity.",
+    "The Mausoleum bridge runs in a local iframe harness, not the complete production host application."
+  ]
+}

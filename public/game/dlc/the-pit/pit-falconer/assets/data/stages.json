@@ -1,0 +1,42 @@
+[
+  {
+    "slug": "prairie",
+    "name": "Prairie du duel",
+    "setting": "Clairière de hautes herbes sur la planète-réserve.",
+    "visualTheme": "Nuit bleue, herbes argentées, ligne de forêt lointaine et grande ouverture sur le ciel ; herbe basse sur le plan praticable.",
+    "landmarks": [
+      "Hautes herbes en arrière-plan",
+      "Souche basse à gauche",
+      "Lumière de lune oblique",
+      "Lisière sombre en arc"
+    ],
+    "canonicalStatus": "Prairie du film évoquée ; scène recomposée pour la lisibilité.",
+    "palette": {
+      "sky": "#142333",
+      "ground": "#46524b",
+      "accent": "#a6c8bf"
+    },
+    "id": "arena-dlc-falconer-01",
+    "sector": 0
+  },
+  {
+    "slug": "guetteur",
+    "name": "Lisière du guetteur",
+    "setting": "Lisière attenante à la prairie, zone originale de reconnaissance.",
+    "visualTheme": "Tronc incliné, branches plus denses, reflets métalliques discrets d’un drone posé et herbes identiques.",
+    "landmarks": [
+      "Tronc incliné hors collision",
+      "Drone mécanique posé en profondeur",
+      "Racines apparentes",
+      "Ouverture sur la prairie à gauche"
+    ],
+    "canonicalStatus": "Lieu original attaché à la prairie ; pas de point de guet canonique nommé.",
+    "palette": {
+      "sky": "#112322",
+      "ground": "#3a4b3d",
+      "accent": "#88b9af"
+    },
+    "id": "arena-dlc-falconer-02",
+    "sector": 1
+  }
+]

@@ -1,0 +1,64 @@
+{
+  "startedAt": "2026-12-05T22:46:04.731Z",
+  "region": "cold-crown",
+  "seed": 60,
+  "viewport": "1440x900@2",
+  "runs": [
+    {
+      "name": "1440x900-cold-crown",
+      "handoff": "cold-crown",
+      "levelId": "homeworld-hunt-cold-crown-3c",
+      "outcome": "withdrawn",
+      "log": {
+        "completions": [
+          {
+            "regionId": "cold-crown",
+            "outcome": "withdrawn",
+            "trophyId": null,
+            "dishonour": 1
+          }
+        ],
+        "exits": 0
+      },
+      "openingButtons": [
+        "Ⅱ",
+        "◀",
+        "⇧",
+        "▶",
+        "⇩",
+        "⤒",
+        "Lames\nJ",
+        "Plasma\nK",
+        "Scan\nV",
+        "Interagir\nE",
+        "Commencer la chasse",
+        "Passer le briefing"
+      ],
+      "pauseButtons": [
+        "▶",
+        "◀",
+        "⇧",
+        "▶",
+        "⇩",
+        "⤒",
+        "Lames\nJ",
+        "Plasma\nK",
+        "Scan\nV",
+        "Interagir\nE",
+        "Reprendre",
+        "Suspendre et sauvegarder",
+        "Abandonner la chasse"
+      ],
+      "shots": [
+        "1440x900-cold-crown-01-briefing.png",
+        "1440x900-cold-crown-02-ledges.png",
+        "1440x900-cold-crown-03-fight.png",
+        "1440x900-cold-crown-04-crevasse.png",
+        "1440x900-cold-crown-05-tunnel.png",
+        "1440x900-cold-crown-06-debrief.png"
+      ]
+    }
+  ],
+  "errors": [],
+  "finishedAt": "2026-12-05T22:51:17.932Z"
+}

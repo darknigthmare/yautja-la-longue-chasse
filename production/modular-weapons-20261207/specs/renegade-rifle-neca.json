@@ -1,0 +1,278 @@
+{
+  "id": "renegade-rifle-neca",
+  "label": "Renegade — fusil (NECA TRU 2015)",
+  "family": "rifle",
+  "character": "Renegade",
+  "binding": "rifle",
+  "source": "production/modular-weapons-20261207/generated/renegade-rifle-neca.png",
+  "referenceIds": [
+    "renegade-046",
+    "renegade-039"
+  ],
+  "sourceUrls": [
+    "https://store.necaonline.com/blogs/tru-exclusives/172397959-toys-r-us-exclusive-pre-order-alien-vs-predator-action-figure-2-pack-with-mini-comic",
+    "https://www.toyark.com/2015/08/25/toyark-first-look-alien-vs-predator-toys-r-us-exclusive-kenner-style-2-pack-by-neca-174021",
+    "https://www.toyark.com/wp-content/uploads/2015/08/TRU-Alien-vs-Predaator-Exclusive-046-scaled.jpg",
+    "https://www.toyark.com/wp-content/uploads/2015/08/TRU-Alien-vs-Predaator-Exclusive-039-scaled.jpg"
+  ],
+  "pivot": {
+    "x": 277,
+    "y": 611
+  },
+  "registration": {
+    "anchor": "hand-grip",
+    "rigPivot": {
+      "x": 218,
+      "y": 229
+    },
+    "longSideRigPx": 145,
+    "rotationDegrees": 0,
+    "status": "working-placement"
+  },
+  "sourceView": "reference-derived-side-profile",
+  "hiddenSurfaceStatus": "opposite-face-and-hand-occluded-grip-not-validated; no detachable magazine or internal mechanism demonstrated",
+  "note": "Fusil brun/argent du coffret NECA Toys R Us 2015, distinct des autres éditions. Quatre pièces natives fixes : corps avec plaque supérieure et détente, poignée arrière, grande boucle inférieure de protection et bloc avant. La boucle et les reliefs argentés restent des éléments fixes ; aucun chargeur, recul mécanique ou mode de rechargement canonique n’est inventé. La poignée partiellement masquée et la face opposée demandent une validation ultérieure. L’énergie et la cadence des tirs relèvent uniquement du gameplay du projet.",
+  "muzzle": {
+    "x": 1726,
+    "y": 343
+  },
+  "parts": [
+    {
+      "id": "body",
+      "label": "Corps sculpté, plaque supérieure et détente",
+      "pivot": {
+        "x": 800,
+        "y": 298
+      },
+      "region": {
+        "type": "remainder"
+      },
+      "joint": {
+        "type": "fixed"
+      },
+      "role": "body",
+      "z": 2
+    },
+    {
+      "id": "grip",
+      "label": "Poignée arrière et base de prise",
+      "parentId": "body",
+      "pivot": {
+        "x": 277,
+        "y": 611
+      },
+      "region": {
+        "type": "polygon",
+        "points": [
+          [
+            0,
+            438
+          ],
+          [
+            253,
+            438
+          ],
+          [
+            315,
+            410
+          ],
+          [
+            364,
+            399
+          ],
+          [
+            418,
+            415
+          ],
+          [
+            484,
+            427
+          ],
+          [
+            500,
+            445
+          ],
+          [
+            500,
+            720
+          ],
+          [
+            470,
+            745
+          ],
+          [
+            450,
+            770
+          ],
+          [
+            470,
+            790
+          ],
+          [
+            470,
+            887
+          ],
+          [
+            0,
+            887
+          ]
+        ]
+      },
+      "joint": {
+        "type": "fixed"
+      },
+      "role": "grip",
+      "z": 1
+    },
+    {
+      "id": "lower-guard",
+      "label": "Grande boucle de protection inférieure",
+      "parentId": "body",
+      "pivot": {
+        "x": 899,
+        "y": 492
+      },
+      "region": {
+        "type": "polygon",
+        "points": [
+          [
+            0,
+            887
+          ],
+          [
+            1160,
+            887
+          ],
+          [
+            1130,
+            600
+          ],
+          [
+            1040,
+            480
+          ],
+          [
+            980,
+            447
+          ],
+          [
+            910,
+            442
+          ],
+          [
+            870,
+            449
+          ],
+          [
+            852,
+            465
+          ],
+          [
+            820,
+            500
+          ],
+          [
+            800,
+            515
+          ],
+          [
+            825,
+            620
+          ],
+          [
+            730,
+            650
+          ],
+          [
+            500,
+            720
+          ],
+          [
+            470,
+            745
+          ],
+          [
+            450,
+            770
+          ],
+          [
+            470,
+            790
+          ],
+          [
+            470,
+            887
+          ]
+        ]
+      },
+      "joint": {
+        "type": "fixed"
+      },
+      "role": "housing",
+      "z": 1
+    },
+    {
+      "id": "muzzle-block",
+      "label": "Bloc avant fixe",
+      "parentId": "body",
+      "pivot": {
+        "x": 1654,
+        "y": 343
+      },
+      "region": {
+        "type": "polygon",
+        "points": [
+          [
+            1554,
+            167
+          ],
+          [
+            1774,
+            167
+          ],
+          [
+            1774,
+            887
+          ],
+          [
+            1490,
+            887
+          ],
+          [
+            1490,
+            449
+          ],
+          [
+            1538,
+            422
+          ],
+          [
+            1524,
+            383
+          ],
+          [
+            1507,
+            353
+          ],
+          [
+            1487,
+            325
+          ],
+          [
+            1535,
+            295
+          ],
+          [
+            1549,
+            247
+          ]
+        ]
+      },
+      "joint": {
+        "type": "fixed"
+      },
+      "role": "barrel",
+      "z": 3
+    }
+  ]
+}

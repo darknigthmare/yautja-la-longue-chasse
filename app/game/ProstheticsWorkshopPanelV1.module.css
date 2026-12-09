@@ -1,0 +1,50 @@
+.workshop { color: #ece5d1; background: #10191a; border: 1px solid #536154; border-radius: 12px; padding: clamp(18px, 3vw, 32px); max-width: 1080px; margin: auto; font-size: 15px; line-height: 1.55; }
+.workshop h2, .workshop h3, .workshop h4, .workshop p { margin: 0; }
+.workshop h2 { font-size: clamp(24px, 4vw, 34px); line-height: 1.2; margin: 4px 0 12px; }
+.workshop h3 { font-size: 23px; }
+.workshop h4 { font-size: 17px; margin-bottom: 12px; }
+.workshop button { border: 1px solid #73846c; background: #25352c; color: #f5efd7; font: inherit; border-radius: 6px; padding: 10px 13px; cursor: pointer; min-height: 44px; }
+.workshop button:hover:not(:disabled) { background: #344b39; }
+.workshop button:disabled { opacity: .48; cursor: not-allowed; }
+.workshop button:focus-visible, .workshop summary:focus-visible, .workshop input:focus-visible { outline: 3px solid #d5bd79; outline-offset: 3px; }
+.header { display: flex; justify-content: space-between; gap: 20px; align-items: flex-start; }
+.eyebrow { color: #c4bd91; font-size: 11px; text-transform: uppercase; letter-spacing: .13em; }
+.close { flex-shrink: 0; }
+.summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; padding: 20px 0; margin: 20px 0; border-top: 1px solid #3b493d; border-bottom: 1px solid #3b493d; }
+.summary span { color: #b7bfad; display: flex; flex-direction: column; }
+.summary strong { font-size: 20px; color: #eee8d2; }
+.columns { display: grid; grid-template-columns: minmax(190px, 1fr) minmax(0, 2.8fr); gap: 24px; }
+.bodyList { display: flex; flex-direction: column; gap: 8px; }
+.bodyList button { display: flex; flex-direction: column; gap: 2px; text-align: left; background: #172321; }
+.bodyList button span { font-size: 12px; color: #b1bdac; }
+.bodyList .selected { border-color: #e0c888; background: #344031; box-shadow: inset 3px 0 #e0c888; }
+.diagnosis { background: #162020; border-radius: 9px; padding: 20px; }
+.diagnosis > p { margin-top: 14px; color: #c9cdbd; }
+.diagnosisTitle { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+.careBadge, .readyBadge { font-size: 12px; border: 1px solid #697b5b; border-radius: 4px; padding: 4px 8px; color: #cbd9b7; }
+.careBadge { color: #f0c58f; border-color: #9e754d; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.actions .primary { color: #17211a; background: #cbd6a3; border-color: #cbd6a3; font-weight: 700; }
+.actions .primary:hover:not(:disabled) { background: #e0e7bb; }
+.models { padding-top: 23px; margin-top: 25px; border-top: 1px solid #415042; }
+.model p { color: #bac3b4; font-size: 14px; margin: 6px 0 14px; }
+.consent { background: #2b2c21; border-left: 3px solid #c6aa69; padding: 12px; margin: 16px 0; }
+.consent label { display: flex; align-items: flex-start; gap: 10px; font-size: 13px; }
+.consent input { margin-top: 4px; accent-color: #cbd6a3; }
+.model .hint { color: #ddc28f; }
+.feedback { padding: 15px 0; min-height: 55px; color: #b8c2ad; }
+.feedback[data-outcome="error"], .notice { color: #efbf97; }
+.notice { background: #362d22; padding: 14px; margin: 15px 0; }
+.rules, .history { border-top: 1px solid #3b493d; padding: 15px 0 0; margin-top: 10px; }
+.rules summary, .history summary { cursor: pointer; color: #d3c99e; min-height: 36px; }
+.rules p, .history p { margin: 12px 0; color: #b8c2ad; }
+.rules fieldset { border: 1px solid #485345; padding: 12px; border-radius: 6px; margin: 15px 0; }
+.rules legend { padding: 0 8px; color: #d6dabf; }
+.mode { display: flex; gap: 10px; padding: 9px 0; cursor: pointer; }
+.mode input { align-self: flex-start; margin-top: 5px; accent-color: #cbd6a3; }
+.mode span { display: flex; flex-direction: column; gap: 4px; }
+.mode small { color: #aeb9a6; font-size: 13px; }
+.history ul { padding-left: 20px; }
+.history li { padding: 5px 0; }
+@media (max-width: 680px) { .columns { grid-template-columns: 1fr; gap: 15px; } .bodyList { display: grid; grid-template-columns: repeat(2, 1fr); } .diagnosis { padding: 16px; } .summary { gap: 8px; font-size: 12px; } .summary strong { font-size: 18px; } .header { gap: 10px; } .actions { flex-direction: column; } }
+@media (prefers-reduced-motion: reduce) { .workshop * { scroll-behavior: auto; } }

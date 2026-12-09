@@ -1,0 +1,20 @@
+Stone Heart — Le poids des chaînes
+
+Installer ce dossier dans DLC/ThePIT/pit-stone-heart/. Nécessite la mise à jour PIT DLC v1 du jeu.
+
+Les dispositifs de contention vibrent avant la porte. Dans la chambre, Stone Heart répond encore aux ordres d’une machine.
+
+SCÈNES
+Couloir d’augmentation — Installation Borgia ; couloir clinique industriel original.
+Chambre de contention — Salle attenante pour un sujet de grande taille.
+
+DÉFIS
+Face au conditionnement : Remporter un match complet contre Stone Heart avec un combattant installé.
+Cibler les ouvertures : Remporter le match complet contre Stone Heart après quatre touches de technique confirmées.
+Avant la fermeture : Remporter le match entier en 120 secondes actives de simulation ou moins, toutes manches comprises.
+
+Stone Heart est le chasseur augmenté et conditionné par Borgia Industries selon NECA. Les installations sont originales d’après cette origine ; ce n’est pas un relevé du niveau de 2005. Pack de boss non sélectionnable par défaut ; une victoire d’exhibition ne prétend pas le guérir ni changer son destin canonique.
+
+Les dessins et mouvements du combattant reprennent le lot V42 existant. Les états sans animation complète conservent sa pose de repli. Les scènes sont des adaptations originales pour le combat latéral, pas des relevés 1:1.
+
+Retirer le pack rend son contenu indisponible ; la progression sauvegardée reste conservée.

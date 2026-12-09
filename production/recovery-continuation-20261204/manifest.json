@@ -1,0 +1,155 @@
+{
+  "schema": "yautja.recovery-continuation.20261204.v1",
+  "date": "2026-12-04",
+  "baselineCommit": "55814456bd4751b6a36c6f98aca3b09566f3b978",
+  "repository": "darknigthmare/yautja-la-longue-chasse",
+  "targetBranch": "feat/latest-dlc-archive-integration-20261204",
+  "targetPullRequest": 256,
+  "request": "Continuer la récupération des dernières sources DLC/packs et la vérification des images annoncées manquantes, en conservant les dernières versions et les références de fidélité.",
+  "status": "verified",
+  "previousCheckpoint": {
+    "commit": "55814456bd4751b6a36c6f98aca3b09566f3b978",
+    "report": "dlc/LOST_ASSETS_20261204.md",
+    "manifest": "production/lost-assets-recovery-20261204/manifest.json",
+    "verification": "production/lost-assets-recovery-20261204/verification.json",
+    "historicalReceiptsRewritten": false
+  },
+  "outcomes": [
+    {
+      "id": "rts-v238",
+      "status": "published-native-delta-recovered-and-connected",
+      "sourcePr": 254,
+      "sourceCommit": "a4c2465094c94d9a7f627a4132e1e8fd25a2a6cb",
+      "selectedPngs": 32,
+      "originalSources": 7,
+      "runtimeImages": 25,
+      "supportPoses": 16,
+      "missionObjectsAndStates": 9,
+      "uniqueNativeBytes": 25365979,
+      "publishedSourceAndProvenanceFiles": 53,
+      "publicCopiesOfOriginals": 7,
+      "newGenerations": 0,
+      "runtimeConnection": "Source library V85, separate filter, 25 extracted images linked to their seven native originals.",
+      "externalGameplayImported": false,
+      "evidence": [
+        "app/game/data/rtsV238SourceRecovery20261204.json",
+        "production/rts-v238-source-recovery-20261204/manifest.json",
+        "production/rts-v238-source-recovery-20261204/branch-delta.json"
+      ]
+    },
+    {
+      "id": "film-static-portraits",
+      "status": "existing-native-project-images-newly-connected",
+      "reusedPngs": 3,
+      "newImageFiles": 0,
+      "newGenerations": 0,
+      "subjects": [
+        "City Hunter masqué V44",
+        "Oni V5",
+        "Warlord V5"
+      ],
+      "runtimeConnection": "One fixed Predator 2 codex card and two fixed Killer of Killers gallery cards, with provenance and references.",
+      "combatImagesChanged": false,
+      "animationStripsChanged": false,
+      "humanArtApprovalChanged": false,
+      "evidence": [
+        "production/lost-assets-recovery-20261204/campaign-films/portrait-reuse.json",
+        "production/lost-assets-recovery-20261204/campaign-films/portrait-reuse-validation.json"
+      ]
+    },
+    {
+      "id": "badlands-lighting",
+      "status": "new-documented-reference-studies-produced",
+      "selectedNativePngs": 2,
+      "generationCalls": 3,
+      "unselectedDraftsImported": 0,
+      "nativeBytes": 3189734,
+      "historicalOriginalsRecovered": 0,
+      "subjects": [
+        "interior-seven-cell-indicator",
+        "trophy-room-amber-ceiling-lamp"
+      ],
+      "primaryReferencePhotographs": 2,
+      "newPhotographsPreserved": 1,
+      "existingPhotographsReused": 1,
+      "pixelEditsApplied": false,
+      "historicalIdsAssigned": false,
+      "runtimeConnection": "Separate static source-library pack with the primary set photographs available for comparison.",
+      "gameplayConnected": false,
+      "humanArtValidated": false,
+      "oneToOneCertified": false,
+      "evidence": [
+        "app/game/data/badlandsLightingStudies20261204.json",
+        "art-source/predator-badlands/lighting-studies-20261204/provenance.json"
+      ]
+    }
+  ],
+  "latestDeliveryScan": {
+    "trackedPullRequests": [
+      116,
+      146,
+      234,
+      236,
+      241,
+      252,
+      254,
+      255,
+      257
+    ],
+    "unchangedBranches": 7,
+    "rtsUpdated": "a4c2465094c94d9a7f627a4132e1e8fd25a2a6cb",
+    "homeworldUpdated": "730bf15ae36594d05bce5d698f5c85f273a2fde0",
+    "homeworldNewImages": "11 QA JPEG captures; no newly published sprite or archive identified in that delta.",
+    "customisation": "c741751e83c3b1f02a070aea1dd7ec6308de453c; LOT09 remains the latest verified delivery.",
+    "evidence": "production/rts-v238-source-recovery-20261204/branch-delta.json",
+    "scope": "Pinned branch snapshots checked during this continuation; no claim about later unpublished or subsequently published work."
+  },
+  "openHistoricalIdentities": [
+    {
+      "id": "badlands-wy-panel",
+      "status": "identity-unresolved-after-additional-targeted-conversation-search",
+      "finding": "The later generated-panel announcements still lack an exact file, object description or original image. Existing WY 118/120/121/164/165/172 cannot be assigned to that later announcement by appearance alone.",
+      "replacementInvented": false
+    },
+    {
+      "id": "badlands-njohrr-third-piece",
+      "status": "identity-unresolved-after-additional-targeted-conversation-search",
+      "finding": "The belt 167 and greaves are identified, but the third announced equipment piece has no attested name or file. Reserved historical numbers 168/169/170/171/173 have no verified object mapping.",
+      "replacementInvented": false
+    }
+  ],
+  "otherOpenArt": [
+    {
+      "id": "the-predator-2018-fugitive-upgrade",
+      "status": "previous-generation-refusals-retained-no-retry",
+      "newCallsThisContinuation": 0,
+      "newOutputs": 0,
+      "evidence": "dlc/the-predator-2018/production/art/recovery-20261204/attempts.json"
+    },
+    {
+      "id": "harrigan-shotgun",
+      "status": "reference-incomplete-no-new-output",
+      "finding": "The inspected film still occludes part of the grip/rear; a complete controlled prop image was not obtained. The primary auction notice describes a resin SFX breakaway version repainted after production.",
+      "filmStillUrl": "https://lumiere-a.akamaihd.net/v1/images/image_8103d8a3.jpeg?region=0%2C0%2C1800%2C968",
+      "filmStillSha256": "4252f8b4ea97acf4e389a32952c20b777128c8c7be00cecb9aaa84b05d241c80",
+      "primaryNotice": "https://propstoreauction.com/lot-details/index/catalog/496/lot/193091",
+      "existingSchematicRetained": "dlc/predator-2-1990/recovered-art-v0.2.0/assets/props/harrigan-shotgun.svg"
+    },
+    {
+      "id": "grendel-ursa-human-full-bodies",
+      "status": "additional-reference-review-needed",
+      "finding": "The Grendel/kok-jotun plate has a morphology question; the inspected Ursa and human stills do not document complete full-body views. No arbitrary new full body was generated."
+    }
+  ],
+  "policy": {
+    "recoverNativeBytesBeforeGeneration": true,
+    "keepLatestVerifiedSelections": true,
+    "completeGitTreeUsedForAbsenceChecks": true,
+    "newStudyIsNotHistoricalRecovery": true,
+    "humanArtValidationNeverInferredFromTests": true,
+    "publicationTarget": "Existing PR256 branch; no merge into its base or main."
+  },
+  "verification": "production/recovery-continuation-20261204/verification.json",
+  "independentReview": "production/recovery-continuation-20261204/independent-review.json",
+  "report": "dlc/RECOVERY_CONTINUATION_20261204.md"
+}

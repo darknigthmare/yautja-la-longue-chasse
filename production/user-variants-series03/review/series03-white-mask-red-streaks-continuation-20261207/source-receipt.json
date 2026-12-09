@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "id": "series03-white-mask-red-streaks",
+  "sourceBeforeExtraction": {
+    "path": "production/user-variants-series03/generated/series03-white-mask-red-streaks-kit-v2-rejected.png",
+    "sha256": "ae6a630e1f7137a16ab6b1234e80298dde174ac4678f585bc348b0ef492d8d09",
+    "bytes": 2412048
+  },
+  "newNativeOutput": {
+    "path": "production/user-variants-series03/generated/series03-white-mask-red-streaks-kit-v3-background-extracted.png",
+    "sha256": "ffe3c9911d6c3f25807d2b5712bbccd360133af8bba52843283a9bdc1f478a19",
+    "bytes": 2301874
+  },
+  "activeKit": {
+    "path": "production/user-variants-series03/generated/series03-white-mask-red-streaks-kit.png",
+    "sha256": "ffe3c9911d6c3f25807d2b5712bbccd360133af8bba52843283a9bdc1f478a19",
+    "bytes": 2301874
+  },
+  "originalFirstKit": {
+    "path": "production/user-variants-series03/generated/series03-white-mask-red-streaks-kit-v1.png",
+    "sha256": "7dceeab979b4978fdc3bebf01be0083fb4add100a60132bc02f8df5bae35d760",
+    "bytes": 2306247
+  },
+  "newBodyGeneration": false,
+  "oldBodyRefusalRetried": false,
+  "clothingRemoved": false,
+  "permanentClothing": "Opaque dark technical undersuit and simple boots",
+  "historicalRejectedLayout": "production/user-variants-series03/review/pending/series03-white-mask-red-streaks/layout-rejected.json",
+  "artStatus": "generated-unvalidated",
+  "canonicalFidelity": "not-certified-1-to-1",
+  "newEquipmentCount": 14,
+  "newWeaponCount": 0,
+  "requestedOperation": "native-background-extraction-from-existing-clothed-kit",
+  "pixelIdentityWithPreviousMaster": false,
+  "note": "Nouvelle sortie native du détourage; aucune conservation pixel à pixel de la génération antérieure n’est revendiquée.",
+  "kneeExtraction": {
+    "source": "generated/series03-white-mask-red-streaks-kit-v3-background-extracted.png",
+    "method": "polygon crop of two opaque armor shells on equipped source",
+    "paintedPixels": 0,
+    "newGeneration": false
+  }
+}

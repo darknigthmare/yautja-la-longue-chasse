@@ -1,0 +1,164 @@
+{
+ "date": "2026-12-06",
+ "session": "04",
+ "viewport": "1100x700 (interact @1, shots @2)",
+ "animals": [
+  {
+   "species": "earth--saltwater-crocodile",
+   "prefix": "05-ct-04b-saltwater-crocodile",
+   "samples": [
+    {
+     "t": 1.4,
+     "enemy": {
+      "x": 4307,
+      "y": 482,
+      "h": 142,
+      "vx": -145,
+      "facing": -1,
+      "alive": true
+     },
+     "hunter": {
+      "x": 4149,
+      "y": 505,
+      "h": 116
+     }
+    },
+    {
+     "t": 1.5,
+     "enemy": {
+      "x": 4285,
+      "y": 482,
+      "h": 142,
+      "vx": -145,
+      "facing": -1,
+      "alive": true
+     },
+     "hunter": {
+      "x": 4149,
+      "y": 508,
+      "h": 116
+     }
+    },
+    {
+     "t": 1.7,
+     "enemy": {
+      "x": 4263,
+      "y": 482,
+      "h": 142,
+      "vx": -145,
+      "facing": -1,
+      "alive": true
+     },
+     "hunter": {
+      "x": 4149,
+      "y": 508,
+      "h": 116
+     }
+    },
+    {
+     "t": 1.8,
+     "enemy": {
+      "x": 4242,
+      "y": 482,
+      "h": 142,
+      "vx": -145,
+      "facing": -1,
+      "alive": true
+     },
+     "hunter": {
+      "x": 4149,
+      "y": 508,
+      "h": 116
+     }
+    },
+    {
+     "t": 1.9,
+     "enemy": {
+      "x": 4227,
+      "y": 482,
+      "h": 142,
+      "vx": -145,
+      "facing": -1,
+      "alive": true
+     },
+     "hunter": {
+      "x": 4149,
+      "y": 508,
+      "h": 116
+     }
+    },
+    {
+     "t": 2.1,
+     "enemy": {
+      "x": 4205,
+      "y": 482,
+      "h": 142,
+      "vx": -145,
+      "facing": -1,
+      "alive": true
+     },
+     "hunter": {
+      "x": 4149,
+      "y": 508,
+      "h": 116
+     }
+    }
+   ],
+   "all": [
+    "oseris-iv--frontier-poacher",
+    "oseris-iv--frontier-poacher",
+    "oseris-iv--frontier-poacher",
+    "earth--saltwater-crocodile (boss)"
+   ],
+   "facesTravel": true,
+   "feet": [
+    624,
+    624,
+    624,
+    624,
+    624,
+    624
+   ],
+   "kill": "strike",
+   "afterKill": {
+    "id": "mission-boss",
+    "archetype": "earth--saltwater-crocodile",
+    "x": 4322,
+    "y": 482,
+    "w": 157,
+    "h": 142,
+    "vx": -171,
+    "facing": -1,
+    "health": 0,
+    "alive": false,
+    "active": true,
+    "death": 0.85,
+    "boss": true
+   },
+   "later": {
+    "id": "mission-boss",
+    "archetype": "earth--saltwater-crocodile",
+    "x": 4322,
+    "y": 482,
+    "w": 157,
+    "h": 142,
+    "vx": -171,
+    "facing": -1,
+    "health": 0,
+    "alive": false,
+    "active": true,
+    "death": 0.85,
+    "boss": true
+   }
+  }
+ ],
+ "shots": [
+  "05-ct-04b-saltwater-crocodile-a-vivant.png",
+  "05-ct-04b-saltwater-crocodile-b-vivant-pas.png",
+  "05-ct-04b-saltwater-crocodile-c-mort.png",
+  "05-ct-04b-saltwater-crocodile-d-mort-pose.png"
+ ],
+ "errors": [],
+ "launch": "through the Earth panel",
+ "seconds": 94
+}

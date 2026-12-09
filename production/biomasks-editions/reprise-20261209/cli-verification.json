@@ -1,0 +1,141 @@
+{
+  "status": "CLI_EXPORT_AND_INDEPENDENT_PNG_DECODE_PASS",
+  "sourceCommit": "2ff5cdd226b0d27cb380e76ebdfc54437954aeaf",
+  "executedAtUtc": "2026-12-09T20:54:42.357933+00:00",
+  "nodeVersion": "v24.22.3",
+  "command": [
+    "node",
+    "scripts/export-biomask-revisions-20261209.mjs"
+  ],
+  "commandExitCode": 0,
+  "commandOutput": [
+    "abyss: 150x192, transparent PNG export verified",
+    "cyclone: 148x192, transparent PNG export verified",
+    "vapor: 142x192, transparent PNG export verified"
+  ],
+  "executionRoot": "A bounded copy containing the exact original Git bytes and relative paths; the game checkout was not modified.",
+  "originalFilesUnchanged": true,
+  "files": [
+    {
+      "path": "scripts/export-biomask-revisions-20261209.mjs",
+      "bytes": 11008,
+      "sha256": "148f48380db7b2b1764df6a4bd5d380abd8c631fc4c230b38dda9b5e1b2f993d",
+      "gitBlob": "43b0164c2243712ba5a255309a54d33c6a58bac8"
+    },
+    {
+      "path": "production/biomasks-editions/reprise-20261209/manifest.json",
+      "bytes": 19145,
+      "sha256": "44f72a9400603a8fe9ce4356ddd89d7c4a94abdcc00c4be0f6e3fa8a8f3619a8",
+      "gitBlob": "00199c55825e4859add2204547ca98292439cf02"
+    },
+    {
+      "path": "production/biomasks-editions/reprise-20261209/README.md",
+      "bytes": 6015,
+      "sha256": "c4cf65fa7973bc5d95ea3d7f2c0b0f8d0712a749cdbacaa758d7bbc6c98c33d6",
+      "gitBlob": "917472bda1dbe0cbdefb4e8cf6fca52327488b49"
+    },
+    {
+      "path": "production/biomasks-editions/reprise-20261209/abyss/master.png",
+      "bytes": 2357405,
+      "sha256": "9aef210e0797f80ab93d75a869436e767c6ed132270ca0be04ecf01994bf245a",
+      "gitBlob": "1dd906144096e430ff314166946eb113f65bc329"
+    },
+    {
+      "path": "production/biomasks-editions/reprise-20261209/abyss/export-192.png",
+      "bytes": 115465,
+      "sha256": "eb98fc64724c1d896589ea99d822f2ac21c672fd759c62989ec79e1bcaddb655",
+      "gitBlob": "dd5839763b3f29aa9e5a8f29bb473da2ea9cb5aa"
+    },
+    {
+      "path": "production/biomasks-editions/reprise-20261209/cyclone/master.png",
+      "bytes": 2065936,
+      "sha256": "30dcad0b437e4af60dd5ddc08d8c484ba8c83e2549d8e966f02e09b1ab8c6175",
+      "gitBlob": "29142c0f0edf9972306ba01466bd395a99567b24"
+    },
+    {
+      "path": "production/biomasks-editions/reprise-20261209/cyclone/export-192.png",
+      "bytes": 113929,
+      "sha256": "7e17bd7a2eb74a5771ee8f2ced1ba9751392d80c015160378acd61f24cdfc0c1",
+      "gitBlob": "83585032d2fc25bebe43669cbf086ddec53ec88e"
+    },
+    {
+      "path": "production/biomasks-editions/reprise-20261209/vapor/master.png",
+      "bytes": 2065332,
+      "sha256": "f44fcccba3bdffcd7686fc749d8f6df8aad0124da1893884349750129013036d",
+      "gitBlob": "a07124f1e77ffed78aea55fe2efc5c06db009fcf"
+    },
+    {
+      "path": "production/biomasks-editions/reprise-20261209/vapor/export-192.png",
+      "bytes": 109321,
+      "sha256": "1d6eb398b757b5828ea6fa03a3983ad1cd1335ae336b4397bbcaa0d3a9180518",
+      "gitBlob": "1f4bd609f39b8ea0e3ed8e0987dfe004d5c34f22"
+    }
+  ],
+  "independentDecoder": "Pillow",
+  "decodedImages": [
+    {
+      "id": "abyss",
+      "kind": "master",
+      "width": 1105,
+      "height": 1424,
+      "transparentPixels": 571422,
+      "partiallyTransparentPixels": 1001582,
+      "opaquePixels": 516
+    },
+    {
+      "id": "abyss",
+      "kind": "export",
+      "width": 150,
+      "height": 192,
+      "transparentPixels": 9889,
+      "partiallyTransparentPixels": 18911,
+      "opaquePixels": 0
+    },
+    {
+      "id": "cyclone",
+      "kind": "master",
+      "width": 1158,
+      "height": 1359,
+      "transparentPixels": 662431,
+      "partiallyTransparentPixels": 910639,
+      "opaquePixels": 652
+    },
+    {
+      "id": "cyclone",
+      "kind": "export",
+      "width": 148,
+      "height": 192,
+      "transparentPixels": 8253,
+      "partiallyTransparentPixels": 20163,
+      "opaquePixels": 0
+    },
+    {
+      "id": "vapor",
+      "kind": "master",
+      "width": 1145,
+      "height": 1374,
+      "transparentPixels": 686963,
+      "partiallyTransparentPixels": 885749,
+      "opaquePixels": 518
+    },
+    {
+      "id": "vapor",
+      "kind": "export",
+      "width": 142,
+      "height": 192,
+      "transparentPixels": 8087,
+      "partiallyTransparentPixels": 19177,
+      "opaquePixels": 0
+    }
+  ],
+  "visualReview": {
+    "officialReferencesAndNewExportsInspected": true,
+    "reviewer": "AI assistant",
+    "sourcePage": "https://forum.predator.illfonic.com/t/three-new-predator-masks-available/16768",
+    "scope": "Visible shape, dark lenses, cheek openings and cylindrical exhausts compared. Front projection remains an interpretation of oblique references.",
+    "humanApproval": false
+  },
+  "runtimeIntegrated": false,
+  "wornMorphologyReview": false,
+  "canonicalFidelityCertified": false
+}

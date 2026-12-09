@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "startedAt": "2026-12-08T10:39:19.107Z",
+  "finishedAt": "2026-12-08T10:39:43.015Z",
+  "passed": true,
+  "checkoutCommit": "2d324134e4903ad92d9a553eda9cd7355b76c569",
+  "sourceSha256": {
+    "app/game/ShipBoardingEscapeV2.tsx": "4f44b8bbcfb23443699594e647d3834be56d3a2690bc5ee2d38acbeb85faf348",
+    "app/game/ShipBoardingV1.module.css": "a1ea7779213b4cb7d6281a463754e5b1f9c0ccb36bd678f6427794b3d53ae024",
+    "app/game/systems/shipBoardingResolutionV2.ts": "f64f12ff0f5946054c73f2274737689cddce0bda1874ae84bc56d9c92e537cf4",
+    "app/game/systems/shipBoardingReturnPhysicsV7.ts": "f15db4a591f7f2c002be39760b252ac6b174525413ac39c4d0f008e48d90a4bc",
+    "app/game/systems/shipBoardingCaptivesV10.ts": "3da46c0cea9672ca8dccd313dbf35aa51283fd863d59409786f53c097745ac52",
+    "app/game/systems/shipBoardingCaptiveNavigationV11.ts": "1fde54aeee32a0a143e48791031704782a1716d15c048aaf1c07d37503b94e77",
+    "app/game/systems/shipBoardingFollowerNavigationV12.ts": "4532999b4091c1439e195dfee4de3eb961cd33f79c9fb2a199537599b12a27c2",
+    "app/game/systems/shipBoardingCrewV6.ts": "9e23740b27b8ec16632ebdcaed0dd8a88de0d06e41d770ef756321ead60d5097",
+    "app/game/systems/shipBoardingCrewPhysicsV8.ts": "10317aca050738c0288dedcd89451dae5190639abf07899337b858bc8a6a5ff7",
+    "app/game/systems/shipBoardingResumeV4.ts": "5facd25377157dc490c303f074d906d331dd514ccd8b8e05c5901dbe9a5265df",
+    "scripts/fixtures/ship-boarding-v12.tsx": "26cf66f58c52fd91a5508d6aba097b9137a5f21d3f695904f67553389d0e28f1",
+    "scripts/qa-ship-boarding-v12.mjs": "94af338994832a2717e2bbc7d5e02c35d018cbc52da72c5269fc6109bbbce6cd"
+  },
+  "browser": "158.0.8127.0",
+  "viewport": {
+    "width": 1440,
+    "height": 1000
+  },
+  "component": "ShipBoardingEscapeV2",
+  "results": [
+    {
+      "test": "release, movement, pause/resume, real hatch, thrust and single finish",
+      "status": "passed",
+      "fixture": {
+        "seed": 5,
+        "levelId": "ship-boarding-attack-barge-ecorcheuse-5-stealth",
+        "worldWidth": 5900,
+        "captiveId": "barge-ecorcheuse-captive-01",
+        "checkpointValid": true,
+        "authoredRouteValid": true,
+        "platforms": 13,
+        "ladders": 4
+      },
+      "initialProgress": 5720,
+      "pausedProgress": 5795.223500000022,
+      "finalSeparation": 586
+    },
+    {
+      "test": "simultaneous G/H preserves one carried body",
+      "status": "passed"
+    },
+    {
+      "test": "carried captive prevents a second companion pickup",
+      "status": "passed"
+    },
+    {
+      "test": "airborne hatch refuses closure; landing and checkpoint acceptance/refusal remain observable",
+      "status": "passed"
+    }
+  ],
+  "errors": [],
+  "warnings": [],
+  "failures": [],
+  "missingAssets": [],
+  "gitBlobAssetsServed": 58,
+  "imageStatus": {
+    "total": 69,
+    "loaded": 69,
+    "missing": []
+  },
+  "screenshots": [
+    "/workspace/scratch/5b16a077591c/boarding-browser-qa/final-portable-run/release-paused.png",
+    "/workspace/scratch/5b16a077591c/boarding-browser-qa/final-portable-run/hatch-sealed-before-thrust.png",
+    "/workspace/scratch/5b16a077591c/boarding-browser-qa/final-portable-run/single-body-carry-interlock.png",
+    "/workspace/scratch/5b16a077591c/boarding-browser-qa/final-portable-run/checkpoint-refusal-visible.png"
+  ],
+  "scope": "Isolated real component + production physics/checkpoint validator. Controlled poses in the unchanged generated ship, no completed campaign encounter. No GameClient campaign, gamepad, touch, final art or audio validation.",
+  "visualReview": {
+    "screenshotsReviewed": 4,
+    "observations": [
+      "Normal-return hatch and thrust panels describe unmooring and separation without an armed-reactor countdown. The Resolution event also describes separation from the hostile hull.",
+      "Pause, the one-body carry interlock, and refused-checkpoint warning are visible and readable at the recorded 1440px viewport.",
+      "The captive retains the existing pawn-style representation. The departure stage uses its existing CSS ship silhouettes because this controlled fixture omits playerShipId. These are existing component fallbacks, not replacement assets; final art is not validated."
+    ]
+  }
+}

@@ -1,0 +1,36 @@
+name: V180 PHG draft sprites archive integrity
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "art-source/phg-v180/archive/**"
+      - "docs/customization/phg-v180/**"
+      - "scripts/restore-phg-v180-candidates.mjs"
+      - "tests/phg-v180-archive.test.mjs"
+      - ".github/workflows/phg-v180-archive.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify-draft-sprites:
+    name: Preserve 40 draft PNGs, verify all ZIP parts and SHA256
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /art-source/phg-v180/archive/
+            /docs/customization/phg-v180/README.md
+            /scripts/restore-phg-v180-candidates.mjs
+            /tests/phg-v180-archive.test.mjs
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Verify draft archive bytes
+        run: node scripts/restore-phg-v180-candidates.mjs --check
+      - name: Verify metadata contracts and nonactivation
+        run: node --test tests/phg-v180-archive.test.mjs

@@ -1,0 +1,20 @@
+Jungle Hunter — La chaleur de la traque
+
+Installer ce dossier dans DLC/ThePIT/pit-jungle-hunter/. Nécessite la mise à jour PIT DLC v1 du jeu.
+
+La radio s’est tue. Entre les fougères, trois points rouges cherchent une dernière silhouette.
+
+SCÈNES
+Sous-bois du bivouac — Jungle humide du film de 1987 ; bivouac militaire déserté adapté au duel.
+Ravine du piège — Creux boueux attenant au sous-bois, inspiré de la confrontation finale.
+
+DÉFIS
+Première piste : Remporter un match complet avec Jungle Hunter.
+Ouvertures confirmées : Remporter le match complet après trois touches de technique confirmées.
+Sans laisser de trace : Remporter le match entier sans perdre de vie ni concéder de manche.
+
+Jungle Hunter du film de 1987. La jungle et le chasseur sont attestés ; le bivouac, la jonction et les dimensions ci-dessous sont une recomposition originale. Aucun pays fictif ni clan nouveau n’est attribué au film. Son kit V42 de THE PIT emploie un disque et un combistick : cette adaptation de jeu ne constitue pas son arsenal fidèle du film de 1987.
+
+Les dessins et mouvements du combattant reprennent le lot V42 existant. Les états sans animation complète conservent sa pose de repli. Les scènes sont des adaptations originales pour le combat latéral, pas des relevés 1:1.
+
+Retirer le pack rend son contenu indisponible ; la progression sauvegardée reste conservée.

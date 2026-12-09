@@ -1,0 +1,1164 @@
+{
+  "variant": {
+    "id": "series03-dark-plated-red-eyes",
+    "name": "Armure noire à yeux rouges",
+    "referenceId": "series03-dark-plated-red-eyes-ref",
+    "description": "Armure noire à yeux rouges.",
+    "fullBodySrc": "/assets/user-variants/series03-dark-plated-red-eyes/full.png",
+    "referenceSrc": "/assets/user-variants/series03-dark-plated-red-eyes-ref.webp",
+    "bindPoints": {
+      "root": {
+        "x": 128,
+        "y": 366
+      },
+      "pelvis": {
+        "x": 128.0,
+        "y": 177.9
+      },
+      "torso": {
+        "x": 128.0,
+        "y": 177.9
+      },
+      "head": {
+        "x": 128.0,
+        "y": 88.98
+      },
+      "armBackUpper": {
+        "x": 95.86464,
+        "y": 102.66
+      },
+      "armBackLower": {
+        "x": 79.79696,
+        "y": 148.83
+      },
+      "handBack": {
+        "x": 66.65068,
+        "y": 195.0
+      },
+      "armFrontUpper": {
+        "x": 160.13536,
+        "y": 102.66
+      },
+      "armFrontLower": {
+        "x": 176.20304,
+        "y": 148.83
+      },
+      "handFront": {
+        "x": 189.34932,
+        "y": 195.0
+      },
+      "legBackUpper": {
+        "x": 110.47162,
+        "y": 195.0
+      },
+      "legBackLower": {
+        "x": 98.78604,
+        "y": 263.4
+      },
+      "footBack": {
+        "x": 92.94324,
+        "y": 342.06
+      },
+      "legFrontUpper": {
+        "x": 145.52838,
+        "y": 195.0
+      },
+      "legFrontLower": {
+        "x": 157.21396,
+        "y": 263.4
+      },
+      "footFront": {
+        "x": 163.05676,
+        "y": 342.06
+      }
+    },
+    "artStatus": "generated-unvalidated",
+    "fidelityNote": "Référence utilisateur conservée. 872 × 1200 — vue partielle ou pose dynamique. Parties cachées/reconstituées : visage sous le masque lorsqu’il est caché, surfaces sous équipement, angles absents de la source, bas des jambes et pieds hors champ ou masqués, pose frontale neutre reconstruite. Asymétrie respectée: une seule grande épaulière, une plaque de cuisse gauche et une jambière gauche; côté opposé laissé en sous-tenue/écailles.; Base démasquée sans dreads ni armure, vêtement opaque olive texturé et short sombre permanents. Les bandes de cheville font partie de cette sous-tenue reconstruite et ne sont pas déclarées accessoires retirables.; Les jambes, pieds et la pointe entière de lance absents ou tronqués dans la photo sont reconstruits de façon conservatrice; la longueur et la forme exacte de la lance ne sont pas certifiées.; Proportions, silhouette du masque et gravures demandent revue artistique. Statut generated-unvalidated; fidélité 1:1 non certifiée.; Chaque canon porté possède un lien explicite carriedWeaponEntryId vers son modèle actif. Le rendu conserve le canon cosmétique lorsque ce modèle est absent de l’équipement actif; lorsque le même modèle est rendu, il remplace uniquement sa propre représentation portée. Les autres supports et le second canon Narin restent indépendants.",
+    "defaultPartIds": [
+      "series03-dark-plated-red-eyes-head",
+      "series03-dark-plated-red-eyes-torso",
+      "series03-dark-plated-red-eyes-pelvis",
+      "series03-dark-plated-red-eyes-upper-arm-back",
+      "series03-dark-plated-red-eyes-upper-arm-front",
+      "series03-dark-plated-red-eyes-forearm-back",
+      "series03-dark-plated-red-eyes-forearm-front",
+      "series03-dark-plated-red-eyes-hand-back",
+      "series03-dark-plated-red-eyes-hand-front",
+      "series03-dark-plated-red-eyes-thigh-back",
+      "series03-dark-plated-red-eyes-thigh-front",
+      "series03-dark-plated-red-eyes-shin-back",
+      "series03-dark-plated-red-eyes-shin-front",
+      "series03-dark-plated-red-eyes-foot-back",
+      "series03-dark-plated-red-eyes-foot-front",
+      "series03-dark-plated-red-eyes-mask",
+      "series03-dark-plated-red-eyes-dreads",
+      "series03-dark-plated-red-eyes-chest",
+      "series03-dark-plated-red-eyes-shoulder-back",
+      "series03-dark-plated-red-eyes-gauntlet-back",
+      "series03-dark-plated-red-eyes-gauntlet-front",
+      "series03-dark-plated-red-eyes-belt",
+      "series03-dark-plated-red-eyes-cape",
+      "series03-dark-plated-red-eyes-loincloth",
+      "series03-dark-plated-red-eyes-thigh-armor-back",
+      "series03-dark-plated-red-eyes-greave-back",
+      "series03-dark-plated-red-eyes-backpack"
+    ],
+    "weaponEntryIds": [
+      "user-series03-dark-plated-red-eyes-weapon-1",
+      "user-series03-dark-plated-red-eyes-weapon-2"
+    ]
+  },
+  "parts": [
+    {
+      "id": "series03-dark-plated-red-eyes-head",
+      "variantId": "series03-dark-plated-red-eyes",
+      "slot": "head",
+      "name": "Tête",
+      "src": "/assets/user-variants/series03-dark-plated-red-eyes/head.png",
+      "bone": "head",
+      "z": 40,
+      "placement": {
+        "x": 90.42916,
+        "y": 25.40452,
+        "width": 75.84394,
+        "height": 74.79055
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-dark-plated-red-eyes-torso",
+      "variantId": "series03-dark-plated-red-eyes",
+      "slot": "torso",
+      "name": "Torse",
+      "src": "/assets/user-variants/series03-dark-plated-red-eyes/torso.png",
+      "bone": "torso",
+      "z": 25,
+      "placement": {
+        "x": 87.62012,
+        "y": 78.07392,
+        "width": 81.46201,
+        "height": 115.17043
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-dark-plated-red-eyes-pelvis",
+      "variantId": "series03-dark-plated-red-eyes",
+      "slot": "pelvis",
+      "name": "Bassin",
+      "src": "/assets/user-variants/series03-dark-plated-red-eyes/pelvis.png",
+      "bone": "pelvis",
+      "z": 27,
+      "placement": {
+        "x": 90.07803,
+        "y": 159.1848,
+        "width": 75.84394,
+        "height": 83.56879
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-dark-plated-red-eyes-upper-arm-back",
+      "variantId": "series03-dark-plated-red-eyes",
+      "slot": "upper-arm-back",
+      "name": "Bras arrière",
+      "src": "/assets/user-variants/series03-dark-plated-red-eyes/upper-arm-back.png",
+      "bone": "armBackUpper",
+      "z": 18,
+      "placement": {
+        "x": 69.71253,
+        "y": 88.95893,
+        "width": 37.21971,
+        "height": 69.52361
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-dark-plated-red-eyes-upper-arm-front",
+      "variantId": "series03-dark-plated-red-eyes",
+      "slot": "upper-arm-front",
+      "name": "Bras avant",
+      "src": "/assets/user-variants/series03-dark-plated-red-eyes/upper-arm-front.png",
+      "bone": "armFrontUpper",
+      "z": 35,
+      "placement": {
+        "x": 149.41889,
+        "y": 88.95893,
+        "width": 37.21971,
+        "height": 69.52361
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-dark-plated-red-eyes-forearm-back",
+      "variantId": "series03-dark-plated-red-eyes",
+      "slot": "forearm-back",
+      "name": "Avant-bras arrière",
+      "src": "/assets/user-variants/series03-dark-plated-red-eyes/forearm-back.png",
+      "bone": "armBackLower",
+      "z": 20,
+      "placement": {
+        "x": 56.36961,
+        "y": 139.52156,
+        "width": 34.05955,
+        "height": 62.1499
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-dark-plated-red-eyes-forearm-front",
+      "variantId": "series03-dark-plated-red-eyes",
+      "slot": "forearm-front",
+      "name": "Avant-bras avant",
+      "src": "/assets/user-variants/series03-dark-plated-red-eyes/forearm-front.png",
+      "bone": "armFrontLower",
+      "z": 37,
+      "placement": {
+        "x": 165.57084,
+        "y": 139.52156,
+        "width": 34.05955,
+        "height": 62.1499
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-dark-plated-red-eyes-hand-back",
+      "variantId": "series03-dark-plated-red-eyes",
+      "slot": "hand-back",
+      "name": "Main arrière",
+      "src": "/assets/user-variants/series03-dark-plated-red-eyes/hand-back.png",
+      "bone": "handBack",
+      "z": 51,
+      "placement": {
+        "x": 56.36961,
+        "y": 188.67967,
+        "width": 22.82341,
+        "height": 24.93018
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-dark-plated-red-eyes-hand-front",
+      "variantId": "series03-dark-plated-red-eyes",
+      "slot": "hand-front",
+      "name": "Main avant",
+      "src": "/assets/user-variants/series03-dark-plated-red-eyes/hand-front.png",
+      "bone": "handFront",
+      "z": 52,
+      "placement": {
+        "x": 177.86037,
+        "y": 188.67967,
+        "width": 21.41889,
+        "height": 24.57906
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-dark-plated-red-eyes-thigh-back",
+      "variantId": "series03-dark-plated-red-eyes",
+      "slot": "thigh-back",
+      "name": "Cuisse arrière",
+      "src": "/assets/user-variants/series03-dark-plated-red-eyes/thigh-back.png",
+      "bone": "legBackUpper",
+      "z": 12,
+      "placement": {
+        "x": 86.21561,
+        "y": 181.30595,
+        "width": 30.19713,
+        "height": 94.10267
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-dark-plated-red-eyes-thigh-front",
+      "variantId": "series03-dark-plated-red-eyes",
+      "slot": "thigh-front",
+      "name": "Cuisse avant",
+      "src": "/assets/user-variants/series03-dark-plated-red-eyes/thigh-front.png",
+      "bone": "legFrontUpper",
+      "z": 28,
+      "placement": {
+        "x": 139.58727,
+        "y": 181.30595,
+        "width": 31.60164,
+        "height": 94.10267
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-dark-plated-red-eyes-shin-back",
+      "variantId": "series03-dark-plated-red-eyes",
+      "slot": "shin-back",
+      "name": "Jambe arrière",
+      "src": "/assets/user-variants/series03-dark-plated-red-eyes/shin-back.png",
+      "bone": "legBackLower",
+      "z": 14,
+      "placement": {
+        "x": 80.59754,
+        "y": 251.88296,
+        "width": 30.54825,
+        "height": 98.31622
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-dark-plated-red-eyes-shin-front",
+      "variantId": "series03-dark-plated-red-eyes",
+      "slot": "shin-front",
+      "name": "Jambe avant",
+      "src": "/assets/user-variants/series03-dark-plated-red-eyes/shin-front.png",
+      "bone": "legFrontLower",
+      "z": 30,
+      "placement": {
+        "x": 145.20534,
+        "y": 251.88296,
+        "width": 32.65503,
+        "height": 98.31622
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-dark-plated-red-eyes-foot-back",
+      "variantId": "series03-dark-plated-red-eyes",
+      "slot": "foot-back",
+      "name": "Pied arrière",
+      "src": "/assets/user-variants/series03-dark-plated-red-eyes/foot-back.png",
+      "bone": "footBack",
+      "z": 16,
+      "placement": {
+        "x": 66.90349,
+        "y": 334.04723,
+        "width": 35.11294,
+        "height": 30.54825
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-dark-plated-red-eyes-foot-front",
+      "variantId": "series03-dark-plated-red-eyes",
+      "slot": "foot-front",
+      "name": "Pied avant",
+      "src": "/assets/user-variants/series03-dark-plated-red-eyes/foot-front.png",
+      "bone": "footFront",
+      "z": 32,
+      "placement": {
+        "x": 154.3347,
+        "y": 334.04723,
+        "width": 39.32649,
+        "height": 30.19713
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-dark-plated-red-eyes-mask",
+      "variantId": "series03-dark-plated-red-eyes",
+      "slot": "mask",
+      "name": "Biomasque facetté sombre aux pointes",
+      "src": "/assets/user-variants/series03-dark-plated-red-eyes/mask.png",
+      "bone": "head",
+      "z": 70,
+      "placement": {
+        "x": 104.62883,
+        "y": 14.424,
+        "width": 46.74234,
+        "height": 60.54545
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-dark-plated-red-eyes-dreads",
+      "variantId": "series03-dark-plated-red-eyes",
+      "slot": "dreads",
+      "name": "Dreadlocks noires longues",
+      "src": "/assets/user-variants/series03-dark-plated-red-eyes/dreads.png",
+      "bone": "head",
+      "z": 62,
+      "placement": {
+        "x": 90.02185,
+        "y": 17.16,
+        "width": 75.9563,
+        "height": 112.99903
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-dark-plated-red-eyes-chest",
+      "variantId": "series03-dark-plated-red-eyes",
+      "slot": "chest",
+      "name": "Plastron arrondi sombre",
+      "src": "/assets/user-variants/series03-dark-plated-red-eyes/chest.png",
+      "bone": "torso",
+      "z": 44,
+      "placement": {
+        "x": 100.97708,
+        "y": 85.56,
+        "width": 54.04583,
+        "height": 46.72186
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-dark-plated-red-eyes-shoulder-back",
+      "variantId": "series03-dark-plated-red-eyes",
+      "slot": "shoulder-back",
+      "name": "Épaulière articulée gauche",
+      "src": "/assets/user-variants/series03-dark-plated-red-eyes/shoulder-back.png",
+      "bone": "armBackUpper",
+      "z": 45,
+      "placement": {
+        "x": 65.18998,
+        "y": 75.3,
+        "width": 42.36025,
+        "height": 39.61929
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-dark-plated-red-eyes-gauntlet-back",
+      "variantId": "series03-dark-plated-red-eyes",
+      "slot": "gauntlet-back",
+      "name": "Gantelet gauche à gravures rondes",
+      "src": "/assets/user-variants/series03-dark-plated-red-eyes/gauntlet-back.png",
+      "bone": "armBackLower",
+      "z": 47,
+      "placement": {
+        "x": 57.88649,
+        "y": 143.7,
+        "width": 30.67466,
+        "height": 39.76345
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-dark-plated-red-eyes-gauntlet-front",
+      "variantId": "series03-dark-plated-red-eyes",
+      "slot": "gauntlet-front",
+      "name": "Gantelet droit à gravures",
+      "src": "/assets/user-variants/series03-dark-plated-red-eyes/gauntlet-front.png",
+      "bone": "armFrontLower",
+      "z": 48,
+      "placement": {
+        "x": 168.89955,
+        "y": 143.7,
+        "width": 26.29257,
+        "height": 42.49304
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-dark-plated-red-eyes-belt",
+      "variantId": "series03-dark-plated-red-eyes",
+      "slot": "belt",
+      "name": "Ceinture noire à boucle simple",
+      "src": "/assets/user-variants/series03-dark-plated-red-eyes/belt.png",
+      "bone": "pelvis",
+      "z": 53,
+      "placement": {
+        "x": 95.86464,
+        "y": 162.51,
+        "width": 64.27072,
+        "height": 24.35102
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-dark-plated-red-eyes-cape",
+      "variantId": "series03-dark-plated-red-eyes",
+      "slot": "cape",
+      "name": "Lanières noires arrière",
+      "src": "/assets/user-variants/series03-dark-plated-red-eyes/cape.png",
+      "bone": "torso",
+      "z": 5,
+      "placement": {
+        "x": 81.25766,
+        "y": 174.48,
+        "width": 55.50653,
+        "height": 93.08908
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-dark-plated-red-eyes-loincloth",
+      "variantId": "series03-dark-plated-red-eyes",
+      "slot": "loincloth",
+      "name": "Plaque frontale au crâne stylisé",
+      "src": "/assets/user-variants/series03-dark-plated-red-eyes/loincloth.png",
+      "bone": "pelvis",
+      "z": 54,
+      "placement": {
+        "x": 103.16813,
+        "y": 164.22,
+        "width": 49.66374,
+        "height": 56.35602
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-dark-plated-red-eyes-thigh-armor-back",
+      "variantId": "series03-dark-plated-red-eyes",
+      "slot": "thigh-armor-back",
+      "name": "Grande plaque de cuisse gauche",
+      "src": "/assets/user-variants/series03-dark-plated-red-eyes/thigh-armor-back.png",
+      "bone": "legBackUpper",
+      "z": 36,
+      "placement": {
+        "x": 81.25766,
+        "y": 188.16,
+        "width": 35.05676,
+        "height": 65.0711
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-dark-plated-red-eyes-greave-back",
+      "variantId": "series03-dark-plated-red-eyes",
+      "slot": "greave-back",
+      "name": "Jambière gauche gravée",
+      "src": "/assets/user-variants/series03-dark-plated-red-eyes/greave-back.png",
+      "bone": "legBackLower",
+      "z": 39,
+      "placement": {
+        "x": 82.71836,
+        "y": 266.82,
+        "width": 32.13536,
+        "height": 68.68146
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-dark-plated-red-eyes-backpack",
+      "variantId": "series03-dark-plated-red-eyes",
+      "slot": "backpack",
+      "name": "Canon d'épaule à témoin bleu",
+      "src": "/assets/user-variants/series03-dark-plated-red-eyes/backpack.png",
+      "bone": "torso",
+      "z": 6,
+      "placement": {
+        "x": 161.59606,
+        "y": 58.2,
+        "width": 18.98908,
+        "height": 34.08296
+      },
+      "removable": true,
+      "carriedWeaponEntryId": "user-series03-dark-plated-red-eyes-weapon-1"
+    }
+  ],
+  "weapons": [
+    {
+      "id": "user-series03-dark-plated-red-eyes-weapon-1",
+      "label": "Canon d'épaule à lumière bleue · Armure noire à yeux rouges",
+      "family": "plasma-caster",
+      "character": "Armure noire à yeux rouges",
+      "binding": {
+        "kind": "weapon",
+        "id": "plasma-caster"
+      },
+      "referenceIds": [
+        "series03-dark-plated-red-eyes-ref"
+      ],
+      "sourceUrls": [],
+      "defaultAssetId": "user-series03-dark-plated-red-eyes-weapon-1",
+      "visuals": [
+        {
+          "assetId": "user-series03-dark-plated-red-eyes-weapon-1",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "single-component",
+      "note": "Adaptation de la référence utilisateur 27bf0126d847508a89f87db9d6c35523.webp. Arme séparée du personnage ; surfaces cachées et petits détails reconstruits. Calage de travail.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    },
+    {
+      "id": "user-series03-dark-plated-red-eyes-weapon-2",
+      "label": "Lance sombre à pointe anguleuse · Armure noire à yeux rouges",
+      "family": "polearm",
+      "character": "Armure noire à yeux rouges",
+      "binding": {
+        "kind": "weapon",
+        "id": "polearm"
+      },
+      "referenceIds": [
+        "series03-dark-plated-red-eyes-ref"
+      ],
+      "sourceUrls": [],
+      "defaultAssetId": "user-series03-dark-plated-red-eyes-weapon-2",
+      "visuals": [
+        {
+          "assetId": "user-series03-dark-plated-red-eyes-weapon-2",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "single-component",
+      "note": "Adaptation de la référence utilisateur 27bf0126d847508a89f87db9d6c35523.webp. Arme séparée du personnage ; surfaces cachées et petits détails reconstruits. Calage de travail.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    }
+  ],
+  "weaponAssets": [
+    {
+      "id": "user-series03-dark-plated-red-eyes-weapon-1",
+      "src": "/assets/produced-arsenal/user-series03-dark-plated-red-eyes-weapon-1.png",
+      "width": 78,
+      "height": 140,
+      "bounds": {
+        "x": 1,
+        "y": 1,
+        "width": 75,
+        "height": 138
+      },
+      "pivot": {
+        "x": 17.16,
+        "y": 123.2
+      },
+      "pivotStatus": "source-kit-grip-working-registration",
+      "registration": {
+        "anchor": "shoulder-cannon",
+        "rigPivot": {
+          "x": 161,
+          "y": 126
+        },
+        "longSideRigPx": 58,
+        "rotationDegrees": 0,
+        "status": "working-placement"
+      },
+      "sha256": "d4d2d60f673ee394628fc0ca15a59735f79884b4595502705bf33527fb17b95f",
+      "bytes": 13958,
+      "referenceIds": [
+        "series03-dark-plated-red-eyes-ref"
+      ],
+      "sourceUrls": [],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "muzzle": {
+        "x": 49.92,
+        "y": 36.4
+      }
+    },
+    {
+      "id": "user-series03-dark-plated-red-eyes-weapon-2",
+      "src": "/assets/produced-arsenal/user-series03-dark-plated-red-eyes-weapon-2.png",
+      "width": 39,
+      "height": 811,
+      "bounds": {
+        "x": 1,
+        "y": 1,
+        "width": 37,
+        "height": 809
+      },
+      "pivot": {
+        "x": 20.28,
+        "y": 543.37
+      },
+      "pivotStatus": "source-kit-grip-working-registration",
+      "registration": {
+        "anchor": "hand-grip",
+        "rigPivot": {
+          "x": 218,
+          "y": 229
+        },
+        "longSideRigPx": 205,
+        "rotationDegrees": 0,
+        "status": "working-placement"
+      },
+      "sha256": "046799f2d5a7a4c20531ecda2aa09558ce971ef482a66215c7d9aca405009491",
+      "bytes": 33653,
+      "referenceIds": [
+        "series03-dark-plated-red-eyes-ref"
+      ],
+      "sourceUrls": [],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    }
+  ],
+  "verification": {
+    "id": "series03-dark-plated-red-eyes",
+    "sourceKitSha256": "b9eba0e3cec4ec5ad5411d1a8545e15ab3392d503e97a2d27a0892fa23c3797a",
+    "equipmentSources": {},
+    "fullCrop": [
+      43,
+      8,
+      403,
+      1004
+    ],
+    "bodyCrop": [
+      491,
+      38,
+      416,
+      974
+    ],
+    "sourceBodySize": [
+      416,
+      974
+    ],
+    "bodyPartCount": 15,
+    "bodyReconstructionMaxRGBAError": 0,
+    "gearCount": 12,
+    "weaponCount": 2,
+    "assets": [
+      {
+        "path": "public/assets/user-variants/series03-dark-plated-red-eyes/head.png",
+        "width": 216,
+        "height": 213,
+        "sha256": "3c277b01c2315194dfdca43a85d9515b2a3810b428fbbe0ea0dc8d202da5a5e5",
+        "bytes": 52893,
+        "visiblePixels": 21072,
+        "transparentPixels": 24936,
+        "bounds": [
+          0,
+          0,
+          216,
+          213
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-dark-plated-red-eyes/torso.png",
+        "width": 232,
+        "height": 328,
+        "sha256": "2116b8be21331337dde6653ad494d206ef10a2db38c303f4442dfa19255e892c",
+        "bytes": 90961,
+        "visiblePixels": 46927,
+        "transparentPixels": 29169,
+        "bounds": [
+          0,
+          0,
+          232,
+          328
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-dark-plated-red-eyes/pelvis.png",
+        "width": 216,
+        "height": 238,
+        "sha256": "71d0928cec7f25fca04bc96aeabdb7d714b9e1a8dfffd6918c61faf1329dadef",
+        "bytes": 42350,
+        "visiblePixels": 22451,
+        "transparentPixels": 28957,
+        "bounds": [
+          0,
+          0,
+          216,
+          238
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-dark-plated-red-eyes/upper-arm-back.png",
+        "width": 106,
+        "height": 198,
+        "sha256": "f40f1089cbe1fbe7a11bd82a16c1c5c95c6f24532fba720540e280c2e8d27f30",
+        "bytes": 19533,
+        "visiblePixels": 8329,
+        "transparentPixels": 12659,
+        "bounds": [
+          0,
+          0,
+          106,
+          198
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-dark-plated-red-eyes/upper-arm-front.png",
+        "width": 106,
+        "height": 198,
+        "sha256": "115510e85e4767a157d098d77989d6f238db5264efacb57ff588c1fe3aa75ffa",
+        "bytes": 19905,
+        "visiblePixels": 8510,
+        "transparentPixels": 12478,
+        "bounds": [
+          0,
+          0,
+          106,
+          198
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-dark-plated-red-eyes/forearm-back.png",
+        "width": 97,
+        "height": 177,
+        "sha256": "d725c8d99a892a70df80ce0b73831049f64196c44fe342838bd2f681eebf4c8c",
+        "bytes": 18307,
+        "visiblePixels": 7148,
+        "transparentPixels": 10021,
+        "bounds": [
+          0,
+          0,
+          97,
+          177
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-dark-plated-red-eyes/forearm-front.png",
+        "width": 97,
+        "height": 177,
+        "sha256": "5305cbc44e4131116d79c0c80cb1bed009cb0e59f86165367541ba6254ab9d7e",
+        "bytes": 18872,
+        "visiblePixels": 7323,
+        "transparentPixels": 9846,
+        "bounds": [
+          0,
+          0,
+          97,
+          177
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-dark-plated-red-eyes/hand-back.png",
+        "width": 65,
+        "height": 71,
+        "sha256": "fb523f02d8c64a00773f19999be76c7ee38a5e605e9f13f2f0660b44320af3a2",
+        "bytes": 6074,
+        "visiblePixels": 2044,
+        "transparentPixels": 2571,
+        "bounds": [
+          0,
+          0,
+          65,
+          71
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-dark-plated-red-eyes/hand-front.png",
+        "width": 61,
+        "height": 70,
+        "sha256": "df9373f1e805d4be44b6aa525b99da138ff145778afae3e51d80c5b39cb98906",
+        "bytes": 5928,
+        "visiblePixels": 1957,
+        "transparentPixels": 2313,
+        "bounds": [
+          0,
+          0,
+          61,
+          70
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-dark-plated-red-eyes/thigh-back.png",
+        "width": 86,
+        "height": 268,
+        "sha256": "c4827608d45034807431210a8e6fd6fafd0d034afbf90bef0750771b223548ee",
+        "bytes": 35090,
+        "visiblePixels": 17646,
+        "transparentPixels": 5402,
+        "bounds": [
+          0,
+          0,
+          86,
+          268
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-dark-plated-red-eyes/thigh-front.png",
+        "width": 90,
+        "height": 268,
+        "sha256": "cbf45abd0fddcc232a4a1ba5b88516c56b2c35277a5e6a809209b2feca211abc",
+        "bytes": 35333,
+        "visiblePixels": 18817,
+        "transparentPixels": 5303,
+        "bounds": [
+          0,
+          0,
+          90,
+          268
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-dark-plated-red-eyes/shin-back.png",
+        "width": 87,
+        "height": 280,
+        "sha256": "1aebb242f327e739afdd839d2f474c9f9e728019fb0d0e35cfc3607ad2b4f227",
+        "bytes": 33790,
+        "visiblePixels": 16115,
+        "transparentPixels": 8245,
+        "bounds": [
+          0,
+          0,
+          87,
+          280
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-dark-plated-red-eyes/shin-front.png",
+        "width": 93,
+        "height": 280,
+        "sha256": "1fc8e91e06dec3d2e7592281d0ae9e7043a421eabc9c5eade4b108e32de1812d",
+        "bytes": 33221,
+        "visiblePixels": 16062,
+        "transparentPixels": 9978,
+        "bounds": [
+          0,
+          0,
+          93,
+          280
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-dark-plated-red-eyes/foot-back.png",
+        "width": 100,
+        "height": 87,
+        "sha256": "db5104d7fa623bdbff811719a3133f43688b6b13bf2821b3414d688afc5763d7",
+        "bytes": 13764,
+        "visiblePixels": 5127,
+        "transparentPixels": 3573,
+        "bounds": [
+          0,
+          0,
+          100,
+          87
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-dark-plated-red-eyes/foot-front.png",
+        "width": 112,
+        "height": 86,
+        "sha256": "66ba3c29856d80284bbe38771b1097e1c0e14c4cf31e0f6e5075a17d6b4450d5",
+        "bytes": 14814,
+        "visiblePixels": 5476,
+        "transparentPixels": 4156,
+        "bounds": [
+          0,
+          0,
+          112,
+          86
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-dark-plated-red-eyes/mask.png",
+        "width": 149,
+        "height": 193,
+        "sha256": "76067f1aa39a22b55438ca4e9be1c1c8ff3501c60c0af08350eeaf2825e4c4f7",
+        "bytes": 48292,
+        "visiblePixels": 18658,
+        "transparentPixels": 10099,
+        "bounds": [
+          0,
+          0,
+          149,
+          193
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-dark-plated-red-eyes/dreads.png",
+        "width": 203,
+        "height": 302,
+        "sha256": "4398aef426803e3be6793be8dad7639a382a16809879a57750a1361cf9c5e2fb",
+        "bytes": 76903,
+        "visiblePixels": 39852,
+        "transparentPixels": 21454,
+        "bounds": [
+          0,
+          0,
+          203,
+          302
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-dark-plated-red-eyes/chest.png",
+        "width": 214,
+        "height": 185,
+        "sha256": "4354bcdb6ceaaa8a9863dd48a0b1b3035ee153c7a222e5f890deb3bce622659a",
+        "bytes": 65874,
+        "visiblePixels": 29859,
+        "transparentPixels": 9731,
+        "bounds": [
+          0,
+          0,
+          214,
+          185
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-dark-plated-red-eyes/shoulder-back.png",
+        "width": 170,
+        "height": 159,
+        "sha256": "d7d0917947b762ee9860779f76fe52b085743b8c2f4f3e38fbcf28cdf9b5c18a",
+        "bytes": 41609,
+        "visiblePixels": 17406,
+        "transparentPixels": 9624,
+        "bounds": [
+          0,
+          0,
+          170,
+          159
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-dark-plated-red-eyes/gauntlet-back.png",
+        "width": 135,
+        "height": 175,
+        "sha256": "5a78b4c953da79c951437a9fbce372d7e3447cde8788b14a7a9e9db7dcf8663a",
+        "bytes": 43343,
+        "visiblePixels": 15549,
+        "transparentPixels": 8076,
+        "bounds": [
+          0,
+          0,
+          135,
+          175
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-dark-plated-red-eyes/gauntlet-front.png",
+        "width": 99,
+        "height": 160,
+        "sha256": "133236f8c7ab910f55a7503577934bf72a6dd50aea3a249aae900fe34c5f912b",
+        "bytes": 29331,
+        "visiblePixels": 11513,
+        "transparentPixels": 4327,
+        "bounds": [
+          0,
+          0,
+          99,
+          160
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-dark-plated-red-eyes/belt.png",
+        "width": 161,
+        "height": 61,
+        "sha256": "887a2966b5bdb7e2d193af25ad1a4c7832c5d83aa6c163eb3c4e75967e86c0bd",
+        "bytes": 18187,
+        "visiblePixels": 8224,
+        "transparentPixels": 1597,
+        "bounds": [
+          0,
+          0,
+          161,
+          61
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-dark-plated-red-eyes/cape.png",
+        "width": 192,
+        "height": 322,
+        "sha256": "6952f9ae5b9a66b35e2198cf0529e807db9fbf0a0e660bd5946a3711b3133884",
+        "bytes": 68710,
+        "visiblePixels": 29156,
+        "transparentPixels": 32668,
+        "bounds": [
+          0,
+          0,
+          192,
+          322
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-dark-plated-red-eyes/loincloth.png",
+        "width": 141,
+        "height": 160,
+        "sha256": "1b61b7b171f0e48b2792184a262f99367eefbbd67fd3f877d48ccec8e0bd21ce",
+        "bytes": 36745,
+        "visiblePixels": 14561,
+        "transparentPixels": 7999,
+        "bounds": [
+          0,
+          0,
+          141,
+          160
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-dark-plated-red-eyes/thigh-armor-back.png",
+        "width": 146,
+        "height": 271,
+        "sha256": "5112c15ecf4f736fe3b19b0d6a87de14473e969af9a0fb19d0f359a67fb7d288",
+        "bytes": 75965,
+        "visiblePixels": 29591,
+        "transparentPixels": 9975,
+        "bounds": [
+          0,
+          0,
+          146,
+          271
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-dark-plated-red-eyes/greave-back.png",
+        "width": 102,
+        "height": 218,
+        "sha256": "75bde3959105cbe46998d7208f79a4350d346ad06f31f3e87912a83677fd27e1",
+        "bytes": 39886,
+        "visiblePixels": 16163,
+        "transparentPixels": 6073,
+        "bounds": [
+          0,
+          0,
+          102,
+          218
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-dark-plated-red-eyes/backpack.png",
+        "width": 78,
+        "height": 140,
+        "sha256": "d4d2d60f673ee394628fc0ca15a59735f79884b4595502705bf33527fb17b95f",
+        "bytes": 13958,
+        "visiblePixels": 5098,
+        "transparentPixels": 5822,
+        "bounds": [
+          0,
+          0,
+          78,
+          140
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-dark-plated-red-eyes/full.png",
+        "width": 1024,
+        "height": 1536,
+        "sha256": "0a83d19036b3e3903f806e71095d1ec0c4493622150f70337453c7c0d8576d15",
+        "bytes": 959737,
+        "visiblePixels": 437120,
+        "transparentPixels": 1135744,
+        "bounds": [
+          225,
+          58,
+          798,
+          1458
+        ]
+      },
+      {
+        "path": "public/assets/produced-arsenal/user-series03-dark-plated-red-eyes-weapon-1.png",
+        "width": 78,
+        "height": 140,
+        "sha256": "d4d2d60f673ee394628fc0ca15a59735f79884b4595502705bf33527fb17b95f",
+        "bytes": 13958,
+        "visiblePixels": 5098,
+        "transparentPixels": 5822,
+        "bounds": [
+          0,
+          0,
+          78,
+          140
+        ]
+      },
+      {
+        "path": "public/assets/produced-arsenal/user-series03-dark-plated-red-eyes-weapon-2.png",
+        "width": 39,
+        "height": 811,
+        "sha256": "046799f2d5a7a4c20531ecda2aa09558ce971ef482a66215c7d9aca405009491",
+        "bytes": 33653,
+        "visiblePixels": 14404,
+        "transparentPixels": 17225,
+        "bounds": [
+          0,
+          0,
+          39,
+          811
+        ]
+      }
+    ],
+    "artStatus": "generated-unvalidated",
+    "canonicalFidelity": "not-certified-1-to-1",
+    "bodyHandSideBoundary": 0.19,
+    "series": "series03",
+    "sourceReferenceSha256": "b99a853e80df985a96921da910d7cc600359bba0eab6307f0d0699d0cf3bd85b",
+    "layoutSha256": "1e2cb1bf15c0934e3099b8a83adaef72c41a3e2b99e6941da4e1733917184243",
+    "inventorySubjectSha256": "7f8024f69e3c50f9e440a03469540e6836e16043041c252a8bb7d5213fbd015d"
+  }
+}

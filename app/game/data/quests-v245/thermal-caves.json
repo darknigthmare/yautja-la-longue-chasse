@@ -1,0 +1,3359 @@
+[
+  {
+    "id": "thermal-caves-q01",
+    "regionId": "thermal-caves",
+    "number": 1,
+    "title": "Les bêtes aux portes de la forge",
+    "tier": "surface",
+    "arc": {
+      "id": "thermal-caves-arc-a",
+      "title": "Les bêtes de la chaleur",
+      "chapter": 1,
+      "total": 3
+    },
+    "prerequisites": [],
+    "discovery": {
+      "kind": "trail",
+      "text": "Kha’ru décrit deux replis où les Rampants l’ont arrêté."
+    },
+    "premise": "Les Rampants remontent les galeries chaudes que les chasseurs empruntent au retour. Kha’ru te propose de les chercher jusque dans leurs deux retraits.",
+    "giver": {
+      "name": "Kha’ru",
+      "role": "Pisteur du clan",
+      "motive": "Il veut reprendre une route qu’il a lui-même quittée sous pression.",
+      "limitedKnowledge": "Il connaît les retraits, pas les bêtes qui les occupent aujourd’hui."
+    },
+    "estimatedMinutes": [
+      30,
+      60
+    ],
+    "stages": [
+      {
+        "id": "s1",
+        "location": "hall",
+        "activity": "talk",
+        "title": "Le souffle du retour",
+        "objective": "Écouter Kha’ru au hall avant de choisir de partir.",
+        "revelation": "Kha’ru décrit deux replis où les Rampants l’ont arrêté.",
+        "commentary": "Il n’essaie pas de rendre son retour plus glorieux.",
+        "dialogue": [
+          {
+            "speaker": "contact",
+            "text": "Je me suis arrêté avant le retrait profond."
+          },
+          {
+            "speaker": "hunter",
+            "text": "Tu veux que je termine ta chasse ?"
+          },
+          {
+            "speaker": "contact",
+            "text": "Je veux savoir si tu acceptes la tienne."
+          },
+          {
+            "speaker": "hunter",
+            "text": "Montre-moi les passages que tu connais."
+          }
+        ]
+      },
+      {
+        "id": "s2",
+        "location": "upper",
+        "activity": "hunt",
+        "title": "Le premier retrait",
+        "objective": "Abattre le Rampant des fumerolles dans le retrait supérieur.",
+        "revelation": "Le premier Rampant ne barre plus ton engagement.",
+        "commentary": "Je comprends pourquoi il n’avait pas insisté.",
+        "encounter": {
+          "role": "guard",
+          "count": 1
+        }
+      },
+      {
+        "id": "s3",
+        "location": "upper",
+        "activity": "choose",
+        "title": "Avant la chaleur profonde",
+        "objective": "Choisir ce que préparer avant la descente.",
+        "revelation": "Une pièce de sangle libre repose près de l’appui.",
+        "commentary": "Je peux regarder mieux avant de repartir.",
+        "choices": [
+          {
+            "id": "a",
+            "label": "Observer le passage",
+            "nextActivity": "observe",
+            "nextObjective": "Observer le passage profond depuis le point dégagé.",
+            "consequence": "Tu privilégies la lecture de l’approche.",
+            "nextCommentary": "Je garde la paroi hors de ma course.",
+            "flag": "thermal-caves-q01:a"
+          },
+          {
+            "id": "b",
+            "label": "Reprendre la sangle",
+            "nextActivity": "recover",
+            "nextObjective": "Recueillir la sangle libre sur l’appui supérieur.",
+            "consequence": "La sangle retrouvée accompagnera ton retour.",
+            "nextCommentary": "Kha’ru saura où je l’ai reprise.",
+            "flag": "thermal-caves-q01:b"
+          }
+        ]
+      },
+      {
+        "id": "s4",
+        "location": "upper",
+        "activity": "observe",
+        "title": "Le prochain appui",
+        "objective": "Observer le passage profond depuis le point dégagé.",
+        "revelation": "Le retrait profond demeure à atteindre.",
+        "commentary": "Ce n’est pas le moment de me presser."
+      },
+      {
+        "id": "s5",
+        "location": "deep",
+        "activity": "hunt",
+        "title": "Les bêtes du fond",
+        "objective": "Abattre les deux Rampants des fumerolles dans le retrait profond.",
+        "revelation": "Les proies du fond sont tombées sous tes coups.",
+        "commentary": "J’ai tenu mon choix jusqu’ici.",
+        "encounter": {
+          "role": "guard",
+          "count": 2
+        }
+      },
+      {
+        "id": "s6",
+        "location": "hall",
+        "activity": "return",
+        "title": "La voix au retour",
+        "objective": "Rejoindre Kha’ru au hall et achever la conversation.",
+        "revelation": "Kha’ru te parle ensuite des proies qui suivent les dépôts des forges.",
+        "commentary": "J’ai tenu mon choix jusqu’ici.",
+        "dialogue": [
+          {
+            "speaker": "contact",
+            "text": "Tu es allé jusqu’au retrait du fond ?"
+          },
+          {
+            "speaker": "hunter",
+            "text": "Oui. Je n’avais pas ta charge à ramener."
+          },
+          {
+            "speaker": "contact",
+            "text": "Tu as donc écouté ce que je t’avais dit."
+          },
+          {
+            "speaker": "hunter",
+            "text": "Cela valait la peine de le faire."
+          }
+        ]
+      }
+    ],
+    "delayedConsequence": "Kha’ru te parle ensuite des proies qui suivent les dépôts des forges.",
+    "failureRecovery": "Après mort ou secours, reprise à la dernière consignation lors d’un retour sûr ; les actes non consignés de la sortie sont perdus. Les rencontres non consignées devront être rejouées.",
+    "reward": {
+      "marks": 35,
+      "recognition": "Kha’ru te parle ensuite des proies qui suivent les dépôts des forges."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Artisans de la Roche Chaude : la protection d’un retour peut prendre la forme d’une chasse assumée.",
+      "sourceIds": [
+        "lore-project",
+        "lore-phg",
+        "rpg-swtor-chapters",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Au hall, Kha’ru se tourne vers le chasseur avant de répondre.",
+      "line": "Tu es allé jusqu’au retrait du fond ?",
+      "environmentalCue": "Kha’ru décrit deux replis où les Rampants l’ont arrêté."
+    },
+    "actionProfile": "hunt",
+    "contact": {
+      "name": "Kha’ru",
+      "role": "Pisteur du clan",
+      "visualRole": "guide"
+    }
+  },
+  {
+    "id": "thermal-caves-q02",
+    "regionId": "thermal-caves",
+    "number": 2,
+    "title": "Le repas des cendres",
+    "tier": "surface",
+    "arc": {
+      "id": "thermal-caves-arc-a",
+      "title": "Les bêtes de la chaleur",
+      "chapter": 2,
+      "total": 3
+    },
+    "prerequisites": [
+      "thermal-caves-q01"
+    ],
+    "discovery": {
+      "kind": "trail",
+      "text": "Des traces fraîches passent entre les outils dispersés."
+    },
+    "premise": "Rhak’ka a vu des Rampants se disputer les abords de ses anciens dépôts. Tu suis leurs traces entre deux haltes, là où elle avait dû renoncer à reprendre ses outils.",
+    "giver": {
+      "name": "Rhak’ka",
+      "role": "Convoyeuse",
+      "motive": "Elle tient aux outils confiés à sa garde.",
+      "limitedKnowledge": "Elle sait où elle les a posés, pas ce qui s’y nourrit maintenant."
+    },
+    "estimatedMinutes": [
+      30,
+      60
+    ],
+    "stages": [
+      {
+        "id": "s1",
+        "location": "surface",
+        "activity": "inspect",
+        "title": "La place laissée",
+        "objective": "Examiner les frottements autour de l’ancien dépôt.",
+        "revelation": "Des traces fraîches passent entre les outils dispersés.",
+        "commentary": "Elle avait posé tout cela avec soin."
+      },
+      {
+        "id": "s2",
+        "location": "upper",
+        "activity": "hunt",
+        "title": "Les bêtes du dépôt",
+        "objective": "Abattre les deux Rampants des fumerolles au dépôt supérieur.",
+        "revelation": "Les Rampants affrontés ont cessé de disputer cet appui.",
+        "commentary": "Le dépôt était plus bruyant que son récit.",
+        "encounter": {
+          "role": "guard",
+          "count": 2
+        }
+      },
+      {
+        "id": "s3",
+        "location": "upper",
+        "activity": "recover",
+        "title": "Le manche usé",
+        "objective": "Recueillir le manche d’outil libre au bord du dépôt.",
+        "revelation": "Le manche porte les marques de la main de Rhak’ka.",
+        "commentary": "C’est celui qu’elle cherchait en parlant."
+      },
+      {
+        "id": "s4",
+        "location": "deep",
+        "activity": "choose",
+        "title": "La halte suivante",
+        "objective": "Choisir la préparation de la halte profonde.",
+        "revelation": "Les traces rejoignent un autre emplacement occupé.",
+        "commentary": "Je vais garder la même attention jusqu’au fond.",
+        "choices": [
+          {
+            "id": "a",
+            "label": "Lire le dégagement",
+            "nextActivity": "inspect",
+            "nextObjective": "Examiner le dégagement autour de la halte profonde.",
+            "consequence": "Tu privilégies la place nécessaire pour bouger.",
+            "nextCommentary": "Je n’irai pas m’appuyer contre cette paroi.",
+            "flag": "thermal-caves-q02:a"
+          },
+          {
+            "id": "b",
+            "label": "Observer la halte",
+            "nextActivity": "observe",
+            "nextObjective": "Observer la halte depuis le poste latéral accessible.",
+            "consequence": "Tu privilégies la vue de la proie.",
+            "nextCommentary": "Le voilà, exactement dans le passage.",
+            "flag": "thermal-caves-q02:b"
+          }
+        ]
+      },
+      {
+        "id": "s5",
+        "location": "deep",
+        "activity": "inspect",
+        "title": "L’appui de charge",
+        "objective": "Examiner le dégagement autour de la halte profonde.",
+        "revelation": "Le dernier Rampant reste à affronter.",
+        "commentary": "Elle ne pouvait pas pivoter avec tout cela."
+      },
+      {
+        "id": "s6",
+        "location": "deep",
+        "activity": "hunt",
+        "title": "Celui de la dernière halte",
+        "objective": "Abattre le Rampant des fumerolles près de la halte profonde.",
+        "revelation": "Le trajet de récupération est accompli.",
+        "commentary": "Je peux reprendre le chemin du hall.",
+        "encounter": {
+          "role": "guard",
+          "count": 1
+        }
+      },
+      {
+        "id": "s7",
+        "location": "hall",
+        "activity": "return",
+        "title": "La voix au retour",
+        "objective": "Rejoindre Rhak’ka au hall et achever la conversation.",
+        "revelation": "Les outils retrouvés conduisent Rhak’ka à nommer son dernier dépôt.",
+        "commentary": "Je peux reprendre le chemin du hall.",
+        "dialogue": [
+          {
+            "speaker": "contact",
+            "text": "Tu as retrouvé mon manche préféré."
+          },
+          {
+            "speaker": "hunter",
+            "text": "Il est moins beau que les autres."
+          },
+          {
+            "speaker": "contact",
+            "text": "Il tient mieux dans ma main. C’est cela que j’aime."
+          },
+          {
+            "speaker": "hunter",
+            "text": "Je commence à comprendre tes préférences."
+          }
+        ]
+      }
+    ],
+    "delayedConsequence": "Les outils retrouvés conduisent Rhak’ka à nommer son dernier dépôt.",
+    "failureRecovery": "Après mort ou secours, reprise à la dernière consignation lors d’un retour sûr ; les actes non consignés de la sortie sont perdus. Les rencontres non consignées devront être rejouées.",
+    "reward": {
+      "marks": 40,
+      "recognition": "Les outils retrouvés conduisent Rhak’ka à nommer son dernier dépôt."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Artisans de la Roche Chaude : le retour d’outils compte sans donner leur garde aux prédateurs.",
+      "sourceIds": [
+        "lore-project",
+        "lore-phg",
+        "rpg-swtor-chapters",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Au hall, Rhak’ka se tourne vers le chasseur avant de répondre.",
+      "line": "Tu as retrouvé mon manche préféré.",
+      "environmentalCue": "Des traces fraîches passent entre les outils dispersés."
+    },
+    "actionProfile": "hunt",
+    "contact": {
+      "name": "Rhak’ka",
+      "role": "Convoyeuse",
+      "visualRole": "porter"
+    }
+  },
+  {
+    "id": "thermal-caves-q03",
+    "regionId": "thermal-caves",
+    "number": 3,
+    "title": "Le dernier foyer de Rhak’ka",
+    "tier": "surface",
+    "arc": {
+      "id": "thermal-caves-arc-a",
+      "title": "Les bêtes de la chaleur",
+      "chapter": 3,
+      "total": 3
+    },
+    "prerequisites": [
+      "thermal-caves-q02"
+    ],
+    "discovery": {
+      "kind": "trail",
+      "text": "Un ancien chemin de charge gagne les appuis chauds."
+    },
+    "premise": "Le dernier dépôt est au-delà de trois appuis occupés. Tu acceptes d’y poursuivre la chasse commencée aux portes de la forge, pour rendre à Rhak’ka une fin autre que sa retraite précipitée.",
+    "giver": {
+      "name": "Rhak’ka",
+      "role": "Convoyeuse",
+      "motive": "Elle veut pouvoir raconter pourquoi elle tenait à ce dernier arrêt.",
+      "limitedKnowledge": "Elle connaît son itinéraire, pas les occupations actuelles."
+    },
+    "estimatedMinutes": [
+      30,
+      60
+    ],
+    "stages": [
+      {
+        "id": "s1",
+        "location": "surface",
+        "activity": "observe",
+        "title": "La trace des derniers outils",
+        "objective": "Observer les marques du départ vers les galeries.",
+        "revelation": "Un ancien chemin de charge gagne les appuis chauds.",
+        "commentary": "Elle gardait le meilleur arrêt pour la fin."
+      },
+      {
+        "id": "s2",
+        "location": "upper",
+        "activity": "hunt",
+        "title": "La halte de départ",
+        "objective": "Abattre le Rampant des fumerolles sur le premier appui chaud.",
+        "revelation": "La première proie est vaincue.",
+        "commentary": "Je n’aurais pas voulu la trouver chargé.",
+        "encounter": {
+          "role": "guard",
+          "count": 1
+        }
+      },
+      {
+        "id": "s3",
+        "location": "deep",
+        "activity": "hunt",
+        "title": "La halte des deux",
+        "objective": "Abattre les deux Rampants des fumerolles près du dépôt profond.",
+        "revelation": "Les deux bêtes affrontées ne disputent plus ta progression.",
+        "commentary": "Cela explique les outils lâchés si près.",
+        "encounter": {
+          "role": "guard",
+          "count": 2
+        }
+      },
+      {
+        "id": "s4",
+        "location": "deep",
+        "activity": "choose",
+        "title": "La dernière poursuite",
+        "objective": "Choisir jusqu’où engager la chasse du dernier appui.",
+        "revelation": "Un dernier passage occupé longe les outils abandonnés.",
+        "commentary": "Je veux finir sans lui promettre la montagne entière.",
+        "choices": [
+          {
+            "id": "a",
+            "label": "Finir avec le solitaire",
+            "nextActivity": "hunt",
+            "nextObjective": "Abattre le Rampant des fumerolles sur le dernier appui profond.",
+            "consequence": "Tu choisis d’affronter cette proie pour poursuivre ta chasse.",
+            "nextCommentary": "Cette prise termine mon engagement.",
+            "flag": "thermal-caves-q03:a",
+            "nextEncounter": {
+              "role": "guard",
+              "count": 1
+            }
+          },
+          {
+            "id": "b",
+            "label": "Prendre le retrait voisin",
+            "nextActivity": "hunt",
+            "nextObjective": "Abattre les deux Rampants des fumerolles dans le retrait du dernier appui.",
+            "consequence": "Tu choisis d’affronter cette paire pour poursuivre ta chasse.",
+            "nextCommentary": "Je vais prendre le temps pour ces deux-là.",
+            "flag": "thermal-caves-q03:b",
+            "nextEncounter": {
+              "role": "guard",
+              "count": 2
+            }
+          }
+        ]
+      },
+      {
+        "id": "s5",
+        "location": "deep",
+        "activity": "hunt",
+        "title": "Le dernier appui",
+        "objective": "Abattre le Rampant des fumerolles sur le dernier appui profond.",
+        "revelation": "Les adversaires choisis ont été vaincus.",
+        "commentary": "Rhak’ka pourra entendre comment j’ai terminé.",
+        "encounter": {
+          "role": "guard",
+          "count": 1
+        }
+      },
+      {
+        "id": "s6",
+        "location": "deep",
+        "activity": "recover",
+        "title": "L’objet qu’elle gardait",
+        "objective": "Recueillir le petit étui libre au dernier dépôt.",
+        "revelation": "L’étui rejoint les objets récupérés de cette histoire.",
+        "commentary": "Elle en a parlé moins fort que des autres."
+      },
+      {
+        "id": "s7",
+        "location": "upper",
+        "activity": "observe",
+        "title": "En revenant chargé de récits",
+        "objective": "Observer le trajet depuis le poste supérieur.",
+        "revelation": "Le chemin parcouru rejoint les premières haltes.",
+        "commentary": "Je connais maintenant sa longueur."
+      },
+      {
+        "id": "s8",
+        "location": "hall",
+        "activity": "return",
+        "title": "La voix au retour",
+        "objective": "Rejoindre Rhak’ka au hall et achever la conversation.",
+        "revelation": "Rhak’ka raconte la chasse et son ancien trajet comme deux efforts liés.",
+        "commentary": "Je connais maintenant sa longueur.",
+        "dialogue": [
+          {
+            "speaker": "contact",
+            "text": "Cet étui n’a rien de précieux pour un autre."
+          },
+          {
+            "speaker": "hunter",
+            "text": "Tu l’avais gardé jusqu’au dernier dépôt."
+          },
+          {
+            "speaker": "contact",
+            "text": "On me l’avait confié avant ma première sortie."
+          },
+          {
+            "speaker": "hunter",
+            "text": "Tu peux lui ajouter ce retour-là."
+          }
+        ]
+      }
+    ],
+    "delayedConsequence": "Rhak’ka raconte la chasse et son ancien trajet comme deux efforts liés.",
+    "failureRecovery": "Après mort ou secours, reprise à la dernière consignation lors d’un retour sûr ; les actes non consignés de la sortie sont perdus. Les rencontres non consignées devront être rejouées.",
+    "reward": {
+      "marks": 65,
+      "recognition": "Rhak’ka raconte la chasse et son ancien trajet comme deux efforts liés."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Artisans de la Roche Chaude : une charge abandonnée ne résume pas celui qui l’a portée.",
+      "sourceIds": [
+        "lore-project",
+        "lore-phg",
+        "rpg-swtor-chapters",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Au hall, Rhak’ka se tourne vers le chasseur avant de répondre.",
+      "line": "Cet étui n’a rien de précieux pour un autre.",
+      "environmentalCue": "Un ancien chemin de charge gagne les appuis chauds."
+    },
+    "actionProfile": "hunt",
+    "contact": {
+      "name": "Rhak’ka",
+      "role": "Convoyeuse",
+      "visualRole": "porter"
+    }
+  },
+  {
+    "id": "thermal-caves-q04",
+    "regionId": "thermal-caves",
+    "number": 4,
+    "title": "La lame n’est pas une promesse",
+    "tier": "surface",
+    "arc": {
+      "id": "thermal-caves-arc-c",
+      "title": "Ce que vaut la lame",
+      "chapter": 1,
+      "total": 3
+    },
+    "prerequisites": [],
+    "discovery": {
+      "kind": "trail",
+      "text": "Khor’rhek refuse de promettre une victoire avec une pièce de métal."
+    },
+    "premise": "Khor’rhek ne veut plus entendre un chasseur accuser son équipement avant de raconter le combat. Elle te propose une chasse réelle, puis une conversation sur ce que tes choix ont demandé à tes outils.",
+    "giver": {
+      "name": "Khor’rhek",
+      "role": "Artisane",
+      "motive": "Elle veut être entendue comme artisane et ancienne chasseuse.",
+      "limitedKnowledge": "Elle connaît le travail du métal, pas tes habitudes en combat."
+    },
+    "estimatedMinutes": [
+      30,
+      60
+    ],
+    "stages": [
+      {
+        "id": "s1",
+        "location": "hall",
+        "activity": "talk",
+        "title": "Devant l’établi du hall",
+        "objective": "Parler avec Khor’rhek de ce que tu attends de ton équipement.",
+        "revelation": "Khor’rhek refuse de promettre une victoire avec une pièce de métal.",
+        "commentary": "Elle sait rendre une lame beaucoup moins flatteuse.",
+        "dialogue": [
+          {
+            "speaker": "contact",
+            "text": "Tu veux une arme qui te promette quoi ?"
+          },
+          {
+            "speaker": "hunter",
+            "text": "Une prise que je puisse ramener."
+          },
+          {
+            "speaker": "contact",
+            "text": "Demande-lui moins. Demande-toi davantage."
+          },
+          {
+            "speaker": "hunter",
+            "text": "Je reviendrai avec quelque chose de plus précis."
+          }
+        ]
+      },
+      {
+        "id": "s2",
+        "location": "upper",
+        "activity": "hunt",
+        "title": "L’épreuve des appuis",
+        "objective": "Abattre les deux Rampants des fumerolles sur les appuis supérieurs.",
+        "revelation": "Les premières prises te donnent quelque chose à raconter.",
+        "commentary": "J’ai plus pensé à mes pieds qu’à mon arme.",
+        "encounter": {
+          "role": "guard",
+          "count": 2
+        }
+      },
+      {
+        "id": "s3",
+        "location": "upper",
+        "activity": "choose",
+        "title": "Ce que je prépare moi-même",
+        "objective": "Choisir une préparation pour l’approche profonde.",
+        "revelation": "Les traces poursuivent leur chemin entre deux parois.",
+        "commentary": "L’équipement ne choisira pas mon passage.",
+        "choices": [
+          {
+            "id": "a",
+            "label": "Examiner mon espace",
+            "nextActivity": "inspect",
+            "nextObjective": "Examiner l’espace autour du débouché profond.",
+            "consequence": "Tu privilégies la préparation du geste.",
+            "nextCommentary": "Je ne vais pas me bloquer contre la roche.",
+            "flag": "thermal-caves-q04:a"
+          },
+          {
+            "id": "b",
+            "label": "Observer la piste",
+            "nextActivity": "observe",
+            "nextObjective": "Observer le débouché depuis le point en retrait.",
+            "consequence": "Tu privilégies la lecture de l’adversaire.",
+            "nextCommentary": "Je peux encore attendre de mieux la voir.",
+            "flag": "thermal-caves-q04:b"
+          }
+        ]
+      },
+      {
+        "id": "s4",
+        "location": "upper",
+        "activity": "inspect",
+        "title": "L’espace de mon geste",
+        "objective": "Examiner l’espace autour du débouché profond.",
+        "revelation": "Le dernier adversaire reste devant toi.",
+        "commentary": "Je veux de la place pour revenir après mon coup."
+      },
+      {
+        "id": "s5",
+        "location": "deep",
+        "activity": "hunt",
+        "title": "Le geste mené jusqu’au bout",
+        "objective": "Abattre le Rampant des fumerolles au débouché profond.",
+        "revelation": "Le dernier Rampant est abattu.",
+        "commentary": "Je ne lui dois pas toute la victoire.",
+        "encounter": {
+          "role": "guard",
+          "count": 1
+        }
+      },
+      {
+        "id": "s6",
+        "location": "hall",
+        "activity": "return",
+        "title": "La voix au retour",
+        "objective": "Rejoindre Khor’rhek au hall et achever la conversation.",
+        "revelation": "Khor’rhek t’invite ensuite à éprouver les passages profonds.",
+        "commentary": "Je ne lui dois pas toute la victoire.",
+        "dialogue": [
+          {
+            "speaker": "contact",
+            "text": "Alors, ton arme a-t-elle gagné ?"
+          },
+          {
+            "speaker": "hunter",
+            "text": "Elle a fait ce que j’ai su lui demander."
+          },
+          {
+            "speaker": "contact",
+            "text": "C’est un début de conversation qui me plaît."
+          },
+          {
+            "speaker": "hunter",
+            "text": "Je veux comprendre ce que j’ai mal préparé."
+          }
+        ]
+      }
+    ],
+    "delayedConsequence": "Khor’rhek t’invite ensuite à éprouver les passages profonds.",
+    "failureRecovery": "Après mort ou secours, reprise à la dernière consignation lors d’un retour sûr ; les actes non consignés de la sortie sont perdus. Les rencontres non consignées devront être rejouées.",
+    "reward": {
+      "marks": 30,
+      "recognition": "Khor’rhek t’invite ensuite à éprouver les passages profonds."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Artisans de la Roche Chaude : une arme ne porte pas toute la responsabilité de son porteur.",
+      "sourceIds": [
+        "lore-project",
+        "lore-phg",
+        "rpg-swtor-chapters",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Au hall, Khor’rhek se tourne vers le chasseur avant de répondre.",
+      "line": "Alors, ton arme a-t-elle gagné ?",
+      "environmentalCue": "Khor’rhek refuse de promettre une victoire avec une pièce de métal."
+    },
+    "actionProfile": "hunt",
+    "contact": {
+      "name": "Khor’rhek",
+      "role": "Artisane",
+      "visualRole": "artisan"
+    }
+  },
+  {
+    "id": "thermal-caves-q05",
+    "regionId": "thermal-caves",
+    "number": 5,
+    "title": "Le rire derrière le masque",
+    "tier": "surface",
+    "arc": {
+      "id": "thermal-caves-arc-d",
+      "title": "Le rire de Kha’khar",
+      "chapter": 1,
+      "total": 3
+    },
+    "prerequisites": [],
+    "discovery": {
+      "kind": "trail",
+      "text": "Deux occupations bordent le détour où elle avait fait demi-tour."
+    },
+    "premise": "Kha’khar rit quand elle raconte sa première fuite devant un Rampant. Elle te propose les mêmes sortes de passages, pour savoir si tu sauras revenir avec autre chose qu’un récit de bravoure sans défaut.",
+    "giver": {
+      "name": "Kha’khar",
+      "role": "Chasseuse",
+      "motive": "Elle cherche un partenaire de récit qui supporte aussi ses propres erreurs.",
+      "limitedKnowledge": "Elle connaît les lieux de sa vieille sortie, pas les proies présentes."
+    },
+    "estimatedMinutes": [
+      30,
+      60
+    ],
+    "stages": [
+      {
+        "id": "s1",
+        "location": "surface",
+        "activity": "inspect",
+        "title": "La trace du vieux détour",
+        "objective": "Examiner les traces récentes autour du détour décrit par Kha’khar.",
+        "revelation": "Deux occupations bordent le détour où elle avait fait demi-tour.",
+        "commentary": "Elle a ri en montrant cette place."
+      },
+      {
+        "id": "s2",
+        "location": "upper",
+        "activity": "hunt",
+        "title": "Le détour rencontré",
+        "objective": "Abattre le Rampant des fumerolles près du détour supérieur.",
+        "revelation": "La première proie tombe sur ce passage étroit.",
+        "commentary": "Je comprends mieux la vitesse de sa retraite.",
+        "encounter": {
+          "role": "guard",
+          "count": 1
+        }
+      },
+      {
+        "id": "s3",
+        "location": "upper",
+        "activity": "observe",
+        "title": "La seconde place",
+        "objective": "Observer le retrait profond depuis l’appui accessible.",
+        "revelation": "D’autres traces rejoignent le retrait.",
+        "commentary": "Elle avait omis de parler du fond."
+      },
+      {
+        "id": "s4",
+        "location": "deep",
+        "activity": "choose",
+        "title": "Ma façon de poursuivre",
+        "objective": "Choisir la préparation du retrait profond.",
+        "revelation": "Un groupe attend sur la suite praticable du trajet.",
+        "commentary": "Je n’ai pas envie de lui offrir une belle vantardise.",
+        "choices": [
+          {
+            "id": "a",
+            "label": "Observer les traces de passage",
+            "nextActivity": "observe",
+            "nextObjective": "Observer les traces de passage depuis l’appui dégagé.",
+            "consequence": "Tu prépares la chasse en regardant les proies.",
+            "nextCommentary": "Ceux-là ne sont pas une bonne plaisanterie.",
+            "flag": "thermal-caves-q05:a"
+          },
+          {
+            "id": "b",
+            "label": "Examiner le retour",
+            "nextActivity": "inspect",
+            "nextObjective": "Examiner les appuis qui rejoignent le poste supérieur.",
+            "consequence": "Tu prépares aussi ta voie de retour.",
+            "nextCommentary": "J’aime autant savoir par où je repartirai.",
+            "flag": "thermal-caves-q05:b"
+          }
+        ]
+      },
+      {
+        "id": "s5",
+        "location": "deep",
+        "activity": "observe",
+        "title": "Avant de raconter",
+        "objective": "Observer les traces de passage depuis l’appui dégagé.",
+        "revelation": "Les marques récentes rejoignent le fond du retrait.",
+        "commentary": "D’abord finir. Ensuite trouver les mots."
+      },
+      {
+        "id": "s6",
+        "location": "deep",
+        "activity": "hunt",
+        "title": "Le rire attendra",
+        "objective": "Abattre les deux Rampants des fumerolles dans le retrait profond.",
+        "revelation": "Les bêtes engagées ont été vaincues.",
+        "commentary": "Je pourrai peut-être rire au hall.",
+        "encounter": {
+          "role": "guard",
+          "count": 2
+        }
+      },
+      {
+        "id": "s7",
+        "location": "hall",
+        "activity": "return",
+        "title": "La voix au retour",
+        "objective": "Rejoindre Kha’khar au hall et achever la conversation.",
+        "revelation": "Kha’khar partagera ensuite la partie de son récit qu’elle tait encore.",
+        "commentary": "Je pourrai peut-être rire au hall.",
+        "dialogue": [
+          {
+            "speaker": "contact",
+            "text": "Tu as pensé à moi devant le détour ?"
+          },
+          {
+            "speaker": "hunter",
+            "text": "J’ai pensé que tu avais dû courir vite."
+          },
+          {
+            "speaker": "contact",
+            "text": "Très vite. Je t’avais prévenu."
+          },
+          {
+            "speaker": "hunter",
+            "text": "Tu avais surtout oublié de parler du fond."
+          }
+        ]
+      }
+    ],
+    "delayedConsequence": "Kha’khar partagera ensuite la partie de son récit qu’elle tait encore.",
+    "failureRecovery": "Après mort ou secours, reprise à la dernière consignation lors d’un retour sûr ; les actes non consignés de la sortie sont perdus. Les rencontres non consignées devront être rejouées.",
+    "reward": {
+      "marks": 35,
+      "recognition": "Kha’khar partagera ensuite la partie de son récit qu’elle tait encore."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Artisans de la Roche Chaude : la fierté peut laisser une place au rire et à l’erreur reconnue.",
+      "sourceIds": [
+        "lore-project",
+        "lore-phg",
+        "rpg-swtor-chapters",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Au hall, Kha’khar se tourne vers le chasseur avant de répondre.",
+      "line": "Tu as pensé à moi devant le détour ?",
+      "environmentalCue": "Deux occupations bordent le détour où elle avait fait demi-tour."
+    },
+    "actionProfile": "hunt",
+    "contact": {
+      "name": "Kha’khar",
+      "role": "Chasseuse",
+      "visualRole": "hunter"
+    }
+  },
+  {
+    "id": "thermal-caves-q06",
+    "regionId": "thermal-caves",
+    "number": 6,
+    "title": "Le gantelet qui serre à chaud",
+    "tier": "surface",
+    "arc": null,
+    "prerequisites": [],
+    "discovery": {
+      "kind": "trail",
+      "text": "La face intérieure porte une usure plus forte."
+    },
+    "premise": "Dhak’ur a confié à Khor’rhek une attache qui lui gênait la main. Tu retrouves ses marques d’usage sur les appuis de sa sortie, puis reviens parler du soin qu’un chasseur doit accepter pour ses outils.",
+    "giver": {
+      "name": "Khor’rhek",
+      "role": "Artisane",
+      "motive": "Elle veut écouter le porteur avant de juger sa façon de se battre.",
+      "limitedKnowledge": "Elle connaît l’attache, pas tous les gestes de Dhak’ur."
+    },
+    "estimatedMinutes": [
+      20,
+      35
+    ],
+    "stages": [
+      {
+        "id": "s1",
+        "location": "surface",
+        "activity": "inspect",
+        "title": "La face polie",
+        "objective": "Examiner le relevé d’usure de l’attache confiée.",
+        "revelation": "La face intérieure porte une usure plus forte.",
+        "commentary": "Il a dû supporter cela trop longtemps."
+      },
+      {
+        "id": "s2",
+        "location": "upper",
+        "activity": "observe",
+        "title": "Les appuis de la main",
+        "objective": "Observer les appuis du trajet décrit par Dhak’ur.",
+        "revelation": "Les appuis permettent de comprendre ses prises répétées.",
+        "commentary": "Il devait serrer à chaque passage."
+      },
+      {
+        "id": "s3",
+        "location": "upper",
+        "activity": "choose",
+        "title": "Ce que je veux lui montrer",
+        "objective": "Choisir le détail à rapporter à Khor’rhek.",
+        "revelation": "Une petite garniture libre repose près du dernier appui.",
+        "commentary": "Je préfère lui montrer plutôt que lui reprocher.",
+        "choices": [
+          {
+            "id": "a",
+            "label": "Reprendre la garniture",
+            "nextActivity": "recover",
+            "nextObjective": "Recueillir la garniture libre sur l’appui.",
+            "consequence": "La pièce libre accompagne la conversation.",
+            "nextCommentary": "Je la lui rapporterai telle quelle.",
+            "flag": "thermal-caves-q06:a"
+          },
+          {
+            "id": "b",
+            "label": "Lire l’appui",
+            "nextActivity": "inspect",
+            "nextObjective": "Examiner l’appui où la face intérieure frottait.",
+            "consequence": "Le lieu d’usage accompagne la conversation.",
+            "nextCommentary": "Ce coin explique une partie de l’usure.",
+            "flag": "thermal-caves-q06:b"
+          }
+        ]
+      },
+      {
+        "id": "s4",
+        "location": "upper",
+        "activity": "recover",
+        "title": "Le détail utile",
+        "objective": "Recueillir la garniture libre sur l’appui.",
+        "revelation": "Le retour peut s’appuyer sur un détail concret.",
+        "commentary": "Cela tenait dans sa paume pendant toute la sortie."
+      },
+      {
+        "id": "s5",
+        "location": "surface",
+        "activity": "inspect",
+        "title": "L’objet depuis l’abri",
+        "objective": "Examiner la face usée depuis le poste abrité.",
+        "revelation": "L’usure reste un objet de discussion, pas un diagnostic complet.",
+        "commentary": "Je laisserai sa main raconter le reste."
+      },
+      {
+        "id": "s6",
+        "location": "hall",
+        "activity": "return",
+        "title": "La voix au retour",
+        "objective": "Rejoindre Khor’rhek au hall et achever la conversation.",
+        "revelation": "Khor’rhek prépare une conversation avec Dhak’ur ; aucun bonus d’équipement n’est accordé.",
+        "commentary": "Je laisserai sa main raconter le reste.",
+        "dialogue": [
+          {
+            "speaker": "contact",
+            "text": "Il t’a dit que sa main allait très bien ?"
+          },
+          {
+            "speaker": "hunter",
+            "text": "Il m’a surtout montré l’attache."
+          },
+          {
+            "speaker": "contact",
+            "text": "C’est déjà mieux que de cacher le gantelet."
+          },
+          {
+            "speaker": "hunter",
+            "text": "Commence par le laisser te montrer."
+          }
+        ]
+      }
+    ],
+    "delayedConsequence": "Khor’rhek prépare une conversation avec Dhak’ur ; aucun bonus d’équipement n’est accordé.",
+    "failureRecovery": "Après mort ou secours, reprise à la dernière consignation lors d’un retour sûr ; les actes non consignés de la sortie sont perdus. Les rencontres non consignées devront être rejouées.",
+    "reward": {
+      "marks": 30,
+      "recognition": "Khor’rhek prépare une conversation avec Dhak’ur ; aucun bonus d’équipement n’est accordé."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Artisans de la Roche Chaude : examiner un équipement ne retire pas à son porteur la maîtrise de son corps.",
+      "sourceIds": [
+        "lore-project",
+        "lore-phg",
+        "rpg-swtor-chapters",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Au hall, Khor’rhek se tourne vers le chasseur avant de répondre.",
+      "line": "Il t’a dit que sa main allait très bien ?",
+      "environmentalCue": "La face intérieure porte une usure plus forte."
+    },
+    "actionProfile": "respite",
+    "contact": {
+      "name": "Khor’rhek",
+      "role": "Artisane",
+      "visualRole": "artisan"
+    }
+  },
+  {
+    "id": "thermal-caves-q07",
+    "regionId": "thermal-caves",
+    "number": 7,
+    "title": "Le grondement de Tek’ur",
+    "tier": "surface",
+    "arc": null,
+    "prerequisites": [],
+    "discovery": {
+      "kind": "trail",
+      "text": "La vapeur traverse une lèvre de pierre fissurée."
+    },
+    "premise": "Tek’ur a défié un bruit sans voir de proie. Kha’ru te demande de comprendre sa méprise pour lui transmettre une histoire dont il pourra lui-même rire un jour.",
+    "giver": {
+      "name": "Kha’ru",
+      "role": "Pisteur du clan",
+      "motive": "Il veut garder intacte l’envie de chasser du novice.",
+      "limitedKnowledge": "Il connaît son récit, pas la résonance exacte du passage."
+    },
+    "estimatedMinutes": [
+      20,
+      35
+    ],
+    "stages": [
+      {
+        "id": "s1",
+        "location": "surface",
+        "activity": "observe",
+        "title": "Le grondement sans corps",
+        "objective": "Observer le passage qui a inquiété Tek’ur.",
+        "revelation": "La vapeur traverse une lèvre de pierre fissurée.",
+        "commentary": "J’aurais levé le masque, moi aussi."
+      },
+      {
+        "id": "s2",
+        "location": "upper",
+        "activity": "inspect",
+        "title": "La gorge de pierre",
+        "objective": "Examiner le bord qui résonne près du passage.",
+        "revelation": "La roche offre une source visible au grondement.",
+        "commentary": "Voilà une bête avec de mauvaises dents."
+      },
+      {
+        "id": "s3",
+        "location": "upper",
+        "activity": "choose",
+        "title": "Une histoire à lui rendre",
+        "objective": "Choisir le détail qui expliquera le mieux la méprise.",
+        "revelation": "Le passage peut être regardé depuis deux appuis.",
+        "commentary": "Je vais lui laisser le droit d’en rire.",
+        "choices": [
+          {
+            "id": "a",
+            "label": "Changer de point de vue",
+            "nextActivity": "observe",
+            "nextObjective": "Observer le passage depuis le second appui.",
+            "consequence": "Le récit retient une vue complémentaire.",
+            "nextCommentary": "D’ici, la pierre montre sa bouche.",
+            "flag": "thermal-caves-q07:a"
+          },
+          {
+            "id": "b",
+            "label": "Lire la fissure",
+            "nextActivity": "inspect",
+            "nextObjective": "Examiner la fissure au bord du passage.",
+            "consequence": "Le récit retient la source visible du bruit.",
+            "nextCommentary": "Elle n’a pas bougé pour me répondre.",
+            "flag": "thermal-caves-q07:b"
+          }
+        ]
+      },
+      {
+        "id": "s4",
+        "location": "upper",
+        "activity": "observe",
+        "title": "Le souffle attendu",
+        "objective": "Observer le passage depuis le second appui.",
+        "revelation": "La silhouette imaginée ne devient pas une proie visible.",
+        "commentary": "Je peux ranger cette grande chasse dans ma tête."
+      },
+      {
+        "id": "s5",
+        "location": "surface",
+        "activity": "recover",
+        "title": "L’éclat tombé",
+        "objective": "Recueillir l’éclat déjà libre près du poste.",
+        "revelation": "L’éclat accompagne l’explication sans réparer la roche.",
+        "commentary": "Cela fera un bien petit monstre à montrer."
+      },
+      {
+        "id": "s6",
+        "location": "hall",
+        "activity": "return",
+        "title": "La voix au retour",
+        "objective": "Rejoindre Kha’ru au hall et achever la conversation.",
+        "revelation": "Kha’ru garde le récit pour un apprentissage au hall.",
+        "commentary": "Cela fera un bien petit monstre à montrer.",
+        "dialogue": [
+          {
+            "speaker": "contact",
+            "text": "Tu lui aurais lancé ton défi ?"
+          },
+          {
+            "speaker": "hunter",
+            "text": "Peut-être. Je ne lui dirai pas trop vite."
+          },
+          {
+            "speaker": "contact",
+            "text": "Je veux entendre son rire quand il comprendra."
+          },
+          {
+            "speaker": "hunter",
+            "text": "Laisse-le raconter la première partie lui-même."
+          }
+        ]
+      }
+    ],
+    "delayedConsequence": "Kha’ru garde le récit pour un apprentissage au hall.",
+    "failureRecovery": "Après mort ou secours, reprise à la dernière consignation lors d’un retour sûr ; les actes non consignés de la sortie sont perdus. Les rencontres non consignées devront être rejouées.",
+    "reward": {
+      "marks": 25,
+      "recognition": "Kha’ru garde le récit pour un apprentissage au hall."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Artisans de la Roche Chaude : la correction d’une méprise ne doit pas détruire la curiosité.",
+      "sourceIds": [
+        "lore-project",
+        "lore-phg",
+        "rpg-swtor-chapters",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Au hall, Kha’ru se tourne vers le chasseur avant de répondre.",
+      "line": "Tu lui aurais lancé ton défi ?",
+      "environmentalCue": "La vapeur traverse une lèvre de pierre fissurée."
+    },
+    "actionProfile": "respite",
+    "contact": {
+      "name": "Kha’ru",
+      "role": "Pisteur du clan",
+      "visualRole": "guide"
+    }
+  },
+  {
+    "id": "thermal-caves-q08",
+    "regionId": "thermal-caves",
+    "number": 8,
+    "title": "Les outils du dernier retour",
+    "tier": "surface",
+    "arc": null,
+    "prerequisites": [],
+    "discovery": {
+      "kind": "trail",
+      "text": "Un lot a été posé hors des dépôts les plus visibles."
+    },
+    "premise": "Rhak’ka avait laissé des outils pour les chasseurs qui rentraient après elle. Tu reprends un lot resté à l’écart et viens parler de ceux qu’elle attendait encore.",
+    "giver": {
+      "name": "Rhak’ka",
+      "role": "Convoyeuse",
+      "motive": "Elle tient à ce que les derniers arrivants trouvent aussi une place.",
+      "limitedKnowledge": "Elle sait pour qui elle a laissé le lot, pas son état actuel."
+    },
+    "estimatedMinutes": [
+      20,
+      35
+    ],
+    "stages": [
+      {
+        "id": "s1",
+        "location": "surface",
+        "activity": "inspect",
+        "title": "Le lot à l’écart",
+        "objective": "Examiner la marque du lot près de l’abri.",
+        "revelation": "Un lot a été posé hors des dépôts les plus visibles.",
+        "commentary": "Elle voulait qu’il reste quelque chose."
+      },
+      {
+        "id": "s2",
+        "location": "upper",
+        "activity": "recover",
+        "title": "Les pièces libres",
+        "objective": "Recueillir les pièces d’outils laissées sur l’appui accessible.",
+        "revelation": "Les pièces peuvent rejoindre le hall.",
+        "commentary": "Ce n’était pas ce qu’elle avait oublié."
+      },
+      {
+        "id": "s3",
+        "location": "upper",
+        "activity": "choose",
+        "title": "L’attention laissée là",
+        "objective": "Choisir ce que regarder avant de repartir.",
+        "revelation": "Le lieu garde un appui abrité et une marque de dépôt.",
+        "commentary": "Je commence à reconnaître sa manière de faire.",
+        "choices": [
+          {
+            "id": "a",
+            "label": "Lire la marque",
+            "nextActivity": "inspect",
+            "nextObjective": "Examiner la marque de dépôt et l’espace abrité.",
+            "consequence": "Le récit garde la disposition du lot.",
+            "nextCommentary": "Il était facile à reprendre sans tout défaire.",
+            "flag": "thermal-caves-q08:a"
+          },
+          {
+            "id": "b",
+            "label": "Observer l’abri",
+            "nextActivity": "observe",
+            "nextObjective": "Observer l’appui abrité depuis le passage.",
+            "consequence": "Le récit garde l’attention au retour.",
+            "nextCommentary": "On pouvait s’y arrêter sans gêner les autres.",
+            "flag": "thermal-caves-q08:b"
+          }
+        ]
+      },
+      {
+        "id": "s4",
+        "location": "upper",
+        "activity": "inspect",
+        "title": "La place de ceux qui suivent",
+        "objective": "Examiner la marque de dépôt et l’espace abrité.",
+        "revelation": "Le lot avait sa place dans un trajet de retour.",
+        "commentary": "Elle avait pensé aux mains fatiguées."
+      },
+      {
+        "id": "s5",
+        "location": "surface",
+        "activity": "observe",
+        "title": "L’abri retrouvé",
+        "objective": "Observer le trajet du lot vers l’abri du poste.",
+        "revelation": "Le retour rejoint les lieux où l’on accueille les chasseurs.",
+        "commentary": "Je n’aurai pas besoin de lui demander à qui cela servait."
+      },
+      {
+        "id": "s6",
+        "location": "hall",
+        "activity": "return",
+        "title": "La voix au retour",
+        "objective": "Rejoindre Rhak’ka au hall et achever la conversation.",
+        "revelation": "Rhak’ka reçoit le lot comme la suite de son attention aux derniers arrivants.",
+        "commentary": "Je n’aurai pas besoin de lui demander à qui cela servait.",
+        "dialogue": [
+          {
+            "speaker": "contact",
+            "text": "Tu as tout repris ?"
+          },
+          {
+            "speaker": "hunter",
+            "text": "Les pièces libres. Je t’ai laissé leur place en mémoire."
+          },
+          {
+            "speaker": "contact",
+            "text": "Je pensais aux derniers qui passeraient là."
+          },
+          {
+            "speaker": "hunter",
+            "text": "Je l’ai compris en voyant l’abri."
+          }
+        ]
+      }
+    ],
+    "delayedConsequence": "Rhak’ka reçoit le lot comme la suite de son attention aux derniers arrivants.",
+    "failureRecovery": "Après mort ou secours, reprise à la dernière consignation lors d’un retour sûr ; les actes non consignés de la sortie sont perdus. Les rencontres non consignées devront être rejouées.",
+    "reward": {
+      "marks": 30,
+      "recognition": "Rhak’ka reçoit le lot comme la suite de son attention aux derniers arrivants."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Artisans de la Roche Chaude : préparer le retour des autres peut être un geste personnel.",
+      "sourceIds": [
+        "lore-project",
+        "lore-phg",
+        "rpg-swtor-chapters",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Au hall, Rhak’ka se tourne vers le chasseur avant de répondre.",
+      "line": "Tu as tout repris ?",
+      "environmentalCue": "Un lot a été posé hors des dépôts les plus visibles."
+    },
+    "actionProfile": "respite",
+    "contact": {
+      "name": "Rhak’ka",
+      "role": "Convoyeuse",
+      "visualRole": "porter"
+    }
+  },
+  {
+    "id": "thermal-caves-q09",
+    "regionId": "thermal-caves",
+    "number": 9,
+    "title": "Sous les souffles",
+    "tier": "depths",
+    "arc": {
+      "id": "thermal-caves-arc-b",
+      "title": "Les souffles et les crocs",
+      "chapter": 1,
+      "total": 3
+    },
+    "prerequisites": [],
+    "discovery": {
+      "kind": "trail",
+      "text": "Kha’ru décrit deux groupes accessibles entre les postes souterrains."
+    },
+    "premise": "Kha’ru te propose la chasse des passages où le souffle chaud couvre l’approche des Rampants. Deux groupes occupent les voies praticables ; la poursuite commence sous le bruit, pas dans un mécanisme à réparer.",
+    "giver": {
+      "name": "Kha’ru",
+      "role": "Pisteur du clan",
+      "motive": "Il veut te voir décider sans attendre que le terrain se taise.",
+      "limitedKnowledge": "Il connaît les appuis, pas les réactions de chaque proie."
+    },
+    "estimatedMinutes": [
+      30,
+      60
+    ],
+    "stages": [
+      {
+        "id": "s1",
+        "location": "hall",
+        "activity": "talk",
+        "title": "Écouter avant de partir",
+        "objective": "Parler avec Kha’ru des passages sous les souffles.",
+        "revelation": "Kha’ru décrit deux groupes accessibles entre les postes souterrains.",
+        "commentary": "Il a l’air d’aimer cet endroit malgré le bruit.",
+        "dialogue": [
+          {
+            "speaker": "contact",
+            "text": "Le terrain ne s’arrêtera pas de souffler pour toi."
+          },
+          {
+            "speaker": "hunter",
+            "text": "Je n’allais pas le lui demander."
+          },
+          {
+            "speaker": "contact",
+            "text": "Tant mieux. Je peux te montrer les deux appuis."
+          },
+          {
+            "speaker": "hunter",
+            "text": "Montre-les. Je choisirai quand avancer."
+          }
+        ]
+      },
+      {
+        "id": "s2",
+        "location": "upper",
+        "activity": "inspect",
+        "title": "L’appui sourd",
+        "objective": "Examiner les marques au premier appui de galerie.",
+        "revelation": "Des traces rejoignent le dessous des voûtes.",
+        "commentary": "Le bruit m’empêche de devancer mes yeux."
+      },
+      {
+        "id": "s3",
+        "location": "upper",
+        "activity": "hunt",
+        "title": "Sous le premier souffle",
+        "objective": "Abattre le Rampant des fumerolles sous la voûte supérieure.",
+        "revelation": "Le premier Rampant a été abattu.",
+        "commentary": "Je l’ai mieux regardé que je ne l’ai entendu.",
+        "encounter": {
+          "role": "guard",
+          "count": 1
+        }
+      },
+      {
+        "id": "s4",
+        "location": "deep",
+        "activity": "choose",
+        "title": "Avant le fond",
+        "objective": "Choisir la préparation du groupe profond.",
+        "revelation": "Le groupe occupe un autre appui praticable.",
+        "commentary": "Je ne vais pas me fier au silence.",
+        "choices": [
+          {
+            "id": "a",
+            "label": "Observer les traces de passage",
+            "nextActivity": "observe",
+            "nextObjective": "Observer les traces de passage depuis l’appui profond.",
+            "consequence": "Tu privilégies ce que tu peux voir.",
+            "nextCommentary": "Je garde les deux appuis dans mon regard.",
+            "flag": "thermal-caves-q09:a"
+          },
+          {
+            "id": "b",
+            "label": "Examiner le détour",
+            "nextActivity": "inspect",
+            "nextObjective": "Examiner l’espace praticable autour du poste profond.",
+            "consequence": "Tu privilégies tes appuis de combat.",
+            "nextCommentary": "Je n’aurai pas besoin de deviner où poser le pied.",
+            "flag": "thermal-caves-q09:b"
+          }
+        ]
+      },
+      {
+        "id": "s5",
+        "location": "deep",
+        "activity": "observe",
+        "title": "Le regard au fond",
+        "objective": "Observer les traces de passage depuis l’appui profond.",
+        "revelation": "Le groupe reste à affronter sur le trajet choisi.",
+        "commentary": "Le voilà. Le reste du bruit peut attendre."
+      },
+      {
+        "id": "s6",
+        "location": "deep",
+        "activity": "hunt",
+        "title": "L’appui des deux",
+        "objective": "Abattre les deux Rampants des fumerolles près du poste profond.",
+        "revelation": "Les deux proies affrontées sont tombées.",
+        "commentary": "Je commence à aimer ce vacarme, moi aussi.",
+        "encounter": {
+          "role": "guard",
+          "count": 2
+        }
+      },
+      {
+        "id": "s7",
+        "location": "hall",
+        "activity": "return",
+        "title": "La voix au retour",
+        "objective": "Rejoindre Kha’ru au hall et achever la conversation.",
+        "revelation": "Kha’ru nomme ensuite la chambre où il avait perdu la vue de sa proie.",
+        "commentary": "Je commence à aimer ce vacarme, moi aussi.",
+        "dialogue": [
+          {
+            "speaker": "contact",
+            "text": "Alors, les souffles t’ont-ils fait rentrer ?"
+          },
+          {
+            "speaker": "hunter",
+            "text": "Non. Ils m’ont forcé à mieux regarder."
+          },
+          {
+            "speaker": "contact",
+            "text": "Tu veux entendre parler de la chambre suivante ?"
+          },
+          {
+            "speaker": "hunter",
+            "text": "Après un peu de silence. Puis oui."
+          }
+        ]
+      }
+    ],
+    "delayedConsequence": "Kha’ru nomme ensuite la chambre où il avait perdu la vue de sa proie.",
+    "failureRecovery": "Après mort ou secours, reprise à la dernière consignation lors d’un retour sûr ; les actes non consignés de la sortie sont perdus. Les rencontres non consignées devront être rejouées.",
+    "reward": {
+      "marks": 45,
+      "recognition": "Kha’ru nomme ensuite la chambre où il avait perdu la vue de sa proie."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Artisans de la Roche Chaude : on prépare sa chasse avec les limites du terrain présent.",
+      "sourceIds": [
+        "lore-project",
+        "lore-phg",
+        "rpg-swtor-chapters",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Au hall, Kha’ru se tourne vers le chasseur avant de répondre.",
+      "line": "Alors, les souffles t’ont-ils fait rentrer ?",
+      "environmentalCue": "Kha’ru décrit deux groupes accessibles entre les postes souterrains."
+    },
+    "actionProfile": "hunt",
+    "contact": {
+      "name": "Kha’ru",
+      "role": "Pisteur du clan",
+      "visualRole": "guide"
+    }
+  },
+  {
+    "id": "thermal-caves-q10",
+    "regionId": "thermal-caves",
+    "number": 10,
+    "title": "La chambre où je l’avais perdu",
+    "tier": "depths",
+    "arc": {
+      "id": "thermal-caves-arc-b",
+      "title": "Les souffles et les crocs",
+      "chapter": 2,
+      "total": 3
+    },
+    "prerequisites": [
+      "thermal-caves-q09"
+    ],
+    "discovery": {
+      "kind": "trail",
+      "text": "La voie de Dhak’ur rejoint deux occupations récentes."
+    },
+    "premise": "Dhak’ur reprend le récit de la chambre indiquée par Kha’ru. Il y avait perdu le contact puis renoncé ; tu chasses ses deux occupations présentes, sans promettre de retrouver la bête de son souvenir.",
+    "giver": {
+      "name": "Dhak’ur",
+      "role": "Chasseur de retour",
+      "motive": "Il veut parler d’un repli qu’il a longtemps raccourci dans ses récits.",
+      "limitedKnowledge": "Il se souvient du terrain, pas du destin de son ancienne proie."
+    },
+    "estimatedMinutes": [
+      30,
+      60
+    ],
+    "stages": [
+      {
+        "id": "s1",
+        "location": "upper",
+        "activity": "inspect",
+        "title": "Le récit trop court",
+        "objective": "Examiner les marques qui descendent vers la chambre.",
+        "revelation": "La voie de Dhak’ur rejoint deux occupations récentes.",
+        "commentary": "Il avait passé cette partie très vite en parlant."
+      },
+      {
+        "id": "s2",
+        "location": "deep",
+        "activity": "hunt",
+        "title": "La chambre retrouvée",
+        "objective": "Abattre les deux Rampants des fumerolles dans la première chambre profonde.",
+        "revelation": "Les proies présentes ont été vaincues.",
+        "commentary": "Ce ne sont pas ses souvenirs qui m’ont frappé.",
+        "encounter": {
+          "role": "guard",
+          "count": 2
+        }
+      },
+      {
+        "id": "s3",
+        "location": "deep",
+        "activity": "observe",
+        "title": "L’autre retrait",
+        "objective": "Observer le retrait depuis la portion dégagée.",
+        "revelation": "Une trace distincte rejoint l’autre bord du passage.",
+        "commentary": "Je comprends comment on perd le contact ici."
+      },
+      {
+        "id": "s4",
+        "location": "deep",
+        "activity": "choose",
+        "title": "Ce que je prépare",
+        "objective": "Choisir une lecture avant de reprendre l’affrontement.",
+        "revelation": "Deux appuis permettent d’approcher le retrait.",
+        "commentary": "Je ne vais pas courir après son ancienne erreur.",
+        "choices": [
+          {
+            "id": "a",
+            "label": "Lire mes appuis",
+            "nextActivity": "inspect",
+            "nextObjective": "Examiner les appuis autour du retrait profond.",
+            "consequence": "Tu privilégies ta marge de mouvement.",
+            "nextCommentary": "Il y a une place pour ralentir ici.",
+            "flag": "thermal-caves-q10:a"
+          },
+          {
+            "id": "b",
+            "label": "Observer le retrait",
+            "nextActivity": "observe",
+            "nextObjective": "Observer le retrait depuis le point latéral.",
+            "consequence": "Tu privilégies la vue de la proie.",
+            "nextCommentary": "Je peux attendre de la voir entière.",
+            "flag": "thermal-caves-q10:b"
+          }
+        ]
+      },
+      {
+        "id": "s5",
+        "location": "deep",
+        "activity": "inspect",
+        "title": "Mes propres appuis",
+        "objective": "Examiner les appuis autour du retrait profond.",
+        "revelation": "La dernière proie reste à affronter.",
+        "commentary": "Ce détour sera ma décision."
+      },
+      {
+        "id": "s6",
+        "location": "deep",
+        "activity": "hunt",
+        "title": "Celui du retrait",
+        "objective": "Abattre le Rampant des fumerolles au retrait profond.",
+        "revelation": "Le trajet de chasse est accompli.",
+        "commentary": "Je peux rentrer sans lui dire que j’ai vengé quoi que ce soit.",
+        "encounter": {
+          "role": "guard",
+          "count": 1
+        }
+      },
+      {
+        "id": "s7",
+        "location": "hall",
+        "activity": "return",
+        "title": "La voix au retour",
+        "objective": "Rejoindre Dhak’ur au hall et achever la conversation.",
+        "revelation": "Dhak’ur accepte de raconter son repli avant la fin de la série.",
+        "commentary": "Je peux rentrer sans lui dire que j’ai vengé quoi que ce soit.",
+        "dialogue": [
+          {
+            "speaker": "contact",
+            "text": "Tu l’as retrouvée ?"
+          },
+          {
+            "speaker": "hunter",
+            "text": "J’ai rencontré les bêtes présentes. Pas ton souvenir."
+          },
+          {
+            "speaker": "contact",
+            "text": "Je voulais surtout savoir si tu reviendrais par ce passage."
+          },
+          {
+            "speaker": "hunter",
+            "text": "Je suis revenu. Tu peux finir ton récit."
+          }
+        ]
+      }
+    ],
+    "delayedConsequence": "Dhak’ur accepte de raconter son repli avant la fin de la série.",
+    "failureRecovery": "Après mort ou secours, reprise à la dernière consignation lors d’un retour sûr ; les actes non consignés de la sortie sont perdus. Les rencontres non consignées devront être rejouées.",
+    "reward": {
+      "marks": 55,
+      "recognition": "Dhak’ur accepte de raconter son repli avant la fin de la série."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Artisans de la Roche Chaude : une chasse présente n’efface pas le passé mais permet d’en parler autrement.",
+      "sourceIds": [
+        "lore-project",
+        "lore-phg",
+        "rpg-swtor-chapters",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Au hall, Dhak’ur se tourne vers le chasseur avant de répondre.",
+      "line": "Tu l’as retrouvée ?",
+      "environmentalCue": "La voie de Dhak’ur rejoint deux occupations récentes."
+    },
+    "actionProfile": "hunt",
+    "contact": {
+      "name": "Dhak’ur",
+      "role": "Chasseur de retour",
+      "visualRole": "hunter"
+    }
+  },
+  {
+    "id": "thermal-caves-q11",
+    "regionId": "thermal-caves",
+    "number": 11,
+    "title": "Ce qui sort du brouillard",
+    "tier": "depths",
+    "arc": {
+      "id": "thermal-caves-arc-b",
+      "title": "Les souffles et les crocs",
+      "chapter": 3,
+      "total": 3
+    },
+    "prerequisites": [
+      "thermal-caves-q10"
+    ],
+    "discovery": {
+      "kind": "trail",
+      "text": "Les traces rejoignent les retraits décrits au hall."
+    },
+    "premise": "Tu termines la série des souffles par la chasse des trois retraits décrits par Kha’ru et Dhak’ur. Il faudra poursuivre au-delà de la première victoire pour rendre à ce trajet une fin choisie.",
+    "giver": {
+      "name": "Kha’ru",
+      "role": "Pisteur du clan",
+      "motive": "Kha’ru veut entendre comment tu as repris contact après chaque obstacle.",
+      "limitedKnowledge": "Il connaît les retraits, pas ton expérience de cette chasse."
+    },
+    "estimatedMinutes": [
+      30,
+      60
+    ],
+    "stages": [
+      {
+        "id": "s1",
+        "location": "upper",
+        "activity": "observe",
+        "title": "Le brouillard en travers",
+        "objective": "Observer les marques visibles depuis le premier poste.",
+        "revelation": "Les traces rejoignent les retraits décrits au hall.",
+        "commentary": "Je n’attendrai pas que toute la montagne se découvre."
+      },
+      {
+        "id": "s2",
+        "location": "upper",
+        "activity": "hunt",
+        "title": "Le retrait du premier souffle",
+        "objective": "Abattre le Rampant des fumerolles dans le retrait supérieur.",
+        "revelation": "Le premier Rampant a été abattu.",
+        "commentary": "J’ai retrouvé la place que son bruit me cachait.",
+        "encounter": {
+          "role": "guard",
+          "count": 1
+        }
+      },
+      {
+        "id": "s3",
+        "location": "deep",
+        "activity": "hunt",
+        "title": "Les bêtes de la voûte",
+        "objective": "Abattre les deux Rampants des fumerolles sous la voûte profonde.",
+        "revelation": "Les proies de la voûte sont tombées.",
+        "commentary": "Je commence à reconnaître les endroits où je m’impatiente.",
+        "encounter": {
+          "role": "guard",
+          "count": 2
+        }
+      },
+      {
+        "id": "s4",
+        "location": "deep",
+        "activity": "choose",
+        "title": "Au-delà du grondement",
+        "objective": "Choisir le dernier engagement au fond du trajet.",
+        "revelation": "Deux pistes quittent le dernier appui.",
+        "commentary": "Je peux finir avec la mesure que j’accepte.",
+        "choices": [
+          {
+            "id": "a",
+            "label": "La proie du dernier retrait",
+            "nextActivity": "hunt",
+            "nextObjective": "Abattre le Rampant des fumerolles au dernier retrait profond.",
+            "consequence": "Tu choisis d’affronter cette proie pour poursuivre ta chasse.",
+            "nextCommentary": "Je voulais aller jusque-là.",
+            "flag": "thermal-caves-q11:a",
+            "nextEncounter": {
+              "role": "guard",
+              "count": 1
+            }
+          },
+          {
+            "id": "b",
+            "label": "La paire de l’alcôve",
+            "nextActivity": "hunt",
+            "nextObjective": "Abattre les deux Rampants des fumerolles dans l’alcôve du dernier retrait.",
+            "consequence": "Tu choisis d’affronter cette paire pour poursuivre ta chasse.",
+            "nextCommentary": "Je prends aussi cette place dans ma chasse.",
+            "flag": "thermal-caves-q11:b",
+            "nextEncounter": {
+              "role": "guard",
+              "count": 2
+            }
+          }
+        ]
+      },
+      {
+        "id": "s5",
+        "location": "deep",
+        "activity": "hunt",
+        "title": "Le fond de mon choix",
+        "objective": "Abattre le Rampant des fumerolles au dernier retrait profond.",
+        "revelation": "Les adversaires choisis ne se relèvent plus.",
+        "commentary": "Le grondement continuera sans ma chasse.",
+        "encounter": {
+          "role": "guard",
+          "count": 1
+        }
+      },
+      {
+        "id": "s6",
+        "location": "upper",
+        "activity": "recover",
+        "title": "Le témoin du retour",
+        "objective": "Recueillir l’éclat libre au poste de remontée.",
+        "revelation": "L’éclat accompagne une poursuite accomplie.",
+        "commentary": "Je n’ai pas besoin de beaucoup pour me souvenir."
+      },
+      {
+        "id": "s7",
+        "location": "hall",
+        "activity": "return",
+        "title": "La voix au retour",
+        "objective": "Rejoindre Kha’ru au hall et achever la conversation.",
+        "revelation": "Kha’ru et Dhak’ur reconnaissent la poursuite menée jusqu’au dernier retrait.",
+        "commentary": "Je n’ai pas besoin de beaucoup pour me souvenir.",
+        "dialogue": [
+          {
+            "speaker": "contact",
+            "text": "Qu’est-ce qui t’a fait poursuivre après la voûte ?"
+          },
+          {
+            "speaker": "hunter",
+            "text": "J’avais encore envie de savoir comment j’en sortirais."
+          },
+          {
+            "speaker": "contact",
+            "text": "Dhak’ur devrait entendre cela."
+          },
+          {
+            "speaker": "hunter",
+            "text": "Qu’il commence par finir son propre récit."
+          }
+        ]
+      }
+    ],
+    "delayedConsequence": "Kha’ru et Dhak’ur reconnaissent la poursuite menée jusqu’au dernier retrait.",
+    "failureRecovery": "Après mort ou secours, reprise à la dernière consignation lors d’un retour sûr ; les actes non consignés de la sortie sont perdus. Les rencontres non consignées devront être rejouées.",
+    "reward": {
+      "marks": 60,
+      "recognition": "Kha’ru et Dhak’ur reconnaissent la poursuite menée jusqu’au dernier retrait."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Artisans de la Roche Chaude : la détermination se raconte avec ses décisions, pas avec une absence de peur.",
+      "sourceIds": [
+        "lore-project",
+        "lore-phg",
+        "rpg-swtor-chapters",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Au hall, Kha’ru se tourne vers le chasseur avant de répondre.",
+      "line": "Qu’est-ce qui t’a fait poursuivre après la voûte ?",
+      "environmentalCue": "Les traces rejoignent les retraits décrits au hall."
+    },
+    "actionProfile": "hunt",
+    "contact": {
+      "name": "Kha’ru",
+      "role": "Pisteur du clan",
+      "visualRole": "guide"
+    }
+  },
+  {
+    "id": "thermal-caves-q12",
+    "regionId": "thermal-caves",
+    "number": 12,
+    "title": "Le tranchant et l’appui",
+    "tier": "depths",
+    "arc": {
+      "id": "thermal-caves-arc-c",
+      "title": "Ce que vaut la lame",
+      "chapter": 2,
+      "total": 3
+    },
+    "prerequisites": [
+      "thermal-caves-q04"
+    ],
+    "discovery": {
+      "kind": "trail",
+      "text": "Les traces entrent entre deux appuis rapprochés."
+    },
+    "premise": "Khor’rhek te propose les passages profonds après avoir écouté ta première chasse. Tu y éprouves ton jugement avec ton équipement actuel, d’abord face à une proie, puis face à une paire.",
+    "giver": {
+      "name": "Khor’rhek",
+      "role": "Artisane",
+      "motive": "Elle veut que tu distingues ce que tu demandes au métal et à ton propre corps.",
+      "limitedKnowledge": "Elle connaît les lieux de travail, pas tes mouvements pendant la chasse."
+    },
+    "estimatedMinutes": [
+      30,
+      60
+    ],
+    "stages": [
+      {
+        "id": "s1",
+        "location": "upper",
+        "activity": "inspect",
+        "title": "Avant la première approche",
+        "objective": "Examiner les marques au départ de la première portion profonde.",
+        "revelation": "Les traces rejoignent deux portions du trajet.",
+        "commentary": "Je vais commencer avec ce que je peux lire ici."
+      },
+      {
+        "id": "s2",
+        "location": "deep",
+        "activity": "hunt",
+        "title": "La première portion",
+        "objective": "Abattre le Rampant des fumerolles dans la première portion profonde.",
+        "revelation": "La proie du passage est vaincue.",
+        "commentary": "Une proie ne m’autorise pas à tout relâcher.",
+        "encounter": {
+          "role": "guard",
+          "count": 1
+        }
+      },
+      {
+        "id": "s3",
+        "location": "deep",
+        "activity": "recover",
+        "title": "La pièce de travail",
+        "objective": "Recueillir la pièce métallique libre près de l’appui.",
+        "revelation": "La pièce peut être montrée à Khor’rhek au retour.",
+        "commentary": "Elle reconnaîtra mieux cette usure que mes gestes."
+      },
+      {
+        "id": "s4",
+        "location": "deep",
+        "activity": "choose",
+        "title": "Quand la piste se partage",
+        "objective": "Choisir une préparation pour la portion suivante.",
+        "revelation": "Des traces distinctes rejoignent la portion suivante.",
+        "commentary": "Je vais devoir partager mon attention.",
+        "choices": [
+          {
+            "id": "a",
+            "label": "Observer les traces",
+            "nextActivity": "observe",
+            "nextObjective": "Observer les traces de la portion suivante depuis l’appui.",
+            "consequence": "Tu privilégies la lecture des proies.",
+            "nextCommentary": "Je garde la suite des marques dans mon regard.",
+            "flag": "thermal-caves-q12:a"
+          },
+          {
+            "id": "b",
+            "label": "Examiner les appuis",
+            "nextActivity": "inspect",
+            "nextObjective": "Examiner les appuis de la portion profonde suivante.",
+            "consequence": "Tu privilégies une place pour reprendre ton mouvement.",
+            "nextCommentary": "Je prends le temps de préparer ma place.",
+            "flag": "thermal-caves-q12:b"
+          }
+        ]
+      },
+      {
+        "id": "s5",
+        "location": "deep",
+        "activity": "observe",
+        "title": "Les marques de la suite",
+        "objective": "Observer les traces de la portion suivante depuis l’appui.",
+        "revelation": "Les traces se poursuivent vers le prochain appui.",
+        "commentary": "Je veux garder toute la piste dans mon regard."
+      },
+      {
+        "id": "s6",
+        "location": "deep",
+        "activity": "hunt",
+        "title": "Le métal ne décide pas",
+        "objective": "Abattre les deux Rampants des fumerolles dans la portion profonde suivante.",
+        "revelation": "Les deux proies affrontées sont vaincues.",
+        "commentary": "Il y avait davantage à regarder quand elles étaient deux.",
+        "encounter": {
+          "role": "guard",
+          "count": 2
+        }
+      },
+      {
+        "id": "s7",
+        "location": "upper",
+        "activity": "observe",
+        "title": "Ce que je retiens",
+        "objective": "Observer les marques du trajet depuis le poste de remontée.",
+        "revelation": "Le retour rejoint les passages parcourus.",
+        "commentary": "J’aurais raconté tout cela comme le même geste, avant."
+      },
+      {
+        "id": "s8",
+        "location": "hall",
+        "activity": "return",
+        "title": "La voix au retour",
+        "objective": "Rejoindre Khor’rhek au hall et achever la conversation.",
+        "revelation": "Khor’rhek reconnaît une préparation mûrie avant les chasses Élite.",
+        "commentary": "Je les aurais racontées comme la même chasse, avant.",
+        "dialogue": [
+          {
+            "speaker": "contact",
+            "text": "Qu’as-tu changé quand elles étaient deux ?"
+          },
+          {
+            "speaker": "hunter",
+            "text": "J’ai dû partager mon attention avant de vouloir tout finir."
+          },
+          {
+            "speaker": "contact",
+            "text": "Ton arme ne pouvait pas regarder pour toi."
+          },
+          {
+            "speaker": "hunter",
+            "text": "C’est cela que je voulais venir te raconter."
+          }
+        ]
+      }
+    ],
+    "delayedConsequence": "Khor’rhek reconnaît une préparation mûrie avant les chasses Élite.",
+    "failureRecovery": "Après mort ou secours, reprise à la dernière consignation lors d’un retour sûr ; les actes non consignés de la sortie sont perdus. Les rencontres non consignées devront être rejouées.",
+    "reward": {
+      "marks": 55,
+      "recognition": "Khor’rhek reconnaît une préparation mûrie avant les chasses Élite."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Artisans de la Roche Chaude : le savoir de l’artisane dialogue avec celui du porteur.",
+      "sourceIds": [
+        "lore-project",
+        "lore-phg",
+        "rpg-swtor-chapters",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Au hall, Khor’rhek se tourne vers le chasseur avant de répondre.",
+      "line": "Quel passage a le plus demandé à ton arme ?",
+      "environmentalCue": "Les traces entrent entre deux appuis rapprochés."
+    },
+    "actionProfile": "hunt",
+    "contact": {
+      "name": "Khor’rhek",
+      "role": "Artisane",
+      "visualRole": "artisan"
+    }
+  },
+  {
+    "id": "thermal-caves-q13",
+    "regionId": "thermal-caves",
+    "number": 13,
+    "title": "La partie qu’elle ne racontait pas",
+    "tier": "depths",
+    "arc": {
+      "id": "thermal-caves-arc-d",
+      "title": "Le rire de Kha’khar",
+      "chapter": 2,
+      "total": 3
+    },
+    "prerequisites": [
+      "thermal-caves-q05"
+    ],
+    "discovery": {
+      "kind": "trail",
+      "text": "La piste descend vers le retrait que Kha’khar taisait."
+    },
+    "premise": "Kha’khar avait ri de sa fuite, puis gardé le silence sur le retrait suivant. Tu chasses les deux groupes de ce trajet pour comprendre pourquoi son récit s’arrêtait là, avant de la laisser choisir ce qu’elle en dira.",
+    "giver": {
+      "name": "Kha’khar",
+      "role": "Chasseuse",
+      "motive": "Elle veut pouvoir raconter son hésitation sans être réduite à elle.",
+      "limitedKnowledge": "Elle connaît son ancienne peur, pas les bêtes de cette chasse."
+    },
+    "estimatedMinutes": [
+      30,
+      60
+    ],
+    "stages": [
+      {
+        "id": "s1",
+        "location": "upper",
+        "activity": "inspect",
+        "title": "Après le rire",
+        "objective": "Examiner les traces qui continuent au-delà du détour connu.",
+        "revelation": "La piste descend vers le retrait que Kha’khar taisait.",
+        "commentary": "Elle ne riait plus quand elle regardait par ici."
+      },
+      {
+        "id": "s2",
+        "location": "deep",
+        "activity": "hunt",
+        "title": "Le retrait gardé en mémoire",
+        "objective": "Abattre les deux Rampants des fumerolles dans le premier retrait profond.",
+        "revelation": "Les proies présentes sont vaincues.",
+        "commentary": "Ce lieu est assez difficile sans son souvenir en plus.",
+        "encounter": {
+          "role": "guard",
+          "count": 2
+        }
+      },
+      {
+        "id": "s3",
+        "location": "deep",
+        "activity": "choose",
+        "title": "Ce que je veux comprendre",
+        "objective": "Choisir une préparation avant la dernière proie.",
+        "revelation": "La piste se poursuit sur une autre place occupée.",
+        "commentary": "Je ne suis pas venu lui arracher un aveu.",
+        "choices": [
+          {
+            "id": "a",
+            "label": "Lire les appuis",
+            "nextActivity": "inspect",
+            "nextObjective": "Examiner les appuis du dernier passage profond.",
+            "consequence": "Tu privilégies la préparation personnelle.",
+            "nextCommentary": "Je n’ai pas besoin de rejouer ses gestes.",
+            "flag": "thermal-caves-q13:a"
+          },
+          {
+            "id": "b",
+            "label": "Observer la fin de piste",
+            "nextActivity": "observe",
+            "nextObjective": "Observer le dernier emplacement depuis le retrait latéral.",
+            "consequence": "Tu privilégies la lecture de la proie présente.",
+            "nextCommentary": "Celle-ci est devant moi, aujourd’hui.",
+            "flag": "thermal-caves-q13:b"
+          }
+        ]
+      },
+      {
+        "id": "s4",
+        "location": "deep",
+        "activity": "inspect",
+        "title": "Mon propre passage",
+        "objective": "Examiner les appuis du dernier passage profond.",
+        "revelation": "La dernière proie reste au bout de ta poursuite.",
+        "commentary": "Je peux décider sans connaître toute son histoire."
+      },
+      {
+        "id": "s5",
+        "location": "deep",
+        "activity": "hunt",
+        "title": "Sans parler pour elle",
+        "objective": "Abattre le Rampant des fumerolles au dernier passage profond.",
+        "revelation": "La poursuite est menée jusqu’à son terme.",
+        "commentary": "J’ai maintenant mon histoire à lui offrir.",
+        "encounter": {
+          "role": "guard",
+          "count": 1
+        }
+      },
+      {
+        "id": "s6",
+        "location": "deep",
+        "activity": "recover",
+        "title": "Le lien qu’elle avait laissé",
+        "objective": "Recueillir le lien libre sur l’appui du retour.",
+        "revelation": "Le lien rejoint les objets de la conversation.",
+        "commentary": "Elle choisira ce qu’elle veut m’en dire."
+      },
+      {
+        "id": "s7",
+        "location": "hall",
+        "activity": "return",
+        "title": "La voix au retour",
+        "objective": "Rejoindre Kha’khar au hall et achever la conversation.",
+        "revelation": "Kha’khar te confie le chemin vers les replats Élite.",
+        "commentary": "Elle choisira ce qu’elle veut m’en dire.",
+        "dialogue": [
+          {
+            "speaker": "contact",
+            "text": "Tu as trouvé mon lien."
+          },
+          {
+            "speaker": "hunter",
+            "text": "Je l’ai rapporté sans savoir ce qu’il représentait."
+          },
+          {
+            "speaker": "contact",
+            "text": "J’attendais quelqu’un à cet appui. Il est revenu par ailleurs."
+          },
+          {
+            "speaker": "hunter",
+            "text": "Alors tu pourras me raconter aussi son retour."
+          }
+        ]
+      }
+    ],
+    "delayedConsequence": "Kha’khar te confie le chemin vers les replats Élite.",
+    "failureRecovery": "Après mort ou secours, reprise à la dernière consignation lors d’un retour sûr ; les actes non consignés de la sortie sont perdus. Les rencontres non consignées devront être rejouées.",
+    "reward": {
+      "marks": 55,
+      "recognition": "Kha’khar te confie le chemin vers les replats Élite."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Artisans de la Roche Chaude : l’écoute d’un compagnon peut compter autant que son jugement.",
+      "sourceIds": [
+        "lore-project",
+        "lore-phg",
+        "rpg-swtor-chapters",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Au hall, Kha’khar se tourne vers le chasseur avant de répondre.",
+      "line": "Tu as trouvé mon lien.",
+      "environmentalCue": "La piste descend vers le retrait que Kha’khar taisait."
+    },
+    "actionProfile": "hunt",
+    "contact": {
+      "name": "Kha’khar",
+      "role": "Chasseuse",
+      "visualRole": "hunter"
+    }
+  },
+  {
+    "id": "thermal-caves-q14",
+    "regionId": "thermal-caves",
+    "number": 14,
+    "title": "Entre les deux évents",
+    "tier": "depths",
+    "arc": null,
+    "prerequisites": [],
+    "discovery": {
+      "kind": "trail",
+      "text": "Les traces traversent deux portions accessibles."
+    },
+    "premise": "Dhak’ur désigne deux occupations de Rampants près des évents accessibles. Tu acceptes cette chasse pour retrouver ton propre rythme lorsque le terrain te donne envie de te précipiter.",
+    "giver": {
+      "name": "Dhak’ur",
+      "role": "Chasseur de retour",
+      "motive": "Il veut partager une façon de rester lucide dans un lieu qu’il aime.",
+      "limitedKnowledge": "Il connaît les appuis, pas les décisions que tu prendras."
+    },
+    "estimatedMinutes": [
+      30,
+      60
+    ],
+    "stages": [
+      {
+        "id": "s1",
+        "location": "upper",
+        "activity": "observe",
+        "title": "L’envie de courir",
+        "objective": "Observer le passage entre les évents depuis l’appui sûr.",
+        "revelation": "Les traces traversent deux portions accessibles.",
+        "commentary": "Cet endroit donne envie d’en finir vite."
+      },
+      {
+        "id": "s2",
+        "location": "upper",
+        "activity": "hunt",
+        "title": "Le premier évent",
+        "objective": "Abattre le Rampant des fumerolles près du premier évent de galerie.",
+        "revelation": "La première proie est vaincue.",
+        "commentary": "Je me suis plus pressé que je ne voulais.",
+        "encounter": {
+          "role": "guard",
+          "count": 1
+        }
+      },
+      {
+        "id": "s3",
+        "location": "deep",
+        "activity": "inspect",
+        "title": "Le temps d’un regard",
+        "objective": "Examiner l’appui avant le second emplacement.",
+        "revelation": "Un retrait permet de préparer la prochaine approche.",
+        "commentary": "Je peux reprendre mon souffle ici."
+      },
+      {
+        "id": "s4",
+        "location": "deep",
+        "activity": "choose",
+        "title": "La suite à ma mesure",
+        "objective": "Choisir le groupe à affronter au second emplacement.",
+        "revelation": "Le choix porte sur des proies distinctes de la première.",
+        "commentary": "Je décide avant de me laisser emporter.",
+        "choices": [
+          {
+            "id": "a",
+            "label": "Le groupe de deux",
+            "nextActivity": "hunt",
+            "nextObjective": "Abattre les deux Rampants des fumerolles près du second évent profond.",
+            "consequence": "Tu choisis d’affronter cette paire pour poursuivre ta chasse.",
+            "nextCommentary": "Deux suffisent à ce que je suis venu faire.",
+            "flag": "thermal-caves-q14:a",
+            "nextEncounter": {
+              "role": "guard",
+              "count": 2
+            }
+          },
+          {
+            "id": "b",
+            "label": "Le retrait de trois",
+            "nextActivity": "hunt",
+            "nextObjective": "Abattre les trois Rampants des fumerolles dans le retrait du second évent.",
+            "consequence": "Tu choisis d’affronter ce groupe de trois pour poursuivre ta chasse.",
+            "nextCommentary": "Je prendrai aussi le temps pour eux.",
+            "flag": "thermal-caves-q14:b",
+            "nextEncounter": {
+              "role": "guard",
+              "count": 3
+            }
+          }
+        ]
+      },
+      {
+        "id": "s5",
+        "location": "deep",
+        "activity": "hunt",
+        "title": "Le second évent",
+        "objective": "Abattre les deux Rampants des fumerolles près du second évent profond.",
+        "revelation": "Le groupe choisi est vaincu.",
+        "commentary": "Je suis resté jusqu’au bout sans courir au récit.",
+        "encounter": {
+          "role": "guard",
+          "count": 2
+        }
+      },
+      {
+        "id": "s6",
+        "location": "hall",
+        "activity": "return",
+        "title": "La voix au retour",
+        "objective": "Rejoindre Dhak’ur au hall et achever la conversation.",
+        "revelation": "Dhak’ur reconnaît une chasse menée avec un rythme personnel.",
+        "commentary": "Je suis resté jusqu’au bout sans courir au récit.",
+        "dialogue": [
+          {
+            "speaker": "contact",
+            "text": "Tu as couru entre les évents ?"
+          },
+          {
+            "speaker": "hunter",
+            "text": "Dans ma tête, au début."
+          },
+          {
+            "speaker": "contact",
+            "text": "C’est souvent là que la mauvaise course commence."
+          },
+          {
+            "speaker": "hunter",
+            "text": "J’ai trouvé où m’arrêter avant le fond."
+          }
+        ]
+      }
+    ],
+    "delayedConsequence": "Dhak’ur reconnaît une chasse menée avec un rythme personnel.",
+    "failureRecovery": "Après mort ou secours, reprise à la dernière consignation lors d’un retour sûr ; les actes non consignés de la sortie sont perdus. Les rencontres non consignées devront être rejouées.",
+    "reward": {
+      "marks": 55,
+      "recognition": "Dhak’ur reconnaît une chasse menée avec un rythme personnel."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Artisans de la Roche Chaude : un chasseur peut aimer un terrain sans le déclarer dompté.",
+      "sourceIds": [
+        "lore-project",
+        "lore-phg",
+        "rpg-swtor-chapters",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Au hall, Dhak’ur se tourne vers le chasseur avant de répondre.",
+      "line": "Tu as couru entre les évents ?",
+      "environmentalCue": "Les traces traversent deux portions accessibles."
+    },
+    "actionProfile": "hunt",
+    "contact": {
+      "name": "Dhak’ur",
+      "role": "Chasseur de retour",
+      "visualRole": "hunter"
+    }
+  },
+  {
+    "id": "thermal-caves-q15",
+    "regionId": "thermal-caves",
+    "number": 15,
+    "title": "Les griffes sur la veine blanche",
+    "tier": "depths",
+    "arc": null,
+    "prerequisites": [],
+    "discovery": {
+      "kind": "trail",
+      "text": "La pierre claire révèle deux pistes de Rampants."
+    },
+    "premise": "Une veine claire rend visibles les marques des Rampants. Khor’rhek te propose de suivre ces proies jusque dans deux replis, puis de lui raconter la roche comme lieu de chasse plutôt que comme matériau.",
+    "giver": {
+      "name": "Khor’rhek",
+      "role": "Artisane",
+      "motive": "Elle veut retrouver le regard qu’elle portait autrefois hors de l’atelier.",
+      "limitedKnowledge": "Elle connaît la pierre, pas les passages actuels des animaux."
+    },
+    "estimatedMinutes": [
+      30,
+      60
+    ],
+    "stages": [
+      {
+        "id": "s1",
+        "location": "upper",
+        "activity": "inspect",
+        "title": "Les griffes claires",
+        "objective": "Examiner les marques qui traversent la veine blanche.",
+        "revelation": "La pierre claire révèle deux pistes de Rampants.",
+        "commentary": "Même sans masque, je les aurais vues."
+      },
+      {
+        "id": "s2",
+        "location": "upper",
+        "activity": "hunt",
+        "title": "Le premier repli blanc",
+        "objective": "Abattre les deux Rampants des fumerolles dans le repli supérieur de la veine.",
+        "revelation": "Les premières prises sont accomplies.",
+        "commentary": "Je ne regarderai plus cette pierre comme un simple mur.",
+        "encounter": {
+          "role": "guard",
+          "count": 2
+        }
+      },
+      {
+        "id": "s3",
+        "location": "deep",
+        "activity": "choose",
+        "title": "La veine continue",
+        "objective": "Choisir comment préparer la poursuite profonde.",
+        "revelation": "La piste rejoint un autre repli accessible.",
+        "commentary": "Je peux suivre autre chose que la couleur.",
+        "choices": [
+          {
+            "id": "a",
+            "label": "Observer les traces",
+            "nextActivity": "observe",
+            "nextObjective": "Observer le dernier emplacement depuis le poste profond.",
+            "consequence": "Tu privilégies la présence de l’animal.",
+            "nextCommentary": "La veine ne bougera pas. Elle, oui.",
+            "flag": "thermal-caves-q15:a"
+          },
+          {
+            "id": "b",
+            "label": "Examiner la piste",
+            "nextActivity": "inspect",
+            "nextObjective": "Examiner les marques à la fin de la veine blanche.",
+            "consequence": "Tu privilégies la continuité des traces.",
+            "nextCommentary": "Le passage continue quand la couleur s’arrête.",
+            "flag": "thermal-caves-q15:b"
+          }
+        ]
+      },
+      {
+        "id": "s4",
+        "location": "deep",
+        "activity": "observe",
+        "title": "La proie au-delà du blanc",
+        "objective": "Observer le dernier emplacement depuis le poste profond.",
+        "revelation": "La piste rejoint le dernier repli accessible.",
+        "commentary": "La piste compte davantage que la couleur."
+      },
+      {
+        "id": "s5",
+        "location": "deep",
+        "activity": "hunt",
+        "title": "La fin de la veine",
+        "objective": "Abattre le Rampant des fumerolles dans le repli profond.",
+        "revelation": "La chasse atteint son terme au-delà de la veine visible.",
+        "commentary": "C’est là que son vieux récit devient le mien.",
+        "encounter": {
+          "role": "guard",
+          "count": 1
+        }
+      },
+      {
+        "id": "s6",
+        "location": "deep",
+        "activity": "recover",
+        "title": "Un éclat déjà libre",
+        "objective": "Recueillir l’éclat libre au point de retour.",
+        "revelation": "L’éclat accompagne le récit sans devenir une extraction de roche.",
+        "commentary": "Elle n’a pas besoin d’une montagne pour se souvenir."
+      },
+      {
+        "id": "s7",
+        "location": "hall",
+        "activity": "return",
+        "title": "La voix au retour",
+        "objective": "Rejoindre Khor’rhek au hall et achever la conversation.",
+        "revelation": "Khor’rhek retrouve la veine blanche dans un récit de chasse.",
+        "commentary": "Elle n’a pas besoin d’une montagne pour se souvenir.",
+        "dialogue": [
+          {
+            "speaker": "contact",
+            "text": "As-tu rapporté ma pierre ?"
+          },
+          {
+            "speaker": "hunter",
+            "text": "J’ai surtout rapporté une chasse qui passe dessus."
+          },
+          {
+            "speaker": "contact",
+            "text": "C’était ce que j’espérais sans te le demander."
+          },
+          {
+            "speaker": "hunter",
+            "text": "Alors laisse-moi commencer avant l’éclat."
+          }
+        ]
+      }
+    ],
+    "delayedConsequence": "Khor’rhek retrouve la veine blanche dans un récit de chasse.",
+    "failureRecovery": "Après mort ou secours, reprise à la dernière consignation lors d’un retour sûr ; les actes non consignés de la sortie sont perdus. Les rencontres non consignées devront être rejouées.",
+    "reward": {
+      "marks": 35,
+      "recognition": "Khor’rhek retrouve la veine blanche dans un récit de chasse."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Artisans de la Roche Chaude : l’artisane peut désirer une histoire de chasse sans en faire une commande de matière.",
+      "sourceIds": [
+        "lore-project",
+        "lore-phg",
+        "rpg-swtor-chapters",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Au hall, Khor’rhek se tourne vers le chasseur avant de répondre.",
+      "line": "As-tu rapporté ma pierre ?",
+      "environmentalCue": "La pierre claire révèle deux pistes de Rampants."
+    },
+    "actionProfile": "hunt",
+    "contact": {
+      "name": "Khor’rhek",
+      "role": "Artisane",
+      "visualRole": "artisan"
+    }
+  },
+  {
+    "id": "thermal-caves-q16",
+    "regionId": "thermal-caves",
+    "number": 16,
+    "title": "Le medicomp laissé pour le prochain",
+    "tier": "depths",
+    "arc": null,
+    "prerequisites": [],
+    "discovery": {
+      "kind": "trail",
+      "text": "Un boîtier de soins demeure sur un appui abrité."
+    },
+    "premise": "Grath’han reconnaît un boîtier de soins sur un ancien appui. Tu le récupères et reviens entendre pourquoi elle en avait laissé un à cet endroit, sans transformer sa présence en annonce de mort.",
+    "giver": {
+      "name": "Grath’han",
+      "role": "Soigneuse",
+      "motive": "Elle pense aux chasseurs qui rentrent après les autres.",
+      "limitedKnowledge": "Elle connaît le boîtier, pas son dernier utilisateur."
+    },
+    "estimatedMinutes": [
+      20,
+      35
+    ],
+    "stages": [
+      {
+        "id": "s1",
+        "location": "upper",
+        "activity": "inspect",
+        "title": "Un boîtier dans la poussière",
+        "objective": "Examiner la place du boîtier au poste supérieur.",
+        "revelation": "Un boîtier de soins demeure sur un appui abrité.",
+        "commentary": "Quelqu’un voulait qu’on le trouve."
+      },
+      {
+        "id": "s2",
+        "location": "deep",
+        "activity": "observe",
+        "title": "L’abri du retour",
+        "objective": "Observer l’appui profond décrit par Grath’han.",
+        "revelation": "L’abri rejoint une voie de retour praticable.",
+        "commentary": "On peut rester ici sans barrer le passage."
+      },
+      {
+        "id": "s3",
+        "location": "deep",
+        "activity": "choose",
+        "title": "L’attention ancienne",
+        "objective": "Choisir le détail à rapporter avec le boîtier.",
+        "revelation": "Le poste garde plusieurs signes d’usage.",
+        "commentary": "Je vais lui demander avant de supposer le pire.",
+        "choices": [
+          {
+            "id": "a",
+            "label": "Lire les appuis",
+            "nextActivity": "inspect",
+            "nextObjective": "Examiner les appuis près du lieu de repos.",
+            "consequence": "Tu retiens l’usage possible du poste.",
+            "nextCommentary": "On pouvait y poser le dos.",
+            "flag": "thermal-caves-q16:a"
+          },
+          {
+            "id": "b",
+            "label": "Observer le retour",
+            "nextActivity": "observe",
+            "nextObjective": "Observer la voie qui quitte l’abri profond.",
+            "consequence": "Tu retiens la place du poste sur le trajet.",
+            "nextCommentary": "Le hall n’était plus si loin, mais pas encore là.",
+            "flag": "thermal-caves-q16:b"
+          }
+        ]
+      },
+      {
+        "id": "s4",
+        "location": "deep",
+        "activity": "inspect",
+        "title": "Ce que le poste gardait",
+        "objective": "Examiner les appuis près du lieu de repos.",
+        "revelation": "Le lieu pouvait accueillir un retour difficile.",
+        "commentary": "Elle connaissait cette fatigue-là."
+      },
+      {
+        "id": "s5",
+        "location": "upper",
+        "activity": "recover",
+        "title": "Le boîtier repris",
+        "objective": "Recueillir le boîtier libre au poste supérieur.",
+        "revelation": "L’objet revient avec toi au hall.",
+        "commentary": "Je le porterai autrement qu’une prise."
+      },
+      {
+        "id": "s6",
+        "location": "hall",
+        "activity": "return",
+        "title": "La voix au retour",
+        "objective": "Rejoindre Grath’han au hall et achever la conversation.",
+        "revelation": "Grath’han reçoit l’objet et explique son geste ancien.",
+        "commentary": "Je le porterai autrement qu’une prise.",
+        "dialogue": [
+          {
+            "speaker": "contact",
+            "text": "Il était encore à l’abri ?"
+          },
+          {
+            "speaker": "hunter",
+            "text": "Oui. Tu avais choisi sa place avec soin."
+          },
+          {
+            "speaker": "contact",
+            "text": "Je n’avais pas envie qu’un autre rentre comme j’étais rentrée."
+          },
+          {
+            "speaker": "hunter",
+            "text": "Tu pourras me raconter ce retour-là quand tu voudras."
+          }
+        ]
+      }
+    ],
+    "delayedConsequence": "Grath’han reçoit l’objet et explique son geste ancien.",
+    "failureRecovery": "Après mort ou secours, reprise à la dernière consignation lors d’un retour sûr ; les actes non consignés de la sortie sont perdus. Les rencontres non consignées devront être rejouées.",
+    "reward": {
+      "marks": 40,
+      "recognition": "Grath’han reçoit l’objet et explique son geste ancien."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Artisans de la Roche Chaude : un outil de soins peut raconter une attention plutôt qu’un trophée.",
+      "sourceIds": [
+        "lore-project",
+        "lore-phg",
+        "rpg-swtor-chapters",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Au hall, Grath’han se tourne vers le chasseur avant de répondre.",
+      "line": "Il était encore à l’abri ?",
+      "environmentalCue": "Un boîtier de soins demeure sur un appui abrité."
+    },
+    "actionProfile": "respite",
+    "contact": {
+      "name": "Grath’han",
+      "role": "Soigneuse",
+      "visualRole": "healer"
+    }
+  },
+  {
+    "id": "thermal-caves-q17",
+    "regionId": "thermal-caves",
+    "number": 17,
+    "title": "Ce que vaut le porteur",
+    "tier": "elite",
+    "arc": {
+      "id": "thermal-caves-arc-c",
+      "title": "Ce que vaut la lame",
+      "chapter": 3,
+      "total": 3
+    },
+    "prerequisites": [
+      "thermal-caves-q12"
+    ],
+    "discovery": {
+      "kind": "trail",
+      "text": "Des traces relient plusieurs replats chauds accessibles."
+    },
+    "premise": "Khor’rhek attend le récit d’une grande chasse sur les replats Élite. Tu y prends trois engagements avec l’équipement que tu possèdes, pour montrer ce que tu as appris à demander à toi-même.",
+    "giver": {
+      "name": "Khor’rhek",
+      "role": "Artisane",
+      "motive": "Elle veut reconnaître le porteur devenu capable de discuter ses propres choix.",
+      "limitedKnowledge": "Elle connaît tes récits précédents, pas cette chasse."
+    },
+    "estimatedMinutes": [
+      40,
+      70
+    ],
+    "stages": [
+      {
+        "id": "s1",
+        "location": "elite",
+        "activity": "observe",
+        "title": "Les replats des forges lointaines",
+        "objective": "Observer les traces depuis l’accès Élite.",
+        "revelation": "Des traces relient plusieurs replats chauds accessibles.",
+        "commentary": "Je n’ai plus envie de lui demander une promesse."
+      },
+      {
+        "id": "s2",
+        "location": "elite",
+        "activity": "hunt",
+        "title": "La première place",
+        "objective": "Abattre les deux Rampants des fumerolles sur le premier replat Élite.",
+        "revelation": "Les premières proies ont été vaincues.",
+        "commentary": "J’ai préparé mes pieds avant mes mains.",
+        "encounter": {
+          "role": "guard",
+          "count": 2
+        }
+      },
+      {
+        "id": "s3",
+        "location": "elite",
+        "activity": "inspect",
+        "title": "Le geste repris",
+        "objective": "Examiner l’espace qui rejoint le replat suivant.",
+        "revelation": "Le trajet continue autour d’un second groupe.",
+        "commentary": "Je sais ce que je veux éviter cette fois."
+      },
+      {
+        "id": "s4",
+        "location": "elite",
+        "activity": "choose",
+        "title": "Ce que j’accepte",
+        "objective": "Choisir le groupe du second replat.",
+        "revelation": "Les pistes se séparent devant le retrait.",
+        "commentary": "Le métal ne décidera toujours pas à ma place.",
+        "choices": [
+          {
+            "id": "a",
+            "label": "La paire du replat",
+            "nextActivity": "hunt",
+            "nextObjective": "Abattre les deux Rampants des fumerolles sur le second replat Élite.",
+            "consequence": "Tu choisis d’affronter cette paire pour poursuivre ta chasse.",
+            "nextCommentary": "Cette paire correspond à mon engagement.",
+            "flag": "thermal-caves-q17:a",
+            "nextEncounter": {
+              "role": "guard",
+              "count": 2
+            }
+          },
+          {
+            "id": "b",
+            "label": "Les trois du retrait",
+            "nextActivity": "hunt",
+            "nextObjective": "Abattre les trois Rampants des fumerolles dans le retrait du second replat Élite.",
+            "consequence": "Tu choisis d’affronter ce groupe de trois pour poursuivre ta chasse.",
+            "nextCommentary": "Je veux éprouver ce groupe sans me raconter de promesse.",
+            "flag": "thermal-caves-q17:b",
+            "nextEncounter": {
+              "role": "guard",
+              "count": 3
+            }
+          }
+        ]
+      },
+      {
+        "id": "s5",
+        "location": "elite",
+        "activity": "hunt",
+        "title": "L’engagement choisi",
+        "objective": "Abattre les deux Rampants des fumerolles sur le second replat Élite.",
+        "revelation": "Le groupe choisi est tombé sous tes coups.",
+        "commentary": "J’ai accepté cela en regardant vraiment.",
+        "encounter": {
+          "role": "guard",
+          "count": 2
+        }
+      },
+      {
+        "id": "s6",
+        "location": "elite",
+        "activity": "hunt",
+        "title": "Le dernier appui",
+        "objective": "Abattre le Rampant des fumerolles sur le dernier appui Élite du trajet.",
+        "revelation": "La dernière proie du retour est abattue.",
+        "commentary": "Je peux arrêter ici sans me sentir inachevé.",
+        "encounter": {
+          "role": "guard",
+          "count": 1
+        }
+      },
+      {
+        "id": "s7",
+        "location": "elite",
+        "activity": "recover",
+        "title": "Une marque de cette chasse",
+        "objective": "Recueillir l’éclat libre au dernier appui.",
+        "revelation": "L’éclat rejoint le récit de cette chasse.",
+        "commentary": "Elle me demandera d’abord comment je me suis placé."
+      },
+      {
+        "id": "s8",
+        "location": "hall",
+        "activity": "return",
+        "title": "La voix au retour",
+        "objective": "Rejoindre Khor’rhek au hall et achever la conversation.",
+        "revelation": "La série s’achève par une confiance réciproque entre l’artisane et le chasseur.",
+        "commentary": "Elle me demandera d’abord comment je me suis placé.",
+        "dialogue": [
+          {
+            "speaker": "contact",
+            "text": "Qu’attends-tu encore de ton arme ?"
+          },
+          {
+            "speaker": "hunter",
+            "text": "Qu’elle reste avec moi pendant que j’apprends."
+          },
+          {
+            "speaker": "contact",
+            "text": "Je peux entendre cette demande-là."
+          },
+          {
+            "speaker": "hunter",
+            "text": "Et je peux écouter ce que tu lui reprocheras."
+          }
+        ]
+      }
+    ],
+    "delayedConsequence": "La série s’achève par une confiance réciproque entre l’artisane et le chasseur.",
+    "failureRecovery": "Après mort ou secours, reprise à la dernière consignation lors d’un retour sûr ; les actes non consignés de la sortie sont perdus. Les rencontres non consignées devront être rejouées.",
+    "reward": {
+      "marks": 80,
+      "recognition": "La série s’achève par une confiance réciproque entre l’artisane et le chasseur."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Artisans de la Roche Chaude : la reconnaissance de l’artisane porte sur l’usage autant que sur la prise.",
+      "sourceIds": [
+        "lore-project",
+        "lore-phg",
+        "rpg-swtor-chapters",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Au hall, Khor’rhek se tourne vers le chasseur avant de répondre.",
+      "line": "Qu’attends-tu encore de ton arme ?",
+      "environmentalCue": "Des traces relient plusieurs replats chauds accessibles."
+    },
+    "actionProfile": "hunt",
+    "contact": {
+      "name": "Khor’rhek",
+      "role": "Artisane",
+      "visualRole": "artisan"
+    }
+  },
+  {
+    "id": "thermal-caves-q18",
+    "regionId": "thermal-caves",
+    "number": 18,
+    "title": "Le rire au bout de la fournaise",
+    "tier": "elite",
+    "arc": {
+      "id": "thermal-caves-arc-d",
+      "title": "Le rire de Kha’khar",
+      "chapter": 3,
+      "total": 3
+    },
+    "prerequisites": [
+      "thermal-caves-q13"
+    ],
+    "discovery": {
+      "kind": "trail",
+      "text": "Les pistes quittent les galeries de la première poursuite."
+    },
+    "premise": "La poursuite de Kha’khar atteint les replats Élite. Tu acceptes trois engagements pour donner une fin à votre échange de récits, puis revenir avec assez de recul pour rire de tes propres hésitations.",
+    "giver": {
+      "name": "Kha’khar",
+      "role": "Chasseuse",
+      "motive": "Elle veut partager une fierté qui n’exige pas de se prétendre invulnérable.",
+      "limitedKnowledge": "Elle connaît ta poursuite précédente, pas les mouvements de cette chasse."
+    },
+    "estimatedMinutes": [
+      40,
+      70
+    ],
+    "stages": [
+      {
+        "id": "s1",
+        "location": "elite",
+        "activity": "inspect",
+        "title": "La fin du vieux détour",
+        "objective": "Examiner les traces sur le premier replat Élite.",
+        "revelation": "Les pistes quittent les galeries de la première poursuite.",
+        "commentary": "Elle n’aura pas toutes les réponses avant moi."
+      },
+      {
+        "id": "s2",
+        "location": "elite",
+        "activity": "hunt",
+        "title": "Le premier rire attendra",
+        "objective": "Abattre le Rampant des fumerolles sur le premier replat Élite.",
+        "revelation": "La première proie est abattue.",
+        "commentary": "Je n’ai pas trouvé cela drôle du tout.",
+        "encounter": {
+          "role": "guard",
+          "count": 1
+        }
+      },
+      {
+        "id": "s3",
+        "location": "elite",
+        "activity": "hunt",
+        "title": "Les bêtes du grand appui",
+        "objective": "Abattre les deux Rampants des fumerolles sur le grand appui Élite.",
+        "revelation": "Le groupe du grand appui est vaincu.",
+        "commentary": "Je me souviendrai surtout de l’envie de reculer.",
+        "encounter": {
+          "role": "guard",
+          "count": 2
+        }
+      },
+      {
+        "id": "s4",
+        "location": "elite",
+        "activity": "choose",
+        "title": "La fin que je choisis",
+        "objective": "Choisir le dernier engagement de la poursuite.",
+        "revelation": "Une dernière piste s’écarte du grand appui.",
+        "commentary": "Je peux vouloir finir sans vouloir tout prendre.",
+        "choices": [
+          {
+            "id": "a",
+            "label": "La dernière proie",
+            "nextActivity": "hunt",
+            "nextObjective": "Abattre le Rampant des fumerolles sur le dernier replat Élite.",
+            "consequence": "Tu choisis d’affronter cette proie pour poursuivre ta chasse.",
+            "nextCommentary": "Je voulais finir ici.",
+            "flag": "thermal-caves-q18:a",
+            "nextEncounter": {
+              "role": "guard",
+              "count": 1
+            }
+          },
+          {
+            "id": "b",
+            "label": "La paire du détour",
+            "nextActivity": "hunt",
+            "nextObjective": "Abattre les deux Rampants des fumerolles dans le détour du dernier replat Élite.",
+            "consequence": "Tu choisis d’affronter cette paire pour poursuivre ta chasse.",
+            "nextCommentary": "Un détour de plus, parce que je le veux.",
+            "flag": "thermal-caves-q18:b",
+            "nextEncounter": {
+              "role": "guard",
+              "count": 2
+            }
+          }
+        ]
+      },
+      {
+        "id": "s5",
+        "location": "elite",
+        "activity": "hunt",
+        "title": "Le bout de la poursuite",
+        "objective": "Abattre le Rampant des fumerolles sur le dernier replat Élite.",
+        "revelation": "Les proies choisies sont vaincues.",
+        "commentary": "C’est fini. Le rire viendra peut-être en rentrant.",
+        "encounter": {
+          "role": "guard",
+          "count": 1
+        }
+      },
+      {
+        "id": "s6",
+        "location": "elite",
+        "activity": "recover",
+        "title": "Le petit éclat du grand récit",
+        "objective": "Recueillir l’éclat libre au bord du dernier replat.",
+        "revelation": "L’éclat accompagne une histoire plus grande que lui.",
+        "commentary": "Elle va se moquer de sa taille."
+      },
+      {
+        "id": "s7",
+        "location": "hall",
+        "activity": "return",
+        "title": "La voix au retour",
+        "objective": "Rejoindre Kha’khar au hall et achever la conversation.",
+        "revelation": "Kha’khar reconnaît un compagnon de récit qui garde sa propre voix.",
+        "commentary": "Elle va se moquer de sa taille.",
+        "dialogue": [
+          {
+            "speaker": "contact",
+            "text": "C’est tout ce que tu rapportes ?"
+          },
+          {
+            "speaker": "hunter",
+            "text": "L’éclat est petit. J’ai beaucoup à dire."
+          },
+          {
+            "speaker": "contact",
+            "text": "As-tu eu envie de courir ?"
+          },
+          {
+            "speaker": "hunter",
+            "text": "Oui. Je te raconterai exactement quand."
+          }
+        ]
+      }
+    ],
+    "delayedConsequence": "Kha’khar reconnaît un compagnon de récit qui garde sa propre voix.",
+    "failureRecovery": "Après mort ou secours, reprise à la dernière consignation lors d’un retour sûr ; les actes non consignés de la sortie sont perdus. Les rencontres non consignées devront être rejouées.",
+    "reward": {
+      "marks": 80,
+      "recognition": "Kha’khar reconnaît un compagnon de récit qui garde sa propre voix."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Artisans de la Roche Chaude : l’amusement peut accompagner une reconnaissance gagnée.",
+      "sourceIds": [
+        "lore-project",
+        "lore-phg",
+        "rpg-swtor-chapters",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Au hall, Kha’khar se tourne vers le chasseur avant de répondre.",
+      "line": "C’est tout ce que tu rapportes ?",
+      "environmentalCue": "Les pistes quittent les galeries de la première poursuite."
+    },
+    "actionProfile": "hunt",
+    "contact": {
+      "name": "Kha’khar",
+      "role": "Chasseuse",
+      "visualRole": "hunter"
+    }
+  },
+  {
+    "id": "thermal-caves-q19",
+    "regionId": "thermal-caves",
+    "number": 19,
+    "title": "Le feu derrière la garde",
+    "tier": "elite",
+    "arc": null,
+    "prerequisites": [],
+    "discovery": {
+      "kind": "trail",
+      "text": "Deux groupes occupent des appuis distincts du territoire Élite."
+    },
+    "premise": "Dhak’ur te propose les appuis Élite où les Rampants occupent toute la largeur du regard. Tu affrontes deux groupes et reviens parler du moment où la fierté menace de prendre la place de l’attention.",
+    "giver": {
+      "name": "Dhak’ur",
+      "role": "Chasseur de retour",
+      "motive": "Il veut reconnaître quelqu’un capable de ralentir sans se croire diminué.",
+      "limitedKnowledge": "Il connaît les appuis, pas tes réactions devant les proies."
+    },
+    "estimatedMinutes": [
+      40,
+      70
+    ],
+    "stages": [
+      {
+        "id": "s1",
+        "location": "elite",
+        "activity": "observe",
+        "title": "L’appui trop étroit du regard",
+        "objective": "Observer les traces depuis le point accessible.",
+        "revelation": "Des traces distinctes marquent deux appuis du territoire Élite.",
+        "commentary": "Je les regardais comme une seule masse."
+      },
+      {
+        "id": "s2",
+        "location": "elite",
+        "activity": "hunt",
+        "title": "La garde du premier appui",
+        "objective": "Abattre les deux Rampants des fumerolles sur le premier appui Élite.",
+        "revelation": "Les proies du premier appui sont vaincues.",
+        "commentary": "J’ai eu envie d’en finir d’un seul geste.",
+        "encounter": {
+          "role": "guard",
+          "count": 2
+        }
+      },
+      {
+        "id": "s3",
+        "location": "elite",
+        "activity": "choose",
+        "title": "Avant de recommencer",
+        "objective": "Choisir la préparation du second appui.",
+        "revelation": "Le second groupe reste indépendant du premier.",
+        "commentary": "Je ne vais pas confondre élan et attention.",
+        "choices": [
+          {
+            "id": "a",
+            "label": "Examiner le retrait",
+            "nextActivity": "inspect",
+            "nextObjective": "Examiner le retrait disponible autour du second appui.",
+            "consequence": "Tu privilégies ta place de reprise.",
+            "nextCommentary": "Je veux pouvoir revenir à cet appui.",
+            "flag": "thermal-caves-q19:a"
+          },
+          {
+            "id": "b",
+            "label": "Observer la piste",
+            "nextActivity": "observe",
+            "nextObjective": "Observer le second emplacement depuis le poste dégagé.",
+            "consequence": "Tu privilégies la lecture de l’adversaire.",
+            "nextCommentary": "Je garde tout le retrait dans mon regard.",
+            "flag": "thermal-caves-q19:b"
+          }
+        ]
+      },
+      {
+        "id": "s4",
+        "location": "elite",
+        "activity": "inspect",
+        "title": "La place du retour",
+        "objective": "Examiner le retrait disponible autour du second appui.",
+        "revelation": "Le prochain engagement peut être préparé depuis ce retrait.",
+        "commentary": "J’ai le droit de prendre ce temps."
+      },
+      {
+        "id": "s5",
+        "location": "elite",
+        "activity": "hunt",
+        "title": "La dernière garde",
+        "objective": "Abattre le Rampant des fumerolles sur le second appui Élite.",
+        "revelation": "La dernière proie est abattue.",
+        "commentary": "Cette fois, j’ai choisi quand m’engager.",
+        "encounter": {
+          "role": "guard",
+          "count": 1
+        }
+      },
+      {
+        "id": "s6",
+        "location": "hall",
+        "activity": "return",
+        "title": "La voix au retour",
+        "objective": "Rejoindre Dhak’ur au hall et achever la conversation.",
+        "revelation": "Dhak’ur reconnaît la décision personnelle derrière les prises.",
+        "commentary": "Cette fois, j’ai choisi quand m’engager.",
+        "dialogue": [
+          {
+            "speaker": "contact",
+            "text": "Tu as voulu montrer quelque chose à la montagne ?"
+          },
+          {
+            "speaker": "hunter",
+            "text": "J’ai surtout dû me retenir de montrer trop vite."
+          },
+          {
+            "speaker": "contact",
+            "text": "Voilà une réponse qui coûte parfois quelques cicatrices."
+          },
+          {
+            "speaker": "hunter",
+            "text": "Je préfère te la donner depuis ce hall."
+          }
+        ]
+      }
+    ],
+    "delayedConsequence": "Dhak’ur reconnaît la décision personnelle derrière les prises.",
+    "failureRecovery": "Après mort ou secours, reprise à la dernière consignation lors d’un retour sûr ; les actes non consignés de la sortie sont perdus. Les rencontres non consignées devront être rejouées.",
+    "reward": {
+      "marks": 85,
+      "recognition": "Dhak’ur reconnaît la décision personnelle derrière les prises."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Artisans de la Roche Chaude : la maîtrise peut se montrer dans le temps pris avant un engagement.",
+      "sourceIds": [
+        "lore-project",
+        "lore-phg",
+        "rpg-swtor-chapters",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Au hall, Dhak’ur se tourne vers le chasseur avant de répondre.",
+      "line": "Tu as voulu montrer quelque chose à la montagne ?",
+      "environmentalCue": "Deux groupes occupent des appuis distincts du territoire Élite."
+    },
+    "actionProfile": "hunt",
+    "contact": {
+      "name": "Dhak’ur",
+      "role": "Chasseur de retour",
+      "visualRole": "hunter"
+    }
+  },
+  {
+    "id": "thermal-caves-q20",
+    "regionId": "thermal-caves",
+    "number": 20,
+    "title": "La fournaise n’applaudit pas",
+    "tier": "elite",
+    "arc": null,
+    "prerequisites": [],
+    "discovery": {
+      "kind": "trail",
+      "text": "Les traces rejoignent plusieurs places occupées loin du hall."
+    },
+    "premise": "Thrak’khar te propose une chasse Élite à mener seul. Il attendra le récit des prises et de ce que tu t’es dit entre elles, sans inventer des témoins pour embellir ton retour.",
+    "giver": {
+      "name": "Thrak’khar",
+      "role": "Gardien des récits",
+      "motive": "Il veut entendre la personne derrière le récit de victoire.",
+      "limitedKnowledge": "Il ne verra rien des affrontements."
+    },
+    "estimatedMinutes": [
+      40,
+      70
+    ],
+    "stages": [
+      {
+        "id": "s1",
+        "location": "elite",
+        "activity": "inspect",
+        "title": "Personne au premier appui",
+        "objective": "Examiner les pistes qui quittent le repère Élite.",
+        "revelation": "Les traces rejoignent plusieurs places occupées loin du hall.",
+        "commentary": "Personne ne saura si je me parle tout haut."
+      },
+      {
+        "id": "s2",
+        "location": "elite",
+        "activity": "hunt",
+        "title": "La prise sans témoin",
+        "objective": "Abattre le Rampant des fumerolles sur le premier appui Élite.",
+        "revelation": "La première proie est vaincue.",
+        "commentary": "J’aurais presque attendu une réponse.",
+        "encounter": {
+          "role": "guard",
+          "count": 1
+        }
+      },
+      {
+        "id": "s3",
+        "location": "elite",
+        "activity": "observe",
+        "title": "Un moment à moi",
+        "objective": "Observer les traces du passage suivant depuis le retrait accessible.",
+        "revelation": "La poursuite continue au-delà de la première prise.",
+        "commentary": "La fournaise ne s’intéresse pas à ma victoire."
+      },
+      {
+        "id": "s4",
+        "location": "elite",
+        "activity": "choose",
+        "title": "Ce que je vais assumer",
+        "objective": "Choisir le groupe de la dernière confrontation.",
+        "revelation": "Les deux pistes proposées rejoignent des groupes distincts.",
+        "commentary": "Je vais devoir expliquer ce choix avec mes mots.",
+        "choices": [
+          {
+            "id": "a",
+            "label": "La paire du replat",
+            "nextActivity": "hunt",
+            "nextObjective": "Abattre les deux Rampants des fumerolles sur le replat Élite du retour.",
+            "consequence": "Tu choisis d’affronter cette paire pour poursuivre ta chasse.",
+            "nextCommentary": "Je m’en tiens à ceux que j’ai choisis.",
+            "flag": "thermal-caves-q20:a",
+            "nextEncounter": {
+              "role": "guard",
+              "count": 2
+            }
+          },
+          {
+            "id": "b",
+            "label": "Le groupe de trois",
+            "nextActivity": "hunt",
+            "nextObjective": "Abattre les trois Rampants des fumerolles dans le retrait du replat Élite.",
+            "consequence": "Tu choisis d’affronter ce groupe de trois pour poursuivre ta chasse.",
+            "nextCommentary": "Je choisis le risque en le regardant.",
+            "flag": "thermal-caves-q20:b",
+            "nextEncounter": {
+              "role": "guard",
+              "count": 3
+            }
+          }
+        ]
+      },
+      {
+        "id": "s5",
+        "location": "elite",
+        "activity": "hunt",
+        "title": "Le dernier engagement",
+        "objective": "Abattre les deux Rampants des fumerolles sur le replat Élite du retour.",
+        "revelation": "Le groupe choisi a été vaincu.",
+        "commentary": "J’ai ma réponse, même sans témoin.",
+        "encounter": {
+          "role": "guard",
+          "count": 2
+        }
+      },
+      {
+        "id": "s6",
+        "location": "elite",
+        "activity": "recover",
+        "title": "Un éclat dans la paume",
+        "objective": "Recueillir l’éclat libre au bord du replat.",
+        "revelation": "L’éclat accompagne la conversation au hall.",
+        "commentary": "Il sera moins bavard que moi."
+      },
+      {
+        "id": "s7",
+        "location": "hall",
+        "activity": "return",
+        "title": "La voix au retour",
+        "objective": "Rejoindre Thrak’khar au hall et achever la conversation.",
+        "revelation": "Thrak’khar conserve une chasse racontée avec une voix personnelle.",
+        "commentary": "Il sera moins bavard que moi.",
+        "dialogue": [
+          {
+            "speaker": "contact",
+            "text": "Qu’as-tu dit après la première prise ?"
+          },
+          {
+            "speaker": "hunter",
+            "text": "Quelque chose de très fier. Personne n’a répondu."
+          },
+          {
+            "speaker": "contact",
+            "text": "Tu peux le redire ici."
+          },
+          {
+            "speaker": "hunter",
+            "text": "Je vais d’abord te raconter pourquoi j’avais besoin de le dire."
+          }
+        ]
+      }
+    ],
+    "delayedConsequence": "Thrak’khar conserve une chasse racontée avec une voix personnelle.",
+    "failureRecovery": "Après mort ou secours, reprise à la dernière consignation lors d’un retour sûr ; les actes non consignés de la sortie sont perdus. Les rencontres non consignées devront être rejouées.",
+    "reward": {
+      "marks": 75,
+      "recognition": "Thrak’khar conserve une chasse racontée avec une voix personnelle."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Artisans de la Roche Chaude : un récit solitaire peut garder ses hésitations et sa fierté.",
+      "sourceIds": [
+        "lore-project",
+        "lore-phg",
+        "rpg-swtor-chapters",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Au hall, Thrak’khar se tourne vers le chasseur avant de répondre.",
+      "line": "Qu’as-tu dit après la première prise ?",
+      "environmentalCue": "Les traces rejoignent plusieurs places occupées loin du hall."
+    },
+    "actionProfile": "hunt",
+    "contact": {
+      "name": "Thrak’khar",
+      "role": "Gardien des récits",
+      "visualRole": "archivist"
+    }
+  }
+]

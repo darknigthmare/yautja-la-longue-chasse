@@ -1,0 +1,82 @@
+name: Film DLC codex source access
+
+on:
+  pull_request:
+    branches: [main, codex/bible-consolidation-20261203]
+    paths:
+      - 'scripts/prepare-archive-dlc-runtime.mjs'
+      - 'scripts/lib/archive-film-visuals-20261204.mjs'
+      - 'scripts/lib/avp-film-visuals-20261204.mjs'
+      - 'app/game/data/archiveDlcCatalogue.json'
+      - 'app/game/data/kokUrsaPortraitRecovery20261205.json'
+      - 'app/game/data/predator2018SourceRecovery20261205.json'
+      - 'dlc/predator-2-1990/v0.3.0/**'
+      - 'dlc/predator-2-1990/recovered-art-v0.2.0/**'
+      - 'dlc/killer-of-killers/v0.5.0/runtime/**'
+      - 'dlc/killer-of-killers/recovered-art-through-v0.4.0/**'
+      - 'dlc/the-predator-2018/web/**'
+      - 'public/game/dlc-recovery/kok-ursa-20261205/**'
+      - 'public/game/the-predator-2018/recovery-20261205/**'
+      - 'public/game/sprites/v5/film-plates/**'
+      - 'public/game/sprites/v44/user-hunters/12136078fe2a5ba66cf19f90f31b58423d3c0eb5b309f1b12c400fa188d2d66d.png'
+      - 'production/lost-assets-recovery-20261204/neca-original61-reconciliation.json'
+      - 'production/lost-assets-recovery-20261204/campaign-films/portrait-reuse.json'
+      - 'tests/archive-film-visuals-20261204.test.mjs'
+      - 'tests/archive-film-source-access-20261205.test.mjs'
+      - '.github/workflows/film-source-access-20261205.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: film-source-access-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Verify film codex candidates and preserve native sources
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Checkout the exact source head and the three reader inputs
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+          fetch-depth: 1
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/prepare-archive-dlc-runtime.mjs
+            /scripts/lib/archive-film-visuals-20261204.mjs
+            /scripts/lib/avp-film-visuals-20261204.mjs
+            /app/game/data/archiveDlcCatalogue.json
+            /app/game/data/kokUrsaPortraitRecovery20261205.json
+            /app/game/data/predator2018SourceRecovery20261205.json
+            /dlc/predator-2-1990/v0.3.0/
+            /dlc/predator-2-1990/recovered-art-v0.2.0/
+            /dlc/killer-of-killers/v0.5.0/runtime/
+            /dlc/killer-of-killers/recovered-art-through-v0.4.0/
+            /dlc/the-predator-2018/web/
+            /public/game/dlc-recovery/kok-ursa-20261205/
+            /public/game/the-predator-2018/recovery-20261205/
+            /public/game/sprites/v5/film-plates/manifest.json
+            /public/game/sprites/v5/film-plates/kok-oni.png
+            /public/game/sprites/v5/film-plates/kok-warlord.png
+            /public/game/sprites/v44/user-hunters/12136078fe2a5ba66cf19f90f31b58423d3c0eb5b309f1b12c400fa188d2d66d.png
+            /production/lost-assets-recovery-20261204/neca-original61-reconciliation.json
+            /production/lost-assets-recovery-20261204/campaign-films/portrait-reuse.json
+            /tests/archive-film-visuals-20261204.test.mjs
+            /tests/archive-film-source-access-20261205.test.mjs
+      - name: Node 24
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+      - name: Check reader preparation, candidate boundaries and native image bytes
+        run: >-
+          node --test --test-concurrency=1
+          tests/archive-film-visuals-20261204.test.mjs
+          tests/archive-film-source-access-20261205.test.mjs
+      - name: Reject modifications of tracked sources during verification
+        run: git diff --exit-code

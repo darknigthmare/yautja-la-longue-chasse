@@ -1,0 +1,43 @@
+{"scenario":"series03-bronze-engraved: complete preset, original reference and saved selection","status":"PASS"}
+{"scenario":"series03-bronze-engraved: every removable part and the combined underbody survive the real save writer","status":"PASS"}
+{"scenario":"series03-bronze-engraved: a foreign mask replaces only the mask and persists","status":"PASS"}
+{"scenario":"series03-bronze-engraved: six poses and two facings use the production DOM and Canvas parts","status":"PASS"}
+{"scenario":"user-series03-bronze-engraved-equipment-weapon-1: native weapon selection and loadout survive reload on series03-bronze-engraved","status":"PASS"}
+{"scenario":"user-series03-bronze-engraved-equipment-weapon-2: native weapon selection and loadout survive reload on series03-bronze-engraved","status":"PASS"}
+{"scenario":"user-series03-bronze-engraved-equipment-weapon-3: native weapon selection and loadout survive reload on series03-bronze-engraved","status":"PASS"}
+{"scenario":"series03-green-chitin-warrior: complete preset, original reference and saved selection","status":"PASS"}
+{"scenario":"series03-green-chitin-warrior: every removable part and the combined underbody survive the real save writer","status":"PASS"}
+{"scenario":"series03-green-chitin-warrior: a foreign mask replaces only the mask and persists","status":"PASS"}
+{"scenario":"series03-green-chitin-warrior: six poses and two facings use the production DOM and Canvas parts","status":"PASS"}
+{"scenario":"user-series03-green-chitin-warrior-equipment-weapon-1: native weapon selection and loadout survive reload on series03-green-chitin-warrior","status":"PASS"}
+{"scenario":"user-series03-green-chitin-warrior-equipment-weapon-2: native weapon selection and loadout survive reload on series03-green-chitin-warrior","status":"PASS"}
+{"scenario":"user-series03-green-chitin-warrior-equipment-weapon-3: native weapon selection and loadout survive reload on series03-green-chitin-warrior","status":"PASS"}
+{"scenario":"series03-phg-halfmask-jade-sash: complete preset, original reference and saved selection","status":"PASS"}
+{"scenario":"series03-phg-halfmask-jade-sash: every removable part and the combined underbody survive the real save writer","status":"PASS"}
+{"scenario":"series03-phg-halfmask-jade-sash: a foreign mask replaces only the mask and persists","status":"PASS"}
+{"scenario":"series03-phg-halfmask-jade-sash: six poses and two facings use the production DOM and Canvas parts","status":"PASS"}
+{"scenario":"user-series03-phg-halfmask-jade-sash-weapon-1: native weapon selection and loadout survive reload on series03-phg-halfmask-jade-sash","status":"PASS"}
+{"scenario":"user-series03-phg-halfmask-jade-sash-weapon-2: native weapon selection and loadout survive reload on series03-phg-halfmask-jade-sash","status":"PASS"}
+{"scenario":"series03-green-axe-warrior: complete preset, original reference and saved selection","status":"PASS"}
+locator.screenshot: ENOSPC: no space left on device, write
+    at capture (/workspace/scratch/301673352241/yautja/scripts/qa-user-hunter-variants-series03.mjs:99:49)
+    at /workspace/scratch/301673352241/yautja/scripts/qa-user-hunter-variants-series03.mjs:156:13
+    at async scenario (/workspace/scratch/301673352241/yautja/scripts/qa-user-hunter-variants-series03.mjs:103:9)
+    at async file:///workspace/scratch/301673352241/yautja/scripts/qa-user-hunter-variants-series03.mjs:140:5 {
+  errno: -28,
+  code: 'ENOSPC',
+  syscall: 'write'
+}
+node:fs:2482
+    return binding.writeFileUtf8(
+                   ^
+
+Error: ENOSPC: no space left on device, write
+    at writeFileSync (node:fs:2482:20)
+    at file:///workspace/scratch/301673352241/yautja/scripts/qa-user-hunter-variants-series03.mjs:304:3 {
+  errno: -28,
+  code: 'ENOSPC',
+  syscall: 'write'
+}
+
+Node.js v24.22.3

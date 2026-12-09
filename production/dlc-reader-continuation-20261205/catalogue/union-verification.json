@@ -1,0 +1,192 @@
+{
+  "schema": "yautja.reader-continuation.catalogue-union.v1",
+  "recordedAtUtc": "2026-12-05T07:05:09.868186+00:00",
+  "status": "PASS",
+  "reviewer": "producer_delta",
+  "parentCommit": "94ad9f3acb31019c7f137a23d1da52a05fb186c3",
+  "historicalCommit": "c452d231de2a7b9f6fc230d3723c43e55bad164e",
+  "scope": "Union of the concurrent PHG V182 archive and the Harrigan portrait gallery addition; exact conservation of full historical and parent catalogues, plus targeted native asset and SSR tests.",
+  "current": {
+    "assets": {
+      "count": 3169,
+      "sha256": "40c5e9c6617a059cdddaa9a846ab29509c8ae033d71523f608cf29aba1412adf"
+    },
+    "preferred": {
+      "count": 2785,
+      "sha256": "6682741830c529ba82c76c466eb2ab00a2277fa5b4e3b93e08b4fc8356d35e84"
+    },
+    "packs": {
+      "count": 80,
+      "sha256": "0d330953c5597288a85d984f27099af75b4ff0b007570d9e4787ee0b21807b5c"
+    },
+    "codex": {
+      "count": 3169,
+      "sha256": "a6a2dfb7dfabe60e4454cb9430dccd4ac6040304b08d079eb4ef2d96ee75c429"
+    }
+  },
+  "preservedBaselines": [
+    {
+      "commit": "c452d231de2a7b9f6fc230d3723c43e55bad164e",
+      "baselinePath": "production/dlc-v182-recovery-20261205/baseline.json",
+      "baselineFileSha256": "d28fb734a57c613f65bf3b13aa4fe84c9edc149c83fa137d25a7dd1a53ea8b6e",
+      "method": "Filter the current arrays on baseline IDs without sorting; compare full ordered object JSON hashes and counts.",
+      "groups": {
+        "assets": {
+          "count": 3158,
+          "sha256": "67aa6b15e212f5b8b04016051c0e3e96b554fe1ed8b0a9188a41a1859ee65470",
+          "preserved": true
+        },
+        "preferred": {
+          "count": 2784,
+          "sha256": "720d535d956621f0c4d790a084c67ef4400b816ab9322d50cb103c2d259d2dfd",
+          "preserved": true
+        },
+        "packs": {
+          "count": 78,
+          "sha256": "d4770b6bfb9db30da794ad95a7816b5f686659589f37300d4430733f193ad109",
+          "preserved": true
+        },
+        "codex": {
+          "count": 3158,
+          "sha256": "7536fa86332993b48ae6105559f3a03823ee5ff2ce8f5c4043a73e38bea07a8f",
+          "preserved": true
+        }
+      }
+    },
+    {
+      "commit": "94ad9f3acb31019c7f137a23d1da52a05fb186c3",
+      "baselinePath": "production/dlc-reader-continuation-20261205/catalogue/parent-baseline-94ad9f3.json",
+      "baselineFileSha256": "d8cfd60db87a254b0f945268b4054923910cade91b37346fc0ea06614e3bc1b5",
+      "method": "Filter the current arrays on baseline IDs without sorting; compare full ordered object JSON hashes and counts.",
+      "groups": {
+        "assets": {
+          "count": 3168,
+          "sha256": "0b3abe215bd4430182cda849a6cb20d3337140aec9706a4d1a1187f4d92971fd",
+          "preserved": true
+        },
+        "preferred": {
+          "count": 2784,
+          "sha256": "720d535d956621f0c4d790a084c67ef4400b816ab9322d50cb103c2d259d2dfd",
+          "preserved": true
+        },
+        "packs": {
+          "count": 79,
+          "sha256": "704b0f780fdcd4b6df73ac7cd54ee160967be2f57fda11e17b72857bdc06d42b",
+          "preserved": true
+        },
+        "codex": {
+          "count": 3168,
+          "sha256": "ed71f9c508946014ae7acd2cf20877479911f93c50163a141ed3dd4100543729",
+          "preserved": true
+        }
+      }
+    }
+  ],
+  "parentBaselineCapture": {
+    "path": "production/dlc-reader-continuation-20261205/catalogue/parent-baseline-94ad9f3.json",
+    "bytes": 229503,
+    "sha256": "d8cfd60db87a254b0f945268b4054923910cade91b37346fc0ea06614e3bc1b5",
+    "copiedWithoutModification": true,
+    "method": "Independent SSR load from exact Git source bytes of parent, before adding Harrigan; temporary root, real locked dependencies."
+  },
+  "ownLots": [
+    {
+      "packId": "phg-v182-archive-sources-20261205",
+      "assets": 10,
+      "preferred": 0
+    },
+    {
+      "packId": "predator2-harrigan-portrait-sources-20261205",
+      "assets": 1,
+      "preferred": 1
+    }
+  ],
+  "conservationPolicy": {
+    "positiveBaselineIdProjection": true,
+    "preservesArrayOrderWithoutSorting": true,
+    "comparesEntireObjects": true,
+    "allowsUnrelatedFuturePackAdditions": true,
+    "strictOwnPackSelection": true,
+    "globalUniqueAssetAndPackIds": true,
+    "strictOwnPackCodexMembership": true
+  },
+  "remoteCodex": {
+    "path": "app/game/systems/recentSpriteCodexV85.ts",
+    "unchangedFromParent": true,
+    "sha256": "1d195517321f59e076b434a43c75f1678fa95461375d9236b003384d7edbbe1f"
+  },
+  "historicalReceipts": "The two c452 baselines and prior Harrigan validation/logs retain their original scope; this new receipt records only the post-94ad union run.",
+  "tests": {
+    "command": "node --experimental-strip-types --test --test-concurrency=1 tests/phg-v182-gallery-recovery-20261205.test.mjs tests/harrigan-portrait-recovery-20261205.test.mjs",
+    "passed": 10,
+    "failed": 0,
+    "exitCode": 0,
+    "log": "production/dlc-reader-continuation-20261205/catalogue/tests-and-lint.txt",
+    "logSha256": "9ed4c0bdd6d03384315c23f37fed9c4f5b98aca5482f7d53d52885b04bdd98da"
+  },
+  "lint": {
+    "command": "node_modules/.bin/eslint app/game/systems/recentSpriteLibraryV85.ts app/game/RecentSpriteLibraryV85.tsx tests/phg-v182-gallery-recovery-20261205.test.mjs tests/harrigan-portrait-recovery-20261205.test.mjs --max-warnings 0",
+    "exitCode": 0
+  },
+  "diffCheck": {
+    "command": "git diff --check -- app/game/RecentSpriteLibraryV85.tsx app/game/systems/recentSpriteLibraryV85.ts tests/phg-v182-gallery-recovery-20261205.test.mjs tests/harrigan-portrait-recovery-20261205.test.mjs",
+    "exitCode": 0
+  },
+  "executionInputs": [
+    {
+      "path": "app/game/RecentSpriteLibraryV85.tsx",
+      "bytes": 24012,
+      "sha256": "f960e575385992359109a109204463aeffabffa37f2f75936845969378ab9a1e"
+    },
+    {
+      "path": "app/game/systems/recentSpriteLibraryV85.ts",
+      "bytes": 25838,
+      "sha256": "62a48599b391b6fa145d00783fd4813d26bcda1ed2131d8d205b464cb9f8a43b"
+    },
+    {
+      "path": "app/game/systems/recentSpriteCodexV85.ts",
+      "bytes": 4860,
+      "sha256": "1d195517321f59e076b434a43c75f1678fa95461375d9236b003384d7edbbe1f"
+    },
+    {
+      "path": "app/game/data/phgV182ArchiveRecovery20261205.json",
+      "bytes": 58313,
+      "sha256": "ddb5de9998d04bed67d0e6a5b12ccf272482bb685fde8d2f3487fdb9bc82f5df"
+    },
+    {
+      "path": "app/game/data/predator2HarriganPortraitRecovery20261205.json",
+      "bytes": 6479,
+      "sha256": "105c36071441c2a52ce2e6d382ec322e84127b4bce5818b136454ffc66835560"
+    },
+    {
+      "path": "tests/phg-v182-gallery-recovery-20261205.test.mjs",
+      "bytes": 8528,
+      "sha256": "0fd4cae5d0a41552c167aaf137c429c5abaf0db8051f5f77a8d54bbd12713c19"
+    },
+    {
+      "path": "tests/harrigan-portrait-recovery-20261205.test.mjs",
+      "bytes": 9656,
+      "sha256": "ca56035cd1a7b9d97b03fa7e184aaa9a513ff94c0fddfaf0ac1669dd20cd37f1"
+    },
+    {
+      "path": "production/harrigan-portrait-recovery-20261205/baseline.json",
+      "bytes": 1316,
+      "sha256": "b7b65b931c104c59b71fce8eaa42126e1c9e6352400aeaffc9c4921a0eb910ba"
+    },
+    {
+      "path": "production/dlc-v182-recovery-20261205/baseline.json",
+      "bytes": 221873,
+      "sha256": "d28fb734a57c613f65bf3b13aa4fe84c9edc149c83fa137d25a7dd1a53ea8b6e"
+    },
+    {
+      "path": "production/dlc-reader-continuation-20261205/catalogue/parent-baseline-94ad9f3.json",
+      "bytes": 229503,
+      "sha256": "d8cfd60db87a254b0f945268b4054923910cade91b37346fc0ea06614e3bc1b5"
+    }
+  ],
+  "browserVerification": "Separate reports owned by pending_art and root; not claimed by this receipt.",
+  "gameplayChanges": false,
+  "pixelTransformations": [],
+  "humanArtValidationGranted": false,
+  "gitStageCommitOrRefChangesByThisAgent": false
+}

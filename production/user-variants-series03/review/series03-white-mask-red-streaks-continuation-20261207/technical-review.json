@@ -1,0 +1,404 @@
+{
+  "schemaVersion": 1,
+  "id": "series03-white-mask-red-streaks",
+  "bodyParts": 15,
+  "gearParts": 14,
+  "weapons": 0,
+  "bodyReconstructionMaxRGBAError": 0,
+  "cataloguesModifiedByDelegation": false,
+  "assets": [
+    {
+      "path": "public/assets/user-variants/series03-white-mask-red-streaks/belt.png",
+      "size": [
+        231,
+        73
+      ],
+      "sha256": "d3b9cf1f689b81225fc819173d1e7171c7f5f252aff672fc5ea77be75d41493a",
+      "visiblePixels": 13899,
+      "transparentPixels": 2964,
+      "opaquePixels": 12888,
+      "residualRgbAtZeroAlpha": 0
+    },
+    {
+      "path": "public/assets/user-variants/series03-white-mask-red-streaks/body-source.png",
+      "size": [
+        392,
+        975
+      ],
+      "sha256": "b85639339b4e32110f72944725944eaa4e5edda94a29ee726b4e568ea5f1ef1a",
+      "visiblePixels": 161399,
+      "transparentPixels": 220801,
+      "opaquePixels": 153831,
+      "residualRgbAtZeroAlpha": 0
+    },
+    {
+      "path": "public/assets/user-variants/series03-white-mask-red-streaks/chest.png",
+      "size": [
+        211,
+        284
+      ],
+      "sha256": "19d338b082a1e1a647b8915620a78c989b63b053b4e055025fd5eebf60898dea",
+      "visiblePixels": 42790,
+      "transparentPixels": 17134,
+      "opaquePixels": 41488,
+      "residualRgbAtZeroAlpha": 0
+    },
+    {
+      "path": "public/assets/user-variants/series03-white-mask-red-streaks/dreads.png",
+      "size": [
+        199,
+        261
+      ],
+      "sha256": "4f14b8afcb7c13944e642f1ec644ed530c65ec9f4751e8aaf3ac391c7a0bc7ae",
+      "visiblePixels": 25808,
+      "transparentPixels": 26131,
+      "opaquePixels": 20487,
+      "residualRgbAtZeroAlpha": 0
+    },
+    {
+      "path": "public/assets/user-variants/series03-white-mask-red-streaks/equipped-source.png",
+      "size": [
+        402,
+        976
+      ],
+      "sha256": "b8c78e133200c3cf54dcb3d0fe2713df5e7b352d8935732dca3d28a47c65bf36",
+      "visiblePixels": 191177,
+      "transparentPixels": 201175,
+      "opaquePixels": 181819,
+      "residualRgbAtZeroAlpha": 0
+    },
+    {
+      "path": "public/assets/user-variants/series03-white-mask-red-streaks/foot-back.png",
+      "size": [
+        75,
+        89
+      ],
+      "sha256": "9355bd57a5f395b306e008486df28f4047855bf0159961a3585d5e5160338637",
+      "visiblePixels": 4488,
+      "transparentPixels": 2187,
+      "opaquePixels": 4204,
+      "residualRgbAtZeroAlpha": 0
+    },
+    {
+      "path": "public/assets/user-variants/series03-white-mask-red-streaks/foot-front.png",
+      "size": [
+        83,
+        88
+      ],
+      "sha256": "7a9698ad9417adb157e465652794382bef14fd96f6f871bcc5b2110fa691230c",
+      "visiblePixels": 4892,
+      "transparentPixels": 2412,
+      "opaquePixels": 4610,
+      "residualRgbAtZeroAlpha": 0
+    },
+    {
+      "path": "public/assets/user-variants/series03-white-mask-red-streaks/forearm-back.png",
+      "size": [
+        89,
+        175
+      ],
+      "sha256": "2107e70eaf2fc47ba4b37854d4e22295f3d90210a498054bc04ab5b9fe6de274",
+      "visiblePixels": 7195,
+      "transparentPixels": 8380,
+      "opaquePixels": 6744,
+      "residualRgbAtZeroAlpha": 0
+    },
+    {
+      "path": "public/assets/user-variants/series03-white-mask-red-streaks/forearm-front.png",
+      "size": [
+        93,
+        175
+      ],
+      "sha256": "6d02ec6b6a225234e34b3730c2ebc93ae0eb34a495068bcb364dc7ab287a4ec1",
+      "visiblePixels": 7154,
+      "transparentPixels": 9121,
+      "opaquePixels": 6715,
+      "residualRgbAtZeroAlpha": 0
+    },
+    {
+      "path": "public/assets/user-variants/series03-white-mask-red-streaks/full.png",
+      "size": [
+        1024,
+        1536
+      ],
+      "sha256": "4f4d761617da99378add5fd76ec5a586bfa8841f99bdecb6e3195c3ba0ca7626",
+      "visiblePixels": 389080,
+      "transparentPixels": 1183784,
+      "opaquePixels": 349675,
+      "residualRgbAtZeroAlpha": 0
+    },
+    {
+      "path": "public/assets/user-variants/series03-white-mask-red-streaks/gauntlet-back.png",
+      "size": [
+        107,
+        180
+      ],
+      "sha256": "defdee852e29b1b845e07ecc9800a3d3e528800ac83d737140d56e24071f5dc7",
+      "visiblePixels": 9751,
+      "transparentPixels": 9509,
+      "opaquePixels": 8631,
+      "residualRgbAtZeroAlpha": 2
+    },
+    {
+      "path": "public/assets/user-variants/series03-white-mask-red-streaks/gauntlet-front.png",
+      "size": [
+        108,
+        183
+      ],
+      "sha256": "9d609977e11ea0f2f8aefa495d377c77bd336a698282a311168cf081f4b451a9",
+      "visiblePixels": 9895,
+      "transparentPixels": 9869,
+      "opaquePixels": 8741,
+      "residualRgbAtZeroAlpha": 3
+    },
+    {
+      "path": "public/assets/user-variants/series03-white-mask-red-streaks/greave-back.png",
+      "size": [
+        112,
+        210
+      ],
+      "sha256": "6ec6aa69bd181d8f17dbde02ffc3a538a5fd3195e444bee11065a256d6c400e4",
+      "visiblePixels": 11423,
+      "transparentPixels": 12097,
+      "opaquePixels": 10077,
+      "residualRgbAtZeroAlpha": 21
+    },
+    {
+      "path": "public/assets/user-variants/series03-white-mask-red-streaks/greave-front.png",
+      "size": [
+        112,
+        210
+      ],
+      "sha256": "b985b0bb890d6d73a2ed68fdcb4b105324fe65705acb1de380e22cd325588f11",
+      "visiblePixels": 11581,
+      "transparentPixels": 11939,
+      "opaquePixels": 10334,
+      "residualRgbAtZeroAlpha": 6
+    },
+    {
+      "path": "public/assets/user-variants/series03-white-mask-red-streaks/hand-back.png",
+      "size": [
+        57,
+        117
+      ],
+      "sha256": "a313d70a1eecb9ba068410196123240ec5af4e4c153886dc61ffe02352ce4232",
+      "visiblePixels": 3917,
+      "transparentPixels": 2752,
+      "opaquePixels": 3428,
+      "residualRgbAtZeroAlpha": 0
+    },
+    {
+      "path": "public/assets/user-variants/series03-white-mask-red-streaks/hand-front.png",
+      "size": [
+        56,
+        117
+      ],
+      "sha256": "86478d2026e01e0a056965d90129a15ff14ce4b85b494a2eee778b1840beca88",
+      "visiblePixels": 3884,
+      "transparentPixels": 2668,
+      "opaquePixels": 3332,
+      "residualRgbAtZeroAlpha": 0
+    },
+    {
+      "path": "public/assets/user-variants/series03-white-mask-red-streaks/head.png",
+      "size": [
+        169,
+        215
+      ],
+      "sha256": "2289a498194810626932c2347d8ef7b36680d52ac6ebc5383563305b421744aa",
+      "visiblePixels": 18478,
+      "transparentPixels": 17857,
+      "opaquePixels": 17439,
+      "residualRgbAtZeroAlpha": 0
+    },
+    {
+      "path": "public/assets/user-variants/series03-white-mask-red-streaks/knee-back.png",
+      "size": [
+        59,
+        75
+      ],
+      "sha256": "9a01638f4b7b67c1d0b666cead9cc7ae97e93dfccb19330d3996f57a9f30bfec",
+      "visiblePixels": 3287,
+      "transparentPixels": 1138,
+      "opaquePixels": 3287,
+      "residualRgbAtZeroAlpha": 0
+    },
+    {
+      "path": "public/assets/user-variants/series03-white-mask-red-streaks/knee-front.png",
+      "size": [
+        63,
+        76
+      ],
+      "sha256": "ec080b5fe066952ff03118654d64f00531feab17062e825f77b35a0e16eeae48",
+      "visiblePixels": 3484,
+      "transparentPixels": 1304,
+      "opaquePixels": 3450,
+      "residualRgbAtZeroAlpha": 0
+    },
+    {
+      "path": "public/assets/user-variants/series03-white-mask-red-streaks/mask.png",
+      "size": [
+        173,
+        199
+      ],
+      "sha256": "d71fcf74951b7ce7b1e7fef75e20877f6514a1719affefd6e64e284fb6c341fe",
+      "visiblePixels": 22936,
+      "transparentPixels": 11491,
+      "opaquePixels": 21898,
+      "residualRgbAtZeroAlpha": 0
+    },
+    {
+      "path": "public/assets/user-variants/series03-white-mask-red-streaks/pelvis.png",
+      "size": [
+        202,
+        224
+      ],
+      "sha256": "12affafdf3bd02e794c072011073468479ea3d4e4680f6ec6b2816830d9be623",
+      "visiblePixels": 20574,
+      "transparentPixels": 24674,
+      "opaquePixels": 20057,
+      "residualRgbAtZeroAlpha": 0
+    },
+    {
+      "path": "public/assets/user-variants/series03-white-mask-red-streaks/shin-back.png",
+      "size": [
+        89,
+        277
+      ],
+      "sha256": "1ff2ba970aa04488a0c577c2099e6070352167fa892ac6f3fcae99d50cd35541",
+      "visiblePixels": 13976,
+      "transparentPixels": 10677,
+      "opaquePixels": 13252,
+      "residualRgbAtZeroAlpha": 0
+    },
+    {
+      "path": "public/assets/user-variants/series03-white-mask-red-streaks/shin-front.png",
+      "size": [
+        91,
+        277
+      ],
+      "sha256": "9c4ad131062db24943edc1159bc052f7752ce454497b17468b94b2a39aa31715",
+      "visiblePixels": 14321,
+      "transparentPixels": 10886,
+      "opaquePixels": 13640,
+      "residualRgbAtZeroAlpha": 0
+    },
+    {
+      "path": "public/assets/user-variants/series03-white-mask-red-streaks/shoulder-back.png",
+      "size": [
+        157,
+        175
+      ],
+      "sha256": "13babb0e0b8b388bad45df3513ebec54bb2d3dd6eccefb1e56a61309b2546e1c",
+      "visiblePixels": 14206,
+      "transparentPixels": 13269,
+      "opaquePixels": 13178,
+      "residualRgbAtZeroAlpha": 0
+    },
+    {
+      "path": "public/assets/user-variants/series03-white-mask-red-streaks/shoulder-front.png",
+      "size": [
+        157,
+        173
+      ],
+      "sha256": "db70902a4ebf30075650a0e86cd026fcfb14d4a2a0b4441dc21789087bac9893",
+      "visiblePixels": 14236,
+      "transparentPixels": 12925,
+      "opaquePixels": 13170,
+      "residualRgbAtZeroAlpha": 0
+    },
+    {
+      "path": "public/assets/user-variants/series03-white-mask-red-streaks/thigh-armor-back.png",
+      "size": [
+        117,
+        177
+      ],
+      "sha256": "813053f0ce7bba6d635cb261496043a24b7d19c1104887549bb2ac1bac99105d",
+      "visiblePixels": 12072,
+      "transparentPixels": 8637,
+      "opaquePixels": 11060,
+      "residualRgbAtZeroAlpha": 8
+    },
+    {
+      "path": "public/assets/user-variants/series03-white-mask-red-streaks/thigh-armor-front.png",
+      "size": [
+        116,
+        178
+      ],
+      "sha256": "7276606262fde39f125c9cc1be2c56a3bd4acb119b9b3fd1aabe4fac62f8fafb",
+      "visiblePixels": 12033,
+      "transparentPixels": 8615,
+      "opaquePixels": 11011,
+      "residualRgbAtZeroAlpha": 5
+    },
+    {
+      "path": "public/assets/user-variants/series03-white-mask-red-streaks/thigh-back.png",
+      "size": [
+        77,
+        263
+      ],
+      "sha256": "b4f1b39e7b2b1ac5f38718637a114f39b3064b0815bf0b36adef1ee82a51d9fc",
+      "visiblePixels": 16628,
+      "transparentPixels": 3623,
+      "opaquePixels": 16159,
+      "residualRgbAtZeroAlpha": 0
+    },
+    {
+      "path": "public/assets/user-variants/series03-white-mask-red-streaks/thigh-front.png",
+      "size": [
+        77,
+        263
+      ],
+      "sha256": "0a966bf3aecdc86ddc330570c27d8b3a2af3f05ecda7dd27f678c33d36f26ad7",
+      "visiblePixels": 16753,
+      "transparentPixels": 3498,
+      "opaquePixels": 16350,
+      "residualRgbAtZeroAlpha": 0
+    },
+    {
+      "path": "public/assets/user-variants/series03-white-mask-red-streaks/torso.png",
+      "size": [
+        231,
+        324
+      ],
+      "sha256": "abafefbb662fa1dcbfd0d3e4a309e089def7795386d2a49b0d255a54e0a00118",
+      "visiblePixels": 45402,
+      "transparentPixels": 29442,
+      "opaquePixels": 44764,
+      "residualRgbAtZeroAlpha": 0
+    },
+    {
+      "path": "public/assets/user-variants/series03-white-mask-red-streaks/upper-arm-back.png",
+      "size": [
+        98,
+        196
+      ],
+      "sha256": "0f5bcb8b6af2f031c8ae0086f1a1e5a4ab4842bcf0e33d17ac4df357aae0a978",
+      "visiblePixels": 9038,
+      "transparentPixels": 10170,
+      "opaquePixels": 8716,
+      "residualRgbAtZeroAlpha": 0
+    },
+    {
+      "path": "public/assets/user-variants/series03-white-mask-red-streaks/upper-arm-front.png",
+      "size": [
+        95,
+        195
+      ],
+      "sha256": "4a75fa1c93b942b737beabc35f0df59eb8653d5e0ff1d8949bec807d2923d496",
+      "visiblePixels": 8029,
+      "transparentPixels": 10496,
+      "opaquePixels": 7751,
+      "residualRgbAtZeroAlpha": 0
+    }
+  ],
+  "artStatus": "generated-unvalidated",
+  "canonicalFidelity": "not-certified-1-to-1",
+  "visualReview": {
+    "background": "transparent after technical alpha normalization",
+    "faceCover": "mask covers reconstructed mandibles in static assembled view",
+    "kneeShells": "native crops of opaque armor, reviewed without external body pixels",
+    "clothing": "opaque undersuit and boots remain permanent",
+    "runtimeArticulation": "not tested in this delegation"
+  }
+}

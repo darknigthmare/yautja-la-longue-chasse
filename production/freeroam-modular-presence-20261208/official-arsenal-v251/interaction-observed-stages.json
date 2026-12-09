@@ -1,0 +1,40 @@
+{
+  "status": "PARTIAL_OBSERVED",
+  "evidenceType": "Recorded observations from preceding live test runs; the script then overwrote its single last-run JSON. This is not a recreated full-pass report.",
+  "plannedScenarios": 8,
+  "highestObservedSuccessfulStagesInOneRun": 7,
+  "observedSuccessfulStages": [
+    "43 exact source references, 44 explicit choices and 45 source-matched main/paired images loaded",
+    "axe/flail selection changed the actual equipped rig in draft; cancel restored the saved model",
+    "workshop confirmation survived durable save/reload without changing body, colors, inventory or loadout",
+    "different-family selection remained cosmetic and did not silently equip that family",
+    "folded source previews retained the exact image and selected the shared model without forcing its pose",
+    "unmounted sheath reference remained unavailable and six V250 body-part links remained intact",
+    "Emissary #2 cosmetic draft/cancel/save/reload passed without silently equipping rifle"
+  ],
+  "notCompletedInCumulativeRun": "normal arsenal equips #2, left/right screenshots, then old #1 preview/cancel/confirm/reload",
+  "observedInterruptions": [
+    {
+      "completedStages": 7,
+      "stage": "opening normal arsenal",
+      "error": "Page crashed"
+    },
+    {
+      "completedStages": 6,
+      "stage": "Emissary #2 save/reload",
+      "error": "Page crashed"
+    },
+    {
+      "completedStages": 0,
+      "stage": "initial page.goto after introducing two-process isolation",
+      "error": "Page crashed",
+      "actualProcesses": 1,
+      "plannedProcesses": 2
+    }
+  ],
+  "completeBrowserPass": false,
+  "lastAttemptReport": "interaction-report.json",
+  "targetedResumeCommand": "CHROMIUM_PATH=/tmp/chromium node scripts/qa-official-arsenal-v251.mjs --emissary-only",
+  "separateTargetedResumeReport": "emissary-interaction-report.json",
+  "limits": "The complete gallery recipe forces eager source-image decoding despite production lazy/async settings. The crashes establish a validation limit, not a diagnosed general performance defect. The 63 production-function/pipeline/workshop tests passed separately; native-mask/motif browser suite passed all 5 scenarios."
+}

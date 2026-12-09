@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "sourceId": "CLAN-WAR-OUTER-REALTIME-V115",
+  "kindByFocus": { "recon": "stealth", "intercept": "raid", "escort": "escort" },
+  "defeatWoundedTeams": 1,
+  "text": {
+    "launch": "Mener la sortie en personne",
+    "detail": "Le chasseur prend la tête du détachement sur le terrain ; le délai de transmission s'arrête et ce mandat ne sera pas résolu à distance.",
+    "summary": {
+      "victory": "Sortie menée en personne : {focus} accompli, aucun territoire annexé.",
+      "defeat": "Sortie menée en personne : {focus} repoussé, un blessé est conservé dans l'exercice.",
+      "retreat": "Sortie menée en personne : repli ordonné, aucun renseignement ni gain d'XP."
+    },
+    "focus": { "recon": "rapport de piste", "intercept": "interception des relais", "escort": "itinéraire d'escorte" },
+    "log": {
+      "led": "Mandat délégué repris en personne à {now} ms (échéance prévue à {dueAt} ms) : délai arrêté.",
+      "leftBehind": "Escouades laissées sur le terrain : {count}."
+    }
+  }
+}

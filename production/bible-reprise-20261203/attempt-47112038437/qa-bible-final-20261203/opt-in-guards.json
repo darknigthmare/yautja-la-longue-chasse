@@ -1,0 +1,14 @@
+{
+  "sourceCommit": "ab8843a277942df7fcc34bc1365ce30d2b8a0f23",
+  "status": "PASS",
+  "entries": [
+    {
+      "label": "no-opt-in",
+      "status": 404
+    },
+    {
+      "label": "vercel-rejected",
+      "status": 404
+    }
+  ]
+}

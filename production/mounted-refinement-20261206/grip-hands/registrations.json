@@ -1,0 +1,34 @@
+{
+  "classic": [
+    {"wrist": [384, 420], "contact": [451, 561], "visibleHeight": 30},
+    {"wrist": [384, 420], "contact": [360, 550], "visibleHeight": 30}
+  ],
+  "elder": [
+    {"wrist": [380, 410], "contact": [447, 539], "visibleHeight": 30},
+    {"wrist": [379, 410], "contact": [350, 543], "visibleHeight": 30}
+  ],
+  "super": [
+    {"wrist": [387, 380], "contact": [490, 546], "visibleHeight": 35},
+    {"wrist": [381, 380], "contact": [352, 545], "visibleHeight": 35}
+  ],
+  "feral": [
+    {"wrist": [370, 400], "contact": [455, 548], "visibleHeight": 30},
+    {"wrist": [397, 400], "contact": [350, 535], "visibleHeight": 30}
+  ],
+  "huntress": [
+    {"wrist": [387, 400], "contact": [460, 540], "visibleHeight": 28},
+    {"wrist": [370, 400], "contact": [350, 540], "visibleHeight": 28}
+  ],
+  "young": [
+    {"wrist": [366, 380], "contact": [449, 520], "visibleHeight": 28},
+    {"wrist": [400, 380], "contact": [350, 530], "visibleHeight": 28}
+  ],
+  "series02-rhino-rider": [
+    {"wrist": [385, 400], "contact": [468, 590], "visibleHeight": 31},
+    {"wrist": [386, 400], "contact": [345, 590], "visibleHeight": 31}
+  ],
+  "series02-biomech-rider": [
+    {"wrist": [384, 365], "contact": [490, 570], "visibleHeight": 30},
+    {"wrist": [392, 365], "contact": [350, 590], "visibleHeight": 30}
+  ]
+}

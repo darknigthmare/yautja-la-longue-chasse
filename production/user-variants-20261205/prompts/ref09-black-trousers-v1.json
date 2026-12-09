@@ -1,0 +1,13 @@
+{
+  "tool": "image_gen.imagegen",
+  "date": "2026-12-05",
+  "artStatus": "generated-unvalidated",
+  "purpose": "Missing independent black trousers from the supplied four-view costume reference",
+  "prompt": "Create a single transparent-background game equipment sprite: the BLACK FITTED TROUSERS worn by this particular Yautja in the upper-right and lower-right panels of reference image 1. Image 1 is the exact costume reference. Image 2 is the existing game body: match its front-facing anatomical proportions and leg spread exactly. Image 3 is the game's finished equipment art, use its crisp painted 2D UHD sprite style and lighting. Output ONLY the empty trousers, front view, shaped as if worn on image 2 with spread legs, from low waist to ankle cuffs. No body, no skin, no feet, no hands, no mannequin, no armor plates, no shin guards, no holsters, no belt, no loincloth; those are already separate layers. Slim dark charcoal black leather/fabric, understated horizontal knee ribbing and seams seen in reference 1; faithful utilitarian Yautja costume, not human jeans or sweatpants. Keep two visible distinct legs and an open transparent gap between the legs. Fully opaque fabric with subtle cool highlights and dark folds, only outside silhouette transparent. Entire trousers visible, generous transparent border, no ground shadow, no text. Need this as the missing separable clothing layer for the game.",
+  "references": [
+    "source/9a668a42cfe17adc4e10698280768ce7.webp",
+    "public/assets/user-variants/ref09-black-harness-hunter/body-source.png",
+    "public/assets/user-variants/ref09-black-harness-hunter/full.png"
+  ],
+  "output": "generated/ref09-black-trousers-v1.png"
+}

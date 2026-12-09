@@ -1,0 +1,212 @@
+{
+  "createdAt": "2026-12-07",
+  "project": "Yautja — La Longue Chasse",
+  "version": "0.4.0-candidate.7",
+  "referenceGallery": "https://www.avpgalaxy.net/predator-movies/predator/gallery/blu-ray-captures/",
+  "scope": "Anna carrying vines and Dutch final-duel poses",
+  "contactInspectedFrames": [
+    591,
+    595,
+    600,
+    601,
+    602,
+    603,
+    604,
+    605,
+    606,
+    607,
+    608,
+    609,
+    610,
+    611,
+    612,
+    613,
+    614,
+    615,
+    616,
+    617,
+    618,
+    619,
+    620,
+    621,
+    622,
+    623,
+    624,
+    625,
+    630,
+    631,
+    632,
+    633,
+    634,
+    637
+  ],
+  "fullSizeInspectedFrames": [
+    395,
+    398,
+    399,
+    400,
+    595,
+    602,
+    610,
+    632
+  ],
+  "nativeAssetCount": 4,
+  "generatedArticulatedCycles": 0,
+  "humanValidated": false,
+  "canonical1to1Validated": false,
+  "assets": [
+    {
+      "id": "anna-gathered-vines",
+      "file": "assets/anna-gathered-vines.png",
+      "provenance": "art-source/anna-gathered-vines.json",
+      "sha256": "a599ddd41a757b8ccb4d83398f8830c65c0b57401570693d7fa149352c913b71",
+      "references": [
+        {
+          "role": "film-screencap",
+          "filename": "predator1-bluray-399.jpg",
+          "sha256": "9642df9e709bbda627bcbf917bd89866b2a64669308e5ef98e78491eb27057d4",
+          "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-399.jpg"
+        },
+        {
+          "role": "existing-game-style",
+          "filename": "anna.png",
+          "sha256": "f7f81df946c039e26d4a54fbd8b7d46197f2ea4276757dc3754118ad37154f33",
+          "file": "assets/anna.png"
+        }
+      ],
+      "limitations": [
+        "La capture399 montre le geste et la gerbe de lianes ; les pieds sont hors cadre, reconstitués à partir du sprite Anna existant. La gerbe générée reste plus régulière que les lianes photographiées. Pose statique, aucune attache de piège modélisée."
+      ]
+    },
+    {
+      "id": "dutch-duel-wet",
+      "file": "assets/dutch-duel-wet.png",
+      "provenance": "art-source/dutch-duel-wet.json",
+      "sha256": "c05828fe8c9f362cceb4f6d532e09192fb83f7f5d8a30ce4de52b63a1e793909",
+      "references": [
+        {
+          "role": "film-screencap",
+          "filename": "predator1-bluray-595.jpg",
+          "sha256": "5b5fe0fb2acb9e3b21d5de1b4bcc6b2c7a06ca6c570af4f0b788b29dd0dbfab8",
+          "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-595.jpg"
+        },
+        {
+          "role": "film-screencap",
+          "filename": "predator1-bluray-610.jpg",
+          "sha256": "22e95ff3a808552371c487074cfe9139db3aeca2127786dd01ad60268a7c2769",
+          "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-610.jpg"
+        },
+        {
+          "role": "existing-game-style",
+          "filename": "dutch-extraction.png",
+          "sha256": "5f6a81b780e117f2221cb1b72581a2dc437dfff0978e6a0906f69110ce8d360f",
+          "file": "assets/dutch-extraction.png"
+        }
+      ],
+      "limitations": [
+        "Les plans595/610 établissent le visage et le torse lavé, pas cette garde debout complète. La garde et les parties cachées sont une reconstruction de jeu, les détails de pantalon/bottes reprennent le sprite existant. La boue générée reste plus abondante que sur le torse du plan610. Une pose statique, pas une animation de combat."
+      ]
+    },
+    {
+      "id": "dutch-root-crawl",
+      "file": "assets/dutch-root-crawl.png",
+      "provenance": "art-source/dutch-root-crawl.json",
+      "sha256": "33af3137f5cd9546be2c3d2e1bc44a16815cc32c0dc7c09f9770d9a8916158c5",
+      "references": [
+        {
+          "role": "film-screencap",
+          "filename": "predator1-bluray-602.jpg",
+          "sha256": "86e42248a29b2f91a3c52d5655556aa23e0d3027404fba1d89a5bfa93e30ab5a",
+          "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-602.jpg"
+        },
+        {
+          "role": "film-screencap",
+          "filename": "predator1-bluray-610.jpg",
+          "sha256": "22e95ff3a808552371c487074cfe9139db3aeca2127786dd01ad60268a7c2769",
+          "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-610.jpg"
+        },
+        {
+          "role": "film-screencap",
+          "filename": "predator1-bluray-595.jpg",
+          "sha256": "5b5fe0fb2acb9e3b21d5de1b4bcc6b2c7a06ca6c570af4f0b788b29dd0dbfab8",
+          "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-595.jpg"
+        },
+        {
+          "role": "existing-game-style",
+          "filename": "dutch-extraction.png",
+          "sha256": "5f6a81b780e117f2221cb1b72581a2dc437dfff0978e6a0906f69110ce8d360f",
+          "file": "assets/dutch-extraction.png"
+        }
+      ],
+      "limitations": [
+        "Le plan602 montre une posture basse partiellement masquée et610 le torse près des racines. Les membres cachés et leur articulation sont reconstruits ; cette pose de ramper complète ne constitue pas une copie exacte d’un photogramme. Elle est réservée à la zone du refuge et reste statique."
+      ]
+    },
+    {
+      "id": "dutch-final-run",
+      "file": "assets/dutch-final-run.png",
+      "provenance": "art-source/dutch-final-run.json",
+      "sha256": "25e9576ad3c1a17674d1854d6ae3cac9395f3f47fb3bac25421f5883890e6619",
+      "references": [
+        {
+          "role": "film-screencap",
+          "filename": "predator1-bluray-632.jpg",
+          "sha256": "ac6bcb15da049417ea206cdb41da1d43b485c22fd5ed285e69121ccdcb920cd1",
+          "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-632.jpg"
+        },
+        {
+          "role": "film-screencap",
+          "filename": "predator1-bluray-610.jpg",
+          "sha256": "22e95ff3a808552371c487074cfe9139db3aeca2127786dd01ad60268a7c2769",
+          "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-610.jpg"
+        },
+        {
+          "role": "film-screencap",
+          "filename": "predator1-bluray-595.jpg",
+          "sha256": "5b5fe0fb2acb9e3b21d5de1b4bcc6b2c7a06ca6c570af4f0b788b29dd0dbfab8",
+          "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-595.jpg"
+        },
+        {
+          "role": "existing-game-style",
+          "filename": "dutch-extraction.png",
+          "sha256": "5f6a81b780e117f2221cb1b72581a2dc437dfff0978e6a0906f69110ce8d360f",
+          "file": "assets/dutch-extraction.png"
+        }
+      ],
+      "limitations": [
+        "Le plan632 établit la silhouette de fuite, mais il est sombre et une partie des jambes est masquée. Visage, costume et foulée complète sont reconstruits avec595/610 et le sprite existant. Une pose statique de course, pas un cycle animé."
+      ]
+    }
+  ],
+  "decisions": [
+    {
+      "reference": 395,
+      "decision": "La Claymore visible n’est pas régénérée ; le refus historique demeure."
+    },
+    {
+      "references": [
+        398,
+        400
+      ],
+      "decision": "Ces captures ne prouvent pas à elles seules la géométrie complète du déclencheur et des pieux. Aucun ajout inventé de mécanisme."
+    },
+    {
+      "reference": 399,
+      "decision": "Pose Anna réservée aux deux préparatifs de jour H09:1–2 ; absente du bivouac nocturne0."
+    },
+    {
+      "references": [
+        595,
+        602,
+        610,
+        632
+      ],
+      "decision": "La pose d’extraction n’est plus utilisée pendant la garde du duel ; nouvelles poses statiques de garde, ramper au sol sous le refuge et course en mouvement."
+    }
+  ],
+  "runtimeLimits": [
+    "H15:0 conserve les attaques génériques existantes ; les gestes arc/lance ne sont pas livrés.",
+    "P12 conserve Dutch à sa position de cible ; aucun déplacement artificiel ne le transporte sous le refuge.",
+    "Les parties hors cadre, les appuis et les trois postures complètes de Dutch sont reconstruits."
+  ]
+}

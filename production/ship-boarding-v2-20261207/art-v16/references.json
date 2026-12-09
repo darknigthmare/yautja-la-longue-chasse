@@ -1,0 +1,191 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "1b221962caa98157764ec91f8ea2d58dbb36d756",
+  "references": [
+    {
+      "file": "public/game/ship-interior/v23/navigation-console.webp",
+      "sourceCommit": "1b221962caa98157764ec91f8ea2d58dbb36d756",
+      "sourceGitBlob": "8be8f94e5373421bb41db6c9f28f479ce932423a",
+      "sha256": "863ffedfa629e0e9e90538469a858d46fe20249a01a5bce51da7b6ea910ad1af",
+      "bytes": 1326022,
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGBA",
+      "alphaThreshold": 8,
+      "alphaBounds": [
+        40,
+        131,
+        1496,
+        932
+      ],
+      "visuallyInspected": true,
+      "humanArtValidation": false,
+      "note": "Style reference for both new mechanisms: dark weathered metal, bronze armored edges, cyan strip, amber controls."
+    },
+    {
+      "file": "public/game/ship-interior/v21/wall-machinery.webp",
+      "sourceCommit": "1b221962caa98157764ec91f8ea2d58dbb36d756",
+      "sourceGitBlob": "72b72c65236239504d12ef5bdd546797ce74dedd",
+      "sha256": "3cd834ad4097567f202f8610253531e8162669447691e30c459b61a8a9d4727f",
+      "bytes": 326832,
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB",
+      "alphaThreshold": 8,
+      "alphaBounds": [
+        0,
+        0,
+        1536,
+        1024
+      ],
+      "visuallyInspected": true,
+      "humanArtValidation": false,
+      "note": "Style reference for both new mechanisms: angular ribs, pipes, dark material and recessed amber lights."
+    },
+    {
+      "file": "public/game/ship-interior/v21/door-frame.webp",
+      "sourceCommit": "1b221962caa98157764ec91f8ea2d58dbb36d756",
+      "sourceGitBlob": "4b08e3d6bf8d5df6ebe64756c032c36ff86a8a48",
+      "sha256": "7ad88ed29fb78b84cab555bc110793ed600e0024249410937903361a183934ab",
+      "bytes": 72468,
+      "width": 1023,
+      "height": 1537,
+      "mode": "RGBA",
+      "alphaThreshold": 8,
+      "alphaBounds": [
+        97,
+        41,
+        924,
+        1491
+      ],
+      "visuallyInspected": true,
+      "humanArtValidation": false,
+      "note": "Reused runtime airlock-frame; whole arch and genuinely transparent opening."
+    },
+    {
+      "file": "public/game/ship-interior/v21/door-leaf.webp",
+      "sourceCommit": "1b221962caa98157764ec91f8ea2d58dbb36d756",
+      "sourceGitBlob": "fb3470bc48494d38a021a9562f28b1906d57d412",
+      "sha256": "a8aadccce21c3109be1b306a02fa19a6fb2216313e51aa9521c662e22c80e0b1",
+      "bytes": 122512,
+      "width": 941,
+      "height": 1672,
+      "mode": "RGBA",
+      "alphaThreshold": 8,
+      "alphaBounds": [
+        201,
+        30,
+        738,
+        1646
+      ],
+      "visuallyInspected": true,
+      "humanArtValidation": false,
+      "note": "Reused runtime airlock-leaf; original aspect differs from the frame opening."
+    },
+    {
+      "file": "public/game/ship-interior/v22/service-ladder.webp",
+      "sourceCommit": "1b221962caa98157764ec91f8ea2d58dbb36d756",
+      "sourceGitBlob": "a4aaef778f29a9c26c69217659690e5523ba31bd",
+      "sha256": "a546957d714c7d9b4813b3f639cd41e1662310f2434a8525478d73d324b8c4d6",
+      "bytes": 51858,
+      "width": 1024,
+      "height": 1536,
+      "mode": "RGBA",
+      "alphaThreshold": 8,
+      "alphaBounds": [
+        258,
+        128,
+        766,
+        1408
+      ],
+      "visuallyInspected": true,
+      "humanArtValidation": false,
+      "note": "Existing ladder candidate; inspected four-rung module, not duplicated or automatically certified for all deck geometry."
+    },
+    {
+      "file": "public/game/ships/v12/classic-predator-spaceship.webp",
+      "sourceCommit": "1b221962caa98157764ec91f8ea2d58dbb36d756",
+      "sourceGitBlob": "d732d51ba1d232810c7950dc0c25a9ef2bb74661",
+      "sha256": "bb374f95f28dad53ce8ed745dde6f6a18c4f9038e0181b1714eec2f6c5991f7a",
+      "bytes": 154650,
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGBA",
+      "alphaThreshold": 8,
+      "alphaBounds": [
+        127,
+        213,
+        1412,
+        869
+      ],
+      "visuallyInspected": true,
+      "humanArtValidation": false,
+      "note": "Existing intact profile sampled for the departure/hull audit; use only through the actual ship identity mapping."
+    },
+    {
+      "file": "public/game/ships/v12/emergency-escape-pod.webp",
+      "sourceCommit": "1b221962caa98157764ec91f8ea2d58dbb36d756",
+      "sourceGitBlob": "649d818a211fb627e6b40a793c8b94fef3be9bee",
+      "sha256": "9a5fd6998bcce004bba6b65e24c66e0fa8934ceec4d36efbef97350da1392abb",
+      "bytes": 119530,
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGBA",
+      "alphaThreshold": 8,
+      "alphaBounds": [
+        277,
+        59,
+        1211,
+        941
+      ],
+      "visuallyInspected": true,
+      "humanArtValidation": false,
+      "note": "Existing capsule sampled for the audit; catalogue identifies the Dek/Badlands source, not a generic original boarding capsule."
+    },
+    {
+      "file": "public/game/planet-arrival/v3/pod-destruction-smoke.webp",
+      "sourceCommit": "1b221962caa98157764ec91f8ea2d58dbb36d756",
+      "sourceGitBlob": "9e28de500cc83fc64401b968c818ac2d6b4c7058",
+      "sha256": "244c1a43c22819f6f4b5adf707bd246f6211e51ea1ddbb6ff97224b3cf372aa5",
+      "bytes": 405072,
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGBA",
+      "alphaThreshold": 8,
+      "alphaBounds": [
+        328,
+        112,
+        856,
+        1081
+      ],
+      "visuallyInspected": true,
+      "humanArtValidation": false,
+      "note": "Existing vertical smoke/ember plume for pod destruction; not a vacuum jet or newly qualified large-hull effect."
+    },
+    {
+      "file": "public/game/planet-arrival/v3/pod-destruction-metal-shard.webp",
+      "sourceCommit": "1b221962caa98157764ec91f8ea2d58dbb36d756",
+      "sourceGitBlob": "75432069be63e3e80af2b6cb47b0f9edf3372142",
+      "sha256": "82cbce3b51afc8898084360414cbdfe43450f0fbfe5dce11624aa66c334d57da",
+      "bytes": 536132,
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGBA",
+      "alphaThreshold": 8,
+      "alphaBounds": [
+        236,
+        190,
+        1031,
+        1074
+      ],
+      "visuallyInspected": true,
+      "humanArtValidation": false,
+      "note": "Existing single bronze-edged pod shard; not a damaged silhouette or debris family for every boarded hull."
+    }
+  ],
+  "treeInventory": {
+    "publicGameShipsTrackedFiles": 141,
+    "evidenceCommand": "git ls-tree -r --name-only 1b221962caa98157764ec91f8ea2d58dbb36d756 public/game/ships",
+    "interpretation": "Sparse checkout absence does not mean missing repository art."
+  }
+}

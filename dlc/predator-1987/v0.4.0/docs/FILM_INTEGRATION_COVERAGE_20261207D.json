@@ -1,0 +1,1307 @@
+{
+  "schemaVersion": 1,
+  "id": "film-integration-coverage-20261207d",
+  "film": "Predator (1987)",
+  "version": "0.4.0-candidate.10",
+  "date": "2026-12-07",
+  "timeZone": "Europe/Paris",
+  "reportType": "incremental-documentation",
+  "pathsRelativeTo": "DLC v0.4.0 root",
+  "scopeFr": "Audit incrémental documentaire depuis les 246 alias historiques C. Références, état des six ajouts et deux effets ; aucune réécriture B/C, aucun nouvel audit exhaustif du film, aucun pourcentage d’achèvement ni certificat 1:1.",
+  "baseline": {
+    "report": "docs/SCENE_COVERAGE_CONTINUATION_20261207C.json",
+    "sourceAudit": "docs/FILM_SCENE_AUDIT_20261205.json",
+    "candidateCount": 246,
+    "aliasRecordsRewritten": false,
+    "baselineUnrepresentedConceptCount": 23,
+    "baselineTripwireWrongBeatCount": 1,
+    "baselineManifestPngs": 186,
+    "baselineActivePngs": 183
+  },
+  "summary": {
+    "manifestPngs": 192,
+    "activePngs": 189,
+    "normalActivePngs": 184,
+    "fallbackOnlyActivePngs": 5,
+    "disabledStudies": 3,
+    "newFilmSubjectPngs": 3,
+    "newTechnicalLayerPngs": 3,
+    "newPngsInD": 6,
+    "newFilmSubjectsOutsideHistorical246": 3,
+    "historicalConceptsNowProcedural": 2,
+    "newPngsForTheseTwoEffects": 0,
+    "remainingUnrepresentedHistoricalConcepts": 21,
+    "historicalTripwireStillAtWrongBeat": 1,
+    "blockedGenerationSubjectsPreserved": 5,
+    "newBlockedSubjectRetriesInD": 0,
+    "coverageIsCompletionPercentage": false
+  },
+  "newFilmSubjects": [
+    {
+      "assetId": "camp-straw-hat-resting",
+      "label": "Chapeau de paille posé du poste du camp",
+      "path": "assets/camp-straw-hat-resting.png",
+      "provenance": "art-source/camp-straw-hat-resting.json",
+      "outsideHistorical246": true,
+      "historicalAliasAdded": false,
+      "subjectType": "film-prop",
+      "status": "generated-reference-guided-candidate",
+      "frames": 1,
+      "animationStatus": "static-pose",
+      "sha256": "29a050da688ad0e99732f2b6a2922934678f0e7b6dd1b59984c99187158047a7",
+      "width": 1536,
+      "height": 1024,
+      "observedFr": "Chapeau entier posé sur les sacs de sable.",
+      "references": [
+        {
+          "id": "msc-02641",
+          "url": "https://i0.wp.com/imgs.screencaps.us/198/7-predator/full/predator-movie-screencaps.com-2641.jpg?ssl=1",
+          "sha256": "b48bc20a2820db48c278d638b97fef7e7ab5a365c1f876a6d35333ba378dce2a",
+          "bytes": 174646,
+          "dimensions": [
+            1920,
+            1040
+          ],
+          "inspection": "native"
+        }
+      ],
+      "route": {
+        "source": "src/film-completion.mjs: completeFilmArtPlan",
+        "routeFr": "H05 et P02 à partir de l’étape 1, après l’assaut, attaché au poste du camp.",
+        "condition": "theme === camp && afterAssault",
+        "placementReview": "Le point de contact et la taille relèvent de la QA de placement D."
+      },
+      "limitationsFr": [
+        "Adaptation générée à partir d'une capture du film, et non extraction des pixels originaux.",
+        "Le tressage fin, la hauteur du sommet et la déchirure ne sont pas certifiés au pixel près ; la déchirure du candidat paraît un peu plus large que dans la capture.",
+        "Le dessous du chapeau n'est pas visible dans la référence.",
+        "Alpha natif maximal 254 et faibles franges conservés exactement ; aucun détourage ou recoloriage effectué.",
+        "Fidélité 1:1 et validation humaine non certifiées."
+      ],
+      "humanValidated": false,
+      "canonical1to1Validated": false
+    },
+    {
+      "assetId": "guerrilla-bearded-leader",
+      "label": "Chef barbu du camp",
+      "path": "assets/guerrilla-bearded-leader.png",
+      "provenance": "art-source/guerrilla-bearded-leader.json",
+      "outsideHistorical246": true,
+      "historicalAliasAdded": false,
+      "subjectType": "film-character",
+      "status": "generated-reference-guided-candidate",
+      "frames": 1,
+      "animationStatus": "static-pose",
+      "sha256": "a10eab90c56c00b72417fd2867bd79fef80d0b3c4b3e3c378675ece0e3ff0c75",
+      "width": 1024,
+      "height": 1536,
+      "observedFr": "Chef nu-tête et barbu, chemise olive, foulard rouge, ceinturon clair, pantalon camouflé.",
+      "references": [
+        {
+          "id": "msc-02426",
+          "url": "https://i0.wp.com/imgs.screencaps.us/198/7-predator/full/predator-movie-screencaps.com-2426.jpg?ssl=1",
+          "sha256": "2fba9488f35016f9cf82c1de0d7ca7c2fcf428c2c1910a7cc18247f882a2679b",
+          "bytes": 90371,
+          "dimensions": [
+            1920,
+            1040
+          ],
+          "inspection": "native"
+        },
+        {
+          "id": "msc-02421",
+          "url": "https://i0.wp.com/imgs.screencaps.us/198/7-predator/full/predator-movie-screencaps.com-2421.jpg?ssl=1",
+          "sha256": "d72fff5dc8477966d2e668861f904de6a3114ef07fcb6386e2d8e986454aa45a",
+          "bytes": 112759,
+          "dimensions": [
+            1920,
+            1040
+          ],
+          "inspection": "native"
+        },
+        {
+          "id": "msc-02411",
+          "url": "https://i0.wp.com/imgs.screencaps.us/198/7-predator/full/predator-movie-screencaps.com-2411.jpg?ssl=1",
+          "sha256": "b6f0e682fb61c5a04e7018d72eed8b1b3d87ce79d45eb368d62c9cbc7940be02",
+          "bytes": 188374,
+          "dimensions": [
+            1920,
+            1040
+          ],
+          "inspection": "native"
+        }
+      ],
+      "route": {
+        "source": "src/film-completion.mjs: completeFilmArtPlan",
+        "routeFr": "H04, figure lointaine pendant la reconnaissance du camp, mains vides.",
+        "condition": "chapter.id === H04",
+        "placementReview": "Le chef n’est pas ajouté au cycle des cinq variantes de guérilleros combattants."
+      },
+      "limitationsFr": [
+        "Les vues voisines montrent le pantalon jusqu'aux cuisses ; le bas des jambes et les chaussures restent hors cadre ou occultés.",
+        "Les jambes basses et bottes sombres sont reconstruites sobrement pour obtenir un sprite entier utilisable.",
+        "Le visage, la distribution précise des poches, le camouflage, les plis et la pose sont une adaptation générée, non une extraction exacte du film.",
+        "Le personnage ne doit pas recevoir un fusil non observé dans cette référence.",
+        "Alpha natif maximal 254 et faibles franges conservés exactement ; aucun détourage ni retouche.",
+        "Fidélité 1:1 et validation humaine non certifiées."
+      ],
+      "humanValidated": false,
+      "canonical1to1Validated": false
+    },
+    {
+      "assetId": "medical-kit-panel-closed",
+      "label": "Médicomp — panneau fermé, volet supérieur relevé",
+      "path": "assets/medical-kit-panel-closed.png",
+      "provenance": "art-source/medical-kit-panel-closed.json",
+      "outsideHistorical246": true,
+      "historicalAliasAdded": false,
+      "subjectType": "film-prop-state",
+      "status": "generated-reference-guided-candidate",
+      "frames": 1,
+      "animationStatus": "static-pose",
+      "sha256": "58c173ac03c31fb92583de2cf2ced4f8946563dd1aea75eecf51aae49039b41b",
+      "width": 1703,
+      "height": 924,
+      "observedFr": "Grand panneau fermé tandis que le volet supérieur reste relevé.",
+      "references": [
+        {
+          "id": "msc-06270",
+          "url": "https://i0.wp.com/imgs.screencaps.us/198/7-predator/full/predator-movie-screencaps.com-6270.jpg?ssl=1",
+          "sha256": "597bbb461754d26128c7a21eb45aa2fdad308f07b808f8ce5c4da38415eb31d4",
+          "bytes": 115572,
+          "dimensions": [
+            1920,
+            1040
+          ],
+          "inspection": "native"
+        },
+        {
+          "id": "msc-06271",
+          "url": "https://i0.wp.com/imgs.screencaps.us/198/7-predator/full/predator-movie-screencaps.com-6271.jpg?ssl=1",
+          "sha256": "52cdcc96e5f5c97cc256d94254dde1d2a9f8223dbacf0c3c72c5b92cad1e1735",
+          "bytes": 89171,
+          "dimensions": [
+            1920,
+            1040
+          ],
+          "inspection": "native"
+        }
+      ],
+      "route": {
+        "source": "src/film-completion.mjs: completeFilmArtPlan; src/browser-engine.js: canUseMedicalKit",
+        "routeFr": "P05 à partir de l’étape 1, avant le soin, sur la fourche. L’interaction ouvre la séquence de soins ; la trousse reste ouverte après traitement.",
+        "condition": "chapter.id === P05 && stepIndex >= 1 && medicalTreated === false",
+        "placementReview": "Grand panneau fermé uniquement ; volet supérieur déjà relevé."
+      },
+      "limitationsFr": [
+        "Cet état n'est pas une valise entièrement fermée.",
+        "Le côté gauche partiellement masqué par la main dans le film est reconstruit dans la continuité du bord observé.",
+        "Détails d'usure, éclairage, géométrie des petites attaches et face cachée non certifiés au pixel près.",
+        "PNG natif RGBA préservé exactement, sans détourage ni retouche.",
+        "Fidélité 1:1 et validation humaine non certifiées."
+      ],
+      "humanValidated": false,
+      "canonical1to1Validated": false
+    }
+  ],
+  "technicalLayers": [
+    {
+      "assetId": "briefing-modular-background",
+      "label": "Intérieur du briefing — plafond modulaire",
+      "path": "assets/briefing-modular-background.png",
+      "provenance": "art-source/briefing-modular-background.json",
+      "kind": "technical-composition-layer",
+      "newIndependentFilmSubject": false,
+      "historicalAliasAdded": false,
+      "sourceAssetId": "briefing-interior-background",
+      "purposeFr": "Fond dont le ventilateur déjà peint a été retiré pour recevoir le sprite de ventilateur séparé.",
+      "routeFr": "H01 étape 0, thème briefing ; fond modulaire et ventilateur séparé.",
+      "sha256": "9d52a90cf8a2febf1fcd9751e9dbfe40e2c99cca32b5737e43e1e6896ecd4b55",
+      "width": 1672,
+      "height": 941,
+      "references": [
+        {
+          "role": "existing-game-layer-edit-target",
+          "path": "assets/briefing-interior-background.png",
+          "sha256": "5c9313ab14863f9fe2228ae29bd0a50105264a08e66d8f8a2ac28fcae4f6982e"
+        }
+      ],
+      "limitationsFr": [
+        "Édition native visant la séparation des couches ; contours cachés et surfaces dégagées reconstruits.",
+        "La fidélité métrique 1:1 au film ne découle pas de cette séparation ; validation artistique humaine non acquise."
+      ],
+      "humanValidated": false,
+      "canonical1to1Validated": false
+    },
+    {
+      "assetId": "command-desk-empty",
+      "label": "Bureau modulaire du poste de commandement",
+      "path": "assets/command-desk-empty.png",
+      "provenance": "art-source/command-desk-empty.json",
+      "kind": "technical-composition-layer",
+      "newIndependentFilmSubject": false,
+      "historicalAliasAdded": false,
+      "sourceAssetId": "command-desk",
+      "purposeFr": "Plateau dégagé de la lanterne, de la bouteille, du verre et des papiers déjà peints ; les accessoires existants se fixent à cette base.",
+      "routeFr": "H01 étape 0 ; lampe, bouteille/verre et éléments de reconnaissance attachés au bureau.",
+      "sha256": "2e4df1f76407b79109300c04383a1922625fba145376e4542a326243a107ab81",
+      "width": 1536,
+      "height": 1024,
+      "references": [
+        {
+          "role": "existing-game-layer-edit-target",
+          "path": "assets/command-desk.png",
+          "sha256": "d453e56d9aa043be9cf30cd15a856b036cf6fce8835c4b300fba756c396f45d0"
+        }
+      ],
+      "limitationsFr": [
+        "Édition native visant la séparation des couches ; contours cachés et surfaces dégagées reconstruits.",
+        "La fidélité métrique 1:1 au film ne découle pas de cette séparation ; validation artistique humaine non acquise."
+      ],
+      "humanValidated": false,
+      "canonical1to1Validated": false
+    },
+    {
+      "assetId": "medical-kit-empty",
+      "label": "Trousse de soins — compartiments modulaires",
+      "path": "assets/medical-kit-empty.png",
+      "provenance": "art-source/medical-kit-empty.json",
+      "kind": "technical-composition-layer",
+      "newIndependentFilmSubject": false,
+      "historicalAliasAdded": false,
+      "sourceAssetId": "medical-kit-open",
+      "purposeFr": "Compartiments dégagés des quatre outils amovibles, puis assemblés avec leurs quatre PNG existants.",
+      "routeFr": "P05 après traitement et contexte médical L19 ; gros plan initial de hunter-treatment pendant sa préparation.",
+      "sha256": "5aa36be722b0f352d924900830509273abc51a537ee9b49810a4f29986e34220",
+      "width": 1713,
+      "height": 918,
+      "references": [
+        {
+          "role": "existing-game-layer-edit-target",
+          "path": "assets/medical-kit-open.png",
+          "sha256": "225eb739bd347ac7af4dfc4960b950cafd819ca9fa02d769bb55fd218bd1b15b"
+        }
+      ],
+      "limitationsFr": [
+        "Édition native visant la séparation des couches ; contours cachés et surfaces dégagées reconstruits.",
+        "La fidélité métrique 1:1 au film ne découle pas de cette séparation ; validation artistique humaine non acquise."
+      ],
+      "humanValidated": false,
+      "canonical1to1Validated": false
+    }
+  ],
+  "proceduralConceptUpdates": [
+    {
+      "candidateId": "three_dot_laser",
+      "baselineSceneIds": [
+        "p87_18_mac_dillon"
+      ],
+      "previousCoverageStatus": "unrepresented",
+      "coverageStatus": "procedural_partial",
+      "proceduralId": "mac-three-dot-sight",
+      "newPngCount": 0,
+      "pngAssetIds": [],
+      "source": "src/browser-engine.js: drawEffects",
+      "route": {
+        "chapterId": "P07",
+        "stepIndex": 1,
+        "target": "mac",
+        "targetAliveRequired": true,
+        "maximumWorldDistance": 900,
+        "projectedTargetOnScreenRequired": true
+      },
+      "behaviorFr": "Trois petits points rouges triangulaires suivent la projection du front de Mac pendant le beat de visée. Ils cessent quand le beat ou la cible vivante cesse de satisfaire la condition.",
+      "references": [
+        {
+          "id": "avpg-448",
+          "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-448.jpg",
+          "sha256": "3d89faee0cf65f48bcb3900114a5288bec38e94fea9b188dadc54a501073a9ca",
+          "bytes": 115955,
+          "dimensions": [
+            1000,
+            537
+          ],
+          "inspection": "native"
+        },
+        {
+          "id": "avpg-449",
+          "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-449.jpg",
+          "sha256": "1bb5bf6fbae36106d265b573aebace84457f91cb66f68d092f2e6dffc7e2e258",
+          "bytes": 96066,
+          "dimensions": [
+            1000,
+            537
+          ],
+          "inspection": "native"
+        }
+      ],
+      "limitationsFr": [
+        "Le raccord présent vise le front en P07 ; il ne revendique pas une animation complète du bras vers la tête ni une nouvelle occurrence H10.",
+        "Dimensions, luminosité et durée adaptées au jeu, sans certification 1:1."
+      ],
+      "humanValidated": false,
+      "canonical1to1Validated": false
+    },
+    {
+      "candidateId": "nuclear_flash",
+      "baselineSceneIds": [
+        "p87_24_self_destruct"
+      ],
+      "previousCoverageStatus": "unrepresented",
+      "coverageStatus": "procedural_partial",
+      "proceduralId": "self-destruct-flash",
+      "newPngCount": 0,
+      "pngAssetIds": [],
+      "source": "src/browser-engine.js: drawCinematic",
+      "route": {
+        "cinematicId": "blast-panorama",
+        "trigger": "chapter-complete",
+        "chapters": [
+          "H15",
+          "P12"
+        ],
+        "elapsedSecondsLessThan": 0.45,
+        "clock": "cinematic elapsed, paused with simulation"
+      },
+      "behaviorFr": "Voile plein écran blanc froid décroissant au début du panorama de l’explosion ; aucun anneau radial ajouté.",
+      "references": [
+        {
+          "id": "msc-11951",
+          "url": "https://i0.wp.com/imgs.screencaps.us/198/7-predator/full/predator-movie-screencaps.com-11951.jpg?ssl=1",
+          "sha256": "1a1e27f2a7d5dc0f31e17dcd31eaa74b7df69be92b01e77d31145cf913c12007",
+          "bytes": 87567,
+          "dimensions": [
+            1920,
+            1040
+          ],
+          "inspection": "native"
+        }
+      ],
+      "limitationsFr": [
+        "La fenêtre de 0,45 s est un choix de rendu du jeu, pas une durée mesurée dans les captures fixes.",
+        "L’effet ne produit pas un nouveau PNG et ne certifie pas l’ensemble de la séquence d’autodestruction en 1:1."
+      ],
+      "humanValidated": false,
+      "canonical1to1Validated": false
+    }
+  ],
+  "remainingHistoricalConcepts": [
+    {
+      "candidateId": "ammo_boxes",
+      "sceneIds": [
+        "p87_09_camp_assault"
+      ],
+      "coverageStatus": "unrepresented",
+      "baselineRelation": "no_specific_asset",
+      "category": "reference-insufficient",
+      "triageState": "designation-not-proven",
+      "classificationFr": "Désignation non prouvée",
+      "decisionFr": "Réutiliser les caisses déjà produites comme stockage ; aucun nouveau marquage ou contenu de munitions.",
+      "reasonFr": "Les vues 173/177 attestent des caisses olive, pas leur contenu. camp-storage-crates-stack couvre la forme générale.",
+      "references": [
+        {
+          "id": "avpg-173",
+          "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-173.jpg",
+          "inspection": "phase-C-inherited"
+        },
+        {
+          "id": "avpg-177",
+          "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-177.jpg",
+          "inspection": "phase-C-inherited"
+        }
+      ],
+      "judgmentSource": "Existing research D / C baseline; no new generation or new film judgment in this documentation pass",
+      "humanValidated": false,
+      "canonical1to1Validated": false
+    },
+    {
+      "candidateId": "billy_dropped_rifle",
+      "sceneIds": [
+        "p87_19_log_crossing"
+      ],
+      "coverageStatus": "unrepresented",
+      "baselineRelation": "no_specific_asset",
+      "category": "generation-blocked",
+      "triageState": "blocked",
+      "classificationFr": "Refus antérieur conservé",
+      "decisionFr": "Aucune nouvelle tentative.",
+      "reasonFr": "Cinquième refus enregistré en C. Les vues 471/476 et le motif de refus ne sont pas requalifiés.",
+      "references": [
+        {
+          "id": "avpg-471",
+          "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-471.jpg",
+          "inspection": "phase-C-inherited",
+          "sha256": "6b9c1a11586f5206917d0e0f4db2d31aca5c77be6103275e8a978d54ac93ade0"
+        },
+        {
+          "id": "avpg-476",
+          "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-476.jpg",
+          "inspection": "phase-C-inherited"
+        }
+      ],
+      "judgmentSource": "Existing research D / C baseline; no new generation or new film judgment in this documentation pass",
+      "humanValidated": false,
+      "canonical1to1Validated": false
+    },
+    {
+      "candidateId": "bonfire",
+      "sceneIds": [
+        "p87_21_final_preparation"
+      ],
+      "coverageStatus": "unrepresented",
+      "baselineRelation": "no_specific_asset",
+      "category": "reference-insufficient",
+      "triageState": "ambiguous-object-or-beat",
+      "classificationFr": "Objet et moment ambigus",
+      "decisionFr": "Aucun nouveau grand feu de préparation.",
+      "reasonFr": "Les plans 536 et 542–547 montrent l’allumage et la torche ; 554–557 concernent l’impact enflammé. Ils ne suffisent pas à établir un grand bûcher autonome.",
+      "references": [
+        {
+          "id": "avpg-536",
+          "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-536.jpg",
+          "inspection": "phase-C-inherited"
+        },
+        {
+          "id": "avpg-542",
+          "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-542.jpg",
+          "inspection": "phase-C-inherited"
+        },
+        {
+          "id": "avpg-544",
+          "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-544.jpg",
+          "inspection": "phase-C-inherited"
+        },
+        {
+          "id": "avpg-547",
+          "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-547.jpg",
+          "inspection": "phase-C-inherited"
+        },
+        {
+          "id": "avpg-554",
+          "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-554.jpg",
+          "inspection": "phase-C-inherited"
+        },
+        {
+          "id": "avpg-557",
+          "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-557.jpg",
+          "inspection": "phase-C-inherited"
+        }
+      ],
+      "judgmentSource": "Existing research D / C baseline; no new generation or new film judgment in this documentation pass",
+      "humanValidated": false,
+      "canonical1to1Validated": false
+    },
+    {
+      "candidateId": "breathing_tubes_detached",
+      "sceneIds": [
+        "p87_23_unmasked_duel"
+      ],
+      "coverageStatus": "unrepresented",
+      "baselineRelation": "no_specific_asset",
+      "category": "reference-insufficient",
+      "triageState": "partial-occluded-reference",
+      "classificationFr": "Références plus denses mais incomplètes",
+      "decisionFr": "Conserver ouvert ; ne pas inventer un faisceau entier de tubes ni réessayer le biomask refusé.",
+      "reasonFr": "MSC11221/11256/11266 montrent des mains, des raccords et des portions très sombres près du masque. Le trajet complet et les deux extrémités d’un tube déposé ne sont pas lisibles.",
+      "references": [
+        {
+          "id": "msc-11221",
+          "url": "https://i0.wp.com/imgs.screencaps.us/198/7-predator/full/predator-movie-screencaps.com-11221.jpg?ssl=1",
+          "sha256": "ef581703f9ca3f63394987db5dbd545a5916ee2eedba149549a5d27680d1b5d5",
+          "bytes": 32299,
+          "dimensions": [
+            1920,
+            1040
+          ],
+          "inspection": "native"
+        },
+        {
+          "id": "msc-11256",
+          "url": "https://i0.wp.com/imgs.screencaps.us/198/7-predator/full/predator-movie-screencaps.com-11256.jpg?ssl=1",
+          "sha256": "c20b28fbd1bcd13e125013237dae6aec9e9cb068fc94756a14cacee048ab126c",
+          "bytes": 83491,
+          "dimensions": [
+            1920,
+            1040
+          ],
+          "inspection": "native"
+        },
+        {
+          "id": "msc-11266",
+          "url": "https://i0.wp.com/imgs.screencaps.us/198/7-predator/full/predator-movie-screencaps.com-11266.jpg?ssl=1",
+          "sha256": "e8462cd47f92d4e63f62f73c220db7cd7210e3dbc7595a79b9f7364691a08e25",
+          "bytes": 78400,
+          "dimensions": [
+            1920,
+            1040
+          ],
+          "inspection": "native"
+        }
+      ],
+      "judgmentSource": "Existing research D / C baseline; no new generation or new film judgment in this documentation pass",
+      "humanValidated": false,
+      "canonical1to1Validated": false
+    },
+    {
+      "candidateId": "camp_perimeter",
+      "sceneIds": [
+        "p87_15_night_defense"
+      ],
+      "coverageStatus": "unrepresented",
+      "baselineRelation": "no_specific_asset",
+      "category": "scene-composition",
+      "triageState": "unrepresented-night-defense",
+      "classificationFr": "Composition de scène",
+      "decisionFr": "Conserver la lacune du beat nocturne ; ne pas la fermer avec les accessoires du camp de jour.",
+      "reasonFr": "Le concept historique désigne l’organisation de la défense nocturne du bivouac (p87_15_night_defense), pas le périmètre du camp guérillero. Placement du groupe, végétation, visibilité et éventuels fils constituent une composition de scène ; aucun PNG périmètre n’est justifié.",
+      "references": [
+        {
+          "id": "avpg-355",
+          "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-355.jpg",
+          "sha256": "faf6b9d245b11fa3c2d076e0c8bd1cd098e44f354ca8323afefaa2f3948b32aa",
+          "inspection": "inherited-from-source-audit-not-new-D-native-inspection"
+        },
+        {
+          "id": "avpg-360",
+          "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-360.jpg",
+          "sha256": "4bdd96b04243bcc060ceb1a22211582dd47da8b6fc813789fab4b3341ea459b0",
+          "inspection": "inherited-from-source-audit-not-new-D-native-inspection"
+        },
+        {
+          "id": "avpg-365",
+          "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-365.jpg",
+          "sha256": "303ed3ef3a41ebccb386afc78ef70d80c9040cb6f0206356264eeb392753cc8c",
+          "inspection": "inherited-from-source-audit-not-new-D-native-inspection"
+        },
+        {
+          "id": "avpg-370",
+          "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-370.jpg",
+          "sha256": "9d519632760216b7500586f719b8d2ed00f1afd98443ce87a23c488e4c277917",
+          "inspection": "inherited-from-source-audit-not-new-D-native-inspection"
+        },
+        {
+          "id": "avpg-375",
+          "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-375.jpg",
+          "sha256": "b7edfad1a3a22af86426641a542b7095b407723aaf122c6e853d017179382094",
+          "inspection": "inherited-from-source-audit-not-new-D-native-inspection"
+        },
+        {
+          "id": "avpg-380",
+          "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-380.jpg",
+          "sha256": "feadc53978083b14b674c7505aa9ad16bc780673c2e72a5a609660e91bab8d6b",
+          "inspection": "inherited-from-source-audit-not-new-D-native-inspection"
+        },
+        {
+          "id": "avpg-385",
+          "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-385.jpg",
+          "sha256": "334b08cc5b33ee6fd4e727b2841735b62823b6e5a49b72a9b8e95f931bd33a51",
+          "inspection": "inherited-from-source-audit-not-new-D-native-inspection"
+        }
+      ],
+      "judgmentSource": "Existing research D / C baseline; no new generation or new film judgment in this documentation pass",
+      "humanValidated": false,
+      "canonical1to1Validated": false
+    },
+    {
+      "candidateId": "claymore",
+      "sceneIds": [
+        "p87_15_night_defense"
+      ],
+      "coverageStatus": "unrepresented",
+      "baselineRelation": "no_specific_asset",
+      "category": "generation-blocked",
+      "triageState": "blocked",
+      "classificationFr": "Refus historique conservé",
+      "decisionFr": "Aucune nouvelle tentative de claymore-prop.",
+      "reasonFr": "Le refus de génération est conservé sans changement de libellé ou de prompt.",
+      "references": [],
+      "judgmentSource": "Existing research D / C baseline; no new generation or new film judgment in this documentation pass",
+      "humanValidated": false,
+      "canonical1to1Validated": false
+    },
+    {
+      "candidateId": "concealed_trigger",
+      "sceneIds": [
+        "p87_16_trap_build"
+      ],
+      "coverageStatus": "unrepresented",
+      "baselineRelation": "no_specific_asset",
+      "category": "procedural-link",
+      "triageState": "unrepresented-hidden-link",
+      "classificationFr": "Liaison et état procéduraux",
+      "decisionFr": "Raccorder les cordages et le déclenchement à leurs points observés.",
+      "reasonFr": "Les cordages sont visibles, mais le mécanisme caché n’est pas exposé. Dessiner un boîtier de déclenchement détaillé serait une invention.",
+      "references": [
+        {
+          "id": "avpg-398",
+          "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-398.jpg",
+          "inspection": "phase-C-inherited",
+          "sha256": "f87f45b9dfffa75c3ec2a27603af9dfca9e565803d425b2d6b305023f474c34b"
+        },
+        {
+          "id": "avpg-400",
+          "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-400.jpg",
+          "inspection": "phase-C-inherited",
+          "sha256": "98a24afad8edb1fa303f2e52c5b11b94689b6db660ccaed3c78a9cfb0d59e053"
+        },
+        {
+          "id": "avpg-402",
+          "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-402.jpg",
+          "inspection": "phase-C-inherited",
+          "sha256": "8552d3e9ddbf96b8f3c8e3e33413b6d6ed6c67ed636346b812f4ec9aeaa8597f"
+        },
+        {
+          "id": "avpg-403",
+          "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-403.jpg",
+          "inspection": "phase-C-inherited"
+        },
+        {
+          "id": "avpg-405",
+          "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-405.jpg",
+          "inspection": "phase-C-inherited",
+          "sha256": "34166279881c88c39f48fcc5cc628e03e8d47bfa47da49ea26bc3d6fc566029a"
+        }
+      ],
+      "judgmentSource": "Existing research D / C baseline; no new generation or new film judgment in this documentation pass",
+      "humanValidated": false,
+      "canonical1to1Validated": false
+    },
+    {
+      "candidateId": "door_m134",
+      "sceneIds": [
+        "p87_05_insertion"
+      ],
+      "coverageStatus": "unrepresented",
+      "baselineRelation": "no_specific_asset",
+      "category": "generation-blocked",
+      "triageState": "blocked",
+      "classificationFr": "Refus historique conservé",
+      "decisionFr": "Aucune nouvelle tentative de insertion-door-minigun.",
+      "reasonFr": "Ce sujet reste bloqué ; aucune variation de cadrage ou de formulation n’a été tentée.",
+      "references": [],
+      "judgmentSource": "Existing research D / C baseline; no new generation or new film judgment in this documentation pass",
+      "humanValidated": false,
+      "canonical1to1Validated": false
+    },
+    {
+      "candidateId": "fallen_gear",
+      "sceneIds": [
+        "p87_07_previous_team"
+      ],
+      "coverageStatus": "unrepresented",
+      "baselineRelation": "no_specific_asset",
+      "category": "reference-insufficient",
+      "triageState": "unidentified-independent-object",
+      "classificationFr": "Objet isolé non identifié",
+      "decisionFr": "Ne pas fabriquer un tas d’équipement à partir d’un libellé.",
+      "reasonFr": "Les vues de l’équipe précédente montrent la découverte et les plaques déjà couvertes. Le nouvel échantillonnage MSC1701–2051 n’établit pas d’autre accessoire indépendant précis.",
+      "references": [
+        {
+          "id": "avpg-90",
+          "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-090.jpg",
+          "inspection": "phase-C-inherited",
+          "sha256": "52d90e2aa1e1f5e6b258211604932343291a9d518575af4cb66e154de1805c1b"
+        },
+        {
+          "id": "avpg-93",
+          "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-093.jpg",
+          "inspection": "phase-C-inherited"
+        },
+        {
+          "id": "avpg-95",
+          "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-095.jpg",
+          "inspection": "phase-C-inherited",
+          "sha256": "928c5b04d1639d8cfbc00be3068333ef6b8f6fe9e05288695facdc97dbda38f8"
+        },
+        {
+          "id": "avpg-101",
+          "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-101.jpg",
+          "inspection": "phase-C-inherited"
+        },
+        {
+          "id": "avpg-105",
+          "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-105.jpg",
+          "inspection": "phase-C-inherited",
+          "sha256": "e69c5af15d8657aa9c7ec8feb417dcb453f001ba398cb692fa0681c70a35a18c"
+        }
+      ],
+      "judgmentSource": "Existing research D / C baseline; no new generation or new film judgment in this documentation pass",
+      "humanValidated": false,
+      "canonical1to1Validated": false
+    },
+    {
+      "candidateId": "falling_branches",
+      "sceneIds": [
+        "p87_17_trap_escape"
+      ],
+      "coverageStatus": "unrepresented",
+      "baselineRelation": "no_specific_asset",
+      "category": "procedural-event",
+      "triageState": "unrepresented-event",
+      "classificationFr": "Animation / événement",
+      "decisionFr": "Employer mouvement et débris du décor si nécessaires au beat.",
+      "reasonFr": "La chute ne requiert pas une nouvelle branche statique ; jungle-fallen-branches couvre déjà les branches au sol d’un autre moment. Ne pas confondre ces deux événements.",
+      "references": [
+        {
+          "id": "avpg-432",
+          "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-432.jpg",
+          "inspection": "phase-C-inherited",
+          "sha256": "260cd6fc416f129770bae66c5641388227fdb2bfadbdc16df512133739b3a8a9"
+        },
+        {
+          "id": "avpg-548",
+          "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-548.jpg",
+          "inspection": "phase-C-inherited"
+        }
+      ],
+      "judgmentSource": "Existing research D / C baseline; no new generation or new film judgment in this documentation pass",
+      "humanValidated": false,
+      "canonical1to1Validated": false
+    },
+    {
+      "candidateId": "foliage_disturbance",
+      "sceneIds": [
+        "p87_12_hawkins_ambush"
+      ],
+      "coverageStatus": "unrepresented",
+      "baselineRelation": "no_specific_asset",
+      "category": "procedural-event",
+      "triageState": "unrepresented-event",
+      "classificationFr": "Animation / occultation",
+      "decisionFr": "Animer les couches végétales existantes au passage de l’acteur.",
+      "reasonFr": "Le mouvement des feuilles n’est pas une espèce ou un prop autonome.",
+      "references": [
+        {
+          "id": "avpg-430",
+          "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-430.jpg",
+          "inspection": "phase-C-inherited",
+          "sha256": "902ebfb319ecb3a7ae963e621503afb5ef2efdc282c06568e4be21688ba7f456"
+        },
+        {
+          "id": "avpg-432",
+          "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-432.jpg",
+          "inspection": "phase-C-inherited",
+          "sha256": "260cd6fc416f129770bae66c5641388227fdb2bfadbdc16df512133739b3a8a9"
+        }
+      ],
+      "judgmentSource": "Existing research D / C baseline; no new generation or new film judgment in this documentation pass",
+      "humanValidated": false,
+      "canonical1to1Validated": false
+    },
+    {
+      "candidateId": "fuel_can",
+      "sceneIds": [
+        "p87_08_camp_recon"
+      ],
+      "coverageStatus": "unrepresented",
+      "baselineRelation": "no_specific_asset",
+      "category": "reference-insufficient",
+      "triageState": "ambiguous-study-disabled",
+      "classificationFr": "Objet ambigu",
+      "decisionFr": "Conserver l’étude camp-fuel-jerrycan-red hors jeu.",
+      "reasonFr": "La forme rouge du plan137 pourrait appartenir au véhicule. Aucun nouveau détail ne prouve un jerrican autonome.",
+      "references": [
+        {
+          "id": "avpg-137",
+          "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-137.jpg",
+          "inspection": "phase-C-inherited",
+          "sha256": "f5396ad95cb74b84b256a05c7c9ce09ad1a85ae3b7db6348b11e974ff09b8c42"
+        }
+      ],
+      "judgmentSource": "Existing research D / C baseline; no new generation or new film judgment in this documentation pass",
+      "humanValidated": false,
+      "canonical1to1Validated": false
+    },
+    {
+      "candidateId": "improvised_bow",
+      "sceneIds": [
+        "p87_21_final_preparation"
+      ],
+      "coverageStatus": "unrepresented",
+      "baselineRelation": "no_specific_asset",
+      "category": "generation-blocked",
+      "triageState": "blocked",
+      "classificationFr": "Refus historique conservé",
+      "decisionFr": "Aucune nouvelle tentative de dutch-improvised-bow.",
+      "reasonFr": "Le sujet reste bloqué. Aucun prompt de remplacement n’a été produit.",
+      "references": [],
+      "judgmentSource": "Existing research D / C baseline; no new generation or new film judgment in this documentation pass",
+      "humanValidated": false,
+      "canonical1to1Validated": false
+    },
+    {
+      "candidateId": "mud_tracks",
+      "sceneIds": [
+        "p87_12_hawkins_ambush"
+      ],
+      "coverageStatus": "unrepresented",
+      "baselineRelation": "no_specific_asset",
+      "category": "reference-insufficient",
+      "triageState": "unreadable-specific-trace",
+      "classificationFr": "Trace spécifique non lisible",
+      "decisionFr": "Conserver ouvert ; ne pas produire une empreinte générique prétendument canonique.",
+      "reasonFr": "L’audit C n’avait pas trouvé d’empreinte exploitable dans 250–260/270. L’échantillonnage D de MSC4301–5001 n’en apporte pas davantage ; ce n’est pas une preuve d’absence dans tout le film.",
+      "references": [
+        {
+          "id": "avpg-250",
+          "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-250.jpg",
+          "inspection": "phase-C-inherited",
+          "sha256": "f2be349697e75a331fd98c4e9e2e2c33fd6bfca041af36e87030fe542a7884ba"
+        },
+        {
+          "id": "avpg-255",
+          "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-255.jpg",
+          "inspection": "phase-C-inherited"
+        },
+        {
+          "id": "avpg-260",
+          "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-260.jpg",
+          "inspection": "phase-C-inherited",
+          "sha256": "8ff3c12398c494197ec28aace3f17f8a203df7aa750585603acfbab7dd80f654"
+        },
+        {
+          "id": "avpg-270",
+          "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-270.jpg",
+          "inspection": "phase-C-inherited",
+          "sha256": "b8bd699a69da0db833751e822ef76dcd426c3aecb0374f35e48d8c11144e1218"
+        }
+      ],
+      "judgmentSource": "Existing research D / C baseline; no new generation or new film judgment in this documentation pass",
+      "humanValidated": false,
+      "canonical1to1Validated": false
+    },
+    {
+      "candidateId": "prisoner_body",
+      "sceneIds": [
+        "p87_09_camp_assault"
+      ],
+      "coverageStatus": "unrepresented",
+      "baselineRelation": "no_specific_asset",
+      "category": "reference-insufficient",
+      "triageState": "incomplete-body-reference",
+      "classificationFr": "Corps entier non documenté",
+      "decisionFr": "Conserver ouvert ; aucune génération supplémentaire.",
+      "reasonFr": "MSC2406/2411 sont occultés par toit et arbres ; MSC2421 montre le haut du corps et la taille, sans ensemble complet exploitable. Une adaptation non graphique entière nécessiterait de reconstruire posture et membres non vus.",
+      "references": [
+        {
+          "id": "msc-02406",
+          "url": "https://i0.wp.com/imgs.screencaps.us/198/7-predator/full/predator-movie-screencaps.com-2406.jpg?ssl=1",
+          "sha256": "5d6579ec8a5aee138eb7f0395b316a044296ce91eb07a8067a06fc67d6912b74",
+          "bytes": 186767,
+          "dimensions": [
+            1920,
+            1040
+          ],
+          "inspection": "native"
+        },
+        {
+          "id": "msc-02411",
+          "url": "https://i0.wp.com/imgs.screencaps.us/198/7-predator/full/predator-movie-screencaps.com-2411.jpg?ssl=1",
+          "sha256": "b6f0e682fb61c5a04e7018d72eed8b1b3d87ce79d45eb368d62c9cbc7940be02",
+          "bytes": 188374,
+          "dimensions": [
+            1920,
+            1040
+          ],
+          "inspection": "native"
+        },
+        {
+          "id": "msc-02421",
+          "url": "https://i0.wp.com/imgs.screencaps.us/198/7-predator/full/predator-movie-screencaps.com-2421.jpg?ssl=1",
+          "sha256": "d72fff5dc8477966d2e668861f904de6a3114ef07fcb6386e2d8e986454aa45a",
+          "bytes": 112759,
+          "dimensions": [
+            1920,
+            1040
+          ],
+          "inspection": "native"
+        }
+      ],
+      "judgmentSource": "Existing research D / C baseline; no new generation or new film judgment in this documentation pass",
+      "humanValidated": false,
+      "canonical1to1Validated": false
+    },
+    {
+      "candidateId": "rope_bindings",
+      "sceneIds": [
+        "p87_07_previous_team"
+      ],
+      "coverageStatus": "unrepresented",
+      "baselineRelation": "no_specific_asset",
+      "category": "reference-insufficient",
+      "triageState": "occluded-attachments",
+      "classificationFr": "Attaches partiellement occultées",
+      "decisionFr": "Conserver ouvert pour un prop exact ; ne pas détourner les liens d’Anna pour fermer ceux de l’équipe précédente.",
+      "reasonFr": "093/095 et la vignette MSC1801 ne dégagent pas assez les attaches hautes et nœuds. Le support et les ombres suspendues existants ne certifient pas les ligatures.",
+      "references": [
+        {
+          "id": "avpg-93",
+          "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-093.jpg",
+          "inspection": "phase-C-inherited"
+        },
+        {
+          "id": "avpg-95",
+          "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-095.jpg",
+          "inspection": "phase-C-inherited",
+          "sha256": "928c5b04d1639d8cfbc00be3068333ef6b8f6fe9e05288695facdc97dbda38f8"
+        }
+      ],
+      "judgmentSource": "Existing research D / C baseline; no new generation or new film judgment in this documentation pass",
+      "humanValidated": false,
+      "canonical1to1Validated": false
+    },
+    {
+      "candidateId": "sentry_post",
+      "sceneIds": [
+        "p87_15_night_defense"
+      ],
+      "coverageStatus": "unrepresented",
+      "baselineRelation": "no_specific_asset",
+      "category": "scene-composition",
+      "triageState": "unrepresented-night-defense",
+      "classificationFr": "Position de surveillance",
+      "decisionFr": "Conserver la lacune du beat nocturne ; ne pas la fermer avec les accessoires du camp de jour.",
+      "reasonFr": "Dans la matrice, ce concept est le poste de veille nocturne du bivouac (p87_15_night_defense). Aucun petit bâtiment spécifique n’est attesté ici ; le poste du camp et son chapeau ne couvrent pas ce moment.",
+      "references": [
+        {
+          "id": "avpg-355",
+          "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-355.jpg",
+          "sha256": "faf6b9d245b11fa3c2d076e0c8bd1cd098e44f354ca8323afefaa2f3948b32aa",
+          "inspection": "inherited-from-source-audit-not-new-D-native-inspection"
+        },
+        {
+          "id": "avpg-360",
+          "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-360.jpg",
+          "sha256": "4bdd96b04243bcc060ceb1a22211582dd47da8b6fc813789fab4b3341ea459b0",
+          "inspection": "inherited-from-source-audit-not-new-D-native-inspection"
+        },
+        {
+          "id": "avpg-365",
+          "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-365.jpg",
+          "sha256": "303ed3ef3a41ebccb386afc78ef70d80c9040cb6f0206356264eeb392753cc8c",
+          "inspection": "inherited-from-source-audit-not-new-D-native-inspection"
+        },
+        {
+          "id": "avpg-370",
+          "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-370.jpg",
+          "sha256": "9d519632760216b7500586f719b8d2ed00f1afd98443ce87a23c488e4c277917",
+          "inspection": "inherited-from-source-audit-not-new-D-native-inspection"
+        },
+        {
+          "id": "avpg-375",
+          "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-375.jpg",
+          "sha256": "b7edfad1a3a22af86426641a542b7095b407723aaf122c6e853d017179382094",
+          "inspection": "inherited-from-source-audit-not-new-D-native-inspection"
+        },
+        {
+          "id": "avpg-380",
+          "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-380.jpg",
+          "sha256": "feadc53978083b14b674c7505aa9ad16bc780673c2e72a5a609660e91bab8d6b",
+          "inspection": "inherited-from-source-audit-not-new-D-native-inspection"
+        },
+        {
+          "id": "avpg-385",
+          "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-385.jpg",
+          "sha256": "334b08cc5b33ee6fd4e727b2841735b62823b6e5a49b72a9b8e95f931bd33a51",
+          "inspection": "inherited-from-source-audit-not-new-D-native-inspection"
+        }
+      ],
+      "judgmentSource": "Existing research D / C baseline; no new generation or new film judgment in this documentation pass",
+      "humanValidated": false,
+      "canonical1to1Validated": false
+    },
+    {
+      "candidateId": "shockwave",
+      "sceneIds": [
+        "p87_24_self_destruct"
+      ],
+      "coverageStatus": "unrepresented",
+      "baselineRelation": "no_specific_asset",
+      "category": "procedural-event",
+      "triageState": "unrepresented-event",
+      "classificationFr": "Effet temporel",
+      "decisionFr": "Éclairage, mouvement de caméra et réactions temporelles ; pas de cercle dessiné sans référence.",
+      "reasonFr": "MSC11951 prouve l’éblouissement. Les captures suivantes montrent la cabine et les conséquences ; aucune onde circulaire isolée n’a été observée.",
+      "references": [
+        {
+          "id": "msc-11951",
+          "url": "https://i0.wp.com/imgs.screencaps.us/198/7-predator/full/predator-movie-screencaps.com-11951.jpg?ssl=1",
+          "sha256": "1a1e27f2a7d5dc0f31e17dcd31eaa74b7df69be92b01e77d31145cf913c12007",
+          "bytes": 87567,
+          "dimensions": [
+            1920,
+            1040
+          ],
+          "inspection": "native"
+        },
+        {
+          "id": "msc-11956",
+          "url": "https://i0.wp.com/imgs.screencaps.us/198/7-predator/full/predator-movie-screencaps.com-11956.jpg?ssl=1",
+          "sha256": "c678c463ef33ad9cb959cdd7a34cec242bdc01beeb832c001afbd610f27090f0",
+          "bytes": 43878,
+          "dimensions": [
+            1920,
+            1040
+          ],
+          "inspection": "contact-sheet"
+        },
+        {
+          "id": "avpg-637",
+          "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-637.jpg",
+          "sha256": "3e1ce4edbed40ecbcb31386e4afd8933aadbc65a7c26fb772d7d47eea2bab080",
+          "bytes": 104710,
+          "dimensions": [
+            1000,
+            537
+          ],
+          "inspection": "native"
+        }
+      ],
+      "judgmentSource": "Existing research D / C baseline; no new generation or new film judgment in this documentation pass",
+      "humanValidated": false,
+      "canonical1to1Validated": false
+    },
+    {
+      "candidateId": "spent_cases",
+      "sceneIds": [
+        "p87_13_blain_and_barrage"
+      ],
+      "coverageStatus": "unrepresented",
+      "baselineRelation": "no_specific_asset",
+      "category": "procedural-particles",
+      "triageState": "no-detailed-specific-object-reference",
+      "classificationFr": "Particules sans prop détaillé prouvé",
+      "decisionFr": "Employer éventuellement des particules sobres ; aucun modèle de douille exact revendiqué.",
+      "reasonFr": "302 atteste surtout la bande chargée ; les vues de tir étudiées ne donnent pas une douille isolée assez lisible pour un nouveau sprite 1:1.",
+      "references": [
+        {
+          "id": "avpg-285",
+          "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-285.jpg",
+          "inspection": "phase-C-inherited",
+          "sha256": "7e649e5a01131f57533585379b5b931d06e27d2597344d708bb0e265a0cd78b4"
+        },
+        {
+          "id": "avpg-290",
+          "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-290.jpg",
+          "inspection": "phase-C-inherited",
+          "sha256": "893a033cd386147f2f0368af153856cffd6ae23f5f1da3d9e881c1162aa10af6"
+        },
+        {
+          "id": "avpg-296",
+          "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-296.jpg",
+          "inspection": "phase-C-inherited"
+        },
+        {
+          "id": "avpg-302",
+          "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-302.jpg",
+          "inspection": "phase-C-inherited"
+        },
+        {
+          "id": "avpg-306",
+          "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-306.jpg",
+          "inspection": "phase-C-inherited"
+        },
+        {
+          "id": "avpg-309",
+          "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-309.jpg",
+          "inspection": "phase-C-inherited"
+        }
+      ],
+      "judgmentSource": "Existing research D / C baseline; no new generation or new film judgment in this documentation pass",
+      "humanValidated": false,
+      "canonical1to1Validated": false
+    },
+    {
+      "candidateId": "tripwire_stakes",
+      "sceneIds": [
+        "p87_16_trap_build"
+      ],
+      "coverageStatus": "unrepresented",
+      "baselineRelation": "no_specific_asset",
+      "category": "reference-insufficient",
+      "triageState": "unidentified-stakes",
+      "classificationFr": "Piquets distincts non identifiés",
+      "decisionFr": "Ne pas fabriquer de petits piquets de fil à partir du piège final à pieux.",
+      "reasonFr": "398–405 montrent des liens mais pas un ensemble indépendant de piquets nettement défini.531 concerne un autre piège déjà couvert.",
+      "references": [
+        {
+          "id": "avpg-398",
+          "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-398.jpg",
+          "inspection": "phase-C-inherited",
+          "sha256": "f87f45b9dfffa75c3ec2a27603af9dfca9e565803d425b2d6b305023f474c34b"
+        },
+        {
+          "id": "avpg-400",
+          "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-400.jpg",
+          "inspection": "phase-C-inherited",
+          "sha256": "98a24afad8edb1fa303f2e52c5b11b94689b6db660ccaed3c78a9cfb0d59e053"
+        },
+        {
+          "id": "avpg-405",
+          "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-405.jpg",
+          "inspection": "phase-C-inherited",
+          "sha256": "34166279881c88c39f48fcc5cc628e03e8d47bfa47da49ea26bc3d6fc566029a"
+        },
+        {
+          "id": "avpg-531",
+          "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-531.jpg",
+          "inspection": "phase-C-inherited"
+        }
+      ],
+      "judgmentSource": "Existing research D / C baseline; no new generation or new film judgment in this documentation pass",
+      "humanValidated": false,
+      "canonical1to1Validated": false
+    },
+    {
+      "candidateId": "trophy_taken",
+      "sceneIds": [
+        "p87_15_night_defense"
+      ],
+      "coverageStatus": "unrepresented",
+      "baselineRelation": "no_specific_asset",
+      "category": "narrative-state",
+      "triageState": "unrepresented-narrative-state",
+      "classificationFr": "État narratif",
+      "decisionFr": "Traiter le retrait du corps et l’état du trophée dans la progression.",
+      "reasonFr": "Un trophée pris n’est pas automatiquement un nouvel objet indépendant des corps et trophées déjà produits.",
+      "references": [],
+      "judgmentSource": "Existing research D / C baseline; no new generation or new film judgment in this documentation pass",
+      "humanValidated": false,
+      "canonical1to1Validated": false
+    }
+  ],
+  "tripwireWrongBeat": {
+    "candidateId": "tripwire",
+    "sceneIds": [
+      "p87_08_camp_recon",
+      "p87_15_night_defense"
+    ],
+    "coverageStatus": "available_elsewhere_not_selected_for_this_beat",
+    "category": "procedural-link",
+    "triageState": "wrong-associated-beat",
+    "includedInRemaining21": false,
+    "reasonFr": "Le fil attesté du piège de jour est raccordé à H09 étapes 2/3 et P06 étapes 0/1. Les occurrences historiques p87_08_camp_recon et p87_15_night_defense ne sont pas fermées par ce raccord diurne.",
+    "proceduralId": "trap-low-tripwire",
+    "currentDayTrapRoutes": [
+      "H09:2",
+      "H09:3",
+      "P06:0",
+      "P06:1"
+    ],
+    "references": [
+      {
+        "id": "avpg-405",
+        "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-405.jpg",
+        "inspection": "phase-C-inherited",
+        "sha256": "34166279881c88c39f48fcc5cc628e03e8d47bfa47da49ea26bc3d6fc566029a"
+      }
+    ],
+    "humanValidated": false,
+    "canonical1to1Validated": false
+  },
+  "blockedGenerations": [
+    {
+      "assetId": "dutch-improvised-bow",
+      "candidateIds": [
+        "improvised_bow"
+      ],
+      "origin": "historical-before-C",
+      "status": "blocked-no-output",
+      "reasonFr": "Génération refusée par le filtre de la demande ; aucun PNG produit et aucun nouvel essai de contournement.",
+      "existingAssetReusedSeparately": null,
+      "newAttemptInD": false,
+      "retryInD": false,
+      "newOutputPngInD": false,
+      "sourceReport": "docs/SCENE_COVERAGE_CONTINUATION_20261207C.json"
+    },
+    {
+      "assetId": "hunter-biomask-detached",
+      "candidateIds": [
+        "hunter_biomask_detached"
+      ],
+      "origin": "historical-before-C",
+      "status": "blocked-no-output",
+      "reasonFr": "Sortie refusée par le générateur ; aucun PNG produit et aucun nouvel essai de contournement. Un PNG V62 distinct déjà présent dans le projet est réemployé sous hunter-biomask-existing-v62.",
+      "existingAssetReusedSeparately": "hunter-biomask-existing-v62",
+      "newAttemptInD": false,
+      "retryInD": false,
+      "newOutputPngInD": false,
+      "sourceReport": "docs/SCENE_COVERAGE_CONTINUATION_20261207C.json"
+    },
+    {
+      "assetId": "claymore-prop",
+      "candidateIds": [
+        "claymore"
+      ],
+      "origin": "historical-before-C",
+      "status": "generation-blocked",
+      "reasonFr": "Image generation tool safety system rejected the output (category illicit).",
+      "existingAssetReusedSeparately": null,
+      "newAttemptInD": false,
+      "retryInD": false,
+      "newOutputPngInD": false,
+      "sourceReport": "docs/SCENE_COVERAGE_CONTINUATION_20261207C.json"
+    },
+    {
+      "assetId": "insertion-door-minigun",
+      "candidateIds": [
+        "door_m134"
+      ],
+      "origin": "historical-before-C",
+      "status": "generation-blocked",
+      "reasonFr": "Génération refusée, aucun PNG produit pour cette demande.",
+      "existingAssetReusedSeparately": null,
+      "newAttemptInD": false,
+      "retryInD": false,
+      "newOutputPngInD": false,
+      "sourceReport": "docs/SCENE_COVERAGE_CONTINUATION_20261207C.json"
+    },
+    {
+      "assetId": "billy-dropped-rifle",
+      "candidateIds": [
+        "billy_dropped_rifle"
+      ],
+      "origin": "C-new-refusal",
+      "status": "generation-blocked",
+      "reasonFr": "Sortie refusée, aucun PNG reçu. Reçu C conservé.",
+      "provenance": "art-source/blocked/billy-dropped-rifle.json",
+      "newAttemptInD": false,
+      "retryInD": false,
+      "newOutputPngInD": false,
+      "sourceReport": "docs/SCENE_COVERAGE_CONTINUATION_20261207C.json"
+    }
+  ],
+  "fallbackOnlyAssetIds": [
+    "briefing-interior-background",
+    "command-desk",
+    "dutch-river",
+    "guerrilla-pickup",
+    "medical-kit-open"
+  ],
+  "disabledStudyAssetIds": [
+    "camp-fuel-jerrycan-red",
+    "dillon-wounded",
+    "hunter-wristbomb-open"
+  ],
+  "evidence": {
+    "research": "../qa/film-integration-20261207D/references/RESEARCH_D_20261207.json",
+    "nativeReview": "../qa/film-integration-20261207D/references/NATIVE_REVIEW_20261207D.json",
+    "nativeCopiesVerified": 6,
+    "newBrowserRunPerformedByThisDocumentationPass": false,
+    "sourcePredicatesRead": true,
+    "BAndCReportsRerun": false,
+    "finalBuildOrSourceHash": null,
+    "finalHashStatus": "not-recorded-in-this-documentation-pass; final placement QA remains separately scoped"
+  },
+  "limitationsFr": [
+    "Les trois sujets film de D sont hors des 246 concepts historiques et ne sont pas ajoutés comme de nouveaux alias pour fermer d’autres lignes.",
+    "Les trois couches techniques servent à l’assemblage de composants existants ; elles ne sont pas trois nouveaux objets du film.",
+    "Les deux effets procéduraux ne sont pas deux PNG. Leur représentation reste partielle et liée aux beats documentés.",
+    "camp_perimeter et sentry_post désignent le bivouac et la défense nocturne ; les accessoires du camp guérillero ne ferment pas ces lignes.",
+    "Les propositions de routes du rapport de recherche sont distinguées ici des conditions réellement lues dans les sources.",
+    "Ce document ne réexécute pas la couverture générale des 246 alias ni les preuves d’animation historiques.",
+    "Les contrôles natifs et les observations de l’assistant ne sont pas une validation artistique humaine."
+  ],
+  "humanValidated": false,
+  "canonical1to1Validated": false
+}

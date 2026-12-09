@@ -1,0 +1,37 @@
+{
+  "schema": "independent-kok-ursa-profile-review.v1",
+  "runDate": "2026-12-05",
+  "reviewer": "producer_delta",
+  "status": "PASS",
+  "execution": "Executed once as an in-memory Node harness before this file was persisted; no additional rerun.",
+  "assertions": [
+    "pending preservation",
+    "single request",
+    "late load after actor switch",
+    "cached return",
+    "visible image error",
+    "stable fallback",
+    "preload failure",
+    "zero-width fallback"
+  ],
+  "stdout": [
+    "PASS: pending preservation, single request, late load after actor switch, cached return, visible image error, stable fallback.",
+    "PASS: preload failure keeps V0.5 and does not contaminate another actor.",
+    "PASS: zero-width decoded image falls back to V0.5."
+  ],
+  "reviewedGitBlobs": {
+    "scripts/lib/kok-ursa-profile-20261205.mjs": "6410040ea26a49e8e2d2991f27a46d7b219a35b6",
+    "scripts/lib/archive-film-visuals-20261204.mjs": "694edcd473fa219982709c85ddf1e0cd646f28ad",
+    "tests/kok-ursa-reader-20261205.test.mjs": "6eb7158bbd7a9b8cf2c9eae735734911910519ee"
+  },
+  "scope": [
+    "No combat banks or save writes detected",
+    "Profile and Gallery placement authorized by root per archive_inventory follow-up",
+    "Native profile hidden at <=1200px; Gallery handles mobile access"
+  ],
+  "limits": [
+    "Does not replace Chromium verification",
+    "Four repository tests were reviewed but not executed by this agent"
+  ],
+  "repositoryMutations": 0
+}

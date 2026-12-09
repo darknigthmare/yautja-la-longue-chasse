@@ -1,0 +1,107 @@
+name: Yautja V26 — Verified Companion Loyalty + Field Mastery
+
+on:
+  push:
+    branches:
+      - "feature/companion-loyalty-mastery-integration-v26-*"
+  pull_request:
+    paths:
+      - "app/game/systems/companionLoyaltyMasteryBridgeV26.ts"
+      - "app/game/systems/companionCombatBalanceV251.ts"
+      - "app/game/systems/companionMasteryV22.ts"
+      - "app/game/systems/companionLoyaltyContractsV1.ts"
+      - "app/game/systems/companionResidence.ts"
+      - "app/game/systems/planetInsertion.ts"
+      - "app/game/systems/galacticChronologyV1.ts"
+      - "app/game/systems/huntInsertion.ts"
+      - "app/game/GameClient.tsx"
+      - "app/game/HuntCanvas.tsx"
+      - "app/game/CompanionResidencePanel.tsx"
+      - "tests/companion-loyalty-mastery-bridge-v26.test.mjs"
+      - "tests/companion-residence.test.mjs"
+      - "tests/hunt-insertion.test.mjs"
+      - "tests/temporal-departure-warning-v1.test.mjs"
+      - "tests/historical-legacy-connections-v19.test.mjs"
+      - "tests/helpers/homeworld-scene-ssr-v78.mjs"
+      - "package.json"
+      - "package-lock.json"
+      - "tsconfig.json"
+      - "next.config.*"
+      - "eslint.config.*"
+      - ".github/workflows/yautja-companion-loyalty-v26.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify-campaign-integration:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      CI: "1"
+      NEXT_TELEMETRY_DISABLED: "1"
+      ELECTRON_SKIP_BINARY_DOWNLOAD: "1"
+    steps:
+      - name: Sparse checkout (gameplay code, fixtures, but no multi-GB artwork)
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/*/
+            /app/
+            /tests/
+            /scripts/
+            /build/
+            /.openai/
+            /content/the-pit/les-masques-brises/
+            /package.json
+            /package-lock.json
+            /tsconfig.json
+            /next.config.*
+            /eslint.config.*
+            /public/game/ships/v13/classic-predator-spaceship-top.webp
+            /public/game/assets/v14/hunter-kit/manifest.json
+            /public/game/assets/v15/trophies/manifest.json
+            /public/game/assets/v16/franchise-trophies/manifest.json
+            /public/game/assets/v17/enemy-trophies/manifest.json
+            /public/game/assets/v18/enemy-trophy-gameplay/manifest.json
+            /public/game/assets/v28/sprite-review/manifest.json
+            /public/game/clan-ship/props/manifest.json
+            /public/game/companions/actors-v1/manifest.json
+            /public/game/amengi-v1/runtime/manifest.json
+            /public/game/amengi-v1/production-v2/manifest.json
+      - name: Node 22 + npm cache
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "22"
+          cache: npm
+      - name: Locked dependencies without desktop postinstall binaries
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Native gameplay, loyalty, historic departures and triad regressions
+        run: >-
+          node --experimental-strip-types --test --test-concurrency=1
+          tests/companion-loyalty-mastery-bridge-v26.test.mjs
+          tests/companion-residence.test.mjs
+          tests/hunt-insertion.test.mjs
+          tests/temporal-departure-warning-v1.test.mjs
+          tests/historical-legacy-connections-v19.test.mjs
+      - name: Generate project types
+        run: node node_modules/next/dist/bin/next typegen
+      - name: Typecheck all native code
+        env:
+          NODE_OPTIONS: --max-old-space-size=4096
+        run: npm run typecheck
+      - name: Lint updated game modules and JSX
+        run: >-
+          node node_modules/eslint/bin/eslint.js --max-warnings=0
+          app/game/systems/companionLoyaltyMasteryBridgeV26.ts
+          app/game/GameClient.tsx
+          app/game/HuntCanvas.tsx
+          app/game/CompanionResidencePanel.tsx

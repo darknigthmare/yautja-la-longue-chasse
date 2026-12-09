@@ -1,0 +1,19 @@
+{
+  "status": "PRESERVED_BEFORE_SHARED_COMPONENT_CHANGE",
+  "reason": "The mounted profile opacity correction changes HunterRigPreview; the native browser proof will be rerun against the final shared component.",
+  "files": {
+    "classic-climbing-left-retracted.png": "6e81844544af171351a05de6db399ed4405332c6d7159c5ced7dab6edb98598a",
+    "classic-native-idle.png": "79e98308b06bd07fc78bd4c6d2b92f3df949cf14ae24bfc7df2364a6b7e478af",
+    "classic-running-left-open.png": "37f5d282281fcacdf2ed558e2ac416a3350802f1293269a00f56858ed3805951",
+    "elder-native-idle.png": "718d5bfd620eaee3abd1910a96782f2bab42e77a094619569a91d929b52cd64b",
+    "feral-native-idle.png": "9eb351d44974a1479f69a0686013e7aa40b4db80734476e2f687154f1fa6c1d0",
+    "huntress-native-idle.png": "3448425aadd06479fcabf3bed61b1e524c3f5d36f45a10efbdfb1d28d54a22fd",
+    "report.json": "6f9a1861350304b891f10b75ce650b1c2fdc1abb62f61cce70236528f8a74d11",
+    "super-failed-cut-original-open-lid.png": "6b09e6420f39e25e535183ee81748cab794bc55d6b532fb0faf7e334ff76087c",
+    "super-native-idle.png": "a98fbb39d888aef29f5500533b9c4d82b1806c66dee3963e5622b4190bc9a611",
+    "super-wolf-custom-colors.png": "e9dd0275220de2ef59f8e24400eb1569666b3942fb7edefa78f5235b07c6bcd6",
+    "super-wolf-unequipped.png": "4362f8bd0a65f230a5de45947547becfb8a98088c0c82206c35a2e446e94436b",
+    "young-native-idle.png": "8a75a43646799f1029436495337cba20aba3b4ab5e74ea36f0a0c8ca604f37d3",
+    "validation.json": "e780a96e8640a778181f354d0d175f30a7b6016b173d5a2a9e4584877cefcff0"
+  }
+}

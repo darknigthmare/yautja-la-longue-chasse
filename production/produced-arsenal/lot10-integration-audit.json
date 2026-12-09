@@ -1,0 +1,204 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-04",
+  "baseCommit": "c741751e83c3b1f02a070aea1dd7ec6308de453c",
+  "scope": "LOT10 intake; lightweight comparison against published runtime equipment and the local source inventory",
+  "baseline": {
+    "equipmentEntries": 35,
+    "weaponModels": 34,
+    "gearModels": 1,
+    "nativeAssets": 54,
+    "boundVisuals": 45,
+    "catalogueSha256": "bf67839ec79f69f23ee8ff10b8fa53f4d3428a137b9a937e8bc8934b28526bec"
+  },
+  "sourceInventory": {
+    "path": "docs/customisation-yautja-v181-source-inventory.csv",
+    "sha256": "ce9c5d4119e1a92bf8dc9951a6f2742ffc74822de599bbcc44310a2d31596cfc"
+  },
+  "candidates": [
+    {
+      "priority": 1,
+      "proposedEntryId": "cracked-tusk-spear-neca",
+      "referenceId": "v182-kenner13-arme-cracked-tusk-lance",
+      "label": "Cracked Tusk — lance",
+      "functionalFamily": "polearm",
+      "proposedBinding": {
+        "kind": "weapon",
+        "id": "polearm"
+      },
+      "localReferenceSource": "https://store.necaonline.com/blogs/news/shipping-this-week-predator-7-scale-action-figures-series-13",
+      "localReferenceNote": "Lance confirmée pour Cracked Tusk. Calque 2D et vues de référence non validés : ne pas substituer un faux sprite au modèle existant.",
+      "absentFromCatalogue": true,
+      "status": "deferred-not-generated",
+      "reviewReason": "Photos NECA inspectées : géométrie télescopique très proche du Combistick City déjà présent, décoration différente. Différence de modèle non démontrée ; non compté comme nouveauté.",
+      "verifiedPrimarySource": "https://store.necaonline.com/blogs/news/shipping-this-week-predator-7-scale-action-figures-series-13"
+    },
+    {
+      "priority": 2,
+      "proposedEntryId": "valkyrie-norse-hammer-phg",
+      "referenceId": "arme-phgvalkyrie-valkyrie-norse-hammer",
+      "label": "Valkyrie — Norse Hammer",
+      "functionalFamily": "maul",
+      "proposedBinding": {
+        "kind": "weapon",
+        "id": "heavy-melee"
+      },
+      "localReferenceSource": "https://forum.predator.illfonic.com/t/patch-notes-2-14/18974",
+      "localReferenceNote": "Référence de média à décliner en véritable calque 2D avant fidélité 1:1.",
+      "absentFromCatalogue": true,
+      "status": "deferred-not-generated",
+      "reviewReason": "Existence confirmée par IllFonic ; anciennes images de détail Flickr inaccessibles. La promotion Steam inspectée coupe la tête du marteau. Référence complète utilisable non obtenue dans ce lot.",
+      "verifiedPrimarySource": "https://blog.playstation.com/2021/02/16/new-year-new-mode-new-content-for-predator-hunting-grounds/"
+    },
+    {
+      "priority": 3,
+      "proposedEntryId": "oni-chain-whip-phg",
+      "referenceId": "arme-phgoni-oni-chain-whip",
+      "label": "Oni — Chain Whip",
+      "functionalFamily": "whip",
+      "proposedBinding": {
+        "kind": "weapon",
+        "id": "whip"
+      },
+      "localReferenceSource": "https://forum.predator.illfonic.com/t/oni-predator-is-here/36985",
+      "localReferenceNote": "Référence de média à décliner en véritable calque 2D avant fidélité 1:1.",
+      "absentFromCatalogue": true,
+      "status": "deferred-not-generated",
+      "reviewReason": "Les deux images officielles inspectées montrent un mécanisme long monté au poignet et replié. La géométrie du fouet déployé n’est pas montrée et un rendu comme fouet tenu serait erroné.",
+      "verifiedPrimarySource": "https://forum.predator.illfonic.com/t/oni-predator-is-here/36985"
+    },
+    {
+      "priority": 4,
+      "proposedEntryId": "viking-battle-axe-phg",
+      "referenceId": "v182-illfonic-arme-viking-battle-axe",
+      "label": "Viking — Battle Axe",
+      "functionalFamily": "axe",
+      "proposedBinding": {
+        "kind": "weapon",
+        "id": "heavy-melee"
+      },
+      "localReferenceSource": "https://predator.illfonic.com/",
+      "localReferenceNote": "Hache de combat du DLC Viking (IllFonic). Calque 2D et vues de référence non validés : ne pas substituer un faux sprite au modèle existant.",
+      "absentFromCatalogue": true,
+      "status": "deferred-not-generated",
+      "reviewReason": "Existence confirmée par IllFonic ; anciennes images de détail Flickr inaccessibles. La promotion Steam inspectée cache et coupe une partie de la hache. Référence complète utilisable non obtenue dans ce lot.",
+      "verifiedPrimarySource": "https://blog.playstation.com/2020/10/27/october-free-update-and-new-paid-dlc-arrive-in-predator-hunting-grounds/"
+    }
+  ],
+  "selectionConstraints": [
+    "Reference audit must confirm visible geometry and review attempt history before retaining any generated image.",
+    "Cracked Tusk and Golden Angel discs are not counted as new weapon models without demonstrated geometry distinct from the existing City disc.",
+    "Ahab two- and three-blade configurations would be grouped into one logical wrist-blade model, not counted as independent weapons solely because of a view or state.",
+    "An Assassin wrist cannon cannot use the shoulder-caster or hand-rifle rendering path without a justified runtime extension.",
+    "Existing Feral separated blade remains inspection-only; an incomplete component does not imply a complete deployed weapon."
+  ],
+  "testsAtIntake": "Not repeated: published LOT09 tests and CI already passed; run targeted checks after retained LOT10 integration.",
+  "reserveCandidates": [
+    {
+      "proposedEntryId": "ahab-wrist-blades-neca",
+      "referenceIds": [
+        "v183-ahab-lames-poignet-ahab-gauntlet-a-2-lames",
+        "v183-ahab-arme-secondaire-ahab-gauntlet-a-3-lames"
+      ],
+      "functionalFamily": "wrist-blades",
+      "proposedBinding": {
+        "kind": "weapon",
+        "id": "wristblades"
+      },
+      "status": "retained-and-integrated-two-blade-configuration",
+      "constraint": "Lames seules avec racine identifiable ; les deux configurations ne constituent pas deux nouveaux modèles. Un gauntlet complet nécessiterait de masquer le boîtier générique."
+    },
+    {
+      "proposedEntryId": "exiled-hook-war-club-phg",
+      "referenceIds": [
+        "v182-illfonic-arme-exiled-hook"
+      ],
+      "functionalFamily": "maul",
+      "proposedBinding": {
+        "kind": "weapon",
+        "id": "heavy-melee"
+      },
+      "status": "retained-and-integrated",
+      "primarySources": [
+        "https://forum.predator.illfonic.com/t/patch-notes-2-28/24642",
+        "https://blog.playstation.com/?p=355980"
+      ],
+      "referenceImageUrl": "https://blog.playstation.com/tachyon/2021/10/cc1c84a86606a800f07a8e03a939a788d4ccf924-scaled.jpg",
+      "constraint": "Hook est nommé comme variante visuelle du War Club dans PHG. Famille lourde candidate ; sa géométrie distincte doit être confirmée, sans revendiquer des statistiques PHG dans notre jeu."
+    }
+  ],
+  "retainedIntegrations": [
+    {
+      "entryId": "ahab-wrist-blades-neca",
+      "assetId": "ahab-wrist-blades-neca",
+      "binding": {
+        "kind": "weapon",
+        "id": "wristblades"
+      },
+      "visualRole": "main",
+      "state": "extended",
+      "nativeSha256": "346ec6eb804bdba8040e458760b259dfebcece97308dd134835b61fceeb6e65f"
+    },
+    {
+      "entryId": "exiled-hook-war-club-phg",
+      "assetId": "exiled-hook-war-club-phg",
+      "binding": {
+        "kind": "weapon",
+        "id": "heavy-melee"
+      },
+      "visualRole": "main",
+      "state": "default",
+      "nativeSha256": "13f1f3393fd7f87fadda0056e6115149da63ee2f7d5f4a7d45f472cda55f83e4"
+    }
+  ],
+  "productionComplete": true,
+  "deferredCandidates": [
+    {
+      "id": "cracked-tusk-spear-neca",
+      "status": "not-generated",
+      "reasonFr": "Photos NECA inspectées : géométrie télescopique très proche du Combistick City déjà présent, décoration différente. Différence de modèle non démontrée ; non compté comme nouveauté.",
+      "referenceSource": "https://store.necaonline.com/blogs/news/shipping-this-week-predator-7-scale-action-figures-series-13"
+    },
+    {
+      "id": "oni-chain-whip-phg",
+      "status": "not-generated",
+      "reasonFr": "Les deux images officielles inspectées montrent un mécanisme long monté au poignet et replié. La géométrie du fouet déployé n’est pas montrée et un rendu comme fouet tenu serait erroné.",
+      "referenceSource": "https://forum.predator.illfonic.com/t/oni-predator-is-here/36985"
+    },
+    {
+      "id": "valkyrie-norse-hammer-phg",
+      "status": "not-generated",
+      "reasonFr": "Existence confirmée par IllFonic ; anciennes images de détail Flickr inaccessibles. La promotion Steam inspectée coupe la tête du marteau. Référence complète utilisable non obtenue dans ce lot.",
+      "referenceSource": "https://blog.playstation.com/2021/02/16/new-year-new-mode-new-content-for-predator-hunting-grounds/"
+    },
+    {
+      "id": "viking-battle-axe-phg",
+      "status": "not-generated",
+      "reasonFr": "Existence confirmée par IllFonic ; anciennes images de détail Flickr inaccessibles. La promotion Steam inspectée cache et coupe une partie de la hache. Référence complète utilisable non obtenue dans ce lot.",
+      "referenceSource": "https://blog.playstation.com/2020/10/27/october-free-update-and-new-paid-dlc-arrive-in-predator-hunting-grounds/"
+    },
+    {
+      "id": "assassin-wrist-cannon-neca",
+      "status": "not-generated",
+      "reasonFr": "Accessoire confirmé par NECA, mais le rendu fonctionnel du canon de poignet nécessiterait un ancrage dédié. Aucun raccord trompeur à l’épaule ou en main proposé.",
+      "referenceSource": "https://store.necaonline.com/products/predator-2018-deluxe-armored-assassin-predator-12-inch-action-figure"
+    },
+    {
+      "id": "golden-angel-flintlock-neca",
+      "status": "not-generated",
+      "reasonFr": "Accessoire confirmé par NECA ; son profil de pistolet à un coup demanderait une extension distincte. Sélection reportée au profit des deux modèles compatibles déjà sourcés.",
+      "referenceSource": "https://store.necaonline.com/blogs/toy-fair/toy-fair-2018-day-2-reveals-action-figures-from-aliens-series-13-alien-vs-predator-arcade-more"
+    }
+  ],
+  "finalCounts": {
+    "equipmentEntries": 37,
+    "weaponModels": 36,
+    "gearModels": 1,
+    "nativeAssets": 56,
+    "boundVisuals": 47,
+    "auxiliaryAssets": 9
+  },
+  "runtimeChangesImplemented": "Conserver explicitement les dix modèles par défaut du LOT09 ; les sélections explicites restent prioritaires et un catalogue réduit conserve un repli vers une arme de la bonne famille. Aucun changement de statistiques ni de sauvegarde.",
+  "verificationStatus": "44 targeted arsenal tests passed; code and catalogue stabilized for common delivery verification",
+  "historicalSourceAuditProofsPreserved": true
+}

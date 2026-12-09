@@ -1,0 +1,40 @@
+{
+  "id": "bell206-jetranger",
+  "generator": "OpenAI image_gen builtin",
+  "createdAt": "2026-12-05",
+  "prompt": "Create ONE isolated complete 2D game vehicle sprite: the SMALL Bell 206 JetRanger helicopter parked on the coastal base helipad in the attached frames from Predator (1987). Match this specific small dark olive scout helicopter, clearly distinct from the larger Bell 212 Twin Huey. Slender rounded cabin with faceted dark front glazing, compact single-engine hump, long thin tail boom, two-blade main rotor, small tail rotor and two landing skids. Broadside left-facing view with only a slight front three-quarter angle. Reconstruct the portions hidden by foreground people, preserving realistic Bell 206 structure, original dull olive military color and weathering. Rotor in a single static readable orientation, no motion disc. Entire main rotor tips, tail rotor, nose and skids must fit comfortably inside a wide canvas with margin, no cropping. Detailed hand-painted semi-realistic 2D game sprite with restrained fine pixel texture and clean silhouette. Soft neutral daylight for readability. TRANSPARENT alpha background. Only helicopter: no helipad, people, sea, landscape, dust, smoke, cast shadow, vignette, text, logos, invented registration numbers or extra poses. One static sprite.",
+  "transparentRequested": true,
+  "references": [
+    {
+      "role": "film-screencap",
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-007.jpg",
+      "filename": "predator1-bluray-007.jpg",
+      "sha256": "16f71ca829d57ae4ede0d13e610ca2d5a4ccef26591dd38a9ae13695ca76bf1d"
+    },
+    {
+      "role": "film-screencap",
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-009.jpg",
+      "filename": "predator1-bluray-009.jpg",
+      "sha256": "07f5d413eb81a07e81cf64b8e8000792fd1e9f348de6191b433bf6a73516f811"
+    }
+  ],
+  "file": "assets/bell206-jetranger.png",
+  "generatedSourceBasename": "exec-17f63e64-561c-4648-8e57-38624dca58b6.png",
+  "sha256": "1643296820dcca628ec741af41372d41f310221ea8c816d0be4e826f1c02ed10",
+  "width": 2172,
+  "height": 724,
+  "alphaExtrema": [
+    0,
+    255
+  ],
+  "bounds": {
+    "x": 52,
+    "y": 35,
+    "width": 2040,
+    "height": 663
+  },
+  "reviewStatus": "reference-guided-candidate",
+  "humanValidated": false,
+  "frames": 1,
+  "pixelEdits": []
+}

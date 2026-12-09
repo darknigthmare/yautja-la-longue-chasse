@@ -34,6 +34,9 @@ yarn-error.log*
 # vercel
 .vercel
 
+# Independent local QA build directories
+.next-dev-*/
+
 # typescript
 next-env.d.ts
 *.tsbuildinfo
@@ -41,5 +44,54 @@ next-env.d.ts
 /.wrangler/
 /outputs/
 /work/
+/work-local/
+/.work-local/
+/tmp/
 /dev-server.log
 /dev-server.err.log
+/asset-pipeline*.log
+/rig-lab-server*.log
+
+# python tooling
+__pycache__/
+*.py[cod]
+
+# owner-only DLC: never publish this local reference/asset tree
+/private-dlc/
+
+# Supabase CLI local cache, never application source.
+/supabase/.temp/
+
+# --- Claude Code Game Studios (CCGS) local files ---
+.claude/settings.local.json
+CLAUDE.local.md
+project.local.yaml
+production/session-logs/
+production/session-state/active.md
+.claude/agent-memory/
+.claude/worktrees/
+.scratch/
+docs/consistency-failures.md
+
+# Optional agent catalog checkouts
+/.ai-tools/3dviz-pro-max/upstream/
+/.ai-tools/gamedev-skills/upstream/
+
+# Generated for the local game and desktop package.
+/public/game/dlc/prey-1719/
+# Main-menu background sources (GPT Image PNG: plates, cuts, extras, shared, actors) stay out of git;
+# their sha256 ledger art-source/main-menu-backgrounds-v1/sources.sha256.json is committed.
+art-source/main-menu-backgrounds-v1/**/*.png
+art-source/main-menu-backgrounds-v1/**/*.png.tmp
+
+# Reproducible players assembled from the selected extracted DLC releases.
+/public/game/dlc/predator-1987/
+/public/game/dlc/avp-2004-predator/
+/public/game/dlc/avpr-wolf/
+/public/game/dlc/the-predator-2018/
+/public/game/dlc/jim-hopper/
+/public/game/dlc/predator-2-1990/
+/public/game/dlc/killer-of-killers/
+# Installation descriptors; pack panoramas remain versioned.
+/public/game/dlc/the-pit/status.json
+/public/game/dlc/the-pit/pit-*/manifest.json

@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "id": "blade-fighter-capture-jaw-neca",
+  "status": "native-rgba-reassembly-verified",
+  "masterSha256": "2693135e11fba1b18cbdde53f80ff5c7481cd01a437b6a6ba25e261124a619f6",
+  "masterMode": "RGBA",
+  "width": 724,
+  "height": 2172,
+  "partCount": 4,
+  "sourceScale": 1,
+  "visiblePixels": 555292,
+  "transparentPixels": 1017236,
+  "sumPartVisiblePixels": 555292,
+  "assignment": "exactly-one-owner-for-every-alpha-positive-pixel",
+  "maxAlphaError": 0,
+  "maxVisibleChannelError": 0,
+  "differentVisibleRgbaPixels": 0,
+  "maxAllRgbaChannelError": 5,
+  "differentAllRgbaPixels": 950,
+  "transparentRgbDifferencePixels": 950,
+  "allRgbaPixelsEqual": false,
+  "sourceNativeRgbaSha256": "c0a74a7338f44d520a6b1cb1fb9977aca272de922e7c57c2061d5ca9dd9cddfc",
+  "recomposedNativeRgbaSha256": "fbc518c9590cc79c8ff8796c7eb59cc282c378ee2d20cc1300349e4b662fd15a",
+  "recomposedPngSha256": "ca785d771ed7da8ddf2ef46e45f5c2c54d144d996414e7cd21a5249694a0d322",
+  "verificationMethod": "Decode saved part PNGs, alpha-composite at integer sourceRect origins, compare every channel.",
+  "masterFileUnchanged": true,
+  "resampling": "none",
+  "paintedPixels": 0,
+  "synthesizedHiddenPixels": 0,
+  "tool": {
+    "name": "Pillow",
+    "version": "13.0.0"
+  },
+  "doesNotEstablish": [
+    "canonical-1-to-1",
+    "hidden-surfaces",
+    "mechanical-hinges",
+    "vehicle-runtime-integration",
+    "playtested-gameplay"
+  ]
+}

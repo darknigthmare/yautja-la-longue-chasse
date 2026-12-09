@@ -1,0 +1,16 @@
+{
+  "watchedFiles": 4477,
+  "categories": {
+    "app/game": 1933,
+    "project configs": 4,
+    "production verification runner": 1,
+    "runtime PNG additions": 86,
+    "scripts": 1021,
+    "tests": 1432
+  },
+  "collection": "All existing files returned by rg --files app/game tests scripts with extensions ts/tsx/js/mjs/cjs/json/css/py; all new/modified ts/tsx/js/mjs/cjs versus 6233a9b; the 8 mounted-body-profile and 78 native-accessory runtime PNGs; package.json, package-lock.json, eslint.config.mjs, tsconfig.json.",
+  "executedTests": "Only the same 22 unique files listed in test-command.json are executed. This is the complete rerun after the shared profile compositor correction.",
+  "excluded": "node_modules, historical production artwork, generated QA reports/logs/captures, docs, and unrelated public images are not globally fingerprinted by this pass.",
+  "verificationRunner": "production/mounted-perspective-20261206/qa/typecheck.mjs is fingerprinted and linted; it is not invoked or imported by the combined test command.",
+  "previousGate": "production/mounted-perspective-20261206/qa/before-profile-crossfade/"
+}

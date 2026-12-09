@@ -1,0 +1,1376 @@
+{
+  "variant": {
+    "id": "series03-narin-twin-cannon",
+    "name": "Sculpture à double canon d’épaule",
+    "referenceId": "series03-narin-twin-cannon-ref",
+    "description": "Sculpture à double canon d’épaule.",
+    "fullBodySrc": "/assets/user-variants/series03-narin-twin-cannon/full.png",
+    "referenceSrc": "/assets/user-variants/series03-narin-twin-cannon-ref.webp",
+    "bindPoints": {
+      "root": {
+        "x": 128,
+        "y": 366
+      },
+      "pelvis": {
+        "x": 128.0,
+        "y": 196.71
+      },
+      "torso": {
+        "x": 128.0,
+        "y": 196.71
+      },
+      "head": {
+        "x": 128.0,
+        "y": 116.682
+      },
+      "armBackUpper": {
+        "x": 83.54401,
+        "y": 128.994
+      },
+      "armBackLower": {
+        "x": 61.31601,
+        "y": 170.547
+      },
+      "handBack": {
+        "x": 43.12947,
+        "y": 212.1
+      },
+      "armFrontUpper": {
+        "x": 172.45599,
+        "y": 128.994
+      },
+      "armFrontLower": {
+        "x": 194.68399,
+        "y": 170.547
+      },
+      "handFront": {
+        "x": 212.87053,
+        "y": 212.1
+      },
+      "legBackUpper": {
+        "x": 103.75128,
+        "y": 212.1
+      },
+      "legBackLower": {
+        "x": 92.603,
+        "y": 273.66
+      },
+      "footBack": {
+        "x": 84.908,
+        "y": 344.454
+      },
+      "legFrontUpper": {
+        "x": 152.24872,
+        "y": 212.1
+      },
+      "legFrontLower": {
+        "x": 163.397,
+        "y": 273.66
+      },
+      "footFront": {
+        "x": 171.092,
+        "y": 344.454
+      }
+    },
+    "artStatus": "generated-unvalidated",
+    "fidelityNote": "Référence utilisateur conservée. 876 × 1287 — vue entière ou quasi entière. Parties cachées/reconstituées : visage sous le masque lorsqu’il est caché, surfaces sous équipement, angles absents de la source, palette non établie par la source monochrome. Adaptation de la sculpture Narin; palette monochrome de travail conforme à la référence non peinte, sans invention de couleurs officielles. Crête naturelle et longues mandibules restent anatomiques.; Édition native ciblée: les dreads sont retirées de la base. Le découpage de la pièce dreads exclut le haut de crête, qui demeure sur la tête biologique.; Short opaque permanent, dos et articulations cachées reconstruits. La pose d'action devient une A-pose pour le squelette du jeu; les proportions et armures nécessitent revue artistique.; Deux canons distincts avec leurs propres sprites d'arsenal; les potences portées utilisent deux pièces indépendantes. Le second utilise l'emplacement accessoire de torse chest-accent existant avec profondeur arrière.; Statut generated-unvalidated, fidélité 1:1 non certifiée. Les franges colorées de l'aperçu brut sont des pixels alpha1–6 nettoyés au seuil16; aucun recoloriage des surfaces utiles.; La tête utilise un contour anatomique normalisé dédié: crête et longues mandibules conservées sur la tête, trapèzes et épaules réaffectés au torse et bras; aucune déformation de pixels.; Chaque canon porté possède un lien explicite carriedWeaponEntryId vers son modèle actif. Le rendu conserve le canon cosmétique lorsque ce modèle est absent de l’équipement actif; lorsque le même modèle est rendu, il remplace uniquement sa propre représentation portée. Les autres supports et le second canon Narin restent indépendants.; Le premier canon conserve son attache sur l’épaule arrière/gauche lorsqu’il devient actif; le second conserve l’épaule avant/droite standard. Cette distinction visuelle ne crée pas de tir simultané et utilise toujours la famille plasma-caster existante.",
+    "defaultPartIds": [
+      "series03-narin-twin-cannon-head",
+      "series03-narin-twin-cannon-torso",
+      "series03-narin-twin-cannon-pelvis",
+      "series03-narin-twin-cannon-upper-arm-back",
+      "series03-narin-twin-cannon-upper-arm-front",
+      "series03-narin-twin-cannon-forearm-back",
+      "series03-narin-twin-cannon-forearm-front",
+      "series03-narin-twin-cannon-hand-back",
+      "series03-narin-twin-cannon-hand-front",
+      "series03-narin-twin-cannon-thigh-back",
+      "series03-narin-twin-cannon-thigh-front",
+      "series03-narin-twin-cannon-shin-back",
+      "series03-narin-twin-cannon-shin-front",
+      "series03-narin-twin-cannon-foot-back",
+      "series03-narin-twin-cannon-foot-front",
+      "series03-narin-twin-cannon-dreads",
+      "series03-narin-twin-cannon-chest",
+      "series03-narin-twin-cannon-shoulder-back",
+      "series03-narin-twin-cannon-shoulder-front",
+      "series03-narin-twin-cannon-gauntlet-back",
+      "series03-narin-twin-cannon-gauntlet-front",
+      "series03-narin-twin-cannon-belt",
+      "series03-narin-twin-cannon-loincloth",
+      "series03-narin-twin-cannon-greave-back",
+      "series03-narin-twin-cannon-greave-front",
+      "series03-narin-twin-cannon-foot-armor-back",
+      "series03-narin-twin-cannon-foot-armor-front",
+      "series03-narin-twin-cannon-backpack",
+      "series03-narin-twin-cannon-chest-accent"
+    ],
+    "weaponEntryIds": [
+      "user-series03-narin-twin-cannon-weapon-1",
+      "user-series03-narin-twin-cannon-weapon-2",
+      "user-series03-narin-twin-cannon-weapon-3"
+    ]
+  },
+  "parts": [
+    {
+      "id": "series03-narin-twin-cannon-head",
+      "variantId": "series03-narin-twin-cannon",
+      "slot": "head",
+      "name": "Tête",
+      "src": "/assets/user-variants/series03-narin-twin-cannon/head.png",
+      "bone": "head",
+      "z": 40,
+      "placement": {
+        "x": 103.94373,
+        "y": 25.60375,
+        "width": 51.32005,
+        "height": 106.24853
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-narin-twin-cannon-torso",
+      "variantId": "series03-narin-twin-cannon",
+      "slot": "torso",
+      "name": "Torse",
+      "src": "/assets/user-variants/series03-narin-twin-cannon/torso.png",
+      "bone": "torso",
+      "z": 25,
+      "placement": {
+        "x": 68.6612,
+        "y": 78.12661,
+        "width": 119.07855,
+        "height": 133.91325
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-narin-twin-cannon-pelvis",
+      "variantId": "series03-narin-twin-cannon",
+      "slot": "pelvis",
+      "name": "Bassin",
+      "src": "/assets/user-variants/series03-narin-twin-cannon/pelvis.png",
+      "bone": "pelvis",
+      "z": 27,
+      "placement": {
+        "x": 79.08558,
+        "y": 170.74326,
+        "width": 99.43259,
+        "height": 97.4279
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-narin-twin-cannon-upper-arm-back",
+      "variantId": "series03-narin-twin-cannon",
+      "slot": "upper-arm-back",
+      "name": "Bras arrière",
+      "src": "/assets/user-variants/series03-narin-twin-cannon/upper-arm-back.png",
+      "bone": "armBackUpper",
+      "z": 18,
+      "placement": {
+        "x": 37.78898,
+        "y": 92.96131,
+        "width": 60.94256,
+        "height": 91.0129
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-narin-twin-cannon-upper-arm-front",
+      "variantId": "series03-narin-twin-cannon",
+      "slot": "upper-arm-front",
+      "name": "Bras avant",
+      "src": "/assets/user-variants/series03-narin-twin-cannon/upper-arm-front.png",
+      "bone": "armFrontUpper",
+      "z": 35,
+      "placement": {
+        "x": 157.6694,
+        "y": 92.15944,
+        "width": 59.73974,
+        "height": 91.81477
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-narin-twin-cannon-forearm-back",
+      "variantId": "series03-narin-twin-cannon",
+      "slot": "forearm-back",
+      "name": "Avant-bras arrière",
+      "src": "/assets/user-variants/series03-narin-twin-cannon/forearm-back.png",
+      "bone": "armBackLower",
+      "z": 20,
+      "placement": {
+        "x": 32.57679,
+        "y": 157.51231,
+        "width": 42.09848,
+        "height": 63.74912
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-narin-twin-cannon-forearm-front",
+      "variantId": "series03-narin-twin-cannon",
+      "slot": "forearm-front",
+      "name": "Avant-bras avant",
+      "src": "/assets/user-variants/series03-narin-twin-cannon/forearm-front.png",
+      "bone": "armFrontLower",
+      "z": 37,
+      "placement": {
+        "x": 180.9238,
+        "y": 157.51231,
+        "width": 42.90035,
+        "height": 63.74912
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-narin-twin-cannon-hand-back",
+      "variantId": "series03-narin-twin-cannon",
+      "slot": "hand-back",
+      "name": "Main arrière",
+      "src": "/assets/user-variants/series03-narin-twin-cannon/hand-back.png",
+      "bone": "handBack",
+      "z": 51,
+      "placement": {
+        "x": 28.56741,
+        "y": 203.21923,
+        "width": 36.88628,
+        "height": 50.51817
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-narin-twin-cannon-hand-front",
+      "variantId": "series03-narin-twin-cannon",
+      "slot": "hand-front",
+      "name": "Main avant",
+      "src": "/assets/user-variants/series03-narin-twin-cannon/hand-front.png",
+      "bone": "handFront",
+      "z": 52,
+      "placement": {
+        "x": 190.54631,
+        "y": 203.21923,
+        "width": 37.28722,
+        "height": 50.51817
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-narin-twin-cannon-thigh-back",
+      "variantId": "series03-narin-twin-cannon",
+      "slot": "thigh-back",
+      "name": "Cuisse arrière",
+      "src": "/assets/user-variants/series03-narin-twin-cannon/thigh-back.png",
+      "bone": "legBackUpper",
+      "z": 12,
+      "placement": {
+        "x": 43.40211,
+        "y": 196.80422,
+        "width": 68.56038,
+        "height": 93.41852
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-narin-twin-cannon-thigh-front",
+      "variantId": "series03-narin-twin-cannon",
+      "slot": "thigh-front",
+      "name": "Cuisse avant",
+      "src": "/assets/user-variants/series03-narin-twin-cannon/thigh-front.png",
+      "bone": "legFrontUpper",
+      "z": 28,
+      "placement": {
+        "x": 144.03751,
+        "y": 196.80422,
+        "width": 68.96131,
+        "height": 93.41852
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-narin-twin-cannon-shin-back",
+      "variantId": "series03-narin-twin-cannon",
+      "slot": "shin-back",
+      "name": "Jambe arrière",
+      "src": "/assets/user-variants/series03-narin-twin-cannon/shin-back.png",
+      "bone": "legBackLower",
+      "z": 14,
+      "placement": {
+        "x": 51.42087,
+        "y": 257.74678,
+        "width": 58.13599,
+        "height": 97.82884
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-narin-twin-cannon-shin-front",
+      "variantId": "series03-narin-twin-cannon",
+      "slot": "shin-front",
+      "name": "Jambe avant",
+      "src": "/assets/user-variants/series03-narin-twin-cannon/shin-front.png",
+      "bone": "legFrontLower",
+      "z": 30,
+      "placement": {
+        "x": 145.24033,
+        "y": 257.74678,
+        "width": 59.73974,
+        "height": 97.82884
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-narin-twin-cannon-foot-back",
+      "variantId": "series03-narin-twin-cannon",
+      "slot": "foot-back",
+      "name": "Pied arrière",
+      "src": "/assets/user-variants/series03-narin-twin-cannon/foot-back.png",
+      "bone": "footBack",
+      "z": 16,
+      "placement": {
+        "x": 49.41618,
+        "y": 333.52403,
+        "width": 51.32005,
+        "height": 30.47128
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-narin-twin-cannon-foot-front",
+      "variantId": "series03-narin-twin-cannon",
+      "slot": "foot-front",
+      "name": "Pied avant",
+      "src": "/assets/user-variants/series03-narin-twin-cannon/foot-front.png",
+      "bone": "footFront",
+      "z": 32,
+      "placement": {
+        "x": 156.86753,
+        "y": 333.52403,
+        "width": 51.72098,
+        "height": 30.47128
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-narin-twin-cannon-dreads",
+      "variantId": "series03-narin-twin-cannon",
+      "slot": "dreads",
+      "name": "Dreadlocks grises épaisses",
+      "src": "/assets/user-variants/series03-narin-twin-cannon/dreads.png",
+      "bone": "head",
+      "z": 62,
+      "placement": {
+        "x": 85.56474,
+        "y": 42.81,
+        "width": 84.87053,
+        "height": 69.43952
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-narin-twin-cannon-chest",
+      "variantId": "series03-narin-twin-cannon",
+      "slot": "chest",
+      "name": "Harnais courbe aux attaches sculptées",
+      "src": "/assets/user-variants/series03-narin-twin-cannon/chest.png",
+      "bone": "torso",
+      "z": 44,
+      "placement": {
+        "x": 77.48183,
+        "y": 99.24,
+        "width": 101.03634,
+        "height": 86.3104
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-narin-twin-cannon-shoulder-back",
+      "variantId": "series03-narin-twin-cannon",
+      "slot": "shoulder-back",
+      "name": "Grande épaulière gauche évasée",
+      "src": "/assets/user-variants/series03-narin-twin-cannon/shoulder-back.png",
+      "bone": "armBackUpper",
+      "z": 45,
+      "placement": {
+        "x": 39.08802,
+        "y": 78.72,
+        "width": 70.72544,
+        "height": 58.75652
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-narin-twin-cannon-shoulder-front",
+      "variantId": "series03-narin-twin-cannon",
+      "slot": "shoulder-front",
+      "name": "Grande épaulière droite évasée",
+      "src": "/assets/user-variants/series03-narin-twin-cannon/shoulder-front.png",
+      "bone": "armFrontUpper",
+      "z": 46,
+      "placement": {
+        "x": 148.20727,
+        "y": 78.72,
+        "width": 70.72544,
+        "height": 58.87615
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-narin-twin-cannon-gauntlet-back",
+      "variantId": "series03-narin-twin-cannon",
+      "slot": "gauntlet-back",
+      "name": "Gantelet gauche gravé",
+      "src": "/assets/user-variants/series03-narin-twin-cannon/gauntlet-back.png",
+      "bone": "armBackLower",
+      "z": 47,
+      "placement": {
+        "x": 34.0362,
+        "y": 143.7,
+        "width": 42.43526,
+        "height": 57.16486
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-narin-twin-cannon-gauntlet-front",
+      "variantId": "series03-narin-twin-cannon",
+      "slot": "gauntlet-front",
+      "name": "Gantelet droit gravé",
+      "src": "/assets/user-variants/series03-narin-twin-cannon/gauntlet-front.png",
+      "bone": "armFrontLower",
+      "z": 48,
+      "placement": {
+        "x": 179.52853,
+        "y": 143.7,
+        "width": 42.43526,
+        "height": 58.12561
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-narin-twin-cannon-belt",
+      "variantId": "series03-narin-twin-cannon",
+      "slot": "belt",
+      "name": "Ceinture grise sculptée",
+      "src": "/assets/user-variants/series03-narin-twin-cannon/belt.png",
+      "bone": "pelvis",
+      "z": 53,
+      "placement": {
+        "x": 81.52328,
+        "y": 162.51,
+        "width": 92.95343,
+        "height": 32.19167
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-narin-twin-cannon-loincloth",
+      "variantId": "series03-narin-twin-cannon",
+      "slot": "loincloth",
+      "name": "Plaque frontale pointue",
+      "src": "/assets/user-variants/series03-narin-twin-cannon/loincloth.png",
+      "bone": "pelvis",
+      "z": 54,
+      "placement": {
+        "x": 99.70982,
+        "y": 176.19,
+        "width": 56.58035,
+        "height": 90.44596
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-narin-twin-cannon-greave-back",
+      "variantId": "series03-narin-twin-cannon",
+      "slot": "greave-back",
+      "name": "Jambière gauche sculptée",
+      "src": "/assets/user-variants/series03-narin-twin-cannon/greave-back.png",
+      "bone": "legBackLower",
+      "z": 39,
+      "placement": {
+        "x": 63.33674,
+        "y": 248.01,
+        "width": 48.49744,
+        "height": 80.11059
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-narin-twin-cannon-greave-front",
+      "variantId": "series03-narin-twin-cannon",
+      "slot": "greave-front",
+      "name": "Jambière droite sculptée",
+      "src": "/assets/user-variants/series03-narin-twin-cannon/greave-front.png",
+      "bone": "legFrontLower",
+      "z": 41,
+      "placement": {
+        "x": 144.16581,
+        "y": 248.01,
+        "width": 48.49744,
+        "height": 81.56388
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-narin-twin-cannon-foot-armor-back",
+      "variantId": "series03-narin-twin-cannon",
+      "slot": "foot-armor-back",
+      "name": "Chevillère gauche rivetée",
+      "src": "/assets/user-variants/series03-narin-twin-cannon/foot-armor-back.png",
+      "bone": "footBack",
+      "z": 44,
+      "placement": {
+        "x": 65.35747,
+        "y": 324.96,
+        "width": 44.45599,
+        "height": 40.63182
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-narin-twin-cannon-foot-armor-front",
+      "variantId": "series03-narin-twin-cannon",
+      "slot": "foot-armor-front",
+      "name": "Chevillère droite rivetée",
+      "src": "/assets/user-variants/series03-narin-twin-cannon/foot-armor-front.png",
+      "bone": "footFront",
+      "z": 45,
+      "placement": {
+        "x": 146.18654,
+        "y": 324.96,
+        "width": 44.45599,
+        "height": 40.1538
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-narin-twin-cannon-backpack",
+      "variantId": "series03-narin-twin-cannon",
+      "slot": "backpack",
+      "name": "Canon gauche et potence",
+      "src": "/assets/user-variants/series03-narin-twin-cannon/backpack.png",
+      "bone": "torso",
+      "z": 6,
+      "placement": {
+        "x": 47.17093,
+        "y": 17.16,
+        "width": 46.47672,
+        "height": 68.27269
+      },
+      "removable": true,
+      "carriedWeaponEntryId": "user-series03-narin-twin-cannon-weapon-1"
+    },
+    {
+      "id": "series03-narin-twin-cannon-chest-accent",
+      "variantId": "series03-narin-twin-cannon",
+      "slot": "chest-accent",
+      "name": "Canon droit et potence",
+      "src": "/assets/user-variants/series03-narin-twin-cannon/chest-accent.png",
+      "bone": "torso",
+      "z": 6,
+      "placement": {
+        "x": 166.39381,
+        "y": 17.16,
+        "width": 50.51817,
+        "height": 66.28499
+      },
+      "removable": true,
+      "carriedWeaponEntryId": "user-series03-narin-twin-cannon-weapon-2"
+    }
+  ],
+  "weapons": [
+    {
+      "id": "user-series03-narin-twin-cannon-weapon-1",
+      "label": "Canon gauche de la sculpture Narin · Sculpture à double canon d’épaule",
+      "family": "plasma-caster",
+      "character": "Sculpture à double canon d’épaule",
+      "binding": {
+        "kind": "weapon",
+        "id": "plasma-caster"
+      },
+      "referenceIds": [
+        "series03-narin-twin-cannon-ref"
+      ],
+      "sourceUrls": [],
+      "defaultAssetId": "user-series03-narin-twin-cannon-weapon-1",
+      "visuals": [
+        {
+          "assetId": "user-series03-narin-twin-cannon-weapon-1",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "single-component",
+      "note": "Adaptation de la référence utilisateur 4e9ae2bf39213d74fc68a9dc7596837f.webp. Arme séparée du personnage ; surfaces cachées et petits détails reconstruits. Calage de travail.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    },
+    {
+      "id": "user-series03-narin-twin-cannon-weapon-2",
+      "label": "Canon droit de la sculpture Narin · Sculpture à double canon d’épaule",
+      "family": "plasma-caster",
+      "character": "Sculpture à double canon d’épaule",
+      "binding": {
+        "kind": "weapon",
+        "id": "plasma-caster"
+      },
+      "referenceIds": [
+        "series03-narin-twin-cannon-ref"
+      ],
+      "sourceUrls": [],
+      "defaultAssetId": "user-series03-narin-twin-cannon-weapon-2",
+      "visuals": [
+        {
+          "assetId": "user-series03-narin-twin-cannon-weapon-2",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "single-component",
+      "note": "Adaptation de la référence utilisateur 4e9ae2bf39213d74fc68a9dc7596837f.webp. Arme séparée du personnage ; surfaces cachées et petits détails reconstruits. Calage de travail.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    },
+    {
+      "id": "user-series03-narin-twin-cannon-weapon-3",
+      "label": "Grande lame de poignet crantée · Sculpture à double canon d’épaule",
+      "family": "wristblades",
+      "character": "Sculpture à double canon d’épaule",
+      "binding": {
+        "kind": "weapon",
+        "id": "wristblades"
+      },
+      "referenceIds": [
+        "series03-narin-twin-cannon-ref"
+      ],
+      "sourceUrls": [],
+      "defaultAssetId": "user-series03-narin-twin-cannon-weapon-3",
+      "visuals": [
+        {
+          "assetId": "user-series03-narin-twin-cannon-weapon-3",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "single-component",
+      "note": "Adaptation de la référence utilisateur 4e9ae2bf39213d74fc68a9dc7596837f.webp. Arme séparée du personnage ; surfaces cachées et petits détails reconstruits. Calage de travail.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    }
+  ],
+  "weaponAssets": [
+    {
+      "id": "user-series03-narin-twin-cannon-weapon-1",
+      "src": "/assets/produced-arsenal/user-series03-narin-twin-cannon-weapon-1.png",
+      "width": 145,
+      "height": 213,
+      "bounds": {
+        "x": 1,
+        "y": 1,
+        "width": 143,
+        "height": 211
+      },
+      "pivot": {
+        "x": 87.0,
+        "y": 195.96
+      },
+      "pivotStatus": "source-kit-grip-working-registration",
+      "registration": {
+        "anchor": "shoulder-cannon",
+        "rigPivot": {
+          "x": 161,
+          "y": 126
+        },
+        "longSideRigPx": 83,
+        "rotationDegrees": 0,
+        "status": "working-placement",
+        "shoulderBone": "armBackUpper"
+      },
+      "sha256": "4a06d463c2c0f2a3576cd4c069652e96b808a332871d9bac4febb23c0d1fbaf6",
+      "bytes": 35309,
+      "referenceIds": [
+        "series03-narin-twin-cannon-ref"
+      ],
+      "sourceUrls": [],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "muzzle": {
+        "x": 129.05,
+        "y": 51.12
+      }
+    },
+    {
+      "id": "user-series03-narin-twin-cannon-weapon-2",
+      "src": "/assets/produced-arsenal/user-series03-narin-twin-cannon-weapon-2.png",
+      "width": 157,
+      "height": 206,
+      "bounds": {
+        "x": 0,
+        "y": 1,
+        "width": 155,
+        "height": 204
+      },
+      "pivot": {
+        "x": 50.24,
+        "y": 187.46
+      },
+      "pivotStatus": "source-kit-grip-working-registration",
+      "registration": {
+        "anchor": "shoulder-cannon",
+        "rigPivot": {
+          "x": 161,
+          "y": 126
+        },
+        "longSideRigPx": 83,
+        "rotationDegrees": 0,
+        "status": "working-placement"
+      },
+      "sha256": "fb8359ef6917d4a6242c7ee9f2e226342c0da5bec731e743c0e199ecd4af6d78",
+      "bytes": 34696,
+      "referenceIds": [
+        "series03-narin-twin-cannon-ref"
+      ],
+      "sourceUrls": [],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "muzzle": {
+        "x": 142.87,
+        "y": 37.08
+      }
+    },
+    {
+      "id": "user-series03-narin-twin-cannon-weapon-3",
+      "src": "/assets/produced-arsenal/user-series03-narin-twin-cannon-weapon-3.png",
+      "width": 91,
+      "height": 255,
+      "bounds": {
+        "x": 1,
+        "y": 1,
+        "width": 89,
+        "height": 253
+      },
+      "pivot": {
+        "x": 65.52,
+        "y": 40.800000000000004
+      },
+      "pivotStatus": "source-kit-grip-working-registration",
+      "registration": {
+        "anchor": "wrist-blades",
+        "rigPivot": {
+          "x": 193,
+          "y": 185
+        },
+        "longSideRigPx": 91,
+        "rotationDegrees": 0,
+        "status": "working-placement"
+      },
+      "sha256": "e7f1831467af97e4a225f1c8727319b104042938b1da4f7ce7fa78bef343498e",
+      "bytes": 23277,
+      "referenceIds": [
+        "series03-narin-twin-cannon-ref"
+      ],
+      "sourceUrls": [],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    }
+  ],
+  "verification": {
+    "id": "series03-narin-twin-cannon",
+    "sourceKitSha256": "a09c371d6e9a672d7ec076e4f84631ebb0455311de2b49dfec9665b737d89588",
+    "equipmentSources": {},
+    "fullCrop": [
+      5,
+      11,
+      552,
+      869
+    ],
+    "bodyCrop": [
+      571,
+      28,
+      504,
+      853
+    ],
+    "sourceBodySize": [
+      504,
+      853
+    ],
+    "bodyPartCount": 15,
+    "bodyReconstructionMaxRGBAError": 0,
+    "gearCount": 14,
+    "weaponCount": 3,
+    "assets": [
+      {
+        "path": "public/assets/user-variants/series03-narin-twin-cannon/head.png",
+        "width": 128,
+        "height": 265,
+        "sha256": "0e9098da8eb156fa63380e2c2ac5042c00dfa5f19d8be977666709b1cf520f97",
+        "bytes": 58459,
+        "visiblePixels": 24777,
+        "transparentPixels": 9143,
+        "bounds": [
+          0,
+          0,
+          128,
+          265
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-narin-twin-cannon/torso.png",
+        "width": 297,
+        "height": 334,
+        "sha256": "59ff9e27dd62ee3eb7c0013da78f8582db40df46b67e9adea980f1ef8b964909",
+        "bytes": 122835,
+        "visiblePixels": 56614,
+        "transparentPixels": 42584,
+        "bounds": [
+          0,
+          0,
+          297,
+          334
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-narin-twin-cannon/pelvis.png",
+        "width": 248,
+        "height": 243,
+        "sha256": "61835f2fda557e9725e5f7b82d6d5bf3fd7311e84091a99896db398792acb047",
+        "bytes": 57466,
+        "visiblePixels": 30283,
+        "transparentPixels": 29981,
+        "bounds": [
+          0,
+          0,
+          248,
+          243
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-narin-twin-cannon/upper-arm-back.png",
+        "width": 152,
+        "height": 227,
+        "sha256": "68a79f4fbc314a26026f6f6d349dae67ec912f082917a8e740a8424efb053df9",
+        "bytes": 38678,
+        "visiblePixels": 16156,
+        "transparentPixels": 18348,
+        "bounds": [
+          0,
+          0,
+          152,
+          227
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-narin-twin-cannon/upper-arm-front.png",
+        "width": 149,
+        "height": 229,
+        "sha256": "db101656d42603a3359efe639ffcf1bf1e9370e19da96502cc5e1fa3f4ba934c",
+        "bytes": 39349,
+        "visiblePixels": 16295,
+        "transparentPixels": 17826,
+        "bounds": [
+          0,
+          0,
+          149,
+          229
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-narin-twin-cannon/forearm-back.png",
+        "width": 105,
+        "height": 159,
+        "sha256": "5b77a9f626dee30d7793b1249da24016dde34293d7a1e2237b483221143bdd83",
+        "bytes": 23834,
+        "visiblePixels": 9329,
+        "transparentPixels": 7366,
+        "bounds": [
+          0,
+          0,
+          105,
+          159
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-narin-twin-cannon/forearm-front.png",
+        "width": 107,
+        "height": 159,
+        "sha256": "b1f390254d5b9c8cefd941a2d94fc3adb9e3242c9f41b2d4593a8461df0bd1f9",
+        "bytes": 23882,
+        "visiblePixels": 9382,
+        "transparentPixels": 7631,
+        "bounds": [
+          0,
+          0,
+          107,
+          159
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-narin-twin-cannon/hand-back.png",
+        "width": 92,
+        "height": 126,
+        "sha256": "e6d310d7f15730d963dab5a162f94bd7f726739dafb88b2823923be8e140b2a9",
+        "bytes": 16799,
+        "visiblePixels": 6001,
+        "transparentPixels": 5591,
+        "bounds": [
+          0,
+          0,
+          92,
+          126
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-narin-twin-cannon/hand-front.png",
+        "width": 93,
+        "height": 126,
+        "sha256": "7c2c0b82cc650e47a390a0386f2a10d76848c7d340b6efb54257e792cff290cc",
+        "bytes": 16648,
+        "visiblePixels": 6085,
+        "transparentPixels": 5633,
+        "bounds": [
+          0,
+          0,
+          93,
+          126
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-narin-twin-cannon/thigh-back.png",
+        "width": 171,
+        "height": 233,
+        "sha256": "f16e0201e93c35e2650814108c3a4c5810cc2d238423a307368094be4114879c",
+        "bytes": 40448,
+        "visiblePixels": 19365,
+        "transparentPixels": 20478,
+        "bounds": [
+          0,
+          0,
+          171,
+          233
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-narin-twin-cannon/thigh-front.png",
+        "width": 172,
+        "height": 233,
+        "sha256": "db2a50cb9e83f690c49235368a55797765c6cc6d4bd48cd7a23efa932a1e7710",
+        "bytes": 40923,
+        "visiblePixels": 19618,
+        "transparentPixels": 20458,
+        "bounds": [
+          0,
+          0,
+          172,
+          233
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-narin-twin-cannon/shin-back.png",
+        "width": 145,
+        "height": 244,
+        "sha256": "f759f984b58090bbcadf0d7b3fc2ba285c6ebce9d26c47f7be0fe268b1732fa3",
+        "bytes": 43821,
+        "visiblePixels": 18421,
+        "transparentPixels": 16959,
+        "bounds": [
+          0,
+          0,
+          145,
+          244
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-narin-twin-cannon/shin-front.png",
+        "width": 149,
+        "height": 244,
+        "sha256": "9ecc5af94025f978e189f0f4c4ccb9c8e36cc523297387c6f4ccae00316fe2dd",
+        "bytes": 44045,
+        "visiblePixels": 18350,
+        "transparentPixels": 18006,
+        "bounds": [
+          0,
+          0,
+          149,
+          244
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-narin-twin-cannon/foot-back.png",
+        "width": 128,
+        "height": 76,
+        "sha256": "04aece3c65d538265cae4d19982ed93c5c781f9223147536918e0cc71351e91d",
+        "bytes": 14863,
+        "visiblePixels": 5762,
+        "transparentPixels": 3966,
+        "bounds": [
+          0,
+          0,
+          128,
+          76
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-narin-twin-cannon/foot-front.png",
+        "width": 129,
+        "height": 76,
+        "sha256": "3b6b4abc86e19e57ed6cc949764e008548f6220eb99255c8621514969f645709",
+        "bytes": 15184,
+        "visiblePixels": 5763,
+        "transparentPixels": 4041,
+        "bounds": [
+          0,
+          0,
+          129,
+          76
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-narin-twin-cannon/dreads.png",
+        "width": 220,
+        "height": 180,
+        "sha256": "d4489b254c4c5ddc99b3875fdd0eef78288fd0047a3e89a5847a2bedbb36c669",
+        "bytes": 55132,
+        "visiblePixels": 23011,
+        "transparentPixels": 16589,
+        "bounds": [
+          0,
+          0,
+          220,
+          180
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-narin-twin-cannon/chest.png",
+        "width": 247,
+        "height": 211,
+        "sha256": "22f9c50768bbe7715d27c3f96c06c5cc6f3052ace933c7a79fb0857ca42b57eb",
+        "bytes": 52993,
+        "visiblePixels": 17975,
+        "transparentPixels": 34142,
+        "bounds": [
+          0,
+          0,
+          247,
+          211
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-narin-twin-cannon/shoulder-back.png",
+        "width": 195,
+        "height": 162,
+        "sha256": "8c78c9a4c558d0c2f6bff45b350148b2315e6f553059e7524e16ed60b3aaffc8",
+        "bytes": 44600,
+        "visiblePixels": 19340,
+        "transparentPixels": 12250,
+        "bounds": [
+          0,
+          0,
+          195,
+          162
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-narin-twin-cannon/shoulder-front.png",
+        "width": 191,
+        "height": 159,
+        "sha256": "43e4ecce28038708118ffcfbeface9bc394151f34d9bb7e96706480ddc22f03d",
+        "bytes": 44540,
+        "visiblePixels": 19531,
+        "transparentPixels": 10838,
+        "bounds": [
+          0,
+          0,
+          191,
+          159
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-narin-twin-cannon/gauntlet-back.png",
+        "width": 121,
+        "height": 163,
+        "sha256": "4430a2665a60ff08ca21e4c3fba7284800fbb3b1105ed42abddc72b652b39af2",
+        "bytes": 31922,
+        "visiblePixels": 12350,
+        "transparentPixels": 7373,
+        "bounds": [
+          0,
+          0,
+          121,
+          163
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-narin-twin-cannon/gauntlet-front.png",
+        "width": 119,
+        "height": 163,
+        "sha256": "e8d5c05abb54a96cd9e4d11619778a010bf9fbb54cbdb646d2cedec19f29662c",
+        "bytes": 31561,
+        "visiblePixels": 12450,
+        "transparentPixels": 6947,
+        "bounds": [
+          0,
+          0,
+          119,
+          163
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-narin-twin-cannon/belt.png",
+        "width": 231,
+        "height": 80,
+        "sha256": "bff310fa130ee7d12c5e1c484e32a5af956855b9255f5b08426be80e84c59d18",
+        "bytes": 33407,
+        "visiblePixels": 15171,
+        "transparentPixels": 3309,
+        "bounds": [
+          0,
+          0,
+          231,
+          80
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-narin-twin-cannon/loincloth.png",
+        "width": 137,
+        "height": 219,
+        "sha256": "ef6e31de4e7cb0534690265aac94a4e8370fc6fc5ba7ed2c6e85de883aa27019",
+        "bytes": 39401,
+        "visiblePixels": 17780,
+        "transparentPixels": 12223,
+        "bounds": [
+          0,
+          0,
+          137,
+          219
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-narin-twin-cannon/greave-back.png",
+        "width": 135,
+        "height": 223,
+        "sha256": "8120bf208291df0f4295d65aff2ae1e2b40ab70ba5f321dc286563f0186762e9",
+        "bytes": 46806,
+        "visiblePixels": 21232,
+        "transparentPixels": 8873,
+        "bounds": [
+          0,
+          0,
+          135,
+          223
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-narin-twin-cannon/greave-front.png",
+        "width": 132,
+        "height": 222,
+        "sha256": "70fc12c5dd07a972aa0d3c25d47bb5f351b10808ea30e79f97e58c0b21bfc0eb",
+        "bytes": 45148,
+        "visiblePixels": 20841,
+        "transparentPixels": 8463,
+        "bounds": [
+          0,
+          0,
+          132,
+          222
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-narin-twin-cannon/foot-armor-back.png",
+        "width": 93,
+        "height": 85,
+        "sha256": "f69cfa8bb4ea9275883d485c778bcc6368519eaa41b46db6f21daa4a30189653",
+        "bytes": 14345,
+        "visiblePixels": 5859,
+        "transparentPixels": 2046,
+        "bounds": [
+          0,
+          0,
+          93,
+          85
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-narin-twin-cannon/foot-armor-front.png",
+        "width": 93,
+        "height": 84,
+        "sha256": "296dd51a536eae54866ddcc224820291597a812cafac40640b7b11fadbc43db8",
+        "bytes": 13903,
+        "visiblePixels": 5641,
+        "transparentPixels": 2171,
+        "bounds": [
+          0,
+          0,
+          93,
+          84
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-narin-twin-cannon/backpack.png",
+        "width": 145,
+        "height": 213,
+        "sha256": "4a06d463c2c0f2a3576cd4c069652e96b808a332871d9bac4febb23c0d1fbaf6",
+        "bytes": 35309,
+        "visiblePixels": 13528,
+        "transparentPixels": 17357,
+        "bounds": [
+          0,
+          0,
+          145,
+          213
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-narin-twin-cannon/chest-accent.png",
+        "width": 157,
+        "height": 206,
+        "sha256": "fb8359ef6917d4a6242c7ee9f2e226342c0da5bec731e743c0e199ecd4af6d78",
+        "bytes": 34696,
+        "visiblePixels": 13679,
+        "transparentPixels": 18663,
+        "bounds": [
+          0,
+          0,
+          157,
+          206
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-narin-twin-cannon/full.png",
+        "width": 1024,
+        "height": 1536,
+        "sha256": "c5aa6315f64d51b40803e90a65e3fb269e1cc09f5cf4eb8ee91fe1047b0465b2",
+        "bytes": 1341951,
+        "visiblePixels": 675617,
+        "transparentPixels": 897247,
+        "bounds": [
+          114,
+          69,
+          911,
+          1463
+        ]
+      },
+      {
+        "path": "public/assets/produced-arsenal/user-series03-narin-twin-cannon-weapon-1.png",
+        "width": 145,
+        "height": 213,
+        "sha256": "4a06d463c2c0f2a3576cd4c069652e96b808a332871d9bac4febb23c0d1fbaf6",
+        "bytes": 35309,
+        "visiblePixels": 13528,
+        "transparentPixels": 17357,
+        "bounds": [
+          0,
+          0,
+          145,
+          213
+        ]
+      },
+      {
+        "path": "public/assets/produced-arsenal/user-series03-narin-twin-cannon-weapon-2.png",
+        "width": 157,
+        "height": 206,
+        "sha256": "fb8359ef6917d4a6242c7ee9f2e226342c0da5bec731e743c0e199ecd4af6d78",
+        "bytes": 34696,
+        "visiblePixels": 13679,
+        "transparentPixels": 18663,
+        "bounds": [
+          0,
+          0,
+          157,
+          206
+        ]
+      },
+      {
+        "path": "public/assets/produced-arsenal/user-series03-narin-twin-cannon-weapon-3.png",
+        "width": 91,
+        "height": 255,
+        "sha256": "e7f1831467af97e4a225f1c8727319b104042938b1da4f7ce7fa78bef343498e",
+        "bytes": 23277,
+        "visiblePixels": 8076,
+        "transparentPixels": 15129,
+        "bounds": [
+          0,
+          0,
+          91,
+          255
+        ]
+      }
+    ],
+    "artStatus": "generated-unvalidated",
+    "canonicalFidelity": "not-certified-1-to-1",
+    "bodyHandSideBoundary": 0.19,
+    "bodyAnatomyTop": 0.1,
+    "bodyHeadPolygon": [
+      [
+        0.36,
+        0
+      ],
+      [
+        0.65,
+        0
+      ],
+      [
+        0.65,
+        0.14
+      ],
+      [
+        0.615,
+        0.164
+      ],
+      [
+        0.617,
+        0.215
+      ],
+      [
+        0.596,
+        0.264
+      ],
+      [
+        0.57,
+        0.268
+      ],
+      [
+        0.562,
+        0.239
+      ],
+      [
+        0.516,
+        0.244
+      ],
+      [
+        0.47,
+        0.236
+      ],
+      [
+        0.447,
+        0.268
+      ],
+      [
+        0.42,
+        0.265
+      ],
+      [
+        0.407,
+        0.218
+      ],
+      [
+        0.41,
+        0.17
+      ],
+      [
+        0.38,
+        0.145
+      ]
+    ],
+    "series": "series03",
+    "sourceReferenceSha256": "d11b3d4c7a86b51f03d90028ac085d93d3f9c58aafe813cd34d34fd714fc54ed",
+    "layoutSha256": "e8d90985d8635c48d6bef50f3635a6b7e7956ab73bf4b3f5971245b2d315d05b",
+    "inventorySubjectSha256": "230db1c2a281eb2dc5b401e56ddcd13479d66a622fd61cb6cd5e7240e0483afc"
+  }
+}

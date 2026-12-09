@@ -1,0 +1,73 @@
+{
+  "sourceTree": "a4df970ad40b0a3b7e8a839d706ae609b8f3cc7c",
+  "sourceTreeEntries": 37418,
+  "sourceBlobEntries": 37414,
+  "targetCommit": "c33e19e25d2ad570dd70fae141a41b4d54007833",
+  "targetTreeEntries": 39626,
+  "targetBlobEntries": 39622,
+  "comparedPngs": 10,
+  "samePathPresent": 0,
+  "sameBlobPresent": 0,
+  "images": [
+    {
+      "path": "public/assets/produced-arsenal/ahab-wrist-blades-neca.png",
+      "sha": "b653b97f526a5ff02cfdb326a7c5b0f30c51f6d7",
+      "bytes": 758295,
+      "sha256": "346ec6eb804bdba8040e458760b259dfebcece97308dd134835b61fceeb6e65f"
+    },
+    {
+      "path": "public/assets/produced-arsenal/exiled-hook-war-club-phg.png",
+      "sha": "c61ae48c4f6abfee7729275decdbc38f906a0e68",
+      "bytes": 1120800,
+      "sha256": "13f1f3393fd7f87fadda0056e6115149da63ee2f7d5f4a7d45f472cda55f83e4"
+    },
+    {
+      "path": "public/assets/produced-bodies/elder-balanced-training-profile-left-lot10.png",
+      "sha": "7f985f0e94d46c8156549046533504aa86046de6",
+      "bytes": 546576,
+      "sha256": "b53e6078c02e197f88d7c01bf98386ec804a2affd8fd0dc157faaa13e7811685"
+    },
+    {
+      "path": "public/assets/produced-bodies/elder-balanced-training-profile-right-lot10.png",
+      "sha": "42161f1ac8767db988a3bd9acd240df4499e840f",
+      "bytes": 517110,
+      "sha256": "80b4b19b4fa2c667c5cc524eca7e0a8292da5328ea67577e7915c6277e71e29f"
+    },
+    {
+      "path": "public/assets/produced-bodies/elder-balanced-training-rear-lot10.png",
+      "sha": "063be856230156dda2644ec1012a37ec67697c27",
+      "bytes": 866617,
+      "sha256": "11fc62357aad40106bb8e413df989b2b60a24eb47767d7964c61542cf3807eb1"
+    },
+    {
+      "path": "public/assets/produced-bodies/huntress-balanced-training-profile-left-lot10.png",
+      "sha": "40e2e371ce0396694d854a7f5f02c55798646679",
+      "bytes": 1217995,
+      "sha256": "e2fb89c274dddb64449477033c9bb724186be74457aad438d675d4216d9da8e4"
+    },
+    {
+      "path": "public/assets/produced-bodies/huntress-balanced-training-profile-right-lot10.png",
+      "sha": "71cb2ac25dd000412e99ec4c333b7a55f6170ed8",
+      "bytes": 1216682,
+      "sha256": "9f89f6559f2c5779a3d4bc2a4b39a4c98f351770ba403ce9a1b320787d199d71"
+    },
+    {
+      "path": "public/assets/produced-bodies/young-lean-training-profile-left-lot10.png",
+      "sha": "b0ab8ed3fc410817d32befc1ae0b69e112f5e8c9",
+      "bytes": 1271173,
+      "sha256": "e474bd8da01b50e217bb77bbc6177c3896102b0eebaff2dd755ab6a6d2dbebe6"
+    },
+    {
+      "path": "public/assets/produced-bodies/young-lean-training-profile-right-lot10.png",
+      "sha": "38826ed279de6680ff6e25d2ef32cce373e7d2e9",
+      "bytes": 1275421,
+      "sha256": "397f568a00cbc6a45abd5ecfa4ee0f27120eef1893ddf069f3d343f6425d7b14"
+    },
+    {
+      "path": "public/assets/produced-bodies/young-lean-training-rear-lot10.png",
+      "sha": "a3b5a538a7b08efb782d426f82aa19961855bd78",
+      "bytes": 1603179,
+      "sha256": "34dce57c8cf243ffb3a2767f2931aaa68e16f2e1a5473cad1984b3e72dfcd820"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+.screen{box-sizing:border-box;position:fixed;inset:0;z-index:42;overflow:auto;background:#0c0d0b;color:#efdfc2;padding:clamp(10px,2vw,24px);font:500 .94rem system-ui}
+.screen>header,.teams,.commands,.controls{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.screen>header,.setup,.fight{max-width:1024px;margin:0 auto}.screen h2{margin:0;font:700 clamp(1.5rem,4vw,2.6rem) Georgia,serif}.screen small{color:#d4a368;letter-spacing:.08em}
+.screen button,.screen select{min-height:42px;padding:5px 11px;border:1px solid #9c7951;background:#201e19;color:#f7ecda}.screen button:disabled{opacity:.5}.screen :focus-visible{outline:2px solid #ff9364;outline-offset:2px}
+.setup{padding:1rem 0;display:grid;gap:1rem}.setup label{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.setup fieldset{display:flex;gap:15px;flex-wrap:wrap;border:1px solid #856548}.setup>p{margin:0;max-width:62ch}
+.fight{margin:12px auto 0;outline:0}.fight canvas{width:100%;height:auto;max-height:59svh;object-fit:contain;background:#060706;display:block}
+.teams{align-items:flex-start;gap:12px;margin-bottom:6px}.hud{min-width:0;flex:1;display:grid;gap:3px}.hud strong{font-size:clamp(.78rem,2vw,1.05rem)}.hud progress{width:100%;height:.6rem;accent-color:#bb6841}.hud>span,.plate span{font-size:clamp(.67rem,1.5vw,.86rem)}
+.plate{width:min(100%,230px);min-height:40px;display:flex;align-items:center;gap:7px;padding:2px 5px;background:#14130f url(/game/interface/v208/pit-team/plaque-assistance.webp) left center/100% 100% no-repeat}
+.gauge{height:26px;display:flex;align-items:center;gap:1px;width:min(100%,205px);background:url(/game/interface/v208/pit-team/jauge-equipe.webp) center/100% 100%;padding:3px 8%;box-sizing:border-box}.gauge small{font:700 .65rem system-ui;letter-spacing:0}.cell{height:9px;flex:1;background:url(/game/interface/v208/pit-team/cellule-neutre.webp) left center/100% 100%}.cell i{height:100%;display:block;background:url(/game/interface/v208/pit-team/cellule-active.webp) left center/100% 100%}
+.commands,.controls{justify-content:flex-start;margin-top:8px}.controls button{touch-action:none;user-select:none}.screen button:enabled{cursor:pointer}
+@media(max-width:600px){.screen{padding:7px}.controls button,.commands button{flex:1;padding-inline:6px}.gauge{padding-inline:6px}.teams{gap:7px}.plate img{width:26px;height:26px}}

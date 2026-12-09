@@ -1,0 +1,6 @@
+Use case: stylized-concept.
+Asset type: ONE transparent cryogenic leak vapor VFX sprite for a side-scrolling dark science-fiction ship interior.
+Primary request: an isolated low horizontal plume of white and very pale ice-blue condensation vapor with several soft dense curls, thin translucent fringes and sparse tiny ice crystals suspended close to plume center. Flow from LEFT toward RIGHT then settle low, plausible cold leaking coolant fog inside a corridor. No ice rocks, frozen floor, pipe, hose, wall or machinery. Vapor/particles only, not water splash, magic aura, blue fire or lightning. One isolated soft-edged VFX sample for layering and subtle looped movement by a Canvas 2D renderer; no sheet, grid, multiple views or animation strip.
+Art direction: detailed realistic hand-painted cinematic VFX cutout; restrained icy white-blue palette, broad readable values and translucent smoke curls, compatible with dark bronze/charcoal industrial background.
+Composition/technical output: 1536x1024 landscape; complete plume contained within inner 80 percent width and 60 percent height, generous transparent margins. Genuine transparent alpha, including thin mist fringes; no baked checkerboard or black/white backdrop.
+Exclude: text labels logos watermark border frame scenery people creatures solid objects arrows symbols snowstorm.

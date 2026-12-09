@@ -1,0 +1,488 @@
+{
+  "durationSeconds": 20.696899,
+  "scope": "Sampling profile in this headless recipe; not a game benchmark.",
+  "exclusive": [
+    {
+      "seconds": 9.206992,
+      "functionName": "restore",
+      "scriptId": "0",
+      "url": "",
+      "lineNumber": -1,
+      "columnNumber": -1
+    },
+    {
+      "seconds": 4.844103,
+      "functionName": "(program)",
+      "scriptId": "0",
+      "url": "",
+      "lineNumber": -1,
+      "columnNumber": -1
+    },
+    {
+      "seconds": 1.75153,
+      "functionName": "restore",
+      "scriptId": "0",
+      "url": "",
+      "lineNumber": -1,
+      "columnNumber": -1
+    },
+    {
+      "seconds": 1.378519,
+      "functionName": "restore",
+      "scriptId": "0",
+      "url": "",
+      "lineNumber": -1,
+      "columnNumber": -1
+    },
+    {
+      "seconds": 1.088136,
+      "functionName": "drawImage",
+      "scriptId": "0",
+      "url": "",
+      "lineNumber": -1,
+      "columnNumber": -1
+    },
+    {
+      "seconds": 0.290266,
+      "functionName": "exports.jsxs",
+      "scriptId": "4",
+      "url": "http://127.0.0.1:42975/fixture.js",
+      "lineNumber": 21696,
+      "columnNumber": 29
+    },
+    {
+      "seconds": 0.254164,
+      "functionName": "exports.jsx",
+      "scriptId": "4",
+      "url": "http://127.0.0.1:42975/fixture.js",
+      "lineNumber": 21685,
+      "columnNumber": 28
+    },
+    {
+      "seconds": 0.210951,
+      "functionName": "drawImage",
+      "scriptId": "0",
+      "url": "",
+      "lineNumber": -1,
+      "columnNumber": -1
+    },
+    {
+      "seconds": 0.112779,
+      "functionName": "audit.canvasDigest",
+      "scriptId": "4",
+      "url": "http://127.0.0.1:42975/fixture.js",
+      "lineNumber": 336397,
+      "columnNumber": 21
+    },
+    {
+      "seconds": 0.093178,
+      "functionName": "unlockAudio",
+      "scriptId": "4",
+      "url": "http://127.0.0.1:42975/fixture.js",
+      "lineNumber": 336315,
+      "columnNumber": 20
+    },
+    {
+      "seconds": 0.085454,
+      "functionName": "(garbage collector)",
+      "scriptId": "0",
+      "url": "",
+      "lineNumber": -1,
+      "columnNumber": -1
+    },
+    {
+      "seconds": 0.038758,
+      "functionName": "drawImage",
+      "scriptId": "0",
+      "url": "",
+      "lineNumber": -1,
+      "columnNumber": -1
+    },
+    {
+      "seconds": 0.033317,
+      "functionName": "drawImage",
+      "scriptId": "0",
+      "url": "",
+      "lineNumber": -1,
+      "columnNumber": -1
+    },
+    {
+      "seconds": 0.030914,
+      "functionName": "exports.jsx",
+      "scriptId": "4",
+      "url": "http://127.0.0.1:42975/fixture.js",
+      "lineNumber": 21685,
+      "columnNumber": 28
+    },
+    {
+      "seconds": 0.027957,
+      "functionName": "exports.jsxs",
+      "scriptId": "4",
+      "url": "http://127.0.0.1:42975/fixture.js",
+      "lineNumber": 21696,
+      "columnNumber": 29
+    },
+    {
+      "seconds": 0.02299,
+      "functionName": "exports.jsx",
+      "scriptId": "4",
+      "url": "http://127.0.0.1:42975/fixture.js",
+      "lineNumber": 21685,
+      "columnNumber": 28
+    },
+    {
+      "seconds": 0.020755,
+      "functionName": "exports.jsxs",
+      "scriptId": "4",
+      "url": "http://127.0.0.1:42975/fixture.js",
+      "lineNumber": 21696,
+      "columnNumber": 29
+    },
+    {
+      "seconds": 0.01818,
+      "functionName": "react_stack_bottom_frame",
+      "scriptId": "4",
+      "url": "http://127.0.0.1:42975/fixture.js",
+      "lineNumber": 19765,
+      "columnNumber": 42
+    },
+    {
+      "seconds": 0.017904,
+      "functionName": "drawRegisteredHunterLayer",
+      "scriptId": "4",
+      "url": "http://127.0.0.1:42975/fixture.js",
+      "lineNumber": 324993,
+      "columnNumber": 34
+    },
+    {
+      "seconds": 0.016907,
+      "functionName": "drawImage",
+      "scriptId": "0",
+      "url": "",
+      "lineNumber": -1,
+      "columnNumber": -1
+    },
+    {
+      "seconds": 0.016611,
+      "functionName": "runWithFiberInDEV",
+      "scriptId": "4",
+      "url": "http://127.0.0.1:42975/fixture.js",
+      "lineNumber": 2253,
+      "columnNumber": 32
+    },
+    {
+      "seconds": 0.016508,
+      "functionName": "drawImage",
+      "scriptId": "0",
+      "url": "",
+      "lineNumber": -1,
+      "columnNumber": -1
+    },
+    {
+      "seconds": 0.015801,
+      "functionName": "drawImage",
+      "scriptId": "0",
+      "url": "",
+      "lineNumber": -1,
+      "columnNumber": -1
+    },
+    {
+      "seconds": 0.01543,
+      "functionName": "exports.jsxs",
+      "scriptId": "4",
+      "url": "http://127.0.0.1:42975/fixture.js",
+      "lineNumber": 21696,
+      "columnNumber": 29
+    },
+    {
+      "seconds": 0.014673,
+      "functionName": "exports.jsx",
+      "scriptId": "4",
+      "url": "http://127.0.0.1:42975/fixture.js",
+      "lineNumber": 21685,
+      "columnNumber": 28
+    },
+    {
+      "seconds": 0.014543,
+      "functionName": "createTask",
+      "scriptId": "0",
+      "url": "",
+      "lineNumber": -1,
+      "columnNumber": -1
+    },
+    {
+      "seconds": 0.014461,
+      "functionName": "stepGame",
+      "scriptId": "4",
+      "url": "http://127.0.0.1:42975/fixture.js",
+      "lineNumber": 332590,
+      "columnNumber": 17
+    },
+    {
+      "seconds": 0.014098,
+      "functionName": "exports.jsx",
+      "scriptId": "4",
+      "url": "http://127.0.0.1:42975/fixture.js",
+      "lineNumber": 21685,
+      "columnNumber": 28
+    },
+    {
+      "seconds": 0.01381,
+      "functionName": "HuntCanvas",
+      "scriptId": "4",
+      "url": "http://127.0.0.1:42975/fixture.js",
+      "lineNumber": 332812,
+      "columnNumber": 19
+    },
+    {
+      "seconds": 0.013661,
+      "functionName": "drawHunterLayeredParts",
+      "scriptId": "4",
+      "url": "http://127.0.0.1:42975/fixture.js",
+      "lineNumber": 325823,
+      "columnNumber": 31
+    }
+  ],
+  "inclusive": [
+    {
+      "seconds": 20.695757,
+      "functionName": "(root)",
+      "scriptId": "0",
+      "url": "",
+      "lineNumber": -1,
+      "columnNumber": -1
+    },
+    {
+      "seconds": 14.214722,
+      "functionName": "frame",
+      "scriptId": "4",
+      "url": "http://127.0.0.1:42975/fixture.js",
+      "lineNumber": 333985,
+      "columnNumber": 18
+    },
+    {
+      "seconds": 14.137769,
+      "functionName": "renderGame",
+      "scriptId": "4",
+      "url": "http://127.0.0.1:42975/fixture.js",
+      "lineNumber": 326910,
+      "columnNumber": 19
+    },
+    {
+      "seconds": 12.464944,
+      "functionName": "drawHunter",
+      "scriptId": "4",
+      "url": "http://127.0.0.1:42975/fixture.js",
+      "lineNumber": 327875,
+      "columnNumber": 16
+    },
+    {
+      "seconds": 12.464944,
+      "functionName": "compositeHunterCloak",
+      "scriptId": "4",
+      "url": "http://127.0.0.1:42975/fixture.js",
+      "lineNumber": 22292,
+      "columnNumber": 29
+    },
+    {
+      "seconds": 12.46386,
+      "functionName": "",
+      "scriptId": "4",
+      "url": "http://127.0.0.1:42975/fixture.js",
+      "lineNumber": 325811,
+      "columnNumber": 5
+    },
+    {
+      "seconds": 12.46386,
+      "functionName": "withHunterVisionSignalsV269",
+      "scriptId": "4",
+      "url": "http://127.0.0.1:42975/fixture.js",
+      "lineNumber": 22077,
+      "columnNumber": 36
+    },
+    {
+      "seconds": 12.46386,
+      "functionName": "drawHunterLayered",
+      "scriptId": "4",
+      "url": "http://127.0.0.1:42975/fixture.js",
+      "lineNumber": 325798,
+      "columnNumber": 26
+    },
+    {
+      "seconds": 12.46386,
+      "functionName": "",
+      "scriptId": "4",
+      "url": "http://127.0.0.1:42975/fixture.js",
+      "lineNumber": 327877,
+      "columnNumber": 100
+    },
+    {
+      "seconds": 12.46386,
+      "functionName": "withVisionSignature",
+      "scriptId": "4",
+      "url": "http://127.0.0.1:42975/fixture.js",
+      "lineNumber": 21865,
+      "columnNumber": 28
+    },
+    {
+      "seconds": 12.456988,
+      "functionName": "drawHunterLayeredParts",
+      "scriptId": "4",
+      "url": "http://127.0.0.1:42975/fixture.js",
+      "lineNumber": 325823,
+      "columnNumber": 31
+    },
+    {
+      "seconds": 10.346302,
+      "functionName": "drawWrappedLayerV145",
+      "scriptId": "4",
+      "url": "http://127.0.0.1:42975/fixture.js",
+      "lineNumber": 325188,
+      "columnNumber": 29
+    },
+    {
+      "seconds": 9.206992,
+      "functionName": "restore",
+      "scriptId": "0",
+      "url": "",
+      "lineNumber": -1,
+      "columnNumber": -1
+    },
+    {
+      "seconds": 4.844103,
+      "functionName": "(program)",
+      "scriptId": "0",
+      "url": "",
+      "lineNumber": -1,
+      "columnNumber": -1
+    },
+    {
+      "seconds": 1.910581,
+      "functionName": "drawRegisteredLayer",
+      "scriptId": "4",
+      "url": "http://127.0.0.1:42975/fixture.js",
+      "lineNumber": 324983,
+      "columnNumber": 28
+    },
+    {
+      "seconds": 1.910581,
+      "functionName": "drawAtomicBodyPart",
+      "scriptId": "4",
+      "url": "http://127.0.0.1:42975/fixture.js",
+      "lineNumber": 325273,
+      "columnNumber": 27
+    },
+    {
+      "seconds": 1.908376,
+      "functionName": "",
+      "scriptId": "4",
+      "url": "http://127.0.0.1:42975/fixture.js",
+      "lineNumber": 324991,
+      "columnNumber": 49
+    },
+    {
+      "seconds": 1.908376,
+      "functionName": "withHunterVisionPartV269",
+      "scriptId": "4",
+      "url": "http://127.0.0.1:42975/fixture.js",
+      "lineNumber": 22088,
+      "columnNumber": 33
+    },
+    {
+      "seconds": 1.906125,
+      "functionName": "drawRegisteredHunterLayer",
+      "scriptId": "4",
+      "url": "http://127.0.0.1:42975/fixture.js",
+      "lineNumber": 324993,
+      "columnNumber": 34
+    },
+    {
+      "seconds": 1.75153,
+      "functionName": "restore",
+      "scriptId": "0",
+      "url": "",
+      "lineNumber": -1,
+      "columnNumber": -1
+    },
+    {
+      "seconds": 1.388952,
+      "functionName": "drawEnvironmentDecorPass",
+      "scriptId": "4",
+      "url": "http://127.0.0.1:42975/fixture.js",
+      "lineNumber": 326629,
+      "columnNumber": 33
+    },
+    {
+      "seconds": 1.378519,
+      "functionName": "restore",
+      "scriptId": "0",
+      "url": "",
+      "lineNumber": -1,
+      "columnNumber": -1
+    },
+    {
+      "seconds": 1.251098,
+      "functionName": "performWorkUntilDeadline",
+      "scriptId": "4",
+      "url": "http://127.0.0.1:42975/fixture.js",
+      "lineNumber": 1019,
+      "columnNumber": 39
+    },
+    {
+      "seconds": 1.204899,
+      "functionName": "performWorkOnRoot",
+      "scriptId": "4",
+      "url": "http://127.0.0.1:42975/fixture.js",
+      "lineNumber": 12966,
+      "columnNumber": 32
+    },
+    {
+      "seconds": 1.204899,
+      "functionName": "performWorkOnRootViaSchedulerTask",
+      "scriptId": "4",
+      "url": "http://127.0.0.1:42975/fixture.js",
+      "lineNumber": 14749,
+      "columnNumber": 48
+    },
+    {
+      "seconds": 1.090245,
+      "functionName": "renderRootSync",
+      "scriptId": "4",
+      "url": "http://127.0.0.1:42975/fixture.js",
+      "lineNumber": 13626,
+      "columnNumber": 29
+    },
+    {
+      "seconds": 1.088136,
+      "functionName": "drawImage",
+      "scriptId": "0",
+      "url": "",
+      "lineNumber": -1,
+      "columnNumber": -1
+    },
+    {
+      "seconds": 1.088136,
+      "functionName": "",
+      "scriptId": "4",
+      "url": "http://127.0.0.1:42975/fixture.js",
+      "lineNumber": 325208,
+      "columnNumber": 6
+    },
+    {
+      "seconds": 1.088136,
+      "functionName": "withHunterVisionPartV269",
+      "scriptId": "4",
+      "url": "http://127.0.0.1:42975/fixture.js",
+      "lineNumber": 22088,
+      "columnNumber": 33
+    },
+    {
+      "seconds": 1.086347,
+      "functionName": "workLoopSync",
+      "scriptId": "4",
+      "url": "http://127.0.0.1:42975/fixture.js",
+      "lineNumber": 13683,
+      "columnNumber": 27
+    }
+  ]
+}

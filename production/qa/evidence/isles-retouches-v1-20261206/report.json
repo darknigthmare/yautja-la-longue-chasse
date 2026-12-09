@@ -1,0 +1,150 @@
+{
+ "schema": 1,
+ "date": "2026-12-06",
+ "renderer": "Chromium headless, WebGL2 via SwiftShader (software)",
+ "steps": [
+  {
+   "step": "hélicoptère de Hale : près de la source de chaleur 13.3",
+   "s": 12,
+   "zone": {
+    "x": 16693,
+    "z": 2025
+   },
+   "source": {
+    "x": 16753,
+    "z": 2065
+   },
+   "actor": {
+    "x": 16743,
+    "y": 0,
+    "z": 2055
+   },
+   "heat": {
+    "heat": 95.26000000000094,
+    "low": false,
+    "empty": false
+   },
+   "hud": {
+    "place": "Frost Isle · toundra · 13.3 Le glacier"
+   },
+   "stats": {
+    "zones": 56,
+    "terrainTriangles": 63100,
+    "instances": 227,
+    "drawCalls": 111,
+    "modelsReady": 10,
+    "lodZones": 42,
+    "loadedTriangles": 67232,
+    "renderTriangles": 82510,
+    "nightLights": 0
+   }
+  },
+  {
+   "step": "entrées",
+   "s": 15,
+   "count": 16,
+   "kinds": [
+    "lava",
+    "cave",
+    "metro",
+    "interior"
+   ],
+   "list": [
+    "lava:ember-lava-tubes:Tunnels de lave d’Ember — accès des visiteurs (Sulfur Springs)",
+    "lava:ember-lava-tubes:Tunnel de lave sauvage — flanc sud du volcan",
+    "cave:verdant-caves:Grottes de Verdant — porche sous la canopée",
+    "cave:verdant-caves:Grottes de Verdant — puits des fouilles",
+    "cave:redmesa-underground:Vieux puits de mine",
+    "cave:redmesa-underground:Éboulis du canyon",
+    "metro:calder-metro-downtown:Bouche de métro, Downtown",
+    "metro:calder-metro-midtown:Bouche de métro, Lumen Square",
+    "metro:calder-metro-riverside:Bouche de métro, Riverside",
+    "metro:calder-metro-stades:Bouche de métro, complexe sportif",
+    "metro:calder-metro-service:Trappe de service, Midtown",
+    "metro:calder-metro-service:Trappe de service, Riverside",
+    "interior:blackrock-prison:Porte de l'enceinte",
+    "interior:halcyon-lodge:Porte du lodge",
+    "interior:hale-penthouse:Pied de la tour Hale",
+    "interior:halcyon-manor:Perron du manoir"
+   ]
+  },
+  {
+   "step": "entrée Tunnels de lave d’Ember — accès des visiteurs (Sulfur Springs)",
+   "s": 24,
+   "went": true,
+   "inside": {
+    "placeId": "ember-lava-tubes",
+    "kind": "lava",
+    "entrance": {
+     "x": 29240,
+     "z": 35660
+    }
+   },
+   "actor": {
+    "x": 701,
+    "y": 12,
+    "z": 49801
+   },
+   "hud": {
+    "place": "Ember · souterrain · 3.1 Le volcan"
+   }
+  },
+  {
+   "step": "sortie",
+   "s": 30,
+   "ok": true,
+   "inside": null
+  },
+  {
+   "step": "entrée Grottes de Verdant — porche sous la canopée",
+   "s": 41,
+   "went": true,
+   "inside": {
+    "placeId": "verdant-caves",
+    "kind": "cave",
+    "entrance": {
+     "x": 31533,
+     "z": 42314
+    }
+   },
+   "actor": {
+    "x": 881,
+    "y": 8,
+    "z": 49441
+   },
+   "hud": {
+    "place": "Verdant · souterrain · 9.8 La canopée"
+   }
+  },
+  {
+   "step": "sortie",
+   "s": 47,
+   "ok": true,
+   "inside": null
+  }
+ ],
+ "captures": [
+  {
+   "file": "apres-01-helicoptere-hale-glacier-13-3.png",
+   "sha256": "d4080a269b4d17660051e8e25af3bf6374dc213077131ccb9cdc79a5e652dd6d"
+  },
+  {
+   "file": "apres-02-lava-ember-lava-tubes-a-entree.png",
+   "sha256": "c19afcdcf5040c15e546c90bf82101bad9a689743237acc7447ec437073b5938"
+  },
+  {
+   "file": "apres-02-lava-ember-lava-tubes-b-dedans.png",
+   "sha256": "5ad67bc45f76187fa565628375f767c467c9543c67087f71ee67ad8b0e6a8fcc"
+  },
+  {
+   "file": "apres-03-cave-verdant-caves-a-entree.png",
+   "sha256": "c0dee2555f902e6e7f89c59445398dffe09b6ec9d1958d050b575b0b7d788135"
+  },
+  {
+   "file": "apres-03-cave-verdant-caves-b-dedans.png",
+   "sha256": "b82677e55c3091aaa94adafa087237a16f02ec2d632e97f909717035c040ccef"
+  }
+ ],
+ "errors": [],
+ "seconds": 47
+}

@@ -1,0 +1,55 @@
+{
+  "assetId": "scorpion-yellow",
+  "generator": "OpenAI image_gen builtin",
+  "generatedAt": "2026-12-07",
+  "prompt": "Use case: stylized-concept. Asset type: one isolated 2D game fauna sprite on a genuinely transparent RGBA canvas for Yautja The Long Hunt, Predator 1987 DLC. Input image 1 is the exact film reference: the small yellow ochre scorpion balanced on Mac's knife beside Dillon; use ONLY the animal for anatomy and color. Input image 2 is the existing game sprite, style reference ONLY for restrained painterly realism, fine worn texture and readable silhouette. Primary request: create one intact living sandy ochre/yellow-brown scorpion, accurate to the scorpion visible in film reference 1: small narrow body, segmented slender curved tail with small dark sting, slender extended pincers, eight delicate legs, subtle tan-brown joint shading. Show the complete animal in a readable shallow three-quarter side view facing right, natural crawling stance with tail curved above and back, pincers forward, all appendages fully inside the canvas. Film-faithful ordinary small scorpion, not a monster, not a giant black emperor scorpion. Keep the warm ochre translucent chitin and long thin claw proportions of the reference. The projection of limbs hidden in the film is a conservative reconstruction. Clean detached sprite with generous clear margin, delicate crisp antialiased edge, no text, label, title, frame, watermark, floor, shadow, smoke, vignette, glow, face, human, weapon, knife, background scenery, grid or extra animals. True transparent background; no checkerboard painted into the image.",
+  "references": [
+    {
+      "type": "film-frame",
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-211.jpg",
+      "localPath": "/workspace/scratch/c4a5c7de4410/film-completion/refs-fauna-enemies/predator1-bluray-211.jpg",
+      "sha256": "5037ed6b70d9a3249e1edbbaae323a92caad42f2b4feaac5c722cde6cdeffba9"
+    },
+    {
+      "type": "game-style-only",
+      "localPath": "/workspace/scratch/f267b197b658/yautja-predator/dlc/predator-1987/v0.4.0/assets/guerrilla-rifle.png",
+      "sha256": "84c61c905edf36c5fd81d2c9f953a77e357c724e5c638df8fcaea11bb5eab62c"
+    }
+  ],
+  "generatedSourcePath": "/workspace/scratch/c4a5c7de4410/generated_images/exec-9c73ff02-55d8-46da-b1b9-11261da96f49.png",
+  "reviewStatus": "reference-guided-candidate",
+  "humanValidated": false,
+  "frames": 1,
+  "limitations": [
+    "Pose vivante, face supérieure et membres partiellement occultés reconstruits à partir du scorpion de la capture211.",
+    "Espèce zoologique non attribuée.",
+    "Candidat guidé par référence ; fidélité1:1 non validée humainement."
+  ],
+  "generatedSourceBasename": "exec-9c73ff02-55d8-46da-b1b9-11261da96f49.png",
+  "output": {
+    "path": "/workspace/scratch/c4a5c7de4410/film-completion/generated-fauna-enemies/scorpion-yellow.png",
+    "fileName": "scorpion-yellow.png",
+    "width": 1536,
+    "height": 1024,
+    "mode": "RGBA",
+    "sha256": "6066157a66e706f5caf0049f4e8f3a688a53732b7e619aef336499663a6d4c38",
+    "sizeBytes": 1508132,
+    "alphaMin": 0,
+    "alphaMax": 254,
+    "transparentPixels": 1334684,
+    "alphaBBox": [
+      17,
+      17,
+      1512,
+      1024
+    ]
+  },
+  "unchangedNativePng": true,
+  "id": "scorpion-yellow",
+  "file": "assets/scorpion-yellow.png",
+  "sha256": "6066157a66e706f5caf0049f4e8f3a688a53732b7e619aef336499663a6d4c38",
+  "canonical1to1Validated": false,
+  "label": "scorpion yellow",
+  "runtimeUsage": "scene",
+  "runtimeIntegrated": true
+}

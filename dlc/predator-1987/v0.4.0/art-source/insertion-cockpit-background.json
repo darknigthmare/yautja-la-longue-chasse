@@ -1,0 +1,109 @@
+{
+  "id": "insertion-cockpit-background",
+  "label": "Cockpit d’insertion vu derrière le pilote",
+  "generator": "OpenAI image_gen builtin",
+  "createdAt": "2026-12-06",
+  "prompt": "Use case: historical-scene\nAsset type: opaque 2D game cinematic background, Predator (1987) helicopter insertion cockpit.\nInput images: image 1 is the actual film screencap predator1-bluray-039.jpg, the composition and visible construction reference. Image 2 is the existing game's helicopter-insertion-background.png, the painted texture and game-art style reference only.\nPrimary request: create the separate cockpit background layer for precisely this behind-the-pilot insertion view. Follow the film's canted windshield, heavy dark left windshield pillar, low dark instrument/dashboard band, deep green dusk jungle outside, restrained nearly silhouetted interior. Remove the pilot silhouette so a separate pilot sprite can be placed on the right. Remove the other helicopter outside so a separate aircraft sprite can be placed there.\nComposition: wide landscape 16:9. The windshield opening occupies most of the upper-left and center with room for an aircraft in its central-left region. Dark dashboard forms the lower third. A simple empty dark-olive pilot seat on the right, seen from behind and slightly left, provides a clear seat/back support for a separately layered helmeted pilot. Seat center at about 78% width and 75% height. Preserve this oblique film camera angle rather than a centered symmetrical cockpit.\nStyle: highly detailed painted 2D cinematic game art matching the supplied existing cabin, believable worn metal and muted fabric, crisp readable silhouettes, subdued blue-green dusk light. The cockpit is visibly much darker and cooler than the red passenger cabin.\nConstraints: only the empty cockpit and outside jungle; no human, no aircraft outside, no weapon, no writing, no watermark. Do not invent illuminated screens, sci-fi radar, readable gauges, red cabin lamps or bright instrument patterns absent from the source. Keep instruments dark and restrained. This is a new clean background plate for the game, not a tracing of actors or a photographic screenshot. Opaque image filling its full canvas.",
+  "transparentRequested": false,
+  "references": [
+    {
+      "role": "film-screencap",
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-039.jpg",
+      "sha256": "c41d91d8927cb6c3ef6d489e455c84a40abd2b0363d9dd3715a76abb2d5f5cfd"
+    },
+    {
+      "role": "existing-game-asset-style-reference",
+      "url": "../assets/helicopter-insertion-background.png",
+      "sha256": "6e14bdbfe8a2d83ff483ced951f78d296cf621cf13c0b2f032347e2e29031746"
+    }
+  ],
+  "file": "assets/insertion-cockpit-background.png",
+  "generatedSourceBasename": "exec-cf9b5405-172d-4a1f-8d03-28e139d489c5.png",
+  "sha256": "566abee243e354f8c63dd9ab318ee4ed5cf5a61cccd9245ab46ca7cf53f0c220",
+  "width": 1672,
+  "height": 941,
+  "mode": "RGB",
+  "alphaExtrema": [
+    255,
+    255
+  ],
+  "bounds": {
+    "x": 0,
+    "y": 0,
+    "width": 1672,
+    "height": 941
+  },
+  "reviewStatus": "reference-guided-candidate",
+  "humanValidated": false,
+  "canonical1to1Validated": false,
+  "frames": 1,
+  "pixelEdits": [],
+  "copyPolicy": "byte-identical native image_gen PNG; no crop, rescale, recoloring or alpha repair",
+  "limitations": [
+    "La capture039 montre un intérieur presque en silhouette; le siège et les surfaces masquées par le pilote sont des reconstructions pour le découpage en calques.",
+    "Le cadrage et la perspective restent une interprétation peinte, sans validation canonique pixel à pixel.",
+    "Image statique opaque; le second hélicoptère et le pilote doivent être raccordés au runtime."
+  ],
+  "visualReview": {
+    "pose": "empty cockpit; oblique view from behind and left of right seat",
+    "facing": "forward over jungle",
+    "notesFr": [
+      "Grand montant gauche incliné, bande sombre basse et siège arrière droit distincts.",
+      "Ouverture principale dégagée pour calque hélicoptère; aucun avion ni humain peint."
+    ]
+  },
+  "compositionAnchors": {
+    "seatHeadrestCenter": {
+      "x": 1400,
+      "y": 425,
+      "normalizedX": 0.83732,
+      "normalizedY": 0.45165
+    },
+    "seatBackCenter": {
+      "x": 1350,
+      "y": 700,
+      "normalizedX": 0.80742,
+      "normalizedY": 0.74389
+    },
+    "aircraftSafeRegion": {
+      "x": 410,
+      "y": 155,
+      "width": 680,
+      "height": 320
+    },
+    "windshieldClipPolygonNormalized": [
+      [
+        0.107,
+        0
+      ],
+      [
+        0.793,
+        0.135
+      ],
+      [
+        0.818,
+        0.165
+      ],
+      [
+        0.812,
+        0.343
+      ],
+      [
+        0.754,
+        0.356
+      ],
+      [
+        0.723,
+        0.557
+      ],
+      [
+        0.695,
+        0.6
+      ],
+      [
+        0.222,
+        0.612
+      ]
+    ]
+  }
+}

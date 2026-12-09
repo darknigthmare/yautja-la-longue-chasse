@@ -1,0 +1,837 @@
+{
+  "schema": "yautja.pit-dlc.browser.v1",
+  "status": "PASS",
+  "evidence": [
+    "18 packs detected; removed Tracker counter stays explicitly unavailable.",
+    "Real combat ticks award a completed CPU duel and enable the earned title.",
+    "Changing the owner in the mounted component immediately isolates rewards and equipment.",
+    "Rewards survive reload and remain isolated from a second profile.",
+    "Stage filter exposes 36 entries; real panorama sector 2 renders and can be selected.",
+    "Mobile selection keeps confirmation visible without document horizontal overflow.",
+    "Missing packs expose silhouettes, disable launch, remain pageable, and request no pack panorama."
+  ],
+  "pageErrors": [],
+  "inputs": [
+    {
+      "path": "app/game/PitDlcPackPanel.tsx",
+      "bytes": 6020,
+      "sha256": "6aaa7d9eea8fd45f40454d9b5c458a945d89552b3b4cabd02b7b16462e355e0e"
+    },
+    {
+      "path": "app/game/PitDlcSilhouette.tsx",
+      "bytes": 1526,
+      "sha256": "6503966b5cc61e30cf51400e6de700e7ea06fa3efc2681cc6a59aab381d9af27"
+    },
+    {
+      "path": "app/game/PitExtensionPortrait.tsx",
+      "bytes": 3089,
+      "sha256": "612325c48f36e7bf6c00cfc67db672033fcdfdd7c3ba29fafd8220c3f4408ad3"
+    },
+    {
+      "path": "app/game/PitSelectionFlow.module.css",
+      "bytes": 31750,
+      "sha256": "7d8406f675da4c1f1e2e99f330b8cd7626df04688adb9dd9cf131b56790e2e54"
+    },
+    {
+      "path": "app/game/PitSelectionFlow.tsx",
+      "bytes": 36725,
+      "sha256": "e267508c9e5975937a15227e8fc6a3fd625144230e58d6b6100094579381faa3"
+    },
+    {
+      "path": "app/game/PitStagePreview.tsx",
+      "bytes": 4064,
+      "sha256": "30ca96c799ff62996e87334a5fd41ab1c722b0a9bc3983c5c0a0d37e99456a07"
+    },
+    {
+      "path": "app/game/PitWorkbookAnimationViewerV100.module.css",
+      "bytes": 1006,
+      "sha256": "f6f2e506fdc4949c6298ee0c6e7c8b4a6b96da3a9054b924d226c3881d480cc6"
+    },
+    {
+      "path": "app/game/PitWorkbookAnimationViewerV100.tsx",
+      "bytes": 10967,
+      "sha256": "d88bb11ecf746759414decd17f50d917fe8ffadadea89740861cf68ee58e3d90"
+    },
+    {
+      "path": "app/game/data/pitLifecycleAnimationsV93.json",
+      "bytes": 50610,
+      "sha256": "8dd16050d6faf8b1803e0d6fdc52990970d4072a95a66525423de80a8242c10b"
+    },
+    {
+      "path": "app/game/data/pitLifecycleBerserkerV94.json",
+      "bytes": 25936,
+      "sha256": "3075aaa1c52d050a5774922ba87b6ea0380cc51e9df92f2f99b987f9db5e9b44"
+    },
+    {
+      "path": "app/game/data/pitLifecycleCelticV94.json",
+      "bytes": 60695,
+      "sha256": "f000e99af2f9783073adc542150220b3d83e3625cc2161368c632a32d12004db"
+    },
+    {
+      "path": "app/game/data/pitLifecycleGreybackV94.json",
+      "bytes": 4725,
+      "sha256": "4fb090529bf87c5a7ec79c3e404a8d4f5ea1d2e3cf9cf5d8f5050366bcaa4822"
+    },
+    {
+      "path": "app/game/data/pitLifecycleWolfV94.json",
+      "bytes": 9296,
+      "sha256": "d80f38ec583d340bc4eada8d4fd590e772dca4030863f43d63bcbe8ba63ff188"
+    },
+    {
+      "path": "app/game/data/pitOriginalFighterArtV56.json",
+      "bytes": 8277,
+      "sha256": "b3bfcc00c3e8cc512427780ec2b3413488dd2a0dea5b9c94da38cfc762275cf8"
+    },
+    {
+      "path": "app/game/data/pitRosterIconsV45.json",
+      "bytes": 108834,
+      "sha256": "16f8a0c69ab385a86a16b3a7d101164bef9ac442b0d181b8b0aa296a53c0cad3"
+    },
+    {
+      "path": "app/game/data/pitStageCompositionV63.json",
+      "bytes": 2810,
+      "sha256": "d913c3910e52fb01b1efa7a21b7b8123db3431cf5ab53978df85ed016cc64845"
+    },
+    {
+      "path": "app/game/data/pitStageCompositionV65.json",
+      "bytes": 82730,
+      "sha256": "4fee1202e0b39e1aedcb50f45ed5c15982f4de0563e2d8e8356b2d8dc4e9d87f"
+    },
+    {
+      "path": "app/game/data/pitStageLifeV60.json",
+      "bytes": 214597,
+      "sha256": "0a58cc62847116a3304efaba4434bea6921ab259962e1ee7b6a2a513d271321a"
+    },
+    {
+      "path": "app/game/data/pitStageLifeV61.json",
+      "bytes": 69726,
+      "sha256": "839d2bd0a110aeb0125f1b06879055a181836c7af1307b2ae202ce100e71f466"
+    },
+    {
+      "path": "app/game/data/pitStageLifeV62.json",
+      "bytes": 27986,
+      "sha256": "97c5eb95eef48d63b47211fd06096e9665618bf04d2ea523bcc6d0005696c272"
+    },
+    {
+      "path": "app/game/data/pitStageLifeV63.json",
+      "bytes": 33401,
+      "sha256": "3df78b5068a25b46b30d514962ce56504dd0e2e66bf013bc70c0414de0469ab6"
+    },
+    {
+      "path": "app/game/data/pitStageLifeV66.json",
+      "bytes": 26015,
+      "sha256": "e0c6af6d78913976032c78b6f545d5af9b1d07f70bc0cea1b444b721ac938c34"
+    },
+    {
+      "path": "app/game/data/pitStageStoryV61.json",
+      "bytes": 15256,
+      "sha256": "7c099192d1d15ff49f09be201ff8aeec03e83c48a46fee4de1b8fca2597ac7aa"
+    },
+    {
+      "path": "app/game/data/pitUserAnimationsV62.json",
+      "bytes": 10236,
+      "sha256": "59ecd85923bb8bf95e88ab5dbb443844c1502a46832aa14579005f0b0e36efb7"
+    },
+    {
+      "path": "app/game/data/pitUserAnimationsV63.json",
+      "bytes": 20409,
+      "sha256": "77f8511a1147df28e1305bb8151088498d77754503e692a3edaeead4c26218e7"
+    },
+    {
+      "path": "app/game/data/pitUserAnimationsV91.json",
+      "bytes": 20976,
+      "sha256": "82f5332c4deba5cfdda4cc55019cb636f54414e7011714556bd9c38744ad410f"
+    },
+    {
+      "path": "app/game/data/pitUserAnimationsV92.json",
+      "bytes": 27484,
+      "sha256": "a7f2aea2bacd2cf540a8dad4db8215304e7c6be1a9419170ea7afa793b309f26"
+    },
+    {
+      "path": "app/game/data/pitUserHuntersV44.json",
+      "bytes": 752312,
+      "sha256": "dbdb6d2dc993a93481d2d96a4dbe99bd75f0e37f3a1b70a7e4124feae79af7d7"
+    },
+    {
+      "path": "app/game/data/pitUserHuntersV62.json",
+      "bytes": 2592,
+      "sha256": "3a860e299afd833d2fc32af5395ad9397a960ff9b4956776ba67ab620e259c52"
+    },
+    {
+      "path": "app/game/data/pitUserHuntersV79.json",
+      "bytes": 4895,
+      "sha256": "dd16fed6bbcf2227281e20b62214731347bdb4a4dbd7a5739e7f5bc7eca88247"
+    },
+    {
+      "path": "app/game/data/pitUserVariantsV63.json",
+      "bytes": 3914,
+      "sha256": "9cbef2a8938f7d766b6dc90bd99f0d89c86d305c080d9d3afe3dd1ee0844f3be"
+    },
+    {
+      "path": "app/game/data/pitWorkbookAnimationPlanV100.json",
+      "bytes": 56186,
+      "sha256": "e320476807a1e5c36bb82202d243761097497e48b4d893884a8771bbf01f3141"
+    },
+    {
+      "path": "app/game/data/pitWorkbookAnimationsV100.json",
+      "bytes": 476546,
+      "sha256": "5de70a8a5a08ac1c2bbe56f11fddfac52b6285cde4e606970141e74b8cc21956"
+    },
+    {
+      "path": "app/game/data/pitWorkbookDeviceAnchorsV107.json",
+      "bytes": 4002,
+      "sha256": "3f49077ad185ba14614b8928742fa9ab0074faa04800d082b7e201863c99cf54"
+    },
+    {
+      "path": "app/game/data/pitWorkbookEntityAnchorsV106.json",
+      "bytes": 13764,
+      "sha256": "3bc39ef4742cc9a818cdcb43c2b90bf3d6abefd4b985af059236e61c8715c65c"
+    },
+    {
+      "path": "app/game/data/pitWorkbookScopeV105.json",
+      "bytes": 117299,
+      "sha256": "83a9dfac30079c3e3c3553e929469425b33c8ea9dfa91e0580b33ffa5f3543bd"
+    },
+    {
+      "path": "app/game/data/pitWorkbookSuperAnchorsV106.json",
+      "bytes": 24556,
+      "sha256": "bcebc17f8c25a37f504bf80761a577648088b7314976ed1c16cf23b2512d3921"
+    },
+    {
+      "path": "app/game/data/pitWorkbookThrowsV109.json",
+      "bytes": 73747,
+      "sha256": "0560d64c106375fdc578856e6f87bfcb863b0843dd54404bdb7a3b6e251097f3"
+    },
+    {
+      "path": "app/game/data/pitWorkbookThrowsV112.json",
+      "bytes": 68826,
+      "sha256": "f7f4acabc051e496ddc13ffdce36b39e79696d16dc66a070a364fac3f8160d5a"
+    },
+    {
+      "path": "app/game/hunterSpriteAtlas.ts",
+      "bytes": 32604,
+      "sha256": "be0c4d820b2900708a3391a546269fa1c9bdd6b27f4f9a610d6ed43ce4ad606e"
+    },
+    {
+      "path": "app/game/hunterSpriteMotion.ts",
+      "bytes": 20026,
+      "sha256": "b4b18761e4b20a98887171dec8d9c18a8141d356823eb4c590b2f6aa46c3c166"
+    },
+    {
+      "path": "app/game/pitArenaAmbience.ts",
+      "bytes": 853,
+      "sha256": "bd09392af21ed4f7dd190eaa41a82a405b828ad14c5c66279f07380e6795b256"
+    },
+    {
+      "path": "app/game/pitArenaLife.ts",
+      "bytes": 3175,
+      "sha256": "a9b5a0039e427d42b6c3e840984100e2509aa44de7f8256531236fda9ebdf7e2"
+    },
+    {
+      "path": "app/game/pitArenaLifeEvents.ts",
+      "bytes": 3522,
+      "sha256": "f783dc1cfb47ac9f94d914a625660059dc816d23ba78bd8e60424e0fae806d71"
+    },
+    {
+      "path": "app/game/pitArenaLifeRendering.ts",
+      "bytes": 3030,
+      "sha256": "a51d7c606347f9b793916245eb4633316b2fdde95db2da2fd3bf83758a4c0d01"
+    },
+    {
+      "path": "app/game/pitArenaProduction.ts",
+      "bytes": 15795,
+      "sha256": "b49fbe048bce45c1328dd28e1c1985f6588a6f5a23d16f4323e2d995d8b94a7c"
+    },
+    {
+      "path": "app/game/pitArenaProductionData.generated.json",
+      "bytes": 1758885,
+      "sha256": "c07d5d314269548b50f7a4d564fd6e9c6583d2ac5d6033c56254340909d01f5b"
+    },
+    {
+      "path": "app/game/pitArenaRendering.ts",
+      "bytes": 49275,
+      "sha256": "8867b52da7b9cc31711a3b8e6fd917cea7c85e87386908519b9a1b8163fca05d"
+    },
+    {
+      "path": "app/game/pitCombatBitmapArt.ts",
+      "bytes": 22570,
+      "sha256": "3eb5742ad8d6143794cf505b2072b131a946d9c254ee05def0808df3edd39a6a"
+    },
+    {
+      "path": "app/game/pitFighterPresentation.ts",
+      "bytes": 4377,
+      "sha256": "b060f231cb63384657e47072ee17c9ab9caf718d4b216b18413dc4c3fa475b59"
+    },
+    {
+      "path": "app/game/pitPortraitArt.ts",
+      "bytes": 1091,
+      "sha256": "e5f50a31f5d02ccf15e799bf9f6afd4d16805b8a110482087a67ecc9db3be60b"
+    },
+    {
+      "path": "app/game/pitRosterIcons.ts",
+      "bytes": 1168,
+      "sha256": "a5305df7f833714b910fc122fd00aeb8f4f1e23c2a4a5a44cd22936431a54360"
+    },
+    {
+      "path": "app/game/pitSpriteSheetAnimation.ts",
+      "bytes": 41530,
+      "sha256": "630726d0b720ac2b20ed97fb72e23487795968b4e0c5a6e4ed51f3bd1fe415be"
+    },
+    {
+      "path": "app/game/pitSpriteSheetRegistry.ts",
+      "bytes": 429034,
+      "sha256": "ccf79d56ec0399e417b57b2406e8de1a785f585054e10b5c50d72e5cb96a5433"
+    },
+    {
+      "path": "app/game/pitStageCompositionV63.ts",
+      "bytes": 2459,
+      "sha256": "bd26ea648513d2fffe3473c01dfd903c90b6b0f8227c0bed29eb69008b1e6192"
+    },
+    {
+      "path": "app/game/pitStageCompositionV65.ts",
+      "bytes": 6701,
+      "sha256": "711a1c3e5cf6f4a53302ddfe474e23eac513bda98694ef4ab3ddbc7ad2034ef0"
+    },
+    {
+      "path": "app/game/pitStageLayoutV79.ts",
+      "bytes": 2997,
+      "sha256": "a54c7d0ead68324acda2419facd55038edad70cec1383c039c5b0ec1c7b316d0"
+    },
+    {
+      "path": "app/game/pitStageLifeDirectorV60.ts",
+      "bytes": 3693,
+      "sha256": "a7626f142ad4fd599a638443882f70385a9c513bb53c071f9713ff4533f2eaab"
+    },
+    {
+      "path": "app/game/pitStageLifeDirectorV63.ts",
+      "bytes": 3193,
+      "sha256": "569e9868e78ee6b282d6a15d1683adc660dc930813eded60b08100b81a8cd1af"
+    },
+    {
+      "path": "app/game/pitStageLifeLaunchV66.ts",
+      "bytes": 671,
+      "sha256": "8c4919b6507d3b831f55f974a0641a07e52177775755455efc59aa40ef9880e2"
+    },
+    {
+      "path": "app/game/pitStageLifeRenderingV60.ts",
+      "bytes": 3494,
+      "sha256": "73092ee80ea2065733d56b49fa93350df34a57032935886ef628a5d064dc40de"
+    },
+    {
+      "path": "app/game/pitStageLifeRenderingV61.ts",
+      "bytes": 4708,
+      "sha256": "c0054dd1297a9bf3389a4afc59633a2beaa3508c657e6e466f525ed02450157a"
+    },
+    {
+      "path": "app/game/pitStageLifeRenderingV63.ts",
+      "bytes": 4794,
+      "sha256": "f4beb191a52de9d3e60a1b063e9ec9f3082d6af316f64e15f7f274bcc8f0fa47"
+    },
+    {
+      "path": "app/game/pitStageLifeV60.ts",
+      "bytes": 5285,
+      "sha256": "11ff4ac99acc14875a920feb5a6dea764d0f8e74bcfa002aff88cdf7bf2131e7"
+    },
+    {
+      "path": "app/game/pitStageLifeV62.ts",
+      "bytes": 2488,
+      "sha256": "7e2e7e71dab7112ec61704acd43e425f1b0e183d447dc4e8d257a5d0e842ce8e"
+    },
+    {
+      "path": "app/game/pitStageLifeV63.ts",
+      "bytes": 4190,
+      "sha256": "a6920fcebc2fc166e2eef92b8d7592b5acde82eec7ad0ab382dd81189ad0b7f2"
+    },
+    {
+      "path": "app/game/pitStageLifeV66.ts",
+      "bytes": 1534,
+      "sha256": "f022e733138e31a40729116ba1701ee7981814937fb7f2903dfd176ccfd11ced"
+    },
+    {
+      "path": "app/game/pitStageStoryDirectorV61.ts",
+      "bytes": 5470,
+      "sha256": "ddd5df9bbf47d8805d80535becc2407142cf3ec5cafd7ea89e3d56f14edaba56"
+    },
+    {
+      "path": "app/game/pitStageStoryRenderingV61.ts",
+      "bytes": 4339,
+      "sha256": "296d23eed9ee6534952a081a9279385850bc02061ba9655111b7bf30578ae865"
+    },
+    {
+      "path": "app/game/pitStageStoryV61.ts",
+      "bytes": 10207,
+      "sha256": "248e5b985d966ac36b89b4c0516e8736f5e620f7643dbdd91c3d2b8d27b31fff"
+    },
+    {
+      "path": "app/game/pitVisualAssets.ts",
+      "bytes": 3485,
+      "sha256": "18d5c7cfe19d1c3c33bd00306a6975d26484039d1fba826983d970822e277338"
+    },
+    {
+      "path": "app/game/pitWorkbookAnimationV100.ts",
+      "bytes": 12704,
+      "sha256": "d1120ca77376b54a3f38a958520e23f58d1f93879fff13cb32161cae4956af6a"
+    },
+    {
+      "path": "app/game/pitWorkbookCombatRegistryV100.ts",
+      "bytes": 1239,
+      "sha256": "708e1540d4f805e1293e08f327bcd65582ffead672bd39df845cd40897be9b91"
+    },
+    {
+      "path": "app/game/pitWorkbookNormalRegistryV104.ts",
+      "bytes": 3956,
+      "sha256": "f8886674588f3adbe7a034142c5ee462cc6a61a971fe50f7ff95cacf7060268d"
+    },
+    {
+      "path": "app/game/pitWorkbookRegistryV105.ts",
+      "bytes": 7108,
+      "sha256": "d78e10da3d70317effc267644e01854f5dd193b11440870751c2dd800524e5d6"
+    },
+    {
+      "path": "app/game/pitWorkbookRegistryV106.ts",
+      "bytes": 7651,
+      "sha256": "e47244e587d7c4d2b7802cd7c6869060b2e7a6031f29fefd2a5dc51eec31d330"
+    },
+    {
+      "path": "app/game/pitWorkbookRegistryV107.ts",
+      "bytes": 5178,
+      "sha256": "f6bd8c1bda925cc24d6f45d254be77db49bca62090d207a3259b75ad15dae6f5"
+    },
+    {
+      "path": "app/game/pitWorkbookRegistryV109.ts",
+      "bytes": 9537,
+      "sha256": "db322c7ada5e25bfa7a971d446994a0b31cd37ea771595d0dc9b44db0cd240bb"
+    },
+    {
+      "path": "app/game/pitWorkbookRegistryV112.ts",
+      "bytes": 9723,
+      "sha256": "27ca31f4a2aa6cc5043a3b180e19189f08a53d83567d9bd23e6a3e14c9cf5ef9"
+    },
+    {
+      "path": "app/game/pitWorkbookVariantCapabilitiesV107.ts",
+      "bytes": 9335,
+      "sha256": "88961f9fd4d20dcb8683f50b9570726739987116dc8d607e1abf5c220f7341b0"
+    },
+    {
+      "path": "app/game/spriteContact.ts",
+      "bytes": 3886,
+      "sha256": "3267276073ad8e006dfc9e0aa8a1f4c299287d0c2ab9bec9839e4564b4f53a10"
+    },
+    {
+      "path": "app/game/systems/pitArenaCompositionsV42.generated.json",
+      "bytes": 22715,
+      "sha256": "af5b4c285920e3e50ed22c4b53b6d25bebc363bcc85dc9ec214900a4ea284621"
+    },
+    {
+      "path": "app/game/systems/pitArenaExtensions.ts",
+      "bytes": 5885,
+      "sha256": "e626bc78f26f1dfe143a0980decac44bf0fa73177f5ca31259440b2056b6cf45"
+    },
+    {
+      "path": "app/game/systems/pitAuthoredMovesetsV92.ts",
+      "bytes": 5683,
+      "sha256": "af95ed0c703bb90083433dfd7de4e3af317568ef0e9051c80cd5aba46d378bf7"
+    },
+    {
+      "path": "app/game/systems/pitCharacterStages.ts",
+      "bytes": 8166,
+      "sha256": "aaf3bb391d147cd00bee3ce5c64fe602a9927cd42e8f9504736330ca6a837e0e"
+    },
+    {
+      "path": "app/game/systems/pitCombat.ts",
+      "bytes": 170258,
+      "sha256": "8f0401faacc8b55d8e3575ea803f61b37003c86bce56ab7266e57fb3d76cf620"
+    },
+    {
+      "path": "app/game/systems/pitCompanion.ts",
+      "bytes": 1844,
+      "sha256": "9b18899e3404b93a32efc0dbf74d44771529105d2479b93e0841ae187c4f53bf"
+    },
+    {
+      "path": "app/game/systems/pitDlcCatalogue.generated.json",
+      "bytes": 135600,
+      "sha256": "221a9fa72fab8d440b34828187185f95dede6935a384fb71350e88cfcc9cd2aa"
+    },
+    {
+      "path": "app/game/systems/pitDlcCatalogue.ts",
+      "bytes": 3035,
+      "sha256": "3f28b4e7e04ca050c85a2291cc3fa039b39796a31b95dcd331b34146672b441a"
+    },
+    {
+      "path": "app/game/systems/pitDlcChallenges.ts",
+      "bytes": 15322,
+      "sha256": "1954d74a9effd4eb89a68dc300ad6768e21fd9562e8f5f5952f116c949a70632"
+    },
+    {
+      "path": "app/game/systems/pitDlcRuntime.ts",
+      "bytes": 4941,
+      "sha256": "742ff27e425e170d398d8f716570f45149c05290dc152b662d5af246f75ee838"
+    },
+    {
+      "path": "app/game/systems/pitEquipmentV57.ts",
+      "bytes": 634,
+      "sha256": "635428df8230f7b523c12724c64ad84daa5889052366fdd3d1e0b0613f5086a6"
+    },
+    {
+      "path": "app/game/systems/pitFalconerDrone.ts",
+      "bytes": 986,
+      "sha256": "928f974b54cba2a4b44985003f75c13cd029490bcbdb0d065615a765da470559"
+    },
+    {
+      "path": "app/game/systems/pitFeralBoltsV58.ts",
+      "bytes": 1972,
+      "sha256": "ee235f354db4a0ee28e0167849f879c5c383fc0cee0419475b570c3ed4dfeda5"
+    },
+    {
+      "path": "app/game/systems/pitFeralMuzzleV59.ts",
+      "bytes": 2117,
+      "sha256": "8f13a8f9b1ec1b09bfd4a36f3559d0ef658af00e1ec1ce18ddc2691a3bcde6ff"
+    },
+    {
+      "path": "app/game/systems/pitFirstEdition.ts",
+      "bytes": 32857,
+      "sha256": "cabc80517887111f65ae104efd3921fd3570808bae20b3cf02fae5d6191f1b0c"
+    },
+    {
+      "path": "app/game/systems/pitLoreStages.ts",
+      "bytes": 4221,
+      "sha256": "78f46bfe0d473718127d4b9442a841eae445234ac23c4afb16dafab77b68789f"
+    },
+    {
+      "path": "app/game/systems/pitLoreStagesV55.generated.json",
+      "bytes": 125607,
+      "sha256": "2ae6736874ba324a79ee2acc9a37f5c7decd2cc4fa8de1a1b2f36a1a4be4affd"
+    },
+    {
+      "path": "app/game/systems/pitLoreStagesV60.generated.json",
+      "bytes": 45626,
+      "sha256": "c8a9a86a60a90750136a018327c95f72669a1f8346fdd6f305fbc91d1a650afe"
+    },
+    {
+      "path": "app/game/systems/pitLoreStagesV62.generated.json",
+      "bytes": 1214,
+      "sha256": "2f66c149fe9dbbcb326ae3a368f8c8d11a4aef113122828b7dcbfc0648ebee38"
+    },
+    {
+      "path": "app/game/systems/pitOriginalFightersV56.ts",
+      "bytes": 7371,
+      "sha256": "33ecf5fe798ba2e2e52b98976ac1359b1ff5c9afddcd91b188247ba67b26728c"
+    },
+    {
+      "path": "app/game/systems/pitOriginalStagesV56.ts",
+      "bytes": 1335,
+      "sha256": "171216c4f76ca474e038fbf13fbaea3137a1054e1c2c610b14b982beba901d84"
+    },
+    {
+      "path": "app/game/systems/pitRosterExpansion.ts",
+      "bytes": 9615,
+      "sha256": "47b631381f375799484441f8406d5708d408b59d0b47a1381a57cf4500287e87"
+    },
+    {
+      "path": "app/game/systems/pitRosterIdentityV62.ts",
+      "bytes": 3585,
+      "sha256": "9290654fa1f4a5b443e291e28d842b894bb9fa68939c4b4e453bfad63d514fdc"
+    },
+    {
+      "path": "app/game/systems/pitScreenArenas.ts",
+      "bytes": 1291,
+      "sha256": "eeb946235bc150a1d1107eec7baa5a435e5231f7af7a1f4b3339daa548c27b0a"
+    },
+    {
+      "path": "app/game/systems/pitScreenArenasV43.generated.json",
+      "bytes": 20977,
+      "sha256": "b407900e0d3d309dc0373e238c1bc4fd7a6c3f4bc1999251209f317da8b33e75"
+    },
+    {
+      "path": "app/game/systems/pitSelectionFlow.ts",
+      "bytes": 2536,
+      "sha256": "ef50e32dc565714037b575812611d0cc9e7454b30441c889a57d27c1c8a456d5"
+    },
+    {
+      "path": "app/game/systems/pitSelectionPresentationV1.ts",
+      "bytes": 4484,
+      "sha256": "7782a4e6564fde0ccfab64d667d77b3c8c3630fe21bec5a6724ba6ba1ddb3fb4"
+    },
+    {
+      "path": "app/game/systems/pitStageJourney.ts",
+      "bytes": 4238,
+      "sha256": "dc647d2d9e43d007d4eb9a569449d0e38e1fe370a17c868f77dadf3a570cda2e"
+    },
+    {
+      "path": "app/game/systems/pitStageJourneyRoutes.ts",
+      "bytes": 5129,
+      "sha256": "ab471298395bbb3a40f02b69d6fa9a3e691cc768dd6f197a7be7fe233a5ba961"
+    },
+    {
+      "path": "app/game/systems/pitUserRoster.ts",
+      "bytes": 5846,
+      "sha256": "d0c57b7e6072c532b0ccf100205d07226a45f825fed6f083024b3af57083901c"
+    },
+    {
+      "path": "app/game/systems/pitWorkbookCombatV105.ts",
+      "bytes": 1383,
+      "sha256": "c388d8f253cd19882fa5da55f2031c853a17dabb875cd4b3f4fa64496b31e1b1"
+    },
+    {
+      "path": "app/game/systems/pitWorkbookCombatV106.ts",
+      "bytes": 1899,
+      "sha256": "2d56285fc1a3ec70077adda49e599ad2564235f89858fa39a7d3120239552bbb"
+    },
+    {
+      "path": "app/game/systems/pitWorkbookCombatV107.ts",
+      "bytes": 3002,
+      "sha256": "98a9aaf0acd47c0812b0f022c129ae8f085854a3b627747acf063ec0efbf6f3a"
+    },
+    {
+      "path": "app/game/systems/pitWorkbookCombatV109.ts",
+      "bytes": 4479,
+      "sha256": "6a714c465921e4eeeed2885a2362cd53e5dbd4d013ee8dd3809fb7b47da78618"
+    },
+    {
+      "path": "app/game/systems/pitWorkbookCombatV112.ts",
+      "bytes": 3593,
+      "sha256": "396501b064c9df4a32a2bbc450b365b9a95fad8b06fc0c4ced78ccb3cca7fcd5"
+    },
+    {
+      "path": "app/game/systems/pitWorkbookDeviceSourceV107.ts",
+      "bytes": 1280,
+      "sha256": "802812a6eb8339b651e60ff8ef1d9fb53bb735a132434bbbca127c9532594f8d"
+    },
+    {
+      "path": "app/game/systems/pitWorkbookMotionV106.ts",
+      "bytes": 3260,
+      "sha256": "480c8d892090cc2f84bd5042ddd1f986d94de11da1e0a7aea554b2302982da7d"
+    },
+    {
+      "path": "app/game/systems/pitWorkbookMovesV105.ts",
+      "bytes": 5371,
+      "sha256": "13ed45fac972e76e6491348c2753854c9c3f25f8b5f5f9cefd5d21522440826b"
+    },
+    {
+      "path": "app/game/systems/pitWorkbookNormalsV104.ts",
+      "bytes": 3882,
+      "sha256": "d4a79c3a6654cbf9864f6afb7b9a921557cc8f91fccbda6366ca037503b5177e"
+    },
+    {
+      "path": "app/game/systems/pitWorkbookProjectileSourceV106.ts",
+      "bytes": 5760,
+      "sha256": "7966090dc4e86739c943ca63c3a7f84be09cf38389163f5270c776c0e8aa20c3"
+    },
+    {
+      "path": "app/game/systems/pitWorkbookSuperSourceV106.ts",
+      "bytes": 2237,
+      "sha256": "062bce6f0615036d68690761452a9205eb8f0ef6570330db6bbbb11cb1122147"
+    },
+    {
+      "path": "app/game/usePitDlc.ts",
+      "bytes": 395,
+      "sha256": "876cf6021018b3dca8ac5606305508ff52f7f3589b800ca8191caf5e3e424c00"
+    },
+    {
+      "path": "app/game/usePitDlcProgress.ts",
+      "bytes": 5261,
+      "sha256": "a95753707158f681d68ee22707974f1bd159b2178e1fc1968841b45b3541b7da"
+    },
+    {
+      "path": "tests/browser/pit-dlc-20261204.fixture.tsx",
+      "bytes": 4444,
+      "sha256": "14a00454d223bf6298780ccc7e6510a740be72c6da61c9d317ae6e8a5709b819"
+    },
+    {
+      "path": "scripts/prepare-pit-dlc-packs.mjs",
+      "bytes": 2768,
+      "sha256": "56fa6b2a06d2783bfb8bd143291915254821ae8f5d93eae155f44a053322f223"
+    },
+    {
+      "path": "scripts/qa-pit-dlc-20261204.mjs",
+      "bytes": 10446,
+      "sha256": "25880bb6555b2c5062c875a2227e852d442a5b358fc57130d28a18fc0f8f15f2"
+    },
+    {
+      "path": "public/game/dlc/the-pit/status.json",
+      "bytes": 1357,
+      "sha256": "8322ace4d0300d7b2cfa726ea48fb7863862ed5360dcd1d601ee93e33271aeb1"
+    },
+    {
+      "path": "public/game/dlc/the-pit/pit-jungle-hunter/manifest.json",
+      "bytes": 9772,
+      "sha256": "7dea1d2fba102db1c26ac3df4ad986fd307da9c1c2aa2bc5d2078cfb49aef7bd"
+    },
+    {
+      "path": "public/game/dlc/the-pit/pit-jungle-hunter/assets/stages/panorama.png",
+      "bytes": 3265276,
+      "sha256": "ce6139b19eea729851c9eb24c7101b2bdb67c650cdf4b4135285fc088a772658"
+    },
+    {
+      "path": "public/game/dlc/the-pit/pit-city-hunter/manifest.json",
+      "bytes": 9235,
+      "sha256": "adc6d820ba8eb9f580e9ba22e5e8d9a77a51312b5478a69939f30ae43bd4f83c"
+    },
+    {
+      "path": "public/game/dlc/the-pit/pit-city-hunter/assets/stages/panorama.png",
+      "bytes": 2294658,
+      "sha256": "cb0cfa484df628c711a8b5e2feb2d8b4928ee4554ef9183d06971b2051960a9b"
+    },
+    {
+      "path": "public/game/dlc/the-pit/pit-scar/manifest.json",
+      "bytes": 9258,
+      "sha256": "0a642b00b6e66d3b21e98d1bd1aad5736808213a374d4389c2cc2f17d5a1d53d"
+    },
+    {
+      "path": "public/game/dlc/the-pit/pit-scar/assets/stages/panorama.png",
+      "bytes": 2757483,
+      "sha256": "b13d97ddffff0c4b0b5b943d0cae46e027cc1c1985d68bd01654e0ca93d42ccd"
+    },
+    {
+      "path": "public/game/dlc/the-pit/pit-celtic/manifest.json",
+      "bytes": 9284,
+      "sha256": "61ab698b4c3043e2aafef16b67bd2fd1e613d3cf2ba1bf049c5d8a64f18e548b"
+    },
+    {
+      "path": "public/game/dlc/the-pit/pit-celtic/assets/stages/panorama.png",
+      "bytes": 2639918,
+      "sha256": "35a4d0252118dd17830a90a5c8cd8c50deca333926072becf9c7416da747335d"
+    },
+    {
+      "path": "public/game/dlc/the-pit/pit-wolf/manifest.json",
+      "bytes": 9089,
+      "sha256": "534604ef3b4890b53dc5e10f988b1f712c60b90c25689ebb5a9db4db0f3b5382"
+    },
+    {
+      "path": "public/game/dlc/the-pit/pit-wolf/assets/stages/panorama.png",
+      "bytes": 2599048,
+      "sha256": "d17edb5670bdd343cf49db960420dacd1c1b3a15d9d670862a97cc6c4c2c374e"
+    },
+    {
+      "path": "public/game/dlc/the-pit/pit-feral-hunter/manifest.json",
+      "bytes": 9846,
+      "sha256": "9c9f34f41b8118730c7f935ef6b7d27ec7f251f497f37768ccf54ff627bc73db"
+    },
+    {
+      "path": "public/game/dlc/the-pit/pit-feral-hunter/assets/stages/panorama.png",
+      "bytes": 3143855,
+      "sha256": "f70b1ecbfb18214e219ca81f135341144b392b3c14e14cbeb99e9fd246c5c89e"
+    },
+    {
+      "path": "public/game/dlc/the-pit/pit-berserker/manifest.json",
+      "bytes": 9582,
+      "sha256": "e1d095fc0743db0a071b87e9bd2508c1603226f4cfa0429108c712e8b234b142"
+    },
+    {
+      "path": "public/game/dlc/the-pit/pit-berserker/assets/stages/panorama.png",
+      "bytes": 2990238,
+      "sha256": "c1a0f52699b82da964b875c4d69f26d428ff60530639fb7e0f709a74f204cf05"
+    },
+    {
+      "path": "public/game/dlc/the-pit/pit-falconer/manifest.json",
+      "bytes": 8137,
+      "sha256": "5eddabcf32b10e143a0aa56800ad87689895cf8a979f663e9240a9bc98a3d40d"
+    },
+    {
+      "path": "public/game/dlc/the-pit/pit-falconer/assets/stages/panorama.png",
+      "bytes": 2698587,
+      "sha256": "8b2e09ad382b7623ff2ab3ee0a35da41916ac66592a5e9b1b74f1b38f1f356f8"
+    },
+    {
+      "path": "public/game/dlc/the-pit/pit-scarface/manifest.json",
+      "bytes": 9087,
+      "sha256": "3e4d29275e375375ba686e5905bfb12566ce753b662453261c44d7ddd7546be4"
+    },
+    {
+      "path": "public/game/dlc/the-pit/pit-scarface/assets/stages/panorama.png",
+      "bytes": 2529802,
+      "sha256": "03841b5c1993418e110dbc799a639117c5c498a53ed161b5d872eebfda62a08c"
+    },
+    {
+      "path": "public/game/dlc/the-pit/pit-valkyrie/manifest.json",
+      "bytes": 8233,
+      "sha256": "4af7789fa948ab37899dce523711fd25c8e39c98c919a606e3891ee0a671df59"
+    },
+    {
+      "path": "public/game/dlc/the-pit/pit-valkyrie/assets/stages/panorama.png",
+      "bytes": 2998666,
+      "sha256": "4bcb893092114bd08e519c35cc87c86fce15589434acad4957eb5a6c69bd57d4"
+    },
+    {
+      "path": "public/game/dlc/the-pit/pit-witch/manifest.json",
+      "bytes": 8177,
+      "sha256": "c9afe77651f3353f3adb2d24bb524bebd468e8542b8d06c2218b5cec72c507f2"
+    },
+    {
+      "path": "public/game/dlc/the-pit/pit-witch/assets/stages/panorama.png",
+      "bytes": 2825312,
+      "sha256": "16a75fa0fe55f1a686d4c7cedbf91953ec6f46e217af12badb0e6471de8ccd01"
+    },
+    {
+      "path": "public/game/dlc/the-pit/pit-enforcer/manifest.json",
+      "bytes": 8344,
+      "sha256": "046023747ec2681416c7cf9195aeb3c924da0b4b2c62bcd140b06aa6c0d27857"
+    },
+    {
+      "path": "public/game/dlc/the-pit/pit-enforcer/assets/stages/panorama.png",
+      "bytes": 3078384,
+      "sha256": "2160f8392876ce74b21a4191f0e3f42888f246d168d1fe75ce64f6e271eddf8d"
+    },
+    {
+      "path": "public/game/dlc/the-pit/pit-tracker/manifest.json",
+      "bytes": 9513,
+      "sha256": "31ef67c83d32559507a1e64ab9d0797c4de4b5362322c0f9a18f1557d41ab7b1"
+    },
+    {
+      "path": "public/game/dlc/the-pit/pit-tracker/assets/stages/panorama.png",
+      "bytes": 3020693,
+      "sha256": "36d15c10ed728169c54a85402ef6eadc96b2b9e65b1c4d4220976e7a8c45268f"
+    },
+    {
+      "path": "public/game/dlc/the-pit/pit-greyback/manifest.json",
+      "bytes": 10388,
+      "sha256": "bde5524e990b66e71b5de395be6e1ebd6057552b7c03b7c2b48509dd6b615e83"
+    },
+    {
+      "path": "public/game/dlc/the-pit/pit-greyback/assets/stages/panorama.png",
+      "bytes": 2264951,
+      "sha256": "d03c08e0aaebbd4e84d518a9883398dfe50a36e9f6d4e1765a0d39c9debd7849"
+    },
+    {
+      "path": "public/game/dlc/the-pit/pit-theta/manifest.json",
+      "bytes": 9779,
+      "sha256": "9f57451d7f54b61f923295165e3b86462e09a44dc622a3b70b2a92adce760fde"
+    },
+    {
+      "path": "public/game/dlc/the-pit/pit-theta/assets/stages/panorama.png",
+      "bytes": 2768853,
+      "sha256": "329296a95df25ad83b5137bbbcc2ef4b9971974ff07978945725af149dbbd5e0"
+    },
+    {
+      "path": "public/game/dlc/the-pit/pit-machiko-noguchi/manifest.json",
+      "bytes": 10070,
+      "sha256": "b41bbef84988b6da236d2d101962813b06b1e8467cbc82b461c6bf80510e76c3"
+    },
+    {
+      "path": "public/game/dlc/the-pit/pit-machiko-noguchi/assets/stages/panorama.png",
+      "bytes": 2697861,
+      "sha256": "7f120271bc4146ac2c2476941e72ecdc7bc6f7e57504606ff9c99b670a858de5"
+    },
+    {
+      "path": "public/game/dlc/the-pit/pit-kok-warlord/manifest.json",
+      "bytes": 8380,
+      "sha256": "3b47a37d92b9bf26cb239e371113f3c2bf81725b98e843f47483d015381c8a60"
+    },
+    {
+      "path": "public/game/dlc/the-pit/pit-kok-warlord/assets/stages/panorama.png",
+      "bytes": 2733031,
+      "sha256": "00e9bcc76db24dc403c155fd1a46bd906e2c524a366a4cf25d23e9b334afbc36"
+    },
+    {
+      "path": "public/game/dlc/the-pit/pit-stone-heart/manifest.json",
+      "bytes": 8400,
+      "sha256": "b69e058dc5bfb2f54f475dcb48302de1c85ec6acb063968ba1ec626ca8a5d1ae"
+    },
+    {
+      "path": "public/game/dlc/the-pit/pit-stone-heart/assets/stages/panorama.png",
+      "bytes": 2651931,
+      "sha256": "bb4c086e3c05e93aaffdc02fb7ad20101f748843b96870d033bcc82c59c7e452"
+    }
+  ],
+  "scope": "Production React selection, panorama renderer, pack panel and owner-scoped progression hook. Scripted public inputs drive the real combat engine to a final result. Desktop1366x900 andmobile390x844. Does not verify every fighter bitmap, full-game navigation or artistic/canonical1:1 fidelity. The unused workbook animation viewer is excluded from this fixture."
+}

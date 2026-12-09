@@ -1,0 +1,405 @@
+{
+  "id": "series03-green-chitin-warrior",
+  "full": [
+    64,
+    17,
+    843,
+    1505
+  ],
+  "body": [
+    64,
+    17,
+    843,
+    1505
+  ],
+  "bodyFile": "generated/series03-green-chitin-warrior-body-20261207b.png",
+  "alphaCutoff": 16,
+  "rigHeight": 342,
+  "bodyHandSideBoundary": 0.19,
+  "bodyAnatomyTop": 0,
+  "bodyHeadPolygon": [
+    [
+      0.35,
+      0
+    ],
+    [
+      0.65,
+      0
+    ],
+    [
+      0.65,
+      0.12
+    ],
+    [
+      0.6,
+      0.145
+    ],
+    [
+      0.6,
+      0.178
+    ],
+    [
+      0.58,
+      0.195
+    ],
+    [
+      0.56,
+      0.198
+    ],
+    [
+      0.55,
+      0.207
+    ],
+    [
+      0.45,
+      0.207
+    ],
+    [
+      0.44,
+      0.198
+    ],
+    [
+      0.42,
+      0.195
+    ],
+    [
+      0.4,
+      0.178
+    ],
+    [
+      0.4,
+      0.145
+    ],
+    [
+      0.35,
+      0.12
+    ]
+  ],
+  "sourceBindPoints": {
+    "head": {
+      "x": 0.5,
+      "y": 0.207
+    },
+    "torso": {
+      "x": 0.5,
+      "y": 0.425
+    },
+    "pelvis": {
+      "x": 0.5,
+      "y": 0.425
+    },
+    "armBackUpper": {
+      "x": 0.2964876,
+      "y": 0.23
+    },
+    "armFrontUpper": {
+      "x": 0.7035124,
+      "y": 0.23
+    },
+    "armBackLower": {
+      "x": 0.2035124,
+      "y": 0.365
+    },
+    "armFrontLower": {
+      "x": 0.7964876,
+      "y": 0.365
+    },
+    "handBack": {
+      "x": 0.1157025,
+      "y": 0.5
+    },
+    "handFront": {
+      "x": 0.8842975,
+      "y": 0.5
+    },
+    "legBackUpper": {
+      "x": 0.38,
+      "y": 0.5
+    },
+    "legFrontUpper": {
+      "x": 0.62,
+      "y": 0.5
+    },
+    "legBackLower": {
+      "x": 0.3522727,
+      "y": 0.7
+    },
+    "legFrontLower": {
+      "x": 0.6477273,
+      "y": 0.7
+    },
+    "footBack": {
+      "x": 0.3140496,
+      "y": 0.93
+    },
+    "footFront": {
+      "x": 0.6859504,
+      "y": 0.93
+    }
+  },
+  "sourceJointCapRadii": {
+    "head": 0.025
+  },
+  "equipmentCollectionId": "series03-green-chitin-warrior-equipment",
+  "defaultEquipmentExcludedSlots": [
+    "head-crown"
+  ],
+  "gear": [],
+  "weapons": [],
+  "notes": [
+    "Nouvelle demande explicite du 2026-12-07 : une base adulte de créature fictive non sexuelle a été générée en un appel, avec pagne opaque permanent. Les refus historiques restent archivés, sans diagnostic inventé de leur cause.",
+    "Le fichier kit est une copie native exacte de l’étude équipée du 2026-12-07 ; full conserve cette étude distincte. bodyFile remplace intégralement le rectangle body hérité par le nouveau master corporel, après nettoyage alpha et recadrage de sa bbox [28,11,996,1526]. Le kit n’est pas présenté comme une planche avec deux corps.",
+    "La grande plaque verte, la crête et les épines périphériques sont conservées dans la tête biologique. Les deux yeux jaunes et les mandibules appartiennent au même segment head. Le contour de tête protège les longues mandibules sans emporter les épaules.",
+    "La coiffe head-crown de la collection reste une adaptation détachable non canonique ; elle est exclue de l’assemblage par défaut pour ne pas doubler la structure biologique. Les douze autres équipements et les trois modèles d’armes existants sont réutilisés par leurs identifiants, sans nouvelle copie de leurs pièces.",
+    "Les pivots source sont normalisés dans la bbox alpha nettoyée du master corporel. Ils restent des mesures de travail pour les quinze segments ; les hanches cachées par le pagne sont estimées. Les caps articulaires réemploient seulement les pixels opaques existants. Le cap tête/torse est limité à 0.025 de la largeur source autour du cou afin de ne pas recopier la bouche sur le torse.",
+    "Le pagne de base est large : ses parties latérales entrent dans les segments de cuisse avec le découpage historique. La continuité en animation doit être revue ; la reconstruction exacte au repos ne certifie pas tous les mouvements.",
+    "Aucune armure, arme, dreadlock ni coiffe accessoire n’est peinte sur cette base. La surface bordeaux ramifiée est une peau extérieure fictive intacte, sans blessure. Les volumes cachés par les équipements dans la source sont reconstruits.",
+    "Identité canonique non établie par la référence utilisateur. Le visage est plus symétrique et certains volumes, dents et textures diffèrent. Statut generated-unvalidated ; fidélité 1:1 non certifiée ; aucun cycle d’animation nouveau n’est revendiqué."
+  ],
+  "bodySegmentTransfers": [
+    {
+      "from": "torso",
+      "to": "upper-arm-back",
+      "polygon": [
+        [
+          0.2,
+          0.29
+        ],
+        [
+          0.255,
+          0.285
+        ],
+        [
+          0.2745097183,
+          0.2771961127
+        ],
+        [
+          0.2779892782,
+          0.2778013664
+        ],
+        [
+          0.2815093427,
+          0.2783019525
+        ],
+        [
+          0.2850622042,
+          0.2786967748
+        ],
+        [
+          0.2886400831,
+          0.2789849689
+        ],
+        [
+          0.2922351452,
+          0.2791659037
+        ],
+        [
+          0.2958395187,
+          0.2792391829
+        ],
+        [
+          0.2994453113,
+          0.2792046463
+        ],
+        [
+          0.3030446275,
+          0.2790623693
+        ],
+        [
+          0.3066295862,
+          0.2788126636
+        ],
+        [
+          0.3101923377,
+          0.2784560759
+        ],
+        [
+          0.3137250807,
+          0.2779933869
+        ],
+        [
+          0.31722008,
+          0.2774256099
+        ],
+        [
+          0.3206696826,
+          0.2767539879
+        ],
+        [
+          0.3240663352,
+          0.2759799918
+        ],
+        [
+          0.3274026005,
+          0.2751053161
+        ],
+        [
+          0.3306711731,
+          0.2741318762
+        ],
+        [
+          0.333864896,
+          0.2730618034
+        ],
+        [
+          0.3369767763,
+          0.271897441
+        ],
+        [
+          0.34,
+          0.2706413384
+        ],
+        [
+          0.34,
+          0.285
+        ],
+        [
+          0.335,
+          0.3
+        ],
+        [
+          0.329,
+          0.315
+        ],
+        [
+          0.333,
+          0.33
+        ],
+        [
+          0.34,
+          0.36
+        ],
+        [
+          0.34,
+          0.43
+        ],
+        [
+          0.2,
+          0.43
+        ]
+      ]
+    },
+    {
+      "from": "torso",
+      "to": "upper-arm-front",
+      "polygon": [
+        [
+          0.8,
+          0.29
+        ],
+        [
+          0.745,
+          0.285
+        ],
+        [
+          0.7254902817,
+          0.2771961127
+        ],
+        [
+          0.7220081495,
+          0.2778017728
+        ],
+        [
+          0.7184854587,
+          0.2783026105
+        ],
+        [
+          0.7149299342,
+          0.2786975276
+        ],
+        [
+          0.7113493727,
+          0.278985658
+        ],
+        [
+          0.7077516258,
+          0.27916637
+        ],
+        [
+          0.704144583,
+          0.2792392673
+        ],
+        [
+          0.7005361538,
+          0.27920419
+        ],
+        [
+          0.6969342511,
+          0.2790612151
+        ],
+        [
+          0.6933467734,
+          0.278810656
+        ],
+        [
+          0.6897815874,
+          0.2784530622
+        ],
+        [
+          0.686246511,
+          0.2779892179
+        ],
+        [
+          0.6827492963,
+          0.2774201401
+        ],
+        [
+          0.6792976121,
+          0.2767470769
+        ],
+        [
+          0.6758990273,
+          0.2759715041
+        ],
+        [
+          0.6725609947,
+          0.2750951224
+        ],
+        [
+          0.6692908341,
+          0.2741198537
+        ],
+        [
+          0.6660957164,
+          0.2730478366
+        ],
+        [
+          0.662982648,
+          0.2718814217
+        ],
+        [
+          0.6599584555,
+          0.270623167
+        ],
+        [
+          0.659,
+          0.285
+        ],
+        [
+          0.665,
+          0.3
+        ],
+        [
+          0.671,
+          0.315
+        ],
+        [
+          0.667,
+          0.33
+        ],
+        [
+          0.66,
+          0.36
+        ],
+        [
+          0.66,
+          0.43
+        ],
+        [
+          0.8,
+          0.43
+        ]
+      ]
+    }
+  ]
+}

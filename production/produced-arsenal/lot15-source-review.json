@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-05",
+  "baseCommit": "7105ad78ee799b075302bf3aed244d45dcf533cb",
+  "guidesRead": [
+    "AGENTS.md",
+    "docs/GAMEDEV_AGENT_GUIDE.md",
+    "create-game-assets at 19d93f97c9c1ea0f8b306e77aa81e0d3e352d3e9",
+    "custom-engines at 19d93f97c9c1ea0f8b306e77aa81e0d3e352d3e9",
+    "imagegen SKILL.md",
+    "node_modules/next/dist/docs/01-app/01-getting-started/12-images.md"
+  ],
+  "guideConflictResolution": "Project instruction requires preserving native PNG bytes, so deterministic raster crop/resize recommendations in the generic guide are not applied. Placement uses existing render transforms only.",
+  "sources": [
+    {
+      "id": "lot15-phg-ophion-war-club",
+      "targetModel": "war-club-phg",
+      "labelFr": "PHG — War Club de base",
+      "publisher": "Ophion Studios",
+      "sourceKind": "primary-game-production-art",
+      "pageUrl": "https://ophionstudios.artstation.com/projects/ob43oB",
+      "imageUrl": "https://cdnb.artstation.com/p/assets/images/images/077/425/359/large/ophion-studios-warclub-thecnical-01.jpg?1719414771",
+      "localInspectionPath": "/tmp/lot15-arsenal/ophion-studios-warclub-thecnical-01.jpg",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "bytes": 247916,
+      "sha256": "938ed1193b4da4b5ff8f3f44b3d9f143bf1986949a8629b98756050e55c9ec19",
+      "inspectedBeforeGeneration": true,
+      "sourcePixelsModified": false,
+      "fullSilhouetteVisible": true,
+      "sourceImageRole": "Upper complete weapon, head on image-left, handle on image-right; lower view is supporting geometry only",
+      "productionVersion": "PHG work made for IllFonic in 2018, portfolio published 2024-07-03; primary page description confirms authorship",
+      "runtimeRetained": false
+    },
+    {
+      "id": "lot15-phg-ophion-net-gun",
+      "targetModel": "net-gun-phg",
+      "labelFr": "PHG — Net Gun",
+      "publisher": "Ophion Studios",
+      "sourceKind": "primary-game-production-art",
+      "pageUrl": "https://ophionstudios.artstation.com/projects/ob43oB",
+      "imageUrl": "https://cdna.artstation.com/p/assets/images/images/077/425/276/large/ophion-studios-netgun-thecnical-03.jpg?1719414660",
+      "localInspectionPath": "/tmp/lot15-arsenal/ophion-studios-netgun-thecnical-03.jpg",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "bytes": 459588,
+      "sha256": "25305c19480c7c1689d956ea71143751a5c764218b9a3409f280ceab41c5864b",
+      "inspectedBeforeGeneration": true,
+      "sourcePixelsModified": false,
+      "fullSilhouetteVisible": true,
+      "sourceImageRole": "Central complete upright exterior view, same slight three-quarter angle; left and right views support identity only",
+      "productionVersion": "PHG work made for IllFonic in 2018, portfolio published 2024-07-03; primary page description confirms authorship",
+      "runtimeRetained": true
+    }
+  ],
+  "supportingSources": [
+    {
+      "pageUrl": "https://ophionstudios.artstation.com/projects/ob43oB",
+      "index": 28,
+      "url": "https://cdna.artstation.com/p/assets/images/images/077/425/372/large/ophion-studios-netgun-thecnical-02.jpg?1719414790",
+      "path": "/tmp/lot15-arsenal/ophion-studios-netgun-thecnical-02.jpg",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "bytes": 448335,
+      "sha256": "8f9a0870896f33ee10cf4b50d58101a1c297757d6a3184c1d7367ae32edcfaa1",
+      "role": "Whole reverse and opposing perspectives; inspected, not edited or used to invent an unseen view."
+    }
+  ],
+  "officialIdentityConfirmation": "https://forum.predator.illfonic.com/t/patch-2-0-part-i/13475",
+  "bibleReference": "docs/customisation-yautja-v189-hors-phg-paliers.md — base PHG arsenal, Net Gun and War Club",
+  "existingModelsCompared": [
+    "city-net-launcher",
+    "exiled-hook-war-club-phg",
+    "scarface-maul"
+  ],
+  "sourceRetrievalNotes": [
+    "Official portfolio page text retrieved with web tool; its public project JSON supplied original linked image URLs.",
+    "Downloaded large-size assets are 1920×1080; metadata also lists source canvas sizes, which are not claimed as local download dimensions.",
+    "Sources stored only under /tmp, no source photographs copied into public production assets."
+  ],
+  "referenceIdPolicy": "lot15-phg-ophion-* are explicit new production source records, not invented V181/V182 variant IDs.",
+  "artStatus": "generated-unvalidated",
+  "canonicalFidelity": "not-certified-1-to-1",
+  "humanArtValidated": false
+}

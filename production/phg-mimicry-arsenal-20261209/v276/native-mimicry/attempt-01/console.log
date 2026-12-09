@@ -1,0 +1,8 @@
+{
+  "passed": false,
+  "checks": [],
+  "missingAssets": 115,
+  "errors": [],
+  "output": "/tmp/yautja-mimicry-native-v276-8HlXjM",
+  "failure": "Error: locator.isDisabled: Target crashed \nCall log:\n\u001b[2m  - waiting for locator('[data-mimicry-gear=\"audio-decoy\"]').locator('option[value=\"congo-releve\"]')\u001b[22m\n"
+}

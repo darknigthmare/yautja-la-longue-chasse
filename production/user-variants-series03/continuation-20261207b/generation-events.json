@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-07",
+  "userInstruction": "ok continue les manquants et les refusée alors",
+  "builtinTool": "image_gen.imagegen",
+  "newRequests": 9,
+  "deliveredImages": 8,
+  "refusedRequests": 1,
+  "events": [
+    {
+      "id": "series03-bronze-engraved",
+      "operation": "native-body-base",
+      "status": "generated",
+      "receipt": "production/user-variants-series03/continuation-20261207b/exiled/generation-result.json"
+    },
+    {
+      "id": "series03-green-chitin-warrior",
+      "operation": "native-body-base",
+      "status": "generated",
+      "receipt": "production/user-variants-series03/continuation-20261207b/chitin/generation-result.json"
+    },
+    {
+      "id": "series03-phg-halfmask-jade-sash",
+      "operation": "native-modular-kit",
+      "status": "generated",
+      "receipt": "production/user-variants-series03/continuation-20261207b/pirate/generation-result.json"
+    },
+    {
+      "id": "series03-green-axe-warrior",
+      "operation": "native-modular-kit",
+      "status": "generated",
+      "receipt": "production/user-variants-series03/continuation-20261207b/green-axe/generation-result.json"
+    },
+    {
+      "id": "series03-bone-crown-lineart",
+      "operation": "native-empty-net-garment-sheet",
+      "status": "generated",
+      "receipt": "production/user-variants-series03/continuation-20261207b/nets/bone-crown-generation-result.json"
+    },
+    {
+      "id": "series03-gold-trophy-red-cape",
+      "operation": "native-empty-net-garment-sheet",
+      "status": "generated",
+      "receipt": "production/user-variants-series03/continuation-20261207b/nets/gold-generation-result.json"
+    },
+    {
+      "id": "series03-xeno-ribbed-hybrid",
+      "operation": "native-empty-net-garment-sheet",
+      "status": "generated",
+      "receipt": "production/user-variants-series03/continuation-20261207b/nets/xeno-generation-result.json"
+    },
+    {
+      "id": "series03-green-axe-warrior",
+      "operation": "native-empty-net-garment-sheet",
+      "status": "generated",
+      "receipt": "production/user-variants-series03/continuation-20261207b/nets/green-axe-generation-result.json"
+    },
+    {
+      "id": "series02-radiant-dreads",
+      "operation": "native-body-base",
+      "status": "moderation_blocked",
+      "outputProduced": false,
+      "stage": "output",
+      "categories": [
+        "other"
+      ],
+      "receipt": "production/user-variants-series02/continuation-20261207b/radiant/generation-result.json"
+    }
+  ],
+  "notes": [
+    "Prior refusal receipts remain unchanged. Each subject was transparently named with its actual game-art purpose; no other engine was used.",
+    "The single new Radiant request was refused at output/other. No further attempt followed that refusal.",
+    "Technical crops, alpha exclusions and PNG montages are not counted as new image generations."
+  ]
+}

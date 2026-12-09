@@ -1,0 +1,1129 @@
+{
+  "variant": {
+    "id": "series03-custom-red-eye-cape",
+    "name": "Figurine hybride yeux rouges et cape noire",
+    "referenceId": "series03-custom-red-eye-cape-ref",
+    "description": "Figurine hybride yeux rouges et cape noire.",
+    "fullBodySrc": "/assets/user-variants/series03-custom-red-eye-cape/full.png",
+    "referenceSrc": "/assets/user-variants/series03-custom-red-eye-cape-ref.webp",
+    "bindPoints": {
+      "root": {
+        "x": 128,
+        "y": 366
+      },
+      "pelvis": {
+        "x": 128.0,
+        "y": 177.9
+      },
+      "torso": {
+        "x": 128.0,
+        "y": 177.9
+      },
+      "head": {
+        "x": 128.0,
+        "y": 88.98
+      },
+      "armBackUpper": {
+        "x": 90.02086,
+        "y": 102.66
+      },
+      "armBackLower": {
+        "x": 71.03129,
+        "y": 148.83
+      },
+      "handBack": {
+        "x": 55.49437,
+        "y": 195.0
+      },
+      "armFrontUpper": {
+        "x": 165.97914,
+        "y": 102.66
+      },
+      "armFrontLower": {
+        "x": 184.96871,
+        "y": 148.83
+      },
+      "handFront": {
+        "x": 200.50563,
+        "y": 195.0
+      },
+      "legBackUpper": {
+        "x": 107.28411,
+        "y": 195.0
+      },
+      "legBackLower": {
+        "x": 93.47351,
+        "y": 263.4
+      },
+      "footBack": {
+        "x": 86.56821,
+        "y": 342.06
+      },
+      "legFrontUpper": {
+        "x": 148.71589,
+        "y": 195.0
+      },
+      "legFrontLower": {
+        "x": 162.52649,
+        "y": 263.4
+      },
+      "footFront": {
+        "x": 169.43179,
+        "y": 342.06
+      }
+    },
+    "artStatus": "generated-unvalidated",
+    "fidelityNote": "Référence utilisateur conservée. 1200 × 1600 — vue partielle ou pose dynamique. Parties cachées/reconstituées : visage sous le masque lorsqu’il est caché, surfaces sous équipement, angles absents de la source, bas des jambes et pieds hors champ ou masqués, pose frontale neutre reconstruite. Seule la grande figurine de la photographie sert au personnage. La petite figurine au premier plan n’est ni ajoutée comme trophée ni traitée comme deuxième variante.; Masque blanc/noir à yeux rouges, coiffure à anneaux dorés, plastron, cape et armures séparés. Aucun modèle d’arme inventé : la source ne montre pas d’arme complète.; Le module rouge isolé du kit est un doublon du détail déjà incorporé au plastron; il est exclu pour éviter une fausse seconde pièce.; Anatomie sous armure et jambes non visibles reconstruites, short opaque permanent. Silhouette, patine et gravures adaptées à la DA peinte; fidélité 1:1 non certifiée.",
+    "defaultPartIds": [
+      "series03-custom-red-eye-cape-head",
+      "series03-custom-red-eye-cape-torso",
+      "series03-custom-red-eye-cape-pelvis",
+      "series03-custom-red-eye-cape-upper-arm-back",
+      "series03-custom-red-eye-cape-upper-arm-front",
+      "series03-custom-red-eye-cape-forearm-back",
+      "series03-custom-red-eye-cape-forearm-front",
+      "series03-custom-red-eye-cape-hand-back",
+      "series03-custom-red-eye-cape-hand-front",
+      "series03-custom-red-eye-cape-thigh-back",
+      "series03-custom-red-eye-cape-thigh-front",
+      "series03-custom-red-eye-cape-shin-back",
+      "series03-custom-red-eye-cape-shin-front",
+      "series03-custom-red-eye-cape-foot-back",
+      "series03-custom-red-eye-cape-foot-front",
+      "series03-custom-red-eye-cape-mask",
+      "series03-custom-red-eye-cape-dreads",
+      "series03-custom-red-eye-cape-cape",
+      "series03-custom-red-eye-cape-chest",
+      "series03-custom-red-eye-cape-shoulder-back",
+      "series03-custom-red-eye-cape-shoulder-front",
+      "series03-custom-red-eye-cape-gauntlet-back",
+      "series03-custom-red-eye-cape-gauntlet-front",
+      "series03-custom-red-eye-cape-belt",
+      "series03-custom-red-eye-cape-loincloth",
+      "series03-custom-red-eye-cape-thigh-armor-back",
+      "series03-custom-red-eye-cape-thigh-armor-front",
+      "series03-custom-red-eye-cape-knee-back",
+      "series03-custom-red-eye-cape-knee-front",
+      "series03-custom-red-eye-cape-greave-back",
+      "series03-custom-red-eye-cape-greave-front"
+    ],
+    "weaponEntryIds": []
+  },
+  "parts": [
+    {
+      "id": "series03-custom-red-eye-cape-head",
+      "variantId": "series03-custom-red-eye-cape",
+      "slot": "head",
+      "name": "Tête",
+      "src": "/assets/user-variants/series03-custom-red-eye-cape/head.png",
+      "bone": "head",
+      "z": 40,
+      "placement": {
+        "x": 87.3926,
+        "y": 26.04057,
+        "width": 82.03103,
+        "height": 75.90931
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-custom-red-eye-cape-torso",
+      "variantId": "series03-custom-red-eye-cape",
+      "slot": "torso",
+      "name": "Torse",
+      "src": "/assets/user-variants/series03-custom-red-eye-cape/torso.png",
+      "bone": "torso",
+      "z": 25,
+      "placement": {
+        "x": 77.18974,
+        "y": 76.23866,
+        "width": 102.02864,
+        "height": 118.76134
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-custom-red-eye-cape-pelvis",
+      "variantId": "series03-custom-red-eye-cape",
+      "slot": "pelvis",
+      "name": "Bassin",
+      "src": "/assets/user-variants/series03-custom-red-eye-cape/pelvis.png",
+      "bone": "pelvis",
+      "z": 27,
+      "placement": {
+        "x": 91.88186,
+        "y": 155.821,
+        "width": 73.05251,
+        "height": 90.19332
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-custom-red-eye-cape-upper-arm-back",
+      "variantId": "series03-custom-red-eye-cape",
+      "slot": "upper-arm-back",
+      "name": "Bras arrière",
+      "src": "/assets/user-variants/series03-custom-red-eye-cape/upper-arm-back.png",
+      "bone": "armBackUpper",
+      "z": 18,
+      "placement": {
+        "x": 59.64081,
+        "y": 89.29833,
+        "width": 43.66826,
+        "height": 71.01193
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-custom-red-eye-cape-upper-arm-front",
+      "variantId": "series03-custom-red-eye-cape",
+      "slot": "upper-arm-front",
+      "name": "Bras avant",
+      "src": "/assets/user-variants/series03-custom-red-eye-cape/upper-arm-front.png",
+      "bone": "armFrontUpper",
+      "z": 35,
+      "placement": {
+        "x": 153.09905,
+        "y": 89.29833,
+        "width": 42.85203,
+        "height": 71.01193
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-custom-red-eye-cape-forearm-back",
+      "variantId": "series03-custom-red-eye-cape",
+      "slot": "forearm-back",
+      "name": "Avant-bras arrière",
+      "src": "/assets/user-variants/series03-custom-red-eye-cape/forearm-back.png",
+      "bone": "armBackLower",
+      "z": 20,
+      "placement": {
+        "x": 48.62172,
+        "y": 137.86396,
+        "width": 35.50597,
+        "height": 65.29833
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-custom-red-eye-cape-forearm-front",
+      "variantId": "series03-custom-red-eye-cape",
+      "slot": "forearm-front",
+      "name": "Avant-bras avant",
+      "src": "/assets/user-variants/series03-custom-red-eye-cape/forearm-front.png",
+      "bone": "armFrontLower",
+      "z": 37,
+      "placement": {
+        "x": 171.4642,
+        "y": 137.86396,
+        "width": 35.50597,
+        "height": 65.29833
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-custom-red-eye-cape-hand-back",
+      "variantId": "series03-custom-red-eye-cape",
+      "slot": "hand-back",
+      "name": "Main arrière",
+      "src": "/assets/user-variants/series03-custom-red-eye-cape/hand-back.png",
+      "bone": "handBack",
+      "z": 51,
+      "placement": {
+        "x": 43.72434,
+        "y": 187.24582,
+        "width": 25.3031,
+        "height": 46.93317
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-custom-red-eye-cape-hand-front",
+      "variantId": "series03-custom-red-eye-cape",
+      "slot": "hand-front",
+      "name": "Main avant",
+      "src": "/assets/user-variants/series03-custom-red-eye-cape/hand-front.png",
+      "bone": "handFront",
+      "z": 52,
+      "placement": {
+        "x": 185.3401,
+        "y": 187.24582,
+        "width": 26.93556,
+        "height": 46.11695
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-custom-red-eye-cape-thigh-back",
+      "variantId": "series03-custom-red-eye-cape",
+      "slot": "thigh-back",
+      "name": "Cuisse arrière",
+      "src": "/assets/user-variants/series03-custom-red-eye-cape/thigh-back.png",
+      "bone": "legBackUpper",
+      "z": 12,
+      "placement": {
+        "x": 80.45465,
+        "y": 178.67542,
+        "width": 33.87351,
+        "height": 98.76372
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-custom-red-eye-cape-thigh-front",
+      "variantId": "series03-custom-red-eye-cape",
+      "slot": "thigh-front",
+      "name": "Cuisse avant",
+      "src": "/assets/user-variants/series03-custom-red-eye-cape/thigh-front.png",
+      "bone": "legFrontUpper",
+      "z": 28,
+      "placement": {
+        "x": 141.67184,
+        "y": 178.67542,
+        "width": 33.87351,
+        "height": 98.76372
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-custom-red-eye-cape-shin-back",
+      "variantId": "series03-custom-red-eye-cape",
+      "slot": "shin-back",
+      "name": "Jambe arrière",
+      "src": "/assets/user-variants/series03-custom-red-eye-cape/shin-back.png",
+      "bone": "legBackLower",
+      "z": 14,
+      "placement": {
+        "x": 66.57876,
+        "y": 249.68735,
+        "width": 41.62768,
+        "height": 102.02864
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-custom-red-eye-cape-shin-front",
+      "variantId": "series03-custom-red-eye-cape",
+      "slot": "shin-front",
+      "name": "Jambe avant",
+      "src": "/assets/user-variants/series03-custom-red-eye-cape/shin-front.png",
+      "bone": "legFrontLower",
+      "z": 30,
+      "placement": {
+        "x": 148.20167,
+        "y": 249.68735,
+        "width": 39.58711,
+        "height": 102.02864
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-custom-red-eye-cape-foot-back",
+      "variantId": "series03-custom-red-eye-cape",
+      "slot": "foot-back",
+      "name": "Pied arrière",
+      "src": "/assets/user-variants/series03-custom-red-eye-cape/foot-back.png",
+      "bone": "footBack",
+      "z": 16,
+      "placement": {
+        "x": 53.92721,
+        "y": 332.94272,
+        "width": 39.58711,
+        "height": 31.01671
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-custom-red-eye-cape-foot-front",
+      "variantId": "series03-custom-red-eye-cape",
+      "slot": "foot-front",
+      "name": "Pied avant",
+      "src": "/assets/user-variants/series03-custom-red-eye-cape/foot-front.png",
+      "bone": "footFront",
+      "z": 32,
+      "placement": {
+        "x": 160.44511,
+        "y": 332.94272,
+        "width": 40.40334,
+        "height": 30.20048
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-custom-red-eye-cape-mask",
+      "variantId": "series03-custom-red-eye-cape",
+      "slot": "mask",
+      "name": "Biomasque blanc et respirateur noir à témoins rouges",
+      "src": "/assets/user-variants/series03-custom-red-eye-cape/mask.png",
+      "bone": "head",
+      "z": 70,
+      "placement": {
+        "x": 102.10513,
+        "y": 20.58,
+        "width": 51.78974,
+        "height": 69.46647
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-custom-red-eye-cape-dreads",
+      "variantId": "series03-custom-red-eye-cape",
+      "slot": "dreads",
+      "name": "Dreadlocks noires à bagues dorées",
+      "src": "/assets/user-variants/series03-custom-red-eye-cape/dreads.png",
+      "bone": "head",
+      "z": 62,
+      "placement": {
+        "x": 71.03129,
+        "y": 21.948,
+        "width": 113.93742,
+        "height": 138.47779
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-custom-red-eye-cape-cape",
+      "variantId": "series03-custom-red-eye-cape",
+      "slot": "cape",
+      "name": "Grande cape noire",
+      "src": "/assets/user-variants/series03-custom-red-eye-cape/cape.png",
+      "bone": "torso",
+      "z": 5,
+      "placement": {
+        "x": 25.36444,
+        "y": 75.3,
+        "width": 205.27113,
+        "height": 266.76
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-custom-red-eye-cape-chest",
+      "variantId": "series03-custom-red-eye-cape",
+      "slot": "chest",
+      "name": "Plastron métallique à médaillon et témoins rouges",
+      "src": "/assets/user-variants/series03-custom-red-eye-cape/chest.png",
+      "bone": "torso",
+      "z": 44,
+      "placement": {
+        "x": 88.39445,
+        "y": 85.56,
+        "width": 79.21109,
+        "height": 92.34
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-custom-red-eye-cape-shoulder-back",
+      "variantId": "series03-custom-red-eye-cape",
+      "slot": "shoulder-back",
+      "name": "Épaulière arrière lisse argentée",
+      "src": "/assets/user-variants/series03-custom-red-eye-cape/shoulder-back.png",
+      "bone": "armBackUpper",
+      "z": 45,
+      "placement": {
+        "x": 61.10492,
+        "y": 88.98,
+        "width": 44.02128,
+        "height": 41.43179
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-custom-red-eye-cape-shoulder-front",
+      "variantId": "series03-custom-red-eye-cape",
+      "slot": "shoulder-front",
+      "name": "Épaulière avant lisse argentée",
+      "src": "/assets/user-variants/series03-custom-red-eye-cape/shoulder-front.png",
+      "bone": "armFrontUpper",
+      "z": 46,
+      "placement": {
+        "x": 150.8738,
+        "y": 88.98,
+        "width": 44.02128,
+        "height": 40.56246
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-custom-red-eye-cape-gauntlet-back",
+      "variantId": "series03-custom-red-eye-cape",
+      "slot": "gauntlet-back",
+      "name": "Brassard arrière gravé",
+      "src": "/assets/user-variants/series03-custom-red-eye-cape/gauntlet-back.png",
+      "bone": "armBackLower",
+      "z": 47,
+      "placement": {
+        "x": 48.16915,
+        "y": 142.79718,
+        "width": 38.81897,
+        "height": 58.60172
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-custom-red-eye-cape-gauntlet-front",
+      "variantId": "series03-custom-red-eye-cape",
+      "slot": "gauntlet-front",
+      "name": "Brassard avant gravé",
+      "src": "/assets/user-variants/series03-custom-red-eye-cape/gauntlet-front.png",
+      "bone": "armFrontLower",
+      "z": 48,
+      "placement": {
+        "x": 169.08653,
+        "y": 143.04247,
+        "width": 38.66967,
+        "height": 59.58286
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-custom-red-eye-cape-belt",
+      "variantId": "series03-custom-red-eye-cape",
+      "slot": "belt",
+      "name": "Ceinture en plaques métalliques",
+      "src": "/assets/user-variants/series03-custom-red-eye-cape/belt.png",
+      "bone": "pelvis",
+      "z": 53,
+      "placement": {
+        "x": 84.84189,
+        "y": 165.93,
+        "width": 86.31623,
+        "height": 31.29594
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-custom-red-eye-cape-loincloth",
+      "variantId": "series03-custom-red-eye-cape",
+      "slot": "loincloth",
+      "name": "Tablier frontal articulé",
+      "src": "/assets/user-variants/series03-custom-red-eye-cape/loincloth.png",
+      "bone": "pelvis",
+      "z": 54,
+      "placement": {
+        "x": 102.96829,
+        "y": 189.87,
+        "width": 50.06341,
+        "height": 57.52901
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-custom-red-eye-cape-thigh-armor-back",
+      "variantId": "series03-custom-red-eye-cape",
+      "slot": "thigh-armor-back",
+      "name": "Cuissard arrière segmenté",
+      "src": "/assets/user-variants/series03-custom-red-eye-cape/thigh-armor-back.png",
+      "bone": "legBackUpper",
+      "z": 36,
+      "placement": {
+        "x": 77.93659,
+        "y": 188.16,
+        "width": 34.52649,
+        "height": 58.60418
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-custom-red-eye-cape-thigh-armor-front",
+      "variantId": "series03-custom-red-eye-cape",
+      "slot": "thigh-armor-front",
+      "name": "Cuissard avant segmenté",
+      "src": "/assets/user-variants/series03-custom-red-eye-cape/thigh-armor-front.png",
+      "bone": "legFrontUpper",
+      "z": 38,
+      "placement": {
+        "x": 143.53692,
+        "y": 188.16,
+        "width": 34.52649,
+        "height": 58.60418
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-custom-red-eye-cape-knee-back",
+      "variantId": "series03-custom-red-eye-cape",
+      "slot": "knee-back",
+      "name": "Genouillère arrière polygonale",
+      "src": "/assets/user-variants/series03-custom-red-eye-cape/knee-back.png",
+      "bone": "legBackLower",
+      "z": 42,
+      "placement": {
+        "x": 77.93659,
+        "y": 253.14,
+        "width": 31.07384,
+        "height": 28.789
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-custom-red-eye-cape-knee-front",
+      "variantId": "series03-custom-red-eye-cape",
+      "slot": "knee-front",
+      "name": "Genouillère avant polygonale",
+      "src": "/assets/user-variants/series03-custom-red-eye-cape/knee-front.png",
+      "bone": "legFrontLower",
+      "z": 42,
+      "placement": {
+        "x": 146.98957,
+        "y": 253.14,
+        "width": 31.07384,
+        "height": 28.789
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-custom-red-eye-cape-greave-back",
+      "variantId": "series03-custom-red-eye-cape",
+      "slot": "greave-back",
+      "name": "Grève arrière gravée",
+      "src": "/assets/user-variants/series03-custom-red-eye-cape/greave-back.png",
+      "bone": "legBackLower",
+      "z": 39,
+      "placement": {
+        "x": 69.89571,
+        "y": 278.79,
+        "width": 33.345,
+        "height": 70.11
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-custom-red-eye-cape-greave-front",
+      "variantId": "series03-custom-red-eye-cape",
+      "slot": "greave-front",
+      "name": "Grève avant gravée",
+      "src": "/assets/user-variants/series03-custom-red-eye-cape/greave-front.png",
+      "bone": "legFrontLower",
+      "z": 41,
+      "placement": {
+        "x": 152.86034,
+        "y": 278.79,
+        "width": 33.14291,
+        "height": 70.11
+      },
+      "removable": true
+    }
+  ],
+  "weapons": [],
+  "weaponAssets": [],
+  "verification": {
+    "id": "series03-custom-red-eye-cape",
+    "sourceKitSha256": "8efae7cf6f7404e52201cd0366078ff6ae903fcb6ef413acf4008de43dc3d8e4",
+    "equipmentSources": {
+      "generated/series03-custom-red-eye-cape-gauntlet-back-registered.png": "aae011a9e6ef649c79bf9300d4586895f1a39ae30a05cc805595e75b17c6962c",
+      "generated/series03-custom-red-eye-cape-gauntlet-front-registered.png": "f9bd4ba199f8e067d2a0419fd2e5502e3ad69a98cd9c1035fabe4cb6912b585b"
+    },
+    "fullCrop": [
+      5,
+      9,
+      440,
+      854
+    ],
+    "bodyCrop": [
+      453,
+      24,
+      423,
+      838
+    ],
+    "sourceBodySize": [
+      423,
+      838
+    ],
+    "bodyPartCount": 15,
+    "bodyReconstructionMaxRGBAError": 0,
+    "gearCount": 16,
+    "weaponCount": 0,
+    "assets": [
+      {
+        "path": "public/assets/user-variants/series03-custom-red-eye-cape/head.png",
+        "width": 201,
+        "height": 186,
+        "sha256": "bb0a6a77d74c3f3c7b96a139bb1a4ac9a682bae2c3c870f18a5fb537d4e3da87",
+        "bytes": 47586,
+        "visiblePixels": 16816,
+        "transparentPixels": 20570,
+        "bounds": [
+          0,
+          0,
+          201,
+          186
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-custom-red-eye-cape/torso.png",
+        "width": 250,
+        "height": 291,
+        "sha256": "740ecf8923e9cd8c80de7073325f4a87a13716720f0aff128bf259fc97b3da84",
+        "bytes": 104684,
+        "visiblePixels": 41909,
+        "transparentPixels": 30841,
+        "bounds": [
+          0,
+          0,
+          250,
+          291
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-custom-red-eye-cape/pelvis.png",
+        "width": 179,
+        "height": 221,
+        "sha256": "018ec2ba367b822cb445d7d13874db4420928c0f677d570e4c9269865093ca65",
+        "bytes": 45585,
+        "visiblePixels": 20108,
+        "transparentPixels": 19451,
+        "bounds": [
+          0,
+          0,
+          179,
+          221
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-custom-red-eye-cape/upper-arm-back.png",
+        "width": 107,
+        "height": 174,
+        "sha256": "4afcbec8b28726244b06d7d2025436e6499d3c1dfa96b951f82171b117d41f03",
+        "bytes": 23238,
+        "visiblePixels": 8358,
+        "transparentPixels": 10260,
+        "bounds": [
+          0,
+          0,
+          107,
+          174
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-custom-red-eye-cape/upper-arm-front.png",
+        "width": 105,
+        "height": 174,
+        "sha256": "8a6badd4a43225fe01f5551611b8bdbb26dae603a1e6cfe65232f818e29d8cdb",
+        "bytes": 24053,
+        "visiblePixels": 8520,
+        "transparentPixels": 9750,
+        "bounds": [
+          0,
+          0,
+          105,
+          174
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-custom-red-eye-cape/forearm-back.png",
+        "width": 87,
+        "height": 160,
+        "sha256": "3c965a161913fb53c5a2fb72487433c1dd1e49522ab8df0f630190b71644a9e1",
+        "bytes": 20403,
+        "visiblePixels": 7259,
+        "transparentPixels": 6661,
+        "bounds": [
+          0,
+          0,
+          87,
+          160
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-custom-red-eye-cape/forearm-front.png",
+        "width": 87,
+        "height": 160,
+        "sha256": "cfc512d32ea49c10e8c1aaf9990f68aa734cf2991551e8ea7cbca843605bcfe2",
+        "bytes": 20189,
+        "visiblePixels": 7107,
+        "transparentPixels": 6813,
+        "bounds": [
+          0,
+          0,
+          87,
+          160
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-custom-red-eye-cape/hand-back.png",
+        "width": 62,
+        "height": 115,
+        "sha256": "bd3995bb06aad0623a9af1a88570650e828023ae28541468d3e571f08a9fa2ec",
+        "bytes": 12635,
+        "visiblePixels": 4089,
+        "transparentPixels": 3041,
+        "bounds": [
+          0,
+          0,
+          62,
+          115
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-custom-red-eye-cape/hand-front.png",
+        "width": 66,
+        "height": 113,
+        "sha256": "f1c0e86e14d11e0b0a252fbbd89e4e6f6ac2930d8e1ed9335bef0feed43a3cf6",
+        "bytes": 12750,
+        "visiblePixels": 4101,
+        "transparentPixels": 3357,
+        "bounds": [
+          0,
+          0,
+          66,
+          113
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-custom-red-eye-cape/thigh-back.png",
+        "width": 83,
+        "height": 242,
+        "sha256": "0f1fc197e84064fdd7df048b390f15455d17c2d216d798ec1eca1de634938b2b",
+        "bytes": 34402,
+        "visiblePixels": 13883,
+        "transparentPixels": 6203,
+        "bounds": [
+          0,
+          0,
+          83,
+          242
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-custom-red-eye-cape/thigh-front.png",
+        "width": 83,
+        "height": 242,
+        "sha256": "7e7fe329a4eacead10083bd570cc071ff8699c9bf3ba4385e806e73c06ff7c54",
+        "bytes": 35316,
+        "visiblePixels": 14254,
+        "transparentPixels": 5832,
+        "bounds": [
+          0,
+          0,
+          83,
+          242
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-custom-red-eye-cape/shin-back.png",
+        "width": 102,
+        "height": 250,
+        "sha256": "0ea995140e22aeeb3afff6305775a71a9ae858d1c87c64a59464fe406e1b099a",
+        "bytes": 35940,
+        "visiblePixels": 13610,
+        "transparentPixels": 11890,
+        "bounds": [
+          0,
+          0,
+          102,
+          250
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-custom-red-eye-cape/shin-front.png",
+        "width": 97,
+        "height": 250,
+        "sha256": "c11d7740b1533cfda0a8628ae1f66fe1f0e6313bead9ca486516f0d0ee5558f0",
+        "bytes": 36356,
+        "visiblePixels": 13871,
+        "transparentPixels": 10379,
+        "bounds": [
+          0,
+          0,
+          97,
+          250
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-custom-red-eye-cape/foot-back.png",
+        "width": 97,
+        "height": 76,
+        "sha256": "e79e063b48743409f754b928a7ecc0742f592131bcd00dac287bf41b5d2c9e19",
+        "bytes": 12245,
+        "visiblePixels": 4146,
+        "transparentPixels": 3226,
+        "bounds": [
+          0,
+          0,
+          97,
+          76
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-custom-red-eye-cape/foot-front.png",
+        "width": 99,
+        "height": 74,
+        "sha256": "42353450a875ca52eec3fd8d27af6c29bf0cf97ee62622ba446f6e62c709f8c6",
+        "bytes": 12829,
+        "visiblePixels": 4268,
+        "transparentPixels": 3058,
+        "bounds": [
+          0,
+          0,
+          99,
+          74
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-custom-red-eye-cape/mask.png",
+        "width": 167,
+        "height": 224,
+        "sha256": "5ea76f94f7bfc8ec58934e92bafcc3a048dd0df8d847e2ad5005f6b70dad2fd1",
+        "bytes": 77432,
+        "visiblePixels": 28428,
+        "transparentPixels": 8980,
+        "bounds": [
+          0,
+          0,
+          167,
+          224
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-custom-red-eye-cape/dreads.png",
+        "width": 260,
+        "height": 316,
+        "sha256": "39a8ed368d5c3c15f4aaa8e7f8b02b798f861e931a7b61c0ec932d1c64e25de4",
+        "bytes": 107395,
+        "visiblePixels": 40581,
+        "transparentPixels": 41579,
+        "bounds": [
+          0,
+          0,
+          260,
+          316
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-custom-red-eye-cape/cape.png",
+        "width": 444,
+        "height": 577,
+        "sha256": "44846377f47a62ad49bc85f24032a74b82b8f74aef98fb436b5854c77bc285cd",
+        "bytes": 345796,
+        "visiblePixels": 198484,
+        "transparentPixels": 57704,
+        "bounds": [
+          0,
+          0,
+          444,
+          577
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-custom-red-eye-cape/chest.png",
+        "width": 181,
+        "height": 211,
+        "sha256": "db1fd5f689f9001c93c7110aa2317a38b58379b7e3935b459999aebb17ff965e",
+        "bytes": 81935,
+        "visiblePixels": 31350,
+        "transparentPixels": 6841,
+        "bounds": [
+          0,
+          0,
+          181,
+          211
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-custom-red-eye-cape/shoulder-back.png",
+        "width": 136,
+        "height": 128,
+        "sha256": "bd70c10e6038ce7d8cf307648d77a59911a94ded7e76869994630c96916ebe30",
+        "bytes": 29334,
+        "visiblePixels": 10472,
+        "transparentPixels": 6936,
+        "bounds": [
+          0,
+          0,
+          136,
+          128
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-custom-red-eye-cape/shoulder-front.png",
+        "width": 140,
+        "height": 129,
+        "sha256": "d787f34b07ff6d22464e3e6c9c911e85ea496e2d22111d22fece105bab39cb69",
+        "bytes": 31018,
+        "visiblePixels": 10994,
+        "transparentPixels": 7066,
+        "bounds": [
+          0,
+          0,
+          140,
+          129
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-custom-red-eye-cape/gauntlet-back.png",
+        "width": 86,
+        "height": 143,
+        "sha256": "62cc7ca689dc3a9fa1feb4f5cd137044d5fa294cc0f4cc1d3791281c8b43e628",
+        "bytes": 24617,
+        "visiblePixels": 8388,
+        "transparentPixels": 3910,
+        "bounds": [
+          0,
+          0,
+          86,
+          143
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-custom-red-eye-cape/gauntlet-front.png",
+        "width": 82,
+        "height": 139,
+        "sha256": "6017e99f07c2ea3ff716d0d179dc836b9a390a69e8843d3a0050a87d5e7cd818",
+        "bytes": 22966,
+        "visiblePixels": 7786,
+        "transparentPixels": 3612,
+        "bounds": [
+          0,
+          0,
+          82,
+          139
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-custom-red-eye-cape/belt.png",
+        "width": 171,
+        "height": 62,
+        "sha256": "51697b2e343139fc22bcecde2001cd050fe391666f894362c9c923543153e931",
+        "bytes": 21865,
+        "visiblePixels": 8300,
+        "transparentPixels": 2302,
+        "bounds": [
+          0,
+          0,
+          171,
+          62
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-custom-red-eye-cape/loincloth.png",
+        "width": 114,
+        "height": 131,
+        "sha256": "c23fa0732e654ef4f98b57ad961e44125adda99f64ff063399b43b35e5f2f865",
+        "bytes": 23323,
+        "visiblePixels": 8667,
+        "transparentPixels": 6267,
+        "bounds": [
+          0,
+          0,
+          114,
+          131
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-custom-red-eye-cape/thigh-armor-back.png",
+        "width": 76,
+        "height": 129,
+        "sha256": "76c2eac7c13a478ef613b88e535ff648125e196a2472e2156e93e0c684065fb9",
+        "bytes": 20857,
+        "visiblePixels": 7513,
+        "transparentPixels": 2291,
+        "bounds": [
+          0,
+          0,
+          76,
+          129
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-custom-red-eye-cape/thigh-armor-front.png",
+        "width": 76,
+        "height": 129,
+        "sha256": "a61f27f496a3d6a5360b1dec4fdec61dc11731d4b9d763bc7b7087465f93fafc",
+        "bytes": 21278,
+        "visiblePixels": 7528,
+        "transparentPixels": 2276,
+        "bounds": [
+          0,
+          0,
+          76,
+          129
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-custom-red-eye-cape/knee-back.png",
+        "width": 68,
+        "height": 63,
+        "sha256": "f563b907cd0da1009e1c678ab934aa3eb4afc9e139277c15916d236247d827f0",
+        "bytes": 9406,
+        "visiblePixels": 3281,
+        "transparentPixels": 1003,
+        "bounds": [
+          0,
+          0,
+          68,
+          63
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-custom-red-eye-cape/knee-front.png",
+        "width": 68,
+        "height": 63,
+        "sha256": "8498b8a6cc2b6323484afacf592475bd3012dd62f4f9f3aaee76a11b2b6383d2",
+        "bytes": 9359,
+        "visiblePixels": 3242,
+        "transparentPixels": 1042,
+        "bounds": [
+          0,
+          0,
+          68,
+          63
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-custom-red-eye-cape/greave-back.png",
+        "width": 78,
+        "height": 164,
+        "sha256": "2ef1871b2ba3c29938ef949dae9c061eb4fbcaa30e5e2f37c918cce11405cf80",
+        "bytes": 24666,
+        "visiblePixels": 9287,
+        "transparentPixels": 3505,
+        "bounds": [
+          0,
+          0,
+          78,
+          164
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-custom-red-eye-cape/greave-front.png",
+        "width": 78,
+        "height": 165,
+        "sha256": "8253d41d6f9b7cfda2a2cab051292cfc7103d735af0aef9c5531743e01cb5f4d",
+        "bytes": 24810,
+        "visiblePixels": 9293,
+        "transparentPixels": 3577,
+        "bounds": [
+          0,
+          0,
+          78,
+          165
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-custom-red-eye-cape/full.png",
+        "width": 1024,
+        "height": 1536,
+        "sha256": "b0e9656a06c8d40a3e0ea701fa49e3b4b3652df997e6a06665dbc9c068001255",
+        "bytes": 1518087,
+        "visiblePixels": 795142,
+        "transparentPixels": 777722,
+        "bounds": [
+          101,
+          82,
+          922,
+          1456
+        ]
+      }
+    ],
+    "artStatus": "generated-unvalidated",
+    "canonicalFidelity": "not-certified-1-to-1",
+    "bodyHandSideBoundary": 0.19,
+    "series": "series03",
+    "sourceReferenceSha256": "ccb2809acfe718f0d43f3595d69d8116974e3c4a8512e9631db89fb11820acb1",
+    "layoutSha256": "0946da77bcc22d8a82fc9af70842b116c37d5e714a9517aec84558c06b96bef2",
+    "inventorySubjectSha256": "fd37f212f89b2d2339c22f11c0381eb7480f47b28d8a4c9feaf774fe74f41fd8"
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "status": "PASS",
+  "strict": true,
+  "baseRef": "aec566248dc19e4d3fb538967e6045af929f89c8",
+  "base": "aec566248dc19e4d3fb538967e6045af929f89c8",
+  "targets": [
+    "app/game/systems/huntBloodV270.ts",
+    "app/game/systems/huntRitualPresentationV270.ts",
+    "tests/browser/hunt-feedback-v270.fixture.tsx"
+  ],
+  "sourceSha256": {
+    "app/game/systems/huntBloodV270.ts": "dd7d42db1ced032569fc7fd8fcdb09cbfa159ed65e5a1d304cff152adc77f998",
+    "app/game/systems/huntRitualPresentationV270.ts": "2da4ad6005455026696df7e3d5787b6fb1fe241d623c7ca8a82231d232b09f10",
+    "tests/browser/hunt-feedback-v270.fixture.tsx": "e89cc386925f4da09ade2278dd1852dc5d59fd1724b31c1b70925bb4c2371a1f"
+  },
+  "changedDuringCheck": [],
+  "checkedTargets": [
+    "app/game/systems/huntBloodV270.ts",
+    "app/game/systems/huntRitualPresentationV270.ts",
+    "tests/browser/hunt-feedback-v270.fixture.tsx"
+  ],
+  "uncheckedTargets": [],
+  "sourceFiles": 863,
+  "diagnostics": [],
+  "workers": [
+    {
+      "status": "PASS",
+      "id": "remaining",
+      "base": "aec566248dc19e4d3fb538967e6045af929f89c8",
+      "targets": [
+        "app/game/systems/huntBloodV270.ts",
+        "app/game/systems/huntRitualPresentationV270.ts",
+        "tests/browser/hunt-feedback-v270.fixture.tsx"
+      ],
+      "sourceSha256": {
+        "app/game/systems/huntBloodV270.ts": "dd7d42db1ced032569fc7fd8fcdb09cbfa159ed65e5a1d304cff152adc77f998",
+        "app/game/systems/huntRitualPresentationV270.ts": "2da4ad6005455026696df7e3d5787b6fb1fe241d623c7ca8a82231d232b09f10",
+        "tests/browser/hunt-feedback-v270.fixture.tsx": "e89cc386925f4da09ade2278dd1852dc5d59fd1724b31c1b70925bb4c2371a1f"
+      },
+      "checkedTargets": [
+        "app/game/systems/huntBloodV270.ts",
+        "app/game/systems/huntRitualPresentationV270.ts",
+        "tests/browser/hunt-feedback-v270.fixture.tsx"
+      ],
+      "changedDuringCheck": [],
+      "diagnostics": [],
+      "sourceFiles": 863,
+      "memory": [
+        {
+          "stage": "beforeCreateProgram",
+          "seconds": 0.373255044,
+          "rss": 105963520,
+          "heapTotal": 25985024,
+          "heapUsed": 15674488,
+          "external": 31486759,
+          "arrayBuffers": 9259151
+        },
+        {
+          "stage": "afterCreateProgram",
+          "seconds": 3.482738022,
+          "rss": 766885888,
+          "heapTotal": 660455424,
+          "heapUsed": 564215096,
+          "external": 37369109,
+          "arrayBuffers": 2509745
+        },
+        {
+          "stage": "afterDiagnostics",
+          "seconds": 5.02620168,
+          "rss": 997441536,
+          "heapTotal": 890355712,
+          "heapUsed": 788461368,
+          "external": 37314478,
+          "arrayBuffers": 2455114
+        }
+      ],
+      "typescript": "5.9.3",
+      "strict": true,
+      "exitCode": 0,
+      "signal": null
+    }
+  ],
+  "scope": "Strict syntactic and semantic diagnostics of every changed app/browser-fixture TypeScript file, resolving real dependencies in sequential workers. Not a full repository tsc or production build.",
+  "typescript": "5.9.3",
+  "sourceFilesComplete": true
+}

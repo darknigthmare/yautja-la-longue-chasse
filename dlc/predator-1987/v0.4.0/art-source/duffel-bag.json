@@ -1,0 +1,66 @@
+{
+  "schema": "predator-1987-sprite-source/1",
+  "asset_id": "duffel-bag",
+  "created_on": "2026-12-05",
+  "generator": "image_gen.imagegen",
+  "transparent_background_requested": true,
+  "prompt": "Use case: stylized-concept. Asset type: ONE independent transparent 2D game arrival prop from Predator (1987). Image 1 is the film reference: make the olive military canvas duffel sack held in Mac’s arms as he gets out of the helicopter in his civilian suit. Preserve the observed dark olive green soft, heavy canvas, gathered open/top closure with pale tan drawcord looping beside it, long narrow sack body with crumpled fabric folds, simple canvas straps. No printed military insignia or invented badges. Show one closed gathered duffel standing on its soft rounded end, slightly slumped and leaning, with its shoulder strap resting naturally along its side; full object in a near-lateral front three-quarter perspective compatible with a 2D side-scrolling game. Image 2 is ONLY detailed hand-painted realistic game texture/edge style. Low saturated khaki-olive cloth, dark stitching, worn edges, subdued daylight, no dramatic halo. Transparent true alpha background with at least 8 percent clear margin, including every cord and strap. Do not copy Mac, his hand, clothing, helicopter or any environment. No extra bags, weapons, floor, ground, shadow, label, text, border or spritesheet. The full bottom and strap are restrained reconstructions because Mac’s arms obscure them in the source.",
+  "reference_images": [
+    "mac-arrival.webp",
+    "trap-net.png"
+  ],
+  "reference_role": "First image is an inspected film frame identifying the prop; the existing game PNG controls rendering style only. Occluded construction is identified in inferences.",
+  "generated_source": "/workspace/scratch/f267b197b658/generated_images/exec-600948e0-ea0d-4c17-a2b5-892789381089.png",
+  "output": "assets/duffel-bag.png",
+  "copy_policy": "Byte-identical original PNG; no crop, recolor, alpha editing or resampling.",
+  "status": "generated-candidate",
+  "human_artistic_validation": false,
+  "canonical_1_to_1_validated": false,
+  "inferences": [
+    "Mac's arms and the crop hide the bottom and much of the carrying straps; full closed sack silhouette and resting pose are reconstructed.",
+    "No exact manufacturer, capacity or canvas seam count can be established from the frame.",
+    "One static dropped/placed bag prop; carried states need separate animation attachment."
+  ],
+  "file_verification": {
+    "id": "duffel-bag",
+    "pixelSize": [
+      1145,
+      1374
+    ],
+    "mode": "RGBA",
+    "alphaExtrema": [
+      0,
+      255
+    ],
+    "visibleBBoxAlphaGt16": [
+      182,
+      61,
+      938,
+      1349
+    ],
+    "sha256": "672ca68c1dd6b996b02cea7a469f9996d410733ce75fc086707d9a9ce156141a",
+    "byteIdenticalToGeneratedSource": true,
+    "allContentWithinCanvas": true
+  },
+  "reference_urls": [
+    "https://www.avpcentral.com/images/mac/mac-in-suit.webp"
+  ],
+  "reference_files": [
+    {
+      "path": "/workspace/scratch/f267b197b658/reference_review/mac-arrival.webp",
+      "url": "https://www.avpcentral.com/images/mac/mac-in-suit.webp",
+      "sha256": "3d63c2b5eb5740553ea06d15864a575338afb87943a802a15bcc536b8e965094",
+      "role": "inspected film reference"
+    },
+    {
+      "path": "/workspace/scratch/10018636996b/yautja/dlc/predator-1987/v0.4.0/assets/trap-net.png",
+      "url": null,
+      "sha256": "b968c317307a39a78d2971296fa11044b500408add8dc80d993ab5215b7b4a50",
+      "role": "existing game art rendering style only"
+    }
+  ],
+  "assistant_visual_inspection": {
+    "completed": true,
+    "notes": "Full single prop inspected after generation; no characters, sheet labels or scene background. Complete visible silhouette lies within the PNG. The candidate does not establish exact measurements or concealed film details."
+  }
+}

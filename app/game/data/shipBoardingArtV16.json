@@ -1,0 +1,276 @@
+{
+  "schemaVersion": 1,
+  "origin": "project-original",
+  "artisticApproval": "pending-human-review",
+  "alphaBoundsThreshold": 8,
+  "assets": [
+    {
+      "id": "captive-idle",
+      "runtimeUrl": "/game/ships/boarding-v16/captive-idle.png",
+      "width": 1024,
+      "height": 1536,
+      "alphaBounds": [
+        345,
+        50,
+        631,
+        1488
+      ],
+      "pivot": [
+        0.5,
+        1
+      ],
+      "facing": 1,
+      "origin": "project-original",
+      "status": "pending-human-review"
+    },
+    {
+      "id": "captive-restrained",
+      "runtimeUrl": "/game/ships/boarding-v16/captive-restrained.png",
+      "width": 1024,
+      "height": 1536,
+      "alphaBounds": [
+        342,
+        51,
+        671,
+        1485
+      ],
+      "pivot": [
+        0.5,
+        1
+      ],
+      "facing": 1,
+      "origin": "project-original",
+      "status": "pending-human-review"
+    },
+    {
+      "id": "captive-walk-01",
+      "runtimeUrl": "/game/ships/boarding-v16/captive-walk-01.png",
+      "width": 1024,
+      "height": 1536,
+      "alphaBounds": [
+        93,
+        74,
+        905,
+        1447
+      ],
+      "pivot": [
+        0.5,
+        1
+      ],
+      "facing": 1,
+      "origin": "project-original",
+      "status": "pending-human-review"
+    },
+    {
+      "id": "captive-walk-02",
+      "runtimeUrl": "/game/ships/boarding-v16/captive-walk-02.png",
+      "width": 1024,
+      "height": 1536,
+      "alphaBounds": [
+        217,
+        52,
+        785,
+        1479
+      ],
+      "pivot": [
+        0.5,
+        1
+      ],
+      "facing": 1,
+      "origin": "project-original",
+      "status": "pending-human-review"
+    },
+    {
+      "id": "captive-walk-03",
+      "runtimeUrl": "/game/ships/boarding-v16/captive-walk-03.png",
+      "width": 1024,
+      "height": 1536,
+      "alphaBounds": [
+        51,
+        48,
+        943,
+        1450
+      ],
+      "pivot": [
+        0.5,
+        1
+      ],
+      "facing": 1,
+      "origin": "project-original",
+      "status": "pending-human-review"
+    },
+    {
+      "id": "captive-walk-04",
+      "runtimeUrl": "/game/ships/boarding-v16/captive-walk-04.png",
+      "width": 1024,
+      "height": 1536,
+      "alphaBounds": [
+        183,
+        47,
+        810,
+        1462
+      ],
+      "pivot": [
+        0.5,
+        1
+      ],
+      "facing": 1,
+      "origin": "project-original",
+      "status": "pending-human-review"
+    },
+    {
+      "id": "captive-climb-01",
+      "runtimeUrl": "/game/ships/boarding-v16/captive-climb-01.png",
+      "width": 1024,
+      "height": 1536,
+      "alphaBounds": [
+        255,
+        13,
+        787,
+        1478
+      ],
+      "pivot": [
+        0.19172932,
+        1
+      ],
+      "facing": 1,
+      "origin": "project-original",
+      "status": "pending-human-review",
+      "bodyHeightReference": 1415
+    },
+    {
+      "id": "captive-climb-02",
+      "runtimeUrl": "/game/ships/boarding-v16/captive-climb-02.png",
+      "width": 1024,
+      "height": 1536,
+      "alphaBounds": [
+        223,
+        15,
+        777,
+        1491
+      ],
+      "pivot": [
+        0.44584838,
+        1
+      ],
+      "facing": 1,
+      "origin": "project-original",
+      "status": "pending-human-review",
+      "bodyHeightReference": 1417
+    },
+    {
+      "id": "captive-downed",
+      "runtimeUrl": "/game/ships/boarding-v16/captive-downed.png",
+      "width": 1536,
+      "height": 1024,
+      "alphaBounds": [
+        70,
+        182,
+        1459,
+        802
+      ],
+      "pivot": [
+        0.5,
+        1
+      ],
+      "facing": 1,
+      "origin": "project-original",
+      "status": "pending-human-review"
+    },
+    {
+      "id": "captive-carried",
+      "runtimeUrl": "/game/ships/boarding-v16/captive-carried.png",
+      "width": 1536,
+      "height": 1024,
+      "alphaBounds": [
+        117,
+        12,
+        1356,
+        931
+      ],
+      "pivot": [
+        0.55125101,
+        0.27529924
+      ],
+      "facing": 1,
+      "origin": "project-original",
+      "status": "pending-human-review"
+    },
+    {
+      "id": "reactor-console",
+      "runtimeUrl": "/game/ships/boarding-v16/reactor-console.png",
+      "width": 1254,
+      "height": 1254,
+      "alphaBounds": [
+        128,
+        91,
+        1130,
+        1181
+      ],
+      "pivot": [
+        0.5,
+        1
+      ],
+      "facing": 1,
+      "origin": "project-original",
+      "status": "pending-human-review"
+    },
+    {
+      "id": "pressure-valve",
+      "runtimeUrl": "/game/ships/boarding-v16/pressure-valve.png",
+      "width": 1254,
+      "height": 1254,
+      "alphaBounds": [
+        86,
+        172,
+        1166,
+        1060
+      ],
+      "pivot": [
+        0.5,
+        1
+      ],
+      "facing": 1,
+      "origin": "project-original",
+      "status": "pending-human-review"
+    },
+    {
+      "id": "airlock-frame",
+      "runtimeUrl": "/game/ship-interior/v21/door-frame.webp",
+      "width": 1023,
+      "height": 1537,
+      "alphaBounds": [
+        97,
+        41,
+        924,
+        1491
+      ],
+      "pivot": [
+        0.5,
+        1
+      ],
+      "facing": 1,
+      "origin": "existing-repository-art",
+      "status": "pending-human-review"
+    },
+    {
+      "id": "airlock-leaf",
+      "runtimeUrl": "/game/ship-interior/v21/door-leaf.webp",
+      "width": 941,
+      "height": 1672,
+      "alphaBounds": [
+        201,
+        30,
+        738,
+        1646
+      ],
+      "pivot": [
+        0.5,
+        1
+      ],
+      "facing": 1,
+      "origin": "existing-repository-art",
+      "status": "pending-human-review"
+    }
+  ]
+}

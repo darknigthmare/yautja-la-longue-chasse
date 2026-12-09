@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "gameId": "yautja-the-pit",
+  "contentVersion": "pit-dlc-v1",
+  "id": "pit-user-nightstorm",
+  "fighterId": "user-nightstorm",
+  "title": "Nightstorm Predator — Cercle de basalte",
+  "stageIds": [
+    "arena-dlc-user-nightstorm-duel"
+  ],
+  "files": [
+    {
+      "path": "assets/duel.json",
+      "size": 1765,
+      "sha256": "d522eb1c5b7d281986e9fccaf0b5d6a9c2f389a5492381eee51aabbda5869ac1"
+    },
+    {
+      "path": "assets/roster-icon.webp",
+      "size": 24202,
+      "sha256": "55610ba754cfb1e3c9ea1ccfcd72e760788aeea4a934c9d7eebc228c5d2ee921"
+    }
+  ],
+  "content": {
+    "id": "pit-user-nightstorm",
+    "fighterId": "user-nightstorm",
+    "title": "Nightstorm Predator — Cercle de basalte",
+    "sourceWork": "Kenner — adaptations NECA",
+    "sourceUrls": [
+      "https://necaonline.com/2013/06/predators-7-action-figure-series-10-asst-case-14/",
+      "https://eadn-wc04-13179453.nxedge.io/wp-content/uploads/2013/06/DSC_3592.jpg"
+    ],
+    "continuityNote": "Exposition partagée ; ni Hive Wars ni Lava Planet ne suffisent à établir une géographie personnelle. Composition latérale adaptée, sans géométrie 1:1 certifiée.",
+    "intro": "Nightstorm Predator entre en lice sur le terrain « Cercle de basalte ».",
+    "ending": "Le titre de cette exhibition peut être équipé après la victoire dans le duel du pack.",
+    "stageIds": [
+      "arena-dlc-user-nightstorm-duel"
+    ],
+    "stages": [
+      {
+        "id": "arena-dlc-user-nightstorm-duel",
+        "slug": "duel",
+        "name": "Cercle de basalte · Nightstorm Predator",
+        "setting": "Système Cinder · annexe orbitale du Cercle",
+        "sector": 0,
+        "visualTheme": "Cercle de basalte",
+        "landmarks": [],
+        "canonicalStatus": "Exposition partagée ; ni Hive Wars ni Lava Planet ne suffisent à établir une géographie personnelle. Composition latérale adaptée, sans géométrie 1:1 certifiée.",
+        "palette": {
+          "sky": "#10171a",
+          "ground": "#282722",
+          "accent": "#c66e3b"
+        }
+      }
+    ],
+    "runtimeArenaId": "the-pit",
+    "stageBindingKind": "original-exhibition",
+    "role": "fighter",
+    "silhouetteKind": "yautja",
+    "artStatus": "not-generated",
+    "selectable": true,
+    "challenges": [
+      {
+        "id": "user-nightstorm-exhibition-victory",
+        "title": "Victoire en exhibition",
+        "objective": "Remporter le duel contre le CPU avec Nightstorm Predator dans l’arène de son pack.",
+        "kind": "victory",
+        "target": 1,
+        "subject": "player",
+        "requireVictory": true,
+        "stageSlugs": [
+          "duel"
+        ],
+        "playerFighterId": "user-nightstorm",
+        "role": "play-fighter",
+        "cosmeticReward": "user-nightstorm-title-duel"
+      }
+    ],
+    "rewards": [
+      "user-nightstorm-title-duel"
+    ],
+    "rewardDefinitions": [
+      {
+        "id": "user-nightstorm-title-duel",
+        "type": "title",
+        "label": "Nightstorm Predator · Victoire en exhibition",
+        "description": "Titre de profil gagné sur Cercle de basalte.",
+        "exclusiveToPack": "user-nightstorm"
+      }
+    ]
+  }
+}

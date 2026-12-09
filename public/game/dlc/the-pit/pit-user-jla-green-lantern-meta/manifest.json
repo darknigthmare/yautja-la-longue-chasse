@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "gameId": "yautja-the-pit",
+  "contentVersion": "pit-dlc-v1",
+  "id": "pit-user-jla-green-lantern-meta",
+  "fighterId": "user-jla-green-lantern-meta",
+  "title": "Meta-Predator — anneau jaune — Salle des Routes Stellaires",
+  "stageIds": [
+    "arena-dlc-user-jla-green-lantern-meta-duel"
+  ],
+  "files": [
+    {
+      "path": "assets/duel.json",
+      "size": 1873,
+      "sha256": "6646c3652029f16b8031f8cd990c1dfee6fab3a68de30a82db7ca46941f9f62c"
+    },
+    {
+      "path": "assets/roster-icon.webp",
+      "size": 34582,
+      "sha256": "6e1b0b68011411a9a582ab62c4a63a617ffff43720198ebaa828f80859464eb2"
+    }
+  ],
+  "content": {
+    "id": "pit-user-jla-green-lantern-meta",
+    "fighterId": "user-jla-green-lantern-meta",
+    "title": "Meta-Predator — anneau jaune — Salle des Routes Stellaires",
+    "sourceWork": "Comics — compléments",
+    "sourceUrls": [
+      "https://www.reddit.com/r/respectthreads/comments/1edfy6j/respect_the_predators_darkhorsedc_comics/",
+      "https://4thletter.net/2012/10/crossover-celebration-part-1-jla-vs-predators/"
+    ],
+    "continuityNote": "Exposition crossover originale commune dans la Salle des Routes Stellaires du projet. Aucun lieu JLA primaire n’est suffisamment vérifié : ce décor n’est ni Watchtower ni laboratoire Dominator, et les pouvoirs/costumes ne servent pas à attribuer Atlantis, Mars ou Metropolis.",
+    "intro": "Meta-Predator — anneau jaune entre en lice sur le terrain « Salle des Routes Stellaires ».",
+    "ending": "Le titre de cette exhibition peut être équipé après la victoire dans le duel du pack.",
+    "stageIds": [
+      "arena-dlc-user-jla-green-lantern-meta-duel"
+    ],
+    "stages": [
+      {
+        "id": "arena-dlc-user-jla-green-lantern-meta-duel",
+        "slug": "duel",
+        "name": "Salle des Routes Stellaires · Meta-Predator — anneau jaune",
+        "setting": "Carte galactique projetée derrière un sol sobre",
+        "sector": 0,
+        "visualTheme": "Salle des Routes Stellaires",
+        "landmarks": [],
+        "canonicalStatus": "Exposition crossover originale commune dans la Salle des Routes Stellaires du projet. Aucun lieu JLA primaire n’est suffisamment vérifié : ce décor n’est ni Watchtower ni laboratoire Dominator, et les pouvoirs/costumes ne servent pas à attribuer Atlantis, Mars ou Metropolis.",
+        "palette": {
+          "sky": "#151b20",
+          "ground": "#2c3033",
+          "accent": "#a5b4be"
+        }
+      }
+    ],
+    "runtimeArenaId": "arena-079-salle-des-routes-stellaires",
+    "stageBindingKind": "original-exhibition",
+    "role": "fighter",
+    "silhouetteKind": "yautja",
+    "artStatus": "not-generated",
+    "selectable": true,
+    "challenges": [
+      {
+        "id": "user-jla-green-lantern-meta-exhibition-victory",
+        "title": "Victoire en exhibition",
+        "objective": "Remporter le duel contre le CPU avec Meta-Predator — anneau jaune dans l’arène de son pack.",
+        "kind": "victory",
+        "target": 1,
+        "subject": "player",
+        "requireVictory": true,
+        "stageSlugs": [
+          "duel"
+        ],
+        "playerFighterId": "user-jla-green-lantern-meta",
+        "role": "play-fighter",
+        "cosmeticReward": "user-jla-green-lantern-meta-title-duel"
+      }
+    ],
+    "rewards": [
+      "user-jla-green-lantern-meta-title-duel"
+    ],
+    "rewardDefinitions": [
+      {
+        "id": "user-jla-green-lantern-meta-title-duel",
+        "type": "title",
+        "label": "Meta-Predator — anneau jaune · Victoire en exhibition",
+        "description": "Titre de profil gagné sur Salle des Routes Stellaires.",
+        "exclusiveToPack": "user-jla-green-lantern-meta"
+      }
+    ]
+  }
+}

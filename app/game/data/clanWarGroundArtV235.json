@@ -1,0 +1,42 @@
+{
+  "schema": "yautja.clan-war-ground-art.v235",
+  "sourceAtlas": "art-source/clan-war-v235/ground-atlas-v235.png",
+  "sourceSize": [
+    1254,
+    1254
+  ],
+  "sourceSha256": "9670da94e6d779523d7fc29cf5ae81c92a35a934d24482a56ef93b15ab9a75d2",
+  "projection": "orthographic-top-down",
+  "classification": "original-project-ground-materials",
+  "pixelProcessing": "geometric-crops-only",
+  "humanArtValidated": false,
+  "canonCertified": false,
+  "seamlessRequested": true,
+  "seamlessCertified": false,
+  "entries": [
+    {
+      "id": "ridge",
+      "src": "/game/clan-war/v235/ground/ridge.png",
+      "width": 627,
+      "height": 627
+    },
+    {
+      "id": "volcanic",
+      "src": "/game/clan-war/v235/ground/volcanic.png",
+      "width": 627,
+      "height": 627
+    },
+    {
+      "id": "ice",
+      "src": "/game/clan-war/v235/ground/ice.png",
+      "width": 627,
+      "height": 627
+    },
+    {
+      "id": "vessel",
+      "src": "/game/clan-war/v235/ground/vessel.png",
+      "width": 627,
+      "height": 627
+    }
+  ]
+}

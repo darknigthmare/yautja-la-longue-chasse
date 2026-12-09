@@ -1,0 +1,223 @@
+{
+  "schemaVersion": 1,
+  "project": "Yautja — La Longue Chasse",
+  "date": "2026-12-07",
+  "generator": "image_gen.imagegen",
+  "status": "generated-unvalidated",
+  "fidelity": {
+    "nativePixels": "Les pièces sont des partitions des pixels RGBA du master généré, sans redessin, étirement ni rééchantillonnage.",
+    "canonical": "Une identité de pixels au master ne démontre ni les dimensions physiques de l'accessoire canonique ni une fidélité artistique 1:1 à toutes les vues.",
+    "scale": "Assemblage par coordonnées et échelle commune au sein de chaque kit ; échelle rig explicitement adaptée au personnage.",
+    "perspective": "Une projection 2D par kit. Les références photographiques ne fournissent pas toujours une orthographie certifiée."
+  },
+  "generations": [
+    {
+      "key": "viper_right",
+      "id": "viper-wrist-gauntlet-right-neca",
+      "sourceImage": "exec-84871e47-9b1c-4b1c-b8cb-448b8bcecfbe.png",
+      "width": 1536,
+      "height": 1024,
+      "references": [
+        "1300-Viper1.jpg",
+        "1300-Viper4.jpg"
+      ],
+      "urls": [
+        "https://store.necaonline.com/blogs/behind-the-scenes/closer-look-viper-predator-action-figure-from-series-12"
+      ],
+      "note": "Gantelet droit et deux lames, master distinct du côté gauche. Découpe corrigée au creux transparent entre les lames, sans retrait de pixels.",
+      "master": "generated/viper-wrist-gauntlet-right-neca.png",
+      "status": "generated-unvalidated",
+      "prompt": "Use case: stylized-concept. Asset type: a single transparent 2D game equipment sprite for Yautja — La Longue Chasse. The supplied images are official NECA Viper Predator design references. Subject: ONLY the RIGHT forearm wrist-blade gauntlet, on the LEFT of the viewer in these photos. Reproduce the complete dark blackened-silver ribbed rectangular forearm casing with its exact stepped top plates, thin carved mechanical channels, bevels, cuff silhouette and TWO parallel fully extended reddish-copper serrated blades. The blades have narrow straight proximal stems and distinctive hooked/notched cutting tips, as in the photos; preserve that actual silhouette and their natural spacing. Cuff and housing on the LEFT, blade points directed RIGHT, entire assembly horizontal. Strict orthographic exterior side elevation in a single plane for a side-scrolling game; avoid foreshortening. Preserve blade-to-gauntlet proportions, casing not redesigned as a generic sci-fi gun. ONE complete assembled object, no person, skin, human hand, background, shoulder weapon or additional gauntlet. Detailed realistic dark 2D art with functional weathered metal textures, not molded plastic, no toy joints or molding seam. Soft neutral upper-left lighting without dramatic rim lighting, glow, bloom or cast shadow. Seams between casing and both blades must remain readable for exact-pixel segmentation later; do not make an exploded diagram. Wide 1536 by 1024 canvas, generous genuinely transparent margins all around, every tip inside frame. No text, logo, label, watermark, UI, floor, checkerboard or decorative base. Exact reference weapon identity; hidden interior geometry not shown.",
+      "sha256": "7b8937ed679ad58b471a634a1b7619d6ed15d4f3ce1b0026576e3bb075026792",
+      "mode": "RGBA",
+      "referenceFiles": [
+        {
+          "path": "research/continuation-references/1300-Viper1.jpg",
+          "sha256": "17c06c6b2df0fa80bd7a2627627e08147ac71d826de3399f493e0090e3e55ad2"
+        },
+        {
+          "path": "research/continuation-references/1300-Viper4.jpg",
+          "sha256": "f80c3e81956447e1cc636f3a82a4e2465a7efc09a5641046190a430f62f57ac6"
+        }
+      ]
+    },
+    {
+      "key": "viper_left",
+      "id": "viper-wrist-gauntlet-left-neca",
+      "sourceImage": "exec-ad48e3ec-f7ec-46a7-9ba1-a24fa54f6307.png",
+      "width": 2172,
+      "height": 724,
+      "references": [
+        "1300-Viper5.jpg",
+        "1300-Viper.jpg"
+      ],
+      "urls": [
+        "https://store.necaonline.com/blogs/behind-the-scenes/closer-look-viper-predator-action-figure-from-series-12"
+      ],
+      "note": "Gantelet gauche avec master propre, non obtenu par miroir du droit. Axe de lame commun +X ; latéralité enregistrée indépendamment du retournement du personnage.",
+      "master": "generated/viper-wrist-gauntlet-left-neca.png",
+      "status": "generated-unvalidated",
+      "prompt": "Use case: stylized-concept. Asset type: single transparent 2D game equipment sprite for Yautja — La Longue Chasse. Reference 1 (Viper5) is the PRIMARY design reference: reproduce ONLY Viper Predator's LEFT wrist-blade gauntlet, the forearm crossing his torso in that photograph, shown closest to camera at the lower right. Reference 2 (Viper arms open) confirms the full length and that it has TWO extended blades. Reference 3 is the matching right-gauntlet game sprite and is ONLY a material/lighting/canvas-scale reference, not a substitute for the left-gauntlet geometry. Draw the full independent left gauntlet and its two blades without any arm/hand. Casing on LEFT, blade tips pointing horizontally RIGHT, strict orthographic exterior SIDE ELEVATION, preserve the left housing's actual plate and ribbed cuff arrangement and proportions. Casing is dark blackened silver with dense fine straight grooves; two narrow reddish-copper mechanical blades with straight proximal stems, reference-specific jagged hooked cutting ends and natural spacing. Match realistic worn functional alien metal, restrained silver edge highlights, no plastic toy surface, no exaggerated damage. Preserve weapon identity and same physical proportion conventions as reference, no generic redesign, extra blade, LED or invented switch. The whole connected assembly occupies a 1536 by 1024 canvas with generous truly transparent margins, all tips fully in frame. One complete connected assembled object; no exploded view, duplicate state, character, hand, skin, scenery, smoke, cast shadow, ground, halo or outer glow. Clear component seams for later exact-pixel cutting. Native transparent PNG alpha, no opaque background, text, label, border, logo or watermark.",
+      "sha256": "310d5bdfb20e3b54f203215b17347ba31800956288506eeb15f55c40283e8807",
+      "mode": "RGBA",
+      "referenceFiles": [
+        {
+          "path": "research/continuation-references/1300-Viper5.jpg",
+          "sha256": "e29c7fdf1f5d3191398cae5bbee8642cd16e91ca3d78f08091e019780668973d"
+        },
+        {
+          "path": "research/continuation-references/1300-Viper.jpg",
+          "sha256": "ca664375aaf1e6fb4a457a9eec88ccbcef757b9015de6462b054264fc1b3b02d"
+        }
+      ]
+    },
+    {
+      "key": "ahab_three",
+      "id": "ahab-wrist-blades-three-neca",
+      "sourceImage": "exec-58f5c9ae-cd0f-47ca-a12b-8dad554b5f3e.png",
+      "width": 1536,
+      "height": 1024,
+      "references": [
+        "ahab-review-9.jpg",
+        "ahab-review-10.jpg",
+        "NEW-51569-Ultimate-Ahab-Predator1.jpg"
+      ],
+      "urls": [
+        "https://figurefanzero.com/2019/02/01/predator-ultimate-ahab-by-neca/",
+        "https://store.necaonline.com/blogs/news/shipping-this-week-ultimate-ahab-ultimate-dream-sequence-jason-and-chucky-thanos-groot-head-knockers-1"
+      ],
+      "note": "Configuration NECA à trois lames documentée. Projection 2D et proportions restent à valider artistiquement ; le corps paraît plus long que dans certaines photos. Les trois lames n'entraînent pas trois événements de dégâts.",
+      "master": "generated/ahab-wrist-blades-three-neca.png",
+      "status": "generated-unvalidated",
+      "prompt": "Use case: stylized-concept. Asset type: a single transparent 2D game equipment sprite for Yautja — La Longue Chasse. Use the supplied NECA Ultimate Ahab photographs as design references. Subject is ONLY Ahab's RIGHT forearm gauntlet with the specific THREE-BLADE configuration, shown clearly in reference 1 and 2. This is not the alternate two hooked blades. Reproduce the complete weathered silver-grey angular casing with parallel longitudinal raised rails, finely etched mechanical panels, rectangular side recesses and broad rear cuff. THREE distinct thin STRAIGHT steel blades slide out from the front: long rectangular narrow proximal sections taper smoothly into sharp dagger points, aligned parallel with their actual separation. Match the reference blade-length-to-casing ratio. Housing on LEFT and all three tips directed RIGHT, entire assembly horizontal. Strict orthographic exterior SIDE ELEVATION, a single consistent plane, separated by the minimal natural vertical offsets needed to read the three parallel blades; no perspective foreshortening. Preserve the observed casing and blade geometry. No hooked copper Viper blades, no extra fourth blade, no invented central gun. Draw one complete connected weapon only, no arm, skin, hand, character, other gauntlet, mask, trophy, prop stand or duplicate state. Detailed realistic dark 2D game art, functional tarnished alloy, not toy plastic, clear subtle engraved details, neutral diffuse upper-left lighting. Native transparent background; no outer glow, bloom, halo, fog, cast shadow, floor or backdrop. Wide 1536 by 1024 canvas with generous empty margins, all three tips entirely within frame, clear component seams for subsequent exact-pixel cutting. No text, logo, label, watermark, UI or border. Hidden underside remains unexposed.",
+      "sha256": "fd7cca6c5731d4f32f691c3fddacbc1c15fbf103bc20e4c56b88556683fd7cf8",
+      "mode": "RGBA",
+      "referenceFiles": [
+        {
+          "path": "research/continuation-references/ahab-review-9.jpg",
+          "sha256": "14abcdd9b0943512459c4a129878887297a072650631416ef9a7f214f285e911"
+        },
+        {
+          "path": "research/continuation-references/ahab-review-10.jpg",
+          "sha256": "c92c1407cdfaeabb914a256f6c06406238fa875597faf8883f2d2301c2e22291"
+        },
+        {
+          "path": "research/continuation-references/NEW-51569-Ultimate-Ahab-Predator1.jpg",
+          "sha256": "ceebb6b6596ce53c4806ccb018ef9e23d75248ec2b4236c86139661a9664030b"
+        }
+      ]
+    },
+    {
+      "key": "falconer_drone",
+      "id": "falconer-drone",
+      "sourceImage": "exec-83d1000a-9624-448b-b375-362d03e8bf41.png",
+      "width": 1536,
+      "height": 1024,
+      "references": [
+        "falconer-drone-1.jpg",
+        "falconer-drone-2.jpg"
+      ],
+      "urls": [
+        "https://www.machinegun.fr/drone-de-surveillance-de-falconer-predator-bronze-p-53247"
+      ],
+      "note": "Référence Hot Toys MMS137, distincte du drone NECA Series 7. Ailes séparées par commodité d'animation, articulations fixes sans mécanisme de repli inventé.",
+      "master": "generated/falconer-drone.png",
+      "status": "generated-unvalidated",
+      "prompt": "Use case: stylized-concept. Asset type: a single complete transparent 2D game reconnaissance-drone sprite for Yautja — La Longue Chasse. Design reference is the detached Hot Toys Falconer Predator surveillance drone in the TWO supplied photographs. Match THIS design exactly, not the NECA accessory and not a generic modern drone. One complete connected bat-like shallow V/boomerang flying device, two broad tapering swept wings, organically ribbed dark bronze-black metal construction, central downward pointed sensor nose bearing THREE round red optical lenses aligned from small top lens through medium lens to large bottom lens. Preserve its irregular layered wing tips, vein-like sculpted ribs, wing root joints, small underside fins and the full visible silhouette. Present an orthographic FRONT elevation for inspection and segmentation, spread wings left and right, central nose toward bottom, no three-quarter depth distortion. Entire object in one consistent projection and scale. Do not add a tail, rotors, firearms, jets, glowing aura or invented technological panels. Detailed realistic dark 2D game artwork with restrained bronze highlights and material wear, not molded plastic, soft neutral upper-left lighting. Separate wing/body seams must be readable for exact-pixel cutting without exploding components or drawing unseen internals. A wide 1536 by 1024 canvas, all wing tips fully visible with 8 percent transparent margins. One drone only, no person, forearm, toy mount or stand, no text, label, logo, watermark, frame, background, checkerboard, floor, cast shadow, halo, bloom or fog. Native truly transparent PNG background; red lenses are surfaces without external glow.",
+      "sha256": "15a7b674d4517dfa3c8406ac50f222a8fd3d064f722872d289b19ec1f5927f93",
+      "mode": "RGBA",
+      "referenceFiles": [
+        {
+          "path": "research/continuation-references/falconer-drone-1.jpg",
+          "sha256": "56cccc4d8bcb41a09db1302cecc8aa8baf8b7a9139d4032c69ecff2f20776904"
+        },
+        {
+          "path": "research/continuation-references/falconer-drone-2.jpg",
+          "sha256": "992d28de15774f41dba129327e92f9c7f84697179efe013990fd8543ead6eb6f"
+        }
+      ]
+    },
+    {
+      "key": "wolf_combi",
+      "id": "wolf-combistick-avpr",
+      "sourceImage": "exec-f22aab60-b5c3-4943-871c-3ed1c12124f6.png",
+      "width": 2172,
+      "height": 724,
+      "references": [
+        "wolf-review-combi2.jpg"
+      ],
+      "urls": [
+        "https://jackjackv12.wixsite.com/mysite-2/hot-toys-cleaner-wolf-predator",
+        "https://www.sideshow.com/collectibles/aliens-vs-predator-requiem-wolf-predator-heavy-weaponry-hot-toys-903149/"
+      ],
+      "note": "Combistick Wolf, forme complète et sections natives. Les déplacements de rétraction sont une adaptation d'animation ; aucune section invisible n'est synthétisée après génération.",
+      "master": "generated/wolf-combistick-avpr.png",
+      "status": "generated-unvalidated",
+      "prompt": "Use case: stylized-concept. Asset type: a complete transparent 2D game weapon sprite for Yautja — La Longue Chasse. Subject ONLY Wolf Predator's extended AVPR COMBISTICK visible in the supplied Hot Toys reference photographs. Preserve its exact long slender double-ended silhouette and construction: a central elongated bronze grip with flowing deeply engraved alien ornament; a thick polished steel telescoping section on each side; a small bronze collar with TWO short silver hook-like side flanges at each end of those sections; a thinner long dark-steel telescoping rod outward from each collar; a narrow silver pointed lance blade with distinctive hollow slot and notched edge at each extreme end. Match the precise reference ratios and delicate shaft thickness; do not make a bulky fantasy axe, trident, generic spear or straight unsegmented staff. Present one complete connected weapon horizontally LEFT to RIGHT, fully extended, strict orthographic SIDE elevation with no foreshortening, all parts in the same plane and at the same scale. Clear seams at the grip and telescoping sleeves to enable pixel-exact cutting later. Entire spear including BOTH extreme tips inside a wide 2160 by 720 canvas with generous truly transparent margins; roughly 1940px overall weapon length and keep the weapon slender like reference. Detailed realistic dark 2D game art, worn bronze engraving and lightly tarnished silver steel, functional materials rather than toy plastic; soft neutral upper-left lighting. No person, hands, skin, wristblade, other weapon, duplicate collapsed state, exploded diagram, text, logo, label, watermark, UI, floor, cast shadow, halo, glow, fog or background. Native transparent PNG alpha.",
+      "sha256": "ab2074896bfe9d24d3c73a070fbed78f9a09aa12d6e836765b1d3f0ac25c39cc",
+      "mode": "RGBA",
+      "referenceFiles": [
+        {
+          "path": "research/continuation-references/wolf-review-combi2.jpg",
+          "sha256": "30f71302bdaeccf622226426ef561a735eb243c512833e9e1f42f622579368ee"
+        }
+      ]
+    },
+    {
+      "key": "wolf_shuriken",
+      "id": "wolf-shuriken-avpr",
+      "sourceImage": "exec-da485776-8d7f-447e-911c-2fa22a08a528.png",
+      "width": 1254,
+      "height": 1254,
+      "references": [
+        "wolf-wix-detail-1.jpg",
+        "wolf-wix-detail-2.jpg"
+      ],
+      "urls": [
+        "https://toyanxiety.com/avp2-wolf-predator-shuriken/",
+        "https://cdn11.bigcommerce.com/s-s1ldxg/images/stencil/original/products/38451/39305/shuriken__76011.1435734140.jpg?c=2",
+        "https://jackjackv12.wixsite.com/mysite-2/hot-toys-cleaner-wolf-predator"
+      ],
+      "note": "V1 conservée pour traçabilité : les bras ajourés avaient été remplacés par des reliefs pleins. V2 active : douze ajours restaurés, pivots et découpes recalibrés. Voir le reçu V2 ; aucune identité pixel à pixel avec la V1 n’est revendiquée.",
+      "master": "qa/continuation/rejected/wolf-shuriken-v1-filled-arms.png",
+      "status": "replaced-after-visual-review",
+      "prompt": "Use case: stylized-concept. Asset type: one complete transparent 2D game throwing-weapon sprite for Yautja — La Longue Chasse. Subject is ONLY Wolf Predator's OPEN SHURIKEN from AVPR. Reference 1 is an isolated Hot Toys accessory showing the exact SIX long curved hooked blades and central circular segmented hub/handgrip. Reference 2 confirms the six-bladed open prop in the small central-right photograph. Reproduce the isolated accessory faithfully in orthographic flat FACE elevation: SIX and only SIX separate curved tapering steel blades swept tangentially in the same rotational direction around the round hub, with their actual notches, engraved hinge roots, raised circular fasteners and narrow pointed tips. Preserve reference silhouette, relative blade lengths, curvature, radial spacing, central hub size, decorative bronze-brown inset and visible circular finger/grip feature. Do not make a symmetric six-point ninja star, circular smart disc, generic saw blade or flower. One complete connected assembled shuriken, fully open, all blades clearly readable and no crossing or extra duplicated blade. All six tips completely within a square 1536 by1536 canvas with generous true transparent margins. Detailed realistic 2D game artwork, weathered silver/grey alien steel with dark recesses and restrained bronze inset, soft neutral upper-left light, not plastic toy photography. Mechanical seams clear for later exact-pixel segmentation of hub and six blades. No hand, character, other weapon, duplicate states, exploded diagram, lettering, label, watermark, logo, frame, background, checkerboard, floor, shadow, halo, external glow or fog. Native transparent PNG alpha.",
+      "sha256": "b0139709c8143acab2840682a6bc4649be4266f2bec88c1a979214139931ef49",
+      "mode": "RGBA",
+      "referenceFiles": [
+        {
+          "path": "research/continuation-references/wolf-wix-detail-1.jpg",
+          "sha256": "2d7609268ab3bf57031f434cc1468f49dec1957784cf65b76531a08cada47698"
+        },
+        {
+          "path": "research/continuation-references/wolf-wix-detail-2.jpg",
+          "sha256": "21b2f4c2ae2fe02da349e4f361b568890aa535c6b6a99c7c14c52c941233be4a"
+        }
+      ],
+      "initialMaster": "qa/continuation/rejected/wolf-shuriken-v1-filled-arms.png",
+      "initialStatus": "replaced-after-visual-review",
+      "currentRevision": 2,
+      "currentSha256": "cf34306e2f34d24f2ef2a6c3d2e7a4c381d04c6f5d8ea5dd03f304f647410182",
+      "currentRevisionRecord": "continuation-generated-shuriken-v2.json",
+      "activeMaster": "generated/wolf-shuriken-avpr.png"
+    }
+  ],
+  "blocked": [
+    {
+      "id": "wolf-laser-mine-avpr",
+      "status": "moderation_bloquee",
+      "sourceImage": null,
+      "nativeKit": false,
+      "code": "moderation_blocked",
+      "httpStatus": 400,
+      "category": "illicit",
+      "stage": "output",
+      "requestId": "c94fa764-e344-4315-86f0-b2182bfef1ca",
+      "reference": "https://heroprop.com/product/hero-predator-wolf-claymore-mine-avpr-aliens-vs-predator-requiem/",
+      "prompt": "Use case: stylized-concept. Asset type: a complete transparent 2D game equipment sprite for Yautja — La Longue Chasse. Design reference: the real ADI Wolf Predator laser/claymore mine prop from AVPR in the supplied photograph. Reproduce that object only with faithful geometry: a triangular dark grey metallic body with THREE strongly concave sides, THREE low circular cylindrical emitter bosses located at the three vertices, each boss has a small dark round aperture, and THREE thin recessed red segmented luminous strips arranged along the arms of a Y on the upper surface. Preserve the reference's irregular hammered/pitted metal texture, raised smoother Y-shaped structural ridges, recessed side slots and thin thickness. Exactly THREE vertices, THREE emitter bosses and THREE red strips; no fourth arm, no spikes, no generic round grenade. Reproject to strict orthographic TOP/FACE elevation with one vertex pointing RIGHT and the other two pointing upper-left and lower-left, all in one common plane and scale. The full actual external silhouette and all emitter bosses must be visible. One entire assembled stationary mine, no exploded diagram, no fictional folding joints, no added switch; the film prop's electrical switch underneath is not a gameplay button and should not be exposed. Realistic dark 2D game artwork with restrained functional worn alloy, no molded plastic. Soft neutral upper-left light. A square1536 by1536 native transparent canvas with generous transparent margins around all tips. The three recessed red indicator strips are bright on their own surface but cast no outer glow onto empty background. No text, logo, source watermark, decorative base, character, hand, wall, floor, cast shadow, halo, vignette, fog, smoke, checkerboard or background. Native truly transparent PNG alpha. Keep seams clear for lossless cutting of body, emitter bosses and light-strip layers.",
+      "note": "Aucun master produit. Aucun autre outil ni reformulation utilisé pour contourner ce refus. Gameplay préparé séparément, sans entrée visuelle sélectionnable."
+    }
+  ],
+  "successfulGenerations": 7,
+  "distinctNewModels": 6
+}

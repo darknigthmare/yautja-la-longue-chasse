@@ -1,0 +1,82 @@
+[
+  {
+    "id": "wolf-articulated-arm",
+    "parentId": "wolf-plasma-caster-avpr",
+    "previousLongSideRigPx": 99.605782,
+    "longSideRigPx": 64.03326403326403,
+    "childBounds128": [
+      381,
+      379,
+      695,
+      995
+    ],
+    "parentBounds128": [
+      312,
+      33,
+      1242,
+      995
+    ],
+    "childScale": 0.10395010395010394,
+    "parentScale": 0.10395010395010396
+  },
+  {
+    "id": "scar-articulated-arm-avp",
+    "parentId": "scar-plasma-caster-avp",
+    "previousLongSideRigPx": 100.0,
+    "longSideRigPx": 33.13477289650037,
+    "childBounds128": [
+      260,
+      518,
+      575,
+      963
+    ],
+    "parentBounds128": [
+      113,
+      69,
+      1456,
+      963
+    ],
+    "childScale": 0.07446016381236038,
+    "parentScale": 0.07446016381236038
+  },
+  {
+    "id": "celtic-articulated-arm-avp",
+    "parentId": "celtic-plasma-caster-avp",
+    "previousLongSideRigPx": 92.71653543307086,
+    "longSideRigPx": 20.235467255334804,
+    "childBounds128": [
+      425,
+      560,
+      664,
+      835
+    ],
+    "parentBounds128": [
+      73,
+      281,
+      1432,
+      835
+    ],
+    "childScale": 0.07358351729212656,
+    "parentScale": 0.07358351729212656
+  },
+  {
+    "id": "chopper-articulated-arm-avp",
+    "parentId": "chopper-plasma-caster-avp",
+    "previousLongSideRigPx": 99.86789960369882,
+    "longSideRigPx": 42.28949858088931,
+    "childBounds128": [
+      487,
+      477,
+      858,
+      924
+    ],
+    "parentBounds128": [
+      283,
+      109,
+      1340,
+      924
+    ],
+    "childScale": 0.0946073793755913,
+    "parentScale": 0.0946073793755913
+  }
+]

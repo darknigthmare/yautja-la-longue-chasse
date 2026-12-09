@@ -1,0 +1,27 @@
+.field { min-inline-size: 0; margin: .85rem 0; padding: .8rem; border: 1px solid #766641; }
+.field legend { padding-inline: .4rem; color: #f0d396; }
+.field p { margin: .45rem 0; }
+.commands { display: flex; flex-wrap: wrap; gap: .45rem; }
+.commands button { white-space: normal; text-align: start; }
+.commands button:disabled { opacity: .5; }
+.reading { color: #f2dfb4; }
+.report { min-height: 1.4em; }
+.gobiView, .shaft { position: relative; height: 7.5rem; overflow: hidden; margin: .75rem 0; border: 1px solid #776248; }
+.gobiView { background: linear-gradient(165deg, #181d2a, #776955 60%, #4b4430 61%); }
+.ridge, .sand { position: absolute; top: .3rem; color: #f7e4b8; font-size: .8rem; padding: .1rem .3rem; background: #242222; }
+.ridge { left: .35rem; }
+.sand { right: .35rem; }
+.mast { position: absolute; left: 49%; top: 35%; bottom: 0; border-inline-start: .7rem solid #282726; }
+.panel { position: absolute; inset: 42% 13% auto; height: .62rem; background: repeating-linear-gradient(90deg, #627578 0, #45555f 1rem, #adb5a9 1.08rem); border: 1px solid #ccb281; }
+.carry { position: absolute; bottom: 12%; width: 21%; height: .65rem; background: #a28353; border-bottom: .24rem solid #dbbd8a; border-radius: 65% 65% 0 0; }
+.shaft { background: linear-gradient(90deg, #26211e, #3b3226 15%, #151316 16%, #282426 80%, #41392c 81%); }
+.notches { position: absolute; inset: 0 4%; background: repeating-linear-gradient(0deg, transparent 0, transparent calc(21% - 1px), #656158 21%); }
+.fracture { position: absolute; left: 17%; bottom: 43%; height: .55rem; width: 13%; background: #b47a4b; transform: rotate(-20deg); }
+.guide { position: absolute; left: 17%; bottom: 37%; width: 20%; border-top: .25rem double #daa260; }
+.footLine, .headLine { position: absolute; top: 0; border-inline-start: .23rem solid #ae9666; }
+.footLine { left: calc(24% + var(--shift)); bottom: calc(15% + var(--feet) * 21%); }
+.headLine { left: calc(70% + var(--shift)); bottom: calc(15% + var(--shoulders) * 21%); }
+.stretcher { position: absolute; left: calc(24% + var(--shift)); width: 46%; bottom: calc(13% + (var(--feet) + var(--shoulders)) * 10.5%); height: .7rem; border-radius: 45% 55% 0 0; border-bottom: .2rem solid #ddbb89; background: #886d4d; }
+@media (prefers-reduced-motion: no-preference) {
+  .panel, .stretcher { transition: transform .16s ease-out; }
+}

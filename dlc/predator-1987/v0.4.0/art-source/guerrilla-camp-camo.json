@@ -1,0 +1,56 @@
+{
+  "assetId": "guerrilla-camp-camo",
+  "generator": "OpenAI image_gen builtin",
+  "generatedAt": "2026-12-07",
+  "prompt": "Use case: stylized-concept. Asset type: one whole-body 2D game enemy sprite on transparent background. Reference image1: exact Predator 1987 film capture, recreate ONLY THE ADULT FIGHTER ON THE FAR LEFT, the man in the light green-beige camouflage jacket and broad light olive brimmed hat. The black-shirt long-haired man on the right is a different fighter and must not be copied. Reference2 is game rendering style only. Subject: adult medium tan-skinned lean man, dark wavy short-to-medium hair visible beside ears, thin dark moustache, a plain pale olive-khaki wide-brim soft field hat, a worn light sage/khaki camouflage shirt with scattered darker brown-gray-green vertical patches and rolled sleeves, dark olive undershirt, plain faded olive trousers, simple dark boots. He carries a period wood-and-dark-metal rifle in both hands and is leaning forward in a defensive low alert posture facing right. Keep the distinctive LIGHTER CAMOUFLAGE JACKET AND WIDE OLIVE HAT of the man at the left of image1. Full figure from hat to boots, clean separated silhouette, balanced natural anatomy, conservative reconstruction of lower legs outside the film frame. Match reference2's understated realistic hand-painted game art, fine cloth texture, muted palette, no glossy cartoon treatment. The held rifle is a normal restrained film prop silhouette, no special optics or new attachments. Transparent RGBA canvas, generous clear margin around hat, barrel and feet, no ground shadow, background, scenery, smoke, fire, halo, glow, frame, text, logo or additional figures.",
+  "references": [
+    {
+      "type": "film-frame",
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-150.jpg",
+      "localPath": "/workspace/scratch/c4a5c7de4410/film-completion/refs-fauna-enemies/predator1-bluray-150.jpg",
+      "sha256": "34ebd9fd5255ee41bfa4de367a9f848fac1f273cb2b43f686a6501072cf639ae"
+    },
+    {
+      "type": "game-style-only",
+      "localPath": "/workspace/scratch/f267b197b658/yautja-predator/dlc/predator-1987/v0.4.0/assets/guerrilla-rifle.png",
+      "sha256": "84c61c905edf36c5fd81d2c9f953a77e357c724e5c638df8fcaea11bb5eab62c"
+    }
+  ],
+  "generatedSourcePath": "/workspace/scratch/c4a5c7de4410/generated_images/exec-b34a37e8-1e49-4383-89fa-aee7e2942953.png",
+  "reviewStatus": "reference-guided-candidate",
+  "humanValidated": false,
+  "frames": 1,
+  "limitations": [
+    "Figure basée exclusivement sur le guérillero à gauche de150, pas le tireur aux cheveux longs déjà disponible.",
+    "Moitié inférieure largement hors cadre dans la source : pantalon/bottes sobres reconstruits.",
+    "Motif de camouflage et détails du fusil simplifiés à la résolution de jeu.",
+    "Candidat guidé par référence ; fidélité1:1 à valider."
+  ],
+  "generatedSourceBasename": "exec-b34a37e8-1e49-4383-89fa-aee7e2942953.png",
+  "output": {
+    "path": "/workspace/scratch/c4a5c7de4410/film-completion/generated-fauna-enemies/guerrilla-camp-camo.png",
+    "fileName": "guerrilla-camp-camo.png",
+    "width": 1024,
+    "height": 1536,
+    "mode": "RGBA",
+    "sha256": "7bacc5da9deba4736d3acaa51f3cb2c5c6e4bd3d845d0e3e971693ee5b0baff1",
+    "sizeBytes": 1939315,
+    "alphaMin": 0,
+    "alphaMax": 254,
+    "transparentPixels": 979718,
+    "alphaBBox": [
+      0,
+      21,
+      1004,
+      1536
+    ]
+  },
+  "unchangedNativePng": true,
+  "id": "guerrilla-camp-camo",
+  "file": "assets/guerrilla-camp-camo.png",
+  "sha256": "7bacc5da9deba4736d3acaa51f3cb2c5c6e4bd3d845d0e3e971693ee5b0baff1",
+  "canonical1to1Validated": false,
+  "label": "guerrilla camp camo",
+  "runtimeUsage": "scene",
+  "runtimeIntegrated": true
+}

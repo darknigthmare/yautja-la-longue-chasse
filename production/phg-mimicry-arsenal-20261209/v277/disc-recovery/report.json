@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "baseCommit": "86fa64f75eca9a109f620591c6a9b9fdddac4679",
+  "date": "2026-12-09",
+  "qualification": "native-runtime-tests-in-working-tree",
+  "boundToPublishedHead": false,
+  "browserExecuted": false,
+  "artisticFidelityVerified": false,
+  "baseline": {
+    "testCount": 7,
+    "passed": 1,
+    "failed": 6,
+    "log": "baseline-seven-tests.log"
+  },
+  "returnGraceReproduction": {
+    "testCount": 9,
+    "passed": 8,
+    "failed": 1,
+    "log": "return-grace-reproduction.log"
+  },
+  "finalNativeRegression": {
+    "testCount": 32,
+    "passed": 32,
+    "failed": 0,
+    "skipped": 0,
+    "log": "native-regressions.log",
+    "command": "node --test --test-reporter=spec --test-concurrency=1 tests/phg-disc-recovery-native-v277.test.mjs tests/weapon-model-world-collision.test.mjs tests/weapon-model-recovery-physics.test.mjs tests/weapon-model-checkpoint.test.mjs"
+  },
+  "limits": [
+    "Controlled encounters call real HuntCanvas functions, not a full campaign traversal.",
+    "No new PHG artwork or artistic 1:1 certification.",
+    "Cabled grappling-hook safety recall retains its historical behavior.",
+    "Final publication requires the checks attached to that commit."
+  ]
+}

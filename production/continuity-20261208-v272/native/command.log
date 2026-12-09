@@ -1,0 +1,8 @@
+PASS native dead face releases a real audible expression and stays still across three spontaneous blink periods
+PASS native jungle optics obey real contours, lifecycle cancellation and spectral mapping
+PASS real Isles shader preserves jungle emission under full camouflage and releases its textures
+PASS native city optics obey real contours, lifecycle cancellation and spectral mapping
+PASS real Isles shader preserves city emission under full camouflage and releases its textures
+PASS native feral optics obey real contours, lifecycle cancellation and spectral mapping
+PASS real Isles shader preserves feral emission under full camouflage and releases its textures
+{"status":"PASS","checks":7,"output":"/workspace/scratch/da24e726fdf1/yautja-continuity-v271/production/continuity-20261208-v272/native"}

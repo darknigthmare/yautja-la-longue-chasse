@@ -1,0 +1,112 @@
+{
+  "schema": 1,
+  "createdAt": "2026-12-08T15:38:59.394Z",
+  "scope": "Actual Chromium OfflineAudioContext rendering: spatial routing, movement, playback offsets, receipt expiry and no delayed unlock. Original provisional synthesis; not artistic fidelity or physical-speaker validation.",
+  "sourceSha256": {
+    "tests/browser/yautja-audio-v270.fixture.ts": "b9b6c4220f4a1ca677f7ee61e00f31e3d7f42b7213cf23b14861e9dc4c14d7e4",
+    "app/game/systems/yautjaVocalAudio.ts": "8ce3f2d64d3fef76bab196c3d5231ab249e7562a5c5c2e0695485243dab07f08",
+    "app/game/systems/sceneAudio.ts": "b4dced5c9b340a8a79cddd5deff3982e94bf5f1f85b991891c95c0a5929e02f4",
+    "scripts/qa-yautja-audio-v270.mjs": "645894f1e76e0876e4fd4869f9efedcb4b1761acac6180d77723c09a1c470015"
+  },
+  "bundleSha256": "ee45b29d90fea61c91d2d899829406de72f828d82fb7a82e5b79a251e1bc4433",
+  "checks": [
+    {
+      "name": "separate spatial output renders left, centre and right channels correctly",
+      "status": "PASS",
+      "evidence": [
+        {
+          "pan": -1,
+          "left": 0.13747724714373116,
+          "right": 0,
+          "source": "recording",
+          "expired": true
+        },
+        {
+          "pan": 0,
+          "left": 0.06873862357186558,
+          "right": 0.06873862357186558,
+          "source": "recording",
+          "expired": true
+        },
+        {
+          "pan": 1,
+          "left": 4.2090269507581494e-18,
+          "right": 0.13747724714373116,
+          "source": "recording",
+          "expired": true
+        }
+      ]
+    },
+    {
+      "name": "moving a live voice changes its real rendered pan and attenuation",
+      "status": "PASS",
+      "evidence": {
+        "before": [
+          0.16857041488631186,
+          0
+        ],
+        "after": [
+          2.390415103431369e-18,
+          0.07807687899522364
+        ]
+      }
+    },
+    {
+      "name": "recording resumes at the elapsed sample offset with matching audible content",
+      "status": "PASS",
+      "evidence": [
+        {
+          "offsetSeconds": 0,
+          "initial": 0,
+          "duration": 1,
+          "variant": 1,
+          "source": "recording",
+          "aligned": 0.19576770118747266,
+          "tail": 0,
+          "expired": true
+        },
+        {
+          "offsetSeconds": 0.25,
+          "initial": 0.25,
+          "duration": 1,
+          "variant": 1,
+          "source": "recording",
+          "aligned": 0.19576770118747266,
+          "tail": 0,
+          "expired": true
+        }
+      ]
+    },
+    {
+      "name": "a refused one-shot remains silent after unlock",
+      "status": "PASS",
+      "evidence": {
+        "accepted": false,
+        "left": 0,
+        "right": 0
+      }
+    },
+    {
+      "name": "owned original synthesis renders with offset and moving spatial bus",
+      "status": "PASS",
+      "evidence": {
+        "source": "synth",
+        "initial": 0.1,
+        "duration": 1.6,
+        "expired": true,
+        "left": 0.013527945589576058,
+        "right": 0.0026908757873752957
+      }
+    }
+  ],
+  "errors": [],
+  "artifacts": [
+    {
+      "file": "original-synth-spatial-growl.wav",
+      "sha256": "34b9679ec88554906e334d32af46ba5c7fea4013dde0164f51c2de242bf8445d"
+    }
+  ],
+  "browser": "158.0.8127.0",
+  "status": "PASS",
+  "finishedAt": "2026-12-08T15:38:59.663Z"
+}

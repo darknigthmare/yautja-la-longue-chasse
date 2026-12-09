@@ -1,0 +1,98 @@
+{
+  "id": "jungle-wrist-blades",
+  "label": "Jungle Hunter — gantelet à lames doubles",
+  "family": "wrist-blades",
+  "character": "Jungle Hunter",
+  "binding": "wristblades",
+  "source": "production/modular-weapons-20261207/generated/jungle-wrist-blades.png",
+  "sourceUrls": [
+    "https://store.necaonline.com/products/predator-ultimate-jungle-hunter-7-scale-action-figure",
+    "https://store.necaonline.com/cdn/shop/files/UltimateJH3.jpg?v=1773857407&width=1500",
+    "https://store.necaonline.com/cdn/shop/files/UltimateJH7.jpg?v=1773857407&width=1500"
+  ],
+  "pivot": {
+    "x": 650,
+    "y": 550
+  },
+  "registration": {
+    "anchor": "wrist-blades",
+    "rigPivot": {
+      "x": 198,
+      "y": 211
+    },
+    "longSideRigPx": 125,
+    "rotationDegrees": 0,
+    "status": "working-placement"
+  },
+  "note": "Deux lames visibles et gantelet extraits du même master sans changement d’échelle. Projection de profil dérivée des photographies NECA, non certifiée 1:1. L’alpha natif est nul dans le halo RGB extérieur affiché par certains prévisualiseurs.",
+  "includesHousing": true,
+  "parts": [
+    {
+      "id": "housing",
+      "label": "Gantelet et rails",
+      "pivot": {
+        "x": 650,
+        "y": 550
+      },
+      "region": {
+        "type": "remainder"
+      },
+      "joint": {
+        "type": "fixed"
+      },
+      "z": 2
+    },
+    {
+      "id": "upper-blade",
+      "label": "Lame supérieure",
+      "parentId": "housing",
+      "pivot": {
+        "x": 881,
+        "y": 526
+      },
+      "region": {
+        "type": "rect",
+        "x": 879,
+        "y": 479,
+        "width": 657,
+        "height": 98
+      },
+      "joint": {
+        "type": "slide",
+        "axis": {
+          "x": -1,
+          "y": 0
+        },
+        "travel": 560
+      },
+      "z": 0,
+      "role": "blade"
+    },
+    {
+      "id": "lower-blade",
+      "label": "Lame inférieure",
+      "parentId": "housing",
+      "pivot": {
+        "x": 881,
+        "y": 626
+      },
+      "region": {
+        "type": "rect",
+        "x": 879,
+        "y": 583,
+        "width": 657,
+        "height": 99
+      },
+      "joint": {
+        "type": "slide",
+        "axis": {
+          "x": -1,
+          "y": 0
+        },
+        "travel": 560
+      },
+      "z": 1,
+      "role": "blade"
+    }
+  ]
+}

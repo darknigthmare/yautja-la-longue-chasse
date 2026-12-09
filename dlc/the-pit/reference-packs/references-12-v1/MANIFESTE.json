@@ -1,0 +1,346 @@
+{
+  "pack": "THE PIT — 12 apparences d’après vos références",
+  "version": "1.0",
+  "source_images": 5,
+  "sprite_count": 12,
+  "scope": "12 PNG individuels, une pose de combat par apparence. Pas de séquence animée ni d’intégration au jeu dans ce pack.",
+  "fidelity_note": "Adaptations dessinées pour le combat 2D à partir des références fournies. Les petits détails non lisibles et les surfaces cachées sont interprétés. Aucune certification de reproduction pixel pour pixel ni de statut canonique.",
+  "assets": [
+    {
+      "id": "01",
+      "title": "Lancier — acier sombre",
+      "file": "PNG/01_Preda_Concept_L1C1_Lancier.png",
+      "reference": "REFERENCES/IMG_4098.jpeg",
+      "reference_position": "Planche des huit : rangée du haut, colonne 1.",
+      "width": 1024,
+      "height": 1536,
+      "format": "PNG RGBA",
+      "frame_count": 1,
+      "pose": "garde de combat trois-quarts vers la droite",
+      "animated": false,
+      "interpretation": false,
+      "sha256": "133e810ea72b6a3f51b184cefb9dd234ed0b4cf0bf5176644d19865e71928c60",
+      "bytes": 2139566,
+      "bounds_alpha_32": [
+        47,
+        21,
+        903,
+        1519
+      ],
+      "transparent_or_near_transparent_percent": 66.52,
+      "pivot_proposal_px": [
+        475.0,
+        1519
+      ],
+      "pivot_note": "Proposition basée sur les limites alpha, à ajuster pour les animations ; aucune hitbox définie."
+    },
+    {
+      "id": "02",
+      "title": "Doubles crochets — jade",
+      "file": "PNG/02_Preda_Concept_L1C2_Doubles_Crochets.png",
+      "reference": "REFERENCES/IMG_4098.jpeg",
+      "reference_position": "Planche des huit : rangée du haut, colonne 2.",
+      "width": 1024,
+      "height": 1536,
+      "format": "PNG RGBA",
+      "frame_count": 1,
+      "pose": "garde de combat trois-quarts vers la droite",
+      "animated": false,
+      "interpretation": false,
+      "sha256": "d5b5b4493cf3456fef5374c17162eb72ad1cdf803b176fdf169838bf3d3d50e3",
+      "bytes": 2271244,
+      "bounds_alpha_32": [
+        53,
+        26,
+        955,
+        1499
+      ],
+      "transparent_or_near_transparent_percent": 65.65,
+      "pivot_proposal_px": [
+        504.0,
+        1499
+      ],
+      "pivot_note": "Proposition basée sur les limites alpha, à ajuster pour les animations ; aucune hitbox définie."
+    },
+    {
+      "id": "03",
+      "title": "Gantelet complexe — olive",
+      "file": "PNG/03_Preda_Concept_L1C3_Gantelet_Complexe.png",
+      "reference": "REFERENCES/IMG_4098.jpeg",
+      "reference_position": "Planche des huit : rangée du haut, colonne 3.",
+      "width": 1024,
+      "height": 1536,
+      "format": "PNG RGBA",
+      "frame_count": 1,
+      "pose": "garde de combat trois-quarts vers la droite",
+      "animated": false,
+      "interpretation": false,
+      "sha256": "14e722023d955094e0d8ef3784d0376d7b7008c05c1040bdba0ac7e335c9dc54",
+      "bytes": 2216281,
+      "bounds_alpha_32": [
+        47,
+        26,
+        979,
+        1504
+      ],
+      "transparent_or_near_transparent_percent": 64.66,
+      "pivot_proposal_px": [
+        513.0,
+        1504
+      ],
+      "pivot_note": "Proposition basée sur les limites alpha, à ajuster pour les animations ; aucune hitbox définie."
+    },
+    {
+      "id": "04",
+      "title": "Pectoral bouclier — argent",
+      "file": "PNG/04_Preda_Concept_L1C4_Pectoral_Bouclier.png",
+      "reference": "REFERENCES/IMG_4098.jpeg",
+      "reference_position": "Planche des huit : rangée du haut, colonne 4.",
+      "width": 1024,
+      "height": 1536,
+      "format": "PNG RGBA",
+      "frame_count": 1,
+      "pose": "garde de combat trois-quarts vers la droite",
+      "animated": false,
+      "interpretation": false,
+      "sha256": "2f0e7e8f5fc634c5aee744e0c27404cdc9ad6eb2c15844704209a796ddebb905",
+      "bytes": 2166138,
+      "bounds_alpha_32": [
+        64,
+        6,
+        1002,
+        1490
+      ],
+      "transparent_or_near_transparent_percent": 66.7,
+      "pivot_proposal_px": [
+        533.0,
+        1490
+      ],
+      "pivot_note": "Proposition basée sur les limites alpha, à ajuster pour les animations ; aucune hitbox définie."
+    },
+    {
+      "id": "05",
+      "title": "Masque ivoire",
+      "file": "PNG/05_Preda_Concept_L2C1_Masque_Ivoire.png",
+      "reference": "REFERENCES/IMG_4098.jpeg",
+      "reference_position": "Planche des huit : rangée du bas, colonne 1.",
+      "width": 1024,
+      "height": 1536,
+      "format": "PNG RGBA",
+      "frame_count": 1,
+      "pose": "garde de combat trois-quarts vers la droite",
+      "animated": false,
+      "interpretation": false,
+      "sha256": "76debe9f45b580c5849e189310a8fbf1805b19addd6dc8412fb4a3ccc22bceaa",
+      "bytes": 2194087,
+      "bounds_alpha_32": [
+        55,
+        16,
+        991,
+        1524
+      ],
+      "transparent_or_near_transparent_percent": 64.84,
+      "pivot_proposal_px": [
+        523.0,
+        1524
+      ],
+      "pivot_note": "Proposition basée sur les limites alpha, à ajuster pour les animations ; aucune hitbox définie."
+    },
+    {
+      "id": "06",
+      "title": "Résille et armure nacrée",
+      "file": "PNG/06_Preda_Concept_L2C2_Resille_Nacre.png",
+      "reference": "REFERENCES/IMG_4098.jpeg",
+      "reference_position": "Planche des huit : rangée du bas, colonne 2.",
+      "width": 1024,
+      "height": 1536,
+      "format": "PNG RGBA",
+      "frame_count": 1,
+      "pose": "garde de combat trois-quarts vers la droite",
+      "animated": false,
+      "interpretation": false,
+      "sha256": "2a1b0eb9501be408e1660c1e86542daf1c9c8225a34f8068ee4e2e333739b17e",
+      "bytes": 2340517,
+      "bounds_alpha_32": [
+        44,
+        23,
+        990,
+        1504
+      ],
+      "transparent_or_near_transparent_percent": 64.64,
+      "pivot_proposal_px": [
+        517.0,
+        1504
+      ],
+      "pivot_note": "Proposition basée sur les limites alpha, à ajuster pour les animations ; aucune hitbox définie."
+    },
+    {
+      "id": "07",
+      "title": "Armure menthe",
+      "file": "PNG/07_Preda_Concept_L2C3_Armure_Menthe.png",
+      "reference": "REFERENCES/IMG_4098.jpeg",
+      "reference_position": "Planche des huit : rangée du bas, colonne 3.",
+      "width": 1024,
+      "height": 1536,
+      "format": "PNG RGBA",
+      "frame_count": 1,
+      "pose": "garde de combat trois-quarts vers la droite",
+      "animated": false,
+      "interpretation": false,
+      "sha256": "9cc1bf110d200550c8b752982b20ee785047d282ee96df6c95b969beb26eca53",
+      "bytes": 2272557,
+      "bounds_alpha_32": [
+        70,
+        24,
+        975,
+        1512
+      ],
+      "transparent_or_near_transparent_percent": 64.68,
+      "pivot_proposal_px": [
+        522.5,
+        1512
+      ],
+      "pivot_note": "Proposition basée sur les limites alpha, à ajuster pour les animations ; aucune hitbox définie."
+    },
+    {
+      "id": "08",
+      "title": "Armure bleu acier",
+      "file": "PNG/08_Preda_Concept_L2C4_Acier_Bleu.png",
+      "reference": "REFERENCES/IMG_4098.jpeg",
+      "reference_position": "Planche des huit : rangée du bas, colonne 4.",
+      "width": 1024,
+      "height": 1536,
+      "format": "PNG RGBA",
+      "frame_count": 1,
+      "pose": "garde de combat trois-quarts vers la droite",
+      "animated": false,
+      "interpretation": false,
+      "sha256": "62e8566041596d11a5f63fc7c185a6c4fda7e9955a9da964dc2df6d469e58052",
+      "bytes": 2315305,
+      "bounds_alpha_32": [
+        73,
+        10,
+        998,
+        1523
+      ],
+      "transparent_or_near_transparent_percent": 62.38,
+      "pivot_proposal_px": [
+        535.5,
+        1523
+      ],
+      "pivot_note": "Proposition basée sur les limites alpha, à ajuster pour les animations ; aucune hitbox définie."
+    },
+    {
+      "id": "09",
+      "title": "Portrait au collier rouge",
+      "file": "PNG/09_Portrait_Tete_Ocre_Corps_Reconstitue.png",
+      "reference": "REFERENCES/IMG_4097.jpeg",
+      "reference_position": "Tête et épaules d’après le portrait fourni ; corps sous le buste reconstitué.",
+      "width": 1024,
+      "height": 1536,
+      "format": "PNG RGBA",
+      "frame_count": 1,
+      "pose": "garde de combat trois-quarts vers la droite",
+      "animated": false,
+      "interpretation": true,
+      "sha256": "5a755ff33fb8a610a9cf4b67df94b3a9661150201a27a91bbd2e2578c6e90062",
+      "bytes": 2326414,
+      "bounds_alpha_32": [
+        44,
+        11,
+        1001,
+        1526
+      ],
+      "transparent_or_near_transparent_percent": 60.75,
+      "pivot_proposal_px": [
+        522.5,
+        1526
+      ],
+      "pivot_note": "Proposition basée sur les limites alpha, à ajuster pour les animations ; aucune hitbox définie."
+    },
+    {
+      "id": "10",
+      "title": "Concept Prey — cape et lame",
+      "file": "PNG/10_Prey_Concept_Cape_Lame.png",
+      "reference": "REFERENCES/IMG_4096.jpeg",
+      "reference_position": "Palette monochrome conservée d’après l’image fournie.",
+      "width": 1024,
+      "height": 1536,
+      "format": "PNG RGBA",
+      "frame_count": 1,
+      "pose": "garde de combat trois-quarts vers la droite",
+      "animated": false,
+      "interpretation": false,
+      "sha256": "fd6aea5f354e9030fe26163d5f5a9c6b305c197ccd21d55bf6a6cea1fa2e96de",
+      "bytes": 1870215,
+      "bounds_alpha_32": [
+        62,
+        74,
+        990,
+        1485
+      ],
+      "transparent_or_near_transparent_percent": 68.14,
+      "pivot_proposal_px": [
+        526.0,
+        1485
+      ],
+      "pivot_note": "Proposition basée sur les limites alpha, à ajuster pour les animations ; aucune hitbox définie."
+    },
+    {
+      "id": "11",
+      "title": "Armure verte — casque grillagé",
+      "file": "PNG/11_Concept_Armure_Verte_Casque_Grille.png",
+      "reference": "REFERENCES/IMG_4095.jpeg",
+      "reference_position": "Armure et casque d’après l’image fournie.",
+      "width": 1024,
+      "height": 1536,
+      "format": "PNG RGBA",
+      "frame_count": 1,
+      "pose": "garde de combat trois-quarts vers la droite",
+      "animated": false,
+      "interpretation": false,
+      "sha256": "e53defab824e77ac5a8ebdc69820be1542ccca55aa4b628c25ad3ab73e091a74",
+      "bytes": 2182210,
+      "bounds_alpha_32": [
+        62,
+        22,
+        967,
+        1522
+      ],
+      "transparent_or_near_transparent_percent": 64.37,
+      "pivot_proposal_px": [
+        514.5,
+        1522
+      ],
+      "pivot_note": "Proposition basée sur les limites alpha, à ajuster pour les animations ; aucune hitbox définie."
+    },
+    {
+      "id": "12",
+      "title": "Dek — concept à lame courbe",
+      "file": "PNG/12_Dek_Concept_Lame_Courbe.png",
+      "reference": "REFERENCES/IMG_4094.jpeg",
+      "reference_position": "Tenue et arme d’après le personnage en couleur à droite ; les études de tête ne sont pas des personnages supplémentaires.",
+      "width": 1024,
+      "height": 1536,
+      "format": "PNG RGBA",
+      "frame_count": 1,
+      "pose": "garde de combat trois-quarts vers la droite",
+      "animated": false,
+      "interpretation": false,
+      "sha256": "3b8091bd71c1a1bf7d3a5ffd6b1e41eeaaf56db9956a2ec8428c9d7aa3ec87be",
+      "bytes": 2237163,
+      "bounds_alpha_32": [
+        23,
+        55,
+        1007,
+        1496
+      ],
+      "transparent_or_near_transparent_percent": 67.04,
+      "pivot_proposal_px": [
+        515.0,
+        1496
+      ],
+      "pivot_note": "Proposition basée sur les limites alpha, à ajuster pour les animations ; aucune hitbox définie."
+    }
+  ]
+}

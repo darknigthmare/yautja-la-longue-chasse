@@ -1,0 +1,432 @@
+{
+  "schema": "yautja.homeworld-v236.source-tree-comparison.20261204.v1",
+  "sourceCommit": "375c8ae621231ec6de12f810e41655ec849e283c",
+  "targetCommit": "8b944fe2279e57c050df19138501dbbfb99a8b87",
+  "targetTreeEntries": 39700,
+  "targetBlobEntries": 39696,
+  "comparedImages": 60,
+  "distinctObjects": 30,
+  "allImagesAbsentByPathAndBlob": true,
+  "images": [
+    {
+      "sourcePath": "art-source/homeworld-traversal-v236/originals/cold-crown-vista.png",
+      "sourceGitBlobSha": "ad9eee03cec51dc2450d6fb66b253b78e11a2c3a",
+      "bytes": 1974024,
+      "targetPathExists": false,
+      "targetBlobPaths": []
+    },
+    {
+      "sourcePath": "public/game/homeworld/traversal-v236/cold-crown-vista.webp",
+      "sourceGitBlobSha": "28a9c837c6870269ea84ae5475736b6d4e90ecda",
+      "bytes": 240376,
+      "targetPathExists": false,
+      "targetBlobPaths": []
+    },
+    {
+      "sourcePath": "art-source/homeworld-traversal-v236/originals/cold-crown-cache.png",
+      "sourceGitBlobSha": "c883fea0d7ecbe5038bda76c56844ed04ccbe97c",
+      "bytes": 2789376,
+      "targetPathExists": false,
+      "targetBlobPaths": []
+    },
+    {
+      "sourcePath": "public/game/homeworld/traversal-v236/cold-crown-cache.webp",
+      "sourceGitBlobSha": "688bc376d5d31858ec050e670ec1848d2e5ad307",
+      "bytes": 192964,
+      "targetPathExists": false,
+      "targetBlobPaths": []
+    },
+    {
+      "sourcePath": "art-source/homeworld-traversal-v236/originals/cold-crown-archive.png",
+      "sourceGitBlobSha": "25c70b643f2fb3a7ff549420d219bff4a0a8dca6",
+      "bytes": 1732061,
+      "targetPathExists": false,
+      "targetBlobPaths": []
+    },
+    {
+      "sourcePath": "public/game/homeworld/traversal-v236/cold-crown-archive.webp",
+      "sourceGitBlobSha": "0fb49b917a40ec98ec9316a0e1b543d5760c300b",
+      "bytes": 204700,
+      "targetPathExists": false,
+      "targetBlobPaths": []
+    },
+    {
+      "sourcePath": "art-source/homeworld-traversal-v236/originals/storm-chain-vista.png",
+      "sourceGitBlobSha": "3f452242bfa74a50580000ba9e37119314a32a57",
+      "bytes": 1250889,
+      "targetPathExists": false,
+      "targetBlobPaths": []
+    },
+    {
+      "sourcePath": "public/game/homeworld/traversal-v236/storm-chain-vista.webp",
+      "sourceGitBlobSha": "f6bacdf77766cfb62217c98cb42f87b517d2cf62",
+      "bytes": 172620,
+      "targetPathExists": false,
+      "targetBlobPaths": []
+    },
+    {
+      "sourcePath": "art-source/homeworld-traversal-v236/originals/storm-chain-cache.png",
+      "sourceGitBlobSha": "c5ddcc65cdc34eb7430da3f5d9fa18f6ea12be07",
+      "bytes": 2852413,
+      "targetPathExists": false,
+      "targetBlobPaths": []
+    },
+    {
+      "sourcePath": "public/game/homeworld/traversal-v236/storm-chain-cache.webp",
+      "sourceGitBlobSha": "8a76f527fde63a6266602307eb8f8ecd6466e36e",
+      "bytes": 192868,
+      "targetPathExists": false,
+      "targetBlobPaths": []
+    },
+    {
+      "sourcePath": "art-source/homeworld-traversal-v236/originals/storm-chain-archive.png",
+      "sourceGitBlobSha": "697f67a73fe8fb4a64d4fd3961d01dab40a015b2",
+      "bytes": 1856798,
+      "targetPathExists": false,
+      "targetBlobPaths": []
+    },
+    {
+      "sourcePath": "public/game/homeworld/traversal-v236/storm-chain-archive.webp",
+      "sourceGitBlobSha": "e365063d686021bb7476d4a0e4575b2e7ed06775",
+      "bytes": 188982,
+      "targetPathExists": false,
+      "targetBlobPaths": []
+    },
+    {
+      "sourcePath": "art-source/homeworld-traversal-v236/originals/leviathan-coast-vista.png",
+      "sourceGitBlobSha": "b8a30b7d554fef0420ea1c840ad27f4be9890f34",
+      "bytes": 2041258,
+      "targetPathExists": false,
+      "targetBlobPaths": []
+    },
+    {
+      "sourcePath": "public/game/homeworld/traversal-v236/leviathan-coast-vista.webp",
+      "sourceGitBlobSha": "479ca9d7212fabcc522f94cacb985aebd53b3505",
+      "bytes": 279302,
+      "targetPathExists": false,
+      "targetBlobPaths": []
+    },
+    {
+      "sourcePath": "art-source/homeworld-traversal-v236/originals/leviathan-coast-cache.png",
+      "sourceGitBlobSha": "88338767d3fca5996348c5e2093b354c1fe93337",
+      "bytes": 3210931,
+      "targetPathExists": false,
+      "targetBlobPaths": []
+    },
+    {
+      "sourcePath": "public/game/homeworld/traversal-v236/leviathan-coast-cache.webp",
+      "sourceGitBlobSha": "a0912e8c26b844dd669e666de544d292ae52b5eb",
+      "bytes": 275280,
+      "targetPathExists": false,
+      "targetBlobPaths": []
+    },
+    {
+      "sourcePath": "art-source/homeworld-traversal-v236/originals/leviathan-coast-archive.png",
+      "sourceGitBlobSha": "bc1135b5fea8f5c235ba871f31d05ec9d6df028a",
+      "bytes": 2102081,
+      "targetPathExists": false,
+      "targetBlobPaths": []
+    },
+    {
+      "sourcePath": "public/game/homeworld/traversal-v236/leviathan-coast-archive.webp",
+      "sourceGitBlobSha": "6f5f298fb017cd7d5ed2c9d25b470ba5e163e3aa",
+      "bytes": 276946,
+      "targetPathExists": false,
+      "targetBlobPaths": []
+    },
+    {
+      "sourcePath": "art-source/homeworld-traversal-v236/originals/forbidden-reserve-vista.png",
+      "sourceGitBlobSha": "a29dd4f979bc1afb28c94cf315faa1e831294fce",
+      "bytes": 1566453,
+      "targetPathExists": false,
+      "targetBlobPaths": []
+    },
+    {
+      "sourcePath": "public/game/homeworld/traversal-v236/forbidden-reserve-vista.webp",
+      "sourceGitBlobSha": "0f2d3449cc437322802848ac65fbb6d116e7055d",
+      "bytes": 211744,
+      "targetPathExists": false,
+      "targetBlobPaths": []
+    },
+    {
+      "sourcePath": "art-source/homeworld-traversal-v236/originals/forbidden-reserve-cache.png",
+      "sourceGitBlobSha": "48734b01d29edd36a237b4de076383581f2d5883",
+      "bytes": 3097543,
+      "targetPathExists": false,
+      "targetBlobPaths": []
+    },
+    {
+      "sourcePath": "public/game/homeworld/traversal-v236/forbidden-reserve-cache.webp",
+      "sourceGitBlobSha": "a718d8a499d6780bd924d40107f21c7ddcc9c200",
+      "bytes": 254924,
+      "targetPathExists": false,
+      "targetBlobPaths": []
+    },
+    {
+      "sourcePath": "art-source/homeworld-traversal-v236/originals/forbidden-reserve-archive.png",
+      "sourceGitBlobSha": "b31e943cf2bccbf759e1b9587d369a950f1d430a",
+      "bytes": 2277857,
+      "targetPathExists": false,
+      "targetBlobPaths": []
+    },
+    {
+      "sourcePath": "public/game/homeworld/traversal-v236/forbidden-reserve-archive.webp",
+      "sourceGitBlobSha": "606c92da13af0b7fec63d763a99b62d724990a53",
+      "bytes": 285268,
+      "targetPathExists": false,
+      "targetBlobPaths": []
+    },
+    {
+      "sourcePath": "art-source/homeworld-traversal-v236/originals/luminous-marshes-vista.png",
+      "sourceGitBlobSha": "c1970c9c94a9b45397c556958309d741f419f820",
+      "bytes": 1304451,
+      "targetPathExists": false,
+      "targetBlobPaths": []
+    },
+    {
+      "sourcePath": "public/game/homeworld/traversal-v236/luminous-marshes-vista.webp",
+      "sourceGitBlobSha": "c0c4a710fd29416767da557e42c23df39f481435",
+      "bytes": 178022,
+      "targetPathExists": false,
+      "targetBlobPaths": []
+    },
+    {
+      "sourcePath": "art-source/homeworld-traversal-v236/originals/luminous-marshes-cache.png",
+      "sourceGitBlobSha": "ac082d6e08af98d071f9206c8b16ca05cd4e62e6",
+      "bytes": 2861113,
+      "targetPathExists": false,
+      "targetBlobPaths": []
+    },
+    {
+      "sourcePath": "public/game/homeworld/traversal-v236/luminous-marshes-cache.webp",
+      "sourceGitBlobSha": "cee2672e7a59c64a468b7c480bbac77e6233d298",
+      "bytes": 238736,
+      "targetPathExists": false,
+      "targetBlobPaths": []
+    },
+    {
+      "sourcePath": "art-source/homeworld-traversal-v236/originals/luminous-marshes-archive.png",
+      "sourceGitBlobSha": "723805408332e34da1a1bbc9429c600f39ce4bbc",
+      "bytes": 1697624,
+      "targetPathExists": false,
+      "targetBlobPaths": []
+    },
+    {
+      "sourcePath": "public/game/homeworld/traversal-v236/luminous-marshes-archive.webp",
+      "sourceGitBlobSha": "9e2546eedf17b291704b520ea8b6fe3e926bde09",
+      "bytes": 177746,
+      "targetPathExists": false,
+      "targetBlobPaths": []
+    },
+    {
+      "sourcePath": "art-source/homeworld-traversal-v236/originals/pillar-jungle-vista.png",
+      "sourceGitBlobSha": "40a8bb5693088a16a569006317234a8a3176862b",
+      "bytes": 2335986,
+      "targetPathExists": false,
+      "targetBlobPaths": []
+    },
+    {
+      "sourcePath": "public/game/homeworld/traversal-v236/pillar-jungle-vista.webp",
+      "sourceGitBlobSha": "fbbd401030c2db4466939581b4e31149ea76836c",
+      "bytes": 325830,
+      "targetPathExists": false,
+      "targetBlobPaths": []
+    },
+    {
+      "sourcePath": "art-source/homeworld-traversal-v236/originals/pillar-jungle-cache.png",
+      "sourceGitBlobSha": "97a9b7115419764f36cdf08115fccea4a3e24392",
+      "bytes": 2996953,
+      "targetPathExists": false,
+      "targetBlobPaths": []
+    },
+    {
+      "sourcePath": "public/game/homeworld/traversal-v236/pillar-jungle-cache.webp",
+      "sourceGitBlobSha": "4333b2b5d2c391478b47163946b1f14d567b87ce",
+      "bytes": 244822,
+      "targetPathExists": false,
+      "targetBlobPaths": []
+    },
+    {
+      "sourcePath": "art-source/homeworld-traversal-v236/originals/pillar-jungle-archive.png",
+      "sourceGitBlobSha": "ec358f149c8ec8a35a527326742a884d52e68066",
+      "bytes": 2089009,
+      "targetPathExists": false,
+      "targetBlobPaths": []
+    },
+    {
+      "sourcePath": "public/game/homeworld/traversal-v236/pillar-jungle-archive.webp",
+      "sourceGitBlobSha": "68d6735d0482f3f248a0917ef59d614714f754ab",
+      "bytes": 256212,
+      "targetPathExists": false,
+      "targetBlobPaths": []
+    },
+    {
+      "sourcePath": "art-source/homeworld-traversal-v236/originals/glass-desert-vista.png",
+      "sourceGitBlobSha": "9a9b6690bd2f72493cecc6e61fbbfff58460507c",
+      "bytes": 2249208,
+      "targetPathExists": false,
+      "targetBlobPaths": []
+    },
+    {
+      "sourcePath": "public/game/homeworld/traversal-v236/glass-desert-vista.webp",
+      "sourceGitBlobSha": "3c3e109813bc3722195fed1a28fcc12ff81f16cc",
+      "bytes": 287070,
+      "targetPathExists": false,
+      "targetBlobPaths": []
+    },
+    {
+      "sourcePath": "art-source/homeworld-traversal-v236/originals/glass-desert-cache.png",
+      "sourceGitBlobSha": "c14b9d05bb0d313ca3bc5b9f8c33f115a59a66c8",
+      "bytes": 3353847,
+      "targetPathExists": false,
+      "targetBlobPaths": []
+    },
+    {
+      "sourcePath": "public/game/homeworld/traversal-v236/glass-desert-cache.webp",
+      "sourceGitBlobSha": "12bde12c022fae8ad7e666da6ae0c84270294da5",
+      "bytes": 290882,
+      "targetPathExists": false,
+      "targetBlobPaths": []
+    },
+    {
+      "sourcePath": "art-source/homeworld-traversal-v236/originals/glass-desert-archive.png",
+      "sourceGitBlobSha": "119326fe7dbdf5ec49873ba2180d25f1015fc56a",
+      "bytes": 1586082,
+      "targetPathExists": false,
+      "targetBlobPaths": []
+    },
+    {
+      "sourcePath": "public/game/homeworld/traversal-v236/glass-desert-archive.webp",
+      "sourceGitBlobSha": "b650313e752e20f85d8e2a3f62e59c0b72c8b205",
+      "bytes": 200250,
+      "targetPathExists": false,
+      "targetBlobPaths": []
+    },
+    {
+      "sourcePath": "art-source/homeworld-traversal-v236/originals/thermal-caves-vista.png",
+      "sourceGitBlobSha": "f9f06f3af5327a5946c3a8281c08f41dde7f23df",
+      "bytes": 1440852,
+      "targetPathExists": false,
+      "targetBlobPaths": []
+    },
+    {
+      "sourcePath": "public/game/homeworld/traversal-v236/thermal-caves-vista.webp",
+      "sourceGitBlobSha": "e5491189e9020200cf10c856cb97c98d4751736d",
+      "bytes": 187824,
+      "targetPathExists": false,
+      "targetBlobPaths": []
+    },
+    {
+      "sourcePath": "art-source/homeworld-traversal-v236/originals/thermal-caves-cache.png",
+      "sourceGitBlobSha": "4361ad1ce65e5aa43887420af693c052c62cd436",
+      "bytes": 2942956,
+      "targetPathExists": false,
+      "targetBlobPaths": []
+    },
+    {
+      "sourcePath": "public/game/homeworld/traversal-v236/thermal-caves-cache.webp",
+      "sourceGitBlobSha": "df173253e34d0f36975312698d04be460c2819b3",
+      "bytes": 238814,
+      "targetPathExists": false,
+      "targetBlobPaths": []
+    },
+    {
+      "sourcePath": "art-source/homeworld-traversal-v236/originals/thermal-caves-archive.png",
+      "sourceGitBlobSha": "0fcb452f4bcb0c4e7a06e8b014d7781ec22b3cfc",
+      "bytes": 2138557,
+      "targetPathExists": false,
+      "targetBlobPaths": []
+    },
+    {
+      "sourcePath": "public/game/homeworld/traversal-v236/thermal-caves-archive.webp",
+      "sourceGitBlobSha": "c2cccdaabdf2fcd939f25b4f884c7485284bf42a",
+      "bytes": 270414,
+      "targetPathExists": false,
+      "targetBlobPaths": []
+    },
+    {
+      "sourcePath": "art-source/homeworld-traversal-v236/originals/ash-marches-vista.png",
+      "sourceGitBlobSha": "0041e108662695db24af50ac80a2f480bb467869",
+      "bytes": 2011492,
+      "targetPathExists": false,
+      "targetBlobPaths": []
+    },
+    {
+      "sourcePath": "public/game/homeworld/traversal-v236/ash-marches-vista.webp",
+      "sourceGitBlobSha": "d0b1366e1d09881fe1a4ed0deb26c8991f875505",
+      "bytes": 271704,
+      "targetPathExists": false,
+      "targetBlobPaths": []
+    },
+    {
+      "sourcePath": "art-source/homeworld-traversal-v236/originals/ash-marches-cache.png",
+      "sourceGitBlobSha": "2ac7a6d8be5a7204af4b919ec36d592fbede879b",
+      "bytes": 3000188,
+      "targetPathExists": false,
+      "targetBlobPaths": []
+    },
+    {
+      "sourcePath": "public/game/homeworld/traversal-v236/ash-marches-cache.webp",
+      "sourceGitBlobSha": "d234853a516bdb7e4d773a4dbc4cd2789b636fe4",
+      "bytes": 235642,
+      "targetPathExists": false,
+      "targetBlobPaths": []
+    },
+    {
+      "sourcePath": "art-source/homeworld-traversal-v236/originals/ash-marches-archive.png",
+      "sourceGitBlobSha": "65665812ed464adc8ac9f34cc8a5a49f06bceb76",
+      "bytes": 1673246,
+      "targetPathExists": false,
+      "targetBlobPaths": []
+    },
+    {
+      "sourcePath": "public/game/homeworld/traversal-v236/ash-marches-archive.webp",
+      "sourceGitBlobSha": "3fd2abfeeee0265e5c8aec38becd89c02f8b4b30",
+      "bytes": 196634,
+      "targetPathExists": false,
+      "targetBlobPaths": []
+    },
+    {
+      "sourcePath": "art-source/homeworld-traversal-v236/originals/first-city-ruins-vista.png",
+      "sourceGitBlobSha": "bb4f97f72041c67ecd1faa67d7d8829f72ff2f0e",
+      "bytes": 2215297,
+      "targetPathExists": false,
+      "targetBlobPaths": []
+    },
+    {
+      "sourcePath": "public/game/homeworld/traversal-v236/first-city-ruins-vista.webp",
+      "sourceGitBlobSha": "e5b05961029031ff743c09614b5bcad057caae32",
+      "bytes": 282886,
+      "targetPathExists": false,
+      "targetBlobPaths": []
+    },
+    {
+      "sourcePath": "art-source/homeworld-traversal-v236/originals/first-city-ruins-cache.png",
+      "sourceGitBlobSha": "eb18041d0370bbb3bd660b278a648506555281f1",
+      "bytes": 3032413,
+      "targetPathExists": false,
+      "targetBlobPaths": []
+    },
+    {
+      "sourcePath": "public/game/homeworld/traversal-v236/first-city-ruins-cache.webp",
+      "sourceGitBlobSha": "f89ee2441e899df75feaa645afcadb1176296974",
+      "bytes": 249432,
+      "targetPathExists": false,
+      "targetBlobPaths": []
+    },
+    {
+      "sourcePath": "art-source/homeworld-traversal-v236/originals/first-city-ruins-archive.png",
+      "sourceGitBlobSha": "f3fd815f835ce9c43b3593aef3a0d72cd5da0c83",
+      "bytes": 2481716,
+      "targetPathExists": false,
+      "targetBlobPaths": []
+    },
+    {
+      "sourcePath": "public/game/homeworld/traversal-v236/first-city-ruins-archive.webp",
+      "sourceGitBlobSha": "397a64c68cb8a960a60b3f7d8dc2b64c668b0a74",
+      "bytes": 243942,
+      "targetPathExists": false,
+      "targetBlobPaths": []
+    }
+  ]
+}

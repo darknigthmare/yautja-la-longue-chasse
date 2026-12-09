@@ -1,0 +1,261 @@
+{
+  "schemaVersion": 1,
+  "playableMountedRig": false,
+  "parts": [
+    {
+      "id": "series02-rhino-rider-mounted-study",
+      "variantId": "series02-rhino-rider",
+      "role": "mounted-study",
+      "kind": "complete-study",
+      "name": "Cavalier sur rhinocéros — vue complète",
+      "src": "/assets/user-variants/series02-rhino-rider/mount-parts/mounted-study.png",
+      "width": 555,
+      "height": 882,
+      "pivot": {
+        "x": 280,
+        "y": 880
+      },
+      "pivotKind": "ground-contact",
+      "artStatus": "generated-unvalidated",
+      "fidelityNote": "Corps massif gris, longue corne et bardage blanc repris de la référence. Le côté opposé et les volumes cachés sont reconstruits ; la validation artistique 1:1 reste ouverte."
+    },
+    {
+      "id": "series02-rhino-rider-mount-without-rider",
+      "variantId": "series02-rhino-rider",
+      "role": "mount-without-rider",
+      "kind": "body",
+      "name": "Rhinocéros sans cavalier ni bardage",
+      "src": "/assets/user-variants/series02-rhino-rider/mount-parts/mount-without-rider.png",
+      "width": 502,
+      "height": 621,
+      "pivot": {
+        "x": 247,
+        "y": 619
+      },
+      "pivotKind": "ground-contact",
+      "artStatus": "generated-unvalidated",
+      "fidelityNote": "Corps massif gris, longue corne et bardage blanc repris de la référence. Le côté opposé et les volumes cachés sont reconstruits ; la validation artistique 1:1 reste ouverte."
+    },
+    {
+      "id": "series02-rhino-rider-forehead-barding",
+      "variantId": "series02-rhino-rider",
+      "role": "forehead-barding",
+      "kind": "equipment",
+      "name": "Bardage de tête blanc",
+      "src": "/assets/user-variants/series02-rhino-rider/mount-parts/forehead-barding.png",
+      "width": 233,
+      "height": 223,
+      "pivot": {
+        "x": 180,
+        "y": 156
+      },
+      "pivotKind": "attachment-study",
+      "artStatus": "generated-unvalidated",
+      "fidelityNote": "Les oreilles, le museau et la peau visible dans l’ouverture de la corne ont été retirés par détourage. Leurs zones occultées restent transparentes ; aucune armure cachée n’a été inventée. La validation artistique 1:1 reste ouverte."
+    },
+    {
+      "id": "series02-rhino-rider-flank-barding-back",
+      "variantId": "series02-rhino-rider",
+      "role": "flank-barding-back",
+      "kind": "equipment",
+      "name": "Bardage de flanc arrière blanc",
+      "src": "/assets/user-variants/series02-rhino-rider/mount-parts/flank-barding-back.png",
+      "width": 178,
+      "height": 215,
+      "pivot": {
+        "x": 90,
+        "y": 28
+      },
+      "pivotKind": "attachment-study",
+      "artStatus": "generated-unvalidated",
+      "fidelityNote": "Corps massif gris, longue corne et bardage blanc repris de la référence. Le côté opposé et les volumes cachés sont reconstruits ; la validation artistique 1:1 reste ouverte."
+    },
+    {
+      "id": "series02-rhino-rider-flank-barding-front",
+      "variantId": "series02-rhino-rider",
+      "role": "flank-barding-front",
+      "kind": "equipment",
+      "name": "Bardage de flanc avant blanc",
+      "src": "/assets/user-variants/series02-rhino-rider/mount-parts/flank-barding-front.png",
+      "width": 146,
+      "height": 202,
+      "pivot": {
+        "x": 53,
+        "y": 20
+      },
+      "pivotKind": "attachment-study",
+      "artStatus": "generated-unvalidated",
+      "fidelityNote": "Corps massif gris, longue corne et bardage blanc repris de la référence. Le côté opposé et les volumes cachés sont reconstruits ; la validation artistique 1:1 reste ouverte."
+    },
+    {
+      "id": "series02-rhino-rider-saddle",
+      "variantId": "series02-rhino-rider",
+      "role": "saddle",
+      "kind": "equipment",
+      "name": "Selle du rhinocéros",
+      "src": "/assets/user-variants/series02-rhino-rider/mount-parts/saddle.png",
+      "width": 312,
+      "height": 249,
+      "pivot": {
+        "x": 164,
+        "y": 55
+      },
+      "pivotKind": "attachment-study",
+      "artStatus": "generated-unvalidated",
+      "fidelityNote": "Corps massif gris, longue corne et bardage blanc repris de la référence. Le côté opposé et les volumes cachés sont reconstruits ; la validation artistique 1:1 reste ouverte."
+    },
+    {
+      "id": "series02-rhino-rider-harness",
+      "variantId": "series02-rhino-rider",
+      "role": "harness",
+      "kind": "equipment",
+      "name": "Harnais et rênes du rhinocéros",
+      "src": "/assets/user-variants/series02-rhino-rider/mount-parts/harness.png",
+      "width": 340,
+      "height": 256,
+      "pivot": {
+        "x": 216,
+        "y": 157
+      },
+      "pivotKind": "attachment-study",
+      "artStatus": "generated-unvalidated",
+      "fidelityNote": "Corps massif gris, longue corne et bardage blanc repris de la référence. Le côté opposé et les volumes cachés sont reconstruits ; la validation artistique 1:1 reste ouverte."
+    },
+    {
+      "id": "series02-biomech-rider-mounted-study",
+      "variantId": "series02-biomech-rider",
+      "role": "mounted-study",
+      "kind": "complete-study",
+      "name": "Cavalier sur monture biomécanique — vue complète",
+      "src": "/assets/user-variants/series02-biomech-rider/mount-parts/mounted-study.png",
+      "width": 584,
+      "height": 991,
+      "pivot": {
+        "x": 291,
+        "y": 987
+      },
+      "pivotKind": "ground-contact",
+      "artStatus": "generated-unvalidated",
+      "fidelityNote": "Tête allongée, long cou, peau biomécanique et bardage bronze repris de la sculpture. Les revers et la sellerie cachée sont interprétés ; les silhouettes de la planche ne fournissent aucune animation."
+    },
+    {
+      "id": "series02-biomech-rider-mount-without-rider",
+      "variantId": "series02-biomech-rider",
+      "role": "mount-without-rider",
+      "kind": "body",
+      "name": "Monture biomécanique sans cavalier ni bardage",
+      "src": "/assets/user-variants/series02-biomech-rider/mount-parts/mount-without-rider.png",
+      "width": 496,
+      "height": 850,
+      "pivot": {
+        "x": 255,
+        "y": 848
+      },
+      "pivotKind": "ground-contact",
+      "artStatus": "generated-unvalidated",
+      "fidelityNote": "Tête allongée, long cou, peau biomécanique et bardage bronze repris de la sculpture. Les revers et la sellerie cachée sont interprétés ; les silhouettes de la planche ne fournissent aucune animation."
+    },
+    {
+      "id": "series02-biomech-rider-muzzle-barding",
+      "variantId": "series02-biomech-rider",
+      "role": "muzzle-barding",
+      "kind": "equipment",
+      "name": "Bardage de museau bronze",
+      "src": "/assets/user-variants/series02-biomech-rider/mount-parts/muzzle-barding.png",
+      "width": 195,
+      "height": 81,
+      "pivot": {
+        "x": 95,
+        "y": 19
+      },
+      "pivotKind": "attachment-study",
+      "artStatus": "generated-unvalidated",
+      "fidelityNote": "Tête allongée, long cou, peau biomécanique et bardage bronze repris de la sculpture. Les revers et la sellerie cachée sont interprétés ; les silhouettes de la planche ne fournissent aucune animation."
+    },
+    {
+      "id": "series02-biomech-rider-chest-barding-back",
+      "variantId": "series02-biomech-rider",
+      "role": "chest-barding-back",
+      "kind": "equipment",
+      "name": "Bardage pectoral arrière bronze",
+      "src": "/assets/user-variants/series02-biomech-rider/mount-parts/chest-barding-back.png",
+      "width": 175,
+      "height": 213,
+      "pivot": {
+        "x": 43,
+        "y": 35
+      },
+      "pivotKind": "attachment-study",
+      "artStatus": "generated-unvalidated",
+      "fidelityNote": "Tête allongée, long cou, peau biomécanique et bardage bronze repris de la sculpture. Les revers et la sellerie cachée sont interprétés ; les silhouettes de la planche ne fournissent aucune animation."
+    },
+    {
+      "id": "series02-biomech-rider-chest-barding-front",
+      "variantId": "series02-biomech-rider",
+      "role": "chest-barding-front",
+      "kind": "equipment",
+      "name": "Bardage pectoral avant bronze",
+      "src": "/assets/user-variants/series02-biomech-rider/mount-parts/chest-barding-front.png",
+      "width": 172,
+      "height": 207,
+      "pivot": {
+        "x": 129,
+        "y": 36
+      },
+      "pivotKind": "attachment-study",
+      "artStatus": "generated-unvalidated",
+      "fidelityNote": "Tête allongée, long cou, peau biomécanique et bardage bronze repris de la sculpture. Les revers et la sellerie cachée sont interprétés ; les silhouettes de la planche ne fournissent aucune animation."
+    },
+    {
+      "id": "series02-biomech-rider-flank-barding",
+      "variantId": "series02-biomech-rider",
+      "role": "flank-barding",
+      "kind": "equipment",
+      "name": "Bardage de flanc bronze clouté",
+      "src": "/assets/user-variants/series02-biomech-rider/mount-parts/flank-barding.png",
+      "width": 168,
+      "height": 269,
+      "pivot": {
+        "x": 110,
+        "y": 22
+      },
+      "pivotKind": "attachment-study",
+      "artStatus": "generated-unvalidated",
+      "fidelityNote": "Tête allongée, long cou, peau biomécanique et bardage bronze repris de la sculpture. Les revers et la sellerie cachée sont interprétés ; les silhouettes de la planche ne fournissent aucune animation."
+    },
+    {
+      "id": "series02-biomech-rider-saddle",
+      "variantId": "series02-biomech-rider",
+      "role": "saddle",
+      "kind": "equipment",
+      "name": "Selle de la monture biomécanique",
+      "src": "/assets/user-variants/series02-biomech-rider/mount-parts/saddle.png",
+      "width": 274,
+      "height": 281,
+      "pivot": {
+        "x": 141,
+        "y": 65
+      },
+      "pivotKind": "attachment-study",
+      "artStatus": "generated-unvalidated",
+      "fidelityNote": "Tête allongée, long cou, peau biomécanique et bardage bronze repris de la sculpture. Les revers et la sellerie cachée sont interprétés ; les silhouettes de la planche ne fournissent aucune animation."
+    },
+    {
+      "id": "series02-biomech-rider-harness",
+      "variantId": "series02-biomech-rider",
+      "role": "harness",
+      "kind": "equipment",
+      "name": "Harnais et rênes biomécaniques",
+      "src": "/assets/user-variants/series02-biomech-rider/mount-parts/harness.png",
+      "width": 398,
+      "height": 267,
+      "pivot": {
+        "x": 170,
+        "y": 127
+      },
+      "pivotKind": "attachment-study",
+      "artStatus": "generated-unvalidated",
+      "fidelityNote": "Tête allongée, long cou, peau biomécanique et bardage bronze repris de la sculpture. Les revers et la sellerie cachée sont interprétés ; les silhouettes de la planche ne fournissent aucune animation."
+    }
+  ]
+}
