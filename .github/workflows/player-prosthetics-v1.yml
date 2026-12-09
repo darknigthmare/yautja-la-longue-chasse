@@ -11,6 +11,7 @@ on:
       - 'scripts/helpers/player-prosthetics-*.mjs'
       - 'scripts/lib/read-public-asset-v252.mjs'
       - 'tests/player-prosthetics*.test.mjs'
+      - 'tests/campaign-checkpoint-navigation-v1.test.mjs'
       - 'content/the-pit/les-masques-brises/*.json'
       - 'public/game/homeworld/v74/**'
       - 'public/game/ship-interior/**'
@@ -28,6 +29,7 @@ on:
       - 'scripts/helpers/player-prosthetics-*.mjs'
       - 'scripts/lib/read-public-asset-v252.mjs'
       - 'tests/player-prosthetics*.test.mjs'
+      - 'tests/campaign-checkpoint-navigation-v1.test.mjs'
       - 'content/the-pit/les-masques-brises/*.json'
       - 'public/game/homeworld/v74/**'
       - 'public/game/ship-interior/**'
@@ -110,6 +112,7 @@ jobs:
             /scripts/lib/read-public-asset-v252.mjs
             /tests/player-prosthetics-v1.test.mjs
             /tests/player-prosthetics-browser-reload-v1.test.mjs
+            /tests/campaign-checkpoint-navigation-v1.test.mjs
             /content/the-pit/les-masques-brises/art-index.v1.json
             /content/the-pit/les-masques-brises/poses.v209.json
             /public/game/assets/v14/hunter-kit/manifest.json
@@ -137,6 +140,7 @@ jobs:
               'scripts/helpers/player-prosthetics-clan-browser-v1.mjs',
               'tests/player-prosthetics-v1.test.mjs',
               'tests/player-prosthetics-browser-reload-v1.test.mjs',
+              'tests/campaign-checkpoint-navigation-v1.test.mjs',
               'scripts/lib/read-public-asset-v252.mjs', 'desktop/LocalLink.tsx']
           record['recipeInputSha256'] = {name: hashlib.sha256(Path(name).read_bytes()).hexdigest() for name in sources}
           file.write_text(json.dumps(record, indent=2) + '\n')
@@ -158,6 +162,7 @@ jobs:
           set -o pipefail
           node --experimental-strip-types --test --test-concurrency=1 \
             tests/player-prosthetics-v1.test.mjs tests/player-prosthetics-browser-reload-v1.test.mjs \
+            tests/campaign-checkpoint-navigation-v1.test.mjs \
             2>&1 | tee "$YAUTJA_PROSTHETICS_QA_OUTPUT/medical-transaction-tests.log"
 
       - name: Install and select Playwright's pinned Chromium

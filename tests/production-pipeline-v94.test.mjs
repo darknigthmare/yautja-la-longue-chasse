@@ -24,7 +24,7 @@ test('only the Next stage receives the default module-task limit and the parent 
  for(const [index,step] of productionBuildStepsV94(root,nextCli).entries()){
   const call=calls[index];
   assert.equal(call.command,step.command);assert.deepEqual(call.args,step.args);
-  assert.deepEqual(call.options.env,step.id==='next'?{...before,NEXT_WEBPACK_PARALLELISM:'2',UV_THREADPOOL_SIZE:'1'}:before);
+  assert.deepEqual(call.options.env,step.id==='next'?{...before,NEXT_WEBPACK_PARALLELISM:'2',UV_THREADPOOL_SIZE:'1',RAYON_NUM_THREADS:'1'}:before);
   if(step.id==='next')assert.notEqual(call.options.env,env);
   else assert.equal(call.options.env,env);
  }
@@ -38,7 +38,7 @@ test('only Next receives a conditional 4 GiB old-space cap when its actual probe
  assert.equal(result.ok,true);assert.equal(calls.length,8);assert.equal(probes.length,2);
  for(const [index,step] of productionBuildStepsV94(root,nextCli).entries()){
   assert.equal(calls[index].command,step.command);assert.deepEqual(calls[index].args,step.args);
-  if(step.id==='next')assert.deepEqual(calls[index].options.env,{...env,NEXT_WEBPACK_PARALLELISM:'2',UV_THREADPOOL_SIZE:'1',NODE_OPTIONS:'--trace-warnings --max-old-space-size=4096'});
+  if(step.id==='next')assert.deepEqual(calls[index].options.env,{...env,NEXT_WEBPACK_PARALLELISM:'2',UV_THREADPOOL_SIZE:'1',RAYON_NUM_THREADS:'1',NODE_OPTIONS:'--trace-warnings --max-old-space-size=4096'});
   else assert.equal(calls[index].options.env,env);
  }
  assert.equal(env.NODE_OPTIONS,'--trace-warnings');assert.equal(Object.hasOwn(env,'NEXT_WEBPACK_PARALLELISM'),false);
@@ -179,6 +179,19 @@ test('native minification concurrency is bounded without changing earlier or lat
   assert.doesNotMatch(logs.join('\n'),/private-invalid-value/);
  }
 });
+test('Rayon is bounded independently of libuv and does not change any other production stage',()=>{
+ for(const [configured,expected] of [[undefined,'1'],['1','1'],['2','2'],['4','1'],['0','1'],['-1','1'],['1.5','1'],['','1'],['private-invalid-value','1']]){
+  const env=Object.freeze({UV_THREADPOOL_SIZE:'2',...(configured===undefined?{}:{RAYON_NUM_THREADS:configured})}),calls=[],logs=[];
+  const result=runProductionBuildV94({root,nextCli,env,log:line=>logs.push(line),
+   spawn:(_command,_args,options)=>{calls.push(options);return {status:0};}});
+  assert.equal(result.ok,true);assert.equal(calls.length,8);
+  assert.equal(calls[4].env.RAYON_NUM_THREADS,expected);assert.equal(calls[4].env.UV_THREADPOOL_SIZE,'2');
+  assert.ok(calls.filter((_,index)=>index!==4).every(call=>call.env===env));
+  assert.equal(env.RAYON_NUM_THREADS,configured);
+  assert.match(logs.join('\n'),new RegExp(`Threads Rayon SWC/Tailwind : ${expected} \\(`));
+  assert.doesNotMatch(logs.join('\n'),/private-invalid-value/);
+ }
+});
 for(let failed=0;failed<8;failed++)test(`production is fail-fast at stage ${failed+1}`,()=>{
  let calls=0;const result=runProductionBuildV94({root,nextCli,log:()=>{},spawn:()=>({status:calls++===failed?7:0})});
  assert.equal(result.ok,false);assert.equal(result.exitCode,7);assert.equal(calls,failed+1);
@@ -227,7 +240,7 @@ test('the real pipeline probes and Next worker agree after replacing external me
   const preloadFile=join(dir,'preload with "quotes" and \\slash.cjs');
   const workerClass=createRequire(import.meta.url).resolve('next/dist/lib/worker.js');
   writeFileSync(preloadFile,"globalThis.YAUTJA_MEMORY_PRELOAD_V94='native-preload';\n");
-  writeFileSync(workerFile,"exports.memory=()=>({nodeVersion:process.version,heapLimitMiB:require('node:v8').getHeapStatistics().heap_size_limit/1048576,preload:globalThis.YAUTJA_MEMORY_PRELOAD_V94,nativePool:process.env.UV_THREADPOOL_SIZE});\n");
+  writeFileSync(workerFile,"exports.memory=()=>({nodeVersion:process.version,heapLimitMiB:require('node:v8').getHeapStatistics().heap_size_limit/1048576,preload:globalThis.YAUTJA_MEMORY_PRELOAD_V94,nativePool:process.env.UV_THREADPOOL_SIZE,rayonPool:process.env.RAYON_NUM_THREADS});\n");
   writeFileSync(entryFile,`const {Worker}=require(${JSON.stringify(workerClass)});(async()=>{const worker=new Worker(${JSON.stringify(workerFile)},{exposedMethods:['memory'],isolatedMemory:false,numWorkers:1,maxRetries:0,debuggerPortOffset:-1});try{console.log(JSON.stringify(await worker.memory()));}finally{await worker.end();}})().catch(error=>{console.error(error);process.exitCode=1;});\n`);
   const preloadOptions=`--trace-warnings --require ${JSON.stringify(preloadFile)}`;
   for(const fixture of [
@@ -259,7 +272,7 @@ test('the real pipeline probes and Next worker agree after replacing external me
    if(fixture.name==='native default'&&probes[0].heapLimitMiB<=4096)assert.equal(probes.length,1);
    assert.equal(observed.heapLimitMiB,(reduced?probes[1]:probes[0]).heapLimitMiB);
    assert.equal(observed.nodeVersion,process.version);assert.equal(observed.preload,'native-preload');
-   assert.equal(observed.nativePool,'1');
+   assert.equal(observed.nativePool,'1');assert.equal(observed.rayonPool,'1');
    const selectedMemory=reduced?'--max-old-space-size=4096':fixture.selectedMemory;
    assert.equal(calls[4].options.env.NODE_OPTIONS,selectedMemory?`${retained} ${selectedMemory}`:env.NODE_OPTIONS);
    assert.deepEqual(calls[4].args,[nextCli,'build','--webpack']);

@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {fixtureGlobalCssV94} from './lib/fixture-global-css-v94.mjs';
 import {once} from 'node:events';
 import {createServer} from 'node:http';
 import {mkdir, readFile, writeFile} from 'node:fs/promises';
@@ -52,7 +53,7 @@ const app = await build({external:['/game/*'],
 });
 const scripts = app.outputFiles.find(file => file.path.endsWith('.js')).contents;
 const modules = app.outputFiles.find(file => file.path.endsWith('.css')).text;
-const globals = (await readFile('app/globals.css', 'utf8')).replace('@import "tailwindcss";', '');
+const globals = fixtureGlobalCssV94(await readFile('app/globals.css', 'utf8'));
 const publicDir = resolve('public');
 const contentTypes = {'.png': 'image/png', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.wav': 'audio/wav'};
 const server = createServer(async (request, response) => {

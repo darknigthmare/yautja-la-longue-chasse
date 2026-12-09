@@ -67,6 +67,13 @@ function nextNativePoolV94(configured) {
   return {value:explicit?configured:'1',policy:explicit?'explicit-bounded-native-tasks':configured===undefined?'default-one-native-task':'invalid-native-limit-replaced'};
 }
 
+function nextRayonPoolV94(configured) {
+  // UV_THREADPOOL_SIZE bounds libuv jobs, not the Rust workers inside SWC and
+  // Tailwind Oxide. Bound their independent Rayon pool before Next loads them.
+  const explicit=/^[12]$/.test(configured??'');
+  return {value:explicit?configured:'1',policy:explicit?'explicit-bounded-rayon-threads':configured===undefined?'default-one-rayon-thread':'invalid-rayon-limit-replaced'};
+}
+
 /** A short Node process reports limits only; it allocates no test workload,
  * runs no compiler and enables neither GC tracing nor heap snapshots. */
 export function probeProductionMemoryV94(env,execArgv=[],spawn=spawnSync) {
@@ -163,10 +170,12 @@ export function runProductionBuildV94({root=projectRoot,nextCli,spawn=spawnSync,
     if(step.id==='next') {
       const parallelism=nextParallelismV94(env.NEXT_WEBPACK_PARALLELISM);
       const nativePool=nextNativePoolV94(env.UV_THREADPOOL_SIZE);
-      const memory=nextMemoryV94({...env,NEXT_WEBPACK_PARALLELISM:parallelism.value,UV_THREADPOOL_SIZE:nativePool.value},execArgv,probeMemory);
+      const rayonPool=nextRayonPoolV94(env.RAYON_NUM_THREADS);
+      const memory=nextMemoryV94({...env,NEXT_WEBPACK_PARALLELISM:parallelism.value,UV_THREADPOOL_SIZE:nativePool.value,RAYON_NUM_THREADS:rayonPool.value},execArgv,probeMemory);
       stepEnv=memory.env;stepArgs=[...memory.execArgv,...step.args];
       log(`[production] Parallélisme des modules Webpack : ${stepEnv.NEXT_WEBPACK_PARALLELISM} (${parallelism.policy})`);
       log(`[production] Pool natif Node/SWC : ${stepEnv.UV_THREADPOOL_SIZE} (${nativePool.policy})`);
+      log(`[production] Threads Rayon SWC/Tailwind : ${stepEnv.RAYON_NUM_THREADS} (${rayonPool.policy})`);
       log(`[production] Configuration mémoire Next : ${JSON.stringify(memory.diagnostic)}`);
       if(memory.refused) {
         log('[production] Impossible de confirmer le budget mémoire transmis au Worker Next.');

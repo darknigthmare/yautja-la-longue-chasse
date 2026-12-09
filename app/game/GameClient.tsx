@@ -1253,7 +1253,8 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
   const arrivalMountedRunRef = useRef<string | null>(null);
   const menuModeStartedRefV81 = useRef(false);
   const [campaignCatalog, setCampaignCatalog] = useState<CampaignSlotCatalog | null>(null);
-  const [campaignSaveBusy, setCampaignSaveBusy] = useState(false);
+  const [campaignCheckpointKind, setCampaignCheckpointKind] = useState<"auto" | "manual" | null>(null);
+  const campaignSaveBusy = campaignCheckpointKind !== null;
   const [campaignSaveMessage, setCampaignSaveMessage] = useState<string | null>(null);
   const campaignOperationRef = useRef(false);
   const [huntMusicContext, setHuntMusicContext] = useState<GameMusicContext | null>("exploration");
@@ -6987,7 +6988,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     if (!slot || slot.status !== "ready" || slot.ownerCreatedAt !== saveRef.current.createdAt) {
       setCampaignSaveMessage("Cette session ne possède plus la partie. Aucune sauvegarde créée."); return false;
     }
-    campaignOperationRef.current = true; setCampaignSaveBusy(true);
+    campaignOperationRef.current = true; setCampaignCheckpointKind(kind);
     try {
       const result = await saveCampaignCheckpoint(entry.slotId, { kind, index, expectedRevision: expectedRevision ?? slot.revision, location: campaignLocation, menuSceneKey: campaignMenuSceneKey });
       if (!sessionAliveRef.current) return false;
@@ -6996,7 +6997,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     } catch (error) {
       if (sessionAliveRef.current) setCampaignSaveMessage(error instanceof Error ? error.message : "Sauvegarde non confirmée. Aucun changement de partie effectué.");
       return false;
-    } finally { campaignOperationRef.current = false; if (sessionAliveRef.current) setCampaignSaveBusy(false); }
+    } finally { campaignOperationRef.current = false; if (sessionAliveRef.current) setCampaignCheckpointKind(null); }
   }, [archiveTransferBusy, campaignCatalog, campaignLocation, campaignMenuSceneKey, entry.slotId, hydrated, pendingHuntResult, saveFailure, screen, badlandsNativePlayingV1]);
   const latestCampaignCheckpointRef = useRef(saveManagedCheckpoint);
   useEffect(() => { latestCampaignCheckpointRef.current = saveManagedCheckpoint; }, [saveManagedCheckpoint]);
@@ -8255,8 +8256,13 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
                 selectedDestination={selectedMission?.planetName}
                 companions={{ save, selectedShipId, ownedShipIds: loadShipProgression(save).unlockedShipIds, onAction: commitCompanionResidence }}
               preflightV88={{ evaluation: shipPreparationEvaluationV88, onInspect: onInspectShipPreparationV88 }}
-                suspended={shipStationOpen || settingsOpen || trophyWorkshop !== null || personalLegacyOverlayR2 ||
-                  archiveTransferBusy || !!archiveRecoveryIssue || campaignSaveBusy || !gameFocusedV89}
+                suspended={
+                  // A background checkpoint keeps its transaction lock without
+                  // invoking stop() and discarding the local walking itinerary.
+                  // Medical writes still use campaignSaveBusy; manual saves and
+                  // every actual overlay, transfer or focus loss remain blocking.
+                  shipStationOpen || settingsOpen || trophyWorkshop !== null || personalLegacyOverlayR2 ||
+                  archiveTransferBusy || !!archiveRecoveryIssue || campaignCheckpointKind === "manual" || !gameFocusedV89}
                 showShortcuts={quickAccessOpen}
                 highContrast={save.settings.highContrastVision}
                 controlBindings={save.settings.controlBindings}

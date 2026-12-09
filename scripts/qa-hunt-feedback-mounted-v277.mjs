@@ -1,6 +1,7 @@
 /** Real mounted HuntCanvas input/rAF. Admission/damage only are seeded in the
  * fixture; no exported stepGame/updateRites or direct simulation commands. */
 import assert from 'node:assert/strict';
+import {fixtureGlobalCssV94} from './lib/fixture-global-css-v94.mjs';
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { createServer } from 'node:http';
@@ -57,7 +58,7 @@ try {
         if (!args.path.startsWith(root + sep) || args.path.includes('/node_modules/')) return;
         const bytes = readFileSync(args.path); sources[relative(root, args.path)] = hash(bytes);
         let contents = bytes.toString(); const extension = extname(args.path).slice(1);
-        if (args.path === resolve(root, 'app/globals.css')) contents = contents.replace('@import "tailwindcss";', '');
+        if (args.path === resolve(root, 'app/globals.css')) contents = fixtureGlobalCssV94(contents);
         if (args.path === resolve(root, 'app/game/HuntCanvas.tsx')) {
           const marker = '    const fixedStep = 1 / 60;';
           assert.equal(contents.split(marker).length, 2, 'one native lifecycle observation point');
