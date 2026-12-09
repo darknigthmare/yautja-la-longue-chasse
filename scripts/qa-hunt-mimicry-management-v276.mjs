@@ -9,8 +9,10 @@ import { mkdtemp, mkdir, readFile, realpath, writeFile } from "node:fs/promises"
 import { dirname, extname, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { tmpdir } from "node:os";
-import { build } from "esbuild";
+import { build, stop } from "esbuild";
 import { chromium } from "playwright-core";
+import postcss from "postcss";
+import postcssConfig from "../postcss.config.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const output = process.env.QA_MIMICRY_V276_OUT ? resolve(process.env.QA_MIMICRY_V276_OUT)
@@ -22,36 +24,54 @@ const clientSource = await readFile(resolve(root, "app/game/GameClient.tsx"), "u
 const writerSource = nativeMimicryWriterModuleV276(clientSource);
 sourceHashes["app/game/GameClient.tsx"] = createHash("sha256").update(clientSource).digest("hex");
 const report = { scope: "Mounted production HuntCanvas/provider, verbatim GameClient writer and native save API, native input/death/retry/device actions, real GameAudio and existing sprites. Controlled clear-ground encounter, authored test checkpoint and one admitted wall; not full GameClient navigation or film-fidelity certification.",
-  styles: "Native CSS; build-only Tailwind import omitted in this esbuild fixture.", audioServices: "context-only; native campaign writer callback and native save API", sourceHashes, output, checks, errors, passed: false };
+  styles: "Native globals.css processed through the repository postcss.config.mjs, including its Tailwind imports and source declarations; native CSS modules.", audioServices: "context-only; native campaign writer callback and native save API", sourceHashes, output, checks, errors, passed: false };
 let browser, server, page, failure;
 try {
+  const cssPlugins = await Promise.all(Object.entries(postcssConfig.plugins)
+    .filter(([, options]) => options !== false)
+    .map(async ([name, options]) => {
+      const { default: plugin } = await import(name);
+      return plugin(name === "@tailwindcss/postcss" ? { ...options, base: root } : options);
+    }));
   const bundle = await build({ absWorkingDir: root, entryPoints: ["tests/browser/hunt-mimicry-management-v276.fixture.jsx"],
     bundle: true, write: false, platform: "browser", format: "esm", jsx: "automatic", target: "es2022",
     external: ["/game/*", "/assets/*"], outfile: "/tmp/mimicry-native-v276/fixture.js", logLevel: "silent",
     plugins: [{ name: "native-mimicry-writer", setup(builder) {
       builder.onResolve({ filter: /^qa-native-mimicry-writer-v276$/ }, () => ({ path: "writer", namespace: "qa-writer" }));
       builder.onLoad({ filter: /.*/, namespace: "qa-writer" }, () => ({ contents: writerSource, loader: "ts", resolveDir: resolve(root, "app/game") }));
+    } }, { name: "native-global-css", setup(builder) {
+      builder.onLoad({ filter: /[/\\]app[/\\]globals\.css$/ }, async args => {
+        const source = await readFile(args.path, "utf8");
+        sourceHashes["app/globals.css"] = createHash("sha256").update(source).digest("hex");
+        const result = await postcss(cssPlugins).process(source, { from: args.path });
+        return { contents: result.css, loader: "css", resolveDir: dirname(args.path) };
+      });
     } }, { name: "native-mimicry-observation", setup(builder) {
       builder.onLoad({ filter: /\.(tsx?|jsx?|json|css)$/ }, args => {
         if (!args.path.startsWith(root + sep) || args.path.includes("/node_modules/")) return;
         let contents = readFileSync(args.path, "utf8"); const extension = extname(args.path).slice(1);
         if (/mimicry|Mimicry|huntDeviceRecoveryV276|HuntCanvas/.test(args.path)) sourceHashes[args.path.slice(root.length + 1)] = createHash("sha256").update(contents).digest("hex");
-        if (args.path === resolve(root, "app/globals.css")) contents = contents.replace('@import "tailwindcss";', "");
         if (args.path === resolve(root, "app/game/HuntCanvas.tsx")) {
           const marker = "    const fixedStep = 1 / 60;";
           assert.equal(contents.split(marker).length, 2, "unique native lifecycle hook");
           contents = contents.replace(marker, "    window.__onMimicryNativeV276?.({get game(){return game;},input,get assetsReady(){return assetsLoaded;},refresh(){setUi(snapshot(game,mission));}});\n" + marker);
           contents += "\nexport const qaMimicryNativeV276 = { captureCheckpoint, serializeActiveHuntCheckpoint, hurtPlayer };\n";
         }
-        return { contents, loader: extension === "css" ? args.path.endsWith(".module.css") ? "local-css" : "css" : extension };
+        return { contents, resolveDir: dirname(args.path), loader: extension === "css" ? args.path.endsWith(".module.css") ? "local-css" : "css" : extension };
       });
     } }, { name: "case-sensitive-biomask-modules", setup(builder) {
       builder.onResolve({ filter: /\/[bB]iomaskEditions$/ }, args => ({ path: resolve(args.resolveDir,
         args.path + (args.path.endsWith("/BiomaskEditions") ? ".tsx" : ".ts")) }));
     } }],
   });
+  stop();
   const js = bundle.outputFiles.find(file => file.path.endsWith(".js")).contents;
   const css = bundle.outputFiles.find(file => file.path.endsWith(".css"))?.contents ?? "";
+  if (process.argv.includes("--check")) {
+    console.log(JSON.stringify({ compiled: true, browserExecuted: false,
+      javascriptBytes: js.length, cssBytes: css.length, styles: report.styles, sourceHashes }, null, 2));
+    process.exit(0);
+  }
   const publicRoot = await realpath(resolve(root, "public"));
   const types = { ".png": "image/png", ".webp": "image/webp", ".svg": "image/svg+xml", ".jpg": "image/jpeg", ".json": "application/json", ".mp3": "audio/mpeg", ".wav": "audio/wav" };
   const html = '<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{margin:0;background:#09110f;color:#e5efde;font:14px system-ui}canvas{max-width:100%;height:auto}</style><link rel="stylesheet" href="/fixture.css"><div id="root"></div><script type="module" src="/fixture.js"></script></html>';
@@ -242,6 +262,7 @@ try {
   failure = error; report.failure = String(error);
   if (page) await page.screenshot({ path: resolve(output, "failure.png") }).catch(() => {});
 } finally {
+  stop();
   if (page) report.state = await page.evaluate(() => window.huntMimicryManagementV276?.state()).catch(() => null);
   report.assets = { served: [...served], missing: [...missing], nativeAssetsComplete: missing.size === 0,
     visualFidelityVerified: false };

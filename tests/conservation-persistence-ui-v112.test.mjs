@@ -9,6 +9,7 @@ import ts from "typescript";
 import {build} from "esbuild";
 import {Linter} from "eslint";
 const compiled=await build({stdin:{contents:`export * from "./app/game/save";export * from "./app/game/systems/harvestInventoryV112";export {huntCargoWasExtractedV1} from "./app/game/systems/huntRetreatV1";
+export * from "./app/game/systems/mimicrySaveReferencesV276";
 export {confirmedMainlineYearV1} from "./app/game/systems/galacticChronologyV1";
 export {historicalDepartureOnArrivalV1} from "./app/game/systems/historicalDepartureV1";
 export {temporalDepartureWarningV1,temporalDeparturePreflightBlockV1,temporalHistoricalSaveIntegrityV1,temporalConsentMatchesV1,temporalWarningFingerprintV1} from "./app/game/systems/temporalDepartureWarningV1";
@@ -143,10 +144,13 @@ test("tool repair is acknowledged with the same inventory write and preserves it
 test("terminal delivery preflight retains an incompatible result without retiring the active hunt or writing campaign rewards",()=>{
   const s=api.defaultSave(),saveRef={current:s},pending=[],toasts=[];
   let writes=0,clears=0;
-  const bindings={saveRef,pendingTrophyCommitRef:{current:null},sessionAliveRef:{current:true},missionSettlementRef:{current:false},
+  const bindings={...api,saveRef,entry:{ownerCreatedAt:s.createdAt},mimicryWriteAttemptRefV276:{current:null},pendingTrophyCommitRef:{current:null},sessionAliveRef:{current:true},missionSettlementRef:{current:false},
     checkHuntSessionForSettlement:()=>true,activeHuntSessionRef:{current:{runId:"live"}},
     deliverHarvestV112:api.deliverHarvestV112,huntCargoWasExtractedV1:api.huntCargoWasExtractedV1,setPendingHuntResult:x=>pending.push(x),setToast:x=>toasts.push(x),
-    writeSaveWithStatus:()=>{writes++;throw Error("must not write");},clearHuntSession:()=>{clears++;}};
+    writeSaveWithStatus:()=>{writes++;throw Error("must not write");},clearHuntSession:()=>{clears++;},
+    setSave:next=>{saveRef.current=next;},setSaveFailure:failure=>assert.equal(failure,null)};
+  bindings.reconcileMimicryAttemptV276=callback("reconcileMimicryAttemptV276",bindings);
+  bindings.writeCampaignAfterMimicryV276=callback("writeCampaignAfterMimicryV276",bindings);
   const finish=callback("completeMission",bindings);
   const result={missionId:"jungle-vey",outcome:"success",harvestEncounterRunV112:0,specimensV112:[specimen],toolUseIdsV112:["jungle-vey:0:flay:prey"]};
   finish(result,false);
@@ -161,7 +165,7 @@ function recoveryHarness(){
   const saveRef={current:base},pendingSocialWriteRef={current:null},writes=[],toasts=[],reactSaves=[];
   let confirm=false,reconciles=0;
   const pendingTemporalProgressionRefV1={current:null};
-  const bindings={...api,saveRef,pendingSocialWriteRef,sessionAliveRef:{current:true},pendingTrophyCommitRef:{current:null},structuredClone,
+  const bindings={...api,saveRef,pendingSocialWriteRef,entry:{ownerCreatedAt:base.createdAt},mimicryWriteAttemptRefV276:{current:null},sessionAliveRef:{current:true},pendingTrophyCommitRef:{current:null},structuredClone,
     reserveCapturePendingUpdateRefV1:{current:null},reserveCaptureWritePendingV1:false,
     reserveIntakeStateChangedV1:callback("reserveIntakeStateChangedV1",{}),
     pendingTemporalProgressionRefV1,setPendingTemporalProgressionV1:value=>{pendingTemporalProgressionRefV1.current=value;},
@@ -174,6 +178,8 @@ function recoveryHarness(){
   };
   bindings.setReserveCaptureWritePendingV1=value=>{bindings.reserveCaptureWritePendingV1=value;};
   bindings.trackReserveCaptureWriteV1=callback("trackReserveCaptureWriteV1",bindings);
+  bindings.reconcileMimicryAttemptV276=callback("reconcileMimicryAttemptV276",bindings);
+  bindings.writeCampaignAfterMimicryV276=callback("writeCampaignAfterMimicryV276",bindings);
   bindings.persistSocialProgress=callback("persistSocialProgress",bindings);
   const handler=callback("performConservationActionV112",bindings);
   return {handler,saveRef,pendingSocialWriteRef,writes,toasts,reactSaves,setConfirm:x=>{confirm=x;},reconciles:()=>reconciles};

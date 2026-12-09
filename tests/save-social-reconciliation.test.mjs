@@ -17,6 +17,7 @@ const intakeModuleFiles = [
 const bundled = await build({
   stdin: { contents: [
     'export * from "./app/game/save"; export { confirmedMainlineYearV1 } from "./app/game/systems/galacticChronologyV1";',
+    'export * from "./app/game/systems/mimicrySaveReferencesV276";',
     'export { actLifePathV1, inspectLifePathsV1 } from "./app/game/systems/lifePathsV1";',
     'export { sealHeritageTestamentV152 } from "./app/game/systems/heritageV152";',
     ...intakeModuleFiles.map((file, index) => `export * as intakeModule${index} from "./${file}";`),
@@ -212,7 +213,8 @@ const harnessSource = `
 ${captureChangeFunction.getText(clientTree)}
 export function mount(initial, api, storage, key) {
   const saveRef = { current: initial };
-  const { confirmedMainlineYearV1 } = api;
+  const entry = { ownerCreatedAt: initial.createdAt };
+  const { confirmedMainlineYearV1, retainUnchangedSaveReferencesV276 } = api;
   const sessionAliveRef = { current: true };
   let rendered = initial, failure = null, toast = "";
   let renderedCapturePending;
@@ -235,6 +237,9 @@ export function mount(initial, api, storage, key) {
   const setToast = next => { toast = next; };
   const writeSaveWithStatus = next => api.writeSaveWithStatus(next, storage, key);
   const reconcileSaveWrite = (attempt, owner) => api.reconcileSaveWrite(attempt, owner, storage, key);
+  const mimicryWriteAttemptRefV276 = ${declarationInitializer("mimicryWriteAttemptRefV276").getText(clientTree)};
+  const reconcileMimicryAttemptV276 = ${declarationInitializer("reconcileMimicryAttemptV276").getText(clientTree)};
+  const writeCampaignAfterMimicryV276 = ${declarationInitializer("writeCampaignAfterMimicryV276").getText(clientTree)};
   const pendingSocialWriteRef = ${pendingInitializer.getText(clientTree)};
   const reserveCapturePendingUpdateRefV1 = ${capturePendingInitializer.getText(clientTree)};
   const ${captureStateDeclaration.name.getText(clientTree)} = ${captureStateDeclaration.initializer.getText(clientTree)};

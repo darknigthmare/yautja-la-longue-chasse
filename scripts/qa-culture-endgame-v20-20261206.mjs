@@ -29,7 +29,7 @@ function callback(name) {
   };
   visit(ast); assert.equal(found.length, 1, "production callback " + name); return found[0];
 }
-const callbacks = Object.fromEntries(["reserveIntakeStateChangedV1", "trackReserveCaptureWriteV1", "persistSocialProgress", "elderRiteAvailable", "onEndgameCommandV213"].map(name => [name, callback(name)]));
+const callbacks = Object.fromEntries(["reconcileMimicryAttemptV276", "writeCampaignAfterMimicryV276", "reserveIntakeStateChangedV1", "trackReserveCaptureWriteV1", "persistSocialProgress", "elderRiteAvailable", "onEndgameCommandV213"].map(name => [name, callback(name)]));
 const stages = endgameHonorFixtureV20();
 const honor = (save, value) => ({ ...save, profile: { ...save.profile, honor: value } });
 const seeds = { front: honor(stages.front, 17_999), extract: honor(stages.beforeExtract, 17_999),
@@ -50,6 +50,7 @@ import {temporalHistoricalSaveIntegrityV1, temporalDepartureWarningV1, temporalC
   temporalWarningFingerprintV1, temporalDeparturePreflightBlockV1} from './app/game/systems/temporalDepartureWarningV1';
 
 import {loadSaveWithStatus,writeSaveWithStatus as durableWrite,replaceSaveWithStatus,reconcileSaveWrite as durableReconcile} from './app/game/save';
+import {retainUnchangedSaveReferencesV276} from './app/game/systems/mimicrySaveReferencesV276';
 const seeds=${JSON.stringify(seeds)}, key='qa-culture-endgame-v20';
 let rejectPrimary=false;
 const storage={getItem:item=>localStorage.getItem(item),removeItem:item=>localStorage.removeItem(item),setItem:(item,value)=>{
@@ -66,6 +67,7 @@ function Fixture(){
   const [save,setSave]=useState(initial),saveRef=useRef(initial);
   const [failure,setSaveFailure]=useState(null),[notice,setToast]=useState('');
   const sessionAliveRef=useRef(true),activeHuntSessionRef=useRef(null),pendingSocialWriteRef=useRef(null);
+  const mimicryWriteAttemptRefV276=useRef(null);
   const pendingTrophyCommitRef=useRef(null),pendingTerminalRunRef=useRef(null);
   const reserveCapturePendingUpdateRefV1=useRef(null);
   const pendingTemporalProgressionRefV1=useRef(null),pendingTemporalRouteRefV1=useRef(null);
@@ -75,6 +77,8 @@ function Fixture(){
   const trackReserveCaptureWriteV1=${callbacks.trackReserveCaptureWriteV1};
   const entry={ownerCreatedAt:initial.createdAt},screen='clan-chronicle',gameFocusedV89=true;
   const settingsOpen=false,archiveTransferBusy=false,archiveRecoveryIssue=null,campaignSaveBusy=false,resumableHunt=null;
+  const reconcileMimicryAttemptV276=${callbacks.reconcileMimicryAttemptV276};
+  const writeCampaignAfterMimicryV276=${callbacks.writeCampaignAfterMimicryV276};
   const persistSocialProgress=${callbacks.persistSocialProgress};
   const elderRiteAvailable=${callbacks.elderRiteAvailable};
   const onEndgameCommandV213=${callbacks.onEndgameCommandV213};

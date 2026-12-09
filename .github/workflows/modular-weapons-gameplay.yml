@@ -256,9 +256,11 @@ jobs:
             /types/
             /scripts/qa-hunt-mimicry-management-v276.mjs
             /scripts/qa-hunt-weapon-effects-v276.mjs
+            /scripts/game-build-identity.ts
+            /desktop/
+            /content/
             /docs/**/*.md
             /docs/**/*.json
-            /content/**/*.json
             /public/**/*.json
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:

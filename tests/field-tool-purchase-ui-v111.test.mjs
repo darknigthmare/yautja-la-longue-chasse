@@ -6,6 +6,7 @@ import ts from "typescript";
 import {homeworldQaModelV64} from "../scripts/homeworld-qa-model-v64.mjs";
 const {confirmedMainlineYearV1} = homeworldQaModelV64(process.cwd(), ["galacticChronologyV1.ts"]);
 import {purchaseFieldToolV111} from "../app/game/systems/fieldToolsV111.ts";
+import {retainUnchangedSaveReferencesV276} from "../app/game/systems/mimicrySaveReferencesV276.ts";
 
 const source = await readFile(new URL("../app/game/GameClient.tsx", import.meta.url), "utf8");
 const ast = ts.createSourceFile("GameClient.tsx", source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
@@ -95,7 +96,8 @@ function persistenceHarness() {
   const sessionAliveRef={current:true},pendingTrophyCommitRef={current:null},pendingTerminalRunRef={current:null};
   const activeHuntSessionRef={current:null},writes=[],toasts=[],reactSaves=[],failures=[],sounds=[];
   let confirmWrite=false,reconcileStatus="confirmed";
-  const persist=callback("persistSocialProgress",{
+  const bindings={
+    retainUnchangedSaveReferencesV276,entry:{ownerCreatedAt:saveRef.current.createdAt},mimicryWriteAttemptRefV276:{current:null},
     confirmedMainlineYearV1,saveRef,pendingSocialWriteRef,sessionAliveRef,pendingTrophyCommitRef,pendingTerminalRunRef,activeHuntSessionRef,
     reserveCapturePendingUpdateRefV1,reserveIntakeStateChangedV1,trackReserveCaptureWriteV1,
     setToast:value=>toasts.push(value),setSaveFailure:value=>failures.push(value),setSave:value=>reactSaves.push(value),
@@ -109,7 +111,10 @@ function persistenceHarness() {
     },
     isExplorationMission:()=>false,reconcileHuntWrite:()=>null,
     explorationWriteFailure:()=>assert.fail("no active exploration was provided"),
-  });
+  };
+  bindings.reconcileMimicryAttemptV276=callback("reconcileMimicryAttemptV276",bindings);
+  bindings.writeCampaignAfterMimicryV276=callback("writeCampaignAfterMimicryV276",bindings);
+  const persist=callback("persistSocialProgress",bindings);
   const handler=callback("purchasePermanentFieldTool",{
     saveRef,purchaseFieldToolV111,persistSocialProgress:persist,setToast:value=>toasts.push(value),playSound:value=>sounds.push(value),
   });

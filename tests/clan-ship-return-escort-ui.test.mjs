@@ -9,6 +9,7 @@ import { qa, escort, motion, docking, saves, clone, fixture, started, medicalApp
 // Real components in SSR and real GameClient callbacks/persistence below.
 // Hydration, movement inputs and pixels are covered by the separate browser recipe.
 const Scene = qa.load('app/game/ClanShipReturnEscortScene.tsx');
+const mimicryReferences = qa.load('app/game/systems/mimicrySaveReferencesV276.ts');
 const { tribunalAccessV147, tribunalClanShipDepartureV147 } = qa.load('app/game/systems/honorTribunalV147.ts');
 const { confirmedMainlineYearV1 } = qa.load('app/game/systems/galacticChronologyV1.ts');
 const { currentSpaceRescueRecoveryR1EH } = qa.load('app/game/systems/spaceRescueRecoveryPresenceR1EH.ts');
@@ -106,6 +107,7 @@ function client(initial) {
   const written = saves.writeSaveWithStatus(initial, disk); assert.equal(written.persisted, true, written.failure);
   const state = { failure: null, published: [], toasts: [], captureWritePending: false };
   const env = {
+    ...mimicryReferences, mimicryWriteAttemptRefV276: { current: null },
     sessionAliveRef: { current: true }, saveRef: { current: written.save }, entry: { ownerCreatedAt: initial.createdAt },
     screen: 'clan-ship', gameFocusedV89: true, settingsOpen: false, trophyWorkshop: null,
     archiveTransferBusy: false, archiveRecoveryIssue: null, campaignSaveBusy: false, resumableHunt: null,
@@ -126,6 +128,8 @@ function client(initial) {
     setSaveFailure: value => { state.failure = value; }, setSave: save => state.published.push(save), setToast: value => state.toasts.push(value),
   };
   env.trackReserveCaptureWriteV1 = callback('trackReserveCaptureWriteV1', env);
+  env.reconcileMimicryAttemptV276 = callback('reconcileMimicryAttemptV276', env);
+  env.writeCampaignAfterMimicryV276 = callback('writeCampaignAfterMimicryV276', env);
   env.persistSocialProgress = callback('persistSocialProgress', env);
   return { env, state, disk, values, run: (command, observation) => callback('commitClanShipReturnEscort', env)(action(env.saveRef.current, command), observation),
     retry: () => callback('retryClanShipReturnEscort', env)() };

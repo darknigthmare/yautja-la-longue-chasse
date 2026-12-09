@@ -32,6 +32,7 @@ function initializer(name, callback = false) {
   return (ts.isFunctionDeclaration(matches[0]) ? matches[0] : callback ? matches[0].arguments[0] : matches[0]).getText(ast);
 }
 const extracted = Object.fromEntries([
+  ["reconcileMimicryAttemptV276", true], ["writeCampaignAfterMimicryV276", true],
   ["reserveIntakeStateChangedV1", false], ["trackReserveCaptureWriteV1", true],
   ["persistSocialProgress", true], ["elderRiteAvailable", true],
   ["clanLeaderContextV212", false], ["onClanLeaderCommandV212", true],
@@ -76,6 +77,7 @@ import {temporalHistoricalSaveIntegrityV1, temporalDepartureWarningV1, temporalC
 
 import { loadSaveWithStatus, writeSaveWithStatus as durableWrite, replaceSaveWithStatus,
   reconcileSaveWrite as durableReconcile } from './app/game/save';
+import { retainUnchangedSaveReferencesV276 } from './app/game/systems/mimicrySaveReferencesV276';
 const seed = ${JSON.stringify(seed)};
 const key = 'qa-culture-leader-v20';
 let rejectPrimary = false;
@@ -103,6 +105,7 @@ function Fixture() {
   const [save, setSave] = useState(initial), saveRef = useRef(initial);
   const [failure, setSaveFailure] = useState(null), [notice, setToast] = useState('');
   const sessionAliveRef = useRef(true), activeHuntSessionRef = useRef(null), pendingSocialWriteRef = useRef(null);
+  const mimicryWriteAttemptRefV276 = useRef(null);
   const pendingTrophyCommitRef = useRef(null), pendingTerminalRunRef = useRef(null);
   const reserveCapturePendingUpdateRefV1 = useRef(null);
   const pendingTemporalProgressionRefV1=useRef(null),pendingTemporalRouteRefV1=useRef(null);
@@ -113,6 +116,8 @@ function Fixture() {
   // The chronicle is the admitted screen; no active hunt, overlay or archive transfer.
   const entry = { ownerCreatedAt: initial.createdAt }, screen = 'clan-chronicle', gameFocusedV89 = true;
   const settingsOpen = false, archiveTransferBusy = false, archiveRecoveryIssue = null, campaignSaveBusy = false, resumableHunt = null;
+  const reconcileMimicryAttemptV276 = ${extracted.reconcileMimicryAttemptV276};
+  const writeCampaignAfterMimicryV276 = ${extracted.writeCampaignAfterMimicryV276};
   const persistSocialProgress = ${extracted.persistSocialProgress};
   const elderRiteAvailable = ${extracted.elderRiteAvailable};
   const clanLeaderContextV212 = ${extracted.clanLeaderContextV212};

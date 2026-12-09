@@ -22,7 +22,7 @@ function productionFunction(name, environment) {
 }
 const bundled = await build({
   stdin: {
-    contents: 'export { huntCargoWasExtractedV1 } from "./app/game/systems/huntRetreatV1"; export { settlePlayerProstheticsHuntV1 } from "./app/game/systems/playerProstheticsV1"; export { evaluateClanShipAccess } from "./app/game/systems/clanShipOperations"; export { settleCampaignHuntSupportV2 } from "./app/game/huntSupportCampaignV2"; export { settleCampaignFieldSupplyV3 } from "./app/game/fieldSupplyCampaignV3"; export * from "./app/game/save"; export { settleTribunalReparationHuntV147 } from "./app/game/systems/tribunalReparationHuntV147"; export * from "./app/game/systems/activeHuntSave"; export * from "./app/game/systems/explorationProgress"; export * from "./app/game/systems/harvestInventoryV112"; export { normalizePlanetInsertionPlan, settleExpeditionOutcome } from "./app/game/systems/planetInsertion"; export { settleCompanionResidenceMission } from "./app/game/systems/companionResidence"; export { isShipId } from "./app/game/shipCatalogue";',
+    contents: 'export { huntCargoWasExtractedV1 } from "./app/game/systems/huntRetreatV1"; export { settlePlayerProstheticsHuntV1 } from "./app/game/systems/playerProstheticsV1"; export { evaluateClanShipAccess } from "./app/game/systems/clanShipOperations"; export { settleCampaignHuntSupportV2 } from "./app/game/huntSupportCampaignV2"; export { settleCampaignFieldSupplyV3 } from "./app/game/fieldSupplyCampaignV3"; export * from "./app/game/save"; export * from "./app/game/systems/mimicrySaveReferencesV276"; export { settleTribunalReparationHuntV147 } from "./app/game/systems/tribunalReparationHuntV147"; export * from "./app/game/systems/activeHuntSave"; export * from "./app/game/systems/explorationProgress"; export * from "./app/game/systems/harvestInventoryV112"; export { normalizePlanetInsertionPlan, settleExpeditionOutcome } from "./app/game/systems/planetInsertion"; export { settleCompanionResidenceMission } from "./app/game/systems/companionResidence"; export { isShipId } from "./app/game/shipCatalogue";',
     resolveDir: process.cwd(), loader: "ts",
   },
   bundle: true, write: false, format: "esm", platform: "node", logLevel: "silent",
@@ -67,11 +67,13 @@ function fixture({ missionId = "jungle-vey", inheritedProgress } = {}) {
   };
   const environment = {
     ...real,
+    entry: { ownerCreatedAt: first.createdAt }, mimicryWriteAttemptRefV276: { current: null },
     sessionAliveRef: { current: true },
     pendingTrophyCommitRef: { current: null },
     // Adult campaign fixture has no uncertain nursery transaction.
     nurseryWriteAttemptRef: { current: null },
     pendingSocialWriteRef: { current: null },
+    reserveCapturePendingUpdateRefV1: { current: null },
     setNurseryPersistenceError() {},
     save: first, saveRef: { current: first }, activeHuntSessionRef: { current: session },
     activeHuntWriteFailureRef: { current: null }, missionSettlementRef: { current: false }, pendingTerminalRunRef: { current: null }, pendingTerminalWriteAttemptRef: { current: null },
@@ -79,6 +81,7 @@ function fixture({ missionId = "jungle-vey", inheritedProgress } = {}) {
     explorationForMission: real.explorationForMission,
     isExplorationMission: real.isExplorationMission,
     writeSaveWithStatus: (save) => real.writeSaveWithStatus(save, storage),
+    reconcileSaveWrite: (attempt, owner) => real.reconcileSaveWrite(attempt, owner, storage),
     loadActiveHuntSave: () => real.loadActiveHuntSave({ storage }),
     writeActiveHuntSave: (save) => real.writeActiveHuntSave(plain(save), { storage }),
     clearActiveHuntSave: (options) => real.clearActiveHuntSave({ ...options, storage }),
@@ -99,7 +102,7 @@ function fixture({ missionId = "jungle-vey", inheritedProgress } = {}) {
     setSelectedMission() {}, setScreen() {}, setLastResult() {}, setLastRewardSummary() {}, setToast() {}, playSound() {},
     setLastMedicalReturnRunIdV1(value) { observed.lastMedicalReturnRunIdV1 = value; },
   };
-  for (const name of ["explorationWriteFailure", "reconcileHuntWrite", "clearHuntSession", "checkHuntSessionForSettlement", "persistActiveHunt", "persistExplorationProgress", "persist", "completeMission"]) {
+  for (const name of ["reconcileMimicryAttemptV276", "writeCampaignAfterMimicryV276", "explorationWriteFailure", "reconcileHuntWrite", "clearHuntSession", "checkHuntSessionForSettlement", "persistActiveHunt", "persistExplorationProgress", "persist", "completeMission"]) {
     environment[name] = productionFunction(name, environment);
   }
   const checkpoint = () => environment.persistActiveHunt({ elapsed: 2, snapshot: { health: 100 }, retryCheckpoint: null });
