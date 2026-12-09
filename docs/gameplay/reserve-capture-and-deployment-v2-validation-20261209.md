@@ -267,3 +267,17 @@ Les vérifications locales ici attribuées sont **91 tests distincts réussis, 3
 ## 10. Rapprochement final de l’intégration
 
 Après les passages locaux, deux commits supplémentaires de la branche d’intégration ont été conservés jusqu’à `f394b320820891b47d95173e8d775486f92fd851`. Ils concernent les déclarations de scan Tailwind des manifestes Amengi, des harnais existants et des preuves d’intégration. Ils ne modifient aucun module Réserve exécuté. Le [lien aux sources](../qa/reserve-capture-v2-20261209/source-binding.json) conserve les chemins concernés et vérifie que les **906 empreintes de la recette sont toujours identiques**. Les résultats locaux restent attribués à `fcd8b98ac`, et la CI de publication contrôle le head distant complet.
+
+## 11. Première CI de la PR 303 et correctifs
+
+La première CI de la [PR 303](https://github.com/darknigthmare/yautja-la-longue-chasse/pull/303), au head `a3f9c1a2054df576b8a467bb629535aec6d6b1aa`, relève [trois diagnostics TypeScript](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48376997947) : `shipId` superflu dans `ChronicleAccessContext` (`TS2353`), puis deux retours de sauvegarde incompatibles avec le contrat booléen de `onPersistHunt`, dans GameClient et la fixture gauntlet (`TS2322`).
+
+Le correctif retire seulement ce champ du contexte ; le **vrai reçu V161**, le rang et les droits Réserve restent exigés. Les adaptateurs des deux callbacks confirment désormais l’écriture par un booléen : retrouver un ancien autosave ne prouve pas la nouvelle écriture. Un refus de quota renvoie `false`, même si une sauvegarde antérieure reste récupérable.
+
+Le [job Clan](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48376997845) nécessite également les deux manifestes Amengi `runtime/manifest.json` et `production-v2/manifest.json` dans son checkout sparse. Ces deux chemins sont ajoutés sans modifier le catalogue.
+
+Les résultats locaux **91 tests / 39 contrôles navigateur / 33 parcours historiques** restent attribués au code précédemment vérifié. Les verdicts et liens CI du nouveau head seront consignés dans la PR ; aucun succès de ce nouveau passage n’est anticipé ici.
+
+Ce premier passage distant confirme **481 tests Réserve et 287 tests partagés**, le lint incluant GameClient/HuntCanvas, la recette habitat et les **39 contrôles de capture/déploiement V2**. Trois recettes plus anciennes s’arrêtent en attendant « Reprendre la chasse » après un nouveau départ : le largage démarre désormais lorsque ses ressources sont prêtes, et sa reprise en pause utilise « Continuer le déploiement ». Leurs pilotes sont raccordés aux vraies commandes de pause, reprise et saut déterministe, avec contrôle du même run et du manifeste confirmé. Les assertions de terrain, de rechargement, de réessai et de recapture restent présentes ; les observations du démarrage sont des copies sans mutation du jeu.
+
+Le correctif des callbacks passe ensuite **73 tests locaux** (raccord de chasse et flux vaisseau), dont un nouveau cas quota puis reprise, et son lint ciblé. Une tentative locale de la recette continuation s’interrompt après son premier contrôle par `Page crashed`, avec une caisse absente de ce checkout local ; cette image figure déjà dans le checkout CI. Ce passage ne fournit aucun verdict fonctionnel sur le raccord, et la cause du crash n’est pas établie. Le rejeu complet est confié à la CI du prochain head.

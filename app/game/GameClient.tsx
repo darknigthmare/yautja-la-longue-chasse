@@ -5899,6 +5899,12 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     [reconcileHuntWrite],
   );
 
+  const persistActiveHuntCheckpoint = useCallback((payload: HuntPersistencePayload): boolean => {
+    const sidecar = persistActiveHunt(payload);
+    // A recoverable older autosave does not confirm this checkpoint's write.
+    return sidecar !== null && activeHuntWriteFailureRef.current === null;
+  }, [persistActiveHunt]);
+
   const mountArrivalHunt = useCallback((arrival: PlanetArrivalState, run: PlanetArrivalRun): boolean => {
     if (saveRef.current.reserveHuntV1?.active) return false;
     if (blackGodStatusV162(saveRef.current) === "sacrificed") return false;
@@ -10552,7 +10558,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
             resumeRetryCheckpoint={
               huntResumePayload?.retryCheckpoint ?? null
             }
-            onPersistHunt={persistActiveHunt}
+            onPersistHunt={persistActiveHuntCheckpoint}
             onSuspendHunt={suspendActiveHunt}
             onInvalidateHunt={invalidateActiveHuntPersistence}
             hardcore={hardcoreStatusV155(activeMissionSave) === "alive"}

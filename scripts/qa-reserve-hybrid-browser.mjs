@@ -48,7 +48,7 @@ const inspectedSources=new Set(['app/game/GameClient.tsx','scripts/qa-reserve-hy
 for(const name of [...inspectedSources].sort())
  sourceHashes[name]=createHash('sha256').update(await fs.readFile(path.join(root,name))).digest('hex');
 let page=await browser.newPage({viewport:{width:1440,height:900}});
-const checks=[],errors=[],missing=[],terrainMetrics=[],aerialMetrics=[],resourceSamples=[];
+const checks=[],errors=[],missing=[],terrainMetrics=[],aerialMetrics=[],resourceSamples=[],deploymentTransitions=[];
 const diagnostics=await browser.newBrowserCDPSession();
 let heapPage=null,heapSession=null,resourceBusy=false;
 const resourceTimer=setInterval(async()=>{
@@ -106,6 +106,64 @@ const measureAerialFrame=async(label)=>{
 const pauseActionsFit=()=>page.locator('[aria-label="Pause de chasse"] > div:last-child button').evaluateAll(nodes=>nodes.length>0&&nodes.every(node=>{
  const box=node.getBoundingClientRect();return box.left>=0&&box.right<=innerWidth+1&&box.top>=0&&box.bottom<=innerHeight+1&&box.height>=43.8;
 }));
+const deploymentCheckpoint=()=>page.evaluate(()=>{
+ const active=window.__reserveQa.view.state.active;
+ return{runId:active.runId,tick:active.tick,readyTick:active.deploymentV1?.readyTick,marks:window.__reserveQa.save.profile.clanMarks,
+  manifest:JSON.stringify({deployment:active.deploymentV1,draft:active.draft,loadout:active.loadout,
+   prey:active.prey.map(actor=>({id:actor.id,definitionId:actor.definitionId})),supports:active.supports.map(actor=>({id:actor.id,kind:actor.kind}))})};
+});
+async function engageDeployment(label,timeout=30000){
+ // Observe the real loading pause and automatic departure without changing
+ // the scene, its actors, clocks, resources or persisted campaign.
+ await page.evaluate(()=>{
+  window.__hybridDeploymentStart={initial:null,automatic:null};
+  const observer=new MutationObserver(()=>{
+   const node=document.querySelector('[data-reserve-managed-field]');if(!node)return;
+   const start=window.__hybridDeploymentStart;
+   if(!start.initial){
+    const button=document.querySelector('[aria-label="Pause de chasse"] > div:last-child button');
+    start.initial={paused:node.dataset.fieldPaused,tick:Number(node.dataset.fieldTick),
+     loading:button?.textContent==='Chargement du territoire…',disabled:button?.disabled===true};
+   }
+   if(node.dataset.fieldPaused==='false'){
+    start.automatic={paused:node.dataset.fieldPaused,tick:Number(node.dataset.fieldTick),deploymentActive:node.dataset.fieldDeploymentActive};
+    observer.disconnect();
+   }
+  });
+  observer.observe(document.body,{subtree:true,childList:true,attributes:true,characterData:true,
+   attributeFilter:['data-field-paused','data-field-tick','disabled']});
+ });
+ await page.getByRole('button',{name:/Engager la chasse/}).click();
+ await page.waitForFunction(()=>{
+  const node=document.querySelector('[data-reserve-managed-field]');
+  return node?.dataset.fieldPaused==='false'&&node.dataset.fieldDeploymentActive==='true';
+ },null,{timeout});
+ await page.getByRole('button',{name:'Mettre la chasse en pause',exact:true}).click();
+ await page.getByRole('button',{name:'Continuer le déploiement',exact:true}).waitFor({timeout});
+ const start=await deploymentCheckpoint();
+ const observed=await page.evaluate(()=>({startup:window.__hybridDeploymentStart,traceLength:window.__commandTrace.length,
+  launch:window.__commandTrace.findLast(entry=>entry.persisted&&entry.command.type==='launch')?.command}));
+ assert(observed.startup.initial?.paused==='true'&&observed.startup.initial.tick===0
+  &&observed.startup.initial.loading&&observed.startup.initial.disabled,'The real departure initially waits for native resources');
+ assert(observed.startup.automatic?.paused==='false'&&observed.startup.automatic.deploymentActive==='true','Native resource readiness starts the real deployment');
+ assert(observed.launch?.deploymentRules==='airdrop-v1'&&Number.isInteger(start.readyTick),'The confirmed departure owns the cinematic timeline');
+ const departure={label,...start,...observed};deploymentTransitions.push(departure);return departure;
+}
+async function resumeDeploymentToHunt(departure){
+ await page.getByRole('button',{name:'Continuer le déploiement',exact:true}).click();
+ await page.getByRole('button',{name:'Passer le déploiement',exact:true}).click();
+ await page.waitForFunction(({runId,readyTick})=>{
+  const node=document.querySelector('[data-reserve-managed-field]');
+  return node?.dataset.runId===runId&&node.dataset.fieldDeploymentActive==='false'
+   &&node.dataset.fieldPhase==='hunt'&&node.dataset.fieldPaused==='false'&&Number(node.dataset.fieldTick)>=readyTick;
+ },{runId:departure.runId,readyTick:departure.readyTick});
+ const after=await deploymentCheckpoint();
+ const receipts=await page.evaluate(from=>window.__commandTrace.slice(from)
+  .filter(entry=>entry.persisted&&entry.command.type==='deployment-skip').map(entry=>entry.command),departure.traceLength);
+ check(`${departure.label}: official deployment handoff preserves the paid run and manifest`,after.runId===departure.runId
+  &&after.manifest===departure.manifest&&after.marks===departure.marks&&after.tick>=departure.readyTick&&receipts.length===1);
+ departure.completed={tick:after.tick,command:receipts[0]};
+}
 let down=new Set(),lastInput={};
 async function apply(input={}) {
  const desired=new Set();
@@ -156,13 +214,13 @@ try {
  await page.screenshot({path:out+'/01-connected-preparation.png'});
  await page.setViewportSize({width:1440,height:900});
  const beforeLaunch=await page.evaluate(()=>({marks:window.__reserveQa.save.profile.clanMarks,cost:window.__reserveQa.view.quote.cost}));
- await page.getByRole('button',{name:'Préparer le départ →'}).click();await page.getByRole('button',{name:/Engager la chasse/}).click();
- await page.getByRole('button',{name:'Reprendre la chasse',exact:true}).waitFor({timeout:25000});
+ await page.getByRole('button',{name:'Préparer le départ →'}).click();const groupDeparture=await engageDeployment('Group hunt',25000);
  check('New sortie freezes the V2 layout and charges only once',await page.evaluate(({marks,cost})=>window.__reserveQa.view.state.active.hybrid.version===2&&window.__reserveQa.save.profile.clanMarks===marks-cost,beforeLaunch));
- check('New sortie freezes tactical rules with the same manifest',await page.evaluate(()=>window.__reserveQa.view.state.active.hybrid.tactics.version===1&&window.__reserveQa.view.state.lastCommand.encounterRules==='tactics-v1'));
- check('New sortie freezes habitat, canopy and rescue rules in the same launch receipt',await page.evaluate(()=>window.__reserveQa.view.state.active.hybrid.habitat.version===3&&window.__reserveQa.view.state.active.hybrid.canopy.version===1&&window.__reserveQa.view.state.active.hybrid.rescue.version===1&&window.__reserveQa.view.state.lastCommand.terrainRules==='habitat-v4'&&window.__reserveQa.view.state.lastCommand.rescueRules==='support-rescue-v1'));
+ check('New sortie freezes tactical rules with the same manifest',await page.evaluate(launch=>window.__reserveQa.view.state.active.hybrid.tactics.version===1&&launch.encounterRules==='tactics-v1',groupDeparture.launch));
+ check('New sortie freezes habitat, canopy and rescue rules in the same launch receipt',await page.evaluate(launch=>window.__reserveQa.view.state.active.hybrid.habitat.version===3&&window.__reserveQa.view.state.active.hybrid.canopy.version===1&&window.__reserveQa.view.state.active.hybrid.rescue.version===1&&launch.terrainRules==='habitat-v4'&&launch.rescueRules==='support-rescue-v1',groupDeparture.launch));
  check('Active terrain replaces the preparation masthead',await page.locator('[data-reserve-terrain-active="true"]').count()===1&&await page.getByText('LA LONGUE CHASSE / INTENDANCE',{exact:true}).count()===0);
- check('Scene starts paused until native resources are ready',(await getState()).fieldPaused==='true');
+ check('Scene starts paused until native resources are ready',groupDeparture.startup.initial.paused==='true'
+  &&groupDeparture.startup.initial.loading&&groupDeparture.startup.initial.disabled&&(await getState()).fieldPaused==='true');
  const mapCheckpoint=await page.evaluate(()=>({field:JSON.stringify(window.__reserveQa.view.state.active),bytes:localStorage.getItem('reserve-qa')}));
  await page.getByRole('tab',{name:'Territoire',exact:true}).click();
  check('Tactical map names seven real sectors',await page.locator('[data-map-scene]').count()===7&&await page.locator('[data-map-cap]').count()===7);
@@ -175,7 +233,7 @@ try {
  await page.keyboard.press('End');await page.keyboard.press('Shift+Tab');
  check('Pause focus remains inside the modal when wrapping backwards',await page.evaluate(()=>!!document.activeElement?.closest('[aria-label="Pause de chasse"]')));
  await page.screenshot({path:out+'/02a-pause-tactical-map.png'});
- await page.getByRole('button',{name:'Reprendre la chasse',exact:true}).click();
+ await resumeDeploymentToHunt(groupDeparture);
  await page.waitForFunction(()=>Number(document.querySelector('[data-reserve-managed-field]')?.dataset.fieldTick)>185);
  await measureTerrain(.65);
  await page.screenshot({path:out+'/02-isometric-hunt.png'});
@@ -286,13 +344,13 @@ try {
  while(await page.getByRole('button',{name:'Retirer',exact:true}).count())await page.getByRole('button',{name:'Retirer',exact:true}).first().click();
  check('Next sortie can leave the returned group aboard',await page.evaluate(()=>window.__reserveQa.view.state.draft.allyIds.length===0&&window.__reserveQa.view.state.draft.houndId===null));
  await page.locator('nav[aria-label="Étapes de préparation"] button').nth(3).click();
- await page.getByRole('button',{name:/^Mains nues/}).click();await page.getByRole('button',{name:'Préparer le départ →'}).click();await page.getByRole('button',{name:/Engager la chasse/}).click();
- await page.getByRole('button',{name:'Reprendre la chasse',exact:true}).waitFor();
+ await page.getByRole('button',{name:/^Mains nues/}).click();await page.getByRole('button',{name:'Préparer le départ →'}).click();
+ const unarmedDeparture=await engageDeployment('Unarmed hunt');await resumeDeploymentToHunt(unarmedDeparture);
  check('Unarmed hybrid hunt strips armor biomask gauntlet and weapons',await page.evaluate(()=>{
   const rig=document.querySelector('[data-reserve-hunter] [data-hunter-rig]');
   return rig?.getAttribute('data-armor-equipped')==='none'&&rig?.getAttribute('data-gauntlet-equipped')==='none'&&rig?.getAttribute('data-mask')==='off'&&!rig?.querySelector('[data-rig-slot^="armor"],[data-rig-slot^="gauntlet"],[data-rig-slot^="mask"],[data-rig-slot^="weapon"],[data-rig-slot^="caster"],[data-rig-slot^="blade"]');
  }));
- await page.getByRole('button',{name:'Reprendre la chasse',exact:true}).click();await page.waitForTimeout(1350);
+ await page.waitForTimeout(1350);
  await page.getByRole('button',{name:'Retour',exact:true}).click();await page.waitForFunction(()=>window.__fieldExit===true);
  check('Header return flushes remaining hybrid inputs before exiting',await page.evaluate(()=>window.__reserveQa.view.state.active.tick===Number(document.querySelector('[data-reserve-managed-field]')?.dataset.fieldTick)&&document.querySelector('[data-reserve-managed-field]')?.dataset.fieldPaused==='true'));
  // A fresh campaign exercises an armed encounter through the same market,
@@ -308,8 +366,7 @@ try {
  await page.getByRole('button',{name:'← Soute de stase'}).click();await page.getByRole('button',{name:'Ajouter à la chasse'}).click();
  await page.locator('nav[aria-label="Étapes de préparation"] button').nth(4).click();
  await page.getByLabel('Avance accordée aux proies').selectOption('0');
- await page.getByRole('button',{name:'Préparer le départ →'}).click();await page.getByRole('button',{name:/Engager la chasse/}).click();
- await page.getByRole('button',{name:'Reprendre la chasse',exact:true}).waitFor();
+ await page.getByRole('button',{name:'Préparer le départ →'}).click();const armedDeparture=await engageDeployment('Armed encounter');
  check('Independent encounter keeps the human original armament',await page.evaluate(()=>window.__reserveQa.view.state.active.draft.preyArmament==='original'&&window.__reserveQa.view.state.active.supports.length===0));
  await page.evaluate(()=>{
   window.__encounterUiTrace={windups:[],impacts:[],intents:[],target:false};
@@ -321,7 +378,7 @@ try {
    trace.target ||= !!document.querySelector('[data-reserve-target][data-target-reason]');
   },16);
  });
- await page.getByRole('button',{name:'Reprendre la chasse',exact:true}).click();
+ await resumeDeploymentToHunt(armedDeparture);
  await page.waitForFunction(()=>Number(document.querySelector('[data-reserve-managed-field]')?.dataset.fieldTick)>185);
  const encounterStarted=Date.now();let observedWindup=false;
  while(Date.now()-encounterStarted<60000){
@@ -354,9 +411,8 @@ try {
  await page.getByLabel('Secteur de largage des proies').selectOption('far');
  await page.getByLabel('Avance accordée aux proies').selectOption('0');
  await page.getByRole('button',{name:/^Chasse sans restriction/}).click();
- await page.getByRole('button',{name:'Préparer le départ →'}).click();await page.getByRole('button',{name:/Engager la chasse/}).click();
- await page.getByRole('button',{name:'Reprendre la chasse',exact:true}).waitFor();
- await page.getByRole('button',{name:'Reprendre la chasse',exact:true}).click();
+ await page.getByRole('button',{name:'Préparer le départ →'}).click();const canopyDeparture=await engageDeployment('Canopy traversal');
+ await resumeDeploymentToHunt(canopyDeparture);
  await page.waitForFunction(()=>Number(document.querySelector('[data-reserve-managed-field]')?.dataset.fieldTick)>185);
  await navigate('vharuun-floodplain',s=>s.fieldScene==='vharuun-floodplain');await page.waitForTimeout(700);
  // The canopy is reached through normal ground inputs. Pauses and reloads use
@@ -447,12 +503,11 @@ try {
  await page.getByLabel('Secteur de largage des proies').selectOption('far');
  await page.getByLabel('Avance accordée aux proies').selectOption('0');
  await page.getByRole('button',{name:/^Chasse sans restriction/}).click();
- await page.getByRole('button',{name:'Préparer le départ →'}).click();await page.getByRole('button',{name:/Engager la chasse/}).click();
- await page.getByRole('button',{name:'Reprendre la chasse',exact:true}).waitFor();
+ await page.getByRole('button',{name:'Préparer le départ →'}).click();const aerialDeparture=await engageDeployment('Aerial encounter');
  const diveCaptiveId=await page.evaluate(()=>window.__reserveQa.view.state.active.prey[0].id);
  check('The aerial encounter freezes the owned netgun and the actual purchased alien',await page.evaluate(()=>window.__reserveQa.view.state.active.loadout.gearIds.includes('netgun')
   &&window.__reserveQa.view.state.active.prey[0].definitionId==='ghost-amber'&&window.__reserveQa.view.state.active.supports.length===0));
- await page.getByRole('button',{name:'Reprendre la chasse',exact:true}).click();
+ await resumeDeploymentToHunt(aerialDeparture);
  await page.waitForFunction(()=>Number(document.querySelector('[data-reserve-managed-field]')?.dataset.fieldTick)>185);
  await navigate('vharuun-ring',s=>s.fieldScene==='vharuun-ring');await page.waitForTimeout(700);
  await navigate({x:1505,y:600},s=>Math.hypot(Number(s.fieldX)-1505,Number(s.fieldY)-600)<18);
@@ -538,7 +593,7 @@ try {
   &&window.__reserveQa.view.state.captives[0].status==='stasis'&&window.__reserveQa.view.state.captives[0].recaptures===1
   &&window.__reserveQa.view.state.history.length===1,diveCaptiveId));
  check('No browser exceptions',errors.length===0);check('Every requested native asset is available',missing.length===0);
- await fs.writeFile(out+'/report.json',JSON.stringify({scope:'Isolated real reserve UI, simulation, writer, localStorage and parser; keyboard/pointer, software rendering, no physical gamepad or full production route.',viewports:[[1440,900],[1440,1400],[390,844],[360,800]],sourceHashes,terrainMetrics,aerialMetrics,resourceSamples,checks,errors,missing},null,2));
+ await fs.writeFile(out+'/report.json',JSON.stringify({scope:'Isolated real reserve UI, simulation, writer, localStorage and parser; keyboard/pointer, software rendering, no physical gamepad or full production route.',viewports:[[1440,900],[1440,1400],[390,844],[360,800]],sourceHashes,terrainMetrics,aerialMetrics,deploymentTransitions,resourceSamples,checks,errors,missing},null,2));
  console.log(JSON.stringify({passed:checks.length,errors,missing}));
 } catch(error){
  await apply().catch(()=>{});
@@ -546,7 +601,7 @@ try {
   const active=window.__reserveQa?.view.state.active;
   return active?{tick:active.tick,prey:active.prey.map(prey=>({id:prey.id,x:prey.x,y:prey.y,status:prey.status,scene:active.hybrid?.actors[prey.id]?.sceneId,z:active.hybrid?.actors[prey.id]?.z}))}:null;
  }).catch(()=>null);
- await fs.writeFile(out+'/failure.json',JSON.stringify({error:error.message,checks,errors,missing,resourceSamples,aerialMetrics,state:await getState().catch(()=>null),checkpointActors},null,2));
+ await fs.writeFile(out+'/failure.json',JSON.stringify({error:error.message,checks,errors,missing,resourceSamples,aerialMetrics,deploymentTransitions,state:await getState().catch(()=>null),checkpointActors},null,2));
  await page.screenshot({path:out+'/failure.png'}).catch(()=>{});console.error(error);process.exitCode=1;
 }
 finally{clearInterval(resourceTimer);await browser.close();await new Promise(resolve=>server.close(resolve));}

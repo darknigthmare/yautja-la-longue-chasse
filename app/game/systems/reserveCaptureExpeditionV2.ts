@@ -185,7 +185,7 @@ export function reserveCaptureExpeditionAccessIssueV2(save: SaveGame): string | 
   const receipt = shipReceiptV161(save).receipt;
   if (!receipt) return 'Un vaisseau personnel réellement acquis et disponible est requis.';
   if (save.prologue) {
-    const access = evaluateChronicleAccess(save.prologue.chronicle, 'reserve-hunt', { shipId: receipt.shipId, personalShipAvailable: true });
+    const access = evaluateChronicleAccess(save.prologue.chronicle, 'reserve-hunt', { personalShipAvailable: true });
     if (!access.allowed) return access.missing.map(item => item.label).join(' · ');
   }
   return reserveCaptureSceneConflictV2(save);
