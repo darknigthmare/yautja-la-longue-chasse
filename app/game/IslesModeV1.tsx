@@ -362,7 +362,7 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
     let faceCue:{cue:YautjaVocalCue;at:number;receipt:YautjaVocalReceipt|null}|null=null;
     let cloakChangedAt=-100,cloakFromAmount=0,cloakRupture:YautjaCloakRupture="manual";
     let leap=freshPredatorLeapState(),leapPreview=previewIslesLeapV268(actor,map,movement,0);
-    let pausedNow=false,footstepAt=0,aiming=false,hunterDeadFor=0;
+    let pausedNow=false,aiming=false,hunterDeadFor=0;
     const accessibility=normalizeHuntAccessibilityV112(hunter.settings.huntAccessibility);
     let holdToggles=stepHoldTogglesV112(undefined,{up:false,aim:false},true);
     let aimTarget:IslesArsenalTargetV268|undefined;

@@ -1,4 +1,5 @@
-/** Run the unchanged full receiver and two-client browser gates in isolation.
+/** Run the native V272 full receiver and two-client browser gates in isolation.
+ * V277 waits for each public vision input to reach its observed mode.
  * No source transform, retries, packet-clock rewrite or admission relaxation.
  * All native public bytes are served by the original pinned Git servers. */
 import assert from 'node:assert/strict';
@@ -24,7 +25,7 @@ const report = {
   sourceCommit: execFileSync('git', ['rev-parse', 'HEAD'], {cwd: root, encoding: 'utf8'}).trim(),
   runnerSha256: sha256(await readFile(fileURLToPath(import.meta.url))),
   thresholdsUnchanged: {voiceStartAgeMs: 250, poseFreshMs: 750, maskFlashDurationMs: 560},
-  scope: 'Original receiver13 and multiclient21 scripts, complete native scenes, real transport and audio; one attempt per selected suite.',
+  scope: 'Native V272 receiver13 and multiclient21 recipes with V277 observed vision-input sequencing, complete native scenes, real transport and audio; one attempt per selected suite.',
   limits: ['Software Chromium does not establish target-device FPS.', 'Gameplay and timing proofs do not certify artistic or franchise sound fidelity.'],
   cases: [],
 };
@@ -35,7 +36,7 @@ for (const specification of specifications) {
   const stdout = createWriteStream(join(directory, 'stdout.log'));
   const stderr = createWriteStream(join(directory, 'stderr.log'));
   const startedAt = new Date().toISOString();
-  console.log(`The Isles V277: starting ${specification.id}, expected ${specification.expected} original checks.`);
+  console.log(`The Isles V277: starting ${specification.id}, expected ${specification.expected} native checks.`);
   const result = await new Promise(resolveResult => {
     const child = spawn(process.execPath, [specification.script], {
       cwd: root, env: {...process.env, [specification.variable]: directory}, stdio: ['ignore', 'pipe', 'pipe'],

@@ -298,9 +298,11 @@ try {
   await page.setViewportSize({ width: 390, height: 844 });
   await touch(lure.getByRole("button", { name: "Fixer au corps", exact: true }));
   await touch(lure.getByRole("button", { name: "Voix suivante pour le leurre sonore", exact: true }));
+  // The native rite registry accepts a lethal-contact proof only in a live hunt.
+  // Resume through the same touchscreen control before admitting the prey.
+  await touch(page.getByRole("button", { name: "Reprendre", exact: true }));
   const corpseId = await page.evaluate(() => window.huntMimicryManagementV276.admitCorpse());
   const corpseCharges = (await state()).slots[0].charges;
-  await touch(page.getByRole("button", { name: "Reprendre", exact: true }));
   await touch(page.locator("summary").filter({ hasText: "Équipement et techniques" }));
   await touch(page.getByRole("button", { name: /^Leurre audio \d/ }));
   await page.waitForFunction(id => window.huntMimicryManagementV276.state().traps.some(trap => trap.mimicryV275.anchor?.corpseId === id && trap.mimicryV275.pulseSerial > 0), corpseId);

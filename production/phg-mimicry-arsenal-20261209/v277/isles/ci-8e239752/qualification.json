@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "status": "PARTIAL_RECEIVER_PASS_MULTICLIENT_INPUT_SEQUENCE_BLOCKED",
+  "head": "8e2397522bcd9f96aafe65e4844813888b71323c",
+  "run": 48414312957,
+  "runUrl": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48414312957",
+  "freshnessLimitsMs": {
+    "voice": 250,
+    "pose": 750,
+    "maskFlash": 560
+  },
+  "receiver": {
+    "report": "receiver-verification.json",
+    "sha256": "3bb08a952dd88e3f0ab2a0b7fa99e2b569bb152df0b27ab258f769013491e002",
+    "status": "PASS",
+    "passed": 13,
+    "expected": 13,
+    "errors": [],
+    "job": 148698085194,
+    "artifact": 16340342140,
+    "artifactSha256": "1d15a499e741b22c2d3372d1ab76f559fb34e128ba432199406a19f9bf2d6f26",
+    "artifactUrl": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48414312957/artifacts/16340342140",
+    "admittedStartAgeMaxMs": 150.40000000002328,
+    "changedDuringRun": []
+  },
+  "multiclient": {
+    "report": "multiclient-verification.json",
+    "sha256": "7353fbbcdd2cc9e2f465adf6ce555315dbd6aba5d0d6215baec91c237955ea76",
+    "status": "FAIL",
+    "passed": 4,
+    "expected": 21,
+    "errors": [],
+    "job": 148698085146,
+    "artifact": 16340986719,
+    "artifactSha256": "ec1ba5ab7c2d9dee352aec9df9f3ced8936fdd060a0819b1dc550dea708474c9",
+    "artifactUrl": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48414312957/artifacts/16340986719",
+    "notReached": 17,
+    "failure": "Timeout returning from thermal to normal after three immediate public KeyX presses. Runtime trace B reached electro and never reached predtech or normal. Public edge inputs use a Set consumed once per simulation update.",
+    "crashes": [],
+    "contextEvents": [],
+    "nativeAssetErrors": []
+  },
+  "followup": "The harness now waits for each observed electro, predtech and normal mode after its public key press, matching the receiver recipe. This correction was not part of head 8e239752 and requires a new CI run. No gameplay threshold, timeout or product input handling was changed.",
+  "limitations": [
+    "Receiver 13/13 is qualified only on the stated head and isolated CI environment.",
+    "The multiclient recipe stopped before the voice checks and remains unqualified.",
+    "No causal scheduler improvement, FPS gain, target-device performance or artistic 1:1 certification is claimed.",
+    "Original downloaded reports and prior local failures are preserved byte-for-byte; artifact links retain all captures and logs."
+  ]
+}

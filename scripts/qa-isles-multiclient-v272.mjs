@@ -145,7 +145,9 @@ try{
   check('manual network flash reaches the optical layer while the native peer remains camouflaged',{visual:optics.visual,pulseObservedAt:optics.state,scope:'Active optical telemetry latched after a real update; the separately timed scene capture may follow the pulse. Not an isolated pixel-difference certification.'});
   await focus(b);await key(b,'press','KeyX');await b.waitForFunction(()=>window.__islesV1.vision()==='thermal');
   assert.equal((await state(a)).vision,'normal');await shot(b,'08-cloaked-hunter-in-observer-thermal');await shot(b,'09-native-thermal-pieces',(await peerA()).id);
-  for(let i=0;i<3;i++)await key(b,'press','KeyX');await b.waitForFunction(()=>window.__islesV1.vision()==='normal');
+  // Public edge inputs are consumed once per simulation update. Wait for each
+  // observed mode so three automated presses cannot coalesce into one edge.
+  for(const mode of ['electro','predtech','normal']){await key(b,'press','KeyX');await b.waitForFunction(mode=>window.__islesV1.vision()===mode,mode);}
   await key(a,'press','KeyC');check('optical cloak and per-piece spectral response belong to each observer');
   await key(b,'press','KeyO');await a.waitForFunction(()=>window.__islesV1.hunterVisuals().some(v=>v.id.startsWith('remote:')&&v.maskWorn===false));
   await shot(a,'10-native-bare-feral',(await peerB()).id);await audioReady(a);await audioReady(b);

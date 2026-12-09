@@ -32,6 +32,10 @@ Les preuves de cette continuation sont conservées dans `production/phg-mimicry-
 
 Avant publication, les tests natifs du disque et leurs régressions donnent 32/32, la préécoute 9/9 et l'ordonnanceur avec ses sondes 13/13. La recette de pause a confirmé la navigation à la manette et servi 182 ressources demandées sans absence avant interruption. Les deux premiers essais se sont arrêtés dans le contrôle temporel de la préécoute ; le troisième a perdu son renderer. Le scénario de seize contrôles et les deux scénarios réseau sont donc également exécutés sur des machines CI isolées. Ces résultats locaux ne sont pas assimilés à une validation complète du navigateur.
 
+La première qualification CI sur `8e239752` confirme la compilation complète et les parcours natifs d'équipement. Le receveur The Isles réussit 13/13. L'interface mimicry atteint 13/16, avec 213 ressources servies, aucune absence observée et aucune erreur navigateur collectée. Son scénario de cadavre appelait le contact létal pendant la pause ; il reprend désormais la chasse par la commande tactile avant ce contact. La recette à deux clients atteignait 4/21 avant trois changements de vision coalescés dans une même image ; elle attend désormais chaque mode affiché. Ces défauts de préparation et leurs rapports d'origine sont conservés dans les sous-dossiers `ci-8e239752` et `native-mimicry-ci-8e239752`.
+
+Les tests extrayant les callbacks de reprise et de perte de focus sont également raccordés au vrai contrôleur de préécoute et vérifient son arrêt et sa libération. Aucune assertion historique n'est supprimée. Les résultats finaux et l'inventaire officiel correspondant à la tête qualifiée sont suivis séparément dans `docs/qa/current-integration-20261208/`, sans attribuer les résultats de `8e239752` aux corrections suivantes.
+
 ## Limites artistiques
 
 La validation des commandes, de l'audio, des collisions et de la sauvegarde ne certifie pas les illustrations 1:1. Les cinq images PHG V275 gardent leur statut `generated-unvalidated` / `not-certified-1-to-1`. Les références Elder et Wrist Launcher encore partielles sont documentées dans [l'audit V276](phg-art-v276-20261209.md).

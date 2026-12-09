@@ -106,6 +106,8 @@ function Fixture() {
     audit.loseNextConfirmation = () => { faults.armReadFailure = true; };
     audit.admitCorpse = () => {
       const g = audit.runtime.game, prey = structuredClone(audit.preyTemplate);
+      if (g.paused || !["tracking", "target"].includes(g.phase))
+        throw Error("Resume the native hunt before admitting lethal contact; its rite registry rejects suspended proofs");
       if (!prey) throw Error("No native encounter prey available");
       Object.assign(prey, { x: g.player.x + g.player.width / 2 + 45 - prey.width / 2,
         y: g.world.floorY - prey.height, health: prey.maxHealth, active: true, alive: true,
