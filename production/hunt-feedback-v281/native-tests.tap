@@ -1,0 +1,1149 @@
+TAP version 13
+# Subtest: anatomical tables are species-specific and never invent universal human or synthetic meat
+ok 1 - anatomical tables are species-specific and never invent universal human or synthetic meat
+  ---
+  duration_ms: 1.82853
+  type: 'test'
+  ...
+# Subtest: the explicit human skull stock admits only the allowlisted worthy combatant and rejects protected or mismatched proof
+ok 2 - the explicit human skull stock admits only the allowlisted worthy combatant and rejects protected or mismatched proof
+  ---
+  duration_ms: 7.963626
+  type: 'test'
+  ...
+# Subtest: human skull extraction uses the same finite quality, pack and interruption contract and validates saved receipts
+ok 3 - human skull extraction uses the same finite quality, pack and interruption contract and validates saved receipts
+  ---
+  duration_ms: 4.272713
+  type: 'test'
+  ...
+# Subtest: all real hits contribute deterministic damage and excessive finishing damage costs integrity
+ok 4 - all real hits contribute deterministic damage and excessive finishing damage costs integrity
+  ---
+  duration_ms: 0.27076
+  type: 'test'
+  ...
+# Subtest: analysis must precede the irreversible finite extraction and improves its previewed quality
+ok 5 - analysis must precede the irreversible finite extraction and improves its previewed quality
+  ---
+  duration_ms: 1.757494
+  type: 'test'
+  ...
+# Subtest: skin requires preparation; a full or changed pack never consumes a part
+ok 6 - skin requires preparation; a full or changed pack never consumes a part
+  ---
+  duration_ms: 1.769563
+  type: 'test'
+  ...
+# Subtest: the analysis preview shares the command prerequisite before and after irreversible extraction or deposit
+ok 7 - the analysis preview shares the command prerequisite before and after irreversible extraction or deposit
+  ---
+  duration_ms: 1.87059
+  type: 'test'
+  ...
+# Subtest: completed analysis remains unavailable without blocking analysis of another corpse
+ok 8 - completed analysis remains unavailable without blocking analysis of another corpse
+  ---
+  duration_ms: 0.540244
+  type: 'test'
+  ...
+# Subtest: damage, lost tool, source or footing interrupt anatomy without a specimen
+ok 9 - damage, lost tool, source or footing interrupt anatomy without a specimen
+  ---
+  duration_ms: 0.549827
+  type: 'test'
+  ...
+# Subtest: transport and attachment are separate, require real capacity and cannot occupy one hook twice
+ok 10 - transport and attachment are separate, require real capacity and cannot occupy one hook twice
+  ---
+  duration_ms: 1.398341
+  type: 'test'
+  ...
+# Subtest: drop preserves the single original source and an unfinished hang preserves no attachment
+ok 11 - drop preserves the single original source and an unfinished hang preserves no attachment
+  ---
+  duration_ms: 0.811316
+  type: 'test'
+  ...
+# Subtest: restoration cross-checks attachment and anatomy against the real source, tool and geometry
+ok 12 - restoration cross-checks attachment and anatomy against the real source, tool and geometry
+  ---
+  duration_ms: 2.321654
+  type: 'test'
+  ...
+# Subtest: socket authoring uses real structural geometry and excludes decoration, narrow supports and blocked space
+ok 13 - socket authoring uses real structural geometry and excludes decoration, narrow supports and blocked space
+  ---
+  duration_ms: 0.401565
+  type: 'test'
+  ...
+# Subtest: legacy corpse anatomy is derived from its real actor rather than a universal fallback mass
+ok 14 - legacy corpse anatomy is derived from its real actor rather than a universal fallback mass
+  ---
+  duration_ms: 0.490686
+  type: 'test'
+  ...
+# Subtest: deposit creates one physical position without freeing or copying the harvested anatomy
+ok 15 - deposit creates one physical position without freeing or copying the harvested anatomy
+  ---
+  duration_ms: 2.961585
+  type: 'test'
+  ...
+# Subtest: a stable branch-edge deposit stays on the same ledge and can be retrieved
+ok 16 - a stable branch-edge deposit stays on the same ledge and can be retrieved
+  ---
+  duration_ms: 1.212075
+  type: 'test'
+  ...
+# Subtest: a stale grounded flag cannot authorize an unsupported deposit
+ok 17 - a stale grounded flag cannot authorize an unsupported deposit
+  ---
+  duration_ms: 0.564751
+  type: 'test'
+  ...
+# Subtest: pick up returns the same item once without changing source or completion receipt
+ok 18 - pick up returns the same item once without changing source or completion receipt
+  ---
+  duration_ms: 0.419415
+  type: 'test'
+  ...
+# Subtest: drop and take refuse airborne without altering the unique item
+ok 19 - drop and take refuse airborne without altering the unique item
+  ---
+  duration_ms: 0.36876
+  type: 'test'
+  ...
+# Subtest: drop and take refuse climbing without altering the unique item
+ok 20 - drop and take refuse climbing without altering the unique item
+  ---
+  duration_ms: 0.228586
+  type: 'test'
+  ...
+# Subtest: drop and take refuse dead without altering the unique item
+ok 21 - drop and take refuse dead without altering the unique item
+  ---
+  duration_ms: 0.191562
+  type: 'test'
+  ...
+# Subtest: drop and take refuse invalidhealth without altering the unique item
+ok 22 - drop and take refuse invalidhealth without altering the unique item
+  ---
+  duration_ms: 0.125223
+  type: 'test'
+  ...
+# Subtest: drop and take refuse nonfinite without altering the unique item
+ok 23 - drop and take refuse nonfinite without altering the unique item
+  ---
+  duration_ms: 0.190492
+  type: 'test'
+  ...
+# Subtest: drop and take refuse invalidbody without altering the unique item
+ok 24 - drop and take refuse invalidbody without altering the unique item
+  ---
+  duration_ms: 0.190498
+  type: 'test'
+  ...
+# Subtest: suspended or busy manipulation does no work: {"suspended":true}
+ok 25 - suspended or busy manipulation does no work: {"suspended":true}
+  ---
+  duration_ms: 1.757758
+  type: 'test'
+  ...
+# Subtest: suspended or busy manipulation does no work: {"operationActive":true}
+ok 26 - suspended or busy manipulation does no work: {"operationActive":true}
+  ---
+  duration_ms: 0.172909
+  type: 'test'
+  ...
+# Subtest: a stash cannot manufacture an item absent from the finite source registry
+ok 27 - a stash cannot manufacture an item absent from the finite source registry
+  ---
+  duration_ms: 0.398138
+  type: 'test'
+  ...
+# Subtest: pickup uses true two dimensional distance and requires a settled source
+ok 28 - pickup uses true two dimensional distance and requires a settled source
+  ---
+  duration_ms: 1.896979
+  type: 'test'
+  ...
+# Subtest: solid occlusion blocks retrieval while a one-way ledge remains traversable
+ok 29 - solid occlusion blocks retrieval while a one-way ledge remains traversable
+  ---
+  duration_ms: 0.280198
+  type: 'test'
+  ...
+# Subtest: mass volume and free depot slots all gate retrieval without losing the world item
+ok 30 - mass volume and free depot slots all gate retrieval without losing the world item
+  ---
+  duration_ms: 0.58721
+  type: 'test'
+  ...
+# Subtest: paused serialization retains the same stash and rejects duplicate nonfinite or foreign positions
+ok 31 - paused serialization retains the same stash and rejects duplicate nonfinite or foreign positions
+  ---
+  duration_ms: 0.851955
+  type: 'test'
+  ...
+# Subtest: a deposited item stays on its authored ledge and falls when that support disappears
+ok 32 - a deposited item stays on its authored ledge and falls when that support disappears
+  ---
+  duration_ms: 0.52937
+  type: 'test'
+  ...
+# Subtest: swept contact catches a thin ledge at high fall speed without tunneling
+ok 33 - swept contact catches a thin ledge at high fall speed without tunneling
+  ---
+  duration_ms: 0.243637
+  type: 'test'
+  ...
+# Subtest: deposit reduces carried load without changing ownership, and retrieval restores that exact load
+ok 34 - deposit reduces carried load without changing ownership, and retrieval restores that exact load
+  ---
+  duration_ms: 0.300648
+  type: 'test'
+  ...
+# Subtest: a field tool is purchased once with clan marks and does not use either charged gear slot
+ok 35 - a field tool is purchased once with clan marks and does not use either charged gear slot
+  ---
+  duration_ms: 4.089084
+  type: 'test'
+  ...
+# Subtest: unknown tools, invalid balances and insufficient funds never grant or debit anything
+ok 36 - unknown tools, invalid balances and insufficient funds never grant or debit anything
+  ---
+  duration_ms: 1.232655
+  type: 'test'
+  ...
+# Subtest: save normalization preserves a purchased tool, deduplicates it, and grants none to older campaigns
+ok 37 - save normalization preserves a purchased tool, deduplicates it, and grants none to older campaigns
+  ---
+  duration_ms: 24.415396
+  type: 'test'
+  ...
+# Subtest: the real runtime only unlocks flaying with a purchased tool and keeps suspension locked
+ok 38 - the real runtime only unlocks flaying with a purchased tool and keeps suspension locked
+  ---
+  duration_ms: 3.10698
+  type: 'test'
+  ...
+# Subtest: damage or departure cancels flaying; pause preserves its exact unfinished progress
+ok 39 - damage or departure cancels flaying; pause preserves its exact unfinished progress
+  ---
+  duration_ms: 0.375766
+  type: 'test'
+  ...
+# Subtest: marked and flayed discoveries retain their actual different fear through checkpoint restore
+ok 40 - marked and flayed discoveries retain their actual different fear through checkpoint restore
+  ---
+  duration_ms: 2.679649
+  type: 'test'
+  ...
+# Subtest: legacy marks restore without a tool or invented historic corpses
+ok 41 - legacy marks restore without a tool or invented historic corpses
+  ---
+  duration_ms: 0.999401
+  type: 'test'
+  ...
+# Subtest: an unfinished flaying gesture only resumes under the same real owner with the tool
+ok 42 - an unfinished flaying gesture only resumes under the same real owner with the tool
+  ---
+  duration_ms: 0.688727
+  type: 'test'
+  ...
+# Subtest: tests/harvest-inventory-v112.test.mjs
+not ok 4 - tests/harvest-inventory-v112.test.mjs
+  ---
+  duration_ms: 2400.237667
+  type: 'test'
+  location: '/workspace/scratch/ca73ac7f3d23/yautja-gore-v281/tests/harvest-inventory-v112.test.mjs:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: ~
+  signal: 'SIGKILL'
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: native admission, walk, direction reversal and pause keep one pure carry descriptor on the moving actor
+ok 44 - native admission, walk, direction reversal and pause keep one pure carry descriptor on the moving actor
+  ---
+  duration_ms: 274.744532
+  type: 'test'
+  ...
+# Subtest: native melee, jump and medicomp inputs release the carry before their own action without another harvest
+ok 45 - native melee, jump and medicomp inputs release the carry before their own action without another harvest
+  ---
+  duration_ms: 414.47102
+  type: 'test'
+  ...
+# Subtest: switching gore mode follows the actual native sprite origin or reduced body without changing the transported actor
+ok 46 - switching gore mode follows the actual native sprite origin or reduced body without changing the transported actor
+  ---
+  duration_ms: 111.768203
+  type: 'test'
+  ...
+# Subtest: the native companion render facades cannot inherit the player’s carried body or change its registry
+ok 47 - the native companion render facades cannot inherit the player’s carried body or change its registry
+  ---
+  duration_ms: 94.315343
+  type: 'test'
+  ...
+# Subtest: V279 moves the secondary cue away from native carrying hands and body through a real reversal and pause
+ok 48 - V279 moves the secondary cue away from native carrying hands and body through a real reversal and pause
+  ---
+  duration_ms: 87.060163
+  type: 'test'
+  ...
+# Subtest: V279 protects both gore modes and missing human artwork, then restores the native cue on drop
+ok 49 - V279 protects both gore modes and missing human artwork, then restores the native cue on drop
+  ---
+  duration_ms: 91.94149
+  type: 'test'
+  ...
+# Subtest: V279 protects a native-size admitted hoist through pulls, pause, interruption and reattachment
+ok 50 - V279 protects a native-size admitted hoist through pulls, pause, interruption and reattachment
+  ---
+  duration_ms: 630.747181
+  type: 'test'
+  ...
+# Subtest: only the current eligible carried corpse exposes a strap, and its anchor is copied without moving it
+ok 51 - only the current eligible carried corpse exposes a strap, and its anchor is copied without moving it
+  ---
+  duration_ms: 1.832191
+  type: 'test'
+  ...
+# Subtest: native plus 76 retargeted anatomies retain exact locomotion and segment lengths with the load on either side
+ok 52 - native plus 76 retargeted anatomies retain exact locomotion and segment lengths with the load on either side
+  ---
+  duration_ms: 979.360479
+  type: 'test'
+  ...
+# Subtest: both hands hold a reachable near strap instead of stretching toward remote loads
+ok 53 - both hands hold a reachable near strap instead of stretching toward remote loads
+  ---
+  duration_ms: 15.712869
+  type: 'test'
+  ...
+# Subtest: native carry and load line mirror around the player while retaining the authored walking phase
+ok 54 - native carry and load line mirror around the player while retaining the authored walking phase
+  ---
+  duration_ms: 0.688376
+  type: 'test'
+  ...
+# Subtest: pause/reload and reduced motion reconstruct the same grasp without a second clock or inherited hand weapon aim
+ok 55 - pause/reload and reduced motion reconstruct the same grasp without a second clock or inherited hand weapon aim
+  ---
+  duration_ms: 2.419129
+  type: 'test'
+  ...
+# Subtest: the drawn strap uses both real palms and the load anchor, preserving parent alpha and canvas state
+ok 56 - the drawn strap uses both real palms and the load anchor, preserving parent alpha and canvas state
+  ---
+  duration_ms: 2.6712
+  type: 'test'
+  ...
+# /workspace/scratch/586f50eeadcf/yautja-review/node_modules/esbuild/lib/main.js:1230
+#       if (error) return callback(new Error(error), null);
+#                                  ^
+# Error: The service was stopped
+#     at /workspace/scratch/586f50eeadcf/yautja-review/node_modules/esbuild/lib/main.js:1230:34
+#     at responseCallbacks.<computed> (/workspace/scratch/586f50eeadcf/yautja-review/node_modules/esbuild/lib/main.js:884:9)
+#     at Socket.afterClose (/workspace/scratch/586f50eeadcf/yautja-review/node_modules/esbuild/lib/main.js:875:28)
+#     at Socket.emit (node:events:526:24)
+#     at endReadableNT (node:internal/streams/readable:1783:12)
+#     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+# Node.js v24.22.3
+# Subtest: tests/hunt-carcass-transport-v277.test.mjs
+not ok 7 - tests/hunt-carcass-transport-v277.test.mjs
+  ---
+  duration_ms: 1626.53655
+  type: 'test'
+  location: '/workspace/scratch/ca73ac7f3d23/yautja-gore-v281/tests/hunt-carcass-transport-v277.test.mjs:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: a confirmed unique gesture has one completion cue; interruption and a restored ledger have none
+ok 58 - a confirmed unique gesture has one completion cue; interruption and a restored ledger have none
+  ---
+  duration_ms: 2.56839
+  type: 'test'
+  ...
+# Subtest: work cues follow simulation strokes without replay on pause, repaint, rollback or a long frame burst
+ok 59 - work cues follow simulation strokes without replay on pause, repaint, rollback or a long frame burst
+  ---
+  duration_ms: 0.544578
+  type: 'test'
+  ...
+# Subtest: field and canopy cues respect the existing unready audio transport and optional authored sound fallback
+ok 60 - field and canopy cues respect the existing unready audio transport and optional authored sound fallback
+  ---
+  duration_ms: 0.720785
+  type: 'test'
+  ...
+# Subtest: original cues remain quiet, short, finite and distinct on the effects clock
+ok 61 - original cues remain quiet, short, finite and distinct on the effects clock
+  ---
+  duration_ms: 0.757546
+  type: 'test'
+  ...
+# Subtest: all 32 persisted techniques have distinct stance, contact path and actual timing; legacy output stays identical
+ok 62 - all 32 persisted techniques have distinct stance, contact path and actual timing; legacy output stays identical
+  ---
+  duration_ms: 103.754343
+  type: 'test'
+  ...
+# Subtest: each anatomy keeps its original soles and limb lengths for every new variant, lift and hold
+ok 63 - each anatomy keeps its original soles and limb lengths for every new variant, lift and hold
+  ---
+  duration_ms: 5711.864595
+  type: 'test'
+  ...
+# Subtest: visible cuts use the real blade; the support palm contacts the body or remains naturally free
+ok 64 - visible cuts use the real blade; the support palm contacts the body or remains naturally free
+  ---
+  duration_ms: 370.805468
+  type: 'test'
+  ...
+# Subtest: new trophies detach once after tool withdrawal and have anatomically separate held categories
+ok 65 - new trophies detach once after tool withdrawal and have anatomically separate held categories
+  ---
+  duration_ms: 11.404916
+  type: 'test'
+  ...
+# Subtest: admitted small and large bodies retain real blade contact near the reach boundary
+ok 66 - admitted small and large bodies retain real blade contact near the reach boundary
+  ---
+  duration_ms: 1210.230492
+  type: 'test'
+  ...
+# Subtest: reduced motion holds each cutting stance still and pause/reload preserves its exact registered frame
+ok 67 - reduced motion holds each cutting stance still and pause/reload preserves its exact registered frame
+  ---
+  duration_ms: 428.628175
+  type: 'test'
+  ...
+# Subtest: new cut and sound markers do not depend on frame count or repeat across interruption or restored techniques
+ok 68 - new cut and sound markers do not depend on frame count or repeat across interruption or restored techniques
+  ---
+  duration_ms: 178.950994
+  type: 'test'
+  ...
+# Subtest: suspended source points stay explicit and raise the working posture without changing soles
+ok 69 - suspended source points stay explicit and raise the working posture without changing soles
+  ---
+  duration_ms: 0.810236
+  type: 'test'
+  ...
+# Subtest: admission checks the selected suspended source contact and rejects an old near-rim false positive
+ok 70 - admission checks the selected suspended source contact and rejects an old near-rim false positive
+  ---
+  duration_ms: 252.781716
+  type: 'test'
+  ...
+# Subtest: suspended torso and native elbow use the same selected-technique reach check as head and spine
+ok 71 - suspended torso and native elbow use the same selected-technique reach check as head and spine
+  ---
+  duration_ms: 506.193887
+  type: 'test'
+  ...
+# Subtest: historical calls and checkpoints preserve their exact base time, shape, raw stage and quality
+ok 72 - historical calls and checkpoints preserve their exact base time, shape, raw stage and quality
+  ---
+  duration_ms: 5.633868
+  type: 'test'
+  ...
+# Subtest: all work families expose two stable alternatives for each of the two admitted methods
+ok 73 - all work families expose two stable alternatives for each of the two admitted methods
+  ---
+  duration_ms: 4.156372
+  type: 'test'
+  ...
+# Subtest: quick and careful admission, preview and live worn-tool clock agree without changing elapsed units
+ok 74 - quick and careful admission, preview and live worn-tool clock agree without changing elapsed units
+  ---
+  duration_ms: 5.084153
+  type: 'test'
+  ...
+# Subtest: all harvest families complete either method as one finite specimen with one matching receipt
+ok 75 - all harvest families complete either method as one finite specimen with one matching receipt
+  ---
+  duration_ms: 11.164527
+  type: 'test'
+  ...
+# Subtest: care preserves more of the available quality, never repairs battle damage and never grants workshop stages
+ok 76 - care preserves more of the available quality, never repairs battle damage and never grants workshop stages
+  ---
+  duration_ms: 0.96762
+  type: 'test'
+  ...
+# Subtest: new anatomical actions require explicit species and the same worthy, unprotected live human proof
+ok 77 - new anatomical actions require explicit species and the same worthy, unprotected live human proof
+  ---
+  duration_ms: 1.254037
+  type: 'test'
+  ...
+# Subtest: head plus separate spine and one forearm stay finite, while combined skull consumes both head and spine
+ok 78 - head plus separate spine and one forearm stay finite, while combined skull consumes both head and spine
+  ---
+  duration_ms: 3.991501
+  type: 'test'
+  ...
+# Subtest: depositing and recovering a raw head preserves its quality, gesture and consumed stock
+ok 79 - depositing and recovering a raw head preserves its quality, gesture and consumed stock
+  ---
+  duration_ms: 1.607372
+  type: 'test'
+  ...
+# Subtest: pause/reload freezes a chosen gesture; injury interrupts it without stock or wear and retry is stable
+ok 80 - pause/reload freezes a chosen gesture; injury interrupts it without stock or wear and retry is stable
+  ---
+  duration_ms: 3.831132
+  type: 'test'
+  ...
+# Subtest: changed capacity, ownership, anatomy or physical contact cancels both methods without completion
+ok 81 - changed capacity, ownership, anatomy or physical contact cancels both methods without completion
+  ---
+  duration_ms: 2.786975
+  type: 'test'
+  ...
+# Subtest: invalid methods and cross-action or missing technique metadata are refused without migrating legacy gestures
+ok 82 - invalid methods and cross-action or missing technique metadata are refused without migrating legacy gestures
+  ---
+  duration_ms: 1.979429
+  type: 'test'
+  ...
+# Subtest: quick flaying records its skin damage ceiling and later careful extraction cannot reverse it
+ok 83 - quick flaying records its skin damage ceiling and later careful extraction cannot reverse it
+  ---
+  duration_ms: 3.152871
+  type: 'test'
+  ...
+# Subtest: returning several real parts of one prey earns one existing return bonus and consumes only completed tool uses
+ok 84 - returning several real parts of one prey earns one existing return bonus and consumes only completed tool uses
+  ---
+  duration_ms: 2.324709
+  type: 'test'
+  ...
+# Subtest: a new raw take uses every existing paid conservation step, preserves its method and quality, then archives once
+ok 85 - a new raw take uses every existing paid conservation step, preserves its method and quality, then archives once
+  ---
+  duration_ms: 73.254868
+  type: 'test'
+  ...
+# Subtest: invented anatomy, incompatible claims and missing receipt cannot be imported, carried, returned or conserved
+ok 86 - invented anatomy, incompatible claims and missing receipt cannot be imported, carried, returned or conserved
+  ---
+  duration_ms: 1.105763
+  type: 'test'
+  ...
+# Subtest: method-specific reach owns preview, admission and every live tick instead of the legacy contact point
+ok 87 - method-specific reach owns preview, admission and every live tick instead of the legacy contact point
+  ---
+  duration_ms: 1.288779
+  type: 'test'
+  ...
+# Subtest: a method reach callback cannot bypass walls, footing or occupied hands and never changes absent-method legacy work
+ok 88 - a method reach callback cannot bypass walls, footing or occupied hands and never changes absent-method legacy work
+  ---
+  duration_ms: 0.952842
+  type: 'test'
+  ...
+# Subtest: an intact corpse can be carried, suspended and then carefully flayed once through valid save round trips
+ok 89 - an intact corpse can be carried, suspended and then carefully flayed once through valid save round trips
+  ---
+  duration_ms: 2.147158
+  type: 'test'
+  ...
+# Subtest: raw transport preserves mass and ownership restrictions, and raw suspension still needs explicit dishonor confirmation
+ok 90 - raw transport preserves mass and ownership restrictions, and raw suspension still needs explicit dishonor confirmation
+  ---
+  duration_ms: 1.357546
+  type: 'test'
+  ...
+# Subtest: only actual defeated proof registers; repeated callback preserves work and does not duplicate prey
+ok 91 - only actual defeated proof registers; repeated callback preserves work and does not duplicate prey
+  ---
+  duration_ms: 1.83952
+  type: 'test'
+  ...
+# Subtest: a rite is timed while threats remain live; pause freezes identity and damage cancels without completion
+ok 92 - a rite is timed while threats remain live; pause freezes identity and damage cancels without completion
+  ---
+  duration_ms: 1.699939
+  type: 'test'
+  ...
+# Subtest: flaying requires the acquired tool; suspension requires the carried body and a real higher mass-bearing support
+ok 93 - flaying requires the acquired tool; suspension requires the carried body and a real higher mass-bearing support
+  ---
+  duration_ms: 1.425237
+  type: 'test'
+  ...
+# Subtest: dishonor needs an explicit choice and negative consequence, never a rank or trophy grant
+ok 94 - dishonor needs an explicit choice and negative consequence, never a rank or trophy grant
+  ---
+  duration_ms: 0.721933
+  type: 'test'
+  ...
+# Subtest: actual witnesses add terror and awareness once, rather than an invisible passive damage bonus
+ok 95 - actual witnesses add terror and awareness once, rather than an invisible passive damage bonus
+  ---
+  duration_ms: 0.632713
+  type: 'test'
+  ...
+# Subtest: corpse position remains usable until erased; leave preserves the exact ledger
+ok 96 - corpse position remains usable until erased; leave preserves the exact ledger
+  ---
+  duration_ms: 0.353541
+  type: 'test'
+  ...
+# Subtest: the complete ledger round trips; absent legacy ledger invents no past corpses and a foreign owner cannot import it
+ok 97 - the complete ledger round trips; absent legacy ledger invents no past corpses and a foreign owner cannot import it
+  ---
+  duration_ms: 1.230766
+  type: 'test'
+  ...
+# Subtest: an admitted legacy attachment (missing hung) survives a fall, reload and repeat hoist
+ok 98 - an admitted legacy attachment (missing hung) survives a fall, reload and repeat hoist
+  ---
+  duration_ms: 256.142943
+  type: 'test'
+  ...
+# Subtest: an admitted legacy attachment (false hung) survives a fall, reload and repeat hoist
+ok 99 - an admitted legacy attachment (false hung) survives a fall, reload and repeat hoist
+  ---
+  duration_ms: 89.622356
+  type: 'test'
+  ...
+# Subtest: legacy normalization cannot manufacture a missing hang receipt or invent an attachment from an old receipt
+ok 100 - legacy normalization cannot manufacture a missing hang receipt or invent an attachment from an old receipt
+  ---
+  duration_ms: 73.070573
+  type: 'test'
+  ...
+# Subtest: a live skull extraction on an admitted suspended body switches drips to the visibly severed neck before its receipt
+ok 101 - a live skull extraction on an admitted suspended body switches drips to the visibly severed neck before its receipt
+  ---
+  duration_ms: 286.133242
+  type: 'test'
+  ...
+# Subtest: interruption before a skull receipt restores the visible head and its emitter without granting a specimen
+ok 102 - interruption before a skull receipt restores the visible head and its emitter without granting a specimen
+  ---
+  duration_ms: 86.260946
+  type: 'test'
+  ...
+# Subtest: erasing a suspended body frees its real socket for a second admitted body while preserving the original receipts
+ok 103 - erasing a suspended body frees its real socket for a second admitted body while preserving the original receipts
+  ---
+  duration_ms: 98.434523
+  type: 'test'
+  ...
+# Subtest: a normally erased hanging body already stops generating new blood
+ok 104 - a normally erased hanging body already stops generating new blood
+  ---
+  duration_ms: 48.697573
+  type: 'test'
+  ...
+# Subtest: a valid older erased-body checkpoint releases its historic attachment even when that support is gone
+ok 105 - a valid older erased-body checkpoint releases its historic attachment even when that support is gone
+  ---
+  duration_ms: 36.812065
+  type: 'test'
+  ...
+# Subtest: a detached real corpse can be hauled onto a new socket without a second ritual or specimen
+ok 106 - a detached real corpse can be hauled onto a new socket without a second ritual or specimen
+  ---
+  duration_ms: 325.222342
+  type: 'test'
+  ...
+# Subtest: damage cancels a repeated hoist and the same body can be picked up and reattached afterwards
+ok 107 - damage cancels a repeated hoist and the same body can be picked up and reattached afterwards
+  ---
+  duration_ms: 75.891276
+  type: 'test'
+  ...
+# Subtest: a paused and serialized repeat hoist resumes the same operation and keeps one hang receipt
+ok 108 - a paused and serialized repeat hoist resumes the same operation and keeps one hang receipt
+  ---
+  duration_ms: 60.55877
+  type: 'test'
+  ...
+# Subtest: an old hang receipt does not bypass a missing support, occupied hands, footing, obstruction or mass limit
+ok 109 - an old hang receipt does not bypass a missing support, occupied hands, footing, obstruction or mass limit
+  ---
+  duration_ms: 45.592182
+  type: 'test'
+  ...
+# Subtest: rehanging preserves the previous dishonor and witnesses instead of charging or recording them again
+ok 110 - rehanging preserves the previous dishonor and witnesses instead of charging or recording them again
+  ---
+  duration_ms: 3.026914
+  type: 'test'
+  ...
+# Subtest: only the final real attachment emits the repeat hoist locking cue, never its old receipt or interruption
+ok 111 - only the final real attachment emits the repeat hoist locking cue, never its old receipt or interruption
+  ---
+  duration_ms: 46.149233
+  type: 'test'
+  ...
+# Subtest: only an existing finite attachment receives the foreground presentation pass
+ok 112 - only an existing finite attachment receives the foreground presentation pass
+  ---
+  duration_ms: 1.439379
+  type: 'test'
+  ...
+# Subtest: all cutting and extraction gestures keep their target below the existing hands and tool layers
+ok 113 - all cutting and extraction gestures keep their target below the existing hands and tool layers
+  ---
+  duration_ms: 0.255785
+  type: 'test'
+  ...
+# Subtest: analysis and markings do not change the attachment layer or create anatomical gestures
+ok 114 - analysis and markings do not change the attachment layer or create anatomical gestures
+  ---
+  duration_ms: 0.314268
+  type: 'test'
+  ...
+# Subtest: render-pass selection preserves the exact native support, pose and simulation input
+ok 115 - render-pass selection preserves the exact native support, pose and simulation input
+  ---
+  duration_ms: 1.091937
+  type: 'test'
+  ...
+# Subtest: clip bounds contain the fixed support, full moving cable and inverted anatomy in both swing directions
+ok 116 - clip bounds contain the fixed support, full moving cable and inverted anatomy in both swing directions
+  ---
+  duration_ms: 1.347928
+  type: 'test'
+  ...
+# Subtest: wide hoist slack remains in visual clipping bounds without moving the admitted socket
+ok 117 - wide hoist slack remains in visual clipping bounds without moving the admitted socket
+  ---
+  duration_ms: 0.42866
+  type: 'test'
+  ...
+# Subtest: native player and enemy hits emit species-correct blood only when real damage is accepted
+ok 118 - native player and enemy hits emit species-correct blood only when real damage is accepted
+  ---
+  duration_ms: 129.052082
+  type: 'test'
+  ...
+# Subtest: a completed native flay produces one ledger entry and cannot duplicate drops, rewards or a completion burst
+ok 119 - a completed native flay produces one ledger entry and cannot duplicate drops, rewards or a completion burst
+  ---
+  duration_ms: 61.844564
+  type: 'test'
+  ...
+# Subtest: damage cancels flaying and skull extraction; an interrupted hang creates no attachment or timestamp
+ok 120 - damage cancels flaying and skull extraction; an interrupted hang creates no attachment or timestamp
+  ---
+  duration_ms: 61.117898
+  type: 'test'
+  ...
+# Subtest: the native pause gate freezes blood and active work; repainting a corpse creates no drip
+ok 121 - the native pause gate freezes blood and active work; repainting a corpse creates no drip
+  ---
+  duration_ms: 8.484207
+  type: 'test'
+  ...
+# Subtest: a successful native hang uses the human sprite, then losing the real support removes its cable and releases the same actor
+ok 122 - a successful native hang uses the human sprite, then losing the real support removes its cable and releases the same actor
+  ---
+  duration_ms: 53.526946
+  type: 'test'
+  ...
+# Subtest: native capture preserves suspension identity while blood remains transient and old checkpoints remain admissible
+ok 123 - native capture preserves suspension identity while blood remains transient and old checkpoints remain admissible
+  ---
+  duration_ms: 87.929759
+  type: 'test'
+  ...
+# Subtest: real QTE equipment and explicit human skull harvest keep separate identities and settle each gain only once
+ok 124 - real QTE equipment and explicit human skull harvest keep separate identities and settle each gain only once
+  ---
+  duration_ms: 202.026613
+  type: 'test'
+  ...
+# Subtest: native rendering keeps V18 equipment intact and reserves the actual human head/spine for the explicit anatomical gesture
+ok 125 - native rendering keeps V18 equipment intact and reserves the actual human head/spine for the explicit anatomical gesture
+  ---
+  duration_ms: 126.332222
+  type: 'test'
+  ...
+# Subtest: mid-extraction draws the held skull over native and custom legs and armor, with the gripping hand in front
+ok 126 - mid-extraction draws the held skull over native and custom legs and armor, with the gripping hand in front
+  ---
+  duration_ms: 158.006945
+  type: 'test'
+  ...
+# Subtest: the actual hunt solver plants each selected anatomy before solving the working hand
+ok 127 - the actual hunt solver plants each selected anatomy before solving the working hand
+  ---
+  duration_ms: 4591.078809
+  type: 'test'
+  ...
+# Subtest: native admission uses selected arm proportions and refreshes the cosmetic choice even while paused
+ok 128 - native admission uses selected arm proportions and refreshes the cosmetic choice even while paused
+  ---
+  duration_ms: 8.616634
+  type: 'test'
+  ...
+# Subtest: checkpoint storage omits field appearance and a restored hunt retains the current cosmetic choice
+ok 129 - checkpoint storage omits field appearance and a restored hunt retains the current cosmetic choice
+  ---
+  duration_ms: 21.717999
+  type: 'test'
+  ...
+# Subtest: field work stows cosmetic hand props and removes the blade before the skull occupies that hand
+ok 130 - field work stows cosmetic hand props and removes the blade before the skull occupies that hand
+  ---
+  duration_ms: 119.351575
+  type: 'test'
+  ...
+# Subtest: native cutting bursts originate at the incision on the body for flaying and skull harvest
+ok 131 - native cutting bursts originate at the incision on the body for flaying and skull harvest
+  ---
+  duration_ms: 36.007369
+  type: 'test'
+  ...
+# Subtest: native V272 cut accents and skull separation are independent of frame partition and tool wear
+ok 132 - native V272 cut accents and skull separation are independent of frame partition and tool wear
+  ---
+  duration_ms: 503.321192
+  type: 'test'
+  ...
+# Subtest: native V272 field work freezes contacts in reduced motion and resumes without replaying cut effects
+ok 133 - native V272 field work freezes contacts in reduced motion and resumes without replaying cut effects
+  ---
+  duration_ms: 28.107104
+  type: 'test'
+  ...
+# Subtest: a suspended native carcass drips from its head, then from its remaining neck after a real skull receipt
+ok 134 - a suspended native carcass drips from its head, then from its remaining neck after a real skull receipt
+  ---
+  duration_ms: 111.060234
+  type: 'test'
+  ...
+# Subtest: a relocated structural socket keeps the confirmed cable, body and saved anchor together without repeating the hang
+ok 135 - a relocated structural socket keeps the confirmed cable, body and saved anchor together without repeating the hang
+  ---
+  duration_ms: 39.906338
+  type: 'test'
+  ...
+# Subtest: native hauling pauses, cancels and resumes its saved progress before one attachment receipt
+ok 136 - native hauling pauses, cancels and resumes its saved progress before one attachment receipt
+  ---
+  duration_ms: 42.287336
+  type: 'test'
+  ...
+# Subtest: native hauling keeps its palms and stowed props through interruption, then frees the hands after a real drop
+ok 137 - native hauling keeps its palms and stowed props through interruption, then frees the hands after a real drop
+  ---
+  duration_ms: 365.702687
+  type: 'test'
+  ...
+# Subtest: native left hang keeps its hook inside the cloak composite and releases the enlarged bounds
+ok 138 - native left hang keeps its hook inside the cloak composite and releases the enlarged bounds
+  ---
+  duration_ms: 248.549433
+  type: 'test'
+  ...
+# Subtest: native right hang keeps its hook inside the cloak composite and releases the enlarged bounds
+ok 139 - native right hang keeps its hook inside the cloak composite and releases the enlarged bounds
+  ---
+  duration_ms: 109.275373
+  type: 'test'
+  ...
+# Subtest: the actual hoist ends at the same resting elbow pose as its newly attached body
+ok 140 - the actual hoist ends at the same resting elbow pose as its newly attached body
+  ---
+  duration_ms: 2.55367
+  type: 'test'
+  ...
+# Subtest: both measured elbows stay fixed while their intact forearms rotate within the existing clearance
+ok 141 - both measured elbows stay fixed while their intact forearms rotate within the existing clearance
+  ---
+  duration_ms: 1.727377
+  type: 'test'
+  ...
+# Subtest: native suspended humans really render two jointed arm crops while ground and quiet bodies retain the original sprite
+ok 142 - native suspended humans really render two jointed arm crops while ground and quiet bodies retain the original sprite
+  ---
+  duration_ms: 2.700061
+  type: 'test'
+  ...
+# Subtest: missing or malformed suspension age cannot restart a violent swing or send invalid coordinates to Canvas
+ok 143 - missing or malformed suspension age cannot restart a violent swing or send invalid coordinates to Canvas
+  ---
+  duration_ms: 0.737674
+  type: 'test'
+  ...
+# Subtest: only the current eligible hang exposes its own real support and operation clock
+ok 144 - only the current eligible hang exposes its own real support and operation clock
+  ---
+  duration_ms: 2.463221
+  type: 'test'
+  ...
+# Subtest: 76 retargeted anatomies keep both complete foot matrices and authored limb lengths through the haul
+ok 145 - 76 retargeted anatomies keep both complete foot matrices and authored limb lengths through the haul
+  ---
+  duration_ms: 395.100357
+  type: 'test'
+  ...
+# Subtest: the two pulls move the real grips down the free strand and release to the exact standing pose
+ok 146 - the two pulls move the real grips down the free strand and release to the exact standing pose
+  ---
+  duration_ms: 78.402422
+  type: 'test'
+  ...
+# Subtest: the native hauling posture mirrors with its support and preserves natural reach at distant anchors
+ok 147 - the native hauling posture mirrors with its support and preserves natural reach at distant anchors
+  ---
+  duration_ms: 1.02047
+  type: 'test'
+  ...
+# Subtest: pause, reload and repeated repaint reconstruct the same pose without modifying the operation or rig
+ok 148 - pause, reload and repeated repaint reconstruct the same pose without modifying the operation or rig
+  ---
+  duration_ms: 1.781641
+  type: 'test'
+  ...
+# Subtest: reduced motion retains a readable stable brace without repetitive hand or body tugs
+ok 149 - reduced motion retains a readable stable brace without repetitive hand or body tugs
+  ---
+  duration_ms: 0.961672
+  type: 'test'
+  ...
+# Subtest: the drawn line passes through the two solved palms, respects parent alpha and leaves balanced canvas state
+ok 150 - the drawn line passes through the two solved palms, respects parent alpha and leaves balanced canvas state
+  ---
+  duration_ms: 1.109279
+  type: 'test'
+  ...
+# Subtest: the body waits at its existing starting anchor while the hunter takes the line
+ok 151 - the body waits at its existing starting anchor while the hunter takes the line
+  ---
+  duration_ms: 3.669117
+  type: 'test'
+  ...
+# Subtest: both native downward pulls lift the body and both returning hand strokes hold it
+ok 152 - both native downward pulls lift the body and both returning hand strokes hold it
+  ---
+  duration_ms: 1.119124
+  type: 'test'
+  ...
+# Subtest: locking and releasing the hands cannot continue raising the body in either motion mode
+ok 153 - locking and releasing the hands cannot continue raising the body in either motion mode
+  ---
+  duration_ms: 0.852662
+  type: 'test'
+  ...
+# Subtest: the final lifted pose exactly meets the confirmed attachment, including the neck and head emitters
+ok 154 - the final lifted pose exactly meets the confirmed attachment, including the neck and head emitters
+  ---
+  duration_ms: 0.460006
+  type: 'test'
+  ...
+# Subtest: every progress boundary is continuous and the lift never reverses or overshoots
+ok 155 - every progress boundary is continuous and the lift never reverses or overshoots
+  ---
+  duration_ms: 8.336077
+  type: 'test'
+  ...
+# Subtest: motion preferences preserve the primary lift, visibility and cable while pause/restoration retain an exact pose
+ok 156 - motion preferences preserve the primary lift, visibility and cable while pause/restoration retain an exact pose
+  ---
+  duration_ms: 4.859166
+  type: 'test'
+  ...
+# Subtest: an existing or legacy attachment ignores every unfinished hoist clock
+ok 157 - an existing or legacy attachment ignores every unfinished hoist clock
+  ---
+  duration_ms: 0.641405
+  type: 'test'
+  ...
+# Subtest: one complete native hang has exactly two quiet accents during lifting and one confirmed latch
+ok 158 - one complete native hang has exactly two quiet accents during lifting and one confirmed latch
+  ---
+  duration_ms: 2.573882
+  type: 'test'
+  ...
+# Subtest: returning grips, pause, restored or interrupted work never replay a hauling stroke
+ok 159 - returning grips, pause, restored or interrupted work never replay a hauling stroke
+  ---
+  duration_ms: 0.749695
+  type: 'test'
+  ...
+# Subtest: a suspended body keeps the whole secondary label, icon and leader outside its silhouette
+ok 160 - a suspended body keeps the whole secondary label, icon and leader outside its silhouette
+  ---
+  duration_ms: 2.410412
+  type: 'test'
+  ...
+# Subtest: at the right edge the readable cue uses the left flank without covering the cable
+ok 161 - at the right edge the readable cue uses the left flank without covering the cable
+  ---
+  duration_ms: 0.239038
+  type: 'test'
+  ...
+# Subtest: a narrow viewport limits the actual label width instead of putting the cue off screen
+ok 162 - a narrow viewport limits the actual label width instead of putting the cue off screen
+  ---
+  duration_ms: 0.230499
+  type: 'test'
+  ...
+# Subtest: a retained flank avoids the 242-unit jump at the exact fit threshold
+ok 163 - a retained flank avoids the 242-unit jump at the exact fit threshold
+  ---
+  duration_ms: 0.366893
+  type: 'test'
+  ...
+# Subtest: without room for a flank the full cue and leader move above the protected cable and body
+ok 164 - without room for a flank the full cue and leader move above the protected cable and body
+  ---
+  duration_ms: 0.257201
+  type: 'test'
+  ...
+# Subtest: a protected body at the upper edge sends a narrow-viewport cue below it
+ok 165 - a protected body at the upper edge sends a narrow-viewport cue below it
+  ---
+  duration_ms: 0.256761
+  type: 'test'
+  ...
+# Subtest: compact side cues keep their label and ring within vertical viewport edges
+ok 166 - compact side cues keep their label and ring within vertical viewport edges
+  ---
+  duration_ms: 0.224128
+  type: 'test'
+  ...
+# Subtest: ordinary drops and already clear cues preserve their exact original position and size
+ok 167 - ordinary drops and already clear cues preserve their exact original position and size
+  ---
+  duration_ms: 0.395499
+  type: 'test'
+  ...
+# Subtest: a suspended body fully outside any camera edge cannot pull its trophy annotation back on screen
+ok 168 - a suspended body fully outside any camera edge cannot pull its trophy annotation back on screen
+  ---
+  duration_ms: 0.614973
+  type: 'test'
+  ...
+# Subtest: a body still partially visible keeps its annotation outside the visible silhouette
+ok 169 - a body still partially visible keeps its annotation outside the visible silhouette
+  ---
+  duration_ms: 2.02714
+  type: 'test'
+  ...
+# Subtest: the carried envelope covers ground artwork, the whole curved strap and its carrier without changing inputs
+ok 170 - the carried envelope covers ground artwork, the whole curved strap and its carrier without changing inputs
+  ---
+  duration_ms: 2.876703
+  type: 'test'
+  ...
+# Subtest: adapted palms beyond the physics rectangle remain protected on both sides
+ok 171 - adapted palms beyond the physics rectangle remain protected on both sides
+  ---
+  duration_ms: 0.334098
+  type: 'test'
+  ...
+# Subtest: invalid or overflowing presentation geometry leaves the existing cue unchanged
+ok 172 - invalid or overflowing presentation geometry leaves the existing cue unchanged
+  ---
+  duration_ms: 0.561165
+  type: 'test'
+  ...
+# Subtest: tilting the held skull leaves distal vertebrae hanging toward world gravity
+ok 173 - tilting the held skull leaves distal vertebrae hanging toward world gravity
+  ---
+  duration_ms: 3.099047
+  type: 'test'
+  ...
+# Subtest: both facings mirror the complete moving chain exactly once
+ok 174 - both facings mirror the complete moving chain exactly once
+  ---
+  duration_ms: 0.939643
+  type: 'test'
+  ...
+# Subtest: the painted chain starts at the real skull neck and never stretches or detaches
+ok 175 - the painted chain starts at the real skull neck and never stretches or detaches
+  ---
+  duration_ms: 3.532466
+  type: 'test'
+  ...
+# Subtest: pause is stable and reduced motion has no time-dependent spine movement
+ok 176 - pause is stable and reduced motion has no time-dependent spine movement
+  ---
+  duration_ms: 1.227601
+  type: 'test'
+  ...
+# Subtest: native quick/careful clocks, preview quality and settled specimen agree without changing the existing main trophy
+ok 177 - native quick/careful clocks, preview quality and settled specimen agree without changing the existing main trophy
+  ---
+  duration_ms: 221.029319
+  type: 'test'
+  ...
+# Subtest: each native held piece and corpse mask switch together at the admitted method’s release boundary
+ok 178 - each native held piece and corpse mask switch together at the admitted method’s release boundary
+  ---
+  duration_ms: 54.712776
+  type: 'test'
+  ...
+# Subtest: interrupting a careful native take cancels its hand attachment without an inventory reward or anatomical receipt
+ok 179 - interrupting a careful native take cancels its hand attachment without an inventory reward or anatomical receipt
+  ---
+  duration_ms: 11.43746
+  type: 'test'
+  ...
+# Subtest: a saved native careful operation resumes the same method, duration, choreography and progress
+ok 180 - a saved native careful operation resumes the same method, duration, choreography and progress
+  ---
+  duration_ms: 12.34345
+  type: 'test'
+  ...
+# Subtest: suspended careful work uses the actual neck, mirrored support side and existing world attachment
+ok 181 - suspended careful work uses the actual neck, mirrored support side and existing world attachment
+  ---
+  duration_ms: 86.636021
+  type: 'test'
+  ...
+# Subtest: one raw native body can be carried, hung and carefully flayed in place without creating a duplicate body
+ok 182 - one raw native body can be carried, hung and carefully flayed in place without creating a duplicate body
+  ---
+  duration_ms: 86.195214
+  type: 'test'
+  ...
+# Subtest: removing the human forearm masks only its measured source and never redraws it during sway
+ok 183 - removing the human forearm masks only its measured source and never redraws it during sway
+  ---
+  duration_ms: 2.77419
+  type: 'test'
+  ...
+# Subtest: native human exposure is local to normal vision and includes both articulated forearms
+ok 184 - native human exposure is local to normal vision and includes both articulated forearms
+  ---
+  duration_ms: 2.207384
+  type: 'test'
+  ...
+# Subtest: four held anatomy choices use distinct native sources and leave inherited Canvas state unchanged
+ok 185 - four held anatomy choices use distinct native sources and leave inherited Canvas state unchanged
+  ---
+  duration_ms: 1.74186
+  type: 'test'
+  ...
+# Subtest: reduced gore and missing images keep a nontextured part marker, without inventing anatomical textures
+ok 186 - reduced gore and missing images keep a nontextured part marker, without inventing anatomical textures
+  ---
+  duration_ms: 0.555473
+  type: 'test'
+  ...
+1..186
+# tests 186
+# suites 0
+# pass 184
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 64050.416136

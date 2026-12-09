@@ -1,5 +1,7 @@
 import type { RiteCorpseV77, RiteOperationV77 } from './ritesOfHuntV77';
 import { huntBloodProfileV270, type HuntBloodProfileV270 } from './huntBloodV270.ts';
+import { huntSuspensionLiftProgressV279 } from './huntSuspensionTimingV279.ts';
+import { currentCanvasVision } from '../visionCanvas.ts';
 
 /** Presentation only. The existing rite owns its real support, collision,
  * duration, honour and stock. No animation callback can complete a rite. */
@@ -9,6 +11,7 @@ export type HuntCorpseRenderPassV277 = 'rear' | 'front';
 const clamp = (n: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, n));
 const smooth = (n: number) => { const t = clamp(n, 0, 1); return t * t * (3 - 2 * t); };
 const pointValid = (p: RitualPointV270) => Number.isFinite(p.x) && Number.isFinite(p.y);
+const MIN_SUSPENSION_CABLE_V280 = 12;
 
 /** An attached body remains legible when the hunter finishes under its hook.
  * Tool work keeps its target behind the hunter's existing hand/tool composite;
@@ -52,19 +55,20 @@ export function describeSuspendedCorpseV270(input: SuspendedCorpseInputV270): Su
   const support = corpse.supportId && corpse.hangingAt ? corpse.hangingAt : input.hoist?.support;
   if (!support || !pointValid(support)) return null;
   const hoisting = !corpse.supportId && !!input.hoist;
-  const progress = hoisting ? smooth(Number.isFinite(input.hoist!.progress) ? input.hoist!.progress : 0) : 1;
+  const progress = hoisting ? huntSuspensionLiftProgressV279(input.hoist!.progress) : 1;
   const dropHeight = hoisting ? clamp(Number.isFinite(input.hoist?.dropHeight) ? input.hoist!.dropHeight! : 82, 50, 180)
     : clamp(corpse.y - support.y, 50, 180);
-  const bodyHeight = clamp(Math.min(input.height * .8, dropHeight - 18), 30, 78);
+  // Use the available hanging space before shrinking the registered anatomy.
+  const bodyHeight = clamp(Math.min(input.height * .8, dropHeight - MIN_SUSPENSION_CABLE_V280), 30, 78);
   const bodyWidth = clamp(input.width * .42, 13, bodyHeight * .58);
-  const finalLength = Math.max(12, dropHeight - bodyHeight);
+  const finalLength = Math.max(MIN_SUSPENSION_CABLE_V280, dropHeight - bodyHeight);
   const age = Number.isFinite(corpse.suspendedAtV270) ? Math.max(0, input.elapsed - corpse.suspendedAtV270!) : 60;
   const swing = input.reducedMotion || hoisting ? 0 :
     Math.sin(age * 2.45) * .105 * Math.exp(-age * .42) + Math.sin(age * .71) * .012 * smooth(age / 4);
   const end = { x: support.x + Math.sin(swing) * finalLength, y: support.y + Math.cos(swing) * finalLength };
   const start = { x: corpse.x, y: corpse.y - bodyHeight };
   const ankles = { x: start.x + (end.x - start.x) * progress, y: start.y + (end.y - start.y) * progress };
-  const rotation = -swing + (input.reducedMotion ? 0 : hoisting ? Math.sin(progress * Math.PI) * .16 : 0);
+  const rotation = -swing + (input.reducedMotion ? 0 : hoisting && progress < 1 ? Math.sin(progress * Math.PI) * .16 : 0);
   const headY = bodyHeight * .88;
   return { anchor: { ...support }, ankles,
     head: { x: ankles.x - Math.sin(rotation) * headY, y: ankles.y + Math.cos(rotation) * headY },
@@ -120,6 +124,7 @@ function clipSuspendedCorpseOccludersV277(context: CanvasRenderingContext2D, pos
 export function drawSuspendedCorpseV270(context: CanvasRenderingContext2D, pose: SuspendedCorpseV270,
   options: { kind: 'human' | 'beast' | 'yautja'; flayed: boolean; reducedGore?: boolean;
     skullRemoved?: boolean;
+    limbRemoved?: boolean;
     profile?: HuntBloodProfileV270;
     /** Real solid platforms/covers only. Do not mask the mounting support's art. */
     occluders?: readonly RitualOccluderV277[];
@@ -145,7 +150,7 @@ export function drawSuspendedCorpseV270(context: CanvasRenderingContext2D, pose:
   if (nativeHuman) {
     // The attachment is the metal eyelet (510,30), not the top-left of its
     // transparent 1024×1536 canvas. Preserve the measured aspect ratio.
-    drawFlayedHumanBodyV270(context, nativeHuman, h, options.skullRemoved, pose.limbSway);
+    drawFlayedHumanBodyV270(context, nativeHuman, h, options.skullRemoved, pose.limbSway, options.limbRemoved);
   }
   else if (options.drawBody) options.drawBody(context, { x: -w / 2, y: 1, width: w, height: h });
   else {
@@ -176,6 +181,7 @@ export function drawSuspendedCorpseV270(context: CanvasRenderingContext2D, pose:
       for (const side of [-1, 1]) {
         const elbowX = side * w * (.50 + pose.limbSway), elbowY = h * .81;
         segment(side * w * .37, shoulderY, elbowX, elbowY, w * .16);
+        if (side === -1 && options.limbRemoved) continue;
         segment(elbowX, elbowY, side * w * .40 + pose.limbSway * h, h * .96, w * .12);
       }
       segment(0, h * .75, 0, h * .80, w * .20, dark);
@@ -261,15 +267,21 @@ const traceRitualPolygonV273 = (context: CanvasRenderingContext2D, points: reado
  * receipt removes only its head region. Suspended forearms rotate at their
  * measured elbows; the ground path and reduced motion retain the intact image. */
 export function drawFlayedHumanBodyV270(context: CanvasRenderingContext2D, image: CanvasImageSource,
-  height: number, skullRemoved = false, limbSway = 0): void {
+  height: number, skullRemoved = false, limbSway = 0, limbRemoved = false): void {
   if (!Number.isFinite(height) || height <= 0) return;
+  context.save();
+  if (currentCanvasVision(context) === 'normal') {
+    const inherited = typeof context.filter === 'string' && context.filter !== 'none' ? `${context.filter} ` : '';
+    context.filter = `${inherited}brightness(1.4)`;
+  }
   const scale = height / (1514 - 30);
   const forearms = Number.isFinite(limbSway) && Math.abs(limbSway) > 1e-8
-    ? describeFlayedHumanForearmsV273(height, limbSway) : [];
+    ? describeFlayedHumanForearmsV273(height, limbSway).filter(arm=>!limbRemoved||arm.id!=='left') : [];
   context.save();
-  if (skullRemoved || forearms.length) {
+  if (skullRemoved || limbRemoved || forearms.length) {
     context.beginPath(); context.rect(-height, -height, height * 3, height * 3);
     if (skullRemoved) context.rect((410 - 510) * scale, (1144 - 30) * scale, 190 * scale, 195 * scale);
+    if (limbRemoved) traceRitualPolygonV273(context, describeFlayedHumanForearmsV273(height, 0)[0].clip);
     for (const arm of forearms) traceRitualPolygonV273(context, arm.cutout);
     context.clip('evenodd');
   }
@@ -285,6 +297,7 @@ export function drawFlayedHumanBodyV270(context: CanvasRenderingContext2D, image
       width * scale, sourceHeight * scale);
     context.restore();
   }
+  context.restore();
 }
 
 export interface TrophySpineJointV270 extends RitualPointV270 { angle: number; length: number }

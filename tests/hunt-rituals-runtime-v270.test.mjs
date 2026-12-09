@@ -14,7 +14,7 @@ const built = await build({ stdin: { contents: `${source}
 export { makeGameState, makeEnemy, stepGame, hurtPlayer, damageEnemy, updateHuntRitesV77,
   riteContextV77, riteRuntimeOptionsV112, syncCarcassTransportV112, drawHuntRiteCorpsesV77,
   createEmptyHunterAssetBank, renderGame, interact, finishTrophyExtraction, captureCheckpoint, resultFor, riteSourceLabelV77,
-  currentHuntFieldWorkV112, currentHuntSuspensionV271, solvePlayerRigFrame, drawHunterLayeredParts, restoreCheckpoint, serializeActiveHuntCheckpoint };
+  currentHuntFieldWorkV112, currentHuntSuspensionV271, currentHuntCarcassCarryV278, solvePlayerRigFrame, drawHunterLayeredParts, restoreCheckpoint, serializeActiveHuntCheckpoint };
 export { defaultSave } from './save';
 export { MISSION_BY_ID } from './data';
 export { startHuntRiteV77 } from './systems/ritesOfHuntV77';
@@ -557,7 +557,7 @@ test('native hauling pauses, cancels and resumes its saved progress before one a
   assert.equal(JSON.stringify(f.state.huntRites), completed, 'post-completion rendering cannot repeat the receipt');
 });
 
-test('native hauling runs the cable through both selected palms above armor, stows props and releases the hands', () => {
+test('native hauling keeps its palms and stowed props through interruption, then frees the hands after a real drop', () => {
   for (const variantId of [null, 'series03-bone-shield-spear', 'series03-gold-trophy-red-cape']) for (const facing of [-1, 1]) {
     const f = fixture('colonial-marine', true, variantId), bank = artBank(), selected = f.save.appearance;
     selected.trophyAdornmentId = 'none'; selected.skinPatternIdV146 = undefined;
@@ -597,6 +597,17 @@ test('native hauling runs the cable through both selected palms above armor, sto
     if (carried) assert.equal(layerIndex(carried), -1, 'a shield or carried trophy cannot occupy a hauling hand');
     f.state.damageTaken++; f.riteTick();
     assert.equal(r.currentHuntSuspensionV271(f.state), null);
+    assert.equal(f.state.huntRites.carryingCorpseId, 'body', 'an interrupted hoist keeps the admitted carried body');
+    assert.equal(r.currentHuntCarcassCarryV278(f.state)?.corpseId, 'body', 'the transport grasp resumes after the interrupted hoist');
+    const interrupted = recorder(); r.drawHunterLayeredParts(interrupted.context, f.state,
+      { ...f.save.loadout, weaponIds: [], gearIds: [] }, selected, bank, 1, false);
+    assert.equal(interrupted.calls.some(call => call[0] === 'moveTo' && call[1] === cable.anchor.x && call[2] === cable.anchor.y), false);
+    if (carried) assert.equal(interrupted.calls.some(([op, img]) => op === 'drawImage' && img === carried), false,
+      'hands still pulling the body cannot also hold a shield or trophy');
+    assert.equal(f.state.huntRites.completedEventIds.includes('hang:body'), false);
+    completeRite(f, 'drop');
+    assert.equal(f.state.huntRites.carryingCorpseId, null);
+    assert.equal(r.currentHuntCarcassCarryV278(f.state), null, 'the native drop releases both hands');
     const released = recorder(); r.drawHunterLayeredParts(released.context, f.state,
       { ...f.save.loadout, weaponIds: [], gearIds: [] }, selected, bank, 1, false);
     assert.equal(released.calls.some(call => call[0] === 'moveTo' && call[1] === cable.anchor.x && call[2] === cable.anchor.y), false);

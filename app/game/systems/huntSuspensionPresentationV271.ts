@@ -4,6 +4,7 @@ import {
 } from '../hunterRig.ts';
 import { CANOPY_BACK_HAND_GRIP_V112, canopyBackHandGripV112 } from './canopyGripPresentationV112.ts';
 import type { RiteCorpseV77, RiteOperationV77, RiteSupportV77 } from './ritesOfHuntV77';
+import { HUNT_SUSPENSION_TIMING_V279, huntSuspensionHaulProgressV279 } from './huntSuspensionTimingV279.ts';
 
 /** A read-only pose for the current, already admitted suspension. The rite
  * owns its duration, load, anchor, cancellation and eventual attachment. */
@@ -47,13 +48,14 @@ export function describeHuntSuspensionV271(input: HuntSuspensionInputV271): Hunt
   const progress = clamp(operation.elapsed / input.duration);
   const centerX = player.x + player.width / 2;
   const facing = Math.abs(support.x - centerX) < 1e-5 ? player.facing ?? 1 : support.x < centerX ? -1 : 1;
-  const settle = smooth(progress / .12) * (1 - smooth((progress - .90) / .10));
-  const haul = clamp((progress - .12) / .74);
+  const { takeLineUntil, haulUntil, releaseFrom } = HUNT_SUSPENSION_TIMING_V279;
+  const settle = smooth(progress / takeLineUntil) * (1 - smooth((progress - releaseFrom) / (1 - releaseFrom)));
+  const haul = huntSuspensionHaulProgressV279(progress);
   // Reduced motion keeps a single stable brace instead of repetitive tugs.
   const pull = input.reducedMotion ? .5 : .5 - .5 * Math.cos(haul * Math.PI * 4);
   return { corpseId: corpse.id, supportId: support.id, anchor: { x: support.x, y: support.y },
     elapsed: operation.elapsed, duration: input.duration, progress,
-    phase: progress < .12 ? 'take-line' : progress < .86 ? 'haul' : 'lock-line',
+    phase: progress < takeLineUntil ? 'take-line' : progress < haulUntil ? 'haul' : 'lock-line',
     facing, settle, pull, reducedMotion: !!input.reducedMotion };
 }
 

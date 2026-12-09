@@ -95,7 +95,7 @@ function riteHandler(f) {
   let arrow;
   const visit = node => {
     if (ts.isBinaryExpression(node) && node.left.getText(ast) === "riteMenuActionRef.current" &&
-        ts.isArrowFunction(node.right) && node.right.parameters.length === 1) arrow = node.right;
+        ts.isArrowFunction(node.right) && node.right.parameters.length >= 1) arrow = node.right;
     else ts.forEachChild(node, visit);
   };
   visit(ast);
@@ -231,6 +231,27 @@ test("the actual corpse menu requires ownership and completes one native flay wi
   handler("flay");
   assert.equal(f.state.huntRites.operation, null);
   assert.equal(f.state.huntRites.completedEventIds.length, 1);
+});
+
+test("the actual corpse menu forwards the chosen method and keeps its gesture through native flaying", () => {
+  for (const method of ["quick", "careful"]) {
+    const f = fixture({ owned: true }), handler = riteHandler(f);
+    handler("open");
+    const context = r.riteContextV77(f.state);
+    const preview = r.huntRiteMenuSnapshotV77(f.state.huntRites, context.actor, f.state.riteMenuCorpseId, true,
+      r.riteRuntimeOptionsV112(f.state)).flayMethodsV281.find(entry => entry.method === method);
+    handler("flay", method);
+    assert.equal(f.state.huntRites.operation.methodV281, method);
+    assert.equal(f.state.huntRites.operation.techniqueV281, preview.technique);
+    let elapsed = 0;
+    while (f.state.huntRites.operation && elapsed < 12) { f.riteFrame(.05); elapsed += .05; }
+    assert.equal(f.state.huntRites.operation, null);
+    assert.ok(elapsed >= preview.seconds && elapsed < preview.seconds + .050001);
+    assert.equal(f.state.huntRites.corpses[0].flayMethodV281, method);
+    assert.equal(f.state.huntRites.corpses[0].flayTechniqueV281, preview.technique);
+    assert.equal(f.state.huntRites.completedEventIds.filter(id => id === "flay:" + f.enemy.id).length, 1);
+    assert.equal(f.drop.collected, false);
+  }
 });
 
 for (const [name, change] of [
