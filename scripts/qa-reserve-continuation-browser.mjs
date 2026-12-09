@@ -131,6 +131,16 @@ try {
     deployed.field.tick >= departure.manifest.readyTick && deployed.field.phase === 'hunt');
   const rules = await page.evaluate(() => window.__reserveQa.save.reserveHuntV1.active.hybrid);
   check('The actual console freezes all-sector habitat v3, canopy and rescue rules together', rules.habitat.version === 3 && rules.canopy.version === 1 && rules.rescue.version === 1);
+  // Resume and deployment handoff intentionally disarm held gamepad inputs.
+  // Observe neutral input during real advancing physics ticks before making
+  // a fresh press; menu polling alone does not prove the field has re-armed.
+  const neutralTick = Number((await state()).fieldTick);
+  await pad('Reserve QA A');
+  await page.waitForFunction(tick => {
+    const field = document.querySelector('[data-reserve-managed-field]')?.dataset;
+    return field?.fieldPaused === 'false' && field.fieldDeploymentActive === 'false'
+      && field.fieldPhase === 'hunt' && Number(field.fieldTick) >= tick + 2;
+  }, neutralTick, { timeout: 5000 });
   await padPress(2);
   check('The remapped gamepad button produces a real jump', Number((await state()).fieldZ) > 0);
   check('The jump prompt displays the configured gamepad button', (await page.locator('[data-control-prompt="jump"]').textContent()).includes('X / Carré'));
