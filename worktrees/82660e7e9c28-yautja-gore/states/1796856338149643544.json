@@ -1,0 +1,993 @@
+{
+  "source": "/workspace/scratch/82660e7e9c28/yautja-gore",
+  "head": "c0f430ad20ea52e8b129e6b4346ca1380c60497b",
+  "branch": "feat/hunt-rituals-mimicry-medicomp-20261208",
+  "status": [
+    {
+      "status": " M",
+      "path": "app/game/HuntCanvas.tsx",
+      "archive_path": "worktrees/82660e7e9c28-yautja-gore/files/app/game/HuntCanvas.tsx",
+      "sha256": "d952e419503a7b619d7077ef3d3a8c92bf28b70347acbfc8809ace73b66e8f04"
+    },
+    {
+      "status": " M",
+      "path": "tests/hunt-rituals-runtime-v270.test.mjs",
+      "archive_path": "worktrees/82660e7e9c28-yautja-gore/files/tests/hunt-rituals-runtime-v270.test.mjs",
+      "sha256": "86d1b88cb142246d4422077e9522d1ccd366bef18c7c5a12da73c1ffcb266e37"
+    },
+    {
+      "status": "??",
+      "path": "app/game/systems/huntCarcassCarryPresentationV278.ts",
+      "archive_path": "worktrees/82660e7e9c28-yautja-gore/files/app/game/systems/huntCarcassCarryPresentationV278.ts",
+      "sha256": "5e45d0abb60b64cd95cbb84eb8e205f529c37910e3bbea95885248243844b8aa"
+    },
+    {
+      "status": "??",
+      "path": "app/game/systems/huntTrophyCueV278.ts",
+      "archive_path": "worktrees/82660e7e9c28-yautja-gore/files/app/game/systems/huntTrophyCueV278.ts",
+      "sha256": "7325bb800620191d30dde7b22cb97cd4d5baf58d1105bb960cc397d575dec6ba"
+    },
+    {
+      "status": "??",
+      "path": "docs/hunt-feedback-v278.md",
+      "archive_path": "worktrees/82660e7e9c28-yautja-gore/files/docs/hunt-feedback-v278.md",
+      "sha256": "7273e5329cdcb7801cb2d3c48893db670c942d9354fee404f5daafe4f74f4f00"
+    },
+    {
+      "status": "??",
+      "path": "production/hunt-feedback-v278/README.md",
+      "archive_path": "worktrees/82660e7e9c28-yautja-gore/files/production/hunt-feedback-v278/README.md",
+      "sha256": "79f638d8f869ca9ddcdec554d4c8745ad3d5d2936e48a337e6d0540780141dac"
+    },
+    {
+      "status": "??",
+      "path": "production/hunt-feedback-v278/checks/final-cue-tests.json",
+      "archive_path": "worktrees/82660e7e9c28-yautja-gore/files/production/hunt-feedback-v278/checks/final-cue-tests.json",
+      "sha256": "20f909dfd01ec9328d5c6cc0572b0fc41f6a30ccd2d13b7166d228c674287a72"
+    },
+    {
+      "status": "??",
+      "path": "production/hunt-feedback-v278/checks/final-cue-tests.log",
+      "archive_path": "worktrees/82660e7e9c28-yautja-gore/files/production/hunt-feedback-v278/checks/final-cue-tests.log",
+      "sha256": "e12526bbeda6ed26bb28dfeebdaf65be089cee5c7cf2557108e6c2c6928a1f97"
+    },
+    {
+      "status": "??",
+      "path": "production/hunt-feedback-v278/checks/final-eslint-browser-raw.json",
+      "archive_path": "worktrees/82660e7e9c28-yautja-gore/files/production/hunt-feedback-v278/checks/final-eslint-browser-raw.json",
+      "sha256": "3097177fff69dcb5b9f0c002df8c404601a1c3261798952eef41e92f177d4a73"
+    },
+    {
+      "status": "??",
+      "path": "production/hunt-feedback-v278/checks/final-eslint-browser-stderr.log",
+      "archive_path": "worktrees/82660e7e9c28-yautja-gore/files/production/hunt-feedback-v278/checks/final-eslint-browser-stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "status": "??",
+      "path": "production/hunt-feedback-v278/checks/final-eslint-browser.json",
+      "archive_path": "worktrees/82660e7e9c28-yautja-gore/files/production/hunt-feedback-v278/checks/final-eslint-browser.json",
+      "sha256": "2ab1cf728e9125db044381a4834eb478c306c4d5c497c5263c1e1d839ac0e3cf"
+    },
+    {
+      "status": "??",
+      "path": "production/hunt-feedback-v278/checks/final-eslint-raw.json",
+      "archive_path": "worktrees/82660e7e9c28-yautja-gore/files/production/hunt-feedback-v278/checks/final-eslint-raw.json",
+      "sha256": "0e570a19f463c9c73d3c111cd586874c773f39fd4497e606a2ee5db34265fcb1"
+    },
+    {
+      "status": "??",
+      "path": "production/hunt-feedback-v278/checks/final-eslint-runtime-raw.json",
+      "archive_path": "worktrees/82660e7e9c28-yautja-gore/files/production/hunt-feedback-v278/checks/final-eslint-runtime-raw.json",
+      "sha256": "b910791de318d62481afed807cefb7c6672c57b0429f3d91101be0c46b58353f"
+    },
+    {
+      "status": "??",
+      "path": "production/hunt-feedback-v278/checks/final-eslint-runtime-stderr.log",
+      "archive_path": "worktrees/82660e7e9c28-yautja-gore/files/production/hunt-feedback-v278/checks/final-eslint-runtime-stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "status": "??",
+      "path": "production/hunt-feedback-v278/checks/final-eslint-runtime.json",
+      "archive_path": "worktrees/82660e7e9c28-yautja-gore/files/production/hunt-feedback-v278/checks/final-eslint-runtime.json",
+      "sha256": "9ea9f0efebd9007b4b1fbdfa55e47a16a9d49edac81377ad74b6ad7aef451dbf"
+    },
+    {
+      "status": "??",
+      "path": "production/hunt-feedback-v278/checks/final-eslint-stderr.log",
+      "archive_path": "worktrees/82660e7e9c28-yautja-gore/files/production/hunt-feedback-v278/checks/final-eslint-stderr.log",
+      "sha256": "b6f521d91e3804ca5097928fc120a192ee7e2183afdb39077fd45a12abe6b58c"
+    },
+    {
+      "status": "??",
+      "path": "production/hunt-feedback-v278/checks/final-eslint.json",
+      "archive_path": "worktrees/82660e7e9c28-yautja-gore/files/production/hunt-feedback-v278/checks/final-eslint.json",
+      "sha256": "6b5e8b5ace641182a76dc6d7562e163767ebd25e2ea306bb0b0fd2650de6faa3"
+    },
+    {
+      "status": "??",
+      "path": "production/hunt-feedback-v278/checks/final-runtime-cue-tests.json",
+      "archive_path": "worktrees/82660e7e9c28-yautja-gore/files/production/hunt-feedback-v278/checks/final-runtime-cue-tests.json",
+      "sha256": "74e2a714eba61ca94fca4ba64f2213358e18cbff6b7f08aa886f35eb9db327a1"
+    },
+    {
+      "status": "??",
+      "path": "production/hunt-feedback-v278/checks/final-runtime-cue-tests.log",
+      "archive_path": "worktrees/82660e7e9c28-yautja-gore/files/production/hunt-feedback-v278/checks/final-runtime-cue-tests.log",
+      "sha256": "f39a45d33e5d650eaf8adc7f6b1e8fa22faa930ea4e3076d772cd83209e9eaad"
+    },
+    {
+      "status": "??",
+      "path": "production/hunt-feedback-v278/checks/final-tests.json",
+      "archive_path": "worktrees/82660e7e9c28-yautja-gore/files/production/hunt-feedback-v278/checks/final-tests.json",
+      "sha256": "e5f45ac091bbcb93573e082fa27cdd522e0968974c806ab69c6d66fd68bf1bb6"
+    },
+    {
+      "status": "??",
+      "path": "production/hunt-feedback-v278/checks/final-tests.log",
+      "archive_path": "worktrees/82660e7e9c28-yautja-gore/files/production/hunt-feedback-v278/checks/final-tests.log",
+      "sha256": "3e339ce429208358b1e1c46910482a6689543c965931ae2168cb4b8d6efe81aa"
+    },
+    {
+      "status": "??",
+      "path": "production/hunt-feedback-v278/checks/final-types-after-viewport.log",
+      "archive_path": "worktrees/82660e7e9c28-yautja-gore/files/production/hunt-feedback-v278/checks/final-types-after-viewport.log",
+      "sha256": "21320a06a68592cb2fb044832c4f1a0686d6f19fae7bdd1164ee4942f085350f"
+    },
+    {
+      "status": "??",
+      "path": "production/hunt-feedback-v278/checks/final-types-after-viewport/typescript-details.json",
+      "archive_path": "worktrees/82660e7e9c28-yautja-gore/files/production/hunt-feedback-v278/checks/final-types-after-viewport/typescript-details.json",
+      "sha256": "260eea000943044281ced929d38bd48552e29444ec5831c3be59740e3e6cdf0a"
+    },
+    {
+      "status": "??",
+      "path": "production/hunt-feedback-v278/checks/final-types-after-viewport/typescript-targets.json",
+      "archive_path": "worktrees/82660e7e9c28-yautja-gore/files/production/hunt-feedback-v278/checks/final-types-after-viewport/typescript-targets.json",
+      "sha256": "4bd14f6d15c91174829131086294e03efd0b18e88cb51d867274f1ba699585ef"
+    },
+    {
+      "status": "??",
+      "path": "production/hunt-feedback-v278/checks/final-types-after-viewport/typescript-worker-remaining.json",
+      "archive_path": "worktrees/82660e7e9c28-yautja-gore/files/production/hunt-feedback-v278/checks/final-types-after-viewport/typescript-worker-remaining.json",
+      "sha256": "daafacb37d57173e614f08c2274920411d2aab83c8073625141a86259d5f5824"
+    },
+    {
+      "status": "??",
+      "path": "production/hunt-feedback-v278/checks/final-types.log",
+      "archive_path": "worktrees/82660e7e9c28-yautja-gore/files/production/hunt-feedback-v278/checks/final-types.log",
+      "sha256": "a1a34fc11c7876da97afb1ab43a9a579300a983463a459eea60c45951b39b603"
+    },
+    {
+      "status": "??",
+      "path": "production/hunt-feedback-v278/checks/final-types/typescript-details.json",
+      "archive_path": "worktrees/82660e7e9c28-yautja-gore/files/production/hunt-feedback-v278/checks/final-types/typescript-details.json",
+      "sha256": "7862da905315c689e16a695c9c4e4c1d70d71e8230562b1d97d77df762f6dde9"
+    },
+    {
+      "status": "??",
+      "path": "production/hunt-feedback-v278/checks/final-types/typescript-targets.json",
+      "archive_path": "worktrees/82660e7e9c28-yautja-gore/files/production/hunt-feedback-v278/checks/final-types/typescript-targets.json",
+      "sha256": "cba29eccb6fd0febbe07f4187e89299880e22646e448e66e8c76c20fcc067262"
+    },
+    {
+      "status": "??",
+      "path": "production/hunt-feedback-v278/checks/final-types/typescript-worker-remaining.json",
+      "archive_path": "worktrees/82660e7e9c28-yautja-gore/files/production/hunt-feedback-v278/checks/final-types/typescript-worker-remaining.json",
+      "sha256": "f52d60a8b9980d44006e36d98b118b40fcd6fd97221ef079474adef6759f3179"
+    },
+    {
+      "status": "??",
+      "path": "production/hunt-feedback-v278/checks/notes-validation.md",
+      "archive_path": "worktrees/82660e7e9c28-yautja-gore/files/production/hunt-feedback-v278/checks/notes-validation.md",
+      "sha256": "64e2a42b88d6cbb909afddec2716996c0814f4fd42bc7ce393e01ffe45e88795"
+    },
+    {
+      "status": "??",
+      "path": "production/hunt-feedback-v278/checks/review-carry.md",
+      "archive_path": "worktrees/82660e7e9c28-yautja-gore/files/production/hunt-feedback-v278/checks/review-carry.md",
+      "sha256": "684ff3bc98e93e64aa019301d14c6dc66159c9dabbf6907b4b5262edc323d8f1"
+    },
+    {
+      "status": "??",
+      "path": "production/hunt-feedback-v278/checks/review-trophy-cue.md",
+      "archive_path": "worktrees/82660e7e9c28-yautja-gore/files/production/hunt-feedback-v278/checks/review-trophy-cue.md",
+      "sha256": "fc630c537af424a5c2061db5ab05ca5870006d8488bf5598c624aa85a2b75863"
+    },
+    {
+      "status": "??",
+      "path": "production/hunt-feedback-v278/checks/typescript-details.json",
+      "archive_path": "worktrees/82660e7e9c28-yautja-gore/files/production/hunt-feedback-v278/checks/typescript-details.json",
+      "sha256": "f4753da28694505eda33ef085d700fa28a31ebd22d8a2b075036b68519e5c510"
+    },
+    {
+      "status": "??",
+      "path": "production/hunt-feedback-v278/checks/typescript-targets.json",
+      "archive_path": "worktrees/82660e7e9c28-yautja-gore/files/production/hunt-feedback-v278/checks/typescript-targets.json",
+      "sha256": "cba29eccb6fd0febbe07f4187e89299880e22646e448e66e8c76c20fcc067262"
+    },
+    {
+      "status": "??",
+      "path": "production/hunt-feedback-v278/checks/typescript-worker-remaining.json",
+      "archive_path": "worktrees/82660e7e9c28-yautja-gore/files/production/hunt-feedback-v278/checks/typescript-worker-remaining.json",
+      "sha256": "97e41a86fb93e602fe5c3569c79557a40daeaaeebd5971d0dcd4d99fd56b1872"
+    },
+    {
+      "status": "??",
+      "path": "production/hunt-feedback-v278/mounted/attempt01/01-medicomp-paused-canvas.png",
+      "archive_path": "worktrees/82660e7e9c28-yautja-gore/files/production/hunt-feedback-v278/mounted/attempt01/01-medicomp-paused-canvas.png",
+      "sha256": "0d074d23a1f9978fe446dfe969b2ace6da8848d8816612f7a937cfb01796be24"
+    },
+    {
+      "status": "??",
+      "path": "production/hunt-feedback-v278/mounted/attempt01/01-medicomp-paused.png",
+      "archive_path": "worktrees/82660e7e9c28-yautja-gore/files/production/hunt-feedback-v278/mounted/attempt01/01-medicomp-paused.png",
+      "sha256": "e89846521c33497404aeab9002df684311d2a85aa78ea5bec777d9d5efb4e7c0"
+    },
+    {
+      "status": "??",
+      "path": "production/hunt-feedback-v278/mounted/attempt01/02-medicomp-application-canvas.png",
+      "archive_path": "worktrees/82660e7e9c28-yautja-gore/files/production/hunt-feedback-v278/mounted/attempt01/02-medicomp-application-canvas.png",
+      "sha256": "682953447ac78c4091868a1f36b6abf01e6f2733d2ac3bb0676ec827852719ec"
+    },
+    {
+      "status": "??",
+      "path": "production/hunt-feedback-v278/mounted/attempt01/02-medicomp-application.png",
+      "archive_path": "worktrees/82660e7e9c28-yautja-gore/files/production/hunt-feedback-v278/mounted/attempt01/02-medicomp-application.png",
+      "sha256": "8dd3d3eb04a2030f875804eb519399c8d1de7fbddad9ef1a5c6b08a3a4ab9185"
+    },
+    {
+      "status": "??",
+      "path": "production/hunt-feedback-v278/mounted/attempt01/03-medicomp-interrupted-canvas.png",
+      "archive_path": "worktrees/82660e7e9c28-yautja-gore/files/production/hunt-feedback-v278/mounted/attempt01/03-medicomp-interrupted-canvas.png",
+      "sha256": "501c8305207fb52c90bf7174bf143c9bd6fa677de44db129f3cb74ecb750c1c4"
+    },
+    {
+      "status": "??",
+      "path": "production/hunt-feedback-v278/mounted/attempt01/03-medicomp-interrupted.png",
+      "archive_path": "worktrees/82660e7e9c28-yautja-gore/files/production/hunt-feedback-v278/mounted/attempt01/03-medicomp-interrupted.png",
+      "sha256": "f1456db5fd760e0e0e480d50c637d961a45ee81d528d62764b7d34615bb5c7fe"
+    },
+    {
+      "status": "??",
+      "path": "production/hunt-feedback-v278/mounted/attempt01/04-rites-completed-canvas.png",
+      "archive_path": "worktrees/82660e7e9c28-yautja-gore/files/production/hunt-feedback-v278/mounted/attempt01/04-rites-completed-canvas.png",
+      "sha256": "70a1978f93cc28f0b516c2e0850eb32738f949fc49d0c0c01f3b09efce26bc11"
+    },
+    {
+      "status": "??",
+      "path": "production/hunt-feedback-v278/mounted/attempt01/04-rites-completed.png",
+      "archive_path": "worktrees/82660e7e9c28-yautja-gore/files/production/hunt-feedback-v278/mounted/attempt01/04-rites-completed.png",
+      "sha256": "4f8b499225408ead5b57a53d809d0f00ed96f6ad5fcd3cf0bb207101cfa61260"
+    },
+    {
+      "status": "??",
+      "path": "production/hunt-feedback-v278/mounted/attempt01/05-continuous-carry-turn-canvas.png",
+      "archive_path": "worktrees/82660e7e9c28-yautja-gore/files/production/hunt-feedback-v278/mounted/attempt01/05-continuous-carry-turn-canvas.png",
+      "sha256": "1063e0167f78ddfbe1ffa4a0a0428b21c9e2ad59127c6d254c01cf92510683fe"
+    },
+    {
+      "status": "??",
+      "path": "production/hunt-feedback-v278/mounted/attempt01/05-continuous-carry-turn.png",
+      "archive_path": "worktrees/82660e7e9c28-yautja-gore/files/production/hunt-feedback-v278/mounted/attempt01/05-continuous-carry-turn.png",
+      "sha256": "6ef544ba4c0e4ee2d204f699f5eaf665bbd433a3563f9a772158cb09715fcc1d"
+    },
+    {
+      "status": "??",
+      "path": "production/hunt-feedback-v278/mounted/attempt01/06-corpse-suspended-canvas.png",
+      "archive_path": "worktrees/82660e7e9c28-yautja-gore/files/production/hunt-feedback-v278/mounted/attempt01/06-corpse-suspended-canvas.png",
+      "sha256": "cad92b07e5221668395b5481e1911d6eaf6b76390f0dcd6e1c477bf4280a06b9"
+    },
+    {
+      "status": "??",
+      "path": "production/hunt-feedback-v278/mounted/attempt01/06-corpse-suspended.png",
+      "archive_path": "worktrees/82660e7e9c28-yautja-gore/files/production/hunt-feedback-v278/mounted/attempt01/06-corpse-suspended.png",
+      "sha256": "992f0c8a5f8e35bb2ba9a82694c24d587bbd1da221fb259a69f0aae3987ef726"
+    },
+    {
+      "status": "??",
+      "path": "production/hunt-feedback-v278/mounted/attempt01/07-corpse-reattached-canvas.png",
+      "archive_path": "worktrees/82660e7e9c28-yautja-gore/files/production/hunt-feedback-v278/mounted/attempt01/07-corpse-reattached-canvas.png",
+      "sha256": "9ce4b2f28b53b7549433963ecdcff8cabd68ff10810a3d9cbcb892f2736a667a"
+    },
+    {
+      "status": "??",
+      "path": "production/hunt-feedback-v278/mounted/attempt01/07-corpse-reattached.png",
+      "archive_path": "worktrees/82660e7e9c28-yautja-gore/files/production/hunt-feedback-v278/mounted/attempt01/07-corpse-reattached.png",
+      "sha256": "a00511c66f550ce2342cea4f26014e075197440fd00a9b6bf0a754ba1ae4cad4"
+    },
+    {
+      "status": "??",
+      "path": "production/hunt-feedback-v278/mounted/attempt01/08-corpse-clear-view-canvas.png",
+      "archive_path": "worktrees/82660e7e9c28-yautja-gore/files/production/hunt-feedback-v278/mounted/attempt01/08-corpse-clear-view-canvas.png",
+      "sha256": "c8ec774df4dfd2f7304ddc98f2f19205d6511d2eceff9cdaba3c22ff4bb1a3c3"
+    },
+    {
+      "status": "??",
+      "path": "production/hunt-feedback-v278/mounted/attempt01/08-corpse-clear-view.png",
+      "archive_path": "worktrees/82660e7e9c28-yautja-gore/files/production/hunt-feedback-v278/mounted/attempt01/08-corpse-clear-view.png",
+      "sha256": "7cca8edf9a02bb416f86b3d0d5a94193261354605780596127600438d3857f85"
+    },
+    {
+      "status": "??",
+      "path": "production/hunt-feedback-v278/mounted/attempt01/events.jsonl",
+      "archive_path": "worktrees/82660e7e9c28-yautja-gore/files/production/hunt-feedback-v278/mounted/attempt01/events.jsonl",
+      "sha256": "dab322b5da728b09c7f87e32d65c557e9a68d9593d00c51bfda410e528f2ae2d"
+    },
+    {
+      "status": "??",
+      "path": "production/hunt-feedback-v278/mounted/attempt01/processes.jsonl",
+      "archive_path": "worktrees/82660e7e9c28-yautja-gore/files/production/hunt-feedback-v278/mounted/attempt01/processes.jsonl",
+      "sha256": "9ec95c945da3bce0f9f7f3bc58675b9e93ab311d83f20a6e9ab02accc3188245"
+    },
+    {
+      "status": "??",
+      "path": "production/hunt-feedback-v278/mounted/attempt01/report.json",
+      "archive_path": "worktrees/82660e7e9c28-yautja-gore/files/production/hunt-feedback-v278/mounted/attempt01/report.json",
+      "sha256": "626c0e631414e8ff3c5394bc3ca3608f839ab6b14c784e807f65899664c5ec32"
+    },
+    {
+      "status": "??",
+      "path": "production/hunt-feedback-v278/visual/attempt01/baseline-01-carry-right.png",
+      "archive_path": "worktrees/82660e7e9c28-yautja-gore/files/production/hunt-feedback-v278/visual/attempt01/baseline-01-carry-right.png",
+      "sha256": "8d58101d338fe359f7f9c518544be540f79de69da83d94d1c11037c7a9a57b96"
+    },
+    {
+      "status": "??",
+      "path": "production/hunt-feedback-v278/visual/attempt01/baseline-02-carry-left.png",
+      "archive_path": "worktrees/82660e7e9c28-yautja-gore/files/production/hunt-feedback-v278/visual/attempt01/baseline-02-carry-left.png",
+      "sha256": "b1ece5e037bda0ef4f4d45e7a80bbade885147133e793c8f2b2d6b4a22440ca3"
+    },
+    {
+      "status": "??",
+      "path": "production/hunt-feedback-v278/visual/attempt01/baseline-03-carry-turn.png",
+      "archive_path": "worktrees/82660e7e9c28-yautja-gore/files/production/hunt-feedback-v278/visual/attempt01/baseline-03-carry-turn.png",
+      "sha256": "a21664f1e4d720c030a262f95d8ea731972396da049b822598da14a087130f52"
+    },
+    {
+      "status": "??",
+      "path": "production/hunt-feedback-v278/visual/attempt01/baseline-04-reduced-motion.png",
+      "archive_path": "worktrees/82660e7e9c28-yautja-gore/files/production/hunt-feedback-v278/visual/attempt01/baseline-04-reduced-motion.png",
+      "sha256": "8d58101d338fe359f7f9c518544be540f79de69da83d94d1c11037c7a9a57b96"
+    },
+    {
+      "status": "??",
+      "path": "production/hunt-feedback-v278/visual/attempt01/baseline-05-reduced-gore.png",
+      "archive_path": "worktrees/82660e7e9c28-yautja-gore/files/production/hunt-feedback-v278/visual/attempt01/baseline-05-reduced-gore.png",
+      "sha256": "311529208b47ecbd64d6b38e2ff6c41c726e184bab7a0b130c2fcd3dc3536272"
+    },
+    {
+      "status": "??",
+      "path": "production/hunt-feedback-v278/visual/attempt01/baseline-06-modular.png",
+      "archive_path": "worktrees/82660e7e9c28-yautja-gore/files/production/hunt-feedback-v278/visual/attempt01/baseline-06-modular.png",
+      "sha256": "8cffa3427eaa047c6760f007dda877a7234ef392a5fdc1bbfee59f0e1f077360"
+    },
+    {
+      "status": "??",
+      "path": "production/hunt-feedback-v278/visual/attempt01/baseline-07-cloak.png",
+      "archive_path": "worktrees/82660e7e9c28-yautja-gore/files/production/hunt-feedback-v278/visual/attempt01/baseline-07-cloak.png",
+      "sha256": "21ee8b8165ac138449fe19ef38455a1bf8008649ad38ab58a35ac1e6ed849de4"
+    },
+    {
+      "status": "??",
+      "path": "production/hunt-feedback-v278/visual/attempt01/baseline-08-thermal.png",
+      "archive_path": "worktrees/82660e7e9c28-yautja-gore/files/production/hunt-feedback-v278/visual/attempt01/baseline-08-thermal.png",
+      "sha256": "d15d2dbed26f18aa6afc5f0180cfe5ad9926f77149e7c9f5bffbd5d8d5ac0d4e"
+    },
+    {
+      "status": "??",
+      "path": "production/hunt-feedback-v278/visual/attempt01/baseline-09-electro.png",
+      "archive_path": "worktrees/82660e7e9c28-yautja-gore/files/production/hunt-feedback-v278/visual/attempt01/baseline-09-electro.png",
+      "sha256": "afa2957d27c9edf4b9eebc8c45d1125a135325cebff069d68163468a37c731b9"
+    },
+    {
+      "status": "??",
+      "path": "production/hunt-feedback-v278/visual/attempt01/baseline-10-predtech.png",
+      "archive_path": "worktrees/82660e7e9c28-yautja-gore/files/production/hunt-feedback-v278/visual/attempt01/baseline-10-predtech.png",
+      "sha256": "ea888f4691185b7f84e9b50650e6e784b15ab5e07fff3bacc8434816a0e3983e"
+    },
+    {
+      "status": "??",
+      "path": "production/hunt-feedback-v278/visual/attempt01/baseline-11-suspended-right.png",
+      "archive_path": "worktrees/82660e7e9c28-yautja-gore/files/production/hunt-feedback-v278/visual/attempt01/baseline-11-suspended-right.png",
+      "sha256": "5fd30ce0636c1f5446def88c911717ca53fb3b2b52f5cc97e9ddfbcd17cd7da4"
+    },
+    {
+      "status": "??",
+      "path": "production/hunt-feedback-v278/visual/attempt01/baseline-12-suspended-left.png",
+      "archive_path": "worktrees/82660e7e9c28-yautja-gore/files/production/hunt-feedback-v278/visual/attempt01/baseline-12-suspended-left.png",
+      "sha256": "2608da0a12a9d46698e9ce70228ef3ad988a7420ca8c85b8e186922542df61ca"
+    },
+    {
+      "status": "??",
+      "path": "production/hunt-feedback-v278/visual/attempt01/current-01-carry-right.png",
+      "archive_path": "worktrees/82660e7e9c28-yautja-gore/files/production/hunt-feedback-v278/visual/attempt01/current-01-carry-right.png",
+      "sha256": "0426c81c8e44eb7ad0e4b01af9a4de994b784bff4efa5c3b55b2e9ca2ba6305f"
+    },
+    {
+      "status": "??",
+      "path": "production/hunt-feedback-v278/visual/attempt01/current-02-carry-left.png",
+      "archive_path": "worktrees/82660e7e9c28-yautja-gore/files/production/hunt-feedback-v278/visual/attempt01/current-02-carry-left.png",
+      "sha256": "59c5e0e2f5bc99e7d1d4e494753c84b6b276b0521d1751945945ffde2fc65ca0"
+    },
+    {
+      "status": "??",
+      "path": "production/hunt-feedback-v278/visual/attempt01/current-03-carry-turn.png",
+      "archive_path": "worktrees/82660e7e9c28-yautja-gore/files/production/hunt-feedback-v278/visual/attempt01/current-03-carry-turn.png",
+      "sha256": "9597e333df97ce2145cd23dd636b2b2051cfdf397dd3bdd8ebecf0d602e4604c"
+    },
+    {
+      "status": "??",
+      "path": "production/hunt-feedback-v278/visual/attempt01/current-04-reduced-motion.png",
+      "archive_path": "worktrees/82660e7e9c28-yautja-gore/files/production/hunt-feedback-v278/visual/attempt01/current-04-reduced-motion.png",
+      "sha256": "2e3897b77465b65d926f9d93a058c34271021fda2c70a0bc272f9f9914d525d9"
+    },
+    {
+      "status": "??",
+      "path": "production/hunt-feedback-v278/visual/attempt01/current-05-reduced-gore.png",
+      "archive_path": "worktrees/82660e7e9c28-yautja-gore/files/production/hunt-feedback-v278/visual/attempt01/current-05-reduced-gore.png",
+      "sha256": "c8bf53a11af9cc5e5c8ed68adab5e7d9501d5c8969997d585e63e777f51089d1"
+    },
+    {
+      "status": "??",
+      "path": "production/hunt-feedback-v278/visual/attempt01/current-06-modular.png",
+      "archive_path": "worktrees/82660e7e9c28-yautja-gore/files/production/hunt-feedback-v278/visual/attempt01/current-06-modular.png",
+      "sha256": "d5a48984dc93963163f7a9fdc07531806cd66f1c748709fce7422dc4a21bb614"
+    },
+    {
+      "status": "??",
+      "path": "production/hunt-feedback-v278/visual/attempt01/current-07-cloak.png",
+      "archive_path": "worktrees/82660e7e9c28-yautja-gore/files/production/hunt-feedback-v278/visual/attempt01/current-07-cloak.png",
+      "sha256": "21ee8b8165ac138449fe19ef38455a1bf8008649ad38ab58a35ac1e6ed849de4"
+    },
+    {
+      "status": "??",
+      "path": "production/hunt-feedback-v278/visual/attempt01/current-08-thermal.png",
+      "archive_path": "worktrees/82660e7e9c28-yautja-gore/files/production/hunt-feedback-v278/visual/attempt01/current-08-thermal.png",
+      "sha256": "4411b55947bde77ef542fde08ebe53d376da2eba23cbdb045620efc6329a6ed0"
+    },
+    {
+      "status": "??",
+      "path": "production/hunt-feedback-v278/visual/attempt01/current-09-electro.png",
+      "archive_path": "worktrees/82660e7e9c28-yautja-gore/files/production/hunt-feedback-v278/visual/attempt01/current-09-electro.png",
+      "sha256": "ceeec2511afb3ee530b1a8f1465f66f7e4d47e492ec9ac00565097e58a979125"
+    },
+    {
+      "status": "??",
+      "path": "production/hunt-feedback-v278/visual/attempt01/current-10-predtech.png",
+      "archive_path": "worktrees/82660e7e9c28-yautja-gore/files/production/hunt-feedback-v278/visual/attempt01/current-10-predtech.png",
+      "sha256": "e7387aa9a6ef525629389dd01ff772f303d14163a44098f369e2ce9d1391fb28"
+    },
+    {
+      "status": "??",
+      "path": "production/hunt-feedback-v278/visual/attempt01/current-11-suspended-right.png",
+      "archive_path": "worktrees/82660e7e9c28-yautja-gore/files/production/hunt-feedback-v278/visual/attempt01/current-11-suspended-right.png",
+      "sha256": "1bdc2a0a23e8dcf0010a9014b24ac84cfb747f2182c1b488476597abb2316244"
+    },
+    {
+      "status": "??",
+      "path": "production/hunt-feedback-v278/visual/attempt01/current-12-suspended-left.png",
+      "archive_path": "worktrees/82660e7e9c28-yautja-gore/files/production/hunt-feedback-v278/visual/attempt01/current-12-suspended-left.png",
+      "sha256": "8c0f9529199649a1c8b685523ab2b8dcc35d8e574114eda2656a433b58381891"
+    },
+    {
+      "status": "??",
+      "path": "production/hunt-feedback-v278/visual/attempt01/driver.mjs.txt",
+      "archive_path": "worktrees/82660e7e9c28-yautja-gore/files/production/hunt-feedback-v278/visual/attempt01/driver.mjs.txt",
+      "sha256": "f5a189bc8b30e74a5e57e9f9297a60948543720c9c3e8d2a1c0eea95b6f74484"
+    },
+    {
+      "status": "??",
+      "path": "production/hunt-feedback-v278/visual/attempt01/fixture.jsx.txt",
+      "archive_path": "worktrees/82660e7e9c28-yautja-gore/files/production/hunt-feedback-v278/visual/attempt01/fixture.jsx.txt",
+      "sha256": "f9cd9048ca433ba880d94d09a9bcef7457c334d3ffb4786585942ca0edde0c6e"
+    },
+    {
+      "status": "??",
+      "path": "production/hunt-feedback-v278/visual/attempt01/report.json",
+      "archive_path": "worktrees/82660e7e9c28-yautja-gore/files/production/hunt-feedback-v278/visual/attempt01/report.json",
+      "sha256": "53bf79b365460860f756b498831f466931cdd2d0e24e09fa216cd7c0826afdc3"
+    },
+    {
+      "status": "??",
+      "path": "production/hunt-feedback-v278/visual/attempt02/driver.mjs.txt",
+      "archive_path": "worktrees/82660e7e9c28-yautja-gore/files/production/hunt-feedback-v278/visual/attempt02/driver.mjs.txt",
+      "sha256": "aacfc4e5f166945d511b8d767149239b938232999b9a9862228c34fb8d41320e"
+    },
+    {
+      "status": "??",
+      "path": "production/hunt-feedback-v278/visual/attempt02/fixture.jsx.txt",
+      "archive_path": "worktrees/82660e7e9c28-yautja-gore/files/production/hunt-feedback-v278/visual/attempt02/fixture.jsx.txt",
+      "sha256": "10c50ba16bce851238e8078382ab6e3b0b853ff46a174b5e0e3bbe924fbb9629"
+    },
+    {
+      "status": "??",
+      "path": "production/hunt-feedback-v278/visual/attempt02/report.json",
+      "archive_path": "worktrees/82660e7e9c28-yautja-gore/files/production/hunt-feedback-v278/visual/attempt02/report.json",
+      "sha256": "f11c3d2ef76993a145a60e7e800883112ee6eda9a73b458d2dffada67d75519a"
+    },
+    {
+      "status": "??",
+      "path": "production/hunt-feedback-v278/visual/attempt03/baseline-01-carry-right.png",
+      "archive_path": "worktrees/82660e7e9c28-yautja-gore/files/production/hunt-feedback-v278/visual/attempt03/baseline-01-carry-right.png",
+      "sha256": "8d58101d338fe359f7f9c518544be540f79de69da83d94d1c11037c7a9a57b96"
+    },
+    {
+      "status": "??",
+      "path": "production/hunt-feedback-v278/visual/attempt03/baseline-02-carry-left.png",
+      "archive_path": "worktrees/82660e7e9c28-yautja-gore/files/production/hunt-feedback-v278/visual/attempt03/baseline-02-carry-left.png",
+      "sha256": "b1ece5e037bda0ef4f4d45e7a80bbade885147133e793c8f2b2d6b4a22440ca3"
+    },
+    {
+      "status": "??",
+      "path": "production/hunt-feedback-v278/visual/attempt03/baseline-03-carry-turn.png",
+      "archive_path": "worktrees/82660e7e9c28-yautja-gore/files/production/hunt-feedback-v278/visual/attempt03/baseline-03-carry-turn.png",
+      "sha256": "a21664f1e4d720c030a262f95d8ea731972396da049b822598da14a087130f52"
+    },
+    {
+      "status": "??",
+      "path": "production/hunt-feedback-v278/visual/attempt03/baseline-04-reduced-motion.png",
+      "archive_path": "worktrees/82660e7e9c28-yautja-gore/files/production/hunt-feedback-v278/visual/attempt03/baseline-04-reduced-motion.png",
+      "sha256": "8d58101d338fe359f7f9c518544be540f79de69da83d94d1c11037c7a9a57b96"
+    },
+    {
+      "status": "??",
+      "path": "production/hunt-feedback-v278/visual/attempt03/baseline-05-reduced-gore.png",
+      "archive_path": "worktrees/82660e7e9c28-yautja-gore/files/production/hunt-feedback-v278/visual/attempt03/baseline-05-reduced-gore.png",
+      "sha256": "311529208b47ecbd64d6b38e2ff6c41c726e184bab7a0b130c2fcd3dc3536272"
+    },
+    {
+      "status": "??",
+      "path": "production/hunt-feedback-v278/visual/attempt03/baseline-06-modular.png",
+      "archive_path": "worktrees/82660e7e9c28-yautja-gore/files/production/hunt-feedback-v278/visual/attempt03/baseline-06-modular.png",
+      "sha256": "8cffa3427eaa047c6760f007dda877a7234ef392a5fdc1bbfee59f0e1f077360"
+    },
+    {
+      "status": "??",
+      "path": "production/hunt-feedback-v278/visual/attempt03/baseline-07-cloak.png",
+      "archive_path": "worktrees/82660e7e9c28-yautja-gore/files/production/hunt-feedback-v278/visual/attempt03/baseline-07-cloak.png",
+      "sha256": "f7605867950d15fc4c31dbaa7d3fe25b40ee2ca98f3beb32f50f10a1a8562072"
+    },
+    {
+      "status": "??",
+      "path": "production/hunt-feedback-v278/visual/attempt03/baseline-08-thermal.png",
+      "archive_path": "worktrees/82660e7e9c28-yautja-gore/files/production/hunt-feedback-v278/visual/attempt03/baseline-08-thermal.png",
+      "sha256": "d15d2dbed26f18aa6afc5f0180cfe5ad9926f77149e7c9f5bffbd5d8d5ac0d4e"
+    },
+    {
+      "status": "??",
+      "path": "production/hunt-feedback-v278/visual/attempt03/baseline-09-electro.png",
+      "archive_path": "worktrees/82660e7e9c28-yautja-gore/files/production/hunt-feedback-v278/visual/attempt03/baseline-09-electro.png",
+      "sha256": "afa2957d27c9edf4b9eebc8c45d1125a135325cebff069d68163468a37c731b9"
+    },
+    {
+      "status": "??",
+      "path": "production/hunt-feedback-v278/visual/attempt03/baseline-10-predtech.png",
+      "archive_path": "worktrees/82660e7e9c28-yautja-gore/files/production/hunt-feedback-v278/visual/attempt03/baseline-10-predtech.png",
+      "sha256": "ea888f4691185b7f84e9b50650e6e784b15ab5e07fff3bacc8434816a0e3983e"
+    },
+    {
+      "status": "??",
+      "path": "production/hunt-feedback-v278/visual/attempt03/baseline-11-suspended-right.png",
+      "archive_path": "worktrees/82660e7e9c28-yautja-gore/files/production/hunt-feedback-v278/visual/attempt03/baseline-11-suspended-right.png",
+      "sha256": "5fd30ce0636c1f5446def88c911717ca53fb3b2b52f5cc97e9ddfbcd17cd7da4"
+    },
+    {
+      "status": "??",
+      "path": "production/hunt-feedback-v278/visual/attempt03/baseline-12-suspended-left.png",
+      "archive_path": "worktrees/82660e7e9c28-yautja-gore/files/production/hunt-feedback-v278/visual/attempt03/baseline-12-suspended-left.png",
+      "sha256": "2608da0a12a9d46698e9ce70228ef3ad988a7420ca8c85b8e186922542df61ca"
+    },
+    {
+      "status": "??",
+      "path": "production/hunt-feedback-v278/visual/attempt03/driver.mjs.txt",
+      "archive_path": "worktrees/82660e7e9c28-yautja-gore/files/production/hunt-feedback-v278/visual/attempt03/driver.mjs.txt",
+      "sha256": "aacfc4e5f166945d511b8d767149239b938232999b9a9862228c34fb8d41320e"
+    },
+    {
+      "status": "??",
+      "path": "production/hunt-feedback-v278/visual/attempt03/fixture.jsx.txt",
+      "archive_path": "worktrees/82660e7e9c28-yautja-gore/files/production/hunt-feedback-v278/visual/attempt03/fixture.jsx.txt",
+      "sha256": "10c50ba16bce851238e8078382ab6e3b0b853ff46a174b5e0e3bbe924fbb9629"
+    },
+    {
+      "status": "??",
+      "path": "production/hunt-feedback-v278/visual/attempt03/report.json",
+      "archive_path": "worktrees/82660e7e9c28-yautja-gore/files/production/hunt-feedback-v278/visual/attempt03/report.json",
+      "sha256": "65ca8ffbd2d4842b0562753381a64b57f384995dc56e47838ae9a0f687896855"
+    },
+    {
+      "status": "??",
+      "path": "production/hunt-feedback-v278/visual/attempt04/baseline-01-carry-right.png",
+      "archive_path": "worktrees/82660e7e9c28-yautja-gore/files/production/hunt-feedback-v278/visual/attempt04/baseline-01-carry-right.png",
+      "sha256": "8d58101d338fe359f7f9c518544be540f79de69da83d94d1c11037c7a9a57b96"
+    },
+    {
+      "status": "??",
+      "path": "production/hunt-feedback-v278/visual/attempt04/baseline-02-carry-left.png",
+      "archive_path": "worktrees/82660e7e9c28-yautja-gore/files/production/hunt-feedback-v278/visual/attempt04/baseline-02-carry-left.png",
+      "sha256": "b1ece5e037bda0ef4f4d45e7a80bbade885147133e793c8f2b2d6b4a22440ca3"
+    },
+    {
+      "status": "??",
+      "path": "production/hunt-feedback-v278/visual/attempt04/baseline-03-carry-turn.png",
+      "archive_path": "worktrees/82660e7e9c28-yautja-gore/files/production/hunt-feedback-v278/visual/attempt04/baseline-03-carry-turn.png",
+      "sha256": "a21664f1e4d720c030a262f95d8ea731972396da049b822598da14a087130f52"
+    },
+    {
+      "status": "??",
+      "path": "production/hunt-feedback-v278/visual/attempt04/baseline-04-reduced-motion.png",
+      "archive_path": "worktrees/82660e7e9c28-yautja-gore/files/production/hunt-feedback-v278/visual/attempt04/baseline-04-reduced-motion.png",
+      "sha256": "8d58101d338fe359f7f9c518544be540f79de69da83d94d1c11037c7a9a57b96"
+    },
+    {
+      "status": "??",
+      "path": "production/hunt-feedback-v278/visual/attempt04/baseline-05-reduced-gore.png",
+      "archive_path": "worktrees/82660e7e9c28-yautja-gore/files/production/hunt-feedback-v278/visual/attempt04/baseline-05-reduced-gore.png",
+      "sha256": "311529208b47ecbd64d6b38e2ff6c41c726e184bab7a0b130c2fcd3dc3536272"
+    },
+    {
+      "status": "??",
+      "path": "production/hunt-feedback-v278/visual/attempt04/baseline-06-modular.png",
+      "archive_path": "worktrees/82660e7e9c28-yautja-gore/files/production/hunt-feedback-v278/visual/attempt04/baseline-06-modular.png",
+      "sha256": "8cffa3427eaa047c6760f007dda877a7234ef392a5fdc1bbfee59f0e1f077360"
+    },
+    {
+      "status": "??",
+      "path": "production/hunt-feedback-v278/visual/attempt04/baseline-07-cloak.png",
+      "archive_path": "worktrees/82660e7e9c28-yautja-gore/files/production/hunt-feedback-v278/visual/attempt04/baseline-07-cloak.png",
+      "sha256": "f7605867950d15fc4c31dbaa7d3fe25b40ee2ca98f3beb32f50f10a1a8562072"
+    },
+    {
+      "status": "??",
+      "path": "production/hunt-feedback-v278/visual/attempt04/baseline-08-thermal.png",
+      "archive_path": "worktrees/82660e7e9c28-yautja-gore/files/production/hunt-feedback-v278/visual/attempt04/baseline-08-thermal.png",
+      "sha256": "d15d2dbed26f18aa6afc5f0180cfe5ad9926f77149e7c9f5bffbd5d8d5ac0d4e"
+    },
+    {
+      "status": "??",
+      "path": "production/hunt-feedback-v278/visual/attempt04/baseline-09-electro.png",
+      "archive_path": "worktrees/82660e7e9c28-yautja-gore/files/production/hunt-feedback-v278/visual/attempt04/baseline-09-electro.png",
+      "sha256": "afa2957d27c9edf4b9eebc8c45d1125a135325cebff069d68163468a37c731b9"
+    },
+    {
+      "status": "??",
+      "path": "production/hunt-feedback-v278/visual/attempt04/baseline-10-predtech.png",
+      "archive_path": "worktrees/82660e7e9c28-yautja-gore/files/production/hunt-feedback-v278/visual/attempt04/baseline-10-predtech.png",
+      "sha256": "ea888f4691185b7f84e9b50650e6e784b15ab5e07fff3bacc8434816a0e3983e"
+    },
+    {
+      "status": "??",
+      "path": "production/hunt-feedback-v278/visual/attempt04/baseline-11-suspended-right.png",
+      "archive_path": "worktrees/82660e7e9c28-yautja-gore/files/production/hunt-feedback-v278/visual/attempt04/baseline-11-suspended-right.png",
+      "sha256": "5fd30ce0636c1f5446def88c911717ca53fb3b2b52f5cc97e9ddfbcd17cd7da4"
+    },
+    {
+      "status": "??",
+      "path": "production/hunt-feedback-v278/visual/attempt04/baseline-12-suspended-left.png",
+      "archive_path": "worktrees/82660e7e9c28-yautja-gore/files/production/hunt-feedback-v278/visual/attempt04/baseline-12-suspended-left.png",
+      "sha256": "2608da0a12a9d46698e9ce70228ef3ad988a7420ca8c85b8e186922542df61ca"
+    },
+    {
+      "status": "??",
+      "path": "production/hunt-feedback-v278/visual/attempt04/current-01-carry-right.png",
+      "archive_path": "worktrees/82660e7e9c28-yautja-gore/files/production/hunt-feedback-v278/visual/attempt04/current-01-carry-right.png",
+      "sha256": "0426c81c8e44eb7ad0e4b01af9a4de994b784bff4efa5c3b55b2e9ca2ba6305f"
+    },
+    {
+      "status": "??",
+      "path": "production/hunt-feedback-v278/visual/attempt04/current-02-carry-left.png",
+      "archive_path": "worktrees/82660e7e9c28-yautja-gore/files/production/hunt-feedback-v278/visual/attempt04/current-02-carry-left.png",
+      "sha256": "59c5e0e2f5bc99e7d1d4e494753c84b6b276b0521d1751945945ffde2fc65ca0"
+    },
+    {
+      "status": "??",
+      "path": "production/hunt-feedback-v278/visual/attempt04/current-03-carry-turn.png",
+      "archive_path": "worktrees/82660e7e9c28-yautja-gore/files/production/hunt-feedback-v278/visual/attempt04/current-03-carry-turn.png",
+      "sha256": "9597e333df97ce2145cd23dd636b2b2051cfdf397dd3bdd8ebecf0d602e4604c"
+    },
+    {
+      "status": "??",
+      "path": "production/hunt-feedback-v278/visual/attempt04/current-04-reduced-motion.png",
+      "archive_path": "worktrees/82660e7e9c28-yautja-gore/files/production/hunt-feedback-v278/visual/attempt04/current-04-reduced-motion.png",
+      "sha256": "2e3897b77465b65d926f9d93a058c34271021fda2c70a0bc272f9f9914d525d9"
+    },
+    {
+      "status": "??",
+      "path": "production/hunt-feedback-v278/visual/attempt04/current-05-reduced-gore.png",
+      "archive_path": "worktrees/82660e7e9c28-yautja-gore/files/production/hunt-feedback-v278/visual/attempt04/current-05-reduced-gore.png",
+      "sha256": "c8bf53a11af9cc5e5c8ed68adab5e7d9501d5c8969997d585e63e777f51089d1"
+    },
+    {
+      "status": "??",
+      "path": "production/hunt-feedback-v278/visual/attempt04/current-06-modular.png",
+      "archive_path": "worktrees/82660e7e9c28-yautja-gore/files/production/hunt-feedback-v278/visual/attempt04/current-06-modular.png",
+      "sha256": "d5a48984dc93963163f7a9fdc07531806cd66f1c748709fce7422dc4a21bb614"
+    },
+    {
+      "status": "??",
+      "path": "production/hunt-feedback-v278/visual/attempt04/current-07-cloak.png",
+      "archive_path": "worktrees/82660e7e9c28-yautja-gore/files/production/hunt-feedback-v278/visual/attempt04/current-07-cloak.png",
+      "sha256": "9afc5293e9c66281407ad530d105d770f3a532784d6d346fe63100d949da1aab"
+    },
+    {
+      "status": "??",
+      "path": "production/hunt-feedback-v278/visual/attempt04/current-08-thermal.png",
+      "archive_path": "worktrees/82660e7e9c28-yautja-gore/files/production/hunt-feedback-v278/visual/attempt04/current-08-thermal.png",
+      "sha256": "4411b55947bde77ef542fde08ebe53d376da2eba23cbdb045620efc6329a6ed0"
+    },
+    {
+      "status": "??",
+      "path": "production/hunt-feedback-v278/visual/attempt04/current-09-electro.png",
+      "archive_path": "worktrees/82660e7e9c28-yautja-gore/files/production/hunt-feedback-v278/visual/attempt04/current-09-electro.png",
+      "sha256": "ceeec2511afb3ee530b1a8f1465f66f7e4d47e492ec9ac00565097e58a979125"
+    },
+    {
+      "status": "??",
+      "path": "production/hunt-feedback-v278/visual/attempt04/current-10-predtech.png",
+      "archive_path": "worktrees/82660e7e9c28-yautja-gore/files/production/hunt-feedback-v278/visual/attempt04/current-10-predtech.png",
+      "sha256": "e7387aa9a6ef525629389dd01ff772f303d14163a44098f369e2ce9d1391fb28"
+    },
+    {
+      "status": "??",
+      "path": "production/hunt-feedback-v278/visual/attempt04/current-11-suspended-right.png",
+      "archive_path": "worktrees/82660e7e9c28-yautja-gore/files/production/hunt-feedback-v278/visual/attempt04/current-11-suspended-right.png",
+      "sha256": "1bdc2a0a23e8dcf0010a9014b24ac84cfb747f2182c1b488476597abb2316244"
+    },
+    {
+      "status": "??",
+      "path": "production/hunt-feedback-v278/visual/attempt04/current-12-suspended-left.png",
+      "archive_path": "worktrees/82660e7e9c28-yautja-gore/files/production/hunt-feedback-v278/visual/attempt04/current-12-suspended-left.png",
+      "sha256": "8c0f9529199649a1c8b685523ab2b8dcc35d8e574114eda2656a433b58381891"
+    },
+    {
+      "status": "??",
+      "path": "production/hunt-feedback-v278/visual/attempt04/driver.mjs.txt",
+      "archive_path": "worktrees/82660e7e9c28-yautja-gore/files/production/hunt-feedback-v278/visual/attempt04/driver.mjs.txt",
+      "sha256": "2bd2dc43fae599e479a0b6cbf826cead26e0c39fce9b2c688018de794c8b84ba"
+    },
+    {
+      "status": "??",
+      "path": "production/hunt-feedback-v278/visual/attempt04/fixture.jsx.txt",
+      "archive_path": "worktrees/82660e7e9c28-yautja-gore/files/production/hunt-feedback-v278/visual/attempt04/fixture.jsx.txt",
+      "sha256": "10c50ba16bce851238e8078382ab6e3b0b853ff46a174b5e0e3bbe924fbb9629"
+    },
+    {
+      "status": "??",
+      "path": "production/hunt-feedback-v278/visual/attempt04/report.json",
+      "archive_path": "worktrees/82660e7e9c28-yautja-gore/files/production/hunt-feedback-v278/visual/attempt04/report.json",
+      "sha256": "635ae30c6b382c42adeaaa5a515f37638558eebc3a4ef6e054e313bc536a3972"
+    },
+    {
+      "status": "??",
+      "path": "production/hunt-feedback-v278/visual/attempt05/baseline-01-carry-right.png",
+      "archive_path": "worktrees/82660e7e9c28-yautja-gore/files/production/hunt-feedback-v278/visual/attempt05/baseline-01-carry-right.png",
+      "sha256": "8d58101d338fe359f7f9c518544be540f79de69da83d94d1c11037c7a9a57b96"
+    },
+    {
+      "status": "??",
+      "path": "production/hunt-feedback-v278/visual/attempt05/baseline-02-carry-left.png",
+      "archive_path": "worktrees/82660e7e9c28-yautja-gore/files/production/hunt-feedback-v278/visual/attempt05/baseline-02-carry-left.png",
+      "sha256": "b1ece5e037bda0ef4f4d45e7a80bbade885147133e793c8f2b2d6b4a22440ca3"
+    },
+    {
+      "status": "??",
+      "path": "production/hunt-feedback-v278/visual/attempt05/baseline-03-carry-turn.png",
+      "archive_path": "worktrees/82660e7e9c28-yautja-gore/files/production/hunt-feedback-v278/visual/attempt05/baseline-03-carry-turn.png",
+      "sha256": "a21664f1e4d720c030a262f95d8ea731972396da049b822598da14a087130f52"
+    },
+    {
+      "status": "??",
+      "path": "production/hunt-feedback-v278/visual/attempt05/baseline-04-reduced-motion.png",
+      "archive_path": "worktrees/82660e7e9c28-yautja-gore/files/production/hunt-feedback-v278/visual/attempt05/baseline-04-reduced-motion.png",
+      "sha256": "8d58101d338fe359f7f9c518544be540f79de69da83d94d1c11037c7a9a57b96"
+    },
+    {
+      "status": "??",
+      "path": "production/hunt-feedback-v278/visual/attempt05/baseline-05-reduced-gore.png",
+      "archive_path": "worktrees/82660e7e9c28-yautja-gore/files/production/hunt-feedback-v278/visual/attempt05/baseline-05-reduced-gore.png",
+      "sha256": "311529208b47ecbd64d6b38e2ff6c41c726e184bab7a0b130c2fcd3dc3536272"
+    },
+    {
+      "status": "??",
+      "path": "production/hunt-feedback-v278/visual/attempt05/baseline-06-modular.png",
+      "archive_path": "worktrees/82660e7e9c28-yautja-gore/files/production/hunt-feedback-v278/visual/attempt05/baseline-06-modular.png",
+      "sha256": "8cffa3427eaa047c6760f007dda877a7234ef392a5fdc1bbfee59f0e1f077360"
+    },
+    {
+      "status": "??",
+      "path": "production/hunt-feedback-v278/visual/attempt05/baseline-07-cloak.png",
+      "archive_path": "worktrees/82660e7e9c28-yautja-gore/files/production/hunt-feedback-v278/visual/attempt05/baseline-07-cloak.png",
+      "sha256": "f7605867950d15fc4c31dbaa7d3fe25b40ee2ca98f3beb32f50f10a1a8562072"
+    },
+    {
+      "status": "??",
+      "path": "production/hunt-feedback-v278/visual/attempt05/baseline-08-thermal.png",
+      "archive_path": "worktrees/82660e7e9c28-yautja-gore/files/production/hunt-feedback-v278/visual/attempt05/baseline-08-thermal.png",
+      "sha256": "d15d2dbed26f18aa6afc5f0180cfe5ad9926f77149e7c9f5bffbd5d8d5ac0d4e"
+    },
+    {
+      "status": "??",
+      "path": "production/hunt-feedback-v278/visual/attempt05/baseline-09-electro.png",
+      "archive_path": "worktrees/82660e7e9c28-yautja-gore/files/production/hunt-feedback-v278/visual/attempt05/baseline-09-electro.png",
+      "sha256": "afa2957d27c9edf4b9eebc8c45d1125a135325cebff069d68163468a37c731b9"
+    },
+    {
+      "status": "??",
+      "path": "production/hunt-feedback-v278/visual/attempt05/baseline-10-predtech.png",
+      "archive_path": "worktrees/82660e7e9c28-yautja-gore/files/production/hunt-feedback-v278/visual/attempt05/baseline-10-predtech.png",
+      "sha256": "ea888f4691185b7f84e9b50650e6e784b15ab5e07fff3bacc8434816a0e3983e"
+    },
+    {
+      "status": "??",
+      "path": "production/hunt-feedback-v278/visual/attempt05/baseline-11-suspended-right.png",
+      "archive_path": "worktrees/82660e7e9c28-yautja-gore/files/production/hunt-feedback-v278/visual/attempt05/baseline-11-suspended-right.png",
+      "sha256": "5fd30ce0636c1f5446def88c911717ca53fb3b2b52f5cc97e9ddfbcd17cd7da4"
+    },
+    {
+      "status": "??",
+      "path": "production/hunt-feedback-v278/visual/attempt05/baseline-12-suspended-left.png",
+      "archive_path": "worktrees/82660e7e9c28-yautja-gore/files/production/hunt-feedback-v278/visual/attempt05/baseline-12-suspended-left.png",
+      "sha256": "2608da0a12a9d46698e9ce70228ef3ad988a7420ca8c85b8e186922542df61ca"
+    },
+    {
+      "status": "??",
+      "path": "production/hunt-feedback-v278/visual/attempt05/carry-and-trophies-v278.png",
+      "archive_path": "worktrees/82660e7e9c28-yautja-gore/files/production/hunt-feedback-v278/visual/attempt05/carry-and-trophies-v278.png",
+      "sha256": "7dc929ebe2ca61a74221c8a35dc0833a873eeae525c0f5ba833b02d6b6f63df2"
+    },
+    {
+      "status": "??",
+      "path": "production/hunt-feedback-v278/visual/attempt05/current-01-carry-right.png",
+      "archive_path": "worktrees/82660e7e9c28-yautja-gore/files/production/hunt-feedback-v278/visual/attempt05/current-01-carry-right.png",
+      "sha256": "0426c81c8e44eb7ad0e4b01af9a4de994b784bff4efa5c3b55b2e9ca2ba6305f"
+    },
+    {
+      "status": "??",
+      "path": "production/hunt-feedback-v278/visual/attempt05/current-02-carry-left.png",
+      "archive_path": "worktrees/82660e7e9c28-yautja-gore/files/production/hunt-feedback-v278/visual/attempt05/current-02-carry-left.png",
+      "sha256": "59c5e0e2f5bc99e7d1d4e494753c84b6b276b0521d1751945945ffde2fc65ca0"
+    },
+    {
+      "status": "??",
+      "path": "production/hunt-feedback-v278/visual/attempt05/current-03-carry-turn.png",
+      "archive_path": "worktrees/82660e7e9c28-yautja-gore/files/production/hunt-feedback-v278/visual/attempt05/current-03-carry-turn.png",
+      "sha256": "9597e333df97ce2145cd23dd636b2b2051cfdf397dd3bdd8ebecf0d602e4604c"
+    },
+    {
+      "status": "??",
+      "path": "production/hunt-feedback-v278/visual/attempt05/current-04-reduced-motion.png",
+      "archive_path": "worktrees/82660e7e9c28-yautja-gore/files/production/hunt-feedback-v278/visual/attempt05/current-04-reduced-motion.png",
+      "sha256": "2e3897b77465b65d926f9d93a058c34271021fda2c70a0bc272f9f9914d525d9"
+    },
+    {
+      "status": "??",
+      "path": "production/hunt-feedback-v278/visual/attempt05/current-05-reduced-gore.png",
+      "archive_path": "worktrees/82660e7e9c28-yautja-gore/files/production/hunt-feedback-v278/visual/attempt05/current-05-reduced-gore.png",
+      "sha256": "c8bf53a11af9cc5e5c8ed68adab5e7d9501d5c8969997d585e63e777f51089d1"
+    },
+    {
+      "status": "??",
+      "path": "production/hunt-feedback-v278/visual/attempt05/current-06-modular.png",
+      "archive_path": "worktrees/82660e7e9c28-yautja-gore/files/production/hunt-feedback-v278/visual/attempt05/current-06-modular.png",
+      "sha256": "d5a48984dc93963163f7a9fdc07531806cd66f1c748709fce7422dc4a21bb614"
+    },
+    {
+      "status": "??",
+      "path": "production/hunt-feedback-v278/visual/attempt05/current-07-cloak.png",
+      "archive_path": "worktrees/82660e7e9c28-yautja-gore/files/production/hunt-feedback-v278/visual/attempt05/current-07-cloak.png",
+      "sha256": "9afc5293e9c66281407ad530d105d770f3a532784d6d346fe63100d949da1aab"
+    },
+    {
+      "status": "??",
+      "path": "production/hunt-feedback-v278/visual/attempt05/current-08-thermal.png",
+      "archive_path": "worktrees/82660e7e9c28-yautja-gore/files/production/hunt-feedback-v278/visual/attempt05/current-08-thermal.png",
+      "sha256": "4411b55947bde77ef542fde08ebe53d376da2eba23cbdb045620efc6329a6ed0"
+    },
+    {
+      "status": "??",
+      "path": "production/hunt-feedback-v278/visual/attempt05/current-09-electro.png",
+      "archive_path": "worktrees/82660e7e9c28-yautja-gore/files/production/hunt-feedback-v278/visual/attempt05/current-09-electro.png",
+      "sha256": "ceeec2511afb3ee530b1a8f1465f66f7e4d47e492ec9ac00565097e58a979125"
+    },
+    {
+      "status": "??",
+      "path": "production/hunt-feedback-v278/visual/attempt05/current-10-predtech.png",
+      "archive_path": "worktrees/82660e7e9c28-yautja-gore/files/production/hunt-feedback-v278/visual/attempt05/current-10-predtech.png",
+      "sha256": "e7387aa9a6ef525629389dd01ff772f303d14163a44098f369e2ce9d1391fb28"
+    },
+    {
+      "status": "??",
+      "path": "production/hunt-feedback-v278/visual/attempt05/current-11-suspended-right.png",
+      "archive_path": "worktrees/82660e7e9c28-yautja-gore/files/production/hunt-feedback-v278/visual/attempt05/current-11-suspended-right.png",
+      "sha256": "1bdc2a0a23e8dcf0010a9014b24ac84cfb747f2182c1b488476597abb2316244"
+    },
+    {
+      "status": "??",
+      "path": "production/hunt-feedback-v278/visual/attempt05/current-12-suspended-left.png",
+      "archive_path": "worktrees/82660e7e9c28-yautja-gore/files/production/hunt-feedback-v278/visual/attempt05/current-12-suspended-left.png",
+      "sha256": "8c0f9529199649a1c8b685523ab2b8dcc35d8e574114eda2656a433b58381891"
+    },
+    {
+      "status": "??",
+      "path": "production/hunt-feedback-v278/visual/attempt05/driver.mjs.txt",
+      "archive_path": "worktrees/82660e7e9c28-yautja-gore/files/production/hunt-feedback-v278/visual/attempt05/driver.mjs.txt",
+      "sha256": "e14a8a83bf94064b378734dfcc8adeecb01da6b403bf569136bb0b5a063930c9"
+    },
+    {
+      "status": "??",
+      "path": "production/hunt-feedback-v278/visual/attempt05/fixture.jsx.txt",
+      "archive_path": "worktrees/82660e7e9c28-yautja-gore/files/production/hunt-feedback-v278/visual/attempt05/fixture.jsx.txt",
+      "sha256": "e6d14979b91be1a30f817792f616350fe4df791125ece5c93632b7e82ec83ab0"
+    },
+    {
+      "status": "??",
+      "path": "production/hunt-feedback-v278/visual/attempt05/report.json",
+      "archive_path": "worktrees/82660e7e9c28-yautja-gore/files/production/hunt-feedback-v278/visual/attempt05/report.json",
+      "sha256": "bab278519b574f7aa87dc10043706e7555892e0063d9709f060260af252cf06b"
+    },
+    {
+      "status": "??",
+      "path": "scripts/qa-hunt-carry-visibility-v278.mjs",
+      "archive_path": "worktrees/82660e7e9c28-yautja-gore/files/scripts/qa-hunt-carry-visibility-v278.mjs",
+      "sha256": "e14a8a83bf94064b378734dfcc8adeecb01da6b403bf569136bb0b5a063930c9"
+    },
+    {
+      "status": "??",
+      "path": "tests/browser/hunt-carry-image-comparison-v278.mjs",
+      "archive_path": "worktrees/82660e7e9c28-yautja-gore/files/tests/browser/hunt-carry-image-comparison-v278.mjs",
+      "sha256": "072be6c55b68244352f7463bb317badcae88f648cd4acf41efa6320df18305a3"
+    },
+    {
+      "status": "??",
+      "path": "tests/browser/hunt-carry-visibility-v278.fixture.jsx",
+      "archive_path": "worktrees/82660e7e9c28-yautja-gore/files/tests/browser/hunt-carry-visibility-v278.fixture.jsx",
+      "sha256": "e6d14979b91be1a30f817792f616350fe4df791125ece5c93632b7e82ec83ab0"
+    },
+    {
+      "status": "??",
+      "path": "tests/hunt-carcass-carry-native-v278.test.mjs",
+      "archive_path": "worktrees/82660e7e9c28-yautja-gore/files/tests/hunt-carcass-carry-native-v278.test.mjs",
+      "sha256": "3d913852265d8948b9eaa6e72a4aece806d708e3240ace6b5709d017bab6ab9f"
+    },
+    {
+      "status": "??",
+      "path": "tests/hunt-carcass-carry-presentation-v278.test.mjs",
+      "archive_path": "worktrees/82660e7e9c28-yautja-gore/files/tests/hunt-carcass-carry-presentation-v278.test.mjs",
+      "sha256": "b870d4fd30d2462291b7c8278f3e2ef8e9c9022dd4b88991e37a5ce1507cc89f"
+    },
+    {
+      "status": "??",
+      "path": "tests/hunt-trophy-cue-v278.test.mjs",
+      "archive_path": "worktrees/82660e7e9c28-yautja-gore/files/tests/hunt-trophy-cue-v278.test.mjs",
+      "sha256": "fb85b1a4ae1a02f1092739b0973421cbca2063dd1a78098f8542b50dcba21fcf"
+    }
+  ],
+  "index": [
+    {
+      "path": "app/game/HuntCanvas.tsx",
+      "mode": "100644",
+      "oid": "5e94f0ee3da183981534acf0bfea204d2ff9713e",
+      "stage": "0",
+      "archive_path": "worktrees/82660e7e9c28-yautja-gore/index/0/app/game/HuntCanvas.tsx",
+      "sha256": "0eec059e5af333280e981570c8ef8aabaa2412b34bfe2e0ab60ebc422c3bd8af"
+    },
+    {
+      "path": "tests/hunt-rituals-runtime-v270.test.mjs",
+      "mode": "100644",
+      "oid": "523a1a4ebfa2167d0656c2380fa3b85cd44b9486",
+      "stage": "0",
+      "archive_path": "worktrees/82660e7e9c28-yautja-gore/index/0/tests/hunt-rituals-runtime-v270.test.mjs",
+      "sha256": "2879f1f50cba40708679b069a29e36fbb7b3ffaaa3bf6315cc2675ed51b5d659"
+    }
+  ],
+  "local_refs": [
+    "34d2ba95c69ac680d1edefac4ed8ccd5594cb528 refs/heads/archive/v275-local-34d2ba9",
+    "c0f430ad20ea52e8b129e6b4346ca1380c60497b refs/heads/feat/hunt-rituals-mimicry-medicomp-20261208"
+  ],
+  "captured_at": 1796856338.1453345,
+  "git_incomplete": false,
+  "cleanup_eligible": null,
+  "cleanup_note": "Requires independent remote/content verification; incomplete Git sources must remain local."
+}

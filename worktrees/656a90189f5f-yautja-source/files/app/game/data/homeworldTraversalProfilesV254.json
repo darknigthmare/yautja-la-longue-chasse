@@ -1,0 +1,974 @@
+{
+  "version": 254,
+  "baseline": "f42716b0187e5d555828020953809e407c070e6e",
+  "artStatus": "generated-unvalidated",
+  "provenance": "Separate generated edits of the unchanged original mobility sprites. Source roles and crew capacities come from the authoritative catalogue-source bible. Profile coordinates are registered only after the actual revised PNG is inspected. Presentation does not confer ownership, unlock a service, spawn passengers or alter movement physics.",
+  "profiles": [
+    {
+      "id": "hunt_deployment_skiff",
+      "width": 280,
+      "station": [
+        592,
+        493
+      ],
+      "hands": [
+        [
+          518,
+          393
+        ],
+        [
+          641,
+          422
+        ]
+      ],
+      "feet": [
+        [
+          485,
+          548
+        ],
+        [
+          552,
+          562
+        ]
+      ],
+      "footY": 0.045,
+      "foreground": [
+        [
+          [
+            399,
+            486
+          ],
+          [
+            457,
+            463
+          ],
+          [
+            502,
+            454
+          ],
+          [
+            524,
+            468
+          ],
+          [
+            519,
+            500
+          ],
+          [
+            470,
+            532
+          ],
+          [
+            451,
+            571
+          ],
+          [
+            399,
+            591
+          ]
+        ],
+        [
+          [
+            610,
+            480
+          ],
+          [
+            653,
+            475
+          ],
+          [
+            687,
+            438
+          ],
+          [
+            710,
+            441
+          ],
+          [
+            733,
+            482
+          ],
+          [
+            721,
+            553
+          ],
+          [
+            674,
+            592
+          ],
+          [
+            605,
+            615
+          ],
+          [
+            590,
+            590
+          ],
+          [
+            609,
+            549
+          ]
+        ],
+        [
+          [
+            532,
+            495
+          ],
+          [
+            594,
+            515
+          ],
+          [
+            621,
+            508
+          ],
+          [
+            622,
+            522
+          ],
+          [
+            591,
+            530
+          ],
+          [
+            534,
+            514
+          ]
+        ],
+        [
+          [
+            397,
+            580
+          ],
+          [
+            457,
+            600
+          ],
+          [
+            568,
+            610
+          ],
+          [
+            605,
+            595
+          ],
+          [
+            620,
+            607
+          ],
+          [
+            572,
+            626
+          ],
+          [
+            456,
+            619
+          ],
+          [
+            394,
+            598
+          ]
+        ]
+      ],
+      "notes": "Septième poste ajouté sur le pont avant : six sièges passagers conservés derrière lui. Les deux joysticks et deux pédales appartiennent au nouveau poste ; ni place passager ni rampe ne deviennent une commande.",
+      "kind": "vehicle",
+      "role": "pilot",
+      "artStatus": "generated-unvalidated",
+      "src": "/game/mobility/v254/stations/16_hunt_deployment_skiff__3q_left.png",
+      "sourceDimensions": [
+        1536,
+        1024
+      ],
+      "sourceSha256": "725f484ad18248910c859ef883a51e1f2994fd27ae46a443024aaa1d9ac8ffc7",
+      "previousSrc": "/game/mobility/v2/catalogue/16_hunt_deployment_skiff__3q_left.png",
+      "previousSha256": "117d55d89029fc89f6ac3910154258903129654e94ca4bbc87b566523d616cc8",
+      "generatedSource": "exec-db305164-2747-4104-90e8-53678a8be941.png",
+      "crew": "1 pilote + 6 chasseurs",
+      "posture": "seated",
+      "facesRight": false,
+      "interiorClip": [],
+      "reflections": [],
+      "contactProvenance": {
+        "station": "visible-new-pilot-seat-cushion",
+        "hands": "visible-new-helm-grip-tops",
+        "feet": "visible-new-paired-pedals",
+        "foreground": "reused-near-console-seat-rim-and-cockpit-coaming-pixels"
+      }
+    },
+    {
+      "id": "grand_trophy_hauler",
+      "width": 310,
+      "station": [
+        403,
+        700
+      ],
+      "hands": [
+        [
+          330,
+          632
+        ],
+        [
+          454,
+          665
+        ]
+      ],
+      "feet": [
+        [
+          315,
+          752
+        ],
+        [
+          363,
+          768
+        ]
+      ],
+      "footY": 0.035,
+      "foreground": [
+        [
+          [
+            416,
+            704
+          ],
+          [
+            442,
+            704
+          ],
+          [
+            449,
+            735
+          ],
+          [
+            429,
+            773
+          ],
+          [
+            404,
+            781
+          ],
+          [
+            405,
+            746
+          ]
+        ],
+        [
+          [
+            523,
+            629
+          ],
+          [
+            552,
+            642
+          ],
+          [
+            520,
+            703
+          ],
+          [
+            474,
+            761
+          ],
+          [
+            398,
+            801
+          ],
+          [
+            302,
+            839
+          ],
+          [
+            218,
+            840
+          ],
+          [
+            146,
+            811
+          ],
+          [
+            159,
+            795
+          ],
+          [
+            222,
+            823
+          ],
+          [
+            299,
+            822
+          ],
+          [
+            388,
+            789
+          ],
+          [
+            462,
+            750
+          ],
+          [
+            503,
+            692
+          ]
+        ],
+        [
+          [
+            268,
+            691
+          ],
+          [
+            290,
+            684
+          ],
+          [
+            308,
+            700
+          ],
+          [
+            301,
+            727
+          ],
+          [
+            285,
+            753
+          ],
+          [
+            268,
+            746
+          ]
+        ]
+      ],
+      "notes": "Poste de pilotage intégré dans le nez, devant les arches et hors plateforme de charge. Deux plateformes de treuil avec leviers restent distinctes et ne sont pas des postes de conduite. Pédalier rapproché physiquement sur deux rails du plancher ; la révision initiale laissait jusqu’à 11,267037 pixels d’écart de pied à la même largeur 310.",
+      "kind": "vehicle",
+      "role": "pilot",
+      "artStatus": "generated-unvalidated",
+      "src": "/game/mobility/v254/stations/20_grand_trophy_hauler__3q_left__controls-r2.png",
+      "sourceDimensions": [
+        1536,
+        1024
+      ],
+      "sourceSha256": "68ef2897bf244a7ca21a43471b6c477a7a7416b7756b6359a9da8df6c9356459",
+      "previousSrc": "/game/mobility/v2/catalogue/20_grand_trophy_hauler__3q_left.png",
+      "previousSha256": "9209c1bd0b2d5a3849570d449a36756df125716a8e2f4602df8bfc86b42a1798",
+      "generatedSource": "exec-5e055839-5a41-45da-841a-3cb3afcbf031.png",
+      "crew": "1 pilote + 2 opérateurs",
+      "posture": "seated",
+      "facesRight": false,
+      "interiorClip": [],
+      "reflections": [],
+      "contactProvenance": {
+        "station": "visible-new-pilot-seat-cushion",
+        "hands": "visible-new-helm-grip-tops",
+        "feet": "visible-new-paired-pedals",
+        "foreground": "reused-near-console-seat-rim-and-cockpit-coaming-pixels"
+      },
+      "supersededGenerated": [
+        {
+          "src": "/game/mobility/v254/stations/20_grand_trophy_hauler__3q_left.png",
+          "sourceSha256": "45eda05231d3c22ef6fc77321b7e9a860c4b893e423672bbff6375ed93ba2d93",
+          "generatedSource": "exec-2a7ad8cb-dae8-44f3-9383-27811eeb1761.png",
+          "reason": "Pédalier rapproché physiquement sur deux rails du plancher ; la révision initiale laissait jusqu’à 11,267037 pixels d’écart de pied à la même largeur 310."
+        }
+      ],
+      "sourceRevision": "controls-r2"
+    },
+    {
+      "id": "mobile_forge",
+      "width": 280,
+      "station": [
+        435,
+        633
+      ],
+      "hands": [
+        [
+          340,
+          519
+        ],
+        [
+          495,
+          551
+        ]
+      ],
+      "feet": [
+        [
+          337,
+          697
+        ],
+        [
+          423,
+          710
+        ]
+      ],
+      "footY": 0.045,
+      "foreground": [
+        [
+          [
+            686,
+            545
+          ],
+          [
+            694,
+            568
+          ],
+          [
+            644,
+            588
+          ],
+          [
+            611,
+            641
+          ],
+          [
+            593,
+            692
+          ],
+          [
+            553,
+            757
+          ],
+          [
+            478,
+            779
+          ],
+          [
+            446,
+            764
+          ],
+          [
+            511,
+            740
+          ],
+          [
+            551,
+            652
+          ],
+          [
+            589,
+            634
+          ],
+          [
+            622,
+            565
+          ]
+        ],
+        [
+          [
+            510,
+            594
+          ],
+          [
+            541,
+            600
+          ],
+          [
+            556,
+            633
+          ],
+          [
+            540,
+            662
+          ],
+          [
+            521,
+            717
+          ],
+          [
+            498,
+            716
+          ],
+          [
+            512,
+            653
+          ],
+          [
+            501,
+            631
+          ]
+        ],
+        [
+          [
+            374,
+            632
+          ],
+          [
+            423,
+            652
+          ],
+          [
+            468,
+            647
+          ],
+          [
+            480,
+            629
+          ],
+          [
+            474,
+            653
+          ],
+          [
+            427,
+            665
+          ],
+          [
+            373,
+            648
+          ]
+        ],
+        [
+          [
+            200,
+            727
+          ],
+          [
+            332,
+            742
+          ],
+          [
+            502,
+            744
+          ],
+          [
+            530,
+            752
+          ],
+          [
+            517,
+            773
+          ],
+          [
+            331,
+            764
+          ],
+          [
+            199,
+            748
+          ]
+        ]
+      ],
+      "notes": "Nouveau pod de conduite frontal séparé de l’enclume et du creuset. Le bras articulé passe sur le côté lointain, derrière le poste ; il ne fait pas partie des reprises proches devant le visage. Les deux espaces d’artisans restent dans l’atelier.",
+      "kind": "vehicle",
+      "role": "pilot",
+      "artStatus": "generated-unvalidated",
+      "src": "/game/mobility/v254/stations/21_mobile_forge__3q_left.png",
+      "sourceDimensions": [
+        1536,
+        1024
+      ],
+      "sourceSha256": "6644199a5bdbb54521905d77d185924b583090c24c0a201013878aaf5e8443b1",
+      "previousSrc": "/game/mobility/v2/catalogue/21_mobile_forge__3q_left.png",
+      "previousSha256": "6c68ec362ccf883bfb8a604ca4c4b25bcb883dc088c8773464a2dc819f16fa4e",
+      "generatedSource": "exec-af143505-5aff-426b-adc8-18f2a0caf905.png",
+      "crew": "1 conducteur + 2 artisans",
+      "posture": "seated",
+      "facesRight": false,
+      "interiorClip": [],
+      "reflections": [],
+      "contactProvenance": {
+        "station": "visible-new-pilot-seat-cushion",
+        "hands": "visible-new-control-grips",
+        "feet": "visible-new-paired-pedals",
+        "foreground": "reused-near-support-and-rim-pixels"
+      }
+    },
+    {
+      "id": "trophy_thief_sled",
+      "width": 260,
+      "station": [
+        714,
+        521
+      ],
+      "hands": [
+        [
+          653,
+          445
+        ],
+        [
+          798,
+          464
+        ]
+      ],
+      "feet": [
+        [
+          591,
+          566
+        ],
+        [
+          665,
+          580
+        ]
+      ],
+      "footY": 0.045,
+      "foreground": [
+        [
+          [
+            519,
+            446
+          ],
+          [
+            589,
+            438
+          ],
+          [
+            614,
+            451
+          ],
+          [
+            606,
+            484
+          ],
+          [
+            548,
+            516
+          ],
+          [
+            515,
+            560
+          ],
+          [
+            459,
+            600
+          ],
+          [
+            442,
+            589
+          ],
+          [
+            484,
+            525
+          ],
+          [
+            518,
+            491
+          ]
+        ],
+        [
+          [
+            864,
+            458
+          ],
+          [
+            894,
+            467
+          ],
+          [
+            919,
+            505
+          ],
+          [
+            909,
+            544
+          ],
+          [
+            856,
+            564
+          ],
+          [
+            815,
+            571
+          ],
+          [
+            768,
+            593
+          ],
+          [
+            732,
+            581
+          ],
+          [
+            751,
+            549
+          ],
+          [
+            800,
+            532
+          ],
+          [
+            844,
+            505
+          ]
+        ],
+        [
+          [
+            657,
+            523
+          ],
+          [
+            704,
+            540
+          ],
+          [
+            746,
+            532
+          ],
+          [
+            751,
+            545
+          ],
+          [
+            706,
+            556
+          ],
+          [
+            657,
+            537
+          ]
+        ],
+        [
+          [
+            439,
+            600
+          ],
+          [
+            488,
+            616
+          ],
+          [
+            611,
+            629
+          ],
+          [
+            696,
+            615
+          ],
+          [
+            733,
+            604
+          ],
+          [
+            747,
+            617
+          ],
+          [
+            700,
+            634
+          ],
+          [
+            611,
+            647
+          ],
+          [
+            482,
+            634
+          ],
+          [
+            434,
+            618
+          ]
+        ]
+      ],
+      "notes": "Poste bas devant la cage magnétique, séparé par son dossier et sa cloison. Deux pinces complètes entourent l’accès au cockpit. Le siège, les poignées et les pédales ont leurs propres pixels ; aucun contact n’est placé sur un émetteur de cargaison. Deux poignées coudées vers l’intérieur, en conservant bases et console ; la révision initiale laissait jusqu’à 8,763229 pixels d’écart de main à la même largeur 260.",
+      "kind": "vehicle",
+      "role": "pilot",
+      "artStatus": "generated-unvalidated",
+      "src": "/game/mobility/v254/stations/28_trophy_thief_sled__3q_left__controls-r2.png",
+      "sourceDimensions": [
+        1536,
+        1024
+      ],
+      "sourceSha256": "62a8a031aa81ba557662a20e311822f240f6deecc576edbcc413dd65776b14da",
+      "previousSrc": "/game/mobility/v2/catalogue/28_trophy_thief_sled__3q_left.png",
+      "previousSha256": "d1e9eeafbd891c9484e97891c1c3966803b0127dffbf9cbf469f8cef05e632bb",
+      "generatedSource": "exec-4b34f162-7ea3-454b-8481-e88e59d35138.png",
+      "crew": "1 pilote",
+      "posture": "seated",
+      "facesRight": false,
+      "interiorClip": [],
+      "reflections": [],
+      "contactProvenance": {
+        "station": "visible-new-pilot-seat-cushion",
+        "hands": "visible-new-control-grips",
+        "feet": "visible-new-paired-pedals",
+        "foreground": "reused-near-support-and-rim-pixels"
+      },
+      "supersededGenerated": [
+        {
+          "src": "/game/mobility/v254/stations/28_trophy_thief_sled__3q_left.png",
+          "sourceSha256": "328fb85c5505434b954fc1fecba444e14631a6fde2336cbf691f74acdd591dfc",
+          "generatedSource": "exec-36d32ee2-e276-40d0-88da-ce0f7f886c61.png",
+          "reason": "Deux poignées coudées vers l’intérieur, en conservant bases et console ; la révision initiale laissait jusqu’à 8,763229 pixels d’écart de main à la même largeur 260."
+        }
+      ],
+      "sourceRevision": "controls-r2"
+    },
+    {
+      "id": "canopy_glider",
+      "width": 220,
+      "station": [
+        548,
+        795
+      ],
+      "hands": [
+        [
+          442,
+          663
+        ],
+        [
+          601,
+          695
+        ]
+      ],
+      "feet": [
+        [
+          420,
+          887
+        ],
+        [
+          556,
+          925
+        ]
+      ],
+      "footY": 0.025,
+      "foreground": [
+        [
+          [
+            402,
+            696
+          ],
+          [
+            415,
+            703
+          ],
+          [
+            409,
+            714
+          ],
+          [
+            427,
+            725
+          ],
+          [
+            477,
+            725
+          ],
+          [
+            591,
+            744
+          ],
+          [
+            587,
+            758
+          ],
+          [
+            476,
+            741
+          ],
+          [
+            427,
+            739
+          ],
+          [
+            399,
+            723
+          ],
+          [
+            395,
+            709
+          ]
+        ],
+        [
+          [
+            452,
+            774
+          ],
+          [
+            483,
+            800
+          ],
+          [
+            532,
+            816
+          ],
+          [
+            579,
+            809
+          ],
+          [
+            633,
+            783
+          ],
+          [
+            649,
+            794
+          ],
+          [
+            606,
+            833
+          ],
+          [
+            567,
+            850
+          ],
+          [
+            514,
+            846
+          ],
+          [
+            473,
+            824
+          ],
+          [
+            455,
+            798
+          ]
+        ],
+        [
+          [
+            665,
+            700
+          ],
+          [
+            688,
+            707
+          ],
+          [
+            661,
+            768
+          ],
+          [
+            642,
+            795
+          ],
+          [
+            619,
+            787
+          ],
+          [
+            646,
+            758
+          ]
+        ]
+      ],
+      "notes": "La nacelle rigide est remplacée par une cupule de harnais suspendue sous la racine des ailes. Deux longues sangles, une barre de contrôle et deux étriers sont visibles. La pose est assise suspendue ; cette image déployée ne simule ni vol ni repli dorsal. Sangles des deux étriers réellement raccourcies et poignée gauche rapprochée ; la révision initiale laissait jusqu’à 3,353732 pixels d’écart de pied à la même largeur 220.",
+      "kind": "vehicle",
+      "role": "pilot",
+      "artStatus": "generated-unvalidated",
+      "src": "/game/mobility/v254/stations/15_canopy_glider__3q_left__controls-r2.png",
+      "sourceDimensions": [
+        1536,
+        1024
+      ],
+      "sourceSha256": "767716641dd7812e03c39012c62c57b55d45a1abbfe64cd3db041f00797aecb0",
+      "previousSrc": "/game/mobility/v2/catalogue/15_canopy_glider__3q_left.png",
+      "previousSha256": "ee286988c8bb01097857a699c93044ab1b3a604a04fe73e6404c141825b47273",
+      "generatedSource": "exec-9843262d-1097-4a07-aaeb-a45a8a098080.png",
+      "crew": "1 pilote",
+      "posture": "seated",
+      "facesRight": false,
+      "interiorClip": [],
+      "reflections": [],
+      "contactProvenance": {
+        "station": "visible-suspended-harness-pelvic-cup",
+        "hands": "visible-new-control-grips",
+        "feet": "visible-hanging-stirrup-support-surfaces",
+        "foreground": "reused-near-support-and-rim-pixels"
+      },
+      "supersededGenerated": [
+        {
+          "src": "/game/mobility/v254/stations/15_canopy_glider__3q_left.png",
+          "sourceSha256": "28fd9513c3b0e8448c44e9ec6d583932fc5864b5ffeaa89e7f97ac985ad78dbc",
+          "generatedSource": "exec-7c7535c0-9583-45ff-be1b-f61b14ec5f28.png",
+          "reason": "Sangles des deux étriers réellement raccourcies et poignée gauche rapprochée ; la révision initiale laissait jusqu’à 3,353732 pixels d’écart de pied à la même largeur 220."
+        }
+      ],
+      "sourceRevision": "controls-r2"
+    }
+  ]
+}

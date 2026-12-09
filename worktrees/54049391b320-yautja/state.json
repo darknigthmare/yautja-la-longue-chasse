@@ -1,0 +1,29 @@
+{
+  "source": "/workspace/scratch/54049391b320/yautja",
+  "head": "43d8daffeda06cfe5f1ce2894aaed95f6e692ba4",
+  "branch": "integration/all-prs-prosthetics-20261208",
+  "status": [
+    {
+      "status": "??",
+      "path": "docs/audit-global-20261209/AUDIT_PRIORITES_YAUTJA_20261209_MAJ.xlsx",
+      "archive_path": "worktrees/54049391b320-yautja/files/docs/audit-global-20261209/AUDIT_PRIORITES_YAUTJA_20261209_MAJ.xlsx",
+      "sha256": "f61a466be972238a09029e4ead0e79e38afd5a4976364d747bde50aed0daa72b"
+    },
+    {
+      "status": "??",
+      "path": "docs/audit-global-20261209/QUALIFICATION_MEDICALE_20261209.png",
+      "archive_path": "worktrees/54049391b320-yautja/files/docs/audit-global-20261209/QUALIFICATION_MEDICALE_20261209.png",
+      "sha256": "1c74debc0eaf4e0933f860a2ff4e386b4a79c40407762a2f2b2f0be7aefbb5df"
+    }
+  ],
+  "index": [],
+  "local_refs": [
+    "b365b59cfc6bc5b2a423d6acf3612ae5c9d09800 refs/heads/feat/phg-mimicry-arsenal-20261209",
+    "c3857b55ffa144aaa92fe68a828ddac14988471d refs/heads/feat/phg-mimicry-continuation-v276-20261209",
+    "43d8daffeda06cfe5f1ce2894aaed95f6e692ba4 refs/heads/integration/all-prs-prosthetics-20261208"
+  ],
+  "captured_at": 1796856335.713249,
+  "git_incomplete": false,
+  "cleanup_eligible": null,
+  "cleanup_note": "Requires independent remote/content verification; incomplete Git sources must remain local."
+}

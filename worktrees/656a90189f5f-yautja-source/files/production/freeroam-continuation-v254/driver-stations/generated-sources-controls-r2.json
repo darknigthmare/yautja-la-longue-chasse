@@ -1,0 +1,254 @@
+[
+  {
+    "id": "grand_trophy_hauler",
+    "generatedSource": "exec-5e055839-5a41-45da-841a-3cb3afcbf031.png",
+    "src": "/game/mobility/v254/stations/20_grand_trophy_hauler__3q_left__controls-r2.png",
+    "dimensions": [
+      1536,
+      1024
+    ],
+    "sha256": "68ef2897bf244a7ca21a43471b6c477a7a7416b7756b6359a9da8df6c9356459",
+    "alpha": {
+      "clear": 822373,
+      "partial": 750491,
+      "opaque": 0,
+      "edgeAlpha": 56,
+      "bounds": {
+        "x": 32,
+        "y": 8,
+        "r": 1520,
+        "b": 977
+      },
+      "samples": [
+        {
+          "x": 100,
+          "y": 100,
+          "rgba": [
+            0,
+            1,
+            1,
+            0
+          ]
+        },
+        {
+          "x": 800,
+          "y": 100,
+          "rgba": [
+            9,
+            6,
+            5,
+            0
+          ]
+        },
+        {
+          "x": 1000,
+          "y": 900,
+          "rgba": [
+            8,
+            6,
+            3,
+            0
+          ]
+        },
+        {
+          "x": 1450,
+          "y": 900,
+          "rgba": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "x": 500,
+          "y": 100,
+          "rgba": [
+            26,
+            18,
+            12,
+            0
+          ]
+        },
+        {
+          "x": 768,
+          "y": 980,
+          "rgba": [
+            6,
+            4,
+            2,
+            0
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "trophy_thief_sled",
+    "generatedSource": "exec-4b34f162-7ea3-454b-8481-e88e59d35138.png",
+    "src": "/game/mobility/v254/stations/28_trophy_thief_sled__3q_left__controls-r2.png",
+    "dimensions": [
+      1536,
+      1024
+    ],
+    "sha256": "62a8a031aa81ba557662a20e311822f240f6deecc576edbcc413dd65776b14da",
+    "alpha": {
+      "clear": 967750,
+      "partial": 605114,
+      "opaque": 0,
+      "edgeAlpha": 0,
+      "bounds": {
+        "x": 62,
+        "y": 88,
+        "r": 1483,
+        "b": 954
+      },
+      "samples": [
+        {
+          "x": 100,
+          "y": 100,
+          "rgba": [
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "x": 800,
+          "y": 100,
+          "rgba": [
+            48,
+            33,
+            21,
+            0
+          ]
+        },
+        {
+          "x": 1000,
+          "y": 900,
+          "rgba": [
+            2,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "x": 1450,
+          "y": 900,
+          "rgba": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "x": 500,
+          "y": 100,
+          "rgba": [
+            0,
+            1,
+            1,
+            0
+          ]
+        },
+        {
+          "x": 768,
+          "y": 980,
+          "rgba": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "canopy_glider",
+    "generatedSource": "exec-9843262d-1097-4a07-aaeb-a45a8a098080.png",
+    "src": "/game/mobility/v254/stations/15_canopy_glider__3q_left__controls-r2.png",
+    "dimensions": [
+      1536,
+      1024
+    ],
+    "sha256": "767716641dd7812e03c39012c62c57b55d45a1abbfe64cd3db041f00797aecb0",
+    "alpha": {
+      "clear": 1079457,
+      "partial": 493407,
+      "opaque": 0,
+      "edgeAlpha": 0,
+      "bounds": {
+        "x": 32,
+        "y": 46,
+        "r": 1465,
+        "b": 944
+      },
+      "samples": [
+        {
+          "x": 100,
+          "y": 100,
+          "rgba": [
+            99,
+            76,
+            52,
+            0
+          ]
+        },
+        {
+          "x": 800,
+          "y": 100,
+          "rgba": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "x": 1000,
+          "y": 900,
+          "rgba": [
+            23,
+            16,
+            8,
+            0
+          ]
+        },
+        {
+          "x": 1450,
+          "y": 900,
+          "rgba": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "x": 500,
+          "y": 100,
+          "rgba": [
+            21,
+            15,
+            10,
+            0
+          ]
+        },
+        {
+          "x": 768,
+          "y": 980,
+          "rgba": [
+            5,
+            2,
+            1,
+            0
+          ]
+        }
+      ]
+    }
+  }
+]

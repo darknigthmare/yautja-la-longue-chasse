@@ -1,0 +1,31 @@
+{
+  "createdAt": "2026-12-09T10:02:42.105667+00:00",
+  "command": [
+    "node",
+    "--experimental-strip-types",
+    "--test",
+    "--test-concurrency=1",
+    "--test-reporter=spec",
+    "tests/hunt-trophy-cue-v278.test.mjs"
+  ],
+  "files": [
+    "tests/hunt-trophy-cue-v278.test.mjs"
+  ],
+  "sourceSha256": {
+    "tests/hunt-trophy-cue-v278.test.mjs": "fb85b1a4ae1a02f1092739b0973421cbca2063dd1a78098f8542b50dcba21fcf",
+    "app/game/systems/huntTrophyCueV278.ts": "7325bb800620191d30dde7b22cb97cd4d5baf58d1105bb960cc397d575dec6ba"
+  },
+  "scope": "Retest of viewport guard and the original cue layout behavior after production source mutation during the consolidated run.",
+  "exitCode": 0,
+  "counts": {
+    "tests": 10,
+    "suites": 0,
+    "pass": 10,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "changedDuringRun": [],
+  "passed": true
+}

@@ -1,9 +1,0 @@
-V16: launching one Chromium renderer
-V16: following the actual separate catwalks
-V16: reactor, pressure valve, native injury and carry
-{
-  "status": "failed",
-  "groups": 1,
-  "output": "/tmp/boarding-v16-browser-02",
-  "error": "page.waitForFunction: Timeout 45000ms exceeded.\n    at waitState (/workspace/scratch/5b16a077591c/yautja/scripts/qa-ship-boarding-v16.mjs:83:57)\n    at holdUntil (/workspace/scratch/5b16a077591c/yautja/scripts/qa-ship-boarding-v16.mjs:92:15)\n    at async file:///workspace/scratch/5b16a077591c/yautja/scripts/qa-ship-boarding-v16.mjs:167:3"
-}

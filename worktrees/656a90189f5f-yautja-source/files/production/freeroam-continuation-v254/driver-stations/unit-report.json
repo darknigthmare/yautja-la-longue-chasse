@@ -1,0 +1,38 @@
+{
+  "status": "PASS",
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+    "--experimental-strip-types",
+    "--test",
+    "--test-concurrency=1",
+    "tests/homeworld-traversal-profiles-v252.test.mjs",
+    "tests/homeworld-traversal-profiles-v253.test.mjs",
+    "tests/homeworld-traversal-profiles-v254.test.mjs"
+  ],
+  "exitCode": 0,
+  "elapsedMs": 40856,
+  "sourcesUnchanged": true,
+  "sourceSha256": {
+    "app/game/data/homeworldTraversalProfilesV254.json": "80ecf7d1bc44dc7490dad8f23293ef2da00741e964a2a9c134cae96680356169",
+    "app/game/homeworldTraversalStationsV254.ts": "298a13addffc06f027ab9d0e299adb98a9c6f30c6f086d3e26d2c62f13370dd2",
+    "app/game/homeworldTraversalProfilesV252.ts": "90877c1c5f22315458a1054105e83408ed1a4d4452ad3d279c9da23f268e0263",
+    "app/game/homeworldTraversalRendererV231.ts": "23214f5225992976b66b981b89e4581f2e08e7f3db5f76f1dc1bba948a5b98e0",
+    "app/game/hunterMountedPose.ts": "236f003483ee331460526d911fe6eb600bca4f0705b967540a4bad6c593c3c27",
+    "app/game/userHunterVariants.ts": "5e0e1f086e1ba8b45c1b7064e4b5d4a1b38322abee0b512fd2494cce94094614",
+    "tests/homeworld-traversal-profiles-v252.test.mjs": "66f0f6c01e6c1b13e17c06572932fa0581fc2b2cf81f71d1eb9d88ab01703247",
+    "tests/homeworld-traversal-profiles-v253.test.mjs": "e47294e4893e3d787ae9eccc891eb6fb94d94617199e7263f78bcd1642db04d4",
+    "tests/homeworld-traversal-profiles-v254.test.mjs": "0c502e33d4f3b4a307d7e2786f9d821dcc4d23d329cac915d2744a0b7fc12f7d"
+  },
+  "sourceSha256After": {
+    "app/game/data/homeworldTraversalProfilesV254.json": "80ecf7d1bc44dc7490dad8f23293ef2da00741e964a2a9c134cae96680356169",
+    "app/game/homeworldTraversalStationsV254.ts": "298a13addffc06f027ab9d0e299adb98a9c6f30c6f086d3e26d2c62f13370dd2",
+    "app/game/homeworldTraversalProfilesV252.ts": "90877c1c5f22315458a1054105e83408ed1a4d4452ad3d279c9da23f268e0263",
+    "app/game/homeworldTraversalRendererV231.ts": "23214f5225992976b66b981b89e4581f2e08e7f3db5f76f1dc1bba948a5b98e0",
+    "app/game/hunterMountedPose.ts": "236f003483ee331460526d911fe6eb600bca4f0705b967540a4bad6c593c3c27",
+    "app/game/userHunterVariants.ts": "5e0e1f086e1ba8b45c1b7064e4b5d4a1b38322abee0b512fd2494cce94094614",
+    "tests/homeworld-traversal-profiles-v252.test.mjs": "66f0f6c01e6c1b13e17c06572932fa0581fc2b2cf81f71d1eb9d88ab01703247",
+    "tests/homeworld-traversal-profiles-v253.test.mjs": "e47294e4893e3d787ae9eccc891eb6fb94d94617199e7263f78bcd1642db04d4",
+    "tests/homeworld-traversal-profiles-v254.test.mjs": "0c502e33d4f3b4a307d7e2786f9d821dcc4d23d329cac915d2744a0b7fc12f7d"
+  },
+  "log": "unit-v254.log"
+}

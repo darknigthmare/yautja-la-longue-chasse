@@ -1,0 +1,152 @@
+[
+  {
+    "id": "grand_trophy_hauler",
+    "width": 310,
+    "footSupports": [
+      [
+        315,
+        752
+      ],
+      [
+        363,
+        768
+      ]
+    ],
+    "handGrips": [
+      [
+        330,
+        632
+      ],
+      [
+        454,
+        665
+      ]
+    ],
+    "worstHandError": 2.639091478740285,
+    "worstFootError": 4.0194366942304644e-14,
+    "handCase": {
+      "body": "ref10-heavy-cannon-statue",
+      "heading": 3.141592653589793,
+      "speed": 100,
+      "errors": {
+        "saddle": 0,
+        "handFront": 1.2221241398564886,
+        "handBack": 2.639091478740285,
+        "footFront": 5.329070518200751e-15,
+        "footBack": 0
+      }
+    },
+    "footCase": {
+      "body": "huntress-lean",
+      "heading": 0,
+      "speed": 0,
+      "errors": {
+        "saddle": 0,
+        "handFront": 0,
+        "handBack": 0,
+        "footFront": 2.842170943040401e-14,
+        "footBack": 4.0194366942304644e-14
+      }
+    }
+  },
+  {
+    "id": "trophy_thief_sled",
+    "width": 260,
+    "footSupports": [
+      [
+        591,
+        566
+      ],
+      [
+        665,
+        580
+      ]
+    ],
+    "handGrips": [
+      [
+        653,
+        445
+      ],
+      [
+        798,
+        464
+      ]
+    ],
+    "worstHandError": 5.573940852717458,
+    "worstFootError": 4.0194366942304644e-14,
+    "handCase": {
+      "body": "ref10-heavy-cannon-statue",
+      "heading": 0,
+      "speed": 200,
+      "errors": {
+        "saddle": 0,
+        "handFront": 0,
+        "handBack": 5.573940852717458,
+        "footFront": 0,
+        "footBack": 1.4210854715202004e-14
+      }
+    },
+    "footCase": {
+      "body": "series02-black-red-blade",
+      "heading": 3.141592653589793,
+      "speed": 0,
+      "errors": {
+        "saddle": 0,
+        "handFront": 0,
+        "handBack": 1.1865411984018222,
+        "footFront": 4.0194366942304644e-14,
+        "footBack": 0
+      }
+    }
+  },
+  {
+    "id": "canopy_glider",
+    "width": 220,
+    "footSupports": [
+      [
+        420,
+        887
+      ],
+      [
+        556,
+        925
+      ]
+    ],
+    "handGrips": [
+      [
+        442,
+        663
+      ],
+      [
+        601,
+        695
+      ]
+    ],
+    "worstHandError": 0.6817635532299089,
+    "worstFootError": 4.0194366942304644e-14,
+    "handCase": {
+      "body": "ref10-heavy-cannon-statue",
+      "heading": 0,
+      "speed": 100,
+      "errors": {
+        "saddle": 0,
+        "handFront": 0,
+        "handBack": 0.6817635532299089,
+        "footFront": 0,
+        "footBack": 2.842170943040401e-14
+      }
+    },
+    "footCase": {
+      "body": "ref13-silhouette-e",
+      "heading": 0,
+      "speed": 0,
+      "errors": {
+        "saddle": 0,
+        "handFront": 0,
+        "handBack": 0,
+        "footFront": 4.0194366942304644e-14,
+        "footBack": 0
+      }
+    }
+  }
+]

@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "reconstruction": "V258 source registration on main; no recovered V256 test result reused",
+  "durationSeconds": 0.14,
+  "jungle": {
+    "entryId": "jungle-plasmacaster",
+    "referenceId": "plasmacaster-necajungle-jungle-hunter-canon-articule-blast",
+    "cannon": {
+      "assetId": "jungle-plasmacaster-barrel",
+      "src": "/assets/produced-arsenal/jungle-plasmacaster-barrel.png",
+      "width": 1774,
+      "height": 887,
+      "sha256": "6880df69857f3b7c663c19160cf2cf464150a2e3c1246295c9dc8b36420577d3",
+      "muzzle": { "x": 177, "y": 508 },
+      "muzzleStatus": "V258 visual measurement of the centre of the retained source mouth; not a physical or film-space measurement"
+    },
+    "effect": {
+      "assetId": "jungle-plasmacaster-blast",
+      "src": "/assets/produced-arsenal/jungle-plasmacaster-blast.png",
+      "width": 724,
+      "height": 2172,
+      "sha256": "cc281895c278fcffba8abe79f1060c93a444d51d7bb5c4cd1bc3aa5e2895978e",
+      "pivot": { "x": 363, "y": 2040 },
+      "lengthRig": 95
+    }
+  },
+  "city": {
+    "owner": "City Hunter",
+    "status": "blocked-missing-qualified-complete-cannon",
+    "admission": null,
+    "effectAssetId": "city-plasmacaster-blast-effect",
+    "referenceId": "v183-city-plasmacaster-city-hunter-effet-d-explosion-du-canon",
+    "requirements": ["explicit-exact-owner-admission", "complete-native-cannon", "source-measured-muzzle", "exact-effect-reference"],
+    "acceptedCandidates": 0
+  }
+}

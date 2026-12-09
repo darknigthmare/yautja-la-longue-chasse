@@ -1,0 +1,23 @@
+Starting TypeScript worker remaining: 3 target(s), base c0f430ad20ea52e8b129e6b4346ca1380c60497b
+{"kind":"typescript-memory","worker":"remaining","stage":"beforeCreateProgram","seconds":0.890428437,"rss":96747520,"heapTotal":26247168,"heapUsed":15579704,"external":31487860,"arrayBuffers":146579}
+{"kind":"typescript-memory","worker":"remaining","stage":"afterCreateProgram","seconds":13.5843562,"rss":778715136,"heapTotal":667029504,"heapUsed":555256016,"external":35374960,"arrayBuffers":514495}
+Checked app/game/HuntCanvas.tsx
+Checked app/game/systems/huntCarcassCarryPresentationV278.ts
+Checked app/game/systems/huntTrophyCueV278.ts
+{"kind":"typescript-memory","worker":"remaining","stage":"afterDiagnostics","seconds":23.590829232,"rss":1067073536,"heapTotal":945209344,"heapUsed":841371432,"external":37159838,"arrayBuffers":2299373}
+{
+  "status": "PASS",
+  "checkedFiles": 3,
+  "sourceFiles": 865,
+  "diagnostics": [],
+  "changedDuringCheck": [],
+  "uncheckedTargets": [],
+  "workers": [
+    {
+      "id": "remaining",
+      "status": "PASS",
+      "exitCode": 0,
+      "signal": null
+    }
+  ]
+}

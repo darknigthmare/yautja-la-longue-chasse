@@ -1,0 +1,16 @@
+{
+  "source": "/workspace/scratch/da24e726fdf1/yautja-v273",
+  "head": "089f652b295b6d31a51a6a0d1b3d8297b5ba5ec7",
+  "branch": "feat/yautja-face-stealth-audio-20261207",
+  "status": [],
+  "index": [],
+  "local_refs": [
+    "a32cc3dbdb81b87a5c4bab4a04953c0e50745760 refs/heads/checkpoint/yautja-v274-full-snapshot-20261209",
+    "e705c31ad875b11f8444c4bf566efa4d9a093450 refs/heads/checkpoint/yautja-v274-local-20261209",
+    "089f652b295b6d31a51a6a0d1b3d8297b5ba5ec7 refs/heads/feat/yautja-face-stealth-audio-20261207"
+  ],
+  "captured_at": 1796856280.9383054,
+  "git_incomplete": true,
+  "cleanup_eligible": false,
+  "cleanup_note": "Requires independent remote/content verification; incomplete Git sources must remain local."
+}

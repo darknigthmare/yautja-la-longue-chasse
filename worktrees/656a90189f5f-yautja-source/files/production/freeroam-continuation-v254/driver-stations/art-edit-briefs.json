@@ -1,0 +1,82 @@
+{
+  "version": 254,
+  "baseline": "f42716b0187e5d555828020953809e407c070e6e",
+  "status": "edit-briefs-awaiting-generated-source-review",
+  "inspection": "The five exact V253 PNGs were materialized from HEAD, SHA-256 checked, and opened individually before these edit specifications were written. These are art-edit instructions, not measured sockets or a claim that the stations already exist.",
+  "shared": {
+    "purpose": "Non-destructive revised empty-vehicle sprites for the existing modular player to occupy at runtime.",
+    "output": "One complete vehicle per image, 1536 by 1024 landscape PNG with genuine transparent background, full silhouette with clear margin, no cropped extremities.",
+    "view": "Retain the source camera, three-quarter left-facing orientation, perspective, light direction and detailed weathered dark bronze/iron render. Do not flatten into an orthographic side view.",
+    "locks": [
+      "Retain model identity, major silhouette, functional cargo/workshop/passenger areas, existing materials, glyph shapes and accent palette.",
+      "Stations are empty: no baked character, silhouette, mannequin, hands or body.",
+      "A driver's pelvis support, left and right control grips, and two foot supports must be physically connected and visible; a cargo emitter or workshop lever is not a driver seat.",
+      "Leave clear humanlike upper-body/head space above the new seat and enough room for both legs; no rod or blade passes through that volume.",
+      "All new structures attach to the same chassis in the same perspective, scale and lighting; no floating or pasted-on controls.",
+      "Do not print text, labels, measurements, inset panels, signature, scenery or a checkerboard into the image."
+    ],
+    "provenance": "Original model IDs and source files stay unchanged. A selected edit is stored as a separate versioned PNG and remains generated-review-pending; technical checks are not human artistic certification."
+  },
+  "edits": [
+    {
+      "id": "hunt_deployment_skiff",
+      "bibleSource": "app/game/systems/mobility/catalogue-source/11-20.json",
+      "crewContract": "1 pilote + 6 chasseurs",
+      "roleContract": "Open squad transport, six lateral hunter places, ceremonial prow and rear ramp.",
+      "source": "/game/mobility/v2/catalogue/16_hunt_deployment_skiff__3q_left.png",
+      "sourceSha256": "117d55d89029fc89f6ac3910154258903129654e94ca4bbc87b566523d616cc8",
+      "localReference": "/tmp/yautja-v254-vehicle-sources/16_hunt_deployment_skiff__3q_left.png",
+      "observed": "The source contains six complete empty harness chairs in two columns of three. No seventh helm is distinguishable. The forward deck between those six chairs and the tall ceremonial prow can accommodate a separate helm after a controlled layout edit.",
+      "edit": "Preserve all SIX existing passenger chairs, visibly countable in two rows/columns of three, with the center aisle and rear boarding route. Add a SEVENTH distinct empty pilot station on the forward central deck, ahead of the first passenger row and behind the ceremonial prow. The new pilot seat faces the same forward-left direction as travel. Make its compact backrest, open pelvic seat cushion, two independent reachable helm grips on low console arms, and paired footwell supports plainly visible. Expand only this forward deck slightly if required for real leg clearance; keep all six passenger chairs and avoid using one as the pilot. Keep the tall prow blades, red antigrav vents, open transport deck and rear ramp. The helm should read as an attached open cockpit with clear upper-body space, not another passenger seat without controls.",
+      "acceptance": ["Seven distinct empty stations: one controlled helm plus six passenger chairs", "No passenger chair removed, merged or hidden by the helm", "Aisle and rear boarding route preserved", "Both helm grips and foot supports visible and attached"]
+    },
+    {
+      "id": "grand_trophy_hauler",
+      "bibleSource": "app/game/systems/mobility/catalogue-source/11-20.json",
+      "crewContract": "1 pilote + 2 opérateurs",
+      "roleContract": "Monumental antigrav load platform with fixing arches, winches, clan banners and two load operators.",
+      "source": "/game/mobility/v2/catalogue/20_grand_trophy_hauler__3q_left.png",
+      "sourceSha256": "9209c1bd0b2d5a3849570d449a36756df125716a8e2f4602df8bfc86b42a1798",
+      "localReference": "/tmp/yautja-v254-vehicle-sources/20_grand_trophy_hauler__3q_left.png",
+      "observed": "The cargo bed, three lifting arches, multiple winches and three banner masts dominate the source. The low armored forward nose is separate from the cargo deck but has no helm.",
+      "edit": "Build one distinct open pilot cockpit INTO the existing long low forward nose, ahead of the first load arch and forward of the winches. It must have an empty seat with a visible pelvic cushion and low backrest, two helm control grips, and a two-foot recessed floor, all protected by the existing nose coaming. Face the pilot station forward-left. Keep the immense cargo bed open and retain all three overhead lifting arches, their chains/hooks, the winches, red clan banners and hull proportions. Preserve two clearly separate small standing winch-operator workspaces beside the load platform with their own cargo controls; these are not the driver's station. The new cockpit is on the nose and outside the suspended-load envelope, with unobstructed head and shoulder space.",
+      "acceptance": ["One dedicated nose helm separate from two winch workspaces", "Three lifting arches, cargo volume and load routes retained", "No pilot in a sling, suspended load bay or winch operator station", "Seat, both grips and paired footwell visible"]
+    },
+    {
+      "id": "mobile_forge",
+      "bibleSource": "app/game/systems/mobility/catalogue-source/21-30.json",
+      "crewContract": "1 conducteur + 2 artisans",
+      "roleContract": "Covered antigrav workshop with opening carapace, forge arm, orange plasma crucible and two artisan workspaces.",
+      "source": "/game/mobility/v2/catalogue/21_mobile_forge__3q_left.png",
+      "sourceSha256": "6c68ec362ccf883bfb8a604ca4c4b25bcb883dc088c8773464a2dc819f16fa4e",
+      "localReference": "/tmp/yautja-v254-vehicle-sources/21_mobile_forge__3q_left.png",
+      "observed": "The open near side is entirely workshop: arm machinery at the left, anvil in the middle and plasma crucible to the right. The apparent seat-like structure near the arm cannot be safely called a driver position.",
+      "edit": "Add a small dedicated open-front driving pod projecting from the left/front end of the chassis, under the nose of the existing raised carapace and ahead of the workshop. Separate this driver pod from the hot workshop with a low armored heat bulkhead. Give it one empty forward-left-facing seat, two identifiable steering/control grips and two visible foot supports. Slightly extend the front chassis if needed for real sitting and leg volume. Preserve the two artisan workspaces, central anvil, glowing orange crucible, hanging tools and workshop floor. Preserve the articulated forge arm and claw: place its hinge and swing path along the FAR side of the front workshop opening so that it does not cross the driver's head or torso. Keep the existing carapace's shape, opening, glyphs, warm lighting and antigrav pads. Do not turn the anvil, arm controls or artisan chair into the driver seat.",
+      "acceptance": ["One separate driving pod plus two workshop stations", "No crane arm through driver head/torso volume", "Heat separation from crucible and workshop", "Carapace, anvil, tools, crucible and full articulated arm retained", "Seat, two grips and two foot supports visible"]
+    },
+    {
+      "id": "trophy_thief_sled",
+      "bibleSource": "app/game/systems/mobility/catalogue-source/21-30.json",
+      "crewContract": "1 pilote",
+      "roleContract": "Low fast platform, dorsal magnetic trophy cage, two long telescopic claws and purple jammers.",
+      "source": "/game/mobility/v2/catalogue/28_trophy_thief_sled__3q_left.png",
+      "sourceSha256": "d1e9eeafbd891c9484e97891c1c3966803b0127dffbf9cbf469f8cef05e632bb",
+      "localReference": "/tmp/yautja-v254-vehicle-sources/28_trophy_thief_sled__3q_left.png",
+      "observed": "The rear cage and magnetic emitters are clear and both forward telescopic claw assemblies are intact. The small deck between their roots and the cage is occupied by machinery without a seat or helm.",
+      "edit": "Create a low compact open pilot cockpit on the CENTER FRONT deck between the two telescopic claw roots and entirely AHEAD OF the rear magnetic cage. Give it one empty low padded seat with visible pelvic support, a small backrest against a cargo-separating bulkhead, two side steering grips and paired forward foot supports. Reposition only the small front-deck emitter/cables enough to give a real driver torso and leg space. Keep the whole rear cargo cage, its bars and purple emitters unobstructed as cargo space. Preserve BOTH complete long telescopic claws, their joints, cables and swing clearance on either side of the cockpit, dark scrap-metal armor and violet light accents. Do not put the driver inside the cage, on an emitter or on a claw actuator. Keep the hull low and the vehicle facing forward-left in the same perspective.",
+      "acceptance": ["One low helm entirely forward of the cage", "Both claw mechanisms intact and clear of occupant volume", "Cage remains a separate cargo space", "Both grips and paired feet have visible source supports"]
+    },
+    {
+      "id": "canopy_glider",
+      "bibleSource": "app/game/systems/mobility/catalogue-source/11-20.json",
+      "crewContract": "1 pilote",
+      "roleContract": "Two artificial membrane wings around a minimal central harness, canopy gliding and folding into a dorsal pack.",
+      "source": "/game/mobility/v2/catalogue/15_canopy_glider__3q_left.png",
+      "sourceSha256": "ee286988c8bb01097857a699c93044ab1b3a604a04fe73e6404c141825b47273",
+      "localReference": "/tmp/yautja-v254-vehicle-sources/15_canopy_glider__3q_left.png",
+      "observed": "The source has two detailed bat-like wings around an open rigid gondola/net chair above the central nose. That visible chair differs from the intended suspended harness composition.",
+      "edit": "Preserve the two FULL spread membrane wings, wing ribs, tied organic-metal frame, weathered materials, red energy details and forward-left camera. Replace the heavy central gondola/chair and long rigid nose with a light narrow central spine, leaving a clear open space beneath the wing root. From that wing-root structure suspend ONE empty pelvic sling harness with two clearly connected suspension straps. This is a seated-suspended paragliding-style harness: the empty pelvis cup hangs visibly BELOW the wing plane, with free upper-body/head space and both legs able to hang downward-forward. Put a short open control frame with two reachable hand grips in front of this harness and two light lower foot stirrups. The back is open enough to place a modular character without painting over an opaque chair. Keep all support straps physically connected; no floating belt and no character. The left/right wing and harness perspective must agree. This still image depicts wings deployed, not the folding animation.",
+      "acceptance": ["Two full original-style wings and lightweight central spine", "One genuine empty sling below wing roots, no rigid gondola seat", "Connected suspension straps, two control grips and two stirrups", "Clear torso/head volume compatible with a modular suspended seated occupant"]
+    }
+  ]
+}

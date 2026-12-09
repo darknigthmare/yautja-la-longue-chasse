@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "referenceId": "v185-feral-prey-screen-gadget-feral-camo-reveal-dispositif-medical",
+  "artStatus": "generated-unvalidated",
+  "canonicalFidelity": "not-certified-1-to-1",
+  "motionStatus": "interpreted-gameplay-gesture-not-a-screen-traced-animation",
+  "reconstruction": "V258 reconstruction on main Medicomp V270; old V257 code and test attestations were not recovered",
+  "source": {
+    "assetId": "feral-camo-medical-device",
+    "src": "/assets/produced-arsenal/feral-camo-medical-device.png",
+    "width": 1322,
+    "height": 1190,
+    "sha256": "b75942cef966d533ff78bf092fc8dfcc35f79646b09bb8a4ef6bf1f8529736dd",
+    "opaqueBounds": { "x": 473, "y": 298, "width": 404, "height": 589 },
+    "grip": { "x": 527, "y": 578 },
+    "application": { "x": 700, "y": 578 }
+  },
+  "nativeOwners": ["classic", "elder", "super", "feral", "huntress", "young"],
+  "modularOwners": ["series02-rhino-rider", "series02-biomech-rider"],
+  "mount": {
+    "heightRig": 28,
+    "handAngleRadians": 1.5707963267948966,
+    "applicationReleaseStart": 0.72,
+    "torsoTargetFromShoulder": { "xRatio": 0.36, "yRatio": 0.43 }
+  }
+}

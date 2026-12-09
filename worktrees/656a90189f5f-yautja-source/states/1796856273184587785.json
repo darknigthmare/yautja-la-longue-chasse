@@ -1,0 +1,958 @@
+{
+  "source": "/workspace/scratch/656a90189f5f/yautja-source",
+  "head": "f42716b0187e5d555828020953809e407c070e6e",
+  "branch": "fix/freeroam-modular-presence-20261208",
+  "status": [
+    {
+      "status": " M",
+      "path": "app/game/HuntCanvas.tsx",
+      "archive_path": "worktrees/656a90189f5f-yautja-source/files/app/game/HuntCanvas.tsx",
+      "sha256": "7b82eec91406d333c87247917c4e3ede90a958f4f01555b9a516ba344f49acd9"
+    },
+    {
+      "status": " M",
+      "path": "app/game/HunterOfficialVariantArchiveV181.tsx",
+      "archive_path": "worktrees/656a90189f5f-yautja-source/files/app/game/HunterOfficialVariantArchiveV181.tsx",
+      "sha256": "10161546abad181d2469ae651d92e95cb1bc1350df45d2df5ceb593060332c85"
+    },
+    {
+      "status": " M",
+      "path": "app/game/HunterPieceForgeV146.tsx",
+      "archive_path": "worktrees/656a90189f5f-yautja-source/files/app/game/HunterPieceForgeV146.tsx",
+      "sha256": "c05d4c68eee6efdfd522245ce540c36ef8cd8af1fdf3712329814b9732f080ff"
+    },
+    {
+      "status": " M",
+      "path": "app/game/HunterRigPreview.tsx",
+      "archive_path": "worktrees/656a90189f5f-yautja-source/files/app/game/HunterRigPreview.tsx",
+      "sha256": "f175ca8f31926c5dbcaf2000c5e658b10ae123dd76afe53e27a59d05f37259a0"
+    },
+    {
+      "status": " M",
+      "path": "app/game/MountedHunterPreview.tsx",
+      "archive_path": "worktrees/656a90189f5f-yautja-source/files/app/game/MountedHunterPreview.tsx",
+      "sha256": "837bc20cbb9896b88cc90bfba986f15f672f8755041d97dd09a6ead10478bcea"
+    },
+    {
+      "status": " M",
+      "path": "app/game/homeworldTraversalAvatarV246.ts",
+      "archive_path": "worktrees/656a90189f5f-yautja-source/files/app/game/homeworldTraversalAvatarV246.ts",
+      "sha256": "6cd9f744a6f6c26abf3d265d372e777d4096c177464c06590da5d3ae0b5bb11d"
+    },
+    {
+      "status": " M",
+      "path": "app/game/homeworldTraversalProfilesV252.ts",
+      "archive_path": "worktrees/656a90189f5f-yautja-source/files/app/game/homeworldTraversalProfilesV252.ts",
+      "sha256": "90877c1c5f22315458a1054105e83408ed1a4d4452ad3d279c9da23f268e0263"
+    },
+    {
+      "status": " M",
+      "path": "app/game/homeworldTraversalRendererV231.ts",
+      "archive_path": "worktrees/656a90189f5f-yautja-source/files/app/game/homeworldTraversalRendererV231.ts",
+      "sha256": "23214f5225992976b66b981b89e4581f2e08e7f3db5f76f1dc1bba948a5b98e0"
+    },
+    {
+      "status": " M",
+      "path": "app/game/hunterCustomizationCoverageV249.ts",
+      "archive_path": "worktrees/656a90189f5f-yautja-source/files/app/game/hunterCustomizationCoverageV249.ts",
+      "sha256": "05f6d797e790986e78c247016098e74361f55b8b8b594fea6f7c7f0eb181ac38"
+    },
+    {
+      "status": " M",
+      "path": "app/game/hunterMountedPose.ts",
+      "archive_path": "worktrees/656a90189f5f-yautja-source/files/app/game/hunterMountedPose.ts",
+      "sha256": "236f003483ee331460526d911fe6eb600bca4f0705b967540a4bad6c593c3c27"
+    },
+    {
+      "status": " M",
+      "path": "app/game/hunterOfficialVariantsV181.ts",
+      "archive_path": "worktrees/656a90189f5f-yautja-source/files/app/game/hunterOfficialVariantsV181.ts",
+      "sha256": "447ce25b1a7dbb8ca60f2119788da0b10c1a9efd0d5c7dda5b84f08bf3f57525"
+    },
+    {
+      "status": " M",
+      "path": "app/game/userHunterVariants.ts",
+      "archive_path": "worktrees/656a90189f5f-yautja-source/files/app/game/userHunterVariants.ts",
+      "sha256": "5e0e1f086e1ba8b45c1b7064e4b5d4a1b38322abee0b512fd2494cce94094614"
+    },
+    {
+      "status": " M",
+      "path": "docs/customisation-yautja-v249-coverage.csv",
+      "archive_path": "worktrees/656a90189f5f-yautja-source/files/docs/customisation-yautja-v249-coverage.csv",
+      "sha256": "e1aedbf23a10f061833c612edb55ad5c7afed00b36d69a821d4973913fdf49bb"
+    },
+    {
+      "status": " M",
+      "path": "tests/golden-angel-scabbard-render-v252.test.mjs",
+      "archive_path": "worktrees/656a90189f5f-yautja-source/files/tests/golden-angel-scabbard-render-v252.test.mjs",
+      "sha256": "7202699189e1ad7a9ac4e22b040bc66173faccc852e6251023b2fe2f335a0028"
+    },
+    {
+      "status": " M",
+      "path": "tests/homeworld-traversal-profiles-v252.test.mjs",
+      "archive_path": "worktrees/656a90189f5f-yautja-source/files/tests/homeworld-traversal-profiles-v252.test.mjs",
+      "sha256": "66f0f6c01e6c1b13e17c06572932fa0581fc2b2cf81f71d1eb9d88ab01703247"
+    },
+    {
+      "status": " M",
+      "path": "tests/homeworld-traversal-profiles-v253.test.mjs",
+      "archive_path": "worktrees/656a90189f5f-yautja-source/files/tests/homeworld-traversal-profiles-v253.test.mjs",
+      "sha256": "e47294e4893e3d787ae9eccc891eb6fb94d94617199e7263f78bcd1642db04d4"
+    },
+    {
+      "status": " M",
+      "path": "tests/produced-arsenal-aim.test.mjs",
+      "archive_path": "worktrees/656a90189f5f-yautja-source/files/tests/produced-arsenal-aim.test.mjs",
+      "sha256": "439b2be58ca75237d50a00d36db857ee8fca0559beb9fb51e854c18c4b169757"
+    },
+    {
+      "status": " M",
+      "path": "tests/produced-arsenal-hunt-runtime.test.mjs",
+      "archive_path": "worktrees/656a90189f5f-yautja-source/files/tests/produced-arsenal-hunt-runtime.test.mjs",
+      "sha256": "5503c5578d285722df8ecc8b97f3ba107579de55ff6f043d2b47727f9eb6af8c"
+    },
+    {
+      "status": " M",
+      "path": "tests/user-hunter-part-paint-v251.test.mjs",
+      "archive_path": "worktrees/656a90189f5f-yautja-source/files/tests/user-hunter-part-paint-v251.test.mjs",
+      "sha256": "22914949a99a77dbf7045a7a66a4110f920ac2e5b4f0cb5d962613a5eb4d8b3e"
+    },
+    {
+      "status": " M",
+      "path": "tests/user-hunter-variants.test.mjs",
+      "archive_path": "worktrees/656a90189f5f-yautja-source/files/tests/user-hunter-variants.test.mjs",
+      "sha256": "1e63f02bcc5aeced1a8af0ac5632b456368e2c6c971c092a4e0e51dd02d88de2"
+    },
+    {
+      "status": "??",
+      "path": "app/game/FeralShieldLayerV254.tsx",
+      "archive_path": "worktrees/656a90189f5f-yautja-source/files/app/game/FeralShieldLayerV254.tsx",
+      "sha256": "bc4b586df321d8351f1736a36bd21acbc01ed94e1d1e9c26f0fb2e6264f893c6"
+    },
+    {
+      "status": "??",
+      "path": "app/game/HunterEquipmentChoicesV254.module.css",
+      "archive_path": "worktrees/656a90189f5f-yautja-source/files/app/game/HunterEquipmentChoicesV254.module.css",
+      "sha256": "d0ee50228afc2ee977631c411a8c57b6cf5d10bf0e84a02aa9b06566ddd8956b"
+    },
+    {
+      "status": "??",
+      "path": "app/game/HunterEquipmentChoicesV254.tsx",
+      "archive_path": "worktrees/656a90189f5f-yautja-source/files/app/game/HunterEquipmentChoicesV254.tsx",
+      "sha256": "396f42ea29b81481ba8a0cc5492b0d61be777e4e55cb758a2e342131da4d25a3"
+    },
+    {
+      "status": "??",
+      "path": "app/game/HunterEquipmentLayerV254.tsx",
+      "archive_path": "worktrees/656a90189f5f-yautja-source/files/app/game/HunterEquipmentLayerV254.tsx",
+      "sha256": "83f3e4f485cd813729d27822d4c74f0817fb7e9f3a49710bf8e77be944193888"
+    },
+    {
+      "status": "??",
+      "path": "app/game/LasershotClawLayerV254.tsx",
+      "archive_path": "worktrees/656a90189f5f-yautja-source/files/app/game/LasershotClawLayerV254.tsx",
+      "sha256": "5117bcc4aa524a9c40bb7a2c23a4e4f3d435872c28f798a10b4ba65fcd76205f"
+    },
+    {
+      "status": "??",
+      "path": "app/game/WristComputerLayerV254.tsx",
+      "archive_path": "worktrees/656a90189f5f-yautja-source/files/app/game/WristComputerLayerV254.tsx",
+      "sha256": "3ed547cfeaef5979abf19aebf387e1228a5d01c4d624a1544af9e4b5cdcc7576"
+    },
+    {
+      "status": "??",
+      "path": "app/game/data/feralShieldV254.json",
+      "archive_path": "worktrees/656a90189f5f-yautja-source/files/app/game/data/feralShieldV254.json",
+      "sha256": "0864272203dbce429f9efe001a3af37c249344c2fef960ad1663824893644b02"
+    },
+    {
+      "status": "??",
+      "path": "app/game/data/homeworldTraversalProfilesV254.json",
+      "archive_path": "worktrees/656a90189f5f-yautja-source/files/app/game/data/homeworldTraversalProfilesV254.json",
+      "sha256": "80ecf7d1bc44dc7490dad8f23293ef2da00741e964a2a9c134cae96680356169"
+    },
+    {
+      "status": "??",
+      "path": "app/game/data/lasershotClawV254.json",
+      "archive_path": "worktrees/656a90189f5f-yautja-source/files/app/game/data/lasershotClawV254.json",
+      "sha256": "d27ac432f0c2abf8bcac69eacb07ae550977fe05fcc5f9027eb5e382ae54f69e"
+    },
+    {
+      "status": "??",
+      "path": "app/game/data/wristComputersV254.json",
+      "archive_path": "worktrees/656a90189f5f-yautja-source/files/app/game/data/wristComputersV254.json",
+      "sha256": "e6c77b1132ad06ca15b87a992fe8bb643e2c29ad9097d065137ed4f3788e4301"
+    },
+    {
+      "status": "??",
+      "path": "app/game/homeworldTraversalStationsV254.ts",
+      "archive_path": "worktrees/656a90189f5f-yautja-source/files/app/game/homeworldTraversalStationsV254.ts",
+      "sha256": "298a13addffc06f027ab9d0e299adb98a9c6f30c6f086d3e26d2c62f13370dd2"
+    },
+    {
+      "status": "??",
+      "path": "app/game/hunterCanvasAlphaV254.ts",
+      "archive_path": "worktrees/656a90189f5f-yautja-source/files/app/game/hunterCanvasAlphaV254.ts",
+      "sha256": "0d1b944bc9654656ebbddd25a064d63a42606f6a1c4578b38ff41a5a465c94ee"
+    },
+    {
+      "status": "??",
+      "path": "app/game/hunterEquipmentV254.ts",
+      "archive_path": "worktrees/656a90189f5f-yautja-source/files/app/game/hunterEquipmentV254.ts",
+      "sha256": "622b03183895f6364a30f7fb35024f592e8578f4de1989325b8becad2a34e45a"
+    },
+    {
+      "status": "??",
+      "path": "app/game/hunterFeralShieldV254.ts",
+      "archive_path": "worktrees/656a90189f5f-yautja-source/files/app/game/hunterFeralShieldV254.ts",
+      "sha256": "15cb6861fd12a096d11fab0b4001a653f08e78f6941cac6748207e5513e6242e"
+    },
+    {
+      "status": "??",
+      "path": "app/game/hunterLasershotClawContactV254.ts",
+      "archive_path": "worktrees/656a90189f5f-yautja-source/files/app/game/hunterLasershotClawContactV254.ts",
+      "sha256": "3bc61b52e1eb96d335444677b5e165513d9f6b5571d973b47398795662174aac"
+    },
+    {
+      "status": "??",
+      "path": "app/game/hunterLasershotClawV254.ts",
+      "archive_path": "worktrees/656a90189f5f-yautja-source/files/app/game/hunterLasershotClawV254.ts",
+      "sha256": "05047a25a4dc140f76a0104bfe4b01d06077275f3676e486818d511e6acfb7ef"
+    },
+    {
+      "status": "??",
+      "path": "app/game/hunterWristComputerV254.ts",
+      "archive_path": "worktrees/656a90189f5f-yautja-source/files/app/game/hunterWristComputerV254.ts",
+      "sha256": "497a7d5bc66f469a1877920d67b4b88baae01268f332ad5b59124a8955b29ea6"
+    },
+    {
+      "status": "??",
+      "path": "docs/feral-shield-and-lasershot-claw-v254.md",
+      "archive_path": "worktrees/656a90189f5f-yautja-source/files/docs/feral-shield-and-lasershot-claw-v254.md",
+      "sha256": "88e9da98be5eb230b3c04f616f5c9b3a41f57a266ae30b32f48327c4fda8d21f"
+    },
+    {
+      "status": "??",
+      "path": "docs/freeroam-driver-stations-v254.md",
+      "archive_path": "worktrees/656a90189f5f-yautja-source/files/docs/freeroam-driver-stations-v254.md",
+      "sha256": "d9722b42d31a9995415b4102668c2c4708782e788aaabdb9e7b407f906b3411a"
+    },
+    {
+      "status": "??",
+      "path": "docs/wrist-computers-v254.md",
+      "archive_path": "worktrees/656a90189f5f-yautja-source/files/docs/wrist-computers-v254.md",
+      "sha256": "e976d6aab1c33fe4b503574100f2f2ad16c42e7e63193a13d3cb34555200453d"
+    },
+    {
+      "status": "??",
+      "path": "production/freeroam-continuation-v254/driver-stations/alpha-composition-capture-comparison.json",
+      "archive_path": "worktrees/656a90189f5f-yautja-source/files/production/freeroam-continuation-v254/driver-stations/alpha-composition-capture-comparison.json",
+      "sha256": "33d90ef87b1a548d2b277c6aaa42aa557ca3118cbb7c15785165c5e95d03cae2"
+    },
+    {
+      "status": "??",
+      "path": "production/freeroam-continuation-v254/driver-stations/art-edit-briefs.json",
+      "archive_path": "worktrees/656a90189f5f-yautja-source/files/production/freeroam-continuation-v254/driver-stations/art-edit-briefs.json",
+      "sha256": "0d74bee97342f3b49a18ffc4918a0360ffd63df81ef712cc6d9e1a3f06759c39"
+    },
+    {
+      "status": "??",
+      "path": "production/freeroam-continuation-v254/driver-stations/before-avatar-alpha/README.md",
+      "archive_path": "worktrees/656a90189f5f-yautja-source/files/production/freeroam-continuation-v254/driver-stations/before-avatar-alpha/README.md",
+      "sha256": "ef010ab8f004a04845db68a5a14f3ec824dd01a9e64fcde4ace6f228aed9a38d"
+    },
+    {
+      "status": "??",
+      "path": "production/freeroam-continuation-v254/driver-stations/before-avatar-alpha/canvas-detail-canopy_glider.png",
+      "archive_path": "worktrees/656a90189f5f-yautja-source/files/production/freeroam-continuation-v254/driver-stations/before-avatar-alpha/canvas-detail-canopy_glider.png",
+      "sha256": "8c47439941abb9965cb97847055633f3db3f1716f11508d6cae42d9ca235251b"
+    },
+    {
+      "status": "??",
+      "path": "production/freeroam-continuation-v254/driver-stations/before-avatar-alpha/canvas-detail-grand_trophy_hauler.png",
+      "archive_path": "worktrees/656a90189f5f-yautja-source/files/production/freeroam-continuation-v254/driver-stations/before-avatar-alpha/canvas-detail-grand_trophy_hauler.png",
+      "sha256": "8a7cd60d01cc8fd347eba00230b4a7f7fd628f3e9c522ea08b72fba98fcf2ad8"
+    },
+    {
+      "status": "??",
+      "path": "production/freeroam-continuation-v254/driver-stations/before-avatar-alpha/canvas-detail-hunt_deployment_skiff.png",
+      "archive_path": "worktrees/656a90189f5f-yautja-source/files/production/freeroam-continuation-v254/driver-stations/before-avatar-alpha/canvas-detail-hunt_deployment_skiff.png",
+      "sha256": "6110d924424a6e590778aaa47632b7ee130261ddb5303ebd1e981909d6f95f1e"
+    },
+    {
+      "status": "??",
+      "path": "production/freeroam-continuation-v254/driver-stations/before-avatar-alpha/canvas-detail-mobile_forge.png",
+      "archive_path": "worktrees/656a90189f5f-yautja-source/files/production/freeroam-continuation-v254/driver-stations/before-avatar-alpha/canvas-detail-mobile_forge.png",
+      "sha256": "e79644910c061a7aed1182e4a2f90a7771f6c5eb8b8c69e3c74fe6dd7249543a"
+    },
+    {
+      "status": "??",
+      "path": "production/freeroam-continuation-v254/driver-stations/before-avatar-alpha/canvas-detail-trophy_thief_sled.png",
+      "archive_path": "worktrees/656a90189f5f-yautja-source/files/production/freeroam-continuation-v254/driver-stations/before-avatar-alpha/canvas-detail-trophy_thief_sled.png",
+      "sha256": "470d346e6333bb3acf336f20ef3926dcf5dc4200160b3c13fb80110166e9257a"
+    },
+    {
+      "status": "??",
+      "path": "production/freeroam-continuation-v254/driver-stations/before-avatar-alpha/canvas-detail-worst-hand.png",
+      "archive_path": "worktrees/656a90189f5f-yautja-source/files/production/freeroam-continuation-v254/driver-stations/before-avatar-alpha/canvas-detail-worst-hand.png",
+      "sha256": "7e866dac472b8f0e89680578cdb69d8502cf64df8fe1b8b7ce85bf091b754f95"
+    },
+    {
+      "status": "??",
+      "path": "production/freeroam-continuation-v254/driver-stations/before-avatar-alpha/canvas-report.json",
+      "archive_path": "worktrees/656a90189f5f-yautja-source/files/production/freeroam-continuation-v254/driver-stations/before-avatar-alpha/canvas-report.json",
+      "sha256": "7e08c8528c702b5a0a1a50eb78b37278c33b731bec6b2b8d0f3db4fa30561dc0"
+    },
+    {
+      "status": "??",
+      "path": "production/freeroam-continuation-v254/driver-stations/before-avatar-alpha/canvas-revised-stations-left.png",
+      "archive_path": "worktrees/656a90189f5f-yautja-source/files/production/freeroam-continuation-v254/driver-stations/before-avatar-alpha/canvas-revised-stations-left.png",
+      "sha256": "c8e17ee6ac23a7dd401a30601f2b0cc20319e6de49b62475873f3f5635ba53c1"
+    },
+    {
+      "status": "??",
+      "path": "production/freeroam-continuation-v254/driver-stations/before-avatar-alpha/canvas-revised-stations-right.png",
+      "archive_path": "worktrees/656a90189f5f-yautja-source/files/production/freeroam-continuation-v254/driver-stations/before-avatar-alpha/canvas-revised-stations-right.png",
+      "sha256": "9bad4a984446d094eeb35888889abbe9e05b4a06304b6ac726ebfe54325fc817"
+    },
+    {
+      "status": "??",
+      "path": "production/freeroam-continuation-v254/driver-stations/canvas-attempt-2026-12-09T09-32-15.915Z.json",
+      "archive_path": "worktrees/656a90189f5f-yautja-source/files/production/freeroam-continuation-v254/driver-stations/canvas-attempt-2026-12-09T09-32-15.915Z.json",
+      "sha256": "b144e586431cb76310fd532769c43223d653aa76d3b63077ef1c1be8fa565e68"
+    },
+    {
+      "status": "??",
+      "path": "production/freeroam-continuation-v254/driver-stations/canvas-detail-canopy_glider.png",
+      "archive_path": "worktrees/656a90189f5f-yautja-source/files/production/freeroam-continuation-v254/driver-stations/canvas-detail-canopy_glider.png",
+      "sha256": "8c47439941abb9965cb97847055633f3db3f1716f11508d6cae42d9ca235251b"
+    },
+    {
+      "status": "??",
+      "path": "production/freeroam-continuation-v254/driver-stations/canvas-detail-grand_trophy_hauler.png",
+      "archive_path": "worktrees/656a90189f5f-yautja-source/files/production/freeroam-continuation-v254/driver-stations/canvas-detail-grand_trophy_hauler.png",
+      "sha256": "8a7cd60d01cc8fd347eba00230b4a7f7fd628f3e9c522ea08b72fba98fcf2ad8"
+    },
+    {
+      "status": "??",
+      "path": "production/freeroam-continuation-v254/driver-stations/canvas-detail-hunt_deployment_skiff.png",
+      "archive_path": "worktrees/656a90189f5f-yautja-source/files/production/freeroam-continuation-v254/driver-stations/canvas-detail-hunt_deployment_skiff.png",
+      "sha256": "6110d924424a6e590778aaa47632b7ee130261ddb5303ebd1e981909d6f95f1e"
+    },
+    {
+      "status": "??",
+      "path": "production/freeroam-continuation-v254/driver-stations/canvas-detail-mobile_forge.png",
+      "archive_path": "worktrees/656a90189f5f-yautja-source/files/production/freeroam-continuation-v254/driver-stations/canvas-detail-mobile_forge.png",
+      "sha256": "e79644910c061a7aed1182e4a2f90a7771f6c5eb8b8c69e3c74fe6dd7249543a"
+    },
+    {
+      "status": "??",
+      "path": "production/freeroam-continuation-v254/driver-stations/canvas-detail-trophy_thief_sled.png",
+      "archive_path": "worktrees/656a90189f5f-yautja-source/files/production/freeroam-continuation-v254/driver-stations/canvas-detail-trophy_thief_sled.png",
+      "sha256": "470d346e6333bb3acf336f20ef3926dcf5dc4200160b3c13fb80110166e9257a"
+    },
+    {
+      "status": "??",
+      "path": "production/freeroam-continuation-v254/driver-stations/canvas-detail-worst-hand.png",
+      "archive_path": "worktrees/656a90189f5f-yautja-source/files/production/freeroam-continuation-v254/driver-stations/canvas-detail-worst-hand.png",
+      "sha256": "7e866dac472b8f0e89680578cdb69d8502cf64df8fe1b8b7ce85bf091b754f95"
+    },
+    {
+      "status": "??",
+      "path": "production/freeroam-continuation-v254/driver-stations/canvas-report.json",
+      "archive_path": "worktrees/656a90189f5f-yautja-source/files/production/freeroam-continuation-v254/driver-stations/canvas-report.json",
+      "sha256": "28b8e0490f7c037578da7f4a8e717a1ab4d06a8350731d82fa46ebf8d1126cda"
+    },
+    {
+      "status": "??",
+      "path": "production/freeroam-continuation-v254/driver-stations/canvas-revised-stations-left.png",
+      "archive_path": "worktrees/656a90189f5f-yautja-source/files/production/freeroam-continuation-v254/driver-stations/canvas-revised-stations-left.png",
+      "sha256": "c8e17ee6ac23a7dd401a30601f2b0cc20319e6de49b62475873f3f5635ba53c1"
+    },
+    {
+      "status": "??",
+      "path": "production/freeroam-continuation-v254/driver-stations/canvas-revised-stations-right.png",
+      "archive_path": "worktrees/656a90189f5f-yautja-source/files/production/freeroam-continuation-v254/driver-stations/canvas-revised-stations-right.png",
+      "sha256": "9bad4a984446d094eeb35888889abbe9e05b4a06304b6ac726ebfe54325fc817"
+    },
+    {
+      "status": "??",
+      "path": "production/freeroam-continuation-v254/driver-stations/controls-r2-contact-probe.json",
+      "archive_path": "worktrees/656a90189f5f-yautja-source/files/production/freeroam-continuation-v254/driver-stations/controls-r2-contact-probe.json",
+      "sha256": "f2e640de33a31572f2071f79d654dc7b55bd99fa1540e6b852032afdd4cfdbaa"
+    },
+    {
+      "status": "??",
+      "path": "production/freeroam-continuation-v254/driver-stations/first-contact-probe.json",
+      "archive_path": "worktrees/656a90189f5f-yautja-source/files/production/freeroam-continuation-v254/driver-stations/first-contact-probe.json",
+      "sha256": "210c024aafa2076670631c5c1795437a05572d03328c405abf1660aaeb4c8d6b"
+    },
+    {
+      "status": "??",
+      "path": "production/freeroam-continuation-v254/driver-stations/fixture-cache-report.json",
+      "archive_path": "worktrees/656a90189f5f-yautja-source/files/production/freeroam-continuation-v254/driver-stations/fixture-cache-report.json",
+      "sha256": "2824e964b6ad2a0642f122416645ead71558308983959df7c9902e67259325b0"
+    },
+    {
+      "status": "??",
+      "path": "production/freeroam-continuation-v254/driver-stations/fixture-source-paths.json",
+      "archive_path": "worktrees/656a90189f5f-yautja-source/files/production/freeroam-continuation-v254/driver-stations/fixture-source-paths.json",
+      "sha256": "588e7cc33b002ba63648b2c71003f4c1f2843892e89694ece045f1b77e6a4ce5"
+    },
+    {
+      "status": "??",
+      "path": "production/freeroam-continuation-v254/driver-stations/generated-sources-controls-r2.json",
+      "archive_path": "worktrees/656a90189f5f-yautja-source/files/production/freeroam-continuation-v254/driver-stations/generated-sources-controls-r2.json",
+      "sha256": "5bde5bac84f9084485140f4b76c20e501c10eaa56d9759a76d55c3c88439c6ba"
+    },
+    {
+      "status": "??",
+      "path": "production/freeroam-continuation-v254/driver-stations/generated-sources-first-two.json",
+      "archive_path": "worktrees/656a90189f5f-yautja-source/files/production/freeroam-continuation-v254/driver-stations/generated-sources-first-two.json",
+      "sha256": "e40f6080b1997b2031120b1900340406a2da4f7d693b34fb515afd09beeb8464"
+    },
+    {
+      "status": "??",
+      "path": "production/freeroam-continuation-v254/driver-stations/generated-sources.json",
+      "archive_path": "worktrees/656a90189f5f-yautja-source/files/production/freeroam-continuation-v254/driver-stations/generated-sources.json",
+      "sha256": "22820e086745b36dd00c6117a18dd0a8515cfcb43e41116a1ca3871e5bd88208"
+    },
+    {
+      "status": "??",
+      "path": "production/freeroam-continuation-v254/driver-stations/generation-prompts.json",
+      "archive_path": "worktrees/656a90189f5f-yautja-source/files/production/freeroam-continuation-v254/driver-stations/generation-prompts.json",
+      "sha256": "b48ea7eadd9b64d6e106b7b5e4891706f91a9d12f64cabe053ac819e4a10d30c"
+    },
+    {
+      "status": "??",
+      "path": "production/freeroam-continuation-v254/driver-stations/reach-correction-prompts.json",
+      "archive_path": "worktrees/656a90189f5f-yautja-source/files/production/freeroam-continuation-v254/driver-stations/reach-correction-prompts.json",
+      "sha256": "8bcc4c3b55bd3bdb1162a39a9dfdd1012092c3b6945bc42a8a0de0ea0f373655"
+    },
+    {
+      "status": "??",
+      "path": "production/freeroam-continuation-v254/driver-stations/review-canvas-detail-canopy_glider.png",
+      "archive_path": "worktrees/656a90189f5f-yautja-source/files/production/freeroam-continuation-v254/driver-stations/review-canvas-detail-canopy_glider.png",
+      "sha256": "5f8585cfe6f828e48d8c6b1e6ec827525cdb675c66f35284137c59e53efcbccd"
+    },
+    {
+      "status": "??",
+      "path": "production/freeroam-continuation-v254/driver-stations/review-canvas-detail-grand_trophy_hauler.png",
+      "archive_path": "worktrees/656a90189f5f-yautja-source/files/production/freeroam-continuation-v254/driver-stations/review-canvas-detail-grand_trophy_hauler.png",
+      "sha256": "1be7e189fa3417a8436b4111fc0b135addaf840ca9a62677077f2eefa995cda8"
+    },
+    {
+      "status": "??",
+      "path": "production/freeroam-continuation-v254/driver-stations/review-canvas-detail-hunt_deployment_skiff.png",
+      "archive_path": "worktrees/656a90189f5f-yautja-source/files/production/freeroam-continuation-v254/driver-stations/review-canvas-detail-hunt_deployment_skiff.png",
+      "sha256": "c327cabd5f11103a7cbc717b076b87b89d03638374853ff294907aa7283f3ed2"
+    },
+    {
+      "status": "??",
+      "path": "production/freeroam-continuation-v254/driver-stations/review-canvas-detail-mobile_forge.png",
+      "archive_path": "worktrees/656a90189f5f-yautja-source/files/production/freeroam-continuation-v254/driver-stations/review-canvas-detail-mobile_forge.png",
+      "sha256": "ce0cf9ec03685a377abe7673771aeaea370cec317d4c6532436b87e83cba9cb5"
+    },
+    {
+      "status": "??",
+      "path": "production/freeroam-continuation-v254/driver-stations/review-canvas-detail-trophy_thief_sled.png",
+      "archive_path": "worktrees/656a90189f5f-yautja-source/files/production/freeroam-continuation-v254/driver-stations/review-canvas-detail-trophy_thief_sled.png",
+      "sha256": "589ba3b1ba314f5ac5c0a0086270927c1776d4f5629bab95711bf533a814538c"
+    },
+    {
+      "status": "??",
+      "path": "production/freeroam-continuation-v254/driver-stations/review-canvas-revised-stations-left.png",
+      "archive_path": "worktrees/656a90189f5f-yautja-source/files/production/freeroam-continuation-v254/driver-stations/review-canvas-revised-stations-left.png",
+      "sha256": "b21c3f7f9c17902045d48b4b323c742e7a1891e73afd28f77acb602645ba939d"
+    },
+    {
+      "status": "??",
+      "path": "production/freeroam-continuation-v254/driver-stations/review-canvas-revised-stations-right.png",
+      "archive_path": "worktrees/656a90189f5f-yautja-source/files/production/freeroam-continuation-v254/driver-stations/review-canvas-revised-stations-right.png",
+      "sha256": "bc3e784db18db7ffa42803fd33b1383f6720c17d9f5513febbf4acea07607160"
+    },
+    {
+      "status": "??",
+      "path": "production/freeroam-continuation-v254/driver-stations/source-layout-review.json",
+      "archive_path": "worktrees/656a90189f5f-yautja-source/files/production/freeroam-continuation-v254/driver-stations/source-layout-review.json",
+      "sha256": "6c799a0fb1fe27eb5e7078379b59c49c6244655ecd695965db16da24ebdcdc1b"
+    },
+    {
+      "status": "??",
+      "path": "production/freeroam-continuation-v254/driver-stations/unit-before-final-freeze.log",
+      "archive_path": "worktrees/656a90189f5f-yautja-source/files/production/freeroam-continuation-v254/driver-stations/unit-before-final-freeze.log",
+      "sha256": "9603e67c0b9a99a8661f51cbe831f5e2dd42ef7b44c47fb813c560bd216df261"
+    },
+    {
+      "status": "??",
+      "path": "production/freeroam-continuation-v254/driver-stations/unit-report-before-final-freeze.json",
+      "archive_path": "worktrees/656a90189f5f-yautja-source/files/production/freeroam-continuation-v254/driver-stations/unit-report-before-final-freeze.json",
+      "sha256": "b3308a105b405b9e40ce9568ef4ae8be25972f57821d8d6df37580553bd7f572"
+    },
+    {
+      "status": "??",
+      "path": "production/freeroam-continuation-v254/driver-stations/unit-report.json",
+      "archive_path": "worktrees/656a90189f5f-yautja-source/files/production/freeroam-continuation-v254/driver-stations/unit-report.json",
+      "sha256": "abe9fa9f49eb185ea4c1b986829570166dbb6002c422456d5783067bd080c0b0"
+    },
+    {
+      "status": "??",
+      "path": "production/freeroam-continuation-v254/driver-stations/unit-v254.log",
+      "archive_path": "worktrees/656a90189f5f-yautja-source/files/production/freeroam-continuation-v254/driver-stations/unit-v254.log",
+      "sha256": "c7735e0740c2e8eb363eb3a9275f98b3807508167b67b1c0b059c75dbc4bf190"
+    },
+    {
+      "status": "??",
+      "path": "production/freeroam-continuation-v254/equipment-workshop/browser-attempt-source-change.json",
+      "archive_path": "worktrees/656a90189f5f-yautja-source/files/production/freeroam-continuation-v254/equipment-workshop/browser-attempt-source-change.json",
+      "sha256": "72cde8324fc43261de7d357ef45f0aaf11c2f2a15c3fdb41f5dad0e84e98f737"
+    },
+    {
+      "status": "??",
+      "path": "production/freeroam-continuation-v254/equipment-workshop/browser-verification.json",
+      "archive_path": "worktrees/656a90189f5f-yautja-source/files/production/freeroam-continuation-v254/equipment-workshop/browser-verification.json",
+      "sha256": "b40e735590d5cc3b1c713ddd39a41ef4fa4c375afcb971588f2316ffcabf706c"
+    },
+    {
+      "status": "??",
+      "path": "production/freeroam-continuation-v254/equipment-workshop/city-real-card.png",
+      "archive_path": "worktrees/656a90189f5f-yautja-source/files/production/freeroam-continuation-v254/equipment-workshop/city-real-card.png",
+      "sha256": "ee4d5c932084e5d6746a43783ed1c490edde8b1f13c31831e1ceedb5405ef677"
+    },
+    {
+      "status": "??",
+      "path": "production/freeroam-continuation-v254/equipment-workshop/native-grip-cloak.png",
+      "archive_path": "worktrees/656a90189f5f-yautja-source/files/production/freeroam-continuation-v254/equipment-workshop/native-grip-cloak.png",
+      "sha256": "34a37d1ac24df3b011cac1d6a0b6f5860b9144f4ca0f08475b2c29bd09030856"
+    },
+    {
+      "status": "??",
+      "path": "production/freeroam-continuation-v254/equipment-workshop/observations-hornhead-grip-cloak.png",
+      "archive_path": "worktrees/656a90189f5f-yautja-source/files/production/freeroam-continuation-v254/equipment-workshop/observations-hornhead-grip-cloak.png",
+      "sha256": "9604f198f17a0e6fd4a932ee9e01774eb40a8080353f882a4f6da5c5454c1d90"
+    },
+    {
+      "status": "??",
+      "path": "production/freeroam-continuation-v254/equipment-workshop/observations-spiked-tail-grip-cloak.png",
+      "archive_path": "worktrees/656a90189f5f-yautja-source/files/production/freeroam-continuation-v254/equipment-workshop/observations-spiked-tail-grip-cloak.png",
+      "sha256": "76a05cc344d854a66cc91d5d5001bd60ba29ec247a1ce167ce27b330fda246b2"
+    },
+    {
+      "status": "??",
+      "path": "production/freeroam-continuation-v254/equipment-workshop/three-equipped-hornhead.png",
+      "archive_path": "worktrees/656a90189f5f-yautja-source/files/production/freeroam-continuation-v254/equipment-workshop/three-equipped-hornhead.png",
+      "sha256": "ea2215ff894be18c78bb845647ef5516e0638733c326e4a138b9daf6ddc9d7bd"
+    },
+    {
+      "status": "??",
+      "path": "production/freeroam-continuation-v254/integration/lint-root-initial.log",
+      "archive_path": "worktrees/656a90189f5f-yautja-source/files/production/freeroam-continuation-v254/integration/lint-root-initial.log",
+      "sha256": "04a351719ffb7008ff45486cb241c65b1b81daec93e337d50ddb22dded259abd"
+    },
+    {
+      "status": "??",
+      "path": "production/freeroam-continuation-v254/integration/prior-behavior-initial.log",
+      "archive_path": "worktrees/656a90189f5f-yautja-source/files/production/freeroam-continuation-v254/integration/prior-behavior-initial.log",
+      "sha256": "d72ea9d44eb7e780c01ddd2040ed464fb9fc56970200184bd73089265713fe86"
+    },
+    {
+      "status": "??",
+      "path": "production/freeroam-continuation-v254/integration/typecheck-initial.log",
+      "archive_path": "worktrees/656a90189f5f-yautja-source/files/production/freeroam-continuation-v254/integration/typecheck-initial.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "status": "??",
+      "path": "production/freeroam-continuation-v254/remaining-art/source-audit.json",
+      "archive_path": "worktrees/656a90189f5f-yautja-source/files/production/freeroam-continuation-v254/remaining-art/source-audit.json",
+      "sha256": "4cc8184b2cafced111631b3c4794c6c2db271b1ce756dc58cfc0b68982e48629"
+    },
+    {
+      "status": "??",
+      "path": "production/freeroam-continuation-v254/shield-claw/generation-prompt.json",
+      "archive_path": "worktrees/656a90189f5f-yautja-source/files/production/freeroam-continuation-v254/shield-claw/generation-prompt.json",
+      "sha256": "dcf660cf7facc173f3844165da0dc4fd1c834a377f61c488797beb2fba3cb50d"
+    },
+    {
+      "status": "??",
+      "path": "production/freeroam-continuation-v254/shield-claw/source-registration.json",
+      "archive_path": "worktrees/656a90189f5f-yautja-source/files/production/freeroam-continuation-v254/shield-claw/source-registration.json",
+      "sha256": "30f095065e71194d8b9ff078af15fe9931c70ec045021139846edef9223f9678"
+    },
+    {
+      "status": "??",
+      "path": "production/freeroam-continuation-v254/wrist-computers/browser-verification.json",
+      "archive_path": "worktrees/656a90189f5f-yautja-source/files/production/freeroam-continuation-v254/wrist-computers/browser-verification.json",
+      "sha256": "37f476b2ea92e402769d69ee7c8c0e832ec1a561ae402ec20c45aa99e674b098"
+    },
+    {
+      "status": "??",
+      "path": "production/freeroam-continuation-v254/wrist-computers/city-hunter-closed.png",
+      "archive_path": "worktrees/656a90189f5f-yautja-source/files/production/freeroam-continuation-v254/wrist-computers/city-hunter-closed.png",
+      "sha256": "9442f4008a41b5b86d8c85385bf0ca2399c7e8c81e9adbd31b094bebd705522e"
+    },
+    {
+      "status": "??",
+      "path": "production/freeroam-continuation-v254/wrist-computers/city-hunter-grip-cloak.png",
+      "archive_path": "worktrees/656a90189f5f-yautja-source/files/production/freeroam-continuation-v254/wrist-computers/city-hunter-grip-cloak.png",
+      "sha256": "9fe56f476615948390fbfe56946fdef38446c937d2d78d517f89c184d0e69b71"
+    },
+    {
+      "status": "??",
+      "path": "production/freeroam-continuation-v254/wrist-computers/city-hunter-open.png",
+      "archive_path": "worktrees/656a90189f5f-yautja-source/files/production/freeroam-continuation-v254/wrist-computers/city-hunter-open.png",
+      "sha256": "6d60fd8338b7f11d0eddbf4413c856d357d3c895e0f55cda5062a36c9938a339"
+    },
+    {
+      "status": "??",
+      "path": "production/freeroam-continuation-v254/wrist-computers/city-hunter-opening.png",
+      "archive_path": "worktrees/656a90189f5f-yautja-source/files/production/freeroam-continuation-v254/wrist-computers/city-hunter-opening.png",
+      "sha256": "da7cd8271eba84e8ec4de923da7835166218a3dcfaa0ef62760d9747b8459214"
+    },
+    {
+      "status": "??",
+      "path": "production/freeroam-continuation-v254/wrist-computers/generation-prompts.json",
+      "archive_path": "worktrees/656a90189f5f-yautja-source/files/production/freeroam-continuation-v254/wrist-computers/generation-prompts.json",
+      "sha256": "de89857e47c85524aac8328f8b112118eee6ecbcd61707bf982804db64563396"
+    },
+    {
+      "status": "??",
+      "path": "production/freeroam-continuation-v254/wrist-computers/jungle-hunter-closed.png",
+      "archive_path": "worktrees/656a90189f5f-yautja-source/files/production/freeroam-continuation-v254/wrist-computers/jungle-hunter-closed.png",
+      "sha256": "d32a634a194369d305a64c35f956718b2f18af7c17212987155d1573369d7e26"
+    },
+    {
+      "status": "??",
+      "path": "production/freeroam-continuation-v254/wrist-computers/jungle-hunter-grip-cloak.png",
+      "archive_path": "worktrees/656a90189f5f-yautja-source/files/production/freeroam-continuation-v254/wrist-computers/jungle-hunter-grip-cloak.png",
+      "sha256": "a9592c2fbea2c9aacd8e3530d0d9eddbbb717d1b5c2d3f7a120dab2e63bc4873"
+    },
+    {
+      "status": "??",
+      "path": "production/freeroam-continuation-v254/wrist-computers/jungle-hunter-open.png",
+      "archive_path": "worktrees/656a90189f5f-yautja-source/files/production/freeroam-continuation-v254/wrist-computers/jungle-hunter-open.png",
+      "sha256": "7ba2ace6d79b17296079805b4314121b1c0a6490b91b31a82844166af5cbeebe"
+    },
+    {
+      "status": "??",
+      "path": "production/freeroam-continuation-v254/wrist-computers/jungle-hunter-opening.png",
+      "archive_path": "worktrees/656a90189f5f-yautja-source/files/production/freeroam-continuation-v254/wrist-computers/jungle-hunter-opening.png",
+      "sha256": "a49f24b57508c3088e20a73c00a78073eee76dd7dc9c2c06d3afbd03144fd80e"
+    },
+    {
+      "status": "??",
+      "path": "public/assets/produced-arsenal/city-wrist-computer-parts-v254.png",
+      "archive_path": "worktrees/656a90189f5f-yautja-source/files/public/assets/produced-arsenal/city-wrist-computer-parts-v254.png",
+      "sha256": "b0d4a2871bead2338f528f61ebb59696180eb7067e3b46984177ebd23ff24ce0"
+    },
+    {
+      "status": "??",
+      "path": "public/assets/produced-arsenal/jungle-wrist-computer-parts-v254.png",
+      "archive_path": "worktrees/656a90189f5f-yautja-source/files/public/assets/produced-arsenal/jungle-wrist-computer-parts-v254.png",
+      "sha256": "5771687b15e38258cc0d6be3beeefb96317f27a757f325f7156f6ec42bdf037e"
+    },
+    {
+      "status": "??",
+      "path": "public/assets/produced-arsenal/lasershot-detachable-claw-grip-v254.png",
+      "archive_path": "worktrees/656a90189f5f-yautja-source/files/public/assets/produced-arsenal/lasershot-detachable-claw-grip-v254.png",
+      "sha256": "f7e52203e5f657dfa4a7f26426ee2d4a829e637d710cfaff04ef3d31580690c1"
+    },
+    {
+      "status": "??",
+      "path": "public/game/mobility/v254/stations/15_canopy_glider__3q_left.png",
+      "archive_path": "worktrees/656a90189f5f-yautja-source/files/public/game/mobility/v254/stations/15_canopy_glider__3q_left.png",
+      "sha256": "28fd9513c3b0e8448c44e9ec6d583932fc5864b5ffeaa89e7f97ac985ad78dbc"
+    },
+    {
+      "status": "??",
+      "path": "public/game/mobility/v254/stations/15_canopy_glider__3q_left__controls-r2.png",
+      "archive_path": "worktrees/656a90189f5f-yautja-source/files/public/game/mobility/v254/stations/15_canopy_glider__3q_left__controls-r2.png",
+      "sha256": "767716641dd7812e03c39012c62c57b55d45a1abbfe64cd3db041f00797aecb0"
+    },
+    {
+      "status": "??",
+      "path": "public/game/mobility/v254/stations/16_hunt_deployment_skiff__3q_left.png",
+      "archive_path": "worktrees/656a90189f5f-yautja-source/files/public/game/mobility/v254/stations/16_hunt_deployment_skiff__3q_left.png",
+      "sha256": "725f484ad18248910c859ef883a51e1f2994fd27ae46a443024aaa1d9ac8ffc7"
+    },
+    {
+      "status": "??",
+      "path": "public/game/mobility/v254/stations/20_grand_trophy_hauler__3q_left.png",
+      "archive_path": "worktrees/656a90189f5f-yautja-source/files/public/game/mobility/v254/stations/20_grand_trophy_hauler__3q_left.png",
+      "sha256": "45eda05231d3c22ef6fc77321b7e9a860c4b893e423672bbff6375ed93ba2d93"
+    },
+    {
+      "status": "??",
+      "path": "public/game/mobility/v254/stations/20_grand_trophy_hauler__3q_left__controls-r2.png",
+      "archive_path": "worktrees/656a90189f5f-yautja-source/files/public/game/mobility/v254/stations/20_grand_trophy_hauler__3q_left__controls-r2.png",
+      "sha256": "68ef2897bf244a7ca21a43471b6c477a7a7416b7756b6359a9da8df6c9356459"
+    },
+    {
+      "status": "??",
+      "path": "public/game/mobility/v254/stations/21_mobile_forge__3q_left.png",
+      "archive_path": "worktrees/656a90189f5f-yautja-source/files/public/game/mobility/v254/stations/21_mobile_forge__3q_left.png",
+      "sha256": "6644199a5bdbb54521905d77d185924b583090c24c0a201013878aaf5e8443b1"
+    },
+    {
+      "status": "??",
+      "path": "public/game/mobility/v254/stations/28_trophy_thief_sled__3q_left.png",
+      "archive_path": "worktrees/656a90189f5f-yautja-source/files/public/game/mobility/v254/stations/28_trophy_thief_sled__3q_left.png",
+      "sha256": "328fb85c5505434b954fc1fecba444e14631a6fde2336cbf691f74acdd591dfc"
+    },
+    {
+      "status": "??",
+      "path": "public/game/mobility/v254/stations/28_trophy_thief_sled__3q_left__controls-r2.png",
+      "archive_path": "worktrees/656a90189f5f-yautja-source/files/public/game/mobility/v254/stations/28_trophy_thief_sled__3q_left__controls-r2.png",
+      "sha256": "62a8a031aa81ba557662a20e311822f240f6deecc576edbcc413dd65776b14da"
+    },
+    {
+      "status": "??",
+      "path": "scripts/qa-hunter-equipment-hunt-v254.mjs",
+      "archive_path": "worktrees/656a90189f5f-yautja-source/files/scripts/qa-hunter-equipment-hunt-v254.mjs",
+      "sha256": "8a4ccbbcf027d958ff9c00c33a782bf09d3b8cad6e89e0642a2657d080d8ce20"
+    },
+    {
+      "status": "??",
+      "path": "scripts/qa-hunter-equipment-v254.mjs",
+      "archive_path": "worktrees/656a90189f5f-yautja-source/files/scripts/qa-hunter-equipment-v254.mjs",
+      "sha256": "cfdb6e32ff13c8698e0b8d77eefd4a3365df590365f5ce7a293a8d7cd4abdb4e"
+    },
+    {
+      "status": "??",
+      "path": "scripts/qa-traversal-profiles-v254.mjs",
+      "archive_path": "worktrees/656a90189f5f-yautja-source/files/scripts/qa-traversal-profiles-v254.mjs",
+      "sha256": "6ace9b5b392314710bad7009eb3af50a100c28c3cab10096102811adf2c016ff"
+    },
+    {
+      "status": "??",
+      "path": "scripts/qa-wrist-computers-v254.mjs",
+      "archive_path": "worktrees/656a90189f5f-yautja-source/files/scripts/qa-wrist-computers-v254.mjs",
+      "sha256": "2c8ee8a7f9ed53876b78ccc77325de5a7737a9e2b936d181e7e5c1e9b7cd1051"
+    },
+    {
+      "status": "??",
+      "path": "tests/browser/hunter-equipment-hunt-v254.fixture.tsx",
+      "archive_path": "worktrees/656a90189f5f-yautja-source/files/tests/browser/hunter-equipment-hunt-v254.fixture.tsx",
+      "sha256": "cc09fce623cd5c279ea9b359f06ead87f211b5bad660bcd02db68b3742fbf489"
+    },
+    {
+      "status": "??",
+      "path": "tests/browser/hunter-equipment-v254.fixture.tsx",
+      "archive_path": "worktrees/656a90189f5f-yautja-source/files/tests/browser/hunter-equipment-v254.fixture.tsx",
+      "sha256": "bfcce6170f55a7d3dd4395005c56db851e89e6d82d856524e8366861eb344f06"
+    },
+    {
+      "status": "??",
+      "path": "tests/browser/wrist-computers-v254.fixture.tsx",
+      "archive_path": "worktrees/656a90189f5f-yautja-source/files/tests/browser/wrist-computers-v254.fixture.tsx",
+      "sha256": "9fddfb9ca61cec3aec0ed245364c7890efb1564d815d1812c7152aae062acc3f"
+    },
+    {
+      "status": "??",
+      "path": "tests/feral-shield-and-lasershot-claw-v254.test.mjs",
+      "archive_path": "worktrees/656a90189f5f-yautja-source/files/tests/feral-shield-and-lasershot-claw-v254.test.mjs",
+      "sha256": "d3ac8aac323b310196562e23eabc0c338e0f0ae0c1a5abde9f0868ae32b01b8e"
+    },
+    {
+      "status": "??",
+      "path": "tests/homeworld-traversal-profiles-v254.test.mjs",
+      "archive_path": "worktrees/656a90189f5f-yautja-source/files/tests/homeworld-traversal-profiles-v254.test.mjs",
+      "sha256": "0c502e33d4f3b4a307d7e2786f9d821dcc4d23d329cac915d2744a0b7fc12f7d"
+    },
+    {
+      "status": "??",
+      "path": "tests/hunter-equipment-hunt-v254.test.mjs",
+      "archive_path": "worktrees/656a90189f5f-yautja-source/files/tests/hunter-equipment-hunt-v254.test.mjs",
+      "sha256": "d63ce84814dd46de3e60bdc76049bed6c6855dd3f0b5a57013a9165eb9d8f222"
+    },
+    {
+      "status": "??",
+      "path": "tests/lasershot-mounted-contact-v254.test.mjs",
+      "archive_path": "worktrees/656a90189f5f-yautja-source/files/tests/lasershot-mounted-contact-v254.test.mjs",
+      "sha256": "3eccf6af5f728573a79a4229b544132e674f3dd981a317e6c2886beb0fa79a02"
+    },
+    {
+      "status": "??",
+      "path": "tests/wrist-computers-v254.test.mjs",
+      "archive_path": "worktrees/656a90189f5f-yautja-source/files/tests/wrist-computers-v254.test.mjs",
+      "sha256": "2291d2f71117b3e23f980642697f4c6533569669819972aea9df6557599d94d6"
+    },
+    {
+      "status": "??",
+      "path": "tsconfig.freeroam-v254.json",
+      "archive_path": "worktrees/656a90189f5f-yautja-source/files/tsconfig.freeroam-v254.json",
+      "sha256": "29473cc481c06b41c92c3a0795b4bdbd2733ef865d9cac7308ed13f671a78da3"
+    }
+  ],
+  "index": [
+    {
+      "path": "app/game/HuntCanvas.tsx",
+      "mode": "100644",
+      "oid": "efa9d80a65138f36c539c357b7fa523778625532",
+      "stage": "0",
+      "archive_path": "worktrees/656a90189f5f-yautja-source/index/0/app/game/HuntCanvas.tsx",
+      "sha256": "cd50b51c30fb200837c25699ba449a55391acae5a23a58e6e94e88b9c7eead1a"
+    },
+    {
+      "path": "app/game/HunterOfficialVariantArchiveV181.tsx",
+      "mode": "100644",
+      "oid": "f6905df3dfc0de4c373a25f50f066610a299bae1",
+      "stage": "0",
+      "archive_path": "worktrees/656a90189f5f-yautja-source/index/0/app/game/HunterOfficialVariantArchiveV181.tsx",
+      "sha256": "75212d5838e3c7b5d41d6aa2e5550bcc14571aa5d72e8426b79556246e4a767d"
+    },
+    {
+      "path": "app/game/HunterPieceForgeV146.tsx",
+      "mode": "100644",
+      "oid": "c5f54d83c96a532f041520789d6754e879c6b345",
+      "stage": "0",
+      "archive_path": "worktrees/656a90189f5f-yautja-source/index/0/app/game/HunterPieceForgeV146.tsx",
+      "sha256": "d214aa7e1f6584e118d0907488710912d4d813b935ddc3398124f9d5b3e6e895"
+    },
+    {
+      "path": "app/game/HunterRigPreview.tsx",
+      "mode": "100644",
+      "oid": "2e5bf2fac8664bcfc9e6708e5316d7919ecea21c",
+      "stage": "0",
+      "archive_path": "worktrees/656a90189f5f-yautja-source/index/0/app/game/HunterRigPreview.tsx",
+      "sha256": "9788744053ca7cb4966fa2c4d80c0542d8e76e722b802a4cb12873be458c7e79"
+    },
+    {
+      "path": "app/game/MountedHunterPreview.tsx",
+      "mode": "100644",
+      "oid": "8f34fa05d26eafe98671458d99e74a002ed6017d",
+      "stage": "0",
+      "archive_path": "worktrees/656a90189f5f-yautja-source/index/0/app/game/MountedHunterPreview.tsx",
+      "sha256": "0f765fa24f6332fc3a1cecce1497e0cdfaa136b78a663931c60ddf2c955f6daf"
+    },
+    {
+      "path": "app/game/homeworldTraversalAvatarV246.ts",
+      "mode": "100644",
+      "oid": "c96e3e34ff7f63d29e9799a21217e75ba510cee1",
+      "stage": "0",
+      "archive_path": "worktrees/656a90189f5f-yautja-source/index/0/app/game/homeworldTraversalAvatarV246.ts",
+      "sha256": "d09d1d96d362a635fb9b6d64e24b4795d4c8e3cbeea1fdd5cf950d014865a2a4"
+    },
+    {
+      "path": "app/game/homeworldTraversalProfilesV252.ts",
+      "mode": "100644",
+      "oid": "fb4686fdd62e25fce10446091679ca5fe86615ed",
+      "stage": "0",
+      "archive_path": "worktrees/656a90189f5f-yautja-source/index/0/app/game/homeworldTraversalProfilesV252.ts",
+      "sha256": "79c98f96aa5c9c0153b09f4fa4cc7a00657a12f51ca272bc210ce9c4593aa20c"
+    },
+    {
+      "path": "app/game/homeworldTraversalRendererV231.ts",
+      "mode": "100644",
+      "oid": "e86a62b914c4a02082ee17b3f57b8af0aaadc59e",
+      "stage": "0",
+      "archive_path": "worktrees/656a90189f5f-yautja-source/index/0/app/game/homeworldTraversalRendererV231.ts",
+      "sha256": "2c514a80d70725bc5aa32d56abbbd12275ba24706622b821b201dce4dd81e4e1"
+    },
+    {
+      "path": "app/game/hunterCustomizationCoverageV249.ts",
+      "mode": "100644",
+      "oid": "6cc55088f3082df6c8b90b3df98c769baec57132",
+      "stage": "0",
+      "archive_path": "worktrees/656a90189f5f-yautja-source/index/0/app/game/hunterCustomizationCoverageV249.ts",
+      "sha256": "a39e363a7ab38a87fc84c3a3c748c7352919b3c341e6bea79124264bc9060751"
+    },
+    {
+      "path": "app/game/hunterMountedPose.ts",
+      "mode": "100644",
+      "oid": "00a80a9e3b77905d720e7f151e6e8cb670c7a4c0",
+      "stage": "0",
+      "archive_path": "worktrees/656a90189f5f-yautja-source/index/0/app/game/hunterMountedPose.ts",
+      "sha256": "0ee2586c0ad99b6d18d416a4788907e632892c9e6208d818b687c901e1435982"
+    },
+    {
+      "path": "app/game/hunterOfficialVariantsV181.ts",
+      "mode": "100644",
+      "oid": "aff369ca018be901f79f091b0becedec7860c7df",
+      "stage": "0",
+      "archive_path": "worktrees/656a90189f5f-yautja-source/index/0/app/game/hunterOfficialVariantsV181.ts",
+      "sha256": "5e276fb9d6766008a22fc1f696390cc95b7c41097682dc133334fe8f4770ed19"
+    },
+    {
+      "path": "app/game/userHunterVariants.ts",
+      "mode": "100644",
+      "oid": "4065e9b85cf642f2426fdffb33ece7179c9130c3",
+      "stage": "0",
+      "archive_path": "worktrees/656a90189f5f-yautja-source/index/0/app/game/userHunterVariants.ts",
+      "sha256": "793a1bd2c0a20341c0e7417330ab41978354dc0dcfc03ba356bc9c74dba04a26"
+    },
+    {
+      "path": "docs/customisation-yautja-v249-coverage.csv",
+      "mode": "100644",
+      "oid": "637e39d3e6d9368ac0935ddb05b7c9167b279797",
+      "stage": "0",
+      "archive_path": "worktrees/656a90189f5f-yautja-source/index/0/docs/customisation-yautja-v249-coverage.csv",
+      "sha256": "0350198145aa434ca0c6bd47d53f01cd7f3ec6f5ce1c8833473a6ae6febdce62"
+    },
+    {
+      "path": "tests/golden-angel-scabbard-render-v252.test.mjs",
+      "mode": "100644",
+      "oid": "9f8af8b645280304fc8b956cbdceb221de129432",
+      "stage": "0",
+      "archive_path": "worktrees/656a90189f5f-yautja-source/index/0/tests/golden-angel-scabbard-render-v252.test.mjs",
+      "sha256": "c03f4c61bf2ef07a6bc08960ea91168435b7de0c9a4255f2afcfb46ee157b4ed"
+    },
+    {
+      "path": "tests/homeworld-traversal-profiles-v252.test.mjs",
+      "mode": "100644",
+      "oid": "051479a0b75da63512d9e76c0518f8f8df60c5b2",
+      "stage": "0",
+      "archive_path": "worktrees/656a90189f5f-yautja-source/index/0/tests/homeworld-traversal-profiles-v252.test.mjs",
+      "sha256": "6206aedf7a208bf8d5a058a17d0b182a1b655df473764aac32cafa730a02e259"
+    },
+    {
+      "path": "tests/homeworld-traversal-profiles-v253.test.mjs",
+      "mode": "100644",
+      "oid": "2d7fa68b814b166f426b0037be2301613780aa65",
+      "stage": "0",
+      "archive_path": "worktrees/656a90189f5f-yautja-source/index/0/tests/homeworld-traversal-profiles-v253.test.mjs",
+      "sha256": "72afe41fb396b446c9a0a0c740a0b18aced819a9145cccc7a12e4f647ea0d405"
+    },
+    {
+      "path": "tests/produced-arsenal-aim.test.mjs",
+      "mode": "100644",
+      "oid": "63f6be3ee96c14af9323e81180d921881d351e42",
+      "stage": "0",
+      "archive_path": "worktrees/656a90189f5f-yautja-source/index/0/tests/produced-arsenal-aim.test.mjs",
+      "sha256": "10167de2d58e5b066742aa7fd716748185483430540fd002e7c2380af4fd35d9"
+    },
+    {
+      "path": "tests/produced-arsenal-hunt-runtime.test.mjs",
+      "mode": "100644",
+      "oid": "749e2b6e9943625bc7b763aadb67d62dcdc8c06e",
+      "stage": "0",
+      "archive_path": "worktrees/656a90189f5f-yautja-source/index/0/tests/produced-arsenal-hunt-runtime.test.mjs",
+      "sha256": "af5612cd295a90a0856a912c3b5c7824ae4b87270f3f17e5c0d0bf00aec293c9"
+    },
+    {
+      "path": "tests/user-hunter-part-paint-v251.test.mjs",
+      "mode": "100644",
+      "oid": "ae216a74ee372ef1b4ee736044617300e7c73357",
+      "stage": "0",
+      "archive_path": "worktrees/656a90189f5f-yautja-source/index/0/tests/user-hunter-part-paint-v251.test.mjs",
+      "sha256": "22c6f22c669e41511112938a9bc03d088102c7f13fb371aeb6629704839a973f"
+    },
+    {
+      "path": "tests/user-hunter-variants.test.mjs",
+      "mode": "100644",
+      "oid": "b6c31f963c050dc971e6a85a775e7836026ff2bc",
+      "stage": "0",
+      "archive_path": "worktrees/656a90189f5f-yautja-source/index/0/tests/user-hunter-variants.test.mjs",
+      "sha256": "8a2b2471f241b788ef7612e1f8a9a0ca33ea7ef8b6bc0cbdafb7a8cda9156046"
+    }
+  ],
+  "local_refs": [
+    "f537c4082eb304175c872fa599cc36a91641949c refs/heads/backup/local-v253-before-log-format",
+    "773b6ecbe9279bd749f18eaa4c26384c972302f1 refs/heads/backup/local-v253-verified",
+    "f42716b0187e5d555828020953809e407c070e6e refs/heads/fix/freeroam-modular-presence-20261208"
+  ],
+  "captured_at": 1796856273.1794689,
+  "git_incomplete": false,
+  "cleanup_eligible": null,
+  "cleanup_note": "Requires independent remote/content verification; incomplete Git sources must remain local."
+}

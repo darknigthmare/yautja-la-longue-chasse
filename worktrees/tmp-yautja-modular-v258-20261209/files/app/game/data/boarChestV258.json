@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "referenceId": "armure-piece-necaother-boar-plastron-amovible-neca",
+  "source": {
+    "id": "archive-20261204:boar-removable-chest-armor-neca",
+    "src": "/game/imports/archive-recovery-20261204/customisation-lot05/boar-removable-chest-armor-neca.png",
+    "width": 1334,
+    "height": 1179,
+    "sha256": "86d91f0b4b56aafc51f189e7b4404b2e4642e264a67feba5efab0b6419d0ea77",
+    "opaqueBounds": { "x": 57, "y": 25, "width": 1259, "height": 1126 },
+    "registrationPoint": { "x": 668, "y": 320 }
+  },
+  "mount": {
+    "ownerBone": "torso",
+    "widthPerShoulderSpan": 1.12,
+    "heightPerShoulderToPelvis": 0.94,
+    "registrationBelowShouldersRatio": 0.12,
+    "z": 35
+  },
+  "replacesUserSlots": ["chest", "chest-accent"],
+  "artStatus": "generated-unvalidated",
+  "canonicalFidelity": "not-certified-1-to-1",
+  "sourceUrl": "https://www.avpgalaxy.net/merch/neca/predator/other/",
+  "limits": [
+    "Source NECA Ultimate distincte de la tenue de Boar visible dans le film.",
+    "La surface sombre à l’intérieur du col est opaque dans le fichier conservé.",
+    "Raccord au torse par échelle uniforme, sans étirement de l’image, recoloration ni invention de face arrière.",
+    "La fidélité des micro-reliefs et les vues tournées restent à valider."
+  ]
+}

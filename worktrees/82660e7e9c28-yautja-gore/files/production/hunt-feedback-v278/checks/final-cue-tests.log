@@ -1,0 +1,18 @@
+✔ a suspended body keeps the whole secondary label, icon and leader outside its silhouette (4.287484ms)
+✔ at the right edge the readable cue uses the left flank without covering the cable (0.292697ms)
+✔ a narrow viewport limits the actual label width instead of putting the cue off screen (0.616507ms)
+✔ a retained flank avoids the 242-unit jump at the exact fit threshold (0.480533ms)
+✔ without room for a flank the full cue and leader move above the protected cable and body (0.487163ms)
+✔ a protected body at the upper edge sends a narrow-viewport cue below it (0.350363ms)
+✔ compact side cues keep their label and ring within vertical viewport edges (0.264734ms)
+✔ ordinary drops and already clear cues preserve their exact original position and size (0.312889ms)
+✔ a suspended body fully outside any camera edge cannot pull its trophy annotation back on screen (4.092691ms)
+✔ a body still partially visible keeps its annotation outside the visible silhouette (0.727393ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 290.642426

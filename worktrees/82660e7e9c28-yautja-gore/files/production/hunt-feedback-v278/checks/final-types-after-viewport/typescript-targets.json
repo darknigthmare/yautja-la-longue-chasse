@@ -1,0 +1,25 @@
+{
+  "baseRef": "c0f430ad20ea52e8b129e6b4346ca1380c60497b",
+  "base": "c0f430ad20ea52e8b129e6b4346ca1380c60497b",
+  "head": "c0f430ad20ea52e8b129e6b4346ca1380c60497b",
+  "targets": [
+    "app/game/HuntCanvas.tsx",
+    "app/game/systems/huntCarcassCarryPresentationV278.ts",
+    "app/game/systems/huntTrophyCueV278.ts"
+  ],
+  "sourceSha256": {
+    "app/game/HuntCanvas.tsx": "d952e419503a7b619d7077ef3d3a8c92bf28b70347acbfc8809ace73b66e8f04",
+    "app/game/systems/huntCarcassCarryPresentationV278.ts": "5e45d0abb60b64cd95cbb84eb8e205f529c37910e3bbea95885248243844b8aa",
+    "app/game/systems/huntTrophyCueV278.ts": "7325bb800620191d30dde7b22cb97cd4d5baf58d1105bb960cc397d575dec6ba"
+  },
+  "workers": [
+    {
+      "id": "remaining",
+      "targets": [
+        "app/game/HuntCanvas.tsx",
+        "app/game/systems/huntCarcassCarryPresentationV278.ts",
+        "app/game/systems/huntTrophyCueV278.ts"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,410 @@
+[
+  {
+    "id": "hunt_deployment_skiff",
+    "generatedSource": "exec-db305164-2747-4104-90e8-53678a8be941.png",
+    "src": "/game/mobility/v254/stations/16_hunt_deployment_skiff__3q_left.png",
+    "dimensions": [
+      1536,
+      1024
+    ],
+    "sha256": "725f484ad18248910c859ef883a51e1f2994fd27ae46a443024aaa1d9ac8ffc7",
+    "alpha": {
+      "clear": 865030,
+      "partial": 707834,
+      "opaque": 0,
+      "edgeAlpha": 1,
+      "samples": [
+        {
+          "x": 100,
+          "y": 100,
+          "rgba": [
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "x": 800,
+          "y": 100,
+          "rgba": [
+            19,
+            14,
+            9,
+            0
+          ]
+        },
+        {
+          "x": 1000,
+          "y": 900,
+          "rgba": [
+            2,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "x": 1450,
+          "y": 900,
+          "rgba": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "x": 500,
+          "y": 100,
+          "rgba": [
+            88,
+            68,
+            50,
+            0
+          ]
+        },
+        {
+          "x": 768,
+          "y": 980,
+          "rgba": [
+            19,
+            14,
+            10,
+            0
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "grand_trophy_hauler",
+    "generatedSource": "exec-2a7ad8cb-dae8-44f3-9383-27811eeb1761.png",
+    "src": "/game/mobility/v254/stations/20_grand_trophy_hauler__3q_left.png",
+    "dimensions": [
+      1536,
+      1024
+    ],
+    "sha256": "45eda05231d3c22ef6fc77321b7e9a860c4b893e423672bbff6375ed93ba2d93",
+    "alpha": {
+      "clear": 824510,
+      "partial": 748354,
+      "opaque": 0,
+      "edgeAlpha": 60,
+      "samples": [
+        {
+          "x": 100,
+          "y": 100,
+          "rgba": [
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "x": 800,
+          "y": 100,
+          "rgba": [
+            8,
+            7,
+            5,
+            0
+          ]
+        },
+        {
+          "x": 1000,
+          "y": 900,
+          "rgba": [
+            11,
+            7,
+            4,
+            0
+          ]
+        },
+        {
+          "x": 1450,
+          "y": 900,
+          "rgba": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "x": 500,
+          "y": 100,
+          "rgba": [
+            24,
+            16,
+            10,
+            0
+          ]
+        },
+        {
+          "x": 768,
+          "y": 980,
+          "rgba": [
+            7,
+            6,
+            4,
+            0
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "mobile_forge",
+    "generatedSource": "exec-af143505-5aff-426b-adc8-18f2a0caf905.png",
+    "src": "/game/mobility/v254/stations/21_mobile_forge__3q_left.png",
+    "dimensions": [
+      1536,
+      1024
+    ],
+    "sha256": "6644199a5bdbb54521905d77d185924b583090c24c0a201013878aaf5e8443b1",
+    "alpha": {
+      "clear": 623805,
+      "partial": 949059,
+      "opaque": 0,
+      "edgeAlpha": 1,
+      "bounds": {
+        "x": 31,
+        "y": 17,
+        "r": 1505,
+        "b": 955
+      },
+      "samples": [
+        {
+          "x": 100,
+          "y": 100,
+          "rgba": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "x": 800,
+          "y": 100,
+          "rgba": [
+            115,
+            104,
+            97,
+            253
+          ]
+        },
+        {
+          "x": 1000,
+          "y": 900,
+          "rgba": [
+            32,
+            21,
+            13,
+            0
+          ]
+        },
+        {
+          "x": 1450,
+          "y": 900,
+          "rgba": [
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "x": 500,
+          "y": 100,
+          "rgba": [
+            79,
+            58,
+            44,
+            0
+          ]
+        },
+        {
+          "x": 768,
+          "y": 980,
+          "rgba": [
+            32,
+            17,
+            9,
+            0
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "trophy_thief_sled",
+    "generatedSource": "exec-36d32ee2-e276-40d0-88da-ce0f7f886c61.png",
+    "src": "/game/mobility/v254/stations/28_trophy_thief_sled__3q_left.png",
+    "dimensions": [
+      1536,
+      1024
+    ],
+    "sha256": "328fb85c5505434b954fc1fecba444e14631a6fde2336cbf691f74acdd591dfc",
+    "alpha": {
+      "clear": 966001,
+      "partial": 606863,
+      "opaque": 0,
+      "edgeAlpha": 1,
+      "bounds": {
+        "x": 62,
+        "y": 90,
+        "r": 1483,
+        "b": 953
+      },
+      "samples": [
+        {
+          "x": 100,
+          "y": 100,
+          "rgba": [
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "x": 800,
+          "y": 100,
+          "rgba": [
+            40,
+            29,
+            19,
+            0
+          ]
+        },
+        {
+          "x": 1000,
+          "y": 900,
+          "rgba": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "x": 1450,
+          "y": 900,
+          "rgba": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "x": 500,
+          "y": 100,
+          "rgba": [
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "x": 768,
+          "y": 980,
+          "rgba": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "canopy_glider",
+    "generatedSource": "exec-7c7535c0-9583-45ff-be1b-f61b14ec5f28.png",
+    "src": "/game/mobility/v254/stations/15_canopy_glider__3q_left.png",
+    "dimensions": [
+      1536,
+      1024
+    ],
+    "sha256": "28fd9513c3b0e8448c44e9ec6d583932fc5864b5ffeaa89e7f97ac985ad78dbc",
+    "alpha": {
+      "clear": 1056706,
+      "partial": 516158,
+      "opaque": 0,
+      "edgeAlpha": 1,
+      "bounds": {
+        "x": 32,
+        "y": 46,
+        "r": 1465,
+        "b": 979
+      },
+      "samples": [
+        {
+          "x": 100,
+          "y": 100,
+          "rgba": [
+            90,
+            70,
+            50,
+            0
+          ]
+        },
+        {
+          "x": 800,
+          "y": 100,
+          "rgba": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "x": 1000,
+          "y": 900,
+          "rgba": [
+            21,
+            15,
+            8,
+            0
+          ]
+        },
+        {
+          "x": 1450,
+          "y": 900,
+          "rgba": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "x": 500,
+          "y": 100,
+          "rgba": [
+            19,
+            14,
+            10,
+            0
+          ]
+        },
+        {
+          "x": 768,
+          "y": 980,
+          "rgba": [
+            2,
+            1,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  }
+]

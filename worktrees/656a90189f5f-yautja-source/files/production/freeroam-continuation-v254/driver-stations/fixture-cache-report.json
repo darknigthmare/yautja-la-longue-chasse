@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "source": "Exact public paths from current production traversal layer selector and the fourteen transport sources in the V254 recipe",
+  "requestedPaths": 226,
+  "workingTreePaths": 5,
+  "trackedPaths": 221,
+  "distinctTrackedBlobs": 186,
+  "initiallyMissingBlobs": 0,
+  "fetch": null,
+  "unresolvedPaths": [],
+  "elapsedMs": 3557
+}

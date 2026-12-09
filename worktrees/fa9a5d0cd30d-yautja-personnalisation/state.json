@@ -1,0 +1,32 @@
+{
+  "source": "/workspace/scratch/fa9a5d0cd30d/yautja-personnalisation",
+  "head": "b813863bbf9cf1d6ce98b4a3ea6ca1995acf1928",
+  "branch": "feat/companion-temporal-phases-v30-20261209",
+  "status": [],
+  "index": [],
+  "local_refs": [
+    "743f81fb3bf6c4232735ebeb02add4980eb3f1fd refs/heads/audit/life-paths-local-20261209",
+    "b813863bbf9cf1d6ce98b4a3ea6ca1995acf1928 refs/heads/feat/companion-temporal-phases-v30-20261209",
+    "f6b6cf0177d642ee9e06000ad802cfe693b8298c refs/heads/feat/reserve-capture-airdrop-v2-20261209",
+    "ba3d4340d1787fd05c2f9fad08062765f8f1ac46 refs/heads/feat/reserve-hunt-continuation-20261209",
+    "be8a117e548c19b09a218eb63372a83cf4b8fafd refs/heads/feat/reserve-live-capture-intake-20261209",
+    "5995d718ede15852bba072e5a8230fa580f45224 refs/heads/feat/reserve-live-deployment-followup-20261209",
+    "c34cfcbddba663d2953667d10c52f9ff91998216 refs/heads/feat/reserve-preparation-feedback-v3-20261209",
+    "f305d2e1b3f15c892ab2811c6a151bb1d87cdf94 refs/heads/feature/badlands-screen-fidelity-20261209",
+    "a17400c39c648524de5febb160fbd6954a6adaec refs/heads/feature/life-paths-20261209",
+    "c0194a9020bf558e621d0930eb703f64c6e66b88 refs/heads/feature/ship-boarding-hazards-v17-20261209",
+    "4a304c34a3e1f82d3930e6531d2a0a46487143b3 refs/heads/fix/reserve-capture-ci-20261209",
+    "2bb340e4130caca66bd30bd86dd4c8ac2af112ad refs/heads/fix/reserve-deployment-helper-ci-20261209",
+    "4b4c50db5061395bf3076aba5d23f91df71afddf refs/heads/fix/reserve-deployment-helper-ci-final-20261209",
+    "a75ff6483bec182210c4e21c9cc486ec402e95d8 refs/heads/fix/reserve-deployment-helper-ci-publish-20261209",
+    "b0c64bb598737da206af4458fe145f2de8c39362 refs/heads/integration/all-prs-prosthetics-20261208",
+    "c90d86f4ce1f31e2691619c8da6dec13eb0c7a51 refs/heads/integration/resume-20261209",
+    "8a75243b97dfa077fa859ae13848aae0088f255f refs/heads/reserve-habitat-local-evidence-20261209",
+    "7e0155ebe1cb286ca1c7d09b605e3104d47208c0 refs/heads/reserve-intake-before-base-update-20261209",
+    "59cad09340e1a1ae8691b99b8da85220499b73cc refs/heads/reserve-local-evidence-20261209"
+  ],
+  "captured_at": 1796856321.5780344,
+  "git_incomplete": false,
+  "cleanup_eligible": null,
+  "cleanup_note": "Requires independent remote/content verification; incomplete Git sources must remain local."
+}

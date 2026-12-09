@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "slot": "bouclier",
+  "label": "Feral — bouclier gauche à deux états",
+  "referenceIds": {
+    "folded": "v184-feral-bouclier-feral-bouclier-replie",
+    "deployed": "v184-feral-bouclier-feral-bouclier-deploye"
+  },
+  "sources": {
+    "folded": {
+      "assetId": "feral-shield-cuff-folded",
+      "src": "/assets/produced-arsenal/feral-shield-cuff-folded.png",
+      "width": 1199,
+      "height": 1312,
+      "sha256": "57b2699b70977755197d90132662793af474d56238563d9d256ba667045e61b3",
+      "registrationPoint": { "x": 551, "y": 446 },
+      "wristPoint": { "x": 588, "y": 1110 },
+      "clipBounds": { "x": 235, "y": 86, "width": 721, "height": 1069 },
+      "opaqueBounds": { "x": 238, "y": 89, "width": 713, "height": 1066 }
+    },
+    "deployed": {
+      "assetId": "feral-shield-deployed",
+      "src": "/assets/produced-arsenal/feral-shield-deployed.png",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "bfe9ff5169b94405e2ed19a9c5bf68fe20cfda159028ca8183bc8defa0b81dd8",
+      "registrationPoint": { "x": 627, "y": 632 },
+      "axisPoint": { "x": 627, "y": 1187 },
+      "clipBounds": { "x": 69, "y": 64, "width": 1116, "height": 1126 },
+      "opaqueBounds": { "x": 74, "y": 67, "width": 1106, "height": 1120 }
+    }
+  },
+  "mount": {
+    "anatomicalSide": "left",
+    "ownerBone": "armBackLower",
+    "replacesUserSlot": "gauntlet-back",
+    "hingeAlongForearm": 0.45,
+    "deployedDiameterPerForearm": 1.56,
+    "foldedZ": 31,
+    "deployedZ": 64,
+    "status": "working-registration"
+  },
+  "parryPose": { "armBackUpper": -0.65, "armBackLower": -1.16 },
+  "sourceUrl": "https://predator.illfonic.com/news/patch-notes-3-00/",
+  "artStatus": "generated-unvalidated",
+  "canonicalFidelity": "not-certified-1-to-1",
+  "limits": [
+    "Les deux PNG sont conservés sans retouche : manchette en trois quarts et disque frontal, sans charnière indépendante ni animation inventée de leurs lamelles.",
+    "En chasse, le déploiement présente uniquement la parade existante (visée + mêlée au sol). Le coût, la fenêtre, la recharge et la résolution de dégâts restent ceux du combat existant.",
+    "Le choix documentaire déployé ne donne ni équipement d'inventaire, ni protection permanente, ni surcharge PHG.",
+    "Le membre gauche est nommé Back dans le rig de cette branche. Le miroir du personnage conserve ce membre ; il ne crée pas un deuxième bouclier.",
+    "La manchette remplace visuellement le gantelet/carter du même avant-bras. Les lames réellement équipées restent disponibles hors de la pose de parade."
+  ]
+}

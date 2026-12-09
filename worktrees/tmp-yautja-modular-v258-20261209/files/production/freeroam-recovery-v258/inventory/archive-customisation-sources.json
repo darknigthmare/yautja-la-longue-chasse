@@ -1,0 +1,3568 @@
+{
+  "schema": "yautja.archive-customisation-sources.v258",
+  "scope": "All current customisation archive rows. Available PNGs are verified byte-for-byte; unfetched Git objects are listed explicitly. Exact SHA matches identify duplicate arsenal sources, not automatic attachment or artistic validity.",
+  "verifiedSources": 88,
+  "unmaterializedSources": [],
+  "sourceCount": 88,
+  "groupCount": 26,
+  "withExactArsenalAsset": 49,
+  "withoutExactArsenalAsset": 39,
+  "rows": [
+    {
+      "id": "archive-20261204:jungle-shoulder-right",
+      "label": "Jungle Hunter — épaulière droite",
+      "groupId": "customisation-jungle",
+      "kind": "equipment",
+      "src": "/game/imports/archive-recovery-20261204/customisation-lot05/jungle-shoulder-right.png",
+      "expectedSha256": "d5aa01a1bb90216e4bfd262ad58357267553b0b83f2038c1dc47d025bc42eac0",
+      "expectedWidth": 1536,
+      "expectedHeight": 1024,
+      "available": true,
+      "bytes": 1756879,
+      "sha256": "d5aa01a1bb90216e4bfd262ad58357267553b0b83f2038c1dc47d025bc42eac0",
+      "width": 1536,
+      "height": 1024,
+      "readFrom": "git-HEAD",
+      "sourceArchive": "YAUTJA_CUSTOMISATION_LOT07_20261204.zip",
+      "sourcePath": "sprites/jungle-shoulder-right.png",
+      "producerStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "rigReadyInArchive": false,
+      "humanArtValidated": false,
+      "sourceNote": "Essai à reprendre : silhouette approchante, contour trop ovale et attaches non documentées. Ajustement au rig non validé.",
+      "exactArsenalAssets": []
+    },
+    {
+      "id": "archive-20261204:feral-shield-deployed",
+      "label": "Feral — bouclier déployé",
+      "groupId": "customisation-feral",
+      "kind": "equipment",
+      "src": "/game/imports/archive-recovery-20261204/customisation-lot05/feral-shield-deployed.png",
+      "expectedSha256": "bfe9ff5169b94405e2ed19a9c5bf68fe20cfda159028ca8183bc8defa0b81dd8",
+      "expectedWidth": 1254,
+      "expectedHeight": 1254,
+      "available": true,
+      "bytes": 2548757,
+      "sha256": "bfe9ff5169b94405e2ed19a9c5bf68fe20cfda159028ca8183bc8defa0b81dd8",
+      "width": 1254,
+      "height": 1254,
+      "readFrom": "git-HEAD",
+      "sourceArchive": "YAUTJA_CUSTOMISATION_LOT07_20261204.zip",
+      "sourcePath": "sprites/feral-shield-deployed.png",
+      "producerStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "rigReadyInArchive": false,
+      "humanArtValidated": false,
+      "sourceNote": "Référence reconnaissable : construction radiale, bord cuivré, moyeu et barre vers la gauche concordants. Gravures et mécanisme central interprétés ; 1:1 non établi. Ajustement au rig non validé.",
+      "exactArsenalAssets": [
+        {
+          "id": "feral-shield-deployed",
+          "src": "/assets/produced-arsenal/feral-shield-deployed.png",
+          "referenceIds": [
+            "v184-feral-bouclier-feral-bouclier-deploye"
+          ],
+          "models": [],
+          "workshopReferences": [
+            {
+              "id": "v184-feral-bouclier-feral-bouclier-deploye",
+              "label": "Feral — bouclier déployé",
+              "unlinked": false,
+              "exactArsenalChoices": []
+            }
+          ]
+        },
+        {
+          "id": "feral-wrist-shield",
+          "src": "/assets/produced-arsenal/feral-wrist-shield.png",
+          "referenceIds": [
+            "feral-wrist-shield-reference"
+          ],
+          "models": [
+            {
+              "entryId": "feral-wrist-shield",
+              "role": "main",
+              "state": "default",
+              "binding": {
+                "kind": "weapon",
+                "id": "wrist-shield"
+              }
+            }
+          ],
+          "workshopReferences": []
+        }
+      ]
+    },
+    {
+      "id": "archive-20261204:feral-shield-cuff-folded",
+      "label": "Feral — brassard de bouclier replié",
+      "groupId": "customisation-feral",
+      "kind": "equipment",
+      "src": "/game/imports/archive-recovery-20261204/customisation-lot05/feral-shield-cuff-folded.png",
+      "expectedSha256": "57b2699b70977755197d90132662793af474d56238563d9d256ba667045e61b3",
+      "expectedWidth": 1199,
+      "expectedHeight": 1312,
+      "available": true,
+      "bytes": 1324352,
+      "sha256": "57b2699b70977755197d90132662793af474d56238563d9d256ba667045e61b3",
+      "width": 1199,
+      "height": 1312,
+      "readFrom": "git-HEAD",
+      "sourceArchive": "YAUTJA_CUSTOMISATION_LOT07_20261204.zip",
+      "sourcePath": "sprites/feral-shield-cuff-folded.png",
+      "producerStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "rigReadyInArchive": false,
+      "humanArtValidated": false,
+      "sourceNote": "Référence reconnaissable mais à corriger : profondeur intérieure reconstruite, plaques ivoire épaissies et détails centraux modifiés. Ajustement au rig non validé.",
+      "exactArsenalAssets": [
+        {
+          "id": "feral-shield-cuff-folded",
+          "src": "/assets/produced-arsenal/feral-shield-cuff-folded.png",
+          "referenceIds": [
+            "v184-feral-bouclier-feral-bouclier-replie"
+          ],
+          "models": [],
+          "workshopReferences": [
+            {
+              "id": "v184-feral-bouclier-feral-bouclier-replie",
+              "label": "Feral — bouclier replié",
+              "unlinked": false,
+              "exactArsenalChoices": []
+            }
+          ]
+        },
+        {
+          "id": "feral-wrist-shield-folded",
+          "src": "/assets/produced-arsenal/feral-wrist-shield-folded.png",
+          "referenceIds": [
+            "feral-wrist-shield-reference"
+          ],
+          "models": [
+            {
+              "entryId": "feral-wrist-shield",
+              "role": "main",
+              "state": "folded",
+              "binding": {
+                "kind": "weapon",
+                "id": "wrist-shield"
+              }
+            }
+          ],
+          "workshopReferences": []
+        }
+      ]
+    },
+    {
+      "id": "archive-20261204:feral-waist-front-plates",
+      "label": "Feral — plaques frontales de ceinture",
+      "groupId": "customisation-feral",
+      "kind": "equipment",
+      "src": "/game/imports/archive-recovery-20261204/customisation-lot05/feral-waist-front-plates.png",
+      "expectedSha256": "3f4e8d53a95b0f79696cab372c48bad0b0d97e3682402437c50d37a1d73c2378",
+      "expectedWidth": 1199,
+      "expectedHeight": 1312,
+      "available": true,
+      "bytes": 1608087,
+      "sha256": "3f4e8d53a95b0f79696cab372c48bad0b0d97e3682402437c50d37a1d73c2378",
+      "width": 1199,
+      "height": 1312,
+      "readFrom": "git-HEAD",
+      "sourceArchive": "YAUTJA_CUSTOMISATION_LOT07_20261204.zip",
+      "sourcePath": "sprites/feral-waist-front-plates.png",
+      "producerStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "rigReadyInArchive": false,
+      "humanArtValidated": false,
+      "sourceNote": "Construction lamelles/cuir reconnaissable mais à corriger : répétitions trop régulières, trous plus symétriques et bande supérieure réinterprétée. Ajustement au rig non validé.",
+      "exactArsenalAssets": []
+    },
+    {
+      "id": "archive-20261204:jungle-thigh-plate-right-r2",
+      "label": "Jungle Hunter — cuissard droit, reprise 2",
+      "groupId": "customisation-jungle",
+      "kind": "equipment",
+      "src": "/game/imports/archive-recovery-20261204/customisation-lot05/jungle-thigh-plate-right-r2.png",
+      "expectedSha256": "bb679855144cea5521ef9befa7cbc8649acb4d7293ce0ec62795a96b0f16ab14",
+      "expectedWidth": 1024,
+      "expectedHeight": 1536,
+      "available": true,
+      "bytes": 2517707,
+      "sha256": "bb679855144cea5521ef9befa7cbc8649acb4d7293ce0ec62795a96b0f16ab14",
+      "width": 1024,
+      "height": 1536,
+      "readFrom": "git-HEAD",
+      "sourceArchive": "YAUTJA_CUSTOMISATION_LOT07_20261204.zip",
+      "sourcePath": "sprites/jungle-thigh-plate-right-r2.png",
+      "producerStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "rigReadyInArchive": false,
+      "humanArtValidated": false,
+      "sourceNote": "Reprise préférée : silhouette large, chevrons et motif ovale retrouvés. Reliefs encore épaissis et régularisés ; proportions non vérifiées sur gabarit. Ajustement au rig non validé.",
+      "exactArsenalAssets": []
+    },
+    {
+      "id": "archive-20261204:jungle-wrist-computer-closed-r2",
+      "label": "Jungle Hunter — ordinateur de poignet, reprise 2",
+      "groupId": "customisation-jungle",
+      "kind": "equipment",
+      "src": "/game/imports/archive-recovery-20261204/customisation-lot05/jungle-wrist-computer-closed-r2.png",
+      "expectedSha256": "3a0e9de4ff9627cef538b4a907225657f10fea0e36fe365900451704d8ad5804",
+      "expectedWidth": 1024,
+      "expectedHeight": 1536,
+      "available": true,
+      "bytes": 2421596,
+      "sha256": "3a0e9de4ff9627cef538b4a907225657f10fea0e36fe365900451704d8ad5804",
+      "width": 1024,
+      "height": 1536,
+      "readFrom": "git-HEAD",
+      "sourceArchive": "YAUTJA_CUSTOMISATION_LOT07_20261204.zip",
+      "sourcePath": "sprites/jungle-wrist-computer-closed-r2.png",
+      "producerStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "rigReadyInArchive": false,
+      "humanArtValidated": false,
+      "sourceNote": "Reprise préférée : boîtier rectangulaire à rails cohérent. Panneau central, manchette et petites fixations encore interprétés. Ajustement au rig non validé.",
+      "exactArsenalAssets": [
+        {
+          "id": "jungle-wrist-computer-closed-r2",
+          "src": "/assets/produced-arsenal/jungle-wrist-computer-closed-r2.png",
+          "referenceIds": [
+            "gauntlet-necajungle-jungle-hunter-gauntlet-ouvrant"
+          ],
+          "models": [],
+          "workshopReferences": [
+            {
+              "id": "gauntlet-necajungle-jungle-hunter-gauntlet-ouvrant",
+              "label": "Jungle Hunter — gauntlet ouvrant",
+              "unlinked": false,
+              "exactArsenalChoices": []
+            }
+          ]
+        },
+        {
+          "id": "jungle-wrist-gauntlet",
+          "src": "/assets/produced-arsenal/jungle-wrist-gauntlet.png",
+          "referenceIds": [
+            "jungle-wrist-gauntlet-reference"
+          ],
+          "models": [
+            {
+              "entryId": "jungle-wrist-gauntlet",
+              "role": "main",
+              "state": "default",
+              "binding": {
+                "kind": "weapon",
+                "id": "wrist-gauntlet"
+              }
+            }
+          ],
+          "workshopReferences": []
+        }
+      ]
+    },
+    {
+      "id": "archive-20261204:jungle-shin-guard-right-r2",
+      "label": "Jungle Hunter — jambière droite, reprise 2",
+      "groupId": "customisation-jungle",
+      "kind": "equipment",
+      "src": "/game/imports/archive-recovery-20261204/customisation-lot05/jungle-shin-guard-right-r2.png",
+      "expectedSha256": "306c64e6e02d9d41377792817fd3ad1ef97d3d44e5e4fb5e3f603710b5190428",
+      "expectedWidth": 1024,
+      "expectedHeight": 1536,
+      "available": true,
+      "bytes": 2085837,
+      "sha256": "306c64e6e02d9d41377792817fd3ad1ef97d3d44e5e4fb5e3f603710b5190428",
+      "width": 1024,
+      "height": 1536,
+      "readFrom": "git-HEAD",
+      "sourceArchive": "YAUTJA_CUSTOMISATION_LOT07_20261204.zip",
+      "sourcePath": "sprites/jungle-shin-guard-right-r2.png",
+      "producerStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "rigReadyInArchive": false,
+      "humanArtValidated": false,
+      "sourceNote": "Reprise préférée : surfaces simplifiées et bande basse rétablies. Motif supérieur trop développé et proportions non vérifiées sur gabarit. Ajustement au rig non validé.",
+      "exactArsenalAssets": []
+    },
+    {
+      "id": "archive-20261204:jungle-shoulder-left-r2",
+      "label": "Jungle Hunter — épaulière gauche, reprise 2",
+      "groupId": "customisation-jungle",
+      "kind": "equipment",
+      "src": "/game/imports/archive-recovery-20261204/customisation-lot05/jungle-shoulder-left-r2.png",
+      "expectedSha256": "5ee47eb9598bf4c6d0899722fc6b86afa2c16f111b5d9b5a12878f80b1b28c9e",
+      "expectedWidth": 1536,
+      "expectedHeight": 1024,
+      "available": true,
+      "bytes": 2512317,
+      "sha256": "5ee47eb9598bf4c6d0899722fc6b86afa2c16f111b5d9b5a12878f80b1b28c9e",
+      "width": 1536,
+      "height": 1024,
+      "readFrom": "git-HEAD",
+      "sourceArchive": "YAUTJA_CUSTOMISATION_LOT07_20261204.zip",
+      "sourcePath": "sprites/jungle-shoulder-left-r2.png",
+      "producerStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "rigReadyInArchive": false,
+      "humanArtValidated": false,
+      "sourceNote": "Reprise préférée : construction en éventail retrouvée. Côtes épaissies, espacements régularisés et grosses vis à fente encore différents de la référence. Ajustement au rig non validé.",
+      "exactArsenalAssets": []
+    },
+    {
+      "id": "archive-20261204:jungle-shin-guard-left",
+      "label": "Jungle Hunter — jambière gauche",
+      "groupId": "customisation-jungle",
+      "kind": "equipment",
+      "src": "/game/imports/archive-recovery-20261204/customisation-lot05/jungle-shin-guard-left.png",
+      "expectedSha256": "50ad76bf68ef91918eb4d458d90e5633ff0823b3db2a17681ea882b8f1fd7729",
+      "expectedWidth": 1024,
+      "expectedHeight": 1536,
+      "available": true,
+      "bytes": 2350061,
+      "sha256": "50ad76bf68ef91918eb4d458d90e5633ff0823b3db2a17681ea882b8f1fd7729",
+      "width": 1024,
+      "height": 1536,
+      "readFrom": "git-HEAD",
+      "sourceArchive": "YAUTJA_CUSTOMISATION_LOT07_20261204.zip",
+      "sourcePath": "sprites/jungle-shin-guard-left.png",
+      "producerStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "rigReadyInArchive": false,
+      "humanArtValidated": false,
+      "sourceNote": "La coque effilée, la zone supérieure trapézoïdale, le panneau rectangulaire et la séparation basse distinguent correctement la jambière gauche. Le mécanisme supérieur est simplifié et épaissi, les proportions des panneaux et les perforations basses sont régularisées par rapport aux photos. Alignement au genou et à la cheville non vérifié ; fidélité 1:1 non établie. Ajustement au rig non validé.",
+      "exactArsenalAssets": []
+    },
+    {
+      "id": "archive-20261204:jungle-knee-guard-right",
+      "label": "Jungle Hunter — genouillère droite",
+      "groupId": "customisation-jungle",
+      "kind": "equipment",
+      "src": "/game/imports/archive-recovery-20261204/customisation-lot05/jungle-knee-guard-right.png",
+      "expectedSha256": "545bc54300416b211cda128a5c216f512652e9fbb235ac17db37c4bbd6e5fff1",
+      "expectedWidth": 1312,
+      "expectedHeight": 1199,
+      "available": true,
+      "bytes": 1693284,
+      "sha256": "545bc54300416b211cda128a5c216f512652e9fbb235ac17db37c4bbd6e5fff1",
+      "width": 1312,
+      "height": 1199,
+      "readFrom": "working-tree",
+      "sourceArchive": "YAUTJA_CUSTOMISATION_LOT07_20261204.zip",
+      "sourcePath": "sprites/jungle-knee-guard-right.png",
+      "producerStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "rigReadyInArchive": false,
+      "humanArtValidated": false,
+      "sourceNote": "La petite coque arrondie à pointe basse et l'arête courbe diagonale sont cohérentes avec la genouillère droite visible. Le volume est plus régulier et bombé, les entailles de bord et l'usure sont interprétées ; orientation et échelle sur le genou restent à vérifier. Bonne version de travail, sans validation artistique humaine ni fidélité 1:1 établie. Ajustement au rig non validé.",
+      "exactArsenalAssets": []
+    },
+    {
+      "id": "archive-20261204:city-smart-disc-front",
+      "label": "City Hunter — Smart Disc, face",
+      "groupId": "customisation-city",
+      "kind": "equipment",
+      "src": "/game/imports/archive-recovery-20261204/customisation-lot05/city-smart-disc-front.png",
+      "expectedSha256": "7da340b74e3637de2dfbad2c7778cb6e3439a69cc458ec58a970d7f49a45da07",
+      "expectedWidth": 1536,
+      "expectedHeight": 1024,
+      "available": true,
+      "bytes": 2375238,
+      "sha256": "7da340b74e3637de2dfbad2c7778cb6e3439a69cc458ec58a970d7f49a45da07",
+      "width": 1536,
+      "height": 1024,
+      "readFrom": "git-HEAD",
+      "sourceArchive": "YAUTJA_CUSTOMISATION_LOT07_20261204.zip",
+      "sourcePath": "sprites/city-smart-disc-front.png",
+      "producerStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "rigReadyInArchive": false,
+      "humanArtValidated": false,
+      "sourceNote": "La topologie asymétrique principale est reprise : moitié gauche largement pleine, grandes ouvertures en haut et en bas, petites ouvertures décalées et ouverture droite à deux lobes reliés. Les centres des six ouvertures contrôlées ont un alpha égal à zéro ; leur couleur brune dans l'aperçu ne constitue donc pas une surface opaque. Les bourrelets et nervures sont épaissis, le moyeu est réinterprété en mécanisme à rayons et les proportions fines des ouvertures restent à comparer. Fidélité 1:1 non établie. Ajustement au rig non validé.",
+      "exactArsenalAssets": [
+        {
+          "id": "city-smart-disc-front",
+          "src": "/assets/produced-arsenal/city-smart-disc-front.png",
+          "referenceIds": [
+            "v183-city-dos-city-hunter-smart-disc-a-accrocher"
+          ],
+          "models": [
+            {
+              "entryId": "city-smart-disc",
+              "role": "main",
+              "state": "default",
+              "binding": {
+                "kind": "weapon",
+                "id": "smart-disc"
+              }
+            }
+          ],
+          "workshopReferences": [
+            {
+              "id": "v183-city-dos-city-hunter-smart-disc-a-accrocher",
+              "label": "City Hunter — Smart Disc (accessoire NECA)",
+              "unlinked": false,
+              "exactArsenalChoices": [
+                "city-smart-disc"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-20261204:city-combistick-extended",
+      "label": "City Hunter — combistick déployé",
+      "groupId": "customisation-city",
+      "kind": "equipment",
+      "src": "/game/imports/archive-recovery-20261204/customisation-lot05/city-combistick-extended.png",
+      "expectedSha256": "b52aec3d88abcfeab16b6719f7d914d562302bcc1dfd1f65628bc2f9e798d437",
+      "expectedWidth": 2172,
+      "expectedHeight": 724,
+      "available": true,
+      "bytes": 322563,
+      "sha256": "b52aec3d88abcfeab16b6719f7d914d562302bcc1dfd1f65628bc2f9e798d437",
+      "width": 2172,
+      "height": 724,
+      "readFrom": "git-HEAD",
+      "sourceArchive": "YAUTJA_CUSTOMISATION_LOT07_20261204.zip",
+      "sourcePath": "sprites/city-combistick-extended.png",
+      "producerStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "rigReadyInArchive": false,
+      "humanArtValidated": false,
+      "sourceNote": "L'état déployé est identifiable : lance longue et droite à deux extrémités, longues sections cannelées, colliers dorés et poignée centrale argentée entre deux boîtiers cuivrés. Les deux pointes sont entièrement visibles. La distribution des longueurs entre tiges terminales, sections cannelées et colliers ainsi que les gravures centrales restent interprétées ; aucune échelle physique commune n'est vérifiée. Cette vue ne clôt pas la référence ni les animations de déploiement. Ajustement au rig non validé.",
+      "exactArsenalAssets": [
+        {
+          "id": "city-combistick-extended",
+          "src": "/assets/produced-arsenal/city-combistick-extended.png",
+          "referenceIds": [
+            "v183-city-arme-city-hunter-lance-deployee"
+          ],
+          "models": [
+            {
+              "entryId": "city-combistick",
+              "role": "main",
+              "state": "extended",
+              "binding": {
+                "kind": "weapon",
+                "id": "combistick"
+              }
+            }
+          ],
+          "workshopReferences": [
+            {
+              "id": "v183-city-arme-city-hunter-lance-deployee",
+              "label": "City Hunter — lance déployée",
+              "unlinked": false,
+              "exactArsenalChoices": [
+                "city-combistick"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-20261204:city-combistick-collapsed",
+      "label": "City Hunter — combistick replié",
+      "groupId": "customisation-city",
+      "kind": "equipment",
+      "src": "/game/imports/archive-recovery-20261204/customisation-lot05/city-combistick-collapsed.png",
+      "expectedSha256": "c9f35551832fcbf1ce96a7b276c3df748955a3a0b1e60c3f77e1f93097eac8ec",
+      "expectedWidth": 2172,
+      "expectedHeight": 724,
+      "available": true,
+      "bytes": 1105548,
+      "sha256": "c9f35551832fcbf1ce96a7b276c3df748955a3a0b1e60c3f77e1f93097eac8ec",
+      "width": 2172,
+      "height": 724,
+      "readFrom": "git-HEAD",
+      "sourceArchive": "YAUTJA_CUSTOMISATION_LOT07_20261204.zip",
+      "sourcePath": "sprites/city-combistick-collapsed.png",
+      "producerStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "rigReadyInArchive": false,
+      "humanArtValidated": false,
+      "sourceNote": "L'état replié est bien distinct : boîtiers compacts épais, pointes facettées courtes et bande centrale argentée granuleuse. La construction générale et les proportions compactes concordent avec l'accessoire court de la planche NECA. Les circuits gravés, petits reliefs et volumes de colliers sont réinterprétés ; la correspondance mécanique avec l'image déployée et l'échelle commune restent à régler. Fidélité 1:1 non établie. Ajustement au rig non validé.",
+      "exactArsenalAssets": [
+        {
+          "id": "city-combistick-collapsed",
+          "src": "/assets/produced-arsenal/city-combistick-collapsed.png",
+          "referenceIds": [
+            "v183-city-arme-secondaire-city-hunter-lance-repliee"
+          ],
+          "models": [
+            {
+              "entryId": "city-combistick",
+              "role": "main",
+              "state": "folded",
+              "binding": {
+                "kind": "weapon",
+                "id": "combistick"
+              }
+            }
+          ],
+          "workshopReferences": [
+            {
+              "id": "v183-city-arme-secondaire-city-hunter-lance-repliee",
+              "label": "City Hunter — lance repliée",
+              "unlinked": false,
+              "exactArsenalChoices": [
+                "city-combistick"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-20261204:classic-balanced-city-reference-body",
+      "label": "Classique équilibré — étude de corps équipée City Hunter",
+      "groupId": "customisation-classic",
+      "kind": "reference",
+      "src": "/game/imports/archive-recovery-20261204/customisation-lot05/classic-balanced-city-reference-body.png",
+      "expectedSha256": "313b2dcb7351ac37c991a37f57f9e8abb10a75280bc4d033838b9bf3f5177c20",
+      "expectedWidth": 1024,
+      "expectedHeight": 1536,
+      "available": true,
+      "bytes": 2100673,
+      "sha256": "313b2dcb7351ac37c991a37f57f9e8abb10a75280bc4d033838b9bf3f5177c20",
+      "width": 1024,
+      "height": 1536,
+      "readFrom": "git-HEAD",
+      "sourceArchive": "YAUTJA_CUSTOMISATION_LOT07_20261204.zip",
+      "sourcePath": "sprites/classic-balanced-city-reference-body.png",
+      "producerStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "rigReadyInArchive": false,
+      "humanArtValidated": false,
+      "sourceNote": "Corps équipé complet livré de la tête aux pieds : biomask cuivré, prédlocks annelées, filet, armure asymétrique, brassards, plaques de jambes et pieds griffus reprennent clairement City Hunter. La lance est retirée et la pose est ajustée avec les bras abaissés et des appuis plus rapprochés. Plusieurs attaches de ceinture, reliefs et détails des mains sont reconstruits. Il s'agit d'une étude d'apparence équipée, pas d'un gabarit nu ni d'une validation des proportions physiques exactes ; le rattachement classic-balanced reste une correspondance de travail et l'ajustement au rig n'est pas vérifié. Ajustement au rig non validé.",
+      "exactArsenalAssets": []
+    },
+    {
+      "id": "archive-20261204:city-wrist-computer-open",
+      "label": "City Hunter — ordinateur de poignet ouvert",
+      "groupId": "customisation-city",
+      "kind": "equipment",
+      "src": "/game/imports/archive-recovery-20261204/customisation-lot05/city-wrist-computer-open.png",
+      "expectedSha256": "a2ef7dbda5f5214d8c2a5e6dece8e398e79fc77021418bbd0d5bd779e920a679",
+      "expectedWidth": 1199,
+      "expectedHeight": 1312,
+      "available": true,
+      "bytes": 2140063,
+      "sha256": "a2ef7dbda5f5214d8c2a5e6dece8e398e79fc77021418bbd0d5bd779e920a679",
+      "width": 1199,
+      "height": 1312,
+      "readFrom": "git-HEAD",
+      "sourceArchive": "YAUTJA_CUSTOMISATION_LOT07_20261204.zip",
+      "sourcePath": "sprites/city-wrist-computer-open.png",
+      "producerStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "rigReadyInArchive": false,
+      "humanArtValidated": false,
+      "sourceNote": "Le brassard creux, les deux larges bandes transversales et le couvercle rectangulaire ouvert sur une charnière latérale reprennent l'organisation visible sur l'avant-bras gauche City. Il n'y a pas de confusion avec le brassard droit à lames. Le panneau de boutons et de stries, le chemin exact des circuits du couvercle et le volume très régulier de la coque sont réinterprétés à partir de vues partielles ; les photographies ne documentent pas l'intérieur détaché. La vue est exploitable comme étude de l'état ouvert, mais longueur, rotation et raccord avec l'avant-bras restent à régler. Fidélité 1:1 non établie. Ajustement au rig non validé.",
+      "exactArsenalAssets": [
+        {
+          "id": "city-wrist-computer-open",
+          "src": "/assets/produced-arsenal/city-wrist-computer-open.png",
+          "referenceIds": [
+            "v183-city-gauntlet-city-hunter-gauntlet-ouvrant"
+          ],
+          "models": [],
+          "workshopReferences": [
+            {
+              "id": "v183-city-gauntlet-city-hunter-gauntlet-ouvrant",
+              "label": "City Hunter — gauntlet ouvrant",
+              "unlinked": false,
+              "exactArsenalChoices": []
+            }
+          ]
+        },
+        {
+          "id": "city-wrist-gauntlet",
+          "src": "/assets/produced-arsenal/city-wrist-gauntlet.png",
+          "referenceIds": [
+            "city-wrist-gauntlet-reference"
+          ],
+          "models": [
+            {
+              "entryId": "city-wrist-gauntlet",
+              "role": "main",
+              "state": "default",
+              "binding": {
+                "kind": "weapon",
+                "id": "wrist-gauntlet"
+              }
+            }
+          ],
+          "workshopReferences": []
+        }
+      ]
+    },
+    {
+      "id": "archive-20261204:jungle-plasmacaster-barrel",
+      "label": "Jungle Hunter — canon d’épaule, module principal",
+      "groupId": "customisation-jungle",
+      "kind": "equipment",
+      "src": "/game/imports/archive-recovery-20261204/customisation-lot05/jungle-plasmacaster-barrel.png",
+      "expectedSha256": "6880df69857f3b7c663c19160cf2cf464150a2e3c1246295c9dc8b36420577d3",
+      "expectedWidth": 1774,
+      "expectedHeight": 887,
+      "available": true,
+      "bytes": 1650515,
+      "sha256": "6880df69857f3b7c663c19160cf2cf464150a2e3c1246295c9dc8b36420577d3",
+      "width": 1774,
+      "height": 887,
+      "readFrom": "git-HEAD",
+      "sourceArchive": "YAUTJA_CUSTOMISATION_LOT07_20261204.zip",
+      "sourcePath": "sprites/jungle-plasmacaster-barrel.png",
+      "producerStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "rigReadyInArchive": false,
+      "humanArtValidated": false,
+      "sourceNote": "La bouche cylindrique courte orientée à gauche, les tiges longitudinales et le boîtier arrière compact reprennent la construction du canon visible au-dessus de l'épaule gauche sur jungle-neca-14.jpg et dans l'autre orientation sur jungle-neca-18.jpg. La génération reste un module de canon distinct, sans support vertical ni effet de tir. Les ouvertures de bouche, les reliefs et grilles du boîtier arrière et la patine sont amplifiés ou reconstruits au-delà des détails lisibles sur ces photos. Le raccord inférieur au support articulé et l'échelle sur l'épaule restent à contrôler. Ce seul module ne clôt pas la référence comprenant le canon articulé et son effet ; fidélité 1:1 non établie. Ajustement au rig non validé.",
+      "exactArsenalAssets": [
+        {
+          "id": "jungle-plasmacaster-barrel",
+          "src": "/assets/produced-arsenal/jungle-plasmacaster-barrel.png",
+          "referenceIds": [
+            "plasmacaster-necajungle-jungle-hunter-canon-articule-blast"
+          ],
+          "models": [
+            {
+              "entryId": "jungle-plasmacaster",
+              "role": "main",
+              "state": "default",
+              "binding": {
+                "kind": "weapon",
+                "id": "plasma-caster"
+              }
+            }
+          ],
+          "workshopReferences": [
+            {
+              "id": "plasmacaster-necajungle-jungle-hunter-canon-articule-blast",
+              "label": "Jungle Hunter — canon articulé / blast",
+              "unlinked": false,
+              "exactArsenalChoices": [
+                "jungle-plasmacaster"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-20261204:super-balanced-berserker-reference-body",
+      "label": "Super — étude équipée Berserker démasqué",
+      "groupId": "customisation-super",
+      "kind": "reference",
+      "src": "/game/imports/archive-recovery-20261204/customisation-lot05/super-balanced-berserker-reference-body.png",
+      "expectedSha256": "ccf70a94e59f8cd4198b0f24caad153fd146e8116cc81031ea303f8f7760667a",
+      "expectedWidth": 1024,
+      "expectedHeight": 1536,
+      "available": true,
+      "bytes": 2097604,
+      "sha256": "ccf70a94e59f8cd4198b0f24caad153fd146e8116cc81031ea303f8f7760667a",
+      "width": 1024,
+      "height": 1536,
+      "readFrom": "git-HEAD",
+      "sourceArchive": "YAUTJA_CUSTOMISATION_LOT07_20261204.zip",
+      "sourcePath": "sprites/super-balanced-berserker-reference-body.png",
+      "producerStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "rigReadyInArchive": false,
+      "humanArtValidated": false,
+      "sourceNote": "Le personnage de gauche de la photo NECA est reconnaissable : Berserker démasqué, tête et peau grise fortement marquées de noir et de rouge, armure sombre asymétrique, baudrier oblique et canon d'épaule. Le corps est entier, des prédlocks aux pieds, dans une pose frontale avec bras abaissés écartés et jambes ouvertes, proche de la figurine. La tête paraît plus volumineuse et les épaules et le thorax plus développés ; la musculature est accentuée. Les proportions exactes et les petits ornements ne peuvent pas être certifiés depuis la source de groupe de 667 × 500 pixels. Le rattachement super-balanced est une correspondance de travail pour une étude équipée ; le découpage en pièces et l'ajustement au rig restent à faire. Contrôle alpha : les zones brunes échantillonnées autour du corps et entre les jambes ont un alpha égal à zéro, et les points testés dans le corps sont à 252–253 sur 255 ; le grand halo apparent de l'aperçu n'est donc pas un fond brun opaque. De faibles résidus alpha 1–15 débordent toutefois la silhouette principale. Fidélité 1:1 non établie. Ajustement au rig non validé.",
+      "exactArsenalAssets": []
+    },
+    {
+      "id": "archive-20261204:golden-angel-back-scabbard",
+      "label": "Golden Angel — fourreau dorsal",
+      "groupId": "customisation-golden",
+      "kind": "equipment",
+      "src": "/game/imports/archive-recovery-20261204/customisation-lot05/golden-angel-back-scabbard.png",
+      "expectedSha256": "95eef44dfcebcf1baadfa663369ce0c651c65d89fbb7623723a79f03d4d68b4f",
+      "expectedWidth": 1024,
+      "expectedHeight": 1536,
+      "available": true,
+      "bytes": 1958578,
+      "sha256": "95eef44dfcebcf1baadfa663369ce0c651c65d89fbb7623723a79f03d4d68b4f",
+      "width": 1024,
+      "height": 1536,
+      "readFrom": "git-HEAD",
+      "sourceArchive": "YAUTJA_CUSTOMISATION_LOT07_20261204.zip",
+      "sourcePath": "sprites/golden-angel-back-scabbard.png",
+      "producerStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "rigReadyInArchive": false,
+      "humanArtValidated": false,
+      "sourceNote": "La silhouette du fourreau est cohérente avec l’accessoire visible dans la vignette du dos : ouverture rectangulaire sombre, corps ocre allongé, col supérieur brun étagé, bande basse et fond arrondi. Le rendu conserve une vue de trois quarts et sépare correctement le fourreau des prédlocks, du bras et du bloc dorsal à ailettes. Le col et les bandes sont plus réguliers et arrondis ; la profondeur de l’ouverture, les épaisseurs de paroi et l’abondante micro-usure restent des interprétations de la petite référence. Ajustement au rig non validé.",
+      "exactArsenalAssets": [
+        {
+          "id": "golden-angel-back-scabbard",
+          "src": "/assets/produced-arsenal/golden-angel-back-scabbard.png",
+          "referenceIds": [
+            "v182-golden-dos-ornement-golden-angel-fourreau-dorsal"
+          ],
+          "models": [
+            {
+              "entryId": "golden-angel-sword",
+              "role": "sheath",
+              "state": "default",
+              "binding": {
+                "kind": "weapon",
+                "id": "sword"
+              }
+            }
+          ],
+          "workshopReferences": [
+            {
+              "id": "v182-golden-dos-ornement-golden-angel-fourreau-dorsal",
+              "label": "Golden Angel — fourreau dorsal",
+              "unlinked": false,
+              "exactArsenalChoices": [
+                "golden-angel-sword"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-20261204:city-net-launcher-r2",
+      "label": "City Hunter — lance-filet, correction de silhouette",
+      "groupId": "customisation-city",
+      "kind": "equipment",
+      "src": "/game/imports/archive-recovery-20261204/customisation-lot05/city-net-launcher-r2.png",
+      "expectedSha256": "dceffdc7902fa8603afdf9b168dfd9cec89e81789b06ec6823016609cf0e13c8",
+      "expectedWidth": 1961,
+      "expectedHeight": 802,
+      "available": true,
+      "bytes": 1331849,
+      "sha256": "dceffdc7902fa8603afdf9b168dfd9cec89e81789b06ec6823016609cf0e13c8",
+      "width": 1961,
+      "height": 802,
+      "readFrom": "git-HEAD",
+      "sourceArchive": "YAUTJA_CUSTOMISATION_LOT07_20261204.zip",
+      "sourcePath": "sprites/city-net-launcher-r2.png",
+      "producerStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "rigReadyInArchive": false,
+      "humanArtValidated": false,
+      "sourceNote": "Le déplacement demandé est effectif : avec la bouche orientée à droite, l'unique pièce rectangulaire pendante se trouve désormais sous la moitié avant de la coque, environ aux deux tiers de la longueur depuis l'arrière gauche. L'appendice du quart arrière présent dans city-net-launcher a disparu. Ce changement est cohérent avec la pièce visible sous l'arme tenue en main sur lot02_scope_city-12.jpg. Le grand bloc arrière à grille a été aminci et les longues rainures latérales de la première version ont été simplifiées. La coque bombée très régulière, l'épaisseur des nervures, les colliers de l'extension arrière, la bouche et les stries de la pièce pendante restent interprétés ; les proportions et la perspective ne sont pas certifiées. Seule la correction de placement est constatée, sans validation globale 1:1 ni référence déclarée terminée. Ajustement au rig non validé.",
+      "exactArsenalAssets": [
+        {
+          "id": "city-net-launcher-r2",
+          "src": "/assets/produced-arsenal/city-net-launcher-r2.png",
+          "referenceIds": [
+            "v183-city-gadget-city-hunter-lance-filet-amovible"
+          ],
+          "models": [
+            {
+              "entryId": "city-net-launcher",
+              "role": "main",
+              "state": "default",
+              "binding": {
+                "kind": "gear",
+                "id": "netgun"
+              }
+            }
+          ],
+          "workshopReferences": [
+            {
+              "id": "v183-city-gadget-city-hunter-lance-filet-amovible",
+              "label": "City Hunter — lance-filet amovible",
+              "unlinked": false,
+              "exactArsenalChoices": [
+                "city-net-launcher"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-20261204:jungle-plasmacaster-support",
+      "label": "Jungle Hunter — support articulé du canon",
+      "groupId": "customisation-jungle",
+      "kind": "equipment",
+      "src": "/game/imports/archive-recovery-20261204/customisation-lot05/jungle-plasmacaster-support.png",
+      "expectedSha256": "396bc678ca9415a6eeeb67da088d92f6b1e37aa6189f362b36d6f46b281ab275",
+      "expectedWidth": 1312,
+      "expectedHeight": 1199,
+      "available": true,
+      "bytes": 669084,
+      "sha256": "396bc678ca9415a6eeeb67da088d92f6b1e37aa6189f362b36d6f46b281ab275",
+      "width": 1312,
+      "height": 1199,
+      "readFrom": "git-HEAD",
+      "sourceArchive": "YAUTJA_CUSTOMISATION_LOT07_20261204.zip",
+      "sourcePath": "sprites/jungle-plasmacaster-support.png",
+      "producerStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "rigReadyInArchive": false,
+      "humanArtValidated": false,
+      "sourceNote": "Le support reprend l'inclinaison générale et le métal patiné visibles dans les références, mais ses proportions et ses articulations restent interprétées. La fidélité 1:1 et l'ajustement au canon ne sont pas validés. Ajustement au rig non validé.",
+      "exactArsenalAssets": [
+        {
+          "id": "jungle-plasmacaster-support",
+          "src": "/assets/produced-arsenal/jungle-plasmacaster-support.png",
+          "referenceIds": [
+            "plasmacaster-necajungle-jungle-hunter-canon-articule-blast"
+          ],
+          "models": [
+            {
+              "entryId": "jungle-plasmacaster",
+              "role": "support",
+              "state": "default",
+              "binding": {
+                "kind": "weapon",
+                "id": "plasma-caster"
+              }
+            }
+          ],
+          "workshopReferences": [
+            {
+              "id": "plasmacaster-necajungle-jungle-hunter-canon-articule-blast",
+              "label": "Jungle Hunter — canon articulé / blast",
+              "unlinked": false,
+              "exactArsenalChoices": [
+                "jungle-plasmacaster"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "jungle-articulated-arm",
+          "src": "/assets/produced-arsenal/jungle-articulated-arm.png",
+          "referenceIds": [
+            "jungle-articulated-arm-reference"
+          ],
+          "models": [
+            {
+              "entryId": "jungle-articulated-arm",
+              "role": "main",
+              "state": "default",
+              "binding": {
+                "kind": "weapon",
+                "id": "articulated-arm"
+              }
+            }
+          ],
+          "workshopReferences": []
+        }
+      ]
+    },
+    {
+      "id": "archive-20261204:jungle-knee-guard-left",
+      "label": "Jungle Hunter — genouillère gauche",
+      "groupId": "customisation-jungle",
+      "kind": "equipment",
+      "src": "/game/imports/archive-recovery-20261204/customisation-lot05/jungle-knee-guard-left.png",
+      "expectedSha256": "9dc876eeacf9baffb915d6c4af19c338047844890b2c08e1f8ccd576281f83f7",
+      "expectedWidth": 1312,
+      "expectedHeight": 1199,
+      "available": true,
+      "bytes": 1278207,
+      "sha256": "9dc876eeacf9baffb915d6c4af19c338047844890b2c08e1f8ccd576281f83f7",
+      "width": 1312,
+      "height": 1199,
+      "readFrom": "working-tree",
+      "sourceArchive": "YAUTJA_CUSTOMISATION_LOT07_20261204.zip",
+      "sourcePath": "sprites/jungle-knee-guard-left.png",
+      "producerStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "rigReadyInArchive": false,
+      "humanArtValidated": false,
+      "sourceNote": "La genouillère gauche est reconnaissable par sa forme triangulaire arrondie et sa face convexe asymétrique. Le relief diagonal, le bombé et la patine sont accentués ; cette étude reste à contrôler avant validation 1:1. Ajustement au rig non validé.",
+      "exactArsenalAssets": []
+    },
+    {
+      "id": "archive-20261204:city-plasmacaster-blast-effect",
+      "label": "City Hunter — effet de tir du canon",
+      "groupId": "customisation-city",
+      "kind": "equipment",
+      "src": "/game/imports/archive-recovery-20261204/customisation-lot05/city-plasmacaster-blast-effect.png",
+      "expectedSha256": "6d883ed3aa2b532b8a9ef9126c85c0145aaad12f12eb6cbf826578e2f02df958",
+      "expectedWidth": 724,
+      "expectedHeight": 2172,
+      "available": true,
+      "bytes": 993849,
+      "sha256": "6d883ed3aa2b532b8a9ef9126c85c0145aaad12f12eb6cbf826578e2f02df958",
+      "width": 724,
+      "height": 2172,
+      "readFrom": "git-HEAD",
+      "sourceArchive": "YAUTJA_CUSTOMISATION_LOT07_20261204.zip",
+      "sourcePath": "sprites/city-plasmacaster-blast-effect.png",
+      "producerStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "rigReadyInArchive": false,
+      "humanArtValidated": false,
+      "sourceNote": "L'effet reprend de façon reconnaissable l'accessoire physique jaune ambré de la planche City Hunter : pointe arrondie, long fût étroit et pied évasé. Les détails de surface sont reconstruits ; il ne s'agit pas d'une animation ni d'un effet de film validé 1:1. Ajustement au rig non validé.",
+      "exactArsenalAssets": [
+        {
+          "id": "city-plasmacaster-blast-effect",
+          "src": "/assets/produced-arsenal/city-plasmacaster-blast-effect.png",
+          "referenceIds": [
+            "v183-city-plasmacaster-city-hunter-effet-d-explosion-du-canon"
+          ],
+          "models": [],
+          "workshopReferences": [
+            {
+              "id": "v183-city-plasmacaster-city-hunter-effet-d-explosion-du-canon",
+              "label": "City Hunter — effet d'explosion du canon",
+              "unlinked": true,
+              "exactArsenalChoices": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-20261204:jungle-chest-plate-left-r2",
+      "label": "Jungle Hunter — plastron gauche, proportions corrigées",
+      "groupId": "customisation-jungle",
+      "kind": "equipment",
+      "src": "/game/imports/archive-recovery-20261204/customisation-lot05/jungle-chest-plate-left-r2.png",
+      "expectedSha256": "814b921fee5cece0fbb534c635b1854a9921b33e46f10744fbd929bc795b05c0",
+      "expectedWidth": 1312,
+      "expectedHeight": 1199,
+      "available": true,
+      "bytes": 1004625,
+      "sha256": "814b921fee5cece0fbb534c635b1854a9921b33e46f10744fbd929bc795b05c0",
+      "width": 1312,
+      "height": 1199,
+      "readFrom": "git-HEAD",
+      "sourceArchive": "YAUTJA_CUSTOMISATION_LOT07_20261204.zip",
+      "sourcePath": "sprites/jungle-chest-plate-left-r2.png",
+      "producerStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "rigReadyInArchive": false,
+      "humanArtValidated": false,
+      "sourceNote": "Les deux longues pointes supérieures ont été supprimées et les bandes inférieures sont nettement compactées. La reprise corrige donc deux excès visibles de la première version. L'échancrure du bras reste très arrondie et les reliefs de surface demeurent interprétés ; la fidélité 1:1 n'est pas validée. Ajustement au rig non validé.",
+      "exactArsenalAssets": []
+    },
+    {
+      "id": "archive-20261204:jungle-waist-assembly-front-r2",
+      "label": "Jungle Hunter — ceinture et pagne, drapé corrigé",
+      "groupId": "customisation-jungle",
+      "kind": "equipment",
+      "src": "/game/imports/archive-recovery-20261204/customisation-lot05/jungle-waist-assembly-front-r2.png",
+      "expectedSha256": "064cddb74b37e80ace0a3c6f22bd81e2e0ab47cb0d073270f08960dee5d7961c",
+      "expectedWidth": 1536,
+      "expectedHeight": 1024,
+      "available": true,
+      "bytes": 1945455,
+      "sha256": "064cddb74b37e80ace0a3c6f22bd81e2e0ab47cb0d073270f08960dee5d7961c",
+      "width": 1536,
+      "height": 1024,
+      "readFrom": "git-HEAD",
+      "sourceArchive": "YAUTJA_CUSTOMISATION_LOT07_20261204.zip",
+      "sourcePath": "sprites/jungle-waist-assembly-front-r2.png",
+      "producerStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "rigReadyInArchive": false,
+      "humanArtValidated": false,
+      "sourceNote": "L'éventail symétrique de longues lanières pointues a été remplacé par un drapé plus resserré, asymétrique et composé de pans plus larges. Les boucles sont conservées et la plaque centrale est réduite. Les longueurs des pans et la terminaison arrondie de la plaque restent à rapprocher des photos ; la fidélité 1:1 n'est pas validée. Ajustement au rig non validé.",
+      "exactArsenalAssets": []
+    },
+    {
+      "id": "archive-20261204:golden-angel-sword-r2",
+      "label": "Golden Angel — épée, denture et proportions corrigées",
+      "groupId": "customisation-golden",
+      "kind": "equipment",
+      "src": "/game/imports/archive-recovery-20261204/customisation-lot05/golden-angel-sword-r2.png",
+      "expectedSha256": "35c3e806d1bd8b396fca5a08de547ca2e5f4f2aee2b8b7d22a99a8f5f6d81b27",
+      "expectedWidth": 1024,
+      "expectedHeight": 1536,
+      "available": true,
+      "bytes": 1110569,
+      "sha256": "35c3e806d1bd8b396fca5a08de547ca2e5f4f2aee2b8b7d22a99a8f5f6d81b27",
+      "width": 1024,
+      "height": 1536,
+      "readFrom": "git-HEAD",
+      "sourceArchive": "YAUTJA_CUSTOMISATION_LOT07_20261204.zip",
+      "sourcePath": "sprites/golden-angel-sword-r2.png",
+      "producerStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "rigReadyInArchive": false,
+      "humanArtValidated": false,
+      "sourceNote": "La denture est visiblement plus fine, plus serrée et moins profonde ; la section large est raccourcie au bénéfice de la pointe étroite. La garde et le pommeau sont également moins massifs. Ces corrections vont dans le sens de la photographie, sans établir une fidélité 1:1 ni restituer les détails masqués de la poignée. Ajustement au rig non validé.",
+      "exactArsenalAssets": [
+        {
+          "id": "golden-angel-sword-r2",
+          "src": "/assets/produced-arsenal/golden-angel-sword-r2.png",
+          "referenceIds": [
+            "v182-golden-arme-golden-angel-epee"
+          ],
+          "models": [
+            {
+              "entryId": "golden-angel-sword",
+              "role": "main",
+              "state": "default",
+              "binding": {
+                "kind": "weapon",
+                "id": "sword"
+              }
+            }
+          ],
+          "workshopReferences": [
+            {
+              "id": "v182-golden-arme-golden-angel-epee",
+              "label": "Golden Angel — épée",
+              "unlinked": false,
+              "exactArsenalChoices": [
+                "golden-angel-sword"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-20261204:golden-angel-trophy-necklace-r2",
+      "label": "Golden Angel — collier, parcours frontal repris",
+      "groupId": "customisation-golden",
+      "kind": "equipment",
+      "src": "/game/imports/archive-recovery-20261204/customisation-lot05/golden-angel-trophy-necklace-r2.png",
+      "expectedSha256": "1de6ea4890be7e36c2085153b95e5241b901b0b3e2ffe8b68b78ba49778acc96",
+      "expectedWidth": 1025,
+      "expectedHeight": 1535,
+      "available": true,
+      "bytes": 675695,
+      "sha256": "1de6ea4890be7e36c2085153b95e5241b901b0b3e2ffe8b68b78ba49778acc96",
+      "width": 1025,
+      "height": 1535,
+      "readFrom": "git-HEAD",
+      "sourceArchive": "YAUTJA_CUSTOMISATION_LOT07_20261204.zip",
+      "sourcePath": "sprites/golden-angel-trophy-necklace-r2.png",
+      "producerStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "rigReadyInArchive": false,
+      "humanArtValidated": false,
+      "sourceNote": "Les grands cordons croisés et les boucles vides supplémentaires ont été retirés. Le parcours se lit maintenant comme un U frontal avec une chute à gauche, plus proche des photos. Plusieurs crânes et os conservent toutefois les formes très sculptées du premier essai ; leur identité, leur orientation et leur placement exact restent à reprendre avant toute validation 1:1. Ajustement au rig non validé.",
+      "exactArsenalAssets": []
+    },
+    {
+      "id": "archive-20261204:alpha-hunting-staff",
+      "label": "Alpha — staff de chasse",
+      "groupId": "customisation-alpha",
+      "kind": "equipment",
+      "src": "/game/imports/archive-recovery-20261204/customisation-lot05/alpha-hunting-staff.png",
+      "expectedSha256": "bd47733d8b36585f5077aca3f437bac09af5036f8daabcb85cd2080dedae5309",
+      "expectedWidth": 1122,
+      "expectedHeight": 1402,
+      "available": true,
+      "bytes": 347189,
+      "sha256": "bd47733d8b36585f5077aca3f437bac09af5036f8daabcb85cd2080dedae5309",
+      "width": 1122,
+      "height": 1402,
+      "readFrom": "git-HEAD",
+      "sourceArchive": "YAUTJA_CUSTOMISATION_LOT07_20261204.zip",
+      "sourcePath": "sprites/alpha-hunting-staff.png",
+      "producerStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "rigReadyInArchive": false,
+      "humanArtValidated": false,
+      "sourceNote": "Silhouette et organisation du staff bien rapprochées : deux pointes inégales, mâchoire dentée, ligatures, hampe osseuse irrégulière et griffe terminale sombre. Les dents, petits reliefs et croisements des liens restent réinterprétés ; fidélité 1:1 non certifiée. Ajustement au rig non validé.",
+      "exactArsenalAssets": [
+        {
+          "id": "alpha-hunting-staff",
+          "src": "/assets/produced-arsenal/alpha-hunting-staff.png",
+          "referenceIds": [
+            "v185-alpha-neca-founder-arme-alpha-staff-de-chasse"
+          ],
+          "models": [
+            {
+              "entryId": "alpha-hunting-staff",
+              "role": "main",
+              "state": "default",
+              "binding": {
+                "kind": "weapon",
+                "id": "polearm"
+              }
+            }
+          ],
+          "workshopReferences": [
+            {
+              "id": "v185-alpha-neca-founder-arme-alpha-staff-de-chasse",
+              "label": "Alpha — staff de chasse",
+              "unlinked": false,
+              "exactArsenalChoices": [
+                "alpha-hunting-staff"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-20261204:alpha-bone-shuriken",
+      "label": "Alpha — shuriken osseux à cinq branches",
+      "groupId": "customisation-alpha",
+      "kind": "equipment",
+      "src": "/game/imports/archive-recovery-20261204/customisation-lot05/alpha-bone-shuriken.png",
+      "expectedSha256": "076b47a8ce61e985aabaafe8470daad40d653a8db30adf285cb8226a6083ae41",
+      "expectedWidth": 1312,
+      "expectedHeight": 1199,
+      "available": true,
+      "bytes": 555804,
+      "sha256": "076b47a8ce61e985aabaafe8470daad40d653a8db30adf285cb8226a6083ae41",
+      "width": 1312,
+      "height": 1199,
+      "readFrom": "git-HEAD",
+      "sourceArchive": "YAUTJA_CUSTOMISATION_LOT07_20261204.zip",
+      "sourcePath": "sprites/alpha-bone-shuriken.png",
+      "producerStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "rigReadyInArchive": false,
+      "humanArtValidated": false,
+      "sourceNote": "Les cinq branches, leurs directions courbes et leurs longueurs inégales sont présentes ; aucune sixième branche ni bague ajoutée. Les reliefs centraux et la finition des extrémités sont interprétés. Fidélité 1:1 non certifiée. Ajustement au rig non validé.",
+      "exactArsenalAssets": [
+        {
+          "id": "alpha-bone-shuriken",
+          "src": "/assets/produced-arsenal/alpha-bone-shuriken.png",
+          "referenceIds": [
+            "v185-alpha-neca-founder-arme-secondaire-alpha-shuriken-osseux"
+          ],
+          "models": [
+            {
+              "entryId": "alpha-bone-shuriken",
+              "role": "main",
+              "state": "default",
+              "binding": {
+                "kind": "weapon",
+                "id": "shuriken"
+              }
+            }
+          ],
+          "workshopReferences": [
+            {
+              "id": "v185-alpha-neca-founder-arme-secondaire-alpha-shuriken-osseux",
+              "label": "Alpha — shuriken osseux",
+              "unlinked": false,
+              "exactArsenalChoices": [
+                "alpha-bone-shuriken"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-20261204:alpha-wrist-blade-short",
+      "label": "Alpha — lame de poignet courte",
+      "groupId": "customisation-alpha",
+      "kind": "equipment",
+      "src": "/game/imports/archive-recovery-20261204/customisation-lot05/alpha-wrist-blade-short.png",
+      "expectedSha256": "a99af576bd5a21d893fcfcc5410cce9878d138c883a037088f45e88151bc88e5",
+      "expectedWidth": 1024,
+      "expectedHeight": 1536,
+      "available": true,
+      "bytes": 1083881,
+      "sha256": "a99af576bd5a21d893fcfcc5410cce9878d138c883a037088f45e88151bc88e5",
+      "width": 1024,
+      "height": 1536,
+      "readFrom": "git-HEAD",
+      "sourceArchive": "YAUTJA_CUSTOMISATION_LOT07_20261204.zip",
+      "sourcePath": "sprites/alpha-wrist-blade-short.png",
+      "producerStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "rigReadyInArchive": false,
+      "humanArtValidated": false,
+      "sourceNote": "La lame est identifiable comme la petite lame sombre située à droite sur la planche Alpha : pointe effilée, contour courbe, éperon latéral, base rougeâtre et ergot d'insertion sont présents. La texture est accentuée et la distinction de longueur avec l'autre lame reste à vérifier à échelle commune ; aucune fidélité 1:1 n'est certifiée. Ajustement au rig non validé.",
+      "exactArsenalAssets": [
+        {
+          "id": "alpha-wrist-blade-short",
+          "src": "/assets/produced-arsenal/alpha-wrist-blade-short.png",
+          "referenceIds": [
+            "v185-alpha-neca-founder-lames-poignet-alpha-lames-de-poignet-en-os"
+          ],
+          "models": [
+            {
+              "entryId": "alpha-wrist-blades",
+              "role": "paired",
+              "state": "default",
+              "binding": {
+                "kind": "weapon",
+                "id": "wristblades"
+              }
+            }
+          ],
+          "workshopReferences": [
+            {
+              "id": "v185-alpha-neca-founder-lames-poignet-alpha-lames-de-poignet-en-os",
+              "label": "Alpha — lames de poignet en os",
+              "unlinked": false,
+              "exactArsenalChoices": [
+                "alpha-wrist-blades"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-20261204:alpha-organic-chest-armor",
+      "label": "Alpha — plastron organique Amengi, face visible",
+      "groupId": "customisation-alpha",
+      "kind": "equipment",
+      "src": "/game/imports/archive-recovery-20261204/customisation-lot05/alpha-organic-chest-armor.png",
+      "expectedSha256": "9e99e9decbc49116907bb9966210ae66c6754a12466811d16c8fdba44f52f684",
+      "expectedWidth": 1181,
+      "expectedHeight": 1331,
+      "available": true,
+      "bytes": 1640958,
+      "sha256": "9e99e9decbc49116907bb9966210ae66c6754a12466811d16c8fdba44f52f684",
+      "width": 1181,
+      "height": 1331,
+      "readFrom": "git-HEAD",
+      "sourceArchive": "YAUTJA_CUSTOMISATION_LOT07_20261204.zip",
+      "sourcePath": "sprites/alpha-organic-chest-armor.png",
+      "producerStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "rigReadyInArchive": false,
+      "humanArtValidated": false,
+      "sourceNote": "Le sternum segmenté, les arcs organiques brun rouge et l'ornement abdominal ramifié rendent l'identité Amengi reconnaissable. Le rendu reconstruit toutefois un plastron très régulier et complet, avec un col haut et quatre paires de fenêtres ; cette géométrie complète n'est pas attestée par les parties visibles des photos. Les ouvertures sont bien évidées en alpha, avec quelques résidus très faibles dans les échantillons ; aucune fidélité 1:1 n'est validée. Ajustement au rig non validé.",
+      "exactArsenalAssets": []
+    },
+    {
+      "id": "archive-20261204:feral-camo-medical-device",
+      "label": "Feral Camo Reveal — dispositif médical",
+      "groupId": "customisation-feral",
+      "kind": "equipment",
+      "src": "/game/imports/archive-recovery-20261204/customisation-lot05/feral-camo-medical-device.png",
+      "expectedSha256": "b75942cef966d533ff78bf092fc8dfcc35f79646b09bb8a4ef6bf1f8529736dd",
+      "expectedWidth": 1322,
+      "expectedHeight": 1190,
+      "available": true,
+      "bytes": 366505,
+      "sha256": "b75942cef966d533ff78bf092fc8dfcc35f79646b09bb8a4ef6bf1f8529736dd",
+      "width": 1322,
+      "height": 1190,
+      "readFrom": "git-HEAD",
+      "sourceArchive": "YAUTJA_CUSTOMISATION_LOT07_20261204.zip",
+      "sourcePath": "sprites/feral-camo-medical-device.png",
+      "producerStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "rigReadyInArchive": false,
+      "humanArtValidated": false,
+      "sourceNote": "Le dispositif reprend le bon accessoire de la planche Camo : une courte capsule cuivre rouge ceinturée d'argent dans un cadre ajouré, avec prolongement supérieur et entretoise basse. Son identité et son orientation sont cohérentes ; les petites traverses et le détail du cadre restent reconstruits à partir d'une photographie peu lisible, sans validation 1:1. Ajustement au rig non validé.",
+      "exactArsenalAssets": [
+        {
+          "id": "feral-camo-medical-device",
+          "src": "/assets/produced-arsenal/feral-camo-medical-device.png",
+          "referenceIds": [
+            "v185-feral-prey-screen-gadget-feral-camo-reveal-dispositif-medical"
+          ],
+          "models": [],
+          "workshopReferences": [
+            {
+              "id": "v185-feral-prey-screen-gadget-feral-camo-reveal-dispositif-medical",
+              "label": "Feral Camo Reveal — dispositif médical",
+              "unlinked": false,
+              "exactArsenalChoices": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-20261204:feral-combistick-collapsed",
+      "label": "Feral Ultimate — lance repliée",
+      "groupId": "customisation-feral",
+      "kind": "equipment",
+      "src": "/game/imports/archive-recovery-20261204/customisation-lot05/feral-combistick-collapsed.png",
+      "expectedSha256": "ec3bdcca2ba2f3d269fa1ce38c01f8aa8515ef6c66de5eb28c287d5a97433e1f",
+      "expectedWidth": 724,
+      "expectedHeight": 2172,
+      "available": true,
+      "bytes": 860406,
+      "sha256": "ec3bdcca2ba2f3d269fa1ce38c01f8aa8515ef6c66de5eb28c287d5a97433e1f",
+      "width": 724,
+      "height": 2172,
+      "readFrom": "git-HEAD",
+      "sourceArchive": "YAUTJA_CUSTOMISATION_LOT07_20261204.zip",
+      "sourcePath": "sprites/feral-combistick-collapsed.png",
+      "producerStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "rigReadyInArchive": false,
+      "humanArtValidated": false,
+      "sourceNote": "La lance repliée est reconnaissable : pointe argentée asymétrique, manche cuivre à reliefs, bagues et boîtier inférieur sombre à rainures. Le rendu conserve bien l'état court distinct de l'arme à rails voisine. Les proportions détaillées, la gravure et la patine restent à contrôler ; aucune fidélité 1:1 ni compatibilité avec l'état déployé n'est validée. Ajustement au rig non validé.",
+      "exactArsenalAssets": [
+        {
+          "id": "feral-combistick-collapsed",
+          "src": "/assets/produced-arsenal/feral-combistick-collapsed.png",
+          "referenceIds": [
+            "v185-feral-prey-screen-arme-secondaire-feral-neca-lance-repliee"
+          ],
+          "models": [
+            {
+              "entryId": "feral-combistick",
+              "role": "main",
+              "state": "folded",
+              "binding": {
+                "kind": "weapon",
+                "id": "combistick"
+              }
+            }
+          ],
+          "workshopReferences": [
+            {
+              "id": "v185-feral-prey-screen-arme-secondaire-feral-neca-lance-repliee",
+              "label": "Feral NECA — lance repliée",
+              "unlinked": false,
+              "exactArsenalChoices": [
+                "feral-combistick"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-20261204:alpha-hand-open-a",
+      "label": "Alpha — main ouverte A, pose de la référence",
+      "groupId": "customisation-alpha",
+      "kind": "equipment",
+      "src": "/game/imports/archive-recovery-20261204/customisation-lot05/alpha-hand-open-a.png",
+      "expectedSha256": "d496f26fa2e03ea1569ddfbe58d7c36724a0cfa69935955d9ecc3fa1e8b21554",
+      "expectedWidth": 1160,
+      "expectedHeight": 1355,
+      "available": true,
+      "bytes": 824999,
+      "sha256": "d496f26fa2e03ea1569ddfbe58d7c36724a0cfa69935955d9ecc3fa1e8b21554",
+      "width": 1160,
+      "height": 1355,
+      "readFrom": "git-HEAD",
+      "sourceArchive": "YAUTJA_CUSTOMISATION_LOT07_20261204.zip",
+      "sourcePath": "sprites/alpha-hand-open-a.png",
+      "producerStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "rigReadyInArchive": false,
+      "humanArtValidated": false,
+      "sourceNote": "Main A identifiable, avec cinq doigts et cinq griffes, pouce à droite et éventail correspondant à sa propre référence. Le pouce et les doigts sont plus charnus, les petits angles changent et la texture devient fortement granuleuse. Reprise des proportions locales et du décor de peau recommandée ; aucune validation 1:1. Ajustement au rig non validé.",
+      "exactArsenalAssets": []
+    },
+    {
+      "id": "archive-20261204:alpha-hand-open-b",
+      "label": "Alpha — main ouverte B, pose de la référence",
+      "groupId": "customisation-alpha",
+      "kind": "equipment",
+      "src": "/game/imports/archive-recovery-20261204/customisation-lot05/alpha-hand-open-b.png",
+      "expectedSha256": "f40eed1930c7b7b6e50a8688b704c18b09dbaae84911a54d6bd6de3df32fdd00",
+      "expectedWidth": 1278,
+      "expectedHeight": 1230,
+      "available": true,
+      "bytes": 812194,
+      "sha256": "f40eed1930c7b7b6e50a8688b704c18b09dbaae84911a54d6bd6de3df32fdd00",
+      "width": 1278,
+      "height": 1230,
+      "readFrom": "git-HEAD",
+      "sourceArchive": "YAUTJA_CUSTOMISATION_LOT07_20261204.zip",
+      "sourcePath": "sprites/alpha-hand-open-b.png",
+      "producerStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "rigReadyInArchive": false,
+      "humanArtValidated": false,
+      "sourceNote": "Main B identifiable, avec cinq doigts et cinq griffes dans une pose oblique distincte de A. Le pouce, la largeur de la main et les articulations sont arrondis/épaissis, tandis que le motif clair de la source est réinterprété. Reprise locale recommandée ; aucune validation 1:1. Ajustement au rig non validé.",
+      "exactArsenalAssets": []
+    },
+    {
+      "id": "archive-20261204:feral-spear-gun-neca-r2",
+      "label": "Feral Ultimate — lance-projectiles, reprise R2",
+      "groupId": "customisation-feral",
+      "kind": "equipment",
+      "src": "/game/imports/archive-recovery-20261204/customisation-lot05/feral-spear-gun-neca-r2.png",
+      "expectedSha256": "081dec49e38338812c7eb224304f4539f9c23b660b08c2eeba2b086d42012d00",
+      "expectedWidth": 1122,
+      "expectedHeight": 1402,
+      "available": true,
+      "bytes": 346587,
+      "sha256": "081dec49e38338812c7eb224304f4539f9c23b660b08c2eeba2b086d42012d00",
+      "width": 1122,
+      "height": 1402,
+      "readFrom": "git-HEAD",
+      "sourceArchive": "YAUTJA_CUSTOMISATION_LOT07_20261204.zip",
+      "sourcePath": "sprites/feral-spear-gun-neca-r2.png",
+      "producerStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "rigReadyInArchive": false,
+      "humanArtValidated": false,
+      "sourceNote": "R2 retenue comme étude de travail de l’édition Ultimate classique : trois rails et deux guides restitués ; proportions fines non validées. Ajustement au rig non validé.",
+      "exactArsenalAssets": [
+        {
+          "id": "feral-spear-gun-neca-r2",
+          "src": "/assets/produced-arsenal/feral-spear-gun-neca-r2.png",
+          "referenceIds": [
+            "v185-feral-prey-screen-arme-feral-neca-spear-gun-distinct-du-plasmacaster"
+          ],
+          "models": [
+            {
+              "entryId": "feral-spear-gun-neca",
+              "role": "main",
+              "state": "default",
+              "binding": {
+                "kind": "weapon",
+                "id": "spear-gun"
+              }
+            }
+          ],
+          "workshopReferences": [
+            {
+              "id": "v185-feral-prey-screen-arme-feral-neca-spear-gun-distinct-du-plasmacaster",
+              "label": "Feral NECA — spear gun distinct du plasmacaster",
+              "unlinked": false,
+              "exactArsenalChoices": [
+                "feral-spear-gun-neca"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-20261204:alpha-hand-grip-a",
+      "label": "Alpha — main de prise A",
+      "groupId": "customisation-alpha",
+      "kind": "equipment",
+      "src": "/game/imports/archive-recovery-20261204/customisation-lot05/alpha-hand-grip-a.png",
+      "expectedSha256": "50e64016619c7149c9a9abeeba751c83928732bf59ecc559f17ba3381c4be2c1",
+      "expectedWidth": 1312,
+      "expectedHeight": 1199,
+      "available": true,
+      "bytes": 330378,
+      "sha256": "50e64016619c7149c9a9abeeba751c83928732bf59ecc559f17ba3381c4be2c1",
+      "width": 1312,
+      "height": 1199,
+      "readFrom": "git-HEAD",
+      "sourceArchive": "YAUTJA_CUSTOMISATION_LOT07_20261204.zip",
+      "sourcePath": "sprites/alpha-hand-grip-a.png",
+      "producerStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "rigReadyInArchive": false,
+      "humanArtValidated": false,
+      "sourceNote": "La main de prise A conserve ses quatre doigts repliés, son pouce du côté droit de l’image, sa petite ouverture de prise et son connecteur de poignet. La silhouette est cependant plus large et charnue, avec des reliefs de peau amplifiés. Le passage est presque transparent aux points contrôlés, mais son diamètre et la pose de montage ne sont pas validés. Ajustement au rig non validé.",
+      "exactArsenalAssets": []
+    },
+    {
+      "id": "archive-20261204:alpha-hand-grip-b",
+      "label": "Alpha — main de prise B",
+      "groupId": "customisation-alpha",
+      "kind": "equipment",
+      "src": "/game/imports/archive-recovery-20261204/customisation-lot05/alpha-hand-grip-b.png",
+      "expectedSha256": "516853e4a49b270be6421f301eeaf32ed9cffb647d5d05510d73bba589ad273c",
+      "expectedWidth": 1312,
+      "expectedHeight": 1199,
+      "available": true,
+      "bytes": 651090,
+      "sha256": "516853e4a49b270be6421f301eeaf32ed9cffb647d5d05510d73bba589ad273c",
+      "width": 1312,
+      "height": 1199,
+      "readFrom": "git-HEAD",
+      "sourceArchive": "YAUTJA_CUSTOMISATION_LOT07_20261204.zip",
+      "sourcePath": "sprites/alpha-hand-grip-b.png",
+      "producerStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "rigReadyInArchive": false,
+      "humanArtValidated": false,
+      "sourceNote": "La main de prise B conserve sa propre pose, avec le pouce à gauche de l’image, quatre doigts repliés et une cavité de prise sombre. Les doigts et le pouce sont épaissis et le relief de peau est accentué. La cavité montre une paroi opaque ; un passage traversant n’est pas établi par cette image. Proportions, montage et fidélité 1:1 restent à contrôler. Ajustement au rig non validé.",
+      "exactArsenalAssets": []
+    },
+    {
+      "id": "archive-20261204:alpha-hook-r3",
+      "label": "Alpha — hook osseux, reprise R3",
+      "groupId": "customisation-alpha",
+      "kind": "equipment",
+      "src": "/game/imports/archive-recovery-20261204/customisation-lot05/alpha-hook-r3.png",
+      "expectedSha256": "83a159cf3ff14611bdbfb4461b5b380c9e0b9474d10965e0bd90f651f9935249",
+      "expectedWidth": 1024,
+      "expectedHeight": 1536,
+      "available": true,
+      "bytes": 1502779,
+      "sha256": "83a159cf3ff14611bdbfb4461b5b380c9e0b9474d10965e0bd90f651f9935249",
+      "width": 1024,
+      "height": 1536,
+      "readFrom": "git-HEAD",
+      "sourceArchive": "YAUTJA_CUSTOMISATION_LOT07_20261204.zip",
+      "sourcePath": "sprites/alpha-hook-r3.png",
+      "producerStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "rigReadyInArchive": false,
+      "humanArtValidated": false,
+      "sourceNote": "R3 corrige le défaut de largeur de R1 tout en gardant la poignée dans ses proportions antérieures ; elle est préférable à R1 et à la R2 surcorrigée comme étude de travail. Ajustement au rig non validé.",
+      "exactArsenalAssets": [
+        {
+          "id": "alpha-hook-r3",
+          "src": "/assets/produced-arsenal/alpha-hook-r3.png",
+          "referenceIds": [
+            "v185-alpha-neca-founder-gadget-alpha-hook-osseux"
+          ],
+          "models": [
+            {
+              "entryId": "alpha-hook",
+              "role": "main",
+              "state": "default",
+              "binding": {
+                "kind": "weapon",
+                "id": "hook"
+              }
+            }
+          ],
+          "workshopReferences": [
+            {
+              "id": "v185-alpha-neca-founder-gadget-alpha-hook-osseux",
+              "label": "Alpha — hook osseux",
+              "unlinked": false,
+              "exactArsenalChoices": [
+                "alpha-hook"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-20261204:alpha-wrist-blade-long-r3",
+      "label": "Alpha — lame de poignet longue, reprise R3",
+      "groupId": "customisation-alpha",
+      "kind": "equipment",
+      "src": "/game/imports/archive-recovery-20261204/customisation-lot05/alpha-wrist-blade-long-r3.png",
+      "expectedSha256": "d8858eaa9d076f32788c9b6ac7228f0d65a3260df908ed61d120409917bfba0a",
+      "expectedWidth": 816,
+      "expectedHeight": 1926,
+      "available": true,
+      "bytes": 515732,
+      "sha256": "d8858eaa9d076f32788c9b6ac7228f0d65a3260df908ed61d120409917bfba0a",
+      "width": 816,
+      "height": 1926,
+      "readFrom": "git-HEAD",
+      "sourceArchive": "YAUTJA_CUSTOMISATION_LOT07_20261204.zip",
+      "sourcePath": "sprites/alpha-wrist-blade-long-r3.png",
+      "producerStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "rigReadyInArchive": false,
+      "humanArtValidated": false,
+      "sourceNote": "R3 rapproche le rapport de largeur tout en préservant l’orientation utile de l’ergot obtenue en R2 ; meilleur état de travail, sans certification. Ajustement au rig non validé.",
+      "exactArsenalAssets": [
+        {
+          "id": "alpha-wrist-blade-long-r3",
+          "src": "/assets/produced-arsenal/alpha-wrist-blade-long-r3.png",
+          "referenceIds": [
+            "v185-alpha-neca-founder-lames-poignet-alpha-lames-de-poignet-en-os"
+          ],
+          "models": [
+            {
+              "entryId": "alpha-wrist-blades",
+              "role": "main",
+              "state": "default",
+              "binding": {
+                "kind": "weapon",
+                "id": "wristblades"
+              }
+            }
+          ],
+          "workshopReferences": [
+            {
+              "id": "v185-alpha-neca-founder-lames-poignet-alpha-lames-de-poignet-en-os",
+              "label": "Alpha — lames de poignet en os",
+              "unlinked": false,
+              "exactArsenalChoices": [
+                "alpha-wrist-blades"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-20261204:ahab-engineer-gun",
+      "label": "Ahab — Engineer Gun",
+      "groupId": "customisation-ahab",
+      "kind": "equipment",
+      "src": "/game/imports/archive-recovery-20261204/customisation-lot05/ahab-engineer-gun.png",
+      "expectedSha256": "520e92df60f37b95c99c3e83ca6de3b7caf76dcbb99b709c689f456c52fa12c7",
+      "expectedWidth": 887,
+      "expectedHeight": 1774,
+      "available": true,
+      "bytes": 968186,
+      "sha256": "520e92df60f37b95c99c3e83ca6de3b7caf76dcbb99b709c689f456c52fa12c7",
+      "width": 887,
+      "height": 1774,
+      "readFrom": "git-HEAD",
+      "sourceArchive": "YAUTJA_CUSTOMISATION_LOT07_20261204.zip",
+      "sourcePath": "sprites/ahab-engineer-gun.png",
+      "producerStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "rigReadyInArchive": false,
+      "humanArtValidated": false,
+      "sourceNote": "Arme identifiable et silhouette globale très proche de la planche : rapport largeur/hauteur à environ +0,2 %. Les trois grandes ouvertures contrôlées restent transparentes. Les détails biomécaniques sont redessinés et ne permettent pas une validation 1:1. Ajustement au rig non validé.",
+      "exactArsenalAssets": [
+        {
+          "id": "ahab-engineer-gun",
+          "src": "/assets/produced-arsenal/ahab-engineer-gun.png",
+          "referenceIds": [
+            "v183-ahab-arme-ahab-engineer-gun-tenue-en-main"
+          ],
+          "models": [
+            {
+              "entryId": "ahab-engineer-gun",
+              "role": "main",
+              "state": "default",
+              "binding": {
+                "kind": "weapon",
+                "id": "energy-rifle"
+              }
+            }
+          ],
+          "workshopReferences": [
+            {
+              "id": "v183-ahab-arme-ahab-engineer-gun-tenue-en-main",
+              "label": "Ahab — Engineer Gun (tenue en main)",
+              "unlinked": false,
+              "exactArsenalChoices": [
+                "ahab-engineer-gun"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-20261204:scarface-maul",
+      "label": "Scarface — Maul",
+      "groupId": "customisation-scarface",
+      "kind": "equipment",
+      "src": "/game/imports/archive-recovery-20261204/customisation-lot05/scarface-maul.png",
+      "expectedSha256": "3e213b532a4759f0f6c0107c4a81137a729486a7d801ceb40acc8b853a43ac07",
+      "expectedWidth": 887,
+      "expectedHeight": 1774,
+      "available": true,
+      "bytes": 665448,
+      "sha256": "3e213b532a4759f0f6c0107c4a81137a729486a7d801ceb40acc8b853a43ac07",
+      "width": 887,
+      "height": 1774,
+      "readFrom": "git-HEAD",
+      "sourceArchive": "YAUTJA_CUSTOMISATION_LOT07_20261204.zip",
+      "sourcePath": "sprites/scarface-maul.png",
+      "producerStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "rigReadyInArchive": false,
+      "humanArtValidated": false,
+      "sourceNote": "Silhouette très proche sur cette vue, avec les deux croissants, les pointes et la poignée conservés ; rapport largeur/hauteur environ 1 % inférieur à celui de la source. Les écarts observés portent surtout sur le modelé des petites arêtes et la texture, sans validation 1:1. Ajustement au rig non validé.",
+      "exactArsenalAssets": [
+        {
+          "id": "scarface-maul",
+          "src": "/assets/produced-arsenal/scarface-maul.png",
+          "referenceIds": [
+            "v182-scarface-arme-secondaire-scarface-maul"
+          ],
+          "models": [
+            {
+              "entryId": "scarface-maul",
+              "role": "main",
+              "state": "default",
+              "binding": {
+                "kind": "weapon",
+                "id": "heavy-melee"
+              }
+            }
+          ],
+          "workshopReferences": [
+            {
+              "id": "v182-scarface-arme-secondaire-scarface-maul",
+              "label": "Scarface — Maul",
+              "unlinked": false,
+              "exactArsenalChoices": [
+                "scarface-maul"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-20261204:jungle-plasmacaster-blast",
+      "label": "Jungle Hunter — effet du plasmacaster",
+      "groupId": "customisation-jungle",
+      "kind": "equipment",
+      "src": "/game/imports/archive-recovery-20261204/customisation-lot05/jungle-plasmacaster-blast.png",
+      "expectedSha256": "cc281895c278fcffba8abe79f1060c93a444d51d7bb5c4cd1bc3aa5e2895978e",
+      "expectedWidth": 724,
+      "expectedHeight": 2172,
+      "available": true,
+      "bytes": 981043,
+      "sha256": "cc281895c278fcffba8abe79f1060c93a444d51d7bb5c4cd1bc3aa5e2895978e",
+      "width": 724,
+      "height": 2172,
+      "readFrom": "git-HEAD",
+      "sourceArchive": "YAUTJA_CUSTOMISATION_LOT07_20261204.zip",
+      "sourcePath": "sprites/jungle-plasmacaster-blast.png",
+      "producerStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "rigReadyInArchive": false,
+      "humanArtValidated": false,
+      "sourceNote": "Le bon effet est isolé : bout arrondi blanc laiteux, corps bleu effilé, taille étroite et collerette inférieure irrégulière. La silhouette reste plus allongée et les veines plus appuyées que sur le packshot. Le matériau clair est essentiellement peint dans les couleurs : les sept points contrôlés dans la pièce ont un alpha de 252 à 253, donc une opacité presque complète. Ajustement au rig non validé.",
+      "exactArsenalAssets": [
+        {
+          "id": "jungle-plasmacaster-blast",
+          "src": "/assets/produced-arsenal/jungle-plasmacaster-blast.png",
+          "referenceIds": [
+            "plasmacaster-necajungle-jungle-hunter-canon-articule-blast"
+          ],
+          "models": [
+            {
+              "entryId": "jungle-plasmacaster",
+              "role": "effect",
+              "state": "default",
+              "binding": {
+                "kind": "weapon",
+                "id": "plasma-caster"
+              }
+            }
+          ],
+          "workshopReferences": [
+            {
+              "id": "plasmacaster-necajungle-jungle-hunter-canon-articule-blast",
+              "label": "Jungle Hunter — canon articulé / blast",
+              "unlinked": false,
+              "exactArsenalChoices": [
+                "jungle-plasmacaster"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-20261204:feral-backpack-camo-r2",
+      "label": "Feral Camo Reveal — module dorsal, révision d’édition R2",
+      "groupId": "customisation-feral",
+      "kind": "equipment",
+      "src": "/game/imports/archive-recovery-20261204/customisation-lot05/feral-backpack-camo-r2.png",
+      "expectedSha256": "d51a8e462186f275f84829fc8787f23b57539b5d5b1b4f26e622216cd586e6d7",
+      "expectedWidth": 1024,
+      "expectedHeight": 1536,
+      "available": true,
+      "bytes": 2510189,
+      "sha256": "d51a8e462186f275f84829fc8787f23b57539b5d5b1b4f26e622216cd586e6d7",
+      "width": 1024,
+      "height": 1536,
+      "readFrom": "git-HEAD",
+      "sourceArchive": "YAUTJA_CUSTOMISATION_LOT07_20261204.zip",
+      "sourcePath": "sprites/feral-backpack-camo-r2.png",
+      "producerStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "rigReadyInArchive": false,
+      "humanArtValidated": false,
+      "sourceNote": "L’apparence et la référence d’édition correspondent mieux à Camo Reveal que R1 ULTRAmate opaque. Cette préférence ne valide ni la transparence interne, ni le détail exact, ni un ajustement au rig. Ajustement au rig non validé.",
+      "exactArsenalAssets": [
+        {
+          "id": "feral-backpack-camo-r2",
+          "src": "/assets/produced-arsenal/feral-backpack-camo-r2.png",
+          "referenceIds": [
+            "v185-feral-prey-screen-dos-feral-camo-reveal-backpack-magnetique"
+          ],
+          "models": [],
+          "workshopReferences": [
+            {
+              "id": "v185-feral-prey-screen-dos-feral-camo-reveal-backpack-magnetique",
+              "label": "Feral Camo Reveal — backpack magnétique",
+              "unlinked": false,
+              "exactArsenalChoices": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-20261204:ahab-engineer-trophy",
+      "label": "Ahab — trophée crâne et colonne d’Engineer",
+      "groupId": "customisation-ahab",
+      "kind": "equipment",
+      "src": "/game/imports/archive-recovery-20261204/customisation-lot05/ahab-engineer-trophy.png",
+      "expectedSha256": "dcb7108bc132b6934e8f944e6d7f6f9955615b24e1d7eb8c8644c31be7a28f13",
+      "expectedWidth": 724,
+      "expectedHeight": 2172,
+      "available": true,
+      "bytes": 1172315,
+      "sha256": "dcb7108bc132b6934e8f944e6d7f6f9955615b24e1d7eb8c8644c31be7a28f13",
+      "width": 724,
+      "height": 2172,
+      "readFrom": "git-HEAD",
+      "sourceArchive": "YAUTJA_CUSTOMISATION_LOT07_20261204.zip",
+      "sourcePath": "sprites/ahab-engineer-trophy.png",
+      "producerStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "rigReadyInArchive": false,
+      "humanArtValidated": false,
+      "sourceNote": "Le trophée est bien isolé en une seule pièce, avec dôme arrondi, face étroite, longue colonne segmentée et sacrum triangulaire à quatre cavités. Les grandes proportions sont proches de la petite vue officielle. Les saillies vertébrales sont toutefois élargies et régularisées, et le grain osseux est beaucoup plus présent que dans la source. Ajustement au rig non validé.",
+      "exactArsenalAssets": []
+    },
+    {
+      "id": "archive-20261204:broken-tusk-double-bladed-spear-neca",
+      "label": "Broken Tusk — grande lame NECA",
+      "groupId": "customisation-broken-tusk",
+      "kind": "equipment",
+      "src": "/game/imports/archive-recovery-20261204/customisation-lot05/broken-tusk-double-bladed-spear-neca.png",
+      "expectedSha256": "bb0721821320652771b76e29b962881bac4428f93111a1ccef36acf9aedf2ca7",
+      "expectedWidth": 1535,
+      "expectedHeight": 1024,
+      "available": true,
+      "bytes": 265078,
+      "sha256": "bb0721821320652771b76e29b962881bac4428f93111a1ccef36acf9aedf2ca7",
+      "width": 1535,
+      "height": 1024,
+      "readFrom": "git-HEAD",
+      "sourceArchive": "YAUTJA_CUSTOMISATION_LOT07_20261204.zip",
+      "sourcePath": "sprites/broken-tusk-double-bladed-spear-neca.png",
+      "producerStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "rigReadyInArchive": false,
+      "humanArtValidated": false,
+      "sourceNote": "Les deux lames terminales distinctes, la hampe et les ligatures sont bien identifiables. La pose est plus horizontale que la photo NECA et le collier central reçoit des détails supplémentaires non établis par la référence. Les liserés rouges apparents restent à alpha<=2/255. Ajustement au rig non validé.",
+      "exactArsenalAssets": [
+        {
+          "id": "broken-tusk-double-bladed-spear-neca",
+          "src": "/assets/produced-arsenal/broken-tusk-double-bladed-spear-neca.png",
+          "referenceIds": [
+            "v185-broken-tusk-dachande-arme-broken-tusk-grande-lame-neca"
+          ],
+          "models": [
+            {
+              "entryId": "broken-tusk-double-bladed-spear-neca",
+              "role": "main",
+              "state": "default",
+              "binding": {
+                "kind": "weapon",
+                "id": "polearm"
+              }
+            }
+          ],
+          "workshopReferences": [
+            {
+              "id": "v185-broken-tusk-dachande-arme-broken-tusk-grande-lame-neca",
+              "label": "Broken Tusk — grande lame NECA",
+              "unlinked": false,
+              "exactArsenalChoices": [
+                "broken-tusk-double-bladed-spear-neca"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-20261204:broken-tusk-rifle-neca",
+      "label": "Broken Tusk — arme à feu NECA",
+      "groupId": "customisation-broken-tusk",
+      "kind": "equipment",
+      "src": "/game/imports/archive-recovery-20261204/customisation-lot05/broken-tusk-rifle-neca.png",
+      "expectedSha256": "93fd143db8a7b368f81b0815aeb612cf35e6a43a3305f9085e36ff6279bcadab",
+      "expectedWidth": 1536,
+      "expectedHeight": 1024,
+      "available": true,
+      "bytes": 1765795,
+      "sha256": "93fd143db8a7b368f81b0815aeb612cf35e6a43a3305f9085e36ff6279bcadab",
+      "width": 1536,
+      "height": 1024,
+      "readFrom": "git-HEAD",
+      "sourceArchive": "YAUTJA_CUSTOMISATION_LOT07_20261204.zip",
+      "sourcePath": "sprites/broken-tusk-rifle-neca.png",
+      "producerStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "rigReadyInArchive": false,
+      "humanArtValidated": false,
+      "sourceNote": "Le fusil, ses deux prises vertes et sa sangle sont correctement séparés du personnage. Le corps est reconnaissable, mais le modelé, certains petits ornements et le drapé de sangle sont réinterprétés. Le large halo affiché correspond à du RGB sous alpha nul, pas à un fond opaque. Ajustement au rig non validé.",
+      "exactArsenalAssets": [
+        {
+          "id": "broken-tusk-rifle-neca",
+          "src": "/assets/produced-arsenal/broken-tusk-rifle-neca.png",
+          "referenceIds": [
+            "v185-broken-tusk-dachande-arme-secondaire-broken-tusk-arme-a-feu-neca"
+          ],
+          "models": [
+            {
+              "entryId": "broken-tusk-rifle-neca",
+              "role": "main",
+              "state": "default",
+              "binding": {
+                "kind": "weapon",
+                "id": "rifle"
+              }
+            }
+          ],
+          "workshopReferences": [
+            {
+              "id": "v185-broken-tusk-dachande-arme-secondaire-broken-tusk-arme-a-feu-neca",
+              "label": "Broken Tusk — arme à feu NECA",
+              "unlinked": false,
+              "exactArsenalChoices": [
+                "broken-tusk-rifle-neca"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-20261204:hornhead-champion-sword-neca",
+      "label": "Hornhead — épée de champion",
+      "groupId": "customisation-hornhead",
+      "kind": "equipment",
+      "src": "/game/imports/archive-recovery-20261204/customisation-lot05/hornhead-champion-sword-neca.png",
+      "expectedSha256": "2f17ceab06ac84b0b337efb8975e38e03aad39c9bf78fe49865fc049fc0e304b",
+      "expectedWidth": 802,
+      "expectedHeight": 1960,
+      "available": true,
+      "bytes": 597139,
+      "sha256": "2f17ceab06ac84b0b337efb8975e38e03aad39c9bf78fe49865fc049fc0e304b",
+      "width": 802,
+      "height": 1960,
+      "readFrom": "git-HEAD",
+      "sourceArchive": "YAUTJA_CUSTOMISATION_LOT07_20261204.zip",
+      "sourcePath": "sprites/hornhead-champion-sword-neca.png",
+      "producerStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "rigReadyInArchive": false,
+      "humanArtValidated": false,
+      "sourceNote": "Une épée unique et les grands éléments sont conservés. La principale divergence est la dentelure : six creux arrondis réguliers sont résolus dans le PNG contre cinq petites découpes visibles dans la photo NECA. Leur régularité et la persistance des derniers creux accentuent l’effet de scie ; une augmentation uniforme de toutes les dents n’est pas démontrée. Ajustement au rig non validé.",
+      "exactArsenalAssets": [
+        {
+          "id": "hornhead-champion-sword-neca",
+          "src": "/assets/produced-arsenal/hornhead-champion-sword-neca.png",
+          "referenceIds": [
+            "v185-hornhead-life-and-death-arme-hornhead-epee-de-champion"
+          ],
+          "models": [
+            {
+              "entryId": "hornhead-champion-sword-neca",
+              "role": "main",
+              "state": "default",
+              "binding": {
+                "kind": "weapon",
+                "id": "sword"
+              }
+            }
+          ],
+          "workshopReferences": [
+            {
+              "id": "v185-hornhead-life-and-death-arme-hornhead-epee-de-champion",
+              "label": "Hornhead — épée de champion",
+              "unlinked": false,
+              "exactArsenalChoices": [
+                "hornhead-champion-sword-neca"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-20261204:hornhead-back-sheath-neca",
+      "label": "Hornhead — fourreau dorsal de l'épée",
+      "groupId": "customisation-hornhead",
+      "kind": "equipment",
+      "src": "/game/imports/archive-recovery-20261204/customisation-lot05/hornhead-back-sheath-neca.png",
+      "expectedSha256": "ca1d040e2770904aea52802bcd9d4f48e8b3e81adad7b2521d8cad7c33a674a8",
+      "expectedWidth": 887,
+      "expectedHeight": 1774,
+      "available": true,
+      "bytes": 1290916,
+      "sha256": "ca1d040e2770904aea52802bcd9d4f48e8b3e81adad7b2521d8cad7c33a674a8",
+      "width": 887,
+      "height": 1774,
+      "readFrom": "git-HEAD",
+      "sourceArchive": "YAUTJA_CUSTOMISATION_LOT07_20261204.zip",
+      "sourcePath": "sprites/hornhead-back-sheath-neca.png",
+      "producerStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "rigReadyInArchive": false,
+      "humanArtValidated": false,
+      "sourceNote": "Face extérieure très reconnaissable : cadre argent bleuté, panneaux bruns, ligatures sombres et petit repère rouge sont conservés. La sortie verticale reprend les grands blocs, mais amplifie les textures et rend visible une ouverture vide dont l’intérieur n’est pas documenté. Ajustement au rig non validé.",
+      "exactArsenalAssets": [
+        {
+          "id": "hornhead-back-sheath-neca",
+          "src": "/assets/produced-arsenal/hornhead-back-sheath-neca.png",
+          "referenceIds": [
+            "v185-hornhead-life-and-death-dos-ornement-hornhead-fourreau-dorsal-de-l-epee"
+          ],
+          "models": [
+            {
+              "entryId": "hornhead-champion-sword-neca",
+              "role": "sheath",
+              "state": "default",
+              "binding": {
+                "kind": "weapon",
+                "id": "sword"
+              }
+            }
+          ],
+          "workshopReferences": [
+            {
+              "id": "v185-hornhead-life-and-death-dos-ornement-hornhead-fourreau-dorsal-de-l-epee",
+              "label": "Hornhead — fourreau dorsal de l'épée",
+              "unlinked": false,
+              "exactArsenalChoices": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-20261204:ahab-spear-r2",
+      "label": "Ahab — lance, proportions R2",
+      "groupId": "customisation-ahab",
+      "kind": "equipment",
+      "src": "/game/imports/archive-recovery-20261204/customisation-lot05/ahab-spear-r2.png",
+      "expectedSha256": "aa83482548d2b197b297cc1ca6329489373a343522607187c3de379c8644187b",
+      "expectedWidth": 724,
+      "expectedHeight": 2172,
+      "available": true,
+      "bytes": 265208,
+      "sha256": "aa83482548d2b197b297cc1ca6329489373a343522607187c3de379c8644187b",
+      "width": 724,
+      "height": 2172,
+      "readFrom": "git-HEAD",
+      "sourceArchive": "YAUTJA_CUSTOMISATION_LOT07_20261204.zip",
+      "sourcePath": "sprites/ahab-spear-r2.png",
+      "producerStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "rigReadyInArchive": false,
+      "humanArtValidated": false,
+      "sourceNote": "Préférer ahab-spear-r2 : l’écart de longueur de la partie supérieure diminue fortement, le début de prise se rapproche de la source et l’erreur absolue du talon diminue malgré le dépassement de cible. Cette préférence ne vaut pas validation 1:1. Ajustement au rig non validé.",
+      "exactArsenalAssets": [
+        {
+          "id": "ahab-spear-r2",
+          "src": "/assets/produced-arsenal/ahab-spear-r2.png",
+          "referenceIds": [
+            "v183-ahab-gadget-ahab-spear"
+          ],
+          "models": [
+            {
+              "entryId": "ahab-spear",
+              "role": "main",
+              "state": "default",
+              "binding": {
+                "kind": "weapon",
+                "id": "polearm"
+              }
+            }
+          ],
+          "workshopReferences": [
+            {
+              "id": "v183-ahab-gadget-ahab-spear",
+              "label": "Ahab — spear",
+              "unlinked": false,
+              "exactArsenalChoices": [
+                "ahab-spear"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-20261204:scarface-spear-gun-r2",
+      "label": "Scarface — Spear Gun, proportions R2",
+      "groupId": "customisation-scarface",
+      "kind": "equipment",
+      "src": "/game/imports/archive-recovery-20261204/customisation-lot05/scarface-spear-gun-r2.png",
+      "expectedSha256": "aef25ca777ea609a05c44edfb39bccac94e3a089e798c4e4f3aa3d865ed0031b",
+      "expectedWidth": 1024,
+      "expectedHeight": 1536,
+      "available": true,
+      "bytes": 1915215,
+      "sha256": "aef25ca777ea609a05c44edfb39bccac94e3a089e798c4e4f3aa3d865ed0031b",
+      "width": 1024,
+      "height": 1536,
+      "readFrom": "git-HEAD",
+      "sourceArchive": "YAUTJA_CUSTOMISATION_LOT07_20261204.zip",
+      "sourcePath": "sprites/scarface-spear-gun-r2.png",
+      "producerStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "rigReadyInArchive": false,
+      "humanArtValidated": false,
+      "sourceNote": "Préférer scarface-spear-gun-r2 : la proportion globale recherchée est nettement plus proche de la source et les trois projectiles ainsi que les espaces ouverts sont préservés. Le résultat demeure une correction partielle, sans certification 1:1. Ajustement au rig non validé.",
+      "exactArsenalAssets": [
+        {
+          "id": "scarface-spear-gun-r2",
+          "src": "/assets/produced-arsenal/scarface-spear-gun-r2.png",
+          "referenceIds": [
+            "v182-scarface-arme-scarface-spear-gun"
+          ],
+          "models": [
+            {
+              "entryId": "scarface-spear-gun",
+              "role": "main",
+              "state": "default",
+              "binding": {
+                "kind": "weapon",
+                "id": "spear-gun"
+              }
+            }
+          ],
+          "workshopReferences": [
+            {
+              "id": "v182-scarface-arme-scarface-spear-gun",
+              "label": "Scarface — Spear Gun",
+              "unlinked": false,
+              "exactArsenalChoices": [
+                "scarface-spear-gun"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-20261204:jungle-wrist-computer-open-r2",
+      "label": "Jungle Hunter — ordinateur ouvert, trois boutons R2",
+      "groupId": "customisation-jungle",
+      "kind": "equipment",
+      "src": "/game/imports/archive-recovery-20261204/customisation-lot05/jungle-wrist-computer-open-r2.png",
+      "expectedSha256": "0ba6d777d070b4c4a961395d1469370e700d0cbbd1f2a69728c05d1034a7238e",
+      "expectedWidth": 1024,
+      "expectedHeight": 1536,
+      "available": true,
+      "bytes": 2592476,
+      "sha256": "0ba6d777d070b4c4a961395d1469370e700d0cbbd1f2a69728c05d1034a7238e",
+      "width": 1024,
+      "height": 1536,
+      "readFrom": "git-HEAD",
+      "sourceArchive": "YAUTJA_CUSTOMISATION_LOT07_20261204.zip",
+      "sourcePath": "sprites/jungle-wrist-computer-open-r2.png",
+      "producerStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "rigReadyInArchive": false,
+      "humanArtValidated": false,
+      "sourceNote": "Préférer jungle-wrist-computer-open-r2 : le passage de quatre à trois boutons corrige le défaut objectif, tout en maintenant quatre écrans et deux charnières. La modification de finition est signalée mais ne compense pas le bénéfice de cette correction structurale. Ajustement au rig non validé.",
+      "exactArsenalAssets": [
+        {
+          "id": "jungle-wrist-computer-open-r2",
+          "src": "/assets/produced-arsenal/jungle-wrist-computer-open-r2.png",
+          "referenceIds": [
+            "gauntlet-necajungle-jungle-hunter-gauntlet-ouvrant"
+          ],
+          "models": [],
+          "workshopReferences": [
+            {
+              "id": "gauntlet-necajungle-jungle-hunter-gauntlet-ouvrant",
+              "label": "Jungle Hunter — gauntlet ouvrant",
+              "unlinked": false,
+              "exactArsenalChoices": []
+            }
+          ]
+        },
+        {
+          "id": "jungle-wrist-gauntlet-open",
+          "src": "/assets/produced-arsenal/jungle-wrist-gauntlet-open.png",
+          "referenceIds": [
+            "jungle-wrist-gauntlet-reference"
+          ],
+          "models": [
+            {
+              "entryId": "jungle-wrist-gauntlet",
+              "role": "main",
+              "state": "deployed",
+              "binding": {
+                "kind": "weapon",
+                "id": "wrist-gauntlet"
+              }
+            }
+          ],
+          "workshopReferences": []
+        }
+      ]
+    },
+    {
+      "id": "archive-20261204:feral-mandibles-compact-neca",
+      "label": "Feral — module de mandibules compactes NECA",
+      "groupId": "customisation-feral",
+      "kind": "equipment",
+      "src": "/game/imports/archive-recovery-20261204/customisation-lot05/feral-mandibles-compact-neca.png",
+      "expectedSha256": "e3c2b5c98390558daf317369235c64d7a2110a738581676ac15ce2d8421a18a2",
+      "expectedWidth": 1292,
+      "expectedHeight": 1217,
+      "available": true,
+      "bytes": 1193783,
+      "sha256": "e3c2b5c98390558daf317369235c64d7a2110a738581676ac15ce2d8421a18a2",
+      "width": 1292,
+      "height": 1217,
+      "readFrom": "git-HEAD",
+      "sourceArchive": "YAUTJA_CUSTOMISATION_LOT07_20261204.zip",
+      "sourcePath": "sprites/feral-mandibles-compact-neca.png",
+      "producerStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "rigReadyInArchive": false,
+      "humanArtValidated": false,
+      "sourceNote": "Le module compact et son connecteur ocre sont correctement identifiés ; le rapport global est proche de la source, avec environ +3,3 % de largeur relative. Les défenses, les plis et le relief du connecteur restent interprétés et non certifiés. Ajustement au rig non validé.",
+      "exactArsenalAssets": []
+    },
+    {
+      "id": "archive-20261204:feral-hand-pose-b-neca",
+      "label": "Feral — main de pose B NECA",
+      "groupId": "customisation-feral",
+      "kind": "equipment",
+      "src": "/game/imports/archive-recovery-20261204/customisation-lot05/feral-hand-pose-b-neca.png",
+      "expectedSha256": "4bdd7b43e8a81e735ea271ede90ca5d2084bc1c6799aa106a07afd712de44ba0",
+      "expectedWidth": 1024,
+      "expectedHeight": 1536,
+      "available": true,
+      "bytes": 1929316,
+      "sha256": "4bdd7b43e8a81e735ea271ede90ca5d2084bc1c6799aa106a07afd712de44ba0",
+      "width": 1024,
+      "height": 1536,
+      "readFrom": "git-HEAD",
+      "sourceArchive": "YAUTJA_CUSTOMISATION_LOT07_20261204.zip",
+      "sourcePath": "sprites/feral-hand-pose-b-neca.png",
+      "producerStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "rigReadyInArchive": false,
+      "humanArtValidated": false,
+      "sourceNote": "La haute saillie à gauche et le groupe de doigts à droite correspondent mieux à la pièce B ; le rapport global est à environ -1,2 % de la source. La main reste cependant plus ouverte et présente des volumes de paume et des plis qui ne confirment pas la vue dorsale demandée par la référence. Ajustement au rig non validé.",
+      "exactArsenalAssets": []
+    },
+    {
+      "id": "archive-20261204:feral-hand-pose-c-neca",
+      "label": "Feral — main de pose C NECA",
+      "groupId": "customisation-feral",
+      "kind": "equipment",
+      "src": "/game/imports/archive-recovery-20261204/customisation-lot05/feral-hand-pose-c-neca.png",
+      "expectedSha256": "7e85d594ed9fbad9c500c8dcdbbd2a224f61209a052e5decee0d7e2b9e6ffe3e",
+      "expectedWidth": 1145,
+      "expectedHeight": 1373,
+      "available": true,
+      "bytes": 1067824,
+      "sha256": "7e85d594ed9fbad9c500c8dcdbbd2a224f61209a052e5decee0d7e2b9e6ffe3e",
+      "width": 1145,
+      "height": 1373,
+      "readFrom": "git-HEAD",
+      "sourceArchive": "YAUTJA_CUSTOMISATION_LOT07_20261204.zip",
+      "sourcePath": "sprites/feral-hand-pose-c-neca.png",
+      "producerStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "rigReadyInArchive": false,
+      "humanArtValidated": false,
+      "sourceNote": "La face dorsale, les doigts regroupés et le tenon incliné sont reconnaissables. La main est toutefois plus massive : rapport largeur/hauteur supérieur d’environ 12,7 % à la source, avec des bosses de phalanges grossies et un poignet réinterprété. Ajustement au rig non validé.",
+      "exactArsenalAssets": []
+    },
+    {
+      "id": "archive-20261204:feral-hand-pose-d-neca",
+      "label": "Feral — main de pose D NECA",
+      "groupId": "customisation-feral",
+      "kind": "equipment",
+      "src": "/game/imports/archive-recovery-20261204/customisation-lot05/feral-hand-pose-d-neca.png",
+      "expectedSha256": "6096785e2632e9e3a502b6bf3ee5f462ab7f4ce3c1cb4189c5cbcc688d011e1c",
+      "expectedWidth": 1024,
+      "expectedHeight": 1536,
+      "available": true,
+      "bytes": 1978738,
+      "sha256": "6096785e2632e9e3a502b6bf3ee5f462ab7f4ce3c1cb4189c5cbcc688d011e1c",
+      "width": 1024,
+      "height": 1536,
+      "readFrom": "git-HEAD",
+      "sourceArchive": "YAUTJA_CUSTOMISATION_LOT07_20261204.zip",
+      "sourcePath": "sprites/feral-hand-pose-d-neca.png",
+      "producerStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "rigReadyInArchive": false,
+      "humanArtValidated": false,
+      "sourceNote": "La disposition générale de D est conservée, avec la saillie haute à gauche et le dos visible. Son caractère étroit est affaibli : le rapport largeur/hauteur est environ 18,5 % supérieur à celui de la source, et le joint de poignet reçoit un large anneau non établi. Ajustement au rig non validé.",
+      "exactArsenalAssets": []
+    },
+    {
+      "id": "archive-20261204:feral-hand-pose-e-neca",
+      "label": "Feral — main de pose E NECA",
+      "groupId": "customisation-feral",
+      "kind": "equipment",
+      "src": "/game/imports/archive-recovery-20261204/customisation-lot05/feral-hand-pose-e-neca.png",
+      "expectedSha256": "7b44d928af5047e91795d856e871b6c3782b18fe3b6ccf4554647a272a2f89aa",
+      "expectedWidth": 1024,
+      "expectedHeight": 1536,
+      "available": true,
+      "bytes": 1768800,
+      "sha256": "7b44d928af5047e91795d856e871b6c3782b18fe3b6ccf4554647a272a2f89aa",
+      "width": 1024,
+      "height": 1536,
+      "readFrom": "git-HEAD",
+      "sourceArchive": "YAUTJA_CUSTOMISATION_LOT07_20261204.zip",
+      "sourcePath": "sprites/feral-hand-pose-e-neca.png",
+      "producerStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "rigReadyInArchive": false,
+      "humanArtValidated": false,
+      "sourceNote": "La prise E est reconnaissable : longue saillie au centre-gauche, opposante à droite, autres doigts repliés et grande ouverture réellement transparente. Le volume est cependant environ 13,4 % trop large à hauteur égale, avec des doigts et une base dorsale épaissis. Ajustement au rig non validé.",
+      "exactArsenalAssets": []
+    },
+    {
+      "id": "archive-20261204:feral-hand-pose-g-neca",
+      "label": "Feral — main de pose G NECA",
+      "groupId": "customisation-feral",
+      "kind": "equipment",
+      "src": "/game/imports/archive-recovery-20261204/customisation-lot05/feral-hand-pose-g-neca.png",
+      "expectedSha256": "ec5862079cf43f04a20ffe043d7e4debab44314e776a9cbe2bd05b14ccfe7827",
+      "expectedWidth": 1024,
+      "expectedHeight": 1536,
+      "available": true,
+      "bytes": 1811603,
+      "sha256": "ec5862079cf43f04a20ffe043d7e4debab44314e776a9cbe2bd05b14ccfe7827",
+      "width": 1024,
+      "height": 1536,
+      "readFrom": "git-HEAD",
+      "sourceArchive": "YAUTJA_CUSTOMISATION_LOT07_20261204.zip",
+      "sourcePath": "sprites/feral-hand-pose-g-neca.png",
+      "producerStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "rigReadyInArchive": false,
+      "humanArtValidated": false,
+      "sourceNote": "Le dos contracté de G et la courte projection vers la gauche sont reconnaissables. Le rapport global est environ 6,8 % trop large ; la projection latérale, les grosses bosses de phalanges et le raccord de poignet sont accentués par rapport à la source. Ajustement au rig non validé.",
+      "exactArsenalAssets": []
+    },
+    {
+      "id": "archive-20261204:fugitive-lab-shuriken-neca",
+      "label": "Fugitive Lab Escape — shuriken",
+      "groupId": "customisation-fugitive",
+      "kind": "equipment",
+      "src": "/game/imports/archive-recovery-20261204/customisation-lot05/fugitive-lab-shuriken-neca.png",
+      "expectedSha256": "0be904029b7a27f374b6f706e7711fd03c4ad28fd7c203bd5b6ba7f6ccb24e98",
+      "expectedWidth": 1391,
+      "expectedHeight": 1131,
+      "available": true,
+      "bytes": 879604,
+      "sha256": "0be904029b7a27f374b6f706e7711fd03c4ad28fd7c203bd5b6ba7f6ccb24e98",
+      "width": 1391,
+      "height": 1131,
+      "readFrom": "git-HEAD",
+      "sourceArchive": "YAUTJA_CUSTOMISATION_LOT07_20261204.zip",
+      "sourcePath": "sprites/fugitive-lab-shuriken-neca.png",
+      "producerStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "rigReadyInArchive": false,
+      "humanArtValidated": false,
+      "sourceNote": "Six lames et cinq ajours correctement présents, orientation et moyeu reconnaissables. La silhouette est environ 7 à 8 % plus étalée horizontalement que la photo. Le scintillement blanc de l’aperçu provient de pixels presque transparents, pas d’un fond opaque. Ajustement au rig non validé.",
+      "exactArsenalAssets": [
+        {
+          "id": "fugitive-lab-shuriken-neca",
+          "src": "/assets/produced-arsenal/fugitive-lab-shuriken-neca.png",
+          "referenceIds": [
+            "v183-fugitive-arme-secondaire-fugitive-lab-escape-shuriken"
+          ],
+          "models": [
+            {
+              "entryId": "fugitive-lab-shuriken-neca",
+              "role": "main",
+              "state": "default",
+              "binding": {
+                "kind": "weapon",
+                "id": "shuriken"
+              }
+            }
+          ],
+          "workshopReferences": [
+            {
+              "id": "v183-fugitive-arme-secondaire-fugitive-lab-escape-shuriken",
+              "label": "Fugitive Lab Escape — shuriken",
+              "unlinked": false,
+              "exactArsenalChoices": [
+                "fugitive-lab-shuriken-neca"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-20261204:fugitive-lab-rifle-neca",
+      "label": "Fugitive Lab Escape — rifle",
+      "groupId": "customisation-fugitive",
+      "kind": "equipment",
+      "src": "/game/imports/archive-recovery-20261204/customisation-lot05/fugitive-lab-rifle-neca.png",
+      "expectedSha256": "78d91fec7d6d06aeaa31daff530c8f21dedbac3375c7378bc2d9aa46d08b86d4",
+      "expectedWidth": 2172,
+      "expectedHeight": 724,
+      "available": true,
+      "bytes": 1199034,
+      "sha256": "78d91fec7d6d06aeaa31daff530c8f21dedbac3375c7378bc2d9aa46d08b86d4",
+      "width": 2172,
+      "height": 724,
+      "readFrom": "git-HEAD",
+      "sourceArchive": "YAUTJA_CUSTOMISATION_LOT07_20261204.zip",
+      "sourcePath": "sprites/fugitive-lab-rifle-neca.png",
+      "producerStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "rigReadyInArchive": false,
+      "humanArtValidated": false,
+      "sourceNote": "Le fusil garde son orientation, sa silhouette principale et ses ajours. Les proportions globales sont proches de la photo, avec un relief de surface plus appuyé et des marges verticales étroites. Ajustement au rig non validé.",
+      "exactArsenalAssets": [
+        {
+          "id": "fugitive-lab-rifle-neca",
+          "src": "/assets/produced-arsenal/fugitive-lab-rifle-neca.png",
+          "referenceIds": [
+            "v183-fugitive-arme-fugitive-lab-escape-rifle"
+          ],
+          "models": [
+            {
+              "entryId": "fugitive-lab-rifle-neca",
+              "role": "main",
+              "state": "default",
+              "binding": {
+                "kind": "weapon",
+                "id": "rifle"
+              }
+            }
+          ],
+          "workshopReferences": [
+            {
+              "id": "v183-fugitive-arme-fugitive-lab-escape-rifle",
+              "label": "Fugitive Lab Escape — rifle",
+              "unlinked": false,
+              "exactArsenalChoices": [
+                "fugitive-lab-rifle-neca"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-20261204:samurai-katana-neca",
+      "label": "Samurai — katana",
+      "groupId": "customisation-samurai",
+      "kind": "equipment",
+      "src": "/game/imports/archive-recovery-20261204/customisation-lot05/samurai-katana-neca.png",
+      "expectedSha256": "481ffec430c229efe4add0c497f8dcfe0a2c45aa0e75b52ce87e2cbf516cf437",
+      "expectedWidth": 724,
+      "expectedHeight": 2172,
+      "available": true,
+      "bytes": 534756,
+      "sha256": "481ffec430c229efe4add0c497f8dcfe0a2c45aa0e75b52ce87e2cbf516cf437",
+      "width": 724,
+      "height": 2172,
+      "readFrom": "git-HEAD",
+      "sourceArchive": "YAUTJA_CUSTOMISATION_LOT07_20261204.zip",
+      "sourcePath": "sprites/samurai-katana-neca.png",
+      "producerStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "rigReadyInArchive": false,
+      "humanArtValidated": false,
+      "sourceNote": "Katana complet, orienté pointe vers le haut, avec les principaux panneaux de lame et les trois marques orange du manche. La silhouette globale est proche de la photo NECA ; le métal est plus clair et les extrémités ont peu de marge. Ajustement au rig non validé.",
+      "exactArsenalAssets": [
+        {
+          "id": "samurai-katana-neca",
+          "src": "/assets/produced-arsenal/samurai-katana-neca.png",
+          "referenceIds": [
+            "arme-necasamurai-samurai-katana"
+          ],
+          "models": [
+            {
+              "entryId": "samurai-katana-neca",
+              "role": "main",
+              "state": "default",
+              "binding": {
+                "kind": "weapon",
+                "id": "sword"
+              }
+            }
+          ],
+          "workshopReferences": [
+            {
+              "id": "arme-necasamurai-samurai-katana",
+              "label": "Samurai — katana",
+              "unlinked": false,
+              "exactArsenalChoices": [
+                "samurai-katana-neca"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-20261204:stone-heart-extended-blade-a-neca",
+      "label": "Stone Heart — lame déployée A NECA",
+      "groupId": "customisation-stone-heart",
+      "kind": "equipment",
+      "src": "/game/imports/archive-recovery-20261204/customisation-lot05/stone-heart-extended-blade-a-neca.png",
+      "expectedSha256": "beb97b79e5dc0e6505414d670d8f5f1d36909eea80d69309bae53f472805f4cb",
+      "expectedWidth": 1122,
+      "expectedHeight": 1402,
+      "available": true,
+      "bytes": 403824,
+      "sha256": "beb97b79e5dc0e6505414d670d8f5f1d36909eea80d69309bae53f472805f4cb",
+      "width": 1122,
+      "height": 1402,
+      "readFrom": "git-HEAD",
+      "sourceArchive": "YAUTJA_CUSTOMISATION_LOT07_20261204.zip",
+      "sourcePath": "sprites/stone-heart-extended-blade-a-neca.png",
+      "producerStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "rigReadyInArchive": false,
+      "humanArtValidated": false,
+      "sourceNote": "La bonne lame extérieure gauche est isolée dans la bonne orientation, base en haut et pointe en bas. Le rapport global est proche de la photographie (+1,8 % de largeur relative). Cette sortie ne représente qu’une pièce sur les quatre lames isolées de la planche ; aucun mécanisme interne n’est établi. Ajustement au rig non validé.",
+      "exactArsenalAssets": [
+        {
+          "id": "stone-heart-extended-blade-a-neca",
+          "src": "/assets/produced-arsenal/stone-heart-extended-blade-a-neca.png",
+          "referenceIds": [
+            "v182-stone-lames-poignet-stone-heart-blades-deployees-a-enficher"
+          ],
+          "models": [
+            {
+              "entryId": "stone-heart-wrist-blades",
+              "role": "main",
+              "state": "extended",
+              "binding": {
+                "kind": "weapon",
+                "id": "wristblades"
+              }
+            }
+          ],
+          "workshopReferences": [
+            {
+              "id": "v182-stone-lames-poignet-stone-heart-blades-deployees-a-enficher",
+              "label": "Stone Heart — blades déployées à enficher",
+              "unlinked": false,
+              "exactArsenalChoices": [
+                "stone-heart-wrist-blades"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-20261204:feral-mandibles-open-neca-r2",
+      "label": "Feral — mandibules ouvertes NECA, révision 2",
+      "groupId": "customisation-feral",
+      "kind": "equipment",
+      "src": "/game/imports/archive-recovery-20261204/customisation-lot05/feral-mandibles-open-neca-r2.png",
+      "expectedSha256": "2ba37cde07ca4023ade65ec82c506b767478f0fe5921df6c8a7486262f6ca2c1",
+      "expectedWidth": 1312,
+      "expectedHeight": 1199,
+      "available": true,
+      "bytes": 1487534,
+      "sha256": "2ba37cde07ca4023ade65ec82c506b767478f0fe5921df6c8a7486262f6ca2c1",
+      "width": 1312,
+      "height": 1199,
+      "readFrom": "git-HEAD",
+      "sourceArchive": "YAUTJA_CUSTOMISATION_LOT07_20261204.zip",
+      "sourcePath": "sprites/feral-mandibles-open-neca-r2.png",
+      "producerStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "rigReadyInArchive": false,
+      "humanArtValidated": false,
+      "sourceNote": "Préférer R2 : la réduction de largeur rapproche nettement la silhouette de la photographie, sans perte d’une pointe ni fermeture d’ouverture. L’écart demeure +6,0 % et les limites de détail de R1 subsistent ; ce choix reste une préférence de travail non certifiée. Ajustement au rig non validé.",
+      "exactArsenalAssets": []
+    },
+    {
+      "id": "archive-20261204:feral-hand-pose-f-neca-r2",
+      "label": "Feral — main de pose F NECA, révision 2",
+      "groupId": "customisation-feral",
+      "kind": "equipment",
+      "src": "/game/imports/archive-recovery-20261204/customisation-lot05/feral-hand-pose-f-neca-r2.png",
+      "expectedSha256": "82428d916c5538a57b07d16b5de5e02aaf41282a909ef1d1b74b98c2910c69b7",
+      "expectedWidth": 1024,
+      "expectedHeight": 1536,
+      "available": true,
+      "bytes": 1903862,
+      "sha256": "82428d916c5538a57b07d16b5de5e02aaf41282a909ef1d1b74b98c2910c69b7",
+      "width": 1024,
+      "height": 1536,
+      "readFrom": "git-HEAD",
+      "sourceArchive": "YAUTJA_CUSTOMISATION_LOT07_20261204.zip",
+      "sourcePath": "sprites/feral-hand-pose-f-neca-r2.png",
+      "producerStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "rigReadyInArchive": false,
+      "humanArtValidated": false,
+      "sourceNote": "Préférer R2 : l’ordre des deux pointes est corrigé et le rapport global se rapproche de la source, sans obturer l’ouverture. Il reste +10,5 % de largeur relative et des volumes trop épais. La préférence repose sur ces deux progrès vérifiés, pas sur le seul numéro de révision. Ajustement au rig non validé.",
+      "exactArsenalAssets": []
+    },
+    {
+      "id": "archive-20261204:clan-leader-staff-neca-r2",
+      "label": "Clan Leader — bâton unique — révision 2",
+      "groupId": "customisation-clan-leader",
+      "kind": "equipment",
+      "src": "/game/imports/archive-recovery-20261204/customisation-lot05/clan-leader-staff-neca-r2.png",
+      "expectedSha256": "3479ca9b799477523afdc99211060100b7aa85ffc4bc10a585bf8104c32895b3",
+      "expectedWidth": 724,
+      "expectedHeight": 2172,
+      "available": true,
+      "bytes": 515556,
+      "sha256": "3479ca9b799477523afdc99211060100b7aa85ffc4bc10a585bf8104c32895b3",
+      "width": 724,
+      "height": 2172,
+      "readFrom": "git-HEAD",
+      "sourceArchive": "YAUTJA_CUSTOMISATION_LOT07_20261204.zip",
+      "sourcePath": "sprites/clan-leader-staff-neca-r2.png",
+      "producerStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "rigReadyInArchive": false,
+      "humanArtValidated": false,
+      "sourceNote": "R2 est préférée comme version de travail : la tige supérieure passe d’environ 16,6 % à 19,3 % de la hauteur utile, plus près des 21,0 % photographiques, et les deux têtes asymétriques ainsi que leurs évidements transparents restent identifiables. La cible de 20–22 % et les marges de 4 % ne sont pas atteintes ; légère redistribution des longueurs du grip et de l’ensemble inférieur. R1 reste conservée, et aucune fidélité 1:1 n’est certifiée. Ajustement au rig non validé.",
+      "exactArsenalAssets": [
+        {
+          "id": "clan-leader-staff-neca-r2",
+          "src": "/assets/produced-arsenal/clan-leader-staff-neca-r2.png",
+          "referenceIds": [
+            "v182-clan-arme-clan-leader-baton-unique"
+          ],
+          "models": [
+            {
+              "entryId": "clan-leader-staff-neca",
+              "role": "main",
+              "state": "default",
+              "binding": {
+                "kind": "weapon",
+                "id": "polearm"
+              }
+            }
+          ],
+          "workshopReferences": [
+            {
+              "id": "v182-clan-arme-clan-leader-baton-unique",
+              "label": "Clan Leader — bâton unique",
+              "unlinked": false,
+              "exactArsenalChoices": [
+                "clan-leader-staff-neca"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-20261204:lasershot-grappling-hook-neca-r2",
+      "label": "Lasershot — grappin et câble NECA, révision 2",
+      "groupId": "customisation-lasershot",
+      "kind": "equipment",
+      "src": "/game/imports/archive-recovery-20261204/customisation-lot05/lasershot-grappling-hook-neca-r2.png",
+      "expectedSha256": "1ee9a1824e4b91aca91b4a62c37b151532b02a4a24d176c5d82c9042f5e8829d",
+      "expectedWidth": 887,
+      "expectedHeight": 1774,
+      "available": true,
+      "bytes": 275167,
+      "sha256": "1ee9a1824e4b91aca91b4a62c37b151532b02a4a24d176c5d82c9042f5e8829d",
+      "width": 887,
+      "height": 1774,
+      "readFrom": "git-HEAD",
+      "sourceArchive": "YAUTJA_CUSTOMISATION_LOT07_20261204.zip",
+      "sourcePath": "sprites/lasershot-grappling-hook-neca-r2.png",
+      "producerStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "rigReadyInArchive": false,
+      "humanArtValidated": false,
+      "sourceNote": "Préférer lasershot-grappling-hook-neca-r2 comme version de travail : la tête revient presque exactement au rapport largeur/hauteur de la photo, le câble devient sensiblement plus fin et proche de la plage de référence, et les marges augmentent sans couper les extrémités. Cette amélioration locale prime sur le rapport global de R1, qui paraissait proche parce que la tête surdimensionnée compensait en partie une amplitude latérale différente. R2 reste non validée : courbes globalement moins étalées, marges inférieures aux 4 % demandés, revers et section du câble inconnus. Ajustement au rig non validé.",
+      "exactArsenalAssets": [
+        {
+          "id": "lasershot-grappling-hook-neca-r2",
+          "src": "/assets/produced-arsenal/lasershot-grappling-hook-neca-r2.png",
+          "referenceIds": [
+            "arme-necalaser-lasershot-grappin-du-cannon"
+          ],
+          "models": [
+            {
+              "entryId": "lasershot-grappling-hook-neca",
+              "role": "main",
+              "state": "default",
+              "binding": {
+                "kind": "weapon",
+                "id": "grappling-hook"
+              }
+            },
+            {
+              "entryId": "lasershot-assault-cannon-neca",
+              "role": "projectile",
+              "state": "default",
+              "binding": {
+                "kind": "weapon",
+                "id": "grappling-hook"
+              }
+            }
+          ],
+          "workshopReferences": [
+            {
+              "id": "arme-necalaser-lasershot-grappin-du-cannon",
+              "label": "Lasershot — grappin du cannon",
+              "unlinked": false,
+              "exactArsenalChoices": [
+                "lasershot-grappling-hook-neca"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-20261204:stone-heart-hand-lower-neca",
+      "label": "Stone Heart — main alternative inférieure NECA",
+      "groupId": "customisation-stone-heart",
+      "kind": "equipment",
+      "src": "/game/imports/archive-recovery-20261204/customisation-lot05/stone-heart-hand-lower-neca.png",
+      "expectedSha256": "aa47561f089823fa72f995cfed0ee7c64d3c55980f97ae14bc6027eac70af7c7",
+      "expectedWidth": 1086,
+      "expectedHeight": 1448,
+      "available": true,
+      "bytes": 1272712,
+      "sha256": "aa47561f089823fa72f995cfed0ee7c64d3c55980f97ae14bc6027eac70af7c7",
+      "width": 1086,
+      "height": 1448,
+      "readFrom": "git-HEAD",
+      "sourceArchive": "YAUTJA_CUSTOMISATION_LOT07_20261204.zip",
+      "sourcePath": "sprites/stone-heart-hand-lower-neca.png",
+      "producerStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "rigReadyInArchive": false,
+      "humanArtValidated": false,
+      "sourceNote": "La main isolée inférieure reprend la bonne vue dorsale oblique, les trois griffes vers le haut-gauche et une proportion globale proche (−2,1 % de largeur relative). La projection cutanée en haut à droite est trop haute : elle dépasse désormais la griffe la plus haute, contrairement à la photo. Bonne candidate de travail, détail de silhouette à corriger. Ajustement au rig non validé.",
+      "exactArsenalAssets": []
+    },
+    {
+      "id": "archive-20261204:stone-heart-mandible-module-a-neca",
+      "label": "Stone Heart — module de mandibule A NECA",
+      "groupId": "customisation-stone-heart",
+      "kind": "equipment",
+      "src": "/game/imports/archive-recovery-20261204/customisation-lot05/stone-heart-mandible-module-a-neca.png",
+      "expectedSha256": "b487b124c4e213a4a10fe3bd66592cb528f510de421b19044aa92b5607f3213d",
+      "expectedWidth": 1122,
+      "expectedHeight": 1402,
+      "available": true,
+      "bytes": 1057459,
+      "sha256": "b487b124c4e213a4a10fe3bd66592cb528f510de421b19044aa92b5607f3213d",
+      "width": 1122,
+      "height": 1402,
+      "readFrom": "git-HEAD",
+      "sourceArchive": "YAUTJA_CUSTOMISATION_LOT07_20261204.zip",
+      "sourcePath": "sprites/stone-heart-mandible-module-a-neca.png",
+      "producerStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "rigReadyInArchive": false,
+      "humanArtValidated": false,
+      "sourceNote": "Le module de gauche est bien reproduit comme une pièce isolée en C ouverte vers la gauche, avec le clip vert à droite. Le rapport global est proche (−1,9 %), mais la pointe basse s’étend trop vers la gauche : l’asymétrie entre les deux pointes est atténuée. Candidate non certifiée de cette vue, sans état ouvert/fermé ou latéralité anatomique déduits. Ajustement au rig non validé.",
+      "exactArsenalAssets": []
+    },
+    {
+      "id": "archive-20261204:stone-heart-mandible-module-b-neca",
+      "label": "Stone Heart — module de mandibule B NECA",
+      "groupId": "customisation-stone-heart",
+      "kind": "equipment",
+      "src": "/game/imports/archive-recovery-20261204/customisation-lot05/stone-heart-mandible-module-b-neca.png",
+      "expectedSha256": "46833c234039f8e0f02b63faf8e32e54424e76691ac31928aaa36dd31d8960ab",
+      "expectedWidth": 1122,
+      "expectedHeight": 1402,
+      "available": true,
+      "bytes": 758572,
+      "sha256": "46833c234039f8e0f02b63faf8e32e54424e76691ac31928aaa36dd31d8960ab",
+      "width": 1122,
+      "height": 1402,
+      "readFrom": "git-HEAD",
+      "sourceArchive": "YAUTJA_CUSTOMISATION_LOT07_20261204.zip",
+      "sourcePath": "sprites/stone-heart-mandible-module-b-neca.png",
+      "producerStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "rigReadyInArchive": false,
+      "humanArtValidated": false,
+      "sourceNote": "Le module de droite conserve sa forme plus étirée, son ouverture à gauche et le clip oblique à droite. Il est légèrement trop étroit relativement à la hauteur (−3,8 %) et l’avancée supplémentaire de la pointe basse est réduite. La vue reste utile comme candidate distincte de A, avec une texture reconstruite non certifiée. Ajustement au rig non validé.",
+      "exactArsenalAssets": []
+    },
+    {
+      "id": "archive-20261204:emissary1-rifle-packout-view-neca",
+      "label": "Emissary #1 — fusil, vue de la planche NECA",
+      "groupId": "customisation-emissary1",
+      "kind": "equipment",
+      "src": "/game/imports/archive-recovery-20261204/customisation-lot05/emissary1-rifle-packout-view-neca.png",
+      "expectedSha256": "a83688e2e1db69a85bb162a14e98e165ac12a5c711a683e99cf0b636ef4fdaa9",
+      "expectedWidth": 887,
+      "expectedHeight": 1774,
+      "available": true,
+      "bytes": 763610,
+      "sha256": "a83688e2e1db69a85bb162a14e98e165ac12a5c711a683e99cf0b636ef4fdaa9",
+      "width": 887,
+      "height": 1774,
+      "readFrom": "git-HEAD",
+      "sourceArchive": "YAUTJA_CUSTOMISATION_LOT07_20261204.zip",
+      "sourcePath": "sprites/emissary1-rifle-packout-view-neca.png",
+      "producerStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "rigReadyInArchive": false,
+      "humanArtValidated": false,
+      "sourceNote": "La vue Emissary #1 reprend l’orientation et les détails propres à sa photographie NECA. Le rapport largeur/hauteur est 0.2946, contre 0.3033 dans la source (-2.9 %). Candidate de travail avec réserves sur les microdétails, les petits résidus alpha et les marges. Les deux sorties sont deux vues et deux déclarations liées à un seul regroupement provisoire de dessin ; elles ne certifient pas deux modèles physiques distincts. Ajustement au rig non validé.",
+      "exactArsenalAssets": [
+        {
+          "id": "emissary1-rifle-packout-view-neca",
+          "src": "/assets/produced-arsenal/emissary1-rifle-packout-view-neca.png",
+          "referenceIds": [
+            "v183-emissary1-arme-emissary-1-rifle"
+          ],
+          "models": [
+            {
+              "entryId": "emissary-neca-rifle",
+              "role": "main",
+              "state": "default",
+              "binding": {
+                "kind": "weapon",
+                "id": "rifle"
+              }
+            }
+          ],
+          "workshopReferences": [
+            {
+              "id": "v183-emissary1-arme-emissary-1-rifle",
+              "label": "Emissary #1 — rifle",
+              "unlinked": false,
+              "exactArsenalChoices": [
+                "emissary-neca-rifle"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-20261204:emissary2-rifle-packout-view-neca",
+      "label": "Emissary #2 — fusil, vue de la planche NECA",
+      "groupId": "customisation-emissary2",
+      "kind": "equipment",
+      "src": "/game/imports/archive-recovery-20261204/customisation-lot05/emissary2-rifle-packout-view-neca.png",
+      "expectedSha256": "6f1056c7e886f224cb81408a90e78ffdea4abac9e541f09fe95a6425748fe486",
+      "expectedWidth": 968,
+      "expectedHeight": 1624,
+      "available": true,
+      "bytes": 621816,
+      "sha256": "6f1056c7e886f224cb81408a90e78ffdea4abac9e541f09fe95a6425748fe486",
+      "width": 968,
+      "height": 1624,
+      "readFrom": "git-HEAD",
+      "sourceArchive": "YAUTJA_CUSTOMISATION_LOT07_20261204.zip",
+      "sourcePath": "sprites/emissary2-rifle-packout-view-neca.png",
+      "producerStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "rigReadyInArchive": false,
+      "humanArtValidated": false,
+      "sourceNote": "La vue Emissary #2 reprend l’orientation et les détails propres à sa photographie NECA. Le rapport largeur/hauteur est 0.3123, contre 0.2982 dans la source (+4.7 %). Candidate de travail avec réserves sur les microdétails, les petits résidus alpha et les marges. Les deux sorties sont deux vues et deux déclarations liées à un seul regroupement provisoire de dessin ; elles ne certifient pas deux modèles physiques distincts. Ajustement au rig non validé.",
+      "exactArsenalAssets": [
+        {
+          "id": "emissary2-rifle-packout-view-neca",
+          "src": "/assets/produced-arsenal/emissary2-rifle-packout-view-neca.png",
+          "referenceIds": [
+            "v183-emissary2-arme-emissary-2-rifle"
+          ],
+          "models": [
+            {
+              "entryId": "emissary-neca-rifle",
+              "role": "alternate",
+              "state": "alternate",
+              "binding": {
+                "kind": "weapon",
+                "id": "rifle"
+              }
+            },
+            {
+              "entryId": "emissary2-neca-rifle-view",
+              "role": "main",
+              "state": "default",
+              "binding": {
+                "kind": "weapon",
+                "id": "rifle"
+              }
+            }
+          ],
+          "workshopReferences": [
+            {
+              "id": "v183-emissary2-arme-emissary-2-rifle",
+              "label": "Emissary #2 — rifle",
+              "unlinked": false,
+              "exactArsenalChoices": [
+                "emissary2-neca-rifle-view"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-20261204:warrior-battle-axe-neca",
+      "label": "Warrior — hache NECA",
+      "groupId": "customisation-warrior",
+      "kind": "equipment",
+      "src": "/game/imports/archive-recovery-20261204/customisation-lot05/warrior-battle-axe-neca.png",
+      "expectedSha256": "32e69589e7098899ebe93e9353c8d2130b8cc0bb53c46b05313c45294eb81bae",
+      "expectedWidth": 1024,
+      "expectedHeight": 1536,
+      "available": true,
+      "bytes": 1318851,
+      "sha256": "32e69589e7098899ebe93e9353c8d2130b8cc0bb53c46b05313c45294eb81bae",
+      "width": 1024,
+      "height": 1536,
+      "readFrom": "git-HEAD",
+      "sourceArchive": "YAUTJA_CUSTOMISATION_LOT07_20261204.zip",
+      "sourcePath": "sprites/warrior-battle-axe-neca.png",
+      "producerStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "rigReadyInArchive": false,
+      "humanArtValidated": false,
+      "sourceNote": "Hache correctement identifiée, orientation, grande lame en croissant, hampe et pointe terminale présentes. La silhouette est cependant élargie d’environ 7,0 % relativement à sa hauteur, et les marges verticales sont très étroites. Le halo de l’aperçu ne constitue pas un fond opaque : il s’agit principalement de RGB sous alpha 0. Ajustement au rig non validé.",
+      "exactArsenalAssets": [
+        {
+          "id": "warrior-battle-axe-neca",
+          "src": "/assets/produced-arsenal/warrior-battle-axe-neca.png",
+          "referenceIds": [
+            "arme-necaother-warrior-fleau-et-hache-neca"
+          ],
+          "models": [
+            {
+              "entryId": "warrior-battle-axe-neca",
+              "role": "main",
+              "state": "default",
+              "binding": {
+                "kind": "weapon",
+                "id": "heavy-melee"
+              }
+            }
+          ],
+          "workshopReferences": [
+            {
+              "id": "arme-necaother-warrior-fleau-et-hache-neca",
+              "label": "Warrior — fléau et hache NECA",
+              "unlinked": false,
+              "exactArsenalChoices": [
+                "warrior-battle-axe-neca",
+                "warrior-flail-neca"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-20261204:boar-removable-chest-armor-neca",
+      "label": "Boar — plastron amovible NECA",
+      "groupId": "customisation-boar",
+      "kind": "equipment",
+      "src": "/game/imports/archive-recovery-20261204/customisation-lot05/boar-removable-chest-armor-neca.png",
+      "expectedSha256": "86d91f0b4b56aafc51f189e7b4404b2e4642e264a67feba5efab0b6419d0ea77",
+      "expectedWidth": 1334,
+      "expectedHeight": 1179,
+      "available": true,
+      "bytes": 1864567,
+      "sha256": "86d91f0b4b56aafc51f189e7b4404b2e4642e264a67feba5efab0b6419d0ea77",
+      "width": 1334,
+      "height": 1179,
+      "readFrom": "working-tree",
+      "sourceArchive": "YAUTJA_CUSTOMISATION_LOT07_20261204.zip",
+      "sourcePath": "sprites/boar-removable-chest-armor-neca.png",
+      "producerStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "rigReadyInArchive": false,
+      "humanArtValidated": false,
+      "sourceNote": "La bonne pièce métallique détachée est représentée, avec ses deux lobes pectoraux et son prolongement inférieur asymétrique. Le rapport global est très proche de la photo (−0,4 %). L’intérieur noir du col reste une surface opaque, tandis que les espaces extérieurs sont transparents. Les micro-reliefs et le raccord au corps ne sont pas validés. Ajustement au rig non validé.",
+      "exactArsenalAssets": []
+    },
+    {
+      "id": "archive-20261204:boar-removable-shoulder-cannon-neca",
+      "label": "Boar — canon d’épaule amovible NECA",
+      "groupId": "customisation-boar",
+      "kind": "equipment",
+      "src": "/game/imports/archive-recovery-20261204/customisation-lot05/boar-removable-shoulder-cannon-neca.png",
+      "expectedSha256": "8e9118c5e54ece06d75bd3fa6f11cc2d9f88e1018677781099e16ceaa08dc419",
+      "expectedWidth": 1536,
+      "expectedHeight": 1024,
+      "available": true,
+      "bytes": 1925300,
+      "sha256": "8e9118c5e54ece06d75bd3fa6f11cc2d9f88e1018677781099e16ceaa08dc419",
+      "width": 1536,
+      "height": 1024,
+      "readFrom": "git-HEAD",
+      "sourceArchive": "YAUTJA_CUSTOMISATION_LOT07_20261204.zip",
+      "sourcePath": "sprites/boar-removable-shoulder-cannon-neca.png",
+      "producerStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "rigReadyInArchive": false,
+      "humanArtValidated": false,
+      "sourceNote": "Le petit canon articulé détaché est correctement sélectionné et orienté vers la gauche. Carter, pivot circulaire, bras court et tenon inférieur restent cohérents. Le rapport global est quasiment identique à la projection source (−0,03 %). Les détails mécaniques fins sont plus affirmés que les pixels de référence ne le permettent ; le halo apparent est invisible sous alpha 0. Ajustement au rig non validé.",
+      "exactArsenalAssets": [
+        {
+          "id": "boar-removable-shoulder-cannon-neca",
+          "src": "/assets/produced-arsenal/boar-removable-shoulder-cannon-neca.png",
+          "referenceIds": [
+            "plasmacaster-necaother-boar-canon-depaule-amovible"
+          ],
+          "models": [
+            {
+              "entryId": "boar-removable-shoulder-cannon-neca",
+              "role": "main",
+              "state": "default",
+              "binding": {
+                "kind": "weapon",
+                "id": "plasma-caster"
+              }
+            }
+          ],
+          "workshopReferences": [
+            {
+              "id": "plasmacaster-necaother-boar-canon-depaule-amovible",
+              "label": "Boar — canon d'épaule amovible",
+              "unlinked": false,
+              "exactArsenalChoices": [
+                "boar-removable-shoulder-cannon-neca"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-20261204:stone-heart-hand-upper-neca-r2",
+      "label": "Stone Heart — main alternative supérieure NECA · R2",
+      "groupId": "customisation-stone-heart",
+      "kind": "equipment",
+      "src": "/game/imports/archive-recovery-20261204/customisation-lot05/stone-heart-hand-upper-neca-r2.png",
+      "expectedSha256": "2f7e92118858ef34b9e150f625a464e48f4e95c7196afd0a8a5e7c1e1b652914",
+      "expectedWidth": 1122,
+      "expectedHeight": 1402,
+      "available": true,
+      "bytes": 1142890,
+      "sha256": "2f7e92118858ef34b9e150f625a464e48f4e95c7196afd0a8a5e7c1e1b652914",
+      "width": 1122,
+      "height": 1402,
+      "readFrom": "git-HEAD",
+      "sourceArchive": "YAUTJA_CUSTOMISATION_LOT07_20261204.zip",
+      "sourcePath": "sprites/stone-heart-hand-upper-neca-r2.png",
+      "producerStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "rigReadyInArchive": false,
+      "humanArtValidated": false,
+      "sourceNote": "R2 est préférée : elle rétablit l’ordre droite la plus haute, gauche ensuite, centre la plus basse, et rapproche fortement leur étagement de la photo. Les décalages gauche/centre passent à 1,61 % / 3,14 % de la hauteur contre 1,96 % / 3,64 % dans la source. La largeur reste environ 4,9 % excessive, mais elle ne régresse pas et ne neutralise pas le progrès ciblé. Aucun défaut majeur nouveau de silhouette ou d’alpha n’est identifié. Ce choix porte sur une candidate de travail, pas sur une certification 1:1. Ajustement au rig non validé.",
+      "exactArsenalAssets": []
+    },
+    {
+      "id": "archive-20261204:feral-hand-pose-a-neca-r3",
+      "label": "Feral — main de pose A NECA · R3",
+      "groupId": "customisation-feral",
+      "kind": "equipment",
+      "src": "/game/imports/archive-recovery-20261204/customisation-lot05/feral-hand-pose-a-neca-r3.png",
+      "expectedSha256": "917fa85fac4f02848e018fb1c9ebc084cb09fe2b976500290bb23fe2b612934a",
+      "expectedWidth": 940,
+      "expectedHeight": 1672,
+      "available": true,
+      "bytes": 1480656,
+      "sha256": "917fa85fac4f02848e018fb1c9ebc084cb09fe2b976500290bb23fe2b612934a",
+      "width": 940,
+      "height": 1672,
+      "readFrom": "git-HEAD",
+      "sourceArchive": "YAUTJA_CUSTOMISATION_LOT07_20261204.zip",
+      "sourcePath": "sprites/feral-hand-pose-a-neca-r3.png",
+      "producerStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "rigReadyInArchive": false,
+      "humanArtValidated": false,
+      "sourceNote": "R3 est préférée à R1 et R2 : la face est dorsale, la pose est compacte, la projection extérieure droite est la plus haute et aucun relief digitiforme supplémentaire n’apparaît à gauche. Le rapport L/H passe à 0,553293, soit −1,06 % de la source, contre +4,04 % en R1 et +20,54 % en R2. Ces gains de face, d’agencement et de silhouette sont globaux. R1 cesse d’être la version historique préférée ; R2 reste une tentative non promue. L’étagement des extrémités, la texture et la forme exacte du connecteur restent non validés. Ajustement au rig non validé.",
+      "exactArsenalAssets": []
+    },
+    {
+      "id": "archive-20261204:fugitive-lab-hand-grip-neca",
+      "label": "Fugitive Lab Escape — main de préhension NECA",
+      "groupId": "customisation-fugitive-lab-escape",
+      "kind": "equipment",
+      "src": "/game/imports/archive-recovery-20261204/customisation-lot05/fugitive-lab-hand-grip-neca.png",
+      "expectedSha256": "bde995cdcd389bd52e1ee99a96c06de460f2626dfc208725fe99f48f82de62ef",
+      "expectedWidth": 1122,
+      "expectedHeight": 1402,
+      "available": true,
+      "bytes": 917719,
+      "sha256": "bde995cdcd389bd52e1ee99a96c06de460f2626dfc208725fe99f48f82de62ef",
+      "width": 1122,
+      "height": 1402,
+      "readFrom": "git-HEAD",
+      "sourceArchive": "YAUTJA_CUSTOMISATION_LOT07_20261204.zip",
+      "sourcePath": "sprites/fugitive-lab-hand-grip-neca.png",
+      "producerStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "rigReadyInArchive": false,
+      "humanArtValidated": false,
+      "sourceNote": "La silhouette dorsale rouge et noire, les doigts repliés et le tenon beige orienté vers le bas sont reconnaissables. La proportion globale est proche (−4,0 % de largeur relative), mais le jour de préhension est plus ouvert localement que dans la petite photo. Cette image couvre une des trois mains détachées produites ; la déclaration de cinq mains reste partielle, à 3/5. Ajustement au rig non validé.",
+      "exactArsenalAssets": []
+    },
+    {
+      "id": "archive-20261204:fugitive-lab-hand-fist-upper-left-neca",
+      "label": "Fugitive Lab Escape — poing supérieur gauche de la planche NECA",
+      "groupId": "customisation-fugitive-lab-escape",
+      "kind": "equipment",
+      "src": "/game/imports/archive-recovery-20261204/customisation-lot05/fugitive-lab-hand-fist-upper-left-neca.png",
+      "expectedSha256": "351aa16324db010bf7731eb0b9524d31a1990bf34f0a9080c190f838cdc79e01",
+      "expectedWidth": 1024,
+      "expectedHeight": 1536,
+      "available": true,
+      "bytes": 1436806,
+      "sha256": "351aa16324db010bf7731eb0b9524d31a1990bf34f0a9080c190f838cdc79e01",
+      "width": 1024,
+      "height": 1536,
+      "readFrom": "git-HEAD",
+      "sourceArchive": "YAUTJA_CUSTOMISATION_LOT07_20261204.zip",
+      "sourcePath": "sprites/fugitive-lab-hand-fist-upper-left-neca.png",
+      "producerStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "rigReadyInArchive": false,
+      "humanArtValidated": false,
+      "sourceNote": "Le poing compact oblique correspond à la pièce détachée située en haut à gauche des deux poings. Son rapport largeur/hauteur est proche de la source (+1,6 %). Le halo brun apparent du fichier est stocké sous alpha nul et ne constitue pas un fond opaque. Cette vue participe à la couverture partielle Fugitive 3/5, sans attribution de côté anatomique. Ajustement au rig non validé.",
+      "exactArsenalAssets": []
+    },
+    {
+      "id": "archive-20261204:fugitive-lab-hand-fist-lower-right-neca",
+      "label": "Fugitive Lab Escape — poing inférieur droit de la planche NECA",
+      "groupId": "customisation-fugitive-lab-escape",
+      "kind": "equipment",
+      "src": "/game/imports/archive-recovery-20261204/customisation-lot05/fugitive-lab-hand-fist-lower-right-neca.png",
+      "expectedSha256": "2667cc90c846100d70f1dd48164667e4e5e63be3c18fc303143e43973d91e608",
+      "expectedWidth": 1086,
+      "expectedHeight": 1448,
+      "available": true,
+      "bytes": 852754,
+      "sha256": "2667cc90c846100d70f1dd48164667e4e5e63be3c18fc303143e43973d91e608",
+      "width": 1086,
+      "height": 1448,
+      "readFrom": "git-HEAD",
+      "sourceArchive": "YAUTJA_CUSTOMISATION_LOT07_20261204.zip",
+      "sourcePath": "sprites/fugitive-lab-hand-fist-lower-right-neca.png",
+      "producerStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "rigReadyInArchive": false,
+      "humanArtValidated": false,
+      "sourceNote": "La vue propre au poing inférieur droit de la planche est conservée, avec ses reliefs supérieurs irréguliers et sa grande plage crème tachetée. Le rapport global diffère d’environ +0,9 % de celui de la source. Il s’agit d’une des trois mains détachées produites, sans preuve de côté anatomique ni complétude du jeu de cinq mains. Ajustement au rig non validé.",
+      "exactArsenalAssets": []
+    },
+    {
+      "id": "archive-20261204:lasershot-detachable-claw-neca",
+      "label": "Lasershot — main mécanique à griffes amovible NECA",
+      "groupId": "customisation-lasershot",
+      "kind": "equipment",
+      "src": "/game/imports/archive-recovery-20261204/customisation-lot05/lasershot-detachable-claw-neca.png",
+      "expectedSha256": "f0bdc36a74b2187729537eaa34ebbd5d0eecdbfd485b6a72e2d4312b1329c5be",
+      "expectedWidth": 1149,
+      "expectedHeight": 1369,
+      "available": true,
+      "bytes": 1058031,
+      "sha256": "f0bdc36a74b2187729537eaa34ebbd5d0eecdbfd485b6a72e2d4312b1329c5be",
+      "width": 1149,
+      "height": 1369,
+      "readFrom": "git-HEAD",
+      "sourceArchive": "YAUTJA_CUSTOMISATION_LOT07_20261204.zip",
+      "sourcePath": "sprites/lasershot-detachable-claw-neca.png",
+      "producerStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "rigReadyInArchive": false,
+      "humanArtValidated": false,
+      "sourceNote": "L’accessoire mécanique assemblé conserve sa projection : doigts étagés vers le haut, pointe la plus longue vers la droite du groupe central, parties plus courtes à gauche et élément latéral articulé recourbé vers le haut à droite. Le ratio global est environ 4,4 % plus étroit que dans la source. Une seule main assemblée est représentée, sans décomposition en sous-lames ni compte canonique de pièces cachées. Ajustement au rig non validé.",
+      "exactArsenalAssets": [
+        {
+          "id": "lasershot-detachable-claw-neca",
+          "src": "/assets/produced-arsenal/lasershot-detachable-claw-neca.png",
+          "referenceIds": [
+            "trophee-necalaser-lasershot-griffes-amovibles"
+          ],
+          "models": [],
+          "workshopReferences": [
+            {
+              "id": "trophee-necalaser-lasershot-griffes-amovibles",
+              "label": "Lasershot — griffes amovibles",
+              "unlinked": false,
+              "exactArsenalChoices": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-20261204:shaman-ritual-staff-neca-r2",
+      "label": "Shaman — bâton rituel NECA · R2",
+      "groupId": "customisation-shaman",
+      "kind": "equipment",
+      "src": "/game/imports/archive-recovery-20261204/customisation-lot05/shaman-ritual-staff-neca-r2.png",
+      "expectedSha256": "f7d16dbcc72afd326e47f17177c70550308325ec80770f74e02a93fc4f0c2d69",
+      "expectedWidth": 724,
+      "expectedHeight": 2172,
+      "available": true,
+      "bytes": 272442,
+      "sha256": "f7d16dbcc72afd326e47f17177c70550308325ec80770f74e02a93fc4f0c2d69",
+      "width": 724,
+      "height": 2172,
+      "readFrom": "git-HEAD",
+      "sourceArchive": "YAUTJA_CUSTOMISATION_LOT07_20261204.zip",
+      "sourcePath": "sprites/shaman-ritual-staff-neca-r2.png",
+      "producerStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "rigReadyInArchive": false,
+      "humanArtValidated": false,
+      "sourceNote": "R2 préférée à R1 pour la répartition des longueurs : le bas des pendentifs revient à 34,2 % de la hauteur totale, contre 42,4 % en R1 et 34,4 % dans la photo ; la hampe finale retrouve 25,7 %, contre 18,0 % en R1 et 24,5 % dans la source. Les marges atteignent 5,0 % en haut et 4,1 % en bas. La tête reste trop étroite de 9,6 % relativement à la hauteur, mais cet écart absolu est inférieur à l’élargissement de 29,6 % de R1. Préférence de travail uniquement, sans certification 1:1. Ajustement au rig non validé.",
+      "exactArsenalAssets": [
+        {
+          "id": "shaman-ritual-staff-neca-r2",
+          "src": "/assets/produced-arsenal/shaman-ritual-staff-neca-r2.png",
+          "referenceIds": [
+            "arme-necaother-shaman-baton-rituel"
+          ],
+          "models": [
+            {
+              "entryId": "shaman-ritual-staff-neca",
+              "role": "main",
+              "state": "default",
+              "binding": {
+                "kind": "weapon",
+                "id": "polearm"
+              }
+            }
+          ],
+          "workshopReferences": [
+            {
+              "id": "arme-necaother-shaman-baton-rituel",
+              "label": "Shaman — bâton rituel",
+              "unlinked": false,
+              "exactArsenalChoices": [
+                "shaman-ritual-staff-neca"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-20261204:snake-double-bladed-scythe-neca",
+      "label": "Snake — faux double lame NECA",
+      "groupId": "customisation-snake",
+      "kind": "equipment",
+      "src": "/game/imports/archive-recovery-20261204/customisation-lot05/snake-double-bladed-scythe-neca.png",
+      "expectedSha256": "587a8fbfd8653e0070cff94a835b58660ad7418d5f94696f24560644eb3b255e",
+      "expectedWidth": 1312,
+      "expectedHeight": 1199,
+      "available": true,
+      "bytes": 711873,
+      "sha256": "587a8fbfd8653e0070cff94a835b58660ad7418d5f94696f24560644eb3b255e",
+      "width": 1312,
+      "height": 1199,
+      "readFrom": "git-HEAD",
+      "sourceArchive": "YAUTJA_CUSTOMISATION_LOT07_20261204.zip",
+      "sourcePath": "sprites/snake-double-bladed-scythe-neca.png",
+      "producerStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "rigReadyInArchive": false,
+      "humanArtValidated": false,
+      "sourceNote": "La faux asymétrique supérieure est correctement identifiée, complète et isolée. L’asymétrie des lames est très proche de la photo, mais l’ensemble est environ 3,7 % plus large relativement à sa hauteur ; les marges haute et basse sont inférieures aux 5 % demandés. Candidate reconnaissable, non certifiée 1:1. Ajustement au rig non validé.",
+      "exactArsenalAssets": [
+        {
+          "id": "snake-double-bladed-scythe-neca",
+          "src": "/assets/produced-arsenal/snake-double-bladed-scythe-neca.png",
+          "referenceIds": [
+            "arme-necasnake-snake-faux-double-lame"
+          ],
+          "models": [
+            {
+              "entryId": "snake-double-bladed-scythe-neca",
+              "role": "main",
+              "state": "default",
+              "binding": {
+                "kind": "weapon",
+                "id": "heavy-melee"
+              }
+            }
+          ],
+          "workshopReferences": [
+            {
+              "id": "arme-necasnake-snake-faux-double-lame",
+              "label": "Snake — faux double lame",
+              "unlinked": false,
+              "exactArsenalChoices": [
+                "snake-double-bladed-scythe-neca"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-20261204:snake-skull-spine-neca",
+      "label": "Snake — trophée crâne et colonne NECA",
+      "groupId": "customisation-snake",
+      "kind": "equipment",
+      "src": "/game/imports/archive-recovery-20261204/customisation-lot05/snake-skull-spine-neca.png",
+      "expectedSha256": "786ec318d014975f0f7690b10aac2b1b48b565bae59ecf6082a071d5654034b9",
+      "expectedWidth": 724,
+      "expectedHeight": 2172,
+      "available": true,
+      "bytes": 1133491,
+      "sha256": "786ec318d014975f0f7690b10aac2b1b48b565bae59ecf6082a071d5654034b9",
+      "width": 724,
+      "height": 2172,
+      "readFrom": "git-HEAD",
+      "sourceArchive": "YAUTJA_CUSTOMISATION_LOT07_20261204.zip",
+      "sourcePath": "sprites/snake-skull-spine-neca.png",
+      "producerStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "rigReadyInArchive": false,
+      "humanArtValidated": false,
+      "sourceNote": "Le trophée crâne-colonne conserve sa silhouette étroite, son orientation et un rapport global proche de la photo (−0,8 % de largeur relative). Les cavités du moulage restent présentes et le composant est complet. Les marges verticales sont trop petites pour respecter le prompt ; la fidélité des reliefs fins reste non validée. Ajustement au rig non validé.",
+      "exactArsenalAssets": []
+    },
+    {
+      "id": "archive-20261204:sinestro-hand-pose-a-neca",
+      "label": "Sinestro — main alternative A NECA",
+      "groupId": "customisation-sinestro",
+      "kind": "equipment",
+      "src": "/game/imports/archive-recovery-20261204/customisation-lot05/sinestro-hand-pose-a-neca.png",
+      "expectedSha256": "d79d24422e7bd7ad83e38200acee32e6c0980bfcdea15a5699004c101a5d71d7",
+      "expectedWidth": 1402,
+      "expectedHeight": 1122,
+      "available": true,
+      "bytes": 1044307,
+      "sha256": "d79d24422e7bd7ad83e38200acee32e6c0980bfcdea15a5699004c101a5d71d7",
+      "width": 1402,
+      "height": 1122,
+      "readFrom": "git-HEAD",
+      "sourceArchive": "YAUTJA_CUSTOMISATION_LOT07_20261204.zip",
+      "sourcePath": "sprites/sinestro-hand-pose-a-neca.png",
+      "producerStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "rigReadyInArchive": false,
+      "humanArtValidated": false,
+      "sourceNote": "La main détachée gauche de la planche est correctement reprise dans sa pose oblique, avec cinq doigts, les marques jaunes et le connecteur orienté vers le bas à droite. Le rapport global est proche de la source (−0,9 %) et les marges atteignent 5 %. Les microdétails sont reconstruits à partir d’une main de seulement 89×86 px et ne sont pas certifiés. Ajustement au rig non validé.",
+      "exactArsenalAssets": []
+    },
+    {
+      "id": "archive-20261204:sinestro-hand-pose-b-neca",
+      "label": "Sinestro — main alternative B NECA",
+      "groupId": "customisation-sinestro",
+      "kind": "equipment",
+      "src": "/game/imports/archive-recovery-20261204/customisation-lot05/sinestro-hand-pose-b-neca.png",
+      "expectedSha256": "df630e909136b32bb1e42f6cdd9465c0bb7fd895dcddbe8b26cbc308226b3cee",
+      "expectedWidth": 1082,
+      "expectedHeight": 1453,
+      "available": true,
+      "bytes": 1039371,
+      "sha256": "df630e909136b32bb1e42f6cdd9465c0bb7fd895dcddbe8b26cbc308226b3cee",
+      "width": 1082,
+      "height": 1453,
+      "readFrom": "git-HEAD",
+      "sourceArchive": "YAUTJA_CUSTOMISATION_LOT07_20261204.zip",
+      "sourcePath": "sprites/sinestro-hand-pose-b-neca.png",
+      "producerStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "rigReadyInArchive": false,
+      "humanArtValidated": false,
+      "sourceNote": "La seconde main détachée est identifiable par sa pose plus verticale, ses cinq doigts et son connecteur inférieur. L’éventail est toutefois élargi : le rapport largeur/hauteur augmente d’environ 8 % par rapport à la source. La marge supérieure reste inférieure à 5 %. Candidate à réviser avant une validation précise. Ajustement au rig non validé.",
+      "exactArsenalAssets": []
+    },
+    {
+      "id": "archive-20261204:kwei-yautja-sword-collapsed-neca",
+      "label": "Kwei — épée Yautja repliée NECA",
+      "groupId": "customisation-kwei",
+      "kind": "equipment",
+      "src": "/game/imports/archive-recovery-20261204/customisation-lot05/kwei-yautja-sword-collapsed-neca.png",
+      "expectedSha256": "fdd1c332a4cf371d2b5fcffca3caeb3fb8c08926106d11a4e95f1e9308845dfa",
+      "expectedWidth": 1024,
+      "expectedHeight": 1536,
+      "available": true,
+      "bytes": 1900216,
+      "sha256": "fdd1c332a4cf371d2b5fcffca3caeb3fb8c08926106d11a4e95f1e9308845dfa",
+      "width": 1024,
+      "height": 1536,
+      "readFrom": "git-HEAD",
+      "sourceArchive": "YAUTJA_CUSTOMISATION_LOT07_20261204.zip",
+      "sourcePath": "sprites/kwei-yautja-sword-collapsed-neca.png",
+      "producerStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "rigReadyInArchive": false,
+      "humanArtValidated": false,
+      "sourceNote": "Le bon état replié est repris avec sa lame compacte, sa garde et sa poignée complète. Sa silhouette est toutefois environ 7,9 % plus étroite relativement à sa hauteur que dans la photo ; les marges haute et basse sont inférieures à 2 %. Le halo visible dans certains affichages est du RGB sous alpha nul, pas un fond opaque à supprimer. Ajustement au rig non validé.",
+      "exactArsenalAssets": [
+        {
+          "id": "kwei-yautja-sword-collapsed-neca",
+          "src": "/assets/produced-arsenal/kwei-yautja-sword-collapsed-neca.png",
+          "referenceIds": [
+            "v182-kwei-arme-secondaire-kwei-epee-yautja-repliee"
+          ],
+          "models": [
+            {
+              "entryId": "kwei-combi-sword-neca",
+              "role": "main",
+              "state": "folded",
+              "binding": {
+                "kind": "weapon",
+                "id": "sword"
+              }
+            }
+          ],
+          "workshopReferences": [
+            {
+              "id": "v182-kwei-arme-secondaire-kwei-epee-yautja-repliee",
+              "label": "Kwei — épée Yautja repliée",
+              "unlinked": false,
+              "exactArsenalChoices": [
+                "kwei-combi-sword-neca"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-20261204:kwei-yautja-sword-extended-neca",
+      "label": "Kwei — épée Yautja déployée NECA",
+      "groupId": "customisation-kwei",
+      "kind": "equipment",
+      "src": "/game/imports/archive-recovery-20261204/customisation-lot05/kwei-yautja-sword-extended-neca.png",
+      "expectedSha256": "e5b85bee945c375502118e4208e9fb79c4a6b5602e1e9f9bda23becca5fafe4d",
+      "expectedWidth": 1024,
+      "expectedHeight": 1536,
+      "available": true,
+      "bytes": 1227336,
+      "sha256": "e5b85bee945c375502118e4208e9fb79c4a6b5602e1e9f9bda23becca5fafe4d",
+      "width": 1024,
+      "height": 1536,
+      "readFrom": "git-HEAD",
+      "sourceArchive": "YAUTJA_CUSTOMISATION_LOT07_20261204.zip",
+      "sourcePath": "sprites/kwei-yautja-sword-extended-neca.png",
+      "producerStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "rigReadyInArchive": false,
+      "humanArtValidated": false,
+      "sourceNote": "La bonne épée longue à poignée droite est isolée et complète, avec un rapport global proche de la photo (+1,6 %). Son cadrage vertical ne respecte pas les 5 % de marge. Le halo gris/rouge aperçu autour de la lame est transparent aux sondes et ne justifie pas une retouche du fond. Ajustement au rig non validé.",
+      "exactArsenalAssets": [
+        {
+          "id": "kwei-yautja-sword-extended-neca",
+          "src": "/assets/produced-arsenal/kwei-yautja-sword-extended-neca.png",
+          "referenceIds": [
+            "v182-kwei-arme-kwei-epee-yautja-deployee"
+          ],
+          "models": [
+            {
+              "entryId": "kwei-combi-sword-neca",
+              "role": "main",
+              "state": "extended",
+              "binding": {
+                "kind": "weapon",
+                "id": "sword"
+              }
+            }
+          ],
+          "workshopReferences": [
+            {
+              "id": "v182-kwei-arme-kwei-epee-yautja-deployee",
+              "label": "Kwei — épée Yautja déployée",
+              "unlinked": false,
+              "exactArsenalChoices": [
+                "kwei-combi-sword-neca"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-20261204:dek-razor-grass-whip-coiled-neca",
+      "label": "Dek — fouet razor grass enroulé NECA",
+      "groupId": "customisation-dek",
+      "kind": "equipment",
+      "src": "/game/imports/archive-recovery-20261204/customisation-lot05/dek-razor-grass-whip-coiled-neca.png",
+      "expectedSha256": "745e0672e653c8f9b002eb0220b9be3920f2acc460c856f1fa3ec5d8bb80c95f",
+      "expectedWidth": 1261,
+      "expectedHeight": 1247,
+      "available": true,
+      "bytes": 875153,
+      "sha256": "745e0672e653c8f9b002eb0220b9be3920f2acc460c856f1fa3ec5d8bb80c95f",
+      "width": 1261,
+      "height": 1247,
+      "readFrom": "git-HEAD",
+      "sourceArchive": "YAUTJA_CUSTOMISATION_LOT07_20261204.zip",
+      "sourcePath": "sprites/dek-razor-grass-whip-coiled-neca.png",
+      "producerStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "rigReadyInArchive": false,
+      "humanArtValidated": false,
+      "sourceNote": "Le bon fouet enroulé est repris avec la bobine à gauche, la poignée supérieure et les lames d’herbe pendantes à droite. Sa silhouette est cependant environ 8,6 % trop large relativement à sa hauteur et la marge basse est insuffisante. La boucle centrale est bien transparente. Ajustement au rig non validé.",
+      "exactArsenalAssets": [
+        {
+          "id": "dek-razor-grass-whip-coiled-neca",
+          "src": "/assets/produced-arsenal/dek-razor-grass-whip-coiled-neca.png",
+          "referenceIds": [
+            "v182-dek-arme-secondaire-dek-fouet-razor-grass-enroule"
+          ],
+          "models": [
+            {
+              "entryId": "dek-whip-neca",
+              "role": "main",
+              "state": "coiled",
+              "binding": {
+                "kind": "weapon",
+                "id": "whip"
+              }
+            }
+          ],
+          "workshopReferences": [
+            {
+              "id": "v182-dek-arme-secondaire-dek-fouet-razor-grass-enroule",
+              "label": "Dek — fouet razor grass enroulé",
+              "unlinked": false,
+              "exactArsenalChoices": [
+                "dek-whip-neca"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-20261204:dek-razor-grass-whip-extended-neca",
+      "label": "Dek — fouet razor grass déployé NECA",
+      "groupId": "customisation-dek",
+      "kind": "equipment",
+      "src": "/game/imports/archive-recovery-20261204/customisation-lot05/dek-razor-grass-whip-extended-neca.png",
+      "expectedSha256": "4b16664e6012e4d67b09d3bb45ebe3b3ecc5d87e650750c22119d3a1dd2ea8ba",
+      "expectedWidth": 1372,
+      "expectedHeight": 1147,
+      "available": true,
+      "bytes": 1052627,
+      "sha256": "4b16664e6012e4d67b09d3bb45ebe3b3ecc5d87e650750c22119d3a1dd2ea8ba",
+      "width": 1372,
+      "height": 1147,
+      "readFrom": "git-HEAD",
+      "sourceArchive": "YAUTJA_CUSTOMISATION_LOT07_20261204.zip",
+      "sourcePath": "sprites/dek-razor-grass-whip-extended-neca.png",
+      "producerStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "rigReadyInArchive": false,
+      "humanArtValidated": false,
+      "sourceNote": "La disposition générale du fouet déployé est reconnaissable : poignée à gauche, grande boucle centrale et faisceau ivoire à droite. L’objet n’est pas coupé au seuil alpha128, mais il remplit presque tout le canevas : toutes les marges sont inférieures à 2,4 %, dont 0,96 % en haut. Le cadrage est le défaut prioritaire vérifié. Ajustement au rig non validé.",
+      "exactArsenalAssets": [
+        {
+          "id": "dek-razor-grass-whip-extended-neca",
+          "src": "/assets/produced-arsenal/dek-razor-grass-whip-extended-neca.png",
+          "referenceIds": [
+            "v182-dek-arme-dek-fouet-razor-grass-deploye"
+          ],
+          "models": [
+            {
+              "entryId": "dek-whip-neca",
+              "role": "main",
+              "state": "extended",
+              "binding": {
+                "kind": "weapon",
+                "id": "whip"
+              }
+            }
+          ],
+          "workshopReferences": [
+            {
+              "id": "v182-dek-arme-dek-fouet-razor-grass-deploye",
+              "label": "Dek — fouet razor grass déployé",
+              "unlinked": false,
+              "exactArsenalChoices": [
+                "dek-whip-neca"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

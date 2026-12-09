@@ -1,0 +1,17 @@
+{
+  "source": "/tmp/yautja-life-v3-20261209",
+  "head": "505093dda390e2c347b46a155f0c7cc11ea67b4a",
+  "branch": "feature/life-paths-v3-20261209",
+  "status": [],
+  "index": [],
+  "local_refs": [
+    "f47a0ced2af7ae8973671092cf551aff0042c930 refs/heads/backup/life-v3-local-before-publication",
+    "59a396d685b0bbff26ab311859b361e08950b400 refs/heads/backup/life-v3-local-types",
+    "505093dda390e2c347b46a155f0c7cc11ea67b4a refs/heads/feature/life-paths-v3-20261209",
+    "f394b320820891b47d95173e8d775486f92fd851 refs/heads/integration/all-prs-prosthetics-20261208"
+  ],
+  "captured_at": 1796856347.0386631,
+  "git_incomplete": false,
+  "cleanup_eligible": null,
+  "cleanup_note": "Requires independent remote/content verification; incomplete Git sources must remain local."
+}

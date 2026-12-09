@@ -1,9 +1,0 @@
-{
-  "sprite_count": 6,
-  "all_1024x1536_rgba": true,
-  "transparency_checked": true,
-  "silhouettes_inside_canvas_at_alpha32": true,
-  "original_png_bytes_preserved": true,
-  "catalog_cards": 6,
-  "verification_scope": "Contrôle visuel des sprites et des références ; contrôle des fichiers et de l’archive. Aucune validation dans le moteur de jeu."
-}

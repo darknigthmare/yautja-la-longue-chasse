@@ -1,0 +1,19 @@
+.choice { display: grid; gap: .65rem; margin-block: .35rem; }
+.preview {
+  width: 100%; height: 330px; min-width: 0; overflow: hidden; position: relative;
+  border: 1px solid rgb(163 199 183 / .24); border-radius: .4rem;
+  background: radial-gradient(ellipse at 50% 40%, #31443c, #111e1c 75%);
+}
+.inspection { margin: 0; padding: 0; border: 0; display: flex; flex-wrap: wrap; gap: .45rem; }
+.inspection legend { padding: 0; margin-bottom: .35rem; font-size: .82rem; color: #d3e2d7; }
+.inspection button, .actions button {
+  border: 1px solid #96ba9f; border-radius: .3rem; padding: .5rem .65rem;
+  min-height: 40px; font: inherit; color: #f0fff4; background: #21423a; cursor: pointer;
+}
+.inspection button[aria-pressed="true"] { background: #456a54; border-color: #cfebca; box-shadow: inset 0 0 0 1px #cfebca; }
+.inspection button:focus-visible, .actions button:focus-visible { outline: 2px solid #b7f0c8; outline-offset: 3px; }
+.choice p { margin: 0; font-size: .83rem; line-height: 1.45; color: #d2dfd5; }
+.choice .note { color: #d6c6a9; }
+.actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+.actions button:disabled { opacity: .7; background: #38413b; cursor: default; }
+@media (max-width: 450px) { .preview { height: 300px; } }

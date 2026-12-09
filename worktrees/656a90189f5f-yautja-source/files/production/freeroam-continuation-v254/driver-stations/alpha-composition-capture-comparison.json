@@ -1,0 +1,56 @@
+{
+  "status": "IDENTICAL_AT_CALLER_ALPHA_1",
+  "beforeAvatarSha256": "bab38ad6b5a4e24a0041fd3133baa88b743268e3c522cd22d4bd4afea7c01759",
+  "afterAvatarSha256": "6cd9f744a6f6c26abf3d265d372e777d4096c177464c06590da5d3ae0b5bb11d",
+  "images": [
+    {
+      "path": "canvas-revised-stations-left.png",
+      "before": "c8e17ee6ac23a7dd401a30601f2b0cc20319e6de49b62475873f3f5635ba53c1",
+      "after": "c8e17ee6ac23a7dd401a30601f2b0cc20319e6de49b62475873f3f5635ba53c1",
+      "same": true
+    },
+    {
+      "path": "canvas-revised-stations-right.png",
+      "before": "9bad4a984446d094eeb35888889abbe9e05b4a06304b6ac726ebfe54325fc817",
+      "after": "9bad4a984446d094eeb35888889abbe9e05b4a06304b6ac726ebfe54325fc817",
+      "same": true
+    },
+    {
+      "path": "canvas-detail-hunt_deployment_skiff.png",
+      "before": "6110d924424a6e590778aaa47632b7ee130261ddb5303ebd1e981909d6f95f1e",
+      "after": "6110d924424a6e590778aaa47632b7ee130261ddb5303ebd1e981909d6f95f1e",
+      "same": true
+    },
+    {
+      "path": "canvas-detail-grand_trophy_hauler.png",
+      "before": "8a7cd60d01cc8fd347eba00230b4a7f7fd628f3e9c522ea08b72fba98fcf2ad8",
+      "after": "8a7cd60d01cc8fd347eba00230b4a7f7fd628f3e9c522ea08b72fba98fcf2ad8",
+      "same": true
+    },
+    {
+      "path": "canvas-detail-mobile_forge.png",
+      "before": "e79644910c061a7aed1182e4a2f90a7771f6c5eb8b8c69e3c74fe6dd7249543a",
+      "after": "e79644910c061a7aed1182e4a2f90a7771f6c5eb8b8c69e3c74fe6dd7249543a",
+      "same": true
+    },
+    {
+      "path": "canvas-detail-trophy_thief_sled.png",
+      "before": "470d346e6333bb3acf336f20ef3926dcf5dc4200160b3c13fb80110166e9257a",
+      "after": "470d346e6333bb3acf336f20ef3926dcf5dc4200160b3c13fb80110166e9257a",
+      "same": true
+    },
+    {
+      "path": "canvas-detail-canopy_glider.png",
+      "before": "8c47439941abb9965cb97847055633f3db3f1716f11508d6cae42d9ca235251b",
+      "after": "8c47439941abb9965cb97847055633f3db3f1716f11508d6cae42d9ca235251b",
+      "same": true
+    },
+    {
+      "path": "canvas-detail-worst-hand.png",
+      "before": "7e866dac472b8f0e89680578cdb69d8502cf64df8fe1b8b7ce85bf091b754f95",
+      "after": "7e866dac472b8f0e89680578cdb69d8502cf64df8fe1b8b7ce85bf091b754f95",
+      "same": true
+    }
+  ],
+  "note": "Ces huit planches sont rendues avec alpha parent1. La correction globale alpha de l’avatar est vérifiée séparément ; les dix-huit comparaisons de renderer à alpha0.73 emploient dans les deux côtés le même avatar courant."
+}

@@ -1,0 +1,381 @@
+{
+  "source": "/workspace/scratch/5efa8c40bd3d/yautja-biomask-fit",
+  "head": "0165053d205959a1992e29d0fce58ea30dd5cf54",
+  "branch": "feat/biomask-head-fit-profiles-20261209",
+  "status": [
+    {
+      "status": " M",
+      "path": "app/dev/appearance-exercise.tsx",
+      "archive_path": "worktrees/5efa8c40bd3d-yautja-biomask-fit/files/app/dev/appearance-exercise.tsx",
+      "sha256": "43946bd38ccbc8970a0e4f8c5032e908c44b9f9f063847f4573c7afe87b7b88d"
+    },
+    {
+      "status": " M",
+      "path": "app/game/GameClient.tsx",
+      "archive_path": "worktrees/5efa8c40bd3d-yautja-biomask-fit/files/app/game/GameClient.tsx",
+      "sha256": "7ee5e9f49dcb8beae850816dc4e2f80f93840571bb5c4c294379ddfc11a0b413"
+    },
+    {
+      "status": " M",
+      "path": "app/game/HomeworldModularHunter.tsx",
+      "archive_path": "worktrees/5efa8c40bd3d-yautja-biomask-fit/files/app/game/HomeworldModularHunter.tsx",
+      "sha256": "02a59d9a921fc3906e88fc8ecb8a6538a3c12dc4c6a5c4944b0d063023b7cd6d"
+    },
+    {
+      "status": " M",
+      "path": "app/game/HuntCanvas.tsx",
+      "archive_path": "worktrees/5efa8c40bd3d-yautja-biomask-fit/files/app/game/HuntCanvas.tsx",
+      "sha256": "e16d3422775284b5f9126195468342973ed6378ec6468e8d07bc526db0905271"
+    },
+    {
+      "status": " M",
+      "path": "app/game/HunterLookBasics.tsx",
+      "archive_path": "worktrees/5efa8c40bd3d-yautja-biomask-fit/files/app/game/HunterLookBasics.tsx",
+      "sha256": "1804b48d9615eb4574877f6c21b71692380bdea7b2d3a1c82cc42ee5bc50234a"
+    },
+    {
+      "status": " M",
+      "path": "app/game/HunterPieceForgeV146.tsx",
+      "archive_path": "worktrees/5efa8c40bd3d-yautja-biomask-fit/files/app/game/HunterPieceForgeV146.tsx",
+      "sha256": "4b9e7002179bd2581f0630ee4480f75773e460965e5c99634f3265dce118ad10"
+    },
+    {
+      "status": " M",
+      "path": "app/game/HunterRigPreview.tsx",
+      "archive_path": "worktrees/5efa8c40bd3d-yautja-biomask-fit/files/app/game/HunterRigPreview.tsx",
+      "sha256": "32fa51c82c068062d933063fa044f1afc5208bdba3c9c2d74d1922f4ea4dcccf"
+    },
+    {
+      "status": " M",
+      "path": "app/game/homeworldTraversalAvatarV246.ts",
+      "archive_path": "worktrees/5efa8c40bd3d-yautja-biomask-fit/files/app/game/homeworldTraversalAvatarV246.ts",
+      "sha256": "218de9929b4f065ad5f57d50a192c50fa5e008e1ad89827125c5237b3dd566e0"
+    },
+    {
+      "status": " M",
+      "path": "app/game/hunterLaserOptics.ts",
+      "archive_path": "worktrees/5efa8c40bd3d-yautja-biomask-fit/files/app/game/hunterLaserOptics.ts",
+      "sha256": "d01fa0fa10664b9d8d9a261103945e388fe3f985c9f07a0a9509bc38b5f77697"
+    },
+    {
+      "status": " M",
+      "path": "app/game/hunterLookAppearance.ts",
+      "archive_path": "worktrees/5efa8c40bd3d-yautja-biomask-fit/files/app/game/hunterLookAppearance.ts",
+      "sha256": "a705a84e6154af87f487aebcde262a0360e9dddca4a9348acc997ee9f982f186"
+    },
+    {
+      "status": " M",
+      "path": "app/game/hunterVisuals.ts",
+      "archive_path": "worktrees/5efa8c40bd3d-yautja-biomask-fit/files/app/game/hunterVisuals.ts",
+      "sha256": "fd22be8d5efebee8f9a47e6ef20d3357c4e6e8571653f3c8c5073b5efd4d164c"
+    },
+    {
+      "status": " M",
+      "path": "app/game/pitPersonalFighterArt.ts",
+      "archive_path": "worktrees/5efa8c40bd3d-yautja-biomask-fit/files/app/game/pitPersonalFighterArt.ts",
+      "sha256": "f89a781913b2d5ca01a1196026744f1fbd7c796a25e1ce2c2079732e77a421dc"
+    },
+    {
+      "status": " M",
+      "path": "app/game/pitPersonalFighterRenderingV147.ts",
+      "archive_path": "worktrees/5efa8c40bd3d-yautja-biomask-fit/files/app/game/pitPersonalFighterRenderingV147.ts",
+      "sha256": "c371fdb4227ec3cabf74947e2a348e9accf01a5997ee6242c9f51c3c39c586a9"
+    },
+    {
+      "status": " M",
+      "path": "app/game/save.ts",
+      "archive_path": "worktrees/5efa8c40bd3d-yautja-biomask-fit/files/app/game/save.ts",
+      "sha256": "10d418b5d1f91528714399e637eecc16331249cd831c2edc7e92360168eea643"
+    },
+    {
+      "status": " M",
+      "path": "app/game/types.ts",
+      "archive_path": "worktrees/5efa8c40bd3d-yautja-biomask-fit/files/app/game/types.ts",
+      "sha256": "7a057cf32327955a6714af4ce9749ac4d1a7f8c68efd4fdd44bef4dd0587c1fa"
+    },
+    {
+      "status": " M",
+      "path": "app/game/userHunterVariants.ts",
+      "archive_path": "worktrees/5efa8c40bd3d-yautja-biomask-fit/files/app/game/userHunterVariants.ts",
+      "sha256": "c75fbbd90827b0cf3f19789d8f73fe63f1ce9403ed1bbdc2a2a80814035d5852"
+    },
+    {
+      "status": " M",
+      "path": "tests/user-hunter-part-fit-v251.test.mjs",
+      "archive_path": "worktrees/5efa8c40bd3d-yautja-biomask-fit/files/tests/user-hunter-part-fit-v251.test.mjs",
+      "sha256": "bcef2bb5c3e613b37f91909ad4b7f98c5224509a1ca528f38ca5793323907893"
+    },
+    {
+      "status": "??",
+      "path": ".github/workflows/biomask-fit-v1.yml",
+      "archive_path": "worktrees/5efa8c40bd3d-yautja-biomask-fit/files/.github/workflows/biomask-fit-v1.yml",
+      "sha256": "b3939eb05d92c95003d42fabca29a058fbb763e7488cba56f9a88f26e5307f15"
+    },
+    {
+      "status": "??",
+      "path": "app/game/BiomaskFitEditorV1.module.css",
+      "archive_path": "worktrees/5efa8c40bd3d-yautja-biomask-fit/files/app/game/BiomaskFitEditorV1.module.css",
+      "sha256": "96001563fe29aad196265ffe4d496cef1862e0bdd67e2240ee2c283d04e0e7c5"
+    },
+    {
+      "status": "??",
+      "path": "app/game/BiomaskFitEditorV1.tsx",
+      "archive_path": "worktrees/5efa8c40bd3d-yautja-biomask-fit/files/app/game/BiomaskFitEditorV1.tsx",
+      "sha256": "57763d16a393e4a2f65726e4748ac635d438e9ca6ff98ff610a88f9032c91013"
+    },
+    {
+      "status": "??",
+      "path": "app/game/biomaskFitProfilesV1.ts",
+      "archive_path": "worktrees/5efa8c40bd3d-yautja-biomask-fit/files/app/game/biomaskFitProfilesV1.ts",
+      "sha256": "8d264a8e24e4b09dfb731b257b56e39f8172c1eef01a646912cce488d1783cfc"
+    },
+    {
+      "status": "??",
+      "path": "app/game/data/biomaskFitCatalogueV1.json",
+      "archive_path": "worktrees/5efa8c40bd3d-yautja-biomask-fit/files/app/game/data/biomaskFitCatalogueV1.json",
+      "sha256": "74c84379139321d7e25daf6075bab596ad85bdd7d8f669a4b0ed702630f56b20"
+    },
+    {
+      "status": "??",
+      "path": "production/biomask-fit-v1/README.md",
+      "archive_path": "worktrees/5efa8c40bd3d-yautja-biomask-fit/files/production/biomask-fit-v1/README.md",
+      "sha256": "b733ccfda2c7664c6c007122dcea356621b9dc31cfa0c236606d8596ab495d7e"
+    },
+    {
+      "status": "??",
+      "path": "production/biomask-fit-v1/browser/01-super-jungle-base.jpg",
+      "archive_path": "worktrees/5efa8c40bd3d-yautja-biomask-fit/files/production/biomask-fit-v1/browser/01-super-jungle-base.jpg",
+      "sha256": "d4fe2c6793e3b791477fde476cfa9de625b3374e23d94b8bc532a03ee8df1def"
+    },
+    {
+      "status": "??",
+      "path": "production/biomask-fit-v1/browser/02-super-jungle-ajustement-essai.jpg",
+      "archive_path": "worktrees/5efa8c40bd3d-yautja-biomask-fit/files/production/biomask-fit-v1/browser/02-super-jungle-ajustement-essai.jpg",
+      "sha256": "860cf5e91873a89c4a9dd110725090b82b33d75307aafa6257a0e2e807595107"
+    },
+    {
+      "status": "??",
+      "path": "production/biomask-fit-v1/browser/README.md",
+      "archive_path": "worktrees/5efa8c40bd3d-yautja-biomask-fit/files/production/biomask-fit-v1/browser/README.md",
+      "sha256": "334310528ab515fcda8a7344b524019fe901c122e5ee3e2489fd93a1713a1308"
+    },
+    {
+      "status": "??",
+      "path": "production/biomask-fit-v1/browser/report-primary-partial.json",
+      "archive_path": "worktrees/5efa8c40bd3d-yautja-biomask-fit/files/production/biomask-fit-v1/browser/report-primary-partial.json",
+      "sha256": "21719c1c96a8c362c70aa9c3d86c5f0bd308c4cdf037d724439c2fe1d30025ba"
+    },
+    {
+      "status": "??",
+      "path": "production/biomask-fit-v1/browser/report-remaining.json",
+      "archive_path": "worktrees/5efa8c40bd3d-yautja-biomask-fit/files/production/biomask-fit-v1/browser/report-remaining.json",
+      "sha256": "4f12dd35f448156b1e1e4a41c26d8e3178c0981df04e10e0d68d9ee1070fe82c"
+    },
+    {
+      "status": "??",
+      "path": "production/biomask-fit-v1/browser/report.json",
+      "archive_path": "worktrees/5efa8c40bd3d-yautja-biomask-fit/files/production/biomask-fit-v1/browser/report.json",
+      "sha256": "21719c1c96a8c362c70aa9c3d86c5f0bd308c4cdf037d724439c2fe1d30025ba"
+    },
+    {
+      "status": "??",
+      "path": "production/biomask-fit-v1/legacy-sockets.log",
+      "archive_path": "worktrees/5efa8c40bd3d-yautja-biomask-fit/files/production/biomask-fit-v1/legacy-sockets.log",
+      "sha256": "eb290af42594ef5a7029920ddac4e84f40d85fe597ae87f7dd8b65ed1830b4d1"
+    },
+    {
+      "status": "??",
+      "path": "production/biomask-fit-v1/modular-baseline-proof.json",
+      "archive_path": "worktrees/5efa8c40bd3d-yautja-biomask-fit/files/production/biomask-fit-v1/modular-baseline-proof.json",
+      "sha256": "c39e674538b33939550919e9f7c7cf153cc14ab3c0c1e4fe27d4ac0d30a637e6"
+    },
+    {
+      "status": "??",
+      "path": "production/biomask-fit-v1/unit-tests.log",
+      "archive_path": "worktrees/5efa8c40bd3d-yautja-biomask-fit/files/production/biomask-fit-v1/unit-tests.log",
+      "sha256": "607a065fde740e6b64a6e7665dfc0004df0db9ef18fa130dcecf3993ab5a4206"
+    },
+    {
+      "status": "??",
+      "path": "production/biomask-fit-v1/verification.json",
+      "archive_path": "worktrees/5efa8c40bd3d-yautja-biomask-fit/files/production/biomask-fit-v1/verification.json",
+      "sha256": "5154efe2ac584ef237d373e679d9a75d76a37b59190446fde0fdbe41c6b88c15"
+    },
+    {
+      "status": "??",
+      "path": "scripts/qa-biomask-fit-v1.mjs",
+      "archive_path": "worktrees/5efa8c40bd3d-yautja-biomask-fit/files/scripts/qa-biomask-fit-v1.mjs",
+      "sha256": "cad867e6e44e29fb119f1eb2d618089a046dc78db7951659c17c6602e4df3080"
+    },
+    {
+      "status": "??",
+      "path": "tests/biomask-fit-profiles-v1.test.mjs",
+      "archive_path": "worktrees/5efa8c40bd3d-yautja-biomask-fit/files/tests/biomask-fit-profiles-v1.test.mjs",
+      "sha256": "9852141e689499637d947d11e13cf657d750ddf3cc2d57d5fa6d40ae7e47debe"
+    },
+    {
+      "status": "??",
+      "path": "tests/biomask-modular-fit-v1.test.mjs",
+      "archive_path": "worktrees/5efa8c40bd3d-yautja-biomask-fit/files/tests/biomask-modular-fit-v1.test.mjs",
+      "sha256": "37bf2055f97142f6f5bc491838509d263051b0626963252d63d455c9263dff1c"
+    },
+    {
+      "status": "??",
+      "path": "tests/biomask-native-render-fit-v1.test.mjs",
+      "archive_path": "worktrees/5efa8c40bd3d-yautja-biomask-fit/files/tests/biomask-native-render-fit-v1.test.mjs",
+      "sha256": "0cf9c88e15bddcd3fd1e975cb07cfb681d7a2ca2274ba3956946c1ff1400d832"
+    },
+    {
+      "status": "??",
+      "path": "tsconfig.biomask-fit-v1.json",
+      "archive_path": "worktrees/5efa8c40bd3d-yautja-biomask-fit/files/tsconfig.biomask-fit-v1.json",
+      "sha256": "42fb3201cdac221117b62dd162e798de8cea21bf0d7b84c9eae5e421511c827a"
+    }
+  ],
+  "index": [
+    {
+      "path": "app/dev/appearance-exercise.tsx",
+      "mode": "100644",
+      "oid": "01a2fb35f2ede8c073db16017a09523c3a4fce3a",
+      "stage": "0",
+      "archive_path": "worktrees/5efa8c40bd3d-yautja-biomask-fit/index/0/app/dev/appearance-exercise.tsx",
+      "sha256": "5b270552b1d88fe8bfa9e24bf06683bd5b86a9d2455029fd32f31f65cd8678fc"
+    },
+    {
+      "path": "app/game/GameClient.tsx",
+      "mode": "100644",
+      "oid": "8b71853add04f7e1deede0915a7e14cd8cbe4e70",
+      "stage": "0",
+      "archive_path": "worktrees/5efa8c40bd3d-yautja-biomask-fit/index/0/app/game/GameClient.tsx",
+      "sha256": "4dd8371c74580d1de8e168781216b8aacfd9b9f7a7a2a77de9f3896c28d69aeb"
+    },
+    {
+      "path": "app/game/HomeworldModularHunter.tsx",
+      "mode": "100644",
+      "oid": "caa1c42a11b87ce9b95c4a3ecf8452f5b3c275b7",
+      "stage": "0",
+      "archive_path": "worktrees/5efa8c40bd3d-yautja-biomask-fit/index/0/app/game/HomeworldModularHunter.tsx",
+      "sha256": "72a023f5cc6c0ea8b7f0ef2a7d563b6ccdfa255fb82f801fad27b627fd3bf33c"
+    },
+    {
+      "path": "app/game/HuntCanvas.tsx",
+      "mode": "100644",
+      "oid": "d1de936ffbea64549787533e1bfe6aafbb731d11",
+      "stage": "0",
+      "archive_path": "worktrees/5efa8c40bd3d-yautja-biomask-fit/index/0/app/game/HuntCanvas.tsx",
+      "sha256": "2ea102e0b15cb86c65400c2a4745daa3917c3f9599a6378e5ec78569c9b988c0"
+    },
+    {
+      "path": "app/game/HunterLookBasics.tsx",
+      "mode": "100644",
+      "oid": "55bae5c048734d1689f8c5b9e359f4b2174fa5ab",
+      "stage": "0",
+      "archive_path": "worktrees/5efa8c40bd3d-yautja-biomask-fit/index/0/app/game/HunterLookBasics.tsx",
+      "sha256": "5685313354f4ed5925ba5271199a1911fe11eb00816ef448b3b2ab5083770bfd"
+    },
+    {
+      "path": "app/game/HunterPieceForgeV146.tsx",
+      "mode": "100644",
+      "oid": "69edfa502f798aa24d1ff6773b0cb690ef1ad3ac",
+      "stage": "0",
+      "archive_path": "worktrees/5efa8c40bd3d-yautja-biomask-fit/index/0/app/game/HunterPieceForgeV146.tsx",
+      "sha256": "1a5098fb389c22a9d90f2292031b83001c765a5ef468fb1821256e1a05610d33"
+    },
+    {
+      "path": "app/game/HunterRigPreview.tsx",
+      "mode": "100644",
+      "oid": "f1d0a59a6b383064ed34d1c033306a718aff73a2",
+      "stage": "0",
+      "archive_path": "worktrees/5efa8c40bd3d-yautja-biomask-fit/index/0/app/game/HunterRigPreview.tsx",
+      "sha256": "05d17c64cfbf8bc4299e327e6c1eb061172663e520055d65b13c48b0a67be2e5"
+    },
+    {
+      "path": "app/game/homeworldTraversalAvatarV246.ts",
+      "mode": "100644",
+      "oid": "c96e3e34ff7f63d29e9799a21217e75ba510cee1",
+      "stage": "0",
+      "archive_path": "worktrees/5efa8c40bd3d-yautja-biomask-fit/index/0/app/game/homeworldTraversalAvatarV246.ts",
+      "sha256": "d09d1d96d362a635fb9b6d64e24b4795d4c8e3cbeea1fdd5cf950d014865a2a4"
+    },
+    {
+      "path": "app/game/hunterLaserOptics.ts",
+      "mode": "100644",
+      "oid": "b76921eebef8d08777848b521e6de266f56972ca",
+      "stage": "0",
+      "archive_path": "worktrees/5efa8c40bd3d-yautja-biomask-fit/index/0/app/game/hunterLaserOptics.ts",
+      "sha256": "643e00600957b81d3a45ec38211e413814a12db9200a7d3dbda7d7d028feda98"
+    },
+    {
+      "path": "app/game/hunterLookAppearance.ts",
+      "mode": "100644",
+      "oid": "4a52249e14e050460446748d656a21203118abef",
+      "stage": "0",
+      "archive_path": "worktrees/5efa8c40bd3d-yautja-biomask-fit/index/0/app/game/hunterLookAppearance.ts",
+      "sha256": "cdb2a9331cd1554495da08ec9460f233c263cabeca4dc9e3da3233bbd01be2ec"
+    },
+    {
+      "path": "app/game/hunterVisuals.ts",
+      "mode": "100644",
+      "oid": "ae79a02a6eea227dc5f493962df6f94c1e9114b6",
+      "stage": "0",
+      "archive_path": "worktrees/5efa8c40bd3d-yautja-biomask-fit/index/0/app/game/hunterVisuals.ts",
+      "sha256": "9d235c301b9c1b5ab722fbb61ab1878b707c14473fd99175be577d3842e87414"
+    },
+    {
+      "path": "app/game/pitPersonalFighterArt.ts",
+      "mode": "100644",
+      "oid": "791717271244be300c940c24a19ac914996f801b",
+      "stage": "0",
+      "archive_path": "worktrees/5efa8c40bd3d-yautja-biomask-fit/index/0/app/game/pitPersonalFighterArt.ts",
+      "sha256": "ddd17223fef180602defc3140107ce26684de40ebf903b77462123e985be8132"
+    },
+    {
+      "path": "app/game/pitPersonalFighterRenderingV147.ts",
+      "mode": "100644",
+      "oid": "5beae5b9e1ada8c6affd740ff5170bb0e168ac80",
+      "stage": "0",
+      "archive_path": "worktrees/5efa8c40bd3d-yautja-biomask-fit/index/0/app/game/pitPersonalFighterRenderingV147.ts",
+      "sha256": "be7af0852211d27c8233d3a6420a9da0c71281099ad5ecaa426aca7661f432f5"
+    },
+    {
+      "path": "app/game/save.ts",
+      "mode": "100644",
+      "oid": "52830179f0306934fc5ad779969a524e8fe347d2",
+      "stage": "0",
+      "archive_path": "worktrees/5efa8c40bd3d-yautja-biomask-fit/index/0/app/game/save.ts",
+      "sha256": "692667d1b2952d5b04e6a0de20100d31db7d3ec409a9f158ce4e986bf472374a"
+    },
+    {
+      "path": "app/game/types.ts",
+      "mode": "100644",
+      "oid": "5d89760365b02fc79668a43bead285dde2c21428",
+      "stage": "0",
+      "archive_path": "worktrees/5efa8c40bd3d-yautja-biomask-fit/index/0/app/game/types.ts",
+      "sha256": "9ccd8fbb43df5366fb19fa0dc9c12c34199268b78dc0ef27ef1125865ad39dbd"
+    },
+    {
+      "path": "app/game/userHunterVariants.ts",
+      "mode": "100644",
+      "oid": "250d132655e101724a8875732cafde5430d3a306",
+      "stage": "0",
+      "archive_path": "worktrees/5efa8c40bd3d-yautja-biomask-fit/index/0/app/game/userHunterVariants.ts",
+      "sha256": "97c792bcaa5f47b357a36f41c854a1a0f6d9f52c75d7e6c1213e70a0462b6793"
+    },
+    {
+      "path": "tests/user-hunter-part-fit-v251.test.mjs",
+      "mode": "100644",
+      "oid": "45430eee31d6bd9ee7a95214b2a3c5594997482b",
+      "stage": "0",
+      "archive_path": "worktrees/5efa8c40bd3d-yautja-biomask-fit/index/0/tests/user-hunter-part-fit-v251.test.mjs",
+      "sha256": "ce6e43bc924758bffc651579926ea65db8ff2be937b3e9887c14807378b41fb8"
+    }
+  ],
+  "local_refs": [
+    "0165053d205959a1992e29d0fce58ea30dd5cf54 refs/heads/feat/biomask-head-fit-profiles-20261209",
+    "c90d86f4ce1f31e2691619c8da6dec13eb0c7a51 refs/heads/integration/resume-20261209"
+  ],
+  "captured_at": 1796856272.4102466,
+  "git_incomplete": false,
+  "cleanup_eligible": null,
+  "cleanup_note": "Requires independent remote/content verification; incomplete Git sources must remain local."
+}

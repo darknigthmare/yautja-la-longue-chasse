@@ -1,0 +1,65 @@
+.canopyStudy {
+  border: 1px solid #53613d;
+  border-radius: 0.6rem;
+  margin-top: 0.75rem;
+  padding: 0.75rem;
+  min-width: 0;
+}
+.canopyStudy > summary {
+  cursor: pointer;
+  font-weight: 650;
+}
+.canopyPlayer {
+  display: grid;
+  gap: 0.65rem;
+  margin-top: 0.75rem;
+  min-width: 0;
+}
+.canopyPlayer p { margin: 0; }
+.canopyStage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  border-radius: 0.5rem;
+  background: #10180f;
+}
+.canopyStage img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.canopyStage img[hidden] { display: none; }
+.canopyStageNotice {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  padding: 1rem;
+  text-align: center;
+}
+.canopyPoseLabel { font-weight: 650; }
+.canopyPoseButtons,
+.canopyPlaybackButtons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+.canopyPlayer button {
+  min-height: 2.75rem;
+  max-width: 100%;
+  white-space: normal;
+  border: 1px solid #647c42;
+  border-radius: 0.4rem;
+  padding: 0.45rem 0.65rem;
+  background: #182410;
+  color: #eef4df;
+  cursor: pointer;
+}
+.canopyPlayer button[aria-pressed="true"] {
+  border-color: #c3de8b;
+  background: #374c22;
+}
+.canopyPlayer button:focus-visible { outline: 2px solid #d5efaa; outline-offset: 3px; }
+.canopyPlayer button:disabled { opacity: 0.5; cursor: default; }

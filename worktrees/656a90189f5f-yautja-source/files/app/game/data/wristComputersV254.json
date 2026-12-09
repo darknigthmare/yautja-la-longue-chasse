@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "version": 254,
+  "artStatus": "generated-unvalidated",
+  "canonicalFidelity": "not-certified-1-to-1",
+  "profiles": [
+    {
+      "id": "jungle-hunter",
+      "referenceId": "gauntlet-necajungle-jungle-hunter-gauntlet-ouvrant",
+      "label": "Jungle Hunter — ordinateur de poignet articulé",
+      "asset": {
+        "id": "jungle-wrist-computer-parts-v254",
+        "src": "/assets/produced-arsenal/jungle-wrist-computer-parts-v254.png",
+        "width": 1774,
+        "height": 887,
+        "sha256": "5771687b15e38258cc0d6be3beeefb96317f27a757f325f7156f6ec42bdf037e",
+        "artStatus": "generated-unvalidated",
+        "canonicalFidelity": "not-certified-1-to-1"
+      },
+      "sourceReferences": [
+        {
+          "assetId": "jungle-wrist-computer-closed-r2",
+          "src": "/assets/produced-arsenal/jungle-wrist-computer-closed-r2.png",
+          "sha256": "3a0e9de4ff9627cef538b4a907225657f10fea0e36fe365900451704d8ad5804"
+        },
+        {
+          "assetId": "jungle-wrist-computer-open-r2",
+          "src": "/assets/produced-arsenal/jungle-wrist-computer-open-r2.png",
+          "sha256": "0ba6d777d070b4c4a961395d1469370e700d0cbbd1f2a69728c05d1034a7238e"
+        }
+      ],
+      "base": {
+        "clip": [{ "x": 0, "y": 0 }, { "x": 640, "y": 0 }, { "x": 640, "y": 887 }, { "x": 0, "y": 887 }],
+        "elbowSocket": { "x": 315, "y": 38 },
+        "wristSocket": { "x": 315, "y": 842 },
+        "hingeTop": { "x": 543, "y": 164 },
+        "hingeBottom": { "x": 543, "y": 817 },
+        "closedFreeTop": { "x": 235, "y": 164 }
+      },
+      "outer": {
+        "clip": [{ "x": 640, "y": 0 }, { "x": 1210, "y": 0 }, { "x": 1210, "y": 887 }, { "x": 640, "y": 887 }],
+        "hingeTop": { "x": 759, "y": 164 },
+        "hingeBottom": { "x": 759, "y": 817 },
+        "freeTop": { "x": 1110, "y": 164 }
+      },
+      "inner": {
+        "clip": [{ "x": 1210, "y": 0 }, { "x": 1774, "y": 0 }, { "x": 1774, "y": 887 }, { "x": 1210, "y": 887 }],
+        "hingeTop": { "x": 1323, "y": 164 },
+        "hingeBottom": { "x": 1323, "y": 817 },
+        "freeTop": { "x": 1668, "y": 164 }
+      },
+      "mount": { "elbowRatio": 0.12, "wristRatio": 0.88, "maximumOpenAngle": 2.67, "depthLiftRatio": 0.3, "z": 47.2 }
+    },
+    {
+      "id": "city-hunter",
+      "referenceId": "v183-city-gauntlet-city-hunter-gauntlet-ouvrant",
+      "label": "City Hunter — ordinateur de poignet articulé",
+      "asset": {
+        "id": "city-wrist-computer-parts-v254",
+        "src": "/assets/produced-arsenal/city-wrist-computer-parts-v254.png",
+        "width": 1774,
+        "height": 887,
+        "sha256": "b0d4a2871bead2338f528f61ebb59696180eb7067e3b46984177ebd23ff24ce0",
+        "artStatus": "generated-unvalidated",
+        "canonicalFidelity": "not-certified-1-to-1"
+      },
+      "sourceReferences": [
+        {
+          "assetId": "city-wrist-computer-open",
+          "src": "/assets/produced-arsenal/city-wrist-computer-open.png",
+          "sha256": "a2ef7dbda5f5214d8c2a5e6dece8e398e79fc77021418bbd0d5bd779e920a679"
+        }
+      ],
+      "base": {
+        "clip": [{ "x": 0, "y": 0 }, { "x": 640, "y": 0 }, { "x": 640, "y": 887 }, { "x": 0, "y": 887 }],
+        "elbowSocket": { "x": 285, "y": 30 },
+        "wristSocket": { "x": 285, "y": 852 },
+        "hingeTop": { "x": 514, "y": 214 },
+        "hingeBottom": { "x": 519, "y": 525 },
+        "closedFreeTop": { "x": 316, "y": 177 }
+      },
+      "outer": {
+        "clip": [{ "x": 640, "y": 0 }, { "x": 1210, "y": 0 }, { "x": 1210, "y": 887 }, { "x": 640, "y": 887 }],
+        "hingeTop": { "x": 777, "y": 218 },
+        "hingeBottom": { "x": 777, "y": 588 },
+        "freeTop": { "x": 1115, "y": 218 }
+      },
+      "inner": {
+        "clip": [{ "x": 1210, "y": 0 }, { "x": 1774, "y": 0 }, { "x": 1774, "y": 887 }, { "x": 1210, "y": 887 }],
+        "hingeTop": { "x": 1322, "y": 218 },
+        "hingeBottom": { "x": 1322, "y": 588 },
+        "freeTop": { "x": 1667, "y": 218 }
+      },
+      "mount": { "elbowRatio": 0.12, "wristRatio": 0.88, "maximumOpenAngle": 2.67, "depthLiftRatio": 0.3, "z": 47.2 }
+    }
+  ]
+}

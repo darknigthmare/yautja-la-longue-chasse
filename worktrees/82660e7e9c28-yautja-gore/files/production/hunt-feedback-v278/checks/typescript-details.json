@@ -1,0 +1,86 @@
+{
+  "status": "PASS",
+  "strict": true,
+  "baseRef": "c0f430ad20ea52e8b129e6b4346ca1380c60497b",
+  "base": "c0f430ad20ea52e8b129e6b4346ca1380c60497b",
+  "targets": [
+    "app/game/HuntCanvas.tsx",
+    "app/game/systems/huntCarcassCarryPresentationV278.ts",
+    "app/game/systems/huntTrophyCueV278.ts"
+  ],
+  "sourceSha256": {
+    "app/game/HuntCanvas.tsx": "d952e419503a7b619d7077ef3d3a8c92bf28b70347acbfc8809ace73b66e8f04",
+    "app/game/systems/huntCarcassCarryPresentationV278.ts": "5e45d0abb60b64cd95cbb84eb8e205f529c37910e3bbea95885248243844b8aa",
+    "app/game/systems/huntTrophyCueV278.ts": "77f7bc4606e3aae2488f18eebe557d0370eede92433242699736cbefff8a2ea8"
+  },
+  "changedDuringCheck": [],
+  "checkedTargets": [
+    "app/game/HuntCanvas.tsx",
+    "app/game/systems/huntCarcassCarryPresentationV278.ts",
+    "app/game/systems/huntTrophyCueV278.ts"
+  ],
+  "uncheckedTargets": [],
+  "sourceFiles": 865,
+  "diagnostics": [],
+  "workers": [
+    {
+      "status": "PASS",
+      "id": "remaining",
+      "base": "c0f430ad20ea52e8b129e6b4346ca1380c60497b",
+      "targets": [
+        "app/game/HuntCanvas.tsx",
+        "app/game/systems/huntCarcassCarryPresentationV278.ts",
+        "app/game/systems/huntTrophyCueV278.ts"
+      ],
+      "sourceSha256": {
+        "app/game/HuntCanvas.tsx": "d952e419503a7b619d7077ef3d3a8c92bf28b70347acbfc8809ace73b66e8f04",
+        "app/game/systems/huntCarcassCarryPresentationV278.ts": "5e45d0abb60b64cd95cbb84eb8e205f529c37910e3bbea95885248243844b8aa",
+        "app/game/systems/huntTrophyCueV278.ts": "77f7bc4606e3aae2488f18eebe557d0370eede92433242699736cbefff8a2ea8"
+      },
+      "checkedTargets": [
+        "app/game/HuntCanvas.tsx",
+        "app/game/systems/huntCarcassCarryPresentationV278.ts",
+        "app/game/systems/huntTrophyCueV278.ts"
+      ],
+      "changedDuringCheck": [],
+      "diagnostics": [],
+      "sourceFiles": 865,
+      "memory": [
+        {
+          "stage": "beforeCreateProgram",
+          "seconds": 0.952803731,
+          "rss": 97484800,
+          "heapTotal": 26509312,
+          "heapUsed": 15954224,
+          "external": 31487860,
+          "arrayBuffers": 146579
+        },
+        {
+          "stage": "afterCreateProgram",
+          "seconds": 6.517130698,
+          "rss": 788627456,
+          "heapTotal": 667291648,
+          "heapUsed": 577533232,
+          "external": 36292563,
+          "arrayBuffers": 1432098
+        },
+        {
+          "stage": "afterDiagnostics",
+          "seconds": 14.104323859,
+          "rss": 1095335936,
+          "heapTotal": 959889408,
+          "heapUsed": 880172840,
+          "external": 38011905,
+          "arrayBuffers": 3151440
+        }
+      ],
+      "typescript": "5.9.3",
+      "strict": true,
+      "exitCode": 0,
+      "signal": null
+    }
+  ],
+  "scope": "Strict syntactic and semantic diagnostics of every changed app/browser-fixture TypeScript file, resolving real dependencies in sequential workers. Not a full repository tsc or production build.",
+  "typescript": "5.9.3",
+  "sourceFilesComplete": true
+}

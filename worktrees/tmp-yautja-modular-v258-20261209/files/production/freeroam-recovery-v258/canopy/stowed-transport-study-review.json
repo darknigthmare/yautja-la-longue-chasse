@@ -1,0 +1,22 @@
+{
+  "width": 1536,
+  "height": 1024,
+  "sha256": "e6d9c1159324df52b011405176b8bc465e31c9db54915a1eda3003c1edd13977",
+  "alphaZero": 1100374,
+  "alphaOpaque": 0,
+  "totalPixels": 1572864,
+  "alphaExtrema": [
+    0,
+    254
+  ],
+  "originalPath": "/workspace/scratch/2c56b7b78275/generated_images/exec-fa9a91e1-a8af-4bf1-90b8-9c003135766d.png",
+  "candidatePath": "production/freeroam-recovery-v258/canopy/stowed-transport-study-v258.png",
+  "visualReview": {
+    "ribCountPerWing": 3,
+    "grips": 2,
+    "stirrups": 2,
+    "preservesExactHarnessPixels": false,
+    "runtimeAdmitted": false,
+    "reason": "New folding/transport study; framing, hinge placement and harness are redrawn. Source-aligned pivot registration and 1:1 art review still pending."
+  }
+}

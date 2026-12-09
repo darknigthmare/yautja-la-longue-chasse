@@ -1,0 +1,10 @@
+{
+  "status": "generation-requested",
+  "referencePaths": [
+    "public/game/mobility/v254/stations/15_canopy_glider__3q_left__controls-r2.png",
+    "public/game/mobility/v257/canopy-glider/folded-3q-left.png"
+  ],
+  "prompt": "Create one new sprite study for the ORIGINAL FICTIONAL CANOPY GLIDER equipment in the two supplied references. The first is its deployed original, the second is an accepted partial folding study. We need the missing completely stowed transport configuration. Use the same exact object design, palette, materials and scale of ALL fittings. Show the empty glider without a person, without any back or torso, without new hardware. Both three-rib wing fans are completely folded together and then rotated DOWN at their existing root hinges, hugging the two sides of the existing hanging harness, forming a compact vertical bundle. EXACTLY THREE curved structural ribs per wing, not four or five. Preserve the central gold-edged dark crossbar with three red jewels and the two small central upward horns. Preserve the two original leather suspension straps, buckles, same low suspended triangular mesh seat, exactly the two existing grips and two existing stirrups. The tips of the folded wings point down outside the stirrups, not through the harness. Preserve the translucent tan scaled membranes folded accordion-style inside each narrow three-rib bundle. Do not design new joints or dangling parts. Use the same original three-quarter viewpoint as the source, near-orthographic, high detail painterly/photoreal game equipment cutout with crisp readable silhouette. Render one complete object alone centered with safe margin on a fully transparent background, no ground, no gradient background, no lettering or labels, no contact sheet. Intended output 1536 by 1024. This is a new unvalidated animation asset study, not a claim that the fictional object exists in any film.",
+  "artStatus": "generated-unvalidated",
+  "canonicalFidelity": "original-project-design-not-film-canon"
+}

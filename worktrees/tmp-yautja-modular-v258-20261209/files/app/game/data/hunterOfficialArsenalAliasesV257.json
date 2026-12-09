@@ -1,0 +1,17 @@
+{
+  "schema": "yautja.official-arsenal-exact-aliases.v257",
+  "aliases": [
+    {
+      "referenceId": "arme-necadek-neca-dek-fouet-de-razor-grass",
+      "sourceReferenceId": "v182-dek-arme-dek-fouet-razor-grass-deploye",
+      "entryId": "dek-whip-neca",
+      "edition": "NECA Ultimate Dek Bone Bison Armor"
+    },
+    {
+      "referenceId": "arme-phgvalkyrie-valkyrie-norse-hammer",
+      "sourceReferenceId": "v182-illfonic-arme-valkyrie-norse-hammer",
+      "entryId": "valkyrie-norse-hammer-phg",
+      "edition": "Predator: Hunting Grounds"
+    }
+  ]
+}

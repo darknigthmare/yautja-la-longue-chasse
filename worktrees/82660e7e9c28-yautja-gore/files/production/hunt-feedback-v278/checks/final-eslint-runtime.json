@@ -1,0 +1,21 @@
+{
+  "createdAt": "2026-12-09T10:04:37.677879+00:00",
+  "command": [
+    "node",
+    "node_modules/eslint/bin/eslint.js",
+    "tests/hunt-rituals-runtime-v270.test.mjs",
+    "--format",
+    "json"
+  ],
+  "files": [
+    "tests/hunt-rituals-runtime-v270.test.mjs"
+  ],
+  "sourceSha256": {
+    "tests/hunt-rituals-runtime-v270.test.mjs": "86d1b88cb142246d4422077e9522d1ccd366bef18c7c5a12da73c1ffcb266e37"
+  },
+  "exitCode": 0,
+  "errorCount": 0,
+  "warningCount": 0,
+  "changedDuringRun": [],
+  "passed": true
+}

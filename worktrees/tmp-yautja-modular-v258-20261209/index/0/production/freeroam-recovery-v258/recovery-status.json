@@ -1,0 +1,49 @@
+{
+  "status": "RECOVERED_V254_AND_IMAGES_REBUILDING_LATER_CODE",
+  "authorisation": "The user explicitly approved publication of the described lot and continued work on remaining modular assets on 2026-12-09.",
+  "previousLocalCommitUnavailable": "c41274ecd3ffc5225aa4f7966e9ea2e5101dda3e",
+  "previousBundleUnavailable": "yautja-modular-v254-v257-20261209.bundle",
+  "recoveredSnapshotBase": "f42716b0187e5d555828020953809e407c070e6e",
+  "recoveredSnapshotFiles": 130,
+  "recoveredSnapshotSha256Matches": 130,
+  "recoveredSnapshotMismatches": 0,
+  "recoveredSnapshotCommit": "df2ab7ef0cf5e2db8fdeba486f4876050c422b75",
+  "currentMainBase": "86fa64f75eca9a109f620591c6a9b9fdddac4679",
+  "oldPullRequest": {
+    "number": 292,
+    "state": "closed",
+    "merged": true,
+    "head": "f42716b0187e5d555828020953809e407c070e6e",
+    "mergeCommit": "4be0fc43143527d56f9b1b6400baa9640f840259",
+    "mergedAt": "2026-12-09T18:45:47Z"
+  },
+  "localRecoverySearch": {
+    "repositoriesChecked": 18,
+    "missingCommits": [
+      "c41274ecd3ffc5225aa4f7966e9ea2e5101dda3e",
+      "a529aea1d9b772ad3506581af2eb8506a0653b41",
+      "b10a7cf6ce1f3f4dccf10e54a2e7842cb626a27d"
+    ],
+    "missingTrees": [
+      "6fe02176b6a1c2d6ef9b7f4d8bfdcd5d8300b1e1",
+      "5321b4d02180c3313ad81e84e89517b8f02b4358",
+      "2845081e7c8dacb31bee17b5575b49118ae175c0"
+    ],
+    "exactNamedBundleFoundInSavedFiles": false,
+    "githubLookupV257AndV256": "422: No commit found for SHA"
+  },
+  "canopyOriginalsRecovered": {
+    "folded": "d610caf8b2630c625bc163910cd0f980f0d4130d9b04ccf225a15aa9db116ceb",
+    "opening": "0a164850c3858c2e3e1e55044c1ba1a04cc04f640abf9b52ec9cf9dadc234341",
+    "half": "e226f7cb5a07c39aa6bc2a4dcecc042891c4c5217f07464f2a776cdbd12701db",
+    "almost": "de5a46c170e1356d910c747e3ea0a68a0bba6285d52209d990e9b3fb243cfb70"
+  },
+  "previousCandidateRejectionsRetained": [
+    "First folded Canopy candidate: invented five ribs per wing instead of three.",
+    "City R1 and R2: muzzle and assembly diverge from the reference; not admitted.",
+    "City R3 request blocked by generator; not retried through another route.",
+    "Assassin V255 generation blocked; anatomy remains pending."
+  ],
+  "validationRule": "Reconstructed code receives new V258 checks. Previous V255-V257 test totals and lost captures are historical descriptions, not evidence for the reconstruction.",
+  "publicationPlan": "A new draft continuation PR on current main; PR292 is already merged. No main force-push or automatic merge."
+}

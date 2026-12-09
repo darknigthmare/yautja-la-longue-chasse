@@ -1,0 +1,424 @@
+{
+  "schema": "yautja.amengi-production-v3.package.v1",
+  "date": "2026-12-09",
+  "archive": "public/game/amengi-v1/production-v3/amengi-production-v3-20261209.zip",
+  "bytes": 33999053,
+  "sha256": "3fe9692d905e4ddc2b405fb1c61117b14d171d4f20895b6f4216ff6d4f69b981",
+  "entrypoint": "public/game/amengi-v1/production-v3/index.html",
+  "acceptedSourcePngs": 13,
+  "runtimeWebP": 13,
+  "referenceMasterPngs": 1,
+  "rejectedAttemptPngs": 1,
+  "verifiedAllEntryHashes": true,
+  "verifiedCRC": true,
+  "verifiedLocalLinks": 32,
+  "verifiedLocalGenerationReferences": 17,
+  "nestedArchives": 0,
+  "externalDependenciesForGallery": 0,
+  "fullHistoricalAuditInputsBundled": false,
+  "entries": [
+    {
+      "path": "LIRE_AMENGI_V3.md",
+      "bytes": 2663,
+      "sha256": "e470d269d21ce21b686dd80cfa28a230a30659bfb6595c56e1f43bdacafeef8d"
+    },
+    {
+      "path": "PACKAGE_CONTENTS.json",
+      "bytes": 15898,
+      "sha256": "9a7e47d6216a04788404cc56756089047164abc764e1f1422cf6fbf299d08081"
+    },
+    {
+      "path": "art-source/amengi/20261209/production-v3/README.md",
+      "bytes": 3285,
+      "sha256": "a2f2d05670a42a58d8194c1e904b436541091f937a5379dc935632230b7268cb"
+    },
+    {
+      "path": "art-source/amengi/20261209/production-v3/attempts/AME-P01-walk-05-attempt01.json",
+      "bytes": 1761,
+      "sha256": "f7e4a22ba5081fdc087b5b9a0064ca11bd91cc80e0f1230674b2e8a6349865ce"
+    },
+    {
+      "path": "art-source/amengi/20261209/production-v3/attempts/AME-P01-walk-05-attempt01.png",
+      "bytes": 1951954,
+      "sha256": "6dae5eb799a2f57c81297c27eecfbbe07acec750670703eba6bfe82e4da0b529"
+    },
+    {
+      "path": "art-source/amengi/20261209/production-v3/build-gallery.mjs",
+      "bytes": 1652,
+      "sha256": "b75efe8b7fc5eda1117f0ff397ebde78dd0b4383810d9f7936186e8de2aa36ee"
+    },
+    {
+      "path": "art-source/amengi/20261209/production-v3/calibration.json",
+      "bytes": 7776,
+      "sha256": "f2a632e1fab1c750ae28914f1caaf17ff72398805b69cbd5f85fa1fc82f5854c"
+    },
+    {
+      "path": "art-source/amengi/20261209/production-v3/export-report.json",
+      "bytes": 4123,
+      "sha256": "a75df34e7200d2152384686da81d054e53dfc415c9e5cee56abfa03f55f0c87a"
+    },
+    {
+      "path": "art-source/amengi/20261209/production-v3/export-runtime.mjs",
+      "bytes": 12613,
+      "sha256": "71f578ee3562de74ec3507cd57cc467bccb53e5d63a3bb8b7ac6c7972f25f61d"
+    },
+    {
+      "path": "art-source/amengi/20261209/production-v3/gallery.template.html",
+      "bytes": 11918,
+      "sha256": "9966d8f53f886175bd9a4bb18dcfaf9bdce4ca9ccb684fa8c8a10d74382b982f"
+    },
+    {
+      "path": "art-source/amengi/20261209/production-v3/generation-plan.json",
+      "bytes": 32271,
+      "sha256": "7df60247797932640caa5dee1bf1d207bed6d354929fdd4f393614d9ef524d1c"
+    },
+    {
+      "path": "art-source/amengi/20261209/production-v3/immutable-inputs.json",
+      "bytes": 7997,
+      "sha256": "ffb36ff2509512ad2a05a7405115369fe374594114b264ce32b5d6ad32ca6121"
+    },
+    {
+      "path": "art-source/amengi/20261209/production-v3/prompts/AME-A10-bone-bracer.prompt.txt",
+      "bytes": 1776,
+      "sha256": "0d7946317a8f4b7674fd039318698dd4a86c388aec64699de254b45afb7075f9"
+    },
+    {
+      "path": "art-source/amengi/20261209/production-v3/prompts/AME-A10-mask-trophy.prompt.txt",
+      "bytes": 1759,
+      "sha256": "74900f85f76d6b7f2004984bb8b844f09233f55b2a6ccf8142db3b3b99694f46"
+    },
+    {
+      "path": "art-source/amengi/20261209/production-v3/prompts/AME-A10-shell-raw.prompt.txt",
+      "bytes": 1933,
+      "sha256": "0745d0cd09deaa59b7d988bd69a9f634c3a0471592b586b8f744113942b113a2"
+    },
+    {
+      "path": "art-source/amengi/20261209/production-v3/prompts/AME-A10-thorax-bound.prompt.txt",
+      "bytes": 2018,
+      "sha256": "e4bbd912f4fe5d42fb9c0bdb1dfb5301b746ad9482f41e79d0acdf57d507cacf"
+    },
+    {
+      "path": "art-source/amengi/20261209/production-v3/prompts/AME-A10-thorax-cut.prompt.txt",
+      "bytes": 1783,
+      "sha256": "41a581e5d125e19d5aa529afaa06300729a38d5537ae11d6a3693f4bd89871e0"
+    },
+    {
+      "path": "art-source/amengi/20261209/production-v3/prompts/AME-P01-walk-01.prompt.txt",
+      "bytes": 2256,
+      "sha256": "547ed4d83405f014e04694ad4eaae2751c8abb478cd1f1ed517ad367ad226b36"
+    },
+    {
+      "path": "art-source/amengi/20261209/production-v3/prompts/AME-P01-walk-02.prompt.txt",
+      "bytes": 2309,
+      "sha256": "ba879d43298975d6079e9637d3466453a092a9b9c79303aec05992dd4a17e70e"
+    },
+    {
+      "path": "art-source/amengi/20261209/production-v3/prompts/AME-P01-walk-03.prompt.txt",
+      "bytes": 2264,
+      "sha256": "a6876a3a451a211c5f2d626c282da95b123f2ad215da649fc1bad3d1baeef7f8"
+    },
+    {
+      "path": "art-source/amengi/20261209/production-v3/prompts/AME-P01-walk-04.prompt.txt",
+      "bytes": 2489,
+      "sha256": "08fec72416db5f318178fd940f1b66ad8942c601fad27257168e2aff9c15bb3f"
+    },
+    {
+      "path": "art-source/amengi/20261209/production-v3/prompts/AME-P01-walk-05-attempt01.prompt.txt",
+      "bytes": 2274,
+      "sha256": "5da7ce6f643d50bbcfc1646b5fa6be613ff1eb81be6c8b764f3a96c19a8f5b7e"
+    },
+    {
+      "path": "art-source/amengi/20261209/production-v3/prompts/AME-P01-walk-05.prompt.txt",
+      "bytes": 2555,
+      "sha256": "9944e0abe6eb30b4e396a3937ad23c27f1ca33fe8227b4499b536ec26fbb25cf"
+    },
+    {
+      "path": "art-source/amengi/20261209/production-v3/prompts/AME-P01-walk-06.prompt.txt",
+      "bytes": 2450,
+      "sha256": "1bfbb0ffc702ac62137fbe09ba5f8790f4e386864731f1c54c4d6817689b4aff"
+    },
+    {
+      "path": "art-source/amengi/20261209/production-v3/prompts/AME-P01-walk-07.prompt.txt",
+      "bytes": 2477,
+      "sha256": "def79bc27b06ef6ad2e41e83d92eee60069a16f1189162540aa2ec224bf173fd"
+    },
+    {
+      "path": "art-source/amengi/20261209/production-v3/prompts/AME-P01-walk-08.prompt.txt",
+      "bytes": 2518,
+      "sha256": "05d6b4652ffa7462271a64a0f8e4f63e33b38edbfb832e36dc16045f3fc854c2"
+    },
+    {
+      "path": "art-source/amengi/20261209/production-v3/receipts/AME-A10-bone-bracer.json",
+      "bytes": 2288,
+      "sha256": "350e1c144d99f8b2c0317271681d8ee24b48de7edb45a734136c5e5abedca0c1"
+    },
+    {
+      "path": "art-source/amengi/20261209/production-v3/receipts/AME-A10-mask-trophy.json",
+      "bytes": 2302,
+      "sha256": "816b739f8e6c278a0d0eb7b4059156974ed17ee0bb6f85539429cef428feb894"
+    },
+    {
+      "path": "art-source/amengi/20261209/production-v3/receipts/AME-A10-shell-raw.json",
+      "bytes": 2280,
+      "sha256": "caea4b31757a80ca578470eee2cfeb5680ac493a5bc2c5bcdde272bd98baccb3"
+    },
+    {
+      "path": "art-source/amengi/20261209/production-v3/receipts/AME-A10-thorax-bound.json",
+      "bytes": 2141,
+      "sha256": "d4c6f038c2857670ca41bb7e8f3859dd20e9524c7e9cd6ae4c2b9d61251708fe"
+    },
+    {
+      "path": "art-source/amengi/20261209/production-v3/receipts/AME-A10-thorax-cut.json",
+      "bytes": 2114,
+      "sha256": "cb5de3256ceadfaaaeaa82793848a21f67cdaa3b46f980347aa38ad107ca134d"
+    },
+    {
+      "path": "art-source/amengi/20261209/production-v3/receipts/AME-P01-walk-01.json",
+      "bytes": 1405,
+      "sha256": "a07d98f39e2858b4b313a963dea186db4d54b10d7968863dafbfd7f1b329e38a"
+    },
+    {
+      "path": "art-source/amengi/20261209/production-v3/receipts/AME-P01-walk-02.json",
+      "bytes": 1908,
+      "sha256": "c3be34bf458d9b4076a80716a22307c23c743e283edad869e48ba29ea75b1230"
+    },
+    {
+      "path": "art-source/amengi/20261209/production-v3/receipts/AME-P01-walk-03.json",
+      "bytes": 1908,
+      "sha256": "1227c2a571a0552c77cce9bfa56499fd4c955756082c1deeb8fd842d71a5e41b"
+    },
+    {
+      "path": "art-source/amengi/20261209/production-v3/receipts/AME-P01-walk-04.json",
+      "bytes": 1930,
+      "sha256": "e801b5bf09bd4e579be65f033864474ba5350e752c4a433f622fc341c0093021"
+    },
+    {
+      "path": "art-source/amengi/20261209/production-v3/receipts/AME-P01-walk-05.json",
+      "bytes": 1948,
+      "sha256": "fd03c09ea42978262e59b768225bc0735b5dd4b6b495558af856439a3c2bb417"
+    },
+    {
+      "path": "art-source/amengi/20261209/production-v3/receipts/AME-P01-walk-06.json",
+      "bytes": 1894,
+      "sha256": "cd837989525800064b96e9a3b42c63c4254af93e9c6a69c375aa933eb95bc657"
+    },
+    {
+      "path": "art-source/amengi/20261209/production-v3/receipts/AME-P01-walk-07.json",
+      "bytes": 1891,
+      "sha256": "63d29bb342ee43991d08849ef535fb032530516083a34f983860f13d4c0f502c"
+    },
+    {
+      "path": "art-source/amengi/20261209/production-v3/receipts/AME-P01-walk-08.json",
+      "bytes": 1934,
+      "sha256": "5d2b6bf2a0c33f5fade682f086d6db3ad8e811d636c54552f4bdbaff1e6b1d52"
+    },
+    {
+      "path": "art-source/amengi/20261209/production-v3/review/assembly-props.png",
+      "bytes": 263586,
+      "sha256": "a2470bc48d195eaa3163374b7a1003f6b5b86e8f8d3a3a9d7d79f9af62f6bf9e"
+    },
+    {
+      "path": "art-source/amengi/20261209/production-v3/review/cycle-contact-sheet.png",
+      "bytes": 388371,
+      "sha256": "5b97d16d93cf1b55d1a9d65ca7f48d64794cf56176148c8f2f8765f52ce1318b"
+    },
+    {
+      "path": "art-source/amengi/20261209/production-v3/review/cycle-dark.png",
+      "bytes": 162342,
+      "sha256": "8202549b1599d6fe9672dfc053bcb4ef4f97e52ef99ff92eaf2fe6a06114983c"
+    },
+    {
+      "path": "art-source/amengi/20261209/production-v3/review/delivery-receipt.json",
+      "bytes": 1066,
+      "sha256": "7405c27ccaaccbaac478905983dd81973f3ae0eb199869df12cad88e75cc1ca9"
+    },
+    {
+      "path": "art-source/amengi/20261209/production-v3/review/export-check.json",
+      "bytes": 4123,
+      "sha256": "0ce2ef18d5b721f840146b8356b0fd44a27c438ed59bcf53796c1c0fa5bdb07f"
+    },
+    {
+      "path": "art-source/amengi/20261209/production-v3/review/mobile-390.png",
+      "bytes": 66122,
+      "sha256": "5416fedd91446db1bbfbf9698c15838abf0691889445ba69a9816c985922be6e"
+    },
+    {
+      "path": "art-source/amengi/20261209/production-v3/review/portable-export-check.json",
+      "bytes": 4123,
+      "sha256": "0ce2ef18d5b721f840146b8356b0fd44a27c438ed59bcf53796c1c0fa5bdb07f"
+    },
+    {
+      "path": "art-source/amengi/20261209/production-v3/review/portable-read-trace.json",
+      "bytes": 12330,
+      "sha256": "4b533449eeca814020e82fa2619278dcb8510f43bea857cdf205fa8a53c5f033"
+    },
+    {
+      "path": "art-source/amengi/20261209/production-v3/review/report.json",
+      "bytes": 655,
+      "sha256": "5c8726aa981bef51da5813f067cdec7254f7348e95284e83aa8eac81d07dc66f"
+    },
+    {
+      "path": "art-source/amengi/20261209/production-v3/review/review.json",
+      "bytes": 3396,
+      "sha256": "fb1ebb530186ba7ddee7d5dfd65b212ad539a2be74d3f6c62eef479d7f285590"
+    },
+    {
+      "path": "public/game/amengi-v1/AME-P01.png",
+      "bytes": 2070037,
+      "sha256": "5e73f816335cf1494218c86243ff1d4f82f9f633bbbf38ef95a8cd4ed62fd953"
+    },
+    {
+      "path": "public/game/amengi-v1/production-v3/AME-A10-bone-bracer.png",
+      "bytes": 2167379,
+      "sha256": "1fe32c5baf63699f1af092c25caff1268ed40bee5911ee2d2e7c9a440282be78"
+    },
+    {
+      "path": "public/game/amengi-v1/production-v3/AME-A10-bone-bracer.webp",
+      "bytes": 246058,
+      "sha256": "1e03e2dc5039ec9622951716c47a81885fb1ba363c0298370255712945fd4e9a"
+    },
+    {
+      "path": "public/game/amengi-v1/production-v3/AME-A10-mask-trophy.png",
+      "bytes": 1471714,
+      "sha256": "0ecef4dc4881080837cc387ad6acde6ba049a7204b0fb2ba59982fd4609c0cbf"
+    },
+    {
+      "path": "public/game/amengi-v1/production-v3/AME-A10-mask-trophy.webp",
+      "bytes": 187202,
+      "sha256": "8461c86f611f2d0efe48364f71c8f36b433d02046ad0fa6e6dd0e3c2d9b27262"
+    },
+    {
+      "path": "public/game/amengi-v1/production-v3/AME-A10-shell-raw.png",
+      "bytes": 2434251,
+      "sha256": "58bac706b7c2da024f1e8be9b7d55e0d4ce38993d9e0dd8d84de44240f3d85c3"
+    },
+    {
+      "path": "public/game/amengi-v1/production-v3/AME-A10-shell-raw.webp",
+      "bytes": 322088,
+      "sha256": "97a5436f3c3f2152ea7c6ac4090cfa419b242d31627400ca91c8f192390a83b8"
+    },
+    {
+      "path": "public/game/amengi-v1/production-v3/AME-A10-thorax-bound.png",
+      "bytes": 2433803,
+      "sha256": "60b451de1bc16bfc6b0d1b6471ba353b47df49d28154f44848426fdbae5ef3f1"
+    },
+    {
+      "path": "public/game/amengi-v1/production-v3/AME-A10-thorax-bound.webp",
+      "bytes": 337708,
+      "sha256": "9fc4f094fff02100ff8767cf45e220ceb9424c0bf0fcc2a9d96a24b3c51de87e"
+    },
+    {
+      "path": "public/game/amengi-v1/production-v3/AME-A10-thorax-cut.png",
+      "bytes": 2320138,
+      "sha256": "1e9555ee7c5021b3e1c027705959a8e64c875ebce131928ecedcdb11ce4c21af"
+    },
+    {
+      "path": "public/game/amengi-v1/production-v3/AME-A10-thorax-cut.webp",
+      "bytes": 296604,
+      "sha256": "8ffa3c9ceade9ab204363164b679a44ce11a9eb138c8b84477d5c9e01dd78029"
+    },
+    {
+      "path": "public/game/amengi-v1/production-v3/AME-P01-walk-01.png",
+      "bytes": 2009459,
+      "sha256": "fd7f653a47a663ea76408dc2e1a669f19947be25f91ba04a12b657f35413a7f9"
+    },
+    {
+      "path": "public/game/amengi-v1/production-v3/AME-P01-walk-01.webp",
+      "bytes": 209368,
+      "sha256": "634efb81cd2bcc3b3927ff37d962faa5f0956e5a2bbf7ff10e66fa0d4c64f7fa"
+    },
+    {
+      "path": "public/game/amengi-v1/production-v3/AME-P01-walk-02.png",
+      "bytes": 1931843,
+      "sha256": "56156a196a0a27457bcc862f14629cb6fbb3d76e8b5210663d80124c7fdb0e95"
+    },
+    {
+      "path": "public/game/amengi-v1/production-v3/AME-P01-walk-02.webp",
+      "bytes": 204824,
+      "sha256": "ed55c935d6a9de29efc62cb773f82f95b6a8546ddef52e00a0de8272d185e29b"
+    },
+    {
+      "path": "public/game/amengi-v1/production-v3/AME-P01-walk-03.png",
+      "bytes": 1896247,
+      "sha256": "a1db8a1fa14fb1ecb9dea65e70ab1f04cea4c30a910a766e046829f2192fe82e"
+    },
+    {
+      "path": "public/game/amengi-v1/production-v3/AME-P01-walk-03.webp",
+      "bytes": 196402,
+      "sha256": "40795b61269cc5981f33304ec5cbfcfd0993cc555ddfb14370d473b19debb880"
+    },
+    {
+      "path": "public/game/amengi-v1/production-v3/AME-P01-walk-04.png",
+      "bytes": 1862195,
+      "sha256": "72185f32e83abf7a7e70217eb8e770ea02e91acc38885bd72299e6b3fa3f0579"
+    },
+    {
+      "path": "public/game/amengi-v1/production-v3/AME-P01-walk-04.webp",
+      "bytes": 187502,
+      "sha256": "26f19caa70218901f15e056c9e7ef87b3aa9b80b6c5daf41fcf9a95cebe1c45f"
+    },
+    {
+      "path": "public/game/amengi-v1/production-v3/AME-P01-walk-05.png",
+      "bytes": 1927662,
+      "sha256": "355d424af7f33a4e2d468247744afec39dbc84a1b249ec86af1c997edcdf2e0f"
+    },
+    {
+      "path": "public/game/amengi-v1/production-v3/AME-P01-walk-05.webp",
+      "bytes": 197394,
+      "sha256": "b0dc40a0b9d014a0dcbaa1d2226e6288b7d9513929dd4741377f0dd6459f85c9"
+    },
+    {
+      "path": "public/game/amengi-v1/production-v3/AME-P01-walk-06.png",
+      "bytes": 1959927,
+      "sha256": "6b9aa4a314033c6e6b450dca39ee93ce5c7383fa3d07b3526d870a37eaa90eff"
+    },
+    {
+      "path": "public/game/amengi-v1/production-v3/AME-P01-walk-06.webp",
+      "bytes": 209742,
+      "sha256": "eb6dfd23569d5cac68fc56b0851901bbd5d8d6a375da2a04049a3c4c13a29b9d"
+    },
+    {
+      "path": "public/game/amengi-v1/production-v3/AME-P01-walk-07.png",
+      "bytes": 1785824,
+      "sha256": "3e48b8916a26c1771e376cc5f11b0000a8923b9e611836fa8daf2635024290fc"
+    },
+    {
+      "path": "public/game/amengi-v1/production-v3/AME-P01-walk-07.webp",
+      "bytes": 181626,
+      "sha256": "c5525d6f72ff287fa79979551d1ba8ad7a652341f7cbe1858f5e1400c70aeda0"
+    },
+    {
+      "path": "public/game/amengi-v1/production-v3/AME-P01-walk-08.png",
+      "bytes": 1996998,
+      "sha256": "836c1e2ae8044123b07e9a215b68a8679167b23abbaa84b682162563077cd8c5"
+    },
+    {
+      "path": "public/game/amengi-v1/production-v3/AME-P01-walk-08.webp",
+      "bytes": 216432,
+      "sha256": "2c3c694f5baf5a9a27fe971e675436c0fda0f9117179fff3ac31e9b56b7cc642"
+    },
+    {
+      "path": "public/game/amengi-v1/production-v3/index.html",
+      "bytes": 88623,
+      "sha256": "2404ad6814045694f86d1353fb8fd6ce244345faab7da32bd4dbb3dcc1b0905d"
+    },
+    {
+      "path": "public/game/amengi-v1/production-v3/manifest.json",
+      "bytes": 98882,
+      "sha256": "1f69e475bd29b9acdbc7992415ffa1906aa6aa58635d595e82bf348924846dd9"
+    },
+    {
+      "path": "scripts/package-amengi-production-v3.py",
+      "bytes": 13896,
+      "sha256": "35feefa17c643eb3506d52b2efcb1cd595ee4f7af1d777ee9bdee41a0820467b"
+    }
+  ],
+  "reproducibilityProof": {
+    "date": "2026-12-09",
+    "method": "Two separate deterministic builds to separate archive paths, compared byte-for-byte by size and SHA256",
+    "passed": true,
+    "bytes": 33999053,
+    "sha256": "3fe9692d905e4ddc2b405fb1c61117b14d171d4f20895b6f4216ff6d4f69b981",
+    "scriptSha256": "35feefa17c643eb3506d52b2efcb1cd595ee4f7af1d777ee9bdee41a0820467b"
+  }
+}

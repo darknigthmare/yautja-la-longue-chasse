@@ -1,0 +1,21 @@
+{"configurations":5226,"appearances":67,"worstFootError":5.684341886080802e-14,"worstHandError":5.717436720037007}
+✔ thirteen new seats and the four previous stations retain exact source pixels and transport identity (2478.308232ms)
+✔ all authored bodies retain their anatomy and seat contact on thirteen vehicles at both headings (7828.375259ms)
+✔ complete machine review distinguishes the open Burrower from closed cabins and the uncrewed catalogue drone (1.166861ms)
+{"configurations":1206,"appearances":67,"worstFootError":4.0194366942304644e-14,"worstHandError":5.533958489167723,"worstHandCase":{"modelId":"escape_orb","appearanceId":"ref10-heavy-cannon-statue","heading":0,"speed":200,"distance":137,"errors":{"saddle":0,"handFront":1.4210854715202004e-14,"handBack":5.533958489167723,"footFront":0,"footBack":1.4210854715202004e-14}}}
+✔ V253 source images, roles and historical unresolved records survive later separate station revisions (1089.977743ms)
+✔ the three V253 models keep contacts and limb lengths through active profile revisions, both directions and three speeds (1420.794799ms)
+✔ actual renderer clips all occupant passes, restores state and puts glass patches after hands (3.201056ms)
+✔ previous stations preserve their pass order and closed cabins still have no exterior rider (0.802004ms)
+{"configurations":2010,"appearances":67,"worstFootError":4.0194366942304644e-14,"worstHandError":5.573940852717458,"worstHandCase":{"modelId":"trophy_thief_sled","appearanceId":"ref10-heavy-cannon-statue","heading":0,"speed":200,"distance":137,"errors":{"saddle":0,"handFront":0,"handBack":5.573940852717458,"footFront":0,"footBack":1.4210854715202004e-14}}}
+✔ five station revisions have real separate PNGs while all original art, crew and acquisition contracts survive (875.766086ms)
+✔ revised helms and harness preserve each anatomy, pelvis support and source-contact diagnostics in both directions (2441.949052ms)
+✔ actual renderer uses revised open-station layering and leaves parked art free of phantom riders (3.782625ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 25838.693048

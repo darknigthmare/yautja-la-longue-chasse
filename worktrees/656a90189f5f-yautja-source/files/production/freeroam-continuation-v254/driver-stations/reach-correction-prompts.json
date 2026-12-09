@@ -1,0 +1,26 @@
+{
+  "version": 254,
+  "generator": "image_gen",
+  "artStatus": "generated-unvalidated",
+  "reason": "Measured reach limits without changing skeletal lengths or vehicle scale.",
+  "rows": [
+    {
+      "id": "grand_trophy_hauler",
+      "path": "/workspace/scratch/656a90189f5f/generated_images/exec-2a7ad8cb-dae8-44f3-9383-27811eeb1761.png",
+      "edit": "Keep the pilot seat and BOTH hand controls unchanged. Move the TWO cockpit foot pedals CLOSER to the pilot seat on visibly attached short sliding floor rails: current pedal centers approximately (246,786) and (313,800) on the 1536 by 1024 canvas; target their new centers around (302,760) and (359,777). Both raised pedal tread faces must remain plainly visible and physically anchored to the cockpit floor. Remove their old farther-forward duplicate positions. This is a reachable adjustable pedal box for shorter pilots, not an enlargement of the seat or cockpit. Preserve the nose structure, seven? NO: exactly one pilot seat and two separate winch operator platforms, all three cargo arches, chains, banners and cargo bed.",
+      "output": "Generated images are saved to /workspace/scratch/656a90189f5f/generated_images as /workspace/scratch/656a90189f5f/generated_images/exec-5e055839-5a41-45da-841a-3cb3afcbf031.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link."
+    },
+    {
+      "id": "trophy_thief_sled",
+      "path": "/workspace/scratch/656a90189f5f/generated_images/exec-36d32ee2-e276-40d0-88da-ce0f7f886c61.png",
+      "edit": "Keep the pilot seat, paired foot pedals, rear cage and BOTH complete telescopic claws exactly where they are. Bend the two joystick/control-lever necks inward and slightly back TOWARD the pilot seat to shorten the reach while keeping their bases mounted on the existing cockpit sides. Move actual hand grip centers from approximately (607,423) and (819,448) to about (652,458) and (769,468), measured on the 1536 by 1024 canvas. Keep both grips visible as real attached curved mechanisms with the same purple/gold materials. No detached or duplicate handles, do not move the whole vehicle or enlarge its seat.",
+      "output": "Generated images are saved to /workspace/scratch/656a90189f5f/generated_images as /workspace/scratch/656a90189f5f/generated_images/exec-4b34f162-7ea3-454b-8481-e88e59d35138.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link."
+    },
+    {
+      "id": "canopy_glider",
+      "path": "/workspace/scratch/656a90189f5f/generated_images/exec-7c7535c0-9583-45ff-be1b-f61b14ec5f28.png",
+      "edit": "Keep both full membrane wings, the suspended pelvic sling and its long upper suspension straps exactly as they are. Shorten ONLY the two lower foot-stirrup straps so the actual horizontal tread centers are about (430,900) and (540,925), instead of about (393,925) and (528,955), on the 1536 by 1024 canvas. Also curve the LEFT control bar grip inward toward the harness, shifting its hand contact to approximately (440,680) from (398,668); keep the right hand grip near (600,695). Retain connected leather straps, buckles and metal control frame in the same perspective. No floating parts, no extra handles, no pilot. This is a closer-reach adjustable harness, not a rescaling of the glider.",
+      "output": "Generated images are saved to /workspace/scratch/656a90189f5f/generated_images as /workspace/scratch/656a90189f5f/generated_images/exec-9843262d-1097-4a07-aaeb-a45a8a098080.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link."
+    }
+  ]
+}

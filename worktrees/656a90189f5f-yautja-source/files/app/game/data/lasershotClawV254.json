@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "referenceId": "trophee-necalaser-lasershot-griffes-amovibles",
+  "legacySelectionSlot": "trophee",
+  "runtimeRole": "left-hand-replacement",
+  "label": "Lasershot — main gauche mécanique interchangeable",
+  "sourceUrl": "https://store.necaonline.com/blogs/news/shipping-this-week-ultimate-lasershot-predator-8-cloth-new-nightmare-freddy-and-restocks-of-the-life-size-groot-flasher-gremlins-and-e-t-stunt-puppets-1",
+  "sources": {
+    "open": {
+      "assetId": "lasershot-detachable-claw-neca",
+      "src": "/assets/produced-arsenal/lasershot-detachable-claw-neca.png",
+      "width": 1149,
+      "height": 1369,
+      "sha256": "f0bdc36a74b2187729537eaa34ebbd5d0eecdbfd485b6a72e2d4312b1329c5be",
+      "wristPoint": { "x": 515, "y": 1098 },
+      "axisPoint": { "x": 515, "y": 830 },
+      "wristWidth": 336,
+      "clipBounds": { "x": 245, "y": 55, "width": 716, "height": 1043 },
+      "clipReason": "Le plan de raccord au poignet masque la boule et le pion de figurine. Les pixels originaux ne sont pas modifiés ; le bas caché n'est pas revendiqué comme anatomie."
+    },
+    "grip": {
+      "assetId": "lasershot-detachable-claw-grip-v254",
+      "src": "/assets/produced-arsenal/lasershot-detachable-claw-grip-v254.png",
+      "width": 1085,
+      "height": 1450,
+      "sha256": "f7e52203e5f657dfa4a7f26426ee2d4a829e637d710cfaff04ef3d31580690c1",
+      "wristPoint": { "x": 486, "y": 1166 },
+      "axisPoint": { "x": 486, "y": 900 },
+      "wristWidth": 315,
+      "contactPoint": { "x": 744, "y": 754 },
+      "clipBounds": { "x": 140, "y": 370, "width": 837, "height": 811 },
+      "opaqueBounds": { "x": 143, "y": 374, "width": 831, "height": 806 },
+      "provenance": {
+        "date": "2026-12-09",
+        "tool": "image_gen.imagegen",
+        "derivedFrom": "lasershot-detachable-claw-neca",
+        "derivedFromSha256": "f0bdc36a74b2187729537eaa34ebbd5d0eecdbfd485b6a72e2d4312b1329c5be",
+        "operation": "Pose de préhension de la même main gauche, articulations repliées, patine or/olive et vue dorsale conservées, objet tenu absent, poignet métallique sans rotule/pion de figurine.",
+        "identityReview": "Adaptation visuelle de travail inspectée, pas de certification canonique 1:1. L'original libre reste intact."
+      }
+    }
+  },
+  "gripAsset": {
+    "id": "lasershot-detachable-claw-grip-v254",
+    "src": "/assets/produced-arsenal/lasershot-detachable-claw-grip-v254.png",
+    "width": 1085,
+    "height": 1450,
+    "bounds": { "x": 143, "y": 374, "width": 831, "height": 806 },
+    "pivot": { "x": 486, "y": 1166 },
+    "pivotStatus": "inspected-wrist-socket-v254",
+    "registration": {
+      "anchor": "hand-grip",
+      "rigPivot": { "x": 45, "y": 219 },
+      "longSideRigPx": 36,
+      "rotationDegrees": 188.130102354,
+      "status": "working-placement"
+    },
+    "sha256": "f7e52203e5f657dfa4a7f26426ee2d4a829e637d710cfaff04ef3d31580690c1",
+    "bytes": 1231267,
+    "referenceIds": ["trophee-necalaser-lasershot-griffes-amovibles"],
+    "sourceUrls": ["https://store.necaonline.com/blogs/news/shipping-this-week-ultimate-lasershot-predator-8-cloth-new-nightmare-freddy-and-restocks-of-the-life-size-groot-flasher-gremlins-and-e-t-stunt-puppets-1"],
+    "revisionOf": "lasershot-detachable-claw-neca",
+    "artStatus": "generated-unvalidated",
+    "canonicalFidelity": "not-certified-1-to-1"
+  },
+  "mount": {
+    "anatomicalSide": "left",
+    "ownerBone": "handBack",
+    "replacesSlots": ["hand-back", "glove-back"],
+    "wristWidthPerForearm": 0.19,
+    "z": 30,
+    "status": "working-registration"
+  },
+  "artStatus": "generated-unvalidated",
+  "canonicalFidelity": "not-certified-1-to-1",
+  "limits": [
+    "La fiche conserve son ID et son emplacement de sauvegarde historiques trophee pour ne pas perdre les anciennes sélections, mais son rôle de rendu est une main gauche complète.",
+    "Aucune capacité médicale, attaque, statistique ou pièce d'inventaire n'est accordée par la sélection.",
+    "La main et le gant gauches précédents sont masqués ensemble tant que cette source est active ; leur sélection est préservée pour le retrait.",
+    "La pose libre et la pose de prise ont un socket commun, sans fondu entre deux anatomies ni image organique de substitution.",
+    "Le point de prise est l'ouverture transparente entre le pouce et les doigts ; il appartient au solveur de contact de monture, pas au centre arbitraire de l'image."
+  ]
+}

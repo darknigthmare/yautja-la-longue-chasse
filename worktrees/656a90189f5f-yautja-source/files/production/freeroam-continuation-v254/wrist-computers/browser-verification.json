@@ -1,0 +1,451 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-09T09:27:13.844Z",
+  "status": "passed",
+  "scope": "Dedicated real helper and DOM/Canvas adapter. No full-game flow or human 1:1 art certification.",
+  "sourceHashes": {
+    "app/game/data/wristComputersV254.json": "e6c77b1132ad06ca15b87a992fe8bb643e2c29ad9097d065137ed4f3788e4301",
+    "app/game/hunterWristComputerV254.ts": "497a7d5bc66f469a1877920d67b4b88baae01268f332ad5b59124a8955b29ea6",
+    "app/game/WristComputerLayerV254.tsx": "3ed547cfeaef5979abf19aebf387e1228a5d01c4d624a1544af9e4b5cdcc7576",
+    "tests/browser/wrist-computers-v254.fixture.tsx": "9fddfb9ca61cec3aec0ed245364c7890efb1564d815d1812c7152aae062acc3f",
+    "scripts/qa-wrist-computers-v254.mjs": "2c8ee8a7f9ed53876b78ccc77325de5a7737a9e2b936d181e7e5c1e9b7cd1051"
+  },
+  "assets": [
+    {
+      "id": "jungle-wrist-computer-parts-v254",
+      "src": "/assets/produced-arsenal/jungle-wrist-computer-parts-v254.png",
+      "width": 1774,
+      "height": 887,
+      "sha256": "5771687b15e38258cc0d6be3beeefb96317f27a757f325f7156f6ec42bdf037e",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "id": "city-wrist-computer-parts-v254",
+      "src": "/assets/produced-arsenal/city-wrist-computer-parts-v254.png",
+      "width": 1774,
+      "height": 887,
+      "sha256": "b0d4a2871bead2338f528f61ebb59696180eb7067e3b46984177ebd23ff24ce0",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    }
+  ],
+  "cases": [
+    {
+      "label": "jungle-hunter/1/0",
+      "state": {
+        "ready": true,
+        "id": "jungle-hunter",
+        "progress": 0,
+        "effective": 0,
+        "facing": 1,
+        "gripping": false,
+        "cloak": false,
+        "parts": [
+          "base",
+          "lid-outer"
+        ],
+        "src": "/assets/produced-arsenal/jungle-wrist-computer-parts-v254.png"
+      },
+      "meanDifference": 0.754978354978355,
+      "nonBackgroundChannels": 45447
+    },
+    {
+      "label": "jungle-hunter/1/0.35",
+      "state": {
+        "ready": true,
+        "id": "jungle-hunter",
+        "progress": 0.35,
+        "effective": 0.35,
+        "facing": 1,
+        "gripping": false,
+        "cloak": false,
+        "parts": [
+          "base",
+          "lid-outer"
+        ],
+        "src": "/assets/produced-arsenal/jungle-wrist-computer-parts-v254.png"
+      },
+      "meanDifference": 1.00526920995671,
+      "nonBackgroundChannels": 45459
+    },
+    {
+      "label": "jungle-hunter/1/0.7",
+      "state": {
+        "ready": true,
+        "id": "jungle-hunter",
+        "progress": 0.7,
+        "effective": 0.7,
+        "facing": 1,
+        "gripping": false,
+        "cloak": false,
+        "parts": [
+          "base",
+          "lid-inner"
+        ],
+        "src": "/assets/produced-arsenal/jungle-wrist-computer-parts-v254.png"
+      },
+      "meanDifference": 0.8573288690476191,
+      "nonBackgroundChannels": 51412
+    },
+    {
+      "label": "jungle-hunter/1/1",
+      "state": {
+        "ready": true,
+        "id": "jungle-hunter",
+        "progress": 1,
+        "effective": 1,
+        "facing": 1,
+        "gripping": false,
+        "cloak": false,
+        "parts": [
+          "base",
+          "lid-inner"
+        ],
+        "src": "/assets/produced-arsenal/jungle-wrist-computer-parts-v254.png"
+      },
+      "meanDifference": 0.9140997023809524,
+      "nonBackgroundChannels": 68061
+    },
+    {
+      "label": "jungle-hunter/-1/0",
+      "state": {
+        "ready": true,
+        "id": "jungle-hunter",
+        "progress": 0,
+        "effective": 0,
+        "facing": -1,
+        "gripping": false,
+        "cloak": false,
+        "parts": [
+          "base",
+          "lid-outer"
+        ],
+        "src": "/assets/produced-arsenal/jungle-wrist-computer-parts-v254.png"
+      },
+      "meanDifference": 0.7549411525974026,
+      "nonBackgroundChannels": 45447
+    },
+    {
+      "label": "jungle-hunter/-1/0.35",
+      "state": {
+        "ready": true,
+        "id": "jungle-hunter",
+        "progress": 0.35,
+        "effective": 0.35,
+        "facing": -1,
+        "gripping": false,
+        "cloak": false,
+        "parts": [
+          "base",
+          "lid-outer"
+        ],
+        "src": "/assets/produced-arsenal/jungle-wrist-computer-parts-v254.png"
+      },
+      "meanDifference": 1.005255681818182,
+      "nonBackgroundChannels": 45459
+    },
+    {
+      "label": "jungle-hunter/-1/0.7",
+      "state": {
+        "ready": true,
+        "id": "jungle-hunter",
+        "progress": 0.7,
+        "effective": 0.7,
+        "facing": -1,
+        "gripping": false,
+        "cloak": false,
+        "parts": [
+          "base",
+          "lid-inner"
+        ],
+        "src": "/assets/produced-arsenal/jungle-wrist-computer-parts-v254.png"
+      },
+      "meanDifference": 0.8573626893939394,
+      "nonBackgroundChannels": 51412
+    },
+    {
+      "label": "jungle-hunter/-1/1",
+      "state": {
+        "ready": true,
+        "id": "jungle-hunter",
+        "progress": 1,
+        "effective": 1,
+        "facing": -1,
+        "gripping": false,
+        "cloak": false,
+        "parts": [
+          "base",
+          "lid-inner"
+        ],
+        "src": "/assets/produced-arsenal/jungle-wrist-computer-parts-v254.png"
+      },
+      "meanDifference": 0.9141199945887446,
+      "nonBackgroundChannels": 68061
+    },
+    {
+      "label": "jungle-hunter/grip",
+      "state": {
+        "ready": true,
+        "id": "jungle-hunter",
+        "progress": 1,
+        "effective": 0,
+        "facing": -1,
+        "gripping": true,
+        "cloak": false,
+        "parts": [
+          "base",
+          "lid-outer"
+        ],
+        "src": "/assets/produced-arsenal/jungle-wrist-computer-parts-v254.png"
+      },
+      "meanDifference": 0.7549411525974026,
+      "nonBackgroundChannels": 45447
+    },
+    {
+      "label": "jungle-hunter/grip-cloak",
+      "state": {
+        "ready": true,
+        "id": "jungle-hunter",
+        "progress": 1,
+        "effective": 0,
+        "facing": -1,
+        "gripping": true,
+        "cloak": true,
+        "parts": [
+          "base",
+          "lid-outer"
+        ],
+        "src": "/assets/produced-arsenal/jungle-wrist-computer-parts-v254.png"
+      },
+      "meanDifference": 0.23675933441558442,
+      "nonBackgroundChannels": 44223
+    },
+    {
+      "label": "city-hunter/1/0",
+      "state": {
+        "ready": true,
+        "id": "city-hunter",
+        "progress": 0,
+        "effective": 0,
+        "facing": 1,
+        "gripping": false,
+        "cloak": false,
+        "parts": [
+          "base",
+          "lid-outer"
+        ],
+        "src": "/assets/produced-arsenal/city-wrist-computer-parts-v254.png"
+      },
+      "meanDifference": 0.6680769751082251,
+      "nonBackgroundChannels": 56286
+    },
+    {
+      "label": "city-hunter/1/0.35",
+      "state": {
+        "ready": true,
+        "id": "city-hunter",
+        "progress": 0.35,
+        "effective": 0.35,
+        "facing": 1,
+        "gripping": false,
+        "cloak": false,
+        "parts": [
+          "base",
+          "lid-outer"
+        ],
+        "src": "/assets/produced-arsenal/city-wrist-computer-parts-v254.png"
+      },
+      "meanDifference": 0.6572003517316017,
+      "nonBackgroundChannels": 56277
+    },
+    {
+      "label": "city-hunter/1/0.7",
+      "state": {
+        "ready": true,
+        "id": "city-hunter",
+        "progress": 0.7,
+        "effective": 0.7,
+        "facing": 1,
+        "gripping": false,
+        "cloak": false,
+        "parts": [
+          "base",
+          "lid-inner"
+        ],
+        "src": "/assets/produced-arsenal/city-wrist-computer-parts-v254.png"
+      },
+      "meanDifference": 0.8078057359307359,
+      "nonBackgroundChannels": 59241
+    },
+    {
+      "label": "city-hunter/1/1",
+      "state": {
+        "ready": true,
+        "id": "city-hunter",
+        "progress": 1,
+        "effective": 1,
+        "facing": 1,
+        "gripping": false,
+        "cloak": false,
+        "parts": [
+          "base",
+          "lid-inner"
+        ],
+        "src": "/assets/produced-arsenal/city-wrist-computer-parts-v254.png"
+      },
+      "meanDifference": 0.8455593885281385,
+      "nonBackgroundChannels": 67480
+    },
+    {
+      "label": "city-hunter/-1/0",
+      "state": {
+        "ready": true,
+        "id": "city-hunter",
+        "progress": 0,
+        "effective": 0,
+        "facing": -1,
+        "gripping": false,
+        "cloak": false,
+        "parts": [
+          "base",
+          "lid-outer"
+        ],
+        "src": "/assets/produced-arsenal/city-wrist-computer-parts-v254.png"
+      },
+      "meanDifference": 0.6680533008658008,
+      "nonBackgroundChannels": 56277
+    },
+    {
+      "label": "city-hunter/-1/0.35",
+      "state": {
+        "ready": true,
+        "id": "city-hunter",
+        "progress": 0.35,
+        "effective": 0.35,
+        "facing": -1,
+        "gripping": false,
+        "cloak": false,
+        "parts": [
+          "base",
+          "lid-outer"
+        ],
+        "src": "/assets/produced-arsenal/city-wrist-computer-parts-v254.png"
+      },
+      "meanDifference": 0.6571935876623377,
+      "nonBackgroundChannels": 56271
+    },
+    {
+      "label": "city-hunter/-1/0.7",
+      "state": {
+        "ready": true,
+        "id": "city-hunter",
+        "progress": 0.7,
+        "effective": 0.7,
+        "facing": -1,
+        "gripping": false,
+        "cloak": false,
+        "parts": [
+          "base",
+          "lid-inner"
+        ],
+        "src": "/assets/produced-arsenal/city-wrist-computer-parts-v254.png"
+      },
+      "meanDifference": 0.8077922077922078,
+      "nonBackgroundChannels": 59235
+    },
+    {
+      "label": "city-hunter/-1/1",
+      "state": {
+        "ready": true,
+        "id": "city-hunter",
+        "progress": 1,
+        "effective": 1,
+        "facing": -1,
+        "gripping": false,
+        "cloak": false,
+        "parts": [
+          "base",
+          "lid-inner"
+        ],
+        "src": "/assets/produced-arsenal/city-wrist-computer-parts-v254.png"
+      },
+      "meanDifference": 0.8455627705627705,
+      "nonBackgroundChannels": 67472
+    },
+    {
+      "label": "city-hunter/grip",
+      "state": {
+        "ready": true,
+        "id": "city-hunter",
+        "progress": 1,
+        "effective": 0,
+        "facing": -1,
+        "gripping": true,
+        "cloak": false,
+        "parts": [
+          "base",
+          "lid-outer"
+        ],
+        "src": "/assets/produced-arsenal/city-wrist-computer-parts-v254.png"
+      },
+      "meanDifference": 0.6680431547619048,
+      "nonBackgroundChannels": 56274
+    },
+    {
+      "label": "city-hunter/grip-cloak",
+      "state": {
+        "ready": true,
+        "id": "city-hunter",
+        "progress": 1,
+        "effective": 0,
+        "facing": -1,
+        "gripping": true,
+        "cloak": true,
+        "parts": [
+          "base",
+          "lid-outer"
+        ],
+        "src": "/assets/produced-arsenal/city-wrist-computer-parts-v254.png"
+      },
+      "meanDifference": 0.20893871753246754,
+      "nonBackgroundChannels": 54537
+    }
+  ],
+  "captures": [
+    {
+      "path": "production/freeroam-continuation-v254/wrist-computers/jungle-hunter-closed.png",
+      "sha256": "d32a634a194369d305a64c35f956718b2f18af7c17212987155d1573369d7e26"
+    },
+    {
+      "path": "production/freeroam-continuation-v254/wrist-computers/jungle-hunter-opening.png",
+      "sha256": "a49f24b57508c3088e20a73c00a78073eee76dd7dc9c2c06d3afbd03144fd80e"
+    },
+    {
+      "path": "production/freeroam-continuation-v254/wrist-computers/jungle-hunter-open.png",
+      "sha256": "7ba2ace6d79b17296079805b4314121b1c0a6490b91b31a82844166af5cbeebe"
+    },
+    {
+      "path": "production/freeroam-continuation-v254/wrist-computers/jungle-hunter-grip-cloak.png",
+      "sha256": "a9592c2fbea2c9aacd8e3530d0d9eddbbb717d1b5c2d3f7a120dab2e63bc4873"
+    },
+    {
+      "path": "production/freeroam-continuation-v254/wrist-computers/city-hunter-closed.png",
+      "sha256": "9442f4008a41b5b86d8c85385bf0ca2399c7e8c81e9adbd31b094bebd705522e"
+    },
+    {
+      "path": "production/freeroam-continuation-v254/wrist-computers/city-hunter-opening.png",
+      "sha256": "da7cd8271eba84e8ec4de923da7835166218a3dcfaa0ef62760d9747b8459214"
+    },
+    {
+      "path": "production/freeroam-continuation-v254/wrist-computers/city-hunter-open.png",
+      "sha256": "6d60fd8338b7f11d0eddbf4413c856d357d3c895e0f55cda5062a36c9938a339"
+    },
+    {
+      "path": "production/freeroam-continuation-v254/wrist-computers/city-hunter-grip-cloak.png",
+      "sha256": "9fe56f476615948390fbfe56946fdef38446c937d2d78d517f89c184d0e69b71"
+    }
+  ],
+  "errors": [],
+  "missing": []
+}

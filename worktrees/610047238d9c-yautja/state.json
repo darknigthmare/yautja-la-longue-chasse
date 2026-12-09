@@ -1,0 +1,850 @@
+{
+  "source": "/workspace/scratch/610047238d9c/yautja",
+  "head": "f305d2e1b3f15c892ab2811c6a151bb1d87cdf94",
+  "branch": "feature/badlands-screen-fidelity-20261209",
+  "status": [
+    {
+      "status": " M",
+      "path": ".github/workflows/badlands-prime-20261209.yml",
+      "archive_path": "worktrees/610047238d9c-yautja/files/.github/workflows/badlands-prime-20261209.yml",
+      "sha256": "c91de8287556e3dd29b015bf6c83bb9121766203c9a1fb7394def1f22a3b8c62"
+    },
+    {
+      "status": " M",
+      "path": "app/game/GameClient.tsx",
+      "archive_path": "worktrees/610047238d9c-yautja/files/app/game/GameClient.tsx",
+      "sha256": "01d97a944d76f8d72dc66405cbafcd2abab4907c3a4c63983574ce0facee8370"
+    },
+    {
+      "status": " M",
+      "path": "app/game/HuntCanvas.tsx",
+      "archive_path": "worktrees/610047238d9c-yautja/files/app/game/HuntCanvas.tsx",
+      "sha256": "90d65180ee2f3efce2eee4af5f07dfe264c2a66d01b9e4d3c1abb7f643e8a929"
+    },
+    {
+      "status": " M",
+      "path": "app/game/PitCanvas.tsx",
+      "archive_path": "worktrees/610047238d9c-yautja/files/app/game/PitCanvas.tsx",
+      "sha256": "d783dcee03bd61f2163ee135bb34ecc9ddea3e92e569052b87ef0172a93edb4d"
+    },
+    {
+      "status": " M",
+      "path": "app/game/UserHunterPaintedSurfaceV251.tsx",
+      "archive_path": "worktrees/610047238d9c-yautja/files/app/game/UserHunterPaintedSurfaceV251.tsx",
+      "sha256": "ef7cb4fd1e4c52043537dce3eda1c9cff9ea4d2a5e0205611c1b7eb6b9987d29"
+    },
+    {
+      "status": " M",
+      "path": "app/game/ecologyEncounterV8.ts",
+      "archive_path": "worktrees/610047238d9c-yautja/files/app/game/ecologyEncounterV8.ts",
+      "sha256": "1ec880d5942300871fa1f98a0b4b31b71e7f0a455c1ee387543e3231028cc573"
+    },
+    {
+      "status": " M",
+      "path": "app/game/ecologyV8.ts",
+      "archive_path": "worktrees/610047238d9c-yautja/files/app/game/ecologyV8.ts",
+      "sha256": "e1dbf37071295211e31d38bdf544514f4c9c885413c877b7d9af6fdaa26ebb9e"
+    },
+    {
+      "status": " M",
+      "path": "app/game/pitArenaRendering.ts",
+      "archive_path": "worktrees/610047238d9c-yautja/files/app/game/pitArenaRendering.ts",
+      "sha256": "2b74e944f96498b73ed1e68d525729668ce9dda9ef93792e530a60664e9bf6d5"
+    },
+    {
+      "status": " M",
+      "path": "app/game/save.ts",
+      "archive_path": "worktrees/610047238d9c-yautja/files/app/game/save.ts",
+      "sha256": "455bc58bed98d5e835e647b613aaba88272e1640448b2b68e6bbc299837f5399"
+    },
+    {
+      "status": " M",
+      "path": "app/game/systems/pitArenaExtensions.ts",
+      "archive_path": "worktrees/610047238d9c-yautja/files/app/game/systems/pitArenaExtensions.ts",
+      "sha256": "542b55876367376f8f1a3bf9c52c67b88ea36f81ad948e4282bbaa107c9a411c"
+    },
+    {
+      "status": " M",
+      "path": "app/game/systems/pitBadlandsArenaV1.ts",
+      "archive_path": "worktrees/610047238d9c-yautja/files/app/game/systems/pitBadlandsArenaV1.ts",
+      "sha256": "675522ffb32d89c648d9bdb384cadb4834245405f7ab8030ba6d001955849785"
+    },
+    {
+      "status": " M",
+      "path": "app/game/systems/pitCombat.ts",
+      "archive_path": "worktrees/610047238d9c-yautja/files/app/game/systems/pitCombat.ts",
+      "sha256": "79cbd41e4afbbf9f740e0338ba16359e743ac0b7569aeb57f6ad06557f5397f9"
+    },
+    {
+      "status": " M",
+      "path": "app/game/systems/recentSpriteLibraryV85.ts",
+      "archive_path": "worktrees/610047238d9c-yautja/files/app/game/systems/recentSpriteLibraryV85.ts",
+      "sha256": "2749c02faa54de4fbfce35f6295f1e9572639d1c551ac4988a09225bb7b9a301"
+    },
+    {
+      "status": " M",
+      "path": "app/game/types.ts",
+      "archive_path": "worktrees/610047238d9c-yautja/files/app/game/types.ts",
+      "sha256": "c65efbaf713580008eadb86755cde7d2ad885a1399d34674c8ba32a9af41b970"
+    },
+    {
+      "status": " M",
+      "path": "dlc/predator-badlands/runtime/browser.js",
+      "archive_path": "worktrees/610047238d9c-yautja/files/dlc/predator-badlands/runtime/browser.js",
+      "sha256": "c6026d08e8eff1ab2e2b19d79a23b367d80081e835aca1aa4b65bfb510569cf4"
+    },
+    {
+      "status": " M",
+      "path": "dlc/predator-badlands/runtime/build.py",
+      "archive_path": "worktrees/610047238d9c-yautja/files/dlc/predator-badlands/runtime/build.py",
+      "sha256": "bc8b0c70a44df7ef764efad8f4ccad43370e1f5f3e6766dd06811bbcec090e54"
+    },
+    {
+      "status": " M",
+      "path": "dlc/predator-badlands/runtime/codex-data.js",
+      "archive_path": "worktrees/610047238d9c-yautja/files/dlc/predator-badlands/runtime/codex-data.js",
+      "sha256": "01186fa670e41f3a6864de1c545788c38473b5ab4fc63a632f0c200366792d5f"
+    },
+    {
+      "status": " M",
+      "path": "dlc/predator-badlands/runtime/field-renderer.js",
+      "archive_path": "worktrees/610047238d9c-yautja/files/dlc/predator-badlands/runtime/field-renderer.js",
+      "sha256": "ecc13b598a7e64a28db17e84afab6053bd1e493a844f9c158c4252cf8437e0fb"
+    },
+    {
+      "status": " M",
+      "path": "dlc/predator-badlands/runtime/hunt-kit.js",
+      "archive_path": "worktrees/610047238d9c-yautja/files/dlc/predator-badlands/runtime/hunt-kit.js",
+      "sha256": "9dfeebaa0aecc9723df0144234ac532e046dd088cb6e75f48925d62dd0db57e6"
+    },
+    {
+      "status": " M",
+      "path": "dlc/predator-badlands/runtime/index.template.html",
+      "archive_path": "worktrees/610047238d9c-yautja/files/dlc/predator-badlands/runtime/index.template.html",
+      "sha256": "aa9595e51c6b102d930434c2c484732b272b30cbb172537c2b6c4eff3ade6f78"
+    },
+    {
+      "status": " M",
+      "path": "dlc/predator-badlands/runtime/tests/check_codex_assets.py",
+      "archive_path": "worktrees/610047238d9c-yautja/files/dlc/predator-badlands/runtime/tests/check_codex_assets.py",
+      "sha256": "f727eba791847f3b8693559731983619c72372e56a468e94866630cce77097c0"
+    },
+    {
+      "status": " M",
+      "path": "dlc/predator-badlands/runtime/tests/hunt-kit.test.mjs",
+      "archive_path": "worktrees/610047238d9c-yautja/files/dlc/predator-badlands/runtime/tests/hunt-kit.test.mjs",
+      "sha256": "7abc9c09ab753a4da1bb3fa1fa574b979267aa8fdca5042e59ba0512881effdf"
+    },
+    {
+      "status": " M",
+      "path": "dlc/predator-badlands/runtime/tests/test_codex_player.py",
+      "archive_path": "worktrees/610047238d9c-yautja/files/dlc/predator-badlands/runtime/tests/test_codex_player.py",
+      "sha256": "537f171f1c2f6f363475c05b865a51d1863e3a6be41d3c94f3c896c5d3d8be50"
+    },
+    {
+      "status": " M",
+      "path": "public/game/dlc/predator-badlands/index.html",
+      "archive_path": "worktrees/610047238d9c-yautja/files/public/game/dlc/predator-badlands/index.html",
+      "sha256": "656c174d3bd41adc8b47a1edc0cbc04e1f9781a5c18ddc3dc59fdec1d4e0f1ef"
+    },
+    {
+      "status": " M",
+      "path": "scripts/materialize-dlc-build-inputs.mjs",
+      "archive_path": "worktrees/610047238d9c-yautja/files/scripts/materialize-dlc-build-inputs.mjs",
+      "sha256": "0f8ae6bff64c86287747804e8bf07427a6c370a8e9bde424404cea1d4f32593e"
+    },
+    {
+      "status": " M",
+      "path": "tests/dlc-build-inputs.test.mjs",
+      "archive_path": "worktrees/610047238d9c-yautja/files/tests/dlc-build-inputs.test.mjs",
+      "sha256": "7e70d1bca517c38ed675a99c60bfc691eb27e1a377d926c435347c310176e901"
+    },
+    {
+      "status": " M",
+      "path": "tests/pit-badlands-amber-cave-v1.test.mjs",
+      "archive_path": "worktrees/610047238d9c-yautja/files/tests/pit-badlands-amber-cave-v1.test.mjs",
+      "sha256": "246d9f6c6db7c71fae657b8eca95d1c233d63adc845536976aeb3e30cc258ce9"
+    },
+    {
+      "status": "??",
+      "path": "app/game/BadlandsNativeHuntV1.tsx",
+      "archive_path": "worktrees/610047238d9c-yautja/files/app/game/BadlandsNativeHuntV1.tsx",
+      "sha256": "ef8a43a3466a5acdce21db4bbda8201723434566094c69e3e6c8be5505fd6c3b"
+    },
+    {
+      "status": "??",
+      "path": "app/game/badlandsFaunaV1.ts",
+      "archive_path": "worktrees/610047238d9c-yautja/files/app/game/badlandsFaunaV1.ts",
+      "sha256": "a46ab284f775371aa441a8afce5654ee4a915f58e0e27e40f931adc9eb0e3de8"
+    },
+    {
+      "status": "??",
+      "path": "app/game/data/badlandsExpansionAssets20261209.json",
+      "archive_path": "worktrees/610047238d9c-yautja/files/app/game/data/badlandsExpansionAssets20261209.json",
+      "sha256": "6a8f5edead008a8c14a55759fc3e2b0a233d8ff384da44d8e62f44f17edf27ae"
+    },
+    {
+      "status": "??",
+      "path": "app/game/systems/badlandsNativeHuntV1.ts",
+      "archive_path": "worktrees/610047238d9c-yautja/files/app/game/systems/badlandsNativeHuntV1.ts",
+      "sha256": "210871928d6074163a8c6cb9c4d212cbcbd239c59d1df3b01dbc09a6308ea8dc"
+    },
+    {
+      "status": "??",
+      "path": "app/game/systems/badlandsNativeProgressV1.ts",
+      "archive_path": "worktrees/610047238d9c-yautja/files/app/game/systems/badlandsNativeProgressV1.ts",
+      "sha256": "608a57dcee291c353b379b1bebd4bbccbdd80bd3ef50eccf50eb255baf7b372a"
+    },
+    {
+      "status": "??",
+      "path": "app/game/systems/pitBadlandsDestructionV1.ts",
+      "archive_path": "worktrees/610047238d9c-yautja/files/app/game/systems/pitBadlandsDestructionV1.ts",
+      "sha256": "456ef61f6aefed32d43baee26f4c4b5bff9496fb9ce7dca80dd44b635e4f17c3"
+    },
+    {
+      "status": "??",
+      "path": "art-source/predator-badlands/expansion-20261209/generation.json",
+      "archive_path": "worktrees/610047238d9c-yautja/files/art-source/predator-badlands/expansion-20261209/generation.json",
+      "sha256": "a1c854314b6d97be4b1a9e6c220f6f820d144b1e89de0fa1dedfd3da3f741a99"
+    },
+    {
+      "status": "??",
+      "path": "dlc/predator-badlands/runtime/backdrops/prime-coast-layered.webp",
+      "archive_path": "worktrees/610047238d9c-yautja/files/dlc/predator-badlands/runtime/backdrops/prime-coast-layered.webp",
+      "sha256": "44bbfbd5400b6a9934d73e89be94a90a0353c5897cfb0f5d691478f1b699153a"
+    },
+    {
+      "status": "??",
+      "path": "dlc/predator-badlands/runtime/backdrops/trophy-room-layered.webp",
+      "archive_path": "worktrees/610047238d9c-yautja/files/dlc/predator-badlands/runtime/backdrops/trophy-room-layered.webp",
+      "sha256": "609b646170d8370620e2e791a6404367d9f7c7ce827092193b9b94141fceeac6"
+    },
+    {
+      "status": "??",
+      "path": "dlc/predator-badlands/runtime/expansion-backdrops-20261209.json",
+      "archive_path": "worktrees/610047238d9c-yautja/files/dlc/predator-badlands/runtime/expansion-backdrops-20261209.json",
+      "sha256": "a7b59e92793e8646ae020224d7fca2bc4907b05d99850e8d435601bce0241f1a"
+    },
+    {
+      "status": "??",
+      "path": "dlc/predator-badlands/runtime/expansion-sprites-20261209.json",
+      "archive_path": "worktrees/610047238d9c-yautja/files/dlc/predator-badlands/runtime/expansion-sprites-20261209.json",
+      "sha256": "46107e1015c3e189a9587d107acee2e08ce769a30c18ea24baed27bc52e9a127"
+    },
+    {
+      "status": "??",
+      "path": "dlc/predator-badlands/runtime/sprite-sheets/amber_pillar.webp",
+      "archive_path": "worktrees/610047238d9c-yautja/files/dlc/predator-badlands/runtime/sprite-sheets/amber_pillar.webp",
+      "sha256": "07b460115bbe1cbf6c1abfbdbfabf5ceba7e281cf76edc3ffe28aaee48b8f7d6"
+    },
+    {
+      "status": "??",
+      "path": "dlc/predator-badlands/runtime/sprite-sheets/amber_stalactite.webp",
+      "archive_path": "worktrees/610047238d9c-yautja/files/dlc/predator-badlands/runtime/sprite-sheets/amber_stalactite.webp",
+      "sha256": "b70520fa6ae85ae0be23a37155e8d2eb199fe0ee9801c660a40dd7ced98ed9ed"
+    },
+    {
+      "status": "??",
+      "path": "dlc/predator-badlands/runtime/sprite-sheets/amengi_guard_left.webp",
+      "archive_path": "worktrees/610047238d9c-yautja/files/dlc/predator-badlands/runtime/sprite-sheets/amengi_guard_left.webp",
+      "sha256": "62167a4475ab449cdf73abf466bbfd69a0fe1223cc7b1cf8f9ddf8293638f370"
+    },
+    {
+      "status": "??",
+      "path": "dlc/predator-badlands/runtime/sprite-sheets/amengi_guard_right.webp",
+      "archive_path": "worktrees/610047238d9c-yautja/files/dlc/predator-badlands/runtime/sprite-sheets/amengi_guard_right.webp",
+      "sha256": "6722b70e4b418bbfbf4e56cd1d4f70c726245bcd91d5893dcf33dd088cb71870"
+    },
+    {
+      "status": "??",
+      "path": "dlc/predator-badlands/runtime/sprite-sheets/coastal_skeleton.webp",
+      "archive_path": "worktrees/610047238d9c-yautja/files/dlc/predator-badlands/runtime/sprite-sheets/coastal_skeleton.webp",
+      "sha256": "703e0e16cf3507e71b9d888da8776012ea45190b60991a599445882184cf8ba4"
+    },
+    {
+      "status": "??",
+      "path": "dlc/predator-badlands/runtime/sprite-sheets/dek_skiff_seated.webp",
+      "archive_path": "worktrees/610047238d9c-yautja/files/dlc/predator-badlands/runtime/sprite-sheets/dek_skiff_seated.webp",
+      "sha256": "11cefd78e381273a0a0f7821a24d355c50c1597a535e7b9c16c9ef18e26c9a7a"
+    },
+    {
+      "status": "??",
+      "path": "dlc/predator-badlands/runtime/sprite-sheets/energy_snare.webp",
+      "archive_path": "worktrees/610047238d9c-yautja/files/dlc/predator-badlands/runtime/sprite-sheets/energy_snare.webp",
+      "sha256": "55269dd5cb4571f2f397096e0009c8fd4986acca51447a59163ab337c2468d9b"
+    },
+    {
+      "status": "??",
+      "path": "dlc/predator-badlands/runtime/sprite-sheets/prime_lizard_strike.webp",
+      "archive_path": "worktrees/610047238d9c-yautja/files/dlc/predator-badlands/runtime/sprite-sheets/prime_lizard_strike.webp",
+      "sha256": "fd60405df4448925317ae94d3ba0c5684bf0a92806dd75ced70e60201aa0a5d9"
+    },
+    {
+      "status": "??",
+      "path": "dlc/predator-badlands/runtime/sprite-sheets/prime_scorpion_strike.webp",
+      "archive_path": "worktrees/610047238d9c-yautja/files/dlc/predator-badlands/runtime/sprite-sheets/prime_scorpion_strike.webp",
+      "sha256": "b2b2d7c52e46f5f2986cd1261b774d495693b9dc9511cb890e60386c043e2ece"
+    },
+    {
+      "status": "??",
+      "path": "dlc/predator-badlands/runtime/sprite-sheets/sword_deployed.webp",
+      "archive_path": "worktrees/610047238d9c-yautja/files/dlc/predator-badlands/runtime/sprite-sheets/sword_deployed.webp",
+      "sha256": "0e3d965315396d3d058c00df8097a5f642a8e64d3abb51620d043bae1b826027"
+    },
+    {
+      "status": "??",
+      "path": "dlc/predator-badlands/runtime/sprite-sheets/trophy_wall.webp",
+      "archive_path": "worktrees/610047238d9c-yautja/files/dlc/predator-badlands/runtime/sprite-sheets/trophy_wall.webp",
+      "sha256": "e1d24af84d296b5076ddde81ca21042628895d5589bd3fe31d1a94106ec0a9c9"
+    },
+    {
+      "status": "??",
+      "path": "dlc/predator-badlands/runtime/tests/expansion-motion.test.mjs",
+      "archive_path": "worktrees/610047238d9c-yautja/files/dlc/predator-badlands/runtime/tests/expansion-motion.test.mjs",
+      "sha256": "8129f3a025cd6d5f11bf5d27aebb501956d73f3386711d808fc31109c78f010f"
+    },
+    {
+      "status": "??",
+      "path": "docs/BADLANDS_EXPANSION_REFERENCES_20261209.md",
+      "archive_path": "worktrees/610047238d9c-yautja/files/docs/BADLANDS_EXPANSION_REFERENCES_20261209.md",
+      "sha256": "575b9e46f0f0367262162d5136811c07e3b69d08d421cccf60251749755f25d2"
+    },
+    {
+      "status": "??",
+      "path": "docs/qa/badlands-expansion-20261209/01_coast_scan_and_shield.png",
+      "archive_path": "worktrees/610047238d9c-yautja/files/docs/qa/badlands-expansion-20261209/01_coast_scan_and_shield.png",
+      "sha256": "5a6ac38cbdd187d3760cfd881f0e254677ec6491d937c542f1dbfadac9b1d8df"
+    },
+    {
+      "status": "??",
+      "path": "docs/qa/badlands-expansion-20261209/02_codex_search.png",
+      "archive_path": "worktrees/610047238d9c-yautja/files/docs/qa/badlands-expansion-20261209/02_codex_search.png",
+      "sha256": "b8ea3f0966e4c2ae2ccfaf844a335038e709a9f51b651bd99a59b269e5e839cb"
+    },
+    {
+      "status": "??",
+      "path": "docs/qa/badlands-expansion-20261209/03_cave_crystal_warning.png",
+      "archive_path": "worktrees/610047238d9c-yautja/files/docs/qa/badlands-expansion-20261209/03_cave_crystal_warning.png",
+      "sha256": "4168f89f61ab3898829fb51f3590a6586131a3f8fbccb576eee0f70ba7c591f5"
+    },
+    {
+      "status": "??",
+      "path": "docs/qa/badlands-expansion-20261209/04_cave_pillar.png",
+      "archive_path": "worktrees/610047238d9c-yautja/files/docs/qa/badlands-expansion-20261209/04_cave_pillar.png",
+      "sha256": "da59182430f67f464865b3d1d63f3b7d8124b43488d5466c195a7cfcb5f21ca8"
+    },
+    {
+      "status": "??",
+      "path": "docs/qa/badlands-expansion-20261209/05_trial_completed.png",
+      "archive_path": "worktrees/610047238d9c-yautja/files/docs/qa/badlands-expansion-20261209/05_trial_completed.png",
+      "sha256": "ad519a8577fddfd0726747fa652672df4cd43e78c0e5dbbbdf62ccc62a6b9b9d"
+    },
+    {
+      "status": "??",
+      "path": "docs/qa/badlands-expansion-20261209/06_cockpit_hologram.png",
+      "archive_path": "worktrees/610047238d9c-yautja/files/docs/qa/badlands-expansion-20261209/06_cockpit_hologram.png",
+      "sha256": "fe2f70fbcb9a6927d0c03004b6782e637f8c88ab2315c2b3f651ae5e21a8be70"
+    },
+    {
+      "status": "??",
+      "path": "docs/qa/badlands-expansion-20261209/07_mobile_coast.png",
+      "archive_path": "worktrees/610047238d9c-yautja/files/docs/qa/badlands-expansion-20261209/07_mobile_coast.png",
+      "sha256": "9a6a7b794898bd319ee34d29681a6d98c5ff3db91a2c4d6e2af1b56941946e4f"
+    },
+    {
+      "status": "??",
+      "path": "docs/qa/badlands-expansion-20261209/08_mobile_codex.png",
+      "archive_path": "worktrees/610047238d9c-yautja/files/docs/qa/badlands-expansion-20261209/08_mobile_codex.png",
+      "sha256": "1a50b60cdb304499a489cb0cfc4d450dbd58bf32e7fb350bc5dc7223bb9fd001"
+    },
+    {
+      "status": "??",
+      "path": "docs/qa/badlands-expansion-20261209/09_tunic_on_folded_sword.png",
+      "archive_path": "worktrees/610047238d9c-yautja/files/docs/qa/badlands-expansion-20261209/09_tunic_on_folded_sword.png",
+      "sha256": "d7c5f6e1794b1ac8a27168bee101dcc7e68f7fc08dd5650d4c63d550be00bc91"
+    },
+    {
+      "status": "??",
+      "path": "docs/qa/badlands-expansion-20261209/10_tunic_off_folded_sword.png",
+      "archive_path": "worktrees/610047238d9c-yautja/files/docs/qa/badlands-expansion-20261209/10_tunic_off_folded_sword.png",
+      "sha256": "60ad94f2d2da09fd99f7a76b189a473e8ce476a05c7e98bba98c40c38f8821a2"
+    },
+    {
+      "status": "??",
+      "path": "docs/qa/badlands-expansion-20261209/11_cockpit_arrival.png",
+      "archive_path": "worktrees/610047238d9c-yautja/files/docs/qa/badlands-expansion-20261209/11_cockpit_arrival.png",
+      "sha256": "aa072d1215c48c26e9146cf3145d451d43e37fa18149332b76c3536eabbf0a3e"
+    },
+    {
+      "status": "??",
+      "path": "docs/qa/badlands-expansion-20261209/12_unarmed_base_sword_deployed.png",
+      "archive_path": "worktrees/610047238d9c-yautja/files/docs/qa/badlands-expansion-20261209/12_unarmed_base_sword_deployed.png",
+      "sha256": "1cc15e15aac590d402589772e336f9c0fd4039181d42a5aaacf5f23146f4fde6"
+    },
+    {
+      "status": "??",
+      "path": "docs/qa/badlands-expansion-20261209/13_unarmed_base_sword_folded.png",
+      "archive_path": "worktrees/610047238d9c-yautja/files/docs/qa/badlands-expansion-20261209/13_unarmed_base_sword_folded.png",
+      "sha256": "17b176b34d934d79aa094169b8a93ee68d92f6b12171a482a8ee174fbc500ff9"
+    },
+    {
+      "status": "??",
+      "path": "docs/qa/badlands-expansion-20261209/14_skiff_mounted.png",
+      "archive_path": "worktrees/610047238d9c-yautja/files/docs/qa/badlands-expansion-20261209/14_skiff_mounted.png",
+      "sha256": "1c47121059bad39ffddecd4ca1175417498048a2e61af87001843432a9002625"
+    },
+    {
+      "status": "??",
+      "path": "docs/qa/badlands-expansion-20261209/15_skiff_parallel_route.png",
+      "archive_path": "worktrees/610047238d9c-yautja/files/docs/qa/badlands-expansion-20261209/15_skiff_parallel_route.png",
+      "sha256": "d0317997c4cbdf79ae58c8289d56b5a3885e03db8e59b18e9023658fc1232191"
+    },
+    {
+      "status": "??",
+      "path": "docs/qa/badlands-expansion-20261209/16_scorpion_predation.png",
+      "archive_path": "worktrees/610047238d9c-yautja/files/docs/qa/badlands-expansion-20261209/16_scorpion_predation.png",
+      "sha256": "7a0936f0d05cab22dc66d1f3109f07b76c1a7f2e6261b1d4e624137495575ed5"
+    },
+    {
+      "status": "??",
+      "path": "docs/qa/badlands-expansion-20261209/17_lizard_predation.png",
+      "archive_path": "worktrees/610047238d9c-yautja/files/docs/qa/badlands-expansion-20261209/17_lizard_predation.png",
+      "sha256": "df3e91587b2641f85b24d9cdf5c51c2f1832f617e601d2641333f7dac0bec090"
+    },
+    {
+      "status": "??",
+      "path": "docs/qa/badlands-expansion-20261209/18_grapple_swing.png",
+      "archive_path": "worktrees/610047238d9c-yautja/files/docs/qa/badlands-expansion-20261209/18_grapple_swing.png",
+      "sha256": "4c0e82fbcce8f063981d64b10be6432ffa3a427b2f7f88051bc890354874a244"
+    },
+    {
+      "status": "??",
+      "path": "docs/qa/badlands-expansion-20261209/19_grapple_release.png",
+      "archive_path": "worktrees/610047238d9c-yautja/files/docs/qa/badlands-expansion-20261209/19_grapple_release.png",
+      "sha256": "10bdc5cd51826fca038f82ec8b0ab1e67eb1042f5509527cbdc04541a478cee2"
+    },
+    {
+      "status": "??",
+      "path": "docs/qa/badlands-expansion-20261209/20_tonfa_grip.png",
+      "archive_path": "worktrees/610047238d9c-yautja/files/docs/qa/badlands-expansion-20261209/20_tonfa_grip.png",
+      "sha256": "4d1893db9e25b012f530d413f02ddb9e5d8742e0b807d1d4a9d8ed151f97aecb"
+    },
+    {
+      "status": "??",
+      "path": "docs/qa/badlands-expansion-20261209/21_material_inertia.png",
+      "archive_path": "worktrees/610047238d9c-yautja/files/docs/qa/badlands-expansion-20261209/21_material_inertia.png",
+      "sha256": "fb527e9e8aa20be30788675eac19d2280ccfbe53f9cb1d84a385717e7986892b"
+    },
+    {
+      "status": "??",
+      "path": "docs/qa/badlands-expansion-20261209/22_energy_snare_holding.png",
+      "archive_path": "worktrees/610047238d9c-yautja/files/docs/qa/badlands-expansion-20261209/22_energy_snare_holding.png",
+      "sha256": "f2d4adc00926852550801e883e3673b5218f8bc5aca7367c5ba18e99f06105b9"
+    },
+    {
+      "status": "??",
+      "path": "docs/qa/badlands-expansion-20261209/23_trophy_wall_and_greeting.png",
+      "archive_path": "worktrees/610047238d9c-yautja/files/docs/qa/badlands-expansion-20261209/23_trophy_wall_and_greeting.png",
+      "sha256": "2f8cede3e0320babaf69d23ea2de5cab6072bfbaf9927d3831974fda3f925218"
+    },
+    {
+      "status": "??",
+      "path": "docs/qa/badlands-expansion-20261209/pigments/01-hydra-on-armour.png",
+      "archive_path": "worktrees/610047238d9c-yautja/files/docs/qa/badlands-expansion-20261209/pigments/01-hydra-on-armour.png",
+      "sha256": "ab5d66f9334a991e53d57adbc6a0bd5a19d445abf27459de4d26724ed96730ee"
+    },
+    {
+      "status": "??",
+      "path": "docs/qa/badlands-expansion-20261209/pigments/02-complete-palette.png",
+      "archive_path": "worktrees/610047238d9c-yautja/files/docs/qa/badlands-expansion-20261209/pigments/02-complete-palette.png",
+      "sha256": "5559d79ada844b79dcf1f4169d67be5349c93ba4463e0750b300a6fabe14c99f"
+    },
+    {
+      "status": "??",
+      "path": "docs/qa/badlands-expansion-20261209/pigments/03-mobile-library.png",
+      "archive_path": "worktrees/610047238d9c-yautja/files/docs/qa/badlands-expansion-20261209/pigments/03-mobile-library.png",
+      "sha256": "01984be92aa10c5247186b1fd37970a8f09ac14e85b4569c40f7040f3d780c62"
+    },
+    {
+      "status": "??",
+      "path": "docs/qa/badlands-expansion-20261209/pigments/04-mobile-local-pigments.png",
+      "archive_path": "worktrees/610047238d9c-yautja/files/docs/qa/badlands-expansion-20261209/pigments/04-mobile-local-pigments.png",
+      "sha256": "f395d1880f09c5eaa422cc5013c4c824429f5a2923702cb9d0e569ceeef86dd0"
+    },
+    {
+      "status": "??",
+      "path": "docs/qa/badlands-expansion-20261209/pigments/05-archive-pigment.png",
+      "archive_path": "worktrees/610047238d9c-yautja/files/docs/qa/badlands-expansion-20261209/pigments/05-archive-pigment.png",
+      "sha256": "b2ad3aeb6ac69c599ad88c3b1931d8e2eb411f7bc1be2c732e7f6fcc0aa3913a"
+    },
+    {
+      "status": "??",
+      "path": "docs/qa/badlands-expansion-20261209/pigments/06-arsenal-state-pigment.png",
+      "archive_path": "worktrees/610047238d9c-yautja/files/docs/qa/badlands-expansion-20261209/pigments/06-arsenal-state-pigment.png",
+      "sha256": "d483bd5db79f2f29aecfb2c36a60de742bb7ffcc3cab94838d174657673f54e8"
+    },
+    {
+      "status": "??",
+      "path": "docs/qa/badlands-expansion-20261209/pigments/07-all-source-pieces.png",
+      "archive_path": "worktrees/610047238d9c-yautja/files/docs/qa/badlands-expansion-20261209/pigments/07-all-source-pieces.png",
+      "sha256": "9fe88d1c72bee2027b476f1c69f5a7ecee6356368880a3ce9ad8828917a39314"
+    },
+    {
+      "status": "??",
+      "path": "docs/qa/badlands-expansion-20261209/pigments/08-supplementary-pigments.png",
+      "archive_path": "worktrees/610047238d9c-yautja/files/docs/qa/badlands-expansion-20261209/pigments/08-supplementary-pigments.png",
+      "sha256": "e714f183b6ff5db772d2f4c9806f573e33e44ce604b8f7d1f74f46664611fda9"
+    },
+    {
+      "status": "??",
+      "path": "docs/qa/badlands-expansion-20261209/pigments/09-phg-named-capture.png",
+      "archive_path": "worktrees/610047238d9c-yautja/files/docs/qa/badlands-expansion-20261209/pigments/09-phg-named-capture.png",
+      "sha256": "c2d68e41a0379b07bfc1d4fba0432f294f8c196efc8a37f68cc8d3eec3b36f10"
+    },
+    {
+      "status": "??",
+      "path": "docs/qa/badlands-expansion-20261209/pigments/report.json",
+      "archive_path": "worktrees/610047238d9c-yautja/files/docs/qa/badlands-expansion-20261209/pigments/report.json",
+      "sha256": "3716ef2b0cf800267f5df390f73e549f0558fb9027f0a8c79dbbf6410a01211e"
+    },
+    {
+      "status": "??",
+      "path": "docs/qa/badlands-expansion-20261209/report.json",
+      "archive_path": "worktrees/610047238d9c-yautja/files/docs/qa/badlands-expansion-20261209/report.json",
+      "sha256": "57b6ffe05bf7498a27ff6df7e03df5cb20c769f3272f18948bef8e1277299583"
+    },
+    {
+      "status": "??",
+      "path": "public/game/badlands-expansion-20261209/amber-pillar.png",
+      "archive_path": "worktrees/610047238d9c-yautja/files/public/game/badlands-expansion-20261209/amber-pillar.png",
+      "sha256": "9daf3490003e5e5b0449000d82f19cb55f2c3ae5cd8a74ad1b5f56f474500811"
+    },
+    {
+      "status": "??",
+      "path": "public/game/badlands-expansion-20261209/amber-stalactite.png",
+      "archive_path": "worktrees/610047238d9c-yautja/files/public/game/badlands-expansion-20261209/amber-stalactite.png",
+      "sha256": "60b7ec3c2bfca05fb64a886df3e453c47fd884af560f6e942fa4962a140b5380"
+    },
+    {
+      "status": "??",
+      "path": "public/game/badlands-expansion-20261209/amengi-guard-left.png",
+      "archive_path": "worktrees/610047238d9c-yautja/files/public/game/badlands-expansion-20261209/amengi-guard-left.png",
+      "sha256": "aac600d3a8de9e8f38ec36ccfb10c8c0f898819de5f89886e9de4f2ba5d2fc03"
+    },
+    {
+      "status": "??",
+      "path": "public/game/badlands-expansion-20261209/amengi-guard-right.png",
+      "archive_path": "worktrees/610047238d9c-yautja/files/public/game/badlands-expansion-20261209/amengi-guard-right.png",
+      "sha256": "d6a2d1c4ffde3799079fedb44d02fc5532f9980678b6f9af8e6f8c1e350f9ed8"
+    },
+    {
+      "status": "??",
+      "path": "public/game/badlands-expansion-20261209/coastal-skeleton.png",
+      "archive_path": "worktrees/610047238d9c-yautja/files/public/game/badlands-expansion-20261209/coastal-skeleton.png",
+      "sha256": "d8bcfee5e0d94ed8adad906b9dc2472ffe1234875bbe4cb7f68acbe493d43338"
+    },
+    {
+      "status": "??",
+      "path": "public/game/badlands-expansion-20261209/dek-skiff-seated.png",
+      "archive_path": "worktrees/610047238d9c-yautja/files/public/game/badlands-expansion-20261209/dek-skiff-seated.png",
+      "sha256": "e720c224cc2297a97cdbb7d5a933cbaacea63c5acec27acaac52342cfe57b534"
+    },
+    {
+      "status": "??",
+      "path": "public/game/badlands-expansion-20261209/energy-snare.png",
+      "archive_path": "worktrees/610047238d9c-yautja/files/public/game/badlands-expansion-20261209/energy-snare.png",
+      "sha256": "d6d7ab49195ec4cc01aae8d4a587ceda56d4003143a441a21a40448fd806051b"
+    },
+    {
+      "status": "??",
+      "path": "public/game/badlands-expansion-20261209/prime-coast-layered.png",
+      "archive_path": "worktrees/610047238d9c-yautja/files/public/game/badlands-expansion-20261209/prime-coast-layered.png",
+      "sha256": "a173838fb7c97b4860b553bc87b07f749a65c06d9e56a910f87f853f8e9a68c3"
+    },
+    {
+      "status": "??",
+      "path": "public/game/badlands-expansion-20261209/prime-lizard-strike.png",
+      "archive_path": "worktrees/610047238d9c-yautja/files/public/game/badlands-expansion-20261209/prime-lizard-strike.png",
+      "sha256": "11685bc573c0f70215d09f9cfb8ef055923ebaaa31c5ab06f0432f926d931ff3"
+    },
+    {
+      "status": "??",
+      "path": "public/game/badlands-expansion-20261209/prime-scorpion-strike.png",
+      "archive_path": "worktrees/610047238d9c-yautja/files/public/game/badlands-expansion-20261209/prime-scorpion-strike.png",
+      "sha256": "30e4a466ece8b9c2244c57f76d9c9e7a074e331f36e7dee141445b7aac53886e"
+    },
+    {
+      "status": "??",
+      "path": "public/game/badlands-expansion-20261209/sword-deployed.png",
+      "archive_path": "worktrees/610047238d9c-yautja/files/public/game/badlands-expansion-20261209/sword-deployed.png",
+      "sha256": "b0f11977dc0a5b5f0388760c7823a915c6545d3b774910ef2e719b0c70ae2fd4"
+    },
+    {
+      "status": "??",
+      "path": "public/game/badlands-expansion-20261209/trophy-room-layered.png",
+      "archive_path": "worktrees/610047238d9c-yautja/files/public/game/badlands-expansion-20261209/trophy-room-layered.png",
+      "sha256": "28e623178882537041b331a5d9dbbb5bffae1361873cd309592f74a3af03be4e"
+    },
+    {
+      "status": "??",
+      "path": "public/game/badlands-expansion-20261209/trophy-wall.png",
+      "archive_path": "worktrees/610047238d9c-yautja/files/public/game/badlands-expansion-20261209/trophy-wall.png",
+      "sha256": "411167c91028924d47cb750074ac01b94f509affd74a8219aa1b59771f97a42b"
+    },
+    {
+      "status": "??",
+      "path": "scripts/build-badlands-expansion-assets.mjs",
+      "archive_path": "worktrees/610047238d9c-yautja/files/scripts/build-badlands-expansion-assets.mjs",
+      "sha256": "6a48c06805e1405ca987bb1503db8a194ff683218b0a423971e66565a1c51c99"
+    },
+    {
+      "status": "??",
+      "path": "tests/pit-badlands-destruction-v1.test.mjs",
+      "archive_path": "worktrees/610047238d9c-yautja/files/tests/pit-badlands-destruction-v1.test.mjs",
+      "sha256": "552510059a858eee2d27347763b431190c44b2b6a92b35ec23e3beb7e966fd5d"
+    }
+  ],
+  "index": [
+    {
+      "path": ".github/workflows/badlands-prime-20261209.yml",
+      "mode": "100644",
+      "oid": "5348048a91dea535fe8dadb9fb9408fc7a1cb01a",
+      "stage": "0",
+      "archive_path": "worktrees/610047238d9c-yautja/index/0/.github/workflows/badlands-prime-20261209.yml",
+      "sha256": "9dbc0ac42ddc362e65352808c5a7073fd22b63629ecfc452ac7fa7b7cd6d60bb"
+    },
+    {
+      "path": "app/game/GameClient.tsx",
+      "mode": "100644",
+      "oid": "5c356d6b3479717dafd0601539e68507d0a30be7",
+      "stage": "0",
+      "archive_path": "worktrees/610047238d9c-yautja/index/0/app/game/GameClient.tsx",
+      "sha256": "4ca5eb71c368734e265f62e7dc15f69e3557331f89041fd2b15686fc48a89673"
+    },
+    {
+      "path": "app/game/HuntCanvas.tsx",
+      "mode": "100644",
+      "oid": "388599abf63b210c4645abee732a5d0c272308ca",
+      "stage": "0",
+      "archive_path": "worktrees/610047238d9c-yautja/index/0/app/game/HuntCanvas.tsx",
+      "sha256": "6a9ab29e778be61baa942e1e6e8a7da64e9f3ad111d2171e7b8c00a85579dbaa"
+    },
+    {
+      "path": "app/game/PitCanvas.tsx",
+      "mode": "100644",
+      "oid": "95ee05d604bd16836232b9ba2eb0154620d739c8",
+      "stage": "0",
+      "archive_path": "worktrees/610047238d9c-yautja/index/0/app/game/PitCanvas.tsx",
+      "sha256": "6c9ed9905ef3e7222c2337fa5aa361a745ea86783d608616ffc8ee1b3fed8160"
+    },
+    {
+      "path": "app/game/UserHunterPaintedSurfaceV251.tsx",
+      "mode": "100644",
+      "oid": "ef9d0ac841520489c577c2c6b8a249901a0e88d9",
+      "stage": "0",
+      "archive_path": "worktrees/610047238d9c-yautja/index/0/app/game/UserHunterPaintedSurfaceV251.tsx",
+      "sha256": "6aa5a7ece6b3e6eebf48d840aa9058f30932b9f9bca26937e503aec0671664c6"
+    },
+    {
+      "path": "app/game/ecologyEncounterV8.ts",
+      "mode": "100644",
+      "oid": "ef0eabb2899051f11e3e908b72fe0a38c4809bf2",
+      "stage": "0",
+      "archive_path": "worktrees/610047238d9c-yautja/index/0/app/game/ecologyEncounterV8.ts",
+      "sha256": "9dc485387c986d1d43cb2ab5e6f2ee75af46cd4b544cdd950c9506ceda2286fd"
+    },
+    {
+      "path": "app/game/ecologyV8.ts",
+      "mode": "100644",
+      "oid": "d8a52b55c907c612ca4b9662461babe683aff54c",
+      "stage": "0",
+      "archive_path": "worktrees/610047238d9c-yautja/index/0/app/game/ecologyV8.ts",
+      "sha256": "0cee363920dc60618c9dbd5f4b26416ab7aa16925397cba155cce989cabf1f89"
+    },
+    {
+      "path": "app/game/pitArenaRendering.ts",
+      "mode": "100644",
+      "oid": "028cb95f43bfb585f596814185f80e9446fbd6db",
+      "stage": "0",
+      "archive_path": "worktrees/610047238d9c-yautja/index/0/app/game/pitArenaRendering.ts",
+      "sha256": "e57ebf6c9b8584c324273048ac8ea39a40e16a5e51ededfc01cd0d7b7eaa3e1a"
+    },
+    {
+      "path": "app/game/save.ts",
+      "mode": "100644",
+      "oid": "a4c3f6a5fd5ae83ac8e3912d7bb0181ebea604a8",
+      "stage": "0",
+      "archive_path": "worktrees/610047238d9c-yautja/index/0/app/game/save.ts",
+      "sha256": "43a7c687e0a3b964992230ab7f6a56232c079f31db5796ec8e188c6ec32cd4f8"
+    },
+    {
+      "path": "app/game/systems/pitArenaExtensions.ts",
+      "mode": "100644",
+      "oid": "aeeab6ee0226a85762a6d420d28f54bd8effe108",
+      "stage": "0",
+      "archive_path": "worktrees/610047238d9c-yautja/index/0/app/game/systems/pitArenaExtensions.ts",
+      "sha256": "7b815d57d850ba04c8ce8302c8e704b70177a7849c46c95c883d267db4c2bc1a"
+    },
+    {
+      "path": "app/game/systems/pitBadlandsArenaV1.ts",
+      "mode": "100644",
+      "oid": "ef10b6e39b1a71f0d724d4c68599a4609571bd9f",
+      "stage": "0",
+      "archive_path": "worktrees/610047238d9c-yautja/index/0/app/game/systems/pitBadlandsArenaV1.ts",
+      "sha256": "5f1bbe4c75e762f11675d22a11d3bb14c34f3e39dd89e9250052f0eca2779b2d"
+    },
+    {
+      "path": "app/game/systems/pitCombat.ts",
+      "mode": "100644",
+      "oid": "8bf2d95be1359aab28ab0fca2b4f4f46611b67e7",
+      "stage": "0",
+      "archive_path": "worktrees/610047238d9c-yautja/index/0/app/game/systems/pitCombat.ts",
+      "sha256": "703fa2b4cdcbc7ea2797427a901a0eb250ee20f6d7eb7b156fb3d0ba5defa503"
+    },
+    {
+      "path": "app/game/systems/recentSpriteLibraryV85.ts",
+      "mode": "100644",
+      "oid": "85f52e0bf3165316967af7f8a081303898fd9187",
+      "stage": "0",
+      "archive_path": "worktrees/610047238d9c-yautja/index/0/app/game/systems/recentSpriteLibraryV85.ts",
+      "sha256": "671b31d17ae24a168d6750aed6d74a42792b2a030478e39ac96427310bac8286"
+    },
+    {
+      "path": "app/game/types.ts",
+      "mode": "100644",
+      "oid": "640dcf7b2d98fa39b118f83c86389a4d18898420",
+      "stage": "0",
+      "archive_path": "worktrees/610047238d9c-yautja/index/0/app/game/types.ts",
+      "sha256": "9f2d0e4bb06418fdab887da8ac8527f4d40b024252870b5e4e9295508d7a9d0f"
+    },
+    {
+      "path": "dlc/predator-badlands/runtime/browser.js",
+      "mode": "100644",
+      "oid": "270a1dcc3beeeea0943a467a62ccb9c703754f85",
+      "stage": "0",
+      "archive_path": "worktrees/610047238d9c-yautja/index/0/dlc/predator-badlands/runtime/browser.js",
+      "sha256": "2cb92b04d68eacb13b298e11386cc5b38f9bc34b2fa0e30e2f07d43b9b62d9d3"
+    },
+    {
+      "path": "dlc/predator-badlands/runtime/build.py",
+      "mode": "100644",
+      "oid": "d8cd837edbdae68d9b74673b0f4ddb64590ff715",
+      "stage": "0",
+      "archive_path": "worktrees/610047238d9c-yautja/index/0/dlc/predator-badlands/runtime/build.py",
+      "sha256": "a11824e3df087a6285228a44a72d22d33706994799e9d9007aa577b80a68b31d"
+    },
+    {
+      "path": "dlc/predator-badlands/runtime/codex-data.js",
+      "mode": "100644",
+      "oid": "1fbd6a6e90288876e9b58ca214b6a577b4f4da5f",
+      "stage": "0",
+      "archive_path": "worktrees/610047238d9c-yautja/index/0/dlc/predator-badlands/runtime/codex-data.js",
+      "sha256": "f5805da1cd81014296f05e766c3e7c21829406aac96bd0fc5ad958a82ef934d7"
+    },
+    {
+      "path": "dlc/predator-badlands/runtime/field-renderer.js",
+      "mode": "100644",
+      "oid": "507903112affdda680c3592b850cd86d39f0277d",
+      "stage": "0",
+      "archive_path": "worktrees/610047238d9c-yautja/index/0/dlc/predator-badlands/runtime/field-renderer.js",
+      "sha256": "71be0368c443e7dfb02f5e0cf314aa41593175cfb3cffa03b89e891c790dc3bb"
+    },
+    {
+      "path": "dlc/predator-badlands/runtime/hunt-kit.js",
+      "mode": "100644",
+      "oid": "9cbb26acb1c929c31cdc1432f10411967d4e36da",
+      "stage": "0",
+      "archive_path": "worktrees/610047238d9c-yautja/index/0/dlc/predator-badlands/runtime/hunt-kit.js",
+      "sha256": "631daa117018624f76fbfe3b58ae220a6920b22efa97e38e163a71b19e7acc42"
+    },
+    {
+      "path": "dlc/predator-badlands/runtime/index.template.html",
+      "mode": "100644",
+      "oid": "7a43c899bb59fe726cde303cc45b8106e96f90df",
+      "stage": "0",
+      "archive_path": "worktrees/610047238d9c-yautja/index/0/dlc/predator-badlands/runtime/index.template.html",
+      "sha256": "e63153e3b1c99f8251d2366ad567459b42d7f593071d089478e5e3310dc895f4"
+    },
+    {
+      "path": "dlc/predator-badlands/runtime/tests/check_codex_assets.py",
+      "mode": "100644",
+      "oid": "28d8d61e52ed13bfa9808ff3b71a116a2d6b3380",
+      "stage": "0",
+      "archive_path": "worktrees/610047238d9c-yautja/index/0/dlc/predator-badlands/runtime/tests/check_codex_assets.py",
+      "sha256": "528a3aa90a60bd154796f5bfb6e21367491920cb101bf162a16c35006a1a79b2"
+    },
+    {
+      "path": "dlc/predator-badlands/runtime/tests/hunt-kit.test.mjs",
+      "mode": "100644",
+      "oid": "f85bee99664a9131501ac18c46d0e691a243b1dc",
+      "stage": "0",
+      "archive_path": "worktrees/610047238d9c-yautja/index/0/dlc/predator-badlands/runtime/tests/hunt-kit.test.mjs",
+      "sha256": "8639f33a282d9767425c69309541977d2e1e9cb62798b695d6dd495a3426686c"
+    },
+    {
+      "path": "dlc/predator-badlands/runtime/tests/test_codex_player.py",
+      "mode": "100644",
+      "oid": "0e61194a08a58bcaa214ad9af63ae4fb095fedc6",
+      "stage": "0",
+      "archive_path": "worktrees/610047238d9c-yautja/index/0/dlc/predator-badlands/runtime/tests/test_codex_player.py",
+      "sha256": "5da890586de04057b3c847b6daaf4a29579ef5919354c725db606a25eb4095be"
+    },
+    {
+      "path": "public/game/dlc/predator-badlands/index.html",
+      "mode": "100644",
+      "oid": "78cb81ad31b8e97370ef614dc67e3055ed509751",
+      "stage": "0",
+      "archive_path": "worktrees/610047238d9c-yautja/index/0/public/game/dlc/predator-badlands/index.html",
+      "sha256": "971964bf0e214b84222da40e26238ea1581fb325b530b9237cf8087a79a525d6"
+    },
+    {
+      "path": "scripts/materialize-dlc-build-inputs.mjs",
+      "mode": "100644",
+      "oid": "c9126421a38120d141a1d055bedcdcff2bc6cafc",
+      "stage": "0",
+      "archive_path": "worktrees/610047238d9c-yautja/index/0/scripts/materialize-dlc-build-inputs.mjs",
+      "sha256": "87140fdaf2d3d8f396cbdd895918ed53f3185f2dfa42e675d561032a1ee41b39"
+    },
+    {
+      "path": "tests/dlc-build-inputs.test.mjs",
+      "mode": "100644",
+      "oid": "5497d1143e1f30991bb59c845bbd0c80297b9863",
+      "stage": "0",
+      "archive_path": "worktrees/610047238d9c-yautja/index/0/tests/dlc-build-inputs.test.mjs",
+      "sha256": "00ce4c31a2ba4e98fe7b1e5ab81437a90007bd98981e28aaf22658fb7c8bb18f"
+    },
+    {
+      "path": "tests/pit-badlands-amber-cave-v1.test.mjs",
+      "mode": "100644",
+      "oid": "a7aae54fc0b049c5c374f503a48cabbbb05a56f3",
+      "stage": "0",
+      "archive_path": "worktrees/610047238d9c-yautja/index/0/tests/pit-badlands-amber-cave-v1.test.mjs",
+      "sha256": "56a5c8471919ab6e9b05b74845a7c30871f46bce31da7b42e819895c08859707"
+    }
+  ],
+  "local_refs": [
+    "743f81fb3bf6c4232735ebeb02add4980eb3f1fd refs/heads/audit/life-paths-local-20261209",
+    "b813863bbf9cf1d6ce98b4a3ea6ca1995acf1928 refs/heads/feat/companion-temporal-phases-v30-20261209",
+    "f6b6cf0177d642ee9e06000ad802cfe693b8298c refs/heads/feat/reserve-capture-airdrop-v2-20261209",
+    "ba3d4340d1787fd05c2f9fad08062765f8f1ac46 refs/heads/feat/reserve-hunt-continuation-20261209",
+    "be8a117e548c19b09a218eb63372a83cf4b8fafd refs/heads/feat/reserve-live-capture-intake-20261209",
+    "5995d718ede15852bba072e5a8230fa580f45224 refs/heads/feat/reserve-live-deployment-followup-20261209",
+    "c34cfcbddba663d2953667d10c52f9ff91998216 refs/heads/feat/reserve-preparation-feedback-v3-20261209",
+    "f305d2e1b3f15c892ab2811c6a151bb1d87cdf94 refs/heads/feature/badlands-screen-fidelity-20261209",
+    "a17400c39c648524de5febb160fbd6954a6adaec refs/heads/feature/life-paths-20261209",
+    "c0194a9020bf558e621d0930eb703f64c6e66b88 refs/heads/feature/ship-boarding-hazards-v17-20261209",
+    "4a304c34a3e1f82d3930e6531d2a0a46487143b3 refs/heads/fix/reserve-capture-ci-20261209",
+    "2bb340e4130caca66bd30bd86dd4c8ac2af112ad refs/heads/fix/reserve-deployment-helper-ci-20261209",
+    "4b4c50db5061395bf3076aba5d23f91df71afddf refs/heads/fix/reserve-deployment-helper-ci-final-20261209",
+    "a75ff6483bec182210c4e21c9cc486ec402e95d8 refs/heads/fix/reserve-deployment-helper-ci-publish-20261209",
+    "b0c64bb598737da206af4458fe145f2de8c39362 refs/heads/integration/all-prs-prosthetics-20261208",
+    "c90d86f4ce1f31e2691619c8da6dec13eb0c7a51 refs/heads/integration/resume-20261209",
+    "8a75243b97dfa077fa859ae13848aae0088f255f refs/heads/reserve-habitat-local-evidence-20261209",
+    "7e0155ebe1cb286ca1c7d09b605e3104d47208c0 refs/heads/reserve-intake-before-base-update-20261209",
+    "59cad09340e1a1ae8691b99b8da85220499b73cc refs/heads/reserve-local-evidence-20261209"
+  ],
+  "captured_at": 1796856335.2513847,
+  "git_incomplete": false,
+  "cleanup_eligible": null,
+  "cleanup_note": "Requires independent remote/content verification; incomplete Git sources must remain local."
+}

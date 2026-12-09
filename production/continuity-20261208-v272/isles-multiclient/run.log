@@ -1,8 +1,0 @@
-locator.focus: Target crashed 
-Call log:
-[2m  - waiting for locator('[data-isles-play-v1] > canvas')[22m
-[2m    - locator resolved to <canvas tabindex="0" width="1100" height="800" class="IslesModeV1_canvas" data-engine="three.js r186" aria-label="Archipel entier, vue isométrique"></canvas>[22m
-
-    at focus (/tmp/yautja-v272-work-20261208/scripts/qa-isles-multiclient-v272.mjs:100:214)
-    at async join (/tmp/yautja-v272-work-20261208/scripts/qa-isles-multiclient-v272.mjs:104:139)
-    at async file:///tmp/yautja-v272-work-20261208/scripts/qa-isles-multiclient-v272.mjs:119:3

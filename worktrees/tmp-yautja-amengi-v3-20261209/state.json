@@ -1,0 +1,175 @@
+{
+  "source": "/tmp/yautja-amengi-v3-20261209",
+  "head": "4de62e9cf0d8097f60ac8c9f4fad62da50438131",
+  "branch": "feature/badlands-amengi-production-v3-20261209",
+  "status": [
+    {
+      "status": " M",
+      "path": "docs/campagne/amengi/ART_PRODUCTION.md",
+      "archive_path": "worktrees/tmp-yautja-amengi-v3-20261209/files/docs/campagne/amengi/ART_PRODUCTION.md",
+      "sha256": "2aab085d7110da87254eb8fac0bd607400fa157913d4d29475f589c29404a0d5"
+    },
+    {
+      "status": " M",
+      "path": "docs/campagne/amengi/BIBLE_AMENGI.md",
+      "archive_path": "worktrees/tmp-yautja-amengi-v3-20261209/files/docs/campagne/amengi/BIBLE_AMENGI.md",
+      "sha256": "a3850ff152a729fb2e8862a2c659d97d7fa7f21b75aa00edf045d25ee251976b"
+    },
+    {
+      "status": " M",
+      "path": "docs/campagne/amengi/BIBLE_AMENGI.pdf",
+      "archive_path": "worktrees/tmp-yautja-amengi-v3-20261209/files/docs/campagne/amengi/BIBLE_AMENGI.pdf",
+      "sha256": "b6c851de42662309499dd26d59d168c76359b752ff6c3497d063d0a13092ba3b"
+    },
+    {
+      "status": " M",
+      "path": "public/game/amengi-v1/index.html",
+      "archive_path": "worktrees/tmp-yautja-amengi-v3-20261209/files/public/game/amengi-v1/index.html",
+      "sha256": "b12a5249af3fe78bffea98358d4a422b36bfa3a9ea344777ee0e16190fafb9f3"
+    },
+    {
+      "status": " M",
+      "path": "scripts/build-amengi-bible-pdf.py",
+      "archive_path": "worktrees/tmp-yautja-amengi-v3-20261209/files/scripts/build-amengi-bible-pdf.py",
+      "sha256": "d4925254ff157e8e9e97e70366006436add2008ef22dc41abc1c406a1bbaa500"
+    },
+    {
+      "status": " M",
+      "path": "scripts/build-amengi-guide-v1.py",
+      "archive_path": "worktrees/tmp-yautja-amengi-v3-20261209/files/scripts/build-amengi-guide-v1.py",
+      "sha256": "2e2217fc8c59e928d235bee89f511336bd6025bc925a0f4d639d539f78cbb7d8"
+    },
+    {
+      "status": " M",
+      "path": "scripts/package-amengi-sprites-v1.py",
+      "archive_path": "worktrees/tmp-yautja-amengi-v3-20261209/files/scripts/package-amengi-sprites-v1.py",
+      "sha256": "de75e656e361dc5d936a1fcbb9afe5bfe4dce01913a6e63a961af3fe5898df65"
+    },
+    {
+      "status": " M",
+      "path": "scripts/qa-amengi-guide-v1.py",
+      "archive_path": "worktrees/tmp-yautja-amengi-v3-20261209/files/scripts/qa-amengi-guide-v1.py",
+      "sha256": "1d982c20bfb146c4dfbaccf6e87e0b50d975ae2bd0311427d4aac37479fbf4da"
+    },
+    {
+      "status": " M",
+      "path": "scripts/templates/amengi-guide-v1.html",
+      "archive_path": "worktrees/tmp-yautja-amengi-v3-20261209/files/scripts/templates/amengi-guide-v1.html",
+      "sha256": "e40f56f87ecf1342af44917b3fdb1b0ab59620511b280d4c4fde001af559428f"
+    },
+    {
+      "status": "??",
+      "path": "art-source/amengi/20261209/production-v3/package-report.json",
+      "archive_path": "worktrees/tmp-yautja-amengi-v3-20261209/files/art-source/amengi/20261209/production-v3/package-report.json",
+      "sha256": "94af6933503738a1473bda010e473eeb03054d1187b7bc2663e1b2f8a0b2a5df"
+    },
+    {
+      "status": "??",
+      "path": "docs/campagne/amengi/PRODUCTION_V3.md",
+      "archive_path": "worktrees/tmp-yautja-amengi-v3-20261209/files/docs/campagne/amengi/PRODUCTION_V3.md",
+      "sha256": "8093d3430a55dadb0ead7da6156884dd51e7187b9186fea8d38f51e4917a953e"
+    },
+    {
+      "status": "??",
+      "path": "public/game/amengi-v1/production-v3/amengi-production-v3-20261209.zip",
+      "archive_path": "worktrees/tmp-yautja-amengi-v3-20261209/files/public/game/amengi-v1/production-v3/amengi-production-v3-20261209.zip",
+      "sha256": "3fe9692d905e4ddc2b405fb1c61117b14d171d4f20895b6f4216ff6d4f69b981"
+    },
+    {
+      "status": "??",
+      "path": "scripts/package-amengi-production-v3.py",
+      "archive_path": "worktrees/tmp-yautja-amengi-v3-20261209/files/scripts/package-amengi-production-v3.py",
+      "sha256": "35feefa17c643eb3506d52b2efcb1cd595ee4f7af1d777ee9bdee41a0820467b"
+    }
+  ],
+  "index": [
+    {
+      "path": "docs/campagne/amengi/ART_PRODUCTION.md",
+      "mode": "100644",
+      "oid": "4e0ed4f8d649ac45cc94d42f6ba90f1c2bf82e53",
+      "stage": "0",
+      "archive_path": "worktrees/tmp-yautja-amengi-v3-20261209/index/0/docs/campagne/amengi/ART_PRODUCTION.md",
+      "sha256": "1e984b6d9e3b44ad227507d93f018a065836672a8ca564bd325d56c86b2d1262"
+    },
+    {
+      "path": "docs/campagne/amengi/BIBLE_AMENGI.md",
+      "mode": "100644",
+      "oid": "83cd022053d13dcc8f48acfcb06d6252f8fe0c37",
+      "stage": "0",
+      "archive_path": "worktrees/tmp-yautja-amengi-v3-20261209/index/0/docs/campagne/amengi/BIBLE_AMENGI.md",
+      "sha256": "ce02b374899d3e554d9fc0e4940f75bc298b9164ecad5c583717f0f3cda8f643"
+    },
+    {
+      "path": "docs/campagne/amengi/BIBLE_AMENGI.pdf",
+      "mode": "100644",
+      "oid": "1ddfacd61fcdcc90eadf3b5bb403d6b59e36115c",
+      "stage": "0",
+      "archive_path": "worktrees/tmp-yautja-amengi-v3-20261209/index/0/docs/campagne/amengi/BIBLE_AMENGI.pdf",
+      "sha256": "ee8fab36abe3f430269e3ca191634a5007d30b21b1887211cb9bc7542e64caef"
+    },
+    {
+      "path": "public/game/amengi-v1/index.html",
+      "mode": "100644",
+      "oid": "d062e398ce0ec6f5744270c11c1bcd47bb026ac4",
+      "stage": "0",
+      "archive_path": "worktrees/tmp-yautja-amengi-v3-20261209/index/0/public/game/amengi-v1/index.html",
+      "sha256": "d1363590ed6518bcecc2c3b66aaf386d193dd5273fd308b2789f12bbcef75ae2"
+    },
+    {
+      "path": "scripts/build-amengi-bible-pdf.py",
+      "mode": "100644",
+      "oid": "6ce84f88e2c896c1268e6e0d0acbe62c04fd312b",
+      "stage": "0",
+      "archive_path": "worktrees/tmp-yautja-amengi-v3-20261209/index/0/scripts/build-amengi-bible-pdf.py",
+      "sha256": "d176f4d197436bb171558b7f61c4fae784780730dd3d32b01090603ae9f3b867"
+    },
+    {
+      "path": "scripts/build-amengi-guide-v1.py",
+      "mode": "100644",
+      "oid": "95ea676da8f2ad85dcd0eeb4986ed5176e16af26",
+      "stage": "0",
+      "archive_path": "worktrees/tmp-yautja-amengi-v3-20261209/index/0/scripts/build-amengi-guide-v1.py",
+      "sha256": "18863b9b6bf4c8796ee3b8231aad9d83467f187ebd5808411080fad28e28f857"
+    },
+    {
+      "path": "scripts/package-amengi-sprites-v1.py",
+      "mode": "100644",
+      "oid": "00b24dab85f84f13644c5f4d4dedb3034fe27f8e",
+      "stage": "0",
+      "archive_path": "worktrees/tmp-yautja-amengi-v3-20261209/index/0/scripts/package-amengi-sprites-v1.py",
+      "sha256": "929136429bb760d8f68ddd41b23270fc8e1a2c3a80eaa1059b8c13d7632e1271"
+    },
+    {
+      "path": "scripts/qa-amengi-guide-v1.py",
+      "mode": "100644",
+      "oid": "1cbc2c24ff503cf04cdea0046d61a85837e82fd2",
+      "stage": "0",
+      "archive_path": "worktrees/tmp-yautja-amengi-v3-20261209/index/0/scripts/qa-amengi-guide-v1.py",
+      "sha256": "51db205023ec0ee84a0250b0e5655dcd6c3074dacd1144865add9813dfeb88d3"
+    },
+    {
+      "path": "scripts/templates/amengi-guide-v1.html",
+      "mode": "100644",
+      "oid": "acfafd69ece2e47186806b137c625a56880832df",
+      "stage": "0",
+      "archive_path": "worktrees/tmp-yautja-amengi-v3-20261209/index/0/scripts/templates/amengi-guide-v1.html",
+      "sha256": "f26f6c8c7b1b308f2d8905d33c1991be6603f30aa0cf1f3336f9d525354f2911"
+    }
+  ],
+  "local_refs": [
+    "29eda5eb5a82bfd68be0f65d07bb5f26f6dc55c9 refs/heads/archive/badlands-amengi-local-29eda5",
+    "e43ce54122a0e2659920f72c6c2960df1551b4a8 refs/heads/archive/badlands-amengi-local-e43ce",
+    "b0c64bb598737da206af4458fe145f2de8c39362 refs/heads/feat/companion-temporal-phases-v30-20261209",
+    "b0c64bb598737da206af4458fe145f2de8c39362 refs/heads/feat/reserve-hunt-continuation-20261209",
+    "d1931effbb491a6f3a667d66b6941ddc9a29f1ef refs/heads/feature/badlands-amengi-campaigns-20261209",
+    "4de62e9cf0d8097f60ac8c9f4fad62da50438131 refs/heads/feature/badlands-amengi-production-v3-20261209",
+    "f305d2e1b3f15c892ab2811c6a151bb1d87cdf94 refs/heads/feature/badlands-screen-fidelity-20261209",
+    "1fb989279a93e86fadc93b76b4f3b93299e5996b refs/heads/feature/ship-boarding-hazards-v17-20261209",
+    "b0c64bb598737da206af4458fe145f2de8c39362 refs/heads/integration/all-prs-prosthetics-20261208",
+    "c90d86f4ce1f31e2691619c8da6dec13eb0c7a51 refs/heads/integration/resume-20261209"
+  ],
+  "captured_at": 1796856344.7862308,
+  "git_incomplete": false,
+  "cleanup_eligible": null,
+  "cleanup_note": "Requires independent remote/content verification; incomplete Git sources must remain local."
+}

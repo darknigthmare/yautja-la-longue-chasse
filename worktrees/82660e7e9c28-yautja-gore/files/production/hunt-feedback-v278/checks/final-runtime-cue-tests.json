@@ -1,0 +1,38 @@
+{
+  "createdAt": "2026-12-09T10:07:08.089362+00:00",
+  "command": [
+    "node",
+    "--experimental-strip-types",
+    "--test",
+    "--test-concurrency=1",
+    "--test-reporter=spec",
+    "tests/hunt-rituals-runtime-v270.test.mjs",
+    "tests/hunt-trophy-cue-v278.test.mjs"
+  ],
+  "files": [
+    "tests/hunt-rituals-runtime-v270.test.mjs",
+    "tests/hunt-trophy-cue-v278.test.mjs"
+  ],
+  "sourceSha256": {
+    "tests/hunt-rituals-runtime-v270.test.mjs": "86d1b88cb142246d4422077e9522d1ccd366bef18c7c5a12da73c1ffcb266e37",
+    "tests/hunt-trophy-cue-v278.test.mjs": "fb85b1a4ae1a02f1092739b0973421cbca2063dd1a78098f8542b50dcba21fcf",
+    "app/game/HuntCanvas.tsx": "d952e419503a7b619d7077ef3d3a8c92bf28b70347acbfc8809ace73b66e8f04",
+    "app/game/systems/huntCarcassCarryPresentationV278.ts": "5e45d0abb60b64cd95cbb84eb8e205f529c37910e3bbea95885248243844b8aa",
+    "app/game/systems/huntTrophyCueV278.ts": "7325bb800620191d30dde7b22cb97cd4d5baf58d1105bb960cc397d575dec6ba",
+    "app/game/systems/ritesOfHuntV77.ts": "8516098cd1fc9087f3d04131acc1349d071fa90608243711ad7838f791fc923a",
+    "app/game/systems/huntRitualPresentationV270.ts": "cf3acd38d871da6bd76b5eaca202aee7b74fa2ef2fae72dcd67e66e16f1d2e6d"
+  },
+  "scope": "Retest of two affected files after viewport guard and correction of obsolete hands-free expectation: interrupting a hoist preserves the carried body; only a native drop frees the hands.",
+  "exitCode": 0,
+  "counts": {
+    "tests": 30,
+    "suites": 0,
+    "pass": 30,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "changedDuringRun": [],
+  "passed": true
+}

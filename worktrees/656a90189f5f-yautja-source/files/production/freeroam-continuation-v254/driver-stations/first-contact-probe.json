@@ -1,0 +1,232 @@
+[
+  {
+    "id": "hunt_deployment_skiff",
+    "width": 280,
+    "feet": 3.1776437161565096e-14,
+    "hand": 0.21537412235471545,
+    "handCase": {
+      "body": "ref10-heavy-cannon-statue",
+      "heading": 3.141592653589793,
+      "speed": 100
+    },
+    "footCase": {
+      "body": "ref08-silver-bone-trophies",
+      "heading": 0,
+      "speed": 0,
+      "errors": {
+        "saddle": 0,
+        "handFront": 0,
+        "handBack": 0,
+        "footFront": 0,
+        "footBack": 3.1776437161565096e-14
+      }
+    }
+  },
+  {
+    "id": "grand_trophy_hauler",
+    "width": 310,
+    "feet": 11.26703702160373,
+    "hand": 2.639091478740285,
+    "handCase": {
+      "body": "ref10-heavy-cannon-statue",
+      "heading": 3.141592653589793,
+      "speed": 100
+    },
+    "footCase": {
+      "body": "huntress-lean",
+      "heading": 0,
+      "speed": 0,
+      "errors": {
+        "saddle": 0,
+        "handFront": 0,
+        "handBack": 0,
+        "footFront": 11.26703702160373,
+        "footBack": 0
+      }
+    }
+  },
+  {
+    "id": "grand_trophy_hauler",
+    "width": 280,
+    "feet": 3.233136827598775,
+    "hand": 1.9179919284878493,
+    "handCase": {
+      "body": "ref10-heavy-cannon-statue",
+      "heading": 0,
+      "speed": 100
+    },
+    "footCase": {
+      "body": "huntress-lean",
+      "heading": 0,
+      "speed": 0,
+      "errors": {
+        "saddle": 0,
+        "handFront": 0,
+        "handBack": 0,
+        "footFront": 3.233136827598775,
+        "footBack": 0
+      }
+    }
+  },
+  {
+    "id": "grand_trophy_hauler",
+    "width": 260,
+    "feet": 1.3236161946892013,
+    "hand": 1.2678125590653417,
+    "handCase": {
+      "body": "ref10-heavy-cannon-statue",
+      "heading": 0,
+      "speed": 200
+    },
+    "footCase": {
+      "body": "huntress-lean",
+      "heading": 0,
+      "speed": 0,
+      "errors": {
+        "saddle": 0,
+        "handFront": 0,
+        "handBack": 0,
+        "footFront": 1.3236161946892013,
+        "footBack": 0
+      }
+    }
+  },
+  {
+    "id": "grand_trophy_hauler",
+    "width": 240,
+    "feet": 4.0194366942304644e-14,
+    "hand": 0.8439905090197092,
+    "handCase": {
+      "body": "ref10-heavy-cannon-statue",
+      "heading": 3.141592653589793,
+      "speed": 200
+    },
+    "footCase": {
+      "body": "ref13-silhouette-c",
+      "heading": 0,
+      "speed": 0,
+      "errors": {
+        "saddle": 0,
+        "handFront": 2.842170943040401e-14,
+        "handBack": 0,
+        "footFront": 0,
+        "footBack": 4.0194366942304644e-14
+      }
+    }
+  },
+  {
+    "id": "mobile_forge",
+    "width": 280,
+    "feet": 2.929642751054232e-14,
+    "hand": 3.753683152329884,
+    "handCase": {
+      "body": "ref10-heavy-cannon-statue",
+      "heading": 3.141592653589793,
+      "speed": 200
+    },
+    "footCase": {
+      "body": "ref12-crowned-cyber-hunter",
+      "heading": 3.141592653589793,
+      "speed": 0,
+      "errors": {
+        "saddle": 0,
+        "handFront": 0.2214545975387013,
+        "handBack": 1.7935327868467252,
+        "footFront": 3.552713678800501e-15,
+        "footBack": 2.929642751054232e-14
+      }
+    }
+  },
+  {
+    "id": "trophy_thief_sled",
+    "width": 260,
+    "feet": 4.0194366942304644e-14,
+    "hand": 8.763228231099468,
+    "handCase": {
+      "body": "ref10-heavy-cannon-statue",
+      "heading": 0,
+      "speed": 200
+    },
+    "footCase": {
+      "body": "series02-black-red-blade",
+      "heading": 3.141592653589793,
+      "speed": 0,
+      "errors": {
+        "saddle": 0,
+        "handFront": 4.274190101043257,
+        "handBack": 4.024556725581177,
+        "footFront": 4.0194366942304644e-14,
+        "footBack": 0
+      }
+    }
+  },
+  {
+    "id": "canopy_glider",
+    "width": 220,
+    "feet": 3.353732282995658,
+    "hand": 5.927260627788463,
+    "handCase": {
+      "body": "ref10-heavy-cannon-statue",
+      "heading": 3.141592653589793,
+      "speed": 0
+    },
+    "footCase": {
+      "body": "huntress-lean",
+      "heading": 3.141592653589793,
+      "speed": 0,
+      "errors": {
+        "saddle": 0,
+        "handFront": 0.866047834747044,
+        "handBack": 0,
+        "footFront": 3.353732282995658,
+        "footBack": 0
+      }
+    }
+  },
+  {
+    "id": "canopy_glider",
+    "width": 220,
+    "feet": 1.4964574780371163,
+    "hand": 5.927260627788463,
+    "handCase": {
+      "body": "ref10-heavy-cannon-statue",
+      "heading": 3.141592653589793,
+      "speed": 0
+    },
+    "footCase": {
+      "body": "huntress-lean",
+      "heading": 3.141592653589793,
+      "speed": 0,
+      "errors": {
+        "saddle": 0,
+        "handFront": 0.866047834747044,
+        "handBack": 0,
+        "footFront": 1.4964574780371163,
+        "footBack": 0
+      }
+    }
+  },
+  {
+    "id": "canopy_glider",
+    "width": 210,
+    "feet": 0.29974373296960094,
+    "hand": 4.993249842885388,
+    "handCase": {
+      "body": "ref10-heavy-cannon-statue",
+      "heading": 3.141592653589793,
+      "speed": 0
+    },
+    "footCase": {
+      "body": "huntress-lean",
+      "heading": 0,
+      "speed": 0,
+      "errors": {
+        "saddle": 0,
+        "handFront": 0.01891051057672758,
+        "handBack": 0,
+        "footFront": 0.29974373296960094,
+        "footBack": 2.842170943040401e-14
+      }
+    }
+  }
+]

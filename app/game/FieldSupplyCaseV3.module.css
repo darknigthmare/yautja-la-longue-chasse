@@ -1,8 +1,0 @@
-.case { position: absolute; width: 0; height: 0; pointer-events: none; }
-.bitmap { position: absolute; overflow: hidden; }
-.bitmap > img { position: absolute; display: block; max-width: none; }
-.contents { position: absolute; width: 150px; height: 26px; left: -75px; top: -30px; display: flex; justify-content: center; gap: 20px; align-items: flex-end; }
-.contents > span { position: relative; display: inline-flex; height: 27px; align-items: center; }
-.syringe img { width: 67px; height: 17px; object-fit: contain; }
-.cleaner img { width: 18px; height: 30px; object-fit: contain; }
-.contents b { font: 10px/1.2 Arial,sans-serif; color: #e6e3cf; background: #101914e6; border-radius: 2px; padding: 1px 3px; }

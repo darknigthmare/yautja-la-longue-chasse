@@ -1,0 +1,38 @@
+✔ native player and enemy hits emit species-correct blood only when real damage is accepted (153.433717ms)
+✔ a completed native flay produces one ledger entry and cannot duplicate drops, rewards or a completion burst (66.943379ms)
+✔ damage cancels flaying and skull extraction; an interrupted hang creates no attachment or timestamp (69.79645ms)
+✔ the native pause gate freezes blood and active work; repainting a corpse creates no drip (10.752563ms)
+✔ a successful native hang uses the human sprite, then losing the real support removes its cable and releases the same actor (60.932577ms)
+✔ native capture preserves suspension identity while blood remains transient and old checkpoints remain admissible (119.873527ms)
+✔ real QTE equipment and explicit human skull harvest keep separate identities and settle each gain only once (249.415906ms)
+✔ native rendering keeps V18 equipment intact and reserves the actual human head/spine for the explicit anatomical gesture (186.056026ms)
+✔ mid-extraction draws the held skull over native and custom legs and armor, with the gripping hand in front (337.659927ms)
+✔ the actual hunt solver plants each selected anatomy before solving the working hand (8303.397469ms)
+✔ native admission uses selected arm proportions and refreshes the cosmetic choice even while paused (15.231463ms)
+✔ checkpoint storage omits field appearance and a restored hunt retains the current cosmetic choice (43.516313ms)
+✔ field work stows cosmetic hand props and removes the blade before the skull occupies that hand (316.012732ms)
+✔ native cutting bursts originate at the incision on the body for flaying and skull harvest (72.06893ms)
+✔ native V272 cut accents and skull separation are independent of frame partition and tool wear (870.699714ms)
+✔ native V272 field work freezes contacts in reduced motion and resumes without replaying cut effects (33.574193ms)
+✔ a suspended native carcass drips from its head, then from its remaining neck after a real skull receipt (155.239979ms)
+✔ a relocated structural socket keeps the confirmed cable, body and saved anchor together without repeating the hang (47.74256ms)
+✔ native hauling pauses, cancels and resumes its saved progress before one attachment receipt (61.653005ms)
+✔ native hauling keeps its palms and stowed props through interruption, then frees the hands after a real drop (984.258457ms)
+✔ a suspended body keeps the whole secondary label, icon and leader outside its silhouette (2.304439ms)
+✔ at the right edge the readable cue uses the left flank without covering the cable (0.240073ms)
+✔ a narrow viewport limits the actual label width instead of putting the cue off screen (0.240205ms)
+✔ a retained flank avoids the 242-unit jump at the exact fit threshold (0.230935ms)
+✔ without room for a flank the full cue and leader move above the protected cable and body (0.167399ms)
+✔ a protected body at the upper edge sends a narrow-viewport cue below it (0.15693ms)
+✔ compact side cues keep their label and ring within vertical viewport edges (0.133394ms)
+✔ ordinary drops and already clear cues preserve their exact original position and size (0.251981ms)
+✔ a suspended body fully outside any camera edge cannot pull its trophy annotation back on screen (0.28622ms)
+✔ a body still partially visible keeps its annotation outside the visible silhouette (0.299231ms)
+ℹ tests 30
+ℹ suites 0
+ℹ pass 30
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 18730.024872

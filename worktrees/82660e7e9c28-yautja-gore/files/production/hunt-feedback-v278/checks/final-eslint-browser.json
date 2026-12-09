@@ -1,0 +1,28 @@
+{
+  "createdAt": "2026-12-09T10:08:44.149152+00:00",
+  "command": [
+    "node",
+    "node_modules/eslint/bin/eslint.js",
+    "scripts/qa-hunt-carry-visibility-v278.mjs",
+    "tests/browser/hunt-carry-visibility-v278.fixture.jsx",
+    "tests/browser/hunt-carry-image-comparison-v278.mjs",
+    "--format",
+    "json"
+  ],
+  "files": [
+    "scripts/qa-hunt-carry-visibility-v278.mjs",
+    "tests/browser/hunt-carry-visibility-v278.fixture.jsx",
+    "tests/browser/hunt-carry-image-comparison-v278.mjs"
+  ],
+  "sourceSha256": {
+    "scripts/qa-hunt-carry-visibility-v278.mjs": "e14a8a83bf94064b378734dfcc8adeecb01da6b403bf569136bb0b5a063930c9",
+    "tests/browser/hunt-carry-visibility-v278.fixture.jsx": "e6d14979b91be1a30f817792f616350fe4df791125ece5c93632b7e82ec83ab0",
+    "tests/browser/hunt-carry-image-comparison-v278.mjs": "072be6c55b68244352f7463bb317badcae88f648cd4acf41efa6320df18305a3"
+  },
+  "exitCode": 0,
+  "errorCount": 0,
+  "warningCount": 0,
+  "messages": [],
+  "changedDuringRun": [],
+  "passed": true
+}

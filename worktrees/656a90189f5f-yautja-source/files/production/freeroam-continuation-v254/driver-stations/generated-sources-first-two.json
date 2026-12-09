@@ -1,0 +1,158 @@
+[
+  {
+    "id": "hunt_deployment_skiff",
+    "generatedSource": "exec-db305164-2747-4104-90e8-53678a8be941.png",
+    "src": "/game/mobility/v254/stations/16_hunt_deployment_skiff__3q_left.png",
+    "dimensions": [
+      1536,
+      1024
+    ],
+    "sha256": "725f484ad18248910c859ef883a51e1f2994fd27ae46a443024aaa1d9ac8ffc7",
+    "alpha": {
+      "clear": 865030,
+      "partial": 707834,
+      "opaque": 0,
+      "edgeAlpha": 1,
+      "samples": [
+        {
+          "x": 100,
+          "y": 100,
+          "rgba": [
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "x": 800,
+          "y": 100,
+          "rgba": [
+            19,
+            14,
+            9,
+            0
+          ]
+        },
+        {
+          "x": 1000,
+          "y": 900,
+          "rgba": [
+            2,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "x": 1450,
+          "y": 900,
+          "rgba": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "x": 500,
+          "y": 100,
+          "rgba": [
+            88,
+            68,
+            50,
+            0
+          ]
+        },
+        {
+          "x": 768,
+          "y": 980,
+          "rgba": [
+            19,
+            14,
+            10,
+            0
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "grand_trophy_hauler",
+    "generatedSource": "exec-2a7ad8cb-dae8-44f3-9383-27811eeb1761.png",
+    "src": "/game/mobility/v254/stations/20_grand_trophy_hauler__3q_left.png",
+    "dimensions": [
+      1536,
+      1024
+    ],
+    "sha256": "45eda05231d3c22ef6fc77321b7e9a860c4b893e423672bbff6375ed93ba2d93",
+    "alpha": {
+      "clear": 824510,
+      "partial": 748354,
+      "opaque": 0,
+      "edgeAlpha": 60,
+      "samples": [
+        {
+          "x": 100,
+          "y": 100,
+          "rgba": [
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "x": 800,
+          "y": 100,
+          "rgba": [
+            8,
+            7,
+            5,
+            0
+          ]
+        },
+        {
+          "x": 1000,
+          "y": 900,
+          "rgba": [
+            11,
+            7,
+            4,
+            0
+          ]
+        },
+        {
+          "x": 1450,
+          "y": 900,
+          "rgba": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "x": 500,
+          "y": 100,
+          "rgba": [
+            24,
+            16,
+            10,
+            0
+          ]
+        },
+        {
+          "x": 768,
+          "y": 980,
+          "rgba": [
+            7,
+            6,
+            4,
+            0
+          ]
+        }
+      ]
+    }
+  }
+]

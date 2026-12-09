@@ -1,0 +1,138 @@
+name: Badlands Prime — native assets, expedition and save continuity
+
+on:
+  pull_request:
+    branches: [main, integration/all-prs-prosthetics-20261208]
+    paths:
+      - 'dlc/predator-badlands/**'
+      - 'public/game/dlc/predator-badlands/index.html'
+      - 'public/game/badlands-codex-20261209/**'
+      - 'public/game/badlands-screen-20261209/**'
+      - 'art-source/predator-badlands/screen-20261209/**'
+      - 'app/game/data/badlandsScreenAssets20261209.json'
+      - 'app/game/systems/recentSpriteLibraryV85.ts'
+      - 'app/game/HomeworldHub.tsx'
+      - 'app/game/HuntCanvas.tsx'
+      - 'app/game/hunterDreadsV63.ts'
+      - 'app/game/PitStagePreview.tsx'
+      - 'app/game/PitSelectionFlow.tsx'
+      - 'app/game/pitArenaRendering.ts'
+      - 'app/game/systems/pit*.ts'
+      - 'app/game/systems/mausoleum.ts'
+      - 'scripts/qa-pit-badlands-amber-v1.mjs'
+      - 'scripts/materialize-dlc-build-inputs.mjs'
+      - 'scripts/build-badlands-screen-assets.mjs'
+      - 'tests/pit-badlands*.test.mjs'
+      - 'tests/hunter-dread-inertia-v1.test.mjs'
+      - 'tests/dlc-build-inputs.test.mjs'
+      - 'tests/browser/pit-badlands-preview-v1.fixture.tsx'
+      - 'package*.json'
+      - '.github/workflows/badlands-prime-20261209.yml'
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: badlands-prime-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  badlands:
+    name: Badlands source bytes, real controls and native panorama
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      CI: '1'
+      ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+      NODE_OPTIONS: '--max-old-space-size=3072'
+      BADLANDS_QA_SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+      BADLANDS_QA_OUTPUT: outputs/qa-badlands-20261209/expedition
+      PIT_BADLANDS_QA_OUTPUT: outputs/qa-badlands-20261209/native-pit
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+          fetch-depth: 2
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/*/
+            /app/
+            /scripts/
+            /tests/
+            /types/
+            /dlc/predator-badlands/runtime/
+            /dlc/predator-badlands/v0.1.0/src/badlands-data.js
+            /dlc/predator-badlands/v0.2.0/src/
+            /dlc/predator-badlands/v0.2.0/styles/
+            /dlc/predator-badlands/v0.2.0/tests/test_core.mjs
+            /public/game/dlc/predator-badlands/index.html
+            /public/game/badlands-codex-20261209/
+            /public/game/badlands-screen-20261209/
+            /art-source/predator-badlands/screen-20261209/
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Bind qualification to the exact current source
+        run: |
+          mkdir -p outputs/qa-badlands-20261209
+          node --input-type=module <<'NODE'
+          import assert from 'node:assert/strict';
+          import { execFileSync } from 'node:child_process';
+          import { writeFileSync } from 'node:fs';
+          const head = execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
+          const tree = execFileSync('git', ['rev-parse', 'HEAD^{tree}'], { encoding: 'utf8' }).trim();
+          assert.equal(head, process.env.BADLANDS_QA_SOURCE_SHA);
+          writeFileSync('outputs/qa-badlands-20261209/source.json', JSON.stringify({ head, tree,
+            scope: 'Current Badlands engine/HTML and native PIT preview. No full Next application, complete film playthrough or artistic 1:1 admission.' }, null, 2) + '\n');
+          NODE
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Test actual arsenal, all historical objectives and native integration
+        run: >-
+          node --test --test-concurrency=1
+          dlc/predator-badlands/v0.2.0/tests/test_core.mjs
+          dlc/predator-badlands/runtime/tests/hunt-kit.test.mjs
+          dlc/predator-badlands/runtime/tests/prime-motion.test.mjs
+          dlc/predator-badlands/runtime/tests/roles.test.mjs
+          tests/hunter-dread-inertia-v1.test.mjs tests/pit-badlands-amber-cave-v1.test.mjs
+          tests/pit-arena-extensions.test.mjs tests/dlc-build-inputs.test.mjs
+      - name: Install the pinned native image and Python browser verifiers
+        run: |
+          python3 -m venv "$RUNNER_TEMP/badlands-python"
+          "$RUNNER_TEMP/badlands-python/bin/python" -m pip install --disable-pip-version-check --no-input Pillow==13.0.0 playwright==1.62.0
+      - name: Verify every new original and export, then reproduce the exact distributed HTML
+        run: |
+          node scripts/build-badlands-screen-assets.mjs --check
+          "$RUNNER_TEMP/badlands-python/bin/python" dlc/predator-badlands/runtime/tests/check_codex_assets.py
+          python3 dlc/predator-badlands/runtime/build.py --check
+      - name: Install the Chromium versions selected by the pinned verifiers
+        run: |
+          node node_modules/playwright-core/cli.js install --with-deps chromium
+          "$RUNNER_TEMP/badlands-python/bin/python" -m playwright install chromium
+      - name: Verify the real native PIT bitmap, unavailable state and retry
+        run: node scripts/qa-pit-badlands-amber-v1.mjs
+      - name: Exercise the three campaigns and nine real disk-save identities
+        run: |
+          "$RUNNER_TEMP/badlands-python/bin/python" dlc/predator-badlands/runtime/tests/test_player.py 2>&1 | tee outputs/qa-badlands-20261209/player.log
+      - name: Play the expedition through real controls at desktop and 390 pixels
+        run: |
+          "$RUNNER_TEMP/badlands-python/bin/python" dlc/predator-badlands/runtime/tests/test_codex_player.py 2>&1 | tee outputs/qa-badlands-20261209/expedition.log
+      - name: Confirm that qualification preserved every tracked source and native byte
+        run: git diff --exit-code
+      - name: Preserve source identity, real observations and native captures
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: badlands-prime-${{ github.event.pull_request.head.sha || github.sha }}
+          path: outputs/qa-badlands-20261209/
+          if-no-files-found: error
+          retention-days: 30

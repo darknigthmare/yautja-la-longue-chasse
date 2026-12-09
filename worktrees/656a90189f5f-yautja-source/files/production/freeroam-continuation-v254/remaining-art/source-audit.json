@@ -1,0 +1,54 @@
+{
+  "version": 254,
+  "baseline": "f42716b0187e5d555828020953809e407c070e6e",
+  "status": "inspected-existing-sources-no-new-assassin-generation",
+  "sources": [
+    {
+      "path": "art-source/v5/film-plates/sources/assassin-chroma.png",
+      "bytes": 2069297,
+      "sha256": "fee8ed1bf0ff890fccb3754b68f5b9b66bae9cb0f69b850a279d7036a9a966bd"
+    },
+    {
+      "path": "art-source/v5/film-plates/sources/city-hunter-chroma.png",
+      "bytes": 1858819,
+      "sha256": "592df78a49dfd4e72f291470d30be12222fbd5accbdf73bd4351480d02d83b4a"
+    },
+    {
+      "path": "production/user-body-observations-20261208/assassin/generation-status.json",
+      "bytes": 704,
+      "sha256": "5dc9326712edb2106485404a65354582d0eb19ae3b6aa813cfc0ba62a5460b8f"
+    },
+    {
+      "path": "dlc/the-predator-2018/production/art/lot-02-film-correction/FILM_FIDELITY_GATE.json",
+      "bytes": 421,
+      "sha256": "eb4cb0b8e3a6df84199370b0f0df05bb2906c5340bff126cc09f1b74f7b16286"
+    }
+  ],
+  "officialReferences": [
+    "https://store.necaonline.com/products/predator-2018-deluxe-armored-assassin-predator-12-inch-action-figure",
+    "https://store.necaonline.com/products/predator-2018-deluxe-ultimate-assassin-predator-unarmored-12-inch-action-figure"
+  ],
+  "findings": {
+    "assassin": {
+      "selectionPlateExists": true,
+      "plateOpenedForVisualInspection": true,
+      "dedicatedModularBodyPresent": false,
+      "observedLimit": "The existing V5 whole-character plate contains baked head/dreads, exoskin, bracers, blade and clothing. It has no separate anatomy or back views, no registered limb kit and no alternate exoskin state. It cannot replace a modular body merely by entering the catalogue.",
+      "earlierGeneration": "One V250 image_gen output moderation_blocked, category other. No retry or alternate generator used in V254.",
+      "dlcGate": "The inspected DLC film fidelity gate has approvedAssetPaths=[], explicitly excludes historical lot01/rejected art. No blocked DLC asset was adopted.",
+      "runtimeDecision": "Keep the already-labelled provisional Super proxy; do not certify its limb topology, head or exoskin as a dedicated Assassin."
+    },
+    "cityFlash": {
+      "effectAssetExists": true,
+      "separateCityCasterModelPresent": false,
+      "wholeCityPlateOpened": true,
+      "observedLimit": "The existing full-body City plate includes a small shoulder cannon baked into the shoulder region. There is no separate produced City caster model with a registered muzzle in the current arsenal.",
+      "runtimeDecision": "Keep the exact blast source as an unconnected reference pending its own registered weapon owner; do not substitute a Wolf/Lasershot/generic model or turn the blast into a travelling projectile."
+    }
+  },
+  "notClaimed": [
+    "No dedicated Assassin modular body delivered",
+    "No certified 1:1 anatomy",
+    "No City muzzle effect runtime link delivered"
+  ]
+}

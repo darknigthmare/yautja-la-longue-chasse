@@ -1,6 +1,0 @@
-{
-  "command": "node --experimental-strip-types --test --test-reporter=spec tests/pit-bonus-trial-v1.test.mjs",
-  "exitCode": 0,
-  "seconds": 1.02,
-  "outputBytes": 1436
-}

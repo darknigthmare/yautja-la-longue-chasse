@@ -1,0 +1,14 @@
+{
+  "source": "/tmp/yautja-phg-v277-20261209",
+  "head": "c27889b431a0376da9ab78cd122c22ac49ad5066",
+  "branch": "feat/phg-vocalisations-continuation-v277-20261209",
+  "status": [],
+  "index": [],
+  "local_refs": [
+    "c27889b431a0376da9ab78cd122c22ac49ad5066 refs/heads/feat/phg-vocalisations-continuation-v277-20261209"
+  ],
+  "captured_at": 1796856346.9283147,
+  "git_incomplete": false,
+  "cleanup_eligible": null,
+  "cleanup_note": "Requires independent remote/content verification; incomplete Git sources must remain local."
+}

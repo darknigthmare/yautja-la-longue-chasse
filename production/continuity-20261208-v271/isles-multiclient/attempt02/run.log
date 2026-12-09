@@ -1,5 +1,0 @@
-PASS two independent realtime clients receive the exact native equipped profiles
-PASS remote movement uses the native run pose and observer-relative facing
-PASS public aim and manual mask flash reach the remote native compositor
-page.waitForFunction: Timeout 45000ms exceeded.
-    at /workspace/scratch/da24e726fdf1/yautja-continuity-v271/scripts/qa-isles-multiclient-v271.mjs:140:11

@@ -1,0 +1,14 @@
+[
+  {
+    "source": "/workspace/scratch/da24e726fdf1/yautja-v273",
+    "reason": "incomplete-git-status",
+    "cleanup_eligible": false,
+    "details": "HEAD comparison unavailable; keep the source repository and local objects."
+  },
+  {
+    "source": "/workspace/scratch/da24e726fdf1/yautja-v273",
+    "reason": "incomplete-git-status",
+    "cleanup_eligible": false,
+    "details": "HEAD comparison unavailable; keep the source repository and local objects."
+  }
+]

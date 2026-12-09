@@ -1,0 +1,155 @@
+{
+  "version": 254,
+  "reviewer": "assistant-source-inspection",
+  "humanArtValidated": false,
+  "artStatus": "generated-unvalidated",
+  "method": "Chaque image source et chaque révision générée a été ouverte séparément. Les images runtime sont des copies intactes des sorties ; aucun traitement raster de retouche ou suppression de fond par code.",
+  "baseline": "f42716b0187e5d555828020953809e407c070e6e",
+  "assets": [
+    {
+      "id": "hunt_deployment_skiff",
+      "src": "/game/mobility/v254/stations/16_hunt_deployment_skiff__3q_left.png",
+      "sourceSha256": "725f484ad18248910c859ef883a51e1f2994fd27ae46a443024aaa1d9ac8ffc7",
+      "sourceDimensions": [
+        1536,
+        1024
+      ],
+      "width": 280,
+      "crew": "1 pilote + 6 chasseurs",
+      "previousSrc": "/game/mobility/v2/catalogue/16_hunt_deployment_skiff__3q_left.png",
+      "previousSha256": "117d55d89029fc89f6ac3910154258903129654e94ca4bbc87b566523d616cc8",
+      "supersededGenerated": [],
+      "driverStations": 1,
+      "passengerPlaces": 6,
+      "observed": [
+        "Sept sièges distincts : poste avant avec deux joysticks et pédales, puis six sièges passagers.",
+        "Les six sièges ne sont pas rebaptisés ni fondus dans le poste de conduite.",
+        "Proue cérémonielle, allée entre les rangées et coque ouverte conservées."
+      ],
+      "limits": [
+        "Le dessin des sièges ne simule pas six passagers ni leur déploiement."
+      ]
+    },
+    {
+      "id": "grand_trophy_hauler",
+      "src": "/game/mobility/v254/stations/20_grand_trophy_hauler__3q_left__controls-r2.png",
+      "sourceSha256": "68ef2897bf244a7ca21a43471b6c477a7a7416b7756b6359a9da8df6c9356459",
+      "sourceDimensions": [
+        1536,
+        1024
+      ],
+      "width": 310,
+      "crew": "1 pilote + 2 opérateurs",
+      "previousSrc": "/game/mobility/v2/catalogue/20_grand_trophy_hauler__3q_left.png",
+      "previousSha256": "9209c1bd0b2d5a3849570d449a36756df125716a8e2f4602df8bfc86b42a1798",
+      "supersededGenerated": [
+        {
+          "src": "/game/mobility/v254/stations/20_grand_trophy_hauler__3q_left.png",
+          "sourceSha256": "45eda05231d3c22ef6fc77321b7e9a860c4b893e423672bbff6375ed93ba2d93",
+          "generatedSource": "exec-2a7ad8cb-dae8-44f3-9383-27811eeb1761.png",
+          "reason": "Pédalier rapproché physiquement sur deux rails du plancher ; la révision initiale laissait jusqu’à 11,267037 pixels d’écart de pied à la même largeur 310."
+        }
+      ],
+      "driverStations": 1,
+      "operatorWorkspaces": 2,
+      "observed": [
+        "Cockpit dans le nez, devant les treuils et hors des trois arches de charge.",
+        "Deux petites plateformes de treuil avec leviers restent distinctes du cockpit.",
+        "La seconde édition rapproche les deux vraies pédales sur des rails visibles au plancher."
+      ],
+      "limits": [
+        "La longueur physique de 14 mètres et les routes de charge ne sont pas certifiées par la largeur du sprite."
+      ]
+    },
+    {
+      "id": "mobile_forge",
+      "src": "/game/mobility/v254/stations/21_mobile_forge__3q_left.png",
+      "sourceSha256": "6644199a5bdbb54521905d77d185924b583090c24c0a201013878aaf5e8443b1",
+      "sourceDimensions": [
+        1536,
+        1024
+      ],
+      "width": 280,
+      "crew": "1 conducteur + 2 artisans",
+      "previousSrc": "/game/mobility/v2/catalogue/21_mobile_forge__3q_left.png",
+      "previousSha256": "6c68ec362ccf883bfb8a604ca4c4b25bcb883dc088c8773464a2dc819f16fa4e",
+      "supersededGenerated": [],
+      "driverStations": 1,
+      "artisanWorkspaces": 2,
+      "observed": [
+        "Pod de conduite frontal séparé de la zone d’enclume et de creuset.",
+        "Bras et griffe conservés ; la traverse passe sur le côté lointain du siège.",
+        "Carapace, outils suspendus, enclume, creuset orange et atelier restent identifiables."
+      ],
+      "limits": [
+        "Les deux espaces d’artisans restent des espaces de dessin, sans nouvelles entités PNJ.",
+        "Le dégagement du bras est celui de cette pose dessinée, pas une simulation de toutes ses trajectoires."
+      ]
+    },
+    {
+      "id": "trophy_thief_sled",
+      "src": "/game/mobility/v254/stations/28_trophy_thief_sled__3q_left__controls-r2.png",
+      "sourceSha256": "62a8a031aa81ba557662a20e311822f240f6deecc576edbcc413dd65776b14da",
+      "sourceDimensions": [
+        1536,
+        1024
+      ],
+      "width": 260,
+      "crew": "1 pilote",
+      "previousSrc": "/game/mobility/v2/catalogue/28_trophy_thief_sled__3q_left.png",
+      "previousSha256": "d1e9eeafbd891c9484e97891c1c3966803b0127dffbf9cbf469f8cef05e632bb",
+      "supersededGenerated": [
+        {
+          "src": "/game/mobility/v254/stations/28_trophy_thief_sled__3q_left.png",
+          "sourceSha256": "328fb85c5505434b954fc1fecba444e14631a6fde2336cbf691f74acdd591dfc",
+          "generatedSource": "exec-36d32ee2-e276-40d0-88da-ce0f7f886c61.png",
+          "reason": "Deux poignées coudées vers l’intérieur, en conservant bases et console ; la révision initiale laissait jusqu’à 8,763229 pixels d’écart de main à la même largeur 260."
+        }
+      ],
+      "driverStations": 1,
+      "observed": [
+        "Poste devant la cage magnétique, entre les deux bases de pinces.",
+        "Deux pinces complètes et cage de cargaison séparée conservées.",
+        "Les leviers de la seconde édition sont coudés vers l’intérieur, sans toucher à la taille du véhicule ni du corps."
+      ],
+      "limits": [
+        "L’écart maximal de main reste explicite : 5,573940852717458 pixels à zoom1 sur la main arrière ref10, direction droite, vitesse200.",
+        "Les liaisons de commande rendent cet ajustement visible ; aucun contact parfait universel n’est annoncé."
+      ]
+    },
+    {
+      "id": "canopy_glider",
+      "src": "/game/mobility/v254/stations/15_canopy_glider__3q_left__controls-r2.png",
+      "sourceSha256": "767716641dd7812e03c39012c62c57b55d45a1abbfe64cd3db041f00797aecb0",
+      "sourceDimensions": [
+        1536,
+        1024
+      ],
+      "width": 220,
+      "crew": "1 pilote",
+      "previousSrc": "/game/mobility/v2/catalogue/15_canopy_glider__3q_left.png",
+      "previousSha256": "ee286988c8bb01097857a699c93044ab1b3a604a04fe73e6404c141825b47273",
+      "supersededGenerated": [
+        {
+          "src": "/game/mobility/v254/stations/15_canopy_glider__3q_left.png",
+          "sourceSha256": "28fd9513c3b0e8448c44e9ec6d583932fc5864b5ffeaa89e7f97ac985ad78dbc",
+          "generatedSource": "exec-7c7535c0-9583-45ff-be1b-f61b14ec5f28.png",
+          "reason": "Sangles des deux étriers réellement raccourcies et poignée gauche rapprochée ; la révision initiale laissait jusqu’à 3,353732 pixels d’écart de pied à la même largeur 220."
+        }
+      ],
+      "driverStations": 1,
+      "observed": [
+        "Deux ailes complètes autour d’une structure centrale légère.",
+        "Cupule de harnais suspendue sous les ailes, avec deux longues sangles effectivement attachées.",
+        "Barre de contrôle rapprochée et deux étriers à sangles raccourcies dans la seconde édition.",
+        "La nacelle rigide du PNG original ne constitue plus le poste actif de trajet."
+      ],
+      "limits": [
+        "Pose assise suspendue seulement : aucune nouvelle animation de vol ou de repli.",
+        "Les orientations droite/gauche restent des réflexions du dessin, sans nouvelle anatomie directionnelle."
+      ]
+    }
+  ],
+  "alpha": "Les cinq sprites disposent de pixels alpha0, les coins et le fond extérieur échantillonné sont transparents. La matière des images est principalement en alpha252–253, et non strictement255. Le premier examen Canvas sur fond vert ne montre pas de nappe brune de fond ; il ne certifie pas tous les bords possibles.",
+  "scope": "Capacité et rôle visibles examinés séparément des tests géométriques. Les systèmes d’équipage, d’acquisition, de physique et de sauvegarde sont conservés."
+}

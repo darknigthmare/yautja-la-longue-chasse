@@ -1,0 +1,29 @@
+{
+  "status": "IN_PROGRESS",
+  "results": [
+    "The exact Boar card offers one source, supports draft/cancel/confirm/reload and never modifies inventory, loadout or gauntlet gameplay."
+  ],
+  "captures": [
+    {
+      "path": "production/freeroam-recovery-v258/boar/boar-real-card-hornhead.png",
+      "sha256": "d5d83d516e104a506f302c99351aeafa74a8088924178766503d1faef3db8998"
+    },
+    {
+      "path": "production/freeroam-recovery-v258/boar/native-boar.png",
+      "sha256": "1ef2de86d29a6bb8888de3d0a997687185f2774a9bc8ffe7cd3de887adbc38cc"
+    },
+    {
+      "path": "production/freeroam-recovery-v258/boar/native-boar-cloak.png",
+      "sha256": "12c25129cf50bb42d09d0762f55fa7278960d96d640c4bf5ac9be2c370c2cacd"
+    }
+  ],
+  "alphaEvidence": [
+    {
+      "body": "native",
+      "ownerAlpha": 0.27,
+      "retainedPixels": 37527,
+      "maximumAlphaDifference": 1,
+      "maximumPremultipliedDifference": 1.097529411764706
+    }
+  ]
+}

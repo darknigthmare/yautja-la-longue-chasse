@@ -1,0 +1,137 @@
+{
+  "source": "/workspace/scratch/e15994c387fd/yautja-gore",
+  "head": "dd85aa113c2794397d695392791bad731558b4cb",
+  "branch": "feat/hunt-rituals-mimicry-medicomp-20261208",
+  "status": [
+    {
+      "status": " M",
+      "path": "app/game/HuntCanvas.tsx",
+      "archive_path": "worktrees/e15994c387fd-yautja-gore/files/app/game/HuntCanvas.tsx",
+      "sha256": "e89ddab4ae37625d2f182dc684b21e1fe67e39ba285e5ba8c9c2901b6e580e29"
+    },
+    {
+      "status": " M",
+      "path": "app/game/systems/huntFieldFeedbackV112.ts",
+      "archive_path": "worktrees/e15994c387fd-yautja-gore/files/app/game/systems/huntFieldFeedbackV112.ts",
+      "sha256": "07eb3edee97b919e6c601cd226d606e814d5fc78efe183fa196496a1603031c7"
+    },
+    {
+      "status": " M",
+      "path": "app/game/systems/huntRitualPresentationV270.ts",
+      "archive_path": "worktrees/e15994c387fd-yautja-gore/files/app/game/systems/huntRitualPresentationV270.ts",
+      "sha256": "ff169b3d011380122fba7ac27309b588086e25baf02bdd8ff43150b6d1cd6655"
+    },
+    {
+      "status": " M",
+      "path": "app/game/systems/huntSuspensionPresentationV271.ts",
+      "archive_path": "worktrees/e15994c387fd-yautja-gore/files/app/game/systems/huntSuspensionPresentationV271.ts",
+      "sha256": "e9eb8ccb72b8aea6ef6e016133ec7d613b4f2446d162374633807b2236d20f03"
+    },
+    {
+      "status": " M",
+      "path": "app/game/systems/huntTrophyCueV278.ts",
+      "archive_path": "worktrees/e15994c387fd-yautja-gore/files/app/game/systems/huntTrophyCueV278.ts",
+      "sha256": "4eb5ca33c84090c4f7b6ae464d2160564272df47b57a639aae679b30e2ac488f"
+    },
+    {
+      "status": " M",
+      "path": "tests/hunt-carcass-carry-native-v278.test.mjs",
+      "archive_path": "worktrees/e15994c387fd-yautja-gore/files/tests/hunt-carcass-carry-native-v278.test.mjs",
+      "sha256": "3efaa53987290c05ef2cb76d219198c9a1c24b541e6f713014bab5982cbb2c71"
+    },
+    {
+      "status": "??",
+      "path": "app/game/systems/huntSuspensionTimingV279.ts",
+      "archive_path": "worktrees/e15994c387fd-yautja-gore/files/app/game/systems/huntSuspensionTimingV279.ts",
+      "sha256": "1e5d1dfb22315460f4c9e6c5c166a87b1c25b259c26282fbea8e55dc2cd5db8f"
+    },
+    {
+      "status": "??",
+      "path": "scripts/qa-hunt-carry-readability-v279.mjs",
+      "archive_path": "worktrees/e15994c387fd-yautja-gore/files/scripts/qa-hunt-carry-readability-v279.mjs",
+      "sha256": "2512cd69591095171c6a25c51ed27ebf1aa5b367dac24dca1414ada3e5ad0e69"
+    },
+    {
+      "status": "??",
+      "path": "tests/browser/hunt-carry-image-comparison-v279.mjs",
+      "archive_path": "worktrees/e15994c387fd-yautja-gore/files/tests/browser/hunt-carry-image-comparison-v279.mjs",
+      "sha256": "fd1938dab8491b327d08b685b693946c9e9af03fe59d71c37b38eab4eeb8bce0"
+    },
+    {
+      "status": "??",
+      "path": "tests/browser/hunt-carry-readability-v279.fixture.jsx",
+      "archive_path": "worktrees/e15994c387fd-yautja-gore/files/tests/browser/hunt-carry-readability-v279.fixture.jsx",
+      "sha256": "0da5177d8dd655a0c7db6c920015697e81364a3c6d1412041fb289651871d4ed"
+    },
+    {
+      "status": "??",
+      "path": "tests/hunt-suspension-timing-v279.test.mjs",
+      "archive_path": "worktrees/e15994c387fd-yautja-gore/files/tests/hunt-suspension-timing-v279.test.mjs",
+      "sha256": "9cfd23cc62cac78183ea423f5ea4009b306e8cd05b3839dfba3a77f9978b35f5"
+    },
+    {
+      "status": "??",
+      "path": "tests/hunt-trophy-cue-v279.test.mjs",
+      "archive_path": "worktrees/e15994c387fd-yautja-gore/files/tests/hunt-trophy-cue-v279.test.mjs",
+      "sha256": "6f98fd5600c27856483ca1d4aae1d987bdf81293bb3a7c041de17e168b3f008b"
+    }
+  ],
+  "index": [
+    {
+      "path": "app/game/HuntCanvas.tsx",
+      "mode": "100644",
+      "oid": "7fe1d581e4c2e036e5a636363cb10502b860b14b",
+      "stage": "0",
+      "archive_path": "worktrees/e15994c387fd-yautja-gore/index/0/app/game/HuntCanvas.tsx",
+      "sha256": "d952e419503a7b619d7077ef3d3a8c92bf28b70347acbfc8809ace73b66e8f04"
+    },
+    {
+      "path": "app/game/systems/huntFieldFeedbackV112.ts",
+      "mode": "100644",
+      "oid": "20639059faf01962ae69296bc898d19436a64fba",
+      "stage": "0",
+      "archive_path": "worktrees/e15994c387fd-yautja-gore/index/0/app/game/systems/huntFieldFeedbackV112.ts",
+      "sha256": "713d6451e500b9b9113790686238501c3782401cb443c560407731070efd5457"
+    },
+    {
+      "path": "app/game/systems/huntRitualPresentationV270.ts",
+      "mode": "100644",
+      "oid": "5c1830a1ddfe102810ee150f20322a1e739d8466",
+      "stage": "0",
+      "archive_path": "worktrees/e15994c387fd-yautja-gore/index/0/app/game/systems/huntRitualPresentationV270.ts",
+      "sha256": "cf3acd38d871da6bd76b5eaca202aee7b74fa2ef2fae72dcd67e66e16f1d2e6d"
+    },
+    {
+      "path": "app/game/systems/huntSuspensionPresentationV271.ts",
+      "mode": "100644",
+      "oid": "711921bcdfa97d3f720bc0c34ffd848acd45d5ff",
+      "stage": "0",
+      "archive_path": "worktrees/e15994c387fd-yautja-gore/index/0/app/game/systems/huntSuspensionPresentationV271.ts",
+      "sha256": "c103a4cf6d15fea49e019fababfd87a2aa2ff9432bbd9c01ba0e2ceb6b8c2967"
+    },
+    {
+      "path": "app/game/systems/huntTrophyCueV278.ts",
+      "mode": "100644",
+      "oid": "cdf856ce81acf5045758d7d977306bf0323a1a38",
+      "stage": "0",
+      "archive_path": "worktrees/e15994c387fd-yautja-gore/index/0/app/game/systems/huntTrophyCueV278.ts",
+      "sha256": "7325bb800620191d30dde7b22cb97cd4d5baf58d1105bb960cc397d575dec6ba"
+    },
+    {
+      "path": "tests/hunt-carcass-carry-native-v278.test.mjs",
+      "mode": "100644",
+      "oid": "3036ec87a77ecc489fd561da11132aad3c46d2c5",
+      "stage": "0",
+      "archive_path": "worktrees/e15994c387fd-yautja-gore/index/0/tests/hunt-carcass-carry-native-v278.test.mjs",
+      "sha256": "3d913852265d8948b9eaa6e72a4aece806d708e3240ace6b5709d017bab6ab9f"
+    }
+  ],
+  "local_refs": [
+    "34d2ba95c69ac680d1edefac4ed8ccd5594cb528 refs/heads/archive/v275-local-34d2ba9",
+    "dd85aa113c2794397d695392791bad731558b4cb refs/heads/feat/hunt-rituals-mimicry-medicomp-20261208"
+  ],
+  "captured_at": 1796856273.7223659,
+  "git_incomplete": false,
+  "cleanup_eligible": null,
+  "cleanup_note": "Requires independent remote/content verification; incomplete Git sources must remain local."
+}

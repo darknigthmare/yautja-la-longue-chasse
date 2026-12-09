@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "tool": "image_gen.imagegen",
+  "operation": "edit",
+  "source": "public/assets/produced-arsenal/lasershot-detachable-claw-neca.png",
+  "result": "public/assets/produced-arsenal/lasershot-detachable-claw-grip-v254.png",
+  "transparent_background": true,
+  "sourceInspectedBeforeEditing": true,
+  "artStatus": "generated-unvalidated",
+  "prompt": "Edit this existing mechanical LEFT hand into one second gameplay pose: a natural closed grip around an imaginary small transverse handle running horizontally across the image. Deliver one isolated hand, transparent RGBA background, no text, no handle or reins drawn. Preserve the same dorsal/slightly three-quarter view, thumb on image-right, weathered gold/olive metal, exact plate motifs, long claw design, joint construction and lighting from the input. Bend the existing finger joints into a believable gripping pose, keep a small visible gap at the grip contact; do not add fingers or change identity. Remove the pale toy ball and peg below the wrist, replacing that attachment only with a clean short metal wrist rim cut at the bottom of the palm; do not create an entire forearm. Keep the whole silhouette inside generous transparent margins and preserve alpha transparency without colored edge halo. Aim for the same portrait canvas and similar hand scale as input (1149 by 1369 if available), wrist lower center and grasp contact near center. This is a versioned animation asset; the input artwork remains unchanged. High fidelity to the specific referenced mechanical hand, no design reinterpretation."
+}

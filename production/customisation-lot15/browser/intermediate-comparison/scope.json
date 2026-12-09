@@ -1,5 +1,0 @@
-{
-  "status": "INTERMEDIATE",
-  "reason": "This successful run compared size=440 in a roughly 300px frame; final proof restores the historical GameClient customization size min(88%, 440px). Production code and the 36 containment checks did not change.",
-  "replacesFinalEvidence": false
-}

@@ -1,0 +1,16 @@
+{
+  "source": "/workspace/scratch/ca73ac7f3d23/yautja-gore-v281",
+  "head": "4424afec33262f5b02f1e099a0a2cae6e0196885",
+  "branch": "feat/hunt-trophy-methods-v281-20261209",
+  "status": [],
+  "index": [],
+  "local_refs": [
+    "4424afec33262f5b02f1e099a0a2cae6e0196885 refs/heads/feat/hunt-trophy-methods-v281-20261209",
+    "c356c5de8d98f15790fe0adcaee328e1faa62fa5 refs/heads/feat/hunt-trophy-methods-v281-local-compat-c356c5de",
+    "c29f1341cd29c0dfdd2f1b30f0efc46bcca731d9 refs/heads/feat/hunt-trophy-methods-v281-local-history-c29f1341"
+  ],
+  "captured_at": 1796856320.0258272,
+  "git_incomplete": false,
+  "cleanup_eligible": null,
+  "cleanup_note": "Requires independent remote/content verification; incomplete Git sources must remain local."
+}

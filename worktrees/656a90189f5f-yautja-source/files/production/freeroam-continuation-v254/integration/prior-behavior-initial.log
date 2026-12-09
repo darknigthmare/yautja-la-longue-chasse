@@ -1,0 +1,41 @@
+✔ the original Feral backpack identity, socket and complete opaque silhouette survive the retained clip (370.323787ms)
+ℹ 743215 source pixels with alpha >= 128 retained; source bytes unchanged
+✔ exact-reference and source guards reject substituted identities and unselected cosmetics (4.581655ms)
+✔ the rigid source follows every current anatomy and pose without changing the solved body (452.668599ms)
+ℹ 1400 anatomy/pose/direction/scale cases; maximum attachment gap 8.038873388460929e-14 px
+✔ arms cannot drag the backpack and turning mirrors all retained source corners (2.232853ms)
+✔ selection, removal and save/reload preserve anatomy, part overrides, equipment and Golden Angel (40.254089ms)
+✔ Canvas shares owner alpha, validates image readiness and restores context even when a draw fails (0.904003ms)
+✔ the DOM layer keeps the exact source once, its clip and owner matrix without imposing opacity (25.063793ms)
+✔ V246 : turning in place never orbits, drags or rotates a settled companion (556.438001ms)
+✔ V246 : departure, corner and stop use each companion own travelled distance and facing (676.85781ms)
+✔ V246 : a distant companion catches up by movement and is never teleported at the old 1500-unit threshold (61.548596ms)
+✔ V246 : acceleration and reversal are bounded instead of snapping to a new velocity (1.66232ms)
+✔ V246 : a refused collision step stops the gait clock and keeps the remembered facing (4.174018ms)
+✔ V246 : native traversal collisions still constrain companion ground motion (407.093315ms)
+✔ V246 : trace memory is bounded and zero time freezes all independent animation inputs (10.513892ms)
+✔ V246 : the recorded opt-in replays the exact autonomous motion and can continue after resume (187.630071ms)
+✔ V246 : checkpoint baseline matching preserves both old and new locomotion revisions (31.313966ms)
+✔ V225/V231 : legacy full-state replay hashes remain identical to the pre-change production simulation (648.440693ms)
+✔ V251: a legacy resume preserves its remembered group positions and begins no new history until a live input (97.257694ms)
+✔ V251: the appended transition and following movement replay exactly after legacy steps (216.82644ms)
+✔ V251: command bits cannot acquire unrelated mobility, combat or narrative permissions (0.523031ms)
+✔ V251: migration waits outside instances and never restarts a completed or empty outing (15.949982ms)
+✔ V251: checkpoint writes, matching and settlement keep the immutable departure and run identity (1715.049139ms)
+✔ every installed whole-body selection drops unrelated Assassin and PHG identities without changing native controls or equipment (39.575962ms)
+✔ the three exact V250 profile/body links survive matching reselection and reject cross-body identities (5.848454ms)
+✔ returning explicitly to native bodies removes a source-bound profile but preserves a native Assassin fallback (5.25475ms)
+✔ raw legacy saves repair only an admitted modular body and preserve all nonappearance campaign state through real persistence (25.646337ms)
+✔ invalid, missing and accessory-only preset IDs keep the legitimate native Assassin proportions (2.035466ms)
+✔ individual grafts preserve their source-bound base identity and measured parts through normalization (30.833301ms)
+✔ the real DOM world preview reports the effective modular proportions for a stale Assassin save (135.968146ms)
+✔ each actual PHG reference replaces the masking modular body and round-trips before a new modular selection (124.014825ms)
+✔ an explicit valid modular backpack takes over Feral while invalid choices and other slots preserve it (50.871275ms)
+ℹ tests 31
+ℹ suites 0
+ℹ pass 31
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 19483.514661

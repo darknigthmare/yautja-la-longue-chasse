@@ -1,1 +1,0 @@
-{"cases":5,"warnings":0,"output":"art-source/clan-war-v241/validation-ssr.json"}
