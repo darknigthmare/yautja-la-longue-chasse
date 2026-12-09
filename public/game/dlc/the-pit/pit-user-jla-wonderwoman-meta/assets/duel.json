@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "fighterId": "user-jla-wonderwoman-meta",
+  "arenaId": "arena-dlc-user-jla-wonderwoman-meta-duel",
+  "runtimeArenaId": "arena-079-salle-des-routes-stellaires",
+  "association": "original-exhibition",
+  "sourceStatus": "original-selected",
+  "portrait": {
+    "path": "assets/roster-icon.webp",
+    "original": "/game/sprites/v45/roster-icons/e676047c6bd0130849be34c5e1f1ed936c644e0812a69a6b5937a3267050d9e0.webp",
+    "width": 128,
+    "height": 192,
+    "originalStance": "/game/sprites/v44/user-hunters/e676047c6bd0130849be34c5e1f1ed936c644e0812a69a6b5937a3267050d9e0.png",
+    "stanceSha256": "e676047c6bd0130849be34c5e1f1ed936c644e0812a69a6b5937a3267050d9e0",
+    "defaultVariantId": "jla-wonderwoman-meta-avec-casque-e676047c6b"
+  },
+  "variants": [
+    {
+      "id": "jla-wonderwoman-meta-avec-casque-e676047c6b",
+      "name": "Casque porté",
+      "sprite": "/game/sprites/v44/user-hunters/e676047c6bd0130849be34c5e1f1ed936c644e0812a69a6b5937a3267050d9e0.png",
+      "sha256": "e676047c6bd0130849be34c5e1f1ed936c644e0812a69a6b5937a3267050d9e0"
+    },
+    {
+      "id": "jla-wonderwoman-meta-sans-casque-03afe7d696",
+      "name": "Visage découvert",
+      "sprite": "/game/sprites/v44/user-hunters/03afe7d6962c801a45b8a04c27ac53531e7b4be8b07636e8c15fa130f101faf1.png",
+      "sha256": "03afe7d6962c801a45b8a04c27ac53531e7b4be8b07636e8c15fa130f101faf1"
+    }
+  ],
+  "moves": {
+    "light": "Frappe courte · adaptation",
+    "medium": "Frappe moyenne · adaptation",
+    "heavy": "Frappe lourde · adaptation",
+    "technique": "Riposte de duel · adaptation"
+  },
+  "techniqueId": "user-balanced-contact-counter",
+  "sourceUrls": [
+    "https://www.reddit.com/r/respectthreads/comments/1edfy6j/respect_the_predators_darkhorsedc_comics/",
+    "https://4thletter.net/2012/10/crossover-celebration-part-1-jla-vs-predators/"
+  ]
+}

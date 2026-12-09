@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "fighterId": "user-bonegrill-avpr",
+  "arenaId": "arena-dlc-user-bonegrill-avpr-duel",
+  "runtimeArenaId": "arena-127-avpr-2007-forest-crash",
+  "association": "existing-work-setting",
+  "sourceStatus": "primary-limited",
+  "portrait": {
+    "path": "assets/roster-icon.webp",
+    "original": "/game/sprites/v45/roster-icons/18689f6c48637041a538dcfd8bf5956a0473aaa992e4f1339fd9855ae7365a58.webp",
+    "width": 128,
+    "height": 192,
+    "originalStance": "/game/sprites/v44/user-hunters/18689f6c48637041a538dcfd8bf5956a0473aaa992e4f1339fd9855ae7365a58.png",
+    "stanceSha256": "18689f6c48637041a538dcfd8bf5956a0473aaa992e4f1339fd9855ae7365a58",
+    "defaultVariantId": "bonegrill-avpr-avec-casque-18689f6c48"
+  },
+  "variants": [
+    {
+      "id": "bonegrill-avpr-avec-casque-18689f6c48",
+      "name": "Casque porté",
+      "sprite": "/game/sprites/v44/user-hunters/18689f6c48637041a538dcfd8bf5956a0473aaa992e4f1339fd9855ae7365a58.png",
+      "sha256": "18689f6c48637041a538dcfd8bf5956a0473aaa992e4f1339fd9855ae7365a58"
+    },
+    {
+      "id": "bonegrill-avpr-sans-casque-21b4511b43",
+      "name": "Visage découvert",
+      "sprite": "/game/sprites/v44/user-hunters/21b4511b43c673e5b2aecb88b124816393b67423e5ff6fac9bb97ba914aed82d.png",
+      "sha256": "21b4511b43c673e5b2aecb88b124816393b67423e5ff6fac9bb97ba914aed82d"
+    }
+  ],
+  "moves": {
+    "light": "Frappe courte · adaptation",
+    "medium": "Frappe moyenne · adaptation",
+    "heavy": "Frappe lourde · adaptation",
+    "technique": "Riposte de duel · adaptation"
+  },
+  "techniqueId": "user-balanced-contact-counter",
+  "sourceUrls": [
+    "https://www.20thcenturystudios.com/movies/aliens-vs-predator-requiem",
+    "https://www.20thcenturystudios.jp/movies/avp2",
+    "https://www.avpcentral.com/bonegrill-predator",
+    "https://www.avpgalaxy.net/website/interviews/ian-feuer/"
+  ]
+}

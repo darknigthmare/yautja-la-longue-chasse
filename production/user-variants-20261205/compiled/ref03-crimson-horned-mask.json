@@ -1,0 +1,1223 @@
+{
+  "variant": {
+    "id": "ref03-crimson-horned-mask",
+    "name": "Masque à pointes et armure rouge/ardoise",
+    "referenceId": "ref-03",
+    "description": "Masque anguleux haut à pointes, tracés rouges; Dreadlocks sombres à bagues dorées; Résille sur peau ocre.",
+    "fullBodySrc": "/assets/user-variants/ref03-crimson-horned-mask/full.png",
+    "referenceSrc": "/assets/user-variants/ref-03.webp",
+    "bindPoints": {
+      "root": {
+        "x": 128,
+        "y": 366
+      },
+      "pelvis": {
+        "x": 128.0,
+        "y": 177.9
+      },
+      "torso": {
+        "x": 128.0,
+        "y": 177.9
+      },
+      "head": {
+        "x": 128.0,
+        "y": 88.98
+      },
+      "armBackUpper": {
+        "x": 89.27353,
+        "y": 102.66
+      },
+      "armBackLower": {
+        "x": 69.91029,
+        "y": 148.83
+      },
+      "handBack": {
+        "x": 54.06765,
+        "y": 195.0
+      },
+      "armFrontUpper": {
+        "x": 166.72647,
+        "y": 102.66
+      },
+      "armFrontLower": {
+        "x": 186.08971,
+        "y": 148.83
+      },
+      "handFront": {
+        "x": 201.93235,
+        "y": 195.0
+      },
+      "legBackUpper": {
+        "x": 106.87647,
+        "y": 195.0
+      },
+      "legBackLower": {
+        "x": 92.79412,
+        "y": 263.4
+      },
+      "footBack": {
+        "x": 85.75294,
+        "y": 342.06
+      },
+      "legFrontUpper": {
+        "x": 149.12353,
+        "y": 195.0
+      },
+      "legFrontLower": {
+        "x": 163.20588,
+        "y": 263.4
+      },
+      "footFront": {
+        "x": 170.24706,
+        "y": 342.06
+      }
+    },
+    "artStatus": "generated-unvalidated",
+    "fidelityNote": "Référence utilisateur conservée. 1084 × 1469 : personnage entier avec contours nets ; lignes et aplats plus utiles que la microtexture. Parties cachées/reconstituées : Dos, forme interne du masque et surfaces sous les pièces. La résille du plastron conserve un remplissage couleur peau.; Les modules de pieds incluent des orteils ; pas de coques vides certifiées.; Une seconde vue du canon en haut de planche est conservée dans la source mais non doublonnée dans l’arsenal.; QA assemblage : masque et cheveux resserrés ; cuissards et grèves recalés pour mieux couvrir les genoux.",
+    "defaultPartIds": [
+      "ref03-crimson-horned-mask-head",
+      "ref03-crimson-horned-mask-torso",
+      "ref03-crimson-horned-mask-pelvis",
+      "ref03-crimson-horned-mask-upper-arm-back",
+      "ref03-crimson-horned-mask-upper-arm-front",
+      "ref03-crimson-horned-mask-forearm-back",
+      "ref03-crimson-horned-mask-forearm-front",
+      "ref03-crimson-horned-mask-hand-back",
+      "ref03-crimson-horned-mask-hand-front",
+      "ref03-crimson-horned-mask-thigh-back",
+      "ref03-crimson-horned-mask-thigh-front",
+      "ref03-crimson-horned-mask-shin-back",
+      "ref03-crimson-horned-mask-shin-front",
+      "ref03-crimson-horned-mask-foot-back",
+      "ref03-crimson-horned-mask-foot-front",
+      "ref03-crimson-horned-mask-mask",
+      "ref03-crimson-horned-mask-dreads",
+      "ref03-crimson-horned-mask-shoulder-back",
+      "ref03-crimson-horned-mask-chest",
+      "ref03-crimson-horned-mask-shoulder-front",
+      "ref03-crimson-horned-mask-gauntlet-back",
+      "ref03-crimson-horned-mask-gauntlet-front",
+      "ref03-crimson-horned-mask-belt",
+      "ref03-crimson-horned-mask-thigh-armor-back",
+      "ref03-crimson-horned-mask-thigh-armor-front",
+      "ref03-crimson-horned-mask-greave-back",
+      "ref03-crimson-horned-mask-greave-front",
+      "ref03-crimson-horned-mask-foot-armor-back",
+      "ref03-crimson-horned-mask-foot-armor-front"
+    ],
+    "weaponEntryIds": [
+      "user-ref03-crimson-horned-mask-weapon-1",
+      "user-ref03-crimson-horned-mask-weapon-2"
+    ]
+  },
+  "parts": [
+    {
+      "id": "ref03-crimson-horned-mask-head",
+      "variantId": "ref03-crimson-horned-mask",
+      "slot": "head",
+      "name": "Tête",
+      "src": "/assets/user-variants/ref03-crimson-horned-mask/head.png",
+      "bone": "head",
+      "z": 40,
+      "placement": {
+        "x": 92.79412,
+        "y": 24.83824,
+        "width": 70.41176,
+        "height": 77.53676
+      },
+      "removable": false
+    },
+    {
+      "id": "ref03-crimson-horned-mask-torso",
+      "variantId": "ref03-crimson-horned-mask",
+      "slot": "torso",
+      "name": "Torse",
+      "src": "/assets/user-variants/ref03-crimson-horned-mask/torso.png",
+      "bone": "torso",
+      "z": 25,
+      "placement": {
+        "x": 79.38235,
+        "y": 75.97059,
+        "width": 97.23529,
+        "height": 119.02941
+      },
+      "removable": false
+    },
+    {
+      "id": "ref03-crimson-horned-mask-pelvis",
+      "variantId": "ref03-crimson-horned-mask",
+      "slot": "pelvis",
+      "name": "Bassin",
+      "src": "/assets/user-variants/ref03-crimson-horned-mask/pelvis.png",
+      "bone": "pelvis",
+      "z": 27,
+      "placement": {
+        "x": 88.60294,
+        "y": 155.18382,
+        "width": 78.79412,
+        "height": 100.58824
+      },
+      "removable": false
+    },
+    {
+      "id": "ref03-crimson-horned-mask-upper-arm-back",
+      "variantId": "ref03-crimson-horned-mask",
+      "slot": "upper-arm-back",
+      "name": "Bras arrière",
+      "src": "/assets/user-variants/ref03-crimson-horned-mask/upper-arm-back.png",
+      "bone": "armBackUpper",
+      "z": 18,
+      "placement": {
+        "x": 59.68382,
+        "y": 90.22059,
+        "width": 43.16912,
+        "height": 70.41176
+      },
+      "removable": false
+    },
+    {
+      "id": "ref03-crimson-horned-mask-upper-arm-front",
+      "variantId": "ref03-crimson-horned-mask",
+      "slot": "upper-arm-front",
+      "name": "Bras avant",
+      "src": "/assets/user-variants/ref03-crimson-horned-mask/upper-arm-front.png",
+      "bone": "armFrontUpper",
+      "z": 35,
+      "placement": {
+        "x": 153.56618,
+        "y": 90.22059,
+        "width": 42.33088,
+        "height": 70.41176
+      },
+      "removable": false
+    },
+    {
+      "id": "ref03-crimson-horned-mask-forearm-back",
+      "variantId": "ref03-crimson-horned-mask",
+      "slot": "forearm-back",
+      "name": "Avant-bras arrière",
+      "src": "/assets/user-variants/ref03-crimson-horned-mask/forearm-back.png",
+      "bone": "armBackLower",
+      "z": 20,
+      "placement": {
+        "x": 45.85294,
+        "y": 137.58088,
+        "width": 38.13971,
+        "height": 65.38235
+      },
+      "removable": false
+    },
+    {
+      "id": "ref03-crimson-horned-mask-forearm-front",
+      "variantId": "ref03-crimson-horned-mask",
+      "slot": "forearm-front",
+      "name": "Avant-bras avant",
+      "src": "/assets/user-variants/ref03-crimson-horned-mask/forearm-front.png",
+      "bone": "armFrontLower",
+      "z": 37,
+      "placement": {
+        "x": 172.00735,
+        "y": 138.0,
+        "width": 38.13971,
+        "height": 64.96324
+      },
+      "removable": false
+    },
+    {
+      "id": "ref03-crimson-horned-mask-hand-back",
+      "variantId": "ref03-crimson-horned-mask",
+      "slot": "hand-back",
+      "name": "Main arrière",
+      "src": "/assets/user-variants/ref03-crimson-horned-mask/hand-back.png",
+      "bone": "handBack",
+      "z": 51,
+      "placement": {
+        "x": 40.82353,
+        "y": 187.45588,
+        "width": 28.91912,
+        "height": 40.23529
+      },
+      "removable": false
+    },
+    {
+      "id": "ref03-crimson-horned-mask-hand-front",
+      "variantId": "ref03-crimson-horned-mask",
+      "slot": "hand-front",
+      "name": "Main avant",
+      "src": "/assets/user-variants/ref03-crimson-horned-mask/hand-front.png",
+      "bone": "handFront",
+      "z": 52,
+      "placement": {
+        "x": 185.83824,
+        "y": 187.45588,
+        "width": 29.33824,
+        "height": 40.23529
+      },
+      "removable": false
+    },
+    {
+      "id": "ref03-crimson-horned-mask-thigh-back",
+      "variantId": "ref03-crimson-horned-mask",
+      "slot": "thigh-back",
+      "name": "Cuisse arrière",
+      "src": "/assets/user-variants/ref03-crimson-horned-mask/thigh-back.png",
+      "bone": "legBackUpper",
+      "z": 12,
+      "placement": {
+        "x": 80.22059,
+        "y": 178.65441,
+        "width": 33.52941,
+        "height": 98.91176
+      },
+      "removable": false
+    },
+    {
+      "id": "ref03-crimson-horned-mask-thigh-front",
+      "variantId": "ref03-crimson-horned-mask",
+      "slot": "thigh-front",
+      "name": "Cuisse avant",
+      "src": "/assets/user-variants/ref03-crimson-horned-mask/thigh-front.png",
+      "bone": "legFrontUpper",
+      "z": 28,
+      "placement": {
+        "x": 142.25,
+        "y": 178.65441,
+        "width": 33.11029,
+        "height": 98.91176
+      },
+      "removable": false
+    },
+    {
+      "id": "ref03-crimson-horned-mask-shin-back",
+      "variantId": "ref03-crimson-horned-mask",
+      "slot": "shin-back",
+      "name": "Jambe arrière",
+      "src": "/assets/user-variants/ref03-crimson-horned-mask/shin-back.png",
+      "bone": "legBackLower",
+      "z": 14,
+      "placement": {
+        "x": 69.32353,
+        "y": 249.48529,
+        "width": 37.30147,
+        "height": 102.26471
+      },
+      "removable": false
+    },
+    {
+      "id": "ref03-crimson-horned-mask-shin-front",
+      "variantId": "ref03-crimson-horned-mask",
+      "slot": "shin-front",
+      "name": "Jambe avant",
+      "src": "/assets/user-variants/ref03-crimson-horned-mask/shin-front.png",
+      "bone": "legFrontLower",
+      "z": 30,
+      "placement": {
+        "x": 149.375,
+        "y": 249.48529,
+        "width": 36.46324,
+        "height": 102.26471
+      },
+      "removable": false
+    },
+    {
+      "id": "ref03-crimson-horned-mask-foot-back",
+      "variantId": "ref03-crimson-horned-mask",
+      "slot": "foot-back",
+      "name": "Pied arrière",
+      "src": "/assets/user-variants/ref03-crimson-horned-mask/foot-back.png",
+      "bone": "footBack",
+      "z": 16,
+      "placement": {
+        "x": 53.81618,
+        "y": 332.47059,
+        "width": 41.49265,
+        "height": 32.69118
+      },
+      "removable": false
+    },
+    {
+      "id": "ref03-crimson-horned-mask-foot-front",
+      "variantId": "ref03-crimson-horned-mask",
+      "slot": "foot-front",
+      "name": "Pied avant",
+      "src": "/assets/user-variants/ref03-crimson-horned-mask/foot-front.png",
+      "bone": "footFront",
+      "z": 32,
+      "placement": {
+        "x": 159.85294,
+        "y": 332.47059,
+        "width": 41.91176,
+        "height": 32.27206
+      },
+      "removable": false
+    },
+    {
+      "id": "ref03-crimson-horned-mask-mask",
+      "variantId": "ref03-crimson-horned-mask",
+      "slot": "mask",
+      "name": "Biomask à pointes ardoise et rouge",
+      "src": "/assets/user-variants/ref03-crimson-horned-mask/mask.png",
+      "bone": "head",
+      "z": 70,
+      "placement": {
+        "x": 98.075,
+        "y": 17.16,
+        "width": 59.85,
+        "height": 73.53
+      },
+      "removable": true
+    },
+    {
+      "id": "ref03-crimson-horned-mask-dreads",
+      "variantId": "ref03-crimson-horned-mask",
+      "slot": "dreads",
+      "name": "Dreadlocks noires à bagues dorées",
+      "src": "/assets/user-variants/ref03-crimson-horned-mask/dreads.png",
+      "bone": "head",
+      "z": 62,
+      "placement": {
+        "x": 85.75294,
+        "y": 25.71,
+        "width": 84.49412,
+        "height": 92.34
+      },
+      "removable": true
+    },
+    {
+      "id": "ref03-crimson-horned-mask-shoulder-back",
+      "variantId": "ref03-crimson-horned-mask",
+      "slot": "shoulder-back",
+      "name": "Épaulière claire gauche image",
+      "src": "/assets/user-variants/ref03-crimson-horned-mask/shoulder-back.png",
+      "bone": "armBackUpper",
+      "z": 45,
+      "placement": {
+        "x": 61.10882,
+        "y": 88.98,
+        "width": 44.00735,
+        "height": 54.72
+      },
+      "removable": true
+    },
+    {
+      "id": "ref03-crimson-horned-mask-chest",
+      "variantId": "ref03-crimson-horned-mask",
+      "slot": "chest",
+      "name": "Harnais rouge et résille",
+      "src": "/assets/user-variants/ref03-crimson-horned-mask/chest.png",
+      "bone": "torso",
+      "z": 44,
+      "placement": {
+        "x": 89.27353,
+        "y": 90.69,
+        "width": 77.45294,
+        "height": 87.21
+      },
+      "removable": true
+    },
+    {
+      "id": "ref03-crimson-horned-mask-shoulder-front",
+      "variantId": "ref03-crimson-horned-mask",
+      "slot": "shoulder-front",
+      "name": "Épaulière ardoise droite image",
+      "src": "/assets/user-variants/ref03-crimson-horned-mask/shoulder-front.png",
+      "bone": "armFrontUpper",
+      "z": 46,
+      "placement": {
+        "x": 150.88382,
+        "y": 88.98,
+        "width": 44.00735,
+        "height": 54.72
+      },
+      "removable": true
+    },
+    {
+      "id": "ref03-crimson-horned-mask-gauntlet-back",
+      "variantId": "ref03-crimson-horned-mask",
+      "slot": "gauntlet-back",
+      "name": "Gantelet rouge gauche image",
+      "src": "/assets/user-variants/ref03-crimson-horned-mask/gauntlet-back.png",
+      "bone": "armBackLower",
+      "z": 47,
+      "placement": {
+        "x": 36.61682,
+        "y": 144.92023,
+        "width": 48.984,
+        "height": 59.11955
+      },
+      "removable": true
+    },
+    {
+      "id": "ref03-crimson-horned-mask-gauntlet-front",
+      "variantId": "ref03-crimson-horned-mask",
+      "slot": "gauntlet-front",
+      "name": "Gantelet rouge droite image",
+      "src": "/assets/user-variants/ref03-crimson-horned-mask/gauntlet-front.png",
+      "bone": "armFrontLower",
+      "z": 48,
+      "placement": {
+        "x": 170.39918,
+        "y": 144.92023,
+        "width": 48.984,
+        "height": 59.11955
+      },
+      "removable": true
+    },
+    {
+      "id": "ref03-crimson-horned-mask-belt",
+      "variantId": "ref03-crimson-horned-mask",
+      "slot": "belt",
+      "name": "Ceinture et pagne clair",
+      "src": "/assets/user-variants/ref03-crimson-horned-mask/belt.png",
+      "bone": "pelvis",
+      "z": 53,
+      "placement": {
+        "x": 83.99265,
+        "y": 171.06,
+        "width": 88.01471,
+        "height": 78.66
+      },
+      "removable": true
+    },
+    {
+      "id": "ref03-crimson-horned-mask-thigh-armor-back",
+      "variantId": "ref03-crimson-horned-mask",
+      "slot": "thigh-armor-back",
+      "name": "Cuissard rouge gauche image",
+      "src": "/assets/user-variants/ref03-crimson-horned-mask/thigh-armor-back.png",
+      "bone": "legBackUpper",
+      "z": 36,
+      "placement": {
+        "x": 75.19118,
+        "y": 188.16,
+        "width": 36.96618,
+        "height": 83.79
+      },
+      "removable": true
+    },
+    {
+      "id": "ref03-crimson-horned-mask-thigh-armor-front",
+      "variantId": "ref03-crimson-horned-mask",
+      "slot": "thigh-armor-front",
+      "name": "Cuissard rouge droite image",
+      "src": "/assets/user-variants/ref03-crimson-horned-mask/thigh-armor-front.png",
+      "bone": "legFrontUpper",
+      "z": 38,
+      "placement": {
+        "x": 143.84265,
+        "y": 188.16,
+        "width": 36.96618,
+        "height": 83.79
+      },
+      "removable": true
+    },
+    {
+      "id": "ref03-crimson-horned-mask-greave-back",
+      "variantId": "ref03-crimson-horned-mask",
+      "slot": "greave-back",
+      "name": "Grève ardoise gauche image",
+      "src": "/assets/user-variants/ref03-crimson-horned-mask/greave-back.png",
+      "bone": "legBackLower",
+      "z": 39,
+      "placement": {
+        "x": 67.03492,
+        "y": 264.53885,
+        "width": 51.5184,
+        "height": 83.2223
+      },
+      "removable": true
+    },
+    {
+      "id": "ref03-crimson-horned-mask-greave-front",
+      "variantId": "ref03-crimson-horned-mask",
+      "slot": "greave-front",
+      "name": "Grève ardoise droite image",
+      "src": "/assets/user-variants/ref03-crimson-horned-mask/greave-front.png",
+      "bone": "legFrontLower",
+      "z": 41,
+      "placement": {
+        "x": 137.44668,
+        "y": 264.53885,
+        "width": 51.5184,
+        "height": 83.2223
+      },
+      "removable": true
+    },
+    {
+      "id": "ref03-crimson-horned-mask-foot-armor-back",
+      "variantId": "ref03-crimson-horned-mask",
+      "slot": "foot-armor-back",
+      "name": "Pied équipé gauche image",
+      "src": "/assets/user-variants/ref03-crimson-horned-mask/foot-armor-back.png",
+      "bone": "footBack",
+      "z": 44,
+      "placement": {
+        "x": 54.06765,
+        "y": 340.35,
+        "width": 52.80882,
+        "height": 25.65
+      },
+      "removable": true
+    },
+    {
+      "id": "ref03-crimson-horned-mask-foot-armor-front",
+      "variantId": "ref03-crimson-horned-mask",
+      "slot": "foot-armor-front",
+      "name": "Pied équipé droite image",
+      "src": "/assets/user-variants/ref03-crimson-horned-mask/foot-armor-front.png",
+      "bone": "footFront",
+      "z": 45,
+      "placement": {
+        "x": 149.12353,
+        "y": 340.35,
+        "width": 52.80882,
+        "height": 25.65
+      },
+      "removable": true
+    }
+  ],
+  "weapons": [
+    {
+      "id": "user-ref03-crimson-horned-mask-weapon-1",
+      "label": "Lames doubles de poignet rouges · Masque à pointes et armure rouge/ardoise",
+      "family": "wristblades",
+      "character": "Masque à pointes et armure rouge/ardoise",
+      "binding": {
+        "kind": "weapon",
+        "id": "wristblades"
+      },
+      "referenceIds": [
+        "ref-03"
+      ],
+      "sourceUrls": [],
+      "defaultAssetId": "user-ref03-crimson-horned-mask-weapon-1",
+      "visuals": [
+        {
+          "assetId": "user-ref03-crimson-horned-mask-weapon-1",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "single-component",
+      "note": "Adaptation de la référence utilisateur 30eb7fbacc791c5b4adf26cc36e5e29a.webp. Arme séparée du personnage ; surfaces cachées et petits détails reconstruits. Calage de travail.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    },
+    {
+      "id": "user-ref03-crimson-horned-mask-weapon-2",
+      "label": "Canon d’épaule rouge · Masque à pointes et armure rouge/ardoise",
+      "family": "plasma-caster",
+      "character": "Masque à pointes et armure rouge/ardoise",
+      "binding": {
+        "kind": "weapon",
+        "id": "plasma-caster"
+      },
+      "referenceIds": [
+        "ref-03"
+      ],
+      "sourceUrls": [],
+      "defaultAssetId": "user-ref03-crimson-horned-mask-weapon-2",
+      "visuals": [
+        {
+          "assetId": "user-ref03-crimson-horned-mask-weapon-2",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "single-component",
+      "note": "Adaptation de la référence utilisateur 30eb7fbacc791c5b4adf26cc36e5e29a.webp. Arme séparée du personnage ; surfaces cachées et petits détails reconstruits. Calage de travail.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    }
+  ],
+  "weaponAssets": [
+    {
+      "id": "user-ref03-crimson-horned-mask-weapon-1",
+      "src": "/assets/produced-arsenal/user-ref03-crimson-horned-mask-weapon-1.png",
+      "width": 438,
+      "height": 131,
+      "bounds": {
+        "x": 2,
+        "y": 1,
+        "width": 435,
+        "height": 129
+      },
+      "pivot": {
+        "x": 372.3,
+        "y": 66.81
+      },
+      "pivotStatus": "source-kit-grip-working-registration",
+      "registration": {
+        "anchor": "wrist-blades",
+        "rigPivot": {
+          "x": 193,
+          "y": 185
+        },
+        "longSideRigPx": 125,
+        "rotationDegrees": 0,
+        "status": "working-placement"
+      },
+      "sha256": "cbb62bdda2772c3d65f941c645a737c42a435120b8d9d147654d9fce9a382428",
+      "bytes": 71852,
+      "referenceIds": [
+        "ref-03"
+      ],
+      "sourceUrls": [],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "id": "user-ref03-crimson-horned-mask-weapon-2",
+      "src": "/assets/produced-arsenal/user-ref03-crimson-horned-mask-weapon-2.png",
+      "width": 220,
+      "height": 129,
+      "bounds": {
+        "x": 0,
+        "y": 1,
+        "width": 219,
+        "height": 127
+      },
+      "pivot": {
+        "x": 154.0,
+        "y": 109.64999999999999
+      },
+      "pivotStatus": "source-kit-grip-working-registration",
+      "registration": {
+        "anchor": "shoulder-cannon",
+        "rigPivot": {
+          "x": 161,
+          "y": 126
+        },
+        "longSideRigPx": 86,
+        "rotationDegrees": 0,
+        "status": "working-placement",
+        "flipX": true
+      },
+      "sha256": "cd3731bbd69586e20cb620db1e46b1d028002c47d2015953cec26f30fe0d44a6",
+      "bytes": 42319,
+      "referenceIds": [
+        "ref-03"
+      ],
+      "sourceUrls": [],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "muzzle": {
+        "x": 4.4,
+        "y": 32.25
+      }
+    }
+  ],
+  "verification": {
+    "id": "ref03-crimson-horned-mask",
+    "sourceKitSha256": "11c2a5aa3f1054ac26fdc166e665fefe9d8f89dce628e5d36e27c8ba4c580471",
+    "equipmentSources": {},
+    "fullCrop": [
+      39,
+      9,
+      427,
+      843
+    ],
+    "bodyCrop": [
+      526,
+      34,
+      420,
+      816
+    ],
+    "sourceBodySize": [
+      420,
+      816
+    ],
+    "bodyPartCount": 15,
+    "bodyReconstructionMaxRGBAError": 0,
+    "gearCount": 14,
+    "weaponCount": 2,
+    "assets": [
+      {
+        "path": "public/assets/user-variants/ref03-crimson-horned-mask/head.png",
+        "width": 168,
+        "height": 185,
+        "sha256": "c63a44d12da577dce19b7029648df52ead7bba766a9cdc4e153101f596a77620",
+        "bytes": 44341,
+        "visiblePixels": 14607,
+        "transparentPixels": 16473,
+        "bounds": [
+          0,
+          0,
+          168,
+          185
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref03-crimson-horned-mask/torso.png",
+        "width": 232,
+        "height": 284,
+        "sha256": "4012160ad4ebfab2b13d5e5a91a89b0c9be62f187bdd4fd1ebc0bddaa16d9e42",
+        "bytes": 110759,
+        "visiblePixels": 38990,
+        "transparentPixels": 26898,
+        "bounds": [
+          0,
+          0,
+          232,
+          284
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref03-crimson-horned-mask/pelvis.png",
+        "width": 188,
+        "height": 240,
+        "sha256": "65585a783c97a724905b704bea5b5500e813c8a4c4087db4d0c5cc94c2445b80",
+        "bytes": 62485,
+        "visiblePixels": 22411,
+        "transparentPixels": 22709,
+        "bounds": [
+          0,
+          0,
+          188,
+          240
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref03-crimson-horned-mask/upper-arm-back.png",
+        "width": 103,
+        "height": 168,
+        "sha256": "b920f43e5c935ecf54f05810bce597e4dc2e0f4d1953ea5db61a850fdd8a58ba",
+        "bytes": 20269,
+        "visiblePixels": 6533,
+        "transparentPixels": 10771,
+        "bounds": [
+          0,
+          0,
+          103,
+          168
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref03-crimson-horned-mask/upper-arm-front.png",
+        "width": 101,
+        "height": 168,
+        "sha256": "68a00dd4533311b95f3b158e41289a0b70fdc6464569405c05c1fcebb4736c07",
+        "bytes": 19961,
+        "visiblePixels": 6257,
+        "transparentPixels": 10711,
+        "bounds": [
+          0,
+          0,
+          101,
+          168
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref03-crimson-horned-mask/forearm-back.png",
+        "width": 91,
+        "height": 156,
+        "sha256": "2736097ed6b7be66447cff00c5db2723d5d5fd515d9a913f6aa331a2e8015f3f",
+        "bytes": 20073,
+        "visiblePixels": 6452,
+        "transparentPixels": 7744,
+        "bounds": [
+          0,
+          0,
+          91,
+          156
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref03-crimson-horned-mask/forearm-front.png",
+        "width": 91,
+        "height": 155,
+        "sha256": "58c815992166a136cc718c39c74b13afbfe1e189f7dc2e1ac788f6bae68f6e4c",
+        "bytes": 20016,
+        "visiblePixels": 6317,
+        "transparentPixels": 7788,
+        "bounds": [
+          0,
+          0,
+          91,
+          155
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref03-crimson-horned-mask/hand-back.png",
+        "width": 69,
+        "height": 96,
+        "sha256": "8a9e378afaf133e6c636324c97475333ad5345e120ec1595357c0cd17cf35911",
+        "bytes": 11802,
+        "visiblePixels": 3570,
+        "transparentPixels": 3054,
+        "bounds": [
+          0,
+          0,
+          69,
+          96
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref03-crimson-horned-mask/hand-front.png",
+        "width": 70,
+        "height": 96,
+        "sha256": "b92c09dca7c36bdbef45654315ea778d9181689c93dd384c290a72c60417832d",
+        "bytes": 11632,
+        "visiblePixels": 3539,
+        "transparentPixels": 3181,
+        "bounds": [
+          0,
+          0,
+          70,
+          96
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref03-crimson-horned-mask/thigh-back.png",
+        "width": 80,
+        "height": 236,
+        "sha256": "0b13d89a6202265b5cbcf50d2b9cf719a716892a85145dd8f8fa0e93264fcb4d",
+        "bytes": 39639,
+        "visiblePixels": 14135,
+        "transparentPixels": 4745,
+        "bounds": [
+          0,
+          0,
+          80,
+          236
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref03-crimson-horned-mask/thigh-front.png",
+        "width": 79,
+        "height": 236,
+        "sha256": "e34c507dc4eb4ac654e4943c44aaffb170a562e5cf1aea5c1462d9ad9d49dda8",
+        "bytes": 39920,
+        "visiblePixels": 14053,
+        "transparentPixels": 4591,
+        "bounds": [
+          0,
+          0,
+          79,
+          236
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref03-crimson-horned-mask/shin-back.png",
+        "width": 89,
+        "height": 244,
+        "sha256": "55678ffc6cc77ad3902a3f76d251d1537adbb9e95d37707241ae20f24fd3981b",
+        "bytes": 38026,
+        "visiblePixels": 13048,
+        "transparentPixels": 8668,
+        "bounds": [
+          0,
+          0,
+          89,
+          244
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref03-crimson-horned-mask/shin-front.png",
+        "width": 87,
+        "height": 244,
+        "sha256": "3bb1f6482102e8336a31bd26e2172b17ab9dc98365e5ede62dec88338f9060ff",
+        "bytes": 38139,
+        "visiblePixels": 13056,
+        "transparentPixels": 8172,
+        "bounds": [
+          0,
+          0,
+          87,
+          244
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref03-crimson-horned-mask/foot-back.png",
+        "width": 99,
+        "height": 78,
+        "sha256": "369aa6af90e2b5aa1fba44b611ee2bece92fe306b6a612ef700cb8efe61cc17c",
+        "bytes": 14583,
+        "visiblePixels": 4715,
+        "transparentPixels": 3007,
+        "bounds": [
+          0,
+          0,
+          99,
+          78
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref03-crimson-horned-mask/foot-front.png",
+        "width": 100,
+        "height": 77,
+        "sha256": "c1f3690e076bee5d72cd5f0c82f946b389e2d4c30c222873c45fb321b0714aa8",
+        "bytes": 14726,
+        "visiblePixels": 4651,
+        "transparentPixels": 3049,
+        "bounds": [
+          0,
+          0,
+          100,
+          77
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref03-crimson-horned-mask/mask.png",
+        "width": 147,
+        "height": 197,
+        "sha256": "31ee86363bbc7d131aff182f765772b7d71a7e4245b50450498e81b9c6371278",
+        "bytes": 52377,
+        "visiblePixels": 18558,
+        "transparentPixels": 10401,
+        "bounds": [
+          0,
+          0,
+          147,
+          197
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref03-crimson-horned-mask/dreads.png",
+        "width": 177,
+        "height": 202,
+        "sha256": "8456b45f3d090f9004210855905c2af38ab15e6cd1473601db0157c618642724",
+        "bytes": 64468,
+        "visiblePixels": 25478,
+        "transparentPixels": 10276,
+        "bounds": [
+          0,
+          0,
+          177,
+          202
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref03-crimson-horned-mask/shoulder-back.png",
+        "width": 114,
+        "height": 102,
+        "sha256": "1cc9e4f6e07d59f4e3a62e78059fe84c6e70ccce720a8ca9e4c2a3d6738ba449",
+        "bytes": 21811,
+        "visiblePixels": 7348,
+        "transparentPixels": 4280,
+        "bounds": [
+          0,
+          0,
+          114,
+          102
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref03-crimson-horned-mask/chest.png",
+        "width": 159,
+        "height": 198,
+        "sha256": "ee444d078740c8df8a948528c964476793d5e418bc9210023e91614a61daa90d",
+        "bytes": 78488,
+        "visiblePixels": 26799,
+        "transparentPixels": 4683,
+        "bounds": [
+          0,
+          0,
+          159,
+          198
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref03-crimson-horned-mask/shoulder-front.png",
+        "width": 146,
+        "height": 124,
+        "sha256": "5210c3c2b7e2426c1951a741de8d2a83462ce72617235b90930acad3dfd5cfe2",
+        "bytes": 34387,
+        "visiblePixels": 12022,
+        "transparentPixels": 6082,
+        "bounds": [
+          0,
+          0,
+          146,
+          124
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref03-crimson-horned-mask/gauntlet-back.png",
+        "width": 119,
+        "height": 154,
+        "sha256": "935433f02130cf13a6654dbc6c5722951a99e6a60330ab1d2ac2e958c00aa501",
+        "bytes": 24762,
+        "visiblePixels": 8321,
+        "transparentPixels": 10005,
+        "bounds": [
+          8,
+          10,
+          114,
+          140
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref03-crimson-horned-mask/gauntlet-front.png",
+        "width": 118,
+        "height": 152,
+        "sha256": "f97951685be604e2eebb486c6973ee7dd8bbc1ed0b4d40f918eaf236c08a1334",
+        "bytes": 24142,
+        "visiblePixels": 8063,
+        "transparentPixels": 9873,
+        "bounds": [
+          6,
+          10,
+          114,
+          138
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref03-crimson-horned-mask/belt.png",
+        "width": 202,
+        "height": 255,
+        "sha256": "52f16d763e1af8d4e32b36c14f24b0ee1157e52541e6a35168faf0ab14cf4ccf",
+        "bytes": 68231,
+        "visiblePixels": 25203,
+        "transparentPixels": 26307,
+        "bounds": [
+          0,
+          0,
+          202,
+          255
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref03-crimson-horned-mask/thigh-armor-back.png",
+        "width": 61,
+        "height": 144,
+        "sha256": "c9e375f65481600532ca34235a43d730da1e035ffecb870993c4e8452e161f99",
+        "bytes": 16904,
+        "visiblePixels": 5756,
+        "transparentPixels": 3028,
+        "bounds": [
+          0,
+          0,
+          61,
+          144
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref03-crimson-horned-mask/thigh-armor-front.png",
+        "width": 61,
+        "height": 144,
+        "sha256": "426cf8bc5b6583b0b5a6267f29fd782bc5e2ed97ee2592b7103ab1849ea03710",
+        "bytes": 17471,
+        "visiblePixels": 5916,
+        "transparentPixels": 2868,
+        "bounds": [
+          0,
+          0,
+          61,
+          144
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref03-crimson-horned-mask/greave-back.png",
+        "width": 95,
+        "height": 157,
+        "sha256": "ca492b7d0f8311b1c5338256e73ed90f8a523895de1298b9cc72b48e3b9c833e",
+        "bytes": 24350,
+        "visiblePixels": 8801,
+        "transparentPixels": 6114,
+        "bounds": [
+          7,
+          3,
+          92,
+          153
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref03-crimson-horned-mask/greave-front.png",
+        "width": 95,
+        "height": 159,
+        "sha256": "b6e02b21fd6b617edecea233b3327a6f88e2479085d677df5743aadd40216100",
+        "bytes": 24718,
+        "visiblePixels": 8982,
+        "transparentPixels": 6123,
+        "bounds": [
+          3,
+          3,
+          87,
+          155
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref03-crimson-horned-mask/foot-armor-back.png",
+        "width": 104,
+        "height": 89,
+        "sha256": "84ba727b9ed486c9f7ab0d793c68806b162aea96c491504945eb4a692ed7a239",
+        "bytes": 16897,
+        "visiblePixels": 5665,
+        "transparentPixels": 3591,
+        "bounds": [
+          0,
+          0,
+          104,
+          89
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref03-crimson-horned-mask/foot-armor-front.png",
+        "width": 107,
+        "height": 88,
+        "sha256": "c1707dfce3578844889662759c391f20f7179ff9af3329a8b01863499657b327",
+        "bytes": 17417,
+        "visiblePixels": 5782,
+        "transparentPixels": 3634,
+        "bounds": [
+          0,
+          0,
+          107,
+          88
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref03-crimson-horned-mask/full.png",
+        "width": 1024,
+        "height": 1536,
+        "sha256": "41474c9a7ddad33301520fb6a3bb34b0957dea31adb8490c78859f032b0e0a22",
+        "bytes": 1226882,
+        "visiblePixels": 523759,
+        "transparentPixels": 1049105,
+        "bounds": [
+          157,
+          69,
+          873,
+          1464
+        ]
+      },
+      {
+        "path": "public/assets/produced-arsenal/user-ref03-crimson-horned-mask-weapon-1.png",
+        "width": 438,
+        "height": 131,
+        "sha256": "cbb62bdda2772c3d65f941c645a737c42a435120b8d9d147654d9fce9a382428",
+        "bytes": 71852,
+        "visiblePixels": 25845,
+        "transparentPixels": 31533,
+        "bounds": [
+          0,
+          0,
+          438,
+          131
+        ]
+      },
+      {
+        "path": "public/assets/produced-arsenal/user-ref03-crimson-horned-mask-weapon-2.png",
+        "width": 220,
+        "height": 129,
+        "sha256": "cd3731bbd69586e20cb620db1e46b1d028002c47d2015953cec26f30fe0d44a6",
+        "bytes": 42319,
+        "visiblePixels": 14803,
+        "transparentPixels": 13577,
+        "bounds": [
+          0,
+          0,
+          220,
+          129
+        ]
+      }
+    ],
+    "artStatus": "generated-unvalidated",
+    "canonicalFidelity": "not-certified-1-to-1"
+  }
+}

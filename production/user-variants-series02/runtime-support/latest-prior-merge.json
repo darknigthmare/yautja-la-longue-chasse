@@ -1,0 +1,1415 @@
+{
+  "ours": "d62ac35e08f5d9ff4a94264c6ad4044e683a5df0",
+  "theirs": "2c54585584c4a1fcf20ea74f4330f3c504234106",
+  "mergeTreeWithConflicts": "68f4c44777519cdc21f0dcb80d34a4643b9701d7",
+  "resolvedTree": "61d33f2031628125514789526c63a3bcc175aed6",
+  "temporaryIndex": "/tmp/yautja-series02-merge-e86hjuo1.index",
+  "method": "git merge-tree then three explicit resolutions; only merge-changed paths materialized; active series02 exports untouched",
+  "conflictsResolved": [
+    "app/game/data/producedArsenal.json",
+    "scripts/qa-user-hunter-variants.mjs",
+    "tests/produced-arsenal-aim.test.mjs"
+  ],
+  "materializedPaths": [
+    {
+      "path": "app/game/HuntCanvas.tsx",
+      "blob": "2f82794bb21b9207558a3096c2d4c4d83a0e5e1f"
+    },
+    {
+      "path": "app/game/HunterRigPreview.tsx",
+      "blob": "0fdf4f5bbbf54abd52727ed0ef9149aaba634b45"
+    },
+    {
+      "path": "app/game/data/userHunterVariants.json",
+      "blob": "9569687891c025500cd43bbf7a4fe86823786ce2"
+    },
+    {
+      "path": "docs/USER_REFERENCE_VARIANTS_20261205.md",
+      "blob": "63ed52ce37bd16065ab5fe48f1d8621441d22e0f"
+    },
+    {
+      "path": "production/user-variants-20261205/compiled/ref11-silver-reference-sheet.json",
+      "blob": "8496355c9090f47bb81ea468591cfdda96dfa01b"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/README.md",
+      "blob": "24200042693ad1a2ec878b03b15d79f0c74693bc"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/arsenal-verification.json",
+      "blob": "22d7c696e67a90dc891b6766360df3a059a5652c"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref01-comic-blue-dreads-idle-right-canvas.png",
+      "blob": "155fdac21c74461966c08a6bd7562e97d2e00368"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref01-comic-blue-dreads-idle-right-dom.png",
+      "blob": "92e6badc402d194011ae2ee26449202288c3e74b"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref02-heavy-twin-cannon-climb-left-canvas.png",
+      "blob": "c812c078f70fd94b9e291ea6eb227b4be92d42a7"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref02-heavy-twin-cannon-climb-left-dom.png",
+      "blob": "5e415a6be869c815fe7cb2ce92ef9c408fa29b75"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref02-heavy-twin-cannon-climb-right-canvas.png",
+      "blob": "c39b67ccea943ca9e3d764cab48d5b79948ff263"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref02-heavy-twin-cannon-climb-right-dom.png",
+      "blob": "1c80ba21d0a6acc6e08f2429c03e06344a8489d0"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref02-heavy-twin-cannon-extract-left-canvas.png",
+      "blob": "32dce3e021cb9c2e03f2779c85f51fe2f3e0c37d"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref02-heavy-twin-cannon-extract-left-dom.png",
+      "blob": "a5b521c759cbedb8a90be2d0ce56c9b4a1ce9dd2"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref02-heavy-twin-cannon-extract-right-canvas.png",
+      "blob": "0a67b30760e8b5c11f26317ab9f8bd22a81c698e"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref02-heavy-twin-cannon-extract-right-dom.png",
+      "blob": "82690d604eaab1e4ed1bcb409fba8d308e3600ea"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref02-heavy-twin-cannon-fall-left-canvas.png",
+      "blob": "5de858114d3abf970ab942e2b097a9adb1c6db7d"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref02-heavy-twin-cannon-fall-left-dom.png",
+      "blob": "9e0fc1031ced8b9ea4310c0d6ceea0a8ce56fbf2"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref02-heavy-twin-cannon-fall-right-canvas.png",
+      "blob": "396420e7bfe459727c07d69a8e93e5bb55f8d79c"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref02-heavy-twin-cannon-fall-right-dom.png",
+      "blob": "00c797fe7899e2c4e2f8765aec1e153da5f5873f"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref02-heavy-twin-cannon-idle-left-canvas.png",
+      "blob": "34346e69aaa924ed7aceb8a4fdc8cb372d7807d3"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref02-heavy-twin-cannon-idle-left-dom.png",
+      "blob": "1b681cf69a80947b1f779ca84a969f0b90889ee3"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref02-heavy-twin-cannon-idle-right-canvas.png",
+      "blob": "cc47698fc9d72c8752c4bd9f74e2bd93f787d449"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref02-heavy-twin-cannon-idle-right-dom.png",
+      "blob": "da8acba36dfe13abd086ce989545207411aed8e1"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref02-heavy-twin-cannon-jump-left-canvas.png",
+      "blob": "6e5f1d2b89007ab2356f4209f227e74a12e44fce"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref02-heavy-twin-cannon-jump-left-dom.png",
+      "blob": "59ca7e68645358aef17f072306d1d6a6aab57b32"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref02-heavy-twin-cannon-jump-right-canvas.png",
+      "blob": "f98fa97d95771045d7e42cd712b48667afebe180"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref02-heavy-twin-cannon-jump-right-dom.png",
+      "blob": "fe407dd32b5ec9eb7a4636587a989987d225e95f"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref02-heavy-twin-cannon-run-left-canvas.png",
+      "blob": "7a2f3e9f7f0bb8c95e165b37d46fc51bbee03b19"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref02-heavy-twin-cannon-run-left-dom.png",
+      "blob": "b72a34649869a81980b5feb7b4b0d0942d6eaa8a"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref02-heavy-twin-cannon-run-right-canvas.png",
+      "blob": "3ee278f91864ceb77c511e72dcfc5e17867e6e08"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref02-heavy-twin-cannon-run-right-dom.png",
+      "blob": "2e2e624bf2f8076635f8020bc4804d8cea2796f8"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref03-crimson-horned-mask-idle-right-canvas.png",
+      "blob": "3dd522c043418377d80354413e2a1d09109b78e5"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref03-crimson-horned-mask-idle-right-dom.png",
+      "blob": "8aec3ad23931801991545ca0b663a3461c2f1f78"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref04-grayscale-heavy-idle-right-canvas.png",
+      "blob": "a40a6f8f2343e96819b9e743e4dc353e93431280"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref04-grayscale-heavy-idle-right-dom.png",
+      "blob": "72014c13aa8e6a4b6df30ca741dfb57be38223dc"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref05-gold-mask-jungle-idle-right-canvas.png",
+      "blob": "2ba3061e7079597f1178aea7286cbd8246e6cd6d"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref05-gold-mask-jungle-idle-right-dom.png",
+      "blob": "94ed70a05b9fc11b64f801ade0d6d4465d89429d"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref06-dual-red-discs-idle-right-canvas.png",
+      "blob": "afcf4141020a214d80bb0dc081426c1d314bdf6f"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref06-dual-red-discs-idle-right-dom.png",
+      "blob": "68e295020a6aa2f090123c92200997d3652ba2fb"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref06-polearm-partner-idle-right-canvas.png",
+      "blob": "e4c3be77d04c55ddb43cd3511a14d4696e401147"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref06-polearm-partner-idle-right-dom.png",
+      "blob": "7cc863f8235ecad6046c703092b864173fe1d1b5"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref07-blue-dreads-polearm-asset-fallback.png",
+      "blob": "12da35c16ad712db67059e256b1ec7ccc5959eef"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref07-blue-dreads-polearm-asset-recovered-canvas.png",
+      "blob": "2bd1623c8ab95354678edc899b28f18d848afa70"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref07-blue-dreads-polearm-asset-recovered-dom.png",
+      "blob": "2c2aa066f73057d55da152e439909a02e1b6b7c2"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref07-blue-dreads-polearm-asset-recovered-framed-rig.png",
+      "blob": "e116fd64d00310484fe05f8ebb761b21670594ae"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref07-blue-dreads-polearm-asset-recovered-homeworld.png",
+      "blob": "8c2b4e0de6765cff25fedd966d2fcec725ec5b09"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref07-blue-dreads-polearm-asset-recovered-variant-editor.png",
+      "blob": "7ebc4da8936a706ce55e7c403fd79c2b9415e9e3"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref07-blue-dreads-polearm-climb-left-canvas.png",
+      "blob": "7322564ddd710f2da12774627c7f64c5ee407e04"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref07-blue-dreads-polearm-climb-left-dom.png",
+      "blob": "08978be2438e9da6ba8201e1ed223a30c30f572c"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref07-blue-dreads-polearm-climb-right-canvas.png",
+      "blob": "0c340806f32c1c4142e34bd29c44965ada3a304d"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref07-blue-dreads-polearm-climb-right-dom.png",
+      "blob": "2687271dd0cf03c5ef6de7d5f7d01a51df4fe6bc"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref07-blue-dreads-polearm-complete.png",
+      "blob": "073f48ef992fcdd5c805a1752ea4b6860a325b6a"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref07-blue-dreads-polearm-equipped-canvas.png",
+      "blob": "2bd1623c8ab95354678edc899b28f18d848afa70"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref07-blue-dreads-polearm-equipped-dom.png",
+      "blob": "50b62bea5d2362f692fbe0ef604571357e9721d9"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref07-blue-dreads-polearm-extract-left-canvas.png",
+      "blob": "fa2108937cedb08a21ef48f3bd1d2271afd6738b"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref07-blue-dreads-polearm-extract-left-dom.png",
+      "blob": "6bbc768016639d38ffc527bd9b173648d8cc2601"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref07-blue-dreads-polearm-extract-right-canvas.png",
+      "blob": "794a12e3578660b8443e95f9bcabfec1ca833540"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref07-blue-dreads-polearm-extract-right-dom.png",
+      "blob": "8fa0b498de379259dbf4d981ec84a1d92e49ce3e"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref07-blue-dreads-polearm-fall-left-canvas.png",
+      "blob": "5c63961babb9d2549dba20694c85fe0dff3d562b"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref07-blue-dreads-polearm-fall-left-dom.png",
+      "blob": "1ab36d5de2d981da4f091c22c3aec9936d2f98d6"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref07-blue-dreads-polearm-fall-right-canvas.png",
+      "blob": "22f95e94d81aed83a091f1a39f3f76259cdad7ee"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref07-blue-dreads-polearm-fall-right-dom.png",
+      "blob": "dd881b1fda7e546378107d65dcedf92d7f1fe748"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref07-blue-dreads-polearm-homeworld.png",
+      "blob": "1190d759f31e5ce109c3e1953bfe2e204e518dad"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref07-blue-dreads-polearm-idle-left-canvas.png",
+      "blob": "bc300775dc48cd6dfd0b669998fedc12347936ba"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref07-blue-dreads-polearm-idle-left-dom.png",
+      "blob": "9658c5be69b53abd7894a369141c9f756b6943ca"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref07-blue-dreads-polearm-idle-right-canvas.png",
+      "blob": "2bd1623c8ab95354678edc899b28f18d848afa70"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref07-blue-dreads-polearm-idle-right-dom.png",
+      "blob": "e116fd64d00310484fe05f8ebb761b21670594ae"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref07-blue-dreads-polearm-jump-left-canvas.png",
+      "blob": "ed9d42e5d26d6cbacb76ceee9a3cc59eac41ba24"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref07-blue-dreads-polearm-jump-left-dom.png",
+      "blob": "3092be654510b0475df35c44732e605cd786b181"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref07-blue-dreads-polearm-jump-right-canvas.png",
+      "blob": "eb02b26543e2e0bc80f4ed5f8c0bb412ad0a7886"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref07-blue-dreads-polearm-jump-right-dom.png",
+      "blob": "d194f47dd1cf2f1696488f03f12e8c9c81973e11"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref07-blue-dreads-polearm-mixed-chest-canvas.png",
+      "blob": "3514a0ccfa49b5a02af99f1d8c3b1570c8bbc903"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref07-blue-dreads-polearm-mixed-chest-dom.png",
+      "blob": "93efd90e37070a3484bad1915ea638c4f743e096"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref07-blue-dreads-polearm-run-left-canvas.png",
+      "blob": "01462692b85f2407cdc2c81876c5cb5e6e5b8574"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref07-blue-dreads-polearm-run-left-dom.png",
+      "blob": "1187b3922ccc134c7d92089b87ad90fe866f32c0"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref07-blue-dreads-polearm-run-right-canvas.png",
+      "blob": "631ffe885ce9681af4358cdfd5a304ee75cb4d04"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref07-blue-dreads-polearm-run-right-dom.png",
+      "blob": "6d23133a8a402eb46aa9df35e668859b4530b16c"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref07-blue-dreads-polearm-unmasked-canvas.png",
+      "blob": "5cd577d6d859fd5b26e4346077407df636f0e382"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref07-blue-dreads-polearm-unmasked-dom.png",
+      "blob": "0155455022b0b5ee67bf2c449c969eb7a3c3eca5"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref08-silver-bone-trophies-idle-right-canvas.png",
+      "blob": "4d7d8db8a0955efaa77ece270d1918334592a88b"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref08-silver-bone-trophies-idle-right-dom.png",
+      "blob": "a78ad0fb07bd74235345aa9ae3209aa42ee3154d"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref09-black-harness-hunter-climb-left-canvas.png",
+      "blob": "d24515788f2e90c8760e9402d0cba4e4b1c7d62a"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref09-black-harness-hunter-climb-left-dom.png",
+      "blob": "e74202407f67e18ff55f74221e7bcffb2beac022"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref09-black-harness-hunter-climb-right-canvas.png",
+      "blob": "0368248c1e1d06ebae4df90867d1292ec095c29f"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref09-black-harness-hunter-climb-right-dom.png",
+      "blob": "5365167b42fc0e1364accb5d6069dfebd41bb7a6"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref09-black-harness-hunter-extract-left-canvas.png",
+      "blob": "af8578fd10bc10c3d9362e1474f7dc5f5f284694"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref09-black-harness-hunter-extract-left-dom.png",
+      "blob": "f4d5a77d9d55bbe46d01ac060acf5f60ee406385"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref09-black-harness-hunter-extract-right-canvas.png",
+      "blob": "9a92d8909eeda89b40f0285247e2a2d20b0f425a"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref09-black-harness-hunter-extract-right-dom.png",
+      "blob": "f4006762fa6ca4da033c537bf0e30ceebbbe345c"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref09-black-harness-hunter-fall-left-canvas.png",
+      "blob": "d77c5c3e3f9653a4f13b974a06f2786b2d3da28c"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref09-black-harness-hunter-fall-left-dom.png",
+      "blob": "809cbcfe4fbe852cc7c487ff7f5600d70526ccf1"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref09-black-harness-hunter-fall-right-canvas.png",
+      "blob": "1307a065c2dc387d60d7337296745560d30562f6"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref09-black-harness-hunter-fall-right-dom.png",
+      "blob": "d9d7d60300526cc60bddf01e021ec0bf40a5232f"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref09-black-harness-hunter-idle-left-canvas.png",
+      "blob": "96ba0e83c8e97e838d94dc623e1d1e02359a2732"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref09-black-harness-hunter-idle-left-dom.png",
+      "blob": "68b0e84fb8f051bcc1cf0fa486acd165c32df4ea"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref09-black-harness-hunter-idle-right-canvas.png",
+      "blob": "8d7407fd3df1a69fbe4a81ccbe679586695d00b7"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref09-black-harness-hunter-idle-right-dom.png",
+      "blob": "98d5d02755eef0b2e43f4bf5e7342eca7e741e43"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref09-black-harness-hunter-jump-left-canvas.png",
+      "blob": "9878945f40f4d6eadc4a84841a7b91aff12039a6"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref09-black-harness-hunter-jump-left-dom.png",
+      "blob": "a6a522c19d0ea263c0af35281254876a5379f8df"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref09-black-harness-hunter-jump-right-canvas.png",
+      "blob": "f2716051194da9ef1cc454b8f00378cbe7c64bb0"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref09-black-harness-hunter-jump-right-dom.png",
+      "blob": "c2ae0299a3ff7ee93030976d98523f2ff43857fc"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref09-black-harness-hunter-run-left-canvas.png",
+      "blob": "34959f1568cbd5a880900355dd85d3c24e2a9269"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref09-black-harness-hunter-run-left-dom.png",
+      "blob": "edbe74958eb9872a8284f36e2566777df0f5d002"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref09-black-harness-hunter-run-right-canvas.png",
+      "blob": "ab887b3c8f0967882a99bb0178561480f8394ef7"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref09-black-harness-hunter-run-right-dom.png",
+      "blob": "bfe2a58e5cf7b87e9368505961eea9e20d043724"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref10-heavy-cannon-statue-climb-left-canvas.png",
+      "blob": "6dba59876fca08cb0a5269ceeb2b7a1bcdce85f0"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref10-heavy-cannon-statue-climb-left-dom.png",
+      "blob": "7eabf1e598511f3ce408ea7b9d7c7b5ec5c7fba5"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref10-heavy-cannon-statue-climb-right-canvas.png",
+      "blob": "6ef87ab8665f2145d8f7ac26f3a6f76f0729ae07"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref10-heavy-cannon-statue-climb-right-dom.png",
+      "blob": "9c7c3f7dc06fbca29b7d3adacc2917d1540dcc48"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref10-heavy-cannon-statue-extract-left-canvas.png",
+      "blob": "df2440def0e0b737afed8984126bbafb63d798ea"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref10-heavy-cannon-statue-extract-left-dom.png",
+      "blob": "33a8ddc8eda8cabef8044e19f5e870a1e4484114"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref10-heavy-cannon-statue-extract-right-canvas.png",
+      "blob": "8c94aa8de63397e2f3510896f2ef6987161fbb5f"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref10-heavy-cannon-statue-extract-right-dom.png",
+      "blob": "0771f6b06593673b3719b1c9d04bd29ff0e96ca1"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref10-heavy-cannon-statue-fall-left-canvas.png",
+      "blob": "f71c53627c36ee8e5b6002234f8948146d65a6e4"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref10-heavy-cannon-statue-fall-left-dom.png",
+      "blob": "212b1cd419cc0acda1b467967138d9271f858d23"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref10-heavy-cannon-statue-fall-right-canvas.png",
+      "blob": "81a1dbf4114a32e71f235896976e5aa23fc03d8c"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref10-heavy-cannon-statue-fall-right-dom.png",
+      "blob": "24d569f1a820833accac55a26916b560ce6c00dd"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref10-heavy-cannon-statue-idle-left-canvas.png",
+      "blob": "1d5c7947175b98892000b8e1bede4a158113b5cf"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref10-heavy-cannon-statue-idle-left-dom.png",
+      "blob": "e0c682c88f8dece140a7e0a623f25944d2bbadf0"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref10-heavy-cannon-statue-idle-right-canvas.png",
+      "blob": "d1dcdf9164493a764be14f8225422ef9bf1cfa9d"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref10-heavy-cannon-statue-idle-right-dom.png",
+      "blob": "e4200edcd2e12b4fa486896ae063dfaa34ef75c5"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref10-heavy-cannon-statue-jump-left-canvas.png",
+      "blob": "888e42afec6ba3164f5c16ba315cb753cd847169"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref10-heavy-cannon-statue-jump-left-dom.png",
+      "blob": "a3af4912f8f269889e1f4e7a24fd6a8f900a9c23"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref10-heavy-cannon-statue-jump-right-canvas.png",
+      "blob": "c04a6c9cee5a0361627f8c9d489140d30cb9dc13"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref10-heavy-cannon-statue-jump-right-dom.png",
+      "blob": "2dbaa02f46237f6044677ea4dc1f84a2068ffaf0"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref10-heavy-cannon-statue-run-left-canvas.png",
+      "blob": "09b284427632b8552c5c0637aade7d56ff892a4f"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref10-heavy-cannon-statue-run-left-dom.png",
+      "blob": "ff0985849ee1c46f3c6ece1745b497c9f2b069e4"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref10-heavy-cannon-statue-run-right-canvas.png",
+      "blob": "07bd1e58ee5a8c680e853e4ed15d4d7a0527a665"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref10-heavy-cannon-statue-run-right-dom.png",
+      "blob": "f4d07e32f8f7055c76d96d542d10ecc226b7f65a"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref11-silver-reference-sheet-climb-left-canvas.png",
+      "blob": "4de20f820c5f081cb0f385b27576024e6263c723"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref11-silver-reference-sheet-climb-left-dom.png",
+      "blob": "8de6f425db17517e78282d215cbb403dda09ee55"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref11-silver-reference-sheet-climb-right-canvas.png",
+      "blob": "17bc4c5c052b8ba96e6eea3141c07ae4e45d8515"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref11-silver-reference-sheet-climb-right-dom.png",
+      "blob": "ed207be8579785372758e1254abdbbb7cd801644"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref11-silver-reference-sheet-extract-left-canvas.png",
+      "blob": "63c554e6f2c81800b8bc6b11df4c45376c0b8c37"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref11-silver-reference-sheet-extract-left-dom.png",
+      "blob": "f5208e58ec6dbaa6ac8093a97f8c6e0d13cf10ff"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref11-silver-reference-sheet-extract-right-canvas.png",
+      "blob": "0dd4843e22dcd6a6a4523e961e68eb55e9c6bb70"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref11-silver-reference-sheet-extract-right-dom.png",
+      "blob": "25ea40afe3b47ec7ac211d22699f81ffdb1dc864"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref11-silver-reference-sheet-fall-left-canvas.png",
+      "blob": "611d9a47428bafbf60e0532f91a3f4585aa316ad"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref11-silver-reference-sheet-fall-left-dom.png",
+      "blob": "7510f3c7bf8c9da917e2311bf748e660bd4100d2"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref11-silver-reference-sheet-fall-right-canvas.png",
+      "blob": "8989d2c5e8e40ecae6750f66665cf48c726d464a"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref11-silver-reference-sheet-fall-right-dom.png",
+      "blob": "64d16f9f144cc2689186edbba326d6b1b50e07f9"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref11-silver-reference-sheet-foot-plates-restored-canvas.png",
+      "blob": "904eb26c609a909500d0da96e7b099fc6f6dedf1"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref11-silver-reference-sheet-foot-plates-restored-dom.png",
+      "blob": "3e8d97d983b6340a7a953909c97fbe59f5d9839a"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref11-silver-reference-sheet-idle-left-canvas.png",
+      "blob": "f6e8a4da1649f49a37c87ff28f670bfe5006f9ff"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref11-silver-reference-sheet-idle-left-dom.png",
+      "blob": "499278877718bf7ae79540c27e6ae5a9e55a21c2"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref11-silver-reference-sheet-idle-right-canvas.png",
+      "blob": "58324fad8656e6e577e28d3c536ddd384048555c"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref11-silver-reference-sheet-idle-right-dom.png",
+      "blob": "3e8d97d983b6340a7a953909c97fbe59f5d9839a"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref11-silver-reference-sheet-jump-left-canvas.png",
+      "blob": "afbe110a871dc4b9b3186308f932cc8960fd18d7"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref11-silver-reference-sheet-jump-left-dom.png",
+      "blob": "7563c761b7f6b1c9a066555c7a4ed051f0598465"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref11-silver-reference-sheet-jump-right-canvas.png",
+      "blob": "cf238ce43f3debe7a7f4ff030af57521c4beff7b"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref11-silver-reference-sheet-jump-right-dom.png",
+      "blob": "06c1b39d01837f7762a558de1b7e5b3fc6cff83a"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref11-silver-reference-sheet-run-left-canvas.png",
+      "blob": "0f2a7a241e9a639da6c5cf51ab8aaca28751697c"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref11-silver-reference-sheet-run-left-dom.png",
+      "blob": "c634af0024bbb5b5809977f00283d68f280877ab"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref11-silver-reference-sheet-run-right-canvas.png",
+      "blob": "65e62bff5e8ed5035a8e9fff3feff34f8e9d825c"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref11-silver-reference-sheet-run-right-dom.png",
+      "blob": "00ee9bf48e975ceb82c9173c9f8d6836a0a09923"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref11-silver-reference-sheet-without-foot-armor-back-canvas.png",
+      "blob": "1d14e506a3ea0b11a721edda6cb5c03296e59514"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref11-silver-reference-sheet-without-foot-armor-back-dom.png",
+      "blob": "e4404e1d946c63f312f4f62fab1de7882983eb7e"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref11-silver-reference-sheet-without-foot-armor-front-canvas.png",
+      "blob": "4ea81500bea0215b212895244ecd8651d1746d77"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref11-silver-reference-sheet-without-foot-armor-front-dom.png",
+      "blob": "05c8d4a4351cca6e196620316ae25c8c6c868320"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref12-crowned-cyber-hunter-climb-left-canvas.png",
+      "blob": "54044363e19c3fda4e9100c432bee40412de3f0a"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref12-crowned-cyber-hunter-climb-left-dom.png",
+      "blob": "fb1147010f511970c393f5f246749acdf56f3bd5"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref12-crowned-cyber-hunter-climb-right-canvas.png",
+      "blob": "fb522f0bbb68849e2fc8092d0047cd6c712bc1db"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref12-crowned-cyber-hunter-climb-right-dom.png",
+      "blob": "828e02286e3ccd7681497adae8effd2b944e2b9a"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref12-crowned-cyber-hunter-extract-left-canvas.png",
+      "blob": "495f641eb491e40c112794072bd4f671ec07de5a"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref12-crowned-cyber-hunter-extract-left-dom.png",
+      "blob": "1981c5b30d1e54ecd0273dedbb0b5c6a370c0d8b"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref12-crowned-cyber-hunter-extract-right-canvas.png",
+      "blob": "b119972488dd91910df07524f8269ccd44d82feb"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref12-crowned-cyber-hunter-extract-right-dom.png",
+      "blob": "d228b022f25f9f9a728c9224795b5076a47d7d56"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref12-crowned-cyber-hunter-fall-left-canvas.png",
+      "blob": "119b1ced72e025997c02a9a0945446f501d5f054"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref12-crowned-cyber-hunter-fall-left-dom.png",
+      "blob": "12de8ca72559a41421555ee51a296ad9f7773476"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref12-crowned-cyber-hunter-fall-right-canvas.png",
+      "blob": "821aea91293747da34684cac6b5b0f89dc451dd0"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref12-crowned-cyber-hunter-fall-right-dom.png",
+      "blob": "a6099f4348ddaa3a7fae13f4b56d7aac1fb11121"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref12-crowned-cyber-hunter-idle-left-canvas.png",
+      "blob": "05a7612309d24d6cd2ab8d1d427e126e1419e13f"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref12-crowned-cyber-hunter-idle-left-dom.png",
+      "blob": "98a40d164a0f2a1fc201d14682c1ca990d8b0be6"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref12-crowned-cyber-hunter-idle-right-canvas.png",
+      "blob": "f15540c0d7dda33b8f8f44cacfc4dfb35a96c342"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref12-crowned-cyber-hunter-idle-right-dom.png",
+      "blob": "93f180f2bc578776c7e7259495ffe585d8208910"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref12-crowned-cyber-hunter-jump-left-canvas.png",
+      "blob": "fca435ce71b84663886fe97aa79e392e471566ce"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref12-crowned-cyber-hunter-jump-left-dom.png",
+      "blob": "0c613af80d1b3183782782a8588210b3e039b5c2"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref12-crowned-cyber-hunter-jump-right-canvas.png",
+      "blob": "d48b9f36ea858b11a86daf78f0f76d5ed5f1ee96"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref12-crowned-cyber-hunter-jump-right-dom.png",
+      "blob": "0790b0e7166f06791e9380dd7733b94d00abdb33"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref12-crowned-cyber-hunter-run-left-canvas.png",
+      "blob": "f88da543426f6cb73ef1d7b725a86690e914314a"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref12-crowned-cyber-hunter-run-left-dom.png",
+      "blob": "67249f4fb42afc9a5e9f762f7dd6bade5ff89880"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref12-crowned-cyber-hunter-run-right-canvas.png",
+      "blob": "8b349d393d9a64c7723a3fd295d774c35bc87a41"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref12-crowned-cyber-hunter-run-right-dom.png",
+      "blob": "eba2d499eddc6bd75ff6c2b45a1ffeedaaef90ac"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref13-silhouette-a-idle-right-canvas.png",
+      "blob": "c133064b86d2a1a995f3f121e37d92173fdd195d"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref13-silhouette-a-idle-right-dom.png",
+      "blob": "faee131a60586d945dc0eaf7bacfe1be9c99798f"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref13-silhouette-b-idle-right-canvas.png",
+      "blob": "125f63ebd54aa390e79f0f3e1dc45ec0b4bdab24"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref13-silhouette-b-idle-right-dom.png",
+      "blob": "3c935a197c9268dca4e5ce633240fc1e5ec970cd"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref13-silhouette-c-idle-right-canvas.png",
+      "blob": "1dc5f26c044d973197a92c3f015bd18de98d29ad"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref13-silhouette-c-idle-right-dom.png",
+      "blob": "ec88df8dffe6f778c8adebd302c34f045fba3917"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref13-silhouette-d-idle-right-canvas.png",
+      "blob": "0e15af1e992bfea7d3053728f1fab5be4950eca6"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref13-silhouette-d-idle-right-dom.png",
+      "blob": "4aa4b6da98387fcc5d9a6f7aab3355afeedd3693"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref13-silhouette-e-idle-right-canvas.png",
+      "blob": "7cfffa4e38a68b963b13c44c2f8811d0f8d34fe2"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref13-silhouette-e-idle-right-dom.png",
+      "blob": "c158a8d34033c982ddb3a1065d301bb97a280b24"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref13-silhouette-f-idle-right-canvas.png",
+      "blob": "92ef4c95145235e68c56bd066d6bbd9c8d7c1dae"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref13-silhouette-f-idle-right-dom.png",
+      "blob": "55d076a75fe16af140bf1f1180ea66cf6678e7ec"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref14-blue-black-ornate-idle-right-canvas.png",
+      "blob": "6da656228a86493a67b1467b682ea18d78c59eaa"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref14-blue-black-ornate-idle-right-dom.png",
+      "blob": "4f702215b1000fa83d7ce5b4c42efaa0b0f2a7b5"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref15-dark-maroon-blade-idle-right-canvas.png",
+      "blob": "aca595483fe80bccb298d8c01aebfe28edabc6d3"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref15-dark-maroon-blade-idle-right-dom.png",
+      "blob": "f6eaae954323267129ac78c21057cddc3216cede"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref16-phantom-idle-right-canvas.png",
+      "blob": "ab4172c434332f92131b637d049a830adecc1d73"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref16-phantom-idle-right-dom.png",
+      "blob": "b392cf590f2834fafb6e8c828ea940a4946573c2"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref17-axe-cannon-statue-idle-right-canvas.png",
+      "blob": "e05c43c07798d71cbb13faf479aafe821ed8a071"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref17-axe-cannon-statue-idle-right-dom.png",
+      "blob": "fbd21ebfc47e02d227bd6f02ee263047d1006d32"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref18-gold-blue-skull-belt-idle-right-canvas.png",
+      "blob": "67c7e5a5d0a07148a6a00481cf5d32786b535b12"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref18-gold-blue-skull-belt-idle-right-dom.png",
+      "blob": "1966cc9bf51d3278ad1d6c2900c9ae8c1df4111b"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref19-ancient-climb-left-canvas.png",
+      "blob": "efe5db6e1927bdf436c06b7a21c700808549af05"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref19-ancient-climb-left-dom.png",
+      "blob": "b242ee0e3ce57dddab470797f6eea2a039c39552"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref19-ancient-climb-right-canvas.png",
+      "blob": "c8631d3e46ac4ad48eb62e1fea36679de28b540c"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref19-ancient-climb-right-dom.png",
+      "blob": "ccfb1c31137168412430787b8194edb6746fc451"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref19-ancient-extract-left-canvas.png",
+      "blob": "45ea54563692df03baeedb82f05e1aca8a76688f"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref19-ancient-extract-left-dom.png",
+      "blob": "e5ad5c07a63405e0a575e09818956f72a4c220dc"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref19-ancient-extract-right-canvas.png",
+      "blob": "1aa78ec25c4cf54328de0a152041a41aa79f7ac8"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref19-ancient-extract-right-dom.png",
+      "blob": "5192e52e17ef26a9c735b4859572414f7cb11a82"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref19-ancient-fall-left-canvas.png",
+      "blob": "a7d4980b28a85137b2dd0c17d8234602dfc9c168"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref19-ancient-fall-left-dom.png",
+      "blob": "7d30661c0c9f823b3d33be34ef2c803d008c57b4"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref19-ancient-fall-right-canvas.png",
+      "blob": "f7c05e6799391baeb3f8081860f831ba00c1c50c"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref19-ancient-fall-right-dom.png",
+      "blob": "19e9f8bb3fac7938a872eef2f4053aaa409f3544"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref19-ancient-idle-left-canvas.png",
+      "blob": "f8c52550900cff2cd96ca3977e501fb50ce732e4"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref19-ancient-idle-left-dom.png",
+      "blob": "c2aa63355afbd13778459a38fddcd9ecf3c44914"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref19-ancient-idle-right-canvas.png",
+      "blob": "50bdbe873909265198c9c29a4beecf94fba6d766"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref19-ancient-idle-right-dom.png",
+      "blob": "376c6627d9103f7120805ad58a563d77f0e05aa2"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref19-ancient-jump-left-canvas.png",
+      "blob": "7e3cd78ff03ec71a7e5bb0a57336e217a01a1304"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref19-ancient-jump-left-dom.png",
+      "blob": "ec0ad1d95de78ac69c6ba327e2950da157292b82"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref19-ancient-jump-right-canvas.png",
+      "blob": "2c17bdc526955676d6f549f505001305f306952b"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref19-ancient-jump-right-dom.png",
+      "blob": "64a5a9bcac6b0f0b05d21e40267964459aed88bf"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref19-ancient-run-left-canvas.png",
+      "blob": "c7d6535ca66bd5e15aadf9413645854a7c8ea1d5"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref19-ancient-run-left-dom.png",
+      "blob": "8bfb8cd29868811521ee7446c404bde045d366bd"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref19-ancient-run-right-canvas.png",
+      "blob": "6d77653cb11aae5cd5d2f8ae37168a9d873b3aa5"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref19-ancient-run-right-dom.png",
+      "blob": "b39f6ebf15a53a6841fe97e5e6cfd7f73a77fc6d"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref19-blooded-idle-right-canvas.png",
+      "blob": "41c2e1d0c01cd122a2183583ed60b491a9efdd14"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref19-blooded-idle-right-dom.png",
+      "blob": "b12428f04023883314e54b9c41fc7e0971347ee7"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref19-clan-leader-climb-left-canvas.png",
+      "blob": "9f6abbeda4952a9ca5928ca1cbc549afea1f55ce"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref19-clan-leader-climb-left-dom.png",
+      "blob": "e469f78b2e76564b2b428b679170052b794f9d4b"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref19-clan-leader-climb-right-canvas.png",
+      "blob": "23f1c9c991a6e97eac293c1a881c94cc8ef0e46b"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref19-clan-leader-climb-right-dom.png",
+      "blob": "f3c8c11c8edc9918b0efda2343b3c1ab3639b42f"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref19-clan-leader-extract-left-canvas.png",
+      "blob": "6604f6fe8efb29a1ba8ab8af7b8328b8af81a22d"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref19-clan-leader-extract-left-dom.png",
+      "blob": "209135e112b53a7f8207930792509459150d8d14"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref19-clan-leader-extract-right-canvas.png",
+      "blob": "38e917512477cef55bf49aa98096042fb25d79cb"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref19-clan-leader-extract-right-dom.png",
+      "blob": "75ddd65bba29adce22fc00e2fa6776eafdb5fc6e"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref19-clan-leader-fall-left-canvas.png",
+      "blob": "67f00773a04e7139256e2e048332b3f27caced5c"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref19-clan-leader-fall-left-dom.png",
+      "blob": "b456f6152ed3b472c29c03a1646312d2e4bbd171"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref19-clan-leader-fall-right-canvas.png",
+      "blob": "fc7f5c34184f22e04eca6d3ba166a570cadf3d0e"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref19-clan-leader-fall-right-dom.png",
+      "blob": "1f7efcb2527c0faeb4640a318e5fe5fd80714cad"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref19-clan-leader-idle-left-canvas.png",
+      "blob": "98e307cf34e36a1217dd0d1ca09bdb96b943398c"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref19-clan-leader-idle-left-dom.png",
+      "blob": "4a4c94142bd80d9a7662da5295263562041a2b39"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref19-clan-leader-idle-right-canvas.png",
+      "blob": "7a52cd147c3b1fff46d2d815a45b308db4a70054"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref19-clan-leader-idle-right-dom.png",
+      "blob": "651c60450610f29a775123e021624d05b0b23b7e"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref19-clan-leader-jump-left-canvas.png",
+      "blob": "8e30d9329a9b51435339664a9f3e89d7f4e841e6"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref19-clan-leader-jump-left-dom.png",
+      "blob": "dffd27ea04b0589e0f8fa0c385782cbcd45dfd5a"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref19-clan-leader-jump-right-canvas.png",
+      "blob": "9ea71c8049071ac7ca33d636fdcbf2feb5fb8d6c"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref19-clan-leader-jump-right-dom.png",
+      "blob": "61b418c9ef240ee3c25178a4f4e08fad4c3405b6"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref19-clan-leader-run-left-canvas.png",
+      "blob": "c91e31a6e04d10213d69150bd647cc028ef477aa"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref19-clan-leader-run-left-dom.png",
+      "blob": "426cfe48a7c5e02db0b0ffb17392e59ffb485914"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref19-clan-leader-run-right-canvas.png",
+      "blob": "004d99f3ed64cd09b9bfc5e7618f83c9e5f1fc77"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref19-clan-leader-run-right-dom.png",
+      "blob": "900e1c44690804533fbdbf9e214273f5c337a0af"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref19-elite-climb-left-canvas.png",
+      "blob": "1e3fcb7537a57a521d0b19e2cc18e801f19f9332"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref19-elite-climb-left-dom.png",
+      "blob": "c7489f844a4d24ca0e3559ac3b4c22d7037b75a7"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref19-elite-climb-right-canvas.png",
+      "blob": "c009a56a9f1a8316bf5fea8cdcd78e9ddc70c1f3"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref19-elite-climb-right-dom.png",
+      "blob": "787e1dd6198820e84344a3d7d9bd63082b24d763"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref19-elite-extract-left-canvas.png",
+      "blob": "f652ffcf93e54697445fdd069f9822bcc596fbff"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref19-elite-extract-left-dom.png",
+      "blob": "7a7dade00593a5a1d43e54a5b1cca50c41222212"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref19-elite-extract-right-canvas.png",
+      "blob": "4331a8c7a30a3cc7b29798191475f9fdaa812dd9"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref19-elite-extract-right-dom.png",
+      "blob": "25adfb694531568bc62e433629e4661d3571ae2a"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref19-elite-fall-left-canvas.png",
+      "blob": "b0fd5525dee8c6c4cec74d9bbb5ae8ad33724cf2"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref19-elite-fall-left-dom.png",
+      "blob": "74eb64826d22c1958d2e6ae82216725fb0a89386"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref19-elite-fall-right-canvas.png",
+      "blob": "2bae2ad00595ae25d192c46cf50d6744d7daa525"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref19-elite-fall-right-dom.png",
+      "blob": "4f2771e039f664b69d1d3fae3ea42b030906ab5d"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref19-elite-idle-left-canvas.png",
+      "blob": "b2cbc3f1a14f3c2ade5416635dd309ad293eb2e6"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref19-elite-idle-left-dom.png",
+      "blob": "41a3a67764fe534f91f7a2d6754cd1b88e7012bc"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref19-elite-idle-right-canvas.png",
+      "blob": "77ce083fa2b667f532b27c230e2942666909adfb"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref19-elite-idle-right-dom.png",
+      "blob": "efaaf587083a807995816a5f73c74209823cc68c"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref19-elite-jump-left-canvas.png",
+      "blob": "1440f883b5f6ec2a8c0f85e7acce1b10d970dda0"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref19-elite-jump-left-dom.png",
+      "blob": "9058fd3c102894e80cee22a8f391a143a6e73cd1"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref19-elite-jump-right-canvas.png",
+      "blob": "88ea4143ff2b23bea57958215c331c788e8915bf"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref19-elite-jump-right-dom.png",
+      "blob": "b74afe9bacc61538ac021bd314a2662aa4bc6b7c"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref19-elite-run-left-canvas.png",
+      "blob": "b2faeb3e8c68893827a4c07e080bc3b4edc10484"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref19-elite-run-left-dom.png",
+      "blob": "d7355626d5e226df5639799b8d6ff90e317cc34d"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref19-elite-run-right-canvas.png",
+      "blob": "05273c452a2b377444a0531b2482a12568addd43"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref19-elite-run-right-dom.png",
+      "blob": "9b8e8f6ff2ce0ec40cd0a2d90f0262d8fe67f1b3"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref19-unblooded-climb-left-canvas.png",
+      "blob": "7ace4c948ee07e8689788bcc22215982e3ad6f21"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref19-unblooded-climb-left-dom.png",
+      "blob": "8d8d9cd17c8e84a3398f505f1a263abcdbd69d3f"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref19-unblooded-climb-right-canvas.png",
+      "blob": "ef4159a0799b74f0c31f352799b2d9f51476f2d6"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref19-unblooded-climb-right-dom.png",
+      "blob": "e3255fa3102a44f23dc43d7c83f934d98a0acfcc"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref19-unblooded-extract-left-canvas.png",
+      "blob": "15e8012665b171cd780155330fd441af2985f77e"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref19-unblooded-extract-left-dom.png",
+      "blob": "dd5e7d003a5b3da13123ca53eaa853b3499b48ac"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref19-unblooded-extract-right-canvas.png",
+      "blob": "ec9bae5e60ba8a2dc31a5575adb57249f1966bf0"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref19-unblooded-extract-right-dom.png",
+      "blob": "bb2fd6aab7a4b5e8ae25f5ab4d8ab0530fe7aed6"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref19-unblooded-fall-left-canvas.png",
+      "blob": "67ef67e59e5a85f2184b4f00a0967024c934ad26"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref19-unblooded-fall-left-dom.png",
+      "blob": "bad4e47fed44009c3b7cfac96abd112409440d1c"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref19-unblooded-fall-right-canvas.png",
+      "blob": "6e222969609b33cc41c8f3833801cea11b1b949e"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref19-unblooded-fall-right-dom.png",
+      "blob": "a7dc9d62b72b2b26eac38474b85f435cbed54822"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref19-unblooded-idle-left-canvas.png",
+      "blob": "c172b04fdbb21322f2d4720c29571ab51c0400a6"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref19-unblooded-idle-left-dom.png",
+      "blob": "0fa1e2ab43be1081714e67d22cfdb6ee634b865a"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref19-unblooded-idle-right-canvas.png",
+      "blob": "9e276dc11afeac1a33e3b8865ea61aae1587c93c"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref19-unblooded-idle-right-dom.png",
+      "blob": "f2837df117d6ae9729f8cce791dfca9a44a9a10f"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref19-unblooded-jump-left-canvas.png",
+      "blob": "89d8c3585b27665bdf203e163b76d46f5c53a6dd"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref19-unblooded-jump-left-dom.png",
+      "blob": "f47d0fa61196396091461d95e55ee22af53acabc"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref19-unblooded-jump-right-canvas.png",
+      "blob": "a6b4e0aea8cd1eeeb9372f8679fee5fbc1cee4d7"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref19-unblooded-jump-right-dom.png",
+      "blob": "8b32838a2a19a01e9dda142e07d8ec186562ff3b"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref19-unblooded-run-left-canvas.png",
+      "blob": "5d3860a006ff381033d30d540fa15ebd3e11e663"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref19-unblooded-run-left-dom.png",
+      "blob": "f0e56223abda59a90d3df6a1dbf57a633d69ec90"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref19-unblooded-run-right-canvas.png",
+      "blob": "5d943fe84e12bd20e916ad0f6d6df35822b08f24"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/ref19-unblooded-run-right-dom.png",
+      "blob": "7f6bd7a47a93fc79c5b2601cae3fc38dd29eb711"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/verification.json",
+      "blob": "327da973191ba9faba5296bce099025d942ea6da"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/browser/visual-review.json",
+      "blob": "bd6d8c5ab4a7cb2d22f79212cf19ed05a86b6b86"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/code-verification.json",
+      "blob": "bbfeba896366c5f0a099bb02b8eaaaae6188bc48"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/eslint.log",
+      "blob": "2bb55a46e1acc456375c32e20e447cab7c55e3a8"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/generation-review.json",
+      "blob": "0ee5910300d44e54c2f20b8fb5ccd9351443f189"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/parallel-static-attempt/README.md",
+      "blob": "ef619847dd58e57778ad78b459869143bfff9366"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/parallel-static-attempt/eslint.log",
+      "blob": "4363872e2fed5422c0c3965baf8b4f58852240fb"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/preservation.json",
+      "blob": "0be60501a6f7284e2ce63b04eca1a4f1fc4a2d5a"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/publication-recovery.json",
+      "blob": "f6c9b284aaab27822df5f2f98cd21a4e7c31e555"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/pull-request.md",
+      "blob": "4cd6d2c51a973da0e8cdbff81531be9d80349dad"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/runtime-test-files.json",
+      "blob": "78ff1989b4230f579ceb6dfb6d8022f622c33581"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/runtime-tests.log",
+      "blob": "c77c901b0ac7db2739093e09b1bd55468e2faba6"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/runtime-verification.json",
+      "blob": "40f1a451683884541e411d44522cc9f7ff4b3793"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/sparse-static-attempt/README.md",
+      "blob": "d774a94e357b7ecc5f169ddd2bad6065bf7cdcf3"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/sparse-static-attempt/code-verification.json",
+      "blob": "cb74d7bff4eaf828845d57ab802845ea54f8bcd0"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/sparse-static-attempt/eslint.log",
+      "blob": "4363872e2fed5422c0c3965baf8b4f58852240fb"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/sparse-static-attempt/typescript-process.log",
+      "blob": "6752f25c907017bcd48f4b5e5b9a89e0b3d796e1"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/sparse-static-attempt/typescript-sources.json",
+      "blob": "9bcbd98dea3765218546c8c4ce7e928ccb40cc80"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/sparse-static-attempt/typescript.log",
+      "blob": "2ad60e55176eb6fa458623936b78ff1f7693f789"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/targeted-typescript-sources.json",
+      "blob": "51855102c2938ceec1119cbb0936ff697d199ecd"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/targeted-typescript.json",
+      "blob": "ba89bec6f549f84c8c3da2fb5a368626dfff47c5"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/typescript-process.log",
+      "blob": "a16bb0b352c59a973e550a641e4f300ee6f0ff27"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/verification.json",
+      "blob": "2c7d5ada1f3faaf15fe0aa6679173f2540cc35ab"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/verify-code.mjs",
+      "blob": "b17387efd2e0b2a35b2f7751d5d7507f7b21ed45"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/verify-runtime.mjs",
+      "blob": "fa1ab376ea8c6885ee312dd1682e35643622cf9e"
+    },
+    {
+      "path": "production/user-variants-20261205/continuation-lot16/verify-typescript-targeted.mjs",
+      "blob": "b76113ad40ace016a086fbe88435dd16df986694"
+    },
+    {
+      "path": "production/user-variants-20261205/generated/ref11-instep-back-native.png",
+      "blob": "743d8e24914616b63ba75ba028f73e9a96aff09f"
+    },
+    {
+      "path": "production/user-variants-20261205/generated/ref11-instep-front-native.png",
+      "blob": "0d54b6ce6d53c9cab2a59ea6282b9a2acab1ff09"
+    },
+    {
+      "path": "production/user-variants-20261205/layouts/ref11-silver-reference-sheet.json",
+      "blob": "db1de1338a1c57c484e32318518de2ac3500068e"
+    },
+    {
+      "path": "production/user-variants-20261205/verification.json",
+      "blob": "18f9ab53377185e89e2fdbf6907bf50a536ff861"
+    },
+    {
+      "path": "public/assets/user-variants/ref11-silver-reference-sheet/foot-armor-back.png",
+      "blob": "743d8e24914616b63ba75ba028f73e9a96aff09f"
+    },
+    {
+      "path": "public/assets/user-variants/ref11-silver-reference-sheet/foot-armor-front.png",
+      "blob": "0d54b6ce6d53c9cab2a59ea6282b9a2acab1ff09"
+    },
+    {
+      "path": "public/assets/user-variants/ref11-silver-reference-sheet/full.png",
+      "blob": "0c6eb6728e38b127878dad062d256f6c0fbe9c62"
+    },
+    {
+      "path": "scripts/build-user-variants-20261205.py",
+      "blob": "ed6b78f10a3d36422ba64cc05b0f75ce5c3dbda9"
+    },
+    {
+      "path": "scripts/qa-user-hunter-variants.mjs",
+      "blob": "3c3a48ec4d79285449752c8b9d7be65f88b62a24"
+    },
+    {
+      "path": "tests/produced-arsenal.test.mjs",
+      "blob": "cf236167da2198a9c3dc04ad3ba42da8d088bfa6"
+    },
+    {
+      "path": "tests/user-hunter-mask-runtime.test.mjs",
+      "blob": "c94a9a41e2815bbf93bb3ecc9a0cff0965036471"
+    }
+  ],
+  "unrelatedDirtyPathsNotWritten": [
+    "production/user-variants-series02/compiled/series02-biomech-rider.json",
+    "production/user-variants-series02/compiled/series02-bronze-archer.json",
+    "production/user-variants-series02/compiled/series02-crescent-axe.json",
+    "production/user-variants-series02/compiled/series02-engraved-spikes.json",
+    "production/user-variants-series02/compiled/series02-prey-cloaked.json",
+    "production/user-variants-series02/compiled/series02-rhino-rider.json",
+    "production/user-variants-series02/layouts/build-four-layouts.py",
+    "production/user-variants-series02/layouts/series02-biomech-rider.json",
+    "production/user-variants-series02/layouts/series02-bronze-archer.json",
+    "production/user-variants-series02/layouts/series02-crescent-axe.json",
+    "production/user-variants-series02/layouts/series02-engraved-spikes.json",
+    "production/user-variants-series02/layouts/series02-prey-cloaked.json",
+    "production/user-variants-series02/layouts/series02-rhino-rider.json",
+    "public/assets/user-variants/series02-biomech-rider/full.png",
+    "public/assets/user-variants/series02-bronze-archer/full.png",
+    "public/assets/user-variants/series02-bronze-archer/gauntlet-back.png",
+    "public/assets/user-variants/series02-bronze-archer/gauntlet-front.png",
+    "public/assets/user-variants/series02-crescent-axe/dreads.png",
+    "public/assets/user-variants/series02-crescent-axe/full.png",
+    "public/assets/user-variants/series02-crescent-axe/gauntlet-back.png",
+    "public/assets/user-variants/series02-crescent-axe/gauntlet-front.png",
+    "public/assets/user-variants/series02-engraved-spikes/full.png",
+    "public/assets/user-variants/series02-engraved-spikes/gauntlet-back.png",
+    "public/assets/user-variants/series02-engraved-spikes/gauntlet-front.png",
+    "public/assets/user-variants/series02-prey-cloaked/full.png",
+    "public/assets/user-variants/series02-rhino-rider/full.png",
+    "public/assets/user-variants/series02-rhino-rider/gauntlet-back.png",
+    "public/assets/user-variants/series02-rhino-rider/gauntlet-front.png",
+    "public/assets/user-variants/series02-rhino-rider/neck-wrap.png"
+  ],
+  "resolvedTreeWithAuditedBaseline": "5c575092f34610ed5363afc83516e775e8c49e50"
+}

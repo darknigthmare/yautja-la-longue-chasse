@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "gameId": "yautja-the-pit",
+  "contentVersion": "pit-dlc-v1",
+  "id": "pit-user-mega-city-one",
+  "fighterId": "user-mega-city-one",
+  "title": "Mega-City One Predator — Mega-City One — voie haute",
+  "stageIds": [
+    "arena-dlc-user-mega-city-one-duel"
+  ],
+  "files": [
+    {
+      "path": "assets/duel.json",
+      "size": 1815,
+      "sha256": "fee19ba7d1616013342edec3cd10be70205a7066c43d86442ab0d84dad605896"
+    },
+    {
+      "path": "assets/roster-icon.webp",
+      "size": 29172,
+      "sha256": "7e1762be2077d77520be2fcaaaf564b0568b9659bc3929ea1ab637d416505cf2"
+    }
+  ],
+  "content": {
+    "id": "pit-user-mega-city-one",
+    "fighterId": "user-mega-city-one",
+    "title": "Mega-City One Predator — Mega-City One — voie haute",
+    "sourceWork": "Comics — compléments",
+    "sourceUrls": [
+      "https://books.google.com/books?id=o6sBDAAAQBAJ",
+      "https://digital.darkhorse.com/series/755/predator-vs-judge-dredd-vs-aliens",
+      "https://www.avpcentral.com/underrated-predators"
+    ],
+    "continuityNote": "La notice Dark Horse/2000 AD du recueil situe les Judges à Mega-City One et inclut Predator versus Judge Dredd. Infrastructure urbaine originale, sans transfert vers le Cursed Earth d’un autre récit.",
+    "intro": "Mega-City One Predator entre en lice sur le terrain « Mega-City One — voie haute ».",
+    "ending": "Le titre de cette exhibition peut être équipé après la victoire dans le duel du pack.",
+    "stageIds": [
+      "arena-dlc-user-mega-city-one-duel"
+    ],
+    "stages": [
+      {
+        "id": "arena-dlc-user-mega-city-one-duel",
+        "slug": "duel",
+        "name": "Mega-City One — voie haute · Mega-City One Predator",
+        "setting": "Mega-City One : infrastructure urbaine verticale et voies surélevées, adaptation originale.",
+        "sector": 0,
+        "visualTheme": "Mega-City One — voie haute",
+        "landmarks": [],
+        "canonicalStatus": "La notice Dark Horse/2000 AD du recueil situe les Judges à Mega-City One et inclut Predator versus Judge Dredd. Infrastructure urbaine originale, sans transfert vers le Cursed Earth d’un autre récit.",
+        "palette": {
+          "sky": "#273641",
+          "ground": "#41474b",
+          "accent": "#b3a775"
+        }
+      }
+    ],
+    "runtimeArenaId": "arena-155-judge-dredd-megacity",
+    "stageBindingKind": "existing-work-setting",
+    "role": "fighter",
+    "silhouetteKind": "yautja",
+    "artStatus": "not-generated",
+    "selectable": true,
+    "challenges": [
+      {
+        "id": "user-mega-city-one-exhibition-victory",
+        "title": "Victoire en exhibition",
+        "objective": "Remporter le duel contre le CPU avec Mega-City One Predator dans l’arène de son pack.",
+        "kind": "victory",
+        "target": 1,
+        "subject": "player",
+        "requireVictory": true,
+        "stageSlugs": [
+          "duel"
+        ],
+        "playerFighterId": "user-mega-city-one",
+        "role": "play-fighter",
+        "cosmeticReward": "user-mega-city-one-title-duel"
+      }
+    ],
+    "rewards": [
+      "user-mega-city-one-title-duel"
+    ],
+    "rewardDefinitions": [
+      {
+        "id": "user-mega-city-one-title-duel",
+        "type": "title",
+        "label": "Mega-City One Predator · Victoire en exhibition",
+        "description": "Titre de profil gagné sur Mega-City One — voie haute.",
+        "exclusiveToPack": "user-mega-city-one"
+      }
+    ]
+  }
+}

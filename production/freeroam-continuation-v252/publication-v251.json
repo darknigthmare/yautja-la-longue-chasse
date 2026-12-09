@@ -1,0 +1,43 @@
+{
+  "date": "2026-12-08",
+  "repository": "darknigthmare/yautja-la-longue-chasse",
+  "branch": "fix/freeroam-modular-presence-20261208",
+  "baseBranch": "codex/bible-consolidation-20261203",
+  "baseCommit": "e509330c016fe38ff6dff4f32bc380632f25e6c1",
+  "pullRequest": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/292",
+  "draft": true,
+  "merged": false,
+  "deploymentsRequested": false,
+  "method": "GitHub connector: original file trees preserved; commit metadata recreated",
+  "commits": [
+    {
+      "validatedLocalCommit": "0b4c1fe4f3cfc2c00cd51cc4f9173a81a2c3e275",
+      "publishedCommit": "8259de5654b07ec1f34b0c49580b529dde99d71e",
+      "fileTree": "9659e4b7f296ca5eeb6efd7c913c9b872b871990",
+      "treeVerifiedIdentical": true
+    },
+    {
+      "validatedLocalCommit": "8cf71f8a10d5ed33da83dba15f040d22ab61b981",
+      "publishedCommit": "1eb98cbc9b4f8e020b00536cb864ad3cbc4f3c78",
+      "fileTree": "bb74a72dfd89602368e7b654024a991a2e61a5f3",
+      "treeVerifiedIdentical": true
+    },
+    {
+      "validatedLocalCommit": "da376870dfa02e9997235da0633aae4ce4c6b360",
+      "publishedCommit": "5b91b4175afbd5aa692cce56b65d29bd166c7327",
+      "fileTree": "6d840ddee9edf7daa7d5ae4953ac7d4c8f45d5bf",
+      "treeVerifiedIdentical": true,
+      "scope": "Asset-coverage sparse sources and local reproduction proof"
+    }
+  ],
+  "recovery": {
+    "bundle": "yautja-freeroam-modular-v251.bundle",
+    "workspace": "/workspace/scratch/656a90189f5f/yautja-source",
+    "headAfterRestore": "8cf71f8a10d5ed33da83dba15f040d22ab61b981",
+    "treeAfterRestore": "bb74a72dfd89602368e7b654024a991a2e61a5f3",
+    "uncommittedV252Lost": true,
+    "v252RebuiltFromRecordedPatches": true,
+    "v252RequiresSeparateVerificationReports": true,
+    "rebuiltV252Verification": "verification.json"
+  }
+}

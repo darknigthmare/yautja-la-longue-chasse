@@ -1,0 +1,7 @@
+Le Serment des Trois Cendres
+
+Extraire le dossier puis ouvrir index.html dans un navigateur moderne. Dans le jeu principal, partir depuis Archives & chroniques ou depuis le Warp du vaisseau personnel.
+
+Le journal conserve les contrats des clans. Chaque chapitre en débloque un. Après le jugement de Keshra, ils restent disponibles. Les choix et les secteurs se sauvegardent dans le navigateur.
+
+Le PDF documente les personnages, les actes, les neuf contrats, les objets et les poses en jeu.

@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "gameId": "yautja-the-pit",
+  "contentVersion": "pit-dlc-v1",
+  "id": "pit-user-hunter-class-phg",
+  "fighterId": "user-hunter-class-phg",
+  "title": "Hunter — classe — Overgrowth — rivière des ruines",
+  "stageIds": [
+    "arena-dlc-user-hunter-class-phg-duel"
+  ],
+  "files": [
+    {
+      "path": "assets/duel.json",
+      "size": 1861,
+      "sha256": "f90904f8366b0eccf65ba0c8c755d6df0043e9dbe05ee42f5f3ad8f6d800eddd"
+    },
+    {
+      "path": "assets/roster-icon.webp",
+      "size": 22728,
+      "sha256": "4dc4592e77b084fd52b3315ad76a8a9ac50197cc343dfe0637ae2030527baad7"
+    }
+  ],
+  "content": {
+    "id": "pit-user-hunter-class-phg",
+    "fighterId": "user-hunter-class-phg",
+    "title": "Hunter — classe — Overgrowth — rivière des ruines",
+    "sourceWork": "Jeux — compléments",
+    "sourceUrls": [
+      "https://blog.playstation.com/2020/03/24/predator-hunting-grounds-trial-weekend-overview/",
+      "https://predator.illfonic.com/",
+      "https://www.playstation.com/en-us/games/predator-hunting-grounds/"
+    ],
+    "continuityNote": "Personnage ou classe Hunting Grounds : décor commun du jeu proposé, aucun lieu exclusif attesté par cette tenue. Sa biographie historique nécessite ses propres références avant création d’une scène.",
+    "intro": "Hunter — classe entre en lice sur le terrain « Overgrowth — rivière des ruines ».",
+    "ending": "Le titre de cette exhibition peut être équipé après la victoire dans le duel du pack.",
+    "stageIds": [
+      "arena-dlc-user-hunter-class-phg-duel"
+    ],
+    "stages": [
+      {
+        "id": "arena-dlc-user-hunter-class-phg-duel",
+        "slug": "duel",
+        "name": "Overgrowth — rivière des ruines · Hunter — classe",
+        "setting": "Vallée cachée d'Overgrowth : rivière sinueuse, ruines et jungle montagneuse sud-américaine.",
+        "sector": 0,
+        "visualTheme": "Overgrowth — rivière des ruines",
+        "landmarks": [],
+        "canonicalStatus": "Personnage ou classe Hunting Grounds : décor commun du jeu proposé, aucun lieu exclusif attesté par cette tenue. Sa biographie historique nécessite ses propres références avant création d’une scène.",
+        "palette": {
+          "sky": "#2e4236",
+          "ground": "#494b31",
+          "accent": "#c8bd78"
+        }
+      }
+    ],
+    "runtimeArenaId": "arena-134-predator-hunting-grounds-overgrowth",
+    "stageBindingKind": "existing-work-setting",
+    "role": "fighter",
+    "silhouetteKind": "yautja",
+    "artStatus": "not-generated",
+    "selectable": true,
+    "challenges": [
+      {
+        "id": "user-hunter-class-phg-exhibition-victory",
+        "title": "Victoire en exhibition",
+        "objective": "Remporter le duel contre le CPU avec Hunter — classe dans l’arène de son pack.",
+        "kind": "victory",
+        "target": 1,
+        "subject": "player",
+        "requireVictory": true,
+        "stageSlugs": [
+          "duel"
+        ],
+        "playerFighterId": "user-hunter-class-phg",
+        "role": "play-fighter",
+        "cosmeticReward": "user-hunter-class-phg-title-duel"
+      }
+    ],
+    "rewards": [
+      "user-hunter-class-phg-title-duel"
+    ],
+    "rewardDefinitions": [
+      {
+        "id": "user-hunter-class-phg-title-duel",
+        "type": "title",
+        "label": "Hunter — classe · Victoire en exhibition",
+        "description": "Titre de profil gagné sur Overgrowth — rivière des ruines.",
+        "exclusiveToPack": "user-hunter-class-phg"
+      }
+    ]
+  }
+}

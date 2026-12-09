@@ -1,0 +1,204 @@
+{
+  "id": "chopper-right-gauntlet-avp",
+  "label": "Chopper — gantelet droit à trois lames",
+  "family": "wrist-blades",
+  "character": "Chopper",
+  "binding": "wristblades",
+  "source": "production/modular-weapons-20261207/generated/chopper-right-gauntlet-avp.png",
+  "sourceUrls": [
+    "https://store.necaonline.com/blogs/behind-the-scenes/172393927-closer-look-predators-series-14-action-figures-final"
+  ],
+  "pivot": {
+    "x": 945,
+    "y": 337
+  },
+  "registration": {
+    "anchor": "wrist-blades",
+    "rigPivot": {
+      "x": 198,
+      "y": 211
+    },
+    "longSideRigPx": 125,
+    "rotationDegrees": 0,
+    "status": "working-placement"
+  },
+  "note": "Gantelet droit confirmé dans les photos finales : deux petites lames dorsales et une grande lame latérale. La grande lame est séparée sur sa jointure visible, mais reste fixe : aucun déploiement caché ou pivot réel n’est attesté. Même pixels/échelle ; projection non certifiée 1:1.",
+  "parts": [
+    {
+      "id": "housing",
+      "label": "Gantelet droit et fixation latérale",
+      "pivot": {
+        "x": 945,
+        "y": 337
+      },
+      "region": {
+        "type": "remainder"
+      },
+      "joint": {
+        "type": "fixed"
+      },
+      "z": 3,
+      "role": "housing"
+    },
+    {
+      "id": "upper-blade",
+      "label": "Petite lame dorsale supérieure",
+      "parentId": "housing",
+      "pivot": {
+        "x": 950,
+        "y": 230
+      },
+      "region": {
+        "type": "rect",
+        "x": 948,
+        "y": 195,
+        "width": 826,
+        "height": 73
+      },
+      "joint": {
+        "type": "slide",
+        "axis": {
+          "x": -1,
+          "y": 0
+        },
+        "travel": 350
+      },
+      "z": 1,
+      "role": "blade"
+    },
+    {
+      "id": "lower-blade",
+      "label": "Petite lame dorsale inférieure",
+      "parentId": "housing",
+      "pivot": {
+        "x": 950,
+        "y": 311
+      },
+      "region": {
+        "type": "rect",
+        "x": 948,
+        "y": 278,
+        "width": 826,
+        "height": 74
+      },
+      "joint": {
+        "type": "slide",
+        "axis": {
+          "x": -1,
+          "y": 0
+        },
+        "travel": 350
+      },
+      "z": 2,
+      "role": "blade"
+    },
+    {
+      "id": "side-blade",
+      "label": "Grande lame latérale",
+      "parentId": "housing",
+      "pivot": {
+        "x": 738,
+        "y": 556
+      },
+      "region": {
+        "type": "polygon",
+        "points": [
+          [
+            878,
+            448
+          ],
+          [
+            1117,
+            491
+          ],
+          [
+            1143,
+            450
+          ],
+          [
+            1774,
+            335
+          ],
+          [
+            1774,
+            700
+          ],
+          [
+            735,
+            680
+          ],
+          [
+            735,
+            599
+          ],
+          [
+            768,
+            563
+          ],
+          [
+            708,
+            551
+          ],
+          [
+            685,
+            521
+          ],
+          [
+            683,
+            482
+          ],
+          [
+            707,
+            444
+          ],
+          [
+            752,
+            421
+          ],
+          [
+            817,
+            398
+          ],
+          [
+            870,
+            402
+          ],
+          [
+            870,
+            430
+          ],
+          [
+            819,
+            419
+          ],
+          [
+            783,
+            441
+          ],
+          [
+            762,
+            465
+          ],
+          [
+            762,
+            490
+          ],
+          [
+            783,
+            505
+          ],
+          [
+            848,
+            505
+          ]
+        ]
+      },
+      "joint": {
+        "type": "fixed"
+      },
+      "z": 4,
+      "role": "blade"
+    }
+  ],
+  "includesHousing": true
+}

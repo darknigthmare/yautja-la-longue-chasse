@@ -1,0 +1,40 @@
+.root {
+  margin-top: 1.5rem;
+  padding: clamp(.8rem, 2vw, 1.5rem);
+  border: 1px solid #735747;
+  border-radius: .35rem;
+  background: #211b1b;
+}
+.root header { max-width: 62rem; }
+.root h3 { margin: .25rem 0 .65rem; font-size: clamp(1.25rem, 3vw, 1.65rem); }
+.root p { line-height: 1.5; }
+.eyebrow { margin: 0; color: #e4ae79; }
+.layout { display: grid; grid-template-columns: minmax(0, 384px) minmax(0, 1fr); gap: clamp(1rem, 3vw, 2rem); align-items: start; }
+.figure { margin: 0; min-width: 0; }
+.surface {
+  position: relative;
+  width: 100%;
+  max-width: 384px;
+  aspect-ratio: 1;
+  background: #151519;
+  outline: 1px solid #59483f;
+}
+.image {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  max-width: none;
+  image-rendering: pixelated;
+}
+.figure figcaption { margin-top: .65rem; line-height: 1.5; }
+.placeholder { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; padding: 1rem; text-align: center; }
+.instructions { min-width: 0; }
+.actions, .controls { display: flex; flex-wrap: wrap; gap: .5rem; }
+.root button { font: inherit; max-width: 100%; }
+.status { min-height: 3em; }
+.source { margin-top: 1.25rem; }
+.source summary { cursor: pointer; }
+.source a { color: #ffc489; overflow-wrap: anywhere; }
+.source summary:focus-visible, .source a:focus-visible { outline: 2px solid #ffc489; outline-offset: 3px; }
+@media (max-width: 700px) { .layout { grid-template-columns: minmax(0, 1fr); } }

@@ -1,0 +1,1 @@
+{"note": "bande des lieux sous terre et des intérieurs, au sud de l'archipel (islesUndergroundV1.ts) : un emplacement carré de `slotTiles` tuiles par lieu, `perRow` emplacements par rangée ; les lieux sont dans islesUndergroundCavesV1.json, islesUndergroundMetroV1.json et islesUndergroundInteriorsV1.json", "slotTiles": 400, "perRow": 12, "entranceMeters": 4, "exitMeters": 4}

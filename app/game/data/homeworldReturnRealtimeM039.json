@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "note": "R2-M039 « Revenir chez les siens » en temps réel (2026-12-06). Quai → rue des ateliers → atelier des parures → relais du quai. Créations originales : aucune créature, aucun personnage ni accessoire repris d'une franchise.",
+  "hostMissionId": "ice-cryostalker",
+  "levelId": "homeworld-return-m039",
+  "encounterRun": 2,
+  "deathHonourEventId": "death",
+  "secondsPerTurn": 2,
+  "stations": ["Quai · l'Officier des quais", "Atelier des parures · le disjoncteur ajusté", "Relais du quai · la platine"],
+  "columns": [
+    { "cover": true },
+    { "cover": false },
+    { "cover": true, "middle": true },
+    { "upper": true },
+    { "upper": true, "hazards": [{ "lane": 2, "kind": "steam-vent", "label": "Purge des forges", "periodTurns": 5, "active": [0, 1] }] },
+    { "upper": true, "cover": true },
+    { "middle": true },
+    { "cover": true, "hazards": [{ "lane": 2, "kind": "electrical-surge", "label": "Arc du relais", "periodTurns": 4, "active": [1] }] },
+    { "middle": true, "hazards": [{ "lane": 2, "kind": "electrical-surge", "label": "Arc du relais", "periodTurns": 4, "active": [2] }] }
+  ],
+  "world": {
+    "spawnX": 200, "headWidth": 420, "columnWidth": 300, "arenaWidth": 1240, "arenaInset": 40, "arenaTop": 240,
+    "tailWidth": 620, "extractionDx": 320, "ledgeHeight": 22, "laneY": [404, 512, 548], "laneHazardHeight": [104, 108, 76],
+    "climbableWidth": 34, "trapY": 610, "trap": { "allowed": ["snare", "audio-decoy", "netgun"], "concealment": 0.6 },
+    "checkpointCount": 4,
+    "wind": { "seed": 39, "baseX": 0.1, "baseY": 0, "gustStrength": 0.2, "gustPeriodSeconds": 11, "verticalTurbulence": 0 },
+    "cover": { "width": 92, "height": 84, "protection": 0.82, "destructible": false },
+    "arenaCover": { "width": 96, "height": 150, "protection": 0.9, "destructible": false },
+    "hazard": { "width": 120, "damagePerSecond": 8, "movementMultiplier": 0.85, "noisePerSecond": 0.5, "trackMultiplier": 0.6, "telegraphSeconds": 1.2 }
+  },
+  "terrain": {
+    "material": "stone", "platformMaterial": "metal", "climbable": "ladder",
+    "deck": { "footprintPersistenceSeconds": 8, "scentRetention": 0.4, "movementMultiplier": 1, "baseNoise": 0.45, "mudDepth": 0 }
+  },
+  "backdrop": { "variant": "shore-cliffs", "palette": { "sky": "#1a1420", "far": "#3a3040", "near": "#221a24", "accent": "#e0a050" } },
+  "palette": { "sky": "#1a1420", "haze": "#3a3040", "ground": "#2a2428", "platform": "#5c5048", "accent": "#e0a050", "danger": "#e2553f" },
+  "dropObjectives": ["hunt"],
+  "bossName": "Dos-coquille niché dans le relais",
+  "bossSpecies": "pelagos-m--shellback",
+  "speciesLabels": {
+    "pelagos-m--reef-stalker": "Traqueurs des récifs remontés au quai",
+    "pelagos-m--shellback": "Dos-coquille du rivage"
+  },
+  "waves": [
+    { "id": "ice-runners", "trigger": "start", "objectiveKind": null, "count": 2, "health": 60, "damage": 8, "moveSpeed": 170, "threatLevel": 1, "spawnDelaySeconds": 4, "species": "pelagos-m--reef-stalker" },
+    { "id": "ice-brutes", "trigger": "objective", "objectiveKind": "scan", "count": 2, "health": 70, "damage": 10, "moveSpeed": 180, "threatLevel": 1, "spawnDelaySeconds": 2, "species": "pelagos-m--reef-stalker" }
+  ],
+  "objectives": {
+    "scan": { "label": "Quai, atelier, relais", "description": "Passe par le quai, l'atelier des parures et la platine du relais. Sur ton chemin, les habitants parlent de tes chasses : {hunts}." },
+    "boss": { "label": "Déloger le dos-coquille", "description": "Une bête du rivage a niché dans le caisson du relais et rongé l'alimentation. Chasse-la hors du quai." },
+    "extract": { "label": "Le témoin du quai", "description": "Rejoins l'Officier des quais au Contrôle d'amarrage pour la mise sous charge devant témoin." }
+  },
+  "text": {
+    "title": "Revenir chez les siens",
+    "subtitle": "Quai, atelier, relais et témoin",
+    "location": "Quai de la cité · Homeworld",
+    "briefing": "Le relais du quai a lâché. La maîtresse des parures a ajusté un disjoncteur ; il faut le porter jusqu'à la platine, déloger ce qui a rongé l'alimentation et faire tester le relais devant l'Officier des quais. Les habitants commentent ce que tu as chassé : {hunts}.",
+    "success": "Le relais tient sous charge. L'Officier des quais l'atteste ; il attend ton rapport.",
+    "failureHint": "Le disjoncteur reste à l'atelier ; rien n'est inscrit. Tu peux reprendre au quai, en temps réel ou par la version classique.",
+    "debrief": {
+      "commissioned": { "title": "Relais remis en service", "body": "Pièce reçue, montée et testée sous charge devant témoin. Choisis maintenant à qui remettre le rapport auprès de l'Officier des quais." },
+      "interrupted": { "title": "Remise en service interrompue", "body": "Le relais n'a pas été remis en service. Le registre du quai reste à l'étape où tu l'avais laissé." }
+    }
+  }
+}

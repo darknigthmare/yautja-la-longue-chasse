@@ -1,0 +1,1413 @@
+{
+  "variant": {
+    "id": "series03-knapp-heavy-armor",
+    "name": "Armure lourde à deux canons",
+    "referenceId": "series03-knapp-heavy-armor-ref",
+    "description": "Armure lourde à deux canons.",
+    "fullBodySrc": "/assets/user-variants/series03-knapp-heavy-armor/full.png",
+    "referenceSrc": "/assets/user-variants/series03-knapp-heavy-armor-ref.webp",
+    "bindPoints": {
+      "root": {
+        "x": 128,
+        "y": 366
+      },
+      "pelvis": {
+        "x": 128.0,
+        "y": 177.9
+      },
+      "torso": {
+        "x": 128.0,
+        "y": 177.9
+      },
+      "head": {
+        "x": 128.0,
+        "y": 88.98
+      },
+      "armBackUpper": {
+        "x": 89.87299,
+        "y": 102.66
+      },
+      "armBackLower": {
+        "x": 70.80949,
+        "y": 148.83
+      },
+      "handBack": {
+        "x": 55.21208,
+        "y": 195.0
+      },
+      "armFrontUpper": {
+        "x": 166.12701,
+        "y": 102.66
+      },
+      "armFrontLower": {
+        "x": 185.19051,
+        "y": 148.83
+      },
+      "handFront": {
+        "x": 200.78792,
+        "y": 195.0
+      },
+      "legBackUpper": {
+        "x": 107.20345,
+        "y": 195.0
+      },
+      "legBackLower": {
+        "x": 93.33908,
+        "y": 263.4
+      },
+      "footBack": {
+        "x": 86.4069,
+        "y": 342.06
+      },
+      "legFrontUpper": {
+        "x": 148.79655,
+        "y": 195.0
+      },
+      "legFrontLower": {
+        "x": 162.66092,
+        "y": 263.4
+      },
+      "footFront": {
+        "x": 169.5931,
+        "y": 342.06
+      }
+    },
+    "artStatus": "generated-unvalidated",
+    "fidelityNote": "Référence utilisateur conservée. 800 × 1050 — vue entière ou quasi entière. Parties cachées/reconstituées : visage sous le masque lorsqu’il est caché, surfaces sous équipement, angles absents de la source, palette non établie par la source monochrome. Concept signé David Knapp ; la source montre une palette quasi monochrome et des yeux rouges.; Corps caché sous l’armure reconstitué ; base corrigée nativement pour supprimer les dreadlocks résiduels.; Deux canons polygonaux sont des armes distinctes ; aucune copie du même canon imposée.; Palette de peau olive-gris reconstruite, non établie par la source de concept.; Gorgerin et plaques des deux hauts de bras produits dans un complément image_gen dédié et indépendants du plastron/épaulières.; Pièces placées avec une échelle uniforme calculée depuis leurs limites alpha ; proportions natives conservées avant rotation.; Manteau de dreadlocks placé derrière l’anatomie pour laisser le visage visible sans couture au cou ; mèches avant/arrière non séparées en deux calques.",
+    "defaultPartIds": [
+      "series03-knapp-heavy-armor-head",
+      "series03-knapp-heavy-armor-torso",
+      "series03-knapp-heavy-armor-pelvis",
+      "series03-knapp-heavy-armor-upper-arm-back",
+      "series03-knapp-heavy-armor-upper-arm-front",
+      "series03-knapp-heavy-armor-forearm-back",
+      "series03-knapp-heavy-armor-forearm-front",
+      "series03-knapp-heavy-armor-hand-back",
+      "series03-knapp-heavy-armor-hand-front",
+      "series03-knapp-heavy-armor-thigh-back",
+      "series03-knapp-heavy-armor-thigh-front",
+      "series03-knapp-heavy-armor-shin-back",
+      "series03-knapp-heavy-armor-shin-front",
+      "series03-knapp-heavy-armor-foot-back",
+      "series03-knapp-heavy-armor-foot-front",
+      "series03-knapp-heavy-armor-mask",
+      "series03-knapp-heavy-armor-dreads",
+      "series03-knapp-heavy-armor-shoulder-back",
+      "series03-knapp-heavy-armor-shoulder-front",
+      "series03-knapp-heavy-armor-chest",
+      "series03-knapp-heavy-armor-belt",
+      "series03-knapp-heavy-armor-gauntlet-back",
+      "series03-knapp-heavy-armor-gauntlet-front",
+      "series03-knapp-heavy-armor-thigh-armor-back",
+      "series03-knapp-heavy-armor-thigh-armor-front",
+      "series03-knapp-heavy-armor-greave-back",
+      "series03-knapp-heavy-armor-greave-front",
+      "series03-knapp-heavy-armor-foot-armor-back",
+      "series03-knapp-heavy-armor-foot-armor-front",
+      "series03-knapp-heavy-armor-neck-wrap",
+      "series03-knapp-heavy-armor-upper-arm-armor-back",
+      "series03-knapp-heavy-armor-upper-arm-armor-front"
+    ],
+    "weaponEntryIds": [
+      "user-series03-knapp-heavy-armor-weapon-1",
+      "user-series03-knapp-heavy-armor-weapon-2",
+      "user-series03-knapp-heavy-armor-weapon-3"
+    ]
+  },
+  "parts": [
+    {
+      "id": "series03-knapp-heavy-armor-head",
+      "variantId": "series03-knapp-heavy-armor",
+      "slot": "head",
+      "name": "Tête",
+      "src": "/assets/user-variants/series03-knapp-heavy-armor/head.png",
+      "bone": "head",
+      "z": 40,
+      "placement": {
+        "x": 87.20889,
+        "y": 24.0,
+        "width": 81.58221,
+        "height": 78.12534
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-knapp-heavy-armor-torso",
+      "variantId": "series03-knapp-heavy-armor",
+      "slot": "torso",
+      "name": "Torse",
+      "src": "/assets/user-variants/series03-knapp-heavy-armor/torso.png",
+      "bone": "torso",
+      "z": 25,
+      "placement": {
+        "x": 77.29919,
+        "y": 76.08356,
+        "width": 101.17116,
+        "height": 118.91644
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-knapp-heavy-armor-pelvis",
+      "variantId": "series03-knapp-heavy-armor",
+      "slot": "pelvis",
+      "name": "Bassin",
+      "src": "/assets/user-variants/series03-knapp-heavy-armor/pelvis.png",
+      "bone": "pelvis",
+      "z": 27,
+      "placement": {
+        "x": 89.28302,
+        "y": 155.59164,
+        "width": 77.43396,
+        "height": 87.80458
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-knapp-heavy-armor-upper-arm-back",
+      "variantId": "series03-knapp-heavy-armor",
+      "slot": "upper-arm-back",
+      "name": "Bras arrière",
+      "src": "/assets/user-variants/series03-knapp-heavy-armor/upper-arm-back.png",
+      "bone": "armBackUpper",
+      "z": 18,
+      "placement": {
+        "x": 57.71024,
+        "y": 88.98922,
+        "width": 45.16981,
+        "height": 71.21159
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-knapp-heavy-armor-upper-arm-front",
+      "variantId": "series03-knapp-heavy-armor",
+      "slot": "upper-arm-front",
+      "name": "Bras avant",
+      "src": "/assets/user-variants/series03-knapp-heavy-armor/upper-arm-front.png",
+      "bone": "armFrontUpper",
+      "z": 35,
+      "placement": {
+        "x": 153.3504,
+        "y": 88.98922,
+        "width": 44.93935,
+        "height": 71.21159
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-knapp-heavy-armor-forearm-back",
+      "variantId": "series03-knapp-heavy-armor",
+      "slot": "forearm-back",
+      "name": "Avant-bras arrière",
+      "src": "/assets/user-variants/series03-knapp-heavy-armor/forearm-back.png",
+      "bone": "armBackLower",
+      "z": 20,
+      "placement": {
+        "x": 44.11321,
+        "y": 137.6159,
+        "width": 38.94744,
+        "height": 65.21968
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-knapp-heavy-armor-forearm-front",
+      "variantId": "series03-knapp-heavy-armor",
+      "slot": "forearm-front",
+      "name": "Avant-bras avant",
+      "src": "/assets/user-variants/series03-knapp-heavy-armor/forearm-front.png",
+      "bone": "armFrontLower",
+      "z": 37,
+      "placement": {
+        "x": 172.70889,
+        "y": 137.6159,
+        "width": 39.1779,
+        "height": 65.21968
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-knapp-heavy-armor-hand-back",
+      "variantId": "series03-knapp-heavy-armor",
+      "slot": "hand-back",
+      "name": "Main arrière",
+      "src": "/assets/user-variants/series03-knapp-heavy-armor/hand-back.png",
+      "bone": "handBack",
+      "z": 51,
+      "placement": {
+        "x": 41.34771,
+        "y": 187.39488,
+        "width": 26.5027,
+        "height": 36.4124
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-knapp-heavy-armor-hand-front",
+      "variantId": "series03-knapp-heavy-armor",
+      "slot": "hand-front",
+      "name": "Main avant",
+      "src": "/assets/user-variants/series03-knapp-heavy-armor/hand-front.png",
+      "bone": "handFront",
+      "z": 52,
+      "placement": {
+        "x": 188.1496,
+        "y": 187.39488,
+        "width": 26.5027,
+        "height": 36.4124
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-knapp-heavy-armor-thigh-back",
+      "variantId": "series03-knapp-heavy-armor",
+      "slot": "thigh-back",
+      "name": "Cuisse arrière",
+      "src": "/assets/user-variants/series03-knapp-heavy-armor/thigh-back.png",
+      "bone": "legBackUpper",
+      "z": 12,
+      "placement": {
+        "x": 80.06469,
+        "y": 178.63747,
+        "width": 34.10782,
+        "height": 98.63612
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-knapp-heavy-armor-thigh-front",
+      "variantId": "series03-knapp-heavy-armor",
+      "slot": "thigh-front",
+      "name": "Cuisse avant",
+      "src": "/assets/user-variants/series03-knapp-heavy-armor/thigh-front.png",
+      "bone": "legFrontUpper",
+      "z": 28,
+      "placement": {
+        "x": 141.82749,
+        "y": 178.63747,
+        "width": 34.10782,
+        "height": 98.63612
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-knapp-heavy-armor-shin-back",
+      "variantId": "series03-knapp-heavy-armor",
+      "slot": "shin-back",
+      "name": "Jambe arrière",
+      "src": "/assets/user-variants/series03-knapp-heavy-armor/shin-back.png",
+      "bone": "legBackLower",
+      "z": 14,
+      "placement": {
+        "x": 69.69407,
+        "y": 249.6186,
+        "width": 37.10377,
+        "height": 102.09299
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-knapp-heavy-armor-shin-front",
+      "variantId": "series03-knapp-heavy-armor",
+      "slot": "shin-front",
+      "name": "Jambe avant",
+      "src": "/assets/user-variants/series03-knapp-heavy-armor/shin-front.png",
+      "bone": "legFrontLower",
+      "z": 30,
+      "placement": {
+        "x": 149.20216,
+        "y": 249.6186,
+        "width": 37.33423,
+        "height": 102.09299
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-knapp-heavy-armor-foot-back",
+      "variantId": "series03-knapp-heavy-armor",
+      "slot": "foot-back",
+      "name": "Pied arrière",
+      "src": "/assets/user-variants/series03-knapp-heavy-armor/foot-back.png",
+      "bone": "footBack",
+      "z": 16,
+      "placement": {
+        "x": 56.78841,
+        "y": 332.58356,
+        "width": 36.64286,
+        "height": 33.41644
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-knapp-heavy-armor-foot-front",
+      "variantId": "series03-knapp-heavy-armor",
+      "slot": "foot-front",
+      "name": "Pied avant",
+      "src": "/assets/user-variants/series03-knapp-heavy-armor/foot-front.png",
+      "bone": "footFront",
+      "z": 32,
+      "placement": {
+        "x": 161.87736,
+        "y": 332.58356,
+        "width": 37.10377,
+        "height": 33.18598
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-knapp-heavy-armor-mask",
+      "variantId": "series03-knapp-heavy-armor",
+      "slot": "mask",
+      "name": "Masque angulaire à port central et yeux rouges",
+      "src": "/assets/user-variants/series03-knapp-heavy-armor/mask.png",
+      "bone": "head",
+      "z": 70,
+      "placement": {
+        "x": 99.07597,
+        "y": 20.58,
+        "width": 57.84805,
+        "height": 64.98
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-knapp-heavy-armor-dreads",
+      "variantId": "series03-knapp-heavy-armor",
+      "slot": "dreads",
+      "name": "Dreadlocks noirs à anneaux",
+      "src": "/assets/user-variants/series03-knapp-heavy-armor/dreads.png",
+      "bone": "head",
+      "z": 17,
+      "placement": {
+        "x": 79.47472,
+        "y": 24.1459,
+        "width": 97.05057,
+        "height": 95.46821
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-knapp-heavy-armor-shoulder-back",
+      "variantId": "series03-knapp-heavy-armor",
+      "slot": "shoulder-back",
+      "name": "Grande épaulière à aile arrière",
+      "src": "/assets/user-variants/series03-knapp-heavy-armor/shoulder-back.png",
+      "bone": "armBackUpper",
+      "z": 45,
+      "placement": {
+        "x": 49.14642,
+        "y": 96.27315,
+        "width": 69.32183,
+        "height": 40.1337
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-knapp-heavy-armor-shoulder-front",
+      "variantId": "series03-knapp-heavy-armor",
+      "slot": "shoulder-front",
+      "name": "Grande épaulière à aile avant",
+      "src": "/assets/user-variants/series03-knapp-heavy-armor/shoulder-front.png",
+      "bone": "armFrontUpper",
+      "z": 46,
+      "placement": {
+        "x": 137.53175,
+        "y": 96.07455,
+        "width": 69.32183,
+        "height": 40.5309
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-knapp-heavy-armor-chest",
+      "variantId": "series03-knapp-heavy-armor",
+      "slot": "chest",
+      "name": "Plastron graphite à lames en V",
+      "src": "/assets/user-variants/series03-knapp-heavy-armor/chest.png",
+      "bone": "torso",
+      "z": 44,
+      "placement": {
+        "x": 82.94081,
+        "y": 94.57536,
+        "width": 90.11838,
+        "height": 81.14925
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-knapp-heavy-armor-belt",
+      "variantId": "series03-knapp-heavy-armor",
+      "slot": "belt",
+      "name": "Ceinture et plaque pelvienne lourdes",
+      "src": "/assets/user-variants/series03-knapp-heavy-armor/belt.png",
+      "bone": "pelvis",
+      "z": 53,
+      "placement": {
+        "x": 82.20537,
+        "y": 169.35,
+        "width": 91.58927,
+        "height": 61.56
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-knapp-heavy-armor-gauntlet-back",
+      "variantId": "series03-knapp-heavy-armor",
+      "slot": "gauntlet-back",
+      "name": "Brassard lourd arrière",
+      "src": "/assets/user-variants/series03-knapp-heavy-armor/gauntlet-back.png",
+      "bone": "armBackLower",
+      "z": 47,
+      "placement": {
+        "x": 38.17765,
+        "y": 140.05253,
+        "width": 49.66626,
+        "height": 65.43493
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-knapp-heavy-armor-gauntlet-front",
+      "variantId": "series03-knapp-heavy-armor",
+      "slot": "gauntlet-front",
+      "name": "Brassard lourd avant",
+      "src": "/assets/user-variants/series03-knapp-heavy-armor/gauntlet-front.png",
+      "bone": "armFrontLower",
+      "z": 48,
+      "placement": {
+        "x": 167.12289,
+        "y": 140.02329,
+        "width": 51.73265,
+        "height": 65.49341
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-knapp-heavy-armor-thigh-armor-back",
+      "variantId": "series03-knapp-heavy-armor",
+      "slot": "thigh-armor-back",
+      "name": "Cuisse blindée arrière",
+      "src": "/assets/user-variants/series03-knapp-heavy-armor/thigh-armor-back.png",
+      "bone": "legBackUpper",
+      "z": 36,
+      "placement": {
+        "x": 72.54253,
+        "y": 201.29352,
+        "width": 41.5931,
+        "height": 55.81296
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-knapp-heavy-armor-thigh-armor-front",
+      "variantId": "series03-knapp-heavy-armor",
+      "slot": "thigh-armor-front",
+      "name": "Cuisse blindée avant",
+      "src": "/assets/user-variants/series03-knapp-heavy-armor/thigh-armor-front.png",
+      "bone": "legFrontUpper",
+      "z": 38,
+      "placement": {
+        "x": 141.86437,
+        "y": 201.53001,
+        "width": 41.5931,
+        "height": 55.33998
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-knapp-heavy-armor-greave-back",
+      "variantId": "series03-knapp-heavy-armor",
+      "slot": "greave-back",
+      "name": "Grève en V arrière",
+      "src": "/assets/user-variants/series03-knapp-heavy-armor/greave-back.png",
+      "bone": "legBackLower",
+      "z": 39,
+      "placement": {
+        "x": 72.82462,
+        "y": 262.07432,
+        "width": 41.02892,
+        "height": 84.73136
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-knapp-heavy-armor-greave-front",
+      "variantId": "series03-knapp-heavy-armor",
+      "slot": "greave-front",
+      "name": "Grève en V avant",
+      "src": "/assets/user-variants/series03-knapp-heavy-armor/greave-front.png",
+      "bone": "legFrontLower",
+      "z": 41,
+      "placement": {
+        "x": 142.14645,
+        "y": 262.07432,
+        "width": 41.02892,
+        "height": 84.73136
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-knapp-heavy-armor-foot-armor-back",
+      "variantId": "series03-knapp-heavy-armor",
+      "slot": "foot-armor-back",
+      "name": "Botte blindée arrière",
+      "src": "/assets/user-variants/series03-knapp-heavy-armor/foot-armor-back.png",
+      "bone": "footBack",
+      "z": 44,
+      "placement": {
+        "x": 72.20939,
+        "y": 328.38,
+        "width": 24.92891,
+        "height": 37.62
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-knapp-heavy-armor-foot-armor-front",
+      "variantId": "series03-knapp-heavy-armor",
+      "slot": "foot-armor-front",
+      "name": "Botte blindée avant",
+      "src": "/assets/user-variants/series03-knapp-heavy-armor/foot-armor-front.png",
+      "bone": "footFront",
+      "z": 45,
+      "placement": {
+        "x": 158.93632,
+        "y": 328.38,
+        "width": 24.77964,
+        "height": 37.62
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-knapp-heavy-armor-neck-wrap",
+      "variantId": "series03-knapp-heavy-armor",
+      "slot": "neck-wrap",
+      "name": "Gorgerin blindé graphite indépendant",
+      "src": "/assets/user-variants/series03-knapp-heavy-armor/neck-wrap.png",
+      "bone": "torso",
+      "z": 66,
+      "placement": {
+        "x": 95.01466,
+        "y": 73.59,
+        "width": 65.97066,
+        "height": 58.14
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-knapp-heavy-armor-upper-arm-armor-back",
+      "variantId": "series03-knapp-heavy-armor",
+      "slot": "upper-arm-armor-back",
+      "name": "Armure du haut de bras arrière",
+      "src": "/assets/user-variants/series03-knapp-heavy-armor/upper-arm-armor-back.png",
+      "bone": "armBackUpper",
+      "z": 43,
+      "placement": {
+        "x": 56.89424,
+        "y": 99.75989,
+        "width": 43.4279,
+        "height": 62.23022
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-knapp-heavy-armor-upper-arm-armor-front",
+      "variantId": "series03-knapp-heavy-armor",
+      "slot": "upper-arm-armor-front",
+      "name": "Armure du haut de bras avant",
+      "src": "/assets/user-variants/series03-knapp-heavy-armor/upper-arm-armor-front.png",
+      "bone": "armFrontUpper",
+      "z": 43,
+      "placement": {
+        "x": 155.61464,
+        "y": 99.74295,
+        "width": 43.55435,
+        "height": 62.26411
+      },
+      "removable": true
+    }
+  ],
+  "weapons": [
+    {
+      "id": "user-series03-knapp-heavy-armor-weapon-1",
+      "label": "Canon polygonal arrière · Armure lourde à deux canons",
+      "family": "plasma-caster",
+      "character": "Armure lourde à deux canons",
+      "binding": {
+        "kind": "weapon",
+        "id": "plasma-caster"
+      },
+      "referenceIds": [
+        "series03-knapp-heavy-armor-ref"
+      ],
+      "sourceUrls": [],
+      "defaultAssetId": "user-series03-knapp-heavy-armor-weapon-1",
+      "visuals": [
+        {
+          "assetId": "user-series03-knapp-heavy-armor-weapon-1",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "single-component",
+      "note": "Adaptation de la référence utilisateur 53a6b3e4423244d73e4a94a2cd1e5799.webp. Arme séparée du personnage ; surfaces cachées et petits détails reconstruits. Calage de travail.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    },
+    {
+      "id": "user-series03-knapp-heavy-armor-weapon-2",
+      "label": "Canon polygonal avant · Armure lourde à deux canons",
+      "family": "plasma-caster",
+      "character": "Armure lourde à deux canons",
+      "binding": {
+        "kind": "weapon",
+        "id": "plasma-caster"
+      },
+      "referenceIds": [
+        "series03-knapp-heavy-armor-ref"
+      ],
+      "sourceUrls": [],
+      "defaultAssetId": "user-series03-knapp-heavy-armor-weapon-2",
+      "visuals": [
+        {
+          "assetId": "user-series03-knapp-heavy-armor-weapon-2",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "single-component",
+      "note": "Adaptation de la référence utilisateur 53a6b3e4423244d73e4a94a2cd1e5799.webp. Arme séparée du personnage ; surfaces cachées et petits détails reconstruits. Calage de travail.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    },
+    {
+      "id": "user-series03-knapp-heavy-armor-weapon-3",
+      "label": "Paire de longues lames courbes · Armure lourde à deux canons",
+      "family": "wristblades",
+      "character": "Armure lourde à deux canons",
+      "binding": {
+        "kind": "weapon",
+        "id": "wristblades"
+      },
+      "referenceIds": [
+        "series03-knapp-heavy-armor-ref"
+      ],
+      "sourceUrls": [],
+      "defaultAssetId": "user-series03-knapp-heavy-armor-weapon-3",
+      "visuals": [
+        {
+          "assetId": "user-series03-knapp-heavy-armor-weapon-3",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "single-component",
+      "note": "Adaptation de la référence utilisateur 53a6b3e4423244d73e4a94a2cd1e5799.webp. Arme séparée du personnage ; surfaces cachées et petits détails reconstruits. Calage de travail.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    }
+  ],
+  "weaponAssets": [
+    {
+      "id": "user-series03-knapp-heavy-armor-weapon-1",
+      "src": "/assets/produced-arsenal/user-series03-knapp-heavy-armor-weapon-1.png",
+      "width": 117,
+      "height": 122,
+      "bounds": {
+        "x": 0,
+        "y": 1,
+        "width": 116,
+        "height": 120
+      },
+      "pivot": {
+        "x": 64.35000000000001,
+        "y": 107.36
+      },
+      "pivotStatus": "source-kit-grip-working-registration",
+      "registration": {
+        "anchor": "shoulder-cannon",
+        "rigPivot": {
+          "x": 161,
+          "y": 126
+        },
+        "longSideRigPx": 75,
+        "rotationDegrees": 0,
+        "status": "working-placement"
+      },
+      "sha256": "ddd9274a3ca29c07a219cd80088a0680fbf12f053a8c88ce856ae445b190d011",
+      "bytes": 26344,
+      "referenceIds": [
+        "series03-knapp-heavy-armor-ref"
+      ],
+      "sourceUrls": [],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "muzzle": {
+        "x": 93.60000000000001,
+        "y": 51.239999999999995
+      }
+    },
+    {
+      "id": "user-series03-knapp-heavy-armor-weapon-2",
+      "src": "/assets/produced-arsenal/user-series03-knapp-heavy-armor-weapon-2.png",
+      "width": 117,
+      "height": 119,
+      "bounds": {
+        "x": 1,
+        "y": 1,
+        "width": 115,
+        "height": 118
+      },
+      "pivot": {
+        "x": 52.65,
+        "y": 104.72
+      },
+      "pivotStatus": "source-kit-grip-working-registration",
+      "registration": {
+        "anchor": "shoulder-cannon",
+        "rigPivot": {
+          "x": 161,
+          "y": 126
+        },
+        "longSideRigPx": 75,
+        "rotationDegrees": 0,
+        "status": "working-placement",
+        "flipX": true
+      },
+      "sha256": "88c989493e24579d5feb4de15d83dd4369d9fe53e23ebac492176f9d2a8f287a",
+      "bytes": 25695,
+      "referenceIds": [
+        "series03-knapp-heavy-armor-ref"
+      ],
+      "sourceUrls": [],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "muzzle": {
+        "x": 23.400000000000002,
+        "y": 49.98
+      }
+    },
+    {
+      "id": "user-series03-knapp-heavy-armor-weapon-3",
+      "src": "/assets/produced-arsenal/user-series03-knapp-heavy-armor-weapon-3.png",
+      "width": 80,
+      "height": 241,
+      "bounds": {
+        "x": 0,
+        "y": 1,
+        "width": 79,
+        "height": 238
+      },
+      "pivot": {
+        "x": 40.0,
+        "y": 19.28
+      },
+      "pivotStatus": "source-kit-grip-working-registration",
+      "registration": {
+        "anchor": "wrist-blades",
+        "rigPivot": {
+          "x": 193,
+          "y": 185
+        },
+        "longSideRigPx": 115,
+        "rotationDegrees": -90,
+        "status": "working-placement"
+      },
+      "sha256": "4c617d5c53a1bf793b9c5f9c897017d8557a1114f511d7c51587688759371dee",
+      "bytes": 24573,
+      "referenceIds": [
+        "series03-knapp-heavy-armor-ref"
+      ],
+      "sourceUrls": [],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    }
+  ],
+  "verification": {
+    "id": "series03-knapp-heavy-armor",
+    "sourceKitSha256": "bede3b6df0cdc6a6013c20cd6ec24a821ab1d37f3e5dcd31a1fa09e0450b5afc",
+    "equipmentSources": {
+      "generated/series03-knapp-heavy-armor-extra-gear.png": "dfd77f34fd86e50c59e591452818d834718e1e64311cc5ea1ff41eca06d13a0a"
+    },
+    "fullCrop": [
+      12,
+      74,
+      494,
+      914
+    ],
+    "bodyCrop": [
+      507,
+      78,
+      447,
+      912
+    ],
+    "sourceBodySize": [
+      752,
+      1484
+    ],
+    "bodyPartCount": 15,
+    "bodyReconstructionMaxRGBAError": 0,
+    "gearCount": 17,
+    "weaponCount": 3,
+    "assets": [
+      {
+        "path": "public/assets/user-variants/series03-knapp-heavy-armor/head.png",
+        "width": 354,
+        "height": 339,
+        "sha256": "9c375b319294f0e7d5bae3c45d57665aba25695bca34cbf5e95936f286074c77",
+        "bytes": 135689,
+        "visiblePixels": 53788,
+        "transparentPixels": 66218,
+        "bounds": [
+          0,
+          0,
+          354,
+          339
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-knapp-heavy-armor/torso.png",
+        "width": 439,
+        "height": 516,
+        "sha256": "a6bbc87c33a3b343292c6fb47239790891dd4e9739cdf141f0316b7c48f85214",
+        "bytes": 291152,
+        "visiblePixels": 129578,
+        "transparentPixels": 96946,
+        "bounds": [
+          0,
+          0,
+          439,
+          516
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-knapp-heavy-armor/pelvis.png",
+        "width": 336,
+        "height": 381,
+        "sha256": "38f3a70300a6924f8a39e2cba01cd4e605a2afbb3e2b5ef5fbb84db2e00b9832",
+        "bytes": 129555,
+        "visiblePixels": 64191,
+        "transparentPixels": 63825,
+        "bounds": [
+          0,
+          0,
+          336,
+          381
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-knapp-heavy-armor/upper-arm-back.png",
+        "width": 196,
+        "height": 309,
+        "sha256": "7c3825acdd7052aa61f7bfb52dda6d7d9cd294c4b74859ab78f8b290ec77b49a",
+        "bytes": 64323,
+        "visiblePixels": 26207,
+        "transparentPixels": 34357,
+        "bounds": [
+          0,
+          0,
+          196,
+          309
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-knapp-heavy-armor/upper-arm-front.png",
+        "width": 195,
+        "height": 309,
+        "sha256": "c4d6e420d40e2ab473d361267469fd2fc78a28d6971b79bd9068ee4961144a07",
+        "bytes": 64705,
+        "visiblePixels": 25944,
+        "transparentPixels": 34311,
+        "bounds": [
+          0,
+          0,
+          195,
+          309
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-knapp-heavy-armor/forearm-back.png",
+        "width": 169,
+        "height": 283,
+        "sha256": "e5b46af7385ceb9b9cc5f8fccad810ebbe51f111eabe712b4058c243c8a416d4",
+        "bytes": 55510,
+        "visiblePixels": 22159,
+        "transparentPixels": 25668,
+        "bounds": [
+          0,
+          0,
+          169,
+          283
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-knapp-heavy-armor/forearm-front.png",
+        "width": 170,
+        "height": 283,
+        "sha256": "054e204b878ef4b8d1bdb23840aac789cb2cb499c1c90c9dfc96327ee0ab9325",
+        "bytes": 56273,
+        "visiblePixels": 22383,
+        "transparentPixels": 25727,
+        "bounds": [
+          0,
+          0,
+          170,
+          283
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-knapp-heavy-armor/hand-back.png",
+        "width": 115,
+        "height": 158,
+        "sha256": "6b2703497ebae299c4d856f6a8c46626330a2981184fd4486c146a3c221fb38d",
+        "bytes": 26568,
+        "visiblePixels": 9767,
+        "transparentPixels": 8403,
+        "bounds": [
+          0,
+          0,
+          115,
+          158
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-knapp-heavy-armor/hand-front.png",
+        "width": 115,
+        "height": 158,
+        "sha256": "1c475538d4497719865eb5f3b50b41781a0854356534419dc42fe41c69d3187c",
+        "bytes": 26317,
+        "visiblePixels": 9740,
+        "transparentPixels": 8430,
+        "bounds": [
+          0,
+          0,
+          115,
+          158
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-knapp-heavy-armor/thigh-back.png",
+        "width": 148,
+        "height": 428,
+        "sha256": "b1867e2b2a49e7a499d358aff41f93e2074ff291cc8176a749014f6205cccd8a",
+        "bytes": 103259,
+        "visiblePixels": 46447,
+        "transparentPixels": 16897,
+        "bounds": [
+          0,
+          0,
+          148,
+          428
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-knapp-heavy-armor/thigh-front.png",
+        "width": 148,
+        "height": 428,
+        "sha256": "9c23cdad01e5c25d5ba0b151ec0b5a48eb7ffa7c2730b99f6782d5ec18ca108e",
+        "bytes": 102973,
+        "visiblePixels": 46607,
+        "transparentPixels": 16737,
+        "bounds": [
+          0,
+          0,
+          148,
+          428
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-knapp-heavy-armor/shin-back.png",
+        "width": 161,
+        "height": 443,
+        "sha256": "624f53352ba8dbe101a3cd24705827bc590e31ffdd164c2947fddf3b3244afee",
+        "bytes": 98687,
+        "visiblePixels": 41878,
+        "transparentPixels": 29445,
+        "bounds": [
+          0,
+          0,
+          161,
+          443
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-knapp-heavy-armor/shin-front.png",
+        "width": 162,
+        "height": 443,
+        "sha256": "43eff8dc2ee80a27be4783caa595d01aaf1553df3c1ea9db33d82e405c669350",
+        "bytes": 98473,
+        "visiblePixels": 42310,
+        "transparentPixels": 29456,
+        "bounds": [
+          0,
+          0,
+          162,
+          443
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-knapp-heavy-armor/foot-back.png",
+        "width": 159,
+        "height": 145,
+        "sha256": "fb5919f5c9cb98e286a115e8c6d86f436919b8c8a1c68183e5d146770918aee6",
+        "bytes": 34454,
+        "visiblePixels": 13517,
+        "transparentPixels": 9538,
+        "bounds": [
+          0,
+          0,
+          159,
+          145
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-knapp-heavy-armor/foot-front.png",
+        "width": 161,
+        "height": 144,
+        "sha256": "d2158144a039680b454d0128bb95ccb9af360c00ec4a7d75abdb1c03167f6627",
+        "bytes": 36328,
+        "visiblePixels": 14061,
+        "transparentPixels": 9123,
+        "bounds": [
+          0,
+          0,
+          161,
+          144
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-knapp-heavy-armor/mask.png",
+        "width": 146,
+        "height": 164,
+        "sha256": "86290c67058409207f4fa7c24d12af57209c11a040c1bc5f641d4fe46fde524e",
+        "bytes": 45253,
+        "visiblePixels": 16553,
+        "transparentPixels": 7391,
+        "bounds": [
+          0,
+          0,
+          146,
+          164
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-knapp-heavy-armor/dreads.png",
+        "width": 184,
+        "height": 181,
+        "sha256": "080592ae5a04e9c2b987228eb37ba159950393302b4a69bc81b75f664fe8a25d",
+        "bytes": 56531,
+        "visiblePixels": 24131,
+        "transparentPixels": 9173,
+        "bounds": [
+          0,
+          0,
+          184,
+          181
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-knapp-heavy-armor/shoulder-back.png",
+        "width": 247,
+        "height": 143,
+        "sha256": "f90f39c706c73cb59a1c0a96e27b8344452d472e982a1d5f11b9399c6e68b6c8",
+        "bytes": 45308,
+        "visiblePixels": 18217,
+        "transparentPixels": 17104,
+        "bounds": [
+          0,
+          0,
+          247,
+          143
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-knapp-heavy-armor/shoulder-front.png",
+        "width": 248,
+        "height": 145,
+        "sha256": "bf172fe81f8728c3a59c9bdcbef672de8696fecb2e2656564be32ea30717c68f",
+        "bytes": 45316,
+        "visiblePixels": 18107,
+        "transparentPixels": 17853,
+        "bounds": [
+          0,
+          0,
+          248,
+          145
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-knapp-heavy-armor/chest.png",
+        "width": 211,
+        "height": 190,
+        "sha256": "b8d0dddc68fd487b4a6add64eb52e32ef5abc6c91111a3808d8dc4d27d7d678f",
+        "bytes": 68241,
+        "visiblePixels": 26248,
+        "transparentPixels": 13842,
+        "bounds": [
+          0,
+          0,
+          211,
+          190
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-knapp-heavy-armor/belt.png",
+        "width": 183,
+        "height": 123,
+        "sha256": "d9cd3efe12e69f7cfcc389445804d8706d8d588323e2716b612632d96df9f9af",
+        "bytes": 36873,
+        "visiblePixels": 15060,
+        "transparentPixels": 7449,
+        "bounds": [
+          0,
+          0,
+          183,
+          123
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-knapp-heavy-armor/gauntlet-back.png",
+        "width": 126,
+        "height": 166,
+        "sha256": "25fd788d27f03848a65ccf5d5e2182ec589aa659b8e700fce119dc19516176dc",
+        "bytes": 24366,
+        "visiblePixels": 8960,
+        "transparentPixels": 11956,
+        "bounds": [
+          5,
+          17,
+          123,
+          149
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-knapp-heavy-armor/gauntlet-front.png",
+        "width": 132,
+        "height": 165,
+        "sha256": "1ec90d4825aaf7828363d238a16f57ee2b8517be29e46fff3489d73ec3f1016d",
+        "bytes": 25229,
+        "visiblePixels": 9150,
+        "transparentPixels": 12630,
+        "bounds": [
+          3,
+          18,
+          126,
+          148
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-knapp-heavy-armor/thigh-armor-back.png",
+        "width": 117,
+        "height": 157,
+        "sha256": "2d8066161e4bcd25b87ceb7445c08b677bde795a7a448b1578b1020a28684ce8",
+        "bytes": 33868,
+        "visiblePixels": 14394,
+        "transparentPixels": 3975,
+        "bounds": [
+          0,
+          0,
+          117,
+          157
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-knapp-heavy-armor/thigh-armor-front.png",
+        "width": 118,
+        "height": 157,
+        "sha256": "53b09714758f21252bbb24c11f0980a1e3ce046b99c0c07194fa4080429f7696",
+        "bytes": 34212,
+        "visiblePixels": 14494,
+        "transparentPixels": 4032,
+        "bounds": [
+          0,
+          0,
+          118,
+          157
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-knapp-heavy-armor/greave-back.png",
+        "width": 105,
+        "height": 218,
+        "sha256": "35180a918c7ff5eb4c3ed6b4e32ed2c7a7f897e134619be66759ba0090f9cf27",
+        "bytes": 35707,
+        "visiblePixels": 14687,
+        "transparentPixels": 8203,
+        "bounds": [
+          6,
+          2,
+          101,
+          215
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-knapp-heavy-armor/greave-front.png",
+        "width": 105,
+        "height": 218,
+        "sha256": "40e4129c2af93bc821c0a04bba5834e852f2c0e8ce41ef7c808926655ad59cfb",
+        "bytes": 35374,
+        "visiblePixels": 14548,
+        "transparentPixels": 8342,
+        "bounds": [
+          5,
+          2,
+          99,
+          215
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-knapp-heavy-armor/foot-armor-back.png",
+        "width": 110,
+        "height": 166,
+        "sha256": "5fcc58c072baccd52f95aeca3db29f6d3c6a6ca66978e1872d6d61ba4ada7393",
+        "bytes": 31284,
+        "visiblePixels": 12333,
+        "transparentPixels": 5927,
+        "bounds": [
+          0,
+          0,
+          110,
+          166
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-knapp-heavy-armor/foot-armor-front.png",
+        "width": 110,
+        "height": 167,
+        "sha256": "d8c235bf7d9b09cf8b8a8ea4561836cf0c87c58f58ee6ea2b1fba4ef80284d31",
+        "bytes": 31509,
+        "visiblePixels": 12331,
+        "transparentPixels": 6039,
+        "bounds": [
+          0,
+          0,
+          110,
+          167
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-knapp-heavy-armor/neck-wrap.png",
+        "width": 615,
+        "height": 542,
+        "sha256": "79e30069204e813ee033c833e8b27e8a369d2efef37402656de08196f7a5b91d",
+        "bytes": 402620,
+        "visiblePixels": 175745,
+        "transparentPixels": 157585,
+        "bounds": [
+          0,
+          0,
+          615,
+          542
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-knapp-heavy-armor/upper-arm-armor-back.png",
+        "width": 509,
+        "height": 728,
+        "sha256": "50fcef01715267f51e4369a62f8335d75ef5e86d1b77ef954db16758296b5bdf",
+        "bytes": 365494,
+        "visiblePixels": 162066,
+        "transparentPixels": 208486,
+        "bounds": [
+          47,
+          53,
+          469,
+          674
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-knapp-heavy-armor/upper-arm-armor-front.png",
+        "width": 510,
+        "height": 729,
+        "sha256": "6a05de7c9e109e08620ebbc7e43815b39b0e5449af7c8f3ee4a9b7cd0c148b86",
+        "bytes": 369789,
+        "visiblePixels": 162618,
+        "transparentPixels": 209172,
+        "bounds": [
+          41,
+          54,
+          467,
+          674
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-knapp-heavy-armor/full.png",
+        "width": 1024,
+        "height": 1536,
+        "sha256": "63be9ad2217358787a9a5c53a9a94fddb93799645ace260ec39948d0ea2c530c",
+        "bytes": 1161811,
+        "visiblePixels": 515292,
+        "transparentPixels": 1057572,
+        "bounds": [
+          159,
+          82,
+          869,
+          1464
+        ]
+      },
+      {
+        "path": "public/assets/produced-arsenal/user-series03-knapp-heavy-armor-weapon-1.png",
+        "width": 117,
+        "height": 122,
+        "sha256": "ddd9274a3ca29c07a219cd80088a0680fbf12f053a8c88ce856ae445b190d011",
+        "bytes": 26344,
+        "visiblePixels": 9665,
+        "transparentPixels": 4609,
+        "bounds": [
+          0,
+          0,
+          117,
+          122
+        ]
+      },
+      {
+        "path": "public/assets/produced-arsenal/user-series03-knapp-heavy-armor-weapon-2.png",
+        "width": 117,
+        "height": 119,
+        "sha256": "88c989493e24579d5feb4de15d83dd4369d9fe53e23ebac492176f9d2a8f287a",
+        "bytes": 25695,
+        "visiblePixels": 9425,
+        "transparentPixels": 4498,
+        "bounds": [
+          0,
+          0,
+          117,
+          119
+        ]
+      },
+      {
+        "path": "public/assets/produced-arsenal/user-series03-knapp-heavy-armor-weapon-3.png",
+        "width": 80,
+        "height": 241,
+        "sha256": "4c617d5c53a1bf793b9c5f9c897017d8557a1114f511d7c51587688759371dee",
+        "bytes": 24573,
+        "visiblePixels": 9167,
+        "transparentPixels": 10113,
+        "bounds": [
+          0,
+          0,
+          80,
+          241
+        ]
+      }
+    ],
+    "artStatus": "generated-unvalidated",
+    "canonicalFidelity": "not-certified-1-to-1",
+    "bodyHandSideBoundary": 0.2,
+    "series": "series03",
+    "sourceReferenceSha256": "424df432d2211e213bb2a4896f64051b61f5797070ae5e9953a56d1750f01e1e",
+    "layoutSha256": "96eeeaeaa4790c7e28fe45f00e8dc7a2b69182ab5eb377e3a1a7eb6469258776",
+    "inventorySubjectSha256": "703622d58fed94b8c9a5d28a8157c774d73d695baeee8dcdfa7b7613d980411d",
+    "sourceBodyOverride": {
+      "path": "production/user-variants-series03/generated/series03-knapp-heavy-armor-body-corrected.png",
+      "sha256": "baa3ed17859f3c675b796a47b194fa5e23a58af7034f0b0a8a1788a8dc115cd1"
+    }
+  }
+}

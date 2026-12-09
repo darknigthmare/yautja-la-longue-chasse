@@ -1,0 +1,37 @@
+✔ a valid fresh pose in a queued batch immediately repairs the clock before any view call (4.245024ms)
+✔ coalescing does not invent a fresh timestamp for an old or aged baseline pose (0.435505ms)
+✔ the 25ms cue budget consumes throttled IDs without replay or replacing an existing cue anchor (0.487652ms)
+✔ a stale event ID in a delayed batch cannot acquire the newer pose timestamp (0.379421ms)
+✔ reordered sequence/source time, wrong identity and backwards receipt time cannot alter the current snapshot (0.651354ms)
+✔ native equipped snapshot copies modules, per-piece pigments, optics, wear and equipped slots without save data (3.170142ms)
+✔ untrusted appearance has no arbitrary source, unknown fields, inventory content or unconstrained catalogue IDs (1.315397ms)
+✔ visual assemblies omit backpack inventory and constrain nested color keys before canonical wire acceptance (1.325312ms)
+✔ pose/aim/mask/leap/heat fields and finite numbers are bounded; optional legacy cosmetic data stays optional (0.726345ms)
+✔ membership, session and appearance revision own the cache; stale packets cannot restore departed hunters (1.737111ms)
+✔ transient cues use monotonic local time mapping and high-water sequences; first snapshots and duplicate cues never replay (0.58109ms)
+✔ late-join baseline carries its age and establishes anti-replay marks without pretending an old pose is fresh (0.457447ms)
+✔ presentation memory remains bounded to membership; thousands of unjoined senders allocate nothing (1.076723ms)
+✔ actual Realtime clients send native profiles once, reannounce to new memberships, preserve legacy state, reject replays and bound inbox (28.748352ms)
+✔ client/server cosmetic parsers reject unknown envelope fields and malicious server snapshots while old frames remain playable (1.679216ms)
+✔ real loopback WS service and browser clients replicate profile, poses and cues; late join, leave and legacy movement stay functional (1513.742751ms)
+✔ receiver limits expensive appearance churn and rapid cue floods without allocating more state (7.055506ms)
+✔ real room rejects spoofed IDs, old revisions, out-of-order frames, unknown URLs and oversized websocket payloads (333.202708ms)
+✔ vocal packets have a closed cue/variant/mask/duration contract and no asset paths or replay fields (2.887465ms)
+✔ both transports validate the optional envelope while legacy V269 pose parsing remains strict (1.61377ms)
+✔ a live voice uses the established monotonic peer mapping and keeps explicit variant and real duration (2.278133ms)
+✔ duplicates, delayed starts, future timestamps and out-of-order stops are consumed without later replay (1.776891ms)
+✔ pre-appearance, unknown-session and departed events allocate no history; cosmetic revisions invalidate active voices (3.982827ms)
+✔ expired or stale voices never revive after pose freshness returns (0.442706ms)
+✔ start cadence is bounded while an accepted voice always retains one immediate stop (0.35146ms)
+✔ outgoing calls are immediate only, validated, monotonic and never queued through reconnect (0.390348ms)
+✔ actual Realtime clients send start/stop with differing clock origins and never reannounce a playing voice to late joins (11.551723ms)
+✔ real loopback WS clients deliver transient voices, stop immediately, and give new members no audio replay (328.683037ms)
+✔ the real WS relay derives vocal ownership from the socket seat and consumes stale/replayed sequences (211.729159ms)
+ℹ tests 29
+ℹ suites 0
+ℹ pass 29
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4030.351463

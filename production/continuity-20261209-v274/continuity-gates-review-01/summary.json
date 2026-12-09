@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "status": "BOTH_CONTINUITY_GATES_REMAIN_FAIL",
+  "attemptsEach": 1,
+  "sourceStable": true,
+  "gates": [
+    {
+      "directory": "production/continuity-20261209-v274/isles-receiver13-after-01",
+      "reportSha256": "d454f7c27d6f030352308bb4aa845a2575c27e10eb48ecb38ced12254ef581f3",
+      "status": "FAIL",
+      "expectedChecks": 13,
+      "originalPass": 1,
+      "originalFail": 1,
+      "originalRows": 2,
+      "sceneSha256": "97086f9af7e445b9a1f083239b2e0fc5eacf6bc50dd542cba10b070d0f909a77",
+      "sourcesComparedWithCapturedGraph": 706,
+      "changedSourcesAtReview": [],
+      "missingSourcesAtReview": [],
+      "errors": [],
+      "warnings": [],
+      "nativePublicServerErrors": [],
+      "nativeHttpErrors": [],
+      "nativeAudioServerErrors": [],
+      "capturedImages": 1
+    },
+    {
+      "directory": "production/continuity-20261209-v274/isles-multiclient21-after-01",
+      "reportSha256": "312d43816ff1bb57cc87a65cb291b88859bc3bb19d58ef906bcc1e0c62b4b3a1",
+      "status": "FAIL",
+      "expectedChecks": 21,
+      "originalPass": 3,
+      "originalFail": 0,
+      "originalRows": 3,
+      "sceneSha256": "97086f9af7e445b9a1f083239b2e0fc5eacf6bc50dd542cba10b070d0f909a77",
+      "sourcesComparedWithCapturedGraph": 704,
+      "changedSourcesAtReview": [],
+      "missingSourcesAtReview": [],
+      "errors": [],
+      "warnings": [],
+      "nativePublicServerErrors": [],
+      "nativeHttpErrors": [],
+      "nativeAudioServerErrors": [],
+      "capturedImages": 7
+    }
+  ],
+  "interpretation": "Targeted pixel/shadow PASS is separate from these continuity FAIL results. Unreached lifecycle/cleanup stages are not validated. No retry or threshold change."
+}

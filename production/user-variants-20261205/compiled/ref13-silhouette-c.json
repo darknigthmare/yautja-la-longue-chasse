@@ -1,0 +1,1275 @@
+{
+  "variant": {
+    "id": "ref13-silhouette-c",
+    "name": "Figure ramassée à deux émetteurs bleus",
+    "referenceId": "ref-13",
+    "description": "Armure sombre rouge/brun; Posture très ramassée vue de biais; Bras griffu vers le bas.",
+    "fullBodySrc": "/assets/user-variants/ref13-silhouette-c/full.png",
+    "referenceSrc": "/assets/user-variants/ref-13.webp",
+    "bindPoints": {
+      "root": {
+        "x": 128,
+        "y": 366
+      },
+      "pelvis": {
+        "x": 128.0,
+        "y": 177.9
+      },
+      "torso": {
+        "x": 128.0,
+        "y": 177.9
+      },
+      "head": {
+        "x": 128.0,
+        "y": 88.98
+      },
+      "armBackUpper": {
+        "x": 90.29271,
+        "y": 102.66
+      },
+      "armBackLower": {
+        "x": 71.43907,
+        "y": 148.83
+      },
+      "handBack": {
+        "x": 56.01336,
+        "y": 195.0
+      },
+      "armFrontUpper": {
+        "x": 165.70729,
+        "y": 102.66
+      },
+      "armFrontLower": {
+        "x": 184.56093,
+        "y": 148.83
+      },
+      "handFront": {
+        "x": 199.98664,
+        "y": 195.0
+      },
+      "legBackUpper": {
+        "x": 107.43239,
+        "y": 195.0
+      },
+      "legBackLower": {
+        "x": 93.72065,
+        "y": 263.4
+      },
+      "footBack": {
+        "x": 86.86478,
+        "y": 342.06
+      },
+      "legFrontUpper": {
+        "x": 148.56761,
+        "y": 195.0
+      },
+      "legFrontLower": {
+        "x": 162.27935,
+        "y": 263.4
+      },
+      "footFront": {
+        "x": 169.13522,
+        "y": 342.06
+      }
+    },
+    "artStatus": "generated-unvalidated",
+    "fidelityNote": "Référence utilisateur conservée. 1080 × 570 : silhouettes de 250–300 px de haut, six poses très différentes ; identification et microdétails non certifiables. Parties cachées/reconstituées : Tête et jambes difficiles à dissocier, Sous-couches et détails arrière. Tête et jambes très difficiles à lire dans source; face sans biomask reconstruite, pas de certification 1:1.; Deux émetteurs bleus traités comme armes plasma-caster pour compatibilité de slot; fonction canonique non certifiée.; Lame également visible portée sur le corps équipé.; Deux genouillères détachées par polygons depuis le personnage natif, sans repeindre ni compléter les surfaces cachées.",
+    "defaultPartIds": [
+      "ref13-silhouette-c-head",
+      "ref13-silhouette-c-torso",
+      "ref13-silhouette-c-pelvis",
+      "ref13-silhouette-c-upper-arm-back",
+      "ref13-silhouette-c-upper-arm-front",
+      "ref13-silhouette-c-forearm-back",
+      "ref13-silhouette-c-forearm-front",
+      "ref13-silhouette-c-hand-back",
+      "ref13-silhouette-c-hand-front",
+      "ref13-silhouette-c-thigh-back",
+      "ref13-silhouette-c-thigh-front",
+      "ref13-silhouette-c-shin-back",
+      "ref13-silhouette-c-shin-front",
+      "ref13-silhouette-c-foot-back",
+      "ref13-silhouette-c-foot-front",
+      "ref13-silhouette-c-dreads",
+      "ref13-silhouette-c-shoulder-back",
+      "ref13-silhouette-c-shoulder-front",
+      "ref13-silhouette-c-chest",
+      "ref13-silhouette-c-gauntlet-back",
+      "ref13-silhouette-c-gauntlet-front",
+      "ref13-silhouette-c-belt",
+      "ref13-silhouette-c-thigh-armor-back",
+      "ref13-silhouette-c-thigh-armor-front",
+      "ref13-silhouette-c-greave-back",
+      "ref13-silhouette-c-greave-front",
+      "ref13-silhouette-c-knee-back",
+      "ref13-silhouette-c-knee-front"
+    ],
+    "weaponEntryIds": [
+      "user-ref13-silhouette-c-weapon-1",
+      "user-ref13-silhouette-c-weapon-2",
+      "user-ref13-silhouette-c-weapon-3"
+    ]
+  },
+  "parts": [
+    {
+      "id": "ref13-silhouette-c-head",
+      "variantId": "ref13-silhouette-c",
+      "slot": "head",
+      "name": "Tête",
+      "src": "/assets/user-variants/ref13-silhouette-c/head.png",
+      "bone": "head",
+      "z": 40,
+      "placement": {
+        "x": 94.2761,
+        "y": 27.57077,
+        "width": 68.63805,
+        "height": 74.58933
+      },
+      "removable": false
+    },
+    {
+      "id": "ref13-silhouette-c-torso",
+      "variantId": "ref13-silhouette-c",
+      "slot": "torso",
+      "name": "Torse",
+      "src": "/assets/user-variants/ref13-silhouette-c/torso.png",
+      "bone": "torso",
+      "z": 25,
+      "placement": {
+        "x": 78.00928,
+        "y": 76.37123,
+        "width": 100.77494,
+        "height": 118.62877
+      },
+      "removable": false
+    },
+    {
+      "id": "ref13-silhouette-c-pelvis",
+      "variantId": "ref13-silhouette-c",
+      "slot": "pelvis",
+      "name": "Bassin",
+      "src": "/assets/user-variants/ref13-silhouette-c/pelvis.png",
+      "bone": "pelvis",
+      "z": 27,
+      "placement": {
+        "x": 91.89559,
+        "y": 155.72158,
+        "width": 73.00232,
+        "height": 94.42691
+      },
+      "removable": false
+    },
+    {
+      "id": "ref13-silhouette-c-upper-arm-back",
+      "variantId": "ref13-silhouette-c",
+      "slot": "upper-arm-back",
+      "name": "Bras arrière",
+      "src": "/assets/user-variants/ref13-silhouette-c/upper-arm-back.png",
+      "bone": "armBackUpper",
+      "z": 18,
+      "placement": {
+        "x": 60.94896,
+        "y": 90.25754,
+        "width": 42.45244,
+        "height": 69.82831
+      },
+      "removable": false
+    },
+    {
+      "id": "ref13-silhouette-c-upper-arm-front",
+      "variantId": "ref13-silhouette-c",
+      "slot": "upper-arm-front",
+      "name": "Bras avant",
+      "src": "/assets/user-variants/ref13-silhouette-c/upper-arm-front.png",
+      "bone": "armFrontUpper",
+      "z": 35,
+      "placement": {
+        "x": 152.99536,
+        "y": 89.86079,
+        "width": 42.84919,
+        "height": 70.22506
+      },
+      "removable": false
+    },
+    {
+      "id": "ref13-silhouette-c-forearm-back",
+      "variantId": "ref13-silhouette-c",
+      "slot": "forearm-back",
+      "name": "Avant-bras arrière",
+      "src": "/assets/user-variants/ref13-silhouette-c/forearm-back.png",
+      "bone": "armBackLower",
+      "z": 20,
+      "placement": {
+        "x": 49.83991,
+        "y": 137.86775,
+        "width": 35.3109,
+        "height": 65.06729
+      },
+      "removable": false
+    },
+    {
+      "id": "ref13-silhouette-c-forearm-front",
+      "variantId": "ref13-silhouette-c",
+      "slot": "forearm-front",
+      "name": "Avant-bras avant",
+      "src": "/assets/user-variants/ref13-silhouette-c/forearm-front.png",
+      "bone": "armFrontLower",
+      "z": 37,
+      "placement": {
+        "x": 170.84919,
+        "y": 137.86775,
+        "width": 36.50116,
+        "height": 65.06729
+      },
+      "removable": false
+    },
+    {
+      "id": "ref13-silhouette-c-hand-back",
+      "variantId": "ref13-silhouette-c",
+      "slot": "hand-back",
+      "name": "Main arrière",
+      "src": "/assets/user-variants/ref13-silhouette-c/hand-back.png",
+      "bone": "handBack",
+      "z": 51,
+      "placement": {
+        "x": 46.26914,
+        "y": 187.46172,
+        "width": 28.96288,
+        "height": 42.45244
+      },
+      "removable": false
+    },
+    {
+      "id": "ref13-silhouette-c-hand-front",
+      "variantId": "ref13-silhouette-c",
+      "slot": "hand-front",
+      "name": "Main avant",
+      "src": "/assets/user-variants/ref13-silhouette-c/hand-front.png",
+      "bone": "handFront",
+      "z": 52,
+      "placement": {
+        "x": 182.35499,
+        "y": 187.46172,
+        "width": 28.96288,
+        "height": 42.45244
+      },
+      "removable": false
+    },
+    {
+      "id": "ref13-silhouette-c-thigh-back",
+      "variantId": "ref13-silhouette-c",
+      "slot": "thigh-back",
+      "name": "Cuisse arrière",
+      "src": "/assets/user-variants/ref13-silhouette-c/thigh-back.png",
+      "bone": "legBackUpper",
+      "z": 12,
+      "placement": {
+        "x": 81.58005,
+        "y": 178.73318,
+        "width": 32.93039,
+        "height": 98.39443
+      },
+      "removable": false
+    },
+    {
+      "id": "ref13-silhouette-c-thigh-front",
+      "variantId": "ref13-silhouette-c",
+      "slot": "thigh-front",
+      "name": "Cuisse avant",
+      "src": "/assets/user-variants/ref13-silhouette-c/thigh-front.png",
+      "bone": "legFrontUpper",
+      "z": 28,
+      "placement": {
+        "x": 141.48956,
+        "y": 178.73318,
+        "width": 33.7239,
+        "height": 98.39443
+      },
+      "removable": false
+    },
+    {
+      "id": "ref13-silhouette-c-shin-back",
+      "variantId": "ref13-silhouette-c",
+      "slot": "shin-back",
+      "name": "Jambe arrière",
+      "src": "/assets/user-variants/ref13-silhouette-c/shin-back.png",
+      "bone": "legBackLower",
+      "z": 14,
+      "placement": {
+        "x": 72.058,
+        "y": 249.75174,
+        "width": 36.50116,
+        "height": 101.9652
+      },
+      "removable": false
+    },
+    {
+      "id": "ref13-silhouette-c-shin-front",
+      "variantId": "ref13-silhouette-c",
+      "slot": "shin-front",
+      "name": "Jambe avant",
+      "src": "/assets/user-variants/ref13-silhouette-c/shin-front.png",
+      "bone": "legFrontLower",
+      "z": 30,
+      "placement": {
+        "x": 148.63109,
+        "y": 249.75174,
+        "width": 36.89791,
+        "height": 101.9652
+      },
+      "removable": false
+    },
+    {
+      "id": "ref13-silhouette-c-foot-back",
+      "variantId": "ref13-silhouette-c",
+      "slot": "foot-back",
+      "name": "Pied arrière",
+      "src": "/assets/user-variants/ref13-silhouette-c/foot-back.png",
+      "bone": "footBack",
+      "z": 16,
+      "placement": {
+        "x": 58.17169,
+        "y": 332.67285,
+        "width": 41.65893,
+        "height": 30.54988
+      },
+      "removable": false
+    },
+    {
+      "id": "ref13-silhouette-c-foot-front",
+      "variantId": "ref13-silhouette-c",
+      "slot": "foot-front",
+      "name": "Pied avant",
+      "src": "/assets/user-variants/ref13-silhouette-c/foot-front.png",
+      "bone": "footFront",
+      "z": 32,
+      "placement": {
+        "x": 157.35963,
+        "y": 332.67285,
+        "width": 42.45244,
+        "height": 30.15313
+      },
+      "removable": false
+    },
+    {
+      "id": "ref13-silhouette-c-dreads",
+      "variantId": "ref13-silhouette-c",
+      "slot": "dreads",
+      "name": "Dreadlocks noirs",
+      "src": "/assets/user-variants/ref13-silhouette-c/dreads.png",
+      "bone": "head",
+      "z": 62,
+      "placement": {
+        "x": 85.97489,
+        "y": 30.06366,
+        "width": 82.81428,
+        "height": 99.04252
+      },
+      "removable": true
+    },
+    {
+      "id": "ref13-silhouette-c-shoulder-back",
+      "variantId": "ref13-silhouette-c",
+      "slot": "shoulder-back",
+      "name": "Épaulière gauche image",
+      "src": "/assets/user-variants/ref13-silhouette-c/shoulder-back.png",
+      "bone": "armBackUpper",
+      "z": 45,
+      "placement": {
+        "x": 69.4944,
+        "y": 74.93611,
+        "width": 37.49304,
+        "height": 49.72338
+      },
+      "removable": true
+    },
+    {
+      "id": "ref13-silhouette-c-shoulder-front",
+      "variantId": "ref13-silhouette-c",
+      "slot": "shoulder-front",
+      "name": "Épaulière droite image",
+      "src": "/assets/user-variants/ref13-silhouette-c/shoulder-front.png",
+      "bone": "armFrontUpper",
+      "z": 46,
+      "placement": {
+        "x": 157.2528,
+        "y": 76.55309,
+        "width": 38.72915,
+        "height": 48.51065
+      },
+      "removable": true
+    },
+    {
+      "id": "ref13-silhouette-c-chest",
+      "variantId": "ref13-silhouette-c",
+      "slot": "chest",
+      "name": "Harnais brun rouge",
+      "src": "/assets/user-variants/ref13-silhouette-c/chest.png",
+      "bone": "torso",
+      "z": 44,
+      "placement": {
+        "x": 88.44694,
+        "y": 102.82963,
+        "width": 78.28221,
+        "height": 58.21285
+      },
+      "removable": true
+    },
+    {
+      "id": "ref13-silhouette-c-gauntlet-back",
+      "variantId": "ref13-silhouette-c",
+      "slot": "gauntlet-back",
+      "name": "Gantelet gauche image",
+      "src": "/assets/user-variants/ref13-silhouette-c/gauntlet-back.png",
+      "bone": "armBackLower",
+      "z": 47,
+      "placement": {
+        "x": 42.01639,
+        "y": 144.01364,
+        "width": 33.11922,
+        "height": 54.6748
+      },
+      "removable": true
+    },
+    {
+      "id": "ref13-silhouette-c-gauntlet-front",
+      "variantId": "ref13-silhouette-c",
+      "slot": "gauntlet-front",
+      "name": "Gantelet droit image",
+      "src": "/assets/user-variants/ref13-silhouette-c/gauntlet-front.png",
+      "bone": "armFrontLower",
+      "z": 48,
+      "placement": {
+        "x": 175.91536,
+        "y": 143.18722,
+        "width": 39.72097,
+        "height": 54.71067
+      },
+      "removable": true
+    },
+    {
+      "id": "ref13-silhouette-c-belt",
+      "variantId": "ref13-silhouette-c",
+      "slot": "belt",
+      "name": "Ceinture blindée et pagne",
+      "src": "/assets/user-variants/ref13-silhouette-c/belt.png",
+      "bone": "pelvis",
+      "z": 53,
+      "placement": {
+        "x": 82.67876,
+        "y": 156.19155,
+        "width": 90.23045,
+        "height": 83.27666
+      },
+      "removable": true
+    },
+    {
+      "id": "ref13-silhouette-c-thigh-armor-back",
+      "variantId": "ref13-silhouette-c",
+      "slot": "thigh-armor-back",
+      "name": "Plaque cuisse gauche image",
+      "src": "/assets/user-variants/ref13-silhouette-c/thigh-armor-back.png",
+      "bone": "legBackUpper",
+      "z": 36,
+      "placement": {
+        "x": 75.67463,
+        "y": 177.61717,
+        "width": 46.55736,
+        "height": 72.36173
+      },
+      "removable": true
+    },
+    {
+      "id": "ref13-silhouette-c-thigh-armor-front",
+      "variantId": "ref13-silhouette-c",
+      "slot": "thigh-armor-front",
+      "name": "Plaque cuisse droite image",
+      "src": "/assets/user-variants/ref13-silhouette-c/thigh-armor-front.png",
+      "bone": "legFrontUpper",
+      "z": 38,
+      "placement": {
+        "x": 133.35615,
+        "y": 177.61717,
+        "width": 45.73328,
+        "height": 72.36173
+      },
+      "removable": true
+    },
+    {
+      "id": "ref13-silhouette-c-greave-back",
+      "variantId": "ref13-silhouette-c",
+      "slot": "greave-back",
+      "name": "Jambière gauche image",
+      "src": "/assets/user-variants/ref13-silhouette-c/greave-back.png",
+      "bone": "legBackLower",
+      "z": 39,
+      "placement": {
+        "x": 74.94232,
+        "y": 269.74767,
+        "width": 43.9016,
+        "height": 82.14331
+      },
+      "removable": true
+    },
+    {
+      "id": "ref13-silhouette-c-greave-front",
+      "variantId": "ref13-silhouette-c",
+      "slot": "greave-front",
+      "name": "Jambière droite image",
+      "src": "/assets/user-variants/ref13-silhouette-c/greave-front.png",
+      "bone": "legFrontLower",
+      "z": 41,
+      "placement": {
+        "x": 144.1603,
+        "y": 269.74845,
+        "width": 43.07734,
+        "height": 82.1414
+      },
+      "removable": true
+    },
+    {
+      "id": "ref13-silhouette-c-knee-back",
+      "variantId": "ref13-silhouette-c",
+      "slot": "knee-back",
+      "name": "Genouillère sombre gauche image",
+      "src": "/assets/user-variants/ref13-silhouette-c/knee-back.png",
+      "bone": "legBackLower",
+      "z": 42,
+      "placement": {
+        "x": 81.03078,
+        "y": 241.89367,
+        "width": 34.60895,
+        "height": 34.76601
+      },
+      "removable": true
+    },
+    {
+      "id": "ref13-silhouette-c-knee-front",
+      "variantId": "ref13-silhouette-c",
+      "slot": "knee-front",
+      "name": "Genouillère sombre droite image",
+      "src": "/assets/user-variants/ref13-silhouette-c/knee-front.png",
+      "bone": "legFrontLower",
+      "z": 42,
+      "placement": {
+        "x": 146.95254,
+        "y": 241.89367,
+        "width": 34.60895,
+        "height": 34.76601
+      },
+      "removable": true
+    }
+  ],
+  "weapons": [
+    {
+      "id": "user-ref13-silhouette-c-weapon-1",
+      "label": "Émetteur dorsal bleu gauche · Figure ramassée à deux émetteurs bleus",
+      "family": "plasma-caster",
+      "character": "Figure ramassée à deux émetteurs bleus",
+      "binding": {
+        "kind": "weapon",
+        "id": "plasma-caster"
+      },
+      "referenceIds": [
+        "ref-13"
+      ],
+      "sourceUrls": [],
+      "defaultAssetId": "user-ref13-silhouette-c-weapon-1",
+      "visuals": [
+        {
+          "assetId": "user-ref13-silhouette-c-weapon-1",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "single-component",
+      "note": "Adaptation de la référence utilisateur b33d2d2a85e72f6ddb261854b433ac94.webp. Arme séparée du personnage ; surfaces cachées et petits détails reconstruits. Calage de travail.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    },
+    {
+      "id": "user-ref13-silhouette-c-weapon-2",
+      "label": "Émetteur dorsal bleu droit · Figure ramassée à deux émetteurs bleus",
+      "family": "plasma-caster",
+      "character": "Figure ramassée à deux émetteurs bleus",
+      "binding": {
+        "kind": "weapon",
+        "id": "plasma-caster"
+      },
+      "referenceIds": [
+        "ref-13"
+      ],
+      "sourceUrls": [],
+      "defaultAssetId": "user-ref13-silhouette-c-weapon-2",
+      "visuals": [
+        {
+          "assetId": "user-ref13-silhouette-c-weapon-2",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "single-component",
+      "note": "Adaptation de la référence utilisateur b33d2d2a85e72f6ddb261854b433ac94.webp. Arme séparée du personnage ; surfaces cachées et petits détails reconstruits. Calage de travail.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    },
+    {
+      "id": "user-ref13-silhouette-c-weapon-3",
+      "label": "Lame noire ramifiée longue · Figure ramassée à deux émetteurs bleus",
+      "family": "wristblades",
+      "character": "Figure ramassée à deux émetteurs bleus",
+      "binding": {
+        "kind": "weapon",
+        "id": "wristblades"
+      },
+      "referenceIds": [
+        "ref-13"
+      ],
+      "sourceUrls": [],
+      "defaultAssetId": "user-ref13-silhouette-c-weapon-3",
+      "visuals": [
+        {
+          "assetId": "user-ref13-silhouette-c-weapon-3",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "single-component",
+      "note": "Adaptation de la référence utilisateur b33d2d2a85e72f6ddb261854b433ac94.webp. Arme séparée du personnage ; surfaces cachées et petits détails reconstruits. Calage de travail.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    }
+  ],
+  "weaponAssets": [
+    {
+      "id": "user-ref13-silhouette-c-weapon-1",
+      "src": "/assets/produced-arsenal/user-ref13-silhouette-c-weapon-1.png",
+      "width": 157,
+      "height": 116,
+      "bounds": {
+        "x": 5,
+        "y": 1,
+        "width": 151,
+        "height": 114
+      },
+      "pivot": {
+        "x": 117.75,
+        "y": 81.19999999999999
+      },
+      "pivotStatus": "source-kit-grip-working-registration",
+      "registration": {
+        "anchor": "shoulder-cannon",
+        "rigPivot": {
+          "x": 161,
+          "y": 126
+        },
+        "longSideRigPx": 90,
+        "rotationDegrees": 0,
+        "status": "working-placement",
+        "flipX": true
+      },
+      "sha256": "0911d3e1c49d151a89eff9f6853c50f5c5497b5266fdf22602243389a99e5bf5",
+      "bytes": 18306,
+      "referenceIds": [
+        "ref-13"
+      ],
+      "sourceUrls": [],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "muzzle": {
+        "x": 62.800000000000004,
+        "y": 23.200000000000003
+      }
+    },
+    {
+      "id": "user-ref13-silhouette-c-weapon-2",
+      "src": "/assets/produced-arsenal/user-ref13-silhouette-c-weapon-2.png",
+      "width": 154,
+      "height": 118,
+      "bounds": {
+        "x": 5,
+        "y": 2,
+        "width": 149,
+        "height": 115
+      },
+      "pivot": {
+        "x": 115.5,
+        "y": 82.6
+      },
+      "pivotStatus": "source-kit-grip-working-registration",
+      "registration": {
+        "anchor": "shoulder-cannon",
+        "rigPivot": {
+          "x": 161,
+          "y": 126
+        },
+        "longSideRigPx": 90,
+        "rotationDegrees": 0,
+        "status": "working-placement",
+        "flipX": true
+      },
+      "sha256": "c910cf9aa052554883550385c1269e996723af06d1303c04e6c8ae8b27262ad1",
+      "bytes": 18035,
+      "referenceIds": [
+        "ref-13"
+      ],
+      "sourceUrls": [],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "muzzle": {
+        "x": 61.6,
+        "y": 23.6
+      }
+    },
+    {
+      "id": "user-ref13-silhouette-c-weapon-3",
+      "src": "/assets/produced-arsenal/user-ref13-silhouette-c-weapon-3.png",
+      "width": 454,
+      "height": 109,
+      "bounds": {
+        "x": 1,
+        "y": 1,
+        "width": 452,
+        "height": 107
+      },
+      "pivot": {
+        "x": 399.52,
+        "y": 38.15
+      },
+      "pivotStatus": "source-kit-grip-working-registration",
+      "registration": {
+        "anchor": "wrist-blades",
+        "rigPivot": {
+          "x": 193,
+          "y": 185
+        },
+        "longSideRigPx": 90,
+        "rotationDegrees": 0,
+        "status": "working-placement"
+      },
+      "sha256": "c39728b063b30ca0e26c5ffeec6d702f86428a667965e2059a9b0ec5c1479f7e",
+      "bytes": 45429,
+      "referenceIds": [
+        "ref-13"
+      ],
+      "sourceUrls": [],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    }
+  ],
+  "verification": {
+    "id": "ref13-silhouette-c",
+    "sourceKitSha256": "a1ef15e7687fe20ef0e39e08b3acc99c9e7bcb0fd51cb91fc10ca1c14372ada4",
+    "equipmentSources": {},
+    "fullCrop": [
+      0,
+      0,
+      518,
+      886
+    ],
+    "bodyCrop": [
+      528,
+      24,
+      432,
+      862
+    ],
+    "sourceBodySize": [
+      432,
+      862
+    ],
+    "bodyPartCount": 15,
+    "bodyReconstructionMaxRGBAError": 0,
+    "gearCount": 13,
+    "weaponCount": 3,
+    "assets": [
+      {
+        "path": "public/assets/user-variants/ref13-silhouette-c/head.png",
+        "width": 173,
+        "height": 188,
+        "sha256": "648ea9117f766f500d07a7187a6adac6337bc86f8c5436fecae312431dc0209e",
+        "bytes": 45919,
+        "visiblePixels": 15833,
+        "transparentPixels": 16691,
+        "bounds": [
+          0,
+          0,
+          173,
+          188
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref13-silhouette-c/torso.png",
+        "width": 254,
+        "height": 299,
+        "sha256": "0e1c48d27e538cb853ded771a7c4f99eff93f3092a334867b7da811cefe0a322",
+        "bytes": 115656,
+        "visiblePixels": 43530,
+        "transparentPixels": 32416,
+        "bounds": [
+          0,
+          0,
+          254,
+          299
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref13-silhouette-c/pelvis.png",
+        "width": 184,
+        "height": 238,
+        "sha256": "c97d331cc290a38d9a24293d397b65a1fd9eb2e321047d27fb549dec5f1a8a84",
+        "bytes": 58382,
+        "visiblePixels": 23114,
+        "transparentPixels": 20678,
+        "bounds": [
+          0,
+          0,
+          184,
+          238
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref13-silhouette-c/upper-arm-back.png",
+        "width": 107,
+        "height": 176,
+        "sha256": "dda68fa993d4eec442323903fa8ddc247ae4a22375546d6db8129b58afd1c201",
+        "bytes": 23373,
+        "visiblePixels": 8039,
+        "transparentPixels": 10793,
+        "bounds": [
+          0,
+          0,
+          107,
+          176
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref13-silhouette-c/upper-arm-front.png",
+        "width": 108,
+        "height": 177,
+        "sha256": "2ca92eb1bf3c0110aa67e2899840f62a86b36b4f37633dacec5d650871dd9443",
+        "bytes": 24927,
+        "visiblePixels": 8400,
+        "transparentPixels": 10716,
+        "bounds": [
+          0,
+          0,
+          108,
+          177
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref13-silhouette-c/forearm-back.png",
+        "width": 89,
+        "height": 164,
+        "sha256": "7a51c00a7bfe5e5dc6c57c46004d662bd0d8bba5fea4cad9672eb75bb118bb95",
+        "bytes": 21149,
+        "visiblePixels": 7272,
+        "transparentPixels": 7324,
+        "bounds": [
+          0,
+          0,
+          89,
+          164
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref13-silhouette-c/forearm-front.png",
+        "width": 92,
+        "height": 164,
+        "sha256": "303541b23c10dae72802095cb9db4b4c3d8ed5fabb158346bc692bfda01c361a",
+        "bytes": 21847,
+        "visiblePixels": 7416,
+        "transparentPixels": 7672,
+        "bounds": [
+          0,
+          0,
+          92,
+          164
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref13-silhouette-c/hand-back.png",
+        "width": 73,
+        "height": 107,
+        "sha256": "e4ecd07b9b5de86e569b00cb0345aac9cbbe5fd70c0960c55f059801d6b6836d",
+        "bytes": 12155,
+        "visiblePixels": 3750,
+        "transparentPixels": 4061,
+        "bounds": [
+          0,
+          0,
+          73,
+          107
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref13-silhouette-c/hand-front.png",
+        "width": 73,
+        "height": 107,
+        "sha256": "0b29fbd9bc90574b3f2a03b30c673c983633168dbef9c0ed9972f2007c8cf7df",
+        "bytes": 12325,
+        "visiblePixels": 3832,
+        "transparentPixels": 3979,
+        "bounds": [
+          0,
+          0,
+          73,
+          107
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref13-silhouette-c/thigh-back.png",
+        "width": 83,
+        "height": 248,
+        "sha256": "8f10d6a1caf72f3fd3979932ff5bf55523481d57b4a63a64d6539df9fdb51968",
+        "bytes": 38563,
+        "visiblePixels": 14782,
+        "transparentPixels": 5802,
+        "bounds": [
+          0,
+          0,
+          83,
+          248
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref13-silhouette-c/thigh-front.png",
+        "width": 85,
+        "height": 248,
+        "sha256": "a6178d37715e6ff5215fa4ac5ab7bab1ccf85878874a38ad410946354c0c5d38",
+        "bytes": 40333,
+        "visiblePixels": 15315,
+        "transparentPixels": 5765,
+        "bounds": [
+          0,
+          0,
+          85,
+          248
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref13-silhouette-c/shin-back.png",
+        "width": 92,
+        "height": 257,
+        "sha256": "c387bb088421c914dc003e5cd4bb56efc3fdcce01a4a017295ce1c0999318b5c",
+        "bytes": 38157,
+        "visiblePixels": 14040,
+        "transparentPixels": 9604,
+        "bounds": [
+          0,
+          0,
+          92,
+          257
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref13-silhouette-c/shin-front.png",
+        "width": 93,
+        "height": 257,
+        "sha256": "185adf6a0a32473ea08f3f436caf440636888a5e8b0041ddb6a38f91e196911e",
+        "bytes": 38446,
+        "visiblePixels": 14151,
+        "transparentPixels": 9750,
+        "bounds": [
+          0,
+          0,
+          93,
+          257
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref13-silhouette-c/foot-back.png",
+        "width": 105,
+        "height": 77,
+        "sha256": "44584fd978d0cdf876bc9351de1b6b7c7bee56c0a296f1163e810f766c7681ca",
+        "bytes": 14271,
+        "visiblePixels": 4703,
+        "transparentPixels": 3382,
+        "bounds": [
+          0,
+          0,
+          105,
+          77
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref13-silhouette-c/foot-front.png",
+        "width": 107,
+        "height": 76,
+        "sha256": "aa852ae897ed7c1528e34daa70765501a4d0454ed176089ebe757ad21d272f8f",
+        "bytes": 14634,
+        "visiblePixels": 4742,
+        "transparentPixels": 3390,
+        "bounds": [
+          0,
+          0,
+          107,
+          76
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref13-silhouette-c/dreads.png",
+        "width": 217,
+        "height": 218,
+        "sha256": "36f5b330aefc42f9b15c675cc8e0c167840e575065513b2820192350078aaddc",
+        "bytes": 69726,
+        "visiblePixels": 26626,
+        "transparentPixels": 20680,
+        "bounds": [
+          0,
+          0,
+          217,
+          218
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref13-silhouette-c/shoulder-back.png",
+        "width": 129,
+        "height": 141,
+        "sha256": "6f275cbfba9fd67efcdab13d2ba8bfe72150c919cfe7ee22714144eadf6831ae",
+        "bytes": 29835,
+        "visiblePixels": 10263,
+        "transparentPixels": 7926,
+        "bounds": [
+          0,
+          0,
+          129,
+          141
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref13-silhouette-c/shoulder-front.png",
+        "width": 94,
+        "height": 144,
+        "sha256": "25e7eb8b9eb55e49aef36f4ce39a97babcc1c873d79e6f35c18ce4ce637609b4",
+        "bytes": 27871,
+        "visiblePixels": 9932,
+        "transparentPixels": 3604,
+        "bounds": [
+          0,
+          0,
+          94,
+          144
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref13-silhouette-c/chest.png",
+        "width": 187,
+        "height": 194,
+        "sha256": "b7ab66d04d635c9aabbaff5e7bce2a6bc5fd470aa4145a789c5e6789c83fcd7c",
+        "bytes": 81986,
+        "visiblePixels": 30069,
+        "transparentPixels": 6209,
+        "bounds": [
+          0,
+          0,
+          187,
+          194
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref13-silhouette-c/gauntlet-back.png",
+        "width": 132,
+        "height": 159,
+        "sha256": "044eca64d192917f927f1f5e559ab2884c9174f63ff335c7fb0ba0da6a04e9da",
+        "bytes": 27799,
+        "visiblePixels": 9005,
+        "transparentPixels": 11983,
+        "bounds": [
+          9,
+          12,
+          122,
+          144
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref13-silhouette-c/gauntlet-front.png",
+        "width": 126,
+        "height": 157,
+        "sha256": "68d194e81e2b120207021a047138e77468189ed1d81d469892a9a90172dff12a",
+        "bytes": 27647,
+        "visiblePixels": 8909,
+        "transparentPixels": 10873,
+        "bounds": [
+          7,
+          11,
+          121,
+          142
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref13-silhouette-c/belt.png",
+        "width": 192,
+        "height": 201,
+        "sha256": "6ebe0b598e2b016d487b71ef2af762212df11837de1454a3564723dfbaed15af",
+        "bytes": 68193,
+        "visiblePixels": 26133,
+        "transparentPixels": 12459,
+        "bounds": [
+          0,
+          0,
+          192,
+          201
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref13-silhouette-c/thigh-armor-back.png",
+        "width": 87,
+        "height": 141,
+        "sha256": "e79385c2abbe93dcd527d268a5f1afd33f1d64575e5f644bad66373923a85b30",
+        "bytes": 22038,
+        "visiblePixels": 7595,
+        "transparentPixels": 4672,
+        "bounds": [
+          0,
+          0,
+          87,
+          141
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref13-silhouette-c/thigh-armor-front.png",
+        "width": 86,
+        "height": 141,
+        "sha256": "7d0da12c65c034a7a02cd324198049d1f7f0661610391db85565098719f5f207",
+        "bytes": 22129,
+        "visiblePixels": 7494,
+        "transparentPixels": 4632,
+        "bounds": [
+          0,
+          0,
+          86,
+          141
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref13-silhouette-c/greave-back.png",
+        "width": 125,
+        "height": 198,
+        "sha256": "40c27602854929b9b47da69054bad5f38ffca5176d76c2ed9f0e68baceab4a3a",
+        "bytes": 37626,
+        "visiblePixels": 13673,
+        "transparentPixels": 11077,
+        "bounds": [
+          12,
+          4,
+          121,
+          194
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref13-silhouette-c/greave-front.png",
+        "width": 124,
+        "height": 198,
+        "sha256": "e93f9cf3714e10ef8ba8783621b069fbeda973965a5b1958c166bb2296e1d7a4",
+        "bytes": 37224,
+        "visiblePixels": 13439,
+        "transparentPixels": 11113,
+        "bounds": [
+          4,
+          5,
+          112,
+          194
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref13-silhouette-c/knee-back.png",
+        "width": 67,
+        "height": 81,
+        "sha256": "7ef563af46a83c31a7deb9deca600bfaa765851d1eb8a4bccf2ab07f3337189f",
+        "bytes": 10237,
+        "visiblePixels": 3609,
+        "transparentPixels": 1818,
+        "bounds": [
+          0,
+          0,
+          67,
+          81
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref13-silhouette-c/knee-front.png",
+        "width": 69,
+        "height": 81,
+        "sha256": "7cf91378881f156c95cc4e209a5462ea5ac77274de26d19835bfb0eb158f1435",
+        "bytes": 10715,
+        "visiblePixels": 3756,
+        "transparentPixels": 1833,
+        "bounds": [
+          0,
+          0,
+          69,
+          81
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref13-silhouette-c/full.png",
+        "width": 1024,
+        "height": 1536,
+        "sha256": "8136cec81d9295030db6ede00a391caa78a22a7b477163aa5ec3b2fa10fbda9d",
+        "bytes": 1169499,
+        "visiblePixels": 497610,
+        "transparentPixels": 1075254,
+        "bounds": [
+          177,
+          110,
+          858,
+          1453
+        ]
+      },
+      {
+        "path": "public/assets/produced-arsenal/user-ref13-silhouette-c-weapon-1.png",
+        "width": 157,
+        "height": 116,
+        "sha256": "0911d3e1c49d151a89eff9f6853c50f5c5497b5266fdf22602243389a99e5bf5",
+        "bytes": 18306,
+        "visiblePixels": 6711,
+        "transparentPixels": 11501,
+        "bounds": [
+          0,
+          0,
+          157,
+          116
+        ]
+      },
+      {
+        "path": "public/assets/produced-arsenal/user-ref13-silhouette-c-weapon-2.png",
+        "width": 154,
+        "height": 118,
+        "sha256": "c910cf9aa052554883550385c1269e996723af06d1303c04e6c8ae8b27262ad1",
+        "bytes": 18035,
+        "visiblePixels": 6641,
+        "transparentPixels": 11531,
+        "bounds": [
+          0,
+          0,
+          154,
+          118
+        ]
+      },
+      {
+        "path": "public/assets/produced-arsenal/user-ref13-silhouette-c-weapon-3.png",
+        "width": 454,
+        "height": 109,
+        "sha256": "c39728b063b30ca0e26c5ffeec6d702f86428a667965e2059a9b0ec5c1479f7e",
+        "bytes": 45429,
+        "visiblePixels": 15568,
+        "transparentPixels": 33918,
+        "bounds": [
+          0,
+          0,
+          454,
+          109
+        ]
+      }
+    ],
+    "artStatus": "generated-unvalidated",
+    "canonicalFidelity": "not-certified-1-to-1"
+  }
+}

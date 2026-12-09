@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "fighterId": "user-riverdale",
+  "arenaId": "arena-dlc-user-riverdale-duel",
+  "runtimeArenaId": "arena-144-archie-riverdale",
+  "association": "existing-work-setting",
+  "sourceStatus": "resolved",
+  "portrait": {
+    "path": "assets/roster-icon.webp",
+    "original": "/game/sprites/v45/roster-icons/bc83b1bd8c47137c8690ccd2eda1be95e3108ac3331c11e9fd130259204938d5.webp",
+    "width": 128,
+    "height": 192,
+    "originalStance": "/game/sprites/v44/user-hunters/bc83b1bd8c47137c8690ccd2eda1be95e3108ac3331c11e9fd130259204938d5.png",
+    "stanceSha256": "bc83b1bd8c47137c8690ccd2eda1be95e3108ac3331c11e9fd130259204938d5",
+    "defaultVariantId": "riverdale-avec-casque-bc83b1bd8c"
+  },
+  "variants": [
+    {
+      "id": "riverdale-avec-casque-bc83b1bd8c",
+      "name": "Casque porté",
+      "sprite": "/game/sprites/v44/user-hunters/bc83b1bd8c47137c8690ccd2eda1be95e3108ac3331c11e9fd130259204938d5.png",
+      "sha256": "bc83b1bd8c47137c8690ccd2eda1be95e3108ac3331c11e9fd130259204938d5"
+    },
+    {
+      "id": "riverdale-sans-casque-b5a89133e4",
+      "name": "Visage découvert",
+      "sprite": "/game/sprites/v44/user-hunters/b5a89133e4d5caa14d5eb97c909234aaec354851379044d46aca0efcb62990d3.png",
+      "sha256": "b5a89133e4d5caa14d5eb97c909234aaec354851379044d46aca0efcb62990d3"
+    }
+  ],
+  "moves": {
+    "light": "Frappe courte · adaptation",
+    "medium": "Frappe moyenne · adaptation",
+    "heavy": "Frappe lourde · adaptation",
+    "technique": "Riposte de duel · adaptation"
+  },
+  "techniqueId": "user-balanced-contact-counter",
+  "sourceUrls": [
+    "https://archiecomics.com/preview-the-archie-comics-on-sale-today-including-archie-vs-sharknado-1-72215/",
+    "https://archiecomics.com/archie-vs-predator-2-1/",
+    "https://www.avpcentral.com/incompetent-predators"
+  ]
+}

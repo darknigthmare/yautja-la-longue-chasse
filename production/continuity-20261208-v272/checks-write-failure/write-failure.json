@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "recordedAt": "2026-12-08T21:21:51.453293+00:00",
+  "status": "NO_RESULT",
+  "scope": "Attempted complete central check during an observed full workspace volume. The process exited 1 and its three result/log files were empty. Neither test success nor a test-specific failure can be established from this attempt.",
+  "processExitCode": 1,
+  "observedFilesBeforeRecovery": {
+    "command.log": 0,
+    "verification.json": 0,
+    "node-tests.txt": 0
+  },
+  "durableOutputAvailable": false,
+  "countsClaimed": false,
+  "recovery": "The active sparse checkout was copied to /tmp/yautja-v272-work-20261208 with all 7409 file/link fingerprints verified; complete checks must run again on the unchanged source bytes."
+}

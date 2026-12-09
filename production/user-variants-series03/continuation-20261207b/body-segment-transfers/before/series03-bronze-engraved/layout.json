@@ -1,0 +1,148 @@
+{
+  "id": "series03-bronze-engraved",
+  "full": [
+    140,
+    11,
+    732,
+    1516
+  ],
+  "body": [
+    140,
+    11,
+    732,
+    1516
+  ],
+  "bodyFile": "generated/series03-bronze-engraved-body-base-20261207b.png",
+  "alphaCutoff": 16,
+  "rigHeight": 342,
+  "bodyHandSideBoundary": 0.19,
+  "bodyHeadPolygon": [
+    [
+      0.340789474,
+      0.0
+    ],
+    [
+      0.664473684,
+      0.0
+    ],
+    [
+      0.676315789,
+      0.064814815
+    ],
+    [
+      0.643421053,
+      0.135582011
+    ],
+    [
+      0.596052632,
+      0.176587302
+    ],
+    [
+      0.575,
+      0.196428571
+    ],
+    [
+      0.425,
+      0.196428571
+    ],
+    [
+      0.401315789,
+      0.177248677
+    ],
+    [
+      0.360526316,
+      0.138227513
+    ],
+    [
+      0.339473684,
+      0.079365079
+    ]
+  ],
+  "equipmentCollectionId": "series03-bronze-engraved-equipment",
+  "defaultEquipmentExcludedSlots": [],
+  "gear": [],
+  "weapons": [],
+  "notes": [
+    "Nouvelle demande explicite de reprise du 7 décembre : une seule génération builtin image_gen d’une base Exiled Predator adulte non sexuelle, sans changement de moteur. Le refus historique reste conservé ; sa seule catégorie fournie était other, sans cause plus précise.",
+    "Base corporelle native distincte de l’étude équipée antérieure : peau brune mouchetée, membres et pieds entièrement visibles, short brun opaque permanent couvrant le bassin et le haut des cuisses. Les dreadlocks, le masque, les armures et les armes restent des équipements indépendants.",
+    "Le visage démasqué, les surfaces sous armure et les proportions de travail du corps entier sont reconstruits. Aucune identité de visage officiel Exiled n’est certifiée ; le motif cutané losangé demande revue pour le distinguer clairement d’un filet.",
+    "Le master RGBA est conservé octet pour octet. La future extraction utilise la normalisation alpha technique existante : valeurs inférieures à 16 mises à zéro, supérieures à 240 rendues opaques. Au seuil 16, la source possède une silhouette connexe unique sans fragment séparé.",
+    "Le rectangle body du kit équipé est uniquement requis par le format historique ; bodyFile fournit réellement la nouvelle base. Le kit est une copie identique de l’étude équipée antérieure, pas une nouvelle génération d’armures.",
+    "Quinze segments corporels propres sont prévus. Les quatorze équipements et trois armes déjà produits restent la propriété de la collection series03-bronze-engraved-equipment ; ils ne sont ni recopiés ni recréés dans ce personnage.",
+    "Le contour de tête proposé conserve le crâne et les mandibules en excluant les côtés du trapèze. Coudes, genoux, raccords du cou et attaches d’équipements doivent être vérifiés après compilation dans les six poses. Calage de travail, generated-unvalidated, fidélité 1:1 non certifiée.",
+    "Les pivots proposés sont maintenant enregistrés dans la bbox alpha réelle de bodyFile (131,12,760,1512) et utilisés ensemble pour les attaches runtime et les raccords opaques. Le raccord de tête est réduit à 2,5 % de la largeur source ; les pivots de membres restent des calages de travail issus de l’analyse corporelle, pas des articulations officielles certifiées.",
+    "Le canon cosmétique réutilisé conserve sa rotation de torse mais son ancre est traduite vers la vraie épaule avant par linkedEquipmentAnchors. Le contrat est partagé par le runtime et la preview ; les fichiers et métadonnées de la collection restent identiques."
+  ],
+  "sourceBindPoints": {
+    "root": {
+      "x": 0.5,
+      "y": 1.0
+    },
+    "pelvis": {
+      "x": 0.5,
+      "y": 0.45
+    },
+    "torso": {
+      "x": 0.5,
+      "y": 0.45
+    },
+    "head": {
+      "x": 0.5,
+      "y": 0.192460317
+    },
+    "armBackUpper": {
+      "x": 0.28,
+      "y": 0.23
+    },
+    "armBackLower": {
+      "x": 0.17,
+      "y": 0.365
+    },
+    "handBack": {
+      "x": 0.08,
+      "y": 0.5
+    },
+    "armFrontUpper": {
+      "x": 0.72,
+      "y": 0.23
+    },
+    "armFrontLower": {
+      "x": 0.83,
+      "y": 0.365
+    },
+    "handFront": {
+      "x": 0.92,
+      "y": 0.5
+    },
+    "legBackUpper": {
+      "x": 0.38,
+      "y": 0.5
+    },
+    "legBackLower": {
+      "x": 0.3,
+      "y": 0.7
+    },
+    "footBack": {
+      "x": 0.26,
+      "y": 0.93
+    },
+    "legFrontUpper": {
+      "x": 0.62,
+      "y": 0.5
+    },
+    "legFrontLower": {
+      "x": 0.7,
+      "y": 0.7
+    },
+    "footFront": {
+      "x": 0.74,
+      "y": 0.93
+    }
+  },
+  "sourceJointCapRadii": {
+    "head": 0.025
+  },
+  "linkedEquipmentAnchors": {
+    "series03-bronze-engraved-equipment-backpack": "armFrontUpper"
+  }
+}

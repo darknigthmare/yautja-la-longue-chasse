@@ -1,0 +1,15 @@
+✔ anatomical wrist metadata fails closed and unspecified historical weapons retain their exact fit (27.777496ms)
+✔ both real Viper kits use the correct forearm in DOM and both Hunt painters, with identical per-part transforms (372.377204ms)
+ℹ 64 equipped cases; standard and native variant bodies, four poses, two facings, retracted/deployed
+✔ complete modular casters share compact poses and the moving barrel muzzle across DOM and both Hunt painters (422.967817ms)
+ℹ 128 equipped caster cases, 384 part matrices; both body painters, both facings, four poses, two aim angles
+✔ inspection shows each model's actions and computed upgrade values, including distinct Viper wrists (29.579309ms)
+✔ support calculators show zero damage at every upgrade, while Jotun keeps its sonic damage and Combisticks their melee actions (11.951411ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4214.173102

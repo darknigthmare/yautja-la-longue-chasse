@@ -1,0 +1,928 @@
+{
+  "schema": "yautja.delegated-global-typecheck.api-batch.v1",
+  "scopeSha256": "fa355995216838a7b11807cb14d664313e68d1b60bdcec5f8a9f8a574cee980d",
+  "completeFullProgramCreated": true,
+  "fullRootCount": 1559,
+  "fullSourceFileCount": 3087,
+  "fullSyntacticDiagnosticsCollected": true,
+  "configurationOptionsGlobalDiagnosticsCollected": true,
+  "noEmitResult": {
+    "emitSkipped": false,
+    "diagnosticCount": 0,
+    "emittedFiles": []
+  },
+  "noFileOrRuleExcluded": true,
+  "startIndex": 2278,
+  "nextIndex": 2454,
+  "completedFiles": [
+    {
+      "index": 2278,
+      "path": "app/game/systems/clanWarHeroActionV116.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2279,
+      "path": "app/game/systems/clanWarInterposeV145.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2280,
+      "path": "app/game/systems/clanWarM037.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2281,
+      "path": "app/game/systems/clanWarMissionDossiersV117.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2282,
+      "path": "app/game/systems/clanWarMissionModesV114.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2283,
+      "path": "app/game/systems/clanWarMultiplayerV126.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2284,
+      "path": "app/game/systems/clanWarMultiplayerPracticeV127.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2285,
+      "path": "app/game/systems/clanWarOperationsArchive.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2286,
+      "path": "app/game/systems/clanWarOuterBriefingV115.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2287,
+      "path": "app/game/systems/clanWarOuterRouteProgressV140.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2288,
+      "path": "app/game/systems/clanWarOuterWeightedProgressV141.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2289,
+      "path": "app/game/systems/clanWarTravelLedgerV145.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2290,
+      "path": "app/game/systems/clanWarOuterIncidentV143.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2291,
+      "path": "app/game/systems/clanWarOuterInspectionV144.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2292,
+      "path": "app/game/systems/clanWarOuterPaceV144.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2293,
+      "path": "app/game/systems/clanWarOuterRerouteV144.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2294,
+      "path": "app/game/systems/clanWarParallelModesV135.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2295,
+      "path": "app/game/systems/clanWarParallelModesV136.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2296,
+      "path": "app/game/systems/clanWarParallelModesV137.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2297,
+      "path": "app/game/systems/clanWarParallelModesV138.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2298,
+      "path": "app/game/systems/clanWarParallelModesV139.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2299,
+      "path": "app/game/systems/clanWarPlanetDraftRandomV144.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2300,
+      "path": "app/game/systems/clanWarPlanetDraftV103.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2301,
+      "path": "app/game/systems/clanWarPlanetMaterialCodexV114.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2302,
+      "path": "app/game/systems/clanWarPlanetStrategyV114.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2303,
+      "path": "app/game/systems/clanWarPlanetTopologyAdvisorV139.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2304,
+      "path": "app/game/systems/clanWarPlanetTraverseV154.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2305,
+      "path": "app/game/systems/clanWarPlanetTraverseSectionV155.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2306,
+      "path": "app/game/systems/clanWarProofSyncV145.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2307,
+      "path": "app/game/systems/clanWarProvenanceGateV152.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2308,
+      "path": "app/game/systems/clanWarRegionalMaterialRandomV145.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2309,
+      "path": "app/game/systems/clanWarRegroupV144.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2310,
+      "path": "app/game/systems/clanWarRtsGroupOrders.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2311,
+      "path": "app/game/systems/clanWarRtsWaypointV142.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2312,
+      "path": "app/game/systems/clanWarRtsMarchV143.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2313,
+      "path": "app/game/systems/clanWarSessionV85.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2314,
+      "path": "app/game/systems/clanWarShapeLibraryV137.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2315,
+      "path": "app/game/systems/clanWarSourceAuditV146.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2316,
+      "path": "app/game/systems/clanWarStealthDashV143.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2317,
+      "path": "app/game/systems/clanWarStealthPathV142.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2318,
+      "path": "app/game/systems/clanWarStealthReinforcementV144.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2319,
+      "path": "app/game/systems/clanWarTurnGateV143.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2320,
+      "path": "app/game/data/clanWarUnitSprites.json",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2321,
+      "path": "app/game/systems/clanWarUnitSprites.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2322,
+      "path": "app/game/systems/clanWarVariantExportV126.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2323,
+      "path": "app/game/systems/clanWarViewV131.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2324,
+      "path": "app/game/systems/clanWarW3S14Receipt.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2325,
+      "path": "app/game/data/cloudAccountConfigV71.json",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2326,
+      "path": "app/game/systems/cloudResponseV94.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2327,
+      "path": "app/game/systems/cloudAccountRestV71.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2328,
+      "path": "app/game/systems/earthDrayGift.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2329,
+      "path": "app/game/systems/earthNewsV211.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2330,
+      "path": "app/game/systems/expeditionAnimationContract.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2331,
+      "path": "app/game/systems/gameReserveTacticalV98.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2332,
+      "path": "app/game/systems/heldDirectionV94.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2333,
+      "path": "app/game/systems/homeworldArchiveComparisonV107.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2334,
+      "path": "app/game/systems/homeworldArchivePlaqueV109.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2335,
+      "path": "app/game/systems/homeworldArchiveContinuationV111.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2336,
+      "path": "app/game/systems/homeworldArchivePlaqueRecordV110.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2337,
+      "path": "app/game/systems/homeworldArchiveResumeV112.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2338,
+      "path": "app/game/data/homeworldArchivistMotionV111.json",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2339,
+      "path": "app/game/systems/homeworldArchivistMotionV111.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2340,
+      "path": "app/game/systems/homeworldArrivalRecoveryV111.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2341,
+      "path": "app/game/data/homeworldAssetCatalogueTargetV81.json",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2342,
+      "path": "app/game/systems/homeworldAssetCatalogueV81.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2343,
+      "path": "app/game/data/homeworldBackdropArtV82.json",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2344,
+      "path": "app/game/systems/homeworldBackdropArtV82.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2345,
+      "path": "app/game/systems/homeworldFoundationFaces.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2346,
+      "path": "app/game/systems/homeworldBackdropV81.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2347,
+      "path": "app/game/systems/homeworldCameraV72.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2348,
+      "path": "app/game/systems/homeworldCargoArrivalV108.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2349,
+      "path": "app/game/systems/homeworldCartographyV104.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2350,
+      "path": "app/game/systems/homeworldCartographyV105.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2351,
+      "path": "app/game/data/homeworldCharacterGroundV64.json",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2352,
+      "path": "app/game/systems/homeworldCharacterPlacementV64.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2353,
+      "path": "app/game/systems/homeworldCityNativeCodexV78.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2354,
+      "path": "app/game/systems/homeworldCivicArchitectureV80.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2355,
+      "path": "app/game/systems/homeworldCivicNeighborhoodsV80.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2356,
+      "path": "app/game/systems/homeworldCivicPublicComplexCodexV83.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2357,
+      "path": "app/game/systems/homeworldCivilianMotionCodexV74.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2358,
+      "path": "app/game/systems/homeworldCivilianRoutineElementCodexV84.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2359,
+      "path": "app/game/data/homeworldClanCastingV115.json",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2360,
+      "path": "app/game/systems/homeworldClanCastingV115.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2361,
+      "path": "app/game/data/homeworldConceptRefsV77.json",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2362,
+      "path": "app/game/systems/homeworldConceptRefsV77.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2363,
+      "path": "app/game/systems/homeworldConnectionCodexV72.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2364,
+      "path": "app/game/systems/homeworldConnectorArtV82.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2365,
+      "path": "app/game/data/homeworldFaunaArtV77.json",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2366,
+      "path": "app/game/data/homeworldFaunaHabitatV77.json",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2367,
+      "path": "app/game/systems/homeworldFaunaHabitatV77.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2368,
+      "path": "app/game/systems/homeworldFaunaV77.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2369,
+      "path": "app/game/systems/homeworldWorldCodexV77.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2370,
+      "path": "app/game/systems/homeworldUrbanCodexV78.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2371,
+      "path": "app/game/systems/homeworldOutskirtsArtV71.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2372,
+      "path": "app/game/data/homeworldOutskirtsV71.json",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2373,
+      "path": "app/game/systems/homeworldOutskirtsV71.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2374,
+      "path": "app/game/data/homeworldLandscapeV75.json",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2375,
+      "path": "app/game/systems/homeworldLandscapeV75.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2376,
+      "path": "app/game/systems/homeworldPortShouldersV80.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2377,
+      "path": "app/game/systems/homeworldStreetDecorCodexV83.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2378,
+      "path": "app/game/systems/homeworldStreetDecorCodexV84.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2379,
+      "path": "app/game/systems/homeworldStreetCompositionCodexV92.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2380,
+      "path": "app/game/systems/homeworldSpatialCodexV112.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2381,
+      "path": "app/game/systems/homeworldNaturalPlacementsV80.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2382,
+      "path": "app/game/systems/homeworldNaturalPlacementsV112.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2383,
+      "path": "app/game/systems/homeworldEcotonesV112.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2384,
+      "path": "app/game/systems/homeworldIdentityCodexV72.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2385,
+      "path": "app/game/systems/homeworldSecondaryInteriorCodexV74.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2386,
+      "path": "app/game/systems/homeworldMonumentInteriorCodexV81.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2387,
+      "path": "app/game/systems/homeworldPublicFittingsCodexV82.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2388,
+      "path": "app/game/systems/homeworldPortPublicComplexCodexV84.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2389,
+      "path": "app/game/systems/homeworldNativeArchitectureCodexV81.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2390,
+      "path": "app/game/systems/homeworldPopulationCodexV74.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2391,
+      "path": "app/game/systems/homeworldContextCodexV71.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2392,
+      "path": "app/game/systems/homeworldContractNarrativeV70.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2393,
+      "path": "app/game/systems/homeworldNaturalSupportsV85.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2394,
+      "path": "app/game/systems/homeworldEcotonesV90.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2395,
+      "path": "app/game/systems/homeworldExpeditionVisuals.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2396,
+      "path": "app/game/systems/homeworldForgeFireV113.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2397,
+      "path": "app/game/systems/homeworldFoundationPaintV90.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2398,
+      "path": "app/game/systems/homeworldFoundationStoneV90.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2399,
+      "path": "app/game/systems/homeworldGeometryRecoveryV112.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2400,
+      "path": "app/game/data/homeworldLiftCabinArtV82.json",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2401,
+      "path": "app/game/systems/homeworldVisualLayersV78.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2402,
+      "path": "app/game/systems/homeworldLiftStationV83.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2403,
+      "path": "app/game/systems/homeworldLiftCabinV82.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2404,
+      "path": "app/game/systems/homeworldLiftPaintV82.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2405,
+      "path": "app/game/systems/homeworldNaturalRockFacesV112.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2406,
+      "path": "app/game/data/homeworldNpcCastV115.json",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2407,
+      "path": "app/game/systems/homeworldNpcCastingV115.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2408,
+      "path": "app/game/systems/homeworldPlacementGrammarV81.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2409,
+      "path": "app/game/data/homeworldPublicLifeV112.json",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2410,
+      "path": "app/game/systems/homeworldPublicLifeV112.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2411,
+      "path": "app/game/data/homeworldRegionalWatchArtV86.json",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2412,
+      "path": "app/game/systems/homeworldRegionalWatchArtV86.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2413,
+      "path": "app/game/systems/homeworldResidentContactsV110.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2414,
+      "path": "app/game/systems/homeworldSceneAssetsV76.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2415,
+      "path": "app/game/systems/homeworldStreetCompositionQaV92.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2416,
+      "path": "app/game/systems/homeworldTransitOcclusionV82.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2417,
+      "path": "app/game/systems/homeworldUrbanNavigationV78.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2418,
+      "path": "app/game/data/homeworldVillageLifeV69.json",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2419,
+      "path": "app/game/systems/homeworldVillageLifeV69.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2420,
+      "path": "app/game/systems/homeworldVillageActivitiesV70.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2421,
+      "path": "app/game/systems/homeworldVillageOcclusionV70.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2422,
+      "path": "app/game/data/homeworldVillagePortraitReferencesV85.json",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2423,
+      "path": "app/game/data/recentSpriteLibraryV85.json",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2424,
+      "path": "app/game/data/driveLatestSpritesV85.json",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2425,
+      "path": "app/game/data/badlandsLatestSpritesV85.json",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2426,
+      "path": "app/game/data/recentApprovedHuntersV85.json",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2427,
+      "path": "app/game/data/driveGarrisonsV86.json",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2428,
+      "path": "app/game/data/driveCompletionSpritesV87.json",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2429,
+      "path": "app/game/data/driveArchiveAuditSpritesV87.json",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2430,
+      "path": "app/game/data/driveNewDepositsSpritesV87.json",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2431,
+      "path": "app/game/data/driveNewDepositsSpritesV88.json",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2432,
+      "path": "app/game/data/driveNewDepositsSpritesV89.json",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2433,
+      "path": "app/game/data/enforcerProductionV611.json",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2434,
+      "path": "app/game/data/enforcerProductionV612.json",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2435,
+      "path": "app/game/data/enforcerProductionV613.json",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2436,
+      "path": "app/game/data/enforcerProductionV614.json",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2437,
+      "path": "app/game/data/npcProductionV615.json",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2438,
+      "path": "app/game/data/enforcerAlternativesV107.json",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2439,
+      "path": "app/game/data/recentNpcSourceMetadataV85.json",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2440,
+      "path": "app/game/data/archiveRecoveredSprites20261204.json",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2441,
+      "path": "app/game/data/archiveRecoveredTrophySources20261204.json",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2442,
+      "path": "app/game/data/archiveRecoveredPitReferences20261204.json",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2443,
+      "path": "app/game/data/archiveRecoveredCustomisationPr257.json",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2444,
+      "path": "app/game/data/archiveRecoveredCustomisationPr257Lot09.json",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2445,
+      "path": "app/game/data/archiveRecoveredCustomisationPr257Lot10.json",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2446,
+      "path": "app/game/data/badlandsSourceRecovery20261204.json",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2447,
+      "path": "app/game/data/badlandsNativeV15Sources20261204.json",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2448,
+      "path": "app/game/data/rtsV238SourceRecovery20261204.json",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2449,
+      "path": "app/game/data/badlandsLightingStudies20261204.json",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2450,
+      "path": "app/game/data/homeworldV241SourceRecovery20261204.json",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2451,
+      "path": "app/game/data/homeworldMmkSourceAccessRecovery20261204.json",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2452,
+      "path": "app/game/data/homeworldV236SourceRecovery20261204.json",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2453,
+      "path": "app/game/systems/recentSpriteLibraryV85.ts",
+      "diagnosticCount": 0
+    }
+  ],
+  "stopReason": "release-complete-program-checker-cache-at-rss-threshold",
+  "diagnostics": [],
+  "formattedDiagnostics": "",
+  "durationSeconds": 23.859725912000002,
+  "finalMemoryKiB": {
+    "rss": 1801148,
+    "heapTotal": 1666504,
+    "heapUsed": 1602674,
+    "external": 25072,
+    "arrayBuffers": 207
+  },
+  "processResourceUsage": {
+    "userCPUTime": 45164504,
+    "systemCPUTime": 2909540,
+    "maxRSS": 1820580,
+    "sharedMemorySize": 0,
+    "unsharedDataSize": 0,
+    "unsharedStackSize": 0,
+    "minorPageFault": 585017,
+    "majorPageFault": 0,
+    "swappedOut": 0,
+    "fsRead": 0,
+    "fsWrite": 136,
+    "ipcSent": 0,
+    "ipcReceived": 0,
+    "signalsCount": 0,
+    "voluntaryContextSwitches": 20457,
+    "involuntaryContextSwitches": 570
+  }
+}

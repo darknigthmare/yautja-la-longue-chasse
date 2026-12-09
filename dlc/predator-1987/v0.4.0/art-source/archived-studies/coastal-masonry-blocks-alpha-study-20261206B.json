@@ -1,0 +1,54 @@
+{
+  "id": "coastal-masonry-blocks-alpha-study-20261206B",
+  "file": "art-source/archived-studies/coastal-masonry-blocks-alpha-study-20261206B.png",
+  "generatedSourceBasename": "exec-ac0fc97a-1656-4784-8ae2-2270c4aa57c0.png",
+  "sha256": "3773e267b2d8f54d6738c111ab68655f86ab1d9c2cb3fd7177187c8551cb12dc",
+  "width": 1536,
+  "height": 1024,
+  "mode": "RGBA",
+  "alphaExtrema": [
+    0,
+    254
+  ],
+  "alphaMeasurementThreshold": 16,
+  "bounds": {
+    "x": 284,
+    "y": 109,
+    "width": 954,
+    "height": 730
+  },
+  "alphaNonzeroBounds": {
+    "x": 281,
+    "y": 106,
+    "width": 1035,
+    "height": 894
+  },
+  "transparentPixelRatio": 0.6862220764160156,
+  "generator": "OpenAI image_gen builtin",
+  "createdAt": "2026-12-06",
+  "transparentRequested": true,
+  "humanValidated": false,
+  "canonical1to1Validated": false,
+  "frames": 1,
+  "pixelEdits": [],
+  "copyPolicy": "byte-identical native image_gen PNG; no crop, rescale, recoloring or alpha repair",
+  "reviewStatus": "archived-not-runtime",
+  "runtimeIntegrated": false,
+  "archived": true,
+  "selectedRuntimeAssetId": "coastal-masonry-blocks",
+  "label": "Étude alpha plus claire des blocs",
+  "prompt": "Use case: background-extraction\nAsset type: transparent environmental game prop sprite.\nInput image: the generated small irregular stack of pale masonry blocks is the edit target.\nChange only the background separation: remove the gray and brown diffuse halo, glow and haze around and beneath the stack. Replace every part of that surrounding backdrop with genuine fully transparent alpha, including any visible gaps between blocks. Preserve the exact existing blocks, their irregular arrangement, edges, painted stone textures, colors and perspective. Make the stone surfaces fully opaque, with only tiny natural antialiased edges partially transparent. Keep the whole stack visible with margins. No cast-shadow floor patch, vignette, mist, checkerboard, extra stone or background. Only the same clean isolated block stack on true transparency.",
+  "references": [
+    {
+      "role": "generated-edit-target",
+      "url": "../../assets/coastal-masonry-blocks.png",
+      "sha256": "590cf67fa58b3c30f597c23894fff9bef141af9fd05e00a1ca4a9dafd14cb22f"
+    }
+  ],
+  "reasonNotSelected": "La tentative de suppression du halo RGB a surtout éclairci le sujet. Les pixels extérieurs de la version initiale avaient déjà alpha0; version initiale plus sobre conservée.",
+  "initialGenerationProvenance": "../coastal-masonry-blocks.json",
+  "limitations": [
+    "Étude native conservée pour traçabilité, exclue du manifeste et du rendu.",
+    "Aucune validation humaine ou canonique1:1."
+  ]
+}

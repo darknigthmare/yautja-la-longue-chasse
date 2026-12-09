@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-05",
+  "baseline": "7105ad78ee799b075302bf3aed244d45dcf533cb",
+  "scope": "Primary references inspected for two new PHG equipped studies; no generated body output available for artistic review.",
+  "sources": [
+    {
+      "referenceId": "viking",
+      "sourcePage": "https://headhoppersstudios.artstation.com/projects/8eDXPw",
+      "sourceImage": "https://cdnb.artstation.com/p/assets/images/images/034/874/927/large/hex-hoppers-studios-predatorviking-tex-2.jpg?1613485814",
+      "localReference": "/tmp/lot15-body-sources/hex-hoppers-studios-predatorviking-tex-2.jpg",
+      "sourceSha256": "dabfb853d7e9c6eadb3000dc2c9e86d5265d3ccc2cc28672196fa5cda4c3567c",
+      "width": 1920,
+      "height": 1168,
+      "exactFigure": "Right figure, near-frontal three-quarter, both feet visible at different heights, both fists raised.",
+      "sourceReview": "Complete helmet ornaments, hands, wrist blades and feet. Preserve raised-leg pose; remove only background/stone base. The other figure is a rear view and must not be composited into this output. No battle axe is held.",
+      "supportingReferencesInspected": [
+        "/tmp/lot15-body-sources/hex-hoppers-studios-predatorviking-tex-1.jpg",
+        "/tmp/lot15-body-sources/hex-hoppers-studios-predatorviking-tex-3.jpg",
+        "/tmp/lot15-body-sources/hex-hoppers-studios-predatorviking-tex-4.jpg"
+      ],
+      "runtimeIdentity": {
+        "bodyMorphId": "super",
+        "buildId": "balanced",
+        "profileIds": [],
+        "phgReferenceIds": [
+          "viking"
+        ],
+        "matchWithoutProfile": false
+      },
+      "outputReview": {
+        "status": "unavailable-no-image",
+        "reason": "The sole image generation attempt was blocked by the service at output moderation.",
+        "canonicalFidelity": "not-certified-1-to-1",
+        "retained": false
+      }
+    },
+    {
+      "referenceId": "exiled",
+      "sourcePage": "https://headhoppersstudios.artstation.com/projects/QXxAl8",
+      "sourceImage": "https://cdna.artstation.com/p/assets/images/images/062/053/822/large/hex-hoppers-studios-predatortiki-tex-1.jpg?1682259767",
+      "localReference": "/tmp/lot15-body-sources/hex-hoppers-studios-predatortiki-tex-1.jpg",
+      "sourceSha256": "17a350f4ced029b45b398c388cc05f5c8da2f6a56d02adc90935cf8b7b19436f",
+      "width": 1920,
+      "height": 1168,
+      "exactFigure": "Left figure, near-frontal equipped pose, right wrist raised across upper chest, left arm lowered outward.",
+      "sourceReview": "Complete mask, dreadlocks, chest/waist armor, skull trophy, both hands, wrist blades and clawed feet. Warm wood/bone equipment is documented. No Hook war club is held.",
+      "supportingReferencesInspected": [
+        "/tmp/lot15-body-sources/hex-hoppers-studios-predatortiki-tex-2.jpg",
+        "/tmp/lot15-body-sources/hex-hoppers-studios-predatortiki-tex-3.jpg"
+      ],
+      "runtimeIdentity": {
+        "bodyMorphId": "classic",
+        "buildId": "balanced",
+        "profileIds": [],
+        "phgReferenceIds": [
+          "exiled"
+        ],
+        "matchWithoutProfile": false
+      },
+      "outputReview": {
+        "status": "unavailable-no-image",
+        "reason": "The sole image generation attempt was blocked by the service at output moderation.",
+        "canonicalFidelity": "not-certified-1-to-1",
+        "retained": false
+      }
+    }
+  ],
+  "additionalSourcesConsulted": [
+    {
+      "url": "https://blog.playstation.com/2020/10/27/october-free-update-and-new-paid-dlc-arrive-in-predator-hunting-grounds/",
+      "purpose": "IllFonic author confirms Viking PHG identity, strength and Norse equipment; not an image input."
+    },
+    {
+      "url": "https://blog.playstation.com/?p=355980",
+      "purpose": "IllFonic author confirms Exiled PHG identity and armor crafted from local Pacific island materials; not an image input."
+    }
+  ],
+  "coverageEffect": {
+    "newBodyPNGs": 0,
+    "newStudies": 0,
+    "newActiveReferences": 0
+  },
+  "artisticReview": "No generated output exists to assess proportions, pixels, alpha, deviations or native dimensions. Source eligibility alone does not establish produced art or 1:1 fidelity."
+}

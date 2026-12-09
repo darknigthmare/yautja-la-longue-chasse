@@ -1,0 +1,9 @@
+{
+  "schema": "yautja.homeworld-v241.pre-import-baseline.20261204.v1",
+  "commit": "8b944fe2279e57c050df19138501dbbfb99a8b87",
+  "records": 2804,
+  "packs": 67,
+  "fullOrderedRecordsSha256": "e83423646d348c7a5d8168053503221835156ecb1e3b0282c41c6b0293afd1eb",
+  "fullOrderedPacksSha256": "94d2dd293a3c323b7a6af490ddae3b73f4073f569c2af4c0fa7a74fd9fb10fb4",
+  "fullOrderedCodexSha256": "161cb7aa44522156ba2a166de286c53c6611f537becbabb44b6b46406905b871"
+}

@@ -1,0 +1,52 @@
+{
+  "schema": "predator-1987-sprite-source/1",
+  "asset_id": "anna-captured",
+  "created_on": "2026-12-05",
+  "generator": "image_gen.imagegen",
+  "transparent_background_requested": true,
+  "prompt": "Use case: stylized-concept. Asset type: independent transparent game sprite for Predator (1987). Subject: Anna Gonsalves (Elpidia Carrillo in 1987), captured guerrilla woman after the team leaves the camp, based on light-shirt wardrobe in frames185/200/230 shown. Medium-brown skin, natural lean compact physique, recognizable oval face, dark eyes, dark shoulder-length wavy unstyled hair. Loose pale dusty KHAKI COLLARED BUTTON FRONT OVERSHIRT, half open over off-white scoop-neck undershirt, sleeves rolled to elbows. Plain olive-drab loose fatigue cargo trousers, dark belt and simple dark worn field boots. No hat in this selected state, as in frame230. She is unarmed, no tactical vest, no weapons, hands empty and held low naturally, alert slightly guarded expression. Keep clothing modest and practical, no glamour, no shorts, no exposed midriff, no bondage or restraints. Do not show the later tank-top-only outfit or blood-soaked injuries. Style: refined semi-realistic hand-painted high-definition 2D game sprite with fine precise dark contours, detailed period cloth and metal, natural anatomy and subdued earthy film colors. Entire figure in a neutral alert standing three-quarter side view oriented screen RIGHT, including every part of both shoes, with at least 8 percent EMPTY transparent margin around the entire silhouette and weapon. One character only, one view. TRUE transparent alpha outside silhouette. No scenery, floor, floor shadow, glow, haze, vignette, text, label, caption, frame or grid. Not photographic, not toy-like, no cartoon exaggeration.",
+  "reference_images": [
+    "predator1-bluray-185.jpg",
+    "predator1-bluray-200.jpg",
+    "predator1-bluray-230.jpg"
+  ],
+  "source_urls": [
+    "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-185.jpg",
+    "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-200.jpg",
+    "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-230.jpg"
+  ],
+  "reference_role": "Inspected film captures: identity, clothing and weapon; new standing pose reconstructed.",
+  "film_state": "After capture and departure from guerrilla camp: light overshirt retained, hat removed (frame230), before later tank-top state.",
+  "generated_source": "/workspace/scratch/0d37993f2377/generated_images/exec-6d83fa81-26cb-4359-9935-230c398ee6df.png",
+  "output": "assets/anna-captured.png",
+  "copy_policy": "Byte-identical native generated output; no pixel processing, crop, resizing or background extraction.",
+  "status": "generated-candidate",
+  "human_artistic_validation": false,
+  "canonical_1_to_1_validated": false,
+  "pose": "Full-body static neutral alert three-quarter facing screen right; no animation claimed.",
+  "inferences": [
+    "Neutral standing posture and boots reconstructed from partially occluded reference.",
+    "Hat deliberately omitted to match post-camp frame230; camp frame200 has a boonie hat and is not the selected state."
+  ],
+  "technical_observation": {
+    "width": 1024,
+    "height": 1536,
+    "mode": "RGBA",
+    "alpha_min": 0,
+    "alpha_max": 254,
+    "transparent_pixels": 1110360,
+    "bounds_alpha_gt_16": [
+      251,
+      17,
+      699,
+      1524
+    ],
+    "bounds_alpha_gt_128": [
+      251,
+      18,
+      698,
+      1523
+    ],
+    "sha256": "f835d25ab6f17657a030dc56bc1cf2515a7e17614d0e8d70d8c043719b1172bc"
+  }
+}

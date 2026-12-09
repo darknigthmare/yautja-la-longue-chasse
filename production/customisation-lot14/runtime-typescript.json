@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-05",
+  "baseCommit": "f00bf1bae2ece08ede1d08aafee3474b5228ea6b",
+  "status": "PASS",
+  "scope": "Two modified LOT14 assembly production modules and their resolved imports; not a whole-project build.",
+  "typescriptVersion": "5.9.3",
+  "rootFiles": [
+    {
+      "file": "app/game/HunterAssembliesForgeV188.tsx",
+      "sha256": "de1107dca6c9e1c6f0539614b7915f4af03c0ff72bc8cbc986d0cf5ca5418812"
+    },
+    {
+      "file": "app/game/hunterAssembliesV188.ts",
+      "sha256": "d5589fe390fdc7d84e1fec3e519b693d4ccd2d387998f8f05821161bfe799a27"
+    }
+  ],
+  "declarationRoots": [
+    {
+      "file": "node_modules/next/index.d.ts",
+      "sha256": "d3b315763d91265d6b0e7e7fa93cfdb8a80ce7cdd2d9f55ba0f37a22db00bdb8"
+    },
+    {
+      "file": "node_modules/next/types/global.d.ts",
+      "sha256": "7caf3c4129eb3eadfa1a6033206d56145984ebbd46ada269509bcb64d508b9c1"
+    },
+    {
+      "file": "node_modules/next/image-types/global.d.ts",
+      "sha256": "b789bf89eb19c777ed1e956dbad0925ca795701552d22e68fd130a032008b9f9"
+    }
+  ],
+  "configuration": {
+    "file": "tsconfig.json",
+    "sha256": "56fd758ba07adb3c97503d314d1e60d72290a3eed4c306b379df24729c256e1d",
+    "overrides": {
+      "noEmit": true,
+      "incremental": false
+    },
+    "configurationFilesWritten": false
+  },
+  "counts": {
+    "projectFiles": 2,
+    "sourcesAndDeclarations": 975,
+    "diagnostics": 0
+  },
+  "resolvedProjectFiles": [
+    {
+      "file": "app/game/hunterAssembliesV188.ts",
+      "sha256": "d5589fe390fdc7d84e1fec3e519b693d4ccd2d387998f8f05821161bfe799a27"
+    },
+    {
+      "file": "app/game/HunterAssembliesForgeV188.tsx",
+      "sha256": "de1107dca6c9e1c6f0539614b7915f4af03c0ff72bc8cbc986d0cf5ca5418812"
+    }
+  ],
+  "diagnostics": [],
+  "elapsedMilliseconds": 2259
+}

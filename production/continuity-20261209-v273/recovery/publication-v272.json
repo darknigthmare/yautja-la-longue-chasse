@@ -1,0 +1,88 @@
+{
+  "schema": 1,
+  "recordedAt": "2026-12-09T09:03:12.959Z",
+  "repository": "darknigthmare/yautja-la-longue-chasse",
+  "pullRequest": 267,
+  "authorization": {
+    "received": "2026-12-09",
+    "message": "oui je t autorisz et continue a fond",
+    "scope": "Publish the prepared V272 work to the existing draft PR branch and continue the requested systems; no PR merge."
+  },
+  "prepared": {
+    "commit": "93b4ef8655cf4b04435aeda80faeb02be7f4049f",
+    "tree": "ce30dbafd20dcf074ae9f3a024419766d390af79",
+    "parent": "e3222da6b7f63512127d00689eb9d182ec2a5b4d",
+    "changedFiles": 167,
+    "changedFileBytes": 23863518
+  },
+  "recreated": {
+    "commit": "d64b241db08a33cc4ce2a9f043d7111b85a4aeea",
+    "sameTree": true,
+    "sameSoleParent": true,
+    "reason": "One metadata-only attempt after commit-specific ref failure; source content unchanged."
+  },
+  "branch": "feat/yautja-face-stealth-audio-20261207",
+  "expectedHead": "e3222da6b7f63512127d00689eb9d182ec2a5b4d",
+  "observedHeadAfter": "e3222da6b7f63512127d00689eb9d182ec2a5b4d",
+  "attempts": [
+    {
+      "operation": "update_ref",
+      "commit": "93b4ef8655cf4b04435aeda80faeb02be7f4049f",
+      "force": false,
+      "result": "Action failed (UNKNOWN)",
+      "branchReadBack": "unchanged"
+    },
+    {
+      "operation": "git push with exact lease",
+      "result": "CLI has no authenticated write credentials; fatal: could not read Username for https://github.com"
+    },
+    {
+      "operation": "create_branch",
+      "branch": "checkpoint/yautja-v272-approved-20261209",
+      "commit": "93b4ef8655cf4b04435aeda80faeb02be7f4049f",
+      "result": "422 Reference update failed",
+      "branchReadBack": "absent"
+    },
+    {
+      "operation": "create_branch control",
+      "branch": "checkpoint/yautja-v271-control-20261209",
+      "commit": "e3222da6b7f63512127d00689eb9d182ec2a5b4d",
+      "result": "SUCCESS",
+      "remoteSideEffect": "Control checkpoint branch exists at the already-published V271 commit."
+    },
+    {
+      "operation": "update_ref recreated commit",
+      "commit": "d64b241db08a33cc4ce2a9f043d7111b85a4aeea",
+      "force": false,
+      "result": {
+        "error": "Action failed",
+        "error_code": "UNKNOWN"
+      },
+      "branchReadBack": "e3222da6b7f63512127d00689eb9d182ec2a5b4d"
+    }
+  ],
+  "availableDiagnostics": {
+    "directDescendant": true,
+    "ahead": 1,
+    "behind": 0,
+    "newCommitAndTreeObjectsChecked": 35,
+    "newTreeEntriesChecked": 5701,
+    "newTreeStructureErrors": 0,
+    "changedBlobsReadAndHashed": 167,
+    "changedFileModes": [
+      "100644"
+    ],
+    "workflowOrSpecialGitFileChanges": false,
+    "repoArchived": false,
+    "repoDisabled": false,
+    "branchProtected": false,
+    "listedRulesets": [],
+    "ruleSuiteDetail": "403 Resource not accessible by integration"
+  },
+  "conclusion": "Publication remains technically blocked by a generic server ref rejection. No failed rule or corrupt object was identified. Explicit authorization is present; force, protection changes and credential extraction were not used.",
+  "limitations": [
+    "A partial-clone object check is not a full repository fsck.",
+    "The restricted pattern scan of changed blobs is not a comprehensive secret/security audit.",
+    "Created Git objects are reviewable, but branch publication, PR head change and deployment have not occurred."
+  ]
+}

@@ -1,0 +1,25 @@
+.panel { max-width:860px; padding:clamp(.85rem,2vw,1.3rem); margin:1.1rem 0; border:1px solid rgba(152,206,171,.47); border-radius:.6rem; color:#e4f0e9; background:linear-gradient(155deg,#102821,#091310); }
+.panel h3 { margin:.25rem 0 .65rem; font-size:clamp(1.05rem,2vw,1.3rem); }
+.panel p { line-height:1.55; }
+.eyebrow { color:#b5d5c0; font-size:.75rem; letter-spacing:.11em; }
+.metrics { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr)); gap:.55rem .9rem; margin:.9rem 0; }
+.metrics div { padding:.55rem; background:rgba(15,48,38,.78); border:1px solid rgba(174,217,183,.22); border-radius:.4rem; overflow-wrap:anywhere; }
+.metrics dt { color:#a4c7b1; font-size:.72rem; }
+.metrics dd { margin:.2rem 0 0; font-weight:650; }
+.actions { display:flex; flex-wrap:wrap; gap:.55rem; margin:.9rem 0; }
+/* The native clan scene owns its scaled world controls and unscaled touch
+   alternatives. Parent panel constraints must not squeeze absolute door labels
+   against their zero-width world anchors. */
+.panel button:not(:where([data-clan-interior] button)) { background:#17392c; color:#e4f7ea; border:1px solid #6c9a7b; border-radius:.35rem; padding:.65rem .85rem; min-height:44px; max-width:100%; cursor:pointer; }
+.panel button:not(:where([data-clan-interior] button)):disabled { opacity:.5; cursor:not-allowed; }
+.panel button:not(:where([data-clan-interior] button)):focus-visible { outline:3px solid #e5c27c; outline-offset:2px; }
+.panel button.primary, .primary { background:#41684a; }
+.panel progress { width:100%; min-height:.7rem; }
+.feedback { color:#e7cd89; }
+.returnProcedure { margin:1rem 0; padding:.75rem; border:1px solid #e5c27c; border-radius:.4rem; background:#302c1c; }
+.returnProcedure p { margin:0 0 .65rem; }
+.note { color:#b1c8b7; font-size:.8rem; }
+.receipt { margin:1rem 0; }
+.receipt summary { cursor:pointer; padding:.5rem 0; }
+.receipt summary:focus-visible { outline:3px solid #e5c27c; outline-offset:2px; }
+@media (prefers-reduced-motion:reduce) { .panel * { animation:none!important; transition:none!important; } }

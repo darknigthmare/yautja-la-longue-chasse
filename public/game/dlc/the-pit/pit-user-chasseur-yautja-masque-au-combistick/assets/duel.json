@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "fighterId": "user-chasseur-yautja-masque-au-combistick",
+  "arenaId": "arena-dlc-user-chasseur-yautja-masque-au-combistick-duel",
+  "runtimeArenaId": "arena-081-cercle-obsidienne",
+  "association": "original-exhibition",
+  "sourceStatus": "original-selected",
+  "portrait": {
+    "path": "assets/roster-icon.webp",
+    "original": "/game/sprites/v45/roster-icons/8499df2e512e5ba302d8835bf25354df98d6d04425e3a337cdef87d2e9059da5.webp",
+    "width": 128,
+    "height": 192,
+    "originalStance": "/game/sprites/v44/user-hunters/8499df2e512e5ba302d8835bf25354df98d6d04425e3a337cdef87d2e9059da5.png",
+    "stanceSha256": "8499df2e512e5ba302d8835bf25354df98d6d04425e3a337cdef87d2e9059da5",
+    "defaultVariantId": "chasseur-yautja-masque-au-combistick-pose-8499df2e51"
+  },
+  "variants": [
+    {
+      "id": "chasseur-yautja-masque-au-combistick-pose-8499df2e51",
+      "name": "Avec masque",
+      "sprite": "/game/sprites/v44/user-hunters/8499df2e512e5ba302d8835bf25354df98d6d04425e3a337cdef87d2e9059da5.png",
+      "sha256": "8499df2e512e5ba302d8835bf25354df98d6d04425e3a337cdef87d2e9059da5"
+    },
+    {
+      "id": "yautja-sans-masque-pret-au-combat-pose-3fbe513a69",
+      "name": "Sans masque",
+      "sprite": "/game/sprites/v44/user-hunters/3fbe513a69816822307962fc5c476167fed643e41ad4f944e99ff6590ba3a2ff.png",
+      "sha256": "3fbe513a69816822307962fc5c476167fed643e41ad4f944e99ff6590ba3a2ff"
+    }
+  ],
+  "moves": {
+    "light": "Frappe courte · adaptation",
+    "medium": "Frappe moyenne · adaptation",
+    "heavy": "Frappe lourde · adaptation",
+    "technique": "Riposte de duel · adaptation"
+  },
+  "techniqueId": "user-balanced-contact-counter",
+  "sourceUrls": []
+}

@@ -1,0 +1,27 @@
+{
+  "finalDecision": "Keep original Y0 and use containHunterPreview in the targeted review fixture only.",
+  "trials": [
+    {
+      "targetY": 8,
+      "status": "REJECTED",
+      "observation": "The static head bind shift was compensated, but raw Canvas clipping remained in run.",
+      "idleRectangleMinYRigPx": 1.98,
+      "runRectangleMinYRigPx": -1.1211582419759134,
+      "reason": "The placement was compensating the fixed QA window, not a production attachment defect."
+    },
+    {
+      "targetY": 12,
+      "status": "REJECTED",
+      "observation": "The raw alpha stayed inside the rectangle in all twelve states, but the fan above the skull was visibly lowered.",
+      "minimumDreadsAlphaYRigPx": 3,
+      "reason": "Preserve the original artistic attachment and show its full extent with a presentation camera.",
+      "evidenceDirectory": "rejected-y12"
+    }
+  ],
+  "finalTargetPivot": [
+    133,
+    0
+  ],
+  "otherEquipmentPlacementsChanged": false,
+  "nativePixelsChanged": false
+}

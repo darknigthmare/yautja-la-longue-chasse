@@ -1,0 +1,120 @@
+{
+  "id": "poncho-carried-trio",
+  "label": "Dutch et Anna — soutien coordonné de Poncho",
+  "generator": "OpenAI image_gen builtin",
+  "createdAt": "2026-12-06",
+  "prompt": "Use case: illustration-story.\nAsset type: one transparent composite full-body game sprite for Predator (1987), a linked three-person support group during the wounded Poncho retreat.\nReference roles: images 1 and 2 are actual film frames 442 and 470 and control body contacts, clothing state and character identity. Images 3 and 4 are existing Dutch and Anna game sprites, only for likeness, materials and realistic painted finish, not for their upright poses or weapon placement.\nSubject: Dutch at image-left, exhausted wounded Poncho in the center, Anna at image-right, traveling toward screen-right. Poncho is conscious with lowered head, bent knees and little weight on his feet. BOTH of Poncho's arms rest across the neighboring supporters' shoulders, their hands visibly support his waist/back and his extended arms; all contacts must touch naturally, no floating wrists. Dutch and Anna lean inward and take his weight. Poncho's olive top is pulled and bunched up around his shoulders/upper chest as in frame442, exposing his back and sides; this is a wound-recovery clothing state, not an intact normal sleeveless shirt. His short black spiky hair, camouflage cargo trousers, belt and black jungle boots remain. No visible open wounds. Dutch has his dark open tactical vest over bare chest and arms, camouflage trousers, boots, dirt and face paint; Anna has her dirty pale sleeveless top, loose olive cargo trousers, dark boots and long dark hair. No extra sling, bandages, stretcher or invented injury props.\nComposition: one connected group, three-quarter side view compatible with rightward side-scrolling; faces readable, complete three full silhouettes with all six feet and heads comfortably inside frame. Dutch and Anna are about the same ground baseline, Poncho's feet drag between them. Poncho centered as the gameplay target. No other people.\nStyle: detailed realistic hand-painted 2D matching existing sprites; sober film greens and dirty cloth, coherent scale and soft natural jungle daylight.\nTechnical: one still pose, landscape-ish composite, actual transparent alpha surrounding and between bodies. No trees, leaves, floor, scenery, cast shadow, smoke aura, glow, text, captions or watermark. Reconstruct obscured lower limbs conservatively; this is a game projection of the observed support action, not a claim that unseen geometry is exact.",
+  "transparentRequested": true,
+  "references": [
+    {
+      "role": "film-screencap",
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-442.jpg",
+      "sha256": "184e9655b9503e93870116384033d9c30caa0ef65494f80ecbf73401455e6cc5",
+      "frameId": "avpg-442"
+    },
+    {
+      "role": "film-screencap",
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-470.jpg",
+      "sha256": "a5e8067c1228b517dd57d065e0435e7643c012f8cc980014b3ec485dbf77e64b",
+      "frameId": "avpg-470"
+    },
+    {
+      "role": "existing-game-asset-style-reference",
+      "url": "../assets/dutch-hunt-late.png",
+      "sha256": "c66d32075cc2872b6e555bb884ab6441661e2a13cebe6a35aa350876a4e0f235"
+    },
+    {
+      "role": "existing-game-asset-style-reference",
+      "url": "../assets/anna.png",
+      "sha256": "f7f81df946c039e26d4a54fbd8b7d46197f2ea4276757dc3754118ad37154f33"
+    }
+  ],
+  "file": "assets/poncho-carried-trio.png",
+  "generatedSourceBasename": "exec-0f94ccb2-efac-4868-9d9c-79110b4ab076.png",
+  "sha256": "e80524b035290eb4557b73da7af753c5d950e9a218fa73c6ec61a02ab11bded7",
+  "width": 1412,
+  "height": 1114,
+  "alphaExtrema": [
+    0,
+    255
+  ],
+  "bounds": {
+    "x": 0,
+    "y": 0,
+    "width": 1388,
+    "height": 1114
+  },
+  "visibleBoundsByAlphaThreshold": {
+    "8": [
+      102,
+      10,
+      1247,
+      1110
+    ],
+    "128": [
+      103,
+      12,
+      1246,
+      1107
+    ]
+  },
+  "reviewStatus": "reference-guided-candidate",
+  "humanValidated": false,
+  "canonical1to1Validated": false,
+  "frames": 1,
+  "pixelEdits": [],
+  "intendedRuntime": {
+    "chapters": [
+      "H10"
+    ],
+    "mode": "linked-trio",
+    "groundAnchors": {
+      "dutch": {
+        "u": 0.31,
+        "v": 0.989
+      },
+      "poncho": {
+        "u": 0.49,
+        "v": 0.989
+      },
+      "anna": {
+        "u": 0.68,
+        "v": 0.989
+      }
+    },
+    "condition": "Retraite initiale après la blessure de Poncho ; H10. Aux chapitres H11/H12/P09, utiliser le duo et garder Anna séparée."
+  },
+  "limitations": [
+    "Pose fixe d’un trio lié, sans cycle dessiné de marche ni de portage.",
+    "Le plan442 confirme le vêtement de Poncho remonté et ses deux bras soutenus pendant la retraite initiale. Le plan470, inclus dans le prompt historique pour le contact Dutch/Poncho, montre déjà Anna séparée ; il ne justifie pas le trio dans les scènes tardives. La projection de jeu et les membres masqués sont reconstruits.",
+    "La position des jambes, le rythme de pas et la part de poids portée par chacun ne sont pas mesurés depuis le film.",
+    "Les contacts visuels doivent suivre les ancres du groupe et les acteurs isolés doivent être masqués uniquement quand la ressource est chargée. Le sprite ne modifie pas à lui seul les collisions.",
+    "Les franges d’alpha très faible touchent certains bords ; la silhouette à alpha≥128 est entièrement dans le cadre. Aucune retouche de pixels n’a été appliquée."
+  ],
+  "technicalReview": {
+    "nativeBytesPreserved": true,
+    "copiedNativeSha256": "e80524b035290eb4557b73da7af753c5d950e9a218fa73c6ec61a02ab11bded7",
+    "hasTransparentAndVisiblePixels": true,
+    "edgePixelsAlpha128": {
+      "top": 0,
+      "bottom": 0,
+      "left": 0,
+      "right": 0
+    },
+    "cropIntent": "complete trio; faint alpha fringe only at edges"
+  },
+  "chronologyCorrection": {
+    "date": "2026-12-06",
+    "observed": "Le plan442 montre Dutch et Anna soutenant Poncho ; les plans469/470/471 montrent ensuite Anna en avant et Dutch seul avec Poncho. Le plan478 confirme Anna séparée après le passage de Billy.",
+    "previousIntendedChapters": [
+      "H11",
+      "H12",
+      "P09"
+    ],
+    "correctedIntendedChapters": [
+      "H10"
+    ],
+    "lateRetreatAsset": "dutch-supporting-poncho-duo",
+    "nativeImageAndOriginalPromptUnchanged": true
+  }
+}

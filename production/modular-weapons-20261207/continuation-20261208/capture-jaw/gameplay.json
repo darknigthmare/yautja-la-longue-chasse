@@ -1,0 +1,133 @@
+{
+  "schemaVersion": 1,
+  "id": "blade-fighter-capture-jaw-neca",
+  "status": "design-proposal-not-implemented",
+  "balanceSource": "la-longue-chasse-game-design",
+  "canonicalStats": false,
+  "runtimeEnabled": false,
+  "playtested": false,
+  "equipmentScope": "vehicle-front-module-only",
+  "proposedVehicleModels": ["blade_fighter_k93", "blade_fighter_viper"],
+  "vehicleMountCompatibilityVerified": false,
+  "units": {
+    "time": "simulation-second",
+    "distance": "LV: length of the future vehicle collision chassis",
+    "LVConversionStatus": "scene-adapter-required-not-native-pixel-or-canon-scale",
+    "damage": "game-health-point",
+    "energy": "proposed-module-capacitor-unit",
+    "heat": "0-to-100-module-heat"
+  },
+  "requiredGuards": ["visible-vehicle", "valid-front-socket", "active-driver", "vehicle-combat-scene", "validated-collision-shape", "module-condition-above-25-percent"],
+  "inputs": [
+    {"id":"deploy-toggle","label":"Déployer / ranger","rebindable":true,"allowedStates":["stowed","ready"]},
+    {"id":"engage-hold","label":"Charger l’engagement","rebindable":true,"toggleAlternative":true,"allowedStates":["ready"]},
+    {"id":"engage-release","label":"Engager ou annuler une charge courte","allowedStates":["charging"]},
+    {"id":"release","label":"Libérer sans coût","rebindable":true,"allowedStates":["holding"]},
+    {"id":"reject","label":"Rejeter dans le corridor annoncé","rebindable":true,"allowedStates":["holding"]}
+  ],
+  "timingsSeconds": {
+    "opening":0.35,"readyTimeout":10,"minimumCharge":0.45,"maximumCharge":1.2,
+    "maximumFullChargeWait":0.4,"maximumLunge":0.5,"closing":0.22,
+    "normalHoldMaximum":3,"eliteHoldMaximum":1.2,"reject":0.3,"release":0.25
+  },
+  "energy": {
+    "capacity":100,"deployCost":6,"readyDrainPerSecond":1,"chargeStartCost":8,
+    "chargeDrainPerSecond":10,"commitCost":14,"holdingDrainPerSecond":8,"rejectCost":8,
+    "releaseCost":0,"regenPerSecond":6,"regenQuietDelaySeconds":2,
+    "regenAllowedStates":["stowed","recovering"],"zeroEnergyAction":"forced-safe-release",
+    "vehicleCoreCoupling":"not-implemented-contract-required",
+    "cancellationPolicy":"Keep elapsed costs; never charge commit or reject costs for an action that did not start."
+  },
+  "heat": {
+    "capacity":100,"commit":28,"holdingPerSecond":6,"reject":10,"chargeBlockedAt":85,
+    "forcedReleaseAt":100,"restartAtOrBelow":60,"coolingPerSecond":15,
+    "coolingDelaySeconds":0.5,"coolingAllowedStates":["stowed","recovering"]
+  },
+  "movement": {
+    "maximumLungeDistanceLV":0.65,"maximumLungeSeconds":0.5,
+    "lungeSteeringMultiplier":0.15,"holdingSpeedMultiplier":0.25,"holdingTurnMultiplier":0.35,
+    "holdingDisables":["boost","cloak","host-offensive-fire"],
+    "collisionPolicy":"swept-body-collision; stop at first blocking geometry; one resolved contact per attempt"
+  },
+  "targeting": {
+    "maximumTargets":1,"corridorLengthLV":0.48,"corridorWidthLV":0.36,"halfAngleDegrees":22.5,
+    "maximumRelativeSpeedLVPerSecond":0.8,"maximumLogicalHeightDifferenceLV":0.15,
+    "requiredTargetTags":["alive","enemy","capturable"],
+    "forbiddenTargetStates":["another-capture-owner","scene-transition","protected-phase","invalid-ground"],
+    "tieBreak":["first-swept-contact-time","distance","stable-target-id"],
+    "reservation":"exclusive token at closing; revalidate after closing duration",
+    "collisionSource":"authored-world-volumes-not-alpha-bounds"
+  },
+  "damage": {
+    "validatedContact":18,"holdingDamagePerSecond":0,"reject":12,"maximumTerminalCollision":8,
+    "eventsPerAttempt":{"validatedContact":1,"reject":1,"terminalCollision":1},
+    "livingObjectiveMode":{"requiresExplicitMissionTag":true,"minimumHealthAfterOwnContact":1,"rejectEnabled":false,"missionSuccessRequiresSeparateTransaction":true},
+    "otherAttackDeath":"release ownership exactly once; preserve existing death result without extra reward"
+  },
+  "recoverySeconds": {"cancel":1,"miss":2.4,"normalRelease":3.5,"holdTimeout":3.5,"reject":5,"escape":6,"interruptedCapture":6,"bossRefusal":6},
+  "recaptureImmunitySeconds": {"normal":8,"elite":12},
+  "escape": {
+    "normalHoldInputSeconds":1.4,"eliteHoldInputSeconds":0.65,"repeatedTappingRequired":false,
+    "allyRootHitProgressSeconds":0.45,"allyHitMinimumIntervalSeconds":0.25,
+    "rootDamageDuringHoldForForcedRelease":12,"progressVisibleToTarget":true
+  },
+  "bossPolicy": {
+    "defaultCapturable":false,"giantsCapturable":false,"sceneryCapturable":false,
+    "transportAllowed":false,"throwAllowed":false,"instantKillAllowed":false,
+    "explicitVulnerabilityWindowOnly":{"staggerSeconds":0.25,"displacementLV":0,"immunitySeconds":12},
+    "protectedPhase":"refuse-with-clear-feedback"
+  },
+  "releasePlacement": {
+    "maximumRejectDistanceLV":0.5,"maximumRejectHalfAngleDegrees":30,
+    "requiresClearCorridor":true,"requiresAllowedDestination":true,
+    "fallbackSearchRadiusLV":0.75,"fallbackOrigin":"last-valid-contact",
+    "invalidRejectDestination":"remain-holding-without-reject-cost; show-reason",
+    "noSafeDropPoint":"request-host-separation-then-place-on-validated-nearest-ground; integration-blocked-until-contract-exists"
+  },
+  "forcedReleaseReasons": ["energy-empty","overheat","EMP","module-destroyed","vehicle-destroyed","driver-lost","socket-invalid","target-dead","scene-transition","save-transition","module-removed"],
+  "states": [
+    {"id":"stowed","offensiveVolume":false,"exits":["opening"]},
+    {"id":"opening","offensiveVolume":false,"exits":["ready","recovering","disabled"]},
+    {"id":"ready","offensiveVolume":false,"exits":["charging","stowed","disabled"]},
+    {"id":"charging","offensiveVolume":false,"exits":["lunging","recovering","disabled"]},
+    {"id":"lunging","offensiveVolume":true,"exits":["closing","recovering","disabled"]},
+    {"id":"closing","offensiveVolume":true,"exits":["holding","recovering","disabled"]},
+    {"id":"holding","offensiveVolume":false,"exits":["rejecting","releasing","disabled"]},
+    {"id":"rejecting","offensiveVolume":false,"exits":["recovering","releasing","disabled"]},
+    {"id":"releasing","offensiveVolume":false,"exits":["recovering","disabled"]},
+    {"id":"recovering","offensiveVolume":false,"exits":["ready","stowed","disabled"]},
+    {"id":"disabled","offensiveVolume":false,"exits":["stowed"]}
+  ],
+  "presentation": {
+    "status":"brief-only-no-final-sound-or-vfx-assets",
+    "cues":[
+      {"event":"jaw.open","sound":"short-servo-and-open-stop","visual":"jaw-silhouette-and-state-icon"},
+      {"event":"jaw.charge-ready","sound":"distinct-minimum-and-full-thresholds","visual":"two-threshold-bar-and-target-corridor"},
+      {"event":"jaw.contact","sound":"muted-clamp","visual":"brief-impact-and-valid-contact-marker"},
+      {"event":"jaw.miss","sound":"mechanical-stop","visual":"reason-icon-and-text"},
+      {"event":"jaw.capture","sound":"quiet-tension-loop","visual":"remaining-time-escape-meter-root-weakpoint"},
+      {"event":"jaw.reject","sound":"short-impulse","visual":"clear-destination-corridor"},
+      {"event":"jaw.release","sound":"soft-release","visual":"safe-drop-circle"},
+      {"event":"jaw.overheat","sound":"ventilation","visual":"heat-icon-and-readable-cause"},
+      {"event":"jaw.disabled","sound":"distinct-power-cut","visual":"disabled-icon-and-readable-cause"}
+    ],
+    "targetAlwaysVisible":true,"effectsMustNotFillMasterCutouts":true,
+    "reducedMotion":{"cameraShake":false,"impactZoom":false,"sameSimulationTiming":true},
+    "accessibility":["remappable-inputs","hold-or-toggle-charge","continuous-escape-input-no-mashing","distinct-release-button","text-and-shape-redundant-cues","adjustable-audio-and-haptics","no-intense-repetitive-flashing"]
+  },
+  "persistence": {
+    "owner":"future-vehicle-combat-controller",
+    "identity":["vehicle-id","socket-id","module-id","attempt-serial"],
+    "targetOwnership":"shared-exclusive-token-released-once",
+    "savePolicy":"safe-drop-before-serialization; save-energy-heat-and-recovery; never-restore-orphan-captive",
+    "pausedClock":"simulation-time-only",
+    "lateInputPolicy":"reject-replayed-or-stale-attempt-input"
+  },
+  "acceptance": {
+    "status":"specified-not-executed-no-runtime-integration",
+    "document":"GAMEPLAY.md",
+    "caseCount":24,
+    "technicalPixelProofIsSeparate":"qa/rgba-verification.json",
+    "requiredGates":["visible-vehicle-and-valid-socket","frame-rate-independent-state-durations","one-capture-owner","no-through-wall-contact","boss-immunity","bounded-resource-costs","forced-safe-release","no-double-death-or-reward","save-round-trip","accessible-inputs-and-feedback","all-approved-facing-placements","independent-open-state-art-review"]
+  }
+}

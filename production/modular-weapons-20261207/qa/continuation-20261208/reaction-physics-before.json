@@ -1,0 +1,40 @@
+{
+  "date": "2026-12-08",
+  "commit": "bf2f02d3065eff26a3b18f3d08935a9fa339530e",
+  "command": "node --test --test-reporter=spec tests/weapon-model-reaction-physics.test.mjs",
+  "result": {
+    "tests": 5,
+    "pass": 1,
+    "fail": 4,
+    "skipped": 0
+  },
+  "observations": [
+    {
+      "case": "solid ceiling / regular throw / right",
+      "observedY": 538.1611111111112,
+      "ceilingUndersideY": 541.8,
+      "penetrationPx": 3.6388888888888005
+    },
+    {
+      "case": "one-way catch",
+      "observedFeetY": 624,
+      "expectedSupportY": 612
+    },
+    {
+      "case": "departure from elevated platform",
+      "landedOnLowerSupport": false
+    },
+    {
+      "case": "flying target under ceiling",
+      "ceilingRespected": false
+    },
+    {
+      "case": "mid-projection checkpoint and pause",
+      "passed": true
+    }
+  ],
+  "sourceSha256": {
+    "app/game/HuntCanvas.tsx": "eb5d61e2b2dd0aee97bce4950e9dd60189effec9f14c4960a5ca8b5423a5c064",
+    "tests/weapon-model-reaction-physics.test.mjs": "e52575c5991c3e0281a02c418f0bfbc8b155057c7f8e31702994bf74969e8aa1"
+  }
+}

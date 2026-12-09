@@ -1,0 +1,111 @@
+{
+  "schema": "yautja.predator-2018-source-recovery.20261205.v1",
+  "date": "2026-12-05",
+  "summary": {
+    "newGenerationRequests": 2,
+    "editRequests": 1,
+    "generatedPngs": 2,
+    "selectedPngs": 1,
+    "rejectedPngs": 1,
+    "blockedEdits": 1,
+    "currentSourceCandidates": 1,
+    "newGenerations": 2,
+    "existingAssetsReplaced": 0,
+    "gameplayIntegrated": false,
+    "humanArtValidated": false,
+    "canonCertified": false,
+    "animationReady": false,
+    "rigReady": false
+  },
+  "packs": [
+    {
+      "id": "predator-2018-reconstruction-sources-20261205",
+      "label": "The Predator 2018 · nouvelle source Fugitive",
+      "version": "5 décembre 2026",
+      "priority": 290,
+      "archive": "Génération originale imagegen · 5 décembre 2026",
+      "insideArchive": null,
+      "sha256": "7ab87692785b9df2360ab13fdd2e6993ea0d9a776e9ef2c7b5a03d8eb01b6b1f",
+      "pngEntriesImported": 1,
+      "recordEntries": 1,
+      "status": "generated-source-candidate-unvalidated"
+    }
+  ],
+  "assets": [
+    {
+      "id": "predator-2018:recovery-20261205:fugitive-armored",
+      "identityId": "predator-2018:recovery-20261205:fugitive-armored",
+      "label": "Fugitive armuré · reconstruction guidée · candidat",
+      "packId": "predator-2018-reconstruction-sources-20261205",
+      "packLabel": "The Predator 2018 · nouvelle source Fugitive",
+      "version": "Reconstruction du 5 décembre 2026",
+      "priority": 290,
+      "preferredVersion": true,
+      "kind": "reference",
+      "groupId": "predator-2018-reconstructed-sources",
+      "groupLabel": "The Predator 2018 · sources à examiner",
+      "role": "fugitive-armored",
+      "roleLabel": "Candidat statique individuel",
+      "lifeStage": "adult",
+      "regionId": "",
+      "morphotypeId": "",
+      "masked": "yes",
+      "src": "/game/the-predator-2018/recovery-20261205/fugitive-armored-three-quarter-right-candidate.png",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 2180725,
+      "sha256": "7ab87692785b9df2360ab13fdd2e6993ea0d9a776e9ef2c7b5a03d8eb01b6b1f",
+      "sourceArchive": "Génération originale imagegen · 5 décembre 2026",
+      "insideArchive": null,
+      "sourcePath": "dlc/the-predator-2018/production/art/recovery-20261205/fugitive-armored-three-quarter-right-candidate.png",
+      "installedSourcePath": "public/game/the-predator-2018/recovery-20261205/fugitive-armored-three-quarter-right-candidate.png",
+      "sourceStatus": "generated-reconstruction-candidate",
+      "producerStatus": "generated-unvalidated",
+      "pose": "Debout, trois quarts vers la droite",
+      "motionStatus": "single-pose-static",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "sourceNote": "Nouvelle reconstruction guidée par un photogramme officiel et une photographie de figurine licenciée. PNG natif conservé sans traitement de pixels. Candidat consultable ; validation artistique ouverte.",
+      "sourceLimits": [
+        "Aucune validation artistique humaine ni certification canonique 1:1.",
+        "Pose statique trois quarts ; aucune animation, aucun rig ni remplacement d’un personnage jouable.",
+        "Marge supérieure étroite de 6 pixels au seuil alpha 5 ; le cadrage d’une animation reste à produire.",
+        "Alpha réel ; bruit de bord extrêmement faible (alpha maximal 2/255), conservé avec les octets natifs.",
+        "Le modèle licencié complète les proportions ; le photogramme du film prime pour le casque et le plastron."
+      ],
+      "supersedesIdentityId": "",
+      "supersededByIdentityId": "",
+      "bodyComposition": "reference-image",
+      "canonicalSubject": "Fugitive Predator · The Predator (2018)",
+      "canonicalState": "Armuré et masqué · nouvelle reconstruction candidate",
+      "fullBody": true,
+      "nativeNature": "original-generated-source-png",
+      "runtimeUse": "source-library-review",
+      "selectionPolicy": "single-current-reconstruction-candidate-no-existing-character-replacement",
+      "sourceReferences": [
+        "https://www.20thcenturystudios.com/movies/the-predator",
+        "https://lumiere-a.akamaihd.net/v1/images/image_6fb94458.jpeg",
+        "/game/biomasks-lots40-20261113/references/neca-fugitive-ultimate-2018/01-edition-attachment-64417-photo.jpg"
+      ],
+      "sourceReferenceBasis": "Photogramme officiel studio pour le casque, le plastron et les matériaux ; photographie de figurine NECA déjà archivée dans le dépôt pour le personnage entier.",
+      "provenancePath": "dlc/the-predator-2018/production/art/recovery-20261205/attempts.json",
+      "qaPath": "dlc/the-predator-2018/production/art/recovery-20261205/qa.json",
+      "humanArtValidated": false,
+      "visualMatchApproved": false,
+      "canonCertified": false,
+      "animationReady": false,
+      "rigReady": false,
+      "gameplayIntegrated": false,
+      "sourceImageRole": "reconstruction-candidate"
+    }
+  ],
+  "excludedAttempts": [
+    {
+      "id": "upgrade-armored-three-quarter-right-initial",
+      "sourcePath": "dlc/the-predator-2018/production/art/recovery-20261205/rejected/upgrade-armored-three-quarter-right-initial.png",
+      "reason": "Articulations de figurine visibles ; édition corrective refusée par le service, aucune sortie corrigée.",
+      "selectedForSourceConsultation": false,
+      "publicPath": null,
+      "attemptsPath": "dlc/the-predator-2018/production/art/recovery-20261205/attempts.json"
+    }
+  ]
+}

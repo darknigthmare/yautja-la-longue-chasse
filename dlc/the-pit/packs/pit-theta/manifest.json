@@ -1,0 +1,251 @@
+{
+  "schemaVersion": 1,
+  "gameId": "yautja-the-pit",
+  "contentVersion": "pit-dlc-v1",
+  "id": "pit-theta",
+  "fighterId": "theta",
+  "title": "Theta — La chasse inversée",
+  "stageIds": [
+    "arena-dlc-theta-01",
+    "arena-dlc-theta-02"
+  ],
+  "files": [
+    {
+      "path": "assets/game/sprites/v34/pit/theta/theta-crouch-v34.png",
+      "size": 1878758,
+      "sha256": "7963593c876f003e37f1ea7d07039544d51a11c8175421b344724cd6abaaa020"
+    },
+    {
+      "path": "assets/game/sprites/v34/pit/theta/theta-guard-v34.png",
+      "size": 1754269,
+      "sha256": "2560a5dc546d58dd5f91dc7099c09b34732ee4e8981e85bee34203d288c9ee8a"
+    },
+    {
+      "path": "assets/game/sprites/v34/pit/theta/theta-heavy-v34.png",
+      "size": 1874521,
+      "sha256": "20acbb12ab83db3a9df1ce53ad42ba5d4de942464b5195701ded14e6c6097ecc"
+    },
+    {
+      "path": "assets/game/sprites/v34/pit/theta/theta-hurt-v34.png",
+      "size": 1962544,
+      "sha256": "8b30a0cdd883bec937d3e38eaf8cd8805f89a44c7d7512300fef86e39e1e2f6d"
+    },
+    {
+      "path": "assets/game/sprites/v34/pit/theta/theta-idle-v34.png",
+      "size": 1832135,
+      "sha256": "d602cfc25fa345314472e6e6fe10f6f06ea35c2cb3bc42b7e339639a902d9fcf"
+    },
+    {
+      "path": "assets/game/sprites/v34/pit/theta/theta-light-v34.png",
+      "size": 1813757,
+      "sha256": "d3dde5b4975668431d826f68a1313229b1859e95fa72a489c1af96a7f069d665"
+    },
+    {
+      "path": "assets/game/sprites/v34/pit/theta/theta-medium-v34.png",
+      "size": 1903373,
+      "sha256": "cf1bf28ab0483c280b3c3598e2150567fab7688b9f5edc9f27d2037651a08857"
+    },
+    {
+      "path": "assets/stages/panorama.png",
+      "size": 2768853,
+      "sha256": "329296a95df25ad83b5137bbbcc2ef4b9971974ff07978945725af149dbbd5e0"
+    },
+    {
+      "path": "assets/data/fighter.json",
+      "size": 3310,
+      "sha256": "fe63fd4f96b8d150864b2be4e4e0763048b917986f6f5af944734cda1d020d99"
+    },
+    {
+      "path": "assets/data/animations.json",
+      "size": 26947,
+      "sha256": "e664e07518919f3307cf66c1eac535de58e13579e12fd21b745fbdacf95f8795"
+    },
+    {
+      "path": "assets/data/stages.json",
+      "size": 1524,
+      "sha256": "896b670622fba1eab4ccbf88b1d9638d297add5db5627c8c97fbe7f0925c6a25"
+    },
+    {
+      "path": "assets/data/challenges.json",
+      "size": 2204,
+      "sha256": "5b00ec8ed7539408f104a925fb3a27203d9cc8b59ac0c2c6ac14b913f182392f"
+    }
+  ],
+  "content": {
+    "fighterId": "theta",
+    "title": "Theta — La chasse inversée",
+    "sourceWork": "Predator (Marvel, série commencée en 2022)",
+    "sourceUrls": [
+      "https://www.marvel.com/comics/issue/89617/predator_2022_1",
+      "https://www.marvel.com/articles/comics/new-predator-comic-series-2023-ed-brisson-netho-diaz"
+    ],
+    "sourceVerification": [
+      {
+        "url": "https://www.marvel.com/comics/issue/89617/predator_2022_1",
+        "status": "unavailable",
+        "scope": "Fiche éditeur officielle du premier numéro, déjà référencée par le projet ; réponse 403 actuelle. Les pièces du vaisseau proposées ne sont pas déclarées conformes case par case."
+      },
+      {
+        "url": "https://www.marvel.com/articles/comics/new-predator-comic-series-2023-ed-brisson-netho-diaz",
+        "status": "unavailable",
+        "scope": "Article éditeur déjà référencé par le projet, inaccessible pendant cette passe. Pas de validation 1:1 revendiquée."
+      }
+    ],
+    "continuityNote": "Theta est la chasseuse humaine des comics Marvel, distincte de Machiko. Le roster conserve l’armure dorée de sa présentation du projet ; ce n’est pas une certification d’une tenue unique dans tous les numéros. Les pages Marvel ont renvoyé 403 : la rampe et la soute restent des créations originales autour de son vaisseau, sans plan ni nom de planète présenté comme attesté.",
+    "intro": "La rampe descend sur la roche froide. Theta vérifie sa lame, regarde les masques rapportés, puis repart chercher celui qui manque.",
+    "ending": "Un nouveau relevé rejoint les archives. La rampe se relève sur une route encore ouverte ; cette victoire n’achève pas son récit Marvel.",
+    "lore": [
+      "Theta est une humaine qui chasse les Predators dans la continuité Marvel.",
+      "Sa motivation de poursuite et son matériel récupéré guident les accessoires ; aucune parenté avec Machiko n’est ajoutée.",
+      "Le nom du vaisseau, sa topographie et des coordonnées de planète ne sont pas affirmés à partir des pages inaccessibles."
+    ],
+    "narrativeStatus": "Scénario d’exhibition original, sans modification de la fin de l’œuvre source.",
+    "selectable": true,
+    "stages": [
+      {
+        "slug": "rampe",
+        "name": "Rampe du vaisseau",
+        "setting": "Vaisseau utilitaire de chasse posé sur un sol rocheux froid ; site original.",
+        "visualTheme": "Coque humaine fonctionnelle, rampe striée, poussière de roche et lumières de travail blanches ; ciel de planète sans nom.",
+        "landmarks": [
+          "Rampe ouverte sur un palier stable",
+          "Train d’atterrissage humain",
+          "Balises de chantier portatives",
+          "Rochers bleutés"
+        ],
+        "canonicalStatus": "Lieu original d’après l’identité du personnage ; géométrie non validée sur les cases Marvel.",
+        "palette": {
+          "sky": "#192d3a",
+          "ground": "#4c5a60",
+          "accent": "#d1b56d"
+        },
+        "id": "arena-dlc-theta-01",
+        "sector": 0
+      },
+      {
+        "slug": "soute",
+        "name": "Soute des prélèvements",
+        "setting": "Soute-atelier proposée à l’intérieur du même vaisseau.",
+        "visualTheme": "Atelier humain, racks de matériel, écran de navigation et supports de masques récupérés ; aucun temple Yautja.",
+        "landmarks": [
+          "Table d’inspection",
+          "Supports de masques vides ou non attribués",
+          "Écran de coordonnées fictives décoratives",
+          "Même seuil de rampe au bord gauche"
+        ],
+        "canonicalStatus": "Aménagement entièrement original, adapté au personnage ; aucune salle canonique inventée.",
+        "palette": {
+          "sky": "#182932",
+          "ground": "#455158",
+          "accent": "#c5a967"
+        },
+        "id": "arena-dlc-theta-02",
+        "sector": 1
+      }
+    ],
+    "connection": {
+      "fromStage": "rampe",
+      "toStage": "soute",
+      "description": "La rampe rejoint un large seuil à la hauteur du plan de combat ; le châssis du vaisseau et l’éclairage forment le raccord extérieur/intérieur.",
+      "canonicalStatus": "Jonction et distances adaptées pour le jeu de combat latéral.",
+      "competitiveRule": "Aucun dégât de décor ; traversée commune aux deux combattants."
+    },
+    "challenges": [
+      {
+        "id": "theta-challenge-1",
+        "title": "Retour de chasse",
+        "objective": "Remporter un match complet avec Theta.",
+        "kind": "victory",
+        "target": 1,
+        "cosmeticReward": "theta-cosmetic-1",
+        "subject": "player",
+        "requireVictory": true,
+        "stageSlugs": [
+          "rampe",
+          "soute"
+        ],
+        "playerFighterId": "theta",
+        "role": "play-fighter"
+      },
+      {
+        "id": "theta-challenge-2",
+        "title": "Retourner la lame",
+        "objective": "Remporter le match complet après trois contres de technique confirmés.",
+        "kind": "parries",
+        "target": 3,
+        "cosmeticReward": "theta-cosmetic-2",
+        "subject": "player",
+        "requireVictory": true,
+        "stageSlugs": [
+          "rampe",
+          "soute"
+        ],
+        "playerFighterId": "theta",
+        "role": "play-fighter"
+      },
+      {
+        "id": "theta-challenge-3",
+        "title": "Ne rien céder",
+        "objective": "Remporter le match entier sans perdre de vie ni concéder de manche.",
+        "kind": "perfect",
+        "target": 1,
+        "cosmeticReward": "theta-cosmetic-3",
+        "subject": "player",
+        "requireVictory": true,
+        "stageSlugs": [
+          "rampe",
+          "soute"
+        ],
+        "playerFighterId": "theta",
+        "role": "play-fighter"
+      }
+    ],
+    "rewards": [
+      "theta-cosmetic-1",
+      "theta-cosmetic-2",
+      "theta-cosmetic-3"
+    ],
+    "rewardDefinitions": [
+      {
+        "id": "theta-cosmetic-1",
+        "type": "title",
+        "label": "Chasse inversée",
+        "description": "Récompense de présentation dans THE PIT. Aucun bonus de statistiques, équipement, monnaie ou progression de campagne.",
+        "exclusiveToPack": "theta"
+      },
+      {
+        "id": "theta-cosmetic-2",
+        "type": "banner",
+        "label": "Archives de la poursuite",
+        "description": "Récompense de présentation dans THE PIT. Aucun bonus de statistiques, équipement, monnaie ou progression de campagne.",
+        "exclusiveToPack": "theta"
+      },
+      {
+        "id": "theta-cosmetic-3",
+        "type": "profile-frame",
+        "label": "Lame dorée",
+        "description": "Récompense de présentation dans THE PIT. Aucun bonus de statistiques, équipement, monnaie ou progression de campagne.",
+        "exclusiveToPack": "theta"
+      }
+    ],
+    "rewardPolicy": "Cosmétiques THE PIT uniquement ; progression conservée si le pack est retiré, cosmétiques masqués tant que le pack est absent.",
+    "id": "pit-theta",
+    "stageIds": [
+      "arena-dlc-theta-01",
+      "arena-dlc-theta-02"
+    ],
+    "silhouetteKind": "human",
+    "role": "fighter",
+    "artStatus": "generated",
+    "panorama": {
+      "width": 2172,
+      "height": 724,
+      "groundRatio": 0.76,
+      "viewportWidthRatio": 0.6,
+      "sectorOffsets": [
+        0,
+        0.4
+      ]
+    }
+  }
+}

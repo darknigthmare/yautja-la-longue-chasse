@@ -1,0 +1,208 @@
+TAP version 13
+# Subtest: V196 : assembliesV188 branché dans types, sauvegarde, choix et forge
+ok 1 - V196 : assembliesV188 branché dans types, sauvegarde, choix et forge
+  ---
+  duration_ms: 9.517084
+  type: 'test'
+  ...
+# Subtest: V198 : établi diégétique — tiroirs (tablist), bulles d'aide (popover), sous-sections des pièces
+ok 2 - V198 : établi diégétique — tiroirs (tablist), bulles d'aide (popover), sous-sections des pièces
+  ---
+  duration_ms: 1.034531
+  type: 'test'
+  ...
+# Subtest: V188 caster : socle + 1..3 articulations + 1..4 segments de canon
+ok 3 - V188 caster : socle + 1..3 articulations + 1..4 segments de canon
+  ---
+  duration_ms: 2.876768
+  type: 'test'
+  ...
+# Subtest: V188 tri-laser : couleur commune et surcharge par point
+ok 4 - V188 tri-laser : couleur commune et surcharge par point
+  ---
+  duration_ms: 0.443248
+  type: 'test'
+  ...
+# Subtest: V188 wristblades : boîtier + 1..4 lames, un ensemble par côté
+ok 5 - V188 wristblades : boîtier + 1..4 lames, un ensemble par côté
+  ---
+  duration_ms: 0.290729
+  type: 'test'
+  ...
+# Subtest: V188 backpack : ouverture, compartiments, capacité et types
+ok 6 - V188 backpack : ouverture, compartiments, capacité et types
+  ---
+  duration_ms: 0.48413
+  type: 'test'
+  ...
+# Subtest: V188 biomask : accroches conditionnelles, emplacement unique, laser dégagé
+ok 7 - V188 biomask : accroches conditionnelles, emplacement unique, laser dégagé
+  ---
+  duration_ms: 1.439691
+  type: 'test'
+  ...
+# Subtest: V188 ceinture : emplacements compatibles, 2 objets max par point
+ok 8 - V188 ceinture : emplacements compatibles, 2 objets max par point
+  ---
+  duration_ms: 0.304459
+  type: 'test'
+  ...
+# Subtest: V189 : trophées suspendus dans le dos (PHG)
+ok 9 - V189 : trophées suspendus dans le dos (PHG)
+  ---
+  duration_ms: 0.237187
+  type: 'test'
+  ...
+# Subtest: V188 dreads : couleur des mèches et des ornements indépendantes
+ok 10 - V188 dreads : couleur des mèches et des ornements indépendantes
+  ---
+  duration_ms: 0.407564
+  type: 'test'
+  ...
+# Subtest: V188 normalisation : sauvegarde partiellement invalide nettoyée sans erreur
+ok 11 - V188 normalisation : sauvegarde partiellement invalide nettoyée sans erreur
+  ---
+  duration_ms: 0.907268
+  type: 'test'
+  ...
+# Subtest: V196 : chargement de sauvegarde sans progression — accroches conservées (contrôle structurel)
+ok 12 - V196 : chargement de sauvegarde sans progression — accroches conservées (contrôle structurel)
+  ---
+  duration_ms: 0.5701
+  type: 'test'
+  ...
+# Subtest: V196 : progression depuis la sauvegarde (rang acquis, trophées)
+ok 13 - V196 : progression depuis la sauvegarde (rang acquis, trophées)
+  ---
+  duration_ms: 0.699455
+  type: 'test'
+  ...
+# Subtest: LOT14 switching caster shoulder preserves the authored base, parts and colours
+ok 14 - LOT14 switching caster shoulder preserves the authored base, parts and colours
+  ---
+  duration_ms: 2.839332
+  type: 'test'
+  ...
+# Subtest: LOT14 caster count controls retain authored part prefixes without new ID collisions
+ok 15 - LOT14 caster count controls retain authored part prefixes without new ID collisions
+  ---
+  duration_ms: 0.633245
+  type: 'test'
+  ...
+# Subtest: LOT14 backpack model changes retain colours, allowed opening and same-compartment contents
+ok 16 - LOT14 backpack model changes retain colours, allowed opening and same-compartment contents
+  ---
+  duration_ms: 0.470199
+  type: 'test'
+  ...
+# Subtest: LOT14 a new caster receives defaults and clearing its mount removes only that override
+ok 17 - LOT14 a new caster receives defaults and clearing its mount removes only that override
+  ---
+  duration_ms: 0.684533
+  type: 'test'
+  ...
+# Subtest: LOT14 caster controls reject invalid inputs and leave unchanged configurations intact
+ok 18 - LOT14 caster controls reject invalid inputs and leave unchanged configurations intact
+  ---
+  duration_ms: 0.268505
+  type: 'test'
+  ...
+# Subtest: LOT14 every supported caster length preserves the retained prefix and unrelated assemblies
+ok 19 - LOT14 every supported caster length preserves the retained prefix and unrelated assemblies
+  ---
+  duration_ms: 1.215123
+  type: 'test'
+  ...
+# Subtest: LOT14 backpack changes enforce destination types and capacities without relocating contents
+ok 20 - LOT14 backpack changes enforce destination types and capacities without relocating contents
+  ---
+  duration_ms: 0.502949
+  type: 'test'
+  ...
+# Subtest: LOT14 non-opening backpacks close while retaining colours, and none clears only the backpack
+ok 21 - LOT14 non-opening backpacks close while retaining colours, and none clears only the backpack
+  ---
+  duration_ms: 0.330659
+  type: 'test'
+  ...
+# Subtest: LOT14 unchanged or unknown backpack choices preserve the original draft
+ok 22 - LOT14 unchanged or unknown backpack choices preserve the original draft
+  ---
+  duration_ms: 0.500454
+  type: 'test'
+  ...
+# Subtest: LOT14 real UI assembly edits survive the look transition and save round-trip without changing inventory
+ok 23 - LOT14 real UI assembly edits survive the look transition and save round-trip without changing inventory
+  ---
+  duration_ms: 12.28017
+  type: 'test'
+  ...
+# Subtest: choosing a baseline Dread tint reveals it while preserving tips, rings, and unrelated channels
+ok 24 - choosing a baseline Dread tint reveals it while preserving tips, rings, and unrelated channels
+  ---
+  duration_ms: 1.638601
+  type: 'test'
+  ...
+# Subtest: a baseline armour tint clears armour primaries and keeps component finishes and equipment
+ok 25 - a baseline armour tint clears armour primaries and keeps component finishes and equipment
+  ---
+  duration_ms: 0.23229
+  type: 'test'
+  ...
+# Subtest: repicking a baseline skin tone clears the superficial colour while keeping the other layers
+ok 26 - repicking a baseline skin tone clears the superficial colour while keeping the other layers
+  ---
+  duration_ms: 0.200983
+  type: 'test'
+  ...
+# Subtest: the wardrobe keeps authored palettes when only the silhouette or biomask changes
+ok 27 - the wardrobe keeps authored palettes when only the silhouette or biomask changes
+  ---
+  duration_ms: 0.184909
+  type: 'test'
+  ...
+# Subtest: LOT13 adding wristblades preserves authored IDs, housing, colors, delays and the other arm
+ok 28 - LOT13 adding wristblades preserves authored IDs, housing, colors, delays and the other arm
+  ---
+  duration_ms: 1.965825
+  type: 'test'
+  ...
+# Subtest: LOT13 reducing wristblades keeps the matching blade and delay prefixes
+ok 29 - LOT13 reducing wristblades keeps the matching blade and delay prefixes
+  ---
+  duration_ms: 0.22508
+  type: 'test'
+  ...
+# Subtest: LOT13 zero removes only the chosen wrist override and clears an otherwise empty configuration
+ok 30 - LOT13 zero removes only the chosen wrist override and clears an otherwise empty configuration
+  ---
+  duration_ms: 0.165479
+  type: 'test'
+  ...
+# Subtest: LOT13 a newly configured wrist receives only its own generic slots
+ok 31 - LOT13 a newly configured wrist receives only its own generic slots
+  ---
+  duration_ms: 0.17898
+  type: 'test'
+  ...
+# Subtest: LOT13 invalid wrist/count inputs and unchanged counts preserve the original draft
+ok 32 - LOT13 invalid wrist/count inputs and unchanged counts preserve the original draft
+  ---
+  duration_ms: 0.14616
+  type: 'test'
+  ...
+# Subtest: LOT13 wristblade edits survive the real look transition and save round-trip
+ok 33 - LOT13 wristblade edits survive the real look transition and save round-trip
+  ---
+  duration_ms: 9.571314
+  type: 'test'
+  ...
+1..33
+# tests 33
+# suites 0
+# pass 33
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3031.50059

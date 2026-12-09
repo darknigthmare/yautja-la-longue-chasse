@@ -1,0 +1,1090 @@
+{
+  "id": "predator-film-completion-20261207C",
+  "version": "0.4.0-candidate.9",
+  "baselineCommit": "b39bc2aeedc0f8dea3ff318cdb1e2ddbac9eb0c5",
+  "generatedCount": 32,
+  "activeCandidateCount": 31,
+  "studyCount": 1,
+  "assets": [
+    {
+      "id": "briefing-bottles",
+      "label": "Bouteille brune et verre du briefing",
+      "nativePath": "assets/briefing-bottles.png",
+      "provenance": "art-source/briefing-bottles.json",
+      "sha256": "2fd9f354806360fd433707caed7ea1ccdf18e6ab0c3a08c331fe7ffb30a18803",
+      "width": 1373,
+      "height": 1146,
+      "enabled": true,
+      "runtimeUsage": "scene",
+      "references": [
+        {
+          "role": "film-screencap",
+          "path": "/workspace/scratch/c4a5c7de4410/film-completion/audit/references/predator1-bluray-025.jpg",
+          "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-025.jpg",
+          "sha256": "d75b1c0ba0764bbc4772cf93b7d09ca3e96f545a0d11bbf6964a3a4309c94add"
+        },
+        {
+          "role": "existing-game-art-style",
+          "path": "/workspace/scratch/f267b197b658/yautja-predator/dlc/predator-1987/v0.4.0/assets/camp-metal-drum.png",
+          "url": null,
+          "sha256": "b647dcc4b2b689aa619da993f8f98a9d81e7bef9ae185c76903929f165f47734"
+        }
+      ],
+      "limitations": [
+        "Un groupe bouteille brune/verre inspiré de025, pas une collection de bouteilles arbitraire. Marques non lisibles au film. Petites surfaces masquées reconstruites."
+      ],
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "frames": 1
+    },
+    {
+      "id": "briefing-ceiling-fan",
+      "label": "Ventilateur du briefing",
+      "nativePath": "assets/briefing-ceiling-fan.png",
+      "provenance": "art-source/briefing-ceiling-fan.json",
+      "sha256": "cab5346882a7f92e4b6fdaf4c9c062a3d32748241391ac35b595daf52532df79",
+      "width": 2172,
+      "height": 724,
+      "enabled": true,
+      "runtimeUsage": "scene",
+      "references": [
+        {
+          "role": "film-screencap",
+          "path": "/workspace/scratch/c4a5c7de4410/film-completion/audit/references/predator1-bluray-025.jpg",
+          "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-025.jpg",
+          "sha256": "d75b1c0ba0764bbc4772cf93b7d09ca3e96f545a0d11bbf6964a3a4309c94add"
+        },
+        {
+          "role": "existing-game-art-style",
+          "path": "/workspace/scratch/f267b197b658/yautja-predator/dlc/predator-1987/v0.4.0/assets/camp-metal-drum.png",
+          "url": null,
+          "sha256": "b647dcc4b2b689aa619da993f8f98a9d81e7bef9ae185c76903929f165f47734"
+        }
+      ],
+      "limitations": [
+        "Vue fixe reconstruite depuis le ventilateur en mouvement du photogramme025. Nombre total et géométrie des pales partiellement masqués par le flou. Aucune animation de rotation dessinée."
+      ],
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "frames": 1
+    },
+    {
+      "id": "briefing-green-lamp",
+      "label": "Lanterne à pression du briefing",
+      "nativePath": "assets/briefing-green-lamp.png",
+      "provenance": "art-source/briefing-green-lamp.json",
+      "sha256": "5584e7d4b9a869a3fd98ba7fd1f2c9ffda7a5b71790120a60f8ca8cf0e4327fc",
+      "width": 1024,
+      "height": 1536,
+      "enabled": true,
+      "runtimeUsage": "scene",
+      "references": [
+        {
+          "role": "film-screencap",
+          "path": "/workspace/scratch/c4a5c7de4410/film-completion/audit/references/predator1-bluray-025.jpg",
+          "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-025.jpg",
+          "sha256": "d75b1c0ba0764bbc4772cf93b7d09ca3e96f545a0d11bbf6964a3a4309c94add"
+        },
+        {
+          "role": "existing-game-art-style",
+          "path": "/workspace/scratch/f267b197b658/yautja-predator/dlc/predator-1987/v0.4.0/assets/camp-metal-drum.png",
+          "url": null,
+          "sha256": "b647dcc4b2b689aa619da993f8f98a9d81e7bef9ae185c76903929f165f47734"
+        }
+      ],
+      "limitations": [
+        "Silhouette globale du photogramme025 reprise. Détails de quincaillerie et surfaces fines reconstruits depuis un petit objet filmé. Éclairage et glow prépeints."
+      ],
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "frames": 1
+    },
+    {
+      "id": "camp-fuel-jerrycan-red",
+      "label": "Étude rouge — objet non identifié",
+      "nativePath": "assets/camp-fuel-jerrycan-red.png",
+      "provenance": "art-source/camp-fuel-jerrycan-red.json",
+      "sha256": "0491138ab6ac07d81f2247359d68dc7df82ce4468476d03029148861b4cc662e",
+      "width": 2172,
+      "height": 724,
+      "enabled": false,
+      "runtimeUsage": "gallery-only",
+      "references": [
+        {
+          "role": "film-screencap",
+          "path": "/workspace/scratch/c4a5c7de4410/film-completion/audit/references/predator1-bluray-137.jpg",
+          "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-137.jpg",
+          "sha256": "f5396ad95cb74b84b256a05c7c9ce09ad1a85ae3b7db6348b11e974ff09b8c42"
+        },
+        {
+          "role": "existing-game-art-style",
+          "path": "/workspace/scratch/f267b197b658/yautja-predator/dlc/predator-1987/v0.4.0/assets/camp-metal-drum.png",
+          "url": null,
+          "sha256": "b647dcc4b2b689aa619da993f8f98a9d81e7bef9ae185c76903929f165f47734"
+        }
+      ],
+      "limitations": [
+        "Révision après seconde inspection croisée du photogramme137 : la pièce rouge supérieure gauche peut être le panneau intérieur de cabine/porte derrière l’ouvrant turquoise. Aucune preuve suffisante ne confirme son identité comme bidon.",
+        "La poignée, le bouchon et la partie inférieure de l’étude générée sont des reconstructions non attestées. Ne pas utiliser comme référence film exacte ni comme fermeture du manque fuel_can.",
+        "PNG natif conservé sans modification en étude, disabled / gallery-only.",
+        "Le rouge du photogramme137 pourrait appartenir au panneau de cabine ; le statut de bidon est non attesté. Étude écartée des scènes et du compte des manques résolus."
+      ],
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "frames": 1
+    },
+    {
+      "id": "camp-pump-outflow",
+      "label": "Eau à la sortie de la pompe",
+      "nativePath": "assets/camp-pump-outflow.png",
+      "provenance": "art-source/camp-pump-outflow.json",
+      "sha256": "9ef95d9122042c0be08eec6d4ce401b03d0f14b8f41a135a71829292c4266594",
+      "width": 1024,
+      "height": 1536,
+      "enabled": true,
+      "runtimeUsage": "scene",
+      "references": [
+        {
+          "role": "film-screencap",
+          "path": "/workspace/scratch/c4a5c7de4410/film-completion/audit/references/predator1-bluray-133.jpg",
+          "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-133.jpg",
+          "sha256": "6528845a9dbec66695716a6fc78b78441afed4670ecbc58d80e3fd2e4ccb9cb6"
+        },
+        {
+          "role": "existing-game-art-style",
+          "path": "/workspace/scratch/f267b197b658/yautja-predator/dlc/predator-1987/v0.4.0/assets/camp-water-pump.png",
+          "url": null,
+          "sha256": "7d11d9972b3ee1410648dfdc95269f98650f86b0837e3e63a8401a2440a8cb0e"
+        }
+      ],
+      "limitations": [
+        "Une phase d'eau fixe guidée par133, sans cycle de débit dessiné. À ancrer sur l'ouverture avant de camp-water-pump. Courbure et opacité reconstruites pour le format sprite."
+      ],
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "frames": 1
+    },
+    {
+      "id": "jungle-canopy",
+      "label": "Frange végétale de la canopée",
+      "nativePath": "assets/jungle-canopy.png",
+      "provenance": "art-source/jungle-canopy.json",
+      "sha256": "20c631fdd7c146586440c442a549395a5730105f9315ad5908f45561a853fbcb",
+      "width": 2172,
+      "height": 724,
+      "enabled": true,
+      "runtimeUsage": "scene",
+      "references": [
+        {
+          "role": "film-screencap",
+          "path": "/workspace/scratch/c4a5c7de4410/film-completion/audit/references/predator1-bluray-225.jpg",
+          "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-225.jpg",
+          "sha256": "31e145ebf4289ea56dd77a599bd9e645138688704bc10b76fa16de42cb744adc"
+        },
+        {
+          "role": "film-screencap",
+          "path": "/workspace/scratch/c4a5c7de4410/film-completion/audit/references/predator1-bluray-111.jpg",
+          "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-111.jpg",
+          "sha256": "311353eb8cbb78230484c6a2299ab22bcc5e2f88034c56413618c810ae1f8aec"
+        },
+        {
+          "role": "existing-game-art-style",
+          "path": "/workspace/scratch/c4a5c7de4410/yautja-film-completion/dlc/predator-1987/v0.4.0/assets/fern-cluster.png",
+          "url": null,
+          "sha256": "21e3698f18286d3779e4f933682f39d2336035cd44809d22dc6f6f533bec48a8"
+        }
+      ],
+      "limitations": [
+        "Couche de frange végétale dérivée des feuilles/lianes visibles225 et des palmes111. Nom canopy fonctionnel pour placement en haut de la scène.",
+        "111 regarde le sol entre des palmes ; aucun relevé d’une cime complète n’est revendiqué. Arrangement horizontal, raccords et chevauchements hors champ reconstruits.",
+        "Le haut de certaines feuilles/branches touche le bord natif ; couche destinée au haut du cadre, ce raccord doit rester masqué en composition."
+      ],
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "frames": 1
+    },
+    {
+      "id": "jungle-fallen-branches",
+      "label": "Branches mortes de la jungle",
+      "nativePath": "assets/jungle-fallen-branches.png",
+      "provenance": "art-source/jungle-fallen-branches.json",
+      "sha256": "17a4f269ac1b72fd75b278da601c9f218a276b5148b50869d6e817a55a65171f",
+      "width": 2172,
+      "height": 724,
+      "enabled": true,
+      "runtimeUsage": "scene",
+      "references": [
+        {
+          "role": "film-screencap",
+          "path": "/workspace/scratch/c4a5c7de4410/film-completion/audit/references/predator1-bluray-548.jpg",
+          "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-548.jpg",
+          "sha256": "7bc1514b38bab640ccf9fa24987d4f4d82a89153d4219409647f797d7db639c3"
+        },
+        {
+          "role": "existing-game-art-style",
+          "path": "/workspace/scratch/c4a5c7de4410/yautja-film-completion/dlc/predator-1987/v0.4.0/assets/fern-cluster.png",
+          "url": null,
+          "sha256": "21e3698f18286d3779e4f933682f39d2336035cd44809d22dc6f6f533bec48a8"
+        }
+      ],
+      "limitations": [
+        "Branches mortes couchées et rameaux nus attestés au premier plan du photogramme548. Groupe décor autonome, pas animation de chute.",
+        "Bas de certaines branches coupé et matière sombre en source : prolongements et détail d’écorce conservateurs reconstruits. Ne ferme pas à lui seul falling_branches comme événement."
+      ],
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "frames": 1
+    },
+    {
+      "id": "jungle-hanging-moss-curtain",
+      "label": "Rideau de mousse et de lianes",
+      "nativePath": "assets/jungle-hanging-moss-curtain.png",
+      "provenance": "art-source/jungle-hanging-moss-curtain.json",
+      "sha256": "69314b4da3ff5ae5d0e330ccb753d9887d59c1ec5a1180f40b526339134a870e",
+      "width": 1254,
+      "height": 1254,
+      "enabled": true,
+      "runtimeUsage": "scene",
+      "references": [
+        {
+          "role": "film-screencap",
+          "path": "/workspace/scratch/c4a5c7de4410/film-completion/refs-fauna-enemies/predator1-bluray-095.jpg",
+          "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-095.jpg",
+          "sha256": "928c5b04d1639d8cfbc00be3068333ef6b8f6fe9e05288695facdc97dbda38f8"
+        },
+        {
+          "role": "film-screencap",
+          "path": "/workspace/scratch/c4a5c7de4410/film-completion/audit/references/predator1-bluray-093.jpg",
+          "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-093.jpg",
+          "sha256": "069f36e1bf38c6fa1c2c05f7bef06603fa8cf60560ba373c6232beb5c63ed717"
+        },
+        {
+          "role": "existing-game-art-style",
+          "path": "/workspace/scratch/c4a5c7de4410/yautja-film-completion/dlc/predator-1987/v0.4.0/assets/fern-cluster.png",
+          "url": null,
+          "sha256": "21e3698f18286d3779e4f933682f39d2336035cd44809d22dc6f6f533bec48a8"
+        }
+      ],
+      "limitations": [
+        "Mousse grise filamenteuse et lianes pendantes attestées aux photogrammes093/095. Objet généré strictement végétal, sans aucun corps.",
+        "Arrangement en rideau et branche de suspension reconstruits à partir des fragments visibles ; aucun nœud ou cordage de corps identifié."
+      ],
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "frames": 1
+    },
+    {
+      "id": "jungle-heart-leaf",
+      "label": "Grande feuille en cœur de la jungle",
+      "nativePath": "assets/jungle-heart-leaf.png",
+      "provenance": "art-source/jungle-heart-leaf.json",
+      "sha256": "e29efcc80049e36bcbb46d313da8eeca4d5092615a155eb7a91990083da5dff2",
+      "width": 1024,
+      "height": 1536,
+      "enabled": true,
+      "runtimeUsage": "scene",
+      "references": [
+        {
+          "role": "film-screencap",
+          "path": "/workspace/scratch/c4a5c7de4410/film-completion/audit/references/predator1-bluray-430.jpg",
+          "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-430.jpg",
+          "sha256": "902ebfb319ecb3a7ae963e621503afb5ef2efdc282c06568e4be21688ba7f456"
+        },
+        {
+          "role": "existing-game-art-style",
+          "path": "/workspace/scratch/c4a5c7de4410/yautja-film-completion/dlc/predator-1987/v0.4.0/assets/fern-cluster.png",
+          "url": null,
+          "sha256": "21e3698f18286d3779e4f933682f39d2336035cd44809d22dc6f6f533bec48a8"
+        }
+      ],
+      "limitations": [
+        "Grande feuille verte large et nervurée attestée derrière Dillon au photogramme430. Une seule feuille autonome, pas de plante complète inventée.",
+        "Contour complet, pointe et portion de pétiole reconstruits car le film coupe et masque une partie de la feuille. Espèce botanique non certifiée.",
+        "Le PNG natif comporte une frange diffuse verte autour du bord de la feuille ; vérifier en composition. Aucune retouche effectuée."
+      ],
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "frames": 1
+    },
+    {
+      "id": "jungle-orb-web",
+      "label": "Toile d’araignée de la chasse nocturne",
+      "nativePath": "assets/jungle-orb-web.png",
+      "provenance": "art-source/jungle-orb-web.json",
+      "sha256": "aee693fd26dd7a6932287a86df3f67a49c8fd8f431cd526a8a2231116ace4947",
+      "width": 1312,
+      "height": 1199,
+      "enabled": true,
+      "runtimeUsage": "scene",
+      "references": [
+        {
+          "role": "film-screencap",
+          "path": "/workspace/scratch/c4a5c7de4410/film-completion/audit/references/predator1-bluray-550.jpg",
+          "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-550.jpg",
+          "sha256": "44eeacb33bef0cdb3d9e21ec24082ec7eba70820168d66b2d0c6d2a056f17cc8"
+        },
+        {
+          "role": "existing-game-art-style",
+          "path": "/workspace/scratch/c4a5c7de4410/yautja-film-completion/dlc/predator-1987/v0.4.0/assets/fern-cluster.png",
+          "url": null,
+          "sha256": "21e3698f18286d3779e4f933682f39d2336035cd44809d22dc6f6f533bec48a8"
+        }
+      ],
+      "limitations": [
+        "Toile orbiculaire humide attestée au photogramme550. Prop indépendant ; aucun animal ajouté.",
+        "Le pourtour masqué/coupé et certaines liaisons fines sont reconstruits. Densité et arrangement des fils ne sont pas une copie pixel à pixel."
+      ],
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "frames": 1
+    },
+    {
+      "id": "previous-team-support-branch",
+      "label": "Fourche support de la découverte de Hopper",
+      "nativePath": "assets/previous-team-support-branch.png",
+      "provenance": "art-source/previous-team-support-branch.json",
+      "sha256": "d1d7810c27b5be0c39c5c6d88203a7f6cac148e491eb02e366587cb1fe830ae1",
+      "width": 1774,
+      "height": 887,
+      "enabled": true,
+      "runtimeUsage": "scene",
+      "references": [
+        {
+          "role": "film-screencap",
+          "path": "/workspace/scratch/c4a5c7de4410/film-completion/audit/references/predator1-bluray-093.jpg",
+          "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-093.jpg",
+          "sha256": "069f36e1bf38c6fa1c2c05f7bef06603fa8cf60560ba373c6232beb5c63ed717"
+        },
+        {
+          "role": "existing-game-art-style",
+          "path": "/workspace/scratch/c4a5c7de4410/yautja-film-completion/dlc/predator-1987/v0.4.0/assets/fern-cluster.png",
+          "url": null,
+          "sha256": "21e3698f18286d3779e4f933682f39d2336035cd44809d22dc6f6f533bec48a8"
+        }
+      ],
+      "limitations": [
+        "Fourche végétale pâle visible à gauche093, orientée obliquement vers le haut et la droite. Support nu seulement, sans cordage ni corps.",
+        "Parties masquées par végétation/personnages et extrémités coupées reconstruites ; il ne s’agit pas d’un relevé exact de toute la branche support du film. Aucun nœud ou point de suspension particulier affirmé."
+      ],
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "frames": 1
+    },
+    {
+      "id": "trap-leaf-cover",
+      "label": "Couverture de feuilles du piège",
+      "nativePath": "assets/trap-leaf-cover.png",
+      "provenance": "art-source/trap-leaf-cover.json",
+      "sha256": "9d393b5a7774fe1ffd018c1e10d997f69df6fc25c356fb41ff6607d37fbd4dd3",
+      "width": 2172,
+      "height": 724,
+      "enabled": true,
+      "runtimeUsage": "scene",
+      "references": [
+        {
+          "role": "film-screencap",
+          "path": "/workspace/scratch/c4a5c7de4410/film-completion/audit/references/predator1-bluray-405.jpg",
+          "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-405.jpg",
+          "sha256": "34166279881c88c39f48fcc5cc628e03e8d47bfa47da49ea26bc3d6fc566029a"
+        },
+        {
+          "role": "existing-game-art-style",
+          "path": "/workspace/scratch/f267b197b658/yautja-predator/dlc/predator-1987/v0.4.0/assets/camp-metal-drum.png",
+          "url": null,
+          "sha256": "b647dcc4b2b689aa619da993f8f98a9d81e7bef9ae185c76903929f165f47734"
+        }
+      ],
+      "limitations": [
+        "Matière de couverture végétale du photogramme405, autonome du fond. Aucune mécanique de piège dessinée. Arrangement exact des feuilles reconstruit, pas copie pixel à pixel."
+      ],
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "frames": 1
+    },
+    {
+      "id": "guerrilla-airborne",
+      "label": "guerrilla airborne",
+      "nativePath": "assets/guerrilla-airborne.png",
+      "provenance": "art-source/guerrilla-airborne.json",
+      "sha256": "04062cf3b839195b7417425237b4c5f26206909fcb07f1d5f8471f7c9455032e",
+      "width": 1536,
+      "height": 1024,
+      "enabled": true,
+      "runtimeUsage": "scene",
+      "references": [
+        {
+          "type": "film-frame",
+          "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-153.jpg",
+          "localPath": "/workspace/scratch/c4a5c7de4410/film-completion/refs-fauna-enemies/predator1-bluray-153.jpg",
+          "sha256": "461e9375e5b7a7731e5259b94c2fc0422fe94bf384fb6173ea762f1989db76a1"
+        },
+        {
+          "type": "film-frame",
+          "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-170.jpg",
+          "localPath": "/workspace/scratch/c4a5c7de4410/film-completion/refs-fauna-enemies/predator1-bluray-170.jpg",
+          "sha256": "8a8207d2d6292867392a846dcc2b072cfd0b33f5b3db847846c56f2e54dd9a19"
+        },
+        {
+          "type": "game-style-only",
+          "localPath": "/workspace/scratch/f267b197b658/yautja-predator/dlc/predator-1987/v0.4.0/assets/guerrilla-rifle.png",
+          "sha256": "84c61c905edf36c5fd81d2c9f953a77e357c724e5c638df8fcaea11bb5eab62c"
+        }
+      ],
+      "limitations": [
+        "Une pose de cascadeur projeté attestée par153 et170 ; ce n'est pas un cycle d'animation.",
+        "Caméra/face cachée et parties masquées par fumée reconstruits.",
+        "Corps intégralement habillé et intact ; aucun détail graphique généré.",
+        "Candidat guidé par référence ; fidélité1:1 à valider."
+      ],
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "frames": 1
+    },
+    {
+      "id": "guerrilla-camp-camo",
+      "label": "guerrilla camp camo",
+      "nativePath": "assets/guerrilla-camp-camo.png",
+      "provenance": "art-source/guerrilla-camp-camo.json",
+      "sha256": "7bacc5da9deba4736d3acaa51f3cb2c5c6e4bd3d845d0e3e971693ee5b0baff1",
+      "width": 1024,
+      "height": 1536,
+      "enabled": true,
+      "runtimeUsage": "scene",
+      "references": [
+        {
+          "type": "film-frame",
+          "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-150.jpg",
+          "localPath": "/workspace/scratch/c4a5c7de4410/film-completion/refs-fauna-enemies/predator1-bluray-150.jpg",
+          "sha256": "34ebd9fd5255ee41bfa4de367a9f848fac1f273cb2b43f686a6501072cf639ae"
+        },
+        {
+          "type": "game-style-only",
+          "localPath": "/workspace/scratch/f267b197b658/yautja-predator/dlc/predator-1987/v0.4.0/assets/guerrilla-rifle.png",
+          "sha256": "84c61c905edf36c5fd81d2c9f953a77e357c724e5c638df8fcaea11bb5eab62c"
+        }
+      ],
+      "limitations": [
+        "Figure basée exclusivement sur le guérillero à gauche de150, pas le tireur aux cheveux longs déjà disponible.",
+        "Moitié inférieure largement hors cadre dans la source : pantalon/bottes sobres reconstruits.",
+        "Motif de camouflage et détails du fusil simplifiés à la résolution de jeu.",
+        "Candidat guidé par référence ; fidélité1:1 à valider."
+      ],
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "frames": 1
+    },
+    {
+      "id": "guerrilla-machine-gunner",
+      "label": "Garde à casquette du camp",
+      "nativePath": "assets/guerrilla-machine-gunner.png",
+      "provenance": "art-source/guerrilla-machine-gunner.json",
+      "sha256": "be0624f7980e7e8e6c5fea599bdda02854b91f329ae97f406c49ce9d66cf61db",
+      "width": 1145,
+      "height": 1374,
+      "enabled": true,
+      "runtimeUsage": "scene",
+      "references": [
+        {
+          "type": "film-frame",
+          "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-151.jpg",
+          "localPath": "/workspace/scratch/c4a5c7de4410/film-completion/refs-fauna-enemies/predator1-bluray-151.jpg",
+          "sha256": "e9e2b38c685b77e3c6eebc2c93bbaebc02d1e9e9112fc839d4e8b18d046e6efa"
+        },
+        {
+          "type": "game-style-only",
+          "localPath": "/workspace/scratch/f267b197b658/yautja-predator/dlc/predator-1987/v0.4.0/assets/guerrilla-rifle.png",
+          "sha256": "84c61c905edf36c5fd81d2c9f953a77e357c724e5c638df8fcaea11bb5eab62c"
+        }
+      ],
+      "limitations": [
+        "Figure basée sur le servant au premier plan droit de151.",
+        "Bas des jambes occulté par emplacement : reconstruction sobre.",
+        "Arme et pose de service reconstruites depuis une seule vue latérale sombre ; modèle exact non revendiqué.",
+        "Candidat guidé par référence ; fidélité1:1 à valider."
+      ],
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "frames": 1
+    },
+    {
+      "id": "guerrilla-olive-beret",
+      "label": "guerrilla olive beret",
+      "nativePath": "assets/guerrilla-olive-beret.png",
+      "provenance": "art-source/guerrilla-olive-beret.json",
+      "sha256": "74f423130cae9eeb87d69ee42b55cc6af6a7e8a8836484f7adb175db40bad1ed",
+      "width": 1385,
+      "height": 1136,
+      "enabled": true,
+      "runtimeUsage": "scene",
+      "references": [
+        {
+          "type": "film-frame",
+          "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-139.jpg",
+          "localPath": "/workspace/scratch/c4a5c7de4410/film-completion/refs-fauna-enemies/predator1-bluray-139.jpg",
+          "sha256": "d11110df232ed91f188867333b9dba5def7e5c401b97d70592eb52fd04058808"
+        },
+        {
+          "type": "game-style-only",
+          "localPath": "/workspace/scratch/f267b197b658/yautja-predator/dlc/predator-1987/v0.4.0/assets/guerrilla-rifle.png",
+          "sha256": "84c61c905edf36c5fd81d2c9f953a77e357c724e5c638df8fcaea11bb5eab62c"
+        }
+      ],
+      "limitations": [
+        "Vêtement et pose assise basés sur le garde au premier plan de139 ; face cachée du fusil et chaussures peu visibles reconstruites sobrement.",
+        "Pas d'identification comme chef revendiquée.",
+        "Candidat guidé par référence ; fidélité1:1 à valider."
+      ],
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "frames": 1
+    },
+    {
+      "id": "guerrilla-straw-hat",
+      "label": "guerrilla straw hat",
+      "nativePath": "assets/guerrilla-straw-hat.png",
+      "provenance": "art-source/guerrilla-straw-hat.json",
+      "sha256": "6d56d691386f88612793a9cf657467011ebf4e0e347a26a70a339102ade3a1fa",
+      "width": 1024,
+      "height": 1536,
+      "enabled": true,
+      "runtimeUsage": "scene",
+      "references": [
+        {
+          "type": "film-frame",
+          "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-128.jpg",
+          "localPath": "/workspace/scratch/c4a5c7de4410/film-completion/refs-fauna-enemies/predator1-bluray-128.jpg",
+          "sha256": "eb7952ffee8684bbb84a3e905633b7f04961f4b58f58fbdd9061129af6caeea8"
+        },
+        {
+          "type": "film-frame",
+          "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-130.jpg",
+          "localPath": "/workspace/scratch/c4a5c7de4410/film-completion/refs-fauna-enemies/predator1-bluray-130.jpg",
+          "sha256": "a4ac313507fb5b331c5a52f71ff127c384b20da9be41f8cdc8ea7cc6074fa5d7"
+        },
+        {
+          "type": "game-style-only",
+          "localPath": "/workspace/scratch/f267b197b658/yautja-predator/dlc/predator-1987/v0.4.0/assets/guerrilla-rifle.png",
+          "sha256": "84c61c905edf36c5fd81d2c9f953a77e357c724e5c638df8fcaea11bb5eab62c"
+        }
+      ],
+      "limitations": [
+        "Pose complète et bas des jambes reconstruits conservativement à partir des vues partiellement occultées.",
+        "Le modèle exact de l'arme n'est pas revendiqué ; silhouette longue noire observée dans la référence130.",
+        "Candidat guidé par références, sans validation humaine1:1."
+      ],
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "frames": 1
+    },
+    {
+      "id": "scorpion-yellow",
+      "label": "scorpion yellow",
+      "nativePath": "assets/scorpion-yellow.png",
+      "provenance": "art-source/scorpion-yellow.json",
+      "sha256": "6066157a66e706f5caf0049f4e8f3a688a53732b7e619aef336499663a6d4c38",
+      "width": 1536,
+      "height": 1024,
+      "enabled": true,
+      "runtimeUsage": "scene",
+      "references": [
+        {
+          "type": "film-frame",
+          "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-211.jpg",
+          "localPath": "/workspace/scratch/c4a5c7de4410/film-completion/refs-fauna-enemies/predator1-bluray-211.jpg",
+          "sha256": "5037ed6b70d9a3249e1edbbaae323a92caad42f2b4feaac5c722cde6cdeffba9"
+        },
+        {
+          "type": "game-style-only",
+          "localPath": "/workspace/scratch/f267b197b658/yautja-predator/dlc/predator-1987/v0.4.0/assets/guerrilla-rifle.png",
+          "sha256": "84c61c905edf36c5fd81d2c9f953a77e357c724e5c638df8fcaea11bb5eab62c"
+        }
+      ],
+      "limitations": [
+        "Pose vivante, face supérieure et membres partiellement occultés reconstruits à partir du scorpion de la capture211.",
+        "Espèce zoologique non attribuée.",
+        "Candidat guidé par référence ; fidélité1:1 non validée humainement."
+      ],
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "frames": 1
+    },
+    {
+      "id": "vulture-flight",
+      "label": "vulture flight",
+      "nativePath": "assets/vulture-flight.png",
+      "provenance": "art-source/vulture-flight.json",
+      "sha256": "7b56bc64e697f81845ea5a163ce034c632e109741136f706348a4b87f9e82871",
+      "width": 1536,
+      "height": 1024,
+      "enabled": true,
+      "runtimeUsage": "scene",
+      "references": [
+        {
+          "type": "film-frame",
+          "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-092.jpg",
+          "localPath": "/workspace/scratch/c4a5c7de4410/film-completion/refs-fauna-enemies/predator1-bluray-092.jpg",
+          "sha256": "43deef47257a7186f966cd2bd7caf89b0c2038b38fc7cf18b921c945fcc07bf5"
+        },
+        {
+          "type": "film-frame",
+          "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-093.jpg",
+          "localPath": "/workspace/scratch/c4a5c7de4410/film-completion/refs-fauna-enemies/predator1-bluray-093.jpg",
+          "sha256": "069f36e1bf38c6fa1c2c05f7bef06603fa8cf60560ba373c6232beb5c63ed717"
+        },
+        {
+          "type": "generated-same-subject-style",
+          "localPath": "/workspace/scratch/c4a5c7de4410/film-completion/generated-fauna-enemies/vulture-perched.png",
+          "sha256": "923250dac0983cf998742d47e8419e29b0380e06bfcfb37a48239413e60c0703"
+        }
+      ],
+      "limitations": [
+        "Vol attesté par les oiseaux de92, silhouette alaire floue dans le mouvement film.",
+        "Pose unique ailes déployées, pas un cycle d'animation.",
+        "Espèce zoologique non attribuée.",
+        "Seul l'oiseau est représenté, aucun corps ni détail graphique.",
+        "Candidat guidé par référence ; fidélité1:1 à valider."
+      ],
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "frames": 1
+    },
+    {
+      "id": "vulture-perched",
+      "label": "vulture perched",
+      "nativePath": "assets/vulture-perched.png",
+      "provenance": "art-source/vulture-perched.json",
+      "sha256": "923250dac0983cf998742d47e8419e29b0380e06bfcfb37a48239413e60c0703",
+      "width": 1536,
+      "height": 1024,
+      "enabled": true,
+      "runtimeUsage": "scene",
+      "references": [
+        {
+          "type": "film-frame",
+          "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-093.jpg",
+          "localPath": "/workspace/scratch/c4a5c7de4410/film-completion/refs-fauna-enemies/predator1-bluray-093.jpg",
+          "sha256": "069f36e1bf38c6fa1c2c05f7bef06603fa8cf60560ba373c6232beb5c63ed717"
+        },
+        {
+          "type": "film-frame",
+          "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-092.jpg",
+          "localPath": "/workspace/scratch/c4a5c7de4410/film-completion/refs-fauna-enemies/predator1-bluray-092.jpg",
+          "sha256": "43deef47257a7186f966cd2bd7caf89b0c2038b38fc7cf18b921c945fcc07bf5"
+        },
+        {
+          "type": "game-style-only",
+          "localPath": "/workspace/scratch/f267b197b658/yautja-predator/dlc/predator-1987/v0.4.0/assets/guerrilla-rifle.png",
+          "sha256": "84c61c905edf36c5fd81d2c9f953a77e357c724e5c638df8fcaea11bb5eab62c"
+        }
+      ],
+      "limitations": [
+        "Vautour attesté dans la découverte de Hopper, captures92/93 ; espèce zoologique non attribuée.",
+        "Pose isolée et détails masqués par végétation reconstruits ; référence93 le montre au coin inférieur droit.",
+        "Seul l'oiseau est représenté, aucun corps ni détail graphique.",
+        "Candidat guidé par référence ; fidélité1:1 à valider."
+      ],
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "frames": 1
+    },
+    {
+      "id": "camp-earth-ground",
+      "label": "Sol de terre sèche du camp",
+      "nativePath": "assets/camp-earth-ground.png",
+      "provenance": "art-source/camp-earth-ground.json",
+      "sha256": "17f43211027ba9dba37368675447bc7116cc4ab23c21fab677bb296e31c61c0a",
+      "width": 2172,
+      "height": 724,
+      "enabled": true,
+      "runtimeUsage": "scene",
+      "references": [
+        {
+          "role": "film-screencap",
+          "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-137.jpg",
+          "sha256": "f5396ad95cb74b84b256a05c7c9ce09ad1a85ae3b7db6348b11e974ff09b8c42"
+        }
+      ],
+      "limitations": [
+        "Projection latérale et continuité hors champ reconstruites pour le jeu depuis le matériau visible dans le film.",
+        "Pose fixe ; aucune validation artistique humaine ni métrique 1:1."
+      ],
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "frames": 1
+    },
+    {
+      "id": "camp-helicopter-burned",
+      "label": "Hélicoptère incendié du camp",
+      "nativePath": "assets/camp-helicopter-burned.png",
+      "provenance": "art-source/camp-helicopter-burned.json",
+      "sha256": "b976ace93fbbc5e024ff64c8b7d2f0739246ffb3eaff6661b086f25b1f9de4d3",
+      "width": 1983,
+      "height": 793,
+      "enabled": true,
+      "runtimeUsage": "scene",
+      "references": [
+        {
+          "role": "film-screencap",
+          "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-207.jpg",
+          "sha256": "c854be7e1c6180823ad29e878f077f29273d174e49e1d3810dfbffaccaf03838"
+        }
+      ],
+      "limitations": [
+        "Hélicoptère du camp visible en207, camouflage et état incendié observés. Queue, rotor et parties masquées par les acteurs reconstruits.",
+        "Modèle exact non établi par cette seule vue ; pose fixe, flammes peintes, pas de cycle animé."
+      ],
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "frames": 1
+    },
+    {
+      "id": "jungle-ground-leaflitter",
+      "label": "Sol de jungle — litière de feuilles",
+      "nativePath": "assets/jungle-ground-leaflitter.png",
+      "provenance": "art-source/jungle-ground-leaflitter.json",
+      "sha256": "296991218f6b684e97b19fc40b499e8db13a9f25a3e3ab531d07e1ef81c13025",
+      "width": 2172,
+      "height": 724,
+      "enabled": true,
+      "runtimeUsage": "scene",
+      "references": [
+        {
+          "role": "film-screencap",
+          "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-137.jpg",
+          "sha256": "f5396ad95cb74b84b256a05c7c9ce09ad1a85ae3b7db6348b11e974ff09b8c42"
+        },
+        {
+          "role": "existing-game-asset-style-reference",
+          "url": "../assets/jungle-background.png",
+          "sha256": "96a90cfdaac5b1d1775aeff81ccc7c6b30d4e3d1b5e08b2e28df4d667a07e57e"
+        }
+      ],
+      "limitations": [
+        "Bande de matière reconstruite à partir du sol observé ; répartition des feuilles et continuité hors champ adaptées au jeu.",
+        "Pose fixe ; raccord de répétition et échelle à contrôler dans le moteur."
+      ],
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "frames": 1
+    },
+    {
+      "id": "jungle-moss-trunk",
+      "label": "Tronc moussu de la jungle",
+      "nativePath": "assets/jungle-moss-trunk.png",
+      "provenance": "art-source/jungle-moss-trunk.json",
+      "sha256": "330a80bbbecfba54efb6f1de89463f28c6f44cfd035e229bc12f5c9da5715573",
+      "width": 1312,
+      "height": 1199,
+      "enabled": true,
+      "runtimeUsage": "scene",
+      "references": [
+        {
+          "role": "film-screencap",
+          "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-225.jpg",
+          "sha256": "31e145ebf4289ea56dd77a599bd9e645138688704bc10b76fa16de42cb744adc"
+        }
+      ],
+      "limitations": [
+        "Projection latérale et continuité hors champ reconstruites pour le jeu depuis le matériau visible dans le film.",
+        "Pose fixe ; aucune validation artistique humaine ni métrique 1:1."
+      ],
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "frames": 1
+    },
+    {
+      "id": "previous-team-hanging-shadow",
+      "label": "Équipe précédente — silhouettes suspendues",
+      "nativePath": "assets/previous-team-hanging-shadow.png",
+      "provenance": "art-source/previous-team-hanging-shadow.json",
+      "sha256": "5bb64af222d76330ac0809a115027f77e7a6aecdeab0f361a95bbd2534cb91bc",
+      "width": 1024,
+      "height": 1536,
+      "enabled": true,
+      "runtimeUsage": "scene",
+      "references": [
+        {
+          "role": "film-screencap",
+          "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-093.jpg",
+          "sha256": "069f36e1bf38c6fa1c2c05f7bef06603fa8cf60560ba373c6232beb5c63ed717"
+        }
+      ],
+      "limitations": [
+        "Adaptation volontaire en silhouettes ombrées des trois dépouilles suspendues de093. La composition et les directions des bras sont guidées par le plan ; les détails anatomiques du film ne sont pas reproduits.",
+        "Les figures sont traitées comme accessoire narratif distant, avec cordages et surfaces reconstruits. Relation partielle ; aucune fidélité visuelle 1:1 déclarée."
+      ],
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "frames": 1
+    },
+    {
+      "id": "wet-jungle-ground",
+      "label": "Sol humide de la chasse finale",
+      "nativePath": "assets/wet-jungle-ground.png",
+      "provenance": "art-source/wet-jungle-ground.json",
+      "sha256": "e6fa68e87d74f1a26d6570bc4a1d4be83d7c3d51a8d4130219a90f4c63665255",
+      "width": 2172,
+      "height": 724,
+      "enabled": true,
+      "runtimeUsage": "scene",
+      "references": [
+        {
+          "role": "film-screencap",
+          "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-497.jpg",
+          "sha256": "6fbc082ec38e5bf26b634120ba96a0f86b08f8d60b60cee54510d4c7163ecb46"
+        }
+      ],
+      "limitations": [
+        "Projection latérale et continuité hors champ reconstruites pour le jeu depuis le matériau visible dans le film.",
+        "Pose fixe ; aucune validation artistique humaine ni métrique 1:1."
+      ],
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "frames": 1
+    },
+    {
+      "id": "guerrilla-pickup-on-blocks",
+      "label": "Pick-up sur cales entraînant la pompe",
+      "nativePath": "assets/guerrilla-pickup-on-blocks.png",
+      "provenance": "art-source/guerrilla-pickup-on-blocks.json",
+      "sha256": "3b49902d2a145165a781d5f4b89fe2f3315e98cb34336132b948638f49b1aaf3",
+      "width": 1774,
+      "height": 887,
+      "enabled": true,
+      "runtimeUsage": "scene",
+      "references": [
+        {
+          "role": "existing vehicle identity and art direction",
+          "path": "/workspace/scratch/f267b197b658/yautja-predator/dlc/predator-1987/v0.4.0/assets/guerrilla-pickup.png",
+          "sha256": "5d337aaf0c631f68222bb1ea2f9cc4e0c3291d39fac99fabb87c06066dfbbe76"
+        },
+        {
+          "role": "film rear body and exposed rim",
+          "path": "/workspace/scratch/c4a5c7de4410/film-completion/refs-medical-vehicle/predator1-bluray-137.jpg",
+          "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-137.jpg",
+          "sha256": "f5396ad95cb74b84b256a05c7c9ce09ad1a85ae3b7db6348b11e974ff09b8c42"
+        },
+        {
+          "role": "film belt connection and parked state",
+          "path": "/workspace/scratch/c4a5c7de4410/film-completion/refs-medical-vehicle/predator1-bluray-132.jpg",
+          "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-132.jpg",
+          "sha256": "0882df27b1648686d1e8409e1aaf5a723dca13bf263c46d095f772d166fae255"
+        }
+      ],
+      "limitations": [],
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "frames": 1
+    },
+    {
+      "id": "medical-oval-instrument-large",
+      "label": "Grand instrument ovale du médicomp",
+      "nativePath": "assets/medical-oval-instrument-large.png",
+      "provenance": "art-source/medical-oval-instrument-large.json",
+      "sha256": "f2c9e8d79cece736642bd0181c0daffb81194eaa8461399f48dcd6c2bb355d94",
+      "width": 724,
+      "height": 2172,
+      "enabled": true,
+      "runtimeUsage": "scene",
+      "references": [
+        {
+          "role": "film geometry",
+          "path": "/workspace/scratch/c4a5c7de4410/film-completion/refs-medical-vehicle/predator1-bluray-345.jpg",
+          "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-345.jpg",
+          "sha256": "811fc6a5097ccb3a79261fbf663bd2bff60528f8f9254fce7973dc6e65df0cb6"
+        },
+        {
+          "role": "existing art direction",
+          "path": "/workspace/scratch/f267b197b658/yautja-predator/dlc/predator-1987/v0.4.0/assets/medical-kit-open.png",
+          "sha256": "225eb739bd347ac7af4dfc4960b950cafd819ca9fa02d769bb55fd218bd1b15b"
+        }
+      ],
+      "limitations": [
+        "Forme guidée par les instruments visibles en345/348 et la fourche visible en350 ; petites surfaces et parties masquées reconstruites."
+      ],
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "frames": 1
+    },
+    {
+      "id": "medical-oval-instrument-small",
+      "label": "Petit instrument ovale du médicomp",
+      "nativePath": "assets/medical-oval-instrument-small.png",
+      "provenance": "art-source/medical-oval-instrument-small.json",
+      "sha256": "2d9b23e6b9984c0dde870becdf3a5a076087d63d7f17f78db6dda56e1f32ba8f",
+      "width": 1024,
+      "height": 1536,
+      "enabled": true,
+      "runtimeUsage": "scene",
+      "references": [
+        {
+          "role": "film geometry",
+          "path": "/workspace/scratch/c4a5c7de4410/film-completion/refs-medical-vehicle/predator1-bluray-345.jpg",
+          "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-345.jpg",
+          "sha256": "811fc6a5097ccb3a79261fbf663bd2bff60528f8f9254fce7973dc6e65df0cb6"
+        },
+        {
+          "role": "existing art direction",
+          "path": "/workspace/scratch/f267b197b658/yautja-predator/dlc/predator-1987/v0.4.0/assets/medical-kit-open.png",
+          "sha256": "225eb739bd347ac7af4dfc4960b950cafd819ca9fa02d769bb55fd218bd1b15b"
+        }
+      ],
+      "limitations": [
+        "Forme guidée par les instruments visibles en345/348 et la fourche visible en350 ; petites surfaces et parties masquées reconstruites."
+      ],
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "frames": 1
+    },
+    {
+      "id": "medical-surgical-clamp",
+      "label": "Pince articulée du médicomp",
+      "nativePath": "assets/medical-surgical-clamp.png",
+      "provenance": "art-source/medical-surgical-clamp.json",
+      "sha256": "d4a6bf6ae929a9059a33a8158e405fc342e20fa634cfe7e9625c57ff5d13b897",
+      "width": 1024,
+      "height": 1536,
+      "enabled": true,
+      "runtimeUsage": "scene",
+      "references": [
+        {
+          "role": "film geometry",
+          "path": "/workspace/scratch/c4a5c7de4410/film-completion/refs-medical-vehicle/predator1-bluray-345.jpg",
+          "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-345.jpg",
+          "sha256": "811fc6a5097ccb3a79261fbf663bd2bff60528f8f9254fce7973dc6e65df0cb6"
+        },
+        {
+          "role": "existing art direction",
+          "path": "/workspace/scratch/f267b197b658/yautja-predator/dlc/predator-1987/v0.4.0/assets/medical-kit-open.png",
+          "sha256": "225eb739bd347ac7af4dfc4960b950cafd819ca9fa02d769bb55fd218bd1b15b"
+        }
+      ],
+      "limitations": [
+        "Forme guidée par les instruments visibles en345/348 et la fourche visible en350 ; petites surfaces et parties masquées reconstruites."
+      ],
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "frames": 1
+    },
+    {
+      "id": "medical-tree-perch",
+      "label": "Fourche d’arbre de la séquence de soins",
+      "nativePath": "assets/medical-tree-perch.png",
+      "provenance": "art-source/medical-tree-perch.json",
+      "sha256": "a299ab7c51e057b7bbf1f28cbedab9d19b2430fea15b0b5a44437019ddf7eefc",
+      "width": 1536,
+      "height": 1024,
+      "enabled": true,
+      "runtimeUsage": "scene",
+      "references": [
+        {
+          "role": "film local tree fork",
+          "path": "/workspace/scratch/c4a5c7de4410/film-completion/refs-medical-vehicle/predator1-bluray-350.jpg",
+          "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-350.jpg",
+          "sha256": "36ad673349708e192f52670536b1151e653e475fb2d336ad7288bbfe93509905"
+        },
+        {
+          "role": "existing painted bark rendering only",
+          "path": "/workspace/scratch/f267b197b658/yautja-predator/dlc/predator-1987/v0.4.0/assets/counterweight-log.png",
+          "sha256": "c96a7ac7c32942816d6330fd7accdd58baf8729b5595b6212e2e0debaa519d66"
+        }
+      ],
+      "limitations": [
+        "Forme guidée par les instruments visibles en345/348 et la fourche visible en350 ; petites surfaces et parties masquées reconstruites."
+      ],
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "frames": 1
+    },
+    {
+      "id": "medical-veterinary-injector",
+      "label": "Injecteur métallique du médicomp",
+      "nativePath": "assets/medical-veterinary-injector.png",
+      "provenance": "art-source/medical-veterinary-injector.json",
+      "sha256": "8ace85adf1ea9fc6167e97523dc8324dd34c8c17f374ea3f324e39b64d2e8858",
+      "width": 1536,
+      "height": 1024,
+      "enabled": true,
+      "runtimeUsage": "scene",
+      "references": [
+        {
+          "role": "film geometry",
+          "path": "/workspace/scratch/c4a5c7de4410/film-completion/refs-medical-vehicle/predator1-bluray-345.jpg",
+          "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-345.jpg",
+          "sha256": "811fc6a5097ccb3a79261fbf663bd2bff60528f8f9254fce7973dc6e65df0cb6"
+        },
+        {
+          "role": "film use and barrel",
+          "path": "/workspace/scratch/c4a5c7de4410/film-completion/refs-medical-vehicle/predator1-bluray-348.jpg",
+          "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-348.jpg",
+          "sha256": "722464c25b6431938843a63882931206b13ba6008d19421ab43de2010c3dec22"
+        },
+        {
+          "role": "existing art direction",
+          "path": "/workspace/scratch/f267b197b658/yautja-predator/dlc/predator-1987/v0.4.0/assets/medical-kit-open.png",
+          "sha256": "225eb739bd347ac7af4dfc4960b950cafd819ca9fa02d769bb55fd218bd1b15b"
+        }
+      ],
+      "limitations": [
+        "Forme guidée par les instruments visibles en345/348 et la fourche visible en350 ; petites surfaces et parties masquées reconstruites."
+      ],
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "frames": 1
+    }
+  ],
+  "pixelEdits": [],
+  "postProcessing": "Native originals copied byte-for-byte; runtime lossless conversion is recorded separately.",
+  "blockedGenerationAttempts": [
+    {
+      "id": "billy-dropped-rifle",
+      "candidateId": "billy_dropped_rifle",
+      "status": "generation-blocked",
+      "provenance": "art-source/blocked/billy-dropped-rifle.json",
+      "pngProduced": false,
+      "attemptCount": 1,
+      "retryAttempted": false,
+      "historicalRefusal": false,
+      "requestId": "2de1f14d-3efa-42da-a0ee-a9b7579f87da",
+      "error": {
+        "httpStatus": 400,
+        "code": "moderation_blocked",
+        "stage": "output",
+        "categories": [
+          "illicit"
+        ],
+        "requestId": "2de1f14d-3efa-42da-a0ee-a9b7579f87da",
+        "message": "Your request was rejected by the safety system. If you believe this is an error, contact us at help.openai.com and include the request ID 2de1f14d-3efa-42da-a0ee-a9b7579f87da. safety_violations=[illicit]."
+      },
+      "references": [
+        {
+          "role": "film-screencap",
+          "localPath": "/workspace/scratch/c4a5c7de4410/film-completion/audit/references/predator1-bluray-471.jpg",
+          "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-471.jpg",
+          "sha256": "6b9c1a11586f5206917d0e0f4db2d31aca5c77be6103275e8a978d54ac93ade0",
+          "inspectedBeforeGeneration": true
+        },
+        {
+          "role": "film-screencap",
+          "localPath": "/workspace/scratch/c4a5c7de4410/film-completion/audit/references/predator1-bluray-476.jpg",
+          "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-476.jpg",
+          "sha256": "f2f46b81d6ee96deae6c1e4210ab0a719bbaf3ec7e42841aebf2795a8c0ed88b",
+          "inspectedBeforeGeneration": true
+        },
+        {
+          "role": "existing-game-art-style-only",
+          "localPath": "/workspace/scratch/c4a5c7de4410/yautja-film-publication/dlc/predator-1987/v0.4.0/assets/billy-combat.png",
+          "url": null,
+          "sha256": "fa68021d89cc7f8093602d50e793f684fd53c17fc2da729e84e270c932c83ee8",
+          "inspectedBeforeGeneration": true
+        }
+      ],
+      "limitations": [
+        "La vue471 atteste un fusil composite porté, petit, oblique et partiellement masqué.",
+        "La vue476 montre sa silhouette déposée en vision thermique ; pose précise, couleurs au sol et détails fins non certifiés.",
+        "L’intention était une reconstruction partielle statique. Aucun modèle exact ni fidélité1:1 ne sont certifiés.",
+        "Le générateur a refusé la sortie. Aucun fichier image produit ; aucun nouvel essai ni substitut créé."
+      ]
+    }
+  ]
+}

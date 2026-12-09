@@ -1,0 +1,33 @@
+{
+  "id": "series03-white-mask-red-streaks",
+  "status": "generated-kit-pending-clean-base",
+  "attempts": 3,
+  "admitted": false,
+  "safetyRefusal": {
+    "request_id": "d41f7ce9-e4a9-4401-bda2-7c82f5e3d93a",
+    "code": "moderation_blocked",
+    "stage": "output",
+    "categories": [
+      "other"
+    ]
+  },
+  "retry": false,
+  "notes": [
+    "Premier kit propre mais dreads encore sur la base. Édition ciblée retire les dreads mais introduit un fond semi-opaque dans le canal alpha. Demande de base séparée refusée: aucune relance. Aucun compilé admissible conservé.",
+    "Fichiers générés et prompt conservés; exports rejetés archivés dans review/pending."
+  ],
+  "rejectedLayout": {
+    "path": "production/user-variants-series03/review/pending/series03-white-mask-red-streaks/layout-rejected.json",
+    "sha256": "59487a1d65c9035e139141a023cd1a7cbf1168652316ed6767381341eaf61818",
+    "activeLayoutRemoved": true,
+    "reason": "Keep the rejected kit out of the compiler default selection; preserve the full layout as review evidence.",
+    "cliAdmissionCheck": {
+      "command": "node --test --test-name-pattern=\"a rejected native kit\" tests/user-variant-series03-pipeline.test.mjs",
+      "passed": 1,
+      "failed": 0,
+      "exportsCreated": false,
+      "cataloguesChanged": false,
+      "defaultSelectionExcludesRejected": true
+    }
+  }
+}

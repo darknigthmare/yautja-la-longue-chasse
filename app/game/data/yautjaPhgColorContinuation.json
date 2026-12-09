@@ -1,0 +1,3385 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-12-07",
+  "officialColorCertification": false,
+  "baselineReferenceCount": 86,
+  "palettes": [
+    {
+      "id": "phg-continuation-dreads-brown-silver",
+      "label": "Predlocks · Brown/Silver",
+      "origin": "phg",
+      "family": "Combinaisons de dreadlocks",
+      "evidence": "sampled-reconstruction",
+      "note": "Combinaison nominative déjà produite dans les archives : tissu des dreadlocks et anneaux prélevés séparément. Reconstruction fondée sur une source communautaire, sans certification de la colorimétrie PHG. Les anneaux restent des pigments à appliquer à la pièce choisie.",
+      "channels": {
+        "dreads": {
+          "primary": "#4f372a",
+          "secondary": "#422c21",
+          "accent": "#715e4f"
+        }
+      },
+      "referenceIds": [
+        "phg-dreads-brown-silver"
+      ],
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/t/the-shader-kings-predlocks-shader-review/20695"
+      ],
+      "samples": [
+        {
+          "id": "dreads",
+          "label": "Tissu des dreadlocks",
+          "channel": "dreads",
+          "colors": {
+            "primary": "#4f372a",
+            "secondary": "#422c21",
+            "accent": "#715e4f"
+          },
+          "pigments": [
+            {
+              "hex": "#22130b",
+              "sampledShare": 0.002137
+            }
+          ],
+          "sourceAssetId": "dread_brun",
+          "sourceSha256": "2f5aaa3d10343b827132760f86e71a7676a066bfb976cfc083336d87130c4557"
+        },
+        {
+          "id": "rings",
+          "label": "Anneaux",
+          "channel": "reference",
+          "colors": {
+            "primary": "#b3b3b3",
+            "secondary": "#8a898a",
+            "accent": "#dededd"
+          },
+          "pigments": [],
+          "sourceAssetId": "anneau_argent_brosse",
+          "sourceSha256": "5c1e0d62527fd5ae25746c9ebd99f7c605dc34c5c282dc0eaa0f44b79bbe799c"
+        }
+      ],
+      "officialColorCertification": false
+    },
+    {
+      "id": "phg-continuation-dreads-marbled-bronze",
+      "label": "Predlocks · Marbled/Bronze",
+      "origin": "phg",
+      "family": "Combinaisons de dreadlocks",
+      "evidence": "sampled-reconstruction",
+      "note": "Combinaison nominative déjà produite dans les archives : tissu des dreadlocks et anneaux prélevés séparément. Reconstruction fondée sur une source communautaire, sans certification de la colorimétrie PHG. Les anneaux restent des pigments à appliquer à la pièce choisie.",
+      "channels": {
+        "dreads": {
+          "primary": "#3c3a3c",
+          "secondary": "#141215",
+          "accent": "#696666"
+        }
+      },
+      "referenceIds": [
+        "phg-dreads-marbled-bronze"
+      ],
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/t/the-shader-kings-predlocks-shader-review/20695"
+      ],
+      "samples": [
+        {
+          "id": "dreads",
+          "label": "Tissu des dreadlocks",
+          "channel": "dreads",
+          "colors": {
+            "primary": "#3c3a3c",
+            "secondary": "#141215",
+            "accent": "#696666"
+          },
+          "pigments": [],
+          "sourceAssetId": "dread_marbre_gris_noir",
+          "sourceSha256": "0a0b2b1e1f9f5949be2648241dd957bbc802e9d87d180cc83dea9b731c944df8"
+        },
+        {
+          "id": "rings",
+          "label": "Anneaux",
+          "channel": "reference",
+          "colors": {
+            "primary": "#6c4c2c",
+            "secondary": "#563d25",
+            "accent": "#b2854e"
+          },
+          "pigments": [
+            {
+              "hex": "#926c3e",
+              "sampledShare": 0.106315
+            }
+          ],
+          "sourceAssetId": "anneau_bronze_vieilli",
+          "sourceSha256": "12a16f90127e4c7f7d651cf6c1745f6c83357731c8cac6c7209ab7568d5a1f91"
+        }
+      ],
+      "officialColorCertification": false
+    },
+    {
+      "id": "phg-continuation-dreads-banded-red",
+      "label": "Predlocks · Banded/Red",
+      "origin": "phg",
+      "family": "Combinaisons de dreadlocks",
+      "evidence": "sampled-reconstruction",
+      "note": "Combinaison nominative déjà produite dans les archives : tissu des dreadlocks et anneaux prélevés séparément. Reconstruction fondée sur une source communautaire, sans certification de la colorimétrie PHG. Les anneaux restent des pigments à appliquer à la pièce choisie.",
+      "channels": {
+        "dreads": {
+          "primary": "#252425",
+          "secondary": "#141314",
+          "accent": "#7f7d7a"
+        }
+      },
+      "referenceIds": [
+        "phg-dreads-banded-red"
+      ],
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/t/the-shader-kings-predlocks-shader-review/20695"
+      ],
+      "samples": [
+        {
+          "id": "dreads",
+          "label": "Tissu des dreadlocks",
+          "channel": "dreads",
+          "colors": {
+            "primary": "#252425",
+            "secondary": "#141314",
+            "accent": "#7f7d7a"
+          },
+          "pigments": [
+            {
+              "hex": "#4f4b49",
+              "sampledShare": 0.090199
+            }
+          ],
+          "sourceAssetId": "dread_annele_gris_noir",
+          "sourceSha256": "573771cd86e32f22717d57305c850270dec1610d41dbafc1906267eb8d827c90"
+        },
+        {
+          "id": "rings",
+          "label": "Anneaux",
+          "channel": "reference",
+          "colors": {
+            "primary": "#680f0e",
+            "secondary": "#420303",
+            "accent": "#801f1c"
+          },
+          "pigments": [
+            {
+              "hex": "#a23831",
+              "sampledShare": 0.005952
+            },
+            {
+              "hex": "#7c312d",
+              "sampledShare": 0.002747
+            },
+            {
+              "hex": "#2f0403",
+              "sampledShare": 0.002778
+            }
+          ],
+          "sourceAssetId": "anneau_rouge_emaille",
+          "sourceSha256": "331ea8d33f4e29758136b5428700e12cf8250283c613f959109031cc7fe9bfdb"
+        }
+      ],
+      "officialColorCertification": false
+    },
+    {
+      "id": "phg-continuation-dreads-green-bronze",
+      "label": "Predlocks · Green/Bronze",
+      "origin": "phg",
+      "family": "Combinaisons de dreadlocks",
+      "evidence": "sampled-reconstruction",
+      "note": "Combinaison nominative déjà produite dans les archives : tissu des dreadlocks et anneaux prélevés séparément. Reconstruction fondée sur une source communautaire, sans certification de la colorimétrie PHG. Les anneaux restent des pigments à appliquer à la pièce choisie.",
+      "channels": {
+        "dreads": {
+          "primary": "#66693d",
+          "secondary": "#56582e",
+          "accent": "#7f8256"
+        }
+      },
+      "referenceIds": [
+        "phg-dreads-green-bronze"
+      ],
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/t/the-shader-kings-predlocks-shader-review/20695"
+      ],
+      "samples": [
+        {
+          "id": "dreads",
+          "label": "Tissu des dreadlocks",
+          "channel": "dreads",
+          "colors": {
+            "primary": "#66693d",
+            "secondary": "#56582e",
+            "accent": "#7f8256"
+          },
+          "pigments": [
+            {
+              "hex": "#373918",
+              "sampledShare": 0.013583
+            }
+          ],
+          "sourceAssetId": "dread_vert",
+          "sourceSha256": "9bba74d78d3b394df86dc7f590a1cd9a0dbd8574f08fba5961694224f1228f19"
+        },
+        {
+          "id": "rings",
+          "label": "Anneaux",
+          "channel": "reference",
+          "colors": {
+            "primary": "#6c4c2c",
+            "secondary": "#563d25",
+            "accent": "#b2854e"
+          },
+          "pigments": [
+            {
+              "hex": "#926c3e",
+              "sampledShare": 0.106315
+            }
+          ],
+          "sourceAssetId": "anneau_bronze_vieilli",
+          "sourceSha256": "12a16f90127e4c7f7d651cf6c1745f6c83357731c8cac6c7209ab7568d5a1f91"
+        }
+      ],
+      "officialColorCertification": false
+    },
+    {
+      "id": "phg-continuation-dreads-marbled-orange-silver",
+      "label": "Predlocks · Marbled Orange/Silver",
+      "origin": "phg",
+      "family": "Combinaisons de dreadlocks",
+      "evidence": "sampled-reconstruction",
+      "note": "Combinaison nominative déjà produite dans les archives : tissu des dreadlocks et anneaux prélevés séparément. Reconstruction fondée sur une source communautaire, sans certification de la colorimétrie PHG. Les anneaux restent des pigments à appliquer à la pièce choisie.",
+      "channels": {
+        "dreads": {
+          "primary": "#2d211b",
+          "secondary": "#5c2813",
+          "accent": "#b0521f"
+        }
+      },
+      "referenceIds": [
+        "phg-dreads-marbled-orange-silver"
+      ],
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/t/the-shader-kings-predlocks-shader-review/20695"
+      ],
+      "samples": [
+        {
+          "id": "dreads",
+          "label": "Tissu des dreadlocks",
+          "channel": "dreads",
+          "colors": {
+            "primary": "#2d211b",
+            "secondary": "#5c2813",
+            "accent": "#b0521f"
+          },
+          "pigments": [
+            {
+              "hex": "#863510",
+              "sampledShare": 0.040017
+            },
+            {
+              "hex": "#5d4131",
+              "sampledShare": 0.014865
+            },
+            {
+              "hex": "#874e2d",
+              "sampledShare": 0.011263
+            },
+            {
+              "hex": "#401b0e",
+              "sampledShare": 0.01575
+            },
+            {
+              "hex": "#50443c",
+              "sampledShare": 0.018894
+            },
+            {
+              "hex": "#cb6e37",
+              "sampledShare": 0.002961
+            },
+            {
+              "hex": "#7a5039",
+              "sampledShare": 0.002595
+            },
+            {
+              "hex": "#a55c35",
+              "sampledShare": 0.001221
+            }
+          ],
+          "sourceAssetId": "dread_marbre_orange_noir",
+          "sourceSha256": "54931cd2fa7519a4b25a6ed43bc8546a03e562e5b19e463b41ef878b2829123b"
+        },
+        {
+          "id": "rings",
+          "label": "Anneaux",
+          "channel": "reference",
+          "colors": {
+            "primary": "#b3b3b3",
+            "secondary": "#8a898a",
+            "accent": "#dededd"
+          },
+          "pigments": [],
+          "sourceAssetId": "anneau_argent_brosse",
+          "sourceSha256": "5c1e0d62527fd5ae25746c9ebd99f7c605dc34c5c282dc0eaa0f44b79bbe799c"
+        }
+      ],
+      "officialColorCertification": false
+    },
+    {
+      "id": "phg-continuation-dreads-marbled-green-bronze",
+      "label": "Predlocks · Marbled Green/Bronze",
+      "origin": "phg",
+      "family": "Combinaisons de dreadlocks",
+      "evidence": "sampled-reconstruction",
+      "note": "Combinaison nominative déjà produite dans les archives : tissu des dreadlocks et anneaux prélevés séparément. Reconstruction fondée sur une source communautaire, sans certification de la colorimétrie PHG. Les anneaux restent des pigments à appliquer à la pièce choisie.",
+      "channels": {
+        "dreads": {
+          "primary": "#262622",
+          "secondary": "#191813",
+          "accent": "#4d4e3b"
+        }
+      },
+      "referenceIds": [
+        "phg-dreads-marbled-green-bronze"
+      ],
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/t/the-shader-kings-predlocks-shader-review/20695"
+      ],
+      "samples": [
+        {
+          "id": "dreads",
+          "label": "Tissu des dreadlocks",
+          "channel": "dreads",
+          "colors": {
+            "primary": "#262622",
+            "secondary": "#191813",
+            "accent": "#4d4e3b"
+          },
+          "pigments": [],
+          "sourceAssetId": "dread_marbre_vert_noir",
+          "sourceSha256": "331dbde4f99943c0f4adf695b030599f66887dab897cc61633d43188054aec88"
+        },
+        {
+          "id": "rings",
+          "label": "Anneaux",
+          "channel": "reference",
+          "colors": {
+            "primary": "#6c4c2c",
+            "secondary": "#563d25",
+            "accent": "#b2854e"
+          },
+          "pigments": [
+            {
+              "hex": "#926c3e",
+              "sampledShare": 0.106315
+            }
+          ],
+          "sourceAssetId": "anneau_bronze_vieilli",
+          "sourceSha256": "12a16f90127e4c7f7d651cf6c1745f6c83357731c8cac6c7209ab7568d5a1f91"
+        }
+      ],
+      "officialColorCertification": false
+    },
+    {
+      "id": "phg-continuation-dreads-red-speckled-silver",
+      "label": "Predlocks · Red Speckled/Silver",
+      "origin": "phg",
+      "family": "Combinaisons de dreadlocks",
+      "evidence": "sampled-reconstruction",
+      "note": "Combinaison nominative déjà produite dans les archives : tissu des dreadlocks et anneaux prélevés séparément. Reconstruction fondée sur une source communautaire, sans certification de la colorimétrie PHG. Les anneaux restent des pigments à appliquer à la pièce choisie.",
+      "channels": {
+        "dreads": {
+          "primary": "#64261c",
+          "secondary": "#240907",
+          "accent": "#80443b"
+        }
+      },
+      "referenceIds": [
+        "phg-dreads-red-speckled-silver"
+      ],
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/t/the-shader-kings-predlocks-shader-review/20695"
+      ],
+      "samples": [
+        {
+          "id": "dreads",
+          "label": "Tissu des dreadlocks",
+          "channel": "dreads",
+          "colors": {
+            "primary": "#64261c",
+            "secondary": "#240907",
+            "accent": "#80443b"
+          },
+          "pigments": [
+            {
+              "hex": "#42140e",
+              "sampledShare": 0.056775
+            },
+            {
+              "hex": "#45312c",
+              "sampledShare": 0.002503
+            }
+          ],
+          "sourceAssetId": "dread_rouge_mouchete_noir",
+          "sourceSha256": "25cf6b23215c6159ede39342ae49664503458d0088bb61cc77bede06e43992b3"
+        },
+        {
+          "id": "rings",
+          "label": "Anneaux",
+          "channel": "reference",
+          "colors": {
+            "primary": "#b3b3b3",
+            "secondary": "#8a898a",
+            "accent": "#dededd"
+          },
+          "pigments": [],
+          "sourceAssetId": "anneau_argent_brosse",
+          "sourceSha256": "5c1e0d62527fd5ae25746c9ebd99f7c605dc34c5c282dc0eaa0f44b79bbe799c"
+        }
+      ],
+      "officialColorCertification": false
+    },
+    {
+      "id": "phg-continuation-dreads-blue-banded-silver",
+      "label": "Predlocks · Blue Banded/Silver",
+      "origin": "phg",
+      "family": "Combinaisons de dreadlocks",
+      "evidence": "sampled-reconstruction",
+      "note": "Combinaison nominative déjà produite dans les archives : tissu des dreadlocks et anneaux prélevés séparément. Reconstruction fondée sur une source communautaire, sans certification de la colorimétrie PHG. Les anneaux restent des pigments à appliquer à la pièce choisie.",
+      "channels": {
+        "dreads": {
+          "primary": "#232124",
+          "secondary": "#34353a",
+          "accent": "#667383"
+        }
+      },
+      "referenceIds": [
+        "phg-dreads-blue-banded-silver"
+      ],
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/t/the-shader-kings-predlocks-shader-review/20695"
+      ],
+      "samples": [
+        {
+          "id": "dreads",
+          "label": "Tissu des dreadlocks",
+          "channel": "dreads",
+          "colors": {
+            "primary": "#232124",
+            "secondary": "#34353a",
+            "accent": "#667383"
+          },
+          "pigments": [
+            {
+              "hex": "#444a57",
+              "sampledShare": 0.119624
+            }
+          ],
+          "sourceAssetId": "dread_bleu_gris_annele_noir",
+          "sourceSha256": "dedc7fecf46fb13cd0fd9b91c99dc2f2646d20caf3c1d19f6d6a98e2abd5f27e"
+        },
+        {
+          "id": "rings",
+          "label": "Anneaux",
+          "channel": "reference",
+          "colors": {
+            "primary": "#b3b3b3",
+            "secondary": "#8a898a",
+            "accent": "#dededd"
+          },
+          "pigments": [],
+          "sourceAssetId": "anneau_argent_brosse",
+          "sourceSha256": "5c1e0d62527fd5ae25746c9ebd99f7c605dc34c5c282dc0eaa0f44b79bbe799c"
+        }
+      ],
+      "officialColorCertification": false
+    },
+    {
+      "id": "phg-continuation-dreads-marbled-red",
+      "label": "Predlocks · Marbled/Red",
+      "origin": "phg",
+      "family": "Combinaisons de dreadlocks",
+      "evidence": "sampled-reconstruction",
+      "note": "Combinaison nominative déjà produite dans les archives : tissu des dreadlocks et anneaux prélevés séparément. Reconstruction fondée sur une source communautaire, sans certification de la colorimétrie PHG. Les anneaux restent des pigments à appliquer à la pièce choisie.",
+      "channels": {
+        "dreads": {
+          "primary": "#3c3a3c",
+          "secondary": "#141215",
+          "accent": "#696666"
+        }
+      },
+      "referenceIds": [
+        "phg-dreads-marbled-red"
+      ],
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/t/the-shader-kings-predlocks-shader-review/20695"
+      ],
+      "samples": [
+        {
+          "id": "dreads",
+          "label": "Tissu des dreadlocks",
+          "channel": "dreads",
+          "colors": {
+            "primary": "#3c3a3c",
+            "secondary": "#141215",
+            "accent": "#696666"
+          },
+          "pigments": [],
+          "sourceAssetId": "dread_marbre_gris_noir",
+          "sourceSha256": "0a0b2b1e1f9f5949be2648241dd957bbc802e9d87d180cc83dea9b731c944df8"
+        },
+        {
+          "id": "rings",
+          "label": "Anneaux",
+          "channel": "reference",
+          "colors": {
+            "primary": "#680f0e",
+            "secondary": "#420303",
+            "accent": "#801f1c"
+          },
+          "pigments": [
+            {
+              "hex": "#a23831",
+              "sampledShare": 0.005952
+            },
+            {
+              "hex": "#7c312d",
+              "sampledShare": 0.002747
+            },
+            {
+              "hex": "#2f0403",
+              "sampledShare": 0.002778
+            }
+          ],
+          "sourceAssetId": "anneau_rouge_emaille",
+          "sourceSha256": "331ea8d33f4e29758136b5428700e12cf8250283c613f959109031cc7fe9bfdb"
+        }
+      ],
+      "officialColorCertification": false
+    },
+    {
+      "id": "phg-continuation-gator-smash-capture",
+      "label": "Gator · Smash · capture",
+      "family": "Peaux PHG · capture nommée",
+      "note": "Petits îlots de peau entre les mailles visibles, avec torse éclairé et ventre dans l’ombre conservés séparément. Orange et brun observés sous l’éclairage du menu ; quelques pixels mêlés de texture et de compression peuvent subsister. Cette capture ne fournit pas l’albédo brut du shader.",
+      "referenceIds": [
+        "phg-skin-gator-smash"
+      ],
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/t/halloween-predator-build-pt-2/15357",
+        "https://forum.predator.illfonic.com/uploads/default/original/2X/5/5b8f8fed2f1776f6a5ff19d680eac5e41af9e208.jpeg"
+      ],
+      "origin": "phg",
+      "evidence": "sampled-reference-art",
+      "samples": [
+        {
+          "id": "skin-menu",
+          "label": "Peau exposée du torse · îlots sans filet",
+          "channel": "skin",
+          "colors": {
+            "primary": "#834b36",
+            "secondary": "#6c3d2f",
+            "accent": "#b06740"
+          },
+          "pigments": [],
+          "sourceSha256": "5a218816aff72fea744118844b10ffd2dfa90c0f99dce18ca63814aa3cf6ae5a",
+          "originalReferenceSha256": "7fbbd314732e9a0701e446ab0b09950ff7cdd87800e8a7f60839f791012bb2b0",
+          "officialColorCertification": false
+        },
+        {
+          "id": "skin-shadows",
+          "label": "Peau dans les ombres du ventre",
+          "channel": "skin",
+          "colors": {
+            "primary": "#3c231f",
+            "secondary": "#201112",
+            "accent": "#6d3928"
+          },
+          "pigments": [
+            {
+              "hex": "#5d3c35",
+              "sampledShare": 0.01495
+            }
+          ],
+          "sourceSha256": "0ca8f9c3617db162e6c432dd3f76d6b9afec09a3235033e45cbf8e023085e136",
+          "originalReferenceSha256": "7fbbd314732e9a0701e446ab0b09950ff7cdd87800e8a7f60839f791012bb2b0",
+          "officialColorCertification": false
+        }
+      ],
+      "channels": {
+        "skin": {
+          "primary": "#834b36",
+          "secondary": "#6c3d2f",
+          "accent": "#b06740"
+        }
+      },
+      "officialColorCertification": false
+    },
+    {
+      "id": "phg-continuation-elder-golden-capture",
+      "label": "Elder · Golden · captures",
+      "family": "Masques PHG · capture nommée",
+      "note": "Dorure isolée sur le menton, le nez et une bordure du masque Elder, en excluant la peinture Skull blanche et les yeux noirs. Deux éclairages conservés séparément ; petite surface visible, reflets et compression inclus. Aucune certification de la couleur du matériau brut.",
+      "referenceIds": [
+        "phg-mask-golden"
+      ],
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/t/halloween-predator-build-pt-2/15357",
+        "https://forum.predator.illfonic.com/uploads/default/original/2X/5/5b8f8fed2f1776f6a5ff19d680eac5e41af9e208.jpeg",
+        "https://forum.predator.illfonic.com/uploads/default/original/2X/b/b9e3522e2b3d3ce41919a154dc737c6591c5d55d.jpeg"
+      ],
+      "origin": "phg",
+      "evidence": "sampled-reference-art",
+      "samples": [
+        {
+          "id": "mask-menu",
+          "label": "Dorure du masque · menu",
+          "channel": "biomask",
+          "colors": {
+            "primary": "#a18455",
+            "secondary": "#4e3b2a",
+            "accent": "#d9c391"
+          },
+          "pigments": [
+            {
+              "hex": "#bc9e68",
+              "sampledShare": 0.131336
+            }
+          ],
+          "sourceSha256": "edde97490071781f25923be1e386bc94656012fdcd9040ebc226a11c702d8294",
+          "originalReferenceSha256": "7fbbd314732e9a0701e446ab0b09950ff7cdd87800e8a7f60839f791012bb2b0",
+          "officialColorCertification": false
+        },
+        {
+          "id": "mask-gameplay",
+          "label": "Dorure du masque · lumière en partie",
+          "channel": "biomask",
+          "colors": {
+            "primary": "#251c15",
+            "secondary": "#532d02",
+            "accent": "#e0ad22"
+          },
+          "pigments": [
+            {
+              "hex": "#a4690b",
+              "sampledShare": 0.099065
+            },
+            {
+              "hex": "#825009",
+              "sampledShare": 0.074405
+            },
+            {
+              "hex": "#c1820e",
+              "sampledShare": 0.066327
+            },
+            {
+              "hex": "#f0d041",
+              "sampledShare": 0.008929
+            }
+          ],
+          "sourceSha256": "5b8fb9adaf3a6e00d9c733f1bbb95b81f7cf566f52e68a6237e31a36fe502deb",
+          "originalReferenceSha256": "925bd2d159c7bb317281ed4a310f8409f9da68e6795111963708cc0fdef229fb",
+          "officialColorCertification": false
+        }
+      ],
+      "channels": {
+        "biomask": {
+          "primary": "#a18455",
+          "secondary": "#4e3b2a",
+          "accent": "#d9c391"
+        }
+      },
+      "officialColorCertification": false
+    },
+    {
+      "id": "phg-continuation-red-speckled-silver-capture",
+      "label": "Predlocks · Red Speckled/Silver · capture",
+      "family": "Dreadlocks PHG · capture nommée",
+      "note": "Tissu rouge moucheté et anneaux argentés isolés séparément dans la capture en partie. L’auteur nomme explicitement cette combinaison. Les anneaux restent des pigments libres et ne recolorent pas automatiquement toute l’armure. Lumière et compression de la capture conservées.",
+      "referenceIds": [
+        "phg-dreads-red-speckled-silver"
+      ],
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/t/halloween-predator-build-pt-2/15357",
+        "https://forum.predator.illfonic.com/uploads/default/original/2X/b/b9e3522e2b3d3ce41919a154dc737c6591c5d55d.jpeg"
+      ],
+      "origin": "phg",
+      "evidence": "sampled-reference-art",
+      "samples": [
+        {
+          "id": "dreads-gameplay",
+          "label": "Dreadlocks rouges mouchetées · capture",
+          "channel": "dreads",
+          "colors": {
+            "primary": "#521313",
+            "secondary": "#270808",
+            "accent": "#7d2324"
+          },
+          "pigments": [],
+          "sourceSha256": "55c607a3fa31f6402242d452066e8c6cd239be67af7f778d090a20098d4f02d4",
+          "originalReferenceSha256": "925bd2d159c7bb317281ed4a310f8409f9da68e6795111963708cc0fdef229fb",
+          "officialColorCertification": false
+        },
+        {
+          "id": "rings-gameplay",
+          "label": "Anneaux argentés · capture",
+          "channel": "reference",
+          "colors": {
+            "primary": "#a09689",
+            "secondary": "#2f2b22",
+            "accent": "#bcb3a7"
+          },
+          "pigments": [
+            {
+              "hex": "#645d53",
+              "sampledShare": 0.085526
+            },
+            {
+              "hex": "#7f7569",
+              "sampledShare": 0.09375
+            }
+          ],
+          "sourceSha256": "db5bbbc5a9c6d50b9800168a95c3f8a82ceab9a4cfd48cef3b4c977ca5a308e0",
+          "originalReferenceSha256": "925bd2d159c7bb317281ed4a310f8409f9da68e6795111963708cc0fdef229fb",
+          "officialColorCertification": false
+        }
+      ],
+      "channels": {
+        "dreads": {
+          "primary": "#521313",
+          "secondary": "#270808",
+          "accent": "#7d2324"
+        }
+      },
+      "officialColorCertification": false
+    },
+    {
+      "id": "phg-continuation-class-scout-m-concept",
+      "label": "Scout · masculin · concept Ivan Dedov",
+      "family": "Classes PHG · illustrations de conception",
+      "note": "Pigments mesurés dans le concept d’Ivan Dedov, créé pour IllFonic sous la direction de Tramell Isaac et 20th Century Fox. L’illustration est attribuée à cette classe et à ce modèle ; elle ne certifie pas la teinte par défaut du modèle final en jeu. La sélection de peau conserve les mailles dessinées et l’éclairage de l’œuvre. Les mèches sont prélevées hors anneaux et les étoffes dans des zones intérieures du vêtement.",
+      "referenceIds": [
+        "phg-class-scout-m"
+      ],
+      "sourceUrls": [
+        "https://bardofsky.artstation.com/projects/nQAzYX",
+        "https://www.avpgalaxy.net/2020/05/04/ivan-dedov-nesar-alam-ansari-share-predator-hunting-grounds-concept-art/",
+        "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator-hg-art-096-ivan-dedov.jpg"
+      ],
+      "origin": "phg",
+      "evidence": "sampled-reference-art",
+      "samples": [
+        {
+          "id": "skin-concept",
+          "label": "Peau et mailles illustrées",
+          "channel": "skin",
+          "colors": {
+            "primary": "#2a2825",
+            "secondary": "#161512",
+            "accent": "#8d877a"
+          },
+          "pigments": [
+            {
+              "hex": "#4f4842",
+              "sampledShare": 0.135307
+            },
+            {
+              "hex": "#a0a795",
+              "sampledShare": 0.017194
+            },
+            {
+              "hex": "#b3dac7",
+              "sampledShare": 0.001267
+            },
+            {
+              "hex": "#5e4938",
+              "sampledShare": 0.00105
+            }
+          ],
+          "sourceSha256": "6e96eb38fc9d4667ac6c22bc94b4909fd565621bc5644f6f4791f542d0453618",
+          "originalReferenceSha256": "16f813bbf053bf38a22400e4d48057e0c5e3193c692187c4d877bea221886d35",
+          "officialColorCertification": false
+        },
+        {
+          "id": "armor-concept",
+          "label": "Protections métalliques illustrées",
+          "channel": "armor",
+          "colors": {
+            "primary": "#1f2124",
+            "secondary": "#373b3e",
+            "accent": "#9bb2ae"
+          },
+          "pigments": [
+            {
+              "hex": "#71767a",
+              "sampledShare": 0.089409
+            },
+            {
+              "hex": "#b1d9ce",
+              "sampledShare": 0.001218
+            }
+          ],
+          "sourceSha256": "a0c18e8b8fdecf2bb47fe2c6dd7c8d1b1b6387a0c46fc0ded1bdab88aae819c8",
+          "originalReferenceSha256": "16f813bbf053bf38a22400e4d48057e0c5e3193c692187c4d877bea221886d35",
+          "officialColorCertification": false
+        },
+        {
+          "id": "mask-concept",
+          "label": "Matière du masque illustré",
+          "channel": "biomask",
+          "colors": {
+            "primary": "#35393d",
+            "secondary": "#25282c",
+            "accent": "#b1dfd4"
+          },
+          "pigments": [
+            {
+              "hex": "#848f91",
+              "sampledShare": 0.057599
+            },
+            {
+              "hex": "#596066",
+              "sampledShare": 0.066922
+            },
+            {
+              "hex": "#93a9a7",
+              "sampledShare": 0.076764
+            }
+          ],
+          "sourceSha256": "5ae557befbb9dc393b1b9afd039e3ef57d64c5c6481d3f84626a611a137123ee",
+          "originalReferenceSha256": "16f813bbf053bf38a22400e4d48057e0c5e3193c692187c4d877bea221886d35",
+          "officialColorCertification": false
+        },
+        {
+          "id": "dreads-concept",
+          "label": "Tissu des dreadlocks illustrées",
+          "channel": "dreads",
+          "colors": {
+            "primary": "#1f2020",
+            "secondary": "#0f1010",
+            "accent": "#171817"
+          },
+          "pigments": [],
+          "sourceSha256": "74303faa9988ab06d949b8698bc07529e4c2f3beb9828f21b6bac334bff17ef4",
+          "originalReferenceSha256": "16f813bbf053bf38a22400e4d48057e0c5e3193c692187c4d877bea221886d35",
+          "officialColorCertification": false
+        },
+        {
+          "id": "outfit-concept",
+          "label": "Étoffes et cuirs illustrés",
+          "channel": "outfit",
+          "colors": {
+            "primary": "#232221",
+            "secondary": "#131312",
+            "accent": "#181916"
+          },
+          "pigments": [],
+          "sourceSha256": "bcc57afabab156ac359c2e70bdad85023e2e6907a4fe4aaaf42e4b04a235ba40",
+          "originalReferenceSha256": "16f813bbf053bf38a22400e4d48057e0c5e3193c692187c4d877bea221886d35",
+          "officialColorCertification": false
+        }
+      ],
+      "channels": {
+        "skin": {
+          "primary": "#2a2825",
+          "secondary": "#161512",
+          "accent": "#8d877a"
+        },
+        "armor": {
+          "primary": "#1f2124",
+          "secondary": "#373b3e",
+          "accent": "#9bb2ae"
+        },
+        "biomask": {
+          "primary": "#35393d",
+          "secondary": "#25282c",
+          "accent": "#b1dfd4"
+        },
+        "dreads": {
+          "primary": "#1f2020",
+          "secondary": "#0f1010",
+          "accent": "#171817"
+        },
+        "outfit": {
+          "primary": "#232221",
+          "secondary": "#131312",
+          "accent": "#181916"
+        }
+      },
+      "officialColorCertification": false
+    },
+    {
+      "id": "phg-continuation-class-hunter-m-concept",
+      "label": "Hunter · masculin · concept Ivan Dedov",
+      "family": "Classes PHG · illustrations de conception",
+      "note": "Pigments mesurés dans le concept d’Ivan Dedov, créé pour IllFonic sous la direction de Tramell Isaac et 20th Century Fox. L’illustration est attribuée à cette classe et à ce modèle ; elle ne certifie pas la teinte par défaut du modèle final en jeu. La sélection de peau conserve les mailles dessinées et l’éclairage de l’œuvre. Les mèches sont prélevées hors anneaux et les étoffes dans des zones intérieures du vêtement.",
+      "referenceIds": [
+        "phg-class-hunter-m"
+      ],
+      "sourceUrls": [
+        "https://bardofsky.artstation.com/projects/nQAzYX",
+        "https://www.avpgalaxy.net/2020/05/04/ivan-dedov-nesar-alam-ansari-share-predator-hunting-grounds-concept-art/",
+        "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator-hg-art-095-ivan-dedov.jpg"
+      ],
+      "origin": "phg",
+      "evidence": "sampled-reference-art",
+      "samples": [
+        {
+          "id": "skin-concept",
+          "label": "Peau et mailles illustrées",
+          "channel": "skin",
+          "colors": {
+            "primary": "#24211f",
+            "secondary": "#423b36",
+            "accent": "#979182"
+          },
+          "pigments": [
+            {
+              "hex": "#675d53",
+              "sampledShare": 0.093825
+            },
+            {
+              "hex": "#7b776b",
+              "sampledShare": 0.016687
+            },
+            {
+              "hex": "#5e4938",
+              "sampledShare": 0.012778
+            },
+            {
+              "hex": "#adbaa8",
+              "sampledShare": 0.00438
+            },
+            {
+              "hex": "#585d60",
+              "sampledShare": 0.002208
+            }
+          ],
+          "sourceSha256": "4a4dc6e9befc261564f1e388ac5c76926120a0233387fdf2ea08b87f8fa62dd4",
+          "originalReferenceSha256": "be245ca25e542ee65fd9c0399ac4b95c62d3308d249e9cc4bac34f195bee2932",
+          "officialColorCertification": false
+        },
+        {
+          "id": "armor-concept",
+          "label": "Protections métalliques illustrées",
+          "channel": "armor",
+          "colors": {
+            "primary": "#202325",
+            "secondary": "#43474b",
+            "accent": "#aacfc5"
+          },
+          "pigments": [
+            {
+              "hex": "#858f90",
+              "sampledShare": 0.09299
+            },
+            {
+              "hex": "#5b6064",
+              "sampledShare": 0.094356
+            },
+            {
+              "hex": "#95aaa5",
+              "sampledShare": 0.016981
+            },
+            {
+              "hex": "#c2f2e4",
+              "sampledShare": 0.001071
+            }
+          ],
+          "sourceSha256": "8337e9f1143423552886a325767ce54b23ccbd72e5d8d4e0f9d6b7bc96db2709",
+          "originalReferenceSha256": "be245ca25e542ee65fd9c0399ac4b95c62d3308d249e9cc4bac34f195bee2932",
+          "officialColorCertification": false
+        },
+        {
+          "id": "face-concept",
+          "label": "Visage illustré · peau et mandibules",
+          "channel": "reference",
+          "colors": {
+            "primary": "#2a2421",
+            "secondary": "#151210",
+            "accent": "#b6bda5"
+          },
+          "pigments": [
+            {
+              "hex": "#817368",
+              "sampledShare": 0.059328
+            },
+            {
+              "hex": "#55463f",
+              "sampledShare": 0.078878
+            },
+            {
+              "hex": "#ab9f8f",
+              "sampledShare": 0.017555
+            },
+            {
+              "hex": "#765b48",
+              "sampledShare": 0.01185
+            },
+            {
+              "hex": "#bbddc4",
+              "sampledShare": 0.0079
+            },
+            {
+              "hex": "#b79a6e",
+              "sampledShare": 0.001117
+            },
+            {
+              "hex": "#493222",
+              "sampledShare": 0.001357
+            }
+          ],
+          "sourceSha256": "dd363278244cd36e91dc88aa90cd614f38f2f4ed95790d69f58a45ae1984656b",
+          "originalReferenceSha256": "be245ca25e542ee65fd9c0399ac4b95c62d3308d249e9cc4bac34f195bee2932",
+          "officialColorCertification": false
+        },
+        {
+          "id": "dreads-concept",
+          "label": "Tissu des dreadlocks illustrées",
+          "channel": "dreads",
+          "colors": {
+            "primary": "#1f2020",
+            "secondary": "#0f1010",
+            "accent": "#171817"
+          },
+          "pigments": [],
+          "sourceSha256": "f7b5ea716b53d057ab01e2084a0eeac406666af262a2074938dc6d5f7b0c2dc1",
+          "originalReferenceSha256": "be245ca25e542ee65fd9c0399ac4b95c62d3308d249e9cc4bac34f195bee2932",
+          "officialColorCertification": false
+        },
+        {
+          "id": "outfit-concept",
+          "label": "Étoffes et cuirs illustrés",
+          "channel": "outfit",
+          "colors": {
+            "primary": "#23221f",
+            "secondary": "#191917",
+            "accent": "#312e28"
+          },
+          "pigments": [],
+          "sourceSha256": "48b02bd9318258e27027e30fc0f8edcbfaef024a689522443a479ecb6ec7e960",
+          "originalReferenceSha256": "be245ca25e542ee65fd9c0399ac4b95c62d3308d249e9cc4bac34f195bee2932",
+          "officialColorCertification": false
+        }
+      ],
+      "channels": {
+        "skin": {
+          "primary": "#24211f",
+          "secondary": "#423b36",
+          "accent": "#979182"
+        },
+        "armor": {
+          "primary": "#202325",
+          "secondary": "#43474b",
+          "accent": "#aacfc5"
+        },
+        "dreads": {
+          "primary": "#1f2020",
+          "secondary": "#0f1010",
+          "accent": "#171817"
+        },
+        "outfit": {
+          "primary": "#23221f",
+          "secondary": "#191917",
+          "accent": "#312e28"
+        }
+      },
+      "officialColorCertification": false
+    },
+    {
+      "id": "phg-continuation-class-berserker-m-concept",
+      "label": "Berserker · masculin · concept Ivan Dedov",
+      "family": "Classes PHG · illustrations de conception",
+      "note": "Pigments mesurés dans le concept d’Ivan Dedov, créé pour IllFonic sous la direction de Tramell Isaac et 20th Century Fox. L’illustration est attribuée à cette classe et à ce modèle ; elle ne certifie pas la teinte par défaut du modèle final en jeu. La sélection de peau conserve les mailles dessinées et l’éclairage de l’œuvre. Les mèches sont prélevées hors anneaux et les étoffes dans des zones intérieures du vêtement.",
+      "referenceIds": [
+        "phg-class-berserker-m"
+      ],
+      "sourceUrls": [
+        "https://bardofsky.artstation.com/projects/nQAzYX",
+        "https://www.avpgalaxy.net/2020/05/04/ivan-dedov-nesar-alam-ansari-share-predator-hunting-grounds-concept-art/",
+        "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator-hg-art-092-ivan-dedov.jpg"
+      ],
+      "origin": "phg",
+      "evidence": "sampled-reference-art",
+      "samples": [
+        {
+          "id": "skin-concept",
+          "label": "Peau et mailles illustrées",
+          "channel": "skin",
+          "colors": {
+            "primary": "#81776a",
+            "secondary": "#191612",
+            "accent": "#9e9a89"
+          },
+          "pigments": [
+            {
+              "hex": "#524940",
+              "sampledShare": 0.110925
+            },
+            {
+              "hex": "#34332f",
+              "sampledShare": 0.016476
+            },
+            {
+              "hex": "#725c47",
+              "sampledShare": 0.004932
+            },
+            {
+              "hex": "#aabbab",
+              "sampledShare": 0.002781
+            }
+          ],
+          "sourceSha256": "36e409641bc88a2d897e2c637fad5eb942fb9b71906690d40a1dd45faf1660f2",
+          "originalReferenceSha256": "8b355fe08df13ec48d3121093c754f4a408b17650a608c59974c69cdb2c477fd",
+          "officialColorCertification": false
+        },
+        {
+          "id": "armor-concept",
+          "label": "Protections métalliques illustrées",
+          "channel": "armor",
+          "colors": {
+            "primary": "#202225",
+            "secondary": "#43474b",
+            "accent": "#aed7ca"
+          },
+          "pigments": [
+            {
+              "hex": "#858f90",
+              "sampledShare": 0.066189
+            },
+            {
+              "hex": "#96ada7",
+              "sampledShare": 0.058843
+            },
+            {
+              "hex": "#5b6064",
+              "sampledShare": 0.06822
+            }
+          ],
+          "sourceSha256": "2ec77760b8450ca95160999616eb18ad4141bf45c8d8de25765de16debe9d25e",
+          "originalReferenceSha256": "8b355fe08df13ec48d3121093c754f4a408b17650a608c59974c69cdb2c477fd",
+          "officialColorCertification": false
+        },
+        {
+          "id": "mask-concept",
+          "label": "Matière du masque illustré",
+          "channel": "biomask",
+          "colors": {
+            "primary": "#35393d",
+            "secondary": "#25282c",
+            "accent": "#b1dfd4"
+          },
+          "pigments": [
+            {
+              "hex": "#848f91",
+              "sampledShare": 0.057599
+            },
+            {
+              "hex": "#596066",
+              "sampledShare": 0.066922
+            },
+            {
+              "hex": "#93a9a7",
+              "sampledShare": 0.076764
+            }
+          ],
+          "sourceSha256": "5ae557befbb9dc393b1b9afd039e3ef57d64c5c6481d3f84626a611a137123ee",
+          "originalReferenceSha256": "8b355fe08df13ec48d3121093c754f4a408b17650a608c59974c69cdb2c477fd",
+          "officialColorCertification": false
+        },
+        {
+          "id": "dreads-concept",
+          "label": "Tissu des dreadlocks illustrées",
+          "channel": "dreads",
+          "colors": {
+            "primary": "#1e1f1f",
+            "secondary": "#0f1010",
+            "accent": "#0f1010"
+          },
+          "pigments": [],
+          "sourceSha256": "331f1db342c6a5bfb2727414c6a39ed3e6a2384eb4ddfbe60946dd80b793ad08",
+          "originalReferenceSha256": "8b355fe08df13ec48d3121093c754f4a408b17650a608c59974c69cdb2c477fd",
+          "officialColorCertification": false
+        },
+        {
+          "id": "outfit-concept",
+          "label": "Étoffes et cuirs illustrés",
+          "channel": "outfit",
+          "colors": {
+            "primary": "#1f1f1f",
+            "secondary": "#141515",
+            "accent": "#524e48"
+          },
+          "pigments": [],
+          "sourceSha256": "5d805d0ac0d96d671c6f17641f279c5f3d7041fb0a6543d92eb719be8e9f5402",
+          "originalReferenceSha256": "8b355fe08df13ec48d3121093c754f4a408b17650a608c59974c69cdb2c477fd",
+          "officialColorCertification": false
+        }
+      ],
+      "channels": {
+        "skin": {
+          "primary": "#81776a",
+          "secondary": "#191612",
+          "accent": "#9e9a89"
+        },
+        "armor": {
+          "primary": "#202225",
+          "secondary": "#43474b",
+          "accent": "#aed7ca"
+        },
+        "biomask": {
+          "primary": "#35393d",
+          "secondary": "#25282c",
+          "accent": "#b1dfd4"
+        },
+        "dreads": {
+          "primary": "#1e1f1f",
+          "secondary": "#0f1010",
+          "accent": "#0f1010"
+        },
+        "outfit": {
+          "primary": "#1f1f1f",
+          "secondary": "#141515",
+          "accent": "#524e48"
+        }
+      },
+      "officialColorCertification": false
+    },
+    {
+      "id": "phg-continuation-class-scout-f-concept",
+      "label": "Scout · féminin · concept Ivan Dedov",
+      "family": "Classes PHG · illustrations de conception",
+      "note": "Pigments mesurés dans le concept d’Ivan Dedov, créé pour IllFonic sous la direction de Tramell Isaac et 20th Century Fox. L’illustration est attribuée à cette classe et à ce modèle ; elle ne certifie pas la teinte par défaut du modèle final en jeu. La sélection de peau conserve les mailles dessinées et l’éclairage de l’œuvre. Les mèches sont prélevées hors anneaux et les étoffes dans des zones intérieures du vêtement.",
+      "referenceIds": [
+        "phg-class-scout-f"
+      ],
+      "sourceUrls": [
+        "https://bardofsky.artstation.com/projects/9eYdEO",
+        "https://www.avpgalaxy.net/2020/05/04/ivan-dedov-nesar-alam-ansari-share-predator-hunting-grounds-concept-art/",
+        "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator-hg-art-089-ivan-dedov.jpg"
+      ],
+      "origin": "phg",
+      "evidence": "sampled-reference-art",
+      "samples": [
+        {
+          "id": "skin-concept",
+          "label": "Peau et mailles illustrées",
+          "channel": "skin",
+          "colors": {
+            "primary": "#292320",
+            "secondary": "#403936",
+            "accent": "#9d988a"
+          },
+          "pigments": [
+            {
+              "hex": "#675d54",
+              "sampledShare": 0.106836
+            },
+            {
+              "hex": "#aebba9",
+              "sampledShare": 0.007826
+            },
+            {
+              "hex": "#867160",
+              "sampledShare": 0.004898
+            },
+            {
+              "hex": "#654b3c",
+              "sampledShare": 0.002424
+            },
+            {
+              "hex": "#b8dbc7",
+              "sampledShare": 0.00106
+            }
+          ],
+          "sourceSha256": "eda7fb245a55b4c56fe420249a69baca1433051a0e232e1e26bdc52882c22e2c",
+          "originalReferenceSha256": "e0e15684b4fdda63f8d99f4191b6d9e2adc8253c80f54db1709437d09c629698",
+          "officialColorCertification": false
+        },
+        {
+          "id": "armor-concept",
+          "label": "Protections métalliques illustrées",
+          "channel": "armor",
+          "colors": {
+            "primary": "#212325",
+            "secondary": "#373e3d",
+            "accent": "#7c868a"
+          },
+          "pigments": [
+            {
+              "hex": "#576065",
+              "sampledShare": 0.068698
+            },
+            {
+              "hex": "#95a3a6",
+              "sampledShare": 0.004113
+            }
+          ],
+          "sourceSha256": "0258899904ccc9e996c0bba92bdeda8ee4a52b23af1f5a871a09533ba7c86488",
+          "originalReferenceSha256": "e0e15684b4fdda63f8d99f4191b6d9e2adc8253c80f54db1709437d09c629698",
+          "officialColorCertification": false
+        },
+        {
+          "id": "face-concept",
+          "label": "Visage illustré · peau et mandibules",
+          "channel": "reference",
+          "colors": {
+            "primary": "#2b2422",
+            "secondary": "#161210",
+            "accent": "#b6b59c"
+          },
+          "pigments": [
+            {
+              "hex": "#6d5c52",
+              "sampledShare": 0.064801
+            },
+            {
+              "hex": "#99897c",
+              "sampledShare": 0.049615
+            },
+            {
+              "hex": "#c0e1c6",
+              "sampledShare": 0.005543
+            },
+            {
+              "hex": "#8c735f",
+              "sampledShare": 0.015682
+            },
+            {
+              "hex": "#4d2e2b",
+              "sampledShare": 0.003335
+            },
+            {
+              "hex": "#494846",
+              "sampledShare": 0.002884
+            },
+            {
+              "hex": "#6b4538",
+              "sampledShare": 0.001036
+            }
+          ],
+          "sourceSha256": "f7dc8b761aa273463b64980f904b3a0b3e8b6fde7bfe6e1c6600f589d772cb80",
+          "originalReferenceSha256": "e0e15684b4fdda63f8d99f4191b6d9e2adc8253c80f54db1709437d09c629698",
+          "officialColorCertification": false
+        },
+        {
+          "id": "dreads-concept",
+          "label": "Tissu des dreadlocks illustrées",
+          "channel": "dreads",
+          "colors": {
+            "primary": "#212324",
+            "secondary": "#111313",
+            "accent": "#696e73"
+          },
+          "pigments": [
+            {
+              "hex": "#44494d",
+              "sampledShare": 0.063627
+            }
+          ],
+          "sourceSha256": "70d0010720197b21333d907ab19c01891521478eda7c18d3e388676c721fea11",
+          "originalReferenceSha256": "e0e15684b4fdda63f8d99f4191b6d9e2adc8253c80f54db1709437d09c629698",
+          "officialColorCertification": false
+        },
+        {
+          "id": "outfit-concept",
+          "label": "Étoffes et cuirs illustrés",
+          "channel": "outfit",
+          "colors": {
+            "primary": "#272828",
+            "secondary": "#2f3030",
+            "accent": "#353535"
+          },
+          "pigments": [],
+          "sourceSha256": "398f9ad6afe3a9326bf236771f87fab6866e922e935dbbf47dd119811513de6b",
+          "originalReferenceSha256": "e0e15684b4fdda63f8d99f4191b6d9e2adc8253c80f54db1709437d09c629698",
+          "officialColorCertification": false
+        }
+      ],
+      "channels": {
+        "skin": {
+          "primary": "#292320",
+          "secondary": "#403936",
+          "accent": "#9d988a"
+        },
+        "armor": {
+          "primary": "#212325",
+          "secondary": "#373e3d",
+          "accent": "#7c868a"
+        },
+        "dreads": {
+          "primary": "#212324",
+          "secondary": "#111313",
+          "accent": "#696e73"
+        },
+        "outfit": {
+          "primary": "#272828",
+          "secondary": "#2f3030",
+          "accent": "#353535"
+        }
+      },
+      "officialColorCertification": false
+    },
+    {
+      "id": "phg-continuation-class-hunter-f-concept",
+      "label": "Hunter · féminin · concept Ivan Dedov",
+      "family": "Classes PHG · illustrations de conception",
+      "note": "Pigments mesurés dans le concept d’Ivan Dedov, créé pour IllFonic sous la direction de Tramell Isaac et 20th Century Fox. L’illustration est attribuée à cette classe et à ce modèle ; elle ne certifie pas la teinte par défaut du modèle final en jeu. La sélection de peau conserve les mailles dessinées et l’éclairage de l’œuvre. Les mèches sont prélevées hors anneaux et les étoffes dans des zones intérieures du vêtement.",
+      "referenceIds": [
+        "phg-class-hunter-f"
+      ],
+      "sourceUrls": [
+        "https://bardofsky.artstation.com/projects/9eYdEO",
+        "https://www.avpgalaxy.net/2020/05/04/ivan-dedov-nesar-alam-ansari-share-predator-hunting-grounds-concept-art/",
+        "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator-hg-art-086-ivan-dedov.jpg"
+      ],
+      "origin": "phg",
+      "evidence": "sampled-reference-art",
+      "samples": [
+        {
+          "id": "skin-concept",
+          "label": "Peau et mailles illustrées",
+          "channel": "skin",
+          "colors": {
+            "primary": "#2a2321",
+            "secondary": "#403835",
+            "accent": "#a7b3a4"
+          },
+          "pigments": [
+            {
+              "hex": "#7e746b",
+              "sampledShare": 0.110875
+            },
+            {
+              "hex": "#929084",
+              "sampledShare": 0.031607
+            },
+            {
+              "hex": "#b6dcc7",
+              "sampledShare": 0.001212
+            }
+          ],
+          "sourceSha256": "ebd2c10ea3879b5c6b4a2abfe5b73c983fdb18f3a2dc4736f490ba90b4de8bc4",
+          "originalReferenceSha256": "9eff7c047de3280bceb0ecfcb7affede7cfc59a5bec94fb74b331dd208f67e5b",
+          "officialColorCertification": false
+        },
+        {
+          "id": "armor-concept",
+          "label": "Protections métalliques illustrées",
+          "channel": "armor",
+          "colors": {
+            "primary": "#212326",
+            "secondary": "#3c4541",
+            "accent": "#a9cec5"
+          },
+          "pigments": [
+            {
+              "hex": "#848f91",
+              "sampledShare": 0.065177
+            },
+            {
+              "hex": "#586166",
+              "sampledShare": 0.04016
+            },
+            {
+              "hex": "#96a9a3",
+              "sampledShare": 0.014581
+            }
+          ],
+          "sourceSha256": "069c4e9674de7ae33dea52b2ff3199180f8a477de3c44b3481254cdee4ac844a",
+          "originalReferenceSha256": "9eff7c047de3280bceb0ecfcb7affede7cfc59a5bec94fb74b331dd208f67e5b",
+          "officialColorCertification": false
+        },
+        {
+          "id": "mask-concept",
+          "label": "Matière du masque illustré",
+          "channel": "biomask",
+          "colors": {
+            "primary": "#363a3e",
+            "secondary": "#25282c",
+            "accent": "#b4e5d9"
+          },
+          "pigments": [
+            {
+              "hex": "#848f91",
+              "sampledShare": 0.057156
+            },
+            {
+              "hex": "#585f65",
+              "sampledShare": 0.0643
+            },
+            {
+              "hex": "#93a9a7",
+              "sampledShare": 0.072573
+            },
+            {
+              "hex": "#9fc4bd",
+              "sampledShare": 0.030232
+            }
+          ],
+          "sourceSha256": "70914d0a9d64b9fa3e8d86d8136f713691b5fb4aa2d64429877175b5c4a5e388",
+          "originalReferenceSha256": "9eff7c047de3280bceb0ecfcb7affede7cfc59a5bec94fb74b331dd208f67e5b",
+          "officialColorCertification": false
+        },
+        {
+          "id": "dreads-concept",
+          "label": "Tissu des dreadlocks illustrées",
+          "channel": "dreads",
+          "colors": {
+            "primary": "#222526",
+            "secondary": "#111313",
+            "accent": "#63696d"
+          },
+          "pigments": [
+            {
+              "hex": "#43484b",
+              "sampledShare": 0.066633
+            }
+          ],
+          "sourceSha256": "6a12929bb58d5def7fe1dd90fa13c13d26e29fb94fcf15afb236d8fac9b3c287",
+          "originalReferenceSha256": "9eff7c047de3280bceb0ecfcb7affede7cfc59a5bec94fb74b331dd208f67e5b",
+          "officialColorCertification": false
+        },
+        {
+          "id": "outfit-concept",
+          "label": "Étoffes et cuirs illustrés",
+          "channel": "outfit",
+          "colors": {
+            "primary": "#282928",
+            "secondary": "#2e2f30",
+            "accent": "#353636"
+          },
+          "pigments": [
+            {
+              "hex": "#5d5852",
+              "sampledShare": 0.001496
+            }
+          ],
+          "sourceSha256": "753527359319bf449299d9f851c3c27c733caa5fd665646f169830b7b1298764",
+          "originalReferenceSha256": "9eff7c047de3280bceb0ecfcb7affede7cfc59a5bec94fb74b331dd208f67e5b",
+          "officialColorCertification": false
+        }
+      ],
+      "channels": {
+        "skin": {
+          "primary": "#2a2321",
+          "secondary": "#403835",
+          "accent": "#a7b3a4"
+        },
+        "armor": {
+          "primary": "#212326",
+          "secondary": "#3c4541",
+          "accent": "#a9cec5"
+        },
+        "biomask": {
+          "primary": "#363a3e",
+          "secondary": "#25282c",
+          "accent": "#b4e5d9"
+        },
+        "dreads": {
+          "primary": "#222526",
+          "secondary": "#111313",
+          "accent": "#63696d"
+        },
+        "outfit": {
+          "primary": "#282928",
+          "secondary": "#2e2f30",
+          "accent": "#353636"
+        }
+      },
+      "officialColorCertification": false
+    },
+    {
+      "id": "phg-continuation-class-berserker-f-concept",
+      "label": "Berserker · féminin · concept Ivan Dedov",
+      "family": "Classes PHG · illustrations de conception",
+      "note": "Pigments mesurés dans le concept d’Ivan Dedov, créé pour IllFonic sous la direction de Tramell Isaac et 20th Century Fox. L’illustration est attribuée à cette classe et à ce modèle ; elle ne certifie pas la teinte par défaut du modèle final en jeu. La sélection de peau conserve les mailles dessinées et l’éclairage de l’œuvre. Les mèches sont prélevées hors anneaux et les étoffes dans des zones intérieures du vêtement.",
+      "referenceIds": [
+        "phg-class-berserker-f"
+      ],
+      "sourceUrls": [
+        "https://bardofsky.artstation.com/projects/9eYdEO",
+        "https://www.avpgalaxy.net/2020/05/04/ivan-dedov-nesar-alam-ansari-share-predator-hunting-grounds-concept-art/",
+        "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator-hg-art-084-ivan-dedov.jpg"
+      ],
+      "origin": "phg",
+      "evidence": "sampled-reference-art",
+      "samples": [
+        {
+          "id": "skin-concept",
+          "label": "Peau et mailles illustrées",
+          "channel": "skin",
+          "colors": {
+            "primary": "#211e1c",
+            "secondary": "#4b433f",
+            "accent": "#accdbd"
+          },
+          "pigments": [
+            {
+              "hex": "#928980",
+              "sampledShare": 0.06705
+            },
+            {
+              "hex": "#695e58",
+              "sampledShare": 0.099263
+            },
+            {
+              "hex": "#9ea699",
+              "sampledShare": 0.061093
+            },
+            {
+              "hex": "#8a705f",
+              "sampledShare": 0.001616
+            }
+          ],
+          "sourceSha256": "230266b1fd4a5bb24ea42bfc4b9e592547fffba584a05b9d807be90bbd9d80e4",
+          "originalReferenceSha256": "ab4f7a9909032ed22a70ea6063ad0ac8d1373e55baab1ae686997b12294d60c5",
+          "officialColorCertification": false
+        },
+        {
+          "id": "armor-concept",
+          "label": "Protections métalliques illustrées",
+          "channel": "armor",
+          "colors": {
+            "primary": "#202224",
+            "secondary": "#363c3c",
+            "accent": "#a1c1ba"
+          },
+          "pigments": [
+            {
+              "hex": "#6f787d",
+              "sampledShare": 0.05041
+            },
+            {
+              "hex": "#5d5e62",
+              "sampledShare": 0.005515
+            }
+          ],
+          "sourceSha256": "9915e0605bc90d415c85ef1029976a3d4612f4940c4ae783e209c922979768c9",
+          "originalReferenceSha256": "ab4f7a9909032ed22a70ea6063ad0ac8d1373e55baab1ae686997b12294d60c5",
+          "officialColorCertification": false
+        },
+        {
+          "id": "mask-concept",
+          "label": "Matière du masque illustré",
+          "channel": "biomask",
+          "colors": {
+            "primary": "#363a3e",
+            "secondary": "#25282c",
+            "accent": "#b4e5d9"
+          },
+          "pigments": [
+            {
+              "hex": "#848f91",
+              "sampledShare": 0.057156
+            },
+            {
+              "hex": "#585f65",
+              "sampledShare": 0.064263
+            },
+            {
+              "hex": "#93a9a7",
+              "sampledShare": 0.072573
+            },
+            {
+              "hex": "#9fc4bd",
+              "sampledShare": 0.030232
+            }
+          ],
+          "sourceSha256": "478b3de7ff66f1295bcb55c296839caace4946a372af71d90c40daf2e1e68478",
+          "originalReferenceSha256": "ab4f7a9909032ed22a70ea6063ad0ac8d1373e55baab1ae686997b12294d60c5",
+          "officialColorCertification": false
+        },
+        {
+          "id": "dreads-concept",
+          "label": "Tissu des dreadlocks illustrées",
+          "channel": "dreads",
+          "colors": {
+            "primary": "#222526",
+            "secondary": "#111313",
+            "accent": "#63696d"
+          },
+          "pigments": [
+            {
+              "hex": "#43484b",
+              "sampledShare": 0.066633
+            }
+          ],
+          "sourceSha256": "6a12929bb58d5def7fe1dd90fa13c13d26e29fb94fcf15afb236d8fac9b3c287",
+          "originalReferenceSha256": "ab4f7a9909032ed22a70ea6063ad0ac8d1373e55baab1ae686997b12294d60c5",
+          "officialColorCertification": false
+        },
+        {
+          "id": "outfit-concept",
+          "label": "Étoffes et cuirs illustrés",
+          "channel": "outfit",
+          "colors": {
+            "primary": "#383836",
+            "secondary": "#2a2a29",
+            "accent": "#58544c"
+          },
+          "pigments": [],
+          "sourceSha256": "5dcf5896c0460a30a34a8be015c277a912ffd05c2981f60de8a10833ff7a3a24",
+          "originalReferenceSha256": "ab4f7a9909032ed22a70ea6063ad0ac8d1373e55baab1ae686997b12294d60c5",
+          "officialColorCertification": false
+        }
+      ],
+      "channels": {
+        "skin": {
+          "primary": "#211e1c",
+          "secondary": "#4b433f",
+          "accent": "#accdbd"
+        },
+        "armor": {
+          "primary": "#202224",
+          "secondary": "#363c3c",
+          "accent": "#a1c1ba"
+        },
+        "biomask": {
+          "primary": "#363a3e",
+          "secondary": "#25282c",
+          "accent": "#b4e5d9"
+        },
+        "dreads": {
+          "primary": "#222526",
+          "secondary": "#111313",
+          "accent": "#63696d"
+        },
+        "outfit": {
+          "primary": "#383836",
+          "secondary": "#2a2a29",
+          "accent": "#58544c"
+        }
+      },
+      "officialColorCertification": false
+    },
+    {
+      "id": "phg-continuation-elder-systemic-capture",
+      "label": "Elder · Systemic · capture",
+      "family": "Masques PHG · capture nommée",
+      "note": "Masque Systemic montré et nommé par l’auteur Lar-nix-va. Les surfaces bordeaux et acier bleuté sont prélevées sur le masque Elder, en évitant les yeux et le laser. Reflets, éclairage rouge latéral et compression de la capture inclus ; colorimétrie du matériau brut non certifiée.",
+      "referenceIds": [
+        "phg-mask-systemic"
+      ],
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/t/show-off-your-predators/8964/103",
+        "https://forum.predator.illfonic.com/uploads/default/original/2X/5/592843761b3029aac5297cf2693e26463e297330.jpeg"
+      ],
+      "origin": "phg",
+      "evidence": "sampled-reference-art",
+      "samples": [
+        {
+          "id": "mask",
+          "label": "Surfaces bordeaux et acier bleuté",
+          "channel": "biomask",
+          "colors": {
+            "primary": "#455457",
+            "secondary": "#100609",
+            "accent": "#98aeae"
+          },
+          "pigments": [
+            {
+              "hex": "#4b1012",
+              "sampledShare": 0.016551
+            },
+            {
+              "hex": "#5d7a7e",
+              "sampledShare": 0.03874
+            },
+            {
+              "hex": "#29090c",
+              "sampledShare": 0.024378
+            },
+            {
+              "hex": "#373238",
+              "sampledShare": 0.01403
+            },
+            {
+              "hex": "#2a1e1e",
+              "sampledShare": 0.026235
+            },
+            {
+              "hex": "#838d85",
+              "sampledShare": 0.005539
+            },
+            {
+              "hex": "#524743",
+              "sampledShare": 0.004743
+            },
+            {
+              "hex": "#0f0b22",
+              "sampledShare": 0.001294
+            },
+            {
+              "hex": "#6f9596",
+              "sampledShare": 0.002753
+            }
+          ],
+          "sourceSha256": "ecf74df8ee0c752158f9faf564949e20def42e31221825e78ec35d4b7366bd6e",
+          "originalReferenceSha256": "5aa263e652f4ae87a69bade88370199b5e7c27b30e4554716c4239e73c5b6ed4",
+          "officialColorCertification": false
+        }
+      ],
+      "channels": {
+        "biomask": {
+          "primary": "#455457",
+          "secondary": "#100609",
+          "accent": "#98aeae"
+        }
+      },
+      "officialColorCertification": false
+    }
+  ],
+  "links": [],
+  "records": [],
+  "sources": [
+    {
+      "id": "phg-continuation-halloween-build",
+      "sourceUrl": "https://forum.predator.illfonic.com/t/halloween-predator-build-pt-2/15357",
+      "sourceKind": "community-named-game-capture",
+      "creator": "TheSenate",
+      "publishedOn": "2020-10-04",
+      "reviewedOn": "2026-12-07",
+      "namedSelections": [
+        "Gator / Smash",
+        "Elder / Golden",
+        "Red Speckled / Silver"
+      ],
+      "note": "Recette reliée explicitement aux deux captures par leur auteur. La peinture Skull blanche et les yeux noirs du masque sont exclus des zones de dorure. Même capture republiée dans le sujet 14893, sans double comptage."
+    },
+    {
+      "id": "phg-continuation-ivan-dedov-m",
+      "sourceUrl": "https://bardofsky.artstation.com/projects/nQAzYX",
+      "sourceKind": "creator-concept-art",
+      "creator": "Ivan Dedov",
+      "reviewedOn": "2026-12-07",
+      "mirrorUrl": "https://www.avpgalaxy.net/2020/05/04/ivan-dedov-nesar-alam-ansari-share-predator-hunting-grounds-concept-art/",
+      "note": "Portfolio de l’artiste : trois classes masculines ou féminines pour IllFonic, direction Tramell Isaac/IllFonic et 20th Century Fox. Les images du miroir sont individuellement légendées. Couleurs d’illustration uniquement."
+    },
+    {
+      "id": "phg-continuation-ivan-dedov-f",
+      "sourceUrl": "https://bardofsky.artstation.com/projects/9eYdEO",
+      "sourceKind": "creator-concept-art",
+      "creator": "Ivan Dedov",
+      "reviewedOn": "2026-12-07",
+      "mirrorUrl": "https://www.avpgalaxy.net/2020/05/04/ivan-dedov-nesar-alam-ansari-share-predator-hunting-grounds-concept-art/",
+      "note": "Portfolio de l’artiste : trois classes masculines ou féminines pour IllFonic, direction Tramell Isaac/IllFonic et 20th Century Fox. Les images du miroir sont individuellement légendées. Couleurs d’illustration uniquement."
+    },
+    {
+      "id": "phg-continuation-systemic-elder",
+      "sourceUrl": "https://forum.predator.illfonic.com/t/show-off-your-predators/8964/103",
+      "sourceKind": "community-named-game-capture",
+      "creator": "Lar-nix-va",
+      "publishedOn": "2020-06-18",
+      "reviewedOn": "2026-12-07",
+      "namedSelections": [
+        "Elder / Systemic"
+      ],
+      "note": "Recette et image reliées explicitement dans le même post. Le nom de la légende de la capture confirme Systemic Elder Predator."
+    }
+  ],
+  "resolutions": [
+    {
+      "referenceId": "phg-skin-classic-pebbles",
+      "status": "unresolved-name-image-link",
+      "reason": "Le nom de teinte est attesté. Des pigments des études de cette famille sont déjà disponibles, mais les numéros de swatches des archives ne prouvent pas leur correspondance à ce nom. La vidéo publique repérée ne fournit pas de flux récupérable (HTTP 403) ; aucune sélection lisible nommant cette teinte n’a été mesurée.",
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/t/patch-2-0-part-ii/13552",
+        "https://www.youtube.com/watch?v=VwwtSLpZJUA"
+      ],
+      "officialColorCertification": false,
+      "blocker": "named-shader-image-unavailable",
+      "availableArchiveStudies": [
+        "skin_classic_base",
+        "skin_classic_blood",
+        "skin_classic_swatch02",
+        "skin_classic_swatch03",
+        "skin_classic_swatch04",
+        "skin_classic_swatch05",
+        "skin_classic_swatch07",
+        "skin_classic_swatch08"
+      ],
+      "nextEvidenceNeeded": "Capture lisible montrant cette famille et cette teinte sélectionnées, avec une surface de peau visible."
+    },
+    {
+      "referenceId": "phg-skin-classic-lavender",
+      "status": "unresolved-name-image-link",
+      "reason": "Le nom de teinte est attesté. Des pigments des études de cette famille sont déjà disponibles, mais les numéros de swatches des archives ne prouvent pas leur correspondance à ce nom. La vidéo publique repérée ne fournit pas de flux récupérable (HTTP 403) ; aucune sélection lisible nommant cette teinte n’a été mesurée. La comparaison avec une figurine NECA dans Wake up reste une description textuelle, sans sélection du menu associée.",
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/t/patch-2-0-part-ii/13552",
+        "https://www.youtube.com/watch?v=VwwtSLpZJUA",
+        "https://forum.predator.illfonic.com/t/wake-up/25559/32"
+      ],
+      "officialColorCertification": false,
+      "blocker": "named-shader-image-unavailable",
+      "availableArchiveStudies": [
+        "skin_classic_base",
+        "skin_classic_blood",
+        "skin_classic_swatch02",
+        "skin_classic_swatch03",
+        "skin_classic_swatch04",
+        "skin_classic_swatch05",
+        "skin_classic_swatch07",
+        "skin_classic_swatch08"
+      ],
+      "nextEvidenceNeeded": "Capture lisible montrant cette famille et cette teinte sélectionnées, avec une surface de peau visible."
+    },
+    {
+      "referenceId": "phg-skin-classic-crimson",
+      "status": "unresolved-name-image-link",
+      "reason": "Le nom de teinte est attesté. Des pigments des études de cette famille sont déjà disponibles, mais les numéros de swatches des archives ne prouvent pas leur correspondance à ce nom. La vidéo publique repérée ne fournit pas de flux récupérable (HTTP 403) ; aucune sélection lisible nommant cette teinte n’a été mesurée.",
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/t/patch-2-0-part-ii/13552",
+        "https://www.youtube.com/watch?v=VwwtSLpZJUA"
+      ],
+      "officialColorCertification": false,
+      "blocker": "named-shader-image-unavailable",
+      "availableArchiveStudies": [
+        "skin_classic_base",
+        "skin_classic_blood",
+        "skin_classic_swatch02",
+        "skin_classic_swatch03",
+        "skin_classic_swatch04",
+        "skin_classic_swatch05",
+        "skin_classic_swatch07",
+        "skin_classic_swatch08"
+      ],
+      "nextEvidenceNeeded": "Capture lisible montrant cette famille et cette teinte sélectionnées, avec une surface de peau visible."
+    },
+    {
+      "referenceId": "phg-skin-classic-swamp",
+      "status": "unresolved-name-image-link",
+      "reason": "Le nom de teinte est attesté. Des pigments des études de cette famille sont déjà disponibles, mais les numéros de swatches des archives ne prouvent pas leur correspondance à ce nom. La vidéo publique repérée ne fournit pas de flux récupérable (HTTP 403) ; aucune sélection lisible nommant cette teinte n’a été mesurée.",
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/t/patch-2-0-part-ii/13552",
+        "https://www.youtube.com/watch?v=VwwtSLpZJUA"
+      ],
+      "officialColorCertification": false,
+      "blocker": "named-shader-image-unavailable",
+      "availableArchiveStudies": [
+        "skin_classic_base",
+        "skin_classic_blood",
+        "skin_classic_swatch02",
+        "skin_classic_swatch03",
+        "skin_classic_swatch04",
+        "skin_classic_swatch05",
+        "skin_classic_swatch07",
+        "skin_classic_swatch08"
+      ],
+      "nextEvidenceNeeded": "Capture lisible montrant cette famille et cette teinte sélectionnées, avec une surface de peau visible."
+    },
+    {
+      "referenceId": "phg-skin-classic-bruise",
+      "status": "unresolved-name-image-link",
+      "reason": "Le nom de teinte est attesté. Des pigments des études de cette famille sont déjà disponibles, mais les numéros de swatches des archives ne prouvent pas leur correspondance à ce nom. La vidéo publique repérée ne fournit pas de flux récupérable (HTTP 403) ; aucune sélection lisible nommant cette teinte n’a été mesurée.",
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/t/patch-2-0-part-ii/13552",
+        "https://www.youtube.com/watch?v=VwwtSLpZJUA"
+      ],
+      "officialColorCertification": false,
+      "blocker": "named-shader-image-unavailable",
+      "availableArchiveStudies": [
+        "skin_classic_base",
+        "skin_classic_blood",
+        "skin_classic_swatch02",
+        "skin_classic_swatch03",
+        "skin_classic_swatch04",
+        "skin_classic_swatch05",
+        "skin_classic_swatch07",
+        "skin_classic_swatch08"
+      ],
+      "nextEvidenceNeeded": "Capture lisible montrant cette famille et cette teinte sélectionnées, avec une surface de peau visible."
+    },
+    {
+      "referenceId": "phg-skin-default-pulse",
+      "status": "unresolved-name-image-link",
+      "reason": "Le nom de teinte est attesté. Des pigments des études de cette famille sont déjà disponibles, mais les numéros de swatches des archives ne prouvent pas leur correspondance à ce nom. La vidéo publique repérée ne fournit pas de flux récupérable (HTTP 403) ; aucune sélection lisible nommant cette teinte n’a été mesurée.",
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/t/patch-2-0-part-ii/13552",
+        "https://www.youtube.com/watch?v=VwwtSLpZJUA"
+      ],
+      "officialColorCertification": false,
+      "blocker": "named-shader-image-unavailable",
+      "availableArchiveStudies": [
+        "skin_default_swatch01",
+        "skin_default_swatch02",
+        "skin_default_swatch03",
+        "skin_default_swatch04",
+        "skin_default_swatch05",
+        "skin_default_swatch06",
+        "skin_default_swatch07",
+        "skin_default_swatch08",
+        "skin_default_swatch09",
+        "skin_default_swatch10",
+        "skin_default_swatch11",
+        "skin_default_steam_exclusive"
+      ],
+      "nextEvidenceNeeded": "Capture lisible montrant cette famille et cette teinte sélectionnées, avec une surface de peau visible."
+    },
+    {
+      "referenceId": "phg-skin-default-seafoam",
+      "status": "unresolved-name-image-link",
+      "reason": "Le nom de teinte est attesté. Des pigments des études de cette famille sont déjà disponibles, mais les numéros de swatches des archives ne prouvent pas leur correspondance à ce nom. La vidéo publique repérée ne fournit pas de flux récupérable (HTTP 403) ; aucune sélection lisible nommant cette teinte n’a été mesurée.",
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/t/patch-2-0-part-ii/13552",
+        "https://www.youtube.com/watch?v=VwwtSLpZJUA"
+      ],
+      "officialColorCertification": false,
+      "blocker": "named-shader-image-unavailable",
+      "availableArchiveStudies": [
+        "skin_default_swatch01",
+        "skin_default_swatch02",
+        "skin_default_swatch03",
+        "skin_default_swatch04",
+        "skin_default_swatch05",
+        "skin_default_swatch06",
+        "skin_default_swatch07",
+        "skin_default_swatch08",
+        "skin_default_swatch09",
+        "skin_default_swatch10",
+        "skin_default_swatch11",
+        "skin_default_steam_exclusive"
+      ],
+      "nextEvidenceNeeded": "Capture lisible montrant cette famille et cette teinte sélectionnées, avec une surface de peau visible."
+    },
+    {
+      "referenceId": "phg-skin-default-brush",
+      "status": "unresolved-name-image-link",
+      "reason": "Le nom de teinte est attesté. Des pigments des études de cette famille sont déjà disponibles, mais les numéros de swatches des archives ne prouvent pas leur correspondance à ce nom. La vidéo publique repérée ne fournit pas de flux récupérable (HTTP 403) ; aucune sélection lisible nommant cette teinte n’a été mesurée.",
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/t/patch-2-0-part-ii/13552",
+        "https://www.youtube.com/watch?v=VwwtSLpZJUA"
+      ],
+      "officialColorCertification": false,
+      "blocker": "named-shader-image-unavailable",
+      "availableArchiveStudies": [
+        "skin_default_swatch01",
+        "skin_default_swatch02",
+        "skin_default_swatch03",
+        "skin_default_swatch04",
+        "skin_default_swatch05",
+        "skin_default_swatch06",
+        "skin_default_swatch07",
+        "skin_default_swatch08",
+        "skin_default_swatch09",
+        "skin_default_swatch10",
+        "skin_default_swatch11",
+        "skin_default_steam_exclusive"
+      ],
+      "nextEvidenceNeeded": "Capture lisible montrant cette famille et cette teinte sélectionnées, avec une surface de peau visible."
+    },
+    {
+      "referenceId": "phg-skin-default-ivy",
+      "status": "unresolved-name-image-link",
+      "reason": "Le nom de teinte est attesté. Des pigments des études de cette famille sont déjà disponibles, mais les numéros de swatches des archives ne prouvent pas leur correspondance à ce nom. La vidéo publique repérée ne fournit pas de flux récupérable (HTTP 403) ; aucune sélection lisible nommant cette teinte n’a été mesurée. Le message Melon Predators parle d’une ancienne apparence puis d’une modification vers Ivy ; il ne valide pas à lui seul la teinte de l’image présentée.",
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/t/patch-2-0-part-ii/13552",
+        "https://www.youtube.com/watch?v=VwwtSLpZJUA",
+        "https://forum.predator.illfonic.com/t/melon-predators/19888/7"
+      ],
+      "officialColorCertification": false,
+      "blocker": "named-shader-image-unavailable",
+      "availableArchiveStudies": [
+        "skin_default_swatch01",
+        "skin_default_swatch02",
+        "skin_default_swatch03",
+        "skin_default_swatch04",
+        "skin_default_swatch05",
+        "skin_default_swatch06",
+        "skin_default_swatch07",
+        "skin_default_swatch08",
+        "skin_default_swatch09",
+        "skin_default_swatch10",
+        "skin_default_swatch11",
+        "skin_default_steam_exclusive"
+      ],
+      "nextEvidenceNeeded": "Capture lisible montrant cette famille et cette teinte sélectionnées, avec une surface de peau visible."
+    },
+    {
+      "referenceId": "phg-skin-default-cell",
+      "status": "unresolved-name-image-link",
+      "reason": "Le nom de teinte est attesté. Des pigments des études de cette famille sont déjà disponibles, mais les numéros de swatches des archives ne prouvent pas leur correspondance à ce nom. La vidéo publique repérée ne fournit pas de flux récupérable (HTTP 403) ; aucune sélection lisible nommant cette teinte n’a été mesurée.",
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/t/patch-2-0-part-ii/13552",
+        "https://www.youtube.com/watch?v=VwwtSLpZJUA"
+      ],
+      "officialColorCertification": false,
+      "blocker": "named-shader-image-unavailable",
+      "availableArchiveStudies": [
+        "skin_default_swatch01",
+        "skin_default_swatch02",
+        "skin_default_swatch03",
+        "skin_default_swatch04",
+        "skin_default_swatch05",
+        "skin_default_swatch06",
+        "skin_default_swatch07",
+        "skin_default_swatch08",
+        "skin_default_swatch09",
+        "skin_default_swatch10",
+        "skin_default_swatch11",
+        "skin_default_steam_exclusive"
+      ],
+      "nextEvidenceNeeded": "Capture lisible montrant cette famille et cette teinte sélectionnées, avec une surface de peau visible."
+    },
+    {
+      "referenceId": "phg-skin-default-grave",
+      "status": "unresolved-name-image-link",
+      "reason": "Le nom de teinte est attesté. Des pigments des études de cette famille sont déjà disponibles, mais les numéros de swatches des archives ne prouvent pas leur correspondance à ce nom. La vidéo publique repérée ne fournit pas de flux récupérable (HTTP 403) ; aucune sélection lisible nommant cette teinte n’a été mesurée.",
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/t/patch-2-0-part-ii/13552",
+        "https://www.youtube.com/watch?v=VwwtSLpZJUA"
+      ],
+      "officialColorCertification": false,
+      "blocker": "named-shader-image-unavailable",
+      "availableArchiveStudies": [
+        "skin_default_swatch01",
+        "skin_default_swatch02",
+        "skin_default_swatch03",
+        "skin_default_swatch04",
+        "skin_default_swatch05",
+        "skin_default_swatch06",
+        "skin_default_swatch07",
+        "skin_default_swatch08",
+        "skin_default_swatch09",
+        "skin_default_swatch10",
+        "skin_default_swatch11",
+        "skin_default_steam_exclusive"
+      ],
+      "nextEvidenceNeeded": "Capture lisible montrant cette famille et cette teinte sélectionnées, avec une surface de peau visible."
+    },
+    {
+      "referenceId": "phg-skin-gator-aquatic",
+      "status": "unresolved-name-image-link",
+      "reason": "Une recette publiée pour « Aqua Lizard » nomme Gator/Aquatic, Scout féminin et Phoenix/Marine, mais l’image liée au post n’a pas pu être récupérée et inspectée (accès public HTTP 403). La recette seule ne justifie aucun prélèvement. Les études Gator anonymes restent disponibles séparément.",
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/t/patch-2-0-part-ii/13552",
+        "https://www.youtube.com/watch?v=VwwtSLpZJUA",
+        "https://www.reddit.com/r/HuntingGrounds/comments/g9mpb5"
+      ],
+      "officialColorCertification": false,
+      "blocker": "named-shader-image-unavailable",
+      "availableArchiveStudies": [
+        "skin_gator_swatch01",
+        "skin_gator_swatch02",
+        "skin_gator_swatch03",
+        "skin_gator_swatch04",
+        "skin_gator_swatch05",
+        "skin_gator_swatch06",
+        "skin_gator_swatch07",
+        "skin_gator_swatch08"
+      ],
+      "nextEvidenceNeeded": "Capture lisible montrant cette famille et cette teinte sélectionnées, avec une surface de peau visible."
+    },
+    {
+      "referenceId": "phg-skin-gator-parched",
+      "status": "unresolved-name-image-link",
+      "reason": "Le nom de teinte est attesté. Des pigments des études de cette famille sont déjà disponibles, mais les numéros de swatches des archives ne prouvent pas leur correspondance à ce nom. La vidéo publique repérée ne fournit pas de flux récupérable (HTTP 403) ; aucune sélection lisible nommant cette teinte n’a été mesurée.",
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/t/patch-2-0-part-ii/13552",
+        "https://www.youtube.com/watch?v=VwwtSLpZJUA"
+      ],
+      "officialColorCertification": false,
+      "blocker": "named-shader-image-unavailable",
+      "availableArchiveStudies": [
+        "skin_gator_swatch01",
+        "skin_gator_swatch02",
+        "skin_gator_swatch03",
+        "skin_gator_swatch04",
+        "skin_gator_swatch05",
+        "skin_gator_swatch06",
+        "skin_gator_swatch07",
+        "skin_gator_swatch08"
+      ],
+      "nextEvidenceNeeded": "Capture lisible montrant cette famille et cette teinte sélectionnées, avec une surface de peau visible."
+    },
+    {
+      "referenceId": "phg-skin-gator-moss",
+      "status": "unresolved-name-image-link",
+      "reason": "Le nom de teinte est attesté. Des pigments des études de cette famille sont déjà disponibles, mais les numéros de swatches des archives ne prouvent pas leur correspondance à ce nom. La vidéo publique repérée ne fournit pas de flux récupérable (HTTP 403) ; aucune sélection lisible nommant cette teinte n’a été mesurée.",
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/t/patch-2-0-part-ii/13552",
+        "https://www.youtube.com/watch?v=VwwtSLpZJUA"
+      ],
+      "officialColorCertification": false,
+      "blocker": "named-shader-image-unavailable",
+      "availableArchiveStudies": [
+        "skin_gator_swatch01",
+        "skin_gator_swatch02",
+        "skin_gator_swatch03",
+        "skin_gator_swatch04",
+        "skin_gator_swatch05",
+        "skin_gator_swatch06",
+        "skin_gator_swatch07",
+        "skin_gator_swatch08"
+      ],
+      "nextEvidenceNeeded": "Capture lisible montrant cette famille et cette teinte sélectionnées, avec une surface de peau visible."
+    },
+    {
+      "referenceId": "phg-skin-gator-smash",
+      "status": "sampled-reference-art",
+      "scope": "Surfaces nommées visibles dans la capture, éclairage inclus.",
+      "coveredChannels": [
+        "skin"
+      ],
+      "paletteIds": [
+        "phg-continuation-gator-smash-capture"
+      ],
+      "reason": "La recette publiée par l’auteur nomme cette sélection et rattache explicitement les deux captures à son build ; les zones mesurées sont conservées sous forme de polygones. La lumière rendue et la compression restent présentes, sans certification de l’albédo du jeu.",
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/t/halloween-predator-build-pt-2/15357",
+        "https://forum.predator.illfonic.com/uploads/default/original/2X/5/5b8f8fed2f1776f6a5ff19d680eac5e41af9e208.jpeg"
+      ],
+      "sourceKind": "community-named-game-capture",
+      "sourceEdition": "Predator: Hunting Grounds · captures de menu et de partie publiées par TheSenate, octobre 2020",
+      "officialColorCertification": false
+    },
+    {
+      "referenceId": "phg-skin-gator-tension",
+      "status": "unresolved-name-image-link",
+      "reason": "Le nom de teinte est attesté. Des pigments des études de cette famille sont déjà disponibles, mais les numéros de swatches des archives ne prouvent pas leur correspondance à ce nom. La vidéo publique repérée ne fournit pas de flux récupérable (HTTP 403) ; aucune sélection lisible nommant cette teinte n’a été mesurée.",
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/t/patch-2-0-part-ii/13552",
+        "https://www.youtube.com/watch?v=VwwtSLpZJUA"
+      ],
+      "officialColorCertification": false,
+      "blocker": "named-shader-image-unavailable",
+      "availableArchiveStudies": [
+        "skin_gator_swatch01",
+        "skin_gator_swatch02",
+        "skin_gator_swatch03",
+        "skin_gator_swatch04",
+        "skin_gator_swatch05",
+        "skin_gator_swatch06",
+        "skin_gator_swatch07",
+        "skin_gator_swatch08"
+      ],
+      "nextEvidenceNeeded": "Capture lisible montrant cette famille et cette teinte sélectionnées, avec une surface de peau visible."
+    },
+    {
+      "referenceId": "phg-skin-mottle-marsh",
+      "status": "unresolved-name-image-link",
+      "reason": "Le nom de teinte est attesté. Des pigments des études de cette famille sont déjà disponibles, mais les numéros de swatches des archives ne prouvent pas leur correspondance à ce nom. La vidéo publique repérée ne fournit pas de flux récupérable (HTTP 403) ; aucune sélection lisible nommant cette teinte n’a été mesurée.",
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/t/patch-2-0-part-ii/13552",
+        "https://www.youtube.com/watch?v=VwwtSLpZJUA"
+      ],
+      "officialColorCertification": false,
+      "blocker": "named-shader-image-unavailable",
+      "availableArchiveStudies": [
+        "skin_mottle_swatch01",
+        "skin_mottle_swatch02",
+        "skin_mottle_swatch03",
+        "skin_mottle_swatch04",
+        "skin_mottle_swatch05",
+        "skin_mottle_swatch06",
+        "skin_mottle_swatch07",
+        "skin_mottle_swatch08"
+      ],
+      "nextEvidenceNeeded": "Capture lisible montrant cette famille et cette teinte sélectionnées, avec une surface de peau visible."
+    },
+    {
+      "referenceId": "phg-skin-mottle-chestnut",
+      "status": "unresolved-name-image-link",
+      "reason": "Le nom de teinte est attesté. Des pigments des études de cette famille sont déjà disponibles, mais les numéros de swatches des archives ne prouvent pas leur correspondance à ce nom. La vidéo publique repérée ne fournit pas de flux récupérable (HTTP 403) ; aucune sélection lisible nommant cette teinte n’a été mesurée.",
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/t/patch-2-0-part-ii/13552",
+        "https://www.youtube.com/watch?v=VwwtSLpZJUA"
+      ],
+      "officialColorCertification": false,
+      "blocker": "named-shader-image-unavailable",
+      "availableArchiveStudies": [
+        "skin_mottle_swatch01",
+        "skin_mottle_swatch02",
+        "skin_mottle_swatch03",
+        "skin_mottle_swatch04",
+        "skin_mottle_swatch05",
+        "skin_mottle_swatch06",
+        "skin_mottle_swatch07",
+        "skin_mottle_swatch08"
+      ],
+      "nextEvidenceNeeded": "Capture lisible montrant cette famille et cette teinte sélectionnées, avec une surface de peau visible."
+    },
+    {
+      "referenceId": "phg-skin-mottle-twilight",
+      "status": "unresolved-name-image-link",
+      "reason": "Le nom de teinte est attesté. Des pigments des études de cette famille sont déjà disponibles, mais les numéros de swatches des archives ne prouvent pas leur correspondance à ce nom. La vidéo publique repérée ne fournit pas de flux récupérable (HTTP 403) ; aucune sélection lisible nommant cette teinte n’a été mesurée.",
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/t/patch-2-0-part-ii/13552",
+        "https://www.youtube.com/watch?v=VwwtSLpZJUA"
+      ],
+      "officialColorCertification": false,
+      "blocker": "named-shader-image-unavailable",
+      "availableArchiveStudies": [
+        "skin_mottle_swatch01",
+        "skin_mottle_swatch02",
+        "skin_mottle_swatch03",
+        "skin_mottle_swatch04",
+        "skin_mottle_swatch05",
+        "skin_mottle_swatch06",
+        "skin_mottle_swatch07",
+        "skin_mottle_swatch08"
+      ],
+      "nextEvidenceNeeded": "Capture lisible montrant cette famille et cette teinte sélectionnées, avec une surface de peau visible."
+    },
+    {
+      "referenceId": "phg-skin-mottle-buried",
+      "status": "unresolved-name-image-link",
+      "reason": "Le nom de teinte est attesté. Des pigments des études de cette famille sont déjà disponibles, mais les numéros de swatches des archives ne prouvent pas leur correspondance à ce nom. La vidéo publique repérée ne fournit pas de flux récupérable (HTTP 403) ; aucune sélection lisible nommant cette teinte n’a été mesurée. La recette Darth Vader décrit une construction envisagée et n’apporte pas de nouvelle capture correspondant à Buried.",
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/t/patch-2-0-part-ii/13552",
+        "https://www.youtube.com/watch?v=VwwtSLpZJUA",
+        "https://forum.predator.illfonic.com/t/just-noticed-this-darth-vader-easter-egg/20958"
+      ],
+      "officialColorCertification": false,
+      "blocker": "named-shader-image-unavailable",
+      "availableArchiveStudies": [
+        "skin_mottle_swatch01",
+        "skin_mottle_swatch02",
+        "skin_mottle_swatch03",
+        "skin_mottle_swatch04",
+        "skin_mottle_swatch05",
+        "skin_mottle_swatch06",
+        "skin_mottle_swatch07",
+        "skin_mottle_swatch08"
+      ],
+      "nextEvidenceNeeded": "Capture lisible montrant cette famille et cette teinte sélectionnées, avec une surface de peau visible."
+    },
+    {
+      "referenceId": "phg-skin-raptor-sand",
+      "status": "unresolved-name-image-link",
+      "reason": "Le nom de teinte est attesté. Des pigments des études de cette famille sont déjà disponibles, mais les numéros de swatches des archives ne prouvent pas leur correspondance à ce nom. La vidéo publique repérée ne fournit pas de flux récupérable (HTTP 403) ; aucune sélection lisible nommant cette teinte n’a été mesurée.",
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/t/patch-2-0-part-ii/13552",
+        "https://www.youtube.com/watch?v=VwwtSLpZJUA"
+      ],
+      "officialColorCertification": false,
+      "blocker": "named-shader-image-unavailable",
+      "availableArchiveStudies": [
+        "skin_raptor_fierce",
+        "skin_raptor_nuke",
+        "skin_raptor_swatch01",
+        "skin_raptor_swatch02",
+        "skin_raptor_swatch04",
+        "skin_raptor_swatch05",
+        "skin_raptor_swatch07",
+        "skin_raptor_swatch08"
+      ],
+      "nextEvidenceNeeded": "Capture lisible montrant cette famille et cette teinte sélectionnées, avec une surface de peau visible."
+    },
+    {
+      "referenceId": "phg-skin-raptor-algae",
+      "status": "unresolved-name-image-link",
+      "reason": "Le nom de teinte est attesté. Des pigments des études de cette famille sont déjà disponibles, mais les numéros de swatches des archives ne prouvent pas leur correspondance à ce nom. La vidéo publique repérée ne fournit pas de flux récupérable (HTTP 403) ; aucune sélection lisible nommant cette teinte n’a été mesurée.",
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/t/patch-2-0-part-ii/13552",
+        "https://www.youtube.com/watch?v=VwwtSLpZJUA"
+      ],
+      "officialColorCertification": false,
+      "blocker": "named-shader-image-unavailable",
+      "availableArchiveStudies": [
+        "skin_raptor_fierce",
+        "skin_raptor_nuke",
+        "skin_raptor_swatch01",
+        "skin_raptor_swatch02",
+        "skin_raptor_swatch04",
+        "skin_raptor_swatch05",
+        "skin_raptor_swatch07",
+        "skin_raptor_swatch08"
+      ],
+      "nextEvidenceNeeded": "Capture lisible montrant cette famille et cette teinte sélectionnées, avec une surface de peau visible."
+    },
+    {
+      "referenceId": "phg-skin-shatter-fracture",
+      "status": "unresolved-name-image-link",
+      "reason": "Le nom de teinte est attesté. Des pigments des études de cette famille sont déjà disponibles, mais les numéros de swatches des archives ne prouvent pas leur correspondance à ce nom. La vidéo publique repérée ne fournit pas de flux récupérable (HTTP 403) ; aucune sélection lisible nommant cette teinte n’a été mesurée.",
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/t/patch-2-0-part-ii/13552",
+        "https://www.youtube.com/watch?v=VwwtSLpZJUA"
+      ],
+      "officialColorCertification": false,
+      "blocker": "named-shader-image-unavailable",
+      "availableArchiveStudies": [
+        "skin_shatter_swatch01",
+        "skin_shatter_swatch02",
+        "skin_shatter_swatch03",
+        "skin_shatter_swatch04",
+        "skin_shatter_swatch05",
+        "skin_shatter_swatch06",
+        "skin_shatter_swatch07",
+        "skin_shatter_swatch08",
+        "skin_shatter_tsunami"
+      ],
+      "nextEvidenceNeeded": "Capture lisible montrant cette famille et cette teinte sélectionnées, avec une surface de peau visible."
+    },
+    {
+      "referenceId": "phg-skin-shatter-lush",
+      "status": "unresolved-name-image-link",
+      "reason": "Le nom de teinte est attesté. Des pigments des études de cette famille sont déjà disponibles, mais les numéros de swatches des archives ne prouvent pas leur correspondance à ce nom. La vidéo publique repérée ne fournit pas de flux récupérable (HTTP 403) ; aucune sélection lisible nommant cette teinte n’a été mesurée.",
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/t/patch-2-0-part-ii/13552",
+        "https://www.youtube.com/watch?v=VwwtSLpZJUA"
+      ],
+      "officialColorCertification": false,
+      "blocker": "named-shader-image-unavailable",
+      "availableArchiveStudies": [
+        "skin_shatter_swatch01",
+        "skin_shatter_swatch02",
+        "skin_shatter_swatch03",
+        "skin_shatter_swatch04",
+        "skin_shatter_swatch05",
+        "skin_shatter_swatch06",
+        "skin_shatter_swatch07",
+        "skin_shatter_swatch08",
+        "skin_shatter_tsunami"
+      ],
+      "nextEvidenceNeeded": "Capture lisible montrant cette famille et cette teinte sélectionnées, avec une surface de peau visible."
+    },
+    {
+      "referenceId": "phg-skin-shatter-cinnamon",
+      "status": "unresolved-name-image-link",
+      "reason": "Le nom de teinte est attesté. Des pigments des études de cette famille sont déjà disponibles, mais les numéros de swatches des archives ne prouvent pas leur correspondance à ce nom. La vidéo publique repérée ne fournit pas de flux récupérable (HTTP 403) ; aucune sélection lisible nommant cette teinte n’a été mesurée.",
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/t/patch-2-0-part-ii/13552",
+        "https://www.youtube.com/watch?v=VwwtSLpZJUA"
+      ],
+      "officialColorCertification": false,
+      "blocker": "named-shader-image-unavailable",
+      "availableArchiveStudies": [
+        "skin_shatter_swatch01",
+        "skin_shatter_swatch02",
+        "skin_shatter_swatch03",
+        "skin_shatter_swatch04",
+        "skin_shatter_swatch05",
+        "skin_shatter_swatch06",
+        "skin_shatter_swatch07",
+        "skin_shatter_swatch08",
+        "skin_shatter_tsunami"
+      ],
+      "nextEvidenceNeeded": "Capture lisible montrant cette famille et cette teinte sélectionnées, avec une surface de peau visible."
+    },
+    {
+      "referenceId": "phg-skin-shatter-menace",
+      "status": "unresolved-name-image-link",
+      "reason": "Le nom de teinte est attesté. Des pigments des études de cette famille sont déjà disponibles, mais les numéros de swatches des archives ne prouvent pas leur correspondance à ce nom. La vidéo publique repérée ne fournit pas de flux récupérable (HTTP 403) ; aucune sélection lisible nommant cette teinte n’a été mesurée.",
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/t/patch-2-0-part-ii/13552",
+        "https://www.youtube.com/watch?v=VwwtSLpZJUA"
+      ],
+      "officialColorCertification": false,
+      "blocker": "named-shader-image-unavailable",
+      "availableArchiveStudies": [
+        "skin_shatter_swatch01",
+        "skin_shatter_swatch02",
+        "skin_shatter_swatch03",
+        "skin_shatter_swatch04",
+        "skin_shatter_swatch05",
+        "skin_shatter_swatch06",
+        "skin_shatter_swatch07",
+        "skin_shatter_swatch08",
+        "skin_shatter_tsunami"
+      ],
+      "nextEvidenceNeeded": "Capture lisible montrant cette famille et cette teinte sélectionnées, avec une surface de peau visible."
+    },
+    {
+      "referenceId": "phg-skin-mottle-ash",
+      "status": "unresolved-name-image-link",
+      "reason": "Le nom de teinte est attesté. Des pigments des études de cette famille sont déjà disponibles, mais les numéros de swatches des archives ne prouvent pas leur correspondance à ce nom. La vidéo publique repérée ne fournit pas de flux récupérable (HTTP 403) ; aucune sélection lisible nommant cette teinte n’a été mesurée.",
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/t/patch-notes-2-05/14947",
+        "https://www.youtube.com/watch?v=VwwtSLpZJUA"
+      ],
+      "officialColorCertification": false,
+      "blocker": "named-shader-image-unavailable",
+      "availableArchiveStudies": [
+        "skin_mottle_swatch01",
+        "skin_mottle_swatch02",
+        "skin_mottle_swatch03",
+        "skin_mottle_swatch04",
+        "skin_mottle_swatch05",
+        "skin_mottle_swatch06",
+        "skin_mottle_swatch07",
+        "skin_mottle_swatch08"
+      ],
+      "nextEvidenceNeeded": "Capture lisible montrant cette famille et cette teinte sélectionnées, avec une surface de peau visible."
+    },
+    {
+      "referenceId": "phg-skin-raptor-putrid",
+      "status": "unresolved-name-image-link",
+      "reason": "Le nom de teinte est attesté. Des pigments des études de cette famille sont déjà disponibles, mais les numéros de swatches des archives ne prouvent pas leur correspondance à ce nom. La vidéo publique repérée ne fournit pas de flux récupérable (HTTP 403) ; aucune sélection lisible nommant cette teinte n’a été mesurée.",
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/t/patch-notes-2-05/14947",
+        "https://www.youtube.com/watch?v=VwwtSLpZJUA"
+      ],
+      "officialColorCertification": false,
+      "blocker": "named-shader-image-unavailable",
+      "availableArchiveStudies": [
+        "skin_raptor_fierce",
+        "skin_raptor_nuke",
+        "skin_raptor_swatch01",
+        "skin_raptor_swatch02",
+        "skin_raptor_swatch04",
+        "skin_raptor_swatch05",
+        "skin_raptor_swatch07",
+        "skin_raptor_swatch08"
+      ],
+      "nextEvidenceNeeded": "Capture lisible montrant cette famille et cette teinte sélectionnées, avec une surface de peau visible."
+    },
+    {
+      "referenceId": "phg-skin-shatter-bleak",
+      "status": "unresolved-name-image-link",
+      "reason": "Le nom de teinte est attesté. Des pigments des études de cette famille sont déjà disponibles, mais les numéros de swatches des archives ne prouvent pas leur correspondance à ce nom. La vidéo publique repérée ne fournit pas de flux récupérable (HTTP 403) ; aucune sélection lisible nommant cette teinte n’a été mesurée.",
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/t/patch-notes-2-05/14947",
+        "https://www.youtube.com/watch?v=VwwtSLpZJUA"
+      ],
+      "officialColorCertification": false,
+      "blocker": "named-shader-image-unavailable",
+      "availableArchiveStudies": [
+        "skin_shatter_swatch01",
+        "skin_shatter_swatch02",
+        "skin_shatter_swatch03",
+        "skin_shatter_swatch04",
+        "skin_shatter_swatch05",
+        "skin_shatter_swatch06",
+        "skin_shatter_swatch07",
+        "skin_shatter_swatch08",
+        "skin_shatter_tsunami"
+      ],
+      "nextEvidenceNeeded": "Capture lisible montrant cette famille et cette teinte sélectionnées, avec une surface de peau visible."
+    },
+    {
+      "referenceId": "phg-skin-mottle-grape",
+      "status": "unresolved-name-image-link",
+      "reason": "Le nom de teinte est attesté. Des pigments des études de cette famille sont déjà disponibles, mais les numéros de swatches des archives ne prouvent pas leur correspondance à ce nom. La vidéo publique repérée ne fournit pas de flux récupérable (HTTP 403) ; aucune sélection lisible nommant cette teinte n’a été mesurée.",
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/t/patch-notes-2-08/15883",
+        "https://www.youtube.com/watch?v=VwwtSLpZJUA"
+      ],
+      "officialColorCertification": false,
+      "blocker": "named-shader-image-unavailable",
+      "availableArchiveStudies": [
+        "skin_mottle_swatch01",
+        "skin_mottle_swatch02",
+        "skin_mottle_swatch03",
+        "skin_mottle_swatch04",
+        "skin_mottle_swatch05",
+        "skin_mottle_swatch06",
+        "skin_mottle_swatch07",
+        "skin_mottle_swatch08"
+      ],
+      "nextEvidenceNeeded": "Capture lisible montrant cette famille et cette teinte sélectionnées, avec une surface de peau visible."
+    },
+    {
+      "referenceId": "phg-mask-vanadium",
+      "status": "unresolved-name-image-link",
+      "reason": "Le nom est documenté et décrit dans la revue communautaire, sans couleur numérique certifiée. La vidéo des masques est identifiée, mais son flux renvoie HTTP 403 et ses storyboards publics de 160×90 pixels par vignette ne permettent pas de lire les noms des teintes. Aucun lien n’est établi par position d’une case. Les pigments de matériaux déjà disponibles ne sont pas rebaptisés.",
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/t/patch-2-0-part-ii/13552",
+        "https://forum.predator.illfonic.com/t/the-shader-kings-mask-shader-review/20757",
+        "https://www.youtube.com/watch?v=9NRNOn9vC2I"
+      ],
+      "officialColorCertification": false,
+      "blocker": "named-mask-shader-image-unavailable",
+      "nextEvidenceNeeded": "Capture lisible du masque, du nom de la teinte sélectionnée et de sa surface sans peinture qui la recouvre."
+    },
+    {
+      "referenceId": "phg-mask-crimson",
+      "status": "unresolved-name-image-link",
+      "reason": "Le nom est documenté et décrit dans la revue communautaire, sans couleur numérique certifiée. La vidéo des masques est identifiée, mais son flux renvoie HTTP 403 et ses storyboards publics de 160×90 pixels par vignette ne permettent pas de lire les noms des teintes. Aucun lien n’est établi par position d’une case. Les pigments de matériaux déjà disponibles ne sont pas rebaptisés.",
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/t/patch-2-0-part-ii/13552",
+        "https://forum.predator.illfonic.com/t/the-shader-kings-mask-shader-review/20757",
+        "https://www.youtube.com/watch?v=9NRNOn9vC2I"
+      ],
+      "officialColorCertification": false,
+      "blocker": "named-mask-shader-image-unavailable",
+      "nextEvidenceNeeded": "Capture lisible du masque, du nom de la teinte sélectionnée et de sa surface sans peinture qui la recouvre."
+    },
+    {
+      "referenceId": "phg-mask-olive",
+      "status": "unresolved-name-image-link",
+      "reason": "Le nom est documenté et décrit dans la revue communautaire, sans couleur numérique certifiée. La vidéo des masques est identifiée, mais son flux renvoie HTTP 403 et ses storyboards publics de 160×90 pixels par vignette ne permettent pas de lire les noms des teintes. Aucun lien n’est établi par position d’une case. Les pigments de matériaux déjà disponibles ne sont pas rebaptisés. La combinaison proposée dans Feral Predator est au conditionnel et n’est pas reliée aux images du premier post.",
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/t/patch-2-0-part-ii/13552",
+        "https://forum.predator.illfonic.com/t/the-shader-kings-mask-shader-review/20757",
+        "https://www.youtube.com/watch?v=9NRNOn9vC2I",
+        "https://forum.predator.illfonic.com/t/feral-predator-in-phg/28617/7"
+      ],
+      "officialColorCertification": false,
+      "blocker": "named-mask-shader-image-unavailable",
+      "nextEvidenceNeeded": "Capture lisible du masque, du nom de la teinte sélectionnée et de sa surface sans peinture qui la recouvre."
+    },
+    {
+      "referenceId": "phg-mask-sage",
+      "status": "unresolved-name-image-link",
+      "reason": "Le nom est documenté et décrit dans la revue communautaire, sans couleur numérique certifiée. La vidéo des masques est identifiée, mais son flux renvoie HTTP 403 et ses storyboards publics de 160×90 pixels par vignette ne permettent pas de lire les noms des teintes. Aucun lien n’est établi par position d’une case. Les pigments de matériaux déjà disponibles ne sont pas rebaptisés.",
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/t/patch-2-0-part-ii/13552",
+        "https://forum.predator.illfonic.com/t/the-shader-kings-mask-shader-review/20757",
+        "https://www.youtube.com/watch?v=9NRNOn9vC2I"
+      ],
+      "officialColorCertification": false,
+      "blocker": "named-mask-shader-image-unavailable",
+      "nextEvidenceNeeded": "Capture lisible du masque, du nom de la teinte sélectionnée et de sa surface sans peinture qui la recouvre."
+    },
+    {
+      "referenceId": "phg-mask-systemic",
+      "status": "sampled-reference-art",
+      "scope": "Surfaces nommées visibles dans la capture, éclairage inclus.",
+      "coveredChannels": [
+        "biomask"
+      ],
+      "paletteIds": [
+        "phg-continuation-elder-systemic-capture"
+      ],
+      "reason": "Le post 103 de Lar-nix-va nomme explicitement le masque Systemic de son Elder et publie cette image ; l’image porte la même légende. Zones du masque inspectées et mesurées.",
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/t/show-off-your-predators/8964/103",
+        "https://forum.predator.illfonic.com/uploads/default/original/2X/5/592843761b3029aac5297cf2693e26463e297330.jpeg"
+      ],
+      "sourceKind": "community-named-game-capture",
+      "sourceEdition": "Capture PHG du menu · Elder / Systemic, juin 2020",
+      "officialColorCertification": false
+    },
+    {
+      "referenceId": "phg-mask-apostle",
+      "status": "unresolved-name-image-link",
+      "reason": "Le nom est documenté et décrit dans la revue communautaire, sans couleur numérique certifiée. La vidéo des masques est identifiée, mais son flux renvoie HTTP 403 et ses storyboards publics de 160×90 pixels par vignette ne permettent pas de lire les noms des teintes. Aucun lien n’est établi par position d’une case. Les pigments de matériaux déjà disponibles ne sont pas rebaptisés.",
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/t/patch-2-0-part-ii/13552",
+        "https://forum.predator.illfonic.com/t/the-shader-kings-mask-shader-review/20757",
+        "https://www.youtube.com/watch?v=9NRNOn9vC2I"
+      ],
+      "officialColorCertification": false,
+      "blocker": "named-mask-shader-image-unavailable",
+      "nextEvidenceNeeded": "Capture lisible du masque, du nom de la teinte sélectionnée et de sa surface sans peinture qui la recouvre."
+    },
+    {
+      "referenceId": "phg-mask-marine",
+      "status": "unresolved-name-image-link",
+      "reason": "Le nom est documenté et décrit dans la revue communautaire, sans couleur numérique certifiée. La vidéo des masques est identifiée, mais son flux renvoie HTTP 403 et ses storyboards publics de 160×90 pixels par vignette ne permettent pas de lire les noms des teintes. Aucun lien n’est établi par position d’une case. Les pigments de matériaux déjà disponibles ne sont pas rebaptisés. La recette Aqua Lizard cite Phoenix/Marine, mais l’image publique demeure inaccessible pour prélèvement.",
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/t/patch-2-0-part-ii/13552",
+        "https://forum.predator.illfonic.com/t/the-shader-kings-mask-shader-review/20757",
+        "https://www.youtube.com/watch?v=9NRNOn9vC2I",
+        "https://www.reddit.com/r/HuntingGrounds/comments/g9mpb5"
+      ],
+      "officialColorCertification": false,
+      "blocker": "named-mask-shader-image-unavailable",
+      "nextEvidenceNeeded": "Capture lisible du masque, du nom de la teinte sélectionnée et de sa surface sans peinture qui la recouvre."
+    },
+    {
+      "referenceId": "phg-mask-obsidian",
+      "status": "unresolved-name-image-link",
+      "reason": "Le nom est documenté et décrit dans la revue communautaire, sans couleur numérique certifiée. La vidéo des masques est identifiée, mais son flux renvoie HTTP 403 et ses storyboards publics de 160×90 pixels par vignette ne permettent pas de lire les noms des teintes. Aucun lien n’est établi par position d’une case. Les pigments de matériaux déjà disponibles ne sont pas rebaptisés.",
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/t/patch-2-0-part-ii/13552",
+        "https://forum.predator.illfonic.com/t/the-shader-kings-mask-shader-review/20757",
+        "https://www.youtube.com/watch?v=9NRNOn9vC2I"
+      ],
+      "officialColorCertification": false,
+      "blocker": "named-mask-shader-image-unavailable",
+      "nextEvidenceNeeded": "Capture lisible du masque, du nom de la teinte sélectionnée et de sa surface sans peinture qui la recouvre."
+    },
+    {
+      "referenceId": "phg-mask-platinum",
+      "status": "unresolved-name-image-link",
+      "reason": "Le nom est documenté et décrit dans la revue communautaire, sans couleur numérique certifiée. La vidéo des masques est identifiée, mais son flux renvoie HTTP 403 et ses storyboards publics de 160×90 pixels par vignette ne permettent pas de lire les noms des teintes. Aucun lien n’est établi par position d’une case. Les pigments de matériaux déjà disponibles ne sont pas rebaptisés. La recette Darth Vader est une construction envisagée, sans nouvelle image nommée Platinum.",
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/t/patch-2-0-part-ii/13552",
+        "https://forum.predator.illfonic.com/t/the-shader-kings-mask-shader-review/20757",
+        "https://www.youtube.com/watch?v=9NRNOn9vC2I",
+        "https://forum.predator.illfonic.com/t/just-noticed-this-darth-vader-easter-egg/20958"
+      ],
+      "officialColorCertification": false,
+      "blocker": "named-mask-shader-image-unavailable",
+      "nextEvidenceNeeded": "Capture lisible du masque, du nom de la teinte sélectionnée et de sa surface sans peinture qui la recouvre."
+    },
+    {
+      "referenceId": "phg-mask-golden",
+      "status": "sampled-reference-art",
+      "scope": "Surfaces nommées visibles dans la capture, éclairage inclus.",
+      "coveredChannels": [
+        "biomask"
+      ],
+      "paletteIds": [
+        "phg-continuation-elder-golden-capture"
+      ],
+      "reason": "La recette publiée par l’auteur nomme cette sélection et rattache explicitement les deux captures à son build ; les zones mesurées sont conservées sous forme de polygones. La lumière rendue et la compression restent présentes, sans certification de l’albédo du jeu.",
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/t/halloween-predator-build-pt-2/15357",
+        "https://forum.predator.illfonic.com/uploads/default/original/2X/5/5b8f8fed2f1776f6a5ff19d680eac5e41af9e208.jpeg",
+        "https://forum.predator.illfonic.com/uploads/default/original/2X/b/b9e3522e2b3d3ce41919a154dc737c6591c5d55d.jpeg"
+      ],
+      "sourceKind": "community-named-game-capture",
+      "sourceEdition": "Predator: Hunting Grounds · captures de menu et de partie publiées par TheSenate, octobre 2020",
+      "officialColorCertification": false
+    },
+    {
+      "referenceId": "phg-mask-bronze",
+      "status": "unresolved-name-image-link",
+      "reason": "Le nom est documenté et décrit dans la revue communautaire, sans couleur numérique certifiée. La vidéo des masques est identifiée, mais son flux renvoie HTTP 403 et ses storyboards publics de 160×90 pixels par vignette ne permettent pas de lire les noms des teintes. Aucun lien n’est établi par position d’une case. Les pigments de matériaux déjà disponibles ne sont pas rebaptisés.",
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/t/patch-2-0-part-ii/13552",
+        "https://forum.predator.illfonic.com/t/the-shader-kings-mask-shader-review/20757",
+        "https://www.youtube.com/watch?v=9NRNOn9vC2I"
+      ],
+      "officialColorCertification": false,
+      "blocker": "named-mask-shader-image-unavailable",
+      "nextEvidenceNeeded": "Capture lisible du masque, du nom de la teinte sélectionnée et de sa surface sans peinture qui la recouvre."
+    },
+    {
+      "referenceId": "phg-mask-alpha-talus",
+      "status": "unresolved-name-image-link",
+      "reason": "Le nom est documenté et décrit dans la revue communautaire, sans couleur numérique certifiée. La vidéo des masques est identifiée, mais son flux renvoie HTTP 403 et ses storyboards publics de 160×90 pixels par vignette ne permettent pas de lire les noms des teintes. Aucun lien n’est établi par position d’une case. Les pigments de matériaux déjà disponibles ne sont pas rebaptisés. La combinaison proposée dans Feral Predator est au conditionnel et n’est pas reliée aux images du premier post.",
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/t/the-shader-kings-mask-shader-review/20757",
+        "https://www.youtube.com/watch?v=9NRNOn9vC2I",
+        "https://forum.predator.illfonic.com/t/feral-predator-in-phg/28617/7"
+      ],
+      "officialColorCertification": false,
+      "blocker": "named-mask-shader-image-unavailable",
+      "nextEvidenceNeeded": "Capture lisible du masque, du nom de la teinte sélectionnée et de sa surface sans peinture qui la recouvre."
+    },
+    {
+      "referenceId": "phg-mask-alpha-radius",
+      "status": "unresolved-name-image-link",
+      "reason": "Le nom est documenté et décrit dans la revue communautaire, sans couleur numérique certifiée. La vidéo des masques est identifiée, mais son flux renvoie HTTP 403 et ses storyboards publics de 160×90 pixels par vignette ne permettent pas de lire les noms des teintes. Aucun lien n’est établi par position d’une case. Les pigments de matériaux déjà disponibles ne sont pas rebaptisés.",
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/t/the-shader-kings-mask-shader-review/20757",
+        "https://www.youtube.com/watch?v=9NRNOn9vC2I"
+      ],
+      "officialColorCertification": false,
+      "blocker": "named-mask-shader-image-unavailable",
+      "nextEvidenceNeeded": "Capture lisible du masque, du nom de la teinte sélectionnée et de sa surface sans peinture qui la recouvre."
+    },
+    {
+      "referenceId": "phg-mask-alpha-sacrum",
+      "status": "unresolved-name-image-link",
+      "reason": "Le nom est documenté et décrit dans la revue communautaire, sans couleur numérique certifiée. La vidéo des masques est identifiée, mais son flux renvoie HTTP 403 et ses storyboards publics de 160×90 pixels par vignette ne permettent pas de lire les noms des teintes. Aucun lien n’est établi par position d’une case. Les pigments de matériaux déjà disponibles ne sont pas rebaptisés.",
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/t/the-shader-kings-mask-shader-review/20757",
+        "https://www.youtube.com/watch?v=9NRNOn9vC2I"
+      ],
+      "officialColorCertification": false,
+      "blocker": "named-mask-shader-image-unavailable",
+      "nextEvidenceNeeded": "Capture lisible du masque, du nom de la teinte sélectionnée et de sa surface sans peinture qui la recouvre."
+    },
+    {
+      "referenceId": "phg-mask-alpha-mandible",
+      "status": "unresolved-name-image-link",
+      "reason": "Le nom est documenté et décrit dans la revue communautaire, sans couleur numérique certifiée. La vidéo des masques est identifiée, mais son flux renvoie HTTP 403 et ses storyboards publics de 160×90 pixels par vignette ne permettent pas de lire les noms des teintes. Aucun lien n’est établi par position d’une case. Les pigments de matériaux déjà disponibles ne sont pas rebaptisés.",
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/t/the-shader-kings-mask-shader-review/20757",
+        "https://www.youtube.com/watch?v=9NRNOn9vC2I"
+      ],
+      "officialColorCertification": false,
+      "blocker": "named-mask-shader-image-unavailable",
+      "nextEvidenceNeeded": "Capture lisible du masque, du nom de la teinte sélectionnée et de sa surface sans peinture qui la recouvre."
+    },
+    {
+      "referenceId": "phg-mask-alpha-scaphoid",
+      "status": "unresolved-name-image-link",
+      "reason": "Le nom est documenté et décrit dans la revue communautaire, sans couleur numérique certifiée. La vidéo des masques est identifiée, mais son flux renvoie HTTP 403 et ses storyboards publics de 160×90 pixels par vignette ne permettent pas de lire les noms des teintes. Aucun lien n’est établi par position d’une case. Les pigments de matériaux déjà disponibles ne sont pas rebaptisés.",
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/t/the-shader-kings-mask-shader-review/20757",
+        "https://www.youtube.com/watch?v=9NRNOn9vC2I"
+      ],
+      "officialColorCertification": false,
+      "blocker": "named-mask-shader-image-unavailable",
+      "nextEvidenceNeeded": "Capture lisible du masque, du nom de la teinte sélectionnée et de sa surface sans peinture qui la recouvre."
+    },
+    {
+      "referenceId": "phg-mask-alpha-zygomatic",
+      "status": "unresolved-name-image-link",
+      "reason": "Le nom est documenté et décrit dans la revue communautaire, sans couleur numérique certifiée. La vidéo des masques est identifiée, mais son flux renvoie HTTP 403 et ses storyboards publics de 160×90 pixels par vignette ne permettent pas de lire les noms des teintes. Aucun lien n’est établi par position d’une case. Les pigments de matériaux déjà disponibles ne sont pas rebaptisés.",
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/t/the-shader-kings-mask-shader-review/20757",
+        "https://www.youtube.com/watch?v=9NRNOn9vC2I"
+      ],
+      "officialColorCertification": false,
+      "blocker": "named-mask-shader-image-unavailable",
+      "nextEvidenceNeeded": "Capture lisible du masque, du nom de la teinte sélectionnée et de sa surface sans peinture qui la recouvre."
+    },
+    {
+      "referenceId": "phg-mask-alpha-ulnar",
+      "status": "unresolved-name-image-link",
+      "reason": "Le nom est documenté et décrit dans la revue communautaire, sans couleur numérique certifiée. La vidéo des masques est identifiée, mais son flux renvoie HTTP 403 et ses storyboards publics de 160×90 pixels par vignette ne permettent pas de lire les noms des teintes. Aucun lien n’est établi par position d’une case. Les pigments de matériaux déjà disponibles ne sont pas rebaptisés.",
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/t/the-shader-kings-mask-shader-review/20757",
+        "https://www.youtube.com/watch?v=9NRNOn9vC2I"
+      ],
+      "officialColorCertification": false,
+      "blocker": "named-mask-shader-image-unavailable",
+      "nextEvidenceNeeded": "Capture lisible du masque, du nom de la teinte sélectionnée et de sa surface sans peinture qui la recouvre."
+    },
+    {
+      "referenceId": "phg-mask-alpha-trochlea",
+      "status": "unresolved-name-image-link",
+      "reason": "Le nom est documenté et décrit dans la revue communautaire, sans couleur numérique certifiée. La vidéo des masques est identifiée, mais son flux renvoie HTTP 403 et ses storyboards publics de 160×90 pixels par vignette ne permettent pas de lire les noms des teintes. Aucun lien n’est établi par position d’une case. Les pigments de matériaux déjà disponibles ne sont pas rebaptisés.",
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/t/the-shader-kings-mask-shader-review/20757",
+        "https://www.youtube.com/watch?v=9NRNOn9vC2I"
+      ],
+      "officialColorCertification": false,
+      "blocker": "named-mask-shader-image-unavailable",
+      "nextEvidenceNeeded": "Capture lisible du masque, du nom de la teinte sélectionnée et de sa surface sans peinture qui la recouvre."
+    },
+    {
+      "referenceId": "phg-mask-alpha-fissure",
+      "status": "unresolved-name-image-link",
+      "reason": "Le nom est documenté et décrit dans la revue communautaire, sans couleur numérique certifiée. La vidéo des masques est identifiée, mais son flux renvoie HTTP 403 et ses storyboards publics de 160×90 pixels par vignette ne permettent pas de lire les noms des teintes. Aucun lien n’est établi par position d’une case. Les pigments de matériaux déjà disponibles ne sont pas rebaptisés.",
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/t/the-shader-kings-mask-shader-review/20757",
+        "https://www.youtube.com/watch?v=9NRNOn9vC2I"
+      ],
+      "officialColorCertification": false,
+      "blocker": "named-mask-shader-image-unavailable",
+      "nextEvidenceNeeded": "Capture lisible du masque, du nom de la teinte sélectionnée et de sa surface sans peinture qui la recouvre."
+    },
+    {
+      "referenceId": "phg-mask-samurai-imperial",
+      "status": "unresolved-name-image-link",
+      "reason": "Le nom est documenté et décrit dans la revue communautaire, sans couleur numérique certifiée. La vidéo des masques est identifiée, mais son flux renvoie HTTP 403 et ses storyboards publics de 160×90 pixels par vignette ne permettent pas de lire les noms des teintes. Aucun lien n’est établi par position d’une case. Les pigments de matériaux déjà disponibles ne sont pas rebaptisés.",
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/t/the-shader-kings-mask-shader-review/20757",
+        "https://www.youtube.com/watch?v=9NRNOn9vC2I"
+      ],
+      "officialColorCertification": false,
+      "blocker": "named-mask-shader-image-unavailable",
+      "nextEvidenceNeeded": "Capture lisible du masque, du nom de la teinte sélectionnée et de sa surface sans peinture qui la recouvre."
+    },
+    {
+      "referenceId": "phg-mask-samurai-dragon",
+      "status": "unresolved-name-image-link",
+      "reason": "Le nom est documenté et décrit dans la revue communautaire, sans couleur numérique certifiée. La vidéo des masques est identifiée, mais son flux renvoie HTTP 403 et ses storyboards publics de 160×90 pixels par vignette ne permettent pas de lire les noms des teintes. Aucun lien n’est établi par position d’une case. Les pigments de matériaux déjà disponibles ne sont pas rebaptisés.",
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/t/the-shader-kings-mask-shader-review/20757",
+        "https://www.youtube.com/watch?v=9NRNOn9vC2I"
+      ],
+      "officialColorCertification": false,
+      "blocker": "named-mask-shader-image-unavailable",
+      "nextEvidenceNeeded": "Capture lisible du masque, du nom de la teinte sélectionnée et de sa surface sans peinture qui la recouvre."
+    },
+    {
+      "referenceId": "phg-mask-samurai-ghost",
+      "status": "unresolved-name-image-link",
+      "reason": "Le nom est documenté et décrit dans la revue communautaire, sans couleur numérique certifiée. La vidéo des masques est identifiée, mais son flux renvoie HTTP 403 et ses storyboards publics de 160×90 pixels par vignette ne permettent pas de lire les noms des teintes. Aucun lien n’est établi par position d’une case. Les pigments de matériaux déjà disponibles ne sont pas rebaptisés.",
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/t/the-shader-kings-mask-shader-review/20757",
+        "https://www.youtube.com/watch?v=9NRNOn9vC2I"
+      ],
+      "officialColorCertification": false,
+      "blocker": "named-mask-shader-image-unavailable",
+      "nextEvidenceNeeded": "Capture lisible du masque, du nom de la teinte sélectionnée et de sa surface sans peinture qui la recouvre."
+    },
+    {
+      "referenceId": "phg-mask-samurai-shadow",
+      "status": "unresolved-name-image-link",
+      "reason": "Le nom est documenté et décrit dans la revue communautaire, sans couleur numérique certifiée. La vidéo des masques est identifiée, mais son flux renvoie HTTP 403 et ses storyboards publics de 160×90 pixels par vignette ne permettent pas de lire les noms des teintes. Aucun lien n’est établi par position d’une case. Les pigments de matériaux déjà disponibles ne sont pas rebaptisés.",
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/t/the-shader-kings-mask-shader-review/20757",
+        "https://www.youtube.com/watch?v=9NRNOn9vC2I"
+      ],
+      "officialColorCertification": false,
+      "blocker": "named-mask-shader-image-unavailable",
+      "nextEvidenceNeeded": "Capture lisible du masque, du nom de la teinte sélectionnée et de sa surface sans peinture qui la recouvre."
+    },
+    {
+      "referenceId": "phg-mask-samurai-pyre",
+      "status": "unresolved-name-image-link",
+      "reason": "Le nom est documenté et décrit dans la revue communautaire, sans couleur numérique certifiée. La vidéo des masques est identifiée, mais son flux renvoie HTTP 403 et ses storyboards publics de 160×90 pixels par vignette ne permettent pas de lire les noms des teintes. Aucun lien n’est établi par position d’une case. Les pigments de matériaux déjà disponibles ne sont pas rebaptisés.",
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/t/the-shader-kings-mask-shader-review/20757",
+        "https://www.youtube.com/watch?v=9NRNOn9vC2I"
+      ],
+      "officialColorCertification": false,
+      "blocker": "named-mask-shader-image-unavailable",
+      "nextEvidenceNeeded": "Capture lisible du masque, du nom de la teinte sélectionnée et de sa surface sans peinture qui la recouvre."
+    },
+    {
+      "referenceId": "phg-mask-samurai-wraith",
+      "status": "unresolved-name-image-link",
+      "reason": "Le nom est documenté et décrit dans la revue communautaire, sans couleur numérique certifiée. La vidéo des masques est identifiée, mais son flux renvoie HTTP 403 et ses storyboards publics de 160×90 pixels par vignette ne permettent pas de lire les noms des teintes. Aucun lien n’est établi par position d’une case. Les pigments de matériaux déjà disponibles ne sont pas rebaptisés.",
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/t/the-shader-kings-mask-shader-review/20757",
+        "https://www.youtube.com/watch?v=9NRNOn9vC2I"
+      ],
+      "officialColorCertification": false,
+      "blocker": "named-mask-shader-image-unavailable",
+      "nextEvidenceNeeded": "Capture lisible du masque, du nom de la teinte sélectionnée et de sa surface sans peinture qui la recouvre."
+    },
+    {
+      "referenceId": "phg-mask-samurai-azure",
+      "status": "unresolved-name-image-link",
+      "reason": "Le nom est documenté et décrit dans la revue communautaire, sans couleur numérique certifiée. La vidéo des masques est identifiée, mais son flux renvoie HTTP 403 et ses storyboards publics de 160×90 pixels par vignette ne permettent pas de lire les noms des teintes. Aucun lien n’est établi par position d’une case. Les pigments de matériaux déjà disponibles ne sont pas rebaptisés.",
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/t/the-shader-kings-mask-shader-review/20757",
+        "https://www.youtube.com/watch?v=9NRNOn9vC2I"
+      ],
+      "officialColorCertification": false,
+      "blocker": "named-mask-shader-image-unavailable",
+      "nextEvidenceNeeded": "Capture lisible du masque, du nom de la teinte sélectionnée et de sa surface sans peinture qui la recouvre."
+    },
+    {
+      "referenceId": "phg-mask-samurai-honor",
+      "status": "unresolved-name-image-link",
+      "reason": "Le nom est documenté et décrit dans la revue communautaire, sans couleur numérique certifiée. La vidéo des masques est identifiée, mais son flux renvoie HTTP 403 et ses storyboards publics de 160×90 pixels par vignette ne permettent pas de lire les noms des teintes. Aucun lien n’est établi par position d’une case. Les pigments de matériaux déjà disponibles ne sont pas rebaptisés.",
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/t/the-shader-kings-mask-shader-review/20757",
+        "https://www.youtube.com/watch?v=9NRNOn9vC2I"
+      ],
+      "officialColorCertification": false,
+      "blocker": "named-mask-shader-image-unavailable",
+      "nextEvidenceNeeded": "Capture lisible du masque, du nom de la teinte sélectionnée et de sa surface sans peinture qui la recouvre."
+    },
+    {
+      "referenceId": "phg-mask-samurai-royal",
+      "status": "unresolved-name-image-link",
+      "reason": "Le nom est documenté et décrit dans la revue communautaire, sans couleur numérique certifiée. La vidéo des masques est identifiée, mais son flux renvoie HTTP 403 et ses storyboards publics de 160×90 pixels par vignette ne permettent pas de lire les noms des teintes. Aucun lien n’est établi par position d’une case. Les pigments de matériaux déjà disponibles ne sont pas rebaptisés.",
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/t/the-shader-kings-mask-shader-review/20757",
+        "https://www.youtube.com/watch?v=9NRNOn9vC2I"
+      ],
+      "officialColorCertification": false,
+      "blocker": "named-mask-shader-image-unavailable",
+      "nextEvidenceNeeded": "Capture lisible du masque, du nom de la teinte sélectionnée et de sa surface sans peinture qui la recouvre."
+    },
+    {
+      "referenceId": "phg-mask-city-hunter-gray",
+      "status": "unresolved-name-image-link",
+      "reason": "Le nom est documenté et décrit dans la revue communautaire, sans couleur numérique certifiée. La vidéo des masques est identifiée, mais son flux renvoie HTTP 403 et ses storyboards publics de 160×90 pixels par vignette ne permettent pas de lire les noms des teintes. Aucun lien n’est établi par position d’une case. Les pigments de matériaux déjà disponibles ne sont pas rebaptisés.",
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/t/the-shader-kings-mask-shader-review/20757",
+        "https://www.youtube.com/watch?v=9NRNOn9vC2I"
+      ],
+      "officialColorCertification": false,
+      "blocker": "named-mask-shader-image-unavailable",
+      "nextEvidenceNeeded": "Capture lisible du masque, du nom de la teinte sélectionnée et de sa surface sans peinture qui la recouvre."
+    },
+    {
+      "referenceId": "phg-dreads-brown-silver",
+      "status": "mapped-existing-reconstruction",
+      "paletteIds": [
+        "phg-continuation-dreads-brown-silver"
+      ],
+      "sourceAssetIds": [
+        "dread_brun",
+        "anneau_argent_brosse"
+      ],
+      "reason": "La combinaison nom/tissu/anneaux figure explicitement dans DREADS_COMBINAISONS.json du pack historique ; les pixels des deux matières ont été vérifiés puis prélevés. Cela identifie une reconstruction antérieure, pas des couleurs officielles mesurées.",
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/t/the-shader-kings-predlocks-shader-review/20695"
+      ],
+      "officialColorCertification": false
+    },
+    {
+      "referenceId": "phg-dreads-marbled-bronze",
+      "status": "mapped-existing-reconstruction",
+      "paletteIds": [
+        "phg-continuation-dreads-marbled-bronze"
+      ],
+      "sourceAssetIds": [
+        "dread_marbre_gris_noir",
+        "anneau_bronze_vieilli"
+      ],
+      "reason": "La combinaison nom/tissu/anneaux figure explicitement dans DREADS_COMBINAISONS.json du pack historique ; les pixels des deux matières ont été vérifiés puis prélevés. Cela identifie une reconstruction antérieure, pas des couleurs officielles mesurées.",
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/t/the-shader-kings-predlocks-shader-review/20695"
+      ],
+      "officialColorCertification": false
+    },
+    {
+      "referenceId": "phg-dreads-banded-red",
+      "status": "mapped-existing-reconstruction",
+      "paletteIds": [
+        "phg-continuation-dreads-banded-red"
+      ],
+      "sourceAssetIds": [
+        "dread_annele_gris_noir",
+        "anneau_rouge_emaille"
+      ],
+      "reason": "La combinaison nom/tissu/anneaux figure explicitement dans DREADS_COMBINAISONS.json du pack historique ; les pixels des deux matières ont été vérifiés puis prélevés. Cela identifie une reconstruction antérieure, pas des couleurs officielles mesurées.",
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/t/the-shader-kings-predlocks-shader-review/20695"
+      ],
+      "officialColorCertification": false
+    },
+    {
+      "referenceId": "phg-dreads-green-bronze",
+      "status": "mapped-existing-reconstruction",
+      "paletteIds": [
+        "phg-continuation-dreads-green-bronze"
+      ],
+      "sourceAssetIds": [
+        "dread_vert",
+        "anneau_bronze_vieilli"
+      ],
+      "reason": "La combinaison nom/tissu/anneaux figure explicitement dans DREADS_COMBINAISONS.json du pack historique ; les pixels des deux matières ont été vérifiés puis prélevés. Cela identifie une reconstruction antérieure, pas des couleurs officielles mesurées.",
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/t/the-shader-kings-predlocks-shader-review/20695"
+      ],
+      "officialColorCertification": false
+    },
+    {
+      "referenceId": "phg-dreads-marbled-orange-silver",
+      "status": "mapped-existing-reconstruction",
+      "paletteIds": [
+        "phg-continuation-dreads-marbled-orange-silver"
+      ],
+      "sourceAssetIds": [
+        "dread_marbre_orange_noir",
+        "anneau_argent_brosse"
+      ],
+      "reason": "La combinaison nom/tissu/anneaux figure explicitement dans DREADS_COMBINAISONS.json du pack historique ; les pixels des deux matières ont été vérifiés puis prélevés. Cela identifie une reconstruction antérieure, pas des couleurs officielles mesurées.",
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/t/the-shader-kings-predlocks-shader-review/20695"
+      ],
+      "officialColorCertification": false
+    },
+    {
+      "referenceId": "phg-dreads-marbled-green-bronze",
+      "status": "mapped-existing-reconstruction",
+      "paletteIds": [
+        "phg-continuation-dreads-marbled-green-bronze"
+      ],
+      "sourceAssetIds": [
+        "dread_marbre_vert_noir",
+        "anneau_bronze_vieilli"
+      ],
+      "reason": "La combinaison nom/tissu/anneaux figure explicitement dans DREADS_COMBINAISONS.json du pack historique ; les pixels des deux matières ont été vérifiés puis prélevés. Cela identifie une reconstruction antérieure, pas des couleurs officielles mesurées.",
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/t/the-shader-kings-predlocks-shader-review/20695"
+      ],
+      "officialColorCertification": false
+    },
+    {
+      "referenceId": "phg-dreads-red-speckled-silver",
+      "status": "sampled-reference-art",
+      "scope": "Surfaces nommées visibles dans la capture, éclairage inclus.",
+      "coveredChannels": [
+        "dreads"
+      ],
+      "paletteIds": [
+        "phg-continuation-dreads-red-speckled-silver",
+        "phg-continuation-red-speckled-silver-capture"
+      ],
+      "reason": "La recette publiée par l’auteur nomme cette sélection et rattache explicitement les deux captures à son build ; les zones mesurées sont conservées sous forme de polygones. La lumière rendue et la compression restent présentes, sans certification de l’albédo du jeu.",
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/t/halloween-predator-build-pt-2/15357",
+        "https://forum.predator.illfonic.com/uploads/default/original/2X/b/b9e3522e2b3d3ce41919a154dc737c6591c5d55d.jpeg"
+      ],
+      "sourceKind": "community-named-game-capture",
+      "sourceEdition": "Predator: Hunting Grounds · captures de menu et de partie publiées par TheSenate, octobre 2020",
+      "officialColorCertification": false
+    },
+    {
+      "referenceId": "phg-dreads-blue-banded-silver",
+      "status": "mapped-existing-reconstruction",
+      "paletteIds": [
+        "phg-continuation-dreads-blue-banded-silver"
+      ],
+      "sourceAssetIds": [
+        "dread_bleu_gris_annele_noir",
+        "anneau_argent_brosse"
+      ],
+      "reason": "La combinaison nom/tissu/anneaux figure explicitement dans DREADS_COMBINAISONS.json du pack historique ; les pixels des deux matières ont été vérifiés puis prélevés. Cela identifie une reconstruction antérieure, pas des couleurs officielles mesurées.",
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/t/the-shader-kings-predlocks-shader-review/20695"
+      ],
+      "officialColorCertification": false
+    },
+    {
+      "referenceId": "phg-dreads-marbled-red",
+      "status": "mapped-existing-reconstruction",
+      "paletteIds": [
+        "phg-continuation-dreads-marbled-red"
+      ],
+      "sourceAssetIds": [
+        "dread_marbre_gris_noir",
+        "anneau_rouge_emaille"
+      ],
+      "reason": "La combinaison nom/tissu/anneaux figure explicitement dans DREADS_COMBINAISONS.json du pack historique ; les pixels des deux matières ont été vérifiés puis prélevés. Cela identifie une reconstruction antérieure, pas des couleurs officielles mesurées.",
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/t/the-shader-kings-predlocks-shader-review/20695"
+      ],
+      "officialColorCertification": false
+    },
+    {
+      "referenceId": "phg-dreads-exiled",
+      "status": "unresolved-official-name-and-image",
+      "reason": "La mise à jour 2.39 annonce une teinte supplémentaire pour les Predlocks Exiled sans nom exploitable dans les sources consultées. Les captures historiques Brown/Silver et Marbled/Bronze montrent Exiled survolé, avec Elder encore coché ; elles ne prouvent pas l’identité de cette teinte ajoutée.",
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/t/patch-notes-2-39/27316"
+      ],
+      "officialColorCertification": false,
+      "blocker": "new-exiled-tint-not-named",
+      "nextEvidenceNeeded": "Capture après la mise à jour 2.39 avec Exiled effectivement équipé et la nouvelle teinte nommée et sélectionnée."
+    },
+    {
+      "referenceId": "phg-weapon-obsidian",
+      "status": "unresolved-name-image-link",
+      "reason": "Obsidian est attesté pour les armes. La revue décrit la teinte, et le post Darth Vader propose Obsidian sur Katana sans image nouvelle reliée à cette sélection. Les pixels d’armures ou de masques appelés Obsidian ne prouvent pas le rendu d’une arme.",
+      "sourceUrls": [
+        "https://blog.playstation.com/2020/06/12/june-free-update-now-live-in-predator-hunting-grounds/",
+        "https://forum.predator.illfonic.com/t/the-shader-kings-predator-weapons-shader-review/20663",
+        "https://forum.predator.illfonic.com/t/just-noticed-this-darth-vader-easter-egg/20958"
+      ],
+      "officialColorCertification": false,
+      "blocker": "named-weapon-shader-image-unavailable",
+      "nextEvidenceNeeded": "Capture d’une arme avec Obsidian sélectionné et des surfaces suffisamment visibles pour un prélèvement."
+    },
+    {
+      "referenceId": "phg-warpaint-ire",
+      "status": "unresolved-pattern-and-pigment-reference",
+      "reason": "Ce nom désigne un motif de warpaint, pas une valeur RGB intrinsèque. Les patch notes attestent son ajout, sans planche nommée permettant ici de mesurer la peinture. Les 48 décals originaux du projet sont explicitement des créations inspirées, sans pixels PHG authentifiés ; ils ne sont pas réétiquetés comme ce motif.",
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/t/patch-notes-2-05/14947"
+      ],
+      "officialColorCertification": false,
+      "blocker": "warpaint-is-pattern-without-reviewed-source-pixels",
+      "nextEvidenceNeeded": "Capture nommant le motif et la couleur appliquée, ou planche authentifiée du motif ; mesurer la peinture séparément de la teinte du masque.",
+      "localEvidence": "app/game/yautjaDecalsV133.ts: PHG_WARPAINT_EVIDENCE_V133.actualPixelsInOriginalStudies=false"
+    },
+    {
+      "referenceId": "phg-warpaint-fury",
+      "status": "unresolved-pattern-and-pigment-reference",
+      "reason": "Ce nom désigne un motif de warpaint, pas une valeur RGB intrinsèque. Les patch notes attestent son ajout, sans planche nommée permettant ici de mesurer la peinture. Les 48 décals originaux du projet sont explicitement des créations inspirées, sans pixels PHG authentifiés ; ils ne sont pas réétiquetés comme ce motif.",
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/t/patch-notes-2-05/14947"
+      ],
+      "officialColorCertification": false,
+      "blocker": "warpaint-is-pattern-without-reviewed-source-pixels",
+      "nextEvidenceNeeded": "Capture nommant le motif et la couleur appliquée, ou planche authentifiée du motif ; mesurer la peinture séparément de la teinte du masque.",
+      "localEvidence": "app/game/yautjaDecalsV133.ts: PHG_WARPAINT_EVIDENCE_V133.actualPixelsInOriginalStudies=false"
+    },
+    {
+      "referenceId": "phg-warpaint-rise",
+      "status": "unresolved-pattern-and-pigment-reference",
+      "reason": "Ce nom désigne un motif de warpaint, pas une valeur RGB intrinsèque. Les patch notes attestent son ajout, sans planche nommée permettant ici de mesurer la peinture. Les 48 décals originaux du projet sont explicitement des créations inspirées, sans pixels PHG authentifiés ; ils ne sont pas réétiquetés comme ce motif.",
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/t/patch-notes-2-08/15883"
+      ],
+      "officialColorCertification": false,
+      "blocker": "warpaint-is-pattern-without-reviewed-source-pixels",
+      "nextEvidenceNeeded": "Capture nommant le motif et la couleur appliquée, ou planche authentifiée du motif ; mesurer la peinture séparément de la teinte du masque.",
+      "localEvidence": "app/game/yautjaDecalsV133.ts: PHG_WARPAINT_EVIDENCE_V133.actualPixelsInOriginalStudies=false"
+    },
+    {
+      "referenceId": "phg-warpaint-waves",
+      "status": "unresolved-pattern-and-pigment-reference",
+      "reason": "Ce nom désigne un motif de warpaint, pas une valeur RGB intrinsèque. Les patch notes attestent son ajout, sans planche nommée permettant ici de mesurer la peinture. Les 48 décals originaux du projet sont explicitement des créations inspirées, sans pixels PHG authentifiés ; ils ne sont pas réétiquetés comme ce motif. Les suggestions Feral Predator ne relient pas ces noms à une capture correspondante.",
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/t/patch-notes-2-19/20975",
+        "https://forum.predator.illfonic.com/t/feral-predator-in-phg/28617/7"
+      ],
+      "officialColorCertification": false,
+      "blocker": "warpaint-is-pattern-without-reviewed-source-pixels",
+      "nextEvidenceNeeded": "Capture nommant le motif et la couleur appliquée, ou planche authentifiée du motif ; mesurer la peinture séparément de la teinte du masque.",
+      "localEvidence": "app/game/yautjaDecalsV133.ts: PHG_WARPAINT_EVIDENCE_V133.actualPixelsInOriginalStudies=false"
+    },
+    {
+      "referenceId": "phg-warpaint-sun",
+      "status": "unresolved-pattern-and-pigment-reference",
+      "reason": "Ce nom désigne un motif de warpaint, pas une valeur RGB intrinsèque. Les patch notes attestent son ajout, sans planche nommée permettant ici de mesurer la peinture. Les 48 décals originaux du projet sont explicitement des créations inspirées, sans pixels PHG authentifiés ; ils ne sont pas réétiquetés comme ce motif.",
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/t/patch-notes-2-19/20975"
+      ],
+      "officialColorCertification": false,
+      "blocker": "warpaint-is-pattern-without-reviewed-source-pixels",
+      "nextEvidenceNeeded": "Capture nommant le motif et la couleur appliquée, ou planche authentifiée du motif ; mesurer la peinture séparément de la teinte du masque.",
+      "localEvidence": "app/game/yautjaDecalsV133.ts: PHG_WARPAINT_EVIDENCE_V133.actualPixelsInOriginalStudies=false"
+    },
+    {
+      "referenceId": "phg-warpaint-erode",
+      "status": "unresolved-pattern-and-pigment-reference",
+      "reason": "Ce nom désigne un motif de warpaint, pas une valeur RGB intrinsèque. Les patch notes attestent son ajout, sans planche nommée permettant ici de mesurer la peinture. Les 48 décals originaux du projet sont explicitement des créations inspirées, sans pixels PHG authentifiés ; ils ne sont pas réétiquetés comme ce motif.",
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/t/patch-notes-2-19/20975"
+      ],
+      "officialColorCertification": false,
+      "blocker": "warpaint-is-pattern-without-reviewed-source-pixels",
+      "nextEvidenceNeeded": "Capture nommant le motif et la couleur appliquée, ou planche authentifiée du motif ; mesurer la peinture séparément de la teinte du masque.",
+      "localEvidence": "app/game/yautjaDecalsV133.ts: PHG_WARPAINT_EVIDENCE_V133.actualPixelsInOriginalStudies=false"
+    },
+    {
+      "referenceId": "phg-warpaint-cortex",
+      "status": "unresolved-pattern-and-pigment-reference",
+      "reason": "Ce nom désigne un motif de warpaint, pas une valeur RGB intrinsèque. Les patch notes attestent son ajout, sans planche nommée permettant ici de mesurer la peinture. Les 48 décals originaux du projet sont explicitement des créations inspirées, sans pixels PHG authentifiés ; ils ne sont pas réétiquetés comme ce motif.",
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/t/patch-notes-2-19/20975"
+      ],
+      "officialColorCertification": false,
+      "blocker": "warpaint-is-pattern-without-reviewed-source-pixels",
+      "nextEvidenceNeeded": "Capture nommant le motif et la couleur appliquée, ou planche authentifiée du motif ; mesurer la peinture séparément de la teinte du masque.",
+      "localEvidence": "app/game/yautjaDecalsV133.ts: PHG_WARPAINT_EVIDENCE_V133.actualPixelsInOriginalStudies=false"
+    },
+    {
+      "referenceId": "phg-warpaint-retch",
+      "status": "unresolved-pattern-and-pigment-reference",
+      "reason": "Ce nom désigne un motif de warpaint, pas une valeur RGB intrinsèque. Les patch notes attestent son ajout, sans planche nommée permettant ici de mesurer la peinture. Les 48 décals originaux du projet sont explicitement des créations inspirées, sans pixels PHG authentifiés ; ils ne sont pas réétiquetés comme ce motif.",
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/t/patch-notes-2-19/20975"
+      ],
+      "officialColorCertification": false,
+      "blocker": "warpaint-is-pattern-without-reviewed-source-pixels",
+      "nextEvidenceNeeded": "Capture nommant le motif et la couleur appliquée, ou planche authentifiée du motif ; mesurer la peinture séparément de la teinte du masque.",
+      "localEvidence": "app/game/yautjaDecalsV133.ts: PHG_WARPAINT_EVIDENCE_V133.actualPixelsInOriginalStudies=false"
+    },
+    {
+      "referenceId": "phg-warpaint-attend",
+      "status": "unresolved-pattern-and-pigment-reference",
+      "reason": "Ce nom désigne un motif de warpaint, pas une valeur RGB intrinsèque. Les patch notes attestent son ajout, sans planche nommée permettant ici de mesurer la peinture. Les 48 décals originaux du projet sont explicitement des créations inspirées, sans pixels PHG authentifiés ; ils ne sont pas réétiquetés comme ce motif. Les suggestions Feral Predator ne relient pas ces noms à une capture correspondante.",
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/t/patch-notes-2-19/20975",
+        "https://forum.predator.illfonic.com/t/feral-predator-in-phg/28617/7"
+      ],
+      "officialColorCertification": false,
+      "blocker": "warpaint-is-pattern-without-reviewed-source-pixels",
+      "nextEvidenceNeeded": "Capture nommant le motif et la couleur appliquée, ou planche authentifiée du motif ; mesurer la peinture séparément de la teinte du masque.",
+      "localEvidence": "app/game/yautjaDecalsV133.ts: PHG_WARPAINT_EVIDENCE_V133.actualPixelsInOriginalStudies=false"
+    },
+    {
+      "referenceId": "phg-class-hunter-m",
+      "status": "sampled-character-concept",
+      "scope": "Concept de personnage uniquement ; shader final par défaut non mesuré.",
+      "coveredChannels": [
+        "skin",
+        "armor",
+        "dreads",
+        "outfit"
+      ],
+      "paletteIds": [
+        "phg-continuation-class-hunter-m-concept"
+      ],
+      "reason": "La page de l’artiste identifie les trois classes de ce modèle ; le miroir attribué donne une légende spécifique à cette image. Pigments de concept disponibles pour cette identité ; le shader final par défaut reste non mesuré.",
+      "sourceUrls": [
+        "https://bardofsky.artstation.com/projects/nQAzYX",
+        "https://www.avpgalaxy.net/2020/05/04/ivan-dedov-nesar-alam-ansari-share-predator-hunting-grounds-concept-art/",
+        "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator-hg-art-095-ivan-dedov.jpg"
+      ],
+      "sourceKind": "creator-concept-art-via-attributed-mirror",
+      "sourceEdition": "Concept de classe PHG par Ivan Dedov · illustration, pas capture du shader par défaut",
+      "officialColorCertification": false
+    },
+    {
+      "referenceId": "phg-class-hunter-f",
+      "status": "sampled-character-concept",
+      "scope": "Concept de personnage uniquement ; shader final par défaut non mesuré.",
+      "coveredChannels": [
+        "skin",
+        "armor",
+        "biomask",
+        "dreads",
+        "outfit"
+      ],
+      "paletteIds": [
+        "phg-continuation-class-hunter-f-concept"
+      ],
+      "reason": "La page de l’artiste identifie les trois classes de ce modèle ; le miroir attribué donne une légende spécifique à cette image. Pigments de concept disponibles pour cette identité ; le shader final par défaut reste non mesuré.",
+      "sourceUrls": [
+        "https://bardofsky.artstation.com/projects/9eYdEO",
+        "https://www.avpgalaxy.net/2020/05/04/ivan-dedov-nesar-alam-ansari-share-predator-hunting-grounds-concept-art/",
+        "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator-hg-art-086-ivan-dedov.jpg"
+      ],
+      "sourceKind": "creator-concept-art-via-attributed-mirror",
+      "sourceEdition": "Concept de classe PHG par Ivan Dedov · illustration, pas capture du shader par défaut",
+      "officialColorCertification": false
+    },
+    {
+      "referenceId": "phg-class-scout-m",
+      "status": "sampled-character-concept",
+      "scope": "Concept de personnage uniquement ; shader final par défaut non mesuré.",
+      "coveredChannels": [
+        "skin",
+        "armor",
+        "biomask",
+        "dreads",
+        "outfit"
+      ],
+      "paletteIds": [
+        "phg-continuation-class-scout-m-concept"
+      ],
+      "reason": "La page de l’artiste identifie les trois classes de ce modèle ; le miroir attribué donne une légende spécifique à cette image. Pigments de concept disponibles pour cette identité ; le shader final par défaut reste non mesuré.",
+      "sourceUrls": [
+        "https://bardofsky.artstation.com/projects/nQAzYX",
+        "https://www.avpgalaxy.net/2020/05/04/ivan-dedov-nesar-alam-ansari-share-predator-hunting-grounds-concept-art/",
+        "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator-hg-art-096-ivan-dedov.jpg"
+      ],
+      "sourceKind": "creator-concept-art-via-attributed-mirror",
+      "sourceEdition": "Concept de classe PHG par Ivan Dedov · illustration, pas capture du shader par défaut",
+      "officialColorCertification": false
+    },
+    {
+      "referenceId": "phg-class-scout-f",
+      "status": "sampled-character-concept",
+      "scope": "Concept de personnage uniquement ; shader final par défaut non mesuré.",
+      "coveredChannels": [
+        "skin",
+        "armor",
+        "dreads",
+        "outfit"
+      ],
+      "paletteIds": [
+        "phg-continuation-class-scout-f-concept"
+      ],
+      "reason": "La page de l’artiste identifie les trois classes de ce modèle ; le miroir attribué donne une légende spécifique à cette image. Pigments de concept disponibles pour cette identité ; le shader final par défaut reste non mesuré.",
+      "sourceUrls": [
+        "https://bardofsky.artstation.com/projects/9eYdEO",
+        "https://www.avpgalaxy.net/2020/05/04/ivan-dedov-nesar-alam-ansari-share-predator-hunting-grounds-concept-art/",
+        "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator-hg-art-089-ivan-dedov.jpg"
+      ],
+      "sourceKind": "creator-concept-art-via-attributed-mirror",
+      "sourceEdition": "Concept de classe PHG par Ivan Dedov · illustration, pas capture du shader par défaut",
+      "officialColorCertification": false
+    },
+    {
+      "referenceId": "phg-class-berserker-m",
+      "status": "sampled-character-concept",
+      "scope": "Concept de personnage uniquement ; shader final par défaut non mesuré.",
+      "coveredChannels": [
+        "skin",
+        "armor",
+        "biomask",
+        "dreads",
+        "outfit"
+      ],
+      "paletteIds": [
+        "phg-continuation-class-berserker-m-concept"
+      ],
+      "reason": "La page de l’artiste identifie les trois classes de ce modèle ; le miroir attribué donne une légende spécifique à cette image. Pigments de concept disponibles pour cette identité ; le shader final par défaut reste non mesuré.",
+      "sourceUrls": [
+        "https://bardofsky.artstation.com/projects/nQAzYX",
+        "https://www.avpgalaxy.net/2020/05/04/ivan-dedov-nesar-alam-ansari-share-predator-hunting-grounds-concept-art/",
+        "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator-hg-art-092-ivan-dedov.jpg"
+      ],
+      "sourceKind": "creator-concept-art-via-attributed-mirror",
+      "sourceEdition": "Concept de classe PHG par Ivan Dedov · illustration, pas capture du shader par défaut",
+      "officialColorCertification": false
+    },
+    {
+      "referenceId": "phg-class-berserker-f",
+      "status": "sampled-character-concept",
+      "scope": "Concept de personnage uniquement ; shader final par défaut non mesuré.",
+      "coveredChannels": [
+        "skin",
+        "armor",
+        "biomask",
+        "dreads",
+        "outfit"
+      ],
+      "paletteIds": [
+        "phg-continuation-class-berserker-f-concept"
+      ],
+      "reason": "La page de l’artiste identifie les trois classes de ce modèle ; le miroir attribué donne une légende spécifique à cette image. Pigments de concept disponibles pour cette identité ; le shader final par défaut reste non mesuré.",
+      "sourceUrls": [
+        "https://bardofsky.artstation.com/projects/9eYdEO",
+        "https://www.avpgalaxy.net/2020/05/04/ivan-dedov-nesar-alam-ansari-share-predator-hunting-grounds-concept-art/",
+        "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator-hg-art-084-ivan-dedov.jpg"
+      ],
+      "sourceKind": "creator-concept-art-via-attributed-mirror",
+      "sourceEdition": "Concept de classe PHG par Ivan Dedov · illustration, pas capture du shader par défaut",
+      "officialColorCertification": false
+    }
+  ]
+}

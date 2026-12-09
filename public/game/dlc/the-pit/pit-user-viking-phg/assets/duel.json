@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "fighterId": "user-viking-phg",
+  "arenaId": "arena-dlc-user-viking-phg-duel",
+  "runtimeArenaId": "arena-134-predator-hunting-grounds-overgrowth",
+  "association": "existing-work-setting",
+  "sourceStatus": "resolved",
+  "portrait": {
+    "path": "assets/roster-icon.webp",
+    "original": "/game/sprites/v45/roster-icons/3b109b6e1e114e386f0f0d58788141e0925a1451ad2da0e3c75d988bdb249c0c.webp",
+    "width": 128,
+    "height": 192,
+    "originalStance": "/game/sprites/v44/user-hunters/3b109b6e1e114e386f0f0d58788141e0925a1451ad2da0e3c75d988bdb249c0c.png",
+    "stanceSha256": "3b109b6e1e114e386f0f0d58788141e0925a1451ad2da0e3c75d988bdb249c0c",
+    "defaultVariantId": "viking-phg-avec-casque-3b109b6e1e"
+  },
+  "variants": [
+    {
+      "id": "viking-phg-avec-casque-3b109b6e1e",
+      "name": "Casque porté",
+      "sprite": "/game/sprites/v44/user-hunters/3b109b6e1e114e386f0f0d58788141e0925a1451ad2da0e3c75d988bdb249c0c.png",
+      "sha256": "3b109b6e1e114e386f0f0d58788141e0925a1451ad2da0e3c75d988bdb249c0c"
+    },
+    {
+      "id": "viking-phg-sans-casque-158eb1961c",
+      "name": "Visage découvert",
+      "sprite": "/game/sprites/v44/user-hunters/158eb1961cfb2961858a42c2399ccb291c86c9f1c24030943d555262d58ba1cb.png",
+      "sha256": "158eb1961cfb2961858a42c2399ccb291c86c9f1c24030943d555262d58ba1cb"
+    }
+  ],
+  "moves": {
+    "light": "Frappe courte · adaptation",
+    "medium": "Frappe moyenne · adaptation",
+    "heavy": "Frappe lourde · adaptation",
+    "technique": "Riposte de duel · adaptation"
+  },
+  "techniqueId": "user-balanced-contact-counter",
+  "sourceUrls": [
+    "https://blog.playstation.com/2020/03/24/predator-hunting-grounds-trial-weekend-overview/",
+    "https://predator.illfonic.com/",
+    "https://blog.playstation.com/2020/10/27/october-free-update-and-new-paid-dlc-arrive-in-predator-hunting-grounds/",
+    "https://www.avpcentral.com/viking-predator",
+    "https://www.avpcentral.com/images/viking-predator/viking-predator.webp"
+  ]
+}

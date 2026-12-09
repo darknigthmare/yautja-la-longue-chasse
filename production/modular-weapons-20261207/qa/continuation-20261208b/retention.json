@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "baselineCommit": "dc36ec90",
+  "catalogueEntriesUnchanged": 220,
+  "catalogueAssetsUnchanged": 241,
+  "previousKitsUnchanged": 61,
+  "previousNativePartsUnchanged": 224,
+  "installedModelMechanicsUnchanged": 218,
+  "newKits": 2,
+  "newParts": 9,
+  "newInventoryModels": 0,
+  "notesClarified": [
+    "assassin-wrist-cannon-neca",
+    "warrior-flail-neca"
+  ]
+}

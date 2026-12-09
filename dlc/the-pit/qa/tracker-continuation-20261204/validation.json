@@ -1,0 +1,108 @@
+{
+  "schema": "yautja.pit-tracker-continuation.validation.v1",
+  "status": "PASS",
+  "baseCommit": "d63172b",
+  "archiveRecipe": "gauntlet-counter-v43",
+  "availableChallenges": 54,
+  "totalChallenges": 54,
+  "unitTests": {
+    "passed": 79,
+    "failed": 0,
+    "command": "node --experimental-strip-types --test --test-concurrency=1 tests/pit-tracker-gauntlet.test.mjs tests/pit-tracker-hound-v56.test.mjs tests/pit-dlc-gameplay.test.mjs tests/pit-replay.test.mjs tests/pit-technique-ui.test.mjs tests/pit-authored-movesets-ui-v92.test.mjs tests/pit-authored-movesets-v92.test.mjs tests/pit-training.test.mjs",
+    "log": "tests.log"
+  },
+  "browser": {
+    "checks": 10,
+    "report": "report.json",
+    "pageErrors": [],
+    "command": "CHROMIUM_EXECUTABLE=/tmp/chromium PIT_DLC_QA_OUTPUT=/workspace/scratch/80d70c1168ca/audit/pit-tracker-continuation node scripts/qa-pit-dlc-20261204.mjs",
+    "scope": "Production React selection, panorama renderer, pack panel and owner-scoped progression hook. Scripted public inputs drive the real combat engine to a final result. Desktop1366x900 andmobile390x844. Does not verify every fighter bitmap, full-game navigation or artistic/canonical1:1 fidelity. The unused workbook animation viewer is excluded from this fixture."
+  },
+  "lint": {
+    "exitCode": 0,
+    "command": "npx eslint app/game/PitCanvas.tsx app/game/PitDlcPackPanel.tsx app/game/systems/pitCombat.ts app/game/systems/pitCompanion.ts app/game/systems/pitDlcChallenges.ts app/game/systems/pitReplay.ts tests/browser/pit-dlc-20261204.fixture.tsx",
+    "log": "lint.log",
+    "note": "npm emitted its environment http-proxy deprecation warning; ESLint reported no error or warning."
+  },
+  "gitDiffCheck": {
+    "exitCode": 0
+  },
+  "limits": [
+    "The browser fixture launches production pack-panel callbacks with scripted public inputs; it is not a full-game or human timing test.",
+    "No new native counter choreography or canonical 1:1 certification is claimed.",
+    "The browser report monitors JavaScript page errors, not an exhaustive HTTP error audit.",
+    "Global TypeScript/build validation is owned by the parent integration task."
+  ],
+  "reviewedInputs": [
+    {
+      "path": "app/game/PitCanvas.tsx",
+      "bytes": 325864,
+      "sha256": "09d4b472ecd94a8d8bea645580997e1ffe5502125dad3015436cd514bfdd9788"
+    },
+    {
+      "path": "app/game/PitDlcPackPanel.tsx",
+      "bytes": 6362,
+      "sha256": "5e82a07c3c1184602a98d23cd9b400f511d3c76765d7f032ce6f6a61456b4388"
+    },
+    {
+      "path": "app/game/systems/pitCombat.ts",
+      "bytes": 172567,
+      "sha256": "537e5ff9a09cf74783d5731e024aa5459dc9b211569a8d618a89c583305260c8"
+    },
+    {
+      "path": "app/game/systems/pitCompanion.ts",
+      "bytes": 2667,
+      "sha256": "1f35274151d70f56aa1cb7d34260e69afd4e664fbf6e4f926b7e3bed80a80dac"
+    },
+    {
+      "path": "app/game/systems/pitDlcChallenges.ts",
+      "bytes": 16309,
+      "sha256": "61fba9016268fd26fc2737a0c3ecefd7b707733f61452194dc9c66d74a057bef"
+    },
+    {
+      "path": "app/game/systems/pitReplay.ts",
+      "bytes": 37203,
+      "sha256": "5fd3febebe5eccaab18275d1f4f24677f6e2639e6738c21c9036690e50d7553e"
+    },
+    {
+      "path": "tests/pit-tracker-gauntlet.test.mjs",
+      "bytes": 13991,
+      "sha256": "21866f82783b28a1490142a076f926e942a36fb4b2dc9493642d0440bfec7713"
+    },
+    {
+      "path": "tests/pit-dlc-gameplay.test.mjs",
+      "bytes": 19956,
+      "sha256": "289e984b1dd8137bcfca528800c6f81a14b66dc4ec275cf267314c72631dafb0"
+    },
+    {
+      "path": "tests/pit-authored-movesets-ui-v92.test.mjs",
+      "bytes": 6645,
+      "sha256": "b65be9bc6203631be24ee64324aec868e2a47be1448522768bf98a65d1a305bd"
+    },
+    {
+      "path": "tests/pit-technique-ui.test.mjs",
+      "bytes": 2207,
+      "sha256": "e89024ae77c60eacf89c9172917ae6c9c370c1191117b776f0a66e3000607457"
+    },
+    {
+      "path": "tests/browser/pit-dlc-20261204.fixture.tsx",
+      "bytes": 6013,
+      "sha256": "330570d14ef76fe17359d8b4ac5fdc5813e2ed3950feda83b17a4f35cfda0805"
+    },
+    {
+      "path": "scripts/qa-pit-dlc-20261204.mjs",
+      "bytes": 12907,
+      "sha256": "a6df9e06deb447872a4aaf7d0b13565631705636850d85d30e7cbfc2e05597ed"
+    },
+    {
+      "path": "dlc/the-pit/packs/pit-tracker/assets/data/fighter.json",
+      "bytes": 3266,
+      "sha256": "8af1167852472f9577e99b33d8dbb67e6da1f331d6e08c7e822c8deb742bb45e"
+    },
+    {
+      "path": "dlc/the-pit/packs/pit-tracker/assets/data/challenges.json",
+      "bytes": 2260,
+      "sha256": "434142ab6abadbf43d8936538e7a6ffbaf5e865341780b11bbf9794c14f4e169"
+    }
+  ]
+}

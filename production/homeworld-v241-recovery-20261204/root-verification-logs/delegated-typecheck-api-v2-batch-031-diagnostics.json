@@ -1,0 +1,108 @@
+{
+  "schema": "yautja.delegated-global-typecheck.api-batch.v1",
+  "scopeSha256": "fa355995216838a7b11807cb14d664313e68d1b60bdcec5f8a9f8a574cee980d",
+  "completeFullProgramCreated": true,
+  "fullRootCount": 1559,
+  "fullSourceFileCount": 3087,
+  "fullSyntacticDiagnosticsCollected": true,
+  "configurationOptionsGlobalDiagnosticsCollected": true,
+  "noEmitResult": {
+    "emitSkipped": false,
+    "diagnosticCount": 0,
+    "emittedFiles": []
+  },
+  "noFileOrRuleExcluded": true,
+  "startIndex": 3075,
+  "nextIndex": 3087,
+  "completedFiles": [
+    {
+      "index": 3075,
+      "path": "tests/mobility/browser-entry.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 3076,
+      "path": "../../../../tmp/yautja-full-deps/node_modules/@types/estree/index.d.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 3077,
+      "path": "../../../../tmp/yautja-full-deps/node_modules/@types/json-schema/index.d.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 3078,
+      "path": "../../../../tmp/yautja-full-deps/node_modules/@types/eslint/use-at-your-own-risk.d.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 3079,
+      "path": "../../../../tmp/yautja-full-deps/node_modules/@types/eslint/index.d.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 3080,
+      "path": "../../../../tmp/yautja-full-deps/node_modules/@eslint/core/dist/cjs/types.d.cts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 3081,
+      "path": "../../../../tmp/yautja-full-deps/node_modules/eslint/lib/types/use-at-your-own-risk.d.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 3082,
+      "path": "../../../../tmp/yautja-full-deps/node_modules/eslint/lib/types/index.d.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 3083,
+      "path": "../../../../tmp/yautja-full-deps/node_modules/@types/eslint-scope/index.d.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 3084,
+      "path": "../../../../tmp/yautja-full-deps/node_modules/@types/json5/index.d.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 3085,
+      "path": "../../../../tmp/yautja-full-deps/node_modules/@types/stats.js/index.d.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 3086,
+      "path": "../../../../tmp/yautja-full-deps/node_modules/@types/three/index.d.ts",
+      "diagnosticCount": 0
+    }
+  ],
+  "stopReason": "all-remaining-files-checked",
+  "diagnostics": [],
+  "formattedDiagnostics": "",
+  "durationSeconds": 13.492893948999999,
+  "finalMemoryKiB": {
+    "rss": 1677744,
+    "heapTotal": 1546860,
+    "heapUsed": 1510074,
+    "external": 25072,
+    "arrayBuffers": 207
+  },
+  "processResourceUsage": {
+    "userCPUTime": 29073344,
+    "systemCPUTime": 2515953,
+    "maxRSS": 1677744,
+    "sharedMemorySize": 0,
+    "unsharedDataSize": 0,
+    "unsharedStackSize": 0,
+    "minorPageFault": 536158,
+    "majorPageFault": 0,
+    "swappedOut": 0,
+    "fsRead": 0,
+    "fsWrite": 16,
+    "ipcSent": 0,
+    "ipcReceived": 0,
+    "signalsCount": 0,
+    "voluntaryContextSwitches": 14287,
+    "involuntaryContextSwitches": 638
+  }
+}

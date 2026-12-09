@@ -1,0 +1,88 @@
+{
+  "schema": "predator-continuation-delivery-verification/1",
+  "version": "0.4.0-candidate.8",
+  "verifiedAt": "2026-12-07T10:11:23+01:00",
+  "timeZone": "Europe/Paris",
+  "html": {
+    "path": "../../v0.4.0/JOUER_PREDATOR_1987.html",
+    "bytes": 305801,
+    "sha256": "acab1fa9c7005914ad8626ae2e8229163c5754403fc5f651b0bd57b49131d48d"
+  },
+  "runtimeImages": {
+    "count": 154,
+    "bytes": 146913330,
+    "conversion": "lossless WebP; all alpha and visible pixels compared to untouched PNG sources"
+  },
+  "nativeImages": {
+    "indexed": 154,
+    "active": 152,
+    "articulatedSequences": 4,
+    "articulatedFrames": 20,
+    "newNativeBytes": 5086876,
+    "newAssets": [
+      {
+        "id": "dutch-duel-strike-sheet",
+        "nativeSha256": "00ac34c6f674fe21249699625250f974b3b1d9c97b4b79ea4da7a283a1abcd72",
+        "runtimeSha256": "9477bdaea586d1be0141fa3be41ad25f1276a9c8975cd6b33e667423cf692bc5",
+        "nativeBytes": 1137563,
+        "runtimeBytes": 742704
+      },
+      {
+        "id": "jungle-hunter-duel-strike-sheet",
+        "nativeSha256": "282981e30b24d76a7d1b55a9aad21adccb485d45ef3c07377ba2052e3b24cfe4",
+        "runtimeSha256": "2e976791de4c5b0563d40ae66722bf88fdcf4f4c15728210241245179b21da7f",
+        "nativeBytes": 1365073,
+        "runtimeBytes": 910288
+      },
+      {
+        "id": "jungle-hunter-fallen",
+        "nativeSha256": "0024bcbdb2936a2ed2fde61187b6a62502b44b74153140e507229de88f8b10f4",
+        "runtimeSha256": "2136e1e60468740c19460c6c043d2588cd6d2b9278f7dddbe8cf725b54cbe988",
+        "nativeBytes": 2142661,
+        "runtimeBytes": 1011098
+      },
+      {
+        "id": "forest-hit-splinters",
+        "nativeSha256": "0bd143d29d22cc6befec3437b083d979a5ce7263b2f5c0b8ace1b34fb6bfd989",
+        "runtimeSha256": "ba9c6306c81fd724870da284734ac0896f9ace07edb88358c502563bd8138057",
+        "nativeBytes": 441579,
+        "runtimeBytes": 257800
+      }
+    ]
+  },
+  "tests": {
+    "file": "node-tests-final.tap",
+    "command": "PREDATOR_CHROMIUM_PATH=/tmp/chromium node --test --test-reporter=tap --test-concurrency=1 dlc/predator-1987/v0.4.0/tests/*.test.mjs tests/predator-1987-folder-packaging.test.mjs",
+    "total": 129,
+    "passed": 129,
+    "failed": 0,
+    "skipped": 0,
+    "durationMs": 2672.052419
+  },
+  "assetQa": {
+    "file": "asset-qa.json",
+    "checked": 4,
+    "passed": 4,
+    "tool": "guides/create-game-assets/scripts/asset_report.py --require-alpha --json"
+  },
+  "installedReader": {
+    "producer": "buildArchiveDlcFiles, scripts/prepare-archive-dlc-runtime.mjs",
+    "fileCount": 162,
+    "webpFileCount": 154,
+    "version": "0.4.0-candidate.8"
+  },
+  "environment": {
+    "node": "v24.22.3",
+    "chromium": "Chromium 158.0.8127.0",
+    "browserExecutable": "/tmp/chromium",
+    "dependencyNote": "Runtime-provided dependencies; locked GitHub CI is a separate verification.",
+    "sharp": "0.35.5",
+    "playwrightCore": "1.62.1"
+  },
+  "limitations": [
+    "Selected chapter routes and synthetic coverage are distinct from a full campaign playthrough.",
+    "No physical mobile-device test.",
+    "Native art fidelity and human approval remain unvalidated.",
+    "No full production build of the main Next application was executed locally."
+  ]
+}

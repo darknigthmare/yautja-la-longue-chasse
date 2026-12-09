@@ -1,0 +1,2197 @@
+{
+  "schema": "yautja.dlc-delta-image-integrity.20261205.v1",
+  "status": "PASS",
+  "decoder": "Pillow; native files opened without saving pixels",
+  "images": [
+    {
+      "path": "public/game/clan-war/v242/sources/u01-work-right.png",
+      "sha256": "aeca72647d3e42ea67d0ee7e68f3b3d1baf4598133ee7c206e5067e3ad3d5468",
+      "dimensions": [
+        1312,
+        1199
+      ],
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaZeroPixels": 935194,
+      "meaningfulPixels": 542772,
+      "meaningfulBounds": [
+        92,
+        34,
+        1250,
+        1156
+      ],
+      "borderMaxAlpha": 1
+    },
+    {
+      "path": "public/game/clan-war/v242/sources/u16-work-right.png",
+      "sha256": "e164223db4e8d924ce8ade22a392f21437cba66355aeb98d22bd6e9b26c07fbd",
+      "dimensions": [
+        1312,
+        1199
+      ],
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaZeroPixels": 933103,
+      "meaningfulPixels": 541689,
+      "meaningfulBounds": [
+        61,
+        35,
+        1250,
+        1154
+      ],
+      "borderMaxAlpha": 1
+    },
+    {
+      "path": "public/game/clan-war/v242/sources/traveler-a-right.png",
+      "sha256": "ec977affa14127180dfb8f260982e2627bf63b0feac996f0b49fc5766516d7fd",
+      "dimensions": [
+        1261,
+        1247
+      ],
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaZeroPixels": 1255762,
+      "meaningfulPixels": 281199,
+      "meaningfulBounds": [
+        131,
+        16,
+        1049,
+        1215
+      ],
+      "borderMaxAlpha": 1
+    },
+    {
+      "path": "public/game/clan-war/v242/sources/u01-work-left.png",
+      "sha256": "dc69391b7646cc660e6003f062bf91f7fa8141a54f525e155191618d058cfecd",
+      "dimensions": [
+        1312,
+        1199
+      ],
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaZeroPixels": 715399,
+      "meaningfulPixels": 571684,
+      "meaningfulBounds": [
+        60,
+        39,
+        1239,
+        1139
+      ],
+      "borderMaxAlpha": 1
+    },
+    {
+      "path": "public/game/clan-war/v242/sources/u16-work-left.png",
+      "sha256": "443ce68145c0567904c290d331fab1205204512fd4959fbe2e6df30e0fb215e4",
+      "dimensions": [
+        1312,
+        1199
+      ],
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaZeroPixels": 907586,
+      "meaningfulPixels": 556636,
+      "meaningfulBounds": [
+        114,
+        36,
+        1263,
+        1130
+      ],
+      "borderMaxAlpha": 1
+    },
+    {
+      "path": "public/game/clan-war/v242/sources/traveler-a-left.png",
+      "sha256": "53869a2d22bc7196f5468005749261c075275e70be967ddd357ca073d15ed271",
+      "dimensions": [
+        1261,
+        1247
+      ],
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaZeroPixels": 1250961,
+      "meaningfulPixels": 281979,
+      "meaningfulBounds": [
+        119,
+        16,
+        1052,
+        1212
+      ],
+      "borderMaxAlpha": 1
+    },
+    {
+      "path": "public/game/clan-war/v242/sources/traveler-b-right.png",
+      "sha256": "6edef8e954a84e0044f0f8dae01383ebcb6b0e06448738c859aadcdcc77a3ad8",
+      "dimensions": [
+        1312,
+        1199
+      ],
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaZeroPixels": 1243679,
+      "meaningfulPixels": 287845,
+      "meaningfulBounds": [
+        133,
+        9,
+        1064,
+        1180
+      ],
+      "borderMaxAlpha": 1
+    },
+    {
+      "path": "public/game/clan-war/v242/sources/u16-carry-right.png",
+      "sha256": "c399c66fae2064d28c20aa9ca6e8437bb9cf11d76565d0f7af5d0283ff19a27b",
+      "dimensions": [
+        1199,
+        1312
+      ],
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaZeroPixels": 1138219,
+      "meaningfulPixels": 387642,
+      "meaningfulBounds": [
+        48,
+        11,
+        1084,
+        1269
+      ],
+      "borderMaxAlpha": 2
+    },
+    {
+      "path": "public/game/clan-war/v242/sources/u16-unladen-right.png",
+      "sha256": "fc5f5d224baa6dc2cc900cf245aa8f120b69ac972d4cd7a42ecd905df42d0343",
+      "dimensions": [
+        1199,
+        1312
+      ],
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaZeroPixels": 1050682,
+      "meaningfulPixels": 393172,
+      "meaningfulBounds": [
+        100,
+        15,
+        1060,
+        1260
+      ],
+      "borderMaxAlpha": 1
+    },
+    {
+      "path": "public/game/clan-war/v242/sources/traveler-b-left.png",
+      "sha256": "89c43ab3453cb325e15dd4c9af1149c572797efed2b574a39fe4d37898dd2049",
+      "dimensions": [
+        1312,
+        1199
+      ],
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaZeroPixels": 1195744,
+      "meaningfulPixels": 304908,
+      "meaningfulBounds": [
+        132,
+        14,
+        1091,
+        1181
+      ],
+      "borderMaxAlpha": 1
+    },
+    {
+      "path": "public/game/clan-war/v242/sources/u16-unladen-left.png",
+      "sha256": "d2d04b13fb0ffcd6a190ca77fe944f16144183a0bb260d1f508416b5ad3d1753",
+      "dimensions": [
+        1199,
+        1312
+      ],
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaZeroPixels": 1058176,
+      "meaningfulPixels": 394205,
+      "meaningfulBounds": [
+        81,
+        15,
+        1033,
+        1254
+      ],
+      "borderMaxAlpha": 1
+    },
+    {
+      "path": "public/game/clan-war/v242/sources/u16-carry-left-corrected.png",
+      "sha256": "91595ab9f6fb740c8fff5f9175c46226afbd09f58c8b0b49bacc5ff8b4dce91f",
+      "dimensions": [
+        1290,
+        1219
+      ],
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaZeroPixels": 1189137,
+      "meaningfulPixels": 328114,
+      "meaningfulBounds": [
+        141,
+        10,
+        1072,
+        1154
+      ],
+      "borderMaxAlpha": 2
+    },
+    {
+      "path": "public/game/clan-war/v242/sources/human-tracks.png",
+      "sha256": "6cdf27a23340481c8ad9275e32e2b6580d3ba1f9254f052c460055fe5b2ae193",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        254
+      ],
+      "alphaZeroPixels": 1337531,
+      "meaningfulPixels": 213098,
+      "meaningfulBounds": [
+        44,
+        31,
+        1471,
+        1000
+      ],
+      "borderMaxAlpha": 0
+    },
+    {
+      "path": "public/game/clan-war/v242/sources/trap-folded.png",
+      "sha256": "7ae095fd37e83d81aae8470e94783ce839c5a43d91a636f710ddc91524300d82",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        254
+      ],
+      "alphaZeroPixels": 943245,
+      "meaningfulPixels": 616713,
+      "meaningfulBounds": [
+        207,
+        91,
+        1320,
+        926
+      ],
+      "borderMaxAlpha": 1
+    },
+    {
+      "path": "public/game/clan-war/v242/sources/prey-tracks.png",
+      "sha256": "db8b4f8e54d016dea52f3947b7950250a5d7306912c5989d27c57b99083d9c01",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        254
+      ],
+      "alphaZeroPixels": 1333000,
+      "meaningfulPixels": 220587,
+      "meaningfulBounds": [
+        62,
+        72,
+        1452,
+        952
+      ],
+      "borderMaxAlpha": 0
+    },
+    {
+      "path": "public/game/clan-war/v242/sources/trap-set.png",
+      "sha256": "06c490e4b8bad2871d28b9b7925036619694915df58a9482d1a82763ea82a10f",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        254
+      ],
+      "alphaZeroPixels": 927711,
+      "meaningfulPixels": 627182,
+      "meaningfulBounds": [
+        205,
+        89,
+        1322,
+        928
+      ],
+      "borderMaxAlpha": 1
+    },
+    {
+      "path": "public/game/clan-war/v242/units/u01/right/work-00.png",
+      "sha256": "2c3fb3bd9aeb88c4c33ae6364894b2452f527ccd9cd8881e5ce30b66e0e73935",
+      "dimensions": [
+        516,
+        543
+      ],
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaZeroPixels": 123025,
+      "meaningfulPixels": 137677,
+      "meaningfulBounds": [
+        8,
+        8,
+        508,
+        536
+      ],
+      "borderMaxAlpha": 1
+    },
+    {
+      "path": "public/game/clan-war/v242/units/u01/right/work-01.png",
+      "sha256": "32e41e0a716676f0cbe7d1e340900196b9b236066efc25e88deef91260d7e039",
+      "dimensions": [
+        519,
+        521
+      ],
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaZeroPixels": 113883,
+      "meaningfulPixels": 137787,
+      "meaningfulBounds": [
+        8,
+        8,
+        511,
+        514
+      ],
+      "borderMaxAlpha": 1
+    },
+    {
+      "path": "public/game/clan-war/v242/units/u01/right/work-02.png",
+      "sha256": "4cad196aa88d4331e877009db9bad5df0233db16a03f123100e2ed96310a0477",
+      "dimensions": [
+        533,
+        504
+      ],
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaZeroPixels": 110029,
+      "meaningfulPixels": 136775,
+      "meaningfulBounds": [
+        8,
+        8,
+        526,
+        497
+      ],
+      "borderMaxAlpha": 1
+    },
+    {
+      "path": "public/game/clan-war/v242/units/u01/right/work-03.png",
+      "sha256": "20d9e855ec5a7ca9b211fd64205c8398d14b65bf25ad84573a2a6141ad2ed61d",
+      "dimensions": [
+        435,
+        535
+      ],
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaZeroPixels": 86256,
+      "meaningfulPixels": 130533,
+      "meaningfulBounds": [
+        8,
+        8,
+        428,
+        528
+      ],
+      "borderMaxAlpha": 1
+    },
+    {
+      "path": "public/game/clan-war/v242/units/u16/right/work-00.png",
+      "sha256": "ba0728b1a9ec99d5aa7d8b7f58ca3a391b01f7302577cc0a4258cbebdb6f51be",
+      "dimensions": [
+        550,
+        493
+      ],
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaZeroPixels": 112303,
+      "meaningfulPixels": 136055,
+      "meaningfulBounds": [
+        8,
+        7,
+        542,
+        485
+      ],
+      "borderMaxAlpha": 1
+    },
+    {
+      "path": "public/game/clan-war/v242/units/u16/right/work-01.png",
+      "sha256": "9c5fee5009b1aebb7de4eeae4ff92bebf6174a2e9e8692a05f23918bc2be602b",
+      "dimensions": [
+        541,
+        493
+      ],
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaZeroPixels": 114537,
+      "meaningfulPixels": 136557,
+      "meaningfulBounds": [
+        8,
+        7,
+        533,
+        485
+      ],
+      "borderMaxAlpha": 1
+    },
+    {
+      "path": "public/game/clan-war/v242/units/u16/right/work-02.png",
+      "sha256": "53685e739ef4b3bbe77446d1d58d6d965471269efd29d74fb10413ce3d1a20a5",
+      "dimensions": [
+        529,
+        496
+      ],
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaZeroPixels": 110001,
+      "meaningfulPixels": 135284,
+      "meaningfulBounds": [
+        7,
+        8,
+        521,
+        488
+      ],
+      "borderMaxAlpha": 2
+    },
+    {
+      "path": "public/game/clan-war/v242/units/u16/right/work-03.png",
+      "sha256": "9c1d12796320665459b59c0c8ff09a47d85098a09aa4e62fbaaae2c96075a553",
+      "dimensions": [
+        510,
+        500
+      ],
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaZeroPixels": 102029,
+      "meaningfulPixels": 133793,
+      "meaningfulBounds": [
+        8,
+        6,
+        502,
+        492
+      ],
+      "borderMaxAlpha": 1
+    },
+    {
+      "path": "public/game/clan-war/v242/travelers/human-traveler-a/right/walk-00.png",
+      "sha256": "3a6af10d803a3f240f12784e5bfaa2d14e9da5913b96fbbbc243fa7eb8a150d0",
+      "dimensions": [
+        377,
+        580
+      ],
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaZeroPixels": 131917,
+      "meaningfulPixels": 76926,
+      "meaningfulBounds": [
+        7,
+        8,
+        369,
+        572
+      ],
+      "borderMaxAlpha": 1
+    },
+    {
+      "path": "public/game/clan-war/v242/travelers/human-traveler-a/right/walk-01.png",
+      "sha256": "0f0c675b2b9235775c59669e7d43668ce19e676a0828cc7e6e30bd2028d6a489",
+      "dimensions": [
+        222,
+        581
+      ],
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaZeroPixels": 59330,
+      "meaningfulPixels": 63562,
+      "meaningfulBounds": [
+        8,
+        8,
+        214,
+        573
+      ],
+      "borderMaxAlpha": 1
+    },
+    {
+      "path": "public/game/clan-war/v242/travelers/human-traveler-a/right/walk-02.png",
+      "sha256": "c429785935a0eb1ff1d32974fb7ed46c17c84e514776e092c60733287ed8183a",
+      "dimensions": [
+        391,
+        585
+      ],
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaZeroPixels": 142321,
+      "meaningfulPixels": 77010,
+      "meaningfulBounds": [
+        8,
+        8,
+        384,
+        578
+      ],
+      "borderMaxAlpha": 1
+    },
+    {
+      "path": "public/game/clan-war/v242/travelers/human-traveler-a/right/walk-03.png",
+      "sha256": "d5f542197c0862dd2f394416c7e096ad735624ea948fc1e1c4a2ff9bbbd159c7",
+      "dimensions": [
+        248,
+        584
+      ],
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaZeroPixels": 73596,
+      "meaningfulPixels": 63701,
+      "meaningfulBounds": [
+        8,
+        8,
+        240,
+        576
+      ],
+      "borderMaxAlpha": 1
+    },
+    {
+      "path": "public/game/clan-war/v242/units/u01/left/work-00.png",
+      "sha256": "fdc5c82a66a66a29aa5198a8ea38ccfdefc19e4f706461cddfabd730cd119061",
+      "dimensions": [
+        546,
+        521
+      ],
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaZeroPixels": 100953,
+      "meaningfulPixels": 142310,
+      "meaningfulBounds": [
+        8,
+        6,
+        538,
+        514
+      ],
+      "borderMaxAlpha": 2
+    },
+    {
+      "path": "public/game/clan-war/v242/units/u01/left/work-01.png",
+      "sha256": "55065da87897493a7ea12c132c92d7a0447af3532a5434f7b4b05637418e40a4",
+      "dimensions": [
+        536,
+        502
+      ],
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaZeroPixels": 72204,
+      "meaningfulPixels": 144004,
+      "meaningfulBounds": [
+        7,
+        7,
+        528,
+        494
+      ],
+      "borderMaxAlpha": 2
+    },
+    {
+      "path": "public/game/clan-war/v242/units/u01/left/work-02.png",
+      "sha256": "1d25d13543d286d2343db5d28171dcd17550ec08d76cd17edc2d7b7d4bd6b17f",
+      "dimensions": [
+        549,
+        488
+      ],
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaZeroPixels": 66883,
+      "meaningfulPixels": 146081,
+      "meaningfulBounds": [
+        8,
+        7,
+        541,
+        481
+      ],
+      "borderMaxAlpha": 2
+    },
+    {
+      "path": "public/game/clan-war/v242/units/u01/left/work-03.png",
+      "sha256": "14812f7341ba28e0fb76db8c1e21823aa2c9a661845f87356d02f838634058d5",
+      "dimensions": [
+        486,
+        503
+      ],
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaZeroPixels": 49291,
+      "meaningfulPixels": 139289,
+      "meaningfulBounds": [
+        8,
+        7,
+        478,
+        495
+      ],
+      "borderMaxAlpha": 1
+    },
+    {
+      "path": "public/game/clan-war/v242/units/u16/left/work-00.png",
+      "sha256": "9a35406cd550a215a3c1e8393b41a1e2c80ad34c3c94380a5cfc626e4cd0f291",
+      "dimensions": [
+        508,
+        507
+      ],
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaZeroPixels": 94623,
+      "meaningfulPixels": 138758,
+      "meaningfulBounds": [
+        7,
+        6,
+        500,
+        501
+      ],
+      "borderMaxAlpha": 1
+    },
+    {
+      "path": "public/game/clan-war/v242/units/u16/left/work-01.png",
+      "sha256": "a1938dc480f4b24edd999c4f622e98ac1e5106649ff155d8be912ef154527c0f",
+      "dimensions": [
+        528,
+        507
+      ],
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaZeroPixels": 103611,
+      "meaningfulPixels": 141002,
+      "meaningfulBounds": [
+        7,
+        7,
+        520,
+        501
+      ],
+      "borderMaxAlpha": 1
+    },
+    {
+      "path": "public/game/clan-war/v242/units/u16/left/work-02.png",
+      "sha256": "6d4acbeaebc1900ec46aafd50e578683bbf37a2817cf1aa7e5ae668c74ef7df6",
+      "dimensions": [
+        499,
+        507
+      ],
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaZeroPixels": 92701,
+      "meaningfulPixels": 140393,
+      "meaningfulBounds": [
+        8,
+        8,
+        491,
+        499
+      ],
+      "borderMaxAlpha": 1
+    },
+    {
+      "path": "public/game/clan-war/v242/units/u16/left/work-03.png",
+      "sha256": "ccbf5c612e895c5b23bbcab39ccce9b14c3c058633f5ac0e65993a39128d3e3e",
+      "dimensions": [
+        524,
+        506
+      ],
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaZeroPixels": 107878,
+      "meaningfulPixels": 136483,
+      "meaningfulBounds": [
+        7,
+        8,
+        516,
+        498
+      ],
+      "borderMaxAlpha": 2
+    },
+    {
+      "path": "public/game/clan-war/v242/travelers/human-traveler-a/left/walk-00.png",
+      "sha256": "d365fe60da90ac53dd8faa4bbb233550b222c5845ceb25a2fe580c79675355a0",
+      "dimensions": [
+        392,
+        582
+      ],
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaZeroPixels": 141421,
+      "meaningfulPixels": 76483,
+      "meaningfulBounds": [
+        8,
+        8,
+        385,
+        574
+      ],
+      "borderMaxAlpha": 1
+    },
+    {
+      "path": "public/game/clan-war/v242/travelers/human-traveler-a/left/walk-01.png",
+      "sha256": "b2eab47abab520e340d58eaec493179c8ed4764f0b08e19392e4552505e99f6f",
+      "dimensions": [
+        236,
+        583
+      ],
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaZeroPixels": 66698,
+      "meaningfulPixels": 64344,
+      "meaningfulBounds": [
+        8,
+        8,
+        228,
+        576
+      ],
+      "borderMaxAlpha": 1
+    },
+    {
+      "path": "public/game/clan-war/v242/travelers/human-traveler-a/left/walk-02.png",
+      "sha256": "ac092ff6f4d94ca480839b78722bea4172236eb1f239d605b26e796d779f801d",
+      "dimensions": [
+        400,
+        576
+      ],
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaZeroPixels": 145244,
+      "meaningfulPixels": 75787,
+      "meaningfulBounds": [
+        8,
+        8,
+        392,
+        568
+      ],
+      "borderMaxAlpha": 1
+    },
+    {
+      "path": "public/game/clan-war/v242/travelers/human-traveler-a/left/walk-03.png",
+      "sha256": "8cc943408bfd0b73fc088f497cdf510904f471ba06d3a012d19db49e7690fd46",
+      "dimensions": [
+        240,
+        580
+      ],
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaZeroPixels": 65037,
+      "meaningfulPixels": 65365,
+      "meaningfulBounds": [
+        8,
+        8,
+        233,
+        572
+      ],
+      "borderMaxAlpha": 1
+    },
+    {
+      "path": "public/game/clan-war/v242/travelers/human-traveler-b/right/walk-00.png",
+      "sha256": "a08222c93267b7564e41910c086aa519be7f51aff89cd2308b545890b605c6bd",
+      "dimensions": [
+        377,
+        574
+      ],
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaZeroPixels": 129279,
+      "meaningfulPixels": 77326,
+      "meaningfulBounds": [
+        8,
+        8,
+        370,
+        566
+      ],
+      "borderMaxAlpha": 1
+    },
+    {
+      "path": "public/game/clan-war/v242/travelers/human-traveler-b/right/walk-01.png",
+      "sha256": "ac7ff251ffba27ebb8096233162b2a0d2170f05f9bae2f51c060b39e7379d355",
+      "dimensions": [
+        239,
+        573
+      ],
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaZeroPixels": 65191,
+      "meaningfulPixels": 64311,
+      "meaningfulBounds": [
+        8,
+        8,
+        231,
+        565
+      ],
+      "borderMaxAlpha": 2
+    },
+    {
+      "path": "public/game/clan-war/v242/travelers/human-traveler-b/right/walk-02.png",
+      "sha256": "ecf851f0e7f3712b7b2bd33e158836ab39d39a6b9b0fd2df5f17f88ddf483b39",
+      "dimensions": [
+        426,
+        577
+      ],
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaZeroPixels": 156063,
+      "meaningfulPixels": 79139,
+      "meaningfulBounds": [
+        8,
+        8,
+        418,
+        571
+      ],
+      "borderMaxAlpha": 1
+    },
+    {
+      "path": "public/game/clan-war/v242/travelers/human-traveler-b/right/walk-03.png",
+      "sha256": "0e26804258b4cd1ac495fc8dcc424c06a09c54aca6eb7e932b64d9532a4dbcfa",
+      "dimensions": [
+        249,
+        577
+      ],
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaZeroPixels": 69430,
+      "meaningfulPixels": 67069,
+      "meaningfulBounds": [
+        8,
+        8,
+        241,
+        571
+      ],
+      "borderMaxAlpha": 1
+    },
+    {
+      "path": "public/game/clan-war/v242/units/u16/right/carry-00.png",
+      "sha256": "c7bc6df11c044217304ef896ac5ad4477a8f8408363f6d34357fe25a87946450",
+      "dimensions": [
+        447,
+        572
+      ],
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaZeroPixels": 144975,
+      "meaningfulPixels": 99151,
+      "meaningfulBounds": [
+        8,
+        8,
+        439,
+        564
+      ],
+      "borderMaxAlpha": 2
+    },
+    {
+      "path": "public/game/clan-war/v242/units/u16/right/carry-01.png",
+      "sha256": "5fd36a9055335df092105df01216dc9a23e0420f3191a94ad7aec90f4179b517",
+      "dimensions": [
+        375,
+        573
+      ],
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaZeroPixels": 112386,
+      "meaningfulPixels": 93489,
+      "meaningfulBounds": [
+        8,
+        7,
+        367,
+        565
+      ],
+      "borderMaxAlpha": 2
+    },
+    {
+      "path": "public/game/clan-war/v242/units/u16/right/carry-02.png",
+      "sha256": "ba9aacfc6995bea9a06a9f7895abea0e50817b4b8017abba7b6b1620f62b1f97",
+      "dimensions": [
+        452,
+        572
+      ],
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaZeroPixels": 147690,
+      "meaningfulPixels": 98378,
+      "meaningfulBounds": [
+        8,
+        8,
+        444,
+        564
+      ],
+      "borderMaxAlpha": 1
+    },
+    {
+      "path": "public/game/clan-war/v242/units/u16/right/carry-03.png",
+      "sha256": "cfc4a8516275a201b1786bea728e97e9716ab6a5a3840fa38223871de707586c",
+      "dimensions": [
+        362,
+        574
+      ],
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaZeroPixels": 100265,
+      "meaningfulPixels": 96624,
+      "meaningfulBounds": [
+        8,
+        8,
+        354,
+        566
+      ],
+      "borderMaxAlpha": 1
+    },
+    {
+      "path": "public/game/clan-war/v242/units/u16/right/walk-00.png",
+      "sha256": "57997b49dda790ee3bcdb399c3da86cacac799dc53ed19892b05edeb91c9cecd",
+      "dimensions": [
+        460,
+        586
+      ],
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaZeroPixels": 138917,
+      "meaningfulPixels": 104336,
+      "meaningfulBounds": [
+        6,
+        8,
+        452,
+        578
+      ],
+      "borderMaxAlpha": 1
+    },
+    {
+      "path": "public/game/clan-war/v242/units/u16/right/walk-01.png",
+      "sha256": "3da91f22a161a5a9367aade20e9b9ea0d852890d937b44472c55173203e269be",
+      "dimensions": [
+        338,
+        594
+      ],
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaZeroPixels": 84425,
+      "meaningfulPixels": 97206,
+      "meaningfulBounds": [
+        8,
+        8,
+        331,
+        586
+      ],
+      "borderMaxAlpha": 1
+    },
+    {
+      "path": "public/game/clan-war/v242/units/u16/right/walk-02.png",
+      "sha256": "1d543e1f9b00c71a6035295763d6f97a6fb974f4b789fc40c247a4c1f6ddf89b",
+      "dimensions": [
+        468,
+        589
+      ],
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaZeroPixels": 138992,
+      "meaningfulPixels": 100867,
+      "meaningfulBounds": [
+        6,
+        7,
+        460,
+        581
+      ],
+      "borderMaxAlpha": 2
+    },
+    {
+      "path": "public/game/clan-war/v242/units/u16/right/walk-03.png",
+      "sha256": "aa698227515895011f4d015157eb9f114634f93362a91fc3588bab4966654ee9",
+      "dimensions": [
+        350,
+        592
+      ],
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaZeroPixels": 98134,
+      "meaningfulPixels": 90763,
+      "meaningfulBounds": [
+        8,
+        8,
+        342,
+        584
+      ],
+      "borderMaxAlpha": 1
+    },
+    {
+      "path": "public/game/clan-war/v242/travelers/human-traveler-b/left/walk-00.png",
+      "sha256": "e7cb7bb79e21b32952718a2a8a3ac3a41fd1079b05b4563b9a15a36cd14575b3",
+      "dimensions": [
+        419,
+        572
+      ],
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaZeroPixels": 140536,
+      "meaningfulPixels": 81783,
+      "meaningfulBounds": [
+        7,
+        8,
+        411,
+        564
+      ],
+      "borderMaxAlpha": 1
+    },
+    {
+      "path": "public/game/clan-war/v242/travelers/human-traveler-b/left/walk-01.png",
+      "sha256": "761fa43739fd64cf1b2c6cbedc033a29e5509e5ca4f86301252b4e74b9b55eee",
+      "dimensions": [
+        267,
+        574
+      ],
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaZeroPixels": 69989,
+      "meaningfulPixels": 71658,
+      "meaningfulBounds": [
+        8,
+        8,
+        259,
+        567
+      ],
+      "borderMaxAlpha": 1
+    },
+    {
+      "path": "public/game/clan-war/v242/travelers/human-traveler-b/left/walk-02.png",
+      "sha256": "961dcc3560b0e6d1d9e0ae20021b8590fbd04123d3967630b6aee418a316399c",
+      "dimensions": [
+        449,
+        573
+      ],
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaZeroPixels": 159463,
+      "meaningfulPixels": 82078,
+      "meaningfulBounds": [
+        7,
+        8,
+        441,
+        566
+      ],
+      "borderMaxAlpha": 1
+    },
+    {
+      "path": "public/game/clan-war/v242/travelers/human-traveler-b/left/walk-03.png",
+      "sha256": "53bf656aefc5160c87f75ed3686cbeeb6c19289bf39534cb9515faa528b579b5",
+      "dimensions": [
+        247,
+        577
+      ],
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaZeroPixels": 63616,
+      "meaningfulPixels": 69389,
+      "meaningfulBounds": [
+        8,
+        7,
+        239,
+        571
+      ],
+      "borderMaxAlpha": 1
+    },
+    {
+      "path": "public/game/clan-war/v242/units/u16/left/walk-00.png",
+      "sha256": "78c34fc4e83d02b9e8e31feb7d6a1c153a551496f918dda21576b2926953c39c",
+      "dimensions": [
+        457,
+        595
+      ],
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaZeroPixels": 139774,
+      "meaningfulPixels": 105239,
+      "meaningfulBounds": [
+        8,
+        8,
+        450,
+        587
+      ],
+      "borderMaxAlpha": 1
+    },
+    {
+      "path": "public/game/clan-war/v242/units/u16/left/walk-01.png",
+      "sha256": "a91f26650aa57ce5f69c7848096b2561605e1fba8d0c0c6afaebd46aa898fcc1",
+      "dimensions": [
+        326,
+        596
+      ],
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaZeroPixels": 84779,
+      "meaningfulPixels": 95041,
+      "meaningfulBounds": [
+        8,
+        7,
+        318,
+        588
+      ],
+      "borderMaxAlpha": 1
+    },
+    {
+      "path": "public/game/clan-war/v242/units/u16/left/walk-02.png",
+      "sha256": "822493233ab43f558a80a8c19ad218a641b76382f87fcc051a241137ceb1e848",
+      "dimensions": [
+        470,
+        593
+      ],
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaZeroPixels": 144709,
+      "meaningfulPixels": 103823,
+      "meaningfulBounds": [
+        8,
+        7,
+        462,
+        585
+      ],
+      "borderMaxAlpha": 1
+    },
+    {
+      "path": "public/game/clan-war/v242/units/u16/left/walk-03.png",
+      "sha256": "86f3960fbab5f31a01d838e6c75820f0442a364b6ab8df1f0f4a7d653d60ea90",
+      "dimensions": [
+        313,
+        594
+      ],
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaZeroPixels": 79198,
+      "meaningfulPixels": 90102,
+      "meaningfulBounds": [
+        6,
+        7,
+        306,
+        586
+      ],
+      "borderMaxAlpha": 1
+    },
+    {
+      "path": "public/game/clan-war/v242/units/u16/left/carry-00.png",
+      "sha256": "cac303b1852656ee7e82754d542bd9606072081631a54bd67fe0cf6f14ef636b",
+      "dimensions": [
+        421,
+        543
+      ],
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaZeroPixels": 127282,
+      "meaningfulPixels": 87132,
+      "meaningfulBounds": [
+        8,
+        8,
+        413,
+        535
+      ],
+      "borderMaxAlpha": 1
+    },
+    {
+      "path": "public/game/clan-war/v242/units/u16/left/carry-01.png",
+      "sha256": "e4d9ce05da6e7dbf154cae4e37892fc40f4988eca5a454c16a2e26f78b0155af",
+      "dimensions": [
+        285,
+        539
+      ],
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaZeroPixels": 65317,
+      "meaningfulPixels": 77924,
+      "meaningfulBounds": [
+        8,
+        7,
+        277,
+        531
+      ],
+      "borderMaxAlpha": 2
+    },
+    {
+      "path": "public/game/clan-war/v242/units/u16/left/carry-02.png",
+      "sha256": "f5a4e9f41be112fd94ea342382aa9dfd77aaad48b2eb7cbed19d0989da98555b",
+      "dimensions": [
+        383,
+        544
+      ],
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaZeroPixels": 109154,
+      "meaningfulPixels": 85697,
+      "meaningfulBounds": [
+        8,
+        7,
+        375,
+        536
+      ],
+      "borderMaxAlpha": 1
+    },
+    {
+      "path": "public/game/clan-war/v242/units/u16/left/carry-03.png",
+      "sha256": "15cb5dc3fd6e9475ea6237c2495785c54aad3608d0abc0903e9e9a57e2563fe1",
+      "dimensions": [
+        291,
+        544
+      ],
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaZeroPixels": 71814,
+      "meaningfulPixels": 77361,
+      "meaningfulBounds": [
+        6,
+        8,
+        284,
+        536
+      ],
+      "borderMaxAlpha": 1
+    },
+    {
+      "path": "public/game/clan-war/v242/terrain/mission-human-tracks.png",
+      "sha256": "a88057292186054adba9f02d231279fe766f294a70fa3e5835d23415f1494c05",
+      "dimensions": [
+        1443,
+        984
+      ],
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        254
+      ],
+      "alphaZeroPixels": 1184607,
+      "meaningfulPixels": 213098,
+      "meaningfulBounds": [
+        8,
+        8,
+        1435,
+        977
+      ],
+      "borderMaxAlpha": 1
+    },
+    {
+      "path": "public/game/clan-war/v242/terrain/mission-trap-folded.png",
+      "sha256": "0cb7e4b7f6bdb3de64d5d961cd5677631a16c99c4f5e9d2028ca13a878b82059",
+      "dimensions": [
+        1128,
+        851
+      ],
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        254
+      ],
+      "alphaZeroPixels": 330505,
+      "meaningfulPixels": 616713,
+      "meaningfulBounds": [
+        8,
+        8,
+        1121,
+        843
+      ],
+      "borderMaxAlpha": 1
+    },
+    {
+      "path": "public/game/clan-war/v242/terrain/mission-prey-tracks.png",
+      "sha256": "eee4e07518c89a3a37c6b2020244c13290bfaf09010521298d2e35316f25999e",
+      "dimensions": [
+        1405,
+        895
+      ],
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        254
+      ],
+      "alphaZeroPixels": 1017751,
+      "meaningfulPixels": 220587,
+      "meaningfulBounds": [
+        7,
+        7,
+        1397,
+        887
+      ],
+      "borderMaxAlpha": 1
+    },
+    {
+      "path": "public/game/clan-war/v242/terrain/mission-trap-set.png",
+      "sha256": "54bdf5460b3d5e329230f46d191b43db2d6e4547529fa633e1470a8fb2c2138d",
+      "dimensions": [
+        1131,
+        854
+      ],
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        254
+      ],
+      "alphaZeroPixels": 322535,
+      "meaningfulPixels": 627182,
+      "meaningfulBounds": [
+        7,
+        7,
+        1124,
+        846
+      ],
+      "borderMaxAlpha": 1
+    },
+    {
+      "path": "public/assets/produced-bodies/classic-balanced-alpha-equipped-front-lot13.png",
+      "sha256": "e620d169ecc70f2ef4c51294d2fd2b6b669c08f3391bc1b035d138063487fb3a",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        254
+      ],
+      "alphaZeroPixels": 963218,
+      "meaningfulPixels": 546489,
+      "meaningfulBounds": [
+        46,
+        80,
+        970,
+        1510
+      ],
+      "borderMaxAlpha": 1
+    },
+    {
+      "path": "public/assets/produced-arsenal/viking-battle-axe-phg.png",
+      "sha256": "1fa144ae51363f4071764bfcbd76daa43bdb00e5f15974ab15a2c4835d275778",
+      "dimensions": [
+        1025,
+        1535
+      ],
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaZeroPixels": 1359752,
+      "meaningfulPixels": 192270,
+      "meaningfulBounds": [
+        267,
+        62,
+        744,
+        1501
+      ],
+      "borderMaxAlpha": 0
+    },
+    {
+      "path": "public/assets/produced-arsenal/valkyrie-norse-hammer-phg.png",
+      "sha256": "84aecfb905002b10fb653b8107f0b928b9d523e2b338973f3d1b7ef22ce64941",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        254
+      ],
+      "alphaZeroPixels": 1324343,
+      "meaningfulPixels": 226293,
+      "meaningfulBounds": [
+        249,
+        35,
+        770,
+        1507
+      ],
+      "borderMaxAlpha": 1
+    }
+  ],
+  "decodedCropChecks": [
+    {
+      "path": "public/game/clan-war/v242/units/u01/right/work-00.png",
+      "source": "art-source/clan-war-v242/sources/u01-work-right.png",
+      "sourceRect": [
+        84,
+        26,
+        516,
+        543
+      ],
+      "rawPixelSha256": "f9f4337d8e5043dc0bb6b242c7325cbf3f8bcf53b85394b2106bba49d86b2b63",
+      "decodedRgbaSamplesMatch": true
+    },
+    {
+      "path": "public/game/clan-war/v242/units/u01/right/work-01.png",
+      "source": "art-source/clan-war-v242/sources/u01-work-right.png",
+      "sourceRect": [
+        739,
+        48,
+        519,
+        521
+      ],
+      "rawPixelSha256": "e0d1b93a7397e74d4498140fb141746c73004cc7f66fcdefced114a362ba2be1",
+      "decodedRgbaSamplesMatch": true
+    },
+    {
+      "path": "public/game/clan-war/v242/units/u01/right/work-02.png",
+      "source": "art-source/clan-war-v242/sources/u01-work-right.png",
+      "sourceRect": [
+        85,
+        659,
+        533,
+        504
+      ],
+      "rawPixelSha256": "22c44b0df89fd67536c5c2f10b2530e0e1d585ed40a0c14dd9b19206020ac01b",
+      "decodedRgbaSamplesMatch": true
+    },
+    {
+      "path": "public/game/clan-war/v242/units/u01/right/work-03.png",
+      "source": "art-source/clan-war-v242/sources/u01-work-right.png",
+      "sourceRect": [
+        748,
+        628,
+        435,
+        535
+      ],
+      "rawPixelSha256": "8cc1ae06104c5500ba4bcf91eccb6af00060154ef55ec663c0eb80390f393fef",
+      "decodedRgbaSamplesMatch": true
+    },
+    {
+      "path": "public/game/clan-war/v242/units/u16/right/work-00.png",
+      "source": "art-source/clan-war-v242/sources/u16-work-right.png",
+      "sourceRect": [
+        53,
+        28,
+        550,
+        493
+      ],
+      "rawPixelSha256": "df14b164626507d88409c6254cf5aad55f2f0e8e4bd19ba335226c4e81f98b54",
+      "decodedRgbaSamplesMatch": true
+    },
+    {
+      "path": "public/game/clan-war/v242/units/u16/right/work-01.png",
+      "source": "art-source/clan-war-v242/sources/u16-work-right.png",
+      "sourceRect": [
+        717,
+        28,
+        541,
+        493
+      ],
+      "rawPixelSha256": "851623a33b7b67a577dbca1d21f351572a4fbf1981297bf1234c3e025ad934c4",
+      "decodedRgbaSamplesMatch": true
+    },
+    {
+      "path": "public/game/clan-war/v242/units/u16/right/work-02.png",
+      "source": "art-source/clan-war-v242/sources/u16-work-right.png",
+      "sourceRect": [
+        56,
+        666,
+        529,
+        496
+      ],
+      "rawPixelSha256": "ecedd53deec8579e03efbdacb84c8937b5291636cc4d5b6c3de1ffa1efa638e8",
+      "decodedRgbaSamplesMatch": true
+    },
+    {
+      "path": "public/game/clan-war/v242/units/u16/right/work-03.png",
+      "source": "art-source/clan-war-v242/sources/u16-work-right.png",
+      "sourceRect": [
+        717,
+        662,
+        510,
+        500
+      ],
+      "rawPixelSha256": "dd0926d4abc10f4f7a7a9170e2d6159377d46c82dbf64a829a482ffaa158c435",
+      "decodedRgbaSamplesMatch": true
+    },
+    {
+      "path": "public/game/clan-war/v242/travelers/human-traveler-a/right/walk-00.png",
+      "source": "art-source/clan-war-v242/sources/traveler-a-right.png",
+      "sourceRect": [
+        124,
+        8,
+        377,
+        580
+      ],
+      "rawPixelSha256": "d783c5f989a8bbbbd33cac7b2565f7f826cf3722f75e2443f0eac457b3655f1e",
+      "decodedRgbaSamplesMatch": true
+    },
+    {
+      "path": "public/game/clan-war/v242/travelers/human-traveler-a/right/walk-01.png",
+      "source": "art-source/clan-war-v242/sources/traveler-a-right.png",
+      "sourceRect": [
+        818,
+        10,
+        222,
+        581
+      ],
+      "rawPixelSha256": "5484d3fad08d7d73ca54f971a0ff9c8709adfc607b5f2a6e407ce8e6a9bb5d1e",
+      "decodedRgbaSamplesMatch": true
+    },
+    {
+      "path": "public/game/clan-war/v242/travelers/human-traveler-a/right/walk-02.png",
+      "source": "art-source/clan-war-v242/sources/traveler-a-right.png",
+      "sourceRect": [
+        125,
+        637,
+        391,
+        585
+      ],
+      "rawPixelSha256": "722d67e7e2ac7f43a28cbc0cada45e89a4b634fbe090bda2d6406b4f409d5b0b",
+      "decodedRgbaSamplesMatch": true
+    },
+    {
+      "path": "public/game/clan-war/v242/travelers/human-traveler-a/right/walk-03.png",
+      "source": "art-source/clan-war-v242/sources/traveler-a-right.png",
+      "sourceRect": [
+        809,
+        639,
+        248,
+        584
+      ],
+      "rawPixelSha256": "aa541b80a8d838c5b2546319295fd12fa1ab355df9ac614339415812024005ac",
+      "decodedRgbaSamplesMatch": true
+    },
+    {
+      "path": "public/game/clan-war/v242/units/u01/left/work-00.png",
+      "source": "art-source/clan-war-v242/sources/u01-work-left.png",
+      "sourceRect": [
+        55,
+        33,
+        546,
+        521
+      ],
+      "rawPixelSha256": "9489d0085456691b37bc83d8de89d061178fd8cad2ccf56f8c577fce07db5f2d",
+      "decodedRgbaSamplesMatch": true
+    },
+    {
+      "path": "public/game/clan-war/v242/units/u01/left/work-01.png",
+      "source": "art-source/clan-war-v242/sources/u01-work-left.png",
+      "sourceRect": [
+        711,
+        52,
+        536,
+        502
+      ],
+      "rawPixelSha256": "484d07d842a2b2b0739f45cd4b5806df6bd25c9eea495ee5a3c9fa67a96bee12",
+      "decodedRgbaSamplesMatch": true
+    },
+    {
+      "path": "public/game/clan-war/v242/units/u01/left/work-02.png",
+      "source": "art-source/clan-war-v242/sources/u01-work-left.png",
+      "sourceRect": [
+        52,
+        657,
+        549,
+        488
+      ],
+      "rawPixelSha256": "00880c0729d94b32e7103cde77cca95cc613cf261d08fef2cfa871f3a5ca0ab7",
+      "decodedRgbaSamplesMatch": true
+    },
+    {
+      "path": "public/game/clan-war/v242/units/u01/left/work-03.png",
+      "source": "art-source/clan-war-v242/sources/u01-work-left.png",
+      "sourceRect": [
+        761,
+        644,
+        486,
+        503
+      ],
+      "rawPixelSha256": "eadc48751a2a6e78d001204e24cb4b58019f5da91559928854b510ad3cecd3b1",
+      "decodedRgbaSamplesMatch": true
+    },
+    {
+      "path": "public/game/clan-war/v242/units/u16/left/work-00.png",
+      "source": "art-source/clan-war-v242/sources/u16-work-left.png",
+      "sourceRect": [
+        107,
+        30,
+        508,
+        507
+      ],
+      "rawPixelSha256": "99302927073ea71f466fe18ad806df4fba8a03c3e772fb4afe5dc05c31109460",
+      "decodedRgbaSamplesMatch": true
+    },
+    {
+      "path": "public/game/clan-war/v242/units/u16/left/work-01.png",
+      "source": "art-source/clan-war-v242/sources/u16-work-left.png",
+      "sourceRect": [
+        743,
+        30,
+        528,
+        507
+      ],
+      "rawPixelSha256": "a2657365604bc81d982b6ae2b6c875c6a19acbe52c7e3e0bbe097b4f35aae4c0",
+      "decodedRgbaSamplesMatch": true
+    },
+    {
+      "path": "public/game/clan-war/v242/units/u16/left/work-02.png",
+      "source": "art-source/clan-war-v242/sources/u16-work-left.png",
+      "sourceRect": [
+        116,
+        631,
+        499,
+        507
+      ],
+      "rawPixelSha256": "26ca61e61f6020a4ae063e5035914966c5193c764d47e3dd4522d477ebbe4df1",
+      "decodedRgbaSamplesMatch": true
+    },
+    {
+      "path": "public/game/clan-war/v242/units/u16/left/work-03.png",
+      "source": "art-source/clan-war-v242/sources/u16-work-left.png",
+      "sourceRect": [
+        747,
+        631,
+        524,
+        506
+      ],
+      "rawPixelSha256": "f84e2121922241638110ea80f1f2bf7ebcb3ad2436ccdf2ecfafe5d2da5abd4f",
+      "decodedRgbaSamplesMatch": true
+    },
+    {
+      "path": "public/game/clan-war/v242/travelers/human-traveler-a/left/walk-00.png",
+      "source": "art-source/clan-war-v242/sources/traveler-a-left.png",
+      "sourceRect": [
+        115,
+        8,
+        392,
+        582
+      ],
+      "rawPixelSha256": "f6419222485f14b92843db41a9f091c16e075b4e3a52c295a555328be2a2d6fc",
+      "decodedRgbaSamplesMatch": true
+    },
+    {
+      "path": "public/game/clan-war/v242/travelers/human-traveler-a/left/walk-01.png",
+      "source": "art-source/clan-war-v242/sources/traveler-a-left.png",
+      "sourceRect": [
+        823,
+        8,
+        236,
+        583
+      ],
+      "rawPixelSha256": "52ba83ddbc64311c08c6b38c6601d178248a0b4e3547db2a46692270baea04d3",
+      "decodedRgbaSamplesMatch": true
+    },
+    {
+      "path": "public/game/clan-war/v242/travelers/human-traveler-a/left/walk-02.png",
+      "source": "art-source/clan-war-v242/sources/traveler-a-left.png",
+      "sourceRect": [
+        111,
+        640,
+        400,
+        576
+      ],
+      "rawPixelSha256": "ab82585ab831f44b31201a346aafaa3881bb1ead359d70154ce154a976ba0e11",
+      "decodedRgbaSamplesMatch": true
+    },
+    {
+      "path": "public/game/clan-war/v242/travelers/human-traveler-a/left/walk-03.png",
+      "source": "art-source/clan-war-v242/sources/traveler-a-left.png",
+      "sourceRect": [
+        819,
+        640,
+        240,
+        580
+      ],
+      "rawPixelSha256": "82b65b9995ccca57c2c9e0231e09b51affe4829bf05fae2d552b0a0a2c1611b2",
+      "decodedRgbaSamplesMatch": true
+    },
+    {
+      "path": "public/game/clan-war/v242/travelers/human-traveler-b/right/walk-00.png",
+      "source": "art-source/clan-war-v242/sources/traveler-b-right.png",
+      "sourceRect": [
+        134,
+        1,
+        377,
+        574
+      ],
+      "rawPixelSha256": "344d3b1f9a4ac411be2123bbcf0e14cbaa12aef96da1cfafa1a074509ec90a27",
+      "decodedRgbaSamplesMatch": true
+    },
+    {
+      "path": "public/game/clan-war/v242/travelers/human-traveler-b/right/walk-01.png",
+      "source": "art-source/clan-war-v242/sources/traveler-b-right.png",
+      "sourceRect": [
+        809,
+        2,
+        239,
+        573
+      ],
+      "rawPixelSha256": "3611ac0fb8d58813e8607ab257ff8e4af394c688466c74a8713551fc2da0196e",
+      "decodedRgbaSamplesMatch": true
+    },
+    {
+      "path": "public/game/clan-war/v242/travelers/human-traveler-b/right/walk-02.png",
+      "source": "art-source/clan-war-v242/sources/traveler-b-right.png",
+      "sourceRect": [
+        125,
+        609,
+        426,
+        577
+      ],
+      "rawPixelSha256": "ef387512449cf7efdcee2e7e75533818195616bd7361995c75ffb12d2195102a",
+      "decodedRgbaSamplesMatch": true
+    },
+    {
+      "path": "public/game/clan-war/v242/travelers/human-traveler-b/right/walk-03.png",
+      "source": "art-source/clan-war-v242/sources/traveler-b-right.png",
+      "sourceRect": [
+        823,
+        605,
+        249,
+        577
+      ],
+      "rawPixelSha256": "f093c02ac542a739932b09f69676f01a9be92063dc3dc6c538ae15d0e475d501",
+      "decodedRgbaSamplesMatch": true
+    },
+    {
+      "path": "public/game/clan-war/v242/units/u16/right/carry-00.png",
+      "source": "art-source/clan-war-v242/sources/u16-carry-right.png",
+      "sourceRect": [
+        40,
+        4,
+        447,
+        572
+      ],
+      "rawPixelSha256": "3ff0207633e28f33bf4c695559ee1e1ff1f2e7f4373b1f11c12e97b1a3ca59a9",
+      "decodedRgbaSamplesMatch": true
+    },
+    {
+      "path": "public/game/clan-war/v242/units/u16/right/carry-01.png",
+      "source": "art-source/clan-war-v242/sources/u16-carry-right.png",
+      "sourceRect": [
+        715,
+        4,
+        375,
+        573
+      ],
+      "rawPixelSha256": "db7a5136067bc9c843b3afa8295000ef419f15ee97361673c8bc9aa1a7c87bca",
+      "decodedRgbaSamplesMatch": true
+    },
+    {
+      "path": "public/game/clan-war/v242/units/u16/right/carry-02.png",
+      "source": "art-source/clan-war-v242/sources/u16-carry-right.png",
+      "sourceRect": [
+        45,
+        704,
+        452,
+        572
+      ],
+      "rawPixelSha256": "aedfdd9667cbd27764d1566079b2b6392eca389a8cae98238b3a0a1d120bc8b8",
+      "decodedRgbaSamplesMatch": true
+    },
+    {
+      "path": "public/game/clan-war/v242/units/u16/right/carry-03.png",
+      "source": "art-source/clan-war-v242/sources/u16-carry-right.png",
+      "sourceRect": [
+        730,
+        703,
+        362,
+        574
+      ],
+      "rawPixelSha256": "ef17df150da0a139b8170db32fff02bbeb972c0fe689ce4f75133a3cdb7b7ce9",
+      "decodedRgbaSamplesMatch": true
+    },
+    {
+      "path": "public/game/clan-war/v242/units/u16/right/walk-00.png",
+      "source": "art-source/clan-war-v242/sources/u16-unladen-right.png",
+      "sourceRect": [
+        94,
+        7,
+        460,
+        586
+      ],
+      "rawPixelSha256": "9b4f363272df3dd1cd142ca7b66fd6eac5aad2161bad1686e98a07fe8108c349",
+      "decodedRgbaSamplesMatch": true
+    },
+    {
+      "path": "public/game/clan-war/v242/units/u16/right/walk-01.png",
+      "source": "art-source/clan-war-v242/sources/u16-unladen-right.png",
+      "sourceRect": [
+        682,
+        7,
+        338,
+        594
+      ],
+      "rawPixelSha256": "8ba6bdca5a4ef419aceb22517f1ed94a8e0c797249b14bf837e3c213a73fd2b0",
+      "decodedRgbaSamplesMatch": true
+    },
+    {
+      "path": "public/game/clan-war/v242/units/u16/right/walk-02.png",
+      "source": "art-source/clan-war-v242/sources/u16-unladen-right.png",
+      "sourceRect": [
+        94,
+        676,
+        468,
+        589
+      ],
+      "rawPixelSha256": "54d5b9ba648090cc91a6b4f6b75794cfb09473ac11f4d5cc478e4f39fca79f0a",
+      "decodedRgbaSamplesMatch": true
+    },
+    {
+      "path": "public/game/clan-war/v242/units/u16/right/walk-03.png",
+      "source": "art-source/clan-war-v242/sources/u16-unladen-right.png",
+      "sourceRect": [
+        718,
+        676,
+        350,
+        592
+      ],
+      "rawPixelSha256": "0c920e7fe25486f5c0d533e1073ceaa1e0b68cbc4591e99d10eaed88a54d9131",
+      "decodedRgbaSamplesMatch": true
+    },
+    {
+      "path": "public/game/clan-war/v242/travelers/human-traveler-b/left/walk-00.png",
+      "source": "art-source/clan-war-v242/sources/traveler-b-left.png",
+      "sourceRect": [
+        132,
+        6,
+        419,
+        572
+      ],
+      "rawPixelSha256": "95f913da9f114b1ca977e3267cbd297840bc52981c40d121bed3bef7ce9864a8",
+      "decodedRgbaSamplesMatch": true
+    },
+    {
+      "path": "public/game/clan-war/v242/travelers/human-traveler-b/left/walk-01.png",
+      "source": "art-source/clan-war-v242/sources/traveler-b-left.png",
+      "sourceRect": [
+        831,
+        6,
+        267,
+        574
+      ],
+      "rawPixelSha256": "ed495a13c8372564636ec1e9af5e43040bbce2d4e60d5bf112fde78298219688",
+      "decodedRgbaSamplesMatch": true
+    },
+    {
+      "path": "public/game/clan-war/v242/travelers/human-traveler-b/left/walk-02.png",
+      "source": "art-source/clan-war-v242/sources/traveler-b-left.png",
+      "sourceRect": [
+        125,
+        608,
+        449,
+        573
+      ],
+      "rawPixelSha256": "4b6e1fc033f1658542df09ddd337df968933f7d63a4855ed1f4034927c2b2f6b",
+      "decodedRgbaSamplesMatch": true
+    },
+    {
+      "path": "public/game/clan-war/v242/travelers/human-traveler-b/left/walk-03.png",
+      "source": "art-source/clan-war-v242/sources/traveler-b-left.png",
+      "sourceRect": [
+        852,
+        610,
+        247,
+        577
+      ],
+      "rawPixelSha256": "9701deb2ab1bcf3339087883c22bb2b8397412b9f7675f7e7d7f03e42f06558d",
+      "decodedRgbaSamplesMatch": true
+    },
+    {
+      "path": "public/game/clan-war/v242/units/u16/left/walk-00.png",
+      "source": "art-source/clan-war-v242/sources/u16-unladen-left.png",
+      "sourceRect": [
+        80,
+        8,
+        457,
+        595
+      ],
+      "rawPixelSha256": "ba51bb579009f203432449de3dd9959fc7be495d801a424ec85fb99fcf889054",
+      "decodedRgbaSamplesMatch": true
+    },
+    {
+      "path": "public/game/clan-war/v242/units/u16/left/walk-01.png",
+      "source": "art-source/clan-war-v242/sources/u16-unladen-left.png",
+      "sourceRect": [
+        706,
+        8,
+        326,
+        596
+      ],
+      "rawPixelSha256": "dbd71e50f5cc765d38aa1607189ff267273dbaf273fb5e730b469846cce73181",
+      "decodedRgbaSamplesMatch": true
+    },
+    {
+      "path": "public/game/clan-war/v242/units/u16/left/walk-02.png",
+      "source": "art-source/clan-war-v242/sources/u16-unladen-left.png",
+      "sourceRect": [
+        73,
+        668,
+        470,
+        593
+      ],
+      "rawPixelSha256": "6d172db3285e424ac7801af30c4429c9718468aa6e50c073db1e12f4e81d254f",
+      "decodedRgbaSamplesMatch": true
+    },
+    {
+      "path": "public/game/clan-war/v242/units/u16/left/walk-03.png",
+      "source": "art-source/clan-war-v242/sources/u16-unladen-left.png",
+      "sourceRect": [
+        727,
+        668,
+        313,
+        594
+      ],
+      "rawPixelSha256": "b2e4b5f75a83a8de3ad18183191dcb547a334832c54ac0449ed260a42c52a7a2",
+      "decodedRgbaSamplesMatch": true
+    },
+    {
+      "path": "public/game/clan-war/v242/units/u16/left/carry-00.png",
+      "source": "art-source/clan-war-v242/sources/u16-carry-left-corrected.png",
+      "sourceRect": [
+        133,
+        3,
+        421,
+        543
+      ],
+      "rawPixelSha256": "98d868703c57ed4aa11daab78db635ca593246fec10c6e171255db9a50cbfa7d",
+      "decodedRgbaSamplesMatch": true
+    },
+    {
+      "path": "public/game/clan-war/v242/units/u16/left/carry-01.png",
+      "source": "art-source/clan-war-v242/sources/u16-carry-left-corrected.png",
+      "sourceRect": [
+        789,
+        3,
+        285,
+        539
+      ],
+      "rawPixelSha256": "98d8024f07ea0f1c97dd5e53828dde7c66ab63ab8e3a673b7d3a2f1fa8c7a816",
+      "decodedRgbaSamplesMatch": true
+    },
+    {
+      "path": "public/game/clan-war/v242/units/u16/left/carry-02.png",
+      "source": "art-source/clan-war-v242/sources/u16-carry-left-corrected.png",
+      "sourceRect": [
+        133,
+        618,
+        383,
+        544
+      ],
+      "rawPixelSha256": "832d377bb8c980be57d501ece13c8e42d7de51e5b3698e3665bf41a792e54f64",
+      "decodedRgbaSamplesMatch": true
+    },
+    {
+      "path": "public/game/clan-war/v242/units/u16/left/carry-03.png",
+      "source": "art-source/clan-war-v242/sources/u16-carry-left-corrected.png",
+      "sourceRect": [
+        788,
+        618,
+        291,
+        544
+      ],
+      "rawPixelSha256": "91ed1146f4fb9e1db29b76214ac05277e36bf3cc0d4728a9c5e36286869912c5",
+      "decodedRgbaSamplesMatch": true
+    },
+    {
+      "path": "public/game/clan-war/v242/terrain/mission-human-tracks.png",
+      "source": "art-source/clan-war-v242/sources/human-tracks.png",
+      "sourceRect": [
+        36,
+        23,
+        1443,
+        984
+      ],
+      "rawPixelSha256": "ccd1a231aa19b45aafc6e75630bcc7ab2470ca447dd3a9e7b8efb4bf94c0e5ed",
+      "decodedRgbaSamplesMatch": true
+    },
+    {
+      "path": "public/game/clan-war/v242/terrain/mission-trap-folded.png",
+      "source": "art-source/clan-war-v242/sources/trap-folded.png",
+      "sourceRect": [
+        199,
+        83,
+        1128,
+        851
+      ],
+      "rawPixelSha256": "220ddfbdb01f19bcc9846f09cc46cbeddd8da06085023ab5eab9d1dbd9f60e94",
+      "decodedRgbaSamplesMatch": true
+    },
+    {
+      "path": "public/game/clan-war/v242/terrain/mission-prey-tracks.png",
+      "source": "art-source/clan-war-v242/sources/prey-tracks.png",
+      "sourceRect": [
+        55,
+        65,
+        1405,
+        895
+      ],
+      "rawPixelSha256": "cecbb4d247456bf385ca4ec953b1d2bebf6382514c75fa5824747ed055cfe746",
+      "decodedRgbaSamplesMatch": true
+    },
+    {
+      "path": "public/game/clan-war/v242/terrain/mission-trap-set.png",
+      "source": "art-source/clan-war-v242/sources/trap-set.png",
+      "sourceRect": [
+        198,
+        82,
+        1131,
+        854
+      ],
+      "rawPixelSha256": "ff7cb59f82ffe19df5bfaf8d455ab765d1c074c3623860a340b12a6b580b50a2",
+      "decodedRgbaSamplesMatch": true
+    }
+  ],
+  "all52DecodedCropsMatchPublishedOriginals": true,
+  "softwarePixelEdits": 0
+}

@@ -1,0 +1,30 @@
+✔ V17 compartment warnings agree with native exposure before arm, after disarm and after valve isolation (4.835155ms)
+✔ V17 valve directions convert reverse progress correctly and identify the existing interaction reach (0.751814ms)
+✔ V17 the three raster effects follow live compartment bounds without mutating simulation state (2.787929ms)
+✔ V17 protective artwork never replaces carried, wounded, moving or unknown actors and keeps V16 fallback (3.048207ms)
+✔ V17 supplied PNGs have measured alpha, visible content, margins and preserved original status (624.301662ms)
+✔ V17 vacuum keeps native exposure and fractional wounds identical across V14 save/restore after disarm (289.64826ms)
+✔ V17 fire keeps native exposure and fractional wounds identical across V14 save/restore after disarm (157.644431ms)
+✔ V17 coolant keeps native exposure and fractional wounds identical across V14 save/restore after disarm (147.28031ms)
+✔ V17 a physically sealed native valve stays sealed through archive/restore and cannot hurt its occupants (68.155352ms)
+✔ V17 incoming hostile fire selects reachable cover and the same body walks there (60.943693ms)
+✔ V17 shelter is geometric and never grants immunity or a smaller collider (28.777205ms)
+✔ V17 actual authored crate shields chest fire while the unchanged exposed head remains vulnerable (3.856196ms)
+✔ V17 destroyed, low, unreachable and wrong-deck cover cannot claim protection (7.014558ms)
+✔ V17 cover must remain on the same supported deck across the entire route (0.6169ms)
+✔ V17 visible live hostile threats qualify, occluded or inactive enemies do not (1.225362ms)
+✔ V17 friendly, spent, receding and unrelated shots do not trigger a protective intent (0.757879ms)
+✔ V17 nearby hunter sight keeps shelter stable without hidden remembered state (82.154244ms)
+✔ V17 a hunter beyond a solid opaque wall cannot reveal its hidden enemy to the captive (0.80242ms)
+✔ V17 brace retains ordinary escort movement and clearing threats resumes following (0.693098ms)
+✔ V17 reload continues a cover approach from unchanged actor fields (8.094684ms)
+✔ V17 restrained, downed, dead and airborne captives never gain a cover movement order (0.259361ms)
+✔ V17 changing cover geometry, active hazards and array order changes only real decisions (0.681835ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 22
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6974.765243

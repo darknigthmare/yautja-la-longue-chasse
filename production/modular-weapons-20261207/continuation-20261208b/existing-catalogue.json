@@ -1,0 +1,146 @@
+{
+  "schemaVersion": 1,
+  "assets": [
+    {
+      "id": "assassin-wrist-cannon-neca",
+      "src": "/assets/produced-arsenal/assassin-wrist-cannon-neca.png",
+      "width": 1983,
+      "height": 793,
+      "bounds": {
+        "x": 236,
+        "y": 125,
+        "width": 1497,
+        "height": 583
+      },
+      "pivot": {
+        "x": 1555,
+        "y": 683
+      },
+      "pivotStatus": "model-assisted-candidate-wrist-attachment",
+      "muzzle": {
+        "x": 248,
+        "y": 272
+      },
+      "registration": {
+        "anchor": "wrist-cannon",
+        "rigPivot": {
+          "x": 197.2,
+          "y": 185.8
+        },
+        "longSideRigPx": 95,
+        "rotationDegrees": -360,
+        "status": "working-placement",
+        "flipX": true
+      },
+      "sha256": "2531495bc9eaaa9d699d09638bdd54709188d373e9ca1dad3d1a463d293906e1",
+      "bytes": 981622,
+      "referenceIds": [
+        "v183-assassin-gauntlet-assassin-wrist-cannon-amovible"
+      ],
+      "sourceUrls": [
+        "https://store.necaonline.com/products/predator-2018-deluxe-armored-assassin-predator-12-inch-action-figure"
+      ],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "id": "warrior-flail-neca-r2",
+      "src": "/assets/produced-arsenal/warrior-flail-neca-r2.png",
+      "width": 1024,
+      "height": 1536,
+      "bounds": {
+        "x": 106,
+        "y": 61,
+        "width": 782,
+        "height": 1421
+      },
+      "pivot": {
+        "x": 808,
+        "y": 1210
+      },
+      "pivotStatus": "model-assisted-candidate-grip",
+      "registration": {
+        "anchor": "hand-grip",
+        "rigPivot": {
+          "x": 218,
+          "y": 229
+        },
+        "longSideRigPx": 155,
+        "rotationDegrees": 0,
+        "status": "working-placement"
+      },
+      "sha256": "846b8ddf9666095857c50bf7904d7ad64be01ee76745afb3546cb35aac6c840c",
+      "bytes": 1310970,
+      "referenceIds": [
+        "arme-necaother-warrior-fleau-et-hache-neca"
+      ],
+      "sourceUrls": [
+        "https://necaonline.com/2022/01/predator-2-7-scale-action-figure-ultimate-warrior-predator-30th-anniversary/"
+      ],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    }
+  ],
+  "entries": [
+    {
+      "id": "assassin-wrist-cannon-neca",
+      "label": "Canon de poignet de l’Assassin — NECA",
+      "family": "wrist-cannon",
+      "character": "Assassin",
+      "binding": {
+        "kind": "weapon",
+        "id": "wrist-cannon"
+      },
+      "referenceIds": [
+        "v183-assassin-gauntlet-assassin-wrist-cannon-amovible"
+      ],
+      "sourceUrls": [
+        "https://store.necaonline.com/products/predator-2018-deluxe-armored-assassin-predator-12-inch-action-figure"
+      ],
+      "defaultAssetId": "assassin-wrist-cannon-neca",
+      "visuals": [
+        {
+          "assetId": "assassin-wrist-cannon-neca",
+          "role": "main",
+          "state": "deployed"
+        }
+      ],
+      "grouping": "single-component",
+      "note": "Module canon et petit support articulé de l’Assassin. Équipement de poignet sur le gauntlet existant ; ni arme tenue, ni Plasmacaster d’épaule. Seule la vue déployée est disponible. La petite racine de fixation est reconstruite et le placement de travail reste à valider. Le profil de tir énergétique appartient au jeu, sans spécifications canoniques revendiquées.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    },
+    {
+      "id": "warrior-flail-neca",
+      "label": "Warrior — fléau NECA",
+      "family": "flail",
+      "character": "Warrior",
+      "binding": {
+        "kind": "weapon",
+        "id": "heavy-melee"
+      },
+      "referenceIds": [
+        "arme-necaother-warrior-fleau-et-hache-neca"
+      ],
+      "sourceUrls": [
+        "https://necaonline.com/2022/01/predator-2-7-scale-action-figure-ultimate-warrior-predator-30th-anniversary/"
+      ],
+      "defaultAssetId": "warrior-flail-neca-r2",
+      "visuals": [
+        {
+          "assetId": "warrior-flail-neca-r2",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "single-component",
+      "note": "Fléau NECA Ultimate Warrior ; référence de figurine, pas une arme attestée à l’écran dans Predator 2. Vue et calibration de travail à valider artistiquement.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    }
+  ]
+}

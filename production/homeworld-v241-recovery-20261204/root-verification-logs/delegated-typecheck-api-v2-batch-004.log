@@ -1,0 +1,5 @@
+{"elapsedSeconds":8.031113205,"phase":"full-program-created","rootCount":1559,"sourceFileCount":3087,"scopeSha256":"fa355995216838a7b11807cb14d664313e68d1b60bdcec5f8a9f8a574cee980d","memoryKiB":{"rss":1313264,"heapTotal":1181604,"heapUsed":1157046,"external":29363,"arrayBuffers":4283}}
+{"elapsedSeconds":13.295813223,"phase":"whole-program-configuration-options-syntax-globals-checked","diagnosticCount":0,"memoryKiB":{"rss":1675620,"heapTotal":1543532,"heapUsed":1498319,"external":25072,"arrayBuffers":207}}
+{"elapsedSeconds":13.29634873,"phase":"semantic-file-start","index":1075,"path":"app/game/systems/clanWarBibleV6.ts"}
+{"elapsedSeconds":17.06671431,"phase":"semantic-file-complete","index":1075,"path":"app/game/systems/clanWarBibleV6.ts","diagnosticCount":0,"memoryKiB":{"rss":1797052,"heapTotal":1649264,"heapUsed":1544648,"external":25072,"arrayBuffers":207}}
+{"elapsedSeconds":17.072908954,"phase":"batch-completed","completedFileCount":1,"nextIndex":1076,"fullSourceFileCount":3087,"diagnosticCount":0,"stopReason":"release-complete-program-checker-cache-at-rss-threshold"}

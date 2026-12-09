@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-06",
+  "ownerId": "series02-rhino-rider",
+  "task": "anatomical low-A standing three-quarter base for mounted rig",
+  "tool": "image_gen.imagegen",
+  "status": "blocked",
+  "stage": "output",
+  "code": "moderation_blocked",
+  "category": "other",
+  "requestId": "35d9fd6e-d853-45fb-85c8-4ddd7b60b7e4",
+  "prompt": "Use case: identity-preserve.\nAsset type: production modular 2D game character, alternate three-quarter body master for a mounted rider.\nEdit target image 1: the existing grey speckled Yautja anatomical body source. Image 2: the already established mounted study, use ONLY the rider at upper left as the right-facing three-quarter camera reference.\nCreate ONE full-body master of exactly the same adult grey Yautja as image 1, now seen in a calm right-facing three-quarter view matching that rider. Keep its massive neck, crest, four mandibles, grey-beige reptilian skin, dark speckles, diamond body netting and modest opaque ragged loincloth. Head looks toward screen right in the direction of travel. Preserve this identity, anatomy, proportions, painterly realistic game rendering and material detail.\nThe character is standing upright in a relaxed low A-pose for cutting and rigging, arms a little away from the torso, hands open, legs straight slightly apart. NO seated bend, no mount. Show the complete head and both feet, all limbs, no cropping.\nPortrait transparent canvas 1024 by 1536. Character approximately from y=90 to y=1464; waist/pelvis center close to x=512,y=712. Near shoulder is on the image LEFT, far shoulder on image RIGHT; their separation is narrower in projection than in the frontal source. Keep all body lengths consistent with the source, only turn the viewing angle. Upper body, pelvis and head must agree on the same three-quarter angle.\nThis is the base body before equipment: no armor, no helmet, no dreads, no weapons, no technology, no new clothing. Preserve the existing protective loincloth; no explicit nudity or exposed genitals. Do not invent a human face. One character only, no labels, no border, no background, no cast shadow, no glow. Real alpha transparency.",
+  "references": [
+    "public/assets/user-variants/series02-rhino-rider/body-source.png",
+    "public/assets/user-variants/series02-rhino-rider/mount-study.png"
+  ],
+  "action": "No retry or alternative generator used for this anatomical master. Existing rhino art retained. No profile marked integrated."
+}

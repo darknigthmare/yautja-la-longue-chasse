@@ -1,0 +1,200 @@
+{
+  "schemaVersion": 2,
+  "status": "PASS",
+  "base": "290284a2580baf1058cb027208977b5da9cd9639",
+  "root": "/workspace/scratch/df1b0e31088d/yautja",
+  "typescript": "5.9.3",
+  "strict": true,
+  "targets": [
+    "app/game/HuntCanvas.tsx",
+    "app/game/HuntFieldAudioContextV275.tsx",
+    "app/game/components/HuntMimicryControlsV275.tsx",
+    "app/game/data.ts",
+    "app/game/isles/islesSceneV1.ts",
+    "app/game/sound.ts",
+    "app/game/systems/deviceSpriteV275.ts",
+    "app/game/systems/huntMeleeCombat.ts",
+    "app/game/systems/huntSystems.ts",
+    "app/game/systems/mimicryAudioV275.ts",
+    "app/game/systems/mimicryCapturedGoalsV275.ts",
+    "app/game/systems/mimicryPlacementV275.ts",
+    "app/game/systems/mimicryProgramV275.ts",
+    "app/game/systems/mimicryTrapsV275.ts",
+    "app/game/systems/motionDetectorV275.ts",
+    "app/game/systems/phgWeaponBurnV275.ts",
+    "app/game/systems/weaponModelGameplay.ts"
+  ],
+  "syntaxOnly": [
+    "app/game/GameClient.tsx"
+  ],
+  "groups": [
+    {
+      "targets": [
+        "app/game/HuntCanvas.tsx"
+      ],
+      "sourceFiles": 1058
+    },
+    {
+      "targets": [
+        "app/game/isles/islesSceneV1.ts"
+      ],
+      "sourceFiles": 1604
+    },
+    {
+      "targets": [
+        "app/game/HuntFieldAudioContextV275.tsx",
+        "app/game/components/HuntMimicryControlsV275.tsx",
+        "app/game/data.ts",
+        "app/game/sound.ts",
+        "app/game/systems/deviceSpriteV275.ts"
+      ],
+      "sourceFiles": 925
+    },
+    {
+      "targets": [
+        "app/game/systems/huntMeleeCombat.ts",
+        "app/game/systems/huntSystems.ts",
+        "app/game/systems/mimicryAudioV275.ts"
+      ],
+      "sourceFiles": 922
+    },
+    {
+      "targets": [
+        "app/game/systems/mimicryCapturedGoalsV275.ts"
+      ],
+      "sourceFiles": 922
+    },
+    {
+      "targets": [
+        "app/game/systems/mimicryPlacementV275.ts"
+      ],
+      "sourceFiles": 922
+    },
+    {
+      "targets": [
+        "app/game/systems/mimicryProgramV275.ts",
+        "app/game/systems/mimicryTrapsV275.ts",
+        "app/game/systems/motionDetectorV275.ts",
+        "app/game/systems/phgWeaponBurnV275.ts",
+        "app/game/systems/weaponModelGameplay.ts"
+      ],
+      "sourceFiles": 924
+    }
+  ],
+  "sourceSha256": {
+    "app/game/GameClient.tsx": "3caf5a77bc188ca705457838d0cee2778a6fa1530fd6a33db82e23983eaac934",
+    "app/game/HuntCanvas.tsx": "c91b0bb8e564a92a03b09c278f27ae54846552c019748c06f644d396a47807d8",
+    "app/game/HuntFieldAudioContextV275.tsx": "1ba73b9a01bcec63061439e0139aaa58e79e1b537fb0e5d3a9c5a42963f31511",
+    "app/game/components/HuntMimicryControlsV275.tsx": "0e886179e40c8edf84b89a8e5272e065b6ae13360cafbb0af45945ee59b3794a",
+    "app/game/data.ts": "b9a1f74bb0824a92f73e2d73ba10f91c0efb3d17c3932542642abb99fa1e7846",
+    "app/game/isles/islesSceneV1.ts": "cb07340db4feb4fcd433cad9c36d42541c1beda176ce7d42589cc2f6d0225ef1",
+    "app/game/sound.ts": "ba6e67bd78c5844e6f2d9c238e31ef818bdf99995a783eb72f7197116aaa83db",
+    "app/game/systems/deviceSpriteV275.ts": "3b65fb017b879a836ace29eeec25c471ca3b068018039ec9b7f427bb2775b50d",
+    "app/game/systems/huntMeleeCombat.ts": "f3498e3a0445c82c453695bf823983e6fe79e0388a048d28ab33224c0d542a14",
+    "app/game/systems/huntSystems.ts": "4540ae7235d7708446a7607db9121f2b3bf79e496d24ccfa3f291f6f913753d2",
+    "app/game/systems/mimicryAudioV275.ts": "29d6437541cc3537d7ab689b606acd1cc88e581dd4185dd5f0e13b7d7189779d",
+    "app/game/systems/mimicryCapturedGoalsV275.ts": "1fe17e3c2a5c231d087671547a981f47e91aa53589537e947a5b44824d7e8fc2",
+    "app/game/systems/mimicryPlacementV275.ts": "74a64e1688af469f8b803ed03ea21001414ebd2889a710d8d797daae5cf89c79",
+    "app/game/systems/mimicryProgramV275.ts": "89effab3edcc55bee81dccc10f28a973c7e044109eb32e7210a6f7d70dda8243",
+    "app/game/systems/mimicryTrapsV275.ts": "63a227649796db2bfab134ff3f83439669130f37f89d23a55610c625842d1f4e",
+    "app/game/systems/motionDetectorV275.ts": "6aa418b14abd7146af826c3aae453df1c3e17478c5703a537b91146e8b53689e",
+    "app/game/systems/phgWeaponBurnV275.ts": "d09cd0b8c6e15cca3515ed20e8940a732477aac5994cc9b1d93ef3d9490604c3",
+    "app/game/systems/weaponModelGameplay.ts": "8519a6453b2416c070546bb29752fd8912f239bd88781aa4fa104cc79a22de44"
+  },
+  "inputSha256": {
+    "../../../../tmp/yautja-phg-v275-worktree/scripts/check-phg-mimicry-types-v275.mjs": "e9fb2ebffc06818328931f27e6cc32a3d9fc18bb0bbd6693cd08614f8f0be08a",
+    "app/game/GameClient.tsx": "3caf5a77bc188ca705457838d0cee2778a6fa1530fd6a33db82e23983eaac934",
+    "app/game/HuntCanvas.tsx": "c91b0bb8e564a92a03b09c278f27ae54846552c019748c06f644d396a47807d8",
+    "app/game/HuntFieldAudioContextV275.tsx": "1ba73b9a01bcec63061439e0139aaa58e79e1b537fb0e5d3a9c5a42963f31511",
+    "app/game/components/HuntMimicryControlsV275.tsx": "0e886179e40c8edf84b89a8e5272e065b6ae13360cafbb0af45945ee59b3794a",
+    "app/game/data.ts": "b9a1f74bb0824a92f73e2d73ba10f91c0efb3d17c3932542642abb99fa1e7846",
+    "app/game/data/producedArsenal.json": "b469490b5aaf33bc1e6c70921b9f67e6f03128f2c3b966c28035094462551e12",
+    "app/game/isles/islesSceneV1.ts": "cb07340db4feb4fcd433cad9c36d42541c1beda176ce7d42589cc2f6d0225ef1",
+    "app/game/sound.ts": "ba6e67bd78c5844e6f2d9c238e31ef818bdf99995a783eb72f7197116aaa83db",
+    "app/game/systems/deviceSpriteV275.ts": "3b65fb017b879a836ace29eeec25c471ca3b068018039ec9b7f427bb2775b50d",
+    "app/game/systems/huntMeleeCombat.ts": "f3498e3a0445c82c453695bf823983e6fe79e0388a048d28ab33224c0d542a14",
+    "app/game/systems/huntSystems.ts": "4540ae7235d7708446a7607db9121f2b3bf79e496d24ccfa3f291f6f913753d2",
+    "app/game/systems/mimicryAudioV275.ts": "29d6437541cc3537d7ab689b606acd1cc88e581dd4185dd5f0e13b7d7189779d",
+    "app/game/systems/mimicryCapturedGoalsV275.ts": "1fe17e3c2a5c231d087671547a981f47e91aa53589537e947a5b44824d7e8fc2",
+    "app/game/systems/mimicryPlacementV275.ts": "74a64e1688af469f8b803ed03ea21001414ebd2889a710d8d797daae5cf89c79",
+    "app/game/systems/mimicryProgramV275.ts": "89effab3edcc55bee81dccc10f28a973c7e044109eb32e7210a6f7d70dda8243",
+    "app/game/systems/mimicryTrapsV275.ts": "63a227649796db2bfab134ff3f83439669130f37f89d23a55610c625842d1f4e",
+    "app/game/systems/motionDetectorV275.ts": "6aa418b14abd7146af826c3aae453df1c3e17478c5703a537b91146e8b53689e",
+    "app/game/systems/phgWeaponBurnV275.ts": "d09cd0b8c6e15cca3515ed20e8940a732477aac5994cc9b1d93ef3d9490604c3",
+    "app/game/systems/weaponModelGameplay.ts": "8519a6453b2416c070546bb29752fd8912f239bd88781aa4fa104cc79a22de44",
+    "package-lock.json": "402954cd546ed76dfb48ef1e7c41685ff882ff943cb58db45cb09a74b1dc2a87",
+    "package.json": "44513710c176a3980ef395a3d8ea62fa59ec479786e755f11590b660c87cb370",
+    "tsconfig.json": "56fd758ba07adb3c97503d314d1e60d72290a3eed4c306b379df24729c256e1d"
+  },
+  "inputFingerprint": "7a9959d65c7c72e42355f159fbc77ed5462786cf509d1380bada5ebb96b6f43c",
+  "changedDuringCheck": [],
+  "targetSetChanged": false,
+  "incompleteTargets": [],
+  "diagnostics": [],
+  "checkpoints": {
+    "directory": "/tmp/phg-mimicry-types-v275/7a9959d65c7c72e42355f159fbc77ed5462786cf509d1380bada5ebb96b6f43c",
+    "reusedGroups": [
+      [
+        "app/game/isles/islesSceneV1.ts"
+      ],
+      [
+        "app/game/HuntFieldAudioContextV275.tsx",
+        "app/game/components/HuntMimicryControlsV275.tsx",
+        "app/game/data.ts",
+        "app/game/sound.ts",
+        "app/game/systems/deviceSpriteV275.ts"
+      ],
+      [
+        "app/game/systems/huntMeleeCombat.ts",
+        "app/game/systems/huntSystems.ts",
+        "app/game/systems/mimicryAudioV275.ts"
+      ],
+      [
+        "app/game/systems/mimicryCapturedGoalsV275.ts"
+      ],
+      [
+        "app/game/systems/mimicryPlacementV275.ts"
+      ],
+      [
+        "app/game/systems/mimicryProgramV275.ts",
+        "app/game/systems/mimicryTrapsV275.ts",
+        "app/game/systems/motionDetectorV275.ts",
+        "app/game/systems/phgWeaponBurnV275.ts",
+        "app/game/systems/weaponModelGameplay.ts"
+      ]
+    ]
+  },
+  "splitAttempts": [
+    {
+      "targets": [
+        "app/game/systems/huntMeleeCombat.ts",
+        "app/game/systems/huntSystems.ts",
+        "app/game/systems/mimicryAudioV275.ts",
+        "app/game/systems/mimicryCapturedGoalsV275.ts",
+        "app/game/systems/mimicryPlacementV275.ts"
+      ],
+      "status": null,
+      "signal": "SIGKILL",
+      "durationMs": 8237,
+      "error": null,
+      "stdout": "",
+      "stderr": "{\"phase\":\"program-created\",\"targets\":[\"app/game/systems/huntMeleeCombat.ts\",\"app/game/systems/huntSystems.ts\",\"app/game/systems/mimicryAudioV275.ts\",\"app/game/systems/mimicryCapturedGoalsV275.ts\",\"app/game/systems/mimicryPlacementV275.ts\"],\"sourceFiles\":924,\"rssBytes\":790323200}\n",
+      "reused": true
+    },
+    {
+      "targets": [
+        "app/game/systems/mimicryCapturedGoalsV275.ts",
+        "app/game/systems/mimicryPlacementV275.ts"
+      ],
+      "status": null,
+      "signal": "SIGKILL",
+      "durationMs": 8745,
+      "error": null,
+      "stdout": "",
+      "stderr": "{\"phase\":\"program-created\",\"targets\":[\"app/game/systems/mimicryCapturedGoalsV275.ts\",\"app/game/systems/mimicryPlacementV275.ts\"],\"sourceFiles\":923,\"rssBytes\":790499328}\n",
+      "reused": true
+    }
+  ],
+  "workerFailures": [],
+  "scope": "Strict semantic/syntactic checks of the changed game modules, native HuntCanvas and model data; syntax only for GameClient. Not a full repository tsc or production build."
+}

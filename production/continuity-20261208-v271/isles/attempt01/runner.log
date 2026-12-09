@@ -1,0 +1,9 @@
+PASS complete Isles observer renders the exact native remote equipped profile
+PASS real received voice drives the native composite and a separate spatial channel
+PASS position updates pan a playing voice without restarting its audio age
+page.waitForFunction: Target crashed 
+    at active (/tmp/yautja-restoration-v270-final-20261208/scripts/qa-isles-vocal-v270.mjs:36:24)
+    at start (/tmp/yautja-restoration-v270-final-20261208/scripts/qa-isles-vocal-v270.mjs:38:263)
+    at async file:///tmp/yautja-restoration-v270-final-20261208/scripts/qa-isles-vocal-v270.mjs:56:109
+    at async check (/tmp/yautja-restoration-v270-final-20261208/scripts/qa-isles-vocal-v270.mjs:34:50)
+    at async file:///tmp/yautja-restoration-v270-final-20261208/scripts/qa-isles-vocal-v270.mjs:56:3

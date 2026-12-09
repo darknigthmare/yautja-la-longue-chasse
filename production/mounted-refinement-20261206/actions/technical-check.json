@@ -1,0 +1,140 @@
+{
+  "status": "PASS",
+  "artStatus": "generated-unvalidated",
+  "artisticCertification": false,
+  "counts": {
+    "newClips": 4,
+    "newFrames": 24,
+    "newBasePngs": 24,
+    "newForegroundPngs": 24,
+    "newAtlases": 4,
+    "catalogueClips": 10,
+    "catalogueFrames": 60
+  },
+  "technical": [
+    {
+      "mount": "series02-rhino-rider",
+      "clip": "attack",
+      "sourceSha256": "e494b9748c82750fb0a5d169a4eda6d9982fd456c342542867e9aa9f7cc091c4",
+      "sourceWidth": 1536,
+      "sourceHeight": 1024,
+      "frames": 6,
+      "distinctNativePoses": 6,
+      "sourceRgbUnchanged": true,
+      "sourceEdgesClear": true,
+      "registeredEdgesClear": true,
+      "exactForegroundRecomposition": true,
+      "contactBoard": {
+        "path": "production/mounted-refinement-20261206/actions/review/series02-rhino-rider-attack-contacts.png",
+        "sha256": "8594093696d2f62868daa46b98a6d33f44a23281e0a522b5148c87bc7ad38e4a"
+      },
+      "animationPreview": {
+        "path": "production/mounted-refinement-20261206/actions/review/series02-rhino-rider-attack.gif",
+        "sha256": "f94574d38e94e5b12a03abd796c26d7b9bc74e43202ff4cd794731dd72bcc6e9",
+        "frames": 6,
+        "paletteQuantized": true,
+        "runtimeUsesNativePngFrames": true
+      }
+    },
+    {
+      "mount": "series02-rhino-rider",
+      "clip": "hurt",
+      "sourceSha256": "0292fba4251d11bce4e9f32ef9f6a6a614878abac94475dc0ffd161827c900ff",
+      "sourceWidth": 1536,
+      "sourceHeight": 1024,
+      "frames": 6,
+      "distinctNativePoses": 6,
+      "sourceRgbUnchanged": true,
+      "sourceEdgesClear": true,
+      "registeredEdgesClear": true,
+      "exactForegroundRecomposition": true,
+      "contactBoard": {
+        "path": "production/mounted-refinement-20261206/actions/review/series02-rhino-rider-hurt-contacts.png",
+        "sha256": "1f1d2306f5da9997660d307426173df0fd9f413a03f54741828410212b3e04a9"
+      },
+      "animationPreview": {
+        "path": "production/mounted-refinement-20261206/actions/review/series02-rhino-rider-hurt.gif",
+        "sha256": "037c5636348d55e2b8f9d5a5d9637819fab2508551b9f0873a7e2f0954339ad4",
+        "frames": 6,
+        "paletteQuantized": true,
+        "runtimeUsesNativePngFrames": true
+      }
+    },
+    {
+      "mount": "series02-biomech-rider",
+      "clip": "attack",
+      "sourceSha256": "bc4b52d5d95f338b9146f84c8c8df3bf2ea4e741525248d76b061a1196e160a0",
+      "sourceWidth": 1536,
+      "sourceHeight": 1024,
+      "frames": 6,
+      "distinctNativePoses": 6,
+      "sourceRgbUnchanged": true,
+      "sourceEdgesClear": true,
+      "registeredEdgesClear": true,
+      "exactForegroundRecomposition": true,
+      "contactBoard": {
+        "path": "production/mounted-refinement-20261206/actions/review/series02-biomech-rider-attack-contacts.png",
+        "sha256": "4a11e7d1cb2833ae97b44ca886c5237487e53dc8e0c117257d2ccdaf9138ce85"
+      },
+      "animationPreview": {
+        "path": "production/mounted-refinement-20261206/actions/review/series02-biomech-rider-attack.gif",
+        "sha256": "36ed313b3055a5a297370603860ffcc3616438180b0424d069da0c1ae7e115dd",
+        "frames": 6,
+        "paletteQuantized": true,
+        "runtimeUsesNativePngFrames": true
+      }
+    },
+    {
+      "mount": "series02-biomech-rider",
+      "clip": "hurt",
+      "sourceSha256": "0d6b872484ae644ec8806e2a07b92ddbdbe8d727b3e4f6277e7c9a3f63d3833b",
+      "sourceWidth": 1536,
+      "sourceHeight": 1024,
+      "frames": 6,
+      "distinctNativePoses": 6,
+      "sourceRgbUnchanged": true,
+      "sourceEdgesClear": true,
+      "registeredEdgesClear": true,
+      "exactForegroundRecomposition": true,
+      "contactBoard": {
+        "path": "production/mounted-refinement-20261206/actions/review/series02-biomech-rider-hurt-contacts.png",
+        "sha256": "03ebf85ce47bd7ca79ffe58a1a05ed9a3f103a852726f6a81bd3f0bf871d717b"
+      },
+      "animationPreview": {
+        "path": "production/mounted-refinement-20261206/actions/review/series02-biomech-rider-hurt.gif",
+        "sha256": "5bfd3e4c49aae537b6be20471096edc8486454c86bacd1a03c25641b5c29386f",
+        "frames": 6,
+        "paletteQuantized": true,
+        "runtimeUsesNativePngFrames": true
+      }
+    }
+  ],
+  "review": {
+    "scope": "Four six-frame native sheets, each native cell with coordinate grid, then the four registered contact boards inspected visually",
+    "findings": [
+      "Rhinoceros: unique tall horn, four feet, white barding and dark saddle retained; compact horn impulse and separate impact recovery are readable.",
+      "Biomechanical mount: elongated eyeless head, long ribbed neck, four legs, single tail, bronze barding and both stirrups retained; snap-bite and recoil are distinct.",
+      "Two rhinoceros attack cells share a shifted transparent gutter: rectangles preserve the entire rear hoof of pose3; no pixel is scaled, stretched or repainted.",
+      "Hands follow the front pommel. Near-hand labels are left/lower, far-hand labels right/upper. Rhinoceros near-foot contact remains an interpreted flank point; biomechanical sole contacts lie on visible stirrup bars.",
+      "After review of the actual rider, the rhinoceros far flank contact is saddle+(42,160), hiding the isolated far kneepad without moving the saddle, ground or any raster pixels. The near contact remains saddle+(-50,166)."
+    ],
+    "limitations": [
+      "Movement phases and concealed surfaces are reconstructions from static references.",
+      "The 24 drawings are not an authored combat AI or damage system.",
+      "The runtime composition with each modular rider is reviewed separately by the pose integration checks."
+    ],
+    "humanApproved": false
+  },
+  "preservationCheck": "preservation-check.json",
+  "exporter": "production/mount-animations-20261206/export.py",
+  "manifestSha256": "6c10d03968ac115e4f3a2de1a0e5f2d1f921baceb437556187d2629db776d17c",
+  "registrationsSha256": "9a519d303103d96b0d7b6fc570a9f4c6a0182ec6505bd3da87fef7d1d81b215f",
+  "reproducibleExport": {
+    "status": "PASS",
+    "command": "python3 production/mount-animations-20261206/export.py --check",
+    "outputs": 152,
+    "changed": 0,
+    "catalogueClips": 10,
+    "catalogueFrames": 60
+  }
+}

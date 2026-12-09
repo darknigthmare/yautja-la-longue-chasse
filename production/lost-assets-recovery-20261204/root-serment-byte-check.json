@@ -1,0 +1,21 @@
+{
+  "pack": "serment-des-trois-cendres",
+  "revision": 3,
+  "checks": [
+    {
+      "kind": "runtimeFiles",
+      "files": 263,
+      "mismatches": []
+    },
+    {
+      "kind": "sourceFiles",
+      "files": 321,
+      "mismatches": []
+    },
+    {
+      "kind": "deduplicatedJeuFiles",
+      "files": 242,
+      "mismatches": []
+    }
+  ]
+}

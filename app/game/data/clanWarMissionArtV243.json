@@ -1,0 +1,207 @@
+{
+  "schema": "yautja.clan-war-mission-art.v243",
+  "sourceCommit": "009c81d9b7de0b621eb12cb4933600f6e1c44703",
+  "humanArtValidated": false,
+  "canonCertified": false,
+  "pixelProcessing": "geometric-crops-only",
+  "mirrored": false,
+  "classification": "original-project-ice-convoy-and-arsenal-props",
+  "terrain": [
+    {
+      "id": "mission-ice-sound",
+      "label": "Plaque de glace saine",
+      "src": "/game/clan-war/v243/terrain/mission-ice-sound.png",
+      "width": 1292,
+      "height": 545,
+      "pivot": [
+        648,
+        536
+      ],
+      "referenceHeight": 545,
+      "scaleFamily": "convoy-ice-slab",
+      "visibleBounds": [
+        8,
+        8,
+        1276,
+        529
+      ]
+    },
+    {
+      "id": "mission-ice-cracked",
+      "label": "Plaque fissurée",
+      "src": "/game/clan-war/v243/terrain/mission-ice-cracked.png",
+      "width": 1292,
+      "height": 544,
+      "pivot": [
+        648,
+        535
+      ],
+      "referenceHeight": 545,
+      "scaleFamily": "convoy-ice-slab",
+      "visibleBounds": [
+        8,
+        8,
+        1276,
+        528
+      ]
+    },
+    {
+      "id": "mission-convoy-sled-right",
+      "label": "Charge unique arrimée — droite",
+      "src": "/game/clan-war/v243/terrain/mission-convoy-sled-right.png",
+      "width": 1661,
+      "height": 687,
+      "pivot": [
+        823,
+        677
+      ],
+      "referenceHeight": 696,
+      "scaleFamily": "unique-convoy-load",
+      "visibleBounds": [
+        8,
+        8,
+        1645,
+        671
+      ],
+      "hitchAnchor": [
+        1605,
+        503
+      ]
+    },
+    {
+      "id": "mission-ice-broken",
+      "label": "Plaque rompue",
+      "src": "/game/clan-war/v243/terrain/mission-ice-broken.png",
+      "width": 1293,
+      "height": 545,
+      "pivot": [
+        648,
+        536
+      ],
+      "referenceHeight": 545,
+      "scaleFamily": "convoy-ice-slab",
+      "visibleBounds": [
+        8,
+        8,
+        1277,
+        529
+      ]
+    },
+    {
+      "id": "mission-ice-support-braced",
+      "label": "Support de glace stabilisé",
+      "src": "/game/clan-war/v243/terrain/mission-ice-support-braced.png",
+      "width": 1293,
+      "height": 544,
+      "pivot": [
+        648,
+        533
+      ],
+      "referenceHeight": 545,
+      "scaleFamily": "convoy-ice-slab",
+      "visibleBounds": [
+        8,
+        8,
+        1277,
+        528
+      ]
+    },
+    {
+      "id": "mission-convoy-sled-left",
+      "label": "Charge unique arrimée — gauche",
+      "src": "/game/clan-war/v243/terrain/mission-convoy-sled-left.png",
+      "width": 1638,
+      "height": 693,
+      "pivot": [
+        834,
+        683
+      ],
+      "referenceHeight": 696,
+      "scaleFamily": "unique-convoy-load",
+      "visibleBounds": [
+        8,
+        8,
+        1622,
+        677
+      ],
+      "hitchAnchor": [
+        56,
+        511
+      ]
+    },
+    {
+      "id": "mission-false-trail",
+      "label": "Piste artificielle du clan",
+      "src": "/game/clan-war/v243/terrain/mission-false-trail.png",
+      "width": 1312,
+      "height": 666,
+      "pivot": [
+        686,
+        651
+      ],
+      "referenceHeight": 666,
+      "visibleBounds": [
+        8,
+        8,
+        1296,
+        650
+      ]
+    },
+    {
+      "id": "mission-arsenal-rack-closed",
+      "label": "Râtelier d’armement fermé",
+      "src": "/game/clan-war/v243/terrain/mission-arsenal-rack-closed.png",
+      "width": 1491,
+      "height": 647,
+      "pivot": [
+        746,
+        637
+      ],
+      "referenceHeight": 647,
+      "visibleBounds": [
+        8,
+        8,
+        1475,
+        631
+      ]
+    },
+    {
+      "id": "mission-arsenal-feed-open",
+      "label": "Alimentation mécanique ouverte",
+      "src": "/game/clan-war/v243/terrain/mission-arsenal-feed-open.png",
+      "width": 1690,
+      "height": 880,
+      "pivot": [
+        843,
+        871
+      ],
+      "referenceHeight": 880,
+      "scaleFamily": "arsenal-feed",
+      "visibleBounds": [
+        8,
+        8,
+        1674,
+        864
+      ]
+    },
+    {
+      "id": "mission-arsenal-feed-closed",
+      "label": "Alimentation mécanique coupée",
+      "src": "/game/clan-war/v243/terrain/mission-arsenal-feed-closed.png",
+      "width": 1694,
+      "height": 700,
+      "pivot": [
+        845,
+        688
+      ],
+      "referenceHeight": 880,
+      "scaleFamily": "arsenal-feed",
+      "visibleBounds": [
+        8,
+        8,
+        1678,
+        684
+      ]
+    }
+  ]
+}

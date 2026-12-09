@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "id": "blade-fighter-capture-jaw-neca",
+  "master": "master.png",
+  "sourceScale": 1,
+  "sourcePixelUnit": "native-pixel",
+  "selectionOrder": ["rear-rod", "root", "left-jaw", "right-jaw"],
+  "parts": [
+    {
+      "id": "root",
+      "label": "Racine rouge visible",
+      "parentId": null,
+      "role": "mount",
+      "pivot": {"x": 362, "y": 1480},
+      "z": 2,
+      "region": {
+        "type": "polygon",
+        "points": [[328,1337],[389,1337],[425,1351],[449,1379],[486,1406],[532,1440],[533,1537],[494,1559],[460,1573],[492,1656],[450,1675],[281,1675],[234,1657],[266,1573],[228,1554],[194,1538],[192,1440],[231,1404],[272,1373],[297,1351]]
+      }
+    },
+    {
+      "id": "rear-rod",
+      "label": "Tige arrière et portion centrale exposée",
+      "parentId": "root",
+      "role": "support",
+      "pivot": {"x": 362, "y": 1654},
+      "z": 3,
+      "region": {
+        "type": "polygon",
+        "points": [[347,1525],[381,1525],[384,1654],[402,1654],[402,2172],[321,2172],[321,1654],[346,1654]]
+      }
+    },
+    {
+      "id": "left-jaw",
+      "label": "Mâchoire gauche dans la vue du maître",
+      "parentId": "root",
+      "role": "blade",
+      "pivot": {"x": 294, "y": 1350},
+      "z": 0,
+      "region": {"type": "rect", "x": 0, "y": 0, "width": 362, "height": 2172}
+    },
+    {
+      "id": "right-jaw",
+      "label": "Mâchoire droite dans la vue du maître",
+      "parentId": "root",
+      "role": "blade",
+      "pivot": {"x": 430, "y": 1350},
+      "z": 1,
+      "region": {"type": "remainder"}
+    }
+  ],
+  "pivotStatus": "master-pixel-placement-only-not-certified-hinge",
+  "restPose": {"scale": 1, "rotationDegrees": 0, "flipX": false, "flipY": false},
+  "hiddenSurfacePolicy": "No pixels painted, extrapolated, mirrored, recolored or resampled; only the four visible regions are separated."
+}

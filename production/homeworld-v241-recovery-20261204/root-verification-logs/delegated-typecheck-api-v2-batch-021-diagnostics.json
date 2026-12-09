@@ -1,0 +1,133 @@
+{
+  "schema": "yautja.delegated-global-typecheck.api-batch.v1",
+  "scopeSha256": "fa355995216838a7b11807cb14d664313e68d1b60bdcec5f8a9f8a574cee980d",
+  "completeFullProgramCreated": true,
+  "fullRootCount": 1559,
+  "fullSourceFileCount": 3087,
+  "fullSyntacticDiagnosticsCollected": true,
+  "configurationOptionsGlobalDiagnosticsCollected": true,
+  "noEmitResult": {
+    "emitSkipped": false,
+    "diagnosticCount": 0,
+    "emittedFiles": []
+  },
+  "noFileOrRuleExcluded": true,
+  "startIndex": 2728,
+  "nextIndex": 2745,
+  "completedFiles": [
+    {
+      "index": 2728,
+      "path": "app/game/data/islesTuningV1.json",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2729,
+      "path": "app/game/data/islesMapTestV1.json",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2730,
+      "path": "app/game/data/islesMapVerdantV1.json",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2731,
+      "path": "app/game/data/islesReverseHuntV1.json",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2732,
+      "path": "app/game/data/islesVerdantWorldV1.json",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2733,
+      "path": "app/game/data/islesModelsV1.json",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2734,
+      "path": "app/game/data/islesArchipelagoV1.json",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2735,
+      "path": "app/game/data/islesLivingWorldV1.json",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2736,
+      "path": "app/game/data/islesMissionsV1.json",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2737,
+      "path": "app/game/data/islesBossesV1.json",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2738,
+      "path": "app/game/IslesHudGlyph.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2739,
+      "path": "app/game/IslesAltarArchive.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2740,
+      "path": "app/game/IslesProfileAtlas.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2741,
+      "path": "app/game/IslesSeasonAtlas.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2742,
+      "path": "app/game/IslesVerdantRack.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2743,
+      "path": "app/game/IslesModeV1.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2744,
+      "path": "app/game/RecentSpriteLibraryV85.tsx",
+      "diagnosticCount": 0
+    }
+  ],
+  "stopReason": "release-complete-program-checker-cache-at-rss-threshold",
+  "diagnostics": [],
+  "formattedDiagnostics": "",
+  "durationSeconds": 21.804286567,
+  "finalMemoryKiB": {
+    "rss": 1771592,
+    "heapTotal": 1647680,
+    "heapUsed": 1580512,
+    "external": 25072,
+    "arrayBuffers": 207
+  },
+  "processResourceUsage": {
+    "userCPUTime": 39368204,
+    "systemCPUTime": 2294427,
+    "maxRSS": 1781448,
+    "sharedMemorySize": 0,
+    "unsharedDataSize": 0,
+    "unsharedStackSize": 0,
+    "minorPageFault": 560353,
+    "majorPageFault": 0,
+    "swappedOut": 0,
+    "fsRead": 0,
+    "fsWrite": 16,
+    "ipcSent": 0,
+    "ipcReceived": 0,
+    "signalsCount": 0,
+    "voluntaryContextSwitches": 19130,
+    "involuntaryContextSwitches": 589
+  }
+}

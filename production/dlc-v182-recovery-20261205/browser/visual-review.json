@@ -1,0 +1,73 @@
+{
+  "schema": "yautja.phg-v182-gallery-visual-review.20261205.v1",
+  "status": "PASS",
+  "reviewedAt": "2026-12-05T06:35:44.320616+00:00",
+  "reviewMethod": "Assistant directly inspected all five rendered browser screenshots at their native output dimensions.",
+  "reportSha256": "fae704f48ce03341a67a24c42e5c7f8c61603cb8253bede383b57180641c2b94",
+  "scope": "Gallery rendering, transparent source visibility, reference comparison, labels and mobile controls only.",
+  "humanArtValidated": false,
+  "canonCertified": false,
+  "animationValidated": false,
+  "fullGameValidated": false,
+  "screenshots": [
+    {
+      "file": "desktop-original-concept.png",
+      "bytes": 419230,
+      "sha256": "dfaacce7ba9616aeed1a195fce1cf31e28acd3e1b745cbf9adb68553f65aca30",
+      "viewport": {
+        "width": 1440,
+        "height": 1400
+      },
+      "inspection": "PASS",
+      "observation": "Concept entier visible sur le damier de transparence ; manivelles et émetteur conservés. Légende lisible, statut historique explicite et restriction d’équipement affichée."
+    },
+    {
+      "file": "desktop-red-mask-study.png",
+      "bytes": 99965,
+      "sha256": "5c4c505fa41becca3e1d5ff54735a8e97b7007620ca9cdb90afd703d2288b340",
+      "viewport": {
+        "width": 1440,
+        "height": 1400
+      },
+      "inspection": "PASS",
+      "observation": "Masque lumineux rouge visible sans fond opaque ajouté. La légende décrit la dérivation et signale l’identité de pixels avec la phase 04 ; aucune animation ultrasonique n’est annoncée."
+    },
+    {
+      "file": "desktop-crop-original-comparison.png",
+      "bytes": 524722,
+      "sha256": "d503a73f8c308bbc85bea7b3f45b83ac3a9a01478cbade29fa8023a0f25c313e",
+      "viewport": {
+        "width": 1440,
+        "height": 1400
+      },
+      "inspection": "PASS",
+      "observation": "Découpe partielle de l’émetteur affichée à côté du concept source. La fiche décrit les surfaces cachées absentes et l’absence de préparation pour un rig ; le lien de publication de la source est visible."
+    },
+    {
+      "file": "mobile-390-original-image.png",
+      "bytes": 146388,
+      "sha256": "1c877e10d98652fae3f771fdb4b0353b1ea3a2ecbf0358376bb4534fe0c422f7",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "inspection": "PASS",
+      "observation": "Capture réelle du viewport 390×844, historique coché, image complète lisible, titre et statut. La capture montre une position de défilement dans la galerie, pas une carte tronquée artificiellement."
+    },
+    {
+      "file": "mobile-320-source-details.png",
+      "bytes": 57926,
+      "sha256": "812d12ee578c98bb5e6923d5fad1a994f933bfb0c743e5c9b6a6ecd062f0e6f3",
+      "viewport": {
+        "width": 320,
+        "height": 844
+      },
+      "inspection": "PASS",
+      "observation": "Capture réelle du viewport 320×844, restriction historique et texte de provenance lisibles ; nom long replié dans la colonne, lien Image originale accessible et carte sélectionnée visible. Pas de débordement horizontal."
+    }
+  ],
+  "limitations": [
+    "Existing V182 generated concept retains its historical interpretation and technical cutout; this review does not certify PHG geometry.",
+    "Mobile images are viewport captures of scrolled content; the full card is not claimed to fit on one phone screen."
+  ]
+}

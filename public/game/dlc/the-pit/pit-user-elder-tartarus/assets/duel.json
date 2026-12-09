@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "fighterId": "user-elder-tartarus",
+  "arenaId": "arena-dlc-user-elder-tartarus-duel",
+  "runtimeArenaId": "arena-154-life-death-tartarus",
+  "association": "existing-work-setting",
+  "sourceStatus": "primary-limited",
+  "portrait": {
+    "path": "assets/roster-icon.webp",
+    "original": "/game/sprites/v45/roster-icons/a3ebf3dbb9b43979a67223625c9d7e21f667a2271c94d893a5573964861130a2.webp",
+    "width": 128,
+    "height": 192,
+    "originalStance": "/game/sprites/v44/user-hunters/a3ebf3dbb9b43979a67223625c9d7e21f667a2271c94d893a5573964861130a2.png",
+    "stanceSha256": "a3ebf3dbb9b43979a67223625c9d7e21f667a2271c94d893a5573964861130a2",
+    "defaultVariantId": "elder-tartarus-avec-casque-a3ebf3dbb9"
+  },
+  "variants": [
+    {
+      "id": "elder-tartarus-avec-casque-a3ebf3dbb9",
+      "name": "Casque porté",
+      "sprite": "/game/sprites/v44/user-hunters/a3ebf3dbb9b43979a67223625c9d7e21f667a2271c94d893a5573964861130a2.png",
+      "sha256": "a3ebf3dbb9b43979a67223625c9d7e21f667a2271c94d893a5573964861130a2"
+    },
+    {
+      "id": "elder-tartarus-sans-casque-8f75f8e293",
+      "name": "Visage découvert",
+      "sprite": "/game/sprites/v44/user-hunters/8f75f8e293f1332eec7a37e55e457a3060a61ebd4008f04be707ab391fb2b710.png",
+      "sha256": "8f75f8e293f1332eec7a37e55e457a3060a61ebd4008f04be707ab391fb2b710"
+    }
+  ],
+  "moves": {
+    "light": "Frappe courte · adaptation",
+    "medium": "Frappe moyenne · adaptation",
+    "heavy": "Frappe lourde · adaptation",
+    "technique": "Riposte de duel · adaptation"
+  },
+  "techniqueId": "user-balanced-contact-counter",
+  "sourceUrls": [
+    "https://store.necaonline.com/blogs/news/shipping-this-week-predator-series-18-aliens-ultimate-warriors-chucky-body-knocker-and-ultimate-chucky-restock-1",
+    "https://books.google.com/books/about/Predator_Life_and_Death.html?id=mW27DAAAQBAJ",
+    "https://www.avpcentral.com/predator-clans"
+  ]
+}

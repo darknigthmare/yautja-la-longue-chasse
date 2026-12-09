@@ -1,0 +1,1199 @@
+TAP version 13
+# Subtest: checkpoint captures detached discovery and saves/restores it through the real checksum schema
+ok 1 - checkpoint captures detached discovery and saves/restores it through the real checksum schema
+  ---
+  duration_ms: 18.348763
+  type: 'test'
+  ...
+# Subtest: vertical camera position is derived from the hunter and never serialized
+ok 2 - vertical camera position is derived from the hunter and never serialized
+  ---
+  duration_ms: 6.881874
+  type: 'test'
+  ...
+# Subtest: legacy checkpoints reveal only their actual room and foreign ids never enter the map
+ok 3 - legacy checkpoints reveal only their actual room and foreign ids never enter the map
+  ---
+  duration_ms: 6.809783
+  type: 'test'
+  ...
+# Subtest: retry preserves knowledge found after the checkpoint without revealing skipped rooms
+ok 4 - retry preserves knowledge found after the checkpoint without revealing skipped rooms
+  ---
+  duration_ms: 3.078399
+  type: 'test'
+  ...
+# Subtest: a newly entered sector is discovered before the checkpoint on the same simulation frame
+ok 5 - a newly entered sector is discovered before the checkpoint on the same simulation frame
+  ---
+  duration_ms: 108.281288
+  type: 'test'
+  ...
+# Subtest: checksum-valid but malformed combat snapshots are rejected before restoration
+ok 6 - checksum-valid but malformed combat snapshots are rejected before restoration
+  ---
+  duration_ms: 11.868539
+  type: 'test'
+  ...
+# Subtest: pilot acquisitions survive retry and resume without stacking the permanent energy bonus
+ok 7 - pilot acquisitions survive retry and resume without stacking the permanent energy bonus
+  ---
+  duration_ms: 5.747843
+  type: 'test'
+  ...
+# Subtest: legacy hunter embedded in a new floor returns safely to insertion with objectives intact
+ok 8 - legacy hunter embedded in a new floor returns safely to insertion with objectives intact
+  ---
+  duration_ms: 1.282837
+  type: 'test'
+  ...
+# Subtest: real jump handler grants one aerial pulse only and requires neutral after action locks
+ok 9 - real jump handler grants one aerial pulse only and requires neutral after action locks
+  ---
+  duration_ms: 14.98117
+  type: 'test'
+  ...
+# Subtest: ice checkpoints keep campaign discoveries but cannot forge jungle acquisitions
+ok 10 - ice checkpoints keep campaign discoveries but cannot forge jungle acquisitions
+  ---
+  duration_ms: 2.752102
+  type: 'test'
+  ...
+# Subtest: jump buffers and coyote timers never survive checkpoint roundtrip
+ok 11 - jump buffers and coyote timers never survive checkpoint roundtrip
+  ---
+  duration_ms: 3.124165
+  type: 'test'
+  ...
+# Subtest: a campaign strike has deterministic startup, active and recovery
+ok 12 - a campaign strike has deterministic startup, active and recovery
+  ---
+  duration_ms: 126.172507
+  type: 'test'
+  ...
+# Subtest: hitboxes and target registration exist only during active frames
+ok 13 - hitboxes and target registration exist only during active frames
+  ---
+  duration_ms: 1.082419
+  type: 'test'
+  ...
+# Subtest: one active action hits each target once and respects its authored cap
+ok 14 - one active action hits each target once and respects its authored cap
+  ---
+  duration_ms: 0.323889
+  type: 'test'
+  ...
+# Subtest: buffer rejects early presses and accepts only the late active or recovery window
+ok 15 - buffer rejects early presses and accepts only the late active or recovery window
+  ---
+  duration_ms: 1.316568
+  type: 'test'
+  ...
+# Subtest: the same timed input stream always produces the same melee state
+ok 16 - the same timed input stream always produces the same melee state
+  ---
+  duration_ms: 1.172658
+  type: 'test'
+  ...
+# Subtest: legacy or malformed saved melee state recovers safely to idle
+ok 17 - legacy or malformed saved melee state recovers safely to idle
+  ---
+  duration_ms: 0.290069
+  type: 'test'
+  ...
+# Subtest: HuntCanvas consumes the pure melee phases and applies real hit reactions
+ok 18 - HuntCanvas consumes the pure melee phases and applies real hit reactions
+  ---
+  duration_ms: 7.899075
+  type: 'test'
+  ...
+# Subtest: advanced hunt techniques expose authored risk, target locks and contextual gates
+ok 19 - advanced hunt techniques expose authored risk, target locks and contextual gates
+  ---
+  duration_ms: 0.610734
+  type: 'test'
+  ...
+# Subtest: an accepted locked technique leaves its target untouched until the active hit
+ok 20 - an accepted locked technique leaves its target untouched until the active hit
+  ---
+  duration_ms: 218.060783
+  type: 'test'
+  ...
+# Subtest: projection and execution reject bosses or invalid ranges and lock one vulnerable prey
+ok 21 - projection and execution reject bosses or invalid ranges and lock one vulnerable prey
+  ---
+  duration_ms: 0.580012
+  type: 'test'
+  ...
+# Subtest: vertical projection launches once and lands exactly on its captured floor
+ok 22 - vertical projection launches once and lands exactly on its captured floor
+  ---
+  duration_ms: 0.361832
+  type: 'test'
+  ...
+# Subtest: parry has one early active window and a deterministic cooldown
+ok 23 - parry has one early active window and a deterministic cooldown
+  ---
+  duration_ms: 0.352049
+  type: 'test'
+  ...
+# Subtest: a Wristblade riposte requires a live parry window and cannot strike another target
+ok 24 - a Wristblade riposte requires a live parry window and cannot strike another target
+  ---
+  duration_ms: 0.545802
+  type: 'test'
+  ...
+# Subtest: the native hunt routes a successful parry through normal melee collision and hit registration
+ok 25 - the native hunt routes a successful parry through normal melee collision and hit registration
+  ---
+  duration_ms: 125.995708
+  type: 'test'
+  ...
+# Subtest: dodge exposes only an opening invulnerability window and directional movement
+ok 26 - dodge exposes only an opening invulnerability window and directional movement
+  ---
+  duration_ms: 0.431924
+  type: 'test'
+  ...
+# Subtest: V1 saves migrate to light combat and malformed locked techniques fail closed
+ok 27 - V1 saves migrate to light combat and malformed locked techniques fail closed
+  ---
+  duration_ms: 1.126905
+  type: 'test'
+  ...
+# Subtest: HuntCanvas wires every advanced technique to contextual controls and hit resolution
+ok 28 - HuntCanvas wires every advanced technique to contextual controls and hit resolution
+  ---
+  duration_ms: 9.108011
+  type: 'test'
+  ...
+# Subtest: every installed part exactly reconstructs its native master with no overlapping or missing pixels
+ok 29 - every installed part exactly reconstructs its native master with no overlapping or missing pixels
+  ---
+  duration_ms: 9700.999899
+  type: 'test'
+  ...
+# Subtest: invalid graph, duplicated identity, non-finite motion and false source scale fail closed
+ok 30 - invalid graph, duplicated identity, non-finite motion and false source scale fail closed
+  ---
+  duration_ms: 1.840592
+  type: 'test'
+  ...
+# Subtest: child hinges follow their parent pivot while common source scale remains unchanged
+ok 31 - child hinges follow their parent pivot while common source scale remains unchanged
+  ---
+  duration_ms: 0.443372
+  type: 'test'
+  ...
+# Subtest: bad pose values are bounded without corrupting the part graph
+ok 32 - bad pose values are bounded without corrupting the part graph
+  ---
+  duration_ms: 2.551182
+  type: 'test'
+  ...
+# Subtest: a complete cannon and a separate support never occupy the same attachment twice
+ok 33 - a complete cannon and a separate support never occupy the same attachment twice
+  ---
+  duration_ms: 1.587167
+  type: 'test'
+  ...
+# Subtest: a separated support keeps the exact native pixels and shared scale of its parent assembly
+ok 34 - a separated support keeps the exact native pixels and shared scale of its parent assembly
+  ---
+  duration_ms: 259.643947
+  type: 'test'
+  ...
+# Subtest: a fast horizontal move stops at the first thin wall, independent of array order
+ok 35 - a fast horizontal move stops at the first thin wall, independent of array order
+  ---
+  duration_ms: 1.650137
+  type: 'test'
+  ...
+# Subtest: leftward motion stops at the nearest right face
+ok 36 - leftward motion stops at the nearest right face
+  ---
+  duration_ms: 0.365479
+  type: 'test'
+  ...
+# Subtest: upward motion hits a solid ceiling without crossing its thickness
+ok 37 - upward motion hits a solid ceiling without crossing its thickness
+  ---
+  duration_ms: 0.278989
+  type: 'test'
+  ...
+# Subtest: a large fall lands on the highest crossed surface before the floor
+ok 38 - a large fall lands on the highest crossed surface before the floor
+  ---
+  duration_ms: 0.365483
+  type: 'test'
+  ...
+# Subtest: one-way surfaces allow upward travel and side entry from below
+ok 39 - one-way surfaces allow upward travel and side entry from below
+  ---
+  duration_ms: 0.175917
+  type: 'test'
+  ...
+# Subtest: one-way landing uses horizontal position at impact, not only at the end
+ok 40 - one-way landing uses horizontal position at impact, not only at the end
+  ---
+  duration_ms: 0.215047
+  type: 'test'
+  ...
+# Subtest: one-way surfaces are ignored if the body is beside them at crossing time
+ok 41 - one-way surfaces are ignored if the body is beside them at crossing time
+  ---
+  duration_ms: 0.336795
+  type: 'test'
+  ...
+# Subtest: diagonal motion slides along a wall then lands on the floor
+ok 42 - diagonal motion slides along a wall then lands on the floor
+  ---
+  duration_ms: 0.207532
+  type: 'test'
+  ...
+# Subtest: simultaneous corner contacts block both axes independently of ordering
+ok 43 - simultaneous corner contacts block both axes independently of ordering
+  ---
+  duration_ms: 0.258429
+  type: 'test'
+  ...
+# Subtest: diagonal sweep catches a short wall crossed between two clear endpoints
+ok 44 - diagonal sweep catches a short wall crossed between two clear endpoints
+  ---
+  duration_ms: 0.391096
+  type: 'test'
+  ...
+# Subtest: standing contact allows horizontal movement and jumping away
+ok 45 - standing contact allows horizontal movement and jumping away
+  ---
+  duration_ms: 0.216361
+  type: 'test'
+  ...
+# Subtest: touching the side while moving away never catches on the wall
+ok 46 - touching the side while moving away never catches on the wall
+  ---
+  duration_ms: 0.147503
+  type: 'test'
+  ...
+# Subtest: climb attraction cannot carry a full-size hunter across a closed gate
+ok 47 - climb attraction cannot carry a full-size hunter across a closed gate
+  ---
+  duration_ms: 0.106904
+  type: 'test'
+  ...
+# Subtest: embedded legacy state has no automatic teleport and only exits the nearest face
+ok 48 - embedded legacy state has no automatic teleport and only exits the nearest face
+  ---
+  duration_ms: 0.300713
+  type: 'test'
+  ...
+# Subtest: global floor catches fast falls and a legacy position beneath it
+ok 49 - global floor catches fast falls and a legacy position beneath it
+  ---
+  duration_ms: 0.203882
+  type: 'test'
+  ...
+# Subtest: inputs are immutable and malformed numeric geometry fails explicitly
+ok 50 - inputs are immutable and malformed numeric geometry fails explicitly
+  ---
+  duration_ms: 0.781681
+  type: 'test'
+  ...
+# Subtest: extreme displacement still hits thin walls instead of treating their crossing as tangent
+ok 51 - extreme displacement still hits thin walls instead of treating their crossing as tangent
+  ---
+  duration_ms: 0.185579
+  type: 'test'
+  ...
+# Subtest: walking over adjoining solid floor tiles does not snag their shared corner
+ok 52 - walking over adjoining solid floor tiles does not snag their shared corner
+  ---
+  duration_ms: 0.283229
+  type: 'test'
+  ...
+# Subtest: native aim compensates real articulated hand rotation while preserving grip, scale and reflection
+ok 53 - native aim compensates real articulated hand rotation while preserving grip, scale and reflection
+  ---
+  duration_ms: 4.434424
+  type: 'test'
+  ...
+# Subtest: the actual DOM and Canvas agree on native firing axes and exact grips on both sides
+ok 54 - the actual DOM and Canvas agree on native firing axes and exact grips on both sides
+  ---
+  duration_ms: 523.113417
+  type: 'test'
+  ...
+# 20 installed native models, including every historical firearm and grapple
+# Subtest: each produced rifle fires from its visible native launch point across aim, facing and body scale
+ok 55 - each produced rifle fires from its visible native launch point across aim, facing and body scale
+  ---
+  duration_ms: 66.911574
+  type: 'test'
+  ...
+# 15 installed firearms tested across aim, facing and body scale
+# Subtest: each native shoulder cannon fires from the muzzle actually drawn on the articulated cannon
+ok 56 - each native shoulder cannon fires from the muzzle actually drawn on the articulated cannon
+  ---
+  duration_ms: 108.848709
+  type: 'test'
+  ...
+# 39 native shoulder cannons with authored muzzles
+# Subtest: complete user-reference and series03 cannons keep their rendered native base on the firing-side shoulder through poses and aiming
+ok 57 - complete user-reference and series03 cannons keep their rendered native base on the firing-side shoulder through poses and aiming
+  ---
+  duration_ms: 7928.173312
+  type: 'test'
+  ...
+# 32 complete native cannon assemblies, including 2 equipment collections, six poses, both facings and three aim angles (1152 cases)
+# Subtest: the actual modular Hunt painter renders complete native cannons behind the torso and head without duplicate supports
+ok 58 - the actual modular Hunt painter renders complete native cannons behind the torso and head without duplicate supports
+  ---
+  duration_ms: 233.784525
+  type: 'test'
+  ...
+# 32 complete cannon painter cases, including 2 equipment collections and 26 collection equipment layers; all native body segments retained
+# Subtest: only the exact active cannon replaces its linked carried image in DOM and Hunt Canvas, preserving the other Narin cannon and ordinary backpacks
+ok 59 - only the exact active cannon replaces its linked carried image in DOM and Hunt Canvas, preserving the other Narin cannon and ordinary backpacks
+  ---
+  duration_ms: 435.822475
+  type: 'test'
+  ...
+# Subtest: Narin's active cannon keeps its own opposite shoulder in DOM, Hunt Canvas and the firing origin
+ok 60 - Narin's active cannon keeps its own opposite shoulder in DOM, Hunt Canvas and the firing origin
+  ---
+  duration_ms: 149.874868
+  type: 'test'
+  ...
+# Subtest: native shoulder cannon aim closes against its muzzle after a direction change, including the custom rig
+ok 61 - native shoulder cannon aim closes against its muzzle after a direction change, including the custom rig
+  ---
+  duration_ms: 170.13773
+  type: 'test'
+  ...
+# Subtest: compact modular cannon aiming and real climb shots use the moving barrel
+ok 62 - compact modular cannon aiming and real climb shots use the moving barrel
+  ---
+  duration_ms: 39.93971
+  type: 'test'
+  ...
+# 64 compact caster aim cases: four models, both bodies, both facings, target reversals, climb and extraction
+# Subtest: a worn custom biomask acquires the real caster lock even if the historical mask was absent
+ok 63 - a worn custom biomask acquires the real caster lock even if the historical mask was absent
+  ---
+  duration_ms: 1.557571
+  type: 'test'
+  ...
+# Subtest: the grappling hook still launches from the rendered hand
+ok 64 - the grappling hook still launches from the rendered hand
+  ---
+  duration_ms: 0.919204
+  type: 'test'
+  ...
+# Subtest: rifle targeting agrees with the native muzzle rendered after the aim update
+ok 65 - rifle targeting agrees with the native muzzle rendered after the aim update
+  ---
+  duration_ms: 8.201526
+  type: 'test'
+  ...
+# Subtest: a newly aimed rifle, calibrated bow or mounted grapple reaches the pointer after a nearby angle or facing change
+ok 66 - a newly aimed rifle, calibrated bow or mounted grapple reaches the pointer after a nearby angle or facing change
+  ---
+  duration_ms: 100.616401
+  type: 'test'
+  ...
+# 272 final trajectories; maximum pointer-ray error 0.00022784913893729582 px (scout-long-range-blaster-neca:from1:to-1:range90:y30)
+# Subtest: the authored legacy bow aim convention remains unchanged in both renderers
+ok 67 - the authored legacy bow aim convention remains unchanged in both renderers
+  ---
+  duration_ms: 30.232771
+  type: 'test'
+  ...
+# Subtest: the Assassin cannon mounts to the forearm, retains its gauntlet and shares its exact muzzle with the shot
+ok 68 - the Assassin cannon mounts to the forearm, retains its gauntlet and shares its exact muzzle with the shot
+  ---
+  duration_ms: 94.744296
+  type: 'test'
+  ...
+# Subtest: wrist aim raises its own forearm and leaves the other arm and legacy hand pose unchanged
+ok 69 - wrist aim raises its own forearm and leaves the other arm and legacy hand pose unchanged
+  ---
+  duration_ms: 1.588432
+  type: 'test'
+  ...
+# Subtest: the mounted cannon follows the resting/climbing/extracting arm instead of residual aim
+ok 70 - the mounted cannon follows the resting/climbing/extracting arm instead of residual aim
+  ---
+  duration_ms: 26.840834
+  type: 'test'
+  ...
+# Subtest: the actual recon drone painter shares its simulation anchor, recomposes loaded parts and falls back as a whole
+ok 71 - the actual recon drone painter shares its simulation anchor, recomposes loaded parts and falls back as a whole
+  ---
+  duration_ms: 1.593141
+  type: 'test'
+  ...
+# Subtest: the Jotun emitter follows the real raised forearm and shares its sonic origin between Canvas, DOM and targeting
+ok 72 - the Jotun emitter follows the real raised forearm and shares its sonic origin between Canvas, DOM and targeting
+  ---
+  duration_ms: 28.490081
+  type: 'test'
+  ...
+# Subtest: a calibrated Dek bow launches at its visible arrow point and leaves the historical bow convention intact
+ok 73 - a calibrated Dek bow launches at its visible arrow point and leaves the historical bow convention intact
+  ---
+  duration_ms: 2.151807
+  type: 'test'
+  ...
+# Subtest: arsenal CI triggers and sparse checkout cover every installed standalone equipment evidence file
+ok 74 - arsenal CI triggers and sparse checkout cover every installed standalone equipment evidence file
+  ---
+  duration_ms: 165.328654
+  type: 'test'
+  ...
+# Subtest: arsenal CI triggers and sparse checkout cover every modular master, piece and build receipt
+ok 75 - arsenal CI triggers and sparse checkout cover every modular master, piece and build receipt
+  ---
+  duration_ms: 103.634183
+  type: 'test'
+  ...
+# Subtest: the runtime loads only equipped native models, their states and pairs
+ok 76 - the runtime loads only equipped native models, their states and pairs
+  ---
+  duration_ms: 9.46128
+  type: 'test'
+  ...
+# Subtest: both produced net launchers use the real gear charges, cooldown and prey restraint without changing weapons
+ok 77 - both produced net launchers use the real gear charges, cooldown and prey restraint without changing weapons
+  ---
+  duration_ms: 9.370451
+  type: 'test'
+  ...
+# Subtest: produced melee models load from their selected family and enter the actual melee runtime
+ok 78 - produced melee models load from their selected family and enter the actual melee runtime
+  ---
+  duration_ms: 25.499083
+  type: 'test'
+  ...
+# Subtest: native hand sprites share placement and aim transforms, select compact states and preserve colors
+ok 79 - native hand sprites share placement and aim transforms, select compact states and preserve colors
+  ---
+  duration_ms: 3.489358
+  type: 'test'
+  ...
+# Subtest: new melee families enter the real melee runtime and the whip restrains only after contact
+ok 80 - new melee families enter the real melee runtime and the whip restrains only after contact
+  ---
+  duration_ms: 14.020595
+  type: 'test'
+  ...
+# Subtest: the energy rifle charges, fires beyond the hand, spends its real energy and never uses a caster lock
+ok 81 - the energy rifle charges, fires beyond the hand, spends its real energy and never uses a caster lock
+  ---
+  duration_ms: 6.525883
+  type: 'test'
+  ...
+# Subtest: LOT16 PHG bow and handheld caster load their native models, charge, spend resources and hit through the real hunt runtime
+ok 82 - LOT16 PHG bow and handheld caster load their native models, charge, spend resources and hit through the real hunt runtime
+  ---
+  duration_ms: 14.369569
+  type: 'test'
+  ...
+# Subtest: the hook flies without disc steering, pulls only the struck prey, and restores exactly one charge
+ok 83 - the hook flies without disc steering, pulls only the struck prey, and restores exactly one charge
+  ---
+  duration_ms: 3.557435
+  type: 'test'
+  ...
+# Subtest: the Assassin cannon consumes energy once, respects cooldown across slot changes, and hits through the real collision path
+ok 84 - the Assassin cannon consumes energy once, respects cooldown across slot changes, and hits through the real collision path
+  ---
+  duration_ms: 2.610684
+  type: 'test'
+  ...
+# Subtest: wrist shots respect jamming, energy and occupied-arm states without charging or acquiring shoulder lock
+ok 85 - wrist shots respect jamming, energy and occupied-arm states without charging or acquiring shoulder lock
+  ---
+  duration_ms: 14.95098
+  type: 'test'
+  ...
+# Subtest: a wall stops the grapple before its control effect and manual recall preserves ammunition
+ok 86 - a wall stops the grapple before its control effect and manual recall preserves ammunition
+  ---
+  duration_ms: 2.02032
+  type: 'test'
+  ...
+# Subtest: spear and shuriken become physical pickups while rifle rounds are consumed
+ok 87 - spear and shuriken become physical pickups while rifle rounds are consumed
+  ---
+  duration_ms: 8.040418
+  type: 'test'
+  ...
+# Subtest: charged energy-rifle splash uses the real cover-aware collision path
+ok 88 - charged energy-rifle splash uses the real cover-aware collision path
+  ---
+  duration_ms: 4.132235
+  type: 'test'
+  ...
+# Subtest: native thrown sprites and selected caster effects render without borrowing rifle art
+ok 89 - native thrown sprites and selected caster effects render without borrowing rifle art
+  ---
+  duration_ms: 2.735082
+  type: 'test'
+  ...
+# Subtest: the actual rifle action empties a magazine, reloads from its remaining supply and cancels reload on a slot change
+ok 90 - the actual rifle action empties a magazine, reloads from its remaining supply and cancels reload on a slot change
+  ---
+  duration_ms: 3.635561
+  type: 'test'
+  ...
+# Subtest: the actual wrist cannon refuses an overheated shot without consuming energy or resetting heat on a switch
+ok 91 - the actual wrist cannon refuses an overheated shot without consuming energy or resetting heat on a switch
+  ---
+  duration_ms: 3.530255
+  type: 'test'
+  ...
+# Subtest: the actual shield action creates only a timed guard and the articulated arm only accelerates caster acquisition
+ok 92 - the actual shield action creates only a timed guard and the articulated arm only accelerates caster acquisition
+  ---
+  duration_ms: 3.214282
+  type: 'test'
+  ...
+# Subtest: deferred burst projectiles cannot hit during their delay or paused time
+ok 93 - deferred burst projectiles cannot hit during their delay or paused time
+  ---
+  duration_ms: 2.444776
+  type: 'test'
+  ...
+# Subtest: real shield impacts reduce frontal damage, leave rear and area damage intact, and overload against limited energy
+ok 94 - real shield impacts reduce frontal damage, leave rear and area damage intact, and overload against limited energy
+  ---
+  duration_ms: 8.421418
+  type: 'test'
+  ...
+# Subtest: the actual recon drone deploys without a projectile, reveals only visible prey, pauses and returns
+ok 95 - the actual recon drone deploys without a projectile, reveals only visible prey, pauses and returns
+  ---
+  duration_ms: 5.098135
+  type: 'test'
+  ...
+# Subtest: pause interruption cancels charge and reload without clearing heat or ammo and hunt end recalls temporary equipment
+ok 96 - pause interruption cancels charge and reload without clearing heat or ammo and hunt end recalls temporary equipment
+  ---
+  duration_ms: 3.098451
+  type: 'test'
+  ...
+# Subtest: a ranged hunter extends the selected backup blades during melee startup and damages only after deployment
+ok 97 - a ranged hunter extends the selected backup blades during melee startup and damages only after deployment
+  ---
+  duration_ms: 3.697594
+  type: 'test'
+  ...
+# Subtest: the selected Jotun gauntlet applies a sonic impact only inside its visible cone while computer gauntlets only mark
+ok 98 - the selected Jotun gauntlet applies a sonic impact only inside its visible cone while computer gauntlets only mark
+  ---
+  duration_ms: 3.156424
+  type: 'test'
+  ...
+# Subtest: every delivered melee model in the modular batch applies its own identity, damage, target cap and contact control
+ok 99 - every delivered melee model in the modular batch applies its own identity, damage, target cap and contact control
+  ---
+  duration_ms: 53.003554
+  type: 'test'
+  ...
+# 22 actual installed melee models from this production batch
+# Subtest: the delivered Lasershot cannon launches a recoverable claw from its mount and Ancient Disc retains guided return
+ok 100 - the delivered Lasershot cannon launches a recoverable claw from its mount and Ancient Disc retains guided return
+  ---
+  duration_ms: 7.703712
+  type: 'test'
+  ...
+# Subtest: the actual arsenal section exposes every logical model once with its native default image
+ok 101 - the actual arsenal section exposes every logical model once with its native default image
+  ---
+  duration_ms: 277.76361
+  type: 'test'
+  ...
+# Subtest: Feral's separated blade is available for inspection but never replaces the complete equipped weapon
+ok 102 - Feral's separated blade is available for inspection but never replaces the complete equipped weapon
+  ---
+  duration_ms: 18.893216
+  type: 'test'
+  ...
+# Subtest: the Assassin blade equips the existing wrist housing and follows its deployment state
+ok 103 - the Assassin blade equips the existing wrist housing and follows its deployment state
+  ---
+  duration_ms: 16.399698
+  type: 'test'
+  ...
+# Subtest: each equipped model is present in the real hunter DOM, including every modular piece, paired blades and gear
+ok 104 - each equipped model is present in the real hunter DOM, including every modular piece, paired blades and gear
+  ---
+  duration_ms: 21051.360815
+  type: 'test'
+  ...
+# 219 equipped models; 53 modular visuals and all 196 component images checked
+# Subtest: stored models follow the real climbing/extraction pose state without adding inventory items
+ok 105 - stored models follow the real climbing/extraction pose state without adding inventory items
+  ---
+  duration_ms: 43.711097
+  type: 'test'
+  ...
+# Subtest: legacy art stays visible until selected and inactive saved models stay off the rig
+ok 106 - legacy art stays visible until selected and inactive saved models stay off the rig
+  ---
+  duration_ms: 8.185515
+  type: 'test'
+  ...
+# Subtest: a source containing the complete Boar caster arm does not duplicate the legacy articulation
+ok 107 - a source containing the complete Boar caster arm does not duplicate the legacy articulation
+  ---
+  duration_ms: 2.904583
+  type: 'test'
+  ...
+# Subtest: complete shoulder assemblies keep their own support and modular cannons preserve the historical mount and depth contracts
+ok 108 - complete shoulder assemblies keep their own support and modular cannons preserve the historical mount and depth contracts
+  ---
+  duration_ms: 132.216571
+  type: 'test'
+  ...
+# Subtest: independent articulated arms replace only the support and retain a complete legacy or selected native cannon
+ok 109 - independent articulated arms replace only the support and retain a complete legacy or selected native cannon
+  ---
+  duration_ms: 43.700053
+  type: 'test'
+  ...
+# Subtest: the actual field HUD resolves all twenty playable weapon families, including all four supports, to existing artwork sources
+ok 110 - the actual field HUD resolves all twenty playable weapon families, including all four supports, to existing artwork sources
+  ---
+  duration_ms: 2.933417
+  type: 'test'
+  ...
+# Subtest: the field HUD uses each explicitly selected weapon model and retains the shot lock state
+ok 111 - the field HUD uses each explicitly selected weapon model and retains the shot lock state
+  ---
+  duration_ms: 9.039643
+  type: 'test'
+  ...
+# Subtest: legacy appearances stay additive and malformed produced references disappear
+ok 112 - legacy appearances stay additive and malformed produced references disappear
+  ---
+  duration_ms: 22.96667
+  type: 'test'
+  ...
+# Subtest: an earlier-sorting new model does not change the default art of an existing saved heavy weapon
+ok 113 - an earlier-sorting new model does not change the default art of an existing saved heavy weapon
+  ---
+  duration_ms: 2.588562
+  type: 'test'
+  ...
+# Subtest: a reduced catalogue retains explicit choices and falls back within the correct family
+ok 114 - a reduced catalogue retains explicit choices and falls back within the correct family
+  ---
+  duration_ms: 1.504091
+  type: 'test'
+  ...
+# Subtest: LOT14 Bad Blood models preserve legacy defaults and both chosen identities across weapon switching and reload
+ok 115 - LOT14 Bad Blood models preserve legacy defaults and both chosen identities across weapon switching and reload
+  ---
+  duration_ms: 13.326421
+  type: 'test'
+  ...
+# Subtest: every model selection survives the real campaign serializer and reload
+ok 116 - every model selection survives the real campaign serializer and reload
+  ---
+  duration_ms: 279.946085
+  type: 'test'
+  ...
+# Subtest: LOT15 net models share one gear slot and preserve legacy appearance across switching and real reload
+ok 117 - LOT15 net models share one gear slot and preserve legacy appearance across switching and real reload
+  ---
+  duration_ms: 8.391107
+  type: 'test'
+  ...
+# Subtest: LOT16 PHG bow and handheld caster preserve legacy models, unlocks and selections through real campaign reload
+ok 118 - LOT16 PHG bow and handheld caster preserve legacy models, unlocks and selections through real campaign reload
+  ---
+  duration_ms: 10.232142
+  type: 'test'
+  ...
+# Subtest: existing campaign evidence unlocks new families; a cosmetic choice grants nothing
+ok 119 - existing campaign evidence unlocks new families; a cosmetic choice grants nothing
+  ---
+  duration_ms: 1.82997
+  type: 'test'
+  ...
+# Subtest: failed durable writes report failure even when a selection reducer succeeded
+ok 120 - failed durable writes report failure even when a selection reducer succeeded
+  ---
+  duration_ms: 1.299823
+  type: 'test'
+  ...
+# Subtest: the wrist cannon is additive to old selections and an undelivered flintlock cannot be equipped
+ok 121 - the wrist cannon is additive to old selections and an undelivered flintlock cannot be equipped
+  ---
+  duration_ms: 1.293321
+  type: 'test'
+  ...
+# Subtest: anatomical wrist metadata fails closed and unspecified historical weapons retain their exact fit
+ok 122 - anatomical wrist metadata fails closed and unspecified historical weapons retain their exact fit
+  ---
+  duration_ms: 38.77919
+  type: 'test'
+  ...
+# Subtest: both real Viper kits use the correct forearm in DOM and both Hunt painters, with identical per-part transforms
+ok 123 - both real Viper kits use the correct forearm in DOM and both Hunt painters, with identical per-part transforms
+  ---
+  duration_ms: 360.910674
+  type: 'test'
+  ...
+# 64 equipped cases; standard and native variant bodies, four poses, two facings, retracted/deployed
+# Subtest: complete modular casters share compact poses and the moving barrel muzzle across DOM and both Hunt painters
+ok 124 - complete modular casters share compact poses and the moving barrel muzzle across DOM and both Hunt painters
+  ---
+  duration_ms: 539.384352
+  type: 'test'
+  ...
+# 128 equipped caster cases, 384 part matrices; both body painters, both facings, four poses, two aim angles
+# Subtest: inspection shows each model's actions and computed upgrade values, including distinct Viper wrists
+ok 125 - inspection shows each model's actions and computed upgrade values, including distinct Viper wrists
+  ---
+  duration_ms: 32.0976
+  type: 'test'
+  ...
+# Subtest: support calculators show zero damage at every upgrade, while Jotun keeps its sonic damage and Combisticks their melee actions
+ok 126 - support calculators show zero damage at every upgrade, while Jotun keeps its sonic damage and Combisticks their melee actions
+  ---
+  duration_ms: 13.794925
+  type: 'test'
+  ...
+# Subtest: every declared produced model and preferred image is admitted once, with native PNG bytes
+ok 127 - every declared produced model and preferred image is admitted once, with native PNG bytes
+  ---
+  duration_ms: 527.855992
+  type: 'test'
+  ...
+# Subtest: states, paired components and Emissary views do not create extra inventory weapons
+ok 128 - states, paired components and Emissary views do not create extra inventory weapons
+  ---
+  duration_ms: 0.81463
+  type: 'test'
+  ...
+# Subtest: all models equip their own functional family without granting or mutating inventory
+ok 129 - all models equip their own functional family without granting or mutating inventory
+  ---
+  duration_ms: 3.851843
+  type: 'test'
+  ...
+# Subtest: locked families and malformed selection IDs fail closed
+ok 130 - locked families and malformed selection IDs fail closed
+  ---
+  duration_ms: 1.150194
+  type: 'test'
+  ...
+# Subtest: bad asset identity, duplicate models and invalid family bindings are not compiled
+ok 131 - bad asset identity, duplicate models and invalid family bindings are not compiled
+  ---
+  duration_ms: 13.084897
+  type: 'test'
+  ...
+# Subtest: a firearm without its native launch point is not exposed as an equipable model
+ok 132 - a firearm without its native launch point is not exposed as an equipable model
+  ---
+  duration_ms: 61.899816
+  type: 'test'
+  ...
+# Subtest: native grip maps exactly to the same rig pivot under scale and rotation
+ok 133 - native grip maps exactly to the same rig pivot under scale and rotation
+  ---
+  duration_ms: 0.480545
+  type: 'test'
+  ...
+# Subtest: inspected left-facing firearm profiles point along rig +X without inverting their grip
+ok 134 - inspected left-facing firearm profiles point along rig +X without inverting their grip
+  ---
+  duration_ms: 0.40692
+  type: 'test'
+  ...
+# Subtest: new ranged profiles have distinct resources, firing behavior and recovery
+ok 135 - new ranged profiles have distinct resources, firing behavior and recovery
+  ---
+  duration_ms: 0.961538
+  type: 'test'
+  ...
+# Subtest: each new melee family drives real combo state with its own reach and cadence
+ok 136 - each new melee family drives real combo state with its own reach and cadence
+  ---
+  duration_ms: 1.618873
+  type: 'test'
+  ...
+# Subtest: the actual hunt checkpoint encoder and decoder preserve heat, magazines, reload and deployed drone without aliasing
+ok 137 - the actual hunt checkpoint encoder and decoder preserve heat, magazines, reload and deployed drone without aliasing
+  ---
+  duration_ms: 132.129202
+  type: 'test'
+  ...
+# Subtest: real checkpoint validation rejects impossible weapon states and still accepts legacy snapshots
+ok 138 - real checkpoint validation rejects impossible weapon states and still accepts legacy snapshots
+  ---
+  duration_ms: 42.440245
+  type: 'test'
+  ...
+# Subtest: the actual katana contact inflicts one wound per swing; a miss, throw or invulnerable hit does not
+ok 139 - the actual katana contact inflicts one wound per swing; a miss, throw or invulnerable hit does not
+  ---
+  duration_ms: 15.86221
+  type: 'test'
+  ...
+# Subtest: native bleed damage stops during pause and terminal phases, survives weapon switches, and credits a death once
+ok 140 - native bleed damage stops during pause and terminal phases, survives weapon switches, and credits a death once
+  ---
+  duration_ms: 4.224878
+  type: 'test'
+  ...
+# Subtest: the actual simulation loop advances inflicted wounds and a bleeding boss follows the normal victory path
+ok 141 - the actual simulation loop advances inflicted wounds and a bleeding boss follows the normal victory path
+  ---
+  duration_ms: 22.364258
+  type: 'test'
+  ...
+# Subtest: a Hydra wound stays on the struck head, preserves the selected target, and ends when that head dies
+ok 142 - a Hydra wound stays on the struck head, preserves the selected target, and ends when that head dies
+  ---
+  duration_ms: 33.112615
+  type: 'test'
+  ...
+# Subtest: bleeding checkpoints own independent timers and reject unsupported effects without invalidating old saves
+ok 143 - bleeding checkpoints own independent timers and reject unsupported effects without invalidating old saves
+  ---
+  duration_ms: 36.602674
+  type: 'test'
+  ...
+# Subtest: each installed weapon resolves its own durable model identity and documented game balance
+ok 144 - each installed weapon resolves its own durable model identity and documented game balance
+  ---
+  duration_ms: 8.400542
+  type: 'test'
+  ...
+# Subtest: unknown designs inherit their family while named mechanisms have explicit differences
+ok 145 - unknown designs inherit their family while named mechanisms have explicit differences
+  ---
+  duration_ms: 1.562141
+  type: 'test'
+  ...
+# Subtest: the three AVP cannon identities keep distinct heat and trade-offs while supports never fire
+ok 146 - the three AVP cannon identities keep distinct heat and trade-offs while supports never fire
+  ---
+  duration_ms: 1.174885
+  type: 'test'
+  ...
+# Subtest: new licensed weapon identities preserve side, blade-count and reconnaissance contracts
+ok 147 - new licensed weapon identities preserve side, blade-count and reconnaissance contracts
+  ---
+  duration_ms: 0.78374
+  type: 'test'
+  ...
+# Subtest: the six next-wave profiles use their documented family without hidden powered mechanisms
+ok 148 - the six next-wave profiles use their documented family without hidden powered mechanisms
+  ---
+  duration_ms: 2.393299
+  type: 'test'
+  ...
+# Subtest: Scout, Renegade and wing gun A have useful distinct direct-fire roles at every upgrade level
+ok 149 - Scout, Renegade and wing gun A have useful distinct direct-fire roles at every upgrade level
+  ---
+  duration_ms: 0.554085
+  type: 'test'
+  ...
+# Subtest: Golden Angel preserves guided flight and a real return
+ok 150 - Golden Angel preserves guided flight and a real return
+  ---
+  duration_ms: 0.459939
+  type: 'test'
+  ...
+# Subtest: scout-long-range-blaster-neca: finite magazine, interrupted rearm, checkpoint and depleted reserve stay coherent
+ok 151 - scout-long-range-blaster-neca: finite magazine, interrupted rearm, checkpoint and depleted reserve stay coherent
+  ---
+  duration_ms: 1.205716
+  type: 'test'
+  ...
+# Subtest: renegade-rifle-neca: finite magazine, interrupted rearm, checkpoint and depleted reserve stay coherent
+ok 152 - renegade-rifle-neca: finite magazine, interrupted rearm, checkpoint and depleted reserve stay coherent
+  ---
+  duration_ms: 0.724735
+  type: 'test'
+  ...
+# Subtest: blade-fighter-wing-gun-a-neca: finite magazine, interrupted rearm, checkpoint and depleted reserve stay coherent
+ok 153 - blade-fighter-wing-gun-a-neca: finite magazine, interrupted rearm, checkpoint and depleted reserve stay coherent
+  ---
+  duration_ms: 0.487801
+  type: 'test'
+  ...
+# Subtest: Samurai wounds pulse in simulation time, cap stacks and refresh without delaying the next pulse
+ok 154 - Samurai wounds pulse in simulation time, cap stacks and refresh without delaying the next pulse
+  ---
+  duration_ms: 0.857743
+  type: 'test'
+  ...
+# Subtest: Samurai bleeding deals the same bounded damage under coarse and fine simulation steps
+ok 155 - Samurai bleeding deals the same bounded damage under coarse and fine simulation steps
+  ---
+  duration_ms: 3.055334
+  type: 'test'
+  ...
+# Subtest: overheating blocks without spending again, survives slot changes, and cools only in simulation
+ok 156 - overheating blocks without spending again, survives slot changes, and cools only in simulation
+  ---
+  duration_ms: 0.399562
+  type: 'test'
+  ...
+# Subtest: a magazine swap never creates reserve ammunition and changing models cancels it
+ok 157 - a magazine swap never creates reserve ammunition and changing models cancels it
+  ---
+  duration_ms: 0.505172
+  type: 'test'
+  ...
+# Subtest: retracted blades must finish deploying before their next attack
+ok 158 - retracted blades must finish deploying before their next attack
+  ---
+  duration_ms: 0.274924
+  type: 'test'
+  ...
+# Subtest: mechanical snapshots round trip without shared references and reject malformed legacy additions
+ok 159 - mechanical snapshots round trip without shared references and reject malformed legacy additions
+  ---
+  duration_ms: 0.5399
+  type: 'test'
+  ...
+# Subtest: the shield absorbs only frontal hits, spends energy proportionally and collapses under overload
+ok 160 - the shield absorbs only frontal hits, spends energy proportionally and collapses under overload
+  ---
+  duration_ms: 0.323206
+  type: 'test'
+  ...
+# Subtest: gauntlet cones have a real range and angle and retain impact identity
+ok 161 - gauntlet cones have a real range and angle and retain impact identity
+  ---
+  duration_ms: 0.303465
+  type: 'test'
+  ...
+# Subtest: support activation expires in game time while ordinary melee remains available
+ok 162 - support activation expires in game time while ordinary melee remains available
+  ---
+  duration_ms: 0.36993
+  type: 'test'
+  ...
+# Subtest: the recon drone preserves legacy checkpoints and deploys and returns in simulation time
+ok 163 - the recon drone preserves legacy checkpoints and deploys and returns in simulation time
+  ---
+  duration_ms: 0.619524
+  type: 'test'
+  ...
+# Subtest: the prepared mine has gameplay but no unlock, catalogue entry, default model or substitute art
+ok 164 - the prepared mine has gameplay but no unlock, catalogue entry, default model or substitute art
+  ---
+  duration_ms: 13.837618
+  type: 'test'
+  ...
+# Subtest: a mine really flies, anchors to the first surface, and waits for arming without creating a projectile hit
+ok 165 - a mine really flies, anchors to the first surface, and waits for arming without creating a projectile hit
+  ---
+  duration_ms: 2.616408
+  type: 'test'
+  ...
+# Subtest: swept mine flight cannot tunnel through a wall; one-way undersides do not anchor
+ok 166 - swept mine flight cannot tunnel through a wall; one-way undersides do not anchor
+  ---
+  duration_ms: 0.66872
+  type: 'test'
+  ...
+# Subtest: lost cover detaches its mine into real falling motion, preserving stock and its arming cycle
+ok 167 - lost cover detaches its mine into real falling motion, preserving stock and its arming cycle
+  ---
+  duration_ms: 0.474923
+  type: 'test'
+  ...
+# Subtest: stock stays bounded and a rejected launch never mutates the owned network
+ok 168 - stock stays bounded and a rejected launch never mutates the owned network
+  ---
+  duration_ms: 2.244861
+  type: 'test'
+  ...
+# Subtest: links need two armed mines and clear cover; each of the three physical ports has one connection
+ok 169 - links need two armed mines and clear cover; each of the three physical ports has one connection
+  ---
+  duration_ms: 3.033931
+  type: 'test'
+  ...
+# Subtest: beam collision sweeps the actor motion without diagonal bounding-box false hits
+ok 170 - beam collision sweeps the actor motion without diagonal bounding-box false hits
+  ---
+  duration_ms: 0.893425
+  type: 'test'
+  ...
+# Subtest: the whole network shares a per-target cooldown, instead of multiplying damage at intersections
+ok 171 - the whole network shares a per-target cooldown, instead of multiplying damage at intersections
+  ---
+  duration_ms: 2.952194
+  type: 'test'
+  ...
+# Subtest: jamming and depleted power stop actual collisions, with a restart threshold and no resource debt
+ok 172 - jamming and depleted power stop actual collisions, with a restart threshold and no resource debt
+  ---
+  duration_ms: 1.197828
+  type: 'test'
+  ...
+# Subtest: an overfull technical target fixture never emits untracked hits or erases the physical mine stock
+ok 173 - an overfull technical target fixture never emits untracked hits or erases the physical mine stock
+  ---
+  duration_ms: 4.913401
+  type: 'test'
+  ...
+# Subtest: recovery removes one reachable mine and cannot retrieve through solid cover or into a full stock
+ok 174 - recovery removes one reachable mine and cannot retrieve through solid cover or into a full stock
+  ---
+  duration_ms: 0.891179
+  type: 'test'
+  ...
+# Subtest: native mine fire is blocked before spending when its authored sprite and emitter kit are missing
+ok 175 - native mine fire is blocked before spending when its authored sprite and emitter kit are missing
+  ---
+  duration_ms: 118.373021
+  type: 'test'
+  ...
+# Subtest: native contact damage credits a real death and trophy once, without an explosion projectile
+ok 176 - native contact damage credits a real death and trophy once, without an explosion projectile
+  ---
+  duration_ms: 7.420027
+  type: 'test'
+  ...
+# Subtest: native pauses and terminal states stop energy and damage; missing art has no invisible network
+ok 177 - native pauses and terminal states stop energy and damage; missing art has no invisible network
+  ---
+  duration_ms: 6.772374
+  type: 'test'
+  ...
+# Subtest: native recovery returns exactly one real charge and survives changing the active weapon slot
+ok 178 - native recovery returns exactly one real charge and survives changing the active weapon slot
+  ---
+  duration_ms: 8.390056
+  type: 'test'
+  ...
+# Subtest: native checkpoint roundtrip owns mines, cooldowns and launch motion; legacy snapshots restore no ghost mines
+ok 179 - native checkpoint roundtrip owns mines, cooldowns and launch motion; legacy snapshots restore no ghost mines
+  ---
+  duration_ms: 31.456302
+  type: 'test'
+  ...
+# Subtest: checksummed snapshots reject overstock, fake anchors, IDs, non-cardinal normals and unsupported mine models
+ok 180 - checksummed snapshots reject overstock, fake anchors, IDs, non-cardinal normals and unsupported mine models
+  ---
+  duration_ms: 50.434836
+  type: 'test'
+  ...
+# Subtest: real recoverable weapon families fall to the first solid, one-way or protective-cover support below impact
+ok 181 - real recoverable weapon families fall to the first solid, one-way or protective-cover support below impact
+  ---
+  duration_ms: 199.819519
+  type: 'test'
+  ...
+# Subtest: a coarse falling step cannot skip a thin first support or land on a platform above the deposit
+ok 182 - a coarse falling step cannot skip a thin first support or land on a platform above the deposit
+  ---
+  duration_ms: 4.658016
+  type: 'test'
+  ...
+# Subtest: a real side-face impact drops beside the wall and never climbs onto its higher top
+ok 183 - a real side-face impact drops beside the wall and never climbs onto its higher top
+  ---
+  duration_ms: 3.069646
+  type: 'test'
+  ...
+# Subtest: an expired throw falls through open space and a downward throw meets the global floor without an upward snap
+ok 184 - an expired throw falls through open space and a downward throw meets the global floor without an upward snap
+  ---
+  duration_ms: 5.834529
+  type: 'test'
+  ...
+# Subtest: a removed platform or destroyed cover releases its pickup onto the next surviving support
+ok 185 - a removed platform or destroyed cover releases its pickup onto the next surviving support
+  ---
+  duration_ms: 6.705658
+  type: 'test'
+  ...
+# Subtest: falling pickups survive real resume serialization while retry refunds once and clears the projectile
+ok 186 - falling pickups survive real resume serialization while retry refunds once and clears the projectile
+  ---
+  duration_ms: 23.232803
+  type: 'test'
+  ...
+# Subtest: a protective cover stops native whip contact, restraint and pull before any enemy state changes
+ok 187 - a protective cover stops native whip contact, restraint and pull before any enemy state changes
+  ---
+  duration_ms: 123.9625
+  type: 'test'
+  ...
+# Subtest: native blades cannot apply wounds through cover; open, soft and destroyed cover retain real contact
+ok 188 - native blades cannot apply wounds through cover; open, soft and destroyed cover retain real contact
+  ---
+  duration_ms: 16.730637
+  type: 'test'
+  ...
+# Subtest: every delivered melee kit, including both Combisticks, waits for an unobstructed actual contact
+ok 189 - every delivered melee kit, including both Combisticks, waits for an unobstructed actual contact
+  ---
+  duration_ms: 60.903131
+  type: 'test'
+  ...
+# 24 real modular melee models checked against protective cover and an open path
+# Subtest: real newly launched modular projectiles cannot bypass a nearby cover or structural wall during their launch grace
+ok 190 - real newly launched modular projectiles cannot bypass a nearby cover or structural wall during their launch grace
+  ---
+  duration_ms: 68.757101
+  type: 'test'
+  ...
+# 18 real modular models fired into both cover and structural walls
+# Subtest: launch grace permits leaving the containing cover but never skips a second obstacle
+ok 191 - launch grace permits leaving the containing cover but never skips a second obstacle
+  ---
+  duration_ms: 4.329387
+  type: 'test'
+  ...
+# Subtest: structural launch overlap stays blocked while a disc can physically leave the wall it has just hit
+ok 192 - structural launch overlap stays blocked while a disc can physically leave the wall it has just hit
+  ---
+  duration_ms: 9.053806
+  type: 'test'
+  ...
+# Subtest: every delivered Smart Disc shares one contact budget across outbound flight and return
+ok 193 - every delivered Smart Disc shares one contact budget across outbound flight and return
+  ---
+  duration_ms: 12.972582
+  type: 'test'
+  ...
+# Subtest: a blocked or expired disc return preserves the existing one-time safety recovery
+ok 194 - a blocked or expired disc return preserves the existing one-time safety recovery
+  ---
+  duration_ms: 3.894516
+  type: 'test'
+  ...
+# Subtest: real Jotun knockback stops regular prey and bosses at structural walls while open and one-way paths stay free
+ok 195 - real Jotun knockback stops regular prey and bosses at structural walls while open and one-way paths stay free
+  ---
+  duration_ms: 47.329454
+  type: 'test'
+  ...
+# Subtest: new hostile shots respect the same immediate cover protection
+ok 196 - new hostile shots respect the same immediate cover protection
+  ---
+  duration_ms: 5.139474
+  type: 'test'
+  ...
+1..196
+# tests 196
+# suites 0
+# pass 196
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 73689.269398

@@ -1,0 +1,57 @@
+{
+  "status": "PASS",
+  "baselineBeforeSha256": "2607fd00991a195ae719de203eeb4cd8760a46373e7c4ed6a81f85e73107e36e",
+  "baselineAfterSha256": "c5d217df1ac2b49a7950d901f46a69e7966ece17f16a571fc9b3aeb61f9b08d5",
+  "acceptedUpstreamDelta": {
+    "sourceCommit": "2c54585584c4a1fcf20ea74f4330f3c504234106",
+    "publishedEquivalentCommit": "5627493e47a7d757a4066da1f2fd59608a7f51db",
+    "sourceTree": "2dd619f86d97198bc8aceda839da543fc163fc02",
+    "addedParts": [
+      "ref11-silver-reference-sheet-foot-armor-back",
+      "ref11-silver-reference-sheet-foot-armor-front"
+    ],
+    "updatedVariant": "ref11-silver-reference-sheet",
+    "updatedFields": [
+      "fidelityNote",
+      "defaultPartIds"
+    ],
+    "policy": "Only the exact newly published ref11 foot equipment and matching preset fidelity note are accepted. Every other original record hash and every preexisting relative order remain unchanged."
+  },
+  "countsBefore": {
+    "variants": 29,
+    "parts": 837,
+    "accessoryCollections": 0,
+    "arsenalAssets": 113,
+    "arsenalEntries": 94
+  },
+  "countsAfter": {
+    "variants": 29,
+    "parts": 839,
+    "accessoryCollections": 0,
+    "arsenalAssets": 113,
+    "arsenalEntries": 94
+  },
+  "changedRecordIds": {
+    "variants": [
+      "ref11-silver-reference-sheet"
+    ],
+    "parts": [],
+    "accessoryCollections": [],
+    "arsenalAssets": [],
+    "arsenalEntries": []
+  },
+  "addedRecordIds": {
+    "variants": [],
+    "parts": [
+      "ref11-silver-reference-sheet-foot-armor-back",
+      "ref11-silver-reference-sheet-foot-armor-front"
+    ],
+    "accessoryCollections": [],
+    "arsenalAssets": [],
+    "arsenalEntries": []
+  },
+  "deletedRecordIds": [],
+  "existingRelativeOrdersPreserved": true,
+  "allOldPartsPreservedExactly": true,
+  "allUpstreamVariantAndPartRecordsPreservedExactly": true
+}

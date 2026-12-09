@@ -1,0 +1,55 @@
+{
+  "status": "PASS",
+  "recordedAtUtc": "2026-12-09T08:19:17.968276+00:00",
+  "source": "Exact HEAD public asset paths from the actual mounted layer selector for the V253 fixture",
+  "requestedPaths": 252,
+  "initiallyAvailablePaths": 125,
+  "initiallyMissingPaths": 127,
+  "distinctMissingBlobs": 106,
+  "fetchBatches": [
+    {
+      "objects": 16,
+      "fetchExitCode": 0,
+      "allBlobsAvailable": true,
+      "stderrTail": ""
+    },
+    {
+      "objects": 16,
+      "fetchExitCode": 0,
+      "allBlobsAvailable": true,
+      "stderrTail": ""
+    },
+    {
+      "objects": 16,
+      "fetchExitCode": 0,
+      "allBlobsAvailable": true,
+      "stderrTail": ""
+    },
+    {
+      "objects": 16,
+      "fetchExitCode": 0,
+      "allBlobsAvailable": true,
+      "stderrTail": ""
+    },
+    {
+      "objects": 16,
+      "fetchExitCode": 0,
+      "allBlobsAvailable": true,
+      "stderrTail": ""
+    },
+    {
+      "objects": 16,
+      "fetchExitCode": 0,
+      "allBlobsAvailable": true,
+      "stderrTail": ""
+    },
+    {
+      "objects": 10,
+      "fetchExitCode": 0,
+      "allBlobsAvailable": true,
+      "stderrTail": ""
+    }
+  ],
+  "extractedFiles": 0,
+  "seconds": 38.849
+}

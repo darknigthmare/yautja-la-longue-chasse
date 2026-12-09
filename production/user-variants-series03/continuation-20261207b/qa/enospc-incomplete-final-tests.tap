@@ -1,0 +1,544 @@
+TAP version 13
+# Subtest: LOT15 long equipped native weapons remain whole in narrow and short preview frames on both sides
+ok 1 - LOT15 long equipped native weapons remain whole in narrow and short preview frames on both sides
+  ---
+  duration_ms: 75.028559
+  type: 'test'
+  ...
+# Subtest: LOT15 resizing the actual preview recalculates its camera instead of clipping the native weapon
+ok 2 - LOT15 resizing the actual preview recalculates its camera instead of clipping the native weapon
+  ---
+  duration_ms: 3.36655
+  type: 'test'
+  ...
+# Subtest: user-reference body parts stay inside the inspection camera through all six poses without changing scene registration
+ok 3 - user-reference body parts stay inside the inspection camera through all six poses without changing scene registration
+  ---
+  duration_ms: 15745.960771
+  type: 'test'
+  ...
+# Subtest: every complete user-reference and series03 cannon fits its character or collection on an existing body at the authored size
+ok 4 - every complete user-reference and series03 cannon fits its character or collection on an existing body at the authored size
+  ---
+  duration_ms: 1456.289962
+  type: 'test'
+  ...
+# 32 complete cannons, including 2 equipment collections, 128 framed body-and-equipment cases
+# Subtest: LOT15 every selected native model and paired piece fits, including belt gear and aimed firearms
+ok 5 - LOT15 every selected native model and paired piece fits, including belt gear and aimed firearms
+  ---
+  duration_ms: 803.835843
+  type: 'test'
+  ...
+# Subtest: LOT15 a folded or coiled carried model is measured from the actual displayed state
+ok 6 - LOT15 a folded or coiled carried model is measured from the actual displayed state
+  ---
+  duration_ms: 5.655732
+  type: 'test'
+  ...
+# Subtest: LOT15 framing composes the optional body study without stretching the camera or losing equipment
+ok 7 - LOT15 framing composes the optional body study without stretching the camera or losing equipment
+  ---
+  duration_ms: 3.027015
+  type: 'test'
+  ...
+# Subtest: LOT15 default scene actors retain raw registration, dimensions and ground origin without an observer
+ok 8 - LOT15 default scene actors retain raw registration, dimensions and ground origin without an observer
+  ---
+  duration_ms: 21.53129
+  type: 'test'
+  ...
+# Subtest: LOT15 zero-sized or hidden frames stay unready, recover on resize and never emit invalid transforms
+ok 9 - LOT15 zero-sized or hidden frames stay unready, recover on resize and never emit invalid transforms
+  ---
+  duration_ms: 3.07176
+  type: 'test'
+  ...
+# Subtest: LOT15 the pure camera contains negative bounds with one uniform scale and rejects unusable sizes
+ok 10 - LOT15 the pure camera contains negative bounds with one uniform scale and rejects unusable sizes
+  ---
+  duration_ms: 1.0124
+  type: 'test'
+  ...
+# Subtest: native aim compensates real articulated hand rotation while preserving grip, scale and reflection
+ok 11 - native aim compensates real articulated hand rotation while preserving grip, scale and reflection
+  ---
+  duration_ms: 6.179243
+  type: 'test'
+  ...
+# Subtest: the actual DOM and Canvas agree on native firing axes and exact grips on both sides
+ok 12 - the actual DOM and Canvas agree on native firing axes and exact grips on both sides
+  ---
+  duration_ms: 566.974235
+  type: 'test'
+  ...
+# 13 installed native models, including every historical firearm and grapple
+# Subtest: each produced rifle fires from its visible native launch point across aim, facing and body scale
+ok 13 - each produced rifle fires from its visible native launch point across aim, facing and body scale
+  ---
+  duration_ms: 49.150268
+  type: 'test'
+  ...
+# 10 installed firearms tested across aim, facing and body scale
+# Subtest: each native shoulder cannon fires from the muzzle actually drawn on the articulated cannon
+ok 14 - each native shoulder cannon fires from the muzzle actually drawn on the articulated cannon
+  ---
+  duration_ms: 22.302405
+  type: 'test'
+  ...
+# 34 native shoulder cannons with authored muzzles
+# Subtest: complete user-reference and series03 cannons keep their rendered native base on the firing-side shoulder through poses and aiming
+ok 15 - complete user-reference and series03 cannons keep their rendered native base on the firing-side shoulder through poses and aiming
+  ---
+  duration_ms: 9678.858256
+  type: 'test'
+  ...
+# 32 complete native cannon assemblies, including 2 equipment collections, six poses, both facings and three aim angles (1152 cases)
+# Subtest: the actual modular Hunt painter renders complete native cannons behind the torso and head without duplicate supports
+ok 16 - the actual modular Hunt painter renders complete native cannons behind the torso and head without duplicate supports
+  ---
+  duration_ms: 368.144662
+  type: 'test'
+  ...
+# 32 complete cannon painter cases, including 2 equipment collections and 26 collection equipment layers; all native body segments retained
+# Subtest: only the exact active cannon replaces its linked carried image in DOM and Hunt Canvas, preserving the other Narin cannon and ordinary backpacks
+ok 17 - only the exact active cannon replaces its linked carried image in DOM and Hunt Canvas, preserving the other Narin cannon and ordinary backpacks
+  ---
+  duration_ms: 624.741581
+  type: 'test'
+  ...
+# Subtest: Narin's active cannon keeps its own opposite shoulder in DOM, Hunt Canvas and the firing origin
+ok 18 - Narin's active cannon keeps its own opposite shoulder in DOM, Hunt Canvas and the firing origin
+  ---
+  duration_ms: 191.826288
+  type: 'test'
+  ...
+# Subtest: native shoulder cannon aim closes against its muzzle after a direction change, including the custom rig
+ok 19 - native shoulder cannon aim closes against its muzzle after a direction change, including the custom rig
+  ---
+  duration_ms: 109.49008
+  type: 'test'
+  ...
+# Subtest: a worn custom biomask acquires the real caster lock even if the historical mask was absent
+ok 20 - a worn custom biomask acquires the real caster lock even if the historical mask was absent
+  ---
+  duration_ms: 1.504678
+  type: 'test'
+  ...
+# Subtest: the grappling hook still launches from the rendered hand
+ok 21 - the grappling hook still launches from the rendered hand
+  ---
+  duration_ms: 1.003276
+  type: 'test'
+  ...
+# Subtest: rifle targeting agrees with the native muzzle rendered after the aim update
+ok 22 - rifle targeting agrees with the native muzzle rendered after the aim update
+  ---
+  duration_ms: 8.910189
+  type: 'test'
+  ...
+# Subtest: a newly aimed rifle shot reaches the pointer after a nearby angle or facing change
+ok 23 - a newly aimed rifle shot reaches the pointer after a nearby angle or facing change
+  ---
+  duration_ms: 55.223818
+  type: 'test'
+  ...
+# 160 final trajectories; maximum pointer-ray error 0.00024430475092231064 px (broken-tusk-rifle-neca:from1:to-1:range90:y30)
+# Subtest: the authored legacy bow aim convention remains unchanged in both renderers
+ok 24 - the authored legacy bow aim convention remains unchanged in both renderers
+  ---
+  duration_ms: 33.541368
+  type: 'test'
+  ...
+# Subtest: the Assassin cannon mounts to the forearm, retains its gauntlet and shares its exact muzzle with the shot
+ok 25 - the Assassin cannon mounts to the forearm, retains its gauntlet and shares its exact muzzle with the shot
+  ---
+  duration_ms: 78.190046
+  type: 'test'
+  ...
+# Subtest: wrist aim raises its own forearm and leaves the other arm and legacy hand pose unchanged
+ok 26 - wrist aim raises its own forearm and leaves the other arm and legacy hand pose unchanged
+  ---
+  duration_ms: 0.658601
+  type: 'test'
+  ...
+# Subtest: the mounted cannon follows the resting/climbing/extracting arm instead of residual aim
+ok 27 - the mounted cannon follows the resting/climbing/extracting arm instead of residual aim
+  ---
+  duration_ms: 22.461155
+  type: 'test'
+  ...
+# Subtest: arsenal CI triggers and sparse checkout cover every installed standalone equipment evidence file
+ok 28 - arsenal CI triggers and sparse checkout cover every installed standalone equipment evidence file
+  ---
+  duration_ms: 34.957956
+  type: 'test'
+  ...
+# Subtest: the repository sources regenerate the exact runtime catalogue and verify every native PNG
+ok 29 - the repository sources regenerate the exact runtime catalogue and verify every native PNG
+  ---
+  duration_ms: 35059.82356
+  type: 'test'
+  ...
+# Subtest: a standard rebuild preserves compiled variant weapons and every historical entry exactly
+ok 30 - a standard rebuild preserves compiled variant weapons and every historical entry exactly
+  ---
+  duration_ms: 16613.289841
+  type: 'test'
+  ...
+# Subtest: independent variant series require all compiled sources and preserve only installed ordering, never stale values
+ok 31 - independent variant series require all compiled sources and preserve only installed ordering, never stale values
+  ---
+  duration_ms: 68.349188
+  type: 'test'
+  ...
+# Subtest: missing variant sources, orphan weapons and conflicting identities fail before a rebuild can erase them
+ok 32 - missing variant sources, orphan weapons and conflicting identities fail before a rebuild can erase them
+  ---
+  duration_ms: 66.256862
+  type: 'test'
+  ...
+# Subtest: missing, duplicate and unassigned produced images stop the build instead of silently vanishing
+ok 33 - missing, duplicate and unassigned produced images stop the build instead of silently vanishing
+  ---
+  duration_ms: 55.00589
+  type: 'test'
+  ...
+# Subtest: an unmapped gameplay family or an image relabelled as an auxiliary cannot hide a weapon
+ok 34 - an unmapped gameplay family or an image relabelled as an auxiliary cannot hide a weapon
+  ---
+  duration_ms: 67.111024
+  type: 'test'
+  ...
+# Subtest: all rendered firearm models require a finite native launch point inside their source image
+ok 35 - all rendered firearm models require a finite native launch point inside their source image
+  ---
+  duration_ms: 107.688017
+  type: 'test'
+  ...
+# Subtest: PNG alpha is decoded for all five scanline filters and opaque or empty cutouts are rejected
+ok 36 - PNG alpha is decoded for all five scanline filters and opaque or empty cutouts are rejected
+  ---
+  duration_ms: 65.179313
+  type: 'test'
+  ...
+# Subtest: an extra PNG, altered bytes or a symlink is rejected before publication
+ok 37 - an extra PNG, altered bytes or a symlink is rejected before publication
+  ---
+  duration_ms: 56.237681
+  type: 'test'
+  ...
+# Subtest: retained generation handoffs cannot omit an equipment binding or promote an incomplete component
+ok 38 - retained generation handoffs cannot omit an equipment binding or promote an incomplete component
+  ---
+  duration_ms: 61.870124
+  type: 'test'
+  ...
+# Subtest: the actual arsenal section exposes every logical model once with its native default image
+ok 39 - the actual arsenal section exposes every logical model once with its native default image
+  ---
+  duration_ms: 102.423403
+  type: 'test'
+  ...
+# Subtest: Feral's separated blade is available for inspection but never replaces the complete equipped weapon
+ok 40 - Feral's separated blade is available for inspection but never replaces the complete equipped weapon
+  ---
+  duration_ms: 22.375958
+  type: 'test'
+  ...
+# Subtest: the Assassin blade equips the existing wrist housing and follows its deployment state
+ok 41 - the Assassin blade equips the existing wrist housing and follows its deployment state
+  ---
+  duration_ms: 16.650288
+  type: 'test'
+  ...
+# Subtest: each equipped model is present in the real hunter DOM, including paired blades and gear
+ok 42 - each equipped model is present in the real hunter DOM, including paired blades and gear
+  ---
+  duration_ms: 3588.158877
+  type: 'test'
+  ...
+# Subtest: stored models follow the real climbing/extraction pose state without adding inventory items
+ok 43 - stored models follow the real climbing/extraction pose state without adding inventory items
+  ---
+  duration_ms: 39.076258
+  type: 'test'
+  ...
+# Subtest: legacy art stays visible until selected and inactive saved models stay off the rig
+ok 44 - legacy art stays visible until selected and inactive saved models stay off the rig
+  ---
+  duration_ms: 8.854194
+  type: 'test'
+  ...
+# Subtest: a source containing the complete Boar caster arm does not duplicate the legacy articulation
+ok 45 - a source containing the complete Boar caster arm does not duplicate the legacy articulation
+  ---
+  duration_ms: 4.213898
+  type: 'test'
+  ...
+# Subtest: user-reference and numbered-series shoulder assemblies contain their own support while historical caster models stay unchanged
+ok 46 - user-reference and numbered-series shoulder assemblies contain their own support while historical caster models stay unchanged
+  ---
+  duration_ms: 184.542563
+  type: 'test'
+  ...
+# Subtest: the actual field HUD resolves all sixteen weapon families to existing artwork sources
+ok 47 - the actual field HUD resolves all sixteen weapon families to existing artwork sources
+  ---
+  duration_ms: 1.787467
+  type: 'test'
+  ...
+# Subtest: the field HUD uses each explicitly selected weapon model and retains the shot lock state
+ok 48 - the field HUD uses each explicitly selected weapon model and retains the shot lock state
+  ---
+  duration_ms: 17.788074
+  type: 'test'
+  ...
+# Subtest: five carried cannon proofs preserve their anatomy and validate exact links, native ratios and declared directional reflections
+ok 49 - five carried cannon proofs preserve their anatomy and validate exact links, native ratios and declared directional reflections
+  ---
+  duration_ms: 1353.332628
+  type: 'test'
+  ...
+# Subtest: series03 admits only actually produced complete characters, with separate native equipment and existing weapon bindings
+ok 50 - series03 admits only actually produced complete characters, with separate native equipment and existing weapon bindings
+  ---
+  duration_ms: 307.574164
+  type: 'test'
+  ...
+# Subtest: the earlier character, part, accessory and arsenal records retain their values and order
+ok 51 - the earlier character, part, accessory and arsenal records retain their values and order
+  ---
+  duration_ms: 137.478231
+  type: 'test'
+  ...
+# Subtest: each new character's equipment detaches independently and the campaign writer retains its removals and borrowed pieces
+ok 52 - each new character's equipment detaches independently and the campaign writer retains its removals and borrowed pieces
+  ---
+  duration_ms: 4440.202342
+  type: 'test'
+  ...
+# Subtest: new native layers reach the shared Canvas painter across six poses and both orientations
+ok 53 - new native layers reach the shared Canvas painter across six poses and both orientations
+  ---
+  duration_ms: 1017.989924
+  type: 'test'
+  ...
+# Subtest: a carried weapon link requires removable equipment and an exact weapon owned by its source character
+ok 54 - a carried weapon link requires removable equipment and an exact weapon owned by its source character
+  ---
+  duration_ms: 6.001955
+  type: 'test'
+  ...
+# Subtest: incomplete anatomy, duplicate identities and wrong bone attachments cannot become selectable presets
+ok 55 - incomplete anatomy, duplicate identities and wrong bone attachments cannot become selectable presets
+  ---
+  duration_ms: 6.739573
+  type: 'test'
+  ...
+# Subtest: an accessory collection adds equipment without becoming a selectable body or admitting anatomy
+ok 56 - an accessory collection adds equipment without becoming a selectable body or admitting anatomy
+  ---
+  duration_ms: 10.810263
+  type: 'test'
+  ...
+# Subtest: an equipped accessory study and its arsenal links never become anatomy and reject invalid references
+ok 57 - an equipped accessory study and its arsenal links never become anatomy and reject invalid references
+  ---
+  duration_ms: 2.66984
+  type: 'test'
+  ...
+# Subtest: an independent mask survives the real campaign writer and removes only its equipment layer
+ok 58 - an independent mask survives the real campaign writer and removes only its equipment layer
+  ---
+  duration_ms: 46.111343
+  type: 'test'
+  ...
+# Subtest: mount study metadata is available to inspect without entering the biped layers
+ok 59 - mount study metadata is available to inspect without entering the biped layers
+  ---
+  duration_ms: 7.747311
+  type: 'test'
+  ...
+# Subtest: extra torso pieces and upper-arm armour detach and persist without replacing the other equipment
+ok 60 - extra torso pieces and upper-arm armour detach and persist without replacing the other equipment
+  ---
+  duration_ms: 14.74979
+  type: 'test'
+  ...
+# Subtest: a head crown follows the head and detaches independently from the mask, dreads and anatomy
+ok 61 - a head crown follows the head and detaches independently from the mask, dreads and anatomy
+  ---
+  duration_ms: 15.573578
+  type: 'test'
+  ...
+# Subtest: a tail follows the pelvis, survives saves and detaches without reducing the fifteen base anatomy segments
+ok 62 - a tail follows the pelvis, survives saves and detaches without reducing the fifteen base anatomy segments
+  ---
+  duration_ms: 23.327446
+  type: 'test'
+  ...
+# Subtest: facial tendrils follow the head and save independently from the mask, crown, dreads and torso
+ok 63 - facial tendrils follow the head and save independently from the mask, crown, dreads and torso
+  ---
+  duration_ms: 23.042804
+  type: 'test'
+  ...
+# Subtest: a visible shield and hand-held trophy follow their respective hands without changing the combat loadout
+ok 64 - a visible shield and hand-held trophy follow their respective hands without changing the combat loadout
+  ---
+  duration_ms: 31.562847
+  type: 'test'
+  ...
+# Subtest: whole-character selection preserves existing identity controls and weapon choices
+ok 65 - whole-character selection preserves existing identity controls and weapon choices
+  ---
+  duration_ms: 2.77114
+  type: 'test'
+  ...
+# Subtest: a replacement changes only its own slot; body removal and cross-slot injection are rejected
+ok 66 - a replacement changes only its own slot; body removal and cross-slot injection are rejected
+  ---
+  duration_ms: 0.998707
+  type: 'test'
+  ...
+# Subtest: real campaign normalizer and durable writer preserve complete selection and removed equipment
+ok 67 - real campaign normalizer and durable writer preserve complete selection and removed equipment
+  ---
+  duration_ms: 3.243237
+  type: 'test'
+  ...
+# Subtest: kneepads, gloves, dorsal support and loincloth remain independent removable equipment on their own joints
+ok 68 - kneepads, gloves, dorsal support and loincloth remain independent removable equipment on their own joints
+  ---
+  duration_ms: 12.021184
+  type: 'test'
+  ...
+# Subtest: source bind pose reconstructs exactly; retargeted weapon grip moves with the new hand
+ok 69 - source bind pose reconstructs exactly; retargeted weapon grip moves with the new hand
+  ---
+  duration_ms: 1.646377
+  type: 'test'
+  ...
+# Subtest: DOM and Canvas use identical parts, order, affine matrices and native placements through six poses
+ok 70 - DOM and Canvas use identical parts, order, affine matrices and native placements through six poses
+  ---
+  duration_ms: 82.560727
+  type: 'test'
+  ...
+# Subtest: the real Homeworld actor keeps the selected parts, removable mask and equipped native weapons
+ok 71 - the real Homeworld actor keeps the selected parts, removable mask and equipped native weapons
+  ---
+  duration_ms: 13.188152
+  type: 'test'
+  ...
+# Subtest: Homeworld ground placement uses the selected anatomy with one scale instead of the hidden legacy morph
+ok 72 - Homeworld ground placement uses the selected anatomy with one scale instead of the hidden legacy morph
+  ---
+  duration_ms: 1.385211
+  type: 'test'
+  ...
+# Subtest: the actual DOM retains a produced rifle and paired wristblades on a modular character
+ok 73 - the actual DOM retains a produced rifle and paired wristblades on a modular character
+  ---
+  duration_ms: 7.167836
+  type: 'test'
+  ...
+# Subtest: mask inspection removes only the independent mask, and the original source is available for comparison
+ok 74 - mask inspection removes only the independent mask, and the original source is available for comparison
+  ---
+  duration_ms: 9.629697
+  type: 'test'
+  ...
+# Subtest: the actual GameClient previews, mask controls and restored inspection state use the selected native mask
+ok 75 - the actual GameClient previews, mask controls and restored inspection state use the selected native mask
+  ---
+  duration_ms: 173.263818
+  type: 'test'
+  ...
+# Subtest: the actual GameClient confirmation wears a new native mask and removes it only after a successful appearance write
+ok 76 - the actual GameClient confirmation wears a new native mask and removes it only after a successful appearance write
+  ---
+  duration_ms: 12.167212
+  type: 'test'
+  ...
+# Subtest: a new hunt follows the selected mask even when the underlying historical hunter was unmasked
+ok 77 - a new hunt follows the selected mask even when the underlying historical hunter was unmasked
+  ---
+  duration_ms: 1.411818
+  type: 'test'
+  ...
+# Subtest: mission loads the equipped components only, rejects empty images and falls back without drawing partial anatomy
+ok 78 - mission loads the equipped components only, rejects empty images and falls back without drawing partial anatomy
+  ---
+  duration_ms: 1.754828
+  type: 'test'
+  ...
+# Subtest: a failed component restores the legacy body and shot anchors together without rewriting the saved selection
+ok 79 - a failed component restores the legacy body and shot anchors together without rewriting the saved selection
+  ---
+  duration_ms: 1.219831
+  type: 'test'
+  ...
+# Subtest: produced firearm launch point uses the very same retargeted hand as the model
+ok 80 - produced firearm launch point uses the very same retargeted hand as the model
+  ---
+  duration_ms: 0.418303
+  type: 'test'
+  ...
+# Subtest: an underlying legacy body morph cannot shift the custom character's wrist weapons or muzzle
+ok 81 - an underlying legacy body morph cannot shift the custom character's wrist weapons or muzzle
+  ---
+  duration_ms: 23.141002
+  type: 'test'
+  ...
+# Subtest: the three portrait collections export exactly six detachable native-ratio parts and no invented bodies or weapons
+ok 82 - the three portrait collections export exactly six detachable native-ratio parts and no invented bodies or weapons
+  ---
+  duration_ms: 2577.124473
+  type: 'test'
+  ...
+# Subtest: accessory --check leaves every output unchanged and rejects damaged art without repairing it or touching catalogues
+ok 83 - accessory --check leaves every output unchanged and rejects damaged art without repairing it or touching catalogues
+  ---
+  duration_ms: 4448.247143
+  type: 'test'
+  ...
+# Subtest: Exiled cannon reflection preserves every native RGBA pixel and the carried/active rest transform
+ok 84 - Exiled cannon reflection preserves every native RGBA pixel and the carried/active rest transform
+  ---
+  duration_ms: 2935.630637
+  type: 'test'
+  ...
+# Subtest: accessory reflection accepts only a boolean before any export can change
+ok 85 - accessory reflection accepts only a boolean before any export can change
+  ---
+  duration_ms: 748.49189
+  type: 'test'
+  ...
+# Subtest: character equipment keeps existing ownership, native studies and crop ratios without exporting anatomy
+ok 86 - character equipment keeps existing ownership, native studies and crop ratios without exporting anatomy
+  ---
+  duration_ms: 824.089102
+  type: 'test'
+  ...
+# Subtest: unknown, duplicated and cross-reference subject associations fail before any outputs are written
+ok 87 - unknown, duplicated and cross-reference subject associations fail before any outputs are written
+  ---
+  duration_ms: 515.041588
+  type: 'test'
+  ...
+# Subtest: uniform source rotation keeps the pre-rotation scale and places the expanded crop around its declared center
+ok 88 - uniform source rotation keeps the pre-rotation scale and places the expanded crop around its declared center
+  ---
+  duration_ms: 952.613678
+  type: 'test'
+  ...
+# Subtest: explicit weapon registrations and carried links reject inferred families, missing muzzles and foreign owners
+ok 89 - explicit weapon registrations and carried links reject inferred families, missing muzzles and foreign owners
+  ---
+  duration_ms: 678.727525
+  type: 'test'
+  ...
+# Subtest: character equipment check is read-only and the shared validator pins every native study, override and reference
+ok 90 - character equipment check is read-only and the shared validator pins every native study, override an

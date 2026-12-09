@@ -1,0 +1,483 @@
+{
+  "schema": "yautja.clan-war-assault-art.v234",
+  "referenceBodyHeight": 470,
+  "humanArtValidated": false,
+  "canonCertified": false,
+  "variant": "masked-clan-guard",
+  "mirrored": false,
+  "pixelEditingPerformed": false,
+  "entries": [
+    {
+      "unitId": "W3-U07",
+      "facing": "right",
+      "motion": "walk",
+      "src": "/game/clan-war/v234/assault/u07-right.png",
+      "width": 1448,
+      "height": 1086,
+      "frames": [
+        {
+          "rect": [
+            56,
+            4,
+            305,
+            501
+          ],
+          "pivot": [
+            139.0,
+            491
+          ]
+        },
+        {
+          "rect": [
+            451,
+            5,
+            185,
+            493
+          ],
+          "pivot": [
+            101.0,
+            483
+          ]
+        },
+        {
+          "rect": [
+            760,
+            9,
+            298,
+            488
+          ],
+          "pivot": [
+            157.0,
+            478
+          ]
+        },
+        {
+          "rect": [
+            1179,
+            9,
+            183,
+            488
+          ],
+          "pivot": [
+            95.0,
+            479
+          ]
+        }
+      ],
+      "fps": 8
+    },
+    {
+      "unitId": "W3-U07",
+      "facing": "right",
+      "motion": "idle",
+      "src": "/game/clan-war/v234/assault/u07-right.png",
+      "width": 1448,
+      "height": 1086,
+      "frames": [
+        {
+          "rect": [
+            98,
+            543,
+            192,
+            506
+          ],
+          "pivot": [
+            99.0,
+            497
+          ]
+        },
+        {
+          "rect": [
+            458,
+            543,
+            176,
+            506
+          ],
+          "pivot": [
+            99.0,
+            496
+          ]
+        },
+        {
+          "rect": [
+            817,
+            543,
+            184,
+            506
+          ],
+          "pivot": [
+            98.0,
+            496
+          ]
+        },
+        {
+          "rect": [
+            1171,
+            546,
+            196,
+            503
+          ],
+          "pivot": [
+            104.0,
+            493
+          ]
+        }
+      ],
+      "fps": 4
+    },
+    {
+      "unitId": "W3-U07",
+      "facing": "left",
+      "motion": "walk",
+      "src": "/game/clan-war/v234/assault/u07-left.png",
+      "width": 1448,
+      "height": 1086,
+      "frames": [
+        {
+          "rect": [
+            44,
+            4,
+            316,
+            501
+          ],
+          "pivot": [
+            153.0,
+            491
+          ]
+        },
+        {
+          "rect": [
+            468,
+            4,
+            191,
+            499
+          ],
+          "pivot": [
+            80.0,
+            489
+          ]
+        },
+        {
+          "rect": [
+            743,
+            7,
+            328,
+            492
+          ],
+          "pivot": [
+            158.0,
+            482
+          ]
+        },
+        {
+          "rect": [
+            1163,
+            6,
+            194,
+            494
+          ],
+          "pivot": [
+            87.0,
+            484
+          ]
+        }
+      ],
+      "fps": 8
+    },
+    {
+      "unitId": "W3-U07",
+      "facing": "left",
+      "motion": "idle",
+      "src": "/game/clan-war/v234/assault/u07-left.png",
+      "width": 1448,
+      "height": 1086,
+      "frames": [
+        {
+          "rect": [
+            123,
+            543,
+            189,
+            512
+          ],
+          "pivot": [
+            83.0,
+            502
+          ]
+        },
+        {
+          "rect": [
+            467,
+            543,
+            192,
+            512
+          ],
+          "pivot": [
+            77.0,
+            502
+          ]
+        },
+        {
+          "rect": [
+            815,
+            543,
+            192,
+            511
+          ],
+          "pivot": [
+            82.0,
+            501
+          ]
+        },
+        {
+          "rect": [
+            1161,
+            543,
+            196,
+            510
+          ],
+          "pivot": [
+            84.0,
+            500
+          ]
+        }
+      ],
+      "fps": 4
+    },
+    {
+      "unitId": "W3-U14",
+      "facing": "right",
+      "motion": "walk",
+      "src": "/game/clan-war/v234/assault/u14-right.png",
+      "width": 1448,
+      "height": 1086,
+      "frames": [
+        {
+          "rect": [
+            37,
+            27,
+            317,
+            473
+          ],
+          "pivot": [
+            146.0,
+            463
+          ]
+        },
+        {
+          "rect": [
+            436,
+            29,
+            211,
+            472
+          ],
+          "pivot": [
+            107.0,
+            462
+          ]
+        },
+        {
+          "rect": [
+            758,
+            30,
+            322,
+            469
+          ],
+          "pivot": [
+            139.0,
+            459
+          ]
+        },
+        {
+          "rect": [
+            1167,
+            29,
+            206,
+            470
+          ],
+          "pivot": [
+            97.0,
+            460
+          ]
+        }
+      ],
+      "fps": 8
+    },
+    {
+      "unitId": "W3-U14",
+      "facing": "right",
+      "motion": "idle",
+      "src": "/game/clan-war/v234/assault/u14-right.png",
+      "width": 1448,
+      "height": 1086,
+      "frames": [
+        {
+          "rect": [
+            90,
+            564,
+            211,
+            493
+          ],
+          "pivot": [
+            95.0,
+            483
+          ]
+        },
+        {
+          "rect": [
+            446,
+            561,
+            200,
+            494
+          ],
+          "pivot": [
+            101.0,
+            484
+          ]
+        },
+        {
+          "rect": [
+            808,
+            551,
+            209,
+            505
+          ],
+          "pivot": [
+            96.0,
+            495
+          ]
+        },
+        {
+          "rect": [
+            1169,
+            563,
+            211,
+            493
+          ],
+          "pivot": [
+            103.0,
+            483
+          ]
+        }
+      ],
+      "fps": 4
+    },
+    {
+      "unitId": "W3-U14",
+      "facing": "left",
+      "motion": "walk",
+      "src": "/game/clan-war/v234/assault/u14-left.png",
+      "width": 1448,
+      "height": 1086,
+      "frames": [
+        {
+          "rect": [
+            41,
+            28,
+            331,
+            478
+          ],
+          "pivot": [
+            172.0,
+            468
+          ]
+        },
+        {
+          "rect": [
+            466,
+            27,
+            191,
+            478
+          ],
+          "pivot": [
+            93.0,
+            468
+          ]
+        },
+        {
+          "rect": [
+            744,
+            27,
+            356,
+            480
+          ],
+          "pivot": [
+            191.0,
+            470
+          ]
+        },
+        {
+          "rect": [
+            1209,
+            27,
+            175,
+            478
+          ],
+          "pivot": [
+            80.0,
+            468
+          ]
+        }
+      ],
+      "fps": 8
+    },
+    {
+      "unitId": "W3-U14",
+      "facing": "left",
+      "motion": "idle",
+      "src": "/game/clan-war/v234/assault/u14-left.png",
+      "width": 1448,
+      "height": 1086,
+      "frames": [
+        {
+          "rect": [
+            92,
+            570,
+            204,
+            493
+          ],
+          "pivot": [
+            101.0,
+            483
+          ]
+        },
+        {
+          "rect": [
+            455,
+            570,
+            205,
+            493
+          ],
+          "pivot": [
+            96.0,
+            483
+          ]
+        },
+        {
+          "rect": [
+            817,
+            564,
+            197,
+            499
+          ],
+          "pivot": [
+            99.0,
+            489
+          ]
+        },
+        {
+          "rect": [
+            1180,
+            570,
+            202,
+            493
+          ],
+          "pivot": [
+            98.0,
+            483
+          ]
+        }
+      ],
+      "fps": 4
+    }
+  ]
+}

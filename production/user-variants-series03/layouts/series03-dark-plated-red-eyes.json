@@ -1,0 +1,270 @@
+{
+  "id": "series03-dark-plated-red-eyes",
+  "full": [
+    43,
+    8,
+    403,
+    1004
+  ],
+  "body": [
+    491,
+    38,
+    416,
+    974
+  ],
+  "alphaCutoff": 16,
+  "bodyHandSideBoundary": 0.19,
+  "gear": [
+    {
+      "slot": "mask",
+      "name": "Biomasque facetté sombre aux pointes",
+      "crop": [
+        951,
+        11,
+        158,
+        201
+      ],
+      "target": [
+        0.34,
+        -0.028,
+        0.32,
+        0.17703347
+      ],
+      "rotationDegrees": 0
+    },
+    {
+      "slot": "dreads",
+      "name": "Dreadlocks noires longues",
+      "crop": [
+        1129,
+        5,
+        211,
+        309
+      ],
+      "target": [
+        0.24,
+        -0.02,
+        0.52,
+        0.33040653
+      ],
+      "rotationDegrees": 0
+    },
+    {
+      "slot": "chest",
+      "name": "Plastron arrondi sombre",
+      "crop": [
+        961,
+        226,
+        223,
+        194
+      ],
+      "target": [
+        0.315,
+        0.18,
+        0.37,
+        0.13661364
+      ],
+      "rotationDegrees": 0
+    },
+    {
+      "slot": "shoulder-back",
+      "name": "Épaulière articulée gauche",
+      "crop": [
+        1234,
+        247,
+        180,
+        167
+      ],
+      "target": [
+        0.07,
+        0.15,
+        0.29,
+        0.11584588
+      ],
+      "rotationDegrees": 0
+    },
+    {
+      "slot": "gauntlet-back",
+      "name": "Gantelet gauche à gravures rondes",
+      "crop": [
+        1003,
+        411,
+        144,
+        183
+      ],
+      "target": [
+        0.02,
+        0.35,
+        0.21,
+        0.1162674
+      ],
+      "rotationDegrees": 0
+    },
+    {
+      "slot": "gauntlet-front",
+      "name": "Gantelet droit à gravures",
+      "crop": [
+        1207,
+        427,
+        108,
+        168
+      ],
+      "target": [
+        0.78,
+        0.35,
+        0.18,
+        0.12424865
+      ],
+      "rotationDegrees": 0
+    },
+    {
+      "slot": "belt",
+      "name": "Ceinture noire à boucle simple",
+      "crop": [
+        941,
+        588,
+        163,
+        66
+      ],
+      "target": [
+        0.28,
+        0.405,
+        0.44,
+        0.07120181
+      ],
+      "rotationDegrees": 0
+    },
+    {
+      "slot": "cape",
+      "name": "Lanières noires arrière",
+      "crop": [
+        919,
+        646,
+        196,
+        322
+      ],
+      "target": [
+        0.18,
+        0.44,
+        0.38,
+        0.27219028
+      ],
+      "rotationDegrees": 0,
+      "keepDisconnected": true
+    },
+    {
+      "slot": "loincloth",
+      "name": "Plaque frontale au crâne stylisé",
+      "crop": [
+        1125,
+        612,
+        149,
+        168
+      ],
+      "target": [
+        0.33,
+        0.41,
+        0.34,
+        0.16478367
+      ],
+      "rotationDegrees": 0
+    },
+    {
+      "slot": "thigh-armor-back",
+      "name": "Grande plaque de cuisse gauche",
+      "crop": [
+        1279,
+        589,
+        154,
+        279
+      ],
+      "target": [
+        0.18,
+        0.48,
+        0.24,
+        0.19026638
+      ],
+      "rotationDegrees": 0
+    },
+    {
+      "slot": "greave-back",
+      "name": "Jambière gauche gravée",
+      "crop": [
+        1044,
+        766,
+        110,
+        226
+      ],
+      "target": [
+        0.19,
+        0.71,
+        0.22,
+        0.20082297
+      ],
+      "rotationDegrees": 0
+    },
+    {
+      "slot": "backpack",
+      "name": "Canon d'épaule à témoin bleu",
+      "crop": [
+        1348,
+        65,
+        85,
+        148
+      ],
+      "target": [
+        0.73,
+        0.1,
+        0.13,
+        0.09965777
+      ],
+      "rotationDegrees": 0,
+      "carriedWeaponEntryId": "user-series03-dark-plated-red-eyes-weapon-1"
+    }
+  ],
+  "weapons": [
+    {
+      "type": "plasma-caster",
+      "name": "Canon d'épaule à lumière bleue",
+      "crop": [
+        1348,
+        65,
+        85,
+        148
+      ],
+      "pivot": [
+        0.22,
+        0.88
+      ],
+      "muzzle": [
+        0.64,
+        0.26
+      ],
+      "longSideRigPx": 58,
+      "rotationDegrees": 0
+    },
+    {
+      "type": "polearm",
+      "name": "Lance sombre à pointe anguleuse",
+      "crop": [
+        1461,
+        181,
+        47,
+        819
+      ],
+      "pivot": [
+        0.52,
+        0.67
+      ],
+      "longSideRigPx": 205,
+      "rotationDegrees": 0
+    }
+  ],
+  "notes": [
+    "Asymétrie respectée: une seule grande épaulière, une plaque de cuisse gauche et une jambière gauche; côté opposé laissé en sous-tenue/écailles.",
+    "Base démasquée sans dreads ni armure, vêtement opaque olive texturé et short sombre permanents. Les bandes de cheville font partie de cette sous-tenue reconstruite et ne sont pas déclarées accessoires retirables.",
+    "Les jambes, pieds et la pointe entière de lance absents ou tronqués dans la photo sont reconstruits de façon conservatrice; la longueur et la forme exacte de la lance ne sont pas certifiées.",
+    "Proportions, silhouette du masque et gravures demandent revue artistique. Statut generated-unvalidated; fidélité 1:1 non certifiée.",
+    "Chaque canon porté possède un lien explicite carriedWeaponEntryId vers son modèle actif. Le rendu conserve le canon cosmétique lorsque ce modèle est absent de l’équipement actif; lorsque le même modèle est rendu, il remplace uniquement sa propre représentation portée. Les autres supports et le second canon Narin restent indépendants."
+  ]
+}

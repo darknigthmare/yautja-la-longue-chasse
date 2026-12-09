@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "fighterId": "user-avpr-corridor-crew",
+  "arenaId": "arena-dlc-user-avpr-corridor-crew-duel",
+  "runtimeArenaId": "arena-127-avpr-2007-forest-crash",
+  "association": "existing-work-setting",
+  "sourceStatus": "primary-limited",
+  "portrait": {
+    "path": "assets/roster-icon.webp",
+    "original": "/game/sprites/v45/roster-icons/035cb8f6584fdd1be19f04e8c63dec23d6de2430f52bb3d257ac858a4c7ea0d9.webp",
+    "width": 128,
+    "height": 192,
+    "originalStance": "/game/sprites/v44/user-hunters/035cb8f6584fdd1be19f04e8c63dec23d6de2430f52bb3d257ac858a4c7ea0d9.png",
+    "stanceSha256": "035cb8f6584fdd1be19f04e8c63dec23d6de2430f52bb3d257ac858a4c7ea0d9",
+    "defaultVariantId": "avpr-corridor-crew-avec-casque-035cb8f658"
+  },
+  "variants": [
+    {
+      "id": "avpr-corridor-crew-avec-casque-035cb8f658",
+      "name": "Casque porté",
+      "sprite": "/game/sprites/v44/user-hunters/035cb8f6584fdd1be19f04e8c63dec23d6de2430f52bb3d257ac858a4c7ea0d9.png",
+      "sha256": "035cb8f6584fdd1be19f04e8c63dec23d6de2430f52bb3d257ac858a4c7ea0d9"
+    },
+    {
+      "id": "avpr-corridor-crew-sans-casque-993a907330",
+      "name": "Visage découvert",
+      "sprite": "/game/sprites/v44/user-hunters/993a90733035eaeeefb367484de9faf749561ea2e139d4d617f61f5bdef36b5f.png",
+      "sha256": "993a90733035eaeeefb367484de9faf749561ea2e139d4d617f61f5bdef36b5f"
+    }
+  ],
+  "moves": {
+    "light": "Frappe courte · adaptation",
+    "medium": "Frappe moyenne · adaptation",
+    "heavy": "Frappe lourde · adaptation",
+    "technique": "Riposte de duel · adaptation"
+  },
+  "techniqueId": "user-balanced-contact-counter",
+  "sourceUrls": [
+    "https://www.20thcenturystudios.com/movies/aliens-vs-predator-requiem",
+    "https://www.20thcenturystudios.jp/movies/avp2",
+    "https://www.avpcentral.com/bull-predator",
+    "https://www.avpgalaxy.net/website/interviews/ian-feuer/"
+  ]
+}

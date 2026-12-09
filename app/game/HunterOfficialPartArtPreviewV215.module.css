@@ -1,0 +1,8 @@
+.study{margin:12px 0;padding:12px;border:1px solid #8e69393d;background:#131916b8;color:#d9c99e}
+.frame{position:relative;display:block;overflow:hidden;width:min(100%,260px);margin:auto}
+.frame img{position:absolute;max-width:none;max-height:none;object-fit:fill;pointer-events:none;user-select:none}
+.study figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-top:8px;font-size:.78rem}
+.study a{color:#e4c581;text-decoration:underline;text-underline-offset:3px}
+.study a:focus-visible{outline:2px solid #f0c77c;outline-offset:3px}
+
+.note{margin:8px 0 0;font-size:.78rem;line-height:1.5;color:#bfbea9}

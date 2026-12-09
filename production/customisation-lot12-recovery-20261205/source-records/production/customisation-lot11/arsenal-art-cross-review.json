@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-04",
+  "reviewer": "root",
+  "independentOfGenerationAgent": "reference_audit",
+  "method": "Native output and both complete manufacturer photographs inspected visually; PNG metadata read without changing pixels.",
+  "images": [
+    {
+      "id": "assassin-wrist-cannon-neca",
+      "assetPath": "public/assets/produced-arsenal/assassin-wrist-cannon-neca.png",
+      "sha256": "2531495bc9eaaa9d699d09638bdd54709188d373e9ca1dad3d1a463d293906e1",
+      "bytes": 981622,
+      "dimensions": [
+        1983,
+        793
+      ],
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "visibleAlphaBounds": [
+        235,
+        124,
+        1734,
+        709
+      ],
+      "solidAlphaBounds": [
+        236,
+        125,
+        1733,
+        708
+      ],
+      "sourceReferences": [
+        {
+          "path": "/workspace/scratch/8fb556e0c371/references/lot05/assassin-51579_Assassin_Armored_3_RESIZED.jpg",
+          "sha256": "934d84b584c69279e2cbb08bb1e7523b69c16070c1d78e6a6907b856a3109b77"
+        },
+        {
+          "path": "/workspace/scratch/8fb556e0c371/references/lot05/assassin-51579_Assassin_Armored_8.jpg",
+          "sha256": "662d184df8845f01af8da8aa1e9751d4544d0476fdfb2841c6a209aacb2359bb"
+        }
+      ],
+      "sourceUrls": [
+        "https://store.necaonline.com/products/predator-2018-deluxe-armored-assassin-predator-12-inch-action-figure"
+      ],
+      "reviewFr": [
+        "Le canon déployé en bas de la photographie technique conserve sa silhouette générale : bouche étroite à gauche, tube argenté conique avec bagues, articulation circulaire, nervures et bras de support oblique.",
+        "Le PNG représente le module de canon et son petit support articulé. Le grand brassard, la main et le bras du personnage sont correctement absents ; ils relèvent des autres couches du jeu.",
+        "La seconde photo confirme le port sur l’avant-bras et la bouche du module. Elle ne permet pas de mesurer toutes les dimensions et fixations.",
+        "Les surfaces usées, détails du joint, profondeur et base de fixation sont réinterprétés. Les angles photographiques ne constituent pas des plans orthographiques mesurés ; aucune égalité 1:1 ne peut être attestée.",
+        "Le raccord effectif sera contrôlé séparément dans les matrices DOM/Canvas et le départ du projectile. Cette revue du PNG ne certifie pas à elle seule le rendu animé en navigateur."
+      ],
+      "reviewVerdict": "retained-study",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "humanArtValidated": false,
+      "nativePixelsModified": false
+    }
+  ],
+  "unavailableRequests": [
+    {
+      "id": "golden-angel-flintlock-neca",
+      "reason": "No PNG returned: output moderation block reported by generation agent.",
+      "reviewedAsImage": false,
+      "includedInArsenal": false
+    }
+  ],
+  "humanArtValidated": false,
+  "canonicalFidelity": "not-certified-1-to-1"
+}

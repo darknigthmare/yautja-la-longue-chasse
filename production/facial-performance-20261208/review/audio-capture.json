@@ -1,0 +1,72 @@
+{
+  "sampleRate": 48000,
+  "frames": 578402,
+  "seconds": 12.050041666666667,
+  "marks": [
+    {
+      "cue": "click",
+      "maskClosed": false,
+      "start": 0,
+      "duration": 1.3,
+      "peak": 0.010734360665082932,
+      "rms": 0.0011010524446921968,
+      "source": "original-synthesis"
+    },
+    {
+      "cue": "growl",
+      "maskClosed": false,
+      "start": 1.3,
+      "duration": 1.8,
+      "peak": 0.019097037613391876,
+      "rms": 0.0024707819547422683,
+      "source": "original-synthesis"
+    },
+    {
+      "cue": "roar",
+      "maskClosed": false,
+      "start": 3.1,
+      "duration": 2.3000000000000003,
+      "peak": 0.028095368295907974,
+      "rms": 0.0031885506289273803,
+      "source": "original-synthesis"
+    },
+    {
+      "cue": "pain",
+      "maskClosed": false,
+      "start": 5.4000208333333335,
+      "duration": 0.95,
+      "peak": 0.019352151080965996,
+      "rms": 0.002315602578622171,
+      "source": "original-synthesis"
+    },
+    {
+      "cue": "breath",
+      "maskClosed": false,
+      "start": 6.350020833333334,
+      "duration": 1.5999999999999999,
+      "peak": 0.003836156101897359,
+      "rms": 0.0004516944988646486,
+      "source": "original-synthesis"
+    },
+    {
+      "cue": "growl",
+      "maskClosed": true,
+      "start": 7.950020833333333,
+      "duration": 1.8,
+      "peak": 0.015841044485569,
+      "rms": 0.002103588566028289,
+      "source": "original-synthesis"
+    },
+    {
+      "cue": "roar",
+      "maskClosed": true,
+      "start": 9.750020833333334,
+      "duration": 2.3000000000000003,
+      "peak": 0.024257738143205643,
+      "rms": 0.002709592780685824,
+      "source": "original-synthesis"
+    }
+  ],
+  "sha256": "3b5b7663f52508b5f5a3f830f026db826191e54aeaed957233dda8ffeb12118b",
+  "bundleSha256": "ac3c5ec97f40b3d36fcf7e28510dcda70575f5d6b2bad3c170f855497c3159a7"
+}

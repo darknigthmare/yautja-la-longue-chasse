@@ -1,0 +1,22 @@
+{
+  "scope": "52 anatomies, idle frame 01, exact unscaled bone lengths; rhino flank contact interpreted, no visible stirrup",
+  "before": {
+    "x": -31,
+    "y": 138,
+    "max": 8.038873388460929e-14,
+    "meanSlant": 41.748197180599476,
+    "maxSlant": 54.50611997098028,
+    "selectedSlant": 42.21679957776111
+  },
+  "after": {
+    "x": -50,
+    "y": 166,
+    "max": 1.1718571004216928e-13,
+    "meanSlant": 18.916438583832736,
+    "maxSlant": 32.15271047832686,
+    "selectedSlant": 20.27856616363945
+  },
+  "decision": "Lower near flank contact by 28 source pixels and move it 19 source pixels outward. Visual confirmation in second-pass captures. No rescaling of any anatomy segment.",
+  "sourceReference": "production/user-variants-series02/source/123b10ea60fe83ad955102ff72bdc8fa.webp",
+  "artStatus": "generated-unvalidated"
+}

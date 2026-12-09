@@ -1,0 +1,61 @@
+✔ a valid fresh pose in a queued batch immediately repairs the clock before any view call (3.806227ms)
+✔ coalescing does not invent a fresh timestamp for an old or aged baseline pose (2.317351ms)
+✖ the 25ms cue budget consumes throttled IDs without replay or replacing an existing cue anchor (1.476206ms)
+✔ a stale event ID in a delayed batch cannot acquire the newer pose timestamp (0.915636ms)
+✔ reordered sequence/source time, wrong identity and backwards receipt time cannot alter the current snapshot (0.876438ms)
+✔ native equipped snapshot copies modules, per-piece pigments, optics, wear and equipped slots without save data (2.985111ms)
+✔ untrusted appearance has no arbitrary source, unknown fields, inventory content or unconstrained catalogue IDs (3.456688ms)
+✔ visual assemblies omit backpack inventory and constrain nested color keys before canonical wire acceptance (1.945251ms)
+✔ pose/aim/mask/leap/heat fields and finite numbers are bounded; optional legacy cosmetic data stays optional (0.824371ms)
+✔ membership, session and appearance revision own the cache; stale packets cannot restore departed hunters (2.095063ms)
+✔ transient cues use monotonic local time mapping and high-water sequences; first snapshots and duplicate cues never replay (0.849458ms)
+✔ late-join baseline carries its age and establishes anti-replay marks without pretending an old pose is fresh (0.663072ms)
+✔ presentation memory remains bounded to membership; thousands of unjoined senders allocate nothing (1.31634ms)
+✔ actual Realtime clients send native profiles once, reannounce to new memberships, preserve legacy state, reject replays and bound inbox (22.565287ms)
+✔ client/server cosmetic parsers reject unknown envelope fields and malicious server snapshots while old frames remain playable (1.675501ms)
+✔ real loopback WS service and browser clients replicate profile, poses and cues; late join, leave and legacy movement stay functional (1044.858254ms)
+✔ receiver limits expensive appearance churn and rapid cue floods without allocating more state (3.545711ms)
+✔ real room rejects spoofed IDs, old revisions, out-of-order frames, unknown URLs and oversized websocket payloads (368.563654ms)
+✔ vocal packets have a closed cue/variant/mask/duration contract and no asset paths or replay fields (4.505112ms)
+✔ both transports validate the optional envelope while legacy V269 pose parsing remains strict (1.764954ms)
+✔ a live voice uses the established monotonic peer mapping and keeps explicit variant and real duration (1.850941ms)
+✔ duplicates, delayed starts, future timestamps and out-of-order stops are consumed without later replay (0.684624ms)
+✔ pre-appearance, unknown-session and departed events allocate no history; cosmetic revisions invalidate active voices (6.041276ms)
+✔ expired or stale voices never revive after pose freshness returns (0.796749ms)
+✔ start cadence is bounded while an accepted voice always retains one immediate stop (0.865652ms)
+✔ outgoing calls are immediate only, validated, monotonic and never queued through reconnect (0.821807ms)
+✔ actual Realtime clients send start/stop with differing clock origins and never reannounce a playing voice to late joins (13.780757ms)
+✔ real loopback WS clients deliver transient voices, stop immediately, and give new members no audio replay (401.156918ms)
+✔ the real WS relay derives vocal ownership from the socket seat and consumes stale/replayed sequences (203.539424ms)
+ℹ tests 29
+ℹ suites 0
+ℹ pass 28
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3528.364461
+
+✖ failing tests:
+
+test at tests/isles-presentation-burst-v271.test.mjs:31:1
+✖ the 25ms cue budget consumes throttled IDs without replay or replacing an existing cue anchor (1.476206ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  1.35 !== 1.351
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/da24e726fdf1/yautja-continuity-v271/tests/isles-presentation-burst-v271.test.mjs:40:36)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 1.35,
+    expected: 1.351,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

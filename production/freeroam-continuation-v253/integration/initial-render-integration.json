@@ -1,0 +1,16 @@
+{
+  "checkedAtUtc": "2026-12-09T08:07:59.542679+00:00",
+  "command": [
+    "node",
+    "--experimental-strip-types",
+    "--test",
+    "--test-concurrency=1",
+    "tests/produced-arsenal-hunt-runtime.test.mjs",
+    "tests/golden-angel-scabbard-render-v252.test.mjs",
+    "tests/golden-angel-mounted-preload-v252.test.mjs",
+    "tests/hunter-customization-v249.test.mjs"
+  ],
+  "exitCode": 1,
+  "seconds": 18.518,
+  "scope": "Early integration check of real Hunt/DOM/preload functions and coverage; later anatomy/profile changes may have separate final tests."
+}

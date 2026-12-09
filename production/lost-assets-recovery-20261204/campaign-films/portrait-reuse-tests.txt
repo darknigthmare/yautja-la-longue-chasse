@@ -1,0 +1,28 @@
+✔ each hunter's legacy migration, writes and clear stay inside that hunter's DLC namespace (4.335789ms)
+✔ host pause and hidden tabs freeze animation time, delayed actions and interval time without a resume jump (2.040973ms)
+✔ pause and hidden tabs release held keys once for both document and window listeners before freezing input (3.346002ms)
+✔ frame cancellation applies within a frame and a paused frame is retained for resume (0.848438ms)
+✔ missing owners and failed persistence cannot advertise a ready or running game (1.864774ms)
+✔ return messages identify the pack and hunter and runtime errors stop further callbacks (1.203311ms)
+✔ all seven latest source players prepare with local scripts, no inline handlers and matching receipts (175.834687ms)
+✔ preparation rejects unsupported event code, path traversal and symlink resources (4.715769ms)
+✔ the three fixed portraits reuse the exact current sources and preserve their existing provenance (18.264312ms)
+✔ prepared readers receive only their own fixed portraits while every KOK animation retains its native bytes (123.592234ms)
+✔ Predator 2 restores all 28 omitted images byte-for-byte, overlays no old engine and retains all 18 V0.3 props (30.34764ms)
+✔ image overlays cannot replace current art, introduce scripts, or follow a symlink (8.146306ms)
+✔ KOK recovers only the 56 selected sources and leaves newer creature, event and UI art authoritative (89.861561ms)
+✔ Predator 2 shows recovered equipment as inventory cards without changing actors or simulation (1.428552ms)
+✔ KOK draws only named enemies with existing art, retaining generic enemies and one shared canonical opponent (1.660253ms)
+✔ KOK uses native six-frame and four-frame bounds, action states, and reduced-motion stills (0.939533ms)
+✔ KOK uses still portraits in cryostasis and resolves the actual delivered room backgrounds (0.778275ms)
+✔ the Back Biter's delivered side view faces its actual opponent on either side (0.592552ms)
+✔ AVP codex shows the complete delivered visual set with original files and provisional-art disclosure (175.084178ms)
+✔ AVP adapter refuses a changed insertion point or a second application and ignores unrelated source (65.574939ms)
+ℹ tests 20
+ℹ suites 0
+ℹ pass 20
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1230.307003

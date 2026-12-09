@@ -1,0 +1,75 @@
+{
+  "challenges": [
+    {
+      "id": "feral-hunter-challenge-1",
+      "title": "Sur la piste",
+      "objective": "Remporter un match complet avec Feral.",
+      "kind": "victory",
+      "target": 1,
+      "cosmeticReward": "feral-hunter-cosmetic-1",
+      "subject": "player",
+      "requireVictory": true,
+      "stageSlugs": [
+        "trappeurs",
+        "bourbier"
+      ],
+      "playerFighterId": "feral-hunter",
+      "role": "play-fighter"
+    },
+    {
+      "id": "feral-hunter-challenge-2",
+      "title": "L’élan du chasseur",
+      "objective": "Remporter le match complet après deux projections réussies.",
+      "kind": "throws",
+      "target": 2,
+      "cosmeticReward": "feral-hunter-cosmetic-2",
+      "subject": "player",
+      "requireVictory": true,
+      "stageSlugs": [
+        "trappeurs",
+        "bourbier"
+      ],
+      "playerFighterId": "feral-hunter",
+      "role": "play-fighter"
+    },
+    {
+      "id": "feral-hunter-challenge-3",
+      "title": "Chasse fulgurante",
+      "objective": "Remporter le match entier en 80 secondes actives de simulation ou moins, toutes manches comprises.",
+      "kind": "time-limit",
+      "target": 80,
+      "cosmeticReward": "feral-hunter-cosmetic-3",
+      "subject": "player",
+      "requireVictory": true,
+      "stageSlugs": [
+        "trappeurs",
+        "bourbier"
+      ],
+      "playerFighterId": "feral-hunter",
+      "role": "play-fighter"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "feral-hunter-cosmetic-1",
+      "type": "title",
+      "label": "Lisière des proies",
+      "description": "Récompense de présentation dans THE PIT. Aucun bonus de statistiques, équipement, monnaie ou progression de campagne.",
+      "exclusiveToPack": "feral-hunter"
+    },
+    {
+      "id": "feral-hunter-cosmetic-2",
+      "type": "banner",
+      "label": "Brume des Grandes Plaines",
+      "description": "Récompense de présentation dans THE PIT. Aucun bonus de statistiques, équipement, monnaie ou progression de campagne.",
+      "exclusiveToPack": "feral-hunter"
+    },
+    {
+      "id": "feral-hunter-cosmetic-3",
+      "type": "profile-frame",
+      "label": "Os du chasseur",
+      "description": "Récompense de présentation dans THE PIT. Aucun bonus de statistiques, équipement, monnaie ou progression de campagne.",
+      "exclusiveToPack": "feral-hunter"
+    }
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "startedAt": "2026-12-06T16:12:22.428Z",
+  "note": "MOCKED pad (navigator.getGamepads replaced); no physical device.",
+  "checks": [
+    {
+      "label": "hunt root advertises pad ownership",
+      "result": "passed",
+      "detail": ""
+    },
+    {
+      "label": "hunt: left stick moves the hunter",
+      "result": "passed",
+      "detail": "x 180 → 237"
+    },
+    {
+      "label": "hunt: A jumps",
+      "result": "passed",
+      "detail": "y 508 → 475"
+    },
+    {
+      "label": "hunt: LB scans",
+      "result": "passed",
+      "detail": "scanPulse=0.52"
+    },
+    {
+      "label": "hunt: Start opens the hunt pause",
+      "result": "passed",
+      "detail": ""
+    },
+    {
+      "label": "hunt pause: d-pad right moves focus",
+      "result": "passed",
+      "detail": "« Reprendre » → « Suspendre et sauvegarder »"
+    },
+    {
+      "label": "hunt pause: B resumes like Échap",
+      "result": "passed",
+      "detail": ""
+    },
+    {
+      "label": "battle root advertises pad ownership",
+      "result": "passed",
+      "detail": ""
+    },
+    {
+      "label": "battle briefing: d-pad reaches « Prendre la barre »",
+      "result": "passed",
+      "detail": ""
+    },
+    {
+      "label": "battle briefing: A takes the helm",
+      "result": "passed",
+      "detail": ""
+    },
+    {
+      "label": "battle: stick + RT steer and thrust",
+      "result": "passed",
+      "detail": "moved 151 u, heading 1.43 → 7.15"
+    },
+    {
+      "label": "battle: A fires the plasma battery",
+      "result": "passed",
+      "detail": "energy 100.0 → 66.7, projectiles 4"
+    },
+    {
+      "label": "battle: Start pauses",
+      "result": "passed",
+      "detail": ""
+    },
+    {
+      "label": "battle pause: B resumes like Échap",
+      "result": "passed",
+      "detail": ""
+    }
+  ],
+  "shots": [
+    {
+      "file": "hunt-01-stick-move.png",
+      "what": "Stick gauche à droite : le chasseur avance"
+    },
+    {
+      "file": "hunt-02-jump.png",
+      "what": "A : saut"
+    },
+    {
+      "file": "hunt-03-scan.png",
+      "what": "LB : impulsion d’analyse (vision)"
+    },
+    {
+      "file": "hunt-04-pause-dpad.png",
+      "what": "Pause : la croix déplace le focus"
+    },
+    {
+      "file": "hunt-05-b-resumes.png",
+      "what": "B : reprise de la chasse (comme Échap)"
+    },
+    {
+      "file": "battle-01-briefing-focus.png",
+      "what": "Briefing : focus manette sur « Prendre la barre »"
+    },
+    {
+      "file": "battle-02-fire.png",
+      "what": "A tenu : batterie à plasma"
+    },
+    {
+      "file": "battle-03-pause.png",
+      "what": "Start : pause du combat"
+    },
+    {
+      "file": "battle-04-b-resumes.png",
+      "what": "B : reprise du combat"
+    }
+  ],
+  "pageErrors": [],
+  "finishedAt": "2026-12-06T16:13:33.148Z"
+}

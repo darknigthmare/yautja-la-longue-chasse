@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "reference_audit",
+  "date": "2026-12-05",
+  "document": "docs/USER_REFERENCE_VARIANTS_SERIES02.md",
+  "documentSha256": "2452c41647e202632f0534ae277f5b1693eb6fc1f904507afb444135fd2cc6d8",
+  "reviewType": "Read-only factual comparison of documentation, compiled manifests, source inventory, installed catalogue, masks and mounts; no new tests or generation.",
+  "status": "consistent-with-delivery",
+  "counts": {
+    "sourceImages": 20,
+    "requestedCharacterConcepts": 18,
+    "compiledAndInstalledCharacters": 16,
+    "bodySegments": 240,
+    "characterEquipment": 224,
+    "independentWeapons": 16,
+    "requestedMaskModels": 11,
+    "requestedMaskAppearances": 12,
+    "deliveredMaskModels": 10,
+    "deliveredMaskAppearances": 11,
+    "mountStudies": 2
+  },
+  "characterTable": {
+    "rows": 16,
+    "allNamesMatchCompiled": true,
+    "allEquipmentAndWeaponCountsMatchCompiled": true,
+    "allBodySegmentCountsAre15": true
+  },
+  "missingOutputs": [
+    {
+      "id": "series02-red-marked-blades",
+      "compiledEntry": false,
+      "installedEntry": false,
+      "generatedPNG": false
+    },
+    {
+      "id": "series02-radiant-dreads",
+      "compiledEntry": false,
+      "installedEntry": false,
+      "generatedPNG": false
+    },
+    {
+      "id": "series02-mask-predator-skull",
+      "compiledEntry": false,
+      "installedEntry": false,
+      "generatedPNG": false
+    }
+  ],
+  "distinctionsAccuratelyDocumented": [
+    "Whole characters are composed from independent exported body and equipment parts.",
+    "224character equipment pieces are distinct from11autonomous mask appearances.",
+    "Two Falmer appearances are static states of one model.",
+    "Mounts and saddle/barding pieces remain visual studies, without modular mount export or playable mounted rig.",
+    "Two covered technical base bodies do not claim faithful exposed anatomy.",
+    "No complete firearm reconstructed for cropped blue-steel source.",
+    "Existing articulation poses are not newly drawn animation frames.",
+    "Generated artwork remains candidate material, not certified1:1."
+  ],
+  "editorialClarificationsConfirmed": [
+    "11appearances covering10autonomous mask models.",
+    "Mount tack only visually separated in studies, not exported as playable modular parts.",
+    "Crescent-axe palette and materials reconstructed from uncolored drawing."
+  ],
+  "unresolvedFactualErrors": [],
+  "changesByReviewer": "This receipt only; no source data, code, catalogue or layout modification."
+}

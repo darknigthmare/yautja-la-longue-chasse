@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "fighterId": "user-homeworld-masque-anguleux",
+  "arenaId": "arena-dlc-user-homeworld-masque-anguleux-duel",
+  "runtimeArenaId": "arena-047-bassin-des-chasses",
+  "association": "original-exhibition",
+  "sourceStatus": "original-selected",
+  "portrait": {
+    "path": "assets/roster-icon.webp",
+    "original": "/game/sprites/v45/roster-icons/8e66f527f56920cd3e0524106085db8436846333c4952fd46901fc654cbd3d30.webp",
+    "width": 128,
+    "height": 192,
+    "originalStance": "/game/sprites/v44/user-hunters/8e66f527f56920cd3e0524106085db8436846333c4952fd46901fc654cbd3d30.png",
+    "stanceSha256": "8e66f527f56920cd3e0524106085db8436846333c4952fd46901fc654cbd3d30",
+    "defaultVariantId": "homeworld-masque-anguleux-avec-casque-8e66f527f5"
+  },
+  "variants": [
+    {
+      "id": "homeworld-masque-anguleux-avec-casque-8e66f527f5",
+      "name": "Casque porté",
+      "sprite": "/game/sprites/v44/user-hunters/8e66f527f56920cd3e0524106085db8436846333c4952fd46901fc654cbd3d30.png",
+      "sha256": "8e66f527f56920cd3e0524106085db8436846333c4952fd46901fc654cbd3d30"
+    },
+    {
+      "id": "homeworld-masque-anguleux-sans-casque-7f33587df0",
+      "name": "Visage découvert",
+      "sprite": "/game/sprites/v44/user-hunters/7f33587df086c5af9a51aa38a97487c4b5cb9ae9c76f41b0194dc391d85a5772.png",
+      "sha256": "7f33587df086c5af9a51aa38a97487c4b5cb9ae9c76f41b0194dc391d85a5772"
+    }
+  ],
+  "moves": {
+    "light": "Frappe courte · adaptation",
+    "medium": "Frappe moyenne · adaptation",
+    "heavy": "Frappe lourde · adaptation",
+    "technique": "Riposte de duel · adaptation"
+  },
+  "techniqueId": "user-balanced-contact-counter",
+  "sourceUrls": [
+    "https://www.avpcentral.com/bad-blood-predators"
+  ]
+}

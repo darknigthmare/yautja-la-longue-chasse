@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "gameId": "yautja-the-pit",
+  "contentVersion": "pit-dlc-v1",
+  "id": "pit-user-bad-blood",
+  "fighterId": "user-bad-blood",
+  "title": "Bad Blood Predator — Ultimate — Pine Barrens — chasse au renégat",
+  "stageIds": [
+    "arena-dlc-user-bad-blood-duel"
+  ],
+  "files": [
+    {
+      "path": "assets/duel.json",
+      "size": 2082,
+      "sha256": "33437be0bc0e3e2d77ab36f57a1f6f7f0aabc1f314558ef47cfd87b198c63b63"
+    },
+    {
+      "path": "assets/roster-icon.webp",
+      "size": 26078,
+      "sha256": "04342ddca1521ada0bd85fea22284754fe864bf3edf999a898ab070ddf4b151a"
+    }
+  ],
+  "content": {
+    "id": "pit-user-bad-blood",
+    "fighterId": "user-bad-blood",
+    "title": "Bad Blood Predator — Ultimate — Pine Barrens — chasse au renégat",
+    "sourceWork": "Comics et jeux — figurines NECA",
+    "sourceUrls": [
+      "https://store.necaonline.com/blogs/behind-the-scenes/closer-look-enforcer-predator-action-figure-from-series-12",
+      "https://store.necaonline.com/blogs/news/shipping-this-week-nightmare-on-elm-street-accessory-set-ultimate-bad-blood-enforcer-predator-2-pack-1",
+      "https://prhcomics.com/wp-content/uploads/2022/02/PREVIEWS2021006_MAY_2022_FINAL.pdf",
+      "https://necaonline.com/2018/02/predator-7-scale-action-figures-ultimate-bad-blood-vs-enforcer-2-pack/"
+    ],
+    "continuityNote": "Bad Blood et Enforcer sont rattachés au comic par NECA ; les Pine Barrens du New Jersey sont attestés par le catalogue Marvel/PRH. Géométrie latérale originale.",
+    "intro": "Bad Blood Predator — Ultimate entre en lice sur le terrain « Pine Barrens — chasse au renégat ».",
+    "ending": "Le titre de cette exhibition peut être équipé après la victoire dans le duel du pack.",
+    "stageIds": [
+      "arena-dlc-user-bad-blood-duel"
+    ],
+    "stages": [
+      {
+        "id": "arena-dlc-user-bad-blood-duel",
+        "slug": "duel",
+        "name": "Pine Barrens — chasse au renégat · Bad Blood Predator — Ultimate",
+        "setting": "Bois des Pine Barrens dans le New Jersey, recomposés pour un duel latéral.",
+        "sector": 0,
+        "visualTheme": "Pine Barrens — chasse au renégat",
+        "landmarks": [],
+        "canonicalStatus": "Bad Blood et Enforcer sont rattachés au comic par NECA ; les Pine Barrens du New Jersey sont attestés par le catalogue Marvel/PRH. Géométrie latérale originale.",
+        "palette": {
+          "sky": "#182331",
+          "ground": "#35352d",
+          "accent": "#899e9b"
+        }
+      }
+    ],
+    "runtimeArenaId": "arena-140-bad-blood-pine-barrens",
+    "stageBindingKind": "dedicated-lateral-adaptation",
+    "role": "fighter",
+    "silhouetteKind": "yautja",
+    "artStatus": "not-generated",
+    "selectable": true,
+    "challenges": [
+      {
+        "id": "user-bad-blood-exhibition-victory",
+        "title": "Victoire en exhibition",
+        "objective": "Remporter le duel contre le CPU avec Bad Blood Predator — Ultimate dans l’arène de son pack.",
+        "kind": "victory",
+        "target": 1,
+        "subject": "player",
+        "requireVictory": true,
+        "stageSlugs": [
+          "duel"
+        ],
+        "playerFighterId": "user-bad-blood",
+        "role": "play-fighter",
+        "cosmeticReward": "user-bad-blood-title-duel"
+      }
+    ],
+    "rewards": [
+      "user-bad-blood-title-duel"
+    ],
+    "rewardDefinitions": [
+      {
+        "id": "user-bad-blood-title-duel",
+        "type": "title",
+        "label": "Bad Blood Predator — Ultimate · Victoire en exhibition",
+        "description": "Titre de profil gagné sur Pine Barrens — chasse au renégat.",
+        "exclusiveToPack": "user-bad-blood"
+      }
+    ]
+  }
+}

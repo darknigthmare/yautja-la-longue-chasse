@@ -1,0 +1,6 @@
+Command: node node_modules/eslint/bin/eslint.js app/game/GameClient.tsx app/game/producedArsenal.ts app/game/HunterRigPreview.tsx app/game/userHunterVariants.ts app/game/HomeworldModularHunter.tsx app/game/HomeworldHub.tsx app/game/HomeworldPassageV67.tsx app/game/HomeworldRegionV68.tsx app/game/HuntCanvas.tsx app/game/UserHunterVariantEditor.tsx tests/browser/user-hunter-variants.fixture.tsx scripts/qa-user-hunter-variants.mjs tests/user-hunter-variants.test.mjs tests/user-hunter-mask-runtime.test.mjs tests/produced-bow-nocking-lot16.test.mjs tests/homeworld-player-equipment-raccords-20261120.test.mjs tests/produced-arsenal-aim.test.mjs tests/produced-arsenal-hunt-runtime.test.mjs tests/produced-arsenal-render.test.mjs tests/hunter-caster-colors-lot14.test.mjs tests/hunter-preview-framing-lot15.test.mjs production/user-variants-20261205/continuation-lot16/verify-code.mjs
+Git HEAD: null
+Exit code: null; signal: SIGKILL
+
+
+

@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "fighterId": "user-viper",
+  "arenaId": "arena-dlc-user-viper-duel",
+  "runtimeArenaId": "arena-009-quais-du-premier-sang",
+  "association": "original-exhibition",
+  "sourceStatus": "original-selected",
+  "portrait": {
+    "path": "assets/roster-icon.webp",
+    "original": "/game/sprites/v45/roster-icons/80daab7cc85e91a44b8c93097f2d1da340ea0bc0fdf425e663124e2f74b9e826.webp",
+    "width": 128,
+    "height": 192,
+    "originalStance": "/game/sprites/v44/user-hunters/80daab7cc85e91a44b8c93097f2d1da340ea0bc0fdf425e663124e2f74b9e826.png",
+    "stanceSha256": "80daab7cc85e91a44b8c93097f2d1da340ea0bc0fdf425e663124e2f74b9e826",
+    "defaultVariantId": "viper-avec-casque-80daab7cc8"
+  },
+  "variants": [
+    {
+      "id": "viper-avec-casque-80daab7cc8",
+      "name": "Casque porté",
+      "sprite": "/game/sprites/v44/user-hunters/80daab7cc85e91a44b8c93097f2d1da340ea0bc0fdf425e663124e2f74b9e826.png",
+      "sha256": "80daab7cc85e91a44b8c93097f2d1da340ea0bc0fdf425e663124e2f74b9e826"
+    },
+    {
+      "id": "viper-sans-casque-ea1f14f295",
+      "name": "Visage découvert",
+      "sprite": "/game/sprites/v44/user-hunters/ea1f14f295a30259c6c1e632c672c6996512143706d4deab652047a01914c81f.png",
+      "sha256": "ea1f14f295a30259c6c1e632c672c6996512143706d4deab652047a01914c81f"
+    },
+    {
+      "id": "ambush-viper-avec-casque-01e765bd2e",
+      "name": "Ambush Predator — Viper · Casque porté",
+      "sprite": "/game/sprites/v44/user-hunters/01e765bd2e21f65ee535bc10a164c0cff81d7ca999219819961469818e434a00.png",
+      "sha256": "01e765bd2e21f65ee535bc10a164c0cff81d7ca999219819961469818e434a00"
+    },
+    {
+      "id": "ambush-viper-sans-casque-481d1c72ee",
+      "name": "Ambush Predator — Viper · Visage découvert",
+      "sprite": "/game/sprites/v44/user-hunters/481d1c72ee9d3db6291a5a9f41608270b52c5e968d81a13496cd8b60350c1de5.png",
+      "sha256": "481d1c72ee9d3db6291a5a9f41608270b52c5e968d81a13496cd8b60350c1de5"
+    }
+  ],
+  "moves": {
+    "light": "Frappe courte · adaptation",
+    "medium": "Frappe moyenne · adaptation",
+    "heavy": "Frappe lourde · adaptation",
+    "technique": "Riposte de duel · adaptation"
+  },
+  "techniqueId": "user-balanced-contact-counter",
+  "sourceUrls": [
+    "https://necaonline.com/2014/09/closer-look-viper-predator-action-figure-series-12/",
+    "https://necaonline.com/2015/06/2015-summer-convention-and-retail-exclusives-roundup/"
+  ]
+}

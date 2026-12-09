@@ -1,0 +1,36 @@
+{
+  "id": "series03-phg-halfmask-jade-sash",
+  "date": "2026-12-07",
+  "userRequestedContinuationOfRefusedSubjects": true,
+  "operation": "modular-character-sheet",
+  "status": "generated",
+  "tool": "image_gen.imagegen",
+  "mode": "builtin",
+  "prompt": "production/user-variants-series03/continuation-20261207b/pirate/prompt.txt",
+  "nativeMaster": "production/user-variants-series03/generated/series03-phg-halfmask-jade-sash-kit-20261207b.png",
+  "sha256": "988e26ed0f7a35ae02acd69323752bd72d5c96de0f9eea0716b9ba274fe0be49",
+  "bytes": 1960136,
+  "size": [
+    1774,
+    887
+  ],
+  "alphaExtrema": [
+    0,
+    255
+  ],
+  "transparentPixels": 833611,
+  "fullyOpaquePixels": 1018,
+  "alphaBounds": [
+    0,
+    0,
+    1764,
+    887
+  ],
+  "artStatus": "generated-unvalidated",
+  "canonicalFidelity": "not-certified-1-to-1",
+  "limitations": [
+    "Reconstructed face under the half-mask.",
+    "Opaque permanent leather chest wrap and trousers remain on the base.",
+    "Fine mesh pattern remains attached to some exposed surfaces in this first master; independent mesh not yet produced."
+  ]
+}

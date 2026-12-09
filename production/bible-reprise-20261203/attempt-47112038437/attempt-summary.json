@@ -1,0 +1,108 @@
+{
+  "schema": "yautja.bible-integration-attempt-summary.v1",
+  "sourceCommit": "ab8843a277942df7fcc34bc1365ce30d2b8a0f23",
+  "sourceAppTree": "391b6ca1c9ae403c25624805e3bdcfba53b44427",
+  "runId": 47112038437,
+  "jobId": 144273036025,
+  "runURL": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/47112038437",
+  "status": "FAIL",
+  "corePassed": 12,
+  "coreFailed": [
+    "dev",
+    "orbital"
+  ],
+  "node": {
+    "tests": 967,
+    "passed": 967,
+    "failed": 0,
+    "skipped": 0
+  },
+  "workbooks": {
+    "outcome": "SKIPPED",
+    "qualifiedFilesProduced": false,
+    "compressionOutcome": "SKIPPED"
+  },
+  "originalClosedJobLog": {
+    "bytes": 1797674,
+    "sha256": "a0647a816c274b639ac98548a974eb30b317ffb4275af93223e475801f16a01e"
+  },
+  "observedFailures": {
+    "dev": "The actual /dev run reached native orbital host suspension; Playwright focused-page emulation prevented the expected native blur.",
+    "orbital": "Desktop completed all 12 systems/42 gestures. At touch390 after15 more gestures, the decorative drawer intercepted the natural Naraka click."
+  },
+  "transportedFiles": [
+    {
+      "path": "outputs/qa-bible-final-20261203/qualification.json",
+      "bytes": 8503,
+      "sha256": "b300cec3607e3c78cfe99dec3e22c21b5526a1420c6952b9a777ddc83e846bcd",
+      "gitBlob": "d152c7bf4029d2bb13d99b3b41baa2e27bbe946e"
+    },
+    {
+      "path": "outputs/qa-bible-final-20261203/final-summary.json",
+      "bytes": 1072,
+      "sha256": "de2a67fb0528fe0aabd10d8a31afc61973727751c9798930c474ce3017bc297c",
+      "gitBlob": "c9f7bbe737e2b03455380bada4783f6b682e0b55"
+    },
+    {
+      "path": "outputs/qa-bible-final-20261203/source.json",
+      "bytes": 1137,
+      "sha256": "5b789632ce31394e39c06a5f2b1e5cb9d0db163e8dfbd2c780d3b8e3fa320e07",
+      "gitBlob": "c4aa8349655267374213a9e3e42b237207d72d21"
+    },
+    {
+      "path": "outputs/qa-bible-final-20261203/node-result.json",
+      "bytes": 6869,
+      "sha256": "0edb8fc865cb05226b626eca30f38b0b37d3185903b78963986682b25b7f443a",
+      "gitBlob": "47ac118a0370fb6f04c661688b999521f00a1327"
+    },
+    {
+      "path": "outputs/qa-bible-final-20261203/opt-in-guards.json",
+      "bytes": 232,
+      "sha256": "e6183b4d979a9f95ea48bf17923b487247acaae648f97844d1c71cbf7823df4a",
+      "gitBlob": "1ef5fbf6adbf64613af72e831341d4df189ea585"
+    },
+    {
+      "path": "outputs/qa-bible-dev-20261203/report.json",
+      "bytes": 73218,
+      "sha256": "a8daf94f3055d8c8505924743497861c4987b471a6e5c71945ba14e52e47427f",
+      "gitBlob": "338e512e6e4e8d97641e41907b7934e858ecaba1"
+    },
+    {
+      "path": "outputs/qa-warp-replay-contracts-20261203/report.json",
+      "bytes": 5566,
+      "sha256": "55b25542990b42b765af7474f56236f669b3d7bc667f4c44ec09a2e6d850c306",
+      "gitBlob": "f8fd8f752b583142ee8991c4565dc16981c15bfc"
+    },
+    {
+      "path": "outputs/qa-orbital-signals-v175/report.json",
+      "bytes": 624455,
+      "sha256": "02433855a4ef39053c584d62a95b196db430f1887a710225f798eb22c11bcc99",
+      "gitBlob": "d720cd52f5d34849274306f117edee86d55d70d0"
+    },
+    {
+      "path": "outputs/qa-mausoleum-dlc-20261203/report.json",
+      "bytes": 37598,
+      "sha256": "173a942892ffc385bc47ace94ed92c484047a876fea1ec3ceffee5d07d2824b1",
+      "gitBlob": "213cc27d8a8cadbd836a9ce88c00b492fd6aeafa"
+    }
+  ],
+  "sourceSnapshot": {
+    "gitBlob": "6b612729e815b916783045ce81a61203e508cdac",
+    "bytes": 606540,
+    "sha256": "1311954372d468f3ab89f3c274604c2fa32c35d2ea8aa5d809d92f64c136dfbb",
+    "scope": "Actual C3c snapshot in retained Actions artifact, not qualification of a later source."
+  },
+  "artifacts": [
+    {
+      "id": 15726793103,
+      "name": "bible-local-prey-runtime-20261203",
+      "bytes": 4313336
+    },
+    {
+      "id": 15725928298,
+      "name": "bible-native-20261203",
+      "bytes": 6838015
+    }
+  ],
+  "scope": "Original failed attempt and exact selected outputs retained. Warp and DLC PASS, including actual iframe focus traversal. New corrections and their tracked inputs require a new immutable qualification; no new workbook, art, physical device, multiplayer or full campaign completion is granted."
+}

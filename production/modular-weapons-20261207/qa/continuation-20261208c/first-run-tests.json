@@ -1,0 +1,134 @@
+{
+  "status": "FAIL",
+  "command": [
+    "node",
+    "--test",
+    "--test-reporter=spec",
+    "--test-concurrency=1",
+    "tests/weapon-model-gameplay.test.mjs",
+    "tests/weapon-model-checkpoint.test.mjs",
+    "tests/weapon-model-laser-mine.test.mjs",
+    "tests/weapon-model-world-collision.test.mjs",
+    "tests/weapon-model-recovery-physics.test.mjs",
+    "tests/weapon-model-reaction-physics.test.mjs",
+    "tests/produced-arsenal-hunt-runtime.test.mjs",
+    "tests/produced-arsenal-aim.test.mjs",
+    "tests/produced-arsenal.test.mjs",
+    "tests/produced-arsenal-render.test.mjs",
+    "tests/produced-arsenal-save.test.mjs",
+    "tests/produced-arsenal-wrist-side.test.mjs",
+    "tests/hunt-melee-combat.test.mjs",
+    "tests/hunt-exploration-save-runtime.test.mjs",
+    "tests/platform-collision.test.mjs",
+    "tests/modular-weapons.test.mjs",
+    "tests/modular-weapon-inspection.test.mjs",
+    "tests/modular-weapon-catalogue-reuse.test.mjs",
+    "tests/produced-arsenal-ci-inputs.test.mjs",
+    "tests/modular-weapon-melee-pose.test.mjs",
+    "tests/modular-weapon-melee-render.test.mjs",
+    "tests/modular-weapon-action-preview.test.mjs"
+  ],
+  "exitCode": 1,
+  "seconds": 82.166,
+  "counts": {
+    "tests": 219,
+    "suites": 0,
+    "pass": 218,
+    "fail": 1,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "testFileCount": 22,
+  "oneUninterruptedRun": true,
+  "sourceFiles": [
+    {
+      "path": "tests/weapon-model-gameplay.test.mjs",
+      "sha256": "1d35058dae4f8bd1a1d8365ab20ed4c880a8642e1d4cd2d68fd0d40517dee892"
+    },
+    {
+      "path": "tests/weapon-model-checkpoint.test.mjs",
+      "sha256": "9d5bfdc4de0271470d81465c4dde3ba66637b05b2bc20d4e14615e1fd946ab4d"
+    },
+    {
+      "path": "tests/weapon-model-laser-mine.test.mjs",
+      "sha256": "d56e02c600cfc1a3808ba84237c629362281e90098dac625519e792d7ad64599"
+    },
+    {
+      "path": "tests/weapon-model-world-collision.test.mjs",
+      "sha256": "d5414cdde517d03ab0b272a5c89ea0ebff033040bef934d3609e07605249daea"
+    },
+    {
+      "path": "tests/weapon-model-recovery-physics.test.mjs",
+      "sha256": "d3c6ac311fb10af7ec92ed0e74fc5404bd0f7d139d2a817360ff181485e7e861"
+    },
+    {
+      "path": "tests/weapon-model-reaction-physics.test.mjs",
+      "sha256": "bfa4acb691be8b0dea11041ca9270bb3526a6696575413d052fd746b8a1359ad"
+    },
+    {
+      "path": "tests/produced-arsenal-hunt-runtime.test.mjs",
+      "sha256": "30c9416f06f66967f3c4e4dfba2f488a60594848d37379bf1be3b881b28eea72"
+    },
+    {
+      "path": "tests/produced-arsenal-aim.test.mjs",
+      "sha256": "28c495e724676b42dd8d55e4f91b45bbcad1ab697d106b24e28159b7ddaf7c52"
+    },
+    {
+      "path": "tests/produced-arsenal.test.mjs",
+      "sha256": "ea02e68eb6b05129b2f58fb0131285203d4935606a5a97f46412e3325f014808"
+    },
+    {
+      "path": "tests/produced-arsenal-render.test.mjs",
+      "sha256": "d844bfc48b7e13f673f68876e0b5516ad9a05a476915963122c8279fa2e4d7b1"
+    },
+    {
+      "path": "tests/produced-arsenal-save.test.mjs",
+      "sha256": "f7cd1e087a1d0bb21972528fb2f2ebb8c0c87d947239e9ba94d988e3da3c7dae"
+    },
+    {
+      "path": "tests/produced-arsenal-wrist-side.test.mjs",
+      "sha256": "c25a0075b67396a6340090310cf8fe1f1fd7e91669477ba8f2d9366c51a6bb68"
+    },
+    {
+      "path": "tests/hunt-melee-combat.test.mjs",
+      "sha256": "9063787dc121ecb0421ac0af2be7655beb8d344fb0cb58500528419c807ec068"
+    },
+    {
+      "path": "tests/hunt-exploration-save-runtime.test.mjs",
+      "sha256": "9c0e5c4fe099283c81ace19a9c6ca49222902e8b72484ded8fadd4e3f9e65014"
+    },
+    {
+      "path": "tests/platform-collision.test.mjs",
+      "sha256": "78617a335f1448c87dc0c740765d057eb970c04c8c512211395ee9aa1d596e89"
+    },
+    {
+      "path": "tests/modular-weapons.test.mjs",
+      "sha256": "b6c3257a372592d4557e50147e454e07b51c3b3f68d85f6c703dd4338ceee102"
+    },
+    {
+      "path": "tests/modular-weapon-inspection.test.mjs",
+      "sha256": "27781885a89e71d381931b9b102d3ac4499a7a9bc0f8e0f71b3cc7619060f93c"
+    },
+    {
+      "path": "tests/modular-weapon-catalogue-reuse.test.mjs",
+      "sha256": "169bdb93d01ecfc3571c211db5437230a421431ad34a70c3b4b20adb1acce87d"
+    },
+    {
+      "path": "tests/produced-arsenal-ci-inputs.test.mjs",
+      "sha256": "6076d34fa5a6640f43d1b402b9d2dfc3e9ed1ac175380a8de5b6805b6229c887"
+    },
+    {
+      "path": "tests/modular-weapon-melee-pose.test.mjs",
+      "sha256": "c60a7b14f49f874ddcc23fb3f122f849cf9f0d35375a8b58544fce6a730cd9e9"
+    },
+    {
+      "path": "tests/modular-weapon-melee-render.test.mjs",
+      "sha256": "ed27f323fa13816f3c5b8e7fe24b31a6c478fb55bc3262ce08eb93a98bb2d686"
+    },
+    {
+      "path": "tests/modular-weapon-action-preview.test.mjs",
+      "sha256": "f96fcf14c0b735624afc957d52acfca529c8fb5220383605116c74c555d92ff3"
+    }
+  ]
+}

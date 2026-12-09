@@ -1,0 +1,2250 @@
+[
+  {
+    "id": "ash-marches-q01",
+    "regionId": "ash-marches",
+    "number": 1,
+    "title": "Le traîneau revenu vide",
+    "tier": "surface",
+    "arc": {
+      "id": "ash-marches-arc-a",
+      "title": "La charge sans nom",
+      "chapter": 1,
+      "total": 3
+    },
+    "prerequisites": [],
+    "discovery": {
+      "kind": "trail",
+      "text": "Une ornière profonde s’arrête devant un traîneau vide, au retour des convoyeurs."
+    },
+    "premise": "Tor’esh reconnaît sa ligature sur un traîneau dépouillé. Il veut retrouver la charge avant que son rival transforme son retour en fuite.",
+    "giver": {
+      "name": "Tor’esh",
+      "role": "Porteur",
+      "motive": "Conserver le mérite du portage sans réclamer une prise inconnue.",
+      "limitedKnowledge": "Il a entendu tomber la charge ; la poussière lui cachait son détenteur."
+    },
+    "estimatedMinutes": [
+      25,
+      45
+    ],
+    "stages": [
+      {
+        "location": "surface",
+        "activity": "inspect",
+        "title": "La traverse retournée",
+        "objective": "Comparer les entailles du patin et la place de la ligature.",
+        "revelation": "Une boucle fut coupée de l’intérieur, après le départ.",
+        "id": "s1"
+      },
+      {
+        "location": "upper",
+        "activity": "observe",
+        "title": "Sous le souffle",
+        "objective": "Suivre les dépôts protégés jusqu’à la galerie abritée.",
+        "revelation": "Des appuis réguliers remplacent la traînée : quelqu’un marchait encore.",
+        "id": "s2"
+      },
+      {
+        "location": "upper",
+        "activity": "choose",
+        "title": "La priorité du porteur",
+        "objective": "Choisir entre comprendre l’allègement et retrouver ce qui fut abandonné.",
+        "revelation": "Tor’esh redoute surtout une accusation qu’il ne peut encore réfuter.",
+        "choices": [
+          {
+            "label": "Lire les appuis",
+            "consequence": "La méthode prudente reste associée à ton récit.",
+            "nextActivity": "inspect",
+            "nextObjective": "Examiner les appuis mêlés à la poussière derrière la traverse.",
+            "id": "a",
+            "flag": "ash-marches-q01:a"
+          },
+          {
+            "label": "Reprendre la sangle",
+            "consequence": "Tu privilégies l’engagement envers le porteur.",
+            "nextActivity": "recover",
+            "nextObjective": "Retirer la sangle nouée sous le poids de la charge rompue.",
+            "id": "b",
+            "flag": "ash-marches-q01:b"
+          }
+        ],
+        "id": "s3"
+      },
+      {
+        "location": "deep",
+        "activity": "inspect",
+        "title": "Le poids absent",
+        "objective": "Établir comment la charge a quitté le traîneau.",
+        "revelation": "Le soulèvement a précédé la chute ; ce n’est pas un simple vol.",
+        "id": "s4"
+      },
+      {
+        "location": "upper",
+        "activity": "observe",
+        "title": "La remontée à deux",
+        "objective": "Observer la largeur des passages compatibles avec les deux porteurs.",
+        "revelation": "Un coude écarte l’hypothèse d’une charge traînée par une bête.",
+        "id": "s5"
+      },
+      {
+        "location": "hall",
+        "activity": "return",
+        "title": "Rendre le doute",
+        "objective": "Présenter à Tor’esh la séquence constatée et ses lacunes.",
+        "revelation": "Il accepte de chercher le second porteur avant de nommer un voleur.",
+        "id": "s6"
+      }
+    ],
+    "delayedConsequence": "Le choix reste consigné lorsque La charge au-dessus du vide examine le second porteur.",
+    "failureRecovery": "Après mort ou secours, reprendre à la dernière consignation lors d’un retour sûr ; refaire les actes non consignés de cette sortie.",
+    "reward": {
+      "marks": 35,
+      "recognition": "Méthode reconnue par Tor’esh."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Usage original des Maisons des Braises : le porteur revendique le retour, pas automatiquement la chasse.",
+      "sourceIds": [
+        "lore-project",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Tor’esh ouvre sa paume sous la ligature coupée.",
+      "line": "Mon nœud. Pas ma coupure.",
+      "environmentalCue": "Une bande de cendre pâle reste sous le patin."
+    }
+  },
+  {
+    "id": "ash-marches-q02",
+    "regionId": "ash-marches",
+    "number": 2,
+    "title": "La charge au-dessus du vide",
+    "tier": "surface",
+    "arc": {
+      "id": "ash-marches-arc-a",
+      "title": "La charge sans nom",
+      "chapter": 2,
+      "total": 3
+    },
+    "prerequisites": [
+      "ash-marches-q01"
+    ],
+    "discovery": {
+      "kind": "witness",
+      "text": "Vel’ra reconnaît la largeur de la charge décrite au retour du traîneau."
+    },
+    "premise": "Vel’ra a soutenu un coffre suspendu pendant qu’un autre chasseur reprenait pied. La mémoire du portage pourrait accuser à tort celui qu’elle attend.",
+    "giver": {
+      "name": "Vel’ra",
+      "role": "Convoyeuse",
+      "motive": "Faire reconnaître son effort sans inventer le coup porté hors de sa vue.",
+      "limitedKnowledge": "Elle connaît le coffre, mais n’a jamais vu ce qu’il contenait."
+    },
+    "estimatedMinutes": [
+      30,
+      50
+    ],
+    "stages": [
+      {
+        "location": "surface",
+        "activity": "observe",
+        "title": "Le geste conservé",
+        "objective": "Regarder comment Vel’ra reproduit la prise du coffre sur son épaule.",
+        "revelation": "Sa main libre désigne un appui trop haut pour Tor’esh.",
+        "id": "s1"
+      },
+      {
+        "location": "upper",
+        "activity": "recover",
+        "title": "Le crochet laissé",
+        "objective": "Récupérer le crochet tombé dans une niche du coude.",
+        "revelation": "Il porte deux usures distinctes ; plusieurs retours ont emprunté ce passage.",
+        "id": "s2"
+      },
+      {
+        "location": "deep",
+        "activity": "inspect",
+        "title": "La paroi témoin",
+        "objective": "Comparer la rayure du coffre aux impacts de la paroi.",
+        "revelation": "Le choc a précédé une attaque, pas un affrontement entre porteurs.",
+        "id": "s3"
+      },
+      {
+        "location": "deep",
+        "activity": "choose",
+        "title": "Ce que l’on peut soutenir",
+        "objective": "Décider comment mettre à l’épreuve cette reconstruction incomplète.",
+        "revelation": "Une trace de griffe coupe la rayure sans identifier son auteur.",
+        "choices": [
+          {
+            "label": "Éprouver le passage",
+            "consequence": "Tu assumes une vérification par confrontation.",
+            "nextActivity": "hunt",
+            "nextObjective": "Tenir le coude contre la menace locale pour éprouver l’espace du portage.",
+            "id": "a",
+            "flag": "ash-marches-q02:a"
+          },
+          {
+            "label": "Lire le croisement",
+            "consequence": "Tu refuses d’ajouter une prise à cette enquête.",
+            "nextActivity": "inspect",
+            "nextObjective": "Comparer l’ordre des griffures au-dessus et dessous de la rayure.",
+            "id": "b",
+            "flag": "ash-marches-q02:b"
+          }
+        ],
+        "id": "s4"
+      },
+      {
+        "location": "deep",
+        "activity": "inspect",
+        "title": "La marge étroite",
+        "objective": "Vérifier la place disponible au moment de l’attaque.",
+        "revelation": "Le second porteur pouvait tenir le coffre ou se défendre, pas les deux.",
+        "id": "s5"
+      },
+      {
+        "location": "hall",
+        "activity": "return",
+        "title": "Deux efforts distincts",
+        "objective": "Rapporter à Vel’ra ce qui distingue appui, attaque et abandon.",
+        "revelation": "Elle revendique son geste sans décider encore de la propriété du contenu.",
+        "id": "s6"
+      }
+    ],
+    "delayedConsequence": "Le dernier chapitre traite le contenu ; les deux portages restent distingués dans le journal.",
+    "failureRecovery": "Après mort ou secours, reprendre à la dernière consignation lors d’un retour sûr ; refaire les actes non consignés de cette sortie.",
+    "reward": {
+      "marks": 45,
+      "recognition": "Méthode reconnue par Vel’ra."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Usage original des Maisons des Braises : le témoin montre sa position avant d’attribuer une action.",
+      "sourceIds": [
+        "lore-project",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Vel’ra baisse une épaule puis garde la main levée.",
+      "line": "Ici. C’est là que je tenais.",
+      "environmentalCue": "Deux rayures traversent la roche à des hauteurs différentes."
+    }
+  },
+  {
+    "id": "ash-marches-q03",
+    "regionId": "ash-marches",
+    "number": 3,
+    "title": "Ce que porte le coffre",
+    "tier": "surface",
+    "arc": {
+      "id": "ash-marches-arc-a",
+      "title": "La charge sans nom",
+      "chapter": 3,
+      "total": 3
+    },
+    "prerequisites": [
+      "ash-marches-q02"
+    ],
+    "discovery": {
+      "kind": "remains",
+      "text": "Un fragment de couvercle retrouvé dans le coude conserve deux attaches anciennes."
+    },
+    "premise": "Osh’ka veut comprendre pourquoi deux chasseurs ont risqué leur retour pour un coffre presque vide. Son contenu oblige à séparer mémoire, propriété et mérite.",
+    "giver": {
+      "name": "Osh’ka",
+      "role": "Gardienne des récits",
+      "motive": "Préserver les gestes attestés lorsque les survivants racontent leur rivalité.",
+      "limitedKnowledge": "Elle reconnaît les attaches ; elle ignore quel chasseur a ouvert le coffre."
+    },
+    "estimatedMinutes": [
+      35,
+      55
+    ],
+    "stages": [
+      {
+        "location": "surface",
+        "activity": "inspect",
+        "title": "Les attaches anciennes",
+        "objective": "Comparer les deux fixations au fragment apporté des galeries.",
+        "revelation": "Une fixation tenait une mâchoire ; l’autre retenait un objet léger.",
+        "id": "s1"
+      },
+      {
+        "location": "upper",
+        "activity": "recover",
+        "title": "Le logement étroit",
+        "objective": "Relever la plaque coincée sous un appui du portage.",
+        "revelation": "La plaque nomme une chasse différente, antérieure au convoi.",
+        "id": "s2"
+      },
+      {
+        "location": "deep",
+        "activity": "observe",
+        "title": "L’angle du témoin",
+        "objective": "Observer depuis l’endroit où le porteur a lâché le coffre.",
+        "revelation": "Le trophée tombé n’était pas visible ; le récit du vol reste infondé.",
+        "id": "s3"
+      },
+      {
+        "location": "deep",
+        "activity": "choose",
+        "title": "Un nom ou deux gestes",
+        "objective": "Choisir la dernière vérification avant de conclure sur le coffre.",
+        "revelation": "L’ancien trophée ne récompense pas la récupération du joueur.",
+        "choices": [
+          {
+            "label": "Conserver la provenance",
+            "consequence": "Tu fais primer la continuité de la prise ancienne.",
+            "nextActivity": "inspect",
+            "nextObjective": "Comparer la plaque aux fixations sans attribuer leur contenu aux porteurs.",
+            "id": "a",
+            "flag": "ash-marches-q03:a"
+          },
+          {
+            "label": "Conserver le retour",
+            "consequence": "Tu fais primer les gestes attestés pendant l’attaque.",
+            "nextActivity": "recover",
+            "nextObjective": "Rassembler les attaches tombées pour documenter séparément les efforts des porteurs.",
+            "id": "b",
+            "flag": "ash-marches-q03:b"
+          }
+        ],
+        "id": "s4"
+      },
+      {
+        "location": "upper",
+        "activity": "inspect",
+        "title": "La conclusion limitée",
+        "objective": "Reconstituer l’ouverture et distinguer ce qui demeure inconnu.",
+        "revelation": "L’abandon était un allègement volontaire ; son auteur exact reste incertain.",
+        "id": "s5"
+      },
+      {
+        "location": "hall",
+        "activity": "return",
+        "title": "La charge sans nom",
+        "objective": "Remettre à Osh’ka le récit et la limite de l’attribution.",
+        "revelation": "Le journal reconnaît le retour à plusieurs sans créer une victoire supplémentaire.",
+        "id": "s6"
+      }
+    ],
+    "delayedConsequence": "Le journal clôt l’arc avec la provenance ou le portage mis en avant.",
+    "failureRecovery": "Après mort ou secours, reprendre à la dernière consignation lors d’un retour sûr ; refaire les actes non consignés de cette sortie.",
+    "reward": {
+      "marks": 60,
+      "recognition": "Méthode reconnue par Osh’ka."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Usage original des Maisons des Braises : une récupération ne transfère pas le mérite d’une mise à mort.",
+      "sourceIds": [
+        "lore-project",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Osh’ka pose la plaque à côté de la corde.",
+      "line": "Ces marques ne racontent pas le même instant.",
+      "environmentalCue": "La rouille ancienne reste sous la poussière récente."
+    }
+  },
+  {
+    "id": "ash-marches-q04",
+    "regionId": "ash-marches",
+    "number": 4,
+    "title": "La dent que le feu n’a pas touchée",
+    "tier": "surface",
+    "arc": {
+      "id": "ash-marches-arc-c",
+      "title": "La quatrième entaille",
+      "chapter": 1,
+      "total": 3
+    },
+    "prerequisites": [],
+    "discovery": {
+      "kind": "encounter",
+      "text": "Khe’ron montre une dent claire parmi les fragments noircis de sa dernière chasse."
+    },
+    "premise": "Khe’ron croit qu’un rival a mêlé une fausse pièce à sa prise. La dent épargnée pourrait aussi signaler une erreur dans sa lecture du terrain.",
+    "giver": {
+      "name": "Khe’ron",
+      "role": "Chasseur de retour",
+      "motive": "Défendre la réalité de son affrontement sans réclamer une accusation facile.",
+      "limitedKnowledge": "Il a nettoyé la mâchoire après coup et n’a pas vu tomber cette dent."
+    },
+    "estimatedMinutes": [
+      25,
+      45
+    ],
+    "stages": [
+      {
+        "location": "surface",
+        "activity": "inspect",
+        "title": "Une dent froide",
+        "objective": "Comparer l’émail clair aux surfaces noircies de la mâchoire.",
+        "revelation": "La pièce claire présente une fracture ancienne.",
+        "id": "s1"
+      },
+      {
+        "location": "surface",
+        "activity": "choose",
+        "title": "La première hypothèse",
+        "objective": "Choisir ce qui pourrait départager ajout volontaire et mélange naturel.",
+        "revelation": "Khe’ron supporte mal que sa propre préparation soit questionnée.",
+        "choices": [
+          {
+            "label": "Reprendre son nettoyage",
+            "consequence": "Ton récit conserve la possibilité d’une erreur du chasseur.",
+            "nextActivity": "inspect",
+            "nextObjective": "Examiner les dépôts au bord de son emplacement de nettoyage.",
+            "id": "a",
+            "flag": "ash-marches-q04:a"
+          },
+          {
+            "label": "Suivre les débris",
+            "consequence": "Tu cherches une origine extérieure sans désigner de rival.",
+            "nextActivity": "observe",
+            "nextObjective": "Observer comment les fragments légers se déposent contre la pente.",
+            "id": "b",
+            "flag": "ash-marches-q04:b"
+          }
+        ],
+        "id": "s2"
+      },
+      {
+        "location": "upper",
+        "activity": "inspect",
+        "title": "Le courant de cendre",
+        "objective": "Établir si des restes anciens ont rejoint les fragments récents.",
+        "revelation": "Le courant vient d’une cavité dont Khe’ron n’a pas exploré le fond.",
+        "id": "s3"
+      },
+      {
+        "location": "deep",
+        "activity": "recover",
+        "title": "La sœur de la dent",
+        "objective": "Relever un éclat complémentaire dans une couche plus ancienne.",
+        "revelation": "La dent appartenait à une autre mâchoire, mais porte une entaille travaillée.",
+        "id": "s4"
+      },
+      {
+        "location": "hall",
+        "activity": "return",
+        "title": "Suspendre la colère",
+        "objective": "Présenter l’origine ancienne sans expliquer prématurément l’entaille.",
+        "revelation": "Khe’ron retire son accusation immédiate ; une autre chasse reste à comprendre.",
+        "id": "s5"
+      }
+    ],
+    "delayedConsequence": "La quatrième entaille prolonge l’examen de la marque ancienne au lieu d’effacer ce premier doute.",
+    "failureRecovery": "Après mort ou secours, reprendre à la dernière consignation lors d’un retour sûr ; refaire les actes non consignés de cette sortie.",
+    "reward": {
+      "marks": 40,
+      "recognition": "Méthode reconnue par Khe’ron."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Usage original des Maisons des Braises : un rival ne devient pas un hors-la-loi sur un reste déplacé.",
+      "sourceIds": [
+        "lore-project",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Khe’ron retire sa lame du bord de la dent.",
+      "line": "Elle n’a pas brûlé avec les autres.",
+      "environmentalCue": "Un sillon clair relie deux couches de cendre."
+    }
+  },
+  {
+    "id": "ash-marches-q05",
+    "regionId": "ash-marches",
+    "number": 5,
+    "title": "Le pas qui manque au retour",
+    "tier": "surface",
+    "arc": {
+      "id": "ash-marches-arc-d",
+      "title": "Le poids du retour",
+      "chapter": 1,
+      "total": 3
+    },
+    "prerequisites": [],
+    "discovery": {
+      "kind": "trail",
+      "text": "Une trace de pied disparaît puis revient près du passage des convois."
+    },
+    "premise": "Na’ra connaît le pas d’un chasseur blessé qui prétend être revenu seul. Elle veut savoir ce qu’il cache avant de lui reconnaître une traversée autonome.",
+    "giver": {
+      "name": "Na’ra",
+      "role": "Soigneuse",
+      "motive": "Faire mesurer un effort réel sans couvrir une vantardise dangereuse.",
+      "limitedKnowledge": "Elle connaît la blessure, pas les personnes croisées pendant le retour."
+    },
+    "estimatedMinutes": [
+      25,
+      45
+    ],
+    "stages": [
+      {
+        "location": "surface",
+        "activity": "observe",
+        "title": "Le pas interrompu",
+        "objective": "Suivre l’alternance des appuis sans conclure à une nouvelle blessure.",
+        "revelation": "Le pas manque toujours quand le couloir se resserre.",
+        "id": "s1"
+      },
+      {
+        "location": "upper",
+        "activity": "inspect",
+        "title": "L’épaule contre la paroi",
+        "objective": "Comparer deux hauteurs de frottement dans le passage étroit.",
+        "revelation": "Un autre corps supportait une partie du poids.",
+        "id": "s2"
+      },
+      {
+        "location": "upper",
+        "activity": "choose",
+        "title": "Qui a porté quoi",
+        "objective": "Choisir entre identifier le soutien et mesurer l’effort du blessé.",
+        "revelation": "Les deux récits peuvent être vrais sans être équivalents.",
+        "choices": [
+          {
+            "label": "Lire la seconde trace",
+            "consequence": "Tu refuses d’effacer celui qui a aidé.",
+            "nextActivity": "observe",
+            "nextObjective": "Suivre les appuis du second marcheur au-delà du dernier frottement.",
+            "id": "a",
+            "flag": "ash-marches-q05:a"
+          },
+          {
+            "label": "Récupérer le lest",
+            "consequence": "Tu vérifies ce que le blessé portait encore.",
+            "nextActivity": "recover",
+            "nextObjective": "Retrouver le lest détaché près du reposoir inférieur.",
+            "id": "b",
+            "flag": "ash-marches-q05:b"
+          }
+        ],
+        "id": "s3"
+      },
+      {
+        "location": "deep",
+        "activity": "observe",
+        "title": "Un poids partagé",
+        "objective": "Établir la part d’effort conservée par chacun.",
+        "revelation": "Le blessé soutenait lui-même la charge de son compagnon.",
+        "id": "s4"
+      },
+      {
+        "location": "upper",
+        "activity": "recover",
+        "title": "La sangle double",
+        "objective": "Relever le raccord qui explique le soutien réciproque.",
+        "revelation": "La sangle possède deux tensions opposées, incompatibles avec un simple transport.",
+        "id": "s5"
+      },
+      {
+        "location": "hall",
+        "activity": "return",
+        "title": "Le retour partagé",
+        "objective": "Rendre à Na’ra la description des deux efforts.",
+        "revelation": "Elle distingue une traversée accompagnée d’un chasseur devenu incapable.",
+        "id": "s6"
+      }
+    ],
+    "delayedConsequence": "Le poids du retour poursuivra l’histoire de la charge commune dans les profondeurs.",
+    "failureRecovery": "Après mort ou secours, reprendre à la dernière consignation lors d’un retour sûr ; refaire les actes non consignés de cette sortie.",
+    "reward": {
+      "marks": 40,
+      "recognition": "Méthode reconnue par Na’ra."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Usage original des Maisons des Braises : admettre un appui n’efface pas l’effort fourni pendant le retour.",
+      "sourceIds": [
+        "lore-project",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Na’ra joint deux sangles puis les écarte doucement.",
+      "line": "Un pas manque. Une charge demeure.",
+      "environmentalCue": "Les frottements changent de hauteur au même endroit."
+    }
+  },
+  {
+    "id": "ash-marches-q06",
+    "regionId": "ash-marches",
+    "number": 6,
+    "title": "Le cri sous le casque",
+    "tier": "surface",
+    "arc": null,
+    "prerequisites": [],
+    "discovery": {
+      "kind": "signal",
+      "text": "Un appel court répète exactement la même coupure après chaque rafale."
+    },
+    "premise": "Tek’na a répondu à une voix qu’elle croyait reconnaître. Elle demande de vérifier le signal avant qu’un autre chasseur ne suive sa propre erreur.",
+    "giver": {
+      "name": "Tek’na",
+      "role": "Veilleuse",
+      "motive": "Reprendre l’initiative sur une piste qu’elle a elle-même rendue crédible.",
+      "limitedKnowledge": "Elle reconnaît le timbre ; elle ignore quand l’enregistrement a été produit."
+    },
+    "estimatedMinutes": [
+      20,
+      35
+    ],
+    "stages": [
+      {
+        "location": "surface",
+        "activity": "observe",
+        "title": "Trois reprises",
+        "objective": "Écouter le signal depuis trois abris successifs.",
+        "revelation": "Le souffle reste identique alors que le vent change.",
+        "id": "s1"
+      },
+      {
+        "location": "upper",
+        "activity": "inspect",
+        "title": "La coupure répétée",
+        "objective": "Comparer le silence du signal aux chocs du conduit.",
+        "revelation": "Une copie tourne dans un relais endommagé.",
+        "id": "s2"
+      },
+      {
+        "location": "upper",
+        "activity": "choose",
+        "title": "Le risque du silence",
+        "objective": "Choisir comment vérifier que la copie ne masque pas un appel réel.",
+        "revelation": "Couper trop vite empêcherait de comprendre les bruits superposés.",
+        "choices": [
+          {
+            "label": "Isoler les intervalles",
+            "consequence": "Tu conserves le signal comme témoin incomplet.",
+            "nextActivity": "observe",
+            "nextObjective": "Écouter les intervalles où le relais se tait sous la galerie.",
+            "id": "a",
+            "flag": "ash-marches-q06:a"
+          },
+          {
+            "label": "Relever le relais",
+            "consequence": "Tu privilégies l’étude de la source matérielle.",
+            "nextActivity": "recover",
+            "nextObjective": "Retirer le fragment de relais accessible hors du conduit actif.",
+            "id": "b",
+            "flag": "ash-marches-q06:b"
+          }
+        ],
+        "id": "s3"
+      },
+      {
+        "location": "deep",
+        "activity": "observe",
+        "title": "Le bruit nouveau",
+        "objective": "Distinguer le frottement irrégulier de la voix enregistrée.",
+        "revelation": "Le frottement vient d’une sangle libre, sans réponse de vivant.",
+        "id": "s4"
+      },
+      {
+        "location": "hall",
+        "activity": "return",
+        "title": "Une voix sans présent",
+        "objective": "Expliquer à Tek’na ce qui permet d’écarter cet appel précis.",
+        "revelation": "Elle reconnaît sa méprise sans conclure que tout futur signal serait faux.",
+        "id": "s5"
+      }
+    ],
+    "delayedConsequence": "Le choix enregistré rappelle si tu as préservé l’écoute ou privilégié l’objet.",
+    "failureRecovery": "Après mort ou secours, reprendre à la dernière consignation lors d’un retour sûr ; refaire les actes non consignés de cette sortie.",
+    "reward": {
+      "marks": 30,
+      "recognition": "Méthode reconnue par Tek’na."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Usage original des Maisons des Braises : une voix reconnue ne suffit pas à dater la présence de son auteur.",
+      "sourceIds": [
+        "lore-project",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Tek’na retient son propre appel et tourne la visière.",
+      "line": "La même respiration. Encore.",
+      "environmentalCue": "Le silence tombe toujours avant le même cliquetis."
+    }
+  },
+  {
+    "id": "ash-marches-q07",
+    "regionId": "ash-marches",
+    "number": 7,
+    "title": "Le brouteur qui ne chargeait plus",
+    "tier": "surface",
+    "arc": null,
+    "prerequisites": [],
+    "discovery": {
+      "kind": "encounter",
+      "text": "Le brouteur cuirassé s’arrête devant une odeur que les convoyeurs ne remarquent pas."
+    },
+    "premise": "Rha’tek veut comprendre une rupture de comportement avant de proposer une nouvelle approche aux chasseurs. Une bête immobile n’est pas nécessairement faible.",
+    "giver": {
+      "name": "Rha’tek",
+      "role": "Pisteur du clan",
+      "motive": "Mettre son enseignement à l’épreuve d’un animal qui déjoue ses prévisions.",
+      "limitedKnowledge": "Il connaît les anciennes charges, pas la provenance de l’odeur récente."
+    },
+    "estimatedMinutes": [
+      30,
+      50
+    ],
+    "stages": [
+      {
+        "location": "surface",
+        "activity": "observe",
+        "title": "L’arrêt",
+        "objective": "Observer l’orientation du brouteur sans le pousser à charger.",
+        "revelation": "Il tourne la tête vers la poussière du convoi.",
+        "id": "s1"
+      },
+      {
+        "location": "upper",
+        "activity": "recover",
+        "title": "La toile odorante",
+        "objective": "Récupérer un morceau de toile emporté sous la corniche.",
+        "revelation": "La toile contient un dépôt provenant des profondeurs.",
+        "id": "s2"
+      },
+      {
+        "location": "deep",
+        "activity": "inspect",
+        "title": "Le dépôt sous la croûte",
+        "objective": "Comparer le dépôt à une poche minérale fraîchement ouverte.",
+        "revelation": "La même odeur se dégage sans présence animale.",
+        "id": "s3"
+      },
+      {
+        "location": "deep",
+        "activity": "choose",
+        "title": "Vérifier sans confondre",
+        "objective": "Choisir une observation ou une confrontation dans la galerie de chasse.",
+        "revelation": "Rha’tek ne promet aucune recette universelle pour dompter la faune.",
+        "choices": [
+          {
+            "label": "Suivre la réaction",
+            "consequence": "Tu privilégies la lecture d’un comportement situé.",
+            "nextActivity": "observe",
+            "nextObjective": "Observer la réaction de la faune à proximité du dépôt naturel.",
+            "id": "a",
+            "flag": "ash-marches-q07:a"
+          },
+          {
+            "label": "Éprouver la distance",
+            "consequence": "Tu acceptes le risque d’une approche combattue.",
+            "nextActivity": "hunt",
+            "nextObjective": "Affronter la menace de galerie sans lui attribuer le comportement du brouteur.",
+            "id": "b",
+            "flag": "ash-marches-q07:b"
+          }
+        ],
+        "id": "s4"
+      },
+      {
+        "location": "upper",
+        "activity": "inspect",
+        "title": "Deux espèces, deux réponses",
+        "objective": "Rapprocher le résultat de la toile et de l’arrêt observé.",
+        "revelation": "Un effet local suffit ; aucune faiblesse universelle n’est établie.",
+        "id": "s5"
+      },
+      {
+        "location": "hall",
+        "activity": "return",
+        "title": "Une leçon rectifiée",
+        "objective": "Rapporter à Rha’tek une observation limitée à ce contexte.",
+        "revelation": "Il reconnaît la patience autant que l’épreuve, selon la méthode choisie.",
+        "id": "s6"
+      }
+    ],
+    "delayedConsequence": "La reconnaissance garde ta méthode.",
+    "failureRecovery": "Après mort ou secours, reprendre à la dernière consignation lors d’un retour sûr ; refaire les actes non consignés de cette sortie.",
+    "reward": {
+      "marks": 45,
+      "recognition": "Méthode reconnue par Rha’tek."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Usage original des Maisons des Braises : un instructeur peut corriger sa lecture devant un chasseur plus jeune.",
+      "sourceIds": [
+        "lore-project",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Rha’tek abaisse sa main avant le départ attendu.",
+      "line": "Il s’est arrêté avant de nous voir.",
+      "environmentalCue": "La poussière odorante reste tassée dans les plis de la toile."
+    }
+  },
+  {
+    "id": "ash-marches-q08",
+    "regionId": "ash-marches",
+    "number": 8,
+    "title": "Les deux propriétaires de la balise",
+    "tier": "surface",
+    "arc": null,
+    "prerequisites": [],
+    "discovery": {
+      "kind": "witness",
+      "text": "Ka’resh découvre une marque de chasse gravée sur le capot d’une balise commune."
+    },
+    "premise": "Une pièce de balise provient d’un équipement gagné par Khe’ron. Ka’resh refuse que sa provenance transforme tout le poste en propriété personnelle.",
+    "giver": {
+      "name": "Ka’resh",
+      "role": "Artisane des balises",
+      "motive": "Distinguer ce qu’elle a assemblé de ce qu’un chasseur a volontairement cédé.",
+      "limitedKnowledge": "Elle connaît l’assemblage, mais n’a pas assisté au don du capot."
+    },
+    "estimatedMinutes": [
+      20,
+      35
+    ],
+    "stages": [
+      {
+        "location": "surface",
+        "activity": "inspect",
+        "title": "La marque conservée",
+        "objective": "Examiner comment l’ancien capot a été fixé au poste.",
+        "revelation": "Les fixations récentes laissent la marque entièrement visible.",
+        "id": "s1"
+      },
+      {
+        "location": "surface",
+        "activity": "choose",
+        "title": "L’objet et son usage",
+        "objective": "Choisir la vérification qui peut préciser la portée du don.",
+        "revelation": "Une provenance visible n’équivaut pas à une reprise de propriété.",
+        "choices": [
+          {
+            "label": "Relire le montage",
+            "consequence": "Tu privilégies la destination technique de la pièce.",
+            "nextActivity": "inspect",
+            "nextObjective": "Comparer les nouvelles fixations aux restes de l’ancien équipement.",
+            "id": "a",
+            "flag": "ash-marches-q08:a"
+          },
+          {
+            "label": "Reprendre le témoin",
+            "consequence": "Tu recherches les traces matérielles du geste de cession.",
+            "nextActivity": "recover",
+            "nextObjective": "Récupérer l’attache déposée au poste lors du changement de capot.",
+            "id": "b",
+            "flag": "ash-marches-q08:b"
+          }
+        ],
+        "id": "s2"
+      },
+      {
+        "location": "upper",
+        "activity": "inspect",
+        "title": "La pièce détachée",
+        "objective": "Vérifier si l’attache permettait encore un usage personnel.",
+        "revelation": "Son arrachement volontaire rend l’ancien montage inutilisable.",
+        "id": "s3"
+      },
+      {
+        "location": "surface",
+        "activity": "observe",
+        "title": "Le poste demeure",
+        "objective": "Observer l’usage partagé du signal depuis le passage.",
+        "revelation": "La marque raconte d’où vient la pièce, pas qui reçoit chaque passage.",
+        "id": "s4"
+      },
+      {
+        "location": "hall",
+        "activity": "return",
+        "title": "La limite de la marque",
+        "objective": "Présenter à Ka’resh la différence entre provenance et usage.",
+        "revelation": "Le journal reconnaît le don sans transférer le poste au joueur ou au chasseur.",
+        "id": "s5"
+      }
+    ],
+    "delayedConsequence": "Le récit conserve ton angle de vérification ; les accès du village restent identiques.",
+    "failureRecovery": "Après mort ou secours, reprendre à la dernière consignation lors d’un retour sûr ; refaire les actes non consignés de cette sortie.",
+    "reward": {
+      "marks": 30,
+      "recognition": "Méthode reconnue par Ka’resh."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Usage original des Maisons des Braises : la provenance d’un composant peut rester visible après son don.",
+      "sourceIds": [
+        "lore-project",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Ka’resh couvre la marque puis montre les fixations.",
+      "line": "Sa prise. Mon montage. Notre passage.",
+      "environmentalCue": "Le métal récent ne recouvre pas l’ancienne gravure."
+    }
+  },
+  {
+    "id": "ash-marches-q09",
+    "regionId": "ash-marches",
+    "number": 9,
+    "title": "La respiration sous la dalle",
+    "tier": "depths",
+    "arc": {
+      "id": "ash-marches-arc-b",
+      "title": "Ce qui respire sous la cendre",
+      "chapter": 1,
+      "total": 3
+    },
+    "prerequisites": [],
+    "discovery": {
+      "kind": "signal",
+      "text": "Rha’ko entend un souffle grave sous une dalle après le passage des convois."
+    },
+    "premise": "Le veilleur pense qu’une créature occupe le dessous du passage. Il veut savoir à quoi il s’expose avant d’y engager une chasse.",
+    "giver": {
+      "name": "Rha’ko",
+      "role": "Veilleur",
+      "motive": "Choisir lui-même son affrontement au lieu de combattre un bruit.",
+      "limitedKnowledge": "Il a entendu le souffle, mais n’a jamais vu de corps sous la dalle."
+    },
+    "estimatedMinutes": [
+      30,
+      50
+    ],
+    "stages": [
+      {
+        "location": "upper",
+        "activity": "observe",
+        "title": "Le souffle attendu",
+        "objective": "Observer le rythme sonore depuis la lèvre supérieure.",
+        "revelation": "Le bruit arrive après chaque variation de pression.",
+        "id": "s1"
+      },
+      {
+        "location": "deep",
+        "activity": "inspect",
+        "title": "La gorge de pierre",
+        "objective": "Examiner le conduit qui relie les deux niveaux.",
+        "revelation": "Une paroi mobile peut imiter une respiration.",
+        "id": "s2"
+      },
+      {
+        "location": "deep",
+        "activity": "choose",
+        "title": "L’espace derrière le bruit",
+        "objective": "Choisir comment chercher ce qui partage le conduit.",
+        "revelation": "Une griffe fraîche prouve un passage, pas l’origine du souffle.",
+        "choices": [
+          {
+            "label": "Vérifier la mécanique",
+            "consequence": "Tu refuses de transformer le son seul en proie.",
+            "nextActivity": "inspect",
+            "nextObjective": "Comparer les bords du conduit au frottement de la dalle.",
+            "id": "a",
+            "flag": "ash-marches-q09:a"
+          },
+          {
+            "label": "Tenir le renfoncement",
+            "consequence": "Tu assumes une chasse limitée au danger rencontré.",
+            "nextActivity": "hunt",
+            "nextObjective": "Affronter la menace du renfoncement sans l’identifier au souffle.",
+            "id": "b",
+            "flag": "ash-marches-q09:b"
+          }
+        ],
+        "id": "s3"
+      },
+      {
+        "location": "upper",
+        "activity": "recover",
+        "title": "La pointe prise",
+        "objective": "Récupérer une pointe coincée dans l’ouverture supérieure.",
+        "revelation": "Une ancienne expédition a tenté de maintenir la dalle ouverte.",
+        "id": "s4"
+      },
+      {
+        "location": "deep",
+        "activity": "observe",
+        "title": "Deux rythmes",
+        "objective": "Séparer les mouvements de la pierre du passage animal.",
+        "revelation": "Le conduit et la bête ont laissé deux histoires superposées.",
+        "id": "s5"
+      },
+      {
+        "location": "hall",
+        "activity": "return",
+        "title": "Ne pas chasser la pierre",
+        "objective": "Rendre à Rha’ko la distinction entre passage et respiration.",
+        "revelation": "La pointe ancienne ouvre une question sur les chasseurs précédents.",
+        "id": "s6"
+      }
+    ],
+    "delayedConsequence": "La galerie mise en tension reprendra la pointe laissée par l’expédition.",
+    "failureRecovery": "Après mort ou secours, reprendre à la dernière consignation lors d’un retour sûr ; refaire les actes non consignés de cette sortie.",
+    "reward": {
+      "marks": 45,
+      "recognition": "Méthode reconnue par Rha’ko."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Usage original des Maisons des Braises : une trace de faune n’explique pas tous les bruits du terrain.",
+      "sourceIds": [
+        "lore-project",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Rha’ko suspend son poing devant la dalle qui bouge.",
+      "line": "Attends le second bruit.",
+      "environmentalCue": "Le souffle cesse une fraction avant le frottement."
+    }
+  },
+  {
+    "id": "ash-marches-q10",
+    "regionId": "ash-marches",
+    "number": 10,
+    "title": "La galerie mise en tension",
+    "tier": "depths",
+    "arc": {
+      "id": "ash-marches-arc-b",
+      "title": "Ce qui respire sous la cendre",
+      "chapter": 2,
+      "total": 3
+    },
+    "prerequisites": [
+      "ash-marches-q09"
+    ],
+    "discovery": {
+      "kind": "remains",
+      "text": "La pointe rapportée du conduit possède le profil d’un ancien outil de Ka’resh."
+    },
+    "premise": "Ka’resh avait prêté cet outil à une chasseuse qui n’a jamais expliqué son retour. Les dépôts racontent un dispositif improvisé plutôt qu’une arme oubliée.",
+    "giver": {
+      "name": "Ka’resh",
+      "role": "Artisane des balises",
+      "motive": "Comprendre l’usage risqué d’un outil qu’elle avait destiné au réglage.",
+      "limitedKnowledge": "Elle reconnaît le modèle, pas la main qui l’a déformé."
+    },
+    "estimatedMinutes": [
+      35,
+      55
+    ],
+    "stages": [
+      {
+        "location": "upper",
+        "activity": "inspect",
+        "title": "L’outil tordu",
+        "objective": "Comparer les torsions de la pointe au bord de la dalle.",
+        "revelation": "L’outil retenait un poids et ne servait pas à frapper.",
+        "id": "s1"
+      },
+      {
+        "location": "deep",
+        "activity": "recover",
+        "title": "La seconde cale",
+        "objective": "Relever la cale fendue au fond de la gorge.",
+        "revelation": "Deux appuis auraient permis de passer une charge.",
+        "id": "s2"
+      },
+      {
+        "location": "upper",
+        "activity": "observe",
+        "title": "Le délai du souffle",
+        "objective": "Mesurer l’intervalle entre les deux mouvements visibles.",
+        "revelation": "Une personne pouvait franchir ; deux côte à côte auraient été coincées.",
+        "id": "s3"
+      },
+      {
+        "location": "upper",
+        "activity": "choose",
+        "title": "Rejouer sans construire",
+        "objective": "Choisir comment éprouver cette hypothèse de passage.",
+        "revelation": "La dalle reste en place : l’examen ne crée pas de nouveau pont.",
+        "choices": [
+          {
+            "label": "Lire les pressions",
+            "consequence": "Tu documentes le risque matériel de l’improvisation.",
+            "nextActivity": "inspect",
+            "nextObjective": "Examiner les surfaces portant le poids de chaque cale.",
+            "id": "a",
+            "flag": "ash-marches-q10:a"
+          },
+          {
+            "label": "Chercher la charge",
+            "consequence": "Tu privilégies ce qui a motivé le risque.",
+            "nextActivity": "recover",
+            "nextObjective": "Retrouver la ferrure de charge tombée dans le renfoncement inférieur.",
+            "id": "b",
+            "flag": "ash-marches-q10:b"
+          }
+        ],
+        "id": "s4"
+      },
+      {
+        "location": "deep",
+        "activity": "inspect",
+        "title": "Une charge vivante",
+        "objective": "Comparer la ferrure aux traces de déplacement irrégulier.",
+        "revelation": "Un équipement de soutien a passé la gorge ; son occupant reste inconnu.",
+        "id": "s5"
+      },
+      {
+        "location": "hall",
+        "activity": "return",
+        "title": "L’usage imprévu",
+        "objective": "Rapporter à Ka’resh ce que son outil a réellement permis.",
+        "revelation": "Elle reconnaît l’ingéniosité sans présenter l’installation comme sûre.",
+        "id": "s6"
+      }
+    ],
+    "delayedConsequence": "Le dernier chapitre cherchera qui a choisi de traverser avec le soutien.",
+    "failureRecovery": "Après mort ou secours, reprendre à la dernière consignation lors d’un retour sûr ; refaire les actes non consignés de cette sortie.",
+    "reward": {
+      "marks": 50,
+      "recognition": "Méthode reconnue par Ka’resh."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Usage original des Maisons des Braises : la valeur d’un outil vient aussi du geste, sans rendre tout risque exemplaire.",
+      "sourceIds": [
+        "lore-project",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Ka’resh redresse l’outil entre ses mains sans le redresser vraiment.",
+      "line": "Cette courbure a tenu quelque chose.",
+      "environmentalCue": "Deux empreintes de pression encadrent une rayure étroite."
+    }
+  },
+  {
+    "id": "ash-marches-q11",
+    "regionId": "ash-marches",
+    "number": 11,
+    "title": "Le chasseur qui attendait dessous",
+    "tier": "depths",
+    "arc": {
+      "id": "ash-marches-arc-b",
+      "title": "Ce qui respire sous la cendre",
+      "chapter": 3,
+      "total": 3
+    },
+    "prerequisites": [
+      "ash-marches-q10"
+    ],
+    "discovery": {
+      "kind": "witness",
+      "text": "Sha’vek reconnaît la ferrure de soutien retrouvée sous la dalle."
+    },
+    "premise": "Sha’vek admet avoir traversé blessée, mais refuse que l’autre chasseur soit décrit comme son porteur. Il attendait une proie dont elle seule suivait les signes.",
+    "giver": {
+      "name": "Sha’vek",
+      "role": "Chasseuse",
+      "motive": "Faire reconnaître son rôle actif dans une chasse menée pendant son repli.",
+      "limitedKnowledge": "Elle voyait le passage supérieur, pas l’affrontement dans le renfoncement."
+    },
+    "estimatedMinutes": [
+      35,
+      55
+    ],
+    "stages": [
+      {
+        "location": "upper",
+        "activity": "observe",
+        "title": "Le regard retenu",
+        "objective": "Observer ce que la position de Sha’vek permettait effectivement de voir.",
+        "revelation": "Elle pouvait signaler un mouvement, sans connaître l’issue du combat.",
+        "id": "s1"
+      },
+      {
+        "location": "upper",
+        "activity": "choose",
+        "title": "Le rôle du signal",
+        "objective": "Choisir comment vérifier l’efficacité de ce regard déporté.",
+        "revelation": "Le mérite du combat et celui du repérage doivent rester distincts.",
+        "choices": [
+          {
+            "label": "Éprouver l’affrontement",
+            "consequence": "Tu examines le danger assumé par celui qui attendait.",
+            "nextActivity": "hunt",
+            "nextObjective": "Affronter la menace de la gorge en gardant le passage supérieur visible.",
+            "id": "a",
+            "flag": "ash-marches-q11:a"
+          },
+          {
+            "label": "Reconstituer la vue",
+            "consequence": "Tu examines la contribution de Sha’vek sans nouvelle prise.",
+            "nextActivity": "observe",
+            "nextObjective": "Observer depuis le renfoncement les angles ouverts au guetteur supérieur.",
+            "id": "b",
+            "flag": "ash-marches-q11:b"
+          }
+        ],
+        "id": "s2"
+      },
+      {
+        "location": "deep",
+        "activity": "observe",
+        "title": "L’angle partagé",
+        "objective": "Établir quelles approches pouvaient être signalées avant le contact.",
+        "revelation": "Un côté aveugle obligeait chacun à faire confiance à l’autre.",
+        "id": "s3"
+      },
+      {
+        "location": "upper",
+        "activity": "recover",
+        "title": "La ferrure rendue",
+        "objective": "Reprendre la ferrure après comparaison avec le point de veille.",
+        "revelation": "Son usure montre un arrêt volontaire, pas une fuite continue.",
+        "id": "s4"
+      },
+      {
+        "location": "deep",
+        "activity": "inspect",
+        "title": "La limite du récit",
+        "objective": "Comparer les marques finales sans attribuer un coup hors champ.",
+        "revelation": "Le dispositif commun est prouvé ; l’auteur de la dernière frappe ne l’est pas.",
+        "id": "s5"
+      },
+      {
+        "location": "hall",
+        "activity": "return",
+        "title": "Deux postes dans la chasse",
+        "objective": "Rapporter à Sha’vek le partage établi et la dernière incertitude.",
+        "revelation": "Le journal reconnaît une coopération précise, sans distribuer un trophée imaginé.",
+        "id": "s6"
+      }
+    ],
+    "delayedConsequence": "L’arc conserve une reconnaissance commune et l’attribution incomplète du dernier coup.",
+    "failureRecovery": "Après mort ou secours, reprendre à la dernière consignation lors d’un retour sûr ; refaire les actes non consignés de cette sortie.",
+    "reward": {
+      "marks": 65,
+      "recognition": "Méthode reconnue par Sha’vek."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Usage original des Maisons des Braises : un blessé peut garder un rôle choisi sans recevoir une victoire qu’il n’a pas vue.",
+      "sourceIds": [
+        "lore-project",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Sha’vek pointe sa visière vers l’ouverture, puis vers le sol.",
+      "line": "Je le voyais venir. Pas tomber.",
+      "environmentalCue": "L’usure s’arrête dans la niche du guetteur."
+    }
+  },
+  {
+    "id": "ash-marches-q12",
+    "regionId": "ash-marches",
+    "number": 12,
+    "title": "La quatrième entaille",
+    "tier": "depths",
+    "arc": {
+      "id": "ash-marches-arc-c",
+      "title": "La quatrième entaille",
+      "chapter": 2,
+      "total": 3
+    },
+    "prerequisites": [
+      "ash-marches-q04"
+    ],
+    "discovery": {
+      "kind": "remains",
+      "text": "La dent claire conduit à une mâchoire ancienne portant quatre marques inégales."
+    },
+    "premise": "Osh’ka reconnaît trois gestes de préparation, mais la quatrième entaille traverse une fracture postérieure. Un ancien récit de victoire a peut-être absorbé un retour.",
+    "giver": {
+      "name": "Osh’ka",
+      "role": "Gardienne des récits",
+      "motive": "Éviter qu’un geste tardif soit confondu avec la chasse originale.",
+      "limitedKnowledge": "Elle a vu une copie du récit, jamais la mâchoire complète."
+    },
+    "estimatedMinutes": [
+      30,
+      50
+    ],
+    "stages": [
+      {
+        "location": "upper",
+        "activity": "recover",
+        "title": "La mâchoire enfouie",
+        "objective": "Relever les fragments accessibles sans réunir artificiellement les cassures.",
+        "revelation": "Deux morceaux ont subi des températures différentes.",
+        "id": "s1"
+      },
+      {
+        "location": "deep",
+        "activity": "inspect",
+        "title": "L’entaille tardive",
+        "objective": "Comparer les bords de la quatrième marque à la fracture.",
+        "revelation": "La marque fut ajoutée après la séparation des fragments.",
+        "id": "s2"
+      },
+      {
+        "location": "upper",
+        "activity": "observe",
+        "title": "Le passage des dépôts",
+        "objective": "Observer comment la cendre a transporté le fragment clair.",
+        "revelation": "La pièce peut avoir quitté une cache de retour située plus loin.",
+        "id": "s3"
+      },
+      {
+        "location": "upper",
+        "activity": "choose",
+        "title": "Quel geste rechercher",
+        "objective": "Choisir entre comprendre la marque et retrouver le contenant.",
+        "revelation": "Une marque tardive peut signaler un portage sans falsifier la chasse.",
+        "choices": [
+          {
+            "label": "Lire l’incision",
+            "consequence": "Tu gardes ouverte l’interprétation du geste ajouté.",
+            "nextActivity": "inspect",
+            "nextObjective": "Examiner le départ de l’entaille et la place disponible pour la main.",
+            "id": "a",
+            "flag": "ash-marches-q12:a"
+          },
+          {
+            "label": "Retrouver l’enveloppe",
+            "consequence": "Tu cherches la destination donnée au fragment.",
+            "nextActivity": "recover",
+            "nextObjective": "Relever le lien carbonisé qui entourait les morceaux sous le dépôt.",
+            "id": "b",
+            "flag": "ash-marches-q12:b"
+          }
+        ],
+        "id": "s4"
+      },
+      {
+        "location": "deep",
+        "activity": "inspect",
+        "title": "Le lien du retour",
+        "objective": "Rapprocher incision et ligature sans nommer leur auteur.",
+        "revelation": "La préparation ressemble à un paquet de retour, pas à une nouvelle prise.",
+        "id": "s5"
+      },
+      {
+        "location": "hall",
+        "activity": "return",
+        "title": "Une marque à poursuivre",
+        "objective": "Présenter à Osh’ka la chronologie et son dernier manque.",
+        "revelation": "Un relevé de crête évoque un dépôt comparable dans le territoire Élite.",
+        "id": "s6"
+      }
+    ],
+    "delayedConsequence": "La dernière braise de la crête demandera un retour tardif pour éprouver ce rapprochement.",
+    "failureRecovery": "Après mort ou secours, reprendre à la dernière consignation lors d’un retour sûr ; refaire les actes non consignés de cette sortie.",
+    "reward": {
+      "marks": 55,
+      "recognition": "Méthode reconnue par Osh’ka."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Usage original des Maisons des Braises : une marque ajoutée peut rendre un autre effort visible plutôt que voler la chasse.",
+      "sourceIds": [
+        "lore-project",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Osh’ka suit trois marques puis suspend son doigt.",
+      "line": "Celle-ci traverse la cassure.",
+      "environmentalCue": "La quatrième entaille seule conserve de la cendre claire."
+    }
+  },
+  {
+    "id": "ash-marches-q13",
+    "regionId": "ash-marches",
+    "number": 13,
+    "title": "Celui qui gardait la charge",
+    "tier": "depths",
+    "arc": {
+      "id": "ash-marches-arc-d",
+      "title": "Le poids du retour",
+      "chapter": 2,
+      "total": 3
+    },
+    "prerequisites": [
+      "ash-marches-q05"
+    ],
+    "discovery": {
+      "kind": "trail",
+      "text": "La sangle double mène à un reposoir où une charge fut retenue sous tension."
+    },
+    "premise": "Vel’ra reconnaît son système de soutien, mais la tension révèle que le blessé du retour a porté davantage qu’il ne l’avouait. Son compagnon protégeait autre chose.",
+    "giver": {
+      "name": "Vel’ra",
+      "role": "Convoyeuse",
+      "motive": "Comprendre le partage du risque avant de défendre un récit commun.",
+      "limitedKnowledge": "Elle connaît le nouage ; elle ignore le contenu de la charge."
+    },
+    "estimatedMinutes": [
+      30,
+      50
+    ],
+    "stages": [
+      {
+        "location": "upper",
+        "activity": "inspect",
+        "title": "Le nœud qui tient",
+        "objective": "Lire le sens des fibres tendues sur la sangle double.",
+        "revelation": "Le côté du blessé a subi le plus grand poids.",
+        "id": "s1"
+      },
+      {
+        "location": "deep",
+        "activity": "observe",
+        "title": "La halte interrompue",
+        "objective": "Observer les traces qui repartent avant la fin d’un repos.",
+        "revelation": "Une approche animale a forcé les deux chasseurs à repartir.",
+        "id": "s2"
+      },
+      {
+        "location": "deep",
+        "activity": "choose",
+        "title": "Le risque du reposoir",
+        "objective": "Choisir comment déterminer ce que la charge empêchait de faire.",
+        "revelation": "Les deux chasseurs ont peut-être renoncé à une riposte possible.",
+        "choices": [
+          {
+            "label": "Tenir l’approche",
+            "consequence": "Tu éprouves ce qu’exigeait la défense du reposoir.",
+            "nextActivity": "hunt",
+            "nextObjective": "Affronter la menace locale en restant près du point de soutien.",
+            "id": "a",
+            "flag": "ash-marches-q13:a"
+          },
+          {
+            "label": "Lire la sortie",
+            "consequence": "Tu privilégies la reconstruction du retrait.",
+            "nextActivity": "observe",
+            "nextObjective": "Suivre les appuis de sortie et les arrêts imposés par la charge.",
+            "id": "b",
+            "flag": "ash-marches-q13:b"
+          }
+        ],
+        "id": "s3"
+      },
+      {
+        "location": "deep",
+        "activity": "observe",
+        "title": "Le retrait contrarié",
+        "objective": "Établir pourquoi les chasseurs ont conservé la charge.",
+        "revelation": "Un coffret fermé fut protégé des chocs au prix de plusieurs arrêts.",
+        "id": "s4"
+      },
+      {
+        "location": "upper",
+        "activity": "recover",
+        "title": "La pièce de fermeture",
+        "objective": "Récupérer le verrou détaché du coffret.",
+        "revelation": "Il appartient à un ancien dépôt de chasse, sans révéler son contenu.",
+        "id": "s5"
+      },
+      {
+        "location": "hall",
+        "activity": "return",
+        "title": "Le poids volontaire",
+        "objective": "Rapporter à Vel’ra les efforts consentis et l’origine probable du verrou.",
+        "revelation": "Elle reconnaît un choix de retour ; la promesse derrière ce choix reste ouverte.",
+        "id": "s6"
+      }
+    ],
+    "delayedConsequence": "La charge promise vérifiera le dépôt Élite lié au verrou, sans transformer le coffret en récompense.",
+    "failureRecovery": "Après mort ou secours, reprendre à la dernière consignation lors d’un retour sûr ; refaire les actes non consignés de cette sortie.",
+    "reward": {
+      "marks": 55,
+      "recognition": "Méthode reconnue par Vel’ra."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Usage original des Maisons des Braises : renoncer à un affrontement peut servir une obligation précise de retour.",
+      "sourceIds": [
+        "lore-project",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Vel’ra tend la sangle vers elle et attend sa résistance.",
+      "line": "Il pouvait lâcher. Il a serré.",
+      "environmentalCue": "Les marques du coffret évitent les bords les plus abrasifs."
+    }
+  },
+  {
+    "id": "ash-marches-q14",
+    "regionId": "ash-marches",
+    "number": 14,
+    "title": "Le mauvais jour pour une grande prise",
+    "tier": "depths",
+    "arc": null,
+    "prerequisites": [],
+    "discovery": {
+      "kind": "encounter",
+      "text": "Khe’ron revient des profondeurs avec une blessure trop petite pour son récit de charge."
+    },
+    "premise": "Le chasseur n’a pas inventé le danger, mais un passage étroit a changé la rencontre. Il veut savoir si sa précipitation l’a privé d’un affrontement réel.",
+    "giver": {
+      "name": "Khe’ron",
+      "role": "Chasseur de retour",
+      "motive": "Préparer une approche mieux choisie sans réclamer un succès rétroactif.",
+      "limitedKnowledge": "Il a perdu la proie après le premier contact et ignore sa route."
+    },
+    "estimatedMinutes": [
+      25,
+      45
+    ],
+    "stages": [
+      {
+        "location": "upper",
+        "activity": "inspect",
+        "title": "L’impact bref",
+        "objective": "Comparer les marques d’armure au rétrécissement du passage.",
+        "revelation": "La proie n’avait pas la place de charger de face.",
+        "id": "s1"
+      },
+      {
+        "location": "deep",
+        "activity": "observe",
+        "title": "La retraite de la proie",
+        "objective": "Suivre le mouvement observé depuis un angle plus large.",
+        "revelation": "La bête défendait sa sortie avant de chercher à fuir.",
+        "id": "s2"
+      },
+      {
+        "location": "deep",
+        "activity": "choose",
+        "title": "Reprendre ou attendre",
+        "objective": "Choisir la manière de répondre à cette rencontre mal engagée.",
+        "revelation": "Khe’ron peut admettre l’erreur sans abandonner tout désir de chasse.",
+        "choices": [
+          {
+            "label": "Éprouver une approche",
+            "consequence": "Tu assumes une nouvelle confrontation située.",
+            "nextActivity": "hunt",
+            "nextObjective": "Affronter la menace dans l’espace ouvert des profondeurs.",
+            "id": "a",
+            "flag": "ash-marches-q14:a"
+          },
+          {
+            "label": "Conserver la distance",
+            "consequence": "Tu privilégies la préparation d’une prochaine chasse.",
+            "nextActivity": "observe",
+            "nextObjective": "Observer les distances de réaction depuis le bord du renfoncement.",
+            "id": "b",
+            "flag": "ash-marches-q14:b"
+          }
+        ],
+        "id": "s3"
+      },
+      {
+        "location": "upper",
+        "activity": "inspect",
+        "title": "Le premier choix",
+        "objective": "Revoir l’entrée à partir du résultat obtenu plus bas.",
+        "revelation": "L’erreur était d’avoir choisi l’instant, pas d’avoir manqué de force.",
+        "id": "s4"
+      },
+      {
+        "location": "hall",
+        "activity": "return",
+        "title": "La prise non revendiquée",
+        "objective": "Rapporter une leçon d’approche, sans convertir la blessure initiale en victoire.",
+        "revelation": "Le journal distingue clairement la rencontre ancienne de ton épreuve.",
+        "id": "s5"
+      }
+    ],
+    "delayedConsequence": "La reconnaissance mentionne l’initiative ou la retenue choisie, sans modifier la faune entière.",
+    "failureRecovery": "Après mort ou secours, reprendre à la dernière consignation lors d’un retour sûr ; refaire les actes non consignés de cette sortie.",
+    "reward": {
+      "marks": 45,
+      "recognition": "Méthode reconnue par Khe’ron."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Usage original des Maisons des Braises : le désir d’une prise n’oblige pas à glorifier une mauvaise approche.",
+      "sourceIds": [
+        "lore-project",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Khe’ron touche la rayure puis retire sa main brusquement.",
+      "line": "Je l’ai suivie trop près.",
+      "environmentalCue": "La poussière ne porte aucune empreinte de charge frontale."
+    }
+  },
+  {
+    "id": "ash-marches-q15",
+    "regionId": "ash-marches",
+    "number": 15,
+    "title": "La lame laissée en travers",
+    "tier": "depths",
+    "arc": null,
+    "prerequisites": [],
+    "discovery": {
+      "kind": "remains",
+      "text": "Une lame émoussée barre une niche, mais aucun corps n’en défend l’entrée."
+    },
+    "premise": "Tek’na craint qu’une ancienne rivalité ait laissé un piège dans le passage. La lame pourrait au contraire conserver l’intention d’un chasseur de retour.",
+    "giver": {
+      "name": "Tek’na",
+      "role": "Veilleuse",
+      "motive": "Identifier le geste avant d’endosser le défi qu’elle croit recevoir.",
+      "limitedKnowledge": "Elle connaît l’orientation de la lame, pas son propriétaire."
+    },
+    "estimatedMinutes": [
+      25,
+      45
+    ],
+    "stages": [
+      {
+        "location": "upper",
+        "activity": "observe",
+        "title": "L’entrée visible",
+        "objective": "Observer la lame depuis le trajet normal des voyageurs.",
+        "revelation": "Elle se voit trop tôt pour surprendre quelqu’un.",
+        "id": "s1"
+      },
+      {
+        "location": "deep",
+        "activity": "inspect",
+        "title": "Le fil usé",
+        "objective": "Examiner le côté frotté de la lame et les dépôts voisins.",
+        "revelation": "Un lien a glissé longtemps sur le dos non tranchant.",
+        "id": "s2"
+      },
+      {
+        "location": "upper",
+        "activity": "recover",
+        "title": "Le lien manquant",
+        "objective": "Retrouver la fibre retenue dans une fissure du passage.",
+        "revelation": "La lame supportait un objet suspendu au-dessus de la niche.",
+        "id": "s3"
+      },
+      {
+        "location": "upper",
+        "activity": "choose",
+        "title": "Le geste qui demeure",
+        "objective": "Choisir la dernière lecture de cet objet absent.",
+        "revelation": "Défi, dépôt et avertissement ne se distinguent pas par la seule arme.",
+        "choices": [
+          {
+            "label": "Examiner la portée",
+            "consequence": "Tu cherches ce que le montage permettait de protéger.",
+            "nextActivity": "inspect",
+            "nextObjective": "Lire les traces de poids au-dessus de la niche.",
+            "id": "a",
+            "flag": "ash-marches-q15:a"
+          },
+          {
+            "label": "Chercher le regard",
+            "consequence": "Tu privilégies ce que les arrivants pouvaient comprendre.",
+            "nextActivity": "observe",
+            "nextObjective": "Observer la silhouette du montage depuis la sortie profonde.",
+            "id": "b",
+            "flag": "ash-marches-q15:b"
+          }
+        ],
+        "id": "s4"
+      },
+      {
+        "location": "deep",
+        "activity": "inspect",
+        "title": "Un dépôt offert au regard",
+        "objective": "Comparer le point de suspension aux marques accessibles.",
+        "revelation": "L’objet avait été présenté, pas dissimulé ; son destin reste inconnu.",
+        "id": "s5"
+      },
+      {
+        "location": "hall",
+        "activity": "return",
+        "title": "Ne pas répondre au vide",
+        "objective": "Rapporter à Tek’na une intention d’exposition sans inventer de duel.",
+        "revelation": "La lame demeure une trace historique, pas une arme gagnée.",
+        "id": "s6"
+      }
+    ],
+    "delayedConsequence": "Le journal préserve l’interprétation choisie et la limite sur l’objet disparu.",
+    "failureRecovery": "Après mort ou secours, reprendre à la dernière consignation lors d’un retour sûr ; refaire les actes non consignés de cette sortie.",
+    "reward": {
+      "marks": 40,
+      "recognition": "Méthode reconnue par Tek’na."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Usage original des Maisons des Braises : une arme déposée demande une lecture située avant de devenir un défi.",
+      "sourceIds": [
+        "lore-project",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Tek’na garde ses lames repliées devant la niche.",
+      "line": "Il voulait qu’on la voie. Pourquoi ?",
+      "environmentalCue": "Le dos émoussé brille sous une fibre sombre."
+    }
+  },
+  {
+    "id": "ash-marches-q16",
+    "regionId": "ash-marches",
+    "number": 16,
+    "title": "Le novice et la fausse crête",
+    "tier": "depths",
+    "arc": null,
+    "prerequisites": [],
+    "discovery": {
+      "kind": "witness",
+      "text": "Vesh’ra raconte avoir défié une silhouette immense qui s’est effondrée sans combat."
+    },
+    "premise": "Accompagnée lors de son exercice, Vesh’ra a pris une mue pour une bête. Elle veut reprendre elle-même la piste, sans qu’un adulte lui offre la réponse.",
+    "giver": {
+      "name": "Vesh’ra",
+      "role": "Apprentie accompagnée",
+      "motive": "Transformer sa méprise en compétence plutôt qu’effacer son embarras.",
+      "limitedKnowledge": "Elle a vu la silhouette de face et n’a pas observé son déplacement."
+    },
+    "estimatedMinutes": [
+      20,
+      40
+    ],
+    "stages": [
+      {
+        "location": "upper",
+        "activity": "inspect",
+        "title": "La crête vide",
+        "objective": "Examiner avec la pisteuse le bord soulevé de la mue.",
+        "revelation": "Aucune articulation ne relie la crête à un corps.",
+        "id": "s1"
+      },
+      {
+        "location": "upper",
+        "activity": "choose",
+        "title": "Laisser apprendre",
+        "objective": "Choisir ce que ton accompagnement rendra disponible.",
+        "revelation": "La pisteuse conserve le mérite de son observation suivante.",
+        "choices": [
+          {
+            "label": "Montrer le détail",
+            "consequence": "Tu transmets une méthode de comparaison directe.",
+            "nextActivity": "inspect",
+            "nextObjective": "Comparer les attaches vides de la mue à ses marques au sol.",
+            "id": "a",
+            "flag": "ash-marches-q16:a"
+          },
+          {
+            "label": "Garder la distance",
+            "consequence": "Tu transmets une occasion d’observer sans annoncer la réponse.",
+            "nextActivity": "observe",
+            "nextObjective": "Observer le déplacement des débris depuis le retrait supérieur.",
+            "id": "b",
+            "flag": "ash-marches-q16:b"
+          }
+        ],
+        "id": "s2"
+      },
+      {
+        "location": "deep",
+        "activity": "observe",
+        "title": "La petite traction",
+        "objective": "Relever la manière dont la faune déplace les morceaux légers.",
+        "revelation": "La taille de l’objet ne donne pas celle de ce qui l’entraîne.",
+        "id": "s3"
+      },
+      {
+        "location": "upper",
+        "activity": "recover",
+        "title": "La preuve de sa lecture",
+        "objective": "Récupérer seulement la fibre choisie pour expliquer le déplacement.",
+        "revelation": "La fibre sert d’illustration, pas de trophée de victoire.",
+        "id": "s4"
+      },
+      {
+        "location": "hall",
+        "activity": "return",
+        "title": "Son premier bon doute",
+        "objective": "Rapporter le raisonnement de Vesh’ra en distinguant ton aide.",
+        "revelation": "La reconnaissance nomme l’apprentissage, sans lui inventer une mise à mort.",
+        "id": "s5"
+      }
+    ],
+    "delayedConsequence": "Le journal conserve si tu as montré le détail ou laissé le temps de voir.",
+    "failureRecovery": "Après mort ou secours, reprendre à la dernière consignation lors d’un retour sûr ; refaire les actes non consignés de cette sortie.",
+    "reward": {
+      "marks": 30,
+      "recognition": "Méthode reconnue par Vesh’ra."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Usage original des Maisons des Braises : l’accompagnateur prépare l’exercice sans prendre le mérite du repérage.",
+      "sourceIds": [
+        "lore-project",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Vesh’ra redresse le torse, puis replie lentement les mandibules.",
+      "line": "Elle était plus grande avant de tomber.",
+      "environmentalCue": "La mue racle le sol sans déplacer de masse sous elle."
+    }
+  },
+  {
+    "id": "ash-marches-q17",
+    "regionId": "ash-marches",
+    "number": 17,
+    "title": "La dernière braise de la crête",
+    "tier": "elite",
+    "arc": {
+      "id": "ash-marches-arc-c",
+      "title": "La quatrième entaille",
+      "chapter": 3,
+      "total": 3
+    },
+    "prerequisites": [
+      "ash-marches-q12"
+    ],
+    "discovery": {
+      "kind": "signal",
+      "text": "Un ancien relevé associe la quatrième entaille à un dépôt au-delà des passages ordinaires."
+    },
+    "premise": "Le retour en territoire Élite permet de vérifier si l’ancien portage a laissé le même signe plus haut. Osh’ka refuse de transformer une ressemblance en certitude.",
+    "giver": {
+      "name": "Osh’ka",
+      "role": "Gardienne des récits",
+      "motive": "Clore l’attribution de la marque sans récupérer une prise à la place du mort.",
+      "limitedKnowledge": "Son relevé nomme la crête, mais ne décrit pas l’état actuel du dépôt."
+    },
+    "estimatedMinutes": [
+      40,
+      65
+    ],
+    "stages": [
+      {
+        "location": "surface",
+        "activity": "inspect",
+        "title": "Le relevé repris",
+        "objective": "Relire la chronologie de la dent et de sa quatrième entaille.",
+        "revelation": "La marque concerne un retour postérieur à la chasse.",
+        "id": "s1"
+      },
+      {
+        "location": "elite",
+        "activity": "observe",
+        "title": "La crête exposée",
+        "objective": "Observer les abris compatibles avec un porteur chargé.",
+        "revelation": "Le dépôt supposé reste caché depuis l’approche directe.",
+        "id": "s2"
+      },
+      {
+        "location": "elite",
+        "activity": "inspect",
+        "title": "Le paquet ancien",
+        "objective": "Comparer les fragments de lien à la préparation des profondeurs.",
+        "revelation": "La même asymétrie de nouage rapproche les deux gestes.",
+        "id": "s3"
+      },
+      {
+        "location": "elite",
+        "activity": "choose",
+        "title": "La dernière vérification",
+        "objective": "Choisir comment éprouver le rapprochement sans s’approprier la prise.",
+        "revelation": "Le lieu est disputé par une menace actuelle, étrangère à l’ancien récit.",
+        "choices": [
+          {
+            "label": "Tenir le dépôt",
+            "consequence": "Tu assumes une confrontation pour documenter le lieu.",
+            "nextActivity": "hunt",
+            "nextObjective": "Affronter la menace Élite près du dépôt sans revendiquer son ancien trophée.",
+            "id": "a",
+            "flag": "ash-marches-q17:a"
+          },
+          {
+            "label": "Lire l’abri",
+            "consequence": "Tu privilégies la provenance sans nouvelle mise à mort.",
+            "nextActivity": "inspect",
+            "nextObjective": "Examiner la face abritée du dépôt et l’ordre des liens conservés.",
+            "id": "b",
+            "flag": "ash-marches-q17:b"
+          }
+        ],
+        "id": "s4"
+      },
+      {
+        "location": "elite",
+        "activity": "recover",
+        "title": "L’attache détachée",
+        "objective": "Relever uniquement l’attache déjà séparée du paquet.",
+        "revelation": "L’entaille identifie une préparation de retour, pas une seconde victoire.",
+        "id": "s5"
+      },
+      {
+        "location": "hall",
+        "activity": "return",
+        "title": "La quatrième place",
+        "objective": "Présenter à Osh’ka la concordance et ses limites d’identité.",
+        "revelation": "Le récit reconnaît le retour ancien sans prétendre nommer une main inconnue.",
+        "id": "s6"
+      }
+    ],
+    "delayedConsequence": "L’arc clôt la fausse accusation initiale ; la méthode Élite reste inscrite dans le récit.",
+    "failureRecovery": "Après mort ou secours, reprendre à la dernière consignation lors d’un retour sûr ; refaire les actes non consignés de cette sortie.",
+    "reward": {
+      "marks": 85,
+      "recognition": "Méthode reconnue par Osh’ka."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Usage original des Maisons des Braises : reconnaître un geste ancien ne donne aucun droit sur sa prise.",
+      "sourceIds": [
+        "lore-project",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Osh’ka laisse une place vide à côté des trois marques.",
+      "line": "Ce retour aussi mérite d’être vu.",
+      "environmentalCue": "Le nœud est usé seulement du côté protégé."
+    }
+  },
+  {
+    "id": "ash-marches-q18",
+    "regionId": "ash-marches",
+    "number": 18,
+    "title": "La charge promise",
+    "tier": "elite",
+    "arc": {
+      "id": "ash-marches-arc-d",
+      "title": "Le poids du retour",
+      "chapter": 3,
+      "total": 3
+    },
+    "prerequisites": [
+      "ash-marches-q13"
+    ],
+    "discovery": {
+      "kind": "remains",
+      "text": "Le verrou des profondeurs correspond à un ancien coffret signalé dans le territoire Élite."
+    },
+    "premise": "Vel’ra veut comprendre la promesse qui poussait deux chasseurs blessés à conserver un coffret. Le retour tardif doit mesurer leur choix, sans le transformer en règle générale.",
+    "giver": {
+      "name": "Vel’ra",
+      "role": "Convoyeuse",
+      "motive": "Reconnaître la charge volontaire qu’un récit de faiblesse aurait effacée.",
+      "limitedKnowledge": "Elle sait d’où vient le verrou, mais ignore ce qui avait été promis."
+    },
+    "estimatedMinutes": [
+      40,
+      65
+    ],
+    "stages": [
+      {
+        "location": "upper",
+        "activity": "inspect",
+        "title": "Le raccord du verrou",
+        "objective": "Comparer la pièce recueillie à la sangle double conservée.",
+        "revelation": "Le coffret avait été adapté à un retour porté à deux.",
+        "id": "s1"
+      },
+      {
+        "location": "elite",
+        "activity": "observe",
+        "title": "L’itinéraire du poids",
+        "objective": "Observer les haltes entre les abris exposés.",
+        "revelation": "Le trajet ménageait la charge au détriment de la rapidité.",
+        "id": "s2"
+      },
+      {
+        "location": "elite",
+        "activity": "choose",
+        "title": "Ce que vaut le risque",
+        "objective": "Choisir une épreuve de défense ou une lecture du dépôt.",
+        "revelation": "Tu n’as pas à refaire leur blessure pour reconnaître leur choix.",
+        "choices": [
+          {
+            "label": "Éprouver la garde",
+            "consequence": "Tu assumes une confrontation comparable, sans reproduire leurs blessures.",
+            "nextActivity": "hunt",
+            "nextObjective": "Affronter le brouteur Élite présent près du lieu de dépôt.",
+            "id": "a",
+            "flag": "ash-marches-q18:a"
+          },
+          {
+            "label": "Étudier le coffret",
+            "consequence": "Tu fondes ton récit sur le montage laissé sur place.",
+            "nextActivity": "inspect",
+            "nextObjective": "Examiner le logement protégé par le verrou et ses calages.",
+            "id": "b",
+            "flag": "ash-marches-q18:b"
+          }
+        ],
+        "id": "s3"
+      },
+      {
+        "location": "elite",
+        "activity": "inspect",
+        "title": "La charge protégée",
+        "objective": "Vérifier le lieu de dépôt selon la méthode choisie.",
+        "revelation": "Le retour protégeait une charge ; la fonction précise du coffret reste à établir.",
+        "id": "s4"
+      },
+      {
+        "location": "elite",
+        "activity": "inspect",
+        "title": "Le calage témoin",
+        "objective": "Examiner la forme et les traces du calage dans le coffret.",
+        "revelation": "Le calage est compatible avec un biomasque ; préserver une mémoire reste une hypothèse, sans porteur identifié.",
+        "id": "s5"
+      },
+      {
+        "location": "hall",
+        "activity": "return",
+        "title": "Nommer le retour",
+        "objective": "Rapporter à Vel’ra la fonction possible du coffret et la limite du récit.",
+        "revelation": "La reconnaissance clôt le poids partagé sans promettre de résurrection ni de vengeance.",
+        "id": "s6"
+      }
+    ],
+    "delayedConsequence": "Le journal distingue soutien mutuel, charge et hypothèse de mémoire ; le coffret ne devient pas un objet équipé.",
+    "failureRecovery": "Après mort ou secours, reprendre à la dernière consignation lors d’un retour sûr ; refaire les actes non consignés de cette sortie.",
+    "reward": {
+      "marks": 85,
+      "recognition": "Méthode reconnue par Vel’ra."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Usage original des Maisons des Braises : une promesse de retour appartient à ceux qui l’ont prise, pas à toute l’espèce.",
+      "sourceIds": [
+        "lore-project",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Vel’ra place deux paumes sous un volume qu’elle ne porte plus.",
+      "line": "Ils ont gardé la charge. Qu’y avait-il ?",
+      "environmentalCue": "Le calage intérieur n’est presque pas abrasé."
+    }
+  },
+  {
+    "id": "ash-marches-q19",
+    "regionId": "ash-marches",
+    "number": 19,
+    "title": "Le défi après la tempête de cendre",
+    "tier": "elite",
+    "arc": null,
+    "prerequisites": [],
+    "discovery": {
+      "kind": "encounter",
+      "text": "Sha’vek retrouve la marque d’un rival là où la cendre a rendu toute piste incertaine."
+    },
+    "premise": "Sha’vek veut répondre à un défi ancien, mais le terrain Élite a changé. Elle préfère un affrontement valable à une victoire remportée sur une absence.",
+    "giver": {
+      "name": "Sha’vek",
+      "role": "Chasseuse",
+      "motive": "Choisir un risque réel sans attribuer au rival les dangers du terrain.",
+      "limitedKnowledge": "Elle reconnaît la marque, pas la date de la dernière présence."
+    },
+    "estimatedMinutes": [
+      35,
+      60
+    ],
+    "stages": [
+      {
+        "location": "elite",
+        "activity": "inspect",
+        "title": "La marque exposée",
+        "objective": "Examiner l’érosion autour de la marque de défi.",
+        "revelation": "Le bord protégé révèle plusieurs tempêtes depuis son incision.",
+        "id": "s1"
+      },
+      {
+        "location": "elite",
+        "activity": "observe",
+        "title": "Le champ transformé",
+        "objective": "Observer les voies que la cendre récente a recouvertes.",
+        "revelation": "L’ancienne entrée n’offre plus le même angle de rencontre.",
+        "id": "s2"
+      },
+      {
+        "location": "elite",
+        "activity": "choose",
+        "title": "Répondre au présent",
+        "objective": "Choisir une confrontation actuelle ou la lecture du retrait ancien.",
+        "revelation": "Un danger vivant ne représente pas automatiquement le rival absent.",
+        "choices": [
+          {
+            "label": "Éprouver la place",
+            "consequence": "Tu acceptes une chasse nouvelle et distincte.",
+            "nextActivity": "hunt",
+            "nextObjective": "Affronter la menace actuelle du territoire Élite comme une nouvelle rencontre.",
+            "id": "a",
+            "flag": "ash-marches-q19:a"
+          },
+          {
+            "label": "Chercher le départ",
+            "consequence": "Tu refuses une victoire par substitution.",
+            "nextActivity": "inspect",
+            "nextObjective": "Examiner les abris où le rival aurait laissé sa marque de départ.",
+            "id": "b",
+            "flag": "ash-marches-q19:b"
+          }
+        ],
+        "id": "s3"
+      },
+      {
+        "location": "elite",
+        "activity": "recover",
+        "title": "Le signe retourné",
+        "objective": "Relever une plaque détachée portant un signe orienté vers le retour.",
+        "revelation": "Le rival avait quitté le lieu avant la dernière tempête.",
+        "id": "s4"
+      },
+      {
+        "location": "hall",
+        "activity": "return",
+        "title": "Un défi qui attend",
+        "objective": "Rapporter à Sha’vek le retrait attesté et ton propre engagement.",
+        "revelation": "Le récit laisse le duel ancien ouvert ; il n’accorde aucune défaite au rival.",
+        "id": "s5"
+      }
+    ],
+    "delayedConsequence": "Ta reconnaissance porte sur la vérification ou la nouvelle chasse, sans retirer le rival du monde.",
+    "failureRecovery": "Après mort ou secours, reprendre à la dernière consignation lors d’un retour sûr ; refaire les actes non consignés de cette sortie.",
+    "reward": {
+      "marks": 80,
+      "recognition": "Méthode reconnue par Sha’vek."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Usage original des Maisons des Braises : un adversaire absent ne peut pas être vaincu par le récit d’une autre chasse.",
+      "sourceIds": [
+        "lore-project",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Sha’vek retourne sa lame vers son propre fourreau.",
+      "line": "Ce terrain n’est plus son défi.",
+      "environmentalCue": "La cendre récente remplit un signe de départ ancien."
+    }
+  },
+  {
+    "id": "ash-marches-q20",
+    "regionId": "ash-marches",
+    "number": 20,
+    "title": "La poussière sous les trophées",
+    "tier": "elite",
+    "arc": null,
+    "prerequisites": [],
+    "discovery": {
+      "kind": "trail",
+      "text": "Rha’tek distingue la même poussière fine sur plusieurs prises revenues du territoire Élite."
+    },
+    "premise": "Les chasseurs attribuent leurs succès à une bête exceptionnelle. Rha’tek soupçonne un même passage favorable et veut comparer les approches avant d’en tirer une leçon.",
+    "giver": {
+      "name": "Rha’tek",
+      "role": "Pisteur du clan",
+      "motive": "Préserver le mérite des chasseurs sans confondre leur terrain avec une caste nouvelle.",
+      "limitedKnowledge": "Il a vu les prises au retour, jamais les rencontres elles-mêmes."
+    },
+    "estimatedMinutes": [
+      40,
+      65
+    ],
+    "stages": [
+      {
+        "location": "surface",
+        "activity": "inspect",
+        "title": "Le dépôt commun",
+        "objective": "Comparer les poussières conservées sur plusieurs attaches de retour.",
+        "revelation": "La même couche apparaît malgré des récits de proies différentes.",
+        "id": "s1"
+      },
+      {
+        "location": "elite",
+        "activity": "observe",
+        "title": "Le passage favorable",
+        "objective": "Observer les lignes d’approche autour d’un couloir exposé.",
+        "revelation": "Le vent et les parois réduisent les angles de fuite.",
+        "id": "s2"
+      },
+      {
+        "location": "elite",
+        "activity": "recover",
+        "title": "La poussière intacte",
+        "objective": "Relever un dépôt protégé pour comparer sa structure.",
+        "revelation": "Le terrain suffit à expliquer la trace commune.",
+        "id": "s3"
+      },
+      {
+        "location": "elite",
+        "activity": "choose",
+        "title": "La part du chasseur",
+        "objective": "Choisir comment éprouver l’avantage sans nier les affrontements.",
+        "revelation": "Un lieu favorable peut demander une préparation difficile.",
+        "choices": [
+          {
+            "label": "Mettre l’approche à l’épreuve",
+            "consequence": "Tu assumes une confrontation dans ce contexte précis.",
+            "nextActivity": "hunt",
+            "nextObjective": "Affronter la menace Élite en tenant compte des angles observés.",
+            "id": "a",
+            "flag": "ash-marches-q20:a"
+          },
+          {
+            "label": "Comparer les issues",
+            "consequence": "Tu préfères une lecture patiente des voies de retrait.",
+            "nextActivity": "observe",
+            "nextObjective": "Observer les sorties encore utilisables quand le vent change.",
+            "id": "b",
+            "flag": "ash-marches-q20:b"
+          }
+        ],
+        "id": "s4"
+      },
+      {
+        "location": "elite",
+        "activity": "inspect",
+        "title": "L’avantage réversible",
+        "objective": "Relire les traces après le changement de direction du souffle.",
+        "revelation": "L’avantage disparaît lorsque le chasseur perd son bon angle.",
+        "id": "s5"
+      },
+      {
+        "location": "hall",
+        "activity": "return",
+        "title": "Le terrain ne chasse pas seul",
+        "objective": "Présenter à Rha’tek la part du lieu et celle de la préparation.",
+        "revelation": "Le journal conserve une leçon locale, pas une nouvelle loi sur toute la faune.",
+        "id": "s6"
+      }
+    ],
+    "delayedConsequence": "La reconnaissance retient ton approche.",
+    "failureRecovery": "Après mort ou secours, reprendre à la dernière consignation lors d’un retour sûr ; refaire les actes non consignés de cette sortie.",
+    "reward": {
+      "marks": 85,
+      "recognition": "Méthode reconnue par Rha’tek."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Usage original des Maisons des Braises : une chasse s’évalue aussi par la préparation qui rend son terrain lisible.",
+      "sourceIds": [
+        "lore-project",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Rha’tek frotte deux grains entre ses gantelets.",
+      "line": "Même poussière. Chasses différentes.",
+      "environmentalCue": "Le couloir blanchit d’un seul côté quand le vent tourne."
+    }
+  }
+]

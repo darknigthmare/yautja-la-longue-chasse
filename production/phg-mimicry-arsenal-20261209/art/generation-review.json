@@ -1,0 +1,167 @@
+{
+  "schemaVersion": 1,
+  "generationTool": "image_gen.imagegen",
+  "date": "2026-12-09",
+  "pixelEditsApplied": false,
+  "images": [
+    {
+      "id": "alpha-sickle-phg",
+      "assetPath": "public/assets/produced-arsenal/alpha-sickle-phg.png",
+      "generatedSourceFile": "exec-5b886418-c4c4-4fbf-9952-d1fc4ffb9168.png",
+      "dimensions": [
+        1942,
+        809
+      ],
+      "bytes": 1092594,
+      "sha256": "4212f0844acf0fd3c3d36eb62503f03ed8c67df745ad8c3bf65aebd2d4f9168c",
+      "byteIdenticalToGeneratedSource": true,
+      "boundsAlphaMinimum": 128,
+      "alphaPositiveBounds": [
+        2,
+        19,
+        1920,
+        809
+      ],
+      "alphaBounds": {
+        "x": 79,
+        "y": 58,
+        "width": 1780,
+        "height": 708
+      },
+      "pivotAlpha": 253,
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/uploads/default/original/2X/5/5dd887856cad92e73f7b7918432e81ac06363f57.jpeg"
+      ],
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "id": "elder-sword-phg",
+      "assetPath": "public/assets/produced-arsenal/elder-sword-phg.png",
+      "generatedSourceFile": "exec-b5aaa2d6-20cf-4c91-9fa8-0f595ea85c41.png",
+      "dimensions": [
+        2172,
+        724
+      ],
+      "bytes": 746180,
+      "sha256": "8dc643606a8bd8e80e9c587d3241f2dd1683419fc19aabf8441735bd222941df",
+      "byteIdenticalToGeneratedSource": true,
+      "boundsAlphaMinimum": 128,
+      "alphaPositiveBounds": [
+        0,
+        23,
+        2160,
+        696
+      ],
+      "alphaBounds": {
+        "x": 89,
+        "y": 254,
+        "width": 1993,
+        "height": 232
+      },
+      "pivotAlpha": 253,
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/uploads/default/original/2X/f/f357dab2e35247f0b5984b675ccb8939436bab0b.png"
+      ],
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "id": "city-wrist-launcher-phg",
+      "assetPath": "public/assets/produced-arsenal/city-wrist-launcher-phg.png",
+      "generatedSourceFile": "exec-8a9c31e4-9c52-47eb-baf1-021d6766657f.png",
+      "dimensions": [
+        1774,
+        887
+      ],
+      "bytes": 1755081,
+      "sha256": "5d56fa4c9cc5bd23be4cddaaac1f7a8b343515edfbd041ac322d6444e05f6a55",
+      "byteIdenticalToGeneratedSource": true,
+      "boundsAlphaMinimum": 128,
+      "alphaPositiveBounds": [
+        0,
+        9,
+        1756,
+        887
+      ],
+      "alphaBounds": {
+        "x": 107,
+        "y": 103,
+        "width": 1548,
+        "height": 686
+      },
+      "pivotAlpha": 253,
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/uploads/default/original/2X/f/f357dab2e35247f0b5984b675ccb8939436bab0b.png"
+      ],
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "id": "oni-chain-whip-phg",
+      "assetPath": "public/assets/produced-arsenal/oni-chain-whip-phg.png",
+      "generatedSourceFile": "exec-81794723-1278-4dcd-a430-0e9871033b5a.png",
+      "dimensions": [
+        2172,
+        724
+      ],
+      "bytes": 1467672,
+      "sha256": "ae9f7910084fe926cd04f937c1525526b81d308f6e709750245e07bbfdc5a323",
+      "byteIdenticalToGeneratedSource": true,
+      "boundsAlphaMinimum": 128,
+      "alphaPositiveBounds": [
+        49,
+        19,
+        2158,
+        724
+      ],
+      "alphaBounds": {
+        "x": 56,
+        "y": 133,
+        "width": 2061,
+        "height": 443
+      },
+      "pivotAlpha": 253,
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/uploads/default/original/3X/4/f/4f73d94b67c64e450a0e7dcaa9fb7f7b04194f8d.jpeg"
+      ],
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "id": "feral-crossbolt-gun-phg",
+      "assetPath": "public/assets/produced-arsenal/feral-crossbolt-gun-phg.png",
+      "generatedSourceFile": "exec-f36ac894-28b0-4e82-8754-114098ab32ee.png",
+      "dimensions": [
+        2172,
+        724
+      ],
+      "bytes": 1059562,
+      "sha256": "21cbe057d9c577abb1e4a713f8a8862eb5b7c50990b418463a3ddca09fdf28f0",
+      "byteIdenticalToGeneratedSource": true,
+      "boundsAlphaMinimum": 128,
+      "alphaPositiveBounds": [
+        41,
+        21,
+        2152,
+        724
+      ],
+      "alphaBounds": {
+        "x": 69,
+        "y": 174,
+        "width": 2030,
+        "height": 442
+      },
+      "pivotAlpha": 253,
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/uploads/default/original/3X/7/6/76d1b2b8944eddf7bbf1e15b84e1db82dbfed04e.jpeg"
+      ],
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    }
+  ],
+  "excludedViews": [
+    "Unretained Feral generation with floating dart; final clean PNG only."
+  ],
+  "sourceLimit": "Alpha/Elder/City reference icons limit shape detail; generated materials and engravings are interpretations. Oni supplies only coiled housing, without separate chain tip."
+}

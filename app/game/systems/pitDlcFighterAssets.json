@@ -1,0 +1,136 @@
+{
+  "berserker": [
+    "/game/assets/v23/pit/fighters/berserker-key-art.webp",
+    "/game/sprites/v33/pit/berserker/berserker-crouch-v33.png",
+    "/game/sprites/v33/pit/berserker/berserker-hurt-v33.png",
+    "/game/sprites/v33/pit/berserker/berserker-idle-v33.png",
+    "/game/sprites/v33/pit/berserker/repairs/berserker-guard-repair-v33.png",
+    "/game/sprites/v33/pit/berserker/repairs/berserker-heavy-repair-v33.png",
+    "/game/sprites/v33/pit/berserker/repairs/berserker-light-spacing-repair-v33.png",
+    "/game/sprites/v33/pit/berserker/repairs/berserker-medium-repair-v33.png",
+    "/game/sprites/v33/pit/berserker/repairs/berserker-walk-backward-joints-repair-v33.png",
+    "/game/sprites/v5/film-plates/berserker.png"
+  ],
+  "celtic": [
+    "/game/sprites/v34/pit/celtic/celtic-crouch-v34.png",
+    "/game/sprites/v34/pit/celtic/celtic-heavy-v34.png",
+    "/game/sprites/v34/pit/celtic/celtic-medium-v34.png",
+    "/game/sprites/v34/pit/celtic/celtic-repair-guard-hand-v34.png",
+    "/game/sprites/v34/pit/celtic/celtic-repair-hurt-armor-v34.png",
+    "/game/sprites/v34/pit/celtic/celtic-repair-light-recovery-v34.png",
+    "/game/sprites/v34/pit/celtic/celtic-repair-walk-backward-support-v34.png",
+    "/game/sprites/v41/pit/celtic/idle.png",
+    "/game/sprites/v5/film-plates/celtic.png"
+  ],
+  "city-hunter": [
+    "/game/sprites/v31/film-plates/city-hunter-left.png",
+    "/game/sprites/v31/film-plates/city-hunter.png",
+    "/game/sprites/v32/pit/city-hunter-idle.png",
+    "/game/sprites/v32/pit/city-hunter-light.png",
+    "/game/sprites/v37/pit/city-hunter/high-guard-right.png",
+    "/game/sprites/v38/pit/city-hunter/high-guard-left.png"
+  ],
+  "enforcer": [
+    "/game/sprites/v31/film-plates/enforcer.png"
+  ],
+  "falconer": [
+    "/game/sprites/v5/film-plates/falconer.png"
+  ],
+  "feral-hunter": [
+    "/game/sprites/v34/pit/feral-hunter/feral-hunter-crouch-v34.png",
+    "/game/sprites/v34/pit/feral-hunter/feral-hunter-guard-v34.png",
+    "/game/sprites/v34/pit/feral-hunter/feral-hunter-heavy-v34.png",
+    "/game/sprites/v34/pit/feral-hunter/feral-hunter-hurt-v34.png",
+    "/game/sprites/v34/pit/feral-hunter/feral-hunter-idle-v34.png",
+    "/game/sprites/v34/pit/feral-hunter/feral-hunter-light-v34.png",
+    "/game/sprites/v34/pit/feral-hunter/feral-hunter-repair-medium-spacing-v34.png",
+    "/game/sprites/v34/pit/feral-hunter/feral-hunter-repair-walk-backward-contacts-v34.png",
+    "/game/sprites/v34/pit/feral-hunter/feral-hunter-repair-walk-forward-cycle-v34.png",
+    "/game/sprites/v5/film-plates/feral-hunter.png"
+  ],
+  "greyback": [
+    "/game/sprites/v34/pit/greyback/greyback-crouch-v34.png",
+    "/game/sprites/v34/pit/greyback/greyback-guard-v34.png",
+    "/game/sprites/v34/pit/greyback/greyback-heavy-v34.png",
+    "/game/sprites/v34/pit/greyback/greyback-hurt-v34.png",
+    "/game/sprites/v34/pit/greyback/greyback-idle-v34.png",
+    "/game/sprites/v34/pit/greyback/greyback-repair-light-cross-v34.png",
+    "/game/sprites/v34/pit/greyback/greyback-repair-medium-pistol-v34.png",
+    "/game/sprites/v34/pit/greyback/greyback-repair-walk-backward-armor-v34.png",
+    "/game/sprites/v5/film-plates/greyback.png"
+  ],
+  "jungle-hunter": [
+    "/game/assets/v23/pit/fighters/jungle-hunter-key-art.webp",
+    "/game/sprites/v32/pit/jungle-hunter-idle.png",
+    "/game/sprites/v32/pit/jungle-hunter-light.png",
+    "/game/sprites/v34/pit/jungle-hunter/jungle-hunter-hurt-v34.png",
+    "/game/sprites/v34/pit/jungle-hunter/jungle-hunter-repair-crouch-planted-v34.png",
+    "/game/sprites/v34/pit/jungle-hunter/jungle-hunter-repair-walk-forward-alternation-v34.png",
+    "/game/sprites/v5/film-plates/jungle-hunter.png"
+  ],
+  "kok-warlord": [
+    "/game/sprites/v5/film-plates/kok-warlord.png"
+  ],
+  "machiko-noguchi": [
+    "/game/sprites/v34/pit/machiko-noguchi/machiko-noguchi-crouch-v34.png",
+    "/game/sprites/v34/pit/machiko-noguchi/machiko-noguchi-heavy-v34.png",
+    "/game/sprites/v34/pit/machiko-noguchi/machiko-noguchi-hurt-v34.png",
+    "/game/sprites/v34/pit/machiko-noguchi/machiko-noguchi-light-v34.png",
+    "/game/sprites/v34/pit/machiko-noguchi/machiko-noguchi-medium-v34.png",
+    "/game/sprites/v34/pit/machiko-noguchi/machiko-noguchi-repair-idle-cannon-v34.png",
+    "/game/sprites/v40/pit/machiko-noguchi/high-guard.png"
+  ],
+  "scar": [
+    "/game/sprites/v34/pit/scar/scar-crouch-v34.png",
+    "/game/sprites/v34/pit/scar/scar-guard-v34.png",
+    "/game/sprites/v34/pit/scar/scar-heavy-v34.png",
+    "/game/sprites/v34/pit/scar/scar-hurt-v34.png",
+    "/game/sprites/v34/pit/scar/scar-idle-v34.png",
+    "/game/sprites/v34/pit/scar/scar-medium-v34.png",
+    "/game/sprites/v34/pit/scar/scar-repair-light-mount-v34.png",
+    "/game/sprites/v34/pit/scar/scar-repair-walk-backward-support-v34.png",
+    "/game/sprites/v5/film-plates/scar.png"
+  ],
+  "scarface": [
+    "/game/sprites/v31/film-plates/scarface.png"
+  ],
+  "stone-heart": [
+    "/game/sprites/v31/film-plates/stone-heart.png"
+  ],
+  "theta": [
+    "/game/sprites/v34/pit/theta/theta-crouch-v34.png",
+    "/game/sprites/v34/pit/theta/theta-guard-v34.png",
+    "/game/sprites/v34/pit/theta/theta-heavy-v34.png",
+    "/game/sprites/v34/pit/theta/theta-hurt-v34.png",
+    "/game/sprites/v34/pit/theta/theta-idle-v34.png",
+    "/game/sprites/v34/pit/theta/theta-light-v34.png",
+    "/game/sprites/v34/pit/theta/theta-medium-v34.png"
+  ],
+  "tracker": [
+    "/game/sprites/v34/pit/tracker/tracker-crouch-v34.png",
+    "/game/sprites/v34/pit/tracker/tracker-heavy-v34.png",
+    "/game/sprites/v34/pit/tracker/tracker-hurt-v34.png",
+    "/game/sprites/v34/pit/tracker/tracker-idle-v34.png",
+    "/game/sprites/v34/pit/tracker/tracker-light-v34.png",
+    "/game/sprites/v34/pit/tracker/tracker-repair-guard-hand-v34.png",
+    "/game/sprites/v34/pit/tracker/tracker-repair-medium-spacing-v34.png",
+    "/game/sprites/v34/pit/tracker/tracker-repair-walk-backward-contact-v34.png",
+    "/game/sprites/v5/film-plates/tracker.png"
+  ],
+  "valkyrie": [
+    "/game/sprites/v31/film-plates/valkyrie.png"
+  ],
+  "witch": [
+    "/game/sprites/v31/film-plates/witch.png"
+  ],
+  "wolf": [
+    "/game/assets/v23/pit/fighters/wolf-key-art.webp",
+    "/game/sprites/v34/pit/wolf/wolf-hurt-v34.png",
+    "/game/sprites/v34/pit/wolf/wolf-repair-crouch-cannons-v34.png",
+    "/game/sprites/v34/pit/wolf/wolf-repair-guard-blades-v34.png",
+    "/game/sprites/v34/pit/wolf/wolf-repair-heavy-hand-v34.png",
+    "/game/sprites/v34/pit/wolf/wolf-repair-idle-cannons-v34.png",
+    "/game/sprites/v34/pit/wolf/wolf-repair-light-spacing-v34.png",
+    "/game/sprites/v5/film-plates/wolf.png"
+  ]
+}

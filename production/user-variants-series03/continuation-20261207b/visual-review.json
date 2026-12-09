@@ -1,0 +1,736 @@
+{
+  "schemaVersion": 1,
+  "reviewDate": "2026-12-07",
+  "technicalStatus": "PASS",
+  "artisticStatus": "generated-unvalidated",
+  "humanOneToOneValidation": false,
+  "summaryFr": "Revue finale après agrégation : les quatre nouvelles bases et les trois anciens sujets recevant des filets ne présentent plus d’anomalie technique bloquante dans les captures examinées. Les pointes résiduelles de biceps ont disparu, les silhouettes restent cadrées et les articulations restent continues. Le pagne de Chitine a été observé sans accessoires au repos et en course dans les deux sens : il reste opaque et continu. Ce PASS porte sur la revue technique ; la fidélité artistique 1:1 reste non certifiée.",
+  "scope": {
+    "newBodyCount": 4,
+    "olderMeshSubjectCount": 3,
+    "visuallyReviewedCaptureCount": 56,
+    "newBodies": "Idle et run, droite et gauche, DOM et Canvas ; course sans accessoires dans les deux sens pour les quatre corps ; repos sans accessoires ajouté pour Chitine.",
+    "olderMeshSubjects": "Une pose de course vers la droite par sujet, dans les deux rendus.",
+    "method": "Inspection visuelle des captures finales par planches de lecture en mémoire, accompagnée du contrôle des PNG natifs et de la preuve de transfert de pixels. Aucun fichier de sprite, layout, catalogue ou renderer modifié pendant cette revue."
+  },
+  "finalBrowserVerification": {
+    "file": "production/user-variants-series03/continuation-20261207b/browser/verification.json",
+    "sha256": "b97afd03695ce166d1fec8718e50baa1f6555bd7e47e8d2d9f8d36e530d55862",
+    "date": "2026-12-07T11:32:43.296Z",
+    "status": "PASS",
+    "automatedScenarioCount": 44,
+    "automatedEquippedPoseCount": 84,
+    "errors": [],
+    "missingAssets": [],
+    "catalogueSha256": "b52edbcdad38fa63086e9672d64fc265c6634760887f24f95e842d6db6209071",
+    "arsenalSha256": "2af8faba38e89f8fc8f0a8a7e3639eee88a3ddfffac72f77ca3dbac1a6b3cc69"
+  },
+  "nativePixelTransferProof": {
+    "file": "body-segment-transfers/inspection.json",
+    "technicalStatus": "PASS",
+    "nativePixelsTransferred": 25808,
+    "partialAlphaPixelsTransferred": 1097,
+    "reconstructionMaxRGBAError": 0
+  },
+  "resolvedFindings": [
+    {
+      "id": "raw-canvas-fixture-clipping",
+      "status": "RESOLVED",
+      "findingFr": "La première recette Canvas brute coupait les mains de Chitine en course.",
+      "resolutionFr": "La capture finale utilise l’ajustement au cadre de la fixture. Les mains et pieds sont entièrement visibles dans les captures revues. Cette observation initiale ne constitue pas un défaut constaté du renderer de production.",
+      "historicalEvidence": "qa/initial-raw-camera-verification.json"
+    },
+    {
+      "id": "torso-retained-inner-biceps",
+      "status": "RESOLVED",
+      "subjects": [
+        "series03-bronze-engraved",
+        "series03-green-chitin-warrior",
+        "series03-phg-halfmask-jade-sash",
+        "series03-green-axe-warrior"
+      ],
+      "findingFr": "Des portions intérieures des biceps restaient attachées au torse et formaient des pointes lorsque les bras tournaient.",
+      "resolutionFr": "Les pixels natifs correspondants ont été transférés vers les bras supérieurs, franges comprises, en conservant les disques de recouvrement des épaules. Les captures finales sans accessoires ne montrent plus ces pointes.",
+      "historicalEvidence": "body-segment-transfers/before",
+      "proof": "body-segment-transfers/inspection.json"
+    }
+  ],
+  "rendererComparisonFr": "Les paires DOM et Canvas examinées montrent les mêmes pièces et la même continuité d’assemblage. Aucun écart géométrique bloquant ou nouveau cadrage tronqué n’a été observé dans la passe finale.",
+  "newBodies": [
+    {
+      "id": "series03-bronze-engraved",
+      "technicalStatus": "PASS",
+      "equippedPosesReviewed": [
+        "idle-right",
+        "idle-left",
+        "run-right",
+        "run-left"
+      ],
+      "renderers": [
+        "DOM",
+        "Canvas"
+      ],
+      "underbodyPosesReviewed": [
+        "run-right",
+        "run-left"
+      ],
+      "residualBicepsSpikesObserved": false,
+      "observationsFr": [
+        "Les contours du torse sous les aisselles ne gardent plus de pointes de biceps. Les bras restent raccordés aux épaules en course dans les deux sens, avec et sans accessoires.",
+        "La tête, les mains et les pieds restent entiers dans le cadre. Le masque et les dreadlocks suivent la tête ; aucune bouche dupliquée n’apparaît sur le torse sans accessoires.",
+        "Les coudes, genoux et chevilles restent visuellement continus sur les images examinées. Le vêtement opaque permanent du bassin reste fermé."
+      ],
+      "captureFiles": [
+        "production/user-variants-series03/continuation-20261207b/browser/series03-bronze-engraved-idle-right-dom.png",
+        "production/user-variants-series03/continuation-20261207b/browser/series03-bronze-engraved-idle-left-dom.png",
+        "production/user-variants-series03/continuation-20261207b/browser/series03-bronze-engraved-run-right-dom.png",
+        "production/user-variants-series03/continuation-20261207b/browser/series03-bronze-engraved-run-left-dom.png",
+        "production/user-variants-series03/continuation-20261207b/browser/series03-bronze-engraved-underbody-run-right-dom.png",
+        "production/user-variants-series03/continuation-20261207b/browser/series03-bronze-engraved-underbody-run-left-dom.png",
+        "production/user-variants-series03/continuation-20261207b/browser/series03-bronze-engraved-underbody-run-right-canvas.png",
+        "production/user-variants-series03/continuation-20261207b/browser/series03-bronze-engraved-underbody-run-left-canvas.png",
+        "production/user-variants-series03/continuation-20261207b/browser/series03-bronze-engraved-idle-right-canvas.png",
+        "production/user-variants-series03/continuation-20261207b/browser/series03-bronze-engraved-idle-left-canvas.png",
+        "production/user-variants-series03/continuation-20261207b/browser/series03-bronze-engraved-run-right-canvas.png",
+        "production/user-variants-series03/continuation-20261207b/browser/series03-bronze-engraved-run-left-canvas.png"
+      ]
+    },
+    {
+      "id": "series03-green-chitin-warrior",
+      "technicalStatus": "PASS",
+      "equippedPosesReviewed": [
+        "idle-right",
+        "idle-left",
+        "run-right",
+        "run-left"
+      ],
+      "renderers": [
+        "DOM",
+        "Canvas"
+      ],
+      "underbodyPosesReviewed": [
+        "idle",
+        "run-right",
+        "run-left"
+      ],
+      "residualBicepsSpikesObserved": false,
+      "observationsFr": [
+        "Les deux pointes pendantes de biceps observées avant correction ont disparu. Le volume clair des biceps suit maintenant chaque bras ; les raccords des épaules restent continus.",
+        "La structure crânienne biologique et les yeux restent lisibles sans accessoires. Aucune coiffe amovible supplémentaire n’est superposée à cette anatomie et aucune bouche n’apparaît sur le torse.",
+        "Le pagne brun permanent est opaque et continu au repos ainsi qu’en course droite et gauche, dans les deux rendus. Les pans suivent les cuisses sans ouverture traversante visible dans ces poses.",
+        "Les mains et les pieds sont entièrement contenus dans les captures finales DOM et Canvas."
+      ],
+      "captureFiles": [
+        "production/user-variants-series03/continuation-20261207b/browser/series03-green-chitin-warrior-idle-right-dom.png",
+        "production/user-variants-series03/continuation-20261207b/browser/series03-green-chitin-warrior-idle-left-dom.png",
+        "production/user-variants-series03/continuation-20261207b/browser/series03-green-chitin-warrior-run-right-dom.png",
+        "production/user-variants-series03/continuation-20261207b/browser/series03-green-chitin-warrior-run-left-dom.png",
+        "production/user-variants-series03/continuation-20261207b/browser/series03-green-chitin-warrior-underbody-run-right-dom.png",
+        "production/user-variants-series03/continuation-20261207b/browser/series03-green-chitin-warrior-underbody-run-left-dom.png",
+        "production/user-variants-series03/continuation-20261207b/browser/series03-green-chitin-warrior-underbody-run-right-canvas.png",
+        "production/user-variants-series03/continuation-20261207b/browser/series03-green-chitin-warrior-underbody-run-left-canvas.png",
+        "production/user-variants-series03/continuation-20261207b/browser/series03-green-chitin-warrior-idle-right-canvas.png",
+        "production/user-variants-series03/continuation-20261207b/browser/series03-green-chitin-warrior-idle-left-canvas.png",
+        "production/user-variants-series03/continuation-20261207b/browser/series03-green-chitin-warrior-run-right-canvas.png",
+        "production/user-variants-series03/continuation-20261207b/browser/series03-green-chitin-warrior-run-left-canvas.png",
+        "production/user-variants-series03/continuation-20261207b/browser/series03-green-chitin-warrior-underbody-dom.png",
+        "production/user-variants-series03/continuation-20261207b/browser/series03-green-chitin-warrior-underbody-canvas.png"
+      ]
+    },
+    {
+      "id": "series03-phg-halfmask-jade-sash",
+      "technicalStatus": "PASS",
+      "equippedPosesReviewed": [
+        "idle-right",
+        "idle-left",
+        "run-right",
+        "run-left"
+      ],
+      "renderers": [
+        "DOM",
+        "Canvas"
+      ],
+      "underbodyPosesReviewed": [
+        "run-right",
+        "run-left"
+      ],
+      "residualBicepsSpikesObserved": false,
+      "observationsFr": [
+        "Les petites pointes de peau conservées au torse avant correction ont disparu sous les aisselles. Les bras restent raccordés au gilet dans les poses de course examinées.",
+        "L’œil libre reste visible au-dessus du demi-masque ; l’œillère couvre l’autre œil et ces positions se reflètent correctement lorsque le personnage change de sens.",
+        "Le gilet croisé, le pantalon, les sangles et les sandales permanents restent continus. Les coudes, les genoux et les pieds ne présentent pas de segment détaché visible.",
+        "La maille fine présente dans la base sur les avant-bras et les cuisses reste une texture permanente documentée ; cette revue ne la requalifie pas en équipement indépendant."
+      ],
+      "captureFiles": [
+        "production/user-variants-series03/continuation-20261207b/browser/series03-phg-halfmask-jade-sash-idle-right-dom.png",
+        "production/user-variants-series03/continuation-20261207b/browser/series03-phg-halfmask-jade-sash-idle-left-dom.png",
+        "production/user-variants-series03/continuation-20261207b/browser/series03-phg-halfmask-jade-sash-run-right-dom.png",
+        "production/user-variants-series03/continuation-20261207b/browser/series03-phg-halfmask-jade-sash-run-left-dom.png",
+        "production/user-variants-series03/continuation-20261207b/browser/series03-phg-halfmask-jade-sash-underbody-run-right-dom.png",
+        "production/user-variants-series03/continuation-20261207b/browser/series03-phg-halfmask-jade-sash-underbody-run-left-dom.png",
+        "production/user-variants-series03/continuation-20261207b/browser/series03-phg-halfmask-jade-sash-underbody-run-right-canvas.png",
+        "production/user-variants-series03/continuation-20261207b/browser/series03-phg-halfmask-jade-sash-underbody-run-left-canvas.png",
+        "production/user-variants-series03/continuation-20261207b/browser/series03-phg-halfmask-jade-sash-idle-right-canvas.png",
+        "production/user-variants-series03/continuation-20261207b/browser/series03-phg-halfmask-jade-sash-idle-left-canvas.png",
+        "production/user-variants-series03/continuation-20261207b/browser/series03-phg-halfmask-jade-sash-run-right-canvas.png",
+        "production/user-variants-series03/continuation-20261207b/browser/series03-phg-halfmask-jade-sash-run-left-canvas.png"
+      ]
+    },
+    {
+      "id": "series03-green-axe-warrior",
+      "technicalStatus": "PASS",
+      "equippedPosesReviewed": [
+        "idle-right",
+        "idle-left",
+        "run-right",
+        "run-left"
+      ],
+      "renderers": [
+        "DOM",
+        "Canvas"
+      ],
+      "underbodyPosesReviewed": [
+        "run-right",
+        "run-left"
+      ],
+      "residualBicepsSpikesObserved": false,
+      "observationsFr": [
+        "Les reliquats de biceps sous le torse ont disparu ; les épaules et les bras restent raccordés dans les poses sans accessoires ainsi que dans le montage équipé.",
+        "Le visage biologique apparaît dans l’ouverture du masque et reste lisible lorsque les accessoires sont retirés. Aucune copie de mâchoire détachée n’est visible dans le montage.",
+        "Le vêtement opaque du bassin reste fermé en course. Les cuissards et les deux jambières suivent les jambes sans séparation grossière visible.",
+        "Les cinq panneaux de filet restent visuellement dans le montage du torse, des bras supérieurs et des cuisses. Les mains, les pieds et le sommet du masque restent entiers dans le cadre."
+      ],
+      "captureFiles": [
+        "production/user-variants-series03/continuation-20261207b/browser/series03-green-axe-warrior-idle-right-dom.png",
+        "production/user-variants-series03/continuation-20261207b/browser/series03-green-axe-warrior-idle-left-dom.png",
+        "production/user-variants-series03/continuation-20261207b/browser/series03-green-axe-warrior-run-right-dom.png",
+        "production/user-variants-series03/continuation-20261207b/browser/series03-green-axe-warrior-run-left-dom.png",
+        "production/user-variants-series03/continuation-20261207b/browser/series03-green-axe-warrior-underbody-run-right-dom.png",
+        "production/user-variants-series03/continuation-20261207b/browser/series03-green-axe-warrior-underbody-run-left-dom.png",
+        "production/user-variants-series03/continuation-20261207b/browser/series03-green-axe-warrior-underbody-run-right-canvas.png",
+        "production/user-variants-series03/continuation-20261207b/browser/series03-green-axe-warrior-underbody-run-left-canvas.png",
+        "production/user-variants-series03/continuation-20261207b/browser/series03-green-axe-warrior-idle-right-canvas.png",
+        "production/user-variants-series03/continuation-20261207b/browser/series03-green-axe-warrior-idle-left-canvas.png",
+        "production/user-variants-series03/continuation-20261207b/browser/series03-green-axe-warrior-run-right-canvas.png",
+        "production/user-variants-series03/continuation-20261207b/browser/series03-green-axe-warrior-run-left-canvas.png"
+      ]
+    }
+  ],
+  "olderMeshSubjects": [
+    {
+      "id": "series03-bone-crown-lineart",
+      "observationsFr": [
+        "Le filet reste visible sous les équipements du torse et des membres dans la pose de course examinée. Aucun panneau ne flotte séparément de la silhouette.",
+        "La couronne, les mains, le pagne et les pieds restent dans le cadre ; les raccords ne montrent pas de rupture grossière."
+      ],
+      "technicalStatus": "PASS",
+      "posesReviewed": [
+        "run-right"
+      ],
+      "renderers": [
+        "DOM",
+        "Canvas"
+      ],
+      "captureFiles": [
+        "production/user-variants-series03/continuation-20261207b/browser/series03-bone-crown-lineart-run-right-dom.png",
+        "production/user-variants-series03/continuation-20261207b/browser/series03-bone-crown-lineart-run-right-canvas.png"
+      ]
+    },
+    {
+      "id": "series03-gold-trophy-red-cape",
+      "observationsFr": [
+        "La maille visible à l’abdomen et aux zones découvertes reste attachée au corps pendant la course. La ceinture et les armures conservent leur superposition.",
+        "La cape et les éléments portés restent contenus dans le cadre ; aucun segment détaché n’est visible aux bras ou aux jambes."
+      ],
+      "technicalStatus": "PASS",
+      "posesReviewed": [
+        "run-right"
+      ],
+      "renderers": [
+        "DOM",
+        "Canvas"
+      ],
+      "captureFiles": [
+        "production/user-variants-series03/continuation-20261207b/browser/series03-gold-trophy-red-cape-run-right-dom.png",
+        "production/user-variants-series03/continuation-20261207b/browser/series03-gold-trophy-red-cape-run-right-canvas.png"
+      ]
+    },
+    {
+      "id": "series03-xeno-ribbed-hybrid",
+      "observationsFr": [
+        "Le filet visible sous la structure costale et dans les zones découvertes reste cohérent avec le corps pendant la course.",
+        "La tête, les mains, les jambières, les pieds et la queue restent dans le cadre ; aucun panneau de maille isolé ni rupture grossière d’articulation n’est visible."
+      ],
+      "technicalStatus": "PASS",
+      "posesReviewed": [
+        "run-right"
+      ],
+      "renderers": [
+        "DOM",
+        "Canvas"
+      ],
+      "captureFiles": [
+        "production/user-variants-series03/continuation-20261207b/browser/series03-xeno-ribbed-hybrid-run-right-dom.png",
+        "production/user-variants-series03/continuation-20261207b/browser/series03-xeno-ribbed-hybrid-run-right-canvas.png"
+      ]
+    }
+  ],
+  "unresolvedBlockingFindings": [],
+  "limitsFr": [
+    "Les images examinées sont des échantillons fixes de poses ; cette revue ne certifie pas tous les instants des cycles d’animation ni une mission complète.",
+    "Le statut artistique reste generated-unvalidated. Aucune validation humaine de fidélité 1:1 aux références originales n’est revendiquée.",
+    "Les parties anatomiques cachées dans les références ont été reconstruites lors des générations. Les identités descriptives de Chitine et du guerrier à la hache ne valent pas attribution canonique.",
+    "La vérification visuelle de couches portées ne remplace pas les preuves alpha et les inventaires de composants natifs, qui sont conservés dans les reçus de production."
+  ],
+  "captureManifestNote": "Les chemins ci-dessous identifient les fichiers au moment de la revue. Les SHA256 conservent l’identité de chaque capture si certaines images sont ensuite archivées.",
+  "capturesReviewed": [
+    {
+      "file": "production/user-variants-series03/continuation-20261207b/browser/series03-bronze-engraved-idle-right-dom.png",
+      "sha256": "bc08dc0294af8e0222486f90e59a27a01c643cf763a08806d4470b29acb52520",
+      "size": [
+        384,
+        577
+      ]
+    },
+    {
+      "file": "production/user-variants-series03/continuation-20261207b/browser/series03-bronze-engraved-idle-left-dom.png",
+      "sha256": "3cd34323d4065f48e743f1aa78bcf99f411ebd55f63f4dfc6139d082b372bae0",
+      "size": [
+        384,
+        577
+      ]
+    },
+    {
+      "file": "production/user-variants-series03/continuation-20261207b/browser/series03-bronze-engraved-run-right-dom.png",
+      "sha256": "c35f91cbec87c22ccf8d4609e05039ffd8c3c453b0e303b6b4dd539a240dbb0b",
+      "size": [
+        384,
+        577
+      ]
+    },
+    {
+      "file": "production/user-variants-series03/continuation-20261207b/browser/series03-bronze-engraved-run-left-dom.png",
+      "sha256": "4cdf8e0dce2aebc559a6ecba65cdba4cef75e93ed7e5ee50f406a7eb4dbd0e5e",
+      "size": [
+        384,
+        577
+      ]
+    },
+    {
+      "file": "production/user-variants-series03/continuation-20261207b/browser/series03-bronze-engraved-underbody-run-right-dom.png",
+      "sha256": "4eeaa938bdeaa692168d34637f198613ca6a08f0256b3726755b26bbbb62bbda",
+      "size": [
+        384,
+        577
+      ]
+    },
+    {
+      "file": "production/user-variants-series03/continuation-20261207b/browser/series03-bronze-engraved-underbody-run-left-dom.png",
+      "sha256": "31399230c09e17578ebbd33412fc9fe72d9b4ef6980888b0207e4ee36311e2ec",
+      "size": [
+        384,
+        577
+      ]
+    },
+    {
+      "file": "production/user-variants-series03/continuation-20261207b/browser/series03-bronze-engraved-underbody-run-right-canvas.png",
+      "sha256": "49bc4a069da2a728e974d29d51c48c99e301d5f7fdb6461ed390cec5282df519",
+      "size": [
+        384,
+        577
+      ]
+    },
+    {
+      "file": "production/user-variants-series03/continuation-20261207b/browser/series03-bronze-engraved-underbody-run-left-canvas.png",
+      "sha256": "345a316a770ada0cf5d9e2aef0c2e98e7be50bae58b3f9e2c5fd51b8138b6b3d",
+      "size": [
+        384,
+        577
+      ]
+    },
+    {
+      "file": "production/user-variants-series03/continuation-20261207b/browser/series03-bronze-engraved-idle-right-canvas.png",
+      "sha256": "94001284b571ca6b41b977ae78670308ac84bf5a75d2f693fa8fb85e554c3e62",
+      "size": [
+        384,
+        577
+      ]
+    },
+    {
+      "file": "production/user-variants-series03/continuation-20261207b/browser/series03-bronze-engraved-idle-left-canvas.png",
+      "sha256": "b1e032c715316c52400398ef0979133c5a6085b4b7e759f596da908318163424",
+      "size": [
+        384,
+        577
+      ]
+    },
+    {
+      "file": "production/user-variants-series03/continuation-20261207b/browser/series03-bronze-engraved-run-right-canvas.png",
+      "sha256": "1c8ac18d7382e3a493092653492f8844600f3113b35ab547171045f4a5f05bc4",
+      "size": [
+        384,
+        577
+      ]
+    },
+    {
+      "file": "production/user-variants-series03/continuation-20261207b/browser/series03-bronze-engraved-run-left-canvas.png",
+      "sha256": "f926535b238385bb624c2e6113467983755cb66d503f495851a3adbff8d34ec7",
+      "size": [
+        384,
+        577
+      ]
+    },
+    {
+      "file": "production/user-variants-series03/continuation-20261207b/browser/series03-green-chitin-warrior-idle-right-dom.png",
+      "sha256": "d4126d7325da11364969fba96d61f44b84c754c7cf7534a6725b640c255b4dd4",
+      "size": [
+        384,
+        577
+      ]
+    },
+    {
+      "file": "production/user-variants-series03/continuation-20261207b/browser/series03-green-chitin-warrior-idle-left-dom.png",
+      "sha256": "c0c4ce8d0d7b82dc0f896bdad7177de9a768f009554afadd39c49caba3ae6343",
+      "size": [
+        384,
+        577
+      ]
+    },
+    {
+      "file": "production/user-variants-series03/continuation-20261207b/browser/series03-green-chitin-warrior-run-right-dom.png",
+      "sha256": "d26220fda65364cead0f062df53fffb893bc4589bd99ec834ec0b67f5e1c2605",
+      "size": [
+        384,
+        577
+      ]
+    },
+    {
+      "file": "production/user-variants-series03/continuation-20261207b/browser/series03-green-chitin-warrior-run-left-dom.png",
+      "sha256": "72b35de014341e6f77d22a6270872252d43cb0540a62b397558e36f465d57bea",
+      "size": [
+        384,
+        577
+      ]
+    },
+    {
+      "file": "production/user-variants-series03/continuation-20261207b/browser/series03-green-chitin-warrior-underbody-run-right-dom.png",
+      "sha256": "1515082154cf72a014f5ed68c25e297909d4d145652574a57504e8453b333ca3",
+      "size": [
+        384,
+        577
+      ]
+    },
+    {
+      "file": "production/user-variants-series03/continuation-20261207b/browser/series03-green-chitin-warrior-underbody-run-left-dom.png",
+      "sha256": "6ff3f0fb5f267c75cfd053065a99b966fffb6d630e75dae7b585647c8e169925",
+      "size": [
+        384,
+        577
+      ]
+    },
+    {
+      "file": "production/user-variants-series03/continuation-20261207b/browser/series03-green-chitin-warrior-underbody-run-right-canvas.png",
+      "sha256": "52b2813eaf3aa38c74af7f2b4be425c5addbceb821a5e83da736e2ba41b385c0",
+      "size": [
+        384,
+        577
+      ]
+    },
+    {
+      "file": "production/user-variants-series03/continuation-20261207b/browser/series03-green-chitin-warrior-underbody-run-left-canvas.png",
+      "sha256": "6797a0ece002bb88571fba48c7ddfa7bd22133a3d167c143ceaf23df8e9fd530",
+      "size": [
+        384,
+        577
+      ]
+    },
+    {
+      "file": "production/user-variants-series03/continuation-20261207b/browser/series03-green-chitin-warrior-idle-right-canvas.png",
+      "sha256": "ee4c3cb1e2be766c6e2521ea8b46735912d2dd7bccc4c157dcf6dcbf2dc028bd",
+      "size": [
+        384,
+        577
+      ]
+    },
+    {
+      "file": "production/user-variants-series03/continuation-20261207b/browser/series03-green-chitin-warrior-idle-left-canvas.png",
+      "sha256": "55d58a79ac96cec5479515e0fc37efa1c80c335867efd03a6008f9e62972c081",
+      "size": [
+        384,
+        577
+      ]
+    },
+    {
+      "file": "production/user-variants-series03/continuation-20261207b/browser/series03-green-chitin-warrior-run-right-canvas.png",
+      "sha256": "e6c25fc3921f29136ab500439171b38fb8060060716f8612d55a713fcc6a6ca3",
+      "size": [
+        384,
+        577
+      ]
+    },
+    {
+      "file": "production/user-variants-series03/continuation-20261207b/browser/series03-green-chitin-warrior-run-left-canvas.png",
+      "sha256": "b6ccb6cbc2df28671f36e36dfd9dd09e6cb9e0660169e29e2a8ea5cb75c23ebb",
+      "size": [
+        384,
+        577
+      ]
+    },
+    {
+      "file": "production/user-variants-series03/continuation-20261207b/browser/series03-green-chitin-warrior-underbody-dom.png",
+      "sha256": "7d251f804c5d7b41651b1d75fc79fe8dc7c9405529c89f3b89b61503142385cf",
+      "size": [
+        384,
+        577
+      ]
+    },
+    {
+      "file": "production/user-variants-series03/continuation-20261207b/browser/series03-green-chitin-warrior-underbody-canvas.png",
+      "sha256": "27a871d77b6b60e04f9bca4f03792edbad1312abdd2b4fc4a8c2f9bb6ee907be",
+      "size": [
+        384,
+        577
+      ]
+    },
+    {
+      "file": "production/user-variants-series03/continuation-20261207b/browser/series03-phg-halfmask-jade-sash-idle-right-dom.png",
+      "sha256": "ff96d2b65487a4e0e24a0647d859c2ee3e7f3966ee4c7e17ab189c1c3314de57",
+      "size": [
+        384,
+        577
+      ]
+    },
+    {
+      "file": "production/user-variants-series03/continuation-20261207b/browser/series03-phg-halfmask-jade-sash-idle-left-dom.png",
+      "sha256": "99059b9fba6c857f362d3315f5b5f4775aae34ea85c730a0c6a16d7725e9b800",
+      "size": [
+        384,
+        577
+      ]
+    },
+    {
+      "file": "production/user-variants-series03/continuation-20261207b/browser/series03-phg-halfmask-jade-sash-run-right-dom.png",
+      "sha256": "b47e4909ecca36d47764886a2b46357cad9578603894ab53b8f68769827c7f2f",
+      "size": [
+        384,
+        577
+      ]
+    },
+    {
+      "file": "production/user-variants-series03/continuation-20261207b/browser/series03-phg-halfmask-jade-sash-run-left-dom.png",
+      "sha256": "eaa1a18b07fa85230c0bd77411c1bb9f5ff89c80eb9003ac84e0a585a062ba98",
+      "size": [
+        384,
+        577
+      ]
+    },
+    {
+      "file": "production/user-variants-series03/continuation-20261207b/browser/series03-phg-halfmask-jade-sash-underbody-run-right-dom.png",
+      "sha256": "11d91431c107444832e5802d1748298e1b3d7a560803b68f2ee36db5fc274846",
+      "size": [
+        384,
+        577
+      ]
+    },
+    {
+      "file": "production/user-variants-series03/continuation-20261207b/browser/series03-phg-halfmask-jade-sash-underbody-run-left-dom.png",
+      "sha256": "f8324fc0981386edc703d66626eea53b5af2e1d944a509b943dd556e31418850",
+      "size": [
+        384,
+        577
+      ]
+    },
+    {
+      "file": "production/user-variants-series03/continuation-20261207b/browser/series03-phg-halfmask-jade-sash-underbody-run-right-canvas.png",
+      "sha256": "e601908206be37708c1062bb511ac099d79fa53693b4ab9b943ccbc8b21ca0cd",
+      "size": [
+        384,
+        577
+      ]
+    },
+    {
+      "file": "production/user-variants-series03/continuation-20261207b/browser/series03-phg-halfmask-jade-sash-underbody-run-left-canvas.png",
+      "sha256": "b4aeefa85f60049228237c6914780cb7120451be87f3b0f04ad9b9f8302f2638",
+      "size": [
+        384,
+        577
+      ]
+    },
+    {
+      "file": "production/user-variants-series03/continuation-20261207b/browser/series03-phg-halfmask-jade-sash-idle-right-canvas.png",
+      "sha256": "a02d838aec13b752b9999e05f1541164a621e846f84c353d3735e49a99006150",
+      "size": [
+        384,
+        577
+      ]
+    },
+    {
+      "file": "production/user-variants-series03/continuation-20261207b/browser/series03-phg-halfmask-jade-sash-idle-left-canvas.png",
+      "sha256": "58cc98fd4a7033edfc0bf245066ef1731e9f58a65824eb9c8a84777ff74307a1",
+      "size": [
+        384,
+        577
+      ]
+    },
+    {
+      "file": "production/user-variants-series03/continuation-20261207b/browser/series03-phg-halfmask-jade-sash-run-right-canvas.png",
+      "sha256": "2096ae9a2b63031c529e4ce77d65831a6c1a26b7a351ac51c9b7b7c5760948ea",
+      "size": [
+        384,
+        577
+      ]
+    },
+    {
+      "file": "production/user-variants-series03/continuation-20261207b/browser/series03-phg-halfmask-jade-sash-run-left-canvas.png",
+      "sha256": "0e325483a364e7de5cb8335de6ffd2c076325bb46863dbc2fd2a3e036f971b4a",
+      "size": [
+        384,
+        577
+      ]
+    },
+    {
+      "file": "production/user-variants-series03/continuation-20261207b/browser/series03-green-axe-warrior-idle-right-dom.png",
+      "sha256": "b23ff94088f5d6a8cf5458355bd61e82ffa361a6b47a5d05cc777b3da5858eca",
+      "size": [
+        384,
+        577
+      ]
+    },
+    {
+      "file": "production/user-variants-series03/continuation-20261207b/browser/series03-green-axe-warrior-idle-left-dom.png",
+      "sha256": "0e57d032e1b681b295c2f1d6bd862dfc935ab3f9bee4ddf418285e6aab15be80",
+      "size": [
+        384,
+        577
+      ]
+    },
+    {
+      "file": "production/user-variants-series03/continuation-20261207b/browser/series03-green-axe-warrior-run-right-dom.png",
+      "sha256": "5b0d94c2757e6128284cf72f672a0e62ce2d7f10b5ed3ec5f68573f14055ade0",
+      "size": [
+        384,
+        577
+      ]
+    },
+    {
+      "file": "production/user-variants-series03/continuation-20261207b/browser/series03-green-axe-warrior-run-left-dom.png",
+      "sha256": "c85c246d4eb8d22430f9063eaaa84ee4058f3445faa2702a05fa06bffc43e157",
+      "size": [
+        384,
+        577
+      ]
+    },
+    {
+      "file": "production/user-variants-series03/continuation-20261207b/browser/series03-green-axe-warrior-underbody-run-right-dom.png",
+      "sha256": "8138460ce6d5ea9bfedcca44fee67b40257672169735bab1faee667fbad1ea5a",
+      "size": [
+        384,
+        577
+      ]
+    },
+    {
+      "file": "production/user-variants-series03/continuation-20261207b/browser/series03-green-axe-warrior-underbody-run-left-dom.png",
+      "sha256": "d8c07d806c87c2b42b27463db7c3465b974b736cff1af52b2a1fe82d44388162",
+      "size": [
+        384,
+        577
+      ]
+    },
+    {
+      "file": "production/user-variants-series03/continuation-20261207b/browser/series03-green-axe-warrior-underbody-run-right-canvas.png",
+      "sha256": "46d5190946b51bba117387c03ea6e79a78b34423c4bed87100f3e81743ef37d1",
+      "size": [
+        384,
+        577
+      ]
+    },
+    {
+      "file": "production/user-variants-series03/continuation-20261207b/browser/series03-green-axe-warrior-underbody-run-left-canvas.png",
+      "sha256": "10238352ec24028cd57d345cee0fd8f4e732050a0f112b181aeaa78c59ab7996",
+      "size": [
+        384,
+        577
+      ]
+    },
+    {
+      "file": "production/user-variants-series03/continuation-20261207b/browser/series03-green-axe-warrior-idle-right-canvas.png",
+      "sha256": "dca2a3eaba9fb7547f525de9d49196f85269f63292fa0c45df074d96eb9913c7",
+      "size": [
+        384,
+        577
+      ]
+    },
+    {
+      "file": "production/user-variants-series03/continuation-20261207b/browser/series03-green-axe-warrior-idle-left-canvas.png",
+      "sha256": "d34a0326c93a3628794faae5193ab53d1ac7af1b20955ee9f187a6e8bca0dbfc",
+      "size": [
+        384,
+        577
+      ]
+    },
+    {
+      "file": "production/user-variants-series03/continuation-20261207b/browser/series03-green-axe-warrior-run-right-canvas.png",
+      "sha256": "b399c5b2a366118f266ab43f86af346e6547afd5bbba32ad3583a00d3f7ba844",
+      "size": [
+        384,
+        577
+      ]
+    },
+    {
+      "file": "production/user-variants-series03/continuation-20261207b/browser/series03-green-axe-warrior-run-left-canvas.png",
+      "sha256": "e07c457b7df56fe8d8e106b672a8a70f1dbc3a4914ed696eb350a0b19264b2e2",
+      "size": [
+        384,
+        577
+      ]
+    },
+    {
+      "file": "production/user-variants-series03/continuation-20261207b/browser/series03-bone-crown-lineart-run-right-dom.png",
+      "sha256": "257a8c9429de3fbe6da735934f221fc3ca54f13d42e41056d9f5c70e823caf7c",
+      "size": [
+        384,
+        577
+      ]
+    },
+    {
+      "file": "production/user-variants-series03/continuation-20261207b/browser/series03-gold-trophy-red-cape-run-right-dom.png",
+      "sha256": "263e4b26d68d497d57f39d11d37ee8dc080ce1ac057fb2ac5d38b4a602388270",
+      "size": [
+        384,
+        577
+      ]
+    },
+    {
+      "file": "production/user-variants-series03/continuation-20261207b/browser/series03-bone-crown-lineart-run-right-canvas.png",
+      "sha256": "12fc77f2db783a61e1c5f8cc5cb68a1cab91ce730c31885ddf90c621c59c363c",
+      "size": [
+        384,
+        577
+      ]
+    },
+    {
+      "file": "production/user-variants-series03/continuation-20261207b/browser/series03-gold-trophy-red-cape-run-right-canvas.png",
+      "sha256": "44abdd468aad45b207b21c221aa5654212a5a6337037dc94913c6c85b294adbc",
+      "size": [
+        384,
+        577
+      ]
+    },
+    {
+      "file": "production/user-variants-series03/continuation-20261207b/browser/series03-xeno-ribbed-hybrid-run-right-dom.png",
+      "sha256": "db51f5ee0c21d87431938151471676cb6b94ca06bda4f501ac22e7769641e299",
+      "size": [
+        384,
+        577
+      ]
+    },
+    {
+      "file": "production/user-variants-series03/continuation-20261207b/browser/series03-xeno-ribbed-hybrid-run-right-canvas.png",
+      "sha256": "8d75e3f785f21cf290bfd0074042e65f11c6d70107b0e855c1f0fa858202fd6c",
+      "size": [
+        384,
+        577
+      ]
+    }
+  ]
+}

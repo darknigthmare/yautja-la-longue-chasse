@@ -1,0 +1,80 @@
+{
+  "version": 1,
+  "baselineCommit": "ccc8a2fe3eef6db16cdea41c32c177e65c214e2a",
+  "createdAt": "2026-12-08T17:03:21.497Z",
+  "esbuildVersion": "0.28.1",
+  "reason": "GitHub Actions run 48111756888 passed 282 tests and all nine ESLint files, then reported TS2339 and TS7006 from JSON type-predicate narrowing in the new settlement helper.",
+  "correction": "Validate resolution as unknown; the JSON guard and runtime behavior are unchanged. No rule, compiler option or runtime validation was weakened.",
+  "source": {
+    "file": "app/game/systems/shipBoardingCampaignSettlementV15.ts",
+    "beforeSha256": "201e04f51b653ebe9511f5fcd37ffdd9388d30cf5eca1544285a3922a34a34b9",
+    "afterSha256": "660d6cee55dc6b53d040976c5f06e3f5920ac7f379a8c53917c94cc1b0a066f0"
+  },
+  "moduleJavaScript": {
+    "beforeSha256": "e13bc90ddf61c4cfee0e30cf6a2273d8a390880f53c7beda3ca23cbab5932a53",
+    "afterSha256": "e13bc90ddf61c4cfee0e30cf6a2273d8a390880f53c7beda3ca23cbab5932a53",
+    "identical": true
+  },
+  "browserRuntime": {
+    "entryPoint": "scripts/fixtures/ship-boarding-v15.tsx",
+    "baselineSourceOverride": "app/game/systems/shipBoardingCampaignSettlementV15.ts",
+    "options": {
+      "bundle": true,
+      "write": false,
+      "format": "esm",
+      "platform": "browser",
+      "jsx": "automatic",
+      "loader": {
+        ".module.css": "local-css"
+      },
+      "define": {
+        "process.env.NODE_ENV": "\"production\""
+      }
+    },
+    "bundles": [
+      {
+        "file": "harness.js",
+        "bytes": 8490436,
+        "beforeSha256": "2cdea52634507f8fcd7b15e97aaa1889cb4af8fb46a273a980043acaa3b70222",
+        "afterSha256": "2cdea52634507f8fcd7b15e97aaa1889cb4af8fb46a273a980043acaa3b70222",
+        "identical": true
+      },
+      {
+        "file": "harness.css",
+        "bytes": 49849,
+        "beforeSha256": "51453225b414e617267cc78e44b285f4f3ac0dc1dc95b531549d8b0f9569d7ab",
+        "afterSha256": "51453225b414e617267cc78e44b285f4f3ac0dc1dc95b531549d8b0f9569d7ab",
+        "identical": true
+      }
+    ]
+  },
+  "priorBrowserProof": {
+    "report": "production/ship-boarding-v2-20261207/qa-v15/result.json",
+    "sha256": "302f40268f05852d9529fb5ab1bca45cd99ac4e1497a8c24564aac139487d376",
+    "sourceCount": 28,
+    "unchangedSources": 27,
+    "changedSources": [
+      {
+        "file": "app/game/systems/shipBoardingCampaignSettlementV15.ts",
+        "recordedSha256": "201e04f51b653ebe9511f5fcd37ffdd9388d30cf5eca1544285a3922a34a34b9",
+        "currentSha256": "660d6cee55dc6b53d040976c5f06e3f5920ac7f379a8c53917c94cc1b0a066f0"
+      }
+    ],
+    "qualification": "Original browser run remains attached to its recorded source hashes. The corrected TypeScript emits exactly the same JavaScript and CSS browser bundles; no new browser execution is claimed."
+  },
+  "requiredRemoteGate": "Full project npm run typecheck and all nine ESLint files must succeed on the corrected published commit.",
+  "focusedTests": {
+    "command": "node --experimental-strip-types --test --test-concurrency=1 tests/ship-boarding-campaign-settlement-v15.test.mjs tests/ship-boarding-campaign-owner-v15.test.mjs",
+    "exitCode": 0,
+    "passed": 22,
+    "failed": 0,
+    "durationMs": 6379.135715,
+    "log": "typecheck-followup-tests.log",
+    "sha256": "974d8d5cd6e02c9edadb6531a47d40baaca9d371c1bec08d03603aa5af9f4c54"
+  },
+  "focusedLint": {
+    "command": "node --max-old-space-size=1024 node_modules/eslint/bin/eslint.js app/game/systems/shipBoardingCampaignSettlementV15.ts",
+    "exitCode": 0,
+    "output": ""
+  }
+}

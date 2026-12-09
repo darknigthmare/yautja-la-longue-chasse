@@ -1,0 +1,137 @@
+{"elapsedSeconds":10.765912166,"phase":"full-program-created","rootCount":1559,"sourceFileCount":3087,"scopeSha256":"2b0ec1d7f5f752caa5c37cc3c88bcd0c54a1075c85c0e49a267f53d0eaa442ec","memoryKiB":{"rss":1293284,"heapTotal":1174948,"heapUsed":1160502,"external":26151,"arrayBuffers":1287}}
+{"elapsedSeconds":16.212893324,"phase":"whole-program-configuration-options-syntax-globals-checked","diagnosticCount":0,"memoryKiB":{"rss":1672328,"heapTotal":1554540,"heapUsed":1519785,"external":25072,"arrayBuffers":207}}
+{"elapsedSeconds":16.213157753,"phase":"semantic-file-start","index":0,"path":"../../../../tmp/yautja-full-deps/node_modules/typescript/lib/lib.es5.d.ts"}
+{"elapsedSeconds":16.651423263,"phase":"semantic-file-complete","index":0,"path":"../../../../tmp/yautja-full-deps/node_modules/typescript/lib/lib.es5.d.ts","diagnosticCount":0,"memoryKiB":{"rss":1673888,"heapTotal":1545068,"heapUsed":1519543,"external":25072,"arrayBuffers":207}}
+{"elapsedSeconds":16.651593333,"phase":"semantic-file-start","index":1,"path":"../../../../tmp/yautja-full-deps/node_modules/typescript/lib/lib.es2015.d.ts"}
+{"elapsedSeconds":17.09063853,"phase":"semantic-file-complete","index":1,"path":"../../../../tmp/yautja-full-deps/node_modules/typescript/lib/lib.es2015.d.ts","diagnosticCount":0,"memoryKiB":{"rss":1673888,"heapTotal":1540204,"heapUsed":1519543,"external":25072,"arrayBuffers":207}}
+{"elapsedSeconds":17.09078108,"phase":"semantic-file-start","index":2,"path":"../../../../tmp/yautja-full-deps/node_modules/typescript/lib/lib.es2016.d.ts"}
+{"elapsedSeconds":17.530965158,"phase":"semantic-file-complete","index":2,"path":"../../../../tmp/yautja-full-deps/node_modules/typescript/lib/lib.es2016.d.ts","diagnosticCount":0,"memoryKiB":{"rss":1673888,"heapTotal":1539948,"heapUsed":1519541,"external":25072,"arrayBuffers":207}}
+{"elapsedSeconds":17.53111651,"phase":"semantic-file-start","index":3,"path":"../../../../tmp/yautja-full-deps/node_modules/typescript/lib/lib.es2017.d.ts"}
+{"elapsedSeconds":17.952949091,"phase":"semantic-file-complete","index":3,"path":"../../../../tmp/yautja-full-deps/node_modules/typescript/lib/lib.es2017.d.ts","diagnosticCount":0,"memoryKiB":{"rss":1673884,"heapTotal":1540204,"heapUsed":1519573,"external":25072,"arrayBuffers":207}}
+{"elapsedSeconds":17.953084320000002,"phase":"semantic-file-start","index":4,"path":"../../../../tmp/yautja-full-deps/node_modules/typescript/lib/lib.es2018.d.ts"}
+{"elapsedSeconds":18.383001408,"phase":"semantic-file-complete","index":4,"path":"../../../../tmp/yautja-full-deps/node_modules/typescript/lib/lib.es2018.d.ts","diagnosticCount":0,"memoryKiB":{"rss":1673884,"heapTotal":1540204,"heapUsed":1519573,"external":25072,"arrayBuffers":207}}
+{"elapsedSeconds":18.383114404,"phase":"semantic-file-start","index":5,"path":"../../../../tmp/yautja-full-deps/node_modules/typescript/lib/lib.es2019.d.ts"}
+{"elapsedSeconds":18.832338611,"phase":"semantic-file-complete","index":5,"path":"../../../../tmp/yautja-full-deps/node_modules/typescript/lib/lib.es2019.d.ts","diagnosticCount":0,"memoryKiB":{"rss":1673884,"heapTotal":1540204,"heapUsed":1519574,"external":25072,"arrayBuffers":207}}
+{"elapsedSeconds":18.832453169,"phase":"semantic-file-start","index":6,"path":"../../../../tmp/yautja-full-deps/node_modules/typescript/lib/lib.es2020.d.ts"}
+{"elapsedSeconds":19.253364052000002,"phase":"semantic-file-complete","index":6,"path":"../../../../tmp/yautja-full-deps/node_modules/typescript/lib/lib.es2020.d.ts","diagnosticCount":0,"memoryKiB":{"rss":1673884,"heapTotal":1540204,"heapUsed":1519574,"external":25072,"arrayBuffers":207}}
+{"elapsedSeconds":19.253479752,"phase":"semantic-file-start","index":7,"path":"../../../../tmp/yautja-full-deps/node_modules/typescript/lib/lib.es2021.d.ts"}
+{"elapsedSeconds":19.690482206000002,"phase":"semantic-file-complete","index":7,"path":"../../../../tmp/yautja-full-deps/node_modules/typescript/lib/lib.es2021.d.ts","diagnosticCount":0,"memoryKiB":{"rss":1673884,"heapTotal":1540204,"heapUsed":1519574,"external":25072,"arrayBuffers":207}}
+{"elapsedSeconds":19.690631956,"phase":"semantic-file-start","index":8,"path":"../../../../tmp/yautja-full-deps/node_modules/typescript/lib/lib.es2022.d.ts"}
+{"elapsedSeconds":20.133328225,"phase":"semantic-file-complete","index":8,"path":"../../../../tmp/yautja-full-deps/node_modules/typescript/lib/lib.es2022.d.ts","diagnosticCount":0,"memoryKiB":{"rss":1673884,"heapTotal":1540204,"heapUsed":1519583,"external":25072,"arrayBuffers":207}}
+{"elapsedSeconds":20.133446429,"phase":"semantic-file-start","index":9,"path":"../../../../tmp/yautja-full-deps/node_modules/typescript/lib/lib.es2023.d.ts"}
+{"elapsedSeconds":20.594072885000003,"phase":"semantic-file-complete","index":9,"path":"../../../../tmp/yautja-full-deps/node_modules/typescript/lib/lib.es2023.d.ts","diagnosticCount":0,"memoryKiB":{"rss":1673884,"heapTotal":1540204,"heapUsed":1519583,"external":25072,"arrayBuffers":207}}
+{"elapsedSeconds":20.594193693,"phase":"semantic-file-start","index":10,"path":"../../../../tmp/yautja-full-deps/node_modules/typescript/lib/lib.es2024.d.ts"}
+{"elapsedSeconds":21.030492512000002,"phase":"semantic-file-complete","index":10,"path":"../../../../tmp/yautja-full-deps/node_modules/typescript/lib/lib.es2024.d.ts","diagnosticCount":0,"memoryKiB":{"rss":1673884,"heapTotal":1540204,"heapUsed":1519583,"external":25072,"arrayBuffers":207}}
+{"elapsedSeconds":21.030638046,"phase":"semantic-file-start","index":11,"path":"../../../../tmp/yautja-full-deps/node_modules/typescript/lib/lib.esnext.d.ts"}
+{"elapsedSeconds":21.463996078,"phase":"semantic-file-complete","index":11,"path":"../../../../tmp/yautja-full-deps/node_modules/typescript/lib/lib.esnext.d.ts","diagnosticCount":0,"memoryKiB":{"rss":1673884,"heapTotal":1540204,"heapUsed":1519583,"external":25072,"arrayBuffers":207}}
+{"elapsedSeconds":21.464110407,"phase":"semantic-file-start","index":12,"path":"../../../../tmp/yautja-full-deps/node_modules/typescript/lib/lib.dom.d.ts"}
+{"elapsedSeconds":21.904154265000003,"phase":"semantic-file-complete","index":12,"path":"../../../../tmp/yautja-full-deps/node_modules/typescript/lib/lib.dom.d.ts","diagnosticCount":0,"memoryKiB":{"rss":1673884,"heapTotal":1540204,"heapUsed":1519583,"external":25072,"arrayBuffers":207}}
+{"elapsedSeconds":21.904284286000003,"phase":"semantic-file-start","index":13,"path":"../../../../tmp/yautja-full-deps/node_modules/typescript/lib/lib.dom.iterable.d.ts"}
+{"elapsedSeconds":22.343523140000002,"phase":"semantic-file-complete","index":13,"path":"../../../../tmp/yautja-full-deps/node_modules/typescript/lib/lib.dom.iterable.d.ts","diagnosticCount":0,"memoryKiB":{"rss":1673884,"heapTotal":1540204,"heapUsed":1519584,"external":25072,"arrayBuffers":207}}
+{"elapsedSeconds":22.343665679,"phase":"semantic-file-start","index":14,"path":"../../../../tmp/yautja-full-deps/node_modules/typescript/lib/lib.es2015.core.d.ts"}
+{"elapsedSeconds":22.774382061,"phase":"semantic-file-complete","index":14,"path":"../../../../tmp/yautja-full-deps/node_modules/typescript/lib/lib.es2015.core.d.ts","diagnosticCount":0,"memoryKiB":{"rss":1673884,"heapTotal":1540204,"heapUsed":1519584,"external":25072,"arrayBuffers":207}}
+{"elapsedSeconds":22.774493485,"phase":"semantic-file-start","index":15,"path":"../../../../tmp/yautja-full-deps/node_modules/typescript/lib/lib.es2015.collection.d.ts"}
+{"elapsedSeconds":23.219296394,"phase":"semantic-file-complete","index":15,"path":"../../../../tmp/yautja-full-deps/node_modules/typescript/lib/lib.es2015.collection.d.ts","diagnosticCount":0,"memoryKiB":{"rss":1673884,"heapTotal":1540204,"heapUsed":1519584,"external":25072,"arrayBuffers":207}}
+{"elapsedSeconds":23.219410371000002,"phase":"semantic-file-start","index":16,"path":"../../../../tmp/yautja-full-deps/node_modules/typescript/lib/lib.es2015.generator.d.ts"}
+{"elapsedSeconds":23.655581618,"phase":"semantic-file-complete","index":16,"path":"../../../../tmp/yautja-full-deps/node_modules/typescript/lib/lib.es2015.generator.d.ts","diagnosticCount":0,"memoryKiB":{"rss":1673884,"heapTotal":1540204,"heapUsed":1519585,"external":25072,"arrayBuffers":207}}
+{"elapsedSeconds":23.655720903000002,"phase":"semantic-file-start","index":17,"path":"../../../../tmp/yautja-full-deps/node_modules/typescript/lib/lib.es2015.iterable.d.ts"}
+{"elapsedSeconds":24.096387355,"phase":"semantic-file-complete","index":17,"path":"../../../../tmp/yautja-full-deps/node_modules/typescript/lib/lib.es2015.iterable.d.ts","diagnosticCount":0,"memoryKiB":{"rss":1673884,"heapTotal":1540204,"heapUsed":1519585,"external":25072,"arrayBuffers":207}}
+{"elapsedSeconds":24.096501433,"phase":"semantic-file-start","index":18,"path":"../../../../tmp/yautja-full-deps/node_modules/typescript/lib/lib.es2015.promise.d.ts"}
+{"elapsedSeconds":24.544221597,"phase":"semantic-file-complete","index":18,"path":"../../../../tmp/yautja-full-deps/node_modules/typescript/lib/lib.es2015.promise.d.ts","diagnosticCount":0,"memoryKiB":{"rss":1673884,"heapTotal":1540204,"heapUsed":1519585,"external":25072,"arrayBuffers":207}}
+{"elapsedSeconds":24.544330256000002,"phase":"semantic-file-start","index":19,"path":"../../../../tmp/yautja-full-deps/node_modules/typescript/lib/lib.es2015.proxy.d.ts"}
+{"elapsedSeconds":24.982702874,"phase":"semantic-file-complete","index":19,"path":"../../../../tmp/yautja-full-deps/node_modules/typescript/lib/lib.es2015.proxy.d.ts","diagnosticCount":0,"memoryKiB":{"rss":1673884,"heapTotal":1540204,"heapUsed":1519586,"external":25072,"arrayBuffers":207}}
+{"elapsedSeconds":24.982814528000002,"phase":"semantic-file-start","index":20,"path":"../../../../tmp/yautja-full-deps/node_modules/typescript/lib/lib.es2015.reflect.d.ts"}
+{"elapsedSeconds":25.431775191,"phase":"semantic-file-complete","index":20,"path":"../../../../tmp/yautja-full-deps/node_modules/typescript/lib/lib.es2015.reflect.d.ts","diagnosticCount":0,"memoryKiB":{"rss":1673884,"heapTotal":1540204,"heapUsed":1519586,"external":25072,"arrayBuffers":207}}
+{"elapsedSeconds":25.431883831,"phase":"semantic-file-start","index":21,"path":"../../../../tmp/yautja-full-deps/node_modules/typescript/lib/lib.es2015.symbol.d.ts"}
+{"elapsedSeconds":25.880184714,"phase":"semantic-file-complete","index":21,"path":"../../../../tmp/yautja-full-deps/node_modules/typescript/lib/lib.es2015.symbol.d.ts","diagnosticCount":0,"memoryKiB":{"rss":1673884,"heapTotal":1540204,"heapUsed":1519586,"external":25072,"arrayBuffers":207}}
+{"elapsedSeconds":25.880299523,"phase":"semantic-file-start","index":22,"path":"../../../../tmp/yautja-full-deps/node_modules/typescript/lib/lib.es2015.symbol.wellknown.d.ts"}
+{"elapsedSeconds":26.327336452,"phase":"semantic-file-complete","index":22,"path":"../../../../tmp/yautja-full-deps/node_modules/typescript/lib/lib.es2015.symbol.wellknown.d.ts","diagnosticCount":0,"memoryKiB":{"rss":1673884,"heapTotal":1540204,"heapUsed":1519586,"external":25072,"arrayBuffers":207}}
+{"elapsedSeconds":26.327448577,"phase":"semantic-file-start","index":23,"path":"../../../../tmp/yautja-full-deps/node_modules/typescript/lib/lib.es2016.array.include.d.ts"}
+{"elapsedSeconds":26.732586402000003,"phase":"semantic-file-complete","index":23,"path":"../../../../tmp/yautja-full-deps/node_modules/typescript/lib/lib.es2016.array.include.d.ts","diagnosticCount":0,"memoryKiB":{"rss":1673884,"heapTotal":1540204,"heapUsed":1519586,"external":25072,"arrayBuffers":207}}
+{"elapsedSeconds":26.732697756,"phase":"semantic-file-start","index":24,"path":"../../../../tmp/yautja-full-deps/node_modules/typescript/lib/lib.es2016.intl.d.ts"}
+{"elapsedSeconds":27.140151007,"phase":"semantic-file-complete","index":24,"path":"../../../../tmp/yautja-full-deps/node_modules/typescript/lib/lib.es2016.intl.d.ts","diagnosticCount":0,"memoryKiB":{"rss":1673884,"heapTotal":1540204,"heapUsed":1519586,"external":25072,"arrayBuffers":207}}
+{"elapsedSeconds":27.140276342,"phase":"semantic-file-start","index":25,"path":"../../../../tmp/yautja-full-deps/node_modules/typescript/lib/lib.es2017.arraybuffer.d.ts"}
+{"elapsedSeconds":27.561809813,"phase":"semantic-file-complete","index":25,"path":"../../../../tmp/yautja-full-deps/node_modules/typescript/lib/lib.es2017.arraybuffer.d.ts","diagnosticCount":0,"memoryKiB":{"rss":1673884,"heapTotal":1540204,"heapUsed":1519587,"external":25072,"arrayBuffers":207}}
+{"elapsedSeconds":27.561945572,"phase":"semantic-file-start","index":26,"path":"../../../../tmp/yautja-full-deps/node_modules/typescript/lib/lib.es2017.date.d.ts"}
+{"elapsedSeconds":27.971867221,"phase":"semantic-file-complete","index":26,"path":"../../../../tmp/yautja-full-deps/node_modules/typescript/lib/lib.es2017.date.d.ts","diagnosticCount":0,"memoryKiB":{"rss":1673884,"heapTotal":1540204,"heapUsed":1519587,"external":25072,"arrayBuffers":207}}
+{"elapsedSeconds":27.971978614,"phase":"semantic-file-start","index":27,"path":"../../../../tmp/yautja-full-deps/node_modules/typescript/lib/lib.es2017.object.d.ts"}
+{"elapsedSeconds":28.391459516,"phase":"semantic-file-complete","index":27,"path":"../../../../tmp/yautja-full-deps/node_modules/typescript/lib/lib.es2017.object.d.ts","diagnosticCount":0,"memoryKiB":{"rss":1673884,"heapTotal":1540204,"heapUsed":1519587,"external":25072,"arrayBuffers":207}}
+{"elapsedSeconds":28.391589697,"phase":"semantic-file-start","index":28,"path":"../../../../tmp/yautja-full-deps/node_modules/typescript/lib/lib.es2017.sharedmemory.d.ts"}
+{"elapsedSeconds":28.821243864,"phase":"semantic-file-complete","index":28,"path":"../../../../tmp/yautja-full-deps/node_modules/typescript/lib/lib.es2017.sharedmemory.d.ts","diagnosticCount":0,"memoryKiB":{"rss":1673884,"heapTotal":1540204,"heapUsed":1519587,"external":25072,"arrayBuffers":207}}
+{"elapsedSeconds":28.821360586,"phase":"semantic-file-start","index":29,"path":"../../../../tmp/yautja-full-deps/node_modules/typescript/lib/lib.es2017.string.d.ts"}
+{"elapsedSeconds":29.268239152000003,"phase":"semantic-file-complete","index":29,"path":"../../../../tmp/yautja-full-deps/node_modules/typescript/lib/lib.es2017.string.d.ts","diagnosticCount":0,"memoryKiB":{"rss":1673884,"heapTotal":1540204,"heapUsed":1519588,"external":25072,"arrayBuffers":207}}
+{"elapsedSeconds":29.268354341000002,"phase":"semantic-file-start","index":30,"path":"../../../../tmp/yautja-full-deps/node_modules/typescript/lib/lib.es2017.intl.d.ts"}
+{"elapsedSeconds":29.709310625,"phase":"semantic-file-complete","index":30,"path":"../../../../tmp/yautja-full-deps/node_modules/typescript/lib/lib.es2017.intl.d.ts","diagnosticCount":0,"memoryKiB":{"rss":1673884,"heapTotal":1540204,"heapUsed":1519588,"external":25072,"arrayBuffers":207}}
+{"elapsedSeconds":29.709426916,"phase":"semantic-file-start","index":31,"path":"../../../../tmp/yautja-full-deps/node_modules/typescript/lib/lib.es2017.typedarrays.d.ts"}
+{"elapsedSeconds":30.150141304,"phase":"semantic-file-complete","index":31,"path":"../../../../tmp/yautja-full-deps/node_modules/typescript/lib/lib.es2017.typedarrays.d.ts","diagnosticCount":0,"memoryKiB":{"rss":1673884,"heapTotal":1540204,"heapUsed":1519588,"external":25072,"arrayBuffers":207}}
+{"elapsedSeconds":30.150259107,"phase":"semantic-file-start","index":32,"path":"../../../../tmp/yautja-full-deps/node_modules/typescript/lib/lib.es2018.asyncgenerator.d.ts"}
+{"elapsedSeconds":30.606057635000003,"phase":"semantic-file-complete","index":32,"path":"../../../../tmp/yautja-full-deps/node_modules/typescript/lib/lib.es2018.asyncgenerator.d.ts","diagnosticCount":0,"memoryKiB":{"rss":1673884,"heapTotal":1540204,"heapUsed":1519589,"external":25072,"arrayBuffers":207}}
+{"elapsedSeconds":30.606223109000002,"phase":"semantic-file-start","index":33,"path":"../../../../tmp/yautja-full-deps/node_modules/typescript/lib/lib.es2018.asynciterable.d.ts"}
+{"elapsedSeconds":31.047756021,"phase":"semantic-file-complete","index":33,"path":"../../../../tmp/yautja-full-deps/node_modules/typescript/lib/lib.es2018.asynciterable.d.ts","diagnosticCount":0,"memoryKiB":{"rss":1673884,"heapTotal":1540204,"heapUsed":1519589,"external":25072,"arrayBuffers":207}}
+{"elapsedSeconds":31.047869017,"phase":"semantic-file-start","index":34,"path":"../../../../tmp/yautja-full-deps/node_modules/typescript/lib/lib.es2018.intl.d.ts"}
+{"elapsedSeconds":31.492542815,"phase":"semantic-file-complete","index":34,"path":"../../../../tmp/yautja-full-deps/node_modules/typescript/lib/lib.es2018.intl.d.ts","diagnosticCount":0,"memoryKiB":{"rss":1673884,"heapTotal":1540204,"heapUsed":1519589,"external":25072,"arrayBuffers":207}}
+{"elapsedSeconds":31.492666226,"phase":"semantic-file-start","index":35,"path":"../../../../tmp/yautja-full-deps/node_modules/typescript/lib/lib.es2018.promise.d.ts"}
+{"elapsedSeconds":31.929443542,"phase":"semantic-file-complete","index":35,"path":"../../../../tmp/yautja-full-deps/node_modules/typescript/lib/lib.es2018.promise.d.ts","diagnosticCount":0,"memoryKiB":{"rss":1673884,"heapTotal":1540204,"heapUsed":1519590,"external":25072,"arrayBuffers":207}}
+{"elapsedSeconds":31.929641193,"phase":"semantic-file-start","index":36,"path":"../../../../tmp/yautja-full-deps/node_modules/typescript/lib/lib.es2018.regexp.d.ts"}
+{"elapsedSeconds":32.372621584,"phase":"semantic-file-complete","index":36,"path":"../../../../tmp/yautja-full-deps/node_modules/typescript/lib/lib.es2018.regexp.d.ts","diagnosticCount":0,"memoryKiB":{"rss":1673884,"heapTotal":1540204,"heapUsed":1519590,"external":25072,"arrayBuffers":207}}
+{"elapsedSeconds":32.372733208,"phase":"semantic-file-start","index":37,"path":"../../../../tmp/yautja-full-deps/node_modules/typescript/lib/lib.es2019.array.d.ts"}
+{"elapsedSeconds":32.810124777999995,"phase":"semantic-file-complete","index":37,"path":"../../../../tmp/yautja-full-deps/node_modules/typescript/lib/lib.es2019.array.d.ts","diagnosticCount":0,"memoryKiB":{"rss":1673884,"heapTotal":1540204,"heapUsed":1519590,"external":25072,"arrayBuffers":207}}
+{"elapsedSeconds":32.810238594999994,"phase":"semantic-file-start","index":38,"path":"../../../../tmp/yautja-full-deps/node_modules/typescript/lib/lib.es2019.object.d.ts"}
+{"elapsedSeconds":33.26025693,"phase":"semantic-file-complete","index":38,"path":"../../../../tmp/yautja-full-deps/node_modules/typescript/lib/lib.es2019.object.d.ts","diagnosticCount":0,"memoryKiB":{"rss":1673884,"heapTotal":1540204,"heapUsed":1519590,"external":25072,"arrayBuffers":207}}
+{"elapsedSeconds":33.260383886999996,"phase":"semantic-file-start","index":39,"path":"../../../../tmp/yautja-full-deps/node_modules/typescript/lib/lib.es2019.string.d.ts"}
+{"elapsedSeconds":33.702309045999996,"phase":"semantic-file-complete","index":39,"path":"../../../../tmp/yautja-full-deps/node_modules/typescript/lib/lib.es2019.string.d.ts","diagnosticCount":0,"memoryKiB":{"rss":1673884,"heapTotal":1540204,"heapUsed":1519590,"external":25072,"arrayBuffers":207}}
+{"elapsedSeconds":33.702425297,"phase":"semantic-file-start","index":40,"path":"../../../../tmp/yautja-full-deps/node_modules/typescript/lib/lib.es2019.symbol.d.ts"}
+{"elapsedSeconds":34.14205690199999,"phase":"semantic-file-complete","index":40,"path":"../../../../tmp/yautja-full-deps/node_modules/typescript/lib/lib.es2019.symbol.d.ts","diagnosticCount":0,"memoryKiB":{"rss":1673884,"heapTotal":1540204,"heapUsed":1519591,"external":25072,"arrayBuffers":207}}
+{"elapsedSeconds":34.142169798,"phase":"semantic-file-start","index":41,"path":"../../../../tmp/yautja-full-deps/node_modules/typescript/lib/lib.es2019.intl.d.ts"}
+{"elapsedSeconds":34.567147566,"phase":"semantic-file-complete","index":41,"path":"../../../../tmp/yautja-full-deps/node_modules/typescript/lib/lib.es2019.intl.d.ts","diagnosticCount":0,"memoryKiB":{"rss":1673884,"heapTotal":1540204,"heapUsed":1519591,"external":25072,"arrayBuffers":207}}
+{"elapsedSeconds":34.567257608,"phase":"semantic-file-start","index":42,"path":"../../../../tmp/yautja-full-deps/node_modules/typescript/lib/lib.es2020.bigint.d.ts"}
+{"elapsedSeconds":34.999131512,"phase":"semantic-file-complete","index":42,"path":"../../../../tmp/yautja-full-deps/node_modules/typescript/lib/lib.es2020.bigint.d.ts","diagnosticCount":0,"memoryKiB":{"rss":1673884,"heapTotal":1540204,"heapUsed":1519591,"external":25072,"arrayBuffers":207}}
+{"elapsedSeconds":34.999243156,"phase":"semantic-file-start","index":43,"path":"../../../../tmp/yautja-full-deps/node_modules/typescript/lib/lib.es2020.date.d.ts"}
+{"elapsedSeconds":35.438858359,"phase":"semantic-file-complete","index":43,"path":"../../../../tmp/yautja-full-deps/node_modules/typescript/lib/lib.es2020.date.d.ts","diagnosticCount":0,"memoryKiB":{"rss":1673884,"heapTotal":1540204,"heapUsed":1519592,"external":25072,"arrayBuffers":207}}
+{"elapsedSeconds":35.439099623999994,"phase":"semantic-file-start","index":44,"path":"../../../../tmp/yautja-full-deps/node_modules/typescript/lib/lib.es2020.promise.d.ts"}
+{"elapsedSeconds":35.887478789999996,"phase":"semantic-file-complete","index":44,"path":"../../../../tmp/yautja-full-deps/node_modules/typescript/lib/lib.es2020.promise.d.ts","diagnosticCount":0,"memoryKiB":{"rss":1673884,"heapTotal":1540204,"heapUsed":1519592,"external":25072,"arrayBuffers":207}}
+{"elapsedSeconds":35.887615391,"phase":"semantic-file-start","index":45,"path":"../../../../tmp/yautja-full-deps/node_modules/typescript/lib/lib.es2020.sharedmemory.d.ts"}
+{"elapsedSeconds":36.325124525999996,"phase":"semantic-file-complete","index":45,"path":"../../../../tmp/yautja-full-deps/node_modules/typescript/lib/lib.es2020.sharedmemory.d.ts","diagnosticCount":0,"memoryKiB":{"rss":1673884,"heapTotal":1540204,"heapUsed":1519592,"external":25072,"arrayBuffers":207}}
+{"elapsedSeconds":36.325247767,"phase":"semantic-file-start","index":46,"path":"../../../../tmp/yautja-full-deps/node_modules/typescript/lib/lib.es2020.string.d.ts"}
+{"elapsedSeconds":36.757577321999996,"phase":"semantic-file-complete","index":46,"path":"../../../../tmp/yautja-full-deps/node_modules/typescript/lib/lib.es2020.string.d.ts","diagnosticCount":0,"memoryKiB":{"rss":1673840,"heapTotal":1540460,"heapUsed":1519617,"external":25072,"arrayBuffers":207}}
+{"elapsedSeconds":36.757700402999994,"phase":"semantic-file-start","index":47,"path":"../../../../tmp/yautja-full-deps/node_modules/typescript/lib/lib.es2020.symbol.wellknown.d.ts"}
+{"elapsedSeconds":37.19594373899999,"phase":"semantic-file-complete","index":47,"path":"../../../../tmp/yautja-full-deps/node_modules/typescript/lib/lib.es2020.symbol.wellknown.d.ts","diagnosticCount":0,"memoryKiB":{"rss":1673840,"heapTotal":1540204,"heapUsed":1519617,"external":25072,"arrayBuffers":207}}
+{"elapsedSeconds":37.196056864999996,"phase":"semantic-file-start","index":48,"path":"../../../../tmp/yautja-full-deps/node_modules/typescript/lib/lib.es2020.intl.d.ts"}
+{"elapsedSeconds":37.672495219,"phase":"semantic-file-complete","index":48,"path":"../../../../tmp/yautja-full-deps/node_modules/typescript/lib/lib.es2020.intl.d.ts","diagnosticCount":0,"memoryKiB":{"rss":1673840,"heapTotal":1540204,"heapUsed":1519619,"external":25072,"arrayBuffers":207}}
+{"elapsedSeconds":37.673231912999995,"phase":"semantic-file-start","index":49,"path":"../../../../tmp/yautja-full-deps/node_modules/typescript/lib/lib.es2020.number.d.ts"}
+{"elapsedSeconds":38.112898871999995,"phase":"semantic-file-complete","index":49,"path":"../../../../tmp/yautja-full-deps/node_modules/typescript/lib/lib.es2020.number.d.ts","diagnosticCount":0,"memoryKiB":{"rss":1673840,"heapTotal":1540204,"heapUsed":1519618,"external":25072,"arrayBuffers":207}}
+{"elapsedSeconds":38.113021903,"phase":"semantic-file-start","index":50,"path":"../../../../tmp/yautja-full-deps/node_modules/typescript/lib/lib.es2021.promise.d.ts"}
+{"elapsedSeconds":38.552359577999994,"phase":"semantic-file-complete","index":50,"path":"../../../../tmp/yautja-full-deps/node_modules/typescript/lib/lib.es2021.promise.d.ts","diagnosticCount":0,"memoryKiB":{"rss":1673840,"heapTotal":1540204,"heapUsed":1519618,"external":25072,"arrayBuffers":207}}
+{"elapsedSeconds":38.552459836,"phase":"semantic-file-start","index":51,"path":"../../../../tmp/yautja-full-deps/node_modules/typescript/lib/lib.es2021.string.d.ts"}
+{"elapsedSeconds":38.992649328,"phase":"semantic-file-complete","index":51,"path":"../../../../tmp/yautja-full-deps/node_modules/typescript/lib/lib.es2021.string.d.ts","diagnosticCount":0,"memoryKiB":{"rss":1673840,"heapTotal":1540204,"heapUsed":1519618,"external":25072,"arrayBuffers":207}}
+{"elapsedSeconds":38.99275019699999,"phase":"semantic-file-start","index":52,"path":"../../../../tmp/yautja-full-deps/node_modules/typescript/lib/lib.es2021.weakref.d.ts"}
+{"elapsedSeconds":39.439224970999994,"phase":"semantic-file-complete","index":52,"path":"../../../../tmp/yautja-full-deps/node_modules/typescript/lib/lib.es2021.weakref.d.ts","diagnosticCount":0,"memoryKiB":{"rss":1673840,"heapTotal":1540204,"heapUsed":1519618,"external":25072,"arrayBuffers":207}}
+{"elapsedSeconds":39.439324637999995,"phase":"semantic-file-start","index":53,"path":"../../../../tmp/yautja-full-deps/node_modules/typescript/lib/lib.es2021.intl.d.ts"}
+{"elapsedSeconds":39.86856626499999,"phase":"semantic-file-complete","index":53,"path":"../../../../tmp/yautja-full-deps/node_modules/typescript/lib/lib.es2021.intl.d.ts","diagnosticCount":0,"memoryKiB":{"rss":1673840,"heapTotal":1540204,"heapUsed":1519619,"external":25072,"arrayBuffers":207}}
+{"elapsedSeconds":39.868668736,"phase":"semantic-file-start","index":54,"path":"../../../../tmp/yautja-full-deps/node_modules/typescript/lib/lib.es2022.array.d.ts"}
+{"elapsedSeconds":40.316632291,"phase":"semantic-file-complete","index":54,"path":"../../../../tmp/yautja-full-deps/node_modules/typescript/lib/lib.es2022.array.d.ts","diagnosticCount":0,"memoryKiB":{"rss":1673840,"heapTotal":1540204,"heapUsed":1519619,"external":25072,"arrayBuffers":207}}
+node:assert:152
+  throw new AssertionError(obj);
+  ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+false !== true
+
+    at Object.<anonymous> (/workspace/scratch/80d70c1168ca/audit/homeworld-v241-followup-20261204/delegated-typecheck-api-worker.cjs:109:8)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+    at Module.load (node:internal/modules/cjs/loader:1651:32)
+    at Module._load (node:internal/modules/cjs/loader:1443:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.22.3

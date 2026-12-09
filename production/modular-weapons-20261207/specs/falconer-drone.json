@@ -1,0 +1,148 @@
+{
+  "id": "falconer-drone",
+  "label": "Falconer — drone de reconnaissance",
+  "family": "reconnaissance",
+  "character": "Falconer",
+  "binding": "recon-drone",
+  "source": "production/modular-weapons-20261207/generated/falconer-drone.png",
+  "sourceUrls": [
+    "https://www.machinegun.fr/drone-de-surveillance-de-falconer-predator-bronze-p-53247",
+    "https://store.necaonline.com/blogs/news/closer-look-predators-series-7-camo-cloaked-falconer-predator-action-figure"
+  ],
+  "pivot": {
+    "x": 768,
+    "y": 551
+  },
+  "registration": {
+    "anchor": "companion",
+    "rigPivot": {
+      "x": 218,
+      "y": 229
+    },
+    "longSideRigPx": 68,
+    "rotationDegrees": -90,
+    "status": "working-placement"
+  },
+  "note": "Découpes natives sans redimensionnement. Projection 2D et surfaces cachées interprétées depuis des photos en perspective ; fidélité canonique non certifiée. Géométrie du modèle Hot Toys MMS137, contrôlée contre deux vues de la pièce détachée ; ne fusionne pas les ailes différentes de NECA. Vue frontale complète, nez tourné vers la droite au montage. Ailes séparées pour le rig, ici fixes : aucune cinématique de repli ni fonction offensive n’est inventée.",
+  "sourceView": "reference-derived-orthographic-projection",
+  "parts": [
+    {
+      "id": "body",
+      "label": "Corps, trois optiques et nervures centrales",
+      "pivot": {
+        "x": 768,
+        "y": 551
+      },
+      "region": {
+        "type": "remainder"
+      },
+      "joint": {
+        "type": "fixed"
+      },
+      "role": "body",
+      "z": 3
+    },
+    {
+      "id": "left-wing",
+      "label": "Aile gauche et renforts",
+      "parentId": "body",
+      "pivot": {
+        "x": 446,
+        "y": 416
+      },
+      "region": {
+        "type": "polygon",
+        "points": [
+          [
+            0,
+            0
+          ],
+          [
+            410,
+            0
+          ],
+          [
+            410,
+            348
+          ],
+          [
+            446,
+            386
+          ],
+          [
+            481,
+            440
+          ],
+          [
+            469,
+            486
+          ],
+          [
+            417,
+            496
+          ],
+          [
+            0,
+            496
+          ]
+        ]
+      },
+      "joint": {
+        "type": "fixed"
+      },
+      "role": "wing",
+      "z": 0
+    },
+    {
+      "id": "right-wing",
+      "label": "Aile droite et renforts",
+      "parentId": "body",
+      "pivot": {
+        "x": 1090,
+        "y": 416
+      },
+      "region": {
+        "type": "polygon",
+        "points": [
+          [
+            1126,
+            0
+          ],
+          [
+            1536,
+            0
+          ],
+          [
+            1536,
+            496
+          ],
+          [
+            1119,
+            496
+          ],
+          [
+            1067,
+            486
+          ],
+          [
+            1055,
+            440
+          ],
+          [
+            1090,
+            386
+          ],
+          [
+            1126,
+            348
+          ]
+        ]
+      },
+      "joint": {
+        "type": "fixed"
+      },
+      "role": "wing",
+      "z": 1
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "fighterId": "user-arcade-hunter",
+  "arenaId": "arena-dlc-user-arcade-hunter-duel",
+  "runtimeArenaId": "arena-052-city-in-despair-etude-capcom",
+  "association": "existing-work-setting",
+  "sourceStatus": "resolved",
+  "portrait": {
+    "path": "assets/roster-icon.webp",
+    "original": "/game/sprites/v45/roster-icons/7f4f60ae4a03d3a46da1cbbd18c882819d33d959ad99a50d042193930d11330b.webp",
+    "width": 128,
+    "height": 192,
+    "originalStance": "/game/sprites/v44/user-hunters/7f4f60ae4a03d3a46da1cbbd18c882819d33d959ad99a50d042193930d11330b.png",
+    "stanceSha256": "7f4f60ae4a03d3a46da1cbbd18c882819d33d959ad99a50d042193930d11330b",
+    "defaultVariantId": "arcade-hunter-avec-casque-7f4f60ae4a"
+  },
+  "variants": [
+    {
+      "id": "arcade-hunter-avec-casque-7f4f60ae4a",
+      "name": "Casque porté",
+      "sprite": "/game/sprites/v44/user-hunters/7f4f60ae4a03d3a46da1cbbd18c882819d33d959ad99a50d042193930d11330b.png",
+      "sha256": "7f4f60ae4a03d3a46da1cbbd18c882819d33d959ad99a50d042193930d11330b"
+    },
+    {
+      "id": "arcade-hunter-sans-casque-2051d6f809",
+      "name": "Visage découvert",
+      "sprite": "/game/sprites/v44/user-hunters/2051d6f809c4b8f198d4993d07aae913ab9e9921b4b33bb9a683235b5fb2be89.png",
+      "sha256": "2051d6f809c4b8f198d4993d07aae913ab9e9921b4b33bb9a683235b5fb2be89"
+    }
+  ],
+  "moves": {
+    "light": "Frappe courte · adaptation",
+    "medium": "Frappe moyenne · adaptation",
+    "heavy": "Frappe lourde · adaptation",
+    "technique": "Riposte de duel · adaptation"
+  },
+  "techniqueId": "user-balanced-contact-counter",
+  "sourceUrls": [
+    "https://necaonline.com/2017/07/alien%E2%80%8B-vs-predator%E2%80%8B-arcade-appearance-predators-assortment/",
+    "https://necaonline.com/2017/07/alien%e2%80%8b-vs-predator%e2%80%8b-arcade-appearance-predators-assortment/"
+  ]
+}

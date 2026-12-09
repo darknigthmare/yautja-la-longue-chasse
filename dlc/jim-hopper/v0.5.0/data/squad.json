@@ -1,0 +1,74 @@
+[
+  {
+    "id": "hopper",
+    "name": "Jim Hopper",
+    "callsign": "HOPPER",
+    "role": "Chef d’équipe",
+    "canon": "film",
+    "weapon": "Fusil 5,56 mm (reconstitution générique)",
+    "special": "Commandement / regroupement",
+    "discipline": 96,
+    "tracking": 82,
+    "medical": 10
+  },
+  {
+    "id": "keller",
+    "name": "Thomas Keller",
+    "callsign": "MACE",
+    "role": "Arme automatique",
+    "canon": "original",
+    "weapon": "Arme automatique 5,56 mm (reconstitution)",
+    "special": "Suppression",
+    "discipline": 84,
+    "tracking": 55,
+    "medical": 5
+  },
+  {
+    "id": "alvarez",
+    "name": "Elias Alvarez",
+    "callsign": "ROOK",
+    "role": "Grenadier",
+    "canon": "original",
+    "weapon": "Fusil + lance-grenades (reconstitution)",
+    "special": "Contrôle de zone",
+    "discipline": 86,
+    "tracking": 58,
+    "medical": 5
+  },
+  {
+    "id": "durant",
+    "name": "Neal Durant",
+    "callsign": "SPARROW",
+    "role": "Éclaireur",
+    "canon": "original",
+    "weapon": "Carabine 5,56 mm (reconstitution)",
+    "special": "Observation",
+    "discipline": 91,
+    "tracking": 93,
+    "medical": 6
+  },
+  {
+    "id": "maddox",
+    "name": "Walter Maddox",
+    "callsign": "WIRE",
+    "role": "Radio",
+    "canon": "original",
+    "weapon": "Fusil 5,56 mm (reconstitution)",
+    "special": "Communications",
+    "discipline": 88,
+    "tracking": 61,
+    "medical": 8
+  },
+  {
+    "id": "ramsey",
+    "name": "Isaac Ramsey",
+    "callsign": "DOC",
+    "role": "Médic",
+    "canon": "original",
+    "weapon": "Fusil 5,56 mm (reconstitution)",
+    "special": "Soins",
+    "discipline": 89,
+    "tracking": 63,
+    "medical": 96
+  }
+]

@@ -1,0 +1,18 @@
+.workbench { width: 100%; color: #e8eee8; text-align: left; }
+.workbench h4 { margin: 0 0 .75rem; font-size: 1.15rem; }
+.buttons { display: flex; flex-wrap: wrap; gap: .45rem; margin-block: .65rem; }
+.buttons button, .hint button { border: 1px solid #637765; border-radius: .35rem; background: #18271e; color: inherit; padding: .5rem .7rem; font: inherit; cursor: pointer; }
+.buttons button[aria-pressed="true"] { background: #38503a; border-color: #b7c58d; }
+.buttons button:disabled { opacity: .48; cursor: default; }
+.buttons button:focus-visible, .slider input:focus-visible { outline: 2px solid #d5c996; outline-offset: 3px; }
+.comparison { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); align-items: center; gap: .65rem; min-height: 20rem; background: radial-gradient(ellipse at 42% 42%, #28382f, #0b1510 80%); border: 1px solid #415b49; border-radius: .55rem; padding: .65rem; }
+.worn { display: grid; place-items: center; min-width: 0; height: 28rem; }
+.detail { margin: 0; align-self: center; }
+.detail svg { display: block; width: 100%; height: auto; }
+.detail figcaption { color: #c1ccbf; font-size: .8rem; text-align: center; }
+.hint { color: #c1ccbf; line-height: 1.5; font-size: .9rem; margin-block: .6rem; }
+.slider { display: grid; gap: .4rem; margin-block: .75rem; font-size: .9rem; }
+.slider input { width: 100%; accent-color: #a4bb87; }
+.details { color: #bdc9bc; font-size: .85rem; line-height: 1.5; }
+.details summary { cursor: pointer; padding-block: .5rem; }
+@media (max-width: 560px) { .comparison { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: .15rem; min-height: 14rem; padding: .2rem; } .worn { height: 22rem; } .buttons button { font-size: .85rem; padding: .45rem .55rem; } .detail figcaption { font-size: .65rem; } }

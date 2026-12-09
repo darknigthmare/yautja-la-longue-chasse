@@ -1,0 +1,11 @@
+{
+  "status": "FAIL",
+  "browser": "158.0.8127.0",
+  "failure": "Error: locator.click: Error: strict mode violation: locator('[data-produced-parts=\"jungle-articulated-arm\"]').locator('summary') resolved to 2 elements:\n    1) <summary>Vue complète et 3 pièces séparées</summary> aka getByText('Vue complète et 3 pièces sé').first()\n    2) <summary>Actions et valeurs du modèle</summary> aka locator('.ProducedArsenalSection_details > .ProducedArsenalSection_kitInspector > .ProducedArsenalSection_details > summary')\n\nCall log:\n\u001b[2m  - waiting for locator('[data-produced-parts=\"jungle-articulated-arm\"]').locator('summary')\u001b[22m\n",
+  "results": [],
+  "errors": [],
+  "missing": [],
+  "served": 143,
+  "materializedBaseAssets": [],
+  "notes": "Production components and durable reducer/serializer in an isolated unlocked fixture; not a complete campaign playthrough."
+}

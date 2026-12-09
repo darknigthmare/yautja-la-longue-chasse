@@ -1,0 +1,36 @@
+{
+  "id": "camp-office-background",
+  "label": "Intérieur du bureau du camp de guérilla",
+  "generator": "OpenAI image_gen builtin",
+  "createdAt": "2026-12-05",
+  "prompt": "Create a single landscape 16:9 realistic hand-painted 2D game interior background for the guerrilla camp office in Predator (1987), using the attached movie frame as the direct visual reference. Reconstruct the ROOM ONLY with no people anywhere: rough slatted bamboo walls filtering daylight, weathered timber uprights, rough planked or packed dusty floor, rear simple wooden desk with pale paper documents and a small dark blue enamel cup, a folding wooden chair at the desk, stacks of worn olive gray rectangular storage crates on the right, a low foreground-left table holding rolled maps and paper bundles. Preserve the muted dusty olive, tan, gray palette, sparse improvised jungle-office character and soft daylight through horizontal wall slats. Modestly widen the room to 16:9 and conservatively reconstruct the areas formerly hidden by bodies. Keep the rear desk and right crates readable, foreground available for game UI. No soldiers, no dead bodies, no blood, no weapons, no invented readable labels or modern technology, no poster typography, no collage. One full-bleed environment image.",
+  "transparentRequested": false,
+  "references": [
+    {
+      "role": "film-screencap",
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-185.jpg",
+      "sha256": "ba6c83dbdd5df7fe236819ccb1a03e6e7217ff2fb94e45c47d14b36845dd4663"
+    }
+  ],
+  "file": "assets/camp-office-background.png",
+  "generatedSourceBasename": "exec-7efec7ce-050a-4723-88fb-408ebe5b0c80.png",
+  "sha256": "be631b1cafaa4a83b089a0887cb8cc977bb3ca34c2f2cc540a864813e627a843",
+  "width": 1672,
+  "height": 941,
+  "alphaExtrema": null,
+  "bounds": {
+    "x": 0,
+    "y": 0,
+    "width": 1672,
+    "height": 941
+  },
+  "reviewStatus": "reference-guided-candidate",
+  "humanValidated": false,
+  "canonical1to1Validated": false,
+  "frames": 1,
+  "pixelEdits": [],
+  "limitations": [
+    "Le plan185 montre la pièce en partie cachée par des personnages; le volume dégagé et le sol sont une reconstruction conservatrice.",
+    "Les papiers sont un composant du fond; ce panorama ne produit ni document lisible autonome ni animation de fouille."
+  ]
+}

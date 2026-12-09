@@ -1,0 +1,60 @@
+[
+  {
+    "name": "tests",
+    "command": "node --experimental-strip-types --test --test-concurrency=1 tests/ship-boarding-v1.test.mjs tests/ship-boarding-resolution-v2.test.mjs tests/ship-boarding-journal-v2.test.mjs tests/ship-boarding-resume-v4.test.mjs tests/ship-boarding-crew-v6.test.mjs tests/ship-boarding-crew-physics-v8.test.mjs tests/ship-boarding-captives-v10.test.mjs tests/ship-boarding-captives-v11.test.mjs tests/ship-boarding-captive-combat-v12.test.mjs tests/ship-boarding-rescue-physics-v12.test.mjs tests/ship-boarding-return-physics-v7.test.mjs tests/ship-boarding-native-systems-v13.test.mjs tests/ship-boarding-native-session-v13.test.mjs tests/ship-boarding-native-resume-v13.test.mjs tests/ship-boarding-native-lifecycle-v14.test.mjs tests/ship-boarding-native-resume-v14.test.mjs tests/platform-collision.test.mjs tests/space-travel-boarding-v1.test.mjs tests/hunt-physical-retreat-v1.test.mjs tests/ship-boarding-campaign-settlement-v15.test.mjs tests/ship-boarding-campaign-owner-v15.test.mjs tests/conservation-persistence-ui-v112.test.mjs",
+    "exitCode": 0,
+    "log": "node-tests.log"
+  },
+  {
+    "name": "eslint-modules",
+    "command": "node --max-old-space-size=1024 node_modules/eslint/bin/eslint.js app/game/systems/shipBoardingCampaignSettlementV15.ts scripts/fixtures/ship-boarding-campaign-v15.ts scripts/fixtures/ship-boarding-v15.tsx scripts/qa-ship-boarding-v15.mjs scripts/qa-hunt-lifecycle-browser-v112.mjs tests/ship-boarding-campaign-settlement-v15.test.mjs tests/ship-boarding-campaign-owner-v15.test.mjs tests/conservation-persistence-ui-v112.test.mjs",
+    "exitCode": 0,
+    "log": "eslint-modules.log"
+  },
+  {
+    "name": "typecheck-local-attempt-1",
+    "command": "node --max-old-space-size=3072 node_modules/typescript/bin/tsc --noEmit",
+    "shellExitCode": 137,
+    "signal": "SIGKILL",
+    "diagnosticsProduced": false
+  },
+  {
+    "name": "typecheck-local-attempt-2",
+    "command": "node --max-old-space-size=2048 node_modules/typescript/bin/tsc --noEmit",
+    "shellExitCode": 137,
+    "signal": "SIGKILL",
+    "diagnosticsProduced": false
+  },
+  {
+    "name": "typecheck-local-attempt-3",
+    "command": "node --max-old-space-size=1536 node_modules/typescript/bin/tsc --noEmit",
+    "exitCode": -9,
+    "seconds": 10.022,
+    "peakRssKB": 1612240
+  },
+  {
+    "name": "typecheck-local-attempt-4",
+    "command": "node --max-old-space-size=1024 node_modules/typescript/bin/tsc --noEmit",
+    "exitCode": -6,
+    "seconds": 8.029,
+    "peakRssKB": 1181380
+  },
+  {
+    "name": "eslint-all-local-attempt-1",
+    "command": "node --max-old-space-size=1024 node_modules/eslint/bin/eslint.js app/game/GameClient.tsx app/game/systems/shipBoardingCampaignSettlementV15.ts scripts/fixtures/ship-boarding-campaign-v15.ts scripts/fixtures/ship-boarding-v15.tsx scripts/qa-ship-boarding-v15.mjs scripts/qa-hunt-lifecycle-browser-v112.mjs tests/ship-boarding-campaign-settlement-v15.test.mjs tests/ship-boarding-campaign-owner-v15.test.mjs tests/conservation-persistence-ui-v112.test.mjs",
+    "exitCode": -6,
+    "seconds": 20.806
+  },
+  {
+    "name": "eslint-all-local-attempt-2",
+    "command": "node --max-old-space-size=2048 node_modules/eslint/bin/eslint.js app/game/GameClient.tsx app/game/systems/shipBoardingCampaignSettlementV15.ts scripts/fixtures/ship-boarding-campaign-v15.ts scripts/fixtures/ship-boarding-v15.tsx scripts/qa-ship-boarding-v15.mjs scripts/qa-hunt-lifecycle-browser-v112.mjs tests/ship-boarding-campaign-settlement-v15.test.mjs tests/ship-boarding-campaign-owner-v15.test.mjs tests/conservation-persistence-ui-v112.test.mjs",
+    "exitCode": -9,
+    "seconds": 14.881
+  },
+  {
+    "name": "browser",
+    "command": "TMPDIR=/workspace/scratch/5b16a077591c/qa-v15-tmp DEBUG=pw:browser BOARDING_QA_SOFTWARE_RENDERING=1 CHROMIUM_EXECUTABLE=/tmp/chromium BOARDING_QA_OUTPUT=/workspace/scratch/5b16a077591c/qa-v15-run5 node scripts/qa-ship-boarding-v15.mjs > /workspace/scratch/5b16a077591c/qa-v15-run5-process.log 2>&1",
+    "exitCode": 0,
+    "report": "result.json"
+  }
+]
