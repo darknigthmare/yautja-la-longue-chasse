@@ -23,7 +23,9 @@ on:
       - 'scripts/qa-reserve-hybrid-browser.mjs'
       - 'scripts/qa-reserve-canopy-legacy.mjs'
       - 'scripts/qa-reserve-continuation-browser.mjs'
+      - 'scripts/qa-reserve-habitat-browser.mjs'
       - 'tests/helpers/reserve-rescue-campaign-v1.mjs'
+      - 'tests/helpers/reserve-habitat-campaign-v4.mjs'
       - '.github/workflows/reserve-hunt-tactics.yml'
   pull_request:
     paths:
@@ -47,7 +49,9 @@ on:
       - 'scripts/qa-reserve-hybrid-browser.mjs'
       - 'scripts/qa-reserve-canopy-legacy.mjs'
       - 'scripts/qa-reserve-continuation-browser.mjs'
+      - 'scripts/qa-reserve-habitat-browser.mjs'
       - 'tests/helpers/reserve-rescue-campaign-v1.mjs'
+      - 'tests/helpers/reserve-habitat-campaign-v4.mjs'
       - '.github/workflows/reserve-hunt-tactics.yml'
   workflow_dispatch:
 permissions:
@@ -260,6 +264,10 @@ jobs:
             tests/reserve-hunt-habitat-motion-v2.test.mjs \
             tests/reserve-hunt-rescue-v1.test.mjs \
             tests/reserve-hunt-rescue-campaign-v1.test.mjs \
+            tests/reserve-hunt-habitat-worlds-v2.test.mjs \
+            tests/reserve-hunt-habitat-all-sectors-v3.test.mjs \
+            tests/reserve-hunt-habitat-campaign-v4.test.mjs \
+            tests/reserve-hunt-habitat-renderer-v2.test.mjs \
             tests/game-reserve-v66.test.mjs \
             tests/clan-war-gauntlets-v133.test.mjs \
             tests/gauntlet-mission-v141.test.mjs \
@@ -281,6 +289,8 @@ jobs:
             app/game/systems/reserveHuntTacticsV1.ts \
             app/game/systems/reserveHuntHabitatV1.ts \
             app/game/systems/reserveHuntHabitatWorldsV1.ts \
+            app/game/systems/reserveHuntHabitatWorldsV2.ts \
+            app/game/systems/reserveHuntHabitatGeometryV2.ts \
             app/game/systems/reserveHuntCanopyV1.ts \
             app/game/systems/reserveHuntControlsV3.ts \
             app/game/systems/reserveHuntRescueV1.ts \
@@ -295,11 +305,17 @@ jobs:
             tests/reserve-hunt-habitat-motion-v2.test.mjs \
             tests/reserve-hunt-rescue-v1.test.mjs \
             tests/reserve-hunt-rescue-campaign-v1.test.mjs \
+            tests/reserve-hunt-habitat-worlds-v2.test.mjs \
+            tests/reserve-hunt-habitat-all-sectors-v3.test.mjs \
+            tests/reserve-hunt-habitat-campaign-v4.test.mjs \
+            tests/reserve-hunt-habitat-renderer-v2.test.mjs \
             tests/helpers/reserve-rescue-campaign-v1.mjs \
+            tests/helpers/reserve-habitat-campaign-v4.mjs \
             tests/browser/reserve-hunt-v2.fixture.tsx \
             scripts/qa-reserve-hybrid-browser.mjs \
             scripts/qa-reserve-canopy-legacy.mjs \
             scripts/qa-reserve-continuation-browser.mjs \
+            scripts/qa-reserve-habitat-browser.mjs \
             2>&1 | tee outputs/reserve-hunt-tactics/eslint.log
       - name: Install the Chromium headless shell pinned by playwright-core
         id: browser-install
@@ -322,6 +338,12 @@ jobs:
         env:
           RESERVE_CONTINUATION_QA_OUTPUT: outputs/reserve-hunt-continuation-v3
         run: node scripts/qa-reserve-continuation-browser.mjs 2>&1 | tee outputs/reserve-hunt-tactics/continuation-browser.log
+      - name: Exercise all-sector habitat, projected branches and supported landings
+        if: ${{ !cancelled() && steps.browser-install.outcome == 'success' }}
+        timeout-minutes: 8
+        env:
+          RESERVE_HABITAT_QA_OUTPUT: outputs/reserve-hunt-habitat-v4
+        run: node scripts/qa-reserve-habitat-browser.mjs 2>&1 | tee outputs/reserve-hunt-tactics/habitat-browser.log
       - name: Preserve screenshots, source hashes and reports even on failure
         if: always()
         uses: actions/upload-artifact@v4
@@ -331,5 +353,6 @@ jobs:
             outputs/reserve-hunt-tactics/
             outputs/reserve-hunt-hybrid-v2/
             outputs/reserve-hunt-continuation-v3/
+            outputs/reserve-hunt-habitat-v4/
           retention-days: 14
           if-no-files-found: warn
