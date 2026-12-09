@@ -35,7 +35,8 @@ import { MEDICOMP_PHASE_SECONDS_V270, sampleMedicompV270, solveMedicompRigV270, 
 import { appendHuntBloodV270, createHuntBloodBurstV270, stepHuntBloodV270, drawHuntBloodV270, huntBloodProfileV270,
   type HuntBloodParticleV270 } from "./systems/huntBloodV270";
 import { describeSuspendedCorpseV270, drawSuspendedCorpseV270, drawArticulatedTrophyV270,
-  drawRiggedCampaignTrophyV270, drawFlayedHumanBodyV270, HUMAN_SKULL_ART_V270 } from "./systems/huntRitualPresentationV270";
+  drawRiggedCampaignTrophyV270, drawFlayedHumanBodyV270, HUMAN_SKULL_ART_V270,
+  huntCorpseRenderPassV277, type HuntCorpseRenderPassV277 } from "./systems/huntRitualPresentationV270";
 import { describeHuntSuspensionV271, solveHuntSuspensionRigV271, drawHuntSuspensionV271 } from "./systems/huntSuspensionPresentationV271";
 import { sampleHuntCameraShakeV272 } from "./systems/huntCameraFeedbackV272";
 
@@ -62,6 +63,7 @@ import { trophyHuntVisualForDefinitionId } from "./trophyVisualRegistry";
 import FieldPackV112 from "./FieldPackV112";
 import {drawFieldStashesV112} from "./fieldStashRenderingV112";
 import {carriedFieldSpecimensV112,moveFieldSpecimenV112,fieldStashCanTakeV112,stepFieldStashesV112,fieldStashGeometryValidV112} from "./systems/fieldStashV112";
+import { stepCarcassTransportV277 } from "./systems/carcassTransportV277";
 import { ownsFieldToolV111 } from "./systems/fieldToolsV111";
 import { applyAnatomyDamageV112, anatomyIntegrityV112 } from "./systems/anatomyHarvestV112";
 import { carcassSupportsForWorldV112, carcassSupportAccessibleV112, carcassFitsSocketV112, carcassGeometryV112, CARCASS_HANG_DROP_V112 } from "./systems/carcassSupportsV112";
@@ -7011,7 +7013,7 @@ function renderGame(
 
   drawGuardianAdaptiveField(context, state, palette, reducedMotion);
 
-  drawHuntRiteCorpsesV77(context,state,assets);
+  drawHuntRiteCorpsesV77(context,state,assets,'rear');
   drawFieldStashesV112(context,state.huntRites);
 
   // Enemies, boss and projectiles.
@@ -7343,6 +7345,9 @@ function renderGame(
     }
     drawAimAssist(context, state, loadout, appearance);
   }
+  // An attached body remains visible when the hunter finishes below its hook.
+  // Work targets stay in the rear pass so the native hands/tools cover them.
+  drawHuntRiteCorpsesV77(context,state,assets,'front');
   const meleePhaseLabel = huntMeleePhaseLabel(state.player.melee);
   if (!hunterInsideShip && meleePhaseLabel) {
     const meleeAttack = currentHuntMeleeAttack(state.player.melee);
@@ -8225,7 +8230,7 @@ function riteRuntimeOptionsV112(state:GameState) {
     fieldLoad:()=>fieldLoadV112(carriedFieldSpecimensV112(state.huntRites),state.harvestArmorIdV112??'hunter'),
     specimenPreview,acceptSpecimen:(item:import("./systems/harvestInventoryV112").FieldSpecimenV112)=>specimenPreview(item).accepted};
 }
-function syncCarcassTransportV112(state:GameState):void {
+function syncCarcassTransportV112(state:GameState,delta=0):void {
   const carriedId=state.huntRites.carryingCorpseId;
   if(carriedId&&(state.player.health<=0||!state.player.grounded||state.player.climbing)){
     state.huntRites={...state.huntRites,carryingCorpseId:null};
@@ -8243,8 +8248,11 @@ function syncCarcassTransportV112(state:GameState):void {
       // emitter together when that structure moves or is restored elsewhere.
       if(corpse.hangingAt?.x!==support.x||corpse.hangingAt?.y!==support.y)corpse.hangingAt={x:support.x,y:support.y};
     }else if(state.huntRites.carryingCorpseId===corpse.id){
-      const target={...enemy,x:state.player.x+state.player.width/2+state.player.facing*38-enemy.width/2,y:state.player.y+state.player.height-enemy.height};
-      if(overlapsSolidPlatform(target,state.world.platforms)||huntStructuralBarrierV94({x:enemy.x+enemy.width/2,y:enemy.y+enemy.height/2},{x:target.x+target.width/2,y:target.y+target.height/2},state.world.platforms)){
+      const desired={...enemy,x:state.player.x+state.player.width/2+state.player.facing*38-enemy.width/2,y:state.player.y+state.player.height-enemy.height};
+      const target={...enemy,...stepCarcassTransportV277(enemy,desired,delta)};
+      // The wanted grip must remain reachable even during a zero-time sync;
+      // the bounded intermediate body also needs clear space for its width.
+      if(overlapsSolidPlatform(desired,state.world.platforms)||overlapsSolidPlatform(target,state.world.platforms)||huntStructuralBarrierV94({x:enemy.x+enemy.width/2,y:enemy.y+enemy.height/2},{x:desired.x+desired.width/2,y:desired.y+desired.height/2},state.world.platforms)){
         state.huntRites={...state.huntRites,carryingCorpseId:null};
         announce(state,'Carcasse déposée : espace de portage obstrué.',2);
       }else {enemy.x=target.x;enemy.y=target.y;enemy.riteFallVelocity=0;corpse.x=enemy.x+enemy.width/2;corpse.y=enemy.y+enemy.height;}
@@ -8265,7 +8273,9 @@ function updateHuntRitesV77(state:GameState,delta:number):void {
     // Transport mutates physical anchors below; keep the actual prior attachment
     // so a completed re-hoist can latch audibly without a second ritual receipt.
     corpses: hangingCorpse ? [{ id: hangingCorpse.id, supportId: hangingCorpse.supportId }] : undefined };
-  syncCarcassTransportV112(state);
+  // Only this simulation pass advances a carried body. Receipt/menu syncs may
+  // reconcile attachments, but cannot move it a second time in the same tick.
+  syncCarcassTransportV112(state,delta);
   state.huntRites=stepFieldStashesV112(state.huntRites,state.world,delta);
   state.huntRites=followRiteCorpseAnchorsV77(state.huntRites,state.enemies);
   if (state.phase!=='tracking'&&state.phase!=='target'||state.trophyExtracting) {
@@ -8464,8 +8474,12 @@ function drawHarvestedSkullInHandV270(context: CanvasRenderingContext2D, state: 
   return true;
 }
 
-function drawHuntRiteCorpsesV77(context:CanvasRenderingContext2D,state:GameState,assets:AssetBank):void {
-  for(const support of carcassSupportsForWorldV112(state.world)){
+function drawHuntRiteCorpsesV77(context:CanvasRenderingContext2D,state:GameState,assets:AssetBank,pass?:HuntCorpseRenderPassV277):void {
+  const occluders = pass === 'front' ? [
+    ...state.world.platforms.filter(platform => platform.collision === 'solid'),
+    ...state.world.covers.filter(cover => !state.brokenPillarIds.has(cover.id)),
+  ] : undefined;
+  for(const support of pass === 'front' ? [] : carcassSupportsForWorldV112(state.world)){
     if(Math.abs(support.x-state.player.x)>520)continue;
     context.save();context.strokeStyle='#d3bd8d';context.lineWidth=3;
     context.beginPath();context.moveTo(support.x-15,support.y-12);context.lineTo(support.x,support.y-12);
@@ -8474,6 +8488,7 @@ function drawHuntRiteCorpsesV77(context:CanvasRenderingContext2D,state:GameState
     context.fillText('CROCHET · '+support.maximumMass+' kg',support.x,support.y-20);context.restore();
   }
   for(const corpse of state.huntRites.corpses){
+    if(pass && huntCorpseRenderPassV277(corpse,state.huntRites.operation)!==pass)continue;
     if(corpse.erased)continue;const enemy=state.enemies.find(e=>e.id===corpse.id&&!e.alive&&e.active&&e.health===0&&e.archetype===corpse.sourceEnemyId);
     if(!enemy)continue;
     const v8=ecologyV8EnemyForId(enemy.archetype),v7=enemyV7ForId(enemy.archetype);
@@ -8510,7 +8525,7 @@ function drawHuntRiteCorpsesV77(context:CanvasRenderingContext2D,state:GameState
     if (suspended) {
       withVisionSignature(context, enemyVisionSignature(enemy, state.elapsed, corpse.defeatedAt), () =>
         drawSuspendedCorpseV270(context, suspended, { kind: corpse.kind, flayed: corpse.flayed,
-          reducedGore: state.reducedGore, humanImage: assets.flayedHumanV270, skullRemoved,
+          reducedGore: state.reducedGore, humanImage: assets.flayedHumanV270, skullRemoved, occluders,
           profile: huntBloodProfileV270({ kind: corpse.kind, archetype: corpse.sourceEnemyId, category: (v8 ?? v7)?.category }) }));
     } else if (state.huntRites.carryingCorpseId === corpse.id) {
       context.strokeStyle='#d7c39c';context.lineWidth=2;context.beginPath();
@@ -12446,7 +12461,7 @@ function updateGoreParticles(state: GameState, delta: number): void {
     .filter(cover => !state.brokenPillarIds.has(cover.id))
     .map(cover => ({ ...cover, id: `cover:${cover.id}`, collision: "solid" }))];
   state.goreParticles = stepHuntBloodV270(state.goreParticles, delta,
-    { floorY: state.world.floorY, platforms: surfaces });
+    { floorY: state.world.floorY, platforms: surfaces, reducedMotion: state.reducedMotionV270 });
 }
 
 function pollGamepad(input: InputHub): "focus-lost" | "gamepad-disconnected" | null {

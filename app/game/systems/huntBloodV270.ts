@@ -107,7 +107,11 @@ export function appendHuntBloodV270(previous: readonly HuntBloodParticleV270[], 
   return [...previous, ...burst].slice(-HUNT_BLOOD_LIMIT_V270);
 }
 export interface HuntBloodSurfaceV270 { id?: string; x: number; y: number; width: number; height?: number; collision?: string }
-export interface HuntBloodWorldV270 { floorY: number; platforms?: readonly HuntBloodSurfaceV270[] }
+export interface HuntBloodWorldV270 {
+  floorY: number; platforms?: readonly HuntBloodSurfaceV270[];
+  /** Current accessibility preference, including changes after emission. */
+  reducedMotion?: boolean;
+}
 interface HuntBloodImpactV275 {
   time: number; x: number; y: number; normalX: number; normalY: number;
   support?: HuntBloodSurfaceV270;
@@ -204,6 +208,13 @@ export function stepHuntBloodV270(particles: readonly HuntBloodParticleV270[], d
         particle.life = Math.min(particle.life, .8);
         particle.velocityX = 0; particle.velocityY = 8;
       }
+    }
+    if (!particle.settled && world.reducedMotion) {
+      // Quiet an already flying burst at its current point. Keep its original
+      // alpha budget and never restart that old trajectory when motion returns.
+      particle.stationary = true;
+      particle.velocityX = 0; particle.velocityY = 0;
+      particle.life = Math.min(particle.life, .22);
     }
     if (!particle.settled && !particle.stationary) {
       particle.velocityY += 720 * dt;

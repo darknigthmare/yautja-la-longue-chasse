@@ -72,7 +72,9 @@ const EarthCongoVoiceBank = forwardRef<EarthCongoVoiceBankHandle, {
   function stop() {
     stopped.current = true;
     audio.current?.pause();
-    setMedia("stopped");
+    // Choosing the next phrase/output does not interrupt an already finished
+    // signal or its remaining analysis. Only a live/paused session is stopped.
+    setMedia(previous => previous === "ended" || previous === "failed" ? previous : "stopped");
     setError(false);
   }
 

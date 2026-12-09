@@ -1,12 +1,27 @@
-import type { RiteCorpseV77 } from './ritesOfHuntV77';
+import type { RiteCorpseV77, RiteOperationV77 } from './ritesOfHuntV77';
 import { huntBloodProfileV270, type HuntBloodProfileV270 } from './huntBloodV270.ts';
 
 /** Presentation only. The existing rite owns its real support, collision,
  * duration, honour and stock. No animation callback can complete a rite. */
 export interface RitualPointV270 { x: number; y: number }
+export interface RitualOccluderV277 extends RitualPointV270 { width: number; height: number }
+export type HuntCorpseRenderPassV277 = 'rear' | 'front';
 const clamp = (n: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, n));
 const smooth = (n: number) => { const t = clamp(n, 0, 1); return t * t * (3 - 2 * t); };
 const pointValid = (p: RitualPointV270) => Number.isFinite(p.x) && Number.isFinite(p.y);
+
+/** An attached body remains legible when the hunter finishes under its hook.
+ * Tool work keeps its target behind the hunter's existing hand/tool composite;
+ * neither the attachment nor any collision/reward authority changes layers. */
+export function huntCorpseRenderPassV277(
+  corpse: Pick<RiteCorpseV77, 'id' | 'erased' | 'supportId' | 'hangingAt'>,
+  operation?: Pick<RiteOperationV77, 'corpseId' | 'action'> | null,
+): HuntCorpseRenderPassV277 {
+  if (corpse.erased || !corpse.supportId || !corpse.hangingAt || !pointValid(corpse.hangingAt)) return 'rear';
+  const toolWork = operation?.corpseId === corpse.id &&
+    (operation.action === 'flay' || operation.action === 'hang' || operation.action.startsWith('harvest-'));
+  return toolWork ? 'rear' : 'front';
+}
 export interface SuspendedCorpseV270 {
   anchor: RitualPointV270;
   ankles: RitualPointV270;
@@ -65,6 +80,40 @@ export function describeSuspendedCorpseV270(input: SuspendedCorpseInputV270): Su
   };
 }
 
+/** Conservative world-space bounds include the whole cable curve, crimp and
+ * articulated body. Used only for subtractive clipping, never collision. */
+export function suspendedCorpseVisualBoundsV277(pose: SuspendedCorpseV270): RitualOccluderV277 {
+  const extentX = Math.max(pose.bodyWidth, pose.bodyHeight * .35) + 4;
+  const local = [
+    { x: -extentX, y: -4 }, { x: extentX, y: -4 },
+    { x: -extentX, y: pose.bodyHeight * 1.13 + 4 }, { x: extentX, y: pose.bodyHeight * 1.13 + 4 },
+  ];
+  const cosine = Math.cos(pose.rotation), sine = Math.sin(pose.rotation);
+  const points = [pose.anchor, pose.ankles,
+    { x: (pose.anchor.x + pose.ankles.x) / 2 + pose.cableSlack, y: (pose.anchor.y + pose.ankles.y) / 2 },
+    ...local.map(p => ({ x: pose.ankles.x + p.x * cosine - p.y * sine, y: pose.ankles.y + p.x * sine + p.y * cosine }))];
+  const x = Math.min(...points.map(p => p.x)) - 4, y = Math.min(...points.map(p => p.y)) - 4;
+  return { x, y, width: Math.max(...points.map(p => p.x)) + 4 - x, height: Math.max(...points.map(p => p.y)) + 4 - y };
+}
+
+function clipSuspendedCorpseOccludersV277(context: CanvasRenderingContext2D, pose: SuspendedCorpseV270,
+  occluders?: readonly RitualOccluderV277[]): void {
+  if (!occluders?.length) return;
+  const bounds = suspendedCorpseVisualBoundsV277(pose);
+  for (const obstacle of occluders) {
+    if (![obstacle.x, obstacle.y, obstacle.width, obstacle.height, obstacle.x + obstacle.width,
+      obstacle.y + obstacle.height].every(Number.isFinite) || obstacle.width <= 0 || obstacle.height <= 0) continue;
+    const x = Math.max(bounds.x, obstacle.x), y = Math.max(bounds.y, obstacle.y);
+    const right = Math.min(bounds.x + bounds.width, obstacle.x + obstacle.width);
+    const bottom = Math.min(bounds.y + bounds.height, obstacle.y + obstacle.height);
+    if (right <= x || bottom <= y) continue;
+    // Intersect one subtraction at a time: a single even-odd path containing
+    // overlapping obstacles would incorrectly reveal their shared interior.
+    context.beginPath(); context.rect(bounds.x, bounds.y, bounds.width, bounds.height);
+    context.rect(x, y, right - x, bottom - y); context.clip('evenodd');
+  }
+}
+
 /** Draws restrained inverted anatomy at gameplay scale. This is a procedural
  * fallback, not an approved character sprite or a claim of film-exact anatomy.
  * Species-specific artwork may be supplied by the caller through drawBody. */
@@ -72,11 +121,14 @@ export function drawSuspendedCorpseV270(context: CanvasRenderingContext2D, pose:
   options: { kind: 'human' | 'beast' | 'yautja'; flayed: boolean; reducedGore?: boolean;
     skullRemoved?: boolean;
     profile?: HuntBloodProfileV270;
+    /** Real solid platforms/covers only. Do not mask the mounting support's art. */
+    occluders?: readonly RitualOccluderV277[];
     /** Reviewed alpha sprite, human only; never substituted for alien fauna. */
     humanImage?: CanvasImageSource | null;
     drawBody?: (context: CanvasRenderingContext2D, bounds: { x: number; y: number; width: number; height: number }) => void }): void {
   const { anchor, ankles } = pose;
   context.save();
+  clipSuspendedCorpseOccludersV277(context, pose, options.occluders);
   context.lineCap = 'round'; context.lineJoin = 'round';
   context.strokeStyle = '#141a1a'; context.lineWidth = 3.3;
   context.beginPath(); context.moveTo(anchor.x, anchor.y);
