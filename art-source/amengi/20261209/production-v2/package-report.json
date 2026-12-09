@@ -1,0 +1,337 @@
+{
+  "schema": "yautja.amengi-production-v2.package.v1",
+  "archive": "public/game/amengi-v1/production-v2/amengi-production-v2-20261209.zip",
+  "bytes": 39070259,
+  "sha256": "d74eb900e4114771d626c97e1f1141b6141d57accd5bf9ef8c5b1b427505c848",
+  "entrypoint": "public/game/amengi-v1/production-v2/index.html",
+  "entries": [
+    {
+      "path": "art-source/amengi/20261209/production-v2/README.md",
+      "bytes": 7075,
+      "sha256": "a1c0037cc31ee58906594de37bfccbcc4bf5fe101e5d9aff1fe8cab69c7dce2d"
+    },
+    {
+      "path": "art-source/amengi/20261209/production-v2/attempts/AME-P03-attack-impact.attempt1.prompt.txt",
+      "bytes": 2410,
+      "sha256": "80934a0c6249c736f5faa3a6990c93640d932eef4431933aed01610450c4306d"
+    },
+    {
+      "path": "art-source/amengi/20261209/production-v2/attempts/AME-P03-attack-impact.attempt1.receipt.json",
+      "bytes": 1303,
+      "sha256": "ee1201574ab843470b477b85cc6c71d4d0d39c72077d8d4841d5229e2780f112"
+    },
+    {
+      "path": "art-source/amengi/20261209/production-v2/attempts/AME-P03-attack-telegraph.attempt1.prompt.txt",
+      "bytes": 2304,
+      "sha256": "1ccf9f935540c1900b191c4418003e90f6fd55fad11c2ead8b3b0056930ab068"
+    },
+    {
+      "path": "art-source/amengi/20261209/production-v2/attempts/AME-P03-attack-telegraph.attempt1.receipt.json",
+      "bytes": 1315,
+      "sha256": "6dd268ee534354055dced4dd6274e6e6f7529383689b5f3c1206ab2ff8266d7f"
+    },
+    {
+      "path": "art-source/amengi/20261209/production-v2/build-gallery.mjs",
+      "bytes": 12731,
+      "sha256": "25e39ad75ec4aa051207ac66bf16b966a49f3cd536e2b306ec9e5137599d40b4"
+    },
+    {
+      "path": "art-source/amengi/20261209/production-v2/calibration.json",
+      "bytes": 8558,
+      "sha256": "e64af48a0b63c7b7e3bbd803a704cd22fc9ceba0d8636f4114f8bdecd5ee317c"
+    },
+    {
+      "path": "art-source/amengi/20261209/production-v2/export-runtime.mjs",
+      "bytes": 9475,
+      "sha256": "23b72dd71b053b0636a7bf0db2cdf02cc6cf102d7e76103f705f48dc5504e65f"
+    },
+    {
+      "path": "art-source/amengi/20261209/production-v2/manifest.json",
+      "bytes": 97625,
+      "sha256": "21fc0c1271f1202e21857820392cd40f0d3c3a9232772a403fdbd324c1b4fc70"
+    },
+    {
+      "path": "art-source/amengi/20261209/production-v2/package-offline.py",
+      "bytes": 2222,
+      "sha256": "bf897504adea3f7dae40fa94fb64ecae48b22f711695aee8114c93811f28b731"
+    },
+    {
+      "path": "art-source/amengi/20261209/production-v2/prompts/AME-I02-attack-impact.prompt.txt",
+      "bytes": 2636,
+      "sha256": "c3e020478076787b25ecd3cb9b68f9583d07d43fdb3b0d271865c4f760bec616"
+    },
+    {
+      "path": "art-source/amengi/20261209/production-v2/prompts/AME-I02-attack-telegraph.prompt.txt",
+      "bytes": 2608,
+      "sha256": "a07fd069c52b348985a6371d8cac2f98b0c7fa946009026040a6dceacf17c740"
+    },
+    {
+      "path": "art-source/amengi/20261209/production-v2/prompts/AME-P01-attack-impact.prompt.txt",
+      "bytes": 2289,
+      "sha256": "4592a4a270aaf08a5ebf1918cb473c47e53900e4d386fc158245c39b9b531078"
+    },
+    {
+      "path": "art-source/amengi/20261209/production-v2/prompts/AME-P01-attack-telegraph.prompt.txt",
+      "bytes": 2215,
+      "sha256": "77efd9324283d8be39f65836131550b0c98f17f1cf0e1066637315d03c52c69f"
+    },
+    {
+      "path": "art-source/amengi/20261209/production-v2/prompts/AME-P03-attack-impact.prompt.txt",
+      "bytes": 2508,
+      "sha256": "1fd7e407c0648e32694553ddd9d7d37602de79f33c5a24ef640b1f0ba2586190"
+    },
+    {
+      "path": "art-source/amengi/20261209/production-v2/prompts/AME-P03-attack-telegraph.prompt.txt",
+      "bytes": 2588,
+      "sha256": "ab36da0c1cb26e89c0dbcf3dfbf55309e106fd7dc98c234b4928be3f33edfeb0"
+    },
+    {
+      "path": "art-source/amengi/20261209/production-v2/prompts/AME-P05-attack-impact.prompt.txt",
+      "bytes": 2448,
+      "sha256": "45584454ebe500283974c5ea628ecb4f4aa34612291bc1d6bfbfb2db1c59f506"
+    },
+    {
+      "path": "art-source/amengi/20261209/production-v2/prompts/AME-P05-attack-telegraph.prompt.txt",
+      "bytes": 2440,
+      "sha256": "4e2f92c4944e3f83f8965d4eb5aa5db1f7bfabf5373d02761828a46c0629b54c"
+    },
+    {
+      "path": "art-source/amengi/20261209/production-v2/prompts/AME-PROP-ANCESTRAL-RELIQUARY.prompt.txt",
+      "bytes": 1417,
+      "sha256": "5491e2019f97af465272e325291cf969ba945a31dbcefd327247eddba273f49d"
+    },
+    {
+      "path": "art-source/amengi/20261209/production-v2/prompts/AME-PROP-PARIAH-CISTERN.prompt.txt",
+      "bytes": 1478,
+      "sha256": "7646600ec1a87d376db2d8eaf1cd5dba3d776a5a600bee9237314768071abf5d"
+    },
+    {
+      "path": "art-source/amengi/20261209/production-v2/prompts/AME-PROP-RESTRAINT-RELAY.prompt.txt",
+      "bytes": 1474,
+      "sha256": "5bb36db5c87b76478536a1f4315408cfdf6cc67e9a69e7c01e397f2e5ec4ae8f"
+    },
+    {
+      "path": "art-source/amengi/20261209/production-v2/qa-gallery.json",
+      "bytes": 2283,
+      "sha256": "7a22477aa408d7863b2aaffb7987a7d5836b669a85c884270950432fe10ed370"
+    },
+    {
+      "path": "art-source/amengi/20261209/production-v2/receipts/AME-I02-attack-impact.json",
+      "bytes": 1303,
+      "sha256": "238bb517708d3a20354c96c832e0914cdfca4f16f78fe977570cffece9aa37c4"
+    },
+    {
+      "path": "art-source/amengi/20261209/production-v2/receipts/AME-I02-attack-telegraph.json",
+      "bytes": 1315,
+      "sha256": "d0b9ed8015dc4c06ade081adfadc0286e2010759c9207f6c0a51a7542f8495a3"
+    },
+    {
+      "path": "art-source/amengi/20261209/production-v2/receipts/AME-P01-attack-impact.json",
+      "bytes": 1305,
+      "sha256": "d7cd8be5f9dc451d112f55e06b0ef0cd07207099de6144beb1a100999456ef2a"
+    },
+    {
+      "path": "art-source/amengi/20261209/production-v2/receipts/AME-P01-attack-telegraph.json",
+      "bytes": 1317,
+      "sha256": "c0ef68331fcaf15d026119b32f1096c8b9c65d0e8d7cad48b1ece66db0f8a65d"
+    },
+    {
+      "path": "art-source/amengi/20261209/production-v2/receipts/AME-P03-attack-impact.json",
+      "bytes": 1474,
+      "sha256": "6425006bfcdac67381f48dd70224dd9ea9a064a9c5fc495885d41a7c1bde8db2"
+    },
+    {
+      "path": "art-source/amengi/20261209/production-v2/receipts/AME-P03-attack-telegraph.json",
+      "bytes": 1486,
+      "sha256": "531a40b156cfc2000627ca717d4314545d751b4231cc4e86da7a5d8ee14f920e"
+    },
+    {
+      "path": "art-source/amengi/20261209/production-v2/receipts/AME-P05-attack-impact.json",
+      "bytes": 1328,
+      "sha256": "e8b1dddbdb7ac71330eee3cb1e75dd37b9b2ab73ccadb656ab4f85e17f5da124"
+    },
+    {
+      "path": "art-source/amengi/20261209/production-v2/receipts/AME-P05-attack-telegraph.json",
+      "bytes": 1324,
+      "sha256": "70cea8152a51b2d6c04101b9f6e8786d0c364ce291d459fc180f43457f440b6a"
+    },
+    {
+      "path": "art-source/amengi/20261209/production-v2/receipts/AME-PROP-ANCESTRAL-RELIQUARY.json",
+      "bytes": 1243,
+      "sha256": "2cecde1c733b7ca7ea7189b301087f8e76762459e0ab4e01667e5d969848808a"
+    },
+    {
+      "path": "art-source/amengi/20261209/production-v2/receipts/AME-PROP-PARIAH-CISTERN.json",
+      "bytes": 1223,
+      "sha256": "04a11c2ee818cad8218ce702b9eabfb30a023925de571c90a9dcb4f4ddf2fb41"
+    },
+    {
+      "path": "art-source/amengi/20261209/production-v2/receipts/AME-PROP-RESTRAINT-RELAY.json",
+      "bytes": 1227,
+      "sha256": "34302f9a5372a9e08c377623448dc943283b688b8b23ab93edf9337d83567fdb"
+    },
+    {
+      "path": "public/game/amengi-v1/AME-I02.png",
+      "bytes": 2244828,
+      "sha256": "c802c75f3faceb79617e5c8db2146175bc4e3941fd2f9f4b49704db0b5414bb3"
+    },
+    {
+      "path": "public/game/amengi-v1/AME-P01.png",
+      "bytes": 2070037,
+      "sha256": "5e73f816335cf1494218c86243ff1d4f82f9f633bbbf38ef95a8cd4ed62fd953"
+    },
+    {
+      "path": "public/game/amengi-v1/AME-P03.png",
+      "bytes": 2695395,
+      "sha256": "7d4f8bdab6110b984b6859882acde3851e7228a93c311b6c62fd51215f081620"
+    },
+    {
+      "path": "public/game/amengi-v1/AME-P05.png",
+      "bytes": 2696010,
+      "sha256": "e2e255a8605c9184ca7276f994a90b628500f50c1d1f8e612505581cab67e297"
+    },
+    {
+      "path": "public/game/amengi-v1/production-v2/AME-I02-attack-impact.png",
+      "bytes": 1442182,
+      "sha256": "cb1d4b1cc36519e75d40648d127005b1695979e88eae6de2d6fd8b11d3635590"
+    },
+    {
+      "path": "public/game/amengi-v1/production-v2/AME-I02-attack-impact.webp",
+      "bytes": 140686,
+      "sha256": "327b3d137296cab69db56265eb8b94eb67ff06cb69f70eaf0d7a544e58367872"
+    },
+    {
+      "path": "public/game/amengi-v1/production-v2/AME-I02-attack-telegraph.png",
+      "bytes": 1840388,
+      "sha256": "46c78f34fade033ef3e7be70e1d51bee308fe12cc9fd1d312a53783e4b883ef0"
+    },
+    {
+      "path": "public/game/amengi-v1/production-v2/AME-I02-attack-telegraph.webp",
+      "bytes": 212116,
+      "sha256": "b38a48033f52777c4d8c47806831838eafcdd737068fd6075269cfee6c13383c"
+    },
+    {
+      "path": "public/game/amengi-v1/production-v2/AME-P01-attack-impact.png",
+      "bytes": 1847946,
+      "sha256": "13b50a5daadaec92353374d5cdd74e5c5488a89725b431633b260bfb9256c39f"
+    },
+    {
+      "path": "public/game/amengi-v1/production-v2/AME-P01-attack-impact.webp",
+      "bytes": 203194,
+      "sha256": "8a8107e8ccb1a9bba41b17c42b92b83bf16676203b109fe02d9d3466d27e5c99"
+    },
+    {
+      "path": "public/game/amengi-v1/production-v2/AME-P01-attack-telegraph.png",
+      "bytes": 2480738,
+      "sha256": "48121320d0ffaca806d6ddaa0416e370d7a2e1de4e09402175545e6ec3ffab0e"
+    },
+    {
+      "path": "public/game/amengi-v1/production-v2/AME-P01-attack-telegraph.webp",
+      "bytes": 325148,
+      "sha256": "ae223b63d148bfd7d9d2c878e0697854f3c463eb49b03c64e19e6f71149f02e2"
+    },
+    {
+      "path": "public/game/amengi-v1/production-v2/AME-P03-attack-impact.png",
+      "bytes": 2561546,
+      "sha256": "d3fe1af77d4d758d20d7d331e5e208edeae952bc37f72035996111f5ad54f612"
+    },
+    {
+      "path": "public/game/amengi-v1/production-v2/AME-P03-attack-impact.webp",
+      "bytes": 386166,
+      "sha256": "2df0845ad9be0d6550dce003d9280008dbc17e019c36a77acbc8c8bb3c3333df"
+    },
+    {
+      "path": "public/game/amengi-v1/production-v2/AME-P03-attack-telegraph.png",
+      "bytes": 2627074,
+      "sha256": "9c4d8f8627005486f588d8bc9cd73170330e2f0f4eebe2dba19beda8787bebaf"
+    },
+    {
+      "path": "public/game/amengi-v1/production-v2/AME-P03-attack-telegraph.webp",
+      "bytes": 394358,
+      "sha256": "c18f477098103a7003c3d12653f5553b83eea6097d418115aa13a19ad36b9343"
+    },
+    {
+      "path": "public/game/amengi-v1/production-v2/AME-P05-attack-impact.png",
+      "bytes": 2117590,
+      "sha256": "1320ac137a36976e43b087898ef6b9cc9f826057faa1a6ff3c2dc23b713f84e1"
+    },
+    {
+      "path": "public/game/amengi-v1/production-v2/AME-P05-attack-impact.webp",
+      "bytes": 289082,
+      "sha256": "0cf8eb1285234cf6bd2d39e788774d4f929c70e4acacc1e60b0271fdd3cfba64"
+    },
+    {
+      "path": "public/game/amengi-v1/production-v2/AME-P05-attack-telegraph.png",
+      "bytes": 2636994,
+      "sha256": "f23836ce3517669b92b3fa7447be24e96bcc8b5775c90e891471e1eef3dd0034"
+    },
+    {
+      "path": "public/game/amengi-v1/production-v2/AME-P05-attack-telegraph.webp",
+      "bytes": 400752,
+      "sha256": "ed6d75c4e7ae1c2192455bcd34e733200bd1109cc08ded5afc53ccd393a2538f"
+    },
+    {
+      "path": "public/game/amengi-v1/production-v2/AME-PROP-ANCESTRAL-RELIQUARY.png",
+      "bytes": 2536135,
+      "sha256": "a5fe4a94de5fcb0f22039861d191fe29ceb460e1f8bfac0b1f161fdf2c0642cb"
+    },
+    {
+      "path": "public/game/amengi-v1/production-v2/AME-PROP-ANCESTRAL-RELIQUARY.webp",
+      "bytes": 388902,
+      "sha256": "3d18599ae7510e7767941fd1f97b4a8075299e1b7d0166c00f8f952c58c36c30"
+    },
+    {
+      "path": "public/game/amengi-v1/production-v2/AME-PROP-PARIAH-CISTERN.png",
+      "bytes": 2812056,
+      "sha256": "a99b372169b1698fb002c1ddf2c3f33be4fff5e91380045ac4ab2293922722ff"
+    },
+    {
+      "path": "public/game/amengi-v1/production-v2/AME-PROP-PARIAH-CISTERN.webp",
+      "bytes": 431622,
+      "sha256": "7a97b9776b837369eb93a75c3a98010bfca3379ee6ef8f56eb939dd1bffa17ce"
+    },
+    {
+      "path": "public/game/amengi-v1/production-v2/AME-PROP-RESTRAINT-RELAY.png",
+      "bytes": 2133245,
+      "sha256": "fa70ed1d58a50700af0840b0ff2bab41ca698d34cdc7f6479ddffcba5620e0da"
+    },
+    {
+      "path": "public/game/amengi-v1/production-v2/AME-PROP-RESTRAINT-RELAY.webp",
+      "bytes": 263730,
+      "sha256": "ea50fadc2bde580d4ec836bd55ab6f64d8084a21964b8640f91f1af68c21f35e"
+    },
+    {
+      "path": "public/game/amengi-v1/production-v2/index.html",
+      "bytes": 88277,
+      "sha256": "b8f0fb82e315b239a35cb97a6cf72ef32484c28f495dc0948e2eb037e98e64fc"
+    },
+    {
+      "path": "public/game/amengi-v1/production-v2/manifest.json",
+      "bytes": 97625,
+      "sha256": "21fc0c1271f1202e21857820392cd40f0d3c3a9232772a403fdbd324c1b4fc70"
+    },
+    {
+      "path": "public/game/amengi-v1/runtime/AME-I02.webp",
+      "bytes": 221456,
+      "sha256": "ac95f8be9e06ddd80e34775fcd6482403c7971748f5779da700c7a032a6ca34e"
+    },
+    {
+      "path": "public/game/amengi-v1/runtime/AME-P01.webp",
+      "bytes": 177412,
+      "sha256": "31f3575824cad2c029585a14baffd5b5d23733377c2a00f54a1e58a3b17aaefe"
+    },
+    {
+      "path": "public/game/amengi-v1/runtime/AME-P03.webp",
+      "bytes": 304936,
+      "sha256": "b6fdaee8221a9ad4b04a0ff2274c43783e25d4f0f0708da8fd1225f669bf2d99"
+    },
+    {
+      "path": "public/game/amengi-v1/runtime/AME-P05.webp",
+      "bytes": 277248,
+      "sha256": "1b4d9d7e1d22bc46f248a0bc387b1e6752d91539e0daa86a82de6d68450f5ee3"
+    }
+  ],
+  "verifiedAllEntryHashes": true,
+  "nestedArchives": 0,
+  "externalDependenciesForGallery": 0
+}

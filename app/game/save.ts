@@ -1,5 +1,6 @@
 import { isPitCareerProgress } from "./systems/pitCampaignCareerSave";
 import { normalizeBadlandsNativeProgressV1 } from './systems/badlandsNativeProgressV1';
+import { normalizeAmengiCampaignProgressV1 } from './systems/amengiCampaignV1';
 import { normalizeYautjaEffectsPreferences } from "./biomaskStealthEffectsV267";
 import { isLastLooksLedger, lastLooksSuccessor } from "./systems/lastLooks";
 import { EQUIPPABLE_BIOMASK_EDITIONS } from "./biomaskEditions.ts";
@@ -1584,6 +1585,7 @@ export function normalizeSave(value: unknown): SaveGame {
     ...(source.playerAnchorage === undefined ? {} : { playerAnchorage: normalizePlayerAnchorage(source.playerAnchorage) }),
     ...(normalizeWildsV229(source.homeworldWildsV229, validIsoDate(source.createdAt, fallback.createdAt)) ? { homeworldWildsV229: normalizeWildsV229(source.homeworldWildsV229, validIsoDate(source.createdAt, fallback.createdAt)) } : {}),
     ...(normalizeBadlandsNativeProgressV1(source.badlandsNativeV1, validIsoDate(source.createdAt, fallback.createdAt)) ? { badlandsNativeV1: normalizeBadlandsNativeProgressV1(source.badlandsNativeV1, validIsoDate(source.createdAt, fallback.createdAt)) } : {}),
+    ...(normalizeAmengiCampaignProgressV1(source.amengiCampaignV1, validIsoDate(source.createdAt, fallback.createdAt)) ? { amengiCampaignV1: normalizeAmengiCampaignProgressV1(source.amengiCampaignV1, validIsoDate(source.createdAt, fallback.createdAt)) } : {}),
     ...(normalizeHuntsCampaignV242(source.homeworldHuntsV242, validIsoDate(source.createdAt, fallback.createdAt)) ? { homeworldHuntsV242: normalizeHuntsCampaignV242(source.homeworldHuntsV242, validIsoDate(source.createdAt, fallback.createdAt)) } : {}),
     ...(normalizeHuntContentCampaignV243(source.homeworldHuntContentV243, validIsoDate(source.createdAt, fallback.createdAt)) ? { homeworldHuntContentV243: normalizeHuntContentCampaignV243(source.homeworldHuntContentV243, validIsoDate(source.createdAt, fallback.createdAt)) } : {}),
     ...(normalizeQuestCampaignV244(source.homeworldQuestsV244, validIsoDate(source.createdAt, fallback.createdAt)) ? { homeworldQuestsV244: normalizeQuestCampaignV244(source.homeworldQuestsV244, validIsoDate(source.createdAt, fallback.createdAt)) } : {}),
@@ -2040,6 +2042,13 @@ function inspectSavePayload(value: unknown): SaveImportParseResult {
     return { save: null, failure: boardingResume.status };
   }
   const campaignOwner = typeof value.createdAt === "string" ? value.createdAt : "";
+  // An active, foreign or newer Amengi journal must never disappear silently.
+  if (value.amengiCampaignV1 !== undefined) {
+    if (isRecord(value.amengiCampaignV1) && Number(value.amengiCampaignV1.version) > 1)
+      return { save: null, failure: "future-version" };
+    if (!normalizeAmengiCampaignProgressV1(value.amengiCampaignV1, campaignOwner))
+      return { save: null, failure: "invalid-save" };
+  }
   if (value.pitCareer !== undefined) {
     if (isRecord(value.pitCareer) && Number(value.pitCareer.version) > 1) return { save: null, failure: "future-version" };
     if (!isPitCareerProgress(value.pitCareer, campaignOwner)) return { save: null, failure: "invalid-save" };

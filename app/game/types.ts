@@ -943,6 +943,8 @@ export interface SaveGame {
   homeworldWildsV229?: import("./systems/homeworldWildsV229").HomeworldWildsV229;
   /** Played Badlands coastal sorties; separate from historical campaign missions. */
   badlandsNativeV1?: import("./systems/badlandsNativeProgressV1").BadlandsNativeProgressV1;
+  /** Two Amengi chronicles, bound to this campaign; memory equipment is never saved here. */
+  amengiCampaignV1?: import("./systems/amengiCampaignV1").AmengiCampaignProgressV1;
   homeworldHuntsV242?: import("./systems/homeworldHuntsV242").HuntsCampaignStateV242;
   homeworldHuntContentV243?: import("./systems/homeworldHuntDiscoveryV243").HuntContentCampaignV243;
   homeworldQuestsV244?: import("./systems/homeworldQuestsV244").RegionalQuestCampaignV244;

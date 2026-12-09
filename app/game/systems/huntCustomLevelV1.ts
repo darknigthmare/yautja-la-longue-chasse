@@ -3,6 +3,8 @@ import { trophyWallCreatureRigV6 } from "../trophyWallCreatureV6";
 import { shipElevatorSpecValidV8 } from "./shipElevatorCabinV8";
 import { validateShipInteriorPlanV5, type ShipInteriorPlanV5 } from "./shipInteriorPlanV5";
 import type { BiomeId, ExplorationProgress, MissionId } from "../types";
+import { validateHuntAuthoredSceneV1, validateHuntCustomRestrictionsV1,
+  type HuntAuthoredSceneV1, type HuntCustomRestrictionsV1 } from './huntAuthoredObjectivesV1';
 import { applyExplorationWorld } from "./explorationRegions";
 import {
   WORLD_BLUEPRINTS_BY_BIOME,
@@ -327,6 +329,10 @@ export interface HuntCustomLevelV1 {
   bossMotion?: HuntCustomBossMotionV1;
   /** Mounted sections (V1.2): a rider and the zones it may be ridden in. */
   mounts?: HuntCustomMountsV1;
+  /** Exact placed actors and spatial objectives; no automatic ecology waves. */
+  authoredScene?: HuntAuthoredSceneV1;
+  /** Optional historical/mission capability limits, enforced at native inputs. */
+  restrictions?: HuntCustomRestrictionsV1;
 }
 
 /** The recruited mount that carries the hunter in a level's mount zones (see homeworldHuntMountV1.ts). */
@@ -727,7 +733,8 @@ export function validateHuntCustomLevelV1(
       }
     }
   }
-  errors.push(...rosterErrors(level.roster, host), ...textErrors(level.text), ...materialsErrors(level.materials));
+  errors.push(...rosterErrors(level.roster, host), ...textErrors(level.text), ...materialsErrors(level.materials),
+    ...validateHuntCustomRestrictionsV1(level.restrictions));
   // This validator receives untrusted unknown JSON, so the declared TS
   // blueprint type cannot be assumed before the basic array shape is checked.
   const interior = level.shipInterior;
@@ -791,6 +798,18 @@ export function validateHuntCustomLevelV1(
   if (errors.length > 0) return errors;
   errors.push(...extensionErrors(level, world));
   errors.push(...mountsErrors(level.mounts, world));
+  const authoredErrors = validateHuntAuthoredSceneV1(level.authoredScene, world);
+  errors.push(...authoredErrors);
+  if (level.authoredScene !== undefined && authoredErrors.length === 0) {
+    const scene = level.authoredScene as unknown as HuntAuthoredSceneV1;
+    const terrain = level.terrain as HuntCustomTerrainV1 | undefined;
+    const gateIds = new Set((terrain?.primitives ?? []).filter(item => item.kind === 'sealed-door').map(item => item.id));
+    for (const objective of scene.objectives) for (const site of objective.sites)
+      if (site.opensGateIds?.some(id => !gateIds.has(id))) errors.push(`authored site ${site.id} names an absent gate`);
+    const escort = level.escort as HuntCustomEscortV1 | undefined;
+    if ((scene.escortStartsAfter || scene.objectives.some(objective => objective.action === 'escort')) && !escort?.convoy)
+      errors.push('authored escort objectives require a real convoy');
+  }
 
   const campaignIds = campaignGeometryIds();
   for (const feature of [...world.platforms, ...world.climbables, ...world.hazards,
@@ -964,7 +983,10 @@ export function huntCustomLevelFingerprintV1(level: HuntCustomLevelV1): string {
     ? `\n${stableJson({ shipInterior: level.shipInterior })}` : "";
   const skullExtension = level.skullAnalogueV6
     ? `\n${stableJson({ skullAnalogueV6: level.skullAnalogueV6 })}` : "";
-  const text = `${level.id}\n${stableJson(geometry)}${extensions}${interiorExtension}${skullExtension}`;
+  // Absent extensions add no bytes: legacy saved level fingerprints stay exact.
+  const authoredExtension = level.authoredScene || level.restrictions
+    ? `\n${stableJson({ authoredScene: level.authoredScene, restrictions: level.restrictions })}` : '';
+  const text = `${level.id}\n${stableJson(geometry)}${extensions}${interiorExtension}${skullExtension}${authoredExtension}`;
   let a = 0x811c9dc5, b = 0x01000193;
   for (let index = 0; index < text.length; index += 1) {
     const code = text.charCodeAt(index);

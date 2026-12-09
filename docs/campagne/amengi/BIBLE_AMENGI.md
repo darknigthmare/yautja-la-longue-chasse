@@ -1,22 +1,40 @@
 # Yautja — La Longue Chasse
 # Extension de bible : les Amengi, les camps cachés et la Première Chasse
 
-Version de conception : 9 décembre 2026. Langue : français. Document de production ; les systèmes, missions, personnages et lieux proposés ci-dessous sont des créations du jeu, sauf les éléments explicitement sourcés en section 1. Les durées, effectifs et valeurs d'équilibrage sont des cibles à mesurer en jeu, pas des résultats de test.
+Version de conception et d'intégration native : 9 décembre 2026. Langue : français. Les systèmes, missions, personnages et lieux sont des créations du jeu, sauf les éléments explicitement sourcés en section 1. La version native V1 décrite ici est implémentée dans HuntCanvas. La bible intégrale conserve ses objectifs de mise en scène ; ses durées, effectifs et valeurs d'équilibrage sont des cibles, pas des résultats de test.
 
 ## 0. Périmètre et état honnête
 
-Cette bible décrit deux campagnes de dix missions, vingt personnages Amengi distincts, un ensemble de lieux réutilisables entre les époques, les besoins de production et les règles de raccordement au jeu de base. Elle ne constitue pas à elle seule une preuve que les sprites animés, l'IA, les niveaux ou les missions sont terminés. Un portrait ou un sprite de pose fixe ne valide pas les animations du personnage. Le statut de chaque ressource doit rester séparé : `specified`, `concept`, `sprite_static`, `animated`, `integrated`, `playtested`, `accepted`.
+Cette bible décrit deux campagnes de dix missions, vingt personnages Amengi distincts, des lieux réutilisables entre les époques et leur production. **Les vingt adaptations natives sont implémentées**, avec objectifs spatiaux, combats, interactions, défenses, escortes et extraction selon le parcours. La mise en scène intégrale, les dialogues à choix, les grandes foules et les bibliothèques complètes d'animation restent planifiés. La qualification documente **146 tests automatisés distincts et sept cas navigateur réussis, dont deux parcours complets sur vingt : P01 et A01**. Les dix-huit autres parcours n’ont pas été pilotés intégralement dans cette recette. Un portrait ou deux poses d'attaque ne valident pas un cycle d'animation complet.
 
 | Élément | État à la rédaction | Condition avant validation complète |
 |---|---|---|
-| Vingt missions | **Spécifiées**, données de production ; pas encore jouables | Niveaux, objectifs, IA, checkpoints, récompenses et reprise testés dans le moteur. |
-| Vingt rôles Amengi | **Conçus** dans la bible et le catalogue | Sprites et comportements évalués séparément. |
-| Vingt sprites fixes | **Lot initial de 20 PNG individuels livré** ; 10 parias et 10 rôles anciens. **Huit révisions morphologiques livrées en poses fixes**, quatre Boss Films et quatre restes Alpha | Livraison et contrôle technique attestés par le manifeste du lot de révision. **Validation artistique finale en attente** ; animations et intégration jouable des missions à produire. |
-| Animations et rigs | **Spécifiés** | Bibliothèques d'animation produites puis vérifiées avec les pivots du moteur. |
-| Habitats et architecture | **Planifiés par kits**, réemploi prévu | Géométrie, collisions, routes et versions de chaque époque validées en jeu. |
-| Raccordement homeworld | **Littoral des Strates / désert de verre retenu** | Les points d'intérêt de campagne restent à transformer en niveaux jouables. |
+| Vingt adaptations natives | **Implémentées dans HuntCanvas**, 128 identifiants d'objectifs requis, sorties comprises | Sept cas navigateur réussis, dont P01 et A01 complets ; les dix-huit autres parcours et leur appréciation de jeu restent à qualifier intégralement. |
+| Version intégrale des vingt missions | **Spécifiée** : cinématiques, variantes narratives, métiers détaillés et récompenses étendues | Chaque séquence doit être produite, raccordée et vérifiée avant sa propre acceptation. |
+| Vingt rôles Amengi | **Référencés dans les scènes natives** ; les interlocuteurs P07 et P09 restent distincts des hostiles | Comportements spécialisés et animation complète à poursuivre. |
+| Vingt sprites fixes | **20 PNG maîtres livrés et conservés** ; huit révisions morphologiques intégrées précédemment | Les empreintes des vingt maîtres restent identiques. Validation artistique finale humaine en attente. |
+| Complément graphique V2 | **8 poses clés d'attaque et 3 objets livrés et inspectés**, dans un lot séparé | Télégraphie et impact pour P01, P03, P05 et I02 ; aucune prétention à des cycles complets ni à une validation 1:1. |
+| Animations et rigs complets | **Planifiés**, avec les premières poses clés disponibles | Locomotion, transitions, dégâts, mort, métiers et pivots à produire et vérifier. |
+| Habitats et architecture | **20 parcours natifs définis**, avec géométrie, prises, couverts et interactions ; habillage réemployé | Les kits d'architecture détaillés de la version intégrale restent à compléter. |
+| Raccordement homeworld | **Entrées natives raccordées au Littoral des Strates / Désert de Verre**, journal des deux arcs et mémoire ouverte après P07 | Le retour conserve son origine réelle ; la reprise V1 recommence à l'insertion. |
 
-Identifiants techniques : les fiches courtes P01–P10 correspondent à `AME-P-M01`–`AME-P-M10` ; A01–A10 correspondent à `AME-A-M01`–`AME-A-M10`. Le fichier [campaigns.json](campaigns.json) reprend ces identifiants et distingue `playable: false` de l'état de dessin.
+Identifiants techniques : les fiches courtes P01–P10 correspondent à `AME-P-M01`–`AME-P-M10` ; A01–A10 correspondent à `AME-A-M01`–`AME-A-M10`. Dans [campaigns.json](campaigns.json), `playable: false` qualifie la **version intégrale de la bible**. Le bloc `nativeRuntimeV1` décrit séparément les vingt adaptations implémentées, leurs objectifs physiques et l'état de leur qualification.
+
+Le [bilan d'intégration](INTEGRATION_NATIVE_V2.md) distingue **146 tests automatisés distincts** et **sept cas navigateur réussis** dans une fixture de campagne réduite. Le [rapport smoke](../../qa/amengi-native-20261209/final-smoke/report.json) couvre cinq cas : journal, seuil physique, départ et abandon durables, isolation mémoire et mobile. Les rapports [P01](../../qa/amengi-native-20261209/final-p01/report.json) et [A01](../../qa/amengi-native-20261209/final-a01/report.json) confirment chacun leurs six objectifs avec sortie, leur reçu durable et l'ouverture du chapitre suivant. **Deux parcours complets sur vingt sont ainsi vérifiés** ; les dix-huit autres ne sont pas déclarés intégralement pilotés. Ces preuves portent sur le même candidat `e571faef19b5c16f725c1b0cf82558fcad90b9ac`, avec seize empreintes communes. Le souvenir prépare ses sept prérequis présents dans la fixture ; il ne démontre pas la traversée de P01 à P07. Le [dossier de preuves](../../qa/amengi-native-20261209/README.md) détaille les résultats et leurs limites.
+
+### 0.1 Contrat de la version native V1
+
+Chaque mission enregistre son départ avant la simulation. Son rapport doit correspondre au même départ, à la même mission et aux identifiants d'objectifs effectivement accomplis. Un succès exige aussi la sortie de terrain ou de mémoire. Un échec ou un abandon compte comme une tentative sans ouvrir le chapitre suivant. Les rapports répétés restent idempotents.
+
+La progression entre missions est durable. **Après fermeture ou rechargement, le parcours recommence à son insertion avec le même départ enregistré. Aucun checkpoint de position, de phase de boss, de convoi ou d'objectif partiel n'est annoncé en V1.** Les points de reprise détaillés dans les scénarios intégraux ci-dessous sont des cibles ultérieures.
+
+La victoire de P07, reliquaire et sortie compris, ouvre A01. Les deux chaînes avancent ensuite indépendamment. Le kit ancien est isolé ; inventaire, apparence, compagnons, blessures, position de retour, réglages et époque du présent restent conservés. Le journal natif ne distribue ni monnaie, ni arme, ni trophée matériel, ni saut de rang. Les réglages du joueur restent utilisés dans la mémoire, avec les restrictions d'équipement ancien du parcours.
+
+Dans les dix missions mémoire, camouflage moderne, visions équipées, grappin et **Medicomp moderne sont interdits**. Le stock de Medicomp de la session est nul et sa commande est refusée ; l'observation à vue nue reste disponible. Cette copie temporaire ne consomme ni ne modifie les ressources du présent. Le [contrat mémoire et ses preuves moteur](INTEGRATION_NATIVE_V2.md#6-kit-mémoire-isolé) détaille ces restrictions.
+
+P04 propose une escorte de chargement à pied. A10 examine les fragments anonymes et contrôle les attaches d'un assemblage déjà représenté par le kit historique isolé. Les poursuites pilotées en skiff, la fabrication cinématique du masque, les branches de dialogue et les grandes scènes de coalition restent dans la conception intégrale.
+
+Le [raccordement natif V2](INTEGRATION_NATIVE_V2.md) consigne les entrées, la sauvegarde et la qualification. La [galerie du complément graphique](../../../public/game/amengi-v1/production-v2/index.html) présente les huit poses clés et les trois objets ; leur livraison ne vaut pas validation d'un rig complet.
 
 Les identifiants `AME-P01` à `AME-P10` désignent les personnages du présent ; `AME-I01` à `AME-I10`, les forces de l'ancien régime. Leurs noms, métiers, armes, tactiques, costumes et destins sont originaux. Ils ne sont jamais présentés comme vingt personnages officiels du film.
 
@@ -44,11 +62,11 @@ Aucune date terrestre précise n'est ajoutée à l'époque d'Alpha. Le début du
 
 ### 1.3 Le biomask ancestral et les souvenirs jouables
 
-L'objet découvert est appelé **Biomask ancestral d'Alpha** dans l'inventaire. La fiche du codex précise qu'il s'agit d'un **masque ancien attribué au Premier Chasseur, monté ultérieurement dans un reliquaire de lecture**. L'apparence du trophée d'Alpha reste fondée sur la référence NECA. L'interface de lecture et les modules ajoutés appartiennent à notre jeu.
+Dans la conception intégrale, l'objet découvert est appelé **Biomask ancestral d'Alpha** et sa fiche précise qu'il s'agit d'un **masque ancien attribué au Premier Chasseur, monté ultérieurement dans un reliquaire de lecture**. L'apparence du trophée d'Alpha reste fondée sur la référence NECA. L'interface de lecture et les modules ajoutés appartiennent à notre jeu. En V1, P07 ouvre la mémoire par la progression enregistrée ; cette ouverture ne crée pas un objet d'inventaire supplémentaire.
 
 La reconstitution mêle fragments enregistrés, archives de la révolte et tradition du clan. Les transitions signalent sobrement « fragment restauré » ou « reconstitution du reliquaire ». Ce dispositif n'est pas présenté comme une faculté officiellement attestée du masque NECA. Aucun voyage temporel, aucune réécriture du passé et aucun équipement futur transféré à l'ancêtre.
 
-Avant l'entrée dans la mémoire, le jeu enregistre le personnage actuel, son inventaire, ses compagnons, ses blessures et son emplacement sûr. Le flashback utilise un profil temporaire d'Alpha. Le retour restaure exactement l'état matériel du présent ; seules les récompenses de connaissance prévues et les flags de mission sont ajoutés. Les morts du flashback ne blessent pas définitivement le personnage moderne. Quitter une mémoire est toujours possible depuis un checkpoint, sans perdre les missions déjà terminées.
+Le flashback utilise un kit temporaire d'Alpha. Le personnage actuel, ses possessions, ses compagnons, ses blessures et son emplacement restent conservés ; seules la tentative et la progression Amengi sont enregistrées par le rapport natif. Les morts du flashback ne blessent pas définitivement le personnage moderne. L'abandon se fait depuis la pause puis son rapport est conservé. Une reprise recommence à l'insertion ; les missions déjà terminées restent acquises. Les récompenses de connaissance et les checkpoints intermédiaires de la version intégrale restent à produire.
 
 ## 2. Implantation dans le jeu de base et articulation Badlands
 
@@ -60,7 +78,7 @@ Cette côte est une extension originale inspirée des volumes, matières, humidi
 
 Le plan de production comprend sept ensembles de niveaux à réaliser ou adapter : 1) la route littorale et les idoles brisées ; 2) le cirque des abris bas ; 3) les citernes salées ; 4) les canyons de skiff ; 5) les grottes d'ocre à trois étages ; 6) la forge enfouie ; 7) l'ancienne cour régente. Les accès relient le désert principal, un chemin praticable à pied, une piste large pour véhicules et deux accès souterrains. Des raccourcis se débloquent de l'intérieur.
 
-La traversée extérieure utilise la vue du homeworld. Les corniches et tunnels privilégient la 2D latérale. Les citernes, cour et ateliers emploient des espaces à profondeur contrôlée de type beat'em up. Chaque transition se fait par une entrée lisible avec caméra préparée et marqueur de sortie ; la position du joueur reste cohérente au retour. Un même lieu n'alterne pas de système de déplacement au milieu d'un coup.
+**Conception intégrale :** la traversée extérieure utilise la vue du homeworld. Les corniches et tunnels privilégient la 2D latérale. Les citernes, cour et ateliers emploient des espaces à profondeur contrôlée de type beat'em up. Chaque transition se fait par une entrée lisible avec caméra préparée et marqueur de sortie ; la position du joueur reste cohérente au retour. Un même lieu n'alterne pas de système de déplacement au milieu d'un coup. La V1 livre vingt parcours latéraux HuntCanvas ; les vues à profondeur contrôlée et la totalité des liaisons physiques décrites dans ce plan restent à réaliser.
 
 ### 2.2 Les deux campagnes
 
@@ -69,7 +87,7 @@ La traversée extérieure utilise la vue du homeworld. Les corniches et tunnels 
 | **Sous les idoles** | `amengi_outcasts` | Découverte d'une attaque sur une route du homeworld, ou contrat du veilleur des routes | 4 à 5 heures, exploration facultative exclue | Avatar du joueur | Contrats de chasse, échanges avec survivants selon le dénouement, arène, skiff, passages libres |
 | **La Première Chasse** | `amengi_alpha_memory` | Reliquaire trouvé à la mission P07 ; accessible ensuite au sanctuaire et depuis le codex des mémoires | 4 à 5 heures | Alpha dans une reconstitution de l'époque ancienne | Replay des souvenirs, variantes d'arène The PIT, techniques et objets commémoratifs |
 
-Les durées sont des estimations de conception. Les dix missions du passé sont une chaîne séparée ; terminer leur totalité n'est pas obligatoire pour conclure la crise du présent. P08 fournit le minimum d'informations actionnables. Finir la mémoire enrichit des dialogues et permet une résolution alternative du système régent, sans retirer le dénouement principal aux joueurs qui reportent le flashback.
+Les durées sont des estimations de conception de la version intégrale ; elles ne mesurent pas les parcours natifs V1. Les dix missions du passé sont une chaîne séparée ; terminer leur totalité n'est pas obligatoire pour conclure la crise du présent. L'enrichissement des dialogues et la résolution alternative du système régent restent des objectifs narratifs ultérieurs.
 
 ### 2.3 Intégration équipements et personnages
 
@@ -137,7 +155,20 @@ Dans le passé, trois alliés originaux appuient Alpha : **la Brise-Entraves** (
 
 ## 4. Campagne du présent : Sous les idoles
 
+Chaque fiche distingue le parcours natif implémenté du scénario intégral prévu. Les choix, récompenses, animations dédiées et checkpoints mentionnés dans ce second bloc restent des objectifs de production. La règle de reprise V1 est celle de la section 0.1.
+
 ### P01 — Des traces sous les géants
+
+**Parcours natif V1 implémenté** (`AME-P-M01`) :
+
+1. Dégager la route de la patrouille.
+2. Couper le leurre de la borne.
+3. Observer les trois traces de récupération.
+4. Désactiver le signal de corniche.
+5. Inspecter les réparations de l’abri.
+6. Rejoindre la sortie.
+
+#### Scénario intégral prévu
 
 **Entrée / durée cible :** découverte libre ou contrat ; 20–25 minutes. **Lieu / vues :** route côtière du homeworld, corniche latérale et pied des statues. **Objectif narratif :** établir qu'une force discrète récupère l'ancienne technologie ; ne pas révéler immédiatement son effectif.
 
@@ -149,6 +180,17 @@ Dans le passé, trois alliés originaux appuient Alpha : **la Brise-Entraves** (
 
 ### P02 — Les toits qui respirent
 
+**Parcours natif V1 implémenté** (`AME-P-M02`) :
+
+1. Repérer les deux accès du cirque.
+2. Atteindre le poste de récupération.
+3. Retirer le cœur de commande.
+4. Contenir la riposte de l’atelier.
+5. Lire le jalon vers les citernes.
+6. Rejoindre la sortie.
+
+#### Scénario intégral prévu
+
 **Durée :** 20–30 minutes. **Lieu :** cirque de roche, abris aux toits bas, accès supérieur masqué par des tissus minéraux. **But :** montrer un camp de survie et identifier les ravitailleurs armés.
 
 **Déroulement :** 1) Observer les vents et les toits qui se soulèvent ; repérer deux entrées praticables. 2) Approcher un atelier où P03 reconstruit un émetteur avec les pièces volées. 3) Débrancher l'appareil en combat ou voler son cœur sans déclencher toutes les patrouilles. 4) Affronter un groupe P01/P03 lorsque l'appareil tombe. 5) Choisir de prendre uniquement le cœur de commande ou aussi une cache de ressources non vitales ; le stock d'eau du camp reste clairement séparé. 6) Découvrir le trajet vers les citernes.
@@ -158,6 +200,17 @@ Dans le passé, trois alliés originaux appuient Alpha : **la Brise-Entraves** (
 **Checkpoints :** observation ; atelier sécurisé ; extraction. **Récompense :** schéma d'isolant pour masque/skiff et cache secondaire, une fois seulement. **Assets :** trois modules de hutte effondrable sans occuper les hitboxes ; toiles animées ; atelier, accumulateur, boîtes réparées, couchages visibles ; P03 porter/réparer/récupérer/fuir ; signal qui se coupe et vent à trois intensités. **Flag :** `present.camp_supplies_spared` influence P07/P10 sans bloquer la progression.
 
 ### P03 — L'eau sous les cendres
+
+**Parcours natif V1 implémenté** (`AME-P-M03`) :
+
+1. Désarmer les charges accessibles.
+2. Tenir les deux conduites.
+3. Arrêter les trois sapeurs identifiés.
+4. Relancer la pompe de secours.
+5. Recevoir le repère de la Soigne-mue.
+6. Rejoindre la sortie.
+
+#### Scénario intégral prévu
 
 **Durée :** 25–30 minutes. **Lieu :** citernes, promenade extérieure, salle de pompe à profondeur contrôlée. **But :** séparer une tentative de sabotage des besoins des habitants ; introduire P07.
 
@@ -169,6 +222,18 @@ Dans le passé, trois alliés originaux appuient Alpha : **la Brise-Entraves** (
 
 ### P04 — Le skiff volé
 
+**Parcours natif V1 implémenté** (`AME-P-M04`) :
+
+1. Inspecter le poste d’arrimage du skiff.
+2. Retirer le verrou ajouté.
+3. Sécuriser le chargement de mission.
+4. Accompagner le chargement par la voie de halage.
+5. Désaccoupler l’attelage au débarquement.
+6. Dégager le débarquement.
+7. Rejoindre la sortie.
+
+#### Scénario intégral prévu
+
 **Durée :** 20–25 minutes. **Lieu :** atelier littoral, canyon salin, voie de halage. **But :** rendre le skiff exploitable dans le jeu de base et révéler l'approvisionnement du prétendant.
 
 **Déroulement :** 1) Reprendre un skiff détourné, couper son verrou bricolé et l'inspecter. 2) Choisir un chargement léger pour maniabilité ou un blindage de mission réversible. 3) Poursuivre un transport P03 à travers trois tronçons lisibles ; les sorties de piste remettent le véhicule au dernier point sûr avec perte de quelques secondes. 4) Éviter les projecteurs de poussière P06 ; une alternative à pied rejoint les mêmes points d'embuscade. 5) Arrêter le convoi en neutralisant son attelage technique, puis terminer un combat court à pied.
@@ -178,6 +243,17 @@ Dans le passé, trois alliés originaux appuient Alpha : **la Brise-Entraves** (
 **Dialogue :** Avatar : « Du matériel volé. Une route entretenue. Ils ne fuient plus seulement. » **Checkpoints :** avant embarquement ; deuxième tronçon ; débarquement. **Récompense :** autorisation d'usage et premier point de stationnement du skiff, réparation de base offerte pour finir la chaîne ; pièces cosmétiques récupérables. **Assets :** skiff source fidèle, pilote modulaire, assise et points de prise, vol stationnaire/virage/choc léger/panne ; canyon, balises, chargements et éclairs de capteur. **Flag :** `present.skiff_recovered`, acquisition idempotente et véhicule rappelable au service.
 
 ### P05 — Les trois profondeurs
+
+**Parcours natif V1 implémenté** (`AME-P-M05`) :
+
+1. Observer les accès superposés.
+2. Actionner les deux postes de treuil.
+3. Franchir la galerie basse du duel.
+4. Vaincre le Maître des tunnels.
+5. Ouvrir la commande du raccourci.
+6. Rejoindre la sortie.
+
+#### Scénario intégral prévu
 
 **Durée :** 30–35 minutes. **Lieu :** grottes d'ocre, réseau supérieur/central/inférieur. **But :** donner un véritable donjon vertical et rencontrer le Maître des tunnels.
 
@@ -189,6 +265,17 @@ Dans le passé, trois alliés originaux appuient Alpha : **la Brise-Entraves** (
 
 ### P06 — Le convoi sans bannière
 
+**Parcours natif V1 implémenté** (`AME-P-M06`) :
+
+1. Identifier les traces du convoyeur.
+2. Protéger l’approche du convoi.
+3. Neutraliser les deux assaillants.
+4. Rencontrer l’Archiviste au lecteur.
+5. Ouvrir le passage des archives.
+6. Rejoindre la sortie.
+
+#### Scénario intégral prévu
+
 **Durée :** 25–30 minutes. **Lieu :** plateau des ateliers, deux convois à l'arrêt, traverse latérale. **But :** introduire le dissident et rendre le choix lisible dans l'action.
 
 **Déroulement :** 1) Traquer un convoyeur portant des plaques d'archives. 2) Voir la faction du prétendant attaquer ses propres porteurs pour saisir le chargement. 3) Choisir d'intervenir immédiatement ou de contourner pour détruire le poste de contrôle ; les deux approches sauvent une partie du convoi. 4) Combattre les sapeurs P04 et le lourd P05, dont les attaques menacent les caches. 5) L'Archiviste s'abrite seul dans une zone stable après le combat ; parler ou récupérer son lecteur abandonné suffit à poursuivre. 6) Protéger la sortie pendant une courte activation du passage, pas une longue escorte lente.
@@ -196,6 +283,18 @@ Dans le passé, trois alliés originaux appuient Alpha : **la Brise-Entraves** (
 **Dialogue :** Archiviste : « Il ne veut pas notre mémoire. Il veut nos genoux. » Avatar : « Alors garde ta mémoire et montre-moi son arme. » **Checkpoints :** entrée ; fin de l'attaque ; passage ouvert. **Échec :** si le PNJ est indisponible, son lecteur fournit les coordonnées ; pas de blocage. **Récompense :** analyse des relais régents, accès au tombeau-idole. **Assets :** chariots, étuis d'archives, couvertures, lecteur portable ; P09 protéger/ouvrir/transmettre ; P04/P05 réemployés ; son de plaques et traduction incomplète. **Flags :** `present.archivist_contact` et `present.archivist_safe`, dialogues alternatifs prévus.
 
 ### P07 — Le visage sous la pierre
+
+**Parcours natif V1 implémenté** (`AME-P-M07`) :
+
+1. Observer la base de la statue.
+2. Lire trois transformations du lieu.
+3. Couper les capteurs de l’entrée.
+4. Ouvrir les trois verrouillages.
+5. Sécuriser le reliquaire fermé.
+6. Stabiliser la lecture du premier fragment.
+7. Rejoindre la sortie.
+
+#### Scénario intégral prévu
 
 **Durée :** 25–30 minutes. **Lieu :** base creuse d'une statue brisée, salle de réemploi Yautja, couloirs anciens. **But :** découvrir le biomask et ouvrir la deuxième campagne.
 
@@ -205,6 +304,17 @@ Dans le passé, trois alliés originaux appuient Alpha : **la Brise-Entraves** (
 
 ### P08 — Ce qui reste du trône
 
+**Parcours natif V1 implémenté** (`AME-P-M08`) :
+
+1. Reconnaître l’alimentation de la forge.
+2. Isoler les deux relais de la forge.
+3. Arrêter la riposte du poste avancé.
+4. Recevoir l’analyse de l’Archiviste.
+5. Baliser les deux approches de l’assaut.
+6. Rejoindre la sortie.
+
+#### Scénario intégral prévu
+
 **Durée :** 20–30 minutes. **Lieu :** forge enfouie et interface du réseau régent. **But :** révéler le plan du prétendant et préparer l'offensive finale sans obliger à finir les flashbacks.
 
 **Déroulement :** 1) Reconnaître la forge depuis deux points de vue. 2) Détruire ou détourner un relais d'entraves moderne bricolé sur un noyau ancien. 3) Le prétendant apparaît derrière une séparation : il ordonne un assaut puis quitte les lieux avant l'accès du joueur, sans faux combat invulnérable. 4) Sauver le lecteur P09 ou prendre une plaque équivalente dans la machine. 5) Choisir deux aides pour l'assaut : voie de skiff libérée, conduite d'eau restaurée, relais désaccordé. La troisième peut être obtenue par exploration facultative.
@@ -213,6 +323,18 @@ Dans le passé, trois alliés originaux appuient Alpha : **la Brise-Entraves** (
 
 ### P09 — La nuit des abris
 
+**Parcours natif V1 implémenté** (`AME-P-M09`) :
+
+1. Choisir une des trois approches.
+2. Neutraliser les gardes de jonction.
+3. Ouvrir la porte d’appui.
+4. Arrêter le moteur de verrouillage.
+5. Tenir les commandes de passage.
+6. Rejoindre le seuil de la cour.
+7. Rejoindre la sortie.
+
+#### Scénario intégral prévu
+
 **Durée :** 30–35 minutes. **Lieu :** réseau de trois points d'entrée vers la cour. **But :** assaut coordonné, preuves des conséquences des choix précédents.
 
 **Déroulement :** 1) Briefing de 30 secondes : trois accès, état des auxiliaires, objectif principal. 2) Choisir la voie du véhicule, la galerie ou la citerne ; chaque route neutralise un dispositif différent. 3) Affronter un groupe mixte P02/P04/P05 à densité bornée, puis ouvrir une porte aux alliés. 4) P08 revient uniquement s'il s'était échappé ; sinon un chef de groupe non unique remplit la fonction avec moins de points de vie. 5) Couper le moteur d'entrave alimenté par l'eau et protéger pendant 60 secondes un mécanisme à deux commandes. 6) Rejoindre la cour ; les civils et PNJ se mettent à couvert hors du chemin principal.
@@ -220,6 +342,17 @@ Dans le passé, trois alliés originaux appuient Alpha : **la Brise-Entraves** (
 **Conséquences :** citerne sauvée = voie humide praticable ; skiff récupéré = dépôt proche ; archiviste présent = identification d'une commande ; chaque absence possède un détour de combat ou de traversée. **Dialogue :** Veilleur : « La rive nous regarde. Fais tomber le maître, et laisse un chemin derrière toi. » **Checkpoints :** après chaque accès ; avant moteur ; cour. **Récompense :** accès final et butin borné de camp. **Assets :** kit de sièges légers, portails, charges déjà utilisées, signaux alliés, silhouettes de fuite, poussière nocturne ; animation de portes et d'arrêt machine. **Flag :** camps libérés du contrôle, pas destruction globale du biome.
 
 ### P10 — Une couronne de sel
+
+**Parcours natif V1 implémenté** (`AME-P-M10`) :
+
+1. Couper les deux machines de cour.
+2. Déconnecter la commande externe du prétendant.
+3. Vaincre le Prétendant de cendre.
+4. Relever la provenance des pièces de cour.
+5. Transmettre le constat aux témoins locaux.
+6. Rejoindre la sortie.
+
+#### Scénario intégral prévu
 
 **Durée :** 30–35 minutes, épilogue inclus. **Lieu :** ancienne cour ouverte sur la mer. **But :** vaincre le prétendant et définir la place des survivants dans cette région.
 
@@ -231,7 +364,20 @@ Dans le passé, trois alliés originaux appuient Alpha : **la Brise-Entraves** (
 
 ## 5. Campagne mémoire : La Première Chasse
 
+Les parcours natifs utilisent le kit ancien isolé. Les scènes collectives, choix persistants de coalition et séquences de fabrication du scénario intégral restent à produire. La fin de chaque parcours et le retour de mémoire sont distincts des checkpoints intermédiaires prévus par la bible.
+
 ### A01 — La cage sans ciel
+
+**Parcours natif V1 implémenté** (`AME-A-M01`) :
+
+1. Observer les marques d’entraînement ancien.
+2. Identifier le relais d’entrave.
+3. Interrompre le cycle du relais.
+4. Couvrir le point de sortie des cages.
+5. Dissimuler l’outil au repère de service.
+6. Quitter la mémoire.
+
+#### Scénario intégral prévu
 
 **Durée :** 20–25 minutes. **Personnage :** Alpha avant son équipement iconique. **Lieu :** cages de combattants, couloir de service, fosse d'entraînement. **But :** faire ressentir la contrainte et l'observation tactique sans réduire le personnage à une cinématique impuissante.
 
@@ -241,6 +387,17 @@ Dans le passé, trois alliés originaux appuient Alpha : **la Brise-Entraves** (
 
 ### A02 — Le prix de la force
 
+**Parcours natif V1 implémenté** (`AME-A-M02`) :
+
+1. Terminer les deux affrontements de fosse.
+2. Couvrir la sortie des combattants.
+3. Rompre la commande du filet.
+4. Observer la loge du champion.
+5. Récupérer le sceau de passage.
+6. Quitter la mémoire.
+
+#### Scénario intégral prévu
+
 **Durée :** 25–30 minutes. **Lieu :** arène, loges de maîtres, couloirs inférieurs. **But :** comprendre comment les captifs sont instrumentalisés et gagner des alliés.
 
 **Déroulement :** 1) Deux combats d'arène courts séparés par un passage de service. 2) Le joueur peut laisser se relever un captif rival lorsque les rabatteurs attaquent ; ce choix crée un renfort ultérieur, sans réécrire la victoire macrohistorique. 3) I04 lance son filet lesté sur l'allié ; couper les liens ou désarmer le rabatteur enseigne la coopération. 4) I08 se montre au-dessus de l'arène, fait démontrer un coup puis quitte la scène. 5) Alpha vole un sceau de passage pendant la sortie, avec combat de secours si repéré.
@@ -248,6 +405,18 @@ Dans le passé, trois alliés originaux appuient Alpha : **la Brise-Entraves** (
 **Dialogue :** Maître des registres : « Chaque blessure a un prix. » Alpha, au rival : « Debout. Leur spectacle est terminé pour toi. » **Checkpoints :** avant chaque combat ; sortie. **Récompense :** sceau temporaire, accès A03, allié facultatif. **Assets :** gradins Amengi modulaires à faible détail, barres de pari abstraites sans interface moderne, portes d'arène, filet ; animation d'Alpha libérer un allié, renversement et coup de poing ; ambiance qui s'éteint au basculement. **Lien The PIT :** version sans esclaves décoratifs ni narration, après finalisation du LD combat.
 
 ### A03 — Les dents de la machine
+
+**Parcours natif V1 implémenté** (`AME-A-M03`) :
+
+1. Franchir le palier du chantier.
+2. Détourner le flux du chantier.
+3. Neutraliser les vigiles du passage.
+4. Arrêter le lourd à la sortie de carrière.
+5. Récupérer la plaque de chantier.
+6. Rapporter la plaque au repère de la coalition.
+7. Quitter la mémoire.
+
+#### Scénario intégral prévu
 
 **Durée :** 25–30 minutes. **Lieu :** carrières et appareils d'extraction à la base de futurs monuments. **But :** apprendre la faiblesse du réseau et obtenir le premier matériau d'armure.
 
@@ -257,6 +426,17 @@ Dans le passé, trois alliés originaux appuient Alpha : **la Brise-Entraves** (
 
 ### A04 — Les mains de la forge
 
+**Parcours natif V1 implémenté** (`AME-A-M04`) :
+
+1. Inspecter l’établi de l’atelier.
+2. Neutraliser le poste de garde de la forge.
+3. Couvrir trois préparations de l’atelier.
+4. Sceller le coffre de pièces préparées.
+5. Ouvrir le passage de service.
+6. Quitter la mémoire.
+
+#### Scénario intégral prévu
+
 **Durée :** 25–30 minutes. **Lieu :** forge impériale intacte, atelier des captifs, égout technique. **But :** armer un groupe, pas seulement améliorer le héros.
 
 **Déroulement :** 1) Entrer par le conduit appris en A03. 2) Neutraliser deux I01 et choisir entre dérober discrètement des outils ou couper les alimentations. 3) I06 tente de remettre en route une tourelle ; l'interrompre, le désarmer ou contourner son poste. 4) Défendre Main-de-Pierre pendant trois interactions courtes distinctes ; le PNJ se met à couvert entre les actions. 5) Transporter un coffre d'armes de fortune jusqu'à un chariot ; le portage est de dix à quinze secondes, sans traversée pénible. 6) Ouvrir un passage permanent vers le réseau de cages.
@@ -264,6 +444,17 @@ Dans le passé, trois alliés originaux appuient Alpha : **la Brise-Entraves** (
 **Dialogue :** Main-de-Pierre : « Une lame dans ta main. Dix dans les nôtres. » Alpha : « Ouvre les coffres. » **Checkpoints :** conduit ; atelier ; coffre chargé. **Récompense :** lance ancienne et lame de fortune dans la mémoire ; progression visuelle des alliés. **Assets :** outils non humains, enclume, énergie, chariot, pièces d'armes ; fabrication courte, remise d'arme, réparation I06. **Règle :** ne pas inventer que le plasmacaster final et tous les biomasks furent fabriqués cette nuit-là.
 
 ### A05 — Un même cri
+
+**Parcours natif V1 implémenté** (`AME-A-M05`) :
+
+1. Reconnaître les trois sorties de cages.
+2. Couper les trois relais de cages.
+3. Dégager le passage des combattants.
+4. Arrêter la commande de transfert.
+5. Tenir le lieu de rassemblement.
+6. Quitter la mémoire.
+
+#### Scénario intégral prévu
 
 **Durée :** 30–35 minutes. **Lieu :** trois poches de territoire reliées par l'extérieur ancien. **But :** établir la révolte comme coalition.
 
@@ -273,6 +464,18 @@ Dans le passé, trois alliés originaux appuient Alpha : **la Brise-Entraves** (
 
 ### A06 — L'heure des entraves
 
+**Parcours natif V1 implémenté** (`AME-A-M06`) :
+
+1. Disposer les deux balises de coordination.
+2. Ouvrir la commande du relais.
+3. Couper les trois ancrages d’entrave.
+4. Poser la dérivation de commande.
+5. Protéger la commande isolée.
+6. Interrompre le signal secondaire.
+7. Quitter la mémoire.
+
+#### Scénario intégral prévu
+
 **Durée :** 25–30 minutes. **Lieu :** relais central et réseau de conduites. **But :** préparer une fenêtre de soulèvement crédible.
 
 **Déroulement :** 1) Déployer les alliés aux trois points choisis en A05. 2) Ouvrir le relais local sous défense I03/I06. 3) Affronter I05 avec ses trois points d'ancrage : chaque lien est visible dans l'espace et coupable au corps à corps. 4) Installer la dérivation de Main-de-Pierre. 5) Protéger la commande en alternant deux salles pendant une montée de pression bornée. 6) Couper la transmission principale ; I09 tente un signal secondaire, qu'il faut intercepter ou laisser partir en contrepartie d'une défense renforcée mais bornée à A07.
@@ -280,6 +483,18 @@ Dans le passé, trois alliés originaux appuient Alpha : **la Brise-Entraves** (
 **Dialogue :** Alpha : « Pas un collier de plus. Coupez. » **Checkpoints :** relais extérieur ; après duel ; dérivation posée. **Récompense :** savoir de dérivation lisible ensuite dans le présent, sans apporter l'objet physique. **Assets :** relais intacts, panneaux d'accès, liens d'énergie lisibles sans éclairs excessifs ; I05 entrave/réarme/recul, alliés activent ; silence collectif puis alarme lointaine. **Lore :** la réussite ouvre une occasion ; elle ne rend pas tous les Amengi impuissants ni toute leur technologie détruite.
 
 ### A07 — Les portes ouvertes
+
+**Parcours natif V1 implémenté** (`AME-A-M07`) :
+
+1. Ouvrir les commandes des premières cages.
+2. Couvrir le premier passage de la coalition.
+3. Traverser les gardes du grand axe.
+4. Déverrouiller la porte fragilisée.
+5. Tenir trois postes du passage ouvert.
+6. Rejoindre les gradins de la cour.
+7. Quitter la mémoire.
+
+#### Scénario intégral prévu
 
 **Durée :** 30–35 minutes. **Lieu :** cages, grand axe ancien et portes de cour. **But :** faire vivre le déclenchement simultané de l'insurrection.
 
@@ -289,6 +504,17 @@ Dans le passé, trois alliés originaux appuient Alpha : **la Brise-Entraves** (
 
 ### A08 — La cour sans maîtres
 
+**Parcours natif V1 implémenté** (`AME-A-M08`) :
+
+1. Couper le relais d’ordres de la loge.
+2. Traverser les deux gardes de cour.
+3. Observer le cercle du duel.
+4. Vaincre le Champion de la cour.
+5. Récupérer la clef du passage régent.
+6. Quitter la mémoire.
+
+#### Scénario intégral prévu
+
 **Durée :** 25–30 minutes. **Lieu :** arène aristocratique et gradins techniques. **But :** vaincre le champion, casser la mise en scène du pouvoir.
 
 **Déroulement :** 1) Traverser les loges désertées et couper les ordres d'I09. 2) Affronter un groupe I03/I07 avec un allié capable d'attirer l'un des ennemis. 3) Entrer dans l'arène : I08 exige le duel. 4) Première phase sur ses deux combinaisons principales ; deuxième phase après rupture d'une lame, il utilise le bord et des projections annoncées. 5) Le public de cour se disperse ; les Hish ouvrent les accès latéraux. 6) Récupérer une clef de cour et atteindre les portes régentes.
@@ -297,6 +523,17 @@ Dans le passé, trois alliés originaux appuient Alpha : **la Brise-Entraves** (
 
 ### A09 — Le dernier régent
 
+**Parcours natif V1 implémenté** (`AME-A-M09`) :
+
+1. Baliser les accès de la coalition.
+2. Neutraliser les trois secteurs mécaniques.
+3. Empêcher la reprise des machines.
+4. Renverser le régent local.
+5. Ouvrir les portes à la coalition.
+6. Quitter la mémoire.
+
+#### Scénario intégral prévu
+
 **Durée :** 30–35 minutes. **Lieu :** cour monumentale intacte, moteurs sous le trône, façade sur la mer. **But :** renverser le centre de pouvoir local dans une victoire collective.
 
 **Déroulement :** 1) Les trois alliés sécurisent des accès et empêchent les renforts ; le joueur voit brièvement leurs actions. 2) I10 ferme trois secteurs mécaniques ; choisir leur ordre. 3) Neutraliser les relais : faisceau, plateforme, porte d'isolement. I06 peut réparer une fois un appareil s'il n'est pas interrompu ; cette réparation est annoncée et non infinie. 4) Combat contre I10 dépouillé de ses machines : enchaînements courts et coups lourds de sceptre, fatigue clairement visible. 5) Dernier affrontement près de la rambarde ; issue victorieuse fixe, sans choix de préserver un empire qui annulerait l'histoire. 6) Les portes s'ouvrent et la coalition entre.
@@ -304,6 +541,19 @@ Dans le passé, trois alliés originaux appuient Alpha : **la Brise-Entraves** (
 **Dialogue :** Régent : « Sans nous, vous n'avez rien. » Alpha : « Nous nous avons. » **Checkpoints :** accès ; après chaque machine ; duel. **Récompense :** victoire, accès à l'atelier et au champ de bataille ; aucune couronne impériale portable sur Alpha. **Assets :** I10 commander/esquiver/heurter/épuisement/chute, trône mobile limité, trois machines détruites, façade ; score en couches. **Lore :** notre régent est un dirigeant local inventé, pas un empereur galactique officiel dont le nom serait canon. Sa dépouille n'est pas désignée automatiquement comme la source du masque d'Alpha.
 
 ### A10 — Le Premier Chasseur
+
+**Parcours natif V1 implémenté** (`AME-A-M10`) :
+
+1. Constater les traces du combat collectif.
+2. Examiner les fragments de carapace à l’atelier.
+3. Contrôler les trois attaches de l’assemblage.
+4. Arrêter le détachement encore armé.
+5. Couper le dernier rappel.
+6. Rejoindre le repère de la communauté.
+7. Sceller ce fragment et rejoindre la sortie mémoire.
+8. Quitter la mémoire.
+
+#### Scénario intégral prévu
 
 **Durée :** 25–30 minutes. **Lieu :** cour après bataille, atelier ouvert, route des fuyards armés. **But :** former l'image iconique d'Alpha et achever la mémoire sans gommer sa violence historique.
 
@@ -322,6 +572,8 @@ Les matériaux sont étiquetés pour les modes de vision : vivant, carapace exte
 Nommage conseillé : `ame_p01_body_side_idle_000.png`, `ame_p01_shell_front.png`, `ame_p01_tool_hook_side.png`, `ame_p01_materials.png`. Les formats, résolutions et pivots exacts reprennent le manifeste moteur existant. Ne pas inventer une résolution « UHD » unique qui casserait les performances et la taille d'écran.
 
 ### 6.2 Bibliothèques d'animation
+
+Le complément V2 apporte deux poses clés, télégraphie et impact, pour P01, P03, P05 et I02. Il apporte aussi un relais d'entrave, un reliquaire fermé et une citerne paria. Les huit poses et trois objets ont été générés et inspectés séparément des vingt maîtres. Les tableaux suivants décrivent les **bibliothèques complètes encore planifiées** ; ils ne sont pas un relevé de frames déjà disponibles.
 
 | Pack | Contenu minimal | Cibles de frames de travail | Partage et validation |
 |---|---|---|---|
@@ -366,7 +618,11 @@ Aucune nouvelle langue complète n'est présentée comme le vocabulaire officiel
 
 ### 7.1 États de mission
 
-Chaque mission possède `locked`, `available`, `active`, `checkpoint`, `completed` et un dictionnaire de variables. Les variables de choix sont versionnées. Une récompense utilise un `rewardClaimed` distinct de `completed`. Les transitions sont idempotentes : recharger au moment d'une cinématique ou d'une récompense ne double ni monnaie, ni véhicule, ni trophée.
+**V1 implémentée :** le journal `amengiCampaignV1` conserve le propriétaire, un départ actif, les tentatives et réussites par mission, les identifiants des missions terminées et des reçus idempotents. Les prérequis produisent les états fermé, disponible et terminé du journal. Un départ doit être conservé avant le montage de HuntCanvas. Un rapport malformé, étranger, contradictoire ou rattaché à un autre départ est refusé. Un échec d'écriture garde le résultat disponible pour réessayer.
+
+La reprise V1 recommence à l'insertion. Elle conserve l'origine réelle et les écrans de retour dans `departureContext`, y compris quand une mémoire a été ouverte depuis la côte. Elle ne sauvegarde aucune position intermédiaire, santé de boss, escorte partielle ou scène cinématique.
+
+**Version intégrale prévue :** un état `checkpoint`, des variables de choix versionnées et un `rewardClaimed` distinct de `completed` pourront compléter ce journal après implémentation et vérification. La conception doit conserver l'idempotence ; aucune récompense ne peut être doublée lors d'une reprise.
 
 Les flags de PNJ peuvent être `unmet`, `contacted`, `safe`, `hostile`, `unavailable`. Ne pas appeler tous les habitants « ennemis » dans les capteurs de combat. Seules les actions et affiliations effectives activent une agression. Une escouade hostile peut se replier ; elle ne réapparaît pas instantanément dans le dos du joueur après la désactivation d'un camp.
 
@@ -387,13 +643,13 @@ Les valeurs héritent du rang et du réglage de difficulté du jeu. Elles sont �
 
 ### 7.3 Récompenses et progression
 
-La campagne du présent donne une voie de déplacement, des accès, des modules utilitaires, des matériaux et des cosmétiques. Les modules offensifs restent comparables aux armes du rang. Un joueur qui reporte le DLC narratif Badlands doit pouvoir utiliser les systèmes communs déjà débloqués par le jeu de base, selon les règles de contenus du projet.
+**La V1 enregistre uniquement la progression des deux arcs et leurs tentatives.** Ses récompenses d'honneur et de marques sont nulles ; elle n'ajoute aucune arme, monnaie, possession, recrue ou trophée matériel au personnage. Rejouer un parcours peut ajouter une réussite au journal, sans doubler son déverrouillage.
 
-Les récompenses de la mémoire sont principalement des savoirs, techniques, possibilités de fabrication et objets commémoratifs. L'armure d'Alpha peut exiger les matériaux et rangs habituels ; voir la fin ne donne pas automatiquement l'armure de fin de jeu la plus forte. Les rejouabilités accordent une ressource plafonnée ou un score, pas le véhicule unique à chaque passage.
+La version intégrale prévoit des accès, modules utilitaires, matériaux et cosmétiques du présent, ainsi que des savoirs, techniques et objets commémoratifs liés à la mémoire. Ils devront utiliser les règles ordinaires d'acquisition, les rangs et un reçu d'attribution unique. L'équipement final d'Alpha utilisé dans A10 reste un kit de mémoire ; terminer la mission ne le transfère pas au présent.
 
 ### 7.4 Raccordement à la timeline et aux compagnons
 
-Le flashback ne fait pas avancer l'horloge du présent. L'entrée explique cette règle. Les dix missions présentes peuvent avancer le temps selon les règles ordinaires, mais un saut de rang majeur doit utiliser le système d'avertissement des compagnons déjà prévu : noms affectés, raisons et possibilité de reporter. La mémoire n'invoque pas Dek ou les héros du film dans l'antiquité. Les compagnons modernes restent dans le présent pendant les souvenirs ; des alliés Hish propres au scénario prennent leur place.
+Les deux arcs natifs V1 ne font pas avancer l'époque du présent et n'accordent aucun rang. La mémoire n'invoque pas Dek ou les héros du film dans l'antiquité. Les compagnons modernes restent dans le présent ; les alliés Hish et leurs scènes collectives appartiennent au scénario intégral à produire. Si une évolution ultérieure introduit un saut d'époque ou de rang ayant un effet temporel, elle devra employer l'avertissement existant des compagnons : noms affectés, raisons et possibilité de reporter.
 
 ## 8. Matrice mission → production
 
@@ -420,11 +676,13 @@ Le flashback ne fait pas avancer l'horloge du présent. L'entrée explique cette
 | A09 | I03 I06 I10 alliés | Cour intacte | Trois machines / régent | P10 structure |
 | A10 | Alpha final alliés, détachement restant | Atelier ouvert | Montage masque / mémoire finale | A04, A09, reliquaire |
 
-## 9. Critères d'acceptation avant déclaration « terminé »
+## 9. Critères d'acceptation de la version intégrale
+
+Ces critères évaluent l'aboutissement complet de la bible. La V1 native conserve son périmètre explicite : vingt parcours implémentés, reprise à l'insertion, kit isolé et progression sans récompense matérielle. Sa recette navigateur est suivie dans le document d'intégration ; elle ne valide pas automatiquement les éléments ci-dessous.
 
 1. Les vingt fichiers de personnage sont distincts et identifiés ; aucun ID n'est une simple recoloration d'un autre. Les sources visibles et les reconstructions sont distinguées.
 2. Chaque personnage annoncé animé possède sa locomotion, ses attaques ou interactions, ses hits et ses transitions ; les appuis, mains et armes sont vérifiés en contexte moteur.
-3. Les vingt missions ont un début, un objectif, une condition de fin, au moins un checkpoint fonctionnel, une reprise et une récompense attribuée une seule fois.
+3. La version intégrale des vingt missions possède un début, ses objectifs, une fin, les checkpoints intermédiaires prévus et les récompenses attribuées une seule fois. La V1 reprend à l'insertion et conserve uniquement la progression des arcs.
 4. Les deux campagnes fonctionnent indépendamment une fois la mémoire ouverte ; P10 n'exige pas secrètement de terminer A10.
 5. Sortir d'une mémoire restaure l'inventaire et les compagnons du présent. Une reprise sur récompense ne duplique pas d'objet.
 6. Les NPC défensifs et les ennemis sont distingués ; aucune attaque automatisée du compagnon ne détruit un PNJ de dialogue simplement parce qu'il est Amengi.

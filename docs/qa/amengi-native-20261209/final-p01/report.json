@@ -1,0 +1,117 @@
+{
+  "scope": "Actual AmengiCampaignV1, HuntCanvas, Homeworld threshold and SaveGame serializer; synthetic campaign owner, not the complete GameClient. Memory prerequisites are seeded separately from the native controls under test.",
+  "checks": [
+    {
+      "name": "P01 real combat, elevated observation and ship extraction open P02",
+      "passed": true,
+      "evidence": {
+        "missionKey": "AME-P-M01",
+        "observations": [
+          {
+            "id": "AME-P-M01-step-01",
+            "elapsed": 33.49999999999938,
+            "health": 103,
+            "position": {
+              "x": 89.66632995646854,
+              "feet": 624
+            }
+          },
+          {
+            "id": "AME-P-M01-step-02",
+            "elapsed": 42.09999999999889,
+            "health": 103,
+            "position": {
+              "x": 1613.0127311359274,
+              "feet": 624
+            }
+          },
+          {
+            "id": "AME-P-M01-step-03",
+            "elapsed": 56.999999999998046,
+            "health": 103,
+            "position": {
+              "x": 2990.0674593809,
+              "feet": 624
+            }
+          },
+          {
+            "id": "AME-P-M01-step-04",
+            "elapsed": 98.4499999999957,
+            "health": 40,
+            "position": {
+              "x": 3847.101922457529,
+              "feet": 624
+            }
+          },
+          {
+            "id": "AME-P-M01-step-05",
+            "elapsed": 103.6499999999954,
+            "health": 40,
+            "position": {
+              "x": 4515.448323636991,
+              "feet": 624
+            }
+          }
+        ],
+        "receipt": {
+          "runId": "amengi:AME-P-M01:1",
+          "missionKey": "AME-P-M01",
+          "sequence": 1,
+          "startedAt": "2026-12-09T13:54:46.854Z",
+          "departureContext": {
+            "origin": "homeworld",
+            "hubLocation": "homeworld",
+            "coastReturn": "homeworld",
+            "stationReturn": "homeworld"
+          },
+          "report": {
+            "missionId": "desert-sandmaw",
+            "outcome": "success",
+            "elapsedSeconds": 111,
+            "completedObjectiveIds": [
+              "AME-P-M01-step-01",
+              "AME-P-M01-step-02",
+              "AME-P-M01-step-03",
+              "AME-P-M01-step-04",
+              "AME-P-M01-step-05",
+              "AME-P-M01-extract"
+            ],
+            "kills": 4,
+            "scans": 3,
+            "completedAt": "2026-12-09T14:01:50.231Z"
+          }
+        }
+      }
+    }
+  ],
+  "errors": [],
+  "missingAssets": [],
+  "captures": [
+    "09-p01-step-1.png",
+    "09-p01-step-3.png",
+    "09-p01-success.png"
+  ],
+  "sourceInputs": {
+    "app/game/AmengiCampaignV1.tsx": "1297af15b4e80919667be8764a8451e3854339a6be0412368efdbe7a306c5b95",
+    "app/game/HuntCanvas.tsx": "aa6bfa35fa01e0baf741be1a9fdde118714e54b27780f7739aabd76835dfd4ee",
+    "app/game/GameClient.tsx": "49e0df6770e3f3f0a6112e7921da609b63b43934ebb27bdaad0026516539f4e9",
+    "app/game/HomeworldHub.tsx": "af05e791c5d8b78b56ccdd48914d53e8a06858535242765e4c7b82ebb41f4d25",
+    "app/game/BadlandsNativeHuntV1.tsx": "4b145439192f3b2c44e60e2a0ddc5b6898ff384aca4c2eb495976dd6b642ca1b",
+    "app/game/save.ts": "919f1fe9a4f579b3a814b4a96d5d3c49c709931da8e247ea6335e1a8205074c3",
+    "app/game/types.ts": "4186a5c8932e1b4c24af9e8b8a3a71aa06b30d33a8add74341b68d8b636f4feb",
+    "app/game/huntAuthoredSceneV1.ts": "6503d42251f66bab7c809a5d10c7d58aa23bc3b7bdfc9bfdc6b981848aef3030",
+    "app/game/systems/amengiCampaignV1.ts": "f134a45a6a7f36504667f2b443d6d7956aa592a1f287117aa9d5693a9521968f",
+    "app/game/systems/amengiNativeHuntV1.ts": "8bb9a0bc2f0cb30a172e43a5e692ac5b22b4b3893e90e9419b821fa6929b0682",
+    "app/game/systems/amengiPlayerKitV1.ts": "32530bdf1a146a98d2c7cea1f5e10c8184797580a6a48464cd2c885d7c9ca8a1",
+    "app/game/systems/huntAuthoredObjectivesV1.ts": "de7683c65fd11802e1dde2b289291bef7022b14c1e848661ec3e0632369d551a",
+    "app/game/systems/huntCustomLevelV1.ts": "e20231bcf0d80dc8cff880a7c77feeaf7465e772237fa719fc0ebaeebb328a69",
+    "public/game/amengi-v1/production-v2/manifest.json": "21fc0c1271f1202e21857820392cd40f0d3c3a9232772a403fdbd324c1b4fc70",
+    "scripts/qa-amengi-native-v1.mjs": "cbaca4a4548a9ef7ea986b681eed5a5dea8e4bdcfd74c4a68d26c8c6e30c212f",
+    "tests/browser/amengi-campaign-v1.fixture.tsx": "17163a0ac016fad9eb88f1de32cde73b185719012a56778d5d86f0f12c9dd9fc"
+  },
+  "browserEnvironment": {
+    "executable": "playwright-managed",
+    "version": "153.0.8010.12",
+    "useSharedMemory": false
+  }
+}

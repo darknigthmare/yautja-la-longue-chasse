@@ -16,6 +16,7 @@ const docking = qa.load('app/game/systems/clanShipDocking.ts');
 const tribunal = qa.load('app/game/systems/honorTribunalV147.ts');
 const fieldSupply = qa.load('app/game/systems/fieldSupplyV3.ts');
 const fieldCampaign = qa.load('app/game/fieldSupplyCampaignV3.ts');
+const { confirmedMainlineYearV1 } = qa.load('app/game/systems/galacticChronologyV1.ts');
 const source = fs.readFileSync('app/game/GameClient.tsx', 'utf8');
 const ast = ts.createSourceFile('GameClient.tsx', source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
 function callback(name, environment) {
@@ -60,11 +61,11 @@ function client(initial = fixture()) {
   const published = [], toasts = [], blocked = [];
   const env = {
     ...facilities, ...bridge, ...fieldSupply, ...fieldCampaign, equipProducedArsenal: arsenal.equipProducedArsenal,
-    tribunalAccessV147: tribunal.tribunalAccessV147,
+    tribunalAccessV147: tribunal.tribunalAccessV147, confirmedMainlineYearV1,
     saveRef: { current: written.save }, sessionAliveRef: { current: true }, entry: { ownerCreatedAt: OWNER },
     supportServiceDraftRef: { current: null }, screen: 'clan-ship', gameFocusedV89: true,
     settingsOpen: false, trophyWorkshop: null, archiveTransferBusy: false, archiveRecoveryIssue: null,
-    campaignSaveBusy: false, resumableHunt: null, activeHuntSessionRef: { current: null },
+    campaignSaveBusy: false, resumableHunt: null, pendingHuntResult: null, activeHuntSessionRef: { current: null },
     pendingTrophyCommitRef: { current: null }, pendingTerminalRunRef: { current: null }, pendingSocialWriteRef: { current: null },
     isExplorationMission: () => assert.fail('no hunt active'), explorationWriteFailure: () => assert.fail('no hunt write'),
     reconcileHuntWrite: () => assert.fail('no sidecar needed'),

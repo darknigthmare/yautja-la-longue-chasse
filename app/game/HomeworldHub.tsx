@@ -231,6 +231,7 @@ export interface HomeworldHubProps {
   regionHuntIdsV1?: readonly string[];
   /** Coastal branch reached at the existing desert threshold. */
   onBadlandsCoastV1?(): boolean;
+  onAmengiCampaignV1?(): boolean;
   onNotify(message: string): void;
 }
 const sceneSourcesV77=[...HOMEWORLD_ARCHIVIST_SCENE_SOURCES_V111.map(source=>({...source,kind:'scene' as const})),...(archivePlaqueArtAdmittedV109()?[{src:HOMEWORLD_ARCHIVE_PLAQUE_ART_V109.src,sourceWidth:HOMEWORLD_ARCHIVE_PLAQUE_ART_V109.width,sourceHeight:HOMEWORLD_ARCHIVE_PLAQUE_ART_V109.height,kind:'scene' as const}]:[]),...HOMEWORLD_SCENE_ASSETS_V76,...HOMEWORLD_CONNECTOR_SCENE_SOURCES_V82,...HOMEWORLD_LIFT_CABIN_SCENE_SOURCES_V82,...HOMEWORLD_BACKDROP_SCENE_SOURCES_V82,...HOMEWORLD_CNTLIP_HOST_ASSETS_V77,...HOMEWORLD_CITY_NATIVE_SCENE_SOURCES_V78,...HOMEWORLD_CIVIC_SCENE_SOURCES_V80,...HOMEWORLD_NATIVE_SCENE_SOURCES_V81,...HOMEWORLD_STREET_DECOR_SCENE_SOURCES_V83,...HOMEWORLD_STREET_DECOR_SCENE_SOURCES_V84,...HOMEWORLD_LAVA_NATIVE_SOURCES_V77.map(source=>({src:source.src,sourceWidth:source.width,sourceHeight:source.height,kind:'scene' as const}))];
@@ -243,7 +244,7 @@ function pointInCurrentSpace(actor: { x: number; y: number }, room: HomeworldInt
   return original ? { ...original, ...target.position } : null;
 }
 
-export default function HomeworldHub({ save, gauntletVariantId, selectedShipId, suspended, navigation, welcome, onProgress: persistProgress, onAdjutantAppointment, recoveryStorage, ephemeralSession = false, onService, kennelLockedByHunt = false, onKennelActionV147, onKennelHarnessForgeV18, onReturnShip, onExpedition, onNotify, onYouthTraining, onChildhoodSound, onChildhoodCeremonyAudio, onSoloV66, onSoloV67, onRegionalLoopM014, regionalLoopM014Admission, onSoloV68, onSoloV69, onSoloV70, onSoloV90, onRegionV68, onMinorArcsV160, arrivalV67, onRegionHuntV1, regionHuntIdsV1, onBadlandsCoastV1 }: HomeworldHubProps) {
+export default function HomeworldHub({ save, gauntletVariantId, selectedShipId, suspended, navigation, welcome, onProgress: persistProgress, onAdjutantAppointment, recoveryStorage, ephemeralSession = false, onService, kennelLockedByHunt = false, onKennelActionV147, onKennelHarnessForgeV18, onReturnShip, onExpedition, onNotify, onYouthTraining, onChildhoodSound, onChildhoodCeremonyAudio, onSoloV66, onSoloV67, onRegionalLoopM014, regionalLoopM014Admission, onSoloV68, onSoloV69, onSoloV70, onSoloV90, onRegionV68, onMinorArcsV160, arrivalV67, onRegionHuntV1, regionHuntIdsV1, onBadlandsCoastV1, onAmengiCampaignV1 }: HomeworldHubProps) {
   const [initialLocationV77] = useState(() => resolveCargoArrivalV108(save.homeworld.locationV77,save.createdAt,save.homeworld.cargoV108,{cartographyV104:save.homeworld.cartographyV104,cartographyV105:save.homeworld.cartographyV105,archiveV106:save.homeworld.archiveV106,archiveComparisonV107:save.homeworld.archiveComparisonV107}));
   const [upgradeRecoveryPendingV112,setUpgradeRecoveryPendingV112]=useState(()=>!initialLocationV77.migrationBackup&&homeworldGeometryRecoveryRequiredV112(save.homeworld.locationV77,save.createdAt,homeworldGeometryRecoveryLedgersV112(save.homeworld)));
   const upgradeRecoveryPendingRefV112=useRef(upgradeRecoveryPendingV112);
@@ -2430,6 +2431,20 @@ export default function HomeworldHub({ save, gauntletVariantId, selectedShipId, 
                 if (recordLocationV77() && onBadlandsCoastV1()) closeDialog();
                 else setDialog(current => current ? { ...current, message: 'Le départ côtier attend la confirmation de ta position.' } : current);
               }}>Prendre la piste du littoral</button>
+          </section>}
+          {selectedRegion?.id === BADLANDS_HOMEWORLD_TRAIL_V1.parentRegionId && onAmengiCampaignV1 && <section data-homeworld-amengi-entry>
+            <h3>Sous les idoles · camps Amengi</h3>
+            <p>Vek’shan a relevé des attaches neuves sous les statues. La piste mène aux abris dissimulés dans les strates.</p>
+            <button type="button" className={styles.primary} data-homeworld-amengi-depart
+              disabled={youthWelcome || suspended || paused || inactive || !!badlandsBaseDepartureRefusalV1(save)}
+              onClick={() => {
+                const reached = pointInCurrentSpace(actorRef.current, interiorRef.current, levelRefV77.current);
+                if (suspendedRef.current || pausedRef.current || reached?.regionId !== BADLANDS_HOMEWORLD_TRAIL_V1.parentRegionId ||
+                    badlandsBaseDepartureRefusalV1(saveRef.current)) return;
+                clearInputs();
+                if (recordLocationV77() && onAmengiCampaignV1()) closeDialog();
+                else setDialog(current => current ? { ...current, message: 'Ta position doit être conservée avant de suivre la piste.' } : current);
+              }}>Rejoindre la Rive des Idoles</button>
           </section>}
           {selectedRegion && onRegionHuntV1 && regionHuntIdsV1?.includes(selectedRegion.id) && homeworldRegionHuntLockedReasonV1(selectedRegion.id, progress.expeditions) &&
             <p data-homeworld-region-hunt-v1-locked={selectedRegion.id}>{homeworldRegionHuntLockedReasonV1(selectedRegion.id, progress.expeditions)}</p>}
