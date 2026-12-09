@@ -1,0 +1,4 @@
+{"phase":"create-program","base":"724eb64e0c5a7c599b137a4f3057201c80e282df","targets":89,"strict":true}
+{"phase":"program-created","sourceFiles":2582}
+{"phase":"options-checked","diagnostics":0}
+Checking app/dev/client.tsx
