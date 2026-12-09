@@ -1,0 +1,82 @@
+[
+  {
+    "batch": 1,
+    "files": [
+      "app/game/ClanChroniclePanel.tsx",
+      "app/game/EndgamePanelV213.tsx",
+      "app/game/EarthDuelSceneV208.tsx",
+      "app/game/ReserveHuntIntakePanelV1.tsx",
+      "app/game/ReserveHuntCommandV1.tsx",
+      "app/game/ReserveHuntFieldV2.tsx",
+      "app/game/ReserveHuntTacticalMapV2.tsx",
+      "app/game/ReserveHuntHabitatLayerV1.tsx",
+      "app/game/ReserveHuntCanopyOverlayV1.tsx",
+      "app/game/systems/reserveHuntV1.ts",
+      "app/game/systems/reserveHuntIntakeV1.ts",
+      "app/game/systems/reserveHuntCatalogueV1.ts",
+      "app/game/systems/endgameV213.ts",
+      "app/game/systems/endgameCampaignV213.ts",
+      "app/game/systems/endgameCaptureIntakeV1.ts",
+      "app/game/systems/reserveHuntMedicalV1.ts",
+      "app/game/systems/reserveHuntSimulationV1.ts",
+      "app/game/systems/reserveHuntSimulationV2.ts",
+      "app/game/systems/reserveHuntTacticsV1.ts",
+      "app/game/systems/reserveHuntHabitatV1.ts",
+      "app/game/systems/reserveHuntHabitatWorldsV1.ts",
+      "app/game/systems/reserveHuntHabitatWorldsV2.ts",
+      "app/game/systems/reserveHuntHabitatGeometryV2.ts",
+      "app/game/systems/reserveHuntCanopyV1.ts",
+      "app/game/systems/reserveHuntControlsV3.ts",
+      "app/game/systems/reserveHuntRescueV1.ts",
+      "tests/reserve-hunt-renderer-v2.test.mjs",
+      "tests/reserve-hunt-routing-v1.test.mjs",
+      "tests/save-social-reconciliation.test.mjs",
+      "tests/reserve-hunt-medical-v1.test.mjs",
+      "tests/reserve-hunt-habitat-worlds-v1.test.mjs",
+      "tests/reserve-hunt-habitat-v1.test.mjs",
+      "tests/reserve-hunt-habitat-campaign-v1.test.mjs",
+      "tests/reserve-hunt-canopy-v1.test.mjs",
+      "tests/reserve-hunt-canopy-campaign-v1.test.mjs",
+      "tests/reserve-hunt-controls-v3.test.mjs",
+      "tests/reserve-hunt-habitat-motion-v2.test.mjs",
+      "tests/reserve-hunt-rescue-v1.test.mjs",
+      "tests/reserve-hunt-rescue-campaign-v1.test.mjs",
+      "tests/reserve-hunt-habitat-worlds-v2.test.mjs",
+      "tests/reserve-hunt-habitat-all-sectors-v3.test.mjs",
+      "tests/reserve-hunt-habitat-campaign-v4.test.mjs",
+      "tests/reserve-hunt-habitat-renderer-v2.test.mjs",
+      "tests/endgame-capture-intake-v1.test.mjs",
+      "tests/reserve-hunt-intake-campaign-v1.test.mjs",
+      "tests/reserve-hunt-intake-renderer-v1.test.mjs",
+      "tests/helpers/reserve-rescue-campaign-v1.mjs",
+      "tests/helpers/reserve-habitat-campaign-v4.mjs",
+      "tests/helpers/reserve-intake-campaign-v1.mjs",
+      "tests/helpers/homeworld-scene-ssr-v78.mjs",
+      "tests/browser/reserve-hunt-v2.fixture.tsx",
+      "tests/browser/reserve-intake-v1.fixture.tsx",
+      "scripts/qa-reserve-hybrid-browser.mjs",
+      "scripts/qa-reserve-canopy-legacy.mjs",
+      "scripts/qa-reserve-continuation-browser.mjs",
+      "scripts/qa-reserve-habitat-browser.mjs",
+      "scripts/qa-reserve-intake-browser.mjs"
+    ],
+    "exitCode": 1,
+    "log": "eslint-batch-1.log"
+  },
+  {
+    "batch": 2,
+    "files": [
+      "app/game/save.ts"
+    ],
+    "exitCode": 0,
+    "log": "eslint-batch-2.log"
+  },
+  {
+    "batch": 3,
+    "files": [
+      "app/game/GameClient.tsx"
+    ],
+    "exitCode": -9,
+    "log": "eslint-batch-3.log"
+  }
+]

@@ -4,6 +4,8 @@ import { build } from 'esbuild';
 const bundled = await build({stdin: {contents: `
 export * from './app/game/systems/trophyWorkshopCommitV94';
 export * from './app/game/save';
+export * from './app/game/systems/mimicrySaveReferencesV276';
+export { activeLifeActivityV2 } from './app/game/systems/lifeActivitiesV2';
 export { blackGodStatusV162 } from './app/game/systems/blackGodV162';
 export { tribunalAccessV147 } from './app/game/systems/honorTribunalV147';
 export { currentSpaceRescueRecoveryR1EH } from './app/game/systems/spaceRescueRecoveryPresenceR1EH';
@@ -65,6 +67,8 @@ function nativeFunction(name){let found;function visit(node){if(ts.isFunctionDec
 function localCallback(name){let found;function visit(node){if(ts.isVariableDeclaration(node)&&node.name.getText(tree)===name)found=node.initializer;ts.forEachChild(node,visit);}visit(tree);assert.ok(found&&ts.isArrowFunction(found),name);return found.getText(tree);}
 const parentCode=await transform(`export function mount(initial,target,api,io,date){
  const saveRef={current:initial},sessionAliveRef={current:true},pendingTrophyCommitRef={current:null};
+ const entry={ownerCreatedAt:initial.createdAt},mimicryWriteAttemptRefV276={current:null};
+ const retainUnchangedSaveReferencesV276=api.retainUnchangedSaveReferencesV276,reconcileSaveWrite=io.reconcile;
  const campaignOperationRef={current:null},nurseryWriteAttemptRef={current:null},pendingSocialWriteRef={current:null},pendingTerminalRunRef={current:null},activeHuntSessionRef={current:null};
  let archiveTransferBusy=false,archiveRecoveryIssue=null,trophyWorkshop=target,pendingTrophyCommit=null,save=initial,failure=null,toast='',transfer='';
  const sounds=[],blobs=[],recoveryEvents=[];const playSound=name=>{sounds.push(name);};
@@ -73,6 +77,7 @@ const parentCode=await transform(`export function mount(initial,target,api,io,da
  const setSave=v=>save=v,setSaveFailure=v=>failure=v,setToast=v=>toast=v,setPendingTrophyCommit=v=>pendingTrophyCommit=v,setTrophyWorkshop=v=>trophyWorkshop=v,setSaveTransferMessage=v=>transfer=v;
  const createTrophyWorkshopCommitV94=(base,t,r)=>api.createTrophyWorkshopCommitV94(base,t,r,io,date);
  const exportSave=api.exportSave,URL={createObjectURL(blob){blobs.push(blob);return 'blob:qa';},revokeObjectURL(){}},document={createElement(){return{click(){}};}},window={setTimeout(){}};
+ const reconcileMimicryAttemptV276=${callback('reconcileMimicryAttemptV276')};
  const retryTrophyWorkshopSave=${callback('retryTrophyWorkshopSave')};
  const completeTrophyWorkshop=${callback('completeTrophyWorkshop')};
  const exportCampaign=${callback('exportCampaign')};
@@ -115,7 +120,13 @@ const rescueHelpers=runInNewContext(ts.transpileModule(`${nativeFunction('rescue
  {compilerOptions:{module:ts.ModuleKind.None,target:ts.ScriptTarget.ES2022}}).outputText,rescueDependencies);
 for(const name of ['persist','persistNursery','persistSocialProgress','go','launchMission','resetProgress','confirmCompleteImport','confirmImport','saveManagedCheckpoint','returnToMainMenu','persistExplorationProgress','completeMission','exportComplete','readArchiveFile','openPit','openMap','openStationScreen','openHomeworldService'])test(`actual ${name} cannot discard or overwrite an unconfirmed rite`,async()=>{
  const messages=[],pending={current:{}};
- const env={...rescueDependencies,...rescueHelpers,reserveCapturePendingUpdateRefV1:{current:null},pendingTrophyCommitRef:pending,sessionAliveRef:{current:true},saveRef:{current:a.defaultSave(owner)},setToast:m=>messages.push(m),setSaveTransferMessage:m=>messages.push(m),setCampaignSaveMessage:m=>messages.push(m)};
+ const env={...rescueDependencies,...rescueHelpers,activeLifeActivityV2:a.activeLifeActivityV2,reserveCapturePendingUpdateRefV1:{current:null},pendingTrophyCommitRef:pending,sessionAliveRef:{current:true},saveRef:{current:a.defaultSave(owner)},setToast:m=>messages.push(m),setSaveTransferMessage:m=>messages.push(m),setCampaignSaveMessage:m=>messages.push(m)};
+ env.entry={ownerCreatedAt:owner};env.mimicryWriteAttemptRefV276={current:null};
+ env.retainUnchangedSaveReferencesV276=a.retainUnchangedSaveReferencesV276;
+ for(const dependency of ['reconcileMimicryAttemptV276','writeCampaignAfterMimicryV276']){
+  const code=ts.transpileModule(`(${callback(dependency)})`,{compilerOptions:{module:ts.ModuleKind.None,target:ts.ScriptTarget.ES2022}}).outputText;
+  env[dependency]=runInNewContext(code,env);
+ }
  // These callbacks check campaign access before they reach the rite guard.
  env.blackGodStatusV162 = a.blackGodStatusV162;
  env.tribunalAccessV147 = a.tribunalAccessV147;

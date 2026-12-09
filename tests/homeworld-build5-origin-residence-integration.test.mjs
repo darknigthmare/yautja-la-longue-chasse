@@ -8,12 +8,13 @@ const qa = homeworldSceneSsrV78();
 const api = Object.assign({}, ...[
   "clanChronicle", "honorTribunalV147", "homeworldContractsV68", "homeworldRegionsV68",
   "minorArcsV160", "originsV151", "residenceV149", "residenceLifeV150",
-  "galacticChronologyV1",
+  "galacticChronologyV1", "mimicrySaveReferencesV276",
 ].map(name => qa.load("app/game/systems/" + name + ".ts")), qa.load("app/game/save.ts"));
 
 const source = readFileSync(new URL("../app/game/GameClient.tsx", import.meta.url), "utf8");
 const tree = ts.createSourceFile("GameClient.tsx", source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
 const handlers = [
+  "reconcileMimicryAttemptV276", "writeCampaignAfterMimicryV276",
   "reserveIntakeStateChangedV1", "trackReserveCaptureWriteV1", "persistSocialProgress", "settleResidenceLifeForRegionV150", "checkpointHomeworldRegionV68",
   "fieldHomeworldRegionV68", "residenceActionV149", "residenceLifeActionV150", "originActionV151",
 ];
@@ -59,6 +60,7 @@ function fixture(originId) {
   const env = {
     ...api, entry: { ownerCreatedAt: OWNER }, sessionAliveRef: { current: true },
     saveRef: { current: initial.save }, pendingSocialWriteRef: { current: null },
+    mimicryWriteAttemptRefV276: { current: null },
     reserveCapturePendingUpdateRefV1: { current: null }, captureWritePending: false,
     setReserveCaptureWritePendingV1: value => { env.captureWritePending = value; },
     pendingTrophyCommitRef: { current: null }, pendingTerminalRunRef: { current: null },

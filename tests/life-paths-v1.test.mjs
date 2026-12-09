@@ -12,6 +12,7 @@ const chronicles = qa.load("app/game/systems/clanChronicle.ts");
 const heritage = qa.load("app/game/systems/heritageV152.ts");
 const residence = qa.load("app/game/systems/companionResidence.ts");
 const training = qa.load("app/game/systems/companionTrainingV23.ts");
+const mentorship = qa.load("app/game/systems/apprenticeMentorshipV2.ts");
 const clanInterior = qa.load("app/game/systems/clanShipInterior.ts");
 const leader = qa.load("app/game/systems/clanLeaderV212.ts");
 const descent = qa.load("app/game/systems/queenDescent.ts");
@@ -275,6 +276,33 @@ test("each consenting cadet needs its own real training receipt; one apprentice 
   assert.equal(order(save, { type: "start", missionId: "MC-02" }).ok, false);
   assert.equal(life.getLifePathViewV1(save).apprentices.length, 2);
   assert.deepEqual(life.getLifePathViewV1(save).apprentices.map(a => a.stage), ["Lecture de piste", "Lecture de piste"]);
+
+  // The new personal circle is a separate course. Accepting it must not hide
+  // the old MS/MC outings just played, or turn those outings into V2 lessons.
+  save.profile = { ...save.profile, rankId: "blooded", acquiredRankIdV166: "blooded", honor: Math.max(1500, save.profile.honor) };
+  const beforeAccord = clone(save);
+  const enrolled = mentorship.actApprenticeMentorshipV2(save, { type: "enroll", id: "cadet-sable", style: "demonstrate", expectedRevision: 0 });
+  assert.equal(enrolled.ok, true, enrolled.message);
+  assert.deepEqual(save, beforeAccord, "accepting a new course cannot mutate the existing cadet record");
+  save = { ...save, apprenticeMentorshipV2: enrolled.state };
+  assert.equal(mentorship.apprenticeMentorshipSuccessorV2(beforeAccord, save), true);
+  assert.deepEqual(save.lifePathsV1, beforeAccord.lifePathsV1);
+  assert.deepEqual(save.companionResidence, beforeAccord.companionResidence);
+  assert.deepEqual(save.apprenticeMentorshipV2.records[0].lessons, [], "no unplayed V2 lesson is invented by migration");
+  assert.equal(save.apprenticeMentorshipV2.active, null);
+  const sable = life.getLifePathViewV1(save).apprentices.find(pupil => pupil.id === "cadet-sable");
+  assert.equal(sable.stage, "Accord personnel");
+  assert.equal(sable.trust, 50, "this method differs from the cadet's personal preference");
+  assert.deepEqual(sable.priorCourse, { stage: "Lecture de piste", trust: 60 }, "the earned older course remains visible alongside the new accord");
+  const beforeRead = JSON.stringify(save);
+  const living = qa.render("app/game/LifePathsPanelV1.tsx", { save, onAction() { throw Error("read-only SSR"); }, onNavigate() {}, onClose() {} });
+  assert.match(living, /Accord personnel · confiance : 50\/100/);
+  assert.match(living, /Cadet de bord : Lecture de piste · confiance conservée : 60\/100/);
+  const memory = qa.render("app/game/LifeMemoryV2.tsx", { save });
+  assert.match(memory, /Accord personnel · confiance au dernier relevé : 50\/100/);
+  assert.match(memory, /Parcours du cadet de bord conservé : Lecture de piste · confiance : 60\/100/);
+  assert.doesNotMatch(memory, /<button\b|<select\b/);
+  assert.equal(JSON.stringify(save), beforeRead, "both projections preserve the two original journals");
 });
 
 test("Adjutant requires the sourced appointment, not a profile label, honor total or invented function", () => {

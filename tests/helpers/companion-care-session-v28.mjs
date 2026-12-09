@@ -10,7 +10,7 @@ import ts from 'typescript';
 // storage I/O are supplied by the harness. This is not a browser or hydration test.
 const root = process.cwd(), filename = path.join(root, 'app/game/GameClient.tsx');
 const source = ts.createSourceFile(filename, fs.readFileSync(filename, 'utf8'), ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
-const callbackNames = ['trackReserveCaptureWriteV1', 'persistSocialProgress', 'commitCompanionResidence', 'companionBriefingActiveV29',
+const callbackNames = ['reconcileMimicryAttemptV276', 'writeCampaignAfterMimicryV276', 'trackReserveCaptureWriteV1', 'persistSocialProgress', 'commitCompanionResidence', 'companionBriefingActiveV29',
   'recruitExpeditionHunter', 'assignExpeditionHunter', 'reserveExpeditionHunter', 'go',
   'commitClanShipAction',
   'visitCompanionDestinationV29', 'visitCompanionCareV28', 'visitCompanionPreparationV29'];
@@ -45,7 +45,7 @@ const imports = source.statements.filter(ts.isImportDeclaration).flatMap(stateme
     specifier.startsWith('.') ? path.resolve(path.dirname(filename), specifier) : specifier)};`];
 });
 const closure = [
-  'sessionAliveRef', 'saveRef', 'pendingTrophyCommitRef', 'pendingTerminalRunRef', 'pendingSocialWriteRef',
+  'sessionAliveRef', 'saveRef', 'pendingTrophyCommitRef', 'pendingTerminalRunRef', 'pendingSocialWriteRef', 'mimicryWriteAttemptRefV276',
   'reserveCapturePendingUpdateRefV1', 'setReserveCaptureWritePendingV1',
   'pendingTemporalRouteRefV1', 'pendingTemporalProgressionRefV1', 'activeHuntSessionRef',
   'setToast', 'setSaveFailure', 'setSave', 'setPendingTemporalProgressionV1', 'reconcileHuntWrite',
@@ -183,6 +183,7 @@ export function careSessionV28({ availability = 'recovering', screen = 'clan-shi
   writes.length = 0;
   const bindings = {
     sessionAliveRef: { current: true }, saveRef: { current: loaded.save },
+    mimicryWriteAttemptRefV276: { current: null },
     pendingTrophyCommitRef: { current: null }, pendingTerminalRunRef: { current: null }, pendingSocialWriteRef: { current: null },
     reserveCapturePendingUpdateRefV1: { current: null }, reserveCaptureWritePendingV1: false,
     setReserveCaptureWritePendingV1: pending => { bindings.reserveCaptureWritePendingV1 = pending; },

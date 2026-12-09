@@ -144,6 +144,20 @@ export function adultHydraBileOrigin(actor: HydraActor, elapsed: number) {
   return { x: actor.x + actor.width / 2 - actor.facing * (point.x - 300) * scale, y: actor.y + actor.height + (point.y - 386) * scale };
 }
 
+/** Follow the same authored neck joint and body transform as the rendered atlas.
+ * Local VFX attach above the selected joint; absent heads have no attachment. */
+export function adultHydraBurnAttachmentV276(actor: HydraActor, head: HydraHead,
+  elapsed: number, cue: HydraCue, reducedMotion: boolean) {
+  if (!actor.alive || !actor.hydraHeads || !(actor.hydraHeads[head] > 0)) return null;
+  const pose = poseFor(cue, elapsed, reducedMotion, actor), joint = pose.heads[head];
+  const neck = jointPoint(joint, joint.x, joint.y - 42);
+  const point = jointPoint(pose.body, neck.x, neck.y), scale = scaleFor(actor);
+  const width = 70 * scale, height = 88 * scale;
+  const centerX = actor.x + actor.width / 2 - actor.facing * (point.x - 300) * scale;
+  const centerY = actor.y + actor.height + (point.y - 386) * scale;
+  return { x: centerX - width / 2, y: centerY - height * .76, width, height };
+}
+
 export function drawAdultHydra(context: CanvasRenderingContext2D, atlas: HTMLImageElement, actor: HydraActor,
   elapsed: number, cue: HydraCue, alpha: number, reducedMotion: boolean) {
   const pose = poseFor(cue, elapsed, reducedMotion, actor);

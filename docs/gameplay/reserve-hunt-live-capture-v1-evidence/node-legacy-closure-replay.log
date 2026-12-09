@@ -1,0 +1,40 @@
+TAP version 13
+# Subtest: BUILD5-05: two origins play the same residence milestone and reload distinct reactions and relations
+ok 1 - BUILD5-05: two origins play the same residence milestone and reload distinct reactions and relations
+  ---
+  duration_ms: 830.300283
+  type: 'test'
+  ...
+# Subtest: BUILD5-07 / QA5-05: a confirmed threshold mission opens three rooms and moves one original across reload
+ok 2 - BUILD5-07 / QA5-05: a confirmed threshold mission opens three rooms and moves one original across reload
+  ---
+  duration_ms: 1003.016351
+  type: 'test'
+  ...
+# Subtest: a report follows the visible guide's saved visit and rejects a forged old-post receipt
+ok 3 - a report follows the visible guide's saved visit and rejects a forged old-post receipt
+  ---
+  duration_ms: 453.190751
+  type: 'test'
+  ...
+# Subtest: tests/hunt-support-game-client-v2.test.mjs
+not ok 2 - tests/hunt-support-game-client-v2.test.mjs
+  ---
+  duration_ms: 40141.213459
+  type: 'test'
+  location: '/workspace/scratch/cd3bf84d4652/yautja-reserve/tests/hunt-support-game-client-v2.test.mjs:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: ~
+  signal: 'SIGKILL'
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 3
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 67571.699377

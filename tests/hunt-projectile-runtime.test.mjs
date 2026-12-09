@@ -6,13 +6,22 @@ import ts from "typescript";
 import { build } from "esbuild";
 import { sweptProjectileImpactTime, stepSmartDiscFlight, calculateLineOfSightOcclusion, resolveHunterSplashDamage } from "../app/game/systems/huntSystems.ts";
 
-const oserisBundle = await build({
-  stdin: { contents: 'export { OSERIS_VERTICAL_BOUNDS, PILOT_MISSION_ID } from "./app/game/systems/metroidvaniaPilot";', resolveDir: process.cwd(), loader: "ts" },
+const nativeBundle = await build({
+  stdin: { contents: `
+    export { OSERIS_VERTICAL_BOUNDS, PILOT_MISSION_ID } from "./app/game/systems/metroidvaniaPilot";
+    export { stepWeaponModelProjectileV275, resolveWeaponModelGameplay } from "./app/game/systems/weaponModelGameplay";
+    export { applyWeaponBurnV275 } from "./app/game/systems/phgWeaponBurnV275";
+    export { isMimicryTrapV275, mimicryTrapActiveV275 } from "./app/game/systems/mimicryTrapsV275";
+    export { motionDetectorActiveV275 } from "./app/game/systems/motionDetectorV275";
+    export { effectiveWeaponStats, removeGearEffect } from "./app/game/systems/arsenal";
+    export { selectedProducedArsenal } from "./app/game/producedArsenal";
+    export { WEAPON_BY_ID } from "./app/game/data";
+  `, resolveDir: process.cwd(), loader: "ts" },
   bundle: true, write: false, format: "cjs", platform: "node", logLevel: "silent",
 });
-const oserisModule = { exports: {} };
-runInNewContext(oserisBundle.outputFiles[0].text, { module: oserisModule, exports: oserisModule.exports });
-const { OSERIS_VERTICAL_BOUNDS, PILOT_MISSION_ID } = oserisModule.exports;
+const nativeModule = { exports: {} };
+runInNewContext(nativeBundle.outputFiles[0].text, { module: nativeModule, exports: nativeModule.exports });
+const { OSERIS_VERTICAL_BOUNDS, PILOT_MISSION_ID } = nativeModule.exports;
 
 const source = await readFile(new URL("../app/game/HuntCanvas.tsx", import.meta.url), "utf8");
 const ast = ts.createSourceFile("HuntCanvas.tsx", source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
@@ -27,9 +36,11 @@ const cover = (id, x, overrides = {}) => ({ id, x, y: 0, width: 4, height: 100, 
 const enemy = (id, x, overrides = {}) => ({ id, x, y: 40, width: 8, height: 20, active: true, alive: true, health: 100, ...overrides });
 function fixture(overrides = {}) {
   const projectile = { x: 0, y: 50, velocityX: 6000, velocityY: 0, radius: 2, life: 1, damage: 25, hostile: false, coverGraceSeconds: 0, weaponId: "yautja-bow", recovery: "none", maxTargetHits: 1, ...overrides };
-  const state = { projectiles: [projectile], world: { width: 1000, floorY: 100, covers: [] }, brokenPillarIds: new Set(), screenShakeEnabled: false, enemies: [], boss: enemy("boss", 900, { active: false }), player: { x: 500, y: 40, width: 40, height: 50 } };
+  // These collision fixtures carry no deployed devices. The live device sweep
+  // still runs against their empty native collections instead of being stubbed.
+  const state = { projectiles: [projectile], traps: [], motionSensorsV275: [], mimicryAudioEventsV275: [], world: { width: 1000, floorY: 100, covers: [] }, brokenPillarIds: new Set(), screenShakeEnabled: false, enemies: [], boss: enemy("boss", 900, { active: false }), player: { x: 500, y: 40, width: 40, height: 50 } };
   const hits = [], playerHits = [], recovered = [];
-  const dependencies = { sweptProjectileImpactTime, stepSmartDiscFlight, calculateLineOfSightOcclusion, resolveHunterSplashDamage, overlaps, VIEW_HEIGHT: 720, OSERIS_VERTICAL_BOUNDS, PILOT_MISSION_ID,
+  const dependencies = { ...nativeModule.exports, sweptProjectileImpactTime, stepSmartDiscFlight, calculateLineOfSightOcclusion, resolveHunterSplashDamage, overlaps, VIEW_HEIGHT: 720, OSERIS_VERTICAL_BOUNDS, PILOT_MISSION_ID,
     distance: (a, b) => Math.hypot(a.x - b.x, a.y - b.y),
     damageEnemy: (_state, _mission, target, amount) => { hits.push([target.id, amount]); target.health -= amount; if (target.health <= 0) target.alive = false; },
     hurtPlayer: (_state, amount) => playerHits.push(amount),
@@ -37,6 +48,7 @@ function fixture(overrides = {}) {
     recordPlasmaRestraintViolation() {},
     settleRecoverableProjectile: runtimeFunction("settleRecoverableProjectile", { clamp: (n, low, high) => Math.max(low, Math.min(high, n)) }),
   };
+  dependencies.hitHuntDeviceV275 = runtimeFunction("hitHuntDeviceV275", dependencies);
   const update = runtimeFunction("updateProjectiles", dependencies);
   return { projectile, state, hits, playerHits, recovered, step: (mission = {}) => update(state, mission, 1 / 60) };
 }
@@ -173,12 +185,13 @@ test("recalling a live selected disc during recharge keeps its single projectile
   f.state.projectiles.push(irrelevant, otherSlot);
   const signals = [];
   const action = runtimeFunction("playerWeapon", {
-    equippedWeapon:() => ({id:"smart-disc", attackType:"hybrid"}),
-    effectiveWeaponStats:() => ({id:"smart-disc"}),
+    ...nativeModule.exports,
+    equippedWeapon:runtimeFunction("equippedWeapon", nativeModule.exports),
     announce:(_state, text) => signals.push(text),
   });
-  action(f.state, {}, {}, {weaponUpgrades:{}});
-  action(f.state, {}, {}, {weaponUpgrades:{}});
+  const loadout = {weaponIds:["wristblades", "smart-disc"]};
+  action(f.state, {}, loadout, {weaponUpgrades:{}});
+  action(f.state, {}, loadout, {weaponUpgrades:{}});
   assert.equal(f.projectile.returning, true);
   assert.equal(f.projectile.outboundSeconds, 0);
   assert.equal(irrelevant.returning, undefined);

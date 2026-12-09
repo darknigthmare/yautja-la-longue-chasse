@@ -8,7 +8,7 @@ import { stepHuntPlasmaLock } from "../app/game/systems/huntPlasmaTargeting.ts";
 import { huntStructuralBarrierV94 } from "../app/game/systems/huntStructuralBarrierV94.ts";
 import { hunterWeaponChargeRatio, hunterWeaponUsesHandAim, hunterWeaponUsesWristAim, sweptProjectileImpactTime } from "../app/game/systems/huntSystems.ts";
 
-const jumpBundle = await build({ stdin: { contents: 'export * from "./app/game/producedArsenal"; export * from "./app/game/userHunterVariants"; export * from "./app/game/hunterRig"; export { interruptPredatorLeap } from "./app/game/systems/predatorLeapHunt"; export { freshJumpAssistState } from "./app/game/systems/jumpAssist"; export { OSERIS_VERTICAL_BOUNDS, PILOT_MISSION_ID } from "./app/game/systems/metroidvaniaPilot"; export { DEFAULT_HUNT_GAMEPAD_V112 } from "./app/game/systems/huntAccessibilityV112"; export { houndStickOrderV147 } from "./app/game/systems/huntingHoundsV147"; export { WEAPON_BY_ID } from "./app/game/data";', resolveDir: process.cwd(), loader: "ts" }, bundle: true, write: false, format: "cjs", platform: "node" });
+const jumpBundle = await build({ stdin: { contents: 'export * from "./app/game/producedArsenal"; export * from "./app/game/userHunterVariants"; export * from "./app/game/hunterRig"; export { interruptPredatorLeap } from "./app/game/systems/predatorLeapHunt"; export { freshJumpAssistState } from "./app/game/systems/jumpAssist"; export { OSERIS_VERTICAL_BOUNDS, PILOT_MISSION_ID } from "./app/game/systems/metroidvaniaPilot"; export { DEFAULT_HUNT_GAMEPAD_V112 } from "./app/game/systems/huntAccessibilityV112"; export { houndStickOrderV147 } from "./app/game/systems/huntingHoundsV147"; export { WEAPON_BY_ID } from "./app/game/data"; export { resolveWeaponModelAttack, resolveWeaponModelGameplay, weaponModelChargeRatio } from "./app/game/systems/weaponModelGameplay"; export { effectiveWeaponStats } from "./app/game/systems/arsenal";', resolveDir: process.cwd(), loader: "ts" }, bundle: true, write: false, format: "cjs", platform: "node" });
 const jumpModule = { exports: {} };
 runInNewContext(jumpBundle.outputFiles[0].text, { module: jumpModule, exports: jumpModule.exports });
 const { freshJumpAssistState, OSERIS_VERTICAL_BOUNDS, PILOT_MISSION_ID, DEFAULT_HUNT_GAMEPAD_V112, houndStickOrderV147, WEAPON_BY_ID } = jumpModule.exports;
@@ -188,8 +188,11 @@ test("pause and death dialogs can move focus and activate a button entirely from
 
 test("controller aim ignores a stale mouse position while pointer aim remains precise", () => {
   const bind = jumpModule.exports.solveHunterRig({ pose: "idle", phase: 0, facing: 1, aimAngle: 0 });
-  const nativeAim = { ...jumpModule.exports, HUNTER_BIND_FRAME: bind };
+  const nativeAim = { ...jumpModule.exports, hunterWeaponUsesWristAim, HUNTER_BIND_FRAME: bind };
   const hunterWeaponProjectileOrigin = runtimeFunction("hunterWeaponProjectileOrigin", nativeAim);
+  const hunterModelUsesWristAimV275 = runtimeFunction("hunterModelUsesWristAimV275", nativeAim);
+  const wristCannonActionBlocked = runtimeFunction("wristCannonActionBlocked", {});
+  const wristCannonAimAngle = runtimeFunction("wristCannonAimAngle", { wristCannonActionBlocked });
   const updateAim = runtimeFunction("updateAimState", {
     isHeld: (input, action) => input.keyboardHeld.has(action) || input.gamepadHeld.has(action),
     equippedWeapon: () => ({ id: "plasma-caster" }), selectedHandWeapon: () => null,
@@ -197,7 +200,13 @@ test("controller aim ignores a stale mouse position while pointer aim remains pr
     distance: (a, b) => Math.hypot(a.x - b.x, a.y - b.y),
     clamp: (n, min, max) => Math.max(min, Math.min(max, n)), VIEW_HEIGHT: 720,
     PILOT_MISSION_ID, OSERIS_VERTICAL_BOUNDS,
-    effectiveWeaponStats: () => ({ rangePx: 820 }),
+    // Keep this aim fixture's declared range, with real charge/energy stats.
+    effectiveWeaponStats: (weaponId, level) => ({ ...jumpModule.exports.effectiveWeaponStats(weaponId, level), rangePx: 820 }),
+    selectedProducedArsenal: jumpModule.exports.selectedProducedArsenal,
+    resolveWeaponModelAttack: jumpModule.exports.resolveWeaponModelAttack,
+    resolveWeaponModelGameplay: jumpModule.exports.resolveWeaponModelGameplay,
+    weaponModelChargeRatio: jumpModule.exports.weaponModelChargeRatio,
+    hunterModelUsesWristAimV275, wristCannonAimAngle,
     WEAPON_BY_ID, hunterWeaponChargeRatio, hunterWeaponUsesHandAim, hunterWeaponUsesWristAim,
     stepHuntPlasmaLock, huntStructuralBarrierV94, sweptProjectileImpactTime,
     hunterWeaponProjectileOrigin, producedArsenalVisualFor: jumpModule.exports.producedArsenalVisualFor,

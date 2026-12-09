@@ -6,6 +6,7 @@ import { emptyPlayerProstheticsV1, recordPlayerSevereInjuryV1, settlePlayerProst
 import { observePlayerAnatomicalTraumaV1 } from "../app/game/systems/playerProstheticsCombatV1.ts";
 import { acheronReceivedSignal } from "../app/game/systems/acheronVacuum.ts";
 import { playerMedicalReturnViewV1 } from "../app/game/systems/playerProstheticsReturnV1.ts";
+import { retainUnchangedSaveReferencesV276 } from "../app/game/systems/mimicrySaveReferencesV276.ts";
 import { playerMedicalContactXFixtureV1 } from "../scripts/helpers/player-prosthetics-hunt-fixture-v1.mjs";
 
 const owner = "2026-12-09T10:00:00.000Z", at = "2026-12-09T11:00:00.000Z";
@@ -115,6 +116,7 @@ function returnedClient(hasTrauma, writeFails = false) {
   const c = { fail: writeFails, writes: [], screens: [], cleared: [], messages: [], pending: null,
     failure: null, returnRunId: null, lastResult: null, captureWritePending: false, stored: structuredClone(initial) };
   const env = {
+    retainUnchangedSaveReferencesV276, entry: { ownerCreatedAt: owner }, mimicryWriteAttemptRefV276: { current: null },
     saveRef: { current: initial }, sessionAliveRef: { current: true }, missionSettlementRef: { current: false },
     pendingTrophyCommitRef: { current: null }, pendingTerminalRunRef: { current: null },
     pendingTerminalWriteAttemptRef: { current: null }, activeHuntSessionRef: { current: session },
@@ -148,6 +150,8 @@ function returnedClient(hasTrauma, writeFails = false) {
     clearActiveHuntSave: ({ expectedRunId }) => c.cleared.push(expectedRunId),
   };
   env.trackReserveCaptureWriteV1 = nativeCallback("trackReserveCaptureWriteV1", env);
+  env.reconcileMimicryAttemptV276 = nativeCallback("reconcileMimicryAttemptV276", env);
+  env.writeCampaignAfterMimicryV276 = nativeCallback("writeCampaignAfterMimicryV276", env);
   return Object.assign(c, { env, result, complete: nativeCallback("completeMission", env), persist: nativeCallback("persist", env),
     social: nativeCallback("persistSocialProgress", env) });
 }

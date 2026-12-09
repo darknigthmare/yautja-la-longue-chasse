@@ -8,6 +8,7 @@ import { homeworldSceneSsrV78 } from './helpers/homeworld-scene-ssr-v78.mjs';
 // realm. Only the browser Storage implementation and React setters are fixtures.
 const qa = homeworldSceneSsrV78();
 const saves = qa.load('app/game/save.ts');
+const mimicryReferences = qa.load('app/game/systems/mimicrySaveReferencesV276.ts');
 const facilities = qa.load('app/game/systems/huntSupportFacilitiesV2.ts');
 const bridge = qa.load('app/game/huntSupportCampaignV2.ts');
 const arsenal = qa.load('app/game/producedArsenal.ts');
@@ -61,9 +62,10 @@ function client(initial = fixture()) {
   const written = saves.writeSaveWithStatus(initial, disk); assert.equal(written.persisted, true, written.failure); writes.length = 0;
   const published = [], toasts = [], blocked = [], capturePendingStates = [];
   const env = {
-    ...facilities, ...bridge, ...fieldSupply, ...fieldCampaign, equipProducedArsenal: arsenal.equipProducedArsenal,
+    ...facilities, ...bridge, ...fieldSupply, ...fieldCampaign, ...mimicryReferences, equipProducedArsenal: arsenal.equipProducedArsenal,
     tribunalAccessV147: tribunal.tribunalAccessV147, confirmedMainlineYearV1,
     saveRef: { current: written.save }, sessionAliveRef: { current: true }, entry: { ownerCreatedAt: OWNER },
+    mimicryWriteAttemptRefV276: { current: null },
     supportServiceDraftRef: { current: null }, screen: 'clan-ship', gameFocusedV89: true,
     settingsOpen: false, trophyWorkshop: null, archiveTransferBusy: false, archiveRecoveryIssue: null,
     campaignSaveBusy: false, resumableHunt: null, pendingHuntResult: null, activeHuntSessionRef: { current: null },
@@ -79,6 +81,8 @@ function client(initial = fixture()) {
     setSupportServiceWriteBlockedV2: value => blocked.push(value),
   };
   env.trackReserveCaptureWriteV1 = callback('trackReserveCaptureWriteV1', env);
+  env.reconcileMimicryAttemptV276 = callback('reconcileMimicryAttemptV276', env);
+  env.writeCampaignAfterMimicryV276 = callback('writeCampaignAfterMimicryV276', env);
   env.persistSocialProgress = callback('persistSocialProgress', env);
   env.flushHuntSupportServiceV2 = callback('flushHuntSupportServiceV2', env);
   // Recreate only closures whose dependencies change, just as React does.

@@ -9,10 +9,10 @@ import re
 from playwright.sync_api import sync_playwright
 
 ROOT=Path(__file__).resolve().parents[1]
-HTML=ROOT/'public/game/amengi-v1/index.html'
+HTML=Path(os.environ.get('AMENGI_GUIDE_HTML',str(ROOT/'public/game/amengi-v1/index.html'))).resolve()
 OUT=Path(os.environ.get('AMENGI_QA_OUTPUT',str(ROOT/'docs/qa/badlands-amengi-20261209/amengi')))
 OUT.mkdir(parents=True,exist_ok=True)
-report={'scope':'Offline production guide, twenty static sprites and authored missions; no mission gameplay claim',
+report={'scope':'Offline production guide, twenty masters, native objective documentation and supplemental art links; this recipe does not qualify mission gameplay',
         'startedAt':datetime.now(timezone.utc).isoformat(),'htmlSha256':hashlib.sha256(HTML.read_bytes()).hexdigest(),
         'checks':[],'pageErrors':[],'externalRequests':[],'captures':[],'passed':False}
 
@@ -80,7 +80,10 @@ try:
         page.get_by_role('tab',name='Sous les idoles',exact=True).click()
         checked('ten present missions',page.locator('#present .mission').count()==10)
         page.locator('#present .mission summary').first.click()
-        checked('mission has steps, assets, animation and dialogue',all(page.locator('#present .mission-body').first.get_by_role('heading',name=x,exact=True).is_visible() for x in ['Déroulement','Décors et objets à produire','Animations à produire','Dialogue original']))
+        checked('mission separates implemented objectives from full scenario, assets, animation and dialogue',all(page.locator('#present .mission-body').first.get_by_role('heading',name=x,exact=True).is_visible() for x in ['Objectifs natifs implémentés','Scénario intégral spécifié','Déroulement intégral prévu','Décors et objets à produire','Animations à produire','Dialogue original']))
+        checked('all twenty native objective lists contain the 128 required IDs',page.locator('.native-objectives').count()==20 and page.locator('[data-native-objective]').count()==128)
+        expected_native=[o['id'] for c in json.loads((ROOT/'docs/campagne/amengi/campaigns.json').read_text())['campaigns'] for m in c['missions'] for o in m['nativeRuntimeV1']['objectives']]
+        checked('native objective IDs and source order match the catalogue',page.locator('[data-native-objective]').evaluate_all('(nodes)=>nodes.map(n=>n.dataset.nativeObjective)')==expected_native)
         capture(page,'04-present-mission.png',True)
         page.locator('#present .cast button').first.click()
         checked('mission links to its actual character','AME-P01' in page.locator('#character-id').inner_text())
@@ -91,7 +94,21 @@ try:
         expected_headings=[match[1] for line in (ROOT/'docs/campagne/amengi/BIBLE_AMENGI.md').read_text().splitlines() if (match:=re.match(r'^#{1,4}\s+(.+)$',line))]
         checked('all bible sections embedded in source order',page.locator('#bible h2, #bible h3, #bible h4, #bible h5').all_text_contents()==expected_headings)
         report['bibleRenderedWords']=len(page.locator('#bible').inner_text().split())
-        checked('mission status explicitly visible','non jouables' in page.locator('body').inner_text())
+        status=page.locator('[data-native-status]').inner_text()
+        checked('native adaptations and integral bible have distinct explicit statuses','20 adaptations natives implémentées' in status and 'Bible intégrale spécifiée' in status)
+        checked('browser status is scoped to seven cases and two routes','Sept cas navigateur réussis dans une fixture réduite' in status and 'Deux parcours vérifiés sur vingt' in status)
+        checked('only P01 and A01 are marked as complete browser routes',page.locator('.mission .note[data-browser-qualified=true]').evaluate_all('(nodes)=>nodes.map(n=>n.closest(".mission").id)')==['AME-P-M01','AME-A-M01'] and page.locator('.mission .note[data-browser-qualified=false]').count()==18)
+        checked('partial checkpoint is not claimed in the implemented scope','sans checkpoint partiel' in page.locator('#present .native-scope').first.inner_text())
+        checked('supplemental pose and prop gallery is linked',page.locator('#bible [data-amengi-production-link]').get_attribute('href')=='./production-v2/index.html')
+        page.locator('#bible [data-amengi-production-link]').click()
+        page.wait_for_function("document.documentElement.dataset.galleryStatus==='ready'")
+        checked('linked supplemental gallery has four masters, eight poses and three props',page.locator('.card').count()==15 and page.locator('#props .card').count()==3)
+        checked('supplemental image decoding completed',page.evaluate('galleryStatus.loaded===15 && galleryStatus.errors.length===0') and page.locator('.error').count()==0)
+        capture(page,'08-supplemental-poses-props.png',True)
+        for href in page.locator('a[href]').evaluate_all("nodes=>nodes.filter(n=>!n.hidden).map(n=>n.getAttribute('href'))"):
+            if href.startswith(('./','../')):
+                from urllib.parse import unquote,urlparse
+                checked('local supplemental link resolves: '+href,(Path(unquote(urlparse(page.url).path)).parent/href.split('#')[0]).resolve().is_file())
         mobile=browser.new_context(viewport={'width':390,'height':844},locale='fr-FR')
         mp=mobile.new_page();mp.on('pageerror',lambda e:report['pageErrors'].append(str(e)))
         mp.goto(HTML.as_uri());mp.locator('body[data-ready=true]').wait_for()

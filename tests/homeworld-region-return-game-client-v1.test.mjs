@@ -9,6 +9,7 @@ import { homeworldSceneSsrV78 } from "./helpers/homeworld-scene-ssr-v78.mjs";
 // controlled boundaries; the result fixture does not claim a played victory.
 const qa = homeworldSceneSsrV78();
 const saves = qa.load("app/game/save.ts");
+const mimicryReferences = qa.load("app/game/systems/mimicrySaveReferencesV276.ts");
 const world = qa.load("app/game/systems/homeworld.ts");
 const ledger = qa.load("app/game/systems/homeworldRegionHuntLedgerV1.ts");
 const hunts = qa.load("app/game/systems/homeworldRegionHuntV1.ts");
@@ -75,7 +76,8 @@ function client(initial = saves.defaultSave(OWNER), regionId = REGION, campaignS
   }
   const hunt = { owner: OWNER, regionId, seed: 104729, campaignStepId, reusedTerrainR5A: false, rider: null };
   const env = {
-    ...ledger, ...campaign, ...chronology,
+    ...ledger, ...campaign, ...chronology, ...mimicryReferences,
+    entry: { ownerCreatedAt: initialWrite.save.createdAt }, mimicryWriteAttemptRefV276: { current: null },
     HOMEWORLD_REGIONS: world.HOMEWORLD_REGIONS,
     HOMEWORLD_REGION_IDS_V1: world.HOMEWORLD_REGIONS.map(region => region.id),
     Date: FixtureDate,
@@ -99,6 +101,8 @@ function client(initial = saves.defaultSave(OWNER), regionId = REGION, campaignS
     setRegionHuntV1: value => { closed.push(value); env.regionHuntV1 = value; },
   };
   env.trackReserveCaptureWriteV1 = callback("trackReserveCaptureWriteV1", env);
+  env.reconcileMimicryAttemptV276 = callback("reconcileMimicryAttemptV276", env);
+  env.writeCampaignAfterMimicryV276 = callback("writeCampaignAfterMimicryV276", env);
   env.persistSocialProgress = callback("persistSocialProgress", env);
   return { env, clock, disk, bytes, writes, saveFailures, published, closed, toasts,
     complete: callback("completeRegionHuntV1", env),

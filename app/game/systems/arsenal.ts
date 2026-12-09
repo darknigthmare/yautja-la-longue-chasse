@@ -17,6 +17,8 @@ import type {
 } from "../types";
 import { isFieldGadgetV1, stepFieldGadgetsV1,
   type FieldGadgetContextV1, type FieldGadgetsStateV1, type FieldGadgetEventV1 } from "./fieldGadgetsV1";
+import { isHuntDeviceRecoveryLedgerV276, cloneHuntDeviceRecoveryLedgerV276,
+  type HuntDeviceRecoveryReceiptV276 } from "./huntDeviceRecoveryV276";
 
 /**
  * Runtime autonome de l'arsenal.
@@ -516,6 +518,8 @@ export interface ArsenalRuntimeState {
   sequence: number;
   slots: [GearRuntimeSlot, GearRuntimeSlot];
   activeEffects: GearEffectEvent[];
+  /** Paid, unused devices physically recovered during this hunt. */
+  recoveredDevicesV276?: HuntDeviceRecoveryReceiptV276[];
 }
 
 export interface ArsenalRuntimeConfiguration {
@@ -910,6 +914,9 @@ export function normalizeArsenalRuntime(
     ...fallback,
     elapsedSeconds,
     sequence: nonNegativeInteger(value.sequence),
+    ...(value.recoveredDevicesV276 !== undefined && isHuntDeviceRecoveryLedgerV276(
+      value.recoveredDevicesV276, nonNegativeInteger(value.sequence), Number.MAX_SAFE_INTEGER)
+      ? { recoveredDevicesV276: cloneHuntDeviceRecoveryLedgerV276(value.recoveredDevicesV276) } : {}),
     slots: [
       normalizeSlot(sourceSlots[0], fallback.slots[0], fallback.difficultyId),
       normalizeSlot(sourceSlots[1], fallback.slots[1], fallback.difficultyId),

@@ -59,6 +59,7 @@
 .panel .pathButton[aria-pressed="true"] { background: #283527; border-color: #b7aa76; box-shadow: inset 3px 0 var(--life-gold); }
 .pathButton[aria-pressed="true"] strong, .pathButton[aria-pressed="true"] > i { color: #e7d8ac; }
 .pathNote { color: #93a498; font-size: 11px; padding: 13px 4px; line-height: 1.7; }
+.birthClan { display: block; margin-top: 7px; color: #adbaaa; font-size: 11px; line-height: 1.6; font-weight: 400; }
 .pathHeading, .sectionHeading, .operationHeader { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; }
 .pathHeading h3 { margin-top: 6px; }
 .stateTag { display: inline-flex; padding: 5px 8px; border: 1px solid #64755b; color: #bccbab; white-space: nowrap; text-transform: uppercase; letter-spacing: .07em; font-size: 9px; }

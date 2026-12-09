@@ -1,0 +1,25 @@
+✔ recovering an intact grounded trap refunds once, preserves cooldown and never rewrites its earlier checkpoint (4.123635ms)
+✔ ownership, real proximity, support, hands and clear access are required before any refund (2.999743ms)
+✔ a used sound trap is neutralized without refund and its pending audio is removed atomically (1.672863ms)
+✔ a snare that has captured a prey cannot be recovered as a fresh charge (0.685094ms)
+✔ a sensor is refundable before its first scan, never after its battery has emitted a pulse (1.787827ms)
+✔ full inventory, missing matching gear and duplicate device IDs cannot fabricate a charge (1.271784ms)
+✔ legacy traps and their effects are preserved when another owned device is collected (0.862108ms)
+✔ native recordings survive withdrawal, another visit replacing last and JSON reload (9.858532ms)
+✔ only the acquired frequency survives a replay that does not record anything new (2.122869ms)
+✔ historical movement-vision journals retain the native legacy capture contract (1.472367ms)
+✔ refused interaction or earlier preparation invalidates the historical proof (2.311735ms)
+✔ wrong campaign, unknown future format and superficial goal names grant no recording (3.455126ms)
+✔ campaign profile keeps independent choices through JSON and rejects a different campaign (2.44556ms)
+✔ new hunt and resume retain confirmed campaign choices while retry keeps the active choice (0.75232ms)
+✔ missing profiles migrate conservatively and bad versions are distinguished (0.488528ms)
+✔ a profile never grants a captured voice or imports an arbitrary media path (0.219943ms)
+✔ a refused write can retain its proposal without changing the last confirmed profile (0.336427ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 17
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 742.143926

@@ -1,7 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { comparePlayerMedicalReloadV1 } from "../scripts/helpers/player-prosthetics-clan-browser-v1.mjs";
+import { clanMotionLoadBudgetV1, comparePlayerMedicalReloadV1, waitForClanMotionReadyV1 } from "../scripts/helpers/player-prosthetics-clan-browser-v1.mjs";
+import { NATIVE_IMAGE_CONCURRENCY_V94, NATIVE_IMAGE_TIMEOUT_MS_V94 } from "../app/game/systems/nativeImagePreloadV94.ts";
 import {
   playerTraumaFromFailedHuntV1, recordPlayerSevereInjuryV1,
   transactPlayerProstheticsV1, playerProstheticsSavePatchV1,
@@ -103,4 +104,62 @@ test("both native recipes use the complete comparison and preserve the CI check 
 
 test("absent expected evidence cannot qualify an absent result", () => {
   assert.equal(comparePlayerMedicalReloadV1(undefined, undefined).passed, false);
+});
+
+const nativeLoader = { concurrency: NATIVE_IMAGE_CONCURRENCY_V94, imageTimeoutMs: NATIVE_IMAGE_TIMEOUT_MS_V94 };
+
+test("clan wait derives its local budget from the native worker limits and caps it at five minutes", () => {
+  assert.equal(clanMotionLoadBudgetV1(76, nativeLoader.concurrency, nativeLoader.imageTimeoutMs), 275_000);
+  assert.equal(clanMotionLoadBudgetV1(200, nativeLoader.concurrency, nativeLoader.imageTimeoutMs), 300_000);
+  for (const invalid of [0, -1, NaN, 1.5]) assert.throws(() => clanMotionLoadBudgetV1(invalid, 6, 20_000));
+});
+
+test("clan wait observes a slow native queue, gate removal and decoded sprite before allowing movement", async () => {
+  let clock = 0;
+  const observations = [], published = [];
+  const result = await waitForClanMotionReadyV1({ ...nativeLoader, observations,
+    now: () => clock, pause: async ms => { clock += ms; }, onProgress: sample => published.push(sample),
+    read: async () => clock < 60_000
+      ? { gate: true, spriteReady: true, loaded: clock < 45_000 ? 60 : 75, total: 76 }
+      : clock < 60_500 ? { gate: true, spriteReady: true, loaded: 76, total: 76 }
+      : { gate: false, spriteReady: clock >= 61_000 },
+  });
+  assert.equal(result.state, "ready");
+  assert.equal(clock, 61_000, "neither 76/76 behind the gate nor an undecoded actor may finish the wait");
+  assert(observations.some(item => item.elapsedMs >= 45_000 && item.loaded === 75 && item.state === "loading"));
+  assert(observations.some(item => !item.gate && !item.spriteReady && item.state === "loading"));
+  assert(observations.every(item => item.budgetMs === 275_000));
+  assert.deepEqual(published, observations, "each progress transition remains reportable");
+});
+
+test("a native error or retry control fails the clan recipe immediately and cannot be retried away", async () => {
+  for (const refusal of [{ error: true }, { retry: true }]) {
+    const observations = [];
+    let pauses = 0;
+    await assert.rejects(waitForClanMotionReadyV1({ ...nativeLoader, observations, now: () => 0,
+      pause: async () => { pauses++; },
+      read: async () => ({ gate: true, spriteReady: true, loaded: 75, total: 76,
+        message: "Délai de chargement dépassé : sprite.png", ...refusal }),
+    }), /native clan animations reported an error or retry control: Délai de chargement dépassé/);
+    assert.equal(pauses, 0);
+    assert.equal(observations.at(-1).state, "native-error");
+    assert.equal(observations.at(-1).loaded, 75);
+  }
+});
+
+test("stalled clan loading and a missing decoded actor retain bounded failure evidence", async () => {
+  for (const [total, expectedBudget] of [[76, 275_000], [200, 300_000], [null, 35_000]]) {
+    let clock = 0;
+    const observations = [];
+    await assert.rejects(waitForClanMotionReadyV1({ ...nativeLoader, observations,
+      now: () => clock, pause: async ms => { clock += ms; },
+      read: async () => ({ gate: total !== null, spriteReady: false,
+        loaded: total === null ? null : Math.min(total - 1, Math.floor(clock / 10_000)), total }),
+    }), new RegExp(`native clan animations incomplete after ${expectedBudget}ms`));
+    assert.equal(clock, expectedBudget, "progress must not reset the absolute deadline");
+    assert.equal(observations.at(-1).state, "timeout");
+    assert.equal(observations.at(-1).elapsedMs, expectedBudget);
+    assert(observations.length > 2, "stalled progress is preserved, including periodic observations");
+    assert(!observations.some(item => item.state === "ready"));
+  }
 });

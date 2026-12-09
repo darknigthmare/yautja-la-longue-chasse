@@ -4,7 +4,7 @@
 import {
   AnimationMixer, Box3, LoopRepeat, LoadingManager, type AnimationAction, type AnimationClip, type Texture,
   AmbientLight, BoxGeometry, BufferGeometry, Color, ConeGeometry, CylinderGeometry, DirectionalLight, DodecahedronGeometry,
-  Float32BufferAttribute, Group, HemisphereLight, InstancedMesh, Material, Matrix4, Mesh, MeshBasicMaterial, MeshLambertMaterial,
+  Float32BufferAttribute, Frustum, Group, HemisphereLight, InstancedMesh, Material, Matrix4, Mesh, MeshBasicMaterial, MeshLambertMaterial,
   Object3D, OrthographicCamera, PCFShadowMap, PlaneGeometry, Quaternion, Scene, Vector3, WebGLRenderer,
   BackSide, DoubleSide, DataTexture, RGBAFormat, Fog, PointLight, AdditiveBlending, OctahedronGeometry, CanvasTexture, SRGBColorSpace, LinearFilter, WebGLRenderTarget, Vector2,
 } from "three";
@@ -1028,6 +1028,27 @@ if(uIslesCloak>0.001 && uIslesVision<0.5){
   let cssWidth = 1, cssHeight = 1, cutEnabled = true;
   const moonColor = new Color(), skyColor = new Color(), nightSky = new Color(), nightTint = new Color();
   const toCam = new Vector3(), right = new Vector3(), screenUp = new Vector3();
+  const nativeUploadFrustum = new Frustum(), nativeUploadProjection = new Matrix4();
+
+  function uploadNativeTextures() {
+    // Canvas uploads can synchronise with preceding GPU work. Complete the
+    // visible hunters' uploads together, before terrain/shadows/refraction, so
+    // they are not interleaved with those draws in the transparent pass.
+    // Keep Three's camera/layer/frustum admission: hidden or off-camera hunters
+    // retain their dirty texture until they are actually visible again.
+    if (renderer.getContext().isContextLost()) return;
+    view.updateMatrixWorld();
+    nativeUploadFrustum.setFromProjectionMatrix(nativeUploadProjection.multiplyMatrices(view.projectionMatrix, view.matrixWorldInverse), view.coordinateSystem, view.reversedDepth);
+    for (const [id, slot] of pool) {
+      const mesh = slot.modular, texture = id === "me" ? hunterTexture : slot.texture;
+      if (!slot.object.visible || !mesh?.visible || !texture || !view.layers.test(mesh.layers)) continue;
+      slot.object.updateWorldMatrix(true, true);
+      if (mesh.frustumCulled && !nativeUploadFrustum.intersectsObject(mesh)) continue;
+      renderer.initTexture(texture);
+      const optics = slot.cloak?.uIslesOptics.value;
+      if (optics) renderer.initTexture(optics);
+    }
+  }
 
   function render(state: IslesViewStateV1) {
     if(disposed)return;
@@ -1149,6 +1170,7 @@ if(uIslesCloak>0.001 && uIslesVision<0.5){
     }
     for (const [id, slot] of pool) if (!seen.has(id)) { removeSlot(slot); pool.delete(id); }
     lastSeconds = state.seconds;
+    uploadNativeTextures();
     const refracting=vision==="normal"?[...pool.values()].filter(slot=>slot.object.visible&&slot.modular&&(slot.cloak?.uIslesCloak.value??0)>.001):[];
     const shadowAutoUpdate=renderer.shadowMap.autoUpdate;
     try{

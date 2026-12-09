@@ -14,6 +14,9 @@
 .count { display: inline-flex; align-items: center; gap: 7px; color: #c6dacb; font-size: .72rem; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .statusLight { display: inline-block; width: 5px; height: 5px; border-radius: 50%; background: #99c9aa; }
 .intro { margin: 10px 0 15px; color: #b7c9bc; font-size: .74rem; line-height: 1.5; }
+.persistence { margin: -7px 0 14px; color: #c6d9cd; font-size: .66rem; line-height: 1.45; }
+.persistence[role="alert"] { color: #f0c897; }
+.persistenceActions { margin: -4px 0 14px; }
 .devices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
 .device { min-inline-size: 0; margin: 0; padding: 10px 12px 12px; border: 1px solid #7da88d4a; border-radius: 4px; background: #08130d66; }
 .device legend { padding-inline: 5px; color: #e4d7a4; font-size: .82rem; font-weight: 700; }
@@ -34,17 +37,32 @@
 .modeDetail { min-height: 2.7em; margin: 0; color: #b8c8bc; font-size: .66rem; line-height: 1.4; }
 .attachmentHint { margin: 10px 0 0; color: #cfc7a5; font-size: .66rem; line-height: 1.4; }
 .capacity { margin: 12px 0 0; color: #ead49a; font-size: .72rem; line-height: 1.5; }
+.deployed { margin-block-start: 17px; padding-block-start: 14px; border-block-start: 1px solid #6fae9347; }
+.deployed h4 { margin: 0; color: #e4d7a4; font-size: .82rem; }
+.deployedHint, .emptyDevices { margin: 7px 0 11px; color: #b7c9bc; font-size: .68rem; line-height: 1.5; }
+.deployedList { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
+.deployedDevice { min-width: 0; padding: 10px; border: 1px solid #7da88d38; border-radius: 4px; background: #08130d66; }
+.deployedSummary { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 5px 10px; }
+.deployedSummary strong { color: #e4e9d8; font-size: .74rem; }
+.deployedSummary strong span { color: #a4c7b3; font-weight: 400; }
+.deviceStatus { color: #c8d6b7; font-size: .64rem; font-variant-numeric: tabular-nums; }
+.frozenVoice { margin: 6px 0; color: #c8d6b7; font-size: .66rem; line-height: 1.4; }
+.deviceReason { margin: 6px 0 9px; color: #aebfb2; font-size: .65rem; line-height: 1.4; }
+.deviceActions { display: flex; flex-wrap: wrap; gap: 6px; }
+.deviceActions button, .persistenceActions button { flex: 1 1 110px; min-height: 44px; padding: 6px 8px; border: 1px solid #6c957c; border-radius: 3px; background: #143427; color: #edf4e9; cursor: pointer; font: inherit; font-size: .66rem; line-height: 1.3; }
+.deviceActions button:hover:not(:disabled), .persistenceActions button:hover:not(:disabled) { box-shadow: inset 0 0 0 1px #cadbb3; }
 .panel :is(button, select):focus-visible { outline: 2px solid #efda93; outline-offset: 3px; }
 .panel :is(button, select):disabled { cursor: default; opacity: .58; }
 @media (max-width: 560px) {
   .devices { grid-template-columns: minmax(0, 1fr); gap: 12px; }
   .modeDetail { min-height: 0; }
   .segments button { min-height: 42px; }
+  .deployedList { grid-template-columns: minmax(0, 1fr); }
 }
 @media (forced-colors: active) {
-  .panel, .device { border-color: CanvasText; background: Canvas; color: CanvasText; }
+  .panel, .device, .deployedDevice { border-color: CanvasText; background: Canvas; color: CanvasText; }
   .panel :is(p, span, label, legend) { color: CanvasText; }
-  .segments button, .voiceSelect select, .preview { border-color: ButtonText; background: ButtonFace; color: ButtonText; }
+  .segments button, .voiceSelect select, .preview, .deviceActions button, .persistenceActions button { border-color: ButtonText; background: ButtonFace; color: ButtonText; }
   .segments button[aria-pressed="true"] { border: 3px solid Highlight; background: Highlight; color: HighlightText; }
   .statusLight { background: CanvasText; }
   .panel :is(button, select):focus-visible { outline-color: Highlight; }

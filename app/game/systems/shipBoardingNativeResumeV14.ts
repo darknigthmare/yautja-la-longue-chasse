@@ -3,7 +3,7 @@ import { ecologyV8EnemyForId } from "../ecologyV8";
 import { enemyV7ForId } from "../enemyRosterV7";
 import type { DifficultyId, HunterAppearance, Loadout, PlayerInventory } from "../types";
 import { isBoundedJsonValue, type JsonObject } from "./activeHuntSave";
-import { createArsenalRuntime, effectiveArmorStats, effectiveWeaponStats } from "./arsenal";
+import { createArsenalRuntime, effectiveArmorStats, effectiveGearStats, effectiveWeaponStats } from "./arsenal";
 import { carcassGeometryV112 } from "./carcassSupportsV112";
 import { animalCorpseResponseV112, restoreCorpseDiscoveryV112 } from "./corpseDiscoveryV112";
 import { normalizeFieldToolIdsV111 } from "./fieldToolsV111";
@@ -27,6 +27,12 @@ import { isWeaponMechanicsSnapshot, type WeaponMechanicsState } from "./weaponMo
 import { isLaserMineNetworkSnapshot, laserMineGeometryValid, recoverLaserMine, LASER_MINE_TUNING,
   LASER_MINE_RECOVERY_LOG_LIMIT_V1, type LaserMineNetworkState, type LaserMineRecoveryReceiptV1 } from "./laserMineNetwork";
 import { laserMineWorldFor } from "../laserMineRendering";
+import { MAX_MIMICRY_TRAPS_V275, restoreMimicryTrapV275 } from "./mimicryTrapsV275";
+import { restoreMotionDetectorV275 } from "./motionDetectorV275";
+import { isHuntDeviceRecoveryLedgerV276, manageHuntDeviceV276,
+  type HuntDeviceRecoveryReceiptV276 } from "./huntDeviceRecoveryV276";
+import { huntStructuralBarrierV94 } from "./huntStructuralBarrierV94";
+import { calculateLineOfSightOcclusion } from "./huntSystems";
 import type { WorldBlueprint } from "./worldBlueprints";
 import { isHuntSupportFlightConfigurationV2, sameHuntSupportSortieLeaseV2,
   type HuntSupportFlightConfigurationV2 } from "./huntSupportFacilitiesV2";
@@ -159,7 +165,7 @@ function asV13(state: ShipBoardingNativeResumeV14): ShipBoardingNativeResumeV13 
 /** Check native runtime equipment independently of its transport phase. This
  * also prevents an imported archive from refilling used gear or inventing a
  * projectile whose refundable ammunition exceeds the equipped weapon. */
-function equipmentMatches(cp: JsonObject, config: BoardingNativeConfigurationV14): boolean {
+function equipmentMatches(cp: JsonObject, config: BoardingNativeConfigurationV14, world: WorldBlueprint): boolean {
   const player = cp.player as JsonObject;
   const armor = effectiveArmorStats(config.loadout.armorId, config.inventory.armorUpgrades[config.loadout.armorId]);
   if (!close(player.maxHealth, armor.maxHealth) || !close(player.maxStamina, armor.maxStamina) ||
@@ -182,6 +188,7 @@ function equipmentMatches(cp: JsonObject, config: BoardingNativeConfigurationV14
   const fresh = createArsenalRuntime({loadout:config.loadout, inventory:config.inventory, difficultyId:config.difficulty});
   const initial = config.fieldSupplyFlightV3 ? seedFieldSupplyArsenalV3(fresh, config.fieldSupplyFlightV3) : fresh;
   if (!initial) return false;
+  const paidSequence = cp.arsenal.sequence as number;
   let consumed = 0;
   for (const [index, slot] of cp.arsenal.slots.entries()) {
     const source = initial.slots[index];
@@ -190,26 +197,171 @@ function equipmentMatches(cp: JsonObject, config: BoardingNativeConfigurationV14
         !finite(slot.cooldownRemainingSeconds, 0, 1000)) return false;
     consumed += source.charges-slot.charges;
   }
-  if (cp.arsenal.sequence !== consumed) return false;
+  if (!isHuntDeviceRecoveryLedgerV276(cp.arsenal.recoveredDevicesV276, cp.arsenal.sequence as number, cp.elapsed as number)) return false;
+  const receipts = cp.arsenal.recoveredDevicesV276 ?? [];
+  if (cp.arsenal.sequence !== consumed + receipts.length) return false;
+  const recoveredIds = new Set(receipts.map(row => row.device.id));
+  const recoveredSequences = new Set(receipts.map(row => Number(row.device.id.split(":").at(-1))));
+  for (const receipt of receipts) {
+    const trap = restoreMimicryTrapV275(receipt.device), sensor = trap ? null : restoreMotionDetectorV275(receipt.device);
+    const gearId = trap?.kind ?? "motion-sensor", slot = initial.slots[receipt.slotIndex];
+    if (!slot || slot.gearId !== gearId || receipt.brokenCoverIds.some(id => !(cp.brokenPillarIds as string[]).includes(id) || !world.covers.some(cover => cover.id === id)) ||
+        !point(receipt.origin) || receipt.origin.x < 0 || receipt.origin.x > world.width ||
+        receipt.origin.y < (world.minY ?? 0)-500 || receipt.origin.y > world.floorY ||
+        trap && (trap.remainingSeconds > 120 || trap.radius !== (trap.kind === "snare" ? 76 : 132) ||
+          trap.concealment !== (trap.kind === "snare" ? .82 : .4)) ||
+        sensor && (sensor.radiusPx !== GEAR_BY_ID["motion-sensor"].rangePx ||
+          sensor.remainingSeconds > effectiveGearStats(slot.gearId, slot.upgradeLevel, config.difficulty).durationSeconds)) return false;
+    // Re-run the native physical recovery with its recorded world state. The
+    // reconstructed slot only permits the one refund already represented here.
+    const replay = manageHuntDeviceV276({ traps: trap ? [trap] : [], motionSensors: sensor ? [sensor] : [], audioEvents: [],
+      arsenal: { ...initial, sequence: receipt.spentSequence,
+        slots: initial.slots.map((item, index) => ({ ...item, charges: index === receipt.slotIndex ? item.maxCharges-1 : item.charges })) as typeof initial.slots } },
+      { deviceId: receipt.device.id, action: "recover" }, { ownerId: "hunter", origin: receipt.origin,
+        alive: true, grounded: true, handsFree: true, elapsedSeconds: receipt.recoveredAtSeconds,
+        brokenCoverIds: receipt.brokenCoverIds,
+        canReach: (from, to) => !huntStructuralBarrierV94(from, to, world.platforms) &&
+          calculateLineOfSightOcclusion(from, to, world.covers.filter(cover => !receipt.brokenCoverIds.includes(cover.id))) < .72 });
+    if (!replay.ok || replay.refundedSlotIndex !== receipt.slotIndex) return false;
+  }
+  const chargedSlots = cp.arsenal.slots;
   const ids = new Set<string>();
+  const sequences = new Set<number>();
+  const liveByGear = new Map<string, number>();
+  // Programmable devices intentionally remove their temporary arsenal effect.
+  // Bind their IDs to the same consumed-charge ledger instead of requiring a
+  // second, obsolete effect or allowing devices to become free equipment.
+  const register = (id: unknown, gearId: unknown): boolean => {
+    if (typeof id !== "string" || typeof gearId !== "string") return false;
+    const sequence = Number(id.split(":").at(-1));
+    const slot = initial.slots.findIndex(item => item.gearId === gearId);
+    if (slot < 0 || !int(sequence, 0, paidSequence-1) || id !== `${gearId}:${sequence}` ||
+        recoveredIds.has(id) || recoveredSequences.has(sequence) || ids.has(id) || sequences.has(sequence)) return false;
+    const count = (liveByGear.get(gearId) ?? 0)+1;
+    if (count > initial.slots[slot].charges-(chargedSlots[slot].charges as number)) return false;
+    ids.add(id); sequences.add(sequence); liveByGear.set(gearId, count);
+    return true;
+  };
   for (const effect of cp.arsenal.activeEffects) {
-    if (!int(effect.slotIndex, 0, 1) || !int(effect.sequence, 0, consumed-1) ||
+    if (!int(effect.slotIndex, 0, 1) || !int(effect.sequence, 0, (cp.arsenal.sequence as number)-1) ||
         effect.gearId !== initial.slots[effect.slotIndex].gearId ||
-        effect.id !== `${effect.gearId}:${effect.sequence}` || ids.has(effect.id) ||
+        effect.id !== `${effect.gearId}:${effect.sequence}` ||
         !point(effect.origin) || !point(effect.target) || !finite(effect.durationSeconds, 0, 1000) ||
         !finite(effect.remainingSeconds, 0, effect.durationSeconds) ||
-        !finite(effect.startedAtSeconds, 0, cp.arsenal.elapsedSeconds as number)) return false;
-    ids.add(effect.id);
+        !finite(effect.startedAtSeconds, 0, cp.arsenal.elapsedSeconds as number) ||
+        !register(effect.id, effect.gearId)) return false;
   }
   if (!objects(cp.traps) || new Set(cp.traps.map(trap => trap.id)).size !== cp.traps.length) return false;
   for (const trap of cp.traps) {
+    if (trap.mimicryV275 !== undefined) {
+      const restored = restoreMimicryTrapV275(trap);
+      if (!restored || restored.ownerId !== "hunter" || restored.remainingSeconds > 120 ||
+          restored.radius !== (restored.kind === "snare" ? 76 : 132) ||
+          restored.concealment !== (restored.kind === "snare" ? .82 : .4) ||
+          restored.mimicryV275.lastSteppedAtSeconds > (cp.elapsed as number)+.000001 ||
+          !register(restored.id, restored.kind)) return false;
+      continue;
+    }
     const effect = cp.arsenal.activeEffects.find(item => item.id === trap.id);
     if (!effect || trap.ownerId !== "hunter" || trap.kind !== effect.gearId ||
         !include(["audio-decoy", "netgun", "snare"], trap.kind) || !point(trap) ||
         !finite(trap.remainingSeconds, 0, effect.durationSeconds as number) ||
         typeof trap.armed !== "boolean" || typeof trap.triggered !== "boolean") return false;
   }
+  const sensors = cp.motionSensorsV275 ?? [];
+  if (!objects(sensors) || sensors.length+cp.traps.filter(trap => trap.mimicryV275 !== undefined).length > MAX_MIMICRY_TRAPS_V275) return false;
+  for (const sensor of sensors) {
+    const restored = restoreMotionDetectorV275(sensor);
+    const slot = initial.slots.find(item => item.gearId === "motion-sensor");
+    if (!restored || !slot || restored.ownerId !== "hunter" ||
+        restored.remainingSeconds > effectiveGearStats(slot.gearId, slot.upgradeLevel, config.difficulty).durationSeconds ||
+        restored.radiusPx !== GEAR_BY_ID["motion-sensor"].rangePx ||
+        restored.lastSteppedAtSeconds > (cp.elapsed as number)+.000001 ||
+        !register(restored.id, "motion-sensor")) return false;
+  }
   return true;
+}
+
+/** A resumed device retains its deployed program and emitted pulse ledger.
+ * Falling supports may move a destination or restart incomplete arming, but
+ * cannot replenish its lifetime, rewind a voice or resurrect an expired ID. */
+function nativeDeviceHistoryAdvancesV14(before:JsonObject, after:JsonObject):boolean {
+  const oldTraps = before.traps as JsonObject[], newTraps = after.traps as JsonObject[];
+  for (const trap of newTraps) {
+    const old = oldTraps.find(item => item.id === trap.id);
+    if (!old) continue;
+    if ((old.mimicryV275 === undefined) !== (trap.mimicryV275 === undefined)) return false;
+    if (!isObj(old.mimicryV275) || !isObj(trap.mimicryV275)) continue;
+    const left = old.mimicryV275, right = trap.mimicryV275;
+    if (["ownerId", "kind", "facing", "radius", "concealment"].some(key => !equal(old[key], trap[key])) ||
+        ["configuration", "placement", "anchor", "origin", "flightDurationSeconds", "arcHeightPx"]
+          .some(key => !equal(left[key], right[key])) ||
+        (right.flightElapsedSeconds as number) < (left.flightElapsedSeconds as number) ||
+        (right.lastSteppedAtSeconds as number) < (left.lastSteppedAtSeconds as number) ||
+        (right.pulseSerial as number) < (left.pulseSerial as number) ||
+        right.phase === "flying" && left.phase !== "flying" ||
+        right.phase === "arming" && left.phase !== "flying" && left.phase !== "arming" ||
+        include(["spent", "destroyed"], left.phase) && right.phase !== left.phase ||
+        old.targetId !== null && old.targetId !== trap.targetId ||
+        right.pulseSerial === left.pulseSerial &&
+          ((right.playbackRemainingSeconds as number) > (left.playbackRemainingSeconds as number)+.000001 ||
+           (right.nextPulseInSeconds as number) > (left.nextPulseInSeconds as number)+.000001) ||
+        (right.pulseSerial as number) > (left.pulseSerial as number) &&
+          (right.lastSteppedAtSeconds as number) <= (left.lastSteppedAtSeconds as number)) return false;
+  }
+  const oldSensors = (before.motionSensorsV275 ?? []) as JsonObject[];
+  for (const sensor of (after.motionSensorsV275 ?? []) as JsonObject[]) {
+    const old = oldSensors.find(item => item.id === sensor.id);
+    if (!old) {
+      if (Number((sensor.id as string).split(":").at(-1)) < ((before.arsenal as JsonObject).sequence as number)) return false;
+      continue;
+    }
+    if (["ownerId", "origin", "flightDurationSeconds", "arcHeightPx", "radiusPx"]
+          .some(key => !equal(old[key], sensor[key])) ||
+        (sensor.remainingSeconds as number) > (old.remainingSeconds as number)+.000001 ||
+        (sensor.flightElapsedSeconds as number) < (old.flightElapsedSeconds as number) ||
+        (sensor.lastSteppedAtSeconds as number) < (old.lastSteppedAtSeconds as number) ||
+        (sensor.pulseSerial as number) < (old.pulseSerial as number) ||
+        sensor.phase === "flying" && old.phase !== "flying" ||
+        sensor.phase === "arming" && old.phase !== "flying" && old.phase !== "arming" ||
+        include(["spent", "destroyed"], old.phase) && sensor.phase !== old.phase ||
+        sensor.pulseSerial === old.pulseSerial && (sensor.pulseInSeconds as number) > (old.pulseInSeconds as number)+.000001 ||
+        (sensor.pulseSerial as number) > (old.pulseSerial as number) &&
+          (sensor.lastSteppedAtSeconds as number) <= (old.lastSteppedAtSeconds as number)) return false;
+  }
+  return true;
+}
+
+/** A refund must retire a paid, still-unused device. Receipts are immutable;
+ * an older serial absent from the previous checkpoint cannot be resurrected
+ * just to refund it. Multiple poses/recoveries retain each outstanding ID. */
+function nativeDeviceRecoveryHistoryAdvancesV14(before:JsonObject, after:JsonObject, elapsed:number):boolean {
+  const oldArsenal = before.arsenal as JsonObject, newArsenal = after.arsenal as JsonObject;
+  const oldReceipts = (oldArsenal.recoveredDevicesV276 ?? []) as unknown as HuntDeviceRecoveryReceiptV276[];
+  const newReceipts = (newArsenal.recoveredDevicesV276 ?? []) as unknown as HuntDeviceRecoveryReceiptV276[];
+  if (newReceipts.length < oldReceipts.length || oldReceipts.some((row, index) => !equal(row, newReceipts[index]))) return false;
+  const added = newReceipts.slice(oldReceipts.length);
+  const oldPlayer = before.player as JsonObject, newPlayer = after.player as JsonObject;
+  const reachable = (origin:{x:number;y:number}, actor:JsonObject) =>
+    Math.abs(origin.x-((actor.x as number)+(actor.width as number)/2)) <= 2000*elapsed+144 &&
+    Math.abs(origin.y-((actor.y as number)+(actor.height as number)*.65)) <= 1500*elapsed+232;
+  for (const receipt of added) {
+    const trap = restoreMimicryTrapV275(receipt.device);
+    const oldItems = (trap ? before.traps : before.motionSensorsV275 ?? []) as JsonObject[];
+    const original = oldItems.find(row => row.id === receipt.device.id);
+    const serial = Number(receipt.device.id.split(":").at(-1));
+    if (!original && serial < (oldArsenal.sequence as number) ||
+        receipt.spentSequence < (oldArsenal.sequence as number) || receipt.recoveredAtSeconds < (before.elapsed as number) ||
+        !reachable(receipt.origin, oldPlayer) || !reachable(receipt.origin, newPlayer) ||
+        (before.brokenPillarIds as string[]).some(id => !receipt.brokenCoverIds.includes(id)) ||
+        original && receipt.device.remainingSeconds > (original.remainingSeconds as number)+.000001) return false;
+    const physical = receipt.device as unknown as JsonObject;
+    if (!nativeDeviceHistoryAdvancesV14(before, { ...after,
+      traps: trap ? [physical] : [], motionSensorsV275: trap ? [] : [physical] })) return false;
+  }
+  return !(newArsenal.slots as JsonObject[]).some((slot, index) =>
+    (slot.charges as number)-((oldArsenal.slots as JsonObject[])[index].charges as number) >
+      added.filter(receipt => receipt.slotIndex === index).length);
 }
 
 
@@ -487,7 +639,7 @@ function checkpointMatches(cp: JsonObject, state: ShipBoardingNativeResumeV14): 
     {flayingToolOwned:state.configuration.inventory.fieldToolIds.includes("flaying-tool"),
       maximumSpecimens:HARVEST_DEPOT_LIMIT_V112-(state.configuration.inventory.harvestV112?.specimens.length ?? 0),
       harvestArmorId:state.configuration.loadout.armorId, ...carcassGeometryV112(world)});
-  if (!rites || !equipmentMatches(cp, state.configuration) || !nativeSupportMatchesV14(cp,state.configuration,world) ||
+  if (!rites || !equipmentMatches(cp, state.configuration, world) || !nativeSupportMatchesV14(cp,state.configuration,world) ||
       (rites.operation !== null ? !finite(cp.riteOperationDamageStart, 0, cp.damageTaken as number) :
         cp.riteOperationDamageStart !== undefined && cp.riteOperationDamageStart !== null)) return false;
   const discoveryActors = cp.enemies.map(enemy => {
@@ -540,7 +692,12 @@ export function inspectShipBoardingNativeResumeV14(raw: unknown, ownerCreatedAt:
   if (cp && isObj(cp.arsenal) && typeof cp.arsenal.schemaVersion === "number" && cp.arsenal.schemaVersion > 1) return future;
   if(cp&&[cp.fieldGadgetsV1,cp.laserMineNetwork,isObj(cp.player)?cp.player.weaponMechanics:null].some(value=>
     isObj(value)&&typeof value.version==="number"&&value.version>1))return future;
+  if(cp&&[...(Array.isArray(cp.traps)?cp.traps.flatMap(trap=>isObj(trap)?[trap.mimicryV275]:[]):[]),
+    ...(Array.isArray(cp.motionSensorsV275)?cp.motionSensorsV275:[])].some(value=>
+      isObj(value)&&typeof value.version==="number"&&value.version>1))return future;
   const rawMechanics=cp&&isObj(cp.player)&&isObj(cp.player.weaponMechanics)?cp.player.weaponMechanics:null;
+  const deviceReceipts=cp&&isObj(cp.arsenal)?cp.arsenal.recoveredDevicesV276:null;
+  if(Array.isArray(deviceReceipts)&&deviceReceipts.some(receipt=>isObj(receipt)&&typeof receipt.version==="number"&&receipt.version>1))return future;
   if(rawMechanics&&isObj(rawMechanics.scoutsV1)&&Object.values(rawMechanics.scoutsV1).some(value=>
     isObj(value)&&typeof value.version==="number"&&value.version>1))return future;
 
@@ -658,7 +815,7 @@ export function boardingNativeResumeCanAdvanceV14(previous: ShipBoardingNativeRe
   if ((oldEcosystem.receipts as JsonObject[]).some(item => !(newEcosystem.receipts as JsonObject[]).some(current => equal(item, current)))) return false;
   const oldArsenal = before.arsenal as JsonObject, newArsenal = after.arsenal as JsonObject;
   if ((newArsenal.sequence as number) < (oldArsenal.sequence as number) ||
-      (newArsenal.slots as JsonObject[]).some((slot, index) => (slot.charges as number) > ((oldArsenal.slots as JsonObject[])[index].charges as number))) return false;
+      !nativeDeviceRecoveryHistoryAdvancesV14(before, after, elapsed)) return false;
   for (const field of ["activeEffects", "traps"]) {
     const oldItems = (field === "activeEffects" ? oldArsenal.activeEffects : before.traps) as JsonObject[];
     const newItems = (field === "activeEffects" ? newArsenal.activeEffects : after.traps) as JsonObject[];
@@ -668,6 +825,7 @@ export function boardingNativeResumeCanAdvanceV14(previous: ShipBoardingNativeRe
       return old ? (item.remainingSeconds as number) > (old.remainingSeconds as number)+.01 : sequence < (oldArsenal.sequence as number);
     })) return false;
   }
+  if (!nativeDeviceHistoryAdvancesV14(before, after)) return false;
   for (let slot=0; slot<2; slot++) {
     if(previous.configuration.loadout.weaponIds[slot]==="laser-mine"&&minesOfV14(after))continue;
     const gain = ((newPlayer.weaponAmmo as number[])[slot])-((oldPlayer.weaponAmmo as number[])[slot]);

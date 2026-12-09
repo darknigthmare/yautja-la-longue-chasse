@@ -157,7 +157,9 @@ test("managed death preserves a durable retry while terminal and legacy retireme
   assert.match(invalidateBlock, /if \(session\) session\.lastPersisted = null/);
   const deathBlock = huntSource.match(/if \(game\.phase !== lastObservedPhase\) \{[\s\S]*?(?=\n      if \(game\.paused !== lastObservedPaused\))/)?.[0];
   assert.ok(deathBlock);
-  assert.match(deathBlock, /if \(game\.phase === "dead"\) \{\s*if \(\(game\.supportLeaseV2 \|\| game\.fieldSupplyFlightV3\) && !hardcoreHunt\) \{/);
+  // Route-owned boarding has its own durable settlement. The ordinary managed
+  // retry remains inside that ownership guard, with its exact resource gate.
+  assert.match(deathBlock, /if \(game\.phase === "dead"\) \{\s*if \(!boardingNativeHuntLifecycleV14\.has\(game\)\) \{\s*if \(\(game\.supportLeaseV2 \|\| game\.fieldSupplyFlightV3\) && !hardcoreHunt\) \{/);
   assert.match(deathBlock, /const retryPayload = supportRetryPayloadV2\(game, insertionRetryCheckpointV2\);\s*if \(retryPayload\) persistHuntRef\.current\?\.\(retryPayload\)/);
   assert.match(deathBlock, /invalidateHuntRef\.current\?\.\(hardcoreHunt \? huntSupportReportV2\(game, "failed"\) : undefined,/);
   assert.match(deathBlock, /hardcoreHunt && game\.fieldSupplyFlightV3 \? fieldSupplyReportFromArsenalV3\(game\.fieldSupplyFlightV3, game\.arsenal, "failed"\) \?\? undefined : undefined/);

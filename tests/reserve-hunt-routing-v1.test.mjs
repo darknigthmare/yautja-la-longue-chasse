@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { runInNewContext } from 'node:vm';
 import ts from 'typescript';
+import { activeLifeActivityV2 } from '../app/game/systems/lifeActivitiesV2.ts';
 
 const source = readFileSync(new URL('../app/game/GameClient.tsx', import.meta.url), 'utf8');
 const tree = ts.createSourceFile('GameClient.tsx', source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
@@ -19,6 +20,7 @@ function nodeWhere(predicate) {
 }
 
 function actualFunction(node, environment) {
+  environment.activeLifeActivityV2 = activeLifeActivityV2;
   const compiled = ts.transpileModule(`const actual = ${node.getText(tree)};`, {
     compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.None },
   }).outputText;

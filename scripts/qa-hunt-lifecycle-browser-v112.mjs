@@ -181,10 +181,11 @@ const bundle=await build({absWorkingDir:root,entryPoints:['tests/browser/hunt-li
    const source=await fs.readFile(path.join(resolveDir,'GameClient.tsx'),'utf8');
    runtimeSourceSha256['app/game/GameClient.tsx']=createHash('sha256').update(source).digest('hex');
    const callbackAst=ts.createSourceFile('GameClient.tsx',source,ts.ScriptTarget.Latest,true,ts.ScriptKind.TSX);
-   const names=['reserveIntakeStateChangedV1','trackReserveCaptureWriteV1','persistSocialProgress','performConservationActionV112','completeMission'];
+   const names=['reconcileMimicryAttemptV276','writeCampaignAfterMimicryV276','reserveIntakeStateChangedV1','trackReserveCaptureWriteV1','persistSocialProgress','performConservationActionV112','completeMission'];
    const declarations=names.map(name=>'const '+name+'='+extractCallback(callbackAst,name)+';').join('\n');
    return{loader:'tsx',resolveDir,contents:
     'import {applyMissionResult,writeSaveWithStatus,reconcileSaveWrite} from "./save";\n'+
+    'import {retainUnchangedSaveReferencesV276} from "./systems/mimicrySaveReferencesV276";\n'+
     'import {huntCargoWasExtractedV1} from "./systems/huntRetreatV1";\n'+
     'import {confirmedMainlineYearV1} from "./systems/galacticChronologyV1";\n'+
     'import {historicalDepartureOnArrivalV1} from "./systems/historicalDepartureV1";\n'+
@@ -206,6 +207,7 @@ const bundle=await build({absWorkingDir:root,entryPoints:['tests/browser/hunt-li
     'export function makeGameClientCallbacksV112(h){\n'+
     'const {saveRef,sessionAliveRef,activeHuntSessionRef,setSave,setScreen,setToast,setSaveFailure,setLastResult,setLastMedicalReturnRunIdV1,clearHuntSession}=h;\n'+
     'const {reserveCapturePendingUpdateRefV1,setReserveCaptureWritePendingV1}=h;\n'+
+    'const entry={ownerCreatedAt:saveRef.current.createdAt},mimicryWriteAttemptRefV276={current:null};\n'+
     'const screen="trophies",settingsOpen=false,archiveTransferBusy=false,archiveRecoveryIssue=null,campaignSaveBusy=false;\n'+
     'const pendingTrophyCommitRef={current:null},pendingTerminalRunRef={current:null},pendingTerminalWriteAttemptRef={current:null},pendingSocialWriteRef={current:null},missionSettlementRef={current:false};\n'+
     'const pendingTemporalProgressionRefV1={current:null},setPendingTemporalProgressionV1=value=>{pendingTemporalProgressionRefV1.current=value;};\n'+

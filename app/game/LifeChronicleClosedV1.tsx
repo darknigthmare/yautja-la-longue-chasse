@@ -1,4 +1,5 @@
 "use client";
+import LifeMemoryV2 from './LifeMemoryV2';
 
 import { useId } from "react";
 import type { SaveGame } from "./types";
@@ -44,7 +45,7 @@ export default function LifeChronicleClosedV1({ save, onMainMenu, onExport, expo
 
     {valid && testament ? <>
       <dl className={styles.identity}>
-        <div><dt>Origine</dt><dd>{view.identity.origin}</dd></div>
+        <div><dt>Origine</dt><dd>{view.identity.origin}{view.identity.birthClan && <small className={styles.birthClan}>{view.identity.birthClan}</small>}</dd></div>
         <div><dt>Rang reconnu</dt><dd>{view.identity.rank}</dd></div>
         <div><dt>Statut à la transmission</dt><dd>{view.identity.status}</dd></div>
         <div><dt>Chronique</dt><dd>Retraite définitive</dd></div>
@@ -74,6 +75,7 @@ export default function LifeChronicleClosedV1({ save, onMainMenu, onExport, expo
           {operations.map(mission => <li key={mission.id}><strong>{mission.title}</strong><p>{mission.completionText}</p></li>)}
         </ol> : <p className={styles.muted}>Aucune opération du dossier de vie n’a été consignée. Les chasses et les rites antérieurs restent dans la chronique.</p>}
       </section>
+      <LifeMemoryV2 save={save} />
       <p className={styles.archiveNote}>Cette vie reste consultable. Le choix des lignées permet de commencer une nouvelle campagne et de recevoir le legs disponible.</p>
     </> : <p className={styles.notice} role="alert">{view.lockedReason ?? "Le testament et la clôture ne concordent pas avec cette lignée. Leur contenu reste protégé ; aucune transmission n’est annoncée."}</p>}
 

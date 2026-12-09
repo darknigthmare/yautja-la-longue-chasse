@@ -106,6 +106,8 @@ function fixture(initial = seed()) {
   const observations = { writes: 0, updates: [] };
   const environment = {
     ...T,
+    ...qa.load("app/game/systems/mimicrySaveReferencesV276.ts"),
+    mimicryWriteAttemptRefV276: { current: null },
     ...qa.load("app/game/systems/homeworldRegionsV68.ts"),
     ...qa.load("app/game/systems/homeworldContractsV68.ts"),
     ...qa.load("app/game/systems/minorArcsV160.ts"),
@@ -126,7 +128,7 @@ function fixture(initial = seed()) {
     writeSaveWithStatus(value) { observations.writes++; observations.updates.push(structuredClone(value)); return saves.writeSaveWithStatus(value, disk); },
     reconcileSaveWrite(attempt, owner) { return saves.reconcileSaveWrite(attempt, owner, disk); },
   };
-  for (const name of ["reserveIntakeStateChangedV1", "trackReserveCaptureWriteV1", "persistSocialProgress", "canCommitOpenTravelV229", "commitHomeworldRegionV68", "openHomeworldRegionV68", "onWildsReportV229"])
+  for (const name of ["reconcileMimicryAttemptV276", "writeCampaignAfterMimicryV276", "reserveIntakeStateChangedV1", "trackReserveCaptureWriteV1", "persistSocialProgress", "canCommitOpenTravelV229", "commitHomeworldRegionV68", "openHomeworldRegionV68", "onWildsReportV229"])
     environment[name] = callback(name, environment);
   return { disk, observations, environment, current: () => environment.saveRef.current };
 }

@@ -868,6 +868,10 @@ export interface GameSettings {
 export interface SaveGame {
   /** Life careers use existing justice, cadets and war proofs; absent on legacy saves. */
   lifePathsV1?: import("./systems/lifePathsV1").LifePathsStateV1 | null;
+  /** Individual apprentices and replayed training, separate from a ship berth. */
+  apprenticeMentorshipV2?: import("./systems/apprenticeMentorshipV2").ApprenticeMentorshipStateV2 | null;
+  /** Deliberate predation and its causal judicial record. */
+  badBloodPredationV2?: import("./systems/badBloodPredationV2").BadBloodPredationStateV2 | null;
   pitCareer?: import("./systems/pitCampaignCareerSave").PitCareerProgress;
   /** Medical reconstruction and voluntary implants, bound to this campaign owner. */
   prostheticsV1?: import("./systems/playerProstheticsV1").PlayerProstheticsStateV1 | null;
@@ -945,6 +949,8 @@ export interface SaveGame {
   homeworldWildsV229?: import("./systems/homeworldWildsV229").HomeworldWildsV229;
   /** Played Badlands coastal sorties; separate from historical campaign missions. */
   badlandsNativeV1?: import("./systems/badlandsNativeProgressV1").BadlandsNativeProgressV1;
+  /** Two Amengi chronicles, bound to this campaign; memory equipment is never saved here. */
+  amengiCampaignV1?: import("./systems/amengiCampaignV1").AmengiCampaignProgressV1;
   homeworldHuntsV242?: import("./systems/homeworldHuntsV242").HuntsCampaignStateV242;
   homeworldHuntContentV243?: import("./systems/homeworldHuntDiscoveryV243").HuntContentCampaignV243;
   homeworldQuestsV244?: import("./systems/homeworldQuestsV244").RegionalQuestCampaignV244;
@@ -993,6 +999,8 @@ export interface SaveGame {
   firstInterstellarV173?: import("./systems/firstInterstellarV173").FirstInterstellarStateV173 | null;
   /** Optional survey journal tied to the registered hull and R2-M023 return. */
   earthV171?: import("./systems/earthOkavangoV171").EarthOkavangoStateV171 | null;
+  /** V276: confirmed trap programming, isolated to this campaign; no deployed devices or free recordings. */
+  mimicryProfileV276?: import("./systems/mimicryProfileV276").MimicryProfileV276 | null;
   /** V160 : mini-arcs Lost Tribe / Serpent Clan, champ additif créé à la première épreuve acceptée. */
   minorArcsV160?: import("./systems/minorArcsV160").MinorArcsV160 | null;
   /** V163: contrats Queen Hunt et jalon firstQueenResolved ; champ additif, absent des anciennes sauvegardes. */

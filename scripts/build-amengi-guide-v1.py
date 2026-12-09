@@ -46,9 +46,14 @@ def markdown(text):
             while i<len(lines) and re.match(r'^[-*] ',lines[i].strip()):
                 items.append('<li>'+inline(lines[i].strip()[2:])+'</li>');i+=1
             out.append('<ul>'+''.join(items)+'</ul>');continue
+        if re.match(r'^\d+\.\s+',line):
+            items=[]
+            while i<len(lines) and re.match(r'^\d+\.\s+',lines[i].strip()):
+                items.append('<li>'+inline(re.sub(r'^\d+\.\s+','',lines[i].strip()))+'</li>');i+=1
+            out.append('<ol>'+''.join(items)+'</ol>');continue
         if line=='---':out.append('<hr>');i+=1;continue
         para=[line];i+=1
-        while i<len(lines) and lines[i].strip() and not re.match(r'^(#{1,4}\s|\||```|[-*] )',lines[i]):para.append(lines[i].strip());i+=1
+        while i<len(lines) and lines[i].strip() and not re.match(r'^(#{1,4}\s|\||```|[-*] |\d+\.\s)',lines[i]):para.append(lines[i].strip());i+=1
         out.append('<p>'+inline(' '.join(para))+'</p>')
     return '\n'.join(out)
 
@@ -63,7 +68,9 @@ for person in data['roster']:
         prior=ROOT/'public'/art['previous']['src'].lstrip('/')
         person['art']['previous']={**art['previous'],'data':'data:image/webp;base64,'+base64.b64encode(prior.read_bytes()).decode()}
     person['productionStatus']='sprite_static'
-data['status']='specified-with-static-art'
+assert data['nativeRuntimeV1']['missionCount']==20 and data['nativeRuntimeV1']['requiredObjectiveCount']==128
+assert all(len(m['nativeRuntimeV1']['objectives'])>1 for c in data['campaigns'] for m in c['missions'])
+data['status']='full-bible-specified-native-adaptations-implemented'
 data['appearanceFamilies']=manifest.get('appearanceFamilies',[])
 template=(ROOT/'scripts/templates/amengi-guide-v1.html').read_text()
 payload=json.dumps(data,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c').replace('>','\\u003e').replace('&','\\u0026')

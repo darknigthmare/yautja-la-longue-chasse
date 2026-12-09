@@ -1,5 +1,9 @@
+import { inspectMimicryProfileV276, normalizeMimicryProfileV276 } from "./systems/mimicryProfileV276";
+import { mimicryCapturedGoalsV276 } from "./systems/mimicryCapturedGoalsV276";
+import { availableMimicryClipsV275 } from "./systems/mimicryTrapsV275";
 import { isPitCareerProgress } from "./systems/pitCampaignCareerSave";
 import { normalizeBadlandsNativeProgressV1 } from './systems/badlandsNativeProgressV1';
+import { normalizeAmengiCampaignProgressV1 } from './systems/amengiCampaignV1';
 import { normalizeYautjaEffectsPreferences } from "./biomaskStealthEffectsV267";
 import { isLastLooksLedger, lastLooksSuccessor } from "./systems/lastLooks";
 import { EQUIPPABLE_BIOMASK_EDITIONS } from "./biomaskEditions.ts";
@@ -36,6 +40,9 @@ import { isFutureHeritageV152, keepsHeritageLineageV152, normalizeHeritageV152 }
 import { hardcoreStatusV155, isFutureHardcoreV155, normalizeHardcoreV155, recordHardcoreDeathV155 } from "./systems/hardcoreV155";
 import { isFutureBlackGodV162, normalizeBlackGodV162 } from "./systems/blackGodV162";
 import { inspectLifePathsV1, lifePathsSuccessorV1, retiredLifeWriteAllowedV1 } from "./systems/lifePathsV1";
+import { inspectApprenticeMentorshipV2, apprenticeMentorshipSuccessorV2 } from "./systems/apprenticeMentorshipV2";
+import { inspectBadBloodPredationV2, badBloodPredationSuccessorV2, predationJusticeConsistentV2 } from "./systems/badBloodPredationV2";
+import { lifeActivitiesCompatibleV2, lifeActivityWriteAllowedV2 } from "./systems/lifeActivitiesV2";
 import { inspectMountsV153 } from "./systems/mobility/mountsV153";
 import { inspectMountRidesV156 } from "./systems/mobility/mountRidingV156";
 import { inspectTrophyTutorialV6 } from "./systems/trophyTutorialV6";
@@ -1534,6 +1541,20 @@ export function normalizeSave(value: unknown): SaveGame {
           : source.lifePathsV1 as SaveGame["lifePathsV1"];
       })(),
     }),
+    ...(source.apprenticeMentorshipV2 === undefined ? {} : {
+      apprenticeMentorshipV2: (() => {
+        const inspected = inspectApprenticeMentorshipV2(source.apprenticeMentorshipV2, validIsoDate(source.createdAt, fallback.createdAt));
+        return inspected.status === "valid" || inspected.status === "absent" ? inspected.state
+          : source.apprenticeMentorshipV2 as SaveGame["apprenticeMentorshipV2"];
+      })(),
+    }),
+    ...(source.badBloodPredationV2 === undefined ? {} : {
+      badBloodPredationV2: (() => {
+        const inspected = inspectBadBloodPredationV2(source.badBloodPredationV2, validIsoDate(source.createdAt, fallback.createdAt));
+        return inspected.status === "valid" || inspected.status === "absent" ? inspected.state
+          : source.badBloodPredationV2 as SaveGame["badBloodPredationV2"];
+      })(),
+    }),
     ...(source.blackGodV162 === undefined ? {} : {
       blackGodV162: source.blackGodV162 === null ? null : normalizeBlackGodV162(source.blackGodV162, validIsoDate(source.createdAt, fallback.createdAt)),
     }),
@@ -1554,6 +1575,13 @@ export function normalizeSave(value: unknown): SaveGame {
     }),
     ...(source.earthV171 === undefined ? {} : {
       earthV171: inspectEarthOkavangoV171(source.earthV171, validIsoDate(source.createdAt, fallback.createdAt)).state,
+    }),
+    ...(source.mimicryProfileV276 === undefined ? {} : {
+      mimicryProfileV276: normalizeMimicryProfileV276(source.mimicryProfileV276, {
+        owner: validIsoDate(source.createdAt, fallback.createdAt),
+        availableClipIds: availableMimicryClipsV275(mimicryCapturedGoalsV276(null, source.earthV171,
+          validIsoDate(source.createdAt, fallback.createdAt))).map(clip => clip.id),
+      }),
     }),
     // V160 : écrit seulement s'il existe déjà ; un registre illisible est retiré
     // ici, mais inspectSavePayload refuse avant tout import une version future.
@@ -1598,6 +1626,7 @@ export function normalizeSave(value: unknown): SaveGame {
     ...(source.playerAnchorage === undefined ? {} : { playerAnchorage: normalizePlayerAnchorage(source.playerAnchorage) }),
     ...(normalizeWildsV229(source.homeworldWildsV229, validIsoDate(source.createdAt, fallback.createdAt)) ? { homeworldWildsV229: normalizeWildsV229(source.homeworldWildsV229, validIsoDate(source.createdAt, fallback.createdAt)) } : {}),
     ...(normalizeBadlandsNativeProgressV1(source.badlandsNativeV1, validIsoDate(source.createdAt, fallback.createdAt)) ? { badlandsNativeV1: normalizeBadlandsNativeProgressV1(source.badlandsNativeV1, validIsoDate(source.createdAt, fallback.createdAt)) } : {}),
+    ...(normalizeAmengiCampaignProgressV1(source.amengiCampaignV1, validIsoDate(source.createdAt, fallback.createdAt)) ? { amengiCampaignV1: normalizeAmengiCampaignProgressV1(source.amengiCampaignV1, validIsoDate(source.createdAt, fallback.createdAt)) } : {}),
     ...(normalizeHuntsCampaignV242(source.homeworldHuntsV242, validIsoDate(source.createdAt, fallback.createdAt)) ? { homeworldHuntsV242: normalizeHuntsCampaignV242(source.homeworldHuntsV242, validIsoDate(source.createdAt, fallback.createdAt)) } : {}),
     ...(normalizeHuntContentCampaignV243(source.homeworldHuntContentV243, validIsoDate(source.createdAt, fallback.createdAt)) ? { homeworldHuntContentV243: normalizeHuntContentCampaignV243(source.homeworldHuntContentV243, validIsoDate(source.createdAt, fallback.createdAt)) } : {}),
     ...(normalizeQuestCampaignV244(source.homeworldQuestsV244, validIsoDate(source.createdAt, fallback.createdAt)) ? { homeworldQuestsV244: normalizeQuestCampaignV244(source.homeworldQuestsV244, validIsoDate(source.createdAt, fallback.createdAt)) } : {}),
@@ -2047,6 +2076,12 @@ function inspectSavePayloadContent(value: unknown): SaveImportParseResult {
   }
   const lifePaths = inspectLifePathsV1(value.lifePathsV1, typeof value.createdAt === "string" ? value.createdAt : "");
   if (lifePaths.status === "future-version" || lifePaths.status === "invalid-save") return { save: null, failure: lifePaths.status };
+  const apprentices = inspectApprenticeMentorshipV2(value.apprenticeMentorshipV2, typeof value.createdAt === "string" ? value.createdAt : "");
+  if (apprentices.status === "future-version" || apprentices.status === "invalid-save") return { save: null, failure: apprentices.status };
+  const predation = inspectBadBloodPredationV2(value.badBloodPredationV2, typeof value.createdAt === "string" ? value.createdAt : "");
+  if (predation.status === "future-version" || predation.status === "invalid-save") return { save: null, failure: predation.status };
+  if (!lifeActivitiesCompatibleV2(value as unknown as SaveGame) || !predationJusticeConsistentV2(value as unknown as SaveGame))
+    return { save: null, failure: "invalid-save" };
   if (lifePaths.state?.retirement) {
     const testament = normalizeHeritageV152(value.heritageV152, String(value.createdAt))?.testament;
     if (!testament || testament.trigger !== "elder-retirement" || testament.id !== lifePaths.state.retirement.testamentId ||
@@ -2069,6 +2104,13 @@ function inspectSavePayloadContent(value: unknown): SaveImportParseResult {
     return { save: null, failure: boardingResume.status };
   }
   const campaignOwner = typeof value.createdAt === "string" ? value.createdAt : "";
+  // An active, foreign or newer Amengi journal must never disappear silently.
+  if (value.amengiCampaignV1 !== undefined) {
+    if (isRecord(value.amengiCampaignV1) && Number(value.amengiCampaignV1.version) > 1)
+      return { save: null, failure: "future-version" };
+    if (!normalizeAmengiCampaignProgressV1(value.amengiCampaignV1, campaignOwner))
+      return { save: null, failure: "invalid-save" };
+  }
   if (value.pitCareer !== undefined) {
     if (isRecord(value.pitCareer) && Number(value.pitCareer.version) > 1) return { save: null, failure: "future-version" };
     if (!isPitCareerProgress(value.pitCareer, campaignOwner)) return { save: null, failure: "invalid-save" };
@@ -2081,6 +2123,12 @@ function inspectSavePayloadContent(value: unknown): SaveImportParseResult {
   const earth = inspectEarthOkavangoV171(value.earthV171, campaignOwner);
   if (earth.status === "future-version") return { save: null, failure: "future-version" };
   if (earth.status === "invalid") return { save: null, failure: "invalid-save" };
+  if (value.mimicryProfileV276 !== undefined && value.mimicryProfileV276 !== null) {
+    const mimicry = inspectMimicryProfileV276(value.mimicryProfileV276, { owner: campaignOwner,
+      availableClipIds: availableMimicryClipsV275(mimicryCapturedGoalsV276(null, earth.state, campaignOwner)).map(clip => clip.id) });
+    if (mimicry.status === "future-version") return { save: null, failure: "future-version" };
+    if (mimicry.status !== "valid") return { save: null, failure: "invalid-save" };
+  }
   // V160 : un registre de mini-arcs plus récent ou d'un autre propriétaire n'est jamais effacé à l'import.
   if (value.minorArcsV160 !== undefined && value.minorArcsV160 !== null) {
     const arcs = inspectMinorArcsV160(value.minorArcsV160, typeof value.createdAt === "string" ? value.createdAt : "");
@@ -2612,6 +2660,8 @@ function persistCampaign(
       if (previous.createdAt !== requested.createdAt) return failed("save-conflict");
       if (!lifePathsSuccessorV1(previous, requested) || !retiredLifeWriteAllowedV1(previous, requested))
         return failed("save-conflict", previous);
+      if (!apprenticeMentorshipSuccessorV2(previous, requested) || !badBloodPredationSuccessorV2(previous, requested) ||
+          !lifeActivityWriteAllowedV2(previous, requested)) return failed("save-conflict", previous);
       if (!spaceRescuePlayerSuccessorR1EE(previous, requested)) return failed("save-conflict", previous);
       if (!spaceRescueClanVisitSuccessorR1E(previous, requested)) return failed("save-conflict", previous);
       if (!spaceRescueTransportSuccessorR1EG(previous, requested)) return failed("save-conflict", previous);

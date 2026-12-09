@@ -1,0 +1,226 @@
+TAP version 13
+# Subtest: native briefing guides a healed former resident to the quay, then the actual refit makes boarding possible
+ok 1 - native briefing guides a healed former resident to the quay, then the actual refit makes boarding possible
+  ---
+  duration_ms: 1903.970362
+  type: 'test'
+  ...
+# Subtest: the original partners still recruit, assign and enter reserve through the native briefing writer without a residence record
+ok 2 - the original partners still recruit, assign and enter reserve through the native briefing writer without a residence record
+  ---
+  duration_ms: 1355.331699
+  type: 'test'
+  ...
+# Subtest: legacy reserve preserves an injury and never turns the preparation button into a remote treatment
+ok 3 - legacy reserve preserves an injury and never turns the preparation button into a remote treatment
+  ---
+  duration_ms: 889.310525
+  type: 'test'
+  ...
+# Subtest: recruitment, legacy assignment and reserve publish no success when the native writer rejects or loses the write
+ok 4 - recruitment, legacy assignment and reserve publish no success when the native writer rejects or loses the write
+  ---
+  duration_ms: 3225.437366
+  type: 'test'
+  ...
+# Subtest: an uncertain legacy write is reconciled once and remains retryable through the common briefing guard
+ok 5 - an uncertain legacy write is reconciled once and remains retryable through the common briefing guard
+  ---
+  duration_ms: 1509.588157
+  type: 'test'
+  ...
+# Subtest: live session, owner, focus, archive, synchronous save, temporal and mission guards block all legacy mutations before reducers
+not ok 6 - live session, owner, focus, archive, synchronous save, temporal and mission guards block all legacy mutations before reducers
+  ---
+  duration_ms: 498.504408
+  type: 'test'
+  location: '/workspace/scratch/cd3bf84d4652/yautja-reserve/tests/companion-departure-session-v29.test.mjs:167:1'
+  failureType: 'testCodeFailure'
+  error: 'Cannot set property reserveCaptureWritePendingV1 of #<Object> which has only a getter'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    Object.assign (<anonymous>)
+    TestContext.<anonymous> (file:///workspace/scratch/cd3bf84d4652/yautja-reserve/tests/companion-departure-session-v29.test.mjs:179:14)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    Test.postRun (node:internal/test_runner/test:1542:19)
+    Test.run (node:internal/test_runner/test:1467:12)
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: navigation observes synchronous save, terminal, temporal and inactive-session guards without changing any campaign bytes
+not ok 7 - navigation observes synchronous save, terminal, temporal and inactive-session guards without changing any campaign bytes
+  ---
+  duration_ms: 451.050803
+  type: 'test'
+  location: '/workspace/scratch/cd3bf84d4652/yautja-reserve/tests/companion-departure-session-v29.test.mjs:196:1'
+  failureType: 'testCodeFailure'
+  error: 'Cannot set property reserveCaptureWritePendingV1 of #<Object> which has only a getter'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    Object.assign (<anonymous>)
+    TestContext.<anonymous> (file:///workspace/scratch/cd3bf84d4652/yautja-reserve/tests/companion-departure-session-v29.test.mjs:202:12)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    Test.postRun (node:internal/test_runner/test:1542:19)
+    Test.run (node:internal/test_runner/test:1467:12)
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: a stale hull in the displayed briefing refreshes its selection and refuses assignment and guidance
+ok 8 - a stale hull in the displayed briefing refreshes its selection and refuses assignment and guidance
+  ---
+  duration_ms: 449.229885
+  type: 'test'
+  ...
+# Subtest: another real hull routes through cancellation, undocking and the clan hangar before allowing hull selection
+ok 9 - another real hull routes through cancellation, undocking and the clan hangar before allowing hull selection
+  ---
+  duration_ms: 480.547244
+  type: 'test'
+  ...
+# Subtest: native go retains its rite refusal and Cradle return route for a preparation action
+ok 10 - native go retains its rite refusal and Cradle return route for a preparation action
+  ---
+  duration_ms: 951.212266
+  type: 'test'
+  ...
+# Subtest: a damaged or future companion register cannot reach a legacy reducer through an obsolete handler
+ok 11 - a damaged or future companion register cannot reach a legacy reducer through an obsolete handler
+  ---
+  duration_ms: 853.88886
+  type: 'test'
+  ...
+# Subtest: GameSession confirms a medical action only after the actual campaign writer commits the price, roster and revision
+ok 12 - GameSession confirms a medical action only after the actual campaign writer commits the price, roster and revision
+  ---
+  duration_ms: 1517.576103
+  type: 'test'
+  ...
+# Subtest: storage rejection and silently dropped writes never publish medical success, and a retry pays once
+ok 13 - storage rejection and silently dropped writes never publish medical success, and a retry pays once
+  ---
+  duration_ms: 1922.303484
+  type: 'test'
+  ...
+# Subtest: a write whose readback failed is reconciled from its exact bytes without charging or writing again
+ok 14 - a write whose readback failed is reconciled from its exact bytes without charging or writing again
+  ---
+  duration_ms: 855.224224
+  type: 'test'
+  ...
+# Subtest: native session gates refuse care during another result, temporal decision, arrival, suspended hunt or inactive session
+ok 15 - native session gates refuse care during another result, temporal decision, arrival, suspended hunt or inactive session
+  ---
+  duration_ms: 10523.225013
+  type: 'test'
+  ...
+# Subtest: a stale briefing restored aboard the clan routes back to its actual hub without paying or moving the player
+ok 16 - a stale briefing restored aboard the clan routes back to its actual hub without paying or moving the player
+  ---
+  duration_ms: 1009.508213
+  type: 'test'
+  ...
+# Subtest: an ordinary free-flight briefing routes a reserve patient to the actual clan docking controls, even without marks
+ok 17 - an ordinary free-flight briefing routes a reserve patient to the actual clan docking controls, even without marks
+  ---
+  duration_ms: 783.65279
+  type: 'test'
+  ...
+# Subtest: a patient installed on another genuinely owned hull opens hull selection and keeps its actual medical destination
+ok 18 - a patient installed on another genuinely owned hull opens hull selection and keeps its actual medical destination
+  ---
+  duration_ms: 396.070112
+  type: 'test'
+  ...
+# Subtest: a stale briefing stage or a pending temporal decision cannot direct a new medical action
+ok 19 - a stale briefing stage or a pending temporal decision cannot direct a new medical action
+  ---
+  duration_ms: 766.600851
+  type: 'test'
+  ...
+# Subtest: native navigation keeps its own refusal instead of announcing an unreachable medical destination
+ok 20 - native navigation keeps its own refusal instead of announcing an unreachable medical destination
+  ---
+  duration_ms: 770.914896
+  type: 'test'
+  ...
+# Subtest: a quota refusal retains the same report; retry writes once with its original timestamp then closes
+ok 21 - a quota refusal retains the same report; retry writes once with its original timestamp then closes
+  ---
+  duration_ms: 366.759664
+  type: 'test'
+  ...
+# Subtest: an uncertain writeThenThrow is recovered without another write, timestamp or attempt
+ok 22 - an uncertain writeThenThrow is recovered without another write, timestamp or attempt
+  ---
+  duration_ms: 52.797439
+  type: 'test'
+  ...
+# Subtest: an uncertain loseReadback is recovered without another write, timestamp or attempt
+ok 23 - an uncertain loseReadback is recovered without another write, timestamp or attempt
+  ---
+  duration_ms: 47.460202
+  type: 'test'
+  ...
+# Subtest: a retry cannot substitute a different result for the frozen report
+ok 24 - a retry cannot substitute a different result for the frozen report
+  ---
+  duration_ms: 41.371943
+  type: 'test'
+  ...
+# Subtest: dead sessions, foreign owners, wrong regions and stale same-region callbacks cannot write or close
+ok 25 - dead sessions, foreign owners, wrong regions and stale same-region callbacks cannot write or close
+  ---
+  duration_ms: 253.380598
+  type: 'test'
+  ...
+# Subtest: recovery of an unrelated social write refreshes the report before retry, preserving that progress
+ok 26 - recovery of an unrelated social write refreshes the report before retry, preserving that progress
+  ---
+  duration_ms: 48.522351
+  type: 'test'
+  ...
+# Subtest: the regional entry and eligible campaign step share one atomic write and one recovery
+ok 27 - the regional entry and eligible campaign step share one atomic write and one recovery
+  ---
+  duration_ms: 52.21517
+  type: 'test'
+  ...
+# Subtest: another confirmed social action between retries is retained when the pending report is finally saved
+ok 28 - another confirmed social action between retries is retained when the pending report is finally saved
+  ---
+  duration_ms: 42.377627
+  type: 'test'
+  ...
+# Subtest: another social callback may confirm this report, but the eventual regional retry never counts it again
+ok 29 - another social callback may confirm this report, but the eventual regional retry never counts it again
+  ---
+  duration_ms: 33.826918
+  type: 'test'
+  ...
+# Subtest: an unrelated unconfirmed action does not prevent rebasing on earlier confirmed progress
+ok 30 - an unrelated unconfirmed action does not prevent rebasing on earlier confirmed progress
+  ---
+  duration_ms: 43.009004
+  type: 'test'
+  ...
+# Subtest: a withdrawal keeps an acquired trophy and adds exactly one attempt without paying mission rewards
+ok 31 - a withdrawal keeps an acquired trophy and adds exactly one attempt without paying mission rewards
+  ---
+  duration_ms: 55.730327
+  type: 'test'
+  ...
+1..31
+# tests 31
+# suites 0
+# pass 29
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 48722.976717

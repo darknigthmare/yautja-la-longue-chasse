@@ -1,0 +1,53 @@
+
+/workspace/scratch/cd3bf84d4652/yautja-reserve/app/game/EndgamePanelV213.tsx
+  70:24  error  Error: Cannot access refs during render
+
+React refs are values that are not needed for rendering. Refs should only be accessed outside of render, such as in event handlers or effects. Accessing a ref value (the `current` property) during render can cause your component not to update as expected (https://react.dev/reference/react/useRef).
+
+/workspace/scratch/cd3bf84d4652/yautja-reserve/app/game/EndgamePanelV213.tsx:70:24
+  68 |         spareLabel={earthHuntActionLabel(hunt, "spare")} finishLabel={earthHuntActionLabel(hunt, "finish")}
+  69 |         cue={view.phase === "duel" && !view.opening ? earthHuntCueKindV208(hunt, view) : null}
+> 70 |         onAction={a => send({ type, action: a as EarthHuntAction } as EndgameCommandV213)} />
+     |                        ^^^^ Passing a ref to a function may read its value during render
+  71 |       {type === "arena" && unarmed && view.phase === "decision" && <p data-reserve-conduct-v19>
+  72 |         {ctx.hasBiomask === true
+  73 |           ? "Ton masque conserve la scène. Si tu portes le coup mortel, le relevé rejoindra les actes à présenter au tribunal du clan."  react-hooks/refs
+  70:24  error  Error: Cannot access refs during render
+
+React refs are values that are not needed for rendering. Refs should only be accessed outside of render, such as in event handlers or effects. Accessing a ref value (the `current` property) during render can cause your component not to update as expected (https://react.dev/reference/react/useRef).
+
+/workspace/scratch/cd3bf84d4652/yautja-reserve/app/game/EndgamePanelV213.tsx:70:24
+  68 |         spareLabel={earthHuntActionLabel(hunt, "spare")} finishLabel={earthHuntActionLabel(hunt, "finish")}
+  69 |         cue={view.phase === "duel" && !view.opening ? earthHuntCueKindV208(hunt, view) : null}
+> 70 |         onAction={a => send({ type, action: a as EarthHuntAction } as EndgameCommandV213)} />
+     |                        ^^^^ Passing a ref to a function may read its value during render
+  71 |       {type === "arena" && unarmed && view.phase === "decision" && <p data-reserve-conduct-v19>
+  72 |         {ctx.hasBiomask === true
+  73 |           ? "Ton masque conserve la scène. Si tu portes le coup mortel, le relevé rejoindra les actes à présenter au tribunal du clan."  react-hooks/refs
+  70:24  error  Error: Cannot access refs during render
+
+React refs are values that are not needed for rendering. Refs should only be accessed outside of render, such as in event handlers or effects. Accessing a ref value (the `current` property) during render can cause your component not to update as expected (https://react.dev/reference/react/useRef).
+
+/workspace/scratch/cd3bf84d4652/yautja-reserve/app/game/EndgamePanelV213.tsx:70:24
+  68 |         spareLabel={earthHuntActionLabel(hunt, "spare")} finishLabel={earthHuntActionLabel(hunt, "finish")}
+  69 |         cue={view.phase === "duel" && !view.opening ? earthHuntCueKindV208(hunt, view) : null}
+> 70 |         onAction={a => send({ type, action: a as EarthHuntAction } as EndgameCommandV213)} />
+     |                        ^^^^ Passing a ref to a function may read its value during render
+  71 |       {type === "arena" && unarmed && view.phase === "decision" && <p data-reserve-conduct-v19>
+  72 |         {ctx.hasBiomask === true
+  73 |           ? "Ton masque conserve la scène. Si tu portes le coup mortel, le relevé rejoindra les actes à présenter au tribunal du clan."  react-hooks/refs
+  70:24  error  Error: Cannot access refs during render
+
+React refs are values that are not needed for rendering. Refs should only be accessed outside of render, such as in event handlers or effects. Accessing a ref value (the `current` property) during render can cause your component not to update as expected (https://react.dev/reference/react/useRef).
+
+/workspace/scratch/cd3bf84d4652/yautja-reserve/app/game/EndgamePanelV213.tsx:70:24
+  68 |         spareLabel={earthHuntActionLabel(hunt, "spare")} finishLabel={earthHuntActionLabel(hunt, "finish")}
+  69 |         cue={view.phase === "duel" && !view.opening ? earthHuntCueKindV208(hunt, view) : null}
+> 70 |         onAction={a => send({ type, action: a as EarthHuntAction } as EndgameCommandV213)} />
+     |                        ^^^^ Passing a ref to a function may read its value during render
+  71 |       {type === "arena" && unarmed && view.phase === "decision" && <p data-reserve-conduct-v19>
+  72 |         {ctx.hasBiomask === true
+  73 |           ? "Ton masque conserve la scène. Si tu portes le coup mortel, le relevé rejoindra les actes à présenter au tribunal du clan."  react-hooks/refs
+
+✖ 4 problems (4 errors, 0 warnings)
+

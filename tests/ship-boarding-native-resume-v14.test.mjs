@@ -13,12 +13,14 @@ const source = await readFile(canvasUrl, "utf8");
 const built = await build({stdin:{contents:source.replace("export default function HuntCanvas", "function HuntCanvas")+`
 export {makeGameState,resultFor,captureCheckpoint,serializeActiveHuntCheckpoint,deserializeActiveHuntCheckpoint,
 restoreCheckpoint,persistencePayloadFor,beginBoardingDecisionV13,boardingDecisionReportV13,beginBoardingReturnV13,
-hurtPlayer,damageEnemy,playerHeal,stepPlayerMedicomp,activateGearSlot,updateHuntTraps,restoreProjectileAmmo,finishTrophyExtraction};
+hurtPlayer,damageEnemy,playerHeal,stepPlayerMedicomp,activateGearSlot,updateHuntTraps,restoreProjectileAmmo,finishTrophyExtraction,
+manageNativeHuntDeviceV276,huntDeviceStateV276,huntDeviceContextV276,huntDeviceReadoutsV276};
 export * from "./systems/shipBoardingNativeResumeV14";
 export * from "./systems/shipBoardingNativeResumeV13";
 export * from "./systems/shipBoardingResumeV4";
 export {projectBoardingNativeEscapeV13} from "./systems/shipBoardingNativeSessionV13";
 export {prepareBoardingReturnV2} from "./systems/shipBoardingResolutionV2";
+export {tickArsenalRuntime} from "./systems/arsenal";
 export {defaultSave,normalizeSave,importSaveWithStatus} from "./save";
 export {createShipBoardingV1,shipBoardingOutcomeV1} from "./systems/shipBoardingV1";
 export {aidHuntCompanion,hurtHuntCompanion} from "./systems/huntInsertion";
@@ -295,6 +297,244 @@ test("V14 a real deployed decoy and remaining gear survive; used charges and exp
     out.nativeV14.snapshot.checkpoint.arsenal.slots[1].charges+=1;
   });
   assert.equal(r.inspectShipBoardingNativeResumeV14(refill, owner).status, "invalid-save");
+});
+
+test("V14 native recovery ledger preserves a paid device refund through checkpoint admission", () => {
+  const f = fixture({crew:false});
+  f.state.player.grounded = true;
+  f.state.mimicryProgramV275["audio-decoy"]={clipId:"yautja-click",trigger:"proximity",placement:"ground"};
+  const initial = capture(f), charges = f.state.arsenal.slots[1].charges;
+  r.activateGearSlot(f.state, 1);
+  const deployed = capture(f), id = f.state.traps[0].id;
+  f.state.paused = true;
+  assert.equal(r.manageNativeHuntDeviceV276(f.state, id, "recover"), true,
+    JSON.stringify(r.huntDeviceReadoutsV276(r.huntDeviceStateV276(f.state), r.huntDeviceContextV276(f.state))));
+  assert.equal(f.state.arsenal.slots[1].charges, charges);
+  assert.equal(f.state.arsenal.sequence, 1);
+  assert.equal(f.state.traps.length, 0);
+  const recovered = capture(f);
+  assert.equal(r.boardingNativeResumeCanAdvanceV14(initial, deployed), true);
+  assert.equal(r.boardingNativeResumeCanAdvanceV14(deployed, recovered), true);
+});
+
+function recoverableDecoyFixture() {
+  const f = fixture({crew:false});
+  f.state.player.grounded = true;
+  f.state.mimicryProgramV275["audio-decoy"]={clipId:"yautja-click",trigger:"proximity",placement:"ground"};
+  return f;
+}
+function advanceGear(f, seconds=3) {
+  f.state.paused=false;
+  f.state.elapsed+=seconds;
+  f.state.arsenal=r.tickArsenalRuntime(f.state.arsenal,seconds);
+  r.updateHuntTraps(f.state,seconds);
+}
+function recoverDevice(f,id) {
+  f.state.paused=true;
+  assert.equal(r.manageNativeHuntDeviceV276(f.state,id,"recover"),true);
+  return capture(f);
+}
+
+test("V14 several paid poses, refunds and a fresh pose preserve the other live devices through reload", () => {
+  const f=recoverableDecoyFixture(), stock=f.state.arsenal.slots[1].charges;
+  r.activateGearSlot(f.state,1);const firstId=f.state.traps[0].id;
+  advanceGear(f);r.activateGearSlot(f.state,1);
+  const secondId=f.state.traps[1].id, both=capture(f);
+  const recovered=recoverDevice(f,firstId);
+  assert.equal(r.boardingNativeResumeCanAdvanceV14(both,recovered),true);
+  assert.equal(f.state.arsenal.slots[1].charges,stock-1);
+  assert.deepEqual([...f.state.traps].map(trap=>trap.id),[secondId]);
+  const decoded=r.deserializeActiveHuntCheckpoint(recovered.nativeV14.snapshot,authored.level);
+  assert.ok(decoded);
+  const restored=r.restoreCheckpoint(fixture({crew:false}).state,decoded.checkpoint,"resume");
+  assert.deepEqual(plain(restored.arsenal),plain(f.state.arsenal));
+  assert.deepEqual(plain(restored.traps),plain(f.state.traps));
+  assert.notEqual(restored.arsenal.recoveredDevicesV276[0].device,decoded.checkpoint.arsenal.recoveredDevicesV276[0].device);
+  f.state=restored;advanceGear(f);r.activateGearSlot(f.state,1);
+  assert.equal(f.state.arsenal.sequence,3);
+  assert.deepEqual([...f.state.traps].map(trap=>trap.id),[secondId,"audio-decoy:2"]);
+  const redeployed=capture(f);
+  assert.equal(r.boardingNativeResumeCanAdvanceV14(recovered,redeployed),true);
+  const twice=recoverDevice(f,secondId);
+  assert.equal(r.boardingNativeResumeCanAdvanceV14(redeployed,twice),true);
+  assert.equal(f.state.arsenal.recoveredDevicesV276.length,2);
+  const charges=f.state.arsenal.slots[1].charges;
+  assert.equal(r.manageNativeHuntDeviceV276(f.state,secondId,"recover"),false);
+  assert.equal(f.state.arsenal.slots[1].charges,charges);
+  assert.deepEqual(plain(recovered.nativeV14.snapshot.checkpoint.arsenal.recoveredDevicesV276),
+    plain(twice.nativeV14.snapshot.checkpoint.arsenal.recoveredDevicesV276.slice(0,1)),"the earlier checkpoint stays detached");
+});
+
+test("V14 recovery receipts reject free charges, duplicate refunds, foreign devices and future clocks", () => {
+  const f=recoverableDecoyFixture();r.activateGearSlot(f.state,1);
+  const deployed=capture(f), id=f.state.traps[0].id;
+  const recovered=recoverDevice(f,id);
+  const receipt=recovered.nativeV14.snapshot.checkpoint.arsenal.recoveredDevicesV276[0];
+  for(const [label,mutate] of [
+    ["missing proof",cp=>{delete cp.arsenal.recoveredDevicesV276;}],
+    ["double refund",cp=>{cp.arsenal.recoveredDevicesV276.push(plain(receipt));}],
+    ["wrong slot",cp=>{cp.arsenal.recoveredDevicesV276[0].slotIndex=0;}],
+    ["unpaid serial",cp=>{cp.arsenal.recoveredDevicesV276[0].device.id="audio-decoy:1";}],
+    ["future clock",cp=>{cp.arsenal.recoveredDevicesV276[0].recoveredAtSeconds=cp.elapsed+1;}],
+    ["foreign owner",cp=>{cp.arsenal.recoveredDevicesV276[0].device.ownerId="other";}],
+    ["out of reach",cp=>{cp.arsenal.recoveredDevicesV276[0].origin.x+=500;}],
+    ["still deployed",cp=>{cp.traps.push(plain(receipt.device));}],
+    ["new pose without debit",cp=>{const trap=plain(receipt.device);trap.id="audio-decoy:1";cp.traps.push(trap);cp.arsenal.sequence=2;}],
+  ]) {
+    const forged=changed(recovered,out=>mutate(out.nativeV14.snapshot.checkpoint));
+    assert.equal(r.inspectShipBoardingNativeResumeV14(forged,owner).status,"invalid-save",label);
+  }
+  const future=changed(recovered,out=>{out.nativeV14.snapshot.checkpoint.arsenal.recoveredDevicesV276[0].version=2;});
+  assert.equal(r.inspectShipBoardingNativeResumeV14(future,owner).status,"future-version");
+  const altered=changed(recovered,out=>{out.nativeV14.snapshot.checkpoint.arsenal.recoveredDevicesV276[0].origin.x+=1;});
+  assert.equal(r.inspectShipBoardingNativeResumeV14(altered,owner).status,"valid");
+  assert.equal(r.boardingNativeResumeCanAdvanceV14(recovered,altered),false,"an already admitted receipt is immutable");
+  const unsupported=changed(deployed,out=>{out.nativeV14.snapshot.checkpoint.arsenal.slots[1].charges+=1;});
+  assert.equal(r.inspectShipBoardingNativeResumeV14(unsupported,owner).status,"invalid-save");
+  f.state.paused=false;r.activateGearSlot(f.state,0);
+  const sensorPlaced=capture(f);
+  assert.equal(sensorPlaced.nativeV14.snapshot.checkpoint.motionSensorsV275[0].id,"motion-sensor:1");
+  const serialCollision=changed(sensorPlaced,out=>{out.nativeV14.snapshot.checkpoint.motionSensorsV275[0].id="motion-sensor:0";});
+  assert.equal(r.inspectShipBoardingNativeResumeV14(serialCollision,owner).status,"invalid-save",
+    "a global placement serial cannot be reused under another equipment family after refund");
+});
+
+test("V14 an unused native sensor refunds its own slot and survives reload without observations", () => {
+  const f=fixture({crew:false}), stock=f.state.arsenal.slots[0].charges;
+  f.state.player.grounded=true;
+  r.activateGearSlot(f.state,0);
+  const id=f.state.motionSensorsV275[0].id;
+  advanceGear(f,f.state.motionSensorsV275[0].flightDurationSeconds+.001);
+  const sensor=f.state.motionSensorsV275[0];
+  assert.equal(sensor.phase,"arming");assert.equal(sensor.pulseSerial,0);
+  f.state.player.x=sensor.x-f.state.player.width/2;
+  f.state.player.y=f.state.world.floorY-f.state.player.height;
+  const before=capture(f), recovered=recoverDevice(f,id);
+  assert.equal(f.state.arsenal.slots[0].charges,stock);
+  assert.equal(f.state.arsenal.recoveredDevicesV276[0].slotIndex,0);
+  assert.equal(r.boardingNativeResumeCanAdvanceV14(before,recovered),true);
+  const decoded=r.deserializeActiveHuntCheckpoint(recovered.nativeV14.snapshot,authored.level);
+  assert.ok(decoded);
+  const restored=r.restoreCheckpoint(fixture({crew:false}).state,decoded.checkpoint,"resume");
+  assert.equal(restored.motionSensorsV275.length,0);
+  assert.equal(Object.keys(restored.motionRevealsV275).length,0);
+  assert.deepEqual(plain(restored.arsenal.recoveredDevicesV276),plain(f.state.arsenal.recoveredDevicesV276));
+});
+
+test("V14 history refuses refunding a played or expired device using an earlier unused physical state", () => {
+  const f=recoverableDecoyFixture();
+  f.state.mimicryProgramV275["audio-decoy"].trigger="repeat";
+  r.activateGearSlot(f.state,1);
+  const unused=plain(f.state.traps[0]);
+  advanceGear(f,1);
+  assert.equal(f.state.traps[0].mimicryV275.pulseSerial,1);
+  const played=capture(f);
+  f.state.paused=true;
+  assert.equal(r.manageNativeHuntDeviceV276(f.state,unused.id,"recover"),false);
+  const forge=saved=>changed(saved,out=>{
+    const cp=out.nativeV14.snapshot.checkpoint;
+    cp.traps=[];cp.arsenal.slots[1].charges+=1;
+    cp.arsenal.recoveredDevicesV276=[{version:1,slotIndex:1,spentSequence:cp.arsenal.sequence,
+      recoveredAtSeconds:cp.elapsed,origin:plain(r.huntDeviceContextV276(f.state).origin),brokenCoverIds:[],device:plain(unused)}];
+  });
+  const rewindRefund=forge(played);
+  assert.equal(r.inspectShipBoardingNativeResumeV14(rewindRefund,owner).status,"valid","shape alone is not history");
+  assert.equal(r.boardingNativeResumeCanAdvanceV14(played,rewindRefund),false);
+  advanceGear(f,f.state.traps[0].remainingSeconds+1);const expired=capture(f);
+  assert.equal(f.state.traps.length,0);
+  assert.equal(r.boardingNativeResumeCanAdvanceV14(expired,forge(expired)),false);
+});
+
+test("V14 programmable traps use paid gear IDs without inventing legacy effects", () => {
+  const f = fixture({crew:false});
+  const initialCharges = f.state.arsenal.slots[1].charges;
+  r.activateGearSlot(f.state, 1);
+  const deployed = capture(f);
+  const cp = deployed.nativeV14.snapshot.checkpoint;
+  assert.equal(cp.traps.length, 1);
+  assert.equal(cp.arsenal.activeEffects.length, 0, "the physical device owns its lifetime");
+  assert.equal(cp.arsenal.slots[1].charges, initialCharges-1);
+  for (const [label, mutate] of [
+    ["foreign owner", out => {out.nativeV14.snapshot.checkpoint.traps[0].ownerId="other-hunter";}],
+    ["unpaid sequence", out => {out.nativeV14.snapshot.checkpoint.traps[0].id="audio-decoy:1";}],
+    ["extended lifetime", out => {out.nativeV14.snapshot.checkpoint.traps[0].remainingSeconds=121;}],
+    ["future clock", out => {out.nativeV14.snapshot.checkpoint.traps[0].mimicryV275.lastSteppedAtSeconds=out.nativeV14.elapsed+1;}],
+    ["duplicate device", out => {out.nativeV14.snapshot.checkpoint.traps.push(plain(out.nativeV14.snapshot.checkpoint.traps[0]));}],
+    ["unowned clip", out => {out.nativeV14.snapshot.checkpoint.traps[0].mimicryV275.configuration.clipId="invented-clip";}],
+  ]) assert.equal(r.inspectShipBoardingNativeResumeV14(changed(deployed, mutate), owner).status, "invalid-save", label);
+  const future = changed(deployed, out => {out.nativeV14.snapshot.checkpoint.traps[0].mimicryV275.version=2;});
+  assert.equal(r.inspectShipBoardingNativeResumeV14(future, owner).status, "future-version");
+});
+
+test("V14 a played repeat call survives native resume without replay or changing its deployed program", () => {
+  const f = fixture({crew:false});
+  f.state.mimicryProgramV275["audio-decoy"]={clipId:"yautja-click",trigger:"repeat",placement:"ground"};
+  r.activateGearSlot(f.state, 1);
+  f.state.elapsed += 1;
+  r.updateHuntTraps(f.state, 1);
+  assert.equal(f.state.traps.length, 1);
+  assert.equal(f.state.traps[0].mimicryV275.pulseSerial, 1);
+  const played = capture(f);
+  const decoded = r.deserializeActiveHuntCheckpoint(played.nativeV14.snapshot, authored.level);
+  assert.ok(decoded);
+  const restored = r.restoreCheckpoint(f.state, decoded.checkpoint, "resume");
+  assert.equal(restored.mimicryAudioEventsV275.length, 0, "loading does not enqueue a historical voice");
+  r.updateHuntTraps(restored, .1);
+  assert.equal(restored.mimicryAudioEventsV275.length, 0, "re-reading the same clock emits nothing");
+  f.state.elapsed += .2;
+  r.updateHuntTraps(f.state, .2);
+  const later = capture(f);
+  assert.equal(r.boardingNativeResumeCanAdvanceV14(played, later), true);
+  const rewound = changed(later, out => {
+    const trap = out.nativeV14.snapshot.checkpoint.traps[0];
+    trap.armed=true; trap.triggered=false; trap.targetId=null;
+    Object.assign(trap.mimicryV275,{phase:"armed",pulseSerial:0,playbackRemainingSeconds:0,nextPulseInSeconds:0});
+  });
+  assert.equal(r.inspectShipBoardingNativeResumeV14(rewound, owner).status, "valid", "well-formed state still needs historical admission");
+  assert.equal(r.boardingNativeResumeCanAdvanceV14(played, rewound), false);
+  const reprogrammed = changed(later, out => {out.nativeV14.snapshot.checkpoint.traps[0].mimicryV275.configuration.clipId="yautja-roar";});
+  assert.equal(r.boardingNativeResumeCanAdvanceV14(played, reprogrammed), false);
+});
+
+test("V14 native motion detectors retain paid charges, pulses and expiration through boarding resume", () => {
+  const f = fixture({crew:false});
+  const initial = capture(f);
+  r.activateGearSlot(f.state, 0);
+  assert.equal(f.state.motionSensorsV275.length, 1);
+  const deployed = capture(f);
+  assert.equal(r.boardingNativeResumeCanAdvanceV14(initial, deployed), true);
+  for (let frame=0; frame<120 && !f.state.motionSensorsV275[0]?.pulseSerial; frame++) {
+    f.state.elapsed += 1/60;
+    r.updateHuntTraps(f.state, 1/60);
+  }
+  assert.equal(f.state.motionSensorsV275[0].pulseSerial, 1);
+  const active = capture(f);
+  assert.equal(r.boardingNativeResumeCanAdvanceV14(deployed, active), true);
+  const decoded = r.deserializeActiveHuntCheckpoint(active.nativeV14.snapshot, authored.level);
+  assert.ok(decoded);
+  const restored = r.restoreCheckpoint(f.state, decoded.checkpoint, "resume");
+  assert.deepEqual(plain(restored.motionSensorsV275), plain(f.state.motionSensorsV275));
+  assert.equal(Object.keys(restored.motionRevealsV275).length, 0, "observations are sampled again, never permanent wall vision");
+  for (const [label, mutate] of [
+    ["refill", out => {out.nativeV14.snapshot.checkpoint.arsenal.slots[0].charges+=1;}],
+    ["forged radius", out => {out.nativeV14.snapshot.checkpoint.motionSensorsV275[0].radiusPx=1499;}],
+    ["foreign owner", out => {out.nativeV14.snapshot.checkpoint.motionSensorsV275[0].ownerId="other-hunter";}],
+    ["wrong gear debit", out => {out.nativeV14.snapshot.checkpoint.motionSensorsV275[0].id="audio-decoy:0";}],
+  ]) assert.equal(r.inspectShipBoardingNativeResumeV14(changed(active, mutate), owner).status, "invalid-save", label);
+  const rewound = changed(active, out => {
+    out.nativeV14.snapshot.checkpoint.motionSensorsV275[0].pulseSerial=0;
+    out.nativeV14.snapshot.checkpoint.motionSensorsV275[0].pulseInSeconds=0;
+  });
+  assert.equal(r.boardingNativeResumeCanAdvanceV14(active, rewound), false);
+  f.state.elapsed += 20;
+  r.updateHuntTraps(f.state, 20);
+  assert.equal(f.state.motionSensorsV275.length, 0);
+  const expired = capture(f);
+  assert.equal(r.boardingNativeResumeCanAdvanceV14(active, expired), true);
+  const resurrected = changed(expired, out => {out.nativeV14.snapshot.checkpoint.motionSensorsV275=plain(active.nativeV14.snapshot.checkpoint.motionSensorsV275);});
+  assert.equal(r.boardingNativeResumeCanAdvanceV14(expired, resurrected), false);
+  const future = changed(active, out => {out.nativeV14.snapshot.checkpoint.motionSensorsV275[0].version=2;});
+  assert.equal(r.inspectShipBoardingNativeResumeV14(future, owner).status, "future-version");
 });
 
 test("V14 recovering a genuinely thrown weapon is allowed without accepting a free ammunition refill", () => {

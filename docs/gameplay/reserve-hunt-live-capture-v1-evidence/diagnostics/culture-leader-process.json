@@ -1,0 +1,6 @@
+{
+  "command": "TMPDIR=/workspace/scratch/cd3bf84d4652/browser-temp CHROMIUM_PATH=/tmp/chromium YAUTJA_CULTURE_LEADER_OUTPUT=/tmp/reserve-intake-final-20261209/culture-leader node --experimental-strip-types scripts/qa-culture-leader-v20-20261206.mjs",
+  "exitCode": 137,
+  "status": "inconclusive",
+  "observation": "Shell reported the Node process killed. No recipe report or assertion verdict was produced. Cause not established."
+}

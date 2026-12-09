@@ -1,0 +1,1437 @@
+TAP version 13
+# Subtest: a pending background checkpoint preserves the real physical navigation admission while owning the write lock
+ok 1 - a pending background checkpoint preserves the real physical navigation admission while owning the write lock
+  ---
+  duration_ms: 104.910591
+  type: 'test'
+  ...
+# Subtest: a pending manual checkpoint still suspends physical navigation
+ok 2 - a pending manual checkpoint still suspends physical navigation
+  ---
+  duration_ms: 33.233563
+  type: 'test'
+  ...
+# Subtest: background persistence never overrides an overlay, archive transaction, recovery or lost focus
+ok 3 - background persistence never overrides an overlay, archive transaction, recovery or lost focus
+  ---
+  duration_ms: 41.81713
+  type: 'test'
+  ...
+# Subtest: auto: both medical UI and actual clinical callback refuse a pending checkpoint without a write
+ok 4 - auto: both medical UI and actual clinical callback refuse a pending checkpoint without a write
+  ---
+  duration_ms: 78.171533
+  type: 'test'
+  ...
+# Subtest: auto: refused checkpoint releases busy and ownership in finally
+ok 5 - auto: refused checkpoint releases busy and ownership in finally
+  ---
+  duration_ms: 42.710743
+  type: 'test'
+  ...
+# Subtest: auto: rejected checkpoint releases busy and ownership in finally
+ok 6 - auto: rejected checkpoint releases busy and ownership in finally
+  ---
+  duration_ms: 56.792584
+  type: 'test'
+  ...
+# Subtest: manual: both medical UI and actual clinical callback refuse a pending checkpoint without a write
+ok 7 - manual: both medical UI and actual clinical callback refuse a pending checkpoint without a write
+  ---
+  duration_ms: 97.107832
+  type: 'test'
+  ...
+# Subtest: manual: refused checkpoint releases busy and ownership in finally
+ok 8 - manual: refused checkpoint releases busy and ownership in finally
+  ---
+  duration_ms: 147.251415
+  type: 'test'
+  ...
+# Subtest: manual: rejected checkpoint releases busy and ownership in finally
+ok 9 - manual: rejected checkpoint releases busy and ownership in finally
+  ---
+  duration_ms: 13.878687
+  type: 'test'
+  ...
+# Subtest: a checkpoint with a changed campaign owner cannot enter the busy state or write
+ok 10 - a checkpoint with a changed campaign owner cannot enter the busy state or write
+  ---
+  duration_ms: 15.960376
+  type: 'test'
+  ...
+# Subtest: manual overwrite confirmation pins the revision originally displayed
+ok 11 - manual overwrite confirmation pins the revision originally displayed
+  ---
+  duration_ms: 205.885981
+  type: 'test'
+  ...
+# Subtest: session tree is unmounted synchronously before an owner-changing transaction starts
+ok 12 - session tree is unmounted synchronously before an owner-changing transaction starts
+  ---
+  duration_ms: 12.814432
+  type: 'test'
+  ...
+# Subtest: manual checkpoint calls storage with confirmed revision, and stale sessions never call it
+ok 13 - manual checkpoint calls storage with confirmed revision, and stale sessions never call it
+  ---
+  duration_ms: 205.53751
+  type: 'test'
+  ...
+# Subtest: returning to main menu refuses a failed checkpoint and invalidates callbacks before exit
+ok 14 - returning to main menu refuses a failed checkpoint and invalidates callbacks before exit
+  ---
+  duration_ms: 395.818593
+  type: 'test'
+  ...
+# Subtest: clan-war menu exit keeps its actual hero owner until the live raid allows leaving
+ok 15 - clan-war menu exit keeps its actual hero owner until the live raid allows leaving
+  ---
+  duration_ms: 186.027428
+  type: 'test'
+  ...
+# Subtest: SSR keeps ordinary campaigns unchanged and exposes no invented return group without the actual recovery prerequisite
+ok 16 - SSR keeps ordinary campaigns unchanged and exposes no invented return group without the actual recovery prerequisite
+  ---
+  duration_ms: 24.578193
+  type: 'test'
+  ...
+# Subtest: SSR draws exactly two stable return identities in their actual room without duplicating recruited officers
+ok 17 - SSR draws exactly two stable return identities in their actual room without duplicating recruited officers
+  ---
+  duration_ms: 180.875018
+  type: 'test'
+  ...
+# Subtest: SSR explains both post choices at the real threshold and prevents a distant or unjoined confirmation
+ok 18 - SSR explains both post choices at the real threshold and prevents a distant or unjoined confirmation
+  ---
+  duration_ms: 105.325783
+  type: 'test'
+  ...
+# Subtest: SSR freezes confirmations after an unacknowledged write while retaining a separate retry and the bounded resumption explanation
+ok 19 - SSR freezes confirmations after an unacknowledged write while retaining a separate retry and the bounded resumption explanation
+  ---
+  duration_ms: 97.527315
+  type: 'test'
+  ...
+# Subtest: SSR first guides a reloaded or distant player back to the safely waiting group instead of away toward the threshold
+ok 20 - SSR first guides a reloaded or distant player back to the safely waiting group instead of away toward the threshold
+  ---
+  duration_ms: 134.207429
+  type: 'test'
+  ...
+# Subtest: SSR preserves the medical group while the player reports alone at the council, with no new reward promise
+ok 21 - SSR preserves the medical group while the player reports alone at the council, with no new reward promise
+  ---
+  duration_ms: 571.244687
+  type: 'test'
+  ...
+# Subtest: the actual GameClient acknowledgement writes threshold docking and group in one real save
+ok 22 - the actual GameClient acknowledgement writes threshold docking and group in one real save
+  ---
+  duration_ms: 433.480916
+  type: 'test'
+  ...
+# Subtest: the actual GameClient scene/owner guards reject commands without publishing any campaign
+ok 23 - the actual GameClient scene/owner guards reject commands without publishing any campaign
+  ---
+  duration_ms: 1435.074518
+  type: 'test'
+  ...
+# Subtest: quota refusal preserves the confirmed group and retry writes no extra movement
+ok 24 - quota refusal preserves the confirmed group and retry writes no extra movement
+  ---
+  duration_ms: 159.508185
+  type: 'test'
+  ...
+# Subtest: uncertain advancement is reconciled separately from a different proposal, so the UI cannot acknowledge the wrong positions
+ok 25 - uncertain advancement is reconciled separately from a different proposal, so the UI cannot acknowledge the wrong positions
+  ---
+  duration_ms: 100.780795
+  type: 'test'
+  ...
+# Subtest: legacy room changes cannot bypass the escorted threshold callback
+ok 26 - legacy room changes cannot bypass the escorted threshold callback
+  ---
+  duration_ms: 56.976421
+  type: 'test'
+  ...
+# Subtest: the actual legacy doorway still lets a player rejoin a medical group after leaving its room or ship
+ok 27 - the actual legacy doorway still lets a player rejoin a medical group after leaving its room or ship
+  ---
+  duration_ms: 327.637839
+  type: 'test'
+  ...
+# Subtest: native briefing guides a healed former resident to the quay, then the actual refit makes boarding possible
+ok 28 - native briefing guides a healed former resident to the quay, then the actual refit makes boarding possible
+  ---
+  duration_ms: 1411.391262
+  type: 'test'
+  ...
+# Subtest: the original partners still recruit, assign and enter reserve through the native briefing writer without a residence record
+ok 29 - the original partners still recruit, assign and enter reserve through the native briefing writer without a residence record
+  ---
+  duration_ms: 1442.903878
+  type: 'test'
+  ...
+# Subtest: legacy reserve preserves an injury and never turns the preparation button into a remote treatment
+ok 30 - legacy reserve preserves an injury and never turns the preparation button into a remote treatment
+  ---
+  duration_ms: 819.557816
+  type: 'test'
+  ...
+# Subtest: recruitment, legacy assignment and reserve publish no success when the native writer rejects or loses the write
+ok 31 - recruitment, legacy assignment and reserve publish no success when the native writer rejects or loses the write
+  ---
+  duration_ms: 3705.912196
+  type: 'test'
+  ...
+# Subtest: an uncertain legacy write is reconciled once and remains retryable through the common briefing guard
+ok 32 - an uncertain legacy write is reconciled once and remains retryable through the common briefing guard
+  ---
+  duration_ms: 1799.156985
+  type: 'test'
+  ...
+# Subtest: live session, owner, focus, archive, synchronous save, temporal and mission guards block all legacy mutations before reducers
+ok 33 - live session, owner, focus, archive, synchronous save, temporal and mission guards block all legacy mutations before reducers
+  ---
+  duration_ms: 1673.648803
+  type: 'test'
+  ...
+# Subtest: navigation observes synchronous save, terminal, temporal and inactive-session guards without changing any campaign bytes
+ok 34 - navigation observes synchronous save, terminal, temporal and inactive-session guards without changing any campaign bytes
+  ---
+  duration_ms: 764.632341
+  type: 'test'
+  ...
+# Subtest: a stale hull in the displayed briefing refreshes its selection and refuses assignment and guidance
+ok 35 - a stale hull in the displayed briefing refreshes its selection and refuses assignment and guidance
+  ---
+  duration_ms: 986.068598
+  type: 'test'
+  ...
+# Subtest: another real hull routes through cancellation, undocking and the clan hangar before allowing hull selection
+ok 36 - another real hull routes through cancellation, undocking and the clan hangar before allowing hull selection
+  ---
+  duration_ms: 1095.559598
+  type: 'test'
+  ...
+# Subtest: native go retains its rite refusal and Cradle return route for a preparation action
+ok 37 - native go retains its rite refusal and Cradle return route for a preparation action
+  ---
+  duration_ms: 1023.628908
+  type: 'test'
+  ...
+# Subtest: a damaged or future companion register cannot reach a legacy reducer through an obsolete handler
+ok 38 - a damaged or future companion register cannot reach a legacy reducer through an obsolete handler
+  ---
+  duration_ms: 1217.458531
+  type: 'test'
+  ...
+# Subtest: GameSession confirms a medical action only after the actual campaign writer commits the price, roster and revision
+ok 39 - GameSession confirms a medical action only after the actual campaign writer commits the price, roster and revision
+  ---
+  duration_ms: 2079.871311
+  type: 'test'
+  ...
+# Subtest: storage rejection and silently dropped writes never publish medical success, and a retry pays once
+ok 40 - storage rejection and silently dropped writes never publish medical success, and a retry pays once
+  ---
+  duration_ms: 2534.93144
+  type: 'test'
+  ...
+# Subtest: a write whose readback failed is reconciled from its exact bytes without charging or writing again
+ok 41 - a write whose readback failed is reconciled from its exact bytes without charging or writing again
+  ---
+  duration_ms: 587.385167
+  type: 'test'
+  ...
+# Subtest: native session gates refuse care during another result, temporal decision, arrival, suspended hunt or inactive session
+ok 42 - native session gates refuse care during another result, temporal decision, arrival, suspended hunt or inactive session
+  ---
+  duration_ms: 15429.885032
+  type: 'test'
+  ...
+# Subtest: a stale briefing restored aboard the clan routes back to its actual hub without paying or moving the player
+ok 43 - a stale briefing restored aboard the clan routes back to its actual hub without paying or moving the player
+  ---
+  duration_ms: 2175.30809
+  type: 'test'
+  ...
+# Subtest: an ordinary free-flight briefing routes a reserve patient to the actual clan docking controls, even without marks
+ok 44 - an ordinary free-flight briefing routes a reserve patient to the actual clan docking controls, even without marks
+  ---
+  duration_ms: 2726.504866
+  type: 'test'
+  ...
+# Subtest: a patient installed on another genuinely owned hull opens hull selection and keeps its actual medical destination
+ok 45 - a patient installed on another genuinely owned hull opens hull selection and keeps its actual medical destination
+  ---
+  duration_ms: 958.380338
+  type: 'test'
+  ...
+# Subtest: a stale briefing stage or a pending temporal decision cannot direct a new medical action
+ok 46 - a stale briefing stage or a pending temporal decision cannot direct a new medical action
+  ---
+  duration_ms: 1922.909492
+  type: 'test'
+  ...
+# Subtest: native navigation keeps its own refusal instead of announcing an unreachable medical destination
+ok 47 - native navigation keeps its own refusal instead of announcing an unreachable medical destination
+  ---
+  duration_ms: 2452.087114
+  type: 'test'
+  ...
+# Subtest: the lifecycle browser harness binds its real callbacks and persists extraction before admitting workshop work
+ok 48 - the lifecycle browser harness binds its real callbacks and persists extraction before admitting workshop work
+  ---
+  duration_ms: 6496.343274
+  type: 'test'
+  ...
+# Subtest: the actual station callback reports no success and changes no campaign after refused storage acknowledgement
+ok 49 - the actual station callback reports no success and changes no campaign after refused storage acknowledgement
+  ---
+  duration_ms: 29.386807
+  type: 'test'
+  ...
+# Subtest: the same pre-render callback uses the updated authoritative ref and cannot pay twice
+ok 50 - the same pre-render callback uses the updated authoritative ref and cannot pay twice
+  ---
+  duration_ms: 21.373966
+  type: 'test'
+  ...
+# Subtest: hidden, suspended or busy stations refuse every action before persistence
+ok 51 - hidden, suspended or busy stations refuse every action before persistence
+  ---
+  duration_ms: 207.668521
+  type: 'test'
+  ...
+# Subtest: tool repair is acknowledged with the same inventory write and preserves its immutable usage watermark
+ok 52 - tool repair is acknowledged with the same inventory write and preserves its immutable usage watermark
+  ---
+  duration_ms: 18.661182
+  type: 'test'
+  ...
+# Subtest: terminal delivery preflight retains an incompatible result without retiring the active hunt or writing campaign rewards
+ok 53 - terminal delivery preflight retains an incompatible result without retiring the active hunt or writing campaign rewards
+  ---
+  duration_ms: 30.39379
+  type: 'test'
+  ...
+# Subtest: a failed conservation start reconciles its exact paid job on the same gesture and never writes or debits twice
+ok 54 - a failed conservation start reconciles its exact paid job on the same gesture and never writes or debits twice
+  ---
+  duration_ms: 31.924834
+  type: 'test'
+  ...
+# Subtest: recovery of one paid work order cannot overwrite it with a stale different order
+ok 55 - recovery of one paid work order cannot overwrite it with a stale different order
+  ---
+  duration_ms: 33.211646
+  type: 'test'
+  ...
+# Subtest: suspending and resuming the real station callback preserve paid marks, source, quality and every recorded gesture
+ok 56 - suspending and resuming the real station callback preserve paid marks, source, quality and every recorded gesture
+  ---
+  duration_ms: 12.597117
+  type: 'test'
+  ...
+# Subtest: suspended work frees one of sixteen slots; a full bench refuses resumption without losing progress or charging
+ok 57 - suspended work frees one of sixteen slots; a full bench refuses resumption without losing progress or charging
+  ---
+  duration_ms: 2.701992
+  type: 'test'
+  ...
+# Subtest: a suspended receipt survives save import and cannot masquerade as completed or duplicate active work
+ok 58 - a suspended receipt survives save import and cannot masquerade as completed or duplicate active work
+  ---
+  duration_ms: 30.937531
+  type: 'test'
+  ...
+# Subtest: failed suspension acknowledgement reconciles the same receipt once before allowing a different action
+ok 59 - failed suspension acknowledgement reconciles the same receipt once before allowing a different action
+  ---
+  duration_ms: 25.70827
+  type: 'test'
+  ...
+# Subtest: a refused purchase acknowledgement never announces acquisition or grants a tool
+ok 60 - a refused purchase acknowledgement never announces acquisition or grants a tool
+  ---
+  duration_ms: 25.385186
+  type: 'test'
+  ...
+# Subtest: the same pre-render purchase closure reads the updated ref and debits exactly once
+ok 61 - the same pre-render purchase closure reads the updated ref and debits exactly once
+  ---
+  duration_ms: 24.343838
+  type: 'test'
+  ...
+# Subtest: the UI refuses unknown tools or insufficient funds before persistence
+ok 62 - the UI refuses unknown tools or insufficient funds before persistence
+  ---
+  duration_ms: 45.14682
+  type: 'test'
+  ...
+# Subtest: a pending purchase reconciles the exact inventory and profile without a second primary write
+ok 63 - a pending purchase reconciles the exact inventory and profile without a second primary write
+  ---
+  duration_ms: 30.758497
+  type: 'test'
+  ...
+# Subtest: pending updates with identical balances but different inventory cannot be mistaken for the same purchase
+ok 64 - pending updates with identical balances but different inventory cannot be mistaken for the same purchase
+  ---
+  duration_ms: 24.769297
+  type: 'test'
+  ...
+# Subtest: an unresolved pending write or another campaign transaction cannot falsely confirm acquisition
+ok 65 - an unresolved pending write or another campaign transaction cannot falsely confirm acquisition
+  ---
+  duration_ms: 119.632696
+  type: 'test'
+  ...
+# Subtest: consecutive discovery callbacks union before React rerenders and never restart the frozen runtime
+ok 66 - consecutive discovery callbacks union before React rerenders and never restart the frozen runtime
+  ---
+  duration_ms: 272.583997
+  type: 'test'
+  ...
+# Subtest: an immediate campaign discovery write remains compatible with the first and later hunt checkpoints
+ok 67 - an immediate campaign discovery write remains compatible with the first and later hunt checkpoints
+  ---
+  duration_ms: 137.480886
+  type: 'test'
+  ...
+# Subtest: a terminal callback in the same frame retains discoveries even with a legacy result snapshot
+ok 68 - a terminal callback in the same frame retains discoveries even with a legacy result snapshot
+  ---
+  duration_ms: 115.808425
+  type: 'test'
+  ...
+# Subtest: quota keeps discoveries in memory and the explicit retry persists their union
+ok 69 - quota keeps discoveries in memory and the explicit retry persists their union
+  ---
+  duration_ms: 131.588375
+  type: 'test'
+  ...
+# Subtest: a stale settings or retry payload cannot erase a discovery from the same render
+ok 70 - a stale settings or retry payload cannot erase a discovery from the same render
+  ---
+  duration_ms: 111.12348
+  type: 'test'
+  ...
+# Subtest: newer same-owner and replacement campaigns are never blessed by a reload or overwritten
+ok 71 - newer same-owner and replacement campaigns are never blessed by a reload or overwritten
+  ---
+  duration_ms: 208.77533
+  type: 'test'
+  ...
+# Subtest: a different or newer hunt sidecar cannot write discoveries, including an explicit quota retry
+ok 72 - a different or newer hunt sidecar cannot write discoveries, including an explicit quota retry
+  ---
+  duration_ms: 441.399717
+  type: 'test'
+  ...
+# Subtest: unreadable or future hunt ownership cannot mutate the campaign
+ok 73 - unreadable or future hunt ownership cannot mutate the campaign
+  ---
+  duration_ms: 203.113709
+  type: 'test'
+  ...
+# Subtest: a stale local owner, settled run, missing session or non-pilot hunt cannot inject exploration
+ok 74 - a stale local owner, settled run, missing session or non-pilot hunt cannot inject exploration
+  ---
+  duration_ms: 756.595863
+  type: 'test'
+  ...
+# Subtest: our exact unconfirmed checkpoint is reconciled before persisting exploration
+ok 75 - our exact unconfirmed checkpoint is reconciled before persisting exploration
+  ---
+  duration_ms: 103.386105
+  type: 'test'
+  ...
+# Subtest: a vanished previously confirmed checkpoint cannot be treated as a fresh unsaved hunt
+ok 76 - a vanished previously confirmed checkpoint cannot be treated as a fresh unsaved hunt
+  ---
+  duration_ms: 92.706801
+  type: 'test'
+  ...
+# Subtest: HuntCanvas receives the frozen exploration state and the persistence callback
+ok 77 - HuntCanvas receives the frozen exploration state and the persistence callback
+  ---
+  duration_ms: 10.918149
+  type: 'test'
+  ...
+# Subtest: ice callbacks in one frame retain inherited traversal but accept only ice discoveries
+ok 78 - ice callbacks in one frame retain inherited traversal but accept only ice discoveries
+  ---
+  duration_ms: 139.963866
+  type: 'test'
+  ...
+# Subtest: ice cannot invent aerial boost and jungle cannot report ice rewards
+ok 79 - ice cannot invent aerial boost and jungle cannot report ice rewards
+  ---
+  duration_ms: 213.810774
+  type: 'test'
+  ...
+# Subtest: ice quota retries preserve the cache without weakening sidecar ownership
+ok 80 - ice quota retries preserve the cache without weakening sidecar ownership
+  ---
+  duration_ms: 199.927858
+  type: 'test'
+  ...
+# Subtest: ice checks both newer sidecar sequences and replaced campaign owners before discovery writes
+ok 81 - ice checks both newer sidecar sequences and replaced campaign owners before discovery writes
+  ---
+  duration_ms: 218.438216
+  type: 'test'
+  ...
+# Subtest: unmounted campaign rejects queued exploration and active hunt writes
+ok 82 - unmounted campaign rejects queued exploration and active hunt writes
+  ---
+  duration_ms: 94.502311
+  type: 'test'
+  ...
+# Subtest: a pending rite blocks discovery and retry writes without discarding its receipt
+ok 83 - a pending rite blocks discovery and retry writes without discarding its receipt
+  ---
+  duration_ms: 86.690344
+  type: 'test'
+  ...
+# Subtest: tests/game-client-ship-flow.test.mjs
+not ok 9 - tests/game-client-ship-flow.test.mjs
+  ---
+  duration_ms: 21196.797618
+  type: 'test'
+  location: '/workspace/scratch/cd3bf84d4652/yautja-reserve/tests/game-client-ship-flow.test.mjs:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: ~
+  signal: 'SIGKILL'
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: BUILD5-05: two origins play the same residence milestone and reload distinct reactions and relations
+not ok 85 - BUILD5-05: two origins play the same residence milestone and reload distinct reactions and relations
+  ---
+  duration_ms: 34.770488
+  type: 'test'
+  location: '/workspace/scratch/cd3bf84d4652/yautja-reserve/tests/homeworld-build5-origin-residence-integration.test.mjs:188:1'
+  failureType: 'testCodeFailure'
+  error: 'confirmedMainlineYearV1 is not defined'
+  code: 'ERR_TEST_FAILURE'
+  name: 'ReferenceError'
+  stack: |-
+    Object.eval [as persistSocialProgress] (eval at fixture (file:///workspace/scratch/cd3bf84d4652/yautja-reserve/tests/homeworld-build5-origin-residence-integration.test.mjs:72:17), <anonymous>:69:22)
+    install (file:///workspace/scratch/cd3bf84d4652/yautja-reserve/tests/homeworld-build5-origin-residence-integration.test.mjs:78:22)
+    Object.house (file:///workspace/scratch/cd3bf84d4652/yautja-reserve/tests/homeworld-build5-origin-residence-integration.test.mjs:86:5)
+    play (file:///workspace/scratch/cd3bf84d4652/yautja-reserve/tests/homeworld-build5-origin-residence-integration.test.mjs:191:7)
+    TestContext.<anonymous> (file:///workspace/scratch/cd3bf84d4652/yautja-reserve/tests/homeworld-build5-origin-residence-integration.test.mjs:219:14)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.start (node:internal/test_runner/test:1262:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17)
+  ...
+# Subtest: BUILD5-07 / QA5-05: a confirmed threshold mission opens three rooms and moves one original across reload
+not ok 86 - BUILD5-07 / QA5-05: a confirmed threshold mission opens three rooms and moves one original across reload
+  ---
+  duration_ms: 7.683786
+  type: 'test'
+  location: '/workspace/scratch/cd3bf84d4652/yautja-reserve/tests/homeworld-build5-origin-residence-integration.test.mjs:231:1'
+  failureType: 'testCodeFailure'
+  error: 'confirmedMainlineYearV1 is not defined'
+  code: 'ERR_TEST_FAILURE'
+  name: 'ReferenceError'
+  stack: |-
+    Object.eval [as persistSocialProgress] (eval at fixture (file:///workspace/scratch/cd3bf84d4652/yautja-reserve/tests/homeworld-build5-origin-residence-integration.test.mjs:72:17), <anonymous>:69:22)
+    install (file:///workspace/scratch/cd3bf84d4652/yautja-reserve/tests/homeworld-build5-origin-residence-integration.test.mjs:78:22)
+    Object.house (file:///workspace/scratch/cd3bf84d4652/yautja-reserve/tests/homeworld-build5-origin-residence-integration.test.mjs:86:5)
+    TestContext.<anonymous> (file:///workspace/scratch/cd3bf84d4652/yautja-reserve/tests/homeworld-build5-origin-residence-integration.test.mjs:235:5)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    Test.postRun (node:internal/test_runner/test:1542:19)
+    Test.run (node:internal/test_runner/test:1467:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+  ...
+# Subtest: a report follows the visible guide's saved visit and rejects a forged old-post receipt
+not ok 87 - a report follows the visible guide's saved visit and rejects a forged old-post receipt
+  ---
+  duration_ms: 3.49289
+  type: 'test'
+  location: '/workspace/scratch/cd3bf84d4652/yautja-reserve/tests/homeworld-build5-origin-residence-integration.test.mjs:322:1'
+  failureType: 'testCodeFailure'
+  error: 'confirmedMainlineYearV1 is not defined'
+  code: 'ERR_TEST_FAILURE'
+  name: 'ReferenceError'
+  stack: |-
+    Object.eval [as persistSocialProgress] (eval at fixture (file:///workspace/scratch/cd3bf84d4652/yautja-reserve/tests/homeworld-build5-origin-residence-integration.test.mjs:72:17), <anonymous>:69:22)
+    install (file:///workspace/scratch/cd3bf84d4652/yautja-reserve/tests/homeworld-build5-origin-residence-integration.test.mjs:78:22)
+    Object.house (file:///workspace/scratch/cd3bf84d4652/yautja-reserve/tests/homeworld-build5-origin-residence-integration.test.mjs:86:5)
+    TestContext.<anonymous> (file:///workspace/scratch/cd3bf84d4652/yautja-reserve/tests/homeworld-build5-origin-residence-integration.test.mjs:324:5)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    Test.postRun (node:internal/test_runner/test:1542:19)
+    Test.run (node:internal/test_runner/test:1467:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: tests/homeworld-contracts-v68-integration.test.mjs
+not ok 11 - tests/homeworld-contracts-v68-integration.test.mjs
+  ---
+  duration_ms: 4813.288234
+  type: 'test'
+  location: '/workspace/scratch/cd3bf84d4652/yautja-reserve/tests/homeworld-contracts-v68-integration.test.mjs:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: ~
+  signal: 'SIGKILL'
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: a quota refusal retains the same report; retry writes once with its original timestamp then closes
+ok 89 - a quota refusal retains the same report; retry writes once with its original timestamp then closes
+  ---
+  duration_ms: 106.03786
+  type: 'test'
+  ...
+# Subtest: an uncertain writeThenThrow is recovered without another write, timestamp or attempt
+ok 90 - an uncertain writeThenThrow is recovered without another write, timestamp or attempt
+  ---
+  duration_ms: 52.047133
+  type: 'test'
+  ...
+# Subtest: an uncertain loseReadback is recovered without another write, timestamp or attempt
+ok 91 - an uncertain loseReadback is recovered without another write, timestamp or attempt
+  ---
+  duration_ms: 47.464753
+  type: 'test'
+  ...
+# Subtest: a retry cannot substitute a different result for the frozen report
+ok 92 - a retry cannot substitute a different result for the frozen report
+  ---
+  duration_ms: 41.209314
+  type: 'test'
+  ...
+# Subtest: dead sessions, foreign owners, wrong regions and stale same-region callbacks cannot write or close
+ok 93 - dead sessions, foreign owners, wrong regions and stale same-region callbacks cannot write or close
+  ---
+  duration_ms: 220.421473
+  type: 'test'
+  ...
+# Subtest: recovery of an unrelated social write refreshes the report before retry, preserving that progress
+ok 94 - recovery of an unrelated social write refreshes the report before retry, preserving that progress
+  ---
+  duration_ms: 39.059617
+  type: 'test'
+  ...
+# Subtest: the regional entry and eligible campaign step share one atomic write and one recovery
+ok 95 - the regional entry and eligible campaign step share one atomic write and one recovery
+  ---
+  duration_ms: 111.234081
+  type: 'test'
+  ...
+# Subtest: another confirmed social action between retries is retained when the pending report is finally saved
+ok 96 - another confirmed social action between retries is retained when the pending report is finally saved
+  ---
+  duration_ms: 63.365169
+  type: 'test'
+  ...
+# Subtest: another social callback may confirm this report, but the eventual regional retry never counts it again
+ok 97 - another social callback may confirm this report, but the eventual regional retry never counts it again
+  ---
+  duration_ms: 47.532437
+  type: 'test'
+  ...
+# Subtest: an unrelated unconfirmed action does not prevent rebasing on earlier confirmed progress
+ok 98 - an unrelated unconfirmed action does not prevent rebasing on earlier confirmed progress
+  ---
+  duration_ms: 229.036576
+  type: 'test'
+  ...
+# Subtest: a withdrawal keeps an acquired trophy and adds exactly one attempt without paying mission rewards
+ok 99 - a withdrawal keeps an acquired trophy and adds exactly one attempt without paying mission rewards
+  ---
+  duration_ms: 204.911378
+  type: 'test'
+  ...
+# Subtest: actual scene arrival clears the journey in one confirmed transaction before navigating to its city gate
+ok 100 - actual scene arrival clears the journey in one confirmed transaction before navigating to its city gate
+  ---
+  duration_ms: 802.336121
+  type: 'test'
+  ...
+# Subtest: quota refusal retains the terminal scene, skips blur checkpoints and retries the identical arrival
+ok 101 - quota refusal retains the terminal scene, skips blur checkpoints and retries the identical arrival
+  ---
+  duration_ms: 350.386365
+  type: 'test'
+  ...
+# Subtest: setItem followed by failed readback reconciles the same clear without a second write or a blank region screen
+ok 102 - setItem followed by failed readback reconciles the same clear without a second write or a blank region screen
+  ---
+  duration_ms: 606.581352
+  type: 'test'
+  ...
+# Subtest: a dead session, replaced owner or other journey cannot clear or navigate the current campaign
+ok 103 - a dead session, replaced owner or other journey cannot clear or navigate the current campaign
+  ---
+  duration_ms: 1288.212891
+  type: 'test'
+  ...
+# Subtest: a refused arrival cannot be retried against a replaced durable owner after primary confirmation failed
+ok 104 - a refused arrival cannot be retried against a replaced durable owner after primary confirmation failed
+  ---
+  duration_ms: 178.907649
+  type: 'test'
+  ...
+# Subtest: stale checkpoint, field, pause and duplicate arrival callbacks cannot resurrect a confirmed return
+ok 105 - stale checkpoint, field, pause and duplicate arrival callbacks cannot resurrect a confirmed return
+  ---
+  duration_ms: 149.632627
+  type: 'test'
+  ...
+# Subtest: callbacks retained from the returned journey cannot mutate a later journey belonging to the same campaign
+ok 106 - callbacks retained from the returned journey cannot mutate a later journey belonging to the same campaign
+  ---
+  duration_ms: 127.124424
+  type: 'test'
+  ...
+# Subtest: preparing at the real post atomically equips the model and registers the legacy stock once
+not ok 107 - preparing at the real post atomically equips the model and registers the legacy stock once
+  ---
+  duration_ms: 347.707316
+  type: 'test'
+  location: '/workspace/scratch/cd3bf84d4652/yautja-reserve/tests/hunt-support-game-client-v2.test.mjs:97:1'
+  failureType: 'testCodeFailure'
+  error: 'pendingHuntResult is not defined'
+  code: 'ERR_TEST_FAILURE'
+  name: 'ReferenceError'
+  stack: |-
+    eval (eval at callback (file:///workspace/scratch/cd3bf84d4652/yautja-reserve/tests/hunt-support-game-client-v2.test.mjs:31:10), <anonymous>:9:46)
+    eval (eval at callback (file:///workspace/scratch/cd3bf84d4652/yautja-reserve/tests/hunt-support-game-client-v2.test.mjs:31:10), <anonymous>:4:21)
+    Object.act (file:///workspace/scratch/cd3bf84d4652/yautja-reserve/tests/hunt-support-game-client-v2.test.mjs:87:58)
+    TestContext.<anonymous> (file:///workspace/scratch/cd3bf84d4652/yautja-reserve/tests/hunt-support-game-client-v2.test.mjs:100:18)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.start (node:internal/test_runner/test:1262:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17)
+  ...
+# Subtest: a refused atomic preparation neither changes the loadout nor publishes a registry
+not ok 108 - a refused atomic preparation neither changes the loadout nor publishes a registry
+  ---
+  duration_ms: 54.105327
+  type: 'test'
+  location: '/workspace/scratch/cd3bf84d4652/yautja-reserve/tests/hunt-support-game-client-v2.test.mjs:109:1'
+  failureType: 'testCodeFailure'
+  error: 'pendingHuntResult is not defined'
+  code: 'ERR_TEST_FAILURE'
+  name: 'ReferenceError'
+  stack: |-
+    eval (eval at callback (file:///workspace/scratch/cd3bf84d4652/yautja-reserve/tests/hunt-support-game-client-v2.test.mjs:31:10), <anonymous>:9:46)
+    eval (eval at callback (file:///workspace/scratch/cd3bf84d4652/yautja-reserve/tests/hunt-support-game-client-v2.test.mjs:31:10), <anonymous>:4:21)
+    Object.act (file:///workspace/scratch/cd3bf84d4652/yautja-reserve/tests/hunt-support-game-client-v2.test.mjs:87:58)
+    TestContext.<anonymous> (file:///workspace/scratch/cd3bf84d4652/yautja-reserve/tests/hunt-support-game-client-v2.test.mjs:111:18)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    Test.postRun (node:internal/test_runner/test:1542:19)
+    Test.run (node:internal/test_runner/test:1467:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+  ...
+# Subtest: scene, identity, live hunt and post distance guards reject service before any write
+not ok 109 - scene, identity, live hunt and post distance guards reject service before any write
+  ---
+  duration_ms: 604.524585
+  type: 'test'
+  location: '/workspace/scratch/cd3bf84d4652/yautja-reserve/tests/hunt-support-game-client-v2.test.mjs:117:1'
+  failureType: 'testCodeFailure'
+  error: 'pendingHuntResult is not defined'
+  code: 'ERR_TEST_FAILURE'
+  name: 'ReferenceError'
+  stack: |-
+    eval (eval at callback (file:///workspace/scratch/cd3bf84d4652/yautja-reserve/tests/hunt-support-game-client-v2.test.mjs:31:10), <anonymous>:9:46)
+    eval (eval at callback (file:///workspace/scratch/cd3bf84d4652/yautja-reserve/tests/hunt-support-game-client-v2.test.mjs:31:10), <anonymous>:4:21)
+    Object.act (file:///workspace/scratch/cd3bf84d4652/yautja-reserve/tests/hunt-support-game-client-v2.test.mjs:87:58)
+    TestContext.<anonymous> (file:///workspace/scratch/cd3bf84d4652/yautja-reserve/tests/hunt-support-game-client-v2.test.mjs:124:20)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    Test.postRun (node:internal/test_runner/test:1542:19)
+    Test.run (node:internal/test_runner/test:1467:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: service charges once, batches real controller time, and finishes only after six seconds at the post
+not ok 110 - service charges once, batches real controller time, and finishes only after six seconds at the post
+  ---
+  duration_ms: 53.815595
+  type: 'test'
+  location: '/workspace/scratch/cd3bf84d4652/yautja-reserve/tests/hunt-support-game-client-v2.test.mjs:133:1'
+  failureType: 'testCodeFailure'
+  error: 'pendingHuntResult is not defined'
+  code: 'ERR_TEST_FAILURE'
+  name: 'ReferenceError'
+  stack: |-
+    eval (eval at callback (file:///workspace/scratch/cd3bf84d4652/yautja-reserve/tests/hunt-support-game-client-v2.test.mjs:31:10), <anonymous>:9:46)
+    eval (eval at callback (file:///workspace/scratch/cd3bf84d4652/yautja-reserve/tests/hunt-support-game-client-v2.test.mjs:31:10), <anonymous>:4:21)
+    Object.act (file:///workspace/scratch/cd3bf84d4652/yautja-reserve/tests/hunt-support-game-client-v2.test.mjs:87:58)
+    TestContext.<anonymous> (file:///workspace/scratch/cd3bf84d4652/yautja-reserve/tests/hunt-support-game-client-v2.test.mjs:134:44)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    Test.postRun (node:internal/test_runner/test:1542:19)
+    Test.run (node:internal/test_runner/test:1467:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: pause, blur, a different room and malicious wall-clock deltas cannot complete the service
+not ok 111 - pause, blur, a different room and malicious wall-clock deltas cannot complete the service
+  ---
+  duration_ms: 32.510761
+  type: 'test'
+  location: '/workspace/scratch/cd3bf84d4652/yautja-reserve/tests/hunt-support-game-client-v2.test.mjs:146:1'
+  failureType: 'testCodeFailure'
+  error: 'pendingHuntResult is not defined'
+  code: 'ERR_TEST_FAILURE'
+  name: 'ReferenceError'
+  stack: |-
+    eval (eval at callback (file:///workspace/scratch/cd3bf84d4652/yautja-reserve/tests/hunt-support-game-client-v2.test.mjs:31:10), <anonymous>:9:46)
+    eval (eval at callback (file:///workspace/scratch/cd3bf84d4652/yautja-reserve/tests/hunt-support-game-client-v2.test.mjs:31:10), <anonymous>:4:21)
+    Object.act (file:///workspace/scratch/cd3bf84d4652/yautja-reserve/tests/hunt-support-game-client-v2.test.mjs:87:58)
+    TestContext.<anonymous> (file:///workspace/scratch/cd3bf84d4652/yautja-reserve/tests/hunt-support-game-client-v2.test.mjs:147:44)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    Test.postRun (node:internal/test_runner/test:1542:19)
+    Test.run (node:internal/test_runner/test:1467:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: a quota failure freezes the unconfirmed timer and a boundary retry commits it without another debit
+not ok 112 - a quota failure freezes the unconfirmed timer and a boundary retry commits it without another debit
+  ---
+  duration_ms: 39.646772
+  type: 'test'
+  location: '/workspace/scratch/cd3bf84d4652/yautja-reserve/tests/hunt-support-game-client-v2.test.mjs:160:1'
+  failureType: 'testCodeFailure'
+  error: 'pendingHuntResult is not defined'
+  code: 'ERR_TEST_FAILURE'
+  name: 'ReferenceError'
+  stack: |-
+    eval (eval at callback (file:///workspace/scratch/cd3bf84d4652/yautja-reserve/tests/hunt-support-game-client-v2.test.mjs:31:10), <anonymous>:9:46)
+    eval (eval at callback (file:///workspace/scratch/cd3bf84d4652/yautja-reserve/tests/hunt-support-game-client-v2.test.mjs:31:10), <anonymous>:4:21)
+    Object.act (file:///workspace/scratch/cd3bf84d4652/yautja-reserve/tests/hunt-support-game-client-v2.test.mjs:87:58)
+    TestContext.<anonymous> (file:///workspace/scratch/cd3bf84d4652/yautja-reserve/tests/hunt-support-game-client-v2.test.mjs:161:44)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    Test.postRun (node:internal/test_runner/test:1542:19)
+    Test.run (node:internal/test_runner/test:1467:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: an uncertain readback reconciles the exact service step and cannot acknowledge a different action
+not ok 113 - an uncertain readback reconciles the exact service step and cannot acknowledge a different action
+  ---
+  duration_ms: 46.786722
+  type: 'test'
+  location: '/workspace/scratch/cd3bf84d4652/yautja-reserve/tests/hunt-support-game-client-v2.test.mjs:177:1'
+  failureType: 'testCodeFailure'
+  error: 'pendingHuntResult is not defined'
+  code: 'ERR_TEST_FAILURE'
+  name: 'ReferenceError'
+  stack: |-
+    eval (eval at callback (file:///workspace/scratch/cd3bf84d4652/yautja-reserve/tests/hunt-support-game-client-v2.test.mjs:31:10), <anonymous>:9:46)
+    eval (eval at callback (file:///workspace/scratch/cd3bf84d4652/yautja-reserve/tests/hunt-support-game-client-v2.test.mjs:31:10), <anonymous>:4:21)
+    Object.act (file:///workspace/scratch/cd3bf84d4652/yautja-reserve/tests/hunt-support-game-client-v2.test.mjs:87:58)
+    TestContext.<anonymous> (file:///workspace/scratch/cd3bf84d4652/yautja-reserve/tests/hunt-support-game-client-v2.test.mjs:178:44)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    Test.postRun (node:internal/test_runner/test:1542:19)
+    Test.run (node:internal/test_runner/test:1467:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: the aviary preparation uses the same durable equipment transaction and refuses the machine post
+not ok 114 - the aviary preparation uses the same durable equipment transaction and refuses the machine post
+  ---
+  duration_ms: 75.112703
+  type: 'test'
+  location: '/workspace/scratch/cd3bf84d4652/yautja-reserve/tests/hunt-support-game-client-v2.test.mjs:187:1'
+  failureType: 'testCodeFailure'
+  error: 'pendingHuntResult is not defined'
+  code: 'ERR_TEST_FAILURE'
+  name: 'ReferenceError'
+  stack: |-
+    eval (eval at callback (file:///workspace/scratch/cd3bf84d4652/yautja-reserve/tests/hunt-support-game-client-v2.test.mjs:31:10), <anonymous>:9:46)
+    eval (eval at callback (file:///workspace/scratch/cd3bf84d4652/yautja-reserve/tests/hunt-support-game-client-v2.test.mjs:31:10), <anonymous>:4:21)
+    Object.act (file:///workspace/scratch/cd3bf84d4652/yautja-reserve/tests/hunt-support-game-client-v2.test.mjs:87:58)
+    TestContext.<anonymous> (file:///workspace/scratch/cd3bf84d4652/yautja-reserve/tests/hunt-support-game-client-v2.test.mjs:188:38)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    Test.postRun (node:internal/test_runner/test:1542:19)
+    Test.run (node:internal/test_runner/test:1467:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: the real drone-bay callback buys stock and debits marks in one write, rejecting the same command twice
+not ok 115 - the real drone-bay callback buys stock and debits marks in one write, rejecting the same command twice
+  ---
+  duration_ms: 74.279328
+  type: 'test'
+  location: '/workspace/scratch/cd3bf84d4652/yautja-reserve/tests/hunt-support-game-client-v2.test.mjs:204:1'
+  failureType: 'testCodeFailure'
+  error: 'pendingHuntResult is not defined'
+  code: 'ERR_TEST_FAILURE'
+  name: 'ReferenceError'
+  stack: |-
+    eval (eval at callback (file:///workspace/scratch/cd3bf84d4652/yautja-reserve/tests/hunt-support-game-client-v2.test.mjs:31:10), <anonymous>:9:46)
+    eval (eval at callback (file:///workspace/scratch/cd3bf84d4652/yautja-reserve/tests/hunt-support-game-client-v2.test.mjs:31:10), <anonymous>:4:22)
+    Object.restock (file:///workspace/scratch/cd3bf84d4652/yautja-reserve/tests/hunt-support-game-client-v2.test.mjs:91:65)
+    TestContext.<anonymous> (file:///workspace/scratch/cd3bf84d4652/yautja-reserve/tests/hunt-support-game-client-v2.test.mjs:206:18)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    Test.postRun (node:internal/test_runner/test:1542:19)
+    Test.run (node:internal/test_runner/test:1467:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: consumable purchase respects the actual post, focus, old hunts, unlock, capacity and budget
+not ok 116 - consumable purchase respects the actual post, focus, old hunts, unlock, capacity and budget
+  ---
+  duration_ms: 179.253081
+  type: 'test'
+  location: '/workspace/scratch/cd3bf84d4652/yautja-reserve/tests/hunt-support-game-client-v2.test.mjs:216:1'
+  failureType: 'testCodeFailure'
+  error: 'pendingHuntResult is not defined'
+  code: 'ERR_TEST_FAILURE'
+  name: 'ReferenceError'
+  stack: |-
+    eval (eval at callback (file:///workspace/scratch/cd3bf84d4652/yautja-reserve/tests/hunt-support-game-client-v2.test.mjs:31:10), <anonymous>:9:46)
+    eval (eval at callback (file:///workspace/scratch/cd3bf84d4652/yautja-reserve/tests/hunt-support-game-client-v2.test.mjs:31:10), <anonymous>:4:22)
+    Object.restock (file:///workspace/scratch/cd3bf84d4652/yautja-reserve/tests/hunt-support-game-client-v2.test.mjs:91:65)
+    TestContext.<anonymous> (file:///workspace/scratch/cd3bf84d4652/yautja-reserve/tests/hunt-support-game-client-v2.test.mjs:221:20)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    Test.postRun (node:internal/test_runner/test:1542:19)
+    Test.run (node:internal/test_runner/test:1467:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: a refused or uncertain stock purchase retries the exact debit and cannot acknowledge a different purchase
+not ok 117 - a refused or uncertain stock purchase retries the exact debit and cannot acknowledge a different purchase
+  ---
+  duration_ms: 43.978894
+  type: 'test'
+  location: '/workspace/scratch/cd3bf84d4652/yautja-reserve/tests/hunt-support-game-client-v2.test.mjs:229:1'
+  failureType: 'testCodeFailure'
+  error: 'pendingHuntResult is not defined'
+  code: 'ERR_TEST_FAILURE'
+  name: 'ReferenceError'
+  stack: |-
+    eval (eval at callback (file:///workspace/scratch/cd3bf84d4652/yautja-reserve/tests/hunt-support-game-client-v2.test.mjs:31:10), <anonymous>:9:46)
+    eval (eval at callback (file:///workspace/scratch/cd3bf84d4652/yautja-reserve/tests/hunt-support-game-client-v2.test.mjs:31:10), <anonymous>:4:22)
+    Object.restock (file:///workspace/scratch/cd3bf84d4652/yautja-reserve/tests/hunt-support-game-client-v2.test.mjs:91:65)
+    TestContext.<anonymous> (file:///workspace/scratch/cd3bf84d4652/yautja-reserve/tests/hunt-support-game-client-v2.test.mjs:231:18)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    Test.postRun (node:internal/test_runner/test:1542:19)
+    Test.run (node:internal/test_runner/test:1467:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: ordinary returns reject corrupted proof and explicit renouncement closes only the verified sortie
+ok 118 - ordinary returns reject corrupted proof and explicit renouncement closes only the verified sortie
+  ---
+  duration_ms: 17.228367
+  type: 'test'
+  ...
+# Subtest: renouncement refuses another owner, lease, model, seed, revision or absent legacy contract
+ok 119 - renouncement refuses another owner, lease, model, seed, revision or absent legacy contract
+  ---
+  duration_ms: 4.47617
+  type: 'test'
+  ...
+# Subtest: repeating a confirmed loss cannot spend again or retire a later sortie
+ok 120 - repeating a confirmed loss cannot spend again or retire a later sortie
+  ---
+  duration_ms: 0.960364
+  type: 'test'
+  ...
+# Subtest: verified returns preserve worn reserves across a new departure and a renewed browser run
+ok 121 - verified returns preserve worn reserves across a new departure and a renewed browser run
+  ---
+  duration_ms: 34.881676
+  type: 'test'
+  ...
+# Subtest: the actual invalid-resume callback offers a choice, then saves loss before deleting its sidecar
+ok 122 - the actual invalid-resume callback offers a choice, then saves loss before deleting its sidecar
+  ---
+  duration_ms: 128.926862
+  type: 'test'
+  ...
+# Subtest: keeping an unreadable reprise preserves its exact bytes and returns to the title without mutations
+ok 123 - keeping an unreadable reprise preserves its exact bytes and returns to the title without mutations
+  ---
+  duration_ms: 73.27318
+  type: 'test'
+  ...
+# Subtest: a failed or uncertain campaign write cannot erase the hunt and retries without another loss
+ok 124 - a failed or uncertain campaign write cannot erase the hunt and retries without another loss
+  ---
+  duration_ms: 228.716698
+  type: 'test'
+  ...
+# Subtest: stale consumable consent preserves both live registries and the original sidecar
+ok 125 - stale consumable consent preserves both live registries and the original sidecar
+  ---
+  duration_ms: 95.534336
+  type: 'test'
+  ...
+# Subtest: hardcore invalidation requires both live reports and commits their real remaining resources together
+ok 126 - hardcore invalidation requires both live reports and commits their real remaining resources together
+  ---
+  duration_ms: 104.019858
+  type: 'test'
+  ...
+# Subtest: a sidecar deletion failure leaves a repeatable closure and never applies it twice
+ok 127 - a sidecar deletion failure leaves a repeatable closure and never applies it twice
+  ---
+  duration_ms: 89.743019
+  type: 'test'
+  ...
+# Subtest: a confirmation from an old browser run cannot retire or erase a newly claimed hunt
+ok 128 - a confirmation from an old browser run cannot retire or erase a newly claimed hunt
+  ---
+  duration_ms: 89.66804
+  type: 'test'
+  ...
+# Subtest: preparation leaves old saves and replay versions intact; only a terminal receipt changes the registers
+ok 129 - preparation leaves old saves and replay versions intact; only a terminal receipt changes the registers
+  ---
+  duration_ms: 2256.282651
+  type: 'test'
+  ...
+# Subtest: an immediate empty return grants no receipt, bond or transport update
+ok 130 - an immediate empty return grants no receipt, bond or transport update
+  ---
+  duration_ms: 371.493782
+  type: 'test'
+  ...
+# Subtest: repeated refused gates leave the growing journey unpaid until its actual return
+ok 131 - repeated refused gates leave the growing journey unpaid until its actual return
+  ---
+  duration_ms: 664.05282
+  type: 'test'
+  ...
+# Subtest: return: quota retries the native atomic write, including a write already durable on disk
+ok 132 - return: quota retries the native atomic write, including a write already durable on disk
+  ---
+  duration_ms: 1597.174262
+  type: 'test'
+  ...
+# Subtest: return: readback retries the native atomic write, including a write already durable on disk
+ok 133 - return: readback retries the native atomic write, including a write already durable on disk
+  ---
+  duration_ms: 954.44969
+  type: 'test'
+  ...
+# Subtest: gate: quota retries the native atomic write, including a write already durable on disk
+ok 134 - gate: quota retries the native atomic write, including a write already durable on disk
+  ---
+  duration_ms: 870.13228
+  type: 'test'
+  ...
+# Subtest: gate: readback retries the native atomic write, including a write already durable on disk
+ok 135 - gate: readback retries the native atomic write, including a write already durable on disk
+  ---
+  duration_ms: 2045.174245
+  type: 'test'
+  ...
+# Subtest: a worn mount returns from the same initial fatigue and injury as its live traversal, once
+ok 136 - a worn mount returns from the same initial fatigue and injury as its live traversal, once
+  ---
+  duration_ms: 3721.3556
+  type: 'test'
+  ...
+# Subtest: a foreign departure, changed transport revision or future wilds register cannot partially settle
+ok 137 - a foreign departure, changed transport revision or future wilds register cannot partially settle
+  ---
+  duration_ms: 689.40712
+  type: 'test'
+  ...
+# Subtest: the actual GameClient owner writes the complete settlement once and refuses the same stale callback
+ok 138 - the actual GameClient owner writes the complete settlement once and refuses the same stale callback
+  ---
+  duration_ms: 119.919054
+  type: 'test'
+  ...
+# Subtest: a refused primary preserves all old campaign fields and the actual owner retries its exact receipt
+ok 139 - a refused primary preserves all old campaign fields and the actual owner retries its exact receipt
+  ---
+  duration_ms: 30.094853
+  type: 'test'
+  ...
+# Subtest: a committed primary with failed confirmation is acknowledged by the real GameClient retry without another write
+ok 140 - a committed primary with failed confirmation is acknowledged by the real GameClient retry without another write
+  ---
+  duration_ms: 24.910814
+  type: 'test'
+  ...
+# Subtest: recovering a written boarding refuses a different stale request before it can erase the recovered progress
+ok 141 - recovering a written boarding refuses a different stale request before it can erase the recovered progress
+  ---
+  duration_ms: 17.662483
+  type: 'test'
+  ...
+# Subtest: the actual GameClient callback preserves a separately confirmed owner write instead of paying a stale result
+ok 142 - the actual GameClient callback preserves a separately confirmed owner write instead of paying a stale result
+  ---
+  duration_ms: 31.705043
+  type: 'test'
+  ...
+# Subtest: the actual GameClient launch identity and every relevant session gate refuse settlement before storage
+ok 143 - the actual GameClient launch identity and every relevant session gate refuse settlement before storage
+  ---
+  duration_ms: 198.701815
+  type: 'test'
+  ...
+# Subtest: closing the actual already-recorded native report performs no second settlement or campaign write
+ok 144 - closing the actual already-recorded native report performs no second settlement or campaign write
+  ---
+  duration_ms: 17.830541
+  type: 'test'
+  ...
+# Subtest: clean: one confirmed intent, original campaign unchanged, no second reward
+ok 145 - clean: one confirmed intent, original campaign unchanged, no second reward
+  ---
+  duration_ms: 97.186431
+  type: 'test'
+  ...
+# Subtest: prepare: one confirmed intent, original campaign unchanged, no second reward
+ok 146 - prepare: one confirmed intent, original campaign unchanged, no second reward
+  ---
+  duration_ms: 18.314711
+  type: 'test'
+  ...
+# Subtest: display: one confirmed intent, original campaign unchanged, no second reward
+ok 147 - display: one confirmed intent, original campaign unchanged, no second reward
+  ---
+  duration_ms: 24.155952
+  type: 'test'
+  ...
+# Subtest: rite: one confirmed intent, original campaign unchanged, no second reward
+ok 148 - rite: one confirmed intent, original campaign unchanged, no second reward
+  ---
+  duration_ms: 11.159568
+  type: 'test'
+  ...
+# Subtest: drop: retry persists the pinned result without replaying or changing its completion time
+ok 149 - drop: retry persists the pinned result without replaying or changing its completion time
+  ---
+  duration_ms: 14.173602
+  type: 'test'
+  ...
+# Subtest: quota: retry persists the pinned result without replaying or changing its completion time
+ok 150 - quota: retry persists the pinned result without replaying or changing its completion time
+  ---
+  duration_ms: 15.718414
+  type: 'test'
+  ...
+# Subtest: written-before-readback-failure is reconciled without a second primary write
+ok 151 - written-before-readback-failure is reconciled without a second primary write
+  ---
+  duration_ms: 11.747929
+  type: 'test'
+  ...
+# Subtest: reconciliation read refusal keeps the original receipt for a later attempt
+ok 152 - reconciliation read refusal keeps the original receipt for a later attempt
+  ---
+  duration_ms: 7.594891
+  type: 'test'
+  ...
+# Subtest: owner: external bytes are not overwritten on retry
+ok 153 - owner: external bytes are not overwritten on retry
+  ---
+  duration_ms: 10.076753
+  type: 'test'
+  ...
+# Subtest: progress: external bytes are not overwritten on retry
+ok 154 - progress: external bytes are not overwritten on retry
+  ---
+  duration_ms: 12.661952
+  type: 'test'
+  ...
+# Subtest: future: external bytes are not overwritten on retry
+ok 155 - future: external bytes are not overwritten on retry
+  ---
+  duration_ms: 10.666602
+  type: 'test'
+  ...
+# Subtest: an unrelated in-memory update cannot be lost through an old completed rite
+ok 156 - an unrelated in-memory update cannot be lost through an old completed rite
+  ---
+  duration_ms: 5.085931
+  type: 'test'
+  ...
+# Subtest: a temporarily blocked parent preserves the intent but performs no write
+ok 157 - a temporarily blocked parent preserves the intent but performs no write
+  ---
+  duration_ms: 7.389066
+  type: 'test'
+  ...
+# Subtest: candidate exports and original result objects cannot mutate the pinned intent
+ok 158 - candidate exports and original result objects cannot mutate the pinned intent
+  ---
+  duration_ms: 2.940568
+  type: 'test'
+  ...
+# Subtest: prerequisites, action mismatch, absent and duplicate trophies are refused
+ok 159 - prerequisites, action mismatch, absent and duplicate trophies are refused
+  ---
+  duration_ms: 2.992669
+  type: 'test'
+  ...
+# Subtest: nonfinite and out-of-contract result data never creates a write intent
+ok 160 - nonfinite and out-of-contract result data never creates a write intent
+  ---
+  duration_ms: 3.71552
+  type: 'test'
+  ...
+# Subtest: reentrant writer callbacks cannot submit a second primary
+ok 161 - reentrant writer callbacks cannot submit a second primary
+  ---
+  duration_ms: 23.952511
+  type: 'test'
+  ...
+# Subtest: a throwing custom writer without an authentic receipt remains uncertain, never replayed
+ok 162 - a throwing custom writer without an authentic receipt remains uncertain, never replayed
+  ---
+  duration_ms: 6.805
+  type: 'test'
+  ...
+# Subtest: actual parent waits for recovery hydration before accepting a completed rite
+ok 163 - actual parent waits for recovery hydration before accepting a completed rite
+  ---
+  duration_ms: 12.202712
+  type: 'test'
+  ...
+# Subtest: actual parent backs up its pinned result and clears the same copy only after confirmation
+ok 164 - actual parent backs up its pinned result and clears the same copy only after confirmation
+  ---
+  duration_ms: 147.915892
+  type: 'test'
+  ...
+# Subtest: actual parent closes and plays its trophy sound only after a confirmed write
+ok 165 - actual parent closes and plays its trophy sound only after a confirmed write
+  ---
+  duration_ms: 15.365524
+  type: 'test'
+  ...
+# Subtest: actual parent preserves the panel and authoritative campaign when storage drops a write
+ok 166 - actual parent preserves the panel and authoritative campaign when storage drops a write
+  ---
+  duration_ms: 11.674781
+  type: 'test'
+  ...
+# Subtest: actual parent retries a closed workshop without replaying or losing its receipt
+ok 167 - actual parent retries a closed workshop without replaying or losing its receipt
+  ---
+  duration_ms: 15.180074
+  type: 'test'
+  ...
+# Subtest: actual parent reconciles successful bytes after readback failure with one write
+ok 168 - actual parent reconciles successful bytes after readback failure with one write
+  ---
+  duration_ms: 14.100649
+  type: 'test'
+  ...
+# Subtest: actual parent retains a blocked result until the transfer is finished
+ok 169 - actual parent retains a blocked result until the transfer is finished
+  ---
+  duration_ms: 13.133212
+  type: 'test'
+  ...
+# Subtest: actual parent refuses the conflicting campaignOperationRef
+ok 170 - actual parent refuses the conflicting campaignOperationRef
+  ---
+  duration_ms: 10.591805
+  type: 'test'
+  ...
+# Subtest: actual parent refuses the conflicting nurseryWriteAttemptRef
+ok 171 - actual parent refuses the conflicting nurseryWriteAttemptRef
+  ---
+  duration_ms: 13.84023
+  type: 'test'
+  ...
+# Subtest: actual parent refuses the conflicting pendingSocialWriteRef
+ok 172 - actual parent refuses the conflicting pendingSocialWriteRef
+  ---
+  duration_ms: 7.279005
+  type: 'test'
+  ...
+# Subtest: actual parent refuses the conflicting pendingTerminalRunRef
+ok 173 - actual parent refuses the conflicting pendingTerminalRunRef
+  ---
+  duration_ms: 7.769077
+  type: 'test'
+  ...
+# Subtest: actual parent refuses the conflicting activeHuntSessionRef
+ok 174 - actual parent refuses the conflicting activeHuntSessionRef
+  ---
+  duration_ms: 9.229396
+  type: 'test'
+  ...
+# Subtest: actual parent rejects a changed campaign rather than applying an older pending rite
+ok 175 - actual parent rejects a changed campaign rather than applying an older pending rite
+  ---
+  duration_ms: 13.329521
+  type: 'test'
+  ...
+# Subtest: actual parent lightweight export includes the pending result without claiming persistence
+ok 176 - actual parent lightweight export includes the pending result without claiming persistence
+  ---
+  duration_ms: 34.008755
+  type: 'test'
+  ...
+# Subtest: an ended parent session cannot create or retry a rite write
+ok 177 - an ended parent session cannot create or retry a rite write
+  ---
+  duration_ms: 4.234863
+  type: 'test'
+  ...
+# Subtest: actual persist cannot discard or overwrite an unconfirmed rite
+ok 178 - actual persist cannot discard or overwrite an unconfirmed rite
+  ---
+  duration_ms: 47.371188
+  type: 'test'
+  ...
+# Subtest: actual persistNursery cannot discard or overwrite an unconfirmed rite
+ok 179 - actual persistNursery cannot discard or overwrite an unconfirmed rite
+  ---
+  duration_ms: 51.562933
+  type: 'test'
+  ...
+# Subtest: actual persistSocialProgress cannot discard or overwrite an unconfirmed rite
+ok 180 - actual persistSocialProgress cannot discard or overwrite an unconfirmed rite
+  ---
+  duration_ms: 56.434793
+  type: 'test'
+  ...
+# Subtest: actual go cannot discard or overwrite an unconfirmed rite
+ok 181 - actual go cannot discard or overwrite an unconfirmed rite
+  ---
+  duration_ms: 34.557924
+  type: 'test'
+  ...
+# Subtest: actual launchMission cannot discard or overwrite an unconfirmed rite
+ok 182 - actual launchMission cannot discard or overwrite an unconfirmed rite
+  ---
+  duration_ms: 42.528315
+  type: 'test'
+  ...
+# Subtest: actual resetProgress cannot discard or overwrite an unconfirmed rite
+ok 183 - actual resetProgress cannot discard or overwrite an unconfirmed rite
+  ---
+  duration_ms: 19.212065
+  type: 'test'
+  ...
+# Subtest: actual confirmCompleteImport cannot discard or overwrite an unconfirmed rite
+ok 184 - actual confirmCompleteImport cannot discard or overwrite an unconfirmed rite
+  ---
+  duration_ms: 17.85777
+  type: 'test'
+  ...
+# Subtest: actual confirmImport cannot discard or overwrite an unconfirmed rite
+ok 185 - actual confirmImport cannot discard or overwrite an unconfirmed rite
+  ---
+  duration_ms: 23.545999
+  type: 'test'
+  ...
+# Subtest: actual saveManagedCheckpoint cannot discard or overwrite an unconfirmed rite
+ok 186 - actual saveManagedCheckpoint cannot discard or overwrite an unconfirmed rite
+  ---
+  duration_ms: 24.99367
+  type: 'test'
+  ...
+# Subtest: actual returnToMainMenu cannot discard or overwrite an unconfirmed rite
+ok 187 - actual returnToMainMenu cannot discard or overwrite an unconfirmed rite
+  ---
+  duration_ms: 26.589906
+  type: 'test'
+  ...
+# Subtest: actual persistExplorationProgress cannot discard or overwrite an unconfirmed rite
+ok 188 - actual persistExplorationProgress cannot discard or overwrite an unconfirmed rite
+  ---
+  duration_ms: 25.643711
+  type: 'test'
+  ...
+# Subtest: actual completeMission cannot discard or overwrite an unconfirmed rite
+ok 189 - actual completeMission cannot discard or overwrite an unconfirmed rite
+  ---
+  duration_ms: 16.323961
+  type: 'test'
+  ...
+# Subtest: actual exportComplete cannot discard or overwrite an unconfirmed rite
+ok 190 - actual exportComplete cannot discard or overwrite an unconfirmed rite
+  ---
+  duration_ms: 25.097571
+  type: 'test'
+  ...
+# Subtest: actual readArchiveFile cannot discard or overwrite an unconfirmed rite
+ok 191 - actual readArchiveFile cannot discard or overwrite an unconfirmed rite
+  ---
+  duration_ms: 18.80401
+  type: 'test'
+  ...
+# Subtest: actual openPit cannot discard or overwrite an unconfirmed rite
+ok 192 - actual openPit cannot discard or overwrite an unconfirmed rite
+  ---
+  duration_ms: 22.922339
+  type: 'test'
+  ...
+# Subtest: actual openMap cannot discard or overwrite an unconfirmed rite
+ok 193 - actual openMap cannot discard or overwrite an unconfirmed rite
+  ---
+  duration_ms: 17.915988
+  type: 'test'
+  ...
+# Subtest: actual openStationScreen cannot discard or overwrite an unconfirmed rite
+ok 194 - actual openStationScreen cannot discard or overwrite an unconfirmed rite
+  ---
+  duration_ms: 15.772204
+  type: 'test'
+  ...
+# Subtest: actual openHomeworldService cannot discard or overwrite an unconfirmed rite
+ok 195 - actual openHomeworldService cannot discard or overwrite an unconfirmed rite
+  ---
+  duration_ms: 18.021809
+  type: 'test'
+  ...
+# Subtest: actual unload warning follows pending=false and removes its exact listener
+ok 196 - actual unload warning follows pending=false and removes its exact listener
+  ---
+  duration_ms: 12.934868
+  type: 'test'
+  ...
+# Subtest: actual unload warning follows pending=true and removes its exact listener
+ok 197 - actual unload warning follows pending=true and removes its exact listener
+  ---
+  duration_ms: 5.10952
+  type: 'test'
+  ...
+# Subtest: checkpoint and title import affordances explain that a trophy receipt blocks leaving
+ok 198 - checkpoint and title import affordances explain that a trophy receipt blocks leaving
+  ---
+  duration_ms: 40.473999
+  type: 'test'
+  ...
+# Subtest: ship acquisition has the same early guard before changing a room
+ok 199 - ship acquisition has the same early guard before changing a room
+  ---
+  duration_ms: 111.052136
+  type: 'test'
+  ...
+1..199
+# tests 199
+# suites 0
+# pass 183
+# fail 16
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 267164.269117

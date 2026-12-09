@@ -1,12 +1,13 @@
 "use client";
 
-import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
+import { useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import type { SaveGame } from "./types";
 import {
   LIFE_PATHS_V1, LIFE_PATH_MISSIONS_V1, LIFE_FIELD_TURN_LIMIT_V1, getLifePathViewV1,
   type LifeFieldActionV1, type LifePathCommandV1,
 } from "./systems/lifePathsV1";
 import styles from "./LifePathsPanelV1.module.css";
+import { activeLifeActivityV2 } from "./systems/lifeActivitiesV2";
 
 export interface LifePathsPanelV1Props {
   save: SaveGame;
@@ -14,6 +15,8 @@ export interface LifePathsPanelV1Props {
   onNavigate: (destination: "justice" | "training" | "clan-chronicle" | "clan-war" | "mausoleum" | "reserve") => void;
   onClose: () => void;
   disabled?: boolean;
+  apprenticePanel?: ReactNode;
+  badBloodPanel?: ReactNode;
 }
 
 type WithoutRevision<T> = T extends unknown ? Omit<T, "expectedRevision"> : never;
@@ -159,10 +162,11 @@ function FieldOperation({ active, blocked, onCommand }: {
   </section>;
 }
 
-export default function LifePathsPanelV1({ save, onAction, onNavigate, onClose, disabled = false }: LifePathsPanelV1Props) {
+export default function LifePathsPanelV1({ save, onAction, onNavigate, onClose, disabled = false, apprenticePanel, badBloodPanel }: LifePathsPanelV1Props) {
   const uid = useId();
   const view = getLifePathViewV1(save);
-  const [selected, setSelected] = useState<PathId>(() => view.active?.mission.pathId ?? "mentor");
+  const activeActivity = activeLifeActivityV2(save);
+  const [selected, setSelected] = useState<PathId>(() => activeActivity === "predation" ? "bad-blood" : view.active?.mission.pathId ?? "mentor");
   const [feedback, setFeedback] = useState("");
   const [federationName, setFederationName] = useState(view.federation.name ?? "");
   const [retiring, setRetiring] = useState(false);
@@ -170,7 +174,7 @@ export default function LifePathsPanelV1({ save, onAction, onNavigate, onClose, 
   const acceptedRevision = useRef<number | null>(null);
   const operationContainer = useRef<HTMLDivElement>(null);
   const focusNewOperation = useRef(false);
-  const blocked = disabled || !!view.lockedReason;
+  const blocked = disabled || !!view.lockedReason || activeActivity === "mentorship" || activeActivity === "predation";
   const definition = LIFE_PATHS_V1.find(path => path.id === selected) ?? LIFE_PATHS_V1[0];
   const path = view.paths.find(item => item.id === definition.id);
   const missions = LIFE_PATH_MISSIONS_V1.filter(mission => mission.pathId === definition.id);
@@ -207,7 +211,7 @@ export default function LifePathsPanelV1({ save, onAction, onNavigate, onClose, 
     </header>
 
     <dl className={styles.identity}>
-      <div><dt>Origine</dt><dd>{view.identity.origin}</dd></div>
+      <div><dt>Origine</dt><dd>{view.identity.origin}{view.identity.birthClan && <small className={styles.birthClan}>{view.identity.birthClan}</small>}</dd></div>
       <div><dt>Temps de vie</dt><dd>{view.identity.lifeStage}</dd></div>
       <div><dt>Rang reconnu</dt><dd>{view.identity.rank}</dd></div>
       <div><dt>Statut</dt><dd>{view.identity.status}</dd></div>
@@ -217,6 +221,8 @@ export default function LifePathsPanelV1({ save, onAction, onNavigate, onClose, 
     {feedback && <p className={styles.notice} role="status" aria-live="polite">{feedback}</p>}
 
     {view.active && <div ref={operationContainer}><FieldOperation key={view.active.mission.id} active={view.active} blocked={blocked} onCommand={act} /></div>}
+    {activeActivity === "mentorship" && apprenticePanel}
+    {activeActivity === "predation" && badBloodPanel}
 
     <div className={styles.journey}>
       <nav className={styles.pathNav} aria-label="Voies de la vie du chasseur">
@@ -236,7 +242,7 @@ export default function LifePathsPanelV1({ save, onAction, onNavigate, onClose, 
       <div className={styles.pathDetail} id={`${uid}-path-detail`}>
         <header className={styles.pathHeading}><div><p className={styles.eyebrow}>Voie de vie</p><h3>{definition.label}</h3></div><span className={styles.stateTag} data-state={path?.active ? "complete" : "field"}>{path?.active ? "Reconnue" : "À construire"}</span></header>
         <p className={styles.pathSummary}>{definition.summary}</p>
-        {path && !path.available && path.reasons.length > 0 && <div className={styles.requirement}><strong>Avant de vous engager</strong><ul>{path.reasons.map(reason => <li key={reason}>{reason}</li>)}</ul></div>}
+        {path && !path.available && path.reasons.length > 0 && <div className={styles.requirement}><strong>{definition.id === "bad-blood" ? "Pour les opérations de contre-chasse" : "Avant de vous engager"}</strong><ul>{path.reasons.map(reason => <li key={reason}>{reason}</li>)}</ul></div>}
         <div className={styles.facets}>
           {([{ label: "Accéder à cette voie", items: definition.entry }, { label: "Droits et responsabilités", items: definition.rights },
             { label: "Ce qu’elle vous apporte", items: definition.advantages }, { label: "Ce qu’elle engage", items: definition.costs }]).map(facet => <section key={facet.label} className={styles.facet}>
@@ -244,8 +250,11 @@ export default function LifePathsPanelV1({ save, onAction, onNavigate, onClose, 
           </section>)}
         </div>
 
+        {definition.id === "mentor" && activeActivity !== "mentorship" && apprenticePanel}
+        {definition.id === "bad-blood" && activeActivity !== "predation" && badBloodPanel}
+
         <section className={styles.missions} aria-labelledby={`${uid}-missions`}>
-          <div className={styles.sectionHeading}><h4 id={`${uid}-missions`}>Missions de la voie</h4><span>Départ · terrain · retour</span></div>
+          <div className={styles.sectionHeading}><h4 id={`${uid}-missions`}>{definition.id === "mentor" ? "Missions des cadets de bord" : definition.id === "bad-blood" ? "Survivre aux contre-chasses" : "Missions de la voie"}</h4><span>Départ · terrain · retour</span></div>
           {missions.length ? missions.map(mission => {
             const access = view.missions.find(item => item.id === mission.id);
             const running = view.active?.mission.id === mission.id;
@@ -276,7 +285,9 @@ export default function LifePathsPanelV1({ save, onAction, onNavigate, onClose, 
 
     {view.apprentices.length > 0 && <section className={styles.apprentices} aria-labelledby={`${uid}-apprentices`}>
       <div className={styles.sectionHeading}><h3 id={`${uid}-apprentices`}>Ceux que vous formez</h3><span>{view.apprentices.length} lien{view.apprentices.length > 1 ? "s" : ""} de transmission</span></div>
-      <div className={styles.apprenticeList}>{view.apprentices.map(apprentice => <article key={apprentice.id}><span className={styles.apprenticeMark} aria-hidden="true">◇</span><div><h4>{apprentice.name}</h4><p>{apprentice.stage} · confiance : {apprentice.trust}/100</p></div></article>)}</div>
+      <div className={styles.apprenticeList}>{view.apprentices.map(apprentice => <article key={apprentice.id}><span className={styles.apprenticeMark} aria-hidden="true">◇</span><div><h4>{apprentice.name}</h4><p>{apprentice.stage} · confiance : {apprentice.trust}/100</p>
+        {apprentice.priorCourse && <p>Cadet de bord : {apprentice.priorCourse.stage} · confiance conservée : {apprentice.priorCourse.trust}/100</p>}
+      </div></article>)}</div>
     </section>}
 
     <nav className={styles.destinations} aria-label="Lieux et registres de la vie du clan">{DESTINATIONS.map(destination => <button type="button" key={destination.id} onClick={() => onNavigate(destination.id)}><strong>{destination.label} <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10L10 2M3 2H10V9" fill="none" stroke="currentColor" strokeWidth="1.3" /></svg></strong><small>{destination.note}</small></button>)}</nav>

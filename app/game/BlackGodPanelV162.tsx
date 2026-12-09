@@ -1,4 +1,5 @@
 "use client";
+import LifeMemoryV2 from './LifeMemoryV2';
 import { Suspense, lazy, useState } from "react";
 import { blackGodActionRunV1, type BlackGodActionOutcomeV1 } from "./systems/blackGodActionV1";
 import type { BiomaskId, SaveGame, WeaponId } from "./types";
@@ -151,6 +152,7 @@ export function BlackGodChronicleClosedV162({ save, busy, onMainMenu }: { save: 
         {testament && <><dt>Legs scellé</dt><dd data-black-god-testament={testament.trigger}>{heritageMaskLabelV152(testament.maskId)} au mausolée · {heritageWeaponLabelV152(testament.weaponId)} aux Archives des Lignées</dd></>}
       </dl>
       <p>Cette chronique est close et en lecture seule. Ses sauvegardes sont conservées. Une nouvelle partie créée dans un emplacement libre peut recevoir ce legs une seule fois (« Descendant de … »).</p>
+      <LifeMemoryV2 save={save} />
       <p className="eyebrow">{OUT_OF_CANON}</p>
       <div className="modal-actions"><button type="button" className="ghost-button" data-black-god-menu disabled={busy} onClick={onMainMenu}>Revenir au menu principal</button></div>
       <details><summary>Source</summary><ul><li>{BLACK_GOD_SOURCE_V162.rank}</li><li>{BLACK_GOD_SOURCE_V162.epilogue}</li></ul>

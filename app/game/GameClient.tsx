@@ -1,5 +1,9 @@
 "use client";
-import { mimicryCapturedGoalsV275 } from "./systems/mimicryCapturedGoalsV275";
+import { mimicryCapturedGoalsV276 } from "./systems/mimicryCapturedGoalsV276";
+import { retainUnchangedSaveReferencesV276 } from "./systems/mimicrySaveReferencesV276";
+import { createMimicryProfileV276 } from "./systems/mimicryProfileV276";
+import type { MimicryProgramV275 } from "./systems/mimicryProgramV275";
+import { availableMimicryClipsV275 } from "./systems/mimicryTrapsV275";
 import { HuntFieldAudioProviderV275 } from "./HuntFieldAudioContextV275";
 import { inspectPlayerProstheticsV1, playerProstheticsEffectsV1, playerProstheticsSavePatchV1, settlePlayerProstheticsHuntV1, transactPlayerProstheticsV1, type PlayerProstheticsCommandV1, type PlayerWorkshopPresenceV1 } from "./systems/playerProstheticsV1";
 import { playerHomeworldWorkshopPresenceV1, playerShipWorkshopPresenceV1, type PlayerMedicalStationObserverV1 } from "./systems/playerProstheticsAccessV1";
@@ -9,6 +13,8 @@ import { preySectorLabelR4 } from "./systems/huntPreyIntersectorR4";
 import { settlePitCareerWin } from "./systems/pitCampaignCareerSave";
 import ProducedArsenalSection from "./ProducedArsenalSection";
 import { badlandsNativeReportSavePatchV1 } from "./systems/badlandsNativeProgressV1";
+import { amengiMemoryUnlockedV1, amengiNextRunIdV1, beginAmengiMissionV1 } from "./systems/amengiCampaignV1";
+import { amengiPlayerReturnPatchV1 } from "./systems/amengiPlayerMedicalV1";
 import { atBadlandsDesertThresholdV1, badlandsBaseDepartureRefusalV1, badlandsEquipmentEraV1, BADLANDS_NATIVE_ARSENAL_IDS_V1 } from "./systems/badlandsBaseIntegrationV1";
 import { equipProducedArsenal, producedArsenalById, producedArsenalVisualFor, selectedProducedArsenal, type ProducedArsenalVisual } from "./producedArsenal";
 import { LastLooksContext } from "./LastLooksContext";
@@ -497,6 +503,9 @@ import { settleTribunalReparationHuntV147 } from "./systems/tribunalReparationHu
 import { advanceJusticeTime, applyJusticeAction, getJusticeStatus, getJusticeRouteControl, type JusticeProgress, type JusticeJurisdictionId } from "./systems/justice";
 import { getHunterSocialStandingV1 } from "./systems/hunterSocialStandingV1";
 import { actLifePathV1, lifePathRetiredV1, type LifePathCommandV1 } from "./systems/lifePathsV1";
+import { activeLifeActivityV2 } from "./systems/lifeActivitiesV2";
+import { actApprenticeMentorshipV2, type ApprenticeMentorshipCommandV2 } from "./systems/apprenticeMentorshipV2";
+import { actBadBloodPredationV2, type BadBloodPredationCommandV2 } from "./systems/badBloodPredationV2";
 
 import { normalizeHomeworldExpeditionProof, type HomeworldExpeditionProof } from "./systems/homeworldExpedition";
 import { useHunterGauntletV133 } from "./systems/useHunterGauntletV133";
@@ -512,6 +521,8 @@ const HonorTribunalPanelV147 = React.lazy(() => import("./HonorTribunalPanelV147
 const LastLooksArchive = React.lazy(() => import("./LastLooksPanel").then(m => ({ default: m.LastLooksArchive })));
 const ClanChroniclePanel = React.lazy(() => import("./ClanChroniclePanel"));
 const LifePathsPanelV1 = React.lazy(() => import("./LifePathsPanelV1"));
+const ApprenticeMentorshipPanelV2 = React.lazy(() => import("./ApprenticeMentorshipPanelV2"));
+const BadBloodPredationPanelV2 = React.lazy(() => import("./BadBloodPredationPanelV2"));
 const LifeChronicleClosedV1 = React.lazy(() => import("./LifeChronicleClosedV1"));
 const ClanWarPanelV85 = React.lazy(() => import("./ClanWarPanelV85"));
 const WarpEpochsPanelV165 = React.lazy(() => import("./WarpEpochsPanelV165"));
@@ -520,6 +531,7 @@ const RecentSpriteLibraryV85 = React.lazy(() => import("./RecentSpriteLibraryV85
 const Mausoleum = React.lazy(() => import("./Mausoleum"));
 const HomeworldHub = React.lazy(() => import("./HomeworldHub"));
 const BadlandsNativeHuntV1 = React.lazy(() => import("./BadlandsNativeHuntV1"));
+const AmengiCampaignV1 = React.lazy(() => import("./AmengiCampaignV1"));
 const NurseryPrologueScreen = React.lazy(() => import("./NurseryPrologueScreen"));
 const OriginFirstShockO6 = React.lazy(() => import("./OriginFirstShockO6"));
 const OriginCohortRaceO6 = React.lazy(() => import("./OriginCohortRaceO6"));
@@ -638,6 +650,7 @@ type Screen =
   | "map"
   | "armory"
   | "badlands-native"
+  | "amengi-campaign"
   | "customization"
   | "trophies"
   | "codex"
@@ -1246,6 +1259,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
   const reducedMotionV90 = useHomeworldReducedMotionV77();
   const [badlandsNativePlayingV1, setBadlandsNativePlayingV1] = useState(false);
   const [badlandsNativeReturnV1, setBadlandsNativeReturnV1] = useState<"homeworld" | "armory">("armory");
+  const [amengiCampaignOriginV1, setAmengiCampaignOriginV1] = useState<"homeworld" | "armory" | "badlands-native" | "mausoleum">("homeworld");
   const [screen, setScreen] = useState<Screen>(entry.location === "new-game" ? "customization" : entry.location === "mission" ? "title" : entry.location === 'rescue-transport' ? 'map' : entry.location);
   const [chronicleReturnScreen, setChronicleReturnScreen] = useState<"deck" | "title" | "homeworld">("deck");
   const [lifePathsOpen, setLifePathsOpen] = useState(false);
@@ -1257,6 +1271,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
   const [hydrated, setHydrated] = useState(false);
   const [nurseryPersistenceError, setNurseryPersistenceError] = useState<string | null>(null);
   const nurseryWriteAttemptRef = useRef<SaveWriteResult | null>(null);
+  const mimicryWriteAttemptRefV276 = useRef<SaveWriteResult | null>(null);
   const pendingSocialWriteRef = useRef<{ attempt: SaveWriteResult; updateSerialized: string } | null>(null);
   const reserveCapturePendingUpdateRefV1 = useRef<string | null>(null);
   const [reserveCaptureWritePendingV1, setReserveCaptureWritePendingV1] = useState(false);
@@ -1607,6 +1622,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
       if (replayHydration.diagnostic) setToast(replayHydration.diagnostic);
       const activeHuntResult = loadActiveHuntSave();
       const candidate = activeHuntResult.save;
+      let restoredStandardHunt = false;
       if (candidate) {
         const mission = MISSIONS.find(({ id }) => id === candidate.missionId);
         const progress = mission
@@ -1629,12 +1645,20 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
           ? normalizeHuntConfiguration(loadedSave, candidate)
           : null;
         if (compatibility.compatible && normalizedConfiguration) {
+          restoredStandardHunt = true;
           setResumableHunt(candidate);
         }
       }
-      if (loadedSave.lifePathsV1?.active) {
+      if (activeLifeActivityV2(loadedSave)) {
         setLifePathsOpen(true); setNewGamePhase(null); setScreen("clan-chronicle");
         setChronicleReturnScreen(entry.location === "homeworld" ? "homeworld" : "deck");
+      } else if (loadedSave.amengiCampaignV1?.activeRun && !restoredStandardHunt && !activeSpaceRescuePresenceR1EF(loadedSave)?.interventionActive) {
+        const departure = loadedSave.amengiCampaignV1.activeRun.departureContext;
+        setAmengiCampaignOriginV1(departure.origin);
+        setHubLocation(departure.hubLocation);
+        setBadlandsNativeReturnV1(departure.coastReturn);
+        setStationReturnScreen(departure.stationReturn);
+        setNewGamePhase(null); setScreen("amengi-campaign");
       }
       setCampaignCatalog(loadCampaignSlots());
       setHydrated(true);
@@ -1973,8 +1997,34 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     return latest;
   }, []);
 
+  const reconcileMimicryAttemptV276 = useCallback((): SaveWriteFailure | null => {
+    const attempt = mimicryWriteAttemptRefV276.current;
+    if (!attempt) return null;
+    const reconciled = reconcileSaveWrite(attempt, entry.ownerCreatedAt);
+    if (reconciled.status === "refused") { setSaveFailure(reconciled.failure); return reconciled.failure; }
+    mimicryWriteAttemptRefV276.current = null;
+    if (reconciled.status === "confirmed") {
+      const confirmed = retainUnchangedSaveReferencesV276(saveRef.current, reconciled.save);
+      saveRef.current = confirmed; setSave(confirmed); setSaveFailure(null);
+    }
+    return null;
+  }, [entry.ownerCreatedAt]);
+
+  // Every direct campaign writer passes the same pending-profile boundary.
+  // A failed readback cannot strand a terminal result or authorize a later
+  // discovery to replace the exact unconfirmed bytes of the earlier attempt.
+  const writeCampaignAfterMimicryV276 = useCallback((next: SaveGame): SaveWriteResult => {
+    const failure = reconcileMimicryAttemptV276();
+    if (failure) return { save: next, persisted: false, failure };
+    const current = saveRef.current;
+    const requested = current.createdAt === next.createdAt && current.mimicryProfileV276
+      ? { ...next, mimicryProfileV276: current.mimicryProfileV276 } : next;
+    return writeSaveWithStatus(requested);
+  }, [reconcileMimicryAttemptV276]);
+
   const persist = useCallback((next: SaveGame) => {
     if (!sessionAliveRef.current) return saveRef.current;
+    if (reconcileMimicryAttemptV276()) return saveRef.current;
     if (pendingTrophyCommitRef.current) {
       setToast("Un résultat d’atelier attend sa confirmation. Réessayez sa sauvegarde ou exportez le résultat avant de modifier la campagne.");
       return saveRef.current;
@@ -1988,7 +2038,8 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
       return saveRef.current;
     }
     if (next.createdAt === saveRef.current.createdAt) {
-      next = { ...next, exploration: mergeExplorationProgress(saveRef.current.exploration, next.exploration) };
+      next = { ...next, exploration: mergeExplorationProgress(saveRef.current.exploration, next.exploration),
+        ...(saveRef.current.mimicryProfileV276 ? { mimicryProfileV276: saveRef.current.mimicryProfileV276 } : {}) };
     }
     const session = activeHuntSessionRef.current;
     if (session && isExplorationMission(session.missionId)) {
@@ -2038,7 +2089,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
         next = pending.save;
       }
     }
-    const result = writeSaveWithStatus(next);
+    const result = writeCampaignAfterMimicryV276(next);
     saveRef.current = result.save;
     setSave(result.save);
     setSaveFailure(result.failure);
@@ -2050,7 +2101,35 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
       }
     }
     return result.save;
-  }, [reconcileHuntWrite]);
+  }, [reconcileHuntWrite, reconcileMimicryAttemptV276, writeCampaignAfterMimicryV276]);
+
+  const commitMimicryProgramV276 = useCallback((program: MimicryProgramV275): boolean => {
+    if (!sessionAliveRef.current || saveRef.current.createdAt !== entry.ownerCreatedAt) return false;
+    // A capture read failure may have no social write receipt. Its explicit
+    // boundary still owns the next campaign confirmation, including programme retries.
+    if (reserveCapturePendingUpdateRefV1.current !== null) return false;
+    if (reconcileMimicryAttemptV276()) return false;
+    if (campaignOperationRef.current || pendingTrophyCommitRef.current || nurseryWriteAttemptRef.current ||
+        pendingSocialWriteRef.current || pendingTerminalRunRef.current) return false;
+    const current = saveRef.current;
+    const profile = createMimicryProfileV276(program, { owner: current.createdAt,
+      availableClipIds: availableMimicryClipsV275(mimicryCapturedGoalsV276(null, current.earthV171, current.createdAt)).map(clip => clip.id) });
+    if (!profile) return false;
+    const session = activeHuntSessionRef.current;
+    const next = { ...current, mimicryProfileV276: profile };
+    if (session && isExplorationMission(session.missionId)) {
+      const failure = explorationWriteFailure(session, next, reconcileHuntWrite());
+      if (failure) { setSaveFailure(failure); return false; }
+    }
+    const result = writeSaveWithStatus(next);
+    if (!result.persisted) {
+      if (result.failure === "write-failed") mimicryWriteAttemptRefV276.current = result;
+      setSaveFailure(result.failure); return false;
+    }
+    const confirmed = retainUnchangedSaveReferencesV276(current, result.save);
+    saveRef.current = confirmed; setSave(confirmed); setSaveFailure(null);
+    return true;
+  }, [entry.ownerCreatedAt, reconcileHuntWrite, reconcileMimicryAttemptV276]);
 
   const reconcileNurseryAttempt = useCallback((): boolean => {
     const attempt = nurseryWriteAttemptRef.current;
@@ -2088,7 +2167,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
       }
       nurseryPersistenceHealthyRef.current = true; setNurseryPersistenceError(null); setSaveFailure(null); return true;
     }
-    const written = writeSaveWithStatus(next);
+    const written = writeCampaignAfterMimicryV276(next);
     if (!written.persisted) {
       nurseryPersistenceHealthyRef.current = false;
       if (written.failure === "write-failed") nurseryWriteAttemptRef.current = written;
@@ -2097,7 +2176,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     nurseryPersistenceHealthyRef.current = true;
     saveRef.current = written.save; setSave(written.save); setSaveFailure(null); setNurseryPersistenceError(null);
     return true;
-  }, [entry.ownerCreatedAt]);
+  }, [entry.ownerCreatedAt, writeCampaignAfterMimicryV276]);
   const checkpointNursery = useCallback((state: NurseryState): boolean => {
     if (!sessionAliveRef.current || !reconcileNurseryAttempt()) return false;
     // The terminal snapshot belongs exclusively to the completion transaction.
@@ -2588,9 +2667,12 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
 
   // City choices are acknowledged only after durable storage confirms the write.
   // A failed write must not announce a completed investigation or apply a reward.
-  const persistSocialProgress = useCallback((update: Partial<Pick<SaveGame, "lifePathsV1" | "codex" | "badlandsNativeV1" | "supportFacilitiesV2" | "fieldSupplyV3" | "loadout" | "appearance" | "prologue" | "quatzaRij" | "bloodedTempleV174" | "eliteRecognitionV174" | "buriedCradle" | "warNarrativeR2M035" | "warConquestR2M037" | "elderPassageJudgmentV168" | "elderMentoringV168" | "elderAssemblyV168" | "elderWorkshopV172" | "eliteMasteryV170" | "companionResidence" | "clanShipIncidents" | "clanShipTrophyHearing" | "clanShipReturnEscort" | "inventory" | "profile" | "homeworld" | "justice" | "tribunalV147" | "gameReserveV66" | "reserveHuntV1" | "lastLooks" | "clanLeaderV212" | "endgameV213" | "homeworldWildsV229" | "homeworldHuntsV242" | "homeworldHuntContentV243" | "homeworldQuestsV244" | "homeworldQuestsV245" | "reserveSurvey" | "homeworldPassageV67" | "homeworldRegionV68" | "shipPreparationV88" | "shipAcquisitionV89" | "gauntletV134" | "spaceRoutesV159" | "spaceBoardingJournalV2" | "spaceBoardingResumeV4" | "firstInterstellarV173" | "earthV171" | "queenHuntV163" | "clanShipDocking" | "clanShipOperations" | "clanHullProjectV171" | "wolfCastle" | "planetArrival" | "planetArrivalRun" | "expeditionRoster" | "shipInsertionEnergy" | "shipAppearance" | "playerAnchorage" | "mobilityV1" | "mountsV153" | "mountRidesV156" | "trophyTutorialV6" | "houndsV147" | "prostheticsV1" | "residenceV149" | "residenceLifeV150" | "originV151" | "legacyFinaleR2" | "residenceScenesV154" | "pathObjectsV158" | "heritageV152" | "hardcoreV155" | "blackGodV162" | "minorArcsV160" | "warpEpochsV165" | "tantalusV164">>, reviewedTemporal?:TemporalConsentV1): boolean => {
+  const persistSocialProgress = useCallback((update: Partial<Pick<SaveGame, "lifePathsV1" | "apprenticeMentorshipV2" | "badBloodPredationV2" | "codex" | "badlandsNativeV1" | "amengiCampaignV1" | "supportFacilitiesV2" | "fieldSupplyV3" | "loadout" | "appearance" | "prologue" | "quatzaRij" | "bloodedTempleV174" | "eliteRecognitionV174" | "buriedCradle" | "warNarrativeR2M035" | "warConquestR2M037" | "elderPassageJudgmentV168" | "elderMentoringV168" | "elderAssemblyV168" | "elderWorkshopV172" | "eliteMasteryV170" | "companionResidence" | "clanShipIncidents" | "clanShipTrophyHearing" | "clanShipReturnEscort" | "inventory" | "profile" | "homeworld" | "justice" | "tribunalV147" | "gameReserveV66" | "reserveHuntV1" | "lastLooks" | "clanLeaderV212" | "endgameV213" | "homeworldWildsV229" | "homeworldHuntsV242" | "homeworldHuntContentV243" | "homeworldQuestsV244" | "homeworldQuestsV245" | "reserveSurvey" | "homeworldPassageV67" | "homeworldRegionV68" | "shipPreparationV88" | "shipAcquisitionV89" | "gauntletV134" | "spaceRoutesV159" | "spaceBoardingJournalV2" | "spaceBoardingResumeV4" | "firstInterstellarV173" | "earthV171" | "queenHuntV163" | "clanShipDocking" | "clanShipOperations" | "clanHullProjectV171" | "wolfCastle" | "planetArrival" | "planetArrivalRun" | "expeditionRoster" | "shipInsertionEnergy" | "shipAppearance" | "playerAnchorage" | "mobilityV1" | "mountsV153" | "mountRidesV156" | "trophyTutorialV6" | "houndsV147" | "prostheticsV1" | "residenceV149" | "residenceLifeV150" | "originV151" | "legacyFinaleR2" | "residenceScenesV154" | "pathObjectsV158" | "heritageV152" | "hardcoreV155" | "blackGodV162" | "minorArcsV160" | "warpEpochsV165" | "tantalusV164">>, reviewedTemporal?:TemporalConsentV1): boolean => {
     if (!sessionAliveRef.current) return false;
     const current = saveRef.current;
+    if (current.amengiCampaignV1?.activeRun && update.amengiCampaignV1 === undefined) {
+      setToast("Termine le parcours Amengi engagé avant de modifier les activités de ta campagne."); return false;
+    }
     if (pendingTrophyCommitRef.current) {
       setToast("Confirmez la sauvegarde du rite avant de modifier la campagne."); return false;
     }
@@ -2598,7 +2680,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
       setToast("Termine la sauvegarde du résultat de chasse avant de poursuivre le dossier.");
       return false;
     }
-    const updateSerialized = JSON.stringify({ lifePathsV1: update.lifePathsV1, codex: update.codex, badlandsNativeV1: update.badlandsNativeV1, supportFacilitiesV2: update.supportFacilitiesV2, fieldSupplyV3: update.fieldSupplyV3, loadout: update.loadout, appearance: update.appearance, prologue: update.prologue, warNarrativeR2M035: update.warNarrativeR2M035, warConquestR2M037: update.warConquestR2M037, bloodedTempleV174: update.bloodedTempleV174, eliteRecognitionV174: update.eliteRecognitionV174, buriedCradle: update.buriedCradle, elderPassageJudgmentV168: update.elderPassageJudgmentV168, elderWorkshopV172: update.elderWorkshopV172, companionResidence: update.companionResidence, clanShipIncidents: update.clanShipIncidents, clanShipTrophyHearing: update.clanShipTrophyHearing, clanShipReturnEscort: update.clanShipReturnEscort, inventory: update.inventory, profile: update.profile, homeworld: update.homeworld, justice: update.justice, tribunalV147: update.tribunalV147, gameReserveV66: update.gameReserveV66, reserveHuntV1: update.reserveHuntV1, lastLooks: update.lastLooks, clanLeaderV212: update.clanLeaderV212, endgameV213: update.endgameV213, homeworldWildsV229: update.homeworldWildsV229, homeworldHuntsV242: update.homeworldHuntsV242, homeworldHuntContentV243: update.homeworldHuntContentV243, homeworldQuestsV244: update.homeworldQuestsV244, homeworldQuestsV245: update.homeworldQuestsV245, reserveSurvey: update.reserveSurvey, homeworldPassageV67: update.homeworldPassageV67, homeworldRegionV68: update.homeworldRegionV68, shipPreparationV88: update.shipPreparationV88, shipAcquisitionV89: update.shipAcquisitionV89, gauntletV134: update.gauntletV134, spaceRoutesV159: update.spaceRoutesV159, spaceBoardingJournalV2: update.spaceBoardingJournalV2, spaceBoardingResumeV4: update.spaceBoardingResumeV4, firstInterstellarV173: update.firstInterstellarV173, earthV171: update.earthV171, queenHuntV163: update.queenHuntV163, clanShipDocking: update.clanShipDocking, clanShipOperations: update.clanShipOperations, wolfCastle: update.wolfCastle, planetArrival: update.planetArrival, planetArrivalRun: update.planetArrivalRun, expeditionRoster: update.expeditionRoster, shipInsertionEnergy: update.shipInsertionEnergy, shipAppearance: update.shipAppearance, playerAnchorage: update.playerAnchorage, mobilityV1: update.mobilityV1, mountsV153: update.mountsV153, mountRidesV156: update.mountRidesV156, trophyTutorialV6: update.trophyTutorialV6, houndsV147: update.houndsV147, prostheticsV1: update.prostheticsV1, residenceV149: update.residenceV149, residenceLifeV150: update.residenceLifeV150, originV151: update.originV151, legacyFinaleR2: update.legacyFinaleR2, residenceScenesV154: update.residenceScenesV154, pathObjectsV158: update.pathObjectsV158, heritageV152: update.heritageV152, hardcoreV155: update.hardcoreV155, blackGodV162: update.blackGodV162, minorArcsV160: update.minorArcsV160, warpEpochsV165: update.warpEpochsV165, tantalusV164: update.tantalusV164 });
+    const updateSerialized = JSON.stringify({ lifePathsV1: update.lifePathsV1, apprenticeMentorshipV2: update.apprenticeMentorshipV2, badBloodPredationV2: update.badBloodPredationV2, codex: update.codex, badlandsNativeV1: update.badlandsNativeV1, amengiCampaignV1: update.amengiCampaignV1, supportFacilitiesV2: update.supportFacilitiesV2, fieldSupplyV3: update.fieldSupplyV3, loadout: update.loadout, appearance: update.appearance, prologue: update.prologue, warNarrativeR2M035: update.warNarrativeR2M035, warConquestR2M037: update.warConquestR2M037, bloodedTempleV174: update.bloodedTempleV174, eliteRecognitionV174: update.eliteRecognitionV174, buriedCradle: update.buriedCradle, elderPassageJudgmentV168: update.elderPassageJudgmentV168, elderWorkshopV172: update.elderWorkshopV172, companionResidence: update.companionResidence, clanShipIncidents: update.clanShipIncidents, clanShipTrophyHearing: update.clanShipTrophyHearing, clanShipReturnEscort: update.clanShipReturnEscort, inventory: update.inventory, profile: update.profile, homeworld: update.homeworld, justice: update.justice, tribunalV147: update.tribunalV147, gameReserveV66: update.gameReserveV66, reserveHuntV1: update.reserveHuntV1, lastLooks: update.lastLooks, clanLeaderV212: update.clanLeaderV212, endgameV213: update.endgameV213, homeworldWildsV229: update.homeworldWildsV229, homeworldHuntsV242: update.homeworldHuntsV242, homeworldHuntContentV243: update.homeworldHuntContentV243, homeworldQuestsV244: update.homeworldQuestsV244, homeworldQuestsV245: update.homeworldQuestsV245, reserveSurvey: update.reserveSurvey, homeworldPassageV67: update.homeworldPassageV67, homeworldRegionV68: update.homeworldRegionV68, shipPreparationV88: update.shipPreparationV88, shipAcquisitionV89: update.shipAcquisitionV89, gauntletV134: update.gauntletV134, spaceRoutesV159: update.spaceRoutesV159, spaceBoardingJournalV2: update.spaceBoardingJournalV2, spaceBoardingResumeV4: update.spaceBoardingResumeV4, firstInterstellarV173: update.firstInterstellarV173, earthV171: update.earthV171, queenHuntV163: update.queenHuntV163, clanShipDocking: update.clanShipDocking, clanShipOperations: update.clanShipOperations, wolfCastle: update.wolfCastle, planetArrival: update.planetArrival, planetArrivalRun: update.planetArrivalRun, expeditionRoster: update.expeditionRoster, shipInsertionEnergy: update.shipInsertionEnergy, shipAppearance: update.shipAppearance, playerAnchorage: update.playerAnchorage, mobilityV1: update.mobilityV1, mountsV153: update.mountsV153, mountRidesV156: update.mountRidesV156, trophyTutorialV6: update.trophyTutorialV6, houndsV147: update.houndsV147, prostheticsV1: update.prostheticsV1, residenceV149: update.residenceV149, residenceLifeV150: update.residenceLifeV150, originV151: update.originV151, legacyFinaleR2: update.legacyFinaleR2, residenceScenesV154: update.residenceScenesV154, pathObjectsV158: update.pathObjectsV158, heritageV152: update.heritageV152, hardcoreV155: update.hardcoreV155, blackGodV162: update.blackGodV162, minorArcsV160: update.minorArcsV160, warpEpochsV165: update.warpEpochsV165, tantalusV164: update.tantalusV164 });
     const pending = pendingSocialWriteRef.current;
     if (reserveCapturePendingUpdateRefV1.current !== null && reserveCapturePendingUpdateRefV1.current !== updateSerialized) {
       setToast("Le geste de capture attend sa confirmation. Réessaie son enregistrement avant une autre action.");
@@ -2681,7 +2763,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
       if(!departure.accepted){setToast(departure.reason);return false;}
       next={...next,...departure.patch};
     }
-    const result = writeSaveWithStatus(next);
+    const result = writeCampaignAfterMimicryV276(next);
     setSaveFailure(result.failure);
     if (!result.persisted) {
       if (result.failure === "write-failed") pendingSocialWriteRef.current = { attempt: result, updateSerialized };
@@ -2692,7 +2774,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     saveRef.current = result.save;
     setSave(result.save);
     return true;
-  }, [reconcileHuntWrite, trackReserveCaptureWriteV1]);
+  }, [reconcileHuntWrite, trackReserveCaptureWriteV1, writeCampaignAfterMimicryV276]);
 
   const flushHuntSupportServiceV2 = useCallback((): boolean => {
     const draft = supportServiceDraftRef.current;
@@ -2864,7 +2946,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
 
   const elderRiteAvailable = useCallback((allowLifeOperation = false) => sessionAliveRef.current &&
     saveRef.current.createdAt === entry.ownerCreatedAt && screen === "clan-chronicle" &&
-    (allowLifeOperation || !saveRef.current.lifePathsV1?.active) &&
+    (allowLifeOperation || !activeLifeActivityV2(saveRef.current)) &&
     gameFocusedV89 && !settingsOpen && !archiveTransferBusy && !archiveRecoveryIssue && !campaignSaveBusy &&
     !pendingTemporalRouteRefV1.current && !pendingTemporalProgressionRefV1.current &&
     !resumableHunt && !activeHuntSessionRef.current,
@@ -2878,6 +2960,26 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     if (!persistSocialProgress({ lifePathsV1: outcome.state })) return false;
     if (command.type !== "field") setToast(outcome.message);
     return true;
+  }, [elderRiteAvailable, lifePathsOpen, persistSocialProgress]);
+
+  const onApprenticeActionV2 = useCallback((command: ApprenticeMentorshipCommandV2): boolean => {
+    if (!lifePathsOpen || !elderRiteAvailable(true)) return false;
+    const outcome = actApprenticeMentorshipV2(saveRef.current, command);
+    if (!outcome.ok) { setToast(outcome.message); return false; }
+    if (!persistSocialProgress({ apprenticeMentorshipV2: outcome.state })) return false;
+    if (command.type !== "field") setToast(outcome.message);
+    return true;
+  }, [elderRiteAvailable, lifePathsOpen, persistSocialProgress]);
+
+  const onBadBloodPredationCommandV2 = useCallback((command: BadBloodPredationCommandV2): { ok: boolean; message: string } => {
+    if (!lifePathsOpen || !elderRiteAvailable(true)) return { ok: false, message: "Rouvre le dossier depuis la campagne active." };
+    const outcome = actBadBloodPredationV2(saveRef.current, command);
+    if (!outcome.ok) return outcome;
+    if (!persistSocialProgress({ badBloodPredationV2: outcome.save.badBloodPredationV2,
+      justice: outcome.save.justice, profile: outcome.save.profile })) {
+      return { ok: false, message: "Le geste n’a pas été confirmé. La dernière position enregistrée est conservée." };
+    }
+    return { ok: true, message: outcome.message };
   }, [elderRiteAvailable, lifePathsOpen, persistSocialProgress]);
 
   const onEliteRecognitionCommandV174 = useCallback((command: EliteRecognitionCommand) => {
@@ -4199,7 +4301,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     persistSocialProgress(update), [persistSocialProgress]);
 
   const openGameReserveV66 = useCallback((fresh = false, version: GameReserveChoiceV109 = 1): boolean => {
-    if (saveRef.current.lifePathsV1?.active) { setToast("Termine l’opération de vie ou confirme son repli avant de partir en réserve."); return false; }
+    if (activeLifeActivityV2(saveRef.current)) { setToast("Termine l’opération de vie ou confirme son repli avant de partir en réserve."); return false; }
     if (saveRef.current.reserveHuntV1?.active) return false;
     const rescueRefusal = rescuePhysicalActivityRefusalR1EE(saveRef.current);
     if (rescueRefusal) { setToast(rescueRefusal); return false; }
@@ -4272,11 +4374,14 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
         setToast("Confirme l’enregistrement de la capture avant de changer de lieu.");
         return;
       }
-      if (saveRef.current.lifePathsV1?.active && next !== "clan-chronicle") {
+      if (activeLifeActivityV2(saveRef.current) && next !== "clan-chronicle") {
         setLifePathsOpen(true); setScreen("clan-chronicle");
         setToast("Reprends l’opération de vie, confirme son retour ou ordonne le repli avant de changer de lieu."); return;
       }
-      if (screen === "badlands-native" && badlandsNativePlayingV1 && next !== "badlands-native") { setToast("Termine la sortie ou abandonne depuis sa pause, puis enregistre le rapport avant de quitter."); return; }
+      if (saveRef.current.amengiCampaignV1?.activeRun && next !== "amengi-campaign") {
+        setScreen("amengi-campaign"); setToast("Reprends le parcours Amengi engagé, ou abandonne depuis sa pause, puis conserve son rapport."); return;
+      }
+      if ((screen === "badlands-native" || screen === "amengi-campaign") && badlandsNativePlayingV1 && next !== screen) { setToast("Termine la sortie ou abandonne depuis sa pause, puis enregistre le rapport avant de quitter."); return; }
       if (saveRef.current.reserveHuntV1?.active && next !== "reserve-command") {
         setScreen("reserve-command"); setToast("Rapporte les survivants et confirme le bilan de réserve avant de changer de destination."); return;
       }
@@ -4639,6 +4744,36 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     if (refused) { setToast(refused); return false; }
     if (origin === "homeworld" && !atBadlandsDesertThresholdV1(current)) { setToast("Rejoins le seuil du Désert de Verre et enregistre ta position avant le départ côtier."); return false; }
     setBadlandsNativeReturnV1(origin); setBadlandsNativePlayingV1(false); go("badlands-native"); return true;
+  }, [entry.ownerCreatedAt, screen, settingsOpen, archiveTransferBusy, archiveRecoveryIssue, campaignSaveBusy,
+    regionHuntV1, badlandsNativePlayingV1, resumableHunt, hubLocation, go]);
+  const startAmengiCampaignV1 = useCallback((origin: "homeworld" | "armory" | "badlands-native" | "mausoleum"): boolean => {
+    const current = saveRef.current;
+    if (reserveCapturePendingUpdateRefV1.current !== null || activeLifeActivityV2(current)) {
+      setToast("Confirme l’activité ou la capture engagée avant de suivre le récit Amengi."); return false;
+    }
+    if (!sessionAliveRef.current || current.createdAt !== entry.ownerCreatedAt || screen !== origin ||
+        settingsOpen || archiveTransferBusy || archiveRecoveryIssue || campaignSaveBusy || regionHuntV1 ||
+        badlandsNativePlayingV1 || pendingSocialWriteRef.current) return false;
+    if (resumableHunt || activeHuntSessionRef.current || current.reserveHuntV1?.active) {
+      setToast("Termine ou abandonne la chasse engagée avant de suivre ce récit."); return false;
+    }
+    const physicalRefusal = rescuePhysicalActivityRefusalR1EE(current);
+    if (physicalRefusal) { setToast(physicalRefusal); return false; }
+    if (origin === "mausoleum") {
+      if (!amengiMemoryUnlockedV1(current.amengiCampaignV1, current.createdAt)) {
+        setToast("Le reliquaire attend sous les statues. Rapporte-le depuis la Rive des Idoles."); return false;
+      }
+    } else {
+      if (hubLocation !== "homeworld" || !tribunalAccessV147(current.tribunalV147).city) {
+        setToast("Rejoins le monde natal pour suivre les camps de la Rive des Idoles."); return false;
+      }
+      const refused = badlandsBaseDepartureRefusalV1(current);
+      if (refused) { setToast(refused); return false; }
+      if (origin === "homeworld" && !atBadlandsDesertThresholdV1(current)) {
+        setToast("Rejoins le seuil du Désert de Verre et conserve ta position avant le départ."); return false;
+      }
+    }
+    setAmengiCampaignOriginV1(origin); setBadlandsNativePlayingV1(false); go("amengi-campaign"); return true;
   }, [entry.ownerCreatedAt, screen, settingsOpen, archiveTransferBusy, archiveRecoveryIssue, campaignSaveBusy,
     regionHuntV1, badlandsNativePlayingV1, resumableHunt, hubLocation, go]);
   const startRegionHuntV1 = useCallback((regionId: string): boolean => {
@@ -5254,6 +5389,8 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
   const earthAccessV171 = earthOkavangoAccessV171(save, selectedShipId);
   const earthViewV171 = useMemo(() => inspectEarthOkavangoV171(save.earthV171, save.createdAt).view,
     [save.earthV171, save.createdAt]);
+  const mimicryCompletedV276 = useMemo(() => mimicryCapturedGoalsV276(earthViewV171.field, save.earthV171, save.createdAt),
+    [earthViewV171.field, save.earthV171, save.createdAt]);
   const goPlayerAnchorage = () => {
     const current = saveRef.current;
     if (screen !== "deck" || !voyageContextAvailable(current) || !hasPlayerAnchorageRank(current)) return;
@@ -5440,6 +5577,10 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
 
   const chooseMission = useCallback(
     (mission: MissionDefinition) => {
+      if (activeLifeActivityV2(saveRef.current)) {
+        setLifePathsOpen(true); setScreen("clan-chronicle");
+        setToast("Termine l’exercice ou la traque en cours avant de préparer une autre chasse."); return;
+      }
       if (save.missionProgress[mission.id].status === "locked") return;
       if (normalizeSpaceRoutesV159(saveRef.current.spaceRoutesV159, saveRef.current.createdAt)?.trip) {
         setToast("Le vaisseau personnel est en route : achève le trajet engagé avant de préparer une chasse."); return;
@@ -5852,7 +5993,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     // A sidecar can only survive a reload when its owning campaign snapshot is
     // durable too. Fresh profiles have not necessarily written the main save
     // yet, so establish that owner before the first hunt autosave.
-    const runtimeWrite = writeSaveWithStatus(normalizeSave(saveRef.current));
+    const runtimeWrite = writeCampaignAfterMimicryV276(normalizeSave(saveRef.current));
     const runtimeSave = runtimeWrite.save;
     if (!runtimeWrite.persisted) {
       saveRef.current = runtimeSave;
@@ -5934,7 +6075,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     if (runtimeSave.loadout.weaponIds.includes('recon-drone') && !supportDeparture.flight.lease.kind) {
       setToast('Départ sans éclaireur : le modèle équipé n’est pas préparé ou disponible au poste du clan.');
     }
-  }, [hunterGauntlet.equippedId, insertionPlan, persistSocialProgress, playSound, resumableHunt, save, selectedMission]);
+  }, [hunterGauntlet.equippedId, insertionPlan, persistSocialProgress, playSound, resumableHunt, save, selectedMission, writeCampaignAfterMimicryV276]);
 
   const resumeActiveHunt = useCallback(() => {
     if (saveRef.current.reserveHuntV1?.active) { setScreen("reserve-command"); return; }
@@ -6123,6 +6264,8 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
   }, [reconcileHuntWrite]);
 
   const persistExplorationProgress = useCallback((progress: ExplorationProgress) => {
+    // Discoveries remain in the native hunt while an earlier campaign write cannot be reconciled.
+    if (reconcileMimicryAttemptV276()) return;
     if (pendingTrophyCommitRef.current) { setToast("Une sauvegarde de trophée attend sa confirmation ; les découvertes ne peuvent pas remplacer cette archive."); return; }
     if (!sessionAliveRef.current) return;
     const session = activeHuntSessionRef.current;
@@ -6150,20 +6293,25 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     }
     // Do not reload the campaign here: that would bless another tab's newer
     // bytes and defeat writeSaveWithStatus's optimistic concurrency check.
-    const written = writeSaveWithStatus(next);
+    const written = writeCampaignAfterMimicryV276(next);
     if (written.persisted || written.failure === "write-failed" ||
         written.failure === "read-failed" || written.failure === "storage-unavailable") {
       saveRef.current = written.save;
       setSave(written.save);
     }
     setSaveFailure(written.failure);
-  }, [reconcileHuntWrite]);
+  }, [reconcileHuntWrite, writeCampaignAfterMimicryV276, reconcileMimicryAttemptV276]);
 
   const completeMission = useCallback(
     (result: MissionResult, returnToDeck = false) => {
       if (pendingTrophyCommitRef.current) { setToast("Un rite attend sa sauvegarde ; le résultat de chasse ne peut pas remplacer la campagne."); return; }
       // Runtime callbacks can race at a terminal frame. Settle this run once.
       if (!sessionAliveRef.current || missionSettlementRef.current) return;
+      if (reconcileMimicryAttemptV276()) {
+        setPendingHuntResult({ result, returnToDeck });
+        setToast("Le résultat de chasse est conservé. Réessaie sa sauvegarde pour confirmer aussi les réglages des pièges.");
+        return;
+      }
       if (!checkHuntSessionForSettlement()) {
         if (activeHuntSessionRef.current) setPendingHuntResult({ result, returnToDeck });
         return;
@@ -6255,7 +6403,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
       if (session) next = settleTribunalReparationHuntV147(current, next, result, session);
       setPendingHuntResult(null);
       missionSettlementRef.current = true;
-      const written = writeSaveWithStatus(next);
+      const written = writeCampaignAfterMimicryV276(next);
       if (queenHuntMessage) setToast(written.persisted ? queenHuntMessage : "Résultat du contrat de ruche non confirmé par la sauvegarde.");
       saveRef.current = written.save;
       setSave(written.save);
@@ -6296,7 +6444,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
       );
       void playSound(result.outcome === "success" ? "victory" : "defeat");
     },
-    [checkHuntSessionForSettlement, clearHuntSession, playSound],
+    [checkHuntSessionForSettlement, clearHuntSession, playSound, writeCampaignAfterMimicryV276, reconcileMimicryAttemptV276],
   );
 
   const updateSettings = useCallback(
@@ -6367,7 +6515,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
       current: saveRef.current,
       expectedOwnerCreatedAt: entry.ownerCreatedAt,
       apply: current => { const selection = equipProducedArsenal(current, modelId); return selection.ok ? selection.save : null; },
-      write: next => writeSaveWithStatus(next),
+      write: next => writeCampaignAfterMimicryV276(next),
       reconcile: (attempt, owner) => reconcileSaveWrite(attempt, owner),
     });
     if (!result.ok) {
@@ -6383,7 +6531,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     void playSound("select");
     return true;
   }, [screen, settingsOpen, campaignSaveBusy, archiveTransferBusy, archiveRecoveryIssue,
-    entry.ownerCreatedAt, playSound]);
+    entry.ownerCreatedAt, playSound, writeCampaignAfterMimicryV276]);
 
   const selectGear = useCallback(
     (gearId: GearId) => {
@@ -6495,7 +6643,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
       current: saveRef.current,
       expectedOwnerCreatedAt: entry.ownerCreatedAt,
       draft,
-      write: next => writeSaveWithStatus(next),
+      write: next => writeCampaignAfterMimicryV276(next),
       reconcile: (attempt, owner) => reconcileSaveWrite(attempt, owner),
     });
     if (!result.ok) {
@@ -6514,7 +6662,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     void playSound("select");
     return true;
   }, [screen, settingsOpen, campaignSaveBusy, archiveTransferBusy, archiveRecoveryIssue,
-      entry.ownerCreatedAt, playSound]);
+      entry.ownerCreatedAt, playSound, writeCampaignAfterMimicryV276]);
 
   /** V146: per-piece colours, outfits, clan palette and repairs share one durable write path. */
   const commitCustomizationV146 = useCallback((apply: CustomizationApplyV146, confirmation: string): boolean => {
@@ -6526,7 +6674,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
       current: saveRef.current,
       expectedOwnerCreatedAt: entry.ownerCreatedAt,
       apply,
-      write: next => writeSaveWithStatus(next),
+      write: next => writeCampaignAfterMimicryV276(next),
       reconcile: (attempt, owner) => reconcileSaveWrite(attempt, owner),
     });
     if (!result.ok) {
@@ -6543,7 +6691,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     void playSound("select");
     return true;
   }, [screen, settingsOpen, campaignSaveBusy, archiveTransferBusy, archiveRecoveryIssue,
-      entry.ownerCreatedAt, playSound]);
+      entry.ownerCreatedAt, playSound, writeCampaignAfterMimicryV276]);
 
 
   const updateAppearance = useCallback(
@@ -6620,6 +6768,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
 
   /** V147: trophy usages reuse the owner-bound durable write of V146 (nothing is announced before it is confirmed). */
   const commitTrophyUsageV147 = useCallback((action: TrophyUsageActionV147, confirmation: string): boolean => {
+    if (reconcileMimicryAttemptV276()) return false;
     if (!sessionAliveRef.current || screen !== "trophies" || settingsOpen ||
       campaignSaveBusy || archiveTransferBusy || !!archiveRecoveryIssue ||
       !!pendingTrophyCommitRef.current || !!pendingSocialWriteRef.current ||
@@ -6644,7 +6793,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
         personalShipDisplayVisible: action.kind === "style-display" &&
           personalShipTrophyExhibitsV147(candidate).some(exhibit => exhibit.id === action.trophyId),
       }),
-      write: next => writeSaveWithStatus(next),
+      write: next => writeCampaignAfterMimicryV276(next),
       reconcile: (attempt, owner) => reconcileSaveWrite(attempt, owner),
     });
     if (!result.ok) {
@@ -6661,7 +6810,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     void playSound("select");
     return true;
   }, [screen, settingsOpen, campaignSaveBusy, archiveTransferBusy, archiveRecoveryIssue,
-      entry.ownerCreatedAt, playSound, atPersonalTrophyHall, gameFocusedV89, trophyWorkshop, resumableHunt]);
+      entry.ownerCreatedAt, playSound, atPersonalTrophyHall, gameFocusedV89, trophyWorkshop, resumableHunt, writeCampaignAfterMimicryV276, reconcileMimicryAttemptV276]);
 
   const refitTrophyHall = useCallback((command: Extract<MobilityCommand, { type: "refit-trophy-hall" }>) => {
     const current = saveRef.current;
@@ -6777,6 +6926,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
   );
 
   const retryTrophyWorkshopSave = useCallback(() => {
+    if (reconcileMimicryAttemptV276()) return;
     const receipt = pendingTrophyCommitRef.current;
     if (!receipt || !sessionAliveRef.current) return;
     const allowed = !archiveTransferBusy && !archiveRecoveryIssue && !campaignOperationRef.current &&
@@ -6796,7 +6946,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     setTrophyWorkshop(null);
     setToast(`${receipt.target.trophyName} · ${receipt.target.action} enregistré, grade ${receipt.grade}.`);
     void playSound("trophy");
-  }, [archiveTransferBusy, archiveRecoveryIssue, playSound, trophyRecovery]);
+  }, [archiveTransferBusy, archiveRecoveryIssue, playSound, trophyRecovery, reconcileMimicryAttemptV276]);
 
   const completeTrophyWorkshop = useCallback((result: TrophyWorkshopResult) => {
     if (!sessionAliveRef.current || !trophyRecovery.isIdle() || !trophyWorkshop || pendingTrophyCommitRef.current) return;
@@ -6824,6 +6974,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
       setToast("Réinitialisation non confirmée. Gardez cette session ouverte et exportez la campagne avant de réessayer.");
       return;
     }
+    mimicryWriteAttemptRefV276.current = null;
     const shipReset = resetShipProgressionWithStatus(written.save);
     arrivalStartupRef.current = false;
     arrivalMountedRunRef.current = null;
@@ -7008,6 +7159,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
       setSaveTransferMessage(`Import non confirmé (${result.failure ?? "erreur"}). Gardez cette session ouverte et exportez la campagne avant de réessayer.`);
       return;
     }
+    mimicryWriteAttemptRefV276.current = null;
     const huntReset = clearActiveHuntSave();
     const importedPit = loadPitSave({
       key: pitSaveStorageKey(result.save.createdAt),
@@ -7069,14 +7221,14 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     gameReserveId: save.gameReserveV66?.reserveId ?? null,
   });
   const checkpointBlockedReason = reserveCaptureWritePendingV1 ? "Une capture attend son enregistrement. Ferme les réglages et réessaie ce geste depuis son dossier."
-    : screen === "badlands-native" && badlandsNativePlayingV1 ? "Le rapport de la sortie Badlands est enregistré au retour. Termine ou abandonne cette sortie avant de créer un checkpoint."
+    : (screen === "badlands-native" || screen === "amengi-campaign") && badlandsNativePlayingV1 ? "Le rapport de la sortie Badlands est enregistré au retour. Termine ou abandonne cette sortie avant de créer un checkpoint."
     : pendingTrophyCommit ? "Un rite attend sa sauvegarde : réessayez ou exportez son résultat avant de quitter."
     : pendingHuntResult || saveFailure ? "La progression principale attend sa sauvegarde. Réessayez avant de créer un checkpoint."
     : ["homeworld-expedition", "glass-desert-expedition"].includes(screen) ? "Rapportez ou quittez l’expédition avant de sauvegarder son retour. Une expédition non rapportée n’est pas un checkpoint."
     : screen === "mission" ? "Suspendez la chasse depuis sa pause pour enregistrer un checkpoint manuel ou changer de partie." : null;
   const saveManagedCheckpoint = useCallback(async (kind: "manual" | "auto", index?: number, expectedRevision?: number): Promise<boolean> => {
     if (reserveCapturePendingUpdateRefV1.current !== null) return false;
-    if (screen === "badlands-native" && badlandsNativePlayingV1) return false;
+    if ((screen === "badlands-native" || screen === "amengi-campaign") && badlandsNativePlayingV1) return false;
     if (pendingTrophyCommitRef.current || !sessionAliveRef.current || !hydrated || campaignOperationRef.current || archiveTransferBusy || pendingHuntResult || (saveFailure && !((screen === "prologue" || screen === "youth-training" || screen === "solo-v66" || screen === "solo-v67" || screen === "solo-v68" || screen === "solo-v69" || screen === "solo-v70" || screen === "solo-v90") && nurseryPersistenceHealthyRef.current))) return false;
     const catalog = kind === "manual" ? campaignCatalog : loadCampaignSlots();
     const slot = catalog?.slots.find(item => item.id === entry.slotId);
@@ -7103,7 +7255,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
   }, [campaignLocation, hydrated]);
   const returnToMainMenu = useCallback(async () => {
     if (reserveCapturePendingUpdateRefV1.current !== null) { setCampaignSaveMessage("Confirme l’enregistrement de la capture avant de quitter son dossier."); return; }
-    if (screen === "badlands-native" && badlandsNativePlayingV1) { setToast("Termine ou abandonne la sortie Badlands puis enregistre son rapport."); return; }
+    if ((screen === "badlands-native" || screen === "amengi-campaign") && badlandsNativePlayingV1) { setToast("Termine ou abandonne la sortie Badlands puis enregistre son rapport."); return; }
     if(screen==="clan-war"&&!warHeroExitReadyRef.current){setToast("Mets le raid en pause puis sauvegarde-le, ou ordonne son repli, avant de quitter la guerre.");return;}
     if (pendingTrophyCommitRef.current) { setCampaignSaveMessage("Rite non confirmé : réessayez sa sauvegarde ou exportez son résultat avant de quitter."); return; }
     if (!sessionAliveRef.current) { onMainMenu(); return; }
@@ -7137,14 +7289,16 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     if (settingsOpen) { setSettingsOpen(false); setResetArmed(false); setImportCandidate(null); setCompleteImportPlan(null); ++archiveSelectionRef.current; setArchiveTransferBusy(false); }
     else if (trophyTutorialOpen) closeTrophyTutorial();
     else if (pendingHuntResult) setToast("Le résultat attend sa vérification. Réessayez avant de quitter cette chasse.");
-    else if (screen === "clan-chronicle" && saveRef.current.lifePathsV1?.active) setSettingsOpen(true);
+    else if (screen === "clan-chronicle" && activeLifeActivityV2(saveRef.current)) setSettingsOpen(true);
+    else if (screen === "amengi-campaign") go(amengiCampaignOriginV1);
+    else if (screen === "badlands-native") go(badlandsNativeReturnV1);
     else if (screen === "clan-chronicle") go(chronicleReturnScreen);
     else if (screen === "legacy-finale-r2") closeLegacyFinaleR2();
     else if (screen === "clan-war" || screen === "sprite-library") go(archiveReturnV85);
     else if (newGamePhase === "identity") void returnToMainMenu();
     else if (newGamePhase === "briefing") { setNewGamePhase("identity"); setScreen("customization"); }
     else if (screen !== "title") go(hubLocation);
-  }, [archiveRecoveryIssue, archiveTransferBusy, go, hubLocation, pendingHuntResult, trophyTutorialOpen, closeTrophyTutorial, screen, settingsOpen, newGamePhase, returnToMainMenu, chronicleReturnScreen, closeLegacyFinaleR2, archiveReturnV85, cancelTemporalDepartureV1]);
+  }, [archiveRecoveryIssue, archiveTransferBusy, go, hubLocation, pendingHuntResult, trophyTutorialOpen, closeTrophyTutorial, screen, settingsOpen, newGamePhase, returnToMainMenu, chronicleReturnScreen, closeLegacyFinaleR2, archiveReturnV85, cancelTemporalDepartureV1, amengiCampaignOriginV1, badlandsNativeReturnV1]);
   const warHeroOwnsInput=screen==="clan-war"&&warHeroInputOwner;
   useEffect(() => {
     if (!["clan-chronicle", "clan-war", "sprite-library"].includes(screen) || settingsOpen || warHeroOwnsInput || spaceTravelFightingV1) return;
@@ -7168,7 +7322,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
   // chronicle, never to buttons behind the film-departure confirmation.
   const menuGamepadEnabled = temporalDecisionOpen || Boolean(archiveRecoveryIssue) ||
     (!trophyWorkshop && !trophyTutorialOpen && (settingsOpen || Boolean(pendingHuntResult) ||
-    !(screen === "badlands-native" && badlandsNativePlayingV1) && !["prologue", "youth-training", "solo-v66", "solo-v67", "solo-v68", "solo-v69", "solo-v70", "solo-v90", "homeworld-region-v68", "homeworld-passage-v67", "game-reserve", "reserve-command", "mobility", "mission", "deck", "ship", "clan-ship", "wolf-castle", "planet-arrival", "buried-cradle", "map", "medbay", "training", "pit", "pit-narrative", "mausoleum", "homeworld", "homeworld-expedition", "glass-desert-expedition"].includes(screen)));
+    !((screen === "badlands-native" || screen === "amengi-campaign") && badlandsNativePlayingV1) && !["prologue", "youth-training", "solo-v66", "solo-v67", "solo-v68", "solo-v69", "solo-v70", "solo-v90", "homeworld-region-v68", "homeworld-passage-v67", "game-reserve", "reserve-command", "mobility", "mission", "deck", "ship", "clan-ship", "wolf-castle", "planet-arrival", "buried-cradle", "map", "medbay", "training", "pit", "pit-narrative", "mausoleum", "homeworld", "homeworld-expedition", "glass-desert-expedition"].includes(screen)));
   const conservationPadButtonsV112=normalizeHuntAccessibilityV112(save.settings.huntAccessibility).gamepadButtons;
   const conservationPadActiveV112=!temporalDecisionOpen&&!trophyTutorialOpen&&!settingsOpen&&!pendingHuntResult&&!archiveRecoveryIssue&&(screen==="armory"||screen==="trophies");
   useMenuGamepad(gameShellRef, menuGamepadEnabled&&!warHeroOwnsInput, `${screen}:${settingsOpen}:${Boolean(pendingHuntResult)}:${Boolean(archiveRecoveryIssue)}:${warHeroOwnsInput}:${temporalDecisionOpen}`, menuBack,
@@ -7524,7 +7678,8 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
 
   return (
     <HuntFieldAudioProviderV275 createSceneAudio={createSceneAudio} createYautjaVocalAudio={createYautjaVocalAudio}
-      mimicryCompletedV275={mimicryCapturedGoalsV275(earthViewV171.field)}>
+      mimicryCompletedV275={mimicryCompletedV276} mimicryProfileV276={save.mimicryProfileV276}
+      commitMimicryProgramV276={commitMimicryProgramV276}>
     <LastLooksContext.Provider value={{ ledger: save.lastLooks, commit: commitLastLook, playSound: playGameplaySound,
       effectsLevel: save.settings.masterVolume * save.settings.effectsVolume }}>
     <main
@@ -7675,7 +7830,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
           <div className="physical-deck-toolbar"><button type="button" className="ghost-button" onClick={() => setSettingsOpen(true)}>Réglages et sauvegardes</button></div>
           {nurseryChapterError && <div role="status" className="save-transfer"><p>{nurseryChapterError}</p><button type="button" onClick={() => { setNurseryChapterError(null); setNurseryChapterLoadAttempt(value => value + 1); }}>Réessayer le chargement de la cité</button></div>}
           <Suspense fallback={<DeferredGameScreen />}>
-            <NurseryPrologueScreen key={save.createdAt} trainingKey={trainingKey} hunterName={save.profile.hunterName} checkpoint={save.prologue.checkpoint}
+            <NurseryPrologueScreen key={save.createdAt} trainingKey={trainingKey} appearance={save.appearance} hunterName={save.profile.hunterName} checkpoint={save.prologue.checkpoint}
               originId={save.originV151?.source === "creation" ? save.originV151.originId : undefined}
               bindings={save.settings.controlBindings} nextChapterReady={nurseryNextChapterReady}
               externallyPaused={settingsOpen || Boolean(archiveRecoveryIssue) || archiveTransferBusy}
@@ -7797,12 +7952,12 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
                 onClick={() => { void returnToMainMenu(); }}>Menu · progression conservée</button>
             </div>
             <button type="button" className="ghost-button" data-life-path-entry-v1
-              disabled={campaignSaveBusy || archiveTransferBusy || !!archiveRecoveryIssue || !!resumableHunt || !!save.lifePathsV1?.active || reserveCaptureWritePendingV1}
+              disabled={campaignSaveBusy || archiveTransferBusy || !!archiveRecoveryIssue || !!resumableHunt || !!activeLifeActivityV2(save) || reserveCaptureWritePendingV1}
               onClick={() => {
                 if (reserveCapturePendingUpdateRefV1.current !== null) { setToast("Confirme l’enregistrement de la capture avant de changer de dossier."); return; }
                 setLifePathsOpen(value => !value);
               }}>
-              {lifePathsOpen ? "Consulter les rites et les rangs" : save.lifePathsV1?.active ? "Reprendre l’opération de vie" : "Vie, fonctions et alliances"}
+              {lifePathsOpen ? "Consulter les rites et les rangs" : activeLifeActivityV2(save) ? "Reprendre l’opération de vie" : "Vie, fonctions et alliances"}
             </button>
             {!!rankChronologyAlertV1.length && <aside data-rank-temporal-preview-v1
               style={{padding:14,margin:"8px 0 16px",background:"#242822",
@@ -7825,9 +7980,23 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
             </aside>}
             <Suspense fallback={<DeferredGameScreen />}>
               {lifePathsOpen ? <LifePathsPanelV1 save={save} onAction={onLifePathActionV1}
+                apprenticePanel={<ApprenticeMentorshipPanelV2 save={save} onAction={onApprenticeActionV2}
+                  onPrepareHunt={missionId => {
+                    if (!elderRiteAvailable()) return;
+                    const mission = MISSIONS.find(item => item.id === missionId);
+                    if (mission) chooseMission(mission);
+                  }}
+                  onOpenCompanions={() => {
+                    if (!elderRiteAvailable()) return;
+                    go(saveRef.current.clanShipDocking?.status === "aboard" ? "clan-ship" : "deck",
+                      "Rejoins le registre des compagnons puis le cercle d’entraînement de la coque où ton cadet est installé. Son accord, son alcôve et son état restent nécessaires.");
+                  }}
+                  disabled={settingsOpen || temporalDecisionOpen || campaignSaveBusy || archiveTransferBusy || !!archiveRecoveryIssue || !!resumableHunt || !gameFocusedV89} />}
+                badBloodPanel={<BadBloodPredationPanelV2 save={save} onCommand={onBadBloodPredationCommandV2}
+                  disabled={settingsOpen || temporalDecisionOpen || campaignSaveBusy || archiveTransferBusy || !!archiveRecoveryIssue || !!resumableHunt || !gameFocusedV89} />}
                 disabled={settingsOpen || temporalDecisionOpen || campaignSaveBusy || archiveTransferBusy || !!archiveRecoveryIssue || !!resumableHunt || !gameFocusedV89}
                 onClose={() => {
-                  if (saveRef.current.lifePathsV1?.active) { setToast("Consigne le retour ou prépare le repli avant de fermer l’opération. Le menu permet de sauvegarder et reprendre plus tard."); return; }
+                  if (activeLifeActivityV2(saveRef.current)) { setToast("Consigne le retour ou prépare le repli avant de fermer l’opération. Le menu permet de sauvegarder et reprendre plus tard."); return; }
                   setLifePathsOpen(false);
                 }}
                 onNavigate={destination => {
@@ -7981,6 +8150,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
                 suspended={screen !== "homeworld" || settingsOpen || trophyWorkshop !== null || regionHuntActiveV1}
                 onRegionHuntV1={startRegionHuntV1} regionHuntIdsV1={HOMEWORLD_REGION_HUNT_IDS_V1}
                 onBadlandsCoastV1={() => startBadlandsNativeV1("homeworld")}
+                onAmengiCampaignV1={() => startAmengiCampaignV1("homeworld")}
                 kennelLockedByHunt={!!resumableHunt}
                 onKennelActionV147={action => {
                   if (resumableHunt || activeHuntSessionRef.current) {
@@ -8032,7 +8202,14 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
         </Suspense>
       )}
 
-      {screen === "mausoleum" && (<Suspense fallback={<DeferredGameScreen />}><Mausoleum key={save.createdAt} save={save} suspended={settingsOpen} source={stationReturnScreen === "homeworld" ? "homeworld" : "menu"} onProgress={progress => persistHomeworldProgress({ ...saveRef.current.homeworld, mausoleum: progress })} onSound={playGameplaySound} onExit={() => go(stationReturnScreen)} onLineage={commitHeritageLineageV152} heritage={<><HeritagePanelV152 save={save} disabled={settingsOpen} onAction={heritageActionV152} /><BlackGodPanelV162 save={save} disabled={settingsOpen || campaignSaveBusy} onTrialEnd={recordBlackGodTrialSession} onSacrifice={sacrificeBlackGodSession} /></>} /></Suspense>)}
+      {screen === "mausoleum" && (<Suspense fallback={<DeferredGameScreen />}><Mausoleum key={save.createdAt} save={save} suspended={settingsOpen} source={stationReturnScreen === "homeworld" ? "homeworld" : "menu"} onProgress={progress => persistHomeworldProgress({ ...saveRef.current.homeworld, mausoleum: progress })} onSound={playGameplaySound} onExit={() => go(stationReturnScreen)} onLineage={commitHeritageLineageV152} heritage={<><section data-mausoleum-amengi-memory>
+        <h3>Le biomask ancestral · La Première Chasse</h3>
+        <p>{amengiMemoryUnlockedV1(save.amengiCampaignV1, save.createdAt)
+          ? "Le reliquaire retrouvé sous les statues conserve des fragments de la révolte de Kaail. Approche le masque pour revivre ces passages."
+          : "Un reliquaire est encore dissimulé sous les statues de la Rive des Idoles. La piste « Sous les idoles » commence au seuil du Désert de Verre."}</p>
+        <button type="button" className="button" data-amengi-memory-open disabled={settingsOpen || campaignSaveBusy || archiveTransferBusy || !!archiveRecoveryIssue || !amengiMemoryUnlockedV1(save.amengiCampaignV1, save.createdAt)}
+          onClick={() => startAmengiCampaignV1("mausoleum")}>Revivre La Première Chasse</button>
+      </section><HeritagePanelV152 save={save} disabled={settingsOpen} onAction={heritageActionV152} /><BlackGodPanelV162 save={save} disabled={settingsOpen || campaignSaveBusy} onTrialEnd={recordBlackGodTrialSession} onSacrifice={sacrificeBlackGodSession} /></>} /></Suspense>)}
       {screen === "earth-okavango-v171" && <section className="screen panel-screen" inert={settingsOpen}>
         <Suspense fallback={<DeferredGameScreen />}>
           <EarthOkavangoV171 key={save.createdAt} view={earthViewV171} appearance={save.appearance} loadout={save.loadout}
@@ -9065,6 +9242,8 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
                   {save.badlandsNativeV1 && <p>{save.badlandsNativeV1.victories} retour(s) réussi(s) · {save.badlandsNativeV1.scans} scan(s) conservé(s) dans le journal Badlands.</p>}
                   <button type="button" className="button" data-badlands-native-open disabled={hubLocation !== "homeworld" || settingsOpen || archiveTransferBusy || !!archiveRecoveryIssue || campaignSaveBusy || !!resumableHunt || badlandsNativePlayingV1 || !!badlandsBaseDepartureRefusalV1(save)}
                     onClick={() => startBadlandsNativeV1("armory")}>Préparer la chasse sur Yautja Prime</button>
+                  <button type="button" className="button" data-amengi-campaign-open disabled={hubLocation !== "homeworld" || settingsOpen || archiveTransferBusy || !!archiveRecoveryIssue || campaignSaveBusy || !!resumableHunt || badlandsNativePlayingV1 || !!badlandsBaseDepartureRefusalV1(save)}
+                    onClick={() => startAmengiCampaignV1("armory")}>Sous les idoles · suivre les camps Amengi</button>
                 </ArmorySection>
                 <ProducedArsenalSection save={save} onEquip={selectProducedArsenal}
                   disabled={settingsOpen || archiveTransferBusy || !!archiveRecoveryIssue || campaignSaveBusy} />
@@ -10003,14 +10182,15 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
                               key={action}
                               className={completed ? "completed" : ""}
                               disabled={!available || pendingTrophyCommit !== null}
-                              onClick={() =>
+                              onClick={() => {
+                                if (reconcileMimicryAttemptV276()) return;
                                 setTrophyWorkshop({
                                   trophyId: trophy.id,
                                   trophyName: displayTrophyName,
                                   trophyImageUrl,
                                   action,
-                                })
-                              }
+                                });
+                              }}
                             >
                               {completed ? "✓ " : ""}
                               {TROPHY_WORKSHOP_LABELS[action]}
@@ -10170,7 +10350,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
           <HuntCanvas
             createYautjaVocalAudio={createYautjaVocalAudio}
             createSceneAudio={createSceneAudio}
-            mimicryCompletedV275={mimicryCapturedGoalsV275(earthViewV171.field)}
+            mimicryCompletedV275={mimicryCompletedV276}
             mission={selectedMission}
             externallyPaused={!!unreadableHuntRecoveryV2}
             houndV147={activeKennelHoundV147(save, huntResumePayload?.insertionShipId ?? selectedShipId)}
@@ -10411,11 +10591,38 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
 
       {settingsDialogR1EE}
 
+      {screen === "amengi-campaign" && <Suspense fallback={<DeferredGameScreen />}>
+        <AmengiCampaignV1 key={save.createdAt} save={save} onSound={playGameplaySound}
+          memoryOnly={amengiCampaignOriginV1 === "mausoleum"}
+          returnLabel={amengiCampaignOriginV1 === "mausoleum" ? "au Mausolée" : amengiCampaignOriginV1 === "armory" ? "à l’armurerie" : amengiCampaignOriginV1 === "badlands-native" ? "au départ du littoral" : "au seuil du Désert de Verre"}
+          suspended={settingsOpen || archiveTransferBusy || Boolean(archiveRecoveryIssue) || campaignSaveBusy}
+          onActivity={setBadlandsNativePlayingV1} onExit={() => go(amengiCampaignOriginV1)}
+          onBegin={(missionKey, runId, startedAt) => {
+            const current = saveRef.current;
+            if (!sessionAliveRef.current || current.createdAt !== entry.ownerCreatedAt || screen !== "amengi-campaign" ||
+                reserveCapturePendingUpdateRefV1.current !== null || activeLifeActivityV2(current) ||
+                settingsOpen || archiveTransferBusy || archiveRecoveryIssue || campaignSaveBusy || activeHuntSessionRef.current || resumableHunt ||
+                amengiCampaignOriginV1 === "mausoleum" && !missionKey.startsWith("AME-A-") ||
+                runId !== amengiNextRunIdV1(current.amengiCampaignV1, current.createdAt, missionKey)) return false;
+            const progress = beginAmengiMissionV1(current.amengiCampaignV1, current.createdAt, missionKey, runId, startedAt,
+              { origin: amengiCampaignOriginV1, hubLocation, coastReturn: badlandsNativeReturnV1, stationReturn: stationReturnScreen });
+            return !!progress && persistSocialProgress({ amengiCampaignV1: progress });
+          }}
+          onReport={(runId, result) => {
+            const current = saveRef.current;
+            if (!sessionAliveRef.current || current.createdAt !== entry.ownerCreatedAt || screen !== "amengi-campaign" ||
+                settingsOpen || archiveTransferBusy || archiveRecoveryIssue || campaignSaveBusy) return false;
+            const patch = amengiPlayerReturnPatchV1(current, runId, result);
+            if (!patch || !persistSocialProgress(patch)) return false;
+            setBadlandsNativePlayingV1(false); return true;
+          }} />
+      </Suspense>}
       {screen === "badlands-native" && <Suspense fallback={<DeferredGameScreen />}>
         <BadlandsNativeHuntV1 key={save.createdAt} save={save} onSound={playGameplaySound}
           suspended={settingsOpen || archiveTransferBusy || Boolean(archiveRecoveryIssue) || campaignSaveBusy}
           returnLabel={badlandsNativeReturnV1 === "homeworld" ? "au seuil du Désert de Verre" : "à l’armurerie"}
           onActivity={setBadlandsNativePlayingV1} onExit={() => go(badlandsNativeReturnV1)}
+          onAmengiCampaign={() => startAmengiCampaignV1("badlands-native")}
           onEquip={modelId => {
             const current = saveRef.current;
             if (!sessionAliveRef.current || current.createdAt !== entry.ownerCreatedAt || badlandsNativePlayingV1 ||

@@ -24,6 +24,49 @@ export function comparePlayerMedicalReloadV1(expected, actual) {
   };
 }
 
+/** The native loader runs six workers, each with its own image deadline. A
+ * batch of 76 images can legitimately exceed the generic 45-second UI wait.
+ * This budget belongs only to that loader; neither movement nor CI deadlines
+ * change. The absolute deadline is never restarted by a progress update. */
+export function clanMotionLoadBudgetV1(total, concurrency, imageTimeoutMs) {
+  assert(Number.isSafeInteger(total) && total > 0, 'native animation count must be positive');
+  assert(Number.isSafeInteger(concurrency) && concurrency > 0, 'native animation concurrency must be positive');
+  assert(Number.isSafeInteger(imageTimeoutMs) && imageTimeoutMs > 0, 'native image timeout must be positive');
+  return Math.min(300_000, Math.ceil(total / concurrency) * imageTimeoutMs + 15_000);
+}
+
+/** Observe original DOM only. A complete counter alone never authorizes
+ * movement: the native gate must leave and the actor's sprite must be decoded
+ * and painted. Native errors/retry controls fail this run without retrying. */
+export async function waitForClanMotionReadyV1({ read, concurrency, imageTimeoutMs,
+  observations, onProgress = () => {}, now = () => performance.now(), pause }) {
+  const started = now();
+  let total = null, budgetMs = clanMotionLoadBudgetV1(1, concurrency, imageTimeoutMs);
+  let previous = null;
+  for (;;) {
+    const observed = await read();
+    const elapsedMs = Math.max(0, Math.round(now() - started));
+    if (Number.isSafeInteger(observed.total) && observed.total > 0) {
+      total = Math.max(total ?? 0, observed.total);
+      budgetMs = clanMotionLoadBudgetV1(total, concurrency, imageTimeoutMs);
+    }
+    const nativeError = observed.error === true || observed.retry === true;
+    const ready = observed.gate === false && observed.spriteReady === true;
+    const state = nativeError ? 'native-error' : elapsedMs > budgetMs ? 'timeout' : ready ? 'ready'
+      : elapsedMs >= budgetMs ? 'timeout' : 'loading';
+    const sample = { state, elapsedMs, budgetMs, loaded: observed.loaded ?? null,
+      total, gate: observed.gate, spriteReady: observed.spriteReady, message: observed.message ?? '' };
+    if (!previous || state !== previous.state || sample.loaded !== previous.loaded || total !== previous.total ||
+      sample.gate !== previous.gate || sample.spriteReady !== previous.spriteReady || elapsedMs - previous.elapsedMs >= 5_000) {
+      observations.push(sample); onProgress(sample); previous = sample;
+    }
+    assert(!nativeError, `native clan animations reported an error or retry control: ${sample.message}`);
+    assert(state !== 'timeout', `native clan animations incomplete after ${budgetMs}ms: ${JSON.stringify(sample)}`);
+    if (ready) return sample;
+    await pause(Math.min(250, budgetMs - elapsedMs));
+  }
+}
+
 export const fixtureExports = `
 export {migrateLegacyCampaignSlot,saveCampaignCheckpoint,loadCampaignSlots} from './app/game/systems/campaignSlots';
 export {HOMEWORLD_BUILDINGS_V77,createHomeworldWorldActorV77} from './app/game/systems/homeworldWorldV77';
@@ -31,6 +74,7 @@ export {homeworldInteriorForBuildingV64,nearestHomeworldInteriorTargetV64} from 
 export {createHomeworldCheckpointV77,resolveHomeworldLocationV77} from './app/game/systems/homeworldLocationV77';
 export {homeworldBuildingDoorwayV64} from './app/game/systems/homeworldGeometryV64';
 export {homeworldInteriorRouteV112} from './app/game/systems/homeworldInteriorNavigationV112';
+export {NATIVE_IMAGE_CONCURRENCY_V94,NATIVE_IMAGE_TIMEOUT_MS_V94} from './app/game/systems/nativeImagePreloadV94';
 `;
 
 function memoryStorage() {
@@ -93,33 +137,32 @@ export async function runClanMedicalQa({ browser, origin, q, check, report, outp
     await hub.waitFor(); await clan.bringToFront();
     check('Clan: actual GameClient restores the declared interior entrance', await hub.isVisible(), fixture);
     const viewport = clan.locator('[data-homeworld-viewport]');
-    // Let the real loader finish, or use its visible retry control. A DOM
-    // actor behind the loading gate is not proof that movement is available.
+    // Let the entire native queue finish within its own bounded worker budget.
+    // A DOM actor behind the loading gate is not proof of available movement.
     report.clanAnimationStartup = [];
-    for (let attempt = 0; attempt < 3; attempt++) {
-      const observed = await clan.waitForFunction(() => {
+    await waitForClanMotionReadyV1({
+      concurrency: q.NATIVE_IMAGE_CONCURRENCY_V94, imageTimeoutMs: q.NATIVE_IMAGE_TIMEOUT_MS_V94,
+      observations: report.clanAnimationStartup,
+      onProgress: sample => console.log('Clan native animations: ' + JSON.stringify(sample)),
+      pause: ms => clan.waitForTimeout(ms),
+      read: () => clan.evaluate(() => {
         const gate = document.querySelector('[data-homeworld-motion-loading-v74]');
-        if (gate?.getAttribute('role') === 'alert') return 'retry';
+        const message = gate?.textContent ?? '';
+        const counts = /Animations\s*:\s*(\d+)\s*\/\s*(\d+)/.exec(message);
         const actor = document.querySelector('[data-homeworld-actor]');
         // The native actor is a 0×0 ground anchor. Its painted descendant,
         // rather than that intentional empty socket, must be visible/decoded.
-        const sprite = actor && [...actor.querySelectorAll('img')].some(image => {
+        const sprite = !!actor && [...actor.querySelectorAll('img')].some(image => {
           const box = image.getBoundingClientRect();
           return image.complete && image.naturalWidth > 0 && box.width > 0 && box.height > 0 &&
             getComputedStyle(image).visibility !== 'hidden';
         });
-        return !gate && sprite ? 'ready' : false;
-      });
-      const state = await observed.jsonValue(); await observed.dispose();
-      if (state === 'ready') {
-        report.clanAnimationStartup.push({ state: 'ready', retries: attempt });
-        break;
-      }
-      const message = await clan.locator('[data-homeworld-motion-loading-v74]').innerText();
-      report.clanAnimationStartup.push({ state: 'retry', attempt: attempt + 1, message });
-      assert(attempt < 2, `native clan animations unavailable after two retries: ${message}`);
-      await clan.getByRole('button', { name: 'Réessayer les animations', exact: true }).click();
-    }
+        return { gate: !!gate, spriteReady: sprite, message,
+          error: gate?.getAttribute('role') === 'alert',
+          retry: !!gate && [...gate.querySelectorAll('button')].some(button => button.textContent?.trim() === 'Réessayer les animations'),
+          loaded: counts ? Number(counts[1]) : null, total: counts ? Number(counts[2]) : null };
+      }),
+    });
     check('Clan: original animation loading completes before avatar movement',
       report.clanAnimationStartup.at(-1)?.state === 'ready', report.clanAnimationStartup);
     const position = () => clan.evaluate(() => {

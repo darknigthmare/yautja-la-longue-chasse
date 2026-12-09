@@ -12,7 +12,8 @@ const fixture=`import {StrictMode,useState,useRef} from 'react';import {createRo
 import TrophyWorkshop from './app/game/TrophyWorkshop';
 import {useTrophyRecoveryV94} from './app/game/useTrophyRecoveryV94';
 import {createTrophyWorkshopCommitV94} from './app/game/systems/trophyWorkshopCommitV94';
-import {defaultSave,writeSaveWithStatus,SAVE_STORAGE_KEY} from './app/game/save';
+import {defaultSave,writeSaveWithStatus,reconcileSaveWrite,SAVE_STORAGE_KEY} from './app/game/save';
+import {retainUnchangedSaveReferencesV276} from './app/game/systems/mimicrySaveReferencesV276';
 const seed=defaultSave('2026-10-16T00:00:00.000Z');seed.trophies=[{id:'claim-v94',definitionId:'trophy-vey',targetName:'Prise',targetKind:'human',partId:'insignia',condition:'pristine',quality:'elite',missionId:'jungle-vey',difficultyId:'elite',score:200,claimedAt:seed.createdAt}];
 const initial=writeSaveWithStatus(seed).save;
 const sounds=[],qa={mode:'none',writes:0,readDenied:false,SAVE_STORAGE_KEY};window.qa=qa;
@@ -21,12 +22,14 @@ Storage.prototype.getItem=function(k){if(k===SAVE_STORAGE_KEY&&qa.readDenied){qa
 Storage.prototype.setItem=function(k,v){if(k===SAVE_STORAGE_KEY){qa.writes++;if(qa.mode==='drop')return;}write.call(this,k,v);if(k===SAVE_STORAGE_KEY&&qa.mode==='readback'){qa.mode='none';qa.readDenied=true;}};
 function Fixture(){
  const [save,setSave]=useState(initial),saveRef=useRef(initial),sessionAliveRef=useRef(true);
+ const entry={ownerCreatedAt:initial.createdAt},mimicryWriteAttemptRefV276=useRef(null);
  const [trophyWorkshop,setTrophyWorkshop]=useState({trophyId:'claim-v94',trophyName:'Prise',action:'clean'});
  const [pendingTrophyCommit,setPendingTrophyCommit]=useState(null),pendingTrophyCommitRef=useRef(null);
  const [failure,setSaveFailure]=useState(null),[toast,setToast]=useState('');
  const archiveTransferBusy=false,archiveRecoveryIssue=null,campaignOperationRef=useRef(null),nurseryWriteAttemptRef=useRef(null),pendingSocialWriteRef=useRef(null),pendingTerminalRunRef=useRef(null),activeHuntSessionRef=useRef(null);
  const playSound=name=>sounds.push(name);
  const trophyRecovery=useTrophyRecoveryV94({owner:initial.createdAt,enabled:true,saveRef,pendingRef:pendingTrophyCommitRef,setPending:setPendingTrophyCommit,setFailure:setSaveFailure,closeWorkshop:()=>setTrophyWorkshop(null)});
+ const reconcileMimicryAttemptV276=${callback('reconcileMimicryAttemptV276')};
  const retryTrophyWorkshopSave=${callback('retryTrophyWorkshopSave')};
  const completeTrophyWorkshop=${callback('completeTrophyWorkshop')};
  Object.assign(qa,{save,pending:pendingTrophyCommit!==null,failure,toast,sounds,recoveryReady:trophyRecovery.isIdle(),recoveryRaw:trophyRecovery.raw});

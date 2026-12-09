@@ -47,7 +47,7 @@ const plain = value => r.json(JSON.stringify(value));
 const contact = plain({ tripId: "voyage-v159-4", contactId: "barge-supports", routeId: "route-oseris-cinder", atLeg: 2,
   shipClassId: "barge-ecorcheuse", seed: 5, direction: "attack", stance: "passant", shipName: "Barge de test" });
 
-function fixture({ model, fieldGear = false, deep = true, persistent = false, crew = false } = {}) {
+function fixture({ model, fieldGear = false, deep = true, persistent = false, crew = false, technicalWeaponIds } = {}) {
   // An earned campaign record enters the actual unlock reducer. Equipping the
   // selected authored model still has to pass its real ownership/capacity gate.
   let campaign = r.defaultSave(owner);
@@ -68,6 +68,10 @@ function fixture({ model, fieldGear = false, deep = true, persistent = false, cr
   if (departure) assert.equal(departure.ok, true, departure.message);
   const configuration = plain({ loadout: campaign.loadout, inventory: campaign.inventory,
     appearance: campaign.appearance, difficulty: "hunter", ...(departure?.configuration ?? {}) });
+  // Prepared mechanisms may use a technical loadout below, while their real
+  // campaign ownership remains closed. Construct both stock and its capacity
+  // through makeGameState instead of keeping limits from a different weapon.
+  if (technicalWeaponIds) configuration.loadout.weaponIds = plain(technicalWeaponIds);
   const state = r.makeGameState(authored.mission, configuration.loadout, configuration.inventory, configuration.difficulty,
     configuration.appearance, false, false, authored.encounterRun, undefined,
     crew ? plain({ version: 1, method: "ship", team: "triad", memberIds: ["karhek", "saketh"] }) : undefined,
@@ -299,12 +303,12 @@ test("future native support versions are distinguished from malformed or foreign
 // exercise its real physics, native pickup and checkpoint, without pretending
 // that the campaign can equip or launch it. No visual/ownership fallback.
 function technicalMineFixture() {
-  const f = fixture();
-  f.configuration.loadout.weaponIds = plain(["wristblades", "laser-mine"]);
+  const f = fixture({ technicalWeaponIds: ["wristblades", "laser-mine"] });
   f.state.player.activeWeaponSlot = 1;
-  f.state.player.weaponAmmo = plain([-1, 5]);
+  assert.deepEqual([...f.state.player.weaponAmmo], [-1, r.LASER_MINE_TUNING.stock]);
+  assert.deepEqual([...f.state.player.weaponAmmoLimitsV275], [-1, r.LASER_MINE_TUNING.stock]);
   f.state.player.weaponMechanics = r.requestWeaponMechanismFire(undefined,
-    r.resolveWeaponModelGameplay("laser-mine", "wolf-laser-mine-avpr"), 5).state;
+    r.resolveWeaponModelGameplay("laser-mine", "wolf-laser-mine-avpr"), f.state.player.weaponAmmo[1]).state;
   f.state.elapsed = 10; f.state.huntRites.elapsed = 10;
   return f;
 }

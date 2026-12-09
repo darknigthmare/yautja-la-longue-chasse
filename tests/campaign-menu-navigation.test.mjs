@@ -4,8 +4,10 @@ import vm from 'node:vm';
 import test from 'node:test';
 import ts from 'typescript';
 import { build } from 'esbuild';
-const { outputFiles } = await build({ entryPoints: ['app/game/systems/killerOfKillersDlc.ts'], bundle: true, write: false, format: 'esm', platform: 'node' });
+const { outputFiles } = await build({ stdin: { contents: 'export * from "./app/game/systems/killerOfKillersDlc"; export * from "./app/game/systems/birthOriginsV1";',
+  resolveDir: process.cwd(), loader: 'ts' }, bundle: true, write: false, format: 'esm', platform: 'node' });
 const killerOfKillers = await import('data:text/javascript;base64,' + Buffer.from(outputFiles[0].text).toString('base64'));
+const birthOrigins = killerOfKillers;
 
 const source=fs.readFileSync('app/game/CampaignMainMenu.tsx','utf8');
 const compiled=ts.transpileModule(source,{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022,jsx:ts.JsxEmit.ReactJSX}}).outputText;
@@ -16,6 +18,7 @@ function menu(initialEntry){
  const exports={},jsx=(type,props)=>({type,props});
  vm.runInNewContext(compiled,{exports,window:{location:{assign: href => calls.push(['navigate', href])}},require(name){
   if(name.endsWith('/killerOfKillersDlc'))return killerOfKillers;
+  if(name.endsWith('/birthOriginsV1'))return birthOrigins;
   if(name==='react')return{useState(initial){const index=stateIndex++;if(!(index in values))values[index]=initial;return[values[index],next=>{values[index]=typeof next==='function'?next(values[index]):next;}];},useRef(initial){return refs[refIndex++]??={current:initial};},useSyncExternalStore:(_subscribe,_snapshot,serverSnapshot)=>serverSnapshot(),useCallback:fn=>fn,useLayoutEffect(){}};
   if(name==='react/jsx-runtime')return{jsx,jsxs:jsx};
   if(name.includes('useMenuGamepad'))return{useMenuGamepad(_root,_enabled,_key,back){padBack=back;}};

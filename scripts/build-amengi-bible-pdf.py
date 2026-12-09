@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Readable PDF of the complete authored Amengi bible; no mission implementation claim."""
+"""Readable Amengi bible: implemented native adaptations and planned full scenarios."""
 from pathlib import Path
 import re
 import json
@@ -55,7 +55,7 @@ def furniture(c,doc):
     c.restoreState()
 
 story=[]
-story += [Spacer(1,38),Paragraph('AMENGI',ParagraphStyle('Title',fontName='Body-Bold',fontSize=36,leading=42,textColor=INK)),Spacer(1,11),Paragraph('Sous les idoles<br/>La Première Chasse',styles['h1']),Spacer(1,17),Paragraph('Deux campagnes. Vingt missions. Vingt identités.',styles['h2']),Spacer(1,13),Paragraph('Bible complète de production pour Yautja - La Longue Chasse. Histoire, déroulement, personnages, lieux, dialogues, choix, persistance, sprites, animation, effets et son.',styles['body']),Spacer(1,16),Paragraph('Le présent explore les survivants clandestins du littoral. La mémoire ancestrale accompagne Kaail et les Hish dans la fin de la domination Amengi.',styles['body']),Spacer(1,20),Paragraph('Les statues de Badlands, le costume originel Boss Films et les restes portés par Alpha NECA fournissent trois familles de références. Les campagnes, les Amengi vivants et leurs équipements sont des créations du projet. Les missions décrites sont spécifiées, pas encore jouables ; les images produites sont des poses fixes.',styles['small']),Spacer(1,42),Paragraph('Darknigthmare / 9 décembre 2026',styles['small']),PageBreak()]
+story += [Spacer(1,38),Paragraph('AMENGI',ParagraphStyle('Title',fontName='Body-Bold',fontSize=36,leading=42,textColor=INK)),Spacer(1,11),Paragraph('Sous les idoles<br/>La Première Chasse',styles['h1']),Spacer(1,17),Paragraph('Deux campagnes. Vingt parcours natifs. Vingt identités.',styles['h2']),Spacer(1,13),Paragraph('Bible complète de production pour Yautja - La Longue Chasse. Histoire, déroulement, personnages, lieux, dialogues, choix, persistance, sprites, animation, effets et son.',styles['body']),Spacer(1,16),Paragraph('Les vingt adaptations natives sont implémentées dans HuntCanvas, avec 128 objectifs requis et une reprise à l’insertion. Sept cas navigateur réussissent dans une fixture réduite : accès, sauvegarde, kit, mobile et parcours P01/A01. Deux parcours complets sur vingt sont vérifiés ; les dix-huit autres restent à piloter intégralement. La mise en scène intégrale et les bibliothèques complètes d’animation restent planifiées.',styles['body']),Spacer(1,14),Paragraph('Vingt PNG maîtres conservés. Complément V2 : huit poses clés d’attaque et trois objets, livrés et inspectés. Validation artistique finale humaine en attente.',styles['body']),Spacer(1,16),Paragraph('Les statues de Badlands, le costume originel Boss Films et les restes portés par Alpha NECA fournissent trois familles de références. Les campagnes, les Amengi vivants et leurs équipements sont des créations du projet. Aucune certification de fidélité 1:1 n’est déduite des images produites.',styles['small']),Spacer(1,30),Paragraph('Darknigthmare / 9 décembre 2026 / Intégration native V2',styles['small']),PageBreak()]
 lines=SOURCE.read_text(encoding='utf-8').splitlines()
 i=0
 while i<len(lines):
@@ -89,9 +89,11 @@ while i<len(lines):
         story.append(Paragraph(inline(title),styles['h'+str(level)]));i+=1;continue
     if re.match(r'^[-*] ',line):
         story.append(Paragraph('• '+inline(line[2:]),styles['body']));i+=1;continue
+    if re.match(r'^\d+\.\s+',line):
+        story.append(Paragraph(inline(line),styles['body']));i+=1;continue
     if line=='---':story.append(Spacer(1,10));i+=1;continue
     paragraph=[line];i+=1
-    while i<len(lines) and lines[i].strip() and not re.match(r'^(#{1,4}\s|\||```|[-*] )',lines[i]):paragraph.append(lines[i].strip());i+=1
+    while i<len(lines) and lines[i].strip() and not re.match(r'^(#{1,4}\s|\||```|[-*] |\d+\.\s)',lines[i]):paragraph.append(lines[i].strip());i+=1
     story.append(Paragraph(inline(' '.join(paragraph)),styles['body']))
 art_manifest=ROOT/'public/game/amengi-v1/runtime/manifest.json'
 if art_manifest.exists():
@@ -100,7 +102,7 @@ if art_manifest.exists():
     for offset in range(0,20,4):
         story.append(PageBreak())
         story.append(Paragraph('Atlas des vingt Amengi',styles['h1']))
-        story.append(Paragraph('Douze références statuaires, quatre références Boss Films, quatre références Alpha NECA. Corps vivants et costumes originaux ; poses fixes, validation artistique finale et animations à réaliser.',styles['small']))
+        story.append(Paragraph('Douze références statuaires, quatre références Boss Films, quatre références Alpha NECA. Vingt maîtres en poses fixes conservés ; huit poses clés d’attaque supplémentaires dans le complément V2. Validation artistique finale et bibliothèques complètes d’animation à poursuivre.',styles['small']))
         cells=[]
         for item in art[offset:offset+4]:
             picture=Image(str(ROOT/'public'/item['src'].lstrip('/')),width=220,height=245,kind='proportional',mask='auto')

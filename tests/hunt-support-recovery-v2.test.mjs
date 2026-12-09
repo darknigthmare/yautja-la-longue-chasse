@@ -8,6 +8,7 @@ import { homeworldSceneSsrV78 } from './helpers/homeworld-scene-ssr-v78.mjs';
 // Only browser storage and React publication are represented by fixtures.
 const qa = homeworldSceneSsrV78();
 const saves = qa.load('app/game/save.ts');
+const mimicryReferences = qa.load('app/game/systems/mimicrySaveReferencesV276.ts');
 const bridge = qa.load('app/game/huntSupportCampaignV2.ts');
 const fieldSupply = qa.load('app/game/systems/fieldSupplyV3.ts');
 const fieldCampaign = qa.load('app/game/fieldSupplyCampaignV3.ts');
@@ -161,7 +162,8 @@ function client(kind = FALCONER, withSupplies = false) {
     configuration: f.configuration, snapshot: { ...checkpoint(f), checksum: 'corrupted' }, retryCheckpoint: null }, { storage: disk });
   assert.equal(sidecar.persisted, true, sidecar.failure);
   const env = {
-    ...bridge, ...fieldCampaign, isExplorationMission: exploration.isExplorationMission, confirmedMainlineYearV1,
+    ...bridge, ...fieldCampaign, ...mimicryReferences, isExplorationMission: exploration.isExplorationMission, confirmedMainlineYearV1,
+    entry: { ownerCreatedAt: stored.save.createdAt }, mimicryWriteAttemptRefV276: { current: null },
     sessionAliveRef: { current: true }, saveRef: { current: stored.save }, activeHuntWriteFailureRef: { current: null },
     activeHuntSessionRef: { current: { ...sidecar.save, lastPersisted: sidecar.save, lastAttempted: sidecar.save } },
     pendingSocialWriteRef: { current: null }, pendingTrophyCommitRef: { current: null }, pendingTerminalRunRef: { current: null },
@@ -182,6 +184,8 @@ function client(kind = FALCONER, withSupplies = false) {
   };
   env.explorationWriteFailure = native('explorationWriteFailure', env);
   env.trackReserveCaptureWriteV1 = native('trackReserveCaptureWriteV1', env);
+  env.reconcileMimicryAttemptV276 = native('reconcileMimicryAttemptV276', env);
+  env.writeCampaignAfterMimicryV276 = native('writeCampaignAfterMimicryV276', env);
   env.persistSocialProgress = native('persistSocialProgress', env);
   env.retireArrivalRecovery = native('retireArrivalRecovery', env);
   env.offerUnreadableHuntRecoveryV2 = native('offerUnreadableHuntRecoveryV2', env);

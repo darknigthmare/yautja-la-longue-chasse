@@ -17,6 +17,7 @@ const MISSION_ID = "jungle-vey";
 const dependencies = await build({
   stdin: { contents: [
     'export { defaultSave, normalizeSave, reconcileSaveWrite, RANK_THRESHOLDS, SAVE_STORAGE_KEY, writeSaveWithStatus as durableSaveWrite, loadSaveWithStatus } from "./app/game/save.ts";',
+    'export { retainUnchangedSaveReferencesV276 } from "./app/game/systems/mimicrySaveReferencesV276.ts";',
     'export { MISSIONS, DIFFICULTIES } from "./app/game/data.ts";',
     'export { campaignHuntSupportStateV2, prepareCampaignHuntSupportV2, readCampaignHuntSupportFlightV2, settleCampaignHuntSupportV2, abandonCampaignHuntSupportV2, renounceUnreadableHuntSupportV2 } from "./app/game/huntSupportCampaignV2.ts";',
     'export { cloneHuntSupportSortieReportV2 } from "./app/game/systems/huntSupportFacilitiesV2.ts";',
@@ -111,6 +112,7 @@ function fixture() {
     pendingTrophyCommitRef: { current: null },
     // Adult campaign fixture has no uncertain nursery transaction.
     nurseryWriteAttemptRef: { current: null },
+    mimicryWriteAttemptRefV276: { current: null },
     pendingSocialWriteRef: { current: null },
     reserveCapturePendingUpdateRefV1: { current: null }, reserveCaptureWritePendingV1: false,
     setReserveCaptureWritePendingV1(value) { environment.reserveCaptureWritePendingV1 = value; },
@@ -200,6 +202,11 @@ function fixture() {
   environment.clearHuntSession = callback("clearHuntSession", environment);
   environment.reconcileHuntWrite = callback("reconcileHuntWrite", environment);
   environment.trackReserveCaptureWriteV1 = callback("trackReserveCaptureWriteV1", environment);
+  // Keep the production pending-profile boundary in every extracted campaign
+  // writer. The VM already owns the real save reconciliation implementation;
+  // durable fixtures below also bind the real read/write storage callbacks.
+  environment.reconcileMimicryAttemptV276 = callback("reconcileMimicryAttemptV276", environment);
+  environment.writeCampaignAfterMimicryV276 = callback("writeCampaignAfterMimicryV276", environment);
   environment.persistSocialProgress = callback("persistSocialProgress", environment);
   environment.companionBriefingActiveV29 = callback("companionBriefingActiveV29", environment);
   environment.flushHuntSupportServiceV2 = callback("flushHuntSupportServiceV2", environment);

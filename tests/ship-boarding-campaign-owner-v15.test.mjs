@@ -31,6 +31,7 @@ function nativeHelper(name) {
 const compiled = await build({ stdin: { contents: `
 import { writeSaveWithStatus as writeCampaign, reconcileSaveWrite as reconcileCampaign,
   loadSaveWithStatus, SAVE_STORAGE_KEY } from "./app/game/save";
+import { retainUnchangedSaveReferencesV276 } from "./app/game/systems/mimicrySaveReferencesV276";
 import { archiveTransferPending } from "./app/game/systems/archiveTransferGuard";
 import { firstInterstellarInFlightV173 } from "./app/game/systems/firstInterstellarV173";
 import { tribunalBlocksChroniclePromotionV147 } from "./app/game/systems/honorTribunalV147";
@@ -56,6 +57,7 @@ export function owner(save, storage, options = {}) {
   const sessionAliveRef = { current: options.alive !== false };
   const campaignOperationRef = { current: options.operation ?? null };
   const pendingSocialWriteRef = { current: null };
+  const mimicryWriteAttemptRefV276 = { current: null };
   const reserveCapturePendingUpdateRefV1 = { current: null };
   const pendingTrophyCommitRef = { current: options.trophyCommit ?? null };
   const pendingTerminalRunRef = { current: options.terminalRun ?? null };
@@ -84,6 +86,8 @@ export function owner(save, storage, options = {}) {
     spaceTravelBoardingV1 = typeof value === "function" ? value(spaceTravelBoardingV1) : value;
   };
   const trackReserveCaptureWriteV1 = ${callback("trackReserveCaptureWriteV1")};
+  const reconcileMimicryAttemptV276 = ${callback("reconcileMimicryAttemptV276")};
+  const writeCampaignAfterMimicryV276 = ${callback("writeCampaignAfterMimicryV276")};
   const persistSocialProgress = ${callback("persistSocialProgress")};
   const spaceRouteRefusalV159 = ${callback("spaceRouteRefusalV159")};
   const settleSpaceTravelContactV1 = ${callback("settleSpaceTravelContactV1")};

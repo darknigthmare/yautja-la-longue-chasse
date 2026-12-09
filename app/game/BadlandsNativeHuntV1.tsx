@@ -14,6 +14,7 @@ export interface BadlandsNativeHuntV1Props {
   save: SaveGame; suspended?: boolean; onSound?(sound: GameSfxId): void;
   onActivity?(active: boolean): void; onReport(result: MissionResult): boolean; onExit(): void;
   onEquip?(modelId: string): boolean; returnLabel?: string;
+  onAmengiCampaign?(): void;
 }
 /** Host for the normal hunt engine. Progress is written by the campaign owner
  * only after its real terminal report; this host has no campaign reward API. */
@@ -93,6 +94,12 @@ export default function BadlandsNativeHuntV1(props: BadlandsNativeHuntV1Props) {
         <p>Dans l’âge lointain, rejoins le véritable Conseil du Clan Ship et « Diplomatie de Genna » pour négocier avec leur clan indépendant.</p>
         <p>The PIT propose les duels de Dek, Kwei et Njohrr. La Caverne ambrée accueille l’entraînement de Dek et Kwei.</p>
       </details>
+      {props.onAmengiCampaign && <aside data-badlands-amengi-entry>
+        <h3>Sous les idoles</h3>
+        <p>Des traces récentes disparaissent sous les statues du rivage. Vek’shan attend un chasseur pour retrouver les camps dissimulés dans les strates.</p>
+        <button type="button" className={styles.secondary} disabled={props.suspended}
+          onClick={props.onAmengiCampaign}>Suivre la piste des Amengi</button>
+      </aside>}
       <div className={styles.actions}><button className={styles.secondary} onClick={props.onExit}>Revenir {returnLabel}</button><button className={styles.primary} data-badlands-native-start onClick={() => {
         setHunter({ loadout: props.save.loadout, inventory: props.save.inventory, appearance: props.save.appearance, settings: props.save.settings });
         setPhase('hunt');

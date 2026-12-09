@@ -26,7 +26,15 @@ on:
       - 'app/game/Mobility*.tsx'
       - 'app/game/systems/mobility/*.ts'
       - 'app/game/Badlands*.tsx'
+      - 'app/game/AmengiCampaignV1*'
+      - 'app/game/GameClient.tsx'
+      - 'app/game/save.ts'
+      - 'app/game/types.ts'
+      - 'app/game/huntAuthoredSceneV1.ts'
       - 'app/game/systems/badlands*.ts'
+      - 'app/game/systems/amengi*.ts'
+      - 'app/game/systems/huntAuthoredObjectivesV1.ts'
+      - 'app/game/systems/huntCustomLevelV1.ts'
       - 'app/game/systems/recentSpriteLibraryV85.ts'
       - 'app/game/HomeworldHub.tsx'
       - 'app/game/HuntCanvas.tsx'
@@ -43,9 +51,13 @@ on:
       - 'scripts/build-badlands-continuation-assets.mjs'
       - 'scripts/build-amengi-*'
       - 'scripts/qa-amengi-guide-v1.py'
+      - 'scripts/qa-amengi-native-v1.mjs'
       - 'scripts/templates/amengi-guide-v1.html'
       - 'scripts/qa-badlands*.mjs'
       - 'tests/badlands*.test.mjs'
+      - 'tests/amengi*.test.mjs'
+      - 'tests/hunt-custom-*.test.mjs'
+      - 'tests/browser/amengi-campaign-v1.fixture.tsx'
       - 'tests/pit-badlands*.test.mjs'
       - 'tests/hunter-dread-inertia-v1.test.mjs'
       - 'tests/dlc-build-inputs.test.mjs'
@@ -72,7 +84,7 @@ jobs:
   badlands:
     name: Badlands source bytes, real controls and native panorama
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 45
     env:
       CI: '1'
       ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
@@ -80,6 +92,7 @@ jobs:
       BADLANDS_QA_SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
       BADLANDS_QA_OUTPUT: outputs/qa-badlands-20261209/expedition
       PIT_BADLANDS_QA_OUTPUT: outputs/qa-badlands-20261209/native-pit
+      AMENGI_NATIVE_QA_OUTPUT: outputs/qa-badlands-20261209/amengi-native
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -129,7 +142,7 @@ jobs:
           const tree = execFileSync('git', ['rev-parse', 'HEAD^{tree}'], { encoding: 'utf8' }).trim();
           assert.equal(head, process.env.BADLANDS_QA_SOURCE_SHA);
           writeFileSync('outputs/qa-badlands-20261209/source.json', JSON.stringify({ head, tree,
-            scope: 'Current Badlands engine/HTML and native PIT preview. No full Next application, complete film playthrough or artistic 1:1 admission.' }, null, 2) + '\n');
+            scope: 'Current Badlands engine/HTML, native PIT preview and actual Amengi host/HuntCanvas controls with a synthetic owner. No full Next application, twenty-mission browser playthrough, complete film reconstruction or artistic 1:1 admission.' }, null, 2) + '\n');
           NODE
       - run: npm ci --ignore-scripts --no-audit --no-fund
       - name: Test actual arsenal, all historical objectives and native integration
@@ -144,6 +157,20 @@ jobs:
           tests/pit-badlands-destruction-v1.test.mjs
           tests/badlands-base-integration-v1.test.mjs
           tests/pit-arena-extensions.test.mjs tests/dlc-build-inputs.test.mjs
+      - name: Verify native Amengi objectives, isolated memory kit and durable campaign reports
+        run: >-
+          node --test --test-concurrency=1
+          tests/amengi-campaign-v1.test.mjs
+          tests/amengi-campaign-save-v1.test.mjs
+          tests/amengi-game-client-v1.test.mjs
+          tests/amengi-player-kit-v1.test.mjs
+          tests/amengi-player-medical-v1.test.mjs
+          tests/amengi-native-hunt-v1.test.mjs
+          tests/hunt-custom-level-v1.test.mjs
+          tests/hunt-custom-level-extensions-v1.test.mjs
+          tests/hunt-custom-enemy-barriers-v1.test.mjs
+          tests/game-client-active-hunt.test.mjs
+          tests/hunt-support-game-client-v2.test.mjs
       - name: Keep the twenty Amengi out of the Yautja body selector
         run: node --test --test-name-pattern='twenty Amengi' tests/recent-source-species-v85.test.mjs
       - name: Install the pinned native image and Python browser verifiers
@@ -156,6 +183,7 @@ jobs:
           node scripts/build-badlands-expansion-assets.mjs --check
           node scripts/build-badlands-continuation-assets.mjs --check
           node scripts/build-amengi-assets-v1.mjs --check
+          node art-source/amengi/20261209/production-v2/export-runtime.mjs --check
           python3 scripts/build-amengi-guide-v1.py --check
           "$RUNNER_TEMP/badlands-python/bin/python" dlc/predator-badlands/runtime/tests/check_codex_assets.py
           python3 dlc/predator-badlands/runtime/build.py --check
@@ -165,6 +193,10 @@ jobs:
           "$RUNNER_TEMP/badlands-python/bin/python" -m playwright install chromium
       - name: Verify the real native PIT bitmap, unavailable state and retry
         run: node scripts/qa-pit-badlands-amber-v1.mjs
+      - name: Exercise Amengi controls, physical objectives, returns and failed storage writes
+        env:
+          QA_AMENGI_GROUP: smoke
+        run: node scripts/qa-amengi-native-v1.mjs
       - name: Exercise the three campaigns and nine real disk-save identities
         run: |
           "$RUNNER_TEMP/badlands-python/bin/python" dlc/predator-badlands/runtime/tests/test_player.py 2>&1 | tee outputs/qa-badlands-20261209/player.log
@@ -182,5 +214,110 @@ jobs:
         with:
           name: badlands-prime-${{ github.event.pull_request.head.sha || github.sha }}
           path: outputs/qa-badlands-20261209/
+          if-no-files-found: error
+          retention-days: 30
+
+  amengi_routes:
+    name: Amengi native ${{ matrix.route }} — full physical route and durable report
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        route: [P01, A01]
+    env:
+      CI: '1'
+      ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+      NODE_OPTIONS: '--max-old-space-size=3072'
+      BADLANDS_QA_SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+      AMENGI_QA_ROUTE: ${{ matrix.route }}
+      AMENGI_NATIVE_QA_OUTPUT: outputs/qa-amengi-native-routes/${{ matrix.route }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+          fetch-depth: 2
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/*/
+            /app/
+            /scripts/
+            /tests/
+            /types/
+            /dlc/predator-badlands/runtime/
+            /dlc/predator-badlands/v0.1.0/src/badlands-data.js
+            /dlc/predator-badlands/v0.2.0/src/
+            /dlc/predator-badlands/v0.2.0/styles/
+            /dlc/predator-badlands/v0.2.0/tests/test_core.mjs
+            /public/game/dlc/predator-badlands/index.html
+            /public/game/badlands-codex-20261209/
+            /public/game/badlands-screen-20261209/
+            /public/game/badlands-expansion-20261209/
+            /public/game/badlands-continuation-20261209/
+            /public/game/amengi-v1/
+            /public/game/companions/actors-v1/manifest.json
+            /public/game/assets/v15/trophies/manifest.json
+            /public/game/assets/v18/enemy-trophy-gameplay/manifest.json
+            /art-source/predator-badlands/screen-20261209/
+            /art-source/predator-badlands/expansion-20261209/
+            /art-source/predator-badlands/continuation-20261209/
+            /art-source/amengi/20261209/
+            /docs/campagne/amengi/
+            /docs/recent-approved-hunters-v85-sources.json
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Bind this native route to the exact current head and tree
+        run: |
+          node --input-type=module <<'NODE'
+          import assert from 'node:assert/strict';
+          import { execFileSync } from 'node:child_process';
+          import { mkdirSync, writeFileSync } from 'node:fs';
+          import { resolve } from 'node:path';
+          const head = execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
+          const tree = execFileSync('git', ['rev-parse', 'HEAD^{tree}'], { encoding: 'utf8' }).trim();
+          const route = process.env.AMENGI_QA_ROUTE;
+          assert.equal(head, process.env.BADLANDS_QA_SOURCE_SHA);
+          assert.match(tree, /^[0-9a-f]{40}$/);
+          assert.ok(['P01', 'A01'].includes(route));
+          mkdirSync(process.env.AMENGI_NATIVE_QA_OUTPUT, { recursive: true });
+          writeFileSync(resolve(process.env.AMENGI_NATIVE_QA_OUTPUT, 'source.json'), JSON.stringify({ head, tree, route,
+            selector: `${route} real`,
+            scope: 'Synthetic owner fixture with real HuntCanvas controls, physical objectives and durable reports for this one route. No full Next application or twenty-mission browser qualification.' }, null, 2) + '\n');
+          NODE
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Install Chromium through the pinned JavaScript verifier
+        run: node node_modules/playwright-core/cli.js install --with-deps chromium
+      - name: Complete only the selected native Amengi route through real controls
+        env:
+          QA_AMENGI_GROUP: route
+          QA_AMENGI_ONLY: '${{ matrix.route }} real'
+        run: node scripts/qa-amengi-native-v1.mjs
+      - name: Verify the recorded head and tree and preserve every tracked byte
+        if: always()
+        run: |
+          node --input-type=module <<'NODE'
+          import assert from 'node:assert/strict';
+          import { execFileSync } from 'node:child_process';
+          import { readFileSync } from 'node:fs';
+          import { resolve } from 'node:path';
+          const source = JSON.parse(readFileSync(resolve(process.env.AMENGI_NATIVE_QA_OUTPUT, 'source.json'), 'utf8'));
+          const head = execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
+          const tree = execFileSync('git', ['rev-parse', 'HEAD^{tree}'], { encoding: 'utf8' }).trim();
+          assert.equal(head, process.env.BADLANDS_QA_SOURCE_SHA);
+          assert.deepEqual({ head, tree, route: process.env.AMENGI_QA_ROUTE },
+            { head: source.head, tree: source.tree, route: source.route });
+          assert.equal(source.selector, `${process.env.AMENGI_QA_ROUTE} real`);
+          NODE
+          git diff --exit-code
+      - name: Preserve this route source identity, observations and captures
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: amengi-native-route-${{ matrix.route }}-${{ github.event.pull_request.head.sha || github.sha }}
+          path: ${{ env.AMENGI_NATIVE_QA_OUTPUT }}/
           if-no-files-found: error
           retention-days: 30

@@ -32,6 +32,7 @@ export {restoreHoundMarkV147} from "./systems/huntingHoundsV147";
 export {cloneHuntInsertion,restoreHuntInsertion,samePlanetInsertion,insertionCheckpointConsistent,updateHuntInsertionCompanions,updateHuntPodRecovery};
 export {fieldSupplyCheckpointMatchesV3,huntSupportCheckpointMatchesV2};
 export {isValidSerializedWeaponBleed,updateWeaponBleeding};
+export {isValidSerializedWeaponAmmoV275,isValidSerializedWeaponBurnV275,isValidSerializedNetCaptureV275};
 export {isValidSerializedLaserMineNetwork,updateLaserMines,recoverPlayerLaserMine};
 export {cloneLaserMineNetwork} from "./systems/laserMineNetwork";
 export {defaultSave} from "./save";
@@ -43,6 +44,9 @@ export * from "./systems/fieldStashV112";
 export * from "./systems/corpseDiscoveryV112";
 export * from "./systems/huntRitesRuntimeV77";
 export * from "./systems/carcassSupportsV112";
+export * from "./systems/mimicryProgramV275";
+export * from "./systems/mimicryTrapsV275";
+export * from "./systems/motionDetectorV275";
 `,
   resolveDir:fileURLToPath(new URL("../app/game/",import.meta.url)),loader:"tsx",
 },bundle:true,write:false,format:"cjs",platform:"node",jsx:"automatic",
@@ -78,6 +82,9 @@ function fixture() {
   const state = Object.fromEntries(["ecologySpawnIndex", "honor", "kills", "scans", "supportKills", "damageTaken", "trophyExtraction", "nextProjectileId", "nextSignalId"].map(key => [key, 0]));
   Object.assign(state, { phase: "tracking", elapsed: 120, cameraX: 0, cameraY: 0, player, visitedScreenIds: [rooms[0].id, rooms[2].id], world: { width: 8400, missionId }, nextCheckpointIndex: 1, bossVulnerabilityMultiplier: 1, bossThermalVisibility: 1, boss: { x: 7400, y: 400, width: 120, height: 150, health: 300, maxHealth: 300, alive: true, active: false }, bossMechanics: { missionId }, aiBrains: {}, mud: {},
     arsenal: nativeHelpers.createArsenalRuntime({ loadout: campaign.loadout, inventory: campaign.inventory, difficultyId: "hunter" }),
+    mimicryProgramV275: nativeHelpers.cloneMimicryProgramV275(nativeHelpers.DEFAULT_MIMICRY_PROGRAM_V275),
+    mimicryAvailableClipIdsV275: nativeHelpers.availableMimicryClipsV275([]).map(clip => clip.id),
+    motionSensorsV275: [], motionRevealsV275: {}, mimicryAudioEventsV275: [], mimicryCaptionV275: null,
     trophyRitual: null, trophyClaim: null, trophyVictory: null, dropShip: null });
   for (const key of ["enemies", "projectiles", "scentNodes", "noiseEvents", "tracks", "scanNodes", "recoveryNodes", "purgeConsoleNodes", "regularTrophyDrops", "honorEvents", "traps"]) state[key] = [];
   for (const key of ["spawnedWaves", "completedObjectives", "brokenPillarIds"]) state[key] = new Set();
