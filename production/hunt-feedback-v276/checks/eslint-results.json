@@ -1,0 +1,36 @@
+{
+  "createdAt": "2026-12-09T08:51:43.383545+00:00",
+  "status": "PASS",
+  "exitCode": 0,
+  "files": [
+    "app/game/HuntCanvas.tsx",
+    "app/game/systems/ritesOfHuntV77.ts",
+    "scripts/qa-hunt-feedback-mounted-v276.mjs",
+    "tests/browser/hunt-feedback-mounted-v276.fixture.jsx",
+    "tests/hunt-ritual-legacy-detach-v276.test.mjs",
+    "tests/medicomp-footing-v276.test.mjs"
+  ],
+  "errors": 0,
+  "warnings": 0,
+  "sourceSha256": {
+    "app/game/HuntCanvas.tsx": "f7f41f838afb237b573f3b7015f05730870adefddabd99894b4f57f3ba0a8ec3",
+    "app/game/systems/ritesOfHuntV77.ts": "8516098cd1fc9087f3d04131acc1349d071fa90608243711ad7838f791fc923a",
+    "scripts/qa-hunt-feedback-mounted-v276.mjs": "84bbff7429dab25003d0c970e40a179c704309ca65e716a2f5e391acf0a42bff",
+    "tests/browser/hunt-feedback-mounted-v276.fixture.jsx": "7b62209307d2f5ea965fe8f15caef566eee0e6713a3dd6e7bda94f3337e0a13c",
+    "tests/hunt-ritual-legacy-detach-v276.test.mjs": "972fef452515cd507ac86e553847df037c3aa638fd0655b0173883b6548bae2b",
+    "tests/medicomp-footing-v276.test.mjs": "1844b6e520b80363b15f18842b24ad90ffa518f945228e3de53a29407d75787e"
+  },
+  "changedDuringCheck": [],
+  "command": [
+    "node",
+    "node_modules/eslint/bin/eslint.js",
+    "--format",
+    "json",
+    "app/game/HuntCanvas.tsx",
+    "app/game/systems/ritesOfHuntV77.ts",
+    "scripts/qa-hunt-feedback-mounted-v276.mjs",
+    "tests/browser/hunt-feedback-mounted-v276.fixture.jsx",
+    "tests/hunt-ritual-legacy-detach-v276.test.mjs",
+    "tests/medicomp-footing-v276.test.mjs"
+  ]
+}

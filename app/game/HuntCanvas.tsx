@@ -9440,6 +9440,9 @@ function playerHeal(state: GameState, busy: boolean): void {
     remainingSeconds: MEDICOMP_PHASE_SECONDS.preparation,
     interrupted: false,
   };
+  // Admission has cleared active movement. Plant the feet before this tick's
+  // displacement instead of carrying residual running inertia into the grip.
+  player.velocityX = 0;
   player.aiming = false;
   forceDecloak(state);
 }

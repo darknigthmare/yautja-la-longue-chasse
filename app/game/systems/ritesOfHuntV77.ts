@@ -272,11 +272,14 @@ export function normalizeRitesOfHuntV77(raw:unknown,runId:string,missionId:strin
     }
   }
   const restored=JSON.parse(JSON.stringify(s)) as RitesOfHuntV77;
-  // Only after every identity/receipt/shape check above: older valid saves
-  // retained their physical attachment after erase. Normalize that stale
-  // occupancy without deleting the actual hang history or mutating the input.
-  for(const corpse of restored.corpses)if(corpse.erased&&corpse.supportId){
-    corpse.hung=true;corpse.supportId=null;corpse.hangingAt=null;
+  // Only after every identity/receipt/shape check above: an admitted older
+  // attachment proves the historic hang even when its optional flag is absent.
+  // Preserve that fact before the real socket can disappear, without inferring
+  // fresh motion/blood timestamps or manufacturing a receipt from the flag.
+  for(const corpse of restored.corpses)if(corpse.supportId){
+    corpse.hung=true;
+    // Older valid saves could also retain their physical attachment after erase.
+    if(corpse.erased){corpse.supportId=null;corpse.hangingAt=null;}
   }
   return restored;
 }
