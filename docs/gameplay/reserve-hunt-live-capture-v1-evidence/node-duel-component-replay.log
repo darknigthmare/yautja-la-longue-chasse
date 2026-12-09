@@ -1,0 +1,148 @@
+TAP version 13
+# Subtest: Un civil sans arme peut repartir dès la rencontre ; sa capture n’est pas jouée comme un duel
+ok 1 - Un civil sans arme peut repartir dès la rencontre ; sa capture n’est pas jouée comme un duel
+  ---
+  duration_ms: 22.081616
+  type: 'test'
+  ...
+# Subtest: Dans l’arène, tuer un captif sans défense n’ajoute aucune victoire reconnue
+ok 2 - Dans l’arène, tuer un captif sans défense n’ajoute aucune victoire reconnue
+  ---
+  duration_ms: 2.422326
+  type: 'test'
+  ...
+# Subtest: Laisser repartir le civil retire ce captif de l’arène sans faute ni mérite fabriqués
+ok 3 - Laisser repartir le civil retire ce captif de l’arène sans faute ni mérite fabriqués
+  ---
+  duration_ms: 3.629818
+  type: 'test'
+  ...
+# Subtest: La scène rend le filet vivant, les choix applicables et le civil sans arme
+ok 4 - La scène rend le filet vivant, les choix applicables et le civil sans arme
+  ---
+  duration_ms: 727.302988
+  type: 'test'
+  ...
+# Subtest: Une ancienne confrontation active du civil reprend sans combat inventé ni effacement des blessures
+ok 5 - Une ancienne confrontation active du civil reprend sans combat inventé ni effacement des blessures
+  ---
+  duration_ms: 0.872072
+  type: 'test'
+  ...
+# Subtest: V20 : le contexte de fin de jeu transmet l’honneur réel et les accomplissements effectifs
+ok 6 - V20 : le contexte de fin de jeu transmet l’honneur réel et les accomplissements effectifs
+  ---
+  duration_ms: 1.531596
+  type: 'test'
+  ...
+# Subtest: V20 : toutes les étapes d’Adjudicator attendent 18 000 puis reprennent sans effacer les progrès
+ok 7 - V20 : toutes les étapes d’Adjudicator attendent 18 000 puis reprennent sans effacer les progrès
+  ---
+  duration_ms: 96.435037
+  type: 'test'
+  ...
+# Subtest: V20 : Philosopher exige 25 000 et une longue mémoire réellement remise
+ok 8 - V20 : Philosopher exige 25 000 et une longue mémoire réellement remise
+  ---
+  duration_ms: 26.37778
+  type: 'test'
+  ...
+# Subtest: V20 : un drapeau vrai sans le parcours correspondant ne fabrique pas la transmission
+ok 9 - V20 : un drapeau vrai sans le parcours correspondant ne fabrique pas la transmission
+  ---
+  duration_ms: 0.911087
+  type: 'test'
+  ...
+# Subtest: V20 : les titres déjà acquis restent dans les anciennes archives à zéro honneur, sans nouveau témoin
+ok 10 - V20 : les titres déjà acquis restent dans les anciennes archives à zéro honneur, sans nouveau témoin
+  ---
+  duration_ms: 3.350783
+  type: 'test'
+  ...
+# Subtest: V20 : le panneau explique les seuils et la transmission attendue avant tout nouveau geste
+ok 11 - V20 : le panneau explique les seuils et la transmission attendue avant tout nouveau geste
+  ---
+  duration_ms: 90.031593
+  type: 'test'
+  ...
+# Subtest: les anciennes prises ne deviennent pas des admissions et les deux destinations sont explicites
+ok 12 - les anciennes prises ne deviennent pas des admissions et les deux destinations sont explicites
+  ---
+  duration_ms: 10994.725393
+  type: 'test'
+  ...
+# Subtest: la nouvelle traque montre le Cryostalker natif, son filet et une sortie vivante à chaque étape
+ok 13 - la nouvelle traque montre le Cryostalker natif, son filet et une sortie vivante à chaque étape
+  ---
+  duration_ms: 607.888281
+  type: 'test'
+  ...
+# Subtest: le reçu joué donne une seule admission lisible, suspend les nouveaux départs puis disparaît après confirmation
+ok 14 - le reçu joué donne une seule admission lisible, suspend les nouveaux départs puis disparaît après confirmation
+  ---
+  duration_ms: 507.21977
+  type: 'test'
+  ...
+# Subtest: une stase pleine conserve la prise visible et une intégrité refusée ne propose aucune admission
+ok 15 - une stase pleine conserve la prise visible et une intégrité refusée ne propose aucune admission
+  ---
+  duration_ms: 607.049088
+  type: 'test'
+  ...
+# Subtest: le dossier désactive ses rubriques et son retour seulement pendant une écriture de capture en attente
+ok 16 - le dossier désactive ses rubriques et son retour seulement pendant une écriture de capture en attente
+  ---
+  duration_ms: 1638.509222
+  type: 'test'
+  ...
+# Subtest: a newly played unarmed arena killing supplies only its actual mask record
+ok 17 - a newly played unarmed arena killing supplies only its actual mask record
+  ---
+  duration_ms: 2.87964
+  type: 'test'
+  ...
+# Subtest: an unmasked scene, mercy and an unrelated counter cannot invent a case
+ok 18 - an unmasked scene, mercy and an unrelated counter cannot invent a case
+  ---
+  duration_ms: 80.268659
+  type: 'test'
+  ...
+# Subtest: the source requires the matching campaign, a present captive and the exact played successor
+ok 19 - the source requires the matching campaign, a present captive and the exact played successor
+  ---
+  duration_ms: 2.740851
+  type: 'test'
+  ...
+# Subtest: the durable write commits act and case together, with refusal, retry and stale-write protection
+ok 20 - the durable write commits act and case together, with refusal, retry and stale-write protection
+  ---
+  duration_ms: 41.666836
+  type: 'test'
+  ...
+# Subtest: two distinct acts retain two sources; the existing tribunal alone determines a sentence
+ok 21 - two distinct acts retain two sources; the existing tribunal alone determines a sentence
+  ---
+  duration_ms: 27.606529
+  type: 'test'
+  ...
+# Subtest: historical imports and explicit replacement do not create a retroactive accusation
+ok 22 - historical imports and explicit replacement do not create a retroactive accusation
+  ---
+  duration_ms: 7.405744
+  type: 'test'
+  ...
+# Subtest: ordinary writes preserve a recorded unmasked act and a known mask is rendered only when equipped
+ok 23 - ordinary writes preserve a recorded unmasked act and a known mask is rendered only when equipped
+  ---
+  duration_ms: 8.206568
+  type: 'test'
+  ...
+1..23
+# tests 23
+# suites 0
+# pass 23
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 42119.412509

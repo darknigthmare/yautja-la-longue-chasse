@@ -1,0 +1,26 @@
+{
+  "files": [
+    "scripts/qa-culture-endgame-v20-20261206.mjs",
+    "scripts/qa-culture-leader-v20-20261206.mjs",
+    "scripts/qa-hunt-lifecycle-browser-v112.mjs",
+    "tests/campaign-checkpoint-navigation-v1.test.mjs",
+    "tests/campaign-menu-ui.test.mjs",
+    "tests/clan-ship-return-escort-ui.test.mjs",
+    "tests/conservation-persistence-ui-v112.test.mjs",
+    "tests/field-tool-purchase-ui-v111.test.mjs",
+    "tests/game-client-exploration-persistence.test.mjs",
+    "tests/game-client-ship-flow.test.mjs",
+    "tests/helpers/companion-care-session-v28.mjs",
+    "tests/helpers/game-client-capture-write-v1.mjs",
+    "tests/homeworld-build5-origin-residence-integration.test.mjs",
+    "tests/homeworld-contracts-v68-integration.test.mjs",
+    "tests/homeworld-region-return-game-client-v1.test.mjs",
+    "tests/homeworld-region-return-v68.test.mjs",
+    "tests/hunt-support-game-client-v2.test.mjs",
+    "tests/hunt-support-recovery-v2.test.mjs",
+    "tests/open-travel-settlement-v229.test.mjs",
+    "tests/ship-boarding-campaign-owner-v15.test.mjs",
+    "tests/trophy-workshop-commit-v94.test.mjs"
+  ],
+  "exitCode": 0
+}

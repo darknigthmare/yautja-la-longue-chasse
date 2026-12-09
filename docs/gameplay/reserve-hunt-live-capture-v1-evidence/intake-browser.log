@@ -1,0 +1,27 @@
+PLAYED V161 acquisition, pending source capture and 16 occupied stasis positions
+PASS desktop-capture-and-recapture: the played checkpoint reopens unchanged
+PASS desktop: an unfinished source capture resumes with the same identity and transcript
+PASS desktop: real cue responses immobilize the living Cryostalker
+PASS desktop: the authored Cryostalker art and live net are visible together
+PASS desktop: securing the net produces one pending individual and no legacy hold entry
+PASS desktop: a quota refusal preserves both the pending source and durable primary
+PASS desktop: admission stays disabled while the exact command awaits retry
+PASS desktop: the retry reuses the full command and admits the same individual exactly once
+PASS desktop: reload preserves the consumed source and its single stasis occupant
+PASS desktop: stasis identifies the source animal with its own Cryostalker profile
+PASS desktop: the real deployment retains the captured identity under habitat-v4
+PASS desktop: real keyboard movement, stun attacks and securing inputs recapture the same animal
+PASS desktop: physical return puts the original individual back in stasis with one recapture
+PASS desktop: archival and reload preserve one occupant and no pending source receipt
+PASS mobile-full-stasis: the played checkpoint reopens unchanged
+PASS mobile: sixteen real stock acquisitions leave the source capture waiting
+PASS mobile: admission and a second intake capture are disabled with an explicit capacity reason
+PASS mobile: the pending capture card fits the viewport without horizontal scrolling
+PASS mobile: reloading a full stasis retains the same pending capture and occupied capacity
+PASS desktop-readback-reconciliation: the played checkpoint reopens unchanged
+PASS readback: the unconfirmed UI retains its pending source while the primary already contains one admitted individual
+PASS readback: exact retry confirms the existing primary without another write or duplicate
+PASS All three browser scenarios complete without page exceptions
+PASS All requested native images and assets load
+PASS The executed sources and requested native assets remain unchanged during the run
+RESULT /tmp/reserve-intake-post-lint-20261209/browser/report.json

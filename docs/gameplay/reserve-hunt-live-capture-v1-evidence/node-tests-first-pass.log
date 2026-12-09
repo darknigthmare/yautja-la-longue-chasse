@@ -1,0 +1,2551 @@
+TAP version 13
+# Subtest: global gauntlet equipment is isolated by hunter, rank and local storage permissions
+ok 1 - global gauntlet equipment is isolated by hunter, rank and local storage permissions
+  ---
+  duration_ms: 2.155004
+  type: 'test'
+  ...
+# Subtest: gauntlet UI integrates with the REAL ship armory, character and clan war
+ok 2 - gauntlet UI integrates with the REAL ship armory, character and clan war
+  ---
+  duration_ms: 521.531091
+  type: 'test'
+  ...
+# Subtest: Jungle Hunter blockout has corrected five horizontal glyph rows and safe unique SVG paint IDs
+ok 3 - Jungle Hunter blockout has corrected five horizontal glyph rows and safe unique SVG paint IDs
+  ---
+  duration_ms: 1.77083
+  type: 'test'
+  ...
+# Subtest: all modified TS and TSX files at least parse, including the full GameClient
+ok 4 - all modified TS and TSX files at least parse, including the full GameClient
+  ---
+  duration_ms: 1748.937734
+  type: 'test'
+  ...
+# Subtest: gauntlet sounds are original synth events with non-combat integration
+ok 5 - gauntlet sounds are original synth events with non-combat integration
+  ---
+  duration_ms: 2.136575
+  type: 'test'
+  ...
+# Subtest: new Cryostalker source follows every actual gesture and retains one identifiable living capture
+ok 6 - new Cryostalker source follows every actual gesture and retains one identifiable living capture
+  ---
+  duration_ms: 6.185335
+  type: 'test'
+  ...
+# Subtest: explicit origin captures require a known Nivalis-K source; other species and unknown rules cannot opt in
+ok 7 - explicit origin captures require a known Nivalis-K source; other species and unknown rules cannot opt in
+  ---
+  duration_ms: 1.060284
+  type: 'test'
+  ...
+# Subtest: old captures, old holds and releases stay distinct from the versioned living individual
+ok 8 - old captures, old holds and releases stay distinct from the versioned living individual
+  ---
+  duration_ms: 1.658221
+  type: 'test'
+  ...
+# Subtest: the mission entitlement is rechecked when boarding rather than borrowed from the start snapshot
+ok 9 - the mission entitlement is rechecked when boarding rather than borrowed from the start snapshot
+  ---
+  duration_ms: 0.905756
+  type: 'test'
+  ...
+# Subtest: failure and voluntary release close each attempt without spending a successful-capture entitlement
+ok 10 - failure and voluntary release close each attempt without spending a successful-capture entitlement
+  ---
+  duration_ms: 1.370716
+  type: 'test'
+  ...
+# Subtest: a bounded gesture journal refuses further input without pruning and still permits retreat
+ok 11 - a bounded gesture journal refuses further input without pruning and still permits retreat
+  ---
+  duration_ms: 10.475261
+  type: 'test'
+  ...
+# Subtest: admission consumes only the exact pending identity and links the same Reserve transaction
+ok 12 - admission consumes only the exact pending identity and links the same Reserve transaction
+  ---
+  duration_ms: 1.681158
+  type: 'test'
+  ...
+# Subtest: normalization replays the proof and rejects altered identity, view, completion and future formats
+ok 13 - normalization replays the proof and rejects altered identity, view, completion and future formats
+  ---
+  duration_ms: 1.241241
+  type: 'test'
+  ...
+# Subtest: source counters match the consumer bounds and never issue a take which cannot be closed
+ok 14 - source counters match the consumer bounds and never issue a take which cannot be closed
+  ---
+  duration_ms: 0.839152
+  type: 'test'
+  ...
+# Subtest: the source writer gate replays individual inputs and rejects skips, edited views and unrelated bundled changes
+ok 15 - the source writer gate replays individual inputs and rejects skips, edited views and unrelated bundled changes
+  ---
+  duration_ms: 1.47695
+  type: 'test'
+  ...
+# Subtest: the admission gate requires the exact matching Reserve command and preserves unrelated legacy writes
+ok 16 - the admission gate requires the exact matching Reserve command and preserves unrelated legacy writes
+  ---
+  duration_ms: 0.957587
+  type: 'test'
+  ...
+# Subtest: an arena escape removes exactly the engaged captive occurrence, without merit or unrelated losses
+ok 17 - an arena escape removes exactly the engaged captive occurrence, without merit or unrelated losses
+  ---
+  duration_ms: 4.174928
+  type: 'test'
+  ...
+# Subtest: the hunter's arena defeat does not invent an escape or consume the captive
+ok 18 - the hunter's arena defeat does not invent an escape or consume the captive
+  ---
+  duration_ms: 1.034896
+  type: 'test'
+  ...
+# Subtest: a lost defence removes one regular captive before touching the native reserve
+ok 19 - a lost defence removes one regular captive before touching the native reserve
+  ---
+  duration_ms: 0.931377
+  type: 'test'
+  ...
+# Subtest: a reserve containing only native captures loses exactly one occurrence on defeat
+ok 20 - a reserve containing only native captures loses exactly one occurrence on defeat
+  ---
+  duration_ms: 30.1674
+  type: 'test'
+  ...
+# Subtest: an old ongoing defence with an empty reserve neither invents an escape nor creates native captures
+ok 21 - an old ongoing defence with an empty reserve neither invents an escape nor creates native captures
+  ---
+  duration_ms: 5.353944
+  type: 'test'
+  ...
+# Subtest: a resumed arena escape survives real export/import and cannot consume another occurrence twice
+ok 22 - a resumed arena escape survives real export/import and cannot consume another occurrence twice
+  ---
+  duration_ms: 6.362554
+  type: 'test'
+  ...
+# Subtest: Un civil sans arme peut repartir dès la rencontre ; sa capture n’est pas jouée comme un duel
+ok 23 - Un civil sans arme peut repartir dès la rencontre ; sa capture n’est pas jouée comme un duel
+  ---
+  duration_ms: 3.045529
+  type: 'test'
+  ...
+# Subtest: Dans l’arène, tuer un captif sans défense n’ajoute aucune victoire reconnue
+ok 24 - Dans l’arène, tuer un captif sans défense n’ajoute aucune victoire reconnue
+  ---
+  duration_ms: 1.457056
+  type: 'test'
+  ...
+# Subtest: Laisser repartir le civil retire ce captif de l’arène sans faute ni mérite fabriqués
+ok 25 - Laisser repartir le civil retire ce captif de l’arène sans faute ni mérite fabriqués
+  ---
+  duration_ms: 0.318621
+  type: 'test'
+  ...
+# Subtest: La scène rend le filet vivant, les choix applicables et le civil sans arme
+ok 26 - La scène rend le filet vivant, les choix applicables et le civil sans arme
+  ---
+  duration_ms: 143.58824
+  type: 'test'
+  ...
+# Subtest: Une ancienne confrontation active du civil reprend sans combat inventé ni effacement des blessures
+ok 27 - Une ancienne confrontation active du civil reprend sans combat inventé ni effacement des blessures
+  ---
+  duration_ms: 1.363525
+  type: 'test'
+  ...
+# Subtest: V20 : le contexte de fin de jeu transmet l’honneur réel et les accomplissements effectifs
+ok 28 - V20 : le contexte de fin de jeu transmet l’honneur réel et les accomplissements effectifs
+  ---
+  duration_ms: 4.127783
+  type: 'test'
+  ...
+# Subtest: V20 : toutes les étapes d’Adjudicator attendent 18 000 puis reprennent sans effacer les progrès
+ok 29 - V20 : toutes les étapes d’Adjudicator attendent 18 000 puis reprennent sans effacer les progrès
+  ---
+  duration_ms: 122.161537
+  type: 'test'
+  ...
+# Subtest: V20 : Philosopher exige 25 000 et une longue mémoire réellement remise
+ok 30 - V20 : Philosopher exige 25 000 et une longue mémoire réellement remise
+  ---
+  duration_ms: 34.768607
+  type: 'test'
+  ...
+# Subtest: V20 : un drapeau vrai sans le parcours correspondant ne fabrique pas la transmission
+ok 31 - V20 : un drapeau vrai sans le parcours correspondant ne fabrique pas la transmission
+  ---
+  duration_ms: 1.681645
+  type: 'test'
+  ...
+# Subtest: V20 : les titres déjà acquis restent dans les anciennes archives à zéro honneur, sans nouveau témoin
+ok 32 - V20 : les titres déjà acquis restent dans les anciennes archives à zéro honneur, sans nouveau témoin
+  ---
+  duration_ms: 6.774303
+  type: 'test'
+  ...
+# Subtest: V20 : le panneau explique les seuils et la transmission attendue avant tout nouveau geste
+ok 33 - V20 : le panneau explique les seuils et la transmission attendue avant tout nouveau geste
+  ---
+  duration_ms: 111.91299
+  type: 'test'
+  ...
+# Subtest: V221 : une chasse réussie ouvre une capture jouée, sans créer un animal à bord
+ok 34 - V221 : une chasse réussie ouvre une capture jouée, sans créer un animal à bord
+  ---
+  duration_ms: 34.132196
+  type: 'test'
+  ...
+# Subtest: V221 : échec ou libération ne fabrique ni captif, ni trophée, ni réussite de capture
+ok 35 - V221 : échec ou libération ne fabrique ni captif, ni trophée, ni réussite de capture
+  ---
+  duration_ms: 0.693755
+  type: 'test'
+  ...
+# Subtest: V221 : archives historiques conservées et piste nouvelle liée à sa vraie espèce
+ok 36 - V221 : archives historiques conservées et piste nouvelle liée à sa vraie espèce
+  ---
+  duration_ms: 0.54581
+  type: 'test'
+  ...
+# Subtest: V221 : un retour ne peut consommer la piste d’une autre campagne ou une réussite absente
+ok 37 - V221 : un retour ne peut consommer la piste d’une autre campagne ou une réussite absente
+  ---
+  duration_ms: 0.394016
+  type: 'test'
+  ...
+# Subtest: V218 : la réserve ne reçoit que des proies de mondes réellement chassés
+ok 38 - V218 : la réserve ne reçoit que des proies de mondes réellement chassés
+  ---
+  duration_ms: 2.889092
+  type: 'test'
+  ...
+# Subtest: V213 : capture vivante, relâche, intrusions repoussées, Warlord et arène
+ok 39 - V213 : capture vivante, relâche, intrusions repoussées, Warlord et arène
+  ---
+  duration_ms: 4.361836
+  type: 'test'
+  ...
+# Subtest: V213 : cinq ruches, Reine Mère en trois phases (Adjudicator), puis Philosopher
+ok 40 - V213 : cinq ruches, Reine Mère en trois phases (Adjudicator), puis Philosopher
+  ---
+  duration_ms: 30.794042
+  type: 'test'
+  ...
+# Subtest: first expedition restores exactly, respects seed and rejects future/contradictory checkpoints
+ok 41 - first expedition restores exactly, respects seed and rejects future/contradictory checkpoints
+  ---
+  duration_ms: 4.171082
+  type: 'test'
+  ...
+# Subtest: held inputs must be released before starting; pause is inert and never advances AI
+ok 42 - held inputs must be released before starting; pause is inert and never advances AI
+  ---
+  duration_ms: 4.891764
+  type: 'test'
+  ...
+# Subtest: JSON arrays and lookalike scalars never become status, projectile-owner or channel enums
+ok 43 - JSON arrays and lookalike scalars never become status, projectile-owner or channel enums
+  ---
+  duration_ms: 1.588205
+  type: 'test'
+  ...
+# Subtest: all three sectors connect by movement and branches support the hunter without teleportation
+ok 44 - all three sectors connect by movement and branches support the hunter without teleportation
+  ---
+  duration_ms: 91.303034
+  type: 'test'
+  ...
+# Subtest: cover interrupts sight/fire and AI has no knowledge of a hidden offscreen hunter
+ok 45 - cover interrupts sight/fire and AI has no knowledge of a hidden offscreen hunter
+  ---
+  duration_ms: 0.769291
+  type: 'test'
+  ...
+# Subtest: scan records only a physically visible role; weapons expose the hunter and have a cost/cadence
+ok 46 - scan records only a physically visible role; weapons expose the hunter and have a cost/cadence
+  ---
+  duration_ms: 7.877824
+  type: 'test'
+  ...
+# Subtest: a downed armed human requires a vulnerable channel; a shot interrupts it
+ok 47 - a downed armed human requires a vulnerable channel; a shot interrupts it
+  ---
+  duration_ms: 16.328568
+  type: 'test'
+  ...
+# Subtest: humans carry real components along the ground, finish without a technician and escape by actual boarding
+ok 48 - humans carry real components along the ground, finish without a technician and escape by actual boarding
+  ---
+  duration_ms: 555.765568
+  type: 'test'
+  ...
+# Subtest: sabotage delays but does not erase components or permanently disable an escape route
+ok 49 - sabotage delays but does not erase components or permanently disable an escape route
+  ---
+  duration_ms: 275.433545
+  type: 'test'
+  ...
+# Subtest: return and defeat freeze a durable outcome with no campaign grants; illegal regression is refused
+ok 50 - return and defeat freeze a durable outcome with no campaign grants; illegal regression is refused
+  ---
+  duration_ms: 7.040406
+  type: 'test'
+  ...
+# Subtest: native render assets exist and the screen refuses running through image/write failures
+ok 51 - native render assets exist and the screen refuses running through image/write failures
+  ---
+  duration_ms: 13.056871
+  type: 'test'
+  ...
+# Subtest: the live mission chooses each real V139 source over the V3 fallback
+ok 52 - the live mission chooses each real V139 source over the V3 fallback
+  ---
+  duration_ms: 5.145039
+  type: 'test'
+  ...
+# Subtest: missing or rejected V139 art uses old V3 only then, without throwing or awarding a game stat
+ok 53 - missing or rejected V139 art uses old V3 only then, without throwing or awarding a game stat
+  ---
+  duration_ms: 0.51087
+  type: 'test'
+  ...
+# Subtest: unknown identity cannot inject an arbitrary asset path into active hunt
+ok 54 - unknown identity cannot inject an arbitrary asset path into active hunt
+  ---
+  duration_ms: 0.181686
+  type: 'test'
+  ...
+# Subtest: the real HuntCanvas preloads per-hunter assets once and preserves battle rigs
+ok 55 - the real HuntCanvas preloads per-hunter assets once and preserves battle rigs
+  ---
+  duration_ms: 463.137877
+  type: 'test'
+  ...
+# Subtest: ancien format : une prise V66 reste un trophée et ne devient pas un captif
+ok 56 - ancien format : une prise V66 reste un trophée et ne devient pas un captif
+  ---
+  duration_ms: 37.667873
+  type: 'test'
+  ...
+# Subtest: achat : échec Storage sans débit durable, réessai exact et rejeu sans doublon
+ok 57 - achat : échec Storage sans débit durable, réessai exact et rejeu sans doublon
+  ---
+  duration_ms: 33.25052
+  type: 'test'
+  ...
+# Subtest: writer : suppression, régression, remboursement associé et mauvaise campagne sont refusés
+ok 58 - writer : suppression, régression, remboursement associé et mauvaise campagne sont refusés
+  ---
+  duration_ms: 23.86957
+  type: 'test'
+  ...
+# Subtest: capture, reprise, bilan atomique en échec puis réessai et archivage passent par le writer réel
+ok 59 - capture, reprise, bilan atomique en échec puis réessai et archivage passent par le writer réel
+  ---
+  duration_ms: 139.562984
+  type: 'test'
+  ...
+# Subtest: quatre départs hybrides : coût unique, sauvegarde relue et ancien départ inchangé
+ok 60 - quatre départs hybrides : coût unique, sauvegarde relue et ancien départ inchangé
+  ---
+  duration_ms: 127.867434
+  type: 'test'
+  ...
+# Subtest: passages physiques des trois vues : identité, reprise, refus puis réessai atomique
+ok 61 - passages physiques des trois vues : identité, reprise, refus puis réessai atomique
+  ---
+  duration_ms: 198.077334
+  type: 'test'
+  ...
+# Subtest: recapture réelle, retour à travers les secteurs et bilan unique conservent le même captif
+ok 62 - recapture réelle, retour à travers les secteurs et bilan unique conservent le même captif
+  ---
+  duration_ms: 107.088982
+  type: 'test'
+  ...
+# Subtest: quatre mondes : le nouveau contrat fige canopée, manifeste et coût en une transaction
+ok 63 - quatre mondes : le nouveau contrat fige canopée, manifeste et coût en une transaction
+  ---
+  duration_ms: 142.75129
+  type: 'test'
+  ...
+# Subtest: quatre anciens contrats : aucun plongeon ni ajout silencieux de nouvelles règles
+ok 64 - quatre anciens contrats : aucun plongeon ni ajout silencieux de nouvelles règles
+  ---
+  duration_ms: 77.03493
+  type: 'test'
+  ...
+# Subtest: les lancements et les entrées forgés sont refusés avant toute écriture
+ok 65 - les lancements et les entrées forgés sont refusés avant toute écriture
+  ---
+  duration_ms: 17.665402
+  type: 'test'
+  ...
+# Subtest: l’import refuse les versions, acteurs et actions de canopée inconnus sans exception
+ok 66 - l’import refuse les versions, acteurs et actions de canopée inconnus sans exception
+  ---
+  duration_ms: 18.26282
+  type: 'test'
+  ...
+# Subtest: parcours réel : plongeon, refus atomique en vol, reprise et retour du même captif
+ok 67 - parcours réel : plongeon, refus atomique en vol, reprise et retour du même captif
+  ---
+  duration_ms: 963.288776
+  type: 'test'
+  ...
+# Subtest: habitat-v2 est explicite et les sorties anciennes refusent les nouvelles commandes
+ok 68 - habitat-v2 est explicite et les sorties anciennes refusent les nouvelles commandes
+  ---
+  duration_ms: 12.795949
+  type: 'test'
+  ...
+# Subtest: le readout refuse sol, énergie, filet, récupération, cible cachée, profondeur et mains nues létales
+ok 69 - le readout refuse sol, énergie, filet, récupération, cible cachée, profondeur et mains nues létales
+  ---
+  duration_ms: 74.339133
+  type: 'test'
+  ...
+# Subtest: le corridor d’un corps est plus large que le rayon de visée depuis une branche
+ok 70 - le corridor d’un corps est plus large que le rayon de visée depuis une branche
+  ---
+  duration_ms: 16.645619
+  type: 'test'
+  ...
+# Subtest: préparation, vol, coût unique, impact et récupération suivent les mêmes échéances
+ok 71 - préparation, vol, coût unique, impact et récupération suivent les mêmes échéances
+  ---
+  duration_ms: 32.524137
+  type: 'test'
+  ...
+# Subtest: une proie consciente évite réellement le point annoncé, sans poursuite téléguidée
+ok 72 - une proie consciente évite réellement le point annoncé, sans poursuite téléguidée
+  ---
+  duration_ms: 35.458067
+  type: 'test'
+  ...
+# Subtest: une cible capturée ou sortie de scène ne reçoit pas de dommage à distance
+ok 73 - une cible capturée ou sortie de scène ne reçoit pas de dommage à distance
+  ---
+  duration_ms: 39.627188
+  type: 'test'
+  ...
+# Subtest: les dégâts létaux et l’honneur restent distincts de la neutralisation et de la capture
+ok 74 - les dégâts létaux et l’honneur restent distincts de la neutralisation et de la capture
+  ---
+  duration_ms: 41.467049
+  type: 'test'
+  ...
+# Subtest: le readout et le corps du chasseur se tournent vers une cible située derrière lui
+ok 75 - le readout et le corps du chasseur se tournent vers une cible située derrière lui
+  ---
+  duration_ms: 14.24171
+  type: 'test'
+  ...
+# Subtest: reprise en préparation, en vol et en récupération rejoue exactement le même avenir
+ok 76 - reprise en préparation, en vol et en récupération rejoue exactement le même avenir
+  ---
+  duration_ms: 113.89194
+  type: 'test'
+  ...
+# Subtest: la récupération bloque le montage, les actions normales et la capture jusqu’au vrai retour d’appui
+ok 77 - la récupération bloque le montage, les actions normales et la capture jusqu’au vrai retour d’appui
+  ---
+  duration_ms: 38.763235
+  type: 'test'
+  ...
+# Subtest: la capture habitat-v2 ne traverse pas un coin solide tandis que le contrat historique reste exact
+ok 78 - la capture habitat-v2 ne traverse pas un coin solide tandis que le contrat historique reste exact
+  ---
+  duration_ms: 42.91236
+  type: 'test'
+  ...
+# Subtest: les retours visuels expirent aussi pendant une extraction prolongée
+ok 79 - les retours visuels expirent aussi pendant une extraction prolongée
+  ---
+  duration_ms: 45.998282
+  type: 'test'
+  ...
+# Subtest: les rivaux empruntent les deux liaisons puis redescendent sans ping-pong ni cible omnisciente
+ok 80 - les rivaux empruntent les deux liaisons puis redescendent sans ping-pong ni cible omnisciente
+  ---
+  duration_ms: 49.117272
+  type: 'test'
+  ...
+# Subtest: un traqueur qui reprend le contact conserve sa fenêtre de reposition puis choisit la descente utile
+ok 81 - un traqueur qui reprend le contact conserve sa fenêtre de reposition puis choisit la descente utile
+  ---
+  duration_ms: 37.501741
+  type: 'test'
+  ...
+# Subtest: données forgées et références étrangères sont refusées sans perdre les checkpoints valides
+ok 82 - données forgées et références étrangères sont refusées sans perdre les checkpoints valides
+  ---
+  duration_ms: 19.497448
+  type: 'test'
+  ...
+# Subtest: une incapacité en vol conserve sa pose datée et le prochain step est strictement immuable
+ok 83 - une incapacité en vol conserve sa pose datée et le prochain step est strictement immuable
+  ---
+  duration_ms: 21.879454
+  type: 'test'
+  ...
+# Subtest: l’import lie le retour d’impact à l’action résolue et les anciens appuis au secteur du rival
+ok 84 - l’import lie le retour d’impact à l’action résolue et les anciens appuis au secteur du rival
+  ---
+  duration_ms: 42.096617
+  type: 'test'
+  ...
+# Subtest: un appui manette aperçu entre deux ticks reste consommé une seule fois
+ok 85 - un appui manette aperçu entre deux ticks reste consommé une seule fois
+  ---
+  duration_ms: 2.142256
+  type: 'test'
+  ...
+# Subtest: deux fronts courts restent séparés et un maintien conserve la capture
+ok 86 - deux fronts courts restent séparés et un maintien conserve la capture
+  ---
+  duration_ms: 0.835006
+  type: 'test'
+  ...
+# Subtest: un ordre bref est mémorisé sans répétition pendant le maintien
+ok 87 - un ordre bref est mémorisé sans répétition pendant le maintien
+  ---
+  duration_ms: 0.359434
+  type: 'test'
+  ...
+# Subtest: direction et attaque brèves conservent leur accord de chute
+ok 88 - direction et attaque brèves conservent leur accord de chute
+  ---
+  duration_ms: 2.344806
+  type: 'test'
+  ...
+# Subtest: suspension et reprise exigent un neutre avant toute action maintenue
+ok 89 - suspension et reprise exigent un neutre avant toute action maintenue
+  ---
+  duration_ms: 1.103347
+  type: 'test'
+  ...
+# Subtest: une nouvelle manette déjà enfoncée ne devient pas une commande du joueur
+ok 90 - une nouvelle manette déjà enfoncée ne devient pas une commande du joueur
+  ---
+  duration_ms: 0.271806
+  type: 'test'
+  ...
+# Subtest: une première connexion en cours d’appui attend son relâchement
+ok 91 - une première connexion en cours d’appui attend son relâchement
+  ---
+  duration_ms: 0.33123
+  type: 'test'
+  ...
+# Subtest: Start reste un front distinct dans la pause et ne se répète pas
+ok 92 - Start reste un front distinct dans la pause et ne se répète pas
+  ---
+  duration_ms: 0.280207
+  type: 'test'
+  ...
+# Subtest: les boutons remappés commandent et nomment les mêmes gestes
+ok 93 - les boutons remappés commandent et nomment les mêmes gestes
+  ---
+  duration_ms: 1.031792
+  type: 'test'
+  ...
+# Subtest: les invites clavier personnalisées et tactiles gardent leur propre modalité
+ok 94 - les invites clavier personnalisées et tactiles gardent leur propre modalité
+  ---
+  duration_ms: 0.577742
+  type: 'test'
+  ...
+# Subtest: les axes invalides et contrôleurs non standard ne créent pas de mouvement
+ok 95 - les axes invalides et contrôleurs non standard ne créent pas de mouvement
+  ---
+  duration_ms: 0.307844
+  type: 'test'
+  ...
+# Subtest: vharuun : les cinq nouveaux secteurs se jouent depuis la dépose et se sauvegardent
+ok 96 - vharuun : les cinq nouveaux secteurs se jouent depuis la dépose et se sauvegardent
+  ---
+  duration_ms: 305.134803
+  type: 'test'
+  ...
+# Subtest: avar-kesh : les cinq nouveaux secteurs se jouent depuis la dépose et se sauvegardent
+ok 97 - avar-kesh : les cinq nouveaux secteurs se jouent depuis la dépose et se sauvegardent
+  ---
+  duration_ms: 202.343853
+  type: 'test'
+  ...
+# Subtest: khar-duun : les cinq nouveaux secteurs se jouent depuis la dépose et se sauvegardent
+ok 98 - khar-duun : les cinq nouveaux secteurs se jouent depuis la dépose et se sauvegardent
+  ---
+  duration_ms: 98.960924
+  type: 'test'
+  ...
+# Subtest: iskhel : les cinq nouveaux secteurs se jouent depuis la dépose et se sauvegardent
+ok 99 - iskhel : les cinq nouveaux secteurs se jouent depuis la dépose et se sauvegardent
+  ---
+  duration_ms: 115.830042
+  type: 'test'
+  ...
+# Subtest: ilya-rhen : marche lente, hauteur et arrêt restent perceptibles dans un nouveau couvert iso
+ok 100 - ilya-rhen : marche lente, hauteur et arrêt restent perceptibles dans un nouveau couvert iso
+  ---
+  duration_ms: 17.275432
+  type: 'test'
+  ...
+# Subtest: marek-toll : marche lente, hauteur et arrêt restent perceptibles dans un nouveau couvert iso
+ok 101 - marek-toll : marche lente, hauteur et arrêt restent perceptibles dans un nouveau couvert iso
+  ---
+  duration_ms: 16.500201
+  type: 'test'
+  ...
+# Subtest: sere-voss : marche lente, hauteur et arrêt restent perceptibles dans un nouveau couvert iso
+ok 102 - sere-voss : marche lente, hauteur et arrêt restent perceptibles dans un nouveau couvert iso
+  ---
+  duration_ms: 14.589604
+  type: 'test'
+  ...
+# Subtest: vharuun-landing : plongée, réception au vrai z et reprise conservent un impact unique
+ok 103 - vharuun-landing : plongée, réception au vrai z et reprise conservent un impact unique
+  ---
+  duration_ms: 47.586672
+  type: 'test'
+  ...
+# Subtest: vharuun-roots : plongée, réception au vrai z et reprise conservent un impact unique
+ok 104 - vharuun-roots : plongée, réception au vrai z et reprise conservent un impact unique
+  ---
+  duration_ms: 38.745353
+  type: 'test'
+  ...
+# Subtest: la plongée refuse un trou, un bord sans réception complète et une plateforme à traverser
+ok 105 - la plongée refuse un trou, un bord sans réception complète et une plateforme à traverser
+  ---
+  duration_ms: 16.519397
+  type: 'test'
+  ...
+# Subtest: un rival monte depuis un vrai palier, jamais depuis un saut, et redescend sur ce palier
+ok 106 - un rival monte depuis un vrai palier, jamais depuis un saut, et redescend sur ce palier
+  ---
+  duration_ms: 22.178718
+  type: 'test'
+  ...
+# Subtest: un rival iso suit une liaison réellement jouée puis retrouve le sol, sans lire une cible cachée
+ok 107 - un rival iso suit une liaison réellement jouée puis retrouve le sol, sans lire une cible cachée
+  ---
+  duration_ms: 54.023374
+  type: 'test'
+  ...
+# Subtest: un air natif forgé au-dessus d’une racine est refusé pour le joueur et la proie sans exception d’import
+ok 108 - un air natif forgé au-dessus d’une racine est refusé pour le joueur et la proie sans exception d’import
+  ---
+  duration_ms: 12.355436
+  type: 'test'
+  ...
+# Subtest: un vrai bond du joueur au-dessus de la racine reste importable et reprend sa trajectoire exacte
+ok 109 - un vrai bond du joueur au-dessus de la racine reste importable et reprend sa trajectoire exacte
+  ---
+  duration_ms: 24.793019
+  type: 'test'
+  ...
+# Subtest: imports refusés pour géométrie étrangère, appui inventé et branche iso décalée
+ok 110 - imports refusés pour géométrie étrangère, appui inventé et branche iso décalée
+  ---
+  duration_ms: 43.092476
+  type: 'test'
+  ...
+# Subtest: quatre mondes : habitat engagé avec le manifeste et le coût, sans double lancement
+ok 111 - quatre mondes : habitat engagé avec le manifeste et le coût, sans double lancement
+  ---
+  duration_ms: 131.409524
+  type: 'test'
+  ...
+# Subtest: les trois anciens contrats restent sans habitat et les combinaisons forgées sont refusées
+ok 112 - les trois anciens contrats restent sans habitat et les combinaisons forgées sont refusées
+  ---
+  duration_ms: 65.593553
+  type: 'test'
+  ...
+# Subtest: montée physique, saut de ramure, refus d’écriture et reprise exacts par le writer réel
+ok 113 - montée physique, saut de ramure, refus d’écriture et reprise exacts par le writer réel
+  ---
+  duration_ms: 324.091416
+  type: 'test'
+  ...
+# Subtest: import : version et clés d’habitat inconnues restent refusées sans exception
+ok 114 - import : version et clés d’habitat inconnues restent refusées sans exception
+  ---
+  duration_ms: 18.791997
+  type: 'test'
+  ...
+# Subtest: poursuivre une proie dans l’habitat, la capturer et la rapporter conserve son identité
+ok 115 - poursuivre une proie dans l’habitat, la capturer et la rapporter conserve son identité
+  ---
+  duration_ms: 675.416864
+  type: 'test'
+  ...
+# Subtest: quatre mondes : v4 engage habitat3, canopée1, secours1 et dossier médical dans une seule transaction
+ok 116 - quatre mondes : v4 engage habitat3, canopée1, secours1 et dossier médical dans une seule transaction
+  ---
+  duration_ms: 128.387074
+  type: 'test'
+  ...
+# Subtest: les anciens départs gardent leur habitat sans ajout implicite et refusent une conversion forgée
+ok 117 - les anciens départs gardent leur habitat sans ajout implicite et refusent une conversion forgée
+  ---
+  duration_ms: 134.170637
+  type: 'test'
+  ...
+# Subtest: v4 refuse les combinaisons incomplètes ; secours et médical restent des choix explicites
+ok 118 - v4 refuse les combinaisons incomplètes ; secours et médical restent des choix explicites
+  ---
+  duration_ms: 13.988392
+  type: 'test'
+  ...
+# Subtest: montée isométrique, refus quota, reprise, arbre latéral et franchissement se jouent sans pose injectée
+ok 119 - montée isométrique, refus quota, reprise, arbre latéral et franchissement se jouent sans pose injectée
+  ---
+  duration_ms: 409.213024
+  type: 'test'
+  ...
+# Subtest: import v4 : version inconnue et appui inventé restent refusés sans altérer la campagne
+ok 120 - import v4 : version inconnue et appui inventé restent refusés sans altérer la campagne
+  ---
+  duration_ms: 18.234961
+  type: 'test'
+  ...
+# Subtest: motion rules are chosen once at launch; the default and existing habitats keep version 1
+ok 121 - motion rules are chosen once at launch; the default and existing habitats keep version 1
+  ---
+  duration_ms: 36.388358
+  type: 'test'
+  ...
+# Subtest: slow native walking is visible through foliage for ilya-rhen, only with the new rules
+ok 122 - slow native walking is visible through foliage for ilya-rhen, only with the new rules
+  ---
+  duration_ms: 189.483822
+  type: 'test'
+  ...
+# Subtest: slow native walking is visible through foliage for marek-toll, only with the new rules
+ok 123 - slow native walking is visible through foliage for marek-toll, only with the new rules
+  ---
+  duration_ms: 84.399403
+  type: 'test'
+  ...
+# Subtest: slow native walking is visible through foliage for sere-voss, only with the new rules
+ok 124 - slow native walking is visible through foliage for sere-voss, only with the new rules
+  ---
+  duration_ms: 122.502274
+  type: 'test'
+  ...
+# Subtest: numerical jitter does not open cover; recorded motion expires after six still ticks
+ok 125 - numerical jitter does not open cover; recorded motion expires after six still ticks
+  ---
+  duration_ms: 34.988611
+  type: 'test'
+  ...
+# Subtest: walking cannot hide a prey already visible from an elevated observer with the new rules
+ok 126 - walking cannot hide a prey already visible from an elevated observer with the new rules
+  ---
+  duration_ms: 186.802134
+  type: 'test'
+  ...
+# Subtest: a saved moving or stopped prey resumes with the same future and perception window
+ok 127 - a saved moving or stopped prey resumes with the same future and perception window
+  ---
+  duration_ms: 60.989442
+  type: 'test'
+  ...
+# Subtest: les vingt nouveaux secteurs rendent leurs habitats uniquement avec le contrat 3
+ok 128 - les vingt nouveaux secteurs rendent leurs habitats uniquement avec le contrat 3
+  ---
+  duration_ms: 60.640576
+  type: 'test'
+  ...
+# Subtest: le préchargement suit le catalogue enregistré, y compris les paliers de glace nouvellement couverts
+ok 129 - le préchargement suit le catalogue enregistré, y compris les paliers de glace nouvellement couverts
+  ---
+  duration_ms: 1.074459
+  type: 'test'
+  ...
+# Subtest: les branches iso projettent leur support physique sans incliner le sprite natif
+ok 130 - les branches iso projettent leur support physique sans incliner le sprite natif
+  ---
+  duration_ms: 20.549032
+  type: 'test'
+  ...
+# Subtest: marcher sur une branche iso garde les pieds sur le support et les indications dans le repère des commandes
+ok 131 - marcher sur une branche iso garde les pieds sur le support et les indications dans le repère des commandes
+  ---
+  duration_ms: 586.451234
+  type: 'test'
+  ...
+# Subtest: les directions de liaison suivent les axes écran, sans changer avec la hauteur de destination
+ok 132 - les directions de liaison suivent les axes écran, sans changer avec la hauteur de destination
+  ---
+  duration_ms: 0.584749
+  type: 'test'
+  ...
+# Subtest: les couverts latéraux gardent une seule ligne et le niveau réel de leurs plateformes
+ok 133 - les couverts latéraux gardent une seule ligne et le niveau réel de leurs plateformes
+  ---
+  duration_ms: 75.319216
+  type: 'test'
+  ...
+# Subtest: un accès depuis une plateforme place son repère au niveau du chasseur
+ok 134 - un accès depuis une plateforme place son repère au niveau du chasseur
+  ---
+  duration_ms: 2.036501
+  type: 'test'
+  ...
+# Subtest: une descente bloquée au bout de branche explique le retour au tronc avant de proposer l’action
+ok 135 - une descente bloquée au bout de branche explique le retour au tronc avant de proposer l’action
+  ---
+  duration_ms: 27.247468
+  type: 'test'
+  ...
+# Subtest: le cadrage initial de canopée inclut le rig et les deux extrémités de la montée
+ok 136 - le cadrage initial de canopée inclut le rig et les deux extrémités de la montée
+  ---
+  duration_ms: 11.453345
+  type: 'test'
+  ...
+# Subtest: la réception latérale est ancrée au palier engagé sans inventer une profondeur
+ok 137 - la réception latérale est ancrée au palier engagé sans inventer une profondeur
+  ---
+  duration_ms: 1.176807
+  type: 'test'
+  ...
+# Subtest: l’empreinte iso suit la projection du sol et le rendu historique garde sa forme
+ok 138 - l’empreinte iso suit la projection du sol et le rendu historique garde sa forme
+  ---
+  duration_ms: 1.233583
+  type: 'test'
+  ...
+# Subtest: une entrée est proposée seulement au retour sur son appui réel
+ok 139 - une entrée est proposée seulement au retour sur son appui réel
+  ---
+  duration_ms: 19.23701
+  type: 'test'
+  ...
+# Subtest: dans la zone commune d’un portail et d’un tronc, le bouton et le hint suivent la priorité physique V3
+ok 140 - dans la zone commune d’un portail et d’un tronc, le bouton et le hint suivent la priorité physique V3
+  ---
+  duration_ms: 12.940171
+  type: 'test'
+  ...
+# Subtest: les nouvelles sorties minérales décrivent leurs vrais couverts dans l’aide
+ok 141 - les nouvelles sorties minérales décrivent leurs vrais couverts dans l’aide
+  ---
+  duration_ms: 20.629425
+  type: 'test'
+  ...
+# Subtest: habitat est une extension immuable choisie au lancement tactique seulement
+ok 142 - habitat est une extension immuable choisie au lancement tactique seulement
+  ---
+  duration_ms: 19.532115
+  type: 'test'
+  ...
+# Subtest: les 24 arbres se montent et se descendent physiquement sans changer le plan au sol
+ok 143 - les 24 arbres se montent et se descendent physiquement sans changer le plan au sol
+  ---
+  duration_ms: 305.650969
+  type: 'test'
+  ...
+# Subtest: les 16 liaisons se parcourent dans les deux sens et un saut tenu ne chaîne pas les branches
+ok 144 - les 16 liaisons se parcourent dans les deux sens et un saut tenu ne chaîne pas les branches
+  ---
+  duration_ms: 483.691102
+  type: 'test'
+  ...
+# Subtest: un arbre exige son vrai plan et un cavalier reste au sol
+ok 145 - un arbre exige son vrai plan et un cavalier reste au sol
+  ---
+  duration_ms: 43.411934
+  type: 'test'
+  ...
+# Subtest: capture prioritaire et commandes bloquées pendant un appui en cours
+ok 146 - capture prioritaire et commandes bloquées pendant un appui en cours
+  ---
+  duration_ms: 15.488724
+  type: 'test'
+  ...
+# Subtest: un rechargement au milieu d’une ascension ou d’un bond conserve exactement le futur
+ok 147 - un rechargement au milieu d’une ascension ou d’un bond conserve exactement le futur
+  ---
+  duration_ms: 46.691287
+  type: 'test'
+  ...
+# Subtest: la végétation masque les deux camps, avec proximité, point de vue élevé et plans distincts
+ok 148 - la végétation masque les deux camps, avec proximité, point de vue élevé et plans distincts
+  ---
+  duration_ms: 21.8171
+  type: 'test'
+  ...
+# Subtest: le scanner révèle une silhouette sans intentions ni jauges et ne traverse pas un couvert solide
+ok 149 - le scanner révèle une silhouette sans intentions ni jauges et ne traverse pas un couvert solide
+  ---
+  duration_ms: 18.274094
+  type: 'test'
+  ...
+# Subtest: mouvement, bruit, tir et impact ouvrent la cache avant son retour au calme
+ok 150 - mouvement, bruit, tir et impact ouvrent la cache avant son retour au calme
+  ---
+  duration_ms: 25.629329
+  type: 'test'
+  ...
+# Subtest: le tir du chasseur atteint le sol depuis une branche mais les lames gardent leur portée verticale
+ok 151 - le tir du chasseur atteint le sol depuis une branche mais les lames gardent leur portée verticale
+  ---
+  duration_ms: 22.603644
+  type: 'test'
+  ...
+# Subtest: tir humain et filet menacent la canopée tandis qu’une frappe de sol reste au sol
+ok 152 - tir humain et filet menacent la canopée tandis qu’une frappe de sol reste au sol
+  ---
+  duration_ms: 102.208004
+  type: 'test'
+  ...
+# Subtest: une proie se replie physiquement dans un couvert puis cesse de s’y arrêter avant la fuite
+ok 153 - une proie se replie physiquement dans un couvert puis cesse de s’y arrêter avant la fuite
+  ---
+  duration_ms: 71.964035
+  type: 'test'
+  ...
+# Subtest: un rival Yautja utilise le tronc après perte de contact et revient au sol même neutralisé
+ok 154 - un rival Yautja utilise le tronc après perte de contact et revient au sol même neutralisé
+  ---
+  duration_ms: 48.320254
+  type: 'test'
+  ...
+# Subtest: l’odorat proche reste utile contre une silhouette cachée dans les herbes
+ok 155 - l’odorat proche reste utile contre une silhouette cachée dans les herbes
+  ---
+  duration_ms: 29.748873
+  type: 'test'
+  ...
+# Subtest: un troisième coup au bord d’une branche conserve l’appui du rival et son recul de combat
+ok 156 - un troisième coup au bord d’une branche conserve l’appui du rival et son recul de combat
+  ---
+  duration_ms: 44.843228
+  type: 'test'
+  ...
+# Subtest: le validateur refuse faux appuis, liaisons forgées, coordonnées et échéances impossibles
+ok 157 - le validateur refuse faux appuis, liaisons forgées, coordonnées et échéances impossibles
+  ---
+  duration_ms: 47.156015
+  type: 'test'
+  ...
+# Subtest: une incapacité en cours d’ascension fige un checkpoint valide sans rejouer la traversée
+ok 158 - une incapacité en cours d’ascension fige un checkpoint valide sans rejouer la traversée
+  ---
+  duration_ms: 14.013834
+  type: 'test'
+  ...
+# Subtest: vharuun-floodplain : accès, ramures, couvert et retour compatibles avec le vrai sol
+ok 159 - vharuun-floodplain : accès, ramures, couvert et retour compatibles avec le vrai sol
+  ---
+  duration_ms: 19.361391
+  type: 'test'
+  ...
+# Subtest: vharuun-ring : accès, ramures, couvert et retour compatibles avec le vrai sol
+ok 160 - vharuun-ring : accès, ramures, couvert et retour compatibles avec le vrai sol
+  ---
+  duration_ms: 8.060145
+  type: 'test'
+  ...
+# Subtest: avar-underwood : accès, ramures, couvert et retour compatibles avec le vrai sol
+ok 161 - avar-underwood : accès, ramures, couvert et retour compatibles avec le vrai sol
+  ---
+  duration_ms: 7.910848
+  type: 'test'
+  ...
+# Subtest: avar-court : accès, ramures, couvert et retour compatibles avec le vrai sol
+ok 162 - avar-court : accès, ramures, couvert et retour compatibles avec le vrai sol
+  ---
+  duration_ms: 4.494089
+  type: 'test'
+  ...
+# Subtest: khar-wash : accès, ramures, couvert et retour compatibles avec le vrai sol
+ok 163 - khar-wash : accès, ramures, couvert et retour compatibles avec le vrai sol
+  ---
+  duration_ms: 3.548273
+  type: 'test'
+  ...
+# Subtest: khar-quarry : accès, ramures, couvert et retour compatibles avec le vrai sol
+ok 164 - khar-quarry : accès, ramures, couvert et retour compatibles avec le vrai sol
+  ---
+  duration_ms: 2.660712
+  type: 'test'
+  ...
+# Subtest: iskhel-wreck : accès, ramures, couvert et retour compatibles avec le vrai sol
+ok 165 - iskhel-wreck : accès, ramures, couvert et retour compatibles avec le vrai sol
+  ---
+  duration_ms: 1.549344
+  type: 'test'
+  ...
+# Subtest: iskhel-drill : accès, ramures, couvert et retour compatibles avec le vrai sol
+ok 166 - iskhel-drill : accès, ramures, couvert et retour compatibles avec le vrai sol
+  ---
+  duration_ms: 3.101295
+  type: 'test'
+  ...
+# Subtest: habitats réservés aux huit arènes et ressources natives présentes
+ok 167 - habitats réservés aux huit arènes et ressources natives présentes
+  ---
+  duration_ms: 0.785008
+  type: 'test'
+  ...
+# Subtest: 28 secteurs versionnés, 20 ajouts explicites et catalogue historique strictement conservé
+ok 168 - 28 secteurs versionnés, 20 ajouts explicites et catalogue historique strictement conservé
+  ---
+  duration_ms: 3.944075
+  type: 'test'
+  ...
+# Subtest: vharuun-landing : appuis, arcs, couverts et ressources correspondent au terrain
+ok 169 - vharuun-landing : appuis, arcs, couverts et ressources correspondent au terrain
+  ---
+  duration_ms: 4.870909
+  type: 'test'
+  ...
+# Subtest: vharuun-roots : appuis, arcs, couverts et ressources correspondent au terrain
+ok 170 - vharuun-roots : appuis, arcs, couverts et ressources correspondent au terrain
+  ---
+  duration_ms: 2.93299
+  type: 'test'
+  ...
+# Subtest: vharuun-confluence : appuis, arcs, couverts et ressources correspondent au terrain
+ok 171 - vharuun-confluence : appuis, arcs, couverts et ressources correspondent au terrain
+  ---
+  duration_ms: 1.782081
+  type: 'test'
+  ...
+# Subtest: vharuun-canopy : appuis, arcs, couverts et ressources correspondent au terrain
+ok 172 - vharuun-canopy : appuis, arcs, couverts et ressources correspondent au terrain
+  ---
+  duration_ms: 1.153474
+  type: 'test'
+  ...
+# Subtest: vharuun-deep : appuis, arcs, couverts et ressources correspondent au terrain
+ok 173 - vharuun-deep : appuis, arcs, couverts et ressources correspondent au terrain
+  ---
+  duration_ms: 1.382531
+  type: 'test'
+  ...
+# Subtest: avar-landing : appuis, arcs, couverts et ressources correspondent au terrain
+ok 174 - avar-landing : appuis, arcs, couverts et ressources correspondent au terrain
+  ---
+  duration_ms: 1.000123
+  type: 'test'
+  ...
+# Subtest: avar-split-bough : appuis, arcs, couverts et ressources correspondent au terrain
+ok 175 - avar-split-bough : appuis, arcs, couverts et ressources correspondent au terrain
+  ---
+  duration_ms: 10.984705
+  type: 'test'
+  ...
+# Subtest: avar-crowns : appuis, arcs, couverts et ressources correspondent au terrain
+ok 176 - avar-crowns : appuis, arcs, couverts et ressources correspondent au terrain
+  ---
+  duration_ms: 2.983274
+  type: 'test'
+  ...
+# Subtest: avar-vines : appuis, arcs, couverts et ressources correspondent au terrain
+ok 177 - avar-vines : appuis, arcs, couverts et ressources correspondent au terrain
+  ---
+  duration_ms: 1.442455
+  type: 'test'
+  ...
+# Subtest: avar-nest : appuis, arcs, couverts et ressources correspondent au terrain
+ok 178 - avar-nest : appuis, arcs, couverts et ressources correspondent au terrain
+  ---
+  duration_ms: 1.135706
+  type: 'test'
+  ...
+# Subtest: khar-landing : appuis, arcs, couverts et ressources correspondent au terrain
+ok 179 - khar-landing : appuis, arcs, couverts et ressources correspondent au terrain
+  ---
+  duration_ms: 0.519446
+  type: 'test'
+  ...
+# Subtest: khar-scarp : appuis, arcs, couverts et ressources correspondent au terrain
+ok 180 - khar-scarp : appuis, arcs, couverts et ressources correspondent au terrain
+  ---
+  duration_ms: 0.234045
+  type: 'test'
+  ...
+# Subtest: khar-monolith : appuis, arcs, couverts et ressources correspondent au terrain
+ok 181 - khar-monolith : appuis, arcs, couverts et ressources correspondent au terrain
+  ---
+  duration_ms: 0.317197
+  type: 'test'
+  ...
+# Subtest: khar-mine : appuis, arcs, couverts et ressources correspondent au terrain
+ok 182 - khar-mine : appuis, arcs, couverts et ressources correspondent au terrain
+  ---
+  duration_ms: 0.571286
+  type: 'test'
+  ...
+# Subtest: khar-cirque : appuis, arcs, couverts et ressources correspondent au terrain
+ok 183 - khar-cirque : appuis, arcs, couverts et ressources correspondent au terrain
+  ---
+  duration_ms: 0.811464
+  type: 'test'
+  ...
+# Subtest: iskhel-landing : appuis, arcs, couverts et ressources correspondent au terrain
+ok 184 - iskhel-landing : appuis, arcs, couverts et ressources correspondent au terrain
+  ---
+  duration_ms: 0.388731
+  type: 'test'
+  ...
+# Subtest: iskhel-crevasse : appuis, arcs, couverts et ressources correspondent au terrain
+ok 185 - iskhel-crevasse : appuis, arcs, couverts et ressources correspondent au terrain
+  ---
+  duration_ms: 0.32651
+  type: 'test'
+  ...
+# Subtest: iskhel-lake : appuis, arcs, couverts et ressources correspondent au terrain
+ok 186 - iskhel-lake : appuis, arcs, couverts et ressources correspondent au terrain
+  ---
+  duration_ms: 0.313504
+  type: 'test'
+  ...
+# Subtest: iskhel-conduit : appuis, arcs, couverts et ressources correspondent au terrain
+ok 187 - iskhel-conduit : appuis, arcs, couverts et ressources correspondent au terrain
+  ---
+  duration_ms: 0.102334
+  type: 'test'
+  ...
+# Subtest: iskhel-pass : appuis, arcs, couverts et ressources correspondent au terrain
+ok 188 - iskhel-pass : appuis, arcs, couverts et ressources correspondent au terrain
+  ---
+  duration_ms: 0.208526
+  type: 'test'
+  ...
+# Subtest: un trou peut être libre de collision sans constituer un appui ou un objectif d’esquive
+ok 189 - un trou peut être libre de collision sans constituer un appui ou un objectif d’esquive
+  ---
+  duration_ms: 0.401327
+  type: 'test'
+  ...
+# Subtest: capture mission jouée, reprise et admission conservent une identité et les anciennes prises
+ok 190 - capture mission jouée, reprise et admission conservent une identité et les anciennes prises
+  ---
+  duration_ms: 11553.607087
+  type: 'test'
+  ...
+# Subtest: la clôture source et l’admission se réessaient exactement après refus de quota
+ok 191 - la clôture source et l’admission se réessaient exactement après refus de quota
+  ---
+  duration_ms: 496.435187
+  type: 'test'
+  ...
+# Subtest: un primaire écrit malgré son readback perdu est confirmé sans deuxième admission
+ok 192 - un primaire écrit malgré son readback perdu est confirmé sans deuxième admission
+  ---
+  duration_ms: 537.72598
+  type: 'test'
+  ...
+# Subtest: l’écriture interdit chaque moitié isolée de l’admission et la modification de sa récompense
+ok 193 - l’écriture interdit chaque moitié isolée de l’admission et la modification de sa récompense
+  ---
+  duration_ms: 833.354634
+  type: 'test'
+  ...
+# Subtest: la stase pleine conserve la prise et accepte son même reçu après un vrai retour libérant une place
+ok 194 - la stase pleine conserve la prise et accepte son même reçu après un vrai retour libérant une place
+  ---
+  duration_ms: 676.971615
+  type: 'test'
+  ...
+# Subtest: la capture perdue ou relâchée ferme la séquence sans individu disponible
+ok 195 - la capture perdue ou relâchée ferme la séquence sans individu disponible
+  ---
+  duration_ms: 484.987387
+  type: 'test'
+  ...
+# Subtest: preuves malformées, futures ou étrangères bloquent import et secours automatique par un ancien backup
+ok 196 - preuves malformées, futures ou étrangères bloquent import et secours automatique par un ancien backup
+  ---
+  duration_ms: 556.582273
+  type: 'test'
+  ...
+# Subtest: un autre onglet ne réadmet pas un reçu consommé et ne remplace pas le primaire
+ok 197 - un autre onglet ne réadmet pas un reçu consommé et ne remplace pas le primaire
+  ---
+  duration_ms: 792.120802
+  type: 'test'
+  ...
+# Subtest: admission, déploiement habitat-v4 et recapture réelle rendent exactement le même individu
+ok 198 - admission, déploiement habitat-v4 et recapture réelle rendent exactement le même individu
+  ---
+  duration_ms: 723.966483
+  type: 'test'
+  ...
+# Subtest: trente-trois sorties jouées élaguent les traces mais conservent définitivement la consommation source
+ok 199 - trente-trois sorties jouées élaguent les traces mais conservent définitivement la consommation source
+  ---
+  duration_ms: 6316.732576
+  type: 'test'
+  ...
+# Subtest: les anciennes prises ne deviennent pas des admissions et les deux destinations sont explicites
+ok 200 - les anciennes prises ne deviennent pas des admissions et les deux destinations sont explicites
+  ---
+  duration_ms: 13571.198155
+  type: 'test'
+  ...
+# Subtest: la nouvelle traque montre le Cryostalker natif, son filet et une sortie vivante à chaque étape
+ok 201 - la nouvelle traque montre le Cryostalker natif, son filet et une sortie vivante à chaque étape
+  ---
+  duration_ms: 514.846162
+  type: 'test'
+  ...
+# Subtest: le reçu joué donne une seule admission lisible, suspend les nouveaux départs puis disparaît après confirmation
+ok 202 - le reçu joué donne une seule admission lisible, suspend les nouveaux départs puis disparaît après confirmation
+  ---
+  duration_ms: 798.830511
+  type: 'test'
+  ...
+# Subtest: une stase pleine conserve la prise visible et une intégrité refusée ne propose aucune admission
+ok 203 - une stase pleine conserve la prise visible et une intégrité refusée ne propose aucune admission
+  ---
+  duration_ms: 579.993316
+  type: 'test'
+  ...
+# Subtest: le dossier désactive ses rubriques et son retour seulement pendant une écriture de capture en attente
+ok 204 - le dossier désactive ses rubriques et son retour seulement pendant une écriture de capture en attente
+  ---
+  duration_ms: 1734.127647
+  type: 'test'
+  ...
+# Subtest: new V1, V2 and canopy departures freeze owner, dossier and bounded mobility; old receipts keep their rules
+ok 205 - new V1, V2 and canopy departures freeze owner, dossier and bounded mobility; old receipts keep their rules
+  ---
+  duration_ms: 193.497653
+  type: 'test'
+  ...
+# Subtest: recovery affects fresh walking targets in both views; assisted movement, V2 jumps and dodges retain their reach
+ok 206 - recovery affects fresh walking targets in both views; assisted movement, V2 jumps and dodges retain their reach
+  ---
+  duration_ms: 168.025173
+  type: 'test'
+  ...
+# Subtest: V1: native incapacity, atomic return, failed write, reload and free clinic care share one torso record
+ok 207 - V1: native incapacity, atomic return, failed write, reload and free clinic care share one torso record
+  ---
+  duration_ms: 148.362901
+  type: 'test'
+  ...
+# Subtest: V2: native incapacity, atomic return, failed write, reload and free clinic care share one torso record
+ok 208 - V2: native incapacity, atomic return, failed write, reload and free clinic care share one torso record
+  ---
+  duration_ms: 188.346638
+  type: 'test'
+  ...
+# Subtest: an older native defeat creates no retroactive medical rule or trauma
+ok 209 - an older native defeat creates no retroactive medical rule or trauma
+  ---
+  duration_ms: 92.424146
+  type: 'test'
+  ...
+# Subtest: a successful native extraction retains the existing dossier unchanged
+ok 210 - a successful native extraction retains the existing dossier unchanged
+  ---
+  duration_ms: 50.315759
+  type: 'test'
+  ...
+# Subtest: the writer refuses care during the sortie, a replaced medical snapshot and an unplayed terminal report
+ok 211 - the writer refuses care during the sortie, a replaced medical snapshot and an unplayed terminal report
+  ---
+  duration_ms: 14.815231
+  type: 'test'
+  ...
+# Subtest: unknown, foreign or damaged medical files cannot launch the new rules or spend their deployment cost
+ok 212 - unknown, foreign or damaged medical files cannot launch the new rules or spend their deployment cost
+  ---
+  duration_ms: 5.291189
+  type: 'test'
+  ...
+# Subtest: les options de réserve conservent le rig équipé par défaut et la vraie fiche de duel
+ok 213 - les options de réserve conservent le rig équipé par défaut et la vraie fiche de duel
+  ---
+  duration_ms: 862.548203
+  type: 'test'
+  ...
+# Subtest: le terrain rend le contrat standard sans modifier le paquetage possédé
+ok 214 - le terrain rend le contrat standard sans modifier le paquetage possédé
+  ---
+  duration_ms: 47.993015
+  type: 'test'
+  ...
+# Subtest: le terrain rend le contrat unarmed sans modifier le paquetage possédé
+ok 215 - le terrain rend le contrat unarmed sans modifier le paquetage possédé
+  ---
+  duration_ms: 6.107567
+  type: 'test'
+  ...
+# Subtest: le terrain rend le contrat blades sans modifier le paquetage possédé
+ok 216 - le terrain rend le contrat blades sans modifier le paquetage possédé
+  ---
+  duration_ms: 5.442345
+  type: 'test'
+  ...
+# Subtest: le terrain découpe les six cellules natives et distingue les individus de chaque convoi
+ok 217 - le terrain découpe les six cellules natives et distingue les individus de chaque convoi
+  ---
+  duration_ms: 20.147828
+  type: 'test'
+  ...
+# Subtest: la monte simulée rend une pose assise stable sans changer la pose des anciens appelants
+ok 218 - la monte simulée rend une pose assise stable sans changer la pose des anciens appelants
+  ---
+  duration_ms: 17.075544
+  type: 'test'
+  ...
+# Subtest: les quatre réserves rendent leur vrai terrain isometric et leur projection au sol
+ok 219 - les quatre réserves rendent leur vrai terrain isometric et leur projection au sol
+  ---
+  duration_ms: 97.448211
+  type: 'test'
+  ...
+# Subtest: les quatre réserves rendent leur vrai terrain side et leur projection au sol
+ok 220 - les quatre réserves rendent leur vrai terrain side et leur projection au sol
+  ---
+  duration_ms: 50.732524
+  type: 'test'
+  ...
+# Subtest: les quatre réserves rendent leur vrai terrain belt et leur projection au sol
+ok 221 - les quatre réserves rendent leur vrai terrain belt et leur projection au sol
+  ---
+  duration_ms: 68.670446
+  type: 'test'
+  ...
+# Subtest: la vue latérale expose les rebords praticables et les vraies brèches
+ok 222 - la vue latérale expose les rebords praticables et les vraies brèches
+  ---
+  duration_ms: 9.09355
+  type: 'test'
+  ...
+# Subtest: les acteurs hors secteur ne sont pas dessinés et une élévation ne décale pas leur ombre au sol
+ok 223 - les acteurs hors secteur ne sont pas dessinés et une élévation ne décale pas leur ombre au sol
+  ---
+  duration_ms: 47.600207
+  type: 'test'
+  ...
+# Subtest: les restrictions de paquetage restent visibles dans les trois caméras
+ok 224 - les restrictions de paquetage restent visibles dans les trois caméras
+  ---
+  duration_ms: 27.230255
+  type: 'test'
+  ...
+# Subtest: interagir reste une commande physique contextuelle; la carte n’offre aucun téléporteur
+ok 225 - interagir reste une commande physique contextuelle; la carte n’offre aucun téléporteur
+  ---
+  duration_ms: 10.242635
+  type: 'test'
+  ...
+# Subtest: le rendu démarre en pause, honore les mouvements réduits et garde les atlas six cellules
+ok 226 - le rendu démarre en pause, honore les mouvements réduits et garde les atlas six cellules
+  ---
+  duration_ms: 8.894669
+  type: 'test'
+  ...
+# Subtest: le sol prélève une seule matière native, avec projection unique et lisière progressive
+ok 227 - le sol prélève une seule matière native, avec projection unique et lisière progressive
+  ---
+  duration_ms: 39.482516
+  type: 'test'
+  ...
+# Subtest: un impact à distance relie les acteurs projetés et respecte l’arme du manifeste
+ok 228 - un impact à distance relie les acteurs projetés et respecte l’arme du manifeste
+  ---
+  duration_ms: 31.398173
+  type: 'test'
+  ...
+# Subtest: un contact tactique non perçu ne révèle ni acteur, ni trace brute, ni origine de tir
+ok 229 - un contact tactique non perçu ne révèle ni acteur, ni trace brute, ni origine de tir
+  ---
+  duration_ms: 14.659849
+  type: 'test'
+  ...
+# Subtest: un scanner fournit une silhouette derrière le couvert sans inventer une ligne de tir ou des jauges
+ok 230 - un scanner fournit une silhouette derrière le couvert sans inventer une ligne de tir ou des jauges
+  ---
+  duration_ms: 8.788286
+  type: 'test'
+  ...
+# Subtest: le ciblage explique la profondeur et distingue la neutralisation de la vitalité et du caisson
+ok 231 - le ciblage explique la profondeur et distingue la neutralisation de la vitalité et du caisson
+  ---
+  duration_ms: 14.923671
+  type: 'test'
+  ...
+# Subtest: une attaque annoncée possède sa ligne verrouillée et reste visible en mouvements réduits
+ok 232 - une attaque annoncée possède sa ligne verrouillée et reste visible en mouvements réduits
+  ---
+  duration_ms: 40.781213
+  type: 'test'
+  ...
+# Subtest: la carte nomme les sept secteurs sans déplacer ou révéler les proies, et respecte le gabarit de monture
+ok 233 - la carte nomme les sept secteurs sans déplacer ou révéler les proies, et respecte le gabarit de monture
+  ---
+  duration_ms: 5.971546
+  type: 'test'
+  ...
+# Subtest: le retour automatique et le rappel à bord sont visibles lorsque toutes les rencontres sont résolues
+ok 234 - le retour automatique et le rappel à bord sont visibles lorsque toutes les rencontres sont résolues
+  ---
+  duration_ms: 16.182155
+  type: 'test'
+  ...
+# Subtest: les anciennes sorties ne reçoivent ni arbre interactif ni couche de dissimulation
+ok 235 - les anciennes sorties ne reçoivent ni arbre interactif ni couche de dissimulation
+  ---
+  duration_ms: 12.594285
+  type: 'test'
+  ...
+# Subtest: les huit habitats rendent les couverts aux bons plans sans planter de forêt dans la glace ou le désert
+ok 236 - les huit habitats rendent les couverts aux bons plans sans planter de forêt dans la glace ou le désert
+  ---
+  duration_ms: 64.858846
+  type: 'test'
+  ...
+# Subtest: le tronc proche propose la même interaction sur clavier et commandes tactiles
+ok 237 - le tronc proche propose la même interaction sur clavier et commandes tactiles
+  ---
+  duration_ms: 9.94707
+  type: 'test'
+  ...
+# Subtest: la pose de grimpe et les liaisons de branche suivent la vraie simulation
+ok 238 - la pose de grimpe et les liaisons de branche suivent la vraie simulation
+  ---
+  duration_ms: 35.230325
+  type: 'test'
+  ...
+# Subtest: le couvert du joueur expose son mouvement et son délai sans promettre une invisibilité absolue
+ok 239 - le couvert du joueur expose son mouvement et son délai sans promettre une invisibilité absolue
+  ---
+  duration_ms: 47.305302
+  type: 'test'
+  ...
+# Subtest: une proie immobile dans la végétation reste absente du DOM puis devient seulement une signature au scanner
+ok 240 - une proie immobile dans la végétation reste absente du DOM puis devient seulement une signature au scanner
+  ---
+  duration_ms: 25.170223
+  type: 'test'
+  ...
+# Subtest: des appuis brefs entre deux ticks produisent chacun un front et un relâchement sans bloquer une commande
+ok 241 - des appuis brefs entre deux ticks produisent chacun un front et un relâchement sans bloquer une commande
+  ---
+  duration_ms: 0.647888
+  type: 'test'
+  ...
+# Subtest: la capture maintenue reste continue et les annulations ne rejouent aucun geste après la pause
+ok 242 - la capture maintenue reste continue et les annulations ne rejouent aucun geste après la pause
+  ---
+  duration_ms: 0.349171
+  type: 'test'
+  ...
+# Subtest: un clic bref conservé lance la grimpe puis la descente dans le vrai moteur
+ok 243 - un clic bref conservé lance la grimpe puis la descente dans le vrai moteur
+  ---
+  duration_ms: 7.655364
+  type: 'test'
+  ...
+# Subtest: les anciennes règles habitat gardent leurs commandes et ne proposent aucun plongeon
+ok 244 - les anciennes règles habitat gardent leurs commandes et ne proposent aucun plongeon
+  ---
+  duration_ms: 11.571572
+  type: 'test'
+  ...
+# Subtest: une branche stable propose deux embuscades explicites et la réception physique de la proie visible
+ok 245 - une branche stable propose deux embuscades explicites et la réception physique de la proie visible
+  ---
+  duration_ms: 32.395451
+  type: 'test'
+  ...
+# Subtest: la chute conserve son point engagé lorsque le contact disparaît, sans jauges ni nouvelle position cachée
+ok 246 - la chute conserve son point engagé lorsque le contact disparaît, sans jauges ni nouvelle position cachée
+  ---
+  duration_ms: 22.410481
+  type: 'test'
+  ...
+# Subtest: un couvert non percé par la vue ou une simple signature scanner ne fournissent aucune réception ciblée
+ok 247 - un couvert non percé par la vue ou une simple signature scanner ne fournissent aucune réception ciblée
+  ---
+  duration_ms: 19.93084
+  type: 'test'
+  ...
+# Subtest: le seul impact de chute suit le résultat enregistré, sans filet ou lame fantôme
+ok 248 - le seul impact de chute suit le résultat enregistré, sans filet ou lame fantôme
+  ---
+  duration_ms: 34.465944
+  type: 'test'
+  ...
+# Subtest: un vrai tir presque vertical depuis la branche garde son projectile natif
+ok 249 - un vrai tir presque vertical depuis la branche garde son projectile natif
+  ---
+  duration_ms: 28.446598
+  type: 'test'
+  ...
+# Subtest: filet et attaque imminente passent avant les conseils passifs de canopée
+ok 250 - filet et attaque imminente passent avant les conseils passifs de canopée
+  ---
+  duration_ms: 34.274581
+  type: 'test'
+  ...
+# Subtest: le contexte capture respecte un coin solide et attend la fin de la descente
+ok 251 - le contexte capture respecte un coin solide et attend la fin de la descente
+  ---
+  duration_ms: 19.472164
+  type: 'test'
+  ...
+# Subtest: un clic plongeant après checkpoint conserve son front sans convertir un accord maintenu en tir
+ok 252 - un clic plongeant après checkpoint conserve son front sans convertir un accord maintenu en tir
+  ---
+  duration_ms: 7.773707
+  type: 'test'
+  ...
+# Subtest: secours et habitat-v3 sont explicites, compatibles et engagés une seule fois
+ok 253 - secours et habitat-v3 sont explicites, compatibles et engagés une seule fois
+  ---
+  duration_ms: 10621.430862
+  type: 'test'
+  ...
+# Subtest: lancements non compatibles et état de secours importé corrompu sont refusés
+ok 254 - lancements non compatibles et état de secours importé corrompu sont refusés
+  ---
+  duration_ms: 23.927232
+  type: 'test'
+  ...
+# Subtest: blessure réelle, interruption, reprise, refus atomique, stabilisation et retour du même acolyte
+ok 255 - blessure réelle, interruption, reprise, refus atomique, stabilisation et retour du même acolyte
+  ---
+  duration_ms: 1251.722398
+  type: 'test'
+  ...
+# Subtest: secours choisi au départ seulement; les anciennes sorties refusent même un nouveau champ false
+ok 256 - secours choisi au départ seulement; les anciennes sorties refusent même un nouveau champ false
+  ---
+  duration_ms: 14.219261
+  type: 'test'
+  ...
+# Subtest: portée, hauteur, appui, obstacle et mauvaise scène refusent un secours à distance
+ok 257 - portée, hauteur, appui, obstacle et mauvaise scène refusent un secours à distance
+  ---
+  duration_ms: 121.152382
+  type: 'test'
+  ...
+# Subtest: 60 ticks continus stabilisent partiellement sans honneur, coût, téléportation ni capture
+ok 258 - 60 ticks continus stabilisent partiellement sans honneur, coût, téléportation ni capture
+  ---
+  duration_ms: 34.076544
+  type: 'test'
+  ...
+# Subtest: relâchement, déplacement, saut, attaque et nouvelle action interrompent la progression
+ok 259 - relâchement, déplacement, saut, attaque et nouvelle action interrompent la progression
+  ---
+  duration_ms: 44.054169
+  type: 'test'
+  ...
+# Subtest: dégât reçu au dernier tick annule le secours avant de rendre un seul PV
+ok 260 - dégât reçu au dernier tick annule le secours avant de rendre un seul PV
+  ---
+  duration_ms: 37.580813
+  type: 'test'
+  ...
+# Subtest: le secours prend priorité sur une ascension proche et sur le départ de la navette
+ok 261 - le secours prend priorité sur une ascension proche et sur le départ de la navette
+  ---
+  duration_ms: 84.880352
+  type: 'test'
+  ...
+# Subtest: reprise en cours de secours et après succès conserve exactement le futur et la garde de relâchement
+ok 262 - reprise en cours de secours et après succès conserve exactement le futur et la garde de relâchement
+  ---
+  duration_ms: 61.447317
+  type: 'test'
+  ...
+# Subtest: acolyte, chien et monture évacuent physiquement sans répondre à Tenir
+ok 263 - acolyte, chien et monture évacuent physiquement sans répondre à Tenir
+  ---
+  duration_ms: 165.104265
+  type: 'test'
+  ...
+# Subtest: acolyte et chien stabilisés ne frappent pas une menace active pourtant à leur portée
+ok 264 - acolyte et chien stabilisés ne frappent pas une menace active pourtant à leur portée
+  ---
+  duration_ms: 68.599966
+  type: 'test'
+  ...
+# Subtest: les imports de secours incohérents sont refusés sans exception
+ok 265 - les imports de secours incohérents sont refusés sans exception
+  ---
+  duration_ms: 20.609553
+  type: 'test'
+  ...
+# Subtest: navigation réelle : le manifeste insertion possède la scène jusqu’à son archivage
+not ok 266 - navigation réelle : le manifeste insertion possède la scène jusqu’à son archivage
+  ---
+  duration_ms: 106.279468
+  type: 'test'
+  location: '/workspace/scratch/cd3bf84d4652/yautja-reserve/tests/reserve-hunt-routing-v1.test.mjs:42:3'
+  failureType: 'testCodeFailure'
+  error: 'reserveCapturePendingUpdateRefV1 is not defined'
+  code: 'ERR_TEST_FAILURE'
+  name: 'ReferenceError'
+  stack: |-
+    actual (evalmachine.<anonymous>:2:5)
+    TestContext.<anonymous> (file:///workspace/scratch/cd3bf84d4652/yautja-reserve/tests/reserve-hunt-routing-v1.test.mjs:51:32)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.start (node:internal/test_runner/test:1262:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17)
+  ...
+# Subtest: reprise réelle : une ancienne arrivée ne remplace pas le manifeste insertion
+ok 267 - reprise réelle : une ancienne arrivée ne remplace pas le manifeste insertion
+  ---
+  duration_ms: 26.356157
+  type: 'test'
+  ...
+# Subtest: navigation réelle : le manifeste hunt possède la scène jusqu’à son archivage
+not ok 268 - navigation réelle : le manifeste hunt possède la scène jusqu’à son archivage
+  ---
+  duration_ms: 33.82746
+  type: 'test'
+  location: '/workspace/scratch/cd3bf84d4652/yautja-reserve/tests/reserve-hunt-routing-v1.test.mjs:42:3'
+  failureType: 'testCodeFailure'
+  error: 'reserveCapturePendingUpdateRefV1 is not defined'
+  code: 'ERR_TEST_FAILURE'
+  name: 'ReferenceError'
+  stack: |-
+    actual (evalmachine.<anonymous>:2:5)
+    TestContext.<anonymous> (file:///workspace/scratch/cd3bf84d4652/yautja-reserve/tests/reserve-hunt-routing-v1.test.mjs:51:32)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    Test.postRun (node:internal/test_runner/test:1542:19)
+    Test.run (node:internal/test_runner/test:1467:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: reprise réelle : une ancienne arrivée ne remplace pas le manifeste hunt
+ok 269 - reprise réelle : une ancienne arrivée ne remplace pas le manifeste hunt
+  ---
+  duration_ms: 16.648589
+  type: 'test'
+  ...
+# Subtest: navigation réelle : le manifeste extraction possède la scène jusqu’à son archivage
+not ok 270 - navigation réelle : le manifeste extraction possède la scène jusqu’à son archivage
+  ---
+  duration_ms: 39.549118
+  type: 'test'
+  location: '/workspace/scratch/cd3bf84d4652/yautja-reserve/tests/reserve-hunt-routing-v1.test.mjs:42:3'
+  failureType: 'testCodeFailure'
+  error: 'reserveCapturePendingUpdateRefV1 is not defined'
+  code: 'ERR_TEST_FAILURE'
+  name: 'ReferenceError'
+  stack: |-
+    actual (evalmachine.<anonymous>:2:5)
+    TestContext.<anonymous> (file:///workspace/scratch/cd3bf84d4652/yautja-reserve/tests/reserve-hunt-routing-v1.test.mjs:51:32)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    Test.postRun (node:internal/test_runner/test:1542:19)
+    Test.run (node:internal/test_runner/test:1467:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: reprise réelle : une ancienne arrivée ne remplace pas le manifeste extraction
+ok 271 - reprise réelle : une ancienne arrivée ne remplace pas le manifeste extraction
+  ---
+  duration_ms: 16.509072
+  type: 'test'
+  ...
+# Subtest: navigation réelle : le manifeste returned possède la scène jusqu’à son archivage
+not ok 272 - navigation réelle : le manifeste returned possède la scène jusqu’à son archivage
+  ---
+  duration_ms: 24.977542
+  type: 'test'
+  location: '/workspace/scratch/cd3bf84d4652/yautja-reserve/tests/reserve-hunt-routing-v1.test.mjs:42:3'
+  failureType: 'testCodeFailure'
+  error: 'reserveCapturePendingUpdateRefV1 is not defined'
+  code: 'ERR_TEST_FAILURE'
+  name: 'ReferenceError'
+  stack: |-
+    actual (evalmachine.<anonymous>:2:5)
+    TestContext.<anonymous> (file:///workspace/scratch/cd3bf84d4652/yautja-reserve/tests/reserve-hunt-routing-v1.test.mjs:51:32)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    Test.postRun (node:internal/test_runner/test:1542:19)
+    Test.run (node:internal/test_runner/test:1467:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: reprise réelle : une ancienne arrivée ne remplace pas le manifeste returned
+ok 273 - reprise réelle : une ancienne arrivée ne remplace pas le manifeste returned
+  ---
+  duration_ms: 16.247516
+  type: 'test'
+  ...
+# Subtest: navigation réelle : le manifeste incapacitated possède la scène jusqu’à son archivage
+not ok 274 - navigation réelle : le manifeste incapacitated possède la scène jusqu’à son archivage
+  ---
+  duration_ms: 23.397562
+  type: 'test'
+  location: '/workspace/scratch/cd3bf84d4652/yautja-reserve/tests/reserve-hunt-routing-v1.test.mjs:42:3'
+  failureType: 'testCodeFailure'
+  error: 'reserveCapturePendingUpdateRefV1 is not defined'
+  code: 'ERR_TEST_FAILURE'
+  name: 'ReferenceError'
+  stack: |-
+    actual (evalmachine.<anonymous>:2:5)
+    TestContext.<anonymous> (file:///workspace/scratch/cd3bf84d4652/yautja-reserve/tests/reserve-hunt-routing-v1.test.mjs:51:32)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    Test.postRun (node:internal/test_runner/test:1542:19)
+    Test.run (node:internal/test_runner/test:1467:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: reprise réelle : une ancienne arrivée ne remplace pas le manifeste incapacitated
+ok 275 - reprise réelle : une ancienne arrivée ne remplace pas le manifeste incapacitated
+  ---
+  duration_ms: 14.180781
+  type: 'test'
+  ...
+# Subtest: rendu de campagne réel : legacy sélectionne son moteur et conserve les ports de sortie
+ok 276 - rendu de campagne réel : legacy sélectionne son moteur et conserve les ports de sortie
+  ---
+  duration_ms: 20.565741
+  type: 'test'
+  ...
+# Subtest: rendu de campagne réel : hybrid sélectionne son moteur et conserve les ports de sortie
+ok 277 - rendu de campagne réel : hybrid sélectionne son moteur et conserve les ports de sortie
+  ---
+  duration_ms: 15.262153
+  type: 'test'
+  ...
+# Subtest: rendu de campagne réel : planning sélectionne son moteur et conserve les ports de sortie
+ok 278 - rendu de campagne réel : planning sélectionne son moteur et conserve les ports de sortie
+  ---
+  duration_ms: 9.669158
+  type: 'test'
+  ...
+# Subtest: la conversion au lancement conserve manifeste, charge, doctrine, équipement et identité sans modifier V1
+ok 279 - la conversion au lancement conserve manifeste, charge, doctrine, équipement et identité sans modifier V1
+  ---
+  duration_ms: 27.218753
+  type: 'test'
+  ...
+# Subtest: les nouvelles entrées sont bornées et les anciennes restent utilisables
+ok 280 - les nouvelles entrées sont bornées et les anciennes restent utilisables
+  ---
+  duration_ms: 0.827949
+  type: 'test'
+  ...
+# Subtest: la descente utilise z et laisse les coordonnées au sol intactes
+ok 281 - la descente utilise z et laisse les coordonnées au sol intactes
+  ---
+  duration_ms: 35.95475
+  type: 'test'
+  ...
+# Subtest: la direction écran isométrique devient un vrai mouvement du sol, sans accélération diagonale
+ok 282 - la direction écran isométrique devient un vrai mouvement du sol, sans accélération diagonale
+  ---
+  duration_ms: 21.583121
+  type: 'test'
+  ...
+# Subtest: les 74 passages nécessitent leur proximité physique et conservent les mêmes acteurs
+ok 283 - les 74 passages nécessitent leur proximité physique et conservent les mêmes acteurs
+  ---
+  duration_ms: 209.302053
+  type: 'test'
+  ...
+# Subtest: le passage étroit bloque une monture montée; la traversée large conserve son cavalier
+ok 284 - le passage étroit bloque une monture montée; la traversée large conserve son cavalier
+  ---
+  duration_ms: 22.490868
+  type: 'test'
+  ...
+# Subtest: le saut latéral monte sur les plateformes et ne se répète pas à touche maintenue
+ok 285 - le saut latéral monte sur les plateformes et ne se répète pas à touche maintenue
+  ---
+  duration_ms: 18.031121
+  type: 'test'
+  ...
+# Subtest: les fossés sont franchissables par le saut réel et les chutes reviennent au dernier appui avec blessure
+ok 286 - les fossés sont franchissables par le saut réel et les chutes reviennent au dernier appui avec blessure
+  ---
+  duration_ms: 17.122117
+  type: 'test'
+  ...
+# Subtest: en beat’em up, un adversaire sur une autre profondeur ne reçoit pas un coup de mêlée
+ok 287 - en beat’em up, un adversaire sur une autre profondeur ne reçoit pas un coup de mêlée
+  ---
+  duration_ms: 13.444793
+  type: 'test'
+  ...
+# Subtest: les obstacles arrêtent les tirs et le chemin local contourne leurs empreintes
+ok 288 - les obstacles arrêtent les tirs et le chemin local contourne leurs empreintes
+  ---
+  duration_ms: 0.719118
+  type: 'test'
+  ...
+# Subtest: le pilote repart d’un sol légal après esquive et rejoint sa marge de navigation sans déplacer le checkpoint
+ok 289 - le pilote repart d’un sol légal après esquive et rejoint sa marge de navigation sans déplacer le checkpoint
+  ---
+  duration_ms: 52.502015
+  type: 'test'
+  ...
+# Subtest: le pilote approche et capture près du couvert sans imposer le centre de la proie comme destination
+ok 290 - le pilote approche et capture près du couvert sans imposer le centre de la proie comme destination
+  ---
+  duration_ms: 40.26534
+  type: 'test'
+  ...
+# Subtest: les alliés suivent les passages étroits physiquement et la monture rejoint le débouché par la route large
+ok 291 - les alliés suivent les passages étroits physiquement et la monture rejoint le débouché par la route large
+  ---
+  duration_ms: 35.060916
+  type: 'test'
+  ...
+# Subtest: les proies continuent leur fuite hors écran, sans disparition avant la fenêtre du transport
+ok 292 - les proies continuent leur fuite hors écran, sans disparition avant la fenêtre du transport
+  ---
+  duration_ms: 232.311979
+  type: 'test'
+  ...
+# Subtest: Capture reste un maintien local; un changement de secteur ne respawn pas le captif
+ok 293 - Capture reste un maintien local; un changement de secteur ne respawn pas le captif
+  ---
+  duration_ms: 11.575843
+  type: 'test'
+  ...
+# Subtest: la capture habitat-v2 ne traverse pas un angle de racine et reprend du côté libre
+ok 294 - la capture habitat-v2 ne traverse pas un angle de racine et reprend du côté libre
+  ---
+  duration_ms: 88.673658
+  type: 'test'
+  ...
+# Subtest: esquive, scan et ordres consomment leur propre état et respectent les verrous d’équipement
+ok 295 - esquive, scan et ordres consomment leur propre état et respectent les verrous d’équipement
+  ---
+  duration_ms: 34.905067
+  type: 'test'
+  ...
+# Subtest: le rappel attend les alliés encore en descente, puis les récupère au vrai point d’extraction
+ok 296 - le rappel attend les alliés encore en descente, puis les récupère au vrai point d’extraction
+  ---
+  duration_ms: 10.90198
+  type: 'test'
+  ...
+# Subtest: les snapshots, entrées et chemins persistés rejouent de manière déterministe après rechargement
+ok 297 - les snapshots, entrées et chemins persistés rejouent de manière déterministe après rechargement
+  ---
+  duration_ms: 53.766173
+  type: 'test'
+  ...
+# Subtest: validation refuse les scènes inconnues, acteurs fantômes, chemins non bornés et coordonnées incohérentes
+ok 298 - validation refuse les scènes inconnues, acteurs fantômes, chemins non bornés et coordonnées incohérentes
+  ---
+  duration_ms: 14.239513
+  type: 'test'
+  ...
+# Subtest: les huit passages latéraux se traversent dans les deux sens avec les commandes de course et de saut
+ok 299 - les huit passages latéraux se traversent dans les deux sens avec les commandes de course et de saut
+  ---
+  duration_ms: 386.460906
+  type: 'test'
+  ...
+# Subtest: la tolérance de bord et le tampon de saut absorbent un appui légèrement tardif ou anticipé
+ok 300 - la tolérance de bord et le tampon de saut absorbent un appui légèrement tardif ou anticipé
+  ---
+  duration_ms: 21.974046
+  type: 'test'
+  ...
+# Subtest: une proie immobilisée ou un allié à terre poursuit sa chute sans état hp/statut incohérent
+ok 301 - une proie immobilisée ou un allié à terre poursuit sa chute sans état hp/statut incohérent
+  ---
+  duration_ms: 38.618041
+  type: 'test'
+  ...
+# Subtest: la touche contextuelle privilégie le caisson proche avant le portail et le rappel
+ok 302 - la touche contextuelle privilégie le caisson proche avant le portail et le rappel
+  ---
+  duration_ms: 28.120246
+  type: 'test'
+  ...
+# Subtest: Tenir conserve le point du groupe; Suivre le rejoint ensuite par déplacement continu
+ok 303 - Tenir conserve le point du groupe; Suivre le rejoint ensuite par déplacement continu
+  ---
+  duration_ms: 52.682027
+  type: 'test'
+  ...
+# Subtest: une capture sur une plateforme exige la bonne élévation et garde le caisson sur son appui
+ok 304 - une capture sur une plateforme exige la bonne élévation et garde le caisson sur son appui
+  ---
+  duration_ms: 15.18281
+  type: 'test'
+  ...
+# Subtest: monter près d’un obstacle ou du bord ne crée jamais un corps large dans une zone interdite
+ok 305 - monter près d’un obstacle ou du bord ne crée jamais un corps large dans une zone interdite
+  ---
+  duration_ms: 13.008589
+  type: 'test'
+  ...
+# Subtest: le montage attend un appui stable commun au chasseur et à son animal
+ok 306 - le montage attend un appui stable commun au chasseur et à son animal
+  ---
+  duration_ms: 16.689633
+  type: 'test'
+  ...
+# Subtest: deux appuis libres autour d’un angle ne permettent pas de monter à travers le mur
+ok 307 - deux appuis libres autour d’un angle ne permettent pas de monter à travers le mur
+  ---
+  duration_ms: 18.050934
+  type: 'test'
+  ...
+# Subtest: quatre départs tactiques : trois espèces, identités, coût et version sont engagés dans la même sauvegarde
+ok 308 - quatre départs tactiques : trois espèces, identités, coût et version sont engagés dans la même sauvegarde
+  ---
+  duration_ms: 152.631966
+  type: 'test'
+  ...
+# Subtest: les anciennes commandes gardent leurs règles et aucune extension ne peut être injectée hors lancement
+ok 309 - les anciennes commandes gardent leurs règles et aucune extension ne peut être injectée hors lancement
+  ---
+  duration_ms: 46.011607
+  type: 'test'
+  ...
+# Subtest: perception persistante : refus atomique, réessai exact et rechargement rejouent les mêmes décisions
+ok 310 - perception persistante : refus atomique, réessai exact et rechargement rejouent les mêmes décisions
+  ---
+  duration_ms: 147.836742
+  type: 'test'
+  ...
+# Subtest: traque tactique, recapture et retour appliquent une seule fois les conséquences au captif initial
+ok 311 - traque tactique, recapture et retour appliquent une seule fois les conséquences au captif initial
+  ---
+  duration_ms: 183.238923
+  type: 'test'
+  ...
+# Subtest: la tactique est une extension explicite au départ et V2 conserve son ancien état sans extension
+ok 312 - la tactique est une extension explicite au départ et V2 conserve son ancien état sans extension
+  ---
+  duration_ms: 52.853033
+  type: 'test'
+  ...
+# Subtest: une position perdue reste datée et ne suit pas le chasseur devenu invisible ou parti ailleurs
+ok 313 - une position perdue reste datée et ne suit pas le chasseur devenu invisible ou parti ailleurs
+  ---
+  duration_ms: 65.034832
+  type: 'test'
+  ...
+# Subtest: la vue respecte les obstacles et le camouflage, tandis qu’une bête proche peut retrouver une odeur
+ok 314 - la vue respecte les obstacles et le camouflage, tandis qu’une bête proche peut retrouver une odeur
+  ---
+  duration_ms: 110.366378
+  type: 'test'
+  ...
+# Subtest: un bruit fait examiner son lieu d’émission sans suivre la position cachée de son auteur
+ok 315 - un bruit fait examiner son lieu d’émission sans suivre la position cachée de son auteur
+  ---
+  duration_ms: 31.640338
+  type: 'test'
+  ...
+# Subtest: le télégraphe verrouille un point et un déplacement en profondeur esquive réellement le tir
+ok 316 - le télégraphe verrouille un point et un déplacement en profondeur esquive réellement le tir
+  ---
+  duration_ms: 25.721299
+  type: 'test'
+  ...
+# Subtest: rester dans la zone annoncée reçoit un seul impact suivi d’une vraie récupération
+ok 317 - rester dans la zone annoncée reçoit un seul impact suivi d’une vraie récupération
+  ---
+  duration_ms: 60.281424
+  type: 'test'
+  ...
+# Subtest: une charge déplace vraiment la bête vers son point annoncé et ne la téléporte pas sur une cible qui esquive
+ok 318 - une charge déplace vraiment la bête vers son point annoncé et ne la téléporte pas sur une cible qui esquive
+  ---
+  duration_ms: 25.452281
+  type: 'test'
+  ...
+# Subtest: le maître-filet ralentit brièvement et un saut ou une esquive rompt les liens sans bloquer la sauvegarde
+ok 319 - le maître-filet ralentit brièvement et un saut ou une esquive rompt les liens sans bloquer la sauvegarde
+  ---
+  duration_ms: 50.265966
+  type: 'test'
+  ...
+# Subtest: le traqueur Yautja est dissimulé, le scanner le révèle en contour et son attaque le rend visible
+ok 320 - le traqueur Yautja est dissimulé, le scanner le révèle en contour et son attaque le rend visible
+  ---
+  duration_ms: 41.574447
+  type: 'test'
+  ...
+# Subtest: un contour perçu de près conserve une source visuelle distincte du scanner
+ok 321 - un contour perçu de près conserve une source visuelle distincte du scanner
+  ---
+  duration_ms: 36.793642
+  type: 'test'
+  ...
+# Subtest: la période d’arrivée protège le joueur et le rappel protège uniquement le chasseur déjà à bord
+ok 322 - la période d’arrivée protège le joueur et le rappel protège uniquement le chasseur déjà à bord
+  ---
+  duration_ms: 65.991956
+  type: 'test'
+  ...
+# Subtest: une frappe de sol ne touche pas une plateforme haute et perdre son appui annule la portée verticale
+ok 323 - une frappe de sol ne touche pas une plateforme haute et perdre son appui annule la portée verticale
+  ---
+  duration_ms: 35.826137
+  type: 'test'
+  ...
+# Subtest: Pister ne choisit pas une trace globale jamais découverte dans un autre secteur
+ok 324 - Pister ne choisit pas une trace globale jamais découverte dans un autre secteur
+  ---
+  duration_ms: 58.714419
+  type: 'test'
+  ...
+# Subtest: le readout choisit le même coup et explique profondeur, hauteur, portée, dos, obstacle et équipement
+ok 325 - le readout choisit le même coup et explique profondeur, hauteur, portée, dos, obstacle et équipement
+  ---
+  duration_ms: 41.46641
+  type: 'test'
+  ...
+# Subtest: les nouvelles mémoires et attaques se rejouent exactement après sérialisation sans modifier le checkpoint
+ok 326 - les nouvelles mémoires et attaques se rejouent exactement après sérialisation sans modifier le checkpoint
+  ---
+  duration_ms: 116.854809
+  type: 'test'
+  ...
+# Subtest: le validateur refuse horloges impossibles, points hors monde et identités inconnues dans la tactique
+ok 327 - le validateur refuse horloges impossibles, points hors monde et identités inconnues dans la tactique
+  ---
+  duration_ms: 25.015589
+  type: 'test'
+  ...
+# Subtest: parseSaveImport refuse une définition de proie inconnue dans une campagne tactique sans lever d’exception
+ok 328 - parseSaveImport refuse une définition de proie inconnue dans une campagne tactique sans lever d’exception
+  ---
+  duration_ms: 51.143936
+  type: 'test'
+  ...
+# Subtest: registre initial vide et accès Élite + propriété explicite, sans prime automatique
+ok 329 - registre initial vide et accès Élite + propriété explicite, sans prime automatique
+  ---
+  duration_ms: 7.973114
+  type: 'test'
+  ...
+# Subtest: la flotte vérifiée respecte la coque choisie après acquisition, sans remplacer le reçu moderne
+ok 330 - la flotte vérifiée respecte la coque choisie après acquisition, sans remplacer le reçu moderne
+  ---
+  duration_ms: 14.97752
+  type: 'test'
+  ...
+# Subtest: achat unique, débit et reçu atomiques ; rejeu idempotent et falsification refusée
+ok 331 - achat unique, débit et reçu atomiques ; rejeu idempotent et falsification refusée
+  ---
+  duration_ms: 3.252637
+  type: 'test'
+  ...
+# Subtest: manifestes périmés et personnes inexistantes refusés au lancement
+ok 332 - manifestes périmés et personnes inexistantes refusés au lancement
+  ---
+  duration_ms: 5.383325
+  type: 'test'
+  ...
+# Subtest: doctrine de clan, armement des proies et contrat Yautja sont distincts
+ok 333 - doctrine de clan, armement des proies et contrat Yautja sont distincts
+  ---
+  duration_ms: 8.397325
+  type: 'test'
+  ...
+# Subtest: capture non létale, retour, admission en stase et nouvelle chasse de la même identité
+ok 334 - capture non létale, retour, admission en stase et nouvelle chasse de la même identité
+  ---
+  duration_ms: 72.500697
+  type: 'test'
+  ...
+# Subtest: expédition de capture locale : aucun achat et création du seul vivant ramené
+ok 335 - expédition de capture locale : aucun achat et création du seul vivant ramené
+  ---
+  duration_ms: 120.39388
+  type: 'test'
+  ...
+# Subtest: abattre reste irréversible, nouveau convoi finit avec une identité nouvelle
+ok 336 - abattre reste irréversible, nouveau convoi finit avec une identité nouvelle
+  ---
+  duration_ms: 33.632697
+  type: 'test'
+  ...
+# Subtest: avance maximale conserve une fenêtre réelle pour intercepter la proie
+ok 337 - avance maximale conserve une fenêtre réelle pour intercepter la proie
+  ---
+  duration_ms: 238.392407
+  type: 'test'
+  ...
+# Subtest: absence de poursuite laisse une fuite réelle et ne restitue pas un mort ou évadé
+ok 338 - absence de poursuite laisse une fuite réelle et ne restitue pas un mort ou évadé
+  ---
+  duration_ms: 233.903286
+  type: 'test'
+  ...
+# Subtest: paquetage sans équipement : pas de tir à distance ni camouflage prêtés
+ok 339 - paquetage sans équipement : pas de tir à distance ni camouflage prêtés
+  ---
+  duration_ms: 17.820132
+  type: 'test'
+  ...
+# Subtest: partenaire recruté et chien vivant uniquement ; déplacement continu et réservation
+ok 340 - partenaire recruté et chien vivant uniquement ; déplacement continu et réservation
+  ---
+  duration_ms: 31.603596
+  type: 'test'
+  ...
+# Subtest: monture recrutée : lien requis, position selle réelle et fatigue au retour
+ok 341 - monture recrutée : lien requis, position selle réelle et fatigue au retour
+  ---
+  duration_ms: 31.317756
+  type: 'test'
+  ...
+# Subtest: imports malformés et versions futures refusés sans casser la lecture
+ok 342 - imports malformés et versions futures refusés sans casser la lecture
+  ---
+  duration_ms: 4.006598
+  type: 'test'
+  ...
+# Subtest: le writer rejoue les entrées et rejette un faux résultat ou un lot surdimensionné
+ok 343 - le writer rejoue les entrées et rejette un faux résultat ou un lot surdimensionné
+  ---
+  duration_ms: 14.063259
+  type: 'test'
+  ...
+# Subtest: un captif ancien reste référencé au bilan après trente-deux pertes plus récentes
+ok 344 - un captif ancien reste référencé au bilan après trente-deux pertes plus récentes
+  ---
+  duration_ms: 463.312902
+  type: 'test'
+  ...
+# Subtest: Vharuun : sept secteurs avec rythme, points physiques et identités stables
+ok 345 - Vharuun : sept secteurs avec rythme, points physiques et identités stables
+  ---
+  duration_ms: 4.539104
+  type: 'test'
+  ...
+# Subtest: Vharuun : sorties réciproques, boucles et contournements montables
+ok 346 - Vharuun : sorties réciproques, boucles et contournements montables
+  ---
+  duration_ms: 0.918743
+  type: 'test'
+  ...
+# Subtest: Vharuun : volumes bornés et approches praticables pour chaque gabarit
+ok 347 - Vharuun : volumes bornés et approches praticables pour chaque gabarit
+  ---
+  duration_ms: 29.293152
+  type: 'test'
+  ...
+# Subtest: Avar’Kesh : sept secteurs avec rythme, points physiques et identités stables
+ok 348 - Avar’Kesh : sept secteurs avec rythme, points physiques et identités stables
+  ---
+  duration_ms: 0.288975
+  type: 'test'
+  ...
+# Subtest: Avar’Kesh : sorties réciproques, boucles et contournements montables
+ok 349 - Avar’Kesh : sorties réciproques, boucles et contournements montables
+  ---
+  duration_ms: 0.578626
+  type: 'test'
+  ...
+# Subtest: Avar’Kesh : volumes bornés et approches praticables pour chaque gabarit
+ok 350 - Avar’Kesh : volumes bornés et approches praticables pour chaque gabarit
+  ---
+  duration_ms: 8.631511
+  type: 'test'
+  ...
+# Subtest: Khar-Duun : sept secteurs avec rythme, points physiques et identités stables
+ok 351 - Khar-Duun : sept secteurs avec rythme, points physiques et identités stables
+  ---
+  duration_ms: 0.3462
+  type: 'test'
+  ...
+# Subtest: Khar-Duun : sorties réciproques, boucles et contournements montables
+ok 352 - Khar-Duun : sorties réciproques, boucles et contournements montables
+  ---
+  duration_ms: 0.281118
+  type: 'test'
+  ...
+# Subtest: Khar-Duun : volumes bornés et approches praticables pour chaque gabarit
+ok 353 - Khar-Duun : volumes bornés et approches praticables pour chaque gabarit
+  ---
+  duration_ms: 7.418041
+  type: 'test'
+  ...
+# Subtest: Iskhel : sept secteurs avec rythme, points physiques et identités stables
+ok 354 - Iskhel : sept secteurs avec rythme, points physiques et identités stables
+  ---
+  duration_ms: 0.490307
+  type: 'test'
+  ...
+# Subtest: Iskhel : sorties réciproques, boucles et contournements montables
+ok 355 - Iskhel : sorties réciproques, boucles et contournements montables
+  ---
+  duration_ms: 0.366375
+  type: 'test'
+  ...
+# Subtest: Iskhel : volumes bornés et approches praticables pour chaque gabarit
+ok 356 - Iskhel : volumes bornés et approches praticables pour chaque gabarit
+  ---
+  duration_ms: 7.810201
+  type: 'test'
+  ...
+# Subtest: la topologie et la géométrie des quatre réserves ne sont pas des recolorations
+ok 357 - la topologie et la géométrie des quatre réserves ne sont pas des recolorations
+  ---
+  duration_ms: 0.78239
+  type: 'test'
+  ...
+# Subtest: les projections partagent les mêmes pieds au sol et séparent réellement leurs axes
+ok 358 - les projections partagent les mêmes pieds au sol et séparent réellement leurs axes
+  ---
+  duration_ms: 0.592477
+  type: 'test'
+  ...
+# Subtest: trous, paliers et ancrages d’art correspondent aux métriques du contrôleur
+ok 359 - trous, paliers et ancrages d’art correspondent aux métriques du contrôleur
+  ---
+  duration_ms: 675.174395
+  type: 'test'
+  ...
+# Subtest: les chemins de décor sont des ressources natives suivies dans le dépôt
+ok 360 - les chemins de décor sont des ressources natives suivies dans le dépôt
+  ---
+  duration_ms: 54.397512
+  type: 'test'
+  ...
+# Subtest: la navigation réelle rejoint chaque entrée physique avec une enveloppe libre
+ok 361 - la navigation réelle rejoint chaque entrée physique avec une enveloppe libre
+  ---
+  duration_ms: 49.954518
+  type: 'test'
+  ...
+# Subtest: corrupt and future campaigns are reported and never overwritten by normal autosave
+ok 362 - corrupt and future campaigns are reported and never overwritten by normal autosave
+  ---
+  duration_ms: 28.670893
+  type: 'test'
+  ...
+# Subtest: the previous valid campaign recovers a corrupt primary without any hydration write
+ok 363 - the previous valid campaign recovers a corrupt primary without any hydration write
+  ---
+  duration_ms: 24.372978
+  type: 'test'
+  ...
+# Subtest: a future primary is not silently replaced with its older backup
+ok 364 - a future primary is not silently replaced with its older backup
+  ---
+  duration_ms: 3.986354
+  type: 'test'
+  ...
+# Subtest: quota failures retain the previous primary and optional backup cannot block a successful save
+ok 365 - quota failures retain the previous primary and optional backup cannot block a successful save
+  ---
+  duration_ms: 6.590573
+  type: 'test'
+  ...
+# Subtest: reset is explicit and its backup cannot resurrect a previous owner
+ok 366 - reset is explicit and its backup cannot resurrect a previous owner
+  ---
+  duration_ms: 5.399177
+  type: 'test'
+  ...
+# Subtest: portable exports and legacy imports preserve normalized campaign progress
+ok 367 - portable exports and legacy imports preserve normalized campaign progress
+  ---
+  duration_ms: 8.922649
+  type: 'test'
+  ...
+# Subtest: invalid, oversized and future imports cannot mutate a valid campaign
+ok 368 - invalid, oversized and future imports cannot mutate a valid campaign
+  ---
+  duration_ms: 6.514159
+  type: 'test'
+  ...
+# Subtest: an autosave detects another tab replacing the loaded campaign
+ok 369 - an autosave detects another tab replacing the loaded campaign
+  ---
+  duration_ms: 5.23907
+  type: 'test'
+  ...
+# Subtest: read errors and silently dropped writes never report durable persistence
+ok 370 - read errors and silently dropped writes never report durable persistence
+  ---
+  duration_ms: 1.89822
+  type: 'test'
+  ...
+# Subtest: corrupt numeric counters are normalized to safe integers
+ok 371 - corrupt numeric counters are normalized to safe integers
+  ---
+  duration_ms: 1.465767
+  type: 'test'
+  ...
+# Subtest: a reset cannot revive a foreign backup when redundancy storage fails
+ok 372 - a reset cannot revive a foreign backup when redundancy storage fails
+  ---
+  duration_ms: 3.145922
+  type: 'test'
+  ...
+# Subtest: a failed confirmation stays explicit even when the primary write actually succeeded
+ok 373 - a failed confirmation stays explicit even when the primary write actually succeeded
+  ---
+  duration_ms: 1.426618
+  type: 'test'
+  ...
+# Subtest: a failed replacement preserves the only recoverable backup of a corrupt campaign
+ok 374 - a failed replacement preserves the only recoverable backup of a corrupt campaign
+  ---
+  duration_ms: 2.116233
+  type: 'test'
+  ...
+# Subtest: an unconfirmed replacement never retires a recovery backup
+ok 375 - an unconfirmed replacement never retires a recovery backup
+  ---
+  duration_ms: 1.205283
+  type: 'test'
+  ...
+# Subtest: an unconfirmed exact primary is acknowledged without another write and its observation advances
+ok 376 - an unconfirmed exact primary is acknowledged without another write and its observation advances
+  ---
+  duration_ms: 46.471541
+  type: 'test'
+  ...
+# Subtest: quota failure and a silently dropped write permit retry only while the original bytes remain
+ok 377 - quota failure and a silently dropped write permit retry only while the original bytes remain
+  ---
+  duration_ms: 13.539836
+  type: 'test'
+  ...
+# Subtest: a temporary reconciliation read denial retains the receipt for a later retry
+ok 378 - a temporary reconciliation read denial retains the receipt for a later retry
+  ---
+  duration_ms: 4.424888
+  type: 'test'
+  ...
+# Subtest: a different primary from the same owner remains a conflict and does not refresh observation
+ok 379 - a different primary from the same owner remains a conflict and does not refresh observation
+  ---
+  duration_ms: 3.346385
+  type: 'test'
+  ...
+# Subtest: equivalent parsed data with different bytes cannot be mistaken for the attempted write
+ok 380 - equivalent parsed data with different bytes cannot be mistaken for the attempted write
+  ---
+  duration_ms: 4.568988
+  type: 'test'
+  ...
+# Subtest: a foreign owner, storage key or storage instance cannot use an old receipt
+ok 381 - a foreign owner, storage key or storage instance cannot use an old receipt
+  ---
+  duration_ms: 3.395661
+  type: 'test'
+  ...
+# Subtest: a replaced campaign cannot be adopted or overwritten by the previous owner's receipt
+ok 382 - a replaced campaign cannot be adopted or overwritten by the previous owner's receipt
+  ---
+  duration_ms: 6.206093
+  type: 'test'
+  ...
+# Subtest: a newer local observation cannot be rewound even if the old attempted bytes reappear
+ok 383 - a newer local observation cannot be rewound even if the old attempted bytes reappear
+  ---
+  duration_ms: 3.87639
+  type: 'test'
+  ...
+# Subtest: caller mutation or a fabricated result cannot change the private attempted bytes
+ok 384 - caller mutation or a fabricated result cannot change the private attempted bytes
+  ---
+  duration_ms: 3.663386
+  type: 'test'
+  ...
+# Subtest: GameClient retries the identical city choice without duplicating it or changing inventory
+not ok 385 - GameClient retries the identical city choice without duplicating it or changing inventory
+  ---
+  duration_ms: 4.570299
+  type: 'test'
+  location: '/workspace/scratch/cd3bf84d4652/yautja-reserve/tests/save-social-reconciliation.test.mjs:215:1'
+  failureType: 'testCodeFailure'
+  error: 'reserveCapturePendingUpdateRefV1 is not defined'
+  code: 'ERR_TEST_FAILURE'
+  name: 'ReferenceError'
+  stack: |-
+    Object.persistSocialProgress [as act] (data:text/javascript;base64,ZnVuY3Rpb24gbW91bnQoaW5pdGlhbCwgYXBpLCBzdG9yYWdlLCBrZXkpIHsKICBjb25zdCBzYXZlUmVmID0geyBjdXJyZW50OiBpbml0aWFsIH07CiAgY29uc3QgeyBjb25maXJtZWRNYWlubGluZVllYXJWMSB9ID0gYXBpOwogIGNvbnN0IHNlc3Npb25BbGl2ZVJlZiA9IHsgY3VycmVudDogdHJ1ZSB9OwogIGxldCByZW5kZXJlZCA9IGluaXRpYWwsIGZhaWx1cmUgPSBudWxsLCB0b2FzdCA9ICIiOwogIGNvbnN0IHVzZVJlZiA9IChjdXJyZW50KSA9PiAoeyBjdXJyZW50IH0pOwogIGNvbnN0IHVzZUNhbGxiYWNrID0gKGNhbGxiYWNrKSA9PiBjYWxsYmFjazsKICBjb25zdCBwZW5kaW5nVHJvcGh5Q29tbWl0UmVmID0geyBjdXJyZW50OiBudWxsIH07CiAgY29uc3QgcGVuZGluZ1Rlcm1pbmFsUnVuUmVmID0geyBjdXJyZW50OiBudWxsIH07CiAgY29uc3QgYWN0aXZlSHVudFNlc3Npb25SZWYgPSB7IGN1cnJlbnQ6IG51bGwgfTsKICBjb25zdCBpc0V4cGxvcmF0aW9uTWlzc2lvbiA9ICgpID0+IGZhbHNlOwogIGNvbnN0IGV4cGxvcmF0aW9uV3JpdGVGYWlsdXJlID0gKCkgPT4gbnVsbDsKICBjb25zdCByZWNvbmNpbGVIdW50V3JpdGUgPSAoKSA9PiBudWxsOwogIGNvbnN0IHNldFNhdmUgPSAobmV4dCkgPT4gewogICAgcmVuZGVyZWQgPSBuZXh0OwogIH07CiAgY29uc3Qgc2V0U2F2ZUZhaWx1cmUgPSAobmV4dCkgPT4gewogICAgZmFpbHVyZSA9IG5leHQ7CiAgfTsKICBjb25zdCBzZXRUb2FzdCA9IChuZXh0KSA9PiB7CiAgICB0b2FzdCA9IG5leHQ7CiAgfTsKICBjb25zdCB3cml0ZVNhdmVXaXRoU3RhdHVzID0gKG5leHQpID0+IGFwaS53cml0ZVNhdmVXaXRoU3RhdHVzKG5leHQsIHN0b3JhZ2UsIGtleSk7CiAgY29uc3QgcmVjb25jaWxlU2F2ZVdyaXRlID0gKGF0dGVtcHQsIG93bmVyKSA9PiBhcGkucmVjb25jaWxlU2F2ZVdyaXRlKGF0dGVtcHQsIG93bmVyLCBzdG9yYWdlLCBrZXkpOwogIGNvbnN0IHBlbmRpbmdTb2NpYWxXcml0ZVJlZiA9IHVzZVJlZihudWxsKTsKICBjb25zdCBwZXJzaXN0U29jaWFsUHJvZ3Jlc3MgPSAodXBkYXRlLCByZXZpZXdlZFRlbXBvcmFsKSA9PiB7CiAgICBpZiAoIXNlc3Npb25BbGl2ZVJlZi5jdXJyZW50KSByZXR1cm4gZmFsc2U7CiAgICBjb25zdCBjdXJyZW50ID0gc2F2ZVJlZi5jdXJyZW50OwogICAgaWYgKHBlbmRpbmdUcm9waHlDb21taXRSZWYuY3VycmVudCkgewogICAgICBzZXRUb2FzdCgiQ29uZmlybWV6IGxhIHNhdXZlZ2FyZGUgZHUgcml0ZSBhdmFudCBkZSBtb2RpZmllciBsYSBjYW1wYWduZS4iKTsKICAgICAgcmV0dXJuIGZhbHNlOwogICAgfQogICAgaWYgKHBlbmRpbmdUZXJtaW5hbFJ1blJlZi5jdXJyZW50KSB7CiAgICAgIHNldFRvYXN0KCJUZXJtaW5lIGxhIHNhdXZlZ2FyZGUgZHUgclx4RTlzdWx0YXQgZGUgY2hhc3NlIGF2YW50IGRlIHBvdXJzdWl2cmUgbGUgZG9zc2llci4iKTsKICAgICAgcmV0dXJuIGZhbHNlOwogICAgfQogICAgY29uc3QgdXBkYXRlU2VyaWFsaXplZCA9IEpTT04uc3RyaW5naWZ5KHsgY29kZXg6IHVwZGF0ZS5jb2RleCwgYmFkbGFuZHNOYXRpdmVWMTogdXBkYXRlLmJhZGxhbmRzTmF0aXZlVjEsIHN1cHBvcnRGYWNpbGl0aWVzVjI6IHVwZGF0ZS5zdXBwb3J0RmFjaWxpdGllc1YyLCBmaWVsZFN1cHBseVYzOiB1cGRhdGUuZmllbGRTdXBwbHlWMywgbG9hZG91dDogdXBkYXRlLmxvYWRvdXQsIGFwcGVhcmFuY2U6IHVwZGF0ZS5hcHBlYXJhbmNlLCBwcm9sb2d1ZTogdXBkYXRlLnByb2xvZ3VlLCB3YXJOYXJyYXRpdmVSMk0wMzU6IHVwZGF0ZS53YXJOYXJyYXRpdmVSMk0wMzUsIHdhckNvbnF1ZXN0UjJNMDM3OiB1cGRhdGUud2FyQ29ucXVlc3RSMk0wMzcsIGJsb29kZWRUZW1wbGVWMTc0OiB1cGRhdGUuYmxvb2RlZFRlbXBsZVYxNzQsIGVsaXRlUmVjb2duaXRpb25WMTc0OiB1cGRhdGUuZWxpdGVSZWNvZ25pdGlvblYxNzQsIGJ1cmllZENyYWRsZTogdXBkYXRlLmJ1cmllZENyYWRsZSwgZWxkZXJQYXNzYWdlSnVkZ21lbnRWMTY4OiB1cGRhdGUuZWxkZXJQYXNzYWdlSnVkZ21lbnRWMTY4LCBlbGRlcldvcmtzaG9wVjE3MjogdXBkYXRlLmVsZGVyV29ya3Nob3BWMTcyLCBjb21wYW5pb25SZXNpZGVuY2U6IHVwZGF0ZS5jb21wYW5pb25SZXNpZGVuY2UsIGNsYW5TaGlwSW5jaWRlbnRzOiB1cGRhdGUuY2xhblNoaXBJbmNpZGVudHMsIGNsYW5TaGlwVHJvcGh5SGVhcmluZzogdXBkYXRlLmNsYW5TaGlwVHJvcGh5SGVhcmluZywgY2xhblNoaXBSZXR1cm5Fc2NvcnQ6IHVwZGF0ZS5jbGFuU2hpcFJldHVybkVzY29ydCwgaW52ZW50b3J5OiB1cGRhdGUuaW52ZW50b3J5LCBwcm9maWxlOiB1cGRhdGUucHJvZmlsZSwgaG9tZXdvcmxkOiB1cGRhdGUuaG9tZXdvcmxkLCBqdXN0aWNlOiB1cGRhdGUuanVzdGljZSwgdHJpYnVuYWxWMTQ3OiB1cGRhdGUudHJpYnVuYWxWMTQ3LCBnYW1lUmVzZXJ2ZVY2NjogdXBkYXRlLmdhbWVSZXNlcnZlVjY2LCByZXNlcnZlSHVudFYxOiB1cGRhdGUucmVzZXJ2ZUh1bnRWMSwgbGFzdExvb2tzOiB1cGRhdGUubGFzdExvb2tzLCBjbGFuTGVhZGVyVjIxMjogdXBkYXRlLmNsYW5MZWFkZXJWMjEyLCBlbmRnYW1lVjIxMzogdXBkYXRlLmVuZGdhbWVWMjEzLCBob21ld29ybGRXaWxkc1YyMjk6IHVwZGF0ZS5ob21ld29ybGRXaWxkc1YyMjksIGhvbWV3b3JsZEh1bnRzVjI0MjogdXBkYXRlLmhvbWV3b3JsZEh1bnRzVjI0MiwgaG9tZXdvcmxkSHVudENvbnRlbnRWMjQzOiB1cGRhdGUuaG9tZXdvcmxkSHVudENvbnRlbnRWMjQzLCBob21ld29ybGRRdWVzdHNWMjQ0OiB1cGRhdGUuaG9tZXdvcmxkUXVlc3RzVjI0NCwgaG9tZXdvcmxkUXVlc3RzVjI0NTogdXBkYXRlLmhvbWV3b3JsZFF1ZXN0c1YyNDUsIHJlc2VydmVTdXJ2ZXk6IHVwZGF0ZS5yZXNlcnZlU3VydmV5LCBob21ld29ybGRQYXNzYWdlVjY3OiB1cGRhdGUuaG9tZXdvcmxkUGFzc2FnZVY2NywgaG9tZXdvcmxkUmVnaW9uVjY4OiB1cGRhdGUuaG9tZXdvcmxkUmVnaW9uVjY4LCBzaGlwUHJlcGFyYXRpb25WODg6IHVwZGF0ZS5zaGlwUHJlcGFyYXRpb25WODgsIHNoaXBBY3F1aXNpdGlvblY4OTogdXBkYXRlLnNoaXBBY3F1aXNpdGlvblY4OSwgZ2F1bnRsZXRWMTM0OiB1cGRhdGUuZ2F1bnRsZXRWMTM0LCBzcGFjZVJvdXRlc1YxNTk6IHVwZGF0ZS5zcGFjZVJvdXRlc1YxNTksIHNwYWNlQm9hcmRpbmdKb3VybmFsVjI6IHVwZGF0ZS5zcGFjZUJvYXJkaW5nSm91cm5hbFYyLCBzcGFjZUJvYXJkaW5nUmVzdW1lVjQ6IHVwZGF0ZS5zcGFjZUJvYXJkaW5nUmVzdW1lVjQsIGZpcnN0SW50ZXJzdGVsbGFyVjE3MzogdXBkYXRlLmZpcnN0SW50ZXJzdGVsbGFyVjE3MywgZWFydGhWMTcxOiB1cGRhdGUuZWFydGhWMTcxLCBxdWVlbkh1bnRWMTYzOiB1cGRhdGUucXVlZW5IdW50VjE2MywgY2xhblNoaXBEb2NraW5nOiB1cGRhdGUuY2xhblNoaXBEb2NraW5nLCBjbGFuU2hpcE9wZXJhdGlvbnM6IHVwZGF0ZS5jbGFuU2hpcE9wZXJhdGlvbnMsIHdvbGZDYXN0bGU6IHVwZGF0ZS53b2xmQ2FzdGxlLCBwbGFuZXRBcnJpdmFsOiB1cGRhdGUucGxhbmV0QXJyaXZhbCwgcGxhbmV0QXJyaXZhbFJ1bjogdXBkYXRlLnBsYW5ldEFycml2YWxSdW4sIGV4cGVkaXRpb25Sb3N0ZXI6IHVwZGF0ZS5leHBlZGl0aW9uUm9zdGVyLCBzaGlwSW5zZXJ0aW9uRW5lcmd5OiB1cGRhdGUuc2hpcEluc2VydGlvbkVuZXJneSwgc2hpcEFwcGVhcmFuY2U6IHVwZGF0ZS5zaGlwQXBwZWFyYW5jZSwgcGxheWVyQW5jaG9yYWdlOiB1cGRhdGUucGxheWVyQW5jaG9yYWdlLCBtb2JpbGl0eVYxOiB1cGRhdGUubW9iaWxpdHlWMSwgbW91bnRzVjE1MzogdXBkYXRlLm1vdW50c1YxNTMsIG1vdW50UmlkZXNWMTU2OiB1cGRhdGUubW91bnRSaWRlc1YxNTYsIHRyb3BoeVR1dG9yaWFsVjY6IHVwZGF0ZS50cm9waHlUdXRvcmlhbFY2LCBob3VuZHNWMTQ3OiB1cGRhdGUuaG91bmRzVjE0NywgcHJvc3RoZXRpY3NWMTogdXBkYXRlLnByb3N0aGV0aWNzVjEsIHJlc2lkZW5jZVYxNDk6IHVwZGF0ZS5yZXNpZGVuY2VWMTQ5LCByZXNpZGVuY2VMaWZlVjE1MDogdXBkYXRlLnJlc2lkZW5jZUxpZmVWMTUwLCBvcmlnaW5WMTUxOiB1cGRhdGUub3JpZ2luVjE1MSwgbGVnYWN5RmluYWxlUjI6IHVwZGF0ZS5sZWdhY3lGaW5hbGVSMiwgcmVzaWRlbmNlU2NlbmVzVjE1NDogdXBkYXRlLnJlc2lkZW5jZVNjZW5lc1YxNTQsIHBhdGhPYmplY3RzVjE1ODogdXBkYXRlLnBhdGhPYmplY3RzVjE1OCwgaGVyaXRhZ2VWMTUyOiB1cGRhdGUuaGVyaXRhZ2VWMTUyLCBoYXJkY29yZVYxNTU6IHVwZGF0ZS5oYXJkY29yZVYxNTUsIGJsYWNrR29kVjE2MjogdXBkYXRlLmJsYWNrR29kVjE2MiwgbWlub3JBcmNzVjE2MDogdXBkYXRlLm1pbm9yQXJjc1YxNjAsIHdhcnBFcG9jaHNWMTY1OiB1cGRhdGUud2FycEVwb2Noc1YxNjUsIHRhbnRhbHVzVjE2NDogdXBkYXRlLnRhbnRhbHVzVjE2NCB9KTsKICAgIGNvbnN0IHBlbmRpbmcgPSBwZW5kaW5nU29jaWFsV3JpdGVSZWYuY3VycmVudDsKICAgIGlmIChyZXNlcnZlQ2FwdHVyZVBlbmRpbmdVcGRhdGVSZWZWMS5jdXJyZW50ICE9PSBudWxsICYmIHJlc2VydmVDYXB0dXJlUGVuZGluZ1VwZGF0ZVJlZlYxLmN1cnJlbnQgIT09IHVwZGF0ZVNlcmlhbGl6ZWQpIHsKICAgICAgc2V0VG9hc3QoIkxlIGdlc3RlIGRlIGNhcHR1cmUgYXR0ZW5kIHNhIGNvbmZpcm1hdGlvbi4gUlx4RTllc3NhaWUgc29uIGVucmVnaXN0cmVtZW50IGF2YW50IHVuZSBhdXRyZSBhY3Rpb24uIik7CiAgICAgIHJldHVybiBmYWxzZTsKICAgIH0KICAgIGlmIChwZW5kaW5nKSB7CiAgICAgIGlmIChyZXNlcnZlSW50YWtlU3RhdGVDaGFuZ2VkVjEocGVuZGluZy5hdHRlbXB0LnNhdmUsIGN1cnJlbnQpKSB7CiAgICAgICAgdHJhY2tSZXNlcnZlQ2FwdHVyZVdyaXRlVjEocGVuZGluZy51cGRhdGVTZXJpYWxpemVkKTsKICAgICAgICBpZiAocGVuZGluZy51cGRhdGVTZXJpYWxpemVkICE9PSB1cGRhdGVTZXJpYWxpemVkKSB7CiAgICAgICAgICBzZXRUb2FzdCgiTGUgZ2VzdGUgZGUgY2FwdHVyZSBhdHRlbmQgc2EgY29uZmlybWF0aW9uLiBSXHhFOWVzc2FpZSBzb24gZW5yZWdpc3RyZW1lbnQgYXZhbnQgdW5lIGF1dHJlIGFjdGlvbi4iKTsKICAgICAgICAgIHJldHVybiBmYWxzZTsKICAgICAgICB9CiAgICAgIH0KICAgICAgY29uc3QgcmVjb3ZlcmVkID0gcmVjb25jaWxlU2F2ZVdyaXRlKHBlbmRpbmcuYXR0ZW1wdCwgY3VycmVudC5jcmVhdGVkQXQpOwogICAgICBpZiAocmVjb3ZlcmVkLnN0YXR1cyA9PT0gInJlZnVzZWQiKSB7CiAgICAgICAgaWYgKHBlbmRpbmcuYXR0ZW1wdC5zYXZlLmNyZWF0ZWRBdCAhPT0gY3VycmVudC5jcmVhdGVkQXQpIHsKICAgICAgICAgIHBlbmRpbmdTb2NpYWxXcml0ZVJlZi5jdXJyZW50ID0gbnVsbDsKICAgICAgICAgIHRyYWNrUmVzZXJ2ZUNhcHR1cmVXcml0ZVYxKG51bGwpOwogICAgICAgIH0KICAgICAgICBzZXRTYXZlRmFpbHVyZShyZWNvdmVyZWQuZmFpbHVyZSk7CiAgICAgICAgc2V0VG9hc3QoIlNhdXZlZ2FyZGUgcHJceEU5Y1x4RTlkZW50ZSBub24gY29uZmlybVx4RTllIDogYXVjdW5lIGF1dHJlIHByb2dyZXNzaW9uIG5cdTIwMTlhIFx4RTl0XHhFOSByZW1wbGFjXHhFOWUuIFJceEU5ZXNzYWllIGFwclx4RThzIHZceEU5cmlmaWNhdGlvbiBkZSBsYSBjYW1wYWduZS4iKTsKICAgICAgICByZXR1cm4gZmFsc2U7CiAgICAgIH0KICAgICAgcGVuZGluZ1NvY2lhbFdyaXRlUmVmLmN1cnJlbnQgPSBudWxsOwogICAgICBpZiAocmVjb3ZlcmVkLnN0YXR1cyA9PT0gImNvbmZpcm1lZCIpIHsKICAgICAgICB0cmFja1Jlc2VydmVDYXB0dXJlV3JpdGVWMShudWxsKTsKICAgICAgICBzYXZlUmVmLmN1cnJlbnQgPSByZWNvdmVyZWQuc2F2ZTsKICAgICAgICBzZXRTYXZlKHJlY292ZXJlZC5zYXZlKTsKICAgICAgICBzZXRTYXZlRmFpbHVyZShudWxsKTsKICAgICAgICBpZiAocGVuZGluZy51cGRhdGVTZXJpYWxpemVkID09PSB1cGRhdGVTZXJpYWxpemVkKSByZXR1cm4gdHJ1ZTsKICAgICAgICBzZXRUb2FzdCgiU2F1dmVnYXJkZSBwclx4RTljXHhFOWRlbnRlIHJceEU5Y3VwXHhFOXJceEU5ZS4gUlx4RTllc3NhaWUgY2V0dGUgbm91dmVsbGUgYWN0aW9uIGRlcHVpcyBsZSBkb3NzaWVyIGFjdHVhbGlzXHhFOS4iKTsKICAgICAgICByZXR1cm4gZmFsc2U7CiAgICAgIH0KICAgIH0KICAgIGxldCBuZXh0ID0geyAuLi5jdXJyZW50LCAuLi51cGRhdGUgfTsKICAgIGlmICh1cGRhdGUucHJvbG9ndWUgJiYgdHJpYnVuYWxCbG9ja3NDaHJvbmljbGVQcm9tb3Rpb25WMTQ3KAogICAgICBjdXJyZW50LnRyaWJ1bmFsVjE0NywKICAgICAgZ2V0Q2hyb25pY2xlUmFuayhjdXJyZW50LnByb2xvZ3VlPy5jaHJvbmljbGUpLAogICAgICBnZXRDaHJvbmljbGVSYW5rKHVwZGF0ZS5wcm9sb2d1ZS5jaHJvbmljbGUpCiAgICApKSB7CiAgICAgIHNldFRvYXN0KCJMZSByYW5nIGVzdCBnZWxceEU5LiBUZXJtaW5lIGxhIHJceEU5cGFyYXRpb24gYXZhbnQgZGUgdmFsaWRlciBjZSByaXRlLiIpOwogICAgICByZXR1cm4gZmFsc2U7CiAgICB9CiAgICBjb25zdCBzZXNzaW9uID0gYWN0aXZlSHVudFNlc3Npb25SZWYuY3VycmVudDsKICAgIGlmIChzZXNzaW9uICYmIGlzRXhwbG9yYXRpb25NaXNzaW9uKHNlc3Npb24ubWlzc2lvbklkKSkgewogICAgICBjb25zdCBmYWlsdXJlMiA9IGV4cGxvcmF0aW9uV3JpdGVGYWlsdXJlKHNlc3Npb24sIG5leHQsIHJlY29uY2lsZUh1bnRXcml0ZSgpKTsKICAgICAgaWYgKGZhaWx1cmUyKSB7CiAgICAgICAgc2V0U2F2ZUZhaWx1cmUoZmFpbHVyZTIpOwogICAgICAgIHJldHVybiBmYWxzZTsKICAgICAgfQogICAgfQogICAgY29uc3QgbmV4dFRpbWUgPSBjb25maXJtZWRNYWlubGluZVllYXJWMShuZXh0KSwgcHJldmlvdXNUaW1lID0gY29uZmlybWVkTWFpbmxpbmVZZWFyVjEoY3VycmVudCk7CiAgICBjb25zdCBzdGFnZWRCZWZvcmUgPSB7IC4uLm5leHQsIHNwYWNlUm91dGVzVjE1OTogY3VycmVudC5zcGFjZVJvdXRlc1YxNTkgfTsKICAgIGNvbnN0IGludGVncml0eUlzc3VlID0gbmV4dFRpbWUgIT09IHByZXZpb3VzVGltZSA/IHRlbXBvcmFsSGlzdG9yaWNhbFNhdmVJbnRlZ3JpdHlWMShzdGFnZWRCZWZvcmUsIG5leHRUaW1lKSA6IG51bGw7CiAgICBpZiAoaW50ZWdyaXR5SXNzdWUpIHsKICAgICAgc2V0VG9hc3QoaW50ZWdyaXR5SXNzdWUpOwogICAgICByZXR1cm4gZmFsc2U7CiAgICB9CiAgICBjb25zdCBsb3NzID0gbmV4dFRpbWUgIT09IHByZXZpb3VzVGltZSA/IHRlbXBvcmFsRGVwYXJ0dXJlV2FybmluZ1YxKHN0YWdlZEJlZm9yZSwgbmV4dFRpbWUpIDogbnVsbDsKICAgIGlmIChsb3NzICYmICF0ZW1wb3JhbENvbnNlbnRNYXRjaGVzVjEocmV2aWV3ZWRUZW1wb3JhbCwgbG9zcywgcmV2aWV3ZWRUZW1wb3JhbD8udHJpcElkID8/ICIiKSkgewogICAgICBjb25zdCBleGlzdGluZyA9IHBlbmRpbmdUZW1wb3JhbFByb2dyZXNzaW9uUmVmVjEuY3VycmVudDsKICAgICAgaWYgKCFleGlzdGluZykgewogICAgICAgIGNvbnN0IHBlbmRpbmcyID0gewogICAgICAgICAgdXBkYXRlOiBzdHJ1Y3R1cmVkQ2xvbmUodXBkYXRlKSwKICAgICAgICAgIGZpbmdlcnByaW50OiB0ZW1wb3JhbFdhcm5pbmdGaW5nZXJwcmludFYxKGN1cnJlbnQpLAogICAgICAgICAgd2FybmluZzogbG9zcwogICAgICAgIH07CiAgICAgICAgcGVuZGluZ1RlbXBvcmFsUHJvZ3Jlc3Npb25SZWZWMS5jdXJyZW50ID0gcGVuZGluZzI7CiAgICAgICAgc2V0UGVuZGluZ1RlbXBvcmFsUHJvZ3Jlc3Npb25WMShwZW5kaW5nMik7CiAgICAgIH0KICAgICAgc2V0VG9hc3QoIkNlIHJpdGUgb3UgY2V0dGUgbWlzc2lvbiBtb2RpZmllIGwnXHhFOXBvcXVlIGV0IGZlcmFpdCBwYXJ0aXIgZGVzIGNvbXBhZ25vbnMuIENvbmZpcm1lIG91IGFubnVsZSBkYW5zIGwnYXZlcnRpc3NlbWVudC4iKTsKICAgICAgcmV0dXJuIGZhbHNlOwogICAgfQogICAgaWYgKGxvc3MpIHsKICAgICAgY29uc3QgYmxvY2tlZCA9IHRlbXBvcmFsRGVwYXJ0dXJlUHJlZmxpZ2h0QmxvY2tWMShzdGFnZWRCZWZvcmUsIGxvc3MpOwogICAgICBpZiAoYmxvY2tlZCkgewogICAgICAgIHNldFRvYXN0KGJsb2NrZWQpOwogICAgICAgIHJldHVybiBmYWxzZTsKICAgICAgfQogICAgICBpZiAoIW5leHQuc3BhY2VSb3V0ZXNWMTU5IHx8IGluc3BlY3RTcGFjZVJvdXRlc1YxNTkobmV4dC5zcGFjZVJvdXRlc1YxNTksIGN1cnJlbnQuY3JlYXRlZEF0KS5zdGF0dXMgIT09ICJ2YWxpZCIpIHsKICAgICAgICBzZXRUb2FzdCgiTGUgbm91dmVhdSByZWdpc3RyZSB0ZW1wb3JlbCBuJ2VzdCBwYXMgdmFsaWRceEU5LiBSaWVuIG4nYSBceEU5dFx4RTkgXHhFOWNyaXQuIik7CiAgICAgICAgcmV0dXJuIGZhbHNlOwogICAgICB9CiAgICAgIGNvbnN0IGRlcGFydHVyZSA9IGhpc3RvcmljYWxEZXBhcnR1cmVPbkFycml2YWxWMShzdGFnZWRCZWZvcmUsIG5leHQuc3BhY2VSb3V0ZXNWMTU5KTsKICAgICAgaWYgKCFkZXBhcnR1cmUuYWNjZXB0ZWQpIHsKICAgICAgICBzZXRUb2FzdChkZXBhcnR1cmUucmVhc29uKTsKICAgICAgICByZXR1cm4gZmFsc2U7CiAgICAgIH0KICAgICAgbmV4dCA9IHsgLi4ubmV4dCwgLi4uZGVwYXJ0dXJlLnBhdGNoIH07CiAgICB9CiAgICBjb25zdCByZXN1bHQgPSB3cml0ZVNhdmVXaXRoU3RhdHVzKG5leHQpOwogICAgc2V0U2F2ZUZhaWx1cmUocmVzdWx0LmZhaWx1cmUpOwogICAgaWYgKCFyZXN1bHQucGVyc2lzdGVkKSB7CiAgICAgIGlmIChyZXN1bHQuZmFpbHVyZSA9PT0gIndyaXRlLWZhaWxlZCIpIHBlbmRpbmdTb2NpYWxXcml0ZVJlZi5jdXJyZW50ID0geyBhdHRlbXB0OiByZXN1bHQsIHVwZGF0ZVNlcmlhbGl6ZWQgfTsKICAgICAgaWYgKHJlc2VydmVJbnRha2VTdGF0ZUNoYW5nZWRWMShuZXh0LCBjdXJyZW50KSkgdHJhY2tSZXNlcnZlQ2FwdHVyZVdyaXRlVjEodXBkYXRlU2VyaWFsaXplZCk7CiAgICAgIHJldHVybiBmYWxzZTsKICAgIH0KICAgIHRyYWNrUmVzZXJ2ZUNhcHR1cmVXcml0ZVYxKG51bGwpOwogICAgc2F2ZVJlZi5jdXJyZW50ID0gcmVzdWx0LnNhdmU7CiAgICBzZXRTYXZlKHJlc3VsdC5zYXZlKTsKICAgIHJldHVybiB0cnVlOwogIH07CiAgcmV0dXJuIHsKICAgIGFjdDogcGVyc2lzdFNvY2lhbFByb2dyZXNzLAogICAgZW5kU2Vzc2lvbigpIHsKICAgICAgc2Vzc2lvbkFsaXZlUmVmLmN1cnJlbnQgPSBmYWxzZTsKICAgIH0sCiAgICBzZXRQZW5kaW5nVHJvcGh5KHJlY2VpcHQpIHsKICAgICAgcGVuZGluZ1Ryb3BoeUNvbW1pdFJlZi5jdXJyZW50ID0gcmVjZWlwdDsKICAgIH0sCiAgICBnZXQgcGVuZGluZ1Ryb3BoeSgpIHsKICAgICAgcmV0dXJuIHBlbmRpbmdUcm9waHlDb21taXRSZWYuY3VycmVudDsKICAgIH0sCiAgICBnZXQgc2F2ZSgpIHsKICAgICAgcmV0dXJuIHNhdmVSZWYuY3VycmVudDsKICAgIH0sCiAgICBnZXQgcmVuZGVyZWQoKSB7CiAgICAgIHJldHVybiByZW5kZXJlZDsKICAgIH0sCiAgICBnZXQgZmFpbHVyZSgpIHsKICAgICAgcmV0dXJuIGZhaWx1cmU7CiAgICB9LAogICAgZ2V0IHRvYXN0KCkgewogICAgICByZXR1cm4gdG9hc3Q7CiAgICB9LAogICAgcmVwbGFjZUxvY2FsKG5leHQpIHsKICAgICAgc2F2ZVJlZi5jdXJyZW50ID0gbmV4dDsKICAgICAgcmVuZGVyZWQgPSBuZXh0OwogICAgfQogIH07Cn0KZXhwb3J0IHsKICBtb3VudAp9Owo=:39:5)
+    TestContext.<anonymous> (file:///workspace/scratch/cd3bf84d4652/yautja-reserve/tests/save-social-reconciliation.test.mjs:221:26)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.start (node:internal/test_runner/test:1262:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17)
+    run (node:internal/test_runner/harness:398:12)
+    test (node:internal/test_runner/harness:407:12)
+    file:///workspace/scratch/cd3bf84d4652/yautja-reserve/tests/save-social-reconciliation.test.mjs:215:1
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+  ...
+# Subtest: GameClient refreshes then rejects a different stale action before it can erase the confirmed one
+not ok 386 - GameClient refreshes then rejects a different stale action before it can erase the confirmed one
+  ---
+  duration_ms: 1.538663
+  type: 'test'
+  location: '/workspace/scratch/cd3bf84d4652/yautja-reserve/tests/save-social-reconciliation.test.mjs:233:1'
+  failureType: 'testCodeFailure'
+  error: 'reserveCapturePendingUpdateRefV1 is not defined'
+  code: 'ERR_TEST_FAILURE'
+  name: 'ReferenceError'
+  stack: |-
+    Object.persistSocialProgress [as act] (data:text/javascript;base64,ZnVuY3Rpb24gbW91bnQoaW5pdGlhbCwgYXBpLCBzdG9yYWdlLCBrZXkpIHsKICBjb25zdCBzYXZlUmVmID0geyBjdXJyZW50OiBpbml0aWFsIH07CiAgY29uc3QgeyBjb25maXJtZWRNYWlubGluZVllYXJWMSB9ID0gYXBpOwogIGNvbnN0IHNlc3Npb25BbGl2ZVJlZiA9IHsgY3VycmVudDogdHJ1ZSB9OwogIGxldCByZW5kZXJlZCA9IGluaXRpYWwsIGZhaWx1cmUgPSBudWxsLCB0b2FzdCA9ICIiOwogIGNvbnN0IHVzZVJlZiA9IChjdXJyZW50KSA9PiAoeyBjdXJyZW50IH0pOwogIGNvbnN0IHVzZUNhbGxiYWNrID0gKGNhbGxiYWNrKSA9PiBjYWxsYmFjazsKICBjb25zdCBwZW5kaW5nVHJvcGh5Q29tbWl0UmVmID0geyBjdXJyZW50OiBudWxsIH07CiAgY29uc3QgcGVuZGluZ1Rlcm1pbmFsUnVuUmVmID0geyBjdXJyZW50OiBudWxsIH07CiAgY29uc3QgYWN0aXZlSHVudFNlc3Npb25SZWYgPSB7IGN1cnJlbnQ6IG51bGwgfTsKICBjb25zdCBpc0V4cGxvcmF0aW9uTWlzc2lvbiA9ICgpID0+IGZhbHNlOwogIGNvbnN0IGV4cGxvcmF0aW9uV3JpdGVGYWlsdXJlID0gKCkgPT4gbnVsbDsKICBjb25zdCByZWNvbmNpbGVIdW50V3JpdGUgPSAoKSA9PiBudWxsOwogIGNvbnN0IHNldFNhdmUgPSAobmV4dCkgPT4gewogICAgcmVuZGVyZWQgPSBuZXh0OwogIH07CiAgY29uc3Qgc2V0U2F2ZUZhaWx1cmUgPSAobmV4dCkgPT4gewogICAgZmFpbHVyZSA9IG5leHQ7CiAgfTsKICBjb25zdCBzZXRUb2FzdCA9IChuZXh0KSA9PiB7CiAgICB0b2FzdCA9IG5leHQ7CiAgfTsKICBjb25zdCB3cml0ZVNhdmVXaXRoU3RhdHVzID0gKG5leHQpID0+IGFwaS53cml0ZVNhdmVXaXRoU3RhdHVzKG5leHQsIHN0b3JhZ2UsIGtleSk7CiAgY29uc3QgcmVjb25jaWxlU2F2ZVdyaXRlID0gKGF0dGVtcHQsIG93bmVyKSA9PiBhcGkucmVjb25jaWxlU2F2ZVdyaXRlKGF0dGVtcHQsIG93bmVyLCBzdG9yYWdlLCBrZXkpOwogIGNvbnN0IHBlbmRpbmdTb2NpYWxXcml0ZVJlZiA9IHVzZVJlZihudWxsKTsKICBjb25zdCBwZXJzaXN0U29jaWFsUHJvZ3Jlc3MgPSAodXBkYXRlLCByZXZpZXdlZFRlbXBvcmFsKSA9PiB7CiAgICBpZiAoIXNlc3Npb25BbGl2ZVJlZi5jdXJyZW50KSByZXR1cm4gZmFsc2U7CiAgICBjb25zdCBjdXJyZW50ID0gc2F2ZVJlZi5jdXJyZW50OwogICAgaWYgKHBlbmRpbmdUcm9waHlDb21taXRSZWYuY3VycmVudCkgewogICAgICBzZXRUb2FzdCgiQ29uZmlybWV6IGxhIHNhdXZlZ2FyZGUgZHUgcml0ZSBhdmFudCBkZSBtb2RpZmllciBsYSBjYW1wYWduZS4iKTsKICAgICAgcmV0dXJuIGZhbHNlOwogICAgfQogICAgaWYgKHBlbmRpbmdUZXJtaW5hbFJ1blJlZi5jdXJyZW50KSB7CiAgICAgIHNldFRvYXN0KCJUZXJtaW5lIGxhIHNhdXZlZ2FyZGUgZHUgclx4RTlzdWx0YXQgZGUgY2hhc3NlIGF2YW50IGRlIHBvdXJzdWl2cmUgbGUgZG9zc2llci4iKTsKICAgICAgcmV0dXJuIGZhbHNlOwogICAgfQogICAgY29uc3QgdXBkYXRlU2VyaWFsaXplZCA9IEpTT04uc3RyaW5naWZ5KHsgY29kZXg6IHVwZGF0ZS5jb2RleCwgYmFkbGFuZHNOYXRpdmVWMTogdXBkYXRlLmJhZGxhbmRzTmF0aXZlVjEsIHN1cHBvcnRGYWNpbGl0aWVzVjI6IHVwZGF0ZS5zdXBwb3J0RmFjaWxpdGllc1YyLCBmaWVsZFN1cHBseVYzOiB1cGRhdGUuZmllbGRTdXBwbHlWMywgbG9hZG91dDogdXBkYXRlLmxvYWRvdXQsIGFwcGVhcmFuY2U6IHVwZGF0ZS5hcHBlYXJhbmNlLCBwcm9sb2d1ZTogdXBkYXRlLnByb2xvZ3VlLCB3YXJOYXJyYXRpdmVSMk0wMzU6IHVwZGF0ZS53YXJOYXJyYXRpdmVSMk0wMzUsIHdhckNvbnF1ZXN0UjJNMDM3OiB1cGRhdGUud2FyQ29ucXVlc3RSMk0wMzcsIGJsb29kZWRUZW1wbGVWMTc0OiB1cGRhdGUuYmxvb2RlZFRlbXBsZVYxNzQsIGVsaXRlUmVjb2duaXRpb25WMTc0OiB1cGRhdGUuZWxpdGVSZWNvZ25pdGlvblYxNzQsIGJ1cmllZENyYWRsZTogdXBkYXRlLmJ1cmllZENyYWRsZSwgZWxkZXJQYXNzYWdlSnVkZ21lbnRWMTY4OiB1cGRhdGUuZWxkZXJQYXNzYWdlSnVkZ21lbnRWMTY4LCBlbGRlcldvcmtzaG9wVjE3MjogdXBkYXRlLmVsZGVyV29ya3Nob3BWMTcyLCBjb21wYW5pb25SZXNpZGVuY2U6IHVwZGF0ZS5jb21wYW5pb25SZXNpZGVuY2UsIGNsYW5TaGlwSW5jaWRlbnRzOiB1cGRhdGUuY2xhblNoaXBJbmNpZGVudHMsIGNsYW5TaGlwVHJvcGh5SGVhcmluZzogdXBkYXRlLmNsYW5TaGlwVHJvcGh5SGVhcmluZywgY2xhblNoaXBSZXR1cm5Fc2NvcnQ6IHVwZGF0ZS5jbGFuU2hpcFJldHVybkVzY29ydCwgaW52ZW50b3J5OiB1cGRhdGUuaW52ZW50b3J5LCBwcm9maWxlOiB1cGRhdGUucHJvZmlsZSwgaG9tZXdvcmxkOiB1cGRhdGUuaG9tZXdvcmxkLCBqdXN0aWNlOiB1cGRhdGUuanVzdGljZSwgdHJpYnVuYWxWMTQ3OiB1cGRhdGUudHJpYnVuYWxWMTQ3LCBnYW1lUmVzZXJ2ZVY2NjogdXBkYXRlLmdhbWVSZXNlcnZlVjY2LCByZXNlcnZlSHVudFYxOiB1cGRhdGUucmVzZXJ2ZUh1bnRWMSwgbGFzdExvb2tzOiB1cGRhdGUubGFzdExvb2tzLCBjbGFuTGVhZGVyVjIxMjogdXBkYXRlLmNsYW5MZWFkZXJWMjEyLCBlbmRnYW1lVjIxMzogdXBkYXRlLmVuZGdhbWVWMjEzLCBob21ld29ybGRXaWxkc1YyMjk6IHVwZGF0ZS5ob21ld29ybGRXaWxkc1YyMjksIGhvbWV3b3JsZEh1bnRzVjI0MjogdXBkYXRlLmhvbWV3b3JsZEh1bnRzVjI0MiwgaG9tZXdvcmxkSHVudENvbnRlbnRWMjQzOiB1cGRhdGUuaG9tZXdvcmxkSHVudENvbnRlbnRWMjQzLCBob21ld29ybGRRdWVzdHNWMjQ0OiB1cGRhdGUuaG9tZXdvcmxkUXVlc3RzVjI0NCwgaG9tZXdvcmxkUXVlc3RzVjI0NTogdXBkYXRlLmhvbWV3b3JsZFF1ZXN0c1YyNDUsIHJlc2VydmVTdXJ2ZXk6IHVwZGF0ZS5yZXNlcnZlU3VydmV5LCBob21ld29ybGRQYXNzYWdlVjY3OiB1cGRhdGUuaG9tZXdvcmxkUGFzc2FnZVY2NywgaG9tZXdvcmxkUmVnaW9uVjY4OiB1cGRhdGUuaG9tZXdvcmxkUmVnaW9uVjY4LCBzaGlwUHJlcGFyYXRpb25WODg6IHVwZGF0ZS5zaGlwUHJlcGFyYXRpb25WODgsIHNoaXBBY3F1aXNpdGlvblY4OTogdXBkYXRlLnNoaXBBY3F1aXNpdGlvblY4OSwgZ2F1bnRsZXRWMTM0OiB1cGRhdGUuZ2F1bnRsZXRWMTM0LCBzcGFjZVJvdXRlc1YxNTk6IHVwZGF0ZS5zcGFjZVJvdXRlc1YxNTksIHNwYWNlQm9hcmRpbmdKb3VybmFsVjI6IHVwZGF0ZS5zcGFjZUJvYXJkaW5nSm91cm5hbFYyLCBzcGFjZUJvYXJkaW5nUmVzdW1lVjQ6IHVwZGF0ZS5zcGFjZUJvYXJkaW5nUmVzdW1lVjQsIGZpcnN0SW50ZXJzdGVsbGFyVjE3MzogdXBkYXRlLmZpcnN0SW50ZXJzdGVsbGFyVjE3MywgZWFydGhWMTcxOiB1cGRhdGUuZWFydGhWMTcxLCBxdWVlbkh1bnRWMTYzOiB1cGRhdGUucXVlZW5IdW50VjE2MywgY2xhblNoaXBEb2NraW5nOiB1cGRhdGUuY2xhblNoaXBEb2NraW5nLCBjbGFuU2hpcE9wZXJhdGlvbnM6IHVwZGF0ZS5jbGFuU2hpcE9wZXJhdGlvbnMsIHdvbGZDYXN0bGU6IHVwZGF0ZS53b2xmQ2FzdGxlLCBwbGFuZXRBcnJpdmFsOiB1cGRhdGUucGxhbmV0QXJyaXZhbCwgcGxhbmV0QXJyaXZhbFJ1bjogdXBkYXRlLnBsYW5ldEFycml2YWxSdW4sIGV4cGVkaXRpb25Sb3N0ZXI6IHVwZGF0ZS5leHBlZGl0aW9uUm9zdGVyLCBzaGlwSW5zZXJ0aW9uRW5lcmd5OiB1cGRhdGUuc2hpcEluc2VydGlvbkVuZXJneSwgc2hpcEFwcGVhcmFuY2U6IHVwZGF0ZS5zaGlwQXBwZWFyYW5jZSwgcGxheWVyQW5jaG9yYWdlOiB1cGRhdGUucGxheWVyQW5jaG9yYWdlLCBtb2JpbGl0eVYxOiB1cGRhdGUubW9iaWxpdHlWMSwgbW91bnRzVjE1MzogdXBkYXRlLm1vdW50c1YxNTMsIG1vdW50UmlkZXNWMTU2OiB1cGRhdGUubW91bnRSaWRlc1YxNTYsIHRyb3BoeVR1dG9yaWFsVjY6IHVwZGF0ZS50cm9waHlUdXRvcmlhbFY2LCBob3VuZHNWMTQ3OiB1cGRhdGUuaG91bmRzVjE0NywgcHJvc3RoZXRpY3NWMTogdXBkYXRlLnByb3N0aGV0aWNzVjEsIHJlc2lkZW5jZVYxNDk6IHVwZGF0ZS5yZXNpZGVuY2VWMTQ5LCByZXNpZGVuY2VMaWZlVjE1MDogdXBkYXRlLnJlc2lkZW5jZUxpZmVWMTUwLCBvcmlnaW5WMTUxOiB1cGRhdGUub3JpZ2luVjE1MSwgbGVnYWN5RmluYWxlUjI6IHVwZGF0ZS5sZWdhY3lGaW5hbGVSMiwgcmVzaWRlbmNlU2NlbmVzVjE1NDogdXBkYXRlLnJlc2lkZW5jZVNjZW5lc1YxNTQsIHBhdGhPYmplY3RzVjE1ODogdXBkYXRlLnBhdGhPYmplY3RzVjE1OCwgaGVyaXRhZ2VWMTUyOiB1cGRhdGUuaGVyaXRhZ2VWMTUyLCBoYXJkY29yZVYxNTU6IHVwZGF0ZS5oYXJkY29yZVYxNTUsIGJsYWNrR29kVjE2MjogdXBkYXRlLmJsYWNrR29kVjE2MiwgbWlub3JBcmNzVjE2MDogdXBkYXRlLm1pbm9yQXJjc1YxNjAsIHdhcnBFcG9jaHNWMTY1OiB1cGRhdGUud2FycEVwb2Noc1YxNjUsIHRhbnRhbHVzVjE2NDogdXBkYXRlLnRhbnRhbHVzVjE2NCB9KTsKICAgIGNvbnN0IHBlbmRpbmcgPSBwZW5kaW5nU29jaWFsV3JpdGVSZWYuY3VycmVudDsKICAgIGlmIChyZXNlcnZlQ2FwdHVyZVBlbmRpbmdVcGRhdGVSZWZWMS5jdXJyZW50ICE9PSBudWxsICYmIHJlc2VydmVDYXB0dXJlUGVuZGluZ1VwZGF0ZVJlZlYxLmN1cnJlbnQgIT09IHVwZGF0ZVNlcmlhbGl6ZWQpIHsKICAgICAgc2V0VG9hc3QoIkxlIGdlc3RlIGRlIGNhcHR1cmUgYXR0ZW5kIHNhIGNvbmZpcm1hdGlvbi4gUlx4RTllc3NhaWUgc29uIGVucmVnaXN0cmVtZW50IGF2YW50IHVuZSBhdXRyZSBhY3Rpb24uIik7CiAgICAgIHJldHVybiBmYWxzZTsKICAgIH0KICAgIGlmIChwZW5kaW5nKSB7CiAgICAgIGlmIChyZXNlcnZlSW50YWtlU3RhdGVDaGFuZ2VkVjEocGVuZGluZy5hdHRlbXB0LnNhdmUsIGN1cnJlbnQpKSB7CiAgICAgICAgdHJhY2tSZXNlcnZlQ2FwdHVyZVdyaXRlVjEocGVuZGluZy51cGRhdGVTZXJpYWxpemVkKTsKICAgICAgICBpZiAocGVuZGluZy51cGRhdGVTZXJpYWxpemVkICE9PSB1cGRhdGVTZXJpYWxpemVkKSB7CiAgICAgICAgICBzZXRUb2FzdCgiTGUgZ2VzdGUgZGUgY2FwdHVyZSBhdHRlbmQgc2EgY29uZmlybWF0aW9uLiBSXHhFOWVzc2FpZSBzb24gZW5yZWdpc3RyZW1lbnQgYXZhbnQgdW5lIGF1dHJlIGFjdGlvbi4iKTsKICAgICAgICAgIHJldHVybiBmYWxzZTsKICAgICAgICB9CiAgICAgIH0KICAgICAgY29uc3QgcmVjb3ZlcmVkID0gcmVjb25jaWxlU2F2ZVdyaXRlKHBlbmRpbmcuYXR0ZW1wdCwgY3VycmVudC5jcmVhdGVkQXQpOwogICAgICBpZiAocmVjb3ZlcmVkLnN0YXR1cyA9PT0gInJlZnVzZWQiKSB7CiAgICAgICAgaWYgKHBlbmRpbmcuYXR0ZW1wdC5zYXZlLmNyZWF0ZWRBdCAhPT0gY3VycmVudC5jcmVhdGVkQXQpIHsKICAgICAgICAgIHBlbmRpbmdTb2NpYWxXcml0ZVJlZi5jdXJyZW50ID0gbnVsbDsKICAgICAgICAgIHRyYWNrUmVzZXJ2ZUNhcHR1cmVXcml0ZVYxKG51bGwpOwogICAgICAgIH0KICAgICAgICBzZXRTYXZlRmFpbHVyZShyZWNvdmVyZWQuZmFpbHVyZSk7CiAgICAgICAgc2V0VG9hc3QoIlNhdXZlZ2FyZGUgcHJceEU5Y1x4RTlkZW50ZSBub24gY29uZmlybVx4RTllIDogYXVjdW5lIGF1dHJlIHByb2dyZXNzaW9uIG5cdTIwMTlhIFx4RTl0XHhFOSByZW1wbGFjXHhFOWUuIFJceEU5ZXNzYWllIGFwclx4RThzIHZceEU5cmlmaWNhdGlvbiBkZSBsYSBjYW1wYWduZS4iKTsKICAgICAgICByZXR1cm4gZmFsc2U7CiAgICAgIH0KICAgICAgcGVuZGluZ1NvY2lhbFdyaXRlUmVmLmN1cnJlbnQgPSBudWxsOwogICAgICBpZiAocmVjb3ZlcmVkLnN0YXR1cyA9PT0gImNvbmZpcm1lZCIpIHsKICAgICAgICB0cmFja1Jlc2VydmVDYXB0dXJlV3JpdGVWMShudWxsKTsKICAgICAgICBzYXZlUmVmLmN1cnJlbnQgPSByZWNvdmVyZWQuc2F2ZTsKICAgICAgICBzZXRTYXZlKHJlY292ZXJlZC5zYXZlKTsKICAgICAgICBzZXRTYXZlRmFpbHVyZShudWxsKTsKICAgICAgICBpZiAocGVuZGluZy51cGRhdGVTZXJpYWxpemVkID09PSB1cGRhdGVTZXJpYWxpemVkKSByZXR1cm4gdHJ1ZTsKICAgICAgICBzZXRUb2FzdCgiU2F1dmVnYXJkZSBwclx4RTljXHhFOWRlbnRlIHJceEU5Y3VwXHhFOXJceEU5ZS4gUlx4RTllc3NhaWUgY2V0dGUgbm91dmVsbGUgYWN0aW9uIGRlcHVpcyBsZSBkb3NzaWVyIGFjdHVhbGlzXHhFOS4iKTsKICAgICAgICByZXR1cm4gZmFsc2U7CiAgICAgIH0KICAgIH0KICAgIGxldCBuZXh0ID0geyAuLi5jdXJyZW50LCAuLi51cGRhdGUgfTsKICAgIGlmICh1cGRhdGUucHJvbG9ndWUgJiYgdHJpYnVuYWxCbG9ja3NDaHJvbmljbGVQcm9tb3Rpb25WMTQ3KAogICAgICBjdXJyZW50LnRyaWJ1bmFsVjE0NywKICAgICAgZ2V0Q2hyb25pY2xlUmFuayhjdXJyZW50LnByb2xvZ3VlPy5jaHJvbmljbGUpLAogICAgICBnZXRDaHJvbmljbGVSYW5rKHVwZGF0ZS5wcm9sb2d1ZS5jaHJvbmljbGUpCiAgICApKSB7CiAgICAgIHNldFRvYXN0KCJMZSByYW5nIGVzdCBnZWxceEU5LiBUZXJtaW5lIGxhIHJceEU5cGFyYXRpb24gYXZhbnQgZGUgdmFsaWRlciBjZSByaXRlLiIpOwogICAgICByZXR1cm4gZmFsc2U7CiAgICB9CiAgICBjb25zdCBzZXNzaW9uID0gYWN0aXZlSHVudFNlc3Npb25SZWYuY3VycmVudDsKICAgIGlmIChzZXNzaW9uICYmIGlzRXhwbG9yYXRpb25NaXNzaW9uKHNlc3Npb24ubWlzc2lvbklkKSkgewogICAgICBjb25zdCBmYWlsdXJlMiA9IGV4cGxvcmF0aW9uV3JpdGVGYWlsdXJlKHNlc3Npb24sIG5leHQsIHJlY29uY2lsZUh1bnRXcml0ZSgpKTsKICAgICAgaWYgKGZhaWx1cmUyKSB7CiAgICAgICAgc2V0U2F2ZUZhaWx1cmUoZmFpbHVyZTIpOwogICAgICAgIHJldHVybiBmYWxzZTsKICAgICAgfQogICAgfQogICAgY29uc3QgbmV4dFRpbWUgPSBjb25maXJtZWRNYWlubGluZVllYXJWMShuZXh0KSwgcHJldmlvdXNUaW1lID0gY29uZmlybWVkTWFpbmxpbmVZZWFyVjEoY3VycmVudCk7CiAgICBjb25zdCBzdGFnZWRCZWZvcmUgPSB7IC4uLm5leHQsIHNwYWNlUm91dGVzVjE1OTogY3VycmVudC5zcGFjZVJvdXRlc1YxNTkgfTsKICAgIGNvbnN0IGludGVncml0eUlzc3VlID0gbmV4dFRpbWUgIT09IHByZXZpb3VzVGltZSA/IHRlbXBvcmFsSGlzdG9yaWNhbFNhdmVJbnRlZ3JpdHlWMShzdGFnZWRCZWZvcmUsIG5leHRUaW1lKSA6IG51bGw7CiAgICBpZiAoaW50ZWdyaXR5SXNzdWUpIHsKICAgICAgc2V0VG9hc3QoaW50ZWdyaXR5SXNzdWUpOwogICAgICByZXR1cm4gZmFsc2U7CiAgICB9CiAgICBjb25zdCBsb3NzID0gbmV4dFRpbWUgIT09IHByZXZpb3VzVGltZSA/IHRlbXBvcmFsRGVwYXJ0dXJlV2FybmluZ1YxKHN0YWdlZEJlZm9yZSwgbmV4dFRpbWUpIDogbnVsbDsKICAgIGlmIChsb3NzICYmICF0ZW1wb3JhbENvbnNlbnRNYXRjaGVzVjEocmV2aWV3ZWRUZW1wb3JhbCwgbG9zcywgcmV2aWV3ZWRUZW1wb3JhbD8udHJpcElkID8/ICIiKSkgewogICAgICBjb25zdCBleGlzdGluZyA9IHBlbmRpbmdUZW1wb3JhbFByb2dyZXNzaW9uUmVmVjEuY3VycmVudDsKICAgICAgaWYgKCFleGlzdGluZykgewogICAgICAgIGNvbnN0IHBlbmRpbmcyID0gewogICAgICAgICAgdXBkYXRlOiBzdHJ1Y3R1cmVkQ2xvbmUodXBkYXRlKSwKICAgICAgICAgIGZpbmdlcnByaW50OiB0ZW1wb3JhbFdhcm5pbmdGaW5nZXJwcmludFYxKGN1cnJlbnQpLAogICAgICAgICAgd2FybmluZzogbG9zcwogICAgICAgIH07CiAgICAgICAgcGVuZGluZ1RlbXBvcmFsUHJvZ3Jlc3Npb25SZWZWMS5jdXJyZW50ID0gcGVuZGluZzI7CiAgICAgICAgc2V0UGVuZGluZ1RlbXBvcmFsUHJvZ3Jlc3Npb25WMShwZW5kaW5nMik7CiAgICAgIH0KICAgICAgc2V0VG9hc3QoIkNlIHJpdGUgb3UgY2V0dGUgbWlzc2lvbiBtb2RpZmllIGwnXHhFOXBvcXVlIGV0IGZlcmFpdCBwYXJ0aXIgZGVzIGNvbXBhZ25vbnMuIENvbmZpcm1lIG91IGFubnVsZSBkYW5zIGwnYXZlcnRpc3NlbWVudC4iKTsKICAgICAgcmV0dXJuIGZhbHNlOwogICAgfQogICAgaWYgKGxvc3MpIHsKICAgICAgY29uc3QgYmxvY2tlZCA9IHRlbXBvcmFsRGVwYXJ0dXJlUHJlZmxpZ2h0QmxvY2tWMShzdGFnZWRCZWZvcmUsIGxvc3MpOwogICAgICBpZiAoYmxvY2tlZCkgewogICAgICAgIHNldFRvYXN0KGJsb2NrZWQpOwogICAgICAgIHJldHVybiBmYWxzZTsKICAgICAgfQogICAgICBpZiAoIW5leHQuc3BhY2VSb3V0ZXNWMTU5IHx8IGluc3BlY3RTcGFjZVJvdXRlc1YxNTkobmV4dC5zcGFjZVJvdXRlc1YxNTksIGN1cnJlbnQuY3JlYXRlZEF0KS5zdGF0dXMgIT09ICJ2YWxpZCIpIHsKICAgICAgICBzZXRUb2FzdCgiTGUgbm91dmVhdSByZWdpc3RyZSB0ZW1wb3JlbCBuJ2VzdCBwYXMgdmFsaWRceEU5LiBSaWVuIG4nYSBceEU5dFx4RTkgXHhFOWNyaXQuIik7CiAgICAgICAgcmV0dXJuIGZhbHNlOwogICAgICB9CiAgICAgIGNvbnN0IGRlcGFydHVyZSA9IGhpc3RvcmljYWxEZXBhcnR1cmVPbkFycml2YWxWMShzdGFnZWRCZWZvcmUsIG5leHQuc3BhY2VSb3V0ZXNWMTU5KTsKICAgICAgaWYgKCFkZXBhcnR1cmUuYWNjZXB0ZWQpIHsKICAgICAgICBzZXRUb2FzdChkZXBhcnR1cmUucmVhc29uKTsKICAgICAgICByZXR1cm4gZmFsc2U7CiAgICAgIH0KICAgICAgbmV4dCA9IHsgLi4ubmV4dCwgLi4uZGVwYXJ0dXJlLnBhdGNoIH07CiAgICB9CiAgICBjb25zdCByZXN1bHQgPSB3cml0ZVNhdmVXaXRoU3RhdHVzKG5leHQpOwogICAgc2V0U2F2ZUZhaWx1cmUocmVzdWx0LmZhaWx1cmUpOwogICAgaWYgKCFyZXN1bHQucGVyc2lzdGVkKSB7CiAgICAgIGlmIChyZXN1bHQuZmFpbHVyZSA9PT0gIndyaXRlLWZhaWxlZCIpIHBlbmRpbmdTb2NpYWxXcml0ZVJlZi5jdXJyZW50ID0geyBhdHRlbXB0OiByZXN1bHQsIHVwZGF0ZVNlcmlhbGl6ZWQgfTsKICAgICAgaWYgKHJlc2VydmVJbnRha2VTdGF0ZUNoYW5nZWRWMShuZXh0LCBjdXJyZW50KSkgdHJhY2tSZXNlcnZlQ2FwdHVyZVdyaXRlVjEodXBkYXRlU2VyaWFsaXplZCk7CiAgICAgIHJldHVybiBmYWxzZTsKICAgIH0KICAgIHRyYWNrUmVzZXJ2ZUNhcHR1cmVXcml0ZVYxKG51bGwpOwogICAgc2F2ZVJlZi5jdXJyZW50ID0gcmVzdWx0LnNhdmU7CiAgICBzZXRTYXZlKHJlc3VsdC5zYXZlKTsKICAgIHJldHVybiB0cnVlOwogIH07CiAgcmV0dXJuIHsKICAgIGFjdDogcGVyc2lzdFNvY2lhbFByb2dyZXNzLAogICAgZW5kU2Vzc2lvbigpIHsKICAgICAgc2Vzc2lvbkFsaXZlUmVmLmN1cnJlbnQgPSBmYWxzZTsKICAgIH0sCiAgICBzZXRQZW5kaW5nVHJvcGh5KHJlY2VpcHQpIHsKICAgICAgcGVuZGluZ1Ryb3BoeUNvbW1pdFJlZi5jdXJyZW50ID0gcmVjZWlwdDsKICAgIH0sCiAgICBnZXQgcGVuZGluZ1Ryb3BoeSgpIHsKICAgICAgcmV0dXJuIHBlbmRpbmdUcm9waHlDb21taXRSZWYuY3VycmVudDsKICAgIH0sCiAgICBnZXQgc2F2ZSgpIHsKICAgICAgcmV0dXJuIHNhdmVSZWYuY3VycmVudDsKICAgIH0sCiAgICBnZXQgcmVuZGVyZWQoKSB7CiAgICAgIHJldHVybiByZW5kZXJlZDsKICAgIH0sCiAgICBnZXQgZmFpbHVyZSgpIHsKICAgICAgcmV0dXJuIGZhaWx1cmU7CiAgICB9LAogICAgZ2V0IHRvYXN0KCkgewogICAgICByZXR1cm4gdG9hc3Q7CiAgICB9LAogICAgcmVwbGFjZUxvY2FsKG5leHQpIHsKICAgICAgc2F2ZVJlZi5jdXJyZW50ID0gbmV4dDsKICAgICAgcmVuZGVyZWQgPSBuZXh0OwogICAgfQogIH07Cn0KZXhwb3J0IHsKICBtb3VudAp9Owo=:39:5)
+    TestContext.<anonymous> (file:///workspace/scratch/cd3bf84d4652/yautja-reserve/tests/save-social-reconciliation.test.mjs:237:26)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    Test.postRun (node:internal/test_runner/test:1542:19)
+    Test.run (node:internal/test_runner/test:1467:12)
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+  ...
+# Subtest: GameClient also requires a fresh action when a different social subsystem triggered recovery
+not ok 387 - GameClient also requires a fresh action when a different social subsystem triggered recovery
+  ---
+  duration_ms: 1.869516
+  type: 'test'
+  location: '/workspace/scratch/cd3bf84d4652/yautja-reserve/tests/save-social-reconciliation.test.mjs:251:1'
+  failureType: 'testCodeFailure'
+  error: 'reserveCapturePendingUpdateRefV1 is not defined'
+  code: 'ERR_TEST_FAILURE'
+  name: 'ReferenceError'
+  stack: |-
+    Object.persistSocialProgress [as act] (data:text/javascript;base64,ZnVuY3Rpb24gbW91bnQoaW5pdGlhbCwgYXBpLCBzdG9yYWdlLCBrZXkpIHsKICBjb25zdCBzYXZlUmVmID0geyBjdXJyZW50OiBpbml0aWFsIH07CiAgY29uc3QgeyBjb25maXJtZWRNYWlubGluZVllYXJWMSB9ID0gYXBpOwogIGNvbnN0IHNlc3Npb25BbGl2ZVJlZiA9IHsgY3VycmVudDogdHJ1ZSB9OwogIGxldCByZW5kZXJlZCA9IGluaXRpYWwsIGZhaWx1cmUgPSBudWxsLCB0b2FzdCA9ICIiOwogIGNvbnN0IHVzZVJlZiA9IChjdXJyZW50KSA9PiAoeyBjdXJyZW50IH0pOwogIGNvbnN0IHVzZUNhbGxiYWNrID0gKGNhbGxiYWNrKSA9PiBjYWxsYmFjazsKICBjb25zdCBwZW5kaW5nVHJvcGh5Q29tbWl0UmVmID0geyBjdXJyZW50OiBudWxsIH07CiAgY29uc3QgcGVuZGluZ1Rlcm1pbmFsUnVuUmVmID0geyBjdXJyZW50OiBudWxsIH07CiAgY29uc3QgYWN0aXZlSHVudFNlc3Npb25SZWYgPSB7IGN1cnJlbnQ6IG51bGwgfTsKICBjb25zdCBpc0V4cGxvcmF0aW9uTWlzc2lvbiA9ICgpID0+IGZhbHNlOwogIGNvbnN0IGV4cGxvcmF0aW9uV3JpdGVGYWlsdXJlID0gKCkgPT4gbnVsbDsKICBjb25zdCByZWNvbmNpbGVIdW50V3JpdGUgPSAoKSA9PiBudWxsOwogIGNvbnN0IHNldFNhdmUgPSAobmV4dCkgPT4gewogICAgcmVuZGVyZWQgPSBuZXh0OwogIH07CiAgY29uc3Qgc2V0U2F2ZUZhaWx1cmUgPSAobmV4dCkgPT4gewogICAgZmFpbHVyZSA9IG5leHQ7CiAgfTsKICBjb25zdCBzZXRUb2FzdCA9IChuZXh0KSA9PiB7CiAgICB0b2FzdCA9IG5leHQ7CiAgfTsKICBjb25zdCB3cml0ZVNhdmVXaXRoU3RhdHVzID0gKG5leHQpID0+IGFwaS53cml0ZVNhdmVXaXRoU3RhdHVzKG5leHQsIHN0b3JhZ2UsIGtleSk7CiAgY29uc3QgcmVjb25jaWxlU2F2ZVdyaXRlID0gKGF0dGVtcHQsIG93bmVyKSA9PiBhcGkucmVjb25jaWxlU2F2ZVdyaXRlKGF0dGVtcHQsIG93bmVyLCBzdG9yYWdlLCBrZXkpOwogIGNvbnN0IHBlbmRpbmdTb2NpYWxXcml0ZVJlZiA9IHVzZVJlZihudWxsKTsKICBjb25zdCBwZXJzaXN0U29jaWFsUHJvZ3Jlc3MgPSAodXBkYXRlLCByZXZpZXdlZFRlbXBvcmFsKSA9PiB7CiAgICBpZiAoIXNlc3Npb25BbGl2ZVJlZi5jdXJyZW50KSByZXR1cm4gZmFsc2U7CiAgICBjb25zdCBjdXJyZW50ID0gc2F2ZVJlZi5jdXJyZW50OwogICAgaWYgKHBlbmRpbmdUcm9waHlDb21taXRSZWYuY3VycmVudCkgewogICAgICBzZXRUb2FzdCgiQ29uZmlybWV6IGxhIHNhdXZlZ2FyZGUgZHUgcml0ZSBhdmFudCBkZSBtb2RpZmllciBsYSBjYW1wYWduZS4iKTsKICAgICAgcmV0dXJuIGZhbHNlOwogICAgfQogICAgaWYgKHBlbmRpbmdUZXJtaW5hbFJ1blJlZi5jdXJyZW50KSB7CiAgICAgIHNldFRvYXN0KCJUZXJtaW5lIGxhIHNhdXZlZ2FyZGUgZHUgclx4RTlzdWx0YXQgZGUgY2hhc3NlIGF2YW50IGRlIHBvdXJzdWl2cmUgbGUgZG9zc2llci4iKTsKICAgICAgcmV0dXJuIGZhbHNlOwogICAgfQogICAgY29uc3QgdXBkYXRlU2VyaWFsaXplZCA9IEpTT04uc3RyaW5naWZ5KHsgY29kZXg6IHVwZGF0ZS5jb2RleCwgYmFkbGFuZHNOYXRpdmVWMTogdXBkYXRlLmJhZGxhbmRzTmF0aXZlVjEsIHN1cHBvcnRGYWNpbGl0aWVzVjI6IHVwZGF0ZS5zdXBwb3J0RmFjaWxpdGllc1YyLCBmaWVsZFN1cHBseVYzOiB1cGRhdGUuZmllbGRTdXBwbHlWMywgbG9hZG91dDogdXBkYXRlLmxvYWRvdXQsIGFwcGVhcmFuY2U6IHVwZGF0ZS5hcHBlYXJhbmNlLCBwcm9sb2d1ZTogdXBkYXRlLnByb2xvZ3VlLCB3YXJOYXJyYXRpdmVSMk0wMzU6IHVwZGF0ZS53YXJOYXJyYXRpdmVSMk0wMzUsIHdhckNvbnF1ZXN0UjJNMDM3OiB1cGRhdGUud2FyQ29ucXVlc3RSMk0wMzcsIGJsb29kZWRUZW1wbGVWMTc0OiB1cGRhdGUuYmxvb2RlZFRlbXBsZVYxNzQsIGVsaXRlUmVjb2duaXRpb25WMTc0OiB1cGRhdGUuZWxpdGVSZWNvZ25pdGlvblYxNzQsIGJ1cmllZENyYWRsZTogdXBkYXRlLmJ1cmllZENyYWRsZSwgZWxkZXJQYXNzYWdlSnVkZ21lbnRWMTY4OiB1cGRhdGUuZWxkZXJQYXNzYWdlSnVkZ21lbnRWMTY4LCBlbGRlcldvcmtzaG9wVjE3MjogdXBkYXRlLmVsZGVyV29ya3Nob3BWMTcyLCBjb21wYW5pb25SZXNpZGVuY2U6IHVwZGF0ZS5jb21wYW5pb25SZXNpZGVuY2UsIGNsYW5TaGlwSW5jaWRlbnRzOiB1cGRhdGUuY2xhblNoaXBJbmNpZGVudHMsIGNsYW5TaGlwVHJvcGh5SGVhcmluZzogdXBkYXRlLmNsYW5TaGlwVHJvcGh5SGVhcmluZywgY2xhblNoaXBSZXR1cm5Fc2NvcnQ6IHVwZGF0ZS5jbGFuU2hpcFJldHVybkVzY29ydCwgaW52ZW50b3J5OiB1cGRhdGUuaW52ZW50b3J5LCBwcm9maWxlOiB1cGRhdGUucHJvZmlsZSwgaG9tZXdvcmxkOiB1cGRhdGUuaG9tZXdvcmxkLCBqdXN0aWNlOiB1cGRhdGUuanVzdGljZSwgdHJpYnVuYWxWMTQ3OiB1cGRhdGUudHJpYnVuYWxWMTQ3LCBnYW1lUmVzZXJ2ZVY2NjogdXBkYXRlLmdhbWVSZXNlcnZlVjY2LCByZXNlcnZlSHVudFYxOiB1cGRhdGUucmVzZXJ2ZUh1bnRWMSwgbGFzdExvb2tzOiB1cGRhdGUubGFzdExvb2tzLCBjbGFuTGVhZGVyVjIxMjogdXBkYXRlLmNsYW5MZWFkZXJWMjEyLCBlbmRnYW1lVjIxMzogdXBkYXRlLmVuZGdhbWVWMjEzLCBob21ld29ybGRXaWxkc1YyMjk6IHVwZGF0ZS5ob21ld29ybGRXaWxkc1YyMjksIGhvbWV3b3JsZEh1bnRzVjI0MjogdXBkYXRlLmhvbWV3b3JsZEh1bnRzVjI0MiwgaG9tZXdvcmxkSHVudENvbnRlbnRWMjQzOiB1cGRhdGUuaG9tZXdvcmxkSHVudENvbnRlbnRWMjQzLCBob21ld29ybGRRdWVzdHNWMjQ0OiB1cGRhdGUuaG9tZXdvcmxkUXVlc3RzVjI0NCwgaG9tZXdvcmxkUXVlc3RzVjI0NTogdXBkYXRlLmhvbWV3b3JsZFF1ZXN0c1YyNDUsIHJlc2VydmVTdXJ2ZXk6IHVwZGF0ZS5yZXNlcnZlU3VydmV5LCBob21ld29ybGRQYXNzYWdlVjY3OiB1cGRhdGUuaG9tZXdvcmxkUGFzc2FnZVY2NywgaG9tZXdvcmxkUmVnaW9uVjY4OiB1cGRhdGUuaG9tZXdvcmxkUmVnaW9uVjY4LCBzaGlwUHJlcGFyYXRpb25WODg6IHVwZGF0ZS5zaGlwUHJlcGFyYXRpb25WODgsIHNoaXBBY3F1aXNpdGlvblY4OTogdXBkYXRlLnNoaXBBY3F1aXNpdGlvblY4OSwgZ2F1bnRsZXRWMTM0OiB1cGRhdGUuZ2F1bnRsZXRWMTM0LCBzcGFjZVJvdXRlc1YxNTk6IHVwZGF0ZS5zcGFjZVJvdXRlc1YxNTksIHNwYWNlQm9hcmRpbmdKb3VybmFsVjI6IHVwZGF0ZS5zcGFjZUJvYXJkaW5nSm91cm5hbFYyLCBzcGFjZUJvYXJkaW5nUmVzdW1lVjQ6IHVwZGF0ZS5zcGFjZUJvYXJkaW5nUmVzdW1lVjQsIGZpcnN0SW50ZXJzdGVsbGFyVjE3MzogdXBkYXRlLmZpcnN0SW50ZXJzdGVsbGFyVjE3MywgZWFydGhWMTcxOiB1cGRhdGUuZWFydGhWMTcxLCBxdWVlbkh1bnRWMTYzOiB1cGRhdGUucXVlZW5IdW50VjE2MywgY2xhblNoaXBEb2NraW5nOiB1cGRhdGUuY2xhblNoaXBEb2NraW5nLCBjbGFuU2hpcE9wZXJhdGlvbnM6IHVwZGF0ZS5jbGFuU2hpcE9wZXJhdGlvbnMsIHdvbGZDYXN0bGU6IHVwZGF0ZS53b2xmQ2FzdGxlLCBwbGFuZXRBcnJpdmFsOiB1cGRhdGUucGxhbmV0QXJyaXZhbCwgcGxhbmV0QXJyaXZhbFJ1bjogdXBkYXRlLnBsYW5ldEFycml2YWxSdW4sIGV4cGVkaXRpb25Sb3N0ZXI6IHVwZGF0ZS5leHBlZGl0aW9uUm9zdGVyLCBzaGlwSW5zZXJ0aW9uRW5lcmd5OiB1cGRhdGUuc2hpcEluc2VydGlvbkVuZXJneSwgc2hpcEFwcGVhcmFuY2U6IHVwZGF0ZS5zaGlwQXBwZWFyYW5jZSwgcGxheWVyQW5jaG9yYWdlOiB1cGRhdGUucGxheWVyQW5jaG9yYWdlLCBtb2JpbGl0eVYxOiB1cGRhdGUubW9iaWxpdHlWMSwgbW91bnRzVjE1MzogdXBkYXRlLm1vdW50c1YxNTMsIG1vdW50UmlkZXNWMTU2OiB1cGRhdGUubW91bnRSaWRlc1YxNTYsIHRyb3BoeVR1dG9yaWFsVjY6IHVwZGF0ZS50cm9waHlUdXRvcmlhbFY2LCBob3VuZHNWMTQ3OiB1cGRhdGUuaG91bmRzVjE0NywgcHJvc3RoZXRpY3NWMTogdXBkYXRlLnByb3N0aGV0aWNzVjEsIHJlc2lkZW5jZVYxNDk6IHVwZGF0ZS5yZXNpZGVuY2VWMTQ5LCByZXNpZGVuY2VMaWZlVjE1MDogdXBkYXRlLnJlc2lkZW5jZUxpZmVWMTUwLCBvcmlnaW5WMTUxOiB1cGRhdGUub3JpZ2luVjE1MSwgbGVnYWN5RmluYWxlUjI6IHVwZGF0ZS5sZWdhY3lGaW5hbGVSMiwgcmVzaWRlbmNlU2NlbmVzVjE1NDogdXBkYXRlLnJlc2lkZW5jZVNjZW5lc1YxNTQsIHBhdGhPYmplY3RzVjE1ODogdXBkYXRlLnBhdGhPYmplY3RzVjE1OCwgaGVyaXRhZ2VWMTUyOiB1cGRhdGUuaGVyaXRhZ2VWMTUyLCBoYXJkY29yZVYxNTU6IHVwZGF0ZS5oYXJkY29yZVYxNTUsIGJsYWNrR29kVjE2MjogdXBkYXRlLmJsYWNrR29kVjE2MiwgbWlub3JBcmNzVjE2MDogdXBkYXRlLm1pbm9yQXJjc1YxNjAsIHdhcnBFcG9jaHNWMTY1OiB1cGRhdGUud2FycEVwb2Noc1YxNjUsIHRhbnRhbHVzVjE2NDogdXBkYXRlLnRhbnRhbHVzVjE2NCB9KTsKICAgIGNvbnN0IHBlbmRpbmcgPSBwZW5kaW5nU29jaWFsV3JpdGVSZWYuY3VycmVudDsKICAgIGlmIChyZXNlcnZlQ2FwdHVyZVBlbmRpbmdVcGRhdGVSZWZWMS5jdXJyZW50ICE9PSBudWxsICYmIHJlc2VydmVDYXB0dXJlUGVuZGluZ1VwZGF0ZVJlZlYxLmN1cnJlbnQgIT09IHVwZGF0ZVNlcmlhbGl6ZWQpIHsKICAgICAgc2V0VG9hc3QoIkxlIGdlc3RlIGRlIGNhcHR1cmUgYXR0ZW5kIHNhIGNvbmZpcm1hdGlvbi4gUlx4RTllc3NhaWUgc29uIGVucmVnaXN0cmVtZW50IGF2YW50IHVuZSBhdXRyZSBhY3Rpb24uIik7CiAgICAgIHJldHVybiBmYWxzZTsKICAgIH0KICAgIGlmIChwZW5kaW5nKSB7CiAgICAgIGlmIChyZXNlcnZlSW50YWtlU3RhdGVDaGFuZ2VkVjEocGVuZGluZy5hdHRlbXB0LnNhdmUsIGN1cnJlbnQpKSB7CiAgICAgICAgdHJhY2tSZXNlcnZlQ2FwdHVyZVdyaXRlVjEocGVuZGluZy51cGRhdGVTZXJpYWxpemVkKTsKICAgICAgICBpZiAocGVuZGluZy51cGRhdGVTZXJpYWxpemVkICE9PSB1cGRhdGVTZXJpYWxpemVkKSB7CiAgICAgICAgICBzZXRUb2FzdCgiTGUgZ2VzdGUgZGUgY2FwdHVyZSBhdHRlbmQgc2EgY29uZmlybWF0aW9uLiBSXHhFOWVzc2FpZSBzb24gZW5yZWdpc3RyZW1lbnQgYXZhbnQgdW5lIGF1dHJlIGFjdGlvbi4iKTsKICAgICAgICAgIHJldHVybiBmYWxzZTsKICAgICAgICB9CiAgICAgIH0KICAgICAgY29uc3QgcmVjb3ZlcmVkID0gcmVjb25jaWxlU2F2ZVdyaXRlKHBlbmRpbmcuYXR0ZW1wdCwgY3VycmVudC5jcmVhdGVkQXQpOwogICAgICBpZiAocmVjb3ZlcmVkLnN0YXR1cyA9PT0gInJlZnVzZWQiKSB7CiAgICAgICAgaWYgKHBlbmRpbmcuYXR0ZW1wdC5zYXZlLmNyZWF0ZWRBdCAhPT0gY3VycmVudC5jcmVhdGVkQXQpIHsKICAgICAgICAgIHBlbmRpbmdTb2NpYWxXcml0ZVJlZi5jdXJyZW50ID0gbnVsbDsKICAgICAgICAgIHRyYWNrUmVzZXJ2ZUNhcHR1cmVXcml0ZVYxKG51bGwpOwogICAgICAgIH0KICAgICAgICBzZXRTYXZlRmFpbHVyZShyZWNvdmVyZWQuZmFpbHVyZSk7CiAgICAgICAgc2V0VG9hc3QoIlNhdXZlZ2FyZGUgcHJceEU5Y1x4RTlkZW50ZSBub24gY29uZmlybVx4RTllIDogYXVjdW5lIGF1dHJlIHByb2dyZXNzaW9uIG5cdTIwMTlhIFx4RTl0XHhFOSByZW1wbGFjXHhFOWUuIFJceEU5ZXNzYWllIGFwclx4RThzIHZceEU5cmlmaWNhdGlvbiBkZSBsYSBjYW1wYWduZS4iKTsKICAgICAgICByZXR1cm4gZmFsc2U7CiAgICAgIH0KICAgICAgcGVuZGluZ1NvY2lhbFdyaXRlUmVmLmN1cnJlbnQgPSBudWxsOwogICAgICBpZiAocmVjb3ZlcmVkLnN0YXR1cyA9PT0gImNvbmZpcm1lZCIpIHsKICAgICAgICB0cmFja1Jlc2VydmVDYXB0dXJlV3JpdGVWMShudWxsKTsKICAgICAgICBzYXZlUmVmLmN1cnJlbnQgPSByZWNvdmVyZWQuc2F2ZTsKICAgICAgICBzZXRTYXZlKHJlY292ZXJlZC5zYXZlKTsKICAgICAgICBzZXRTYXZlRmFpbHVyZShudWxsKTsKICAgICAgICBpZiAocGVuZGluZy51cGRhdGVTZXJpYWxpemVkID09PSB1cGRhdGVTZXJpYWxpemVkKSByZXR1cm4gdHJ1ZTsKICAgICAgICBzZXRUb2FzdCgiU2F1dmVnYXJkZSBwclx4RTljXHhFOWRlbnRlIHJceEU5Y3VwXHhFOXJceEU5ZS4gUlx4RTllc3NhaWUgY2V0dGUgbm91dmVsbGUgYWN0aW9uIGRlcHVpcyBsZSBkb3NzaWVyIGFjdHVhbGlzXHhFOS4iKTsKICAgICAgICByZXR1cm4gZmFsc2U7CiAgICAgIH0KICAgIH0KICAgIGxldCBuZXh0ID0geyAuLi5jdXJyZW50LCAuLi51cGRhdGUgfTsKICAgIGlmICh1cGRhdGUucHJvbG9ndWUgJiYgdHJpYnVuYWxCbG9ja3NDaHJvbmljbGVQcm9tb3Rpb25WMTQ3KAogICAgICBjdXJyZW50LnRyaWJ1bmFsVjE0NywKICAgICAgZ2V0Q2hyb25pY2xlUmFuayhjdXJyZW50LnByb2xvZ3VlPy5jaHJvbmljbGUpLAogICAgICBnZXRDaHJvbmljbGVSYW5rKHVwZGF0ZS5wcm9sb2d1ZS5jaHJvbmljbGUpCiAgICApKSB7CiAgICAgIHNldFRvYXN0KCJMZSByYW5nIGVzdCBnZWxceEU5LiBUZXJtaW5lIGxhIHJceEU5cGFyYXRpb24gYXZhbnQgZGUgdmFsaWRlciBjZSByaXRlLiIpOwogICAgICByZXR1cm4gZmFsc2U7CiAgICB9CiAgICBjb25zdCBzZXNzaW9uID0gYWN0aXZlSHVudFNlc3Npb25SZWYuY3VycmVudDsKICAgIGlmIChzZXNzaW9uICYmIGlzRXhwbG9yYXRpb25NaXNzaW9uKHNlc3Npb24ubWlzc2lvbklkKSkgewogICAgICBjb25zdCBmYWlsdXJlMiA9IGV4cGxvcmF0aW9uV3JpdGVGYWlsdXJlKHNlc3Npb24sIG5leHQsIHJlY29uY2lsZUh1bnRXcml0ZSgpKTsKICAgICAgaWYgKGZhaWx1cmUyKSB7CiAgICAgICAgc2V0U2F2ZUZhaWx1cmUoZmFpbHVyZTIpOwogICAgICAgIHJldHVybiBmYWxzZTsKICAgICAgfQogICAgfQogICAgY29uc3QgbmV4dFRpbWUgPSBjb25maXJtZWRNYWlubGluZVllYXJWMShuZXh0KSwgcHJldmlvdXNUaW1lID0gY29uZmlybWVkTWFpbmxpbmVZZWFyVjEoY3VycmVudCk7CiAgICBjb25zdCBzdGFnZWRCZWZvcmUgPSB7IC4uLm5leHQsIHNwYWNlUm91dGVzVjE1OTogY3VycmVudC5zcGFjZVJvdXRlc1YxNTkgfTsKICAgIGNvbnN0IGludGVncml0eUlzc3VlID0gbmV4dFRpbWUgIT09IHByZXZpb3VzVGltZSA/IHRlbXBvcmFsSGlzdG9yaWNhbFNhdmVJbnRlZ3JpdHlWMShzdGFnZWRCZWZvcmUsIG5leHRUaW1lKSA6IG51bGw7CiAgICBpZiAoaW50ZWdyaXR5SXNzdWUpIHsKICAgICAgc2V0VG9hc3QoaW50ZWdyaXR5SXNzdWUpOwogICAgICByZXR1cm4gZmFsc2U7CiAgICB9CiAgICBjb25zdCBsb3NzID0gbmV4dFRpbWUgIT09IHByZXZpb3VzVGltZSA/IHRlbXBvcmFsRGVwYXJ0dXJlV2FybmluZ1YxKHN0YWdlZEJlZm9yZSwgbmV4dFRpbWUpIDogbnVsbDsKICAgIGlmIChsb3NzICYmICF0ZW1wb3JhbENvbnNlbnRNYXRjaGVzVjEocmV2aWV3ZWRUZW1wb3JhbCwgbG9zcywgcmV2aWV3ZWRUZW1wb3JhbD8udHJpcElkID8/ICIiKSkgewogICAgICBjb25zdCBleGlzdGluZyA9IHBlbmRpbmdUZW1wb3JhbFByb2dyZXNzaW9uUmVmVjEuY3VycmVudDsKICAgICAgaWYgKCFleGlzdGluZykgewogICAgICAgIGNvbnN0IHBlbmRpbmcyID0gewogICAgICAgICAgdXBkYXRlOiBzdHJ1Y3R1cmVkQ2xvbmUodXBkYXRlKSwKICAgICAgICAgIGZpbmdlcnByaW50OiB0ZW1wb3JhbFdhcm5pbmdGaW5nZXJwcmludFYxKGN1cnJlbnQpLAogICAgICAgICAgd2FybmluZzogbG9zcwogICAgICAgIH07CiAgICAgICAgcGVuZGluZ1RlbXBvcmFsUHJvZ3Jlc3Npb25SZWZWMS5jdXJyZW50ID0gcGVuZGluZzI7CiAgICAgICAgc2V0UGVuZGluZ1RlbXBvcmFsUHJvZ3Jlc3Npb25WMShwZW5kaW5nMik7CiAgICAgIH0KICAgICAgc2V0VG9hc3QoIkNlIHJpdGUgb3UgY2V0dGUgbWlzc2lvbiBtb2RpZmllIGwnXHhFOXBvcXVlIGV0IGZlcmFpdCBwYXJ0aXIgZGVzIGNvbXBhZ25vbnMuIENvbmZpcm1lIG91IGFubnVsZSBkYW5zIGwnYXZlcnRpc3NlbWVudC4iKTsKICAgICAgcmV0dXJuIGZhbHNlOwogICAgfQogICAgaWYgKGxvc3MpIHsKICAgICAgY29uc3QgYmxvY2tlZCA9IHRlbXBvcmFsRGVwYXJ0dXJlUHJlZmxpZ2h0QmxvY2tWMShzdGFnZWRCZWZvcmUsIGxvc3MpOwogICAgICBpZiAoYmxvY2tlZCkgewogICAgICAgIHNldFRvYXN0KGJsb2NrZWQpOwogICAgICAgIHJldHVybiBmYWxzZTsKICAgICAgfQogICAgICBpZiAoIW5leHQuc3BhY2VSb3V0ZXNWMTU5IHx8IGluc3BlY3RTcGFjZVJvdXRlc1YxNTkobmV4dC5zcGFjZVJvdXRlc1YxNTksIGN1cnJlbnQuY3JlYXRlZEF0KS5zdGF0dXMgIT09ICJ2YWxpZCIpIHsKICAgICAgICBzZXRUb2FzdCgiTGUgbm91dmVhdSByZWdpc3RyZSB0ZW1wb3JlbCBuJ2VzdCBwYXMgdmFsaWRceEU5LiBSaWVuIG4nYSBceEU5dFx4RTkgXHhFOWNyaXQuIik7CiAgICAgICAgcmV0dXJuIGZhbHNlOwogICAgICB9CiAgICAgIGNvbnN0IGRlcGFydHVyZSA9IGhpc3RvcmljYWxEZXBhcnR1cmVPbkFycml2YWxWMShzdGFnZWRCZWZvcmUsIG5leHQuc3BhY2VSb3V0ZXNWMTU5KTsKICAgICAgaWYgKCFkZXBhcnR1cmUuYWNjZXB0ZWQpIHsKICAgICAgICBzZXRUb2FzdChkZXBhcnR1cmUucmVhc29uKTsKICAgICAgICByZXR1cm4gZmFsc2U7CiAgICAgIH0KICAgICAgbmV4dCA9IHsgLi4ubmV4dCwgLi4uZGVwYXJ0dXJlLnBhdGNoIH07CiAgICB9CiAgICBjb25zdCByZXN1bHQgPSB3cml0ZVNhdmVXaXRoU3RhdHVzKG5leHQpOwogICAgc2V0U2F2ZUZhaWx1cmUocmVzdWx0LmZhaWx1cmUpOwogICAgaWYgKCFyZXN1bHQucGVyc2lzdGVkKSB7CiAgICAgIGlmIChyZXN1bHQuZmFpbHVyZSA9PT0gIndyaXRlLWZhaWxlZCIpIHBlbmRpbmdTb2NpYWxXcml0ZVJlZi5jdXJyZW50ID0geyBhdHRlbXB0OiByZXN1bHQsIHVwZGF0ZVNlcmlhbGl6ZWQgfTsKICAgICAgaWYgKHJlc2VydmVJbnRha2VTdGF0ZUNoYW5nZWRWMShuZXh0LCBjdXJyZW50KSkgdHJhY2tSZXNlcnZlQ2FwdHVyZVdyaXRlVjEodXBkYXRlU2VyaWFsaXplZCk7CiAgICAgIHJldHVybiBmYWxzZTsKICAgIH0KICAgIHRyYWNrUmVzZXJ2ZUNhcHR1cmVXcml0ZVYxKG51bGwpOwogICAgc2F2ZVJlZi5jdXJyZW50ID0gcmVzdWx0LnNhdmU7CiAgICBzZXRTYXZlKHJlc3VsdC5zYXZlKTsKICAgIHJldHVybiB0cnVlOwogIH07CiAgcmV0dXJuIHsKICAgIGFjdDogcGVyc2lzdFNvY2lhbFByb2dyZXNzLAogICAgZW5kU2Vzc2lvbigpIHsKICAgICAgc2Vzc2lvbkFsaXZlUmVmLmN1cnJlbnQgPSBmYWxzZTsKICAgIH0sCiAgICBzZXRQZW5kaW5nVHJvcGh5KHJlY2VpcHQpIHsKICAgICAgcGVuZGluZ1Ryb3BoeUNvbW1pdFJlZi5jdXJyZW50ID0gcmVjZWlwdDsKICAgIH0sCiAgICBnZXQgcGVuZGluZ1Ryb3BoeSgpIHsKICAgICAgcmV0dXJuIHBlbmRpbmdUcm9waHlDb21taXRSZWYuY3VycmVudDsKICAgIH0sCiAgICBnZXQgc2F2ZSgpIHsKICAgICAgcmV0dXJuIHNhdmVSZWYuY3VycmVudDsKICAgIH0sCiAgICBnZXQgcmVuZGVyZWQoKSB7CiAgICAgIHJldHVybiByZW5kZXJlZDsKICAgIH0sCiAgICBnZXQgZmFpbHVyZSgpIHsKICAgICAgcmV0dXJuIGZhaWx1cmU7CiAgICB9LAogICAgZ2V0IHRvYXN0KCkgewogICAgICByZXR1cm4gdG9hc3Q7CiAgICB9LAogICAgcmVwbGFjZUxvY2FsKG5leHQpIHsKICAgICAgc2F2ZVJlZi5jdXJyZW50ID0gbmV4dDsKICAgICAgcmVuZGVyZWQgPSBuZXh0OwogICAgfQogIH07Cn0KZXhwb3J0IHsKICBtb3VudAp9Owo=:39:5)
+    TestContext.<anonymous> (file:///workspace/scratch/cd3bf84d4652/yautja-reserve/tests/save-social-reconciliation.test.mjs:255:26)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    Test.postRun (node:internal/test_runner/test:1542:19)
+    Test.run (node:internal/test_runner/test:1467:12)
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: GameClient retries quota failures and continues to refuse a genuinely concurrent writer
+not ok 388 - GameClient retries quota failures and continues to refuse a genuinely concurrent writer
+  ---
+  duration_ms: 1.929378
+  type: 'test'
+  location: '/workspace/scratch/cd3bf84d4652/yautja-reserve/tests/save-social-reconciliation.test.mjs:265:1'
+  failureType: 'testCodeFailure'
+  error: 'reserveCapturePendingUpdateRefV1 is not defined'
+  code: 'ERR_TEST_FAILURE'
+  name: 'ReferenceError'
+  stack: |-
+    Object.persistSocialProgress [as act] (data:text/javascript;base64,ZnVuY3Rpb24gbW91bnQoaW5pdGlhbCwgYXBpLCBzdG9yYWdlLCBrZXkpIHsKICBjb25zdCBzYXZlUmVmID0geyBjdXJyZW50OiBpbml0aWFsIH07CiAgY29uc3QgeyBjb25maXJtZWRNYWlubGluZVllYXJWMSB9ID0gYXBpOwogIGNvbnN0IHNlc3Npb25BbGl2ZVJlZiA9IHsgY3VycmVudDogdHJ1ZSB9OwogIGxldCByZW5kZXJlZCA9IGluaXRpYWwsIGZhaWx1cmUgPSBudWxsLCB0b2FzdCA9ICIiOwogIGNvbnN0IHVzZVJlZiA9IChjdXJyZW50KSA9PiAoeyBjdXJyZW50IH0pOwogIGNvbnN0IHVzZUNhbGxiYWNrID0gKGNhbGxiYWNrKSA9PiBjYWxsYmFjazsKICBjb25zdCBwZW5kaW5nVHJvcGh5Q29tbWl0UmVmID0geyBjdXJyZW50OiBudWxsIH07CiAgY29uc3QgcGVuZGluZ1Rlcm1pbmFsUnVuUmVmID0geyBjdXJyZW50OiBudWxsIH07CiAgY29uc3QgYWN0aXZlSHVudFNlc3Npb25SZWYgPSB7IGN1cnJlbnQ6IG51bGwgfTsKICBjb25zdCBpc0V4cGxvcmF0aW9uTWlzc2lvbiA9ICgpID0+IGZhbHNlOwogIGNvbnN0IGV4cGxvcmF0aW9uV3JpdGVGYWlsdXJlID0gKCkgPT4gbnVsbDsKICBjb25zdCByZWNvbmNpbGVIdW50V3JpdGUgPSAoKSA9PiBudWxsOwogIGNvbnN0IHNldFNhdmUgPSAobmV4dCkgPT4gewogICAgcmVuZGVyZWQgPSBuZXh0OwogIH07CiAgY29uc3Qgc2V0U2F2ZUZhaWx1cmUgPSAobmV4dCkgPT4gewogICAgZmFpbHVyZSA9IG5leHQ7CiAgfTsKICBjb25zdCBzZXRUb2FzdCA9IChuZXh0KSA9PiB7CiAgICB0b2FzdCA9IG5leHQ7CiAgfTsKICBjb25zdCB3cml0ZVNhdmVXaXRoU3RhdHVzID0gKG5leHQpID0+IGFwaS53cml0ZVNhdmVXaXRoU3RhdHVzKG5leHQsIHN0b3JhZ2UsIGtleSk7CiAgY29uc3QgcmVjb25jaWxlU2F2ZVdyaXRlID0gKGF0dGVtcHQsIG93bmVyKSA9PiBhcGkucmVjb25jaWxlU2F2ZVdyaXRlKGF0dGVtcHQsIG93bmVyLCBzdG9yYWdlLCBrZXkpOwogIGNvbnN0IHBlbmRpbmdTb2NpYWxXcml0ZVJlZiA9IHVzZVJlZihudWxsKTsKICBjb25zdCBwZXJzaXN0U29jaWFsUHJvZ3Jlc3MgPSAodXBkYXRlLCByZXZpZXdlZFRlbXBvcmFsKSA9PiB7CiAgICBpZiAoIXNlc3Npb25BbGl2ZVJlZi5jdXJyZW50KSByZXR1cm4gZmFsc2U7CiAgICBjb25zdCBjdXJyZW50ID0gc2F2ZVJlZi5jdXJyZW50OwogICAgaWYgKHBlbmRpbmdUcm9waHlDb21taXRSZWYuY3VycmVudCkgewogICAgICBzZXRUb2FzdCgiQ29uZmlybWV6IGxhIHNhdXZlZ2FyZGUgZHUgcml0ZSBhdmFudCBkZSBtb2RpZmllciBsYSBjYW1wYWduZS4iKTsKICAgICAgcmV0dXJuIGZhbHNlOwogICAgfQogICAgaWYgKHBlbmRpbmdUZXJtaW5hbFJ1blJlZi5jdXJyZW50KSB7CiAgICAgIHNldFRvYXN0KCJUZXJtaW5lIGxhIHNhdXZlZ2FyZGUgZHUgclx4RTlzdWx0YXQgZGUgY2hhc3NlIGF2YW50IGRlIHBvdXJzdWl2cmUgbGUgZG9zc2llci4iKTsKICAgICAgcmV0dXJuIGZhbHNlOwogICAgfQogICAgY29uc3QgdXBkYXRlU2VyaWFsaXplZCA9IEpTT04uc3RyaW5naWZ5KHsgY29kZXg6IHVwZGF0ZS5jb2RleCwgYmFkbGFuZHNOYXRpdmVWMTogdXBkYXRlLmJhZGxhbmRzTmF0aXZlVjEsIHN1cHBvcnRGYWNpbGl0aWVzVjI6IHVwZGF0ZS5zdXBwb3J0RmFjaWxpdGllc1YyLCBmaWVsZFN1cHBseVYzOiB1cGRhdGUuZmllbGRTdXBwbHlWMywgbG9hZG91dDogdXBkYXRlLmxvYWRvdXQsIGFwcGVhcmFuY2U6IHVwZGF0ZS5hcHBlYXJhbmNlLCBwcm9sb2d1ZTogdXBkYXRlLnByb2xvZ3VlLCB3YXJOYXJyYXRpdmVSMk0wMzU6IHVwZGF0ZS53YXJOYXJyYXRpdmVSMk0wMzUsIHdhckNvbnF1ZXN0UjJNMDM3OiB1cGRhdGUud2FyQ29ucXVlc3RSMk0wMzcsIGJsb29kZWRUZW1wbGVWMTc0OiB1cGRhdGUuYmxvb2RlZFRlbXBsZVYxNzQsIGVsaXRlUmVjb2duaXRpb25WMTc0OiB1cGRhdGUuZWxpdGVSZWNvZ25pdGlvblYxNzQsIGJ1cmllZENyYWRsZTogdXBkYXRlLmJ1cmllZENyYWRsZSwgZWxkZXJQYXNzYWdlSnVkZ21lbnRWMTY4OiB1cGRhdGUuZWxkZXJQYXNzYWdlSnVkZ21lbnRWMTY4LCBlbGRlcldvcmtzaG9wVjE3MjogdXBkYXRlLmVsZGVyV29ya3Nob3BWMTcyLCBjb21wYW5pb25SZXNpZGVuY2U6IHVwZGF0ZS5jb21wYW5pb25SZXNpZGVuY2UsIGNsYW5TaGlwSW5jaWRlbnRzOiB1cGRhdGUuY2xhblNoaXBJbmNpZGVudHMsIGNsYW5TaGlwVHJvcGh5SGVhcmluZzogdXBkYXRlLmNsYW5TaGlwVHJvcGh5SGVhcmluZywgY2xhblNoaXBSZXR1cm5Fc2NvcnQ6IHVwZGF0ZS5jbGFuU2hpcFJldHVybkVzY29ydCwgaW52ZW50b3J5OiB1cGRhdGUuaW52ZW50b3J5LCBwcm9maWxlOiB1cGRhdGUucHJvZmlsZSwgaG9tZXdvcmxkOiB1cGRhdGUuaG9tZXdvcmxkLCBqdXN0aWNlOiB1cGRhdGUuanVzdGljZSwgdHJpYnVuYWxWMTQ3OiB1cGRhdGUudHJpYnVuYWxWMTQ3LCBnYW1lUmVzZXJ2ZVY2NjogdXBkYXRlLmdhbWVSZXNlcnZlVjY2LCByZXNlcnZlSHVudFYxOiB1cGRhdGUucmVzZXJ2ZUh1bnRWMSwgbGFzdExvb2tzOiB1cGRhdGUubGFzdExvb2tzLCBjbGFuTGVhZGVyVjIxMjogdXBkYXRlLmNsYW5MZWFkZXJWMjEyLCBlbmRnYW1lVjIxMzogdXBkYXRlLmVuZGdhbWVWMjEzLCBob21ld29ybGRXaWxkc1YyMjk6IHVwZGF0ZS5ob21ld29ybGRXaWxkc1YyMjksIGhvbWV3b3JsZEh1bnRzVjI0MjogdXBkYXRlLmhvbWV3b3JsZEh1bnRzVjI0MiwgaG9tZXdvcmxkSHVudENvbnRlbnRWMjQzOiB1cGRhdGUuaG9tZXdvcmxkSHVudENvbnRlbnRWMjQzLCBob21ld29ybGRRdWVzdHNWMjQ0OiB1cGRhdGUuaG9tZXdvcmxkUXVlc3RzVjI0NCwgaG9tZXdvcmxkUXVlc3RzVjI0NTogdXBkYXRlLmhvbWV3b3JsZFF1ZXN0c1YyNDUsIHJlc2VydmVTdXJ2ZXk6IHVwZGF0ZS5yZXNlcnZlU3VydmV5LCBob21ld29ybGRQYXNzYWdlVjY3OiB1cGRhdGUuaG9tZXdvcmxkUGFzc2FnZVY2NywgaG9tZXdvcmxkUmVnaW9uVjY4OiB1cGRhdGUuaG9tZXdvcmxkUmVnaW9uVjY4LCBzaGlwUHJlcGFyYXRpb25WODg6IHVwZGF0ZS5zaGlwUHJlcGFyYXRpb25WODgsIHNoaXBBY3F1aXNpdGlvblY4OTogdXBkYXRlLnNoaXBBY3F1aXNpdGlvblY4OSwgZ2F1bnRsZXRWMTM0OiB1cGRhdGUuZ2F1bnRsZXRWMTM0LCBzcGFjZVJvdXRlc1YxNTk6IHVwZGF0ZS5zcGFjZVJvdXRlc1YxNTksIHNwYWNlQm9hcmRpbmdKb3VybmFsVjI6IHVwZGF0ZS5zcGFjZUJvYXJkaW5nSm91cm5hbFYyLCBzcGFjZUJvYXJkaW5nUmVzdW1lVjQ6IHVwZGF0ZS5zcGFjZUJvYXJkaW5nUmVzdW1lVjQsIGZpcnN0SW50ZXJzdGVsbGFyVjE3MzogdXBkYXRlLmZpcnN0SW50ZXJzdGVsbGFyVjE3MywgZWFydGhWMTcxOiB1cGRhdGUuZWFydGhWMTcxLCBxdWVlbkh1bnRWMTYzOiB1cGRhdGUucXVlZW5IdW50VjE2MywgY2xhblNoaXBEb2NraW5nOiB1cGRhdGUuY2xhblNoaXBEb2NraW5nLCBjbGFuU2hpcE9wZXJhdGlvbnM6IHVwZGF0ZS5jbGFuU2hpcE9wZXJhdGlvbnMsIHdvbGZDYXN0bGU6IHVwZGF0ZS53b2xmQ2FzdGxlLCBwbGFuZXRBcnJpdmFsOiB1cGRhdGUucGxhbmV0QXJyaXZhbCwgcGxhbmV0QXJyaXZhbFJ1bjogdXBkYXRlLnBsYW5ldEFycml2YWxSdW4sIGV4cGVkaXRpb25Sb3N0ZXI6IHVwZGF0ZS5leHBlZGl0aW9uUm9zdGVyLCBzaGlwSW5zZXJ0aW9uRW5lcmd5OiB1cGRhdGUuc2hpcEluc2VydGlvbkVuZXJneSwgc2hpcEFwcGVhcmFuY2U6IHVwZGF0ZS5zaGlwQXBwZWFyYW5jZSwgcGxheWVyQW5jaG9yYWdlOiB1cGRhdGUucGxheWVyQW5jaG9yYWdlLCBtb2JpbGl0eVYxOiB1cGRhdGUubW9iaWxpdHlWMSwgbW91bnRzVjE1MzogdXBkYXRlLm1vdW50c1YxNTMsIG1vdW50UmlkZXNWMTU2OiB1cGRhdGUubW91bnRSaWRlc1YxNTYsIHRyb3BoeVR1dG9yaWFsVjY6IHVwZGF0ZS50cm9waHlUdXRvcmlhbFY2LCBob3VuZHNWMTQ3OiB1cGRhdGUuaG91bmRzVjE0NywgcHJvc3RoZXRpY3NWMTogdXBkYXRlLnByb3N0aGV0aWNzVjEsIHJlc2lkZW5jZVYxNDk6IHVwZGF0ZS5yZXNpZGVuY2VWMTQ5LCByZXNpZGVuY2VMaWZlVjE1MDogdXBkYXRlLnJlc2lkZW5jZUxpZmVWMTUwLCBvcmlnaW5WMTUxOiB1cGRhdGUub3JpZ2luVjE1MSwgbGVnYWN5RmluYWxlUjI6IHVwZGF0ZS5sZWdhY3lGaW5hbGVSMiwgcmVzaWRlbmNlU2NlbmVzVjE1NDogdXBkYXRlLnJlc2lkZW5jZVNjZW5lc1YxNTQsIHBhdGhPYmplY3RzVjE1ODogdXBkYXRlLnBhdGhPYmplY3RzVjE1OCwgaGVyaXRhZ2VWMTUyOiB1cGRhdGUuaGVyaXRhZ2VWMTUyLCBoYXJkY29yZVYxNTU6IHVwZGF0ZS5oYXJkY29yZVYxNTUsIGJsYWNrR29kVjE2MjogdXBkYXRlLmJsYWNrR29kVjE2MiwgbWlub3JBcmNzVjE2MDogdXBkYXRlLm1pbm9yQXJjc1YxNjAsIHdhcnBFcG9jaHNWMTY1OiB1cGRhdGUud2FycEVwb2Noc1YxNjUsIHRhbnRhbHVzVjE2NDogdXBkYXRlLnRhbnRhbHVzVjE2NCB9KTsKICAgIGNvbnN0IHBlbmRpbmcgPSBwZW5kaW5nU29jaWFsV3JpdGVSZWYuY3VycmVudDsKICAgIGlmIChyZXNlcnZlQ2FwdHVyZVBlbmRpbmdVcGRhdGVSZWZWMS5jdXJyZW50ICE9PSBudWxsICYmIHJlc2VydmVDYXB0dXJlUGVuZGluZ1VwZGF0ZVJlZlYxLmN1cnJlbnQgIT09IHVwZGF0ZVNlcmlhbGl6ZWQpIHsKICAgICAgc2V0VG9hc3QoIkxlIGdlc3RlIGRlIGNhcHR1cmUgYXR0ZW5kIHNhIGNvbmZpcm1hdGlvbi4gUlx4RTllc3NhaWUgc29uIGVucmVnaXN0cmVtZW50IGF2YW50IHVuZSBhdXRyZSBhY3Rpb24uIik7CiAgICAgIHJldHVybiBmYWxzZTsKICAgIH0KICAgIGlmIChwZW5kaW5nKSB7CiAgICAgIGlmIChyZXNlcnZlSW50YWtlU3RhdGVDaGFuZ2VkVjEocGVuZGluZy5hdHRlbXB0LnNhdmUsIGN1cnJlbnQpKSB7CiAgICAgICAgdHJhY2tSZXNlcnZlQ2FwdHVyZVdyaXRlVjEocGVuZGluZy51cGRhdGVTZXJpYWxpemVkKTsKICAgICAgICBpZiAocGVuZGluZy51cGRhdGVTZXJpYWxpemVkICE9PSB1cGRhdGVTZXJpYWxpemVkKSB7CiAgICAgICAgICBzZXRUb2FzdCgiTGUgZ2VzdGUgZGUgY2FwdHVyZSBhdHRlbmQgc2EgY29uZmlybWF0aW9uLiBSXHhFOWVzc2FpZSBzb24gZW5yZWdpc3RyZW1lbnQgYXZhbnQgdW5lIGF1dHJlIGFjdGlvbi4iKTsKICAgICAgICAgIHJldHVybiBmYWxzZTsKICAgICAgICB9CiAgICAgIH0KICAgICAgY29uc3QgcmVjb3ZlcmVkID0gcmVjb25jaWxlU2F2ZVdyaXRlKHBlbmRpbmcuYXR0ZW1wdCwgY3VycmVudC5jcmVhdGVkQXQpOwogICAgICBpZiAocmVjb3ZlcmVkLnN0YXR1cyA9PT0gInJlZnVzZWQiKSB7CiAgICAgICAgaWYgKHBlbmRpbmcuYXR0ZW1wdC5zYXZlLmNyZWF0ZWRBdCAhPT0gY3VycmVudC5jcmVhdGVkQXQpIHsKICAgICAgICAgIHBlbmRpbmdTb2NpYWxXcml0ZVJlZi5jdXJyZW50ID0gbnVsbDsKICAgICAgICAgIHRyYWNrUmVzZXJ2ZUNhcHR1cmVXcml0ZVYxKG51bGwpOwogICAgICAgIH0KICAgICAgICBzZXRTYXZlRmFpbHVyZShyZWNvdmVyZWQuZmFpbHVyZSk7CiAgICAgICAgc2V0VG9hc3QoIlNhdXZlZ2FyZGUgcHJceEU5Y1x4RTlkZW50ZSBub24gY29uZmlybVx4RTllIDogYXVjdW5lIGF1dHJlIHByb2dyZXNzaW9uIG5cdTIwMTlhIFx4RTl0XHhFOSByZW1wbGFjXHhFOWUuIFJceEU5ZXNzYWllIGFwclx4RThzIHZceEU5cmlmaWNhdGlvbiBkZSBsYSBjYW1wYWduZS4iKTsKICAgICAgICByZXR1cm4gZmFsc2U7CiAgICAgIH0KICAgICAgcGVuZGluZ1NvY2lhbFdyaXRlUmVmLmN1cnJlbnQgPSBudWxsOwogICAgICBpZiAocmVjb3ZlcmVkLnN0YXR1cyA9PT0gImNvbmZpcm1lZCIpIHsKICAgICAgICB0cmFja1Jlc2VydmVDYXB0dXJlV3JpdGVWMShudWxsKTsKICAgICAgICBzYXZlUmVmLmN1cnJlbnQgPSByZWNvdmVyZWQuc2F2ZTsKICAgICAgICBzZXRTYXZlKHJlY292ZXJlZC5zYXZlKTsKICAgICAgICBzZXRTYXZlRmFpbHVyZShudWxsKTsKICAgICAgICBpZiAocGVuZGluZy51cGRhdGVTZXJpYWxpemVkID09PSB1cGRhdGVTZXJpYWxpemVkKSByZXR1cm4gdHJ1ZTsKICAgICAgICBzZXRUb2FzdCgiU2F1dmVnYXJkZSBwclx4RTljXHhFOWRlbnRlIHJceEU5Y3VwXHhFOXJceEU5ZS4gUlx4RTllc3NhaWUgY2V0dGUgbm91dmVsbGUgYWN0aW9uIGRlcHVpcyBsZSBkb3NzaWVyIGFjdHVhbGlzXHhFOS4iKTsKICAgICAgICByZXR1cm4gZmFsc2U7CiAgICAgIH0KICAgIH0KICAgIGxldCBuZXh0ID0geyAuLi5jdXJyZW50LCAuLi51cGRhdGUgfTsKICAgIGlmICh1cGRhdGUucHJvbG9ndWUgJiYgdHJpYnVuYWxCbG9ja3NDaHJvbmljbGVQcm9tb3Rpb25WMTQ3KAogICAgICBjdXJyZW50LnRyaWJ1bmFsVjE0NywKICAgICAgZ2V0Q2hyb25pY2xlUmFuayhjdXJyZW50LnByb2xvZ3VlPy5jaHJvbmljbGUpLAogICAgICBnZXRDaHJvbmljbGVSYW5rKHVwZGF0ZS5wcm9sb2d1ZS5jaHJvbmljbGUpCiAgICApKSB7CiAgICAgIHNldFRvYXN0KCJMZSByYW5nIGVzdCBnZWxceEU5LiBUZXJtaW5lIGxhIHJceEU5cGFyYXRpb24gYXZhbnQgZGUgdmFsaWRlciBjZSByaXRlLiIpOwogICAgICByZXR1cm4gZmFsc2U7CiAgICB9CiAgICBjb25zdCBzZXNzaW9uID0gYWN0aXZlSHVudFNlc3Npb25SZWYuY3VycmVudDsKICAgIGlmIChzZXNzaW9uICYmIGlzRXhwbG9yYXRpb25NaXNzaW9uKHNlc3Npb24ubWlzc2lvbklkKSkgewogICAgICBjb25zdCBmYWlsdXJlMiA9IGV4cGxvcmF0aW9uV3JpdGVGYWlsdXJlKHNlc3Npb24sIG5leHQsIHJlY29uY2lsZUh1bnRXcml0ZSgpKTsKICAgICAgaWYgKGZhaWx1cmUyKSB7CiAgICAgICAgc2V0U2F2ZUZhaWx1cmUoZmFpbHVyZTIpOwogICAgICAgIHJldHVybiBmYWxzZTsKICAgICAgfQogICAgfQogICAgY29uc3QgbmV4dFRpbWUgPSBjb25maXJtZWRNYWlubGluZVllYXJWMShuZXh0KSwgcHJldmlvdXNUaW1lID0gY29uZmlybWVkTWFpbmxpbmVZZWFyVjEoY3VycmVudCk7CiAgICBjb25zdCBzdGFnZWRCZWZvcmUgPSB7IC4uLm5leHQsIHNwYWNlUm91dGVzVjE1OTogY3VycmVudC5zcGFjZVJvdXRlc1YxNTkgfTsKICAgIGNvbnN0IGludGVncml0eUlzc3VlID0gbmV4dFRpbWUgIT09IHByZXZpb3VzVGltZSA/IHRlbXBvcmFsSGlzdG9yaWNhbFNhdmVJbnRlZ3JpdHlWMShzdGFnZWRCZWZvcmUsIG5leHRUaW1lKSA6IG51bGw7CiAgICBpZiAoaW50ZWdyaXR5SXNzdWUpIHsKICAgICAgc2V0VG9hc3QoaW50ZWdyaXR5SXNzdWUpOwogICAgICByZXR1cm4gZmFsc2U7CiAgICB9CiAgICBjb25zdCBsb3NzID0gbmV4dFRpbWUgIT09IHByZXZpb3VzVGltZSA/IHRlbXBvcmFsRGVwYXJ0dXJlV2FybmluZ1YxKHN0YWdlZEJlZm9yZSwgbmV4dFRpbWUpIDogbnVsbDsKICAgIGlmIChsb3NzICYmICF0ZW1wb3JhbENvbnNlbnRNYXRjaGVzVjEocmV2aWV3ZWRUZW1wb3JhbCwgbG9zcywgcmV2aWV3ZWRUZW1wb3JhbD8udHJpcElkID8/ICIiKSkgewogICAgICBjb25zdCBleGlzdGluZyA9IHBlbmRpbmdUZW1wb3JhbFByb2dyZXNzaW9uUmVmVjEuY3VycmVudDsKICAgICAgaWYgKCFleGlzdGluZykgewogICAgICAgIGNvbnN0IHBlbmRpbmcyID0gewogICAgICAgICAgdXBkYXRlOiBzdHJ1Y3R1cmVkQ2xvbmUodXBkYXRlKSwKICAgICAgICAgIGZpbmdlcnByaW50OiB0ZW1wb3JhbFdhcm5pbmdGaW5nZXJwcmludFYxKGN1cnJlbnQpLAogICAgICAgICAgd2FybmluZzogbG9zcwogICAgICAgIH07CiAgICAgICAgcGVuZGluZ1RlbXBvcmFsUHJvZ3Jlc3Npb25SZWZWMS5jdXJyZW50ID0gcGVuZGluZzI7CiAgICAgICAgc2V0UGVuZGluZ1RlbXBvcmFsUHJvZ3Jlc3Npb25WMShwZW5kaW5nMik7CiAgICAgIH0KICAgICAgc2V0VG9hc3QoIkNlIHJpdGUgb3UgY2V0dGUgbWlzc2lvbiBtb2RpZmllIGwnXHhFOXBvcXVlIGV0IGZlcmFpdCBwYXJ0aXIgZGVzIGNvbXBhZ25vbnMuIENvbmZpcm1lIG91IGFubnVsZSBkYW5zIGwnYXZlcnRpc3NlbWVudC4iKTsKICAgICAgcmV0dXJuIGZhbHNlOwogICAgfQogICAgaWYgKGxvc3MpIHsKICAgICAgY29uc3QgYmxvY2tlZCA9IHRlbXBvcmFsRGVwYXJ0dXJlUHJlZmxpZ2h0QmxvY2tWMShzdGFnZWRCZWZvcmUsIGxvc3MpOwogICAgICBpZiAoYmxvY2tlZCkgewogICAgICAgIHNldFRvYXN0KGJsb2NrZWQpOwogICAgICAgIHJldHVybiBmYWxzZTsKICAgICAgfQogICAgICBpZiAoIW5leHQuc3BhY2VSb3V0ZXNWMTU5IHx8IGluc3BlY3RTcGFjZVJvdXRlc1YxNTkobmV4dC5zcGFjZVJvdXRlc1YxNTksIGN1cnJlbnQuY3JlYXRlZEF0KS5zdGF0dXMgIT09ICJ2YWxpZCIpIHsKICAgICAgICBzZXRUb2FzdCgiTGUgbm91dmVhdSByZWdpc3RyZSB0ZW1wb3JlbCBuJ2VzdCBwYXMgdmFsaWRceEU5LiBSaWVuIG4nYSBceEU5dFx4RTkgXHhFOWNyaXQuIik7CiAgICAgICAgcmV0dXJuIGZhbHNlOwogICAgICB9CiAgICAgIGNvbnN0IGRlcGFydHVyZSA9IGhpc3RvcmljYWxEZXBhcnR1cmVPbkFycml2YWxWMShzdGFnZWRCZWZvcmUsIG5leHQuc3BhY2VSb3V0ZXNWMTU5KTsKICAgICAgaWYgKCFkZXBhcnR1cmUuYWNjZXB0ZWQpIHsKICAgICAgICBzZXRUb2FzdChkZXBhcnR1cmUucmVhc29uKTsKICAgICAgICByZXR1cm4gZmFsc2U7CiAgICAgIH0KICAgICAgbmV4dCA9IHsgLi4ubmV4dCwgLi4uZGVwYXJ0dXJlLnBhdGNoIH07CiAgICB9CiAgICBjb25zdCByZXN1bHQgPSB3cml0ZVNhdmVXaXRoU3RhdHVzKG5leHQpOwogICAgc2V0U2F2ZUZhaWx1cmUocmVzdWx0LmZhaWx1cmUpOwogICAgaWYgKCFyZXN1bHQucGVyc2lzdGVkKSB7CiAgICAgIGlmIChyZXN1bHQuZmFpbHVyZSA9PT0gIndyaXRlLWZhaWxlZCIpIHBlbmRpbmdTb2NpYWxXcml0ZVJlZi5jdXJyZW50ID0geyBhdHRlbXB0OiByZXN1bHQsIHVwZGF0ZVNlcmlhbGl6ZWQgfTsKICAgICAgaWYgKHJlc2VydmVJbnRha2VTdGF0ZUNoYW5nZWRWMShuZXh0LCBjdXJyZW50KSkgdHJhY2tSZXNlcnZlQ2FwdHVyZVdyaXRlVjEodXBkYXRlU2VyaWFsaXplZCk7CiAgICAgIHJldHVybiBmYWxzZTsKICAgIH0KICAgIHRyYWNrUmVzZXJ2ZUNhcHR1cmVXcml0ZVYxKG51bGwpOwogICAgc2F2ZVJlZi5jdXJyZW50ID0gcmVzdWx0LnNhdmU7CiAgICBzZXRTYXZlKHJlc3VsdC5zYXZlKTsKICAgIHJldHVybiB0cnVlOwogIH07CiAgcmV0dXJuIHsKICAgIGFjdDogcGVyc2lzdFNvY2lhbFByb2dyZXNzLAogICAgZW5kU2Vzc2lvbigpIHsKICAgICAgc2Vzc2lvbkFsaXZlUmVmLmN1cnJlbnQgPSBmYWxzZTsKICAgIH0sCiAgICBzZXRQZW5kaW5nVHJvcGh5KHJlY2VpcHQpIHsKICAgICAgcGVuZGluZ1Ryb3BoeUNvbW1pdFJlZi5jdXJyZW50ID0gcmVjZWlwdDsKICAgIH0sCiAgICBnZXQgcGVuZGluZ1Ryb3BoeSgpIHsKICAgICAgcmV0dXJuIHBlbmRpbmdUcm9waHlDb21taXRSZWYuY3VycmVudDsKICAgIH0sCiAgICBnZXQgc2F2ZSgpIHsKICAgICAgcmV0dXJuIHNhdmVSZWYuY3VycmVudDsKICAgIH0sCiAgICBnZXQgcmVuZGVyZWQoKSB7CiAgICAgIHJldHVybiByZW5kZXJlZDsKICAgIH0sCiAgICBnZXQgZmFpbHVyZSgpIHsKICAgICAgcmV0dXJuIGZhaWx1cmU7CiAgICB9LAogICAgZ2V0IHRvYXN0KCkgewogICAgICByZXR1cm4gdG9hc3Q7CiAgICB9LAogICAgcmVwbGFjZUxvY2FsKG5leHQpIHsKICAgICAgc2F2ZVJlZi5jdXJyZW50ID0gbmV4dDsKICAgICAgcmVuZGVyZWQgPSBuZXh0OwogICAgfQogIH07Cn0KZXhwb3J0IHsKICBtb3VudAp9Owo=:39:5)
+    TestContext.<anonymous> (file:///workspace/scratch/cd3bf84d4652/yautja-reserve/tests/save-social-reconciliation.test.mjs:270:28)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    Test.postRun (node:internal/test_runner/test:1542:19)
+    Test.run (node:internal/test_runner/test:1467:12)
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: GameClient drops an old owner's pending receipt without rolling a replacement back
+not ok 389 - GameClient drops an old owner's pending receipt without rolling a replacement back
+  ---
+  duration_ms: 0.881488
+  type: 'test'
+  location: '/workspace/scratch/cd3bf84d4652/yautja-reserve/tests/save-social-reconciliation.test.mjs:283:1'
+  failureType: 'testCodeFailure'
+  error: 'reserveCapturePendingUpdateRefV1 is not defined'
+  code: 'ERR_TEST_FAILURE'
+  name: 'ReferenceError'
+  stack: |-
+    Object.persistSocialProgress [as act] (data:text/javascript;base64,ZnVuY3Rpb24gbW91bnQoaW5pdGlhbCwgYXBpLCBzdG9yYWdlLCBrZXkpIHsKICBjb25zdCBzYXZlUmVmID0geyBjdXJyZW50OiBpbml0aWFsIH07CiAgY29uc3QgeyBjb25maXJtZWRNYWlubGluZVllYXJWMSB9ID0gYXBpOwogIGNvbnN0IHNlc3Npb25BbGl2ZVJlZiA9IHsgY3VycmVudDogdHJ1ZSB9OwogIGxldCByZW5kZXJlZCA9IGluaXRpYWwsIGZhaWx1cmUgPSBudWxsLCB0b2FzdCA9ICIiOwogIGNvbnN0IHVzZVJlZiA9IChjdXJyZW50KSA9PiAoeyBjdXJyZW50IH0pOwogIGNvbnN0IHVzZUNhbGxiYWNrID0gKGNhbGxiYWNrKSA9PiBjYWxsYmFjazsKICBjb25zdCBwZW5kaW5nVHJvcGh5Q29tbWl0UmVmID0geyBjdXJyZW50OiBudWxsIH07CiAgY29uc3QgcGVuZGluZ1Rlcm1pbmFsUnVuUmVmID0geyBjdXJyZW50OiBudWxsIH07CiAgY29uc3QgYWN0aXZlSHVudFNlc3Npb25SZWYgPSB7IGN1cnJlbnQ6IG51bGwgfTsKICBjb25zdCBpc0V4cGxvcmF0aW9uTWlzc2lvbiA9ICgpID0+IGZhbHNlOwogIGNvbnN0IGV4cGxvcmF0aW9uV3JpdGVGYWlsdXJlID0gKCkgPT4gbnVsbDsKICBjb25zdCByZWNvbmNpbGVIdW50V3JpdGUgPSAoKSA9PiBudWxsOwogIGNvbnN0IHNldFNhdmUgPSAobmV4dCkgPT4gewogICAgcmVuZGVyZWQgPSBuZXh0OwogIH07CiAgY29uc3Qgc2V0U2F2ZUZhaWx1cmUgPSAobmV4dCkgPT4gewogICAgZmFpbHVyZSA9IG5leHQ7CiAgfTsKICBjb25zdCBzZXRUb2FzdCA9IChuZXh0KSA9PiB7CiAgICB0b2FzdCA9IG5leHQ7CiAgfTsKICBjb25zdCB3cml0ZVNhdmVXaXRoU3RhdHVzID0gKG5leHQpID0+IGFwaS53cml0ZVNhdmVXaXRoU3RhdHVzKG5leHQsIHN0b3JhZ2UsIGtleSk7CiAgY29uc3QgcmVjb25jaWxlU2F2ZVdyaXRlID0gKGF0dGVtcHQsIG93bmVyKSA9PiBhcGkucmVjb25jaWxlU2F2ZVdyaXRlKGF0dGVtcHQsIG93bmVyLCBzdG9yYWdlLCBrZXkpOwogIGNvbnN0IHBlbmRpbmdTb2NpYWxXcml0ZVJlZiA9IHVzZVJlZihudWxsKTsKICBjb25zdCBwZXJzaXN0U29jaWFsUHJvZ3Jlc3MgPSAodXBkYXRlLCByZXZpZXdlZFRlbXBvcmFsKSA9PiB7CiAgICBpZiAoIXNlc3Npb25BbGl2ZVJlZi5jdXJyZW50KSByZXR1cm4gZmFsc2U7CiAgICBjb25zdCBjdXJyZW50ID0gc2F2ZVJlZi5jdXJyZW50OwogICAgaWYgKHBlbmRpbmdUcm9waHlDb21taXRSZWYuY3VycmVudCkgewogICAgICBzZXRUb2FzdCgiQ29uZmlybWV6IGxhIHNhdXZlZ2FyZGUgZHUgcml0ZSBhdmFudCBkZSBtb2RpZmllciBsYSBjYW1wYWduZS4iKTsKICAgICAgcmV0dXJuIGZhbHNlOwogICAgfQogICAgaWYgKHBlbmRpbmdUZXJtaW5hbFJ1blJlZi5jdXJyZW50KSB7CiAgICAgIHNldFRvYXN0KCJUZXJtaW5lIGxhIHNhdXZlZ2FyZGUgZHUgclx4RTlzdWx0YXQgZGUgY2hhc3NlIGF2YW50IGRlIHBvdXJzdWl2cmUgbGUgZG9zc2llci4iKTsKICAgICAgcmV0dXJuIGZhbHNlOwogICAgfQogICAgY29uc3QgdXBkYXRlU2VyaWFsaXplZCA9IEpTT04uc3RyaW5naWZ5KHsgY29kZXg6IHVwZGF0ZS5jb2RleCwgYmFkbGFuZHNOYXRpdmVWMTogdXBkYXRlLmJhZGxhbmRzTmF0aXZlVjEsIHN1cHBvcnRGYWNpbGl0aWVzVjI6IHVwZGF0ZS5zdXBwb3J0RmFjaWxpdGllc1YyLCBmaWVsZFN1cHBseVYzOiB1cGRhdGUuZmllbGRTdXBwbHlWMywgbG9hZG91dDogdXBkYXRlLmxvYWRvdXQsIGFwcGVhcmFuY2U6IHVwZGF0ZS5hcHBlYXJhbmNlLCBwcm9sb2d1ZTogdXBkYXRlLnByb2xvZ3VlLCB3YXJOYXJyYXRpdmVSMk0wMzU6IHVwZGF0ZS53YXJOYXJyYXRpdmVSMk0wMzUsIHdhckNvbnF1ZXN0UjJNMDM3OiB1cGRhdGUud2FyQ29ucXVlc3RSMk0wMzcsIGJsb29kZWRUZW1wbGVWMTc0OiB1cGRhdGUuYmxvb2RlZFRlbXBsZVYxNzQsIGVsaXRlUmVjb2duaXRpb25WMTc0OiB1cGRhdGUuZWxpdGVSZWNvZ25pdGlvblYxNzQsIGJ1cmllZENyYWRsZTogdXBkYXRlLmJ1cmllZENyYWRsZSwgZWxkZXJQYXNzYWdlSnVkZ21lbnRWMTY4OiB1cGRhdGUuZWxkZXJQYXNzYWdlSnVkZ21lbnRWMTY4LCBlbGRlcldvcmtzaG9wVjE3MjogdXBkYXRlLmVsZGVyV29ya3Nob3BWMTcyLCBjb21wYW5pb25SZXNpZGVuY2U6IHVwZGF0ZS5jb21wYW5pb25SZXNpZGVuY2UsIGNsYW5TaGlwSW5jaWRlbnRzOiB1cGRhdGUuY2xhblNoaXBJbmNpZGVudHMsIGNsYW5TaGlwVHJvcGh5SGVhcmluZzogdXBkYXRlLmNsYW5TaGlwVHJvcGh5SGVhcmluZywgY2xhblNoaXBSZXR1cm5Fc2NvcnQ6IHVwZGF0ZS5jbGFuU2hpcFJldHVybkVzY29ydCwgaW52ZW50b3J5OiB1cGRhdGUuaW52ZW50b3J5LCBwcm9maWxlOiB1cGRhdGUucHJvZmlsZSwgaG9tZXdvcmxkOiB1cGRhdGUuaG9tZXdvcmxkLCBqdXN0aWNlOiB1cGRhdGUuanVzdGljZSwgdHJpYnVuYWxWMTQ3OiB1cGRhdGUudHJpYnVuYWxWMTQ3LCBnYW1lUmVzZXJ2ZVY2NjogdXBkYXRlLmdhbWVSZXNlcnZlVjY2LCByZXNlcnZlSHVudFYxOiB1cGRhdGUucmVzZXJ2ZUh1bnRWMSwgbGFzdExvb2tzOiB1cGRhdGUubGFzdExvb2tzLCBjbGFuTGVhZGVyVjIxMjogdXBkYXRlLmNsYW5MZWFkZXJWMjEyLCBlbmRnYW1lVjIxMzogdXBkYXRlLmVuZGdhbWVWMjEzLCBob21ld29ybGRXaWxkc1YyMjk6IHVwZGF0ZS5ob21ld29ybGRXaWxkc1YyMjksIGhvbWV3b3JsZEh1bnRzVjI0MjogdXBkYXRlLmhvbWV3b3JsZEh1bnRzVjI0MiwgaG9tZXdvcmxkSHVudENvbnRlbnRWMjQzOiB1cGRhdGUuaG9tZXdvcmxkSHVudENvbnRlbnRWMjQzLCBob21ld29ybGRRdWVzdHNWMjQ0OiB1cGRhdGUuaG9tZXdvcmxkUXVlc3RzVjI0NCwgaG9tZXdvcmxkUXVlc3RzVjI0NTogdXBkYXRlLmhvbWV3b3JsZFF1ZXN0c1YyNDUsIHJlc2VydmVTdXJ2ZXk6IHVwZGF0ZS5yZXNlcnZlU3VydmV5LCBob21ld29ybGRQYXNzYWdlVjY3OiB1cGRhdGUuaG9tZXdvcmxkUGFzc2FnZVY2NywgaG9tZXdvcmxkUmVnaW9uVjY4OiB1cGRhdGUuaG9tZXdvcmxkUmVnaW9uVjY4LCBzaGlwUHJlcGFyYXRpb25WODg6IHVwZGF0ZS5zaGlwUHJlcGFyYXRpb25WODgsIHNoaXBBY3F1aXNpdGlvblY4OTogdXBkYXRlLnNoaXBBY3F1aXNpdGlvblY4OSwgZ2F1bnRsZXRWMTM0OiB1cGRhdGUuZ2F1bnRsZXRWMTM0LCBzcGFjZVJvdXRlc1YxNTk6IHVwZGF0ZS5zcGFjZVJvdXRlc1YxNTksIHNwYWNlQm9hcmRpbmdKb3VybmFsVjI6IHVwZGF0ZS5zcGFjZUJvYXJkaW5nSm91cm5hbFYyLCBzcGFjZUJvYXJkaW5nUmVzdW1lVjQ6IHVwZGF0ZS5zcGFjZUJvYXJkaW5nUmVzdW1lVjQsIGZpcnN0SW50ZXJzdGVsbGFyVjE3MzogdXBkYXRlLmZpcnN0SW50ZXJzdGVsbGFyVjE3MywgZWFydGhWMTcxOiB1cGRhdGUuZWFydGhWMTcxLCBxdWVlbkh1bnRWMTYzOiB1cGRhdGUucXVlZW5IdW50VjE2MywgY2xhblNoaXBEb2NraW5nOiB1cGRhdGUuY2xhblNoaXBEb2NraW5nLCBjbGFuU2hpcE9wZXJhdGlvbnM6IHVwZGF0ZS5jbGFuU2hpcE9wZXJhdGlvbnMsIHdvbGZDYXN0bGU6IHVwZGF0ZS53b2xmQ2FzdGxlLCBwbGFuZXRBcnJpdmFsOiB1cGRhdGUucGxhbmV0QXJyaXZhbCwgcGxhbmV0QXJyaXZhbFJ1bjogdXBkYXRlLnBsYW5ldEFycml2YWxSdW4sIGV4cGVkaXRpb25Sb3N0ZXI6IHVwZGF0ZS5leHBlZGl0aW9uUm9zdGVyLCBzaGlwSW5zZXJ0aW9uRW5lcmd5OiB1cGRhdGUuc2hpcEluc2VydGlvbkVuZXJneSwgc2hpcEFwcGVhcmFuY2U6IHVwZGF0ZS5zaGlwQXBwZWFyYW5jZSwgcGxheWVyQW5jaG9yYWdlOiB1cGRhdGUucGxheWVyQW5jaG9yYWdlLCBtb2JpbGl0eVYxOiB1cGRhdGUubW9iaWxpdHlWMSwgbW91bnRzVjE1MzogdXBkYXRlLm1vdW50c1YxNTMsIG1vdW50UmlkZXNWMTU2OiB1cGRhdGUubW91bnRSaWRlc1YxNTYsIHRyb3BoeVR1dG9yaWFsVjY6IHVwZGF0ZS50cm9waHlUdXRvcmlhbFY2LCBob3VuZHNWMTQ3OiB1cGRhdGUuaG91bmRzVjE0NywgcHJvc3RoZXRpY3NWMTogdXBkYXRlLnByb3N0aGV0aWNzVjEsIHJlc2lkZW5jZVYxNDk6IHVwZGF0ZS5yZXNpZGVuY2VWMTQ5LCByZXNpZGVuY2VMaWZlVjE1MDogdXBkYXRlLnJlc2lkZW5jZUxpZmVWMTUwLCBvcmlnaW5WMTUxOiB1cGRhdGUub3JpZ2luVjE1MSwgbGVnYWN5RmluYWxlUjI6IHVwZGF0ZS5sZWdhY3lGaW5hbGVSMiwgcmVzaWRlbmNlU2NlbmVzVjE1NDogdXBkYXRlLnJlc2lkZW5jZVNjZW5lc1YxNTQsIHBhdGhPYmplY3RzVjE1ODogdXBkYXRlLnBhdGhPYmplY3RzVjE1OCwgaGVyaXRhZ2VWMTUyOiB1cGRhdGUuaGVyaXRhZ2VWMTUyLCBoYXJkY29yZVYxNTU6IHVwZGF0ZS5oYXJkY29yZVYxNTUsIGJsYWNrR29kVjE2MjogdXBkYXRlLmJsYWNrR29kVjE2MiwgbWlub3JBcmNzVjE2MDogdXBkYXRlLm1pbm9yQXJjc1YxNjAsIHdhcnBFcG9jaHNWMTY1OiB1cGRhdGUud2FycEVwb2Noc1YxNjUsIHRhbnRhbHVzVjE2NDogdXBkYXRlLnRhbnRhbHVzVjE2NCB9KTsKICAgIGNvbnN0IHBlbmRpbmcgPSBwZW5kaW5nU29jaWFsV3JpdGVSZWYuY3VycmVudDsKICAgIGlmIChyZXNlcnZlQ2FwdHVyZVBlbmRpbmdVcGRhdGVSZWZWMS5jdXJyZW50ICE9PSBudWxsICYmIHJlc2VydmVDYXB0dXJlUGVuZGluZ1VwZGF0ZVJlZlYxLmN1cnJlbnQgIT09IHVwZGF0ZVNlcmlhbGl6ZWQpIHsKICAgICAgc2V0VG9hc3QoIkxlIGdlc3RlIGRlIGNhcHR1cmUgYXR0ZW5kIHNhIGNvbmZpcm1hdGlvbi4gUlx4RTllc3NhaWUgc29uIGVucmVnaXN0cmVtZW50IGF2YW50IHVuZSBhdXRyZSBhY3Rpb24uIik7CiAgICAgIHJldHVybiBmYWxzZTsKICAgIH0KICAgIGlmIChwZW5kaW5nKSB7CiAgICAgIGlmIChyZXNlcnZlSW50YWtlU3RhdGVDaGFuZ2VkVjEocGVuZGluZy5hdHRlbXB0LnNhdmUsIGN1cnJlbnQpKSB7CiAgICAgICAgdHJhY2tSZXNlcnZlQ2FwdHVyZVdyaXRlVjEocGVuZGluZy51cGRhdGVTZXJpYWxpemVkKTsKICAgICAgICBpZiAocGVuZGluZy51cGRhdGVTZXJpYWxpemVkICE9PSB1cGRhdGVTZXJpYWxpemVkKSB7CiAgICAgICAgICBzZXRUb2FzdCgiTGUgZ2VzdGUgZGUgY2FwdHVyZSBhdHRlbmQgc2EgY29uZmlybWF0aW9uLiBSXHhFOWVzc2FpZSBzb24gZW5yZWdpc3RyZW1lbnQgYXZhbnQgdW5lIGF1dHJlIGFjdGlvbi4iKTsKICAgICAgICAgIHJldHVybiBmYWxzZTsKICAgICAgICB9CiAgICAgIH0KICAgICAgY29uc3QgcmVjb3ZlcmVkID0gcmVjb25jaWxlU2F2ZVdyaXRlKHBlbmRpbmcuYXR0ZW1wdCwgY3VycmVudC5jcmVhdGVkQXQpOwogICAgICBpZiAocmVjb3ZlcmVkLnN0YXR1cyA9PT0gInJlZnVzZWQiKSB7CiAgICAgICAgaWYgKHBlbmRpbmcuYXR0ZW1wdC5zYXZlLmNyZWF0ZWRBdCAhPT0gY3VycmVudC5jcmVhdGVkQXQpIHsKICAgICAgICAgIHBlbmRpbmdTb2NpYWxXcml0ZVJlZi5jdXJyZW50ID0gbnVsbDsKICAgICAgICAgIHRyYWNrUmVzZXJ2ZUNhcHR1cmVXcml0ZVYxKG51bGwpOwogICAgICAgIH0KICAgICAgICBzZXRTYXZlRmFpbHVyZShyZWNvdmVyZWQuZmFpbHVyZSk7CiAgICAgICAgc2V0VG9hc3QoIlNhdXZlZ2FyZGUgcHJceEU5Y1x4RTlkZW50ZSBub24gY29uZmlybVx4RTllIDogYXVjdW5lIGF1dHJlIHByb2dyZXNzaW9uIG5cdTIwMTlhIFx4RTl0XHhFOSByZW1wbGFjXHhFOWUuIFJceEU5ZXNzYWllIGFwclx4RThzIHZceEU5cmlmaWNhdGlvbiBkZSBsYSBjYW1wYWduZS4iKTsKICAgICAgICByZXR1cm4gZmFsc2U7CiAgICAgIH0KICAgICAgcGVuZGluZ1NvY2lhbFdyaXRlUmVmLmN1cnJlbnQgPSBudWxsOwogICAgICBpZiAocmVjb3ZlcmVkLnN0YXR1cyA9PT0gImNvbmZpcm1lZCIpIHsKICAgICAgICB0cmFja1Jlc2VydmVDYXB0dXJlV3JpdGVWMShudWxsKTsKICAgICAgICBzYXZlUmVmLmN1cnJlbnQgPSByZWNvdmVyZWQuc2F2ZTsKICAgICAgICBzZXRTYXZlKHJlY292ZXJlZC5zYXZlKTsKICAgICAgICBzZXRTYXZlRmFpbHVyZShudWxsKTsKICAgICAgICBpZiAocGVuZGluZy51cGRhdGVTZXJpYWxpemVkID09PSB1cGRhdGVTZXJpYWxpemVkKSByZXR1cm4gdHJ1ZTsKICAgICAgICBzZXRUb2FzdCgiU2F1dmVnYXJkZSBwclx4RTljXHhFOWRlbnRlIHJceEU5Y3VwXHhFOXJceEU5ZS4gUlx4RTllc3NhaWUgY2V0dGUgbm91dmVsbGUgYWN0aW9uIGRlcHVpcyBsZSBkb3NzaWVyIGFjdHVhbGlzXHhFOS4iKTsKICAgICAgICByZXR1cm4gZmFsc2U7CiAgICAgIH0KICAgIH0KICAgIGxldCBuZXh0ID0geyAuLi5jdXJyZW50LCAuLi51cGRhdGUgfTsKICAgIGlmICh1cGRhdGUucHJvbG9ndWUgJiYgdHJpYnVuYWxCbG9ja3NDaHJvbmljbGVQcm9tb3Rpb25WMTQ3KAogICAgICBjdXJyZW50LnRyaWJ1bmFsVjE0NywKICAgICAgZ2V0Q2hyb25pY2xlUmFuayhjdXJyZW50LnByb2xvZ3VlPy5jaHJvbmljbGUpLAogICAgICBnZXRDaHJvbmljbGVSYW5rKHVwZGF0ZS5wcm9sb2d1ZS5jaHJvbmljbGUpCiAgICApKSB7CiAgICAgIHNldFRvYXN0KCJMZSByYW5nIGVzdCBnZWxceEU5LiBUZXJtaW5lIGxhIHJceEU5cGFyYXRpb24gYXZhbnQgZGUgdmFsaWRlciBjZSByaXRlLiIpOwogICAgICByZXR1cm4gZmFsc2U7CiAgICB9CiAgICBjb25zdCBzZXNzaW9uID0gYWN0aXZlSHVudFNlc3Npb25SZWYuY3VycmVudDsKICAgIGlmIChzZXNzaW9uICYmIGlzRXhwbG9yYXRpb25NaXNzaW9uKHNlc3Npb24ubWlzc2lvbklkKSkgewogICAgICBjb25zdCBmYWlsdXJlMiA9IGV4cGxvcmF0aW9uV3JpdGVGYWlsdXJlKHNlc3Npb24sIG5leHQsIHJlY29uY2lsZUh1bnRXcml0ZSgpKTsKICAgICAgaWYgKGZhaWx1cmUyKSB7CiAgICAgICAgc2V0U2F2ZUZhaWx1cmUoZmFpbHVyZTIpOwogICAgICAgIHJldHVybiBmYWxzZTsKICAgICAgfQogICAgfQogICAgY29uc3QgbmV4dFRpbWUgPSBjb25maXJtZWRNYWlubGluZVllYXJWMShuZXh0KSwgcHJldmlvdXNUaW1lID0gY29uZmlybWVkTWFpbmxpbmVZZWFyVjEoY3VycmVudCk7CiAgICBjb25zdCBzdGFnZWRCZWZvcmUgPSB7IC4uLm5leHQsIHNwYWNlUm91dGVzVjE1OTogY3VycmVudC5zcGFjZVJvdXRlc1YxNTkgfTsKICAgIGNvbnN0IGludGVncml0eUlzc3VlID0gbmV4dFRpbWUgIT09IHByZXZpb3VzVGltZSA/IHRlbXBvcmFsSGlzdG9yaWNhbFNhdmVJbnRlZ3JpdHlWMShzdGFnZWRCZWZvcmUsIG5leHRUaW1lKSA6IG51bGw7CiAgICBpZiAoaW50ZWdyaXR5SXNzdWUpIHsKICAgICAgc2V0VG9hc3QoaW50ZWdyaXR5SXNzdWUpOwogICAgICByZXR1cm4gZmFsc2U7CiAgICB9CiAgICBjb25zdCBsb3NzID0gbmV4dFRpbWUgIT09IHByZXZpb3VzVGltZSA/IHRlbXBvcmFsRGVwYXJ0dXJlV2FybmluZ1YxKHN0YWdlZEJlZm9yZSwgbmV4dFRpbWUpIDogbnVsbDsKICAgIGlmIChsb3NzICYmICF0ZW1wb3JhbENvbnNlbnRNYXRjaGVzVjEocmV2aWV3ZWRUZW1wb3JhbCwgbG9zcywgcmV2aWV3ZWRUZW1wb3JhbD8udHJpcElkID8/ICIiKSkgewogICAgICBjb25zdCBleGlzdGluZyA9IHBlbmRpbmdUZW1wb3JhbFByb2dyZXNzaW9uUmVmVjEuY3VycmVudDsKICAgICAgaWYgKCFleGlzdGluZykgewogICAgICAgIGNvbnN0IHBlbmRpbmcyID0gewogICAgICAgICAgdXBkYXRlOiBzdHJ1Y3R1cmVkQ2xvbmUodXBkYXRlKSwKICAgICAgICAgIGZpbmdlcnByaW50OiB0ZW1wb3JhbFdhcm5pbmdGaW5nZXJwcmludFYxKGN1cnJlbnQpLAogICAgICAgICAgd2FybmluZzogbG9zcwogICAgICAgIH07CiAgICAgICAgcGVuZGluZ1RlbXBvcmFsUHJvZ3Jlc3Npb25SZWZWMS5jdXJyZW50ID0gcGVuZGluZzI7CiAgICAgICAgc2V0UGVuZGluZ1RlbXBvcmFsUHJvZ3Jlc3Npb25WMShwZW5kaW5nMik7CiAgICAgIH0KICAgICAgc2V0VG9hc3QoIkNlIHJpdGUgb3UgY2V0dGUgbWlzc2lvbiBtb2RpZmllIGwnXHhFOXBvcXVlIGV0IGZlcmFpdCBwYXJ0aXIgZGVzIGNvbXBhZ25vbnMuIENvbmZpcm1lIG91IGFubnVsZSBkYW5zIGwnYXZlcnRpc3NlbWVudC4iKTsKICAgICAgcmV0dXJuIGZhbHNlOwogICAgfQogICAgaWYgKGxvc3MpIHsKICAgICAgY29uc3QgYmxvY2tlZCA9IHRlbXBvcmFsRGVwYXJ0dXJlUHJlZmxpZ2h0QmxvY2tWMShzdGFnZWRCZWZvcmUsIGxvc3MpOwogICAgICBpZiAoYmxvY2tlZCkgewogICAgICAgIHNldFRvYXN0KGJsb2NrZWQpOwogICAgICAgIHJldHVybiBmYWxzZTsKICAgICAgfQogICAgICBpZiAoIW5leHQuc3BhY2VSb3V0ZXNWMTU5IHx8IGluc3BlY3RTcGFjZVJvdXRlc1YxNTkobmV4dC5zcGFjZVJvdXRlc1YxNTksIGN1cnJlbnQuY3JlYXRlZEF0KS5zdGF0dXMgIT09ICJ2YWxpZCIpIHsKICAgICAgICBzZXRUb2FzdCgiTGUgbm91dmVhdSByZWdpc3RyZSB0ZW1wb3JlbCBuJ2VzdCBwYXMgdmFsaWRceEU5LiBSaWVuIG4nYSBceEU5dFx4RTkgXHhFOWNyaXQuIik7CiAgICAgICAgcmV0dXJuIGZhbHNlOwogICAgICB9CiAgICAgIGNvbnN0IGRlcGFydHVyZSA9IGhpc3RvcmljYWxEZXBhcnR1cmVPbkFycml2YWxWMShzdGFnZWRCZWZvcmUsIG5leHQuc3BhY2VSb3V0ZXNWMTU5KTsKICAgICAgaWYgKCFkZXBhcnR1cmUuYWNjZXB0ZWQpIHsKICAgICAgICBzZXRUb2FzdChkZXBhcnR1cmUucmVhc29uKTsKICAgICAgICByZXR1cm4gZmFsc2U7CiAgICAgIH0KICAgICAgbmV4dCA9IHsgLi4ubmV4dCwgLi4uZGVwYXJ0dXJlLnBhdGNoIH07CiAgICB9CiAgICBjb25zdCByZXN1bHQgPSB3cml0ZVNhdmVXaXRoU3RhdHVzKG5leHQpOwogICAgc2V0U2F2ZUZhaWx1cmUocmVzdWx0LmZhaWx1cmUpOwogICAgaWYgKCFyZXN1bHQucGVyc2lzdGVkKSB7CiAgICAgIGlmIChyZXN1bHQuZmFpbHVyZSA9PT0gIndyaXRlLWZhaWxlZCIpIHBlbmRpbmdTb2NpYWxXcml0ZVJlZi5jdXJyZW50ID0geyBhdHRlbXB0OiByZXN1bHQsIHVwZGF0ZVNlcmlhbGl6ZWQgfTsKICAgICAgaWYgKHJlc2VydmVJbnRha2VTdGF0ZUNoYW5nZWRWMShuZXh0LCBjdXJyZW50KSkgdHJhY2tSZXNlcnZlQ2FwdHVyZVdyaXRlVjEodXBkYXRlU2VyaWFsaXplZCk7CiAgICAgIHJldHVybiBmYWxzZTsKICAgIH0KICAgIHRyYWNrUmVzZXJ2ZUNhcHR1cmVXcml0ZVYxKG51bGwpOwogICAgc2F2ZVJlZi5jdXJyZW50ID0gcmVzdWx0LnNhdmU7CiAgICBzZXRTYXZlKHJlc3VsdC5zYXZlKTsKICAgIHJldHVybiB0cnVlOwogIH07CiAgcmV0dXJuIHsKICAgIGFjdDogcGVyc2lzdFNvY2lhbFByb2dyZXNzLAogICAgZW5kU2Vzc2lvbigpIHsKICAgICAgc2Vzc2lvbkFsaXZlUmVmLmN1cnJlbnQgPSBmYWxzZTsKICAgIH0sCiAgICBzZXRQZW5kaW5nVHJvcGh5KHJlY2VpcHQpIHsKICAgICAgcGVuZGluZ1Ryb3BoeUNvbW1pdFJlZi5jdXJyZW50ID0gcmVjZWlwdDsKICAgIH0sCiAgICBnZXQgcGVuZGluZ1Ryb3BoeSgpIHsKICAgICAgcmV0dXJuIHBlbmRpbmdUcm9waHlDb21taXRSZWYuY3VycmVudDsKICAgIH0sCiAgICBnZXQgc2F2ZSgpIHsKICAgICAgcmV0dXJuIHNhdmVSZWYuY3VycmVudDsKICAgIH0sCiAgICBnZXQgcmVuZGVyZWQoKSB7CiAgICAgIHJldHVybiByZW5kZXJlZDsKICAgIH0sCiAgICBnZXQgZmFpbHVyZSgpIHsKICAgICAgcmV0dXJuIGZhaWx1cmU7CiAgICB9LAogICAgZ2V0IHRvYXN0KCkgewogICAgICByZXR1cm4gdG9hc3Q7CiAgICB9LAogICAgcmVwbGFjZUxvY2FsKG5leHQpIHsKICAgICAgc2F2ZVJlZi5jdXJyZW50ID0gbmV4dDsKICAgICAgcmVuZGVyZWQgPSBuZXh0OwogICAgfQogIH07Cn0KZXhwb3J0IHsKICBtb3VudAp9Owo=:39:5)
+    TestContext.<anonymous> (file:///workspace/scratch/cd3bf84d4652/yautja-reserve/tests/save-social-reconciliation.test.mjs:287:26)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    Test.postRun (node:internal/test_runner/test:1542:19)
+    Test.run (node:internal/test_runner/test:1467:12)
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: a detached campaign cannot commit a queued social decision
+ok 390 - a detached campaign cannot commit a queued social decision
+  ---
+  duration_ms: 1.190859
+  type: 'test'
+  ...
+# Subtest: GameClient refuses social writes while preserving a pending trophy receipt, then resumes
+not ok 391 - GameClient refuses social writes while preserving a pending trophy receipt, then resumes
+  ---
+  duration_ms: 1.714834
+  type: 'test'
+  location: '/workspace/scratch/cd3bf84d4652/yautja-reserve/tests/save-social-reconciliation.test.mjs:312:1'
+  failureType: 'testCodeFailure'
+  error: 'reserveCapturePendingUpdateRefV1 is not defined'
+  code: 'ERR_TEST_FAILURE'
+  name: 'ReferenceError'
+  stack: |-
+    Object.persistSocialProgress [as act] (data:text/javascript;base64,ZnVuY3Rpb24gbW91bnQoaW5pdGlhbCwgYXBpLCBzdG9yYWdlLCBrZXkpIHsKICBjb25zdCBzYXZlUmVmID0geyBjdXJyZW50OiBpbml0aWFsIH07CiAgY29uc3QgeyBjb25maXJtZWRNYWlubGluZVllYXJWMSB9ID0gYXBpOwogIGNvbnN0IHNlc3Npb25BbGl2ZVJlZiA9IHsgY3VycmVudDogdHJ1ZSB9OwogIGxldCByZW5kZXJlZCA9IGluaXRpYWwsIGZhaWx1cmUgPSBudWxsLCB0b2FzdCA9ICIiOwogIGNvbnN0IHVzZVJlZiA9IChjdXJyZW50KSA9PiAoeyBjdXJyZW50IH0pOwogIGNvbnN0IHVzZUNhbGxiYWNrID0gKGNhbGxiYWNrKSA9PiBjYWxsYmFjazsKICBjb25zdCBwZW5kaW5nVHJvcGh5Q29tbWl0UmVmID0geyBjdXJyZW50OiBudWxsIH07CiAgY29uc3QgcGVuZGluZ1Rlcm1pbmFsUnVuUmVmID0geyBjdXJyZW50OiBudWxsIH07CiAgY29uc3QgYWN0aXZlSHVudFNlc3Npb25SZWYgPSB7IGN1cnJlbnQ6IG51bGwgfTsKICBjb25zdCBpc0V4cGxvcmF0aW9uTWlzc2lvbiA9ICgpID0+IGZhbHNlOwogIGNvbnN0IGV4cGxvcmF0aW9uV3JpdGVGYWlsdXJlID0gKCkgPT4gbnVsbDsKICBjb25zdCByZWNvbmNpbGVIdW50V3JpdGUgPSAoKSA9PiBudWxsOwogIGNvbnN0IHNldFNhdmUgPSAobmV4dCkgPT4gewogICAgcmVuZGVyZWQgPSBuZXh0OwogIH07CiAgY29uc3Qgc2V0U2F2ZUZhaWx1cmUgPSAobmV4dCkgPT4gewogICAgZmFpbHVyZSA9IG5leHQ7CiAgfTsKICBjb25zdCBzZXRUb2FzdCA9IChuZXh0KSA9PiB7CiAgICB0b2FzdCA9IG5leHQ7CiAgfTsKICBjb25zdCB3cml0ZVNhdmVXaXRoU3RhdHVzID0gKG5leHQpID0+IGFwaS53cml0ZVNhdmVXaXRoU3RhdHVzKG5leHQsIHN0b3JhZ2UsIGtleSk7CiAgY29uc3QgcmVjb25jaWxlU2F2ZVdyaXRlID0gKGF0dGVtcHQsIG93bmVyKSA9PiBhcGkucmVjb25jaWxlU2F2ZVdyaXRlKGF0dGVtcHQsIG93bmVyLCBzdG9yYWdlLCBrZXkpOwogIGNvbnN0IHBlbmRpbmdTb2NpYWxXcml0ZVJlZiA9IHVzZVJlZihudWxsKTsKICBjb25zdCBwZXJzaXN0U29jaWFsUHJvZ3Jlc3MgPSAodXBkYXRlLCByZXZpZXdlZFRlbXBvcmFsKSA9PiB7CiAgICBpZiAoIXNlc3Npb25BbGl2ZVJlZi5jdXJyZW50KSByZXR1cm4gZmFsc2U7CiAgICBjb25zdCBjdXJyZW50ID0gc2F2ZVJlZi5jdXJyZW50OwogICAgaWYgKHBlbmRpbmdUcm9waHlDb21taXRSZWYuY3VycmVudCkgewogICAgICBzZXRUb2FzdCgiQ29uZmlybWV6IGxhIHNhdXZlZ2FyZGUgZHUgcml0ZSBhdmFudCBkZSBtb2RpZmllciBsYSBjYW1wYWduZS4iKTsKICAgICAgcmV0dXJuIGZhbHNlOwogICAgfQogICAgaWYgKHBlbmRpbmdUZXJtaW5hbFJ1blJlZi5jdXJyZW50KSB7CiAgICAgIHNldFRvYXN0KCJUZXJtaW5lIGxhIHNhdXZlZ2FyZGUgZHUgclx4RTlzdWx0YXQgZGUgY2hhc3NlIGF2YW50IGRlIHBvdXJzdWl2cmUgbGUgZG9zc2llci4iKTsKICAgICAgcmV0dXJuIGZhbHNlOwogICAgfQogICAgY29uc3QgdXBkYXRlU2VyaWFsaXplZCA9IEpTT04uc3RyaW5naWZ5KHsgY29kZXg6IHVwZGF0ZS5jb2RleCwgYmFkbGFuZHNOYXRpdmVWMTogdXBkYXRlLmJhZGxhbmRzTmF0aXZlVjEsIHN1cHBvcnRGYWNpbGl0aWVzVjI6IHVwZGF0ZS5zdXBwb3J0RmFjaWxpdGllc1YyLCBmaWVsZFN1cHBseVYzOiB1cGRhdGUuZmllbGRTdXBwbHlWMywgbG9hZG91dDogdXBkYXRlLmxvYWRvdXQsIGFwcGVhcmFuY2U6IHVwZGF0ZS5hcHBlYXJhbmNlLCBwcm9sb2d1ZTogdXBkYXRlLnByb2xvZ3VlLCB3YXJOYXJyYXRpdmVSMk0wMzU6IHVwZGF0ZS53YXJOYXJyYXRpdmVSMk0wMzUsIHdhckNvbnF1ZXN0UjJNMDM3OiB1cGRhdGUud2FyQ29ucXVlc3RSMk0wMzcsIGJsb29kZWRUZW1wbGVWMTc0OiB1cGRhdGUuYmxvb2RlZFRlbXBsZVYxNzQsIGVsaXRlUmVjb2duaXRpb25WMTc0OiB1cGRhdGUuZWxpdGVSZWNvZ25pdGlvblYxNzQsIGJ1cmllZENyYWRsZTogdXBkYXRlLmJ1cmllZENyYWRsZSwgZWxkZXJQYXNzYWdlSnVkZ21lbnRWMTY4OiB1cGRhdGUuZWxkZXJQYXNzYWdlSnVkZ21lbnRWMTY4LCBlbGRlcldvcmtzaG9wVjE3MjogdXBkYXRlLmVsZGVyV29ya3Nob3BWMTcyLCBjb21wYW5pb25SZXNpZGVuY2U6IHVwZGF0ZS5jb21wYW5pb25SZXNpZGVuY2UsIGNsYW5TaGlwSW5jaWRlbnRzOiB1cGRhdGUuY2xhblNoaXBJbmNpZGVudHMsIGNsYW5TaGlwVHJvcGh5SGVhcmluZzogdXBkYXRlLmNsYW5TaGlwVHJvcGh5SGVhcmluZywgY2xhblNoaXBSZXR1cm5Fc2NvcnQ6IHVwZGF0ZS5jbGFuU2hpcFJldHVybkVzY29ydCwgaW52ZW50b3J5OiB1cGRhdGUuaW52ZW50b3J5LCBwcm9maWxlOiB1cGRhdGUucHJvZmlsZSwgaG9tZXdvcmxkOiB1cGRhdGUuaG9tZXdvcmxkLCBqdXN0aWNlOiB1cGRhdGUuanVzdGljZSwgdHJpYnVuYWxWMTQ3OiB1cGRhdGUudHJpYnVuYWxWMTQ3LCBnYW1lUmVzZXJ2ZVY2NjogdXBkYXRlLmdhbWVSZXNlcnZlVjY2LCByZXNlcnZlSHVudFYxOiB1cGRhdGUucmVzZXJ2ZUh1bnRWMSwgbGFzdExvb2tzOiB1cGRhdGUubGFzdExvb2tzLCBjbGFuTGVhZGVyVjIxMjogdXBkYXRlLmNsYW5MZWFkZXJWMjEyLCBlbmRnYW1lVjIxMzogdXBkYXRlLmVuZGdhbWVWMjEzLCBob21ld29ybGRXaWxkc1YyMjk6IHVwZGF0ZS5ob21ld29ybGRXaWxkc1YyMjksIGhvbWV3b3JsZEh1bnRzVjI0MjogdXBkYXRlLmhvbWV3b3JsZEh1bnRzVjI0MiwgaG9tZXdvcmxkSHVudENvbnRlbnRWMjQzOiB1cGRhdGUuaG9tZXdvcmxkSHVudENvbnRlbnRWMjQzLCBob21ld29ybGRRdWVzdHNWMjQ0OiB1cGRhdGUuaG9tZXdvcmxkUXVlc3RzVjI0NCwgaG9tZXdvcmxkUXVlc3RzVjI0NTogdXBkYXRlLmhvbWV3b3JsZFF1ZXN0c1YyNDUsIHJlc2VydmVTdXJ2ZXk6IHVwZGF0ZS5yZXNlcnZlU3VydmV5LCBob21ld29ybGRQYXNzYWdlVjY3OiB1cGRhdGUuaG9tZXdvcmxkUGFzc2FnZVY2NywgaG9tZXdvcmxkUmVnaW9uVjY4OiB1cGRhdGUuaG9tZXdvcmxkUmVnaW9uVjY4LCBzaGlwUHJlcGFyYXRpb25WODg6IHVwZGF0ZS5zaGlwUHJlcGFyYXRpb25WODgsIHNoaXBBY3F1aXNpdGlvblY4OTogdXBkYXRlLnNoaXBBY3F1aXNpdGlvblY4OSwgZ2F1bnRsZXRWMTM0OiB1cGRhdGUuZ2F1bnRsZXRWMTM0LCBzcGFjZVJvdXRlc1YxNTk6IHVwZGF0ZS5zcGFjZVJvdXRlc1YxNTksIHNwYWNlQm9hcmRpbmdKb3VybmFsVjI6IHVwZGF0ZS5zcGFjZUJvYXJkaW5nSm91cm5hbFYyLCBzcGFjZUJvYXJkaW5nUmVzdW1lVjQ6IHVwZGF0ZS5zcGFjZUJvYXJkaW5nUmVzdW1lVjQsIGZpcnN0SW50ZXJzdGVsbGFyVjE3MzogdXBkYXRlLmZpcnN0SW50ZXJzdGVsbGFyVjE3MywgZWFydGhWMTcxOiB1cGRhdGUuZWFydGhWMTcxLCBxdWVlbkh1bnRWMTYzOiB1cGRhdGUucXVlZW5IdW50VjE2MywgY2xhblNoaXBEb2NraW5nOiB1cGRhdGUuY2xhblNoaXBEb2NraW5nLCBjbGFuU2hpcE9wZXJhdGlvbnM6IHVwZGF0ZS5jbGFuU2hpcE9wZXJhdGlvbnMsIHdvbGZDYXN0bGU6IHVwZGF0ZS53b2xmQ2FzdGxlLCBwbGFuZXRBcnJpdmFsOiB1cGRhdGUucGxhbmV0QXJyaXZhbCwgcGxhbmV0QXJyaXZhbFJ1bjogdXBkYXRlLnBsYW5ldEFycml2YWxSdW4sIGV4cGVkaXRpb25Sb3N0ZXI6IHVwZGF0ZS5leHBlZGl0aW9uUm9zdGVyLCBzaGlwSW5zZXJ0aW9uRW5lcmd5OiB1cGRhdGUuc2hpcEluc2VydGlvbkVuZXJneSwgc2hpcEFwcGVhcmFuY2U6IHVwZGF0ZS5zaGlwQXBwZWFyYW5jZSwgcGxheWVyQW5jaG9yYWdlOiB1cGRhdGUucGxheWVyQW5jaG9yYWdlLCBtb2JpbGl0eVYxOiB1cGRhdGUubW9iaWxpdHlWMSwgbW91bnRzVjE1MzogdXBkYXRlLm1vdW50c1YxNTMsIG1vdW50UmlkZXNWMTU2OiB1cGRhdGUubW91bnRSaWRlc1YxNTYsIHRyb3BoeVR1dG9yaWFsVjY6IHVwZGF0ZS50cm9waHlUdXRvcmlhbFY2LCBob3VuZHNWMTQ3OiB1cGRhdGUuaG91bmRzVjE0NywgcHJvc3RoZXRpY3NWMTogdXBkYXRlLnByb3N0aGV0aWNzVjEsIHJlc2lkZW5jZVYxNDk6IHVwZGF0ZS5yZXNpZGVuY2VWMTQ5LCByZXNpZGVuY2VMaWZlVjE1MDogdXBkYXRlLnJlc2lkZW5jZUxpZmVWMTUwLCBvcmlnaW5WMTUxOiB1cGRhdGUub3JpZ2luVjE1MSwgbGVnYWN5RmluYWxlUjI6IHVwZGF0ZS5sZWdhY3lGaW5hbGVSMiwgcmVzaWRlbmNlU2NlbmVzVjE1NDogdXBkYXRlLnJlc2lkZW5jZVNjZW5lc1YxNTQsIHBhdGhPYmplY3RzVjE1ODogdXBkYXRlLnBhdGhPYmplY3RzVjE1OCwgaGVyaXRhZ2VWMTUyOiB1cGRhdGUuaGVyaXRhZ2VWMTUyLCBoYXJkY29yZVYxNTU6IHVwZGF0ZS5oYXJkY29yZVYxNTUsIGJsYWNrR29kVjE2MjogdXBkYXRlLmJsYWNrR29kVjE2MiwgbWlub3JBcmNzVjE2MDogdXBkYXRlLm1pbm9yQXJjc1YxNjAsIHdhcnBFcG9jaHNWMTY1OiB1cGRhdGUud2FycEVwb2Noc1YxNjUsIHRhbnRhbHVzVjE2NDogdXBkYXRlLnRhbnRhbHVzVjE2NCB9KTsKICAgIGNvbnN0IHBlbmRpbmcgPSBwZW5kaW5nU29jaWFsV3JpdGVSZWYuY3VycmVudDsKICAgIGlmIChyZXNlcnZlQ2FwdHVyZVBlbmRpbmdVcGRhdGVSZWZWMS5jdXJyZW50ICE9PSBudWxsICYmIHJlc2VydmVDYXB0dXJlUGVuZGluZ1VwZGF0ZVJlZlYxLmN1cnJlbnQgIT09IHVwZGF0ZVNlcmlhbGl6ZWQpIHsKICAgICAgc2V0VG9hc3QoIkxlIGdlc3RlIGRlIGNhcHR1cmUgYXR0ZW5kIHNhIGNvbmZpcm1hdGlvbi4gUlx4RTllc3NhaWUgc29uIGVucmVnaXN0cmVtZW50IGF2YW50IHVuZSBhdXRyZSBhY3Rpb24uIik7CiAgICAgIHJldHVybiBmYWxzZTsKICAgIH0KICAgIGlmIChwZW5kaW5nKSB7CiAgICAgIGlmIChyZXNlcnZlSW50YWtlU3RhdGVDaGFuZ2VkVjEocGVuZGluZy5hdHRlbXB0LnNhdmUsIGN1cnJlbnQpKSB7CiAgICAgICAgdHJhY2tSZXNlcnZlQ2FwdHVyZVdyaXRlVjEocGVuZGluZy51cGRhdGVTZXJpYWxpemVkKTsKICAgICAgICBpZiAocGVuZGluZy51cGRhdGVTZXJpYWxpemVkICE9PSB1cGRhdGVTZXJpYWxpemVkKSB7CiAgICAgICAgICBzZXRUb2FzdCgiTGUgZ2VzdGUgZGUgY2FwdHVyZSBhdHRlbmQgc2EgY29uZmlybWF0aW9uLiBSXHhFOWVzc2FpZSBzb24gZW5yZWdpc3RyZW1lbnQgYXZhbnQgdW5lIGF1dHJlIGFjdGlvbi4iKTsKICAgICAgICAgIHJldHVybiBmYWxzZTsKICAgICAgICB9CiAgICAgIH0KICAgICAgY29uc3QgcmVjb3ZlcmVkID0gcmVjb25jaWxlU2F2ZVdyaXRlKHBlbmRpbmcuYXR0ZW1wdCwgY3VycmVudC5jcmVhdGVkQXQpOwogICAgICBpZiAocmVjb3ZlcmVkLnN0YXR1cyA9PT0gInJlZnVzZWQiKSB7CiAgICAgICAgaWYgKHBlbmRpbmcuYXR0ZW1wdC5zYXZlLmNyZWF0ZWRBdCAhPT0gY3VycmVudC5jcmVhdGVkQXQpIHsKICAgICAgICAgIHBlbmRpbmdTb2NpYWxXcml0ZVJlZi5jdXJyZW50ID0gbnVsbDsKICAgICAgICAgIHRyYWNrUmVzZXJ2ZUNhcHR1cmVXcml0ZVYxKG51bGwpOwogICAgICAgIH0KICAgICAgICBzZXRTYXZlRmFpbHVyZShyZWNvdmVyZWQuZmFpbHVyZSk7CiAgICAgICAgc2V0VG9hc3QoIlNhdXZlZ2FyZGUgcHJceEU5Y1x4RTlkZW50ZSBub24gY29uZmlybVx4RTllIDogYXVjdW5lIGF1dHJlIHByb2dyZXNzaW9uIG5cdTIwMTlhIFx4RTl0XHhFOSByZW1wbGFjXHhFOWUuIFJceEU5ZXNzYWllIGFwclx4RThzIHZceEU5cmlmaWNhdGlvbiBkZSBsYSBjYW1wYWduZS4iKTsKICAgICAgICByZXR1cm4gZmFsc2U7CiAgICAgIH0KICAgICAgcGVuZGluZ1NvY2lhbFdyaXRlUmVmLmN1cnJlbnQgPSBudWxsOwogICAgICBpZiAocmVjb3ZlcmVkLnN0YXR1cyA9PT0gImNvbmZpcm1lZCIpIHsKICAgICAgICB0cmFja1Jlc2VydmVDYXB0dXJlV3JpdGVWMShudWxsKTsKICAgICAgICBzYXZlUmVmLmN1cnJlbnQgPSByZWNvdmVyZWQuc2F2ZTsKICAgICAgICBzZXRTYXZlKHJlY292ZXJlZC5zYXZlKTsKICAgICAgICBzZXRTYXZlRmFpbHVyZShudWxsKTsKICAgICAgICBpZiAocGVuZGluZy51cGRhdGVTZXJpYWxpemVkID09PSB1cGRhdGVTZXJpYWxpemVkKSByZXR1cm4gdHJ1ZTsKICAgICAgICBzZXRUb2FzdCgiU2F1dmVnYXJkZSBwclx4RTljXHhFOWRlbnRlIHJceEU5Y3VwXHhFOXJceEU5ZS4gUlx4RTllc3NhaWUgY2V0dGUgbm91dmVsbGUgYWN0aW9uIGRlcHVpcyBsZSBkb3NzaWVyIGFjdHVhbGlzXHhFOS4iKTsKICAgICAgICByZXR1cm4gZmFsc2U7CiAgICAgIH0KICAgIH0KICAgIGxldCBuZXh0ID0geyAuLi5jdXJyZW50LCAuLi51cGRhdGUgfTsKICAgIGlmICh1cGRhdGUucHJvbG9ndWUgJiYgdHJpYnVuYWxCbG9ja3NDaHJvbmljbGVQcm9tb3Rpb25WMTQ3KAogICAgICBjdXJyZW50LnRyaWJ1bmFsVjE0NywKICAgICAgZ2V0Q2hyb25pY2xlUmFuayhjdXJyZW50LnByb2xvZ3VlPy5jaHJvbmljbGUpLAogICAgICBnZXRDaHJvbmljbGVSYW5rKHVwZGF0ZS5wcm9sb2d1ZS5jaHJvbmljbGUpCiAgICApKSB7CiAgICAgIHNldFRvYXN0KCJMZSByYW5nIGVzdCBnZWxceEU5LiBUZXJtaW5lIGxhIHJceEU5cGFyYXRpb24gYXZhbnQgZGUgdmFsaWRlciBjZSByaXRlLiIpOwogICAgICByZXR1cm4gZmFsc2U7CiAgICB9CiAgICBjb25zdCBzZXNzaW9uID0gYWN0aXZlSHVudFNlc3Npb25SZWYuY3VycmVudDsKICAgIGlmIChzZXNzaW9uICYmIGlzRXhwbG9yYXRpb25NaXNzaW9uKHNlc3Npb24ubWlzc2lvbklkKSkgewogICAgICBjb25zdCBmYWlsdXJlMiA9IGV4cGxvcmF0aW9uV3JpdGVGYWlsdXJlKHNlc3Npb24sIG5leHQsIHJlY29uY2lsZUh1bnRXcml0ZSgpKTsKICAgICAgaWYgKGZhaWx1cmUyKSB7CiAgICAgICAgc2V0U2F2ZUZhaWx1cmUoZmFpbHVyZTIpOwogICAgICAgIHJldHVybiBmYWxzZTsKICAgICAgfQogICAgfQogICAgY29uc3QgbmV4dFRpbWUgPSBjb25maXJtZWRNYWlubGluZVllYXJWMShuZXh0KSwgcHJldmlvdXNUaW1lID0gY29uZmlybWVkTWFpbmxpbmVZZWFyVjEoY3VycmVudCk7CiAgICBjb25zdCBzdGFnZWRCZWZvcmUgPSB7IC4uLm5leHQsIHNwYWNlUm91dGVzVjE1OTogY3VycmVudC5zcGFjZVJvdXRlc1YxNTkgfTsKICAgIGNvbnN0IGludGVncml0eUlzc3VlID0gbmV4dFRpbWUgIT09IHByZXZpb3VzVGltZSA/IHRlbXBvcmFsSGlzdG9yaWNhbFNhdmVJbnRlZ3JpdHlWMShzdGFnZWRCZWZvcmUsIG5leHRUaW1lKSA6IG51bGw7CiAgICBpZiAoaW50ZWdyaXR5SXNzdWUpIHsKICAgICAgc2V0VG9hc3QoaW50ZWdyaXR5SXNzdWUpOwogICAgICByZXR1cm4gZmFsc2U7CiAgICB9CiAgICBjb25zdCBsb3NzID0gbmV4dFRpbWUgIT09IHByZXZpb3VzVGltZSA/IHRlbXBvcmFsRGVwYXJ0dXJlV2FybmluZ1YxKHN0YWdlZEJlZm9yZSwgbmV4dFRpbWUpIDogbnVsbDsKICAgIGlmIChsb3NzICYmICF0ZW1wb3JhbENvbnNlbnRNYXRjaGVzVjEocmV2aWV3ZWRUZW1wb3JhbCwgbG9zcywgcmV2aWV3ZWRUZW1wb3JhbD8udHJpcElkID8/ICIiKSkgewogICAgICBjb25zdCBleGlzdGluZyA9IHBlbmRpbmdUZW1wb3JhbFByb2dyZXNzaW9uUmVmVjEuY3VycmVudDsKICAgICAgaWYgKCFleGlzdGluZykgewogICAgICAgIGNvbnN0IHBlbmRpbmcyID0gewogICAgICAgICAgdXBkYXRlOiBzdHJ1Y3R1cmVkQ2xvbmUodXBkYXRlKSwKICAgICAgICAgIGZpbmdlcnByaW50OiB0ZW1wb3JhbFdhcm5pbmdGaW5nZXJwcmludFYxKGN1cnJlbnQpLAogICAgICAgICAgd2FybmluZzogbG9zcwogICAgICAgIH07CiAgICAgICAgcGVuZGluZ1RlbXBvcmFsUHJvZ3Jlc3Npb25SZWZWMS5jdXJyZW50ID0gcGVuZGluZzI7CiAgICAgICAgc2V0UGVuZGluZ1RlbXBvcmFsUHJvZ3Jlc3Npb25WMShwZW5kaW5nMik7CiAgICAgIH0KICAgICAgc2V0VG9hc3QoIkNlIHJpdGUgb3UgY2V0dGUgbWlzc2lvbiBtb2RpZmllIGwnXHhFOXBvcXVlIGV0IGZlcmFpdCBwYXJ0aXIgZGVzIGNvbXBhZ25vbnMuIENvbmZpcm1lIG91IGFubnVsZSBkYW5zIGwnYXZlcnRpc3NlbWVudC4iKTsKICAgICAgcmV0dXJuIGZhbHNlOwogICAgfQogICAgaWYgKGxvc3MpIHsKICAgICAgY29uc3QgYmxvY2tlZCA9IHRlbXBvcmFsRGVwYXJ0dXJlUHJlZmxpZ2h0QmxvY2tWMShzdGFnZWRCZWZvcmUsIGxvc3MpOwogICAgICBpZiAoYmxvY2tlZCkgewogICAgICAgIHNldFRvYXN0KGJsb2NrZWQpOwogICAgICAgIHJldHVybiBmYWxzZTsKICAgICAgfQogICAgICBpZiAoIW5leHQuc3BhY2VSb3V0ZXNWMTU5IHx8IGluc3BlY3RTcGFjZVJvdXRlc1YxNTkobmV4dC5zcGFjZVJvdXRlc1YxNTksIGN1cnJlbnQuY3JlYXRlZEF0KS5zdGF0dXMgIT09ICJ2YWxpZCIpIHsKICAgICAgICBzZXRUb2FzdCgiTGUgbm91dmVhdSByZWdpc3RyZSB0ZW1wb3JlbCBuJ2VzdCBwYXMgdmFsaWRceEU5LiBSaWVuIG4nYSBceEU5dFx4RTkgXHhFOWNyaXQuIik7CiAgICAgICAgcmV0dXJuIGZhbHNlOwogICAgICB9CiAgICAgIGNvbnN0IGRlcGFydHVyZSA9IGhpc3RvcmljYWxEZXBhcnR1cmVPbkFycml2YWxWMShzdGFnZWRCZWZvcmUsIG5leHQuc3BhY2VSb3V0ZXNWMTU5KTsKICAgICAgaWYgKCFkZXBhcnR1cmUuYWNjZXB0ZWQpIHsKICAgICAgICBzZXRUb2FzdChkZXBhcnR1cmUucmVhc29uKTsKICAgICAgICByZXR1cm4gZmFsc2U7CiAgICAgIH0KICAgICAgbmV4dCA9IHsgLi4ubmV4dCwgLi4uZGVwYXJ0dXJlLnBhdGNoIH07CiAgICB9CiAgICBjb25zdCByZXN1bHQgPSB3cml0ZVNhdmVXaXRoU3RhdHVzKG5leHQpOwogICAgc2V0U2F2ZUZhaWx1cmUocmVzdWx0LmZhaWx1cmUpOwogICAgaWYgKCFyZXN1bHQucGVyc2lzdGVkKSB7CiAgICAgIGlmIChyZXN1bHQuZmFpbHVyZSA9PT0gIndyaXRlLWZhaWxlZCIpIHBlbmRpbmdTb2NpYWxXcml0ZVJlZi5jdXJyZW50ID0geyBhdHRlbXB0OiByZXN1bHQsIHVwZGF0ZVNlcmlhbGl6ZWQgfTsKICAgICAgaWYgKHJlc2VydmVJbnRha2VTdGF0ZUNoYW5nZWRWMShuZXh0LCBjdXJyZW50KSkgdHJhY2tSZXNlcnZlQ2FwdHVyZVdyaXRlVjEodXBkYXRlU2VyaWFsaXplZCk7CiAgICAgIHJldHVybiBmYWxzZTsKICAgIH0KICAgIHRyYWNrUmVzZXJ2ZUNhcHR1cmVXcml0ZVYxKG51bGwpOwogICAgc2F2ZVJlZi5jdXJyZW50ID0gcmVzdWx0LnNhdmU7CiAgICBzZXRTYXZlKHJlc3VsdC5zYXZlKTsKICAgIHJldHVybiB0cnVlOwogIH07CiAgcmV0dXJuIHsKICAgIGFjdDogcGVyc2lzdFNvY2lhbFByb2dyZXNzLAogICAgZW5kU2Vzc2lvbigpIHsKICAgICAgc2Vzc2lvbkFsaXZlUmVmLmN1cnJlbnQgPSBmYWxzZTsKICAgIH0sCiAgICBzZXRQZW5kaW5nVHJvcGh5KHJlY2VpcHQpIHsKICAgICAgcGVuZGluZ1Ryb3BoeUNvbW1pdFJlZi5jdXJyZW50ID0gcmVjZWlwdDsKICAgIH0sCiAgICBnZXQgcGVuZGluZ1Ryb3BoeSgpIHsKICAgICAgcmV0dXJuIHBlbmRpbmdUcm9waHlDb21taXRSZWYuY3VycmVudDsKICAgIH0sCiAgICBnZXQgc2F2ZSgpIHsKICAgICAgcmV0dXJuIHNhdmVSZWYuY3VycmVudDsKICAgIH0sCiAgICBnZXQgcmVuZGVyZWQoKSB7CiAgICAgIHJldHVybiByZW5kZXJlZDsKICAgIH0sCiAgICBnZXQgZmFpbHVyZSgpIHsKICAgICAgcmV0dXJuIGZhaWx1cmU7CiAgICB9LAogICAgZ2V0IHRvYXN0KCkgewogICAgICByZXR1cm4gdG9hc3Q7CiAgICB9LAogICAgcmVwbGFjZUxvY2FsKG5leHQpIHsKICAgICAgc2F2ZVJlZi5jdXJyZW50ID0gbmV4dDsKICAgICAgcmVuZGVyZWQgPSBuZXh0OwogICAgfQogIH07Cn0KZXhwb3J0IHsKICBtb3VudAp9Owo=:39:5)
+    TestContext.<anonymous> (file:///workspace/scratch/cd3bf84d4652/yautja-reserve/tests/save-social-reconciliation.test.mjs:323:26)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    Test.postRun (node:internal/test_runner/test:1542:19)
+    Test.run (node:internal/test_runner/test:1467:12)
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: save writes report durable persistence
+ok 392 - save writes report durable persistence
+  ---
+  duration_ms: 34.001951
+  type: 'test'
+  ...
+# Subtest: a fresh hunt owner stays stable after its bootstrap write and reload
+ok 393 - a fresh hunt owner stays stable after its bootstrap write and reload
+  ---
+  duration_ms: 4.786195
+  type: 'test'
+  ...
+# Subtest: save writes distinguish unavailable storage and quota failures
+ok 394 - save writes distinguish unavailable storage and quota failures
+  ---
+  duration_ms: 3.675796
+  type: 'test'
+  ...
+# Subtest: legacy writeSave callers keep receiving an in-memory snapshot
+ok 395 - legacy writeSave callers keep receiving an in-memory snapshot
+  ---
+  duration_ms: 1.548682
+  type: 'test'
+  ...
+# Subtest: the game shell reports autosave failures instead of promising persistence
+ok 396 - the game shell reports autosave failures instead of promising persistence
+  ---
+  duration_ms: 12.963794
+  type: 'test'
+  ...
+# Subtest: PR25 texture-save format migrates to owned V113 chromatics and survives durable reload
+ok 397 - PR25 texture-save format migrates to owned V113 chromatics and survives durable reload
+  ---
+  duration_ms: 4.797206
+  type: 'test'
+  ...
+1..397
+# tests 397
+# suites 0
+# pass 386
+# fail 11
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 360816.40221
