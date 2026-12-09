@@ -166,6 +166,7 @@ jobs:
           NODE_OPTIONS: --max-old-space-size=3072
         run: npx tsc --noEmit --incremental false
       - name: Run V3 native bodies, journals and chapter regressions
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
         timeout-minutes: 12
         env:
           NODE_OPTIONS: --max-old-space-size=1536
@@ -178,6 +179,7 @@ jobs:
         if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
         timeout-minutes: 12
         run: |
+          mkdir -p outputs/life-paths-v3
           node --experimental-strip-types --test --test-reporter=tap --test-concurrency=1 \
             tests/hunt-opening-v78.test.mjs tests/game-client-active-hunt.test.mjs \
             tests/life-activities-v2.test.mjs tests/companion-residence.test.mjs \

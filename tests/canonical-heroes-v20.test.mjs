@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { homeworldSceneSsrV78 } from './helpers/homeworld-scene-ssr-v78.mjs';
+import { PRE_V3_COMPANION_PILOT_IDS, EXPECTED_NATIVE_APPRENTICE_IDS_V3 } from './fixtures/apprentice-native-v3/identities.mjs';
 
 const qa=homeworldSceneSsrV78(),OWNER='2026-11-08T09:00:00.000Z';
 const catalogue=qa.load('app/game/systems/additionalCanonicalHeroesV20.ts');
@@ -47,11 +48,13 @@ test('seven missing screen hunters and seven original unrelated memorial Yautja 
  assert.equal(historical.HISTORICAL_YOUNG_BLOODS_V1.length,12);
  assert.equal(heirs.KNOWN_YOUNG_BLOOD_COMPANIONS_V1.length,14);
  assert.equal(fate.HISTORICAL_FILM_FATES_V1.length,12);
- assert.equal(residences.COMPANION_PILOT_IDS.length,36);
+ const expectedPilotIds=[...PRE_V3_COMPANION_PILOT_IDS,...EXPECTED_NATIVE_APPRENTICE_IDS_V3];
+ assert.deepEqual([...residences.COMPANION_PILOT_IDS].sort(),expectedPilotIds.sort(),
+   'native apprentices extend the exact existing pilot catalogue without replacing a source hero or memorial heir');
  assert.equal(loyalties.COMPANION_LOYALTY_CONTRACTS_V1.length,33);
  assert.equal(farewells.HISTORICAL_FAREWELL_SCRIPTS_V1.length,12);
  assert.equal(legacy.HISTORICAL_LEGACY_DIALOGUES_V1.length,12);
- assert.equal(new Set(residences.COMPANION_PILOT_IDS).size,36);
+ assert.equal(new Set(residences.COMPANION_PILOT_IDS).size,expectedPilotIds.length);
  assert.equal(new Set(fate.HISTORICAL_FILM_FATES_V1.map(x=>x.id)).size,12);
  assert.equal(new Set(loyalties.COMPANION_LOYALTY_CONTRACTS_V1.map(x=>x.id)).size,33);
  assert.equal(loyalties.COMPANION_LOYALTY_CONTRACTS_V1.reduce((n,x)=>n+x.chapters.length,0),198);

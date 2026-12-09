@@ -18609,8 +18609,9 @@ export default function HuntCanvas({
         isOriginalYautjaWardrobeEligibleV21(member.id)
           ? companionWardrobeForV21({ wardrobesV21: frozenCompanionWardrobesV21 }, member.id) : null),
         frozenCompanionBracersV24.find(record=>record.memberId===member.id)) : base;
-      const kit: Loadout = member ? expeditionMemberLoadout(member.id) : { ...loadout,
-        weaponIds: ["wristblades", "combistick"], gearIds: [] };
+      const kit: Loadout = member ? expeditionMemberLoadout(member.id) : {
+        armorId: "hunter", weaponIds: ["wristblades", "combistick"],
+        gearIds: ["motion-sensor", "audio-decoy"] };
       const bank: AssetBank = { ...assets, insertionCompanions: undefined, hunterBodyFull: null, hunterCoveredHead: null, hunterMask: null, hunterDreads: null,
         hunterBodyParts: { ...assets.hunterBodyParts }, hunterNetParts: { ...assets.hunterNetParts },
         hunterArmor: { ...assets.hunterArmor }, hunterGauntlet: { base: null, lid: null },

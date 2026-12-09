@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { homeworldSceneSsrV78 } from './helpers/homeworld-scene-ssr-v78.mjs';
+import { PRE_V3_COMPANION_PILOT_IDS, EXPECTED_NATIVE_APPRENTICE_IDS_V3 } from './fixtures/apprentice-native-v3/identities.mjs';
 
 const root = new URL('../', import.meta.url);
 const read = path => readFileSync(new URL(path, root), 'utf8');
@@ -58,7 +59,14 @@ test('two original Yautja cadets are real reserve recruits through fresh bound h
   const m = qa.load('app/game/systems/companionResidence.ts');
   const profiles = qa.load('app/game/systems/acolyteProfilesV1.ts');
   assert.deepEqual(profiles.ACOLYTE_PROFILES_V1.map(x=>x.id), ['cadet-sable','cadet-cendre']);
-  assert.equal(m.COMPANION_PILOT_IDS.length, 36);
+  const nativeIds = new Set(EXPECTED_NATIVE_APPRENTICE_IDS_V3);
+  assert.deepEqual(m.COMPANION_PILOT_IDS.filter(id => !nativeIds.has(id)), [...PRE_V3_COMPANION_PILOT_IDS],
+    'all 36 existing pilots retain their identities and relative catalogue order');
+  assert.deepEqual(m.COMPANION_PILOT_IDS.filter(id => nativeIds.has(id)), [...EXPECTED_NATIVE_APPRENTICE_IDS_V3],
+    'the only additional pilots are the eighteen authored native apprentices');
+  assert.equal(new Set(m.COMPANION_PILOT_IDS).size,
+    PRE_V3_COMPANION_PILOT_IDS.length + EXPECTED_NATIVE_APPRENTICE_IDS_V3.length,
+    'a pupil cannot replace or duplicate either historical cadet or another pilot');
   for (const profile of profiles.ACOLYTE_PROFILES_V1) {
     const rec = m.companionRecruitmentDefinition(profile.id);
     const def = m.companionResidenceDefinition(profile.id);

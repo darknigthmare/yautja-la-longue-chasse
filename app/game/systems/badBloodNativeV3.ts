@@ -21,7 +21,7 @@ export interface NativePredationTargetV3 {
   moveSpeed: number; appearance: HunterAppearance; backdrop: NonNullable<HuntCustomLevelV1["backdrop"]>;
   material: SurfaceMaterial; accent: string;
 }
-const look = (bodyMorphId: HunterAppearance["bodyMorphId"], skinId: HunterAppearance["skinId"], biomaskId: string,
+const look = (bodyMorphId: HunterAppearance["bodyMorphId"], skinId: HunterAppearance["skinId"], biomaskId: HunterAppearance["biomaskId"],
   dreadStyleId: HunterAppearance["dreadStyleId"], armorStyleId: HunterAppearance["armorStyleId"],
   armorTintId: HunterAppearance["armorTintId"]): HunterAppearance => ({ presetId: "custom", bodyMorphId, skinId,
   headStyleId: "legacy-clan", biomaskId, dreadStyleId, dreadTintId: "obsidian", armorStyleId, armorTintId,
@@ -187,6 +187,8 @@ export function nativePredationPersistenceValidV3(raw: unknown, run: NativePreda
     (boss.health === 0) !== !!run.murder || raw.elapsed < (run.murder?.elapsed ?? run.assault?.elapsed ?? 0)) return false;
   return true;
 }
+function validRun(raw: unknown, owner: string, active: true): raw is NativePredationRunV3;
+function validRun(raw: unknown, owner: string, active: false): raw is NativePredationRecordV3;
 function validRun(raw: unknown, owner: string, active: boolean): raw is NativePredationRunV3 | NativePredationRecordV3 {
   if (!plain(raw) || !keys(raw, ["runId", "targetId", "difficultyId", "levelBinding", "maxHealth", "assault", "murder", "result", ...(active ? ["persistence"] : raw.hunterDiedAt === undefined ? [] : ["hunterDiedAt"])]) ||
     typeof raw.targetId !== "string" || !nativePredationTargetV3(raw.targetId) || typeof raw.runId !== "string" ||
@@ -215,32 +217,42 @@ function validCommand(raw: unknown): raw is BadBloodNativeCommandV3 {
   return raw.type === "finish" && keys(raw, ["type", "runId", "result", "persistence", "expectedRevision", ...(raw.at === undefined ? [] : ["at"])]) &&
     (raw.at === undefined || iso(raw.at));
 }
+// Read from unknown so the JSON index signature does not intersect the command
+// discriminant or erase its typed persistence object during control-flow analysis.
+const readCommand = (raw: unknown): BadBloodNativeCommandV3 | null => validCommand(raw) ? raw : null;
+const readRecord = (raw: unknown, owner: string): NativePredationRecordV3 | null => validRun(raw, owner, false) ? raw : null;
+const readActiveRun = (raw: unknown, owner: string): NativePredationRunV3 | null => validRun(raw, owner, true) ? raw : null;
 export function inspectBadBloodNativeV3(raw: unknown, ownerCreatedAt: string): { status: "absent" | "valid" | "future-version" | "invalid-save"; state: BadBloodNativeStateV3 | null } {
   if (raw == null) return { status: "absent", state: null };
   const invalid = { status: "invalid-save" as const, state: null };
   if (!isBoundedJsonValue(raw) || !plain(raw)) return invalid;
   if (typeof raw.version === "number" && raw.version > 3) return { status: "future-version", state: null };
+  const command = readCommand(raw.lastCommand);
   if (!keys(raw, ["version", "ownerCreatedAt", "revision", "active", "records", "peacefulReturns", "lastCommand"]) ||
     raw.version !== 3 || raw.ownerCreatedAt !== ownerCreatedAt || !int(raw.revision) || raw.revision < 1 ||
-    !int(raw.peacefulReturns) || !validCommand(raw.lastCommand) || raw.lastCommand.expectedRevision !== raw.revision - 1 ||
+    !int(raw.peacefulReturns) || !command || command.expectedRevision !== raw.revision - 1 ||
     !Array.isArray(raw.records) || raw.records.length > 4) return invalid;
-  const seen = new Set<string>();
-  for (const record of raw.records) {
-    if (!validRun(record, ownerCreatedAt, false) || seen.has(record.targetId)) return invalid;
-    seen.add(record.targetId);
+  const seen = new Set<string>(), records: NativePredationRecordV3[] = [];
+  for (const candidate of raw.records) {
+    const record = readRecord(candidate, ownerCreatedAt);
+    if (!record || seen.has(record.targetId)) return invalid;
+    seen.add(record.targetId); records.push(record);
   }
-  if (raw.active !== null && (!validRun(raw.active, ownerCreatedAt, true) || seen.has(raw.active.targetId))) return invalid;
-  const terminal = (raw.records as NativePredationRecordV3[]).filter(record => record.hunterDiedAt !== undefined);
+  const active = raw.active === null ? null : readActiveRun(raw.active, ownerCreatedAt);
+  if (raw.active !== null && (!active || seen.has(active.targetId))) return invalid;
+  const terminal = records.filter(record => record.hunterDiedAt !== undefined);
   if (terminal.length) {
-    const record = terminal[0], command = raw.lastCommand;
-    if (terminal.length !== 1 || raw.active !== null || command.type !== "finish" || command.runId !== record.runId ||
+    const record = terminal[0];
+    if (terminal.length !== 1 || active !== null || command.type !== "finish" || command.runId !== record.runId ||
         command.at !== record.hunterDiedAt || !same(command.result, record.result) ||
         !nativePredationPersistenceValidV3(command.persistence, { ...record, persistence: command.persistence }) ||
         command.persistence.elapsed !== record.result.elapsedSeconds ||
         ((command.persistence.snapshot.checkpoint as JsonObject).player as JsonObject).health !== 0 ||
         ((command.persistence.snapshot.checkpoint as JsonObject).boss as JsonObject).health !== record.result.targetHealth) return invalid;
   }
-  return { status: "valid", state: clone(raw) as unknown as BadBloodNativeStateV3 };
+  const state: BadBloodNativeStateV3 = { version: 3, ownerCreatedAt, revision: raw.revision, active, records,
+    peacefulReturns: raw.peacefulReturns, lastCommand: command };
+  return { status: "valid", state: clone(state) };
 }
 const closed = (save: SaveGame) => !!save.hardcoreV155?.death || !!save.blackGodV162?.sacrifice || !!save.lifePathsV1?.retirement;
 const competingActivity = (save: SaveGame) => !!(save.lifePathsV1?.active || save.apprenticeMentorshipV2?.active || save.badBloodPredationV2?.active ||
@@ -286,10 +298,11 @@ export function actBadBloodNativeV3(rawSave: SaveGame, command: BadBloodNativeCo
     const reason = startReason(save, previous); if (reason) return refuse(reason);
     if (previous?.records.some(r => r.targetId === command.targetId)) return refuse("La rencontre de cette personne est close.");
     const hunt = createBadBloodNativeHuntV3(command.targetId)!;
-    if (hunt.errors.length) return refuse("Le terrain ne permet pas ce départ.");
+    const levelBinding = huntCustomLevelBindingV1(hunt.level);
+    if (hunt.errors.length || !levelBinding) return refuse("Le terrain ne permet pas ce départ.");
     const difficultyId = save.settings.difficultyId;
     state.active = { targetId: command.targetId, runId: `bbn3-${activeHuntSnapshotChecksum(save.createdAt)}-${state.revision}-${command.targetId.toLowerCase()}`,
-      difficultyId, levelBinding: huntCustomLevelBindingV1(hunt.level), maxHealth: hunt.target.maxHealth * DIFFICULTY_BY_ID[difficultyId].enemyHealthMultiplier,
+      difficultyId, levelBinding, maxHealth: hunt.target.maxHealth * DIFFICULTY_BY_ID[difficultyId].enemyHealthMultiplier,
       assault: null, murder: null, persistence: null, result: null };
     return done(`Approche de ${hunt.target.name}. La présence seule n’est pas un crime. Le premier coup exigera ton choix.`);
   }

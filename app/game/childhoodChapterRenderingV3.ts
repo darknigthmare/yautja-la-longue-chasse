@@ -115,6 +115,13 @@ export function drawChildhoodChapterV3(ctx: CanvasRenderingContext2D, identity: 
       ctx.strokeStyle = done ? '#99b48a' : '#baa070'; ctx.lineWidth = 3; ctx.beginPath(); ctx.ellipse(x(objective.x), y - 2, 29, 7, 0, 0, Math.PI * 2); ctx.stroke();
     } else if (objective.kind === 'inspect' && scene.mode === 'trail') {
       trace(ctx, identity.clanId, index, x(objective.x), y - 4, scene.obscured && run.weather > 1);
+    } else if (objective.kind === 'deliver' && !done) {
+      // The destination is an empty rack until the carried item is actually
+      // deposited. Drawing the item here earlier would invent a second copy.
+      ctx.fillStyle = '#665341'; ctx.strokeStyle = '#c1ad82'; ctx.lineWidth = 2;
+      ctx.fillRect(x(objective.x) - 25, y - 7, 50, 7);
+      ctx.beginPath(); ctx.moveTo(x(objective.x) - 25, y - 23); ctx.lineTo(x(objective.x) - 25, y - 7);
+      ctx.lineTo(x(objective.x) + 25, y - 7); ctx.lineTo(x(objective.x) + 25, y - 23); ctx.stroke();
     } else if (objective.kind === 'secure') {
       ctx.fillStyle = '#665341'; ctx.fillRect(x(objective.x) - 20, y - 23, 40, 7); ctx.fillRect(x(objective.x) - 17, y - 16, 5, 16); ctx.fillRect(x(objective.x) + 12, y - 16, 5, 16);
     } else if (!(objective.kind === 'take' && done)) prop(ctx, objective.kind === 'relay' ? 'beacon' : scene.mode === 'relay' ? 'rubbing' : scene.prop, x(objective.x), y - 4, objective.kind === 'deliver' && done, run.signalReceived);
