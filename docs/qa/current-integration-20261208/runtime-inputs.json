@@ -5,13 +5,13 @@
     "bytes": 264999,
     "sha256": "8eee8a5f5a043f2a67477bc6bcff97fffb1ee1666864bd7aed60c7a6c21ca138"
   },
-  "files": 6507,
-  "bytes": 2755307965,
+  "files": 6576,
+  "bytes": 2756490763,
   "entries": [
     {
       "path": ".github/workflows/acolyte-wardrobe-v21.yml",
-      "bytes": 6296,
-      "sha256": "b7c8154a15cd097e16f3625e70a260d4b1389166c3eb2ef5e4e45210b1300348"
+      "bytes": 6416,
+      "sha256": "376e774fb51395f48cc748de1a4fd45291c3764324270b0e95dab06a8c034e18"
     },
     {
       "path": ".github/workflows/alien-base-archive-v1.yml",
@@ -39,9 +39,19 @@
       "sha256": "b7c4320481d29c769edd51c8da75935e60602d122699b5219dcd18b586470c65"
     },
     {
+      "path": ".github/workflows/clan-field-sprites-20261103.yml",
+      "bytes": 6697,
+      "sha256": "aad0b12ed14f3a56b72cc4ea5a07409584db2e4a36a939019202ea52aaf81a38"
+    },
+    {
       "path": ".github/workflows/clan-ship-docking.yml",
       "bytes": 10274,
       "sha256": "4251e78adf7a7efa7fcf33498e61f501e1be44efe3b5a8ba4e6eccd93d1fa092"
+    },
+    {
+      "path": ".github/workflows/clan-war-geo-ai-v126.yml",
+      "bytes": 4111,
+      "sha256": "7f79998bc7bbb54f411d907f5bcdb54442bf651aecddf26bbddaf17b31eb0190"
     },
     {
       "path": ".github/workflows/clan-war-rts-branch-check.yml",
@@ -49,9 +59,74 @@
       "sha256": "a91535ed7849979504107579304c09f7313403d1dc095e532a61d330642ff3ed"
     },
     {
+      "path": ".github/workflows/clan-war-v114.yml",
+      "bytes": 1968,
+      "sha256": "b147385c241b013f066e2f477e9832553a0cb8084e06222436f0c0b7eca3e1cf"
+    },
+    {
+      "path": ".github/workflows/clan-war-v115.yml",
+      "bytes": 5120,
+      "sha256": "f15aa217a49806d82819ce83b84fad590ac36f35d85fb4192669894336e935ce"
+    },
+    {
+      "path": ".github/workflows/clan-war-v131.yml",
+      "bytes": 19453,
+      "sha256": "d0bf8fe2b7020a198f7a45c1fc84b7dcda189f8e23ef57654cfff531a9125701"
+    },
+    {
+      "path": ".github/workflows/clan-war-v143-browser.yml",
+      "bytes": 3272,
+      "sha256": "73236a44c856f63384f37ca6687ed56da31dd2fb360f23c066491a4121db6023"
+    },
+    {
+      "path": ".github/workflows/clan-war-v144-multitab.yml",
+      "bytes": 4175,
+      "sha256": "a44084fed4604f985a153eedf14644cc8c300d3a94f10fa02440ee02a8150d87"
+    },
+    {
+      "path": ".github/workflows/clan-war-v145.yml",
+      "bytes": 14609,
+      "sha256": "93bd57ac0c9e2788802d98f4c278136437e033bf852a0271abc4345c95057167"
+    },
+    {
+      "path": ".github/workflows/clan-war-v146-planets.yml",
+      "bytes": 3430,
+      "sha256": "0109d3eb2210d51d4a662c969533bc29137b5582483fe10f8bcfc5625f8f9a47"
+    },
+    {
+      "path": ".github/workflows/clan-war-v146.yml",
+      "bytes": 16092,
+      "sha256": "a44206d2bf4924c7ba02f188a8f01984956989232882a32495e4165e8e5011a1"
+    },
+    {
+      "path": ".github/workflows/clan-war-v147-four-modes.yml",
+      "bytes": 3211,
+      "sha256": "3cefe81b356c1553e2e308e723d756b577de65b8409e88e6f801354c2e59579f"
+    },
+    {
+      "path": ".github/workflows/clan-war-v147.yml",
+      "bytes": 18574,
+      "sha256": "3d7adb7bde2ef1f5fbefb8f94685ff1257036e7d4734a090601eb4c4791da21a"
+    },
+    {
+      "path": ".github/workflows/clan-war-v148-multitab-ops.yml",
+      "bytes": 3464,
+      "sha256": "ae2022608cd4b6c51418b7e06b1a32bb1b548617c1108cd645c6aa041d681e9c"
+    },
+    {
+      "path": ".github/workflows/clan-war-v152-rts-web-lock.yml",
+      "bytes": 3363,
+      "sha256": "ad6968365ef02a10f0e09d9a11385c499bff7ef455a5a150baae5894082c5d7d"
+    },
+    {
+      "path": ".github/workflows/clan-war-variants-v120.yml",
+      "bytes": 3896,
+      "sha256": "4a940ee56b5897cd93640dbcb07cbb37c4a65ac74d1f02181a0ab2faa0887256"
+    },
+    {
       "path": ".github/workflows/forge-crafting-v1.yml",
-      "bytes": 6457,
-      "sha256": "677368f06d6ce0b55e424f6983c660b8d5daf371dce02d391614a71b34d62b5c"
+      "bytes": 6577,
+      "sha256": "1ce17339c4968bab763dfbe8406b31baa3e2e775b679ec41bb3c98a755d8dbcd"
     },
     {
       "path": ".github/workflows/gameplay-cloud-v94.yml",
@@ -75,8 +150,18 @@
     },
     {
       "path": ".github/workflows/hunter-chromatics-v114.yml",
-      "bytes": 12304,
-      "sha256": "1746fb6f7ca4bf15d0d15e84a8092131a980c326554672737af11e9262c48401"
+      "bytes": 12424,
+      "sha256": "712e0fd473e8cf5e8aab21f7117059ae02a55f61645155def3f1c46eebff34ea"
+    },
+    {
+      "path": ".github/workflows/hunter-materials-v113.yml",
+      "bytes": 5481,
+      "sha256": "5e89ee018ea521a182bc0f7bd40b931789572ad66b16dff13276f5201cb71800"
+    },
+    {
+      "path": ".github/workflows/hunter-official-customization-v181.yml",
+      "bytes": 5626,
+      "sha256": "7158cc31bbd9b83dfd06791163f073045b3e78c060d610e6c45be3c9c8dbb063"
     },
     {
       "path": ".github/workflows/life-paths-v2.yml",
@@ -89,9 +174,29 @@
       "sha256": "1ed6bc19354ec7bd305c0794243bc458e7541c1e498f4fcb7247466d780db2ea"
     },
     {
+      "path": ".github/workflows/outer-inspection-reconciliation.yml",
+      "bytes": 3210,
+      "sha256": "54f503b1593258746b06d487a7c8b500affdfff57c5214c399b6b8c1334a1520"
+    },
+    {
+      "path": ".github/workflows/outer-pace-reconciliation.yml",
+      "bytes": 2905,
+      "sha256": "f347fd7b28ab3d6448dbfa14b7e21c3b7ede318046377428b96553b6f9c630c2"
+    },
+    {
       "path": ".github/workflows/p0-p1-coherence-20261109.yml",
-      "bytes": 3079,
-      "sha256": "6479651cf31d6ac02eedef80149469da5ce32333df394b1070cf94ba41099977"
+      "bytes": 3199,
+      "sha256": "ea6974c2f939852754862885b6428e1842721c2101df70f085ba212c46f49452"
+    },
+    {
+      "path": ".github/workflows/planet-v114.yml",
+      "bytes": 11493,
+      "sha256": "42dd000190db87181c24a6354a8e1a864a78ab77f7ae2ea6cd87ff8b1bc63ff8"
+    },
+    {
+      "path": ".github/workflows/planet-v122-compat.yml",
+      "bytes": 1560,
+      "sha256": "d09459e594d4908b55d309a86cedbb0a1fbf4f1e194fcfebfb544c3cad703d9e"
     },
     {
       "path": ".github/workflows/player-prosthetics-v1.yml",
@@ -105,8 +210,8 @@
     },
     {
       "path": ".github/workflows/reserve-hunt-tactics.yml",
-      "bytes": 28206,
-      "sha256": "c4348d700aec7dd8f1af0acac8236caceb569b2d5fe2362c830496be92a89b01"
+      "bytes": 43344,
+      "sha256": "a5865ad2c549a6393af9a365c356bc86d23f3fba17d71d96a8ab272d56d319b7"
     },
     {
       "path": ".github/workflows/ship-boarding-v2.yml",
@@ -119,6 +224,16 @@
       "sha256": "da82322af9edcfb2504617707c5e9fa07c46f02062b773fdfb91a22e330572b7"
     },
     {
+      "path": ".github/workflows/stealth-perception.yml",
+      "bytes": 1976,
+      "sha256": "8a978be8f66738a855d0c71ffc2c2e597b45f4ae602cf6946ba709750e13d327"
+    },
+    {
+      "path": ".github/workflows/stealth-reconciliation.yml",
+      "bytes": 5002,
+      "sha256": "32dc63fa4835d57b4bd5562f9dd32feb0f14068ff555dd2bf492179e592e04ee"
+    },
+    {
       "path": ".github/workflows/sys02-route-return.yml",
       "bytes": 24176,
       "sha256": "8c126f90b84cfe0da99ad57da12e7c984af13940060e7f07f279aaa327adc6bc"
@@ -127,6 +242,36 @@
       "path": ".github/workflows/the-predator-2018-art-lot01.yml",
       "bytes": 4313,
       "sha256": "485e010a98e781adff3ab379aff5d9b798cdcd79f2b8ac556775d086033e48ad"
+    },
+    {
+      "path": ".github/workflows/v115-four-modes-web-lock-v151.yml",
+      "bytes": 3761,
+      "sha256": "88b829f08565296c853d9419bbca98db83faa8034ef82bfa27f22ca5967f5357"
+    },
+    {
+      "path": ".github/workflows/v115-last-contact-outer-lock-v150.yml",
+      "bytes": 5508,
+      "sha256": "4d2219c686635a7e1b87806a59ff053580f1717830a431c63583368cc3f60685"
+    },
+    {
+      "path": ".github/workflows/v115-lock-stealth-integration.yml",
+      "bytes": 3222,
+      "sha256": "240b245b5c00de7108926ee6a8514098578d969b073a0cdc3ef8b897b882a2ad"
+    },
+    {
+      "path": ".github/workflows/v115-outer-lock-integration.yml",
+      "bytes": 3514,
+      "sha256": "91157bbd232b0f21c19e879d8402b09def1e1ad1f3e08a7a760515c5e32bd198"
+    },
+    {
+      "path": ".github/workflows/v152-current-parent-integration.yml",
+      "bytes": 2989,
+      "sha256": "1daa28e83131d573020cac37763ecf40706ecfa3f28d7abfa89fd63b9fc1bcee"
+    },
+    {
+      "path": ".github/workflows/v152-four-mode-provenance.yml",
+      "bytes": 5198,
+      "sha256": "889abbc51bd58c30aa3650ba03521b03fdf5027fef7fa6ada736ba6f67cbc105"
     },
     {
       "path": ".github/workflows/yautja-cadet-training-v23.yml",
@@ -1445,8 +1590,8 @@
     },
     {
       "path": "app/game/EarthDuelSceneV208.tsx",
-      "bytes": 6975,
-      "sha256": "899abfb52bf64bef79022850f9ab63081801ca5c214956b15039cf3ca380213b"
+      "bytes": 7600,
+      "sha256": "15bfec0b54b04d14e885d0a1ff7762eb07c52340de1e9b18975ac08179d220b4"
     },
     {
       "path": "app/game/EarthExtractionClock.module.css",
@@ -1640,8 +1785,8 @@
     },
     {
       "path": "app/game/EndgamePanelV213.tsx",
-      "bytes": 14900,
-      "sha256": "8f522c0a617e7e5d1cbbd95418e8798614ef187002f1df7492415ff6c64ccd99"
+      "bytes": 15706,
+      "sha256": "61d29b91326d207bda5e49b75d4be45a62a446b57e818fa6fbbc3234c0a75c25"
     },
     {
       "path": "app/game/EnemyBestiaryV7.tsx",
@@ -1815,8 +1960,8 @@
     },
     {
       "path": "app/game/GameClient.tsx",
-      "bytes": 696206,
-      "sha256": "ef4097cd42bea7bdf11ce8650bc14b16c373eac1487f666ff037a45b31f5e89d"
+      "bytes": 712615,
+      "sha256": "4dd8371c74580d1de8e168781216b8aacfd9b9f7a7a2a77de9f3896c28d69aeb"
     },
     {
       "path": "app/game/GameReserveEntryV104.module.css",
@@ -2690,8 +2835,8 @@
     },
     {
       "path": "app/game/HuntCanvas.tsx",
-      "bytes": 967197,
-      "sha256": "718eb316433f08ace102e202e82601c483a52ea9dcece92fc0e76d8a8480032d"
+      "bytes": 991910,
+      "sha256": "2ea102e0b15cb86c65400c2a4745daa3917c3f9599a6378e5ec78569c9b988c0"
     },
     {
       "path": "app/game/HuntFieldAudioContextV275.tsx",
@@ -3884,6 +4029,21 @@
       "sha256": "f960e575385992359109a109204463aeffabffa37f2f75936845969378ab9a1e"
     },
     {
+      "path": "app/game/ReserveCaptureExpeditionPanelV2.module.css",
+      "bytes": 6142,
+      "sha256": "37ad89c21d07dcd6f0f9aec2d33e896117c93f4a47f7fe310c4d3510353d2ce5"
+    },
+    {
+      "path": "app/game/ReserveCaptureExpeditionPanelV2.tsx",
+      "bytes": 13035,
+      "sha256": "8e9f70c58c9ac1fd40b2b6253471302cd3f615b9472724614c0d69492a782d5a"
+    },
+    {
+      "path": "app/game/ReserveCaptureExpeditionRunV2.tsx",
+      "bytes": 3643,
+      "sha256": "cef169d879eca629a39b01c03ca8df67c99102fa83465ef3355407c260dfaaad"
+    },
+    {
       "path": "app/game/ReserveHuntCanopyOverlayV1.module.css",
       "bytes": 915,
       "sha256": "84c747e6a60d5541a13acffa4449e401bc65015e8320ee854711c977cce862d0"
@@ -3900,8 +4060,18 @@
     },
     {
       "path": "app/game/ReserveHuntCommandV1.tsx",
-      "bytes": 47640,
-      "sha256": "fc6536ccc31af0d39afee312a2361af3aafa84369027ed8c53d4ad66c8a17124"
+      "bytes": 48544,
+      "sha256": "22e33182783995fa74944a795e9d636161883af80f933da73d7376535cc5099d"
+    },
+    {
+      "path": "app/game/ReserveHuntDeploymentSceneV1.module.css",
+      "bytes": 5591,
+      "sha256": "95a8972bf8d82bf5a14966c527e6c1ce2358940542c8a14c3d1de147ab1dc147"
+    },
+    {
+      "path": "app/game/ReserveHuntDeploymentSceneV1.tsx",
+      "bytes": 21729,
+      "sha256": "8812dd02ff1cddac60082f275b74f60bf0e90b7391fe0b50b487d723dff3a029"
     },
     {
       "path": "app/game/ReserveHuntFieldV1.module.css",
@@ -3915,13 +4085,13 @@
     },
     {
       "path": "app/game/ReserveHuntFieldV2.module.css",
-      "bytes": 38001,
-      "sha256": "e6dea54ac273997038b215946074ac4df06417937d6aa87bd4002d3572a417fb"
+      "bytes": 38062,
+      "sha256": "32e90ebbf0bf94c37148dd0b69b87a5b4bc2fd2da7ed57ad0da4f455f300f3dc"
     },
     {
       "path": "app/game/ReserveHuntFieldV2.tsx",
-      "bytes": 99716,
-      "sha256": "e70a0568f1892a3fd9915d7c464cb12edb587291d4fa12b845937d8f5b5fd225"
+      "bytes": 103625,
+      "sha256": "4e95d178234aaedf559224920a9abf3e1636f559c76c0550c0b6eaeb9b8bf48c"
     },
     {
       "path": "app/game/ReserveHuntHabitatLayerV1.module.css",
@@ -3940,8 +4110,8 @@
     },
     {
       "path": "app/game/ReserveHuntIntakePanelV1.tsx",
-      "bytes": 2189,
-      "sha256": "414b224b7d39d53684dee95d054d0c5c5c1105b6195c52e946c6611d0874c6c6"
+      "bytes": 3079,
+      "sha256": "df4e5fe52076ef80ada7ac6b3fcc77b3a6187a12d9a7dda193dfe2af64561eb2"
     },
     {
       "path": "app/game/ReserveHuntTacticalMapV2.module.css",
@@ -8064,14 +8234,19 @@
       "sha256": "d16d2024f21e67ee394551e11d028f52d3488321df2418508aa1b563a51e4b96"
     },
     {
+      "path": "app/game/reserveArtFrameV1.ts",
+      "bytes": 868,
+      "sha256": "5e25e700f45d4e211ed97829e01ae70486b1e5d60a9cc5b5b974b7a55bc1ca54"
+    },
+    {
       "path": "app/game/sanctumPulse.ts",
       "bytes": 963,
       "sha256": "b399880336a4a1477c3a42c59e94bfe13c983da412e2e465dc236c692f06bece"
     },
     {
       "path": "app/game/save.ts",
-      "bytes": 180943,
-      "sha256": "bfbb05c225abed69f445da8b31e97b31298fd52ec8138cbbf2277c01c3fddc11"
+      "bytes": 182227,
+      "sha256": "692667d1b2952d5b04e6a0de20100d31db7d3ec409a9f158ce4e986bf472374a"
     },
     {
       "path": "app/game/ship-level.css",
@@ -9780,18 +9955,28 @@
     },
     {
       "path": "app/game/systems/endgameCampaignV213.ts",
-      "bytes": 6432,
-      "sha256": "f4b394322d0c64a0b0a1541c9dc3b2cb2b7c64dc101dc82f10fcd5816d6d1cf6"
+      "bytes": 6654,
+      "sha256": "13bc4df9168318104d20ca3ef1880b660a523ef4319c2b22d514e951ccb9959e"
+    },
+    {
+      "path": "app/game/systems/endgameCaptureArtV2.ts",
+      "bytes": 1007,
+      "sha256": "6642ab308704510eaa7515af18f6adeee97885016c0af348a7eb049e34febf5f"
     },
     {
       "path": "app/game/systems/endgameCaptureIntakeV1.ts",
-      "bytes": 10972,
-      "sha256": "7b3fa6da8b076b362acf8ffbdfb2bff1bdae4e38b74fce7d8320f744ba8a49e0"
+      "bytes": 20292,
+      "sha256": "86437797ede1e3c908a410b18e210f26b94f838df8daa85a94cc01d7f745192e"
+    },
+    {
+      "path": "app/game/systems/endgameCaptureSourcesV2.ts",
+      "bytes": 4693,
+      "sha256": "ce90371d1e0fdade6e006e4738ddd16e6467b356c971f431484233e04dbc420c"
     },
     {
       "path": "app/game/systems/endgameV213.ts",
-      "bytes": 38678,
-      "sha256": "dcfb871215628e22a5db0b9bb793c1223e7d27f1c089d92cb02f5bb0640fae66"
+      "bytes": 40828,
+      "sha256": "8733e4f595935528f2a668a4601c586bc81976d19bc76583e2db811a25442a1f"
     },
     {
       "path": "app/game/systems/expansionExplorationRegions.ts",
@@ -11324,6 +11509,21 @@
       "sha256": "842552fcb18ef5bb610276244bcc3cc2c8648e9da4c71b0905892f7e325ab073"
     },
     {
+      "path": "app/game/systems/huntCaptureCheckpointCodecV2.ts",
+      "bytes": 38051,
+      "sha256": "c3a022a408e8cfdc9842c5d5f024dbed4389a7ffe3a1c33dc8851a251e72e9ea"
+    },
+    {
+      "path": "app/game/systems/huntCaptureReturnV2.ts",
+      "bytes": 4497,
+      "sha256": "c1425fb933a8f861ab4c78d9b44c857a5874394eef4e0e789d67b5afe27ee7c0"
+    },
+    {
+      "path": "app/game/systems/huntCaptureV2.ts",
+      "bytes": 13562,
+      "sha256": "12671d2ef86549f596f4eefe0ad3ec5d9bffbf82a04613bf30a4892752d6117e"
+    },
+    {
       "path": "app/game/systems/huntCodeV1.ts",
       "bytes": 4209,
       "sha256": "1f49fb4555e5475f6bd02df4270a30739824710cf4e2f67538dbab6ed53ddf7a"
@@ -12734,19 +12934,49 @@
       "sha256": "3b6430115739a4be34855ff66dc6766463cbf32c12a8675c798ec1e3ad24d483"
     },
     {
+      "path": "app/game/systems/reserveCaptureAmengiSourcesV2.ts",
+      "bytes": 6672,
+      "sha256": "ac114767080b0105ff58ceb4f28fd931e4165071e15dd6f4750d1ec4d13f9061"
+    },
+    {
+      "path": "app/game/systems/reserveCaptureCatalogueV2.ts",
+      "bytes": 41507,
+      "sha256": "20fabe3e248d0053a8f2e4378f68c306f9161c4b8f77b0c9ad907e7533208689"
+    },
+    {
+      "path": "app/game/systems/reserveCaptureExpeditionV2.ts",
+      "bytes": 51237,
+      "sha256": "b66a02453041a2f180e2ab6435ac878c974ede9e8e50435dd21798aff4c65098"
+    },
+    {
+      "path": "app/game/systems/reserveCaptureExtendedSourcesV2.ts",
+      "bytes": 238247,
+      "sha256": "a267dd87a3dfeab7bc989c1201cd3149aa6082fc54916acbfbba3bbbe835c589"
+    },
+    {
+      "path": "app/game/systems/reserveCaptureIntakeV2.ts",
+      "bytes": 19015,
+      "sha256": "6d04d74c9110da656433413379106dfd9183e7360102dc01576d14f2e19b33c0"
+    },
+    {
       "path": "app/game/systems/reserveHuntCanopyV1.ts",
-      "bytes": 24312,
-      "sha256": "993f83ff6d5376d985511b336082aca256072ca4798e9e48292b0f3f4048eba3"
+      "bytes": 24372,
+      "sha256": "91492c3f4002273f62ba5a3f6948f742ac85239547d5c9d65523a4902a89174a"
     },
     {
       "path": "app/game/systems/reserveHuntCatalogueV1.ts",
-      "bytes": 8977,
-      "sha256": "fd77d043599bc623dca678aabeab381e365eac7641cd691890f7321861656d7d"
+      "bytes": 10686,
+      "sha256": "eaa15de03d20c4b36086c175a2e769266a5cd28753f9f97322b4a7557d26a432"
     },
     {
       "path": "app/game/systems/reserveHuntControlsV3.ts",
       "bytes": 5269,
       "sha256": "8ff7b7b7a483f82c66e1e5faa9d856a62450d7fc893101f9ce4776604fd0cc66"
+    },
+    {
+      "path": "app/game/systems/reserveHuntDeploymentV1.ts",
+      "bytes": 11008,
+      "sha256": "fa318d9a6aa9f981832c805a88c1b1443039d4a1b55b18d5f5211eee0d39bfe4"
     },
     {
       "path": "app/game/systems/reserveHuntHabitatGeometryV2.ts",
@@ -12770,8 +13000,8 @@
     },
     {
       "path": "app/game/systems/reserveHuntIntakeV1.ts",
-      "bytes": 7280,
-      "sha256": "50819a48759ba97abfa0ed1f7d62a43adcd7d9932403a6cf4678d1e5d9eeb8ea"
+      "bytes": 9123,
+      "sha256": "27d9445ffbf6c38e85522059dadd02488bd0b74b28117155d019e526eba6a314"
     },
     {
       "path": "app/game/systems/reserveHuntMedicalV1.ts",
@@ -12785,23 +13015,23 @@
     },
     {
       "path": "app/game/systems/reserveHuntSimulationV1.ts",
-      "bytes": 19172,
-      "sha256": "4a4ae2059a99aa19075364a4899894aa7716dfe6c6ce7c951126f22a4cff4cf8"
+      "bytes": 19637,
+      "sha256": "97a269ec4496d43ccea079dcef825ee6a395ed62eabec80acec1add76189d027"
     },
     {
       "path": "app/game/systems/reserveHuntSimulationV2.ts",
-      "bytes": 55548,
-      "sha256": "0f81e1cc1fd18704deb8177760853d7866b765d5a53bf00a04ec450abc0a8571"
+      "bytes": 58992,
+      "sha256": "05b224ed25cffa4202f4f22ee593cf0789ea931683fd804f9e539d6b08b70bf7"
     },
     {
       "path": "app/game/systems/reserveHuntTacticsV1.ts",
-      "bytes": 38243,
-      "sha256": "a6d69ca8902d34effff38c80c5aca135ef511a7cc26fa9fbb2692f26d980f9d5"
+      "bytes": 38966,
+      "sha256": "590ce32fc22cc235234ab4c566c08cbe0a88ef68ef15933d1a650ebac55cffd8"
     },
     {
       "path": "app/game/systems/reserveHuntV1.ts",
-      "bytes": 43799,
-      "sha256": "5db8b2b8736ee43dec4ce573f2090335bf6240f10b9f85f379cd0f098f6b9280"
+      "bytes": 47325,
+      "sha256": "a9fdfc057bfcbf31134034893aff3d50c0d7025f8b83d1169f089e007548af27"
     },
     {
       "path": "app/game/systems/reserveHuntWorldsV2.ts",
@@ -13650,8 +13880,8 @@
     },
     {
       "path": "app/game/types.ts",
-      "bytes": 40905,
-      "sha256": "dce9947a80f3a783d6397a55387c81cb2deba9ce9acc1e3993210883626a97f9"
+      "bytes": 41217,
+      "sha256": "9ccd8fbb43df5366fb19fa0dc9c12c34199268b78dc0ef27ef1125865ad39dbd"
     },
     {
       "path": "app/game/useGeneratedWarCatalogV102.ts",
@@ -20092,6 +20322,16 @@
       "path": "docs/gameplay/reprise-vocalisations-phg-v276-20261209.md",
       "bytes": 6685,
       "sha256": "dc4520bb4f183eb28e15a4830cdcfd8e3c013331d9033164fa8aad0d5afeda69"
+    },
+    {
+      "path": "docs/gameplay/reserve-capture-and-deployment-v2-validation-20261209.md",
+      "bytes": 44850,
+      "sha256": "4fca3eb94b9e03875a7b14e1125c37f6e7a6ef1bbb5f0236edfdba9714ca7511"
+    },
+    {
+      "path": "docs/gameplay/reserve-capture-coverage-v2-20261209.md",
+      "bytes": 38607,
+      "sha256": "1052a1ef587f595273371dcac79108ea8e507a2bec548e7f3de5a7878b963b3f"
     },
     {
       "path": "docs/gameplay/reserve-hunt-live-capture-v1-20261209.md",
@@ -29984,6 +30224,11 @@
       "sha256": "eaf51bb55cdace6a0c83bf7c8ff4c37c358fab632c2efcc03b9bbc9eb0a4b35d"
     },
     {
+      "path": "scripts/lib/qa-reserve-deployment-browser-v1.mjs",
+      "bytes": 2908,
+      "sha256": "5b14913747144ee987f954afed51f60dc660d6a6c0051539812db00b2fd14e1b"
+    },
+    {
       "path": "scripts/lib/read-public-asset-v252.mjs",
       "bytes": 776,
       "sha256": "e0bee2837c1a8349ef22244cff759c8134ee874adf66bb518a032c1239286b05"
@@ -30594,9 +30839,29 @@
       "sha256": "2d093596fbaf2095b091bb9977969286035df96aa3da4afacd85a40e31e10801"
     },
     {
+      "path": "scripts/qa-reserve-capture-browser-v2.mjs",
+      "bytes": 40031,
+      "sha256": "0780293b6ccb9036d109fa37dc5e0f8c32fe1d9a7003a1755da5872b1863c470"
+    },
+    {
+      "path": "scripts/qa-reserve-capture-worker-v2.mjs",
+      "bytes": 1903,
+      "sha256": "eebf9d6977d7d72c772e8b2fc0040916bea9959ae94150d20439e5b9be69723a"
+    },
+    {
+      "path": "scripts/qa-reserve-continuation-browser.mjs",
+      "bytes": 23727,
+      "sha256": "ceb29b001eb05e1cffa7c22eff67b72e95ee2d2246ed21efad1102b2be879eb2"
+    },
+    {
+      "path": "scripts/qa-reserve-hybrid-browser.mjs",
+      "bytes": 58064,
+      "sha256": "fafa66a0fc84cfa45fda9e9b234781b244867745cc639acfb0ad98ab8134d907"
+    },
+    {
       "path": "scripts/qa-reserve-intake-browser.mjs",
-      "bytes": 21987,
-      "sha256": "a843f1e0db9502eb2bbf4c89e0b29b89a8da67dd7902dbd2167fc6a507aebfa0"
+      "bytes": 24193,
+      "sha256": "a4c7f8c28bd515d3aad4f21cd81c9db72f5ec6c056f10beecd748af934ed300d"
     },
     {
       "path": "scripts/qa-ship-interior-25d.mjs",
@@ -30710,8 +30975,8 @@
     },
     {
       "path": "scripts/runtime-v113-inputs.json",
-      "bytes": 242125,
-      "sha256": "9f03210fc8e9db01a6289ef4fada2b2c951df932e334747869b98632453979d7"
+      "bytes": 244785,
+      "sha256": "ec948cb96d190b3687ea94f41a7aef7d8ebde26ca3ed61ae77b325d71c12b932"
     },
     {
       "path": "scripts/serve-isles-room-v1.mjs",
@@ -30782,6 +31047,11 @@
       "path": "scripts/verify-pit-built-css-v61.mjs",
       "bytes": 6224,
       "sha256": "f063dafa888856b032cc35bcbfa624be423687fed16572a089757c78de50a198"
+    },
+    {
+      "path": "tests/active-hunt-ownership.test.mjs",
+      "bytes": 16746,
+      "sha256": "c57d860c0c73e1ba209f70046fe1832d1b85ca4e81c41362dd5410b4a2663b20"
     },
     {
       "path": "tests/amengi-campaign-save-v1.test.mjs",
@@ -30864,6 +31134,11 @@
       "sha256": "17163a0ac016fad9eb88f1de32cde73b185719012a56778d5d86f0f12c9dd9fc"
     },
     {
+      "path": "tests/browser/gauntlet-real-hunt-v142.fixture.tsx",
+      "bytes": 6872,
+      "sha256": "811f158217a27a8b8de8c0ac36f68bce9b968ef29f34183d8aa7dbe9d1e2d227"
+    },
+    {
       "path": "tests/browser/homeworld-region-return-result-source-v1.fixture.tsx",
       "bytes": 580,
       "sha256": "141a5e4dc9d5b4eb8ef4cb94f582a2a5702963d2bb5f5e19b4483aca00ddfaa8"
@@ -30909,6 +31184,11 @@
       "sha256": "0a30edd4b90961089067d3957285fa8a9f6049685f14d1d0bb860a997df10b62"
     },
     {
+      "path": "tests/browser/reserve-capture-v2.fixture.tsx",
+      "bytes": 12245,
+      "sha256": "c74a2f0f709ff858094be17a51f4ea7b888c5e1edd8354ccdf6e36d876e65236"
+    },
+    {
       "path": "tests/browser/reserve-hunt-v2.fixture.tsx",
       "bytes": 8167,
       "sha256": "ea9c5d9d81596501a270858701bc67360fb55a7cbabee2699ba7a248e0e060c3"
@@ -30950,8 +31230,8 @@
     },
     {
       "path": "tests/campaign-menu-ui.test.mjs",
-      "bytes": 7865,
-      "sha256": "cc3163ec79157cc7b68b7ba2bcd90b9606b93f2550fda3c5a6206e85c701e768"
+      "bytes": 7933,
+      "sha256": "430c322782c0fe6f43d072774d21dc68c4d0c1741d7f119ee3e77c76f484211d"
     },
     {
       "path": "tests/campaign-slots.test.mjs",
@@ -31091,7 +31371,12 @@
     {
       "path": "tests/endgame-capture-intake-v1.test.mjs",
       "bytes": 15809,
-      "sha256": "09e17f2d2c1fb704b2d81527c8ff9d6b3c709c025a5df85d297d7175fb02bf63"
+      "sha256": "c2dddd3b4b2607a4cc508696654de7019e501cc10f7e27f45dff83c7dc2a2b17"
+    },
+    {
+      "path": "tests/endgame-capture-intake-v2.test.mjs",
+      "bytes": 15740,
+      "sha256": "b4aea35ac456341223f2f13fdba0236c5c22aa8ce47df3fcb07369afdae50790"
     },
     {
       "path": "tests/environment-prop-registry-v19.test.mjs",
@@ -31265,8 +31550,8 @@
     },
     {
       "path": "tests/game-client-active-hunt.test.mjs",
-      "bytes": 13021,
-      "sha256": "a68fa49b6a7423d41fd5cff4cfb9ab4cd71a6b8f47f45f16ec2d1a4ef3311f9d"
+      "bytes": 13293,
+      "sha256": "55c4b5072ba360e052569e09fa0700ddd457971532b1229e14188c611d234b11"
     },
     {
       "path": "tests/game-client-exploration-persistence.test.mjs",
@@ -31274,9 +31559,14 @@
       "sha256": "697a8da65026ff9c5d2e72cb5b27e8f269ef738020a82e197ff50f49fdfd38e8"
     },
     {
+      "path": "tests/game-client-reserve-capture-v2.test.mjs",
+      "bytes": 30531,
+      "sha256": "06a3a5d76d0ec465aa1faee3c14e8e7f30c838c8b8d5e5f51e1005e375c743d9"
+    },
+    {
       "path": "tests/game-client-ship-flow.test.mjs",
-      "bytes": 114389,
-      "sha256": "33a38fb9fc13e24f8d6492e0ba8a83797fe0c6e174cb059ccf80eb536151bab1"
+      "bytes": 116385,
+      "sha256": "a0700baa826672e7d55b40b698f22208d30d1653edc860cb669ca99ade82e48b"
     },
     {
       "path": "tests/game-client-solo-v70-integration.test.mjs",
@@ -31544,6 +31834,11 @@
       "sha256": "74870b1f5bddf59ed1317cd9a10c6ec3507f03b2b2b13e2d5bc185258597c848"
     },
     {
+      "path": "tests/helpers/reserve-capture-runtime-v2.mjs",
+      "bytes": 11720,
+      "sha256": "63200df83af8c780481195c9cb52f9bb1f84f2d0ad100aebc7f47f429d6c653f"
+    },
+    {
       "path": "tests/helpers/reserve-hunt-driver-v2.mjs",
       "bytes": 6601,
       "sha256": "6ada27e4dca07b5a9477e592e9494021c14adadc869c3c823e65efdb1a1657c8"
@@ -31552,6 +31847,11 @@
       "path": "tests/helpers/reserve-intake-campaign-v1.mjs",
       "bytes": 12711,
       "sha256": "74be1805f9cd959de401d0114c6b3cc0d36a738f9d223e094a1579e725a54a82"
+    },
+    {
+      "path": "tests/helpers/reserve-rescue-campaign-v1.mjs",
+      "bytes": 6888,
+      "sha256": "05a94e111e4af748ff0d96032ab0c2ce46b9fd1aaaaee584d63239e3906f3108"
     },
     {
       "path": "tests/helpers/senior-rite-campaign.mjs",
@@ -31894,6 +32194,11 @@
       "sha256": "42904a6d1da0a868fc5448261cb66d401a987a89fa7ca3d0eda4a205dbe5deaf"
     },
     {
+      "path": "tests/hunt-capture-v2.test.mjs",
+      "bytes": 8771,
+      "sha256": "b56cf778ab1f78391a08bf1a06160e86ed6c8626caaf62a80baf78a4762bcb30"
+    },
+    {
       "path": "tests/hunt-carcass-runtime-v112.test.mjs",
       "bytes": 17230,
       "sha256": "7772be7e403621f1d1cdcf010bd81df6a748fb19043cad7e342c03598bebea96"
@@ -31960,8 +32265,8 @@
     },
     {
       "path": "tests/hunt-jump-assist-runtime.test.mjs",
-      "bytes": 23736,
-      "sha256": "8f40bf02ce030453a68c27c227e2f9981b7d979a72f6eb9ab604f4234ddb0e87"
+      "bytes": 23775,
+      "sha256": "449212e9d4c3c488f33bb1d97d62134eb53700ee00eac66d90fcc8f6cb2673ae"
     },
     {
       "path": "tests/hunt-lifecycle-rite-wait-v112.test.mjs",
@@ -32010,8 +32315,8 @@
     },
     {
       "path": "tests/hunt-support-native-v4.test.mjs",
-      "bytes": 29613,
-      "sha256": "d8090fe25928cb70fcdf7b7bef0673abe55756fe57a1c49f47e8b030e5ba7430"
+      "bytes": 29659,
+      "sha256": "21bfecb7bf3e4e5ac7cdf740cc859b61d57fb72cd4a11bfc3d0acaa2acda67dd"
     },
     {
       "path": "tests/hunt-support-recovery-v2.test.mjs",
@@ -32399,14 +32704,54 @@
       "sha256": "e07a3589f043ce0f71eaa42a38294cbaf09d5bf9ec5a98dac276820e5edce4f0"
     },
     {
+      "path": "tests/reserve-capture-catalogue-v2.test.mjs",
+      "bytes": 33405,
+      "sha256": "defdbee389c0076fc86708b09dbc71d76259d0cd92e907566531477bfd420512"
+    },
+    {
+      "path": "tests/reserve-capture-expedition-v2.test.mjs",
+      "bytes": 24544,
+      "sha256": "2fd80be8fc83917141e49efa1a1da5aa48b6e9374d12cfabfa9d7510e6d8c30c"
+    },
+    {
+      "path": "tests/reserve-capture-intake-v2.test.mjs",
+      "bytes": 12256,
+      "sha256": "b085f55dc449b2b5bd03cf497c093679beff567506fad199bb49ddfbe91ab00f"
+    },
+    {
+      "path": "tests/reserve-capture-native-equipment-v2.test.mjs",
+      "bytes": 8832,
+      "sha256": "f66ae456ab98ea3625cc381b5cccfd49d2384763062077dd9aaeb9ba28a3bf6d"
+    },
+    {
+      "path": "tests/reserve-capture-panel-renderer-v2.test.mjs",
+      "bytes": 5423,
+      "sha256": "aca254a5b176fe9b041ed2781496e18d52683bd0b907e208fc5278cd2b702007"
+    },
+    {
+      "path": "tests/reserve-hunt-deployment-renderer-v1.test.mjs",
+      "bytes": 13799,
+      "sha256": "b108ca45b5ad03eb9246ff6c8b0c4008ef55e6905b4a89a212daad8a47dc9fe4"
+    },
+    {
+      "path": "tests/reserve-hunt-deployment-v1.test.mjs",
+      "bytes": 9602,
+      "sha256": "5128f4065bf3bb236806f718b8bc034bd849d5d607c5962ce7457cc1b185d7bd"
+    },
+    {
       "path": "tests/reserve-hunt-intake-campaign-v1.test.mjs",
       "bytes": 18671,
-      "sha256": "b298a629464e494d5136268c19f30668e02f5cab401066744c67ce655e79d485"
+      "sha256": "fb0cfd1dc028692d26965ca9658963978cec8c2088792ce7e89eb307b7f1c2f7"
     },
     {
       "path": "tests/reserve-hunt-intake-renderer-v1.test.mjs",
       "bytes": 7187,
       "sha256": "0561f4ad7dd5f4f75a13583a7154fe4c8666f12d481ff6b10c3e6b225aff2c6e"
+    },
+    {
+      "path": "tests/reserve-hunt-intake-v2.test.mjs",
+      "bytes": 5670,
+      "sha256": "dff03d96ffa9a0e62c3656edd308dd97f0b94014d743f8e831b0a68256eda1d2"
     },
     {
       "path": "tests/reserve-hunt-routing-v1.test.mjs",

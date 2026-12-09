@@ -1,0 +1,35 @@
+{
+  "run": {
+    "id": 48369047515,
+    "head_sha": "11ddb605df8698a5f81353f47e667a9f1053d62c",
+    "head_branch": "qualification/runtime-candidate-20261209-consolidation-25",
+    "event": "push",
+    "status": "completed",
+    "conclusion": "success",
+    "run_attempt": 1,
+    "html_url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48369047515",
+    "created_at": "2026-12-09T18:02:50Z",
+    "updated_at": "2026-12-09T18:07:15Z",
+    "path": ".github/workflows/assets-raccords-20261120.yml"
+  },
+  "artifact": {
+    "id": 16316306598,
+    "node_id": "MDg6QXJ0aWZhY3QxNjMxNjMwNjU5OA==",
+    "name": "asset-raccords-runtime-11ddb605df8698a5f81353f47e667a9f1053d62c",
+    "size_in_bytes": 1288880,
+    "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/artifacts/16316306598",
+    "archive_download_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/artifacts/16316306598/zip",
+    "expired": false,
+    "digest": "sha256:0d945d4afe7d54b88f58f1589f056ba959bc5cfb56eda6893b81d16694d45e8b",
+    "created_at": "2026-12-09T18:07:12Z",
+    "updated_at": "2026-12-09T18:07:12Z",
+    "expires_at": "2027-01-08T18:07:10Z",
+    "workflow_run": {
+      "id": 48369047515,
+      "repository_id": 1305104232,
+      "head_repository_id": 1305104232,
+      "head_branch": "qualification/runtime-candidate-20261209-consolidation-25",
+      "head_sha": "11ddb605df8698a5f81353f47e667a9f1053d62c"
+    }
+  }
+}

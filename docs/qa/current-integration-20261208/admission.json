@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
   "status": "ADMITTED_FOR_CURRENT_INTEGRATION",
-  "reviewedAtUtc": "2026-12-09T18:09:31.435987+00:00",
+  "reviewedAtUtc": "2026-12-09T19:35:13.632772+00:00",
   "officialGenerator": "scripts/snapshot-runtime-v113.mjs",
-  "sourceCommit": "11ddb605df8698a5f81353f47e667a9f1053d62c",
-  "sourceTree": "4628631e9d9359a38be1db4e25deefd31d930fbf",
-  "retainedSourcePrHeads": 31,
+  "sourceCommit": "9a09e65a86522048d6f54c1cb0b2cbde00da2e8c",
+  "sourceTree": "f378b3dd9732192a4335e2c75928ded01335c074",
+  "retainedSourcePrHeads": 32,
   "sourceHeads": [
     {
       "number": 231,
@@ -187,211 +187,528 @@
       "number": 302,
       "head": "c3857b55ffa144aaa92fe68a828ddac14988471d",
       "retainedInAncestry": true
+    },
+    {
+      "number": 303,
+      "head": "ce52ceb70b89c2f97ca4cde29efc7a7146452a22",
+      "retainedInAncestry": true
     }
   ],
   "remoteEvidence": {
     "run": {
-      "id": 48369047515,
-      "head_sha": "11ddb605df8698a5f81353f47e667a9f1053d62c",
+      "id": 48385703304,
+      "name": "Current asset raccords - equipment and physical supports",
+      "node_id": "WFR_kwLOTcpPaM8AAAALRAM9iA",
       "head_branch": "qualification/runtime-candidate-20261209-consolidation-25",
+      "head_sha": "9a09e65a86522048d6f54c1cb0b2cbde00da2e8c",
+      "path": ".github/workflows/assets-raccords-20261120.yml",
+      "display_title": "fix(reserve): reconcile durable checkpoints and complete native deplo…",
+      "run_number": 1299,
       "event": "push",
       "status": "completed",
       "conclusion": "success",
+      "workflow_id": 424912462,
+      "check_suite_id": 130802501312,
+      "check_suite_node_id": "CS_kwDOTcpPaM8AAAAedG_GwA",
+      "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48385703304",
+      "html_url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48385703304",
+      "pull_requests": [],
+      "created_at": "2026-12-09T19:25:24Z",
+      "updated_at": "2026-12-09T19:28:58Z",
+      "actor": {
+        "login": "darknigthmare",
+        "id": 7942594,
+        "node_id": "MDQ6VXNlcjc5NDI1OTQ=",
+        "avatar_url": "https://avatars.githubusercontent.com/u/7942594?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/darknigthmare",
+        "html_url": "https://github.com/darknigthmare",
+        "followers_url": "https://api.github.com/users/darknigthmare/followers",
+        "following_url": "https://api.github.com/users/darknigthmare/following{/other_user}",
+        "gists_url": "https://api.github.com/users/darknigthmare/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/darknigthmare/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/darknigthmare/subscriptions",
+        "organizations_url": "https://api.github.com/users/darknigthmare/orgs",
+        "repos_url": "https://api.github.com/users/darknigthmare/repos",
+        "events_url": "https://api.github.com/users/darknigthmare/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/darknigthmare/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
       "run_attempt": 1,
-      "html_url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48369047515",
-      "created_at": "2026-12-09T18:02:50Z",
-      "updated_at": "2026-12-09T18:07:15Z",
-      "path": ".github/workflows/assets-raccords-20261120.yml"
+      "referenced_workflows": [],
+      "run_started_at": "2026-12-09T19:25:24Z",
+      "triggering_actor": {
+        "login": "darknigthmare",
+        "id": 7942594,
+        "node_id": "MDQ6VXNlcjc5NDI1OTQ=",
+        "avatar_url": "https://avatars.githubusercontent.com/u/7942594?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/darknigthmare",
+        "html_url": "https://github.com/darknigthmare",
+        "followers_url": "https://api.github.com/users/darknigthmare/followers",
+        "following_url": "https://api.github.com/users/darknigthmare/following{/other_user}",
+        "gists_url": "https://api.github.com/users/darknigthmare/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/darknigthmare/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/darknigthmare/subscriptions",
+        "organizations_url": "https://api.github.com/users/darknigthmare/orgs",
+        "repos_url": "https://api.github.com/users/darknigthmare/repos",
+        "events_url": "https://api.github.com/users/darknigthmare/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/darknigthmare/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "jobs_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48385703304/jobs",
+      "logs_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48385703304/logs",
+      "check_suite_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/check-suites/130802501312",
+      "artifacts_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48385703304/artifacts",
+      "cancel_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48385703304/cancel",
+      "rerun_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48385703304/rerun",
+      "previous_attempt_url": null,
+      "workflow_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/workflows/424912462",
+      "head_commit": {
+        "id": "9a09e65a86522048d6f54c1cb0b2cbde00da2e8c",
+        "tree_id": "f378b3dd9732192a4335e2c75928ded01335c074",
+        "message": "fix(reserve): reconcile durable checkpoints and complete native deployment coverage\n\nRetain main's merged 31-PR ancestry plus both PR #303 heads through ce52ceb7. Preserve confirmed checkpoint writes, native quota/retry cases, ordinary hunt resume state, and both full-airdrop and explicit-skip browser guarantees. Supply the two existing Amengi manifests in 36 bounded checkouts without changing gates. Declare all 2,950 current V113 source inputs; official generation and independent admission follow separately.",
+        "timestamp": "2026-12-09T19:25:11Z",
+        "author": {
+          "name": "darknigthmare",
+          "email": "chuckykill@hotmail.fr"
+        },
+        "committer": {
+          "name": "darknigthmare",
+          "email": "chuckykill@hotmail.fr"
+        }
+      },
+      "repository": {
+        "id": 1305104232,
+        "node_id": "R_kgDOTcpPaA",
+        "name": "yautja-la-longue-chasse",
+        "full_name": "darknigthmare/yautja-la-longue-chasse",
+        "private": false,
+        "owner": {
+          "login": "darknigthmare",
+          "id": 7942594,
+          "node_id": "MDQ6VXNlcjc5NDI1OTQ=",
+          "avatar_url": "https://avatars.githubusercontent.com/u/7942594?v=4",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/darknigthmare",
+          "html_url": "https://github.com/darknigthmare",
+          "followers_url": "https://api.github.com/users/darknigthmare/followers",
+          "following_url": "https://api.github.com/users/darknigthmare/following{/other_user}",
+          "gists_url": "https://api.github.com/users/darknigthmare/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/darknigthmare/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/darknigthmare/subscriptions",
+          "organizations_url": "https://api.github.com/users/darknigthmare/orgs",
+          "repos_url": "https://api.github.com/users/darknigthmare/repos",
+          "events_url": "https://api.github.com/users/darknigthmare/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/darknigthmare/received_events",
+          "type": "User",
+          "user_view_type": "public",
+          "site_admin": false
+        },
+        "html_url": "https://github.com/darknigthmare/yautja-la-longue-chasse",
+        "description": "Préparez votre chasseur à bord du vaisseau, choisissez vos armes et partez traquer des proies sur différentes planètes. Une aventure de chasse en vue latérale, avec trophées, progression et retour au monde natal.",
+        "fork": false,
+        "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse",
+        "forks_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/forks",
+        "keys_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/keys{/key_id}",
+        "collaborators_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/collaborators{/collaborator}",
+        "teams_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/teams",
+        "hooks_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/hooks",
+        "issue_events_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/issues/events{/number}",
+        "events_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/events",
+        "assignees_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/assignees{/user}",
+        "branches_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/branches{/branch}",
+        "tags_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/tags",
+        "blobs_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/blobs{/sha}",
+        "git_tags_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/tags{/sha}",
+        "git_refs_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/refs{/sha}",
+        "trees_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/trees{/sha}",
+        "statuses_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/statuses/{sha}",
+        "languages_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/languages",
+        "stargazers_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/stargazers",
+        "contributors_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/contributors",
+        "subscribers_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/subscribers",
+        "subscription_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/subscription",
+        "commits_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/commits{/sha}",
+        "git_commits_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/commits{/sha}",
+        "comments_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/comments{/number}",
+        "issue_comment_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/issues/comments{/number}",
+        "contents_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/contents/{+path}",
+        "compare_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/compare/{base}...{head}",
+        "merges_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/merges",
+        "archive_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/{archive_format}{/ref}",
+        "downloads_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/downloads",
+        "issues_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/issues{/number}",
+        "pulls_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/pulls{/number}",
+        "milestones_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/milestones{/number}",
+        "notifications_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/notifications{?since,all,participating}",
+        "labels_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/labels{/name}",
+        "releases_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/releases{/id}",
+        "deployments_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/deployments"
+      },
+      "head_repository": {
+        "id": 1305104232,
+        "node_id": "R_kgDOTcpPaA",
+        "name": "yautja-la-longue-chasse",
+        "full_name": "darknigthmare/yautja-la-longue-chasse",
+        "private": false,
+        "owner": {
+          "login": "darknigthmare",
+          "id": 7942594,
+          "node_id": "MDQ6VXNlcjc5NDI1OTQ=",
+          "avatar_url": "https://avatars.githubusercontent.com/u/7942594?v=4",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/darknigthmare",
+          "html_url": "https://github.com/darknigthmare",
+          "followers_url": "https://api.github.com/users/darknigthmare/followers",
+          "following_url": "https://api.github.com/users/darknigthmare/following{/other_user}",
+          "gists_url": "https://api.github.com/users/darknigthmare/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/darknigthmare/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/darknigthmare/subscriptions",
+          "organizations_url": "https://api.github.com/users/darknigthmare/orgs",
+          "repos_url": "https://api.github.com/users/darknigthmare/repos",
+          "events_url": "https://api.github.com/users/darknigthmare/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/darknigthmare/received_events",
+          "type": "User",
+          "user_view_type": "public",
+          "site_admin": false
+        },
+        "html_url": "https://github.com/darknigthmare/yautja-la-longue-chasse",
+        "description": "Préparez votre chasseur à bord du vaisseau, choisissez vos armes et partez traquer des proies sur différentes planètes. Une aventure de chasse en vue latérale, avec trophées, progression et retour au monde natal.",
+        "fork": false,
+        "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse",
+        "forks_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/forks",
+        "keys_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/keys{/key_id}",
+        "collaborators_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/collaborators{/collaborator}",
+        "teams_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/teams",
+        "hooks_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/hooks",
+        "issue_events_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/issues/events{/number}",
+        "events_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/events",
+        "assignees_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/assignees{/user}",
+        "branches_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/branches{/branch}",
+        "tags_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/tags",
+        "blobs_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/blobs{/sha}",
+        "git_tags_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/tags{/sha}",
+        "git_refs_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/refs{/sha}",
+        "trees_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/trees{/sha}",
+        "statuses_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/statuses/{sha}",
+        "languages_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/languages",
+        "stargazers_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/stargazers",
+        "contributors_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/contributors",
+        "subscribers_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/subscribers",
+        "subscription_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/subscription",
+        "commits_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/commits{/sha}",
+        "git_commits_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/commits{/sha}",
+        "comments_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/comments{/number}",
+        "issue_comment_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/issues/comments{/number}",
+        "contents_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/contents/{+path}",
+        "compare_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/compare/{base}...{head}",
+        "merges_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/merges",
+        "archive_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/{archive_format}{/ref}",
+        "downloads_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/downloads",
+        "issues_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/issues{/number}",
+        "pulls_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/pulls{/number}",
+        "milestones_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/milestones{/number}",
+        "notifications_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/notifications{?since,all,participating}",
+        "labels_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/labels{/name}",
+        "releases_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/releases{/id}",
+        "deployments_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/deployments"
+      }
     },
     "artifact": {
-      "id": 16316306598,
-      "node_id": "MDg6QXJ0aWZhY3QxNjMxNjMwNjU5OA==",
-      "name": "asset-raccords-runtime-11ddb605df8698a5f81353f47e667a9f1053d62c",
-      "size_in_bytes": 1288880,
-      "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/artifacts/16316306598",
-      "archive_download_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/artifacts/16316306598/zip",
+      "id": 16326623042,
+      "node_id": "MDg6QXJ0aWZhY3QxNjMyNjYyMzA0Mg==",
+      "name": "asset-raccords-runtime-9a09e65a86522048d6f54c1cb0b2cbde00da2e8c",
+      "size_in_bytes": 1296535,
+      "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/artifacts/16326623042",
+      "archive_download_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/artifacts/16326623042/zip",
       "expired": false,
-      "digest": "sha256:0d945d4afe7d54b88f58f1589f056ba959bc5cfb56eda6893b81d16694d45e8b",
-      "created_at": "2026-12-09T18:07:12Z",
-      "updated_at": "2026-12-09T18:07:12Z",
-      "expires_at": "2027-01-08T18:07:10Z",
+      "digest": "sha256:172c1f192bf3903550bd6523b1e16b4d18062ebe63f24f25cee609a2c36861df",
+      "created_at": "2026-12-09T19:28:56Z",
+      "updated_at": "2026-12-09T19:28:56Z",
+      "expires_at": "2027-01-08T19:28:55Z",
       "workflow_run": {
-        "id": 48369047515,
+        "id": 48385703304,
         "repository_id": 1305104232,
         "head_repository_id": 1305104232,
         "head_branch": "qualification/runtime-candidate-20261209-consolidation-25",
-        "head_sha": "11ddb605df8698a5f81353f47e667a9f1053d62c"
+        "head_sha": "9a09e65a86522048d6f54c1cb0b2cbde00da2e8c"
       }
     }
   },
   "rootReview": "root-review.json",
   "secondaryReview": "candidate-review.json",
   "candidate": {
-    "bytes": 1264471,
-    "sha256": "76dc2861701837d9baf68da2c4396b3aed627c030c5e3fe504b8960968851a53",
-    "gitBlob": "efad4ffc1bd8b08a56b44e7d1a1ec7d22403f470",
-    "files": 6507,
-    "entryBytes": 2755307965
+    "bytes": 1276845,
+    "sha256": "0bddcbd420bcd4b018874adeaceb48b7d81bf3ae10389e226ef8de6b6c12e711",
+    "gitBlob": "8022be205447be706ffa8c78408559910e94aa97",
+    "files": 6576,
+    "entryBytes": 2756490763
   },
   "comparisonToPreviousAdmission": {
-    "sourceCommit": "75986d47b3a8289c64871f8a7d14359f618188c0",
-    "admissionSourceCommit": "5ea6c7ac5ab75a9f8e260f8630662b085b685aa6",
-    "candidateSha256": "42235f2078d3424872fa0f1f1232e836430c9c7611dd8b7feb4e04821889f0ea",
-    "unchangedRowsAndExactGitObjects": 6498,
+    "sourceCommit": "11ddb605df8698a5f81353f47e667a9f1053d62c",
+    "admissionSourceCommit": "f394b320820891b47d95173e8d775486f92fd851",
+    "candidateSha256": "76dc2861701837d9baf68da2c4396b3aed627c030c5e3fe504b8960968851a53",
+    "unchangedRowsAndExactGitObjects": 6473,
     "added": [
-      ".github/workflows/sys02-route-return.yml",
-      ".github/workflows/yautja-cadet-training-v23.yml",
-      "scripts/qa-ship-interior-25d.mjs"
+      ".github/workflows/clan-field-sprites-20261103.yml",
+      ".github/workflows/clan-war-geo-ai-v126.yml",
+      ".github/workflows/clan-war-v114.yml",
+      ".github/workflows/clan-war-v115.yml",
+      ".github/workflows/clan-war-v131.yml",
+      ".github/workflows/clan-war-v143-browser.yml",
+      ".github/workflows/clan-war-v144-multitab.yml",
+      ".github/workflows/clan-war-v145.yml",
+      ".github/workflows/clan-war-v146-planets.yml",
+      ".github/workflows/clan-war-v146.yml",
+      ".github/workflows/clan-war-v147-four-modes.yml",
+      ".github/workflows/clan-war-v147.yml",
+      ".github/workflows/clan-war-v148-multitab-ops.yml",
+      ".github/workflows/clan-war-v152-rts-web-lock.yml",
+      ".github/workflows/clan-war-variants-v120.yml",
+      ".github/workflows/hunter-materials-v113.yml",
+      ".github/workflows/hunter-official-customization-v181.yml",
+      ".github/workflows/outer-inspection-reconciliation.yml",
+      ".github/workflows/outer-pace-reconciliation.yml",
+      ".github/workflows/planet-v114.yml",
+      ".github/workflows/planet-v122-compat.yml",
+      ".github/workflows/stealth-perception.yml",
+      ".github/workflows/stealth-reconciliation.yml",
+      ".github/workflows/v115-four-modes-web-lock-v151.yml",
+      ".github/workflows/v115-last-contact-outer-lock-v150.yml",
+      ".github/workflows/v115-lock-stealth-integration.yml",
+      ".github/workflows/v115-outer-lock-integration.yml",
+      ".github/workflows/v152-current-parent-integration.yml",
+      ".github/workflows/v152-four-mode-provenance.yml",
+      "app/game/ReserveCaptureExpeditionPanelV2.module.css",
+      "app/game/ReserveCaptureExpeditionPanelV2.tsx",
+      "app/game/ReserveCaptureExpeditionRunV2.tsx",
+      "app/game/ReserveHuntDeploymentSceneV1.module.css",
+      "app/game/ReserveHuntDeploymentSceneV1.tsx",
+      "app/game/reserveArtFrameV1.ts",
+      "app/game/systems/endgameCaptureArtV2.ts",
+      "app/game/systems/endgameCaptureSourcesV2.ts",
+      "app/game/systems/huntCaptureCheckpointCodecV2.ts",
+      "app/game/systems/huntCaptureReturnV2.ts",
+      "app/game/systems/huntCaptureV2.ts",
+      "app/game/systems/reserveCaptureAmengiSourcesV2.ts",
+      "app/game/systems/reserveCaptureCatalogueV2.ts",
+      "app/game/systems/reserveCaptureExpeditionV2.ts",
+      "app/game/systems/reserveCaptureExtendedSourcesV2.ts",
+      "app/game/systems/reserveCaptureIntakeV2.ts",
+      "app/game/systems/reserveHuntDeploymentV1.ts",
+      "docs/gameplay/reserve-capture-and-deployment-v2-validation-20261209.md",
+      "docs/gameplay/reserve-capture-coverage-v2-20261209.md",
+      "scripts/lib/qa-reserve-deployment-browser-v1.mjs",
+      "scripts/qa-reserve-capture-browser-v2.mjs",
+      "scripts/qa-reserve-capture-worker-v2.mjs",
+      "scripts/qa-reserve-continuation-browser.mjs",
+      "scripts/qa-reserve-hybrid-browser.mjs",
+      "tests/active-hunt-ownership.test.mjs",
+      "tests/browser/gauntlet-real-hunt-v142.fixture.tsx",
+      "tests/browser/reserve-capture-v2.fixture.tsx",
+      "tests/endgame-capture-intake-v2.test.mjs",
+      "tests/game-client-reserve-capture-v2.test.mjs",
+      "tests/helpers/reserve-capture-runtime-v2.mjs",
+      "tests/helpers/reserve-rescue-campaign-v1.mjs",
+      "tests/hunt-capture-v2.test.mjs",
+      "tests/reserve-capture-catalogue-v2.test.mjs",
+      "tests/reserve-capture-expedition-v2.test.mjs",
+      "tests/reserve-capture-intake-v2.test.mjs",
+      "tests/reserve-capture-native-equipment-v2.test.mjs",
+      "tests/reserve-capture-panel-renderer-v2.test.mjs",
+      "tests/reserve-hunt-deployment-renderer-v1.test.mjs",
+      "tests/reserve-hunt-deployment-v1.test.mjs",
+      "tests/reserve-hunt-intake-v2.test.mjs"
     ],
     "removed": [],
     "changed": [
-      "app/globals.css",
+      ".github/workflows/acolyte-wardrobe-v21.yml",
+      ".github/workflows/forge-crafting-v1.yml",
+      ".github/workflows/hunter-chromatics-v114.yml",
+      ".github/workflows/p0-p1-coherence-20261109.yml",
+      ".github/workflows/reserve-hunt-tactics.yml",
+      "app/game/EarthDuelSceneV208.tsx",
+      "app/game/EndgamePanelV213.tsx",
+      "app/game/GameClient.tsx",
+      "app/game/HuntCanvas.tsx",
+      "app/game/ReserveHuntCommandV1.tsx",
+      "app/game/ReserveHuntFieldV2.module.css",
+      "app/game/ReserveHuntFieldV2.tsx",
+      "app/game/ReserveHuntIntakePanelV1.tsx",
+      "app/game/save.ts",
+      "app/game/systems/endgameCampaignV213.ts",
+      "app/game/systems/endgameCaptureIntakeV1.ts",
+      "app/game/systems/endgameV213.ts",
+      "app/game/systems/reserveHuntCanopyV1.ts",
+      "app/game/systems/reserveHuntCatalogueV1.ts",
+      "app/game/systems/reserveHuntIntakeV1.ts",
+      "app/game/systems/reserveHuntSimulationV1.ts",
+      "app/game/systems/reserveHuntSimulationV2.ts",
+      "app/game/systems/reserveHuntTacticsV1.ts",
+      "app/game/systems/reserveHuntV1.ts",
+      "app/game/types.ts",
+      "scripts/qa-reserve-intake-browser.mjs",
       "scripts/runtime-v113-inputs.json",
+      "tests/campaign-menu-ui.test.mjs",
+      "tests/endgame-capture-intake-v1.test.mjs",
       "tests/game-client-active-hunt.test.mjs",
-      "tests/game-client-solo-v70-integration.test.mjs",
-      "tests/game-client-solo-v90-integration.test.mjs",
-      "tests/homeworld-excel-publication-original-v112.test.mjs"
+      "tests/game-client-ship-flow.test.mjs",
+      "tests/hunt-jump-assist-runtime.test.mjs",
+      "tests/hunt-support-native-v4.test.mjs",
+      "tests/reserve-hunt-intake-campaign-v1.test.mjs"
     ],
-    "deltaGitBlobsHashed": 9,
-    "deltaBytesHashed": 493490,
+    "deltaGitBlobsHashed": 103,
+    "deltaBytesHashed": 4074441,
     "nativeUnchanged": 2939,
     "nativeAdded": [],
     "nativeChanged": []
   },
   "currentSourceFingerprint": {
-    "files": 6224,
-    "bytes": 200709771,
-    "sha256": "703a3e434cba9030b4c361890e063fafbc3e5001cabb895fb603fa6e00c5b618",
+    "files": 6257,
+    "bytes": 201521017,
+    "sha256": "c66bb356c40330cf70a9c92a73848ba730db6c18a0049e5e440544fda50f9e58",
     "matchesOfficialLog": true
   },
   "sourceDeclaration": {
-    "declaredFiles": 2899,
+    "declaredFiles": 2950,
     "allCovered": true,
     "allCurrentAppFilesCovered": true
   },
   "generatorReceiptPreservedRaw": true,
   "previousAdmissionArchivedByteForByte": {
-    "sourceCommit": "11ddb605df8698a5f81353f47e667a9f1053d62c",
-    "previousGenerationSource": "75986d47b3a8289c64871f8a7d14359f618188c0",
+    "sourceCommit": "9a09e65a86522048d6f54c1cb0b2cbde00da2e8c",
+    "previousGenerationSource": "11ddb605df8698a5f81353f47e667a9f1053d62c",
     "files": [
       {
         "path": "docs/qa/current-integration-20261208/README.md",
-        "archive": "history/75986d47/README.md",
-        "bytes": 2828,
-        "sha256": "42acacebf50239df0113a5cef68b365ef2d099b3542b7f86c5c7492c0767f2ce",
-        "gitBlob": "8bf19bad36504c512118252618d11d0b82592d9f"
+        "archive": "history/11ddb605/README.md",
+        "bytes": 2823,
+        "sha256": "1d2a0210b5ab7469b9d1fc68dab792136d70174781d25324e3b245401bd4e191",
+        "gitBlob": "d06462ec9f4bf7bc03297a51454e4c44044f7c70"
       },
       {
         "path": "docs/qa/current-integration-20261208/admission.json",
-        "archive": "history/75986d47/admission.json",
-        "bytes": 58893,
-        "sha256": "ce40aac61c958cc0473d839d84013c51722f9c9d014b37df23c2f2e5dd49c88a",
-        "gitBlob": "34c77c3190f0aff6014fb95c44038e8240f00e41"
+        "archive": "history/11ddb605/admission.json",
+        "bytes": 17780,
+        "sha256": "d00cb10429c0bcbb9b6ec88ef8a31c6e185ae1cb427a66f182d9beead38b3c4d",
+        "gitBlob": "483678356dd8c063fbc5e3575ebe552abf65b24a"
       },
       {
         "path": "docs/qa/current-integration-20261208/ancestry-f10d72cb-addendum.json",
-        "archive": "history/75986d47/ancestry-f10d72cb-addendum.json",
+        "archive": "history/11ddb605/ancestry-f10d72cb-addendum.json",
         "bytes": 2230,
         "sha256": "b90e4d2dd5e8fea4864493cc4b8b9e842f52e165a70d061ad0b6ff574160ff3f",
         "gitBlob": "4973659a701b299b75012fea6690ba99d8d0efd4"
       },
       {
         "path": "docs/qa/current-integration-20261208/candidate-git-byte-review.json",
-        "archive": "history/75986d47/candidate-git-byte-review.json",
-        "bytes": 110374,
-        "sha256": "d197c4bb9c91e8654746a272a19788f6c26d0fb4ab63c23f4b8b17b353f2c0e3",
-        "gitBlob": "dd7c9fe509a287f4c46fdc6aceb252d93d6ef8a0"
+        "archive": "history/11ddb605/candidate-git-byte-review.json",
+        "bytes": 2228,
+        "sha256": "fcaf0bdfe0527a5d03c13d6e2bba7c95e67840037f31fb416cb25fbcc0312620",
+        "gitBlob": "056e8f16b718f8956e3ef4ccc1a428bcd93137b8"
       },
       {
         "path": "docs/qa/current-integration-20261208/candidate-review.json",
-        "archive": "history/75986d47/candidate-review.json",
-        "bytes": 65005,
-        "sha256": "2877396e545e2ca93157bdd56563d899bf3304d032d9621909bbb2ac4fc78e57",
-        "gitBlob": "a4e975eaf7d73ebecbe68c60c609f888ad0ef204"
+        "archive": "history/11ddb605/candidate-review.json",
+        "bytes": 25010,
+        "sha256": "c22f65ab5e76380fd7fbe7198ac5116447bf4ac1c8fa661cb405ace8ff57f969",
+        "gitBlob": "7b612eef86f20a9699066edd612203acaad05b0a"
       },
       {
         "path": "docs/qa/current-integration-20261208/consolidation-regressions.log",
-        "archive": "history/75986d47/consolidation-regressions.log",
-        "bytes": 9723,
-        "sha256": "5140c48e8957d00744e45a989130673d16ebd34e7cbbc4afbc534000cd8c29e9",
-        "gitBlob": "ee5df0ded70b18e1090f158997bec4ed8efe4822"
+        "archive": "history/11ddb605/consolidation-regressions.log",
+        "bytes": 9714,
+        "sha256": "41ea3f83916c6d4562ebf49db75a4fbd1d51036c69f89118e5d06f2528b7925f",
+        "gitBlob": "e8d7e6be57fc284e220a539303863e3c9dff2411"
       },
       {
         "path": "docs/qa/current-integration-20261208/current-source-check.log",
-        "archive": "history/75986d47/current-source-check.log",
+        "archive": "history/11ddb605/current-source-check.log",
         "bytes": 300,
-        "sha256": "68e8282aefdbb57c52e475833dee32d55097fd77c930cfc8b6403596632e37dc",
-        "gitBlob": "f204a4b1a8c87134c8f10d9cc42ba093103a0a09"
+        "sha256": "f32663e6e05b3a5ef6ac390febaf629b19ccefebedda220b2a5e8e574045da34",
+        "gitBlob": "ca3331ae66ed4203cb1326e0c5c0eb0dc55ae47b"
+      },
+      {
+        "path": "docs/qa/current-integration-20261208/official-artifact-11ddb605.zip",
+        "archive": "history/11ddb605/official-artifact-11ddb605.zip",
+        "bytes": 1288880,
+        "sha256": "0d945d4afe7d54b88f58f1589f056ba959bc5cfb56eda6893b81d16694d45e8b",
+        "gitBlob": "83389ca8e3501099d2de95a3573685bea55c21e6"
       },
       {
         "path": "docs/qa/current-integration-20261208/official-artifact-1c60a7b9.zip",
-        "archive": "history/75986d47/official-artifact-1c60a7b9.zip",
+        "archive": "history/11ddb605/official-artifact-1c60a7b9.zip",
         "bytes": 1242183,
         "sha256": "67276b0e1e5e0164bfdb4f938284d8fef374429ee53604e161dce0007bbd5819",
         "gitBlob": "f77d48b5bec8fbcf48ce6307c109b5449e8f0ed5"
       },
       {
         "path": "docs/qa/current-integration-20261208/official-artifact-1e3f1ed4.zip",
-        "archive": "history/75986d47/official-artifact-1e3f1ed4.zip",
+        "archive": "history/11ddb605/official-artifact-1e3f1ed4.zip",
         "bytes": 1218667,
         "sha256": "2c2491847ce50bf5d64780660ff57d881497a88b733d9094567c8978c27e9cf0",
         "gitBlob": "569fa283b4ac8cb388e6294f5dc4aa71d242a8e8"
       },
       {
         "path": "docs/qa/current-integration-20261208/official-artifact-75986d47.zip",
-        "archive": "history/75986d47/official-artifact-75986d47.zip",
+        "archive": "history/11ddb605/official-artifact-75986d47.zip",
         "bytes": 1288480,
         "sha256": "bd7d837de7a77648874728df3ec05604eeb130f83a12a0c39d8555ab4855e1d5",
         "gitBlob": "6b80232249d9777ce08e6924ba8bc12c3cd3e321"
       },
       {
         "path": "docs/qa/current-integration-20261208/previous-admission-archive.json",
-        "archive": "history/75986d47/previous-admission-archive.json",
-        "bytes": 5383,
-        "sha256": "b764fd1d70e53e719022b85b49d8efa3242e65cd619ef328246ce90e7765ee03",
-        "gitBlob": "f5a63a5a7bd957b076356b3574081faf91ef1efd"
+        "archive": "history/11ddb605/previous-admission-archive.json",
+        "bytes": 5718,
+        "sha256": "073ab66276ffdc18bb37a725a317e70fee9c38faee5b244e488e62dc36613287",
+        "gitBlob": "5b9acc80e29bb3130ebdaa1d04b699f3072059e1"
       },
       {
         "path": "docs/qa/current-integration-20261208/remote-evidence.json",
-        "archive": "history/75986d47/remote-evidence.json",
-        "bytes": 1146,
-        "sha256": "9d76b9b33ccd4c42d223300f272574c529cde51fe6d28f79d31b7cfab448ffab",
-        "gitBlob": "67b4f4e8906ea6e00702b395413d8bbe4c4bea17"
+        "archive": "history/11ddb605/remote-evidence.json",
+        "bytes": 1482,
+        "sha256": "1abb545f2723a652b80d8e335a5252e2204c7ee2ddbff096cb72461260568dab",
+        "gitBlob": "1d83d5ef26ce340166783dad9fc2c2cc36acf5be"
       },
       {
         "path": "docs/qa/current-integration-20261208/root-review.json",
-        "archive": "history/75986d47/root-review.json",
-        "bytes": 17900,
-        "sha256": "6b1bcfdc739607ed11b0aaf3d238f1f53a0834ae3c3a1ecc77014f05fe1a47cb",
-        "gitBlob": "172270bb5ecf69aa0c1d3243437e7c5e61d46d8f"
+        "archive": "history/11ddb605/root-review.json",
+        "bytes": 7242,
+        "sha256": "04b03cf9c94d5c84c575e3315533365bff4a310076180680510aafffea37ccc0",
+        "gitBlob": "b0758144c87ad8e540d837a6b08dd8c69c818931"
       },
       {
         "path": "docs/qa/current-integration-20261208/runtime-generator-receipt.json",
-        "archive": "history/75986d47/runtime-generator-receipt.json",
+        "archive": "history/11ddb605/runtime-generator-receipt.json",
         "bytes": 1437,
-        "sha256": "40f064bd8900ef4857564fb77eba000127fe1104917a36d1517868f7cc8d1b97",
-        "gitBlob": "42841c09a003607cbc2e2a3fc5a0e87f52aebdd6"
+        "sha256": "6259f3e9ec2cca35eabaef03904c75f28145f633cb7351f2d3eb5c8c8a3faa2f",
+        "gitBlob": "dd65a4344801ae1018c113c8c8c803d40c2ce8c1"
       },
       {
         "path": "docs/qa/current-integration-20261208/runtime-generator.log",
-        "archive": "history/75986d47/runtime-generator.log",
+        "archive": "history/11ddb605/runtime-generator.log",
         "bytes": 262,
-        "sha256": "3a85bc6310ddec9b6fa532535e04a17c213e444a0e3a289c7434da5b5618faac",
-        "gitBlob": "fb61196f826281f70ae8ac98e171b22de39f45a0"
+        "sha256": "b77e9ff81ec35f3659dad75f0a48af2f9759497ebb075c5d1b67358156ee90c6",
+        "gitBlob": "ab3272534be3f36bacb3331ad3d038a7d37144dd"
       },
       {
         "path": "docs/qa/current-integration-20261208/runtime-inputs.json",
-        "archive": "history/75986d47/runtime-inputs.json",
-        "bytes": 1263945,
-        "sha256": "42235f2078d3424872fa0f1f1232e836430c9c7611dd8b7feb4e04821889f0ea",
-        "gitBlob": "0f53a4e1daaf4182b043ce788689bf9eb0807a72"
+        "archive": "history/11ddb605/runtime-inputs.json",
+        "bytes": 1264471,
+        "sha256": "76dc2861701837d9baf68da2c4396b3aed627c030c5e3fe504b8960968851a53",
+        "gitBlob": "efad4ffc1bd8b08a56b44e7d1a1ec7d22403f470"
       },
       {
         "path": "docs/qa/current-integration-20261208/runtime-reproduction.log",
-        "archive": "history/75986d47/runtime-reproduction.log",
+        "archive": "history/11ddb605/runtime-reproduction.log",
         "bytes": 184,
-        "sha256": "c66a5b4f9b8823b3c145557f1d3cd6e91ad96ed8c7052b01bebd0da5c9d7548f",
-        "gitBlob": "e2cd079e052aae59d54fa087a5f660bf8e5cdbf6"
+        "sha256": "7e78f38f5944a4b1a01e0c73f8ca7b7e7fd4b07d9855f29c3f683dcebf9f32b1",
+        "gitBlob": "cc834706ab4289689b568e68670a3caf91110b80"
       }
     ]
   },
@@ -399,6 +716,7 @@
     "history/0ebb",
     "history/1c60a7b9",
     "history/1e3f1ed4",
+    "history/75986d47",
     "history/8b177415",
     "history/e106"
   ],
@@ -426,69 +744,69 @@
   "evidenceFiles": [
     {
       "path": "root-review.json",
-      "bytes": 7242,
-      "sha256": "04b03cf9c94d5c84c575e3315533365bff4a310076180680510aafffea37ccc0"
+      "bytes": 7372,
+      "sha256": "ac207cf952c6273b3aaf297ca7b14028e76449e82c4c55f76e6a756eb7ed5103"
     },
     {
       "path": "candidate-review.json",
-      "bytes": 25010,
-      "sha256": "c22f65ab5e76380fd7fbe7198ac5116447bf4ac1c8fa661cb405ace8ff57f969"
+      "bytes": 32085,
+      "sha256": "5a5621942b13d926685b2f0ce6559712a9649e887e0aebb1baf347a9c33f539b"
     },
     {
       "path": "candidate-git-byte-review.json",
-      "bytes": 2228,
-      "sha256": "fcaf0bdfe0527a5d03c13d6e2bba7c95e67840037f31fb416cb25fbcc0312620"
+      "bytes": 25631,
+      "sha256": "eb22bc185231f77365645e8df6e80e7b5de9a8d896e355873d08838bb6e5dae7"
     },
     {
       "path": "runtime-inputs.json",
-      "bytes": 1264471,
-      "sha256": "76dc2861701837d9baf68da2c4396b3aed627c030c5e3fe504b8960968851a53"
+      "bytes": 1276845,
+      "sha256": "0bddcbd420bcd4b018874adeaceb48b7d81bf3ae10389e226ef8de6b6c12e711"
     },
     {
       "path": "runtime-generator-receipt.json",
       "bytes": 1437,
-      "sha256": "6259f3e9ec2cca35eabaef03904c75f28145f633cb7351f2d3eb5c8c8a3faa2f"
+      "sha256": "64e092f8815f6309f049b30f9a692a3c1a3f4c575571bd93bfbc1f30bdf571c2"
     },
     {
       "path": "runtime-generator.log",
       "bytes": 262,
-      "sha256": "b77e9ff81ec35f3659dad75f0a48af2f9759497ebb075c5d1b67358156ee90c6"
+      "sha256": "ebf05e555e08d1c6f13083620506b9ae8afd12405a86c2cda312d36daff5f45a"
     },
     {
       "path": "runtime-reproduction.log",
       "bytes": 184,
-      "sha256": "7e78f38f5944a4b1a01e0c73f8ca7b7e7fd4b07d9855f29c3f683dcebf9f32b1"
+      "sha256": "a90e2a1143cbca74c84ee88e98beac0fc3315df07f6b64b0810a108bc5eaf210"
     },
     {
       "path": "current-source-check.log",
       "bytes": 300,
-      "sha256": "f32663e6e05b3a5ef6ac390febaf629b19ccefebedda220b2a5e8e574045da34"
+      "sha256": "22ccf34f9cfbbcd986ec79d6caf4b4934a114514bdc68ebf77d6c55854ae5221"
     },
     {
       "path": "consolidation-regressions.log",
-      "bytes": 9714,
-      "sha256": "41ea3f83916c6d4562ebf49db75a4fbd1d51036c69f89118e5d06f2528b7925f"
+      "bytes": 9715,
+      "sha256": "5e4677566d266152452b49cc0400fcc4dcd8e11c9de0ab000b9f7f698536f4a2"
     },
     {
       "path": "remote-evidence.json",
-      "bytes": 1482,
-      "sha256": "1abb545f2723a652b80d8e335a5252e2204c7ee2ddbff096cb72461260568dab"
+      "bytes": 17609,
+      "sha256": "1d88c51cd9869c36e68febb6b5344c309ba3bfc011c8a5c92c8cb5ed0cbc1820"
     },
     {
       "path": "previous-admission-archive.json",
-      "bytes": 5718,
-      "sha256": "073ab66276ffdc18bb37a725a317e70fee9c38faee5b244e488e62dc36613287"
+      "bytes": 6049,
+      "sha256": "3fa088b5baa33026e25591e56567bf20e36eb7355ec57d7df8641681404f8b6f"
     },
     {
-      "path": "official-artifact-11ddb605.zip",
-      "bytes": 1288880,
-      "sha256": "0d945d4afe7d54b88f58f1589f056ba959bc5cfb56eda6893b81d16694d45e8b"
+      "path": "official-artifact-9a09e65a.zip",
+      "bytes": 1296535,
+      "sha256": "172c1f192bf3903550bd6523b1e16b4d18062ebe63f24f25cee609a2c36861df"
     }
   ],
   "limits": [
     "The raw generator receipt remains a generation receipt; this admission is the separate decision after two independent byte reviews.",
     "The official runtime generator checks its declared source and asset scope. It does not certify every repository asset, a complete campaign or artwork fidelity.",
     "Older clinical, browser, deployment and full-CI results remain tied to their own source commits and are not relabelled as results of this source.",
-    "All declared source PR heads through #302 are retained. New PRs or later branch updates require a separate verified integration."
+    "All declared source PR heads through #303 are retained. New PRs or later branch updates require a separate verified integration."
   ]
 }

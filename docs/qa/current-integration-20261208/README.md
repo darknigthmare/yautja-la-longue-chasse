@@ -1,22 +1,22 @@
-# Inventaire courant admis — consolidation de 31 PR, 9 décembre 2026
+# Inventaire courant admis — consolidation de 32 PR, 9 décembre 2026
 
-L’inventaire courant reproduit exactement le fichier brut du générateur officiel sur `11ddb605df8698a5f81353f47e667a9f1053d62c`, arbre `4628631e9d9359a38be1db4e25deefd31d930fbf`. Deux revues indépendantes vérifient les octets Git, les empreintes, la déclaration de sources et l’ascendance des PR retenues.
+L’inventaire courant reproduit exactement le fichier brut du générateur officiel sur `9a09e65a86522048d6f54c1cb0b2cbde00da2e8c`, arbre `f378b3dd9732192a4335e2c75928ded01335c074`. Deux revues indépendantes vérifient les octets Git, les empreintes, la déclaration de sources et l’ascendance des PR retenues.
 
 ## Production officielle
 
-- [Exécution 48369047515](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48369047515) : succès sur le SHA indiqué, tentative 1.
-- Artefact `16316306598`, archive `official-artifact-11ddb605.zip` : 1,288,880 octets ; SHA-256 `0d945d4afe7d54b88f58f1589f056ba959bc5cfb56eda6893b81d16694d45e8b`.
-- Inventaire : 6,507 entrées, 2,755,307,965 octets inventoriés ; JSON de 1,264,471 octets, SHA-256 `76dc2861701837d9baf68da2c4396b3aed627c030c5e3fe504b8960968851a53`.
-- 3 entrées ajoutées, 6 modifiées, aucune retirée, 6498 identiques avec le même objet Git. Les 9 entrées nouvelles ou modifiées ont été recalculées depuis les blobs de la source exacte.
-- Empreinte indépendante des sources : 6,224 fichiers, 200,709,771 octets ; SHA-256 `703a3e434cba9030b4c361890e063fafbc3e5001cabb895fb603fa6e00c5b618`. La valeur correspond au journal officiel.
+- [Exécution 48385703304](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48385703304) : succès sur le SHA indiqué, tentative 1.
+- Artefact `16326623042`, archive `official-artifact-9a09e65a.zip` : 1,296,535 octets ; SHA-256 `172c1f192bf3903550bd6523b1e16b4d18062ebe63f24f25cee609a2c36861df`.
+- Inventaire : 6,576 entrées, 2,756,490,763 octets inventoriés ; JSON de 1,276,845 octets, SHA-256 `0bddcbd420bcd4b018874adeaceb48b7d81bf3ae10389e226ef8de6b6c12e711`.
+- 69 entrées ajoutées, 34 modifiées, aucune retirée, 6473 identiques avec le même objet Git. Les 103 entrées nouvelles ou modifiées ont été recalculées depuis les blobs de la source exacte.
+- Empreinte indépendante des sources : 6,257 fichiers, 201,521,017 octets ; SHA-256 `c66bb356c40330cf70a9c92a73848ba730db6c18a0049e5e440544fda50f9e58`. La valeur correspond au journal officiel.
 
 Les journaux bruts de génération, de reproduction, de contrôle des sources et des régressions sont conservés. Le reçu garde son statut `CANDIDATE_GENERATED_NOT_ADMITTED` et `pending-independent-review`, car il décrit la génération. La décision ultérieure est portée uniquement par `admission.json`.
 
 ## Conservation et ascendance
 
-Les 31 têtes de PR gelées jusqu’à #302 sont ancêtres de cette source. Les parcours de vie, la capture pour la Réserve et les soins partagent leurs protections de sauvegarde sans retirer les précédentes fonctionnalités.
+Les 32 têtes de PR gelées jusqu’à #303 sont ancêtres de cette source. Les parcours de vie, la capture pour la Réserve et les soins partagent leurs protections de sauvegarde sans retirer les précédentes fonctionnalités.
 
-Les 17 anciens fichiers courants sont archivés octet pour octet dans `history/75986d47/`. Les archives antérieures, `post-admission-v274/` et l’inventaire historique du 3 novembre restent inchangés. Le dossier courant d’admission est exclu du générateur pour éviter toute autoréférence.
+Les 18 anciens fichiers courants sont archivés octet pour octet dans `history/11ddb605/`. Les archives antérieures, `post-admission-v274/` et l’inventaire historique du 3 novembre restent inchangés. Le dossier courant d’admission est exclu du générateur pour éviter toute autoréférence.
 
 ## Portée de la décision
 
