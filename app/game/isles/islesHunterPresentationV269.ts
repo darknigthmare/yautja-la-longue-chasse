@@ -182,7 +182,7 @@ export function parseIslesPresentationPacketV269(value: unknown): IslesPresentat
 
 interface Peer {
   session: string; revision: number; profile: IslesHunterAppearanceV269 | null; frame: IslesHunterPresentationFrameV269 | null;
-  seq: number; t: number; offset: number | null; receivedAt: number; arrivalAt: number; pacedAt: number; appearanceAt: number; flashSeq: number; faceSeq: number;
+  seq: number; t: number; offset: number | null; receivedAt: number; arrivalAt: number; pacedAt: number; cuedAt: number; appearanceAt: number; flashSeq: number; faceSeq: number;
   flashAt: number | null; face: IslesHunterPresentationViewV269["faceCue"];
 }
 /** Local-only clock mapping shared by transient companion streams; never sent on V269 wire. */
@@ -201,16 +201,19 @@ export function createIslesPresentationStoreV269(maxPeers: number = ISLES_PRESEN
     // A stalled receiver can get several source-paced poses in one TCP batch.
     // Keep exactly the latest valid snapshot and its original source clock;
     // rejecting the newer snapshot would leave voice admission on an old pose.
-    // The 25ms budget still governs new transient cues and paced publication.
+    // Publication and actual new cues have separate 25ms budgets. A cue-free
+    // pose at the front of a TCP batch must not spend the following flash's slot.
     const paced = now - peer.pacedAt >= 25;
     const first = peer.seq === 0;
     const arrival = now - (packet.baseline ? packet.ageMs ?? 0 : 0);
     peer.offset = peer.offset === null ? arrival - packet.t * 1000 : Math.min(peer.offset, arrival - packet.t * 1000);
     const mappedAt = Math.min(arrival, packet.t * 1000 + peer.offset), timely = now - mappedAt <= ISLES_PRESENTATION_LIMITS_V269.cueMs;
-    const freshCue = paced && !first && !packet.baseline && timely;
+    const freshCue = now - peer.cuedAt >= 25 && !first && !packet.baseline && timely;
     const flash = packet.frame.maskFlash, face = packet.frame.faceCue;
-    if (flash && flash.seq > peer.flashSeq) { peer.flashSeq = flash.seq; if (freshCue) peer.flashAt = mappedAt / 1000; }
-    if (face && face.seq > peer.faceSeq) { peer.faceSeq = face.seq; if (freshCue) peer.face = {cue: face.cue, seq: face.seq, at: mappedAt / 1000}; }
+    const newFlash = !!flash && flash.seq > peer.flashSeq, newFace = !!face && face.seq > peer.faceSeq;
+    if (newFlash) { peer.flashSeq = flash.seq; if (freshCue) peer.flashAt = mappedAt / 1000; }
+    if (newFace) { peer.faceSeq = face.seq; if (freshCue) peer.face = {cue: face.cue, seq: face.seq, at: mappedAt / 1000}; }
+    if (freshCue && (newFlash || newFace)) peer.cuedAt = now;
     peer.seq = packet.seq; peer.t = packet.t; peer.arrivalAt = now; if (paced) peer.pacedAt = now;
     peer.receivedAt = mappedAt; peer.frame = packet.frame;
     return {accepted: true, publishable: paced};
@@ -221,7 +224,7 @@ export function createIslesPresentationStoreV269(maxPeers: number = ISLES_PRESEN
       const ids = new Set(accepted.map(v => v.id));
       for (const id of peers.keys()) if (!ids.has(id)) peers.delete(id);
       for (const member of accepted) if (peers.get(member.id)?.session !== member.presentationSession) peers.set(member.id, {
-        session: member.presentationSession!, revision: 0, profile: null, frame: null, seq: 0, t: -1, offset: null, receivedAt: -Infinity, arrivalAt: -Infinity, pacedAt: -Infinity, appearanceAt: -Infinity,
+        session: member.presentationSession!, revision: 0, profile: null, frame: null, seq: 0, t: -1, offset: null, receivedAt: -Infinity, arrivalAt: -Infinity, pacedAt: -Infinity, cuedAt: -Infinity, appearanceAt: -Infinity,
         flashSeq: 0, faceSeq: 0, flashAt: null, face: null});
     },
     appearance(id: string, raw: unknown, now: number): boolean {
@@ -232,7 +235,7 @@ export function createIslesPresentationStoreV269(maxPeers: number = ISLES_PRESEN
       return true;
     },
     receivePresentation,
-    // Legacy publication/cue admission. False may still replace a valid
+    // Legacy publication admission. False may still replace a valid
     // snapshot; relays needing that distinction use receivePresentation().
     presentation(id: string, raw: unknown, now: number): boolean { return receivePresentation(id, raw, now).publishable; },
     view(id: string, now: number): IslesHunterPresentationViewV269 | null {
