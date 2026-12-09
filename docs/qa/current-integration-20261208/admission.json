@@ -1,222 +1,96 @@
 {
   "schemaVersion": 1,
   "status": "ADMITTED_FOR_CURRENT_INTEGRATION",
-  "reviewedAtUtc": "2026-12-09T00:57:04.362313+00:00",
+  "reviewedAtUtc": "2026-12-09T01:19:07.441643+00:00",
   "scope": "Current declared V113 runtime inputs; not whole-repository, gameplay, browser, build or artistic qualification.",
   "officialGenerator": "scripts/snapshot-runtime-v113.mjs",
-  "sourceCommit": "0ebb5c5723720ccd52d500d888c87d929b1e1cf2",
-  "sourceTree": "f0a3225867c9bf5d18f1ad957a2c9abd42c7bac4",
-  "localSnapshot": "43a3fd3ff548ced95df91865b0de58f1b1a34fa2",
+  "sourceCommit": "8b177415d661cca53073d1ec717e96ab036472a1",
+  "sourceTree": "88802f9f1b0a13a20df2a06a625c62ae0acd2d7d",
+  "localSnapshot": "bf253220dd681729dd1ba664483f2ef5a41466c7",
   "retainedSourcePrHeads": 23,
   "remoteEvidence": {
     "run": {
-      "id": 48199613239,
-      "head_sha": "0ebb5c5723720ccd52d500d888c87d929b1e1cf2",
+      "id": 48203031102,
+      "head_sha": "8b177415d661cca53073d1ec717e96ab036472a1",
       "head_branch": "qualification/runtime-candidate-20261208",
       "event": "push",
       "status": "completed",
       "conclusion": "success",
       "run_attempt": 1,
-      "html_url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48199613239"
+      "html_url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48203031102"
     },
     "artifact": {
-      "id": 16236205657,
-      "name": "asset-raccords-runtime-0ebb5c5723720ccd52d500d888c87d929b1e1cf2",
-      "size_in_bytes": 1024910,
-      "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/artifacts/16236205657",
-      "archive_download_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/artifacts/16236205657/zip",
+      "id": 16235404157,
+      "name": "asset-raccords-runtime-8b177415d661cca53073d1ec717e96ab036472a1",
+      "size_in_bytes": 1024900,
+      "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/artifacts/16235404157",
+      "archive_download_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/artifacts/16235404157/zip",
       "expired": false,
-      "created_at": "2026-12-09T00:53:27Z",
-      "expires_at": "2027-01-08T00:53:26Z",
-      "updated_at": "2026-12-09T00:53:27Z",
-      "digest": "sha256:9edddf34dc466af0ac6786d7a89bdf1f9c19cafc3789ab2aff4539166a96495c",
+      "created_at": "2026-12-09T01:17:17Z",
+      "expires_at": "2027-01-08T01:17:15Z",
+      "updated_at": "2026-12-09T01:17:17Z",
+      "digest": "sha256:ebf447054dbdd470da277cb9675cb4d0c6e3297655221dc0bdd4a4a49f37b223",
       "workflow_run": {
-        "id": 48199613239,
+        "id": 48203031102,
         "repository_id": 1305104232,
         "head_repository_id": 1305104232,
         "head_branch": "qualification/runtime-candidate-20261208",
-        "head_sha": "0ebb5c5723720ccd52d500d888c87d929b1e1cf2"
+        "head_sha": "8b177415d661cca53073d1ec717e96ab036472a1"
       }
     }
   },
   "rootReview": {
     "status": "INDEPENDENT_ROOT_BYTE_REVIEW_PASS",
-    "sourceCommit": "0ebb5c5723720ccd52d500d888c87d929b1e1cf2",
-    "sourceTree": "f0a3225867c9bf5d18f1ad957a2c9abd42c7bac4",
-    "runId": 48199613239,
-    "artifactId": 16236205657,
+    "sourceCommit": "8b177415d661cca53073d1ec717e96ab036472a1",
+    "sourceTree": "88802f9f1b0a13a20df2a06a625c62ae0acd2d7d",
+    "runId": 48203031102,
+    "artifactId": 16235404157,
     "zipCRC": "PASS",
     "zipDigestMatchesApi": true,
-    "zipBytes": 1024910,
-    "zipSha256": "9edddf34dc466af0ac6786d7a89bdf1f9c19cafc3789ab2aff4539166a96495c",
+    "zipBytes": 1024900,
+    "zipSha256": "ebf447054dbdd470da277cb9675cb4d0c6e3297655221dc0bdd4a4a49f37b223",
     "candidateBytesMatchArtifact": true,
     "candidateBytes": 1147437,
-    "candidateSha256": "a8fe7bce2e4db984e13f29ca98fb1f8f7099444ef9ccb7bbdeb720c04afd64b4",
+    "candidateSha256": "6cd82b739ac64f02a5c0028cf62679c1ab3ee60e257d4a2423b7599d6e95b99f",
     "files": 5879,
-    "inputBytes": 2422648463,
+    "inputBytes": 2422652137,
     "comparisonToPreviousCandidate": {
-      "sourceCommit": "0ebb5c5723720ccd52d500d888c87d929b1e1cf2",
-      "comparedTo": "e106bb422d883f0ab75bbb883530bb64a5c26118",
-      "added": [
-        ".github/workflows/badlands-prime-20261209.yml",
-        "app/game/systems/pitBadlandsArenaV1.ts",
-        "dlc/predator-badlands/runtime/new-backdrops.json",
-        "dlc/predator-badlands/runtime/tests/test_codex_player.py",
-        "dlc/predator-badlands/runtime/tests/test_player.py",
-        "docs/BADLANDS_PRODUCTION_20261209.json",
-        "docs/BADLANDS_REFERENCES_20261209.md",
-        "public/game/badlands-codex-20261209/amber-cave.png",
-        "scripts/materialize-dlc-build-inputs.mjs",
-        "scripts/qa-pit-badlands-amber-v1.mjs",
-        "tests/browser/pit-badlands-preview-v1.fixture.tsx",
-        "tests/dlc-build-inputs.test.mjs",
-        "tests/hunter-dread-inertia-v1.test.mjs",
-        "tests/pit-badlands-amber-cave-v1.test.mjs"
-      ],
+      "sourceCommit": "8b177415d661cca53073d1ec717e96ab036472a1",
+      "comparedTo": "0ebb5c5723720ccd52d500d888c87d929b1e1cf2",
+      "added": [],
       "removed": [],
       "changed": [
-        "app/game/HomeworldHub.tsx",
-        "app/game/HuntCanvas.tsx",
-        "app/game/PitSelectionFlow.tsx",
-        "app/game/hunterDreadsV63.ts",
-        "app/game/pitArenaRendering.ts",
-        "app/game/systems/mausoleum.ts",
-        "app/game/systems/pitArenaExtensions.ts",
-        "app/game/systems/pitCharacterStages.ts",
-        "app/game/systems/pitLoreStages.ts",
-        "scripts/runtime-v113-inputs.json"
+        "scripts/build-production-v94.mjs",
+        "vercel.json"
       ],
       "changedAndAddedGitBytesVerified": [
         {
-          "path": ".github/workflows/badlands-prime-20261209.yml",
-          "bytes": 5984,
-          "sha256": "f7b73ea7efa0adc93a53ab28ae19e37c87cc530daf02c1fd145d389eb736dfcc"
+          "path": "scripts/build-production-v94.mjs",
+          "bytes": 9926,
+          "sha256": "998cd6915e0dc64c34ccfb0e96eae431094a099c7cb259bfd1b2997d0673febd"
         },
         {
-          "path": "app/game/systems/pitBadlandsArenaV1.ts",
-          "bytes": 1965,
-          "sha256": "5f1bbe4c75e762f11675d22a11d3bb14c34f3e39dd89e9250052f0eca2779b2d"
-        },
-        {
-          "path": "dlc/predator-badlands/runtime/new-backdrops.json",
-          "bytes": 6593,
-          "sha256": "7a35df605bf021beadee8036bcd677fae892fa051350e07a63ab649124445651"
-        },
-        {
-          "path": "dlc/predator-badlands/runtime/tests/test_codex_player.py",
-          "bytes": 20413,
-          "sha256": "409be4b7e22b96e8f6ff68626848ba9f13254940812e3fa3d3aeec4d38c4e7d9"
-        },
-        {
-          "path": "dlc/predator-badlands/runtime/tests/test_player.py",
-          "bytes": 7587,
-          "sha256": "6bd3f3a493ab6a3c7379f459df928305c20930af3f7a7aafeda39ed4f1ed631c"
-        },
-        {
-          "path": "docs/BADLANDS_PRODUCTION_20261209.json",
-          "bytes": 85524,
-          "sha256": "b24d817b389fd71f87157f25867c5844b52bd8083b01e8700f4fd648f6846452"
-        },
-        {
-          "path": "docs/BADLANDS_REFERENCES_20261209.md",
-          "bytes": 23386,
-          "sha256": "640f3e16eaaedf6467210f1c9b1f7813d521db31c9a484948771883384edf294"
-        },
-        {
-          "path": "public/game/badlands-codex-20261209/amber-cave.png",
-          "bytes": 2334946,
-          "sha256": "b8afe4815b4e261485c864d474487fe35628d03eb86c43331b2476db78047f26"
-        },
-        {
-          "path": "scripts/materialize-dlc-build-inputs.mjs",
-          "bytes": 7098,
-          "sha256": "fb92ea2c99ba926018d342c4def2313057dc8e81fd87aaf65a8b2e773041ba16"
-        },
-        {
-          "path": "scripts/qa-pit-badlands-amber-v1.mjs",
-          "bytes": 7803,
-          "sha256": "f592d1fa920f4d1b02a0ed891159c907378d44fc65b43e58ce9f3ce176c24c28"
-        },
-        {
-          "path": "tests/browser/pit-badlands-preview-v1.fixture.tsx",
-          "bytes": 614,
-          "sha256": "0a30edd4b90961089067d3957285fa8a9f6049685f14d1d0bb860a997df10b62"
-        },
-        {
-          "path": "tests/dlc-build-inputs.test.mjs",
-          "bytes": 7413,
-          "sha256": "5816c709ccba69b3344ada63aea5aa408d76d412c955aa7d8f7481a98f3afbe3"
-        },
-        {
-          "path": "tests/hunter-dread-inertia-v1.test.mjs",
-          "bytes": 4681,
-          "sha256": "4067a71a8a92c6f858625b9b915446f04c5962a263623e5767649cb2194d8e3b"
-        },
-        {
-          "path": "tests/pit-badlands-amber-cave-v1.test.mjs",
-          "bytes": 4993,
-          "sha256": "56a5c8471919ab6e9b05b74845a7c30871f46bce31da7b42e819895c08859707"
-        },
-        {
-          "path": "app/game/HomeworldHub.tsx",
-          "bytes": 252350,
-          "sha256": "70ff423fc391415b43b6987e08bc68b64b84d7eae6fa8554adb8f3ea1d1af534"
-        },
-        {
-          "path": "app/game/HuntCanvas.tsx",
-          "bytes": 891931,
-          "sha256": "6a9ab29e778be61baa942e1e6e8a7da64e9f3ad111d2171e7b8c00a85579dbaa"
-        },
-        {
-          "path": "app/game/PitSelectionFlow.tsx",
-          "bytes": 40399,
-          "sha256": "fe25941521ef6859795793853b5325d7409bef1d5a173092d50bf2c0cb284397"
-        },
-        {
-          "path": "app/game/hunterDreadsV63.ts",
-          "bytes": 11604,
-          "sha256": "86367020651396e58ed84897a20406f567a6844787b098f29acac5175ff548ea"
-        },
-        {
-          "path": "app/game/pitArenaRendering.ts",
-          "bytes": 51091,
-          "sha256": "e57ebf6c9b8584c324273048ac8ea39a40e16a5e51ededfc01cd0d7b7eaa3e1a"
-        },
-        {
-          "path": "app/game/systems/mausoleum.ts",
-          "bytes": 20621,
-          "sha256": "d1c9317b2dcfe22dfa07047cbda9fb4234d3e4e301354270c91309f8c0b97d70"
-        },
-        {
-          "path": "app/game/systems/pitArenaExtensions.ts",
-          "bytes": 6215,
-          "sha256": "7b815d57d850ba04c8ce8302c8e704b70177a7849c46c95c883d267db4c2bc1a"
-        },
-        {
-          "path": "app/game/systems/pitCharacterStages.ts",
-          "bytes": 9115,
-          "sha256": "74b88032f992bae63c300e4165368e6bd6ad3e6b4d681ea6b52b449734a67808"
-        },
-        {
-          "path": "app/game/systems/pitLoreStages.ts",
-          "bytes": 4336,
-          "sha256": "b73d67a3205115361bf858012e517e701402afd432a2e2e8a27f10ce36a394bd"
-        },
-        {
-          "path": "scripts/runtime-v113-inputs.json",
-          "bytes": 209757,
-          "sha256": "fc408ff10cbd6e190c2fce2afc1bb43ae81a52c7aaeb86c9d075c017f58608b6"
+          "path": "vercel.json",
+          "bytes": 307,
+          "sha256": "b0f476540795eed742b2c617a1fa192717369bfe1f5fdbf4672f8428cfed7728"
         }
       ],
-      "remainingEntriesUnchanged": 5855
+      "remainingEntriesUnchanged": 5877
     },
-    "previousNativeEntriesUnchangedInInventoryAndGit": 2648,
+    "previousNativeEntriesUnchangedInInventoryAndGit": 2649,
     "historicalInventoryUnchanged": "docs/qa/current-integration-20261103/runtime-inputs.json",
-    "firstAdmissionByteIdentical": [
+    "previousAdmissionsByteIdentical": [
       "docs/qa/current-integration-20261208/README.md",
       "docs/qa/current-integration-20261208/admission.json",
       "docs/qa/current-integration-20261208/candidate-review.json",
       "docs/qa/current-integration-20261208/current-source-check.log",
+      "docs/qa/current-integration-20261208/history/e106/README.md",
+      "docs/qa/current-integration-20261208/history/e106/admission.json",
+      "docs/qa/current-integration-20261208/history/e106/candidate-review.json",
+      "docs/qa/current-integration-20261208/history/e106/current-source-check.log",
+      "docs/qa/current-integration-20261208/history/e106/runtime-generator-receipt.json",
+      "docs/qa/current-integration-20261208/history/e106/runtime-inputs.json",
+      "docs/qa/current-integration-20261208/history/e106/runtime-reproduction.log",
       "docs/qa/current-integration-20261208/runtime-generator-receipt.json",
       "docs/qa/current-integration-20261208/runtime-inputs.json",
       "docs/qa/current-integration-20261208/runtime-reproduction.log"
@@ -229,38 +103,36 @@
     {
       "path": "runtime-inputs.json",
       "bytes": 1147437,
-      "sha256": "a8fe7bce2e4db984e13f29ca98fb1f8f7099444ef9ccb7bbdeb720c04afd64b4"
+      "sha256": "6cd82b739ac64f02a5c0028cf62679c1ab3ee60e257d4a2423b7599d6e95b99f"
     },
     {
       "path": "runtime-generator-receipt.json",
       "bytes": 1437,
-      "sha256": "0048706ebb2193b1fbeca1362614fbd2dece01775e6a06868404ab018245190d"
+      "sha256": "b07efb76bc0fd1bfdf036f0b23ee17da8afac92af6f8898bb602869a4f26f6a7"
     },
     {
       "path": "candidate-review.json",
-      "bytes": 43188,
-      "sha256": "d8ff04c1aee300a29199677e2f4ecde771cefb7d5c997dcf2648048ae5fb2df9"
+      "bytes": 18920,
+      "sha256": "240ad6f70b4b7e7991543d7941d77f32a6409f4daec944856be5c107fd116fdb"
     },
     {
       "path": "runtime-reproduction.log",
       "bytes": 184,
-      "sha256": "a8b42f474dcd73a3bb11e1dbd123c8d994c3059a6ece783156f8f13c54b8f4b5"
+      "sha256": "a2c2dc3715dd8682a0caa49c0cbafb1944364211a489d2d6ae397a3612c6c3d4"
     },
     {
       "path": "current-source-check.log",
       "bytes": 300,
-      "sha256": "e07785b1993edf20126bb0cbd334ed0c200252b089ee11a63bbf7ad5733bbc32"
+      "sha256": "853178dcd7fb3d6b372d1a07f748c7c8ff206f1836837a2ebb765b731ea66dfc"
     }
   ],
   "nativeConservation": {
-    "previousPublicAndArtSourceFilesUnchanged": 2648,
-    "previousPublicAndArtSourceBytesUnchanged": 2325756417,
+    "previousPublicAndArtSourceFilesUnchanged": 2649,
+    "previousPublicAndArtSourceBytesUnchanged": 2328091363,
     "currentPublicAndArtSourceFiles": 2649,
-    "addedNativeCandidateEntry": {
-      "path": "public/game/badlands-codex-20261209/amber-cave.png",
-      "bytes": 2334946,
-      "sha256": "b8afe4815b4e261485c864d474487fe35628d03eb86c43331b2476db78047f26"
-    },
+    "newNativeCandidateEntries": [],
+    "entireNativeGitTreesUnchanged": true,
+    "entireBadlandsPackageGitTreeUnchanged": true,
     "officialUniquePinsVerified": 782,
     "officialUniquePinnedBytes": 1053659461,
     "pinSets": {
@@ -281,122 +153,7 @@
         "bytes": 1029324649
       }
     },
-    "fullNativeGitTreeChanges": [
-      {
-        "path": "public/game/badlands-codex-20261209/amber-cave.png",
-        "change": "added",
-        "before": null,
-        "after": {
-          "mode": "100644",
-          "type": "blob",
-          "gitBlob": "47beb322595cd83a177eabfc16f739acf2eb052b"
-        }
-      },
-      {
-        "path": "public/game/badlands-codex-20261209/dek-unarmed.png",
-        "change": "added",
-        "before": null,
-        "after": {
-          "mode": "100644",
-          "type": "blob",
-          "gitBlob": "477404f1c2b7ff119f3a6d73929fe6aea5137497"
-        }
-      },
-      {
-        "path": "public/game/badlands-codex-20261209/folded-sword.png",
-        "change": "added",
-        "before": null,
-        "after": {
-          "mode": "100644",
-          "type": "blob",
-          "gitBlob": "0dedb2d266e740086d563e184f5f0175f74cee2b"
-        }
-      },
-      {
-        "path": "public/game/badlands-codex-20261209/kwei-cockpit.png",
-        "change": "added",
-        "before": null,
-        "after": {
-          "mode": "100644",
-          "type": "blob",
-          "gitBlob": "75a2c71cba1016fc4dc8194c34c3440f47b81f14"
-        }
-      },
-      {
-        "path": "public/game/badlands-codex-20261209/kwei-trophy-room.png",
-        "change": "added",
-        "before": null,
-        "after": {
-          "mode": "100644",
-          "type": "blob",
-          "gitBlob": "dcf7551d36e40de842b242a75de0b177e8a05dd4"
-        }
-      },
-      {
-        "path": "public/game/badlands-codex-20261209/prime-beetle.png",
-        "change": "added",
-        "before": null,
-        "after": {
-          "mode": "100644",
-          "type": "blob",
-          "gitBlob": "e1bffecd3312c0b28c8716370c30cfa4f1b7901e"
-        }
-      },
-      {
-        "path": "public/game/badlands-codex-20261209/prime-coast.png",
-        "change": "added",
-        "before": null,
-        "after": {
-          "mode": "100644",
-          "type": "blob",
-          "gitBlob": "31eb3f6c353020e48d90001a438c701a063457d1"
-        }
-      },
-      {
-        "path": "public/game/badlands-codex-20261209/prime-lizard.png",
-        "change": "added",
-        "before": null,
-        "after": {
-          "mode": "100644",
-          "type": "blob",
-          "gitBlob": "96a60ca6b3cc6c8e964bb500cdf029bc3d90e3f5"
-        }
-      },
-      {
-        "path": "public/game/badlands-codex-20261209/prime-serpent.png",
-        "change": "added",
-        "before": null,
-        "after": {
-          "mode": "100644",
-          "type": "blob",
-          "gitBlob": "69a39b1bb339c7f6f6aef295b2bd1ea670f23652"
-        }
-      },
-      {
-        "path": "public/game/badlands-codex-20261209/tunic.png",
-        "change": "added",
-        "before": null,
-        "after": {
-          "mode": "100644",
-          "type": "blob",
-          "gitBlob": "32f1618079db4315ef2c46d1a6bcfbc5dd97560e"
-        }
-      },
-      {
-        "path": "public/game/dlc/predator-badlands/index.html",
-        "change": "modified",
-        "before": {
-          "mode": "100644",
-          "type": "blob",
-          "gitBlob": "7a02ea2e27efcd9442887d801082eef17d81cd1c"
-        },
-        "after": {
-          "mode": "100644",
-          "type": "blob",
-          "gitBlob": "8a209bde5119cc93ae9c391ed15f725debc64dfb"
-        }
-      }
-    ],
+    "fullNativeGitTreeChanges": [],
     "nativeBinaryMaterializedLocally": false
   },
   "historicalConservation": {
@@ -406,60 +163,140 @@
         "bytes": 630955,
         "sha256": "82f1b95b3e074bb33006b52dc70ab615c3f8b9d536b586810bf04a2666cf6372",
         "gitBlob": "9864243b7bd6f9675a4a40f6d7466f167afd3b13",
-        "unchangedAgainstFirstAdmission": true
+        "unchangedAgainst0ebbAdmission": true
       },
       {
         "path": "docs/qa/current-integration-20261208/runtime-inputs.json",
-        "bytes": 1144945,
-        "sha256": "33e6855c70176186a8c40536f4aaa730403803e7ded023fd374f51ec269aba1b",
-        "gitBlob": "5f29712a21680be700e28c96ac6a4fd156bf6bb2",
-        "unchangedAgainstFirstAdmission": true
+        "bytes": 1147437,
+        "sha256": "a8fe7bce2e4db984e13f29ca98fb1f8f7099444ef9ccb7bbdeb720c04afd64b4",
+        "gitBlob": "f697e573a05374d7955d99c65eb6aaded86a6b75",
+        "unchangedAgainst0ebbAdmission": true
       }
     ],
-    "allPreviousHistoricalQaPathsUnchanged": 2656,
+    "allHistoricalQaPathsOutsideAdmissionFolderUnchanged": 2656,
     "V111V112V113PinDocumentsUnchanged": true,
-    "firstAdmissionFilesUnchanged": {
+    "fourteenAdmissionFilesUnchanged": {
       "docs/qa/current-integration-20261208/README.md": {
         "mode": "100644",
         "type": "blob",
-        "gitBlob": "005f89ecb3d9ffba88e93b8fdb57880471517a53"
+        "gitBlob": "a5c90e6302ee3cd4ee90859dcc9972bcff410555"
       },
       "docs/qa/current-integration-20261208/admission.json": {
         "mode": "100644",
         "type": "blob",
-        "gitBlob": "b45e9a7d8c5c19d5d5265f31f0250bc03f118bbe"
+        "gitBlob": "7fd87ef6fac182b96348ca394bea05435d6a2065"
       },
       "docs/qa/current-integration-20261208/candidate-review.json": {
         "mode": "100644",
         "type": "blob",
-        "gitBlob": "f626e88eae064da738a4d340de0b92723cc5c788"
+        "gitBlob": "f4089875920c8d9ca37ea216d56499a6848242cd"
       },
       "docs/qa/current-integration-20261208/current-source-check.log": {
         "mode": "100644",
         "type": "blob",
+        "gitBlob": "610224545f845e16e6cb677fd4585a49886fd0e4"
+      },
+      "docs/qa/current-integration-20261208/history/e106/README.md": {
+        "mode": "100644",
+        "type": "blob",
+        "gitBlob": "005f89ecb3d9ffba88e93b8fdb57880471517a53"
+      },
+      "docs/qa/current-integration-20261208/history/e106/admission.json": {
+        "mode": "100644",
+        "type": "blob",
+        "gitBlob": "b45e9a7d8c5c19d5d5265f31f0250bc03f118bbe"
+      },
+      "docs/qa/current-integration-20261208/history/e106/candidate-review.json": {
+        "mode": "100644",
+        "type": "blob",
+        "gitBlob": "f626e88eae064da738a4d340de0b92723cc5c788"
+      },
+      "docs/qa/current-integration-20261208/history/e106/current-source-check.log": {
+        "mode": "100644",
+        "type": "blob",
         "gitBlob": "d740b01e8f88766be39e499736a8b59114e8460f"
       },
-      "docs/qa/current-integration-20261208/runtime-generator-receipt.json": {
+      "docs/qa/current-integration-20261208/history/e106/runtime-generator-receipt.json": {
         "mode": "100644",
         "type": "blob",
         "gitBlob": "18ea740e802fe2c618e507c03590ee047572b499"
       },
-      "docs/qa/current-integration-20261208/runtime-inputs.json": {
+      "docs/qa/current-integration-20261208/history/e106/runtime-inputs.json": {
         "mode": "100644",
         "type": "blob",
         "gitBlob": "5f29712a21680be700e28c96ac6a4fd156bf6bb2"
       },
-      "docs/qa/current-integration-20261208/runtime-reproduction.log": {
+      "docs/qa/current-integration-20261208/history/e106/runtime-reproduction.log": {
         "mode": "100644",
         "type": "blob",
         "gitBlob": "546e53b5c5b36986f8ef052a2990cf397ee0ef4f"
+      },
+      "docs/qa/current-integration-20261208/runtime-generator-receipt.json": {
+        "mode": "100644",
+        "type": "blob",
+        "gitBlob": "15f86f6a19c2bbf71a6781873b661519aec68717"
+      },
+      "docs/qa/current-integration-20261208/runtime-inputs.json": {
+        "mode": "100644",
+        "type": "blob",
+        "gitBlob": "f697e573a05374d7955d99c65eb6aaded86a6b75"
+      },
+      "docs/qa/current-integration-20261208/runtime-reproduction.log": {
+        "mode": "100644",
+        "type": "blob",
+        "gitBlob": "ddea0daf5e8c0171773d44a13e1ab138cfcbb7e8"
       }
     },
-    "firstAdmittedInventoryStillExactE106Candidate": true,
+    "currentAdmittedInventoryStillExact0ebbCandidate": true,
+    "archivedE106FilesStillExactOriginalObjects": true,
     "entireAdmissionFolderExcludedFromCandidate": true,
     "remoteDiffGuardSucceeded": true
   },
-  "firstAdmissionArchivedByteForByte": [
+  "previousAdmissionArchivedByteForByte": [
+    {
+      "path": "history/0ebb/README.md",
+      "bytes": 2684,
+      "sha256": "52fa93033f5e2d0c3c15180d6e6837e308990ff680bca163910811486b54ea43",
+      "gitBlob": "a5c90e6302ee3cd4ee90859dcc9972bcff410555"
+    },
+    {
+      "path": "history/0ebb/admission.json",
+      "bytes": 19318,
+      "sha256": "58ef91eff6c60ba7f25cb4ff55b04fed14cc6fcf8fe3cbd9e21a6da165c6fe18",
+      "gitBlob": "7fd87ef6fac182b96348ca394bea05435d6a2065"
+    },
+    {
+      "path": "history/0ebb/candidate-review.json",
+      "bytes": 43188,
+      "sha256": "d8ff04c1aee300a29199677e2f4ecde771cefb7d5c997dcf2648048ae5fb2df9",
+      "gitBlob": "f4089875920c8d9ca37ea216d56499a6848242cd"
+    },
+    {
+      "path": "history/0ebb/current-source-check.log",
+      "bytes": 300,
+      "sha256": "e07785b1993edf20126bb0cbd334ed0c200252b089ee11a63bbf7ad5733bbc32",
+      "gitBlob": "610224545f845e16e6cb677fd4585a49886fd0e4"
+    },
+    {
+      "path": "history/0ebb/runtime-generator-receipt.json",
+      "bytes": 1437,
+      "sha256": "0048706ebb2193b1fbeca1362614fbd2dece01775e6a06868404ab018245190d",
+      "gitBlob": "15f86f6a19c2bbf71a6781873b661519aec68717"
+    },
+    {
+      "path": "history/0ebb/runtime-inputs.json",
+      "bytes": 1147437,
+      "sha256": "a8fe7bce2e4db984e13f29ca98fb1f8f7099444ef9ccb7bbdeb720c04afd64b4",
+      "gitBlob": "f697e573a05374d7955d99c65eb6aaded86a6b75"
+    },
+    {
+      "path": "history/0ebb/runtime-reproduction.log",
+      "bytes": 184,
+      "sha256": "a8b42f474dcd73a3bb11e1dbd123c8d994c3059a6ece783156f8f13c54b8f4b5",
+      "gitBlob": "ddea0daf5e8c0171773d44a13e1ab138cfcbb7e8"
+    }
+  ],
+  "earlierAdmissionHistoryPreservedByteForByte": [
     {
       "path": "history/e106/README.md",
       "bytes": 2630,
@@ -505,15 +342,15 @@
   ],
   "sourceCheck": {
     "result": "PASS_CURRENT_SOURCE_INPUTS",
-    "sourceRef": "0ebb5c5723720ccd52d500d888c87d929b1e1cf2",
+    "sourceRef": "8b177415d661cca53073d1ec717e96ab036472a1",
     "files": 5979,
-    "bytes": 197366498,
-    "inventorySha256": "e31945473fa9ebf0e47977fe362bed37f52bdba85083eacf49532449e585ec8f",
+    "bytes": 197378742,
+    "inventorySha256": "b8f6ae401a80eda362b125333091541733806a5c654d96e37ffb5be83bc08658",
     "currentSourceCovered": true,
     "runtimeExecuted": false,
     "historicalInventoryRewritten": false,
     "independentlyReproducedFromExactGitBytes": true,
-    "independentInventory": "/tmp/yautja-runtime-candidate-0ebb/git-source-inputs.json"
+    "independentInventory": "/tmp/yautja-runtime-candidate-8b17/git-source-inputs.json"
   },
   "admissionFolderExcludedFromInventory": true,
   "onlyAdmissionFolderChangedAfterGeneration": true,

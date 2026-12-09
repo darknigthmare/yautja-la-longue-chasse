@@ -6,7 +6,7 @@
     "sha256": "8eee8a5f5a043f2a67477bc6bcff97fffb1ee1666864bd7aed60c7a6c21ca138"
   },
   "files": 5879,
-  "bytes": 2422648463,
+  "bytes": 2422652137,
   "entries": [
     {
       "path": ".github/workflows/badlands-prime-20261209.yml",
@@ -27405,8 +27405,8 @@
     },
     {
       "path": "scripts/build-production-v94.mjs",
-      "bytes": 6309,
-      "sha256": "e77d484bb273329a3b1ccab557249c3ac324726709241e2b69ec1486265793c6"
+      "bytes": 9926,
+      "sha256": "998cd6915e0dc64c34ccfb0e96eae431094a099c7cb259bfd1b2997d0673febd"
     },
     {
       "path": "scripts/build-runtime-public-inputs-v112.mjs",
@@ -29400,8 +29400,8 @@
     },
     {
       "path": "vercel.json",
-      "bytes": 250,
-      "sha256": "7ae7f3c2be3923179d75748d481668c55b6b66ef1e6fa99737f3b529a1dfc832"
+      "bytes": 307,
+      "sha256": "b0f476540795eed742b2c617a1fa192717369bfe1f5fdbf4672f8428cfed7728"
     }
   ]
 }
