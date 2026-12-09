@@ -1,0 +1,113 @@
+{
+  "baseCommit": "b0c64bb598737da206af4458fe145f2de8c39362",
+  "sourceCommit": "84f181ad36cb8d6bc174328aae09c0d75b93a9d9",
+  "date": "2026-12-09",
+  "branch": "feat/reserve-hunt-continuation-20261209",
+  "runtime": {
+    "node": "24.22.3",
+    "chromium": "158.0.8127.0",
+    "chromiumPath": "/tmp/chromium",
+    "rendering": "software",
+    "physicalGamepad": false,
+    "fullProductionGameClient": false
+  },
+  "nodeSuite": {
+    "passed": 254,
+    "failed": 0,
+    "skipped": 0,
+    "durationMs": 322017.340052,
+    "log": "node-tests.log",
+    "command": "node --experimental-strip-types --test --test-concurrency=1 tests/reserve-hunt-*.test.mjs tests/game-reserve-v66.test.mjs tests/clan-war-gauntlets-v133.test.mjs tests/gauntlet-mission-v141.test.mjs",
+    "scopeNote": "Broad run before the final test-only strengthening of rescue hostility and repositioning of the played injury route. The final targeted rescue run below covers those changes; counts overlap and must not be added."
+  },
+  "finalRescueSuite": {
+    "passed": 13,
+    "failed": 0,
+    "skipped": 0,
+    "durationMs": 35157.79304,
+    "log": "rescue-tests.log",
+    "command": "node --experimental-strip-types --test --test-concurrency=1 tests/reserve-hunt-rescue-v1.test.mjs tests/reserve-hunt-rescue-campaign-v1.test.mjs"
+  },
+  "legacyReplay": {
+    "passed": true,
+    "scenarios": 24,
+    "comparedSnapshots": 8664,
+    "effectiveTicks": 8632,
+    "report": "legacy-comparison.json",
+    "scopeNote": "The report compares the uncommitted current sources against the base; its current Git HEAD is the base, and comparesWorkingTree=true plus source digests identify the actual comparison."
+  },
+  "typeScript": {
+    "scope": "16 Reserve entrypoints with transitive imports and the real Next ambient declarations",
+    "sources": 1410,
+    "diagnostics": 0,
+    "heapLimitMiB": 3072,
+    "log": "typecheck-targeted.log",
+    "fullProject": {
+      "status": "not-completed",
+      "reason": "Default Node heap exhausted (exit134); a 4096MiB retry was killed (exit137). No successful full-project result is asserted."
+    },
+    "sourceCommit": "84f181ad36cb8d6bc174328aae09c0d75b93a9d9",
+    "exitCode": 0,
+    "sourcesUnchangedDuringCheck": true
+  },
+  "eslint": {
+    "exitCode": 0,
+    "warnings": 0,
+    "maximumWarnings": 0,
+    "scope": "Changed Reserve TypeScript modules and components, fixture, tests and QA scripts; historical script diagnostic extension checked separately by its author."
+  },
+  "continuationBrowser": {
+    "passed": 31,
+    "pageErrors": [],
+    "missingAssets": [],
+    "report": "browser-continuation/report.json",
+    "sourceHashesMatch": true,
+    "scopeNote": "Real components, simulation, writer, localStorage and parser. Virtual standard gamepads, keyboard, native Chromium touch events. Played injury, no midgame status or HP injection. Retreat near the shuttle is short; multisector retreat belongs to separate simulation tests."
+  },
+  "historicalBrowser": {
+    "status": "passed",
+    "passed": 88,
+    "pageErrors": [],
+    "missingAssets": [],
+    "sourceHashesMatch": true,
+    "report": "browser-existing/report.json",
+    "log": "browser-existing.log",
+    "scriptV8MaxOldSpaceSizeMiB": 512,
+    "diagnostics": "CDP JavaScript heap and native process RSS recorded separately; DEBUG=pw:browser captured stderr. No assertion or heap increase was needed for the final successful run.",
+    "earlierRuns": "Two earlier attempts ended with Target crashed at different stages, without a recorded page exception. Their root cause is not established; the completed run is not a hardware performance or stability qualification."
+  },
+  "artReview": {
+    "newArt": false,
+    "review": "Raw HUD screenshots inspected. No dedicated rescue sprite or animation is claimed."
+  },
+  "remoteCi": {
+    "status": "not-asserted",
+    "note": "This is a local evidence snapshot. Read GitHub checks on the final PR head for remote results."
+  },
+  "globalRuntimeAdmission": "Existing receipts and global inventory were not modified.",
+  "sourceHashes": {
+    ".github/workflows/reserve-hunt-tactics.yml": "1765a08920efea84cc462d7cc8caa4761855364383411a455d2c482378bfb04d",
+    "app/game/ReserveHuntCommandV1.tsx": "c1d7e3fd2b74a2a8a0ddeb2b849148056b70af6acd1b9fee54d758ef7d2b97be",
+    "app/game/ReserveHuntFieldV2.module.css": "1c53142dd8f7735448740a1e8c4f68206a0b8fabb09bcad5d19318546b230a43",
+    "app/game/ReserveHuntFieldV2.tsx": "c1145e2f98643c9a0a0938bc3eba9ad006178fb477e111985e71066b4c5dccfa",
+    "app/game/ReserveHuntTacticalMapV2.module.css": "3d49550a2ab55b40b5b36aab1fd36e5e628094772c87747f36f7540f441e82b3",
+    "app/game/ReserveHuntTacticalMapV2.tsx": "2ab0850198ca7fcda0e3c75a82fb8820c70a7dd31a84f7796e1014cf732b3198",
+    "app/game/systems/reserveHuntControlsV3.ts": "8ff7b7b7a483f82c66e1e5faa9d856a62450d7fc893101f9ce4776604fd0cc66",
+    "app/game/systems/reserveHuntHabitatV1.ts": "62230613aad8b6042f42a891c7728c885ca7ef2b154b390b88edc5ab54b0e10f",
+    "app/game/systems/reserveHuntRescueV1.ts": "e84f5ff1d66c66cc7e25f56ad18447079d320f837543baa03d474632219d4bd7",
+    "app/game/systems/reserveHuntSimulationV1.ts": "4a4ae2059a99aa19075364a4899894aa7716dfe6c6ce7c951126f22a4cff4cf8",
+    "app/game/systems/reserveHuntSimulationV2.ts": "f6994c8c2147bf60285bb5e577946ad58ee308148b66587ac4b8a89ba1ea2f9b",
+    "app/game/systems/reserveHuntV1.ts": "ad5e24d5405870f84cf149b185a04a83bf2f54524b3a8c9fe32f91cdc3dbec88",
+    "docs/gameplay/reserve-hunt-rescue-controls-v3.md": "b58b283d32e5ab8b598a045cf6f9a71ba2865b9fbfd3093c5a5de6441252f8bf",
+    "scripts/qa-reserve-canopy-legacy.mjs": "fa4028030b0a9449a93a195bf64327e9ab7d8ea3749f243de113ea51bb483e7d",
+    "scripts/qa-reserve-continuation-browser.mjs": "cd2def0e9e880a009e845cf66986aa5f547b208b8052779444f28ed4bd34e2e1",
+    "scripts/qa-reserve-hybrid-browser.mjs": "5b66e8e2be68cd8b8c9f2960957413efbd3d1e9ede941c07f47ab2bbf9ec561b",
+    "tests/browser/reserve-hunt-v2.fixture.tsx": "a9e6493828957840acc61217e3e8217c11637c6b2734281e3693ae8f6038eeb6",
+    "tests/helpers/reserve-rescue-campaign-v1.mjs": "05a94e111e4af748ff0d96032ab0c2ce46b9fd1aaaaee584d63239e3906f3108",
+    "tests/reserve-hunt-controls-v3.test.mjs": "031a6d4dc2ff9d1f1196526f32a472e22da0e0fff6721fb87d41f8041d05e894",
+    "tests/reserve-hunt-habitat-motion-v2.test.mjs": "98b6b5cb0f4782c4889fcc946a3dd02308cb2c992e653f09d4cc08067278b38f",
+    "tests/reserve-hunt-habitat-v1.test.mjs": "673e6110b7de8f18218f2996e11a68c479c1c560846818506db1450ce3fbd5a8",
+    "tests/reserve-hunt-rescue-campaign-v1.test.mjs": "300ef56d923918383e5d5c74b0e4a0316b5423f9b3b41873c2bb0cf4a930d640",
+    "tests/reserve-hunt-rescue-v1.test.mjs": "2ef735560986a2c9aeee16d187239288d5d54be246c306c96c1e50e2ad587bca"
+  }
+}
