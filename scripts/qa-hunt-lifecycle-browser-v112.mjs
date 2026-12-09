@@ -20,10 +20,11 @@ const native=createPinnedNativePublicServerV94({root});
 const runtimeSourceSha256={};
 function extractCallback(ast,name){
  let expression;
- const visit=node=>{if(ts.isVariableDeclaration(node)&&ts.isIdentifier(node.name)&&node.name.text===name){
+ const visit=node=>{if(ts.isFunctionDeclaration(node)&&node.name?.text===name)expression=node;
+ else if(ts.isVariableDeclaration(node)&&ts.isIdentifier(node.name)&&node.name.text===name){
   assert.ok(node.initializer&&ts.isCallExpression(node.initializer),name);expression=node.initializer.arguments[0];
  }ts.forEachChild(node,visit);};visit(ast);
- assert.ok(expression&&(ts.isArrowFunction(expression)||ts.isFunctionExpression(expression)),name);
+ assert.ok(expression&&(ts.isArrowFunction(expression)||ts.isFunctionExpression(expression)||ts.isFunctionDeclaration(expression)),name);
  return expression.getText(ast);
 }
 /** Wall time and fixed-step game time differ on a busy runner. Observe both;
@@ -180,7 +181,7 @@ const bundle=await build({absWorkingDir:root,entryPoints:['tests/browser/hunt-li
    const source=await fs.readFile(path.join(resolveDir,'GameClient.tsx'),'utf8');
    runtimeSourceSha256['app/game/GameClient.tsx']=createHash('sha256').update(source).digest('hex');
    const callbackAst=ts.createSourceFile('GameClient.tsx',source,ts.ScriptTarget.Latest,true,ts.ScriptKind.TSX);
-   const names=['persistSocialProgress','performConservationActionV112','completeMission'];
+   const names=['reserveIntakeStateChangedV1','trackReserveCaptureWriteV1','persistSocialProgress','performConservationActionV112','completeMission'];
    const declarations=names.map(name=>'const '+name+'='+extractCallback(callbackAst,name)+';').join('\n');
    return{loader:'tsx',resolveDir,contents:
     'import {applyMissionResult,writeSaveWithStatus,reconcileSaveWrite} from "./save";\n'+
@@ -204,6 +205,7 @@ const bundle=await build({absWorkingDir:root,entryPoints:['tests/browser/hunt-li
     'import {deliverHarvestV112,startConservationV112,workConservationV112,repairFieldToolV112,pauseConservationV112,resumeConservationV112,archiveMountedSpecimenV112} from "./systems/harvestInventoryV112";\n'+
     'export function makeGameClientCallbacksV112(h){\n'+
     'const {saveRef,sessionAliveRef,activeHuntSessionRef,setSave,setScreen,setToast,setSaveFailure,setLastResult,setLastMedicalReturnRunIdV1,clearHuntSession}=h;\n'+
+    'const {reserveCapturePendingUpdateRefV1,setReserveCaptureWritePendingV1}=h;\n'+
     'const screen="trophies",settingsOpen=false,archiveTransferBusy=false,archiveRecoveryIssue=null,campaignSaveBusy=false;\n'+
     'const pendingTrophyCommitRef={current:null},pendingTerminalRunRef={current:null},pendingTerminalWriteAttemptRef={current:null},pendingSocialWriteRef={current:null},missionSettlementRef={current:false};\n'+
     'const pendingTemporalProgressionRefV1={current:null},setPendingTemporalProgressionV1=value=>{pendingTemporalProgressionRefV1.current=value;};\n'+

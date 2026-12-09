@@ -16,16 +16,18 @@ const docking = qa.load('app/game/systems/clanShipDocking.ts');
 const tribunal = qa.load('app/game/systems/honorTribunalV147.ts');
 const fieldSupply = qa.load('app/game/systems/fieldSupplyV3.ts');
 const fieldCampaign = qa.load('app/game/fieldSupplyCampaignV3.ts');
+const { confirmedMainlineYearV1 } = qa.load('app/game/systems/galacticChronologyV1.ts');
 const source = fs.readFileSync('app/game/GameClient.tsx', 'utf8');
 const ast = ts.createSourceFile('GameClient.tsx', source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
 function callback(name, environment) {
   let declaration;
   const visit = node => {
-    if (ts.isVariableDeclaration(node) && node.name.getText(ast) === name) declaration = node;
+    if ((ts.isVariableDeclaration(node) || ts.isFunctionDeclaration(node)) && node.name?.getText(ast) === name) declaration = node;
     else ts.forEachChild(node, visit);
   };
   visit(ast); assert.ok(declaration, `actual ${name} callback exists`);
-  const compiled = ts.transpileModule(`return (${declaration.initializer.arguments[0].getText(ast)});`,
+  const expression = ts.isFunctionDeclaration(declaration) ? declaration.getText(ast) : declaration.initializer.arguments[0].getText(ast);
+  const compiled = ts.transpileModule(`return (${expression});`,
     { compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.None } });
   return new Function(...Object.keys(environment), compiled.outputText)(...Object.values(environment));
 }
@@ -57,15 +59,18 @@ function client(initial = fixture()) {
     removeItem: key => bytes.delete(key),
   };
   const written = saves.writeSaveWithStatus(initial, disk); assert.equal(written.persisted, true, written.failure); writes.length = 0;
-  const published = [], toasts = [], blocked = [];
+  const published = [], toasts = [], blocked = [], capturePendingStates = [];
   const env = {
     ...facilities, ...bridge, ...fieldSupply, ...fieldCampaign, equipProducedArsenal: arsenal.equipProducedArsenal,
-    tribunalAccessV147: tribunal.tribunalAccessV147,
+    tribunalAccessV147: tribunal.tribunalAccessV147, confirmedMainlineYearV1,
     saveRef: { current: written.save }, sessionAliveRef: { current: true }, entry: { ownerCreatedAt: OWNER },
     supportServiceDraftRef: { current: null }, screen: 'clan-ship', gameFocusedV89: true,
     settingsOpen: false, trophyWorkshop: null, archiveTransferBusy: false, archiveRecoveryIssue: null,
-    campaignSaveBusy: false, resumableHunt: null, activeHuntSessionRef: { current: null },
+    campaignSaveBusy: false, resumableHunt: null, pendingHuntResult: null, activeHuntSessionRef: { current: null },
     pendingTrophyCommitRef: { current: null }, pendingTerminalRunRef: { current: null }, pendingSocialWriteRef: { current: null },
+    reserveCapturePendingUpdateRefV1: { current: null },
+    setReserveCaptureWritePendingV1: value => capturePendingStates.push(value),
+    reserveIntakeStateChangedV1: callback('reserveIntakeStateChangedV1', {}),
     isExplorationMission: () => assert.fail('no hunt active'), explorationWriteFailure: () => assert.fail('no hunt write'),
     reconcileHuntWrite: () => assert.fail('no sidecar needed'),
     writeSaveWithStatus: save => saves.writeSaveWithStatus(save, disk),
@@ -73,13 +78,14 @@ function client(initial = fixture()) {
     setSave: save => published.push(save), setSaveFailure: () => {}, setToast: message => toasts.push(message),
     setSupportServiceWriteBlockedV2: value => blocked.push(value),
   };
+  env.trackReserveCaptureWriteV1 = callback('trackReserveCaptureWriteV1', env);
   env.persistSocialProgress = callback('persistSocialProgress', env);
   env.flushHuntSupportServiceV2 = callback('flushHuntSupportServiceV2', env);
   // Recreate only closures whose dependencies change, just as React does.
   const observe = (room = env.saveRef.current.clanShipDocking.roomId, actor = spatial.CLAN_SHIP_INTERIOR_ROOMS[room].servicePoint) =>
     spatial.observeClanShipSupportFacilityV2(room, actor, OWNER, true);
   const bind = () => { env.huntSupportContextV2 = callback('huntSupportContextV2', env); };
-  return { env, disk, bytes, writes, published, toasts, blocked, observe,
+  return { env, disk, bytes, writes, published, toasts, blocked, capturePendingStates, observe,
     act(type, kind = FALCONER, observation = observe()) {
       bind(); const state = bridge.campaignHuntSupportStateV2(env.saveRef.current).state;
       return callback('commitHuntSupportFacilityV2', env)({ type, kind, expectedRevision: state?.revision ?? 0 }, observation);

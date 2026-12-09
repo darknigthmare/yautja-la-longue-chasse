@@ -23,6 +23,11 @@ function callback(name) {
   assert.ok(ts.isArrowFunction(expression) || ts.isFunctionExpression(expression), name);
   return expression.getText(ast);
 }
+function nativeHelper(name) {
+  const declarations = ast.statements.filter(node => ts.isFunctionDeclaration(node) && node.name?.text === name);
+  assert.equal(declarations.length, 1, "The production helper must exist exactly once: " + name);
+  return declarations[0].getText(ast);
+}
 const compiled = await build({ stdin: { contents: `
 import { writeSaveWithStatus as writeCampaign, reconcileSaveWrite as reconcileCampaign,
   loadSaveWithStatus, SAVE_STORAGE_KEY } from "./app/game/save";
@@ -44,12 +49,14 @@ export { createBoardingCampaignV15, createBoardingResultFixtureV15 } from "./scr
 export { pendingSpaceTravelContactV1 } from "./app/game/systems/spaceTravelBoardingV1";
 export { spacePersonalShipV159 } from "./app/game/systems/spaceRoutesV159";
 export { writeCampaign, loadSaveWithStatus, SAVE_STORAGE_KEY };
+${nativeHelper("reserveIntakeStateChangedV1")}
 export function owner(save, storage, options = {}) {
   const saveRef = { current: save };
   const entry = { ownerCreatedAt: options.ownerCreatedAt ?? save.createdAt };
   const sessionAliveRef = { current: options.alive !== false };
   const campaignOperationRef = { current: options.operation ?? null };
   const pendingSocialWriteRef = { current: null };
+  const reserveCapturePendingUpdateRefV1 = { current: null };
   const pendingTrophyCommitRef = { current: options.trophyCommit ?? null };
   const pendingTerminalRunRef = { current: options.terminalRun ?? null };
   const pendingTemporalProgressionRefV1 = { current: null };
@@ -61,7 +68,8 @@ export function owner(save, storage, options = {}) {
   const archiveRecoveryIssue = options.archiveRecoveryIssue ?? null;
   const campaignSaveBusy = options.campaignSaveBusy ?? false;
   const window = { localStorage: storage };
-  const events = { toasts: [], failures: [], saves: [], writes: 0, reconciles: 0 };
+  const events = { toasts: [], failures: [], saves: [], writes: 0, reconciles: 0, captureWritePending: false };
+  const setReserveCaptureWritePendingV1 = value => { events.captureWritePending = value; };
   const setToast = value => events.toasts.push(value);
   const setSaveFailure = value => events.failures.push(value);
   const setSave = value => events.saves.push(value);
@@ -75,11 +83,12 @@ export function owner(save, storage, options = {}) {
   const setSpaceTravelBoardingV1 = value => {
     spaceTravelBoardingV1 = typeof value === "function" ? value(spaceTravelBoardingV1) : value;
   };
+  const trackReserveCaptureWriteV1 = ${callback("trackReserveCaptureWriteV1")};
   const persistSocialProgress = ${callback("persistSocialProgress")};
   const spaceRouteRefusalV159 = ${callback("spaceRouteRefusalV159")};
   const settleSpaceTravelContactV1 = ${callback("settleSpaceTravelContactV1")};
   const concludeSpaceTravelBoardingV1 = ${callback("concludeSpaceTravelBoardingV1")};
-  return { saveRef, pendingSocialWriteRef, events, settle: settleSpaceTravelContactV1,
+  return { saveRef, pendingSocialWriteRef, reserveCapturePendingUpdateRefV1, events, settle: settleSpaceTravelContactV1,
     persist: persistSocialProgress, conclude: concludeSpaceTravelBoardingV1,
     boarding: () => spaceTravelBoardingV1 };
 }

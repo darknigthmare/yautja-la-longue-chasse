@@ -142,7 +142,7 @@ test('verified returns preserve worn reserves across a new departure and a renew
 });
 
 function client(kind = FALCONER, withSupplies = false) {
-  const f = departure(kind, withSupplies), data = new Map(), writes = [], clears = [], publications = [], toasts = [];
+  const f = departure(kind, withSupplies), data = new Map(), writes = [], clears = [], publications = [], toasts = [], capturePendingStates = [];
   const disk = {
     failCampaign: false, failClear: false, uncertain: false, denyReadback: false,
     get length() { return data.size; }, key: i => [...data.keys()][i] ?? null,
@@ -165,6 +165,9 @@ function client(kind = FALCONER, withSupplies = false) {
     sessionAliveRef: { current: true }, saveRef: { current: stored.save }, activeHuntWriteFailureRef: { current: null },
     activeHuntSessionRef: { current: { ...sidecar.save, lastPersisted: sidecar.save, lastAttempted: sidecar.save } },
     pendingSocialWriteRef: { current: null }, pendingTrophyCommitRef: { current: null }, pendingTerminalRunRef: { current: null },
+    reserveCapturePendingUpdateRefV1: { current: null },
+    setReserveCaptureWritePendingV1: value => capturePendingStates.push(value),
+    reserveIntakeStateChangedV1: native('reserveIntakeStateChangedV1', {}),
     unreadableHuntRecoveryV2: null, archiveTransferBusy: false, campaignSaveBusy: false,
     setUnreadableHuntRecoveryV2: value => { env.unreadableHuntRecoveryV2 = value; },
     setToast: value => toasts.push(value), setSave: value => publications.push(value), setSaveFailure: () => {},
@@ -178,10 +181,11 @@ function client(kind = FALCONER, withSupplies = false) {
     clearHuntSession: () => assert.fail('managed corruption must offer a choice before any automatic deletion'),
   };
   env.explorationWriteFailure = native('explorationWriteFailure', env);
+  env.trackReserveCaptureWriteV1 = native('trackReserveCaptureWriteV1', env);
   env.persistSocialProgress = native('persistSocialProgress', env);
   env.retireArrivalRecovery = native('retireArrivalRecovery', env);
   env.offerUnreadableHuntRecoveryV2 = native('offerUnreadableHuntRecoveryV2', env);
-  return { f, env, disk, data, writes, clears, publications, toasts,
+  return { f, env, disk, data, writes, clears, publications, toasts, capturePendingStates,
     reject: () => native('rejectActiveHuntResume', env)(),
     confirm: () => native('confirmUnreadableHuntRecoveryV2', env)(),
     keep: () => native('keepUnreadableHuntRecoveryV2', env)(),
