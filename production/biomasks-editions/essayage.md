@@ -1,6 +1,10 @@
 # Essayage des biomasks sur les chasseurs jouables
 
-Le menu propose 461 options équipables, comprenant les 33 masques antérieurs et les éditions documentées dans les deux registres. La face frontale de Kwei et la vue oblique au photogramme rouge restent dans la même fiche. La vue rouge sert à l’inspection.
+Ce document conserve les résultats d'une passe historique portant sur 461 options équipables, comprenant les 33 masques antérieurs et les éditions alors documentées dans les deux registres. La face frontale de Kwei et la vue oblique au photogramme rouge restent dans la même fiche. La vue rouge sert à l’inspection.
+
+## Résultats de la passe historique
+
+Ces valeurs décrivent la passe d'essayage documentée ci-dessous ; elles ne sont pas recalculées depuis le catalogue actuel.
 
 | Contrôle | Résultat |
 |---|---:|
@@ -26,3 +30,10 @@ Le contrôle Chromium monte les deux composants de production, alterne le sens e
 ![Comparaison des rendus de mission](../../docs/art/biomasks/essayage-canvas.jpg)
 
 [Six essayages de cette passe en mission](../../docs/art/biomasks/biomasks-essayage-en-mission.jpg) · [Repères relevés sur chaque modèle](reperes-mesures.json) · [Dimensions et empreintes des paires équipées](calques-portes.json) · [Test des deux familles de têtes](../../tests/biomask-socket-fit.test.mjs)
+
+
+## Reprise du 9 décembre 2026
+
+Le relevé des registres à `86fa64f75eca9a109f620591c6a9b9fdddac4679` compte 445 éditions, dont 442 équipables, plus 33 masques antérieurs : **475 choix de masque**, hors visage découvert. Les nombres d'assemblages testés dans la passe historique ne sont pas étendus à ces choix supplémentaires.
+
+[Trois reconstructions et exports Abyss / Cyclone / Vapor](reprise-20261209/README.md) sont disponibles avec leurs références et leurs métriques. Leur essayage porté reste à effectuer après une déconnexion de l'environnement ; ils n'ajoutent pas encore de choix équipé. Les masques autonomes Witch, Exalted et Gladiator restent à produire depuis des vues officielles inspectées.

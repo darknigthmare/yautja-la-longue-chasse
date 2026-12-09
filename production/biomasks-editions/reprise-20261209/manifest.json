@@ -1,0 +1,395 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-09",
+  "project": "Yautja — La Longue Chasse",
+  "baselineCommit": "86fa64f75eca9a109f620591c6a9b9fdddac4679",
+  "scope": "Reconstruction des trois masters PHG documentés à reprendre et exports proportionnels pour préparer l'essayage.",
+  "generationMethod": "image_gen.imagegen intégré ; une reconstruction distincte par modèle, depuis les références officielles affichées et inspectées.",
+  "runtimeIntegrated": false,
+  "canonicalFidelityCertified": false,
+  "humanArtValidated": false,
+  "validation": {
+    "sourceReferenceImagesViewed": true,
+    "generatedMastersVisuallyReviewed": true,
+    "exportImagesVisuallyReviewed": true,
+    "pngCrcAndZlibAdlerValidated": true,
+    "pngDecodeEncodeRoundtripExact": true,
+    "referenceHeadAndSixMorphologyBrowserReview": false,
+    "browserReviewBlocker": "L'environnement d'exécution est passé hors ligne après saturation du disque et arrêt du processus (137). Aucune validation portée réussie n'est revendiquée."
+  },
+  "normalization": {
+    "height": 192,
+    "padding": 2,
+    "alphaBoundsThreshold": 16,
+    "method": "Recadrage sur l'alpha >=16 pour ignorer les traces presque transparentes périphériques ; moyenne de surface en alpha prémultiplié ; proportions conservées à l'arrondi du pixel. Masters conservés sans modification.",
+    "alphaNotForcedOpaque": true,
+    "automaticWidthCorrection11PercentApplied": false
+  },
+  "runtimeContract": {
+    "headFamilies": [
+      "reference",
+      "legacy-clan"
+    ],
+    "morphologies": [
+      "classic",
+      "elder",
+      "super",
+      "feral",
+      "huntress",
+      "young"
+    ],
+    "classicEyeSocket": [
+      156,
+      60.5
+    ],
+    "status": "Système existant inspecté, pas de défaut global de dimensionnement démontré. Chaque nouvelle image exige son propre relevé optique et son essayage.",
+    "placementRule": "Pour un centre optique inspecté (u,v) et une échelle uniforme s : x=156-u*s, y=60.5-v*s, width=image.width*s, height=image.height*s.",
+    "existingArchiveEditionsPreserved": true
+  },
+  "catalogueSnapshot": {
+    "editionEntries": 445,
+    "equippableEditions": 442,
+    "legacyMasks": 33,
+    "equippableMaskChoices": 475,
+    "newEquipChoicesFromThisPass": 0,
+    "inspectionOnly": [
+      "Kwei photogramme rouge",
+      "Night Recon prototype étude OldSchool",
+      "Night Recon prototype étude jeu"
+    ]
+  },
+  "assets": [
+    {
+      "id": "abyss",
+      "modelId": "archive-predator_12",
+      "label": "Abyss",
+      "stage": "generated-and-normalized-pending-worn-fit",
+      "intendedEdition": "Direction artistique du jeu",
+      "changes": [
+        "Réouverture des joues sombres et restitution du mécanisme central exposé.",
+        "Maintien du front en éventail et des optiques maillées sombres."
+      ],
+      "reference": {
+        "path": "production/biomasks-editions/references/phg-official-20261207/abyss-official.jpg",
+        "sha256": "b7d17344d8f1c182a66d0216b669f5744735fad59dbc5716353ee77599e52df3",
+        "imageUrl": "https://forum.predator.illfonic.com/uploads/default/original/2X/8/87d923e5dcc2d1d69d1545b51d3becfdc708f0c7.jpeg",
+        "publisherPage": "https://forum.predator.illfonic.com/t/three-new-predator-masks-available/16768",
+        "publisher": "IllFonic",
+        "imageInspected": true,
+        "frontProjection": "Reconstruction frontale depuis une référence oblique ; les détails cachés ne sont pas certifiés."
+      },
+      "master": {
+        "path": "production/biomasks-editions/reprise-20261209/abyss/master.png",
+        "gitBlob": "1dd906144096e430ff314166946eb113f65bc329",
+        "width": 1105,
+        "height": 1424,
+        "bytes": 2357405,
+        "colorType": 6,
+        "bitDepth": 8
+      },
+      "export": {
+        "path": "production/biomasks-editions/reprise-20261209/abyss/export-192.png",
+        "gitBlob": "dd5839763b3f29aa9e5a8f29bb473da2ea9cb5aa",
+        "width": 150,
+        "height": 192,
+        "bytes": 115465,
+        "alphaCropThreshold": 16,
+        "sourceStats": {
+          "width": 1105,
+          "height": 1424,
+          "visible": 1002098,
+          "opaque": 516,
+          "partial": 1001582,
+          "transparent": 571422,
+          "box": {
+            "x": 0,
+            "y": 0,
+            "width": 1093,
+            "height": 1402
+          }
+        },
+        "outputStats": {
+          "width": 150,
+          "height": 192,
+          "visible": 18911,
+          "opaque": 0,
+          "partial": 18911,
+          "transparent": 9889,
+          "box": {
+            "x": 2,
+            "y": 2,
+            "width": 146,
+            "height": 188
+          }
+        },
+        "sourceBox": {
+          "x": 19,
+          "y": 10,
+          "width": 1067,
+          "height": 1375
+        },
+        "contentRect": {
+          "x": 2,
+          "y": 2,
+          "width": 146,
+          "height": 188
+        },
+        "sourceToOutput": {
+          "scaleX": 0.13683223992502344,
+          "scaleY": 0.13672727272727273,
+          "translateX": -0.5998125585754455,
+          "translateY": 0.6327272727272728
+        },
+        "roundtripExact": true,
+        "crc32RGBA": 3509378519
+      },
+      "previousEquippedCanvas": [
+        152,
+        192
+      ],
+      "placement": null,
+      "emitter": null,
+      "generationPrompt": "Use case: precise-object-edit. Asset type: isolated transparent production biomask master for Yautja — La Longue Chasse. The FIRST of the three provided official PHG reference images depicts ABYSS. Recreate ONLY that exact Abyss mask, in a straight-on orthographic front view, centered, entire silhouette visible with generous clean transparent margin. The other two reference images are NOT this design. Preserve Abyss identity and construction with maximum source fidelity: tall broad alien flared fan brow, five long sculpted raised ribs/long scooped channels, lateral swept pointed fins and gaps, three small central black slots in a three-pronged arrangement, narrow recessed BLACK fine-mesh eye lenses. Crucial repairs versus a bad reconstruction: the two lower cheeks have LARGE DEEP OPEN DARK RECESSES with visible ribbed inner mechanical hardware, NOT engraved solid metal panels. The central lower respirator is an EXPOSED dark mechanical spine with stacked sockets and little tubes, framed by two curved silver prongs. Keep the wide nonhuman Yautja cranial shell and mandibular chamber; no human nose, human lips, human chin or human motorcycle helmet shape. Blue-grey weathered silver alloy, small three-red-dot targeting unit at image-left temple, accurate restrained wear. Produce a polished realistic painted 2D game equipment asset with clear silhouette and readable mechanisms, neutral light without red scene cast. Remove wearer, dreadlocks, neck, shoulders, body, cannon and background. Just one mask, no text, logo, watermark, ground shadow or checkerboard. Actual transparent background. Do not invent spikes, teeth, human skulls or new decorations."
+    },
+    {
+      "id": "cyclone",
+      "modelId": "archive-predator_16",
+      "label": "Cyclone",
+      "stage": "generated-and-normalized-pending-worn-fit",
+      "intendedEdition": "Direction artistique du jeu",
+      "changes": [
+        "Restitution des deux sorties cylindriques inférieures à section circulaire.",
+        "Restitution des six composants concentriques frontaux et de la visière sombre."
+      ],
+      "reference": {
+        "path": "production/biomasks-editions/references/phg-official-20261207/cyclone-official.jpg",
+        "sha256": "b856853ccadf9c2d41f1947803c31a5b0803393ab0125658d5627234ca6b471e",
+        "imageUrl": "https://forum.predator.illfonic.com/uploads/default/original/2X/a/a0df81f7f74d88e29f76d800bfab6bc659656675.jpeg",
+        "publisherPage": "https://forum.predator.illfonic.com/t/three-new-predator-masks-available/16768",
+        "publisher": "IllFonic",
+        "imageInspected": true,
+        "frontProjection": "Reconstruction frontale depuis une référence oblique ; les détails cachés ne sont pas certifiés."
+      },
+      "master": {
+        "path": "production/biomasks-editions/reprise-20261209/cyclone/master.png",
+        "gitBlob": "29142c0f0edf9972306ba01466bd395a99567b24",
+        "width": 1158,
+        "height": 1359,
+        "bytes": 2065936,
+        "colorType": 6,
+        "bitDepth": 8
+      },
+      "export": {
+        "path": "production/biomasks-editions/reprise-20261209/cyclone/export-192.png",
+        "gitBlob": "83585032d2fc25bebe43669cbf086ddec53ec88e",
+        "width": 148,
+        "height": 192,
+        "bytes": 113929,
+        "alphaCropThreshold": 16,
+        "sourceStats": {
+          "width": 1158,
+          "height": 1359,
+          "visible": 911291,
+          "opaque": 652,
+          "partial": 910639,
+          "transparent": 662431,
+          "box": {
+            "x": 0,
+            "y": 1,
+            "width": 1142,
+            "height": 1358
+          }
+        },
+        "outputStats": {
+          "width": 148,
+          "height": 192,
+          "visible": 20163,
+          "opaque": 0,
+          "partial": 20163,
+          "transparent": 8253,
+          "box": {
+            "x": 2,
+            "y": 2,
+            "width": 144,
+            "height": 188
+          }
+        },
+        "sourceBox": {
+          "x": 93,
+          "y": 13,
+          "width": 970,
+          "height": 1267
+        },
+        "contentRect": {
+          "x": 2,
+          "y": 2,
+          "width": 144,
+          "height": 188
+        },
+        "sourceToOutput": {
+          "scaleX": 0.14845360824742268,
+          "scaleY": 0.1483820047355959,
+          "translateX": -11.80618556701031,
+          "translateY": 0.07103393843725336
+        },
+        "roundtripExact": true,
+        "crc32RGBA": 1236722422
+      },
+      "previousEquippedCanvas": [
+        160,
+        192
+      ],
+      "placement": null,
+      "emitter": null,
+      "generationPrompt": "Use case: precise-object-edit. Asset type: isolated transparent production biomask master for Yautja — La Longue Chasse. The SECOND of the three provided official PHG reference images depicts CYCLONE. Recreate ONLY that exact Cyclone biomask in a straight-on orthographic front view, centered, whole silhouette visible with clean transparent margin. First and third references are different models, do not mix them. Preserve the broad tall alien dome, central smooth domed forehead plate ending in the small narrow centre bridge above the visor, angular outer rim, and TWO curved columns each containing THREE dark concentric circular mechanisms along the upper sides of the brow. The eyes are a single continuous recessed dark band with two black mesh lenses, NOT bright silver or white eye panels. Crucial lower face details: a long broad flat rectangular centre respirator, broad recessed sloping cheeks, and TWO REAL FORWARD-FACING SHORT CYLINDRICAL EXHAUST TUBES at the lower left and right with circular concentric black interiors. They MUST NOT become triangular vents. Each cylinder visibly projects from the shell. Preserve space for four Yautja mandibles under the shell, wide cranial chamber, no human nose/lips/chin anatomy. Restrained blue-grey gunmetal/silver panels with genuine brushed metal and worn edges, three tiny red targeting dots at image-left temple. Clear realistic painted 2D game equipment rendering, neutral frontal light without scene colour casts. No wearer, dreadlocks, head, neck, shoulders, body or cannon. One isolated mask only, no text, watermark, logo, floor shadow or checkerboard; actual transparency. Faithful source-specific structure, no added ornaments."
+    },
+    {
+      "id": "vapor",
+      "modelId": "archive-predator_17",
+      "label": "Vapor",
+      "stage": "generated-and-normalized-pending-worn-fit",
+      "intendedEdition": "Direction artistique du jeu",
+      "changes": [
+        "Réouverture des passages verticaux du museau et des joues.",
+        "Optiques maillées sombres et inserts dorés, sans élargissement automatique de 11 %."
+      ],
+      "reference": {
+        "path": "production/biomasks-editions/references/phg-official-20261207/vapor-official.jpg",
+        "sha256": "3583fcd58a1db366ae0bfe637505582cc09b90b650f47c6b07210efc7f31eb4c",
+        "imageUrl": "https://forum.predator.illfonic.com/uploads/default/original/2X/6/63597d4980389f78583b928b36728a7c62e79324.jpeg",
+        "publisherPage": "https://forum.predator.illfonic.com/t/three-new-predator-masks-available/16768",
+        "publisher": "IllFonic",
+        "imageInspected": true,
+        "frontProjection": "Reconstruction frontale depuis une référence oblique ; les détails cachés ne sont pas certifiés."
+      },
+      "master": {
+        "path": "production/biomasks-editions/reprise-20261209/vapor/master.png",
+        "gitBlob": "a07124f1e77ffed78aea55fe2efc5c06db009fcf",
+        "width": 1145,
+        "height": 1374,
+        "bytes": 2065332,
+        "colorType": 6,
+        "bitDepth": 8
+      },
+      "export": {
+        "path": "production/biomasks-editions/reprise-20261209/vapor/export-192.png",
+        "gitBlob": "1f4bd609f39b8ea0e3ed8e0987dfe004d5c34f22",
+        "width": 142,
+        "height": 192,
+        "bytes": 109321,
+        "alphaCropThreshold": 16,
+        "sourceStats": {
+          "width": 1145,
+          "height": 1374,
+          "visible": 886267,
+          "opaque": 518,
+          "partial": 885749,
+          "transparent": 686963,
+          "box": {
+            "x": 0,
+            "y": 16,
+            "width": 1121,
+            "height": 1358
+          }
+        },
+        "outputStats": {
+          "width": 142,
+          "height": 192,
+          "visible": 19177,
+          "opaque": 0,
+          "partial": 19177,
+          "transparent": 8087,
+          "box": {
+            "x": 2,
+            "y": 2,
+            "width": 138,
+            "height": 188
+          }
+        },
+        "sourceBox": {
+          "x": 102,
+          "y": 48,
+          "width": 941,
+          "height": 1281
+        },
+        "contentRect": {
+          "x": 2,
+          "y": 2,
+          "width": 138,
+          "height": 188
+        },
+        "sourceToOutput": {
+          "scaleX": 0.14665249734325186,
+          "scaleY": 0.14676034348165495,
+          "translateX": -12.95855472901169,
+          "translateY": -5.044496487119438
+        },
+        "roundtripExact": true,
+        "crc32RGBA": 2810879915
+      },
+      "previousEquippedCanvas": [
+        155,
+        192
+      ],
+      "placement": null,
+      "emitter": null,
+      "generationPrompt": "Use case: precise-object-edit. Asset type: isolated transparent production biomask master for Yautja — La Longue Chasse. The THIRD of the three provided official PHG reference images depicts VAPOR. Recreate ONLY this exact Vapor biomask as one straight-on orthographic frontal equipment asset, entire silhouette visible with clean transparent margin. The first and second images are different masks: do not blend their designs. Preserve the large broad smooth forehead shield, raised swept perimeter arch and small notched crown, thin central seam, brass/gold Y-shaped brow insert near the top. Deeply recessed almond-shaped BLACK MESH eye lenses under the sharply angled brow, never opaque silver or white lenses. Critical corrections: retain the TWO LONG DARK VERTICAL OPENINGS on either side of the central lower muzzle blade, plus the outer lower-cheek dark recesses. Keep the narrow central elongated black mechanical opening with brass insert above the vertical blade, and the slim brass inlays along the lower flanking strips. These are real hollow mechanical cutouts, not lines engraved on solid plates. Lower face broad enough for a Yautja mandibular chamber, not a narrow human respirator. Full alien brow and temples, no human nose, mouth, lips or pointed human chin. Do not exaggerate width; maintain the official mask's observed width-to-height proportion. Muted weathered blue-grey silver shell, sparse accurate brass fittings, three tiny red targeting dots at image-left temple. Realistic painted 2D game equipment rendering with readable geometry and neutral light. Remove wearer, body, skin, dreadlocks, shoulders, neck, cannon and background. Exactly one isolated mask. Actual transparent background, no text/logo/watermark/checkerboard/ground shadow, no added decorations."
+    }
+  ],
+  "remaining": [
+    {
+      "id": "mk-27-witch",
+      "label": "Witch PHG",
+      "status": "missing-standalone-equippable-mask",
+      "referenceStatus": "Pages officielles localisées ; meilleure vue du masque encore à inspecter.",
+      "sources": [
+        "https://forum.predator.illfonic.com/t/the-witch-predator-has-arrived/36352",
+        "https://store.playstation.com/en-us/product/UP3095-PPSA24179_00-PHGDLCWITCH00001"
+      ],
+      "generatedThisPass": false
+    },
+    {
+      "id": "phg-exalted",
+      "label": "Exalted PHG",
+      "status": "missing-standalone-equippable-mask",
+      "referenceStatus": "Pages officielles localisées ; meilleure vue du masque encore à inspecter.",
+      "sources": [
+        "https://forum.predator.illfonic.com/t/exalted-predator-is-here/36265",
+        "https://store.playstation.com/en-us/product/UP3095-PPSA24179_00-PHGDLCFDEMON0001/"
+      ],
+      "generatedThisPass": false
+    },
+    {
+      "id": "phg-gladiator",
+      "label": "Gladiator PHG",
+      "status": "missing-standalone-equippable-mask",
+      "referenceStatus": "Pages officielles localisées. gladiator-head.jpg montre la tête du trident et gladiator-full.jpg un personnage de dos ; ces deux fichiers sont exclus de la reconstruction du masque.",
+      "sources": [
+        "https://forum.predator.illfonic.com/t/gladiator-predator-is-here/34743",
+        "https://store.playstation.com/en-gb/product/UP3095-PPSA24179_00-PHGDLCGLADIATOR1/"
+      ],
+      "generatedThisPass": false
+    },
+    {
+      "id": "mk-19-afghanistan",
+      "label": "Djinn / Hunters II — moitié détruite",
+      "status": "missing-damaged-state",
+      "note": "Le biomask intact comics-djinn-hunters-ii existe déjà.",
+      "generatedThisPass": false
+    },
+    {
+      "id": "mk-32-white-skull",
+      "label": "White Skull",
+      "status": "paint-variant-reference-needed",
+      "note": "Rechercher la peinture de crâne blanc sur sa coque réelle ; aucune géométrie supplémentaire n'est inventée.",
+      "generatedThisPass": false
+    }
+  ],
+  "handoff": [
+    "Relever centre optique, ouverture des yeux et émetteur sur chaque export.",
+    "Monter chaque export sur les six morphologies et deux styles de tête ; inspecter front, tempes et mandibules au repos et en mouvement.",
+    "Raccorder l'édition corrigée en conservant la provenance des archives A/B et mettre à jour uniquement les empreintes des fichiers réellement modifiés.",
+    "Exécuter les tests ciblés existants de socket, éditions et provenance, puis les interactions navigateur.",
+    "Inspecter les galeries officielles de Witch, Exalted et Gladiator avant la reconstruction."
+  ]
+}
