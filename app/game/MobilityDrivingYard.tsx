@@ -15,6 +15,7 @@ import type {MobilityLedger} from './systems/mobility/ledger';
 import type {GameSfxId} from './sound';
 import type {SceneAudioPort} from './systems/sceneAudio';
 import {createMobilityAudio} from './systems/mobility/audio';
+import {BADLANDS_COASTAL_SKIFF_V1} from './systems/mobility/badlandsCoastalSkiffV1';
 import styles from './MobilityGarage.module.css';
 const actionControls:Partial<Record<ControlActionId,MobilityControl>>={
  'hunt.moveUp':'forward','hunt.moveDown':'reverse','hunt.moveLeft':'left','hunt.moveRight':'right',
@@ -32,6 +33,7 @@ export default function MobilityDrivingYard(props:Props){
  const vehiclePaintFilterId="vehicle-livery-v20-"+useId().replace(/[^a-zA-Z0-9_-]/g,"");
  const delivery=active.route==='forge-delivery';
  const dunes=active.route==='dunes-crossing';
+ const coast=active.route===BADLANDS_COASTAL_SKIFF_V1.route;
  const wreck=active.route==='wreck-recovery';
  const derelictHaul=active.route==='derelict-haul';
  const towVisual=derelictHaul&&course.cargoKg>0?
@@ -122,7 +124,7 @@ export default function MobilityDrivingYard(props:Props){
    onLostPointerCapture={e=>held.current.release(`pointer:${e.pointerId}`)}>{label}</button>;
  const npcs=mobilityYardNpcs(course.npcTicks,course);
  return <section className={styles.yard} data-mobility-yard data-run-id={active.id} data-route={active.route??'yard'} data-x={course.x.toFixed(4)} data-y={course.y.toFixed(4)} data-heading={course.heading.toFixed(5)} data-speed={course.speed.toFixed(3)} data-tick={course.tick} data-loaned={active.loaned} data-paused={paused} data-checkpoint={course.checkpoint} data-cargo={course.cargoKg}>
-  <div className={styles.heading}><div><small>{layout.name.toLocaleUpperCase('fr-FR')} · SORTIE ENREGISTRÉE</small><h3>{model.name}{derelictHaul?' · escorte de carcasse autorisée':convoy?(active.loaned?' · confié par le clan':' · châssis personnel'):active.loaned?' · engin d’apprentissage':''}</h3></div><strong>{paused?'EN PAUSE':'EN CONDUITE'}</strong></div>
+  <div className={styles.heading}><div><small>{layout.name.toLocaleUpperCase('fr-FR')} · SORTIE ENREGISTRÉE</small><h3>{coast?'Skiff côtier · ta moto de clan':model.name}{derelictHaul?' · escorte de carcasse autorisée':convoy?(active.loaned?' · confié par le clan':' · châssis personnel'):active.loaned?' · engin d’apprentissage':''}</h3></div><strong>{paused?'EN PAUSE':'EN CONDUITE'}</strong></div>
   <div className={styles.metrics}>
    <span>État <b>{course.condition.toFixed(1)} %</b></span><span>Énergie <b>{course.energy.toFixed(1)} %</b></span>
    <span>Chaleur <b>{course.heat.toFixed(0)} %{course.overheated?' · boost coupé':''}</b></span><span>Charge <b>{course.cargoKg} kg</b></span>
@@ -143,13 +145,14 @@ export default function MobilityDrivingYard(props:Props){
      <feColorMatrix type="matrix" values={shipHullPaintMatrix(vehiclePaint.body)}/>
    </filter></defs>}
    <rect x="0" y="0" width="1000" height="620" rx="18" fill={derelictHaul?'#2d2925':wreck?'#272b27':dunes?'#2c2019':'#171b1d'}/>
-   <path d={layout.track} fill="none" stroke={dunes?'#5e4735':'#394247'} strokeWidth="110"/>
-   <path d={layout.track} fill="none" stroke={dunes?'#c8a06d':'#76818a'} strokeWidth="2" strokeDasharray="10 14"/>
-   <rect x={layout.mud.x} y={layout.mud.y} width={layout.mud.w} height={layout.mud.h} fill={dunes?'#927045':'#514633'} opacity=".85"/>
-   <text x={dunes?288:wreck?365:640} y="570" fill="#d2b27b">{derelictHaul?'RAVIN DES ANCIENS · TRANSPORT LOURD':wreck?'RAVIN · SOL MEUBLE ET VESTIGES':dunes?'SABLE · CORRIGE LA DÉRIVE':'CENDRES · ADHÉRENCE RÉDUITE'}</text>
-   {layout.obstacles.map((o,i)=><rect key={i} x={o.x} y={o.y} width={o.w} height={o.h} rx="12" fill={dunes?'#48332a':'#29292a'} stroke="#a17d42" strokeWidth="4"/>)}
-   <text x="395" y="305" fill="#c8b17e">{derelictHaul?'ANCIENNE VOIE · ACCÈS FERMÉ':wreck?'RAVIN · ÉBOULIS':dunes?'ROCHE · PASSAGE FERMÉ':'ATELIERS · ACCÈS INTERDIT'}</text>
-   <circle cx="140" cy="490" r="50" fill="#254d45" stroke="#8ed9bd" strokeWidth="3"/><text x="82" y="586" fill="#b3e6cf">SAS DU HANGAR</text>
+   {coast&&<image href={BADLANDS_COASTAL_SKIFF_V1.backdropPath} width="1000" height="620" preserveAspectRatio="xMidYMid slice" opacity=".48" data-badlands-skiff-coast-backdrop-v1/>}
+   <path d={layout.track} fill="none" stroke={dunes||coast?'#5e4735':'#394247'} strokeWidth="110" opacity={coast?'.82':'1'}/>
+   <path d={layout.track} fill="none" stroke={dunes||coast?'#c8a06d':'#76818a'} strokeWidth="2" strokeDasharray="10 14"/>
+   <rect x={layout.mud.x} y={layout.mud.y} width={layout.mud.w} height={layout.mud.h} fill={dunes||coast?'#927045':'#514633'} opacity=".85"/>
+   <text x={coast?290:dunes?288:wreck?365:640} y="570" fill="#d2b27b">{coast?'SALINES · SOL MEUBLE':derelictHaul?'RAVIN DES ANCIENS · TRANSPORT LOURD':wreck?'RAVIN · SOL MEUBLE ET VESTIGES':dunes?'SABLE · CORRIGE LA DÉRIVE':'CENDRES · ADHÉRENCE RÉDUITE'}</text>
+   {layout.obstacles.map((o,i)=><rect key={i} x={o.x} y={o.y} width={o.w} height={o.h} rx="12" fill={dunes||coast?'#48332a':'#29292a'} stroke="#a17d42" strokeWidth="4"/>)}
+   <text x="395" y="305" fill="#c8b17e">{coast?'STRATES · ÉBOULIS':derelictHaul?'ANCIENNE VOIE · ACCÈS FERMÉ':wreck?'RAVIN · ÉBOULIS':dunes?'ROCHE · PASSAGE FERMÉ':'ATELIERS · ACCÈS INTERDIT'}</text>
+   <circle cx="140" cy="490" r="50" fill="#254d45" stroke="#8ed9bd" strokeWidth="3"/><text x="82" y="586" fill="#b3e6cf">{coast?'RELAIS CÔTIER':'SAS DU HANGAR'}</text>
    {layout.checkpoints.map((p,i)=><g key={i}><circle cx={p.x} cy={p.y} r="38" fill="none" stroke={i<course.checkpoint?'#83d1ae':'#dfbd78'} strokeWidth="4"/><text x={p.x-6} y={p.y+7} fill="#fff" fontSize="24">{i+1}</text></g>)}
    {wreck&&!course.cargoDelivered&&course.cargoKg===0&&<g data-wreck-recovery-site-v22
      transform={`translate(${layout.cargo.x} ${layout.cargo.y})`} role="img"
@@ -197,7 +200,8 @@ export default function MobilityDrivingYard(props:Props){
    </g>}
    <g transform={`translate(${course.x} ${course.y})`}><ellipse cy="12" rx="37" ry="14" fill="#000" opacity=".5"/>
     {Math.abs(course.speed)>20&&<path d={`M${-Math.cos(course.heading)*35} ${-Math.sin(course.heading)*35} l${-Math.cos(course.heading)*Math.min(55,Math.abs(course.speed)/2)} ${-Math.sin(course.heading)*Math.min(55,Math.abs(course.speed)/2)}`} stroke="#caa66c" strokeWidth="7" opacity=".35"/>}
-    <image href={model.previewPath??''} x="-48" y="-36" width="96" height="64"
+    <image href={coast?BADLANDS_COASTAL_SKIFF_V1.previewPath:model.previewPath??''} x="-48" y="-36" width="96" height="64"
+      data-badlands-skiff-native-v1={coast?true:undefined}
       filter={vehiclePaint?.body?`url(#${vehiclePaintFilterId})`:undefined}/>
     {vehiclePaint?.trim&&<path d="M-31 -24 L16 -24 L31 -10" fill="none"
       stroke={vehiclePaint.trim} strokeWidth="4" strokeLinecap="round" opacity=".8"/>}
@@ -221,7 +225,7 @@ export default function MobilityDrivingYard(props:Props){
        <rect x="-8" y="18" width="16" height="12" fill="#c19859"/>}
    </g>
   </svg>
-  <p className={styles.hint}>{derelictHaul?'Ravin des Anciens : conduis ton porteur personnel au deuxième point de repère, attache la carcasse complète de 150 kg à l’arrêt, franchis le troisième point et reviens au sas pour décharger et remiser. Le maître des Forges doit encore l’examiner et la réimmatriculer contre des Marques.':wreck?'Ravin des épaves : suis les deux premières balises, immobilise ta moto près du vieux blindage, récupère les 25 kg, passe la troisième balise puis ramène le chargement au sas à l’arrêt. Seul un trajet réussi crée un reçu, à reforger ensuite aux Forges.':delivery?'Prends les deux premières balises à l’ouest. Charge la caisse à l’arrêt au quai nord-ouest, valide la balise est puis décharge au sas. Remise la moto pour faire consigner la livraison.':dunes?'Sur les plaques dures, le Skimmer ralentit. Sur le sable, garde le cap malgré le vent. Charge à la deuxième balise, monte à la troisième, puis rapporte la caisse au sas.':convoy?'Charge le coffre de 75 kg à l’arrêt après la deuxième balise. Franchis la troisième, rapporte le coffre au sas puis remise le porteur.':'Passe les balises dans l’ordre. À la deuxième, freine et charge la caisse. Rapporte-la au sas, à l’arrêt.'} Les convois circulent sur leur voie logistique.</p>
+  <p className={styles.hint}>{coast?'Yautja Prime · Littoral des Strates : traverse les salines, immobilise ton skiff après la deuxième balise pour charger les relevés, passe le point nord puis reviens au relais côtier pour décharger et remiser. Ton engin conserve son usure et sa réserve.':derelictHaul?'Ravin des Anciens : conduis ton porteur personnel au deuxième point de repère, attache la carcasse complète de 150 kg à l’arrêt, franchis le troisième point et reviens au sas pour décharger et remiser. Le maître des Forges doit encore l’examiner et la réimmatriculer contre des Marques.':wreck?'Ravin des épaves : suis les deux premières balises, immobilise ta moto près du vieux blindage, récupère les 25 kg, passe la troisième balise puis ramène le chargement au sas à l’arrêt. Seul un trajet réussi crée un reçu, à reforger ensuite aux Forges.':delivery?'Prends les deux premières balises à l’ouest. Charge la caisse à l’arrêt au quai nord-ouest, valide la balise est puis décharge au sas. Remise la moto pour faire consigner la livraison.':dunes?'Sur les plaques dures, le Skimmer ralentit. Sur le sable, garde le cap malgré le vent. Charge à la deuxième balise, monte à la troisième, puis rapporte la caisse au sas.':convoy?'Charge le coffre de 75 kg à l’arrêt après la deuxième balise. Franchis la troisième, rapporte le coffre au sas puis remise le porteur.':'Passe les balises dans l’ordre. À la deuxième, freine et charge la caisse. Rapporte-la au sas, à l’arrêt.'} Les convois circulent sur leur voie logistique.</p>
   <div className={styles.actions}><button onClick={paused?resume:pause} disabled={props.suspended||controller.blocked}>{paused?'Reprendre la conduite':'Pause et enregistrer'}</button>
    <button onClick={()=>finish('return')} disabled={props.suspended||!parkedAtDepot(course)||controller.blocked}>Remiser au hangar</button>
    <button onClick={()=>{pause();setRecovery(true);}} disabled={props.suspended||controller.blocked}>Retour de sécurité</button>

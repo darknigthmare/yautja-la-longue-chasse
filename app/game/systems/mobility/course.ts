@@ -14,7 +14,7 @@ export const MOBILITY_YARD = {
   mud: { x: 630, y: 430, w: 100, h: 115 },
   cargo: { x: 820, y: 130, kg: 25 },
 } as const;
-export type MobilityRoute = 'forge-delivery' | 'dunes-crossing' | 'trophy-convoy' | 'wreck-recovery' | 'derelict-haul';
+export type MobilityRoute = 'forge-delivery' | 'dunes-crossing' | 'trophy-convoy' | 'wreck-recovery' | 'derelict-haul' | 'badlands-coast';
 
 export const FORGE_DELIVERY_YARD = {
   ...MOBILITY_YARD,
@@ -55,6 +55,20 @@ const TROPHY_CONVOY_YARD = {
   cargo: { x: 140, y: 140, kg: 75 },
 } as const;
 
+/** A driveable subtrail of the existing Glass Desert. The player's registered
+ * bike, fuel, collision damage and cargo all use the shared native simulation.
+ * These coordinates are authored gameplay, not a reconstruction of film scale.
+ */
+export const BADLANDS_COAST_YARD_V1 = {
+  ...MOBILITY_YARD,
+  name: 'Littoral des Strates · patrouille en skiff',
+  track: 'M140 490 H870 V125 H140 Z',
+  checkpoints: [{ x: 470, y: 490 }, { x: 870, y: 490 }, { x: 870, y: 125 }],
+  obstacles: [{ x: 330, y: 235, w: 325, h: 150 }, { x: 744, y: 228, w: 62, h: 120 }],
+  mud: { x: 275, y: 430, w: 425, h: 110 },
+  cargo: { x: 870, y: 490, kg: 25 },
+} as const;
+
 /** Full recovered chassis is 150 kg, requiring the personal Trophy Carrier
  * and its demonstrated cargo capacity. A hoverbike cannot carry the wreck.
  * This is a clan-owned original-game derelict, not a film hero's vehicle. */
@@ -74,6 +88,7 @@ const routes = {
   'trophy-convoy': TROPHY_CONVOY_YARD,
   'wreck-recovery': WRECK_RECOVERY_YARD_V22,
   'derelict-haul': DERELICT_HAUL_YARD_V23,
+  'badlands-coast': BADLANDS_COAST_YARD_V1,
 } as const;
 export const isMobilityRoute = (route: unknown): route is MobilityRoute =>
   typeof route==='string'&&Object.hasOwn(routes,route);

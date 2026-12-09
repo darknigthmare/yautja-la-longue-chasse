@@ -2,11 +2,13 @@ import assert from "node:assert/strict";
 import { fileURLToPath } from "node:url";
 import test from "node:test";
 import { build } from "esbuild";
+import { confirmedBadlandsEraFixtureV1 } from './helpers/badlands-era-fixture-v1.mjs';
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const bundle = await build({
   stdin: { contents: `
     export * from "./app/game/producedArsenal.ts";
+    export { createSpaceRoutesV159, SPACE_ROUTES_V159 } from "./app/game/systems/spaceRoutesV159.ts";
     export { PRODUCED_WEAPON_FAMILY_IDS, WEAPONS, GEAR } from "./app/game/data.ts";
     export { defaultSave, normalizeSave, normalizeHunterAppearanceV146, writeSaveWithStatus, loadSave } from "./app/game/save.ts";
   `, resolveDir: root, loader: "ts" },
@@ -88,6 +90,7 @@ test("LOT14 Bad Blood models preserve legacy defaults and both chosen identities
 test("every model selection survives the real campaign serializer and reload", () => {
   for (const entry of m.PRODUCED_ARSENAL) {
     let save = m.defaultSave("2026-12-04T10:00:00.000Z");
+    Object.assign(save, confirmedBadlandsEraFixtureV1(m, save.createdAt));
     save.inventory.unlockedWeaponIds = m.WEAPONS.map(weapon => weapon.id);
     save.inventory.unlockedGearIds = m.GEAR.map(gear => gear.id);
     const equipped = m.equipProducedArsenal(save, entry.id);

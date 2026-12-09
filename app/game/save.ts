@@ -1,4 +1,5 @@
 import { isPitCareerProgress } from "./systems/pitCampaignCareerSave";
+import { normalizeBadlandsNativeProgressV1 } from './systems/badlandsNativeProgressV1';
 import { normalizeYautjaEffectsPreferences } from "./biomaskStealthEffectsV267";
 import { isLastLooksLedger, lastLooksSuccessor } from "./systems/lastLooks";
 import { EQUIPPABLE_BIOMASK_EDITIONS } from "./biomaskEditions.ts";
@@ -163,6 +164,7 @@ import {
   type HunterLorePresetId,
 } from "./hunterLore";
 import { ENEMY_V7_DEFINITIONS } from "./enemyRosterV7";
+import { BADLANDS_FAUNA_V1 } from "./badlandsFaunaV1";
 import { normalizeHunterArmorPlateStyles } from "./hunterArmorAppearance";
 import { normalizeHunterExtrasV180 } from "./hunterCustomizationV180";
 import { normalizeAssembliesV188 } from "./hunterAssembliesV188";
@@ -355,6 +357,7 @@ const DISCOVERABLE_ENEMY_IDS = [
   ...new Set([
     ...ENEMY_V7_DEFINITIONS.map(({ id }) => id),
     ...ECOLOGY_V8_ENEMIES.map(({ id }) => id),
+    ...BADLANDS_FAUNA_V1.map(({ id }) => id),
   ]),
 ] as readonly string[];
 const DISCOVERABLE_ENEMY_ID_SET = new Set(DISCOVERABLE_ENEMY_IDS);
@@ -1580,6 +1583,7 @@ export function normalizeSave(value: unknown): SaveGame {
     ...(source.shipAppearance === undefined ? {} : { shipAppearance: normalizeShipAppearance(source.shipAppearance) }),
     ...(source.playerAnchorage === undefined ? {} : { playerAnchorage: normalizePlayerAnchorage(source.playerAnchorage) }),
     ...(normalizeWildsV229(source.homeworldWildsV229, validIsoDate(source.createdAt, fallback.createdAt)) ? { homeworldWildsV229: normalizeWildsV229(source.homeworldWildsV229, validIsoDate(source.createdAt, fallback.createdAt)) } : {}),
+    ...(normalizeBadlandsNativeProgressV1(source.badlandsNativeV1, validIsoDate(source.createdAt, fallback.createdAt)) ? { badlandsNativeV1: normalizeBadlandsNativeProgressV1(source.badlandsNativeV1, validIsoDate(source.createdAt, fallback.createdAt)) } : {}),
     ...(normalizeHuntsCampaignV242(source.homeworldHuntsV242, validIsoDate(source.createdAt, fallback.createdAt)) ? { homeworldHuntsV242: normalizeHuntsCampaignV242(source.homeworldHuntsV242, validIsoDate(source.createdAt, fallback.createdAt)) } : {}),
     ...(normalizeHuntContentCampaignV243(source.homeworldHuntContentV243, validIsoDate(source.createdAt, fallback.createdAt)) ? { homeworldHuntContentV243: normalizeHuntContentCampaignV243(source.homeworldHuntContentV243, validIsoDate(source.createdAt, fallback.createdAt)) } : {}),
     ...(normalizeQuestCampaignV244(source.homeworldQuestsV244, validIsoDate(source.createdAt, fallback.createdAt)) ? { homeworldQuestsV244: normalizeQuestCampaignV244(source.homeworldQuestsV244, validIsoDate(source.createdAt, fallback.createdAt)) } : {}),

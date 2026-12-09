@@ -941,6 +941,8 @@ export interface SaveGame {
   endgameV213?: import("./systems/endgameV213").EndgameV213;
   /** V229 : registre des terres sauvages du monde natal (honneur, matériaux, trophées, captures, lieux). */
   homeworldWildsV229?: import("./systems/homeworldWildsV229").HomeworldWildsV229;
+  /** Played Badlands coastal sorties; separate from historical campaign missions. */
+  badlandsNativeV1?: import("./systems/badlandsNativeProgressV1").BadlandsNativeProgressV1;
   homeworldHuntsV242?: import("./systems/homeworldHuntsV242").HuntsCampaignStateV242;
   homeworldHuntContentV243?: import("./systems/homeworldHuntDiscoveryV243").HuntContentCampaignV243;
   homeworldQuestsV244?: import("./systems/homeworldQuestsV244").RegionalQuestCampaignV244;

@@ -14,6 +14,7 @@ import { WRECK_SALVAGE_V22, inspectWreckSalvageV22,
 import { DERELICT_RECOVERY_V23, inspectDerelictRecoveryV23,
   type DerelictRecoveryV23 } from './derelictRecoveryV23';
 import { tribunalAccessV147 } from '../honorTribunalV147';
+import { BADLANDS_COASTAL_SKIFF_V1, badlandsCoastalSkiffRefusalV1 } from './badlandsCoastalSkiffV1';
 import { replayOpenTravelV227, traversalTransportResourcesV238, validTravelSegmentsV227, validTravelSetupV227, type OpenTravelSegmentV227, type OpenTravelSetupV227 } from '../homeworldOpenWorldV225';
 export interface OwnedMobility {
   id: string; acquiredBy: 'purchase'|'quest'; condition: number; energy: number; bond: number;
@@ -46,6 +47,8 @@ export const SERPENT_HUNT_BIKE_V1 = FORGE_DELIVERY_MODEL;
 export const SERPENT_HUNT_QUEST_V1 = 'LOYPLAY-SERPENT-VANGUARD-6';
 export interface MobilityReport { runId: number; modelId: string; result: 'passed'|'returned'|'recovered'; distance: number; impacts: number; ticks: number;
   chassisIdV21?:string;
+  /** Optional for compatibility with reports created before coastal patrols. */
+  route?:MobilityRoute;
 }
 /** An earned, owner-bound receipt. Never inferred from a legacy permit or report. */
 export interface MobilityTrainingReward {
@@ -249,6 +252,8 @@ export function inspectMobilityLedger(raw:unknown,owner:string): {status:'absent
     if(a.modelId===SAND_SKIMMER_MODEL&&route!=='dunes-crossing')return bad;
     if(route&&(!raw.circulationPermit||a.course.cargoDelivered&&a.course.checkpoint!==3))return bad;
     if(route==='forge-delivery'&&(a.loaned||a.modelId!==FORGE_DELIVERY_MODEL||!eligibleForgeBike||delivery!==undefined))return bad;
+    if(route===BADLANDS_COASTAL_SKIFF_V1.route&&
+       (a.loaned||a.modelId!==BADLANDS_COASTAL_SKIFF_V1.modelId))return bad;
     if(route===DERELICT_RECOVERY_V23.route&&(a.loaned||
        a.modelId!==DERELICT_RECOVERY_V23.carrierModelId||
        !record(raw.derelictV23)||!record(raw.trophyHallRefit)||
@@ -268,7 +273,10 @@ export function inspectMobilityLedger(raw:unknown,owner:string): {status:'absent
   if(raw.lastReport!==null){
     const r=raw.lastReport;
     if(!record(r)||!keys(r,['runId','modelId','result','distance','impacts','ticks',
-      ...(Object.hasOwn(r,'chassisIdV21')?['chassisIdV21']:[])])||
+      ...(Object.hasOwn(r,'chassisIdV21')?['chassisIdV21']:[]),
+      ...(Object.hasOwn(r,'route')?['route']:[])])||
+      (Object.hasOwn(r,'route')&&!isMobilityRoute(r.route))||
+      (r.route===BADLANDS_COASTAL_SKIFF_V1.route&&r.modelId!==BADLANDS_COASTAL_SKIFF_V1.modelId)||
       (Object.hasOwn(r,'chassisIdV21')&&(typeof r.chassisIdV21!=='string'||
          !ownedChassisV21(raw as unknown as MobilityLedger,r.modelId as string,r.chassisIdV21)))||
       !integer(r.runId,1)||r.runId>=raw.nextRunId||
@@ -369,7 +377,7 @@ export function mobilityTrophyConvoyAvailable(campaign:MobilityCampaignEvidence)
   return exhibitedTrophyId(campaign)!==null;
 }
 
-type MobilityCampaign = Pick<SaveGame,'createdAt'|'profile'|'prologue'|'mobilityV1'> & MobilityCampaignEvidence;
+type MobilityCampaign = Pick<SaveGame,'createdAt'|'profile'|'prologue'|'mobilityV1'> & MobilityCampaignEvidence & Partial<Pick<SaveGame,'spaceRoutesV159'>>;
 export function mobilityTrophyHallOffer(campaign:MobilityCampaign, state=campaign.mobilityV1, expectedId?:string):
   {trophyId:string; reason:null}|{trophyId:null; reason:string} {
   const denied=(reason:string)=>({trophyId:null,reason});
@@ -570,6 +578,12 @@ export function actMobility(campaign:MobilityCampaign, command:MobilityCommand, 
       !(owned?.acquiredBy==='purchase' || owned?.acquiredBy==='quest' &&
         state.serpentHuntRewardV1?.fulfillment==='granted-bike')||state.forgeDelivery))
       return refuse('Le contrat exige une moto de clan réellement acquise par achat ou récompense de Sevrak, et une livraison encore ouverte.');
+    if(route===BADLANDS_COASTAL_SKIFF_V1.route){
+      if(model.id!==BADLANDS_COASTAL_SKIFF_V1.modelId||command.loaned||!owned)
+        return refuse('La patrouille du littoral exige ta propre moto de clan et son permis.');
+      const refusal=badlandsCoastalSkiffRefusalV1(campaign);
+      if(refusal)return refuse(refusal);
+    }
     if((route==='dunes-crossing'||model.id===SAND_SKIMMER_MODEL)&&
       (model.id!==SAND_SKIMMER_MODEL||route!=='dunes-crossing'||!state.sandSkimmer))
       return refuse('Le Skimmer remis par le clan est requis sur la piste des dunes.');
@@ -584,6 +598,7 @@ export function actMobility(campaign:MobilityCampaign, command:MobilityCommand, 
       route===WRECK_SALVAGE_V22.route?'Piste du ravin ouverte. Trouve la pièce après les balises, attache la charge, reviens au sas et remise la moto.':
       route===DERELICT_RECOVERY_V23.route?'Le porteur suit la route des Anciens : charge les 150 kg, rapporte la carcasse complète et demande son inspection aux Forges.':
       route==='forge-delivery'?'Contrat ouvert. Rejoins le quai nord-ouest et rapporte la caisse au sas.':
+      route===BADLANDS_COASTAL_SKIFF_V1.route?'Skiff de clan engagé sur le Littoral des Strates. Passe les balises, charge les relevés de 25 kg, puis rapporte-les au relais côtier.':
       training?'Engin d’apprentissage confié, sans propriété ni récompense de rang.':'Engin sorti sur l’aire des convois.';
   }else if(command.type==='open-travel'){
     if(state.active)return refuse('Remise au hangar requise avant de partir en traversée.');
@@ -616,7 +631,8 @@ export function actMobility(campaign:MobilityCampaign, command:MobilityCommand, 
         state.trainingReward={version:1,runId:active.id,status:'available',course:structuredClone(active.course)};
     }
     state.lastReport={runId:active.id,modelId:active.modelId,result:command.type==='recover'?'recovered':passed?'passed':'returned',distance:active.course.distance,impacts:active.course.impacts,ticks:active.course.tick,
-      ...(active.chassisIdV21?{chassisIdV21:active.chassisIdV21}:{})};
+      ...(active.chassisIdV21?{chassisIdV21:active.chassisIdV21}:{}),
+      ...(active.route?{route:active.route}:{})};
     if(command.type==='recover'&&!active.loaned){
       const fee=Math.min(120,20+Math.ceil(active.course.distance/50)+2*active.course.impacts);
       if(state.recoveryDebt+fee>1e9||state.recoveryCount>=1e9)return refuse('Limite du registre de récupération atteinte.');

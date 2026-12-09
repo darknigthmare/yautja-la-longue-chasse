@@ -8237,7 +8237,11 @@ function renderGame(
       drawAdultHydra(context, assets.adultHydra, state.boss, state.elapsed,
         adultHydraCue(state.boss, state.elapsed, 0, state.bossDefeatedAt), corpseAlpha, reducedMotion);
     } else if (corpseImage) {
-      if (ecologyV8EnemyForId(state.boss.archetype)) {
+      if (ecologyV8EnemyForId(state.boss.archetype)?.singleSpriteV1) {
+        const facing = ecologyV8EnemyForId(state.boss.archetype)!.singleSpriteV1!.facing;
+        drawSprite(context, corpseImage, state.boss.x, state.boss.y + state.boss.height * .45,
+          state.boss.width, state.boss.height * .55, (state.boss.facing * facing) as -1 | 1, corpseAlpha);
+      } else if (ecologyV8EnemyForId(state.boss.archetype)) {
         drawEnemySheetFrame(
           context,
           corpseImage,
@@ -8449,6 +8453,11 @@ function renderGame(
       const cue = adultHydraCue(enemy, state.elapsed, windup / 1000, state.bossDefeatedAt);
       drawAdultHydra(context, assets.adultHydra, enemy, state.elapsed, cue,
         Math.max(0.18, state.bossThermalVisibility), reducedMotion);
+    } else if (image && v8Enemy?.singleSpriteV1) {
+      const aliveAlpha = alpha * (enemy.alive ? 1 : clamp(enemy.deathAnimation / .85, 0, 1));
+      const breath = reducedMotion || !enemy.alive ? 0 : Math.sin(state.elapsed * (enemy.telegraph > 0 ? 14 : 5)) * 1.5;
+      drawSprite(context, image, enemy.x, enemy.y - breath, enemy.width, enemy.height + breath,
+        (enemy.facing * v8Enemy.singleSpriteV1.facing) as -1 | 1, aliveAlpha);
     } else if (image && sheetImage) {
       drawEnemySheetFrame(
         context,

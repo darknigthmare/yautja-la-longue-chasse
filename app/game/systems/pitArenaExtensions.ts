@@ -42,7 +42,7 @@ export interface PitExtensionArenaDefinition extends Omit<PitFirstEditionArenaDe
   readonly catalogueNumber: number;
   readonly gameplayProfile: "neutral-duel-v1";
   readonly implementedSectors: 1;
-  readonly interactivePropsImplemented: false;
+  readonly interactivePropsImplemented: boolean;
   readonly transitionsImplemented: false;
   readonly sourceInterpretation: "original-project-proposal" | "screen-reference-2d-adaptation";
 }
