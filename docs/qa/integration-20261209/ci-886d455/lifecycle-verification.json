@@ -1,0 +1,217 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "886d455016dc14517590e6bd6018c2a8325c5ef6",
+  "workflowRunId": 48301230668,
+  "jobId": 148293752763,
+  "artifactId": 16284146654,
+  "jobConclusion": "success",
+  "zip": {
+    "path": "/tmp/hunt-lifecycle-886d455.zip",
+    "bytes": 3310573,
+    "sha256": "d12138515a83cd41d32d25a182fd67a6366a590fc40f83666a9285c8ab6571a6"
+  },
+  "metadata": {
+    "path": "/tmp/hunt-lifecycle-886d455-api.json",
+    "bytes": 5752,
+    "sha256": "d8574f6c906a1252cd467d42f68f5d0de1d00745864bf6c39cb96931e0ea87e5"
+  },
+  "exactJobLog": {
+    "path": "/tmp/hunt-lifecycle-48301230668-job148293752763.log",
+    "bytes": 1389743,
+    "sha256": "89d0aea6cb421346fcec1fd802683c51a7de7d91bc4faab106d0a6069482b902"
+  },
+  "rawReport": {
+    "path": "/tmp/hunt-lifecycle-886d455/qa-hunt-lifecycle-v112/report.json",
+    "bytes": 182451,
+    "sha256": "bc42cc91b6c2d5e31ed9fec0137641fc0da19a24620f9e0e83333e06a7cf6739"
+  },
+  "logReportMatchesArtifactReport": true,
+  "nativeSourcesVerified": [
+    {
+      "path": "app/game/HuntCanvas.tsx",
+      "bytes": 897717,
+      "sha256": "1fbffb2b5123b6b1ee352d34deec7782bdede2008787190df32727c7a6111e1d",
+      "verifiedAgainstGitCommit": "886d455016dc14517590e6bd6018c2a8325c5ef6"
+    },
+    {
+      "path": "app/game/GameClient.tsx",
+      "bytes": 666448,
+      "sha256": "ed631864dc407b1e7e57d07ff5cca7f24c710ddc1fc3b054a9000f6ff3ca48d8",
+      "verifiedAgainstGitCommit": "886d455016dc14517590e6bd6018c2a8325c5ef6"
+    },
+    {
+      "path": "scripts/qa-hunt-lifecycle-browser-v112.mjs",
+      "bytes": 39972,
+      "sha256": "818cb4525de050f665d19c3f477ab8d12ad6e4a5535aafaba9958050fd1ed1fb",
+      "verifiedAgainstGitCommit": "886d455016dc14517590e6bd6018c2a8325c5ef6"
+    },
+    {
+      "path": "tests/hunt-lifecycle-rite-wait-v112.test.mjs",
+      "bytes": 12969,
+      "sha256": "8ee764311a2e88729c579badb114e9a86a2e16181a0c307b4a28acdb2dfc3351",
+      "verifiedAgainstGitCommit": "886d455016dc14517590e6bd6018c2a8325c5ef6"
+    }
+  ],
+  "results": [
+    {
+      "name": "mounted briefing owns input and freezes the native simulation until consent",
+      "status": "PASS"
+    },
+    {
+      "name": "actual window keyboard handlers and rAF move, then release the hunter",
+      "status": "PASS"
+    },
+    {
+      "name": "actual pointer capture controls, release and pointer cancellation clear held touch",
+      "status": "PASS"
+    },
+    {
+      "name": "mounted polling handles an emulated controller and native disconnection without stale held input",
+      "status": "PASS"
+    },
+    {
+      "name": "injected blur event reaches the actual listener, pauses, emits its checkpoint callback and clears keyboard state until explicit resume",
+      "status": "PASS"
+    },
+    {
+      "name": "actual unmount cancels the frame and removes old native listeners",
+      "status": "PASS"
+    },
+    {
+      "name": "mounted native menu analyzes, flays and harvests one finite physical source during rAF simulation",
+      "status": "PASS"
+    },
+    {
+      "name": "native extraction segment boards through actual input and settles the harvested identity through the unmodified GameClient callback",
+      "status": "PASS"
+    },
+    {
+      "name": "real storage refusal and readback recovery drive the actual station callbacks without double debit",
+      "status": "PASS"
+    },
+    {
+      "name": "native station completes remaining manual phases and survives a fresh document load from production save bytes",
+      "status": "PASS"
+    },
+    {
+      "name": "native workshop remains usable at 390 px and its exit button supports Tab and Enter",
+      "status": "PASS"
+    },
+    {
+      "name": "actual menu hook navigates and confirms with standard bindings, then uses saved workshop remaps",
+      "status": "PASS"
+    }
+  ],
+  "browserErrors": [],
+  "fallbackRequests": 0,
+  "riteObservations": [
+    {
+      "action": "analyze",
+      "status": "PASS",
+      "wallMilliseconds": 7569.661861999994,
+      "sampleCount": 15,
+      "trimmedSamples": 0,
+      "completionTiming": {
+        "simulationSeconds": 1.4,
+        "remainingSimulationSeconds": 0.04999999999999982,
+        "elapsedSinceInitial": 1.8999999999999946,
+        "ritesSinceInitial": 1.8999999999999946,
+        "elapsedSincePrevious": 0.09999999999999964,
+        "ritesSincePrevious": 0.09999999999999964
+      },
+      "receipt": "analyze:lifecycle-real-prey",
+      "operationObserved": true,
+      "finalEvents": [
+        "analyze:lifecycle-real-prey"
+      ],
+      "finalHarvested": []
+    },
+    {
+      "action": "flay",
+      "status": "PASS",
+      "wallMilliseconds": 14858.910325000004,
+      "sampleCount": 33,
+      "trimmedSamples": 0,
+      "completionTiming": {
+        "simulationSeconds": 3.2,
+        "remainingSimulationSeconds": 0.050000000000006484,
+        "elapsedSinceInitial": 3.6999999999999873,
+        "ritesSinceInitial": 3.6999999999999873,
+        "elapsedSincePrevious": 0.09999999999999964,
+        "ritesSincePrevious": 0.09999999999999964
+      },
+      "receipt": "flay:lifecycle-real-prey",
+      "operationObserved": true,
+      "finalEvents": [
+        "analyze:lifecycle-real-prey",
+        "flay:lifecycle-real-prey"
+      ],
+      "finalHarvested": []
+    },
+    {
+      "action": "harvest-hide",
+      "status": "PASS",
+      "wallMilliseconds": 17667.967279000004,
+      "sampleCount": 40,
+      "trimmedSamples": 0,
+      "completionTiming": {
+        "simulationSeconds": 3.9234999999999998,
+        "remainingSimulationSeconds": 0.07349999999998623,
+        "elapsedSinceInitial": 4.400000000000147,
+        "ritesSinceInitial": 4.400000000000147,
+        "elapsedSincePrevious": 0.10000000000000497,
+        "ritesSincePrevious": 0.10000000000000497
+      },
+      "receipt": "harvest-hide:lifecycle-real-prey",
+      "operationObserved": true,
+      "finalEvents": [
+        "analyze:lifecycle-real-prey",
+        "flay:lifecycle-real-prey",
+        "harvest-hide:lifecycle-real-prey"
+      ],
+      "finalHarvested": [
+        {
+          "id": "jungle-vey:0:lifecycle-real-prey:hide",
+          "sourceId": "jungle-vey:0:lifecycle-real-prey",
+          "speciesId": "hell-hound-stalker",
+          "partId": "hide",
+          "label": "Cuir de chien de chasse",
+          "quality": 91,
+          "massKg": 2.4,
+          "volumeUnits": 3,
+          "stage": "raw"
+        }
+      ]
+    }
+  ],
+  "nativeCaptureBytesVerified": [
+    {
+      "file": "mounted-harvest-native.png",
+      "width": 1120,
+      "height": 900,
+      "bytes": 710437,
+      "sha256": "18f53262c5668751a05492ac9cbbc599c1f8d9b9b1dc9fe409c492c40676f98b"
+    },
+    {
+      "file": "mounted-conservation-native.png",
+      "width": 1120,
+      "height": 900,
+      "bytes": 260244,
+      "sha256": "20fb6319c041d17668a0e1b0d29a0b6d5013096ef5d1e6a14fa607d335880565"
+    },
+    {
+      "file": "mapped-workshop-phone-native.png",
+      "width": 390,
+      "height": 2462,
+      "bytes": 446522,
+      "sha256": "0e5fe69213854dbc8e38b763fbaa56bf21116b22936270497b0de7bfae182adf"
+    }
+  ],
+  "scope": "Mounted HuntCanvas and native rAF/window/pointer/pad lifecycle, injected blur to its real listener, active pointer cancellation and held-confirm reconnect protection; real death, analysis, flay and anatomy observed with bounded wall/game clocks and exact completion receipts; Apex/mission prerequisites seeded solely before actual shuttle segment; exact GameClient callbacks AST-extracted with fixture session admission, real browser save writer/load/reconciliation and mounted conservation panel with actual useMenuGamepad navigation with default and persisted workshop confirm/back remapping; 390 px native panel and keyboard exit. Hunt checkpoint payloads are captured in memory; campaign persistence uses actual browser storage. Entire GameClient, complete campaign, real controller/phone and art remain unqualified.",
+  "limits": [
+    "Browser fixture admits one hunt; this is not a played complete campaign.",
+    "Source callbacks are AST-extracted from GameClient for the lifecycle bridge; separate native GameClient job also passed but is not part of this artifact review.",
+    "Exact capture bytes and dimensions are verified; no full 1:1 artistic qualification claimed.",
+    "The same HuntCanvas source hash appears in the prior 290284a run; the current GameClient and recipe source hashes are verified against 886d455. The timed operation waiter observes actual rAF and does not inject ticks."
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "version": "4.2.1",
+  "root": "none",
+  "sources": [
+    {
+      "base": "/workspace/scratch/54049391b320/yautja/app",
+      "pattern": "./",
+      "negated": false
+    },
+    {
+      "base": "/workspace/scratch/54049391b320/yautja/app",
+      "pattern": "../desktop",
+      "negated": false
+    },
+    {
+      "base": "/workspace/scratch/54049391b320/yautja/app",
+      "pattern": "../content",
+      "negated": false
+    },
+    {
+      "base": "/workspace/scratch/54049391b320/yautja/app",
+      "pattern": "../public/game/assets/v14/hunter-kit/manifest.json",
+      "negated": false
+    },
+    {
+      "base": "/workspace/scratch/54049391b320/yautja/app",
+      "pattern": "../public/game/assets/v15/trophies/manifest.json",
+      "negated": false
+    },
+    {
+      "base": "/workspace/scratch/54049391b320/yautja/app",
+      "pattern": "../public/game/assets/v16/franchise-trophies/manifest.json",
+      "negated": false
+    },
+    {
+      "base": "/workspace/scratch/54049391b320/yautja/app",
+      "pattern": "../public/game/assets/v17/enemy-trophies/manifest.json",
+      "negated": false
+    },
+    {
+      "base": "/workspace/scratch/54049391b320/yautja/app",
+      "pattern": "../public/game/assets/v18/enemy-trophy-gameplay/manifest.json",
+      "negated": false
+    },
+    {
+      "base": "/workspace/scratch/54049391b320/yautja/app",
+      "pattern": "../public/game/assets/v28/sprite-review/manifest.json",
+      "negated": false
+    },
+    {
+      "base": "/workspace/scratch/54049391b320/yautja/app",
+      "pattern": "../public/game/clan-ship/props/manifest.json",
+      "negated": false
+    },
+    {
+      "base": "/workspace/scratch/54049391b320/yautja/app",
+      "pattern": "../public/game/companions/actors-v1/manifest.json",
+      "negated": false
+    },
+    {
+      "base": "/workspace/scratch/54049391b320/yautja/app",
+      "pattern": "../scripts/game-build-identity.ts",
+      "negated": false
+    }
+  ],
+  "proposedHeader": "@import \"tailwindcss\" source(none);\n@source \"./\";\n@source \"../desktop\";\n@source \"../content\";\n@source \"../public/game/assets/v14/hunter-kit/manifest.json\";\n@source \"../public/game/assets/v15/trophies/manifest.json\";\n@source \"../public/game/assets/v16/franchise-trophies/manifest.json\";\n@source \"../public/game/assets/v17/enemy-trophies/manifest.json\";\n@source \"../public/game/assets/v18/enemy-trophy-gameplay/manifest.json\";\n@source \"../public/game/assets/v28/sprite-review/manifest.json\";\n@source \"../public/game/clan-ship/props/manifest.json\";\n@source \"../public/game/companions/actors-v1/manifest.json\";\n@source \"../scripts/game-build-identity.ts\";",
+  "identicalCssForRepresentativeCandidates": true,
+  "candidates": [
+    "flex",
+    "hidden",
+    "absolute",
+    "relative",
+    "items-center",
+    "text-center",
+    "p-4",
+    "hover:bg-amber-500"
+  ],
+  "compiledCssBytes": 149211,
+  "compiledCssSha256": "41a604b557e6e7517a5d9ae1b5e81cead6609504464fc18c1d975a0eecea3777",
+  "maxRssKiB": 103212,
+  "scope": "Exact installed compiler parsing and same-input CSS comparison; no source-content scanner invoked"
+}

@@ -1,0 +1,143 @@
+{
+  "sourceCommit": "290284a2580baf1058cb027208977b5da9cd9639",
+  "workflowRunId": 48295187422,
+  "jobId": 148272611856,
+  "artifact": {
+    "id": 16279834821,
+    "zip": "/tmp/hunt-lifecycle-290284a.zip",
+    "bytes": 1706802,
+    "sha256": "1b510e435df2b611d6614f11c7c167182ff572de94164fb23a293446e4137bf0"
+  },
+  "exactLog": {
+    "path": "/tmp/hunt-lifecycle-48295187422-job148272611856.log",
+    "bytes": 757630,
+    "sha256": "8a4794010dfe4c3b4233789a453121d5591a5655c7b95aafabb820effcfef724"
+  },
+  "rawReport": "/tmp/hunt-lifecycle-290284a/qa-hunt-lifecycle-v112/report.json",
+  "firstFailure": {
+    "name": "mounted native menu analyzes, flays and harvests one finite physical source during rAF simulation",
+    "error": "page.waitForFunction: Timeout 12000ms exceeded.\n    at /home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/scripts/qa-hunt-lifecycle-browser-v112.mjs:225:14\n    at async scenario (/home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/scripts/qa-hunt-lifecycle-browser-v112.mjs:94:37)\n    at async file:///home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/scripts/qa-hunt-lifecycle-browser-v112.mjs:218:2",
+    "operation": {
+      "corpseId": "lifecycle-real-prey",
+      "action": "harvest-hide",
+      "elapsed": 3.34140435835352,
+      "startHealth": 160,
+      "supportId": null,
+      "confirmedDishonor": false
+    },
+    "simulationElapsed": 10.000000000000076,
+    "alive": true,
+    "phase": "tracking",
+    "paused": false,
+    "inputs": {
+      "keyboard": [],
+      "touch": [],
+      "gamepad": []
+    },
+    "events": [
+      "analyze:lifecycle-real-prey",
+      "flay:lifecycle-real-prey"
+    ],
+    "corpse": {
+      "id": "lifecycle-real-prey",
+      "sourceEnemyId": "hell-hound-stalker",
+      "label": "Traqueur Hell-Hound",
+      "kind": "beast",
+      "x": 1140,
+      "y": 624,
+      "worthy": true,
+      "protectedPrey": false,
+      "defeatedAt": 0,
+      "analyzed": true,
+      "marked": false,
+      "flayed": true,
+      "erased": false,
+      "supportId": null,
+      "hangingAt": null,
+      "witnesses": [],
+      "witnessFear": [],
+      "integrity": 91,
+      "massKg": 40,
+      "hung": false
+    },
+    "harvestedCount": 0,
+    "player": {
+      "x": 1100,
+      "y": 508,
+      "width": 72,
+      "height": 116,
+      "health": 160,
+      "grounded": true,
+      "climbing": false,
+      "velocityX": 0,
+      "velocityY": 0
+    }
+  },
+  "durationFromProductionRules": {
+    "sourceEnemyId": "hell-hound-stalker",
+    "baseSeconds": 3.8,
+    "conditionAfterFlay": 95,
+    "toolMultiplier": 1.0325,
+    "simulationSeconds": 3.9235,
+    "observedNormalizedSeconds": 3.34140435835352,
+    "observedSimulationWorkSeconds": 3.4500000000000095,
+    "remainingSimulationSeconds": 0.4734999999999904
+  },
+  "conclusion": "Analysis and flay completed. Harvest started and progressed to 87.93 percent, with no observed pause, cancellation, retained input or JS error. A single terminal observation does not exclude a late stall. The 12-second wall timeout precedes the 3.9235 simulation-second completion threshold; bounded temporal diagnostics are required to establish steady slow progress. Later workshop failures cascade from the absent specimen.",
+  "runtimeSourceSha256": {
+    "app/game/HuntCanvas.tsx": "1fbffb2b5123b6b1ee352d34deec7782bdede2008787190df32727c7a6111e1d",
+    "app/game/GameClient.tsx": "a899903f2010cb2b0156e241069399e36c39322e142f4fda07ca73442723ee12"
+  },
+  "browserErrors": [],
+  "fallbackRequests": 0,
+  "results": [
+    {
+      "name": "mounted briefing owns input and freezes the native simulation until consent",
+      "status": "PASS"
+    },
+    {
+      "name": "actual window keyboard handlers and rAF move, then release the hunter",
+      "status": "PASS"
+    },
+    {
+      "name": "actual pointer capture controls, release and pointer cancellation clear held touch",
+      "status": "PASS"
+    },
+    {
+      "name": "mounted polling handles an emulated controller and native disconnection without stale held input",
+      "status": "PASS"
+    },
+    {
+      "name": "injected blur event reaches the actual listener, pauses, emits its checkpoint callback and clears keyboard state until explicit resume",
+      "status": "PASS"
+    },
+    {
+      "name": "actual unmount cancels the frame and removes old native listeners",
+      "status": "PASS"
+    },
+    {
+      "name": "mounted native menu analyzes, flays and harvests one finite physical source during rAF simulation",
+      "status": "FAIL"
+    },
+    {
+      "name": "native extraction segment boards through actual input and settles the harvested identity through the unmodified GameClient callback",
+      "status": "FAIL"
+    },
+    {
+      "name": "real storage refusal and readback recovery drive the actual station callbacks without double debit",
+      "status": "FAIL"
+    },
+    {
+      "name": "native station completes remaining manual phases and survives a fresh document load from production save bytes",
+      "status": "FAIL"
+    },
+    {
+      "name": "native workshop remains usable at 390 px and its exit button supports Tab and Enter",
+      "status": "FAIL"
+    },
+    {
+      "name": "actual menu hook navigates and confirms with standard bindings, then uses saved workshop remaps",
+      "status": "FAIL"
+    }
+  ]
+}

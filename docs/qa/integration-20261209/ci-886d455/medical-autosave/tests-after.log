@@ -1,0 +1,18 @@
+✔ a pending background checkpoint preserves the real physical navigation admission while owning the write lock (109.296264ms)
+✔ a pending manual checkpoint still suspends physical navigation (24.389788ms)
+✔ background persistence never overrides an overlay, archive transaction, recovery or lost focus (64.021154ms)
+✔ auto: both medical UI and actual clinical callback refuse a pending checkpoint without a write (70.191809ms)
+✔ auto: refused checkpoint releases busy and ownership in finally (24.904721ms)
+✔ auto: rejected checkpoint releases busy and ownership in finally (23.687918ms)
+✔ manual: both medical UI and actual clinical callback refuse a pending checkpoint without a write (43.735452ms)
+✔ manual: refused checkpoint releases busy and ownership in finally (24.192373ms)
+✔ manual: rejected checkpoint releases busy and ownership in finally (23.96509ms)
+✔ a checkpoint with a changed campaign owner cannot enter the busy state or write (19.465712ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1755.512013

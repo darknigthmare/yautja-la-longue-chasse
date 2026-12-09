@@ -1,0 +1,532 @@
+{
+  "head": "290284a2580baf1058cb027208977b5da9cd9639",
+  "observedAt": "2026-12-09T12:39:36.409Z",
+  "counts": {
+    "success": 56,
+    "failure": 17
+  },
+  "runs": [
+    {
+      "id": 48295189587,
+      "name": "Predator 1987 film continuation",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 48295189693,
+      "name": "V129 24 W3 RTS source objective contracts",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 48295190215,
+      "name": "V94 ship training persistence",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 48295189810,
+      "name": "Produced arsenal asset coverage",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 48295189637,
+      "name": "Yautja Historical Companions V13 QA",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 48295189759,
+      "name": "V181 PHG Berserker draft archive integrity",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 48295189677,
+      "name": "Current asset raccords - equipment and physical supports",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "id": 48295189758,
+      "name": "V114 Yautja PHG material integrity and channel contract",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "id": 48295189567,
+      "name": "Planet V114 focused regressions",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 48295186834,
+      "name": "V94 campaign routes and bounded cloud transport",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "id": 48295186532,
+      "name": "SPACE-14 Galactic Operations & Fleet Interception QA",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 48295186502,
+      "name": "Named biomask candidate integrity",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 48295187376,
+      "name": "Homeworld V245 — action stories, dialogue and native quarry",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 48295186273,
+      "name": "Yautja universal pigments and native rendering",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 48295186574,
+      "name": "Wolf castle and planetary arrival",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "id": 48295187721,
+      "name": "P0 static sprite candidate integrity",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 48295186341,
+      "name": "Yautja V27–V29 — Companion Combat and Departure",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "id": 48295187038,
+      "name": "V180-V186 Yautja official parts, anatomy and build preview",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 48295186762,
+      "name": "Yautja Canonical Heroes and Heirs V20 QA",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 48295186203,
+      "name": "PIT riposte, precision and the Masques Brisés prologue",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 48295186310,
+      "name": "Primary-source biomask candidate integrity",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 48295186981,
+      "name": "Clan war — physical RTS and lateral contracts",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 48295187361,
+      "name": "P0 P1 current gameplay coherence",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "id": 48295187375,
+      "name": "Source-qualified mask batches and exact neutral pixels",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 48295187182,
+      "name": "Homeworld V243 — fieldwork, combat and saved returns",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 48295187320,
+      "name": "Yautja Biomask Source + File Audit V24",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 48295186996,
+      "name": "Modular weapons gameplay and persistence",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 48295187315,
+      "name": "V115 four-mode clan war targeted QA",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 48295186373,
+      "name": "Ship boarding V2 - escape and return",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "id": 48295186897,
+      "name": "Yautja V20–V24 Mobility, Salvage & Clan Honor QA",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 48295186194,
+      "name": "Homeworld V244 — regional stories and saved choices",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 48295187328,
+      "name": "Alien Base bestiary archive contract",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 48295187061,
+      "name": "Yautja V23–V25 Cadet Training — station, mentors and movement QA",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 48295186366,
+      "name": "Yautja V15 Owned Hull Paint QA",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 48295187084,
+      "name": "Yautja V26 — Verified Companion Loyalty + Field Mastery",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "id": 48295186408,
+      "name": "Clan Ship campaign, interior, crew and tactical operations",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "id": 48295187396,
+      "name": "SPACE-11 Boarding & Extraction QA",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 48295187126,
+      "name": "V182 PHG Jotun Shock Gauntlet draft integrity",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 48295187082,
+      "name": "Neutral biomask pixel and source integrity",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 48295186388,
+      "name": "Consolidated Homeworld saves and planetary layouts",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 48295187362,
+      "name": "Dual-version biomask candidate integrity",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 48295187359,
+      "name": "Source-qualified biomask expansion integrity",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 48295186306,
+      "name": "The Predator 2018 candidate sprite integrity",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 48295187137,
+      "name": "Yautja V22 Companion Mastery — real campaign QA",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 48295187377,
+      "name": "V94 transactional exercises and trophy confirmation",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "id": 48295186251,
+      "name": "Ship motion sprite rendering",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 48295187503,
+      "name": "V128 W3 source maps exact grid and interactive practice",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 48295187468,
+      "name": "Yautja Forge Materials & Crafting QA",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 48295187570,
+      "name": "Yautja V25 — Physical Triad Tactical Orders",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 48295187559,
+      "name": "Player prosthetics V1 — native medical journey",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "id": 48295186290,
+      "name": "Mobility gameplay and workbook verification",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 48295187380,
+      "name": "Film DLC codex source access",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 48295186223,
+      "name": "V179 PHG detailed sprite prompt fidelity contract",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 48295186385,
+      "name": "Clan-war V114 mission modes (targeted tests)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 48295186277,
+      "name": "V113 native PHG-inspired materials and renderer wiring",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 48295187600,
+      "name": "Yautja face, biomask and stealth V267",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 48295186460,
+      "name": "Clan quest dialogue native regressions",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 48295187422,
+      "name": "V112 hunt closure qualifications",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "id": 48295187496,
+      "name": "Hidden developer travel and isolated sessions",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 48295187537,
+      "name": "V131 Gauntlet hologram dual-view checks",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "id": 48295186660,
+      "name": "SYS-02 space-route return and continuity",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "id": 48295187341,
+      "name": "Clan field props — individual sprites and controls",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 48295187394,
+      "name": "Yautja Customization Art Readiness V22",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "id": 48295186197,
+      "name": "Yautja Companion Cooperation Combat V23",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "id": 48295187658,
+      "name": "Physical ship interior 2.5D",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 48295187289,
+      "name": "V120 clan war 1200-variant atlas quality gate",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 48295187353,
+      "name": "V152 and main planet integration",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 48295187576,
+      "name": "Badlands Prime — native assets, expedition and save continuity",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 48295187214,
+      "name": "V136 Full Gauntlet Campaign and Build Integration",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 48295186433,
+      "name": "Reserve hunts — tactics, persistence and browser recipe",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 48295187068,
+      "name": "Pod atmosphere and remote recovery",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 48295186227,
+      "name": "Planetary arrival spatial audit",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 48295187564,
+      "name": "V94 regression tests",
+      "status": "completed",
+      "conclusion": "failure"
+    }
+  ],
+  "auditJobs": [
+    {
+      "id": 148272611926,
+      "name": "Targeted V94 regressions (not full game QA)",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-09T11:52:16Z",
+      "completed_at": "2026-12-09T11:52:38Z",
+      "failedSteps": []
+    },
+    {
+      "id": 148272612311,
+      "name": "Application audit (history)",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-09T11:59:59Z",
+      "completed_at": "2026-12-09T12:34:19Z",
+      "failedSteps": []
+    },
+    {
+      "id": 148272612320,
+      "name": "Application audit (application)",
+      "status": "completed",
+      "conclusion": "failure",
+      "started_at": "2026-12-09T11:59:10Z",
+      "completed_at": "2026-12-09T12:20:02Z",
+      "failedSteps": [
+        {
+          "name": "Lint changed game runtime",
+          "status": "completed",
+          "conclusion": "failure",
+          "number": 19,
+          "started_at": "2026-12-09T12:05:45Z",
+          "completed_at": "2026-12-09T12:07:28Z"
+        }
+      ]
+    },
+    {
+      "id": 148272612417,
+      "name": "Application audit (models)",
+      "status": "completed",
+      "conclusion": "failure",
+      "started_at": "2026-12-09T12:00:26Z",
+      "completed_at": "2026-12-09T12:37:02Z",
+      "failedSteps": [
+        {
+          "name": "Exercise every current V112 model except its separately preserved historical publication",
+          "status": "completed",
+          "conclusion": "failure",
+          "number": 10,
+          "started_at": "2026-12-09T12:03:57Z",
+          "completed_at": "2026-12-09T12:11:04Z"
+        },
+        {
+          "name": "Exercise historical persistence regressions (not the entire test suite)",
+          "status": "completed",
+          "conclusion": "failure",
+          "number": 33,
+          "started_at": "2026-12-09T12:12:47Z",
+          "completed_at": "2026-12-09T12:16:33Z"
+        }
+      ]
+    },
+    {
+      "id": 148301476987,
+      "name": "Application compile, types, runtime lint and browser integration",
+      "status": "completed",
+      "conclusion": "failure",
+      "started_at": "2026-12-09T12:37:05Z",
+      "completed_at": "2026-12-09T12:37:09Z",
+      "failedSteps": [
+        {
+          "name": "Require every independent application audit group",
+          "status": "completed",
+          "conclusion": "failure",
+          "number": 2,
+          "started_at": "2026-12-09T12:37:07Z",
+          "completed_at": "2026-12-09T12:37:08Z"
+        }
+      ]
+    }
+  ],
+  "unclassifiedFailures": [],
+  "finalAuditDiagnosis": "Model failures classified from the completed exact-source log: conservation harness 1, carried-corpse fixture 8, campaign-menu context 1. See models-290284a-followup.json for correction/validation scope."
+}

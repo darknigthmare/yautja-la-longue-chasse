@@ -1,0 +1,28 @@
+✔ analyze follows real clocks beyond the old 12-second wall budget and requires its exact receipt (21.366521ms)
+✔ flay follows real clocks beyond the old 12-second wall budget and requires its exact receipt (6.165235ms)
+✔ harvest-hide follows real clocks beyond the old 12-second wall budget and requires its exact receipt (5.207141ms)
+✔ a short asynchronous start is observed once and never retried (4.240172ms)
+✔ an operation disappearing after it was seen is cancellation, without startup grace or a second click (2.687978ms)
+✔ an unobserved start is bounded and explicitly remains refusal or possible cancellation, never success (1.991709ms)
+✔ each simulation, rites and operation clock independently has a five-second stagnation guard (11.659239ms)
+✔ continuous progress cannot exceed the 45-second wall budget and diagnostics stay bounded (29.30741ms)
+✔ pause, death, phase loss, lost support and held inputs fail on observation (2.48184ms)
+✔ operation, corpse and encounter identities cannot change during the gesture (1.757298ms)
+✔ regressing clocks or restarting the same action cannot reset the progress guard (1.332357ms)
+✔ completed state and exact receipt must appear together and clear the operation (1.146641ms)
+✔ harvest verifies the physical source, part, raw stage and single added specimen (1.006136ms)
+✔ a wrong or premature reward cannot substitute for the target receipt (0.524048ms)
+✔ pre-existing completion is rejected before any click (0.313616ms)
+✔ exact completion between reads requires a real native-duration jump without inventing an operation observation (4.158311ms)
+✔ unchanged or insufficient native clocks cannot certify a receipt and result (0.875098ms)
+✔ completion must cover the tool-adjusted native duration rather than its shorter base duration (0.387971ms)
+✔ idle time cannot pay for the remaining work after an operation was observed (0.617512ms)
+✔ the completion tolerance only absorbs sub-microsecond floating-point differences (0.326306ms)
+ℹ tests 20
+ℹ suites 0
+ℹ pass 20
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 948.750405

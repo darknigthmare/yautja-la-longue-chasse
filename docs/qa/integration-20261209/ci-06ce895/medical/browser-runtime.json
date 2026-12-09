@@ -1,0 +1,6 @@
+{
+  "node": "v24.22.3",
+  "playwright": "1.63.0",
+  "executablePath": "/home/runner/.cache/ms-playwright/chromium-1243/chrome-linux64/chrome",
+  "headless": true
+}

@@ -1,0 +1,19 @@
+✔ a quota refusal retains the same report; retry writes once with its original timestamp then closes (128.401188ms)
+✔ an uncertain writeThenThrow is recovered without another write, timestamp or attempt (35.476089ms)
+✔ an uncertain loseReadback is recovered without another write, timestamp or attempt (28.519361ms)
+✔ a retry cannot substitute a different result for the frozen report (28.681018ms)
+✔ dead sessions, foreign owners, wrong regions and stale same-region callbacks cannot write or close (128.31808ms)
+✔ recovery of an unrelated social write refreshes the report before retry, preserving that progress (27.658301ms)
+✔ the regional entry and eligible campaign step share one atomic write and one recovery (27.612857ms)
+✔ another confirmed social action between retries is retained when the pending report is finally saved (26.859247ms)
+✔ another social callback may confirm this report, but the eventual regional retry never counts it again (31.74091ms)
+✔ an unrelated unconfirmed action does not prevent rebasing on earlier confirmed progress (27.594908ms)
+✔ a withdrawal keeps an acquired trophy and adds exactly one attempt without paying mission rewards (27.208783ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 12261.684825

@@ -1,0 +1,45 @@
+{
+  "source_file": "scripts/qa-player-prosthetics-v1.mjs",
+  "sha256": "0630c585c06d199f3bdc93265ba35c0dd59b4bbd6a7c77116a1235d58828c08d",
+  "bytes": 17304,
+  "checks": [
+    {
+      "name": "syntax",
+      "command": [
+        "node",
+        "--check",
+        "scripts/qa-player-prosthetics-v1.mjs"
+      ],
+      "exit_code": 0,
+      "seconds": 0.152,
+      "log": "/tmp/yautja-ci-290284a-20261209/medical-passive-trace/syntax.log"
+    },
+    {
+      "name": "lint",
+      "command": [
+        "node",
+        "node_modules/eslint/bin/eslint.js",
+        "--max-warnings=0",
+        "scripts/qa-player-prosthetics-v1.mjs"
+      ],
+      "exit_code": 0,
+      "seconds": 2.711,
+      "log": "/tmp/yautja-ci-290284a-20261209/medical-passive-trace/lint.log"
+    },
+    {
+      "name": "diff-check",
+      "command": [
+        "git",
+        "diff",
+        "--check",
+        "--",
+        "scripts/qa-player-prosthetics-v1.mjs"
+      ],
+      "exit_code": 0,
+      "seconds": 0.042,
+      "log": "/tmp/yautja-ci-290284a-20261209/medical-passive-trace/diff-check.log"
+    }
+  ],
+  "browser_executed": false,
+  "scope": "Passive bounded browser observations only; no gameplay, timeout, retry or navigation command modification."
+}

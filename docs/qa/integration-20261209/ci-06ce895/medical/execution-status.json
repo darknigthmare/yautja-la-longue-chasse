@@ -1,0 +1,8 @@
+{
+  "passed": true,
+  "recipeOutcome": "success",
+  "recipeExitCode": 0,
+  "checksObserved": 19,
+  "missingRequiredChecks": [],
+  "scope": "Functional original GameClient only; no art or Next qualification."
+}
