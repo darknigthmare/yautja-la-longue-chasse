@@ -6,6 +6,7 @@ import HuntCanvas, { qaMimicryNativeV276 as native } from "../../app/game/HuntCa
 import { defaultSave, parseSaveImport, writeSaveWithStatus } from "../../app/game/save";
 import { MISSION_BY_ID } from "../../app/game/data";
 import { GameAudio } from "../../app/game/sound";
+import { enemyTrophyGameplayForEnemyId } from "../../app/game/enemyTrophyGameplayV18";
 import { HuntFieldAudioProviderV275 } from "../../app/game/HuntFieldAudioContextV275";
 import { createNativeMimicryWriterV276 } from "qa-native-mimicry-writer-v276";
 import "../../app/globals.css";
@@ -33,10 +34,38 @@ function initialSave() {
   return result.save;
 }
 const audio = new GameAudio(); audio.setMasterVolume(.2);
-const audit = { runtime: null, runtimeSerial: 0, setup: [], writes: [], sounds: [], resumeFailed: false };
+const audit = { runtime: null, runtimeSerial: 0, setup: [], writes: [], sounds: [], channelEvents: [], resumeFailed: false };
 window.huntMimicryManagementV276 = audit;
-const makeScene = () => audio.createSceneAudio();
-const makeVoice = () => audio.createYautjaVocalChannel();
+const channels = [];
+// Observe accepted native receipts and cleanup without changing the owner,
+// synthesis, samples, effects graph, clocks or return values of the real voice.
+function observeChannel(channel, kind) {
+  const record = { id: channels.length, kind, receipt: null, accepted: false, stopped: true, disposed: false };
+  channels.push(record);
+  return new Proxy(channel, { get(target, key) {
+    const value = Reflect.get(target, key, target);
+    if (typeof value !== "function") return value;
+    return (...args) => {
+      const result = value.apply(target, args);
+      if (key === "cue" || key === "playRecorded") {
+        record.accepted = !!result; record.stopped = !result;
+        record.receipt = key === "cue" ? result : null;
+        audit.channelEvents.push({ id: record.id, kind, action: key, voice: args[0], accepted: !!result, atMs: performance.now() });
+      } else if (key === "stop" || key === "dispose") {
+        if (!record.stopped || key === "dispose" && !record.disposed)
+          audit.channelEvents.push({ id: record.id, kind, action: key, atMs: performance.now() });
+        record.stopped = true;
+        if (key === "dispose") record.disposed = true;
+      }
+      return result;
+    };
+  } });
+}
+audit.channelState = () => channels.map(record => ({ id: record.id, kind: record.kind,
+  accepted: record.accepted, stopped: record.stopped, disposed: record.disposed,
+  age: record.receipt?.time() ?? null, duration: record.receipt?.duration ?? null }));
+const makeScene = () => observeChannel(audio.createSceneAudio(), "recorded");
+const makeVoice = () => observeChannel(audio.createYautjaVocalChannel(), "vocal");
 
 function Fixture() {
   const [save, setSave] = useState(initialSave);
@@ -57,12 +86,38 @@ function Fixture() {
         elapsed: g.elapsed, paused: g.paused, phase: g.phase,
         program: g.mimicryProgramV275, traps: g.traps, sensors: g.motionSensorsV275,
         slots: g.arsenal.slots, queuedAudio: g.mimicryAudioEventsV275.length,
+        noiseCount: g.noiseEvents.length, corpses: g.huntRites.corpses.map(corpse => ({ id: corpse.id, x: corpse.x, y: corpse.y,
+          erased: corpse.erased, claimedBy: corpse.claimedBy, protectedPrey: corpse.protectedPrey })),
         profile: saveRef.current.mimicryProfileV276, storedProfile: JSON.parse(localStorage.getItem(KEY))?.mimicryProfileV276,
         player: { x: g.player.x, y: g.player.y, width: g.player.width, height: g.player.height }, checkpoint: !!g.lastCheckpoint,
         pendingWrite: !!writeAttemptRef.current, resumeFailed: audit.resumeFailed });
     };
     audit.refuseWrites = value => { faults.refuse = value; };
+    audit.installGamepad = () => {
+      const pad = { id: "QA standard pad", connected: true, index: 0, mapping: "standard", timestamp: 0,
+        axes: [0, 0, 0, 0], buttons: Array.from({ length: 17 }, () => ({ pressed: false, touched: false, value: 0 })) };
+      Object.defineProperty(navigator, "getGamepads", { configurable: true, value: () => [pad] });
+      audit.padButtons = indices => {
+        pad.timestamp++;
+        pad.buttons = pad.buttons.map((_, index) => ({ pressed: indices.includes(index), touched: indices.includes(index), value: indices.includes(index) ? 1 : 0 }));
+      };
+      audit.setup.push({ action: "virtual standard gamepad at the browser hardware API; production polling and DOM navigation unchanged" });
+    };
     audit.loseNextConfirmation = () => { faults.armReadFailure = true; };
+    audit.admitCorpse = () => {
+      const g = audit.runtime.game, prey = structuredClone(audit.preyTemplate);
+      if (!prey) throw Error("No native encounter prey available");
+      Object.assign(prey, { x: g.player.x + g.player.width / 2 + 45 - prey.width / 2,
+        y: g.world.floorY - prey.height, health: prey.maxHealth, active: true, alive: true,
+        velocityX: 0, velocityY: 0, moveSpeed: 0, attackCooldown: 1000, damage: 0, waveActivationAt: null });
+      g.enemies = [prey];
+      native.damageEnemy(g, mission, prey, prey.maxHealth, "melee");
+      const corpse = g.huntRites.corpses.find(candidate => candidate.id === prey.id);
+      if (!corpse || corpse.protectedPrey) throw Error("Native lethal contact did not register an available body");
+      audit.runtime.refresh();
+      audit.setup.push({ action: "native lethal contact on an original Vey prey admitted within reach", preyId: prey.id });
+      return corpse.id;
+    };
     audit.checkpoint = () => {
       const g = audit.runtime.game;
       g.lastCheckpoint = native.captureCheckpoint(g, "retry");
@@ -114,6 +169,7 @@ function Fixture() {
       audit.runtime = runtime;
       audit.runtimeSerial++;
       const g = runtime.game, p = g.player;
+      audit.preyTemplate = structuredClone(g.enemies.find(enemy => enemyTrophyGameplayForEnemyId(enemy.archetype)) ?? g.enemies[0]);
       g.world = { ...g.world, platforms: [], covers: [], hazards: [], climbables: [], pits: [] };
       g.enemies = []; g.recoveryNodes = []; g.boss.active = false;
       g.insertion.patrolIds = []; g.insertion.alertedIds = []; g.insertion.companions = [];

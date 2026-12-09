@@ -1,6 +1,6 @@
 "use client";
 
-import { useId } from "react";
+import { useId, useLayoutEffect, useRef } from "react";
 import { MIMICRY_CLIPS_V275, MAX_MIMICRY_TRAPS_V275, type MimicryClipIdV275,
   type MimicryPlacementV275, type MimicryTriggerV275 } from "../systems/mimicryTrapsV275";
 import { normalizeMimicryProgramV275, updateMimicryProgramV275,
@@ -16,6 +16,8 @@ export interface HuntMimicryControlsV275Props {
   activeDeviceCount: number;
   disabled?: boolean;
   onPreview?: (clipId: MimicryClipIdV275) => void;
+  previewClipIdV277?: MimicryClipIdV275 | null;
+  previewStatusV277?: string | null;
   programPersistence?: "campaign" | "session" | "failed";
   persistenceStatusV276?: string | null;
   onRetryPersistenceV276?: () => void;
@@ -34,10 +36,14 @@ const placements: readonly { id: MimicryPlacementV275; label: string }[] = [
 
 /** Embedded in the existing pause dialog; no extra modal or independent focus trap. */
 export default function HuntMimicryControlsV275({ value, onChange, availableClipIds, activeDeviceCount,
-  disabled = false, onPreview, programPersistence = "session", persistenceStatusV276, onRetryPersistenceV276,
+  disabled = false, onPreview, previewClipIdV277 = null, previewStatusV277, programPersistence = "session", persistenceStatusV276, onRetryPersistenceV276,
   deployedDevices, onDeviceAction }: HuntMimicryControlsV275Props) {
   const prefix = useId();
+  const deployedRef = useRef<HTMLElement>(null);
+  const deployedHeadingRef = useRef<HTMLHeadingElement>(null);
+  const pendingDeviceFocusRef = useRef<{ id: string; index: number; button: HTMLButtonElement } | null>(null);
   const program = normalizeMimicryProgramV275(value, availableClipIds);
+  const availableVoices = MIMICRY_CLIPS_V275.filter(clip => !clip.requiresCapture || availableClipIds.includes(clip.id));
   const count = Number.isFinite(activeDeviceCount) ? Math.max(0, Math.trunc(activeDeviceCount)) : 0;
   const devices = [
     { id: "audio-decoy" as const, label: "Leurre sonore", subtitle: "Détourner la patrouille" },
@@ -46,6 +52,25 @@ export default function HuntMimicryControlsV275({ value, onChange, availableClip
   const change = (gearId: MimicryProgrammableGearV275, patch: Parameters<typeof updateMimicryProgramV275>[2]) => {
     if (!disabled) onChange(updateMimicryProgramV275(program, gearId, patch, availableClipIds));
   };
+  const cycleVoice = (gearId: MimicryProgrammableGearV275, direction: -1 | 1) => {
+    const index = availableVoices.findIndex(clip => clip.id === program[gearId].clipId);
+    const next = availableVoices[(Math.max(0, index) + direction + availableVoices.length) % availableVoices.length];
+    if (next) change(gearId, { clipId: next.id });
+  };
+  // A removed device must not drop keyboard/pad focus onto the page body. Do
+  // not steal focus if the player moved it elsewhere while a result was pending.
+  useLayoutEffect(() => {
+    const pending = pendingDeviceFocusRef.current;
+    pendingDeviceFocusRef.current = null;
+    if (!pending || deployedDevices?.some(device => device.id === pending.id)) return;
+    const section = deployedRef.current;
+    if (!section) return;
+    const active = section.ownerDocument.activeElement;
+    if (active !== section.ownerDocument.body && active !== pending.button) return;
+    const cards = section.querySelectorAll<HTMLElement>("[data-deployed-device]");
+    const next = cards[Math.min(pending.index, cards.length - 1)]?.querySelector<HTMLButtonElement>("button:not(:disabled)");
+    (next ?? deployedHeadingRef.current)?.focus();
+  }, [deployedDevices]);
 
   return <section className={styles.panel} aria-labelledby={`${prefix}-title`} data-hunt-mimicry-v275>
     <header className={styles.header}>
@@ -58,6 +83,9 @@ export default function HuntMimicryControlsV275({ value, onChange, availableClip
       </span>
     </header>
     <p className={styles.intro}>Chaque dispositif conserve la voix choisie à son déploiement. Ces réglages s’appliquent aux prochains lancers et poses.</p>
+    {onPreview && <p className={styles.previewStatus} role="status" data-mimicry-preview-v277>
+      {previewStatusV277 ?? "Écoute la voix dans le biomasque avant de déployer le dispositif."}
+    </p>}
     <p className={styles.persistence} role={persistenceStatusV276 || programPersistence === "failed" ? "alert" : undefined} data-mimicry-persistence={programPersistence}>
       {persistenceStatusV276 ?? (programPersistence === "campaign" ? "Réglages mémorisés pour les prochaines chasses."
         : programPersistence === "failed" ? "Enregistrement refusé. Tes derniers réglages sauvegardés sont conservés."
@@ -89,11 +117,21 @@ export default function HuntMimicryControlsV275({ value, onChange, availableClip
                 })}
               </select>
               {onPreview && <button type="button" className={styles.preview}
-                aria-label={`Écouter la voix du ${device.label.toLocaleLowerCase("fr")}`}
+                aria-label={`${previewClipIdV277 === selected.clipId ? "Arrêter l’écoute" : "Écouter la voix"} du ${device.label.toLocaleLowerCase("fr")}`}
+                aria-pressed={previewClipIdV277 === selected.clipId}
                 onClick={() => { if (!disabled) onPreview(selected.clipId); }}>
-                <span aria-hidden="true">▷</span><span>Écouter</span>
+                <span aria-hidden="true">{previewClipIdV277 === selected.clipId ? "□" : "▷"}</span><span>{previewClipIdV277 === selected.clipId ? "Arrêter" : "Écouter"}</span>
               </button>}
             </div>
+            <div className={styles.voiceCycle} role="group" aria-label={`Choisir la voix du ${device.label.toLocaleLowerCase("fr")}`}>
+              <button type="button" aria-label={`Voix précédente pour le ${device.label.toLocaleLowerCase("fr")}`}
+                aria-controls={`${prefix}-${device.id}-voice`} disabled={disabled || availableVoices.length < 2}
+                onClick={() => cycleVoice(device.id, -1)}><span aria-hidden="true">‹ </span>Précédente</button>
+              <button type="button" aria-label={`Voix suivante pour le ${device.label.toLocaleLowerCase("fr")}`}
+                aria-controls={`${prefix}-${device.id}-voice`} disabled={disabled || availableVoices.length < 2}
+                onClick={() => cycleVoice(device.id, 1)}>Suivante<span aria-hidden="true"> ›</span></button>
+            </div>
+            <span className={styles.voiceAnnouncement} role="status">Voix choisie : {availableVoices.find(clip => clip.id === selected.clipId)?.label}</span>
             <span id={`${prefix}-${device.id}-capture`} className={styles.captureHint}>Captures du Congo : fréquence A pour La relève, B pour La pirogue et Le guetteur.</span>
           </div>
           <div className={styles.controlGroup} role="group" aria-labelledby={`${prefix}-${device.id}-trigger`}>
@@ -117,8 +155,8 @@ export default function HuntMimicryControlsV275({ value, onChange, availableClip
         </fieldset>;
       })}
     </div>
-    {deployedDevices && <section className={styles.deployed} aria-labelledby={`${prefix}-deployed`} data-hunt-devices-v276>
-      <h4 id={`${prefix}-deployed`}>Dispositifs sur le terrain</h4>
+    {deployedDevices && <section ref={deployedRef} className={styles.deployed} aria-labelledby={`${prefix}-deployed`} data-hunt-devices-v276>
+      <h4 ref={deployedHeadingRef} tabIndex={-1} id={`${prefix}-deployed`}>Dispositifs sur le terrain</h4>
       <p className={styles.deployedHint}>Approche un dispositif pour le manipuler. Un appareil intact rend une charge ; un appareil déclenché peut seulement être neutralisé.</p>
       {deployedDevices.length === 0 ? <p className={styles.emptyDevices}>Aucun dispositif déployé.</p> : <ul className={styles.deployedList}>
         {deployedDevices.slice(0, MAX_MIMICRY_TRAPS_V275).map((device, index) => <li key={device.id}
@@ -133,11 +171,17 @@ export default function HuntMimicryControlsV275({ value, onChange, availableClip
             <button type="button" disabled={disabled || !onDeviceAction || !device.canRecover}
               aria-describedby={`${prefix}-device-${index}-reason`}
               aria-label={`Récupérer ${device.label.toLocaleLowerCase("fr")} ${index + 1}`}
-              onClick={() => { if (!disabled && device.canRecover) onDeviceAction?.(device.id, "recover"); }}>Récupérer · +1 charge</button>
+              onClick={event => { if (!disabled && device.canRecover && onDeviceAction) {
+                pendingDeviceFocusRef.current = { id: device.id, index, button: event.currentTarget };
+                onDeviceAction(device.id, "recover");
+              } }}>Récupérer · +1 charge</button>
             <button type="button" disabled={disabled || !onDeviceAction || !device.canNeutralize}
               aria-describedby={device.neutralizeBlocker ? `${prefix}-device-${index}-reason` : undefined}
               aria-label={`Neutraliser ${device.label.toLocaleLowerCase("fr")} ${index + 1}`}
-              onClick={() => { if (!disabled && device.canNeutralize) onDeviceAction?.(device.id, "neutralize"); }}>Neutraliser</button>
+              onClick={event => { if (!disabled && device.canNeutralize && onDeviceAction) {
+                pendingDeviceFocusRef.current = { id: device.id, index, button: event.currentTarget };
+                onDeviceAction(device.id, "neutralize");
+              } }}>Neutraliser</button>
           </div>
         </li>)}
       </ul>}

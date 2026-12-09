@@ -24,7 +24,9 @@ export function instrumentIslesSourceV273(path,original){
       `      ${probe}.beginStage("entities");\n`, `\n      ${probe}.endStage("entities");`);
     around('production render completion','      spent("render", renderFrom);','',
       `\n      ${probe}.renderCompleted(timing.render, pausedNow, document.hidden);`);
-    around('production callback exit','      raf = requestAnimationFrame(frame);','',
+    const scheduleAnchor=contents.includes('      frameSchedulerV277.schedule(frame, performance.now() - frameStartedAtV277);')
+      ?'      frameSchedulerV277.schedule(frame, performance.now() - frameStartedAtV277);':'      raf = requestAnimationFrame(frame);';
+    around('production callback exit',scheduleAnchor,'',
       `\n      ${probe}.endFrame();`);
   }else if(path==='app/game/isles/islesSceneV1.ts'){
     // Keep creation, colour space, filtering and mipmap settings in their order.

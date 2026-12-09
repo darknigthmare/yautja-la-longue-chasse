@@ -20,10 +20,12 @@ const output = process.env.QA_MIMICRY_V276_OUT ? resolve(process.env.QA_MIMICRY_
 await mkdir(output, { recursive: true });
 const missing = new Set(), served = new Set(), errors = [], checks = [];
 const sourceHashes = {};
+for (const path of ["scripts/qa-hunt-mimicry-management-v276.mjs", "tests/fixtures/phg-native-assets-v276.json"])
+  sourceHashes[path] = createHash("sha256").update(await readFile(resolve(root, path))).digest("hex");
 const clientSource = await readFile(resolve(root, "app/game/GameClient.tsx"), "utf8");
 const writerSource = nativeMimicryWriterModuleV276(clientSource);
 sourceHashes["app/game/GameClient.tsx"] = createHash("sha256").update(clientSource).digest("hex");
-const report = { scope: "Mounted production HuntCanvas/provider, verbatim GameClient writer and native save API, native input/death/retry/device actions, real GameAudio and existing sprites. Controlled clear-ground encounter, authored test checkpoint and one admitted wall; not full GameClient navigation or film-fidelity certification.",
+const report = { version: 277, scope: "Mounted production HuntCanvas/provider, verbatim GameClient writer and native save API, keyboard/virtual standard gamepad/touch input, death/retry/device actions, real GameAudio receipts and existing sprites. Controlled clear-ground encounter, native lethal contact on an original mission prey, authored test checkpoint and one admitted wall; not full GameClient navigation, physical-controller hardware validation or film-fidelity certification.",
   styles: "Native globals.css processed through the repository postcss.config.mjs, including its Tailwind imports and source declarations; native CSS modules.", audioServices: "context-only; native campaign writer callback and native save API", sourceHashes, output, checks, errors, passed: false };
 let browser, server, page, failure;
 try {
@@ -55,7 +57,7 @@ try {
           const marker = "    const fixedStep = 1 / 60;";
           assert.equal(contents.split(marker).length, 2, "unique native lifecycle hook");
           contents = contents.replace(marker, "    window.__onMimicryNativeV276?.({get game(){return game;},input,get assetsReady(){return assetsLoaded;},refresh(){setUi(snapshot(game,mission));}});\n" + marker);
-          contents += "\nexport const qaMimicryNativeV276 = { captureCheckpoint, serializeActiveHuntCheckpoint, hurtPlayer };\n";
+          contents += "\nexport const qaMimicryNativeV276 = { captureCheckpoint, serializeActiveHuntCheckpoint, hurtPlayer, damageEnemy };\n";
         }
         return { contents, resolveDir: dirname(args.path), loader: extension === "css" ? args.path.endsWith(".module.css") ? "local-css" : "css" : extension };
       });
@@ -95,7 +97,7 @@ try {
   browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH ?? "/tmp/chromium",
     headless: true, ignoreDefaultArgs: ["--disable-dev-shm-usage"],
     args: ["--no-sandbox", "--disable-accelerated-2d-canvas"] });
-  page = await browser.newPage({ viewport: { width: 1280, height: 960 }, deviceScaleFactor: 1 });
+  page = await browser.newPage({ viewport: { width: 1280, height: 960 }, deviceScaleFactor: 1, hasTouch: true });
   page.setDefaultTimeout(16000);
   page.on("pageerror", error => errors.push(String(error)));
   await page.route("**/*", route => new URL(route.request().url()).origin === origin ? route.continue() : route.abort());
@@ -116,9 +118,58 @@ try {
   const lure = page.locator('[data-mimicry-gear="audio-decoy"]');
   const snare = page.locator('[data-mimicry-gear="snare"]');
   const devices = page.locator('[data-hunt-devices-v276]');
+  const padTap = async index => {
+    await page.evaluate(index => window.huntMimicryManagementV276.padButtons([index]), index);
+    await page.waitForFunction(index => window.huntMimicryManagementV276.runtime.input.previousGamepadButtons[index], index);
+    await page.evaluate(() => window.huntMimicryManagementV276.padButtons([]));
+    await page.waitForFunction(index => !window.huntMimicryManagementV276.runtime.input.previousGamepadButtons[index], index);
+  };
+  const touch = async locator => {
+    await locator.scrollIntoViewIfNeeded();
+    const box = await locator.boundingBox(); assert.ok(box);
+    await page.touchscreen.tap(box.x + box.width / 2, box.y + box.height / 2);
+  };
   await page.goto(origin);
   await ready(); await pause();
   const initial = await state();
+  await page.evaluate(() => window.huntMimicryManagementV276.installGamepad());
+  await page.waitForFunction(() => window.huntMimicryManagementV276.runtime.input.gamepadNeedsNeutral === false);
+  const nextVoice = lure.getByRole("button", { name: "Voix suivante pour le leurre sonore", exact: true });
+  for (let steps = 0; steps < 80 && !await nextVoice.evaluate(node => node === document.activeElement); steps++) await padTap(13);
+  assert.equal(await nextVoice.evaluate(node => node === document.activeElement), true, "native pad navigation reaches the voice control");
+  await padTap(0);
+  await page.waitForFunction(() => window.huntMimicryManagementV276.state().program["audio-decoy"].clipId === "yautja-roar");
+  await padTap(0);
+  await page.waitForFunction(() => window.huntMimicryManagementV276.state().program["audio-decoy"].clipId === "yautja-click");
+  assert.equal((await state()).program.snare.clipId, "yautja-click");
+  assert.equal((await state()).elapsed, initial.elapsed);
+  assert.deepEqual((await state()).slots, initial.slots);
+  mark("native gamepad polling reaches and cycles only acquired voices, preserving the other programme, charges and paused simulation");
+
+  await lure.locator("select").selectOption("yautja-roar");
+  const previewStart = await state();
+  await lure.getByRole("button", { name: "Écouter la voix du leurre sonore", exact: true }).click();
+  await page.waitForFunction(() => window.huntMimicryManagementV276.channelState().some(channel => channel.accepted && !channel.stopped && channel.age > .025));
+  const previewDuring = await state();
+  // The trusted pointer start focuses this button. Space activates the same
+  // real control immediately, without spending the short cue on another
+  // Playwright scroll/stability wait before its natural end.
+  await page.keyboard.press("Space");
+  assert.equal(previewDuring.elapsed, previewStart.elapsed);
+  assert.deepEqual(previewDuring.slots, previewStart.slots);
+  assert.deepEqual(previewDuring.program, previewStart.program);
+  assert.equal(previewDuring.noiseCount, previewStart.noiseCount);
+  assert.equal(await page.evaluate(() => window.huntMimicryManagementV276.channelState().every(channel => channel.stopped)), true);
+  assert.equal(await page.evaluate(() => window.huntMimicryManagementV276.channelEvents.some(event => event.action === "dispose")), true);
+  mark("preview starts a real accepted audio-clock receipt during pause and toggles off without world noise, programme changes or charge use");
+  await lure.getByRole("button", { name: "Écouter la voix du leurre sonore", exact: true }).click();
+  await page.waitForFunction(() => window.huntMimicryManagementV276.channelState().some(channel => channel.accepted && !channel.stopped));
+  await resume();
+  await page.waitForFunction(() => window.huntMimicryManagementV276.channelState().every(channel => channel.stopped));
+  await pause();
+  await lure.locator("select").selectOption("yautja-click");
+  mark("resuming the native hunt stops the paused preview before returning to field audio");
+  const writeBaseline = await state();
   assert.equal(await lure.locator('option[value="congo-releve"]').isDisabled(), true);
   await page.evaluate(() => window.huntMimicryManagementV276.refuseWrites(true));
   await lure.locator("select").selectOption("yautja-roar");
@@ -131,8 +182,8 @@ try {
   let current = await state();
   assert.equal(current.storedProfile.program["audio-decoy"].clipId, "yautja-roar");
   assert.equal(current.runtimeSerial, initial.runtimeSerial);
-  assert.equal(current.elapsed, initial.elapsed);
-  assert.deepEqual(current.player, initial.player);
+  assert.equal(current.elapsed, writeBaseline.elapsed);
+  assert.deepEqual(current.player, writeBaseline.player);
   mark("refused native campaign write keeps active choices; explicit retry confirms them without restarting the live hunt");
 
   await page.evaluate(() => window.huntMimicryManagementV276.loseNextConfirmation());
@@ -194,6 +245,12 @@ try {
   assert.equal((await state()).elapsed, pauseTime);
   const hitTargets = await devices.locator("button").evaluateAll(nodes => nodes.every(node => node.getBoundingClientRect().height >= 43.8));
   assert.equal(hitTargets, true);
+  assert.equal(await page.locator('[data-hunt-mimicry-v275] :is(button,select)').evaluateAll(nodes => nodes.every(node => node.getBoundingClientRect().height >= 43.8)), true);
+  await touch(lure.getByRole("button", { name: "Voix précédente pour le leurre sonore", exact: true }));
+  await page.waitForFunction(() => window.huntMimicryManagementV276.state().program["audio-decoy"].clipId === "yautja-click");
+  await touch(lure.getByRole("button", { name: "Voix suivante pour le leurre sonore", exact: true }));
+  await page.waitForFunction(() => window.huntMimicryManagementV276.state().program["audio-decoy"].clipId === "yautja-roar");
+  assert.equal((await state()).elapsed, pauseTime);
   mark("native device management fits 390px, retains 44px action targets and freezes simulation while paused");
   await page.setViewportSize({ width: 1280, height: 960 });
   const beforeRecovery = await state();
@@ -203,6 +260,7 @@ try {
   assert.equal(current.slots[0].charges, originalCharges);
   assert.equal(current.slots[0].cooldownRemainingSeconds, beforeRecovery.slots[0].cooldownRemainingSeconds);
   assert.equal(await devices.getByRole("button", { name: /^Récupérer/ }).count(), 0);
+  assert.equal(await devices.getByRole("heading", { name: "Dispositifs sur le terrain", exact: true }).evaluate(node => node === document.activeElement), true);
   mark("native recovery removes the intact device and restores exactly one charge with cooldown unchanged");
 
   await lure.getByRole("button", { name: "Appels répétés", exact: true }).click();
@@ -237,6 +295,31 @@ try {
   assert.equal((await state()).program["audio-decoy"].placement, "ground");
   mark("a newly mounted native hunt inherits the campaign program");
 
+  await page.setViewportSize({ width: 390, height: 844 });
+  await touch(lure.getByRole("button", { name: "Fixer au corps", exact: true }));
+  await touch(lure.getByRole("button", { name: "Voix suivante pour le leurre sonore", exact: true }));
+  const corpseId = await page.evaluate(() => window.huntMimicryManagementV276.admitCorpse());
+  const corpseCharges = (await state()).slots[0].charges;
+  await touch(page.getByRole("button", { name: "Reprendre", exact: true }));
+  await touch(page.locator("summary").filter({ hasText: "Équipement et techniques" }));
+  await touch(page.getByRole("button", { name: /^Leurre audio \d/ }));
+  await page.waitForFunction(id => window.huntMimicryManagementV276.state().traps.some(trap => trap.mimicryV275.anchor?.corpseId === id && trap.mimicryV275.pulseSerial > 0), corpseId);
+  const corpseState = await state(), attached = corpseState.traps.find(trap => trap.mimicryV275.anchor?.corpseId === corpseId);
+  const corpse = corpseState.corpses.find(corpse => corpse.id === corpseId);
+  assert.equal(attached.mimicryV275.configuration.clipId, "yautja-roar");
+  assert.equal(attached.x, corpse.x);
+  assert.equal(attached.y, corpse.y - 12);
+  assert.equal(corpseState.slots[0].charges, corpseCharges - 1);
+  await page.locator("canvas").first().scrollIntoViewIfNeeded();
+  await page.screenshot({ path: resolve(output, "corpse-lure-mobile.png") });
+  await pause();
+  await touch(devices.getByRole("button", { name: /^Neutraliser/ }));
+  assert.equal((await state()).traps.length, 0);
+  assert.equal((await state()).slots[0].charges, corpseCharges - 1);
+  assert.equal((await state()).queuedAudio, 0);
+  mark("real touch input programs and deploys a corpse lure on a body registered by native lethal contact; its chosen voice emits from the body and neutralization cannot refund it");
+  await page.setViewportSize({ width: 1280, height: 960 });
+
   await page.evaluate(() => window.huntMimicryManagementV276.newHunt(true));
   await ready(); await pause();
   await devices.waitFor();
@@ -248,7 +331,10 @@ try {
     const s = window.huntMimicryManagementV276.state();
     return s.sensors[0] && s.player.x + s.player.width / 2 >= s.sensors[0].x - 55;
   });
-  await page.keyboard.up("ArrowRight"); await pause();
+  await page.keyboard.up("ArrowRight");
+  await page.locator("canvas").first().scrollIntoViewIfNeeded();
+  await page.screenshot({ path: resolve(output, "motion-sensor-native.png") });
+  await pause();
   await devices.getByText("Capteur de mouvement", { exact: false }).waitFor();
   assert.equal(await devices.getByRole("button", { name: /^Récupérer/ }).isDisabled(), true);
   assert.equal(await devices.getByRole("button", { name: /^Neutraliser/ }).isEnabled(), true);
@@ -257,13 +343,17 @@ try {
   assert.equal((await state()).sensors.length, 0);
   assert.equal((await state()).slots[0].charges, sensorCharges);
   mark("sensor-only loadout exposes management and a used native detector can be neutralized after a real approach");
+  await page.waitForLoadState("networkidle");
+  assert.deepEqual([...missing].sort(), [], "every requested native sprite, layer and audio file must be hydrated");
+  mark("all observed native field, gear, body and audio requests resolve without missing assets or fallback substitutions");
   assert.deepEqual(errors, []); report.passed = true;
 } catch (error) {
-  failure = error; report.failure = String(error);
+  failure = error; report.failure = String(error); report.failureStack = error?.stack ?? null;
   if (page) await page.screenshot({ path: resolve(output, "failure.png") }).catch(() => {});
 } finally {
   stop();
   if (page) report.state = await page.evaluate(() => window.huntMimicryManagementV276?.state()).catch(() => null);
+  if (page) report.audioChannels = await page.evaluate(() => ({ channels: window.huntMimicryManagementV276?.channelState(), events: window.huntMimicryManagementV276?.channelEvents })).catch(() => null);
   report.assets = { served: [...served], missing: [...missing], nativeAssetsComplete: missing.size === 0,
     visualFidelityVerified: false };
   await browser?.close(); await new Promise(resolve => server ? server.close(resolve) : resolve());

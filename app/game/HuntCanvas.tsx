@@ -131,6 +131,7 @@ import { createMimicryTrapV275, stepMimicryTrapV275, cloneMimicryTrapV275,
 import { DEFAULT_MIMICRY_PROGRAM_V275, cloneMimicryProgramV275,
   normalizeMimicryProgramV275, type MimicryProgramV275 } from "./systems/mimicryProgramV275";
 import { createMimicryAudioV275 } from "./systems/mimicryAudioV275";
+import { createMimicryPreviewV277, type MimicryPreviewStateV277 } from "./systems/mimicryPreviewV277";
 import { drawDeviceSpriteV275 } from "./systems/deviceSpriteV275";
 import { mimicryLandingV275, mimicryFlightCollisionV275, settleDeviceV275 } from "./systems/mimicryPlacementV275";
 import { createMotionDetectorV275, stepMotionDetectorV275, cloneMotionDetectorV275,
@@ -4651,7 +4652,7 @@ function snapshot(state: GameState, mission: MissionDefinition): UiSnapshot {
   const icePrompt = !state.customLevel && mission.id === ICE_MISSION_ID ? iceExplorationHint(state.exploration, state.player) : null;
   const arena = mission.id === "ruins-ancient-guardian" ? currentGuardianArena(state) : null;
   const disc = state.projectiles.find(projectile =>
-    !projectile.hostile && projectile.life > 0 && projectile.weaponId === "smart-disc" &&
+    !projectile.hostile && !projectile.spentPickup && projectile.life > 0 && projectile.weaponId === "smart-disc" &&
     projectile.recovery === "return" && projectile.weaponSlotIndex === state.player.activeWeaponSlot,
   );
   const heritageField = heritageFieldHuntsV152.get(state);
@@ -11371,7 +11372,7 @@ function playerWeapon(
   if (state.phase === "dead" || state.phase === "finished") return;
   if (weaponDefinition.id === "smart-disc" || weaponDefinition.id === "grappling-hook") {
     const disc = state.projectiles.find(projectile =>
-      !projectile.hostile && projectile.life > 0 && projectile.weaponId === weaponDefinition.id &&
+      !projectile.hostile && !projectile.spentPickup && projectile.life > 0 && projectile.weaponId === weaponDefinition.id &&
       projectile.recovery === "return" && projectile.weaponSlotIndex === slotIndex,
     );
     if (disc) {
@@ -15219,6 +15220,15 @@ function settleRecoverableProjectile(
   projectile.spentPickup = true;
 }
 
+/** LLH fallback: a disc that cannot physically return remains a single recoverable world object. */
+function settleSmartDiscReturnV277(state: GameState, projectile: ProjectileState): void {
+  settleRecoverableProjectile(state, projectile);
+  projectile.recovery = "pickup";
+  projectile.returning = false;
+  projectile.outboundSeconds = 0;
+  announce(state, "Smart Disc immobilisé : rejoins-le pour le récupérer.", 2.2, "routine");
+}
+
 function updateProjectiles(
   state: GameState,
   mission: MissionDefinition,
@@ -15257,9 +15267,18 @@ function updateProjectiles(
         width: projectile.radius * 2 + 10,
         height: projectile.radius * 2 + 10,
       };
-      if (overlaps(pickupBox, state.player)) {
+      const pickupOrigin = { x: state.player.x + state.player.width / 2,
+        y: state.player.y + state.player.height / 2 };
+      const reachable = overlaps(pickupBox, state.player) && state.player.health > 0 &&
+        state.phase !== "dead" && state.phase !== "finished" &&
+        !huntStructuralBarrierV94(pickupOrigin, projectile, state.world.platforms) &&
+        !state.world.covers.some(cover => cover.protection >= 0.5 && !state.brokenPillarIds.has(cover.id) &&
+          sweptProjectileImpactTime(pickupOrigin, projectile, 0, cover) !== null);
+      if (reachable) {
         const recoveryMessage =
-          projectile.weaponId === "yautja-bow"
+          projectile.weaponId === "smart-disc"
+            ? "Smart Disc récupéré."
+            : projectile.weaponId === "yautja-bow"
             ? "Flèche Yautja récupérée."
             : projectile.weaponId === "spear-gun"
               ? "Projectile de fusil-lance récupéré."
@@ -15279,8 +15298,11 @@ function updateProjectiles(
       continue;
     }
 
-    if (projectile.netCaptureV275) flightDelta = Math.min(flightDelta, Math.max(0, projectile.life));
+    if (projectile.netCaptureV275 || projectile.weaponId === "smart-disc") {
+      flightDelta = Math.min(flightDelta, Math.max(0, projectile.life));
+    }
     const movementStart = { x: projectile.x, y: projectile.y };
+    let catchAfterCollisionV277 = false;
     if (
       (projectile.weaponId === "smart-disc" || projectile.weaponId === "grappling-hook") &&
       projectile.recovery === "return"
@@ -15317,11 +15339,9 @@ function updateProjectiles(
       projectile.velocityY = flight.state.velocityY;
       projectile.outboundSeconds = flight.state.outboundSeconds;
       projectile.returning = flight.state.returning;
-      if (flight.caught) {
-        restoreProjectileAmmo(state, projectile, projectile.weaponId === "grappling-hook"
-          ? "Grappin revenu en main." : "Smart Disc revenu au gant.");
-        continue;
-      }
+      // The guidance solver only proposes a catch. Its final segment must still
+      // clear the same covers, devices and solid surfaces as the rest of the flight.
+      catchAfterCollisionV277 = flight.caught;
     } else {
       const guide = projectile.weaponModelId === "feral-crossbolt-gun-phg" &&
         !projectile.hostile && projectile.weaponSlotIndex === state.player.activeWeaponSlot &&
@@ -15351,7 +15371,7 @@ function updateProjectiles(
     // Sweep the complete fixed step and choose the first obstacle in space,
     // not the first entry in an authored array. Thin covers remain solid.
     const coverImpact = [...state.world.covers.map(cover => ({ ...cover, structural: false })),
-          ...(projectile.recovery === "pickup" || projectile.netCaptureV275 ? [{ id: "recoverable-world-floor", x: 0,
+          ...(projectile.recovery === "pickup" || projectile.weaponId === "smart-disc" || projectile.netCaptureV275 ? [{ id: "recoverable-world-floor", x: 0,
             y: state.world.floorY, width: state.world.width, height: 1,
             protection: 1, destructible: false, structural: true }] : []),
           ...(state.world.platforms ?? []).filter(platform => platform.collision === "solid")
@@ -15362,7 +15382,7 @@ function updateProjectiles(
               sweptProjectileImpactTime(movementStart, movementStart, projectile.radius, cover) === null) return true;
             // Launch grace only permits leaving the containing cover. It never
             // disables a different obstacle farther along the shot's path.
-            if (!cover.structural) return false;
+            if (!cover.structural && !(projectile.weaponId === "smart-disc" && projectile.returning)) return false;
             // A returning disc/claw may start exactly on the wall it just hit.
             // Permit outward/tangent motion there, but not a shot inside a wall.
             const r = projectile.radius, epsilon = 1e-6;
@@ -15395,7 +15415,10 @@ function updateProjectiles(
         settleRecoverableProjectile(state, projectile);
         next.push(projectile);
       } else if (projectile.recovery === "return") {
-        if (projectile.returning) restoreProjectileAmmo(state, projectile, "Arme rappelée après contact avec le dispositif.");
+        if (projectile.returning && projectile.weaponId === "smart-disc") {
+          settleSmartDiscReturnV277(state, projectile);
+          next.push(projectile);
+        } else if (projectile.returning) restoreProjectileAmmo(state, projectile, "Arme rappelée après contact avec le dispositif.");
         else {
           projectile.returning = true; projectile.outboundSeconds = 0; projectile.coverGraceSeconds = 0.18;
           next.push(projectile);
@@ -15564,12 +15587,10 @@ function updateProjectiles(
       }
       if (projectile.recovery === "return") {
         if (projectile.returning) {
-          restoreProjectileAmmo(
-            state,
-            projectile,
-            projectile.weaponId === "grappling-hook" ? "Grappin rappelé après trajectoire bloquée."
-              : "Smart Disc rappelé après trajectoire bloquée.",
-          );
+          if (projectile.weaponId === "smart-disc") {
+            settleSmartDiscReturnV277(state, projectile);
+            next.push(projectile);
+          } else restoreProjectileAmmo(state, projectile, "Grappin rappelé après trajectoire bloquée.");
           continue;
         }
         projectile.returning = true;
@@ -15583,6 +15604,12 @@ function updateProjectiles(
     }
 
     if (consumed) continue;
+
+    if (catchAfterCollisionV277 && !turnedAfterHit) {
+      restoreProjectileAmmo(state, projectile, projectile.weaponId === "grappling-hook"
+        ? "Grappin revenu en main." : "Smart Disc revenu au gant.");
+      continue;
+    }
 
     const minimumProjectileY = !state.customLevel && mission.id === PILOT_MISSION_ID
       ? OSERIS_VERTICAL_BOUNDS.minY - 100
@@ -15601,12 +15628,10 @@ function updateProjectiles(
         next.push(projectile);
       } else if (projectile.recovery === "return") {
         if (projectile.returning) {
-          restoreProjectileAmmo(
-            state,
-            projectile,
-            projectile.weaponId === "grappling-hook" ? "Grappin rappelé par sécurité."
-              : "Smart Disc rappelé par sécurité.",
-          );
+          if (projectile.weaponId === "smart-disc") {
+            settleSmartDiscReturnV277(state, projectile);
+            next.push(projectile);
+          } else restoreProjectileAmmo(state, projectile, "Grappin rappelé par sécurité.");
         } else {
           projectile.returning = true;
           projectile.outboundSeconds = 0;
@@ -17485,6 +17510,8 @@ export default function HuntCanvas({
   const pendingMimicryProgramRefV276 = useRef<MimicryProgramV275 | null>(null);
   const mimicryProgramActionRefV275 = useRef<(value:MimicryProgramV275)=>void>(()=>undefined);
   const mimicryDeviceActionRefV276 = useRef<(deviceId: string, action: HuntDeviceActionV276) => void>(() => undefined);
+  const mimicryPreviewActionRefV277 = useRef<(clipId: string) => void>(() => undefined);
+  const [mimicryPreviewStateV277, setMimicryPreviewStateV277] = useState<Readonly<MimicryPreviewStateV277>>({ clipId: null, status: "idle" });
   const vocalFactoryRef = useRef(effectiveVocalAudioV275);
   useEffect(() => { vocalFactoryRef.current = effectiveVocalAudioV275; }, [effectiveVocalAudioV275]);
   const restartRef = useRef<() => void>(() => undefined);
@@ -17694,6 +17721,18 @@ export default function HuntCanvas({
       createYautjaVocalAudio: () => vocalFactoryRef.current?.() ?? null,
     });
     let mimicryAudioV275 = makeMimicryAudioV275();
+    const mimicryPreviewV277 = createMimicryPreviewV277({
+      availableClipIds: frozenMimicryClipIdsV275,
+      createSceneAudio: () => sceneAudioFactoryRefV275.current?.() ?? null,
+      createYautjaVocalAudio: () => vocalFactoryRef.current?.() ?? null,
+    });
+    let publishedMimicryPreviewV277: Readonly<MimicryPreviewStateV277> | null = null;
+    const publishMimicryPreviewV277 = (next: Readonly<MimicryPreviewStateV277>) => {
+      if (publishedMimicryPreviewV277?.clipId === next.clipId && publishedMimicryPreviewV277.status === next.status) return;
+      publishedMimicryPreviewV277 = next;
+      setMimicryPreviewStateV277(next);
+    };
+    const stopMimicryPreviewV277 = () => publishMimicryPreviewV277(mimicryPreviewV277.stop());
     const stopVocals = () => { vocalAudio?.stop(); mimicryAudioV275.stop(); game.mimicryAudioEventsV275.length=0; releaseHuntFaceVoice(game); clearHunterMask(game); };
     let frameId = 0;
     let lastTime = performance.now();
@@ -17798,6 +17837,15 @@ export default function HuntCanvas({
     if (resumeSnapshot != null || resumeRetryCheckpoint != null) openingSeenRunRef.current = openingRunId;
     missionOpeningActiveRef.current = openingActive;
     setMissionOpeningOpen(openingActive);
+    const mimicryPreviewFrameV277 = () => ({ nowSeconds: performance.now() / 1000,
+      paused: game.paused && !openingActive && !externallyPausedRef.current &&
+        !game.boardingCheckpointBlockedV13 && !game.supportExitPromptV2,
+      alive: game.player.health > 0 && game.phase !== "dead" && game.phase !== "finished",
+      hidden: document.hidden,
+    });
+    mimicryPreviewActionRefV277.current = clipId => {
+      publishMimicryPreviewV277(mimicryPreviewV277.toggle(clipId, mimicryPreviewFrameV277()));
+    };
     dismissMissionOpeningRef.current = () => {
       if (!openingActive || game.boardingCheckpointBlockedV13) return;
       openingActive = false;
@@ -18434,6 +18482,7 @@ export default function HuntCanvas({
       if (game.boardingReturnV13 || boardingNativeHuntLifecycleV14.has(game)) return;
       if (game.customLevel?.authoredScene) game.lastCheckpoint = null;
       const retryFromCheckpoint = Boolean(game.lastCheckpoint);
+      stopMimicryPreviewV277();
       mimicryAudioV275.dispose();mimicryAudioV275=makeMimicryAudioV275();
       const previousMimicryProgramV275=game.mimicryProgramV275;
       const houndBeforeRetry = game.houndFieldV147;
@@ -18626,6 +18675,7 @@ export default function HuntCanvas({
       input.houndLeashLengthCommandV1 = null;
     input.scoutCommandV1 = null;
       game.paused = !game.paused;
+      stopMimicryPreviewV277();
       if (game.paused) stopVocals();
       if (!game.paused) {
         input.gamepadHeld.clear();
@@ -18855,6 +18905,7 @@ export default function HuntCanvas({
       }
     };
     const onBlur = () => {
+      stopMimicryPreviewV277();
       stopVocals();
       if (openingActive) openingInterruptedV14 = true;
       clearHuntScoutTargetV4(game);
@@ -18943,6 +18994,7 @@ export default function HuntCanvas({
       }
       if(externallyPausedRef.current){
         // The host keeps this canvas mounted. No simulation/input polling runs beneath its overlay.
+        stopMimicryPreviewV277();
         lastTime=time;accumulator=0;
         input.pressed.clear();input.gamepadDialogActions.length=0;
         renderGame(context,game,mission,loadout,runtimeAppearance,assets,encounterRun,deviceScale,fieldMotionPreference.matches,frozenHeavyWear, frozenBoardingDecksV16);
@@ -19030,6 +19082,7 @@ export default function HuntCanvas({
       }
       publishNativeDecisionV13();
       mimicryAudioV275.update(mimicryAudioFrameV275());
+      publishMimicryPreviewV277(mimicryPreviewV277.update(mimicryPreviewFrameV277()));
       emitExploration();
       const customRuntime = game.customRuntimeV1;
       if (customRuntime?.escort) {
@@ -19114,6 +19167,8 @@ export default function HuntCanvas({
     return () => {
       alive = false;
       vocalAudio?.dispose();mimicryAudioV275.dispose();clearHuntFacePerformance(game);
+      mimicryPreviewV277.dispose();
+      mimicryPreviewActionRefV277.current = () => undefined;
       mimicryProgramActionRefV275.current=()=>undefined;
       mimicryDeviceActionRefV276.current=()=>undefined;
       dismissMissionOpeningRef.current = () => undefined;
@@ -19823,6 +19878,11 @@ export default function HuntCanvas({
               {(ui.mimicryDeviceCountV275 > 0 || ui.gearSlots.some(slot=>slot.gearId === "audio-decoy" || slot.gearId === "snare" || slot.gearId === "motion-sensor")) &&
                 <HuntMimicryControlsV275 value={ui.mimicryProgramV275} availableClipIds={frozenMimicryClipIdsV275}
                   activeDeviceCount={ui.mimicryDeviceCountV275} onChange={value=>mimicryProgramActionRefV275.current(value)}
+                  onPreview={clipId => mimicryPreviewActionRefV277.current(clipId)}
+                  previewClipIdV277={mimicryPreviewStateV277.clipId}
+                  previewStatusV277={mimicryPreviewStateV277.status === "unavailable"
+                    ? "Écoute indisponible. Réactive le son puis réessaie ; aucun réglage n’a été modifié."
+                    : mimicryPreviewStateV277.clipId ? `Écoute · ${mimicryClipV275(mimicryPreviewStateV277.clipId)?.label ?? "Voix mémorisée"}` : undefined}
                   programPersistence={mimicryPersistenceErrorV276 ? "failed" : mimicryWriterV276 ? "campaign" : "session"}
                   persistenceStatusV276={mimicryPersistenceErrorV276}
                   onRetryPersistenceV276={() => { if (pendingMimicryProgramRefV276.current) mimicryProgramActionRefV275.current(pendingMimicryProgramRefV276.current); }}

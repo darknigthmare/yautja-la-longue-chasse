@@ -205,7 +205,7 @@ test("every delivered Smart Disc shares one contact budget across outbound fligh
   }
 });
 
-test("a blocked or expired disc return preserves the existing one-time safety recovery", () => {
+test("a blocked or expired disc return preserves one physical copy until local recovery", () => {
   for (const safetyReason of ["blocked", "expired"]) {
     const f = fixture("smart-disc", "smart-disc-phg"), initialAmmo = f.state.player.weaponAmmo[1];
     f.state.enemies = [];
@@ -218,10 +218,21 @@ test("a blocked or expired disc return preserves the existing one-time safety re
       f.state.world.covers = [{ ...coverAt(shot.x - 25, f.state.world), y: shot.y - 100, height: 200 }];
     } else shot.life = 0.001;
     m.updateProjectiles(f.state, f.mission, 0.02);
-    assert.equal(f.state.projectiles.length, 0, safetyReason);
-    assert.equal(f.state.player.weaponAmmo[1], initialAmmo, safetyReason);
+    assert.equal(f.state.projectiles.length, 1, safetyReason);
+    assert.equal(shot.spentPickup, true, safetyReason);
+    assert.equal(shot.recovery, "pickup", safetyReason);
+    assert.equal(shot.damage, 0, safetyReason);
+    assert.equal(f.state.player.weaponAmmo[1], initialAmmo - 1, safetyReason);
     m.updateProjectiles(f.state, f.mission, 0.1);
-    assert.equal(f.state.player.weaponAmmo[1], initialAmmo, "safety recovery cannot run twice");
+    assert.equal(f.state.player.weaponAmmo[1], initialAmmo - 1, "waiting does not refund a distant disc");
+    f.state.world.covers = [];
+    Object.assign(f.state.player, { x: shot.x - f.state.player.width / 2,
+      y: shot.y + shot.radius - f.state.player.height });
+    m.updateProjectiles(f.state, f.mission, 0.01);
+    assert.equal(f.state.projectiles.length, 0, safetyReason);
+    assert.equal(f.state.player.weaponAmmo[1], initialAmmo, "the physical pickup restores one charge");
+    m.updateProjectiles(f.state, f.mission, 0.1);
+    assert.equal(f.state.player.weaponAmmo[1], initialAmmo, "local recovery cannot run twice");
   }
 });
 
